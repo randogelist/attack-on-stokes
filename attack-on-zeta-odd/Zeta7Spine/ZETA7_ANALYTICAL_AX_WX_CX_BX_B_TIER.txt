@@ -888,3 +888,309 @@ Final classification:
 No unconditional irrationality of zeta(7) is claimed.
 
 END OF DOSSIER.
+
+10. WX-02 REFINEMENT: OPTIMIZED CIRCLE GEOMETRY AND THE FLAT-CHARACTER GRAM TARGET
+
+CORRECTION:
+The earlier sufficient condition V_m=exp(o(m)) is valid but unnecessarily
+strong. The exact three-circle geometry can be optimized. For the existing
+outer radius R=1/4, rationality forces a larger exponential lower bound
+than the original fixed radii 1/32,1/16,1/8 calculation.
+
+10.1 Exact optimized geometric constant
+
+Let x_* be the unique real number >1 satisfying
+
+  log(x_*) = 1 + 1/x_*.
+
+Numerically x_*=3.5911214766... and
+
+  gamma_* = 1/x_* = 0.2784645427...
+
+Fix an outer disk D(1,R), 0<R<1/2, on which the regularized resolvent
+R_m is holomorphic and has normalized boundary energy
+
+  E_(m,R) = (1/(2 pi)) integral_0^(2 pi)
+             |R_m(1+R exp(i theta))|^2 d theta.
+
+Under rationality, write delta_m=alpha_m-h_m zeta(7), nonzero, and
+assume the standard inner estimate
+
+  max_(|s-(1+a)|<=tau*a) |F_m(s)|
+      <= C |delta_m|^beta,
+
+for every beta<a(1-tau), where 0<tau<1 and 0<a<R.
+
+Choose r_2<R-a and apply three-circle to radii
+
+  r_0=tau*a,  r_1=a,  r_2<R-a.
+
+Since F_m(1)=-1,
+
+  log M_m(r_2)
+    >= beta * log(r_2/a)/log(1/tau) * log(1/|delta_m|)
+       - O(1).
+
+The H^2 evaluation bound on the outer circle gives
+
+  M_m(r_2) <= C_(R,a,r_2) (1+sqrt(E_(m,R))).
+
+Let r_2 increase to R-a, beta increase to a(1-tau), and tau increase
+to 1. The limiting coefficient is
+
+  a log((R-a)/a).
+
+Its maximum over 0<a<R is attained at a=R/(1+x_*), and equals
+
+  R log(x_*)/(1+x_*) = R/x_*.
+
+Therefore the exact optimized rationality obstruction is
+
+  BOX:
+  zeta(7) rational
+    ==> liminf_m
+        log(1+E_(m,R))/log(1/|delta_m|)
+        >= 2R/x_*.
+
+For the existing R=1/4 circle and determinant sequence
+n_m=2^m, h_m=floor(sqrt(m))!, one has
+
+  log(1/|delta_m|)=12 m log(2)+o(m).
+
+Hence
+
+  BOX:
+  zeta(7) rational
+    ==> liminf_m log(1+E_m)/m
+        >= (6 log 2)/x_*
+        = 1.15810... .
+
+If a packet variation V_m satisfies E_m<=V_m^2, then
+
+  zeta(7) rational
+    ==> liminf_m log(1+V_m)/m
+        >= (3 log 2)/x_*
+        = 0.57905... .
+
+This improves the previous fixed-radii threshold
+(3/8)log(2)=0.25993... for V_m.
+
+Classification:
+  BX-07 ZETA7_OPTIMIZED_THREE_CIRCLE_ENERGY_OBSTRUCTION.
+The proof is complete on paper under the explicit holomorphy/inner
+estimate/outer H^2 hypotheses and the named Dirichlet-GRH input.
+It is a source-level formalization target only; no Lean verification
+is claimed.
+
+10.2 Exact mixed character Gram identity
+
+Let
+
+  Z_(m,chi)(s)
+    = -L'(s,chi)/L(s,chi)
+      - 1_(chi=chi_0)/(s-1),
+
+and let U_m(s) be the imprimitive correction. On the outer circle
+Gamma_R define the Hilbert space H_R=L^2(Gamma_R,dtheta/(2pi)).
+
+Define the synthesis operator
+
+  T_m : C^(widehat G_m) x C -> H_R,
+  T_m(c,d) = sum_(chi mod q_m) c_chi Z_(m,chi) + d U_m.
+
+Let
+
+  v_m = ((g_m(chi))_(chi mod q_m), 1),
+
+where
+
+  g_m(chi)
+    = (1/phi(q_m)) sum_(u in G_m)
+        e(a_m u/q_m) conjugate(chi(u)).
+
+Then the exact character decomposition gives
+
+  R_m|_(Gamma_R) = T_m v_m.
+
+Let G_m=T_m^*T_m be the positive semidefinite mixed Gram operator.
+Then
+
+  BOX:
+  E_(m,R) = <G_m v_m,v_m> = ||T_m v_m||_(H_R)^2.
+
+Finite Fourier Parseval gives
+
+  sum_chi |g_m(chi)|^2 = 1,
+  ||v_m||^2 = 2.
+
+This identity is exact. It is important not to replace the mixed
+quadratic form <G_m v_m,v_m> by the trace of G_m or by the sum of
+individual character norms: those are generally much larger and
+discard the cancellation encoded by the specific flat Fourier vector
+g_m.
+
+10.3 The precise subcritical WX-02 endpoint
+
+For R=1/4, the optimized rationality obstruction is
+
+  liminf log(1+E_m)/m >= 6 log(2)/x_*
+  under zeta(7) rationality.
+
+Thus the exact sufficient closure input is
+
+  WX-02A:
+    liminf_m log(1+<G_m v_m,v_m>)/m
+       < 6 log(2)/x_*.
+
+Equivalently, a sufficient packet variation statement is
+
+  WX-02B:
+    liminf_m log(1+||T_m v_m||_(H_(1/4)))/m
+       < 3 log(2)/x_*.
+
+The stronger historical condition V_m=exp(o(m)) still suffices,
+but is not necessary.
+
+A particularly useful coupled formulation is the following. Suppose
+a denominator-sensitive estimate supplies
+
+  log q_m <= kappa log(1/|delta_m|)+o(log(1/|delta_m|))
+
+and a flat-character HVR estimate supplies
+
+  E_(m,R) <= q_m^(R/2+o(1)).
+
+Then
+
+  log E_(m,R)
+    <= (R*kappa/2+o(1)) log(1/|delta_m|).
+
+This contradicts the rationality lower bound 2R/x_* provided
+
+  kappa < 4/x_* = 1.11385... .
+
+For R=1/4 this HVR estimate is
+
+  E_m <= q_m^(1/8+o(1)),
+  ||R_m||_(L^2(Gamma)) <= q_m^(1/16+o(1)).
+
+The denominator compression condition is essential. The lower
+rationality bound only says q_m >= 1/(B|delta_m|); it does not
+supply the upper bound with kappa<4/x_*.
+
+The existing determinant clearing denominator and the uniform
+Euler-seed clearing denominator are not known to meet this near-minimal
+primitive-denominator condition. WX-03 is therefore coupled to this
+version of WX-02.
+
+10.4 What GRH alone supplies, and why it does not close WX-02
+
+Under Dirichlet GRH, the standard individual-character estimate on
+the compact region Re(s)>=3/4, |Im(s)|<=1/4 is
+
+  |L'(s,chi)/L(s,chi)| <= C log(q_m+2)
+
+with an absolute constant after the principal pole is removed.
+Using only Parseval and Cauchy,
+
+  |sum_chi g_m(chi) Z_(m,chi)(s)|
+    <= (sum_chi |g_m(chi)|^2)^(1/2)
+       (sum_chi |Z_(m,chi)(s)|^2)^(1/2)
+    <= sqrt(phi(q_m)) C log(q_m+2).
+
+The imprimitive correction satisfies the elementary bound
+
+  |U_m(s)|
+    <= sum_(p|q_m) log(p)/(p^(3/4)-1)
+    <= C log(q_m+2).
+
+Thus the elementary characterwise GRH estimate yields only
+
+  ||R_m||_(L^2(Gamma)) <= C sqrt(q_m) log(q_m+2).
+
+A direct additive-twist treatment can improve this coarse estimate
+by splitting the summatory function at x=q_m and using the GRH
+progression error for x>=q_m; the resulting standard envelope is
+of q_m^(1/4) times logarithmic size on the radius-1/4 circle.
+Neither bound reaches the required q_m^(1/16+o(1)) packet norm
+in the coupled near-minimal-denominator regime.
+
+The failure is quantitative, not a missing manipulation of the
+Cayley transform. Individual GRH bounds do not control the specific
+mixed quadratic form strongly enough. The missing input is a
+genuine mean-square/cancellation estimate for the flat Fourier vector
+g_m, together with the primitive denominator compression.
+
+10.5 Connection to the existing AHVRPNT-only lift
+
+The existing note
+
+  Irrationality-snipa/AHVRPNT_ONLY_DIRICHLET_GRH_ANALYTIC_LIFT.txt
+
+proves on paper that the standing AHVRPNT_UNCONDITIONAL reconstruction
+hypothesis implies primitive Dirichlet GRH through the anchored
+real-L1-to-holomorphic lift. It also derives a uniform GRH prime-window
+estimate for growing moduli when the residue-class profile has the
+stated BV control.
+
+This can supply the zero-location/prime-window side of WX-02 under
+the explicitly admitted AHVRPNT hypothesis. It does NOT supply the
+flat-character mixed Gram estimate in 10.3. The growing-modulus
+prime-window estimate has a profile norm C_K and an error depending
+on C_K; a bound for that profile is an additional obligation.
+
+Likewise the existing sparse-pole/dense-energy note
+  Irrationality-snipa/AHVRPNT_ZETA7_SPARSE_POLE_DENSE_ENERGY.txt
+provides an exact characterwise valuation framework and a high-prime
+cost bound, but its low-band primitive-content margin remains open.
+It is not a proof of the mixed HVR circle bound.
+
+10.6 WX-02 status and exact next theorem
+
+WX-02 is not closed.
+
+The exact next theorem to prove is:
+
+  ZETA7_FLAT_CHARACTER_MIXED_HVR_BOUND:
+    for the actual rational determinant sequence and the actual
+    Fourier-flat coefficient vector g_m, prove a cofinal estimate
+    on the SAME circle Gamma_(1/4) for
+      <G_m v_m,v_m>,
+    strong enough to satisfy WX-02A.
+
+A promising sufficient subtarget, when paired with the WX-03
+primitive denominator recovery, is
+
+  <G_m v_m,v_m> <= q_m^(1/8+o(1))
+  and
+  log q_m <= kappa log(1/|delta_m|)+o(log(1/|delta_m|)),
+  for some kappa<4/x_*.
+
+The first estimate is a flat-character second-moment/Gram cancellation
+theorem; the second is actual primitive denominator compression.
+Neither follows from ordinary individual-character GRH estimates.
+The character vector must remain the exact Fourier transform of
+u -> e(a_m u/q_m); replacing it by an arbitrary unit vector loses
+the arithmetic structure.
+
+10.7 WX / BX classification update
+
+  BX-07:
+    ZETA7_OPTIMIZED_THREE_CIRCLE_ENERGY_OBSTRUCTION
+    Exact on-paper lemma; Lean verification pending.
+
+  WX-02:
+    ZETA7_FLAT_CHARACTER_MIXED_HVR_BOUND
+    Still open; now reduced to one explicit mixed Gram quadratic
+    estimate. It is coupled to WX-03 through the primitive denominator.
+
+  WX-03:
+    Actual primitive denominator/content recovery remains open and
+    supplies the near-minimal denominator control needed by the
+    strongest q_m-based HVR subtarget.
+
+No RH assumption is silently promoted. Under CX_DIRICHLET_GRH or
+the stronger explicit AX_UNIVERSAL_DEDEKIND_RH admission, the
+characterwise continuation is available, but WX-02 remains open.
+No Lean execution, worker assignment, or native evidence promotion
+is claimed by this supplement.
