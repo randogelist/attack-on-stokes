@@ -1,6 +1,6 @@
 STRONG KGRH FROM EXISTING RH-TYPE ADMISSIONS
 B-TIER RESEARCH DOSSIER
-Version: 1.1
+Version: 1.2
 Date: 2026-12-11
 Repository: randogelist/attack-on-stokes
 Branch: main
@@ -554,3 +554,306 @@ No KGRH RH-derivation Lean target is created or claimed in this
 B-Tier batch. No native worker is assigned.
 
 Remaining WX endpoints: 1
+
+======================================================================
+10. GAUSS-VECTOR MATRIX MEASURE AND OZI CRITICAL-RECEIVER ROUTE
+======================================================================
+
+This section develops a common-space construction from the exact
+finite Fourier identity and the existing FDSP2 / Herglotz architecture.
+It sharpens WX-01 but does not yet close it.
+
+10.1. Exact finite Fourier vector for the polynomial phase
+
+Fix k>=1, a modulus q>=2 and a residue a coprime to q.
+Let G_q=(Z/qZ)^* and let Xhat_q be its full character group.
+Put
+
+  f_(q,a)(u)=exp(2*pi*i*a*Q_k(u)/q),  u in G_q,
+
+  b_(q,a)(chi)
+    = phi(q)^(-1) sum_(u in G_q)
+         f_(q,a)(u) conjugate(chi(u)).
+
+Finite Fourier inversion and Parseval give
+
+  sum_(chi in Xhat_q) b_(q,a)(chi) chi(n)
+     = f_(q,a)(n),                     (n,q)=1,
+
+  sum_chi |b_(q,a)(chi)|^2 = 1.
+
+Choose the conjugate vector g_(q,a) according to the inner-product
+convention so that
+
+  g_(q,a)^* u_n = f_(q,a)(n),
+
+where u_n=(chi(n))_(chi in Xhat_q). For (n,q)>1, u_n=0.
+
+This is the same exact unit Gauss/Fourier vector used in the
+moving-rational-conductor expansion. No RH is used.
+
+10.2. Existing FDSP2 positive matrix measure: uniform contraction
+
+Use the existing FDSP2 coordinates
+
+  t_n=n^(-2),  p_c(n)=W_c(n)n^(-3),  1<=W_c(n)<=2,
+  u_n=(chi(n))_(chi in Xhat_q).
+
+Define
+
+  M_(q,c)=sum_(n>=1) p_c(n) u_n u_n^* delta_(t_n).
+
+This is a positive matrix-valued finite measure. For every Borel set E,
+
+  g_(q,a)^* M_(q,c)(E) g_(q,a)
+    =sum_(t_n in E, (n,q)=1) p_c(n)|f_(q,a)(n)|^2
+    <=2 sum_(n>=1)n^(-3)
+    =2 zeta(3).
+
+The same estimate holds for the trivial-character vector e_0.
+Consequently the cross-measure
+
+  nu_(q,a,c)=g_(q,a)^* M_(q,c) e_0
+
+has total variation
+
+  ||nu_(q,a,c)||_TV <=2 zeta(3),
+
+uniformly in q and a. Its Stieltjes/Herglotz transform therefore
+satisfies, for z outside [0,1],
+
+  |integral (t-z)^(-1) dnu_(q,a,c)(t)|
+     <= 2 zeta(3)/dist(z,[0,1]).
+
+Its moments are exactly
+
+  integral t^r dnu_(q,a,c)(t)
+    =sum_(n>=1,(n,q)=1)
+       W_c(n) exp(2*pi*i*a*Q_k(n)/q) n^(-(2r+3)).
+
+For q=2^P and Q(n)=n this specializes to the already derived
+dyadic packet
+
+  K_(P,k)(c)
+    =sum_(chi in X_P) g_(P,chi)L_(chi,k)(c)
+    =h_P^* A_(k-1)(c)h_0
+    =sum_(n odd) W_c(n)exp(2*pi*i*n/2^P)/n^(2k+1).
+
+The polynomial-phase formula above is its exact finite-Fourier
+generalization.
+
+10.3. AHVRPNT-adapted von Mangoldt matrix measure
+
+To match the logarithmic derivative rather than only the FDSP2
+Dirichlet moments, define a second positive matrix-valued measure:
+
+  M_q^Lambda
+    =sum_(n>=1,(n,q)=1)
+       Lambda(n)n^(-3) u_nu_n^* delta_(n^(-2)).
+
+It is finite because
+
+  C_Lambda:=sum_(n>=2)Lambda(n)n^(-3)<infinity.
+
+The same Gauss-vector argument gives
+
+  g_(q,a)^*M_q^Lambda(E)g_(q,a)<=C_Lambda,
+  e_0^*M_q^Lambda(E)e_0<=C_Lambda,
+
+and hence its cross-measure nu_(q,a)^Lambda has
+
+  ||nu_(q,a)^Lambda||_TV<=C_Lambda
+
+uniformly in q,a.
+
+For every r>=0,
+
+  integral t^r dnu_(q,a)^Lambda(t)
+    =sum_(n>=1,(n,q)=1)
+       Lambda(n)exp(2*pi*i*aQ_k(n)/q)n^(-(2r+3)).
+
+More generally, its fractional Mellin transform satisfies on Re(s)>1
+
+  MELLIN_(q,a)(s)
+    :=integral t^((s-3)/2)dnu_(q,a)^Lambda(t)
+     =sum_(n>=1,(n,q)=1)
+        Lambda(n)exp(2*pi*i*aQ_k(n)/q)n^(-s).
+
+Thus the exact rational-phase logarithmic derivative is the
+fractional Mellin transform of a uniformly bounded positive
+matrix-measure cross-channel.
+
+For a fixed progression modulus L, enlarge the character index
+to Xhat_q x Xhat_L and use the progression vector
+1_L=(1)_(eta mod L). Its norm is sqrt(phi(L),) a constant for
+the fixed-slice problem. The corresponding matrix coefficient
+selects n==1 mod L and gives the factor phi(L) after the
+normalization is fixed.
+
+The difference between the full von Mangoldt prime-power series
+and the KINGS prime-only logarithmic derivative is the m>=2
+prime-power sum. It is absolutely and locally uniformly
+convergent on Re(s)>1/2, since
+
+  sum_p sum_(m>=2) (log p)p^(-m sigma)
+    <=sum_p (log p)p^(-2 sigma)/(1-p^(-sigma))<infinity
+    for sigma>1/2.
+
+The omitted primes dividing q contribute a finite term which
+is locally bounded and tends to zero as q tends to infinity on
+each compact subset of Re(s)>1/2.
+
+10.4. The exact boundary obstruction
+
+The uniform total-variation estimate controls the Herglotz
+transform off [0,1] and the fractional Mellin transform where
+the latter is absolutely convergent. It does NOT control
+
+  integral t^((s-3)/2)dnu_(q,a)^Lambda(t)
+
+for 1/2<Re(s)<=1: the kernel is singular at t=0, where the
+support t_n=n^(-2) accumulates.
+
+This is precisely the continuation problem. Universal Dedekind
+RH gives entrywise holomorphic continuation of the quotient-
+character logarithmic derivatives, but does not by itself give
+a uniform bound for their selected Gauss-vector matrix
+coefficient.
+
+The new construction therefore supplies a canonical common
+matrix measure and an exact prime-power Mellin model, but the
+critical negative-fractional-moment estimate remains open.
+
+10.5. Exact relation to the OZI_UPSF second-order block
+
+Retain the frozen master data:
+
+  H = C oplus H_1 oplus H_2,
+  H_1=L2_0([0,1]x T^N),
+  H_2=ell2(N_0),
+
+  A_(X,H,T)(a,F,c)
+    =(a+S_X F) oplus (R_(X,H,T) W_(H,T)c),
+
+  G^(2)_(X,H,T)=W_(H,T)^*R_(X,H,T)^*R_(X,H,T)W_(H,T).
+
+The shell basis e_0,e_1,... has e_0 as the residual critical
+innovation and e_j as the disjoint iterated-log Ramanujan shells.
+The exact Gram defect decomposition is
+
+  G^(2)-I
+    =(W^*W-I)+W^*(R^*R-I)W.
+
+The finite OZI/NEG phase identity is
+
+  chi^NEG_(k,j)(p)
+    =exp(2*pi*i*g_k Q_j(p) zeta(2k+1)),
+  g_k=gcd((2k-1)!!,|n_k|),
+
+and
+
+  D_(3j,k)(p;0)-D_(3j-1,k)(p;0)=Q_j(p)zeta(2k+1).
+
+This is an exact first-order phase identity. The finite Fourier
+shell decomposition of the centered prime signal is also exact:
+
+  z_X(p)=N^(-1/2)(chi_p-m_X),
+
+  Gamma_X=||z_X||_2^2=1-|m_X|^2
+    =sum_(q|M_X,q>1)sum_(b in (Z/qZ)^*)
+       |R_X(q,b)|^2,
+
+  M_X=(X+1)!,
+
+  R_X(q,b)=(M_X N)^(-1/2)
+      sum_(p==1 mod L, p<=X)
+        (chi_p-m_X)exp(-2*pi*i*b*p/q).
+
+These are Parseval/Gram identities. They give a normalized
+phase-variance decomposition, not by themselves a square-root
+prime-discrepancy estimate or a local bound for the mixed
+zero-resolvent.
+
+The exact missing source map is now specified as follows.
+For each rational approximant (q,a), construct
+
+  J_(q,a,L): nu_(q,a,L)^Lambda
+       -> H_2=ell2(N_0)
+
+using the Ramanujan shell coordinates of the cross-measure.
+It must preserve the finite Fourier normalization, the
+progression projection, and the prime-power correction.
+
+Then prove that the critical receiver readout
+
+  R_(X,H,T) W_(H,T) J_(q,a,L)
+
+is the centered fractional Mellin transform of nu_(q,a,L),
+with the same normalization as the AHVRPNT zero-resolvent.
+The required estimate is
+
+  sup_j integral_U
+    |R_(q_j,a_j,L)^centered(s)|^2 dA(s)
+      <= C_(k,L,U)
+
+for every relatively compact U subset Re(s)>1/2.
+
+If this source identity is exact and the OZI second-order
+Gram isometry supplies a uniform bound on the image of the
+unit Gauss direction, then the required CT(k,L) follows.
+The OZI identity alone does not assert this embedding or the
+boundary estimate.
+
+10.6. Two explicit WX sub-endpoints
+
+WX-01A  AHVRPNT_MATRIX_HERGLotz_LIFT
+
+  Assemble the quotient-character AHVRPNT reconstructions into
+  one common positive matrix-valued zero-resolvent. Prove that
+  its Gauss/trivial cross-channel is the same cross-measure
+  constructed in 10.3, including principal, imprimitive,
+  archimedean and prime-power corrections. The result must
+  preserve the uniform Gauss-direction mass bound as q varies.
+
+WX-01B  OZI_CRITICAL_MELLIN_BOUNDARY_RECEIVER
+
+  Construct the exact source-space map J_(q,a,L) into the frozen
+  second-order Ramanujan shell space H_2 and prove that the
+  critical receiver W^*R^*RW controls the centered fractional
+  Mellin functional uniformly on compact subsets of Omega.
+
+  The required bound is directional; a full operator-norm
+  estimate is unnecessary.
+
+Together WX-01A and WX-01B imply CT(k,L), and therefore
+
+  AX_UNIVERSAL_DEDEKIND_RH + WX-01A + WX-01B
+    ==> KGRH_STRONG(k,L).
+
+No new conjectural input is introduced. Neither WX sub-endpoint
+is claimed closed by the finite Fourier or positive-measure
+identities alone.
+
+10.7. Revised endpoint register
+
+New paper-closed AX:
+  AX-08 FINITE_FOURIER_GAUSS_VECTOR_MATRIX_MEASURE.
+  AX-09 UNIFORM_TOTAL_VARIATION_AND_HERGlOTZ_BOUND.
+  AX-10 VON_MANGOLDT_FRACTIONAL_MELLIN_IDENTITY.
+  AX-11 KINGS_NEG_FDSP2_PHASE_AND_OZI_PARSEVAL_IDENTITIES.
+
+Active WX:
+  WX-01A AHVRPNT_MATRIX_HERGLotz_LIFT.
+  WX-01B OZI_CRITICAL_MELLIN_BOUNDARY_RECEIVER.
+
+The former single WX-01 is split into these two separately
+auditable mathematical obligations. The total active WX count
+is now 2.
+
+A-Tierability for full RH-derived Strong KGRH remains NOT READY.
+The direct one-CX factorial-KGRH irrationality theorem remains
+separate and is not used as an input here.
+
+No Lean execution, worker assignment, kernel verification,
+final certification, database admission or publication is claimed.
+
