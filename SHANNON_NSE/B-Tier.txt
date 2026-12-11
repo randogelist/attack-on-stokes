@@ -1,6 +1,6 @@
 SHANNON_NSE | EXTENSIVE B-TIER DERIVATION
 ===============================================================================
-Version: 1.0.0
+Version: 1.1.0
 Date: 2026-12-11
 Branch: main
 Scope: unforced incompressible NSE on T^3, positive viscosity, smooth mean-zero
@@ -61,6 +61,16 @@ SN33  IND_SCB_INFORMATION_OBSTRUCTION               CONDITIONAL
 SN34  MASTER_SHANNON_FINITE_INFORMATION_CLOSURE       EQUIV
 SN35  EXTERNAL_INTERFACES_AND_FORMALIZATION_PLAN      PLAN
 SN36  EVIDENCE_AND_SCOPE_BOUNDARY                    RECORD
+SN37  DETERMINISTIC_FINITE_OBSERVER_HORIZON             ANALYTIC
+SN38  UNCONDITIONAL_UNIFORM_LATE_INFORMATION_TAIL       ANALYTIC
+SN39  SINGLE_HORIZON_AND_COFINAL_INFORMATION_DICHOTOMY  EQUIV
+SN40  LOGARITHMIC_SHANNON_SINGULARITY_LOWER_BOUND        ANALYTIC
+SN41  FINITE_RANK_OBSERVER_RESIDUAL                     EXACT
+SN42  EXPLICIT_SHANNON_RESIDUAL_ADMISSION_TEST           RECEIVER
+SN43  EXISTENCE_OF_ONE_FINITE_CERTIFICATE_IFF_REGULARITY  EQUIV
+SN44  CONSTRUCTIVE_WITNESS_SEMANTICS_AND_NEW_AXIOM_FORM  AX / OPEN
+SN45  ONE_HORIZON_FIXED_LAW_TIGHTNESS                   EQUIV
+SN46  REFINED_MASTER_SHANNON_FINITE_INFORMATION_CLOSURE  EQUIV
 
 Dependency spine:
   SN01 -> SN02 -> SN03 -> SN04 -> SN05
@@ -76,6 +86,10 @@ Dependency spine:
   SN18 -> SN30; SN19 -> SN31; SN31 + explicit native interfaces -> SN32.
   SN18 + independent obstruction hypotheses -> SN33.
   SN19 + SN20 + SN22 -> SN34.
+  SN02 + SN15 + SN17 -> SN37 -> SN38 -> SN39.
+  SN15 + SN05 -> SN40.
+  SN37 + SN41 -> SN42; SN16 + SN42 -> SN43 -> SN44.
+  SN31 + SN39 -> SN45; SN34 + SN39 + SN43 -> SN46.
 
 Earlier discussion correspondence:
   GPE13-GPE17: SN09-SN12 (fixed-datum finiteness dilation).
@@ -101,7 +115,7 @@ including conjugate pairs. No extra factor of two is introduced.
 
 Homogeneous norms:
   ||v||_s^2 = sum_k kappa_k^(2s) |vhat(k)|^2.
-In particular, ||A^(3/4)v||_2^2 = ||v||_(3/2)^2.
+In particular, ||A^(3/4)v||_L2^2 = ||v||_(3/2)^2.
 The dimensionless spectral order is ell_k = kappa_k/kappa_0 = |k| >= 1.
 The notation kappa_0 is a reference fundamental frequency, not the
 eigenvalue of the excluded zero Fourier mode.
@@ -403,7 +417,7 @@ of Galerkin rank, give
   ||v||_L6 <= C||v||_1,
   ||grad v||_L3 <= C||v||_(3/2),
   ||v||_L3 <= C||v||_(1/2),
-  ||grad v||_L6 <= C||Av||_2.
+  ||grad v||_L6 <= C||Av||_L2.
 In the following estimates || . ||_2 with subscript L2 is the Lebesgue norm;
 || . ||_s denotes homogeneous Sobolev norm. In particular ||Av||_L2=||v||_2
 in Sobolev notation. We spell out L2 where ambiguity is possible.
@@ -959,6 +973,475 @@ Principal mathematical limitations:
     require their own interfaces and proofs;
   - universal Shannon admission is equivalent to the open 3D periodic
     regularity target. No unconditional solution of NSE_B is asserted.
+
+
+===============================================================================
+IX. REVISION 1.1: FINITE OBSERVER HORIZON AND SINGLE-RANK CERTIFICATE
+===============================================================================
+
+SN37. DETERMINISTIC_FINITE_OBSERVER_HORIZON
+-------------------------------------------------------------------------------
+This strengthens SN17-SN20: a uniform global-in-time entropy estimate is
+not required as an independent input. For every fixed datum one can specify
+a finite observation horizon from energy and viscosity alone.
+
+Fix constants as follows. SN17 gives a positive H^1 threshold epsilon_nu
+such that for ||v||_1 <= epsilon_nu the enstrophy inequality absorbs the
+nonlinearity. Choose a constant C_B>0 for the critical product estimate
+  ||B(v,w)||_(-1/2) <= C_B ||v||_1 ||w||_1.                 (P)
+Indeed, against a solenoidal test z in H^(1/2),
+  |<B(v,w),z>| <= ||v||_L6 ||grad w||_L2 ||z||_L3
+                 <= C_B ||v||_1 ||w||_1 ||z||_(1/2).
+Mean-zero periodic Sobolev embeddings and the Leray projection justify this
+bound uniformly in the Galerkin rank. Put
+  b_nu = nu/(4 C_B),
+  e_nu = min(epsilon_nu/2, sqrt(kappa_0) b_nu/4).
+These thresholds depend on nu and the calibrated domain only.
+
+Define log_+(x)=max(0,log x) for x>0 and log_+(0)=0. Set
+  delta = 1/(nu kappa_0^2),
+  t_d(a) = log_+(2 kappa_0^2 H0/e_nu^2)/(2 nu kappa_0^2),
+  T_*(a) = t_d(a)+delta.
+This is a deterministic finite horizon with logarithmic dependence on the
+initial kinetic-energy budget above the small-data scale.
+
+For every N, SN02 gives
+  integral_(t_d)^(T_*) ||u_N||_1^2 dt
+      <= H_N(t_d)/nu
+      <= H0 exp(-2 nu kappa_0^2 t_d)/nu.
+Divide by delta. The mean is at most e_nu^2/2. Hence there exists an interior
+time s_N in (t_d,T_*) with ||u_N(s_N)||_1 < e_nu.
+The restart estimate SN17 applies without any continuum regularity assumption,
+and implies
+  forall N, forall t>=T_*:
+      ||u_N(t)||_1 <= e_nu,
+      ||u_N(t)||_(1/2) <= b_nu/4.
+This is an unconditional bound for the actual canonical Galerkin solutions.
+
+The same argument applies to the maximal continuum solution whenever it
+survives up to T_*, including the half-open interval if T_max=T_*.
+The small slice then forces global continuation. Therefore
+  T_max(a)<infty => T_max(a)<T_*(a).
+For a global datum, the continuum solution also satisfies the two smallness
+bounds for every t>=T_*.
+
+The intermediate small slices s_N need not converge, and no convergence
+of u_N at or beyond a singularity is used. In particular, unconditional
+late Galerkin smallness does not rule out a preterminal singularity of the
+continuum solution. All possible regularity obstruction is located before
+this explicitly finite horizon.
+
+SN38. UNCONDITIONAL_UNIFORM_LATE_INFORMATION_TAIL
+-------------------------------------------------------------------------------
+For t>=T_*, write Y_N(t)=||u_N(t)||_1^2. The absorbed enstrophy inequality is
+  Y_N' + nu||Au_N||_L2^2 <= 0.
+Poincare gives ||Au_N||_L2^2 >= kappa_0^2 Y_N, hence
+  Y_N(t) <= e_nu^2 exp[-nu kappa_0^2(t-T_*)].
+Integrating the enstrophy inequality from T>=T_* to infinity gives
+  integral_T^infty ||Au_N||_L2^2 dt <= Y_N(T)/nu.
+Using kappa^3<=kappa_0^(-1) kappa^4:
+  0<=F_(N,infty)-F_(N,T)
+     <= e_nu^2/(nu kappa_0) exp[-nu kappa_0^2(T-T_*)].       (1)
+
+For nonzero a, convert by SN05 to obtain
+  0<=S_(N,infty)-S_(N,T)
+     <= e_nu^2/(kappa_0^2 H0) exp[-nu kappa_0^2(T-T_*)].      (2)
+The zero datum has zero information and is excluded from divisions by H0.
+The estimate is uniform over all ranks and uses only the unconditional
+finite-rank energy law and small-data absorption.
+
+This also gives the corresponding continuum tail on the regular branch.
+Thus the obstruction to finite information cannot lie in the late-time
+tail of the unforced periodic dynamics. It is an early finite-horizon
+uniformity problem, not an infinite-time accumulation problem.
+
+SN39. SINGLE_HORIZON_AND_COFINAL_INFORMATION_DICHOTOMY
+-------------------------------------------------------------------------------
+Define the finite-horizon observable
+  s_N(a) = S_(N,T_*(a))(a).
+SN38 and SN19 immediately yield
+  T_max(a)=infty iff sup_N s_N(a)<infty.                     (3)
+In fact the full sequence has a limit in the extended nonnegative reals.
+
+Case R: if T_max=infty, preterminal Galerkin convergence SN16 at T_*
+gives
+  s_N(a) -> S_(T_*)(a) <infty.
+SN16 at any larger finite time, followed by the uniform tail estimate
+SN38, proves
+  F_(N,infty)(a) -> F(a),
+  S_(N,infty)(a) -> S(a).
+For example, split the difference at T>=T_*; the two tails are bounded
+by (1) and the finite-time difference tends to zero. Send T to infinity.
+
+Case S: if T_max<infty, SN15 gives F(a)=infty and SN37 gives T_max<T_*.
+For any L>0 choose t<T_max with F_(t)(a)>L. SN16 gives
+F_(N,t)(a)>L eventually (or choose a strict margin). Monotonicity in time
+then gives F_(N,T_*)>L eventually. As L was arbitrary,
+  lim_(N->infty) F_(N,T_*)(a)=infty,
+  lim_(N->infty) s_N(a)=infty,
+  lim_(N->infty) S_(N,infty)(a)=infty.
+
+Consequently, for every smooth datum,
+  lim_(N->infty) S_(N,infty)(a)=S(a) in [0,infty],           (4)
+and
+  T_max(a)=infty
+    iff liminf_(N->infty) s_N(a)<infty
+    iff there exists one increasing unbounded sequence N_j
+        with sup_j s_(N_j)(a)<infty.                        (5)
+
+In fact ANY such cofinal sequence suffices. If the datum is singular,
+every increasing unbounded sequence diverges in information. There are
+no bounded-rank subsequences escaping the obstruction.
+For a fixed arbitrary T>0, the same proof yields:
+  if T<T_max, F_(N,T) -> integral_0^T ||u||_(3/2)^2;
+  if T>=T_max and T_max<infty, F_(N,T) -> infinity.
+No monotonicity in N is assumed, and these statements concern scalar action,
+not convergence of physical fields beyond a singularity.
+
+The canonical axiom SN29 can now be represented as the single-horizon law
+  AX_GGH_SHANNON_ONE_HORIZON(nu):
+    forall a in X, liminf_N H_2(W_(a,N,T_*)|K_(a,N,T_*))<infty.
+This is exactly equivalent to the original uniform axiom. It is still open.
+
+SN40. LOGARITHMIC_SHANNON_SINGULARITY_LOWER_BOUND
+-------------------------------------------------------------------------------
+The local H^1 estimate in SN15 and the classical local strong construction
+supply a uniform restart lifespan
+  L(v) >= c_L nu^3 / ||v||_1^4
+for a universal positive calibrated constant c_L (zero datum is global).
+This lifespan is obtained from the cubic enstrophy differential bound;
+it is an explicit classical local-theory dependency.
+
+Suppose T_max<infty and put Y(t)=||u(t)||_1^2>0. A restart at any t<T_max
+cannot have a guaranteed lifespan larger than T_max-t. Thus
+  Y(t) >= sqrt[c_L nu^3/(T_max-t)].                          (6)
+For any fixed s<t<T_max, SN15 integrated from s gives
+  Y(t) <= Y(s) exp[(C_1/nu) integral_s^t ||u||_(3/2)^2].
+Taking logarithms and using (6),
+  integral_s^t ||u||_(3/2)^2 dt'
+    >= (nu/(2 C_1))
+        [log(c_L nu^3/((T_max-t) Y(s)^2))]_+.                (7)
+Here [x]_+=max(x,0). Nonnegativity of the action justifies taking the
+positive part.
+
+For a nonzero datum its exact temporal information is
+  S_(t)(a)=nu/(kappa_0 H0) integral_0^t ||u||_(3/2)^2.
+Consequently
+  S_(t)(a)-S_(s)(a)
+    >= nu^2/(2 C_1 kappa_0 H0)
+        [log(c_L nu^3/((T_max-t)Y(s)^2))]_+.                (8)
+
+An actual finite-time singularity therefore forces at least logarithmic
+divergence of the cumulative conditional Shannon information as physical
+time approaches T_max. This is stronger than the qualitative statement
+of infinite terminal entropy. It supplies neither an upper bound nor a
+pointwise lower bound on each derivative of the information.
+
+In particular, an observer law asserting
+  S_(t)(a) = o(log(1/(T_max-t))) as t up to T_max<infty
+for every prospective singular solution would exclude finite lifespan.
+Such a law has not been derived. The logarithm in (8) itself has a
+dimensionless argument; an asymptotic log(1/(T_max-t)) may equivalently
+use any fixed positive reference time in its numerator.
+
+SN41. FINITE_RANK_OBSERVER_RESIDUAL
+-------------------------------------------------------------------------------
+We now replace a witness consisting of bounds at every rank and time by
+one finite-rank a posteriori certificate.
+
+Let v=u_N on [0,T], where T>=T_*(a) is a fixed finite horizon, and extend
+v by zero on unrepresented Fourier modes. Define the residual of the
+FULL projected PDE (not merely the Galerkin equation)
+  r_N(t) = partial_t v + nu A v + B(v,v)
+         = (I-P_N)B(v,v).
+This is a known finite-frequency function: B(v,v) has Fourier support
+in |k|<=2N, with Leray projection preserving that support.
+Its critical forcing action is
+  R_N(T)=integral_0^T ||r_N||_(-1/2)^2 dt.
+The exact initial mismatch is
+  d_N^2=||(I-P_N)a||_(1/2)^2.
+Both R_N(T) and d_N^2 are finite. The initial tail must be rigorously
+bounded from the supplied data; an unverified truncation is insufficient.
+
+Let u be the actual maximal smooth solution and w=u-v before its maximal
+time. Then
+  w' + nu Aw + B(v,w)+B(w,v)+B(w,w) = -r_N,
+  w(0)=(I-P_N)a.
+Set X_w=||w||_(1/2)^2, Y_w=||w||_(3/2)^2.
+The critical energy identity and (P) in SN37, combined with
+  ||w||_1 <= X_w^(1/4) Y_w^(1/4),
+give
+  (1/2)X_w' + nu Y_w
+    <= 2 C_B ||v||_1 X_w^(1/4)Y_w^(3/4)
+       + C_B sqrt(X_w)Y_w + ||r_N||_(-1/2) sqrt(Y_w).
+
+On the bootstrap region sqrt(X_w)<=b_nu=nu/(4 C_B), the self interaction
+is absorbed at cost (nu/4)Y_w. Young's inequality bounds the mixed term by
+  (nu/4)Y_w + 108 C_B^4 nu^(-3)||v||_1^4 X_w
+and the residual term by
+  (nu/4)Y_w + nu^(-1)||r_N||_(-1/2)^2.
+For the mixed estimate one may use
+  c y^(3/4) <= epsilon y + 27 c^4/(256 epsilon^3)
+with c=2 C_B||v||_1 X_w^(1/4) and epsilon=nu/4.
+After multiplication by two:
+  X_w' + (nu/2)Y_w
+    <= C_m nu^(-3)||v||_1^4 X_w
+       + (2/nu)||r_N||_(-1/2)^2,                          (9)
+where C_m=216 C_B^4 is admissible for this normalization.
+
+This estimate uses the actual reference trajectory, not its assumed
+regularity as a continuum solution. The forcing term is fully explicit.
+All calculations take place on regular preterminal intervals of u.
+
+SN42. EXPLICIT_SHANNON_RESIDUAL_ADMISSION_TEST
+-------------------------------------------------------------------------------
+Define
+  A_c=||a||_(1/2),
+  F_N=F_(N,T)(a),
+  B_N=A_c+C_B F_N.
+We claim that sup_[0,T]||v||_(1/2)<=B_N. Indeed, (P) gives
+  (1/2)d/dt ||v||_(1/2)^2 + nu||v||_(3/2)^2
+    <= C_B||v||_(1/2)||v||_(3/2)^2.
+Dividing by ||v||_(1/2) where positive yields
+  d/dt ||v||_(1/2) <= C_B||v||_(3/2)^2.
+A nonzero finite-dimensional trajectory cannot meet zero at a finite
+time by local ODE uniqueness in both time directions; the zero trajectory
+is immediate. Integration proves the bound B_N. Interpolation gives
+  integral_0^T ||v||_1^4 dt
+    <= B_N^2 F_N.
+By SN05, for a!=0 the only trajectory action in B_N^2 F_N is precisely
+  F_N=(kappa_0 H0/nu) H_2(W_(a,N,T)|K_(a,N,T)).
+
+Define the nonnegative finite observable
+  E_N(a,T) =
+     [d_N^2+(2/nu)R_N(T)] *
+     exp[C_m nu^(-3)(A_c+C_B F_N)^2 F_N].                  (10)
+
+The proposed FINITE OBSERVER CERTIFICATE is the strict inequality
+  E_N(a,T) < b_nu^2/4,    T>=T_*(a).                       (11)
+
+Proof of sufficiency.
+At t=0 inequality (11) gives ||w(0)||_(1/2)<b_nu/2. On the bootstrap
+region, Gronwall applied to (9) yields X_w(t)<=E_N(a,T).
+This excludes a first exit from sqrt(X_w)<=b_nu by continuity.
+Integrating (9) also gives
+  integral_0^t Y_w dt'
+     <= (2/nu) [d_N^2+(2/nu)R_N(T)
+             + C_m nu^(-3) B_N^2 F_N E_N(a,T)]
+for all t<min(T,T_max). The exact constant is not important for finiteness.
+Together with the finite F_N, this bounds the critical action of u=v+w
+through every such t by a constant independent of t.
+
+If T_max<=T, the bound would give F(a)<infty, contradicting SN15.
+Therefore the actual continuum solution reaches T and is smooth there.
+SN37 guarantees ||v(T)||_(1/2)<=b_nu/4. Hence
+  ||u(T)||_(1/2) <= ||v(T)||_(1/2)+||w(T)||_(1/2)
+                   < 3 b_nu/4.
+
+For completeness, critical-small smooth data with norm <b_nu are globally
+regular: the critical energy inequality just used absorbs its nonlinearity
+while the norm remains below b_nu, giving a nonincreasing critical norm and
+finite subsequent critical action. Continuity and SN15 extend it globally.
+Thus the solution from a is global. No unknown target evolution has been
+used in computing (10).
+
+A certificate may use rigorously proved upper bounds on d_N, R_N(T), F_N
+and A_c, and safe calibrated lower bounds on the thresholds. If the resulting
+upper bound on E_N satisfies (11), the same conclusion follows.
+The finite-rank certificate is constructive in this precise a posteriori
+sense, not an unconditional guarantee that an arbitrary datum has one.
+
+SN43. EXISTENCE_OF_ONE_FINITE_CERTIFICATE_IFF_REGULARITY
+-------------------------------------------------------------------------------
+Fix T=T_*(a), or any finite larger T chosen using SN37.
+We prove the reverse direction of SN42 without additional conjectures.
+
+Suppose T_max(a)=infty. By SN16,
+  v=u_N -> u in C([0,T];H^1) intersect L^2(0,T;H^2).
+Thus F_N is uniformly bounded. Also d_N->0 by Fourier convergence.
+To handle the residual, use
+  r_N=(I-P_N)[B(v,v)-B(u,u)] + (I-P_N)B(u,u).
+The first term tends to zero in L^2(0,T;H^(-1/2)) by (P):
+  ||B(v,v)-B(u,u)||_(-1/2)
+    <= C_B(||v||_1+||u||_1)||v-u||_1.
+The second term tends to zero in the same norm by strong spectral
+projection convergence and dominated convergence on the finite interval.
+Hence R_N(T)->0. The exponential in (10) is uniformly bounded because
+A_c is fixed and F_N is bounded. It follows that
+  E_N(a,T)->0.
+For all sufficiently large N, condition (11) holds.
+
+Combining this with SN42 gives the exact equivalence
+  T_max(a)=infty
+    iff exists N>=1: E_N(a,T_*(a))<b_nu^2/4
+    iff exists N0 forall N>=N0: E_N(a,T_*(a))<b_nu^2/4.     (12)
+The zero datum satisfies every certificate with E_N=0, taking all
+entropy/action normalizations by the zero convention.
+
+The singular branch satisfies the opposite statement:
+  T_max(a)<infty
+    => forall N, E_N(a,T_*(a))>=b_nu^2/4.
+Write q_N=d_N^2+(2/nu)R_N(T_*). On this branch q_N>0 for every N.
+Equation (10) yields the residual-information obstruction
+  C_m nu^(-3)(A_c+C_B F_N)^2 F_N
+    >= [log(b_nu^2/(4 q_N))]_+.                           (13)
+This quantifies the cost of a small residual near a genuine singular
+datum, but it does not assert that q_N tends to zero through a singularity.
+
+SN44. CONSTRUCTIVE_WITNESS_SEMANTICS_AND_NEW_AXIOM_NORMAL_FORM
+-------------------------------------------------------------------------------
+The universal Shannon admission can now be given a finite witness form:
+  AX_GGH_SHANNON_FINITE_OBSERVER(nu):
+    forall a in X, exists N>=1,
+       E_N(a,T_*(a))<b_nu^2/4.
+
+SN43 proves
+  AX_GGH_SHANNON_FINITE_OBSERVER(nu)
+     <=> AX_GGH_SHANNON_ADMISSION(nu)
+     <=> NSE_B^T3(nu).
+This is an equivalent normal form of the existing axiom, not a second
+independent universal assumption.
+
+The witness consists of one finite-dimensional trajectory on one finite
+time interval, with the following analytically validated quantities:
+  - its exact initial projection and a critical norm tail bound for a;
+  - a bound on its conditional Shannon information (or equivalent action);
+  - a bound on its full projected NSE residual;
+  - verification of the strict inequality (11).
+The small terminal norm is automatic by SN37 if the reference is the
+exact canonical Galerkin trajectory. If an approximate numerical trajectory
+is substituted, its full residual including time-integration and projection
+error and its terminal critical norm must both be bounded directly.
+The automatic Galerkin terminal bound cannot be applied to an arbitrary
+approximate path without verification.
+
+For effectively presented smooth data with computable initial norm/tail
+bounds, effective positive viscosity and explicit Sobolev constants, the
+finite-dimensional ODE can in principle be enclosed by validated numerical
+integration on a finite rational horizon above T_*. A strict certificate
+has a positive margin, so sufficiently accurate upper enclosures can
+recognize it. An exhaustive search over finite ranks with convergent
+validated enclosures is a theoretical semidecision procedure for regularity
+under those effective-data hypotheses. It is not a decision procedure for
+singularity, nor a computability claim about arbitrary smooth data.
+
+No validated integrator, numerical certificate, native compiler or
+remote numerical worker is executed or implemented in this dossier.
+The proof is analytical. A finite list of approximate observations
+without certified bounds is not the witness.
+
+===============================================================================
+X. FIXED-LAW REFINEMENT AND EXTENDED MASTER CAPSTONE
+===============================================================================
+
+SN45. ONE_HORIZON_FIXED_LAW_TIGHTNESS
+-------------------------------------------------------------------------------
+Use the fixed Borel probability law mu of SN31. For fixed viscosity,
+T_*(a) is Borel (indeed continuous as a function of H0 with the given
+log_+ convention). The scalar finite-rank ODE action at this datum-dependent
+time is measurable by continuous dependence and evaluation; the zero
+normalization is specified separately. Thus s_N(a) in SN39 is measurable.
+
+Let s_*(a)=lim_N s_N(a) in [0,infty], which exists by SN39.
+Then
+  {s_*<infty} = REGULAR_nu.
+For any B>0, use the bounded continuous extended function
+  f_B(s)= B/(B+s),   f_B(infty)=0.
+Dominated convergence at fixed B, followed by monotone convergence in B,
+proves the exact physical full-mass formula
+  mu(REGULAR_nu)
+    = lim_(B->infty) lim_(N->infty) integral f_B(s_N(a)) dmu(a).       (14)
+The complementary exceptional measure mass is
+  mu(nonregular)
+    = lim_(B->infty) lim_(N->infty)
+          integral s_N(a)/(B+s_N(a)) dmu(a).                         (15)
+These smooth bounded tests avoid threshold atoms and do not require
+integrable entropy moments.
+
+An additional equivalence specific to this NSE sequence is
+  mu(REGULAR_nu)=1
+    iff lim_(B->infty) sup_N mu(s_N>B)=0
+    iff some cofinal increasing rank sequence N_j is tight:
+           lim_(B->infty) sup_j mu(s_(N_j)>B)=0.                     (16)
+
+Proof of the first forward direction: on the regular branch the full
+sequence s_N is bounded pointwise, so M(a)=sup_N s_N(a) is finite almost
+surely. Therefore mu(M>B)->0, which bounds every individual marginal tail.
+The first reverse direction and the cofinal reverse direction follow
+from the singular-branch divergence in SN39: for any finite B,
+  1_(nonregular)(a) <= liminf_j 1_(s_(N_j)>B)(a).
+Fatou gives
+  mu(nonregular) <= liminf_j mu(s_(N_j)>B).
+Tightness of that one cofinal sequence forces the right-hand side to
+approach zero. This argument would not be valid for arbitrary sequences
+of random variables lacking the regular/singular divergence dichotomy.
+
+In particular, a uniform moment bound on a cofinal subsequence,
+  sup_j integral s_(N_j) dmu <infty,
+is sufficient by Markov, but not necessary for the tightness equivalence.
+The prescribed law remains fixed before the horizon functional, nu, or
+rank varies. No Gaussian estimate is supplied.
+
+Equation (16) gives a sharper single-cell QUANTUM_EXCLUSION receiver:
+the fixed-law physical zero-defect input can be supplied by ordinary
+one-rank marginal entropy tightness on any cofinal subsequence at the
+finite observer horizon. A null selected-representation gap and every
+other dimension/domain cell remain separate MMSM obligations.
+
+SN46. REFINED_MASTER_SHANNON_FINITE_INFORMATION_CLOSURE
+-------------------------------------------------------------------------------
+Preserve the theorem name GGH_SHANNON_FINITE_INFORMATION_CLOSURE.
+SN34 remains in force. The revised exact per-datum equivalences add:
+
+  (9)  sup_N H_2(W_(a,N,T_*)|K_(a,N,T_*))<infty;
+  (10) liminf_N H_2(W_(a,N,T_*)|K_(a,N,T_*))<infty;
+  (11) a bounded information subsequence at unbounded Galerkin ranks;
+  (12) one finite-rank observer residual witness:
+         exists N, E_N(a,T_*)<b_nu^2/4;
+  (13) eventual validity of that residual witness at all large ranks.
+
+In addition, unconditional properties are now available:
+  - a deterministic finite horizon T_*(a) containing any possible
+    finite maximal-lifespan obstruction strictly in its interior;
+  - exponential uniform Galerkin information tails after that horizon;
+  - extended-real convergence of the total Galerkin entropy to the
+    maximal continuum entropy, including infinity on the singular branch;
+  - at least logarithmic physical-time entropy divergence on any
+    actual finite-lifespan solution.
+
+Universal closure thus has the single exact existential normal form
+  forall a in C^infty_(sigma,0)(T^3), exists N>=1:
+     [||(I-P_N)a||_(1/2)^2 + (2/nu)R_N(T_*)]
+       * exp[C_m nu^(-3)(A_c+C_B F_(N,T_*))^2 F_(N,T_*)]
+     < nu^2/(64 C_B^2).
+
+Here F_(N,T_*) is the exact normalized Shannon observable from SN05
+up to its explicit dimensional prefactor. The residual is the true
+unprojected nonlinear error of the same finite-rank path. There is no
+unknown solution at a different viscosity, no radial change of the
+initial datum, and no replacement of the physical equation.
+
+The exact finite witness equivalence is a B-Tier analytical theorem
+candidate. Proving that such a witness exists for EVERY smooth datum
+remains equivalent to the open 3D periodic regularity problem. The
+fixed-law version SN45 is a separate weaker physical probability-one
+receiver, not proof of the all-cell MMSM target.
+
+Revision 1.1 review boundary:
+  SN37-SN46 use only the classical local/energy/Sobolev dependencies
+  already explicit in SN15-SN17, and the proof of (P) supplied here.
+  The quantitative local-lifetime constant c_L in SN40 must be obtained
+  from a compatible native local strong-solution construction for formal
+  implementation. C_B and epsilon_nu must likewise be calibrated in
+  the exact domain and norm convention; no arbitrary numerical values
+  have been substituted for those constants.
+  The finite certificate theorem does not require the logarithmic lower
+  bound SN40; it follows independently from SN37 and SN41-SN43.
+  These additions do not silently assert a native selected GGH interface,
+  a general-domain PDE theorem, physical entropy law, or universal
+  existence of a finite observer witness.
+  No Lean/Lake/kernel run or compiler submission, evidence promotion,
+  explicit hashing, workflow pin change, or project goal change occurred.
 
 END OF B-TIER DOSSIER
 ===============================================================================
