@@ -46,7 +46,7 @@ theorem phase_one_on_progression
     (k L n : ℕ) (hL : 2 ≤ L) (r : ℚ)
     (hr : AttackOnZeta.oddZeta k = (r : ℝ))
     (hqL : r.den ∣ L)
-    (hprime : n.Prime) (hclass : (n : ZMod L) = 1) :
+    (hclass : (n : ZMod L) = 1) :
     kingsPhase k n = 1 := by
   letI : NeZero L := ⟨by omega⟩
   have hLdiv : L ∣ n - 1 :=
@@ -80,7 +80,7 @@ theorem kingsPrimeSeries_eq_real_of_rat
     · by_cases hclass : (n : ZMod L) = 1
       · have hphase :
             kingsPhase k n = 1 :=
-          phase_one_on_progression k L n hL r hr hqL hprime hclass
+          phase_one_on_progression k L n hL r hr hqL hclass
         have hlog : Complex.log (n : ℂ) = (Real.log (n : ℝ) : ℂ) :=
           (Complex.ofReal_log (Nat.cast_nonneg n)).symm
         have hvm :
