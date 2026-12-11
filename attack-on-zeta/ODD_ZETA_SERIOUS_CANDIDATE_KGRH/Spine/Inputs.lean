@@ -135,7 +135,7 @@ theorem primeSeries_summable
     have hres := hbase.indicator
       {n : ℕ | (n : ZMod L) = 1}
     have hprime := hres.indicator {n : ℕ | n.Prime}
-    simpa [progressionPrimeWeight,
+    simpa [LSeries.term_def, progressionPrimeWeight,
       ArithmeticFunction.vonMangoldt.residueClass] using hprime
   have habsc' :
       LSeries.abscissaOfAbsConv
