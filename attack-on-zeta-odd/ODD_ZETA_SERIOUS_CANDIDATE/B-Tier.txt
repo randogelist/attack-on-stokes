@@ -1390,6 +1390,36 @@ BX24  UNIVERSAL_DYADIC_HVR_PACKET_RECEIVER
     certified HVR source theorem.
 
 
+
+
+BX25  DYADIC_GAUSS_DIRECTION_GRAM_IDENTITY
+------------------------------------------
+
+  Complete exact identity:
+    The circle energy E_P differs by a uniformly bounded L2 correction
+    from the Gauss-vector quadratic form g_P^* G_P g_P, where G_P is
+    the Gram matrix of the character logarithmic derivatives on the
+    radius-1/4 circle.
+
+  Formalization status:
+    Awaiting Lean verification of the finite character expansion,
+    circle inner-product identity, and uniform correction bound.
+
+BX26  CHARACTERWISE_SQRT_PHI_LOSS
+---------------------------------
+
+  Complete exact estimate:
+    Individual bounds ||Z_(P,chi)||_2<=A_P imply only
+      ||sum_chi g_(P,chi) Z_(P,chi)||_2
+        <= 2^((P-1)/2) A_P.
+    Thus characterwise AHVR bounds alone do not yield the required
+    subexponential Gauss-direction Gram estimate.
+
+  Formalization status:
+    Awaiting Lean verification. This is an exact obstruction lemma,
+    not a negative result about a stronger common HVR input.
+
+
 ======================================================================
 16. DEPENDENCY AND CLAIM POLICY
 ======================================================================
@@ -1430,6 +1460,8 @@ The following statements are forbidden unless a matching proof is added:
   * AHVR/QQRH => KGRH_WEAK without an exact theorem;
   * AHVRPNT individual character estimates => the dyadic Gauss-vector
     packet without an exact cross-character Gram readout;
+  * GP matrix positivity => the actual circle Gram G_P without the
+    exact prime-power/Mellin intertwiner;
   * Ball-Rivoal => individual irrationality of every odd zeta value;
   * GP phase-dispersion => odd-zeta irrationality;
   * source preparation => Lean verification;
@@ -2282,6 +2314,116 @@ the research task.
 
 This is the preferred WX01 construction target. It does not assume
 odd-zeta irrationality, KGRH-W, or the target-equivalent OZI limit.
+
+
+
+----------------------------------------------------------------------
+24.5. Exact Gauss-direction Gram compression
+----------------------------------------------------------------------
+
+For each character chi modulo 2^P put
+
+  Z_(P,chi)(s) := -L'(s,chi)/L(s,chi),
+
+and equip their restrictions to the circle |s-1|=1/4 with the
+normalized L2 inner product. Define the positive semidefinite Gram
+matrix
+
+  G_P(chi,psi)
+    := (1/(2*pi)) integral_0^(2*pi)
+         Z_(P,chi)(1+(1/4)e^(i theta))
+         conjugate(Z_(P,psi)(1+(1/4)e^(i theta))) dtheta.
+
+Then the exact character expansion of Section 24.2 gives
+
+  R_P = sum_chi g_(P,chi) Z_(P,chi) + U_P,
+
+and hence
+
+  sqrt(E_P)
+    = || sum_chi g_(P,chi) Z_(P,chi) + U_P ||_2.
+
+The correction is uniformly bounded because Re(s)>=3/4 on the
+circle and
+
+  |U_P(s)|
+    <= log(2) * sum_{j>=1} 2^(-3j/4)
+    =: C_U < infinity.
+
+Therefore
+
+  | sqrt(E_P) - sqrt(g_P^* G_P g_P) | <= C_U.        (24.5)
+
+The exact minimal HVR target is consequently
+
+  log(1 + g_P^* G_P g_P) = o(P)
+
+along the primes P.
+
+A sufficient, stronger target is
+
+  ||G_P||_op = exp(o(P)).
+
+Since ||g_P||_2=1, this operator bound implies the required
+Gauss-direction bound.
+
+The existing AHVR source gives a separate CharacterWitness for each
+primitive character. If one has only individual circle bounds
+||Z_(P,chi)||_2 <= A_P, then
+
+  ||sum_chi g_(P,chi) Z_(P,chi)||_2
+    <= sum_chi |g_(P,chi)| A_P
+    <= sqrt(phi(2^P)) A_P
+    = 2^((P-1)/2) A_P.
+
+This is the critical exponential loss. Separate characterwise bounds
+do not establish (24.5) with subexponential growth. A common
+cross-character Gram estimate, or a direct bound in the single
+Gauss direction g_P, is necessary.
+
+The GP character-resolved matrix measure is a candidate source for
+such cross terms, but its existing discrete FDSP2 moments are not
+definitionally the circle Gram G_P. The continuous sech-GP measure
+is also distinct. Their exact intertwining with G_P remains open.
+
+----------------------------------------------------------------------
+24.6. Source-level construction target for WX01
+----------------------------------------------------------------------
+
+Construct a common Hilbert space H_P and a coherent resolvent map
+
+  Z_P : C^(phi(2^P)) -> H_P
+
+such that
+
+  G_P = Z_P^* Z_P
+
+for the actual circle-resolvent Gram above, and the Gauss-vector
+quadratic form obeys
+
+  ||Z_P g_P||^2 = g_P^* G_P g_P = exp(o(P)).
+
+The construction must be compatible as P increases through the
+nested tower
+
+  Q(zeta_4) subset Q(zeta_8) subset Q(zeta_16) subset ...
+
+and must use the exact finite Fourier/Gauss vector from Section 24.2.
+A direct sum of unrelated CharacterWitness spaces is not enough:
+it supplies no cross-character Gram identity and incurs the
+sqrt(phi(2^P)) loss.
+
+Candidate source routes:
+  * a coherent AHVR direct-limit resolvent over all 2-power conductors;
+  * the GP character-resolved matrix Herglotz measure with a proved
+    prime-power/Mellin identification;
+  * the OZI_UPSF second-order receiver, if its actual source-space
+    coordinates identify the Gauss-direction Gram.
+
+No such common-space identity has yet been recovered from the current
+project sources. This is the exact remaining WX01 edge.
+
+======================================================================
 
 ======================================================================
 25. UPDATED WX / BX FRONTIER AFTER WORK BATCH 3
