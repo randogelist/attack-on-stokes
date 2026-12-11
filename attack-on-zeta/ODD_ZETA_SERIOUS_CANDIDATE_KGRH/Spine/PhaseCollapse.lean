@@ -43,11 +43,12 @@ If the rational denominator divides L, then every nonzero prime weight in
 the progression 1 mod L has trivial KINGS phase.
 -/
 theorem phase_one_on_progression
-    (k L n : ℕ) (r : ℚ)
+    (k L n : ℕ) (hL : 2 ≤ L) (r : ℚ)
     (hr : AttackOnZeta.oddZeta k = (r : ℝ))
     (hqL : r.den ∣ L)
     (hweight : progressionPrimeWeight L n ≠ 0) :
     kingsPhase k n = 1 := by
+  letI : NeZero L := ⟨by omega⟩
   have hprime : n.Prime := by
     by_contra hp
     simp [progressionPrimeWeight, hp] at hweight
@@ -68,7 +69,7 @@ prime logarithmic-derivative series is exactly the untwisted positive
 prime series.
 -/
 theorem kingsPrimeSeries_eq_real_of_rat
-    {k L : ℕ} (r : ℚ)
+    {k L : ℕ} (hL : 2 ≤ L) (r : ℚ)
     (hr : AttackOnZeta.oddZeta k = (r : ℝ))
     (hqL : r.den ∣ L)
     (sigma : ℝ) :
@@ -81,7 +82,7 @@ theorem kingsPrimeSeries_eq_real_of_rat
   · simp [kingsPrimeTerm, primeTerm, hn0]
   · by_cases hweight : progressionPrimeWeight L n = 0
     · simp [kingsPrimeTerm, primeTerm, hn0, hweight]
-    · have hphase := phase_one_on_progression k L n r hr hqL hweight
+    · have hphase := phase_one_on_progression k L n hL r hr hqL hweight
       simp [kingsPrimeTerm, primeTerm, hn0, hphase]
 
 end AttackOnZetaSeriousCandidateKGRH
