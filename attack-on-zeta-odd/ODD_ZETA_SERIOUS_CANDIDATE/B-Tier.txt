@@ -1431,11 +1431,15 @@ For any finite prime set P and nonnegative weights w_p, define
   u_p := sqrt(w_p) exp(2*pi*i*D_{3j-1,k}(p;0)),
   v_p := sqrt(w_p) exp(2*pi*i*D_{3j,k}(p;0)).
 
-The two-vector Gram matrix is
+The aggregated two-channel Gram matrix (the sum of the per-prime
+rank-one positive matrices) is
 
-  G = [[W, conjugate(S)], [S, W]],
+  G := sum_{p in P} [[u_p*conjugate(u_p), u_p*conjugate(v_p)],
+                     [v_p*conjugate(u_p), v_p*conjugate(v_p)]]
+   = [[W, conjugate(S)], [S, W]].
 
-so
+It is positive semidefinite because each summand is an outer product.
+Consequently
 
   det(G)/W^2 = 1 - |S/W|^2
   whenever W>0.
