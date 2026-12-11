@@ -1,6 +1,6 @@
 STRONG KGRH — CENTERED MELLIN TAIL / OZI SECOND-ORDER RECEIVER
 B-TIER CROSS-BRANCH DERIVATION
-Version: 1.0
+Version: 1.1
 Date: 2026-12-11
 Repository: randogelist/attack-on-stokes
 Branch: main
