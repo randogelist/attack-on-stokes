@@ -20,14 +20,14 @@ namespace AttackOnZetaSeriousCandidateKGRH
 /-- Canonical conditional all-odd-zeta theorem, on the actual Riemann zeta. -/
 theorem ODD_ZETA_SERIOUS_CANDIDATE_PUBLIC
     (CX03 : KGRHStrongCofinal) :
-    ∀ k : ℕ, 1 ≤ k → Irrational (AttackOnZeta.oddZeta k) :=
+    ∀ k : ℕ, 1 ≤ k → Irrational (oddZeta k) :=
   ODD_ZETA_SERIOUS_CANDIDATE CX03
 
 
 /-- The selected zeta(7) theorem with only the k=3 cofinal KGRH slice. -/
 theorem ZETA7_KGRH_CONDITIONAL_PUBLIC
     (CX03_7 : KGRHStrongCofinalSeven) :
-    Irrational (AttackOnZeta.oddZeta 3) :=
+    Irrational (oddZeta 3) :=
   zeta7_irrational_of_KGRHStrongCofinalSeven CX03_7
 
 #check ZETA7_KGRH_CONDITIONAL_PUBLIC
