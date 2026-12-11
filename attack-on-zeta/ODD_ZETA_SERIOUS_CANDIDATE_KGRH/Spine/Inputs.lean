@@ -79,8 +79,6 @@ structure KGRHLogDerivativeBridge {k L : ℕ}
     (H : StrongKGRHSlice k L) : Prop where
   realSummable : ∀ sigma : ℝ, 1 < sigma →
     Summable (fun n : ℕ => primeTerm L n sigma)
-  complexSummable : ∀ sigma : ℝ, 1 < sigma →
-    Summable (fun n : ℕ => kingsPrimeTerm k L n sigma)
   derivativeAgreement : ∀ sigma : ℝ, 1 < sigma →
     logDerivative H (sigma : ℂ) =
       (L.totient : ℂ) * kingsPrimeSeries k L sigma
