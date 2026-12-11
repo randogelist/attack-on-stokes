@@ -79,3 +79,32 @@ OS07: exact OZI H_2 source identification.
 
 No unconditional universal odd-zeta irrationality theorem,
 native Lean pass, or final certification is claimed.
+MINIMAL PHASE FRAME / KG49
+--------------------------
+
+The adjacent-degree phase pair can be reduced to
+
+    v_P=(chi_P,1),  v_j=(chi_j,1).
+
+Its determinant is chi_P-chi_j, so the exact Brandt Gram
+identity above follows with only one phase coordinate and the
+constant anchor.
+
+If the PLUS phase exponent is polynomial in KINGS code variables
+with known bidegree, KG49 reconstructs its zero-code phase by
+integer finite-difference powers. The code samples must retain
+the same prime, conductor, weight and normalization. This
+composition is BX-OS18-AY, conditional on those provider
+hypotheses.
+
+PAPER-LEVEL BX ENDPOINTS
+------------------------
+
+AW — KG50 phase-pair Brandt Gram identity.
+AX — denominator-cleared matched-anchor phase transfer.
+AY — inverse-KINGS phase jet to Brandt Gram.
+
+Current paper-level BX child count: 54.
+Active top-level leaf WX count: 9.
+Native Lean passes: 0.
+A-Tierability ready: no.
