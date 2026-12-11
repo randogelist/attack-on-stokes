@@ -2676,3 +2676,204 @@ BX16  FULL_FOURIER_PHASE_RECEIVER_IFF_ODD_ZETA_IRRATIONALITY
     Awaiting Lean verification of the literature theorem and transfer.
 
 ======================================================================
+
+
+======================================================================
+22. ROYAL / MONTGOMERY PHASE-DEFECT CROSS-INFERENCE
+======================================================================
+
+This section distinguishes three different objects that have previously
+been called "Royal" in project discussion. They must not be conflated.
+
+  (i) ROYAL_COURT_IDENTITIES in FRONTDOOR_SPECIALISATION_2:
+      KINGS_CARDINAL_SPECTRUM_THEOREM, CS01-CS07. This is a
+      cardinality/transcendence-spectrum construction. It contains no
+      established prime-phase cancellation identity.
+
+  (ii) ROYAL KING / DIRICHLET-L ZERO-DEFECT deformation:
+      a proposed shifted logarithmic-derivative deformation preserving
+      the zero/pole obstruction of an untwisted Dirichlet L-function.
+      It does not by itself control the additive KINGS prime phase.
+
+  (iii) ROYAL PHASE-COLLAPSE / MONTGOMERY MP12:
+      an explicit-formula identity for the Riemann-zero phases in the
+      Chebyshev error. This is the relevant spectral phase-defect
+      identity for the present comparison.
+
+22.1 Exact MP12 identity
+
+Assume RH and enumerate positive zero ordinates gamma with multiplicity
+m_gamma. Put
+
+  rho_gamma = 1/2 + i*gamma
+            = |rho_gamma| * exp(i*theta_gamma),
+  y = log x,
+  F(y) = exp(-y/2) * (psi(exp(y)) - exp(y)),
+
+  F_T(y)
+    = -2 sum_{0<gamma<=T}
+          m_gamma*cos(gamma*y-theta_gamma)/|rho_gamma|,
+
+  R_T(y) = F(y)-F_T(y),
+
+  A(T) = 2 sum_{0<gamma<=T} m_gamma/|rho_gamma|
+       = (1/(2*pi))*log(T)^2 + O(log T).
+
+For sigma in {-1,+1}, define
+
+  D_sigma(y,T)
+    = sum_{0<gamma<=T}
+        (m_gamma/|rho_gamma|)
+        |exp(i*(gamma*y-theta_gamma))+sigma|^2.
+
+Then the exact finite-cutoff identity is
+
+  sigma*F(y) = A(T)-D_sigma(y,T)+sigma*R_T(y).
+
+This follows by expanding the square:
+  D_sigma = A(T)-sigma*F_T(y),
+and using F=F_T+R_T.
+
+The identity is an explicit-formula phase-defect decomposition.
+It is not a prime-polynomial additive-twist formula.
+
+22.2 Transfer inequality (12.6)
+
+For any complex coefficients b_gamma,
+
+  |sum_{0<gamma<=T}
+       m_gamma*b_gamma*
+       (exp(i*gamma*y)+sigma*exp(i*theta_gamma))|
+
+  <=
+  (sum_{0<gamma<=T}
+       m_gamma*|b_gamma|^2*|rho_gamma|)^(1/2)
+  * D_sigma(y,T)^(1/2).
+
+This is Cauchy-Schwarz with the two factors weighted by
+m_gamma*|rho_gamma| and m_gamma/|rho_gamma|. It controls linear
+spectral receivers by the square root of the Royal phase defect.
+It does not itself make D_sigma small; that requires the separate
+MP05/MP06/MP07 hypotheses.
+
+22.3 MP05 / MP06 / MP07 status
+
+The prior Royal/Montgomery phase-collapse package has the following
+intended structure:
+
+  MP05  QUANTITATIVE_KINGS_SYNCHRONIZATION:
+        synchronized cutoffs T_r=(log y_r)^(1+o(1)).
+        Status: open quantitative synchronization endpoint.
+
+  MP06  UNIFORM_HIGH_FREQUENCY_CANCELLATION:
+        R_{T_r}(y_r)=o(A(T_r)); equivalently at the stated scale,
+        |R_{log y}(y)|/(log log y)^2 -> 0.
+        Status: open high-frequency remainder endpoint.
+
+  MP07  MONTGOMERY_SHARP_PNT_ASSEMBLY:
+        the two-sided extremal PNT law with leading constant 1/(2*pi).
+        Status: conditional/conjectural Montgomery input.
+
+The intended implication MP05+MP06+MP07 is weighted low-zero phase
+collapse. It is not a pointwise phase statement and it is not an
+already established KINGS additive-twist estimate.
+
+22.4 Exact prime-pair defect identity
+
+For the present KINGS receiver, put
+
+  theta_p = 2*pi*zeta(2k+1)*Q_j(p),
+  z_p = exp(i*theta_p),
+  N = pi_L(X),
+  c_h(X) = N^(-1)*sum_{p in P_L(X)} z_p^h.
+
+Then
+
+  1-|c_h(X)|^2
+    = (1/(2*N^2))*sum_{p,q in P_L(X)}
+        |exp(i*h*(theta_p-theta_q))-1|^2.
+
+For positive weights lambda_h summing to one,
+
+  1-F_{k,j,L}(X)
+    = sum_{h>=1} lambda_h/(2*N^2)
+        * sum_{p,q in P_L(X)}
+            |exp(i*h*(theta_p-theta_q))-1|^2.
+
+Thus the normalized prime-pair dispersion is exactly the complement
+of the Fourier receiver.
+
+22.5 Candidate Royal-to-prime spectral identification
+
+The normalized Royal defect has weights
+
+  m_gamma/(A(T)*|rho_gamma|),
+
+whose total mass is 1/2. The prime-pair defect has weights
+
+  lambda_h/(2*N^2),
+
+whose total mass is also 1/2.
+
+A possible exact intertwiner would have to match:
+
+  (a) actual Riemann-zero indices gamma, with their multiplicities;
+  (b) the zero phase gamma*y-theta_gamma;
+  (c) the normalized weights m_gamma/(A(T)*|rho_gamma|);
+  (d) the prime-pair phase h*(theta_p-theta_q);
+  (e) the prime-pair weights lambda_h/(2*N^2);
+  (f) the cutoffs and limiting procedures.
+
+Matching total mass or positivity alone is insufficient. In particular,
+one cannot freely relabel an arbitrary prime-pair index as a Riemann
+zero ordinate. A source-faithful spectral transducer is required.
+
+There is also a sign/endpoint obstruction that must be retained.
+The Royal phase-collapse condition D_sigma/A(T)->0 means concentration
+near the phase -sigma. Under the direct pair-difference identification
+with sigma=-1, this is prime-pair collapse:
+
+  1-F_{k,j,L}(X) -> 0,
+  hence F_{k,j,L}(X) -> 1,
+
+not the desired irrationality limit F->0.
+
+The irrationality receiver instead requires maximal normalized
+pairwise dispersion:
+
+  (1-F_{k,j,L}(X)) -> 1.
+
+Therefore MP12 phase collapse cannot simply be substituted for
+KINGS Fourier decorrelation. A successful transfer must either identify
+a complementary Royal defect with the required maximal-dispersion
+endpoint, or prove an additional anti-collapse/spectral-complement
+identity. This is a substantive mathematical obligation, not a
+sign convention that may be silently changed.
+
+22.6 Classification consequence
+
+  BX17  ROYAL_MP12_PHASE_DEFECT_EXPANSION
+
+    Exact finite-cutoff identity under RH, with the explicit formula
+    definitions in 22.1 and the Cauchy-Schwarz transfer inequality
+    (12.6) in 22.2.
+
+    Status: on-paper identity; Lean verification outstanding.
+    RH remains an explicit CX input for this formulation.
+
+  WX04  ROYAL_ZERO_TO_KINGS_PRIME_PAIR_INTERTWINER
+
+    Construct a source-faithful map between the actual zero-phase
+    spectral receiver and the KINGS prime-pair receiver, preserving
+    phases, normalized weights, cutoffs, and the relevant complementary
+    defect orientation.
+
+    Status: open. The direct phase-collapse orientation gives the
+    opposite endpoint and therefore does not close WX01.
+
+  WX01 remains open:
+    an independent derivation of maximal prime-pair phase dispersion
+    from allowed project inputs, without assuming odd-zeta irrationality
+    or the target-equivalent Fourier receiver limit.
+
+======================================================================
