@@ -1,6 +1,7 @@
 import ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.PhaseCollapse
 import ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.LogDerivative
 import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Topology.Algebra.Module.Basic
 
 set_option autoImplicit false
 noncomputable section
