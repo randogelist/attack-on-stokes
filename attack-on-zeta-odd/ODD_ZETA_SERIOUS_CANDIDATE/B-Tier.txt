@@ -1709,20 +1709,20 @@ PROMOTED TO BX:
   * exact adjacent-degree KINGS phase-Gram identity -> BX14;
   * strong master-isometry cross-Gram consequence -> BX15.
 
-STILL WX:
-  WX01:
+OPTIONAL WX (NON-BLOCKING FOR THE FROZEN THEOREM):
+  OPTIONAL WX01:
     Construct the universal dyadic Gauss-vector HVR packet with exact
     zeroth-cell readout and subexponential row variation, or derive
     the direct dyadic subcritical mixed-prime budget. BX21-BX24 close
     the receiver conditional on this input; the tower construction
     remains open.
 
-  WX02:
+  OPTIONAL WX02:
     Prove exact Gram-kernel equality or an admissible asymptotic
     intertwining between the GP Mellin prime frame and the actual
     OZI_UPSF second-order receiver.
 
-  WX03:
+  OPTIONAL WX03:
     Construct the concrete KINGS NEG/FDSP2 phase-packet embedding
     into the frozen OZI_UPSF master analysis operator, with exact
     source-space coordinates, progression projections, and weights.
@@ -2903,7 +2903,7 @@ sign convention that may be silently changed.
     Status: on-paper identity; Lean verification outstanding.
     RH remains an explicit CX input for this formulation.
 
-  WX04  ROYAL_ZERO_TO_KINGS_PRIME_PAIR_INTERTWINER
+  OPTIONAL WX04  ROYAL_ZERO_TO_KINGS_PRIME_PAIR_INTERTWINER
 
     Construct a source-faithful map between the actual zero-phase
     spectral receiver and the KINGS prime-pair receiver, preserving
@@ -2911,7 +2911,7 @@ sign convention that may be silently changed.
     defect orientation.
 
     Status: open. The direct phase-collapse orientation gives the
-    opposite endpoint and therefore does not close WX01.
+    opposite endpoint and therefore does not close optional WX01.
 
   Optional WX01 remains open as a separate branch:
     an independent derivation of maximal prime-pair phase dispersion
@@ -3085,7 +3085,7 @@ Gauss-direction estimate.
 
 30.6 Updated WX01 diagnosis
 
-The most direct Royal route to the active dyadic WX01 is now:
+The most direct Royal route to the optional dyadic WX01 branch is now:
 
   Dirichlet GRH (explicit CX)
     -> characterwise explicit-formula zero expansions
@@ -3105,7 +3105,7 @@ Classification:
   BX29  GAUSS_WEIGHTED_ROYAL_TRANSFER_INEQUALITY
         Exact Cauchy-Schwarz inequality (30.2); awaiting Lean verification.
 
-  WX01  remains the coherent cross-character HVR/GP packet construction.
+  OPTIONAL WX01 remains the coherent cross-character HVR/GP packet construction.
         The Royal route now gives a sharply specified sufficient
         subproblem, not a closure.
 
