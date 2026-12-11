@@ -1,6 +1,6 @@
 ZETA7_ANALYTICAL_AX_WX_CX_BX_CLASSIFICATION
 B-TIER INPUT AND ENDPOINT DOSSIER
-Version: 1.1
+Version: 1.2
 Date: 2026-12-11
 Repository: randogelist/attack-on-stokes
 Branch: main
@@ -627,6 +627,16 @@ explicit universal Dedekind-RH admission. Do not silently use it.
 
 CX-01 does not supply the HVR packet readout or subexponential growth.
 
+Standing-input normalization (details in §12):
+  If AX_UNIVERSAL_DEDEKIND_RH is admitted, it supplies CX-01 for
+  every determinant modulus q_m through the cyclotomic factorization
+  of Dedekind zeta functions. Alternatively, the separately admitted
+  AHVRPNT_UNCONDITIONAL hypothesis supplies primitive Dirichlet GRH
+  through the project's AHVRPNT-only analytic lift.
+  Thus CX-01 is not an independent missing input when either exact
+  upstream admission is active. The resulting theorem remains
+  conditional on that upstream admission.
+
 CX-02. MIXED HVR SUBEXPONENTIAL ADMISSION (OPTIONAL CONDITIONAL USE)
 
 While WX-02 remains open, the following stronger combined statement
@@ -689,6 +699,13 @@ directly by the contradiction at s=1. See MZ-10 in the Montgomery and
 odd-zeta identity register. This uses a different modulus quantifier
 from CX-04 and is independent of the mixed HVR route.
 
+Neither this fixed-L=8 KGRH input nor the all-modulus/cofinal KGRH
+input is implied by universal Dedekind RH alone. A global KGRH
+admission covering every (k,L) supplies CX-04; a merely cofinal
+factorial-modulus admission supplies the separate direct irrationality
+route described in §12, but should not be conflated with the fixed
+L=8 statement.
+
 
 CX-05. OPTIONAL EQUALITY INPUTS FOR TWO-SHELL ROUTE P
 
@@ -701,6 +718,15 @@ CX-05. OPTIONAL EQUALITY INPUTS FOR TWO-SHELL ROUTE P
   (log log log M)^2 scale. With smaller remainders, the alternative
   Littlewood version in MZ-04 uses ordinary RH and a classical
   positive oscillation at its own scale.
+
+  Input adjustment:
+    The ordinary RH part is supplied by
+    AX_UNIVERSAL_DEDEKIND_RH (the K=Q case). The positive Montgomery
+    extremal subsequence is a separate optional input if this sharp
+    scale is used. It can be avoided if the remaining errors are
+    reduced to the smaller Littlewood scale specified in MZ-04.
+    A strict two-shell comparison with positive leading margin uses
+    ordinary PNT and does not require RH or the Montgomery law.
 
 5. BX — EXACT LEAN ENDPOINTS AWAITING VERIFICATION
 
@@ -1460,9 +1486,12 @@ CX-07 is therefore a real arithmetic compression assumption.
   jointly replace those two work obligations in a conditional proof.
   CX-08 is a one-line combined alternative.
 
-  CX-01 remains the Dirichlet GRH input. The project's stronger
-  AX_UNIVERSAL_DEDEKIND_RH admission can supply its zero-location
-  component, but it does not supply CX-06 or CX-07.
+  CX-01 is supplied by the admitted
+  AX_UNIVERSAL_DEDEKIND_RH hypothesis, or alternatively by the
+  admitted AHVRPNT_UNCONDITIONAL hypothesis through the exact
+  primitive-Dirichlet-GRH bridge. It is not an additional independent
+  conjecture under either assumption package. Neither source supplies
+  CX-06 or CX-07.
 
   BX-07 is the optimized geometric obstruction.
   BX-08 is the exact mixed-character packet readout.
@@ -1472,3 +1501,190 @@ The active WX registry in the current dossier is WX-02, WX-03, WX-05,
 WX-06, WX-07, WX-08 and WX-09: seven active parent endpoints.
 WX-04 is retired as a refuted proposal. CX-06/CX-07/CX-08 are
 alternate assumptions, not proofs and not reclassifications of WX.
+
+12. RH-INPUT NORMALIZATION AND KGRH CROSS-BRANCH CLOSURE
+
+12.1. Standing RH-based inputs and their exact logical roles
+
+(RH-A) AX_UNIVERSAL_DEDEKIND_RH
+
+  Scope:
+    For every number field K, every nontrivial zero of ζ_K(s) lies
+    on Re(s)=1/2.
+
+  Status:
+    This is an explicitly admitted project hypothesis, not an
+    unconditional theorem established by this dossier. Although its
+    canonical project name begins with "AX_", its logical role in
+    this four-way dossier classification is CX: it is a conjectural
+    assumption admitted into a conditional theorem, not an AX proof
+    component.
+
+  Exact consequences used here:
+    (i) It supplies CX-01, Dirichlet GRH for every character modulo
+        every determinant modulus q_m, by the cyclotomic Dedekind-zeta
+        factorization.
+    (ii) It supplies the ordinary Riemann RH component of CX-05 by
+         taking K=Q.
+
+  It does NOT supply:
+    flat-character mixed HVR cancellation (CX-06);
+    primitive denominator compression (CX-07);
+    their coupled form (CX-08);
+    the weighted Kummer-Smith package RE-01--RE-04;
+    the positive Montgomery extremal subsequence;
+    or strong KGRH for the nonlinear KINGS additive twist.
+
+(RH-B) AHVRPNT_UNCONDITIONAL
+
+  The project's AHVRPNT-only analytic lift proves, on paper and
+  conditional on this named AHVRPNT admission, that
+  AHVRPNT_UNCONDITIONAL implies PrimitiveDirichletGRH.
+
+  This is an alternative supplier for the characterwise continuation
+  required by CX-01. It is not an unconditional proof of Dirichlet
+  GRH, and it does not imply KGRH or the exact flat-character mixed
+  Gram estimate in CX-06. Its growing-modulus prime-window estimates
+  may assist the HVR analysis only when the separate profile/BV
+  hypotheses stated in §10.5 are also supplied.
+
+(RH-C) Artin-Schreier / Weil finite-field RH
+
+  The finite-field RH input used in the KINGS cross-branch is an
+  established theorem, not a new conjectural admission here. Together
+  with universal Dedekind RH it supplies cyclotomic RH components in
+  the KGRH construction. It does not by itself establish the required
+  KINGS vertical compactness or moving-conductor compactness. Hence
+  it does not, by itself, prove strong KGRH.
+
+12.2. Reclassification of the existing CX entries
+
+  CX-01:
+    Supplied by RH-A, or alternatively by RH-B. Do not count it as
+    an independent missing conjecture when either upstream admission
+    is active. The HVR theorem remains conditional on the selected
+    upstream admission.
+
+  CX-02:
+    Still an optional stronger HVR packet-growth admission. RH-A or
+    RH-B does not prove the required packet variation.
+
+  CX-03:
+    RE-01--RE-04 remain independent arithmetic/content assumptions.
+    The existing RE assembly does not need RH, but RH does not prove
+    these Smith-transfer and cofinal-recovery statements either.
+
+  CX-04:
+    Fixed-modulus L=8 KGRH is not implied by RH-A or RH-B. It is
+    supplied only if a separate KGRH admission covers this exact
+    (k=3,L=8) twisted KINGS object. A global all-(k,L) KGRH admission
+    is sufficient. Do not infer it from cyclotomic Dedekind RH alone.
+
+  CX-05:
+    The ordinary RH component is supplied by RH-A. The positive
+    Montgomery extremal subsequence remains a separate optional
+    assumption when the sharp Montgomery scale is used. The MZ-04
+    Littlewood alternative can avoid that stronger extremal input
+    if its smaller remainder bounds are proved; a strict positive
+    two-shell margin needs only ordinary PNT.
+
+  CX-06 and CX-07:
+    Both remain independent conjectural inputs for the optimized
+    HVR route. Classical RH, universal Dedekind RH, and the
+    characterwise AHVRPNT lift do not yield the required
+    q^(1/8+o(1)) flat-vector energy bound or the near-minimal
+    reduced-denominator bound.
+
+  CX-08:
+    Remains the direct combined alternative. It is not a consequence
+    of RH-A or RH-B.
+
+12.3. Separate KGRH_STRONG_COFINAL route
+
+  The cross-branch dossier ODD_ZETA_SERIOUS_CANDIDATE names the
+  following distinct conjectural admission (its CX03; the identifier
+  is local to that dossier and is NOT this file's RE-package CX-03):
+
+    For every k>=1 and every J>=2, there exists j>=J such that
+    K_(k,j!)(s) has a holomorphic zero-free continuation to
+    Re(s)>1/2.
+
+  For ζ(7), it is enough to take k=3. Here
+    Q_3(p)=p^8(p-1).
+
+  Conditional proof:
+    Suppose ζ(7)=a/q in lowest terms. Choose j>=q from the
+    cofinal KGRH admission and put L=j!. For every prime p≡1 mod L,
+    q divides p-1 and therefore q divides Q_3(p). Thus
+    exp(2πi(a/q)Q_3(p))=1.
+
+    The fixed-modulus PNT in the progression p≡1 mod L gives
+      lim_(σ↓1) (σ-1)D_(3,L)(σ)=1,
+    where D_(3,L)=-K'_(3,L)/K_(3,L).
+
+    Strong KGRH makes K_(3,L) holomorphic and zero-free at s=1,
+    so D_(3,L) is holomorphic there and the same limit must be 0.
+    Contradiction.
+
+  Therefore:
+    KGRH_STRONG_COFINAL at k=3
+      ==> Irrational(ζ(7)).
+
+  This is a one-admission conditional closure route and bypasses
+  CX-06/CX-07 and the mixed-HVR WX-02/WX-03 work. It does not prove
+  those endpoints; it bypasses them for this target under the stronger
+  KGRH assumption. It is NOT a consequence of RH-A alone.
+
+  The MZ-11 construction records possible ways to derive strong KGRH
+  from RH-based inputs, but each requires an additional compactness
+  input: KINGS_VERTICAL_COMPACTNESS in the translated-cyclotomic
+  route, or CT(k,L) in the moving-rational-conductor route. These
+  are not supplied by universal Dedekind RH and must remain explicit
+  work/conjectural inputs until separately closed.
+
+  Do not substitute KGRH_WEAK_COFINAL as an independent CX:
+  the cross-branch dossier identifies that weak endpoint as
+  equivalent to odd-zeta irrationality, so assuming it would be
+  target-equivalent.
+
+12.4. Adjusted conditional closure statements
+
+  HVR route:
+    AX_UNIVERSAL_DEDEKIND_RH + CX-06 + CX-07
+      ==> Irrational(ζ(7)).
+
+    Alternatively:
+    AX_UNIVERSAL_DEDEKIND_RH + CX-08
+      ==> Irrational(ζ(7)).
+
+    AHVRPNT_UNCONDITIONAL may replace the universal Dedekind RH
+    input for the Dirichlet-GRH continuation, using its explicit
+    primitive-character lift.
+
+  KINGS route:
+    KGRH_STRONG_COFINAL at k=3
+      ==> Irrational(ζ(7)).
+
+  Primitive-content route:
+    RE-01 + RE-02 + RE-03 + RE-04
+      ==> Irrational(ζ(7)).
+
+  These are distinct conditional routes. The RH admissions do not
+  silently prove the extra KGRH, mixed-Gram, denominator, or
+  primitive-content hypotheses.
+
+12.5. WX accounting
+
+  The active analytic dossier WX registry remains:
+    WX-02, WX-03, WX-05, WX-06, WX-07, WX-08, WX-09.
+
+  RH-A/RH-B discharge the CX-01 continuation dependency and the
+  ordinary-RH sub-input in CX-05, but close none of these seven
+  active WX endpoints. Admitting KGRH_STRONG_COFINAL bypasses the
+  HVR/content routes for the ζ(7) conclusion; it does not promote
+  their WX endpoints to BX or close their proofs.
+
+  No Lean execution, native worker result, kernel verification,
+  final certification, database admission, or publication status
+  is claimed by this normalization.
+
