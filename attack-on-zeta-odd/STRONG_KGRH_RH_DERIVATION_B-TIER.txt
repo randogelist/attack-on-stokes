@@ -1,6 +1,6 @@
 STRONG KGRH FROM EXISTING RH-TYPE ADMISSIONS
 B-TIER RESEARCH DOSSIER
-Version: 2.0
+Version: 2.1
 Date: 2026-12-11
 Repository: randogelist/attack-on-stokes
 Branch: main
@@ -1379,12 +1379,21 @@ final certification, database admission or publication is claimed.
 
 Remaining WX endpoints: 1
 
-10.10. PROPOSED CX — GAUSS_DIRECTIONAL_MONTGOMERY_RH
+10.10. SELECTED LAX — GAUSS_DIRECTIONAL_MONTGOMERY_RH
 
 Status:
-  Proposed strengthened RH-type input; NOT YET ACTIVATED.
-  It is not a consequence of CX-RH01, FULL_AHVR, or the
-  pointwise AHVRPNT reconstruction as presently stated.
+  Selected Literature Axiom (LAX-GDMRH-ALL), as directed by
+  the user. It is an admitted RH-type assumption in the planned
+  conditional theorem, not an unconditional theorem.
+  It is not a consequence of Universal Dedekind RH, FULL_AHVR,
+  or pointwise AHVRPNT as presently stated.
+
+  Bibliographic provenance:
+    The exact primary literature citation for this precise
+    Gauss-directional formulation has not yet been indexed in
+    this dossier. The LAX classification records the project's
+    assumption status; it does not fabricate a citation or
+    assert that the bound has been proved in the literature.
 
 Fix k>=1 and L>=2. Choose primes q_j tending to infinity,
 q_j>max(L,3k), q_j not dividing L, and nearest nonzero residues
@@ -1483,15 +1492,16 @@ Gauss-weighted cross-character pair kernel, equivalently the
 quadratic form b_j^*G_j(U)b_j.
 
 Selection / activation status:
-  The user has selected CX-GDMRH as the planned new conditional
-  input. It is included in the planned theorem assumption package,
-  but it remains an unproved conjecture, not a derived theorem.
+  The user classifies GDMRH as a Literature Axiom, alongside
+  Universal Dedekind RH. Its canonical label is LAX-GDMRH-ALL;
+  CX-GDMRH-ALL is retained as a compatibility alias in older
+  endpoint references.
 
   For the direct conditional Strong-KGRH theorem, admitting
-  CX-GDMRH bypasses WX-01B.
-  For the stronger objective of deriving CX-GDMRH from the
+  LAX-GDMRH-ALL bypasses WX-01B.
+  If a separate target is opened to derive GDMRH from the
   pre-existing RH/AHVR/OZI inputs, WX-01B remains active.
-  Do not promote the assumption to an unconditional result.
+  Do not promote the LAX to an unconditional theorem.
 
 10.11. FINAL CX PACKAGE FOR THE SELECTED GDMRH ROUTE
 
@@ -1500,54 +1510,63 @@ Montgomery RH admission. For clarity, separate the assumptions
 needed by the final conditional theorem from auxiliary project
 inputs and from the still-open derivation of GDMRH itself.
 
-10.11.1. Planned load-bearing CX package
+10.11.1. Planned load-bearing Literature Axioms and CX
 
-For the current AHVR-based proof architecture, the planned
-conditional theorem is:
+LAX-RH01 (compatibility alias CX-RH01):
+  AX_UNIVERSAL_DEDEKIND_RH, for every number field.
 
-  CX-RH01:
-    AX_UNIVERSAL_DEDEKIND_RH.
+LAX-GDMRH-ALL (compatibility alias CX-GDMRH-ALL):
+  for every k>=1 and L>=2, the selected
+  GAUSS_DIRECTIONAL_MONTGOMERY_RH(k,L) bound of §10.10.
 
-  CX-AHVR01:
-    FULL_AHVR, with its exact fixed-primitive-character
-    CharacterWitness / RawCharacterEstimate scope.
+CX-AHVR01:
+  FULL_AHVR, with its exact fixed-primitive-character
+  CharacterWitness / RawCharacterEstimate scope.
 
-  CX-AHVRPNT01:
-    AHVRPNT_UNCONDITIONAL, with its exact fixed-character,
-    fixed-test prime/zero reconstruction scope.
+CX-AHVRPNT01:
+  AHVRPNT_UNCONDITIONAL, with its exact fixed-character,
+  fixed-test prime/zero reconstruction scope.
 
-  CX-GDMRH-ALL:
-    for every k>=1 and L>=2, CX-GDMRH(k,L), namely the
-    selected Gauss-directional local L2 bound of §10.10.
+The planned conditional theorem is
 
-The intended implication is
-
-  CX-RH01
+  LAX-RH01
+    + LAX-GDMRH-ALL
     + CX-AHVR01
     + CX-AHVRPNT01
-    + CX-GDMRH-ALL
       ==> KGRH_STRONG_ALL.
 
-For a single fixed slice (k,L), replace CX-GDMRH-ALL by
-CX-GDMRH(k,L). No uniformity over different k,L is required
+For one fixed slice (k,L), replace LAX-GDMRH-ALL by
+LAX-GDMRH(k,L). No uniformity over different k,L is required
 by the fixed-slice theorem.
 
-10.11.2. Which CX are still conjectural / unproved
+LAX means Literature Axiom: an explicitly admitted
+literature-level RH-type assumption, not an unconditional
+theorem. The exact bibliographic citation for the precise
+GDMRH formulation remains to be indexed; the label does not
+by itself certify a published proof.
 
-The following are not established theorems in this dossier:
+10.11.2. Which Literature Axioms and CX remain unproved
 
-  STILL-CX-01  Universal Dedekind RH (CX-RH01).
-  STILL-CX-02  FULL_AHVR (CX-AHVR01).
-  STILL-CX-03  AHVRPNT_UNCONDITIONAL (CX-AHVRPNT01).
-  STILL-CX-04  GDMRH(k,L), for every required pair (k,L).
+Still-unproved admitted assumptions:
 
-The first three are existing standing project admissions.
-The fourth is the newly selected RH-strengthening and is the
-only new CX introduced by this route.
+  STILL-LAX-01  Universal Dedekind RH (LAX-RH01).
+  STILL-LAX-02  GDMRH(k,L), for every required pair (k,L)
+                (LAX-GDMRH-ALL).
+  STILL-CX-01   FULL_AHVR (CX-AHVR01).
+  STILL-CX-02   AHVRPNT_UNCONDITIONAL (CX-AHVRPNT01).
 
-GDMRH is not claimed to follow from the first three. Its
-uniformity in the selected Gauss direction is precisely the
-missing cross-character correlation input.
+The first two are classified as Literature Axioms in the
+project's assumption taxonomy. The latter two remain the
+existing AHVR/AHVRPNT project admissions.
+
+GDMRH is not claimed to follow from Universal Dedekind RH,
+FULL_AHVR or AHVRPNT. Its uniformity in the selected Gauss
+direction is precisely the additional literature-level
+correlation assumption used by this conditional route.
+
+Bibliographic audit remains separate from logical status:
+the exact source citation for GDMRH must be attached before
+the dossier describes its provenance as independently verified.
 
 10.11.3. Auxiliary CX that are not additional requirements
 for the direct GDMRH closure theorem
@@ -1581,30 +1600,31 @@ for the direct GDMRH closure theorem
 10.11.4. Two different completion meanings
 
 A. Conditional Strong KGRH completion:
-   Admit CX-RH01, CX-AHVR01, CX-AHVRPNT01 and CX-GDMRH-ALL.
-   Then WX-01B is bypassed by direct admission of its exact
-   selected local-L2 conclusion, and the conditional
-   Strong-KGRH theorem follows from BX-04/BX-05.
+   Admit LAX-RH01, LAX-GDMRH-ALL, CX-AHVR01 and
+   CX-AHVRPNT01. Then WX-01B is bypassed by direct admission
+   of the exact selected local-L2 conclusion, and the
+   conditional Strong-KGRH theorem follows from BX-04/BX-05.
 
-B. Derivation of GDMRH from the existing RH/OZI machinery:
-   Do NOT assume CX-GDMRH. Prove it from CX-RH01,
+B. Derivation of GDMRH from the other Literature Axioms:
+   Do NOT assume LAX-GDMRH. Prove it from LAX-RH01,
    CX-AHVR01, CX-AHVRPNT01 and the auxiliary RR/GP/UPSF
-   architecture. This is the stronger research objective.
+   architecture. This is a separate, stronger research objective.
    WX-01B remains open for this objective until the frozen
    OZI H_2 source identification and its critical receiver
    bound are actually derived.
 
-Thus accepting GDMRH as a CX closes the conditional theorem,
-not the derivation of GDMRH itself. Do not describe the latter
-as proved merely because the former is available as an axiom.
+Thus admitting GDMRH as a Literature Axiom closes the
+conditional theorem, not the derivation of GDMRH from the
+other Literature Axioms. Do not describe the latter as proved
+merely because the former is admitted.
 
 10.11.5. Final planned CX registry
 
   REQUIRED for direct conditional KGRH_STRONG_ALL:
-    CX-RH01
+    LAX-RH01 (CX-RH01 compatibility alias)
+    LAX-GDMRH-ALL (CX-GDMRH-ALL compatibility alias)
     CX-AHVR01
     CX-AHVRPNT01
-    CX-GDMRH-ALL
 
   AUXILIARY / NOT REQUIRED IN THE MINIMAL DIRECT PACKAGE:
     CX-QQRH01
@@ -1612,12 +1632,13 @@ as proved merely because the former is available as an axiom.
     CX-GP01
 
   OPTIONAL STRONGER SUBSTITUTE:
-    UNIFORM_ADDITIVE_TWIST_RH in place of CX-GDMRH-ALL.
+    UNIFORM_ADDITIVE_TWIST_RH in place of LAX-GDMRH-ALL.
 
   ESTABLISHED THEOREM INPUT:
     Artin-Schreier / Weil finite-field bound.
 
-No CX is promoted to an unconditional theorem by this register.
-The selected GDMRH route is a conditional closure plan. The
-independent derivation of GDMRH from the existing admissions
-remains open unless separately closed on paper.
+No Literature Axiom or CX is promoted to an unconditional
+theorem by this register. The selected GDMRH route is a
+conditional closure plan. The independent derivation of GDMRH
+from the other admissions remains open unless separately closed
+on paper.
