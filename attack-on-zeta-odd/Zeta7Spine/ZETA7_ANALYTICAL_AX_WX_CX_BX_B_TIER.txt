@@ -1381,7 +1381,7 @@ as one combined conjectural input, but it hides the two separate
 mechanisms (flat-character cancellation and primitive denominator
 compression).
 
-CX-07 must be treated as a direct analytic conjecture, not as a
+CX-08 must be treated as a direct analytic conjecture, not as a
 theorem derived from GRH. CX-06 + CX-07 are preferable when the
 project wants the arithmetic and analytic mechanisms separately
 auditable.
@@ -1422,7 +1422,7 @@ Alternatively,
   CX-01 AND CX-08
     ==> Irrational(zeta(7)).
 
-These are explicit conditional theorems. Neither CX-05 nor CX-06
+These are explicit conditional theorems. Neither CX-06 nor CX-07
 is proved here. The assumptions are not equivalent to the conclusion:
 they concern a uniform mixed-resolvent energy and the primitive
 denominator of a pre-existing rational approximant sequence.
@@ -1445,7 +1445,7 @@ g_(q,a), not by bounding each coordinate separately.
 
 Likewise the standard lower bound q_m >= |delta_m|^(-1)/B follows
 from rationality of zeta(7), but it gives no upper bound for q_m.
-CX-06 is therefore a real arithmetic compression assumption.
+CX-07 is therefore a real arithmetic compression assumption.
 
 11.7 CLASSIFICATION EFFECT
 
@@ -1459,7 +1459,7 @@ CX-06 is therefore a real arithmetic compression assumption.
 
   CX-01 remains the Dirichlet GRH input. The project's stronger
   AX_UNIVERSAL_DEDEKIND_RH admission can supply its zero-location
-  component, but it does not supply CX-05 or CX-06.
+  component, but it does not supply CX-06 or CX-07.
 
   BX-07 is the optimized geometric obstruction.
   BX-08 is the exact mixed-character packet readout.
