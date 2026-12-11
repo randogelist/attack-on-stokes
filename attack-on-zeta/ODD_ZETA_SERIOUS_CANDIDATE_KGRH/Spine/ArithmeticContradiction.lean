@@ -167,8 +167,10 @@ theorem rational_value_contradicts_strong_slice
       ∀ᶠ N : ℕ in atTop,
         C / (L.totient : ℝ) + 1 ≤
           ∑ n ∈ Finset.range N,
-            progressionPrimeWeight L n / (n : ℝ) :=
-    (tendsto_atTop.1 hdiv) (C / (L.totient : ℝ) + 1)
+            progressionPrimeWeight L n / (n : ℝ) := by
+    filter_upwards [(tendsto_atTop.1 hdiv) (C / (L.totient : ℝ) + 1)]
+      with N hN
+    exact hN.le
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp hlarge
   have hstrict := hN N le_rfl
   have hbound := hpartialBound N
