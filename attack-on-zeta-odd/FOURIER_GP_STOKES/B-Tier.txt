@@ -1532,6 +1532,237 @@ STATUS:
 
 ======================================================================
 
+11H. ADJUSTED DEGREE-COMPLETE PERTURBATION FAMILY
+======================================================================
+
+This is now the preferred target-isolation family. It supersedes the
+21-type family of Section 11D for the rank argument. The 21-type
+construction remains a valid subfamily but does not have enough
+polynomial degree range to guarantee a basis of all nuisance columns.
+
+BASE RATIONAL FUNCTION:
+
+For the base vector
+
+  eta0=150,
+  zs=45^r,
+  ps=48^r,50^r,53^r,56^r,60^r,74,
+
+write R_(r,1)(t) for its rational function.
+
+For a in {49,...,74}, replace one occurrence of 48 by a. The ratio
+of the modified pole block to the old pole block is
+
+  Q_a(t)
+    = ((150-2a)!/54!)
+      * product_(j=49)^a (t+j)(t+152-j).
+
+With x=(t+76)^2 this becomes
+
+  Q_a(x)
+    = ((150-2a)!/54!)
+      * product_(j=49)^a (x-(76-j)^2).
+
+Thus Q_a is a polynomial in x of degree a-48, with nonzero rational
+leading coefficient. The 26 available degrees are exactly
+
+  1,2,...,26.
+
+This identity is exact, including the factorial normalization.
+
+MULTIPLICITY PATTERNS:
+
+For each ell=1,...,26, choose a_ell=48+ell and let Q_ell(x)=Q_(a_ell)(x).
+
+A multiplicity vector m=(m_1,...,m_26) with
+  sum_ell m_ell <= d
+corresponds to replacing m_ell copies of 48 by 48+ell. Its rational
+function is exactly
+
+  R_(r,m,1)(t)
+    = R_(r,1)(t) * product_(ell=1)^26 Q_ell((t+76)^2)^(m_ell).
+
+For each integer j with 0<=j<=26d, write
+
+  j=26u+v, 0<=v<26.
+
+Use u copies of Q_26 and, if v>0, one copy of Q_v. This uses at
+most d factors whenever j<=26d. The resulting multiplier polynomial
+has degree exactly j and nonzero leading coefficient.
+
+Therefore, selecting one such pattern for each j=0,...,M_r-1 gives
+M_r distinct multiplier polynomials with degrees 0,...,M_r-1.
+They form a basis of Q[x]_{<=M_r-1}, because their coefficient
+matrix in the monomial basis is triangular with nonzero diagonal.
+
+Set
+
+  M_r=(5r-1)/2,
+  d_r=ceil((M_r-1)/26)=ceil((5r-3)/52).
+
+For every odd r>=3, d_r<=r-1, so at least one original 48 remains.
+All modified pole directions lie in [48,74], preserving etaMin=48,
+etaOne=45 and 2*eta<150.
+
+VALIDITY AND DENOMINATOR BUDGET:
+
+The base sum margin in Params.Valid is 126r+2. Each replacement
+48 -> a increases the pole-direction sum by at most 26, so the
+left side of the sum inequality increases by at most 52d_r.
+Since d_r<=r-1, 52d_r<=52r-52<126r+2. Hence every selected
+multiplicity pattern gives a valid Params vector.
+
+For eta>=49,
+
+  mhat(eta)=max(54,105-eta)<=56,
+
+whereas mhat(48)=57. Since at least one 48 remains, mhat1=57,
+and the sum of the remaining mhat entries decreases by at least
+d_r. Thus
+
+  r*mhat1 + sum_(j>=2) mhat_j <= 331r-3-d_r.
+
+The base phi0 contribution from each replaced 48 is removed, but all
+other base contributions remain and every new iota contribution is
+nonnegative. Therefore
+
+  phi0_modified >= (r-d_r) phi0_base,
+
+and the existing base step-function certificate gives
+
+  I'_modified >= 116.2(r-d_r).
+
+Consequently the denominator exponent obeys the sharpened bound
+
+  C2'_modified
+    <= 331r-3-d_r - 116.2(r-d_r)
+    = 214.8r + 115.2d_r - 3.
+
+This is the exact arithmetic cost of the degree-complete construction.
+Since d_r/r tends to 5/52, the asymptotic upper coefficient is
+
+  214.8 + 115.2*(5/52) = 225.876923... .
+
+The phase perturbation on each fixed compact saddle region is O(d_r),
+because it is a sum of d_r terms Pi_(48+ell)-Pi_48 from a fixed
+finite family. This is now O(r), not o(r). The old sublinear phase
+claim from the 21-type construction must not be applied to this
+26-degree family. A uniform saddle certificate must account for the
+actual constant multiplying d_r.
+
+MONOMIAL COEFFICIENT MAP:
+
+Define the linear map C_r: Q[x] -> Q^(S_r) by
+
+  (C_r P)_s
+    = binom(s-1,r-1)
+      * sum_(k=49)^103
+          [epsilon^(5r+1-(s-r+1))]
+          { epsilon^(5r+1}
+            R_(r,1)(-k+epsilon)
+            P((76-k+epsilon)^2) }.
+
+Here [epsilon^j] denotes coefficient extraction, and
+  S_r={r+2,r+4,...,6r-1},
+  |S_r|=M_r.
+
+The M_r-by-M_r monomial matrix is
+
+  Cmat_r = [ (C_r x^j)_s ]_(s in S_r, 0<=j<M_r).
+
+If det(Cmat_r) is nonzero, then the actual perturbed coefficient
+vectors span all of Q^(S_r): the degree-0,...,M_r-1 multiplier
+polynomials constructed above are related to 1,x,...,x^(M_r-1)
+by an invertible triangular change of basis.
+
+This is the exact reduction of WX07 to one determinant problem.
+
+MODULAR CERTIFICATES:
+
+Use p0=10007. This is prime. All denominators in the local expansions
+for the base vector at n=1 are products of:
+  45!,
+  (150-2eta)! for eta in {48,50,53,56,60,74},
+  nonzero differences i-k with |i-k|<=54.
+Every such denominator is a p0-unit. Therefore reduction modulo
+10007 is legitimate, and a nonzero modular determinant proves
+det(Cmat_r) != 0 over Q.
+
+The exact finite-field computation gives:
+
+  r    M_r   d_r   det(Cmat_r) mod 10007
+  3      7     1          6831
+  5     12     1          6679
+  7     17     1          3961
+  9     22     1          7083
+  11    27     1          9416
+  13    32     2          9457
+  15    37     2          8537
+  17    42     2          3964
+  19    47     2          7927
+  21    52     2          8857
+  23    57     3          7118
+  25    62     3          9540
+  27    67     3          6326
+  29    72     3          8252
+  31    77     3           846
+  33    82     4          4960
+  35    87     4            96
+  37    92     4          4220
+  39    97     4          8761
+  41   102     4            90
+  43   107     5          4586
+  45   112     5          1204
+  47   117     5            91
+
+All listed determinants are nonzero. These are finite exact
+certificates, not a proof for all odd r.
+
+REPRODUCIBILITY:
+  attack-on-zeta-odd/FOURIER_GP_STOKES/polynomial_rank_certificate.py
+
+The script computes the local Laurent expansions modulo 10007,
+forms Cmat_r, and checks the listed determinant for each r.
+The modular convolutions use bounded integer arithmetic; no
+floating-point approximation is used.
+
+UNIFORM RANK THEOREM STILL OPEN:
+
+The remaining general statement is
+
+  for every odd r>=3, det(Cmat_r) != 0.
+
+A proof could come from:
+  (a) a closed determinant product formula;
+  (b) a recurrence in r with a nonzero modular invariant;
+  (c) a p-adic triangularization of the local coefficient map;
+  (d) a total-positivity or Chebyshev-system representation.
+
+The finite modular data are evidence for the conjectured uniform rank,
+not a substitute for one of these arguments.
+
+TARGET-ISOLATION CONSEQUENCE:
+
+Once det(Cmat_r)!=0 is proved, the degree-complete perturbation family
+gives a rational basis of the full odd-zeta coefficient space S_r.
+For any selected target s0 in S_r, solve the exact rational linear
+system to obtain a rational combination of the perturbed forms that
+annihilates every zeta(s), s!=s0. Clearing denominators yields
+
+  L_n^target = C_n zeta(s0)-B_n
+
+with C_n,B_n integers.
+
+This is only the coefficient-isolation step. To prove irrationality
+of zeta(s0), one must still establish:
+  - C_n != 0 with a quantitative prime-local certificate;
+  - a bound on the common denominator and cofactor height;
+  - a uniform saddle estimate after combining the forms;
+  - exponential smallness strong enough to make a nonzero integer
+    smaller than one under the rationality hypothesis.
+
+======================================================================
+
 ======================================================================
 
 ======================================================================
@@ -1594,6 +1825,10 @@ AX14 POLE_ORDER_STAIRCASE_SYMMETRIC_SUPPORT
   Exact support interval for the i-th Laurent coefficient, reflection
   symmetry, and half-interval formula for every GP-relevant odd i.
 
+AX15 DEGREE_COMPLETE_POLE_MULTIPLIER_IDENTITY
+  Exact polynomial multiplier formula for replacing 48 by a in
+  {49,...,74}; products give one multiplier of every degree up to 26d.
+
 WX — WORK ENDPOINTS
 -------------------
 
@@ -1627,12 +1862,13 @@ WX06 UNIVERSAL_ODD_ZETA_IRRATIONALITY
   for every k.
 
 WX07 GP_SADDLE_TARGET_ISOLATION_MATRIX
-  Build a full-rank family from the 21-type sublinear multiplicity
-  perturbations of Section 11D, eliminate nuisance odd-zeta coefficients
-  by an integer cofactor/Smith vector, and retain enough saddle margin
-  after the cofactor-height cost. The previous 5r count of labelled
-  +1 perturbations was invalid because occurrences in a repeated block
-  give identical rational functions.
+  Prove det(Cmat_r)!=0 for every odd r>=3, using the degree-complete
+  26-direction perturbation family of Section 11H. Finite modular
+  determinants are verified for odd r=3,...,47. Then control the
+  rational cofactor height, target prime-local nonvanishing, and the
+  O(d_r) saddle perturbation cost. The 21-type sublinear family is
+  superseded for rank generation; the original 5r labelled +1 count
+  remains invalid.
 
 CX — EXPLICIT CONJECTURAL INPUTS
 --------------------------------
@@ -1714,6 +1950,12 @@ BX12 PERTURBED_RANK_SWEEP_MOD_1009
 BX13 POLE_ORDER_STAIRCASE_IDENTITIES
   Paper-complete exact order-statistic support and reflection identities
   for the GP coefficient rows. Lean verification pending.
+
+BX14 FINITE_MONOMIAL_MAP_RANK_SWEEP_MOD_10007
+  Exact modular determinants for Cmat_r at odd r=3,...,47, with
+  reproducible script polynomial_rank_certificate.py. The corresponding
+  rational matrices are full rank for these finite r. Lean verification
+  pending; no uniform rank theorem is claimed.
 
 BX STATUS:
   Paper derivation complete; Lean source and exact dependency closure
@@ -1905,11 +2147,14 @@ BX:
 WX:
   The current single-filter saddle has an inadequate candidate exponent
   for k>=2; leading-saddle cancellation or a different family is needed.
-  The preferred route is WX07: target isolation from the 21-type
-  sublinear multiplicity family. Its candidate count, validity and
-  O(d) arithmetic/phase budgets are closed on paper; full coefficient
-  rank, cofactor height and p-adic nonvanishing remain open. The GP/Jordan Smith intertwiner and
-  Hilbert-compatible R/T transfer remain additional open obligations.
+  The preferred route is WX07: target isolation through the
+  degree-complete 26-direction polynomial multiplier family. The
+  multiplier basis and O(d_r) denominator/phase budgets are derived;
+  the monomial-map determinant is verified modulo 10007 for odd
+  r=3,...,47. Uniform rank, cofactor height, target p-adic nonvanishing,
+  and uniform saddle control remain open. The GP/Jordan Smith
+  intertwiner and Hilbert-compatible R/T transfer remain additional
+  open obligations.
 
 CX:
   Strong KGRH continuation and RH/GRH may be admitted only as explicit,
