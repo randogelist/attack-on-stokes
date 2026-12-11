@@ -461,29 +461,29 @@ Sources:
 
 3. WX — OPEN WORK INPUTS WITH CONCRETE CLOSURE ROUTES
 
-WX-01. EXACT MIXED HVR PACKET CELL READOUT
+WX-01. HISTORICAL HVR PACKET COMPATIBILITY (CLOSED AS AN ABSTRACT READOUT)
 
-Construct or identify one HVR packet F(m,j) in the normalized circle
-L^2 space such that, for the exact q_m and R_m of Route H,
+The exact character decomposition
 
-  F(m,0) = R_m restricted to Gamma,
-  Gamma={s: |s-1|=1/4}.
+  R_m = sum_(chi mod q_m) g_m(chi) Z_chi + U_m
 
-The packet must be the same packet used for the growth estimate.
-A historical packet with an unrelated readout is not compatible.
+constructs a direct-sum Hilbert packet with cells
+  (Z_chi|_Gamma)_chi and U_m|_Gamma,
+and an explicit bounded synthesis map
+  S_m((F_chi),F_U)=sum_chi g_m(chi)F_chi+F_U.
 
-Closure target:
-  V_m=sum_(j=0)^m ||F(m,j)||,
-  liminf_m log(1+V_m)/m=0.
+Its exact readout is
+  S_m(packet_m)=R_m|_Gamma.
 
-Then E_m<=V_m^2 and the rationality-forced lower growth in AX-06
-is contradicted.
+Parseval gives sum_chi |g_m(chi)|^2=1. The packet norm
+  V_m^mix =
+    (sum_chi ||Z_chi||_2^2)^(1/2)+||U_m||_2
+satisfies sqrt(E_m)<=V_m^mix.
 
-Current status:
-  The exact mixed-circle theorem is present on paper in
-  attack-on-zeta-odd/B-Tier.txt. No exact compatible historical
-  packet cell has been identified in the inspected source tree.
-  This is the primary WX target for the GRH route.
+This closes the algebraic same-packet readout requirement on paper.
+It is a newly constructed direct-sum packet, not an assertion that
+an unrelated historical HVR packet has the required cell. The
+subcritical estimate for V_m^mix is WX-02 and remains open.
 
 WX-02. SUBEXPONENTIAL MIXED-PACKET VARIATION
 
@@ -771,8 +771,9 @@ packet readout remains WX-01/WX-02.
 Route H — conditional mixed HVR:
 
   AX-01 + AX-04 + AX-05 + AX-06 + AX-07
+  + BX-08 (exact mixed-character packet readout)
   + CX-01
-  + WX-01 + WX-02
+  + WX-02 (subcritical mixed Gram growth)
   ==> Irrational(zeta(7)).
 
 If CX-02 is explicitly admitted in place of proving WX-01/WX-02,
@@ -1178,6 +1179,11 @@ the arithmetic structure.
   BX-07:
     ZETA7_OPTIMIZED_THREE_CIRCLE_ENERGY_OBSTRUCTION
     Exact on-paper lemma; Lean verification pending.
+
+  BX-08:
+    ZETA7_MIXED_CHARACTER_PACKET_READOUT
+    Exact finite Fourier/Hilbert direct-sum readout and Parseval
+    normalization; Lean verification pending.
 
   WX-02:
     ZETA7_FLAT_CHARACTER_MIXED_HVR_BOUND
