@@ -19,7 +19,7 @@ theorem strongKGRH_logDerivativeAgreement
   have hstrict :
       LSeries.abscissaOfAbsConv (kingsEulerCoeff k L) < s.re :=
     habsc.trans_lt (by exact_mod_cast hs)
-  have hLS := LSeries_hasDerivAt hstrict
+  have hLS := LSeries_hasDerivAt (s := s) hstrict
   have hF := HasDerivAt.const_mul (L.totient : ℂ) hLS
   have hExp := hF.cexp
   have hopen : IsOpen {z : ℂ | 1 < z.re} :=
