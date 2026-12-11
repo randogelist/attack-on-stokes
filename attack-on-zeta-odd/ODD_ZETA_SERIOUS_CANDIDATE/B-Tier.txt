@@ -3386,11 +3386,18 @@ Selected explicit conjectural input:
 Selected proof chain:
   CX03 -> BX10 -> BX01 -> universal odd-zeta irrationality.
 
-Classical fixed-modulus PNT-AP is the established analytic theorem
-behind BX03, not an additional conjectural input. No uniformity in L
-is used. The direct proof does not use CX01 classical RH, CX02
-AHVR/QQRH, Universal Dedekind RH, 2RH, RR/Herglotz, OZI, or
-Ball-Rivoal.
+CORRECTION: the selected Lean route does not need BX03/PNT-AP at all.
+Mathlib's Mathlib.NumberTheory.LSeries.PrimesInAP already proves
+ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div.
+After rational phase collapse, the strong-KGRH logarithmic derivative
+would bound the positive prime Dirichlet series near s=1, while that
+Mathlib theorem forces its finite partial sums at exponent 1 to be
+unbounded. Finite-sum continuity transfers the bound to exponent 1,
+giving the contradiction. No PNT-AP asymptotic or normalized-residue
+limit is required.
+
+The selected proof does not use CX01 classical RH, CX02 AHVR/QQRH,
+Universal Dedekind RH, 2RH, RR/Herglotz, OZI, or Ball-Rivoal.
 
 The existing A-TIER-HANDOFF.txt and its request are an ALTERNATE
 mixed-HVR route with CX01/CX02/CX04/CX05 and BX30. They do not
@@ -3410,5 +3417,93 @@ A-Tierability status:
   This is not A-Tier verification and not a Lean work pass.
   The KGRH-specific source and a matching native request are not yet
   present. The old HVR request is a separate pending candidate.
+
+======================================================================
+
+
+======================================================================
+34. LEAN CORRECTION — PRIME-PROGRESSION DIVERGENCE
+======================================================================
+
+CORRECTION:
+The direct CX03 contradiction has a shorter established arithmetic
+input than the normalized PNT-AP residue calculation in Sections
+2.1–2.2.
+
+Exact Mathlib source:
+  Mathlib.NumberTheory.LSeries.PrimesInAP
+
+Exact theorem:
+  ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div
+
+For every L>=2 and the unit residue class a=1 in ZMod L, it proves
+that the prime-restricted sequence
+
+  n |-> (if n.Prime then vonMangoldt.residueClass 1 n else 0) / n
+
+is not summable. Since vonMangoldt(p)=log p for prime p, this is
+exactly divergence of the prime harmonic-logarithmic weight in
+p=1 mod L.
+
+The theorem is already proved in the pinned Mathlib source. It uses
+Dirichlet L-function nonvanishing on Re(s)>=1 and the simple pole of
+the principal L-function. It proves more than infinitude of the
+progression and is exactly the divergence input needed here.
+
+34.1. Contradiction replacing BX03/PNT-AP
+
+Assume z_k=r in Q and choose a strong-KGRH factorial modulus L=j!
+with r.den|L. For every prime p=1 mod L,
+
+  r.den | p-1 | p^(3k-1)(p-1),
+
+so the KINGS phase is one.
+
+Let
+  D_(k,L)(s) = -K'_(k,L)(s)/K_(k,L)(s).
+
+Strong KGRH makes D holomorphic at s=1, hence continuous and bounded
+on a sufficiently small real interval to the right of one.
+
+The differentiated Euler-product identity (BX10) gives, for real
+sigma>1,
+
+  D_(k,L)(sigma)
+    = phi(L) * sum_(p prime, p=1 mod L)
+        (log p) p^(-sigma).
+
+Under the rationality assumption this is a positive real series.
+Mathlib's nonsummability theorem says its exponent-one terms
+
+  sum_(p prime, p=1 mod L) (log p)/p
+
+have unbounded finite partial sums. For each fixed finite cutoff,
+the corresponding sigma-series is continuous at sigma=1. The
+boundedness of D near one therefore transfers a uniform bound to
+every exponent-one finite partial sum. Contradiction.
+
+This proof requires neither the exact PNT-AP asymptotic nor a
+uniform estimate in L. It uses only:
+  * the existing Mathlib prime-progression nonsummability theorem;
+  * continuity of finite sums in sigma;
+  * the exact rational phase collapse;
+  * BX10, the differentiated Euler-product identity.
+
+34.2. Formalization classification
+
+  CX03:
+    KGRH_STRONG_COFINAL. Sole conjectural input.
+
+  BX10:
+    KGRH_LOG_DERIVATIVE_PRIME_SERIES_IDENTITY.
+    Derive the prime Dirichlet-series identity by differentiating the
+    Euler product on Re(s)>1. This is a theorem obligation, not a CX.
+
+  Existing certified Mathlib input:
+    ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div.
+    No new conjecture and no PNT-AP premise.
+
+The older normalized-residue proof remains a valid on-paper route,
+but it is no longer the preferred Lean route.
 
 ======================================================================
