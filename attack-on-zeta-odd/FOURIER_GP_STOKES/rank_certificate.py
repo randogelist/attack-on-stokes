@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Finite-field verification of perturbed Zudilin coefficient-matrix ranks.
+"""LEGACY finite-field certificates for the earlier 21-type family.
 
-All computations are exact in F_1009.  The rows are formed from the
-principal-part expansion of R_1(t) for the stated direction multisets.
+This file records the earlier selected-row calculations in F_1009.
+The preferred degree-complete construction is now documented in
+polynomial_rank_certificate.py, which tests the monomial coefficient map
+modulo 10007. The present file is retained for historical comparison.
 """
 from math import comb, factorial
 
