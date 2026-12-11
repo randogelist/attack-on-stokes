@@ -29,6 +29,8 @@ MZ-16    BX         All odd values exclude rational denominators through 10^120
 MZ-17    BX         Improved same-minor contour and prime witnesses, gap -4.13716767
 MZ-18    BX         No positive comparison in the stated straight-ray/local-cost class
 MZ-19    BX         Opposite-pole cancellation gains a prime power at sizes one and three
+MZ-20    AX         Earlier weight-seven determinant identities and exact finite witnesses
+MZ-21    BX         Weight-seven Farey exclusion through 10^5017, with exact replay
 
 1. The same zeta value in three coordinates (MZ-01)
 
@@ -866,6 +868,73 @@ An exact paired-pole calculation goes beyond those costs on an
 explicit rectangle. Its full determinant contribution is open.
 Proofs and replayable witnesses: attack-on-zeta/calibration/ZETA7_WX09_SAME_MINOR_RATE_OBSTRUCTION_B-TIER.txt,
 wx09_prime_certificate.py and wx09_contour_rational.py in this directory.
+
+15. Earlier unconditional arithmetic specific to weight seven (MZ-20, MZ-21)
+
+15.1 Bernoulli–Hankel determinant. The Release O note
+zeta7_determinant_arithmetic.md uses K=h+3, D_K(t)=product_(j=1)^K(t+j²)
+and Δ_h(X)=det[I_X(t^(i+j)/D_K(t))]_(0<=i,j<h). Here
+I_X(t^e)=(-1)^e B_(2e+2)(2e+7)!/[720(2e+2)!], and
+I_X(1/(t+j²))=j^6(X-H_j^(7))-1/6+1/(2j).
+For every h>=1 the exact result is
+
+  deg Δ_h=h,  [X^h]Δ_h=(-1)^(h(h+1)/2),  Δ_h(ζ(7))>0.
+
+Indeed [X]I_X(R)=-[t^-4]R(t) in the expansion at infinity. The
+X-coefficient matrix vanishes for i+j<h-1 and has entries -1 for
+i+j=h-1. Reversing the columns makes it triangular. At ζ(7), Prévost's
+positive integral representation makes the evaluated matrix a positive
+definite Gram matrix. With d_h the least common multiple of the reduced
+coefficient denominators, d_h Δ_h is primitive. Release O reconstructed
+the exact polynomials h=1 through 8 and verified each at h+1 different
+half-integers. Its companion data are zeta7_determinant_arithmetic_examples.json.
+For example P_1(X)=20333255-20155392X. The primitive evaluations in
+this sample grow from about 9.58·10^3 to 4.65·10^37. The same note gives
+liminf_h log(d_h)/h² < 1+2 log 2 as a sufficient, open condition.
+This family has its own normalization and no established transfer
+of that denominator condition to the nine-endpoint minors of WX-09.
+
+15.2 Two finite hits at the actual value. The earlier
+ZETA7_RATIONAL_CERTIFICATE_IDENTITY_B_TIER.txt gives
+  ζ(7)=-K_2^(5)(0)/90720=(2048/63)G(1,7),
+where G(a,s)=(2/Gamma(s)) integral t^(s-1)exp(-at)sech(t)dt on (0,infty).
+Its four-integer witness W_9=(2,13,2309472,2) yields exactly
+  0<120ζ(7)-121<614142226069487/315085140219957849<1/513.
+The final strict comparison reduces to a positive integer difference
+30178246311018. The general receiver requires accepted witnesses at
+arbitrarily high stages. The companion replay below independently
+recovers this concrete inequality via an Euler-eta enclosure.
+
+In the factorial route t_k=floor(k! L_(k²)+1/2), the actual integers
+are t_10=3659098 and t_11=40250076, so t_11-11t_10=-2. The recorded
+native carry declarations give the residue 9 mod 11 and nonvanishing.
+Paper transport gives 44 dist(10! L_100,Z)>=122/21>1. See
+attack-on-zeta-odd/Zeta7Spine/RESIDUE_SEED_10_CERTIFICATE.json and
+attack-on-zeta/calibration/ZETA7_RESIDUE_NATIVE_WORK_CHECKS.json.
+These inputs establish individual successes. They supply no cofinal
+family or estimate for the actual WX-09 minor.
+
+15.3 A ζ(7)-specific finite exclusion beyond MZ-16. The earlier
+bkqr_zeta7_exact_certificate.txt contains an exact interval for ζ(7)
+with 10000 common decimal places. At Farey order B=10^5017 both
+endpoints are strictly between the same consecutive fractions. An
+independent reproduction with no archived zeta digits is
+attack-on-zeta/calibration/zeta7_finite_witness_replay.py.
+
+The replay uses 34000 terms of the positive Euler expansion of η(7).
+For weights w_i=sum_(j=i+1)^J binom(J,j) the signed finite sum is
+2^-J sum_i (-1)^i w_i/(i+1)^7. The omitted eta-tail is in [0,2^-J]
+by the positive moment formula of MZ-16. Each signed floor taken
+after multiplying by 2^64 costs less than one integer unit. Multiply
+the resulting rational endpoints by 64/63 to enclose ζ(7). Continued
+fractions locate a/b<c/d with b,d<=B. Exact integer products verify
+bc-ad=1, b+d>B and strict inclusion of the entire zeta enclosure.
+Every intermediate fraction has denominator at least b+d. Thus every
+reduced denominator through 10^5017 is excluded. The same replay gives
+  0 < b ζ(7)-a < (39/100)·10^-5017
+for the computed lower neighbor. These are finite statements for s=7;
+MZ-16 still gives the separate uniform 10^120 result for all odd s>=3.
+No RH hypothesis or new Lean execution is used.
 
 Evidence and register scope
 The GP and Euler identities have their own repository source records.
