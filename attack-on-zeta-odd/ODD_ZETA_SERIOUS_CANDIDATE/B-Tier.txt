@@ -1051,7 +1051,7 @@ chain. They remain open and are retained below, but are non-blocking and
 are not counted as active WX endpoints for the frozen theorem.
 
 
-WX01  AHVR_QQRH_GP_DYADIC_GAUSS_HVR_TOWER
+OPTIONAL-WX01  AHVR_QQRH_GP_DYADIC_GAUSS_HVR_TOWER
 
   Goal:
     Construct one scalar HVR packet F(P,j) for the dyadic additive
@@ -1082,7 +1082,7 @@ WX01  AHVR_QQRH_GP_DYADIC_GAUSS_HVR_TOWER
     exact missing edge is a uniform Gauss-vector cross-character
     readout along the entire 2-power conductor tower.
 
-WX02  GP_UPSF_SECOND_ORDER_GRAM_MATCH
+OPTIONAL-WX02  GP_UPSF_SECOND_ORDER_GRAM_MATCH
 
   Goal:
     Identify the exact GP prime-frame Gram kernel
@@ -1095,7 +1095,7 @@ WX02  GP_UPSF_SECOND_ORDER_GRAM_MATCH
   WX content is the concrete kernel identity in the frozen project
   source spaces; matching ranks or positivity alone is insufficient.
 
-WX03  KINGS_NEG_FDSP2_PHASE_PACKET_LOCALIZATION
+OPTIONAL-WX03  KINGS_NEG_FDSP2_PHASE_PACKET_LOCALIZATION
 
   Goal:
     Construct the exact source-space map that places the adjacent-degree
@@ -1112,7 +1112,7 @@ WX03  KINGS_NEG_FDSP2_PHASE_PACKET_LOCALIZATION
     The frozen OZI_UPSF_MASTER_ISOMETRY is not redefined. Its schematic
     graded form does not by itself establish this localization.
 
-WX04  ROYAL_ZERO_TO_KINGS_PRIME_PAIR_INTERTWINER
+OPTIONAL-WX04  ROYAL_ZERO_TO_KINGS_PRIME_PAIR_INTERTWINER
 
   Goal:
     Identify the Royal/Montgomery zero-phase defect with the
