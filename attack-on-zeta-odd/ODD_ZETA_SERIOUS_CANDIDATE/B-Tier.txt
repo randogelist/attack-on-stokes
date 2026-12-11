@@ -25,7 +25,7 @@ SOURCE STATUS:
   Mathlib; no external BX10 provider binder remains.
   The alternate mixed-HVR Lean source remains separate.
 EVIDENCE:
-  Latest KGRH source edit: 977318abb1ffa0e3984a92254a878caa74d3e1f3.
+  Latest KGRH source edit: 01713fd5feae37fabebb6feb5b07086ed8ceab91.
   Repository main HEAD observed during A-Tier preparation:
   d448446b31beaa01c05121eaad6d1d6bacd2518d.
   Source has been statically read back only; no Lean/Lake/kernel
