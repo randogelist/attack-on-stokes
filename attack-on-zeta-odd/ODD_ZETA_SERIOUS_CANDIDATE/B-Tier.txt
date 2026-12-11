@@ -28,9 +28,9 @@ SOURCE STATUS:
   The alternate mixed-HVR Lean source remains separate.
 EVIDENCE:
   Latest corrected KGRH source commit:
-  232ca645101d9b81b4d2208529c16698089b0cef.
-  Repository main HEAD observed after source repair:
-  861178f6229142592ea92fac49b2098aa0ede3f4.
+  3bd25fb4c48d9b9e26b67db3b620c433dd8b1477.
+  Repository main HEAD at this source correction:
+  3bd25fb4c48d9b9e26b67db3b620c433dd8b1477.
   Source has been statically read back only; no Lean/Lake/kernel
   execution or native result is claimed.
   Alternate HVR request odd-zeta-serious-f242c1dc-e07-r1 remains bound
@@ -3728,3 +3728,38 @@ Remaining WX endpoints: 2
 
 ======================================================================
 
+
+======================================================================
+37. STATIC A-TIER AUDIT CORRECTION — COMPLEX LOG ORIENTATION
+======================================================================
+
+A static read of the exact request-03 source commit
+232ca645101d9b81b4d2208529c16698089b0cef identified one reversed
+library identity in PhaseCollapse.lean:
+
+  Complex.ofReal_log (hx : 0 <= x) :
+    (Real.log x : ℂ) = Complex.log (x : ℂ).
+
+The source had incorrectly used the symmetry of this equality, while
+the goal was already oriented as
+
+  Complex.log (n : ℂ) = (Real.log (n : ℝ) : ℂ).
+
+The correction removes .symm and uses Complex.ofReal_log directly.
+
+Corrected source commit:
+  3bd25fb4c48d9b9e26b67db3b620c433dd8b1477.
+
+Execution/evidence boundary:
+  * Request 03 remains immutably bound to 232ca645101d9b81b4d2208529c16698089b0cef.
+  * The corrected source is not compiled by request 03.
+  * Request 03's later state is UNKNOWN; no CI/GitHub polling was done.
+  * Do not dispatch a duplicate until request 03 has a matching terminal result.
+  * The systemd service restart reported active/running by the user, but
+    the pasted journal excerpt did not show a fresh post-restart
+    Connected to GitHub or Listening for Jobs event.
+  * Native compile and kernel audit for corrected source remain UNKNOWN.
+
+This is a source-level correction, not a compilation result.
+
+======================================================================
