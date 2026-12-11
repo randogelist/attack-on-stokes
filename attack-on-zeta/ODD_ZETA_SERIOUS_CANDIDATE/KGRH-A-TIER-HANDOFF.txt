@@ -3,9 +3,10 @@ ODD_ZETA_SERIOUS_CANDIDATE — KGRH-ONLY CONDITIONAL A-TIER HANDOFF
 
 STATUS
 ------
-KGRH-specific Lean source candidate prepared and committed.
-Source statically read back; no Lean/Lake/kernel execution has occurred.
-No native request is registered for this route.
+KGRH-specific Lean source candidate prepared and statically read back.
+Immutable native request kgrh-odd-zeta-20261211-01 was published to
+randogelist/test/main; publication state is SUBMITTED only.
+No Lean/Lake/kernel result has been observed.
 Classification: one-CX conditional source candidate; A-Tierability ready
 on paper. The BX10 logarithmic-derivative bridge is proved internally
 in LogDerivative.lean from Mathlib's LSeries derivative theorem.
@@ -188,9 +189,17 @@ EVIDENCE / WORKER BINDING
     actual_registered_workers = null;
     direct_remote_assistant_connected = false.
   No authenticated KGRH worker assignment or request exists.
-  KGRH-specific compile request: NONE.
-  Worker assignment for this new target: NONE.
-  Native compilation/kernel audit: NOT RUN.
+  KGRH-specific compile request: kgrh-odd-zeta-20261211-01.
+  Scheduler repository commit: c5db8ee154e17281c84a770636d000ae34daa1ba.
+  Exact binding:
+    source repository: randogelist/attack-on-stokes
+    source commit: 83f9ef01e683c9102ecb40c004b9cc9459c5f098
+    package: attack-on-zeta
+    target: +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts
+    worker: leaner-e-01
+  State: SUBMITTED (publication acknowledgement).
+  QUEUED/RUNNING/FINISHED: UNKNOWN; no polling performed.
+  Native compilation/kernel audit: no result observed.
   Final certification: NOT CLAIMED.
 
 The old request odd-zeta-serious-f242c1dc-e07-r1 is assigned to
