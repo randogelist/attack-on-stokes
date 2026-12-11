@@ -1,0 +1,497 @@
+NSE_AXIOMATIC_MULTIVERSE
+B-TIER SUPPLEMENT 08 — SINGLE-CUTOFF GALERKIN ACTION AND MASS CERTIFICATES
+2026-12-11 | main | on-paper derivation; not Lean-certified
+
+MASTER THEOREM: NAM74 — PERIODIC_FINITE_GALERKIN_MASS_EQUIVALENCE
+
+For every finite dimension d>=2, on the normalized mean-free torus,
+fix the effective centered Gaussian candidate from NAM59/NAM62,
+before viscosity or any certificate budget. Put s=d+2. For each
+positive integer h,m,k, there is an explicit integer R=m(k+4)+1.
+There is an explicit primitive recursive cutoff threshold
+N_*(d,h,R,B) such that the following are equivalent:
+
+  (P) for every real nu>0, the fixed law mu_d assigns mass one
+      to the global physical strong-regularity domain;
+
+  (G) for every h,m,k>=1 there exist positive integers B,N with
+      N>=N_*(d,h,R,B) and
+      inf_(nu in [1/m,m]) mu_d{a: A_N(a/nu,h)<B}
+           > 1-2^(-k-1).
+
+Here A_N is the actual action of ONE spherical Fourier Galerkin
+solution at normalized viscosity 1. The probability in (G)
+depends only on finitely many Fourier coordinates; the discarded
+full-data norm tail is controlled separately by the fixed Gaussian
+compact exhaustion. Thus there is a primitive recursive finite
+accepting-trace predicate for each budget in (G).
+The theorem does not prove (P), any required mass inequality,
+or a selected GGH representation gap. The cutoff threshold is
+intentionally conservative and is not a practical complexity bound.
+
+SOURCE AND INTERFACE RECORD
+
+NSE_AXIOMATIC_MULTIVERSE/B-Tier.txt
+  @ 1d365e74379371d055d598c2668b8a2435a979d3:
+    rational Sobolev error bootstrap and finite Fourier estimates.
+NSE_AXIOMATIC_MULTIVERSE/B-Tier_QUANTUM_EXCLUSION_ARITHMETIC.txt
+  @ 60df43b53be56e46283efb6a4f136dd06338c388:
+    NAM57 joint mass/viscosity interval-cover verifier;
+    NAM58 physical finite-horizon action identification;
+    NAM59 explicit fixed Gaussian candidate.
+NSE_AXIOMATIC_MULTIVERSE/B-Tier_GAUSSIAN_LOW_ORACLE.txt
+  @ ed978adb9a917da84ae64c779e5d708bbcd72434:
+    NAM62 compact Gaussian sectors and tails;
+    NAM63 worst viscosity defect; NAM67 Gaussian norm tails.
+
+Project README.md records T3_PREFIX_TIGHTNESS as an open provider.
+A_TIER/NSE_QFB_COMPUTABILITY_IDENTITIES.md, sections 2–4, records
+native spherical Galerkin action/regularity identities and the
+general all-dimensional critical action density. This supplement
+gives a separate explicit periodic analytical and effective mass
+receiver using normalized Fourier norms. Exact identification with
+the project's native declarations, time/viscosity normalization,
+and selected GGH providers remains a formalization obligation.
+No existing provider is promoted merely from this derivation.
+
+Literature precedent:
+C. Morosi and L. Pizzocchero, On approximate solutions of the
+incompressible Euler and Navier-Stokes equations, Nonlinear Analysis
+75 (2012), 2209–2235, DOI 10.1016/j.na.2011.10.020,
+https://arxiv.org/abs/1104.3832 .
+They develop quantitative a posteriori Sobolev control of exact
+solutions from approximate solutions, including Galerkin examples.
+The derivation below uses a direct elementary Fourier product
+bound and a dissipative bootstrap; no novelty relative to all
+prior a posteriori or Galerkin convergence results is claimed.
+
+0. PRECISE NORMALIZATION
+
+Work on T^d=(R/2pi Z)^d with normalized Haar measure, real
+mean-free solenoidal velocities, unit viscosity, and the usual
+periodic Leray pressure. Use
+  <j>=(1+|j|^2)^(1/2),
+  ||v||_r^2=sum_j <j>^(2r)|v_j|^2,
+  ||v||_dot,r^2=sum_(j!=0)|j|^(2r)|v_j|^2.
+Let P_N project onto 0<|j|<=N, with integer N>=1.
+The Leray multiplier P commutes with P_N, derivatives and
+Sobolev weights. Define
+  B(v,w)=P div(v tensor w),
+  v_N'=Delta v_N-P_N B(v_N,v_N),  v_N(0)=P_N a.
+The finite-dimensional ODE preserves reality and solenoidality.
+Its L2 energy identity
+  (1/2)(||v_N||_0^2)'=-||grad v_N||_0^2
+holds by orthogonality and cancellation. Thus every finite N
+solution exists for all time: the finite coordinate vector
+stays bounded on finite time intervals.
+Put r=(d-1)/2 and
+  A_N(a,h)=integral_0^h ||v_N(t)||_dot,r^4 dt.
+The exact physical maximal strong H^s lifespan is denoted T_*(a).
+All mathematical data in the master statement belong to the
+registered smooth initial class (the argument also works for
+initial H^s data). Standard local H^q theory, q=s-1=d+1,
+provides uniqueness, continuous dependence and continuation on
+bounded H^q windows. Since q>d/2+1, the elementary algebra
+estimate and the mild heat contraction suffice. Persistence and
+positive-time smoothing identify the H^q and H^s maximal times
+for H^s initial data: at a positive restart time the H^q solution
+is smooth, so a longer H^q solution would extend the H^s one.
+No weak-solution uniqueness claim is made.
+
+1. NAM70 — EXPLICIT LATTICE PRODUCT AND ACTION CONTROL
+
+Set s=d+2, r=(d-1)/2, and define the positive integers
+  S_d=2d*3^(d-1),
+  K=(d+1)^s [2^(2s+1)(1+2S_d)+2S_d+1],
+  C=2^(d+1)*K,
+  K_d=8 C^4.
+We prove the product estimate
+  ||v tensor v||_s <= C ||v||_dot,r ||v||_(s+1/2)
+for mean-free v. The generous constants make all ensuing
+integer bounds explicit uniformly in d.
+
+For a fixed output frequency k, split the Fourier convolution
+sum over j+l=k into the two parts ||j||_infty<=||l||_infty and
+||j||_infty>||l||_infty. For the first part the weighted
+Cauchy-Schwarz factor is
+  <k>^(2s) sum_(j+l=k, ||j||_inf<=||l||_inf)
+                <j>^(-(d-1)) <l>^(-(2s+1)).
+We claim this factor is at most K, including zero frequencies.
+The integer cube shell of radius t>=1 has at most
+  (2t+1)^d-(2t-1)^d <= S_d t^(d-1)
+points by the mean value theorem. If k=0, then l=-j and the
+factor is bounded by 1+S_d sum_(t>=1) t^(-2s-1)<=1+2S_d.
+If R0=||k||_inf>=1 then <k>^(2s)<=(d+1)^s R0^(2s)
+and ||l||_inf>=R0/2 on the indicated part.
+For ||j||_inf<=2R0, the sum of <j>^(-(d-1)) is at most
+1+2R0 S_d<=(1+2S_d)R0. The remaining weight
+<l>^(-(2s+1)) is at most (2/R0)^(2s+1).
+Their contribution to the weighted factor is at most
+  (d+1)^s 2^(2s+1)(1+2S_d).
+For ||j||_inf>2R0 the ordering gives ||l||_inf>=||j||_inf;
+the shell sum is bounded by S_d sum_(t>2R0)t^(-2s-1)
+<=S_d(2R0)^(-2s)/(2s) by integral comparison.
+After multiplication by <k>^(2s), this is at most
+(d+1)^s S_d. The stated K covers both parts of the bound.
+Exchanging j,l gives the identical estimate for the other half.
+
+Apply Cauchy-Schwarz with these weights and then sum over k.
+The remaining double sum is bounded by
+||v||_r^2 ||v||_(s+1/2)^2, by reindexing all pairs (j,l).
+Triangle inequality for the two convolution halves gives
+  ||v tensor v||_s <= 2 sqrt(K) ||v||_r ||v||_(s+1/2).
+This also holds for vector/tensor fields using Euclidean and
+Frobenius norms, since |v_j tensor v_l|=|v_j||v_l|.
+For mean-free v, ||v||_r <= 2^(r/2)||v||_dot,r.
+Since K>=1 and r/2<=d, the chosen C dominates the coefficient.
+This proof uses no unspecified dimension-dependent fractional
+product constant.
+
+Let Y=||v_N||_s^2, D=||grad v_N||_s and U=||v_N||_dot,r.
+Taking the H^s energy identity, projection causes no error
+because v_N lies in its range. Divergence is moved onto the
+test field:
+  (1/2)Y'+D^2 <= ||v_N tensor v_N||_s D.
+Mean-freeness gives ||v_N||_(s+1)<=sqrt(2)D.
+Interpolation yields
+  ||v_N||_(s+1/2) <= 2^(1/4) Y^(1/4) D^(1/2).
+Hence the right side is at most 2 C U Y^(1/4) D^(3/2).
+Young's inequality x*y <= (3/4)x^(4/3)+(1/4)y^4
+with x=D^(3/2) yields
+  Y' <= 8 C^4 U^4 Y = K_d U^4 Y .
+Gronwall proves
+  sup_[0,h]||v_N||_s <= ||a||_s exp(K_d A_N(a,h)/2).
+The weaker exponent K_d A_N is also valid.
+This estimate is uniform in N and fully explicit.
+The same differential inequality applies to actual preterminal
+smooth trajectories. In particular it also proves divergence
+of the physical action at a finite H^s maximal time by continuation.
+
+2. NAM71 — SINGLE-CUTOFF SOUNDNESS WITH EXPLICIT THRESHOLD
+
+Fix integers h,R,B>=1. Let
+  M=R*4^(K_d B)+1,
+  C_alg=2^s(1+2*3^d),
+  L=4 C_alg^2 (2M+1)^2,
+  Q=4^(h L) [R^2+4h C_alg^2 M^4],
+  N_*(d,h,R,B)=1+Q.                                      (1)
+All operations are primitive recursive in the integer inputs.
+The threshold can be drastically reduced by checking N^2>Q
+directly; the larger integer (1) is a convenient unambiguous
+sufficient threshold.
+
+Assume ||a||_s<=R and A_N(a,h)<=B. Section 1 gives
+||v_N||_s<M throughout [0,h], since exp(x)<=4^x for x>=0.
+The algebra estimate
+  ||v tensor w||_q<=C_alg ||v||_q ||w||_q, q=s-1 or s,
+follows from the elementary weighted Young inequality of
+the parent derivation (the H^q lattice weight sum is bounded
+by 1+2*3^d since 2q>d+1).
+The full residual is exactly
+  E_N=v_N'-Delta v_N+B(v_N,v_N)=(I-P_N) B(v_N,v_N).
+The high-frequency tail estimate and Leray contraction give
+  ||E_N||_(q-1) <= C_alg M^2/N,
+  ||a-P_N a||_q <= R/N.
+Indeed q-1=s-2, so the omitted one derivative is obtained
+from the H^(s-1) nonlinear bound; the full frequency support
+of the quadratic term is retained before taking I-P_N.
+
+For w=u-v_N where u is the exact maximal solution, let
+y=||w||_q^2 and D1=||w||_(q+1). The difference equation and
+mean-free dissipation yield
+  y' <= -D1^2+2D1 [C_alg(2M+sqrt(y))*sqrt(y)+delta],
+  delta=C_alg M^2/N.
+Completing the square and using y<=1 gives
+  y' <= L y+4 delta^2.
+The initial value is <=(R/N)^2. The bootstrap bound is
+  y(t) <= 4^(h L) [(R/N)^2+4h delta^2]=Q/N^2 .
+If N>=N_* then this is strictly less than 1. Continuity
+prevents first exit; a finite maximal endpoint at or before h
+would contradict the resulting bounded H^q norm of u.
+By the local-class identification in section 0, T_*(a)>h.
+Thus
+  N>=N_* and ||a||_s<=R and A_N(a,h)<=B => T_*(a)>h.       (2)
+This is a finite-dimensional sufficient condition for true
+native regularity, not the assertion that a Galerkin solution
+is itself the physical solution. It controls one full residual
+and the entire initial high-frequency tail.
+
+3. NAM72 — FULL EXTENDED ACTION CONVERGENCE
+
+Suppose first T_*(a)>h. Let u be its exact strong solution
+and choose M0>=1 an integer bounding ||u||_s on [0,h].
+The projected exact trajectory U=P_Nu satisfies the
+Galerkin equation with residual
+  E=P_N[B(U,U)-B(u,u)].
+Because ||U-u||_q<=M0/N and both trajectories have H^q norm
+<=M0, the residual has H^(q-1) norm <=2 C_alg M0^2/N.
+The initial value U(0)=P_N a equals v_N(0).
+Compare v_N with U by the same H^q energy bootstrap, now
+with the projected nonlinear difference; P_N is a contraction
+and commutes with the inner product. With
+  L0=4 C_alg^2(2M0+1)^2,
+  delta0=2 C_alg M0^2/N,
+the squared H^q error is <=4^(h L0)*4h delta0^2 as long
+as it is <=1. For sufficiently large N the strict bootstrap
+closes and this bound tends to zero as N tends to infinity.
+Adding the Fourier tail of u proves uniform convergence
+  v_N -> u in C([0,h];H^q).
+In particular ||v_N||_q<=M0+1 for all sufficiently large N,
+with the required cutoff depending only on d,h,M0, not on
+the particular trajectory or datum. Since r<=q, continuity
+of the fourth power of the homogeneous norm on bounded sets
+gives convergence of A_N to the physical action.
+
+If T_*(a)<=h, choose integer R>=||a||_s. For every integer B>=1,
+(2) implies A_N(a,h)>B for every N>=N_*(d,h,R,B). Thus the
+whole sequence A_N tends to infinity, not just some
+subsequence or limsup. The physical action integral over
+[0,T_*) diverges by the action estimate/continuation argument,
+as in NAM58. Therefore in extended nonnegative reals
+  A_N(a,h) -> A(a,h)=integral_0^min(h,T_*(a))
+                                  ||u(t)||_dot,r^4 dt.
+In particular
+  T_*(a)>h <=> liminf_N A_N(a,h)<infinity
+            <=> sup_N A_N(a,h)<infinity .
+These are finite-horizon statements, not uniform bounds
+over all initial data or all horizons. Finite Galerkin
+ODEs themselves never have a finite blowup time.
+
+4. NAM73 — EXACT DEFECT AS GALERKIN PROBABILITY TAIL
+
+Let mu be any fixed probability law on the smooth data class,
+or on H^s, and define
+  delta_h(nu)=mu{a:T_*(a/nu)<=h}
+for normalized time and viscosity. Each A_N(a/nu,h) is a
+continuous function of finitely many Fourier coordinates and nu>0.
+Measurability of the exact lifetime event follows from local
+continuous dependence. For every fixed nu, the pointwise result
+of section 3 gives, by Fatou and reverse Fatou for indicators,
+  mu{A>B} <= liminf_N mu{A_N>B}
+        <= limsup_N mu{A_N>B} <= mu{A>=B}.
+Here A and A_N are evaluated at a/nu and h, and B is finite.
+At finite action atoms no convergence at the threshold is
+asserted. Letting integer B tend to infinity proves
+  delta_h(nu)=lim_(B->infinity) liminf_N mu{A_N>B}
+             =lim_(B->infinity) limsup_N mu{A_N>B}.       (3)
+The order of limits cannot be reversed: each finite ODE has
+finite action, so taking B to infinity first yields zero.
+
+There is also a bounded transform identity, for B>0:
+  lim_N integral exp(-A_N(a/nu,h)/B) dmu
+       =integral exp(-A(a/nu,h)/B) dmu,
+with exp(-infinity)=0. Letting B increase to infinity gives
+the regular mass 1-delta_h(nu) by monotone convergence.
+
+Uniform worst-viscosity version. Put I_m=[1/m,m],
+D_(h,m)=max_(nu in I_m) delta_h(nu), as in NAM63.
+For fixed integer M0>=1 define the joint open set of
+(a,nu) with T_*(a/nu)>h and sup_[0,h]||u_(a/nu)||_s<M0.
+It is open by local H^s continuous dependence, iterated
+through the finite horizon, and continuity of a/nu.
+For any open joint relation, its section mass under a fixed
+Borel probability measure is lower semicontinuous: if nu_j->nu,
+each a in the section at nu eventually belongs to the sections
+at nu_j, so Fatou applies. Hence the section-mass superlevel
+sets of these increasing M0-bounded regular regions are open.
+
+If D_(h,m)<1, fix epsilon>0 with epsilon<1-D_(h,m).
+For every nu the union of the M0-bounded regular regions has
+mass >=1-D_(h,m). Thus for some M0 its mass exceeds
+1-D_(h,m)-epsilon. Compactness of I_m and the increasing open
+superlevel cover yield a single M0 working at every nu.
+Section 3 then gives a single N0 such that for every N>=N0
+and every such bounded trajectory, A_N<=h(M0+1)^4.
+For integer B>h(M0+1)^4 this gives
+  sup_(nu in I_m) mu{A_N>B} <= D_(h,m)+epsilon
+for every N>=N0. The case D=1 needs no upper estimate.
+For the converse lower bound, fix a maximizing viscosity
+(or use an approximating sequence if attainment is not used).
+At that viscosity the indicator of A_N>B tends to 1 on
+the bad set, so Fatou gives liminf_N sup_nu mu{A_N>B}>=D.
+Therefore
+  D_(h,m)=lim_(B->infinity) liminf_N sup_(nu in I_m) mu{A_N>B}
+         =lim_(B->infinity) limsup_N sup_(nu in I_m) mu{A_N>B}.
+The same conclusion holds when N is restricted to any
+cofinal subsequence, by the identical estimates.
+In particular zero finite-horizon defect at all viscosities
+in I_m is equivalent to asymptotic tightness of these
+finite-dimensional actions, uniformly in viscosity.
+This is the actual native analytical content underlying the
+periodic probability-tail receiver, not proof of tightness.
+
+5. NAM74 — ONE FINITE-DIMENSIONAL MASS CERTIFICATE PER BUDGET
+
+Now use the Gaussian candidate of NAM59 and NAM62 for each d.
+For every integer k>=1, the compact Gaussian sector K_k has
+mass >=1-2^(-k-1) and sup_(a in K_k)||a||_s<=k+4.
+For nu in I_m and R=m(k+4)+1, this gives uniformly
+  mu{||a/nu||_s>R} <= 2^(-k-1).
+By (2), whenever N>=N_*(d,h,R,B),
+  delta_h(nu) <= mu{||a/nu||_s>R}+mu{A_N(a/nu,h)>B}.
+Consequently the finite-coordinate event with strict bound
+A_N<B and mass >1-2^(-k-1) at every nu certifies
+delta_h(nu)<2^(-k) uniformly in I_m.
+If its probability infimum is strictly above that threshold,
+the conclusion follows as stated in (G).
+Taking all k gives zero finite-horizon defect. Taking all
+h,m gives the left side (P) of the master equivalence.
+
+Conversely, assume (P). Fix h,m,k and let q0=1-2^(-k-1).
+As in section 4, every viscosity has regular mass one, so
+some integer M0 has mass of its bounded regular region >q0.
+The increasing open section-mass superlevel cover of I_m
+gives one common M0. Choose integer B>h(M0+1)^4, then take N
+large enough both for the uniform convergence estimate of
+section 3 and the threshold (1) for the chosen R,B.
+For all such N and every nu, the event A_N<B contains the
+bounded regular region and hence has mass >q0.
+The finite-coordinate event is jointly open in (a,nu),
+so its section mass is lower semicontinuous and attains
+its minimum on I_m. Its infimum is therefore strictly >q0.
+This establishes (G). It is important that N is chosen AFTER
+B, since the sound cutoff threshold depends on the action
+budget. Choosing a large B after a fixed N without checking
+the threshold does not certify anything about physical NSE.
+
+For other computable fixed laws on H^s the same equivalence
+holds by first searching for an integer R with
+mu{||a||_s<R/m}>1-2^(-k-1). This search terminates because
+the balls exhaust H^s and their masses are lower semicomputable.
+The explicit R above is for the Gaussian candidate, without
+changing that law as the budgets vary.
+
+6. NAM75 — EFFECTIVE GALERKIN MASS VERIFIER
+
+For fixed finite N the Galerkin ODE is a real polynomial ODE
+with rational coefficients in the finite real and imaginary
+Fourier coordinates; rational Leray entries and the condition
+|j|^2<=N^2 are exact. Its trajectory and integrated action are
+computable uniformly on bounded boxes of the finite coordinates
+and on rational viscosity intervals bounded away from zero.
+Here is the required effective justification.
+
+An initial rational coordinate box has an explicit upper bound
+on the initial L2 norm (including multiplication by 1/nu).
+The exact energy identity keeps the solution in that bounded
+ball. A slightly enlarged coordinate box has computable
+rational bounds on the polynomial vector field and its first
+derivatives. Explicit Euler approximations on a sufficiently
+fine rational time grid converge with computable error:
+the local truncation error is bounded by a constant times
+the squared step, using the vector-field and derivative bounds;
+the global error obeys the corresponding discrete Gronwall
+recurrence. Choosing the step with a strict error margin <1
+ensures all approximations stay inside the enlarged box,
+justifying those derivative bounds. Initial coordinate errors
+propagate by the same Lipschitz estimate. An arbitrary small
+requested accuracy is achieved by increasing resolution.
+The integral of the fourth power of the weighted finite
+norm is computable by the same error enclosures and rational
+quadrature using time continuity bounds. The weights |j|^(d-1)
+in the squared homogeneous norm are computable real algebraic
+numbers; their approximations have explicit rational errors.
+No exact equality comparison for computable reals is needed.
+
+It follows that { (a,nu): A_N(a/nu,h)<B } is uniformly
+effectively open: use the continuous finite-coordinate
+projection, the effective ODE evaluation and its bounded-box
+modulus to enumerate rational coordinate boxes and viscosity
+intervals satisfying the strict action bound. Alternatively
+pull the coordinate boxes back to the ambient H^s computable
+space and enumerate smaller basic balls. The finite projected
+Gaussian law is computable, either by the pushforward of the
+parent law algorithm under the finite linear projection, or
+by finite Gaussian series truncation and the explicit tail
+estimate. No invertibility of a finite covariance matrix is
+required for the open-mass semidecision.
+
+As in NAM57, enumerate finite unions of certified coordinate
+boxes with mass strictly greater than q0=1-2^(-k-1) on an
+open rational viscosity interval. These intervals exhaust
+the set of viscosities where the action event has mass >q0.
+Test finite interval covers of I_m, including its endpoints.
+A successful cover certifies that the section-mass infimum is
+>q0: each of the finitely many intervals has its own strict
+mass lower bound, and the smallest of these bounds still
+exceeds q0. Conversely if all section masses exceed q0,
+the compact interval has a finite subcover by the emitted
+intervals. Thus the mass-cover search is sound and complete.
+
+Dovetail integers B,N satisfying (1) with these finite mass
+tests for each h,m,k,d. A successful finite computation
+trace is a certificate for that budget. Standard trace
+checking is primitive recursive. Therefore one obtains a
+single Pi^0_2 upper arithmetic representation for the
+all-dimensional periodic physical QE assertion, using the
+actual finite-dimensional dynamics and no arbitrary
+approximate-trajectory search. The verifier is specified on
+paper; no accepting mass certificate was actually computed.
+The threshold is enormous, and no efficiency or numerical
+tractability is claimed.
+
+7. NAM76 — EXACT REMAINING PROVIDER AND MULTIVERSE
+
+For the explicit Gaussian candidate the remaining periodic
+probability provider can now be stated in two equivalent ways:
+  (i) for all d,h,m, the worst-viscosity Galerkin action tails
+      are asymptotically tight, with order of limits (3);
+  (ii) every integer budget h,m,k,d admits one action bound B
+       and one sufficiently large N with the finite-dimensional
+       Gaussian probability in (G).
+Neither follows merely from the L2 energy identity for finite
+Galerkin solutions. That identity bounds the integral of
+||grad v_N||_2^2, not the critical fourth-power action.
+For d=3 the latter is the fourth-power H1 enstrophy norm
+integral. Controlling its fixed-law probability tails remains
+a substantive mathematical obligation (the T3_PREFIX_TIGHTNESS
+type of provider). The all-viscosity uniform version follows
+from sectionwise physical QE and conversely, as proved above;
+it is not a uniform-in-data regularity claim.
+
+A pointwise SCB obstruction producing a true singular
+trajectory would force its Galerkin actions to diverge at
+every sufficiently large cutoff. To contradict physical QE
+one must additionally obtain positive Gaussian mass of
+such data (or an open bad neighborhood under full support).
+No SCB inequality, singularity or positive bad mass is
+proved here. A null singular set is compatible with the
+probability-one target.
+
+The proof is periodic and does not provide whole-space
+Galerkin approximation or the unresolved unforced domain
+transfer. It does not settle the selected GGH soundness,
+measurability, or null representation gap required by MMSM.
+The same arithmetic absoluteness and conditional multiverse
+consequences as NAM57 apply to this periodic Pi^0_2 sentence,
+not an actual ZFC independence result.
+
+ENDPOINT REGISTER
+NAM70 QUANTITATIVE_GALERKIN_ACTION_CONTROL       explicit Fourier estimate
+NAM71 SINGLE_CUTOFF_REGULARITY_CERTIFICATE      explicit sufficient cutoff
+NAM72 FULL_EXTENDED_GALERKIN_ACTION_CONVERGENCE  exact finite horizon
+NAM73 GALERKIN_DEFECT_PROBABILITY_TAIL           exact ordered limits
+NAM74 PERIODIC_FINITE_GALERKIN_MASS_EQUIVALENCE  master B-Tier iff
+NAM75 EFFECTIVE_GALERKIN_MASS_VERIFIER           finite trace construction
+NAM76 PREFIX_TIGHTNESS_ARITHMETIC_RECEIVER      precise unresolved mass input
+
+OPEN actual finite-dimensional mass inequalities / action tightness
+OPEN native declaration and normalization identification
+OPEN whole-space approximation and unforced domain transfer
+OPEN selected GGH null representation gap
+OPEN ZFC relative consistency and independence
+
+EVIDENCE AND WORKFLOW
+Prepared B-Tier on-paper mathematical source, not a compiled proof.
+No ODE or mass verifier implementation was run and no probability
+mass, global regularity, singularity or independence theorem was
+certified. The chosen spherical cutoff and conservative constants
+are explicit construction choices. The fixed Gaussian is the
+NAM59 candidate, not an adopted replacement for a prescribed law.
+The frozen MMSM_ALL_DIMENSIONS_BOTH_DOMAINS goal is unchanged.
+Existing private main publication only. Observed provider
+randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78;
+patch notes re-read, active NOTE-0051 retained. No provider-pin adoption,
+worker assignment, compiler submission, local Lean/Lake/kernel run,
+explicit hashing, polling, final certification, database admission
+or theorem-binary publication.
