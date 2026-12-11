@@ -134,9 +134,8 @@ theorem primeSeries_summable
           (y : ℂ) :=
       ArithmeticFunction.LSeriesSummable_vonMangoldt (s := (y : ℂ))
         (show 1 < (y : ℂ).re by simpa using hy)
-    have hres := hbase.indicator
-      {n : ℕ | (n : ZMod L) = 1}
-    have hprime := hres.indicator {n : ℕ | n.Prime}
+    have hprime := hbase.indicator
+      {n : ℕ | n.Prime ∧ (n : ZMod L) = 1}
     simpa [LSeriesSummable, LSeries.term_def, progressionPrimeWeight,
       ArithmeticFunction.vonMangoldt.residueClass] using hprime
   have habsc' :
