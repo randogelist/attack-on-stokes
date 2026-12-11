@@ -846,7 +846,7 @@ of L.
 
 SINGLE-FILTER SADDLE RATE:
 
-Take q prime, N=floor(q/k), rho=q-kN. For fixed k and q>k,
+Take k>=2, q prime, N=floor(q/k), rho=q-kN. For q>k,
 1<=rho<=k-1, so rho is bounded as N tends to infinity.
 
 On the shifted contour and for y in the lower-right saddle sector,
@@ -1099,7 +1099,10 @@ WX — WORK ENDPOINTS
 -------------------
 
 WX01 HIGHER_ORDER_MELLIN_TAIL_EXPONENTIAL_BOUND
-  The decisive missing estimate in Section 11.
+  The current single-filter family has a candidate saddle rate far above
+  the required threshold for k>=2. Closure would require exact leading-
+  saddle cancellation or a materially different coefficient family.
+  The straightforward one-dominant-saddle route is disfavored.
 
 WX02 APERY_JORDAN_SMITH_INTERTWINER
   Construct an explicit integer transformation, or controlled local
@@ -1195,7 +1198,9 @@ BX10 ZUDILIN_INTERVAL_ODD_ZETA_IRRATIONALITY
 
 BX STATUS:
   Paper derivation complete; Lean source and exact dependency closure
-  still need preparation; no Lean verification is claimed.
+  still need preparation. BX10 has an external upstream Lean verification
+  at its own Lean 4.35.0 pin; no Lean 4.33.0 verification is claimed for
+  the current project port.
 
 ======================================================================
 13. LEAN DECLARATION INTERFACES
@@ -1366,11 +1371,14 @@ AX:
   The torus Stokes spectral encoding, cyclic odd-zeta moments, prime
   fibres, gcd/Jordan Gram factorisation, GP Hankel representation,
   GP-Loewner trace/essential shift, higher-order filter identities,
-  and prime-local congruence form the A-Tierable structural spine.
+  prime-local congruence, and exact single-entry Zudilin phase
+  perturbation form the A-Tierable structural spine.
 
 BX:
   The exact finite and operator identities listed in Section 12 are
-  paper-complete formalization candidates. None is claimed Lean-verified.
+  paper-complete formalization candidates. BX10 has an external upstream
+  Lean check at its original pin; the current Lean 4.33.0 project port
+  is not claimed verified.
 
 WX:
   The current single-filter saddle has an inadequate candidate exponent
