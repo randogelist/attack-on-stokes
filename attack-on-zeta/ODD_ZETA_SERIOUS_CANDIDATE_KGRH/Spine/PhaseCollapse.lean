@@ -1,4 +1,6 @@
 import ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.Inputs
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Data.Rat.Cast.Lemmas
 
 set_option autoImplicit false
 noncomputable section
@@ -80,7 +82,7 @@ theorem kingsPrimeSeries_eq_real_of_rat
             kingsPhase k n = 1 :=
           phase_one_on_progression k L n hL r hr hqL hclass
         have hlog : Complex.log (n : ℂ) = (Real.log (n : ℝ) : ℂ) :=
-          Complex.ofReal_log (Nat.cast_nonneg n)
+          (Complex.ofReal_log (Nat.cast_nonneg n)).symm
         have hvm :
             ArithmeticFunction.vonMangoldt n = Real.log (n : ℝ) :=
           ArithmeticFunction.vonMangoldt_apply_prime hprime
