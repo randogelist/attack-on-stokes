@@ -1,0 +1,298 @@
+STRONG KGRH — CENTERED MELLIN TAIL / OZI SECOND-ORDER RECEIVER
+B-TIER CROSS-BRANCH DERIVATION
+Version: 1.0
+Date: 2026-12-11
+Repository: randogelist/attack-on-stokes
+Branch: main
+Parent OZI dossier:
+  ODD_ZETA_FOURIER_OZI_KGRH_AX_WX_CX_BX_B_TIER_v1.29.txt
+Strong KGRH dossier:
+  attack-on-zeta-odd/STRONG_KGRH_RH_DERIVATION_B-TIER.txt, v1.7
+
+======================================================================
+0. TARGET AND FIREWALL
+======================================================================
+
+Target:
+  Derive the remaining WX-01B critical Mellin boundary estimate
+  needed to obtain Strong KGRH from the existing Universal
+  Dedekind RH, FULL_AHVR/AHVRPNT, RR/Herglotz and GP/UPSF inputs.
+
+Frozen KINGS data:
+  Q_k(n)=n^(3k-1)(n-1),
+  f_(q,a,L)(n)=phi(L)1_(n==1 mod L)e_q(aQ_k(n)),
+  m=qL, q prime, q not dividing L,
+  beta_1=r_(k,q)(a)=O_k(q^(-1/2)).
+
+Common matrix measure from Strong KGRH BX-04:
+  M_m^Lambda
+    =sum_n Lambda(n)n^(-3)u_nu_n^*delta_(n^(-2)),
+  u_n=(chi(n))_(chi mod m),
+  nu_(q,a,L)=g^*M_m^Lambda e_0,
+  ||nu_(q,a,L)||_TV<=phi(L)C_Lambda.
+
+Centered cross-measure:
+  nu^0_(q,a,L)=nu_(q,a,L)-(r_(k,q)(a)/2)dt.
+
+Exact centered Mellin identity:
+  integral_0^1 t^((s-3)/2)dnu^0_(q,a,L)(t)
+    =g^*(F_m(s)-I/(s-1))e_0,
+  initially on Re(s)>1.
+
+This dossier does NOT assume the frozen OZI master isometry as
+a proved theorem, does NOT identify the candidate mixed receiver
+with the actual frozen H_2 source, and does NOT infer KGRH from
+finite-dimensional positivity alone.
+
+======================================================================
+1. THE 5/4 CRITICAL TAIL THRESHOLD
+======================================================================
+
+Let
+
+  V^0_(q,a,L)(t)=nu^0_(q,a,L)([0,t]).
+
+For t>0 put N=ceil(t^(-1/2)). Then
+
+  V^0_(q,a,L)(t)
+    =sum_(n>=N) Lambda(n)f_(q,a,L)(n)n^(-3)
+      -(r_(k,q)(a)/2)t.
+
+Let
+
+  A_(q,a,L)(X)=sum_(n<=X)Lambda(n)f_(q,a,L)(n).
+
+The principal coefficient is exactly r_(k,q)(a), so the
+centered summatory function is A(X)-rX.
+
+Assume the selected uniform square-root discrepancy:
+
+  for every epsilon>0,
+  sup_j sup_(X>=2)
+    X^(-1/2-epsilon)
+    |A_(q_j,a_j,L)(X)-r_(k,q_j)(a_j)X|
+  <infinity.
+
+Partial summation gives
+
+  sum_(n>=N)
+    [Lambda(n)f_(q_j,a_j,L)(n)-r_j]n^(-3)
+      =O_epsilon(N^(-5/2+epsilon))
+
+uniformly in j.
+
+Since
+
+  sum_(n>=N)n^(-3)=1/(2N^2)+O(N^(-3)),
+  t=N^(-2)+O(N^(-3)),
+
+the continuous subtraction r_j t/2 cancels the leading
+principal tail. Therefore
+
+  V^0_(q_j,a_j,L)(t)
+    =O_epsilon(t^(5/4-epsilon/2))
+
+uniformly in j.
+
+For s in Omega={Re(s)>1/2}, put alpha(s)=(3-s)/2.
+Then Re(alpha(s))<5/4. Stieltjes integration by parts gives
+
+  integral_0^1 t^((s-3)/2)dnu^0_j(t)
+    =V^0_j(1)
+      +(3-s)/2 integral_0^1 V^0_j(t)t^((s-5)/2)dt.
+
+For every compact U subset Omega, choose epsilon>0 small
+enough that 5/4-epsilon/2 > sup_(s in U)Re(alpha(s)).
+The integral then converges absolutely and uniformly on U.
+
+Thus the uniform square-root discrepancy implies the uniform
+local boundedness of the centered Mellin cross-channel on every
+compact subset of Omega.
+
+Prime-power terms m>=2 contribute
+  O(sum_(p,r>=2)log(p)p^(-r sigma)),
+which is locally uniformly convergent for sigma>1/2.
+The omitted prime q contributes O(log(q)q^(-sigma)) and tends
+to zero locally uniformly as q tends to infinity. Hence the
+same criterion applies to the prime-only KINGS derivative.
+
+The exponent 5/4 is exact for this tail method:
+  Mellin singularity exponent=(3-Re(s))/2,
+  which approaches 5/4 as Re(s) decreases to 1/2.
+
+======================================================================
+2. CANDIDATE DYADIC LOG-SHELL EMBEDDING
+======================================================================
+
+For 0<eta<1/4 define dyadic logarithmic shells
+
+  I_j=(2^(-2(j+1)),2^(-2j)], j>=0,
+
+and the sequence
+
+  J_eta^dyad(nu^0)_j
+    =2^((5/2-3eta)j)nu^0(I_j).
+
+If
+
+  |V^0(t)|<=C_eta t^(5/4-eta),
+
+then
+
+  |nu^0(I_j)|
+    <=|V^0(2^(-2j))|+|V^0(2^(-2(j+1)))|
+    <=C'_eta 2^((-5/2+2eta)j).
+
+Consequently
+
+  |J_eta^dyad(nu^0)_j|<=C'_eta 2^(-eta*j),
+
+so
+
+  J_eta^dyad(nu^0) in ell2(N_0),
+  ||J_eta^dyad(nu^0)||_2<=C''_eta,
+
+uniformly in the selected conductor sequence.
+
+This gives an explicit Hilbert-space candidate for the centered
+critical Mellin tail. It is a dyadic log-shell construction, not
+yet the frozen Ramanujan H_2 coordinate map.
+
+======================================================================
+3. EXISTING OZI SECOND-ORDER RECEIVER — EXACT INPUTS
+======================================================================
+
+The parent OZI dossier already contains the following paper-closed
+finite arithmetic components.
+
+BX-OS18-AC:
+  PHASE_VON_MANGOLDT_MIXED_RAMANUJAN_PARSEVAL_RECEIVER.
+
+For the centered phase vector z_(X,L) and shifted von Mangoldt
+window y_(X,H), its exact mixed coefficient is
+
+  C_(X,H,L;k,j)=<z_(X,L),y_(X,H)>
+    =sum_(q|M_X,q>1)sum_b
+       R_X(q,b)conjugate(Y_X(q,b)),
+
+and in arithmetic coordinates
+
+  C_(X,H,L;k,j)
+    =N_(X,L)^(-1/2)
+      sum_(h=1)^H sum_(p in P_(X,L))
+        (chi_p-m_(X,L))Lambda(p+h).
+
+BX-OS18-AD:
+  FIXED_WINDOW_PHASE_VON_MANGOLDT_ASYMPTOTIC_DECORRELATION.
+
+For fixed H,L, the unconditional fixed-shift Brun/Selberg
+upper-bound sieve and PNT-AP give
+
+  |C_(X,H,L;k,j)|/||y_(X,H)||_2
+    =O_(H,L)(1/log X)->0.
+
+These are exact finite identities and a genuine unconditional
+decorrelation result. They do not prove the uniform centered
+square-root discrepancy A_j(X)-r_jX required in Section 1.
+
+The parent OZI dossier also contains the exact four-corner
+graded Gram and the conditional master-isometry transport
+theorem BX-OS18-AE/AF/AG. Those results require a concrete
+source embedding compatible with the frozen graded channels.
+
+======================================================================
+4. WHY THE EXISTING OZI RESULTS DO NOT YET CLOSE WX-01B
+======================================================================
+
+The current OZI record explicitly leaves open:
+
+  H.a:
+    identify the frozen receiver/window operators;
+
+  H.b.4:
+    identify the candidate mixed receiver with the actual
+    frozen R_(X,H,T) and its H_2 normalization;
+
+  H.d:
+    packet-specific graded master compatibility;
+
+  WX-OS18-I:
+    actual prime-shell transfer;
+
+  WX-OS18-J:
+    critical receiver defect zero for the frozen system;
+
+  WX-OS18-K:
+    packet-specific master Gram convergence.
+
+The finite mixed receiver BX-OS18-AC uses the shifted sequence
+Lambda(p+h). The KGRH cross-measure uses Lambda(n)f(n)n^(-3)
+and its centered fractional Mellin transform. No identity
+between these objects is currently proved.
+
+Likewise, the dyadic candidate J_eta^dyad is not automatically
+the frozen Ramanujan H_2 source map. The actual W_(X,H) and
+R_(X,H,T) formulas are not recovered in the available OZI
+source record. Do not invent them or silently identify the
+dyadic shells with the frozen Ramanujan shells.
+
+======================================================================
+5. REFINED WX-01B CONTRACT
+======================================================================
+
+WX-01B remains the sole active WX endpoint for the
+RH-derived Strong KGRH target.
+
+It can be closed by either of two source-faithful routes:
+
+Route A — arithmetic tail:
+  Prove the uniform selected square-root discrepancy
+
+    A_(q_j,a_j,L)(X)-r_jX
+      =O_epsilon(X^(1/2+epsilon))
+
+  for the actual rational Gauss approximants, and identify
+  the resulting centered tail vector with the frozen H_2
+  receiver.
+
+Route B — direct OZI receiver:
+  Construct the exact map from nu^0_(q_j,a_j,L) into the
+  frozen second-order Ramanujan shell space and prove that
+  R_(X,H,T)W_(H,T) controls the centered Mellin functional
+  uniformly on compact U subset Omega.
+
+The required endpoint is only directional. A full operator-norm
+bound for all character vectors is unnecessary.
+
+The frozen OZI source map must preserve:
+  - the factor phi(L);
+  - the principal coefficient r_j;
+  - the pole subtraction r_j/(s-1);
+  - the exact KINGS phase Q_k(p)zeta(2k+1);
+  - the NEG normalization g_k whenever NEG coordinates are used;
+  - the prime-power and omitted-q corrections.
+
+======================================================================
+6. AX / BX / WX UPDATE
+======================================================================
+
+New BX in the Strong KGRH dossier:
+  BX-05 CENTERED_MELLIN_TAIL_5_OVER_4_CRITERION.
+
+This closes the analytic implication:
+  uniform square-root discrepancy
+    -> centered 5/4 tail
+    -> local Mellin boundedness on Omega.
+
+It does NOT prove the discrepancy or identify the frozen H_2 map.
+
+Active WX:
+  WX-01B OZI_CRITICAL_MELLIN_BOUNDARY_RECEIVER.
+
+A-Tierability for full RH-derived Strong KGRH:
+  NOT READY.
+
+No Lean execution, worker assignment, kernel verification,
+final certification, database admission or publication is claimed.
+
+Remaining WX endpoints: 1
