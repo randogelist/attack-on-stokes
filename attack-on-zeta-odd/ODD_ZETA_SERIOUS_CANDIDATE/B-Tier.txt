@@ -3183,16 +3183,20 @@ those structural identifications for this selected conditional route.
   * Lake library registered; defaultTargets unchanged.
   * Exact module target prepared.
   * No assistant-local Lean/Lake/kernel execution.
-  * No native E compiler result yet.
-  * No worker FINISHED receipt yet.
-  * No kernel axiom audit result yet.
+  * Immutable native work request published to randogelist/test/main.
+  * Request: odd-zeta-serious-f242c1dc-e07-r1.
+  * Assigned worker: leaner-e-07 (prior user-selected runner pool).
+  * Exact source commit: f242c1dcf337d1a5a6624fd1a0045392bb1d1db7.
+  * Request publication commit: 096d1912aead486c27a54ecb673ab4f2a3a4349f.
+  * Observed state: SUBMITTED (publication acknowledgement only).
+  * QUEUED/RUNNING/FINISHED: UNKNOWN; no polling performed.
+  * Kernel axiom audit result: UNKNOWN.
   * No conditional-formal-closure signal yet.
   * No final certification or database admission.
 
-The conditional A-Tier source candidate is prepared. It becomes a
-conditional-formal-closure only after the exact target is compiled and
-kernel-checked on an authorized native E worker, with the explicit
-CX inputs retained and the finished result bound to the exact source
-revision and pinned environment.
+The conditional A-Tier source candidate has been submitted for a native
+work check. It becomes a conditional-formal-closure only after a FINISHED
+worker result and kernel audit are received for the exact target, source
+revision, explicit CX inputs, and pinned environment.
 
 ======================================================================
