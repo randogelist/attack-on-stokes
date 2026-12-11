@@ -32,41 +32,35 @@ SOURCE STATUS:
   The upstream GDMRH-to-StrongKGRH Lean wrapper is not yet encoded.
 EVIDENCE:
   Latest corrected KGRH source commit:
-  a39393455beb2ba38c4009444bacb6c09a3206bb.
+    136baae581ca8438eff66368a11fa92b8ff5bd9c.
   Request 03, source 232ca645101d9b81b4d2208529c16698089b0cef,
-  worker leaner-e-02, was observed FINISHED with exit_code=1 in phase
-  build. User-supplied request-bound diagnostics identify four Lean
-  errors in Inputs.lean:
-    * progressionPrimeWeight_nonneg: indicator positivity proof;
-    * LSeriesSummable wrapper not unfolded after indicator summability;
-    * redundant zero-index branch mismatched the real L-series summand;
-    * Tendsto missing from imports/scope.
-  The four request-03 source corrections are committed in bf2da61a41076c78385be01feb063366f3c4015c.
-  A further PhaseCollapse identity correction and explicit imports are
-  committed in a39393455beb2ba38c4009444bacb6c09a3206bb.
-  Request 04:
-    kgrh-odd-zeta-20261211-04;
-    source commit bf2da61a41076c78385be01feb063366f3c4015c;
-    worker leaner-e-02;
-    FINISHED, exit_code=1, phase=build.
-    Exact error: Inputs.lean:140, nested prime/residue indicators did not
-    match the LSeries term of the combined prime-and-residue coefficient.
-    Repaired with one indicator on {n | n.Prime ∧ (n : ZMod L)=1}.
-  Latest corrected KGRH source commit:
-    48c340b2f6f271d20799eff69025a06c334383f7.
-  A further static import audit added Mathlib.Analysis.Complex.Basic for
-  Complex.ofReal_tsum and Mathlib.Topology.Algebra.Module.Basic for
-  continuous_finsetSum, and Mathlib.Analysis.Complex.Basic in Inputs.lean
-  for the Complex continuity APIs used by LogDerivative. Request 05 remains pinned to ee7be6e6 and does
-  not cover this later import-only source update.
-  Current request 05:
+  worker leaner-e-02, FINISHED exit_code=1, phase=build. Four exact
+  source errors in Inputs.lean were repaired in bf2da61a41076c78385be01feb063366f3c4015c.
+  Request 04, source bf2da61a41076c78385be01feb063366f3c4015c,
+  worker leaner-e-02, FINISHED exit_code=1, phase=build, run 48830844737.
+  Its nested-indicator mismatch was initially repaired in ee7be6e6.
+  Request 05, source ee7be6e6befd59bc4ca6541cf86320e82a162eb3,
+  worker leaner-e-02, FINISHED exit_code=1, phase=build, run 48833977369,
+  attempt 1. Exact error at Inputs.lean:139:
+    combined prime/residue indicator of LSeries.term Λ
+    did not match LSeries.term of the prime-restricted residueClass weight.
+  Cache-probe exit 3 and "target out-of-date" were cache-rebuild signals,
+  not the actual Lean theorem error; the build phase did run.
+  CORRECTION: progressionPrimeWeight now uses the canonical single
+  conjunction condition n.Prime ∧ (n : ZMod L)=1 and vonMangoldt n.
+  The L-series summability proof explicitly converts the term functions
+  by cases on that conjunction and n=0. A separate equality theorem
+  identifies this weight with Mathlib's prime-restricted residueClass
+  coefficient, preserving reuse of the Mathlib nonsummability theorem.
+  Latest source commit: 136baae581ca8438eff66368a11fa92b8ff5bd9c.
+  Request 06:
     SUBMITTED to randogelist/test/main at scheduler commit
-    154dda4bc247c9b4aba222616cbe0c0664d4ce5f;
-    source commit ee7be6e6befd59bc4ca6541cf86320e82a162eb3;
+    3c1b091922f222c69b30c9e258f371e0a58ef53c;
+    source commit 136baae581ca8438eff66368a11fa92b8ff5bd9c;
     package attack-on-zeta;
     target +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts;
     worker leaner-e-02.
-  Request 05 QUEUED/RUNNING/FINISHED and diagnostics are UNKNOWN.
+  Request 06 QUEUED/RUNNING/FINISHED and diagnostics are UNKNOWN.
   No polling performed. No native work pass, kernel audit, final
   certification, database admission, or publication is claimed.
 PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS remains unchanged.
@@ -4186,3 +4180,65 @@ open endpoint for the selected conditional zeta(7) theorem.
 Active target: ZETA7_IRRATIONALITY via the merged LAX/CX chain.
 Remaining WX endpoints: 0
 A-Tierability ready
+
+
+======================================================================
+42. REQUEST 05 FAILURE — CANONICAL PRIME-PROGRESSION SUPPORT REPAIR
+======================================================================
+
+Request 05:
+  kgrh-odd-zeta-20261211-05
+  run 48833977369, attempt 1
+  source ee7be6e6befd59bc4ca6541cf86320e82a162eb3
+  worker leaner-e-02
+  FINISHED, exit_code=1, phase=build.
+
+The repeated cache-probe message "target is out-of-date and needs to be
+rebuilt" with probe exit 3 was a stale/missing cache-target indication.
+The pinned controller proceeds to the native build after that probe.
+The actual Lean failure was Inputs.lean:139.
+
+Exact mismatch:
+  actual summability witness:
+    Summable (combined prime/residue indicator (LSeries.term Λ))
+  expected:
+    Summable (LSeries.term (fun n =>
+      if n.Prime then residueClass 1 n else 0))
+
+The support sets are extensionally equivalent, but the nested coefficient
+and combined indicator were not definitionally aligned by the prior simp.
+
+CORRECTION:
+  progressionPrimeWeight is now defined canonically by
+    if n.Prime ∧ (n : ZMod L)=1 then vonMangoldt n else 0.
+
+  primeSeries_summable now:
+    * unfolds LSeriesSummable at the hypothesis and goal;
+    * applies the combined prime/residue indicator to the base
+      von-Mangoldt L-series;
+    * explicitly converts the term functions by cases on the conjunction
+      and the zero index.
+
+  progressionPrimeWeight_eq_prime_residueClass proves that this canonical
+  representation equals the exact Mathlib coefficient
+    if n.Prime then residueClass 1 n else 0.
+  This preserves direct reuse of
+    vonMangoldt.not_summable_residueClass_prime_div.
+
+Corrected source commit:
+  136baae581ca8438eff66368a11fa92b8ff5bd9c.
+
+New immutable native request:
+  kgrh-odd-zeta-20261211-06
+  scheduler commit 3c1b091922f222c69b30c9e258f371e0a58ef53c
+  source 136baae581ca8438eff66368a11fa92b8ff5bd9c
+  package attack-on-zeta
+  target +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts
+  worker leaner-e-02
+  state SUBMITTED only; later states UNKNOWN.
+  No polling performed.
+
+This is a source-level repair based on the exact request-05 diagnostic.
+It is not a native pass or kernel verification.
+
+======================================================================
