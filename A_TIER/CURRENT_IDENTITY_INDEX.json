@@ -240,7 +240,7 @@
       "prime_roots": "PrimeRoot x Nat is bijective with odd primes; roots are infinite; density one remains conditional on the explicit sieve count",
       "Collatz": "capture plus well-founded or finite-certified first returns to 20 mod 27 imply shortcut Collatz",
       "odd_zeta": "B q1 delta < 1 iff B Delta < q0 iff rational GGH packet score exceeds B/(B+1)",
-      "odd_zeta_montgomery": "B-Tier paper identities MZ-01 to MZ-10, including cofinal strong KGRH exclusion, GP-Pearson normalization, two-shell rank and 81/800 band cost, and the all-shape Euler denominator obstruction; see attack-on-zeta/calibration/MONTGOMERY_ODD_ZETA_IDENTITIES_B-TIER.txt"
+      "odd_zeta_montgomery": "B-Tier paper identities MZ-01 to MZ-12, including upstream strong-KGRH transfer and the thin conductor criterion, cofinal strong KGRH exclusion, GP-Pearson normalization, two-shell rank and 81/800 band cost, and the all-shape Euler denominator obstruction; see attack-on-zeta/calibration/MONTGOMERY_ODD_ZETA_IDENTITIES_B-TIER.txt"
     },
     "YangMills": {
       "local_axiom": "AttackOnYM.AX_NSE_B_T3_OBSTRUCTION",

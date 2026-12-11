@@ -20,6 +20,8 @@ MZ-07    AX         Adjacent Euler–Hankel and prime-carry arithmetic tests
 MZ-08    BX         Single-scale Pearson denominator and constant minor
 MZ-09    BX         Quarter-grid residual-denominator interval (conditional on its donor)
 MZ-10    BX         Cofinal strong KGRH excludes every odd-zeta denominator (CX03)
+MZ-11    BX         Three sufficient inputs for strong KGRH; target uniformity open
+MZ-12    BX         Thin conductor family for the irrationality consequence
 
 1. The same zeta value in three coordinates (MZ-01)
 
@@ -482,6 +484,142 @@ zeta function of every number field. Neither is used in the proof above.
 No native verification is asserted for MZ-10.
 Source: attack-on-zeta-odd/ODD_ZETA_SERIOUS_CANDIDATE/B-Tier.txt,
 §§1–2.4 and §16.
+
+10. Sufficient inputs for strong KGRH (MZ-11)
+
+Use z_k, Q_k, K_(k,L) and D_(k,L) of §9 and Ω={Re(s)>1/2}.
+For full KGRH take every fixed k,L; for the conditional irrationality
+theorem it suffices to cover an unbounded family of factorial moduli
+for each k. All bounds below may depend on the fixed slice k,L.
+
+A. Cyclotomic RH plus KINGS_VERTICAL_COMPACTNESS
+
+Let F_L=Q(μ_L) and ω_p=e(z_k Q_k(p)). The RH input states that the
+nontrivial zeros of ζ_(F_L) have real part 1/2 for each required field.
+The standing universal Dedekind RH implies this restricted hypothesis.
+The additional conjectural input is existence, for each required slice,
+of one sequence t_j→∞ such that
+  (i)  p^(−it_j)→ω_p for every prime p, and
+  (ii) for every compact C⊂Ω, limsup_j sup_{s∈C}|ζ_(F_L)(s+it_j)|<∞.
+Kronecker's theorem gives (i) for any prescribed phases because the
+logarithms of distinct primes are rationally independent. The unproved
+selection is (ii) on heights that also satisfy (i).
+
+On Re(s)>1 the translated Euler products converge to K_(k,L)(s)B(s).
+Indeed an unramified prime of residue degree one splits completely and
+has p≡1 mod L. The first prime terms in the logarithm contribute
+φ(L)ω_p p^(−s) there. Split higher powers and all other unramified
+terms have norm exponents at least two; their logarithms converge
+normally on Ω. The finitely many ramified factors are also holomorphic
+and nonzero there. Thus B is holomorphic and zero-free on Ω.
+The translated poles at 1−it_j eventually leave each compact. Given
+(ii), Montel's theorem supplies a locally uniform holomorphic limit.
+It agrees with the Euler product on Re(s)>1 and is not identically zero.
+Cyclotomic RH and Hurwitz make it zero-free on Ω. Division by B proves
+strong KGRH. No finite-field RH or estimate uniform in L enters this route.
+
+Scope of count: on the selected route from the standing RH input to
+full strong KGRH there is one open parent endpoint, the joint selection
+(i)–(ii) above. Admitting it completes the conditional implication on
+paper. The alternatives B and C below are separate sufficient hypotheses.
+
+B. The existing 2RH construction with moving rational conductors
+
+Fix k,L and choose primes q_j→∞, q_j>3k, q_j∤L, and nonzero residues
+a_j with a_j/q_j→z_k (a_j is an integer nonzero modulo q_j).
+For the rational-phase D(s;a/q) replace z_k by a/q in §9. Its
+principal coefficient is r_(q,a)=(q−1)^(-1)Σ_{u∈F_q^×}e(aQ_k(u)/q).
+The established Artin–Schreier/Weil theorem gives r_(q,a)=O_k(q^(−1/2)).
+Cyclotomic Dirichlet GRH at moduli Lq, supplied by universal Dedekind
+RH, makes H_(q,a)(s)=D(s;a/q)−r_(q,a)/(s−1) holomorphic on Ω.
+An additional sufficient conjecture CT(k,L) asks that some such sequence
+satisfy sup_j sup_{s∈C}|H_(q_j,a_j)(s)|<∞ for every compact C⊂Ω.
+On Re(s)>1 dominated convergence and r_(q_j,a_j)→0 identify the
+limiting germ as the target D. Montel extends it to Ω. Integrate −D
+on the simply connected half-plane, fixing the constant at s=2; the
+exponential is the required zero-free K. In the GP/RR representation
+the same compactness is equivalent, on this sequence, to bounds on
+the actual Fourier direction b_j^*G_j(U)b_j for every relatively
+compact open U⊂Ω. Positivity or separate bounds for individual
+characters have not supplied these conductor-uniform directional bounds.
+
+C. One arithmetic conjecture for the actual prime phases
+
+Write S(x;α)=φ(L)Σ_{p≤x, p≡1 mod L}(log p)e(αQ_k(p)).
+The dossier's KGRH-S assumes S(x;z_k)=O_{k,L,ε}(x^(1/2+ε)) for every ε>0.
+A sufficient mean-square alternative is
+  for every δ>0,  ∫_1^∞ |S(x;z_k)|² x^(−2−δ) dx <∞.
+The pointwise estimate implies it by taking 2ε<δ. The mean-square
+input needs no RH assumption. For Re(s)>1 Abel summation gives
+D(s)=s∫_1^∞ S(x;z_k)x^(−s−1)dx. On a compact set of real parts
+at least σ_0>1/2, choose 0<δ<2σ_0−1. Cauchy–Schwarz bounds the
+absolute tail by the product of the square roots of the preceding
+energy tail and ∫_T^∞ x^(−2σ_0+δ)dx, times a bounded |s|.
+The integral therefore extends D holomorphically on Ω. Integrating
+−D and exponentiating proves strong KGRH as in B.
+
+The arithmetic demand can be read on a finite prime-pair matrix. Put
+w_p=φ(L)(log p)1_{p≡1 mod L}. For T>1, direct finite expansion gives
+  (1+δ) ∫_1^T |S(x;α)|² x^(−2−δ) dx
+   = Σ_{p,q≤T} w_p w_q e(α(Q_k(p)−Q_k(q)))
+       [max(p,q)^(−1−δ)−T^(−1−δ)].
+The diagonal is bounded in T since Σ_p (log p)^2 p^(−1−δ)<∞.
+Bounding the real sum of the off-diagonal terms from above, uniformly
+in T for this fixed α,k,L,δ, suffices. Absolute values term by term
+are unnecessary. For Lebesgue-a.e. α the energy is finite for every
+k,L and δ>0: the distinct integer frequencies Q_k(p) are orthogonal
+on [0,1], so integration in α gives the diagonal bound by Tonelli.
+Take a countable intersection over k,L and δ=1/n and use monotonicity.
+The conjectural input is the pointwise estimate at the specified
+z_k=ζ(2k+1); the full-measure result does not select that number.
+
+Source for routes A/B and KGRH-S:
+2RH_KGRH_KINGS_CLOSURE_B_TIER_EXTENSIVE_AMENDED, §§1, 6–7, 22–23, 27.
+https://chatgpt.com/library?file_id=libfile_7be54ced5bb88191929d4be79f78d542&account_id=personal
+KINGS vertical compactness, §§1–3, and generic phase analysis §§18–21.
+https://chatgpt.com/library?file_id=libfile_c1d39064c7a48191832806dee5da68aa&account_id=personal
+
+11. A smaller conductor family for the irrationality consequence (MZ-12)
+
+This result concerns the arithmetic conclusion from a restricted family.
+Full strong KGRH still asks for every required modulus in its definition.
+Let d=3k, Q(x)=x^(d−1)(x−1), and B=rad(d(d−1)), the product of the
+distinct prime divisors. For z=a/q in lowest terms, fixed-modulus PNT-AP
+gives the real-axis normalized residue of D_(k,L)(s;z) as the average
+of e(aQ(v)/q) over reduced classes v modulo lcm(q,L) with v≡1 mod L.
+Here the word residue denotes the limit (σ−1)D(σ) at σ↓1; its value
+can be complex. The normalization is by the number of these classes.
+
+Take L=B^t with t≥1 exceeding or equaling v_ℓ(q) at every ℓ|B.
+By CRT the average factors over the prime powers ℓ^h exactly dividing
+q. At ℓ|B the local phase is 1, since v≡1 mod ℓ^h. For ℓ∤B the
+factor is the normalized complete sum over units of e(c Q(v)/ℓ^h),
+for an integer c prime to ℓ from the primitive additive character
+modulo q. These primes are odd because 2|d(d−1). Each factor is nonzero.
+
+For h=1, the unnormalized sum is a sum of ℓ−1 roots of order dividing
+ℓ, counted with multiplicity. A vanishing sum would give an integer
+polynomial divisible by Φ_ℓ, forcing ℓ to divide its value ℓ−1 at 1.
+For h≥2, Q'(v)=v^(d−2)(dv−(d−1)) has one critical unit
+r=(d−1)/d in the ℓ-adic integers, with Q''(r)=d r^(d−2) a unit.
+For h=2m write v=y+ℓ^m z. Summation over z kills all y except
+y≡r mod ℓ^m. The contribution there is ℓ^m times a phase.
+For h=2m+1, m≥1, first write v=y+ℓ^(m+1)z with y mod ℓ^(m+1)
+and z mod ℓ^m. The same orthogonality leaves y=r+ℓ^m u mod ℓ^(m+1).
+Expanding about the critical lift r modulo ℓ^(2m+1) leaves a
+quadratic term in u with unit coefficient cQ''(r)/2 modulo ℓ.
+The surviving sum is ℓ^m times a unit-modulus phase times a quadratic
+Gauss sum of magnitude sqrt(ℓ). This proves nonvanishing for all h.
+
+Consequently any rational z gives a nonzero normalized residue on
+every sufficiently high level of this tower, even when q has prime
+factors outside B. Therefore residue zero, or strong KGRH, on an
+unbounded set of levels rules out rational z_k. This argument uses
+ordinary fixed-modulus PNT-AP, character orthogonality and Gauss sums.
+For ζ(7), k=3 and d=9, giving B=rad(72)=6. Strong KGRH proved or
+assumed for the ζ(7) slices L=6^t on an unbounded set of t therefore
+suffices for ζ(7) irrationality. This does not produce strong KGRH at
+moduli outside that family and is not a proof of the required estimates.
 
 Evidence and register scope
 The GP and Euler identities have their own repository source records.
