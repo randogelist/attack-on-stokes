@@ -31,6 +31,8 @@ MZ-18    BX         No positive comparison in the stated straight-ray/local-cost
 MZ-19    BX         Opposite-pole cancellation gains a prime power at sizes one and three
 MZ-20    AX         Earlier weight-seven determinant identities and exact finite witnesses
 MZ-21    BX         Weight-seven Farey exclusion through 10^5017, with exact replay
+MZ-22    BX         Exact quadratic decay of the original weight-seven Gram determinant
+MZ-23    BX         Primitive denominator growth rules out this weight-seven smallness criterion
 
 1. The same zeta value in three coordinates (MZ-01)
 
@@ -935,6 +937,31 @@ reduced denominator through 10^5017 is excluded. The same replay gives
 for the computed lower neighbor. These are finite statements for s=7;
 MZ-16 still gives the separate uniform 10^120 result for all odd s>=3.
 No RH hypothesis or new Lean execution is used.
+
+16. Release O primitive denominators and Montgomery (MZ-22, MZ-23)
+
+For the original K=h+3 Bernoulli–Hankel pencil and the primitive
+coefficient denominator d_h, the on-paper results are unconditional:
+  log Δ_h(ζ(7))=−(9/2)(log 2)h²+O(h log h),
+  liminf log(d_h)/h² >= 833/264.
+Thus the primitive positive values d_h Δ_h(ζ(7)) grow exponentially
+on the h² scale. This resolves the Release O denominator question
+negatively and leaves the irrationality of ζ(7) open. Even the
+shorter lower bound 287/120 from p>K/5 exceeds the former Wilson
+threshold 1+2log 2. A signed Montgomery excursion in the prime
+budget is subquadratic. It cannot cover the strict quadratic gap.
+
+The arithmetic proof reduces the full pencil to three rational block
+shapes per q=floor(K/p), transfers common factors across the three
+omitted coordinates, and sums the resulting valuations using PNT.
+Finite-field certificates for q=1 through 10 give the stated bound.
+A separate exact check of the actual constant coefficients gives
+log(d_h)/h²>4.38 at every height from 1 through 70.
+
+Dossier: ZETA7_BERNOULLI_HANKEL_MONTGOMERY_B-TIER.txt
+Arithmetic proof: release_o_primitive_denominator_lower_bound.txt
+Block certificates: release_o_local_blocks.py
+Finite checks: release_o_bernoulli_hankel.py and release_o_wilson_scan.cpp.
 
 Evidence and register scope
 The GP and Euler identities have their own repository source records.

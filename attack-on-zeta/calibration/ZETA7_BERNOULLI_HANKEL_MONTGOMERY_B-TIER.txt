@@ -1,0 +1,312 @@
+ZETA(7). BERNOULLI–HANKEL DENOMINATORS AND MONTGOMERY
+11 December 2026 | B-Tier | attack-on-stokes/main
+
+Scope. This dossier settles the strict denominator question for the
+original Release O pencil K=h+3. Write d_h for the least positive
+integer clearing all coefficients of its formal determinant Δ_h(X).
+All logarithms are natural. Unconditionally, on paper,
+  liminf log(d_h)/h² >= 833/264 > (9/2)log 2 > 1+2log 2.
+In particular d_h Δ_h(ζ(7)) grows exponentially on the h² scale. This
+rules out the proposed primitive-small-value argument for this family.
+The irrationality of ζ(7) remains open.
+
+Register
+ AX-1    Release O determinant, positive evaluation, primitive d_h Δ_h.
+ BX-1    Two-sided asymptotic for Δ_h(ζ(7)) with O(h log h) error.
+ BX-2    Local Bernoulli block computation, passage to the h-by-h minor,
+         and a lower bound 833/264 for the primitive denominator rate.
+ BX-3    Exact full-normalizer examples and finite Wilson-test obstruction.
+ BX-4    Prime-range upper budget and its signed Montgomery boundary term.
+ CX-1    Optional comparison only. Section 5 assumes ordinary ζ-RH and
+         the positive sharp Montgomery theta excursion. The obstruction
+         and both leading asymptotic estimates are unconditional.
+ WX-1    Resolved negatively by BX-1 and BX-2. The requested strict
+         upper bound contradicts a larger unconditional lower bound.
+         No Lean verification is asserted.
+
+1. Input identities and the two targets
+
+I_X(t^e)=(-1)^e B_(2e+2)(2e+7)!/[720(2e+2)!], and
+I_X(1/(t+j²))=φ_j(X)=j^6(X-H_j^(7))-1/6+1/(2j).
+H_j^(7)=sum_(r=1)^j r^-7. Polynomial division and partial fractions
+determine I_X. At ζ(7), I is integration with the weight
+w_7(y)=2(2π)^6 y^7 sum_(l>=1) l^6 exp(-2πly)/720 at t=y².
+The leading coefficient of Δ_h is (-1)^(h(h+1)/2). Thus P_h=d_h Δ_h
+is primitive over Z and Δ_h(ζ(7))>0. These inputs are Release O
+(zeta7_determinant_arithmetic.md, §§1–4), also indexed in MZ-20.
+
+Release O supplies a rational upper bound R_h with
+log R_h=−c0 h²+O(h log h). Section 2 instead evaluates the rate
+of the actual Gram determinant. In particular
+  log P_h(ζ(7))=log d_h−c1 h²+O(h log(h+2)).
+If ζ(7)=a/b, positivity and integrality give b^h P_h(a/b)>=1.
+An unbounded subsequence on which log d_h/h²<=c1−δ, δ>0, contradicts
+this inequality for any fixed b. A liminf above c1 gives primitive
+values growing exponentially on the h² scale. Leading equality is
+sensitive to secondary terms. The proof uses no a priori assertion
+on the rationality of the zeta value.
+
+2. Exact analytic exponent (BX-1)
+Release O. Effective two-sided asymptotic for the actual positive Gram minor
+
+For K=h+3, the unchanged determinant in Release O (2) satisfies
+ log Δ_h(ζ(7))=−(9/2)(log 2)h²+O(h log(h+2)).
+The implied constant is absolute for this fixed family. No conjecture enters.
+
+1. Scaling. The Heine determinant identity gives
+ Δ_h=(1/h!)∫∏_i[w_7(y_i)dy_i/D_K(y_i²)]∏_(i<j)(y_i²−y_j²)².
+Put y_i=h x_i. The overall scale of h is h^(−7h), since the exponent
+is 2h(h−1)−2h(h+3)+h. The positive density satisfies
+ c exp(−2πy)<=w_7(y)<=C(1+y)^7 exp(−2πy):
+the rescaled sixth-power sum has a positive limit at zero by Riemann
+summation, and exp(2πy)w_7(y)/y^7 has a positive limit at infinity.
+
+Let V(x)=2πx+∫_0^1 log(x²+t²)dt. Since f(t)=log(x²+t²) increases,
+ sum_(j=1)^K log(x²+(j/h)²)>=h∫_0^1 f(t)dt.
+On each fixed compact range of x this holds also in the other direction
+up to O(log h). For cells j>=2 the Riemann sum excess is bounded by
+f(1)−f(1/h); for the first cell f(t)>=f(1/h)+2log(ht), so the excess
+is <=2. The three terms with j>h are positive and bounded there.
+Consequently the scaled integrand is bounded above by exp(O(h log h))
+times ∏(1+x_i)^7 times exp(S_h), with
+ S_h=2Σ_(i<j)log|x_i²−x_j²|−hΣ_i V(x_i).
+On any fixed bounded range of the x_i it is bounded below by
+exp(S_h−O(h log h)), including the scalar h^(−7h)/h!.
+
+2. Explicit equilibrium. Symmetrize x on the real axis by independent
+uniform signs. Since log|x²−y²|=log|x−y|+log(x+y), the energy at
+symmetric λ of unit mass is
+ J(λ)=2I(λ)−∫V(|x|)dλ(x),   I(λ)=∬log|u−v|dλ(u)dλ(v).
+Put s(b)=(3b−sqrt(1+b²)+1)/2 on 0<=b<=3/4. It increases from 0 to 1
+with inverse b(s)=[3(2s−1)+sqrt((2s−1)²+8)]/8.
+Let σ_b be the arcsine probability on [−b,b] and
+λ_s=∫_0^s σ_{b(r)}dr. The symmetric density of ρ=λ_1 lies in L²:
+for x>0 the density is (1/π) ∫_x^{3/4} s'(b)db/sqrt(b²−x²),
+bounded by C log(2/x) on the support. Thus its absolute-value law
+also has finite entropy and log energy.
+
+Let U_s(x)=∫log|x−v|dλ_s(v). The arcsine potential is log(b/2)
+on [−b,b] and has derivative 1/sqrt(x²−b²) for x>b. This follows
+by substituting v=b cos φ, using the circle mean of log|exp(iφ)−w|.
+Consequently for 0<x<=b(s),
+ 2U_s'(x)=∫_0^x [3−b/sqrt(1+b²)]db/sqrt(x²−b²)
+         =3π/2−arctan x=V'(x)/2.
+For the second integral use w=sqrt(x²−b²). For x>b(s) the same
+positive integral stops at b(s), so the equality becomes a strict
+less-than. Hence 4U_s−V is constant on the supporting interval and
+smaller elsewhere (by symmetry and continuity). At s=1 denote the
+constant by ℓ and write D(x)=ℓ−4U_1(x)+V(|x|)>=0. Since U_1(x) is
+log|x|+O(1) at infinity and V(x)>=2πx−2, D(x)>=c|x| for large |x|.
+
+3. Exact energy value. Denote by J(s) the energy of λ_s using the
+same formula at mass s. Adding the infinitesimal arcsine layer gives
+ J'(s)=∫(4U_s−V)dσ_{b(s)}=4U_s(0)−V(0).
+For a direct differentiation justification, two arcsine laws here
+have mutual log energy log(max(b(r),b(q))/2), by the constant
+potential on the larger interval. This has an integrable logarithmic
+singularity near (0,0), and V is continuous. Thus
+ J(1)=2+4∫_0^1(1−s)log(b(s)/2)ds.
+Set t=b+sqrt(1+b²), with s=(t−2/t+1)/2 and 1<=t<=2. The integral
+with factor 4 becomes
+ ∫_1^2(−t+1+2/t²+4/t³)log((t²−1)/(4t))dt.
+Its first factor has primitive P=−t²/2+t−2/t−2/t²+7/2, vanishing
+at 1 with P(2)=2. Integration by parts gives 2log(3/8) minus the
+integral of −t/2+1+2/(t+1)+1/(2t)+2/t²+2/t³. That last integral
+equals 2+2log3−(3/2)log2. Hence J(1)=−(9/2)log2.
+
+4. Effective upper bound. For each configuration make the symmetric
+measure λ_ε by averaging uniform circle measures of radius ε centered
+at ±x_i in the complex plane, weight 1/(2h) per circle. A circle's
+log potential at z is log max(ε,|z−center|). Two circle means therefore
+majorize the log distance of their centers by subharmonicity, and the
+mean is always >=log ε. Summing distinct-index sign pairs and retaining
+all four same-index ordered sign pairs gives
+ 2h² I(λ_ε)>=2Σ_(i<j)log|x_i²−x_j²|+2h log ε.
+For zero-mass signed measures with finite log energies the planar
+log kernel satisfies I(λ_ε−ρ)<=0. For instance regularize the measures
+smoothly and apply Green's formula −2π I(ν)=∫|∇U_ν|² to total mass
+zero, then pass to the finite-energy limit. All measures used at a
+fixed configuration are compact and have finite energy. Thus
+ 2I(λ_ε)<=2I(ρ)+4∫U_1 d(λ_ε−ρ).
+At any real x the circle mean of U_1 exceeds U_1(x) by exactly
+ ∫_0^ε ρ([x−r,x+r]) dr/r <= O(sqrt ε)
+uniformly, because ρ is an L² density. Taking ε=h^(−4) now gives
+ S_h <= h² J(1)−hΣ_i D(x_i)+O(h log(h+2)).
+Inserting this into the scaled upper bound in §1 leaves an integral
+of ∏(1+x_i)^7 e^(−hD(x_i)), bounded by a constant to the h power
+using D>=0 and its positive linear tail. This proves the claimed upper.
+
+5. Effective lower bound. Restrict x_i to [0,3/4] and use the lower
+estimate in §1. Integrate with respect to independent samples from
+the absolute-value density of ρ, compensating by its inverse densities,
+and apply Jensen to the logarithm. The expected pair term is h(h−1)
+times the log pair energy, the potential term is exactly −h²∫V, and
+the entropy costs O(h). All integrals converge by compact support
+and the L² bound (also at x+y=0). This gives
+ log Δ_h>=h²J(1)−O(h log(h+2)), as required.
+
+In particular the strict sufficient primitive-normalizer threshold
+is liminf log(d_h)/h² < (9/2)log 2. A liminf above this number excludes
+primitive smallness of this particular sequence. Equality requires
+control of finer terms. The finite rational Wilson majorant in Release
+O is distinct from this two-sided asymptotic.
+
+3. The primitive denominator obstruction (BX-2) and prime budget (BX-4)
+
+The complete arithmetic derivation is in the companion file
+release_o_primitive_denominator_lower_bound.txt. For fixed q=floor(K/p)
+the p^7 X-scaled full pencil decomposes modulo a uniformizer by classes
+j congruent to ±a modulo p. Each complete class has one of three small
+rational model matrices. Passing to the h=K−3 section by a bordered
+determinant costs O_q(1) complete blocks. The nonzero factors of the
+class characteristic polynomials force large denominators in the original
+coefficient polynomial. The uniform lower bounds, up to additive O(1)
+per prime, for v_p(d_h) are
+  K/3  < p <= K:     7(K−p);
+  K/4  < p <= K/3:   7(2K−4p);
+  K/11 < p <= K/4:   7K.
+The ordinary prime number theorem integrates these three bounds with
+weight log p, giving 14/9 + 35/72 + 49/44 = 833/264. Restricting the
+last range to p>K/5 already gives 287/120 > 1+2log 2. The full range
+shows that log(d_h Δ_h(ζ(7)))/h² has liminf at least
+  833/264 − (9/2)log 2 = 0.03614071... .
+All estimates are unconditional. See release_o_local_blocks.py for the
+exact finite-field certificates that cover all sufficiently large heights.
+
+For all sufficiently large K, primes p>K never divide d_h. The only
+polynomial moments required for a product of two basis polynomials
+of degrees <K are m_e with e<=K−2. When p>K, von Staudt–Clausen
+can produce a denominator only at 2e+2=s(p−1), s<=2. The numerator
+(2e+3)...(2e+7) then contains sp, and p>=7 does not divide 720.
+The nodes −j² with 1<=j<=K<p are either singletons mod p or paired
+j,p−j. At a paired node the square difference has valuation one.
+The numerator after clearing the other, unit pole factors has the
+same value at both nodes mod p, and φ_j≡φ_(p−j) mod p. Indeed
+H_(p−1)^(7)=0 mod p, H_(p−j)^(7)≡H_j^(7)−j^-7 mod p, and substitution
+gives the reflection congruence, including its constant terms. The
+two possible simple 1/p contributions cancel. Thus every entry is
+p-integral. The reasoning also works for p>2K, when all nodes are
+singletons.
+
+Here is a uniform extension of Release O §6. For fixed a=1/3 or 1/4
+and aK<p<=K, one has
+  v_p(d_h) <= 9(K−p)+(K−3p)_+ + O(1),                            (1)
+with an absolute O(1). The positive-part term vanishes for p>K/3.
+
+To control polynomial quotients, first replace every non-p-integral
+m_e by zero, leaving the full φ_j(X) untouched. Each m_e has valuation
+at least −1 for p>=7. For e<3p−4 a possible denominator requires
+2e+2=s(p−1) with s<=5; the same five-factor cancellation applies.
+In the original h-by-h monomial section the resulting error matrix
+has entries of valuation >=−1. Its nonzero entries can occur only
+when i+j>=K+3p−4, by polynomial division by the monic D_K. Thus its
+rank is at most (h−3p)_+, by counting the possible nonzero rows.
+
+Use the full K-dimensional polynomial space of degree <K for the
+modified functional. Group j by j≡±u mod p, with 1<=u<=(p−1)/2.
+Since p<=K every such class has the two representatives u and p−u
+below p. Let ell be the class size, r=ell−2, Q the product of its
+(t+j²), P=D_K/Q, B the product over its r indices above p. Within
+this class take rows P(t)(t+u²)^i (0<=i<r) and rows
+P(t)B(t)(t+u²)^k (k=0,1). At the zero class of size z=floor(K/p)
+take the z rows P_0(t)t^k for 0<=k<z. Modulo p the Chinese remainder
+theorem and the successive degrees at the repeated squared node prove
+that these rows give a basis over Z_(p).
+
+Assign the first r weights w_i=i−(ell+6)/2 and the last two weight 0.
+For either cutoff here ell<=8, so the weights are nonpositive. For
+large p, distinct squared nodes in a nonzero class differ to exactly
+one power of p: of j−l and j+l just one is divisible by p and both
+have absolute size <p². Distinct-class pairings are integral
+polynomial moments of the modified functional. For a first-row pair
+i,j in a single class the residues contribute at least
+i+j−(ell−1)−7 = w_i+w_j. Indeed Q' costs ell−1, φ costs at most 7
+and t+u² vanishes mod p at every node. In mixed pairs the upper r
+poles cancel; the lower two are p-integral phases, leaving a valuation
+at least i+k−1 >= w_i. For the last two rows the bound is
+ell−3+k+k', nonnegative if ell>=3. For ell=2 use the reflection
+cancellation above. The polynomial quotient pieces are all integral
+after modification. Within the zero class z<=3, each node difference
+has valuation two for large p, and φ_(jp) has valuation >=−1.
+Give each zero-class row weight −(2z−1)/2, whose pair sums suffice.
+
+By Cauchy–Binet every minor of the monomial section for the modified
+functional is a polynomial over Q with valuation at least
+twice the sum of all the nonpositive weights. The polynomial valuation
+here means the minimum p-valuation of its coefficients, with v(0)=+∞.
+For a nonzero class this total is
+   r(r−1)−r(ell+6)=−9r.
+There are at most K−p upper nodes among these classes. The zero class
+costs z(2z−1)<=15. Finally expand the determinant of modified matrix
+plus error in complementary minors. The error can take at most
+(h−3p)_+ rows and costs at most one power per selected row. This
+proves (1). All finitely many restrictions on p hold for large K in
+the two ranges of proportional primes.
+
+Let I_a(h)=sum_(p<=aK) v_p(d_h)log p. With w(x)=9(1−x)+(1−3x)_+,
+B_a(K)=K sum_(aK<p<=K) w(p/K)log p. Ordinary PNT gives
+ B_(1/3)(K)/K² -> 2,    B_(1/4)(K)/K² -> 61/24.
+Indeed the second integral is 81/32+1/96. The total error in (1)
+from O(1) per prime is O(K). Writing S=B_(1/4)(K)−sum_(K/4<p<=K) v_p(d_h)log p gives the exact
+identity log d_h=B_(1/4)(K)+I_(1/4)(h)−S. To reach c0 one would need
+limsup (S−I_(1/4)(h))/h² >61/24−c0. BX-2 rules this out. The
+range upper bounds alone previously left this question open.
+
+4. Exact finite tests and interpolation (BX-3)
+
+The positive integer q_h=den(Δ_h(0)) divides d_h. The replay
+release_o_wilson_scan.cpp uses exact Bernoulli and harmonic rationals,
+partial fractions, and fraction-free Bareiss determinants. It verifies
+q_h R_h>=1 at every 1<=h<=70, so none of these heights passes the
+older Wilson test B^h d_h R_h<1 for any B>=1. At h=70 the reduced
+constant denominator alone has 31003 binary digits, giving
+log q_70/70²=4.38558054... . The exact bit lengths imply
+log d_h/h²>4.38 across all seventy heights. These finite lower bounds
+do not assert a global liminf. The Wilson test uses an upper majorant;
+its failure at these heights does not lower-bound P_h(ζ(7)).
+
+The companion release_o_bernoulli_hankel.py computes full primitive
+normalizers from the monic characteristic pencil for selected heights.
+Examples (rounded log d_h/h²) are 5.27418 at h=8, 4.95118 at 12,
+4.81371 at 16, 4.59997 at 24, 4.51302 at 32, and 4.38947 at 64. The programs do
+not query a numerical zeta value. Another exact characterization is
+  L_h=lcm_(0<=j<=h) den(Δ_h(j)),    L_h | d_h | h! L_h.
+Newton forward interpolation proves the second divisibility, since
+all integer differences after multiplication by L_h are integral
+and h! clears the monomial coefficients of binom(X,j), j<=h.
+Thus log L_h and log d_h differ by at most O(h log h). Proving lower
+or upper bounds on these integer evaluations would address the leading
+coefficient directly.
+
+5. Conditional Montgomery comparison (CX-1)
+
+Here only, assume ordinary RH for the Riemann zeta function and
+the positive sharp Montgomery excursion for θ:
+  limsup_(x->infty) (θ(x)−x)/(sqrt(x)(log log log x)^2)=1/(2π).
+Write E(x)=θ(x)−x and T(K)=K^(3/2)(log log log K)^2. Abel summation
+at a=1/4 gives the exact identity
+ B_a(K)=(61/24)K²−7K E(K/4)
+        +9 integral_(K/4)^K E(x)dx+3 integral_(K/4)^(K/3)E(x)dx.
+The boundary coefficient is negative, so a positive excursion reduces
+the cost. Under ordinary RH the integrals are O(K^(3/2)): the
+once-integrated explicit formula for ψ has absolutely summable zero
+coefficients 1/[ρ(ρ+1)], and ψ(x)−θ(x)=O(sqrt(x)).
+Rounding 4x to an integer K costs O(log K) in θ(K/4). Along a positive
+extremal subsequence the saving is
+ (7/(4π)+o(1))T(K).
+This saving has order o(h²). If inserted into the exact budget identity
+in section 3, it cannot offset the strictly positive quadratic gap
+833/264−(9/2)log 2. Any proposed matching residual estimate forcing
+primitive smallness on the extremal subsequence contradicts BX-2.
+Neither ordinary RH nor any Montgomery or KGRH admission is needed
+for the obstruction.
+
+Evidence. The original pole and moment identities, finite Wilson
+majorant, and early examples are from Release O,
+zeta7_determinant_arithmetic.md and zeta7_determinant_arithmetic_examples.json,
+also indexed at MZ-20. The deductions here are on paper, with exact
+arithmetic replays. The active target is the Release O denominator
+question. Other ζ(7) routes have separate registers.
+
+A-Tierability ready for the fixed-family obstruction, pending Lean.
+Remaining WX endpoints: 0

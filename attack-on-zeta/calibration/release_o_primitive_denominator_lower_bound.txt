@@ -1,0 +1,230 @@
+Release O, the fixed K=h+3 Bernoulli–Hankel pencil
+On-paper lower bound for its primitive coefficient denominator
+
+Let D(T)=product_{j=1}^K (T−z_j), z_j=−j², h=K−3. Write
+  H_n=sum_{k=1}^n k^(−7), H_0=0,
+  I_X(1/(T−z_j))=j^6(X−H_j)−1/6+1/(2j),
+  I_X(T^e)=(−1)^e B_{2e+2} product_{s=3}^7 (2e+s)/720,
+  Delta_h(X)=det[I_X(T^(i+j)/D)]_{0<=i,j<h}.
+The coefficient of X^h is a sign, since the X part of the Hankel matrix
+is reverse triangular with antidiagonal −1. Let d_h be the least
+positive integer clearing all coefficients of Delta_h.
+
+Theorem. As h tends to infinity,
+  log d_h >= (833/264+o(1))h².
+In particular 833/264=3.15530303… exceeds (9/2)log 2=3.11916231….
+Combined with the independently derived exact rate for the positive
+Gram determinant, d_h Delta_h(zeta(7)) grows exponentially on the h²
+scale. The claim concerns exactly K=h+3 and this coefficient denominator.
+
+1. Localizing the polynomial moment
+
+Use the linear functional V on Q[x] with V(x^n)=B_n, B_1=−1/2.
+Bernoulli multiplication and reflection give
+ (1) V(f)=p^(−1) sum_{b=0}^{p−1} V(f(b+pv)),
+     V(f(−1−v))=V(f(v)).
+For the reflection, the exponentials on the two sides have the same
+generating function t/(e^t−1); multiplication follows in the same way.
+For D_0=T d/dT,
+ (2) I(F)=V(x² [product_{s=3}^7 (2D_0+s)F](−x²))/720.
+It suffices to check a monomial using the prescribed moments. For every
+prime p>7, v_p(B_n)>=−1, and B_n is p-integral for n<p−1.
+
+In every statement below fix 1<=q<=10 and let p be sufficiently large
+with q=floor(K/p). Constants in O_q(1) bound integers uniformly in
+p,K. Write pi²=p and work over its local valuation ring, with
+v_p(pi)=1/2. Define the Gauss valuation of a polynomial as the minimum
+coefficient valuation. We also use the Gauss valuation on rational
+functions (numerator valuation less denominator valuation).
+
+For integral F, if F(−b²+pW) has Gauss valuation >=m at a unit b,
+then each of the five Euler derivatives reduces it by at most 1.
+Substitution W=−2bv−pv² preserves the lower bound. If a family of
+such polynomial expressions has a bounded target Gauss valuation M,
+then reduction after applying V is computed termwise from the reduction
+of the expression divided by p^M. Indeed before division the expression
+x²[product(2D_0+s)F](−x²) at x=b+pv has its degree-n coefficient
+divisible by p^n. After dividing by any p^M with bounded M all n>=p−1
+are divisible by p² for large p. All lower B_n are p-integral. Thus
+errors of one p-power beyond M remain errors after V. This also applies
+for negative bounded M. At the zero cell use T=p²W. The Euler operator
+preserves the Gauss valuation there, and x² gains two p-powers. The
+outside factor 1/p in (1) costs one p-power.
+
+2. Full pencil and the codimension-three constraint
+
+Let M_K(Y) be the full K by K monomial pencil with entries
+  p⁷ I_{Y/p⁷}(T^(i+j)/D), 0<=i,j<K.
+Adjoin as three border columns the last three coordinate vectors C,
+and their transpose as border rows, with zero corner. Expansion on
+those vectors shows its determinant is −p^(7h)Delta_h(Y/p⁷).
+Put Q_i=D/(T−z_i), delta_i=v_p D'(z_i), and perform a simultaneous
+change of row and column bases on the full K-node part to the
+polynomials pi^(−delta_i) Q_i. The determinant of the basis change is
+a p-unit: evaluation on the K nodes gives diag D'(z_i), while the
+evaluation determinant of the monomial basis is the Vandermonde,
+and sum_i delta_i=2v_p(Vandermonde). The full Gram entries become
+ (3) pi^(−delta_i−delta_j) [
+       1_(i=j) D'(z_i) p⁷ I_{Y/p⁷}(1/(T−z_i)) + p⁷ I(F_ij)],
+where F_ij is the polynomial part of D/((T−z_i)(T−z_j)).
+F_ij is integral by division by monic factors. For i≠j it is simply
+D/((T−z_i)(T−z_j)); for i=j the removed proper term is D'(z_i)/(T−z_i).
+
+For nonzero quadratic classes take 1<=a<=(p−1)/2. Their members are
+j=|a+p r|, r consecutive in a set S. For K=qp+v, 0<=v<p, three
+possibilities are
+  S_0={−q,…,q−1};
+  S_1=S_0 union {q};
+  S_2=S_1 union {−q−1}.
+The right point occurs iff a<=v and the left point iff p−a<=v.
+For any fixed K,p only neighboring sizes 2q,2q+1 or 2q+1,2q+2
+can occur, so |ell_a−ell_b|<=1. Differences of two distinct nodes
+in the same class have valuation exactly 1 when p>2q+2. Thus
+delta_i=ell_a−1. For the zero class j=mp, 1<=m<=q, delta_i=2(q−1)
+for all sufficiently large p.
+
+All raw entries involving the zero class or border have valuations
+bounded below by −O_q(1). For (3) this follows from F_ij integral,
+v_p(I(F_ij))>=−1, v_p(p⁷ I_{Y/p⁷}(1/(T−z_i)))>=0, and bounded delta_i.
+For the border this follows from the integral coefficients of each Q_i.
+Scale the q exceptional rows/columns and the three borders by bounded
+powers of pi so that every such entry is integral. This multiplies the
+determinant by a scalar of valuation O_q(1) in total. The resulting
+matrix, whose good entries are unchanged, has determinant
+ (4) beta p^(7h)Delta_h(Y/p⁷),   0<=v_pi(beta)<=O_q(1).
+The lower bound follows upon integrality below and monicity.
+
+3. Prime blocks
+
+For i,j in different nonzero classes, F_ij at class i has Gauss
+valuation >=ell_i−1 in T=−a²+pW. At class j the bound is ell_j−1;
+at each other class b it is ell_b. Equations (1) and (2) give a final
+p-valuation of at least min(ell_i−1,ell_j−1,min_other ell_b)−6 for its
+nonzero-cell contributions. Multiplying by the scale
+p^{7−(ell_i+ell_j−2)/2} gives a strictly positive valuation: for the
+first two terms the result is 1−|ell_i−ell_j|/2>=1/2, and for the
+other terms it is 2+ell_b−(ell_i+ell_j)/2>=1. At cell zero the
+Gauss order of F_ij at T=p²W is at least 2q, so its contribution after
+scaling is also of positive valuation. Hence every such entry is
+zero modulo pi.
+
+For i,j in the same nonzero class of size ell, at any other nonzero
+class b the Gauss order of F_ij is at least min(ell_b,ell−1). Indeed
+the rational part before subtraction has order ell_b there, and for
+i=j the subtracted term has order ell−1. After (1),(2) and the scale
+p^{8−ell} these other cells vanish modulo p. At zero its Gauss order
+is >=min(2q,ell−1). The Euler derivative has no loss there, so cell
+zero vanishes as well. Only b=a,p−a enter the reduced diagonal block.
+
+Write R(v)=product_{r in S}(v−r), U=product_{j outside class}(−a²−z_j),
+a p-unit. Take local variable W via T=−a²−2ap W. Then the class factors
+(T−z_j)/(−2ap) have reductions W−r, since z_j=−(a+pr)^2. In particular
+ (5) D'(z_j)/(U(−2ap)^(ell−1)) = R'(r_j) mod p.
+Write P_ij(v) for the polynomial part of R(v)/((v−r_i)(v−r_j)).
+Local Gauss reduction gives
+ (6) F_ij(−a²−2ap W)/(U(−2ap)^(ell−2)) = P_ij(W) mod p.
+For i≠j this is the factorization itself. For i=j subtract the
+simple pole using (5); the rational reduction is the polynomial part.
+Reduction in the Gauss field suffices because the expression on the
+left is a polynomial; the resulting valuation and equality hold
+coefficientwise.
+
+On this variable, 2D_0=(a/p+2W)d/dW. At x=a+pv one has W=v+pv²/(2a).
+After extracting p^(ell−7) from the expression in (2), only the five
+derivatives of P_ij survive at leading order, with factor a^5; the
+outside x² contributes a². At x=(p−a)+pv instead W=−1−v+O(p), so the
+second equal contribution follows by reflection in (1). The tail
+argument of section 1 justifies all reductions through V. Consequently
+ p^(8−ell) I(F_ij) mod p =
+   2 U (−2a)^(ell−2) a⁷ V(P_ij^(5))/720.
+The diagonal pole term after scaling is
+   U(−2a)^(ell−1)R'(r_i) a⁶ (Y−H_{m_i}) mod p,
+where m_i=r_i for r_i>=0 and m_i=−r_i−1 for r_i<0.
+Here p⁷ H_j reduces to H_floor(j/p), since the multiples of p in
+1,…,j contribute exactly H_floor(j/p), and all other terms vanish.
+
+Dividing column j by the p-unit U(−2a)^(ell−1)R'(r_j) a⁶ yields, modulo
+pi, exactly the following rational model block reduced modulo p:
+ (7) (Y−H_{m_i}) 1_(i=j) − V(P_ij^(5))/(720 R'(r_j)).
+All good-good entries are now integral; every distinct-class block
+is zero. Partitioning by the three types above, the model block for
+each type depends only on q and S, not on p,K or a.
+
+4. Removing finitely many exceptional rows and powers of pi
+
+Put P_S(Y)=det of (7), a monic polynomial over Q. Write
+  P_S(Y)=Y^z(S) A_S(Y), A_S(0) unequal to 0.
+For fixed q, exclude the finitely many primes dividing the rational
+denominators or nonzero constants A_S(0). Let n_S count nonzero
+classes of type S and let e=q+3 be the number of exceptional slots.
+Write the good-good part as the exact block diagonal matrix (7) plus
+pi E with E integral; keep the exceptional entries integral.
+
+Let s be the minimum pi-valuation of the coefficients of the complete
+determinant. By (4) and monicity, 0<=s<=v_pi(beta)=O_q(1).
+Expand in pi E up to order s. In a term of degree j<=s in the errors,
+Laplace expansion in the j marked rows and columns leaves subminors of
+a block diagonal matrix with e exceptional slots. Expanding those
+slots removes at most two further sets of e good indices. Every block
+disjoint from all these chosen rows and columns still contributes its
+entire determinant. Thus in each such term all but <=2j+2e complete
+blocks are factors. In particular the monic product
+ Q(Y)=product_S A_S(Y)^max(n_S−2s−2e,0)
+divides the determinant modulo pi^(s+1) over the integral local ring.
+Write the determinant as QV+pi^(s+1)W. Since it is zero modulo pi^s,
+monicity of Q forces V to have coefficients divisible by pi^s.
+After division by pi^s, reduction of the complete determinant thus
+has the factor Q mod pi, whose constant is nonzero and whose degree
+is at least N=sum_S n_S(ell_S−z(S))−O_q(1).
+
+The lowest nonzero power k of the nonzero reduced determinant is
+<=h−deg Q: its degree is at most h and Q has nonzero constant.
+Writing c_k=[X^k]Delta_h, its pi-valuation before content removal is
+v_pi(beta)+14(h−k)+v_pi(c_k)=s. Since s<=v_pi(beta), this implies
+ (8) v_p(d_h)>=7(h−k)>=7 sum_S n_S(ell_S−z(S))−O_q(1).
+
+5. Exact finite certificates and integration
+
+For the three types in increasing order of size, the following are
+upper bounds on z(S). They suffice in (8).
+ q=1,2:          (2,2,2);
+ q=3:            (2,1,0);
+ q=4 through 10: (0,0,0).
+These finite rational claims have a short certificate. For each q
+and type, the indicated coefficient of det(YI + local constant matrix)
+is nonzero mod 1009. Thus it is nonzero over Q and at all sufficiently
+large primes. All rational denominators in the calculation are units
+at 1009. The triples of residues at the specified degrees are
+  q=1     1   1008     1         q=6   984   342   205
+  q=2     1    133   536         q=7   205    73   341
+  q=3   536     50   720         q=8   341    22   392
+  q=4   720    466   296         q=9   392   439   139
+  q=5   296    968   984         q=10  139   450   985
+The standalone replay release_o_local_blocks.py computes (7) over the
+prime field. It directly evaluates its determinant at the consecutive
+points 0 through ell, and recovers the desired coefficient by finite
+differences. An independent exact rational characteristic-polynomial
+calculation gives the same multiplicity bounds. As a check on the local
+formula itself, the full global polynomial moments at (K,p)=(64,17)
+and (82,19) were also compared to the predicted entries for all 3721
+and 6084 ordered pairs of unit nodes, respectively.
+
+The nonzero classes have total size K−q and number (p−1)/2. Therefore
+(8) provides the following bounds, up to a uniform additive O(1):
+  p>K/3, p<=K:          7(K−p);
+  K/4<p<=K/3 (q=3):    7(2K−4p);
+  K/11<p<=K/4:          7K.
+For q=3, z(S)<=8−ell_S, so sum(ell_S−z(S))>=2(K−3)−4(p−1)
+=2K−4p−2, accounting for the middle band. The omitted finitely many
+primes lie outside all three proportional bands for large K.
+Using the prime number theorem for the sums with log p and x=p/K gives
+  int_(1/3)^1 7(1−x) dx =14/9,
+  int_(1/4)^(1/3) 7(2−4x) dx =35/72,
+  int_(1/11)^(1/4) 7 dx =49/44.
+These sum to 833/264. All other primes contribute nonnegatively. Since
+K=h+3, the same leading coefficient holds normalized by h².
+
+Even truncating the last band at K/5 yields 91/24−7/5=287/120,
+already greater than 1+2 log 2. Thus only q<=4 is needed to rule out
+the original Wilson threshold. The q<=10 version additionally rules
+out primitive smallness at the true positive-Gram decay rate.
