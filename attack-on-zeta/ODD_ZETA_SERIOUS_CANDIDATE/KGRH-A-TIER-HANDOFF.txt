@@ -178,11 +178,8 @@ relabelled as the CX03 proof.
 EVIDENCE / WORKER BINDING
 -------------------------
 
-  KGRH-specific Lean source: repaired after request-03 diagnostics and statically audited further.
-  Latest source commit: a39393455beb2ba38c4009444bacb6c09a3206bb.
-  This commit restores the required symmetry in Complex.ofReal_log and
-  explicitly imports Trigonometric.Basic, Data.Complex.Basic and
-  Data.Rat.Cast.Lemmas for the rational-phase calculation.
+  KGRH-specific Lean source: repaired against native diagnostics.
+  Latest source commit: ee7be6e6befd59bc4ca6541cf86320e82a162eb3.
   Source layout is isolated from the mixed-HVR OddZetaConditional module.
   The actual odd-zeta carrier is defined in Spine/Core.lean.
   The derivative identity is internalized in Spine/LogDerivative.lean.
@@ -191,49 +188,55 @@ EVIDENCE / WORKER BINDING
     kgrh-odd-zeta-20261211-03
     source commit 232ca645101d9b81b4d2208529c16698089b0cef
     worker leaner-e-02
-    observed terminal state: FINISHED, exit_code=1, phase=build.
-    Evidence: user-supplied request-bound native diagnostics for run
-    48825495740, attempt 1. This was a real Lean source failure, not a
-    runner-startup failure.
+    FINISHED, exit_code=1, phase=build.
+    This first failure contained four source issues in Inputs.lean:
+    residue positivity, LSeriesSummable unfolding, the redundant zero
+    branch in primeTerm, and missing Tendsto scope. Those were repaired
+    in source commit bf2da61a41076c78385be01feb063366f3c4015c.
 
-  Exact request-03 Lean errors and corrections:
-    1. progressionPrimeWeight_nonneg:
-       indicator nonnegativity did not simplify from vonMangoldt_nonneg.
-       Replaced with the exact Mathlib theorem
-       vonMangoldt.residueClass_nonneg.
-    2. primeSeries_summable:
-       the indicator proof produced Summable, while the target remained
-       wrapped in LSeriesSummable. Added LSeriesSummable unfolding to
-       the simplification.
-    3. real prime-series summability:
-       Mathlib's real L-series summand has no extra outer n=0 branch.
-       Removed that redundant branch from primeTerm; the progression
-       weight is zero at n=0. Simplified the finite-term continuity,
-       positivity and exponent-one lemmas accordingly.
-    4. Tendsto was not in scope in Inputs.lean.
-       Added Mathlib.Order.Filter.AtTopBot.Basic and open Filter.
-
-  Most recent immutable native request (older than current source):
+  Request 04:
     kgrh-odd-zeta-20261211-04
-    scheduler commit b12970b2f5c85ab586e9561e0aad4cd2c8480a99
-    source repository randogelist/attack-on-stokes
     source commit bf2da61a41076c78385be01feb063366f3c4015c
+    worker leaner-e-02
+    FINISHED, exit_code=1, phase=build.
+    Exact request-bound diagnostics supplied by the user:
+      run 48830844737, attempt 1;
+      compiler error at Inputs.lean:140.
+    The second indicator proof built
+      prime.indicator (residueClass.indicator (LSeries.term Λ))
+    but the target was the L-series term of
+      if prime then residueClass else 0.
+    Lean reported the resulting Summable-function type mismatch.
+    Repaired by applying hbase.indicator once to the combined set
+      {n | n.Prime ∧ (n : ZMod L) = 1}
+    so the summand matches the actual prime-and-residue coefficient.
+    The correction is committed in ee7be6e6befd59bc4ca6541cf86320e82a162eb3.
+
+  Additional static correction retained:
+    PhaseCollapse.lean uses
+      (Complex.ofReal_log (Nat.cast_nonneg n)).symm
+    because Mathlib states (Real.log n : ℂ) = Complex.log n.
+    This was source-checked directly against the pinned Mathlib source.
+
+  Current immutable native request:
+    kgrh-odd-zeta-20261211-05
+    scheduler commit 154dda4bc247c9b4aba222616cbe0c0664d4ce5f
+    source repository randogelist/attack-on-stokes
+    source commit ee7be6e6befd59bc4ca6541cf86320e82a162eb3
     package attack-on-zeta
     target +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts
     worker leaner-e-02
     publication state SUBMITTED only.
-    QUEUED/RUNNING/FINISHED and diagnostics for request 04: UNKNOWN.
-    Request 04 does NOT cover the latest source commit a3939345.
-    Do not submit a duplicate until request 04 has a matching terminal
-    result; no CI/GitHub polling has been performed.
+    QUEUED/RUNNING/FINISHED and diagnostics for request 05: UNKNOWN.
+    No polling performed. Request 05 is the first request bound to the
+    combined-indicator repair.
 
-  The runner startup issue is repaired. Request 03's journal confirms
-  GitHub connection, Listening for Jobs, pickup by leaner-e-02 and
-  normal job completion with Failed. The runner is not the current
-  blocker.
+  Runner:
+    leaner-e-02 systemd service active/running was confirmed by user.
+    Its journal confirmed Connected to GitHub, Listening for Jobs and
+    pickup of request 03. Runner startup is no longer the blocker.
 
-  Native compilation of source bf2da61: request 04 state UNKNOWN.
-  Native compilation of latest source a3939345: not yet requested.
+  Native compilation of source ee7be6e6: pending request 05.
   Kernel axiom audit: pending.
   Conditional-formal-closure: not issued.
   Final certification: NOT CLAIMED.
@@ -241,6 +244,6 @@ EVIDENCE / WORKER BINDING
 The old request odd-zeta-serious-f242c1dc-e07-r1 is assigned to
 leaner-e-07 for the alternate mixed-HVR source only. It does not
 authorize or evidence this KGRH target. The KGRH target has its own exact
-immutable request 04; no state is inferred from the alternate request.
+immutable request 05; no state is inferred from the alternate request.
 
 END
