@@ -2390,16 +2390,26 @@ is also distinct. Their exact intertwining with G_P remains open.
 24.6. Source-level construction target for WX01
 ----------------------------------------------------------------------
 
-Construct a project-native HVR/GP realization of the already
-defined circle Gram G_P, with a coherent resolvent map
+Let X_P be the primitive characters of exact conductor 2^P and
+define the synthesis operator
 
-  Z_P : C^(phi(2^P)) -> H_P
+  Z_P : ell2(X_P) -> H2(circle),
+  Z_P(e_chi) := Z_(P,chi).
 
-whose Gram is exactly G_P=Z_P^*Z_P, and prove the Gauss-direction
-estimate
+Then the actual circle Gram is G_P=Z_P^*Z_P and the additive
+resolvent is exactly
 
-  log(1+||Z_P g_P||^2)
+  R_P = Z_P(g_P) + U_P.
+
+Construct a project-native HVR/GP realization of this synthesis
+operator and prove the Gauss-direction estimate
+
+  log(1+||Z_P(g_P)||^2)
     = log(1+g_P^* G_P g_P) = o(P).
+
+The analytic circle space makes Z_P well-defined; the missing input
+is a source-faithful HVR/GP representation and a uniform bound in
+the specific Gauss direction, not merely separate column bounds.
 
 The construction must be compatible as P increases through the
 nested tower
