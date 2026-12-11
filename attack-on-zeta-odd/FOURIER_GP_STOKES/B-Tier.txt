@@ -1471,6 +1471,10 @@ AX18 SHARP_MODIFIED_PHI0_DENOMINATOR_BOUND
   total interval weight 1133/21, yielding
   C2'_modified <= 214.8r-3+(1112/21)d.
 
+AX19 FINITE_MONOMIAL_MAP_RANK_SWEEP
+  Exact modular full-row-rank certificates for C_r at n=1 and odd
+  r=3,...,47, using the first M_r monomial columns modulo 10007.
+
 WX — WORK ENDPOINTS
 -------------------
 
@@ -1777,8 +1781,9 @@ AX:
   fibres, gcd/Jordan Gram factorisation, GP Hankel representation,
   GP-Loewner trace/essential shift, higher-order filter identities,
   prime-local congruence, exact pole multipliers, degree-complete
-  perturbation construction, and the confluent-Hermite coefficient
-  representation form the A-Tierable structural spine.
+  perturbation construction, confluent-Hermite coefficient
+  representation, sharp denominator comparison, and finite modular
+  rank certificates for odd r=3,...,47 form the A-Tierable spine.
 
 BX:
   The exact finite and operator identities listed in Section 12 are
