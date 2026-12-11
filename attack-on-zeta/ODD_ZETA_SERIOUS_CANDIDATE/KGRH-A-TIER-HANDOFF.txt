@@ -178,56 +178,63 @@ relabelled as the CX03 proof.
 EVIDENCE / WORKER BINDING
 -------------------------
 
-  KGRH-specific Lean source: CORRECTED; static readback only.
-  Latest exact KGRH source commit: 3bd25fb4c48d9b9e26b67db3b620c433dd8b1477.
-  Repository main HEAD at this source correction: 3bd25fb4c48d9b9e26b67db3b620c433dd8b1477.
-  The KGRH route imports Core.lean, not the mixed-HVR OddZetaConditional module.
-  Direct imports now include the prime-progression theorem, L-series derivative,
-  real-power continuity, finite-sum continuity, totient and factorial arithmetic.
-  The divergence threshold now uses the non-strict atTop characterization;
-  the prime-series indicator transfer unfolds LSeries.term_def explicitly;
-  the right-neighborhood module opens Set, Filter and Topology.
-  Static audit corrected the orientation of Complex.ofReal_log in
-  PhaseCollapse.lean: Complex.ofReal_log directly rewrites Complex.log
-  of a nonnegative real as the cast of Real.log; the previous .symm was wrong.
-  Added the zeta(7)-only theorem with the minimal k=3 KGRH slice.
-  Current zeta(7) public argument:
-    KGRHStrongCofinalSeven only.
-  BX10 is proved internally in LogDerivative.lean; no BX10 binder
-  remains in the public theorem.
-  A-Tierability ready on paper; source has not passed native compilation.
-  Provider runtime status at pin 286f544daf68c3dbb0aba5f3493f105d92157d78:
-    production runtime = NOT_IMPLEMENTED_OR_VERIFIED;
-    actual_registered_workers = null;
-    direct_remote_assistant_connected = false.
-  Current compile request: kgrh-odd-zeta-20261211-03 (immutable, pinned to the preceding source).
-  Scheduler repository commit: 84de33fb697a2cb6bf841e539774b6165a49037f.
-  Exact binding:
-    source repository: randogelist/attack-on-stokes
-    source commit: 232ca645101d9b81b4d2208529c16698089b0cef
-    package: attack-on-zeta
-    target: +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts
-    worker: leaner-e-02
-  State: SUBMITTED (publication acknowledgement).
-  Previous request kgrh-odd-zeta-20261211-02 is bound to source commit
-  b35ce641b915d450b770892dc0e207ad7b1535cd and worker leaner-e-01.
-  Its later states remain UNKNOWN; it is superseded as the current source
-  candidate by request 03.
-  Request 01 remains bound to the pre-isolation source commit
-  83f9ef01e683c9102ecb40c004b9cc9459c5f098; later states UNKNOWN.
-  QUEUED/RUNNING/FINISHED for request 03: UNKNOWN; no polling performed.
-  IMPORTANT: request 03 is pinned to source commit
-  232ca645101d9b81b4d2208529c16698089b0cef, which contains the reversed
-  Complex.ofReal_log proof. The corrected source commit 3bd25fb4 is not
-  covered by request 03. Do not treat request 03 as verification of the
-  corrected source. A new immutable request must wait until request 03
-  has a matching terminal result; do not dispatch duplicate work meanwhile.
-  Native compilation/kernel audit: no result observed.
+  KGRH-specific Lean source: repaired after the first native compile.
+  Latest source commit: bf2da61a41076c78385be01feb063366f3c4015c.
+  Source layout is isolated from the mixed-HVR OddZetaConditional module.
+  The actual odd-zeta carrier is defined in Spine/Core.lean.
+  The derivative identity is internalized in Spine/LogDerivative.lean.
+
+  Request 03:
+    kgrh-odd-zeta-20261211-03
+    source commit 232ca645101d9b81b4d2208529c16698089b0cef
+    worker leaner-e-02
+    observed terminal state: FINISHED, exit_code=1, phase=build.
+    Evidence: user-supplied request-bound native diagnostics for run
+    48825495740, attempt 1. This was a real Lean source failure, not a
+    runner-startup failure.
+
+  Exact request-03 Lean errors and corrections:
+    1. progressionPrimeWeight_nonneg:
+       indicator nonnegativity did not simplify from vonMangoldt_nonneg.
+       Replaced with the exact Mathlib theorem
+       vonMangoldt.residueClass_nonneg.
+    2. primeSeries_summable:
+       the indicator proof produced Summable, while the target remained
+       wrapped in LSeriesSummable. Added LSeriesSummable unfolding to
+       the simplification.
+    3. real prime-series summability:
+       Mathlib's real L-series summand has no extra outer n=0 branch.
+       Removed that redundant branch from primeTerm; the progression
+       weight is zero at n=0. Simplified the finite-term continuity,
+       positivity and exponent-one lemmas accordingly.
+    4. Tendsto was not in scope in Inputs.lean.
+       Added Mathlib.Order.Filter.AtTopBot.Basic and open Filter.
+
+  Current corrected native request:
+    kgrh-odd-zeta-20261211-04
+    scheduler commit b12970b2f5c85ab586e9561e0aad4cd2c8480a99
+    source repository randogelist/attack-on-stokes
+    source commit bf2da61a41076c78385be01feb063366f3c4015c
+    package attack-on-zeta
+    target +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts
+    worker leaner-e-02
+    publication state SUBMITTED only.
+    QUEUED/RUNNING/FINISHED and diagnostics for request 04: UNKNOWN.
+    No result is inferred from request 03.
+
+  The runner startup issue is repaired. Request 03's journal confirms
+  GitHub connection, Listening for Jobs, pickup by leaner-e-02 and
+  normal job completion with Failed. The runner is not the current
+  blocker.
+
+  Native compilation of the corrected source: pending.
+  Kernel axiom audit: pending.
+  Conditional-formal-closure: not issued.
   Final certification: NOT CLAIMED.
 
 The old request odd-zeta-serious-f242c1dc-e07-r1 is assigned to
 leaner-e-07 for the alternate mixed-HVR source only. It does not
 authorize or evidence this KGRH target. The KGRH target has its own exact
-immutable request 03; no state is inferred from the alternate request.
+immutable request 04; no state is inferred from the alternate request.
 
 END
