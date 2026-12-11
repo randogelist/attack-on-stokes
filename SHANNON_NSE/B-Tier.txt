@@ -1,0 +1,964 @@
+SHANNON_NSE | EXTENSIVE B-TIER DERIVATION
+===============================================================================
+Version: 1.0.0
+Date: 2026-12-11
+Branch: main
+Scope: unforced incompressible NSE on T^3, positive viscosity, smooth mean-zero
+       divergence-free initial data, canonical Fourier Galerkin approximations.
+Primary theorem: GGH_SHANNON_FINITE_INFORMATION_CLOSURE
+Construction: BRIDGE / exact characterization of the periodic regularity target.
+Classification: B-Tier on-paper mathematical derivation.
+Universal admission: OPEN; not asserted as a theorem.
+Native GGH identification: physical graph adapter scoped below; selected witness
+                           identification remains a separate obligation.
+Lean source / native work check / final certification: NOT RUN / NONE / NONE.
+Frozen repository goal: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS, UNCHANGED.
+
+This dossier preserves the physical datum, viscosity and equation. The parameter
+dilates the information/finiteness criterion, not the initial field. The entropy
+is conditional Shannon information, measured in bits. It is not the measured
+thermodynamic entropy of the physical fluid. The observer supplies a bound on
+an explicitly constructed observable; the existence of an observer does not
+prove that bound.
+
+-------------------------------------------------------------------------------
+0. INDEX AND DEPENDENCY ORDER
+-------------------------------------------------------------------------------
+
+SN01  SCOPE_AND_NORMALIZATION                        DEF
+SN02  GALERKIN_GLOBAL_ENERGY_LAW                     EXACT
+SN03  DISSIPATION_PROBABILITY_COMPLETION               EXACT
+SN04  EXACT_FRACTIONAL_SHANNON_WORD                   EXACT
+SN05  SHANNON_CRITICAL_ACTION_IDENTITY                EXACT
+SN06  SHANNON_RESOLUTION_CHAIN_RULE                   EXACT
+SN07  SPECTRAL_TAIL_LAYER_CAKE                        EXACT
+SN08  DYADIC_INFORMATION_PRODUCTION                  EXACT
+SN09  FINITE_SCALE_DILATED_INFORMATION                EXACT
+SN10  PARAMETRIC_FINITE_BUDGET_EXHAUSTION             EXACT
+SN11  STRICT_SEPARATION_OF_ACTION_SECTIONS           EXACT
+SN12  UNDILATED_MONOTONE_RECOVERY                     LIMIT
+SN13  PROJECTIVE_LOEWNER_GRAM                        EXACT
+SN14  BOUNDARY_SLOPE_AND_CORRELATION                  LIMIT
+SN15  CRITICAL_ACTION_ENSTROPHY_ESTIMATE              ANALYTIC
+SN16  PRETERMINAL_GALERKIN_CONVERGENCE                ANALYTIC
+SN17  SMALL_H1_RESTART_AND_UNIFORM_TAIL               ANALYTIC
+SN18  REGULARITY_IFF_UNIFORM_CRITICAL_ACTION          EQUIV
+SN19  UNIFORM_SHANNON_ADMISSION_EQUIVALENCE           EQUIV
+SN20  GEOMETRIC_DYADIC_ADMISSION_EQUIVALENCE          EQUIV
+SN21  EXACT_NONLINEAR_ENTROPY_FLUX_BALANCE             EXACT
+SN22  POSITIVE_NET_FLUX_SUMMABILITY_EQUIVALENCE       EQUIV
+SN23  GIBBS_RELATIVE_ENTROPY_EQUIVALENCE              EQUIV
+SN24  ORDINARY_ENTROPY_COUNTERMODEL                  EXACT
+SN25  LOEWNER_POSITIVITY_COUNTERMODEL                EXACT
+SN26  SPECTRAL_COST_CALIBRATION_UNIQUENESS            EXACT
+SN27  SPECTRAL_BASIS_INVARIANCE                       EXACT
+SN28  OBSERVER_FINITE_INFORMATION_CERTIFICATE        RECEIVER
+SN29  AX_GGH_SHANNON_ADMISSION                       AX / OPEN
+SN30  GGH_NATIVE_GRAPH_RECEIVER                      RECEIVER
+SN31  FIXED_LAW_ENTROPY_EXHAUSTION                    EQUIV
+SN32  MMSM_SELECTED_REPRESENTATION_GAP                OPEN INTERFACE
+SN33  IND_SCB_INFORMATION_OBSTRUCTION               CONDITIONAL
+SN34  MASTER_SHANNON_FINITE_INFORMATION_CLOSURE       EQUIV
+SN35  EXTERNAL_INTERFACES_AND_FORMALIZATION_PLAN      PLAN
+SN36  EVIDENCE_AND_SCOPE_BOUNDARY                    RECORD
+
+Dependency spine:
+  SN01 -> SN02 -> SN03 -> SN04 -> SN05
+  SN03 -> SN06 -> SN07 -> SN08
+  SN05 + SN07 -> SN09 -> SN10 + SN11 + SN12
+  SN09 -> SN13 -> SN14
+  SN15 + SN16 + SN17 -> SN18
+  SN05 + SN18 -> SN19
+  SN08 + SN17 + SN18 -> SN20
+  SN02 + SN07 -> SN21 -> SN22 (using SN18)
+  SN23 and SN24-SN27 calibrate the information interpretation.
+  SN19 + SN20 + SN22 -> SN28 -> SN29 (admission assumption, not derived).
+  SN18 -> SN30; SN19 -> SN31; SN31 + explicit native interfaces -> SN32.
+  SN18 + independent obstruction hypotheses -> SN33.
+  SN19 + SN20 + SN22 -> SN34.
+
+Earlier discussion correspondence:
+  GPE13-GPE17: SN09-SN12 (fixed-datum finiteness dilation).
+  GPE18-GPE24: SN07, SN13-SN14, SN21-SN22.
+  GPE25-GPE29: SN23, SN08, SN20, SN28-SN29.
+  GSH01-GSH07: SN03-SN08, SN18-SN22, SN33-SN34.
+Earlier amplitude-dilation GGH sections are distinct and not needed here.
+
+===============================================================================
+I. PHYSICAL ENERGY AND THE EXACT INFORMATION SPACE
+===============================================================================
+
+SN01. SCOPE_AND_NORMALIZATION
+-------------------------------------------------------------------------------
+Use the unit-periodic flat torus T^3 = R^3/Z^3 with normalized volume.
+Let X = C^infty_(sigma,0)(T^3;R^3), the real smooth solenoidal mean-zero core.
+Let nu > 0. For a in X write H0(a) = (1/2)||a||_L2^2.
+Let P be the Leray projection, A = -P Delta, B(u,v)=P((u dot grad)v).
+On solenoidal mean-zero modes A has eigenvalues kappa_k^2, where
+  k in Z^3 \ {0}, kappa_k = 2*pi*|k|, kappa_0 = 2*pi.
+Use Parseval with the vector Fourier coefficient norm and sum over all k,
+including conjugate pairs. No extra factor of two is introduced.
+
+Homogeneous norms:
+  ||v||_s^2 = sum_k kappa_k^(2s) |vhat(k)|^2.
+In particular, ||A^(3/4)v||_2^2 = ||v||_(3/2)^2.
+The dimensionless spectral order is ell_k = kappa_k/kappa_0 = |k| >= 1.
+The notation kappa_0 is a reference fundamental frequency, not the
+eigenvalue of the excluded zero Fourier mode.
+
+The physical solution is the unique maximal smooth solution u(t;a) on
+[0,T_max(a)), T_max(a) in (0,infinity]. NSE_B^T3(nu) here means:
+  forall a in X, T_max(a)=infinity.
+No all-dimensional, whole-space, forced, or rough-data theorem is silently
+identified with this target.
+
+Let P_N be the orthogonal spectral projection to 0<|k|<=N.
+Set a_N=P_N a and define the Galerkin ODE
+  u_N' + nu A u_N + P_N B(u_N,u_N)=0, u_N(0)=a_N.
+All projections commute with A and preserve the solenoidal real subspace.
+The continuous-time ODE is intended, not a discretized time integrator.
+
+Define the critical actions
+  F_(N,T)(a)= integral_0^T ||u_N||_(3/2)^2 dt,
+  F(a)= integral_0^T_max ||u||_(3/2)^2 dt in [0,infinity].
+All improper integrals of nonnegative quantities use their monotone limits.
+
+SN02. GALERKIN_GLOBAL_ENERGY_LAW
+-------------------------------------------------------------------------------
+For smooth divergence-free v, <B(v,v),v>=0 by periodic integration by
+parts. The Galerkin equation therefore gives
+  d/dt H_N(t) + nu||u_N||_1^2 = 0,
+  H_N(t)=(1/2)||u_N(t)||_2^2,
+  H_N(T)+nu integral_0^T ||u_N||_1^2 dt=H_N(0)<=H0.
+
+Finite-dimensional boundedness excludes finite ODE escape, so u_N is global.
+Poincare gives H_N(t)<=H_N(0) exp(-2 nu kappa_0^2 t).
+Hence
+  nu integral_0^infty ||u_N||_1^2 dt=H_N(0).
+For each fixed N, all Sobolev norms are equivalent and decay exponentially.
+In particular F_(N,infty) and every fixed-N higher Sobolev action are finite.
+
+For the maximal smooth continuum solution, the same energy identity holds
+on every compact preterminal time interval. Consequently
+  nu integral_0^T_max ||u||_1^2 dt<=H0.
+This bound alone does not control the H^(3/2) action.
+
+SN03. DISSIPATION_PROBABILITY_COMPLETION
+-------------------------------------------------------------------------------
+For a != 0 define the energy-normalized probabilities
+  p_(N,T)(k) = (nu/H0) kappa_k^2 integral_0^T |uhat_N(t,k)|^2 dt,
+  p_(N,T)(star) = 1 - sum_k p_(N,T)(k).
+Assign ell_star=0. Outside P_N, p_(N,T)(k)=0.
+
+SN02 proves p>=0 and sum over modes plus star = 1. More precisely,
+  p_(N,T)(star) = [H0-H_N(0)+H_N(T)]/H0.
+The star state records both unresolved initial projection energy and remaining
+kinetic energy. It is not a new physical Fourier mode.
+
+At T=infinity, p_(N,infty)(star)=1-H_N(0)/H0 -> 0 as N->infinity.
+Normalization by H0, rather than a time-dependent dissipated mass, is essential
+for uniform finite-horizon statements, including T=0 or P_N a=0.
+
+For a=0 put p(star)=1, all other probabilities zero. All entropy and action
+identities at a=0 are interpreted as zero identities; no division by H0 occurs.
+
+For the continuum replace u_N with u and use T<T_max, or take the monotone
+terminal limit on mode masses at T_max. Countable additivity and the energy
+bound justify the resulting probability measure. The star mass need not be
+zero at a finite maximal lifetime.
+
+SN04. EXACT_FRACTIONAL_SHANNON_WORD
+-------------------------------------------------------------------------------
+For each real ell>=0 write m=floor(ell), theta=ell-m in [0,1).
+Let h_2(q)=-q log_2 q-(1-q)log_2(1-q), with 0 log 0=0.
+On [0,1/2], h_2 is continuous and strictly increasing from 0 to 1.
+Choose q(theta) as its unique inverse value on that interval.
+
+Conditional on K=k, choose a binary sequence W=(W_1,W_2,...):
+  W_1,...,W_m independent fair bits;
+  W_(m+1) independent Bernoulli(q(theta));
+  all later bits deterministic zero.
+For theta=0 the extra bit is deterministic. For K=star all bits are zero.
+Conditional randomness is auxiliary, not an asserted physical stochastic law.
+
+Each word is almost surely eventually zero, so a countable word sample space
+suffices. Use the same rule for all N,T. The conditional law depends only on
+ell_k and is independent of the particular NSE evolution.
+
+The entropy of independent bits adds exactly:
+  H_2(W | K=k)=m+h_2(q(theta))=ell_k.
+At finite N the number of random bits is finite; the full countable
+conditional entropy in the continuum is the sum of nonnegative conditional
+entropies, allowed to equal infinity. No subtraction infinity-infinity is used.
+
+SN05. SHANNON_CRITICAL_ACTION_IDENTITY
+-------------------------------------------------------------------------------
+Define S_(N,T)(a)=H_2(W | K) in bits. The conditional Shannon chain rule gives
+  S_(N,T)=sum_k ell_k p_(N,T)(k).
+Substitute SN03 and ell_k=kappa_k/kappa_0:
+  S_(N,T)(a) = nu/(kappa_0 H0) * F_(N,T)(a),                 (a != 0)
+  F_(N,T)(a) = (kappa_0 H0/nu) * S_(N,T)(a).
+
+The same holds for the continuum, including its extended terminal action.
+The identity is exact, with neither an integer rounding error nor a
+logarithmic entropy correction. Each summand is nonnegative, so Tonelli
+justifies the interchange of time and frequency.
+
+This is the primary information-theoretic identity:
+  CONDITIONAL SHANNON ENTROPY
+    = dimensionless spectral first moment of viscous dissipation
+    = normalized critical spacetime action.
+
+Under simultaneous amplitude/time/viscosity scaling, b=c a, nu'=c nu,
+u'(t)=c u(c t) for c>0; H0'=c^2 H0 and F'=c F (matching scaled horizons).
+Thus nu' F'/H0'=nu F/H0. Under a pure unit change the frequency ratio ell_k
+is unchanged. The entropy is dimensionless. This does not imply invariance
+under a change of viscosity with the physical datum held fixed.
+
+===============================================================================
+II. OBSERVER RESOLUTION AND DILATION OF FINITENESS
+===============================================================================
+
+SN06. SHANNON_RESOLUTION_CHAIN_RULE
+-------------------------------------------------------------------------------
+Write S^(r)=H_2(W_1,...,W_r | K), r in N_0, with S^(0)=0.
+By SN04,
+  S^(r)=sum_k p(k) min(r,ell_k).
+The increment satisfies
+  Delta_r = S^(r+1)-S^(r)
+          = H_2(W_(r+1)|W_1,...,W_r,K)
+          = sum_k p(k)[min(r+1,ell_k)-min(r,ell_k)] >= 0.
+Consequently S=sum_(r>=0) Delta_r by monotone convergence.
+
+This is an exact entropy-refinement law. It is not a thermodynamic time
+evolution law: r counts the resolution of the auxiliary information word.
+Temporal monotonicity of S_(N,T) separately follows from nonnegative
+dissipation probabilities accumulating in time; the star cost is zero.
+
+SN07. SPECTRAL_TAIL_LAYER_CAKE
+-------------------------------------------------------------------------------
+Define Q_(N,T)(R)=sum_(ell_k>R) p_(N,T)(k), R>=0.
+The star state has no positive tail. Q is nonincreasing, 0<=Q<=1.
+For every ell>=0,
+  min(r,ell)=integral_0^r 1_(R<ell) dR.
+Thus Tonelli proves
+  S^(r)=integral_0^r Q(R)dR,
+  Delta_r=integral_r^(r+1) Q(R)dR,
+  S=integral_0^infty Q(R)dR.
+All identities also hold for the continuum terminal measure.
+
+In particular, for a != 0,
+  F = (kappa_0 H0/nu) integral_0^infty Q(R)dR.
+The ordinary energy law supplies Q(R)->0 but not integrability of Q.
+
+SN08. DYADIC_INFORMATION_PRODUCTION
+-------------------------------------------------------------------------------
+For j in N_0 define
+  D_(N,T,j)=integral_(2^j)^(2^(j+1)) Q_(N,T)(R)dR.
+By SN07, D>=0 and
+  S_(N,T)=integral_0^1 Q_(N,T)(R)dR + sum_(j>=0) D_(N,T,j).
+The first term is at most one bit (and equals the total nonstar probability,
+since ell_k>=1, disregarding the single endpoint R=1).
+
+Two useful tests:
+  sum_j 2^j Q(2^(j+1)) <= sum_j D_j <= sum_j 2^j Q(2^j).
+A uniform envelope D_(N,T,j)<=C_a 2^(-j) gives S_(N,T)<=1+2 C_a.
+Uniform boundedness of total entropy alone is not, for an arbitrary family of
+measures, a proof of a uniform geometric envelope or of termwise sup summability.
+The stronger envelope will be obtained on the regular NSE branch in SN20.
+
+SN09. FINITE_SCALE_DILATED_INFORMATION
+-------------------------------------------------------------------------------
+For alpha>0 use the bounded information cost
+  ell_(alpha,k) = ell_k/(1+alpha ell_k), ell_(alpha,star)=0.
+Apply the same fractional-word rule SN04 with ell replaced by ell_alpha.
+Its exact conditional Shannon entropy is
+  S_alpha = sum_k p(k) ell_k/(1+alpha ell_k)
+          = integral_0^infty Q(R)/(1+alpha R)^2 dR <= 1/alpha.
+The integral follows from ell/(1+alpha ell)=integral_0^ell (1+alpha R)^(-2)dR.
+
+Equivalently, on the original physical scale lambda=alpha/kappa_0>0,
+  F_(nu,lambda)(a)
+    = integral_0^T_max || A^(3/4)(I+lambda A^(1/2))^(-1/2)u ||_2^2 dt
+    = sum_k [kappa_k^3/(1+lambda kappa_k)]
+            integral_0^T_max |uhat(t,k)|^2 dt
+    = (kappa_0 H0/nu) S_alpha(a).
+In the zero case take all quantities to be zero.
+The precise physical inequality is
+  F_(nu,lambda)(a) <= H0/(nu lambda).
+This follows from kappa^3/(1+lambda kappa)<=kappa^2/lambda and SN02.
+The bound is valid for canonical Galerkin trajectories as well as any
+maximal smooth continuum trajectory, including a hypothetical singular one.
+
+No amplitude change of a, time change of the trajectory, or viscosity descent
+is involved in this dilation. It is a spectral relaxation of the test.
+
+SN10. PARAMETRIC_FINITE_BUDGET_EXHAUSTION
+-------------------------------------------------------------------------------
+For fixed nu,M>0 define the auxiliary (not native) sections
+  C_(nu,lambda)^M = {a in X : F_(nu,lambda)(a)<=M}.
+Then every smooth datum lies in a section at any lambda>=H0/(nu M), lambda>0.
+Thus
+  union_(lambda>0) C_(nu,lambda)^M = X,
+  C_(nu,lambda)^M subset C_(nu,lambda')^M  if 0<lambda<lambda'.
+One fixed arbitrarily small positive M suffices. This is the intended
+GGH_PARAMETRIC_FINITENESS_EXHAUSTION with dilation acting only on finiteness.
+The same result holds for the sections defined by the uniform Galerkin
+dilated actions sup_(N,T) F_(N,T,lambda).
+
+For normalized information, {a:S_alpha(a)<=M} likewise exhausts X,
+and in fact equals X for alpha>=1/M. It is important not to claim strict
+nesting of all normalized-entropy sublevels: they eventually saturate.
+Strict separation below concerns the unnormalized action sections C.
+
+SN11. STRICT_SEPARATION_OF_ACTION_SECTIONS
+-------------------------------------------------------------------------------
+Choose a nonzero k and a real polarization b perpendicular to k. The shear
+  a(x)=b cos(2*pi k dot x)
+has B(a,a)=0 pointwise before projection, because b dot k=0.
+It evolves exactly as u(t)=exp(-nu kappa_k^2 t)a.
+Direct integration gives
+  F_(nu,lambda)(a) =
+     kappa_k ||a||_2^2 / [2 nu (1+lambda kappa_k)].
+For fixed 0<lambda<lambda', choose its amplitude so that
+  2 nu M (1+lambda kappa_k)/kappa_k
+      < ||a||_2^2 <= 2 nu M (1+lambda' kappa_k)/kappa_k.
+This nonempty interval gives a in C_(nu,lambda')^M but not C_(nu,lambda)^M.
+The same example separates uniform Galerkin sections: below the mode
+cutoff the trajectory is zero, above it the heat shear is exact.
+Therefore the action sections are strictly nested for every pair
+of distinct positive lambda values, without using universal regularity.
+
+SN12. UNDILATED_MONOTONE_RECOVERY
+-------------------------------------------------------------------------------
+For every fixed trajectory, monotone convergence gives
+  lim_(lambda downarrow 0) F_(nu,lambda)=F,
+  lim_(alpha downarrow 0) S_alpha=S.
+This permits extended infinity. Accordingly,
+  intersection_(lambda>0) C_(nu,lambda)^M = {a:F(a)<=M},
+  union_(M>0) intersection_(lambda>0) C_(nu,lambda)^M = {a:F(a)<infty}.
+
+For uniform Galerkin actions, sup_(N,T,lambda>0) F_(N,T,lambda)
+equals sup_(N,T) F_(N,T), since suprema commute.
+The unconditional union in SN10 cannot be interchanged with the intersection
+in SN12. Every a having some admissible lambda for every positive budget is
+not the assertion of one finite budget valid at all lambda near zero.
+
+===============================================================================
+III. PROJECTIVE SPECTRAL GEOMETRY AND IND INTERFACE
+===============================================================================
+
+SN13. PROJECTIVE_LOEWNER_GRAM
+-------------------------------------------------------------------------------
+Let p be any of the dissipation probabilities above. For alpha>0 define
+  G(alpha)=alpha S_alpha
+          =sum_k p(k) alpha ell_k/(1+alpha ell_k).
+It has G(0+)=0, G(infty)=sum_k p(k), excluding star, by dominated convergence.
+For positive alpha its derivatives follow from bounded integrands locally
+uniformly in alpha:
+  G'(alpha)=sum_k p(k) ell_k/(1+alpha ell_k)^2,
+  G''(alpha)=-2 sum_k p(k) ell_k^2/(1+alpha ell_k)^3.
+The divided difference for alpha!=gamma is
+  L(alpha,gamma) = [G(alpha)-G(gamma)]/(alpha-gamma)
+                 = sum_k p(k) ell_k/
+                       [(1+alpha ell_k)(1+gamma ell_k)].
+Set L(alpha,alpha)=G'(alpha).
+For any finite positive alpha_i and complex coefficients c_i,
+  sum_(i,j) conj(c_i)c_j L(alpha_i,alpha_j)
+   = sum_k p(k) ell_k |sum_j c_j/(1+alpha_j ell_k)|^2 >= 0.
+All-rank Loewner positivity is unconditional. In particular,
+  G'(alpha)G'(gamma)>=L(alpha,gamma)^2.
+This is a Gram kernel in the auxiliary resolution variable. It is not the
+native GGH linearization Gram or the physical-time Loewner conjecture IND.
+
+SN14. BOUNDARY_SLOPE_AND_CORRELATION
+-------------------------------------------------------------------------------
+Monotone convergence yields
+  G'(0+)=S,
+where this denotes the extended one-sided slope (also the limit of G').
+If p has nonzero nonstar mass, G'(gamma)>0 for each gamma>0 and define
+  rho(alpha,gamma)=L(alpha,gamma)/sqrt(G'(alpha)G'(gamma)).
+Then 0<rho<=1. With gamma fixed,
+  lim_(alpha downarrow 0) L(alpha,gamma)=S_gamma>0, finite.
+It follows that
+  lim rho = S_gamma/sqrt(S G'(gamma)) >0, if S<infty,
+  lim rho = 0, if S=infty.
+Nonzero continuum data have positive dissipated mass on a local interval
+by continuity and nonzero initial gradient. The normalization is undefined
+for zero nonstar mass; that case already has S=0.
+
+The normalized defect 1-rho^2 tends to one precisely when S is infinite.
+This is a correlation/information geometry statement, not an assertion of
+physical stochastic dynamics. SN25 will show why positivity of the kernel
+does not by itself control its boundary slope.
+
+===============================================================================
+IV. ANALYTICAL REGULARITY BRIDGE
+===============================================================================
+
+SN15. CRITICAL_ACTION_ENSTROPHY_ESTIMATE
+-------------------------------------------------------------------------------
+Classical mean-zero periodic Sobolev estimates, with constants independent
+of Galerkin rank, give
+  ||v||_L6 <= C||v||_1,
+  ||grad v||_L3 <= C||v||_(3/2),
+  ||v||_L3 <= C||v||_(1/2),
+  ||grad v||_L6 <= C||Av||_2.
+In the following estimates || . ||_2 with subscript L2 is the Lebesgue norm;
+|| . ||_s denotes homogeneous Sobolev norm. In particular ||Av||_L2=||v||_2
+in Sobolev notation. We spell out L2 where ambiguity is possible.
+
+Write Y=||v||_1^2 and D=||Av||_L2^2. The enstrophy equation, using A v in
+the Galerkin space for v=u_N, is
+  (1/2)Y' + nu D = -<B(v,v),Av>.
+Holder and the first pair of embeddings give
+  |<B(v,v),Av>| <= C sqrt(Y) ||v||_(3/2) sqrt(D).
+Young's inequality yields, with a constant C_1,
+  Y' + nu D <= (C_1/nu) ||v||_(3/2)^2 Y.
+Hence on any smooth interval [0,t],
+  sup_(s<=t) Y(s) <= Y(0) exp[(C_1/nu) integral_0^t ||v||_(3/2)^2 ds].
+The same estimate also bounds integral_0^t D(s) ds given a finite critical
+action. These estimates hold equally for u and every u_N.
+
+Use the classical local H^1 strong-solution theorem and its continuation
+criterion: a finite maximal time forces the H^1 norm to be unbounded.
+For clarity, the standard H^1 estimate underlying a uniform restart time
+comes from ||grad v||_L3 <= C||v||_1^(1/2)||Av||_L2^(1/2):
+  |<B(v,v),Av>| <= C Y^(3/4) D^(3/4);
+  Y' <= C_2 nu^(-3) Y^3 after Young.
+Local Galerkin construction and uniqueness in the strong class yield a
+positive local lifetime depending only on the H^1 bound and nu; smooth
+initial data propagate smoothness and positive-time smoothing.
+This local theory is a classical analytical dependency, not a new proof of
+global existence.
+
+Consequently
+  F(a)<infty => T_max(a)=infty.
+Indeed bounded Y through a finite T_max supplies uniform restart time from
+late slices and extends the same strong solution beyond T_max.
+
+SN16. PRETERMINAL_GALERKIN_CONVERGENCE
+-------------------------------------------------------------------------------
+For any fixed S<T_max(a), the classical smooth solution on [0,S] has
+uniformly bounded high Sobolev norms. The convergence needed below can be
+obtained directly rather than postulating convergence through a singularity.
+
+Let v_N=P_N u and e_N=u_N-v_N. Then e_N(0)=0 and
+  e_N' + nu A e_N
+      + P_N[B(v_N,e_N)+B(e_N,v_N)+B(e_N,e_N)] = r_N,
+  r_N=P_N[B(u,u)-B(v_N,v_N)].
+Smoothness and strong projection convergence imply
+  sup_[0,S] ||r_N||_L2 -> 0,
+  sup_(N,[0,S]) (||v_N||_Linfty+||grad v_N||_Linfty) < infty.
+Taking the H^1 energy of the error, the mixed terms are bounded by
+  C_S ||e_N||_1 ||Ae_N||_L2,
+using Poincare for the undifferentiated error. For the self term,
+  |<B(e_N,e_N),Ae_N>| <= C||e_N||_(1/2)||Ae_N||_L2^2
+                       <= C kappa_0^(-1/2)||e_N||_1||Ae_N||_L2^2.
+On a bootstrap region where ||e_N||_1 is sufficiently small depending on
+nu, absorb this term. Young and Gronwall then give
+  sup_[0,S] ||e_N||_1^2 + nu integral_0^S ||Ae_N||_L2^2 dt
+     <= C_(nu,S,u) integral_0^S ||r_N||_L2^2 dt -> 0.
+For sufficiently large N the estimate closes the bootstrap on [0,S].
+Adding the projection tail proves
+  u_N -> u in C([0,S];H^1) intersect L^2(0,S;H^2).
+It also proves convergence in L^2(0,S;H^(3/2)) by spectral interpolation.
+Only preterminal regular intervals were used. A universal regularity
+hypothesis is not hidden in this passage.
+
+SN17. SMALL_H1_RESTART_AND_UNIFORM_TAIL
+-------------------------------------------------------------------------------
+The second pair of Sobolev estimates in SN15 gives
+  |<B(v,v),Av>| <= C||v||_(1/2)||Av||_L2^2
+                <= C kappa_0^(-1/2)||v||_1||Av||_L2^2.
+Choose epsilon_nu>0 with C kappa_0^(-1/2) epsilon_nu<=nu/2.
+Once ||v(t0)||_1<epsilon_nu, H^1 absorption yields
+  Y'(t)+nu D(t)<=0
+as long as the solution is in the small ball. Continuity and nonincrease
+make this condition persistent. In particular,
+  integral_(t0)^infty D(t)dt<=Y(t0)/nu.
+For the continuum the same smallness and continuation theorem give global
+continuation from that slice. For Galerkin no continuation issue arises.
+
+Now suppose the original continuum solution for a is global. Its energy law
+gives integral_0^infty Y(t)dt<=H0/nu. Choose some finite t0 with
+  ||u(t0)||_1<epsilon_nu/2.
+SN16 gives ||u_N(t0)||_1<epsilon_nu for all sufficiently large N, and a
+uniform bound on integral_0^t0 ||Au_N||_L2^2. The preceding absorption
+gives a uniform bound afterwards. The finitely many remaining smaller
+ranks have finite action by SN02 and finite-dimensional norm equivalence.
+Thus
+  K_a := sup_N integral_0^infty ||Au_N||_L2^2 dt < infty.
+Likewise integral_0^infty ||Au||_L2^2 dt<infty.
+This argument uses global regularity only in this direction of the equivalence.
+It is specific to unforced periodic NSE with a spectral gap.
+
+SN18. REGULARITY_IFF_UNIFORM_CRITICAL_ACTION
+-------------------------------------------------------------------------------
+For every fixed a in X and nu>0 the following are equivalent:
+  (R) T_max(a)=infinity;
+  (F) F(a)<infty;
+  (UF) sup_(N>=1,T>=0) F_(N,T)(a)<infty;
+  (U2) sup_N integral_0^infty ||Au_N||_L2^2 dt<infty.
+
+Proof:
+  R -> U2 by SN17.
+  U2 -> UF since kappa_k^3<=kappa_0^(-1) kappa_k^4.
+  UF -> F by SN16 on each S<T_max followed by monotone convergence S up to
+          T_max. This step does not use convergence at a singular endpoint.
+  F -> R by SN15.
+Zero data are immediate. In particular the forward implication includes the
+global-in-time uniform Galerkin bound, not only local boundedness.
+
+One can also use cofinal finite Galerkin/time rectangles:
+  U_m(a)=max_(1<=N<=m) F_(N,m)(a).
+Then U_m increases in m and sup_m U_m=sup_(N,T) F_(N,T).
+The nested maxima are needed because the Galerkin action need not be
+monotone as a function of N.
+
+SN19. UNIFORM_SHANNON_ADMISSION_EQUIVALENCE
+-------------------------------------------------------------------------------
+Combining SN05 with SN18 gives, for every fixed datum,
+  T_max(a)=infinity
+    iff S(a)<infty
+    iff sup_(N,T) S_(N,T)(a)<infty.
+This is the exact uniform finite-information characterization of the regular
+domain at the fixed viscosity. Since H0(a)>0 is fixed in the nonzero case,
+normalization cannot change finiteness.
+
+For fixed nu the universal proposition is
+  NSE_B^T3(nu)
+    iff forall a in X, exists H_a<infty,
+                    forall N>=1,T>=0, H_2(W_(N,T)|K_(N,T))<=H_a.
+H_a can depend on nu and a; no uniform bound over all initial data is required.
+
+SN20. GEOMETRIC_DYADIC_ADMISSION_EQUIVALENCE
+-------------------------------------------------------------------------------
+For a!=0 the second moment is
+  sum_k ell_k^2 p_(N,T)(k)
+     = nu/(kappa_0^2 H0) integral_0^T ||Au_N||_L2^2 dt.
+If R holds, SN17 bounds this uniformly by L_a<infty. Markov's inequality
+for R>0 gives Q_(N,T)(R)<=L_a R^(-2), hence
+  D_(N,T,j) <= L_a integral_(2^j)^(2^(j+1)) R^(-2)dR
+             = (L_a/2) 2^(-j).
+Conversely, an envelope D_(N,T,j)<=C_a 2^(-j) gives uniform S<=1+2 C_a
+by SN08, hence R by SN19.
+Therefore
+  R iff exists C_a<infty forall N,T,j, D_(N,T,j)<=C_a 2^(-j).
+The geometric bound is stronger for arbitrary measures, but equivalent on
+this class of NSE trajectories by the PDE argument SN17. It is not derived
+from abstract entropy monotonicity alone.
+
+===============================================================================
+V. NONLINEAR INFORMATION PRODUCTION: THE ACTUAL DYNAMICAL FRONTIER
+===============================================================================
+
+SN21. EXACT_NONLINEAR_ENTROPY_FLUX_BALANCE
+-------------------------------------------------------------------------------
+Use dimensionless order ell and let P_(>R) project to ell_k>R.
+For Galerkin define
+  H_(N,>R)(t)=(1/2)||P_(>R)u_N(t)||_L2^2,
+  Pi_(N,R)(t)=-<P_(>R)u_N(t), B(u_N,u_N)(t)>.
+Here Pi is signed net nonlinear transfer into high frequencies.
+The cutoff is orthogonal and commutes with A and P_N. Its energy identity:
+  d/dt H_(N,>R) + nu||P_(>R)u_N||_1^2 = Pi_(N,R).
+Integrating exactly and using SN03:
+  H0 Q_(N,T)(R)
+    = H_(N,>R)(0)-H_(N,>R)(T)+integral_0^T Pi_(N,R)(t)dt.
+On a finite Galerkin rank all modes decay exponentially; norm equivalence
+also bounds the cubic flux by a decaying integrable function. Thus the
+terminal energy vanishes as T->infty and the signed flux integral exists.
+
+Integrate R over [2^j,2^(j+1)], setting
+  I_(N,j)=integral_(2^j)^(2^(j+1)) H_(N,>R)(0)dR >= 0,
+  J_(N,j)=integral_(2^j)^(2^(j+1)) integral_0^infty Pi_(N,R)(t)dt dR.
+Finite support in R and finite-rank decay justify all interchanges.
+The exact identity is
+  H0 D_(N,infty,j) = I_(N,j)+J_(N,j) >= 0.
+The initial-data sum obeys
+  sum_j I_(N,j) <= integral_0^infty H_(N,>R)(0)dR
+                 = (1/2)sum_k ell_k |ahat_N(k)|^2
+                 <= ||a||_(1/2)^2/(2 kappa_0).
+This is a genuine nonlinear attachment, not merely an encoding of entropy.
+
+SN22. POSITIVE_NET_FLUX_SUMMABILITY_EQUIVALENCE
+-------------------------------------------------------------------------------
+The identity in SN21 with I>=0 gives, for each j,
+  [J_(N,j)]_+ <= H0 D_(N,infty,j) <= I_(N,j)+[J_(N,j)]_+.
+Summing and adding the bounded first unit of information proves
+  sup_N sum_j [J_(N,j)]_+ <infty
+    iff sup_N S_(N,infty)<infty
+    iff T_max(a)=infinity.
+Time monotonicity of S_(N,T) makes the infinite-horizon supremum equivalent
+to the supremum over finite T. The zero datum has zero flux.
+
+Note the order of operations:
+  [ integral over time AND dyadic frequency of Pi ]_+.
+This is the positive part of NET transfer. It is not
+  integral over time/frequency of [Pi]_+.
+The latter may be a sufficient stronger condition but is not claimed
+equivalent by this argument. Keeping the signed cancellations is important.
+
+The actual unresolved nonlinear provider can be named
+  SHANNON_NSE_UNIFORM_NET_FORWARD_INFORMATION_FLUX:
+    forall a in X, sup_N sum_(j>=0) [J_(N,j)(a)]_+ <infty.
+This is equivalent to the universal finite-information axiom. An estimate
+of the form J_+<=K_a 2^(-j) is a useful sufficient witness.
+SN21 alone does not produce such a bound.
+
+===============================================================================
+VI. THERMODYNAMIC ANALOGUES, OBSTRUCTIONS, AND CANONICALITY
+===============================================================================
+
+SN23. GIBBS_RELATIVE_ENTROPY_EQUIVALENCE
+-------------------------------------------------------------------------------
+On the countable state space K consisting of modes plus star, put
+  q_beta(k)=exp(-beta ell_k)/Z_beta,
+  Z_beta=1+sum_(k!=0) exp(-beta |k|), beta>0,
+with ell_star=0. The number of lattice points of size at most R is O((1+R)^3),
+so Z_beta is finite. beta is inverse dimensionless spectral temperature,
+not the thermodynamic temperature of the fluid.
+
+For any probability p on K, the Gibbs variational inequality for bounded f:
+  E_p f <= D_KL(p||q_beta)+log E_q exp(f)
+(using natural logs for KL).
+Apply it to f=(beta/2)min(ell,L) and send L to infinity:
+  E_p ell <= (2/beta)[D_KL(p||q_beta)+log(Z_(beta/2)/Z_beta)].
+Conversely if E_p ell<infty, the cross-entropy against q_beta is finite.
+The entropy inequality H_e(p)<=beta E_p ell+log Z_beta follows by the
+log-sum inequality on finite coarsenings and increasing refinements.
+Thus
+  D_KL(p||q_beta)=beta E_p ell+log Z_beta-H_e(p)<infty.
+This subtraction is used only when both quantities are finite. In general
+the KL divergence is the extended nonnegative relative entropy.
+Consequently
+  D_KL(p||q_beta)<infty iff E_p ell<infty iff H_2(W|K)<infty.
+Uniform KL bounds and uniform conditional Shannon bounds are equivalent
+with fixed beta, by the two displayed inequalities. This is an exact
+spectral free-energy characterization.
+
+SN24. ORDINARY_ENTROPY_COUNTERMODEL
+-------------------------------------------------------------------------------
+Ordinary entropy H_2(K) alone is insufficient. Assign p_j=2^(-j), j>=1,
+to modes of order ell_j=2^j (or split each p_j equally over conjugate pairs).
+Then sum_j p_j=1 and H_2(p)=sum_j j 2^(-j)=2 bits (plus one bit for the pair
+split), but
+  E_p ell=sum_j 1=infty.
+All dilated entropies are finite; the undilated conditional Shannon entropy
+is infinite. This is a counterexample to a proposed inference about general
+probability measures, not a constructed singular Navier-Stokes solution.
+It shows why using H_2(W|K), with its calibrated spectral information cost,
+is essential. In the opposite direction finite first moment guarantees
+finite ordinary entropy by SN23.
+
+SN25. LOEWNER_POSITIVITY_COUNTERMODEL
+-------------------------------------------------------------------------------
+Apply SN13 to the probability in SN24. The all-rank positive Loewner Gram
+and concavity hold for every positive alpha, yet G'(0+)=infty.
+Therefore positivity, operator-monotone structure, bounded G(alpha), finite
+ordinary entropy, and energy mass finiteness cannot by themselves imply
+the finite boundary slope needed for regularity.
+The unconditional entropy-refinement law likewise does not imply a
+uniform total entropy budget.
+
+SN26. SPECTRAL_COST_CALIBRATION_UNIQUENESS
+-------------------------------------------------------------------------------
+The Shannon encoding is canonical at the level of its readout once the
+following explicit calibration axioms are fixed:
+  (i) modewise conditional information cost c(k)>=0 independent of a,N,T;
+  (ii) radial or shell-invariant cost, so c(k)=c(-k);
+  (iii) star cost zero;
+  (iv) for every nonzero single-frequency shear at infinite horizon, the
+       normalized information equals nu F/(kappa_0 H0).
+
+For such a shear, all energy is dissipated in the pair k,-k, so its
+distribution has p(k)=p(-k)=1/2. SN11 at lambda=0 gives
+  F= kappa_k H0/nu,
+and the calibrated information is
+  (c(k)+c(-k))/2 = c(k)=kappa_k/kappa_0.
+Every nonzero lattice frequency is accessible by some transverse real
+polarization. Thus the unique radial spectral cost on the torus spectrum is
+  c(k)=ell_k.
+Any binary coding realizing this cost yields the same conditional entropy.
+The particular conditional bit-word representation is not unique. SN04
+provides a deterministic prescription using the increasing branch of
+binary entropy, rather than claiming uniqueness among all codes.
+
+This calibration is an exact uniqueness theorem relative to its stated
+axioms. The choice of the critical action in axiom (iv) remains a
+mathematical selection, not a consequence of physical thermodynamics.
+
+SN27. SPECTRAL_BASIS_INVARIANCE
+-------------------------------------------------------------------------------
+Group Fourier modes by Stokes eigenvalue kappa^2. Their total probability is
+  p(kappa)=(nu/H0) kappa^2 integral ||E_A({kappa^2})u||_L2^2 dt.
+Spectral theorem / orthogonality makes this mass independent of the basis
+chosen inside each eigenspace. Since the information cost depends only on
+kappa/kappa_0, the conditional Shannon observable is unchanged by any
+orthonormal eigenbasis change. The same holds for S_alpha, Q, G and all
+dyadic increments with shell-defined cutoffs.
+Thus the observable admits a basis-free Stokes spectral-measure definition.
+The raw Shannon entropy of the individual mode labels need not be basis
+invariant, and is not the master observable.
+
+===============================================================================
+VII. AXIOMATIC ADMISSION AND PROJECT INTERFACES
+===============================================================================
+
+SN28. OBSERVER_FINITE_INFORMATION_CERTIFICATE
+-------------------------------------------------------------------------------
+A uniform observer certificate for a fixed datum can be any one of:
+  A. H_a>=0 with S_(N,T)<=H_a for all N,T;
+  B. a nonnegative summable sequence b_j, D_(N,T,j)<=b_j for all N,T,j;
+  C. C_a>=0 with D_(N,T,j)<=C_a 2^(-j) for all N,T,j;
+  D. K_a>=0 with sum_j [J_(N,j)]_+<=K_a for all N.
+Each is sufficient for ordinary regularity by the previous theorems.
+A global regular datum has such a certificate in all four formats, using
+SN17, SN19, SN20 and SN22.
+
+A/B/C are finite-information budget formats. D is the equivalent signed
+nonlinear-flux budget. A finite set of tested ranks or times is not a
+certificate of the universal inequalities. A constructive certificate
+needs a rigorous uniform bound, for example an analytically proved
+summable majorant, not just numerical agreement at observed cutoffs.
+
+The literal thermodynamic analogues are:
+  energy law: finite mass of viscous dissipation (SN02);
+  resolution law: nonnegative conditional entropy increments (SN06);
+  admission law: finite total information independent of cutoff (SN29).
+Only the first is a physical energy identity. The second is information
+theory; the third is an open analytical admission.
+
+SN29. AX_GGH_SHANNON_ADMISSION
+-------------------------------------------------------------------------------
+Canonical proposed axiom at one fixed viscosity:
+  AX_GGH_SHANNON_ADMISSION(nu) :=
+    forall a in C^infty_(sigma,0)(T^3),
+      exists H_a in [0,infty), forall N>=1 and T>=0,
+        H_2(W_(a,N,T) | K_(a,N,T)) <= H_a.
+
+Equivalent stronger-looking dyadic format:
+  AX_GGH_SHANNON_DYADIC_ADMISSION(nu) :=
+    forall a in X, exists C_a<infty, forall N,T,j,
+      D_(a,N,T,j)<=C_a 2^(-j).
+
+Equivalent nonlinear format:
+  AX_GGH_SHANNON_FLUX_ADMISSION(nu) :=
+    forall a in X, sup_N sum_j [J_(a,N,j)]_+ <infty.
+
+The word law and probabilities are fixed before the admission quantifiers.
+No witness may modify a, nu, the physical evolution, or the cost ell.
+The constants can depend on a and nu only. The canonical axiom is the
+first uniform Shannon statement; the latter two are derived equivalent
+formulations, not additional independent axioms.
+These are OPEN research admissions, not mathematical facts established here.
+
+SN30. GGH_NATIVE_GRAPH_RECEIVER
+-------------------------------------------------------------------------------
+Repository references:
+  endpoints/GGH_ENDPOINT.txt
+  A_TIER/GGH_DENSITY_EHRENFEST_IDENTITIES.md
+  PROJECT_GOAL.txt
+
+The native GGH endpoint is formulated by exact graph hits, with regularity
+and uniqueness in a registered Stokes/Sobolev trajectory graph. The selected
+GGH trace image in the MMSM project is a separate representation object.
+This dossier does not replace those definitions by a scalar entropy functional.
+
+In the specific T^3 smooth-data setting, a smooth trajectory through any
+fixed compact time interval [0,T] provides a graph hit for the native
+high-Sobolev graph:
+  X_T^s = H^1(0,T;H_sigma^(s-1)) intersect L^2(0,T;H_sigma^(s+1)),
+  N(u)=(u(0), partial_t u+nu Au+B(u,u))=(a,0),
+for each integer s>3/2+1. Smoothness on a compact interval gives membership,
+and the ordinary strong uniqueness theorem gives compatible physical
+readouts across overlapping horizons. SN19 or SN29 supplies the global
+physical trajectory needed for this receiver.
+
+This proves a scoped smooth physical graph receiver; exact identification
+with every native GGH representative, the selected trace image, a particular
+finite-packet Gram coercivity flow, or a compiled GGH module requires
+matching representation and soundness adapters. No claim is made for all
+rough H^s initial data, all dimensions, or the whole-space graph in this
+dossier. In particular the gap from regularity to the selected global
+representation is not resolved by the entropy identity.
+
+SN31. FIXED_LAW_ENTROPY_EXHAUSTION
+-------------------------------------------------------------------------------
+This optional bridge addresses the fixed-law MMSM/QUANTUM_EXCLUSION spine.
+Let mu be one fixed probability measure on X with its smooth-core Borel
+sigma algebra, chosen independently of viscosity, rank, time, and budget.
+For this lemma assume the prescribed law is supported on the smooth core
+and its data coordinates are measurable. No specific law is constructed.
+
+For each fixed N,T>0 the Galerkin probabilities are measurable functions
+of a by continuous dependence of the finite ODE, Fourier projections and
+the definition at a=0. The scalar S_(N,T)=sum ell p is therefore measurable.
+For time one may use positive integers because S_(N,T) is nondecreasing in T.
+Define the nonnegative extended Borel function
+  Sbar(a) = sup_(N>=1,m>=1 integer) S_(N,m)(a).
+The regular domain is exactly {a:Sbar(a)<infty} by SN19.
+For integer B>=1 define finite-budget events
+  E_B={a:Sbar(a)<=B}
+     = intersection_(N,m) {a:S_(N,m)<=B}.
+These are increasing in B and Borel. Hence
+  mu(REGULAR_nu)=lim_(B->infty) mu(E_B),
+  mu(nonregular)=mu({Sbar=infty})=1-lim_B mu(E_B).
+Define nested finite maxima
+  M_l(a)=max_(1<=N,m<=l) S_(N,m)(a).
+Then M_l increases to Sbar; for fixed B,
+  mu(E_B)=lim_(l->infty) mu({M_l<=B}).
+The exact order of budget exhaustion is thus
+  mu(REGULAR_nu)=sup_B inf_l mu({M_l<=B}).
+No exchange of sup and inf is asserted.
+
+A concrete sufficient fixed-law witness is
+  sup_l integral M_l dmu <infty,
+which by monotone convergence forces Sbar<infty mu-a.s. A weaker exact
+tightness criterion is
+  lim_(B->infty) sup_l mu(M_l>B)=0.
+It is equivalent to mu(REGULAR_nu)=1 by the displayed formulas.
+These statements do not prove the required expectation or probability
+bounds under the registered Gaussian law.
+
+SN32. MMSM_SELECTED_REPRESENTATION_GAP
+-------------------------------------------------------------------------------
+If the registered T^3 law and physical action domain are matched to SN31,
+its probability-one entropy admission can supply physical zero defect in
+that single cell. To obtain MMSM one still needs:
+  - selected global GGH witness image measurability and native soundness;
+  - null gap from the regular domain to the selected trace image;
+  - the corresponding providers in every registered dimension/domain/nu.
+The all-cell assembly and frozen MMSM goal are unchanged. Universal smooth
+pointwise admission (SN29) is stronger than one-cell almost-sure admission.
+No inference from one cell to all cells is authorized here.
+
+SN33. IND_SCB_INFORMATION_OBSTRUCTION
+-------------------------------------------------------------------------------
+For a fixed smooth nonzero datum with an actual finite maximal lifespan,
+SN18 proves F(a)=infty and SN05 proves S(a)=infty. SN19 gives unbounded
+uniform Galerkin information, and SN22 gives unbounded net flux budget.
+The positive-resolution Loewner kernel nevertheless remains well-defined.
+
+If the independently specified IND or SCB obstruction supplies a genuine
+finite-lifespan ordinary unforced T^3 smooth solution at viscosity nu,
+then AX_GGH_SHANNON_ADMISSION(nu) fails. This implication uses their
+physical obstruction-to-singularity transfer as an explicit interface.
+The converse (failure of the entropy axiom implies IND or SCB in their
+stronger particular formulations) is not proved.
+The projective G(alpha) of SN13 has a spectral parameter, whereas IND's
+Loewner criterion is in a transformed physical terminal time coordinate.
+No identification of these two functions or proof of the IND conjecture
+is made.
+
+SN34. MASTER_SHANNON_FINITE_INFORMATION_CLOSURE
+-------------------------------------------------------------------------------
+Primary exact theorem name:
+  GGH_SHANNON_FINITE_INFORMATION_CLOSURE
+
+For every nu>0 and every a in C^infty_(sigma,0)(T^3), the following are
+equivalent, with all objects fixed as in SN01-SN04:
+  1. T_max(a)=infty.
+  2. integral_0^T_max ||u||_(3/2)^2 dt<infty.
+  3. H_2(W_a | K_a)<infty for the terminal continuum distribution.
+  4. sup_(N,T) H_2(W_(a,N,T)|K_(a,N,T))<infty.
+  5. exists C_a<infty forall N,T,j, D_(a,N,T,j)<=C_a 2^(-j).
+  6. sup_N sum_j [J_(a,N,j)]_+ <infty.
+  7. for any fixed beta>0, sup_(N,T) D_KL(p_(a,N,T)||q_beta)<infty.
+  8. G_a'(0+)<infty (with the zero state interpreted as zero).
+For nonzero a, also equivalent to positive boundary correlation at any
+fixed reference gamma>0 in SN14.
+
+In particular, at one fixed viscosity:
+  NSE_B^T3(nu)
+    <=> AX_GGH_SHANNON_ADMISSION(nu)
+    <=> AX_GGH_SHANNON_DYADIC_ADMISSION(nu)
+    <=> AX_GGH_SHANNON_FLUX_ADMISSION(nu).
+
+The conditional capstone follows immediately:
+  AX_GGH_SHANNON_ADMISSION(nu) -> NSE_B^T3(nu)
+                               -> exact smooth physical GGH graph receiver.
+
+There is one principal unproved universal provider for this package:
+  a rank- and time-uniform finite information budget for every smooth datum,
+  equivalently summable net forward nonlinear transfer.
+The equivalence itself is not a proof of either side. It exposes the actual
+unresolved global regularity difficulty, with a canonical spectral
+information readout and precise quantifier structure.
+
+===============================================================================
+VIII. REVIEW, DEPENDENCIES, AND EVIDENCE
+===============================================================================
+
+SN35. EXTERNAL_INTERFACES_AND_FORMALIZATION_PLAN
+-------------------------------------------------------------------------------
+Classical analytical inputs used explicitly:
+  - periodic Fourier Parseval, Leray orthogonality and Sobolev embeddings;
+  - finite-dimensional ODE existence, extension and energy decay;
+  - local H^1 strong NSE existence, uniqueness, smoothness and restart;
+  - Young, Gronwall, Tonelli and monotone convergence;
+  - binary Shannon chain rule and Gibbs/log-sum inequality.
+SN16 proves the required finite-rank convergence on regular compact intervals.
+SN17 proves the uniform global high-rank bound from an already global
+continuum solution, avoiding circular use of uniform Galerkin regularity.
+
+Suggested formalization split, not a claim of existing Lean declarations:
+  Module 1: nonnegative spectral masses, star normalization, binary entropy,
+            exact word cost, layer cake, dyadic sums and Loewner Gram.
+  Module 2: abstract action receiver using the exact uniform analytical
+            hypotheses SN15-SN17 and explicit comparison of projections.
+  Module 3: native periodic NSE adapters, energy/enstrophy estimates,
+            local restart theorem, Galerkin convergence and native graph
+            identification on the precise registered data core.
+  Root:     GGH_SHANNON_FINITE_INFORMATION_CLOSURE as an iff theorem;
+            conditional corollary consuming an explicit admission binder.
+
+The purely spectral/information identities are strong A-Tierability
+candidates after dependency selection. The analytic capstone needs actual
+compatible native theorem interfaces before claiming A-Tier readiness.
+No import list, theorem signature, or compilation result is fabricated.
+Do not declare AX_GGH_SHANNON_ADMISSION as an unproved Lean global axiom
+for an unconditional output; keep it an explicit hypothesis of receivers.
+
+Standard literature dependencies for future exact reference mapping:
+  C. E. Shannon, A Mathematical Theory of Communication (1948).
+  T. M. Cover and J. A. Thomas, Elements of Information Theory.
+  R. Temam, Navier-Stokes Equations (classical Galerkin and energy method).
+  P. Constantin and C. Foias, Navier-Stokes Equations.
+These are background references, not claims that the named SHANNON_NSE
+package exists in the literature or that its reformulation is novel.
+
+SN36. EVIDENCE_AND_SCOPE_BOUNDARY
+-------------------------------------------------------------------------------
+Repository root goal and existing GGH/MMSM/QUANTUM_EXCLUSION definitions
+remain unchanged. This is an independent B-Tier research folder.
+
+Workflow source observation:
+  provider: randogelist/workflows-paradise
+  observed exact provider main: 286f544daf68c3dbb0aba5f3493f105d92157d78
+  read provider entrypoints, GPT behavior, current policy and patch notes;
+  NOTE-0051 retains E-backed WSL-Leaner-only execution.
+  repository CI_WORKFLOW and scheduler CI_WORKFLOW consulted read-only.
+No new provider pin adopted. No repository-wide pin is inferred from a
+scoped historical package pin. No project goal or worker assignment changed.
+
+Source/publication evidence:
+  this file is B-Tier text, not Lean source or a theorem-binary;
+  no Lean/Lake/kernel run, no explicit hashing, no compiler submission,
+  no status polling, no final certification or database admission.
+  No native service, dependency cache, scheduler or existing folder changed
+  by this dossier. Prepared derivations are subject to mathematical review.
+
+Principal mathematical limitations:
+  - entropy encoding is selected and calibrated, not a measured fluid law;
+  - the finite-resolution union is unconditional but does not bound the
+    undilated entropy uniformly in cutoff;
+  - nonnegative refinement and all-rank Loewner positivity do not exclude
+    infinite boundary slope, as SN24-SN25 demonstrate;
+  - the native selected GGH representation and measure-one all-cell goal
+    require their own interfaces and proofs;
+  - universal Shannon admission is equivalent to the open 3D periodic
+    regularity target. No unconditional solution of NSE_B is asserted.
+
+END OF B-TIER DOSSIER
+===============================================================================
