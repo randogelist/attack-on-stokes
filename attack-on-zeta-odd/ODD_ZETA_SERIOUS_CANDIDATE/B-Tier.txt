@@ -14,11 +14,51 @@ CI contract observed:
 Date: 2026-12-11
 
 TIER: B-Tier, on-paper conditional derivation.
+CLASSIFICATION: AX / WX / CX / BX; canonical index in Section 0A and Section 15.
 SOURCE STATUS: prepared text; no Lean source or compilation is claimed.
 EVIDENCE: no worker assignment, no compile request, no native work pass,
           no final certification, no database admission, no publication.
 PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS remains unchanged.
 
+0A. AX / WX / CX / BX CLASSIFICATION
+======================================================================
+
+CATEGORY CONTRACT
+
+  AX = A-Tierable within this project.
+       A project-local input, carrier, or proof interface with an exact
+       source-level formulation and a credible route to an A-Tier package.
+       AX status is not proof certification and does not mean the input
+       is unconditional.
+
+  WX = work endpoint requiring further mathematical or structural work,
+       but with a credible project route and a reasonable expectation of
+       closure. A WX item is not yet a complete proof.
+
+  CX = explicitly permitted conjectural input, such as RH or GRH.
+       It may be assumed only as a named, visible theorem hypothesis.
+       It must not be silently promoted to an unconditional result.
+
+  BX = a mathematically complete on-paper endpoint awaiting Lean
+       verification. BX is stronger than WX: the intended mathematical
+       derivation is complete; remaining work is formalization, dependency
+       alignment, and native verification. If a genuine mathematical gap
+       is found during formalization, demote that item to WX.
+
+No RX category is used in this dossier. Established literature theorems
+that still await Lean verification are classified BX, not CX.
+
+CLASSIFICATION WARNING
+
+  KGRH_WEAK on an unbounded cofinal family of factorial moduli is
+  equivalent to odd-zeta irrationality once the classical prime-polynomial
+  equidistribution theorem is included (Section 2.4). It is therefore a
+  target-equivalent criterion, not an independent RH-style conjecture.
+  The genuinely stronger direct conjectural input is KGRH_STRONG on a
+  cofinal factorial family. Classical RH/GRH does not imply either
+  twisted KGRH statement without a separate WX transfer theorem.
+
+======================================================================
 This is a new conditional route. It does NOT rename, replace, or alter
 the existing canonical conjecture CONJECTURE_ZETA_ODD, the existing
 attack-on-zeta-odd/B-Tier.txt (the zeta(7) soft master), or the separate
@@ -51,10 +91,14 @@ canonical positive weights for aggregating the countable family.
 
 The resulting conditional theorem is:
 
-  (for every k >= 1 and every j >= 2, the weak KINGS endpoint holds
-   at modulus j!)
+  (for every k >= 1, the weak KINGS endpoint holds on an unbounded
+   set of factorial moduli j!)
   =>
   (for every k >= 1, zeta(2k+1) is irrational).
+
+Section 2.4 proves the converse from Rhin/Vinogradov prime-polynomial
+ equidistribution. Thus this minimal weak cofinal criterion is a
+ criterion equivalent to the target, not an independent conjecture.
 
 A strong zero-free continuation hypothesis for the twisted KINGS
 product implies the weak endpoint and is therefore sufficient.
@@ -124,7 +168,7 @@ THEOREM ODD_ZETA_SERIOUS_CANDIDATE.
 
 Assume
 
-  for every k >= 1 and every j >= 2:
+  for every k >= 1 and every J >= 2, there exists j >= J such that:
       KGRH_WEAK(k, j!).
 
 Then
@@ -132,12 +176,12 @@ Then
   for every k >= 1:
       zeta(2k+1) is irrational.
 
-Equivalently, the stronger family
+The stronger cofinal family
 
-  for every k >= 1 and every j >= 2:
+  for every k >= 1 and every J >= 2, there exists j >= J such that:
       KGRH_STRONG(k, j!)
 
-is sufficient.
+is sufficient. The stronger all-factorials family is also sufficient.
 
 The modulus family j! is cofinal under divisibility:
 for every integer q >= 1, there exists j >= 2 with q | j!.
@@ -174,7 +218,8 @@ Fix k >= 1 and suppose, for contradiction, that
 
 with integers a, q, q >= 1, and gcd(a,q)=1.
 
-Choose j >= max(2,q) and set L=j!. Then q | L.
+Choose j >= max(2,q) from the unbounded set of indices for which
+KGRH_WEAK(k,j!) holds, and set L=j!. Then q | L.
 
 For every p in P_L,
 
@@ -232,6 +277,92 @@ Not used:
 The proof is non-circular: rationality itself forces the phase to
 become 1 on a progression, while the assumed weak KINGS endpoint
 forbids the resulting nonzero Abelian residue.
+
+
+
+----------------------------------------------------------------------
+2.4. Reverse direction: the weak cofinal criterion is target-equivalent
+----------------------------------------------------------------------
+
+For fixed k and L, suppose z_k is irrational. The polynomial
+
+  P_k(t) := z_k Q_k(t)
+          = z_k (t^(3k) - t^(3k-1))
+
+has irrational leading coefficient z_k.
+
+The progression restriction can be imposed by the finite additive
+Fourier identity
+
+  1_{p == 1 (mod L)}
+    = (1/L) * sum_{a=0}^{L-1} exp(2*pi*i*a*(p-1)/L).
+
+For each a, the phase polynomial
+
+  P_{k,L,a}(t) := z_k Q_k(t) + (a/L)t
+
+still has irrational leading coefficient z_k. The prime-polynomial
+equidistribution theorem of Vinogradov/Rhin therefore gives
+
+  sum_{p <= x} exp(2*pi*i*P_{k,L,a}(p)) = o(pi(x)).
+
+The finite Fourier identity and the fixed-modulus PNT-AP imply
+
+  S_{k,L}(x)
+    := sum_{p <= x, p == 1 (mod L)}
+         exp(2*pi*i*z_k*Q_k(p))
+     = o(pi(x;L,1))
+     = o(x/log(x)).
+
+Partial summation with the factor log(p) gives
+
+  A_{k,L}(x)
+    := sum_{p <= x, p == 1 (mod L)}
+         (log p) exp(2*pi*i*z_k*Q_k(p))
+     = o(x).
+
+The Abelian partial-summation identity then yields
+
+  lim_{sigma downarrow 1}
+    (sigma-1) D_{k,L}(sigma) = 0.
+
+Thus irrationality of z_k implies KGRH_WEAK(k,L) for every fixed
+L >= 2, and in particular for every factorial modulus.
+
+Combining this with Section 2.2 gives the exact equivalence
+
+  zeta(2k+1) irrational
+
+  <=> for every J >= 2, there exists j >= J such that
+        KGRH_WEAK(k,j!).
+
+In fact, the forward implication gives the weak endpoint for every
+fixed modulus L, not merely a cofinal factorial subfamily.
+
+Consequences for the classification:
+
+  * KGRH_WEAK_COFINAL is BX as a target-equivalent analytic criterion.
+  * It must not be presented as an independent CX input like RH.
+  * KGRH_STRONG_COFINAL remains a genuinely stronger sufficient CX
+    candidate; no converse from irrationality is asserted.
+  * Any derivation of KGRH_WEAK_COFINAL from RH/GRH without assuming
+    irrationality would itself prove the odd-zeta target.
+
+Literature input:
+  I. M. Vinogradov, "A general distribution law for the fractional
+  parts of values of a polynomial with the variable running over the
+  primes", Dokl. Akad. Nauk SSSR 51 (1946), no. 7, 491-492.
+
+  G. Rhin, "Sur la répartition modulo 1 des suites f(p)",
+  Acta Arith. 23 (1973), 217-248.
+
+The arithmetic-progression restriction used here follows by the
+finite additive Fourier expansion displayed above. The exact weighted
+Abelian transfer is included in this section. The prime-polynomial
+equidistribution theorem and this transfer remain BX until Lean
+verification is completed.
+
+======================================================================
 
 ======================================================================
 3. GP MELLIN REALIZATION
@@ -593,6 +724,39 @@ The double trace is equivalent to the full countable family of
 GKMTC endpoints. It is not a weaker substitute and does not by
 itself make the analytic cancellation easier.
 
+
+
+8.1. SPARSE COFINAL TRACE (MINIMAL MODULUS FORM)
+
+For each k >= 1, fix an unbounded set J_k subset {2,3,...}. Choose
+strictly positive weights lambda_{k,j} for j in J_k with
+
+  sum_{j in J_k} lambda_{k,j} = 1.
+
+Define
+
+  C_SPARSE(sigma)
+    := sum_{k=1}^infinity omega_k
+         * sum_{j in J_k} lambda_{k,j} Theta_{k,j}(sigma).
+
+Positivity, boundedness 0 <= Theta < 1, and dominated convergence give
+
+  C_SPARSE(sigma) -> 0
+
+  <=> for every k >= 1 and every j in J_k:
+       GKMTC(k,j!).
+
+Since each J_k is unbounded, this is sufficient for the factorial
+denominator contradiction. By Section 2.4, it is also equivalent to
+irrationality of every zeta(2k+1) when the sets J_k are fixed in advance.
+
+This sparse trace is the minimal cofinal packaging. C_DOUBLE is the
+stronger full-family packaging from Section 8. Neither trace is an
+independent conjecture once the prime-polynomial equidistribution
+equivalence is admitted.
+
+======================================================================
+
 ======================================================================
 9. RH / GRH / KGRH INPUT AUDIT
 ======================================================================
@@ -644,29 +808,34 @@ with its actual phase and uniformity hypotheses.
 The main theorem is already a complete conditional implication.
 Its unresolved input is isolated as:
 
-  KINGS_TWISTED_FACTORIAL_ABELIAN_CANCELLATION:
+KINGS_TWISTED_FACTORIAL_ABELIAN_CANCELLATION:
 
-    for every k >= 1 and j >= 2,
+    for every k >= 1 and every J >= 2, there exists j >= J such that
       lim_{sigma downarrow 1}
         (sigma-1) D_{k,j!}(sigma) = 0.
 
 Equivalent GP form:
 
-  for every k >= 1 and j >= 2,
+    for every k >= 1 and every J >= 2, there exists j >= J such that
       GKMTC(k,j!).
 
-A stronger sufficient target is:
+By Section 2.4 this weak cofinal endpoint is equivalent to the target
+irrationality statement. It is a criterion, not an independent
+conjectural input.
+
+A genuinely stronger sufficient conjectural target is:
 
   KINGS_TWISTED_FACTORIAL_ZERO_FREE_CONTINUATION:
 
-    for every k >= 1 and j >= 2,
+    for every k >= 1 and every J >= 2, there exists j >= J such that
       K_{k,j!} continues holomorphically and without zeros
       to Re(s)>1/2.
 
-The actual research question is whether the existing AHVR/QQRH/GP
-machinery can derive the weak factorial family, perhaps through a
-uniform phase-correlation or Mellin trace theorem. It is not enough
-to prove ordinary PNT-AP, which is already available.
+The research question is whether the existing RH/GRH/AHVR/QQRH/GP
+machinery can derive this stronger continuation, or another independent
+phase-rigidity estimate that implies the weak cofinal criterion. A
+classical RH or Dirichlet-GRH statement alone is not silently identified
+with the twisted KINGS continuation.
 
 ======================================================================
 11. FORMALIZATION AND DEPENDENCY INTERFACES
@@ -678,8 +847,8 @@ One exact theorem target:
 
 Minimal mathematical input:
 
-  KGRH_WEAK_FACTORIAL:
-    forall k >= 1, forall j >= 2,
+  KGRH_WEAK_FACTORIAL_COFINAL:
+    forall k >= 1, forall J >= 2, exists j >= J,
       KGRH_WEAK(k, Nat.factorial j).
 
 Conclusion:
@@ -772,8 +941,11 @@ CLOSED ON PAPER:
   * the double-cofinal trace is equivalent to the full GKMTC family.
 
 OPEN:
-  * deriving KGRH_WEAK for every factorial modulus from a stated
-    classical RH/GRH/AHVR/QQRH package;
+  * deriving the stronger KGRH_STRONG zero-free continuation on a
+    cofinal factorial family from an explicitly permitted RH/GRH/AHVR/QQRH
+    package, or finding another independent phase-rigidity input;
+  * completing the Lean verification of the Rhin/Vinogradov reverse
+    implication, which shows that the weak cofinal criterion is target-equivalent;
   * identifying the resulting GP receiver with the existing
     OZI_UPSF_MASTER_ISOMETRY second-order block, if that integration
     is pursued;
@@ -782,12 +954,13 @@ OPEN:
 
 TIER:
   B-Tier conditional theorem dossier.
-  The conditional implication is prederived; the analytic input
-  derivation remains open.
+  The weak cofinal criterion is target-equivalent on paper once the
+  Rhin/Vinogradov prime-polynomial equidistribution theorem is included.
+  The strong cofinal zero-free hypothesis is a separate, stronger
+  conjectural sufficient input; no derivation from classical RH/GRH/AHVR/QQRH
+  is currently supplied.
   No unconditional odd-zeta irrationality theorem is claimed.
-  No A-Tierable signal is asserted until the missing input route is
-  reduced to an exact reviewed theorem or an explicitly accepted
-  external hypothesis.
+  No native Lean verification or final certification is claimed.
 
 ======================================================================
 14. CANONICAL NAME FREEZE
@@ -806,3 +979,304 @@ CONJECTURE_ZETA_ODD, or use it for the separate FRONTDOOR
 KINGS_THEOREM.
 
 END OF DOSSIER
+
+
+======================================================================
+15. CANONICAL AX / WX / CX / BX REGISTER
+======================================================================
+
+AX — A-TIERABLE WITHIN THIS PROJECT
+-----------------------------------
+
+AX01  AX_SOLOBOLO_ODD_ZETA_EQUIVALENCE
+
+  Source:
+    attack-on-zeta-odd/OddZetaSOLOBOLOAX_uncompiled.lean
+
+  Status:
+    Existing project-local proposition-valued AX interface, passed as
+    an explicit theorem argument rather than installed as a global axiom.
+
+  Content:
+    Supplies a positive shifted-Hurwitz Gram model for every odd weight.
+    It provides a project-native positivity/geometry route for the GP
+    companion.
+
+  Boundary:
+    It contains no odd-zeta irrationality statement, no Pearson
+    determinant arithmetic, and no KGRH prime-phase cancellation.
+    It is optional for the factorial-modulus core theorem.
+
+AX02  AHVRPNT_CHARACTERWISE_ADAPTER
+
+  Source:
+    attack-on-zeta-odd/A-Tierable-Axioms.txt
+    project AHVRPNT source revision 03d04eadf1a3f54943ee2020a54492f552deaab7
+
+  Status:
+    Existing project source interface for characterwise prime estimates,
+    corrected Mellin responses, and prime-power reconstruction.
+
+  Boundary:
+    The adapter is A-Tierable as a project interface. Its use still
+    requires the separately named FULL_AHVR/CX hypothesis where stated.
+    Characterwise estimates do not by themselves control the nonlinear
+    polynomial KINGS phase.
+
+WX — MORE WORK, CREDIBLE PROJECT ROUTE
+--------------------------------------
+
+WX01  AHVR_QQRH_GP_TO_TWISTED_KINGS_TRANSFER
+
+  Goal:
+    Derive a quantitative prime-phase correlation or Mellin trace
+    estimate from the existing AHVR/QQRH/GP machinery that is strong
+    enough to imply KGRH_STRONG on an unbounded factorial subfamily,
+    or supplies another independent sufficient phase-rigidity input.
+
+  Why WX:
+    The project already has characterwise prime estimates, Mellin
+    continuation interfaces, positive Gram structures, and resolvent
+    identities. The missing work is their alignment with
+      exp(2*pi*i*zeta(2k+1)*Q_k(p)).
+    This is a plausible project route, but no such transfer theorem is
+    currently established.
+
+WX02  GP_UPSF_SECOND_ORDER_INTERTWINER
+
+  Goal:
+    Construct an explicit isometric/intertwining identification between
+    the GP Mellin prime receiver and the existing OZI_UPSF_MASTER_ISOMETRY
+    second-order receiver block.
+
+  Boundary:
+    This is structural integration. It is not needed for the
+    factorial-modulus denominator contradiction.
+
+WX03  COFINAL_FACTORIAL_STRONG_TRANSFER
+
+  Goal:
+    Reduce a prospective RH/GRH/AHVR analytic estimate to an unbounded
+    set of factorial moduli for each fixed k, rather than all moduli
+    or a uniform-in-L theorem.
+
+  Boundary:
+    Cofinality is the required output. No uniform PNT-AP estimate in L
+    is needed for the rationality contradiction.
+
+CX — EXPLICITLY PERMITTED CONJECTURAL INPUTS
+--------------------------------------------
+
+CX01  CLASSICAL_RH_FAMILY
+
+  Examples:
+    Riemann Hypothesis;
+    Dedekind RH for the relevant cyclotomic fields;
+    Dirichlet GRH.
+
+  Status:
+    May be used as explicit conjectural hypotheses when the chosen
+    conditional theorem permits them.
+
+  Boundary:
+    None of these statements alone is identified with KGRH_STRONG or
+    KGRH_WEAK. A separate WX transfer theorem is required.
+
+CX02  PROJECT_AHVR_QQRH_HYPOTHESES
+
+  Examples:
+    FULL_AHVR;
+    AHVRPNT_UNCONDITIONAL;
+    the selected QQRH/HVR endpoint packages recorded in
+    attack-on-zeta-odd/A-Tierable-Axioms.txt.
+
+  Status:
+    Existing explicit project hypotheses/AX packages, usable only with
+    their exact source definitions and explicit theorem binders.
+
+  Boundary:
+    They do not automatically imply twisted KINGS phase cancellation.
+
+CX03  KGRH_STRONG_COFINAL
+
+  Statement:
+    For every k >= 1 and every J >= 2, there exists j >= J such that
+    K_{k,j!} has a holomorphic zero-free continuation to Re(s)>1/2.
+
+  Status:
+    Direct strong conjectural input, explicitly sufficient for the
+    universal odd-zeta irrationality theorem.
+
+  Boundary:
+    Stronger than the weak cofinal criterion. No derivation from
+    classical RH/GRH is currently claimed.
+
+  IMPORTANT:
+    KGRH_WEAK_COFINAL is NOT listed as CX. Section 2.4 identifies it
+    with the target irrationality statement using prime-polynomial
+    equidistribution. Assuming it directly would assume a
+    target-equivalent condition rather than an independent conjecture.
+
+BX — ON-PAPER ENDPOINTS AWAITING LEAN VERIFICATION
+--------------------------------------------------
+
+BX01  FACTORIAL_MODULUS_ODD_ZETA_EXCLUSION
+
+  Complete on-paper implication:
+    KGRH_WEAK on an unbounded factorial subfamily for each k
+      -> zeta(2k+1) irrational for every k.
+
+  Formalization status:
+    Awaiting Lean verification. No Lean declaration or native pass
+    is claimed by this dossier.
+
+BX02  COFINAL_KGRH_WEAK_IFF_ODD_ZETA_IRRATIONALITY
+
+  Complete on-paper equivalence:
+    zeta(2k+1) irrational
+      <-> KGRH_WEAK(k,j!) on an unbounded set of j.
+
+  Uses:
+    Rhin/Vinogradov prime-polynomial equidistribution;
+    finite additive Fourier decomposition of a fixed progression;
+    weighted partial summation;
+    the Abelian limit lemma.
+
+  Formalization status:
+    Literature theorem and transfer await Lean verification.
+
+BX03  PNT_AP_ABELIAN_RESIDUE
+
+  Complete on-paper endpoint:
+    (sigma-1) * sum_{p == 1 (mod L)} log(p)/p^sigma
+      -> 1/phi(L), for each fixed L.
+
+  Source:
+    Classical prime number theorem in arithmetic progressions.
+
+  Formalization status:
+    Awaiting Lean verification in the exact fixed-modulus form.
+
+BX04  BALL_RIVOAL_ODD_ZETA_RANK
+
+  Complete literature endpoint:
+    dim_Q span{1,zeta(3),...,zeta(2N+1)}
+      >= (1+o(1))*log(N)/(1+log(2)).
+
+  Derived companion:
+    Infinite rational rank of adjacent odd-zeta jump classes and
+    existence of cofinal independent block-jump subsequences.
+
+  Source:
+    K. Ball and T. Rivoal, "Irrationalité d'une infinité de valeurs
+    de la fonction zêta aux entiers impairs", Invent. Math. 146
+    (2001), no. 1, 193-207, together with the exact jump identity.
+
+  Formalization status:
+    Literature theorem and jump-rank transfer await Lean verification.
+    Not required by BX01.
+
+BX05  GP_MELLIN_CHARACTERISTIC_AND_PHASE_DISPERSION
+
+  Complete on-paper endpoints:
+    Mellin transform M(z);
+    normalized characteristic function Phi_k;
+    scalar-versus-spectral phase-dispersion identity;
+    stated Stirling asymptotic.
+
+  Formalization status:
+    Awaiting Lean verification.
+
+BX06  GP_PRIME_FRAME_AND_RECEIVER_BOUNDS
+
+  Complete on-paper endpoint claimed in Section 4:
+    explicit gamma/eta majorant;
+    summable off-diagonal row bound R_k<1;
+    Schur frame inequality;
+    positive finite receiver limit at sigma=1.
+
+  Formalization status:
+    Awaiting Lean verification, including all constants and monotonicity
+    inequalities. Any gap discovered in the bound demotes the affected
+    subendpoint to WX.
+
+BX07  GKMTC_IFF_KGRH_WEAK
+
+  Complete on-paper equivalence:
+    positive finite limit of G_{k,L}(sigma) makes the normalized
+    GP mean-square endpoint equivalent to KGRH_WEAK(k,L).
+
+  Formalization status:
+    Awaiting Lean verification.
+
+BX08  COFINAL_WEIGHTED_TRACE_EQUIVALENCE
+
+  Complete on-paper endpoints:
+    full double trace C_DOUBLE iff the full countable GKMTC family;
+    sparse cofinal trace C_SPARSE iff the selected cofinal family.
+
+  Formalization status:
+    Awaiting Lean verification. The sparse cofinal family is sufficient;
+    the full double trace is stronger than necessary.
+
+BX09  ODD_ZETA_JUMP_TELESCOPING
+
+  Complete exact identity:
+    sum_{k>=1}(zeta(2k+1)-zeta(2k+3)) = zeta(3)-1.
+
+  Formalization status:
+    Awaiting Lean verification.
+
+BX10  KGRH_STRONG_TO_WEAK
+
+  Complete on-paper analytic implication:
+    zero-free holomorphic continuation near s=1 makes -K'/K
+    holomorphic and bounded near s=1, hence the weak Abelian limit is 0.
+
+  Formalization status:
+    Awaiting Lean verification.
+
+======================================================================
+16. DEPENDENCY AND CLAIM POLICY
+======================================================================
+
+CORE CONDITIONAL ROUTE:
+
+  CX03 KGRH_STRONG_COFINAL
+    -> BX10 KGRH_STRONG_TO_WEAK
+    -> BX01 FACTORIAL_MODULUS_ODD_ZETA_EXCLUSION
+    -> universal odd-zeta irrationality.
+
+TARGET-EQUIVALENT CRITERION:
+
+  BX02 COFINAL_KGRH_WEAK_IFF_ODD_ZETA_IRRATIONALITY.
+
+OPTIONAL PROJECT ROUTE:
+
+  CX01/CX02
+    -> WX01 analytic phase transfer
+    -> CX03 or another independent sufficient phase-rigidity input
+    -> core conditional route.
+
+OPTIONAL STRUCTURAL INTEGRATION:
+
+  AX01 / GP Mellin carrier
+    -> WX02
+    -> OZI_UPSF_MASTER_ISOMETRY second-order identification.
+
+The following statements are forbidden unless a matching proof is added:
+
+  * RH => KGRH_STRONG;
+  * Dirichlet GRH => KGRH_WEAK without the prime-phase transfer;
+  * AHVR/QQRH => KGRH_WEAK without an exact theorem;
+  * Ball-Rivoal => individual irrationality of every odd zeta value;
+  * GP phase-dispersion => odd-zeta irrationality;
+  * source preparation => Lean verification;
+  * Lean work pass => final certification.
+
+No sorry, sorryAx, hidden global axiom, or unapproved axiom is
+permitted in a future Lean realization. All CX inputs must remain
+explicit theorem arguments or explicitly approved project assumptions.
+
+END OF CLASSIFICATION REGISTER
+======================================================================
