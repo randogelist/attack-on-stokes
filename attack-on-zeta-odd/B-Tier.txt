@@ -227,3 +227,18 @@ native verification (BX). The mixed HVR circle route, B11 primitive-content
 route, uniform rational-seed route, and GP/quaternionic support route are
 kept distinct. No unconditional ζ(7) irrationality or native proof status
 is promoted by this classification.
+
+9. WX-02 optimized mixed-character energy refinement
+
+The optimized three-circle geometry and exact flat-character mixed Gram
+target are now recorded in
+Zeta7Spine/ZETA7_ANALYTICAL_AX_WX_CX_BX_B_TIER.txt, Sections 10.1--10.7.
+The rationality-forced circle-energy threshold improves from
+(3/4)log(2) to (6 log(2))/x_* for the existing radius 1/4, where
+x_*>1 solves log(x_*)=1+1/x_*.
+The exact HVR target is the mixed Gram quadratic
+<G_m v_m,v_m>, not the trace or the sum of individual character norms.
+Ordinary individual-character GRH bounds do not close this estimate.
+A useful sufficient subtarget couples a q_m^(1/8+o(1)) energy bound
+with near-minimal primitive denominator recovery. BX-07 records the
+optimized geometric obstruction; WX-02 and WX-03 remain open.
