@@ -8,8 +8,8 @@ The KGRH package defines its own actual Mathlib odd-zeta carrier in
 Spine/Core.lean and does not import the mixed-HVR OddZetaConditional receiver.
 Requests 03 and 04 both reached FINISHED with exit_code=1 and exposed
 source errors that have been repaired. Latest static import audit added
-explicit Complex tsum and finite-sum continuity imports. Latest source commit:
-b8c418bf956302127cf7dba887662624becaa7ce.
+explicit Complex tsum, complex continuity and finite-sum continuity imports. Latest source commit:
+48c340b2f6f271d20799eff69025a06c334383f7.
 Current immutable request kgrh-odd-zeta-20261211-05 was published to
 randogelist/test/main; publication state is SUBMITTED only.
 Request 05 later states are UNKNOWN; no polling performed.
@@ -183,7 +183,9 @@ EVIDENCE / WORKER BINDING
 -------------------------
 
   KGRH-specific Lean source: repaired against native diagnostics and statically audited.
-  Latest source commit: b8c418bf956302127cf7dba887662624becaa7ce.
+  Latest source commit: 48c340b2f6f271d20799eff69025a06c334383f7.
+  Inputs.lean explicitly imports Mathlib.Analysis.Complex.Basic for the
+  Complex real-part/continuity APIs used by LogDerivative.lean.
   Source layout is isolated from the mixed-HVR OddZetaConditional module.
   The actual odd-zeta carrier is defined in Spine/Core.lean.
   The derivative identity is internalized in Spine/LogDerivative.lean.
@@ -241,7 +243,7 @@ EVIDENCE / WORKER BINDING
     pickup of request 03. Runner startup is no longer the blocker.
 
   Native compilation of source ee7be6e6: pending request 05.
-  Latest source b8c418bf: not yet covered by a native request.
+  Latest source 48c340b2: not yet covered by a native request.
   Kernel axiom audit: pending.
   Conditional-formal-closure: not issued.
   Final certification: NOT CLAIMED.
