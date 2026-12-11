@@ -178,8 +178,10 @@ relabelled as the CX03 proof.
 EVIDENCE / WORKER BINDING
 -------------------------
 
-  KGRH-specific Lean source: repaired after the first native compile.
-  Latest source commit: bf2da61a41076c78385be01feb063366f3c4015c.
+  KGRH-specific Lean source: repaired after request-03 diagnostics and statically audited further.
+  Latest source commit: 8756ed321828d97f0aea9ee0e0290863d24b9f99.
+  This commit restores the required symmetry in Complex.ofReal_log and
+  declares the rational-phase imports explicitly.
   Source layout is isolated from the mixed-HVR OddZetaConditional module.
   The actual odd-zeta carrier is defined in Spine/Core.lean.
   The derivative identity is internalized in Spine/LogDerivative.lean.
@@ -210,7 +212,7 @@ EVIDENCE / WORKER BINDING
     4. Tendsto was not in scope in Inputs.lean.
        Added Mathlib.Order.Filter.AtTopBot.Basic and open Filter.
 
-  Current corrected native request:
+  Most recent immutable native request (older than current source):
     kgrh-odd-zeta-20261211-04
     scheduler commit b12970b2f5c85ab586e9561e0aad4cd2c8480a99
     source repository randogelist/attack-on-stokes
@@ -220,14 +222,17 @@ EVIDENCE / WORKER BINDING
     worker leaner-e-02
     publication state SUBMITTED only.
     QUEUED/RUNNING/FINISHED and diagnostics for request 04: UNKNOWN.
-    No result is inferred from request 03.
+    Request 04 does NOT cover the latest source commit 8756ed32.
+    Do not submit a duplicate until request 04 has a matching terminal
+    result; no CI/GitHub polling has been performed.
 
   The runner startup issue is repaired. Request 03's journal confirms
   GitHub connection, Listening for Jobs, pickup by leaner-e-02 and
   normal job completion with Failed. The runner is not the current
   blocker.
 
-  Native compilation of the corrected source: pending.
+  Native compilation of source bf2da61: request 04 state UNKNOWN.
+  Native compilation of latest source 8756ed32: not yet requested.
   Kernel axiom audit: pending.
   Conditional-formal-closure: not issued.
   Final certification: NOT CLAIMED.
