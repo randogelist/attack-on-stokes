@@ -238,3 +238,12 @@ globs = [
   "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Reduced_Target_Theorem",
   "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Unconditional_Target_Theorem",
 ]
+
+# DYADIC_GAUSS_POSITIVE_MOMENT_THEOREM: opt-in A-Tier bridge package.
+# Excluded from the existing default target.
+[[lean_lib]]
+name = "DyadicGaussPositiveMoment"
+roots = []
+globs = [
+  "DYADIC_GAUSS_POSITIVE_MOMENT_THEOREM.+",
+]
