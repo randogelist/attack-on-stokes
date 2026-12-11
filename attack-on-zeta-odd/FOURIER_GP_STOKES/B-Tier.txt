@@ -1182,13 +1182,10 @@ delta_a and their first three derivatives are bounded. Hence a pattern
 of total multiplicity d changes the phase and its first three
 derivatives by O(d).
 
-The arithmetic denominator estimate from the earlier 21-type family
-does not transfer verbatim. Replacing 48 by a now allows a-48<=26,
-so the total direction-sum increase is at most 26d, and the
-denominator-growth constant must be recalculated from the exact
-mhat_j and phi' data. The previous bound
-  214.8r+116.2d-3
-is NOT asserted for this 26-destination family.
+The earlier crude arithmetic estimate is superseded by Section 11F,
+which proves the sharper bound
+  C2'_modified <= 214.8r-3+(1112/21)d
+using the exact mhat_j decrease and the base phi' certificate.
 
 The desired final estimate remains
 
@@ -1461,10 +1458,9 @@ AX15 DEGREE_COMPLETE_POLE_MULTIPLIER_IDENTITY
   Exact polynomial multiplier formula for replacing 48 by a in
   {49,...,74}; products give one multiplier of every degree up to 26d.
 
-AX16 DEGREE_COMPLETE_PERTURBATION_BUDGET
-  Exact validity bound d<=r-1 and denominator exponent
-  C2'_modified <= 214.8r+115.2d-3 for the 26-direction family.
-  The phase perturbation is O(d) on fixed compact path regions.
+AX16 LEGACY_CRUDE_DEGREE_COMPLETE_BUDGET
+  Earlier coarse direction-sum/phase budget for the 26-direction family.
+  Its denominator estimate is superseded by AX18 and Section 11F.
 
 AX17 CONFLUENT_HERMITE_COEFFICIENT_MAP
   Exact representation of the monomial rank functionals as weighted
