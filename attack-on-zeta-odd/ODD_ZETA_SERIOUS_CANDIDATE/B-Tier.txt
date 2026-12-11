@@ -2468,3 +2468,211 @@ Lean verification, or unconditional odd-zeta irrationality theorem
 is claimed.
 
 ======================================================================
+
+
+======================================================================
+19. WX01 — FOURIER RECEIVER REDUCTION AND THE EXACT OBSTRUCTION
+======================================================================
+
+Fix k,j,L with L >= 2. Let
+
+  P_L(X) := {p <= X : p prime, p == 1 (mod L)},
+  pi_L(X) := #P_L(X),
+  alpha_k := zeta(2k+1),
+  Q_j(p) := p^(3j-1)(p-1).
+
+For h >= 1 define the normalized additive Fourier coefficient
+
+  c_{k,j,L}(h;X)
+    := (1/pi_L(X))
+       sum_{p in P_L(X)} exp(2*pi*i*h*alpha_k*Q_j(p)).
+
+Choose any strictly positive summable weights lambda_h with
+sum_{h>=1} lambda_h=1, and define the full phase receiver
+
+  F_{k,j,L}(X)
+    := sum_{h>=1} lambda_h |c_{k,j,L}(h;X)|^2.
+
+Since |c|<=1, this series converges and 0<=F<=1.
+
+19.1 Rational resonance
+
+If alpha_k=a/q in lowest terms and q divides L, then q divides
+Q_j(p) for every p in P_L(X). Hence
+
+  c_{k,j,L}(h;X)=1 for every h>=1,
+
+and therefore
+
+  F_{k,j,L}(X)=1
+
+for every X with pi_L(X)>0.
+
+More generally, without q|L, the coefficient h=q is identically 1,
+because h*alpha_k=a. Thus the full h-family detects every rational
+denominator even at a fixed progression modulus.
+
+A finite truncation h<=H does NOT detect all rational denominators:
+it only detects q<=H through the exact h=q resonance. The infinite
+summable family, or a modulus cofinal under divisibility, is essential.
+
+19.2 Irrational decorrelation
+
+If alpha_k is irrational, then for every fixed h>=1 the polynomial
+
+  f_h(t)=h*alpha_k*(t^(3j)-t^(3j-1))
+
+has irrational leading coefficient. The prime-polynomial
+equidistribution theorem of Vinogradov/Rhin gives equidistribution
+of f_h(p) modulo one. Restriction to p == 1 (mod L) follows by the
+finite additive Fourier expansion of the progression indicator;
+the added linear rational term does not change the irrational leading
+coefficient.
+
+Consequently
+
+  c_{k,j,L}(h;X) -> 0
+
+for each fixed h. Since |c|^2<=1 and sum lambda_h=1, dominated
+convergence gives
+
+  F_{k,j,L}(X) -> 0.
+
+Combining 19.1 and 19.2 gives the exact equivalence
+
+  alpha_k irrational
+    <=> F_{k,j,L}(X) -> 0
+
+for every fixed j,L, with the forward implication using
+prime-polynomial equidistribution and the reverse implication using
+the h=q resonance.
+
+Thus the full Fourier receiver is a positive, exact OZI formulation
+of individual odd-zeta irrationality. It is not an independent
+consequence of RH, AHVRPNT, or QQRH.
+
+19.3 Relation to the KINGS logarithmic derivative
+
+The h=1 coefficient is the normalized unweighted phase sum. Its
+weighted prime analogue is
+
+  D_{k,L}(sigma)
+    = phi(L) sum_{p in P_L}
+        (log p) p^(-sigma) exp(2*pi*i*alpha_k*Q_k(p)).
+
+A progression estimate
+
+  sum_{p<=X, p in P_L}
+    exp(2*pi*i*alpha_k*Q_j(p)) = o(pi_L(X))
+
+transfers by partial summation to the weak Abelian endpoint
+  (sigma-1)D_{k,L}(sigma) -> 0,
+with j=k for the canonical KINGS polynomial.
+
+This is BX13. The Fourier receiver gives a family of such
+decorrelation tests, but it does not manufacture their cancellation.
+
+19.4 AHVRPNT compatibility audit
+
+The inspected AHVRPNT source supplies:
+  * raw estimates for primitive Dirichlet characters;
+  * prime-boundary and prime-power reconstruction;
+  * characterwise Mellin continuation/correction identities;
+  * principal-character reconstruction under its stated scope.
+
+The inspected source does NOT supply a bound for
+
+  sum_{p<=X, p==1 (mod L)}
+    exp(2*pi*i*h*zeta(2k+1)*Q_j(p))
+
+uniformly in h, k, j, and the factorial modulus family.
+
+The character decomposition of the progression indicator only
+resolves the congruence p==1 (mod L). It does not linearize the
+nonlinear additive phase exp(2*pi*i*h*alpha_k*Q_j(p)).
+A characterwise prime number theorem cannot be substituted for
+polynomial prime equidistribution.
+
+A proposed AHVR-to-Fourier derivation must therefore supply a new
+mixed additive estimate, with its exact dependence on:
+  (i) h;
+  (ii) the polynomial degree 3j;
+  (iii) the progression modulus L;
+  (iv) the coefficient alpha_k;
+  (v) the prime cutoff X.
+
+Without these dependencies, dominated convergence over h and
+cofinality over j cannot be justified.
+
+19.5 Consequence for the WX classification
+
+The Fourier receiver is now an exact target-equivalent formulation.
+Its proof from irrationality is a literature theorem; its converse
+is the rational resonance argument.
+
+It cannot itself be promoted as an independent BX proof of the
+irrationality target. The remaining WX01 task is precisely to derive
+the receiver decay from a genuinely independent project input.
+
+A sufficient new conjectural input may be stated as a quantitative
+mixed additive-phase budget, but if it asserts F_{k,j,L}(X)->0 for
+all k,j,L, it is equivalent to the target and must be classified
+as target-equivalent, not as an independent RH-style CX axiom.
+
+======================================================================
+20. WX01 RESEARCH DECISION
+======================================================================
+
+The following routes have been distinguished:
+
+A. Multiplicative-character route:
+   AHVRPNT -> characterwise prime estimates.
+   This controls residue-class distribution, but no established
+   edge in the inspected source controls the nonlinear additive phase.
+
+B. Positive-resolvent route:
+   QQRH/HVR -> positive scalar or operator resolvents.
+   Positivity controls Gram nonnegativity, but not the off-diagonal
+   phase cancellation needed for F->0.
+
+C. GP Mellin route:
+   GP -> positive characteristic kernel and exact phase Gram.
+   This supplies the receiver and its positivity, but does not force
+   its arithmetic Fourier coefficients to vanish.
+
+D. Prime-polynomial route:
+   Irrational alpha -> Vinogradov/Rhin equidistribution -> F->0.
+   This is a valid forward implication, but assumes the arithmetic
+   property that the project is trying to prove.
+
+Therefore no valid derivation of WX01 from the currently inspected
+AHVRPNT/QQRH/GP endpoints has been found. The exact missing theorem is
+the mixed additive-phase estimate in 19.4. The project should not
+label this edge BX until that estimate is proved from independent
+inputs or supplied as a clearly named stronger conjectural admission.
+
+======================================================================
+21. NEW BX REGISTER ADDITIONS
+======================================================================
+
+BX16  FULL_FOURIER_PHASE_RECEIVER_IFF_ODD_ZETA_IRRATIONALITY
+
+  Complete on-paper endpoint:
+    For fixed k,j,L, the full positive summable Fourier receiver
+    F_{k,j,L}(X) tends to zero iff zeta(2k+1) is irrational.
+
+  Uses:
+    rational resonance at h=q;
+    Vinogradov/Rhin prime-polynomial equidistribution;
+    finite additive Fourier expansion for a fixed progression;
+    dominated convergence over the summable h-weights.
+
+  Boundary:
+    This is an exact criterion, not an independent proof of
+    irrationality and not a consequence of the AHVRPNT characterwise
+    estimates alone.
+
+  Formalization status:
+    Awaiting Lean verification of the literature theorem and transfer.
+
+======================================================================
