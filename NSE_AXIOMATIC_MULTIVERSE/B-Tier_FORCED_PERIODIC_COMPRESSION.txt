@@ -1,0 +1,538 @@
+NSE_AXIOMATIC_MULTIVERSE
+B-TIER SUPPLEMENT 04 — FORCED PERIODIC COMPRESSION AND LOCALIZATION BRIDGE
+2026-12-11 | main | on-paper derivation; not Lean-certified
+
+MASTER TARGET: NAM41 — FORCED_PERIODIC_ARITHMETIC_COMPRESSION
+Let R_F be the normalized-pressure, forced, three-dimensional periodic
+global H^1 mild well-posedness statement for all H^1 solenoidal initial
+data and all L^infinity_t H^1_x body forces on every finite horizon.
+There is a primitive recursive predicate V_F such that
+  R_F <=> forall m>=1 exists c, V_F(m,c)=1.                 (A)
+In particular R_F has a Pi^0_2 arithmetic representative, even when
+the force has no time-continuity or computable time-modulus hypothesis.
+The key is effective compactness of the linear heat response, NOT
+compactness of the force in its L^infinity_t H^1_x norm.
+
+The exact scope is Tao's Conjecture 1.9 (normalized pressure).
+The statement R_F is still open; the equivalence (A) is the
+on-paper theorem. No optimal arithmetical hierarchy classification,
+global well-posedness, actual singularity, or independence is claimed.
+
+Dependencies (source publication, not compiled evidence):
+  NSE_AXIOMATIC_MULTIVERSE/B-Tier.txt
+    @ 1d365e74379371d055d598c2668b8a2435a979d3;
+  NSE_AXIOMATIC_MULTIVERSE/B-Tier_LOW_BASIS.txt
+    @ 220fb699464c267497e09e409504b81726db0742;
+  NSE_AXIOMATIC_MULTIVERSE/B-Tier_EUCLIDEAN_QUANTITATIVE.txt
+    @ 84bc9e40cd25e693b189827b30455eb09866399c;
+  NSE_AXIOMATIC_MULTIVERSE/B-Tier_EUCLIDEAN_COMPACT_CORE.txt
+    @ 2056003c47c251a974ba60074102eef066f93005.
+The finite-rational-net and low binary DNC oracle mechanisms are
+adapted from the first two supplements. No previous theorem is
+silently strengthened to a different solution class.
+
+0. NAM40 — LOCALIZATION-OF-FAILURE BOUNDARY
+
+Primary external reference:
+Terence Tao, Localisation and compactness properties of the
+Navier-Stokes global regularity problem, Analysis & PDE 6 (2013),
+25–107, https://arxiv.org/abs/1108.1165 .
+See arXiv PDF printed pages 4–11, Conjectures 1.8, 1.9, 1.13,
+1.15, 1.18, 1.19, Theorem 1.20(iii),(iv),(vi), Theorem 5.1,
+and Lemma 12.1 / Theorem 12.2, printed pp. 74–76.
+
+Let R_E mean global unforced H^1 mild well-posedness on R^3,
+and R_T mean global unforced smooth-data regularity on T^3.
+Theorem 1.20 gives
+  R_F => R_E,   R_F => R_T.                                (B)
+The first implication follows via Conjectures 1.19, 1.13 and
+1.15; the second follows by restriction and local smoothing.
+Equivalently, if either unforced problem fails then R_F fails.
+No implication in the reverse direction is supplied here.
+
+The localization proof of Theorem 12.2 uses a solenoidal cutoff
+of the solution on a regular annulus, and cuts off the pressure.
+Its force is the residual of that truncated pair. When the original
+force is zero, the induced force is zero in the retained inner
+region and is supported in a bounded exterior transition region.
+It is spatially smooth and bounded in L^infinity_t H^1_x on the
+preterminal interval. The compactly supported truncated flow
+can be embedded in a sufficiently large torus; the force can be
+extended beyond the terminal time as an L^infinity H^1 force.
+Scaling normalizes the period. These are precisely the types of
+force allowed in R_F. A spatial cutoff alone does NOT preserve
+the unforced equation. The original NAM40 target
+  not R_E => not R_W(3)
+for the UNFORCED first-moment Euclidean class remains OPEN.
+
+The pressure normalization is essential. Tao's Proposition 1.7
+concerns a different periodic smooth formulation allowing
+nonperiodic pressure; it must not be used to identify R_F with
+R_T. In this supplement the projected equation always fixes
+the usual periodic pressure normalization (up to a spatial constant).
+
+1. NORMALIZATION AND LOCAL ANALYTICAL INTERFACE
+
+Use T^3=(R/2pi Z)^3 with normalized Haar measure and unit viscosity.
+Set <k>=(1+|k|^2)^(1/2) and
+  ||u||_r^2 = sum_(k in Z^3) <k>^(2r)|u_k|^2 .
+All vector fields are real. Use P_k=I-kk^T/|k|^2 for k!=0,
+P_0=I. Include the zero mode; no mean-free restriction is needed.
+Non-solenoidal forces may be replaced by their Leray projection,
+a contraction on H^1, because the gradient part is absorbed into
+the normalized pressure. Thus it suffices to treat solenoidal f.
+
+Write S(t)=exp(t Delta), and
+  B(u,v)=P div(u tensor v).
+The mild equation is
+  u(t)=h(t)-int_0^t S(t-r)B(u(r),u(r)) dr,                 (1)
+  h(t)=S(t)a+int_0^t S(t-r) f(r) dr .
+Use the standard periodic forced H^1 local well-posedness theorem
+for a in H^1_sigma and f in L^infinity([0,T];H^1_sigma).
+It gives u in C_t H^1 intersect L^2_t H^2, local uniqueness,
+and continuation whenever ||u||_1 stays bounded and the force
+stays bounded in L^infinity H^1. See Tao, Theorem 5.1 and the
+mild-solution definition before Conjecture 1.9. The elementary
+bilinear bound below also gives the C_t H^1 fixed-point and
+continuation estimates directly; the L^2_t H^2 property is
+the usual strong H^1 local energy estimate.
+
+For each positive integer m let
+  D_m = { (a,f): ||a||_2<=m, ||f||_Linf([0,m];H^1)<=m,
+                   a and f real solenoidal }.
+Let H_m be the set of linear responses h of pairs in D_m,
+as a subset of C([0,m];H^1).
+Let R_F(m) mean every pair in D_m admits an H^1 mild solution
+on [0,m]. The force may always be extended by zero after m.
+
+Then R_F iff every R_F(m). The forward implication is direct.
+For the converse, begin with arbitrary H^1 data and a bounded
+H^1 force on a finite horizon T. Local existence yields a time
+0<tau<T with u(tau) in H^2, by the L^2_t H^2 property.
+If the initial local interval already covers T, there is nothing
+to prove. Otherwise shift the equation to tau, extend the
+shifted force by zero as needed, and take an integer m exceeding
+the H^2 initial norm, the essential forcing norm and T-tau.
+Apply R_F(m) and glue by uniqueness. This gives a solution
+on the entire original horizon. Rescaling time, velocity and
+force handles every positive viscosity, and the standard NSE
+spatial scaling handles any positive period length. The
+arithmetic verifier itself uses the fixed normalization above.
+
+2. NAM42 — EFFECTIVE COMPACT HEAT-RESPONSE SPACE
+
+For integer J>=1 let P_J denote the Fourier cube truncation
+||k||_infinity<=J (not the Leray operator P). Every h in H_m
+obeys the uniform high-frequency estimate
+  sup_t ||(I-P_J)h(t)||_1
+    <= m/sqrt(1+J^2) + m/J^2.                             (2)
+Indeed the initial tail follows from the H^2 bound. For the
+force tail integrate the semigroup operator norm
+exp(-J^2(t-r)) on the omitted modes against ||f(r)||_1<=m.
+No time regularity of f is used.
+
+Partition [0,m] into H equal rational cells of length
+Delta=m/H. Replace P_J f on each cell by its Bochner average.
+These averages are solenoidal, real, have H^1 norm <=m,
+and have finite Fourier support. Let g be the step force
+so obtained. For each completed cell, the difference
+P_J f-g has zero integral. At a fixed evaluation time t,
+subtract the heat operator at the left endpoint of that cell.
+On the truncated space its change over the cell has H^1
+operator norm <=3J^2 Delta by the derivative bound on S.
+The norm of the force difference is <=2m. Summing all completed
+cells and allowing one partial cell gives
+  sup_t ||int_0^t S(t-r)(P_J f(r)-g(r)) dr||_1
+      <= (6m^2 J^2+2m) Delta.                             (3)
+
+For any rational precision rho in (0,1], choose explicitly
+  J>=ceil(32m/rho),
+  Delta <= rho/[8(6m^2 J^2+2m)]
+by taking H sufficiently large. Quantize P_J a in the finite
+H^2 radius-m ball with H^2 error <=rho/16, and quantize every
+step average in the H^1 radius-m ball with H^1 error
+<=rho/(16m). The finite nets are inside their respective balls:
+contract a vector slightly towards zero, round the real and
+imaginary Fourier coefficients on a sufficiently fine rational
+mesh, enforce conjugate pairing (the zero mode is real), apply
+the rational Leray projection, and retain only the points
+passing the exact squared-norm radius test. This is the
+finite-dimensional rounding argument of the parent derivation.
+For an explicit mesh for radius m and error eta<=1, contract
+by 1-eta/(4m), and choose denominator
+  D>=ceil(8 N (1+3J^2)^r/eta)
+where N=6(2J+1)^3 bounds the number of real scalar coordinates
+and r=1 or 2 is the norm exponent. Enumerate numerators of
+absolute value <=mD+1. Rounding then has H^r error <=eta/4
+because the square root of the total weighted squared error
+is <=sqrt(N(1+3J^2)^r)/D. Contraction and rounding together
+cost at most eta/2, leave the norm <=m and preserve the
+constraints after the orthogonal projection. The list is
+finite and computable.
+
+Enumerate all resulting rational initial net centers and all
+tuples of rational force net centers, one center per time cell.
+The corresponding responses form a finite deterministic list
+E(m,rho) inside H_m. Their coverage radius in C_t H^1 is
+less than rho/2: (2) costs at most rho/16, (3) at most rho/8,
+the initial quantization costs at most rho/16 and the force
+quantization costs at most rho/16. The sum is <=5rho/16.
+Thus H_m is effectively totally bounded, by inside nets.
+
+H_m is also closed. Suppose h_j converges in C_t H^1,
+with h_j generated by (a_j,f_j) in D_m. Extract a weakly
+convergent subsequence in the bounded H^2 ball and a weak-star
+convergent subsequence of the L^infinity H^1 ball. The latter
+uses the L^1 H^1 predual (H^1 is separable Hilbert); bounded
+weak-star compactness is sequential in this setting.
+The limits a,f retain the same bounds and solenoidality.
+Test the linear response formula mode by mode and at each
+fixed t against the time-integrable heat kernel on [0,t].
+Weak and weak-star convergence identify the limit h(t)
+with S(t)a+int_0^t S(t-r)f(r)dr. The zero mode is included.
+Hence h is in H_m. Total boundedness and completeness imply
+compactness of H_m. This does not claim that D_m itself
+is compact in the strong data norm.
+
+3. NAM43 — EXPLICIT H^1 MILD STABILITY
+
+For sequences of vector Fourier coefficients, the weighted
+Cauchy-Schwarz convolution inequality gives
+  ||u tensor v||_(1/2) <= 100 ||u||_1 ||v||_1.             (4)
+Here is an elementary dimension-three constant check.
+For k in Z^3 put
+  S_k=sum_j <j>^(-2)<k-j>^(-2).
+If k=0, grouping integer cube shells gives S_0<=53, since
+the shell at integer radius l>=1 has 24l^2+2<=26l^2 points
+and sum_(l>=1) l^(-2)<=2.
+If R=||k||_infinity>=1, the region ||j||_infinity<=R/2
+contributes at most (4/R^2)(1+26 floor(R/2))<=56/R,
+and the symmetric region ||k-j||_infinity<=R/2 obeys
+the same estimate. In the remaining region with
+||j||_infinity<=2R both denominator weights are at most
+4/R^2 and the number of points is <=125R^3, giving
+2000/R. For ||j||_infinity>2R the product is at most
+4/||j||_infinity^4; the sum is <=52/R by integral
+comparison. Since <k><=2R, these bounds give
+  <k>S_k<=10000 .
+Apply weighted Cauchy-Schwarz at each k to the convolution
+and sum the remaining product of the two squared weighted
+sequences over k,j. Vector and tensor Euclidean norms are
+handled by triangle and Cauchy-Schwarz inequalities. This
+proves (4) first for finite Fourier sums and then by density.
+
+The Leray-divergence multiplier maps H^(1/2) to H^(-1/2)
+with norm <=1. For 0<t<=1,
+  ||S(t)||_(H^(-1/2)->H^1) <= 3 t^(-3/4),
+because the multiplier is <k>^(3/2)exp(-t|k|^2)
+and sup_(z>=0) z^(3/4)exp(-z)<=1.
+Combining with (4) and integrating the heat kernel gives,
+on any interval I=[b,b+l] of length l<=1,
+  sup_(t in I)||int_b^t S(t-r)B(u(r),v(r))dr||_1
+       <= C l^(1/4) ||u||_C(I;H^1)||v||_C(I;H^1),
+  C=1200.                                                (5)
+This is enough for the mild contraction and continuation
+criterion in C_t H^1, with local time depending on the
+H^1 norm and the bounded forcing norm.
+
+Let U be a continuous approximate trajectory on [0,m]
+with ||U||_C H^1<=M, M a positive integer. Its global mild
+defect relative to an actual input response h is
+  d(t)=U(t)-h(t)+int_0^t S(t-r)B(U(r),U(r))dr .
+Suppose ||d||_C H^1<=delta. In particular
+||a-U(0)||_1<=delta, since h(0)=a.
+Take rational l_0<=min(1,[2C(2M+1)]^(-4)), choose
+integer N>=ceil(m/l_0), and split the horizon into N
+equal intervals of length l=m/N. For w=u-U, the mild
+difference equation on a subinterval starting at b
+has initial term S(t-b)w(b) and defect term
+  -d(t)+S(t-b)d(b).
+Its nonlinear term is the integral of
+-B(U,w)-B(w,U)-B(w,w). The defect term has norm <=2delta.
+While ||w||_C(I;H^1)<=1, (5) gives
+  ||w||_C(I;H^1)
+   <= ||w(b)||_1 + 2delta + (1/2)||w||_C(I;H^1).
+Hence a valid bound at the end of one subinterval is
+  E_(j+1)=2 E_j+4delta,   E_0=delta,
+  E_j=(5*2^j-4)delta.
+The first-exit bootstrap closes on all intervals if
+  5*2^N delta < 1 .                                      (6)
+If the true maximal time were at or before m, the bound
+||u||_1<=M+1 would contradict continuation. Therefore U
+with (6) certifies an actual strong H^1 solution across
+the horizon, despite any measurable time dependence of f.
+The L^2 H^2 local property is preserved by finite restarting
+on bounded H^1 windows. The argument works with any
+continuous U, not only a PDE trajectory.
+
+4. NAM41 — FINITE VERIFIER: SOUNDNESS AND COMPLETENESS
+
+Fix m>=1. Enumerate candidate tuples of positive rational
+delta<=1, positive integer M, an integer N satisfying
+the subinterval length and (6), and a finite Fourier
+trajectory U_i for each response center
+  h_i in E(m,delta/4).
+Take U_i to be a real solenoidal Fourier polynomial with
+rational complex time-polynomial coefficients. Require
+  sup_t ||U_i(t)||_1 < M,
+  sup_t ||U_i(t)-h_i(t)
+       +int_0^t S(t-r)B(U_i(r),U_i(r))dr||_1 < delta/2.     (7)
+All support, reality and solenoidal constraints are checked
+exactly. The full sum-frequency support of the convolution
+is included, not truncated to the support of U_i.
+
+The norms and defects in (7) are computable functions with
+effective uniform approximation and a modulus on the finite
+time interval. Each center h_i is generated by a rational
+finite Fourier initial value and rational finite Fourier
+piecewise-constant force. Each Fourier coefficient of the
+nonlinear response of U_i is the integral of a polynomial
+times an exponential heat kernel. For k=0 these are ordinary
+polynomial integrals; for k!=0 they are finite combinations
+of rational polynomials and exp(-|k|^2 t), with computable
+coefficients. The heat response of step forces is similarly
+explicit on each rational cell. At breakpoints the response
+is continuous. On each closed cell a derivative bound for
+these finite expressions is computable by elementary
+polynomial/exponential bounds. Rational time subdivisions,
+Taylor interval enclosures for the exponential and squared
+norm comparisons therefore give convergent upper bounds
+for each supremum. Equivalently use any effective continuous
+function evaluation with an explicit finite-cell modulus.
+Strict true inequalities are eventually accepted. A false
+inequality is never accepted. No comparison of arbitrary
+computable reals for equality is required.
+
+Dovetail finite tuples with the finite-precision enclosure
+tests. Let V_F(m,c)=1 iff c is a valid finite accepting
+computation trace for this fixed algorithm on input m.
+The verification of a finite machine computation trace is
+primitive recursive by standard configuration encodings and
+bounded scans. Malformed traces or invalid m are rejected.
+This construction does not assert a practical runtime.
+
+SOUNDNESS.
+For every h in H_m there is a center h_i within delta/4
+in C H^1. The actual mild defect of U_i for h is bounded
+by delta/2+delta/4<delta. Thus (6) and section 3 give a
+solution on [0,m] for its actual pair (a,f).
+Hence V_F acceptance implies R_F(m).
+
+COMPLETENESS.
+Assume R_F(m). Every response in H_m then has a solution.
+The same mild stability lemma applied to the exact solution
+for a center h, taking U=u_h (now no approximation), gives
+local continuous dependence and a neighborhood of h on which
+solution norms are bounded by ||u_h||_C H^1+1. Choose M
+strictly above ||u_h||, choose N and small delta by (6),
+and use that the defect for a nearby response h' equals
+h-h'. Compactness of H_m gives a finite subcover of such
+neighborhoods, hence a common finite bound M_0 for all
+solutions. In fact no assertion of continuous dependence in
+the L^infinity norm of the force is needed.
+
+Choose integer M>M_0+2 and then N,delta satisfying the
+stability inequalities. Construct the finite list E(m,delta/4).
+Each center response h_i has an exact trajectory u_i
+continuous into H^1 on [0,m]. Rational finite Fourier
+time-polynomial trajectories approximate u_i uniformly in
+that norm: compactness of its time image gives uniformly
+small Fourier tails; each retained coefficient is continuous
+in time, and rational polynomial approximation, conjugate
+symmetry and rational Leray projection preserve the required
+constraints. The initial value need not be exactly equal to
+a_i; its small discrepancy is included in the mild defect.
+
+The mild nonlinear integral is continuous under uniform
+H^1 convergence on a fixed bounded time interval: partition
+into intervals of length <=1, apply (5) and propagate the
+previous integral with the contractive heat semigroup.
+Thus as U_i approaches u_i in C H^1 the defect approaches
+zero. Choose the approximation so both inequalities in (7)
+are strict. The finite tests then eventually verify them.
+The finite family of centers gives one complete accepting
+trace. Therefore R_F(m) implies existence of c.
+
+Combining soundness, completeness and exhaustion in section 1
+proves (A), as an on-paper derivation in ordinary classical
+mathematics using the specified local H^1 theorem.
+No global regularity assumption is used except in the
+completeness direction of this equivalence.
+
+5. NAM44 — LOW-ORACLE FORCED OBSTRUCTION
+
+The proof also gives an effectively open subset of H_m consisting
+of successful responses. Enumerate every rational Fourier
+time-polynomial U, integer M, N, positive rational delta
+satisfying the stability inequalities, and every computable
+response center from the countable union of finite nets
+E(m,2^(-j)). Retain the ball about a center of radius delta/4
+when (7) passes. Soundness gives regularity for all responses
+in that ball. For completeness around an actually regular
+response h, approximate its exact solution by U, select
+the stability parameters with fixed M above its norm, and
+choose a sufficiently close net center. The true defect
+relative to that center can be made <delta/2, and the center
+can be within delta/4 of h. Thus the union is exactly the
+regular response set relative to H_m.
+
+The complement is effectively closed in the effectively
+compact H_m. Construct its computable bad-response tree
+explicitly as in Supplement 03. At each level j choose an
+index from the finite response net with radius <=2^(-j)/2.
+Require pairwise C H^1 distances <=2^(-i)+2^(-j); for
+computability use a rational lower enclosure of each
+distance with error <=2^(-min(i,j)) and reject only if
+that lower enclosure exceeds the sum. This relaxed test
+still forces a Cauchy sequence and error <=2*2^(-j)
+in the limit (take i fixed and j tending to infinity;
+alternatively use error <=2^(-max(i,j)) to obtain the
+original sharper bound). Use the latter error choice.
+Also exclude a center at level j if a certified open
+regularity ball already enumerated by stage j contains
+its entire radius-2^(-j) neighborhood, verified via a
+rational upper distance bound of error <=2^(-j).
+For every genuinely bad response, true net approximations
+pass all tests by the triangle inequality. Every infinite
+path converges to a member of H_m; the pairwise tests and
+closedness give error <=2^(-j) at level j. If its limit
+were regular, a fixed enumerated regularity ball would
+eventually cause rejection. Thus the tree is infinite
+exactly when R_F(m) fails. Fixed-width binary blocks
+give a computable binary tree. Every distance used here
+is computable by the finite response evaluation scheme
+from section 4; rejecting only on strict rational evidence
+avoids undecidable boundary tests.
+
+Let A be the same fixed low binary DNC oracle chosen in
+NAM24. Under the promise that the tree is infinite, its
+uniform path algorithm computes a bad response h with
+an A-computable C([0,m];H^1) name. This yields an
+A-computable H^1 name for a=h(0). It also describes the
+projected force distributionally:
+  f=partial_t h-Delta h.
+For smooth compactly time-supported test functions phi,
+  <f,phi>=-int <h,partial_t phi+Delta phi> dt .
+In particular its action on rational test families with
+effective spatial and temporal derivatives is computable
+from the same response name. Compactness of H_m guarantees
+an actual f in L^infinity H^1 with the stated bound and
+a in H^2; uniqueness of the distributional force fixes its
+a.e. equivalence class. This is NOT a computable strong
+L^infinity H^1 name for f or a computable strong H^2
+name for a. It is an effective name in the heat-response
+topology. It does not decide whether the tree is infinite.
+
+Consequently R_F is equivalent to regularity on the
+A-computable responses in all the exhaustion spaces H_m.
+The SAME A works for the prior unforced compact periodic
+and localized Euclidean classes. No oracle bits or actual
+bad response have been obtained.
+
+6. NAM45 — SMALL-FORCE LOCALIZATION DOES NOT REMOVE FORCE
+
+The localization theorem can be sharpened in a precise
+but limited way. If the unforced R^3 H^1 problem fails,
+the construction of Tao Theorem 12.2 (after a positive-time
+restart to obtain smooth H^1 data) yields a compactly
+supported smooth initial datum and a spatially localized,
+bounded L^infinity_t H^1_x force producing an incomplete
+strong solution. The force may be extended by zero after
+the terminal time without changing that earlier solution.
+The exterior regularity used in the cutoff construction
+is sufficient for the H^1 forcing bound. No uniform bound
+over all initial data or all localization radii is asserted.
+
+Under the whole-space scaling, for lambda>0,
+  u_lambda(t,x)=lambda u(lambda^2 t,lambda x),
+  f_lambda(t,x)=lambda^3 f(lambda^2 t,lambda x).
+In n=3,
+  ||f_lambda(t)||_L2 = lambda^(3/2)||f(lambda^2 t)||_L2,
+  ||grad f_lambda(t)||_L2 =
+       lambda^(5/2)||grad f(lambda^2 t)||_L2 .
+Thus the L^infinity_t H^1_x force norm can be made arbitrarily
+small by lambda decreasing to zero. Each scaled initial
+datum remains smooth and compactly supported, and its
+singular time remains finite (scaled by lambda^(-2)).
+The support, initial-data bound and horizon may increase.
+Therefore, for every epsilon>0,
+  not R_E => existence of an incomplete forced localized
+             solution with ||f||_Linf H^1 < epsilon.
+This is a conditional small-force obstruction, not an
+unforced singularity. Taking lambda to zero sends the time
+and spatial budgets to infinity and need not preserve any
+nontrivial limiting flow. No removal of the force follows.
+For example ||u_lambda(0)||_L2=lambda^(-1/2)||u(0)||_L2,
+so the initial L^2 budget is not held fixed. This is why
+arbitrary absolute smallness of forcing, without matching
+norm and time budgets, cannot resolve the original NAM40.
+
+7. NAM46 — COMMON ARITHMETIC SUFFICIENT CONDITION AND MULTIVERSE
+
+In dimension three, combine (A) with (B):
+  forall m exists c V_F(m,c)=1 => (R_T and R_E).
+  (not R_T or not R_E) => exists m forall c V_F(m,c)=0.
+The forced sentence is a common Pi^0_2 sufficient condition
+for both ordinary unforced domains. It is NOT asserted
+equivalent to their conjunction. The exact implications
+are directed; the positive forced statement is stronger
+as an admission, without a claim of strict logical strength.
+
+Current upper classifications:
+  T^n, unforced smooth data, n>=2       : Pi^0_2 (NAM19)
+  R^n, unforced W_n localized, n>=3     : Pi^0_2 (NAM35)
+  R^3, unforced H^1 mild               : Pi^0_3 (NAM30)
+  T^3, forced normalized H^1 mild      : Pi^0_2 (NAM41)
+The forced Pi^0_2 statement admits the same arithmetic
+absoluteness and two-sided omega-consistency exclusion as
+NAM18. This is about extensions by R_F and not R_F, not an
+automatic omega-consistency classification of arbitrary
+stronger SCB/IND/GGH admissions. A model with either
+unforced failure must satisfy the forced negative sentence,
+assuming the directed analytical implications over ZFC.
+No actual opposite consistent models are constructed.
+
+The periodic Fourier prime-coordinate labels may be used for
+every trajectory, input net and finite verifier. This is
+arithmetic recoding, not a prime-distribution theorem.
+The heat-response construction supplies a common finite
+certificate condition even for the full forced periodic
+H^1 problem. It does not supply an operator conjugacy
+between Euclidean and periodic NSE.
+
+ENDPOINT REGISTER
+NAM40 EUCLIDEAN_LOCALIZATION_OF_FAILURE
+  original unforced bridge OPEN; forced directed bridge available
+NAM41 FORCED_PERIODIC_ARITHMETIC_COMPRESSION
+  master on-paper Pi^0_2 theorem
+NAM42 EFFECTIVE_COMPACT_HEAT_RESPONSE
+  explicit compactness proof and finite nets
+NAM43 H1_MILD_DEFECT_STABILITY
+  explicit constants, subdivision and bootstrap
+NAM44 LOW_ORACLE_FORCED_OBSTRUCTION
+  low response name under failure, not strong force-name claim
+NAM45 SMALL_FORCE_LOCALIZATION
+  conditional scaled obstruction with growing budgets
+NAM46 COMMON_ARITHMETIC_SUFFICIENT_CONDITION
+  directed implications to both unforced domains
+OPEN  H1 failure -> unforced W_3 failure
+OPEN  unforced two-way periodic/Euclidean transfer
+OPEN  normalized forced regularity from unforced regularity
+OPEN  relative consistency / ZFC independence
+
+EVIDENCE AND WORKFLOW
+The exact theorem and constructive verifier are specified and
+derived on paper. The verifier has not been implemented or
+machine-executed; the proof has not been kernel-checked.
+External analytical input: Tao Theorems 1.20, 5.1 and 12.2,
+standard local continuation and classical effective coding.
+No literature-priority or minimal-complexity claim.
+This is a supplementary deterministic result. The frozen
+MMSM_ALL_DIMENSIONS_BOTH_DOMAINS fixed-law measure-one goal
+and its GGH coverage/null-gap obligations remain unchanged.
+Source publication on existing private main only. Observed
+provider reference 286f544daf68c3dbb0aba5f3493f105d92157d78;
+patch notes re-read, active NOTE-0051 retained. No pin adoption,
+project-goal change, worker assignment, compile submission,
+local Lean/Lake/kernel run, explicit hashing, polling, final
+certification, database admission or theorem-binary publication.
