@@ -24,7 +24,8 @@ theorem shiftedCubeSummable :
   have h₀ : Summable (fun n : ℕ => ((n : ℝ) ^ 3)⁻¹) := by
     simpa only [one_div] using
       (Real.summable_one_div_nat_pow (p := 3)).2 (by norm_num)
-  exact (summable_nat_add_iff 1).2 h₀
+  simpa only [Nat.cast_add, Nat.cast_one] using
+    (summable_nat_add_iff 1).2 h₀
 
 /-- Any pointwise nonnegative profile bounded above by two is a valid
 cubic-summable weight profile. -/
