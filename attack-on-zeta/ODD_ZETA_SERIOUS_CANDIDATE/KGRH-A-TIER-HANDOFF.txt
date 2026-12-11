@@ -4,16 +4,19 @@ ODD_ZETA_SERIOUS_CANDIDATE — KGRH-ONLY CONDITIONAL A-TIER HANDOFF
 STATUS
 ------
 KGRH-specific Lean source candidate corrected, isolated and statically read back.
-The KGRH package now defines its own actual Mathlib odd-zeta carrier in
-Spine/Core.lean and no longer imports the mixed-HVR OddZetaConditional
-receiver. The corrected immutable request kgrh-odd-zeta-20261211-02
-was published to randogelist/test/main; publication state is SUBMITTED only.
-No Lean/Lake/kernel result has been observed.
+The KGRH package defines its own actual Mathlib odd-zeta carrier in
+Spine/Core.lean and does not import the mixed-HVR OddZetaConditional receiver.
+Requests 03 and 04 both reached FINISHED with exit_code=1 and exposed
+source errors that have been repaired. Latest source commit:
+ee7be6e6befd59bc4ca6541cf86320e82a162eb3.
+Current immutable request kgrh-odd-zeta-20261211-05 was published to
+randogelist/test/main; publication state is SUBMITTED only.
+Request 05 later states are UNKNOWN; no polling performed.
 Classification: one-CX conditional source candidate; A-Tierability ready
 on paper. The BX10 logarithmic-derivative bridge is proved internally
 in LogDerivative.lean from Mathlib's LSeries derivative theorem.
 No external BX10 provider argument remains in the public theorem types.
-Native compilation and kernel verification remain pending.
+Native compilation and kernel verification of the latest source remain pending.
 
 WORKING BRANCH: main
 PACKAGE ROOT: attack-on-zeta
