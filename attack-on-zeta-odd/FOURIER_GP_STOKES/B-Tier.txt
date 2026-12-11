@@ -1193,14 +1193,17 @@ BX09 RODRIGUES_BETA_DERIVATIVE_REDUCTION
 BX10 ZUDILIN_INTERVAL_ODD_ZETA_IRRATIONALITY
   Supporting theorem: for every odd r>=3, at least one odd s in
   [r+2,6r-1] has irrational zeta(s). The paper/source derivation is
-  complete; the current Lean 4.33.0 project port remains pending.
-  This does not establish irrationality of each individual value.
+  complete and an upstream Lean source exists; the separate comparator6r
+  result was not verified in this batch. The current Lean 4.33.0 project
+  port remains pending. This does not establish irrationality of each
+  individual value.
 
 BX STATUS:
   Paper derivation complete; Lean source and exact dependency closure
-  still need preparation. BX10 has an external upstream Lean verification
-  at its own Lean 4.35.0 pin; no Lean 4.33.0 verification is claimed for
-  the current project port.
+  still need preparation. BX10 has an upstream Lean source and a separate
+  comparator configuration, but no matching successful comparator6r
+  result was verified in this batch. No Lean 4.33.0 verification is
+  claimed for the current project port.
 
 ======================================================================
 13. LEAN DECLARATION INTERFACES
@@ -1376,9 +1379,9 @@ AX:
 
 BX:
   The exact finite and operator identities listed in Section 12 are
-  paper-complete formalization candidates. BX10 has an external upstream
-  Lean check at its original pin; the current Lean 4.33.0 project port
-  is not claimed verified.
+  paper-complete formalization candidates. BX10 has an upstream Lean
+  source; its comparator6r result and the current Lean 4.33.0 project
+  port are not verified in this batch.
 
 WX:
   The current single-filter saddle has an inadequate candidate exponent
