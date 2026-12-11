@@ -1824,7 +1824,27 @@ The merged target theorem is exactly
 
 No universal odd-zeta conclusion is claimed.
 
-10.12.6. Evidence and A-Tier boundary
+10.12.6. Endpoint map and A-Tier boundary
+
+  AX-13:
+    GDMRH(3,L) + Universal Dedekind RH + AHVR/AHVRPNT
+      -> StrongKGRH(3,L), by the centered L2/subharmonic/
+         Montel/identity-theorem transfer.
+
+  AX-14:
+    cofinal factorial GDMRH(3,j!) slices
+      -> KGRHStrongCofinalSeven.
+
+  BX-06:
+    KGRHStrongCofinalSeven
+      -> Irrational(zeta(7)).
+    Exact downstream Lean receiver is present as
+    ZETA7_KGRH_CONDITIONAL_PUBLIC; native verification pending.
+
+  AX-15:
+    composition of AX-13, AX-14 and BX-06 gives the merged
+    four-input conditional zeta(7) theorem. The upstream
+    Lean wrapper remains to be added.
 
 Paper-level chain:
   GDMRH LAX slice -> Strong KGRH factorial cofinality
