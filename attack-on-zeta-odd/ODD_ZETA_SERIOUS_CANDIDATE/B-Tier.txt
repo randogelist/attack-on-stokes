@@ -3088,3 +3088,111 @@ Classification:
         subproblem, not a closure.
 
 ======================================================================
+
+
+======================================================================
+31. CONDITIONAL A-TIER FORMALIZATION — EXISTING MIXED-HVR RECEIVER
+======================================================================
+
+A separate conditional formalization target has been prepared under
+the existing attack-on-zeta Lake package:
+
+  attack-on-zeta/ODD_ZETA_SERIOUS_CANDIDATE/
+    main.lean
+    Spine/Inputs.lean
+    Spine/ConditionalReceiver.lean
+    A-TIER-HANDOFF.txt
+
+Lake target registration:
+  attack-on-zeta/lakefile.toml
+  library: OddZetaSeriousCandidate
+  exact module target:
+    +ODD_ZETA_SERIOUS_CANDIDATE.main:leanArts
+
+Public theorem:
+  AttackOnZetaSeriousCandidate.ODD_ZETA_SERIOUS_CANDIDATE
+
+Statement:
+  forall k : Nat, 1 <= k ->
+    Irrational (AttackOnZeta.oddZeta k)
+
+The formalization reuses the existing proved conditional receiver
+in attack-on-zeta/OddZetaConditional.lean:
+
+  HVR_GP_AHVRPNT_ODD_ZETA_IRRATIONALITY
+
+It does not import OddZetaConditional.SoftAxioms. No new global axiom,
+sorry, or admitted proof is introduced. Every research/provider input
+is an explicit structure field or theorem argument.
+
+31.1 Exact conditional assumptions
+-----------------------------------
+
+CX01:
+  * PoissonLelong.PrimitiveDirichletGRH;
+  * classical _root_.RiemannHypothesis.
+
+CX02:
+  * LanglandsAssembly.AHVRPNTSharpCutoff.AHVRPNT_UNCONDITIONAL.
+
+AX03:
+  * the project-local determinant/rounding family
+      forall k >= 1, PhaseData k.
+    This is an A-Tierable construction input, not a global axiom.
+
+CX04:
+  * a CircleRealization provider, explicitly parameterized by CX01
+    and CX02.
+
+BX30:
+  * JensenInput for each selected PhaseData/CircleRealization pair.
+    This is the quantitative Jensen lower-bound endpoint; it remains
+    a theorem-provider obligation awaiting Lean verification.
+
+CX05:
+  * a nonempty HVRMixedPacket for each selected CircleRealization.
+    This is the weightwise mixed-HVR existence admission.
+
+The public theorem has the dependency shape
+
+  CX01 + CX02 + AX03 + CX04 + BX30 + CX05
+    -> HVR_GP_AHVRPNT_ODD_ZETA_IRRATIONALITY
+    -> forall k>=1, Irrational(zeta(2k+1)).
+
+No QQRH, KGRH, KGRH-W, OZI weak-Montgomery endpoint, universal
+Dedekind RH, or Ball-Rivoal individual irrationality claim is used.
+
+31.2 Scope distinction
+----------------------
+
+This is the existing per-weight mixed-HVR receiver route. It is not
+the newer single universal dyadic Gauss-vector packet route in
+Sections 24 and 30. The two routes have the same arithmetic conclusion
+but different packet interfaces and analytic inputs.
+
+The conditional theorem does not prove that CX04, BX30, or CX05 can
+be derived from CX01 and CX02. It exposes them explicitly. In
+particular, this formalization does not close WX01, WX02, WX03, or
+WX04 of the broader AHVR/GP/UPSF/Royal research program; it bypasses
+those structural identifications for this selected conditional route.
+
+31.3 Evidence status
+--------------------
+
+  * Source files created and statically read back.
+  * Lake library registered; defaultTargets unchanged.
+  * Exact module target prepared.
+  * No assistant-local Lean/Lake/kernel execution.
+  * No native E compiler result yet.
+  * No worker FINISHED receipt yet.
+  * No kernel axiom audit result yet.
+  * No conditional-formal-closure signal yet.
+  * No final certification or database admission.
+
+The conditional A-Tier source candidate is prepared. It becomes a
+conditional-formal-closure only after the exact target is compiled and
+kernel-checked on an authorized native E worker, with the explicit
+CX inputs retained and the finished result bound to the exact source
+revision and pinned environment.
+
+======================================================================
