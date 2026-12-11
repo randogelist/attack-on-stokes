@@ -1506,7 +1506,7 @@ certificate is still required.
 STATUS:
   General-n pole multiplier identity: PROVED_ON_PAPER.
   General-n coefficient map: PROVED_ON_PAPER.
-  Rank at n=1 for r=3,...,47: VERIFIED BY EXACT COMPUTATION.
+  Rank at n=1 for r=3,...,19 with the listed budgets: VERIFIED BY EXACT COMPUTATION.
   Rank for unbounded n: OPEN.
   Cofactor-height control as n tends to infinity: OPEN.
 
@@ -1925,10 +1925,12 @@ WX:
   for k>=2; leading-saddle cancellation or a different family is needed.
   The preferred route is WX07: target isolation through the
   degree-complete 26-direction polynomial multiplier family. Exact
-  modular full-row-rank certificates hold at n=1 for odd r=3,...,47;
-  general-n rank along an unbounded sequence remains open. The sharp denominator budget and leading saddle
-  comparison leave a candidate margin above 5.9r, subject to the
-  remaining complex contour certificates. Cofactor height, target
+  modular full-row-rank certificates hold at n=1 for odd r=3,...,19
+  with nonuniform budgets. General-n rank along an unbounded sequence
+  remains open. The candidate margin above 5.9r is conditional on
+  d_rank(r)/r<=5/52+o(1); that low-cost rank bound is not established.
+  The g''' interval certificate, perturbed complex saddles, and
+  off-sigma contour gap also remain open. Cofactor height, target
   p-adic nonvanishing, the GP/Jordan Smith intertwiner and Hilbert-
   compatible R/T transfer remain additional open obligations.
 
