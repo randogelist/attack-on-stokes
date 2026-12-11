@@ -1,6 +1,6 @@
 STRONG KGRH FROM EXISTING RH-TYPE ADMISSIONS
 B-TIER RESEARCH DOSSIER
-Version: 1.8
+Version: 1.9
 Date: 2026-12-11
 Repository: randogelist/attack-on-stokes
 Branch: main
@@ -1378,3 +1378,112 @@ No Lean execution, worker assignment, kernel verification,
 final certification, database admission or publication is claimed.
 
 Remaining WX endpoints: 1
+
+10.10. PROPOSED CX — GAUSS_DIRECTIONAL_MONTGOMERY_RH
+
+Status:
+  Proposed strengthened RH-type input; NOT YET ACTIVATED.
+  It is not a consequence of CX-RH01, FULL_AHVR, or the
+  pointwise AHVRPNT reconstruction as presently stated.
+
+Fix k>=1 and L>=2. Choose primes q_j tending to infinity,
+q_j>max(L,3k), q_j not dividing L, and nearest nonzero residues
+a_j to q_j*zeta(2k+1). Let b_j be the exact multiplicative
+Fourier/Gauss coefficient vector from §10.5A and let
+
+  R_j(s)
+    =sum_(eta mod L)sum_(psi mod q_j)
+       b_(j,psi) R_(eta psi)(s),
+
+where primitive inducing characters, imprimitive Euler factors,
+archimedean terms, prime-power terms and the principal pole are
+handled with the exact normalizations fixed in §§4 and 10.6A.
+
+The proposed CX is:
+
+  CX-GDMRH(k,L):
+    For every relatively compact open U subset Omega,
+
+      sup_j integral_U |R_j(s)|^2 dA(s)
+        <= C_(k,L,U) < infinity.
+
+The equivalent full centered KINGS expression may be used, with
+the uniformly controlled corrections from §10.6A.4 included.
+
+Interpretation:
+  - CX-RH01 places every constituent Dirichlet zero on Re(s)=1/2.
+  - CX-GDMRH adds the missing uniform cross-character correlation
+    estimate in the one selected Gauss direction.
+  - It is a Montgomery-type pair-correlation/mean-square
+    strengthening, not merely another zero-location assertion.
+  - It is directional: no full operator-norm bound over all
+    character vectors is assumed.
+  - It is fixed-slice: constants may depend on k,L,U; no
+    uniformity over different k,L is required.
+
+Exact role:
+  CX-GDMRH(k,L) is precisely the local L2 form of CT(k,L).
+  The subharmonic mean-value inequality upgrades it to local
+  boundedness on compact subsets of Omega. Together with the
+  centered correction identity and the existing AHVR transfer,
+
+    CX-RH01 + CX-AHVR01 + CX-AHVRPNT01
+      + CX-GDMRH(k,L)
+        ==> CT(k,L)
+        ==> KGRH_STRONG(k,L).
+
+For every k,L, the corresponding family of CX-GDMRH(k,L)
+admissions yields KGRH_STRONG_ALL conditionally.
+
+Important distinction:
+  Activating CX-GDMRH closes WX-01B for the Strong KGRH analytic
+  target by direct admission of its exact receiver bound. It does
+  NOT prove that the frozen OZI second-order Ramanujan map
+  generates that bound. The independent OZI source-identification
+  problem remains open if the goal is to derive CX-GDMRH from
+  OZI/UPSF rather than assume it.
+
+10.10A. STRONGER ARITHMETIC RH ALTERNATIVE
+
+A more arithmetic, but stronger, sufficient admission is
+UNIFORM_ADDITIVE_TWIST_RH:
+
+  For every epsilon>0,
+
+    sup_j sup_(X>=2)
+      X^(-1/2-epsilon)
+      |A_(q_j,a_j,L)(X)-r_(k,q_j)(a_j)X|
+        < infinity.
+
+Here A is the full von Mangoldt rational-phase sum in §10.8,
+with the exact progression selector and q_j-coprimality
+restriction.
+
+By BX-05 this gives the centered 5/4 tail estimate and hence
+CX-GDMRH(k,L). This is an RH-strength square-root cancellation
+statement for the selected rational polynomial additive twists.
+It is stronger than the direct local L2 admission and is not
+claimed to follow from ordinary GRH.
+
+10.10B. WHAT DOES NOT SUFFICE
+
+The following inputs alone do not close WX-01B:
+
+  1. Universal Dedekind RH / GRH: zero location only.
+  2. Individual Lindelof bounds for each L(s,chi): they do not
+     control the selected Gauss-weighted cross-character sum.
+  3. Classical Montgomery pair correlation for zeta alone:
+     it does not supply cross-character correlations for the
+     varying family eta*psi.
+  4. Characterwise AHVR bounds with conductor-dependent
+     constants: summation can retain the sqrt(phi(q_j)) loss.
+
+A sufficient Montgomery-style route must control the actual
+Gauss-weighted cross-character pair kernel, equivalently the
+quadratic form b_j^*G_j(U)b_j.
+
+Activation policy:
+  CX-GDMRH is recorded as a candidate only. Do not silently add
+  it to the standing input package or remove WX-01B until the
+  user explicitly selects this conjectural admission.
+
