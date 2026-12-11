@@ -28,7 +28,7 @@ SOURCE STATUS:
   The alternate mixed-HVR Lean source remains separate.
 EVIDENCE:
   Latest corrected KGRH source commit:
-  bf2da61a41076c78385be01feb063366f3c4015c.
+  8756ed321828d97f0aea9ee0e0290863d24b9f99.
   Request 03, source 232ca645101d9b81b4d2208529c16698089b0cef,
   worker leaner-e-02, was observed FINISHED with exit_code=1 in phase
   build. User-supplied request-bound diagnostics identify four Lean
@@ -37,7 +37,9 @@ EVIDENCE:
     * LSeriesSummable wrapper not unfolded after indicator summability;
     * redundant zero-index branch mismatched the real L-series summand;
     * Tendsto missing from imports/scope.
-  The source corrections are committed in bf2da61a41076c78385be01feb063366f3c4015c.
+  The four request-03 source corrections are committed in bf2da61a41076c78385be01feb063366f3c4015c.
+  A further PhaseCollapse identity correction and explicit imports are
+  committed in 8756ed321828d97f0aea9ee0e0290863d24b9f99.
   Corrected request 04:
     SUBMITTED to randogelist/test/main at scheduler commit
     b12970b2f5c85ab586e9561e0aad4cd2c8480a99;
@@ -46,6 +48,9 @@ EVIDENCE:
     target +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts;
     worker leaner-e-02.
   Request 04 QUEUED/RUNNING/FINISHED and its diagnostics are UNKNOWN.
+  Request 04 is bound to bf2da61 and does not include latest source
+  8756ed32. Do not duplicate until request 04 reaches a matching terminal
+  result; no CI/GitHub polling has been performed.
   No native work pass, kernel audit, final certification, database
   admission, or publication is claimed.
 PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS remains unchanged.
@@ -3763,35 +3768,38 @@ Remaining WX endpoints: 1
 
 
 ======================================================================
-37. STATIC A-TIER AUDIT CORRECTION — COMPLEX LOG ORIENTATION
+37. CORRECTION — COMPLEX LOG IDENTITY ORIENTATION
 ======================================================================
 
-A static read of the exact request-03 source commit
-232ca645101d9b81b4d2208529c16698089b0cef identified one reversed
-library identity in PhaseCollapse.lean:
+The exact Mathlib source states:
 
   Complex.ofReal_log (hx : 0 <= x) :
     (Real.log x : ℂ) = Complex.log (x : ℂ).
 
-The source had incorrectly used the symmetry of this equality, while
-the goal was already oriented as
+In PhaseCollapse.lean the goal is:
 
   Complex.log (n : ℂ) = (Real.log (n : ℝ) : ℂ).
 
-The correction removes .symm and uses Complex.ofReal_log directly.
+Therefore the required proof is the symmetry of the Mathlib theorem:
 
-Corrected source commit:
-  3bd25fb4c48d9b9e26b67db3b620c433dd8b1477.
+  (Complex.ofReal_log (Nat.cast_nonneg n)).symm
 
-Execution/evidence boundary:
-  * Request 03 remains immutably bound to 232ca645101d9b81b4d2208529c16698089b0cef.
-  * The corrected source is not compiled by request 03.
-  * Request 03's later state is UNKNOWN; no CI/GitHub polling was done.
-  * Do not dispatch a duplicate until request 03 has a matching terminal result.
-  * The systemd service restart reported active/running by the user, but
-    the pasted journal excerpt did not show a fresh post-restart
-    Connected to GitHub or Listening for Jobs event.
-  * Native compile and kernel audit for corrected source remain UNKNOWN.
+The previous source correction had removed .symm. That was incorrect.
+The current source restores .symm.
+
+Latest source correction:
+  8756ed321828d97f0aea9ee0e0290863d24b9f99.
+
+The same edit explicitly imports:
+  Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+  Mathlib.Data.Rat.Cast.Lemmas
+
+Request 04 remains immutably bound to:
+  bf2da61a41076c78385be01feb063366f3c4015c
+
+It does not compile or verify source 8756ed32. Its later state remains
+UNKNOWN; no CI/GitHub polling was performed. No duplicate is submitted
+until request 04 has a matching terminal result.
 
 This is a source-level correction, not a compilation result.
 
