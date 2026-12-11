@@ -136,10 +136,14 @@ theorem primeSeries_summable
           (y : ℂ) :=
       ArithmeticFunction.LSeriesSummable_vonMangoldt (s := (y : ℂ))
         (show 1 < (y : ℂ).re by simpa using hy)
+    unfold LSeriesSummable at hbase ⊢
     have hprime := hbase.indicator
       {n : ℕ | n.Prime ∧ (n : ZMod L) = 1}
-    simpa [LSeriesSummable, LSeries.term_def, progressionPrimeWeight,
-      ArithmeticFunction.vonMangoldt.residueClass] using hprime
+    convert! hprime
+    ext1 n
+    by_cases hn : n.Prime ∧ (n : ZMod L) = 1
+    · simp [LSeries.term_def, progressionPrimeWeight, hn, hn.1.ne_zero]
+    · simp [LSeries.term_def, progressionPrimeWeight, hn]
   have habsc' :
       LSeries.abscissaOfAbsConv
         (fun n : ℕ => (progressionPrimeWeight L n : ℂ)) < sigma :=
