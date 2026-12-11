@@ -68,12 +68,10 @@ prime logarithmic-derivative series is exactly the untwisted positive
 prime series.
 -/
 theorem kingsPrimeSeries_eq_real_of_rat
-    {k L : ℕ} (H : StrongKGRHSlice k L)
-    (B : KGRHLogDerivativeBridge H)
-    (r : ℚ)
+    {k L : ℕ} (r : ℚ)
     (hr : AttackOnZeta.oddZeta k = (r : ℝ))
     (hqL : r.den ∣ L)
-    (sigma : ℝ) (hsigma : 1 < sigma) :
+    (sigma : ℝ) :
     kingsPrimeSeries k L sigma = Complex.ofReal (primeSeries L sigma) := by
   unfold kingsPrimeSeries primeSeries
   rw [Complex.ofReal_tsum]
