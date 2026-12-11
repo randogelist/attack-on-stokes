@@ -251,3 +251,15 @@ Its algebraic readout requirement is closed on paper and classified
 as BX-08, awaiting Lean verification. This is a newly constructed
 packet, not a claim that an unrelated historical HVR packet has the
 same cell. Its growth estimate remains WX-02 and is open.
+
+11. CX extension for WX-02/WX-03
+
+The detailed conditional package is recorded in
+Zeta7Spine/ZETA7_ANALYTICAL_AX_WX_CX_BX_B_TIER.txt, Sections 11.1--11.7.
+It introduces CX-05 (uniform flat-character mixed HVR energy),
+CX-06 (near-minimal primitive denominator compression), and CX-07
+(the combined subcritical energy/defect alternative). Under CX-01
+(Dirichlet GRH), CX-05 and CX-06 imply zeta(7) irrationality through
+the optimized three-circle obstruction. These assumptions are not
+proved and do not close WX-02/WX-03 as research tasks. The active WX
+count remains five.
