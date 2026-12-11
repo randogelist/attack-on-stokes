@@ -1,5 +1,14 @@
-import Mathlib
 import Mathlib.NumberTheory.LSeries.PrimesInAP
+import Mathlib.NumberTheory.LSeries.Deriv
+import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+import Lean.Elab.Tactic.NormCast
+import Lean.Elab.Tactic.Omega
 import OddZetaConditional
 
 set_option autoImplicit false
