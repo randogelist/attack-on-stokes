@@ -1,6 +1,6 @@
 ZETA7_ANALYTICAL_AX_WX_CX_BX_CLASSIFICATION
 B-TIER INPUT AND ENDPOINT DOSSIER
-Version: 1.5
+Version: 1.6
 Date: 2026-12-11
 Repository: randogelist/attack-on-stokes
 Branch: main
@@ -2096,4 +2096,176 @@ Remaining WX endpoints: 6
 No Lean execution, native worker assignment, kernel verification,
 final certification, database admission, or publication status is
 claimed by this addendum.
+
+16. DIRECT KGRH DIVERGENCE ROUTE — NO PNT-AP ASYMPTOTIC NEEDED
+
+16.1. Exact minimal input for zeta(7)
+
+For the selected target k=3, the weakest sufficient strong-KGRH
+cofinal assumption is
+
+  KGRH_STRONG_COFINAL_3:
+    for every J>=2 there exists j>=J such that
+      K_(3,j!)(s) has a holomorphic zero-free continuation
+      to Re(s)>1/2.
+
+The global KGRH_STRONG_COFINAL assumption from
+ODD_ZETA_SERIOUS_CANDIDATE implies this by specializing k=3.
+The converse is not claimed.
+
+16.2. Phase collapse
+
+Suppose zeta(7)=a/q in lowest terms. Choose j>=max(q,2) from
+KGRH_STRONG_COFINAL_3 and put L=j!. Then q|L. For every prime
+p==1 mod L,
+
+  q | p-1 | p^8(p-1)=Q_3(p),
+
+so
+
+  exp(2*pi*i*(a/q)*Q_3(p))=1.
+
+On the real axis sigma>1, the differentiated Euler-product identity
+therefore gives
+
+  D_(3,L)(sigma)
+    = phi(L) sum_(p prime, p==1 mod L)
+        (log p) p^(-sigma).
+
+All terms are nonnegative.
+
+16.3. CORRECTION: replace PNT-AP asymptotics by nonsummability
+
+The earlier MZ-10 presentation used the fixed-modulus PNT-AP Abelian
+residue limit
+
+  lim_(sigma downarrow 1) (sigma-1)D_(3,L)(sigma)=1.
+
+That route is valid, but stronger than necessary.
+
+Strong KGRH makes K_(3,L) holomorphic and zero-free at s=1.
+Consequently -K'_(3,L)/K_(3,L) is holomorphic near s=1 and is
+bounded on a sufficiently small real interval sigma>1.
+
+Thus there exists C<infinity such that
+
+  phi(L) sum_(p<=X, p==1 mod L)
+      (log p) p^(-sigma) <= C
+
+for every finite cutoff X and every sigma>1 sufficiently close to 1.
+
+For each fixed finite X, continuity of the finite sum at sigma=1
+gives
+
+  phi(L) sum_(p<=X, p==1 mod L) (log p)/p <= C.
+
+The bound is independent of X. Taking the supremum over finite X
+would make the prime logarithmic harmonic series in the class
+1 mod L summable.
+
+But Mathlib already proves the exact contrary statement:
+
+  ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div
+
+from
+
+  Mathlib.NumberTheory.LSeries.PrimesInAP.
+
+At a=1 in ZMod L, this theorem says precisely that
+
+  sum_(p prime, p==1 mod L) (log p)/p
+
+is not summable. Contradiction.
+
+Therefore
+
+  KGRH_STRONG_COFINAL_3
+    ==> Irrational(zeta(7)).
+
+This proof needs neither the PNT-AP asymptotic nor an Abelian residue
+calculation. It uses only:
+  (i) the exact differentiated Euler-product identity;
+  (ii) local boundedness of the logarithmic derivative at s=1;
+  (iii) finite-sum continuity at exponent one; and
+  (iv) Mathlib's existing nonsummability theorem.
+
+No uniformity in L is required. The modulus L is fixed after q is
+chosen.
+
+Important boundary:
+  This simplification applies to the factorial-cofinal route, where
+  q|L makes every phase equal to one. It does not replace the MZ-12
+  local Gauss-sum/PNT-AP argument for the separate 6^t modulus family,
+  where denominator primes outside 2 and 3 need not divide L.
+
+16.4. Formal source readback
+
+The opt-in KGRH source tree is now present:
+
+  attack-on-zeta/ODD_ZETA_SERIOUS_CANDIDATE_KGRH/
+    main.lean
+    Spine/Inputs.lean
+    Spine/PhaseCollapse.lean
+    Spine/ArithmeticContradiction.lean
+
+Lake library:
+  OddZetaSeriousCandidateKGRH
+
+The source exposes:
+  StrongKGRHSlice;
+  KGRHStrongCofinal;
+  KGRHLogDerivativeBridge;
+  rational_value_contradicts_strong_slice;
+  ODD_ZETA_SERIOUS_CANDIDATE_PUBLIC.
+
+A zeta(7)-only public receiver has also been added:
+  ZETA7_KGRH_CONDITIONAL_PUBLIC.
+
+It uses the weaker k=3 assumption
+  KGRHStrongCofinalSeven
+and the corresponding
+  BX10SevenFamily.
+
+The global all-weight theorem remains available separately.
+
+16.5. Remaining formal obligation — BX10
+
+The current Lean source makes the differentiated Euler-product bridge
+explicit as the structure KGRHLogDerivativeBridge. Its fields include:
+
+  realSummable;
+  complexSummable;
+  derivativeAgreement.
+
+The public receivers currently take BX10Family (or BX10SevenFamily)
+as an explicit theorem-provider argument. This is not a second
+conjectural input, but it is not yet internally proved in the source.
+
+The exact remaining analytic formalization is to derive these fields
+from the Euler-product identity on Re(s)>1:
+  - absolute/local uniform convergence of the prime Dirichlet series;
+  - termwise differentiation, with derivative coefficient log p;
+  - derivative of exp(F) and cancellation of K in -K'/K;
+  - real-axis identification with the positive prime series after
+    the rational phase collapse.
+
+Until BX10 is constructed or imported from a matching certified
+theorem, the current public declaration is a SOFT conditional
+receiver with an explicit theorem-provider argument, not yet a
+one-CX public theorem.
+
+16.6. Evidence boundary
+
+The source files and Lake registration have been read back from main.
+No Lean/Lake execution, native worker assignment, compiler request,
+kernel audit, final certification, database admission or publication
+has been performed for this KGRH target.
+
+Active WX parents remain:
+  WX-02, WX-03, WX-05, WX-06, WX-09, WX-10.
+
+The direct KGRH route bypasses these research endpoints for the
+conditional zeta(7) conclusion; it does not prove or reclassify them.
+
+Remaining WX endpoints: 6
 
