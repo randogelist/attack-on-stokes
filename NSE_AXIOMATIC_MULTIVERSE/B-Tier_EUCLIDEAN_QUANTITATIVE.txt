@@ -1,0 +1,399 @@
+NSE_AXIOMATIC_MULTIVERSE
+B-TIER SUPPLEMENT 02 — EUCLIDEAN QUANTITATIVE ARITHMETIC AND SCB JUNCTION
+2026-12-11 | main | on-paper derivation; not Lean-certified
+
+MASTER THEOREM: NAM30 — EUCLIDEAN_ARITHMETIC_COMPRESSION_H1_3D
+There exists a primitive recursive predicate W(m,M,c) such that
+unforced global H^1 mild well-posedness on R^3 is equivalent to
+  forall positive integers m exists positive integer M
+     forall natural numbers c, W(m,M,c)=0.
+The complement is equivalent to
+  exists m forall M exists c, W(m,M,c)=1.
+This is a Pi^0_3 upper classification; no hardness, optimality,
+independence, global regularity, or actual singularity is established.
+
+The scope is normalized viscosity 1 and the ordinary strong/mild
+H^1 global well-posedness problem. It is not automatically equivalent
+to the weaker Schwartz-initial-data problem or to a solution class
+requiring Schwartz decay of the velocity at later times. The all-
+dimensional periodic Pi^0_2 result is retained without modification.
+The frozen fixed-law MMSM goal is unchanged.
+
+Dependencies:
+NSE_AXIOMATIC_MULTIVERSE/B-Tier.txt
+  commit 1d365e74379371d055d598c2668b8a2435a979d3;
+NSE_AXIOMATIC_MULTIVERSE/B-Tier_LOW_BASIS.txt
+  commit 220fb699464c267497e09e409504b81726db0742.
+A_TIER/DIMENSION_DOMAIN_ASSEMBLY_IDENTITIES.md, section 12, leaves
+both directed unforced ordinary domain transfers open.
+
+External analytical theorem:
+T. Tao, Localisation and compactness properties of the Navier-Stokes
+global regularity problem, Analysis & PDE 6 (2013), 25–107,
+https://arxiv.org/abs/1108.1165, arXiv v4 PDF pp. 9–11,
+Theorem 1.20(vi) and Conjectures 1.13, 1.15, 1.16, 1.17.
+Theorem 1.20(vi) proves equivalence of these conjectures, not their
+truth. Section 14 establishes the homogeneous qualitative/
+quantitative equivalence using concentration compactness.
+Lemma 5.5 and local H^1 theory supply higher Sobolev regularity on
+strictly positive compact time intervals of mild H^1 solutions.
+The forced domain implications in Theorem 1.20(iii) must not be
+used as an equivalence of the two unforced domain statements.
+
+1. NAM28 — EUCLIDEAN_QUANTITATIVE_JUNCTION
+
+Fix n=3 for the master regularity equivalence; the local certificate
+construction in sections 2–5 works in every finite n>=2.
+Use the Fourier normalization
+  hat f(xi)=(2*pi)^(-n) integral f(x) exp(-i*x dot xi) dx,
+  f(x)=integral hat f(xi) exp(i*x dot xi) dxi.
+The norm ||f||_r^2=integral (1+|xi|^2)^r |hat f(xi)|^2 dxi
+is a constant rescaling of the conventional H^r norm. The existence
+of norm-budget bounds is unchanged by that constant. Use the same
+rescaled L^2 inner product throughout. Product Fourier transforms
+are convolutions without extra factors.
+
+Let X=intersection over integer r>=0 of H^r_sigma(R^3), real
+solenoidal fields, and T_*(a) the strong lifespan for a in X.
+For integers m,M>=1 define the strict excursion proposition
+  Exc(m,M):
+    exists a in X, exists real t,
+      ||a||_1<m, 0<t<m, t<T_*(a), ||u_a(t)||_1>M.
+One may choose t rational by continuity and strict inequalities.
+
+Let R_E mean global unforced H^1 mild well-posedness, in the
+normalized pressure and finite-energy mild class of Tao 1.15.
+Then
+  R_E <=> forall m exists M, not Exc(m,M).                  (A)
+
+Forward: apply Tao 1.20(vi), specifically the implication from 1.15
+to the local a priori bound of 1.16, with norm and horizon budgets
+strictly larger than m, allowing for the constant Fourier
+normalization. A sufficiently large integer M works.
+For precision, one may also derive the bound first on smooth
+segments, then use uniqueness; all X segments are in the class.
+
+Reverse: if an H^1 mild solution has a finite maximal lifetime,
+the local H^1 continuation theorem forces its H^1 norm to become
+unbounded near the endpoint. At any positive preterminal time h
+the datum u(h) belongs to X by the positive-time smoothing theory.
+The remaining solution is the same maximal solution by autonomy
+and uniqueness. Choose an integer m exceeding both ||u(h)||_1 and
+the remaining lifetime. Arbitrarily large M are then exceeded at
+preterminal times <m. This contradicts the right side of (A).
+Equivalently one can use the full quantitative equivalence, first
+transferring a bound for X data to all smooth H^1 segments by
+positive-time shifts and strict slack in the norm and time budgets.
+There is no uniform H^s bound on the full Euclidean H^(s+1) ball
+derived merely by compactness.
+
+2. NAM29 — RATIONAL EUCLIDEAN APPROXIMATE TRAJECTORIES
+
+Fix integer n>=2, s=n+2. Set
+  P(xi)=I-xi xi^T/|xi|^2 for xi!=0; arbitrary contraction at xi=0.
+Let D be the rational vector space of finite linear combinations
+of Fourier functions of the form
+  P(xi) v 1_Q(xi),
+where v is a complex rational n-vector and Q is a bounded rational
+axis-parallel box with positive distance from zero. Require the
+reality symmetry hat f(-xi)=conj(hat f(xi)), enforced by averaging
+with reflected conjugates. Overlaps are allowed and summed.
+The finite data encode boxes, coefficients and symmetry operations;
+all resulting fields are divergence-free and lie in every H^r.
+They need not be Schwartz in physical space. D is dense in real
+solenoidal H^r for every finite r>=0: truncate away large
+frequencies and a small origin ball, approximate by rational box
+step functions, then apply P and impose symmetry. These are
+contractions on the weighted L^2 spaces.
+
+Use time-polynomial trajectories
+  U(t)=sum_{j=0}^d t^j U_j,  U_j in D,
+on rational [0,h], h>0. The projected residual is
+  F_U=partial_t U - Delta U + P div(U tensor U).
+Fourier differentiation is multiplication by i xi and Delta by
+-|xi|^2. The support of the convolution is the full sum of the
+two original supports, including frequencies near zero. No
+projection onto the original finite trial space is substituted.
+
+3. EFFECTIVE RESIDUAL AND NORM VERIFICATION
+
+The norm and residual coefficient inner products are computable
+real numbers, uniformly in the finite trajectory data, n and the
+integer Sobolev exponent. The following explicit approximation
+scheme is sufficient.
+
+For each projected box term, bound |xi| above and below by rational
+numbers (box endpoints and the supplied positive distance from zero).
+P is a rational smooth function on that compact set, with computable
+derivative bounds. Subdivide into rational boxes to approximate
+P(xi)v uniformly there by rational step functions. Reflection,
+sums and multiplication by xi or |xi|^2 are treated similarly.
+All resulting errors in weighted L^1 or L^2 are explicitly bounded
+using box volumes and the support radius. The Fourier weights
+(1+|xi|^2)^r are polynomials for the integer exponents used here.
+
+For convolutions, the convolution of two rational box indicators is
+the product of the lengths of overlapping one-dimensional intervals.
+It is a compactly supported, piecewise polynomial function with
+rational coefficients on a finite rational subdivision. Hence the
+step-function convolution and its weighted integrals can be
+computed or enclosed by rational operations. Approximation errors
+are bounded by Young's inequality, for example
+  ||f*g - f0*g0||_2 <= ||f-f0||_1 ||g||_2
+                         + ||f0||_2 ||g-g0||_1.
+On fixed bounded supports, weighted norms are controlled by an
+explicit support-dependent multiple of the unweighted norms.
+For the final Leray multiplier after convolution, on the small
+cube around xi=0 use the contraction bound and the uniform L^infty
+bound from convolution (Cauchy-Schwarz), and bound the L^2 error
+by the square root of the cube volume. On the remaining bounded
+support the multiplier is rational smooth with explicit derivative
+bounds, so rational subdivisions give arbitrary precision. Multiplying
+by i xi preserves effective compact support. The same procedure
+handles all finite time-polynomial coefficients.
+
+Thus for each pair of residual or trajectory coefficient vectors we
+can approximate the corresponding weighted L^2 inner product to any
+requested rational tolerance. Squared H^r norms in time are finite
+polynomials with computable real coefficients. To semidecide a strict
+uniform upper bound on [0,h], approximate all coefficients by rational
+intervals and subdivide time. On each subinterval use the shifted
+polynomial coefficient remainder estimate from the periodic verifier.
+The resulting rational upper enclosures converge uniformly to the
+true supremum as precision and subdivisions increase. A strict true
+bound is therefore accepted eventually; a false strict bound cannot
+be accepted. Pointwise strict norm upper and lower bounds at rational
+times are likewise semidecidable by rational enclosures.
+
+All numerical claims are to be checked by the mathematical interval
+scheme, not by floating-point confidence, sampling alone, or a numerical
+PDE solver. The semidecision procedure is specified on paper; no
+numerical implementation or test has been executed.
+
+4. EXPLICIT SOBOLEV STABILITY
+
+Set
+  B=2^s(2^n+2*4^n).
+The H^s product estimate with constant B follows from the same
+weighted Fourier convolution inequality as in the periodic derivation,
+using
+  integral (1+|xi|^2)^(-s) dxi <= 2^n+2*4^n.
+Indeed the inner cube has volume 2^n; the shell
+j<=||xi||_infinity<j+1, j>=1, has volume <=(4j)^n and
+weight <=j^(-2s). Sum by integral comparison. Euclidean vector and
+tensor norms are handled by triangle and Cauchy-Schwarz inequalities.
+Also ||P div F||_(s-1)<=||F||_s.
+
+Suppose ||U||_s<R and ||F_U||_(s-1)<delta on [0,h], R a positive
+integer and delta a positive rational. Let u be the exact strong
+solution with a=U(0), w=u-U, y=||w||_s^2 and A=||w||_(s+1).
+The error equation is
+  w_t=Delta w-P div(U tensor w+w tensor U+w tensor w)-F_U .
+The Euclidean inhomogeneous norm gives exactly
+  ||grad w||_s^2=A^2-y.
+Consequently
+  y' <= -2 A^2+2y +2 A D,
+  D=B(2R+sqrt(y))*sqrt(y)+delta.
+For y<=1,
+  y' <= 2y+D^2 <= L y+2 delta^2,
+  L=2+2 B^2(2R+1)^2.
+Since y(0)=0,
+  y(t)<=exp(Lt)*2t delta^2
+as long as y<=1. Given dyadic 0<eta<=1, require
+  4^ceil(Lh)*2h delta^2 < eta^2 .                           (B)
+Then the first-exit bootstrap bounds y strictly below eta^2 until h,
+and the continuation alternative gives strong existence beyond h.
+The H^s norm of u is at most R+1 on [0,h].
+This argument is valid for local high-Sobolev theory in all finite
+dimensions. It does not require the H^1 theory in higher dimensions.
+
+5. THE FINITE EXCURSION VERIFIER AND ITS EQUIVALENCE
+
+For given positive integers m,M, enumerate finite data consisting of
+a rational h in (0,m), a trajectory U, integer R, positive rational
+delta and dyadic eta in (0,1]. Check (B) by exact rational arithmetic.
+Use the semidecision tests of section 3 to verify all strict bounds:
+  ||U(0)||_1 < m,
+  sup_[0,h] ||U||_s < R,
+  sup_[0,h] ||F_U||_(s-1) < delta,
+  ||U(h)||_1 > M+eta.
+Dovetail candidates and precision levels. A successful candidate is a
+finite certified excursion: section 4 gives u from a=U(0) and
+||u(h)-U(h)||_1<=||u(h)-U(h)||_s<eta. Therefore ||u(h)||_1>M.
+The initial a belongs to X and is real and divergence-free.
+The candidate may be physically very expensive to find; no complexity
+or efficiency promise is made.
+
+For completeness suppose Exc(m,M). Use rational h with the
+strict excursion property for the supplied solution. Smooth X
+initial data give a solution in C([0,h],H^(s+1)) intersect
+C^1([0,h],H^(s-1)), by persistence of higher regularity and the equation.
+Choose R strictly above its H^s maximum, choose eta small relative to
+the positive terminal norm margin, and choose delta sufficiently small
+for (B). Approximate the time derivative in C([0,h],H^(s+1))
+using a sufficiently high regularity of the exact trajectory (X
+data permit every fixed order) and integrate, with an initial
+approximation in D. Equivalently approximate the finite-dimensional
+time coefficient functions in C^1 after a finite spatial approximation.
+Density of D and polynomial approximation of Banach-valued continuous
+functions on a compact interval give time polynomials with coefficients
+in D converging in C_t H^(s+1) and C^1_t H^(s-1). For an explicit
+justification, approximate the continuous derivative by a piecewise
+linear finite combination of sampled values, approximate those by
+D elements, approximate the scalar piecewise linear coefficients by
+rational polynomials, and integrate. All constraints are linear and
+preserved by this construction. The nonlinear residual converges in
+C_t H^(s-1) by the algebra estimate. Thus approximate trajectories
+eventually satisfy every strict inequality in the verifier. Their
+initial values need not equal the original a, only approximate it
+closely enough that the strict initial norm bound is retained.
+All semidecision tests then terminate with acceptance.
+
+We have proved the equivalence between Exc(m,M) and the existence
+of finite successful computation of the enumerating procedure. Choose
+a fixed deterministic Turing machine implementing the stated
+semidecision algorithm (or encode its finite instruction trace).
+Let W(n,m,M,c)=1 exactly when c encodes a valid accepting computation
+trace on the indicated inputs. Finite trace validation is primitive
+recursive by standard coding of machine configurations, instructions
+and bounded list scans. This supplies a primitive recursive predicate
+without an oracle for real comparison; only successful strict bound
+enclosures are accepted. For n=3 suppress the n index:
+  Exc(m,M) <=> exists c, W(m,M,c)=1.                        (C)
+
+6. NAM30 — EUCLIDEAN_ARITHMETIC_COMPRESSION_H1_3D
+
+Combining (A) and (C) yields
+  R_E <=> forall m exists M forall c, W(m,M,c)=0;
+  not R_E <=> exists m forall M exists c, W(m,M,c)=1.
+All budgets range over positive integers and c over natural numbers.
+These are Pi^0_3 and Sigma^0_3 upper classifications respectively.
+For fixed m, an oracle 0'' can decide whether there is some uniform
+M excluding all excursions, since that is a Sigma^0_2 sentence.
+An oracle 0''' suffices for the uniform all-m assertion. These are
+upper bounds and do not claim reductions in the reverse direction.
+The finite excursion predicate and certificates are valid for all
+finite n>=2 with high-Sobolev solutions. The equivalence (A) used here
+is the specifically three-dimensional H^1 theorem; do not extend
+the all-dimensional global equivalence by analogy.
+
+Unlike the periodic Pi^0_2 form, no compactness of the entire
+Euclidean Sobolev ball or finite cover by successful solution
+certificates is asserted. The extra universal quantifier rules
+out every finite witness of a norm excursion.
+The different upper classifications do not prove that periodic
+and Euclidean regularity have different truth values, nor that
+their minimal logical complexities differ.
+
+7. NAM31 — EUCLIDEAN_INTEGRATED_COMMUTATOR_OBSTRUCTION
+
+For any smooth H^infty unforced segment let A=-Delta and
+C(u)v=P((u dot grad)v) on real solenoidal fields. C is skew
+on its smooth domain by incompressibility and integration by parts.
+Let E=1/2 ||grad u||_0^2. With the chosen normalized inner product,
+  D=E'=-||Au||_0^2 - (1/2)<u,[A,C(u)]u>.
+The formula follows by differentiating E and using self-adjointness
+of A and skewness of C, so <u,[A,C]u>=2<Au,Cu>.
+All displayed pairings are justified for H^infty data and smooth
+finite-energy segments; integration by parts follows by density.
+
+For a fixed rational e_*>0 put V(t)=e_*/(e_*+E(t)).
+Then
+  -V'(t)=e_* D(t)/(e_*+E(t))^2 = F(t).
+Define a family supremum for one norm and time budget:
+  J_E(m)=sup over a in X with ||a||_1<m,
+             0<=t<m and t<T_*(a)
+             of [1 - V_a(t)/V_a(0)]
+        =sup of [1/V_a(0) integral_0^t F_a(s) ds].
+The t=0 option gives nonnegativity; each expression is <1, so
+0<=J_E(m)<=1. Because E(0)<m^2/2,
+  J_E(m)=1 iff E_a(t) is unbounded on this family.
+Proof: if E<=K then V(t)/V(0) >= e_*/(e_*+K)>0.
+If E is unbounded then along a sequence with E(t)->infinity,
+V(t)/V(0)<=(e_*+m^2/2)/(e_*+E(t))->0.
+The L^2 energy inequality gives ||u(t)||_0<=||a||_0<m,
+so unbounded E is equivalent to unbounded H^1 terminal norm.
+
+For n=3, using (A), this proves the exact integrated obstruction
+equivalence
+  not R_E <=> exists m, J_E(m)=1
+          <=> exists m forall M exists c W(m,M,c)=1.
+Its dual is
+  R_E <=> forall m, J_E(m)<1.
+This is a norm-budget family version of the accumulated SCB
+compression functional; it is not the selected pointwise SCB
+lower inequality. Different excursion certificates may refer to
+different data. A common actual singular datum follows at the
+qualitative level from the 3D global equivalence, not from a
+false interchange of exists a and forall M. No actual singular
+datum, persistent quadratic lower bound, or implication from
+Ramanujan is supplied by this equivalence. Stronger SCB/IND
+admissions require their own hypotheses and transfer arguments.
+
+8. NAM32 — DOMAIN_MULTIVERSE_RIGIDITY
+
+The periodic Pi^0_2 sentence and Euclidean H^1 3D Pi^0_3 sentence
+are both arithmetic. Therefore any two models of ZFC with the
+same arithmetic structure assign the same truth value to each of
+them, assuming their ZFC derivations as above. In particular
+omega-standard models cannot disagree on either. This remains
+true even if the two domain statements have different actual truth
+values. Their unconditional equivalence is not established by this
+observation. If an exact ZFC equivalence of these specific
+periodic and Euclidean solution classes were proved, the Euclidean
+statement would also have the periodic Pi^0_2 representative.
+
+There is an asymmetry relative to NAM18. Write Phi_E for the
+Euclidean arithmetic sentence. If Phi_E is standard-false then
+there is a standard m0 for which every standard M has a finite
+excursion witness. ZFC proves every individual standard rejection
+of the proposed uniform bound at m0, while ZFC+Phi_E asserts
+existence of such a bound. Thus ZFC+Phi_E is omega-inconsistent,
+and any model of it must use a nonstandard M at m0.
+If Phi_E is standard-true, a model of ZFC+not Phi_E must either
+use a nonstandard bad m, or at a standard bad m it must supply
+nonstandard accepting traces at genuine standard uniform bounds.
+The latter statement follows because at such an actual uniform
+bound all standard c are rejected by the verifier. We do not
+infer omega-inconsistency of the negative extension in the
+standard-true Pi^0_3 case: the necessary individual true
+Sigma^0_2 bound-existence statements need not be ZFC-provable.
+NAM18's two-sided omega-consistency exclusion was proved using
+the lower periodic Pi^0_2 structure and is not simply transported.
+Full arithmetic soundness would preclude either false extension,
+but ordinary consistency does not settle truth or independence.
+
+9. ENDPOINT REGISTER
+
+NAM28 EUCLIDEAN_QUANTITATIVE_JUNCTION
+  established external qualitative/quantitative equivalence, R^3 H^1.
+NAM29 FINITE_NORM_EXCURSION_CERTIFICATE
+  explicit on-paper semidecision and finite primitive recursive trace.
+NAM30 EUCLIDEAN_ARITHMETIC_COMPRESSION_H1_3D
+  master B-Tier equivalence, Pi^0_3 upper bound.
+NAM31 EUCLIDEAN_INTEGRATED_COMMUTATOR_OBSTRUCTION
+  exact equivalence with a family supremum, not pointwise SCB.
+NAM32 DOMAIN_MULTIVERSE_RIGIDITY
+  arithmetic absoluteness and conditional model consequences.
+
+Remaining: unforced periodic/Euclidean two-way transfer for the
+same class; all-dimensional Euclidean qualitative/quantitative
+equivalence; Euclidean low-basis singularity realization for an
+appropriate smooth datum class; consistency of opposing
+analytical admissions; independence. The localized compact-sector
+and Schwartz-data distinctions remain open. No fixed Gaussian
+measure-one estimate or selected-GGH null-gap result is obtained.
+
+The source is an on-paper B-Tier derivation dependent on standard
+local theory, Tao 1.20(vi), classical effective rational
+approximation, and coding of finite computation traces.
+Neither literature novelty nor minimal arithmetic complexity is
+claimed. The exact semidecision program and formal proofs have
+not been implemented or kernel-certified.
+
+Source publication to the existing private main branch only.
+Observed provider reference 286f544daf68c3dbb0aba5f3493f105d92157d78,
+active NOTE-0051 read. No provider-pin adoption, project-goal
+change, remote worker assignment, compile submission, assistant
+local Lean/Lake/kernel run, explicit hashing, CI polling,
+certification, database admission, or theorem-binary publication.
