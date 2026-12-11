@@ -4004,6 +4004,17 @@ Completion distinction:
 
 No Literature Axiom or CX is promoted to an unconditional theorem.
 
+For the active direct conditional target
+  LAX-RH01 + LAX-GDMRH-ALL + CX-AHVR01 + CX-AHVRPNT01
+    ==> KGRH_STRONG_ALL,
+the selected GDMRH Literature Axiom bypasses WX-01B.
+This conditional target has zero remaining WX endpoints and
+is A-Tierability ready on paper; native Lean formalization
+and verification remain pending.
+
+The separate stronger target of deriving LAX-GDMRH from
+LAX-RH01 and the other AHVR/OZI inputs retains WX-01B.
+
 
 ======================================================================
 39. STATIC IMPORT AUDIT — COMPLEX TSUM AND FINITE-SUM CONTINUITY
