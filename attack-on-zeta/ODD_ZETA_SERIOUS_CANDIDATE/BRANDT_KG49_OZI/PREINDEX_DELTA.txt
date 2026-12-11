@@ -1,0 +1,85 @@
+ODD ZETA — PREINDEX DELTA
+BRANDT / KG49 / KG50 / OZI
+Date: 11 December 2026
+
+OZF-BX-OS18-AW
+Name: BRANDT_HECKE_KG50_PHASE_PAIR_GRAM_IDENTITY
+Statement:
+    For the fixed Hecke embedding J with columns g_+,g_-,
+    and v_P=(chi_P,1), v_j=(chi_j,1),
+      det Gram(Jv_P,Jv_j)
+        =det(J*J)|exp(2*pi*iQ_j(p)Z_k)-1|^2.
+    Prime-resolved direct-sum norm equals det(J*J)Delta.
+Lean candidates:
+    brandt_pair_gram_matrix_positive
+    kg50_pointwise_phase_quotient
+    minimal_plus_seed_phase_frame_determinant
+    brandt_kg50_phase_pair_gram_identity
+Status: CLOSED-PAPER / LEAN-PENDING.
+
+OZF-BX-OS18-AX
+Name: DENOMINATOR_CLEARED_MATCHED_ANCHOR_PHASE_BRANDT_TRANSFER
+Statement:
+    If (7/32)4^(-n)<|ell_n|<(25/32)4^(-n),
+    q_n clears the rational coefficients, and q_n4^(-n)->0,
+    then the q_n-scaled phase difference satisfies
+      (7/8)q_n4^(-n)<|phase difference|
+        <(25*pi/16)q_n4^(-n).
+    Rationality makes b q_n ell_n a nonzero integer tending
+    to zero.
+Lean candidates:
+    denominator_cleared_matched_anchor_phase_identity
+    sine_gap_with_variable_denominator
+    brandt_residual_denominator_compensation
+    matched_anchor_rationality_contradiction
+Status: CLOSED-PAPER conditional on GP07 and the denominator ledger.
+
+OZF-BX-OS18-AY
+Name: INVERSE_KINGS_PHASE_JET_TO_BRANDT_GRAM
+Statement:
+    A prime-resolved phase exponent of known bidegree is
+    reconstructed by KG49 integer finite-difference powers.
+    Multiplication by conjugate(chi_j) yields the target phase;
+    the fixed Brandt Gram identity then applies.
+Lean candidates:
+    inverse_kings_phase_jet_integer_weights
+    inverse_kings_phase_jet_character_product
+    brandt_inverse_kings_phase_gram_identity
+Status: CLOSED-PAPER conditional on polynomiality, common
+prime/conductor indexing and normalization.
+
+CORRECTION
+----------
+The unscaled matched-anchor phase formula requires integral A_n.
+For rational A_n use the common clearing q_n and q_n-scaled
+phases. The q_n=1 formula is the integral special case.
+
+ACTIVE WX
+---------
+GP10: unbounded successful matched-anchor depths.
+KG52: PLUS-side phase provider.
+KG53-AGG: phase-resolved analytic aggregate transfer.
+KG55.1-.5: code polynomiality, common indexing, analytic
+transfer, denominator and exponent-height bounds.
+OS07: exact OZI H_2 source identification.
+CAR03: determinant-line / projector denominator ledger.
+KGRH-to-Plucker transfer if Route C is used.
+
+OPTIONAL CX
+-----------
+CX-KGRH-PLUS-SEED-PAIR-TRANSVERSALITY(k,j):
+positive cofinal lower bound for the prime-resolved
+PLUS/seed exterior-square energy on unbounded factorial
+conductors. This is target-strength and is not inferred from
+ordinary seed KGRH or universal Dedekind RH.
+
+COUNTS / EVIDENCE
+-----------------
+TG05 BX children: 4.
+OS18 BX children: 50.
+Total paper-level BX children: 54.
+Active top-level leaf WX endpoints: 9.
+Parent WX endpoints closed: 0 of 2.
+Native Lean passes: 0.
+A-Tierability ready: NO.
+Final certification: NOT CLAIMED.
