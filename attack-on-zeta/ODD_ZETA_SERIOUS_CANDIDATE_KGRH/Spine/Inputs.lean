@@ -36,21 +36,22 @@ def kingsPhase (k n : ℕ) : ℂ :=
 def kingsEulerCoeff (k L n : ℕ) : ℂ :=
   if n.Prime ∧ (n : ZMod L) = 1 then kingsPhase k n else 0
 
-/-- The prime von-Mangoldt weight in the residue class 1 modulo L. -/
+/-- The prime von-Mangoldt weight in the residue class 1 modulo L.
+The conjunction is the canonical support representation used by the
+L-series summability proof. -/
 def progressionPrimeWeight (L n : ℕ) : ℝ :=
-  if n.Prime then
-    ArithmeticFunction.vonMangoldt.residueClass (1 : ZMod L) n
+  if n.Prime ∧ (n : ZMod L) = 1 then
+    ArithmeticFunction.vonMangoldt n
   else 0
 
 
 /-- The progression prime weights are nonnegative. -/
 theorem progressionPrimeWeight_nonneg (L n : ℕ) :
     0 ≤ progressionPrimeWeight L n := by
-  by_cases hn : n.Prime
-  · simp only [progressionPrimeWeight, if_pos hn]
-    exact ArithmeticFunction.vonMangoldt.residueClass_nonneg
-      (1 : ZMod L) n
-  · simp [progressionPrimeWeight, hn]
+  by_cases h : n.Prime ∧ (n : ZMod L) = 1
+  · simp only [progressionPrimeWeight, if_pos h]
+    exact ArithmeticFunction.vonMangoldt_nonneg
+  · simp [progressionPrimeWeight, h]
 
 /-- Real prime Dirichlet term. The progression weight vanishes at zero. -/
 def primeTerm (L n : ℕ) (sigma : ℝ) : ℝ :=
@@ -151,13 +152,36 @@ theorem primeSeries_summable
 This is the existing Mathlib theorem on the von-Mangoldt function in an
 invertible residue class, specialized to the unit class 1 modulo L.
 -/
+theorem progressionPrimeWeight_eq_prime_residueClass
+    (L n : ℕ) :
+    progressionPrimeWeight L n =
+      if n.Prime then
+        ArithmeticFunction.vonMangoldt.residueClass (1 : ZMod L) n
+      else 0 := by
+  by_cases hp : n.Prime <;> by_cases hc : (n : ZMod L) = 1
+  · simp [progressionPrimeWeight, ArithmeticFunction.vonMangoldt.residueClass, hp, hc]
+  · simp [progressionPrimeWeight, ArithmeticFunction.vonMangoldt.residueClass, hp, hc]
+  · simp [progressionPrimeWeight, hp, hc]
+  · simp [progressionPrimeWeight, hp, hc]
+
+/-- The prime progression weight has the nonsummability supplied by
+Mathlib's prime-restricted von-Mangoldt theorem. -/
 theorem progressionPrimeWeights_notSummable (L : ℕ) (hL : 2 ≤ L) :
     ¬ Summable (fun n : ℕ =>
       progressionPrimeWeight L n / (n : ℝ)) := by
   letI : NeZero L := ⟨by omega⟩
-  simpa [progressionPrimeWeight] using
-    (ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div
-      (a := (1 : ZMod L)) isUnit_one)
+  have hnot :=
+    ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div
+      (a := (1 : ZMod L)) isUnit_one
+  have heq :
+      (fun n : ℕ => progressionPrimeWeight L n / (n : ℝ)) =
+        (fun n : ℕ =>
+          (if n.Prime then
+            ArithmeticFunction.vonMangoldt.residueClass (1 : ZMod L) n
+          else 0) / (n : ℝ)) := by
+    funext n
+    rw [progressionPrimeWeight_eq_prime_residueClass]
+  simpa only [heq] using hnot
 
 /-- The exponent-one finite partial sums in the progression diverge. -/
 theorem progressionPrimePartialSums_tendsto_atTop
