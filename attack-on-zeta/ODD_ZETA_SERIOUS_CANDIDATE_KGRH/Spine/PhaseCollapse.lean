@@ -65,24 +65,49 @@ theorem phase_one_on_progression
 
 /--
 On a rational odd-zeta value whose denominator divides L, the twisted
-prime logarithmic-derivative series is exactly the untwisted positive
-prime series.
+prime logarithmic-derivative L-series is exactly the untwisted positive
+prime series on the real axis.
 -/
 theorem kingsPrimeSeries_eq_real_of_rat
     {k L : ℕ} (hL : 2 ≤ L) (r : ℚ)
     (hr : AttackOnZeta.oddZeta k = (r : ℝ))
     (hqL : r.den ∣ L)
     (sigma : ℝ) :
-    kingsPrimeSeries k L sigma = Complex.ofReal (primeSeries L sigma) := by
+    kingsPrimeSeries k L (sigma : ℂ) =
+      Complex.ofReal (primeSeries L sigma) := by
+  letI : NeZero L := ⟨by omega⟩
   unfold kingsPrimeSeries primeSeries
   rw [Complex.ofReal_tsum]
   apply tsum_congr
   intro n
   by_cases hn0 : n = 0
-  · simp [kingsPrimeTerm, primeTerm, hn0]
-  · by_cases hweight : progressionPrimeWeight L n = 0
-    · simp [kingsPrimeTerm, primeTerm, hn0, hweight]
-    · have hphase := phase_one_on_progression k L n hL r hr hqL hweight
-      simp [kingsPrimeTerm, primeTerm, hn0, hphase]
+  · simp [LSeries.term_def, kingsPrimeCoeff, LSeries.logMul,
+      kingsEulerCoeff, primeTerm, hn0]
+  · by_cases hprime : n.Prime
+    · by_cases hclass : (n : ZMod L) = 1
+      · have hphase :
+            kingsPhase k n = 1 :=
+          phase_one_on_progression k L n hL r hr hqL (by
+            simp [progressionPrimeWeight, hprime, hclass,
+              ArithmeticFunction.vonMangoldt.residueClass])
+        have hlog : Complex.log (n : ℂ) = (Real.log (n : ℝ) : ℂ) :=
+          Complex.ofReal_log (Nat.cast_nonneg n)
+        have hvm :
+            ArithmeticFunction.vonMangoldt n = Real.log (n : ℝ) :=
+          ArithmeticFunction.vonMangoldt_apply_prime hprime
+        have hres :
+            ArithmeticFunction.vonMangoldt.residueClass (1 : ZMod L) n =
+              ArithmeticFunction.vonMangoldt n := by
+          simp [ArithmeticFunction.vonMangoldt.residueClass, hclass]
+        simp [LSeries.term_def, kingsPrimeCoeff, LSeries.logMul,
+          kingsEulerCoeff, progressionPrimeWeight, primeTerm, hn0,
+          hprime, hclass, hphase, hlog, hvm, hres,
+          Complex.ofReal_cpow (Nat.cast_nonneg n)]
+      · simp [LSeries.term_def, kingsPrimeCoeff, LSeries.logMul,
+          kingsEulerCoeff, progressionPrimeWeight, primeTerm, hn0,
+          hprime, hclass, ArithmeticFunction.vonMangoldt.residueClass]
+    · simp [LSeries.term_def, kingsPrimeCoeff, LSeries.logMul,
+        kingsEulerCoeff, progressionPrimeWeight, primeTerm, hn0,
+        hprime]
 
 end AttackOnZetaSeriousCandidateKGRH
