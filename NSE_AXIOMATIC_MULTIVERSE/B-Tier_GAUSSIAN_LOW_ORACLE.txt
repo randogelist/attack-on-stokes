@@ -1,0 +1,572 @@
+NSE_AXIOMATIC_MULTIVERSE
+B-TIER SUPPLEMENT 07 — GAUSSIAN COMPACT EXHAUSTION, LOW VISCOSITY
+AND QUANTITATIVE HORIZON REDUCTION
+2026-12-11 | main | on-paper derivation; not Lean-certified
+
+MASTER TARGET: NAM64 — LOW_VISCOSITY_QUANTUM_EXCLUSION
+
+Use the physical regularity class and fixed effective probability
+law interface of NAM57. There exists one fixed low binary DNC oracle A,
+independent of dimension, domain, viscosity, horizon, and law algorithm,
+such that
+
+  forall d>=2, Omega, real nu>0,
+      mu_(d,Omega)(Reg_(d,Omega,nu))=1
+  <=>
+  forall d>=2, Omega, positive nu with an A-computable real name,
+      mu_(d,Omega)(Reg_(d,Omega,nu))=1.                      (MASTER)
+
+The law family is fixed before viscosity and all other budgets.
+Its H^(d+2) pushforwards must be uniformly computable.
+A is the very same oracle of NAM24/26/38/44. In particular A<=_T 0',
+and A' is Turing equivalent to 0'. There is no ordinary computable
+enumeration of all valid total oracle names asserted here.
+
+For the explicit Gaussian candidate of NAM59, a positive physical
+defect additionally admits a joint low viscosity and low smooth
+singular datum which is Martin-Lof random for the (ordinary, unrelativized)
+fixed law. This conditional witness theorem is stronger than merely
+selecting a low viscosity. No singularity or positive defect is proved.
+
+A further unconditional quantitative result for that Gaussian candidate
+is a large-viscosity upper bound on the physical exceptional mass in every
+finite dimension, and in dimension three an effective uniform horizon
+truncation bound on compact viscosity intervals. These do not imply
+zero defect at any fixed viscosity in an unresolved dimension.
+
+SOURCE AND INTERFACE RECORD
+
+B-Tier_LOW_BASIS.txt
+  @ 220fb699464c267497e09e409504b81726db0742
+B-Tier_EUCLIDEAN_COMPACT_CORE.txt
+  @ 2056003c47c251a974ba60074102eef066f93005
+B-Tier_QUANTUM_EXCLUSION_ARITHMETIC.txt
+  @ 60df43b53be56e46283efb6a4f136dd06338c388
+
+The parent NAM57 supplies the effectively open joint regularity
+relation; NAM58 supplies on-paper finite action/continuation;
+NAM59 supplies the explicit Gaussian candidate and its computable
+law; NAM54 supplies a 3D finite-lifespan upper bound.
+These are mathematical source dependencies, not compiled evidence.
+The project goal MMSM_ALL_DIMENSIONS_BOTH_DOMAINS and the native
+selected-GGH soundness/null-gap interfaces are unchanged.
+
+Standard external interfaces:
+M. Hoyrup and C. Rojas, Computability of probability measures and
+Martin-Lof randomness over metric spaces, Information and Computation
+207 (2009), 830–847, DOI 10.1016/j.ic.2008.12.009,
+https://arxiv.org/abs/0709.0907.
+Use computable open-set valuations and the existence of a universal
+Martin-Lof test on a computable probability space.
+C. G. Jockusch Jr. and R. I. Soare, Degrees of members of Pi^0_1 classes,
+Pacific Journal of Mathematics 40 (1972), 605–616.
+Use the classical Low Basis Theorem, as in NAM24. The direct binary
+DNC path-selection algorithm from that supplement avoids requiring
+a new oracle for each problem.
+For the critical Sobolev estimate below, use the standard homogeneous
+fractional Leibniz and Sobolev inequalities; e.g. L. Grafakos and S. Oh,
+The Kato-Ponce inequality, https://arxiv.org/abs/1303.5144.
+For periodic products one may use the finite-exponent inhomogeneous
+periodic Leibniz rule together with the mean-zero Sobolev equivalence.
+See A. Benyi, T. Oh and T. Zhao, Fractional Leibniz rule on the torus.
+No literature priority or improvement of the classical basis/product
+theorems is claimed.
+
+0. NOTATION AND EFFECTIVE REGULARITY INTERFACE
+
+Fix an integer dimension d>=2, the normalized 2*pi-periodic torus
+(mean-zero velocity), or Euclidean space, with real solenoidal data.
+Write X for the registered smooth Frechet data class,
+s=d+2, and H=H^s_sigma for its ambient Sobolev space
+(with the mean-zero condition in the periodic case).
+All norms use the compatible Fourier normalizations of the parent
+supplements. The ordinary maximal H^s strong lifespan is T_*.
+
+For integer h>=1 put
+  O_h={a in H:T_*(a,1)>h}.
+By the earlier sound and complete rational trajectory verification,
+O_h is effectively open uniformly in the integer cell and h.
+For viscosity nu>0 use
+  G_h={(a,nu): a/nu in O_h},
+  B_(h,nu)={a: (a,nu) not in G_h}.
+The exact scaling u_(nu,a)(t)=nu u_(1,a/nu)(nu*t) gives
+  T_*(a,nu)=T_*(a/nu,1)/nu.
+Thus h measures unit-viscosity time, not physical time.
+The global bad set at viscosity nu is the increasing union of
+B_(h,nu) over positive integers h.
+The relation G_h is uniformly effectively open by NAM57's
+rational rectangle construction. Its complement, relative to
+H x (0,infinity), is effectively closed.
+
+For a fixed computable pushforward law mu define
+  delta_h(nu)=mu(B_(h,nu)),
+  delta(nu)=mu({a:T_*(a,nu)<infinity})=sup_h delta_h(nu).
+The law is supported on X in the measure-theoretic sense.
+Use the same law mu for every section. No assertion here requires
+the Gaussian pushforward laws for different scales to be equivalent.
+
+1. NAM62 — EFFECTIVE GAUSSIAN COMPACT EXHAUSTION
+
+For this and subsequent Gaussian-specific estimates, take the
+candidate of NAM59:
+  a=sum_(j>=1) sigma_j Z_j v_j,
+  sigma_j=2^(-j)/(1+B_j),
+where Z_j are independent standard real Gaussian variables,
+v_j are uniformly computable smooth solenoidal trial fields,
+and B_j>=1 effectively bounds ||v_j||_H and the first j
+seminorms p_k(v_j) of the smooth data space X.
+The candidate is not an adoption or replacement of a previously
+prescribed law.
+
+For each positive integer b set
+  L_j(b)=j+b+2,
+  Q_b=product_(j>=1) [-L_j(b),L_j(b)],
+  S_b(z)=sum_(j>=1) sigma_j z_j v_j,
+  K_b=S_b(Q_b).
+The product Q_b is compact in its product topology.
+For every z in Q_b, the tail in H obeys
+  ||sum_(j>N) sigma_j z_j v_j||_H
+     <= sum_(j>N) (j+b+2)2^(-j)
+      = (N+b+4)2^(-N).                                     (1)
+The same estimate holds in p_k for N>=k. Thus the series
+converges uniformly in every fixed seminorm. Completeness of
+the smooth Frechet class implies that S_b maps Q_b into X.
+Uniform convergence of continuous finite sums gives continuity
+in the Frechet topology; the image K_b is compact in X and H.
+
+A total effective parametrization is especially convenient.
+Take a binary sequence and split its bits, by a fixed computable
+pairing, into countably many infinite binary subsequences.
+Each subsequence represents a real t_j in [0,1] by its usual
+binary sum. Put z_j=L_j(b)(2t_j-1).
+This gives a total computable surjection of Cantor space onto
+Q_b, and S_b composed with that map is computable into X:
+for requested seminorm and tolerance use (1) to choose a
+finite truncation, then approximate finitely many coefficients
+with the known seminorm bounds on their fields.
+Binary double expansions cause no problem; only surjectivity
+and computability of the forward map are required.
+In particular finite effective H nets of K_b can be generated
+by coefficient rounding and the explicit uniform tail. All
+centers lie in K_b. No inverse of the possibly noninjective
+Gaussian series map is required.
+
+The Gaussian tail bound P(|Z|>x)<=2 exp(-x^2/2) yields
+  mu(H minus K_b)
+    <= P(exists j: |Z_j|>L_j(b))
+    <= sum_j 2 exp(-L_j(b)^2/2)
+    <= sum_j 2^(-j-b-1)
+     = 2^(-b-1).                                           (2)
+The last estimate uses exp(-x^2/2)<=2^(-x) for x>=2.
+The first inequality is valid even if the series map is
+not injective: the event with all bounded coefficients
+is sufficient to be in K_b. The compact images are Borel.
+Also K_b subset K_(b+1), and
+  mu(union_b K_b)=1,    sup_(a in K_b)||a||_H <= b+4.         (3)
+They do not exhaust the entire deterministic smooth data class.
+These quantitative probability bounds hold for the same fixed
+Gaussian law at every viscosity. They are unconditional.
+
+2. NAM63 — WORST VISCOSITY DEFECT
+
+This section does not require the special Gaussian series, only
+the computable fixed law and the effectively open G_h.
+
+For rational q in [0,1), the set
+  {nu>0: mu((G_h)_nu)>q}
+is effectively open, uniformly in h,q and the law algorithm.
+Indeed enumerate the certified open rectangles of G_h; at
+one viscosity a finite collection of rectangles suffices for
+mass exceeding q by continuity from below. Intersect their
+rational viscosity intervals and certify the strict lower mass
+bound for the corresponding union of initial balls using the
+computable probability law. Dovetail finite collections and
+mass precision. The emitted intervals are exactly an open
+cover of the stated superlevel set, as proved in NAM57.
+Hence delta_h is upper semicomputable in the effective
+open-sublevel sense, and in particular upper semicontinuous.
+
+Let I_m=[1/m,m] for integer m>=1. Define
+  D_(h,m)=max_(nu in I_m) delta_h(nu).
+An upper semicontinuous bounded function on a nonempty compact
+interval attains its maximum. For rational q>0,
+  D_(h,m)<q
+     <=> I_m subset {nu:delta_h(nu)<q}.                    (4)
+When 0<q<=1 the right side is the open interval cover of
+section-mass >1-q. Search for a finite subcover of I_m;
+the exact finite rational interval test is decidable.
+If q>1 the strict upper test succeeds trivially.
+Thus D_(h,m) is uniformly upper semicomputable in [0,1].
+An oracle 0' can compute its value to arbitrary precision
+by deciding the semidecidable rational comparisons.
+No ordinary computability of D or of an exact maximizing
+viscosity follows.
+
+The sectionwise all-real-viscosity physical QE statement is
+equivalent to D_(h,m)=0 for all integer cells,h,m.
+This gives a scalar worst-case version of NAM57 and the same
+Pi^0_2 upper classification. It does not improve the minimal
+arithmetical complexity or prove D=0.
+
+3. NAM64 — LOW VISCOSITY QUANTUM EXCLUSION
+
+For positive rational q<=1 define
+  F_(h,m,q)={nu in I_m:delta_h(nu)>=q}.
+This is effectively closed in the rational compact interval,
+because its relative complement is the effectively open set
+used in (4). A computable continuous surjection from Cantor
+space onto I_m is given by the binary real t and the formula
+  nu=1/m+(m-1/m)t.
+For m=1 this is the constant 1. Its preimage of F is an
+effectively closed binary class, nonempty exactly if F is.
+
+For completeness, the preimage of any enumerated open
+interval is effectively open by the explicit binary map;
+an enumeration of forbidden cylinders can be converted
+to a computable prefix-closed tree by rejecting a finite
+string if one of its prefixes has been forbidden by stage
+equal to its length. Infinite paths are exactly the points
+avoiding all forbidden cylinders.
+
+The one fixed low binary DNC oracle A of NAM24 computes an
+infinite path through every infinite computable binary tree,
+uniformly in its index under the promise of infinitude.
+Apply it to this tree to get nu in F with an A-computable
+real name. This is not a decision procedure for the
+nonemptiness of F. In particular whenever D_(h,m)>0,
+every positive rational q<=D_(h,m) has a corresponding
+A-computable viscosity with delta_h>=q. An exact maximizer
+need not be A-computable; q is specified rationally.
+
+If the full QE assertion fails, there is some integer cell
+and real nu>0 with delta(nu)>0. By monotone exhaustion,
+some integer h has delta_h(nu)>0. Take m with nu in I_m
+and positive rational q<=delta_h(nu). The preceding path
+construction gives an A-computable nu' with positive
+delta_h(nu'), hence positive global defect. Contraposition
+proves MASTER. The reverse implication of its negation
+and the other direction of MASTER are immediate restriction.
+The result holds for any computable fixed law family satisfying
+the parent interfaces; the Gaussian compact exhaustion
+is not needed for this viscosity-only reduction.
+
+In general a nonempty closed positive-defect parameter set
+need not contain a rational viscosity, or even a computable
+viscosity. No reduction to ordinary computable viscosities
+has been proved. A fixed low oracle is sufficient.
+As a weaker consequence one may quantify over all positive
+0'-computable viscosities instead. No new oracle is chosen
+per dimension or law.
+
+4. NAM65 — JOINT LOW RANDOM SINGULARITY WITNESS
+
+Use the specific effective Gaussian of NAM62. Fix integer
+cell,h,m and rational q>0 such that F_(h,m,q) is nonempty.
+Fix a universal Martin-Lof test (U_k) for the computable
+probability law on the ambient H, with U_k uniformly
+effectively open and mu(U_k)<=2^(-k).
+Every point outside one U_k is mu-Martin-Lof random:
+the intersection of this universal test contains all
+nonrandom points.
+
+Choose integers b,k such that
+  2^(-b-1)+2^(-k)<q.                                       (5)
+For each nu in F_(h,m,q), the closed finite-horizon bad
+set has mass at least q. By (2) and the test bound,
+  mu(B_(h,nu) intersect K_b intersect (H minus U_k))
+      >= q-2^(-b-1)-2^(-k)>0.
+In particular this intersection is nonempty.
+
+Use a computable binary parametrization of
+Q_b x I_m, by splitting bits into countably many
+subsequences as in section 1, using one for viscosity.
+Consider the joint conditions on (z,nu):
+  nu in F_(h,m,q);
+  (S_b(z),nu) not in G_h;
+  S_b(z) not in U_k.                                      (6)
+All are effectively closed conditions in the binary
+parameter space: S_b is total computable into H,
+G_h and U_k are effectively open, and the complement
+of F is effectively open in I_m. The corresponding
+preimage is nonempty by (5) and surjectivity. Thus
+it is the path class of a computable infinite binary tree.
+
+The SAME low oracle A computes a path, hence a pair (a,nu)
+such that:
+  nu has an A-computable real name;
+  a has an A-computable name in the exact smooth Frechet
+      data class, by the uniform seminorm tail (1);
+  a is mu-Martin-Lof random in the ambient H;
+  T_*(a/nu,1)<=h, so T_*(a,nu)<=h/nu<infinity;
+  delta_h(nu)>=q, guaranteeing genuinely positive mass
+      of singular data at the returned viscosity.
+
+This is conditional on a nonempty F, and does not compute
+an actual singularity, oracle bits or a positive defect.
+The ordinary Martin-Lof randomness here is relative to the
+fixed computable law, not randomness relative to A.
+An A-computable name need not be ordinarily computable.
+The viscosity and the smooth datum are computed jointly
+by one A-path, not by applying a low-basis theorem relative
+to A and possibly increasing the degree.
+
+At a fixed computable viscosity the same proof with a
+constant viscosity gives a low smooth random singular
+datum whenever the bad set has positive mass. Conversely
+if the defect at that computable viscosity is zero, the
+effectively closed finite-horizon bad sets are effectively
+null and contain no mu-Martin-Lof random points (NAM60).
+At a noncomputable viscosity the latter converse for an
+individual random datum need not follow: the bad section
+may not be effectively closed without a viscosity oracle.
+This is why the mass condition nu in F is retained in (6).
+A random singular datum alone at a noncomputable viscosity
+does not certify positive defect.
+
+5. NAM66 — COMMON-CONULL LOW-PAIR SEPARATION
+
+The distinct common-conull statement is
+  mu({a: forall nu>0, T_*(a,nu)=infinity})=1.
+It is stronger than sectionwise QE, as emphasized in NAM60.
+For each h,m let
+  P_(h,m)={a: exists nu in I_m, (a,nu) not in G_h}.
+This set is effectively closed. Its complement has an
+effective open-ball enumeration: for a given a with
+{a} x I_m subset G_h, a finite rectangle subcover
+covers the compact viscosity fiber, and a sufficiently
+small initial ball lies in each required initial rectangle.
+Use strict distance-plus-radius certificates for the
+containments and exact interval-cover tests. This is
+the effective compact projection argument of NAM60.
+
+The common-conull bad set is union_(h,m) P_(h,m), which
+is measurable. If common conullness fails, some P_(h,m)
+has positive mass. Choose rational q smaller than that
+mass and b,k satisfying (5). Intersect with K_b and
+the complement of U_k. The resulting set is nonempty;
+each member has some viscosity witness in I_m.
+Using the same compact binary parametrization, impose
+only the last two conditions in (6), without the
+positive-section-mass constraint. They form a nonempty
+effectively closed binary class. The same A selects a
+pair of low smooth random datum and low viscosity
+with finite strong lifespan.
+
+If common conullness holds, every P_(h,m) is effectively
+closed of mass zero and hence contains no mu-random datum.
+Therefore, for the explicit Gaussian candidate,
+  common conullness
+   <=> every mu-Martin-Lof random smooth datum with an
+       A-computable Frechet name is regular for every
+       positive viscosity with an A-computable real name.
+This equivalence is for the common-conull quantifier order,
+not the sectionwise physical MMSM target.
+
+For sectionwise QE the correct low test is MASTER,
+or the absence of the mass-constrained pairs of section 4.
+One could in principle have sectionwise QE and a nonempty
+or positive-mass collection of data failing at some
+data-dependent viscosity. No such NSE example is known
+or constructed here. The logical distinction does not
+require such an example to occur.
+
+6. NAM67 — CRITICAL SMALL-DATA GAUSSIAN TAIL
+
+This supplies a genuine unconditional probability estimate.
+Fix d>=2 and either domain. Write
+  r=d/2-1,  X(t)=||u(t)||_dotH^r,
+  Y(t)=||u(t)||_dotH^(r+1).
+There is a finite constant C=C_(d,Omega)>0 such that
+  ||u tensor u||_dotH^r <= C ||u||_dotH^(r+1/2)^2
+                       <= C X Y.                         (7)
+For r>0 the first inequality follows from the homogeneous
+fractional Leibniz rule with exponents 2d and 2d/(d-1):
+  ||Lambda^r(u tensor u)||_2
+    <= C ||u||_L^(2d) ||Lambda^r u||_L^(2d/(d-1)).
+Sobolev embedding bounds both factors by
+||u||_dotH^(r+1/2). On the mean-zero torus one may instead
+apply the inhomogeneous product inequality and use the
+equivalence of homogeneous and inhomogeneous norms on u;
+the product may have a zero mode, which causes no issue
+when using its inhomogeneous upper bound.
+For r=0 use Holder directly. The second inequality in (7)
+is homogeneous Fourier norm interpolation.
+
+Test the projected NSE in dotH^r, and move the divergence
+onto the test field. Dissipation and (7) give
+  (1/2)(X^2)' + nu Y^2 <= C X Y^2.                        (8)
+All calculations hold on the strong smooth preterminal
+interval and integrate from the initial trace by regularity.
+If X(0)<nu/(2C), the first-exit bootstrap keeps X nonincreasing
+and bounds integral_0^t Y^2 <= X(0)^2/nu.
+Interpolation therefore gives
+  integral_0^t ||u||_dotH^(r+1/2)^4 <= X(0)^4/nu.
+Since r+1/2=(d-1)/2, the finite action continuation estimate
+NAM58 rules out any finite maximal endpoint. Thus every
+smooth initial datum with X(0)<nu/(2C) is globally regular.
+This uses classical small critical norm energy absorption,
+not a new claim of large-data regularity. One may increase C
+to account for the chosen norm conventions.
+
+For the Gaussian candidate, put
+  S=sum_(j>=1) 2^(-j)|Z_j|.
+Then ||a||_H<=S almost surely. By convexity of exp(x^2/4)
+and the weights summing to one,
+  E exp(S^2/4)
+    <= sum_j 2^(-j) E exp(Z_j^2/4)
+     = sqrt(2).
+This follows first by finite weighted Jensen, adding the
+missing weight at zero, and then by monotone convergence.
+Consequently
+  mu(||a||_H>=R) <= sqrt(2) exp(-R^2/4),  R>0.             (9)
+Because ||a||_dotH^r<=||a||_H in the fixed normalization,
+(8) and (9) yield
+  delta(nu) <= min(1, sqrt(2) exp(-nu^2/(16 C^2))).        (10)
+In addition delta(nu)<1 for every nu>0 by full support:
+the small H-norm ball contains a smooth neighborhood of
+zero of positive mass. Formula (10) tends to zero as
+nu tends to infinity for each fixed dimension and domain.
+It does NOT prove delta(nu)=0 at a finite viscosity, nor
+monotonicity of delta(nu) in viscosity. Its right side is
+a monotone bound, not an asserted monotonicity of the defect.
+
+The compact sectors also give a simpler discrete estimate:
+if nu>2 C(b+4), every datum in K_b is regular by (3), (8),
+and hence delta(nu)<=2^(-b-1).
+This is a fixed-law estimate; no variance parameter is
+adjusted as nu changes. No dimension-uniform constant
+C_(d,Omega) is claimed. For the classical 2D equation
+global regularity already gives zero defect.
+
+7. NAM68 — UNIFORM FINITE-HORIZON ERROR IN 3D
+
+In dimension three only, use the energy-dependent bound
+from NAM54 at normalized viscosity 1. Choose a fixed rational
+L_Omega>0 such that for every finite strong maximal lifespan
+  T_*(b,1)<= L_Omega ||b||_2^4.                            (11)
+For example one may take a rational upper bound on
+8 C_enstrophy^4 from NAM54, using the elementary homogeneous
+Sobolev and interpolation constants. The present paper
+does not compute an optimal numerical constant.
+
+Fix I_m=[1/m,m]. If a is singular at viscosity nu in I_m
+but its normalized lifespan exceeds h, (11) gives
+  h<T_*(a/nu,1)<=L_Omega m^4 ||a||_2^4.
+Thus the difference between global and finite-horizon defects
+is bounded uniformly in viscosity:
+  0<=delta(nu)-delta_h(nu)
+    <= mu(||a||_2> (h/L_Omega)^(1/4)/m)
+    <= min(1,sqrt(2) exp(-sqrt(h/L_Omega)/(4m^2))).         (12)
+Here (9) was used because ||a||_2<=||a||_H.
+An equivalent integer-budget bound follows from (2),(3).
+Set
+  H_(m,b)=max(1,ceil(L_Omega m^4 (b+4)^4)).
+On K_b no finite singular lifespan at viscosity in I_m
+can occur later than H_(m,b), by (11).
+Consequently
+  sup_(nu in I_m)
+    [delta(nu)-delta_(H_(m,b))(nu)] <= 2^(-b-1).            (13)
+This is a concrete, computable cofinal horizon selection
+once the fixed rational L_Omega has been chosen.
+It does not depend on global regularity, and uses no
+assumption of eventual smallness for arbitrary higher
+dimensions. The datum a is not resampled or rescaled in
+the probability law; only the deterministic time/viscosity
+identity is used.
+
+The uniform limit in (13) also shows that the global defect
+is upper semicomputable on I_m, with an explicit horizon
+approximation bound. For example to semidecide delta(nu)<q
+enumerate b and the open test
+  delta_(H_(m,b))(nu)<q-2^(-b-1).
+The union is exactly the strict sublevel set.
+By compactness the worst global defect
+  D_infty(m)=max_(nu in I_m) delta(nu)
+is attained, upper semicomputable, and obeys
+  0<=D_infty(m)-D_(H_(m,b),m)<=2^(-b-1).
+This is another proof of the 3D global-basin section
+semicontinuity, with a quantitative uniform error.
+It is not a numerical evaluation of the maximum.
+
+8. NAM69 — COFINAL MASS-CERTIFICATE RECEIVER
+
+For the specific 3D Gaussian law in either domain,
+the complete all-viscosity physical zero-defect assertion is
+equivalent to the following cofinal family of finite
+mass conditions:
+  forall m,b>=1 forall nu in I_m,
+     mu((G_(H_(m,b)))_nu)>1-2^(-b).                       (14)
+If zero defect holds all finite-horizon masses equal one,
+so (14) follows. Conversely (13) and (14) give, for
+each nu in I_m,
+  delta(nu)<2^(-b)+2^(-b-1)
+for every b, so delta(nu)=0.
+Every condition for fixed m,b is a semidecidable finite
+mass-and-viscosity-cover search of NAM57. Encode its
+finite accepting computation trace by a primitive recursive
+predicate. Thus the independent horizon index h and
+accuracy index can, in 3D, be replaced by the explicit
+cofinal horizon H_(m,b) for each accuracy b.
+
+This is a quantitative refinement of the earlier
+Pi^0_2 representative, not a proof of the required
+mass inequalities (14). In particular (10) and (13)
+do not bound the contribution from low viscosities and
+early-time possible singularity inside K_b by zero.
+Neither fixed-law physical QE nor the selected GGH
+null gap follows from these estimates alone.
+
+9. EXACT RELATION TO THE MULTIVERSE AND MMSM
+
+The preceding results reduce hypothetical physical QE
+failure to low viscosity and, for the explicit Gaussian,
+a low smooth random singular datum with positive-section
+mass at that viscosity. A pointwise singularity with
+zero Gaussian mass need not have this positive-section
+witness; it need not contradict physical QE.
+An IND/SCB implication yielding just one singular solution
+is therefore not automatically a negative MMSM admission.
+A proof of positive measure for such an obstruction, or
+an actual open bad neighborhood under full support,
+would give the relevant negative admission.
+
+The three nested positive properties are distinct:
+  universal pointwise regularity
+    => common-conull regularity over all viscosities
+    => sectionwise physical QE over all viscosities.
+The first and second arrows are logical implications, not
+assertions of strictness or actual separation for NSE.
+The frozen project requires sectionwise physical QE plus
+sound, measurable selected GGH admission and the null
+representation gap. No arithmetic oracle reduction of an
+unspecified selected image is asserted here.
+
+ENDPOINT REGISTER
+NAM62 EFFECTIVE_GAUSSIAN_COMPACT_EXHAUSTION    exact compact probability bounds
+NAM63 WORST_VISCOSITY_DEFECT                  upper semicomputable maxima
+NAM64 LOW_VISCOSITY_QUANTUM_EXCLUSION         master on-paper equivalence
+NAM65 JOINT_LOW_RANDOM_SINGULARITY_WITNESS     conditional extraction
+NAM66 COMMON_CONULL_LOW_PAIR_SEPARATION       distinct quantifier order
+NAM67 CRITICAL_SMALL_DATA_GAUSSIAN_TAIL        unconditional defect upper bound
+NAM68 UNIFORM_FINITE_HORIZON_ERROR_3D          quantitative uniform truncation
+NAM69 COFINAL_MASS_CERTIFICATE_RECEIVER        exact 3D mass equivalence
+
+OPEN finite mass inequalities at every budget
+OPEN native solution-class identification and compiled interfaces
+OPEN selected GGH null representation gap
+OPEN unforced Euclidean localization and two-way domain transfer
+OPEN ZFC relative consistency and independence
+
+EVIDENCE AND WORKFLOW
+Prepared B-Tier on-paper source. No accepting verifier was executed,
+no actual low oracle, viscosity defect, singular datum, or independence
+proof was obtained. No claim of novelty or optimal constants.
+The Gaussian-specific results refer to the candidate from NAM59;
+no previously prescribed law is replaced. No project-goal change.
+Read the prior published supplement and observed project provider
+contract, and re-read active patch notes (NOTE-0051).
+Existing private main publication only. Provider reference
+randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78.
+No provider-pin adoption, worker assignment, compile submission,
+assistant-local Lean/Lake/kernel run, explicit hashing, polling,
+final certification, database admission or theorem-binary publication.
