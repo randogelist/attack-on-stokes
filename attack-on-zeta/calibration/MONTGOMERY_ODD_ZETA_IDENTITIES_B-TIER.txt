@@ -1003,7 +1003,13 @@ of the first 14,000 fractional base-5 digits gives ||5^m zeta(7)||
 >=5^(−8) for all 1<=m<=13992.
 
 Derivations and hypotheses: ZETA7_PRIME_POWER_TRANSCENDENCE_B-TIER.txt
-Finite replay: zeta7_base5_prefix.py
+The subsequent direct test covered every reduced denominator 5^h for
+1<=h<=1,000,000. The unique largest approximation exponent is
+1.64853499459587... at 126/125. The exponent-18 obstruction has no
+hit in this finite range. Section 4 of the MZ-25 dossier gives the
+exact counts at weaker Ridout margins and the scope of the result.
+Replays: zeta7_base5_binary_split.cpp and zeta7_prime_power_scan.py;
+zeta7_base5_prefix.py supplies the earlier Euler check.
 
 Evidence and register scope
 The GP and Euler identities have their own repository source records.

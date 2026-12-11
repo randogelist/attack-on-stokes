@@ -124,10 +124,70 @@ fours, giving the unconditional finite estimate
 This finite estimate has no asymptotic implication by itself.
 Replay: zeta7_base5_prefix.py (uses zeta7_finite_witness_replay.py).
 
+4. Direct finite test of the exponent obstruction: one million denominators
+
+For each 1<=h<=1,000,000 put q=5^h and choose the closest numerator a
+coprime to 5. Define mu_h=−log|ζ(7)−a/q| / log q. This is a finite
+approximation exponent at exactly this reduced denominator. The test
+counted h with mu_h strictly above each specified cutoff; when two
+numerators qualify, the shift is counted once.
+
+                          Number of shifts       Largest qualifying h
+  mu_h > 18                       0                     none
+  mu_h > 2                        0                     none
+  mu_h > 1.1                      7                       16
+  mu_h > 1.01                    92                      303
+  mu_h > 1.001                  869                    4,229
+  mu_h > 1.0001               8,815                   62,479
+  mu_h > 1.00001             87,869                  604,340
+
+The unique maximum over all tested h is at h=3, a=126, q=125:
+        1.64853499459587 < mu_3 < 1.64853499459588.
+In particular all reduced fractions in the scan have strictly positive
+error larger than q^(−1.648535), so the equality case at 18 is excluded
+throughout this finite range as well. If the reduced-numerator condition
+is dropped, the apparent top score is 2.97344821318 at h=1: the candidate
+5/5 reduces to the integer 1. The unique reduced maximizers by band
+are as follows (exponents rounded).
+  h=1..9                 h=3           1.6485349946
+  h=10..99               h=13          1.2284658383
+  h=100..999             h=106         1.0262992036
+  h=1000..9999           h=1939        1.0039097907
+  h=10000..99999         h=10780       1.0005725278
+  h=100000..999999       h=101582      1.0000631706
+  h=1000000                            1.0000007212
+
+Among the digit runs following the tested shifts, the longest zero
+run has length seven and the longest four run has length eight
+(positions 502147–502154, one-based). Consequently the unrestricted
+distance ||5^h ζ(7)|| is at least 5^(−9) throughout the full range.
+
+The generator zeta7_base5_binary_split.cpp sums the u-coefficient of
+the Borwein–Bradley generating function proved by Almkvist–Granville.
+It uses exact GMP integers and bounds the remaining tail by 20·4^(−N).
+With 1,161,075 terms, both ends of the resulting enclosure give the
+same floor after multiplying by 5^1000040. An independent directed
+MPFR 4.2.2 evaluation agrees through 500,040 fractional digits; both
+ends of the 34,000-term Euler enclosure also match through 14,000.
+
+The scan zeta7_prime_power_scan.py uses the next 32 certified digits
+at each h to enclose the fractional part of 5^h ζ(7). The h-th digit
+gives the integer part modulo 5 and determines which of floor and
+ceiling are reduced numerators. Exact rational or outward-rounded
+interval comparisons decide the strict thresholds; the program stops
+if the interval permits ambiguity. An independent fixed-point logarithm
+calculation confirmed the maximizers. To reproduce, generate 1,000,040
+digits and supply the resulting file to the scan with --end 1000000.
+The finite hits at small margins do not establish infinitude for any
+fixed margin. The test requires no RH, GRH or KGRH.
+
+Source for the digit identity: G. Almkvist and A. Granville, Experimental
+Mathematics 8 (1999), 197–203. https://doi.org/10.1080/10586458.1999.10504398
+
 Register
  AX   Ridout's theorem, the MZ-12 local sums and MZ-24 obstruction.
  BX   Conditional implications (1) at ξ and (2) under the stated
-      hypotheses; exact 14,000-digit check. No Lean check is claimed.
+      hypotheses; certified reduced-denominator test through h=1,000,000. No Lean check is claimed.
  CX   Dirichlet GRH and cofinal strong KGRH only on the forward route
       in §2. The transcendence implication and finite check use no CX.
  WX   The same-height compactness input for strong KGRH at the actual
