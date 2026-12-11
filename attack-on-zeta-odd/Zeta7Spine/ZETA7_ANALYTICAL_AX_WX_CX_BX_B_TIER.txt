@@ -2244,13 +2244,43 @@ The public receivers currently take BX10Family (or BX10SevenFamily)
 as an explicit theorem-provider argument. This is not a second
 conjectural input, but it is not yet internally proved in the source.
 
-The exact remaining analytic formalization is to derive these fields
-from the Euler-product identity on Re(s)>1:
-  - absolute/local uniform convergence of the prime Dirichlet series;
-  - termwise differentiation, with derivative coefficient log p;
-  - derivative of exp(F) and cancellation of K in -K'/K;
-  - real-axis identification with the positive prime series after
-    the rational phase collapse.
+The exact formal route is now identified in the pinned Mathlib source.
+Write c_(k,L)(n) for the coefficient which is the KINGS phase on primes
+p==1 mod L and zero otherwise. Then |c_(k,L)(n)|<=1, so
+
+  abscissaOfAbsConv(c_(k,L)) <= 1
+
+by
+  Mathlib.NumberTheory.LSeries.Convergence:
+    LSeries.abscissaOfAbsConv_le_one_of_isBigO_one.
+
+For Re(s)>1, Mathlib.NumberTheory.LSeries.Deriv supplies
+
+  deriv(LSeries(c_(k,L)))(s)
+    = -LSeries(logMul(c_(k,L)))(s)
+
+through
+  LSeries_deriv
+and supplies summability of the logarithm-weighted series through
+  LSeriesSummable_logMul_of_lt_re.
+
+The KGRH Euler-product identity is
+  K_(k,L)(s)=exp(phi(L)*LSeries(c_(k,L))(s)).
+The chain rule therefore gives
+  -K'_(k,L)(s)/K_(k,L)(s)
+    = phi(L)*LSeries(logMul(c_(k,L)))(s).
+
+Finally, logMul(c_(k,L)) is exactly the prime logarithmic coefficient:
+von Mangoldt at a prime is log p, and the coefficient vanishes off
+the progression. On the real axis, the complex-power term agrees with
+p^(-sigma). The norm of the same logarithm-weighted L-series supplies
+the real prime-series summability used by the finite-partial-sum bound.
+
+Thus BX10 has a direct standard-library derivation; it is not a new
+analytic conjecture or a remaining research obstruction. The Lean
+candidate still exposes BX10Family as a provider argument, so the
+remaining work is to internalize this derivation in the Spine and
+remove that binder. No compilation is claimed.
 
 Until BX10 is constructed or imported from a matching certified
 theorem, the current public declaration is a SOFT conditional
