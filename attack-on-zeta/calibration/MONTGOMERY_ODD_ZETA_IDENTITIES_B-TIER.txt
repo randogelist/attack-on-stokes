@@ -26,6 +26,9 @@ MZ-13    BX         Uniform fourth-coefficient contour bound for the actual mino
 MZ-14    BX         Full outside-band valuation bound and weighted pole contributions
 MZ-15    BX         Fixed quadratic prime mean with nonzero residue at every rational
 MZ-16    BX         All odd values exclude rational denominators through 10^120
+MZ-17    BX         Improved same-minor contour and prime witnesses, gap -4.13716767
+MZ-18    BX         No positive comparison in the stated straight-ray/local-cost class
+MZ-19    BX         Opposite-pole cancellation gains a prime power at sizes one and three
 
 1. The same zeta value in three coordinates (MZ-01)
 
@@ -848,6 +851,21 @@ of the two-shell route. WX-09 carries the sign comparison. MZ-15 and
 MZ-16 add an exact universal criterion and an achieved finite budget.
 The target-specific construction of strong KGRH in MZ-11 remains open.
 None of these on-paper results has undergone a Lean kernel check here.
+
+14. Testing the remaining same-minor comparison (MZ-17 to MZ-19)
+
+For the fixed five 99n and four 50n endpoints, a 15-center rational
+contour table and a 9875-cell prime calculation yield the common-minor
+rates A=-3.91381309389525 and P=-8.05098076. The gap is
+-4.13716766610475. More generally, an arcsine average proves that
+every rate furnished by Davidson (2.25)–(2.26) exceeds -4.708666;
+a trial allocation in (2.29) shows that the corresponding arithmetic
+certificates have rate at most -7.1253692079... even when supplemented
+by the MZ-14 lower bound. Thus these inputs alone cannot close WX-09.
+An exact paired-pole calculation goes beyond those costs on an
+explicit rectangle. Its full determinant contribution is open.
+Proofs and replayable witnesses: attack-on-zeta/calibration/ZETA7_WX09_SAME_MINOR_RATE_OBSTRUCTION_B-TIER.txt,
+wx09_prime_certificate.py and wx09_contour_rational.py in this directory.
 
 Evidence and register scope
 The GP and Euler identities have their own repository source records.

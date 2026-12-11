@@ -1,6 +1,6 @@
 ZETA7_ANALYTICAL_AX_WX_CX_BX_CLASSIFICATION
 B-TIER INPUT AND ENDPOINT DOSSIER
-Version: 1.3
+Version: 1.4
 Date: 2026-12-11
 Repository: randogelist/attack-on-stokes
 Branch: main
@@ -597,7 +597,7 @@ WX-09. TWO-SHELL SAME-MINOR RATE COMPARISON
   branch uses the ordinary PNT alone. The comparison must have
   a certified sign; merely defining both rates does not imply it.
 
-Active WX registry (v1.3)
+Active WX registry (v1.4)
   WX-02, WX-03, WX-05, WX-06, WX-09.
   Five active parent endpoints across alternative approaches, one on
   Route P. WX-02A and WX-02B in §10 refine the same parent WX-02.
@@ -1720,6 +1720,33 @@ alternate assumptions, not proofs and not reclassifications of WX.
   §12 (MZ-13 and MZ-14). Its §13 records the separate universal
   quadratic-prime criterion and the finite 10^120 denominator exclusion.
   These results use no RH hypothesis. They are at B-Tier.
+
+14. WX-09. LIMIT OF THE EXISTING TWO-SHELL COMPARISON (v1.4)
+
+  CORRECTION: Optimizing the existing straight-ray contour and the
+  class costs of Davidson (2.29) cannot by itself yield the strict
+  inequality in WX-09 for this fixed tuple. The comparison of actual
+  determinants with stronger input remains the active parent.
+
+  MZ-17 (BX). The improved rates for the same selected minors are
+      A=-3.91381309389525, P=-8.05098076, P-A=-4.13716766610475.
+  The prime side uses ordinary PNT under temporary rationality.
+
+  MZ-18 (BX). For every choice of straight-ray slope, centers, cutoff
+  and masses in (2.25)–(2.26), A>-4.708666. For the entire (2.29)
+  class-cost method with the full factorial charge and optional MZ-14
+  fallback, P<=-7.1253692079... (the exact expression is in §4 of the
+  proof). Thus P-A<-2.41669 across this pair of certificate methods.
+
+  MZ-19 (BX). In the rectangle .79<p/M<.81 and .09<t/M<.11,
+  reflection at ±t cancels the nonintegral even harmonic terms.
+  Local minor lower exponents at sizes one and three improve by one.
+  A global refinement sufficient for WX-09 remains open.
+
+  Proof and witness specifications:
+  attack-on-zeta/calibration/ZETA7_WX09_SAME_MINOR_RATE_OBSTRUCTION_B-TIER.txt
+  No RH or KGRH admission enters MZ-17 through MZ-19. These are
+  paper and exact-arithmetic results awaiting Lean verification.
 
   Active parents: WX-02, WX-03, WX-05, WX-06, WX-09.
   Remaining WX endpoints: 5

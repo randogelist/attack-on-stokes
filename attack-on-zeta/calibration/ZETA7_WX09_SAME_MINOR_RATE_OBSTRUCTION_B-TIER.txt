@@ -1,0 +1,279 @@
+WX-09. SAME-MINOR RATES AND A LIMIT OF THE STRAIGHT-RAY / LOCAL-VALUATION ARGUMENT
+11 December 2026 | B-Tier | attack-on-stokes/main
+
+Scope. This is the fixed h=4,k=1 Pearson family for ζ(7), with five 99n
+and four 50n endpoints, M=100n, C=39/40, b=2C=39/20, m=floor(CM),
+r=m-2. The arithmetic basis, normalizations and selected nonzero minors
+are those of MZ-13/14. For a strict contradiction under putative
+rationality one needs a lower rate P greater than an upper rate A for
+the SAME minor, on the M² scale of log |Δ|.
+
+MZ-17 (BX). The explicit witnesses give A=-3.91381309389525 and
+P=-8.05098076, hence P-A=-4.13716766610475. All rates in this file
+refer to the unchanged family and normalization. Ordinary PNT is the
+only prime-distribution input to the achieved leading arithmetic bound.
+
+MZ-18 (BX). Every straight-ray logarithmic majorant in Davidson
+(2.24)–(2.26) has A>-4.708666. Every finite first-order certificate
+from his local costs (2.28)–(2.32), the full factorial charge, and the
+pointwise optional MZ-14 lower bounds satisfies P<=P_cap, where
+P_cap=-7.1253692079... . Thus even simultaneous optimization of these
+two sets of witnesses has P-A < -2.41669. The inequalities bound what
+these methods certify. The estimates leave the true determinant and
+its exact valuations available for a stronger argument.
+
+MZ-19 (BX). Reflection at actual opposite poles improves two of the
+local minor estimates in a positive-width range of primes and nodes.
+Section 5 proves the first step outside the classes covered by MZ-18.
+The contribution needed across the full determinant is still open.
+
+1. The achieved archimedean witness
+
+Use Davidson §2.6.1, equations (2.24)–(2.26). Set slope η=1/2,
+τ=1/64, z(y)=1+(1/2+i)y, and choose the centers z(j/40)² for
+j=0,...,14. The accompanying wx09_contour_rational.py supplies the
+integer probability vectors at 21 degree knots s=iC/20. They sum to
+10000 at each positive knot; the masses are s times the normalized
+vectors and interpolate affinely. The 21 upper bounds V(s), in units
+of 1/1000, are
+ -3484 -3868 -4180 -4456 -4704 -4930 -5135 -5325 -5505 -5670 -5823
+ -5969 -6105 -6231 -6350 -6462 -6566 -6663 -6754 -6840 -6920.
+
+Proof of finite sufficiency. Write G=c0+5∫_(.99)^1 log|z²-x²|dx
+−4∫_(-.5)^(.5)log|z+x|dx with c0=-39/10+(log100)/10. On 2000
+cells of y width 1/1000 in [0,2], both shell integrals in the split
+variable x are bounded using monotonicity of log|z+x| in x and y.
+The central integral uses its lower y endpoint and the composite
+25-cell midpoint rule with absolute error at most 1/(6·25²), since
+|d²/dx² log|z+x||<=4. Factor z(y)²−ξ into its two linear factors
+for each center and its conjugate; the code upper-bounds their squared
+moduli before taking the clipped logs. For y>=2, R=|z|>=2 and all
+centers have modulus <=2; the coefficient of log R in the upper
+bound is 0.1-4+4s<=0. The remaining majorant is below
+−10−2π(y−2). Affinity in s handles the intervals between knots.
+
+The checker evaluates logs by dyadic reduction with an outward
+atanh-series remainder and verifies the π lower bound by Machin's
+formula. The exact trapezoidal integral of V is -2198391/400000.
+Adding -2C²log(2C)+3C² gives the certified upper rate
+A=-15655252375581/4000000000000. Davidson's change-of-basis proof
+applies because complementary minors have fixed size three. The usual
+O(M log M) is also sufficient here: the per-degree log-norm error is
+O(log M), the number of omitted indices is fixed, the integrands in
+the degree sum have bounded variation, and the logarithmic cost of the
+fixed-complement change of basis is O(M log M).
+
+2. The achieved arithmetic witness
+
+PRIME VALUATIONS ON 0 < p <= M FOR THE NINE-ENDPOINT PEARSON MINOR
+
+Proposition (first-order, under putative rationality). Let M=100n, a_i=99n (five copies), 50n (four), and let Δ be any nonzero r-minor selected in Davidson's arithmetic basis E_i with m=floor(195n/2), r=m-2=CM+O(1), C=39/40. Assume ζ(7)=u/Q with Q fixed. Then
+     liminf M^(-2) Σ_{p≤M} ν_p(Δ)log p ≥ -552297451/100000000.
+Together with the explicit previously proved bound -404481/160000 for M<p≤39M/20 and integrality for larger primes, this gives the full lower rate -201274519/25000000 = -8.05098076. It applies uniformly over the selected minors. It uses ordinary fixed-interval PNT, without an RH hypothesis. The same-minor contour comparison remains separate.
+
+1. For p≤M/80 use the exact clearing exponent eight for entries proved for this tuple. The first prime level contributes at least -8r θ(M/80); all higher powers together cost O(M^(3/2)) by Chebyshev and Σ_{j≥2,p^j≤2m}log p=O(√M). The fixed rationality denominator costs at most r log Q. On larger prime cells the clearing bound alone is -8CM+O(1), since p²>2m for sufficiently large n.
+
+2. Fix a prime cell with u=p/M in (l,h] ⊂ (1/80,1]. Outside finitely many n and the fixed prime divisors of Q, p² exceeds every linear input. The normalization valuation is ν=4 floor(1/u); the n! factors have no p since p>M/80>n. For opposite classes represented by v=c/M in (0,u/2], let c_α=floor((α+v)/u)+floor((α-v)/u)+1. Capacity is 4c_(1/2), and λ=ν+5(c_1−c_0.99)−4c_(1/2). Davidson, equations (2.28)–(2.31), give the conservative cost g(j)=j²+(λ−5)j on every class (good-class alternatives improve it). The zero class and finitely many boundaries for a fixed cell have total O(1) loss at p. The two factorial charges together are at most M[b d−l d(d+1)/2]+O(1) with b=39/20 and d=floor(b/l).
+
+3. Every number in wx09_prime_certificate.py is an integer in scale S=40000 until the final division. Prime cell endpoints are L=500,504,...,39996 and U=L+4. Cover residue coordinates by the rectangles with endpoints V=0,10,20,...<U/2 and W=min(V+10,U/2). These include every class at p, with at most M(W−V)/S+O(1) residues per box. For α=a/S, set
+      low(a)=1+floor((a+V)/U)+floor((a−W)/U),
+      up(a) =1+floor((a+W)/L)+floor((a−V)/L).
+All numerators are nonnegative, so low(a)≤c_α≤up(a). Put
+      cap=4up(S/2),
+      lam=4floor(S/U)+5max(0,low(S)−up(99S/100))−cap.
+Monotonicity c_1≥c_0.99 proves λ≥lam. For an integer price T, charge the box
+      H(T)=max_{j=0,...,cap} [j(T−lam+5)−j²].
+With D=floor((39S/20)/L), in units of S take the maximum B_L of −8CS and
+      TCS−Σ_boxes(W−V)H(T)−(39S/20)D+L D(D+1)/2,
+over integer prices −16 through 320. This lower-bounds S ν_p(Δ)/M up to O(1/M), uniformly on the fixed cell. The full bound for p≤M is therefore obtained by the weighted cell sum, with total O(M) cell-boundary errors and O(M^(3/2))+O_Q(M) small-prime losses; replacing the finitely many prime counts by their main terms costs o(M²). A second-order remainder for this many-step prime average is not asserted.
+
+4. Exact sum: [(-8CS)500+Σ_L 4 B_L]/S² = -8836759216/1600000000 = -552297451/100000000. The cellwise prime-sum lower bounds are certified for 9875 prime cells (9863 strictly improve the eight-power comparison). The dual evaluator computes the integer maximum of the concave function of T. An independent primal evaluator expands the class marginal costs 2j−1+lam−5 of the relaxed capacity, with each box width's multiplicity, and fills the CS cheapest slots. After the same factorial charge and clearing floor it reproduces the above numerator exactly. Thus the finite integer identity was checked twice without numerical rounding. The fixed baseline comparison on 0<p≤M would give -7.8, so the improvement on precisely that prime range is 2.27702549.
+
+Source. Davidson, arXiv:2612.06858v1, §§2.6.2–2.6.3, equations (2.28)–(2.32), https://arxiv.org/html/2612.06858v1 . The nine endpoints and arithmetic basis are those of the actual two-shell dossier. The checker uses the local p-adic inequalities of the source; it does not reuse any valuation tables for other endpoint tuples.
+
+3. A lower bound for every straight-ray contour rate in (2.25)–(2.26)
+
+Keep the actual two-shell parameters C=39/40, h=4, k=1, and define
+ c0=−39/10+(log 100)/10,
+ b0=(log(1/100)−1+log(199/100))/20,
+ I=integral_0^(1/2) log(1−x²)dx=(1/2)log(3/4)−1+log 3,
+ D=sqrt(π²+4(log 3)²).
+Every choice of the slope η>0, conjugate centers, positive cutoff and
+nonnegative mass functions in Davidson (2.25) satisfies
+
+ A >= C(c0+b0−4I)
+      +C²{3/2−2log(2C)+log(C/D)+log(1−C/(4D))}
+      −4C³/(3D²) > −4.709.                                      (F)
+
+This bounds the rate A returned by this certificate family. (F) makes
+no lower-bound assertion about the actual determinant.
+
+Proof. Write z=1+t exp(iθ) on the upper ray, with 0<θ<π/2 and
+y=t sin θ. At any positive degree s<=C choose T=2s/D and average on
+0<t<T using the probability measure dt/[π sqrt(t(T−t))]. Its first
+two moments are T/2 and 3T²/8. For every real v,
+  integral log|t−v| dμ_T(t) >= log(T/4).
+Indeed affine change of variable gives t=T(1+cos φ)/2, with φ uniform
+on [0,π]. For a real a the mean of log|cos φ−a| is at least −log 2:
+factor exp(2iφ)−2a exp(iφ)+1 and use the circle mean of
+log|exp(iφ)−w|=log max(1,|w|) for each root, together with symmetry.
+The logarithmic singularities on the segment are integrable.
+
+To lower-bound the potential of any complex center ξ, take a square
+root r of ξ with Re r>=0. If Re r>=1−T/4, then |z+r|>=2−T/4 and
+|z−r|>=|t−Re((r−1)exp(−iθ))| by orthogonal projection. Otherwise
+|z−r||z+r|>=(1−Re r)(1+Re r)>=1−(1−T/4)². Here T<1. Hence in both
+cases the mean of log|z²−ξ| is at least log[(T/2)(1−T/8)].
+Positive cutoff can only increase the potential, so the two conjugate
+terms in each K_ξ have mean at least twice this number. Use mass
+sum s exactly once.
+
+For the weight G of (2.24), grouping the symmetric integrals gives
+ G=c0+5 integral_(.99)^1 log|z²−x²|dx
+       −4 integral_(−.5)^(.5) log|z+x|dx.
+The outer term is at least b0: Re z>=1, so |z−x||z+x|>=
+(1−x)(1+x)>=(1−x)(199/100) in this integral. For the other term put
+u=1+x. Then
+ log|u+t exp(iθ)| <= log u+(t/u)cos θ+t²/(2u²)
+by log(1+w)<=w. Integrate in x and average in t; use
+integral_(−.5)^(.5) (1+x)^−1 dx=log 3 and
+integral_(−.5)^(.5) (1+x)^−2 dx=4/3. The contribution with its sign
+is at least −4I−2T(log 3)cos θ−T². The kernel contributes −πT sin θ.
+Cauchy–Schwarz bounds 2(log 3)cos θ+π sin θ by D. Consequently
+ V(s)>=c0+b0−4I−D T−T²+2s log[(T/2)(1−T/8)].
+With T=2s/D bound the last log(1−T/8) below by log(1−C/(4D)).
+Use integral_0^C 2s log(s/D)ds=C²(log(C/D)−1/2), and add the
+factorial term 3C²−2C²log(2C) from (2.26). This gives (F).
+
+For a rational enclosure, use
+  3.1415926535<π<3.1415926536,
+  3.833718852<D<3.833718854.
+The first enclosure follows from π=16 arctan(1/5)−4 arctan(1/239)
+by alternating-series bounds through exponents 17 and 5, respectively
+(or use 31 and 9). For logs take y=(x−1)/(x+1), use
+2 sum_(j=0)^(999) y^(2j+1)/(2j+1), error at most
+2|y|^2001/[2001(1−y²)]. For the square-root enclosure compare squares
+using those bounds for π and log 3. Use D's upper endpoint in log(C/D),
+lower endpoint in log(1−C/(4D)) and in −4C³/(3D²) for a lower bound;
+reverse those choices for the upper bound. These rational operations
+put the right side of (F) between −4.708666 and −4.708665.
+
+4. A ceiling on the arithmetic rates from Davidson's local costs
+
+Use u=p/M, v=c/M in [0,u/2], and
+ c_α(v)=floor((α+v)/u)+floor((α-v)/u)+1,
+ ν=4floor(1/u)-10floor(.01/u),
+ λ=ν+5(c_1-c_.99)-4c_.5, capacity=4c_.5.
+At fixed u>0 with p large the local costs g(j) are exactly the three
+options in Davidson (2.29). Boundaries of the floor cells have
+measure zero. Folding the residue classes gives ∫_0^(u/2)c_α(v)dv=α.
+For any price T and any trial probability distribution on permitted
+integer occupancies j at each v, g(j)>=Tj-H_v(T). If total expected
+occupancy is C, averaging this inequality upper-bounds every proposed
+price-based lower rate by the trial cost less the factorial charge.
+No assumption that the actual determinant realizes this assignment
+is required. Using either index set instead of the full factorial
+charge omits only three indices, which changes no leading rate on a
+fixed cell bounded away from zero.
+
+0<u<=.99. All occupied classes are bad. Write d=2C/u and θ={d}.
+At each v take j=floor(d) or ceil(d) with mean d. Capacity is enough:
+4c_.5>=4floor(1/u)>=ceil(d). The bad cost is j²+(λ-5)j.
+The mean λ across v is
+  λbar=ν-3.9/u=-4{1/u}+10{.01/u}.
+The mean j² is d²+θ(1-θ). The full factorial charge divided by M is
+u sum_(h>=1)(d-h)_+ = (u/2)[d²-d+θ(1-θ)].
+Cancellation leaves the upper bound B(u)=C(λbar-4). It also dominates
+the clearing fallback -8C.
+
+.99<u<=1. Use the same assignment. A good class has v<u-.99 and
+a single squared node there. Then c_.5=c_.99=1, c_1>=2 and ν=4,
+so λ>=5. Its cost exceeds the bad formula by 5j, even when the
+one-node maximum with νj is allowed. All remaining classes still
+use the bad cost. Thus B(u)+10C(u-.99)/u is an upper bound. The
+clearing fallback is covered here as well.
+
+1<u<=b. The occupied classes are the single squared nodes
+0<v<1/2. There assign j=1 with probability .05 and j=2 with
+probability .95, giving total occupancy C. Put t=(1.49-u)_+.
+The bad classes have measure t, and λ=-4 there, ν=0. Their costs
+at 1,2 are -8,-14, of mean -13.7. On good classes with λ=-4 the
+cost is zero in both occupancies. The only other good classes come
+from a shell hit, u-1<=v<u-.99 with v<=.5. Its measure is
+d_s(u)=min(.01,(1.5-u)_+) and λ=1 there. Its mean cost is
+.05·2+.95·6=5.8. The factorial charge is b-u. This gives
+  U_p(u)=-13.7t+5.8 d_s(u)-(b-u).
+It also bounds the MZ-14 fallback: 2 sum_(j=1)^4 min(C,jt)>=13.7t
+on [0,.49], by concavity and checking both endpoints. The eight-power
+fallback is lower as well: U_p increases up to 1.49, is at least
+−.46 on [1.49,b], and its value at 1+ is −7.605. Above b, the
+occupied classes have λ=-4, ν=0, no shell hits and no factorial cost.
+The same assignment returns zero.
+
+Integrate by ordinary fixed-interval PNT, or bound any finite-cell
+lower table via its pointwise price on each cell. At u=0 every actual
+finite table has an initial cutoff with the clearing estimate or the
+weaker source estimate; B is integrable and dominates it. Euler's
+constant γ enters only through ∫_0^1{1/u}du=1−γ, obtained by partition
+into (1/(j+1),1/j]. The corresponding integral for {.01/u} is
+.01(1−γ)+.01 log100. Combining all intervals gives
+
+ P_cap=C[−4−3.9(1−γ)+.1 log100]
+       +10C[.01+.99 log(.99)]
+       −(13.7/2)(.49)²−(.95)²/2+5.8(.00495)
+      =−7.1253692079... .
+
+For a simple enclosure of γ, the trapezoidal rule for 1/x on each
+[n,n+1] gives 0 < γ−(H_N−log N−1/(2N)) <= sum_(n>=N)1/(6n³).
+For N=1000 this is below 0.000000084. The log bounds of §3 then
+give -7.125371<P_cap<-7.125367. Together with (F) this proves the
+strict gap stated in MZ-18. Neither sharper PNT error terms nor a
+finer parameter mesh changes this leading-order obstruction.
+
+5. A prime-valuation refinement from opposite poles
+
+Write c_(ell,t) for the order-ell Laurent coefficient of w(x)P(x²)
+at the pole t. Oddness gives c_(ell,-t)=(-1)^(ell+1)c_(ell,t).
+Taking the shortened cutoff 99n in (2.18), the paired even-order
+harmonic terms involve the difference of H_(99n+t)^(ell+4) and
+H_(99n-t)^(ell+4). When their indices contain the same multiples
+of p, the difference is p-integral. This is an exact cancellation
+before taking any valuation lower bound.
+
+For an explicit block, fix p/M in (.79,.81) and t/M in (.09,.11),
+where t is a positive integer pole. There are exactly two opposite
+poles and one squared node in this residue pair; no other pole is
+congruent to them. Both harmonic indices lie between p and 2p, so
+the even terms cancel their single nonintegral summand exactly.
+The fixed denominator of a putative rational ζ(7) is a unit for
+large p. At t, the coefficients of z^4 w(t+z) all lie in p^4 Z_(p):
+the normalization contributes four powers, the nonpole differences
+are units, and the remaining factors have integral coefficients.
+
+In the integer polynomial basis translated by t², a local entry at
+degrees i,j includes only pole orders ell<=4-i-j. The odd orders 3,1
+can cost respectively 7,5 powers of p. Thus the valuations by total
+degree i+j=0,1,2,3 are at least -3,-3,-1,-1, and all later entries
+vanish. By determinant expansion, the lower valuations for local
+minors of sizes 0,1,2,3,4 are respectively
+   0, -3, -6, -5, -4.
+For size three a nonzero product cannot use two entries of cost -3:
+this would force rows and columns 0 and 1 already, and all entries
+with both indices >=2 vanish. At size four only the reverse diagonal
+can contribute. Integral basis change by Cauchy–Binet preserves the
+bounds for the integer-scaled rows. On this box λ=0, since the outer
+shell has no residue hit and c_.5=1. The original bad-class costs
+were 0,-4,-6,-6,-4. The gain of one power at sizes one and three
+uses additional arithmetic data beyond (2.29). This local gain does
+not supply a global margin of order 2.41669 or close WX-09.
+
+Status. MZ-17, MZ-18 and MZ-19 have on-paper derivations. The
+rationality-side results use ζ(7) rational only as a temporary
+hypothesis for contradiction. All constants are for the fixed
+nine-endpoint family. No RH or KGRH admission is used here. The
+global comparison for a stronger method is WX-09.
+
+Source: M. Davidson, arXiv:2612.06858v1, §§2.5–2.6. Formulas
+(2.23)–(2.32) give the input interfaces. The author's §4 positive
+margin concerns a distinct 15-endpoint, four-weight family.
+https://arxiv.org/html/2612.06858v1#S2.SS6
