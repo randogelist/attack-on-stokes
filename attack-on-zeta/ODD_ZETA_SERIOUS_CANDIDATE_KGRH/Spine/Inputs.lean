@@ -5,6 +5,7 @@ import Mathlib.Data.Nat.Totient
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Topology.Algebra.Monoid
+import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -43,15 +44,14 @@ def progressionPrimeWeight (L n : ℕ) : ℝ :=
 theorem progressionPrimeWeight_nonneg (L n : ℕ) :
     0 ≤ progressionPrimeWeight L n := by
   by_cases hn : n.Prime
-  · simp [progressionPrimeWeight, hn,
-      ArithmeticFunction.vonMangoldt.residueClass,
-      ArithmeticFunction.vonMangoldt_nonneg]
+  · simp only [progressionPrimeWeight, if_pos hn]
+    exact ArithmeticFunction.vonMangoldt.residueClass_nonneg
+      (1 : ZMod L) n
   · simp [progressionPrimeWeight, hn]
 
-/-- Real prime Dirichlet term, with the zero index explicitly removed. -/
+/-- Real prime Dirichlet term. The progression weight vanishes at zero. -/
 def primeTerm (L n : ℕ) (sigma : ℝ) : ℝ :=
-  if n = 0 then 0 else
-    progressionPrimeWeight L n / (n : ℝ) ^ sigma
+  progressionPrimeWeight L n / (n : ℝ) ^ sigma
 
 /-- The untwisted positive prime Dirichlet series on the progression. -/
 def primeSeries (L : ℕ) (sigma : ℝ) : ℝ :=
@@ -135,7 +135,7 @@ theorem primeSeries_summable
     have hres := hbase.indicator
       {n : ℕ | (n : ZMod L) = 1}
     have hprime := hres.indicator {n : ℕ | n.Prime}
-    simpa [LSeries.term_def, progressionPrimeWeight,
+    simpa [LSeriesSummable, LSeries.term_def, progressionPrimeWeight,
       ArithmeticFunction.vonMangoldt.residueClass] using hprime
   have habsc' :
       LSeries.abscissaOfAbsConv
