@@ -3646,7 +3646,8 @@ This closes WX-01A as BX-04. It still gives no uniform
 critical-half-plane bound for the centered fractional Mellin
 functional.
 
-A proposed, not-yet-activated conjectural input is now indexed:
+The user has selected the GDMRH route as the planned new
+conjectural input:
 
   CX-GDMRH(k,L) — GAUSS_DIRECTIONAL_MONTGOMERY_RH.
 
@@ -3654,18 +3655,20 @@ It supplements Universal Dedekind RH by asserting the uniform
 local L2 bound for the selected Gauss-weighted centered
 cross-character zero-resolvent. It is the exact directional
 Montgomery-type mean-square condition needed for CT(k,L).
-If explicitly adopted, it closes the Strong KGRH analytic
-endpoint conditionally. It is NOT claimed to follow from
-ordinary RH, individual Lindelof bounds, or classical
-Montgomery pair correlation for zeta alone.
+It is selected as a conditional input, but it is NOT proved
+and is NOT claimed to follow from ordinary RH, individual
+Lindelof bounds, or classical Montgomery pair correlation
+for zeta alone.
 
 A stronger arithmetic alternative is the uniform
 square-root discrepancy for the selected rational additive
 twists; BX-05 converts it to the centered 5/4 tail bound.
+This alternative is not an additional required CX.
 
-Activation is deliberately withheld: the candidate is not
-silently included among standing CX inputs, and WX-01B remains
-active until the user selects it.
+If CX-GDMRH(k,L) is admitted for every required k,L, it
+bypasses WX-01B for the direct conditional Strong KGRH theorem.
+The derivation of GDMRH itself from the frozen OZI receiver
+remains open and must not be conflated with conditional closure.
 
 A-Tierability for full RH-derived Strong KGRH:
   NOT READY — WX-01B remains active.
@@ -3686,7 +3689,7 @@ or evidence promotion is claimed for this new target.
 
 Detailed derivation:
   attack-on-zeta-odd/STRONG_KGRH_RH_DERIVATION_B-TIER.txt,
-  Version 1.9, Sections 10.1--10.10B.
+  Version 2.0, Sections 10.1--10.11.
 
 The exact finite Fourier vector is
   b_(q,a)(chi)=phi(q)^(-1)
@@ -3929,3 +3932,58 @@ native pass or kernel verification. The remaining modules still require
 the new target build.
 
 ======================================================================
+
+======================================================================
+37. FINAL CX PACKAGE — SELECTED GDMRH ROUTE
+======================================================================
+
+For the full Strong KGRH target, the planned load-bearing
+conditional package is exactly:
+
+  CX-RH01:
+    AX_UNIVERSAL_DEDEKIND_RH.
+
+  CX-AHVR01:
+    FULL_AHVR, with its fixed-primitive-character scope.
+
+  CX-AHVRPNT01:
+    AHVRPNT_UNCONDITIONAL, with its fixed-character,
+    fixed-test scope.
+
+  CX-GDMRH-ALL:
+    CX-GDMRH(k,L) for every k>=1 and L>=2.
+
+Together these yield KGRH_STRONG_ALL through BX-04 and
+the centered Mellin transfer.
+
+Still-conjectural / not established:
+  1. Universal Dedekind RH.
+  2. FULL_AHVR.
+  3. AHVRPNT_UNCONDITIONAL.
+  4. The new CX-GDMRH-ALL family.
+
+The first three are existing standing project admissions;
+CX-GDMRH-ALL is the only new CX introduced by the selected
+route. It is not claimed to follow from the first three.
+
+Auxiliary but not required as separate premises once GDMRH
+is directly admitted:
+  - CX-QQRH01: redundant for zero-location because
+    Universal Dedekind RH includes K=Q.
+  - CX-RR01: useful for deriving/interpreting GDMRH, not
+    required in the minimal direct conditional theorem.
+  - CX-GP01: useful for the OZI/UPSF derivation attempt, not
+    required in the minimal direct conditional theorem.
+
+Artin-Schreier / Weil remains an established theorem input.
+UNIFORM_ADDITIVE_TWIST_RH is an optional stronger substitute
+for GDMRH, not an additional required CX.
+
+Completion distinction:
+  - If CX-GDMRH-ALL is admitted, the conditional
+    Strong-KGRH theorem is closed through the direct route.
+  - If the goal is to DERIVE GDMRH from the existing RH/AHVR/
+    OZI machinery, WX-01B remains open. Admitting GDMRH does
+    not prove its derivation.
+
+No conjectural input is promoted to an unconditional theorem.
