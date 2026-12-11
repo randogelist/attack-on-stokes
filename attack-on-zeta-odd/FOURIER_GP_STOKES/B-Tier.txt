@@ -1242,6 +1242,75 @@ STATUS:
 
 ======================================================================
 
+11E. FINITE TARGET-ISOLATION CERTIFICATE: r=3, n=1
+======================================================================
+
+This is a finite exact rank certificate for the first nontrivial target
+case r=3. It does not prove the uniform rank theorem for all r.
+
+Here
+  eta0=150, zs=[45,45,45],
+  q=19, q-r=16, etaMin=48,
+  poleRange(1)=[49,103],
+  S_3={5,7,9,11,13,15,17}.
+
+Use the following seven pole-direction multisets:
+
+  V0: 48^3, 50^3, 53^3, 56^3, 60^3, 74;
+
+  V1: V0 with one 48 replaced by 49;
+  V2: V0 with one 48 replaced by 51;
+  V3: V0 with one 48 replaced by 52;
+  V4: V0 with one 48 replaced by 54;
+  V5: V0 with one 50 replaced by 55;
+  V6: V0 with one 50 replaced by 57.
+
+All seven are valid direction vectors. Their coefficient rows are
+A_(V,s,1), with
+
+  A_(V,s,1)
+    = binom(s-1,2) * sum_(k=49)^103 a_(s-2,k),
+
+and a_(i,k) is the coefficient of epsilon^(16-i) in the exact local
+expansion expan(1,k) for the corresponding Params vector.
+
+All denominators in these seven rational rows are products of factorials
+and nonzero integer differences of absolute value at most 54. They are
+therefore units modulo 1009.
+
+Reducing the exact coefficient matrix modulo 1009, with columns ordered
+as s=5,7,9,11,13,15,17, gives
+
+  [ 543  158    6  915   33  203  972 ]
+  [ 536  812  893  734  868   94  548 ]
+  [ 775  864  901  629   16  487  680 ]
+  [ 547    0  365  480  238  686  928 ]
+  [ 628  223  686  900  417   37  622 ]
+  [ 105  719  971  381  976  402  129 ]
+  [  63  761  488  833  872  425  956 ]
+
+Its determinant is
+
+  det = 737 mod 1009,
+
+which is nonzero. Therefore the seven rational coefficient vectors
+are linearly independent over Q.
+
+This proves that the target-isolation coefficient matrix has full rank
+for r=3 at n=1. It also confirms that the multiplicity perturbation
+family is not merely a count of distinct direction vectors: in this
+finite instance its actual GP coefficient projection has full rank.
+
+EVIDENCE BOUNDARY:
+  Exact finite-field reduction and determinant: PROVED_ON_PAPER.
+  Uniform rank for every odd r>=3 and a suitable n: OPEN.
+  Lean formalization of this finite certificate: PENDING.
+  This finite rank certificate alone does not provide the saddle,
+  denominator, cofactor-height, or prime-local nonvanishing estimates
+  required for irrationality of a target value.
+
+======================================================================
+
 ======================================================================
 
 ======================================================================
@@ -1400,6 +1469,12 @@ BX10 ZUDILIN_INTERVAL_ODD_ZETA_IRRATIONALITY
   result was not verified in this batch. The current Lean 4.33.0 project
   port remains pending. This does not establish irrationality of each
   individual value.
+
+BX11 R3_TARGET_ISOLATION_MODULAR_CERTIFICATE
+  Exact 7-by-7 coefficient matrix for r=3,n=1 has determinant 737
+  modulo 1009. Denominators are 1009-units, so the rational determinant
+  is nonzero. Paper-complete finite certificate; Lean verification pending.
+  This is not the uniform rank theorem WX07.
 
 BX STATUS:
   Paper derivation complete; Lean source and exact dependency closure
@@ -1578,13 +1653,15 @@ AX:
   fibres, gcd/Jordan Gram factorisation, GP Hankel representation,
   GP-Loewner trace/essential shift, higher-order filter identities,
   prime-local congruence, and exact single-entry Zudilin phase
-  perturbation form the A-Tierable structural spine.
+  perturbation plus the sublinear multiplicity phase/arithmetic
+  identities form the A-Tierable structural spine.
 
 BX:
   The exact finite and operator identities listed in Section 12 are
   paper-complete formalization candidates. BX10 has an upstream Lean
   source; its comparator6r result and the current Lean 4.33.0 project
-  port are not verified in this batch.
+  port are not verified in this batch. BX11 is a new finite modular
+  determinant certificate awaiting Lean formalization.
 
 WX:
   The current single-filter saddle has an inadequate candidate exponent
