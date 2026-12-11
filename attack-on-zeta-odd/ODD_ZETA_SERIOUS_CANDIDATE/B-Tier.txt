@@ -3623,8 +3623,9 @@ formulation; its PC-RH-MOMENT input is not currently derived from
 the existing admissions.
 
 The new finite-Fourier matrix-measure construction in Section 36
-gives a uniform Gauss-direction total-variation/Herglotz bound
-for a positive prime-power measure. It does not yet bound the
+gives a uniform Gauss-direction total-variation bound and a
+uniform cross-Stieltjes transform bound for a positive
+prime-power matrix measure. It does not yet bound the
 negative fractional Mellin continuation at the critical boundary.
 
 A-Tierability for full RH-derived Strong KGRH:
