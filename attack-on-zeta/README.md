@@ -636,3 +636,12 @@ one cofinal seed, two derivative/gamma selectors, and a reduced adjacent
 Wronskian. Its common-state synchrony and Wronskian provider remain open;
 the dossier does not claim an odd-zeta irrationality theorem or Lean
 verification.
+
+## Gross Arithmetic Breakthrough (GAB)
+
+The [GAB B-Tier dossier](GROSS_ARITHMETIC_BREAKTHROUGH/README.md) is at
+v36. The new common GP/SOLOBOLO carrier places the shifted-Hurwitz moment
+models and the GP endpoint in one Hilbert space with common commuting
+multiplication operators. Derivative/gamma raw KINGS channels are two
+readouts of one target/seed vector. The common integer dual-row adapter
+and arithmetic reduced-Wronskian identification remain open.
