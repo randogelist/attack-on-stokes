@@ -619,8 +619,8 @@ has total variation
 
   ||nu_(q,a,c)||_TV <=2 zeta(3),
 
-uniformly in q and a. Its Stieltjes/Herglotz transform therefore
-satisfies, for z outside [0,1],
+uniformly in q and a. The matrix-valued Stieltjes transform is Herglotz; its cross
+matrix coefficient satisfies, for z outside [0,1],
 
   |integral (t-z)^(-1) dnu_(q,a,c)(t)|
      <= 2 zeta(3)/dist(z,[0,1]).
@@ -874,7 +874,7 @@ identities alone.
 
 New paper-closed AX:
   AX-08 FINITE_FOURIER_GAUSS_VECTOR_MATRIX_MEASURE.
-  AX-09 UNIFORM_TOTAL_VARIATION_AND_HERGlOTZ_BOUND.
+  AX-09 UNIFORM_CROSS_STIELTJES_BOUND_FROM_POSITIVE_MATRIX_MEASURE.
   AX-10 VON_MANGOLDT_FRACTIONAL_MELLIN_IDENTITY.
   AX-11 KINGS_NEG_FDSP2_PHASE_AND_OZI_PARSEVAL_IDENTITIES.
 
