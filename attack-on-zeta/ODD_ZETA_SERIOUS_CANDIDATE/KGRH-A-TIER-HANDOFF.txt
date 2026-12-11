@@ -6,10 +6,11 @@ STATUS
 KGRH-specific Lean source candidate prepared and committed.
 Source statically read back; no Lean/Lake/kernel execution has occurred.
 No native request is registered for this route.
-Classification: one-CX conditional source candidate. The BX10
-logarithmic-derivative bridge is now proved internally in LogDerivative.lean
-from Mathlib's LSeries derivative theorem. No external BX10 provider
-argument remains in the public theorem types.
+Classification: one-CX conditional source candidate; A-Tierability ready
+on paper. The BX10 logarithmic-derivative bridge is proved internally
+in LogDerivative.lean from Mathlib's LSeries derivative theorem.
+No external BX10 provider argument remains in the public theorem types.
+Native compilation and kernel verification remain pending.
 
 WORKING BRANCH: main
 PACKAGE ROOT: attack-on-zeta
@@ -107,13 +108,13 @@ DEPENDENCY CLASSIFICATION
 
   BX10:
     KGRH_LOG_DERIVATIVE_PRIME_SERIES_IDENTITY.
-    Internal theorem in Spine/LogDerivative.lean. It uses
+    Closed on paper and proved in Spine/LogDerivative.lean. It uses
       LSeries.abscissaOfAbsConv_le_of_le_const;
       LSeries_hasDerivAt;
       LSeriesSummable_logMul_of_lt_re.
     The coefficient bound gives abscissa <= 1; the L-series
     derivative and exponential chain rule prove the exact identity.
-    BX10 is no longer an external theorem-provider argument.
+    BX10 is internal and is no longer a public theorem argument.
 
 
   BX01:
@@ -165,12 +166,13 @@ EVIDENCE / WORKER BINDING
 -------------------------
 
   KGRH-specific Lean source: PREPARED; static readback only.
-  Latest source commit: ed07fa5e5819b745e624c627024d3e1696fb5efa.
+  Latest source commit: 9fa3df296574727297ebc7efb1c3acc732b91865.
   Added the zeta(7)-only theorem with the minimal k=3 KGRH slice.
   Current zeta(7) public argument:
     KGRHStrongCofinalSeven only.
   BX10 is proved internally in LogDerivative.lean; no BX10 binder
   remains in the public theorem.
+  A-Tierability ready on paper; A-Tier execution not yet started.
   KGRH-specific compile request: NONE.
   Worker assignment for this new target: NONE.
   Native compilation/kernel audit: NOT RUN.
