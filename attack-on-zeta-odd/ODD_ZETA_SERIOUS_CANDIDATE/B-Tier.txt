@@ -3837,22 +3837,27 @@ Therefore the required proof is the symmetry of the Mathlib theorem:
 The previous source correction had removed .symm. That was incorrect.
 The current source restores .symm.
 
-Latest source correction:
+Historical PhaseCollapse source correction:
   a39393455beb2ba38c4009444bacb6c09a3206bb.
 
-The same edit explicitly imports:
+That edit explicitly imports:
   Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
   Mathlib.Data.Complex.Basic
   Mathlib.Data.Rat.Cast.Lemmas
 
+The latest source now includes the later combined-indicator correction:
+  ee7be6e6befd59bc4ca6541cf86320e82a162eb3.
+
 Request 04 remains immutably bound to:
-  bf2da61a41076c78385be01feb063366f3c4015c
+  bf2da61a41076c78385be01feb063366f3c4015c.
+It is confirmed FINISHED with exit_code=1, phase=build, on run
+48830844737 attempt 1. Its exact type mismatch and correction are
+recorded in Section 38.
 
-It does not compile or verify source a3939345. Its later state remains
-UNKNOWN; no CI/GitHub polling was performed. No duplicate is submitted
-until request 04 has a matching terminal result.
+Request 05 is bound to the latest source ee7be6e6 and is SUBMITTED only.
+Its later state is UNKNOWN; no polling was performed.
 
-This is a source-level correction, not a compilation result.
+These are source-level corrections, not compilation or kernel-pass results.
 
 ======================================================================
 
