@@ -1,6 +1,6 @@
 # GROSS_ARITHMETIC_BREAKTHROUGH (GAB)
 
-**Version:** 36  
+**Version:** 37  
 **Status:** B-Tier research dossier  
 **Date:** 11 December 2026  
 **Branch:** `main`
@@ -9,30 +9,26 @@
 
 The preferred direct route remains **one cofinal seed / two selector flavours / reduced Wronskian**.
 
-Version 36 adds an explicit common spectral carrier for GP and SOLOBOLO:
+Version 37 integrates the GP-Stokes coefficient-functional independence result into the common GP/SOLOBOLO carrier.
 
-- One Hilbert space (L^2((0,1),dx/(1-x))).
-- One positive contraction (S=M_x) and one commuting degree operator (D=M_{-log x}).
-- An exact realization of every shifted-Hurwitz SOLOBOLO Gram.
-- A unitary transport of the GP positive measure into the same Hilbert space.
-- A cyclic GP endpoint, so SOLOBOLO vectors are limits of rational polynomial filters of the GP state.
-- Derivative and gamma KINGS selectors as two readouts of one target/seed vector.
-- A strictly nonzero spectral cross-Wronskian.
+New result:
+- The GP coefficient functionals `Lambda_3` and `Lambda_5` are independent.
+- Their values on monomials have an eventually nonzero adjacent Wronskian, derived from the exact pole-order staircase.
+- Their polynomial variable `(D+76I)^2` belongs to the same common operator algebra as the SOLOBOLO orbit and the derivative/gamma readouts.
 
-## What is closed and what remains open
+## What remains open
 
-The common carrier and raw selector synchrony are now paper-derived BX endpoints (`BX-83`–`BX-88`). This does **not** yet construct the common integer-normalized SOLOBOLO dual rows or identify the spectral Wronskian with the arithmetic reduced Wronskian.
+The GP coefficient Wronskian is not yet identified with the arithmetic SOLOBOLO reduced Wronskian. In particular, target contraction and denominator/jet control are still required.
 
-The active coefficient-level work is:
+Active work:
+- **WX-36:** GP coefficient-to-SOLOBOLO dual-row adapter.
+- **WX-37:** target-isolating polynomial sequence with contraction.
+- **WX-38:** GP-to-GAB arithmetic Wronskian identification.
 
-- **WX-31A:** rational polynomial cyclic approximation with denominator/height control.
-- **WX-31B:** common-carrier integer dual-row realization.
-- **WX-32:** arithmetic-to-spectral reduced-Wronskian identification.
-- **WX-33–WX-35:** alternative Dodgson, modular, and prime-log Wronskian providers.
-
-The Pearson signed Hankel determinant remains separate from the canonical positive SOLOBOLO Gram. No RH input, universal odd-zeta irrationality theorem, Lean pass, or A-Tier certification is claimed.
+The v36 common carrier and v35 one-seed/two-selector construction are preserved in the full dossier history. No RH input, universal odd-zeta irrationality theorem, Lean pass, or A-Tier certification is claimed.
 
 ## Dossiers
 
-- [Complete v36 B-Tier dossier](GROSS_ARITHMETIC_BREAKTHROUGH_B_TIER_v36_COMMON_GP_SOLOBOLO_CARRIER_20261211.txt)
-- [Historical v35 one-seed/two-selector dossier](GROSS_ARITHMETIC_BREAKTHROUGH_B_TIER_v35_20261211.txt)
+- [Complete v37 B-Tier dossier](GROSS_ARITHMETIC_BREAKTHROUGH_B_TIER_v37_GP_FUNCTIONAL_WRONSKIAN_20261211.txt)
+- [v36 common GP/SOLOBOLO carrier](GROSS_ARITHMETIC_BREAKTHROUGH_B_TIER_v36_COMMON_GP_SOLOBOLO_CARRIER_20261211.txt)
+- [v35 one-seed/two-selector dossier](GROSS_ARITHMETIC_BREAKTHROUGH_B_TIER_v35_20261211.txt)
