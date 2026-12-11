@@ -1,6 +1,6 @@
 STRONG KGRH FROM EXISTING RH-TYPE ADMISSIONS
 B-TIER RESEARCH DOSSIER
-Version: 1.2
+Version: 1.3
 Date: 2026-12-11
 Repository: randogelist/attack-on-stokes
 Branch: main
@@ -687,8 +687,10 @@ For a fixed progression modulus L, enlarge the character index
 to Xhat_q x Xhat_L and use the progression vector
 1_L=(1)_(eta mod L). Its norm is sqrt(phi(L),) a constant for
 the fixed-slice problem. The corresponding matrix coefficient
-selects n==1 mod L and gives the factor phi(L) after the
-normalization is fixed.
+selects n==1 mod L and gives the factor phi(L). Its Gauss-side
+quadratic mass is at most phi(L)^2 C_Lambda, so the cross-measure
+variation is at most phi(L) C_Lambda. This is uniform in q for
+fixed L.
 
 The difference between the full von Mangoldt prime-power series
 and the KINGS prime-only logarithmic derivative is the m>=2
@@ -699,9 +701,16 @@ convergent on Re(s)>1/2, since
     <=sum_p (log p)p^(-2 sigma)/(1-p^(-sigma))<infinity
     for sigma>1/2.
 
+For the moving-conductor sequence choose q_j prime and q_j not
+dividing L. This is no restriction on approximation: for any
+irrational alpha, choose a_j to be a nearest integer to alpha*q_j;
+then |alpha-a_j/q_j|<=1/(2q_j) and q_j may tend to infinity
+through primes. The only omitted prime is p=q_j, whose contribution
+(log q_j)q_j^(-s) tends to zero locally uniformly on Re(s)>1/2.
+
 The omitted primes dividing q contribute a finite term which
 is locally bounded and tends to zero as q tends to infinity on
-each compact subset of Re(s)>1/2.
+each compact subset of Re(s)>1/2 when q is prime.
 
 10.4. The exact boundary obstruction
 
@@ -773,6 +782,16 @@ These are Parseval/Gram identities. They give a normalized
 phase-variance decomposition, not by themselves a square-root
 prime-discrepancy estimate or a local bound for the mixed
 zero-resolvent.
+
+The KINGS target uses the phase Q_k(p)zeta(2k+1), with no
+extra integer multiplier. The NEG/FDSP2 generator has the exact
+phase g_k Q_k(p)zeta(2k+1), where
+  g_k=gcd((2k-1)!!,|n_k|).
+The adjacent-degree FDSP2 identity before NEG content compression
+is exactly Q_k(p)zeta(2k+1). An OZI embedding must preserve this
+normalization; it may not silently replace zeta by g_k*zeta or
+drop g_k. If the NEG generator is used, an explicit inverse/dilation
+intertwiner is required.
 
 The exact missing source map is now specified as follows.
 For each rational approximant (q,a), construct
