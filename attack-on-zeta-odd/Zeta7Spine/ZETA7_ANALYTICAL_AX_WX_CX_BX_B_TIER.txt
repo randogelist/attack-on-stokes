@@ -1,6 +1,6 @@
 ZETA7_ANALYTICAL_AX_WX_CX_BX_CLASSIFICATION
 B-TIER INPUT AND ENDPOINT DOSSIER
-Version: 1.7
+Version: 1.8
 Date: 2026-12-11
 Repository: randogelist/attack-on-stokes
 Branch: main
@@ -34,15 +34,22 @@ CANONICAL EXISTING ENDPOINTS
 
 0. CLASSIFICATION CONTRACT
 
-The four labels are project workflow classifications. They are not four
-different logical kinds of theorem and must not be conflated.
+The five labels are project workflow classifications. They are not
+five different logical kinds of theorem and must not be conflated.
+
+LAX — LITERATURE AXIOM
+  A named literature-level RH-type assumption explicitly admitted by
+  the project. LAX is an assumption class, not an unconditional theorem.
+  Universal Dedekind RH and GDMRH are classified as LAX in this target.
+  The exact bibliographic provenance of a particular formulation is
+  tracked separately; the label does not fabricate a citation.
 
 AX — A-TIERABLE WITHIN THE PROJECT
   Exact mathematical input, identity, estimate, or already available
   project theorem whose derivation is sufficiently specified to be
   assembled as an A-Tier input. AX does not mean "axiom", does not mean
   Lean-verified, and does not by itself close zeta(7). If an AX lemma is
-  conditional on GRH, the GRH assumption is separately listed under CX.
+  conditional on a LAX or CX, that assumption is separately listed.
 
 WX — WORK INPUT / EXPECTED CLOSURE
   A specific missing analytic or arithmetic theorem with an identified
@@ -50,12 +57,15 @@ WX — WORK INPUT / EXPECTED CLOSURE
   mathematical work. WX is not an allowed axiom and cannot be silently
   assumed in a strict proof.
 
-CX — CONJECTURAL INPUT EXPLICITLY ADMITTED
-  A conjectural hypothesis that may be used only when named explicitly
-  in a conditional theorem. Examples include Dirichlet GRH, universal
-  Dedekind RH, KGRH, and the project's named RE_ZETA7 research assumptions.
-  Using CX makes the resulting closure conditional. CX is not a theorem
-  proved by this dossier.
+CX — PROJECT CONJECTURAL INPUT EXPLICITLY ADMITTED
+  A conjectural project input that may be used only when named explicitly
+  in a conditional theorem. Examples include FULL_AHVR, AHVRPNT_UNCONDITIONAL,
+  KGRH admissions and the named RE_ZETA7 research assumptions. Using CX
+  makes the resulting closure conditional. CX is not a theorem proved
+  by this dossier.
+
+LAX and CX are distinct assumption labels. A Literature Axiom is not
+silently relabelled CX; both remain explicit assumptions in the theorem.
 
 BX — FORMAL ENDPOINT AWAITING LEAN VERIFICATION
   An exact theorem endpoint with a fixed statement and a proof body or
@@ -69,11 +79,12 @@ BX — FORMAL ENDPOINT AWAITING LEAN VERIFICATION
 Important:
   AX is a mathematical readiness class.
   WX is an open work obligation.
-  CX is an explicit conditional assumption.
+  LAX is an admitted Literature Axiom.
+  CX is an explicit project-conjectural assumption.
   BX is a source-level formal endpoint with verification pending.
 
-A conditional theorem can have AX proof components, CX hypotheses, WX
-providers still to be proved, and a BX Lean receiver. These labels attach
+A conditional theorem can have AX proof components, LAX/CX hypotheses,
+WX providers still to be proved, and a BX Lean receiver. These labels attach
 to different layers; they do not automatically promote one another.
 
 
@@ -2305,3 +2316,169 @@ conditional zeta(7) conclusion; it does not prove or reclassify them.
 
 Remaining WX endpoints: 6
 
+17. MERGED GDMRH -> STRONG KGRH COFINAL -> ZETA(7) IRRATIONALITY
+
+17.1. Active target and scope reduction
+
+The active target is ZETA7_IRRATIONALITY. The all-weight,
+all-modulus theorem KGRH_STRONG_ALL is a stronger generalization
+and is not needed for this target.
+
+For k=3,
+
+  Q_3(p)=p^8(p-1).
+
+The full Literature Axiom LAX-GDMRH-ALL implies every fixed
+slice GDMRH(3,L). The exact minimal restriction needed for
+zeta(7) is only the cofinal factorial family.
+
+Define
+
+  LAX-GDMRH-7-COFINAL:
+    for every J>=2, there exists j>=J such that
+      GDMRH(3,j!).
+
+Here GDMRH(3,L) is the selected local-L2 bound for the exact
+centered Gauss-weighted cross-character resolvent in §10.10
+of STRONG_KGRH_RH_DERIVATION_B-TIER.txt, with q_n prime,
+q_n>max(L,9), q_n not dividing L, and a_n nearest to
+q_n*zeta(7). The centered principal pole, imprimitive,
+archimedean, prime-power and omitted-q corrections are retained.
+
+LAX-GDMRH-7-COFINAL is a restriction of the selected GDMRH
+Literature Axiom, not a second independent assumption. It is
+strictly weaker than LAX-GDMRH-ALL.
+
+17.2. Fixed-slice analytic transfer
+
+For each selected factorial modulus L=j!, the exact transfer is
+
+  LAX-RH01
+    + CX-AHVR01
+    + CX-AHVRPNT01
+    + GDMRH(3,L)
+      ==> KGRH_STRONG(3,L).
+
+The L2 bound on the centered resolvent gives local boundedness
+on compact subsets of Omega by the subharmonic mean-value
+inequality. Montel gives a locally uniform subsequential limit.
+On Re(s)>1, the rational phases e_(q_n)(a_n Q_3(p)) converge
+to exp(2*pi*i*zeta(7)Q_3(p)); dominated convergence identifies
+the limit with the actual KINGS logarithmic derivative. The
+centered AHVR matrix identity and the uniform correction terms
+then give holomorphic continuation of D_(3,L) to Omega.
+Integrating -D and exponentiating gives the holomorphic
+zero-free KINGS product.
+
+17.3. Cofinalization
+
+Since LAX-GDMRH-7-COFINAL supplies such a modulus above every
+J, the fixed-slice transfer gives
+
+  for every J>=2, there exists j>=J with
+    KGRH_STRONG(3,j!).
+
+This is exactly KGRH_STRONG_COFINAL_3, represented in the
+prepared Lean interface by KGRHStrongCofinalSeven.
+
+No all-k assumption and no all-modulus assumption is required.
+
+17.4. Existing arithmetic contradiction
+
+Assume zeta(7)=a/q in lowest terms. Choose J=max(q,2).
+By cofinality choose j>=J with L=j! and
+KGRH_STRONG(3,L). Then q|L. For every prime p==1 mod L,
+
+  q | p-1 | p^8(p-1)=Q_3(p),
+
+so the KINGS phase is exactly one:
+
+  exp(2*pi*i*(a/q)Q_3(p))=1.
+
+For real sigma>1,
+
+  D_(3,L)(sigma)
+    =phi(L)sum_(p prime,p==1 mod L)(log p)p^(-sigma),
+
+a positive series. Strong KGRH makes K_(3,L) holomorphic
+and zero-free at s=1, so D=-K'/K is bounded just to the
+right of 1. Positivity, finite-sum continuity and sigma
+downarrow1 give a bound independent of every finite cutoff X:
+
+  phi(L)sum_(p<=X,p==1 mod L)(log p)/p <= C.
+
+This contradicts Mathlib's existing nonsummability theorem
+ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div
+for the unit residue class modulo L.
+
+Therefore
+
+  zeta(7) notin Q.
+
+This final arithmetic receiver is already source-prepared as
+zeta7_irrational_of_KGRHStrongCofinalSeven.
+
+17.5. Final minimal assumption register
+
+LITERATURE AXIOMS:
+  LAX-RH01:
+    Universal Dedekind RH for every number field.
+
+  LAX-GDMRH-7-COFINAL:
+    for every J>=2 there exists j>=J with GDMRH(3,j!).
+
+PROJECT CX:
+  CX-AHVR01:
+    FULL_AHVR, fixed primitive-character witness/readout scope.
+
+  CX-AHVRPNT01:
+    AHVRPNT_UNCONDITIONAL, fixed-character/fixed-test
+    prime-zero reconstruction scope.
+
+ESTABLISHED THEOREM INPUT:
+  Artin-Schreier / Weil where used for the principal
+  finite-field Gauss coefficient.
+
+AUXILIARY, NOT REQUIRED AS SEPARATE PREMISES:
+  CX-QQRH01, CX-RR01, CX-GP01.
+  The stronger all-(k,L) LAX-GDMRH-ALL is optional and
+  implies LAX-GDMRH-7-COFINAL.
+
+The merged target theorem is exactly
+
+  LAX-RH01
+    + LAX-GDMRH-7-COFINAL
+    + CX-AHVR01
+    + CX-AHVRPNT01
+      ==> Irrational(zeta(7)).
+
+No universal odd-zeta irrationality theorem is claimed.
+
+17.6. Evidence boundary and WX accounting
+
+For the selected conditional zeta(7) target, all paper
+implications are now specified. GDMRH is admitted as a
+Literature Axiom, not derived. The previous WX-01B remains
+only for the separate objective of deriving GDMRH from
+LAX-RH01 and the other AHVR/OZI inputs.
+
+The existing Lean theorem
+  ZETA7_KGRH_CONDITIONAL_PUBLIC
+currently takes KGRHStrongCofinalSeven directly. The upstream
+four-input LAX/CX wrapper that derives this cofinal premise
+from GDMRH has not yet been encoded in Lean.
+
+Thus:
+  B-Tier conditional chain: closed;
+  A-Tierability: ready;
+  native Lean formalization of the merged wrapper: pending;
+  compilation/kernel verification: pending;
+  no conditional-formal-closure signal is issued.
+
+Active target: ZETA7_IRRATIONALITY via LAX-GDMRH-7-COFINAL.
+The alternative-route WX-02/WX-03/WX-05/WX-06/WX-09/WX-10
+remain in the broader analytical register but are bypassed
+by this selected conditional route.
+
+Remaining WX endpoints: 0
+A-Tierability ready
