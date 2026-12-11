@@ -7,6 +7,7 @@ NAME STATUS: FROZEN
 Repository: randogelist/attack-on-stokes
 Branch: main
 Research source inspected: 645563796ba3c62e2c700c6c10a765e178e062bd
+Project head inspected at pickup: e4fd1b9cadf2d06b30bfb7440b23ca931783d866
 Workflow authority observed:
   randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
 CI contract observed:
@@ -948,14 +949,19 @@ CLOSED ON PAPER:
   * GKMTC is equivalent to KGRH_WEAK;
   * the double-cofinal trace is equivalent to the full GKMTC family.
 
-OPEN:
+OPTIONAL / NON-BLOCKING OPEN BRANCHES:
+  These remain open research tasks, but none is a prerequisite for the
+  frozen direct theorem CX03 -> BX10 -> BX01. They are retained for
+  cross-branch development and must not be counted as active WX blockers.
+
   * constructing the universal dyadic Gauss-vector HVR packet with
     exact zeroth-cell readout and subexponential row variation from the
     AHVRPNT/QQRH/GP/HVR architecture, or deriving the subcritical
     dyadic mixed-prime budget of Section 24;
-  * deriving the stronger KGRH_STRONG zero-free continuation on a
-    cofinal factorial family from an explicitly permitted RH/GRH/AHVR/QQRH
-    package, or finding another independent phase-rigidity input;
+  * deriving KGRH_STRONG from RH/GRH/AHVR/QQRH. The MZ-11 routes now
+    identify sufficient additional inputs (KINGS_VERTICAL_COMPACTNESS,
+    moving-conductor compactness CT(k,L), or the actual prime-phase
+    mean-square estimate); none follows from RH alone;
   * Lean-verifying the Rhin/Vinogradov reverse implication and its
     weighted Abelian transfer;
   * identifying the GP receiver with the existing
