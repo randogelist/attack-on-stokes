@@ -1352,9 +1352,12 @@ Let a0=famA. The existing base certificates give
   e(a0)<=-9.
 
 For 1<=ell<=26, put delta_ell=Pi_(48+ell)-Pi_48.
+At the base point a0, monotonicity in ell gives
+
+  0<=delta_ell(a0)<=delta_26(a0)<64.235.
+
 On [a0,a0+0.45], direct differentiation gives
 
-  0<=delta_ell(u)<=delta_26(a0)<64.235,
   0<=delta_ell'(u)<=0.70.
 
 The existing base derivative data give g'(a0)=0 and
@@ -1387,6 +1390,7 @@ analytic exponent -225.80r+O(1) with the denominator exponent
 This is a budget calculation, not yet a full complex steepest-descent
 proof. The following remain WX obligations:
   - certify |g'''|<=0.06 on the stated interval;
+  - prove the g''' interval bound used in the strong-concavity estimate;
   - construct the perturbed complex saddle uniformly over all patterns;
   - retain a uniform off-sigma contour gap after adding the phase
     perturbations;
