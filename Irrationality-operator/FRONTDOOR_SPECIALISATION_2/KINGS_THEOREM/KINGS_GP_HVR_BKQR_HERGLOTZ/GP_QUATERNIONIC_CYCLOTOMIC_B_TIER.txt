@@ -1136,8 +1136,9 @@ CONDITIONAL CONSEQUENCES
   Universal Dedekind-RH admission implies the corresponding GRH
   zero-location statements for the four Dirichlet factors of
   zeta_(Q(zeta_8)).
-  Any use of KGRH for D_(k,8) remains an explicit stronger
-  KINGS admission and is not inferred from Dedekind RH.
+  Any KGRH transfer for the L=8 additive twist Z_(k,8) and its
+  logarithmic derivative remains an explicit stronger KINGS admission
+  and is not inferred from Dedekind RH.
 
 OPEN ANALYTICAL / ARITHMETIC TRANSFERS
 
