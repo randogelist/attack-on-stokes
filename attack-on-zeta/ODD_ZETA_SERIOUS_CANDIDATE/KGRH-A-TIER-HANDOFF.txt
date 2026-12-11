@@ -104,8 +104,21 @@ DEPENDENCY CLASSIFICATION
   BX10:
     KGRH_LOG_DERIVATIVE_PRIME_SERIES_IDENTITY.
     Explicit theorem-provider family for real-series summability and
-    the differentiated Euler-product identity. Complex-series
-    convergence is to be established inside that analytic proof.
+    the differentiated Euler-product identity.
+
+    Direct Mathlib route identified:
+      Mathlib.NumberTheory.LSeries.Convergence:
+        LSeries.abscissaOfAbsConv_le_one_of_isBigO_one;
+      Mathlib.NumberTheory.LSeries.Deriv:
+        LSeries_deriv;
+        LSeriesSummable_logMul_of_lt_re.
+
+    The KINGS coefficient sequence is bounded by 1, hence its
+    abscissa of absolute convergence is at most 1. The standard
+    L-series derivative formula and the chain rule for exp give
+    -K'/K as the prime logarithmic-derivative series on Re(s)>1.
+    The remaining Lean step is to internalize this derivation and
+    remove BX10Family/BX10SevenFamily from the public theorem types.
 
 
   BX01:
@@ -162,8 +175,9 @@ EVIDENCE / WORKER BINDING
   Current zeta(7) public arguments:
     KGRHStrongCofinalSeven and BX10SevenFamily.
   BX10SevenFamily remains an explicit theorem-provider obligation,
-  not a conjecture; it must be proved from the Euler-product identity
-  before the receiver becomes a one-CX theorem.
+  not a conjecture. The exact Mathlib LSeries derivative route is
+  identified in the dependency section; its proof must be internalized
+  before the receiver becomes a one-CX public theorem.
   KGRH-specific compile request: NONE.
   Worker assignment for this new target: NONE.
   Native compilation/kernel audit: NOT RUN.
