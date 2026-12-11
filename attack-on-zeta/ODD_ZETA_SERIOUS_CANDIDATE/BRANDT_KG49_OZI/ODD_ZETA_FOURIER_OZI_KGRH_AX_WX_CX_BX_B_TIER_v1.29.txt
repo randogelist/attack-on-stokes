@@ -11999,66 +11999,61 @@ END PREINDEX UPDATE — GROSS PAIR / MATCHED-ANCHOR TRANSFER
 ======================================================================
 
 ======================================================================
-57. BRANDT / KG50 / KG49 / OZI PHASE-GRAM CROSS-INFERENCE
+57. BRANDT / KG49 / KG50 / OZI PHASE-GRAM CROSS-INFERENCE
 ======================================================================
 
-57.0  EXECUTIVE RESULT
----------------------
-
-This continuation connects the fixed Hecke-generated Gross pair to
-the KG50 seed-frequency phase quotient and the OZI second-order
-receiver.
+57.0 EXECUTIVE RESULT
+--------------------
 
 Fix k<j and put
 
-    Z_k = zeta(2k+1),  Z_j = zeta(2j+1),
-    P = Z_k+Z_j,
+    Z_k=zeta(2k+1), Z_j=zeta(2j+1), P=Z_k+Z_j,
     Q_j(p)=p^(3j-1)(p-1).
 
 The pointwise PLUS/seed phase identity is
 
     chi_P(p) conjugate(chi_j(p))
-       = exp(2*pi*i Q_j(p) Z_k),
+       =exp(2*pi*i Q_j(p) Z_k),
 
-where
+where chi_P(p)=exp(2*pi*i Q_j(p)P) and
+chi_j(p)=exp(2*pi*i Q_j(p)Z_j).
 
-    chi_P(p)=exp(2*pi*i Q_j(p)P),
-    chi_j(p)=exp(2*pi*i Q_j(p)Z_j).
+Retain the fixed Hecke-generated Gross pair from the preceding
+dossier sections:
 
-Let E be the distinguished Brandt eigenline, P_E its orthogonal
-projection, and P_perp=I-P_E. With the recorded Gross vertices
-x=3309, y=2297, z=6256, define
+    a=P_E delta_6256,
+    w=P_perp(delta_3309-delta_2297),
+    g_+=a+w, g_-=a-w.
 
-    a=P_E delta_z,
-    w=P_perp(delta_x-delta_y),
-    g_+=a+w,
-    g_-=a-w.
+Here E is the distinguished Brandt eigenline, P_E is its
+orthogonal projection and P_perp=I-P_E. The recorded finite
+modular independence certificate and positive integral Brandt
+form give a!=0 and w!=0.
 
-The finite modular independence certificate and the positive
-integral Brandt form give a!=0 and w!=0. Define the fixed
-embedding
+Define J:C^2->H_B by J(s,t)=s g_+ + t g_-. Since a and w are
+orthogonal,
 
-    J:C^2 -> H_B,
-    J(s,t)=s g_+ + t g_-.
+    J*J=[[A+B,A-B],[A-B,A+B]],
+    A=||a||_W^2, B=||w||_W^2,
 
-Then
+and therefore
 
-    det(J*J)=4 ||a||^2 ||w||^2 >0.
+    det(J*J)=4AB>0.
 
 For the minimal two-coordinate phase frame
 
     v_P(p)=(chi_P(p),1)^T,
     v_j(p)=(chi_j(p),1)^T,
 
-one obtains the exact identity
+one has the exact identity
 
     ------------------------------------------------------------
-    det Gram(J v_P(p), J v_j(p))
-      = det(J*J) |exp(2*pi*i Q_j(p) Z_k)-1|^2.
+    det Gram(Jv_P(p),Jv_j(p))
+      =det(J*J)|exp(2*pi*iQ_j(p)Z_k)-1|^2.
     ------------------------------------------------------------
 
-This is an exact finite algebraic identity. It uses no RH, KGRH,
-PNT, or odd-zeta irrationality assumption.
+This is finite algebra. It uses no RH, KGRH, PNT, or
+odd-zeta irrationality assumption.
 
 Prime aggregation gives an exact second-order energy identity.
 The identification of this receiver with the frozen OZI H_2
@@ -12073,107 +12068,31 @@ New paper-level BX children:
       INVERSE_KINGS_PHASE_JET_TO_BRANDT_GRAM.
 
 ----------------------------------------------------------------------
-57.1  POSITIVE GRAM OF THE FIXED GROSS PAIR
+57.1 MINIMAL PHASE FRAME AND OZI ENERGY
 ----------------------------------------------------------------------
-
-Write
-
-    A=||a||_W^2,
-    B=||w||_W^2.
-
-Since a lies in E and w lies in E^perp, <a,w>_W=0. The Gram
-matrix of the ordered columns (g_+,g_-) is
-
-    J*J = [[A+B,A-B],
-           [A-B,A+B]].
-
-Therefore
-
-    det(J*J)=(A+B)^2-(A-B)^2=4AB>0.
-
-The finite modular certificate is
-
-    phi_bar(0)=1 mod 7,
-    phi_bar(6256)=1 mod 7,
-    rank_F7[phi_bar,delta_bar_3309,delta_bar_2297]=3.
-
-It supplies the nonzero eigenline and transverse complement
-components used above. The Gram determinant is a fixed positive
-constant, independent of k,j,p,L and approximation depth.
-
-This is the finite algebraic part of the Brandt construction.
-No limiting prime distribution is involved.
-
-----------------------------------------------------------------------
-57.2  MINIMAL KG50 PHASE FRAME
-----------------------------------------------------------------------
-
-The exact KG50 identity is
-
-    P=Z_k+Z_j,
-    chi_P(p)=exp(2*pi*iQ_j(p)P),
-    chi_j(p)=exp(2*pi*iQ_j(p)Z_j),
-
-and hence
-
-    chi_P(p) conjugate(chi_j(p))
-       =exp(2*pi*iQ_j(p)Z_k).
-
-Use the two vectors
-
-    v_P(p)=(chi_P(p),1)^T,
-    v_j(p)=(chi_j(p),1)^T.
-
-Then
-
-    det[v_P(p),v_j(p)]=chi_P(p)-chi_j(p),
-
-and
-
-    |det[v_P(p),v_j(p)]|^2
-       =|chi_P(p) conjugate(chi_j(p))-1|^2
-       =|exp(2*pi*iQ_j(p)Z_k)-1|^2.
 
 For any v,w in C^2,
 
     det Gram(Jv,Jw)=det(J*J)|det[v,w]|^2.
 
-Therefore
+Since det[v_P,v_j]=chi_P-chi_j,
 
-    ------------------------------------------------------------
-    BX-OS18-AW:
+    |det[v_P,v_j]|^2
+       =|chi_P conjugate(chi_j)-1|^2
+       =|exp(2*pi*iQ_j(p)Z_k)-1|^2.
 
-    det Gram(Jv_P(p),Jv_j(p))
-      =det(J*J)|exp(2*pi*iQ_j(p)Z_k)-1|^2.
-    ------------------------------------------------------------
-
-The constant coordinate 1 is the common anchor. This is the
-minimal two-coordinate realization. The adjacent-degree
-two-phase frame is an equivalent, larger realization.
-
-----------------------------------------------------------------------
-57.3  PRIME-RESOLVED SECOND-ORDER RECEIVER
-----------------------------------------------------------------------
-
-Let P_(L,X) be a finite nonempty prime sample, with weights
+Let P_(L,X) be a finite nonempty prime sample with weights
 w_p>=0 and sum_p w_p=1. Define
 
     B_(k,j,L,X)^(2)
-      = ( sqrt(w_p) Jv_P(p) wedge Jv_j(p) )_(p in P_(L,X))
+      =(sqrt(w_p) Jv_P(p) wedge Jv_j(p))_p
 
 in the Hilbert direct sum of copies of wedge^2 H_B.
 
 Then
 
     ||B^(2)||^2
-      =sum_p w_p det Gram(Jv_P(p),Jv_j(p)).
-
-By BX-OS18-AW,
-
-    ------------------------------------------------------------
-    ||B_(k,j,L,X)^(2)||^2
       =det(J*J) Delta_(k,j,L,X),
-    ------------------------------------------------------------
 
 where
 
@@ -12182,77 +12101,65 @@ where
     Delta_(k,j,L,X)
       =sum_p w_p |exp(2*pi*iQ_j(p)Z_k)-1|^2.
 
-The exact scalar identities are
+Exactly,
 
-    Delta=2(1-Re m),
+    Delta=2(1-Re m).
 
-and, with Gamma=1-|m|^2,
+With Gamma=1-|m|^2,
 
-    Delta=Gamma+|1-m|^2 >= Gamma.
+    Delta=Gamma+|1-m|^2 >=Gamma.
 
 Thus
 
-    ||B^(2)||^2 >= det(J*J) Gamma.
+    ||B^(2)||^2 >=det(J*J)Gamma.
 
 This is the candidate OZI second-order energy. It is an exact
 prime-resolved Brandt Gram identity, not yet an identification
 with the frozen OZI source H_2.
 
 Aggregation firewall:
-    (1) form the PLUS/seed quotient for each prime p;
-    (2) form the exterior-square vector for that p;
+    (1) form the PLUS/seed quotient prime by prime;
+    (2) form the exterior-square vector for that prime;
     (3) assemble the prime-indexed direct sum;
     (4) aggregate with the weights.
 
-Do not divide two already-aggregated Dirichlet series or
-logarithmic derivatives.
+Do not divide already-aggregated Dirichlet series or logarithmic
+derivatives.
 
 ----------------------------------------------------------------------
-57.4  FACTORIAL-CONDUCTOR RATIONAL COLLAPSE
+57.2 FACTORIAL-CONDUCTOR RATIONAL COLLAPSE
 ----------------------------------------------------------------------
 
-Let L_n=n!. Suppose hypothetically
+Let L_n=n!. If hypothetically Z_k=a/q in lowest terms, then
+for n>=q and every prime p congruent to 1 modulo L_n, q|(p-1),
+hence q|Q_j(p). Therefore
 
-    Z_k=a/q
+    exp(2*pi*iQ_j(p)Z_k)=1,
 
-in lowest terms. For n>=q and every prime p congruent to 1
-modulo L_n, one has q|(p-1), hence q|Q_j(p). Therefore
+so Delta_(k,j,L_n,X)=0 and B_(k,j,L_n,X)^(2)=0 for every
+nonempty prime sample on that progression.
 
-    exp(2*pi*iQ_j(p)Z_k)=1.
+Consequently, a sufficient analytic provider for irrationality
+is: for fixed k and an admitted seed j>k, there are unbounded
+factorial conductors L_n for which
 
-It follows that
-
-    Delta_(k,j,L_n,X)=0
-    and B_(k,j,L_n,X)^(2)=0
-
-for every nonempty prime sample on that progression.
-
-Consequently, the following analytic provider is sufficient
-for irrationality:
-
-    for fixed k and an admitted seed j>k, there are unbounded
-    factorial conductors L_n and admissible prime windows X
-    for which
-
-      liminf_(X->infty) Gamma_(k,j,L_n,X)>0.
+    liminf_(X->infty) Gamma_(k,j,L_n,X)>0.
 
 The positive lower bound may depend on n. No uniform positive
 constant in n is needed for the qualitative rationality
-contradiction. The analytic provider itself is not supplied by
-the finite Gram identity.
-
-This is the precise KGRH/OZI phase-frame target.
+contradiction. The analytic provider is not supplied by the
+finite Gram identity.
 
 ----------------------------------------------------------------------
-57.5  KG49 MULTIPLICATIVE INVERSE-KINGS PHASE JET
+57.3 KG49 MULTIPLICATIVE INVERSE-KINGS PHASE JET
 ----------------------------------------------------------------------
 
-Suppose a prime-resolved phase exponent theta_(p,L)(x,y) is a
-real polynomial of bidegree at most (r_+,r_-), with
+Suppose a prime-resolved phase exponent theta_(p,L)(x,y) is
+a real polynomial of bidegree at most (r_+,r_-), with
 
     theta_(p,L)(0,0)=Q_j(p)P.
 
-For s=1,...,r_++1 and t=1,...,r_-+1, define
+For s=1,...,r_++1 and t=1,...,r_-+1, put
 
     w_s^+=(-1)^(s-1) binom(r_++1,s),
     w_t^-=(-1)^(t-1) binom(r_-+1,t).
@@ -12260,68 +12167,54 @@ For s=1,...,r_++1 and t=1,...,r_-+1, define
 The exact inverse finite-difference identity is
 
     theta_(p,L)(0,0)
-      =sum_(s,t) w_s^+ w_t^- theta_(p,L)(s,t).
+      =sum_(s,t) w_s^+w_t^- theta_(p,L)(s,t).
 
-Exponentiating gives
+Exponentiating,
 
     ------------------------------------------------------------
     exp(2*pi*i theta_(p,L)(0,0))
       =product_(s,t)
-         exp(2*pi*i theta_(p,L)(s,t))^(w_s^+ w_t^-).
+        exp(2*pi*i theta_(p,L)(s,t))^(w_s^+w_t^-).
     ------------------------------------------------------------
 
-All exponents are integers. No logarithm branch or fractional
-character root is required.
-
-Multiplication by conjugate(chi_j(p)) then reconstructs
-
-    exp(2*pi*iQ_j(p)Z_k).
+All powers are integers. No logarithm branch or fractional
+character root is required. Multiplication by conjugate(chi_j)
+then reconstructs exp(2*pi*iQ_j(p)Z_k).
 
 This is exact at the phase-character level if the polynomial
-degree, common prime/conductor indexing, and normalization
-hypotheses hold.
-
-The total absolute integer phase exponent is bounded by
+degree, common prime/conductor indexing and normalization
+hypotheses hold. The total absolute integer phase exponent is
 
     (2^(r_++1)-1)(2^(r_-+1)-1).
 
 Its height must be recorded separately from denominator cost.
 
 ----------------------------------------------------------------------
-57.6  BX-OS18-AY — KG49 TO BRANDT GRAM
+57.4 BX-OS18-AY — KG49 TO BRANDT GRAM
 ----------------------------------------------------------------------
 
 Assume:
-    (i) the actual phase exponent has known bidegree
-        (r_+,r_-) in the KINGS code variables;
+    (i) the actual phase exponent has known bidegree in the
+        KINGS code variables;
     (ii) all code samples share the same prime p, conductor L,
          prime weight and normalization;
     (iii) the zero-code exponent is exactly Q_j(p)P;
     (iv) the seed phase chi_j(p) is available at the same p,L.
 
 Then KG49 reconstructs chi_P(p) by integer powers. Form
-v_P=(chi_P,1), v_j=(chi_j,1), and apply the fixed Brandt
-embedding J. The exact conclusion is
-
-    ------------------------------------------------------------
-    BX-OS18-AY:
+v_P=(chi_P,1), v_j=(chi_j,1), and apply J. The exact conclusion
+is
 
     det Gram(Jv_P,Jv_j)
       =det(J*J)|exp(2*pi*iQ_j(p)Z_k)-1|^2.
-    ------------------------------------------------------------
 
-This composes:
-    KG49 multiplicative inverse-KINGS phase jet;
-    KG50 pointwise PLUS/seed quotient;
-    the fixed Gross/Brandt embedding;
-    the exterior-square Gram identity.
-
-It is a conditional algebraic theorem. It does not assert that
-the code-sampled PLUS receiver or its analytic continuation has
-already been constructed.
+This composes KG49, KG50, the fixed Gross/Brandt embedding and
+the exterior-square Gram identity. It is a conditional algebraic
+theorem; it does not assert that the code-sampled PLUS receiver
+or its analytic continuation has already been constructed.
 
 ----------------------------------------------------------------------
-57.7  DENOMINATOR-CLEARED MATCHED-ANCHOR PHASE TRANSFER
+57.5 DENOMINATOR-CLEARED MATCHED-ANCHOR PHASE TRANSFER
 ----------------------------------------------------------------------
 
 The general matched-anchor form permits rational coefficients.
@@ -12330,22 +12223,16 @@ Let
     ell_n=A_n-Q_k(p_n)Z_k,
 
 with q_n a positive integer clearing A_n and Q_k(p_n), so
-
-    q_n A_n in Z,
-    q_n Q_k(p_n) in Z.
-
-Retain the finite two-sided gap
+q_n A_n and q_n Q_k(p_n) are integers. Retain the finite gap
 
     (7/32)4^(-n)<|ell_n|<(25/32)4^(-n),
 
-and assume
-
-    q_n 4^(-n)->0.
+and assume q_n4^(-n)->0.
 
 Use the q_n-scaled adjacent-degree phases
 
-    z_+ = exp(2*pi*i q_n p_n^(3k) Z_k),
-    z_- = exp(2*pi*i q_n p_n^(3k-1) Z_k).
+    z_+=exp(2*pi*i q_n p_n^(3k) Z_k),
+    z_-=exp(2*pi*i q_n p_n^(3k-1) Z_k).
 
 Their quotient is
 
@@ -12353,13 +12240,13 @@ Their quotient is
       =exp(2*pi*i q_n Q_k(p_n)Z_k)
       =exp(-2*pi*i q_n ell_n).
 
-For sufficiently large n, |q_n ell_n|<=1/2. The elementary sine
+For sufficiently large n, |q_n ell_n|<=1/2. Elementary sine
 bounds give
 
     ------------------------------------------------------------
     (7/8)q_n4^(-n)
-      < |z_+-z_-|
-      < (25*pi/16)q_n4^(-n).
+      <|z_+-z_-|
+      <(25*pi/16)q_n4^(-n).
     ------------------------------------------------------------
 
 The fixed Brandt embedding transfers this phase separation
@@ -12377,7 +12264,7 @@ case q_n=1. It is not valid for arbitrary rational A_n without
 the denominator correction.
 
 ----------------------------------------------------------------------
-57.8  KGRH / OZI ROUTE FIREWALL
+57.6 KGRH / OZI ROUTE FIREWALL
 ----------------------------------------------------------------------
 
 KG50/KG51:
@@ -12388,9 +12275,9 @@ KG52:
     B-Tier PLUS-side phase provider at the seed frequency.
 
 KG53:
-    audit: pointwise character multiplication does not commute
-    automatically with aggregation of Dirichlet series or
-    logarithmic derivatives.
+    pointwise character multiplication does not automatically
+    pass through aggregation of Dirichlet series or logarithmic
+    derivatives.
 
 KG54:
     exact seed-frequency integer-coefficient irrationality
@@ -12400,7 +12287,7 @@ KG55:
     B-Tier phase-resolved inverse-KINGS receiver transfer.
 
 OS07:
-    B-Tier exact identification of the OZI H_2 source with the
+    B-Tier exact identification of OZI H_2 with the
     prime-resolved mixed phase, including weights, conductor
     restriction and normalization.
 
@@ -12410,7 +12297,7 @@ the PLUS phase or the target/seed rank-two frame. Do not assume
 targetwise KGRH-W at the unknown k as a shortcut.
 
 ----------------------------------------------------------------------
-57.9  ROUTE COMPARISON
+57.7 ROUTE COMPARISON
 ----------------------------------------------------------------------
 
 Route A — direct GP/KINGS:
@@ -12440,7 +12327,7 @@ These are alternative provider routes. Their assumptions are
 not silently merged.
 
 ----------------------------------------------------------------------
-57.10  UPDATED AX / WX / CX / BX REGISTER
+57.8 UPDATED AX / WX / CX / BX REGISTER
 ----------------------------------------------------------------------
 
 AX — A-Tierable algebra:
@@ -12448,7 +12335,7 @@ AX — A-Tierable algebra:
     KG50 pointwise PLUS/seed quotient;
     KG51 rank-two coefficient determinant;
     finite Gross/Brandt Gram computation;
-    denominator-cleared integer contradiction, once its
+    denominator-cleared integer contradiction once its
     explicit hypotheses are supplied.
 
 BX — paper-closed endpoints awaiting Lean verification:
