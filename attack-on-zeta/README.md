@@ -6,6 +6,10 @@ native work passes on assigned workers 07 and 08 at source
 unconditional irrationality remain open. Native work checks are separate
 from final certification and production dual admission.
 
+## Montgomery and the odd-zeta identities
+
+The [Montgomery and odd-zeta identity register](calibration/MONTGOMERY_ODD_ZETA_IDENTITIES_B-TIER.txt) connects the actual GP trace and sech moment to the two-shell Pearson pencil for ζ(7). Its rank calculation distinguishes that pencil from the canonical Euler–Hankel pencil below. The register also proves that reduced denominators rule out cofinal success for the finite Euler-seed width test. The [ζ(7) analytical dossier](../attack-on-zeta-odd/Zeta7Spine/ZETA7_ANALYTICAL_AX_WX_CX_BX_B_TIER.txt) tracks the remaining contour and valuation estimates.
+
 ## Uniform odd-zeta conjecture anchor
 
 [CONJECTURE_ZETA_ODD](CONJECTURE_ZETA_ODD.md) fixes the all-odd adjacent

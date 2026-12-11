@@ -1,10 +1,10 @@
 ZETA7_ANALYTICAL_AX_WX_CX_BX_CLASSIFICATION
 B-TIER INPUT AND ENDPOINT DOSSIER
-Version: 1.0
+Version: 1.1
 Date: 2026-12-11
 Repository: randogelist/attack-on-stokes
 Branch: main
-Inspected project head: 90376f90f6ddbda642118f9cfcd82c89647502d7
+Original classification inspected project head: 90376f90f6ddbda642118f9cfcd82c89647502d7
 Observed workflow provider: randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
 Provider pin adoption: unchanged
 Scope: zeta(7) analytic closure, GP/quaternionic support, mixed HVR circle,
@@ -79,8 +79,9 @@ to different layers; they do not automatically promote one another.
 
 1. EXACT CLOSURE ARCHITECTURE
 
-There are three principal ζ(7) closure routes and one supporting
-quaternionic route.
+The register tracks mixed HVR (H), primitive content (C), and two-shell
+Pearson minors (P), with GP/Brandt support (G). Route S has a valid
+finite test and a proved obstruction to its cofinal use.
 
 ROUTE H — MIXED HVR CIRCLE
 
@@ -103,8 +104,8 @@ Minimal conditional package:
 
   ==> Irrational(zeta(7)).
 
-The exact HVR readout and growth are WX if the project intends to prove
-them, or CX only if the user explicitly admits them as conjectural inputs.
+BX-08 supplies the direct-sum readout on paper. Its analytic
+growth estimate is WX-02, with the mixed Gram target refined in §10.
 
 ROUTE C — CANONICAL PRIMITIVE-CONTENT RECOVERY (B11)
 
@@ -123,16 +124,22 @@ to the existing RE-ZETA7 paper assembly; its moving-prime transport uses
 the unconditional Brun--Titchmarsh inequality once the stated profile
 hypotheses are supplied.
 
-ROUTE S — UNIFORM RATIONAL-SEED CERTIFICATES
+ROUTE S — FINITE EULER SEED CERTIFICATES
 
-  exact rational seed A_(2M,M)^(7)
-    -> strict positive rational width U_(2M,M)^(7)
-    -> exact integer gcd test D W <= g
-    -> for every denominator budget D, find a successful M
-    -> irrationality.
+  For the explicit seeds A_(J,M), the integer test D W <= g excludes
+  denominators through D. The proof of MZ-05 gives q U -> infinity
+  as J+M -> infinity at weight seven, uniformly in the shape.
+  The proposed cofinality in former WX-04 is impossible for this family.
+  AX-02 and the finite example D=17 retain their statements.
 
-The finite test and bounded denominator examples exist. The cofinal
-denominator supply is open.
+ROUTE P — TWO-SHELL PEARSON COMPARISON
+
+  For the nine endpoints (99n repeated five times, 50n four times)
+  at M=100n, the outer-band arithmetic cost is 81/800 at scale M².
+  A contour upper bound and the remaining valuation lower bound on
+  the same nonzero minors yield the strict comparison in WX-09.
+  At equality the optional prime-extremum inputs are scoped in CX-05.
+  Definitions and proofs: ../../attack-on-zeta/calibration/MONTGOMERY_ODD_ZETA_IDENTITIES_B-TIER.txt.
 
 ROUTE G — GP / QUATERNIONIC SPECTRAL SUPPORT
 
@@ -487,7 +494,7 @@ subcritical estimate for V_m^mix is WX-02 and remains open.
 
 WX-02. SUBEXPONENTIAL MIXED-PACKET VARIATION
 
-Prove the growth bound for the exact packet of WX-01, not for
+Prove the growth bound for the exact packet of BX-08, not for
 separate character coordinates. The relevant norm is the sum of
 cell norms V_m or a stronger norm that directly dominates sqrt(E_m).
 
@@ -496,7 +503,7 @@ A sufficient statement is
   liminf_m log(1+V_m)/m=0.
 
 A stronger and simpler sufficient statement is V_m=exp(o(m)).
-The exact same-index readout is mandatory.
+The readout uses the same index as BX-08; see §10 for the weaker subcritical growth criterion.
 
 WX-03. ACTUAL PRIMITIVE DENOMINATOR / CONTENT RECOVERY
 
@@ -526,20 +533,16 @@ The raw filter cost is of order K^2 log log K, and the moving-prime
 raw cost has its own K^2 log q_K scale. The required near-total
 primitive-content recovery is not proved.
 
-WX-04. UNIFORM RATIONAL-SEED COFINALITY
+Former WX-04 — UNIFORM RATIONAL-SEED COFINALITY (REFUTED ON PAPER)
 
-The exact integer seed test is D W <= g. Prove that for every D>=1
-there is an even M>=2 in the near-one family J=2M such that
-
-  D W_(2M,M) <= g_(2M,M).
-
-A sufficient condition is
-
-  2D den(A_(2M,M)^(7)) <= 27^M.
-
-The current paper certificate excludes denominators <=17 at the
-finite example J=0,M=2. It does not provide the required cofinal
-supply. This route would be unconditional if WX-04 were proved.
+  For the stated J=2M family, and even for all J,M at r=7, the
+  reduced denominator q satisfies liminf log(q U)/(J+M) >=
+  7−8 log(1+2^(1/8)) > 1.10. The argument combines an exact
+  prime-local residue, ordinary PNT and the beta-integral width.
+  Thus only finitely many indices can pass D=1, and those indices
+  can cover only finitely many budgets. See MZ-05. WX-04 is retired
+  from the active list. This rules out the proposed provider while
+  preserving the finite integer test and the distinct BX-05 receiver.
 
 WX-05. FULL HARMONIC-PENCIL / MOVING-PRIME COMPATIBILITY
 
@@ -569,6 +572,37 @@ This is a research alternative, not a prerequisite for Routes H, C,
 or S.
 
 
+WX-07. TWO-SHELL CONTOUR UPPER BOUND
+
+  Give admissible finite contour data and a rigorous number A_up
+  bounding log|Δ_n|/M² to leading order for the actual nine-endpoint
+  h=4,k=1 Pearson family. At equality certify the sharper remainder
+  required in WX-09. Identify the selected nonzero minors or give a
+  uniform bound that covers them.
+
+WX-08. TWO-SHELL REMAINING PRIME VALUATIONS
+
+  Under putative rationality prove the lower bound contributed by
+  primes outside (3M/2,39M/20], including small primes, prime
+  powers and all exceptional denominators. Give the same-minor
+  background M sum_p φ(p/M) log p and a uniform remainder, or a
+  directly evaluated equivalent lower bound, with no double counting.
+
+WX-09. TWO-SHELL SAME-MINOR RATE COMPARISON
+
+  For common parameters and the same nonzero minors from WX-07/08,
+  certify integral φ−A_up>81/800 with o(M²) errors. At equality
+  the version in MZ-04 uses the signed positive prime excursion and
+  remainders o(M^(3/2)(log log log M)^2) under CX-05. The strict
+  branch uses the ordinary PNT alone. The comparison must have
+  a certified sign; merely defining both rates does not imply it.
+
+Active WX registry (v1.1)
+  WX-02, WX-03, WX-05, WX-06, WX-07, WX-08, WX-09.
+  Seven active parent endpoints across alternative approaches, three on
+  Route P. WX-02A and WX-02B in §10 refine the same parent WX-02.
+  Former WX-04 is a refuted proposal, with its finite certificate retained.
+
 4. CX — EXPLICIT CONJECTURAL / CONDITIONAL INPUTS
 
 CX-01. DIRICHLET GRH FOR ALL REQUIRED MODULI
@@ -595,8 +629,8 @@ CX-01 does not supply the HVR packet readout or subexponential growth.
 
 CX-02. MIXED HVR SUBEXPONENTIAL ADMISSION (OPTIONAL CONDITIONAL USE)
 
-If WX-01 and WX-02 are not proved, one may explicitly admit the
-combined statement:
+While WX-02 remains open, the following stronger combined statement
+can be used as an explicit admission.
 
   there exists one packet F(m,j) with
     F(m,0)=R_m|_Gamma
@@ -652,6 +686,18 @@ Q(zeta_8).
 Do not add CX-04 to the minimal ζ(7) closure package unless the
 KINGS route is actually used.
 
+
+CX-05. OPTIONAL EQUALITY INPUTS FOR TWO-SHELL ROUTE P
+
+  Ordinary Riemann RH places all nontrivial zeros of the Riemann zeta
+  function on Re(s)=1/2. It bounds the integrated and smooth prime
+  errors in MZ-04. The additional positive Montgomery law is
+    limsup (θ(x)−x)/(sqrt(x)(log log log x)^2) = 1/(2π).
+  It supplies a favorable subsequence at the lower band endpoint.
+  Its contribution is (9/20)sqrt(3/2)/(2π) on the M^(3/2)
+  (log log log M)^2 scale. With smaller remainders, the alternative
+  Littlewood version in MZ-04 uses ordinary RH and a classical
+  positive oscillation at its own scale.
 
 5. BX — EXACT LEAN ENDPOINTS AWAITING VERIFICATION
 
@@ -763,7 +809,7 @@ The paper-level HVR capstone named
 is not classified as BX here: the inspected B-Tier theorem is a
 paper-level conditional assembly, and no matching current Lean
 source endpoint was identified in the inspected tree. Its exact
-packet readout remains WX-01/WX-02.
+packet readout is supplied on paper by BX-08 and its mixed growth remains WX-02.
 
 
 6. CLOSURE SUFFICIENCY MATRIX
@@ -776,7 +822,7 @@ Route H — conditional mixed HVR:
   + WX-02 (subcritical mixed Gram growth)
   ==> Irrational(zeta(7)).
 
-If CX-02 is explicitly admitted in place of proving WX-01/WX-02,
+If CX-02 is explicitly admitted in place of proving WX-02,
 the result is conditional on CX-01 and CX-02.
 
 Route C — strong conditional primitive-content recovery:
@@ -789,13 +835,13 @@ Route C — strong conditional primitive-content recovery:
 The RE package is the explicit research-assumption bundle. It is not
 silently included in AX.
 
-Route S — unconditional uniform rational seeds:
+Route S — finite certificates with a refuted cofinal provider:
+  BX-05 and the finite checks remain available. MZ-05 precludes
+  supplying the old WX-04 by these explicit Euler seeds.
 
-  AX-02 + BX-05 finite seed receiver
-  + WX-04 cofinal integer certificate supply
-  ==> Irrational(zeta(7)).
-
-No GRH is required if WX-04 is proved.
+Route P — two-shell Pearson:
+  MZ-01 through MZ-04 + WX-07 + WX-08 + WX-09
+  ==> Irrational(zeta(7)), with CX-05 only on the stated equality branch.
 
 Route G — GP/Brandt:
 
@@ -810,14 +856,13 @@ they cannot be defined using the desired irrationality conclusion.
 7. PRIORITY ORDER
 
 Priority 1:
-  Close WX-01/WX-02 for the mixed HVR route:
-  identify the exact packet, exact cell readout, and subexponential
-  variation estimate for the same R_m.
+  Use the exact BX-08 readout and prove WX-02 for the same mixed
+  Gram form and circle under the threshold in §10.
 
 Priority 2:
-  Continue WX-04 in parallel:
-  prove the cofinal D W <= g integer certificate for the uniform
-  rational seeds. This is the cleanest unconditional denominator route.
+  Test Route P on the same nine-endpoint family. Construct the
+  contour and outside-band bounds (WX-07/08), then certify the
+  margin against 81/800 (WX-09).
 
 Priority 3:
   Continue WX-03 / CX-03:
@@ -1079,10 +1124,15 @@ The denominator compression condition is essential. The lower
 rationality bound only says q_m >= 1/(B|delta_m|); it does not
 supply the upper bound with kappa<4/x_*.
 
-The existing determinant clearing denominator and the uniform
-Euler-seed clearing denominator are not known to meet this near-minimal
-primitive-denominator condition. WX-03 is therefore coupled to this
-version of WX-02.
+For the actual determinant sequence the primitive-denominator condition
+remains open, coupling WX-03 to this version of WX-02. For the distinct
+explicit Euler seeds A_(J,M), MZ-05 gives a lower ratio of at least
+7(1−log 2)/log 3 > 1.95 for log den(A)/log(1/|ζ(7)−A|) on sequences
+with error tending to zero. This also applies after integer scaling by
+exp(o(J+M)) if the scaled error tends to zero. Those seeds cannot meet
+the κ<4/x_* requirement by substitution; the conclusion concerns their
+reduced denominators and does not give a lower bound for the determinant
+roots used in this section.
 
 10.4 What GRH alone supplies, and why it does not close WX-02
 

@@ -247,6 +247,8 @@
   "consequence_routes": [
     {
       "id": "MONT-ODD-ZETA",
+      "identity_register": "attack-on-zeta/calibration/MONTGOMERY_ODD_ZETA_IDENTITIES_B-TIER.txt",
+      "prime_error_uses": "Two-shell Pearson uses the positive extremum at equality with ordinary RH for the integrated terms. The GP Hermite-Mellin critical comparison uses the negative extremum at prime indices. Strict first-order comparisons use ordinary PNT.",
       "statement": "Pearson and odd-zeta packages may replace primitive MONTGOMERY_PNT by RH + ORD-U + ORD-R.",
       "boundary": "Independent Hankel, denominator, Smith-layer and rank obligations remain."
     },

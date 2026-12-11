@@ -611,3 +611,19 @@ infinite operator chain is not claimed as a current certified Lean theorem.
    native NSE GGH realization.
 8. Historical native work passes remain bound to their exact source commits and
    theorem targets.
+
+---
+
+# 18. Montgomery and the actual odd-zeta coordinates
+
+These are B-Tier paper identities. Their [proof index](../attack-on-zeta/calibration/MONTGOMERY_ODD_ZETA_IDENTITIES_B-TIER.txt) records all assumptions and the [weight-seven register](../attack-on-zeta-odd/Zeta7Spine/ZETA7_ANALYTICAL_AX_WX_CX_BX_B_TIER.txt) owns the open comparisons.
+
+| Object | Exact identity or bound | Arithmetic consequence |
+|---|---|---|
+| Undeformed GP and Pearson | \(F_4(P)=C_4(P)+15B_3(P)\operatorname{Tr}(DT^2)=C_4(P)+(128/189)B_3(P)Z_{\rm GP}\), where \(Z_{\rm GP}=\int_0^\infty 2t^6e^{-t}\operatorname{sech}t\,dt\). | Both coordinates read the actual \(\zeta(7)\). |
+| Two-shell coefficient | For \(M=100n\), every required section has coefficient rank at least \(95n-6\). The coefficient of \(X\) in the adjacent Euler–Hankel pencil has rank one. | An invertible parameter-independent basis change cannot transfer the adjacent-root certificate to these sections. |
+| Two-shell prime valuations | Under putative rationality the outer band \((3M/2,39M/20]\) costs \(81M^2/800+o(M^2)\) in the leading lower bound. | A certified outside-band surplus over the contour rate greater than \(81/800\) proves irrationality using ordinary PNT. |
+| Finite Euler seeds | For \(r=7\), uniformly as \(J+M\to\infty\), \(\liminf \log(qU)/(J+M)\ge 7-8\log(1+2^{1/8})>1.10\). | Former Zeta7Spine WX-04 cannot give cofinal coverage. The finite \(D=17\) example survives. |
+| GP Hermite–Mellin | At weight seven the logarithmic clearing cost is \(7\psi(q)\). | On the negative Montgomery extremal primes the permitted second-order loss has coefficient strictly below \(7/(2\pi)\). The same-prime Mellin-tail estimate is open. |
+
+The ordinary two-shell equality branch uses a **positive** excursion at \(3M/2\) and ordinary Riemann RH for the integrated terms. The single-LCM comparison uses a **negative** excursion. The prime-carry criterion instead counts primes passing an additional congruence, as detailed in [the carry bridge](../attack-on-zeta/calibration/ZETA7_AHVRPNT_CARRY_BRIDGE.md).

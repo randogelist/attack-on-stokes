@@ -172,7 +172,7 @@ test is
 q_M=\operatorname{den}(A_{2M,M}^{(7)}),\quad M\ge2\text{ even}.} \tag{15}
 \]
 Supplying such an M for every positive integer D would prove the
-irrationality of zeta(7). No such cofinal supply is established here.
+irrationality of zeta(7). The denominator bound in §6 rules out this cofinal supply.
 The more precise test (13) can succeed even when the sufficient
 uniform test (15) fails.
 
@@ -203,12 +203,21 @@ and the integer gcd test (14). The analytic construction is uniform
 in r. The reduced denominator and primitive content are not bounded
 by the analytic construction.
 
-For r=7 and J=2M, one common clearing denominator is
-63*2^(2M)*lcm(1,...,3M+1)^7. That is a clearing denominator, not
-an estimate of its surviving primitive part. A prime-count estimate
-alone does not supply the required gcd of this actual numerator.
-The project AHVR specialization would need a proved adapter to that
-content statistic or to a different actual arithmetic witness.
+For the actual reduced denominator, an ordinary-PNT argument now gives
+the following bound for each fixed integer \(r\ge4\), uniformly over all
+shapes with \(N=J+M\to\infty\) and \(q=\operatorname{den}(A_{J,M}^{(r)})\).
+
+\[
+\liminf\frac{\log(qU_{J,M}^{(r)})}{N}
+\ge r-(r+1)\log\!\left(1+2^{1/(r+1)}\right)>0.
+\]
+
+The same bound holds for the product of \(q\) and the true absolute
+error. At weight seven the lower bound is \(1.100744\ldots\).
+Consequently only finitely many pairs can pass (13) even for \(D=1\),
+and that finite set covers only bounded budgets. The example in §5
+continues to pass for \(D=17\). The proof uses a binomial mixture to
+identify primes that survive in the reduced denominator. [Proof, MZ-05](../../attack-on-zeta/calibration/MONTGOMERY_ODD_ZETA_IDENTITIES_B-TIER.txt)
 
 This note supplies no new native request, compiler result, final
 certification, database admission, or cofinal witness. The retained
