@@ -3613,11 +3613,15 @@ The required estimate is
 for every relatively compact U in Re(s)>1/2.
 
 The existing characterwise AHVRPNT estimates have constants that
-may depend on the character. Universal Dedekind RH gives zero
-location but not this mixed direction bound. QQRH is an ordinary
-zeta zero-location package. GP positivity gives no upper bound in
-the selected direction. The OZI_UPSF master isometry has not yet
-been identified with the KINGS second-order receiver.
+may depend on the character. BX-04 now supplies a common prime-side
+Hilbert space and an exact Gauss/trivial matrix Mellin cross-channel,
+with a uniform total-variation bound and a Cauchy bound on Re(s)>1.
+It does not give the needed uniform bound after analytic continuation
+into 1/2<Re(s)<=1. Universal Dedekind RH gives zero location but not
+that critical mixed-direction bound. QQRH is an ordinary zeta
+zero-location package. GP positivity gives no upper bound in the
+selected critical direction. The OZI_UPSF master isometry has not
+yet been identified with the KINGS second-order receiver.
 
 The fixed-field phase-conditioned moment route is an alternative
 formulation; its PC-RH-MOMENT input is not currently derived from
@@ -3652,7 +3656,7 @@ or evidence promotion is claimed for this new target.
 
 Detailed derivation:
   attack-on-zeta-odd/STRONG_KGRH_RH_DERIVATION_B-TIER.txt,
-  Version 1.5, Sections 10.1--10.7.
+  Version 1.6, Sections 10.1--10.7.
 
 The exact finite Fourier vector is
   b_(q,a)(chi)=phi(q)^(-1)
