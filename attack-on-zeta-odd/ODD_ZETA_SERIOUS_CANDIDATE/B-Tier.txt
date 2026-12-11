@@ -28,25 +28,27 @@ SOURCE STATUS:
   The alternate mixed-HVR Lean source remains separate.
 EVIDENCE:
   Latest corrected KGRH source commit:
-  b35ce641b915d450b770892dc0e207ad7b1535cd.
-  Repository main HEAD at corrected source publication:
-  b35ce641b915d450b770892dc0e207ad7b1535cd.
+  232ca645101d9b81b4d2208529c16698089b0cef.
+  Repository main HEAD observed after source repair:
+  861178f6229142592ea92fac49b2098aa0ede3f4.
   Source has been statically read back only; no Lean/Lake/kernel
   execution or native result is claimed.
   Alternate HVR request odd-zeta-serious-f242c1dc-e07-r1 remains bound
   to source commit f242c1dcf337d1a5a6624fd1a0045392bb1d1db7 and
   leaner-e-07; it does not authorize the KGRH target.
-  Corrected KGRH native request kgrh-odd-zeta-20261211-02:
+  Current corrected KGRH native request kgrh-odd-zeta-20261211-03:
     SUBMITTED to randogelist/test/main at scheduler commit
-    bb02d792d24ef8d33889746dae418a162dd6478b;
-    source commit b35ce641b915d450b770892dc0e207ad7b1535cd;
+    84de33fb697a2cb6bf841e539774b6165a49037f;
+    source commit 232ca645101d9b81b4d2208529c16698089b0cef;
     package attack-on-zeta;
     target +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts;
-    worker leaner-e-01.
-  Previous request kgrh-odd-zeta-20261211-01 remains bound to the
-  pre-isolation source commit 83f9ef01e683c9102ecb40c004b9cc9459c5f098;
-  its later states are UNKNOWN and it is superseded as source candidate.
-  QUEUED/RUNNING/FINISHED for request 02 are UNKNOWN; no polling performed.
+    worker leaner-e-02.
+  Request 02 is bound to source commit b35ce641b915d450b770892dc0e207ad7b1535cd
+  and worker leaner-e-01; its later states remain UNKNOWN and it is
+  superseded as the current source candidate by request 03.
+  Request 01 is bound to pre-isolation source commit
+  83f9ef01e683c9102ecb40c004b9cc9459c5f098; later states UNKNOWN.
+  QUEUED/RUNNING/FINISHED for request 03 are UNKNOWN; no polling performed.
   No native work pass, final certification, database admission, or
   publication is claimed for either route.
 PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS remains unchanged.
