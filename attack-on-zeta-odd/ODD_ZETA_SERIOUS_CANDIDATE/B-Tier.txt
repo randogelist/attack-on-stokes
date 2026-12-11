@@ -49,7 +49,11 @@ EVIDENCE:
     match the LSeries term of the combined prime-and-residue coefficient.
     Repaired with one indicator on {n | n.Prime ∧ (n : ZMod L)=1}.
   Latest corrected KGRH source commit:
-    ee7be6e6befd59bc4ca6541cf86320e82a162eb3.
+    b8c418bf956302127cf7dba887662624becaa7ce.
+  A further static import audit added Mathlib.Analysis.Complex.Basic for
+  Complex.ofReal_tsum and Mathlib.Topology.Algebra.Module.Basic for
+  continuous_finsetSum. Request 05 remains pinned to ee7be6e6 and does
+  not cover this later import-only source update.
   Current request 05:
     SUBMITTED to randogelist/test/main at scheduler commit
     154dda4bc247c9b4aba222616cbe0c0664d4ce5f;
@@ -3987,3 +3991,44 @@ Completion distinction:
     not prove its derivation.
 
 No conjectural input is promoted to an unconditional theorem.
+
+
+======================================================================
+39. STATIC IMPORT AUDIT — COMPLEX TSUM AND FINITE-SUM CONTINUITY
+======================================================================
+
+Two theorem APIs used by the already-prepared spine were made explicit
+rather than relying on transitive imports.
+
+PhaseCollapse.lean uses:
+  Complex.ofReal_tsum
+
+The exact Mathlib declaration is in:
+  Mathlib.Analysis.Complex.Basic
+
+That module also supplies the Complex continuous-linear-map API used
+to transport the real prime-series tsum into ℂ. It is now explicitly
+imported.
+
+ArithmeticContradiction.lean uses:
+  continuous_finsetSum
+
+The exact Mathlib module exposing this finite-sum continuity API is:
+  Mathlib.Topology.Algebra.Module.Basic
+
+It is now explicitly imported in the arithmetic receiver.
+
+Latest static source commit:
+  b8c418bf956302127cf7dba887662624becaa7ce.
+
+Request 05 remains immutably bound to:
+  ee7be6e6befd59bc4ca6541cf86320e82a162eb3.
+
+It does not include these later explicit-import additions. Request 05
+state remains UNKNOWN; no polling was performed. No duplicate request
+is submitted while request 05 has an unknown execution state.
+
+This is import hygiene/source preparation only, not a native compile
+or kernel verification result.
+
+======================================================================
