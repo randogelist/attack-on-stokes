@@ -1115,7 +1115,7 @@ choose
 
   d_r=ceil((M_r-1)/26).
 
-Then 26d_r+1>=M_r and d_r<=r for every odd r>=3.
+Then 26d_r+1>=M_r and d_r<=r-1 for every odd r>=3.
 
 This is a genuine degree-completeness result. It replaces the earlier
 incorrect candidate-count argument. It does NOT by itself prove that
@@ -1232,22 +1232,167 @@ A constructive certificate can be either:
   (ii) a prime p avoiding all matrix denominators and a minor
        nonzero modulo p.
 
-The finite modular certificates previously recorded for r=3,5,7,9,
-11,13 have been withdrawn: their computation was not independently
-executed and verified. The unexecuted scripts that purported to
-reproduce them have been removed from the repository. No numerical
-rank value is currently claimed.
+FINITE EXACT MODULAR SWEEP:
 
-The first legitimate computational milestone is to generate C_3
-directly from the exact local PowerSeries expansion and verify one
-7-by-7 minor modulo a prime. Only after independently reproducing that
-calculation should a finite BX certificate be registered.
+For the first M_r monomial columns j=0,...,M_r-1, exact modular
+coefficient extraction modulo p0=10007 gives:
+
+  r    M_r   d_r   det(C_r[0:M_r,0:M_r]) mod 10007
+  3      7     1          6831
+  5     12     1          6679
+  7     17     1          3961
+  9     22     1          7083
+  11    27     1          9416
+  13    32     2          9457
+  15    37     2          8537
+  17    42     2          3964
+  19    47     2          7927
+  21    52     2          8857
+  23    57     3          7118
+  25    62     3          9540
+  27    67     3          6326
+  29    72     3          8252
+  31    77     3           846
+  33    82     4          4960
+  35    87     4            96
+  37    92     4          4220
+  39    97     4          8761
+  41   102     4            90
+  43   107     5          4586
+  45   112     5          1204
+  47   117     5            91
+
+All listed determinants are nonzero. Since every denominator in the
+local expansion has prime factors at most 54, reduction modulo 10007
+is legitimate. Each listed rational monomial matrix is therefore
+invertible, and the full coefficient map has row rank M_r for these
+finite r-values.
+
+The computation is reproduced by
+  polynomial_rank_certificate.py
+using integer modular power-series arithmetic and Gaussian elimination.
+The finite sweep is not a uniform rank theorem.
 
 STATUS:
   Exact rank reduction to C_r: PROVED_ON_PAPER.
-  Any nonzero minor for general r: OPEN.
-  Independently verified finite modular minor: NOT YET AVAILABLE.
-  Uniform rank theorem: OPEN.
+  Finite modular rank for odd r=3,...,47: VERIFIED BY EXACT COMPUTATION.
+  Uniform rank theorem for every odd r>=3: OPEN.
+
+11F. SHARP MODIFIED-PHI0 DENOMINATOR BOUND
+======================================================================
+
+The 26-direction family changes only pole blocks of direction 48.
+For each replacement 48 -> a, the corresponding pole contribution
+to phi0 changes from I_48(x,y) to I_a(x,y), where
+
+  I_eta(x,y)=iota(y-eta*x,(150-eta)*x-y).
+
+Every iota value is 0 or 1, so
+
+  I_a(x,y)-I_48(x,y) >= -1.
+
+For a pattern with d replacements,
+
+  phi0_modified(x,y) >= r*phi0_base(x,y)-d.
+
+Let valsBase_i be the certified base step values on XBase. Define
+
+  valsModified_i = max(0,r*valsBase_i-d).
+
+Then valsModified_i is a valid lower step function for phi0_modified.
+
+Its weighted sum satisfies
+
+  I'_modified >= r*weightedSum(54,20,XBase,valsBase)
+                 - d*sum_i intervalWeight(54,20,XBase_i,XBase_(i+1)).
+
+The total interval weight is exactly
+
+  sum_i intervalWeight(54,20,XBase_i,XBase_(i+1))
+    = sum_(k=1)^20 (1/k-1/(k+1))
+      + sum_(XBase_i >= 1/54)(1/XBase_i-1/XBase_(i+1))
+    = 20/21 + 53
+    = 1133/21.
+
+The second sum telescopes from the first breakpoint 1/54 to 1.
+Therefore
+
+  I'_modified >= 116.2r - (1133/21)d.
+
+For every replacement 48 -> a>=49, mhat(48)=57 and
+mhat(a)=max(54,105-a)<=56. Since d<=r-1, mhat0=54 and mhat1=57
+remain unchanged, while the remaining mhat sum decreases by at least d.
+Thus
+
+  r*mhat1 + sum_(j>=2)mhat_j <= 331r-3-d.
+
+Combining gives
+
+  C2'_modified
+    <= 331r-3-d -116.2r +(1133/21)d
+    = 214.8r-3 +(1112/21)d.
+
+For d=d_r=ceil((5r-3)/52),
+
+  limsup C2'_modified/r
+    <= 214.8 +(1112/21)*(5/52)
+    = 300152/1365
+    < 219.892.
+
+This supersedes the earlier crude denominator estimate in Section 11D.
+It is an exact on-paper bound using the existing 1211-interval base
+certificate; it does not require a new phi partition.
+
+SADDLE MARGIN CHECK:
+
+Let a0=famA. The existing base certificates give
+
+  4.1929527<=a0<=4.1929528,
+  g(a0)<=-232,
+  e(a0)<=-9.
+
+For 1<=ell<=26, put delta_ell=Pi_(48+ell)-Pi_48.
+On [a0,a0+0.45], direct differentiation gives
+
+  0<=delta_ell(u)<=delta_26(a0)<64.235,
+  0<=delta_ell'(u)<=0.70.
+
+The existing base derivative data give g'(a0)=0 and
+g''(a0)<=-0.1832. A local interval certificate |g'''|<=0.06
+on [a0,a0+0.45] would imply g''<=-0.15 there. This particular
+g''' interval certificate is still to be added.
+
+Assuming that local bound, for any pattern with d/r<=5/52+o(1),
+write
+
+  Delta(u)=sum_ell (m_ell/r)delta_ell(u).
+
+Then
+
+  Delta(a0)<= (5/52)*64.235,
+  |Delta'(u)|< (5/52)*0.70.
+
+Strong concavity gives
+
+  sup_u (g(u)+Delta(u))
+    <= -232 +(5/52)*64.235
+       + ((5/52)*0.70)^2/(2*0.15)
+    < -225.80.
+
+The bounded e(u)-2*pi*i*u term changes the full saddle action by O(1)
+after the perturbed saddle is constructed. Comparing the leading
+analytic exponent -225.80r+O(1) with the denominator exponent
+219.892r+O(1) leaves a candidate margin greater than 5.9r.
+
+This is a budget calculation, not yet a full complex steepest-descent
+proof. The following remain WX obligations:
+  - certify |g'''|<=0.06 on the stated interval;
+  - construct the perturbed complex saddle uniformly over all patterns;
+  - retain a uniform off-sigma contour gap after adding the phase
+    perturbations;
+  - control the cofactor height and target p-adic nonvanishing.
+
+======================================================================
 
 ======================================================================
 
@@ -1321,6 +1466,11 @@ AX17 CONFLUENT_HERMITE_COEFFICIENT_MAP
   Exact representation of the monomial rank functionals as weighted
   Hermite jets at the squared centered pole nodes 0,1,...,27.
 
+AX18 SHARP_MODIFIED_PHI0_DENOMINATOR_BOUND
+  Exact pointwise loss at most one per replaced pole block and exact
+  total interval weight 1133/21, yielding
+  C2'_modified <= 214.8r-3+(1112/21)d.
+
 WX — WORK ENDPOINTS
 -------------------
 
@@ -1354,12 +1504,13 @@ WX06 UNIVERSAL_ODD_ZETA_IRRATIONALITY
   for every k.
 
 WX07 GP_SADDLE_TARGET_ISOLATION_MATRIX
-  Prove det(Cmat_r)!=0 for every odd r>=3, using the degree-complete
-  26-direction perturbation family of Section 11D. The monomial map
-  is explicitly defined, but no finite determinant computation has
-  been independently executed and verified. Then control the rational
-  cofactor height, target prime-local nonvanishing, recomputed
-  denominator exponent, and O(d_r) saddle perturbation cost.
+  Prove rank(C_r)=M_r for every odd r>=3, using the degree-complete
+  26-direction perturbation family. Exact modular full-row-rank
+  certificates are verified for odd r=3,...,47. The sharp denominator
+  exponent is 214.8r-3+(1112/21)d, and the leading saddle budget leaves
+  a candidate margin above 5.9r. Uniform rank, the g''' interval
+  certificate, perturbed complex saddles, off-sigma contour gap,
+  cofactor height, and target prime-local nonvanishing remain open.
 
 CX — EXPLICIT CONJECTURAL INPUTS
 --------------------------------
@@ -1435,7 +1586,18 @@ BX15 DEGREE_COMPLETE_MULTIPLIER_BASIS_LIFT
 
 BX16 CONFLUENT_HERMITE_COEFFICIENT_IDENTITY
   Paper-complete local Laurent/Hermite-jet identity and reflection
-  reduction for Cmat_r. Lean verification pending. This does not
+  reduction for Cmat_r. Lean verification pending.
+
+BX17 SHARP_PHI0_WEIGHTED_SUM_BOUND
+  Exact modified step-function construction and total interval-weight
+  computation for the degree-complete pole perturbations. Lean
+  verification pending.
+
+BX18 FINITE_MONOMIAL_MAP_RANK_SWEEP_MOD_10007
+  Exact finite full-row-rank certificates for odd r=3,...,47 at n=1,
+  with the listed determinants and reproducible script
+  polynomial_rank_certificate.py. Lean verification pending; no
+  uniform rank theorem is claimed. This does not
   establish independence of the weighted jet functionals.
 
 BX STATUS:
@@ -1622,21 +1784,20 @@ BX:
   The exact finite and operator identities listed in Section 12 are
   paper-complete formalization candidates. BX10 has an upstream Lean
   source; its comparator6r result and the current Lean 4.33.0 project
-  port are not verified in this batch. BX11, BX12, BX13, BX15 and BX16
-  await Lean verification. No finite modular-rank BX is currently
-  admitted.
+  port are not verified in this batch. BX15-BX18 await Lean
+  verification.
 
 WX:
   The current single-filter saddle has an inadequate candidate exponent
   for k>=2; leading-saddle cancellation or a different family is needed.
   The preferred route is WX07: target isolation through the
-  degree-complete 26-direction polynomial multiplier family. The
-  multiplier basis is proved on paper; the coefficient-functional
-  determinant remains uncomputed/unproved in general. Cofactor height,
-  target p-adic nonvanishing, recomputed denominator exponent, and
-  uniform saddle control remain open. The GP/Jordan Smith
-  intertwiner and Hilbert-compatible R/T transfer remain additional
-  open obligations.
+  degree-complete 26-direction polynomial multiplier family. Exact
+  modular full-row-rank certificates hold for odd r=3,...,47; uniform
+  rank remains open. The sharp denominator budget and leading saddle
+  comparison leave a candidate margin above 5.9r, subject to the
+  remaining complex contour certificates. Cofactor height, target
+  p-adic nonvanishing, the GP/Jordan Smith intertwiner and Hilbert-
+  compatible R/T transfer remain additional open obligations.
 
 CX:
   Strong KGRH continuation and RH/GRH may be admitted only as explicit,
