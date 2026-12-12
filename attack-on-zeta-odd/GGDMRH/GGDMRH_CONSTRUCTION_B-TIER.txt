@@ -1,6 +1,6 @@
 GGDMRH_CONSTRUCTION
 ===================
-VERSION: 1.1
+VERSION: 1.3
 BRANCH: main
 MODE: B-Tier
 TARGET: GGDMRH_CONSTRUCTION
@@ -962,5 +962,789 @@ local Lean/Lake/kernel run, hashing, worker assignment, submission,
 state polling, provider-pin adoption, project-goal change, final
 certification, database admission or binary publication. Existing
 source-bound receipts unchanged. B-Tier derivations only.
+
+
+======================================================================
+7. REVISION 3 — POSITIVE FEJER CONSTRUCTION AND RATIONAL SHADOW BOUNDS
+======================================================================
+Source snapshot before extension: f2853403ad920a99a8a628c1c24cced4eb0ef8ee.
+The locked target, exact definition, cofinal prime conductors,
+actual odd-zeta parameters and CX-01 (Dirichlet GRH) are unchanged.
+No GGDMRH admission and no new research CX.
+
+This revision returns directly to the unshifted odd-zeta target.
+The finite moment coordinates of BX-10/11 are grouped into polynomial
+residue fibers. A positive Fejer localization controls the actual
+nearest row by a finite correlation expression at the real parameter,
+with a constant independent of q. Explicit rational Euler
+approximations then remove the need to decide exact nearest lifts of
+zeta(2k+1). The corresponding deterministic correlation estimate remains
+open. A separate two-scale pole inequality gives a quantitative
+necessary condition for uniformity at or near rational parameters.
+
+Cross-source context, already recorded in the source anchors:
+  langlands-assembly/AHVRPNT_KGRH_MASTER_ISOMETRY_B-TIER.txt:
+    BX74--81 (finite frames, signed pair correlations and localization).
+  langlands-assembly/KGRH_GENERALIZED_PROPERTIES_B-TIER.txt:
+    BX55/56 (fixed rational pole-energy obstruction for the separate
+      prime-power route), BX65 (rational Euler numerator construction).
+These are donor mechanisms, not imported proof receipts. The present
+identities use the actual prime-conductor GGDMRH carrier.
+
+AX-09 Finite cyclic Fourier inversion, Fejer kernel formula and
+      positivity, Euler-transformed eta series via the elementary
+      gamma integral, and the cyclotomic algebraic norm.
+AX-10 Chebyshev's bound for the sum of log p, partial summation,
+      submean inequality for log modulus, and Jensen's inequality.
+These are ordinary mathematical inputs. No conjectural input is added.
+
+[BX-17] GGDMRH_GAUSS_LAGUERRE_CORRELATION_IDENTITY
+Dependencies: BX-10/12, AX-01/09; CX: none for the finite identity;
+             CX-01 for the uniform diagonal bound.
+Fix P,L and an exhaustion radius r=r_nu as in BX-11. Use the same
+outer radius R, integer cutoff m_0=m_nu, X=q^m_0, N_q and real
+Laguerre weights of BX-10. Here m_0 is the exponent in the prime
+cutoff and is distinct from the Fejer length m below.
+For each v in F_q define the real number
+  A_{ell,q}(v) =
+    phi(L) sum_{p<=X, p prime, p=1 mod L, P(p)=v mod q}
+      log(p)*p^(-3/2)*L_ell^(-1)(2 log p)
+    - N_v/(q-1) * integral_1^X
+                  x^(-3/2)*L_ell^(-1)(2 log x) dx,
+where N_v=#{u in F_q^*: P(u)=v}. No prime p=q is discarded in
+the prime sum; the omitted zero of the finite-field unit sum is
+accounted for exactly by N_v.
+By the definition of the principal residue,
+  r_a=(q-1)^(-1)sum_v N_v e(av/q).
+Grouping the finite moment formula of BX-10 by v yields
+  c_{ell,a,q}=sum_{v mod q} A_{ell,q}(v)e(av/q).
+Let V_q(v)=(r^ell A_{ell,q}(v))_{ell=0}^{N_q} in R^(N_q+1).
+Then
+  E_{r,q}(a)=||sum_v V_q(v)e(av/q)||^2
+in the complexification of this Euclidean space.
+Define the real cyclic correlation
+  C_q(h)=sum_{v mod q} <V_q(v+h),V_q(v)>.
+Expanding the squared norm gives the exact identity
+  E_{r,q}(a)=sum_{h mod q} C_q(h)e(ah/q).
+In particular C_q(-h)=C_q(h),
+  C_q(0)=sum_v ||V_q(v)||^2=(1/q)sum_a E_{r,q}(a).
+Cauchy--Schwarz on the cyclic vector family gives
+  |C_q(h)|<=C_q(0) for every h.
+BX-12 supplies a compact-radius-dependent uniform bound
+  C_q(0)<=C_{r,P,L}
+under CX-01. The finite identities themselves are unconditional.
+
+This gives an exact signed polynomial-residue prime-pair correlation,
+including all compensation cross terms. It is not the uncentered
+prime-square sum or an identification with ordinary Montgomery pair
+correlation. All h are residues modulo q and the compensated moment
+weights, rather than raw prime multiplicities, enter C_q.
+
+[BX-18] GGDMRH_POSITIVE_FEJER_SELECTED_ROW_RECEIVER
+Dependencies: BX-17, definition BX-01, AX-09;
+             CX: none for the localization inequality.
+For any good odd prime q choose
+  m=floor(q/2), F_m(x)=(1/m)|sum_{j=0}^{m-1}e(jx)|^2
+      =sum_{|h|<m}(1-|h|/m)e(hx).
+This real trigonometric kernel is nonnegative. Put
+  F_{r,q}(alpha)=(1/q)sum_{a mod q} E_{r,q}(a) F_m(alpha-a/q).
+Using BX-17 and finite orthogonality,
+  F_{r,q}(alpha)=sum_{|h|<m}(1-|h|/m) C_q(h)e(h alpha).
+The h on the right are actual signed integers, interpreted
+modulo q only in C_q. Their range has no aliasing since m<=q/2.
+This expression is real and nonnegative for every alpha.
+
+Let a_q be ANY allowed nearest nonzero integer lift for alpha.
+Then |alpha-a_q/q|<=1/q. Put delta=alpha-a_q/q.
+Since m|delta|<=1/2,
+  F_m(delta)=(1/m)(sin(pi*m*delta)/sin(pi*delta))^2
+             >=4m/pi^2
+by |sin(pi*m*delta)|>=2m|delta| and
+|sin(pi*delta)|<=pi|delta|. At delta=0 use F_m(0)=m.
+By positivity in the defining average,
+  E_{r,q}(a_q) <= (pi^2*q/(4m))*F_{r,q}(alpha)
+                 <= (3*pi^2/4)*F_{r,q}(alpha).
+The last inequality uses q/m<=3 for odd q>=3.
+All nearest choices at a tie satisfy this same inequality.
+
+Thus no conductor-power loss is incurred by passing from the positive
+Fejer correlation at alpha to the prescribed nearest energy.
+It is a sufficient receiver only: a bound for one selected row does
+not in general bound the neighboring rows that contribute to the
+Fejer average. No converse to this implication is asserted.
+
+[BX-19] GGDMRH_RATIONAL_INPUT_FEJER_CONSTRUCTION
+Dependencies: BX-17/18, BX-06/11, AX-09; CX-01.
+The derivative of the finite trigonometric polynomial satisfies
+  |d/dalpha F_{r,q}(alpha)|
+    <= 2pi sum_{|h|<m}|h| |C_q(h)|
+    <= 2pi C_q(0) m(m-1).
+Under CX-01 this is O_{r,P,L}(q^2) uniformly in alpha and q.
+The following rational approximation is valid for every k>=1:
+  A_{k,J}=(1-2^(-2k))^(-1) sum_{n=0}^{J-1}2^(-n-1)
+                sum_{u=0}^n (-1)^u binom(n,u)/(u+1)^(2k+1).
+For clarity, let
+  I_{n,k}=sum_{u=0}^n (-1)^u binom(n,u)/(u+1)^(2k+1).
+The gamma integral and binomial expansion give
+  I_{n,k}=1/Gamma(2k+1) integral_0^infty
+                      t^(2k) e^(-t)(1-e^(-t))^n dt,
+hence 0<=I_{n,k}<=1. Summing its nonnegative geometric weights
+over all n uses
+  sum_{n>=0}2^(-n-1)(1-e^(-t))^n=(1+e^(-t))^(-1).
+The resulting eta integral equals
+  (1-2^(-2k))*zeta(2k+1).
+This yields the exact rational enclosure
+  0<=zeta(2k+1)-A_{k,J}<=2^(-J)/(1-2^(-2k))
+                           <=(4/3)*2^(-J).
+Select the least integer J_q satisfying 2^J_q>=4q^3. This is
+a finite integer search, and the enclosure width is <=1/(3q^3).
+Consequently
+  |F_{r,q}(zeta(2k+1))-F_{r,q}(A_{k,J_q})|
+    <= (2pi C_q(0) m(m-1))/(3q^3)
+     = O_{r,P,L}(1/q).
+No equality test for a real number or irrationality assumption is
+needed. The phase factors at the rational A_{k,J_q} are algebraic
+roots of unity; the real weights also involve logs and explicit
+finite elementary integrals. The finite expression is a computable
+nonnegative real, not asserted to be wholly algebraic. Its value
+may be enclosed to any rational precision by finite computations.
+No numerical values or runtime bound are claimed.
+
+The following is a new sufficient deterministic route for the
+unchanged selected-row WX-01:
+  For every k>=1,L>=2,nu>=1 and epsilon>0,
+  F_{r_nu,q_n}(A_{k,J_{q_n}})=O(q_n^epsilon),
+where P=Q_k, and q_n is the fixed dyadic prime sequence.
+If this estimate holds, BX-18/19 bound E_{r_nu,q_n}(a_n)
+by a subpower on the same sequence, BX-11 converts to local
+subpower bounds, and BX-06 upgrades to actual GGDMRH.
+For an arbitrary cofinal sequence with uniform bounds for each
+radius, BX-11 already suffices without the dyadic upgrade.
+This construction criterion is sufficient, not asserted equivalent
+to the original full existential target. It is useful because it
+has no exact nearest-lift oracle and no moving zero sum.
+Its bound at the prescribed rational Euler phases remains OPEN.
+
+The bounded diagonal C_q(0) by itself cannot establish this
+selected correlation estimate. For an explicit abstract positive
+Gram counterexample take an odd prime q, a_*!=0, and a scalar
+vector family V(v)=sqrt(2/q) cos(2pi*a_*v/q). Its total squared
+norm is 1, but E(a_*)=E(-a_*)=q/2 and E vanishes on the other
+rows. This follows by the two-term exponential expansion of
+cos and finite Fourier orthogonality. The example is not claimed
+to be the actual prime moment vector. It shows that the
+positivity, diagonal bound, and cyclic correlation identity
+alone cannot close the selected-row estimate.
+
+[BX-20] GGDMRH_COMPACT_GRH_GROWTH_ENVELOPE
+Dependencies: BX-05/08, AX-02/05/10; CX-01.
+For every fixed 0<R<1/2, uniformly over good primes h and all
+numerators b mod h, the compensated prime continuation obeys
+  sup_{|s-1|<=R}|H_{b,h}(s)|
+    <= C_{R,P,L} h^R(1+log h)^2.
+To see this use the rational-twist PNT bound of BX-08 with cutoff
+X=h, rather than h^m:
+  |S_{b,h}(x)-r_b*x| <= C_L sqrt(h*x) log^2(Lhx).
+The exact centered Abel decomposition holds for every X>=2:
+  H_{b,h}(s)=D_{b/h,<=X}(s)-r_b integral_1^X x^(-s)dx
+   - [S_{b,h}(X)-r_b X]X^(-s)
+   + s integral_X^infty [S_{b,h}(x)-r_b x]x^(-s-1)dx.
+On the disk Re s>=1-R>1/2, the last two terms are
+O_{R,L}(sqrt(h)*h^(-1/2+R)log^2 h)
+=O_{R,L}(h^R(1+log h)^2). The bound on the integral follows
+by integrating x^(-3/2+R)log^2(Lhx), with fixed R<1/2.
+The finite prime sum is bounded by
+  phi(L) sum_{p<=h} log(p)p^(-1+R)=O_{R,L}(h^R)
+using Chebyshev and partial summation. The compensation is bounded
+by integral_1^h x^(-1+R)dx<=h^R/R since |r_b|<=1.
+This proves the claimed sharper disk growth envelope. By BX-05
+the same bound applies to R_{b,h} on the disk, with adjusted
+constant. The estimate does not close GGDMRH: it has a fixed
+positive conductor exponent.
+
+[BX-21] GGDMRH_TWO_CONDUCTOR_RATIONAL_SHADOW_INEQUALITY
+Dependencies: BX-05/20, AX-04/07/10; CX-01.
+Here tau is a physical s-plane disk radius and not the conformal
+radius r of BX-10. Fix 0<R<tau<1/2. Fix P,L and d=deg P.
+Let q,h be good prime conductors, a,b nonzero residues.
+Write alpha_q=a/q, beta=b/h, with distance
+  Delta=dist_T(alpha_q,beta) in [0,1/2].
+Let
+  B_{a,q}(tau)=integral_{|s-1|<tau}|R_{a,q}(s)|^2 dA(s),
+  r_a=r_P(a,q), r_b=r_P(b,h).
+All these are the actual centered resolvent and principal residues
+of the construction dossier. Define
+  mu=min{ (log(1/Delta))/d, (log q)/(2R) },
+where log(1/0)=+infinity. This is finite. The prime reference
+residue r_b is nonzero by the cyclotomic argument of BX-09.
+
+The following bound is uniform in both conductors and numerators:
+  1+sqrt(B_{a,q}(tau))+h^R(1+log h)^2
+    >= c_{tau,R,P,L} |r_b|^2
+       min{ Delta^(-2R/(pi*d)), q^(1/pi) }.
+When Delta=0 interpret the first term in the minimum as infinity.
+The constant is strictly positive and independent of a,b,q,h.
+
+Proof. First, for any real phases u,v with Delta=dist_T(u,v)>0
+and 0<delta=Re s-1<=R, the integer polynomial and
+|e(x)-e(y)|<=min(2,2pi|x-y|) imply
+  |D_u(s)-D_v(s)| <= C_{P,L,R}(1+1/delta) Delta^(delta/d).
+Indeed shift one phase by an integer to make its distance Delta,
+and split the absolute prime sums at Y=Delta^(-1/d).
+For p<=Y, bound the phase error by C_P Delta p^d. Chebyshev
+and partial summation give
+  sum_{p<=Y} log(p) p^(d-1-delta) <<_{d,R} Y^(d-delta),
+uniform since d-delta>1/2. For p>Y use error at most 2 and
+  sum_{p>Y}log(p)p^(-1-delta)
+         << (1+1/delta)Y^(-delta).
+This proves the uniform seed estimate. When Delta=0 the
+difference is identically zero because P has integer coefficients.
+
+Consider the holomorphic function
+  f(s)=(s-1)(H_{a,q}(s)-H_{b,h}(s))-r_b
+on Omega. At 1 it equals -r_b!=0. On Re s>1 it is exactly
+  f(s)=(s-1)(D_{alpha_q}(s)-D_beta(s))-r_a.
+Apply the submean inequality for log|f| on the circle
+s=1+R exp(i theta). On its right semicircle, delta=R cos(theta)>0.
+The preceding seed bound and the Weil estimate
+|r_a|<=C_P q^(-1/2) give
+  |f(s)| <= C_{P,L,R} (1+1/cos(theta)) exp(-R*mu*cos(theta)).
+This remains valid if Delta=0, by the separate zero-difference
+case. The extra logarithmic factor in the logarithm of this bound
+is integrable at the endpoints of the semicircle.
+On the left semicircle, the mean-value inequality on the
+physical disk of radius tau gives
+  |R_{a,q}(s)|<=sqrt(B_{a,q}(tau))/(sqrt(pi)*(tau-R)).
+BX-05 bounds H_{a,q} by this plus a uniform constant, and BX-20
+bounds H_{b,h} by O(h^R(1+log h)^2). Since |r_b|<=1,
+  |f(s)| <= C_{tau,R,P,L}
+          [1+sqrt(B_{a,q}(tau))+h^R(1+log h)^2].
+Taking logarithms and integrating over the two semicircles
+yields
+  log|r_b| <= -R*mu/pi
+    +(1/2)log(1+sqrt(B_{a,q}(tau))+h^R(1+log h)^2)
+    +C_{tau,R,P,L}.
+Here the integral of cos(theta) over the right semicircle is 2,
+and each semicircle has half the normalized angular measure.
+Log modulus is subharmonic, and any zeros on the circle produce
+only locally integrable logarithmic singularities. The center
+is nonzero, so the submean inequality is applicable.
+Exponentiating after multiplication by 2 yields the stated
+bound, since exp(2R*mu/pi) is exactly the displayed minimum.
+
+The argument also applies to a FIXED rational reference beta
+with denominator dividing L. On p=1 mod L the twist phase is
+the constant e(beta P(1)), of modulus 1. Thus
+  D_beta=e(beta P(1))*D_0,
+  r_beta=e(beta P(1)),
+and H_beta=e(beta P(1))*(D_0-1/(s-1)).
+The latter is holomorphic on Omega by Dirichlet GRH at the
+fixed modulus L, character orthogonality and the normally
+convergent prime-power correction. Its disk norm is bounded
+independently of that reference phase. The same proof replaces
+h^R(1+log h)^2 by a fixed constant and uses |r_beta|=1.
+This variant does not assume the reference denominator is prime.
+
+[BX-22] GGDMRH_RATIONAL_AVOIDANCE_AND_ENERGY_THRESHOLD
+Dependencies: BX-21, AX-07/09; CX-01.
+Suppose GGDMRH holds at (alpha,P,L), with one witness
+a_j,q_j and B_*=sup_j B_{a_j,q_j}(tau)<infinity.
+Discard finitely many nongood primes. Fix a good reference
+prime h and b not zero mod h. Then
+  Delta_j=dist_T(a_j/q_j,b/h) -> dist_T(alpha,b/h)=Delta.
+If Delta=0, mu in BX-21 tends to infinity as q_j tends to
+infinity and Delta_j tends to zero, contradicting the bounded
+left side. Otherwise take the limit in BX-21:
+  Delta >= c_{tau,R,P,L}
+    [ |r_P(b,h)|^2 /
+        (1+sqrt(B_*)+h^R(1+log h)^2) ]^(pi*d/(2R)).
+The constant may be adjusted after taking this power.
+This is a necessary arithmetic avoidance inequality, not a
+sufficient estimate for the odd-zeta construction.
+
+An explicit lower bound for the prime-denominator residue is
+obtained without conjectures. Set
+  S_b=sum_{u in F_h^*}e(bP(u)/h)=(h-1)r_P(b,h).
+It is a nonzero algebraic integer by BX-09. Its norm from
+Q(e(1/h)) to Q is the product over all nonzero numerators,
+a nonzero integer. The Weil bound for every conjugate gives
+  |S_c|<= (d-1)sqrt(h)+1=:M_h.
+Therefore
+  |r_P(b,h)| >= 1/[(h-1) M_h^(h-2)].
+Combining with the avoidance inequality shows
+  log(1/dist_T(alpha,b/h))=O_{alpha,P,L,tau,R}(h log h)
+for good prime denominators h. This weak exponential-scale
+Diophantine restriction does not establish a finite irrationality
+exponent for Q_k or for zeta(7).
+For d=1, M_h=1 and the complete additive sum vanishes,
+so r_P(b,h)=-e(bP(0)/h)/(h-1). In this special linear slice,
+letting R approach 1/2 with R<tau<1/2, and absorbing the fixed
+logarithmic factors into h^epsilon, yields for every epsilon>0
+  dist_T(alpha,b/h) >= c_{alpha,P,L,epsilon}
+                        h^(-(5*pi/2+epsilon)).
+This is only a prime-denominator lower approximation bound
+under GGDMRH for the linear slice. It is not a bound for all
+rational denominators, and not a proof of the required Q_k slice.
+
+For a fixed rational reference beta and a sequence of good
+parameters alpha_v tending to beta, the necessary inequality
+implies the uniform physical-disk energy budgets must diverge
+at least at the power Delta^(-4R/(pi*d)), after absorbing
+the reference-dependent additive constant, whenever the
+reference residue is nonzero. This quantifies why shrinking
+the perturbation interval in BX-14 cannot by itself provide
+the uniformity needed for BX-15. It does not assert such
+divergence at the actual odd-zeta values, whose GGDMRH status
+is unresolved.
+
+For alpha=beta and any admissible nearest lifts, Delta_j<=1/q_j.
+The minimum in BX-21 is then at least q_j^(2R/(pi*d)), since
+2R/d<1. If beta has a nonzero reference residue, the fixed
+reference term can be absorbed for sufficiently large j, so
+  liminf_j log(1+B_{a_j,q_j}(tau))/log q_j >= 4R/(pi*d).
+Letting R increase to tau gives the exact necessary lower
+threshold 4tau/(pi*d) proved by this method. The version for
+a denominator dividing L has the same threshold.
+In particular for k=3,d=9,tau=1/4, a sufficient restricted
+irrationality-only test is:
+  for cofinally many L=n!, there exists an admissible cofinal
+  prime sequence with
+    liminf_j log(1+B_{a_j,q_j}(1/4))/log q_j < 1/(9*pi).
+If zeta(7) were rational, its denominator would divide every
+sufficiently large factorial and the preceding lower bound
+would contradict this test. The test is weaker than GGDMRH
+and is not substituted for the locked full construction goal.
+It transfers the earlier fixed-rational power obstruction to
+the literal prime-conductor GGDMRH carrier, and makes no
+assertion that the required upper energy bound is known.
+
+8. UPDATED ACTIVE STATUS
+========================
+Existing BX-01--16: unchanged, paper-closed under indicated inputs.
+BX-17: exact compensated Gauss--Laguerre cyclic correlation.
+BX-18: positive Fejer selected-row bound with no conductor-power loss.
+BX-19: rational-input Fejer sufficient construction criterion.
+BX-20: compact GRH disk-growth envelope.
+BX-21: two-conductor rational-shadow inequality.
+BX-22: necessary rational avoidance, perturbation-budget divergence
+       and restricted irrationality-only energy threshold.
+AX-09/10: ordinary finite arithmetic and analytic dependencies.
+CX-01: unchanged Dirichlet GRH. No additional research CX.
+
+WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
+The direct new attack is BX-19: prove the positive Fejer correlation
+has subpower growth on the prescribed dyadic primes at the exact
+rational Euler parameters for each required k,L,nu. This would give
+the actual unshifted GGDMRH witnesses. It avoids nearest-numerator
+rounding decisions but is a sufficient, not equivalent, readout.
+The equivalent original criteria BX-08 and BX-11 remain available.
+The rational-shadow inequality is necessary control/obstruction,
+not a bound in the direction required for construction. It neither
+proves an odd-zeta irrationality nor excludes membership of those
+values in the metric exceptional set. The single-disk threshold
+does not replace the all-L/full-half-plane construction target.
+
+No numeric witness or explicit Fejer energy table evaluated.
+No external literature audit, assistant-local Lean/Lake/kernel run,
+explicit hashing, worker assignment, submission, CI/GitHub state
+polling, provider-pin adoption, project-goal change, final
+certification, database admission or binary publication.
+B-Tier source derivation only; previous exact receipts unchanged.
+
+
+======================================================================
+9. REVISION 4 — ONE MOVING-CRITICAL-LINE ARITHMETIC BUDGET
+======================================================================
+Publication parent observed: ba5b64efb68e4d22456cbe5c11629b712ceb7372.
+Retained revision 1.2 candidate: a0e0c38bb4332ef19f92239c7cb19e8c47e236ff.
+Revision 1.2 was retained after a concurrent main update defeated its
+guarded publication. Before this extension the current target TXT was
+compared byte-for-byte to its previous admitted source f2853403ad920a99a8a628c1c24cced4eb0ef8ee
+(or to the exact retained revision 1.2 if already present).
+No conflicting target changes were observed. This publication uses the
+current parent tree and only replaces the target TXT, preserving all
+other concurrent source work. No force update, branch creation, or
+provider-pin adoption.
+
+The exact GGDMRH definition and the locked unshifted odd-zeta target
+remain unchanged. The only research CX used is CX-01 Dirichlet GRH.
+GGDMRH and irrationality of the selected odd-zeta values are not assumed.
+
+The donor AHVRPNT_KGRH_MASTER_ISOMETRY_B-TIER.txt, BX40--44, already
+records weighted Mellin/Plancherel control, vertical interpolation and
+the moving-shell residue law. Its source was reopened for this batch.
+Here the finite prime-conductor Gauss frame provides a uniform average
+for the entire weighted arithmetic norm, with an explicit exponent
+as the abscissa approaches the critical line. A growing, finite cutoff
+then gives one positive scalar sufficient test, rather than a separate
+test at each fixed radius or abscissa. Its selected odd-zeta bound is
+still an unresolved part of the original WX-01.
+
+[BX-23] GGDMRH_UNIFORM_ARITHMETIC_DISCREPANCY_MEAN_SQUARE
+Dependencies: AX-01/02/05/10, BX-01/08/17; CX-01 only for the
+large-X estimate. All finite averages include the zero numerator.
+Fix a nonconstant P in Z[X] of degree d, L>=2, and a good prime q
+as in section 1. Write
+  S_{a,q}(x)=phi(L) sum_{p<=x,p prime,p=1 mod L}
+                      log(p)*e(aP(p)/q),
+  E_{a,q}(x)=S_{a,q}(x)-r_a*x.
+Here r_a is the original unit-field principal average. In particular
+r_0=1; this row is included in averaging, not in admissible sequences.
+
+For 2<=x<q the primes in the sum are distinct nonzero residues
+modulo q. Additive orthogonality gives
+  q^(-1)sum_a |S_{a,q}(x)|^2 =
+    phi(L)^2 sum_{v mod q}
+      |sum_{p<=x,p=1 mod L,P(p)=v mod q} log p|^2.
+The fiber size is <=d because P modulo a good q has degree d.
+Cauchy--Schwarz on each fiber, and Chebyshev's bound, give
+  q^(-1)sum_a |S_{a,q}(x)|^2
+    <= d*phi(L)^2 sum_{p<=x}(log p)^2
+    <<_{d,L} x log(2x).
+Likewise, with N_v=#{u in F_q^*: P(u)=v},
+  q^(-1)sum_a |r_a|^2 = (q-1)^(-2)sum_v N_v^2
+                        <= d/(q-1).
+Since x<q, the squared principal compensation contributes
+O_{d,L}(x) in this average. Thus the averaged |E|^2 has bound
+O_{d,L}(x log(2x)) in this range, unconditionally.
+
+For x>=q consider the full von Mangoldt sum restricted to units
+modulo Lq. Orthogonality in eta and Gauss inversion give exactly
+  A_{a,q}(x)=sum_psi b_a(psi) sum_eta S_{eta psi}(x),
+where S_chi(x)=sum_{n<=x} Lambda(n) chi(n). The unique principal
+pair is eta=psi=1. Hence
+  A_{a,q}(x)-r_a*x=sum_psi b_a(psi) v_psi(x),
+  v_psi(x)=sum_eta [S_{eta psi}(x)-delta_{eta psi}*x].
+The classical GRH character PNT estimate (AX-02) gives
+  |v_psi(x)| <<_L sqrt(x) log^2(Lqx)
+uniformly in all characters, including the principal character.
+Apply the exact frame inequality BX-01 to this vector:
+  q^(-1)sum_a |A_{a,q}(x)-r_a*x|^2
+    <= d/(q-1) sum_psi |v_psi(x)|^2
+    <<_{d,L} x log^4(Lqx)
+    <<_{d,L} x log^4(2x)                 (x>=q).
+The last estimate uses fixed L. The difference S_{a,q}-A_{a,q}
+consists of the omitted proper prime powers and possibly the prime
+q, with absolute value O_L(sqrt(x) log(2x)), uniformly in a.
+Indeed there are at most sqrt(x) possible base primes for proper
+powers, and each contributes total weight at most log(x); the
+missing prime q contributes at most log(x). Thus the same square
+mean bound holds for E_{a,q}. For 1<=x<2 the sum is zero and
+E=-r_a*x, absorbed in the same bound. Endpoint jumps have measure
+zero in the subsequent integrals. This proves
+  sup_{q good, x>=1}
+    (q^(-1)sum_a |E_{a,q}(x)|^2)/(x log^4(2x)) < infinity.
+There is no q-dependent loss in this averaged estimate.
+
+Define the full positive weighted arithmetic norm
+  V_{a,q}(sigma)=integral_1^infinity
+                     |E_{a,q}(x)|^2 x^(-2sigma-1) dx,
+                     sigma>1/2.
+It is finite for every fixed q,a by the individual GRH bound
+BX-08. Integrating the finite mean-square estimate gives
+  q^(-1)sum_a V_{a,q}(sigma)
+     <<_{P,L} integral_1^infinity x^(-2sigma)log^4(2x) dx
+     <<_{P,L} (2sigma-1)^(-5)           (1/2<sigma<=1).
+For the last inequality put u=log x and expand
+(u+log 2)^4. Each integral of u^j exp(-(2sigma-1)u)
+equals j!/(2sigma-1)^(j+1) for j=0,...,4, and
+0<2sigma-1<=1. This bound is uniform all the way to the moving
+abscissa, with the displayed polynomial loss in its distance
+from 1/2. It also recovers the classical whole-vertical-line
+energy for (H-r_a)/s by Mellin/Plancherel as in the donor BX40.
+It does NOT bound an individual selected numerator.
+
+[BX-24] GGDMRH_SINGLE_MOVING_CRITICAL_BUDGET
+Dependencies: BX-08/23, AX-05/08/10; CX-01.
+For each good prime q define the integer ell_q as the smallest
+ell with 2^ell>=q (ell_q=ceil(log_2 q)); q>=3, ell_q>=2.
+Set
+  sigma_q=1/2+1/ell_q,
+  X_q=q^ell_q,
+  W_q(a)=integral_1^X_q |E_{a,q}(x)|^2 x^(-2sigma_q-1) dx.
+These are fixed explicit choices, not a new selected CX.
+By BX-23,
+  (1/q) sum_a W_q(a) <= (1/q)sum_a V_{a,q}(sigma_q)
+                     <<_{P,L} ell_q^5.
+For the individual tail use BX-08:
+  |E_{a,q}(x)| <<_L sqrt(q*x) log^2(Lqx).
+Hence
+  0<=V_{a,q}(sigma_q)-W_q(a)
+   <<_L q integral_X_q^infinity
+                    x^(-1-2/ell_q) log^4(Lqx) dx.
+Substitute u=log(x/X_q). Then the integral equals
+  X_q^(-2/ell_q) integral_0^infinity
+         exp(-2u/ell_q) [log(LqX_q)+u]^4 du.
+Here X_q^(-2/ell_q)=q^(-2), log(LqX_q)=O_L(ell_q^2).
+Use (v+u)^4<=8(v^4+u^4), and
+  integral_0^infinity exp(-2u/ell)du=ell/2,
+  integral_0^infinity u^4 exp(-2u/ell)du=4!*(ell/2)^5.
+It follows that, uniformly in a,
+  0<=V_{a,q}(sigma_q)-W_q(a)
+                 <<_L q^(-1) ell_q^9=o(1).
+This tail estimate controls the MOVING abscissa and the entire
+infinite x-tail; it is not just a fixed-compact estimate.
+
+The expression W is a single finite positive arithmetic readout.
+On each interval [n,n+1), n=1,...,X_q-1, the prime sum equals S(n).
+Put I_j(n)=integral_n^(n+1) x^(j-2sigma_q-1)dx, j=0,1,2.
+Then exactly
+  W_q(a)=sum_{n=1}^{X_q-1}
+       [|S_{a,q}(n)|^2 I_0(n)
+        -2 Re(S_{a,q}(n) conjugate(r_a)) I_1(n)
+        +|r_a|^2 I_2(n)].
+For j!=2sigma_q, I_j is
+  ((n+1)^(j-2sigma_q)-n^(j-2sigma_q))/(j-2sigma_q),
+and for equality it is log((n+1)/n).
+Every bracket is nonnegative, being an integral of a squared
+modulus. The weights and finite sums are computable real or
+complex quantities; log prime weights are retained. The cutoff
+is q^ell_q, not a claim of a polynomial- or logarithmic-time
+algorithm. No numeric energy calculation is asserted.
+
+[BX-25] GGDMRH_MOVING_BUDGET_CONSTRUCTION_AND_VERTICAL_CONVERGENCE
+Dependencies: BX-05/06/23/24, AX-04/05/06/10; CX-01.
+Keep the predetermined dyadic prime sequence
+q_n in [2^n,2^(n+1)), with any admissible nearest lifts a_n at
+a fixed real alpha. Discard its finite nongood prefix.
+The following is a sufficient one-scalar construction condition:
+  (MOV) log(1+W_{q_n}(a_n))/log q_n -> 0.
+Equivalently W_{q_n}(a_n)=O_epsilon(q_n^epsilon) for every
+epsilon>0. The sequence is fixed before the limit and the
+quantification over compact subsets; MOV is not an assumption
+made in this dossier.
+
+For any fixed sigma>1/2, eventually sigma_q<=sigma, and for
+x>=1 the integrand defining V(sigma) is dominated by that for
+V(sigma_q). BX-24 therefore gives
+  V_{a_n,q_n}(sigma) <= W_{q_n}(a_n)+O(q_n^(-1)ell_q_n^9)
+                     = O_epsilon(q_n^epsilon).
+Finite initial terms may be included in the constant. The exact
+centered Abel identity on Omega (first on Re s>1 and then by
+normal convergence using GRH) is
+  H_{a,q}(s)-r_a=s integral_1^infinity E_{a,q}(x)x^(-s-1)dx.
+In u=log x this is a Laplace transform. Cauchy--Schwarz gives
+  |H_{a,q}(s)-r_a|
+     <= |s| sqrt(V_{a,q}(sigma)/(2(Re s-sigma)))
+for Re s>sigma. For a fixed compact K in Omega choose sigma
+strictly between 1/2 and min Re K. The V subpower estimate
+bounds H and, via BX-05, the actual centered zero-resolvent
+locally by q^epsilon for every epsilon>0. BX-06 upgrades this
+to local uniform boundedness on the entire same dyadic prime
+sequence. The absolute summability and integrability of the
+GGDMRH definition are already supplied by CX-01. Therefore
+  CX-01 + MOV -> GGDMRH(alpha,P,L) on that sequence.
+The original existential GGDMRH does not assert MOV or the
+weighted whole-line norm; the reverse implication is not claimed.
+
+In fact MOV also yields strong convergence of the arithmetic
+discrepancies in every fixed weighted space. For sigma>1/2 write
+  ||f||_sigma^2=integral_1^infinity |f(x)|^2 x^(-2sigma-1)dx,
+  S_alpha(x)=phi(L) sum_{p<=x,p=1 mod L} log p e(alpha P(p)).
+For 1<b<1+d/2, the phase perturbation bound and Chebyshev give
+  |S_{a_n,q_n}(x)-S_alpha(x)|
+       <<_{P,L} x min(1,x^d/q_n).
+Indeed each p<=x has phase error <=C_P min(1,x^d/q_n), and
+the weighted prime count is O_L(x). Splitting the weighted norm
+at Y=q_n^(1/d) yields
+  ||S_{a_n,q_n}-S_alpha||_b^2
+       << q_n^(-2) integral_1^Y x^(2d+1-2b)dx
+          + integral_Y^infinity x^(1-2b)dx
+       <<_{b,P,L} q_n^(-2(b-1)/d).
+The principal compensation r_a*x has b-norm squared
+|r_a|^2/(2(b-1))=O(q_n^(-1)), absorbed since b-1<d/2.
+Thus
+  ||E_{a_n,q_n}-S_alpha||_b
+       <<_{b,P,L} q_n^(-(b-1)/d).
+This right-side estimate does not require GGDMRH; the residue
+bound is the ordinary finite-field Weil estimate.
+
+For any target sigma with 1/2<sigma<=1, choose
+1/2<a<sigma<b<1+d/2. Let
+  Delta_n=E_{a_(n+1),q_(n+1)}-E_{a_n,q_n}.
+From MOV and BX-24, for every eps>0,
+  ||Delta_n||_a=O_eps(2^(eps*n)),
+and the preceding b-norm estimate gives
+  ||Delta_n||_b=O(2^(-n*(b-1)/d)).
+The q_n are dyadic-comparable, so no uncontrolled conductor
+gap appears. For lambda=(sigma-a)/(b-a) in (0,1), Holder on
+the weighted integral yields
+  ||Delta_n||_sigma <= ||Delta_n||_a^(1-lambda)
+                         ||Delta_n||_b^lambda
+        << 2^(-n[lambda*(b-1)/d-(1-lambda)*eps]).
+Choose eps small enough that the bracket is positive.
+Consequently the differences sum absolutely in the complete
+weighted L2 space. The limit is S_alpha: for each fixed x,
+the admissible phase converges to alpha and r_a->0; pointwise
+convergence together with the L2 convergent subsequence
+identifies the L2 limit almost everywhere. For sigma>1 the
+same result follows from weight monotonicity using a smaller
+sigma in (1/2,1]. We have proved
+  ||E_{a_n,q_n}-S_alpha||_sigma -> 0
+for every sigma>1/2, with exponential-in-n bounds for each
+fixed sigma in the above argument.
+In particular the whole-line norms converge to
+  integral_1^infinity |S_alpha(x)|^2 x^(-2sigma-1)dx<infinity.
+This is stronger than the required local normality. The
+convergence and upper bound are conditional on MOV, not on
+ordinary irrationality of alpha.
+
+A metric witness follows without assuming MOV at a fixed
+parameter. The nearest nonzero-residue selection cells on T
+have length <=2/q. By BX-24,
+  integral_T W_q(a_q(alpha)) d alpha <<_{P,L} ell_q^5.
+For eps>0, the measure where W_{q_n}>q_n^eps is bounded by
+O(ell_q_n^5 q_n^(-eps)), summable over n. Borel--Cantelli,
+followed by countable intersections over rational eps>0 and
+the countable pairs P,L, proves MOV and the stronger weighted
+convergence for Lebesgue-a.e. alpha simultaneously for all
+nonconstant integer P and L>=2. This extends the metric
+construction BX-07 to a single moving-budget test and a
+strong weighted arithmetic limit, but does not determine
+membership of the specified odd-zeta values.
+
+[BX-26] GGDMRH_SINGLE_RATIONAL_INPUT_FEJER_BUDGET
+Dependencies: BX-18/19/24/25, AX-09; CX-01 for uniform bounds.
+Apply the same positive Fejer localization directly to the
+nonnegative finite numbers W_q(a), including the zero row.
+For each q define
+  D_q(h)=(1/q)sum_{a mod q} W_q(a)e(-ah/q),
+  m_q=floor(q/2),
+  J_q(alpha)=(1/q)sum_{a mod q} W_q(a)F_{m_q}(alpha-a/q)
+             =sum_{|h|<m_q}(1-|h|/m_q)D_q(h)e(h alpha).
+The symbol J_q(alpha) here denotes a Fejer budget, not the
+integer Euler truncation index used in BX-19.
+This is a nonnegative trigonometric polynomial, and
+  |D_q(h)|<=D_q(0)=(1/q)sum_a W_q(a)<<_{P,L}ell_q^5.
+The same proof as BX-18 gives, for ANY admissible nearest lift,
+  W_q(a_q)<= (3pi^2/4) J_q(alpha).
+Also
+  sup_alpha |J_q'(alpha)|<=2pi*m_q*(m_q-1)*D_q(0)
+                           <<_{P,L}q^2 ell_q^5.
+Use the explicit rational Euler enclosure A_{k,J} of BX-19.
+Let T_q be the least integer with 2^T_q>=4q^3 ell_q^5.
+Then
+  0<=zeta(2k+1)-A_{k,T_q}<=1/(3q^3 ell_q^5),
+and for each fixed k,L with P=Q_k,
+  |J_q(zeta(2k+1))-J_q(A_{k,T_q})|=O_{k,L}(q^(-1)).
+This is independent of the exact nearest-integer rounding.
+Define the finite nonnegative rational-input scalar
+  B_{k,L}(q)=J_q(A_{k,T_q}) with P=Q_k.
+Its phase inputs are exact rationals; the sums, integrals,
+roots of unity and log prime weights are the computable finite
+quantities of BX-24. No claim is made that the scalar is
+rational or that evaluating it is efficient.
+
+The new SINGLE-BUDGET sufficient construction endpoint is
+  for every k>=1 and L>=2,
+    log(1+B_{k,L}(q_n))/log q_n -> 0
+on the predetermined dyadic prime sequence (good tail per slice).
+Indeed BX-18-style positivity and the rational approximation
+error imply MOV for every actual admissible nearest choice
+at alpha=zeta(2k+1); BX-25 then constructs the required actual
+GGDMRH witnesses. No separate compact radius nu remains in
+this sufficient test. The sigma_q and X_q choices are fixed
+before all k,L; constants and good-prime prefixes may depend
+on the slice as permitted by the original definition.
+This test is stronger than the original existential criterion.
+No estimate on the actual B_{k,L}(q_n) is established here.
+The averaged W bound, or its positive Fejer smoothing, cannot
+by itself prove the selected scalar is subpower. The abstract
+concentrated-row obstruction in BX-19 still applies to
+inferences using only positivity and the diagonal bound.
+
+[BX-27] GGDMRH_MOVING_BUDGET_RATIONAL_POLE_THRESHOLD
+Dependencies: AX-04/07/10, BX-09/24; CX: none for the
+finite arithmetic lower bound. The construction comparison
+elsewhere continues to use CX-01.
+Suppose alpha=A/B rational with B dividing the fixed L.
+For every prime p=1 mod L, P(p)=P(1) mod B, so the limiting
+phase is the same c=e(alpha P(1)), with |c|=1.
+For any admissible a_q, |a_q/q-alpha|<=1/q. Choose C_P>0
+with |P(x)|<=C_P x^d for all x>=1, and fix 0<t_0<=1 with
+C_P t_0^d<=1/6. Set Y=q^(1/d). For every p<=t_0 Y,
+  |(a_q/q-alpha)P(p)|<=1/6,
+so Re(conjugate(c)*e(a_q P(p)/q))>=1/2.
+Fixed-modulus PNT in the progression p=1 mod L gives
+  phi(L) sum_{p<=x,p=1 mod L} log p >= x/2
+for all sufficiently large real x. Thus for
+x in [t_0 Y/2,t_0 Y] and q large,
+  |S_{a_q,q}(x)|>=x/4.
+By the Weil bound |r_a|=O_d(q^(-1/2)); for q large it is <=1/8.
+Therefore |E_{a_q,q}(x)|>=x/8 throughout this shell.
+The shell is inside [1,X_q] eventually. Hence
+  W_q(a_q)>= (1/64) integral_(t_0Y/2)^(t_0Y)
+                              x^(1-2sigma_q)dx
+            >= (t_0/128)Y * (t_0Y)^(-2/ell_q)
+            >= c_{P,L} q^(1/d).
+For the last inequality use t_0<=1 and
+q^(-2/(d*ell_q))>=2^(-2/d) since ell_q>=log_2 q.
+The positive constant may depend on the fixed slice but not
+on q or the choice of nearest lift. This proves a rational
+obstruction directly for the finite arithmetic moving budget,
+without assuming any RH. It is not a matching upper bound,
+nor a statement about every irrational parameter.
+
+For k=3, d=9. If zeta(7) were rational, its denominator B
+would divide every sufficiently large factorial L=n!. For
+every such L and any cofinal admissible prime sequence the
+preceding bound would imply
+  liminf_{q->infinity along sequence}
+    log(1+W_q(a_q))/log q >= 1/9.
+Thus the following weaker arithmetic assertion would suffice
+for zeta(7) irrationality:
+  for cofinally many L=n!, there exists an admissible cofinal
+  prime sequence with
+    liminf log(1+W_q(a_q))/log q < 1/9.
+It uses no research CX if proved directly. For the Fejer
+rational-input B_{3,L}(q), the same strict threshold is
+sufficient because positivity bounds W by a constant times
+the exact-alpha Fejer budget and the rational enclosure
+error is subpower (for this implication one may use the
+classical GRH-derived derivative bound in BX-26).
+This is an irrationality-only route, not a proof of full
+GGDMRH, which requires all L and the stronger subpower
+control. The allowance 1/9 pertains to a weighted
+whole-x arithmetic norm; it is not a replacement of or
+logical weakening of the physical-disk threshold 1/(9pi)
+from BX-22. No upper estimate below either threshold for
+the actual zeta(7) value has been obtained.
+
+10. UPDATED ACTIVE STATUS
+=========================
+Existing BX-01--22: retained unchanged.
+BX-23: uniform arithmetic discrepancy mean square over all
+       numerators, with moving-abscissa energy O((2sigma-1)^(-5)).
+BX-24: one positive finite moving-critical-line budget,
+       with q^(-1)ell_q^9 infinite-tail error.
+BX-25: subpower moving budget -> GGDMRH on fixed dyadic primes
+       and strong weighted L2 convergence; metric witness supply.
+BX-26: single rational-input Fejer budget, no exact nearest-lift
+       oracle and no quantification over compact test radii.
+BX-27: necessary rational lower exponent 1/d; the weaker zeta(7)
+       irrationality-only threshold 1/9 for this finite norm.
+CX-01: unchanged Dirichlet GRH; no additional research conjecture
+       consumed. The rational lower bound of BX-27 is unconditional.
+
+WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
+The new direct sufficient receiver is BX-26:
+  for every k>=1 and L>=2,
+    log(1+B_{k,L}(q_n))/log q_n -> 0.
+This reduces the search to one explicit nonnegative finite
+scalar per q and slice, but its selected asymptotic estimate
+remains unproved. BX-08 and BX-11 retain the exact existential
+criteria. No converse from ordinary GGDMRH to the stronger
+moving-weight condition, no unrestricted phase-algebra
+closure, and no implication from a numerator average to the
+prescribed odd-zeta row is asserted.
+No modification of the frozen mathematical definition or
+larger project goal; no GGDMRH or irrationality assumption.
+
+No numerical witness or finite-energy table evaluated.
+No external literature audit, explicit hashing, local
+Lean/Lake/kernel run, new worker assignment, submission,
+CI/GitHub state polling, provider-pin adoption, certification,
+database admission, or binary publication. Paper derivations
+only. Existing exact-revision proof receipts remain unchanged.
 
 Remaining WX endpoints: 1
