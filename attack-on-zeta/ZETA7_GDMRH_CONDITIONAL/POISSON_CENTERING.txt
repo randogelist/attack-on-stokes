@@ -1,0 +1,86 @@
+ZETA7_GDMRH_CONDITIONAL — POISSON CENTERING CONTRACTION
+========================================================
+Scope: M2c. Source candidate; no new native check in this revision.
+The final four-input target, GDMRH assumption, and KINGS phase
+normalization are unchanged.
+
+1. Reference Poisson term controls the full complex difference.
+Let rho(t)=1/2+it, w(t)>=0, P(s,t)=Re((s-rho(t))^(-1)).
+For Re s>1/2 put delta <= Re s-1/2, delta>0, |2-s|<=A.
+Then |s-rho|>=delta and
+ |2-rho|/|s-rho| <= 1+A/delta.
+Since P(2,t)=(3/2)/|2-rho|^2, the exact identity
+ |w(t)*((s-rho)^(-1)-(2-rho)^(-1))|
+ = (2/3)|2-s| (|2-rho|/|s-rho|) w(t) P(2,t)
+gives the uniform majorant
+ |w(t)*((s-rho)^(-1)-(2-rho)^(-1))|
+ <= (2/3) A (1+A/delta) w(t) P(2,t).
+Consequently a SINGLE positive reference Poisson sum at 2
+implies absolute summability of every centered response at
+Re s>1/2, and local normal convergence on all smaller balls.
+For a ball about s0 of radius (Re s0-1/2)/2 use
+ delta=(Re s0-1/2)/2 and A=|2-s0|+delta.
+
+2. Real Poisson representation implies centered complex equality.
+Let D be holomorphic on the connected right half-plane and
+assume the actual HasSum(w(t) P(s,t))=Re D(s) there.
+Then the complex centered sum R is holomorphic by 1. Subtract
+the real Poisson identities at s and 2. Absolute convergence
+gives Re R(s)=Re(D(s)-D(2)).
+For H(s)=D(s)-D(2)-R(s), Re H=0. The function exp(H) has constant
+norm 1, hence is constant by maximum modulus. Its derivative
+exp(H)*H' is zero. Since exp(H)!=0, H'=0, so H is constant
+on the connected domain. H(2)=0. Thus H=0.
+The new source proves HasSum of the actual centered summands
+to D(s)-D(2), not only equality of default tsums.
+
+3. Exact occurrence-to-multiplicity transport.
+The historical AHVRPNT donor has:
+ poissonIdentity_of_characterWitness
+ multiplicity_eq_spectral_fiber
+in LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/
+project/src/AHVRPrimeIdentification.lean.
+The first gives the Poisson law over occurrences i, gamma(i).
+The second gives actual analytic multiplicity(t)=sum_i 1_(gamma(i)=t).
+Grouping by gamma via HasSum.tsum_fiberwise gives the required
+weighted Poisson law, retaining all repeats and signs of t.
+The new source provides this transport and converts the chart
+point(a,tau) to arbitrary s in the right half-plane.
+
+4. Actual completion.
+Use exactly LanglandsAssembly.AHVRPNTSharpCutoff.completion,
+multiplicity, criticalPoint, point and rightDomain.
+For the actual D(s)=deriv(completion chi)(s)/completion chi(s),
+holomorphy follows from the existing entire-completion theorem
+and right-half-plane nonvanishing. The source theorem
+completedResponse_centered_of_actualPoisson yields both the
+centered complex identity and its summability from the actual
+weighted Poisson law and nonvanishing.
+
+5. Evidence and remaining work.
+PoissonCentered.lean is independent of the pending r10 receiver.
+It imports the already used literal SharpCutoff definitions,
+not the global ahvrpntUnconditional axiom as a proof.
+The full AHVR donor's CharacterWitness and exact prerequisites
+must still be integrated. The historical AHVRCharacter proof
+of right-half-plane nonvanishing refers to global RH/GRH
+admissions; the new bridge must use explicit permitted binders,
+not silently import those global proof dependencies.
+The historical donor normalization must match the current
+completion and analytic multiplicity definition. The source
+hooks do not by themselves establish that import or its audit.
+The remaining nonvanishing and actual-Poisson proofs are
+upstream theorem obligations, not additional final assumptions.
+Once supplied, this removes the separate Hadamard theorem and
+zero-counting bound for the centered summands. Global holomorphy
+also yields local integrability on relatively compact domains.
+Uniform finite character aggregation of gamma, principal and
+imprimitive Euler corrections and the exact mixed prime-series
+identity remain to be formalized.
+No claim of a kernel pass or final four-input closure.
+
+r10, source ac01cb5d1469ef18063620811f469603915532eb,
+request zeta7-gdmrh-real-axis-20261212-e01-r10, remains SUBMITTED
+with native observation UNKNOWN. This preparation does not
+resubmit or supersede it. No local Lean, CI/GitHub state polling,
+explicit hashing, cache changes, new worker assignment or pin adoption.

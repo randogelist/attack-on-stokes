@@ -339,3 +339,19 @@ Exact upstream comparison and automatic summability remain open.
 Provider main observed unchanged at 65bf1f1591988e0fb3b73260a2bee50ab815506d.
 No new CX, provider pin adoption, CI/GitHub state polling, local Lean,
 cache changes, certification, or proof promotion beyond the r9 receipt.
+
+M2c SOURCE CANDIDATE — Poisson-to-complex centering
+--------------------------------------------------
+Added Spine/PoissonCentered.lean and POISSON_CENTERING.txt.
+The new module is independent of the pending real-axis receiver and
+has its own check/axiom readouts. It proves source-level real-part
+uniqueness, reference domination by the positive Poisson sum at 2,
+normal convergence throughout the right half-plane, occurrence-fiber
+transport, and the actual completed-character centered HasSum receiver.
+The original root and all existing Lean modules remain byte-identical.
+The historical FULL_AHVR witness integration, exact actual Poisson
+law, nonvanishing and uniform mixed-character corrections remain
+outstanding. These are theorem obligations, not new final premises.
+r10 is still SUBMITTED with native state UNKNOWN. No additional
+request is submitted on Worker 1 while its pending receipt is missing.
+No kernel pass, certification or evidence promotion is claimed.
