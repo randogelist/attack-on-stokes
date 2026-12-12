@@ -1,0 +1,11 @@
+name = "KTheta6N"
+version = "0.1.0"
+defaultTargets = ["KTheta6N"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "KTheta6N"
