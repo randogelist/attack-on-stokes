@@ -1,9 +1,10 @@
 GGDMRH_URH_JUNCTION
 ===================
-VERSION: 1.7
+VERSION: 1.8
 BRANCH: main
 MODE: B-Tier
 TARGET: GGDMRH_URH_JUNCTION
+REVISION 1.8 SOURCE SNAPSHOT: 6300f800bfbc2736a97649ec094659bfcc2ee71c
 REVISION 1.7 SOURCE SNAPSHOT: d7e07df1a9b94a74936ceb5276aabee50cac48b9
 REVISION 1.6 SOURCE SNAPSHOT: 534b5e3148a7f1a965298add3f64d7070e558021
 REVISION 1.5 SOURCE SNAPSHOT: 5eb9350fe74107dd15bfc755736f8736a4725159
@@ -38,6 +39,10 @@ a nonnegative fixed R=2 prime-difference observable.
 Section 18, (79)--(89), merges the prime and resolution dilations,
 proves finite uniform control by one fixed dyadic pair test, and
 evaluates the zeta(7) response under the rational alternative.
+Sections 19--20, (90)--(107), extend the construction to all odd
+orders. The joint prime law gives an exact dyadic count of irrational
+values in a finite set. Equation (101) is a single universal pair
+test and (104)--(107) give the cofinal polynomial, pair and pi/4 formulas.
 
 1. STATEMENT AND SCOPE
 ======================
@@ -60,7 +65,7 @@ alone. The original construction problem remains unchanged.
 CORRECTION: v1.0 treated a sufficient estimate devised in this project
 as an admitted research axiom. Under the literature requirement this
 estimate is a possible way to solve WX-01. It carries no admission.
-The conditional implications remain valid. See Sections 8--10 and 19.
+The conditional implications remain valid. See Sections 8--10 and 21.
 
 References within the repository
   attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt D01--D06
@@ -2237,7 +2242,385 @@ The vanishing in (87) remains a substantive arithmetic assertion.
 No implication from the selected URH to the missing GGDMRH rows,
 nor an unconditional irrationality proof, follows from (79)--(89).
 
-19. STATUS REGISTER
+19. SIMULTANEOUS ODD ORDERS AND THE DYADIC COUNT
+================================================
+In Sections 19--20 label a coordinate by the odd order g=2i+1>=3
+itself. Write W_g(p)=1-g^(-5v_g(p-1)), t_g(p)=T_i(p),
+P_i(p)=p^(3i-1)(p-1), and alpha_g=zeta(g). Thus
+  t_g(p)=P_i(p) H_(p-1)^(g) = alpha_g P_i(p)-E_i(p)+O_i(1/p).
+The polynomial E_i and its constant at 1, c_i, are from (43).
+The alignment of the indices is unchanged, also for composite g.
+Put a_g=2||c_i|| and y_g(p)=h_(a_g)(2||t_g(p)||) as in (61).
+The first four anchors at orders 3,5,7,9 are respectively
+1, 5/6, 0, 3/4. In particular the original order-seven coordinate
+is recovered. All results in these sections
+are on paper and use no CX.
+
+[BX-47] ODD_ORDER_UNIFORM_FILTER_AND_RATIONAL_RESPONSE
+Dependencies: BX-25/26/30/35/40/42--44.
+For each g take Z_g(X)=sum_{p<=X} W_g(p) and normalized lambda_g,p
+at positive mass. Denote the quantities (72), (79), (85) by
+  E_(g,X),  J_(g,R)(X)=sum_p lambda_g,p (1-y_g(p))^(R-1),
+  D_(g,R)=2 J_(g,2R)-J_(g,R),  P_(g,X)^gap.
+Keep the ORIGINAL unfolded t_g(p)-t_g(q) in both pair tests.
+Here E_(g,X) is the pair energy, separate from the polynomial E_i(p).
+Let k_g=1 if a_g is 0 or 1, and 2 otherwise. Uniformly for R>=2,
+  |J_(g,R)-1/R|^3 <= k_g^2 E_(g,X),
+  |D_(g,R)|^3 <= 4 k_g^2 E_(g,X) <= 8 k_g^2 P_(g,X)^gap.           (90)
+Thus (80)--(82) apply with the g-th J, and (84) holds with factor
+4 k_g^2. The criterion (87) holds at each order.
+
+Proof. The superlevel 1-y_g>=v corresponds to
+  a_g v <= 2||t|| <= 1-(1-a_g)v.
+This has uniform mass 1-v and is a union of at most k_g circle arcs.
+For a union of k disjoint arcs with total discrepancy d, one has
+|d|^3<=k^2 E_(g,X). Indeed take the union or its complement to
+make the discrepancy nonpositive. In the notation G of BX-43,
+for any arc [s,t) of positive drop b=G(s)-G(t), the slope -1
+between upward jumps gives
+  int_s^t G^2 >= (G(s)^3-G(t)^3)/3 >= b^3/12.
+The last inequality follows by minimizing at G(s)=b/2.
+Sum over the arcs of positive drop, whose drops sum to at least
+|d|, and use Holder. Endpoint conventions follow by one-sided limits.
+The variation calculation in BX-43 now proves (90), and (85) is
+independent of the choice of anchor.
+
+There is an exact rational-case evaluation for the original phases.
+Suppose alpha_g=A/b in lowest terms, put F_i=E_i-c_i, and let D
+clear the coefficients of F_i. Put M=lcm(b,D,den(2c_i)). Define
+C to be the set of units r modulo M satisfying
+  (A/b)P_i(r)-F_i(r) = 0 or 2c_i modulo 1.
+This is a union, counting coincidences once. The limit delta_g
+of D_(g,R_X) for R_X -> infinity, R_X=o(X), is
+  (1-g^(-6)) sum_{j>=1} g^(-6(j-1))
+    * phi(d_j)/phi(M) * #{r in C : r=1 mod d_j},                  (91)
+where d_j=gcd(M,g^j). Indeed the anchor asks for either sign of
+c_i before folding. On each fixed weight level prime equidistribution
+in reduced residue classes and CRT give mass phi(d_j)/phi(M) per
+compatible residue. This uses phi(M)phi(g^j)=phi(lcm(M,g^j))phi(d_j).
+The gcd stabilizes, so the infinite tail is an exact geometric sum.
+Equation (63) justifies the moving resolution. In the irrational
+case delta_g=0.
+
+For a positive integer n the weighted limiting fraction K_g(n) of
+p=1 mod n is given by the same level weights times
+phi(gcd(n,g^j))/phi(n). In particular
+  1/phi(n) <= K_g(n) <= [phi(g)(1-g^(-6))/(1-g^(-5))]/phi(n),
+since phi(gcd(n,g^j))<=phi(g^j). The class 1 modulo lcm(b,D)
+always works. Conversely D'=lcm(D,den(2c_i)) clears both rational
+corrections, so a contributing prime outside the divisors of b must
+satisfy b|D'(p-1), using P_i(p)=p^(3i-1)(p-1). Hence
+  1/(phi(D)phi(b)) <= delta_g <= K_g(b/gcd(b,D')) <<_g 1/phi(b).  (92)
+Here phi(b)/phi(b/gcd(b,D'))<=D'. Thus the dependence on b is
+of exactly this order at every fixed g. This retains the original
+harmonic phase and does not silently drop its rational correction.
+
+[BX-48] JOINT_PRIME_LAW_ON_A_FINITE_SET_OF_ODD_ORDERS
+Dependencies: BX-25--27, AX-02/05. No CX.
+!!  Let S be any nonempty finite set of odd integers >=3. Sample
+ONE prime simultaneously in every coordinate, with
+  w_S(p)=product_{g in S} W_g(p),     Z_S(X)=sum_{p<=X} w_S(p).
+Let I be the subset with irrational alpha_g, and B=S minus I.
+There is a probability law nu_B on a finite rational subset of
+the B-coordinate torus such that, on the full phase torus,
+  (1/Z_S(X)) sum_{p<=X} w_S(p) delta_((t_g(p) mod 1)_(g in S))
+       -> Haar_I times nu_B.                                      (93)
+An empty factor is a one-point probability law. Moreover nu_B gives
+positive mass to the simultaneous point (-c_i mod 1)_(g in B).
+The statement holds for every fixed S. No linear independence of
+odd zeta values is assumed.
+
+Proof. The common support is p=1 mod L, L=lcm_{g in S} g, with
+weights between product_g(1-g^(-5)) and 1 there. Expand each
+weight in the geometric series of BX-26. For a multi-index j_g>=1
+put L_j=lcm_g g^(j_g), and
+  a_j=product_g (1-g^(-5)) g^(-5(j_g-1)).
+Then sum_j a_j=1 and Z_S(X)/Pi(X) -> m_S=sum_j a_j/phi(L_j)>0.
+Domination follows from counting at most Pi(X) primes on each level.
+Here Pi(X) counts all primes. Replacing the phases by their ideal
+polynomials costs o(1) on every continuous test, by uniform
+continuity, finite S, (44), and positive limiting weight.
+
+Choose a common denominator d for the coefficients of
+alpha_g P_i-E_i for g in B, taking d=1 when B is empty. At level j
+partition by reduced residues mod lcm(d,L_j) compatible with 1 mod
+L_j. All B coordinates are then constant modulo 1. In the I coordinates
+take a nonzero integer frequency vector. The largest index i with
+nonzero frequency supplies the unique highest degree 3i. Its coefficient
+is a nonzero integer multiple of alpha_g and is irrational. All E_i
+in this combination have lower degree. Rhin's prime polynomial
+equidistribution theorem and a fixed additive expansion of the
+progression indicator therefore give a zero mean for this frequency.
+By Weyl's criterion the I law is Haar on every such class. PNT-AP
+supplies the class masses. Averaging the levels preserves this same
+Haar factor and leaves only finitely many B points. The class 1 modulo lcm(d,L)
+at the first level has positive mass and gives the asserted point
+because P_i(1)=0. This proves (93).
+
+Thus independent uniform coordinates in this prime sampling problem
+come from separation of polynomial degrees. The assertion would need
+a new argument for several values sharing the same prime polynomial.
+
+[BX-49] EXACT_DYADIC_COUNT_OF_IRRATIONAL_ODD_ZETA_VALUES
+Dependencies: BX-35/48. No CX.
+!!  For s=|S| define r(S)=#I, and the simultaneous zero coefficient
+  J_(S,R)(X)=sum_{p<=X} w_S(p) product_{g in S}(1-y_g(p))^(R-1)
+              / Z_S(X),
+  C_S(R)=lim_{X->infinity} J_(S,R)(X),  R=1,2,...
+This is the all-zero coefficient of the mixture of the products of
+the degree R-1 kernels at each prime. The limit in X is taken at
+fixed R. There exist finitely many z_l in [0,1) and masses b_l>=0
+with Delta_S>0 and Delta_S+sum_l b_l=1 such that
+  C_S(R)=R^(-r(S)) [Delta_S+sum_l b_l z_l^(R-1)].                  (94)
+Indeed every irrational coordinate contributes the uniform integral
+1/R independently by (61),(93). On the rational coordinates push
+nu_B forward by the product of 1-y_g. It has finite support and an
+atom of mass Delta_S at 1 by the simultaneous anchor in (93). If
+B is empty take Delta_S=1. Use 0^0=1 in this polynomial convention.
+
+Consequently
+  lim_{R->infinity} C_S(2R)/C_S(R) = 2^(-r(S)),
+  lim_{R->infinity} [2^s C_S(2R)/C_S(R)-1] = 2^(s-r(S))-1.         (95)
+The second limit is zero exactly when every member of S has an
+irrational zeta value. One rational member forces a limit >=1.
+For every R the first ratio is at most 2^(-r(S)) by (94), so its
+supremum is exactly its limit. Equivalently, for 0<=k<=s,
+  r(S)>=k iff sup_{R>=1} R^k C_S(R)<infinity.                      (96)
+In fact the supremum then equals 1, by (94) at R=1.
+
+CORRECTION: Using the unnormalized difference 2 C_S(2R)-C_S(R)
+for an entire block would lose the count: it tends to zero as soon
+as one member is irrational. The single-order test (64) is unchanged.
+The ratio in (95) keeps the exponent. The iterated limit does not
+give a rate for R growing with X or with S.
+
+For S={3,5,7}, the first ratio limits are 1/8, 1/4, 1/2 for three,
+two, one irrational values, respectively. Apery's theorem excludes
+the all-rational case. No decision between the other cases follows
+from this illustration. On S_N={3,5,...,2N+1} the count is exactly
+  A(N)=-log_2(lim_R C_(S_N)(2R)/C_(S_N)(R)).
+All N values are irrational iff C_(S_N)(R)=R^(-N) for all R>=1.
+The latter equality for every N is the universal goal. This gives
+a translation of any proposed bound on A(N), not a new lower bound.
+
+20. ONE CUTOFF FOR THE ENTIRE ODD FAMILY
+========================================
+[BX-50] NATURAL_SUMMABILITY_OF_THE_PRIME_PAIR_WEIGHTS
+Dependencies: BX-26, PNT, Brun--Titchmarsh for reduced progressions.
+!  For X>=2 put z_g(X)=Z_g(X)/Pi(X), over odd g>=3. The second
+prime makes the order weights summable without a prescribed external
+sequence. For any M>=2, uniformly for large X,
+  sum_{g>M} z_g(X)^2 << 1/M + log^2(X)/sqrt(X).                    (97)
+Indeed z_g<=Pi(X;g,1)/Pi(X). For g<=sqrt(X) use the classical
+Brun--Titchmarsh inequality Pi(X;g,1)<=2X/(phi(g) log(X/g)) for
+X>g, together with the lower PNT bound on Pi(X), to obtain
+z_g<<1/phi(g). For larger g the trivial count gives z_g<<log X/g.
+This proves (97) once sum_{g>M} 1/phi(g)^2 << 1/M.
+
+For the latter bound and the exact limiting tail put f(n)=(n/phi(n))^2.
+Then f(n)=sum_{d|n} a(d), with a multiplicative, supported on
+squarefree integers, a(l)=(1-1/l)^(-2)-1 at primes. The series
+sum_d a(d)/d converges by its Euler product since a(l)=O(1/l).
+Counting odd multiples of each odd d and using dominated convergence
+gives sum_{n<=Y odd} f(n) ~ kappa Y, where
+  kappa=(1/2) product_{l odd prime} [1+(2l-1)/(l(l-1)^2)].
+The all-integer mean is bounded by the same divisor argument.
+Partial summation gives the required bound and, by BX-26,
+  sum_{g>M odd} mu_g^2 ~ kappa/M,
+  C_X=sum_g z_g(X)^2 -> C=sum_g mu_g^2 in (0,infinity),            (98)
+where mu_g=(1-g^(-5))/(phi(g)(1-g^(-6))). Indeed mu_g^2 differs
+from 1/phi(g)^2 by a relative O(g^(-5)) and the first assertion
+follows by integrating the odd summatory function against n^(-2).
+The second uses (97) and the fixed-g limit. No uniform prime
+equidistribution of the harmonic phases is being assumed.
+
+[BX-51] UNIVERSAL_FIXED_ROW_WITH_NO_EXTERNAL_ORDER_WEIGHTS
+Dependencies: BX-40/44/47/50. No CX.
+!!  Put G(p,q)={odd g>=3: g divides gcd(p-1,q-1)}. For each
+ordered prime pair define U_g(p,q)=1-2||t_g(p)-t_g(q)||. At X>=7
+define the finite rational number
+  Beta_odd(X) =
+    sum_{p,q<=X} sum_{g in G(p,q)} W_g(p) W_g(q) U_g(p,q)^2
+    / sum_{p,q<=X} sum_{g in G(p,q)} W_g(p) W_g(q).                (99)
+The numerator and denominator use exactly the same ordered pairs,
+including the diagonal. Each term of nonzero weight has g in G(p,q).
+The denominator is sum_g Z_g(X)^2=Pi(X)^2 C_X and is positive by
+p=q=7, g=3. This is a fixed degree-two zero coefficient for a
+probability law on the differences over the entire odd family.
+
+Set E_odd=(3 Beta_odd-1)/2. Grouping by g gives
+  E_odd(X)=sum_g z_g(X)^2 E_(g,X)/C_X in [0,1],
+  lim_X E_odd(X)=sum_g mu_g^2 E_(g,infinity)/C.                   (100)
+Omit empty coordinates throughout. Equation (97) justifies passing
+to the limit. By (72)--(74) every summand is nonnegative, and each
+fixed g has a strictly positive limiting weight. Thus
+  [forall odd g>=3, zeta(g) irrational]
+     iff lim_X Beta_odd(X)=1/3
+     iff liminf_X Beta_odd(X)=1/3.                               (101)
+The liminf suffices because the limit exists. A rational value at
+g=2i+1 of reduced denominator b would imply
+  lim_X Beta_odd(X) >= 1/3 + 2 mu_g^2/(3 C lcm(b,D)^2),
+where D clears E_i-c_i as in BX-47. Indeed at frequencies divisible
+by lcm(b,D) the ideal phase is constant, of modulus one after
+exponentiation. The possible global phase from c_i disappears on
+taking absolute squares in (72).
+
+For the uniform dyadic version let
+  V_X=sum_g z_g(X)^2 sup_{R>=2}|D_(g,R)(X)|^3 / C_X.
+Then V_X<=16 E_odd(X) by (90), and V_X -> 0 also implies universal
+irrationality: each fixed g has positive limiting weight and the
+moving test in (64) is bounded by its supremum. The weighted average
+of P_(g,X)^gap with the same weights is between (4/3-8/pi^2)E_odd
+and 2 E_odd by (85). These are uniform bounds on the weighted sum,
+not a claim that the supremum over all g tends to zero.
+Finally for V(x)=floor(x) E_odd(floor(x)), zero below 7, (67) gives
+  I(V)=2 log(2) lim_X E_odd(X).
+The vanishing of this single integral is again equivalent to (101).
+
+[BX-52] COUNTING_THE_RATIONAL_EXCEPTIONS_BY_COEFFICIENTS
+Dependencies: BX-40/48/50. No CX.
+!  There is a companion construction that distinguishes how many
+rational exceptions there are. Let G_0(t)=6 B_2({t}) as in BX-44.
+At each X form the finite rational polynomial
+  P_X(z)=Pi(X)^(-2) sum_{p,q<=X}
+      product_{g in G(p,q)}
+      [1+z W_g(p)W_g(q) G_0(t_g(p)-t_g(q))].                       (102)
+Then P_X(0)=1 and [z]P_X=C_X E_odd(X) for X>=7. For each fixed
+integer m>=1, the coefficient [z^m]P_X is nonnegative and has a
+finite limit b*_m. More precisely,
+  b*_m>0 iff at least m distinct odd g>=3 have rational zeta(g).   (103)
+No assertion of convergence of P_X at a nonzero z is needed.
+
+Proof. Expand by subsets S of m distinct orders. The contribution
+of S equals
+  sum_{h in (Z minus {0})^S} product_{g in S} [3/(pi^2 h_g^2)]
+     * | Pi(X)^(-1) sum_{p<=X} w_S(p) e(sum_g h_g t_g(p)) |^2.
+The absolutely summable signed-frequency weights come from the
+Fourier expansion in (72) and add up to one. Hence this contribution
+is nonnegative and bounded by (Z_S(X)/Pi(X))^2. By (93) it tends
+to zero if S contains even one irrational order, because every
+frequency in the product is nonzero. If every order in S is rational,
+the support of the limiting law is finite and rational. A common
+denominator in every frequency gives character one there and a
+strictly positive contribution since m_S>0.
+
+To sum over S let L=lcm(S) and tau(L) be the number of divisors.
+There are at most tau(L)^m subsets of size m with this L. Each
+term is at most (Pi(X;L,1)/Pi(X))^2. Uniformly for L<=X this
+is O(log^2(2L)/L^2): when L<=sqrt X, use Brun--Titchmarsh and
+L/phi(L)=sum_{d|L} mu(d)^2/phi(d) or the elementary bound below.
+When L>sqrt X use log X<=2 log L and trivial counting. To see the
+elementary bound, bound product_{l|L prime}(1+1/l) by
+sum_{d<=L}1/d and product_{l|L prime}(1-1/l^2)^(-1) by zeta(2).
+Together they give L/phi(L)<<log(2L). For L>X the terms vanish.
+For fixed m, sum_L tau(L)^m log^2(2L)/L^2 converges by the standard
+elementary divisor bound tau(L)<<_eta L^eta for every eta>0. One
+proof absorbs each factor e+1 for large primes into l^(eta e),
+and bounds the finitely many remaining ratios separately. Thus
+dominated convergence of the coefficients proves (103).
+
+Exact arithmetic check. At X=31 there are 11 primes, and the active
+orders are 3,5,7,9,11,15. There are 24 ordered triples (p,q,g) of
+nonzero weight. From (58),(99),(100),(102), integer division gives
+  floor(10^9 Beta_odd)=541307636,
+  floor(10^9 E_odd)=311961454,
+  floor(10^9 [z]P_X)=61615028.
+At X=7,19,31,61,97, exact rational evaluation of the ordered pairs
+and expansion of the products confirmed the normalization sum_g Z_g^2,
+the linear-coefficient identity and nonnegativity of all coefficients.
+These are finite checks only. They neither estimate the limit nor
+resolve which orders are irrational.
+
+Examples of the quantifiers:
+  b*_1=0 means every odd zeta value of order >=3 is irrational.
+  b*_2=0 means there is at most one rational exception.
+  b*_m>0 for all m means infinitely many rational exceptions.
+All are characterizations. This calculation proves none of the
+listed alternatives for the actual zeta values. Neither the finite
+block exponent (95) nor the universal positive criterion (101)
+establishes the stronger selected-row construction of Section 1.
+
+[BX-53] COFINAL_FACTORIAL_IDENTIFICATION_AT_DEGREE_ONE
+Dependencies: BX-48/49, elementary integration. No CX.
+!!  On any fixed nonempty finite S there is also a fixed-resolution
+identity. Use the same w_S(p), restrict to p=1 mod j!, and normalize
+by the actual sum of these weights up to X. Write < . >_(S,j,X)
+for this average once its denominator is positive. For indeterminates
+z_g put
+  B_(S,j,X)(z)=< product_{g in S} [1-y_g(p)+y_g(p) z_g] >_(S,j,X).
+This is a finite rational polynomial with nonnegative coefficients
+and value 1 at the all-ones vector. Coefficientwise,
+  lim_j lim_X B_(S,j,X)(z) = product_{g in I} (1+z_g)/2,            (104)
+  lim_j lim_X B_(S,j,X)((2z_g-1)_(g in S)) = product_{g in I} z_g.
+Here I is exactly the set of irrational orders in S from BX-48.
+In particular setting all z_g=0 in the FIRST line gives 2^(-r(S)),
+the same value as (95). Setting all z_g=z in the SECOND line
+gives the single monomial z^r(S). The affine substitution is made
+after defining the positive row. The substituted coefficients need
+not be nonnegative before taking limits.
+
+Proof. For fixed j insert j! into each lcm L_j of the proof of
+(93), with the weight levels there indexed independently of j.
+The common class 1 gives positive limiting weight. For all sufficiently
+large j, j! clears the joint denominator d of the rational-coordinate
+polynomials. On the selected progression each of those polynomials
+is congruent to -c_i since P_i(1)=0. Thus y_g tends to zero there
+for each rational coordinate. The irrational coordinates are still
+independent uniform by the same prime polynomial argument. The mean
+of 1-y+yz is (1+z)/2 for uniform y and 1 at y=0. This proves (104).
+The inner prime limits stabilize at the displayed value for all
+sufficiently large j. No effective threshold j or uniform prime
+cutoff in j is supplied.
+
+The original pi/4 question also has an exact joint form. With
+F(t)=1/(1+4||t||^2), the same proof yields
+  lim_j lim_X < product_{g in S} F(t_g(p)) >_(S,j,X)
+    = (pi/4)^r(S) product_{g in B} 1/(1+a_g^2),                    (105)
+  lim_j lim_X < product_{g in S} 1/(1+y_g(p)^2) >_(S,j,X)
+    = (pi/4)^r(S).
+The first line keeps the ORIGINAL F and harmonic phase. The second
+uses the anchored coordinate (61), which is identical at g=7.
+The value in the first line equals (pi/4)^|S| iff every order in S
+is irrational: otherwise a positive power of pi/4 would equal a
+rational number, impossible by the classical transcendence of pi
+(Lindemann). This last observation alone uses transcendence of pi.
+Equation (104) has no pi input. The cofinal modulus here is for
+fixed-progression arithmetic, not a proof of the analytic continuation
+or row-selection estimates in (T).
+
+[BX-54] JOINT_PRIME_DIFFERENCES_WITHOUT_AN_ANCHOR
+Dependencies: BX-48/49/51/53. No CX.
+!  The count also works directly with the uncorrected t_g of (99).
+On a fixed finite set S use two independent samples p,q from the
+same normalized weight w_S, writing < . >_pair for the resulting
+ordered average, with the diagonal included. Let
+  C_S^gap(R)=lim_X < product_{g in S} U_g(p,q)^(R-1) >_pair.
+For singleton S and R=3 the finite average here is beta_(g,X).
+For general S the prime limit exists and
+  lim_R C_S^gap(2R)/C_S^gap(R)=2^(-r(S)).                        (106)
+Indeed (93) gives weak convergence of the two-sample law to the
+product of the two limiting laws, for instance by approximation
+by finite sums of products of continuous functions. Subtraction on
+the torus preserves Haar on the I coordinates. The B coordinates
+have a finite difference law with positive mass at the origin:
+if their distinct joint masses are m_l this mass is sum_l m_l^2.
+Thus (94) applies with this mass as Delta_S and with no h_a map.
+
+With BOTH primes restricted to 1 mod j! and the weights normalized
+on that progression, write < . >_(pair,j,X). Now the limiting B
+coordinates of the difference are identically zero for sufficiently
+large fixed j. For every fixed R>=1 we get
+  lim_j lim_X < product_{g in S} U_g(p,q)^(R-1) >_(pair,j,X)
+      = R^(-r(S)),                                                (107)
+  lim_j lim_X < product_{g in S} F(t_g(p)-t_g(q)) >_(pair,j,X)
+      = (pi/4)^r(S).
+For R=3 the degree-two average is exactly 3^(-r(S)) in this
+iterated limit. At this resolution the individual y_g and Euler
+corrections are absent from the finite summand. As in (104), this
+does not justify sending j and X to infinity at an arbitrary common
+rate or extracting an unknown r(S) from an uncertified finite cutoff.
+
+21. STATUS REGISTER
 ===================
 AX-01--06  Classical inputs with conditional uses indicated explicitly.
 CX-D       Standard Dirichlet GRH, a conjecture. Supplied by the
@@ -2271,6 +2654,12 @@ BX-37--41  Signed prime-root annihilator, original scalar integral,
 BX-42--46  Commuting dyadic operators, quantitative uniform control,
            single fixed dyadic pair test, exact rational-case mass
            and reverse limiting bound. No CX. Vanishing stays open.
+BX-47--49  Odd-order response, simultaneous prime law and dyadic
+           count. Iterated limits at fixed finite sets. No CX.
+BX-50--54  Natural weights for the full odd family, positive
+           single-cutoff criterion, rational-exception counts and
+           cofinal degree-one identification. No CX. The universal
+           value and the unknown pointwise counts remain open.
 WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
       For every k>=1 and L>=2 supply one admissible sequence before
       all compact subsets of Re s>1/2, with D03--D05. This is the
