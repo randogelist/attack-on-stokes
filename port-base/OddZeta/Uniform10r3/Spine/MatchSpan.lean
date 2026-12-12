@@ -91,7 +91,7 @@ theorem match_up (S : Submodule ℝ Poly) (D : ℕ) (A : Poly) (b : ℝ)
     (hl : ∀ P : Poly, P.natDegree ≤ 2*D → sqFactor b * P ∈ S) :
     ∀ P : Poly, P.natDegree ≤ 2*D → P ∈ S := by
   have hm : (sqFactor b).Monic := Polynomial.monic_X_pow_sub_C (b ^ 2) (n := 2) (by decide)
-  have hdeg : (sqFactor b).natDegree = 2 := Polynomial.natDegree_X_pow_sub_C (b ^ 2) (n := 2)
+  have hdeg : (sqFactor b).natDegree = 2 := Polynomial.natDegree_X_pow_sub_C (r := b ^ 2) (n := 2)
   have hne : sqFactor b ≠ 1 := by
     intro h
     rw [h, Polynomial.natDegree_one] at hdeg

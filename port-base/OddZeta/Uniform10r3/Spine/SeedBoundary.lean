@@ -23,12 +23,12 @@ private theorem seed_leading_deriv (n : ℕ) (b : ℝ) (g : ℝ → ℝ)
   have hf : ContDiffAt ℝ n (fun x : ℝ => (x - b) ^ n) b := by fun_prop
   rw [iteratedDeriv_fun_mul hf hg,
     Finset.sum_eq_single_of_mem n (Finset.mem_range.mpr (Nat.lt_succ_self n))]
-  · rw [iteratedDeriv_comp_sub_const n (fun x : ℝ => x ^ n) b, sub_self b,
-      iteratedDeriv_fun_pow_zero, if_pos rfl, Nat.choose_self, Nat.cast_one,
+  · rw [iteratedDeriv_comp_sub_const n (fun x : ℝ => x ^ n) b]
+    simp only [sub_self, iteratedDeriv_fun_pow_zero, if_pos rfl, Nat.choose_self, Nat.cast_one,
       one_mul, Nat.sub_self, iteratedDeriv_zero]
   · intro i _ hi
-    rw [iteratedDeriv_comp_sub_const i (fun x : ℝ => x ^ n) b, sub_self b,
-      iteratedDeriv_fun_pow_zero, if_neg hi, Nat.cast_zero, mul_zero, zero_mul]
+    rw [iteratedDeriv_comp_sub_const i (fun x : ℝ => x ^ n) b]
+    simp only [sub_self, iteratedDeriv_fun_pow_zero, if_neg hi, Nat.cast_zero, mul_zero, zero_mul]
 
 theorem seedT_ne (r m : ℕ) (hr : 3 ≤ r) :
     iteratedDeriv (r - 1) (seedT r m) ((m : ℝ) + 1) ≠ 0 := by

@@ -95,4 +95,7 @@ theorem eventual_rank (r : ℕ) (hr : Odd r) (h3 : 3 ≤ r) :
   filter_upwards [eventually_gt_atTop r] with t ht
   exact pearson_rank r t hr h3 (by unfold M; omega)
 
+#print axioms UniformOddZeta.pearson_rank
+#print axioms UniformOddZeta.eventual_rank
+
 end UniformOddZeta

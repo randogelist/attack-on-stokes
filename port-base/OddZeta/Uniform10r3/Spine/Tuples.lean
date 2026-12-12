@@ -8,7 +8,7 @@ def tupleDen (v : Multiset ℕ) : Poly := (v.map DPoly).prod
 
 def tupleA (r m : ℕ) (v : Multiset ℕ) : Poly :=
   (Polynomial.X + Polynomial.C ((m : ℝ) + 1)) ^ r *
-    (v.map (fun b => Polynomial.X - Polynomial.C (b : ℝ))).prod
+    (v.map (fun b : ℕ => Polynomial.X - Polynomial.C (b : ℝ))).prod
 
 theorem tupleDen_cons (b : ℕ) (v : Multiset ℕ) :
     tupleDen (b ::ₘ v) = DPoly b * tupleDen v := by

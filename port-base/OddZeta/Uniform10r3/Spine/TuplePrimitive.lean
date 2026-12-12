@@ -28,7 +28,7 @@ theorem tupleT_vanish (r t : ℕ) (v : Multiset ℕ) (hv : ∀ b ∈ v, b ≤ M 
     (hr : 3 ≤ r) :
     iteratedDeriv (r - 1) (tupleT r t v) ((M t : ℝ) + 1) = 0 := by
   let b := (M t : ℝ) + 1
-  let B : Poly := (v.map (fun j => Polynomial.X - Polynomial.C (j : ℝ))).prod
+  let B : Poly := (v.map (fun j : ℕ => Polynomial.X - Polynomial.C (j : ℝ))).prod
   let g := fun y : ℝ => (-1 : ℝ) ^ r * tupleG r t v y * B.eval (-y)
   have he : tupleT r t v = fun y => (y - b) ^ r * g y := by
     funext y
