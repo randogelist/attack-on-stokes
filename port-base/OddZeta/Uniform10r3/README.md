@@ -87,6 +87,10 @@ theorem in the parent package provides no witness in the smaller set by itself.
   control each displaced linear factor. The degree identity reduces the
   factor count to 1 + r + q + 4qa. WeightBudget and WeightControl use a
   summable envelope and assemble finite_upper.
+- MatrixProduct and IntegerBasis expand a determinant after integral row
+  and column changes. FiberOrder and BlockOrder count distinct indices
+  in each class. ResidueBlocks combines the local costs and applies the
+  variance bound for rational matrices with a block factorization.
 - ClassBounds handles the finite variance bound and the shifted class
   cost with total size fixed.
 
@@ -109,7 +113,7 @@ matching native build result to determine which declarations have passed.
    valuations at the shifted poles and the asymptotic prime sums. The
    fixed-denominator version is sufficient. LocalMinor and ClassMinor
    convert entry orders into determinant orders for a single residue class.
-   The local Laurent coefficient estimates, the sum of classes and the
+   The local Laurent coefficient estimates, the block factorization and the
    asymptotic comparison are separate tasks.
 
 The criterion only needs cofinal rank and eventual bounds. A successful build

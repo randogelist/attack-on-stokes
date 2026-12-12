@@ -1,3 +1,4 @@
+import OddZeta.Uniform10r3.Spine.ResidueBlocks
 import OddZeta.Uniform10r3.Spine.WeightControl
 import OddZeta.Uniform10r3.Spine.WeightCriterion
 import OddZeta.Uniform10r3.Spine.Samples
@@ -319,6 +320,8 @@ theorem target_of_primes
 #check UniformOddZeta.target_of_rates
 #print axioms UniformOddZeta.target_of_upper_and_primes
 #check UniformOddZeta.target_of_upper_and_primes
+#print axioms UniformOddZeta.block_allocation
+#print axioms UniformOddZeta.block_variance
 #print axioms UniformOddZeta.local_to_global
 #print axioms UniformOddZeta.certificate_lower
 #print axioms UniformOddZeta.target_of_exclusion_upper_primes
