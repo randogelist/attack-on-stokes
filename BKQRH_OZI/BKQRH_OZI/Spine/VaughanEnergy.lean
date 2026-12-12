@@ -27,7 +27,7 @@ theorem vaughanII_collect (Q : Polynomial ℝ) (X U V : ℕ) :
       (∑ m ∈ s.image Prod.fst, (a m : ℂ) * typeIIInner Q s m) / (X : ℂ) := by
   intro M a s
   rw [vaughanII_expansion]
-  change bilinearTwist Q X s a (Λ - arithCut V Λ) = _
+  change bilinearTwist Q X s a (Λ - arithCut V Λ : ArithmeticFunction ℝ) = _
   unfold bilinearTwist
   congr 1
   have hm : ∀ p ∈ s, p.1 ∈ s.image Prod.fst := fun p hp => Finset.mem_image_of_mem _ hp
@@ -38,7 +38,6 @@ theorem vaughanII_collect (Q : Polynomial ℝ) (X U V : ℕ) :
   obtain ⟨hs, he⟩ := Finset.mem_filter.mp hp
   have hv : V < p.2 := (Finset.mem_filter.mp hs).2.2
   rw [arithTail_apply, if_neg hv.not_ge, he, Complex.ofReal_mul, mul_assoc]
-
 
 def typeIIBlock (Q : Polynomial ℝ) (s : Finset (ℕ × ℕ)) (t : Finset ℕ) : ℝ :=
   Real.sqrt ((∑ m ∈ t, (m.divisors.card : ℝ) ^ 2) *
@@ -88,6 +87,41 @@ theorem vaughanII_zero_of_budget (Q : Polynomial ℝ) (U V : ℕ → ℕ)
   apply tendsto_zero_iff_norm_tendsto_zero.mpr
   exact squeeze_zero (fun _ => norm_nonneg _)
     (fun X => vaughanII_budget_bound Q X (U X) (V X) (k X)) h
+
+/-- The identity partition gives equality in the rowwise Cauchy bound. -/
+theorem typeIIBudget_singletons (Q : Polynomial ℝ) (X U V : ℕ) :
+    let s := typeIIPairs X U V
+    typeIIBudget Q X U V id =
+      (∑ m ∈ s.image Prod.fst, (m.divisors.card : ℝ) * ‖typeIIInner Q s m‖) / (X : ℝ) := by
+  intro s
+  let t := s.image Prod.fst
+  change (∑ j ∈ t.image id, typeIIBlock Q s (t.filter fun m => id m = j)) / (X : ℝ) = _
+  rw [Finset.image_id]
+  congr 1
+  refine Finset.sum_congr rfl fun j hj => ?_
+  have h : (t.filter fun m => id m = j) = {j} := by
+    ext m
+    simp only [Finset.mem_filter, id_eq, Finset.mem_singleton]
+    exact ⟨fun hm => hm.2, fun hm => ⟨hm.symm ▸ hj, hm⟩⟩
+  rw [h, typeIIBlock, Finset.sum_singleton, Finset.sum_singleton, ← mul_pow]
+  exact Real.sqrt_sq (mul_nonneg (Nat.cast_nonneg _) (norm_nonneg _))
+
+/-- No partition improves the bound from singletons. This concerns
+only the nonnegative majorant, not the signed Type II sum. -/
+theorem typeIIBudget_minimal (Q : Polynomial ℝ) (X U V : ℕ) (k : ℕ → ℕ) :
+    typeIIBudget Q X U V id ≤ typeIIBudget Q X U V k := by
+  let s := typeIIPairs X U V
+  let t := s.image Prod.fst
+  rw [typeIIBudget_singletons]
+  change (∑ m ∈ t, (m.divisors.card : ℝ) * ‖typeIIInner Q s m‖) / (X : ℝ) ≤ _
+  unfold typeIIBudget
+  refine div_le_div_of_nonneg_right ?_ (Nat.cast_nonneg _)
+  have hk : ∀ m ∈ t, k m ∈ t.image k := fun m hm => Finset.mem_image_of_mem _ hm
+  rw [← Finset.sum_fiberwise_of_maps_to (g := k) hk]
+  refine Finset.sum_le_sum fun j _ => ?_
+  unfold typeIIBlock
+  exact Real.le_sqrt_of_sq_le (Finset.sum_mul_sq_le_sq_mul_sq (t.filter fun m => k m = j)
+    (fun m => (m.divisors.card : ℝ)) (fun m => ‖typeIIInner Q s m‖))
 
 end BKQ
 end

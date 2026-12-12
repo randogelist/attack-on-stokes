@@ -230,9 +230,16 @@ partition into sets T it gives
     |Type II| ≤ (1/X) ∑_T √((∑_{m∈T} τ(m)²) (∑_{m∈T} |H(m)|²)).
 
 Grouping m by ⌊log₂ m⌋ keeps the row lengths comparable within a block.
-This removes the Möbius factor from the oscillating sums. The bound can
-lose cancellation between rows. It is only a sufficient estimate and its
-decay has not been established for all irrational leading coefficients.
+This removes the Möbius factor from the oscillating sums. The smallest
+upper bound of this form is exactly Σ_m τ(m)|H(m)|/X. It is attained by
+taking every row as its own block.
+
+**Limitation.** The [paper obstruction](Vaughan-obstruction.md) gives one
+irrational α and one cutoff sequence for which even that minimum tends
+to infinity for every fixed monomial phase αx^d, d ≥ 1, with positive
+power exponents γ + δ < 1. Taking absolute values of the combined Type I
+rows also fails there. The signed reductions are unchanged. The example
+explains why a separate treatment is needed near rational phases.
 
 ## Native source configuration
 
