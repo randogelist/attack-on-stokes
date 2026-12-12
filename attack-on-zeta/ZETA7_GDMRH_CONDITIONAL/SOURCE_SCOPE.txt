@@ -597,3 +597,34 @@ all other proof bodies are unchanged. No new CX. No local execution,
 pin change, cache reset, polling, restart or cancellation.
 r15 is the fresh corrected-source work check of the same target on
 the same assigned Worker 1; this note is not a terminal result.
+
+r15 NATIVE RECEIPT / r16 DIAGNOSTIC REPAIR
+-----------------------------------------
+Request zeta7-gdmrh-cp-20261212-e01-r15
+Source 0378712610558913b4ef6f1bc76cbc77cb7c7a90
+Publication acknowledgment 334c8cd2f4c71d26aa08d42def160bf07ca93832
+Worker leaner-e-01, run 48941642534, attempt 1
+Target +ZETA7_GDMRH_CONDITIONAL.GDMRHCP:leanArts
+FINISHED exit_code=1.
+Evidence: operator-pasted matching native record and compiler error
+extract. Only two diagnostics in FullDiskComparison remain reported;
+the previously failing imports have been traversed. This does not
+constitute the root theorem's successful axiom-audit receipt.
+
+FullDiskComparison 45:2: pointwise logDeriv_apply does not rewrite a
+bare function in DifferentiableOn. Prove the function equality of
+Complex.digamma and the pointwise quotient deriv Gamma / Gamma by
+funext and explicit logDeriv_apply, rewrite the function before
+applying the already elaborated differentiability quotient proof.
+265:76: finite character sum expansion leaves the local abbreviation
+v on one side of an otherwise matching equality. Unfold v after the
+sum-distribution simplifications.
+No theorem statement, hypothesis or analytic identity changed.
+Main advanced by two unrelated KGRH dossier publications between
+the submitted source and this repair. The comparison of revisions
+showed only three new B-Tier text files outside this target. Those
+publications are preserved; the repair is based on f3a10c50b8c0a11cd061a156008624852c9ff9bb.
+The exact root and prior proofs remain unchanged. No new CX.
+No local execution, cache reset, pin change, state polling, restart
+or cancellation. r16 remains an unverified source work-check candidate
+for the same target and previously assigned native Worker 1.

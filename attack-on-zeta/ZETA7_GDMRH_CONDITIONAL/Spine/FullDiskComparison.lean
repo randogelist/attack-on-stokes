@@ -42,9 +42,14 @@ private theorem cpDigamma_differentiableOn :
     linarith [Nat.cast_nonneg (α := ℝ) n]
   have ho : IsOpen {z : ℂ | 0 < z.re} :=
     isOpen_lt continuous_const Complex.continuous_re
-  simpa only [Complex.digamma_def, logDeriv_apply] using
-    (hG.deriv ho).div hG
-      (fun z hz => Complex.Gamma_ne_zero_of_re_pos hz)
+  have he : Complex.digamma =
+      (deriv Complex.Gamma / Complex.Gamma : ℂ → ℂ) := by
+    funext z
+    change Complex.digamma z = deriv Complex.Gamma z / Complex.Gamma z
+    rw [Complex.digamma_def, logDeriv_apply]
+  rw [he]
+  exact (hG.deriv ho).div hG
+    (fun z hz => Complex.Gamma_ne_zero_of_re_pos hz)
 
 theorem cpCenteredGamma_differentiableOn (ε : ℂ) (hε : 0 ≤ ε.re) :
     DifferentiableOn ℂ (centeredGamma ε) rightDomain := by
@@ -265,7 +270,7 @@ theorem cpResolvent_euler (hA : AHVR.ArithmeticHilbertVectorResolvent)
             (if (kingsJoinedCharacter η ψ).conductor = 1 then v else 0)) := by
       unfold cpResolvent weightedCenteredGamma
       simp_rw [cpCharacterZeroSum_euler hA _ s hs, mul_add, mul_sub,
-        Finset.sum_add_distrib, Finset.sum_sub_distrib]
+        Finset.sum_add_distrib, Finset.sum_sub_distrib] <;> simp only [v]
     _ = _ := by
       rw [← cpPrimitiveSeries_eq_characterSum (L := L) a
           (s := (2 : ℂ)) (by norm_num),
