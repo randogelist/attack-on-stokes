@@ -50,7 +50,7 @@ structure DiskEMData : Prop where
   first : DiskTaylorData emErrorA
   second : DiskTaylorData emErrorJ
 
-private theorem diskEM_diff (w : ℂ) (hw : w - 1 ≠ 0) : DifferentiableAt ℂ diskEM w := by
+theorem diskEM_diff (w : ℂ) (hw : w - 1 ≠ 0) : DifferentiableAt ℂ diskEM w := by
   have hdiv : DifferentiableAt ℂ (fun u : ℂ => 16 / (u - 1)) w :=
     by fun_prop (disch := assumption)
   unfold diskEM emPower emCorrection emRising

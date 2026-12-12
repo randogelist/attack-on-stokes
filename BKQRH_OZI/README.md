@@ -1,7 +1,9 @@
 # BKQRH → OZI
 
 Lean 4.33.0 source draft 0.4.0, 12 December 2026. Prepared for a native Leaner-03 work check.
-This source record makes no claim of a successful run or final certification.
+[Leaner-03 passed the native reduction at ba43a6e8](https://github.com/randogelist/test/actions/runs/48983811539/job/150662617277).
+That work check covers the earlier source with explicit Euler–Maclaurin
+input. It does not certify the full implication or later changes.
 
 ## Forward target
 
@@ -102,6 +104,17 @@ remainder kernel is at most 16⁻¹⁰/30. After division by 12! the resulting
 coefficient is 729/1925 of the previous allowance. The theorem
 `bkqrh_implies_ozi_from_integral` still takes three explicit inputs,
 `MangoldtPolynomialWeyl`, `EM12Identity` and `DiskSampleAccuracy`.
+
+### Removing the integral identity input
+
+The subsequent source candidate `bkqrh_implies_ozi_from_weyl_and_samples`
+takes `MangoldtPolynomialWeyl` and `DiskSampleAccuracy` before `CX_BKQRH`.
+The [identity proof](BKQRH_ODD_ZETA_IRRATIONALITY/Spine/EMIdentity.lean)
+differentiates a primitive on each interval (N, N+1). The endpoint terms
+telescope to the cutoff-16 formula on Re w > 1. The integral is analytic on
+Re w > −2 by domination of its derivative. At a target with Re w ≤ 1 and
+distance at least 12 from 1, the horizontal line through the target misses
+the pole, so analytic uniqueness extends the formula to that point.
 
 ## Native source configuration
 

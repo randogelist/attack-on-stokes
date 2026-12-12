@@ -1,5 +1,5 @@
 import BKQRH_OZI.Spine.VonMangoldt
-import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.EMIntegral
+import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.EMIdentity
 import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DiskSamples
 import BKQRH_OZI.Spine.Apery
 import BKQRH_OZI.Spine.Density
@@ -52,5 +52,12 @@ theorem bkqrh_implies_ozi_from_integral
     (hw : MangoldtPolynomialWeyl) (he : EM12Identity) (hs : DiskSampleAccuracy) :
     CX_BKQRH → OZI :=
   bkqrh_implies_ozi_from_samples hw (em12Estimate_of_identity he) hs
+
+/-- With the integral identity supplied internally, only the twisted sum
+and the finite Taylor coefficient enclosures remain as proof arguments. -/
+theorem bkqrh_implies_ozi_from_weyl_and_samples
+    (hw : MangoldtPolynomialWeyl) (hs : DiskSampleAccuracy) :
+    CX_BKQRH → OZI :=
+  bkqrh_implies_ozi_from_samples hw em12Estimate hs
 
 end BKQ
