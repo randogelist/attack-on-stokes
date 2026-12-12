@@ -1,6 +1,6 @@
 GGDMRH_CONSTRUCTION
 ===================
-VERSION: 1.7
+VERSION: 1.8
 BRANCH: main
 MODE: B-Tier
 TARGET: GGDMRH_CONSTRUCTION
@@ -8,7 +8,9 @@ DEFINITION AUTHORITY: attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt
 ORIGINAL SOURCE SNAPSHOT: 2d7daa20aabfb89b618fd04e6f6fdd90ffe02723
 REVISION 7 SOURCE SNAPSHOT: b462a43616f5e59bc8aa1d6b8d4727d252bd4ba8
 REVISION 8 SOURCE SNAPSHOT: 48744094c7ffc2f11c421ddd492a47f9890ae278
-CURRENT RESULTS: Sections 17--18, BX-44--50. See (U8) for WX-01.
+REVISION 9 SOURCE SNAPSHOT: b69725b9be9fd536f167adfc60f727072632248f
+CURRENT RESULTS: Sections 19--20, BX-51--53. See (U8) for WX-01.
+OPTIONAL INPUTS: (C4) for GGDMRH and (C7) for zeta(7) alone.
 REQUESTED ROUTE: URH(U_sel) -> GGDMRH(F_zeta) -> GDMRH_7^cofinal.
 The first implication is open. The selected URH premise supplies
 Dirichlet GRH, retained for the final irrationality deduction.
@@ -3505,5 +3507,277 @@ been added to URH, and no implication from URH alone to GGDMRH is
 claimed. No change of the underlying project goal.
 
 No new Lean execution, work pass, certificate or priority claim.
+
+
+19. REVISION 9 — CANDIDATE CORRELATION INPUTS FOR WX-01
+===================================================================
+Base on main: b69725b9be9fd536f167adfc60f727072632248f.
+The proposed inputs below are optional, unproved, and not adopted.
+They are project proposals, with no claim of published equivalents.
+The target remains the implication from URH alone.
+
+Source comparison
+  attack-on-zeta-odd/STRONG_KGRH_RH_DERIVATION_B-TIER.txt,
+  Sections 10.10A--B and 10.12.1, and cross-note GDMRH_B-TIER.txt,
+  revision 9, Sections 07, 10 and 12E.
+
+  * The earlier UNIFORM_ADDITIVE_TWIST_RH asks, on one admissible
+    sequence per slice, for every epsilon>0 and every X>=2, that
+      |phi(L) sum_{n<=X,n=1 mod L,q not dividing n}
+             Lambda(n)e(aP(n)/q) - r_a X| <<_{k,L,epsilon} X^(1/2+epsilon)
+    uniformly in the chosen rows, allowing dependence on the sequence.
+    It suffices under CX-U by centered Abel summation, since for
+    sigma>1/2 one can choose epsilon<sigma-1/2 on a compact.
+    Proper powers and exceptional primes are locally bounded as in
+    BX-05. This is a strong project conjecture. At cofinal factorial
+    moduli its small-X part already excludes rational phases: fix X,
+    pass to the limit q->infinity, then let X tend to infinity and
+    apply the fixed-modulus progression PNT if the denominator divides L.
+
+  * Admitting LAX-GDMRH-ALL would directly assume the sought conclusion.
+    Its old project label does not establish a literature theorem.
+    Ordinary pair correlation for zeta does not address these distinct
+    characters. The progression tests in Kandhil--Languasco--Moree,
+    Pair correlation of zeros of Dirichlet L-functions, Conjecture 2
+    (doi 10.1007/s00208-026-03383-y), use different directions and
+    ranges. Applying the triangle inequality over the unit progressions
+    leaves a conductor loss. No implication to the estimate below is
+    claimed. Individual AHVR identities do not remove this loss.
+
+  * Grading of the algebra of numerical multiple zeta values by weight
+    (Burgos Gil--Fresan, Multiple zeta values: from numbers to motives,
+    Conjecture 1.71) already separates nonzero positive weights from
+    the rational weight-zero part. Combined with the Fischler--Rivoal
+    non-Liouville conjecture for the fraction field of G-values
+    (On the values of G-functions, Conjecture 1, doi 10.4171/CMH/321)
+    it supplies finite irrationality measure, giving a strip in the
+    cross-note. It supplies no proved full GGDMRH estimate here.
+    Using grading for the zeta(7) endpoint would bypass the question.
+
+AX-15  Primitive functional equation, order-one factorization, finite
+       Gram forms, integration by parts and the maximum principle for
+       subharmonic functions. Used with the earlier AX-01/03/05/10.
+CX-U   As in Section 17, all marked zeros of the fixed selected family
+       have real part 1/2. By BX-44 this identifies the ordinates below
+       with the complete critical-line divisors. No additional ordinary
+       RH premise is needed.
+
+[BX-51] FIXED_HEIGHT_MIXED_CHARACTER_CORRELATION
+Dependencies: BX-01/05/19/45, AX-01/03/15. No CX for the statistics.
+CX-U for the resolvent interpretation.
+
+Keep k>=1, d=3k, P=Q_k, L>=2 fixed. Let Q be dyadic, q a prime
+in [Q,2Q), eventually good. For the proposed test use a common rational
+input A_{k,J} of BX-19 with J the least integer satisfying 2^J>=4Q^3.
+Choose a=a(q,Q) nearest to q A_{k,J} among integers prime to q,
+breaking ties by the smaller integer. Use the original b_a(psi).
+There is no irrationality, digit, or exact-real rounding premise.
+
+For each character psi mod q let Z_psi(H) be the multiset of
+ordinates gamma=Im rho with |gamma|<=H, over all nontrivial zeros
+of the primitive completions for (eta psi)^* and all eta mod L.
+Count multiplicity and retain coincidences across characters.
+At fixed H>0 define
+  K_{psi,psi'}(H)
+     = sum_{gamma in Z_psi(H), gamma' in Z_{psi'}(H)}
+                           exp(-|gamma-gamma'|),
+  E_q(a,H)=sum_{psi,psi'} b_a(psi) conj(b_a(psi')) K_{psi,psi'}(H),
+  C_q(a,H)=sum_{psi!=psi'} b_a(psi) conj(b_a(psi')) K_{psi,psi'}(H).
+This E_q(a,H) is the zero statistic in this section only. The
+rectangle energy E(q,h,a) of (J1) has a different kernel. C_q is real
+by Hermitian symmetry. No absolute values are put around its terms.
+
+For a finite complex atomic measure mu=sum_i c_i delta_{t_i} put
+u(x)=sum_i c_i exp(-|x-t_i|). Integration by parts across its
+derivative jumps gives (1-d^2/dx^2)u=2 mu and
+  int_R (|u|^2+|u'|^2) dx = 2 sum_{i,j} c_i conj(c_j) exp(-|t_i-t_j|).
+Thus the kernel is positive semidefinite. For smooth compactly
+supported F, Cauchy-Schwarz gives
+  |sum_i c_i F(t_i)|^2
+       <= (1/2) ||F||_{H^1(R)}^2 sum_{i,j} c_i conj(c_j) exp(-|t_i-t_j|).
+Apply this to the measure with weights b_a(psi) at every listed zero.
+
+Uniform zero size. For each constituent of conductor f<=Lq,
+  sum_rho (1+(Im rho)^2)^(-1) << log(2f).
+Indeed the real part of (Xi'/Xi)(2)-(Xi'/Xi)(-1) equals twice the real
+part at 2 by the conjugate functional equation. Its centered
+Hadamard expansion has positive real summands
+  (2-Re rho)/|2-rho|^2 + (1+Re rho)/|1+rho|^2
+dominating the stated weights up to an absolute factor since the
+zeros are in the strip. At 2 the gamma, pole-removal and absolutely
+convergent Euler derivatives give the claimed bound including f=1.
+Hence #Z_psi(H)<<_{H,L} log(2q). Parseval and BX-01 applied to the
+Hilbert space vectors of these atomic measures yield respectively
+  0<=E_q(a,H)-C_q(a,H)<<_{H,L} log^2(2q),
+  (1/q) sum_{a mod q} E_q(a,H) <<_{k,L,H} log^2(2q).              (C1)
+The second follows coordinatewise in the finite span of the vectors.
+In particular the diagonal and the analogous uniform numerator
+average are controlled without a correlation conjecture.
+
+Write R_low for the actual centered sum over |gamma|<=H and R_high
+for the remaining terms. Under CX-U take F(t) equal on [-H,H] to
+  1/(s-1/2-it) - 1/(2-1/2-it),
+using a smooth cutoff equal to 1 there and zero outside [-H-1,H+1].
+Its H^1 norm is uniformly bounded for s in any fixed compact K in
+Omega. Thus
+  sup_K |R_low| <<_{H,K} sqrt(E_q(a,H)).                          (C2)
+The tail R_high continues through any region away from the two
+rays {1/2+it: |t|>=H}. On every compact D avoiding those rays,
+  sup_D |R_high| <<_{D,H,L} sqrt(q) log(2q).                      (C3)
+Indeed the centered summands are O_{D,H}((1+gamma^2)^(-1)) there.
+Apply the uniform zero bound and sum_psi |b_a(psi)|<=sqrt(q-1).
+This extension is only for the high part.
+
+CX-MIX  PROPOSED ONLY. For every fixed k>=1, L>=2 and arbitrarily
+large fixed integers H, for all sufficiently large dyadic Q, require
+the ONE-SIDED inequality
+  Avg_{Q<=q<2Q, q prime} C_q(a(q,Q),H) <= C_{k,L,H} Q^(1/H).     (C4)
+There is no uniformity requirement on the constants or starting Q
+as H increases. No zeros above H occur in each test. In particular
+one need not estimate the correlation on a moving height window.
+Bounding the sum of absolute values would be a stronger requirement.
+For the exact cofinal GGDMRH specialisation one may restrict k=3 and
+require (C4) at cofinally many fixed L=j!, with the same H quantifier.
+
+[BX-52] URH_AND_FIXED_HEIGHT_CORRELATION_TO_GGDMRH
+Dependencies: BX-06/19/44/51, AX-05/07. Conditional on CX-U and (C4).
+
+For each fixed successful H, positivity and (C1) give
+  Avg_q E_q(a(q,Q),H)<<_{k,L,H} Q^(1/H).
+At least half the primes meet twice this upper bound. For large Q
+at most one prime in the block can be affected by rounding. Indeed
+1<zeta(2k+1)<5/4, so the forbidden multiples of q are eventually
+irrelevant. The rational interval in BX-19 has length <=1/(3Q^3).
+Any nearest-integer boundary it meets is (2m+1)/(2q). Boundaries
+near the fixed phase have reduced denominator 2q, since half-integers
+are bounded away. Two different q therefore give distinct boundaries
+separated by at least 1/(16 Q^2). Discard the one possible exception.
+By PNT we can choose a prime with the preceding energy bound and a
+genuine nearest row in every sufficiently large dyadic block.
+
+For a fixed H>2, the disk |s-2|<=1/2 is in Re s>1. The full R there
+is bounded uniformly by the absolutely convergent comparison BX-05.
+By (C2) R_high on this disk is O_{H,k,L}(Q^(1/(2H))). On |s-2|<=H/2
+the larger domain from (C3) gives O_{H,L}(sqrt(Q) log Q). For fixed
+r>=1, H>2r, three circles gives on |s-2|<=r the upper bound
+  sup |R_high| <<_{H,r,k,L}
+           Q^[1/(2H)+log(2r)/(2 log H)] log(2Q).                 (C5)
+The exponent is an upper bound obtained by interpolating between
+radii 1/2 and H/2. For the low part on a compact K in Omega inside
+that disk use (C2) again. The full R is only estimated inside Omega.
+
+To make ONE sequence, take a nested compact exhaustion K_j of Omega,
+each contained in a disk of radius r_j>=1 about 2. Choose increasing
+successful H_j so that H_j>2r_j and the exponent in (C5) is <1/(2j).
+Choose increasing dyadic thresholds so large that in every subsequent
+block the estimate for K_j, with constants and logarithms, is <=Q^(1/j)
+for the selected row at H_j. In each block use the largest j whose
+threshold has been reached. The resulting sequence has subpower
+bounds on every fixed compact. BX-06 gives GGDMRH_MS on this sequence.
+Thus under the original selected URH,
+  (C4) for all k,L -> GGDMRH(F_zeta) -> GDMRH_7^cofinal
+                                      -> Irrational(zeta(7)).     (C6)
+The restricted version gives GDMRH_7^cofinal directly. No converse
+from GGDMRH to (C4) is established. This estimates a mean across
+prescribed numerators in a block, while the conclusion allows a
+single arbitrarily sparse sequence.
+
+Calibration. For variable alpha and genuine nearest nonzero rows,
+each residue cell on the parameter circle has length <=2/q. By (C1)
+the integral over alpha of the dyadic mean of E_q is O_{k,L,H}(log^2 Q).
+Markov and summability of sum_n n^2 2^(-n/H) prove the analogue of
+(C4) for almost every phase simultaneously for all fixed k,L,H.
+The countable set of actual odd-zeta values is not covered by this
+metric conclusion. This is motivation for the proposed input only.
+
+CX-SIX  PROPOSED ONLY. For k=3 and cofinally many fixed L=j!,
+assume that for arbitrarily large dyadic Q at each such L,
+  Avg_{Q<=q<2Q, q prime} C_q(a(q,Q),6) <= C_L Q^(1/1000).        (C7)
+This alternative targets only irrationality. It is not being inserted
+as an assumption of the full GGDMRH construction.
+
+[BX-53] HEIGHT_SIX_CORRELATION_TO_ZETA7
+Dependencies: BX-05/21/44/51, AX-05/10/15. CX-U, with (C7) only
+for the final conditional consequence.
+
+!!  A single ordinate window and a fixed positive exponent suffice
+for the arithmetic conclusion. Fix a factorial L. Suppose along
+an unbounded sequence of primes q there are nonzero rows with
+|a/q-alpha|<=2/q, alpha=zeta(7), and
+  E_q(a,6) <<_L q^theta,    theta=1/1000.                        (C8)
+We prove that alpha cannot be rational with denominator dividing L.
+The proposed (C7) supplies such a sequence by (C1) and positivity,
+since the rational rounding always has error <=2/q for large Q.
+No proof of (C7) is assumed in deriving the threshold.
+
+Suppose alpha=u/v with v dividing L. On p=1 mod L the phase at alpha
+is 1. Let H_0(s)=D_0(s)-1/(s-1) be the holomorphic centered prime
+function on Omega at the fixed progression, by Dirichlet GRH. Put
+  F(s)=(s-1)(H_{a,q}(s)-H_0(s))-1,     F(1)=-1.
+On the right semicircle s=1+r exp(it), r=1/4, cos t>0, the
+comparison in BX-21 gives, with d=9,
+  |F(s)| <<_L (1+1/cos t) q^(-r cos(t)/9).                       (C9)
+Indeed F=(s-1)(D_{a/q}-D_alpha)-r_a there. Split the phase error
+at q^(1/9) using min(2,C p^9/q) and use the Weil bound for r_a.
+The logarithmic singularity of the majorant is integrable.
+The contribution of this half to the full circular mean of log|F|,
+divided by log q, has limsup at most -r/(9 pi)=-1/(36 pi).
+
+For the left semicircle fix 0<epsilon<1/10 and c=1+epsilon.
+The closed disk |s-c|<=6 avoids the high rays since their distance
+from c is at least sqrt(36+(1/2+epsilon)^2)>6. By (C3), R_high
+is holomorphic there and bounded by O_L(sqrt(q) log(2q)).
+On the diameter Re s=c the full R is O_{L,epsilon}(1) by absolute
+convergence. Equations (C2),(C8) then bound R_high on the diameter
+by O_{L,epsilon}(q^(theta/2)).
+
+In the left half of this disk put z=(c-s)/6 and
+  u(z)=(4/pi) Re arctan(z).
+For |z|<1 and Re z>=0 this is
+  (2/pi) arctan(2 Re z/(1-|z|^2)).
+It has boundary values 0 on the diameter and 1 on the open semicircle.
+The two corner points have harmonic measure zero. Apply the
+two-constants principle to log|R_high|. On the target left semicircle
+the resulting upper bound for log|F|/log q is
+  theta/2 + u(z)/2 + o_{L,epsilon}(1),                            (C10)
+uniformly there. Indeed the sharper interpolated high exponent is
+theta/2+(1-theta)u/2, R_low is O_L(q^(theta/2)) on that compact,
+and H_{a,q}+R and H_0 are bounded there. Use the high function alone
+for interpolation, since the low poles can lie in the large disk.
+
+Take the limsup first at fixed epsilon, then let epsilon decrease
+to zero. On the target left semicircle |z| tends to 1/24 and
+Re z tends to -cos(t)/24. Thus
+  u(z) <= (4/pi)(24/575)(-cos t)
+in the limit, using arctan y<=y for y>=0. Integrating (C9)--(C10)
+over the full circle gives
+  limsup mean log|F| / log q
+      <= theta/4 + 48/(575 pi^2) - 1/(36 pi) < 0.                (C11)
+For instance 3.14<pi<22/7 suffices for the strict inequality.
+But the mean is at least log|F(1)|=0 by subharmonicity. This is a
+contradiction. More generally the proof works for every fixed
+0<=theta<4[1/(36 pi)-48/(575 pi^2)]=0.0015353003... .
+
+Given a rational denominator v, choose a successful j>=max(2,v).
+Then v divides j!, contradicting (C8). We have proved on paper
+  URH(U_sel) + (C7) -> Irrational(zeta(7)).                       (C12)
+This result does not construct a full GGDMRH witness.
+
+20. UPDATED ACTIVE STATUS
+=========================
+BX-01--50 retained. BX-51 proves (C1)--(C3), including the exact
+diagonal bound and unconditional mean over all numerators.
+BX-52 proves the conditional implication (C4) -> (C6) under CX-U.
+BX-53 proves the separate implication (C7) -> (C12) under CX-U.
+CX-U is the requested URH premise on the existing selected family.
+CX-MIX and CX-SIX are proposals only. Neither has been admitted.
+
+WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
+The original question asks for GGDMRH from URH alone. Establishing
+(C4) would suffice. Assuming it would give a conditional theorem
+with a new premise. The height-six candidate (C7) addresses only the
+zeta(7) consequence. None of these alternatives changes the WX count.
+
+No Lean execution, work pass, evidence promotion or project goal change.
 
 Remaining WX endpoints: 1
