@@ -73,3 +73,19 @@ For s = 5 or 7, put c = 2^(s−1), T_i = Σ_{k=i}^L binom(L,k) and S = Σ_{i=1}^
 * [Compact](BKQR_CERTIFICATE/Spine/Compact.lean) separates primality and scalar replay from the small integer gap calculations.
 
 The package is source only. The compatible Mathlib revision and toolchain are pinned in the manifest and toolchain files. The native build target is `+BKQR_CERTIFICATE:leanArts`. The nine dependency revisions match the Lean 4.33.0 foundation of PriorityBase/CanonicalIdentities at source revision `81ee01c3d945231e6afd193cea6bfef375bd74c5`. Any later build result is external to this source snapshot.
+
+## Independent check of the finite inputs
+
+The original root remains unchanged. The additional [Finite module](BKQR_CERTIFICATE/Finite.lean)
+has a separate native target `+BKQR_CERTIFICATE.Finite:leanArts`.
+Its [Lucas proofs](BKQR_CERTIFICATE/Spine/Lucas.lean) use one generator per prime,
+factor each p − 1 completely, and apply Mathlib's Lucas primality test.
+There are 73 modular exponent comparisons. The stand-alone module target
+`+BKQR_CERTIFICATE.Spine.Lucas:leanArts` has no dependency on the zeta code.
+
+[PrimeTen](BKQR_CERTIFICATE/Spine/PrimeTen.lean) connects the ten conclusions
+to the selected indices. [Scalar](BKQR_CERTIFICATE/Spine/Scalar.lean) reduces
+the real-number scalar input to an integer sum equality at the selected depth.
+These files are candidates pending matching compiler results. The two
+`zeta_*_of_integer_sum` statements explicitly require the integer equality,
+the analytic enclosure, and the respective infinite dyadic hypothesis.
