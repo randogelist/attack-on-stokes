@@ -4,6 +4,7 @@ import OddZeta.Uniform10r3.Spine.ClassBounds
 import OddZeta.Uniform10r3.Spine.Vandermonde
 import OddZeta.Uniform10r3.Spine.Expansion
 import OddZeta.Uniform10r3.Spine.Denominator
+import OddZeta.Uniform10r3.Spine.Scale
 
 /-!
 The uniform target and its reduction to explicit statements about the concrete
@@ -143,6 +144,34 @@ theorem lower_of_fixed_denominator (r : ℕ) (hr : Odd r)
   have hv := ht I J a ha ha0
   rwa [ha] at hv
 
+/-- It suffices to estimate the rational number obtained by multiplying each
+row by the fixed common denominator. Its logarithmic cost is absorbed here. -/
+def ClearedEstimate (r : ℕ) : Prop :=
+  ∀ Q : ℕ, ClearsWindow r Q →
+    ∃ g : ℝ, ∀ᶠ t : ℕ in atTop, ∀ I J : Pick r t,
+      ∀ a : ℚ, (a : ℝ) = delta r t I J → a ≠ 0 →
+        arithmeticRate (ratio r) g - 1 / 2000 ≤
+          scaledLog r t ((Q : ℝ) ^ size r t * a)
+
+theorem lower_of_cleared (r : ℕ) (hr : Odd r) (h3 : 3 ≤ r)
+    (h : ClearedEstimate r) : LowerEstimate r := by
+  apply lower_of_fixed_denominator r hr
+  intro Q hQ
+  obtain ⟨g, hg⟩ := h Q hQ
+  have hc : ∀ᶠ t : ℕ in atTop,
+      Real.log ((Q : ℝ) ^ size r t) / ((r : ℝ) * M t)^2 < 1 / 2000 :=
+    (fixed_denominator_cost r hr h3 Q).eventually
+      (gt_mem_nhds (show (0 : ℝ) < 1 / 2000 by norm_num))
+  refine ⟨g, (hg.and hc).mono ?_⟩
+  intro t ht I J a ha ha0
+  have hb := ht.1 I J a ha ha0
+  have hz : (Q : ℝ) ≠ 0 := by exact_mod_cast hQ.1.ne'
+  have hn : (a : ℝ) ≠ 0 := by exact_mod_cast ha0
+  unfold scaledLog at hb ⊢
+  rw [abs_mul, abs_of_nonneg (pow_nonneg (Nat.cast_nonneg Q) _),
+    Real.log_mul (pow_ne_zero _ hz) (abs_ne_zero.mpr hn), add_div] at hb
+  linarith only [hb, ht.2]
+
 /-- A rank-free criterion. It suffices to rule out short linearly recurrent
 models for the initial moments satisfying the first 2s Pearson tests. -/
 theorem target_of_exclusion_and_rates
@@ -150,7 +179,7 @@ theorem target_of_exclusion_and_rates
       ∃ᶠ t : ℕ in atTop, ¬FiniteModel r t)
     (upper : ∀ r : ℕ, Odd r → 3 ≤ r → UpperEstimate r)
     (lower : ∀ r : ℕ, Odd r → 3 ≤ r → LowerEstimate r) : Target := by
-  apply target_of_rank_and_rates _ upper lower
+  refine target_of_rank_and_rates ?_ upper lower
   intro r hr h3
   exact ((exclude r hr h3).and_eventually (eventually_ge_atTop 1)).mono
     fun t ht => rank_of_no_model r t hr h3 ht.2 ht.1
@@ -162,11 +191,25 @@ theorem target_of_no_finite_solution_and_rates
       ∃ᶠ t : ℕ in atTop, ¬FiniteSolution r t)
     (upper : ∀ r : ℕ, Odd r → 3 ≤ r → UpperEstimate r)
     (lower : ∀ r : ℕ, Odd r → 3 ≤ r → LowerEstimate r) : Target := by
-  apply target_of_exclusion_and_rates _ upper lower
+  refine target_of_exclusion_and_rates ?_ upper lower
   intro r hr h3
   exact ((exclude r hr h3).and_eventually (eventually_ge_atTop 1)).mono
     fun t ht hm => ht.1 (finite_solution_of_model r t hr h3 ht.2 hm)
 
+/-- The arithmetic input may work after clearing the fixed denominator. -/
+theorem target_of_exclusion_upper_cleared
+    (exclude : ∀ r : ℕ, Odd r → 3 ≤ r →
+      ∃ᶠ t : ℕ in atTop, ¬FiniteSolution r t)
+    (upper : ∀ r : ℕ, Odd r → 3 ≤ r → UpperEstimate r)
+    (cleared : ∀ r : ℕ, Odd r → 3 ≤ r → ClearedEstimate r) : Target :=
+  target_of_no_finite_solution_and_rates exclude upper
+    fun r hr h3 => lower_of_cleared r hr h3 (cleared r hr h3)
+
+#print axioms UniformOddZeta.target_of_exclusion_upper_cleared
+#check UniformOddZeta.target_of_exclusion_upper_cleared
+#print axioms UniformOddZeta.size_ratio_tendsto
+#print axioms UniformOddZeta.fixed_denominator_cost
+#print axioms UniformOddZeta.lower_of_cleared
 #print axioms UniformOddZeta.exists_annihilator
 #print axioms UniformOddZeta.all_composition_tests
 #print axioms UniformOddZeta.finite_solution_of_model

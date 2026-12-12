@@ -22,8 +22,9 @@ theorem rank_monotone_from_middle (m : ℕ → ℝ) (n k : ℕ) (hk : k ≤ n)
     have hstep := hankel_step m (n-(k+1)) (n+k) (by
       rw [show n - (k + 1) + 1 = n - k by omega]
       exact prev.trans (h.trans (Nat.le_add_right n k)))
-    rw [show n - (k + 1) + 1 = n - k by omega] at hstep
-    exact hstep.trans prev
+    apply hstep.trans
+    rw [show n - (k + 1) + 1 = n - k by omega]
+    exact prev
 
 theorem exists_short_relation (m : ℕ → ℝ) (n k : ℕ) (hk : k ≤ n)
     (h : (rectH m n n).rank ≤ n-k) :
@@ -39,11 +40,14 @@ theorem exists_short_relation (m : ℕ → ℝ) (n k : ℕ) (hk : k ≤ n)
   have hn : K ≠ ⊥ := by
     intro hz
     rw [hz] at hK
-    simpa using hK
+    simp at hK
   have hex : ∃ c ∈ K, c ≠ (0 : Fin (n-k+1) → ℝ) := by
     by_contra! habs
     apply hn
-    exact eq_bot_iff.mpr (fun x hx => Submodule.mem_bot.mpr (habs x hx))
+    apply eq_bot_iff.mpr
+    intro x hx
+    rw [Submodule.mem_bot]
+    exact habs x hx
   obtain ⟨c, hc, hc0⟩ := hex
   refine ⟨c, hc0, fun i hi => ?_⟩
   exact (rect_kernel_iff m (n+k) (n-k) c).mp hc ⟨i, by omega⟩

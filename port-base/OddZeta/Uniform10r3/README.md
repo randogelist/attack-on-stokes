@@ -21,7 +21,9 @@ theorem in the parent package provides no witness in the smaller set by itself.
   OddZeta.Algebra.PartialFractions supplies the rational expansion theorem.
   Reflection, Differentiate and Poles give the parity cancellations, derivatives
   and summation of the shifted series. Denominator handles one common integer
-  across the whole finite window, independent of the scale.
+  across the whole finite window, independent of the scale. Scale proves the
+  normalized size limit and that the factor Q^K has vanishing cost. The
+  lemma lower_of_cleared allows one to work with the cleared determinant.
 - Pearson and Boundary prove the shift and the derivative identity. Telescope,
   Summability and Recurrence connect a polynomial representation with vanishing
   upper boundary to the exact moment recurrence. Decay, PearsonPolynomial,
