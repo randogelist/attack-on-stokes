@@ -23,8 +23,10 @@ The original package entry point, normalization and dependencies are unchanged.
 | Spine/Diagonal | BX32 positive rational diagonal factorization for the two affine entries, scheduled nesting under BX29. |
 | Spine/Successor | BX02 and BX30 positivity for all larger caps satisfying the power bound and the stated Apéry zero-slope exclusion. |
 | Spine/Window and Spine/CapWindow | BX02 reduction from positive jumps of length at least two to a two-step subinterval. At the two rates the window uses powers 440 and 278. |
+| Spine/Entries | BX03 to BX04 with the two original pole sums, assuming the slope and moment bounds. Derives the scaled approximation and residue criterion on the original ceiling schedule. |
+| Spine/Minimizers | BX14 existence of exact least-denominator minimizers, including zero residues, and distinctness on denominator drops. |
 | Analytic | rank_to_scheduled. |
-| main | rank_to_jump, zeta5_separation, zeta5_anchor and zeta5_tests. |
+| main | rank_to_jump, zeta5_separation, zeta5_anchor, zeta5_tests, zeta5_selected and zeta5_schedules. |
 
 ## Proof boundary
 
@@ -62,8 +64,11 @@ The integrated main imports both and the two-step window. Its zeta5_tests
 uses the actual numerator and denominator of the lower scheduled rational
 zero. Given the two line bounds and minimizers with distinct fractions
 on denominator drops, the diagonal, residue, and lag criteria are
-equivalent and imply a cofinal one-step transition. Their occurrence
-at the prescribed anchor remains WX01.
+equivalent and imply a cofinal one-step transition. The theorem
+zeta5_selected constructs the needed minimizers by two least-element
+arguments. The theorem zeta5_schedules links the original two entries
+and the later diagonal certificates through the same score. Their
+occurrence at the prescribed anchor remains WX01.
 
 For a fixed estimator exponent d, Successor.transfer gives jumps to all
 C ≥ B^d + B and excludes |Lx − p| ≤ B/(2P) when 1 ≤ L ≤ B and P ≥ B^(d+1).

@@ -1,4 +1,6 @@
+import KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Spine.Entries
 import KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Spine.CapWindow
+import KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Spine.Minimizers
 import KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Analytic
 import KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Additional
 import Mathlib.NumberTheory.LSeries.RiemannZeta
@@ -78,7 +80,7 @@ def Lines.diagonals (a : Lines) : Prop :=
 
 theorem Lines.diagonal_iff (a : Lines) {x : ℝ} (h : a.bounds x) :
     Anchor.H3 x ↔ a.diagonals := by
-  unfold diagonals
+  unfold Lines.diagonals
   apply Diagonal.BX32_diagonal (a.readout h)
   filter_upwards [Schedule.order_tendsto.eventually (a.edges h)] with j hj
   have ho : a.lower (Schedule.order j) < a.upper (Schedule.order j) := by
@@ -99,7 +101,7 @@ theorem Lines.accurate (a : Lines) {x : ℝ} (h : a.bounds x) :
   intro j hj
   obtain ⟨hl,_,hsmall,_⟩ := hN j hj
   have hr : Stability.ratio a.U a.V j = ((a.lower (Schedule.order j)) : ℝ) := by
-    unfold Stability.ratio U V
+    unfold Stability.ratio Lines.U Lines.V
     rw [Int.cast_natCast, Rat.cast_def]
   rw [hr, abs_of_nonneg (sub_nonneg.mpr hl)]
   exact hsmall
@@ -108,7 +110,7 @@ theorem Lines.residue_iff (a : Lines) {x : ℝ} (h : a.bounds x) :
     Anchor.H3 x ↔ Stability.Residues a.U a.V := by
   have hv : ∀ j, 0 < a.V j := by
     intro j
-    unfold V
+    unfold Lines.V
     exact_mod_cast (a.lower (Schedule.order j)).den_pos
   exact Stability.BX04 hv (a.accurate h)
 
@@ -126,6 +128,30 @@ theorem zeta5_tests (a : Lines) (h : a.bounds β) (s : Lag.Selection)
   have hr := a.residue_iff h
   have hl := Lag.fixed_lag_of_minimizers s (a.accurate h) hb hd
   exact ⟨he, he.symm.trans hr, hr.symm.trans hl, fun hp => Farey.H3_to_P3 (hl.mpr hp)⟩
+
+/-- BX04, BX14 and BX32 with the minimizing sequence supplied by the
+least-denominator construction, even at indices having a zero residue. -/
+theorem zeta5_selected (a : Lines) (h : a.bounds β) :
+    ∃ s : Lag.Selection, (∀ j, Minimizers.Best (Anchor.cap j) (a.U j) (a.V j) (s.p j) (s.q j)) ∧
+      (Anchor.H3 β ↔ a.diagonals) ∧
+      (a.diagonals ↔ Stability.Residues a.U a.V) ∧
+      (Stability.Residues a.U a.V ↔ Lag.Pass s) ∧
+      (Lag.Pass s → Farey.P3 β) := by
+  have hv : ∀ j, 0 < a.V j := by
+    intro j
+    unfold Lines.V
+    exact_mod_cast (a.lower (Schedule.order j)).den_pos
+  obtain ⟨s,hbest,hscore,hdrop⟩ := Minimizers.select a.U a.V hv
+  exact ⟨s,hbest,zeta5_tests a h s hscore hdrop⟩
+
+/-- The two-entry pole sums of §4 and the two-direction certificates of
+§32 may use different orders and rational numbers at every cap. Both
+give the same cofinal criterion through H3 at the fixed anchor. -/
+theorem zeta5_schedules (a : Lines) (h : a.bounds β) (he : Entries.Bounds β) :
+    (Stability.Residues Entries.U Entries.V ↔ a.diagonals) ∧
+    (Stability.Residues Entries.U Entries.V → Farey.P3 β) :=
+  ⟨(Entries.BX04 he).symm.trans (a.diagonal_iff h),
+    fun hr => Farey.H3_to_P3 ((Entries.BX04 he).mpr hr)⟩
 
 /-- The cofinal test is equivalent to the fixed threshold. Its existence
 is not an assumption of the equivalence or a conclusion without H3. -/
