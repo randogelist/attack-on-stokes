@@ -33,3 +33,22 @@ are dependencies of stronger specializations. No full proof of ζ(5)
 irrationality or completion of all 32 BX endpoints is claimed. The exact
 theorem arguments govern each implication. A native work check, if successful,
 covers only the exact submitted source and target.
+
+## Additional arithmetic target
+
+The second independent target is
+`+KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Additional:leanArts`.
+It imports the shared Anchor, Farey and Separation modules and adds the
+following implications.
+
+* BX04 and BX05 cover the cap-squared Lipschitz estimate, rational clearing
+  of the fixed threshold, and the comparison of cut signs from a separation bound.
+* BX06 and BX08 give cofinal escape above one quarter, the two-anchor
+  alternative and a sufficient criterion for P3 at anchor three. Active.Data
+  takes the continued-fraction recurrences, tail identities and band formula.
+* BX14 gives the fixed-lag determinant criterion for accurate minimizing
+  pairs. Selection derives eventual denominator monotonicity from scaled
+  approximation accuracy, minimization, and distinct fractions at a drop.
+
+The two work targets have different import closures. Neither includes a
+proof of WX01. Formalization of the remaining analytic endpoints is pending.
