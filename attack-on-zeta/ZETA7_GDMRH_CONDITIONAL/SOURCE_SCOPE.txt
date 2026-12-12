@@ -143,3 +143,53 @@ dependencies, M1 verified evidence, assumptions, and worker are preserved.
 No source change outside ResidueCancellation and this evidence register.
 M2a remains pending an exact successful native receipt and axiom readout.
 M2b and M3 remain incomplete. No closure sign issued for M2.
+
+M2 SOURCE CANDIDATE r6 — exact Gauss direction and comparison receiver
+-------------------------------------------------------------------
+r5 (source df613385e678b39fda5ca24854a379afcac5fabb, request
+zeta7-gdmrh-residue-20261212-e01-r5) has an operator-reported PASS.
+No exact FINISHED receipt or axiom output has been supplied yet.
+Do not promote M2a's evidence from this report alone.
+
+This cut adds GaussDirection.lean and CenteredComparison.lean and audits
+both the previous public bridge and the new partial comparison receiver.
+The selected final assumptions and target do not change.
+
+GaussDirection:
+- exact conjugate multiplicative Fourier coefficient on F_q^*, with
+  the principal coefficient identified with the residue limit;
+- finite character orthogonality and the progression projection;
+- literal degree-nine polynomial evaluated at a natural prime argument;
+- exact standard additive character to rational phase conversion;
+- nearest nonzero INTEGER lift (not just a representative in [1,q-1]);
+  the distance is at most 1, hence phase error <= 1/q;
+- rational phase convergence and vanishing principal coefficient.
+
+CenteredComparison:
+- actual primitive-character completion and multiplicity from the
+  existing LanglandsAssembly.AHVRPNTSharpCutoffClosure source; no call
+  to its global ahvrpntUnconditional axiom;
+- joined induced characters at L*q and the anchored zero term
+  multiplicity(t)*((s-rho)^(-1)-(2-rho)^(-1));
+- proposed literal GDMRH(3,L) representation and factorial cofinality;
+  explicit absolute summability and local L2 integrability ensure the
+  Lean tsum and Bochner integral cannot become vacuous defaults;
+  the correspondence with the exact admitted GDMRH and RH-based
+  automatic zero summability still requires proof;
+- from the literal directional resolvent R, exact centered continuation
+  H, and uniform correction bound ||H+R||<=B, obtain
+    integral_disk ||H||^2 <= 2*C + 2*B^2*area(disk);
+  derive CenteredPrimeDiskCofinalSeven using the arithmetic limits.
+
+The new theorem ZETA7_GDMRH_COMPARISON_RECEIVER_PUBLIC accepts BOTH
+the proposed GDMRHCofinalSeven and the explicitly unresolved
+GDMRHComparisonProviderSeven. The latter is a theorem obligation,
+NOT a fifth selected conjectural input, NOT an established implication,
+and NOT a replacement for the four-input target.
+No new axiom declarations or intentional proof holes. The exact
+analytic comparison, including the primitive zero identity, conductor
+cancellation, gamma parity, local Euler factors, principal correction,
+prime-power and exceptional-prime corrections, is still unformalized.
+Literal FULL_AHVR and universal Dedekind RH dependency integration
+remain incomplete. Preserve the r3 verified source and all historical
+receipts; r6 is an unverified source cut. No provider pin changed.

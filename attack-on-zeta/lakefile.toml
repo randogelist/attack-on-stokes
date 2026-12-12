@@ -107,4 +107,6 @@ globs = [
   "ZETA7_GDMRH_CONDITIONAL.Spine.CenteredSlice",
   "ZETA7_GDMRH_CONDITIONAL.Spine.Arithmetic",
   "ZETA7_GDMRH_CONDITIONAL.Spine.ResidueCancellation",
+  "ZETA7_GDMRH_CONDITIONAL.Spine.GaussDirection",
+  "ZETA7_GDMRH_CONDITIONAL.Spine.CenteredComparison",
 ]
