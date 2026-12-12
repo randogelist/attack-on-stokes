@@ -218,7 +218,7 @@ theorem im_log_ray {b x y : ℝ} (hbx : 0 < b + x) (hy : 0 < y) :
 theorem arctan_div_le (k : ℝ) (hk : 0 ≤ k) {y : ℝ} (hy : 0 < y) :
     Real.arctan (k / y) ≤ k * y⁻¹ := by
   rw [div_eq_mul_inv]
-  exact Real.arctan_le_self (by positivity)
+  exact OddZeta.Cert.arctan_le_of_nonneg (by positivity)
 
 theorem le_arctan_div (k : ℝ) (hk : 0 ≤ k) {y : ℝ} (hy : 0 < y) :
     k * y⁻¹ - k ^ 3 / 3 * y⁻¹ ^ 3 ≤ Real.arctan (k / y) := by

@@ -226,6 +226,19 @@ theorem le_im_f'_box (hP : P.Valid) {u : ℂ} {x₁ x₂ y₁ y₂ : ℝ} (hx₁
 
 /-! ### The tail of the ray -/
 
+/-- The nonnegative arctangent bound, via the tangent inequality on [0, π/2). -/
+theorem arctan_le_of_nonneg {x : ℝ} (hx : 0 ≤ x) : Real.arctan x ≤ x := by
+  simpa only [Real.tan_arctan] using
+    Real.le_tan (Real.arctan_nonneg.mpr hx) (Real.arctan_lt_pi_div_two x)
+
+private theorem abs_arctan_bound (x : ℝ) : |Real.arctan x| ≤ |x| := by
+  have aux (t : ℝ) (ht : 0 ≤ t) : |Real.arctan t| ≤ |t| := by
+    rw [abs_of_nonneg (Real.arctan_nonneg.mpr ht), abs_of_nonneg ht]
+    exact arctan_le_of_nonneg ht
+  rcases le_total 0 x with hx | hx
+  · exact aux x hx
+  · simpa only [Real.arctan_neg, abs_neg] using aux (-x) (neg_nonneg.mpr hx)
+
 /-- **Tail of the ray.** For `y ≤ -Y < 0`: `Im f'(x+iy) + (r-2)π ≤ -2π + r(η₀+2|x|)/Y`. -/
 theorem im_f'_add_le_tail (hP : P.Valid) {x y Y : ℝ} (hY : 0 < Y) (hy : y ≤ -Y) :
     (P.f' (x + y * I)).im + ((P.r : ℝ) - 2) * Real.pi ≤
@@ -265,8 +278,8 @@ theorem im_f'_add_le_tail (hP : P.Valid) {x y Y : ℝ} (hY : 0 < Y) (hy : y ≤ 
       rw [abs_div]; gcongr
     have a1 := neg_abs_le (Real.arctan ((P.eta0 + x) / y))
     have a2 := le_abs_self (Real.arctan (x / y))
-    have b1 := (Real.abs_arctan_le_abs (x := (P.eta0 + x) / y)).trans e1
-    have b2 := (Real.abs_arctan_le_abs (x := x / y)).trans e2
+    have b1 := (abs_arctan_bound ((P.eta0 + x) / y)).trans e1
+    have b2 := (abs_arctan_bound (x / y)).trans e2
     have : (P.eta0 + 2 * |x|) / Y = (P.eta0 + |x|) / Y + |x| / Y := by ring
     rw [this]
     linarith

@@ -407,7 +407,7 @@ theorem phi0_add_eq_atoms {η₀ : ℕ} {zs ps : List ℕ} (hz : ∀ η ∈ zs, 
   congr 3
   refine congrArg (fun p : Atom → Bool => List.filter p (atoms η₀ zs ps)) ?_
   funext c
-  by_cases h : c.l + c.e + c.r = 0 <;> simp [h, ne_eq]
+  by_cases h : c.l + c.e + c.r = 0 <;> simp [h, ne_eq, Bool.or_assoc]
 
 /-! ## Soundness: one interval -/
 

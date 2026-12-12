@@ -175,9 +175,8 @@ theorem norm_taylor_one_le {g h k : ℂ → ℂ} {u v : ℂ} {M : ℝ}
     intro t ht
     have h1 := (hg _ (hmem t ht)).comp t (Cert.hasDerivAt_line u v t)
     have h2 := (Cert.hasDerivAt_ofReal' t).const_mul (h u * v)
-    convert (h1.sub_const (g u)).sub h2 using 1
-    · rw [hφ]; rfl
-    · ring
+    refine ((h1.sub_const (g u)).sub h2).congr_deriv ?_
+    ring
   have step2 : ∀ t ∈ Icc (0 : ℝ) 1, ‖φ t‖ ≤ M * ‖v‖ ^ 2 * t ^ 2 / 2 := by
     refine image_norm_le_of_norm_deriv_right_le_deriv_boundary
       (f' := fun t => h (u + (t : ℂ) * v) * v - h u * v)
@@ -186,8 +185,9 @@ theorem norm_taylor_one_le {g h k : ℂ → ℂ} {u v : ℂ} {M : ℝ}
       (fun t ht => (hφd t (Ico_subset_Icc_self ht)).hasDerivWithinAt) ?_ ?_ ?_
     · simp [hφ]
     · intro t
-      convert ((hasDerivAt_pow 2 t).const_mul (M * ‖v‖ ^ 2)).div_const 2 using 1
-      push_cast; ring
+      refine (((hasDerivAt_pow 2 t).const_mul (M * ‖v‖ ^ 2)).div_const 2).congr_deriv ?_
+      norm_num
+      ring
     · intro t ht
       have ht' := Ico_subset_Icc_self ht
       have e : h (u + (t : ℂ) * v) * v - h u * v = (h (u + (t : ℂ) * v) - h u) * v := by ring
