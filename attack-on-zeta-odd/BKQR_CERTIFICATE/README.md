@@ -5,8 +5,10 @@
 [The joint certificate](BKQR_CERTIFICATE/main.lean) uses the critical-strip
 conjecture for the prime-pair continuation. The [short proof](BKQRH.md)
 identifies a bound of 1/128 on the total weight of rational rows.
-The three remaining Lean inputs are the prime-limit evaluation, Apéry at
-order three and the disk bounds. The [rational checker](BKQR_CERTIFICATE/Adaptive.lean)
+The root exposes three auxiliary inputs. [Apery.lean](BKQR_CERTIFICATE/Apery.lean)
+supplies the order-three proof from Beukers' integrals and the prime number
+theorem. The remaining proof inputs in that specialization are the prime-limit
+evaluation and the disk bounds. The [rational checker](BKQR_CERTIFICATE/Adaptive.lean)
 can use the same cutoff for both orders. The earlier finite-grid results are
 available separately below.
 
@@ -21,6 +23,17 @@ The [package root on Leaner 08](https://github.com/randogelist/test/actions/runs
 finished with exit 0 at [be9c5062ab](https://github.com/randogelist/attack-on-stokes/commit/be9c5062aba7b1fd9c097d059fc1e1893b75e396).
 This check includes the cofinal criterion and its converse under the evaluated
 pair law. The local dependency-change warnings also apply here.
+
+| Additional module | Exact revision | Native work result |
+|---|---|---|
+| [Apery](BKQR_CERTIFICATE/Apery.lean) | [6f1a25a13e](https://github.com/randogelist/attack-on-stokes/commit/6f1a25a13e462bee46b1962c3da59f91c8a3dd54) | [Leaner 02, exit 0](https://github.com/randogelist/test/actions/runs/48981988581/job/150656815385) |
+| [Enclosures](BKQR_CERTIFICATE/Spine/Strip/Enclosures.lean) | [06d81ed4ac](https://github.com/randogelist/attack-on-stokes/commit/06d81ed4ace39507226c170120457391face62a5) | [Leaner 08, exit 0](https://github.com/randogelist/test/actions/runs/48982093634/job/150657170355) |
+
+Each result covers the named module and its imports on that revision.
+The two project specializations draw on sibling source trees in the
+same repository. The pins are Lean 4.33.0 and Mathlib
+`db584cd6d46c92f209a44c0f1c829460d327499d`. The builds reported local
+changes in the cached dependency checkouts. Final certification is outstanding.
 
 ## Earlier fixed-cutoff work
 

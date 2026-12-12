@@ -2,7 +2,8 @@
 
 The sole conjecture on the paper route is [BKQRH](https://github.com/randogelist/BKQRH/blob/1acc6b9a161278d380286325125d5b377eafda54/README.md).
 The [Lean statement](BKQR_CERTIFICATE/BKQRH.lean) keeps three other mathematical
-inputs explicit. They still require proofs in this package.
+inputs explicit. The [Apéry specialization](BKQR_CERTIFICATE/Apery.lean) supplies
+one of them. Two proofs remain for an implication with BKQRH alone.
 
 ```lean
 theorem zeta_five_seven_of_bkqrh (hp : PrimeLimitEvaluation) (ha : AperyAtThree)
@@ -38,6 +39,29 @@ equidistribution at primes and the prime number theorem in fixed progressions.
 It treats both rational and irrational rows. It assumes no answer at either
 order. Apéry is an established theorem. The disk bounds follow on paper from
 the [analytic estimates and finite table](https://github.com/randogelist/BKQRH/blob/1acc6b9a161278d380286325125d5b377eafda54/DISK.md).
+
+## Reducing the auxiliary assumptions
+
+* [Apery](BKQR_CERTIFICATE/Apery.lean) uses $\psi(x)/x\to1$ and
+  $1<\log(21)/3$ to obtain the eventual denominator estimate for the
+  project’s Beukers proof. Its two conclusions are joint irrationality and
+  the existence of successful finite checks above any prescribed pair of
+  lower bounds.
+* [Enclosures](BKQR_CERTIFICATE/Spine/Strip/Enclosures.lean) derives all three
+  disk bounds from $|\zeta(c+z)-A(z)|\le1/50000$ and
+  $|D(c+z)-J(z)|\le1/50000$ on $|z|\le1/4$. The
+  [quartic coefficients](BKQR_CERTIFICATE/Spine/Strip/Polynomial.lean)
+  are exact rational pairs. The division and derivative estimates are part
+  of the proof.
+* [Primes](BKQR_CERTIFICATE/Primes.lean) connects the ordered limits to
+  the [polynomial cancellation theorem](../../BKQRH_OZI/BKQRH_ODD_ZETA_IRRATIONALITY/Spine/PrimePolynomial.lean)
+  used by the adjacent project. The required limit for every real polynomial
+  $Q$ of positive degree with irrational leading coefficient is
+  $\pi(X)^{-1}\sum_{p\le X} e^{2\pi i Q(p)}\to0$. This is an established
+  theorem about primes. A Lean proof of this general input is outstanding.
+* [Native](BKQR_CERTIFICATE/Native.lean) is the joint source entry for
+  these reductions. [Build records](README.md) identify precisely which
+  entries have native work checks.
 
 ## Short proof for these two orders
 
@@ -119,3 +143,22 @@ to joint irrationality. A rational row would eventually exceed $9/16$ at every
 sufficiently large level for every sufficiently large cutoff at that level.
 The cutoff may depend on the level. There is no estimate for a prescribed
 diagonal cutoff such as $1+2^{j+2}j!$.
+
+
+## Numerical scope of the disk certificate
+
+[DiskCertificate](BKQR_CERTIFICATE/Spine/Strip/DiskCertificate.lean) separates
+the analytic Euler–Maclaurin remainder at cutoff 16 and order 12 from
+26 Taylor comparisons. [DiskSamples](BKQR_CERTIFICATE/Spine/Strip/DiskSamples.lean)
+uses a common allowance of $10^{-6}$ for the distance between each analytic
+Taylor coefficient and its tabulated center.
+
+The [integer calculation](witness/disk_samples.py) encloses the same
+Taylor coefficients of the explicit approximant using scaled integer disks
+of unit $10^{-36}$. It checks the two tables at degrees 0 through 12 against
+the values in the Lean files. For all 26 centers the sum of absolute coordinate
+differences plus the error radius was below $2\cdot10^{-9}$. The logarithm,
+exponential and analytic remainder estimates are documented in the
+[disk calculation](https://github.com/randogelist/BKQRH/blob/1acc6b9a161278d380286325125d5b377eafda54/DISK.md).
+The external comparisons do not supply a Lean proof of the analytic
+coefficients or the Euler–Maclaurin remainder.
