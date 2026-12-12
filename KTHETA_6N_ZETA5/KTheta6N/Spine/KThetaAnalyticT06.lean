@@ -1,0 +1,11 @@
+import KTheta6N.Spine.KThetaAnalyticCore
+
+namespace KTheta.Analytic
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+
+theorem tangent_6_pass : tangentCheck 6 = true :=
+  (tangentCheck_eq_fast 6).trans (by decide +kernel)
+
+end KTheta.Analytic
