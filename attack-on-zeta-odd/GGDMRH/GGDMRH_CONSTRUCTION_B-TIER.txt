@@ -1,6 +1,6 @@
 GGDMRH_CONSTRUCTION
 ===================
-VERSION: 1.10
+VERSION: 1.11
 BRANCH: main
 MODE: B-Tier
 TARGET: GGDMRH_CONSTRUCTION
@@ -11,8 +11,11 @@ REVISION 8 SOURCE SNAPSHOT: 48744094c7ffc2f11c421ddd492a47f9890ae278
 REVISION 9 SOURCE SNAPSHOT: b69725b9be9fd536f167adfc60f727072632248f
 REVISION 10 SOURCE SNAPSHOT: a0d5cfc64e068da5c5d13f4552d519837976e110
 REVISION 11 SOURCE SNAPSHOT: d135ee35e3949ac4fb15c089e64dfd5eb8211df6
+REVISION 12 SOURCE SNAPSHOT: dcbf42eb5b2eaf816df63165d099fffaa71ad09f
 CURRENT RESULTS: Sections 19--20, BX-51--53. See (U8) for WX-01.
-RELATED THEOREM: GGDMRH_URH_JUNCTION_B-TIER.txt, BX-01--14.
+RELATED THEOREM: GGDMRH_URH_JUNCTION_B-TIER.txt, BX-01--24.
+The new equivalent test for WX-01 is (29) there. The one-word
+arithmetic test (40) there is for the downstream conclusion only.
 The density-one construction there is conditional on (C4).
 Neither (C4) nor (C7) qualifies as a literature CX in this assembly.
 The URH-only target in this file is unchanged.
@@ -3778,12 +3781,18 @@ BX-52 proves the conditional implication (C4) -> (C6) under CX-U.
 BX-53 proves the separate implication (C7) -> (C12) under CX-U.
 CX-U is the requested URH premise on the existing selected family.
 CORRECTION: Neither (C4) nor (C7) is admitted. The separate dossier
-GGDMRH_URH_JUNCTION_B-TIER.txt v1.1 uses classical Dirichlet GRH
+GGDMRH_URH_JUNCTION_B-TIER.txt v1.2 uses classical Dirichlet GRH
 as the literature conjecture supplied by the selected URH premise.
 Its BX-04/07/08/11 prove the conditional density-one construction
 with (C4) explicit. Its BX-12--14 compare the named literature
 conjectures and give an obstruction to an inference from progression
 inequalities alone, without settling the question for Dirichlet L-functions.
+Its BX-15--18 use real prime coefficients for the all-prime profile
+under Dirichlet GRH. BX-19--20 give an equivalent test using only
+O_r(log q) ternary samples for each fixed disk radius. BX-21--24
+supply an unconditional arithmetic test for irrationality alone,
+with the prime weight W_6 at zeta(7). Neither sign estimate at
+the specified phases has been proved.
 
 WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
 The original question asks for GGDMRH from URH alone. Establishing

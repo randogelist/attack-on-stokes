@@ -1,10 +1,11 @@
 GGDMRH_URH_JUNCTION
 ===================
-VERSION: 1.1
+VERSION: 1.2
 BRANCH: main
 MODE: B-Tier
 TARGET: GGDMRH_URH_JUNCTION
-REVISION SOURCE SNAPSHOT: d135ee35e3949ac4fb15c089e64dfd5eb8211df6
+REVISION 1.2 SOURCE SNAPSHOT: dcbf42eb5b2eaf816df63165d099fffaa71ad09f
+REVISION 1.1 SOURCE SNAPSHOT: d135ee35e3949ac4fb15c089e64dfd5eb8211df6
 SOURCE SNAPSHOT: a0d5cfc64e068da5c5d13f4552d519837976e110
 PROVIDER PIN OBSERVED: randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
 PATCH NOTES OBSERVED AT: 65bf1f1591988e0fb3b73260a2bee50ab815506d
@@ -14,6 +15,11 @@ ACTIVE CX: CX-D (classical Dirichlet GRH, conjectural). The requested
 URH is retained as a sufficient source of CX-D. No other tag is used.
 C4 STATUS: sufficient project estimate, no longer admitted as a CX.
 No Lean verification.
+CURRENT RESULTS: Section 11, (20)--(25), gives the pointwise profile.
+Section 12, (29), is the full GGDMRH sign criterion under CX-D.
+Section 13, (35)--(42), gives the unconditional arithmetic test.
+The test for zeta(7) uses one word per prime and no input modulus.
+The necessary sign cancellation has not been proved at zeta(7).
 
 1. STATEMENT AND SCOPE
 ======================
@@ -36,7 +42,7 @@ alone. The original construction problem remains unchanged.
 CORRECTION: v1.0 treated a sufficient estimate devised in this project
 as an admitted research axiom. Under the literature requirement this
 estimate is a possible way to solve WX-01. It carries no admission.
-The conditional implications remain valid. See Sections 8--10.
+The conditional implications remain valid. See Sections 8--10 and 14.
 
 References within the repository
   attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt D01--D06
@@ -67,6 +73,9 @@ AX-04  Dirichlet approximation, Harman's prime sum estimate, the
        conditional character PNT, Hoeffding's inequality, sequential
        weak-star compactness on a compact interval and Weierstrass
        approximation. See Sections 8--9 for their respective roles.
+AX-05  Prime polynomial equidistribution of Rhin, elementary Gauss
+       sums, Euler--Maclaurin, Abel summation and Stirling. See
+       Sections 11--13 and construction BX-43/49 for sources.
 
 CX-D   Every nontrivial zero of every primitive Dirichlet L-function,
        including conductor one, has real part 1/2. This standard
@@ -603,9 +612,616 @@ contradicting E above. This is a fixed-H comparison. It does not match
 two different unbounded sets of successful heights. Such a perturbation
 need not preserve any arithmetic explicit formula.
 
-10. STATUS REGISTER
+10. DEPENDENCY BOUNDARY FOR THE ARITHMETIC TESTS
+================================================
+Sections 11--13 use the actual progression coefficients. Neither
+of the correlation estimates (C4) and (13) is assumed. The profile
+of the full zero sum uses Dirichlet GRH. The finite arithmetic tests
+in BX-19 and BX-21--24 use no RH. Classical facts repeated inside
+a conditional proof are used only with their stated dependencies.
+
+11. AN ALL-PRIME PROFILE FROM THE ACTUAL EULER COEFFICIENTS
+============================================================
+Revision 1.2. Source snapshot dcbf42eb5b2eaf816df63165d099fffaa71ad09f.
+The active literature input is still CX-D, supplied by the selected
+URH through BX-01. Use the same primitive completions as in Section 2.
+No correlation, grading or Diophantine conjecture is used below.
+
+Related derivations
+  GDMRH_B-TIER.txt version 10, Sections 05, 12O, 12W and 12Y.
+  ZETA7_ARITHMETIC_IDENTITIES.md, Section 1.
+  langlands-assembly/AHVRPNT_KGRH_MASTER_ISOMETRY_B-TIER.txt BX82--84.
+  GGDMRH_CONSTRUCTION_B-TIER.txt BX-05, BX-08 and BX-39.
+The profile below is for the full centered response at a fixed point
+strictly to the left of 1, through all large prime conductors. The
+cross-note's (46) concerns a different, averaged Taylor moment.
+Section 12 below returns to the full GGDMRH half-plane.
+
+Notation. For this section alpha may be any fixed real phase. Keep
+P(x)=x^(d-1)(x-1), d=3k, L>=2. Write beta=a/q, t_q=a-q alpha.
+Always q prime, q>max(d,L), q not dividing a, |t_q|<=2. This
+includes true nearest lifts and the rational rule of Section 3
+for all sufficiently large q. The narrower D01 definition continues
+to apply whenever we assert GGDMRH. Write
+  S_beta,L(X)=phi(L) sum_{p<=X, p=1 mod L} log p e(beta P(p)),
+  H_q,L(s)=phi(L) sum_{p=1 mod L} (log p) p^(-s)e(beta P(p))
+             -r_a/(s-1)                     initially for Re s>1.
+All sums indexed by p below use primes. The principal coefficient
+r_a is the one in (6). Keep it in every finite centered expression.
+
+[BX-15] LOCAL_MEANS_AND_MINIMAL_PRIME_SUPPORT  [AX-01/02, no CX]
+For irrational alpha set c_L(alpha)=0. For a reduced u/b let
+  c_L(u/b) = phi(L)/phi(m) sum_{x mod m, (x,m)=1, x=1 mod L}
+                                e(uP(x)/b),  m=lcm(L,b).          (16)
+This is the conditional unit average, hence has modulus <=1.
+
+We record the local proof of the bound needed below, including its
+L dependence. For each prime l with l^e exactly dividing b, let
+f=v_l(L). By CRT the local average runs over units x modulo l^e
+with x=1 modulo l^min(e,f), with phase e(u_l P(x)/l^e) for a unit u_l
+depending only on u,b,l. All local fibers have the same size.
+If f>=e the factor is 1. If 1<=f<e, translation by l^(e-1)
+multiplies every term by the same nontrivial l-th root since P'(1)=1.
+Thus this factor is zero.
+
+For f=0 and e=1 the sum cannot vanish. A vanishing sum of l-th
+roots with nonnegative integer multiplicities has length divisible
+by l, by the prime cyclotomic polynomial. There are l-1 terms.
+The normalized modulus is O_d(l^(-1/2)) by additive Weil, allowing
+the finitely many l<=d in the constant. For f=0 and e>=2, let
+j=floor(e/2), and write x=y+l^(e-j)v. Summing v modulo l^j
+forces P'(y)=y^(d-2)(dy-d+1)=0 modulo l^j. For l dividing d(d-1)
+there is no unit root. Otherwise there is a unique unit root modulo
+l^j and l is odd. For e=2j the unnormalized modulus is l^j.
+For e=2j+1 the l lifts y=y_0+l^j h give a quadratic Gauss sum
+times l^j and a fixed phase. The quadratic coefficient is a unit
+because P''(y_0)=d y_0^(d-2) mod l. Higher terms vanish modulo
+l^(2j+1). The Gauss sum has modulus sqrt(l), by squaring and
+orthogonality. Hence the nonzero normalized modulus is l^(e/2)/phi(l^e).
+
+The absorbed prime powers l^e with f>=e have product dividing L.
+The remaining nonzero factors have product at most
+C_d^omega(b) sqrt(L/b). Absorbing the finitely many small primes
+and using C_d<=l^(1/4) for large l gives
+  |c_L(u/b)| <<_d sqrt(L) b^(-1/4).                               (17)
+
+Let B be the product of the distinct primes dividing d(d-1). Put
+  J(b)=max(1,max_{l|B} v_l(b)),
+  rho(u/b)=product of the local factors with l not dividing B.
+The empty product is 1. Every factor in rho is nonzero. We obtain
+  c_(B^j)(u/b) = 0 for 1<=j<J(b), and rho(u/b) for j>=J(b).       (18)
+This choice of prime support is minimal among towers of powers of
+an integer which detect every rational through some nonzero mean.
+If a prime l dividing d(d-1) is absent, the phase 1/l^2 gives zero
+at every level. The assertion concerns this class of towers only.
+
+[BX-16] UNIFORM_TAIL_ABOVE_THE_PHASE_SCALE  [BX-15, AX-01--04, D]
+Let kappa=4^(1-d), tau=1/(2(1+kappa)), and
+  eta_d=kappa tau=1/2-tau=1/(2(4^(d-1)+1)).
+For every 0<w<eta_d, 2<=X<=q^2 and subinterval I of [X,2X],
+  |phi(L) sum_{p in I, p=1 mod L} log p e(beta P(p))|
+     <<_{d,w} L^3 X ((q/X^d)^(1/4)+X^(-w)).                    (19)
+We can always use the bound O(LX) instead. All powers of L below
+are explicit to justify a sum over moduli.
+
+Choose a reduced fraction u/b with b<=floor(X^(d-tau)) and
+|Delta|=|beta-u/b|<=X^(-d+tau)/b by Dirichlet approximation.
+If b>=X^tau, the one-frequency Harman estimate in BX-13 applies
+to each additive progression frequency at both endpoints. Indeed
+b^(-1)+X^(-1/2)+b X^(-d) << X^(-tau) and |Delta|<=1/b^2.
+Discarding proper powers costs O(L sqrt(X) log^2(2X)). Choose the
+epsilon loss below eta_d-w. This proves (19) in the first case.
+
+If b<X^tau, then b<q as X<=q^2 and tau<1/2. Reducedness gives
+|Delta|>=1/(bq). Split into unit progressions modulo lcm(L,b).
+At most b classes occur. The fixed rational phase is constant on
+each, and the remaining exponential has variation O_d(|Delta|X^d).
+The GRH character PNT and partial summation therefore give the main term
+  c_L(u/b) int_I e(Delta P(y)) dy
+with error O_d(L b sqrt(X) (1+|Delta|X^d) log^2(2LbX)).
+This includes omitted primes dividing Lb and proper powers.
+As b(1+|Delta|X^d)<=2X^tau, the error is O_{d,w}(L^3 X^(1-w)).
+For the main term use P'(y) comparable to X^(d-1) and monotone
+on the block. The trivial estimate and one integration by parts
+bound the integral by O_d(X min(1,bq/X^d)). Thus (17) gives (19)
+since min(1,y)<=y^(1/4). This argument uses the separation from
+the reduced row a/q, with no assumption on rational approximation
+to alpha itself.
+
+[BX-17] ALL_PRIME_RESOLVENT_PROFILE  [BX-05/15/16, AX-01--05, D]
+!!  Let 1-eta_d < Re s < 1 and z=(1-s)/d. Locally uniformly in
+this open strip, through all large prime conductors,
+  q^(-z) H_q,L(s) = I_q,L(s)+o(1),
+  q^(-z) R_{q,a,L}(s) = -I_q,L(s)+o(1),                           (20)
+where I_q,L is zero for irrational alpha, and for rational alpha is
+  c_L(alpha) Gamma(z) exp(i pi z sign(t_q)/2)
+                       / (d (2 pi |t_q|)^z).                     (21)
+For a rational phase t_q is eventually bounded away from zero.
+Indeed the reduced denominator is fixed, beta has denominator q,
+and the two fractions are eventually distinct. The right side
+can oscillate with q. No convergence of t_q is assumed.
+
+Proof. Define the finite entire centered sum
+  T_q,L(s)=phi(L) sum_{p<=q^2, p=1 mod L} (log p) p^(-s)e(beta P(p))
+                  - r_a int_1^(q^2) x^(-s) dx.                   (22)
+By character inversion as in construction BX-08, the principal
+term in S_beta,L(X) is r_a X, with error
+O(L sqrt(qX) log^2(2LqX)). Indeed the l1 norm over psi is at
+most sqrt(q), there are phi(L) characters eta, and the corrections
+for prime powers and q are within this bound. Centered Abel
+summation at q^2 continues H to Omega and yields, on any compact
+K in Omega with min Re s=1/2+delta,
+  sup_K |H_q,L-T_q,L| <<_K L sqrt(q) q^(-2delta) log^2(2Lq).     (23)
+The endpoint term and integral tail both obey this estimate.
+For K in the strip this is o(1) at fixed L. The compensation
+in (22) itself is O_{d,K}(q^(-1/2+2 max_K(1-Re s))) there.
+By (6)--(7) the difference M(s) from the uncentered prime series
+consists of absolutely convergent higher powers and exceptional
+primes dividing Lq. Their total is O_K(L^2) on Omega, using
+sum_p log(p) p^(-2 sigma)/(1-p^(-sigma)) and the bounded single
+factor log q / q^sigma. Rearrangement gives |H_q,L+R_{q,a,L}|
+<<_K L^2 by cancellation of the pole and the bounded parity terms.
+
+Put N=q^(1/d). On K in the strip write
+u_-=min_K(1-Re s)>0 and u_+=max_K(1-Re s)<w<eta_d.
+Normalize the prime sum by q^(-z)=N^(s-1). For A>2, the terms
+p<N/A cost O_K(L A^(-u_-)) by Chebyshev and partial summation.
+For N A<p<=q^2 use (19) on consecutive dyadic blocks and partial
+summation against p^(-s). A block at X=N y costs at most
+  C_{d,K,w} L^3 ( y^(u_+-d/4) + N^(-w) y^(u_+-w) ).
+Both exponents of y are strictly negative. The tail thus tends
+uniformly to zero as A grows. In particular both normalized
+responses in (20), and the finite version (22), are bounded by
+O_{d,K}(L^3) for all q>L, after enlarging constants for small q.
+
+On N/A<=p<=N A, one has
+  beta P(p)=alpha P(p)+t_q (p/N)^d+O_{A,d}(1/N).
+The limiting mean of phi(L) log p e(alpha P(p)) on p=1 mod L,
+normalized by interval length on fixed rescaled intervals, is
+c_L(alpha). For a rational phase use the fixed progression PNT.
+For an irrational phase use G. Rhin, Sur la repartition modulo 1
+des suites f(p), Acta Arithmetica 23 (1973), 217--248, followed
+by partial summation. The additive progression projection leaves
+the irrational leading coefficient unchanged. The resulting limit
+against y^(-s)e(t_q y^d) is uniform for s in K and |t_q|<=2 by
+compactness of this family in C([1/A,A]) and the Chebyshev bound.
+Thus on the middle interval the normalized sum differs by o(1) from
+  c_L(alpha) int_(1/A)^A y^(-s)e(t_q y^d) dy.
+When alpha is irrational this is zero. Otherwise the integral
+converges uniformly as A tends to infinity since |t_q| is bounded
+below. Substitution u=2 pi |t_q| y^d and the oscillatory Gamma
+integral for 0<Re z<1 give (21). The integral follows also by
+introducing exp(-epsilon u), then integrating the tail by parts
+uniformly as epsilon decreases to zero. This proves (20).
+
+[BX-18] ONE_REAL_POINT_AND_ONE_SUM_FOR_EACH_WEIGHT  [BX-15--17, AX-05, D]
+!!  Set s_d=1-4^(-d), z_d=4^(-d)/d and w_j=(1-B^(-6))B^(-6(j-1))
+for j>=1. These weights are positive and sum to 1. In each row use
+a COMMON numerator at every L. Put
+  V_q=sum_{j>=1, B^j<q} w_j R_{q,a,B^j}(s_d).
+The evaluation lies inside (20), since 4^(-d)<eta_d for d>=3.
+For the particular phase alpha=zeta(2k+1), use
+  h_q=|a-q A_{k,J}|,   2^J>=4q^3, J least.
+Then h_q=|t_q|+O(q^(-2)) by (1). For a general phase one may just
+use h_q=|t_q|. The following limit is exact:
+  lim_{q prime -> infinity}
+      [d (2 pi h_q)^z_d / Gamma(z_d)] q^(-z_d) |V_q|
+    = 0                                  if alpha is irrational,
+    = B^(-6(J(b)-1)) |rho(u/b)|           if alpha=u/b reduced.    (24)
+This is also true if V_q uses T instead of R in every term.
+Indeed (20) and (23) give the asymptotic for each fixed j. The
+dominating weights w_j (B^j)^3 are summable, so first fix a finite
+initial segment and then pass to the limit in its tail bound.
+By (18) the nonzero main terms have a common complex phase, since
+t_q and rho are common to them. Their weights sum to B^(-6(J(b)-1)).
+For a rational phase |t_q| is eventually bounded below. For an
+irrational phase h_q is bounded, and the unscaled q^(-z_d) V_q
+already tends to zero. This proves (24), with no choice of a
+subsequence or cofinal search over factorials in the test.
+
+In particular, at alpha=zeta(7) the progression moduli are 6^j,
+s_d=1-1/262144 and z_d=1/2359296. With R or with (22),
+  zeta(7) irrational  iff  liminf_{q prime} q^(-1/2359296)|V_q|=0. (25)
+The liminf can be replaced by a limit of zero. One may use the common
+rational rule from Section 3 in (24)--(25). No rounding decision at
+the true zeta value is then needed. The nonzero lower bound in the
+rational case depends on the hypothetical rational, and need not be
+numerically large. No finite computation verifies the vanishing.
+
+Connection to the harmonic residues. With k=3 and p>3 prime,
+  P(p) alpha = P(p) H_(p-1)^(7) + (p-1)(2p^2+6p+7)/12 + O(1/p)
+by Euler--Maclaurin, as in the master BX83. The second term is
+(p-1)/4 modulo 1 since p^2=1 mod 12 and 6p=6 mod 12. Thus
+  e(P(p) alpha) = chi_4(p) e(b_p/D_p) + O(1/p),
+where chi_4(p)=(-1)^((p-1)/2), D_p=lcm(1,...,p-1)^7 and
+b_p is the least residue of P(p) D_p H_(p-1)^(7) modulo D_p.
+In (22) the coefficient can consequently be replaced by
+  chi_4(p) e(b_p/D_p + (a/q-alpha)P(p)).
+The O(1/p) error costs O(L) at s_d, negligible after normalization.
+The sign is necessary on the first level L=6. It is 1 for j>=2.
+The moving phase correction must be retained. To make it rational
+on p<=q^2 one may replace alpha in this correction by A_(3,J')
+with 2^J'>=q^22. The individual phase error is O(q^(-4)), hence
+the total error is O(L q^(-2) log q) even by trivial summation.
+Keep the original r_a in (22). The stated finite version is an
+analytic test with rational phases, not a pure integer equality.
+
+This is a downstream criterion. GGDMRH at each B^j forces c_(B^j)
+to vanish by (20) and the submean inequality, even if the sequences
+for the different levels are unrelated. Formula (18) then rules out
+rationality. Conversely, (25) alone gives no full-half-plane bound.
+
+12. A FINITE SIGN TEST FOR THE FULL HALF-PLANE
+===============================================
+[BX-19] FINITE_SAMPLES_AND_INTERIOR_GROWTH  [AX-02/03, no CX]
+Write s(w)=1/2+(3/2)(1+w)/(1-w), h(w)=H_q,L(s(w)).
+Here h is a function, separate from the real scalar h_q in (24).
+For any fixed rational 1/2<=r<1 and integer A>=1 set
+  r'=(1+r)/2, M=ceil(4(A+2)ceil(log_2 q)/(1-r)), N=4M+4.
+Let W>=1 be a rational threshold, allowed to depend on q. The finite
+function f(w) is (26) with s(w) in place of s(r z_l). Use it before
+invoking any continuation of h. At z_l=exp(2 pi i l/N), 0<=l<N,
+approximate the real part of
+  phi(L) sum_{p<=q^A, p=1 mod L}
+           (log p) p^(-s(r z_l)) e(aP(p)/q)
+          -r_a int_1^(q^A) x^(-s(r z_l)) dx                      (26)
+by a rational y_l with certified absolute error <=1/4. The integral
+is entire in s with the removable value A log q at 1. Elementary
+series with remainder bounds suffice for any finite list of samples.
+Use + for y_l>W, - for y_l< -W, blank otherwise. Delete blanks and
+let m=m(r,A,W;q,a,L) count cyclic changes of sign in the remaining
+word. The empty and constant words have count zero. All implications
+below hold for any approximations meeting the error bound.
+
+The finite entire sum in s gives the elementary bound
+sup_{|w|<=r'} |f(w)| <<_{A,L} q^A log(2q), since Re s>0.
+Thus the Taylor polynomial F(z) of f(rz) of degree M has uniform
+error o(1) on |z|<=1. Indeed the Cauchy tail is bounded by the last
+supremum times (r/r')^(M+1)/(1-r/r') and log(r'/r)>=(1-r)/2.
+For all large q the retained signs agree with both Re f(r z_l) and
+U(z_l)=Re F(z_l), and a blank has |U(z_l)|<=2W. By absolute
+convergence on |w|<=1/8 the coefficients F_i obey |F_i|<=C_L 8^i
+uniformly in q,a. In particular the integral in (26) is uniformly
+bounded on that subdisk. For m<=M and fixed 0<rho<1 we claim
+  sup_{|w|<=r rho} |f(w)| <<_{L,A,r,rho} W (16/(1-rho))^m.        (27)
+
+Proof. Place one point xi_i on the unit circle strictly between each
+successive pair of opposite retained signs, in their cyclic order,
+avoiding sample points. Put P_0(z)=product_i(z-xi_i), using 1 if
+m=0. The number m is even. A unimodular constant times z^(-m/2)P_0(z)
+is real on the unit circle by the sine factorization of each factor.
+Choose the constant to match all retained signs. For an empty word
+either constant sign suffices. The polynomial coefficient l1 norm
+is at most 2^m. Let Av denote the average on all N roots of unity.
+The discarded samples and the signed identity on retained ones give
+  Av |P_0 U| <= |Av z^(-m/2) P_0 U| + 4W*2^m
+              <<_L 2^m (8^(m/2)+W).                             (28)
+Indeed U=(F+conj(F))/2 on the circle. Only coefficients with index
+at most m/2 enter the constant term, and no alias occurs.
+
+The Laurent polynomial P_0 U has frequencies in [-M,M+m]. Because
+N>2M+m, its coefficients are exact discrete Fourier averages, each
+bounded by (28). Write [ ]_+ for projection to nonnegative powers.
+Then
+  P_0 F=2[P_0 U]_+ - [P_0 conj(F)]_+ .
+Each coefficient of the last polynomial involves only F_i for i<=m,
+so is at most C_L 2^m 8^m in modulus. Sum the geometric majorant
+inside |z|<=rho and divide by |P_0(z)|>=(1-rho)^m. Returning from F
+to f proves (27). In particular no upper bound for the magnitudes
+at the retained samples is required.
+
+[BX-20] TERNARY_SIGN_CRITERION_FOR_GGDMRH  [BX-05/19, AX-03, D]
+!!  For fixed k,L and any ONE admissible sequence (q_i,a_i) put
+p_i=min(q_(i-1),q_i) for i>=2. For r=1-2^(-n), n>=1, use
+A=1/(1-r), W=1 and write m_r for this version of the test.
+The following are equivalent:
+  (a) GGDMRH_MS on that sequence.
+  (b) For each r above, m_r(q_i,a_i)=O_r(1) along the sequence.
+  (c) For each r above, m_r(q_i,a_i)=o(log p_i).                  (29)
+Constants can depend on the slice and the sequence. Each test uses
+O_r(log q) ternary samples, each involving primes up to q^A. This
+is a reduction in the number of recorded signs, with no fast runtime
+claim for obtaining each one.
+
+For this choice of A the centered Abel estimate in (23), with q^A
+in place of q^2, approximates h by f uniformly on |w|<=r with error
+O_{r,L}(sqrt(q) q^(-A delta_r) log^2(2q)), where
+delta_r=(3/2)(1-r)/(1+r). Here A delta_r>=3/4. This is exactly
+where D connects the finite tests to the true half-plane response.
+
+(a) implies (b). Area submean and the bounded comparison H+R give
+uniform sup bounds on compact sets for the h_i. Cauchy's estimate
+on a larger disk bounds the variation of Re h_i around each fixed
+circle uniformly. Each retained change costs at least 1 in variation
+for all large i, since the total sampling error for h_i is <1/2.
+This proves (b), which implies (c).
+
+(c) implies (a). For each compact subdisk choose r and rho so the
+subdisk lies in |w|<=r rho. Eventually m<=M. By (27) the supremum
+of |h_i| is O_epsilon(p_i^epsilon) there for every epsilon>0.
+To handle arbitrary gaps, from any large i take the first j>i with
+q_j>=2q_i. Both p_i and p_j are <=2q_i. On any fixed outer disk of
+radius R<1 the difference h_j-h_i is therefore O_{R,epsilon}(q_i^epsilon).
+On |w|<=1/8 the common absolute-convergence germ gives instead
+  sup |h_j-h_i| <<_{d,L} q_i^(-2/(3d)).
+Indeed Re s>=5/3 there. Split the phase error min(2,C p^d/q_i) at
+p=q_i^(1/d) and sum using Chebyshev and partial summation. The
+two pole terms are O_d(q_i^(-1/2)) by Weil. On a fixed intermediate
+disk three circles now gives O(q_i^(-c)) for some c>0 by choosing
+epsilon sufficiently small. Iterating first doublings gives a
+geometrically summable tail and a holomorphic limit on the unit disk.
+All starting indices give the same limit by the common germ and
+the identity theorem. Consequently the whole original sequence
+converges locally uniformly, with a compact-dependent power rate.
+The comparison with R and (2) give (a).
+
+For existence one may even use a DIFFERENT cofinal sequence for each
+fixed radius r in (c), always with its own adjacent p_i. The same
+proof works on every disk of radius strictly less than that r.
+The resulting limits agree on overlaps by their common germ.
+For each successive r choose a row from its sequence with increasing
+q and error below 1/n on |w|<=1-2^(-(n-1)), n>=2. These rows give
+one admissible sequence before all compact sets. Conversely a single
+GGDMRH witness works at each r. This also justifies the quantifier
+order in (29) when the sequences have no bounded-ratio property.
+
+For a finite certificate of an actual nearest numerator at an
+odd-zeta phase one may refine the rational intervals in (1) until
+the full interval lies strictly in a single nearest-lift cell.
+Such certificates exist for every sufficiently large q, without
+assuming irrationality. In (1,5/4) a given rational can be a
+half-step boundary for at most one large prime q, by BX-02, and
+an irrational cannot be a boundary. This does not give a uniform
+bound on the number of refinement steps. The easier rule of
+Section 3 needs no such refinement for (24)--(25).
+
+[BX-21] RATIONAL_PHASE_FORCES_MANY_CHANGES  [BX-15/19, AX-01--03, no CX]
+For any fixed rational alpha=u/b and L with c_L(alpha) nonzero,
+the finite sign test at r=7/8, A=8 and W=1 obeys
+  liminf_{q prime -> infinity} m_(7/8)(q,a)/log q
+     >= 2 log(3/2)/(3d log(4) log(112)).                          (30)
+Natural logs are used. This is stronger than inserting the small
+exponent of (20) into (27).
+
+Proof. The fixed rational progression prime series D_alpha,L from
+the definition of H with phase alpha has a meromorphic continuation
+to Omega. Indeed expand its fixed periodic unit weights at modulus
+lcm(b,L) in Dirichlet characters. Each prime series comes from
+-L'/L after removing a locally absolutely convergent sum of proper
+powers and finitely many exceptional prime terms. Its only possible
+pole at 1 comes from the principal character, with combined residue
+c_L(alpha), by classical nonvanishing at 1. This requires no GRH.
+Thus H_alpha,L=D_alpha,L-c_L(alpha)/(s-1) is regular at 1.
+For any fixed 1/2<R<r, let D_0(w) be a polynomial canceling all poles
+of H_alpha,L(s(w)) on |w|<=R with their multiplicities. Normalize
+D_0(-1/2)=1, possible by regularity there. Use
+  g_q(w)=D_0(w) [(s(w)-1)(f(w)-H_alpha,L(s(w)))-c_L(alpha)].
+At w=-1/2 this analytic function equals -c_L(alpha). On |w|<=1/8
+its supremum is O(q^(-2/(3d))). Indeed the centered rational pole
+cancels the last constant. Compare to the absolutely convergent
+prime series at alpha as in BX-20 using |a/q-alpha|<=2/q. Its
+omitted tail above q^A costs O(q^(-2A/3)), and the compensation
+in (26) is O_d(q^(-1/2)) by Weil. No bound from the continued
+rational row is needed except on a fixed compact after pole removal.
+
+On |w|<=R use (27) with rho=R/r. Three circles at 1/8,1/2,R gives
+for m<=M
+  log W + m log(16r/(r-R))
+     >= [2 log(2R)/(3d log 4)] log q - O(1).                     (31)
+All constants are fixed for the rational phase, L,A,r,R. Taking
+R=3/4, r=7/8 and W=1 gives (30), since 16r/(r-R)=112. If m>M
+along any indices the lower bound (30) already holds there by the
+definition of M. This applies also to the rational rule of Section 3.
+
+For k=3 the right side of (30) is approximately 0.00459156. By (18)
+a strictly smaller liminf at unbounded levels L=6^j suffices for
+irrationality of zeta(7). Each level is held fixed as q grows.
+No such bound at the specified phase is admitted or proved.
+
+[BX-22] EXACT_ARITHMETIC_ALTERNATIVE_AT_ONE_RADIUS
+Dependencies: BX-15/19/21, AX-01--04. No CX. The only use of
+Harman is the one-frequency inequality quoted in BX-13.
+
+!!  Keep the same signs of (26), with the following fixed choices
+for each d, using natural logs in all limits:
+  eta=4^(-d),  r=(1+eta)/(2-eta),  R=(1+eta)/2,
+  A=2,         W_q=ceil(q^(eta/(3d))),
+  c_d=[2 log(1+eta)/(3d log 4)-eta/(3d)] / log(16r/(r-R))>0.
+Here 1/2<R<r<1. Positivity follows from
+log(1+eta)>=eta/(1+eta) and eta<=1/64. Also
+  min_{|w|<=r} Re s(w)=1-eta.
+Let m_q(L)=m(r,2,W_q;q,a,L) with |a/q-alpha|<=2/q as before.
+
+If alpha=u/b is rational, then for every j>=J(b), (18) and
+(31) give
+  liminf_{q prime -> infinity} m_q(B^j)/log q >= c_d.             (32)
+The indices with m>M obey the same lower bound since M/log q>1
+and c_d<1. The implicit starting point can depend on j and b.
+
+If alpha is irrational, then for every fixed L there are infinitely
+many integers n for which every prime q in [n^4,2n^4) gives an
+entirely blank word. Moreover the same n work eventually for any
+finite list of fixed L's. To prove this take arbitrarily large
+reduced convergents u/n with |alpha-u/n|<1/(2n^2). Such convergents
+exist since adjacent convergents straddle alpha with separation
+1/(n n'), strictly less than 1/(2n^2)+1/(2n'^2) for distinct
+denominators. Thus |beta-u/n|<1/n^2 for all these q when n is large.
+
+Put lambda=3/8, X_0=n^(1/(d-lambda)), X_1=q^(1/(d-lambda)).
+On every dyadic block [X,2X] with X_0<=X<=q^2 we have a reduced
+leading coefficient approximation of denominator l with
+  |beta-v/l|<=1/l^2,   X^lambda << l <= X^(d-lambda).
+For X<=X_1 use u/n, since 4 lambda<d-lambda. For X>=X_1 use
+a/q itself, since q>=sqrt(X). By Harman with additive projection
+and epsilon small enough, every partial block sum with prime weight
+phi(L) log p e(beta P(p)) on p=1 mod L is O_{d,L}(X^(1-w)) for
+some fixed eta<w<lambda*4^(1-d). Proper powers cost only
+O_L(sqrt(X) log^2(2X)). Partial summation on the whole chart disk
+therefore bounds the contribution above X_0 by
+O_{d,L}(sum_{h>=0} (2^h X_0)^(eta-w))=o(1).
+Below X_0 Chebyshev and partial summation cost O_{d,L}(X_0^eta).
+The compensation is O_d(q^(-1/2+2eta)). Consequently
+  sup_{|w'|<=r} |f(w')| <<_{d,L} q^(eta/(4(d-lambda))) + 1
+                        = o(W_q),                               (33)
+since 4(d-lambda)>3d. This proves the blank-word claim with
+arbitrary allowed sampled errors. Bertrand supplies primes in every
+displayed block for large n.
+
+Thus without RH, under just the row approximation condition,
+  alpha irrational
+    iff for unbounded j, liminf_{q prime} m_q(B^j)/log q < c_d
+    iff for unbounded j, infinitely many q give all blanks at B^j. (34)
+At alpha=zeta(7) the rational rule of Section 3 makes the rows
+fully finite, d=9, B=6, eta=1/262144, W_q=ceil(q^(1/7077888)).
+For a concrete fixed convention choose the least J with 2^J>=4q^3
+in A_(3,J), take the nearest coprime lift at that rational with
+ties down, and compute y_l in (26) with error <=1/4. The threshold
+can be computed by integer powers. Neither strict inequality in the
+first test of (34) nor unbounded blank occurrences at these zeta
+rows is asserted. An equivalence does not prove a side of it.
+
+The distinction between (29) and (34) matters. The first uses W=1
+on radii exhausting the disk and controls the actual spectral family
+under D. The second uses a growing threshold at one radius, needs
+no spectral hypothesis and tests the arithmetic endpoint alone.
+
+13. REMOVE THE MODULUS SEARCH BY A SINGLE PRIME WEIGHT
+=======================================================
+[BX-23] WEIGHTED_TAYLOR_LIMIT  [BX-15, AX-01--04, Rhin, no CX]
+CORRECTION: It suffices to combine the progression sums BEFORE taking
+signs. To justify this without a uniform zero-free region for an
+infinite family, use a moving Taylor coefficient of the finite sum
+at 2. This removes the level quantifier in (34). The proof below
+does not continue the infinite weighted sum to the left of 1.
+
+With B and w_j as in BX-18, put v_B(n)=max{j>=0 : B^j divides n}
+for n>=1 and define the bounded rational weight
+  W_B(p)=sum_{1<=j<=v_B(p-1)} w_j phi(B^j)
+        =phi(B)(1-B^(-6))(1-B^(-5v_B(p-1)))/(1-B^(-5)).          (35)
+In particular this weight is zero for v_B(p-1)=0. Its limiting
+log-prime mass is 1, by the progression PNT and summable domination
+by sum w_j phi(B^j). For alpha real put C_B(alpha)=sum_j w_j c_(B^j)(alpha).
+The same domination and the unconditional limiting mean in the middle-interval argument
+of BX-17 imply
+  sum_{p<=x} W_B(p) log p e(alpha P(p)) = C_B(alpha) x + o(x).
+No rate or uniformity over a growing modulus is used. By (18)
+  C_B(alpha) = 0 for irrational alpha,
+  C_B(u/b) = B^(-6(J(b)-1)) rho(u/b) != 0 for a reduced rational. (36)
+Only the classical fixed-modulus PNT and Rhin's theorem are used
+for this mean. In particular (36) does not depend on D.
+
+For any fixed integer A>=1 define the entire finite expression
+  F_q(s)=sum_{p<=q^A} W_B(p) log p p^(-s)e(aP(p)/q)
+                  -r_a int_1^(q^A) x^(-s) dx.                   (37)
+Take 0<c<1/d fixed, n=floor(c log q). As q tends to infinity
+through primes, for every row with |a/q-alpha|<=2/q,
+  (-1)^n F_q^(n)(2)/n! -> C_B(alpha).                            (38)
+
+Proof. Let K_n(x)=x^(-2) (log x)^n/n! on x>=1. Its integral is
+1, and its pushforward under y=log x has density exp(-y)y^n/n!,
+with mean n+1 and variance n+1. For the limiting phase, integration
+of K_n against the preceding weighted prime measure gives
+C_B(alpha)+o(1). Indeed for n>=1 integration by parts on the
+error o(x) costs o(1) since
+  int_1^infty x |K_n'(x)| dx <= 2 + 1 = 3
+and K_n and its derivative tend uniformly to zero on bounded
+intervals. Endpoint products vanish. The same argument for the
+positive measure at alpha=0 bounds the total absolute mass by O(1).
+
+Choose c<c'<1/d and Y=q^c'. Below Y the change from alpha to a/q
+costs O(q^(dc'-1)) times that bounded mass. Above Y, K_n decreases
+for large q, so the positive prime tail is bounded using Chebyshev
+and partial summation by a constant times
+  Y K_n(Y) + int_Y^infty K_n(x) dx = o(1).
+The first term is at most O(n^(-1/2)) by Stirling at the maximum
+of exp(-y)y^n/n!, and the second tends to zero by the variance bound
+since log Y exceeds n+1 by a positive multiple of log q. This handles
+both the changed phase and the cutoff q^A. The compensation costs
+at most |r_a| by the unit integral. Weil gives |r_a|=o(1).
+These are precisely the differentiated terms in (38).
+
+For d=9 the harmonic residues from BX-18 give a second expression
+for C_6(zeta(7)). The only supported primes have 6|p-1. On j>=2
+the character chi_4 is 1, but on j=1 it need not be.
+Thus for the full weight the exact replacement in the mean is
+chi_4(p)e(b_p/D_p), including that sign. The O(1/p) error is
+o(x) after the weighted sum. Equivalently
+  C_6(zeta(7))=lim_{x->infinity} x^(-1) sum_{3<p<=x}
+                   W_6(p) log p chi_4(p) e(b_p/D_p).             (39)
+The finite unit averages in (16) and (36) make (39) vanish
+exactly for an irrational phase at this zeta value.
+
+[BX-24] ONE_WORD_ARITHMETIC_IRRATIONALITY_EQUIVALENCE
+Dependencies: BX-19/22/23. No CX.
+
+!!  Use (37) instead of (26), retaining exactly the chart, sampling
+precision, threshold and sign convention of BX-22. Call the resulting
+cyclic count m_q^*. No level j is supplied to this test. Then
+  alpha irrational
+    iff liminf_{q prime -> infinity} m_q^*/log q=0
+    iff infinitely many primes q give an entirely blank word.     (40)
+In fact every irrational alpha has infinitely many full blocks
+[n^4,2n^4) of blank words. For rational alpha,
+  liminf m_q^*/log q >=
+   [log(1+eta/2)/d - eta/(3d)] / log(16r/(r-R_0)) > 0,           (41)
+where R_0=(1+eta/2)/(2-eta/2), r=(1+eta)/(2-eta).
+These assertions hold for any allowed samples, including the
+computable rational lift rule for the odd-zeta phases.
+
+Proof. The weight is bounded, so the argument of BX-19 and (27)
+applies to f(w)=F_q(s(w)). For irrational alpha repeat (33).
+In the use of Harman, each additive progression projection has
+cost at most phi(B^j) times the common exponential-sum bound.
+Summing costs against w_j is finite and uniform. The remaining
+estimates use only boundedness of W_B and the same compensation.
+This gives the blank blocks and the forward direction.
+
+For rational alpha use (38), whose limit is nonzero. By Cauchy's
+coefficient bound on the disk |s-2|<=1+eta/2 the maximum of
+|F_q| there is at least (|C_B(alpha)|/2) (1+eta/2)^n for all
+large q. The disk maps inside |w|<=R_0 because w=(s-2)/(s+1).
+By (27), for m_q^*<=M this forces
+  m_q^* log(16r/(r-R_0)) >= n log(1+eta/2)-log W_q-O(1).
+Divide by log q, then let c increase to 1/d. The remaining indices
+m_q^*>M satisfy (41) trivially. Positivity follows from
+log(1+eta/2)>=eta/(2+eta)>eta/3. This proves (40)--(41).
+
+The same proof at W=1, A=8, r=7/8 and interior radius 3/4 uses
+the disk |s-2|<=9/7. It gives the stronger sufficient exclusion
+  liminf m_q^*/log q < log(9/7)/(d log 112) -> alpha irrational,  (42)
+with m_q^* recomputed at those settings. For d=9 this constant is
+0.0059179468... . The fixed-threshold assertion (42) is one-way.
+The exact two-way assertion (40) uses the different growing threshold.
+The moving Taylor argument gives (42) for an individual fixed L
+as well when c_L(alpha) is nonzero, strengthening (30) in that case.
+
+Specialization with no CX. Use d=9, B=6, P(p)=p^8(p-1) and the
+rational rule of BX-22 for zeta(7). Each test uses only q, finite
+prime sums, rational arithmetic and certified elementary function
+approximations. The equality in (40) at this specified phase is
+unproved. There is no inference of irrationality from finitely many
+blank words, from a small nonzero coefficient, or from the labels.
+
+Connection to the spectral profile under D. In (37) take A=2 and
+s=s_d. Extend (22) as a finite formula even for B^j>=q. Then (37)
+equals the sum of (22) with weights w_j over ALL j, since
+the compensation has total weight one. The terms with B^j>=q
+contribute O_d(q^(-5) q^(2*4^(-d)) log q) by the geometric tail of
+w_j phi(B^j), so after normalization they are negligible. Thus the
+right side of (24) is exactly |C_B(alpha)|, the modulus of the
+unconditional arithmetic limit (38). This connection to the actual
+critical-line resolvents uses D. It does not show vanishing.
+
+Scope of the reduction. BX-20 still treats every k,L on every compact
+of Omega and keeps the original unweighted GGDMRH definition.
+BX-23--24 treat just the downstream arithmetic question, in particular
+zeta(7). A single combined weight could conceal cancellations between
+different analytic responses away from the limit computed in (38).
+No converse to the full GGDMRH construction is inferred.
+
+14. STATUS REGISTER
 ===================
-AX-01--04  Classical inputs with conditional uses indicated explicitly.
+AX-01--05  Classical inputs with conditional uses indicated explicitly.
 CX-D       Standard Dirichlet GRH, a conjecture. Supplied by the
            selected URH through BX-01. No additional RH is needed
            for the proved implications.
@@ -615,10 +1231,18 @@ BX-01--11  Paper derivations retained. BX-04, BX-07, BX-08 and the
 BX-12--13  Comparisons under named conjectures only, outside (T).
 BX-14      Abstract obstruction for the stated progression tests.
            No counterexample for actual Dirichlet L-functions.
+BX-15      Local complete means and the minimal set of prime divisors.
+BX-16--18  Bounds and all-prime profile for the primitive Dirichlet family
+           under D, including the weighted specialization.
+BX-19      Finite ternary test and interior bound, no CX.
+BX-20      Equivalence (29) for the full GGDMRH construction under D.
+BX-21--24  Arithmetic sign bounds and one-word equivalence, no CX.
+           The inequalities at the specified phases remain unproved.
 WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
       For every k>=1 and L>=2 supply one admissible sequence before
       all compact subsets of Re s>1/2, with D03--D05. This is the
-      same WX as in GGDMRH_CONSTRUCTION_B-TIER.txt. A derivation of
+      same WX as in GGDMRH_CONSTRUCTION_B-TIER.txt. Under CX-D,
+      the sequence selection in (29) is equivalent. A derivation of
       (C4) from eligible literature inputs would suffice. Other routes
       giving the sequence directly are equally valid. Neither the
       stronger density-one conclusion nor a proof of (C4) is required
