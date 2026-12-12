@@ -39,7 +39,7 @@ private theorem emCoeff_monomial (c : ℂ) (m n : ℕ) :
   by_cases h : n = m
   · subst n
     have hf : (m.factorial : ℂ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero m
-    simp only [if_pos (rfl : m = m)]
+    simp only [↓reduceIte]
     rw [mul_left_comm, inv_mul_cancel₀ hf, mul_one]
   · simp [h]
 

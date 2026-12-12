@@ -1,6 +1,6 @@
 import BKQRH_OZI.Spine.VonMangoldt
 import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.EMIdentity
-import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DiskFinite
+import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DiskAlgebraic
 import BKQRH_OZI.Spine.Apery
 import BKQRH_OZI.Spine.Density
 import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZIImplication
@@ -66,5 +66,11 @@ theorem bkqrh_implies_ozi_from_finite_tests
     (hw : MangoldtPolynomialWeyl) (ht : FiniteDiskTests) :
     CX_BKQRH → OZI :=
   bkqrh_implies_ozi_from_weyl_and_samples hw (sampleAccuracy_of_finite ht)
+
+/-- The remaining disk tests evaluate only finite rational expressions. -/
+theorem bkqrh_implies_ozi_from_rational_tests
+    (hw : MangoldtPolynomialWeyl) (ht : AlgebraicDiskTests) :
+    CX_BKQRH → OZI :=
+  bkqrh_implies_ozi_from_finite_tests hw (finiteDiskTests_of_algebraic ht)
 
 end BKQ

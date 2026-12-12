@@ -2,8 +2,10 @@
 
 Lean 4.33.0 source draft 0.4.0, 12 December 2026. Prepared for a native Leaner-03 work check.
 [Leaner-03 passed the native reduction at ba43a6e8](https://github.com/randogelist/test/actions/runs/48983811539/job/150662617277).
-That work check covers the earlier source with explicit Euler–Maclaurin
-input. It does not certify the full implication or later changes.
+[Leaner-03 passed the integral proof at 2532c029](https://github.com/randogelist/test/actions/runs/48984393555/job/150664452200).
+The latter work check covers `bkqrh_implies_ozi_from_weyl_and_samples`.
+It leaves the prime cancellation and Taylor accuracy arguments explicit.
+Neither work check certifies the full implication or later changes.
 
 ## Forward target
 
@@ -133,6 +135,24 @@ leaves just finite arithmetic and evaluations of log and exp.
 An independent 55-digit interval computation gave maximum discrepancies
 below 1.37·10⁻⁹ and 1.04·10⁻⁹ for the two tables. The required upper bound
 is 10⁻⁶. This numerical check does not supply a proof of `FiniteDiskTests`.
+
+### Reduction to rational arithmetic
+
+The candidate `bkqrh_implies_ozi_from_rational_tests` replaces
+`FiniteDiskTests` by [AlgebraicDiskTests](BKQRH_ODD_ZETA_IRRATIONALITY/Spine/DiskAlgebraic.lean).
+The remaining comparisons are Euclidean norms of pairs of rational numbers
+against 1/2000000. Squaring both sides suffices. For each k from 1 to 16,
+factor out a power of 2 to put y in [1,2]. The series argument (y−1)/(y+1)
+is then at most 1/3. Use 40 terms for the logarithm and 37 terms for the
+exponential scaled by 1/64, followed by raising to power 64. Bounding
+the derivatives of the bracket by 4 and using 4^n ≤ 11 n! for n ≤ 12
+limits the total error per coefficient to 10⁻⁸.
+
+[The independent integer check](scripts/check_disk_rationals.py) uses
+complex disks with centers and error radii scaled by 10⁴⁰. All 26
+comparisons passed. The two maximum absolute errors were bounded by
+1365·10⁻¹² and 1036·10⁻¹². This script uses no transcendental functions.
+Its output does not discharge the Lean proof obligation.
 
 ## Native source configuration
 

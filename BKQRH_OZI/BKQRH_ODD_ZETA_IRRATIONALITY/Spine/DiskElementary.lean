@@ -20,8 +20,9 @@ theorem emPower_deriv (a : ℂ) (k n : ℕ) :
     unfold emPower
     congr 1
     ring
-  rw [iteratedDeriv_comp_const_add n (emPower k) a, add_zero, he,
-    iteratedDeriv_cexp_const_mul]
+  rw [iteratedDeriv_comp_const_add n (emPower k) a]
+  change iteratedDeriv n (emPower k) (a + 0) = _
+  rw [add_zero, he, iteratedDeriv_cexp_const_mul]
 
 /-- On a neighborhood avoiding zero, the induction hypothesis supplies
 the quotient whose derivative gives the next order. -/
