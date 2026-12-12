@@ -122,9 +122,11 @@ theorem cpNonprimeWeight_summable (δ : ℝ) (hδ : 1 / 2 < δ) :
       F' ∘ Prod.map _root_.id (· + 1) := by
     funext pk
     rfl
+  have hshift' : Summable (F' ∘ Prod.map _root_.id (· + 1)) := by
+    rw [← hF1]
+    exact hshift
   have hF : Summable F' := by
-    refine (Function.Injective.summable_iff ?_ fun u hu => ?_).mp
-      (hF1 ▸ hshift)
+    refine (Function.Injective.summable_iff ?_ fun u hu => ?_).mp hshift'
     · exact Function.Injective.prodMap (fun ⦃a b⦄ h => h) (add_left_injective 1)
     · simp only [Set.range_prodMap, Set.range_id, Set.mem_prod, Set.mem_univ,
         Set.mem_range, Nat.exists_add_one_eq, true_and, not_lt, nonpos_iff_eq_zero] at hu

@@ -56,7 +56,7 @@ theorem kingsJoined_conductor {L q : ℕ} [NeZero L] [NeZero q]
 private theorem changeLevel_eval_nat {m d : ℕ} (χ : DirichletCharacter ℂ d)
     (hd : d ∣ m) (n : ℕ) (hn : n.Coprime m) :
     (DirichletCharacter.changeLevel hd χ) (n : ZMod m) = χ (n : ZMod d) := by
-  simpa only [ZMod.coe_unitOfCoprime, ZMod.cast_natCast] using
+  simpa only [ZMod.coe_unitOfCoprime, ZMod.cast_natCast (R := ZMod d) hd] using
     DirichletCharacter.changeLevel_eq_cast_of_dvd χ hd (ZMod.unitOfCoprime n hn)
 
 theorem primitive_eval_nat_of_coprime {m : ℕ}

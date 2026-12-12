@@ -512,5 +512,25 @@ verification risk is elaboration/kernel correctness of the prepared
 sources and their actual transitive dependency axiom readout.
 The B-Tier derivation and active mathematical WX count are unchanged.
 
+
+14. FINAL PRE-SUBMISSION STATIC REVIEW
+---------------------------------------
+Exact prior revision e4615aa694bc3e4270d0f8bda1df47244cef5047.
+The final review checked the pinned source APIs and preserved the
+literal FULL_AHVR -> GDMRHComparisonProviderSeven theorem signature.
+Three proof-body adjustments explicitly supply the ZMod cast divisor,
+the prime-power reindexing HasSum/Summable carrier, and the actual
+centered response equality with its local conductor instance.
+The existing Poisson HasSum.congr_fun orientation matches the pinned
+source and has not been reversed. No additional mathematical CX.
+The user has now authorized native verification of GDMRHCP on Worker 1.
+The initial native work check will use the fresh immutable request
+zeta7-gdmrh-cp-20261212-e01-r12 and the exact published source revision.
+This entry records authorization and prepared source, not a publication
+acknowledgment or a native execution result. r10 and r11 remain separate
+historical requests with unresolved terminal receipts. No state polling.
+A native work pass and matching axiom audits are required before any
+formal closure signal; final certification remains separate.
+
 Remaining WX endpoints: 0
 A-Tierability ready

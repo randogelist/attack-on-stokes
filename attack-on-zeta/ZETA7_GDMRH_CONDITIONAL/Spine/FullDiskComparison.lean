@@ -206,8 +206,12 @@ theorem cpCharacterZeroSum_euler (hA : AHVR.ArithmeticHilbertVectorResolvent)
   classical
   letI : NeZero χ.conductor := ⟨χ.conductor_ne_zero⟩
   have hr : s ∈ rightDomain := by change (1 / 2 : ℝ) < s.re; linarith
-  rw [cpCharacterZeroSum_eq_response hA χ s hr]
-  dsimp only
+  have hcenter :
+      cpCharacterZeroSum χ s =
+        actualCompletedResponse χ.primitiveCharacter s -
+          actualCompletedResponse χ.primitiveCharacter 2 :=
+    cpCharacterZeroSum_eq_response hA χ s hr
+  rw [hcenter]
   unfold actualCompletedResponse
   rw [primitiveEulerResponse_eq_negMangoldt χ.primitiveCharacter
         χ.primitiveCharacter_isPrimitive hs,

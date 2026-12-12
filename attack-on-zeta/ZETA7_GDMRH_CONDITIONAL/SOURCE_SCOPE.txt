@@ -473,3 +473,26 @@ the carrier. Completion equality is proved branchwise. These are source
 review changes, not compiler diagnostics. The exact FULL_AHVR signature,
 paper derivation and hypotheses remain unchanged. No execution, submission,
 global axiom declaration, proof promotion, workflow-pin or cache change.
+
+LEANX FINAL PRE-SUBMISSION STATIC REVIEW
+---------------------------------------
+Operator requested a final source review followed by native submission.
+Reviewed the exact root, literal AHVR witness and completion transports,
+pinned Mathlib433 source interfaces, conductor support, positive Poisson
+fiber grouping and the full complex prime-correction summability chain.
+The pinned HasSum.congr_fun convention is new summand = old summand;
+the existing Poisson congruence directions are retained. The separate
+Summable.congr convention is old summand = new summand.
+Made the ZMod cast's divisor/target ring explicit; separated the
+prime-power reindexing summability step from dependent substitution;
+replaced a redundant reduction of the local conductor instance by an
+explicit centered-response equality. No mathematical statement or
+hypothesis changed. Existing real-axis modules, r7 evidence, r10 and
+r11 immutable submissions are preserved. No new research axiom or
+intentional proof placeholder. This remains source-level review, not
+Lean elaboration or kernel evidence.
+Authorized next work-check binding: Worker leaner-e-01, package
+attack-on-zeta, target +ZETA7_GDMRH_CONDITIONAL.GDMRHCP:leanArts.
+Use the ordinary private Test scheduler and an immutable fresh request.
+No local Lean, GitHub-hosted Lean, Netcup, explicit hashing, workflow
+pin adoption, cancellation, restart, or CI/GitHub state polling.
