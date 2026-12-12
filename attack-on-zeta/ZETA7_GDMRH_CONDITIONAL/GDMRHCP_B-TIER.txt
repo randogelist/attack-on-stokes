@@ -568,5 +568,46 @@ r13 is a fresh corrected-source work check of the same target on
 the same operator-assigned native Worker 1. This note does not assert
 that r13 has been submitted, picked up, or passed.
 
+
+16. NATIVE r13 RESULT AND REPAIR
+
+r13 NATIVE RECEIPT / r14 DIAGNOSTIC REPAIR
+-----------------------------------------
+Request zeta7-gdmrh-cp-20261212-e01-r13
+Source cb72fccc76514866d77cdf07575e417959b896e2
+Publication acknowledgment 52444f483cf10f775e261daea064c9a31c16c089
+Worker leaner-e-01, run 48940637820, attempt 1
+Target +ZETA7_GDMRH_CONDITIONAL.GDMRHCP:leanArts
+FINISHED exit_code=1, phase=build, 2026-12-12T06:17:51.325043+00:00.
+Evidence: operator-pasted native terminal record and exact diagnostic
+extract. The build reached PrimitiveParityCore, AHVRPoisson and
+ComplexPrimeCorrection, i.e. advanced beyond the previous failing
+imports. No complete matching clean axiom audit was supplied for
+PrimitiveCharacterCore or PoissonCentered, so no closure signal.
+
+Primary diagnostics:
+PrimitiveParityCore 79:36 unknown Nat.mul_eq_one, residual goal at
+74:64. Replace by the two explicit divisor-of-one arguments and
+the typed conductor-one equivalences.
+AHVRPoisson 135:47 invalid analyticAt on pointwise differentiability.
+Use the pinned analyticOrderAt_eq_top_iff_eq_zero theorem with the
+global Differentiable.analyticAt theorem; evaluate a hypothetical
+identically zero completion at the nonvanishing anchor 2.
+ComplexPrimeCorrection 100:4 inferred Nat x Nat instead of
+Nat.Primes x Nat. Explicit summable_prod_of_nonneg function type,
+two separately typed convergence proofs. 81:0 deterministic whnf
+timeout; local maxHeartbeats=1500000 for this theorem only.
+384:51 finite-support sum simplification lost the membership premise.
+Use sum_congr with actual membership and a constant-sum calculation.
+The unknown cpNonprimeWeight_summable kernel errors at 251:8 and
+372:8 are downstream consequences of the earlier failed declaration.
+The unused hM linter warning is not a build error; prefix its name.
+
+All theorem signatures, the literal FULL_AHVR input, paper proof,
+verified historical evidence and previous immutable requests preserved.
+No research axiom or proof placeholder added. r14 candidate is not
+verified; native check still required. No local execution, cache reset,
+pin change, CI/GitHub state polling, cancellation or restart.
+
 Remaining WX endpoints: 0
 A-Tierability ready

@@ -81,6 +81,7 @@ private theorem cp_primePower_weight (p : Nat.Primes) (k : ℕ) (δ : ℝ) :
 /-- The nonprime Mangoldt majorant on the full half-plane, extending
 Mathlib's residueClass nonprime summability argument at exponent 1.
 The prime-power equivalence and zero first layer are exact. -/
+set_option maxHeartbeats 1500000 in
 theorem cpNonprimeWeight_summable (δ : ℝ) (hδ : 1 / 2 < δ) :
     Summable (cpNonprimeWeight δ) := by
   let r : ℝ := (2 : ℝ) ^ (-δ)
@@ -97,12 +98,17 @@ theorem cpNonprimeWeight_summable (δ : ℝ) (hδ : 1 / 2 < δ) :
     summable_geometric_of_lt_one hr0 hr1
   have hm : Summable (fun pk : Nat.Primes × ℕ =>
       cpMangoldtWeight (pk.1 : ℕ) (2 * δ) * r ^ pk.2) := by
-    apply (summable_prod_of_nonneg
+    refine (summable_prod_of_nonneg
+      (f := fun pk : Nat.Primes × ℕ =>
+        cpMangoldtWeight (pk.1 : ℕ) (2 * δ) * r ^ pk.2)
       (fun pk => mul_nonneg (cpMangoldtWeight_nonneg (pk.1 : ℕ) (2 * δ))
-        (pow_nonneg hr0 pk.2))).mpr
-    refine ⟨fun p => hg.mul_left (cpMangoldtWeight (p : ℕ) (2 * δ)), ?_⟩
-    simp_rw [tsum_mul_left]
-    exact hbase.mul_right (∑' k : ℕ, r ^ k)
+        (pow_nonneg hr0 pk.2))).mpr ⟨?_, ?_⟩
+    · intro p
+      exact hg.mul_left (cpMangoldtWeight (p : ℕ) (2 * δ))
+    · change Summable (fun p : Nat.Primes =>
+        ∑' k : ℕ, cpMangoldtWeight (p : ℕ) (2 * δ) * r ^ k)
+      simp_rw [tsum_mul_left]
+      exact hbase.mul_right (∑' k : ℕ, r ^ k)
   have hshift : Summable (fun pk : Nat.Primes × ℕ =>
       cpNonprimeWeight δ ((pk.1 : ℕ) ^ (pk.2 + 2))) := by
     apply hm.of_nonneg_of_le (fun pk => cpNonprimeWeight_nonneg δ _)
@@ -383,7 +389,12 @@ theorem cpCorrection_norm_le {L q : ℕ} [NeZero L] [NeZero q] [Fact q.Prime]
   have he : (∑' n : ℕ, if n ∈ (L * q).primeFactors then (2 / δ : ℝ) else 0) =
       ((L * q).primeFactors.card : ℝ) * (2 / δ) := by
     rw [tsum_eq_sum (s := (L * q).primeFactors) (fun n hn => if_neg hn)]
-    simp [nsmul_eq_mul]
+    calc
+      _ = ∑ n ∈ (L * q).primeFactors, (2 / δ : ℝ) := by
+        apply Finset.sum_congr rfl
+        intro n hn
+        exact if_pos hn
+      _ = _ := by simp only [Finset.sum_const, nsmul_eq_mul]
   have hp : q.Prime := Fact.out
   have hn : (L * q).primeFactors.card ≤ L.primeFactors.card + 1 := by
     rw [Nat.primeFactors_mul (NeZero.ne L) (NeZero.ne q), hp.primeFactors]
@@ -400,7 +411,7 @@ theorem cpCorrection_norm_le {L q : ℕ} [NeZero L] [NeZero q] [Fact q.Prime]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast hn) (by positivity)
 
 private theorem cp_LSeries_norm_bound {c : ℕ → ℂ} {M : ℝ}
-    (hM : 0 ≤ M) (hc : ∀ n : ℕ, ‖c n‖ ≤ M * ArithmeticFunction.vonMangoldt n)
+    (_hM : 0 ≤ M) (hc : ∀ n : ℕ, ‖c n‖ ≤ M * ArithmeticFunction.vonMangoldt n)
     {s : ℂ} (hs : 1 < s.re) :
     LSeriesSummable c s ∧ ‖LSeries c s‖ ≤ M * ∑' n, cpMangoldtWeight n s.re := by
   have hb := (cpMangoldtWeight_summable s.re hs).mul_left M

@@ -76,7 +76,15 @@ theorem kingsJoined_conductor_one_iff {L q : ℕ} [NeZero L] [NeZero q]
     DirichletCharacter.eq_one_iff_conductor_eq_one
   have hψ : ψ = 1 ↔ ψ.conductor = 1 :=
     DirichletCharacter.eq_one_iff_conductor_eq_one
-  rw [kingsJoined_conductor η ψ hc, Nat.mul_eq_one, ← hη, ← hψ]
+  rw [kingsJoined_conductor η ψ hc]
+  constructor
+  · intro h
+    have hηd : η.conductor ∣ 1 := ⟨ψ.conductor, h.symm⟩
+    have hψd : ψ.conductor ∣ 1 :=
+      ⟨η.conductor, h.symm.trans (Nat.mul_comm _ _)⟩
+    exact ⟨hη.mpr (Nat.dvd_one.mp hηd), hψ.mpr (Nat.dvd_one.mp hψd)⟩
+  · rintro ⟨hη1, hψ1⟩
+    rw [hη.mp hη1, hψ.mp hψ1, Nat.one_mul]
 
 theorem weightedPrincipalCoefficient {L q : ℕ} [NeZero L] [NeZero q]
     (hc : L.Coprime q) (a : ZMod q) :
