@@ -1,0 +1,1668 @@
+KGRH_GENERALIZED_PROPERTIES_B-TIER.txt
+============================================================
+Project: KGRH / KINGS_GENERALIZED_RH
+Scope: GP × KGRH × scalar EMPORER; notable identities from §§1–124 plus BX31–46
+Mode: B_TIER | Branch: none (standalone local dossier)
+Date: 2026-12-12
+
+EVIDENCE AND SCOPE
+------------------
+This is a consolidated, corrected on-paper dossier. No new project goal is
+selected. No repository write, provider-pin adoption, remote compilation,
+Lean execution, kernel check, or final certification has occurred. The pinned
+provider workflow and CI were not independently read for this local export.
+No claim of literature novelty is made; live literature verification was
+unavailable. The file is not a Lean proof or an assertion of odd-zeta
+irrationality.
+
+BX = on-paper derivation supplied below, awaiting Lean verification.
+CX = explicitly scoped conjectural or additional hypothesis.
+WX = unresolved endpoint family, with a precise scope below.
+AX = usable A-Tierable endpoint identity from the project. No separately
+verified/imported AX is asserted here. BX identities are candidates for AX use;
+their labels do not establish formal verification. REF denotes a standard
+external theorem used on paper, not a newly proved project endpoint.
+
+The original KGRH specialization is retained. The generalized family, joint
+GP receivers, EMPORER coordinates and finite-prime spectral models are
+extensions or equivalent readouts only where a proof below establishes it.
+
+NOTATION
+--------
+e(x) = exp(2πix); T = R/Z; all Haar measures normalized.
+k,L ∈ N_{>=1}; h ∈ Z\{0}; p always prime; σ = Re s.
+Q_k(x) = x^(3k-1)(x-1) = x^(3k) - x^(3k-1); d = 3k.
+φ = Euler totient; μ = Möbius function; [L,M] = lcm(L,M).
+θ_L(X) = Σ_{p≤X, p≡1 mod L} log p.
+α_k = ζ(2k+1) in the GP specialization; otherwise α or α_k is a free real.
+H = {s ∈ C : Re s > 1/2}. Inner products linear in first variable.
+Sobolev convention: ||f||_{H^t(T)}² = Σ_n (1+n²)^t |f̂(n)|².
+Fourier convention: f̂(n) = ∫ f(x)e(-nx) dx.
+SOT = strong operator topology; S_2 = Hilbert–Schmidt class.
+All finite-prime GP matrices use rows indexed by primes, columns by grades.
+The superscripts [r] denote (-∂_s)^r, not ordinary derivatives.
+
+EXTERNAL THEOREM DEPENDENCIES (NOT CX)
+--------------------------------------
+REF01  PNT in fixed arithmetic progressions: θ(x;q,a) ~ x/φ(q) for
+       gcd(a,q)=1. Dirichlet's theorem is sufficient for gcd arguments.
+REF02  Polynomial equidistribution along primes: if a real polynomial has
+       an irrational nonconstant coefficient, its normalized exponential
+       prime sums vanish, also on each fixed reduced arithmetic progression.
+       Log-weighted version follows by partial summation. This is the
+       classical Vinogradov-type prime polynomial equidistribution theorem.
+       When higher coefficients are rational, split into residue classes
+       clearing their denominators. No uniformity in the polynomial or
+       modulus, no square-root bound, and no new RH claim is invoked.
+REF03  Fourier/character orthogonality, Weyl criterion, Baire category,
+       Tonelli/dominated convergence, Rademacher–Menshov maximal inequality.
+REF04  Basic holomorphic theory: primitives on a simply connected domain,
+       locally uniform convergence, submean bounds, Montel and identity
+       theorem, Mellin inversion and contour displacement with growth bounds.
+REF05  Dirichlet character decomposition, Euler products and logarithmic
+       derivatives; nonvanishing on Re s=1 (classical). GRH is CX01 only.
+REF06  Hermite/Schwartz coefficient characterization, Sobolev theory,
+       spectral theorem, Poisson summation, Pontryagin duality, Smith normal
+       form, Vandermonde determinant, finite-dimensional Haar theory.
+REF07  Standard gamma, digamma, Laguerre, Mellin and modified Bessel
+       identities, including I_n series and K_ν integral representation.
+These are named dependencies with the scope needed here; their primary-source
+bibliographic and Lean-library audits have not been performed.
+
+EXPLICIT ADDITIONAL INPUTS
+-------------------------
+CX01 DIRICHLET_GRH(M): all nontrivial zeros of primitive Dirichlet L-functions
+     of conductor dividing M (including ζ for conductor 1) have Re s=1/2.
+     Used only in BX03's rational fixed-modulus classification.
+CX02 KGRH_ALL_HARMONICS(k,L,α): strong KGRH for every h≠0 at the fixed
+     k,L,α. Used only in BX04's deeper prime-power tail continuation.
+CX03 KGRH_WITH_GROWTH(k,L,h,α): D_h continues holomorphically to H and has
+     polynomial growth in |Im s| on every closed vertical substrip of H.
+     Used only in BX11's reverse boundary-trace implication.
+CX04 FINITE_GP_DIOPHANTINE(N,τ): ∃c>0 ∀k≤N ∀m∈Z\{0},
+     ||m α_k||_{R/Z} ≥ c |m|^(-τ). Used for the quantitative upper bounds
+     in BX20, BX25 and BX28. The equivalences themselves are unconditional
+     logical statements. CX04 already implies irrationality; it is not an
+     independent proof of irrationality for GP values.
+No Universal Dedekind RH, 2RH, GDMRH, Montgomery or independent RR axiom
+is assumed in the unconditional identities. No implication from such an
+input to KGRH is claimed here. The positive resolvent is constructed directly.
+
+ENDPOINT INDEX
+--------------
+BX01  KGRH_LOGARITHMIC_EULER_EQUIVALENCE                 unconditional
+BX02  KGRH_RATIONAL_OBSTRUCTION_WEAK_EQUIVALENCE         unconditional
+BX03  KGRH_RATIONAL_CLASSIFICATION                     CX01
+BX04  KGRH_HARMONIC_MOBIUS_CONTINUATION                  identity uncond.; extension CX02
+BX05  KGRH_METRIC_CATEGORY_DICHOTOMY                     unconditional
+BX06  KGRH_FINITE_RESONANCE_CRITICAL_GAMMA_KERNEL         unconditional
+BX07  KGRH_PRIMITIVE_CONDUCTOR_CRITICAL_ISOMETRY          unconditional
+BX08  KGRH_LOG_SHELL_SPECTRAL_RESOLUTION                  unconditional
+BX09  GP_NORMALIZED_STIELTJES_DILATION_REALIZATION      unconditional
+BX10  KGRH_SOBOLEV_ENTIRE_DISTRIBUTIONAL_EXTENSION        unconditional
+BX11  KGRH_GP_BOUNDARY_TRACE_CRITERION                   sufficient uncond.; reverse CX03
+BX12  GP_EMPORER_TORUS_DISTRIBUTION_EQUIVALENCE           unconditional
+BX13  GP_EMPORER_DILATION_OPERATOR_DICHOTOMY              unconditional
+BX14  GP_PROFINITE_TORUS_DECOMPOSITION                   unconditional
+BX15  GP_KGRH_ARITHMETIC_RESIDUE_PROJECTOR                unconditional
+BX16  GP_KGRH_EXACT_SMITH_CONDUCTOR                      unconditional
+BX17  GP_EMPORER_HEAT_TRACE_SPECTRAL_DIMENSION            unconditional
+BX18  GP_EXACT_VANDERMONDE_FINITE_GENERATION              unconditional
+BX19  GP_FINITE_CONVOLUTION_HEAT_CLOSURE                  unconditional
+BX20  GP_DIOPHANTINE_HEAT_COHOMOLOGICAL_EQUIVALENCE        unconditional iff; bounds CX04
+BX21  GP_NORMALIZED_SPECTRAL_DISTRIBUTION                 unconditional
+BX22  GP_BESSEL_MINIMALITY_IDENTITY                       unconditional
+BX23  GP_EMPORER_THETA_BESSEL_POSITIVE_MEASURE             unconditional
+BX24  GP_HERGLOTZ_POSITIVE_OPERATOR_CLOSURE               unconditional
+BX25  GP_SHARP_THETA_BESSEL_DECAY_EQUIVALENCE              unconditional iff; bounds CX04
+BX26  GP_RESOLVENT_SPECTRAL_CLASSIFICATION                unconditional
+BX27  GP_INVERSE_MOMENT_CRITICAL_EXPONENT                 unconditional under stated irrational scope
+BX28  GP_GEVREY_IRRATIONALITY_IDENTITY                    unconditional under stated irrational scope
+BX29  GP_RATIONAL_ATOM_FACTORIAL_SCALE                   unconditional
+BX30  GP_TOPOLOGICAL_CONTINUITY_FINITE_SCALE_STABILITY     unconditional
+BX31  KGRH_GP_DIFFERENTIAL_SHIFT_ALGEBRA                  unconditional
+BX32  KGRH_EXACT_FRACTIONAL_INCREMENT                   unconditional
+BX33  KGRH_EXCEPTIONAL_HAUSDORFF_BOUND                    unconditional
+BX34  KGRH_RATIONAL_SHADOWING_GAMMA_LIMIT                  unconditional
+BX35  KGRH_ARBITRARILY_SLOW_WEAK_CANCELLATION              unconditional
+BX36  KGRH_LOCAL_GLOBAL_RESIDUE_FACTORIZATION             unconditional
+BX37  KGRH_EXACT_LOCAL_STATIONARY_PHASE                   unconditional
+BX38  KGRH_BAD_PRIME_SUPPORT_REDUCTION                    unconditional iff; strong rational class CX01
+BX39  KGRH_FINITE_TEST_OBSTRUCTION                       weak uncond.; strong CX01
+BX40  GP_KGRH_EXACT_PRIME_POWER_COLLISION_COUNT            unconditional
+BX41  GP_LOCAL_QUADRATIC_NORMAL_FORM                    unconditional
+BX42  GP_EXACT_LOCAL_FIBER_DISTRIBUTION                 unconditional
+BX43  GP_HIGHER_COLLISION_MOMENT_IDENTITY               unconditional
+BX44  GP_PADIC_PUSHFORWARD_CRITICAL_INTEGRABILITY       unconditional
+BX45  GP_PADIC_FOURIER_CRITICAL_INDEX                   unconditional
+BX46  KGRH_OPTIMAL_BOUNDED_DENOMINATOR_TEST              weak uncond.; strong CX01
+
+WX01 [OPEN]  Pointwise canonical strong KGRH for the actual odd-zeta values.
+WX02 [OPEN]  GP zero-mass / universal odd-zeta irrationality specialization.
+WX03 [OPEN]  Finite irrationality exponents for all actual odd-zeta values.
+The WX endpoints are distinct strengths, not independent gaps. WX01 implies
+WX02; WX03 implies WX02. Neither WX01 nor WX03 is derived from WX02 here.
+A genuine pointwise functional equation/completion is an exploratory question,
+not a formulated theorem endpoint in this dossier. Its covariance gamma factor
+is already indexed under BX06/BX08. No invented functional equation is assumed.
+
+============================================================
+I. ANALYTIC KGRH AND CRITICAL COVARIANCE
+============================================================
+
+BX01  KGRH_LOGARITHMIC_EULER_EQUIVALENCE
+--------------------------------------
+For Re s>1 define
+ F_{k,L,h}(s;α) = φ(L) Σ_{p≡1 mod L} p^(-s)e(hαQ_k(p)),
+ D_{k,L,h}(s;α) = φ(L) Σ_{p≡1 mod L} (log p)p^(-s)e(hαQ_k(p)),
+ Z_{k,L,h}(s;α) = exp(F_{k,L,h}(s;α)),
+ E_{k,L,h}(s;α) = Π_{p≡1 mod L}(1-e(hαQ_k(p))p^(-s))^(-φ(L)).
+
+Canonical strong KGRH is the statement for α=ζ(2k+1), h=1 (with the
+required progression moduli): Z has a holomorphic zero-free extension to H.
+
+Identity: D=-F'=-Z'/Z.
+ E = Z exp(R_2),
+ R_2(s)=Σ_{m≥2} F_{k,L,mh}(ms;α)/m.
+
+R_2 is normally convergent on H by absolute comparison with prime powers.
+A holomorphic D on H has a primitive -F, with the additive constant matched
+on Re s>1; exponentiate. A zero-free Z on H has a holomorphic logarithm
+matched on Re s>1, since H is simply connected. Therefore
+ [Z holomorphic and zero-free on H]
+  ⇔ [D holomorphic on H] ⇔ [F holomorphic on H]
+  ⇔ [E holomorphic and zero-free on H].
+The threshold 1/2 is intrinsic to the unconditionally convergent prime-power
+correction, not evidence for a classical functional equation.
+
+BX02  KGRH_RATIONAL_OBSTRUCTION_WEAK_EQUIVALENCE
+------------------------------------------------
+Let α=a/q in lowest terms, M=[q,L]. Put
+ C_{k,L,h}(a/q)=φ(L)/φ(M) Σ_{u∈(Z/MZ)^×,u≡1 mod L} e(haQ_k(u)/q).
+Then REF01 and partial summation give
+ lim_{σ↓1}(σ-1)D(σ;a/q) = C_{k,L,h}(a/q).
+In detail A(x)=φ(L)Σ_{p≤x,p≡1 mod L}log p e(hαQ_k(p))=C x+o(x);
+D(s)=s∫_1^∞ A(x)x^(-s-1)dx. A finite set of exceptional primes is entire.
+If q|L or q|h, C=1, since Q_k(p) is divisible by p-1.
+Thus strong KGRH fails in either case. For irrational α, REF02 gives A=o(x)
+for every fixed L,h, and hence a zero Abel residue at s=1.
+
+Exact equivalences for every real α and fixed k:
+ α∉Q ⇔ ∀L lim_{σ↓1}(σ-1)D_{k,L,1}(σ;α)=0
+     ⇔ ∀J ∃j≥J lim_{σ↓1}(σ-1)D_{k,j!,1}(σ;α)=0
+     ⇔ ∀h≥1 lim_{σ↓1}(σ-1)D_{k,1,h}(σ;α)=0.
+Strong KGRH on either cofinal family is sufficient but not necessary.
+
+BX03  KGRH_RATIONAL_CLASSIFICATION  [CX01]
+-----------------------------------------
+Expand the function u↦φ(L)1_{u≡1 mod L}e(haQ_k(u)/q) in characters of
+(Z/MZ)^×. Its principal coefficient is C. On Re s>1, each corresponding
+prime log-weighted sum equals -L'/L(s,χ) minus the prime powers m≥2, plus
+at most finitely many local corrections. The power correction is holomorphic
+on H. Under CX01 all nonprincipal log derivatives are holomorphic on H;
+the principal one has only the simple pole +1/(s-1). Imprimitive local
+Euler factors are nonzero on H. Hence
+ D(s;a/q) = C/(s-1) + H_0(s),  H_0∈O(H),
+ KGRH(k,L,h;a/q) ⇔ C=0.
+This classification does not establish any specified irrational phase.
+
+BX04  KGRH_HARMONIC_MOBIUS_CONTINUATION
+--------------------------------------
+On Re s>1 (normal Euler logarithm),
+ log E_h(s) = Σ_{m≥1} F_{mh}(ms)/m,
+ F_h(s) = Σ_{m≥1} μ(m)log E_{mh}(ms)/m.
+The latter follows by rearrangement and Σ_{m|n}μ(m)=1_{n=1}.
+F_h(s;α)=F_1(s;hα), F_h(s;α+1/L)=F_h(s;α),
+conjugate F_h(s;α)=F_{-h}(conjugate s;α). These also hold for Z and D.
+
+Under CX02 the tail R_r(s)=Σ_{m≥r} F_{mh}(ms)/m extends to Re s>1/(2r).
+Proof: finitely many m from r through 2r-1 use KGRH; the remaining
+m≥2r converge normally by absolute estimates. In particular E/Z extends
+zero-free to Re s>1/4. The statement concerns the multiplicative correction;
+no continuation of Z itself beyond H is implied.
+
+BX05  KGRH_METRIC_CATEGORY_DICHOTOMY  (!!)
+----------------------------------------
+Fix k,L,h. For each dyadic block p∈[2^j,2^(j+1)), Fourier orthogonality gives
+ ∫_0^1 |φ(L)Σ p^(-s)e(hαQ_k(p))|² dα
+    = φ(L)² Σ p^(-2σ) ≪_L 2^(-j(2σ-1)).
+For a compact K⊂H choose a slightly larger compact neighborhood with
+Re s≥a>1/2. The holomorphic submean inequality and Cauchy–Schwarz bound
+∫ sup_K |block| ≪_K 2^(-j(a-1/2)). Tonelli implies local uniform dyadic
+convergence for a.e. α. Countable exhaustion and countably many k,L,h give
+ K = {α: ∀k,L,h≠0 strong KGRH(k,L,h;α)},   Leb([0,1]\K)=0.
+More quantitatively, Rademacher–Menshov applied to the orthogonal prime
+frequencies gives
+ ∫ max_{x≤X}|A(x;α)|² dα ≪ X(log X)^3.
+Markov and Borel–Cantelli at X=2^j give, for every ε>0 and a.e. α,
+ A(X;α)=O_{α,k,L,h,ε}(sqrt(X)(log X)^(2+ε)).
+Any bound A(X)=O_ε(X^(1/2+ε)) for all ε>0 suffices for strong KGRH by BX02's
+integral representation, normally convergent on H.
+
+Category: for a prime q∤Lh and a reduced a/q, the residue in BX02 is
+ (q-1)^(-1)Σ_{u=1}^{q-1} e(haQ_k(u)/q) ≠ 0.
+Indeed its numerator is P(e(1/q)), with integer nonnegative coefficient
+polynomial of degree at most q-1 and P(1)=q-1. Vanishing would force
+P=cΦ_q and q-1=cq, impossible. These rationals are dense.
+For each n≥1, U_n={α: ∃σ∈(1,1+1/n), |D(σ;α)|>n} is open and dense.
+Intersection gives a residual set of divergence at 1. Thus each fixed
+strong KGRH parameter set, and K, is meagre; K is dense by full measure.
+On the residual irrational subset D cannot even be meromorphic near 1:
+its Abel residue is zero, excluding all poles, and it is unbounded, excluding
+a removable singularity. Intersect over the countable family if desired.
+
+Conclusion: K is a proper subset of the irrationals, even though it has full
+measure. Irrationality is strictly weaker than generalized strong KGRH.
+
+BX06  KGRH_FINITE_RESONANCE_CRITICAL_GAMMA_KERNEL  (!!)
+----------------------------------------------------
+For grades (k,h)≠(k',h'), the equation hQ_k(p)=h'Q_{k'}(q) has only finitely
+many prime solutions. If p≠q and p,q∤hh', valuations force
+p^(3k-1)|q-1 and q^(3k'-1)|p-1, impossible. If p=q, then
+h p^(3(k-k'))=h', at most finitely many unless the grades coincide.
+Exceptional primes dividing hh' give finitely many solutions by monotonicity.
+
+Treat D_h(s;·) as an L²(T) Fourier series for Re s>1/2. For the same grade,
+ ⟨D_L(s),D_M(w)⟩ = φ(L)φ(M)Σ_{p≡1 mod [L,M]}(log p)² p^(-s-conj(w)).
+Distinct grades give a finite Dirichlet sum. Insert r,t≥0 derivatives,
+ s=1/2+ib+εz, w=1/2+ic+εw0, Re z,Re w0>0.
+Then, with u=z+conj(w0),
+ lim_{ε↓0} ε^(r+t+2)⟨D_{k,L,h}^{[r]}(s),D_{k',M,h'}^{[t]}(w)⟩
+  = 1_{b=c} δ_{kk'}δ_{hh'} φ(gcd(L,M)) Γ(r+t+2)/u^(r+t+2).
+Proof: same-frequency covariance reduces to a prime sum with log power
+m=r+t+2. REF01 and Stieltjes partial summation give main integral
+ φ([L,M])^(-1) ∫_0^∞ y^(m-1)e^(-(εu+i(b-c))y)dy.
+The error is o(ε^-m) since θ(x;[L,M],1)=x/φ([L,M])+o(x) and b-c is fixed;
+for the error, split at a large fixed x and integrate the derivative of the
+weight, bounded by a fixed constant times the corresponding real weight.
+The main term after scaling tends to Γ(m)/u^m if b=c, otherwise zero.
+Use φ(L)φ(M)=φ([L,M])φ(gcd(L,M)); finite resonances vanish under scaling.
+The gamma factor here is a COVARIANCE gamma factor, not a completed
+pointwise L-function factor.
+
+BX07  KGRH_PRIMITIVE_CONDUCTOR_CRITICAL_ISOMETRY  (!!)
+----------------------------------------------------
+Define P_d=Σ_{L|d} μ(d/L)D_L and J=μ*φ. Then
+ J(p)=p-2, J(p^a)=p^(a-2)(p-1)² for a≥2, J(1)=1,
+ φ(gcd(L,M))=Σ_{d|L,d|M} J(d).
+Thus double Möbius inversion diagonalizes BX06 with arithmetic factor
+δ_{dd'}J(d); divide P_d by sqrt(J(d)) on J(d)>0.
+ J(d)=0 ⇔ v_2(d)=1.
+
+For primitive χ of conductor f define C_χ(s)=Σ_p χ(p)(log p)p^(-s)e(hαQ_k(p)).
+Character orthogonality on units gives
+ D_L=Σ_{f|L} Σ_{χ primitive mod f} C_χ + finite Dirichlet polynomial,
+ P_d=Σ_{χ primitive mod d} C_χ + finite Dirichlet polynomial.
+J(d) is exactly the number of primitive characters of conductor d, by
+induction from φ(L)=Σ_{d|L}J(d). For odd m,
+ P_{2m}= -μ(m)(log 2)2^(-s)e(hα 2^(3k-1)).
+This follows from D_{2L}-D_L being zero for odd L>1, and removing p=2 at L=1.
+
+For primitive χ,ψ the critical covariance factor becomes δ_{χψ}, instead
+of φ(gcd(L,M)), because χ conjugate(ψ) averages to zero on units unless
+χ=ψ. Therefore the full limiting kernel on grade, primitive character and
+fixed critical height labels is
+ δ_{kk'}δ_{hh'}δ_{χψ}1_{b=c} Γ(r+t+2)/(z+conj(w0))^(r+t+2).
+An uncountable height label set here defines a formal limiting direct sum;
+only finite families of labels are used in the convergence statement.
+
+BX08  KGRH_LOG_SHELL_SPECTRAL_RESOLUTION  (!!)
+--------------------------------------------
+Let i=(k,χ,h,b), f∈C_c^∞(R_+), and
+ T_{ε,i}f(α)=εΣ_p χ(p)(log p)p^(-1/2-ib)f(ε log p)e(hαQ_k(p)).
+Then
+ lim_{ε↓0} ⟨T_{ε,i}f,T_{ε,j}g⟩ = δ_{ij}∫_0^∞ x f(x)conj(g(x))dx.
+For each fixed finite family, the norm of the sum converges to the sum of
+squared L²(x dx) norms. Proof: Fourier orthogonality and BX06, using scaled
+Stieltjes sums. For distinct b,c, the main term is an oscillatory integral
+of x f(x)conj(g(x)) with frequency (b-c)/ε and tends to zero; PNT error is
+controlled by integration by parts as in BX06. Extend by direct estimates
+to the profiles f_{r,z}(x)=x^r e^(-zx), Re z>0.
+
+Fourier cutoff Π_{ε,a} onto |n|≤exp(a/ε): since
+ log|hQ_k(p)|=3k log p+log|h|+o(1),
+ lim ⟨Π_{ε,a}T_i f,Π_{ε,c}T_j g⟩
+  = δ_{ij}∫_0^{min(a,c)/(3k)} x f(x)conj(g(x))dx.
+For m=r+t+2 and u=z+conj(w), the truncated covariance is
+ γ(m,au/(3k))/u^m, complement Γ(m,au/(3k))/u^m.
+This follows by direct integration and gives the incomplete-gamma hierarchy.
+
+On L²(R_+,x dx), the following exact resolutions apply:
+ • Λf(x)=x f(x), f_{r,z}=Λ^r f_{0,z};
+   ⟨f_{r,z},f_{t,w}⟩=Γ(r+t+2)/(z+conj(w))^(r+t+2).
+ • ℓ_n(x)=2 e^(-x)L_n^(1)(2x)/sqrt(n+1) is an ONB by Laguerre orthogonality
+   and completeness. Its weighted Laplace transform is
+   Φ_n(z)=2 sqrt(n+1)/(z+1)² ((z-1)/(z+1))^n.
+   Summing the geometric derivative gives Σ_n Φ_n(z)conj(Φ_n(w))
+   =1/(z+conj(w))². The Cayley map identifies the disk Bergman kernel.
+ • For fixed r, divide the covariance by Γ(2r+2). The weighted half-plane
+   Bergman RKHS has kernel (z+conj(w))^(-2r-2) and squared norm
+   [2^(2r)(2r+1)/π] ∫|f(z)|²(Re z)^(2r)dA(z).
+ • M f(τ)=(2π)^(-1/2)∫_0^∞ x^(-iτ) f(x)dx is unitary into L²(R,dτ):
+   substitute x=e^y and apply Fourier Plancherel. Then
+   M f_{r,z}(τ)=Γ(r+1-iτ)/(sqrt(2π) z^(r+1-iτ)).
+   |Γ(r+1-iτ)|² = (πτ/sinh πτ) Π_{j=1}^r(j²+τ²), by reflection/recurrence.
+ • Jf(x)=x^(-2)f(1/x) is unitary, J²=I, MJf(τ)=Mf(-τ), JΛJ=Λ^(-1).
+   ⟨f_{r,z},J f_{t,w}⟩=2(conj(w)/z)^((r-t)/2) K_{r-t}(2sqrt(z conj(w)))
+   by the standard Bessel integral. Principal analytic branches on Re z,w>0.
+These are genuine positive spectral and inversion identities, but do not
+supply a functional equation for a pointwise GP KGRH function.
+
+============================================================
+II. GP ALGEBRA AND EMPORER CONTINUATION
+============================================================
+
+BX09  GP_NORMALIZED_STIELTJES_DILATION_REALIZATION  (!!)
+-----------------------------------------------------
+Define g(u)=ψ((u+3)/4)-ψ((u+1)/4)=2∫_0^∞ e^(-ut)sech(t)dt,
+initially Re u>-1. For B=∂_u² and k≥1,
+ (B^k g)(1)=c_k ζ(2k+1), c_k=2^(1-2k)(2k)!(1-2^(-2k)).
+Proof: differentiate the integral; substitute y=2t in
+4∫_0^∞ t^(2k)/(e^(2t)+1)dt and use the alternating zeta integral.
+
+Define the linear functional G on S R[S] by G(S^k)=ζ(2k+1), k≥1. Then
+ G(P)=Σ_{n≥1} n^(-1)P(n^(-2)); G(SP)=∫P(x)dν_GP(x),
+ ν_GP=Σ_{n≥1} n^(-3)δ_{n^(-2)}.
+Thus G(SP²)>0 for nonzero real polynomial P, since the support is infinite.
+The matrices [ζ(2i+2j+3)]_{i,j=0}^N are strictly positive definite.
+
+σ_mP(S)=P(m³S), σ_mσ_n=σ_mn. Q_p=(1-p^(-1))σ_p preserves S Z[S]
+(as a linear operator), and Q_p S^k=Q_k(p)S^k.
+G is linear, not multiplicative; Q_p is not an algebra homomorphism in general.
+The exact phase is Θ_p(P)=e(G(Q_pP)); Θ_p(P+R)=Θ_p(P)Θ_p(R).
+The kernels [Θ_p(P_i-P_j)] are PSD (rank-one Gram), as are positive averages.
+For P=Σ a_k S^k, a_k∈Z, define
+ D_{P,L}(s)=φ(L)Σ_{p≡1 mod L}(log p)p^(-s)e(G(Q_pP)).
+D_{hS^k,L} is canonical D_{k,L,h}(s;ζ(2k+1)). Distinct degrees 3k,3k-1 imply
+G-phase polynomial has an irrational coefficient iff some a_kζ(2k+1)
+is irrational. Thus the joint all-moduli weak residue criterion equals
+nonrationality of the vector (a_kζ(2k+1)), not rational linear independence.
+
+Generating function:
+ G_*(z)=Σ_{k≥1} ζ(2k+1)z^k=Σ_{n≥1} z/[n(n²-z)]
+      = -1/2[ψ(1+sqrt(z))+ψ(1-sqrt(z))+2γ].
+Expand geometrically on |z|<1, then continue by the locally normal meromorphic
+sum. Branch choice of sqrt is immaterial. Simple poles at n².
+ Σ_{k≥1} Q_k(p)ζ(2k+1)z^k=(1-p^(-1))G_*(p³z), poles at n²/p³.
+The integer additive GP algebra S Z[S] has Pontryagin dual T^N_{>=1};
+Θ_p has coordinates e(Q_k(p)ζ(2k+1)). This is the natural compact GP orbit.
+
+BX10  KGRH_SOBOLEV_ENTIRE_DISTRIBUTIONAL_EXTENSION  (!!)
+-------------------------------------------------------
+On L²_0(T) let U_m f(x)=f(mx), m≥1, and set
+ D_op(s)=φ(L)Σ_{p≡1 mod L}(log p)p^(-s)U_{Q_k(p)}.
+For r>t+1/2 the exact HS identity is
+ ||D_op(s)||_{S_2(H^r_0,H^t_0)}² = φ(L)² Σ_p (log p)² p^(-2σ)
+                 Σ_{h≠0}(1+h²Q_k(p)²)^t/(1+h²)^r.
+This is obtained by applying to the normalized Sobolev Fourier basis;
+for each fixed h, distinct primes give orthogonal outputs. For Q→∞,
+ the inner sum /Q^(2t) → C_{r,t}=Σ_{h≠0}|h|^(2t)/(1+h²)^r
+by dominated convergence; C_{r,t} is finite and positive.
+Consequently D_op is holomorphic in that HS norm on σ>1/2+3kt, via local
+uniform convergence of finite prime sums. PNT gives
+ lim_{σ↓1/2+3kt}(2σ-1-6kt)² ||D_op(σ+ib)||² = φ(L)C_{r,t}.
+Thus the entire line σ=1/2+3kt is a natural boundary in that HS topology.
+In particular for t=0 the operator continuation to H is unconditional.
+
+For any fixed nonzero h, D_h(s)=D_op(s)e_h defines an entire distribution
+by its Fourier coefficients at n_p=hQ_k(p): a_p=φ(L)(log p)p^(-s).
+Against any smooth test function, rapid Fourier decay makes the pairing
+series entire; on every compact s-set a sufficiently negative Sobolev norm
+also gives normal convergence. Exactly
+ D_h(s)∈H^t(T) ⇔ t < (σ-1/2)/(3k).
+For every nonempty open arc I, the same equivalence holds for H^t_loc(I).
+Proof of local necessity: choose a smooth cutoff χ supported in I with
+nonzero mean. At n_p, the Fourier coefficient of χD is
+ χ̂(0)a_p+Σ_{q≠p} a_q χ̂(n_p-n_q)=χ̂(0)a_p+O_A(|n_p|^-A)
+for every A>0. To see the error, split q in [p/2,2p] where gaps are at least
+c p^(3k-1)|q-p|, q<p/2 where gaps are ≫p^(3k), and q>2p where gaps are
+≫q^(3k). Polynomial coefficient growth and arbitrary rapid cutoff decay
+bound all three sums by arbitrary inverse powers. This lower estimate along
+n_p forces the global Sobolev threshold by REF01. Sufficiency follows from
+global membership. Thus sing supp D_h(s)=T for every s∈C.
+
+Define D(s,z)=φ(L)Σ_p (log p)p^(-s)z^(|h|Q_k(p)). This is jointly holomorphic
+on C×{z:|z|<1} by normal convergence. Its radial trace at z=e(sign(h)α)
+is D_h(s) in distributions. Every fixed s has |z|=1 as a natural boundary:
+holomorphic extension through any arc would yield a smooth distributional
+trace there, contradicting local necessity above. The s-variable, in the
+distributional topology, is nevertheless entire.
+
+BX11  KGRH_GP_BOUNDARY_TRACE_CRITERION
+------------------------------------
+Let z_k=e(sign(h)ζ(2k+1)). If for every K compact in H,
+ sup_{0<ρ<1,s∈K}|D(s,ρ z_k)|<∞,
+then Montel, identity theorem on Re s>1, and uniqueness of subsequential
+limits give locally uniform convergence to a holomorphic trace on H.
+By BX01 this proves strong pointwise KGRH. This implication is unconditional.
+
+Reverse with CX03: let d=3k and
+ D_Y(s;α)=φ(L)Σ_p (log p)p^(-s)e(hαQ_k(p))exp(-(p/Y)^d).
+Mellin inversion gives D_Y=(1/2πi)∫_{Re w=c}Γ(w)Y^(dw)D_h(s+dw)dw,
+c>0 with Re(s+dc)>1. Shift to Re w=-δ, where
+0<δ<min(1,(inf_K Re s-1/2)/d). Only the pole at w=0 is crossed.
+Gamma decay and CX03 justify shifting and give D_Y=D_h+O_K(Y^(-dδ)).
+Also D(s,exp(-1/(|h|Y^d))e(sign(h)α))-D_Y=O_K(Y^-a)
+for any 0<a<min(d,inf_K Re s). Indeed Q_k(p)=p^d-p^(d-1) and the difference
+of exponentials is bounded by (p^(d-1)/Y^d)exp(-c(p/Y)^d); sum absolute
+values with the log weight. Thus KGRH plus growth implies the trace criterion.
+Plain holomorphic continuation alone is not claimed to imply this growth.
+
+BX12  GP_EMPORER_TORUS_DISTRIBUTION_EQUIVALENCE  (!!)
+---------------------------------------------------
+Scalar EMPORER E_1 maps normalized real Hermite functions H_{2n-2},H_{2n-1}
+to sqrt(2)cos(2πnα), sqrt(2)sin(2πnα), respectively, n≥1. Extend complex
+linearly as needed. This is unitary L²(R)→L²_0(T), restricting to a Fréchet
+isomorphism S(R)→C^∞_0(T) by rapid coefficient decay; duality transports
+mean-zero distributions D'_0(T)→S'(R). In finite dimensions the analogous
+isomorphism can be built by enumerating the nonzero Fourier indices and
+Hermite multiindices in comparable polynomial size order. A different,
+full-space tensor EMPORER sends H_0 to the constant and is used in BX17.
+
+The spaces R and T themselves are NOT homeomorphic. The exact geometric
+links are R/Z≅T and the one-point compactification R∪{∞}≅T. The latter is
+realized by the Cayley map C(x)=(1+ix)/(1-ix).
+
+Define μ_X^α=θ_L(X)^(-1)Σ_{p≤X,p≡1 mod L}log p δ_{αQ_k(p) mod 1},
+Δ_X^α=μ_X^α-Haar, whenever θ_L(X)>0. Then
+ Δ̂_X^α(-h)=A(X;α)/(φ(L)θ_L(X)),
+ μ_X^α⇒Haar ⇔ Δ_X^α→0 in D'(T) ⇔ E_1^(-1)Δ_X^α→0 in S'(R).
+For r>1/2, this is equivalent to ||(I+H_osc)^(-r)E_1^(-1)Δ_X^α||_2→0,
+where H_osc=-∂_x²+x². Indeed its squared norm is comparable to
+Σ_{h≠0}(1+h²)^(-r)|Δ̂_X^α(h)|²; |Δ̂|≤1 and dominated convergence apply.
+Cayley inverse transports Haar to dx/[π(1+x²)]. For irrational α, REF02
+therefore yields the weak Cauchy limit of log-weighted tan(παQ_k(p)) on R;
+no atom occurs at the omitted point in the limiting Haar measure.
+
+Exact metric identity (C_r=Σ_{h≠0}(1+h²)^(-r), r>1/2):
+ ∫_0^1||Δ_X^α||_{H^-r}²dα=C_r Σ_p(log p)²/θ_L(X)²,
+ lim_{X→∞} (X/log X)∫||Δ_X^α||²=C_r φ(L).
+Orthogonality proves the identity; REF01 gives the limit.
+The canonical odd-zeta specialization is irrational iff the stated
+convergences hold for every fixed L, by BX02 and REF02 (in fact L=1 suffices
+when all harmonics are tested).
+
+BX13  GP_EMPORER_DILATION_OPERATOR_DICHOTOMY  (!!)
+------------------------------------------------
+U_m U_n=U_mn, U_m^*U_m=I,
+ U_m^* f(x)=m^(-1)Σ_{j=0}^{m-1} f((x+j)/m),
+ U_m^*U_n=U_{n/g}U_{m/g}^*, g=gcd(m,n).
+Check on Fourier basis: U_m e_h=e_{mh}, U_m^*e_h=1_{m|h}e_{h/m}.
+Range projections satisfy P_mP_n=P_[m,n]. Under E_1 the operators send
+H_{2j-2}→H_{2mj-2} and H_{2j-1}→H_{2mj-1}.
+
+Let A_X=θ_L(X)^(-1)Σ_p log p U_{Q_k(p)}, p≤X in the progression.
+On each e_h, h≠0, ||A_X e_h||²=Σ_p(log p)²/θ_L(X)²→0.
+Uniform contractivity and Fourier density imply A_X→0 strongly on L²_0.
+Nevertheless ||A_X||=1 for every nonempty finite prime set. Proof: use
+normalized sums of e_{ℓ_1^a1...ℓ_d^ad} over 0≤a_i<J, where ℓ_i are all prime
+factors of the finitely many Q_k(p). Their integer-index boxes are Følner
+sets for the multiplicative shifts, so all U_{Q_k(p)} act as identity in
+norm up to o(1) on these vectors. This also proves
+ ||D_op(σ)||_{B(L²_0)}=φ(L)Σ_p(log p)p^(-σ), σ>1,
+ lim_{σ↓1}(σ-1)||D_op(σ)||=1 (use finite partial sums and absolute tails).
+Thus B(L²_0)-norm continuation fails at s=1, whereas BX10 holds in HS norm.
+For r>1/2 the exact A_X HS norm H^r_0→L²_0 is C_rΣ(log p)²/θ_L(X)²,
+with scaled limit C_r φ(L). Point evaluation on L² is not bounded or even
+well-defined on equivalence classes; operator continuation cannot be
+specialized at α=ζ(2k+1) by an unjustified evaluation map.
+
+============================================================
+III. ARITHMETIC SUBGROUPS AND FINITE GP GENERATION
+============================================================
+
+BX14  GP_PROFINITE_TORUS_DECOMPOSITION  (!!)
+-------------------------------------------
+For a free sequence α=(α_k), write I={k:α_k∉Q}, R={k:α_k∈Q}.
+Let α_k=a_k/q_k for k∈R, G_L=ker(Zhat^×→(Z/LZ)^×), and
+ ρ_R(u)=(e(a_k Q_k(u)/q_k))_{k∈R}.
+The log-weighted prime orbit Θ_p=(e(α_k Q_k(p))) has weak limit
+ μ_{X,L}⇒μ_L=Haar(T^I)⊗(ρ_R)_* Haar(G_L).
+Proof on finite-support characters h: the polynomial
+Σ h_k α_k(x^(3k)-x^(3k-1)) has an irrational coefficient whenever h has
+nonzero irrational-coordinate support, since these degrees do not overlap.
+REF02 gives zero mean there. For rational-only h, use REF01 on the finite
+common modulus. Character density in continuous functions on the compact
+product yields the weak limit. No linear independence of α_k is needed.
+
+In particular for every fixed L,
+ μ_{X,L}⇒Haar(T^N_{>=1}) ⇔ every α_k is irrational.
+For the converse, a rational coordinate is supported on a finite set and
+cannot have Haar marginal (test a denominator harmonic).
+
+BX15  GP_KGRH_ARITHMETIC_RESIDUE_PROJECTOR  (!!)
+-----------------------------------------------
+Let R_L(s)=φ(L)Σ_{p≡1 mod L}(log p)p^(-s)τ_{Θ_p}, where τ_y f(x)=f(xy).
+On L²(T^N_{>=1}) each character is an eigenvector with its phase Dirichlet
+sum as eigenvalue. For real σ↓1, the scaled operators are uniformly bounded
+by the untwisted Abel sum and converge strongly by BX14 on characters:
+ ℛ_L=SOT-lim_{σ↓1}(σ-1)R_L(σ)=convolution by μ_L (translation convention).
+For L_j=j!, rational coordinates collapse one by one to 1; hence
+ SOT-lim_{j→∞}ℛ_{j!}=P_α,  P_α f=f*Haar(T^I×{1}^R).
+P_α is an orthogonal projection with character multiplier
+ 1_{supp(h)⊂R}, and range L²(T^R).
+Equivalently, if U_m is simultaneous coordinate dilation,
+ SOT-lim_{j→∞}U_{j!}^*ℛ_1 U_{j!}=P_α.
+Proof: a rational-only finite harmonic is eventually cleared by j!;
+any irrational-coordinate harmonic always has zero limiting mean.
+Thus factorial progression and harmonic cofinality are interchangeable
+in the iterated residue limit. No interchange of j and σ limits is asserted.
+
+For fixed L let H_L=closed subgroup generated by supp μ_L. Identity lies
+in supp μ_L (u=1 and full irrational Haar support). A character mean has
+modulus one iff it is identically 1 on supp μ_L (equality in the triangle
+inequality and inclusion of identity). Consequently ℛ_L^n→P_{H_L} strongly,
+and (ℛ_L^*ℛ_L)^n decreases strongly to the same projection. On finite
+GP dimension the convergence is exponentially fast in operator norm:
+nonzero rational-coordinate means take only finitely many values, and all
+irrational-coordinate nontrivial character means vanish exactly.
+
+BX16  GP_KGRH_EXACT_SMITH_CONDUCTOR  (!!)
+---------------------------------------
+For every k,L≥1,
+ gcd_{p≡1 mod L} Q_k(p) = lcm(2,L).
+Proof: Q divisible by L and even for every prime p (including 2). For each
+odd ℓ, if v_ℓ(L)=a>0 select reduced residue modulo lcm(L,ℓ^(a+1)) with
+v_ℓ(p-1)=a; if a=0 select p not 0,1 mod ℓ. For ℓ=2 and a=0,1 select
+p≡3 mod 4; for a≥2 select v_2(p-1)=a. CRT and Dirichlet supply infinitely
+many primes in each class, so finitely many exclusions do not affect gcd.
+For α=a/q reduced, the generated rational one-dimensional group has order
+q/gcd(q,lcm(2,L)); the annihilator is its multiples in Z.
+
+In finite dimension, for rational coordinates R let q=lcm(q_k:k∈R) and
+b_k=qa_k/q_k, M=[q,L]. If R is empty use the trivial finite group.
+Let v(u)=(b_k Q_k(u))_{k∈R} mod q for units u mod M with u≡1 mod L.
+ G_{q,L}=span_Z{v(u)}⊂(Z/qZ)^R, H_L=T^I×G_{q,L}.
+ Γ_{q,L}={h∈Z^R: h·v(u)=0 mod q for all u} = rational-coordinate annihilator.
+Let d_1|...|d_ρ be the nonzero Smith invariants of an integer representative
+column matrix of v(u). Integer unimodular operations remain invertible mod q;
+therefore
+ G_{q,L}≅⊕_{j=1}^ρ Z/(q/gcd(q,d_j))Z,
+ [Z^R:Γ_{q,L}]=covol(Γ_{q,L})=|G_{q,L}|=Π_j q/gcd(q,d_j).
+CRT splits the group into its prime-power components (use the reduced b
+coefficients at each prime power). The decomposition of the subgroup follows
+from integer CRT idempotents, not a claim that the generating columns are
+independent across local factors.
+
+Special q=ℓ prime, all N grades rational of denominator ℓ, ℓ∤L:
+ v(u)=u²(u-1)diag(a_1,...,a_N)(1,u³,...,u^(3(N-1)))^T.
+For u∈F_ℓ^×\{1}, scalars and diagonal are invertible. Let g=gcd(3,ℓ-1).
+The number of distinct cube values there is m=(ℓ-1)/g - 1_{g=1}.
+Vandermonde gives rank=min(N,m), so G_{ℓ,L}≅(Z/ℓZ)^min(N,m).
+If ℓ|L, all v(u)=0. This rank formula assumes consecutive grades 1,...,N;
+for arbitrary grade subsets use the corresponding generalized Vandermonde.
+
+BX17  GP_EMPORER_HEAT_TRACE_SPECTRAL_DIMENSION  (!!)
+---------------------------------------------------
+In finite dimension N let r=#rational coordinates. Choose a full-space
+EMPORER E^{⊗N} sending H_0 to constants in each coordinate and enumerating
+other Fourier modes with comparable index. Under this unitary, P_α becomes
+ Q_α=⊗_{k=1}^N (I if α_k∈Q, |H_0><H_0| otherwise).
+With oscillator number operator N_osc=Σ(-∂²+x²-1)/2,
+ Tr(Q_α exp(-t N_osc))=(1-e^-t)^(-r).
+For r≥1 its eigenlevel multiplicity is binom(n+r-1,r-1), obtained by
+stars and bars; for r=0 only level 0. Thus the arithmetic spectral zeta
+ Ξ(s)=Tr(Q_α(I+N_osc)^(-s))
+     =Σ_{n≥0} binom(n+r-1,r-1)(n+1)^(-s)
+converges on Re s>r and is a finite linear combination of shifted Riemann
+zeta functions (multiplicity is a polynomial in n+1 of degree r-1).
+Its leading residue at s=r is 1/Γ(r). For r=0 it is identically 1.
+Hence Ξ entire ⇔ r=0. The heat-trace growth exponent is exactly r.
+
+Intrinsic torus version for fixed L: Δ_N=-Σ∂_θ²,
+ Tr(P_{H_L}e^-tΔ_N)=Σ_{h∈Γ_{q,L}} e^(-4π²t|h|²)
+ = (4πt)^(-r/2)/|G_{q,L}| Σ_{ξ∈Γ^*} exp(-|ξ|²/(4t))
+by lattice Poisson summation. Therefore the small-t leading coefficient
+is 1/|G_{q,L}| after multiplication by (4πt)^(r/2). For r>0 the spectral
+zeta Tr(P_{H_L}(I+Δ_N)^(-s)) has a simple leading pole at s=r/2 of residue
+1/[(4π)^(r/2)Γ(r/2)|G_{q,L}|], via its heat Mellin integral and expansion
+of e^-t. For r=0 it is 1. Oscillator and Laplacian exponents differ by 2
+because they are different spectral generators, not a contradiction.
+
+BX18  GP_EXACT_VANDERMONDE_FINITE_GENERATION  (!!)
+-------------------------------------------------
+For N distinct primes p_1,...,p_N, let V_{jk}=Q_k(p_j). Then
+ det V=Π_j p_j²(p_j-1) Π_{i<j}(p_j³-p_i³) ≠0.
+This follows from Q_k(p)=p²(p-1)(p³)^(k-1).
+Let θ_j=(α_k V_{jk})_{k≤N} mod Z^N, and H=closed subgroup generated by θ_j.
+Its annihilator is {h∈Z^N: V diag(α)h∈Z^N}. Invert V over Q:
+ h∈H^⊥ ⇒ each h_kα_k∈Q. Thus H=T^N iff every α_k is irrational;
+if α_k=a/q, q e_k is a nonzero annihilator. Adjugate gives
+ Π_k closure(<Dα_k>) ⊂ H ⊂ Π_k closure(<α_k>), D=|det V|.
+This also proves H=T^I×finite rational subgroup.
+
+Optimal uniform generator count: N direct generators suffice and fewer
+cannot characterize coordinatewise irrationality for all α. For any
+integer row matrix of rank <N pick a nonzero rational kernel vector c,
+choose irrational β and set α_k=c_kβ on its nonzero support (arbitrary
+irrational α off support); h the indicator of its support annihilates.
+For differences relative to a base point, 3N+1 distinct samples give full
+column rank by interpolation of degree≤3N: a linear combination of Q_k
+constant on 3N+1 points is constant everywhere, hence all coefficients zero.
+Select N independent difference rows, so N+1 samples suffice and are optimal
+in that difference formulation. Direct generation is simpler and needs only
+N arbitrary distinct primes; no PNT or prime equidistribution is required.
+
+BX19  GP_FINITE_CONVOLUTION_HEAT_CLOSURE  (!!)
+-------------------------------------------
+Using V and θ_j from BX18, define the lazy symmetric translation operator
+ T=(I+Σ_{j=1}^N(τ_{θ_j}+τ_{-θ_j}))/(2N+1), B=T², L_GP=I-B.
+Set A=V diag(α). On Fourier mode h∈Z^N,
+ b(x)=[(1+2Σ_j cos(2π x_j))/(2N+1)]², λ_h=b(Ah),
+ B e_h=λ_h e_h, 0≤λ_h≤1, λ_h=1 iff Ah∈Z^N.
+The equality criterion follows because the lazy average cannot equal -1.
+Moreover 1-λ_h ≍_N Σ_j ||(Ah)_j||², from the elementary cosine estimate
+and 1+T(h)≥2/(2N+1). Adjugate bounds imply
+ c_V Σ_k||D h_k α_k||² ≤ 1-λ_h ≤ C_V Σ_k||h_kα_k||².
+B^n→P_H strongly by diagonal dominated convergence. Thus for any fixed t>0,
+ E_t(n)=Tr(B^n e^-tΔ_N)-1=Σ_{h≠0} λ_h^n e^(-4π²t|h|²)
+ is decreasing, and E_t(n)→0 iff all α_k irrational.
+If at least one coordinate is irrational, Dirichlet approximation along
+h=m e_k gives λ_h→1 with λ_h<1, so ||B^n-P_H||=1 for each n≥1. This is a
+strong-convergence/no-gap dichotomy, not an operator-norm closure.
+Under any EMPORER unitary the corresponding trace identities are unchanged.
+
+BX20  GP_DIOPHANTINE_HEAT_COHOMOLOGICAL_EQUIVALENCE  (!!)
+-------------------------------------------------------
+For τ>0 and fixed t>0,
+ [∃c>0 ∀k,m≠0: ||mα_k||≥c|m|^-τ]
+ ⇔ [∃C,c'>0 ∀n≥1: E_t(n)≤C exp(-c'n^(1/(1+τ)))].
+Forward: BX19 gives 1-λ_h≫|h|^-2τ on h≠0, so
+ E_t(n)≤Σ_{h≠0}exp(-c n|h|^-2τ-4π²t|h|²).
+Split half of the Gaussian exponent to sum, optimize remaining exponent at
+|h|≈n^(1/(2τ+2)). Reverse: isolate h=m e_k; choose n=ceil(K |m|^(2τ+2))
+with K sufficiently large so c'K^(1/(τ+1))>4π²t. Taking logs bounds
+-log λ_h from below by const |m|^-2τ. If λ_h≥1/2 compare -log λ_h with
+1-λ_h; otherwise the bound is trivial. The upper estimate in BX19 then
+forces the individual Diophantine bound. Any finite exceptional m can be
+absorbed since E_t→0 excludes rational coordinates.
+
+For all irrational α define μ(α)=1+limsup_{m→∞}[-log||mα||]/log m and
+ μ_max=max_k μ(α_k). Then
+ β_H:=liminf_{n→∞} log(-log E_t(n))/log n=1/μ_max.
+Proof: for any τ>μ_max-1 the uniform Diophantine bound holds, and for
+τ<μ_max-1 it fails. The preceding iff gives the exact threshold for stretched
+exponential decay, equivalently this liminf (use slightly smaller or larger
+exponents). The convention 1/∞=0 applies to Liouville coordinates.
+
+Under CX04, L_GP=I-B on mean-zero functions satisfies
+ ⟨L_GP f,f⟩≥c||f||_{H^-τ}²,  L_GP^-1:H^s_0→H^(s-2τ)_0 bounded.
+Hence L_GP is a Fréchet automorphism of C^∞_0(T^N) iff all α_k are irrational
+and all μ(α_k) are finite. For necessity, continuity of the inverse implies
+a polynomial bound on inverse Fourier multipliers by testing single modes
+(with the open mapping theorem if only bijectivity is given); BX19 then
+bounds the individual denominators. Sufficiency follows directly from the
+multiplier bound. Transport by mean-zero EMPORER gives the identical
+Schwartz-space automorphism criterion. This does not establish CX04 for GP.
+
+============================================================
+IV. THETA–BESSEL, RR AND QUANTITATIVE SPECTRAL INVARIANTS
+============================================================
+
+BX21  GP_NORMALIZED_SPECTRAL_DISTRIBUTION  (!!)
+----------------------------------------------
+Retain A=V diag(α), and distinguish the group in generator coordinates
+ G=closure(A Z^N)⊂T^N
+from the group H=closure(A^T Z^N) in GP-coordinate space used in BX18.
+The annihilator G^⊥={m∈Z^N:A^T m∈Z^N}. Since V is an invertible integer
+matrix, it induces a finite-kernel torus covering, and G is the image under
+V of the product of the one-coordinate rotation closures. Consequently
+ d=dim G^0=#irrational coordinates,  G=T^N iff d=N.
+
+For ω_t(C)=Tr(C exp(-tΔ_N))/Tr(exp(-tΔ_N)), and continuous f on [0,1],
+ lim_{t↓0} ω_t(f(B))=∫_G f(b(x)) dm_G(x).
+Proof: for m∈Z^N Poisson summation gives the Fourier coefficient of the
+weighted pushforward of h∈Z^N as
+ [Σ_n exp(-|n-A^T m|²/(4t))]/[Σ_n exp(-|n|²/(4t))].
+This tends to 1 if A^T m∈Z^N, otherwise 0. Character density gives the
+Haar limit; apply it to continuous f∘b. No limiting spectral equidistribution
+rate is assumed.
+
+Density of states: κ_N=8π²/(2N+1), b(x)=1-κ_N|x|²+O(|x|⁴) near x=0;
+b=1 only at 0. Let M=|G/G^0|, G^0=W/(W∩Z^N), c_G=covol(W∩Z^N in W).
+For d>0, ν=(1-b)_*m_G satisfies
+ ν([0,δ]) ~ [π^(d/2)/(M c_G Γ(1+d/2))](δ/κ_N)^(d/2).
+Proof: the identity component has Euclidean Haar density 1/c_G, weight
+1/M in G; other components are separated from 0. Compare with the d-ball
+of radius sqrt(δ/κ_N)(1+o(1)). The resulting Laplace asymptotic gives
+ lim_{n→∞} n^(d/2) lim_{t↓0} ω_t(B^n)
+ = (M c_G)^(-1)((2N+1)/(8π))^(d/2).
+For d=0 the same formula holds with c_G=1, by the finite-group identity
+mass 1/M. For d>0, the spectral integral
+ Z_int(s)=∫_G (1-b(x))^(-s)dm_G(x)
+converges absolutely iff Re s<d/2; the point x=0 has measure zero. By the
+small-δ asymptotic and integration by parts,
+ lim_{σ↑d/2}(d/2-σ) Z_int(σ)=π^(d/2)/(M c_G Γ(d/2)κ_N^(d/2)).
+The last statement is an Abelian threshold limit; a complex meromorphic
+continuation of Z_int is not asserted here. Thus rational and irrational
+spectral dimensions r and d are complementary: r+d=N.
+
+BX22  GP_BESSEL_MINIMALITY_IDENTITY  (!!)
+-----------------------------------------
+Let L_1=I-T, with T from BX19, and a=2u/(2N+1)>0. Then
+ e^(-u L_1)(h)=e^(-Na) exp(a Σ_{j=1}^N cos(2π(Ah)_j)).
+Using exp(a cos(2πx))=Σ_{j∈Z} I_j(a)e(jx) and BX21,
+ lim_{t↓0}ω_t(e^(-u L_1))=e^(-Na) Σ_{m∈G^⊥} c_m(a),
+ c_m(a)=Π_{j=1}^N I_{m_j}(a)>0, Σ_m c_m(a)=e^(Na).
+Absolute summability justifies integration. Therefore
+ lim_{t↓0}ω_t(e^(-u L_1)) ≥ e^(-Na)I_0(a)^N,
+ with equality iff G^⊥={0} iff every α_k is irrational.
+This is the single-scale GP_BESSEL_CLOSURE endpoint. It involves finitely
+many fixed prime generators, one u>0, and a normalized short-time trace;
+no prime asymptotics, strong KGRH, factorial moduli, RH, or long-time
+convolution limit is needed for the equivalence. Actual equality for the
+GP specialization is WX02.
+
+BX23  GP_EMPORER_THETA_BESSEL_POSITIVE_MEASURE  (!!)
+---------------------------------------------------
+Define Θ_v(y)=Σ_{n∈Z^N}exp(-v|n-y|²), v=1/(4t)>0. The finite-scale
+Poisson and Bessel expansion of BX22 is exactly
+ e^(Na)ω_t(e^(-u L_1))= [Σ_m c_m(a)Θ_v(A^T m)]/Θ_v(0).
+Subtract m=0 and multiply by the denominator:
+ F_A(v;a)=Θ_v(0)[e^(Na)ω_t(e^(-u L_1))-I_0(a)^N]
+         =Σ_{m≠0}Σ_n c_m(a) exp(-v|A^T m-n|²).
+Define λ_{m,n}=|A^T m-n|² and the positive measure
+ ρ_A=Σ_{m≠0,n} c_m(a) δ_{λ_{m,n}} on [0,∞).
+It is locally finite: for each m, the number of n with λ≤R is bounded
+uniformly by C_N(1+sqrt R)^N, and Σ c_m is finite. For any v>0 the Gaussian
+sum is uniformly bounded in A^T m, so F_A(v;a)<∞. Hence
+ F_A(v;a)=∫exp(-vλ)dρ_A(λ),
+ (-1)^j ∂_v^j F_A(v;a)=∫λ^j exp(-vλ)dρ_A(λ)≥0.
+Differentiate by domination with a smaller positive Gaussian scale.
+By dominated convergence at any v≥v0>0,
+ lim_{v→∞} F_A(v;a)=ρ_A({0})=Σ_{m∈G^⊥\{0}} c_m(a).
+In particular
+ [∀k≤N α_k∉Q] ⇔ [ρ_A({0})=0] ⇔ [F_A(v;a)→0].
+The exact defect is positive and completely monotone; no cancellations or
+unproved sign assumptions enter its construction.
+
+BX24  GP_HERGLOTZ_POSITIVE_OPERATOR_CLOSURE  (!!)
+------------------------------------------------
+Fix v0>0; let dν(λ)=e^(-v0λ)dρ_A(λ), a finite positive measure.
+On H_GP=ℓ²((Z^N\{0})×Z^N) define the multiplication operator Λ_GP with
+entries λ_{m,n} and domain {f:Σ λ_{m,n}² |f_{m,n}|²<∞}.
+It is positive self-adjoint. The vector ξ_{m,n}=sqrt(c_m(a))e^(-v0λ_{m,n}/2)
+is in H_GP and has every entry positive. Then
+ F_A(v0+v;a)=⟨exp(-vΛ_GP)ξ,ξ⟩, v≥0,
+ R_A(z)=⟨(Λ_GP+zI)^(-1)ξ,ξ⟩=∫dν(λ)/(λ+z), z∉(-∞,0].
+The latter is holomorphic on the slit plane by local resolvent bounds, and
+ R_A(z)=∫_0^∞ e^(-zx)F_A(v0+x;a)dx, Re z>0,
+by Fubini with absolute convergence. For Im z>0,
+ Im(-R_A(z))=Im z ∫ |λ+z|^-2 dν(λ)>0.
+Thus -R_A is Herglotz. No external RR conjecture is needed for this resolvent.
+Furthermore
+ lim_{x↓0} xR_A(x)=ν({0})=ρ_A({0})=||P_{ker Λ_GP}ξ||².
+By positivity of every ξ entry, the right side is zero iff ker Λ_GP=0.
+This gives the exact equivalence between GP irrationality, injectivity,
+zero spectral atom, heat decay to zero, and vanishing resolvent residue.
+
+BX25  GP_SHARP_THETA_BESSEL_DECAY_EQUIVALENCE  (!!)
+--------------------------------------------------
+For each m put R=|m|_1 and d_A(m)=dist(A^T m,Z^N). For j≥0 and fixed a>0,
+ (a/2)^j/j! ≤ I_j(a) ≤ exp(a²/4)(a/2)^j/j!,  I_-j=I_j.
+This is the positive series for I_j. Stirling and the entropy bound
+Σ |m_j|log|m_j|=R log R+O_N(R) yield uniformly as R→∞
+ -log c_m(a)=R log R+O_{a,N}(R).
+For v≥1, choose a nearest n to A^T m; then
+ e^(-v d_A(m)²) ≤ Θ_v(A^T m) ≤ C_N e^(-v d_A(m)²/2).
+The upper bound follows by extracting half the minimum exponent and
+bounding the remaining periodized Gaussian at v/2≥1/2.
+
+For τ>0 the following equivalence holds (fixed a>0):
+ [CX04: ∀k,j≠0 ||jα_k||≥c|j|^-τ for some c>0]
+ ⇔ [F_A(v;a)≤C exp(-c' v^(1/(2τ+1))(log v)^(2τ/(2τ+1))) for v≥2].
+Forward: A^T m=diag(α)V^T m. Since V^T m is a nonzero integer vector,
+d_A(m)≥c_1 R^-τ. For large R, c_m≤exp(-c_2 R log R). Split off half of
+this factorial exponent to make the sum finite, and optimize
+ c_3 R log R + c_4 v R^-2τ.
+The minimum has scale R≈(v/log v)^(1/(2τ+1)), with value bounded below by
+c_5 v^(1/(2τ+1))(log v)^(2τ/(2τ+1)). For example, split R at this scale;
+above it use R log R and below it use v R^-2τ. Handle bounded R separately.
+Reverse: use m=j adj(V^T)e_k (nonzero), and d_A(m)=||j det(V) α_k||.
+The nearest term gives F_A(v;a)≥c_m(a)e^(-v d_A(m)²). Put
+ v=K |j|^(2τ+1) log |j|, |j|≥2.
+Then the asserted exponent is comparable to K^(1/(2τ+1))|j|log|j|
+for fixed K and large |j|. Taking K large beats -log c_m≤C|j|log|j|.
+Rearranging gives d_A(m)≥c_6 |j|^-τ, hence ||jα_k||≥d_A(m)/|det V|.
+F_A→0 excludes rational coordinates, so finitely many remaining j can
+be absorbed into the constant. This is a true iff, not a proof of CX04.
+
+For all irrational coordinates (μ_max as in BX20),
+ β_B=liminf_{v→∞} log(-log F_A(v;a))/log v=1/(2μ_max-1),
+with 1/∞=0. Derive by testing τ above and below μ_max-1 in the iff; the
+logarithmic factor does not affect the liminf (use slightly separated
+exponents). Combined with BX20,
+ β_B=β_H/(2-β_H),  β_H=1/μ_max.
+
+BX26  GP_RESOLVENT_SPECTRAL_CLASSIFICATION  (!!)
+-----------------------------------------------
+σ(Λ_GP)=closure{λ_{m,n}} by the diagonal spectral theorem.
+If some α_k is irrational, choose m=j adj(V^T)e_k, giving
+ A^T m=j det(V)α_k e_k. Vary j≠0 and n supported in coordinate k;
+ the real values j det(V)α_k - n_k are dense in R, hence their squares
+ are dense in [0,∞). Thus σ(Λ_GP)=supp ν=[0,∞).
+If all α_k are rational with common denominator q, all λ_{m,n} lie in
+q^-2 N_0, so spectral locations are discrete (multiplicities need not be
+finite). In both cases the operator has a complete diagonal eigenbasis;
+a dense spectrum does not mean an absolutely continuous spectral measure.
+With at least one rational coordinate there is a zero eigenvalue by BX24.
+If all are irrational the kernel is zero and 0 is a non-isolated spectral
+point, so the self-adjoint operator has dense but nonsurjective range.
+Consequently 0 belongs to the continuous spectrum (in the operator-
+theoretic sense) iff all α_k are irrational.
+
+For each λ0≥0 the Stieltjes boundary identity is
+ lim_{η↓0} iη R_A(-λ0+iη)=ν({λ0}),
+by dominated convergence using |iη/(λ-λ0+iη)|≤1. Every atom produces a
+nonremovable singularity. If any coordinate is irrational, atoms are dense
+in [0,∞), so no analytic or meromorphic continuation across any open part
+of the negative real ray is possible (and 0 is an accumulation point).
+If all coordinates are rational, collect equal atom locations. On any
+compact avoiding these discrete locations the Stieltjes sum converges
+normally since ν is finite and large λ denominators are bounded away
+from zero. Thus R_A is globally meromorphic iff all coordinates are rational.
+The phrase 'natural boundary' here refers to noncontinuation through the
+slit ray, not a critical vertical line of the original KGRH function.
+
+BX27  GP_INVERSE_MOMENT_CRITICAL_EXPONENT  (!!)
+----------------------------------------------
+Assume all α_k irrational, hence d_A(m)>0 for m≠0. Define
+ β_A=limsup_{R=|m|_1→∞} log(1/d_A(m))/(R log R),
+ M(r)=∫_{(0,∞)} λ^-r dν(λ), r>0 (possibly infinite).
+One has, with comparison constants independent of r>0,
+ M(r) ≍ Σ_{m≠0} c_m(a)d_A(m)^(-2r).
+Proof: nearest n gives lower factor at least exp(-v0 N/4), since
+ d_A(m)²≤N/4. For the upper bound extract d_A(m)^(-2r) and sum the
+ remaining Gaussian, uniformly bounded at fixed v0>0.
+By BX25, summands have logarithm -R log R+2r log(1/d_A(m))+O(R).
+If 2rβ_A<1, for all sufficiently large R this is ≤-c R log R; the number
+of m of radius R is polynomial, giving convergence. If 2rβ_A>1,
+a subsequence makes summands grow without bound. Therefore
+ sup({r>0:M(r)<∞}∪{0})=1/(2β_A), with the usual 0 and ∞ conventions.
+The endpoint at equality is not decided by this invariant.
+
+Tonelli gives Γ(r)M(r)=∫_0^∞ v^(r-1)F_A(v0+v;a)dv.
+The lower integral near zero is finite for r>0. Monotonicity shows that
+M(r)<∞ implies F_A(v0+v;a)=O(v^-r), by integrating over [v/2,v].
+Conversely a decay bound O(v^-s), s>r, implies M(r)<∞. Hence
+ liminf_{v→∞} [-log F_A(v;a)]/log v=1/(2β_A).
+In particular β_A=0 iff all inverse moments are finite iff F_A decays
+faster than every fixed inverse power. Finite irrationality exponents imply
+β_A=0, but the reverse need not follow from these arguments.
+
+Boundary derivatives: (-1)^j R_A^(j)(x)/j!=∫(λ+x)^(-j-1)dν(λ), x>0.
+Monotone convergence gives the limit M(j+1), possibly infinite. Thus
+β_A=0 iff R_A has a finite C^∞ extension from the right to x=0.
+Continuity of each derivative at 0 follows by domination with its finite
+moment; the fundamental theorem of calculus inductively identifies the
+right derivatives. Since supp ν meets every (0,ε), for all ε>0
+ M(j+1)≥ν((0,ε)) ε^(-j-1); hence M(j+1)^(1/j)→∞.
+The Taylor series then has zero radius, despite C^∞ regularity. Irrationality
+alone never gives an analytic extension through 0. The all-irrational
+scope matters; if there is a rational coordinate, R_A already diverges
+at 0 because of its positive zero atom.
+
+BX28  GP_GEVREY_IRRATIONALITY_IDENTITY  (!!)
+-------------------------------------------
+Assume all α_k irrational. Let
+ τ_A=limsup_{|m|→∞} [-log d_A(m)]/log|m|.
+Then τ_A=μ_max-1 (possibly ∞). Indeed V^T m has a nonzero integer component
+of magnitude O(|m|); individual Diophantine lower bounds for every
+τ>μ_max-1 give τ_A≤μ_max-1. Conversely test m=j adj(V^T)e_k, use
+ d_A(m)=||j det(V) α_k|| ≤ |det V| ||jα_k||,
+and take near-optimal rational approximants in the worst coordinate.
+
+If τ_A is finite, all inverse moments exist. Given a uniform bound
+ d_A(m)≥c|m|^-τ (e.g. any τ>τ_A), BX27 and factorial Bessel decay give
+ M(r)≤C^r(r/log r)^(2τr), r≥2.
+To justify the optimization, split off exp(-c_1 R log R) for summability
+and maximize 2τr log R-c_1 R log R. The maximizing R is O(r/log r) for
+large r, by differentiating; the remaining factors and small R are C^r.
+For the lower logarithmic exponent, take a subsequence R_j→∞ with
+ log(1/d_A(m_j)) ≥ (τ_A-ε)log R_j, and r_j≈R_j log R_j. One summand gives
+ log M(r_j)≥2(τ_A-ε)r_j log R_j - R_j log R_j-O(R_j).
+Divide by r_j log r_j, let j→∞, then ε↓0. Thus
+ limsup_{r→∞} log M(r)/(r log r)=2τ_A.
+By Stirling and BX27,
+ limsup_{j→∞} log|R_A^(j)(0)|/(j log j)=1+2τ_A=2μ_max-1.
+Define G^g([0,1]) by sup_x |f^(j)(x)|≤C D^j(j!)^g, j≥0,
+using one-sided derivatives at the endpoint. The absolute derivative
+supremum is attained at x=0 by the positive Stieltjes formula. The
+preceding bounds and limsup prove
+ inf{g≥1:R_A∈G^g([0,1])}=2μ_max-1.
+The infimum need not be attained at its endpoint. For μ_max=∞ there is no
+finite Gevrey order: if moments are all finite, the same near-optimal
+subsequence argument yields arbitrarily large logarithmic exponents;
+if not, no C^∞ extension exists. This uses the convention inf ∅=∞.
+
+Master quantitative invariant (finite μ_max):
+ μ_max = 1+τ_A = 1/β_H = (1+1/β_B)/2 = (g_GP+1)/2,
+ β_B = β_H/(2-β_H)=1/g_GP.
+These are equivalences of invariants, not independent Diophantine estimates.
+
+BX29  GP_RATIONAL_ATOM_FACTORIAL_SCALE  (!!)
+--------------------------------------------
+Suppose exactly one rational coordinate, α_k=b/q in lowest terms, all
+others irrational. Let v_k∈Z^N primitive on the line generated by
+adj(V^T)e_k, choose its sign with V^T v_k=D_k e_k, D_k>0.
+For any annihilator m, (V^T m)_j=0 for j≠k, since α_j is irrational;
+so m∈Z v_k. The kth condition is q|jD_k, whence
+ G^⊥=d_k Z v_k, d_k=q/gcd(q,D_k).
+Consequently
+ ρ_A({0})=2 Σ_{j≥1} Π_{ℓ=1}^N I_{j d_k |(v_k)_ℓ|}(a),
+ -log ρ_A({0})=d_k |v_k|_1 log d_k+O_{a,V}(d_k) as d_k→∞.
+Proof: j=1 and BX25 give the lower mass estimate; the upper follows from
+summing exp(-j d_k |v_k|_1 log(j d_k)+O(j d_k)), dominated at logarithmic
+scale by the first term for sufficiently large d_k. Constants are for fixed
+matrix and a. The rational numerator b does not affect the conductor.
+
+For N=1 and V=Q_k(p), d=q/gcd(q,V), the defect is exactly
+ ρ_A({0})=d^-1 Σ_{j=0}^{d-1} exp(a cos(2πj/d))-I_0(a)
+         =2 Σ_{j≥1} I_{jd}(a) ~ 2(a/2)^d/d!   (d→∞).
+The discrete mean projects onto multiples of d. From the I_j series,
+I_d(a)/[(a/2)^d/d!]→1 since (d+1)...(d+ℓ)≥(d+1)^ℓ in the higher terms;
+the j≥2 tail is negligible by the factorial bound. Thus rational
+obstructions can have arbitrarily small positive mass.
+
+BX30  GP_TOPOLOGICAL_CONTINUITY_FINITE_SCALE_STABILITY  (!!)
+-------------------------------------------------------------
+For fixed V,a define Z(α)=ρ_A({0})=inf_{v≥1}F_A(v;a), A=V diag(α).
+Each F_A(v;a) is continuous in A (uniform convergence from bounded
+periodized Gaussians and summable c_m). Hence Z is upper semicontinuous.
+Z≥0 and its zero set is exactly the dense set of coordinatewise irrational
+tuples. Therefore continuity holds precisely at points with Z=0:
+upper semicontinuity and nonnegativity give continuity there; at Z>0 a
+sequence of irrational-coordinate tuples has Z=0, proving discontinuity.
+
+For v≥1, ||∇Θ_v||_∞≤C_N sqrt(v), by termwise differentiation and extracting
+half of the Gaussian exponent. The mean-value bound and Σ |m|c_m<∞ give
+ |F_A(v;a)-F_B(v;a)|≤C_{N,a} sqrt(v) ||A-B||.
+Also uniformly in A and v≥1,
+ Σ_{|m|_1>R} c_m(a)Θ_v(A^T m) ≤ exp(-R log R+O_{N,a}(R))
+as R→∞, by the factorial bound and the polynomial number of integer vectors
+of each radius. These yield explicit finite-scale truncation and perturbation
+bounds. However, rational obstructions of BX29 can be arbitrarily small,
+so finite-scale numerical approximability is not a uniform zero-mass
+certificate. No effective uniform bound on the actual GP denominators is
+obtained here.
+
+============================================================
+V. PARAMETER DIFFERENTIAL, FRACTAL AND RATIONAL-SHADOWING IDENTITIES
+============================================================
+
+BX31  KGRH_GP_DIFFERENTIAL_SHIFT_ALGEBRA  (!)
+--------------------------------------------
+Let N≥1, h=(h_1,...,h_N)∈Z^N\{0}, α∈T^N, and set
+ D_h(s;α)=φ(L)Σ_{p≡1 mod L} (log p)p^(-s)e(Σ_k h_k α_k Q_k(p)).
+The Fourier support is n_p=(h_k Q_k(p))_k. At least one h_k is nonzero,
+so n_p is distinct and has polynomially growing norm. For test functions
+on T^N, rapid Fourier decay proves entire distribution-valued holomorphy
+by normal convergence in sufficiently negative Sobolev norms locally in s.
+Put S_a F(s)=F(s-a). Exact identities:
+ ∂_{α_k}D_h=2πi h_k (S_{3k}-S_{3k-1})D_h,
+ ∂_{α_{k+1}}D_h=(h_{k+1}/h_k) S_3∂_{α_k}D_h (h_k≠0),
+ ∂_α^r D_h=Π_k [2πi h_k (S_{3k}-S_{3k-1})]^(r_k) D_h.
+Proof: differentiation multiplies each prime coefficient by
+2πi h_k Q_k(p); Q_k(p)=p^(3k)-p^(3k-1), and Q_{k+1}(p)=p³ Q_k(p).
+The termwise identities hold for Re s sufficiently large for the given
+order and everywhere as identities of holomorphic D'(T^N)-valued functions.
+For h_k=0 the corresponding derivative vanishes. No conclusion of
+pointwise continuation at a fixed GP tuple follows. Dependencies: BX09,
+BX10, Fourier test-function decay.
+
+BX32  KGRH_EXACT_FRACTIONAL_INCREMENT  (!!)
+------------------------------------------
+Fix k,L,h, d=3k, σ=Re s>1/2, η=|hδ|→0, and let T_δ be parameter translation.
+By Fourier orthogonality (BX06/BX10), the exact identity is
+ I_s(δ)=||T_δ D_h(s)-D_h(s)||²_2
+       =φ(L)² Σ_{p≡1 mod L} (log p)² p^(-2σ)|e(hδ Q_k(p))-1|².
+The imaginary part of s does not enter. Set λ=(2σ-1)/d.
+For 0<λ<2,
+ I_s(δ) ~ [φ(L)π(2π)^λ/(d² Γ(1+λ)sin(πλ/2))]
+           η^λ log(1/η).
+Proof: Y=η^(-1/d). With θ_L(x)~x/φ(L), the measures
+Y^(-1)Σ_{p≡1 mod L}(log p)δ_{p/Y} converge vaguely on (0,∞) to dx/φ(L).
+After dividing I_s(δ) by φ(L)²Y^(1-2σ)log Y, the integrand at x=p/Y is
+ x^(-2σ)(1+log x/log Y)|e(sign(hδ)(x^d-x^(d-1)/Y))-1|².
+On compact x-intervals in (0,∞) this converges uniformly to
+ x^(-2σ)|e(x^d)-1|². The sign does not matter. For p<εY use
+|e(ηQ_k(p))-1|²≤C(p/Y)^(2d) and θ_L(x)≤C_L x; dyadic or Stieltjes bounds
+on this part after normalization are O(ε^(2d-2σ+1)) for ε<1. For p>RY,
+R>1, use |e-1|²≤4 and θ_L(x)≤C_L x; the normalized tail is bounded by
+C∫_R^∞ x^(-2σ)(1+log x)dx (up to an equivalent dyadic sum). Both tails
+vanish in the stated λ range. The scaled limit is thus
+ I_s(δ) ~ φ(L)Y^(1-2σ)log Y ∫_0^∞ x^(-2σ)|e(x^d)-1|²dx.
+Substitute u=x^d to obtain the integral (1/d)∫_0^∞2(1-cos(2πu))u^(-1-λ)du.
+The standard fractional cosine integral is
+ ∫_0^∞ 2(1-cos(2πu))u^(-1-λ)du
+   =π(2π)^λ/[Γ(1+λ)sin(πλ/2)], 0<λ<2.
+It follows directly by writing u^(-1-λ)=Γ(1+λ)^(-1)∫_0^∞ t^λ e^(-tu)dt,
+using Tonelli and ∫_0^∞(1-cos(bu))e^(-tu)du=b²/[t(t²+b²)],
+then the Euler beta integral. Since log Y=log(1/η)/d, the constant follows.
+
+At σ=d+1/2,
+ I_s(δ) ~ [2π² φ(L)/d²] η² log²(1/η).
+Proof: for p≤εY, the phase square is 4π²η² Q_k(p)² times 1+O(ε^(2d)),
+with the relative error uniform. Also
+ Σ_{p≤εY,p≡1 mod L} (log p)²(1-1/p)²/p
+   ~ (log Y)²/(2φ(L))
+for each fixed 0<ε<1 by partial summation (the 1/p correction is summable).
+The complementary p>εY part is O_ε(Y^(-2d)log Y), using θ_L(x)≪x.
+Divide by η² log²Y and send ε↓0 to obtain the constant.
+
+For σ>d+1/2, dominated convergence gives
+ lim_{δ→0} I_s(δ)/δ²
+   =(2πh)²φ(L)²Σ_{p≡1 mod L}(log p)²Q_k(p)² p^(-2σ).
+This is the squared L² norm of the parameter derivative from BX31.
+In particular the exact L² modulus is of power-log type below the first
+differentiability threshold, and has the squared logarithm at the threshold.
+This is a metric regularity result, not a pointwise Hölder estimate or GP
+trace estimate. Dependencies: REF01/REF03/REF07, BX06, BX10, BX31.
+
+BX33  KGRH_EXCEPTIONAL_HAUSDORFF_BOUND  (!!)
+-------------------------------------------
+Fix k,L,h, d=3k, and 1/2<σ_0<1. Define E(σ_0) to be the set of α∈T for
+which the originally absolutely convergent D_h(s;α) on Re s>1 has no
+holomorphic continuation to the whole half-plane Re s>σ_0. Then
+ dim_H E(σ_0) ≤ 1-(2σ_0-1)/d.
+This concerns existence of continuation, not a claim that convergence of
+the given series is necessary for it.
+
+Proof: let K be any compact set in Re s>σ_0 and choose a bounded open
+neighborhood U of K with closure inside Re s>a, for some a>σ_0.
+Let B_j(s;α)=φ(L)Σ_{2^j≤p<2^(j+1),p≡1 mod L}(log p)p^(-s)e(hαQ_k(p)).
+Its trigonometric degree is at most M_j=ceil(C_{k,h}2^(dj)), where the
+constant is chosen sufficiently large. Orthogonality, even with all
+integers in place of primes, gives uniformly on U
+ ||B_j(s;·)||²_2 ≤ C_L (j+1)² 2^(-j(2a-1)).
+Partition T into M_j intervals of length 1/M_j. For any trigonometric
+polynomial P of degree≤M_j, the elementary one-dimensional inequality
+ sup_I |P|² ≤ 2 M_j ∫_I |P|²+2 M_j^(-1)∫_I |P'|²
+follows by choosing a point in I with |P|² no greater than its average
+and applying the fundamental theorem of calculus and Cauchy-Schwarz.
+Summing and using Fourier Bernstein ||P'||_2≤2πM_j||P||_2 yields
+ Σ_I sup_I |P|²≤C M_j||P||²_2.
+The holomorphic submean inequality gives
+ sup_{s∈K}|B_j(s;α)|²≤C_K∫_U |B_j(s;α)|²dA(s).
+Combining the two inequalities and interchanging the finite sum/integral,
+ Σ_I sup_{α∈I,s∈K}|B_j(s;α)|²
+   ≤ C_K M_j (j+1)² 2^(-j(2a-1)).
+For each θ>0, the number of cells on which this supremum exceeds
+2^(-2θj) is at most C(j+1)² 2^[j(d-2a+1+2θ)].
+If Σ_j sup_K |B_j(s;α)| diverges, then α belongs to such bad cells for
+infinitely many j, for every θ>0. Covering those limsup cells by intervals
+of diameter ≍2^(-dj) gives Hausdorff dimension at most
+1-(2a-1-2θ)/d whenever that bound is nonnegative; if the exponent in the
+count is negative the bad cells eventually disappear. Let θ↓0.
+A countable compact exhaustion K of the half-plane gives normal dyadic
+convergence outside the union of the corresponding exceptional sets.
+It agrees with the original D on Re s>1, hence is the required extension.
+The dimension bound follows by countable stability of Hausdorff dimension.
+
+Let E_1 be the set of α for which D_h cannot continue holomorphically
+from Re s>1 to any neighborhood of s=1. Then E_1⊂E(σ_0) for every σ_0<1.
+Letting σ_0↑1 yields dim_H E_1≤1-1/(3k). By BX05 E_1 contains a dense Gδ,
+so is residual, and has Lebesgue measure zero. The same upper bound holds
+for the subset with no meromorphic continuation across 1; that subset
+also contains a dense Gδ by BX05. This is a fixed-grade statement: a
+countable union over unbounded k need not have dimension strictly below 1.
+For k=3 the fixed-grade bound is 8/9; membership of ζ(7) is unresolved.
+No claim of sharpness or pointwise GP control. Dependencies: BX05, BX10,
+REF03/REF04, elementary interval coverings defining Hausdorff dimension.
+
+BX34  KGRH_RATIONAL_SHADOWING_GAMMA_LIMIT  (!!)
+---------------------------------------------
+Fix reduced rational β=b/q, L,k,h, and d=3k. For Y>0 use the smoothed
+receiver D_Y of BX11, with α_Y=β+u/Y^d for u∈R. Then
+ lim_{Y→∞} Y^(s-1)D_Y(s;α_Y)
+  = C_{k,L,h}(β) Γ((1-s)/d)/[d (1-2πihu)^((1-s)/d)],
+locally uniformly for Re s<1 and u∈R. Here C is the finite rational
+residue of BX02; positive real Y powers and principal complex powers
+are used. No RH or growth assumption.
+
+Proof: put M=[q,L], split into reduced classes r mod M with r≡1 mod L.
+Primes dividing M contribute finitely many terms and vanish after scaling
+for Re s<1. In a class the rational phase is the constant e(hβQ_k(r)).
+The measure Y^(-1)Σ_{p≡r mod M}(log p)δ_{p/Y} converges vaguely to
+φ(M)^(-1)dx by REF01. At x=p/Y the remaining factor is
+ x^(-s)exp(-x^d)exp(2πihu(x^d-x^(d-1)/Y)).
+On compact x-intervals away from zero the convergence of these factors
+is uniform for s,u in compact sets. Compactness of the family of limiting
+continuous test functions and uniform boundedness of the measures give
+uniform convergence of their integrals. The tails near x=0 are uniformly
+O(ε^(1-σ_max)) if σ_max<1, by θ(x;M,r)≤C_M x and Stieltjes or dyadic
+bounds; the tails at infinity are uniformly exponentially small, up to
+polynomial factors. Summing the class factors gives C times
+∫_0^∞ x^(-s)exp(-(1-2πihu)x^d)dx. Substitute x^d=t and evaluate the
+Laplace gamma integral on Re(1-2πihu)=1 to obtain the formula.
+
+For C≠0 and fixed real σ<1, the gamma expression is nonzero for every
+real u. Thus on each bounded u-interval there are c>0 and Y_0 such that
+ |D_Y(σ;β+u/Y^d)|≥c Y^(1-σ) for Y≥Y_0, uniformly in u there.
+At fixed rational β, the smoothing blowup scale is precisely Y^(1-σ),
+and its parameter width is Y^(-3k). For q prime with q∤Lh, C≠0 by BX05.
+The convergence and Y_0 depend on β and the fixed progression; no
+uniformity over growing rational denominators is asserted.
+Dependencies: BX02, BX05, BX11, REF01, REF07.
+
+BX35  KGRH_ARBITRARILY_SLOW_WEAK_CANCELLATION  (!!)
+--------------------------------------------------
+Fix k,L,h. For every function g:(0,1]→(0,∞) with g(δ)→0 as δ↓0, there
+exists a residual set of irrational α such that simultaneously
+ lim_{δ↓0} δD_h(1+δ;α)=0,
+ limsup_{δ↓0} |δD_h(1+δ;α)|/g(δ)=∞.
+Proof: for n≥1, let U_n be the union over 0<δ<1/n of the open sets
+ {α: |δD_h(1+δ;α)|>n g(δ)}.
+Continuity in α at fixed δ follows by absolute convergence. Every U_n
+contains every reduced rational of prime denominator q∤Lh, because its
+Abel residue is nonzero (BX05) while g→0. Thus U_n is dense. Intersect
+the U_n and the irrational set, and apply BX02's vanishing residue on
+irrationals. No continuity or monotonicity of g is required.
+
+There is a parallel smoothed statement: fix real σ<1 and any g_Y>0
+with g_Y→0 as Y→∞. On a residual set of irrational parameters,
+ lim_{Y→∞} Y^(σ-1)D_Y(σ;α)=0,
+ limsup_{Y→∞} |Y^(σ-1)D_Y(σ;α)|/g_Y=∞.
+The first limit follows from REF02 and partial summation: for each
+irrational α the complex measures Y^(-1)Σ_p (log p)e(hαQ_k(p))δ_{p/Y}
+in the fixed progression converge vaguely to zero on (0,∞), since the
+weighted cumulative sum is o(X). Their total variations are bounded by
+untwisted prime measures, so the same small-x and large-x tail estimates
+as in BX34 justify the weight x^(-σ)e^(-x^d). For the second limit, use
+open sets {α: |Y^(σ-1)D_Y(σ;α)|>n g_Y} unioned over Y>n; continuity at
+fixed Y follows from normal absolute convergence, and density follows
+from BX34 at prime-denominator rational points with C≠0.
+Countably many choices of rates and fixed grades/scales can be intersected.
+For example at 1/2<σ<1 take g_Y=Y^(-(1-σ)/2): D_Y is unbounded on a
+residual irrational set. This excludes CX03 there by BX11, and is not by
+itself an exclusion of bare holomorphic continuation without growth.
+No universal convergence rate follows from irrationality alone. These
+are obstructions for proposed uniform GP trace arguments, not an actual
+GP-specific lower bound. Dependencies: BX02, BX05, BX11, BX34, REF02/03.
+
+BX36  KGRH_LOCAL_GLOBAL_RESIDUE_FACTORIZATION  (!!)
+--------------------------------------------------
+Fix k≥1 and d=3k. For a rational α, reduce the effective phase hα=c/q,
+with q≥1 and (c,q)=1. Write q=Π_{ℓ|q}ℓ^a, with a=v_ℓ(q), and put
+ b=min(a,v_ℓ(L)), c_ℓ=c(q/ℓ^a)^(-1) mod ℓ^a.
+Define U_{ℓ^a,b}={x∈(Z/ℓ^a Z)^× : x≡1 mod ℓ^b}; b=0 means all units.
+For c coprime to ℓ set
+ C_{ℓ^a,b}(c)=|U_{ℓ^a,b}|^(-1)Σ_{x∈U_{ℓ^a,b}} e(c Q_k(x)/ℓ^a).
+Then the rational residue from BX02 is exactly
+ C_{k,L,h}(α)=Π_{ℓ|q} C_{ℓ^a,b}(c_ℓ).
+An empty product (q=1) is 1.
+
+Proof: replacing the original denominator of α by the reduced denominator
+of hα leaves the normalized mean unchanged. Indeed, the uniform measure on
+units u≡1 mod L at the larger common modulus pushes forward uniformly under
+reduction to units with the same restriction at the smaller common modulus;
+this is a surjective homomorphism of finite groups. The image of the latter
+under reduction mod q is exactly the product of U_{ℓ^a,b}. For surjectivity,
+at every prime dividing q and L lift to the larger prime power, imposing
+u≡1 mod the L-part; the conditions agree modulo the smaller prime power.
+At primes dividing L alone select the class 1. CRT assembles the lifts.
+Each fiber has the same size, so the normalized mean is uniform. CRT also
+gives e(cz/q)=Π_{ℓ|q}e(c_ℓ z/ℓ^a), proving the factorization.
+In particular C=0 iff at least one local factor is zero.
+Dependencies: BX02, elementary CRT and finite group counting.
+
+BX37  KGRH_EXACT_LOCAL_STATIONARY_PHASE  (!!)
+--------------------------------------------
+Assume ℓ prime, a≥1, 0≤b≤a and (c,ℓ)=1. Write f(x)=Q_k(x)=x^d-x^(d-1).
+The complete zero/nonzero classification is
+ b=a: C_{ℓ^a,b}(c)=1;
+ 0<b<a: C_{ℓ^a,b}(c)=0;
+ b=0,a=1: C_{ℓ,0}(c)≠0;
+ b=0,a≥2,ℓ|d(d-1): C_{ℓ^a,0}(c)=0;
+ b=0,a≥2,ℓ∤d(d-1): |C_{ℓ^a,0}(c)|=ℓ^(1-a/2)/(ℓ-1).
+
+Proof for b>0: f(1)=0 and f'(x)=x^(d-2)(dx-(d-1))≡1 mod ℓ for
+x≡1 mod ℓ^b. At level b the coset {1} maps to the ideal {0}. Inductively,
+each lift x+ℓ^j t of an admissible class mod ℓ^j has
+ f(x+ℓ^j t)≡f(x)+ℓ^j t f'(x) mod ℓ^(j+1), j≥b≥1.
+Since f'(x) is a unit, the ℓ lifts biject onto the ℓ lifts of f(x).
+Thus f maps U_{ℓ^a,b} bijectively to the multiples of ℓ^b mod ℓ^a.
+The normalized additive character sum is 1 when b=a and 0 otherwise.
+For b=0,a=1, vanishing would make a polynomial of degree ≤ℓ-1 with
+nonnegative integer coefficients summing to ℓ-1 vanish at a primitive ℓth
+root of unity. By irreducibility of Φ_ℓ it would be a constant integer
+multiple of Φ_ℓ, impossible since ℓ does not divide ℓ-1 (cf. BX05).
+
+For b=0 and a≥2, set S_a(c)=Σ_{x unit mod ℓ^a}e(c f(x)/ℓ^a).
+Group x as x0+ℓ^(a-1)t, with t mod ℓ. The inner sum is zero unless
+f'(x0)≡0 mod ℓ. On units the derivative condition is dx0≡d-1 mod ℓ.
+There is no unit solution if ℓ|d(d-1); hence S_a=0 in that case.
+Otherwise ℓ is odd and the unique stationary root at each prime-power
+level is x_*=(d-1)d^(-1) mod ℓ^a. Its second derivative satisfies
+ f''(x_*)≡d x_*^(d-2) mod ℓ, a unit.
+
+Even a=2r≥2: decompose x=x0+ℓ^r t with x0 unit mod ℓ^r and t mod ℓ^r.
+Taylor expansion modulo ℓ^(2r) leaves only the linear correction.
+Orthogonality forces f'(x0)≡0 mod ℓ^r, hence x0=x_* mod ℓ^r.
+All lifts of this class have the phase f(x_*) mod ℓ^(2r), by the same
+Taylor expansion using f'(x_*)≡0 mod ℓ^(2r). Thus
+ S_(2r)(c)=ℓ^r e(c f(x_*)/ℓ^(2r)).
+
+Odd a=2r+1≥3: decompose x=x0+ℓ^(r+1)t with x0 unit mod ℓ^(r+1),
+t mod ℓ^r. Orthogonality again forces x0=x_* mod ℓ^r. The surviving
+classes are x0=x_*+ℓ^r v mod ℓ^(r+1) for v mod ℓ. The linear term at x_*
+vanishes mod ℓ^a, and the cubic and higher terms vanish since 3r≥2r+1.
+The quadratic term gives
+ S_(2r+1)(c)=ℓ^r e(c f(x_*)/ℓ^(2r+1)) Σ_{v mod ℓ} e(B v²/ℓ),
+ B=c f''(x_*) 2^(-1) mod ℓ (inverse of 2 modulo ℓ).
+For B≠0 the square of the absolute value of this quadratic sum is ℓ:
+expand over v,w and substitute u=v-w,z=v+w, a bijection mod odd ℓ;
+Σ_{u,z}e(Buz/ℓ)=ℓ. Hence |S_a|=ℓ^(a/2) in both cases. Divide by φ(ℓ^a).
+No asymptotic or GRH input is used; this is exact local arithmetic.
+Dependencies: BX36, BX05 (prime cyclotomic argument), elementary Taylor
+congruences and finite character orthogonality.
+
+BX38  KGRH_BAD_PRIME_SUPPORT_REDUCTION  (!!)
+------------------------------------------
+Define R_k=rad(d(d-1)) with d=3k. At L=1, for rational α and hα=c/q
+reduced, BX36–37 give
+ C_{k,1,h}(α)≠0 ⇔ ∀ℓ|R_k : v_ℓ(q)≤1.
+More generally C_{k,L,h}(α)≠0 iff every prime ℓ|q, a=v_ℓ(q), satisfies
+ either v_ℓ(L)≥a, or v_ℓ(L)=0 and (a=1 or ℓ∤R_k).
+Indeed, these are exactly the nonzero local cases of BX37.
+For any real α, put r_{L,h}(α)=lim_{σ↓1}(σ-1)D_{k,L,h}(σ;α). Then
+ α irrational ⇔ ∀j≥1 r_{R_k^j,1}(α)=0
+              ⇔ ∀j≥1 r_{1,R_k^j}(α)=0.
+In either test, replace all j≥1 by any unbounded subsequence of j.
+Proof: irrational α gives zero for every fixed L,h by BX02/REF02.
+For rational α=a0/q0 in lowest terms, take j≥max_{ℓ|R_k}v_ℓ(q0), with
+max over an empty support interpreted as 0. For the progression test,
+all bad-prime denominator factors divide R_k^j and contribute 1, whereas
+good-prime factors see b=0 and are nonzero. For the harmonic test,
+R_k^j absorbs the entire bad-prime part of the denominator, leaving
+only good-prime factors, whose residues at L=1 are nonzero. Thus each
+test has nonzero residue for all sufficiently large j on every rational α.
+
+Prime-support minimality: if a family of L with h=1 uses no factor ℓ for
+some ℓ|R_k, α=1/ℓ² gives zero residues throughout the family by BX37.
+Likewise a family of h with L=1 omitting such an ℓ fails at 1/ℓ².
+In fact the harmonic family at L=1 detects all rational α iff for every
+integer n≥1 supported on primes dividing R_k some h in the family is
+multiple of n. Sufficiency follows by taking n=Π_{ℓ|R_k}ℓ^max(v_ℓ(q0)-1,0).
+Necessity follows by testing the rational with denominator Π_{ℓ|n}ℓ^(v_ℓ(n)+1).
+Thus support on R_k is sufficient, and every prime of R_k is necessary
+for a universal family using only progression moduli or only harmonics.
+For the progression-only family, cofinal divisibility on R_k-supported
+integers is necessary, but it is not sufficient if extra good primes
+are allowed to occur with partially absorbed exponents. The restricted
+family L=R_k^j avoids that issue.
+
+At k=3, d=9, R_3=6. Hence ζ(7) irrational iff the weak residues vanish
+at all L=6^j,h=1 (or at all L=1,h=6^j). Strong KGRH on either cofinal
+family suffices. The reduced progression test is weaker than canonical
+strong KGRH over all L; it does not replace WX01. No cancellation at the
+actual ζ(7) is proved. Under CX01 at the relevant common character
+modulus, the local criterion also classifies strong KGRH at each rational
+parameter; e.g. at L=1 it holds iff the effective denominator has a
+squared prime factor dividing R_k. Dependencies: BX02, BX03 [CX01 for the
+strong rational classification only], BX36, BX37.
+
+BX39  KGRH_FINITE_TEST_OBSTRUCTION  (!!)
+---------------------------------------
+Fix k and any finite nonempty family (L_i,h_i), h_i≠0. Choose an integer
+ A>max_i (v_2(|h_i|)+max(1,v_2(L_i))).
+The effective denominator at α=2^(-A) has 2-adic exponent
+ a_i=A-v_2(|h_i|)>max(1,v_2(L_i)).
+Since 2|d(d-1), BX37 gives zero local residue: either 0<b_i<a_i, or
+b_i=0,a_i≥2 at a bad prime. Thus C_{k,L_i,h_i}(α)=0 for every i.
+The same holds for all reduced rational phases α=u/2^A with u odd.
+Consequently there is no finite universal collection of these weak
+residue tests that forces irrationality. In fact the rational points
+simultaneously passing them are dense in R, by taking arbitrarily large A
+and all odd u. Under CX01 for the finitely many relevant common moduli,
+BX03 gives the same conclusion for the corresponding strong tests.
+This does not say that finite tests combined with other independent
+information about α cannot suffice. Dependencies: BX02, BX03 [CX01 for
+strong tests only], BX37.
+
+BX40  GP_KGRH_EXACT_PRIME_POWER_COLLISION_COUNT  (!!)
+--------------------------------------------------
+For prime ℓ and a≥1, write
+ N_a=#{(x,y)∈((Z/ℓ^a Z)^×)^2 : Q_k(x)=Q_k(y) mod ℓ^a}.
+Set g_d=gcd(d,ℓ-1), g_(d-1)=gcd(d-1,ℓ-1), and ε_ℓ=1_{ℓ∤d(d-1)}.
+Then
+ N_a=ℓ^(a-1)[2ℓ-1-g_d-g_(d-1)+(a-1)(ℓ-1)ε_ℓ].
+
+Proof at a=1: over F_ℓ^× substitute x=t y. Equality of f(x),f(y)
+is equivalent to (t^d-1)y=t^(d-1)-1, since y is a unit.
+For t=1 all ℓ-1 unit y work. For t≠1 with t^d=1 there is no solution,
+for t≠1 with t^(d-1)=1 the only solution is y=0, excluded. The two
+root sets intersect only at 1, since gcd(d,d-1)=1. Their union has
+cardinality g_d+g_(d-1)-1 (cyclicity of F_ℓ^×). Each remaining t gives
+exactly one nonzero y. Thus N_1=2ℓ-1-g_d-g_(d-1).
+
+For general a let C_a(c)=φ(ℓ^a)^(-1)Σ_{x unit} e(c f(x)/ℓ^a) for
+all c mod ℓ^a, including c=0. Parseval/finite orthogonality yields
+ E_a=Σ_{c mod ℓ^a}|C_a(c)|²=ℓ^a N_a/φ(ℓ^a)^2.
+The zero c contributes 1. At c with conductor ℓ^t, i.e. c=ℓ^(a-t)u,
+(u,ℓ)=1, reduction to units mod ℓ^t is uniform and C_a(c)=C_t(u).
+For t≥2, BX37 shows
+ Σ_{u unit mod ℓ^t}|C_t(u)|²=ε_ℓ φ(ℓ^t)ℓ^(2-t)/(ℓ-1)^2
+                              =ε_ℓ ℓ/(ℓ-1).
+It follows that E_a=E_1+(a-1)ε_ℓ ℓ/(ℓ-1). Substituting E_1 and
+φ(ℓ^a)=ℓ^(a-1)(ℓ-1) yields the stated integer identity for N_a.
+Equivalently, for uniformly independent unit x,y the collision probability
+is
+ P_a=N_a/φ(ℓ^a)^2
+    =[2ℓ-1-g_d-g_(d-1)+(a-1)(ℓ-1)ε_ℓ]/[ℓ^(a-1)(ℓ-1)^2].
+Good primes have an exact linear correction in the exponent a; bad
+primes do not. This is a finite arithmetic manifestation of the unique
+nondegenerate stationary point. For composite q, CRT gives
+ N(q)=Π_{ℓ^a||q}N_a, and P(q)=Π_{ℓ^a||q}P_a.
+For progression-restricted units with 1≤b≤a, BX37's bijection instead
+gives N_a^(b)=ℓ^(a-b), the number of admissible units: only x=y collides.
+Dependencies: BX36, BX37, elementary finite-field and Fourier arithmetic.
+
+BX41  GP_LOCAL_QUADRATIC_NORMAL_FORM  (!!)
+------------------------------------------
+Fix d=3k, f(x)=Q_k(x), and a stationary prime ℓ∤d(d-1). Such an ℓ is odd.
+The unique critical unit in Z_ℓ is x_*=(d-1)/d. Its critical value and
+quadratic coefficient are
+ y_* = -(d-1)^(d-1)/d^d,
+ B_* = f''(x_*)/2 = (d/2)x_*^(d-2) ∈ Z_ℓ^×.
+Because f'(x_*)=0, expansion in x-x_* gives the exact polynomial identity
+ f(x)=y_*+B_*(x-x_*)² u(x),
+where u is a polynomial over Z_ℓ with u(x_*)=1. In the ball x_*+ℓZ_ℓ,
+u(x)≡1 mod ℓ. Hensel lifting gives a unique square root w(x)≡1 mod ℓ of
+u(x). The coordinate z(x)=(x-x_*)w(x) maps x_*+ℓZ_ℓ to ℓZ_ℓ and satisfies
+ f(x)=y_*+B_* z(x)².
+To prove bijectivity and compatibility with finite reduction, let x,x'
+be distinct points of the ball. Since w(x)+w(x') is a unit and u is an
+integral polynomial, v_ℓ(w(x)-w(x'))≥v_ℓ(x-x'). In the expansion
+ z(x)-z(x')=(x-x')w(x)+(x'-x_*)(w(x)-w(x')),
+the first term has valuation v_ℓ(x-x') and the second has strictly larger
+valuation. Hence the coordinate is an isometry, induces an injection of
+equal-size finite residue balls at every level, and those injections are
+bijections. Their inverse limit gives the claimed bijection, preserving
+additive Haar measure on the ball. This argument uses only elementary
+Hensel lifting of a unit square root, not any global functional equation.
+Dependencies: BX37, elementary ℓ-adic arithmetic.
+
+BX42  GP_EXACT_LOCAL_FIBER_DISTRIBUTION  (!!)
+-------------------------------------------
+Write n_a(y)=#{x mod ℓ^a: ℓ∤x, f(x)=y mod ℓ^a}. If ℓ|d(d-1), every unit
+root mod ℓ has nonzero derivative mod ℓ, so for each chosen target lift y
+there is exactly one lift of each such root at every level. In particular
+ n_a(y)=n_1(y mod ℓ) for nonstationary primes.
+For stationary ℓ define r_t=n_1(t)-1_{t=y_* mod ℓ}, t∈F_ℓ. Every one of
+these regular roots lifts uniquely. For the single stationary residue class,
+BX41 identifies all roots with z∈ℓZ/ℓ^aZ satisfying z²=b, where
+b=B_*^(-1)(y-y_*) mod ℓ^a. Thus
+ n_a(y)=r_{y mod ℓ}+S_a(b),
+where S_a(b) counts these square roots (not the exponential sum S_a of BX37).
+The exact count is
+ S_a(0)=ℓ^floor(a/2);
+ S_a(b)=2ℓ^r if v_ℓ(b)=2r<a, r≥1, and ℓ^(-2r)b is a square unit;
+ S_a(b)=0 otherwise.
+Proof: z²≡0 iff z is divisible by ℓ^ceil(a/2). For b≠0 the valuation of
+z is forced to be r=v_ℓ(b)/2≥1. Division by ℓ^(2r) leaves a unit square
+congruence mod ℓ^(a-2r), with two roots iff the unit is a square mod ℓ.
+Each such root has ℓ^r lifts to z/ℓ^r mod ℓ^(a-r). This proves the count,
+including a=1. The number of targets b of the second kind for a given r is
+ (ℓ-1)ℓ^(a-2r-1)/2.
+The formula for S_a vanishes if y is outside the critical residue class.
+All statements concern unit source classes, not all residues of the domain.
+Dependencies: BX37, BX41, elementary finite-field square-root counting.
+
+BX43  GP_HIGHER_COLLISION_MOMENT_IDENTITY  (!!)
+---------------------------------------------
+For positive integers m let M_m(ℓ,a)=Σ_{y mod ℓ^a}n_a(y)^m. This counts
+ordered m-tuples of units with the same f-value mod ℓ^a. In the nonstationary
+case BX42 gives M_m(ℓ,a)=ℓ^(a-1)M_m(ℓ,1).
+In the stationary case use r_t from BX42 and let H_j(ℓ,a)=Σ_b S_a(b)^j
+for j≥1. The counts in BX42 give exactly
+ H_j(ℓ,a)=ℓ^(j floor(a/2))
+          +2^(j-1)(ℓ-1)ℓ^(a-1)Σ_{r=1}^floor((a-1)/2) ℓ^((j-2)r).
+Since S_a vanishes outside the critical residue ball, the binomial theorem
+and the bijection y↦B_*^(-1)(y-y_*) yield
+ M_m(ℓ,a)=ℓ^(a-1)Σ_{t mod ℓ}r_t^m
+          +Σ_{j=1}^m binom(m,j)r_{y_* mod ℓ}^(m-j) H_j(ℓ,a).
+A factor with exponent zero equals 1, including 0^0 in this polynomial
+formula. H_1=ℓ^(a-1) by counting the source critical ball. Also
+ H_2=ℓ^(a-1)[1+(a-1)(ℓ-1)].
+For m=2 this recovers BX40 exactly after restoring the level-one critical
+root and its cross terms. For j>2 the geometric sum and the b=0 term give
+ H_j ≍_{ℓ,j} ℓ^(ja/2), uniformly a≥1. For fixed ℓ,k,m, positivity of the
+binomial formula, plus H_1,H_2 and the baseline term, now give the hierarchy
+ M_1 ≍ ℓ^a,  M_2 ≍ aℓ^a,  M_m ≍ ℓ^(ma/2) for m>2.
+This growth hierarchy is only for stationary primes. For every integer q≥1,
+CRT gives the exact global higher-collision formula M_m(q)=Π_{ℓ^a||q}M_m(ℓ,a),
+with M_m(1)=1. Dependencies: BX40, BX42, binomial theorem and CRT.
+
+BX44  GP_PADIC_PUSHFORWARD_CRITICAL_INTEGRABILITY  (!!)
+------------------------------------------------------
+Let dx be normalized additive Haar measure on Z_ℓ. Let ν_ℓ=f_*(dx restricted
+to Z_ℓ^× and multiplied by ℓ/(ℓ-1)), the probability pushforward of uniform
+units. For every ball y+ℓ^a Z_ℓ, its average density relative to dx is
+ ν_ℓ(y+ℓ^a Z_ℓ)/ℓ^(-a) = ℓ n_a(y)/(ℓ-1).
+If ℓ is nonstationary, the density g_ℓ is exactly ℓ n_1(y mod ℓ)/(ℓ-1),
+a bounded locally constant function. If ℓ is stationary, outside the single
+point y_* let b=B_*^(-1)(y-y_*). The density is
+ g_ℓ(y)=ℓ/(ℓ-1) [ r_{y mod ℓ} + 2ℓ^r 1_{v_ℓ(b)=2r≥2, unit part square} ],
+where the second term is zero unless the indicated r is an integer.
+To justify this formula, for any y≠y_* choose a sufficiently fine residue
+ball with fixed valuation and unit square condition. BX42 makes the ball
+average density constant at all finer levels. Hence the restriction to
+that ball has the displayed constant density. These balls cover the
+complement of y_*; ν_ℓ has no atom there since f(x)=y_* has finitely many
+solutions over Q_ℓ, each of additive Haar measure zero. Thus the formula
+gives the full Radon–Nikodym density, defined a.e. The additive Haar measure
+of the set on which the singular term is 2ℓ^r, r≥1, equals
+ (ℓ-1)ℓ^(-2r-1)/2.
+Consequently, for finite real p≥1, integrability of the singular term to
+power p is equivalent to convergence of Σ_{r≥1}ℓ^((p-2)r). The regular
+term is bounded. We obtain the exact threshold
+ stationary ℓ: g_ℓ∈L^p(Z_ℓ) iff 1≤p<2; g_ℓ∈L^{2,∞}\L².
+Indeed, the Haar measure of {g_ℓ>U} is comparable to U^(-2) for all
+sufficiently large U, by summing the geometric distribution above the
+first r with 2ℓ^r comparable to U. Nonstationary ℓ: g_ℓ∈L^∞.
+The L² divergence agrees with the linear collision-energy divergence in
+BX40. No archimedean or global KGRH regularity is inferred from this local
+pushforward. Dependencies: BX41–43, additive Haar measure on Z_ℓ.
+
+BX45  GP_PADIC_FOURIER_CRITICAL_INDEX  (!!)
+-----------------------------------------
+For ν_ℓ from BX44, its additive Fourier coefficient at a nontrivial
+character of exact conductor ℓ^a is C_{ℓ^a,0}(c) (using the positive-sign
+character convention), with c unit modulo ℓ^a. Its coefficient at the
+trivial character is 1. For a stationary prime and real p>0, BX37 yields
+ Σ_{c unit mod ℓ^a}|C_{ℓ^a,0}(c)|^p
+ = ℓ^(p-1)(ℓ-1)^(1-p) ℓ^(a(1-p/2)),   a≥2.
+For a nonstationary prime all coefficients of conductor ℓ^a, a≥2, vanish.
+Thus, for stationary ℓ, the Fourier coefficient sequence on the additive
+character group of Z_ℓ is ℓ^p-summable iff p>2.
+Define the local Fourier Sobolev norm by weighting each squared Fourier
+coefficient of conductor ℓ^a by ℓ^(2as) (weight 1 for the trivial character).
+Let E_1=Σ_{c mod ℓ}|C_{ℓ,0}(c)|², with C_{ℓ,0}(0)=1, and use BX40's value
+ E_1=ℓ(2ℓ-1-g_d-g_(d-1))/(ℓ-1)².
+For stationary ℓ and s<0 this gives the exact formula
+ ||ν_ℓ||_{H^s}²=1+ℓ^(2s)(E_1-1)
+                 +[ℓ/(ℓ-1)] ℓ^(4s)/(1-ℓ^(2s)).
+The conductor shell at every a≥2 has unweighted energy ℓ/(ℓ-1), so
+ ν_ℓ∈H^s iff s<0, and
+ lim_{s↑0}(-2s log ℓ)||ν_ℓ||_{H^s}²=ℓ/(ℓ-1).
+At nonstationary primes the same norm is finite for every real s, with
+only the first two terms. This is a local Fourier critical threshold for
+an explicitly constructed GP measure. It is not a new half-plane of
+pointwise continuation for the prime Dirichlet series.
+Dependencies: BX37, BX40, BX44, finite Fourier orthogonality.
+
+BX46  KGRH_OPTIMAL_BOUNDED_DENOMINATOR_TEST  (!!)
+------------------------------------------------
+Fix k≥1 and an integer height H≥1; define
+ A_ℓ(H)=max{a∈N_0: ℓ^a≤H},  R_k=rad(d(d-1)).
+A single harmonic h≠0 at L=1 detects every rational α whose reduced
+denominator q satisfies q≤H, i.e. every such α has nonzero weak residue,
+if and only if
+ h_H | h,   h_H=Π_{ℓ|R_k} ℓ^max(A_ℓ(H)-1,0).
+Proof: reduction of hα leaves local denominator exponents
+ max(v_ℓ(q)-v_ℓ(h),0). BX38 gives nonzero residue iff these are ≤1 for all
+ℓ|R_k. The displayed condition is sufficient for every q≤H. Necessity
+follows by testing α=1/ℓ^A_ℓ(H) whenever A_ℓ(H)≥2. Thus h_H is the exact
+minimal positive harmonic, in the divisibility sense and numerical sense.
+With h=1 instead, the minimal positive progression modulus is
+ L_H=Π_{ℓ|R_k, A_ℓ(H)≥2}ℓ^A_ℓ(H).
+Indeed, at every bad prime whose maximal exponent is ≥2, BX37 forces
+v_ℓ(L)≥A_ℓ(H), by testing α=1/ℓ^A_ℓ(H); at a bad prime of maximal exponent
+0 or 1 there is no restriction. At a good prime with A_ℓ(H)≥2 one may take
+v_ℓ(L)=0 or v_ℓ(L)≥A_ℓ(H), and at all good primes with maximal exponent
+≤1 there is no restriction. This follows directly by applying the local
+zero/nonzero criterion at every prime-power denominator ≤H. Taking no
+extra factors achieves L_H. In both tests irrational α has zero residue
+unconditionally by BX02. Every detected rational α fails strong KGRH unconditionally. Under CX01
+for the relevant character moduli, zero-residue rational α instead satisfy
+strong KGRH, so the same minimality statements apply to strong tests
+restricted to rational parameters. No converse for irrational α is claimed.
+For k=3, R_3=6, so the exact harmonic is
+ h_H=2^max(A_2(H)-1,0)3^max(A_3(H)-1,0).
+This finite detector requires a bound on the denominator of a hypothetical
+rational parameter. It does not assert such a bound for ζ(7), and does not
+contradict BX39 for unbounded denominators. Dependencies: BX02, BX37–39;
+CX01 only for the strong rational classification.
+
+============================================================
+VI. OPEN ENDPOINTS, DEPENDENCIES AND AUDIT
+============================================================
+
+WX01 [OPEN] -- POINTWISE_STRONG_KGRH_GP
+Target: for each k≥1 and each required progression modulus L≥1, the
+canonical Z_{k,L,1}(s;ζ(2k+1)) is holomorphic and zero-free on Re s>1/2.
+A weaker sufficient odd-zeta route uses merely an unbounded cofinal set
+of factorial L for each k (BX02). Do not substitute that weaker route
+for full KGRH without an explicit scope distinction.
+Sufficient analytic bridges: the radial trace bounds in BX11, or the
+square-root cancellation bound in BX05 at the fixed α=ζ(2k+1).
+Obstacle: BX05 is metric, and BX10 is operator/distributional. Neither
+provides a pointwise trace bound at a prescribed GP value. Strong KGRH
+can fail at irrational parameters by BX05. Standard finite-character
+GRH decomposition in BX03 applies only to rational parameters.
+A derivation from Universal Dedekind RH, 2RH or GDMRH would require a
+separate exact statement of its additional phase-sensitive input and proof.
+No such implication is claimed or silently included as CX here.
+BX32 and BX33 quantify metric regularity and exceptional dimension, but do
+not localize the actual GP tuple. BX34 and BX35 show rational-shadowing
+and arbitrarily slow weak convergence obstructions to uniform-in-α bounds.
+BX36–39 classify rational residues exactly and reduce a sufficient cofinal
+family to powers of rad(3k(3k-1)); they do not prove pointwise GP continuation.
+BX40–45 give exact finite collision and local p-adic regularity identities,
+not a pointwise prime cancellation bound. BX46 gives exact finite-height
+rational detectors but supplies no bound on a hypothetical GP denominator.
+
+WX02 [OPEN] -- GP_ZERO_MASS_UNIVERSAL_ODD_ZETA_IRRATIONALITY
+Target: for all N≥1, all coordinates α_k=ζ(2k+1), 1≤k≤N, are irrational.
+Equivalent endpoints (any fixed a>0, any N distinct primes):
+ • ρ_A({0})=0, or F_A(v;a)→0 (BX23).
+ • lim_{x↓0}xR_A(x)=0, or ker Λ_GP=0 (BX24).
+ • 0∈σ_c(Λ_GP) (BX26), not absence of the threshold from the spectrum.
+ • G=T^N, or H=T^N (BX18/BX21).
+ • equality in the Bessel minimum at one u>0 (BX22).
+ • E_t(n)→0 at one t>0 (BX19).
+ • rank-one cofinal arithmetic projection; heat trace 1; entire
+   arithmetic oscillator/torus spectral zeta (BX15/BX17).
+ • vanishing weak KGRH cofinal Abel residues (BX02), even along powers
+   of rad(3k(3k-1)) in the modulus or harmonic (BX38).
+ • full product Haar limit for the GP prime orbit (BX14).
+All these equivalences are on paper; none establishes the specialization.
+WX01 implies WX02, but WX02 can also be attacked directly by any equivalent
+endpoint. The individual k=1 case is known unconditionally by Apéry's
+irrationality of ζ(3); the universal claim, including ζ(7), remains open.
+
+WX03 [OPEN] -- GP_FINITE_IRRATIONALITY_EXPONENTS
+Target: ∀k≥1, ζ(2k+1) is irrational and has finite irrationality exponent.
+Equivalently, for each finite N there exist c_N>0, τ_N<∞ satisfying CX04.
+Other equivalent finite-N endpoints: Fréchet automorphism of the mean-zero
+smooth/Schwartz GP cohomological operator (BX20); existence of a positive
+stretched-exponential heat decay exponent (BX20/BX25); finite Gevrey order
+of R_A at 0 (BX28), with the irrational scope explicit.
+WX03 implies WX02. It is not asserted as necessary for KGRH continuation.
+The weaker inverse-moment condition β_A=0 is not identified with finite
+irrationality exponent; the former may allow very well approximable values.
+
+Dependency spine (arrows are on-paper logical implications):
+ BX01 + BX02 + WX01 -> WX02
+ BX09 -> GP phase realization -> BX14/BX18
+ BX06 -> BX07/BX08 (critical covariance isometry)
+ BX10 + BX12/BX13 -> topology-dependent operator realization
+ BX11's trace criterion -> WX01 if verified for every required GP point
+ BX14 -> BX15 -> BX16/BX17 (prime residue geometry)
+ BX18 -> BX19 -> BX20 (finite-prime heat/cohomological geometry)
+ BX18 + BX19 + Poisson -> BX21 -> BX22 -> BX23 -> BX24
+ BX23 + factorial Bessel bounds -> BX25/BX27/BX29/BX30
+ BX24 + adjugate/density -> BX26
+ BX27 + individual Diophantine indices -> BX28
+ BX09 + BX10 -> BX31 (joint phase differential algebra)
+ BX06 + BX10 + fixed-progression PNT -> BX32 (exact metric increment)
+ BX05 + dyadic Fourier covering -> BX33 (fractal exception bound)
+ BX02 + BX11 + fixed-progression PNT -> BX34 -> BX35 (rational shadowing)
+ BX02 + CRT -> BX36 -> BX37 (local stationary phase) -> BX38/BX39
+ BX37 + finite-field collision calculation -> BX40
+ BX37 -> BX41 -> BX42 -> BX43/BX44 (local quadratic fibers/moments/density)
+ BX37 + BX40 + BX44 -> BX45 (local Fourier critical index)
+ BX02 + BX37–39 -> BX46 (optimal bounded-denominator test)
+ WX03 -> BX20/BX25/BX28's quantitative bounds -> WX02
+
+CORRECTION AND EVIDENCE AUDIT
+-----------------------------
+C01 R and T are not homeomorphic as underlying spaces. The quotient,
+    compactification, and function-space EMPORER are distinct linkages.
+    No undefined rapid-sequence model on 2^Z is needed.
+C02 G (generator-coordinate torus) and H (GP-coordinate torus) are
+    distinguished. Their annihilators use A^T and A, respectively. Their
+    full-torus criteria agree; they are not assumed equal as subgroups.
+C03 The GP normalized zeta functional is linear; only σ_m is a dilation
+    algebra endomorphism. Q_p is a scalar times that endomorphism.
+C04 N distinct primes already suffice for direct GP generation. N+1
+    selected samples are the optimal difference-generator formulation.
+    This removes prime asymptotics from finite-generator equivalences.
+C05 Strong operator convergence, operator-norm convergence, HS convergence,
+    distributional holomorphy and pointwise GP continuation are different.
+    The first four cannot be substituted for the last at a specified point.
+C06 The covariance gamma factor, Mellin inversion and Bessel reflection
+    do not establish a functional equation for the canonical KGRH series.
+    No s↦1-s completion is introduced without a separate proof.
+C07 Irrational parameters can fail strong KGRH. The a.e. metric theorem
+    cannot be specialized to the countable, prescribed odd-zeta values.
+C08 In the all-rational case spectral LOCATIONS are discrete, not necessarily
+    finite-multiplicity discrete spectrum in the compact-resolvent sense.
+    In the all-irrational case 0 is a continuous-spectrum point although
+    the diagonal operator has pure-point spectral measures with dense atoms.
+C09 Resolvent smoothness at the threshold is one-sided. Analytic extension
+    there is excluded by accumulating atoms; the correct qualitative target
+    is vanishing zero atom or injectivity, not holomorphic extension at 0.
+C10 The exact decay and Gevrey exponents are stated with liminf/limsup and
+    infimal Gevrey order. No attainment of the borderline Diophantine,
+    inverse-moment or Gevrey exponent is asserted.
+C11 All iterated prime-residue, short-time trace, and long-time limits keep
+    their displayed order. No uniformity in L,N,k or α is inferred.
+C12 Every use of GRH or stronger hypotheses is explicitly scoped in CX.
+    Classical equidistribution supplies qualitative equivalences, not a
+    square-root bound at GP points. WX01–03 remain unresolved.
+C13 No novelty signal constitutes formal proof. The (!!) marks identify
+    structurally useful synthesis and derivations, not established priority.
+C14 No pinned-provider or CI verification, Lean library dependency audit,
+    kernel proof, or remote worker evidence has been produced in this export.
+C15 BX33 is an upper Hausdorff dimension estimate, not a sharp dimension
+    computation or a pointwise result for ζ(7). BX32 is an L² modulus, not
+    a pointwise Hölder modulus. Neither closes WX01.
+C16 BX34 is a fixed-rational, fixed-progression asymptotic. The scaling
+    is not uniform in growing denominators; BX35 does not exclude bare
+    continuation merely from smoothed divergence. No WX promotion.
+
+C17 BX41–45 are p-adic identities at fixed k,ℓ; their local critical index
+    does not establish a pointwise KGRH continuation or RH implication.
+C18 BX46 is exact for denominators ≤H only. No finite bound on the
+    denominator of a hypothetical rational odd-zeta value is asserted.
+
+STATUS
+------
+BX endpoint groups: 46 (on-paper derivations; unverified in Lean).
+CX input groups: 4 (explicit and scoped, not silently admitted).
+WX endpoint families: 3 (open; WX01 and WX03 each imply WX02).
+AX verified/imported endpoints: 0 asserted.
+No A-Tierability-ready or A-Tier designation.
+Remaining WX endpoints: 3
