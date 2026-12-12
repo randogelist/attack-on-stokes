@@ -2,9 +2,9 @@
 
 Lean 4.33.0, 12 December 2026.
 
-**Native work check passed through the bilinear expansions and coefficient bounds.**
-[Leaner-03 finished with exit 0](https://github.com/randogelist/test/actions/runs/48987699770/job/150674953089)
-for [the source at 4b781ee7](https://github.com/randogelist/attack-on-stokes/tree/4b781ee7ce990e15144353986e24f4b98e6fd800/BKQRH_OZI).
+**Native work check passed through the Type II partition minimum.**
+[Leaner-03 finished with exit 0](https://github.com/randogelist/test/actions/runs/48988460633/job/150677353737)
+for [the source at 7952ef52](https://github.com/randogelist/attack-on-stokes/tree/7952ef520113a9074dbb6ef47e7a47830b17e1f5/BKQRH_OZI).
 The open step is polynomial cancellation over primes. This is a work check only.
 
 ## Forward target
@@ -238,8 +238,10 @@ taking every row as its own block.
 irrational α and one cutoff sequence for which even that minimum tends
 to infinity for every fixed monomial phase αx^d, d ≥ 1, with positive
 power exponents γ + δ < 1. Taking absolute values of the combined Type I
-rows also fails there. The signed reductions are unchanged. The example
-explains why a separate treatment is needed near rational phases.
+rows also fails there. In a refinement of this construction the original
+normalized von Mangoldt sum tends to zero along the same cutoffs. The
+example concerns a deliberately chosen irrational coefficient. The signed
+reductions remain valid, with the full cancellation proof still open.
 
 ## Native source configuration
 
