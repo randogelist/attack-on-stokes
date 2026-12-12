@@ -296,3 +296,26 @@ NOTE-0052 prefers concise safe single commands; no conflict with
 the current work-check route. The consumer provider pin remains
 286f544daf68c3dbb0aba5f3493f105d92157d78. No pin adoption,
 workflow change, or evidence promotion beyond the exact r7 receipt.
+
+NATIVE WORK CHECK r8 — operator-supplied diagnostic receipt
+--------------------------------------------------------
+Request: zeta7-gdmrh-real-axis-20261212-e01-r8
+Scheduler publication: e0007983416f04376f2d3633c3bf6aea3fadd467.
+Worker: leaner-e-01; run 48933019468 attempt 1.
+Source: 88e2914b17be66d7e86760aaf08b523a55759ab6.
+Target: +ZETA7_GDMRH_CONDITIONAL.main:leanArts.
+FINISHED, exit_code=1, phase=build, 2026-12-12T04:52:58.256077+00:00.
+One source error reported: RealPrimeCorrection.lean:145:4.
+HasSum.congr_fun requires the forward equality supplied by
+realMixedTerm_split; the extra .symm reverses it incorrectly.
+r9 removes .symm. The earlier theorem statements, hypotheses,
+verified r7 evidence, and cache policy are preserved.
+ResolventRealReceiver and the current root axiom audit were not reached.
+No new CX and no closure signal for the real-axis contraction.
+
+Provider main observed at 65bf1f1591988e0fb3b73260a2bee50ab815506d.
+NOTE-0053 permits independent intermediate work and restricted one-shot
+observation. This repair follows a matching operator-supplied terminal
+receipt; no CI/GitHub state polling, background monitoring, automatic
+retry, new worker assignment, or provider pin adoption is performed.
+The consumer pin remains 286f544daf68c3dbb0aba5f3493f105d92157d78.

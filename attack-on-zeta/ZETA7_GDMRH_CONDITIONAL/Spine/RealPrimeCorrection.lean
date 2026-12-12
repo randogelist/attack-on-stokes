@@ -142,7 +142,7 @@ theorem realMixedMangoldtSeries_split (L q : ℕ) (hL : 2 ≤ L) (hp : q.Prime)
     apply ((hprime.hasSum.add hpower.hasSum).sub
       (hasSum_ite_eq q (realFullTerm L q α σ))).congr_fun
     intro n
-    exact (realMixedTerm_split L q n hp α σ).symm
+    exact realMixedTerm_split L q n hp α σ
   rw [realMixedMangoldtSeries, hsum.tsum_eq, rationalPhasePrimeSeries]
   ring
 
