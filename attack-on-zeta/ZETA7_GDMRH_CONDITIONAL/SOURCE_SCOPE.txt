@@ -417,3 +417,16 @@ actual amplitude; then the actual local analytic residue and dominated
 fiber limit identify multiplicities. It composes with PoissonCentered.
 These are uncompiled candidate proof bodies, not kernel evidence.
 No new CX or Lean execution/CI submission. All previous requests preserved.
+
+LEANX PREPARATION — full complex prime correction (BX-06)
+---------------------------------------------------------
+Added Spine/ComplexPrimeCorrection.lean. Actual LSeries coefficients
+are used, with term_zero and exact term linearity. The nonprime weight
+at every delta>1/2 is shown summable by Nat.Primes.prodNatEquiv and
+a uniform geometric majorant times the ordinary Mangoldt sum at 2*delta.
+The remaining prime support is finite and contained in primeFactors(L*q).
+Hence the actual primitive-minus-prime coefficient series is holomorphic
+throughout Re(s)>1/2 and uniformly bounded on the closed disk. Exact
+agreement, anchor summability and finite primitive LSeries aggregation
+have source-level proof bodies. This cut is uncompiled. No new CX,
+compilation, worker request or evidence promotion.

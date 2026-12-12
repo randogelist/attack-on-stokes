@@ -118,4 +118,5 @@ globs = [
   "ZETA7_GDMRH_CONDITIONAL.AnalyticChecks",
   "ZETA7_GDMRH_CONDITIONAL.Spine.AHVRLiteral",
   "ZETA7_GDMRH_CONDITIONAL.Spine.AHVRPoisson",
+  "ZETA7_GDMRH_CONDITIONAL.Spine.ComplexPrimeCorrection",
 ]
