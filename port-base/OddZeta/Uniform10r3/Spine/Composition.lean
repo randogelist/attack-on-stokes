@@ -8,7 +8,7 @@ open Polynomial
 
 theorem composition_relation (P B : Polynomial ℝ) (hp : P ≠ 0) :
     ∃ G : Polynomial ℝ, G.Monic ∧ G.natDegree = P.natDegree ∧ P ∣ G.comp B := by
-  letI : Module.Finite ℝ (AdjoinRoot P) :=
+  let : Module.Finite ℝ (AdjoinRoot P) :=
     Module.Finite.of_basis (AdjoinRoot.powerBasis hp).basis
   let β := aeval (AdjoinRoot.root P) B
   let φ := Algebra.lmul ℝ (AdjoinRoot P) β

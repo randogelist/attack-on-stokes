@@ -4,7 +4,7 @@ import OddZeta.Uniform10r3.Spine.ClassBounds
 import OddZeta.Uniform10r3.Spine.Vandermonde
 import OddZeta.Uniform10r3.Spine.Expansion
 import OddZeta.Uniform10r3.Spine.Denominator
-import OddZeta.Uniform10r3.Spine.Scale
+import OddZeta.Uniform10r3.Spine.Valuations
 
 /-!
 The uniform target and its reduction to explicit statements about the concrete
@@ -205,6 +205,35 @@ theorem target_of_exclusion_upper_cleared
   target_of_no_finite_solution_and_rates exclude upper
     fun r hr h3 => lower_of_cleared r hr h3 (cleared r hr h3)
 
+def PrimeEstimates (r : ℕ) : Prop :=
+  ∀ Q : ℕ, ClearsWindow r Q →
+    ∃ g : ℝ, ∀ᶠ t : ℕ in atTop, ∀ I J : Pick r t,
+      ∀ a : ℚ, (a : ℝ) = delta r t I J → a ≠ 0 →
+        PrimeCertificate r t g ((Q : ℚ) ^ size r t * a)
+
+theorem cleared_of_prime_estimates (r : ℕ) (h : PrimeEstimates r) : ClearedEstimate r := by
+  intro Q hQ
+  obtain ⟨g, hg⟩ := h Q hQ
+  refine ⟨g, hg.mono ?_⟩
+  intro t ht I J a ha ha0
+  have hq : (Q : ℚ) ≠ 0 := by exact_mod_cast hQ.1.ne'
+  have hb := certificate_lower r t g ((Q : ℚ) ^ size r t * a)
+    (mul_ne_zero (pow_ne_zero _ hq) ha0) (ht I J a ha ha0)
+  push_cast at hb
+  exact hb
+
+theorem target_of_exclusion_upper_primes
+    (exclude : ∀ r : ℕ, Odd r → 3 ≤ r →
+      ∃ᶠ t : ℕ in atTop, ¬FiniteSolution r t)
+    (upper : ∀ r : ℕ, Odd r → 3 ≤ r → UpperEstimate r)
+    (primes : ∀ r : ℕ, Odd r → 3 ≤ r → PrimeEstimates r) : Target :=
+  target_of_exclusion_upper_cleared exclude upper
+    fun r hr h3 => cleared_of_prime_estimates r (primes r hr h3)
+
+#print axioms UniformOddZeta.local_to_global
+#print axioms UniformOddZeta.certificate_lower
+#print axioms UniformOddZeta.target_of_exclusion_upper_primes
+#check UniformOddZeta.target_of_exclusion_upper_primes
 #print axioms UniformOddZeta.target_of_exclusion_upper_cleared
 #check UniformOddZeta.target_of_exclusion_upper_cleared
 #print axioms UniformOddZeta.size_ratio_tendsto

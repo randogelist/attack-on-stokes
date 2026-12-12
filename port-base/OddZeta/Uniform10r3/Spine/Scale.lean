@@ -19,7 +19,7 @@ theorem halfDegree_eq (r t : ℕ) (hr : Odd r) (h3 : 3 ≤ r) :
   have hh : C (ratio r) * ((r : ℝ) * M t) =
       ((cutoff r : ℝ) * (d * M t) - (r : ℝ) * M t) / 2 := by
     unfold C ratio
-    field_simp <;> ring
+    field_simp
   rw [hh]
   linarith only [he]
 
@@ -56,7 +56,7 @@ theorem fixed_denominator_cost (r : ℕ) (hr : Odd r) (h3 : 3 ≤ r) (Q : ℕ) :
     (scale_tendsto r h3)
   apply hh.congr'
   refine Eventually.of_forall fun t => ?_
-  simp only [Real.log_pow, div_eq_mul_inv, inv_pow]
+  simp only [Real.log_pow, div_eq_mul_inv]
   ring
 
 end UniformOddZeta

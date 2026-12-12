@@ -32,8 +32,8 @@ theorem extendSeq_recurs (m d : ℕ → ℝ) (N s : ℕ) (hd : d s ≠ 0)
     exact h i hi
   · have ht : extendSeq m d N s (i+s) =
         -(∑ j ∈ Finset.range s, extendSeq m d N s (i+j) * d j) / d s := by
-      rw [extendSeq m d N s (i+s), if_neg (by omega), Nat.add_sub_cancel,
-        ← Fin.sum_univ_eq_sum_range]
+      conv_lhs => rw [extendSeq, if_neg (by omega), Nat.add_sub_cancel]
+      rw [← Fin.sum_univ_eq_sum_range]
     rw [ht, div_mul_cancel₀ _ hd, add_neg_cancel]
 
 theorem finite_extension (r t : ℕ) (hr : Odd r) (h3 : 3 ≤ r) (ht : 1 ≤ t)

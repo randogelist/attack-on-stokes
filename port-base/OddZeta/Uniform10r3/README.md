@@ -24,6 +24,9 @@ theorem in the parent package provides no witness in the smaller set by itself.
   across the whole finite window, independent of the scale. Scale proves the
   normalized size limit and that the factor Q^K has vanishing cost. The
   lemma lower_of_cleared allows one to work with the cleared determinant.
+  Valuations converts local prime bounds on that rational number into
+  a real logarithmic bound. The selected primes must cover its denominator.
+  The existence and total size of the local bounds remain to be shown.
 - Pearson and Boundary prove the shift and the derivative identity. Telescope,
   Summability and Recurrence connect a polynomial representation with vanishing
   upper boundary to the exact moment recurrence. Decay, PearsonPolynomial,
