@@ -1,16 +1,49 @@
 KGRH_GENERALIZED_PROPERTIES_B-TIER.txt
 ============================================================
 Project: KGRH / KINGS_GENERALIZED_RH
-Scope: GP × KGRH × scalar EMPORER; notable identities from §§1–124 plus BX31–46
-Mode: B_TIER | Branch: none (standalone local dossier)
+Scope: GP × KGRH × scalar EMPORER; notable identities from §§1–124 plus BX31–101
+Active work focus: KGRH_WEAK_COFINAL, first k=3 (ζ(7)), then every k≥1.
+Preferred weak bridge: WX02.gap, exact cofinal rational gap (BX75/BX79);
+WX02.cyc remains the equivalent cyclotomic receiver (BX61–76).
+WX02.poly is a sufficient alternative via positive integer polynomial forms;
+BX92–95 eliminate beta filters; BX96–101 quantify the three-factor carry
+barrier and reproduce unfavorable finite denominator evidence.
+The full strong KGRH and finite irrationality-exponent targets remain indexed.
+Mode: B_TIER | Branch: main (consolidated BX01–101 dossier)
 Date: 2026-12-12
 
 EVIDENCE AND SCOPE
 ------------------
-This is a consolidated, corrected on-paper dossier. No new project goal is
-selected. No repository write, provider-pin adoption, remote compilation,
-Lean execution, kernel check, or final certification has occurred. The pinned
-provider workflow and CI were not independently read for this local export.
+This is a consolidated on-paper dossier. No new project goal is selected.
+BX01–46 baseline was published to randogelist/attack-on-stokes/main at
+langlands-assembly/KGRH_GENERALIZED_PROPERTIES_B-TIER.txt, exact commit
+98d8550ad77a3e56fd522c345e75fb94ae920112, with exact content readback.
+BX47–101 extend the previously published baseline. This is a source-only
+publication candidate; no provider-pin adoption, remote compilation, Lean
+execution, kernel check or certification is asserted.
+Recovery note: the mounted TXT in this turn ended at BX53 (1,886 lines),
+although the previous response reported BX60. BX54–60 are restored here
+from their displayed derivations, not claimed as recovered original bytes.
+Current recovery: mounted file ended at BX67 (2,233 lines), despite the
+preceding response reporting BX74. BX68–74 are restored from the displayed
+derivations; the finite test table was independently reproduced, with one
+new exact scale A=2048. BX75–80 are new local derivations.
+Current recovery: mounted file contains BX01–80 (2,579 lines), although
+the preceding response reported BX87. BX81–87 are restored from the displayed
+derivations with proofs; their missing original bytes and prior finite-check
+receipts are not claimed recovered. BX88–95 are newly derived. The current
+finite audit passed 135,719 assertions (see C33); no Lean was run.
+Publication recovery: the available 2,986-line TXT contained BX01–95, not
+BX101 as reported previously. BX96–101 are restored from the recovered update
+script and preceding derivations, not claimed as the original missing TXT
+bytes. The retained modular and denominator audit scripts were rerun: 17,826
+modular assertions and 30 independent exact denominator comparisons passed;
+the eight-scale table through m=4096 reproduced. The prior 135,719 assertions
+are historical, not rerun in this publication turn.
+Publication reads repository instructions and the unchanged provider observation
+286f544daf68c3dbb0aba5f3493f105d92157d78, with current main notes at
+65bf1f1591988e0fb3b73260a2bee50ab815506d. No provider-pin adoption, worker
+request, Lean execution, project-goal change or evidence promotion occurs.
 No claim of literature novelty is made; live literature verification was
 unavailable. The file is not a Lean proof or an assertion of odd-zeta
 irrationality.
@@ -66,6 +99,14 @@ REF06  Hermite/Schwartz coefficient characterization, Sobolev theory,
        form, Vandermonde determinant, finite-dimensional Haar theory.
 REF07  Standard gamma, digamma, Laguerre, Mellin and modified Bessel
        identities, including I_n series and K_ν integral representation.
+REF08  Classical GRH explicit-formula estimate for a nonprincipal Dirichlet
+       character ρ of modulus m: |Σ_{n≤x} Λ(n)ρ(n)| ≪ √x log²(mx), x≥2.
+       Used only under CX01, with imprimitive Euler factors included.
+       Standard analytical dependency, not a new unconditional theorem.
+REF09  Standard divisor bound τ(n)≪_ε n^ε; classical Hua mean-value lemma
+       for a fixed integer polynomial f of degree d≥1:
+       ∫_0^1|Σ_{n≤X}e(θf(n))|^(2^d)dθ ≪_{f,ε} X^(2^d−d+ε).
+       Used for BX63/BX64. It is a proved external theorem, not CX.
 These are named dependencies with the scope needed here; their primary-source
 bibliographic and Lean-library audits have not been performed.
 
@@ -73,7 +114,15 @@ EXPLICIT ADDITIONAL INPUTS
 -------------------------
 CX01 DIRICHLET_GRH(M): all nontrivial zeros of primitive Dirichlet L-functions
      of conductor dividing M (including ζ for conductor 1) have Re s=1/2.
-     Used only in BX03's rational fixed-modulus classification.
+     Used in BX03 and the conditional strong rational classifications.
+     BX47/BX50/BX52/BX53 invoke the same input for each relevant M=2^A L
+     (or lcm(2^A,L)); for fixed L, simultaneous use over unbounded A requires
+     GRH for all those Dirichlet conductors. The weak diagonal identity BX51
+     uses no RH input. Universal Dedekind RH would suffice for this Dirichlet
+     GRH input by cyclotomic factorization; it is not shown to supply the
+     remaining directional estimate. BX55–60 use CX01 for the indicated
+     dyadic and (in BX55–57) fixed rational comparison moduli. BX61–95
+     use no RH assumption.
 CX02 KGRH_ALL_HARMONICS(k,L,α): strong KGRH for every h≠0 at the fixed
      k,L,α. Used only in BX04's deeper prime-power tail continuation.
 CX03 KGRH_WITH_GROWTH(k,L,h,α): D_h continues holomorphically to H and has
@@ -85,8 +134,10 @@ CX04 FINITE_GP_DIOPHANTINE(N,τ): ∃c>0 ∀k≤N ∀m∈Z\{0},
      logical statements. CX04 already implies irrationality; it is not an
      independent proof of irrationality for GP values.
 No Universal Dedekind RH, 2RH, GDMRH, Montgomery or independent RR axiom
-is assumed in the unconditional identities. No implication from such an
-input to KGRH is claimed here. The positive resolvent is constructed directly.
+is assumed in the unconditional identities. No derivation of pointwise GP
+KGRH from 2RH or Universal Dedekind RH is claimed. The positive resolvent is
+constructed directly. GDMRH_DYADIC_LOCAL is an unproved candidate sufficient
+condition for WX02, not an admitted CX or a verified literature theorem.
 
 ENDPOINT INDEX
 --------------
@@ -136,6 +187,64 @@ BX43  GP_HIGHER_COLLISION_MOMENT_IDENTITY               unconditional
 BX44  GP_PADIC_PUSHFORWARD_CRITICAL_INTEGRABILITY       unconditional
 BX45  GP_PADIC_FOURIER_CRITICAL_INDEX                   unconditional
 BX46  KGRH_OPTIMAL_BOUNDED_DENOMINATOR_TEST              weak uncond.; strong CX01
+BX47  KGRH_DYADIC_RATIONAL_APPROXIMATION                weak uncond.; strong CX01
+BX48  KGRH_DYADIC_FLAT_PRIMITIVE_GAUSS_IDENTITY          unconditional
+BX49  KGRH_DYADIC_GAUSS_MASTER_ISOMETRY                 unconditional
+BX50  KGRH_DYADIC_PRIMITIVE_LOG_DERIVATIVE_RECEIVER       identity uncond.; continuation CX01
+BX51  KGRH_DYADIC_DIRECTIONAL_WEAK_EQUIVALENCE          unconditional
+BX52  KGRH_DYADIC_GRH_MEAN_SQUARE_SUPPLY                 CX01 + REF08
+BX53  KGRH_DYADIC_LOCAL_ENERGY_SUFFICIENT_BRIDGE          conditional implication; input open
+BX54  KGRH_EXPONENTIAL_APPROXIMATION                        unconditional
+BX55  KGRH_RATIONAL_POLE_ENERGY_OBSTRUCTION                 CX01
+BX56  KGRH_SUBCRITICAL_ENERGY_SUFFICIENT_CLOSURE            conditional implication; input open
+BX57  KGRH_SINGLE_HARMONIC_DIAGONAL                         conditional implication; input open
+BX58  KGRH_GRH_ENERGY_EXPONENT_SUPPLY                       CX01 + REF08
+BX59  KGRH_FINITE_POSITIVE_GRAM_RECEIVER                    CX01; GP bound open
+BX60  KGRH_SUBEXPONENTIAL_STRONG_CONTINUATION               conditional implication; input open
+BX61  KGRH_SHORT_CYCLOTOMIC_RECEIVER                        unconditional equivalence
+BX62  KGRH_CYCLOTOMIC_GALOIS_ISOMETRY                       unconditional
+BX63  KGRH_HIGHER_CYCLOTOMIC_TRACE                          unconditional
+BX64  KGRH_SUBEXPONENTIAL_EXCEPTIONAL_ROW_COUNT             unconditional + REF09
+BX65  GP_EXACT_RATIONAL_NUMERATOR_CONSTRUCTION              unconditional
+BX66  KGRH_RATIONAL_SHADOW_LOWER_COUNT                      unconditional
+BX67  KGRH_GP_FINITE_CYCLOTOMIC_MASTER_CRITERION            unconditional equivalence; GP attainment open
+
+BX68  KGRH_MULTI_HARMONIC_EXCEPTIONAL_AVOIDANCE         unconditional
+BX69  KGRH_CONSECUTIVE_SCALE_RATIONAL_RIGIDITY          unconditional
+BX70  KGRH_DETERMINISTIC_HARMONIC_DIAGONAL               unconditional
+BX71  GP_FINITE_RATIONAL_GAP_CRITERION                   unconditional
+BX72  GP_EXACT_FAREY_GAP_IDENTITY                        unconditional
+BX73  KGRH_SECOND_MOMENT_CLOSURE_BRIDGE                 unconditional
+BX74  GP_FINITE_DENOMINATOR_EXCLUSION                    exact finite arithmetic
+BX75  KGRH_GENERAL_COFINAL_RIGIDITY                      unconditional
+BX76  KGRH_SUBEXPONENTIAL_HARMONIC_COMPRESSION           unconditional; REF09
+BX77  GP_SINGLE_SUM_EULER_INTEGER_COMPRESSION            unconditional
+BX78  GP_SHARP_RATIONAL_EULER_TAIL_ENCLOSURE             unconditional
+BX79  GP_LINEAR_PRECISION_COFINAL_GAP                    unconditional equivalence
+BX80  GP_FINITE_FAILURE_BLOCK_RATIONAL_PERSISTENCE      unconditional; Δ required for exclusion
+
+BX81  GP_LUCAS_DENOMINATOR_IDENTITY                          unconditional
+BX82  GP_REDUCED_DENOMINATOR_GROWTH                          unconditional
+BX83  GP_DIRECT_EULER_SEPARATION_BARRIER                     unconditional
+BX84  GP_INTEGER_POLYNOMIAL_LINEAR_FORM                      unconditional
+BX85  GP_POSITIVE_POLYNOMIAL_LCM_BARRIER                     unconditional
+BX86  GP_PRIME_DENOMINATOR_CANCELLATION_BUDGET               unconditional
+BX87  GP_BETA_FILTER_DENOMINATOR_OBSTRUCTION                 unconditional
+BX88  GP_EXACT_DENOMINATOR_LATTICE                           unconditional
+BX89  GP_FROBENIUS_DENOMINATOR_TRANSFER                      unconditional
+BX90  GP_BETA_LUCAS_NO_CARRY_IDENTITY                        unconditional
+BX91  GP_ENTROPY_DENOMINATOR_LOWER_BOUND                     unconditional
+BX92  GP_COMPLETE_BETA_FILTER_OBSTRUCTION                    unconditional
+BX93  GP_INTEGER_SCALING_INVARIANCE                          unconditional
+BX94  GP_MULTIFACTOR_ARITHMETIC_ANALYTIC_FRONTIER            unconditional
+BX95  GP_THREE_FACTOR_FILTER_CANDIDATE                       unconditional
+
+BX96  GP_EXACT_PRIME_POWER_DENOMINATOR_COMPRESSION           unconditional
+BX97  GP_EXACT_CARRY_SECTOR_IDENTITY                         unconditional
+BX98  GP_THREE_FACTOR_SHARP_LAPLACE_ASYMPTOTIC                unconditional
+BX99  GP_TOP_PRIME_BINOMIAL_TAIL                              unconditional
+BX100 GP_SHARP_CARRY_CANCELLATION_BUDGET                      unconditional sufficient/necessary implications
+BX101 GP_INTEGER_TAIL_RECURRENCE_AND_FINITE_AUDIT             exact recurrence; finite arithmetic only
 
 WX01 [OPEN]  Pointwise canonical strong KGRH for the actual odd-zeta values.
 WX02 [OPEN]  GP zero-mass / universal odd-zeta irrationality specialization.
@@ -1526,7 +1635,1289 @@ contradict BX39 for unbounded denominators. Dependencies: BX02, BX37–39;
 CX01 only for the strong rational classification.
 
 ============================================================
-VI. OPEN ENDPOINTS, DEPENDENCIES AND AUDIT
+V.b. FOCUSED KGRH CONSTRUCTION: DYADIC PRIMITIVE GAUSS ROUTE
+============================================================
+
+Active meso target: KGRH_WEAK_COFINAL. First specialize k=3 (ζ(7)), then
+repeat for every k≥1. Preserve WX01 (full strong KGRH) and WX03 as distinct
+stronger open targets, not prerequisites of the active irrationality route.
+By BX02/BX38, the required cofinal moduli can be L=R_k^j,
+R_k=rad(3k(3k-1)), with R_3=6. More explicitly:
+ ∀k,J≥1 ∃j≥J: lim_{δ↓0} δ D_{k,R_k^j,1}(1+δ;α_k)=0.
+No change to the canonical KGRH definition or the frozen project goal.
+
+BX47  KGRH_DYADIC_RATIONAL_APPROXIMATION  (!)
+--------------------------------------------
+Fix k≥1, L≥1, d=3k, f=Q_k, and real α (GP: α=ζ(2k+1)). For each integer
+A≥2 set q=2^A and choose a_A to be a nearest odd integer to qα (ties resolved
+by the smaller integer). Then α_A=a_A/q is reduced and |α_A−α|≤q^(-1).
+This explicit selection does not assume α irrational. Since 2|d(d−1), BX37
+implies C_{k,L,1}(α_A)=0 whenever A>max(1,v_2(L)). By BX02 these rational
+approximants have zero Abel residue at 1, unconditionally. By BX03 and CX01
+for M=lcm(q,L) they satisfy strong KGRH individually. No finite-field RH is
+needed for this dyadic rational cancellation. The functions converge locally
+uniformly to D_α on Re s>1 by dominated convergence, not automatically on H.
+Dependencies: BX02/BX03/BX37; strong version CX01.
+
+BX48  KGRH_DYADIC_FLAT_PRIMITIVE_GAUSS_IDENTITY  (!!)
+----------------------------------------------------
+For odd a define b_{a,χ}=φ(q)^(-1)Σ_{x odd mod q} e(af(x)/q) overline(χ(x)).
+The multiplicative Fourier expansion on units is e(af(x)/q)=Σ_χ b_{a,χ}χ(x).
+Define C(t)=φ(q)^(-1)Σ_{x odd mod q} e(a(f(tx)−f(x))/q) for t a unit.
+By character orthogonality, C(t)=Σ_χ |b_{a,χ}|²χ(t).
+For t≠1 mod q choose an odd integer representative and b=v_2(t−1)<A.
+Write f(tx)−f(x)=(t−1)P_t(x), an integral polynomial. Modulo 2,
+ P_t(x) ≡ d x^d−(d−1)x^(d−1),
+ P_t'(x) ≡ d² x^(d−1)−(d−1)² x^(d−2).
+Both are odd at every odd x. If b<A−1, write t−1=2^b u (u odd) and reduce
+the average to odd residues modulo 2^(A−b). Pair x with x+2^(A−b−1).
+Taylor expansion modulo 2^(A−b) shows that the phase changes by −1, so
+C(t)=0. For b=A−1, P_t(x) odd gives C(t)=−1. Also C(1)=1. Hence
+ C(t)=1_{t=1}−1_{t=1+q/2},
+ |b_{a,χ}|²=(1−overline(χ(1+q/2)))/φ(q).
+The reduction of units mod q onto units mod q/2 has kernel {1,1+q/2} for
+A≥2, including A=2. A character is primitive precisely when nontrivial on
+this kernel. Thus |b_{a,χ}|²=2^(2−A) on primitive χ, and 0 otherwise.
+There are M_A=q/4=2^(A−2) primitive characters. The ℓ² norm of the row is 1;
+its ℓ¹ norm is √M_A. No estimate or conjecture is used.
+
+BX49  KGRH_DYADIC_GAUSS_MASTER_ISOMETRY  (!!)
+--------------------------------------------
+On odd residues, f(x) is even and f'(x)=x^(d−2)(dx−(d−1)) is odd. At level
+2, f maps the unique odd residue bijectively to the unique even residue.
+For each successive power of 2, the two lifts of each odd residue have
+images differing by exactly the highest binary place (Taylor expansion).
+Induction proves that f bijects odd residues modulo q to even residues.
+Consequently,
+ Σ_χ b_{a,χ} overline(b_{a',χ})
+ =φ(q)^(-1)Σ_{x odd}e((a−a')f(x)/q)
+ =1_{a≡a' mod q/2}.
+Odd a modulo q/2 index precisely M_A rows, since the phase is invariant
+under a↦a+q/2 on odd x. By BX48 all columns are primitive, also M_A in
+number. Thus G=(b_{a,χ}) is a square unitary matrix, every entry having
+modulus M_A^(-1/2). In particular for every complex vector v,
+ Σ_{a odd mod q/2}|Σ_χ b_{a,χ}v_χ|²=Σ_χ|v_χ|².
+The Gauss direction of the prescribed real parameter is one selected row,
+not the trace or the average of all rows. Dependencies: BX48.
+
+BX50  KGRH_DYADIC_PRIMITIVE_LOG_DERIVATIVE_RECEIVER  (!!)
+--------------------------------------------------------
+Fix A>max(1,v_2(L)). For χ primitive mod q put
+ R_{χ,L}(s)=−Σ_{η mod L} L'(s,ηχ)/L(s,ηχ),
+ G_{k,A,L}^{(a)}(s)=Σ_{χ primitive mod q}b_{a,χ}R_{χ,L}(s),
+ G_{k,A,L}(s)=G_{k,A,L}^{(a_A)}(s).
+Use ηχ as a character modulo lcm(L,q), with the usual zero extension to
+nonunits. Its 2-primary conductor is exactly q: η has smaller dyadic
+conductor and is trivial on the last-bit kernel while χ is nontrivial.
+In particular ηχ is nonprincipal. Under CX01 every R_{χ,L} is holomorphic
+on H. Without CX01 the identities below hold for Re s>1; classical Dirichlet
+nonvanishing at 1 supplies local holomorphy there for each fixed A.
+Using the Euler expansion −L'/L=Σ_n Λ(n)(ηχ)(n)n^(-s), character
+orthogonality in η, and BX48's exact phase expansion on odd n gives
+ G_{k,A,L}^{(a)}(s)=φ(L)Σ_{n odd, n≡1 mod L}Λ(n)n^(-s)e(af(n)/q).
+Split n=p^m. The exact prime readout is
+ D_{k,L,1}(s;α_A)=G_{k,A,L}(s)−T_{k,A,L}(s)+E_{k,A,L}(s),
+ T_{k,A,L}(s)=φ(L)Σ_{p≠2,m≥2,p^m≡1 mod L} (log p)p^(-ms)e(α_A f(p^m)),
+ E_{k,A,L}(s)=1_{L=1}(log 2)2^(-s)e(α_A f(2)).
+Here the phase in T is f(p^m), NOT m f(p). For each compact K⊂H,
+ |T_{k,A,L}(s)|≤φ(L)Σ_p (log p)p^(-2σ_0)/(1−p^(-σ_0)), σ_0=inf_K Re s>1/2.
+The right side is finite and independent of A. Dominated convergence gives
+locally uniform T_A→T_α on H, and E_A→E_α there (indeed E entire).
+There is no principal pole to subtract and no loss √q in the prime-power
+correction. Exact identities are unconditional; H-holomorphy of G uses CX01.
+Dependencies: BX48/BX49/REF05.
+
+BX51  KGRH_DYADIC_DIRECTIONAL_WEAK_EQUIVALENCE  (!!)
+---------------------------------------------------
+For fixed k,L, set X=q^(1/d). For 0<δ≤1/2, use |α−α_A|≤q^(-1) and
+ |e(αf(p))−e(α_A f(p))|≤C min(1,p^d/q).
+Chebyshev's bound Σ_{p≤x}log p≪x and partial summation give
+ δ φ(L)q^(-1)Σ_{p≤X}(log p)p^(d−1−δ) ≪_{k,L} δ X^(-δ),
+ δ φ(L)Σ_{p>X}(log p)p^(-1−δ) ≪_L X^(-δ).
+Thus δ|D_α(1+δ)−D_{α_A}(1+δ)|≪_{k,L} q^(−δ/d).
+With δ_A=A^(-1/2) (or A^(−β), 0<β<1), BX50's uniform bounded prime-power
+and p=2 corrections give
+ δ_A D_α(1+δ_A)−δ_A G_{k,A,L}(1+δ_A)
+   =O_{k,L}(A^(-1/2)+2^(−√A/d)).
+By REF01/REF02 and BX02 the Abel residue C_{k,L,1}(α) exists for every real
+α: the finite rational residue for rational α, 0 for irrational α. Therefore
+ lim_{A→∞} A^(-1/2) G_{k,A,L}(1+A^(-1/2))=C_{k,L,1}(α).
+No interchange of uncontrolled limits is used, and no GRH is used because
+all evaluations lie in Re s>1. Applying BX38 yields the exact active endpoint
+ ∀k,J≥1 ∃j≥J: liminf_{A→∞}
+       |G_{k,A,R_k^j}(1+A^(-1/2))|/√A=0, α=ζ(2k+1).
+This is equivalent to KGRH_WEAK_COFINAL and hence to universal odd-zeta
+irrationality; first k=3 and R_3=6. It is not a proof of the directional
+vanishing at GP points. Dependencies: BX02/BX38/BX47/BX50.
+
+BX52  KGRH_DYADIC_GRH_MEAN_SQUARE_SUPPLY  (!!)
+--------------------------------------------
+CX01 at every relevant conductor and REF08 are explicit inputs for this group.
+For fixed compact K⊂H with σ_0=inf_K Re s>1/2, the GRH prime-power sum bound
+for each nonprincipal ηχ and partial summation give the tail estimate
+ |Σ_{n≥q}Λ(n)(ηχ)(n)n^(-s)| ≪_{K,L} q^(1/2−σ_0)log²(qL).
+The convergent tail representation (by the GRH bound) agrees with the
+continued logarithmic derivative. Summing over the fixed φ(L) characters η,
+ R_{χ,L}(s)=φ(L)Σ_{n<q,n≡1 mod L}Λ(n)χ(n)n^(-s)
+            +O_{K,L}(q^(1/2−σ_0)log²(qL)).
+Average the squared modulus of the truncated sum over all χ mod q. Since
+n<q, distinct odd n occupy distinct unit classes. Orthogonality gives at most
+ φ(L)²Σ_{n≥1}Λ(n)² n^(-2σ_0)<∞.
+Averaging over the primitive subset multiplies this bound by at most 2,
+by nonnegativity and φ(q)=2M_A. The uniform tail tends to zero as A→∞.
+Thus sup_{A sufficiently large,s∈K} M_A^(-1)Σ_χ*|R_{χ,L}(s)|²<∞.
+BX49 supplies the exact corresponding mean-square over odd numerator rows:
+ sup_{A,s∈K} M_A^(-1)Σ_{a odd mod q/2}|G_{k,A,L}^{(a)}(s)|²<∞.
+For s_A=1+A^(-1/2) a fixed compact K works. Markov's inequality gives a
+proportion O_{k,L}(1/(ε²A)) of rows with |G^{(a)}(s_A)|≥ε√A.
+This is only a trace/average supply. In particular it cannot bound the
+selected GP row by o(√A). Even the individual-GRH triangle bound from
+BX48 is of order √M_A times a polylogarithmic factor in q, not o(√A).
+Dependencies: BX48/BX49/BX50 + CX01 + REF08.
+
+BX53  KGRH_DYADIC_LOCAL_ENERGY_SUFFICIENT_BRIDGE  (!!)
+----------------------------------------------------
+Under CX01 for the relevant dyadic moduli, fix a disk U={|s−1|<r}, 0<r<1/2.
+Define the candidate local Gauss-direction energy condition (not assumed):
+ GDMRH_DYADIC_LOCAL_WEAK(k,L): there exists an unbounded sequence A_j with
+       ∫_U |G_{k,A_j,L}(s)|² dArea(s)=o(A_j).
+The holomorphic submean inequality on U implies |G(1+A_j^(-1/2))|²=o(A_j)
+for sufficiently large j, since a fixed smaller-radius disk around each
+such point is contained in U. By BX51 this implies the weak Abel residue
+vanishes. Thus it suffices to establish this condition for an unbounded
+sequence of cofinal L=R_k^j for each k. The full uniform bound O(1) on U is
+stronger than required; it instead gives normality on smaller disks and,
+using agreement on Re s>1 plus BX50, continuation of D_α across s=1.
+A common infinite subsequence with locally uniform L² bounds on every
+relatively compact open U⊂H gives holomorphic continuation of D_α to H
+by Montel and the identity theorem, hence strong KGRH by BX01.
+This dyadic local condition is a new candidate variant of the earlier
+GDMRH directional compactness route, not identified with a historical
+prime-denominator GDMRH or a standard named literature axiom. Neither
+CX01/Universal Dedekind RH nor BX52 has yet supplied the selected row bound.
+The implication is proved; its phase-sensitive premise remains a subbridge
+of the existing WX02 (and the stronger full-H version belongs to WX01).
+No new CX admission and no additional independent WX family.
+
+============================================================
+V.D. RECOVERED EXPONENTIAL CONTINUATION AND ENERGY REDUCTION
+============================================================
+
+BX54  KGRH_EXPONENTIAL_APPROXIMATION  (!)
+----------------------------------------
+Let q_A=2^A, α_A=a_A/q_A with a_A odd, |α_A−α|≤q_A^(-1), and
+D_A(s)=D_{k,L,1}(s;α_A). For K compact in Re s>1 choose
+0<η<1/2 with inf_K Re s≥1+η. The BX51 split at X=q_A^(1/d) and
+Chebyshev's bound give |D_A(s)−D_α(s)|≪_{k,L,η}q_A^(−η/d), uniformly
+on K. For 0<δ=Re s−1≤1/2, the more precise bound is
+ |D_A(s)−D_α(s)|≪_{k,L}(1+δ^(-1))q_A^(−δ/d).
+The estimate is independent of Im s and uniform in α. It follows directly
+from |e(α_A Q_k(p))−e(α Q_k(p))|≤C min(1,p^d/q_A).
+Dependencies: BX47/BX51, Chebyshev bound. No RH used.
+
+BX55  KGRH_RATIONAL_POLE_ENERGY_OBSTRUCTION  (!!)
+-------------------------------------------------
+Assume CX01 for the relevant dyadic and fixed rational comparison moduli.
+Suppose α is rational and its residue C=C_{k,L,1}(α) is nonzero. Fix
+U_r={s:|s−1|<r}, 0<r<1/2, and E_A(r)=∫_{U_r}|G_A(s)|² dArea(s),
+where G_A is the selected BX50 primitive-character receiver.
+By BX03 and BX47/BX50, F_A(s)=(s−1)(D_A(s)−D_α(s)) is holomorphic on
+U_r and F_A(1)=−C. For 0<R<r, use the circle s=1+R e^{iθ}.
+On the right semicircle, BX54 bounds log|F_A(s)| above by
+ −(A log2)R cosθ/d + O_{R,k,L}(1+|log cosθ|).
+On the left semicircle, submean bounds on disks of radius less than r−R,
+BX50's uniformly bounded corrections, and the holomorphic rational
+comparison (s−1)D_α(s) give
+ |F_A(s)|≪_{R,r,k,L,α}1+√E_A(r).
+The upper bound remains valid when F_A has zeros, with log|F_A|=−∞.
+The submean inequality for the subharmonic function log|F_A| at 1 gives
+ log|C| ≤ −A R log2/(πd) + (1/4)log(1+E_A(r)) + O_{R,r,k,L,α}(1).
+Here the right semicircle integral of cosθ equals 2; the logarithmic
+singularity at its two endpoints is integrable. Divide by A log2, take
+liminf, and then let R↑r. Thus
+ liminf_A log(1+E_A(r))/(A log2) ≥ 4r/(πd).
+This is a rational-nonzero-residue obstruction, not a uniform-in-α bound.
+Dependencies: BX03/BX50/BX54 + CX01 + REF04.
+
+BX56  KGRH_SUBCRITICAL_ENERGY_SUFFICIENT_CLOSURE
+-------------------------------------------------
+Under CX01, define γ=liminf_A log(1+E_A(r))/(A log2). By BX55, γ<4r/(πd)
+excludes every rational α with C≠0. For irrational α the weak Abel residue
+is already zero by REF02/BX02. Thus this strict exponent inequality implies
+vanishing weak residue. In particular E_A(r)=exp(o(A)) along an unbounded
+subsequence suffices. The polynomial or exponential growth estimates are
+sufficient conditions only; the GP instance is not proved.
+Dependencies: BX55/BX02. No new CX admission.
+
+BX57  KGRH_SINGLE_HARMONIC_DIAGONAL  (!!)
+-----------------------------------------
+Take L=1 and β_j=R_k^j α, R_k=rad(d(d−1)). Let a_{A,j} be a nearest odd
+integer to q_A β_j and G_{A,j} the corresponding primitive receiver.
+If α is rational, the β_j modulo 1 range over a finite set. For all large
+j their denominators have exponent ≤1 at every prime dividing R_k, so
+BX38 implies nonzero residues, with a uniform lower bound c_α>0 over this
+finite set. All rational-comparison constants in BX55 can therefore be
+chosen uniformly for large j. Under CX01 for the dyadic and fixed rational
+moduli, existence of A_n,j_n→∞ with
+ limsup_n log(1+E_{A_n,j_n}(r))/(A_n log2) < 4r/(πd)
+implies irrationality. Apply the uniform BX55 bound at any R<r and then
+let R↑r. For k=3, R_3=6 and the threshold is 4r/(9π).
+This is sufficient for weak cofinal KGRH via BX02/BX38; the converse for
+this growth condition is not established.
+Dependencies: BX38/BX50/BX55/BX56 + CX01.
+
+BX58  KGRH_GRH_ENERGY_EXPONENT_SUPPLY
+--------------------------------------
+With L=1, χ primitive mod q_A, use REF08 on −L'/L to truncate at q_A.
+Uniformly on the closed disk |s−1|≤r<1/2 the tail for each χ is
+ O_r(q_A^(1/2−Re s) A²). Sum using BX48's exact ℓ¹ norm √M_A.
+Thus G_{A,j}(s)=Σ_{n<q_A,n odd}Λ(n)n^(−s)e(a_{A,j}Q_k(n)/q_A)
+                +O_r(A² q_A^(1−Re s)).
+Chebyshev and partial summation bound the finite sum by O_r(A q_A^r),
+so sup_j E_{A,j}(r)≪_r A^4 q_A^(2r).
+BX52 and integration on the disk give (1/M_A)Σ_a E_A^(a)(r)≪_r1.
+Therefore the fraction with E_A^(a)(r)≥q_A^γ is O_r(q_A^(−γ)).
+The GRH upper exponent 2r exceeds the sufficient threshold 4r/(πd).
+Mean-square control does not localize the selected GP row.
+Dependencies: BX48/BX52 + CX01/REF08.
+
+BX59  KGRH_FINITE_POSITIVE_GRAM_RECEIVER  (!!)
+----------------------------------------------
+Fix 0<r<1/2 and B>1/(1−2r). Let X=⌊q_A^B⌋ and
+ P_{A,j}(s)=Σ_{n≤X,n odd}Λ(n)n^(−s)e(a_{A,j}Q_k(n)/q_A).
+By REF08 and partial summation, the tail beyond X for each primitive χ
+is O_{r,B}(A² X^(−(1/2−r))). Summing with ℓ¹ norm √M_A yields
+ sup_{U_r}|G_{A,j}−P_{A,j}|≪_{r,B}A² q_A^(−[B(1/2−r)−1/2])=o(1).
+Let S_{A,j,m}=Σ_{n≤X,n odd}Λ(n)(log n)^m n^(−1)e(a_{A,j}Q_k(n)/q_A).
+Taylor expansion at 1 and angular integration give exactly
+ ∫_{U_r}|P_{A,j}|²=πr² Σ_{m≥0} r^(2m)|S_{A,j,m}|²/((m+1)(m!)²).
+Take M=⌈4 exp(1)(1+r B log2)A⌉. For |s−1|≤r, the Taylor remainder
+per term is bounded by exp(y)y^(M+1)/(M+1)! with y=r B A log2.
+The inequality (M+1)!≥((M+1)/exp(1))^(M+1) and y≤(M+1)/(4 exp(1))
+make this exponentially small in A. The sum of Λ(n)/n is O(log X)
+by Chebyshev. Hence the Taylor polynomial through M approximates P uniformly
+by o(1), independently of j. Define the finite positive Gram sum
+ Efinite_{A,j}=πr² Σ_{m=0}^M r^(2m)|S_{A,j,m}|²/((m+1)(m!)²).
+The L² norms of G and the truncated Taylor polynomial differ by o(1).
+Since u↦log(1+u²) is 1-Lipschitz on u≥0,
+ log(1+E_{A,j}(r))=log(1+Efinite_{A,j})+o(1).
+For k=3,r=1/4,B=3, the sufficient BX57 inequality holds if
+ Efinite_{A_n,j_n}≤2^(A_n/36) along A_n,j_n→∞, since 1/36<1/(9π).
+This is an open sufficient arithmetic bridge under CX01, not an estimate
+proved by the GRH truncation.
+Dependencies: BX48/BX50/BX57 + CX01/REF08.
+
+BX60  KGRH_SUBEXPONENTIAL_STRONG_CONTINUATION
+----------------------------------------------
+Under CX01 for relevant dyadic conductors, suppose that for fixed k,L,α
+ and every compact K⊂H, log(1+sup_K|G_A|)=o(A) as A→∞.
+BX50's uniform corrections give the same growth statement for D_A.
+The holomorphic differences D_{A+1}−D_A are exponentially small on compact
+subsets of Re s>1 by BX54, and subexponentially bounded on all compact
+subsets of H. Hadamard three-circle (or two-constants) inequalities along
+a finite chain of overlapping disks in H propagate exponential decay to
+any fixed compact K⊂H: sup_K|D_{A+1}−D_A|≤exp(−c_K A+o(A)), c_K>0.
+Indeed at each step use a disk with an inner disk inside a previously
+controlled ball and an outer disk compactly contained in H; convexity of
+log maximum modulus gives a fixed positive multiple of the previous
+negative exponent plus an o(A) term. A finite cover handles K.
+The differences sum locally uniformly. Their limit agrees with D_α on
+Re s>1, yielding strong KGRH by BX01. The same proof works along increasing
+integer indices A_n→∞ with A_{n+1}/A_n bounded and the subexponential
+bounds along that subsequence: the pair differences are exp(−c A_n) on
+the right, exp(o(A_n)) on compacts, and summable after propagation.
+An arbitrarily sparse subsequence without growth compatibility is not
+covered. The subexponential hypothesis at GP is unproved (WX01).
+Dependencies: BX01/BX50/BX54 + CX01/REF04.
+
+============================================================
+V.E. UNCONDITIONAL SHORT CYCLOTOMIC CONSTRUCTION
+============================================================
+
+BX61  KGRH_SHORT_CYCLOTOMIC_RECEIVER  (!!)
+------------------------------------------
+Fix k≥1, d=3k, R_k=rad(d(d−1)), q_A=2^A. For all sufficiently large
+integer A let X_A=⌊(q_A/A²)^(1/d)⌋, and N_A=# {p odd prime:p≤X_A}>0.
+For β_j=R_k^j α choose odd a_{A,j} with |a_{A,j}/q_A−β_j|≤2/q_A.
+Put C_A(a)=N_A^(-1) Σ_{3≤p≤X_A} e(aQ_k(p)/q_A).
+Since Q_k(p)≤X_A^d≤q_A/A² and |e(u)−e(v)|≤2π|u−v|,
+ |C_A(a_{A,j})−N_A^(-1)Σ_{3≤p≤X_A}e(β_jQ_k(p))|≤4π/A².
+Uniformity here is in β_j,j; it is only a finite approximation estimate.
+For irrational α and each fixed j, REF02 gives C_A(a_{A,j})→0. Choose
+j_n=n and a sufficiently large A_n≥n so |C_A(a_{A,j_n})|≤1/n.
+For rational α, β_j modulo 1 belongs to a finite set and for all large j
+BX38 ensures each rational prime mean C_{k,1,1}(β_j) is nonzero. REF01
+supplies the unweighted prime mean (fixed arithmetic progressions, by
+partial summation). Convergence to these finitely many constants is
+uniform over the finite set. With c_α>0 their minimum modulus for large
+j, |C_A(a_{A,j})|≥c_α/2 for all sufficiently large A,j.
+Therefore
+ α irrational iff ∃ A_n,j_n→∞ with C_A(a_{A_n,j_n})→0.
+Equivalently ∀H≥1 ∃A,j≥H (N_A>0) with |C_A(a_{A,j})|≤1/H.
+The last equivalence needs both A,j unbounded and no prescribed rate in A.
+Using BX02/BX38, this is equivalent to weak cofinal KGRH. No GRH is used.
+The ζ(7) cutoff is X_A=⌊2^(A/9)/A^(2/9)⌋, versus q_A^3 for the optional
+BX59 energy route. The reduction does not establish a single selected row's
+asymptotic cancellation or strong continuation.
+Dependencies: BX02/BX38, REF01/REF02.
+
+BX62  KGRH_CYCLOTOMIC_GALOIS_ISOMETRY  (!!)
+-------------------------------------------
+Let M_A=q_A/4 (A≥2), ξ_A=e(2/q_A) a primitive (q_A/2)-th root, and
+m_p=Q_k(p)/2 for the odd primes up to X_A. Set P_A(Z)=Σ_p Z^m_p.
+For all sufficiently large A, 0<m_p<M_A since Q_k(p)<q_A/2; m_p are
+pairwise distinct by strict monotonicity of Q_k on integers ≥2.
+C_A(a)=P_A(ξ_A^a)/N_A depends only on a mod q_A/2, and odd a in that
+modulus label the M_A Galois conjugates of P_A(ξ_A).
+Write a=2b+1, 0≤b<M_A. Then ξ_A^(a m_p)=ξ_A^m_p e(b m_p/M_A).
+Finite additive character orthogonality gives
+ (1/M_A)Σ_a odd |C_A(a)|²=1/N_A.
+The minimal polynomial Φ_{q_A/2}(Z)=Z^M_A+1 has degree M_A, while
+P_A is nonzero with degree <M_A. Thus C_A(a)≠0 for every odd row.
+In particular for threshold ε>0, the fraction with |C_A(a)|>ε is at
+most 1/(ε² N_A), and N_A~d 2^(A/d)/(log2 A^(1+2/d)) by PNT.
+No finite algebraic zero is demanded; the weak target is an asymptotic zero.
+Dependencies: BX61, finite Fourier orthogonality, elementary cyclotomy.
+
+BX63  KGRH_HIGHER_CYCLOTOMIC_TRACE
+-----------------------------------
+For positive integer r with 2r<A², expand |C_A(a)|^(2r). Each exponent
+in the expansion is Δ=Σ_{i=1}^r Q_k(p_i)−Σ_{i=1}^r Q_k(p'_i), an even
+integer of absolute value <q_A/2. Averaging over odd a mod q_A/2 gives
+zero unless Δ is a multiple of q_A/2, hence unless Δ=0; then the average
+is 1. Write N_{k,r}(X) for the number of ordered prime tuples with Δ=0.
+The exact identity is
+ (1/M_A)Σ_a odd |C_A(a)|^(2r)=N_{k,r}(X_A)/N_A^(2r).
+For r=2, choose the first pair x,z and let n=Q_k(x)−Q_k(z). If n=0,
+strict monotonicity gives x=z and the second pair must also be equal,
+contributing at most X². If n≠0, each solution Q_k(w)−Q_k(y)=n has
+nonzero signed difference h=w−y dividing n. For each signed divisor h,
+Q_k(y+h)−Q_k(y)=n is a polynomial equation of degree d−1 with nonzero
+leading coefficient d h, hence has at most d−1 integer solutions y.
+Because |n|=O_k(X^d), the standard divisor bound gives O_{k,ε}(X^ε)
+possibilities for the second pair. Thus N_{k,2}(X)≪_{k,ε}X^(2+ε), and
+ (1/M_A)Σ_a |C_A(a)|^4≪_{k,ε}X_A^(−2+ε)(log X_A)^4.
+This argument does not use primality except restricting the tuples.
+Dependencies: BX61/BX62, elementary divisor bound (REF09).
+
+BX64  KGRH_SUBEXPONENTIAL_EXCEPTIONAL_ROW_COUNT  (!!)
+-----------------------------------------------------
+Invoke REF09, classical Hua's mean-value lemma for the fixed degree-d
+integer polynomial Q_k. With r=2^(d−1), for large A satisfying 2r<A²,
+N_{k,r}(X_A)≤∫_0^1|Σ_{1≤n≤X_A} e(θQ_k(n))|^(2^d) dθ
+             ≪_{k,ε}X_A^(2^d−d+ε).
+The first inequality holds by full expansion and positivity of the count
+of solutions: restricting every variable to odd primes only removes tuples.
+Using PNT and BX63 gives
+ (1/M_A)Σ_a |C_A(a)|^(2^d)≪_{k,ε}X_A^(−d+ε)(log X_A)^(2^d).
+Let B_A={odd a mod q_A/2: |C_A(a)|>A^(−1)}. Markov's inequality gives
+ #B_A≪ M_A A^(2^d) X_A^(−d+ε)(log X_A)^(2^d)
+     ≪_{k,ε} A^(2+2^(d+1)) 2^(εA/d), for large A.
+Here q_A X_A^(−d)=O(A²), log X_A=O(A), and X_A≤2^(A/d).
+For every ε>0 this holds, proving log(1+#B_A)/A→0. More generally the same
+subexponential conclusion holds with any positive threshold u_A with
+log(1/u_A)=o(A), after replacing A^(2^d) by u_A^(−2^d).
+This is unconditional in the usual sense of using classical proved
+external theorems, not a new proof of Hua's lemma. The bibliography and
+Lean-library availability of REF09 have not been independently audited.
+The selected GP rows may still belong to B_A at every large A. Avoidance
+of B_A at cofinally many (A,j) would be sufficient for WX02, but is not
+shown necessary at the specific rate 1/A. No GP digit-distribution
+assumption is inferred from the size bound.
+Dependencies: BX61/BX63 + REF01/REF09. No CX.
+
+BX65  GP_EXACT_RATIONAL_NUMERATOR_CONSTRUCTION  (!!)
+-----------------------------------------------------
+Write s_k=2k+1≥3, R=R_k. For J≥1 define the rational numbers
+ L_{k,J}=(1−2^(−2k))^(-1) Σ_{n=0}^{J−1}2^(−n−1)
+             Σ_{l=0}^n (−1)^l binom(n,l)(l+1)^(−s_k).
+Using the gamma integral and the binomial theorem, the inner sum equals
+ Γ(s_k)^(-1)∫_0^∞ t^(s_k−1)e^(−t)(1−e^(−t))^n dt, which lies in [0,1].
+Summing the nonnegative geometric series in n gives the integral for the
+alternating eta function at s_k, since
+ Σ_{n≥0}2^(−n−1)(1−e^(−t))^n = (1+e^(−t))^(-1).
+Expanding the latter integral or using η(s_k)=(1−2^(1−s_k))ζ(s_k),
+we obtain L_{k,J}↑ζ(s_k) and
+ 0≤ζ(s_k)−L_{k,J}≤2^(−J)/(1−2^(−2k)).
+Take J=A+j⌈log_2 R⌉+2, and let a_{A,j} be the nearest odd integer to
+q_A R^j L_{k,J}; choose the lower odd integer in a tie. The rounding error
+is ≤1. Since 1/(1−2^(−2k))≤4/3,
+ |a_{A,j}/q_A−R^j ζ(s_k)|≤q_A^(-1)+(1/3)q_A^(-1)<2/q_A.
+Thus these exact rational computations supply the approximants of BX61.
+The finite numerator is computable without first deciding irrationality
+or resolving exact odd-zeta binary digits. It is not asserted to be the
+nearest odd numerator to the exact ζ phase. No such assertion is needed.
+Dependencies: BX61 + gamma/eta identities (REF07).
+
+BX66  KGRH_RATIONAL_SHADOW_LOWER_COUNT
+---------------------------------------
+Fix rational β with C=C_{k,1,1}(β)≠0. By REF01, for large A the unweighted
+odd-prime mean at β has absolute value ≥3|C|/4. For odd row a with a lift
+satisfying |a/q_A−β|≤|C|/(8π X_A^d), the phase error of the normalized
+sum is ≤2π X_A^d |a/q_A−β|≤|C|/4. Thus |C_A(a)|≥|C|/2.
+For large A this exceeds 1/A. Distinct odd row lifts modulo q_A/2 are
+spaced 2/q_A in a phase interval of length 1/2 (Q_k(p) is even); the
+shadow interval has length |C|/(4π X_A^d)→0. Its odd row count is
+≥c_{k,β} q_A/X_A^d−O(1)≫_{k,β}A². Hence #B_A≫_{k,β}A², whereas BX64
+gives log(1+#B_A)/A→0. For an unconditional choice β=0, C=1.
+This demonstrates persistent rational shadows even in a subexponential
+exceptional set. No uniform elimination of bad rows is possible.
+Dependencies: BX61/BX64 + REF01.
+
+BX67  KGRH_GP_FINITE_CYCLOTOMIC_MASTER_CRITERION  (!!)
+------------------------------------------------------
+For each k use the exact rational numerator from BX65 and P_A, ξ_A, N_A
+from BX61/BX62. The following purely finite-arithmetic quantified
+criterion is equivalent to ζ(2k+1) irrational:
+ ∀H≥1 ∃A,j≥H with N_A>0:
+        H² |P_A(ξ_A^(a_{A,j}))|² ≤ N_A².
+The expression |P_A(ξ^a)|²=P_A(ξ^a)P_A(ξ^(−a)) is a real algebraic
+number in a finite cyclotomic field. Each instance has exact integer,
+rational and cyclotomic-algebraic data, with no unspecified analytic
+parameter. The equivalence follows immediately from BX61 and BX65.
+A sufficient stronger condition is that a_{A_n,j_n} mod q_A/2 avoids
+B_{A_n} along A_n,j_n→∞. By BX64, #B_A=2^{o(A)} in the sense stated there.
+No claim is made that this avoidance at rate A^(−1) is necessary. For
+ζ(7), R=6, J=A+3j+2, X_A=⌊2^(A/9)/A^(2/9)⌋. The finite target is
+computable, but its cofinal attainment is not. Any proof of cofinal
+avoidance must supply information on these specific rational Euler
+numerators, beyond the total exceptional-row cardinality.
+This is the preferred weak-KGRH arithmetic subbridge WX02.cyc, not a
+new independent WX family. The prior GRH energy route remains as an
+optional sufficient bridge; strong pointwise KGRH remains WX01.
+Dependencies: BX02/BX38/BX61/BX62/BX65; optional BX64 for sufficient avoidance.
+
+
+============================================================
+V-D. EXACT HARMONIC AND FAREY LOCALIZATION (BX68–80)
+============================================================
+
+BX68  KGRH_MULTI_HARMONIC_EXCEPTIONAL_AVOIDANCE
+------------------------------------------------
+Retain q_A=2^A, X_A, C_A(a), M_A and the exceptional set B_A of BX61–64.
+For β=R_k^j α, define a_m=OddRound(q_A mβ), 1≤m≤H. Here OddRound
+selects a nearest odd integer, taking the smaller in a tie. More generally
+use odd rounding of a rational approximation b to β. The phase period for
+primitive rows is q_A/2, since Q_k(p) is even for odd primes. If the set
+{a_m mod q_A/2:1≤m≤H} has cardinality >#B_A, some row satisfies
+|C_A(a_m)|≤1/A. This is a finite pigeonhole assertion. When rational
+rounding is used with |m(b−β)|≤1/q_A uniformly in m, the phase error is
+≤2/q_A and the comparison of BX61 applies. No inference about the actual
+GP orbit cardinality follows from the total bad-row bound by itself.
+Dependencies: BX61–64.
+
+BX69  KGRH_CONSECUTIVE_SCALE_RATIONAL_RIGIDITY  (!!)
+--------------------------------------------------
+Fix 0<η<1, H_A=2^floor(η A), β_A=R_k^A α. Suppose for all large A,
+min_{1≤m≤H_A} ||2mβ_A||≤C 2^(−A), with fixed C>0. Select witnesses
+m_A,n_A and put r_A=n_A/(2m_A R_k^A). Then
+ |α−r_A|≤C 2^(−A)/(2m_A R_k^A).
+If consecutive rational witnesses differ, multiplication by the common
+multiple 2 m_A m_{A+1} R_k^(A+1) of their denominators gives
+ 1≤2 m_A m_{A+1} R_k^(A+1)|r_A−r_{A+1}|
+   ≤ C 2^(−A)(R_k H_{A+1}+H_A/2)→0,
+a contradiction. Thus they eventually coincide, and r_A→α, so α is
+rational. Conversely for α=a/q, H_A≥q eventually and the minimum is zero
+by taking m=q. Therefore α irrational iff the limsup of the scaled
+minimum is infinite. This proof applies even to Liouville parameters.
+Dependencies: elementary integer separation only.
+
+BX70  KGRH_DETERMINISTIC_HARMONIC_DIAGONAL  (!!)
+------------------------------------------------
+Suppose min_{1≤m≤H_A}||2mR_k^A α||>4/q_A. If a_m,a_n round to the same
+primitive row modulo q_A/2, then their two rounding errors are each ≤1,
+so ||2(m−n)R_k^A α||≤4/q_A, impossible for m≠n. Hence all H_A rows are
+distinct. BX64 says #B_A=2^{o(A)} (log(1+#B_A)=o(A)), while H_A grows
+exponentially, so at each such sufficiently large A some row has
+|C_A(a_m)|≤1/A. BX69 gives infinitely many such A when α is irrational.
+Conversely, for rational α, the phases m R_k^A α modulo 1 eventually
+range in a fixed finite rational set with denominators coprime to R_k.
+Every residue in that set is nonzero by BX38, including the integer
+phase. The fixed-modulus PNT and BX61's approximation error give a
+uniform strictly positive lower bound on |C_A(a_m)| for large A and
+all m≤H_A. Thus
+ α irrational iff liminf_A min_{m≤H_A}|C_A(a_m)|=0.
+The upper proof uses nearest odd rounding of exact phases, but the
+rationally constructed rows in BX71–73 have the same implication by
+uniform approximation and the gap margin. Dependencies: BX38/BX61/BX64/BX69.
+
+BX71  GP_FINITE_RATIONAL_GAP_CRITERION
+--------------------------------------
+Take α_k=ζ(2k+1), b_A=R_k^A L_{k,J_A}, and
+ J_A=A+floor(η A)+A ceil(log_2 R_k)+5.
+By BX65, for every m≤H_A,
+ |2mb_A−2mR_k^A α_k| ≤ (1/12)2^(−A) < (1/8)2^(−A),
+using (1−2^(−2k))^(-1)≤4/3. Hence for
+ g^rat_k(A)=q_A min_{1≤m≤H_A}||2mb_A||,
+ |g^rat_k(A)−q_A min_{m≤H_A}||2mR_k^A α_k|| |<1/8.
+It follows from BX69 that α_k is irrational iff g^rat_k(A)>5 for
+arbitrarily large A, equivalently limsup_A g^rat_k(A)=∞.
+All tests here have exact rational data. Dependencies: BX65/BX69.
+
+BX72  GP_EXACT_FAREY_GAP_IDENTITY  (!!)
+--------------------------------------
+Let x={2b_A}; write H=H_A. If the reduced denominator of x is ≤H, the
+minimum of ||mx|| for 1≤m≤H is zero. Otherwise let a/b < x < c/d be its
+neighbors in the Farey sequence of order H. Then bc−ad=1 and b+d>H.
+The vectors (a,b),(c,d) form a unimodular basis of Z². Express any
+(n,m) with 1≤m≤H in this basis with integer coefficients (u,v). They
+cannot both be strictly positive since m≥b+d>H; both nonpositive
+would give m≤0. If one vanishes, the nonzero term is an integer multiple
+of a boundary error. If they have opposite signs, the errors
+u(bx−a)+v(dx−c) have the same sign, so their absolute sum is at least
+min(bx−a,c−dx). Both boundary vectors are admissible, proving exactly
+ min_{1≤m≤H}||mx|| = min(bx−a,c−dx).
+Thus g^rat_k(A) can be found with two rational linear forms obtained by
+continued fractions, rather than enumerating H harmonics. No claim of
+polynomial running time in the uncompressed input is required.
+Dependencies: BX71 and the standard Farey-neighbor characterization.
+
+BX73  KGRH_SECOND_MOMENT_CLOSURE_BRIDGE  (!!)
+--------------------------------------------
+Take η=1−1/(6k), H_A=2^floor(η A), and rational rounding
+ a_m=OddRound(q_A m b_A) with b_A from BX71. If g^rat_k(A)>5, the
+collision argument of BX70 applied to b_A itself gives H_A distinct
+rows. The approximation |m b_A−mR_k^A α_k|≤1/(16q_A) gives the error
+required in BX61. By BX62,
+ min_{m≤H_A}|C_A(a_m)|² ≤ M_A/(H_A N_A).
+The PNT and X_A asymptotic give
+ min_{m≤H_A}|C_A(a_m)| ≪_k A^(1/2+1/(3k)) 2^(−A/(12k)).
+More generally any η>1−1/(3k), η<1 suffices for decay by the second
+moment alone. Hua's lemma is not needed on this route. Establishing
+cofinally many gap passes remains precisely the unresolved arithmetic
+localization. Dependencies: BX61/BX62/BX69/BX71 and REF01.
+
+BX74  GP_FINITE_DENOMINATOR_EXCLUSION
+-------------------------------------
+For k=3 and η=17/18, let H_A=2^floor(17A/18) and
+ J_A=4A+floor(17A/18)+5 as in BX71. If the exact rational test
+ g^rat_3(A)>5 passes, then any hypothetical reduced rational ζ(7)=a/q
+must obey
+ q/gcd(q,2·6^A)>H_A.
+Otherwise the stripped denominator m=q/gcd(q,2·6^A) is admissible and
+the true scaled gap is zero, contradicting BX71's <1/8 error.
+Exact integer/rational computations, independently reproduced during
+this restoration using BX77 and BX72:
+ A       J_A       log_2 H_A      g^rat_3(A)>5
+ 64      321       60             NO
+ 128     637       120            YES
+ 256     1270      241            YES
+ 512     2536      483            YES
+ 1024    5068      967            YES
+New finite test in this extension:
+ 2048    10131     1934           YES
+In particular, a hypothetical reduced rational ζ(7)=a/q must satisfy
+ q/gcd(q,2·6^2048)>2^1934.
+This is an exact finite denominator exclusion, not irrationality. The
+finite NO entry is not evidence that ζ(7) is rational. No finite list
+of passes implies the cofinal statement. Reproduction algorithm:
+ compute L_{3,J} by the integer single sum of BX77; take x={2·6^A L};
+ find its two Farey neighbors of order H by continued fractions;
+ compare 2^A times the minimum of the two rational errors with 5,
+ using integer cross multiplication. If denominator(x)≤H set gap=0.
+Only integer/rational arithmetic was used in the comparisons.
+Dependencies: BX65/BX71/BX72/BX77.
+
+BX75  KGRH_GENERAL_COFINAL_RIGIDITY  (!!)
+----------------------------------------
+Let H_A be positive integers, H_A→∞ and H_A=o(2^A). Let j_A be
+nonnegative integers, nondecreasing, j_A→∞, with j_{A+1}−j_A≤D for
+a fixed D. Define
+ g_A(α)=2^A min_{1≤m≤H_A}||2mR_k^{j_A}α||.
+Then α irrational iff limsup_A g_A(α)=∞. In fact j_A→∞ is only needed
+for the rational-residue applications, not the rigidity itself.
+Proof: if g_A≤C eventually, select witnesses r_A=n_A/(2m_A R_k^{j_A}).
+As in BX69, |α−r_A|≤C2^(−A)/(2m_A R_k^{j_A}). Distinct consecutive
+witnesses would imply
+ 1 ≤ 2m_A m_{A+1} R_k^{j_{A+1}}|r_A−r_{A+1}|
+   ≤ C2^(−A)(R_k^D H_{A+1}+H_A/2) →0.
+Thus r_A eventually equals one rational r, and α=r. Conversely if
+α=a/q, m=q is eventually admissible and g_A=0. This allows polynomial,
+subexponential or much slower diverging harmonic budgets. No prime
+estimate or RH hypothesis is used in this equivalence.
+Dependencies: generalization of BX69's integer separation argument.
+
+BX76  KGRH_SUBEXPONENTIAL_HARMONIC_COMPRESSION  (!!)
+---------------------------------------------------
+For fixed k let d=3k and r=2^(d−1), and take A sufficiently large for
+BX63's no-wrap condition and N_A>0. Define the integer budget
+ H_A=max(A,1+floor(M_A A^(2r) N_{k,r}(X_A)/N_A^(2r))),
+where N_{k,r} denotes the finite collision count in BX63, not N_A.
+Markov's inequality and BX63 give H_A>#B_A. By REF09/Hua (BX64's
+calculation), log H_A=o(A), so H_A→∞ and H_A=o(q_A). Define earlier
+small A budgets arbitrarily positive. Choose j_A=floor(log_2 A).
+It tends to infinity with increments at most one. For each large A put
+ J_A=A+ceil(log_2 H_A)+j_A ceil(log_2 R_k)+5,
+ b_A=R_k^{j_A} L_{k,J_A}, a_{A,j_A,m}=OddRound(q_A m b_A).
+Then J_A=A+o(A) and the uniform scaled-gap error of BX71 is <1/8
+(with floor(η A) replaced by ceil(log_2 H_A)). If α_k is irrational,
+BX75 supplies cofinally many rationally computed gaps >5; all H_A rows
+are then distinct and at least one avoids B_A. Conversely, if α_k is
+rational, because j_A→∞ all mR_k^{j_A} α_k mod 1 lie in a fixed finite
+rational set with denominators coprime to R_k for all large A. BX38,
+REF01 and the uniform approximation error give a positive lower bound
+for all the rounded receivers. Therefore
+ α_k irrational iff liminf_A min_{1≤m≤H_A}|C_A(a_{A,j_A,m})|=0.
+This is an exact asymptotic compression to H_A=2^{o(A)} harmonics and
+J_A=A+o(A) Euler terms; computing the high collision count itself may
+be very expensive. It supplies no GP-specific cofinal gap estimate.
+For arbitrary real α the same equivalence holds using approximants
+with the indicated uniform error; the explicit L_{k,J} choice is only
+for α_k. Dependencies: BX38/BX61/BX63–65/BX68/BX75/REF01/REF09.
+
+BX77  GP_SINGLE_SUM_EULER_INTEGER_COMPRESSION  (!)
+-------------------------------------------------
+The Euler transform L_{k,J} of BX65 has the exact single-sum form
+ L_{k,J} = 2^(−J)/(1−2^(−2k)) ·
+            Σ_{m=1}^J (−1)^(m−1) m^(−2k−1) Σ_{u=m}^J binom(J,u).
+Indeed, fix m. The number of binary strings of length J with at least
+m ones equals Σ_{u=m}^J binom(J,u). Partition the same strings by the
+position n+1 of the mth one: choose m−1 ones among the first n bits and
+then choose the remaining J−n−1 bits freely. This gives exactly
+ Σ_{n=m−1}^{J−1}2^(J−n−1)binom(n,m−1)=Σ_{u=m}^J binom(J,u).
+Substituting this identity into the finite double sum proves the formula.
+Set D_J=lcm(1,...,J)^(2k+1), T_1=2^J−1 and
+ T_{m+1}=T_m−binom(J,m), binom(J,m)=binom(J,m−1)(J−m+1)/m.
+Then
+ L_{k,J}= [2^(2k) Σ_{m=1}^J (−1)^(m−1)(D_J/m^(2k+1))T_m]
+           /[(2^(2k)−1)2^J D_J].
+All displayed divisions in the numerator recurrence are exact integer
+divisions. This uses a linear number of summation/recurrence operations
+on large integers, not a linear bit-complexity bound. The finite audit
+compared the single sum with the original double sum for J=1,...,9 at
+k=3 and reproduced the table in BX74; the Farey algorithm was also
+checked against direct minimization for fractions p/D, 2≤D≤34,
+0≤p<D, and 1≤H≤D. These are arithmetic sanity checks, not Lean proof.
+Dependencies: BX65 and elementary binomial counting.
+
+BX78  GP_SHARP_RATIONAL_EULER_TAIL_ENCLOSURE  (!!)
+-------------------------------------------------
+Let m=2k, s=m+1, and h_m(x_1,...,x_n) be the complete homogeneous
+symmetric polynomial of degree m, i.e. coefficient of z^m in
+Π_{r=1}^n(1−x_r z)^(-1). Define the exact positive rational number
+ E_{k,J}=2^(−J) h_m(1,1/2,...,1/(J+1))
+           /[(1−2^(−2k))(J+1)].
+The geometric-series remainder of the Euler integral in BX65, with
+x=e^(−t), is exactly
+ ζ(s)−L_{k,J} = 2^(−J)/[(1−2^(−2k)) m!]
+       · ∫_0^1 (−log x)^m (1−x)^J/(1+x) dx.
+Also
+ ∫_0^1 x^(−z)(1−x)^J dx
+    = (J+1)^(-1) Π_{r=1}^{J+1}(1−z/r)^(-1).
+Comparing the coefficient of z^m near zero gives
+ ∫_0^1 (−log x)^m(1−x)^J dx /m!
+    = h_m(1,1/2,...,1/(J+1))/(J+1).
+Since 1/(1+x)≤1, the tail is ≤E_{k,J}. For the lower bound use
+1/(1+x)≥1−x and the probability measure (J+1)(1−x)^J dx on [0,1].
+The covariance of x and the decreasing function (−log x)^m is ≤0
+by integrating (x−y)(f(x)−f(y))≤0 over two independent copies. Hence
+ ∫x (−log x)^m (1−x)^J dx ≤ (J+2)^(-1) ∫(−log x)^m(1−x)^J dx.
+Thus the rigorous rational enclosure is
+ (1−1/(J+2)) E_{k,J} ≤ ζ(2k+1)−L_{k,J} ≤ E_{k,J}.
+Furthermore, h_m = H_{J+1}^m/m! + O_m(H_{J+1}^{m−2}) for m≥2:
+the discrepancy in expanding H^m/m! comes only from repeated indices,
+whose total weight is bounded by a constant times (Σ_r r^(−2))H^(m−2).
+Using H_{J+1}=log J+O(1) proves
+ ζ(2k+1)−L_{k,J} ~ 2^(−J)(log J)^(2k)
+                     /[(1−2^(−2k))(2k)! J].
+A convenient exact rational upper bound, requiring no evaluation of
+h_m or real logarithms, is
+ Ebar_{k,J}=2^(−J)(1+ceil(log_2(J+1)))^(2k)
+                     /[(1−2^(−2k))(J+1)] ≥ E_{k,J}.
+This follows from h_m≤H_{J+1}^m and H_{J+1}≤1+ln(J+1).
+Dependencies: BX65 and beta integral (REF07); no conjecture.
+
+BX79  GP_LINEAR_PRECISION_COFINAL_GAP  (!!)
+-------------------------------------------
+For the cofinal gap alone choose H_A=A and j_A=floor(log_2 A), A≥2.
+Use J_A equal to the least positive J satisfying the exact rational
+inequality
+ 2^(A+1) H_A R_k^{j_A} Ebar_{k,J} ≤ 1/8.
+The inequality is decidable by integer arithmetic, and such J exists.
+With b_A=R_k^{j_A} L_{k,J_A}, define g^rat(A) by BX71 with this H_A.
+The uniform approximation error is ≤1/8 after multiplication by 2^A,
+so BX75 gives
+ ζ(2k+1) irrational iff g^rat(A)>5 for arbitrarily large A
+                        iff limsup_A g^rat(A)=∞.
+No cyclotomic collision count, Hua lemma or prime enumeration is needed
+for this gap equivalence. This small H_A is not asserted sufficient to
+pigeonhole past B_A at a single scale. The full cyclotomic receiver
+can instead use BX76's H_A when its cardinality is needed.
+For fixed k, since log_2 Ebar_{k,J}=−J−log_2 J+2k log_2 log_2 J+O_k(1),
+comparison first gives J_A~A and then gives the sharper precision law
+ J_A=A+log_2 H_A+j_A log_2 R_k−log_2 A
+           +2k log_2 log_2 A+O_k(1).
+For H_A=A, this becomes J_A=A+j_A log_2 R_k+2k log_2 log_2 A+O_k(1).
+In the ζ(7) slice, J_A=A+(log_2 6)log_2 A+6 log_2 log_2 A+O(1).
+The same precision law applies when H_A=2^{o(A)} and j_A=floor(log_2 A),
+with the corresponding log_2 H_A term retained. The O(1) statement is
+asymptotic at fixed k, not an unverified numerical rounding rule; the
+exact rational inequality above specifies the certified J_A.
+Dependencies: BX65/BX72/BX75/BX78.
+
+BX80  GP_FINITE_FAILURE_BLOCK_RATIONAL_PERSISTENCE  (!!)
+--------------------------------------------------------
+Use H_A,j_A,b_A from BX79 (or from BX75 with certified error ≤1/8).
+Suppose a consecutive block a≤A≤b has g^rat(A)≤5. For each A choose
+m_A,n_A realizing the exact rational minimum, e.g. by BX72. Then
+ |2m_A R_k^{j_A} α_k−n_A| ≤ (5+1/8)2^(−A) < 6·2^(−A).
+Put r_A=n_A/(2m_A R_k^{j_A}). Provided a is large enough that
+ 6·2^(−A)(R_k^D H_{A+1}+H_A/2)<1 for all A in [a,b−1],
+BX75's integer separation proves all these witnesses are a single
+rational r. Such a threshold exists, and for H_A=A, j_A=floor(log_2 A)
+it can be computed directly; for R=6, A≥16 suffices. In particular
+ |α_k−r| ≤ 6·2^(−b)/(2m_b R_k^{j_b})
+         ≤ 3·2^(−b) R_k^(−j_b).
+If an exact Euler enclosure from BX78 yields a positive certified lower
+bound Δ on |α_k−r|, the failure block must end before the first scale b
+with 3·2^(−b)R_k^(−j_b)<Δ. For α_k≠r, shrinking enclosures eventually
+supply such Δ, whereas equality cannot be excluded by that procedure.
+Thus any permanent failure of the cofinal gap test would stabilize at
+one exact rational witness, not a perpetually changing family of
+rational approximants. This identifies the outstanding GP-specific
+arithmetic obstruction. The witness-exclusion process is not asserted
+to terminate unconditionally for every candidate rational r; such a
+claim would itself establish the unresolved irrationality assertion.
+Dependencies: BX75/BX78/BX79.
+
+
+BX81  GP_LUCAS_DENOMINATOR_IDENTITY  (!!)
+----------------------------------------
+Restored from the previous displayed derivation. Write s=2k+1 and let L_{k,J}
+be BX77. For an odd prime ell not dividing 2^(s-1)-1, write J=b ell+r
+with 1<=b<ell and 0<=r<ell. Lucas's congruence, obtained by expanding
+(1+X)^J=(1+X^ell)^b(1+X)^r mod ell, yields
+ T_{J,t ell} = 2^r T_{b,t} mod ell, 1<=t<=b.
+Since J<ell^2, multiplication of BX77 by ell^s kills every term whose
+index is not a multiple of ell, in Z_(ell). Using ell odd and
+2^ell=2 mod ell gives
+ ell^s L_{k,J} = L_{k,b} mod ell.
+Thus v_ell(L_{k,J})=-s iff L_{k,b} is nonzero modulo ell. The right
+side is ell-integral since b<ell and ell does not divide 2^(s-1)-1.
+Dependencies: BX77, elementary Frobenius/Lucas congruence.
+
+BX82  GP_REDUCED_DENOMINATOR_GROWTH  (!!)
+----------------------------------------
+Let L_{k,J}=a_J/q_J in reduced form. Fix an integer B>=1. For all
+sufficiently large J and primes J/(B+1)<ell<=J, BX81 applies with
+1<=b<=B. Each of the finitely many positive rationals L_{k,b} is
+nonzero modulo all but finitely many primes. Hence the product of
+ell^s over that interval divides the odd part q_J^odd. REF01 gives
+ liminf log(q_J^odd)/J >= s(1-1/(B+1)).
+The upper bound follows from q_J^odd dividing (2^(s-1)-1) lcm(1,...,J)^s,
+whose logarithm is sJ+o(J) by PNT (prime powers with exponent>=2
+contribute o(J)). Let B tend to infinity:
+ lim log(q_J^odd)/J=s.
+For J=2^h, the m=J term of BX77 uniquely has minimal 2-adic valuation
+-s h before the common factor 2^(-J)/(1-2^(1-s)); T_{J,J}=1.
+All other m have v_2(m)<h and integral T_{J,m}. Therefore, for large h,
+ v_2(q_{2^h})=2^h+s h-(s-1),
+ and log(q_{2^h})/2^h -> s+log 2.
+Dependencies: BX77/BX81/REF01. No assertion about zeta rationality.
+
+BX83  GP_DIRECT_EULER_SEPARATION_BARRIER
+----------------------------------------
+BX78 gives log(zeta(s)-L_{k,J})=-J log 2+o(J). BX82 implies
+ liminf (log(q_J |zeta(s)-L_{k,J}|))/J >= s-log 2>0.
+A hypothetical rational zeta(s)=a/q would imply the lower bound
+|zeta(s)-L_{k,J}|>=1/(q q_J); the displayed Euler error and denominator
+asymptotics do not contradict that bound. The direct rational-separation
+route based solely on these reduced Euler approximants cannot close WX02.
+Dependencies: BX78/BX82.
+
+BX84  GP_INTEGER_POLYNOMIAL_LINEAR_FORM
+----------------------------------------
+For integer P, define
+ I_s(P)=1/(s-1)! integral_0^1 (-log x)^(s-1) P(x)/(1+x) dx,
+ P(X)=P(-1)+(1+X) sum_{m=1}^n c_{m-1} X^(m-1), n=deg P.
+Polynomial division gives integer c; integration of each monomial and
+the alternating geometric series yield exactly
+ I_s(P)=(1-2^(1-s))P(-1) zeta(s)+r_s(P),
+ r_s(P)=sum_{m=1}^n c_{m-1}/m^s.
+Let b_s(P) be the least positive integer clearing the two rational
+coefficients of this linear form (not the denominator of its evaluated
+real value). If P is nonzero and nonnegative on [0,1], I_s(P)>0.
+Were zeta(s)=a/q rational, q b_s(P) I_s(P) would be a positive integer.
+Thus a sequence with b_s(P)I_s(P)->0 is sufficient for irrationality.
+For P=(1-X)^J the exact remainder relation is
+ I_s(P)=2^J(1-2^(1-s))(zeta(s)-L_{k,J}).
+Dependencies: BX65/BX78; elementary integration and rational arithmetic.
+
+BX85  GP_POSITIVE_POLYNOMIAL_LCM_BARRIER  (!!)
+---------------------------------------------
+For integer P of degree n>=1, nonzero and nonnegative on [0,1],
+R(X)=P(X)(1-X)^(s-1) is an integer polynomial of degree m=n+s-1
+with nonzero integer leading coefficient a_m and R>=0.
+The shifted Legendre polynomial L_m has absolute value <=1 on [0,1],
+leading coefficient binom(2m,m), squared integral 1/(2m+1), and is
+orthogonal to every lower-degree polynomial. Consequently
+ integral R >= |integral R L_m| = |a_m|/[(2m+1)binom(2m,m)].
+Using -log x>=1-x and 1/(1+x)>=1/2,
+ I_s(P)>=1/[2(s-1)!(2m+1)binom(2m,m)].
+Writing D_n=lcm(1,...,n), PNT and the central binomial estimate imply
+ D_n^s I_s(P)>=exp((s-log 4-o(1))n).
+This proves failure of the unreduced universal LCM multiplier for this
+class; the actual smaller multiplier b_s(P) must be analyzed separately.
+Dependencies: BX84; standard Legendre orthogonality and REF01.
+
+BX86  GP_PRIME_DENOMINATOR_CANCELLATION_BUDGET
+----------------------------------------------
+For sqrt(n)<ell<=n prime, ell odd, put
+ U_ell(P)=sum_{t=1}^{floor(n/ell)} c_{t ell-1}/t^s mod ell.
+Then ell^s r_s(P)=U_ell(P) mod ell in Z_(ell). In particular U!=0
+forces v_ell(b_s(P))=s. (The first coefficient in BX84 has only a
+possible dyadic denominator.) Hence if P_n is nonnegative, nonzero,
+of degree n->infinity, and b_s(P_n) I_s(P_n)->0, BX85 implies
+ limsup log b_s(P_n)/n <= log 4.
+The PNT weight of sqrt(n)<ell<=n is n+o(n), so necessarily
+ liminf (1/n) sum_{sqrt(n)<ell<=n, U_ell(P_n)=0} log ell
+   >=1-log(4)/s.
+For s=7 this is about 0.80196. It measures logarithmic prime weight,
+not the fraction of all primes, and is only a necessary condition.
+Dependencies: BX84/BX85/REF01.
+
+BX87  GP_BETA_FILTER_DENOMINATOR_OBSTRUCTION
+---------------------------------------------
+P=X^a(1-X)^b, a+b=n, a/n->theta in [0,1]. Let H(theta) denote
+binary entropy using natural logarithms and 0 log 0=0. The maximum
+of P on [0,1] is exp(-n H(a/n)). Since the weight in I_s has finite
+positive integral, this yields the upper exponential bound. For the
+lower bound, choose an interior interval avoiding the endpoints with
+limiting exponent a/n log x+b/n log(1-x) as close to -H(theta) as
+wanted; the same reasoning works at theta=0,1 by taking x near an
+endpoint but strictly interior. Therefore log I_s(P)/n -> -H(theta).
+For the division coefficients, c_{m-1}=(-1)^m sum_{j>=m}(-1)^j P_j,
+where P_j is the coefficient of X^j. For beta filters this becomes
+ c_{m-1}=(-1)^(a+m) sum_{i=max(0,m-a)}^b binom(b,i).
+For odd prime n/2<ell<=max(a,b), there is only one possible term
+with denominator index divisible by ell. If ell<=a, c_{ell-1} is
+(+/-)2^b. If ell>a and ell<=b, write b=ell+v with v<ell and use
+n<2ell to get ell-a>v. Lucas then eliminates the lower block of
+the binomial tail and includes the entire upper block, so c_{ell-1}
+is (+/-)2^v mod ell. Both are nonzero. Therefore
+ liminf log b_s(P)/n >= s(max(theta,1-theta)-1/2).
+Necessary condition for vanishing b_s(P) I_s(P):
+ s|theta-1/2| <= H(theta).
+At s=7, this requires theta approximately in [0.403648,0.596352].
+BX86 can use the sharper log b_s/n<=H(theta), which forces cancellation
+weight >=1-H(theta)/s>=1-log(2)/7 (about 90.1%) at s=7.
+SUPERSEDED AS A FILTER-SELECTION FRONTIER by the stronger BX92.
+Dependencies: BX84/BX86/REF01 and Lucas congruence.
+
+BX88  GP_EXACT_DENOMINATOR_LATTICE  (!)
+---------------------------------------
+Keep n>=1 and the division coefficients of BX84. Write
+ D=D_n=lcm(1,...,n), W=sum_{m=1}^n c_{m-1}(D/m)^s.
+The exact multiplier is
+ b_s(P)=lcm(2^(s-1)/gcd(2^(s-1),P(-1)),
+             D^s/gcd(D^s,W)).
+This is the least common denominator of the two rational coefficients;
+use positive gcds, including gcd(M,0)=M. For every prime ell|D some
+m<=n contains the full ell-adic exponent of D. Consequently
+ gcd_{1<=m<=n}(D/m)^s=1.
+The linear homomorphism c->W onto Z/D^s Z is thus surjective. For M|D^s,
+ den(r_s(P))|M iff W=0 mod (D^s/M).
+Its coefficient lattice Gamma_M has exact index D^s/M by surjectivity.
+If P(-1) is also varied independently, clearing the first coefficient
+imposes a separate dyadic condition. The lattice index concerns the
+rational-part constraint, not positivity of P or the size of I_s(P).
+Dependencies: BX84 and Bezout/finite cyclic group arithmetic.
+
+BX89  GP_FROBENIUS_DENOMINATOR_TRANSFER  (!!)
+---------------------------------------------
+Let ell be odd prime, ell>sqrt(n), deg P=n, and choose integer A,B with
+ P(X)=A(X^ell)B(X) mod ell,
+ deg B<ell, deg A<=floor(n/ell), ell deg A+deg B<=n.
+The last degree conditions specify low-degree representatives; they
+are automatic in the factorizations used in BX90 and BX94. The latter
+conditions can also be met by reducing A and B modulo ell when the
+product is nonzero there. We do not reduce rational moments of arbitrary
+unbounded-degree representatives modulo ell.
+From polynomial division, for every m>=1,
+ c_{m-1}(P)=(-1)^m sum_{h>=m}(-1)^h P_h
+(with zero coefficients beyond the degree). Because deg B<ell, in the
+convolution A(X^ell) B(X), a monomial at index h=i ell+j with 0<=j<ell
+has h>=m ell iff i>=m. For odd ell, the signs factor, so
+ c_{m ell-1}(P)=B(-1)c_{m-1}(A) mod ell.
+Now n<ell^2, so every index m<=n is divisible by at most one factor ell.
+Multiplying r_s(P) by ell^s and reducing in Z_(ell) leaves exactly those
+indices of the form m ell, all with m<ell. This proves
+ ell^s r_s(P)= B(-1) r_s(A) mod ell.
+If the right side is nonzero, v_ell(r_s(P))=-s, and by BX88,
+ v_ell(b_s(P))=s.
+This transfer can detect denominator persistence via smaller polynomials;
+vanishing modulo ell is only a necessary first step for removing all
+ell^s from the denominator. It need not give full cancellation.
+Dependencies: BX84/BX86/BX88.
+
+BX90  GP_BETA_LUCAS_NO_CARRY_IDENTITY  (!!)
+-------------------------------------------
+Let a=u ell+r, b=v ell+t, 0<=r,t<ell. If r+t<ell, Frobenius gives
+ P_{a,b}(X)=P_{u,v}(X^ell) P_{r,t}(X) mod ell.
+For ell>sqrt(n), the assumptions of BX89 hold. For u+v>=1 define
+ T_s(u,v)=sum_{j=1}^{u+v} (-1)^(j-1)/j^s
+               * sum_{i=max(0,j-u)}^v binom(v,i).
+The inner tails are positive and nonincreasing in j through u+v.
+Dividing by j^s (s>0) makes the magnitudes strictly decreasing;
+pair successive terms, and include the last positive term if needed.
+Therefore T_s(u,v)>0. By BX87, r_s(P_{u,v})=(-1)^(u+1)T_s(u,v).
+Also P_{r,t}(-1)=(-1)^r 2^t. Since ell is odd, (-1)^(u+r)=(-1)^a.
+BX89 consequently gives the exact congruence
+ ell^s r_s(P_{a,b})=(-1)^(a+1)2^t T_s(u,v) mod ell.
+Fix K>=2. For primes n/K<ell<=n and all sufficiently large n, ell>sqrt(n)
+and the possible pairs (u,v) have 1<=u+v<=K. Their T_s are finitely many
+positive rationals; take n large enough that ell is not among the finite
+exceptional primes dividing any numerator or denominator of these T_s.
+Then every such no-carry prime forces v_ell(b_s(P))=s. The threshold is
+uniform in a,b at fixed K,s. No assertion for carry primes is made.
+Dependencies: BX87/BX89 and elementary Frobenius congruence.
+
+BX91  GP_ENTROPY_DENOMINATOR_LOWER_BOUND  (!!)
+---------------------------------------------
+For a+b=n and primes ell>sqrt(n), Legendre's formula for binomial
+valuations is v_ell binom(n,a)=floor(n/ell)-floor(a/ell)-floor(b/ell),
+which is either 0 (no carry of residues) or 1. For ell<=sqrt(n), each
+valuation is <=floor(log_ell n), by the sum-of-carries formula at all
+prime powers. Their combined logarithmic weight is <=sqrt(n)log n=o(n).
+Thus, for any sequence a/n->theta, Stirling gives
+ sum_{sqrt(n)<ell<=n, carry} log ell = log binom(n,a)+o(n)
+                                      = n H(theta)+o(n).
+By PNT (including or removing finitely many primes does not affect the
+limit), the complementary no-carry weight is n(1-H(theta))+o(n).
+For fixed K, discard ell<=n/K at cost <=n/K+o(n), use BX90 for the
+remaining no-carry primes, and add their forced ell^s contributions:
+ liminf log(b_s(P_{a,b}))/n >= s(1-H(theta)-1/K).
+Let K tend to infinity after taking the n limit. This proves
+ liminf log(b_s(P_{a,b}))/n >= s(1-H(theta)).
+This is a lower bound, not an equality or a claimed exact rate.
+Dependencies: BX90, REF01, Stirling and Legendre's factorial formula.
+
+BX92  GP_COMPLETE_BETA_FILTER_OBSTRUCTION  (!!)
+----------------------------------------------
+Combine BX87's Laplace limit and BX91:
+ liminf log(b_s(P_{a,b}) I_s(P_{a,b}))/n
+    >= s-(s+1)H(theta) >= s-(s+1)log 2 >0 for s>=3.
+For arbitrary a,b with a+b=n, uniformity of the final lower bound follows
+by compactness: along any sequence achieving the liminf of the minima
+at each degree, take a subsequence with a/n convergent in [0,1], then
+apply the bound. Hence
+ liminf_{n->infty} (1/n) log min_{a+b=n} b_s(P_{a,b}) I_s(P_{a,b})
+    >= s-(s+1)log 2.
+At s=7 the bound is 7-8 log 2 = 1.454822555... . No sequence of single
+beta filters of growing degrees can meet BX84. Nor can a bounded-degree
+sequence of these filters, since it is chosen from a finite set and every
+integral is positive. BX93 covers integer scaling as well.
+CORRECTION: This eliminates the full two-factor beta-filter architecture,
+not merely its unbalanced regions from BX87. It does not exclude arbitrary
+positive linear combinations, other factors, or arbitrary polynomials.
+Dependencies: BX84/BX87/BX91. No new conjectural premise.
+
+BX93  GP_INTEGER_SCALING_INVARIANCE
+-----------------------------------
+For c>=1 integer, write the rational coefficient pair of BX84 as
+(a_1/b,a_2/b), where b=b_s(P) is minimal, so gcd(a_1,a_2,b)=1.
+The least common denominator after multiplying by c is b/gcd(b,c),
+by prime-wise valuations (or the lcm identity for the two denominators).
+Linearity of I_s gives
+ b_s(cP) I_s(cP) = [c/gcd(b_s(P),c)] b_s(P) I_s(P).
+For nonnegative nonzero P this is >=b_s(P) I_s(P). Thus all positive
+integer multiples of beta filters are eliminated by BX92, even when
+the multiplier varies arbitrarily with n. A beta filter has leading
+coefficient +/-1, so a rational scalar multiple is integral only if
+the scalar is an integer. This does not exclude sums of different filters.
+Dependencies: BX84/BX88/BX92.
+
+BX94  GP_MULTIFACTOR_ARITHMETIC_ANALYTIC_FRONTIER  (!!)
+------------------------------------------------------
+Fix c_1,...,c_r positive integers. Consider
+ P_n(X)=X^{a_0} product_{i=1}^r (1-c_i X)^{a_i},
+ a_i>=0 integers, sum a_i=n, P_n>=0 on [0,1], a_i/n->theta_i.
+Thus theta_i>=0 and sum theta_i=1. Zero-proportion factors are omitted
+when interpreting their limiting powers. For ell odd prime, write
+ a_i=u_i ell+r_i with 0<=r_i<ell. If sum r_i<ell, Frobenius gives
+ P_n(X)=A(X^ell)B(X) mod ell, A=X^{u_0} product(1-c_i X)^{u_i},
+ B=X^{r_0} product(1-c_i X)^{r_i}.
+For ell>sqrt(n), degrees satisfy BX89. B(-1)=(-1)^{r_0} product(1+c_i)^{r_i},
+nonzero mod all primes outside a fixed finite set.
+The coefficients of A after multiplying its jth coefficient by (-1)^j
+all have the same sign (-1)^{u_0}, or are zero, since expanding A(-X)
+gives (-1)^{u_0} X^{u_0} product(1+c_i X)^{u_i}. If deg A=m>=1,
+its absolute signed coefficient tails are positive and nonincreasing for
+j=1,...,m. The formula for c_{j-1}(A) in BX87 and strictly decreasing
+j^(-s) thus prove r_s(A) nonzero by the alternating-series pairing.
+At ell>n/K, only finitely many possible u-vectors occur, with total
+between 1 and K. All their r_s(A) are fixed nonzero rationals. Excluding
+finitely many primes, every no-carry prime ell>n/K therefore forces
+v_ell(b_s(P_n))=s by BX89.
+Define
+ C(theta)=integral_0^1 1_{floor(1/t)=sum_i floor(theta_i/t)} dt.
+For ell/n=t in [delta,1], with delta>0 fixed, the finitely many possible
+floor discontinuities occur at 1/j and theta_i/j in this interval.
+Away from arbitrarily small neighborhoods of these points, the integer
+floor comparisons for a_i/n agree with those for theta_i, for all large n.
+By PNT on fixed intervals, the normalized logarithmic weight of no-carry
+primes in [delta*n,n] tends to the corresponding restricted integral.
+The discarded weight in [0,delta*n] is <=delta+o(1) after normalization.
+Let delta decrease to zero (taking K sufficiently large first):
+ liminf log b_s(P_n)/n >= s C(theta).
+Also the carry difference floor(1/t)-sum floor(theta_i/t) is a nonnegative
+integer, positive off the no-carry set. Its integral equals the entropy
+H(theta)=-sum theta_i log theta_i. To see this, integrate first on
+[delta,1]: for x in [0,1], integral floor(x/t) dt equals
+ x H_{floor(x/delta)}-delta floor(x/delta), where H_m is harmonic and
+H_0=0. The logarithmic divergences cancel because sum theta_i=1, leaving
+H(theta) in the limit. Hence C(theta)>=max(0,1-H(theta)); equality for
+only two coordinates since the carry difference is then 0 or 1.
+The Laplace rate for P_n>=0 is
+ log I_s(P_n)/n -> log M(theta),
+ M(theta)=sup_{0<x<1} x^{theta_0} product |1-c_i x|^{theta_i}.
+Proof: the logarithms of the positive-degree factors converge uniformly
+on compact intervals away from their zeros and the endpoints, giving the
+lower bound by choosing an interval close to the supremum. For the upper
+bound, choose a subsequence of maximizing points of the degree-normalized
+absolute polynomial, converging in [0,1]. If it approaches a zero of a
+positive-proportion factor, the limiting logarithm is -infinity (other
+factors have fixed bounded sup norms). Otherwise positive-proportion
+factors converge at that point, and zero-proportion factors contribute
+at most o(1) to the normalized logarithm, since their sup norms are fixed.
+The upper bound is at most log M(theta). The measure defining I_s has
+finite mass. This proves the claimed Laplace rate even when a theta_i=0.
+Thus the necessary filter condition for a vanishing scaled integral is
+ s C(theta)+log M(theta)<=0.
+It is not sufficient. In particular, carry primes may also contribute
+full denominator factors; coefficients may exhibit further cancellation
+only after inspecting the exact arithmetic of those primes.
+Dependencies: BX84/BX87/BX89/BX90/REF01; elementary Laplace principle.
+
+BX95  GP_THREE_FACTOR_FILTER_CANDIDATE  (!)
+-------------------------------------------
+Consider the specific unscaled integer filter
+ P_m(X)=X^m(1-X)^m(1-2X)^{2m}, n=4m.
+It is nonnegative, nonzero, with theta=(1/4,1/4,1/2). With y=x(1-x)
+in [0,1/4], P_m=[y(1-4y)]^m; the maximum of y-4y^2 is 1/16 at y=1/8.
+Therefore M=(1/16)^(1/4)=1/2 and log I_s(P_m)/(4m)->-log 2.
+To compute C, put w=1/(4t)=j+z with j integer, 0<=z<1. Then
+ floor(1/t)-2 floor(1/(4t))-floor(1/(2t))=floor(4z)-floor(2z),
+which is zero exactly for 0<=z<1/4. Over t in (0,1), this gives the
+intervals (1/(4j+1),1/(4j)] for j>=1 (boundary points have measure zero).
+Thus
+ C=sum_{j>=1}(1/(4j)-1/(4j+1))
+  =1-pi/8-(3/4)log 2.
+For the exact constant, use the integral of the geometric series:
+ sum_{j>=1}(1/(4j)-1/(4j+1))
+ =integral_0^1 x^3(1-x)/(1-x^4) dx
+ =integral_0^1 x^3/[(1+x)(1+x^2)] dx
+ =1-(3/4)log 2-pi/8,
+by partial fractions. At s=7 the lower exponent from BX94 is
+ 7C-log 2 = 7-7pi/8-(25/4)log 2 = -0.08106345... <0.
+So this particular lower bound does NOT exclude the filter. It does not
+establish convergence. A strict upper estimate
+ limsup_{m->infty} log b_7(P_m)/(4m) < log 2
+ would suffice for WX02.poly and hence WX02 at k=3. Such an estimate
+is not established; the actual denominator may grow too quickly. In
+particular the omitted carry primes must be audited before the family
+can be called a viable irrationality construction.
+Dependencies: BX84/BX94; exact one-variable maximization and integration.
+
+
+============================================================
+VI. PRIME-POWER BLOCK COMPRESSION AND CARRY BUDGET
+============================================================
+
+BX96  GP_EXACT_PRIME_POWER_DENOMINATOR_COMPRESSION  (!!)
+---------------------------------------------------------
+For any odd positive integer d define the block map
+ B_d P(Y)=sum_{j>=0} Y^j sum_{0<=r<d} (-1)^r p_{jd+r},
+with p_i=0 beyond the degree of P. Since d is odd, evaluation at -1
+agrees with P(-1). If d,e are odd, a block of length de is partitioned
+into e blocks of length d; (-1)^(jd+r)=(-1)^(j+r) proves B_e B_d=B_de.
+The tail formula in BX90 gives the exact equality of integer coefficients
+ c_{j-1}(B_d P)=sum_{b>=j}(-1)^(b-j)sum_{r<d}(-1)^r p_{bd+r}
+                =c_{jd-1}(P).
+Also B_d(A(X^d)P(X))=A(Y) B_d(P)(Y), by shifting full blocks. For odd
+prime ell with sqrt(n)<ell<=n, the terms with ell not dividing i in
+ell^s0 R_s0(P) vanish modulo ell^s0, whereas i=j*ell has j<ell. Therefore
+ ell^s0 R_s0(P)==R_s0(B_ell P) mod ell^s0 in Z_(ell).
+The first rational coefficient in BX84 has denominator a power of 2,
+so the exact denominator exponent is
+ e_ell(P):=v_ell(b_s0(P))=s0-min(s0,v_ell(R_s0(B_ell P))).
+Use v_ell(0)=infinity. This formula includes all carries and all s0 powers.
+The restriction to odd primes is essential to the definition of B_d;
+the dyadic denominator is handled separately by BX88/BX86. More generally,
+for odd ell and arbitrary n, grouping indices by v_ell(i) gives the exact
+rational decomposition
+ R_s0(P)=sum_{a=0}^{floor(log_ell n)} ell^(-a*s0)
+   sum_{1<=j<=n/ell^a, ell not dividing j} c_{j-1}(B_{ell^a}P)/j^s0.
+No approximation or prime-distribution hypothesis occurs. Dependencies:
+BX84/BX86/BX88/BX90; elementary arithmetic.
+
+BX97  GP_EXACT_CARRY_SECTOR_IDENTITY  (!!)
+-------------------------------------------
+For BX95 put n=4m and kappa_ell=floor(4m/ell)-2floor(m/ell)-floor(2m/ell).
+It takes values 0,1,2. More explicitly, writing u={m/ell}, it equals
+floor(4u)-floor(2u), so it is 0 on [0,1/4), 1 on [1/4,3/4), 2 on [3/4,1).
+As in BX94, for every j=0,1,2 the limit C_j of the prime logarithmic
+weight of this sector above sqrt(n), divided by n, exists: use PNT on
+finitely many fixed intervals above epsilon*n, then epsilon->0.
+Their sum is 1; C_0 is given by BX95. For ell>sqrt(n), Legendre's formula
+identifies kappa_ell with v_ell((4m)!/(m! m! (2m)!)). Small primes contribute
+O(sqrt(n) log n) since each prime-power carry is at most 2. Stirling gives
+log((4m)!/(m! m! (2m)!))=n*(3/2)log 2+o(n). Hence
+ C1+2 C2=(3/2)log 2,
+ C0=1-pi/8-(3/4)log 2,
+ C1=pi/4,
+ C2=(3/4)log 2-pi/8.
+Numerically these are about 0.08744053, 0.78539816, 0.12716130. They are
+proportions of logarithmic prime weight, not unweighted prime counts.
+Dependencies: BX94/BX95, REF01, Stirling/Legendre.
+
+BX98  GP_THREE_FACTOR_SHARP_LAPLACE_ASYMPTOTIC  (!!)
+------------------------------------------------------
+Let f(x)=x(1-x)(1-2x)^2, w_s0(x)=(-log x)^(s0-1)/(Gamma(s0)*(1+x)).
+The two maximizing points x_±=(1±1/sqrt(2))/2 are interior, with f=1/16.
+Since f=y-4y^2 and y'=1-2x, f''=-8(y')^2=-4 at either maximum, so
+(log f)''=-64. Choose disjoint small neighborhoods of these points.
+Outside them f is bounded by a fixed smaller constant than 1/16, and
+w_s0 is integrable. Inside them put x=x_±+u/sqrt(m), use the quadratic
+Taylor expansion of log f and a dominating Gaussian, and apply dominated
+convergence. This gives exactly
+ I_s0(P_m) ~ K_s0*16^(-m)/sqrt(m),
+ K_s0=sqrt(pi/32)*(w_s0(x_-)+w_s0(x_+))>0.
+Thus b_s0(P_m) I_s0(P_m)->0 along a sequence iff
+ b_s0(P_m)/(16^m sqrt(m))->0 along that sequence. A strict upper exponent
+below log 2 suffices; equality of exponential rates alone decides nothing.
+Dependencies: BX84/BX95, elementary Laplace method.
+
+BX99  GP_TOP_PRIME_BINOMIAL_TAIL  (!!)
+--------------------------------------
+Let 2m<ell<=4m be an odd prime. Then floor(4m/ell)=1, and BX96 gives
+ v_ell(b_s0(P_m))=s0-min(s0,v_ell(c_{ell-1}(P_m))).
+Set t=1-2x. The polynomial P_m((1-t)/2)=4^(-m)t^(2m)(1-t^2)^m.
+Write Q=(P_m-P_m(-1))/(1+X), deg Q<=4m-1<2ell-2. Over F_ell, the sum
+of Q over all residues is minus its coefficient of X^(ell-1); all other
+monomials in this degree range sum to zero. The affine map x=(1-t)/2
+permutes the field, so this coefficient is also the coefficient of
+t^(ell-1) in Q((1-t)/2) modulo ell. The latter is
+ 2*4^(-m) sum_{j=0}^m (-1)^j binom(m,j)
+      (t^(2m+2j)-3^(2m+2j))/(3-t).
+Expanding the finite difference quotient proves the exact congruence
+ c_{ell-1}(P_m)== -2*4^(-m) sum_{j=(ell+1)/2-m}^m
+          (-1)^j binom(m,j) 3^(2m+2j-ell) mod ell.
+All displayed exponents in the sum are nonnegative. This formula does
+not require ell!=3; it only inverts 4. For ell>3 it is a scalar times a
+truncated binomial tail with argument -9. It decides only reduction modulo
+ell, not the full exponent; the full valuation is given by BX96 or BX101.
+Dependencies: BX95/BX96, finite-field power sums.
+
+BX100 GP_SHARP_CARRY_CANCELLATION_BUDGET  (!!)
+----------------------------------------------
+For n=4m and s0=7 define E_m=(1/n) sum_{sqrt(n)<ell<=n, kappa_ell>0}
+ v_ell(b_7(P_m))*log ell. The dyadic factor and primes <=sqrt(n) contribute
+O_s0(sqrt(n) log n) to log b_s0(P_m) by the full LCM upper bound in BX88.
+By BX94, no-carry primes above n/K have full exponent 7 for any fixed K
+when m is sufficiently large. Their omitted weight is <=n/K+o(n).
+With BX97, first take m->infinity then K->infinity to get
+ log b_7(P_m)/n=7 C0+E_m+o(1).
+Combining BX98 yields
+ log(b_7(P_m) I_7(P_m))/n=E_m-delta_*+o(1),
+ delta_*=log 2-7 C0=7*pi/8+(25/4)log 2-7=0.0810634503907... .
+Consequences: liminf E_m<delta_* supplies an unbounded subsequence with
+exponential decay of the positive normalized form, and therefore by BX84
+irrationality of zeta(7) and weak cofinal KGRH for k=3. If liminf E_m>delta_*,
+the entire three-factor filter sequence is obstructed, as are its positive
+integer multiples by BX93. No conclusion at equality without finer bounds.
+Any sequence along which the form tends to zero requires limsup E_m<=delta_*.
+At a carry prime with nonzero denominator exponent, the contribution is
+at least log ell, so the normalized total weight of carry primes without
+full cancellation is <=delta_*+o(1). Since carry weight tends to 1-C0,
+full cancellation is required on a limiting lower fraction
+ 1-delta_* /(1-C0)=0.9111691311... .
+Every prime 2m<ell<=4m is a carry prime and has total normalized weight
+1/2+o(1). Hence full ell^7 cancellation, c_{ell-1}==0 mod ell^7, is required
+on a lower fraction 1-2delta_*=0.8378730992... of that logarithmic weight.
+Each prime with c_{ell-1}!=0 mod ell costs all 7 powers, so cancellation
+modulo ell is required on at least 1-2delta_*/7=0.9768390142... of that
+weight. All these conditions refer to any hypothetical successful
+subsequence. They are necessary, not sufficient, and the denominator
+estimate needed for such a subsequence remains open. Dependencies:
+BX84/BX94/BX96–99, REF01.
+
+BX101 GP_INTEGER_TAIL_RECURRENCE_AND_FINITE_AUDIT  (!)
+------------------------------------------------------
+For the three-factor family write H_m(X)=(1+X)^m(1+2X)^(2m)
+=sum_{j=0}^{3m} h_j X^j. The polynomial identity
+ (1+3X+2X^2) H'_m=m(5+6X)H_m
+follows by differentiation. With h_{-1}=0, h_0=1, coefficient extraction
+proves the exact recurrence, for 0<=j<3m,
+ (j+1)h_{j+1}=(5m-3j)h_j+(6m-2j+2)h_{j-1}.
+All divisions are exact and the h_j positive, by the original binomial
+product. Define T_i=sum_{j=max(0,i-m)}^{3m} h_j for 1<=i<=4m. Since
+P_m(-X)=(-1)^m X^m H_m(X), the signed-tail identity gives
+ c_{i-1}(P_m)=(-1)^(i+m) T_i.
+This constructs every coefficient of Q using O(m) integer recurrence and
+summation steps (NOT a bit-complexity claim).
+For every prime p<=n=4m put a=floor(log_p n), M=p^(s0*a). Compute exactly
+ V_p=sum_{1<=i<=n, p|i} (-1)^(i+m) T_i p^(s0*(a-v_p(i)))
+                * (i/p^v_p(i))^(-s0) mod M.
+The inverse is the modular inverse of the p-unit. Terms with p not
+ dividing i vanish modulo M. Thus the denominator exponent of R_s0(P_m)
+is s0*a-min(s0*a,v_p(V_p)), by BX86. For p=2, take the maximum with
+max(0,s0-1-m), the exponent of the denominator of the first coefficient,
+since P_m(-1)=(-1)^m 2^m 3^(2m). Primes above n cannot occur except 2,
+which is already included for m>=1. Multiplying the resulting prime
+powers constructs the exact integer b_s0(P_m).
+
+Finite audit reproduced in the publication turn, s0=7 (no Lean execution):
+exact rational checks for m=1,...,30 independently computed the full
+Fraction sum and compared the denominator against the modular recurrence.
+All 30 passed. For general integer polynomials of degrees 1,...,30,
+7 deterministic coefficient patterns per degree, odd block sizes
+d=1,3,5,7,9 and e=1,3,5, the block composition/evaluation/tail identities
+and prime-power congruences for s0=3,5,7 passed 14,896 assertions.
+For m=1,...,128 and every odd prime in (2m,4m], the binomial-tail
+congruence BX99 passed 2,930 assertions. These reproduce the previous
+reported BX96–101 audit. The 135,719 historical BX88–95 assertions
+were not rerun in the publication turn.
+
+Exact modular denominator results; log columns are rounded display values:
+ m       log(b_7)/(4m)   E_m       top primes e=7  e=6  e=0
+ 32       6.847188      5.302662       13          0    0
+ 64       6.849227      5.546653       23          0    0
+ 128      7.009851      5.895596       42          1    0
+ 256      6.999334      6.103815       75          0    0
+ 512      6.966238      6.098053      137          0    0
+ 1024     7.014796      6.216773      255          0    0
+ 2048     6.985897      6.260978      464          0    0
+ 4096     7.009548      6.298720      872          0    0
+All top primes at these eight scales had exponent 6 or 7; none had exponent
+0,...,5. Across all tested carry primes above sqrt(4m), the same is true.
+The required carry threshold is delta_*=0.08106345039..., far below the
+finite tested values. These computations do not prove any asymptotic lower
+bound on E_m, exclude arbitrary untested m, or establish a new CX. They
+are negative evidence for this specific candidate and motivate not
+prioritizing it absent a new arithmetic cancellation identity.
+
+Reproduction pseudocode (exact integer/rational operations):
+ h=[1]; prev=0
+ for j=0,...,3*m-1:
+     next,rem=divmod((5*m-3*j)*h[j]+(6*m-2*j+2)*prev,j+1)
+     assert rem==0; prev=h[j]; append next to h
+ T[4*m+1]=0
+ for i=4*m,...,1:
+     T[i]=T[i+1]+(h[i-m] if i>=m else 0)
+ b=1
+ for p prime <=4*m:
+     a=max{j:p^j<=4*m}; M=p^(s0*a); V=0
+     for i=p,2*p,...,floor(4*m/p)*p:
+         v=v_p(i); unit=i/p^v
+         V=(V+(-1)^(i+m)*T[i]*p^(s0*(a-v))*invmod(unit,M)^s0) mod M
+     e=s0*a-min(s0*a,v_p(V))
+     if p==2: e=max(e,s0-1-m,0)
+     b=b*p^e
+Dependencies: BX86/BX88/BX96/BX99; exact integer arithmetic only.
+
+============================================================
+VII. OPEN ENDPOINTS, DEPENDENCIES AND AUDIT
 ============================================================
 
 WX01 [OPEN] -- POINTWISE_STRONG_KGRH_GP
@@ -1544,6 +2935,13 @@ GRH decomposition in BX03 applies only to rational parameters.
 A derivation from Universal Dedekind RH, 2RH or GDMRH would require a
 separate exact statement of its additional phase-sensitive input and proof.
 No such implication is claimed or silently included as CX here.
+BX47–53 provide the exact dyadic primitive-character receiver and the
+conditional local/full-H compactness implication; the required GP direction
+bound is not supplied by the GRH mean-square average (BX52). BX54–60
+relax the required local growth and give a sufficient strong continuation
+criterion with compatible subexponential bounds; those bounds remain open.
+BX61–101 only close equivalences, reductions or obstruction identities for the weaker cofinal
+residue target; none supplies the required GP specialization.
 BX32 and BX33 quantify metric regularity and exceptional dimension, but do
 not localize the actual GP tuple. BX34 and BX35 show rational-shadowing
 and arbitrarily slow weak convergence obstructions to uniform-in-α bounds.
@@ -1567,6 +2965,50 @@ Equivalent endpoints (any fixed a>0, any N distinct primes):
  • vanishing weak KGRH cofinal Abel residues (BX02), even along powers
    of rad(3k(3k-1)) in the modulus or harmonic (BX38).
  • full product Haar limit for the GP prime orbit (BX14).
+ • selected dyadic primitive Gauss-direction diagonal vanishing (BX51).
+Optional bridge WX02.dya (subbridge, not a separate endpoint family):
+ establish |G_{k,A,R_k^j}(1+A^(-1/2))|=o(√A) on an unbounded subsequence
+ of A for cofinally many j at every k (first k=3, R_3=6). Alternatively
+ establish BX53 local energy o(A) on such subsequences under CX01.
+ The exact unitary mean-square supply BX52 does not select this GP row.
+ BX55–59 relax the required local energy growth to a strict exponent
+ <4r/(πd) along a cofinal (A,j) diagonal, under CX01.
+Preferred bridge WX02.cyc (subbridge, not a separate endpoint family):
+ establish the exact finite quantified criterion of BX67, first k=3.
+ Equivalently, show the selected Euler-numerator cyclotomic means tend
+ to zero on some A_n,j_n→∞. The sufficient rate |C_A|≤1/A would follow
+ from cofinal avoidance of B_A, whose total size is 2^{o(A)} by BX64.
+ This size bound does not imply avoidance at the selected GP numerators.
+ Neither the exact criterion nor this stronger avoidance has been proved.
+Preferred smaller-budget subbridge WX02.gap (not an extra WX family):
+ establish the rational gap limsup of BX79, first k=3, with H_A=A,
+ j_A=floor(log_2 A), and the certified J_A chosen by BX78's rational
+ upper bound. Equivalently, show infinitely many exact passes g^rat(A)>5.
+ BX75 reduces the cofinality proof to eventual rational-witness rigidity;
+ BX76 links larger subexponential budgets to the cyclotomic receiver;
+ BX80 shows a persistent failure block would stabilize at one rational.
+ A proof that every such eventual witness is excluded remains OPEN.
+ BX74's exact finite denominator exclusions, including A=2048, do not
+ establish cofinality. The low-budget BX79 equivalence uses no Hua lemma,
+ prime enumeration or RH hypothesis. BX76's high-moment route uses REF09.
+Alternative sufficient subbridge WX02.poly (not a new WX family):
+ Construct nonzero P_n in Z[X], P_n>=0 on [0,1], with
+ b_{2k+1}(P_n) I_{2k+1}(P_n)->0, first k=3. BX84 proves sufficiency;
+ no converse is asserted. BX82–83 exclude direct Euler separation, BX85
+ excludes an unreduced LCM multiplier, and BX92–93 exclude every single
+ beta filter and every positive integer rescaling of it. BX88–91 reduce
+ exact denominator persistence to a finite lattice and local Frobenius
+ readout. BX94 supplies a necessary multifactor exponent condition.
+ BX95 isolates P_m=X^m(1-X)^m(1-2X)^(2m), which is not excluded by that
+ particular lower bound. A strict upper bound
+ limsup log b_7(P_m)/(4m)<log 2 would suffice for the k=3 specialization;
+ the carry-prime contribution and actual reduced denominator rate remain
+ OPEN. BX96 gives the exact local valuation, and BX100 gives the threshold
+ liminf E_m<delta_* (sufficient), versus liminf E_m>delta_* (obstruction).
+ BX101 gives reproducible unfavorable finite results but no asymptotic
+ impossibility theorem. Deprioritize this candidate absent a structural
+ cancellation identity; WX02.gap remains the preferred open subbridge.
+ This candidate may fail and is not an admitted CX.
 All these equivalences are on paper; none establishes the specialization.
 WX01 implies WX02, but WX02 can also be attacked directly by any equivalent
 endpoint. The individual k=1 case is known unconditionally by Apéry's
@@ -1604,6 +3046,36 @@ Dependency spine (arrows are on-paper logical implications):
  BX37 -> BX41 -> BX42 -> BX43/BX44 (local quadratic fibers/moments/density)
  BX37 + BX40 + BX44 -> BX45 (local Fourier critical index)
  BX02 + BX37–39 -> BX46 (optimal bounded-denominator test)
+ BX02 + BX37 -> BX47 (dyadic rational approximants; strong uses CX01)
+ exact last-bit pairing -> BX48 -> BX49 (flat primitive Gauss isometry)
+ BX48 + Euler expansion -> BX50 (primitive log-derivative receiver)
+ BX47 + BX50 + BX02/BX38 -> BX51 (exact weak directional equivalent)
+ BX49 + BX50 + CX01 + REF08 -> BX52 (uniform mean-square average)
+ CX01 + BX51 + local submean inequality -> BX53 (sufficient bridge)
+ BX51 -> BX54; BX03/BX50/BX54 + CX01 -> BX55 -> BX56/BX57
+ BX48/BX52 + CX01/REF08 -> BX58/BX59
+ BX50/BX54 + CX01 + subexponential compact growth -> BX60 -> WX01
+ BX02/BX38 + REF01/REF02 -> BX61 -> BX62/BX63
+ BX63 + REF09 -> BX64; BX61 + REF07 -> BX65; BX61/BX64 -> BX66
+ BX61/BX62/BX65 -> BX67 (exact criterion); optional BX64 for avoidance
+ BX61/BX64 -> BX68; integer separation -> BX69 -> BX70
+ BX65/BX69 -> BX71 -> BX72; BX62/BX71 -> BX73
+ BX71/BX72/BX77 -> BX74 (finite denominator exclusions)
+ BX69 -> BX75; BX63/BX64/BX65/BX75 -> BX76 (subexponential budget)
+ BX65 -> BX77/BX78; BX75/BX78 -> BX79 -> BX80 (witness persistence)
+ BX77 + Lucas -> BX81 -> BX82; BX78/BX82 -> BX83
+ BX65/BX78 -> BX84; BX84 + Legendre -> BX85 -> BX86 -> BX87
+ BX84 -> BX88; BX84/BX86/BX88 -> BX89 -> BX90 -> BX91
+ BX87/BX91 -> BX92; BX84/BX88/BX92 -> BX93
+ BX89/BX90 + PNT -> BX94 -> BX95 (candidate sufficient upper bound open)
+ BX84/BX86/BX88/BX90 -> BX96 (full prime-power block receiver)
+ BX94/BX95 + PNT/Legendre/Stirling -> BX97; BX95 -> BX98 (Laplace)
+ BX95/BX96 -> BX99; BX94/BX97/BX98 -> BX100
+ BX86/BX88/BX95/BX96/BX99 -> BX101 (finite recurrence and arithmetic audit)
+ WX02.poly -> BX84 -> WX02; WX02.poly remains OPEN
+ WX02.gap -> BX79 -> WX02; WX02.gap remains OPEN
+ WX02.dya -> BX51 or BX57 -> WX02; WX02.dya remains OPEN
+ WX02.cyc -> BX67 -> BX61 -> WX02; WX02.cyc remains OPEN
  WX03 -> BX20/BX25/BX28's quantitative bounds -> WX02
 
 CORRECTION AND EVIDENCE AUDIT
@@ -1644,8 +3116,9 @@ C12 Every use of GRH or stronger hypotheses is explicitly scoped in CX.
     square-root bound at GP points. WX01–03 remain unresolved.
 C13 No novelty signal constitutes formal proof. The (!!) marks identify
     structurally useful synthesis and derivations, not established priority.
-C14 No pinned-provider or CI verification, Lean library dependency audit,
-    kernel proof, or remote worker evidence has been produced in this export.
+C14 No new provider/CI synchronization, Lean library dependency audit,
+    kernel proof, or remote worker evidence has been produced in this local
+    extension. The BX01–46 publication has its separate content receipt.
 C15 BX33 is an upper Hausdorff dimension estimate, not a sharp dimension
     computation or a pointwise result for ζ(7). BX32 is an L² modulus, not
     a pointwise Hölder modulus. Neither closes WX01.
@@ -1658,11 +3131,95 @@ C17 BX41–45 are p-adic identities at fixed k,ℓ; their local critical index
 C18 BX46 is exact for denominators ≤H only. No finite bound on the
     denominator of a hypothetical rational odd-zeta value is asserted.
 
+C19 BX47 approximates by exact primitive dyadic denominators; local or
+    strong KGRH for every approximant does not survive without compactness.
+C20 BX49/BX52 control a unitary family and its average, not the GP-selected
+    row. A shrinking exceptional fraction can still contain that row.
+C21 BX51 is an exact equivalence with the original weak target, not a new
+    proof of irrationality. BX53 is only a sufficient implication, with its
+    o(A) input open. No GDMRH variant is assumed or certified as literature.
+C22 BX47–80 are local candidate additions; baseline BX01–46 remains published
+    at its exact previous revision. No implicit publication or goal change.
+C23 BX54–60 were missing from the recovered local TXT and are restored as
+    derivations in this revision. Original missing bytes are not asserted.
+C24 BX55–59 concern rational-pole exclusion under CX01. BX60 requires
+    compatible sequence growth; subexponential bounds on arbitrary sparse
+    subsequences are not sufficient by the stated proof.
+C25 BX61–67 reduce the weak target, not full strong KGRH. Hua supplies a
+    total exceptional-row count, not the GP-selected row estimate.
+C26 The exact cyclotomic receiver is nonzero at every finite primitive row.
+    Only cofinal smallness is targeted. The rate 1/A is sufficient but
+    not established necessary; BX67 uses the weaker exact quantifiers.
+C27 Euler approximants give an odd numerator within 2/q_A of the GP phase;
+    they do not resolve exact rounding of an unknown ζ value. No new CX.
+C28 No independent primary-source verification of REF09, repository write,
+    current provider sync or Lean check was undertaken in this local turn.
+
+C29 BX68–74 were restored from displayed derivations; their original
+    missing bytes are not asserted. The exact finite table was reproduced
+    with rational arithmetic and extended to A=2048. No cofinal result.
+C30 BX75/BX79 are exact gap equivalences, not proofs of irrationality.
+    The H_A=A gap budget need not suffice for cyclotomic pigeonholing.
+    BX76's larger subexponential budget uses the exact high collision
+    count and Hua; no claim of efficient evaluation of that count.
+C31 BX77 reduces the number of large-integer arithmetic operations, not
+    their bit complexity. BX78 gives a rational certified remainder;
+    the asymptotic truncation law in BX79 is not an exact rounding rule.
+C32 BX80's rational-witness exclusion is conditional on a positive
+    certified separation Δ. Termination for every candidate rational
+    witness is not proved. No new CX, Lean check, provider sync or
+    repository write is claimed for BX68–80.
+
+C33 BX81–87 are restored derivations, not recovered original bytes.
+    The current finite audit checked gcd weights at 256 (n,s) pairs,
+    45,468 beta no-carry transfers, 45,468 positive alternating-sum
+    identities, 43,827 exact full-denominator valuations when the local
+    rational is nonzero modulo ell, and 700 general low-degree Frobenius
+    transfers using seeded integer polynomials. Total 135,719 assertions
+    counted by those categories. These are exact rational/integer sanity
+    checks, not proof by enumeration, Lean checks, or an audit of every
+    previously indexed endpoint. No new denominator-exclusion table or
+    prior missing arithmetic test receipts are asserted.
+C34 BX89 uses low-degree A and B representatives; the explicit degree
+    restriction avoids undefined reduction of high-degree rational moments.
+    A zero local readout modulo ell is not sufficient for full ell^s
+    cancellation. BX91/BX94 are lower bounds on denominator growth, not
+    asymptotic equalities or upper bounds.
+C35 BX92–93 rigorously eliminate single beta filters and their positive
+    integral multiples, superseding BX87 as a filter-selection frontier.
+    BX95 only passes the necessary no-carry lower-bound test. It does not
+    establish viability, denominator savings, or a vanishing linear form.
+    The new candidate is a research choice within WX02; the target and
+    three open endpoint families remain unchanged. No new CX is used.
+C36 No new repository write, provider/CI synchronization or pin adoption,
+    primary literature verification, Lean execution, or certification was
+    performed for this local derivation/restoration batch.
+
+C37 Publication recovery restores BX96–101 from the retained update script
+    and conversation. The preceding 2,986-line BX01–95 source is retained;
+    original missing BX101 TXT bytes are not asserted recovered.
+C38 BX96 uses odd block lengths and odd primes; the dyadic denominator is
+    handled by BX88/BX101. A mod-ell zero does not imply ell^7 cancellation.
+    BX100's threshold is a conditional sufficiency/obstruction test, not
+    a proved asymptotic lower or upper bound on E_m.
+C39 The publication turn reproduced 17,826 modular assertions, 30 independent
+    exact rational denominator comparisons, and the BX101 finite table.
+    These tests are not Lean verification or an audit of every prior BX.
+C40 Publication of this dossier is source-only. Historical local-turn counts
+    and evidence statements above retain their earlier scope. No new CX,
+    WX promotion, project-goal change, provider-pin adoption, Lean execution
+    or theorem certification is claimed.
+
 STATUS
 ------
-BX endpoint groups: 46 (on-paper derivations; unverified in Lean).
+BX endpoint groups: 101 (on-paper derivations/conditional implications; unverified in Lean).
 CX input groups: 4 (explicit and scoped, not silently admitted).
 WX endpoint families: 3 (open; WX01 and WX03 each imply WX02).
+Active focus: WX02 via weak cofinal KGRH; WX02.gap is the preferred open
+subbridge, WX02.cyc an equivalent receiver, WX02.dya an optional GRH
+energy subbridge. WX02.poly is a sufficient alternative; the BX100 exact
+carry threshold is unproved for the actual sequence. BX101 provides finite
+negative evidence only; the three-factor candidate is deprioritized.
 AX verified/imported endpoints: 0 asserted.
 No A-Tierability-ready or A-Tier designation.
 Remaining WX endpoints: 3
