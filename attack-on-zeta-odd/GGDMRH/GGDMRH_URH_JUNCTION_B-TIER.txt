@@ -1,9 +1,10 @@
 GGDMRH_URH_JUNCTION
 ===================
-VERSION: 1.6
+VERSION: 1.7
 BRANCH: main
 MODE: B-Tier
 TARGET: GGDMRH_URH_JUNCTION
+REVISION 1.7 SOURCE SNAPSHOT: d7e07df1a9b94a74936ceb5276aabee50cac48b9
 REVISION 1.6 SOURCE SNAPSHOT: 534b5e3148a7f1a965298add3f64d7070e558021
 REVISION 1.5 SOURCE SNAPSHOT: 5eb9350fe74107dd15bfc755736f8736a4725159
 REVISION 1.4 SOURCE SNAPSHOT: a310fe1f5dcca31ca23efe972bd597f0d5211984
@@ -34,6 +35,9 @@ filters and finite denominator certificates from the harmonic sums.
 Section 17, (67)--(78), recovers the prime-root dyadic annihilator,
 evaluates every rational branch and reduces the same-index test to
 a nonnegative fixed R=2 prime-difference observable.
+Section 18, (79)--(89), merges the prime and resolution dilations,
+proves finite uniform control by one fixed dyadic pair test, and
+evaluates the zeta(7) response under the rational alternative.
 
 1. STATEMENT AND SCOPE
 ======================
@@ -56,7 +60,7 @@ alone. The original construction problem remains unchanged.
 CORRECTION: v1.0 treated a sufficient estimate devised in this project
 as an admitted research axiom. Under the literature requirement this
 estimate is a possible way to solve WX-01. It carries no admission.
-The conditional implications remain valid. See Sections 8--10 and 18.
+The conditional implications remain valid. See Sections 8--10 and 19.
 
 References within the repository
   attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt D01--D06
@@ -2033,7 +2037,207 @@ values in (75). Neither ordinary PNT, the formal annihilation of
 linear functions, nor the known positive norm evaluation proves it.
 The directional test is downstream of the full construction in (T).
 
-18. STATUS REGISTER
+18. MERGING THE TWO DILATIONS WITH THE FIXED BERNOULLI ROW
+=========================================================
+Here i=3, t_p=p^8(p-1) H_(p-1)^(7), W_3(p)=1-7^(-5v_7(p-1)),
+and lambda_p=W_3(p)/sum_{q<=X} W_3(q) at each positive-mass cutoff.
+Put u(t)=1-2||t|| on the circle. Use the original B=1 convention
+  J_R(X)=sum_{p<=X} lambda_p u(t_p)^(R-1),
+  D_R(X)=2 J_(2R)(X)-J_R(X),                                     (79)
+for integers R>=1. All finite probability identities below are at
+positive mass. Set the staircases to zero before the first positive
+mass. This section uses no CX.
+
+[BX-42] COMMUTING_DYADIC_OPERATORS_AND_EXACT_BOUNDARY
+Dependencies: BX-35/37.
+!  For A_r f(r)=f(2r)-2f(r), at fixed X one has the exact identity
+  D_R(X) = A_r [r^2 J_r(X)] evaluated at r=R, divided by 2 R^2.    (80)
+Thus the same dilation that kills r on the unnormalized side kills
+the uniform reference 1/r on the BKQR side after conjugation.
+Its action on r^2 gives 2 r^2, so the normalized constant survives.
+
+Let R_n=1+floor(sqrt(n)), or any positive integer sequence with
+R_n -> infinity and R_n=o(n). Set n=floor(x) and use the lift
+  H(x,r)=(n r^2/2) J_(r R_n)(n),    r=1,2,...
+Then A_r H(x,1)=n D_(R_n)(n). The prime-cutoff operator
+A_x f(x)=f(2x)-2f(x) and A_r commute on H since their arguments
+are independent. When x changes to 2x, use R_(floor(2x)) in H(2x,r).
+In particular no identification R_(2n)=2 R_n is being made.
+
+For every positive integer N the merged integral equals
+  M_N = int_0^N (A_x A_r H)(x,1) dx/x^2
+      = 2 sum_{n=N}^{2N-1} D_(R_n)(n)/(n+1).                      (81)
+This follows from (67) without any infinite interchange. It gives
+a rational finite computation. Put L_N=2 sum_{n=N}^{2N-1} 1/(n+1).
+By BX-35 and L_N -> 2 log 2,
+  lim_N M_N/(2 log 2) = lim_X D_(R_X)(X) = delta_7,               (82)
+where delta_7 is the mass of 0 in the limiting folded measure.
+Here X is integer in the subscript R_X. In particular M_N -> 0
+iff zeta(7) is irrational. The integral is signed.
+
+The diagonal limit matters. For fixed X, each contributing p>=29
+has nonintegral t_p. Indeed Bertrand's postulate supplies a prime
+l strictly between (p-1)/2 and p-1. Only n=l in the harmonic sum
+has denominator divisible by l, and l does not divide p^8(p-1).
+Hence v_l(t_p)=-7. Thus D_R(X)->0 as R->infinity at every fixed X,
+regardless of the limiting arithmetic. This iterated zero cannot be
+used in place of (82).
+
+[BX-43] FINITE_UNIFORM_CONTROL_BY_THE_DEGREE_TWO_ROW
+Dependencies: BX-40, elementary discrepancy and Parseval.
+!!  The comparison holds for every finite probability law on the
+circle, with no distribution hypothesis on the prime phases. Take
+  nu=sum_p lambda_p delta_(t_p mod 1),  E_X=(3 beta_X-1)/2
+as in (72). For each integer R>=2 one has
+  |J_R(X)-1/R| <= E_X^(1/3),
+  |D_R(X)| <= (1+4/(3 sqrt(6))) E_X^(1/3),
+  |D_R(X)|^3 <= 4 E_X.                                            (83)
+In particular this bounds the supremum over all R>=2 at one cutoff.
+
+Proof. Center the periodic function F(t)=nu([0,t))-t on [0,1)
+by subtracting its mean, and call the result G. Its distributional
+derivative is nu-dt on the circle. Parseval and (72) give
+  12 int_0^1 G(t)^2 dt=E_X.
+Indeed each nonzero Fourier coefficient of G is that of nu divided
+by 2 pi I h. Let v=sup G, w=-inf G. For 0<=s<=1,
+  G(t+s) >= G(t)-s,
+because the intervening arc has nonnegative mass. Hence v+w<=1.
+From values arbitrarily close to v, the forward interval of length
+approaching v contributes at least v^3/3 to the integral of the
+squared positive part. Going backwards near the infimum gives
+at least w^3/3 for the squared negative part. Thus
+  E_X >= 4(v^3+w^3) >= (v+w)^3.
+Any circular interval has absolute discrepancy at most v+w by
+subtracting endpoint values and taking one-sided limits as needed.
+
+Under uniform circle measure u is uniform on [0,1]. Its superlevel
+sets are arcs. Integrating a derivative against their discrepancies
+bounds the discrepancy of any absolutely continuous function of u
+by its total variation times E_X^(1/3). The function u^(R-1) has
+variation 1 and uniform mean 1/R. For the filtered function
+  d_R(u)=2u^(2R-1)-u^(R-1)
+the uniform mean is zero, the endpoint values are 0 and 1, and
+the derivative changes sign just once from negative to positive.
+With z=u^(R-1)<=u, d_R(u)=2u z^2-z >= 2z^3-z >= -2/(3 sqrt(6)).
+Its variation is therefore at most 1+4/(3 sqrt(6)), whose cube
+is less than 4. This proves (83). At R=1 the variation is 2.
+
+This also gives |D_R(X)|<=J_R(X)<=1/R+E_X^(1/3), since
+0<=J_(2R)<=J_R. Passing to the diagonal gives delta_7^3<=E_infty.
+For the actual prime-cutoff integrals Jensen's inequality yields
+  |M_N|^3 <= 4 L_N^2 I_N(V_3),                                   (84)
+where I_N(V_3) is the positive rational expression (75). Indeed
+M_N/L_N is a weighted mean and I_N(V_3)/L_N uses the same weights.
+For (84) take the displayed R_n>=2 throughout the positive prefix,
+or take N sufficiently large for a general R_n.
+
+[BX-44] THE_SAME_DYADIC_FILTER_AT_ONE_FIXED_RESOLUTION
+Dependencies: BX-40/43, elementary Fourier series.
+!  On the phase differences before folding define
+  J_R^gap(X)=sum_{p,q<=X} lambda_p lambda_q u(t_p-t_q)^(R-1),
+  P_X^gap=2 J_4^gap(X)-J_2^gap(X).
+The Bernoulli row is E_X=(3 J_3^gap(X)-J_1^gap(X))/2. The new
+quantity P_X^gap uses exactly the base-two operator (79), at R=2.
+For every finite probability law,
+  (4/3-8/pi^2) E_X <= P_X^gap <= 2 E_X.                           (85)
+In particular P_X^gap is always nonnegative despite the subtraction.
+Combined with (83) and 4/3-8/pi^2>1/2, this gives the rational bound
+  sup_{R>=2} |2 J_(2R)(X)-J_R(X)|^3 <= 8 (2 J_4^gap-J_2^gap).     (86)
+
+Proof. The even periodic function 2u(t)^3-u(t) has mean zero.
+For h>=1 put k=pi h. Its cosine coefficient equals
+  a_h=2(-1)^h int_0^1 (2z^3-z)cos(kz)dz
+     =2(5+(-1)^h)/k^2 - 24(1-(-1)^h)/k^4.
+The second equality follows by two integrations by parts followed
+by int_0^1 z cos(kz) dz=((-1)^h-1)/k^2. The series converges
+absolutely. Averaging over the differences changes each cosine
+into |sum_p lambda_p e(h t_p)|^2. The ratio of a_h to 6/k^2
+in (72) equals 2 at even h and 4/3-8/k^2 at odd h, proving (85).
+
+There is also a pure dyadic expansion of the Bernoulli row itself.
+Put G_0(t)=6 b(t), with b the periodic Bernoulli function of BX-38.
+Direct expansion on [0,1/2] and symmetry give
+  G_0(t)=(3/4)(2u(t)-1)+(1/4)G_0(2t).
+Let E_(X,j) be (72) computed on nodes 2^j t_p modulo 1, and B_j
+the average of 2u(2^j(t_p-t_q))-1 on ordered prime pairs. Then
+  E_X=(3/4) sum_{j=0}^{k-1} 4^(-j) B_j + 4^(-k) E_(X,k).
+Each B_j is nonnegative by (72), since subtracting one quarter
+of the doubled-frequency energy keeps exactly the odd frequencies.
+The omitted term is between zero and 4^(-k).
+
+Consequently for these zeta(7) prime phases the following are
+equivalent, without any conjectural input:
+  zeta(7) irrational
+  iff M_N -> 0
+  iff D_(R_X)(X) -> 0
+  iff beta_X -> 1/3
+  iff P_X^gap -> 0
+  iff sup_{R>=2}|D_R(X)| -> 0.                                    (87)
+Use (82), (74), (85), (86) and specialization of the supremum.
+For an arbitrary measure the reverse link to pair energy need not
+hold: density 1+sin(2 pi t) on the circle has all J_R=1/R by
+reflection, yet its first Fourier coefficient is nonzero.
+The converse here depends on the arithmetic in BX-35.
+
+[BX-45] EXACT_ZETA_SEVEN_DENOMINATOR_RESPONSE  [BX-25/26/35/42]
+!  The actual value of the common limit in (82) has a closed form.
+For irrational alpha=zeta(7), delta_7=0. In the rational alternative
+alpha=a/b reduced, put
+  alpha-1/4=A/c in lowest terms,   c=7^t u,   7 does not divide u,
+  m=max(0,t-1),    q=7^(-6).
+Then
+  delta_7 = [ q^m + (1-q) 7^(-m) sum_{k=0}^{m-1} 7^(-5k) ]/phi(u)
+          >= 1/phi(c) >= 1/(2b).                                 (88)
+An empty sum is zero. In particular lim M_N >= (log 2)/b.
+Thus the signed integral has an explicit positive rational-case
+response for the selected harmonic phases.
+
+Proof. For p>3, E_3(p)=(p-1)/4 modulo 1, and p^8=1 modulo 4.
+Consequently (44) is the circle identity
+  t_p=(alpha-1/4)p^8(p-1)+O(1/p) modulo 1.
+For p not dividing c the ideal phase is zero exactly when p=1
+modulo c. At level p=1 modulo 7^j, the conditional mass of this
+class is phi(7^j)/phi(lcm(7^j,c))=7^(-max(t-j,0))/phi(u).
+The normalized level weights are (1-q)q^(j-1) by BX-26. Splitting
+at j=m+1 yields (88), including t=0. Each conditional fraction is
+at least 1/phi(c). Finally c divides lcm(4,b), so phi(c) divides
+phi(lcm(4,b))<=2b. This is a deduction under the rational case
+and makes no assumption that a denominator exists.
+
+[BX-46] QUANTITATIVE_REVERSE_COMPARISON_IN_THE_LIMIT
+Dependencies: BX-15/26/40/45. No CX.
+For every 0<epsilon<1 there is a constant depending only on epsilon
+such that in the rational case
+  1/c^2 <= E_infty <<_epsilon c^(-1+epsilon).
+In particular, on both arithmetic alternatives,
+  delta_7^3 <= E_infty <<_epsilon delta_7^(1-epsilon).             (89)
+The estimate is for limiting responses. No rate in X is asserted.
+
+Proof. The lower bound 1/c^2 uses the surviving multiples of c
+in (72) by the shifted phase in BX-45. At frequency h>=1 its
+reduced denominator is d=c/gcd(h,c). For modulus 7^j the conditional
+mean at that frequency is exactly c_(7^j)(hA/c) of (16), with
+P(x)=x^8(x-1). The local proof of (17) before its final weakening
+bounds this by C^omega(d) sqrt(7^j/d). Sum against (1-q)q^(j-1).
+The series of 7^(j/2) with these weights converges. Thus the
+limiting squared Fourier coefficient is at most
+  C' C^(2 omega(d)) gcd(h,c)/c.
+For any eta>0 the factor C^(2 omega(d)) is O_eta(c^eta) by
+absorbing each sufficiently large prime into its eta-th power.
+Also
+  sum_{h>=1} gcd(h,c)/h^2
+    = zeta(2) sum_{l|c} phi(l)/l^2 <= zeta(2)(1+log c),
+by the divisor expansion for the gcd. Take eta=epsilon/2 and
+absorb the logarithm in (72). Now use delta_7>=1/c in (88) and
+the sharper coefficient-one lower comparison from BX-43. In the
+irrational case both limits vanish by earlier results.
+
+This merges the two dilation calculations and the fixed pair test.
+The vanishing in (87) remains a substantive arithmetic assertion.
+No implication from the selected URH to the missing GGDMRH rows,
+nor an unconditional irrationality proof, follows from (79)--(89).
+
+19. STATUS REGISTER
 ===================
 AX-01--06  Classical inputs with conditional uses indicated explicitly.
 CX-D       Standard Dirichlet GRH, a conjecture. Supplied by the
@@ -2064,6 +2268,9 @@ BX-33--36  Constructive rational rows, exact polynomial annihilation,
 BX-37--41  Signed prime-root annihilator, original scalar integral,
            fixed BKQR row, finite test and shell alignment comparison.
            No CX. The required arithmetic vanishing is unproved.
+BX-42--46  Commuting dyadic operators, quantitative uniform control,
+           single fixed dyadic pair test, exact rational-case mass
+           and reverse limiting bound. No CX. Vanishing stays open.
 WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
       For every k>=1 and L>=2 supply one admissible sequence before
       all compact subsets of Re s>1/2, with D03--D05. This is the
