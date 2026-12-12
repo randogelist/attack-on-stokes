@@ -1,32 +1,33 @@
 # BKQRH → OZI
 
-Lean 4.33.0 source draft 0.4.0, 12 December 2026. Prepared for a native Leaner-03 work check.
-[Leaner-03 passed the native reduction at ba43a6e8](https://github.com/randogelist/test/actions/runs/48983811539/job/150662617277).
-[Leaner-03 passed the integral proof at 2532c029](https://github.com/randogelist/test/actions/runs/48984393555/job/150664452200).
-The latter work check covers `bkqrh_implies_ozi_from_weyl_and_samples`.
-It leaves the prime cancellation and Taylor accuracy arguments explicit.
-Neither work check certifies the full implication or later changes.
+Lean 4.33.0, 12 December 2026.
+
+**Native work check passed for the disk proof and the reduction.**
+[Leaner-03 result for fe34c299](https://github.com/randogelist/test/actions/runs/48986417378/job/150670892232)
+finished with exit 0. [Source for that check](https://github.com/randogelist/attack-on-stokes/tree/fe34c299cd0cb36bc30423f23a92ae9962f34540/BKQRH_OZI).
+This receipt covers the named revision. It is not final certification.
 
 ## Forward target
 
-The requested theorem in namespace `BKQ` has type `CX_BKQRH → OZI`.
-The [native entry point](BKQRH_OZI/main.lean) currently gives the reduction
+The [native entry point](BKQRH_OZI/main.lean) gives these types in namespace BKQ.
 
 ```lean
-bkqrh_implies_ozi :
-  PrimePolynomialWeyl → ZetaEnclosures → CX_BKQRH → OZI
-```
+ozi_zeta_enclosures : ZetaEnclosures
 
-This earlier reduction takes two arguments before `CX_BKQRH`.
-The [integer enclosure candidate](BKQRH_ODD_ZETA_IRRATIONALITY/Spine/DiskBoxCheck.lean)
-aims to supply `ZetaEnclosures` internally, leaving the following type.
+bkqrh_implies_ozi_from_prime_weyl :
+  PrimePolynomialWeyl → CX_BKQRH → OZI
 
-```lean
 bkqrh_implies_ozi_from_mangoldt :
   MangoldtPolynomialWeyl → CX_BKQRH → OZI
 ```
 
-This type still requires a proof of polynomial cancellation.
+Either cancellation theorem suffices. They are alternative proof inputs.
+The [integer enclosure proof](BKQRH_ODD_ZETA_IRRATIONALITY/Spine/DiskBoxCheck.lean)
+verifies all 26 comparisons in the Lean kernel. The geometric, Taylor,
+Euler–Maclaurin and numerical estimates now supply the disk argument
+internally. The earlier, less specialized reductions remain available.
+
+The requested theorem has type `CX_BKQRH → OZI`.
 The declaration `BKQRH_IMPLIES_OZI` names the goal. The package contains
 no proof yet of this goal with BKQRH as the sole premise.
 
@@ -71,7 +72,7 @@ represented by natural indices one smaller. The two sums are nested.
    model mean one. The converse `all_odd_of_ozi` needs no equidistribution
    hypothesis.
 
-## Remaining proof obligations
+## Arithmetic obligation and checked analytic reductions
 
 | Native input | More explicit sufficient input | Source |
 | --- | --- | --- |
@@ -99,8 +100,7 @@ The external integer comparison passed for both tables. In units of
 10⁻⁹ the largest upper bounds for degrees 0–4 were 376 and 496. In
 units of 10⁻⁶ the bounds for degrees 5–12 were 3561 and 6075.
 `diskSampleSlack` checks the rational margins in the Lean draft.
-The derivatives of the explicit formula must still be related to these
-centers within 10⁻⁶ in Lean. The finite calculation cannot establish the
+The derivative formulas and enclosures are checked to within 10⁻⁶ in Lean. The finite calculation cannot establish the
 analytic remainder or the prime limit.
 
 The [integral reduction](BKQRH_ODD_ZETA_IRRATIONALITY/Spine/EMIntegral.lean)
@@ -118,7 +118,7 @@ coefficient is 729/1925 of the previous allowance. The theorem
 
 ### Removing the integral identity input
 
-The subsequent source candidate `bkqrh_implies_ozi_from_weyl_and_samples`
+The checked reduction `bkqrh_implies_ozi_from_weyl_and_samples`
 takes `MangoldtPolynomialWeyl` and `DiskSampleAccuracy` before `CX_BKQRH`.
 The [identity proof](BKQRH_ODD_ZETA_IRRATIONALITY/Spine/EMIdentity.lean)
 differentiates a primitive on each interval (N, N+1). The endpoint terms
@@ -131,7 +131,7 @@ the pole, so analytic uniqueness extends the formula to that point.
 
 [DiskFinite.lean](BKQRH_ODD_ZETA_IRRATIONALITY/Spine/DiskFinite.lean)
 expands the first 13 Taylor coefficients at each center into finite
-expressions. Its candidate endpoint takes `MangoldtPolynomialWeyl` and
+expressions. Its endpoint takes `MangoldtPolynomialWeyl` and
 `FiniteDiskTests` before `CX_BKQRH`. At each order n, the rising-product
 derivatives obey
 
@@ -147,7 +147,7 @@ is 10⁻⁶. This numerical check does not supply a proof of `FiniteDiskTests`.
 
 ### Reduction to rational arithmetic
 
-The candidate `bkqrh_implies_ozi_from_rational_tests` replaces
+The reduction `bkqrh_implies_ozi_from_rational_tests` replaces
 `FiniteDiskTests` by [AlgebraicDiskTests](BKQRH_ODD_ZETA_IRRATIONALITY/Spine/DiskAlgebraic.lean).
 The remaining comparisons are Euclidean norms of pairs of rational numbers
 against 1/2000000. Squaring both sides suffices. For each k from 1 to 16,
@@ -163,7 +163,7 @@ comparisons passed. The two maximum absolute errors were bounded by
 1365·10⁻¹² and 1036·10⁻¹². This script uses no transcendental functions.
 Its output does not discharge the Lean proof obligation.
 
-### Integer verification candidate
+### Integer verification
 
 The Lean source encloses each complex number by two signed integer
 coordinates and a radius at scale 10⁴⁰. Products pay for rounding of
@@ -172,7 +172,25 @@ norm of the integer center. The independent script checks this
 rounding rule and a tighter integer square-root estimate. For the Lean
 representation, it bounds the two rows by 1930·10⁻¹² and 1456·10⁻¹².
 The Lean computation uses `decide +kernel` on all 13 paired comparisons.
-Only a matching native build can establish that this proof succeeds.
+The [native build](https://github.com/randogelist/test/actions/runs/48986417378/job/150670892232) checked this computation at fe34c299.
+
+### Prime cancellation
+
+[The inverse estimate](BKQRH_OZI/Spine/MangoldtInverse.lean) is a separate
+sufficient route. For each degree d > 0 and threshold ε > 0, it asks for
+a bound K such that at every sufficiently large X, any degree-d phase
+with normalized von Mangoldt sum of modulus at least ε has
+
+    |q·leadingCoeff − round(q·leadingCoeff)| ≤ K/X
+
+for some 1 ≤ q ≤ K. Irrationality excludes the finite list of multiples
+once X is large enough. This argument also allows lower coefficients to
+vary with X. The inverse estimate itself remains unproved here. It adds
+no premise to the original prime or von Mangoldt reductions.
+
+[Vaughan's identity](BKQRH_OZI/Spine/Vaughan.lean) splits the weighted sum
+exactly for every pair of cutoffs. The identity alone gives no estimate
+for the resulting sums.
 
 ## Native source configuration
 
@@ -302,7 +320,7 @@ retains a strict gap on both sides.
 ## Harmonic tail construction
 
 [TailExpansion.lean](BKQRH_ODD_ZETA_IRRATIONALITY/Spine/TailExpansion.lean)
-now supplies the candidate proof `tailExpansion : TailExpansion` internally.
+supplies the proof `tailExpansion : TailExpansion` internally.
 For N = 3m, multiply a first difference by x^N(x+1)^N. The term
 x^d/x^N gives the numerator
 
@@ -322,7 +340,7 @@ since the remaining constant term divided by p vanishes.
 Exact coefficient checks outside Lean covered m = 1 through 64, with
 five evaluations per order. The first three corrections after division
 by D are x/2, (3x²+3x−1)/12 and (2x³+4x²+x−7)/12 respectively.
-These checks support the formulas. The general proof awaits Lean.
+The general proof is in the checked native dependency graph.
 
 ## Portable mathematical inputs
 
@@ -333,7 +351,7 @@ M(x) = x^(3m−1)(x−1), and e(x) = exp(2πix).
 | --- | --- |
 | `ProgressionWeyl` | For every irrational α, each integer polynomial P of degree at most m, every positive integer D and every nonzero integer l, the unweighted prime mean of e(l(αM(p) − P(p)/D)) tends to zero on p ≡ 1 modulo lcm((j+1)!,g^(h+1)) for each fixed j,h. |
 | `AperyAtThree` | Supply the established theorem that Re ζ(3) is irrational. It bounds d by 1/4 for the existence argument. |
-| `ZetaEnclosures` | On ‖z‖ ≤ 1/4, bound each of ζ(c+z) − A(z) and ζ(c+z) − ζ(c+z−1) − J(z) in norm by 1/50000. The analytic approximation and remainder certificates are outstanding. |
+| `ZetaEnclosures` | On ‖z‖ ≤ 1/4, bound each of ζ(c+z) − A(z) and ζ(c+z) − ζ(c+z−1) − J(z) in norm by 1/50000. The native entry point supplies this theorem. |
 
 The alternative entry point `bkqrh_iff_of_prime_polynomials` obtains
 `ProgressionWeyl` from two explicit hypotheses. `PrimePolynomialWeyl`

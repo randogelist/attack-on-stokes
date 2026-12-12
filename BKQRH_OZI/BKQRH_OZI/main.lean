@@ -1,4 +1,4 @@
-import BKQRH_OZI.Spine.VonMangoldt
+import BKQRH_OZI.Spine.Vaughan
 import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.EMIdentity
 import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DiskBoxCheck
 import BKQRH_OZI.Spine.Apery
@@ -87,5 +87,11 @@ theorem bkqrh_implies_ozi_from_prime_weyl
 theorem bkqrh_implies_ozi_from_mangoldt
     (hw : MangoldtPolynomialWeyl) : CX_BKQRH → OZI :=
   bkqrh_implies_ozi_from_prime_weyl (primePolynomialWeyl_of_mangoldt hw)
+
+/-- Optional sufficient number-theoretic input. Its proof remains open
+here and is unnecessary if polynomial cancellation is supplied directly. -/
+theorem bkqrh_implies_ozi_from_inverse
+    (hi : MangoldtInverse) : CX_BKQRH → OZI :=
+  bkqrh_implies_ozi_from_mangoldt (mangoldtPolynomialWeyl_of_inverse hi)
 
 end BKQ
