@@ -26,6 +26,31 @@ theorem enough (j : ℕ) : cost j ≤ 2^(62*order j) := by
   rw [order, ← Nat.mul_assoc]
   exact Nat.find_spec (feasible j)
 
+/-- Adjacent caps can keep the same determinant order or take exactly one
+even step. The estimate uses only integer inequalities. -/
+theorem order_step (j : ℕ) :
+    order (j+1) = order j ∨ order (j+1) = order j + 2 := by
+  have hlo : cost j ≤ cost (j+1) := by
+    unfold cost
+    exact Nat.mul_le_mul (Nat.pow_le_pow_right (by decide : 0 < 2) (by omega))
+      (Nat.pow_le_pow_left (by omega) _)
+  have hhi : cost (j+1) ≤ cost j * 2^124 := by
+    unfold cost
+    rw [show 4*(j+1)+16 = (4*j+16)+4 by omega, pow_add]
+    calc
+      _ ≤ 2^(4*j+16) * 2^4 * (2*(j+2))^2 :=
+        Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) _)
+      _ = 2^(4*j+16) * (j+2)^2 * 64 := by ring
+      _ ≤ _ := Nat.mul_le_mul_left _ (by decide)
+  have h₁ : Nat.find (feasible j) ≤ Nat.find (feasible (j+1)) :=
+    Nat.find_min' (feasible j) (hlo.trans (Nat.find_spec (feasible (j+1))))
+  have h₂ : Nat.find (feasible (j+1)) ≤ Nat.find (feasible j) + 1 := by
+    apply Nat.find_min' (feasible (j+1))
+    rw [Nat.mul_add, Nat.mul_one, pow_add]
+    exact hhi.trans (Nat.mul_le_mul_right _ (Nat.find_spec (feasible j)))
+  unfold order
+  omega
+
 theorem order_tendsto : Tendsto order atTop atTop := by
   refine tendsto_atTop.2 ?_
   intro N
