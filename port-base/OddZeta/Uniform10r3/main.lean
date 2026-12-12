@@ -3,6 +3,8 @@ import OddZeta.Uniform10r3.Spine.Rank
 import OddZeta.Uniform10r3.Spine.ClassBounds
 import OddZeta.Uniform10r3.Spine.Vandermonde
 import OddZeta.Uniform10r3.Spine.Expansion
+import OddZeta.Uniform10r3.Spine.Denominator
+import OddZeta.Uniform10r3.Spine.Boundary
 
 /-!
 The uniform target and its reduction to explicit statements about the concrete
@@ -116,6 +118,36 @@ theorem target_of_rank_and_rates
   target_of_estimates expansion
     (fun r hr h3 => nonvanishing_of_rank r (rank r hr h3)) upper lower
 
+theorem actual_rational_minor (r t : ℕ) (hr : Odd r) (h3 : 3 ≤ r)
+    (h : RationalWindow r) (I J : Pick r t) : RatValue (delta r t I J) :=
+  rational_minor hr h (fun e he => actual_form r t e hr h3 he) I J
+
+/-- Sufficient local arithmetic input with the denominator chosen before the scale. -/
+def FixedDenominatorBound (r : ℕ) : Prop :=
+  ∀ Q : ℕ, ClearsWindow r Q →
+    ∃ g : ℝ, ∀ᶠ t : ℕ in atTop, ∀ I J : Pick r t,
+      ∀ a : ℚ, (a : ℝ) = delta r t I J → a ≠ 0 →
+        arithmeticRate (ratio r) g - 1 / 1000 ≤ scaledLog r t a
+
+theorem lower_of_fixed_denominator (r : ℕ) (hr : Odd r)
+    (h : FixedDenominatorBound r) : LowerEstimate r := by
+  intro hall
+  obtain ⟨Q, hQ⟩ := clears_of_rational r hr hall
+  obtain ⟨g, hg⟩ := h Q hQ
+  refine ⟨g, hg.mono ?_⟩
+  intro t ht I J hn hq
+  obtain ⟨a, ha⟩ := hq
+  have ha0 : a ≠ 0 := by
+    intro hz
+    apply hn
+    rw [← ha, hz, Rat.cast_zero]
+  have hv := ht I J a ha ha0
+  rwa [ha] at hv
+
+#print axioms UniformOddZeta.pearson_derivative_step
+#print axioms UniformOddZeta.pearson_derivative_boundary
+#print axioms UniformOddZeta.lower_of_fixed_denominator
+#print axioms UniformOddZeta.actual_rational_minor
 #print axioms UniformOddZeta.actual_form
 #print axioms UniformOddZeta.expansion
 #print axioms UniformOddZeta.target_of_rank_and_rates

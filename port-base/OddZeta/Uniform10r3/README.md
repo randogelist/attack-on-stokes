@@ -1,0 +1,55 @@
+# The uniform 10r/3 odd zeta problem
+
+The requested statement is UniformOddZeta.Target in main.lean. For every odd natural
+r at least 3 it asks for an odd s at least r+2 satisfying 3s < 10r and
+ζ(s) ≠ q for every rational q. The kernel-facing value is Mathlib's riemannZeta.
+No unconditional declaration of Target is supplied here. The established 6r−1
+theorem in the parent package provides no witness in the smaller set by itself.
+
+## Proof structure
+
+- Window proves the integer cutoff, its ratio interval and the equivalent width
+  floor(7r/6). The determinant uses the first excluded odd index as cutoff.
+- Logs, Gap, Cancellation and Comparison handle the four logarithms, the quartic
+  Fourier coefficients and the strict gap 3419/1000000. The comparison works
+  with arbitrary Euler constant parameter g and a tolerance of 1/1000 on each side.
+- Hankel defines the actual normalized iterated derivatives, sums, index
+  embeddings, real matrices and determinants. It transfers rationality through
+  the determinant of a matrix of linear forms.
+- Products, Numerator, Fractions and Expansion place the weight over the common
+  denominator D_M^(q-r). The outer factors cancel the extra poles.
+  OddZeta.Algebra.PartialFractions supplies the rational expansion theorem.
+  Reflection, Differentiate and Poles give the parity cancellations, derivatives
+  and summation of the shifted series. Denominator handles one common integer
+  across the whole finite window, independent of the scale.
+- Pearson proves the shift and finite telescoping identity. Rank extracts
+  independent rows and columns given a bound on the matrix rank.
+- Fourier and Vandermonde give finite pair estimates and complete the four
+  squares. ClassBounds handles the finite variance bound and the shifted class
+  cost with total size fixed.
+
+## Remaining mathematical inputs
+
+The three hypotheses of target_of_rank_and_rates have distinct tasks.
+
+1. For every allowed r, prove the rank lower bound cofinally in t for the actual
+   derivative moment matrix. The shift and linear algebra alone leave the
+   passage to the derivative functional and the exclusion of finite solutions.
+2. Prove UpperEstimate for the same selected minors. This includes the determinant
+   expansion, uniform complex estimates and the passage from regularized
+   logarithms to an eventual estimate.
+3. Prove LowerEstimate under simultaneous rationality. This includes prime
+   valuations at the shifted poles and the asymptotic prime sums. The
+   fixed-denominator version is sufficient.
+
+The criterion only needs cofinal rank and eventual bounds. A successful build
+of a theorem containing those hypotheses does not discharge them. No RH or
+extra global research axiom is introduced.
+
+## Sources
+
+The derivative construction and rank method follow Morley Davidson,
+[The irrationality of ζ(5) and finite windows of odd zeta values](https://arxiv.org/abs/2612.06858v1),
+sections 2.5–2.6. The 10r/3 parameter choice and bounds are the project's
+research draft. The existing OddZeta port and its license are documented in
+the parent package. Native work checks use the port-base package on Lean 4.33.

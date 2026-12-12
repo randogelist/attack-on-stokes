@@ -56,7 +56,8 @@ theorem actual_fractions (r t e : ℕ) (hr : Odd r) (h3 : 3 ≤ r)
     ring
   have hd : D (M t) x = ∏ i : Fin L, (x - (a i : ℝ)) := by
     simp_rw [hx']
-    rw [D_range, Fin.prod_univ_eq_prod_range]
+    rw [D_range]
+    exact (Fin.prod_univ_eq_prod_range (fun j : ℕ => x - (M t : ℝ) + (j : ℝ)) L).symm
   have hne : ∀ i, x - (a i : ℝ) ≠ 0 := by
     have hn' := D_ne (M t) x hx
     rw [hd] at hn'
