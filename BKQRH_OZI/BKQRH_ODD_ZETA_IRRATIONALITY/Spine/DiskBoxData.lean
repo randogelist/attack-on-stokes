@@ -1,5 +1,6 @@
 import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DiskBoxOps
-import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DiskFinite
+import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DiskQuartic
+import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DiskSamples
 
 /-!
 Rational enclosures of the comparison data used by the finite disk tests.

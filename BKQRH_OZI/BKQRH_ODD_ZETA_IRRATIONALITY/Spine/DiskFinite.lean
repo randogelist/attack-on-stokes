@@ -23,7 +23,7 @@ def emBracketD (a : ℂ) (n : ℕ) : ℂ :=
 
 def emFiniteCoeff (a : ℂ) (n : ℕ) : ℂ :=
   (n.factorial : ℂ)⁻¹ *
-    ((∑ k ∈ Finset.Ico 1 16, (-(Real.log k : ℂ)) ^ n * emPower k a) +
+    ((∑ k ∈ Finset.Ico (1 : ℕ) 16, (-(Real.log k : ℂ)) ^ n * emPower k a) +
       ∑ i ∈ Finset.range (n+1), (n.choose i : ℂ) *
         ((-(Real.log (16 : ℕ) : ℂ)) ^ i * emPower 16 a) * emBracketD a (n-i))
 

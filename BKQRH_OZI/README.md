@@ -168,9 +168,9 @@ Its output does not discharge the Lean proof obligation.
 The Lean source encloses each complex number by two signed integer
 coordinates and a radius at scale 10⁴⁰. Products pay for rounding of
 both coordinates and the radius. The check uses |x|+|y| to bound the
-norm of the integer center. The former Python check uses a tighter
-integer square-root estimate. For the Lean representation, an external
-recalculation bounds the two rows by 1930·10⁻¹² and 1456·10⁻¹².
+norm of the integer center. The independent script checks this
+rounding rule and a tighter integer square-root estimate. For the Lean
+representation, it bounds the two rows by 1930·10⁻¹² and 1456·10⁻¹².
 The Lean computation uses `decide +kernel` on all 13 paired comparisons.
 Only a matching native build can establish that this proof succeeds.
 

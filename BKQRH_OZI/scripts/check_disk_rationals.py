@@ -2,7 +2,8 @@
 
 A Ball represents the complex center (a+bi)/S with Euclidean error at
 most r/S. No transcendental evaluations or external packages are used.
-This independent check does not construct a Lean proof.
+The second pass uses the looser rounding bounds of the Lean checker.
+Neither pass constructs a Lean proof.
 """
 from functools import lru_cache
 from math import comb, factorial, isqrt
@@ -10,6 +11,7 @@ from pathlib import Path
 import re
 
 S = 10**40
+LEAN_BOUNDS = False
 SPINE = Path(__file__).resolve().parents[1] / "BKQRH_ODD_ZETA_IRRATIONALITY" / "Spine"
 
 
@@ -18,6 +20,8 @@ class Ball:
         self.a, self.b, self.r = a, b, r
 
     def size(self):
+        if LEAN_BOUNDS:
+            return abs(self.a) + abs(self.b)
         return isqrt(self.a**2 + self.b**2) + 1
 
     def __add__(self, other):
@@ -39,6 +43,10 @@ class Ball:
         if n < 0:
             raise ValueError("nonnegative powers only")
         result = ONE
+        if LEAN_BOUNDS:
+            for _ in range(n):
+                result = result * self
+            return result
         base = self
         while n:
             if n % 2:
@@ -51,7 +59,8 @@ class Ball:
 def q(a, d=1, b=0):
     if d <= 0:
         raise ValueError("denominator must be positive")
-    return Ball(a*S//d, b*S//d, int(bool(a*S % d)) + int(bool(b*S % d)))
+    radius = 2 if LEAN_BOUNDS else int(bool(a*S % d)) + int(bool(b*S % d))
+    return Ball(a*S//d, b*S//d, radius)
 
 
 ZERO, ONE = q(0), q(1)
@@ -82,10 +91,12 @@ def coefficients(real_part):
 
     @lru_cache(None)
     def rise(r, n):
+        if n > r:
+            return ZERO
         if r == 0:
             return ONE if n == 0 else ZERO
         return ((a + q(r-1)) * rise(r-1, n)
-                + q(n) * rise(r-1, max(n-1, 0)))
+                + (q(n) * rise(r-1, n-1) if n else ZERO))
 
     @lru_cache(None)
     def bracket(n):
@@ -115,7 +126,12 @@ def read_table(filename, scale, size):
     return [q(int(x), scale, int(y)) for x, y in rows]
 
 
-def main():
+def check(lean_bounds):
+    global LEAN_BOUNDS
+    LEAN_BOUNDS = lean_bounds
+    log_block.cache_clear()
+    log_approx.cache_clear()
+    print("Lean rounding bounds" if lean_bounds else "Euclidean rounding bounds")
     samples = read_table("DiskSamples.lean", 10**9, 26)
     quartics = read_table("DiskQuartic.lean", 10**6, 10)
     first, shifted = coefficients(67), coefficients(-33)
@@ -135,4 +151,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    check(False)
+    check(True)
