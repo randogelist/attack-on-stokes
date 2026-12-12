@@ -139,12 +139,47 @@ divisors greater than A. Since j ≤ 2M ≤ 3A, only j and j/2 can occur.
 At zero distance the kernel is ψ(A). This gives a route using a
 triangular sum of ordinary logarithms and two prime-power sums.
 
-DistanceRate checks that the proposed limiting shape at lengths
-2, 2d, 1+d and 1−d gives the same arithmetic constant. Its theorem
-direct_rate is an identity of real expressions. A link from actual
-valuations to these full residue sums and the estimates of the limits
-are still needed. The finite identities by themselves do not establish
-the lower estimate.
+DistanceRate compares the four limiting shapes at lengths 2, 2d,
+1+d and 1−d with the original constant. LogDistanceStep, LogDistanceSum
+and LogDistanceLimit treat the ordinary logarithms by telescoping.
+PsiTail, PsiRamp, RampSum and PsiLimit express the two omitted multiples
+as triangular weights on von Mangoldt, then apply the prime number
+theorem to ψ. TriangleLimit and EnergyLimit assemble the four limits.
+
+For A < p ≤ 2A write U = 17t, B = (2A−p)/2 and D = 2 max(U−p,0).
+On A < p ≤ U the cost in units of r² is
+
+    −(2x−2)²(B−D)/4 − (2x−3)²D/4 − (xA−M)/2.
+
+On U < p ≤ 2A it is −(2x−1)²B/4. Both are nonpositive. This
+permits adding the higher prime powers in the upper range when obtaining
+a lower bound. HighCost, HighLimit and HighExpansion use triangular
+weights and one jump at U to evaluate the resulting sum H.
+
+## Explicit arithmetic obligation
+
+InnerShift removes the terms a+1 through M, whose derivatives vanish.
+InnerPoles uses the denominator D_a^(q−r). InnerReflect keeps the
+coefficients of the Taylor expansion under differentiation. InnerCleared
+specifies the rational matrix P with determinant Q^K Δ. The harmonic
+denominators now stop at a−j, as required for the prime estimates.
+PascalShift, ClassProduct and PoleBlocks reassemble the selected minor
+from its class matrices in the bases (Y−b)^i for integral b.
+
+Write E for fullEnergy, x for q/r, and ψ for the Chebyshev function.
+For a nonzero det P the remaining condition LocalEstimate is to find
+a finite set S of primes covering its denominator and to show
+
+    Σ_{p∈S} v_p(det P) log p / (rM)² ≥
+        −K ψ(a)/(rM²) − E/(8M²) + H/M² − 1/4000.
+
+The statement PoleEstimates requires this eventually for all pairs
+of picks, for each fixed Q and cleared integer data. PoleCriterion
+uses another 1/4000 for convergence and gives the PrimeEstimates
+conclusion required by target_of_primes. The argument still needs
+local coefficient estimates, the small-prime basis, and the sum of
+the finite-size errors. The statements above describe the source
+under development. Only named native work checks record verified results.
 
 ## Sources
 

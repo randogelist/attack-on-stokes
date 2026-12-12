@@ -1,3 +1,6 @@
+import OddZeta.Uniform10r3.Spine.PoleBlocks
+import OddZeta.Uniform10r3.Spine.PoleCriterion
+import OddZeta.Uniform10r3.Spine.HighExpansion
 import OddZeta.Uniform10r3.Spine.ResidueEnergy
 import OddZeta.Uniform10r3.Spine.ResidueBlocks
 
@@ -6,3 +9,13 @@ import OddZeta.Uniform10r3.Spine.ResidueBlocks
 #print axioms UniformOddZeta.Distance.energy_triangle
 #print axioms UniformOddZeta.Distance.triangle_two
 #print axioms UniformOddZeta.Distance.direct_rate
+
+#print axioms UniformOddZeta.inner_sum
+#print axioms UniformOddZeta.pole_det
+#print axioms UniformOddZeta.pole_block_form
+#print axioms UniformOddZeta.Distance.energy_limit
+#print axioms UniformOddZeta.Distance.high_expansion
+#print axioms UniformOddZeta.Distance.highCost_nonpos
+#print axioms UniformOddZeta.Distance.high_limit
+#print axioms UniformOddZeta.Distance.floor_limit
+#print axioms UniformOddZeta.Distance.pole_certificates
