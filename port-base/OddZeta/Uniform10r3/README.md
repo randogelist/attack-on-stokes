@@ -22,7 +22,12 @@ theorem in the parent package provides no witness in the smaller set by itself.
   Reflection, Differentiate and Poles give the parity cancellations, derivatives
   and summation of the shifted series. Denominator handles one common integer
   across the whole finite window, independent of the scale.
-- Pearson and Boundary prove the shift and the derivative identity. Telescope,\n  Summability and Recurrence connect a polynomial representation with vanishing\n  upper boundary to the exact moment recurrence. Rank extracts
+- Pearson and Boundary prove the shift and the derivative identity. Telescope,
+  Summability and Recurrence connect a polynomial representation with vanishing
+  upper boundary to the exact moment recurrence. Decay, PearsonPolynomial,
+  OddPart and MomentRelation supply those two premises for all polynomials
+  whose Pearson image fits within the moment matrix by the degree bound.
+  Rank extracts
   independent rows and columns given a bound on the matrix rank.
 - Fourier and Vandermonde give finite pair estimates and complete the four
   squares. ClassBounds handles the finite variance bound and the shifted class
@@ -33,8 +38,8 @@ theorem in the parent package provides no witness in the smaller set by itself.
 The three hypotheses of target_of_rank_and_rates have distinct tasks.
 
 1. For every allowed r, prove the rank lower bound cofinally in t for the actual
-   derivative moment matrix. The shift and linear algebra alone leave the
-   passage to the derivative functional and the exclusion of finite solutions.
+   derivative moment matrix. The truncated Pearson recurrence leaves the
+   passage from rank defect to a finite functional and its exclusion.
 2. Prove UpperEstimate for the same selected minors. This includes the determinant
    expansion, uniform complex estimates and the passage from regularized
    logarithms to an eventual estimate.
