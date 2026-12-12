@@ -1,9 +1,10 @@
 GGDMRH_URH_JUNCTION
 ===================
-VERSION: 1.8
+VERSION: 1.9
 BRANCH: main
 MODE: B-Tier
 TARGET: GGDMRH_URH_JUNCTION
+REVISION 1.9 SOURCE SNAPSHOT: 61fc00157412b656294f43fcdd69c0665d849329
 REVISION 1.8 SOURCE SNAPSHOT: 6300f800bfbc2736a97649ec094659bfcc2ee71c
 REVISION 1.7 SOURCE SNAPSHOT: d7e07df1a9b94a74936ceb5276aabee50cac48b9
 REVISION 1.6 SOURCE SNAPSHOT: 534b5e3148a7f1a965298add3f64d7070e558021
@@ -43,6 +44,9 @@ Sections 19--20, (90)--(107), extend the construction to all odd
 orders. The joint prime law gives an exact dyadic count of irrational
 values in a finite set. Equation (101) is a single universal pair
 test and (104)--(107) give the cofinal polynomial, pair and pi/4 formulas.
+Sections 21--22, (108)--(122), read A(S) from a pole, identify the
+Euler product of the dilation counts, and encode the full exception
+set in the residue at s=2 of the intrinsic two-variable series.
 
 1. STATEMENT AND SCOPE
 ======================
@@ -65,7 +69,7 @@ alone. The original construction problem remains unchanged.
 CORRECTION: v1.0 treated a sufficient estimate devised in this project
 as an admitted research axiom. Under the literature requirement this
 estimate is a possible way to solve WX-01. It carries no admission.
-The conditional implications remain valid. See Sections 8--10 and 21.
+The conditional implications remain valid. See Sections 8--10 and 23.
 
 References within the repository
   attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt D01--D06
@@ -2620,7 +2624,223 @@ corrections are absent from the finite summand. As in (104), this
 does not justify sending j and X to infinity at an arbitrary common
 rate or extracting an unknown r(S) from an uncertified finite cutoff.
 
-21. STATUS REGISTER
+21. ZETA FUNCTIONS OF THE BKQR RESOLUTION AND THE DYADIC COUNT
+=============================================================
+This section starts with the prime averages of (106)--(107). It does
+not define their coefficients by assuming the irrationality pattern.
+Let S be a fixed nonempty set of odd orders >=3, n=|S|,
+r=A(S)=#{g in S: zeta(g) is irrational} and b=n-r. In index
+notation replace S by {2i+1:i in S}. On the first N orders use
+S_N={3,5,...,2N+1}, r=A(N) and b_N=N-A(N). Write zeta(s) for the
+ordinary Riemann zeta function. No RH or other CX is used.
+
+[BX-55] THE_POLE_OF_THE_ORIGINAL_PRIME_PAIR_SERIES
+Dependencies: BX-48/49/54, classical meromorphic continuation of zeta.
+!!  CORRECTION: To read off the count as a pole location, the ordinary
+prime limit suffices. No factorial progression or dyadic quotient is
+required for this step.
+
+Let C_S(R) in this section denote the GAP version C_S^gap(R) of (106).
+It is the prime limit of the weighted average of V(p,q)^(R-1), where
+  V(p,q)=product_{g in S} [1-2||t_g(p)-t_g(q)||] in [0,1].
+The measure uses the product w_S of the same-index weights on each
+of two independent primes. For Re s>n+1 define
+  H_S(s)=sum_{R>=1} R^(n-s) C_S(R).                              (108)
+This definition involves no r or b. At a finite prime cutoff it
+amounts to averaging the explicit kernel
+  sum_{R>=1} V^(R-1) R^(n-s)
+    = Li_(s-n)(V)/V for 0<V<1, with values 1 at 0 and zeta(s-n) at 1.
+The initial half-plane permits exchanging the prime limit and sum
+locally uniformly by domination with sum R^(n-Re s).
+
+Let the distinct joint points of the limiting rational coordinates
+in (93) have probabilities m_j. If there are no rational coordinates,
+use a single point of mass one. By (106) and the finite support,
+  C_S(R) = R^(-r) [Delta_S + sum_l a_l u_l^(R-1)],
+  Delta_S=sum_j m_j^2>0, 0<=u_l<1, a_l>=0, Delta_S+sum_l a_l=1.
+The power 0^0 is 1. Substitution gives
+  H_S(s)=Delta_S zeta(s-b) + G_S(s),
+  G_S(s)=sum_l a_l sum_{R>=1} u_l^(R-1) R^(b-s).                 (109)
+Each inner series converges locally uniformly on the whole plane by
+geometric decay, including the case u_l=0 when it equals 1. Hence G_S
+is entire. H_S has exactly one pole, simple with residue Delta_S, at
+  sigma_S=1+n-A(S).
+Its ordinary and absolute abscissae are both sigma_S, by the positive
+leading term on the real axis. Thus
+  A(S)=n+1-sigma_S,   D_S=2^(sigma_S-1)-1.                         (110)
+The second equality refers to the normalized dyadic count of (95).
+The unscaled series sum_R C_S(R) R^(-s)=H_S(s+n) has pole 1-A(S).
+
+Equivalent criteria for all n values to be irrational are:
+  H_S(s)=zeta(s) identically,
+  H_S is holomorphic throughout Re s>1,
+  sum_{R>=1} R^(n-2) C_S(R)<infinity.                             (111)
+Indeed b=0 gives Delta_S=1 and G_S=0, whereas b>=1 gives a pole at
+or to the right of 2 and divergent nonnegative series at 2. In (111)
+the series at 2 is meant literally, not its continued value. When b>1
+the meromorphic function may be regular at 2 even though that series
+diverges. At a fixed prime cutoff the pair diagonal gives positive
+mass at V=1 for every S with positive weight. Its own pole at n+1
+is therefore not the limiting pole. Meromorphic continuation of that
+finite-cutoff expression cannot simply be interchanged with the limit.
+
+[BX-56] EXACT_RIEMANN_ZETA_SHIFTS_AND_DILATION_COEFFICIENTS
+Dependencies: BX-49/54/55. No CX.
+For fixed integer R>=1 define C_S^*(R) by the left side of (107):
+first take the prime limit with both primes 1 mod j!, then let j
+increase. No uniformity in j or R is needed. It follows that
+  sum_{R>=1} C_S^*(R) R^(-s) = zeta(s+A(S)),
+  sum_{R>=1} R^(n-s) C_S^*(R) = zeta(s-b).                       (112)
+The first converges for Re s>1-r, the second for Re s>1+b.
+
+For any integer dilation q>=1 define directly on the unrestricted rows
+  D_S(q)=q^n lim_{R->infinity} C_S(qR)/C_S(R) - 1.
+The positive constant in (109) ensures a nonzero limiting prefactor.
+Therefore
+  D_S(q)=q^n C_S^*(q)-1=q^b-1,
+  sum_{q>=1} D_S(q) q^(-s) = zeta(s-b)-zeta(s)                    (113)
+in Re s>b+1, with continuation by the right side. In particular
+D_(S_N)(2)=2^(N-A(N))-1, the original dyadic quantity. The first
+prime coefficient q=2 already determines b. Multiplicativity holds
+for D_S(q)+1. It need not hold for D_S(q).
+
+[BX-57] LOCAL_POINT_COUNTS_AND_THE_EULER_PRODUCT
+Dependencies: BX-56, the Euler product of the Riemann zeta function.
+!  For each prime l the affine b-space over F_(l^m) has l^(mb)
+points. Removing its origin leaves D_S(l^m) points. Thus the local
+point-counting zeta and its global product are
+  Z_(S,l)(T)=exp(sum_{m>=1} D_S(l^m) T^m/m)=(1-T)/(1-l^b T),
+  Z_S^Euler(s)=product_l Z_(S,l)(l^(-s))=zeta(s-b)/zeta(s).        (114)
+The local identity holds in formal power series by expanding the two
+logarithms. The product converges absolutely for Re s>b+1 and the
+quotient supplies meromorphic continuation. This is the Hasse--Weil
+zeta of affine b-space over the integers with its zero section removed.
+For b=0 the open scheme is empty and the product equals 1.
+The geometric model records the dimension b extracted by (110).
+No independent geometric construction deciding b is asserted.
+
+The local coefficient of T is D_S(l). Higher coefficients are
+l^(mb)-l^((m-1)b) for m>=1. The global Dirichlet coefficients for
+b>0 are the Jordan totients q^b product_{l|q}(1-l^(-b)); at b=0
+the only nonzero coefficient is at q=1. Hence (113) is an ordinary
+Dirichlet sum, while (114) uses the D_S(l^m) as logarithmic local
+data. Confusing the difference and quotient would change the function.
+
+22. A SINGLE RESIDUE FOR THE FULL ODD FAMILY
+=============================================
+The intrinsic order variable below is that of the earlier
+ODD_ZETA_ANALYTIC_ASYMPTOTICS.txt, section 5. We give the needed
+estimates here and make no use of proposed quantitative lower bounds
+on A(N).
+
+[BX-58] INTRINSIC_TWO_VARIABLE_ZETA_AND_THE_EXCEPTION_RESIDUE
+Dependencies: BX-54/56 and absolute convergence. No CX.
+!!  Write a_k=zeta(2k+1)-1>0, and let c_k(R) be the cofinal
+prime-pair coefficient C_{ {2k+1} }^*(R) in (112). For Re w>0,
+Re s>2 define
+  B(w,s)=sum_{k>=1} a_k^w sum_{R>=1} R^(1-s) c_k(R).              (115)
+Real logarithms define a_k^w. The weights a_k are ordinary zeta
+tails, independent of any rationality predicate. In particular
+a_k<=4^(-k) by the first-term and integral bound. As 0<=c_k(R)<=1,
+(115) is locally normally convergent. The coefficients are defined
+by prime sampling, with the iterated limits of (107).
+
+Let Z_all(w)=sum_k a_k^w, Z_irr(w)=sum_{k: alpha_(2k+1) irrational} a_k^w,
+and Z_rat(w)=Z_all(w)-Z_irr(w). The earlier intrinsic series Z(w)
+is Z_irr(w). Applying (112) at the singletons yields
+  B(w,s)=Z_irr(w) zeta(s)+Z_rat(w) zeta(s-1),                     (116)
+  Res_(s=1) B(w,s)=Z_irr(w),    Res_(s=2) B(w,s)=Z_rat(w).
+This continues (115) meromorphically in s for Re w>0. A zero
+residue at either indicated point means the singularity is removable.
+In particular the order series for irrational and rational indices
+are the residues of one function at two distinct points.
+
+At w=1, positive summation and elementary telescoping give
+  Z_all(1)=sum_{m>=2} 1/(m(m^2-1))=1/4.
+Put rho=Res_(s=2) B(1,s). Then
+  B(1,s)=(1/4-rho) zeta(s)+rho zeta(s-1),
+  rho=sum_{k: zeta(2k+1) rational} [zeta(2k+1)-1].               (117)
+In particular
+  all odd zeta values of order >=3 irrational
+    iff B(1,s) is regular at s=2
+    iff B(1,s)=zeta(s)/4
+    iff the nonnegative series (115) at (1,2) converges.           (118)
+The same rho is already determined at an absolutely convergent
+point, without taking a boundary limit in s:
+  rho=[B(1,3)-zeta(3)/4]/[zeta(2)-zeta(3)].
+The denominator is positive term by term after cancellation at 1.
+The inner prime limits in (115) are still required.
+A single exception produces a strictly positive residue. This time
+the only possible pole in Re s>1 is at 2, regardless of the number
+of rational exceptions. Unlike (111), mere regularity at 2 suffices.
+
+[BX-59] RECOVERING_THE_EXCEPTION_SET_FROM_ONE_REAL_NUMBER
+Dependencies: BX-58. No CX.
+The residue in (117) distinguishes every possible subset of orders,
+including infinite subsets. For every k>=1,
+  sum_{l>k} a_l = sum_{m>=2} m^(-2k-1)/(m^2-1) < a_k/3,          (119)
+by geometric summation and strict inequality for m>=3. Hence two
+subsets first differing at k have sums differing by more than
+2a_k/3. Starting with rho, subtract the contributions of known
+rational indices below k. The remainder is at least a_k if the
+k-th index is rational and less than a_k/3 otherwise. A certified
+approximation to the remainder within a_k/3 therefore suffices,
+using threshold 2a_k/3. This is a uniqueness and stability statement.
+It supplies no such approximation to the infinite-limit residue.
+
+For a finite-prefix criterion,
+  A(N)=N iff rho < a_N/3.                                         (120)
+If all first N are irrational use (119). Otherwise rho>=a_N by
+monotonicity. For the seventh order in particular let
+  a_2=zeta(5)-1, a_3=zeta(7)-1.
+Apery's theorem removes k=1. The residual after subtracting a_2 if
+the k=2 exception is present determines the k=3 answer. Equivalently
+zeta(7) is irrational iff
+  rho belongs to [0,a_3/3) union [a_2,a_2+a_3/3).
+This last test does not assume either answer for zeta(5).
+
+The coefficient c_k(2) alone gives 2 c_k(2)-1 equal to the rational
+indicator. Thus rho=sum_k a_k [2 c_k(2)-1], and (119) also bounds
+the tail after N. Exact knowledge of a finite rational sample of
+the BKQR construction does not give c_k(2): that is an iterated
+limit. Neither (119) nor (120) supplies a stopping rule for X or j.
+
+[BX-60] HOW_MANY_EXCEPTIONS_AND_A_FINITE_COEFFICIENT_ALTERNATIVE
+Dependencies: BX-51/55/56. No CX.
+One can also keep all prefixes together. Let K=sup_N b_N, the
+number of rational exceptions, allowed to be infinite. Consider
+the nonnegative Dirichlet series, grouped by the integer NR,
+  H(s)=sum_{N,R>=1} R^N C_(S_N)(R) (NR)^(-s).                     (121)
+Its abscissa of absolute convergence is 1+K, interpreted as
+infinity when there is no finite convergence half-plane. Indeed
+R^N C_(S_N)(R)<=R^(b_N) by (109). If K is finite, comparison with
+zeta(s) zeta(s-K) on the real axis suffices for convergence above
+1+K. A single row attaining K forces divergence at 1+K and below.
+For K infinite choose a row with b_N arbitrarily large. This is an
+abscissa assertion, with no continuation claimed when K is infinite.
+In particular convergence of (121) at s=2 is equivalent to universal
+irrationality, in which case H(s)=zeta(s)^2 for Re s>1.
+
+Finally there is a series whose individual coefficients use only
+finite rational arithmetic, with no prime limit in the definition:
+  L(s)=sum_{X>=7} E_odd(X) X^(-s) for Re s>1.                     (122)
+Here the rational coefficient E_odd(X) is exactly (99)--(100).
+It is between zero and one and tends to E_odd(infinity). Therefore
+  lim_{sigma down to 1} (sigma-1) L(sigma) = E_odd(infinity).
+Indeed subtract the limiting coefficient, discard a fixed finite
+prefix and bound the rest by any prescribed epsilon times
+(sigma-1)zeta(sigma). By (101) the boundary value vanishes iff
+all odd zeta values in question are irrational. This Abelian limit
+alone does not assert meromorphic continuation of L near 1. It is
+a different assertion from the actual meromorphic identity (116).
+
+The locations, factorizations and residue comparisons above are
+identities. Vanishing of rho and regularity in (118) remain open.
+The zeta series are derived from the BKQR resolution and prime
+experiments. They do not inherit an extra zero-free region from RH,
+and they do not supply the selected rows required in (T).
+
+23. STATUS REGISTER
 ===================
 AX-01--06  Classical inputs with conditional uses indicated explicitly.
 CX-D       Standard Dirichlet GRH, a conjecture. Supplied by the
@@ -2660,6 +2880,11 @@ BX-50--54  Natural weights for the full odd family, positive
            single-cutoff criterion, rational-exception counts and
            cofinal degree-one identification. No CX. The universal
            value and the unknown pointwise counts remain open.
+BX-55--57  BKQR resolution series, Riemann zeta shifts and local
+           point counts. No CX. The pole location depends on A(S).
+BX-58--60  Intrinsic residue, recovery of the rational exceptions,
+           abscissa and finite-coefficient boundary criterion. No CX.
+           Required regularity at 2 in (118) remains unproved.
 WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
       For every k>=1 and L>=2 supply one admissible sequence before
       all compact subsets of Re s>1/2, with D03--D05. This is the
