@@ -29,7 +29,7 @@ theorem seed_G_eq (r t : ℕ) (x : ℝ) (hx : (M t:ℝ) < x) :
   rw [show D 0 x = x by simp [D], pow_succ, pow_succ x (2*width r)]
   field_simp
 
-theorem seedB_degree (r m : ℕ) : (seedB r m).natDegree ≤ 2*r := by
+theorem seedB_degree (r m : ℕ) (hr : 1 ≤ r) : (seedB r m).natDegree ≤ 2*r := by
   unfold seedB
   refine Polynomial.natDegree_mul_le.trans ?_
   refine (Nat.add_le_add Polynomial.natDegree_mul_le le_rfl).trans ?_
@@ -57,7 +57,7 @@ theorem seed_excluded (r t : ℕ) (hr : Odd r) (h3 : 3 ≤ r) (hm : r < M t) :
   have hd : (R * seedB r (M t)).natDegree ≤ 2*(r + width r) := by
     have hR : R.natDegree = 2*width r := by simp [R]
     refine Polynomial.natDegree_mul_le.trans ?_
-    have hb := seedB_degree r (M t)
+    have hb := seedB_degree r (M t) (by omega)
     omega
   have ht := he _ hd
   unfold Matches at ht
