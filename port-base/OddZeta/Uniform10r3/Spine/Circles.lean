@@ -42,7 +42,8 @@ theorem circle_bound (s : Finset ι) (m : ι → ℝ) (u : ι → ℂ) (R N x : 
   have hh : (∑ i ∈ s, quartic x ((R / m i)^2)) =
       ∑ i ∈ s, poly (U1 x) (U2 x) (U3 x) (U4 x) ((1 + cos (θ i)) / 2) := by
     refine Finset.sum_congr rfl fun i hi => ?_
-    rw [ht i hi] <;> rfl
+    rw [ht i hi]
+    rfl
   rw [hh]
   exact h.trans (add_le_add le_rfl (radialError_le _ R (by exact_mod_cast hs) hr))
 

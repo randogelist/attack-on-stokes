@@ -66,4 +66,10 @@ theorem picked_alternants (r t : ℕ) (hr : Odd r) (h3 : 3 ≤ r) (ht : 1 ≤ t)
   exact circle_alternants m u _ _ _ hk hR hm hu (defect r) (reversed I) (reversed J)
     (by intro i; unfold reversed; omega) (by intro i; unfold reversed; omega)
 
+#print axioms UniformOddZeta.Fourier.circle_bound
+#print axioms UniformOddZeta.Alternant.alternant_bound
+#print axioms UniformOddZeta.picked_alternants
+#print axioms UniformOddZeta.reversed_sum
+#print axioms UniformOddZeta.reversed_det
+
 end UniformOddZeta
