@@ -65,3 +65,20 @@ r2 source correction (unverified until a matching native receipt):
 - explicitly identify the cast of the natural one in ZMod L.
 No mathematical endpoint, assumption, package dependency or worker changed.
 M1 remains pending. M2/M3 are not yet formalized. No closure sign issued.
+
+NATIVE WORK CHECK r2 — operator-supplied diagnostic receipt
+--------------------------------------------------------
+Request: zeta7-gdmrh-centered-disk-20261212-e01-r2
+Worker: leaner-e-01; run 48928133868 attempt 1.
+Source: 81dd4b23b3aa30e1b6513e3d507cb50201eeb8d9.
+Target: +ZETA7_GDMRH_CONDITIONAL.main:leanArts.
+FINISHED, exit_code=1, phase=build, 2026-12-12T03:59:48.395454+00:00.
+DiskMean, PhaseLimit and CenteredSlice built successfully. All r1 errors
+were resolved. Arithmetic.lean has one reported unsolved goal, at 14:2:
+  Continuous fun sigma : R => 0
+The r3 source repair explicitly supplies continuous_const after simplifying
+primeTerm at n=0. Only Arithmetic.lean is changed; compiled predecessor
+modules and their evidence are retained. The final main module has not yet
+passed. Cache-probe exit 3 is not the final build failure.
+M1 remains pending its exact root build and axiom readout.
+M2/M3 remain outstanding. No new assumptions or closure claims.
