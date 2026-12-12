@@ -248,6 +248,58 @@ theorem disk_residual_outer (z : ℂ) (hz : ‖z‖ ≤ 1 / 4) :
   have h8 := poly_add h7 (poly_mul res8_bound (outer_pow hz 8))
   exact h8.trans (by norm_num)
 
+theorem diskA_large (z : ℂ) (hz : ‖z‖ ≤ 3 / 2) : ‖diskA z‖ ≤ 100 := by
+  have hp (m : ℕ) : ‖z ^ m‖ ≤ (3 / 2 : ℝ) ^ m := by
+    rw [norm_pow]
+    exact pow_le_pow_left₀ (norm_nonneg _) hz m
+  have hc0 : ‖a0‖ ≤ 2 := by
+    rw [Complex.norm_def, Real.sqrt_le_iff, Complex.normSq_apply]
+    norm_num [a0]
+  have hc1 : ‖a1‖ ≤ 2 := by
+    rw [Complex.norm_def, Real.sqrt_le_iff, Complex.normSq_apply]
+    norm_num [a1]
+  have hc2 : ‖a2‖ ≤ 2 := by
+    rw [Complex.norm_def, Real.sqrt_le_iff, Complex.normSq_apply]
+    norm_num [a2]
+  have hc3 : ‖a3‖ ≤ 2 := by
+    rw [Complex.norm_def, Real.sqrt_le_iff, Complex.normSq_apply]
+    norm_num [a3]
+  have hc4 : ‖a4‖ ≤ 2 := by
+    rw [Complex.norm_def, Real.sqrt_le_iff, Complex.normSq_apply]
+    norm_num [a4]
+  have h1 := poly_add hc0 (poly_mul hc1 hz)
+  have h2 := poly_add h1 (poly_mul hc2 (hp 2))
+  have h3 := poly_add h2 (poly_mul hc3 (hp 3))
+  have h4 := poly_add h3 (poly_mul hc4 (hp 4))
+  unfold diskA
+  exact h4.trans (by norm_num)
+
+theorem diskJ_large (z : ℂ) (hz : ‖z‖ ≤ 3 / 2) : ‖diskJ z‖ ≤ 100 := by
+  have hp (m : ℕ) : ‖z ^ m‖ ≤ (3 / 2 : ℝ) ^ m := by
+    rw [norm_pow]
+    exact pow_le_pow_left₀ (norm_nonneg _) hz m
+  have hc0 : ‖j0‖ ≤ 2 := by
+    rw [Complex.norm_def, Real.sqrt_le_iff, Complex.normSq_apply]
+    norm_num [j0]
+  have hc1 : ‖j1‖ ≤ 2 := by
+    rw [Complex.norm_def, Real.sqrt_le_iff, Complex.normSq_apply]
+    norm_num [j1]
+  have hc2 : ‖j2‖ ≤ 2 := by
+    rw [Complex.norm_def, Real.sqrt_le_iff, Complex.normSq_apply]
+    norm_num [j2]
+  have hc3 : ‖j3‖ ≤ 2 := by
+    rw [Complex.norm_def, Real.sqrt_le_iff, Complex.normSq_apply]
+    norm_num [j3]
+  have hc4 : ‖j4‖ ≤ 2 := by
+    rw [Complex.norm_def, Real.sqrt_le_iff, Complex.normSq_apply]
+    norm_num [j4]
+  have h1 := poly_add hc0 (poly_mul hc1 hz)
+  have h2 := poly_add h1 (poly_mul hc2 (hp 2))
+  have h3 := poly_add h2 (poly_mul hc3 (hp 3))
+  have h4 := poly_add h3 (poly_mul hc4 (hp 4))
+  unfold diskJ
+  exact h4.trans (by norm_num)
+
 
 end BKQ.Certificate.Strip
 end

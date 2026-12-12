@@ -86,17 +86,24 @@ Each order must have positive mass and an average strictly between $7/16$ and
 $9/16$. The Boolean test uses rational arithmetic. The Lean indices for
 the order, kernel exponent and factorial level are all zero based.
 
-The shared example is `checkBoth 1 541`, with modulus $2!$ and inclusive cutoff
-$541$. The [standalone checker](witness/adaptive.py) uses the harmonic sum
-through $p-1$ and counts each off-diagonal pair twice.
+For the first shared example the Lean test is `checkBoth 1 541`.
+The [standalone checker](witness/adaptive.py) uses the harmonic sum
+through $p-1$ and counts each off-diagonal pair twice. Each entry below
+is the floor of $10^9$ times the average, with the number of positive
+weights in parentheses.
 
-| Order | Primes of positive weight | Floor of $10^9$ times the average |
-|---|---:|---:|
-| 5 | 24 | 561568186 |
-| 7 | 15 | 512794645 |
+| Modulus | Inclusive cutoff | Order five | Order seven |
+|---|---:|---:|---:|
+| $2!$ | 541 | 561568186 (24) | 512794645 (15) |
+| $3!$ | 1597 | 505384769 (28) | 559050110 (20) |
+| $4!$ | 6217 | 508526440 (20) | 560089568 (14) |
 
-These are integer bounds from a finite computation. Neither the example nor a
-single successful search proves irrationality.
+Two integer calculations agreed on all six results. One accumulated the
+weighted distance over all ordered pairs at each recorded cutoff. The other
+maintained the sum over unordered pairs as each prime entered the window.
+The inequalities were compared by cross multiplication before taking floors.
+These examples have no individual Lean evaluation claim, and finite successes
+alone do not establish irrationality.
 
 [Characterization.lean](BKQR_CERTIFICATE/Characterization.lean) uses the stronger
 quantifier order

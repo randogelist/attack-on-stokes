@@ -14,8 +14,13 @@ The [native work check on Leaner 08](https://github.com/randogelist/test/actions
 for [39ce9c790f](https://github.com/randogelist/attack-on-stokes/commit/39ce9c790f271ce7dbe1b5c166e4a1fd8f709ecc)
 finished with exit 0 for the Adaptive module, including the BKQRH implication
 as an import. Lake reported local changes in the cached dependency checkouts.
-This build covers the generic checker only. The particular integer example
-is a separate arithmetic check.
+This build covers the generic checker only. The three particular shared examples
+are separate arithmetic checks.
+
+The [package root on Leaner 08](https://github.com/randogelist/test/actions/runs/48981848263/job/150656375650)
+finished with exit 0 at [be9c5062ab](https://github.com/randogelist/attack-on-stokes/commit/be9c5062aba7b1fd9c097d059fc1e1893b75e396).
+This check includes the cofinal criterion and its converse under the evaluated
+pair law. The local dependency-change warnings also apply here.
 
 ## Earlier fixed-cutoff work
 
