@@ -1,0 +1,48 @@
+import BKQRH_OZI.Spine.VonMangoldt
+import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DiskSamples
+import BKQRH_OZI.Spine.Apery
+import BKQRH_OZI.Spine.Density
+import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZIImplication
+
+/-!
+# BKQRH → OZI
+
+CX_BKQRH is exactly PrimeBKQRH. It is the only conjectural input.
+Two ordinary proof obligations remain explicit in this native reduction.
+The requested final type is BKQRH_IMPLIES_OZI, definitionally
+CX_BKQRH → OZI, without the two extra arguments.
+-/
+
+namespace BKQ
+
+/-- Native source reduction. Supplying the two proofs would give the
+requested single-premise theorem. -/
+theorem bkqrh_implies_ozi
+    (rhin : PrimePolynomialWeyl) (disk : ZetaEnclosures) :
+    CX_BKQRH → OZI :=
+  bkqrh_implies_ozi_of_inputs fixedProgressionDensity rhin ozi_apery disk
+
+/-- Form with the continuation fixed. The critical-line hypothesis is
+used only at the zero inside the disk. -/
+theorem bkqrh_implies_ozi_for
+    (rhin : PrimePolynomialWeyl) (disk : ZetaEnclosures)
+    {B : ℂ → ℂ} (hb : FromPrimePairs B) (cx : BKQRH B) : OZI :=
+  ozi_of_bkqrh_at_continuation fixedProgressionDensity rhin ozi_apery disk hb cx
+
+/-- Alternative arithmetic and analytic proof inputs. The prime theorem is
+reduced to a von Mangoldt sum. The two disk tests are on the explicit
+Euler–Maclaurin approximant at 16. -/
+theorem bkqrh_implies_ozi_from_estimates
+    (hw : MangoldtPolynomialWeyl) (he : EM12Estimate) (hc : DiskCoefficientTests) :
+    CX_BKQRH → OZI :=
+  bkqrh_implies_ozi (primePolynomialWeyl_of_mangoldt hw)
+    (zetaEnclosures_of_tests he hc)
+
+/-- The arithmetic comparison against the 26 tabulated centers is internal.
+A rigorous error estimate for each approximant coefficient is still needed. -/
+theorem bkqrh_implies_ozi_from_samples
+    (hw : MangoldtPolynomialWeyl) (he : EM12Estimate) (hs : DiskSampleAccuracy) :
+    CX_BKQRH → OZI :=
+  bkqrh_implies_ozi_from_estimates hw he (diskCoefficientTests_of_samples hs)
+
+end BKQ
