@@ -10,13 +10,14 @@ noncomputable section
 namespace BKQ
 open ArithmeticFunction hiding log id
 open scoped ArithmeticFunction
+set_option autoImplicit false
 
 def arithCut (U : ℕ) (f : ArithmeticFunction ℝ) : ArithmeticFunction ℝ :=
   ⟨fun n => if n ≤ U then f n else 0, by simp⟩
 
 theorem vaughan_split (A B : ArithmeticFunction ℝ) :
-    Λ = A * ArithmeticFunction.log - A * (ζ : ArithmeticFunction ℝ) * B +
-      B + ((μ : ArithmeticFunction ℝ) - A) * (ζ : ArithmeticFunction ℝ) * (Λ - B) := by
+    Λ = A * ArithmeticFunction.log - A * (ArithmeticFunction.zeta : ArithmeticFunction ℝ) * B +
+      B + ((ArithmeticFunction.moebius : ArithmeticFunction ℝ) - A) * (ArithmeticFunction.zeta : ArithmeticFunction ℝ) * (Λ - B) := by
   rw [← zeta_mul_vonMangoldt, sub_mul, coe_moebius_mul_coe_zeta]
   ring
 
@@ -28,13 +29,13 @@ def twistMap (Q : Polynomial ℝ) (X : ℕ) : ArithmeticFunction ℝ →+ ℂ wh
       add_div]
 
 theorem twisted_vaughan (Q : Polynomial ℝ) (X U V : ℕ) :
-    let A := arithCut U (μ : ArithmeticFunction ℝ)
+    let A := arithCut U (ArithmeticFunction.moebius : ArithmeticFunction ℝ)
     let B := arithCut V Λ
     twistedMangoldt Q X =
       twistMap Q X (A * ArithmeticFunction.log) -
-      twistMap Q X (A * (ζ : ArithmeticFunction ℝ) * B) +
+      twistMap Q X (A * (ArithmeticFunction.zeta : ArithmeticFunction ℝ) * B) +
       twistMap Q X B +
-      twistMap Q X (((μ : ArithmeticFunction ℝ) - A) * (ζ : ArithmeticFunction ℝ) * (Λ - B)) := by
+      twistMap Q X (((ArithmeticFunction.moebius : ArithmeticFunction ℝ) - A) * (ArithmeticFunction.zeta : ArithmeticFunction ℝ) * (Λ - B)) := by
   intro A B
   have he := congrArg (twistMap Q X) (vaughan_split A B)
   rw [map_add, map_add, map_sub] at he

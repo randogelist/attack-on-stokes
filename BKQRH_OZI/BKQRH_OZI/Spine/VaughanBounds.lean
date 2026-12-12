@@ -11,6 +11,7 @@ namespace BKQ
 open ArithmeticFunction hiding log id
 open Filter
 open scoped ArithmeticFunction Chebyshev Topology
+set_option autoImplicit false
 
 theorem shortMangoldt_bound (Q : Polynomial ℝ) (X V : ℕ) :
     ‖twistMap Q X (arithCut V Λ)‖ ≤ (Real.log 4 + 4) * ((V : ℝ) / X) := by
@@ -45,14 +46,14 @@ theorem shortMangoldt_zero (Q : ℕ → Polynomial ℝ) (V : ℕ → ℕ)
   exact squeeze_zero (fun _ => norm_nonneg _) (fun X => shortMangoldt_bound (Q X) X (V X)) h
 
 def vaughanI (Q : Polynomial ℝ) (X U V : ℕ) : ℂ :=
-  let A := arithCut U (μ : ArithmeticFunction ℝ)
+  let A := arithCut U (ArithmeticFunction.moebius : ArithmeticFunction ℝ)
   twistMap Q X (A * ArithmeticFunction.log) -
-    twistMap Q X (A * (ζ : ArithmeticFunction ℝ) * arithCut V Λ)
+    twistMap Q X (A * (ArithmeticFunction.zeta : ArithmeticFunction ℝ) * arithCut V Λ)
 
 def vaughanII (Q : Polynomial ℝ) (X U V : ℕ) : ℂ :=
-  let A := arithCut U (μ : ArithmeticFunction ℝ)
-  twistMap Q X (((μ : ArithmeticFunction ℝ) - A) *
-    (ζ : ArithmeticFunction ℝ) * (Λ - arithCut V Λ))
+  let A := arithCut U (ArithmeticFunction.moebius : ArithmeticFunction ℝ)
+  twistMap Q X (((ArithmeticFunction.moebius : ArithmeticFunction ℝ) - A) *
+    (ArithmeticFunction.zeta : ArithmeticFunction ℝ) * (Λ - arithCut V Λ))
 
 theorem mangoldt_limit_of_vaughan (Q : Polynomial ℝ) (U V : ℕ → ℕ)
     (hv : Tendsto (fun X => (V X : ℝ) / X) atTop (𝓝 0))
@@ -83,7 +84,7 @@ theorem vaughanCut_sublinear {δ : ℝ} (hδ : δ < 1) :
     (tendsto_rpow_neg_atTop (sub_pos.mpr hδ)).comp tendsto_natCast_atTop_atTop
   refine squeeze_zero (fun X => div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)) ?_ ht
   intro X
-  have hp := Nat.cast_nonneg (α := ℝ) X
+  have hp : 0 ≤ (X : ℝ) := Nat.cast_nonneg X
   rw [show -(1 - δ) = δ - 1 by ring, Real.rpow_sub_one' hp (sub_ne_zero.mpr hδ.ne)]
   exact div_le_div_of_nonneg_right (Nat.floor_le (Real.rpow_nonneg hp δ)) hp
 
