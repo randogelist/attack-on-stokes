@@ -43,8 +43,10 @@ theorem phase_one_on_progression (k L n : ℕ) (hL : 2 ≤ L) (r : ℚ)
     (hr : oddZeta k = (r : ℝ)) (hqL : r.den ∣ L)
     (hclass : (n : ZMod L) = 1) : phaseAt k n (oddZeta k) = 1 := by
   letI : NeZero L := ⟨by omega⟩
+  have hclass' : (n : ZMod L) = ((1 : ℕ) : ZMod L) := by
+    simpa only [Nat.cast_one] using hclass
   have hLdiv : L ∣ n - 1 :=
-    ((ZMod.natCast_eq_natCast_iff n 1 L).mp hclass).symm.dvd'
+    ((ZMod.natCast_eq_natCast_iff n 1 L).mp hclass').symm.dvd'
   have hqdiv : r.den ∣ n - 1 := Nat.dvd_trans hqL hLdiv
   have hqQ : r.den ∣ kingsPolynomial k n :=
     dvd_mul_of_dvd_right hqdiv (n ^ (3 * k - 1))

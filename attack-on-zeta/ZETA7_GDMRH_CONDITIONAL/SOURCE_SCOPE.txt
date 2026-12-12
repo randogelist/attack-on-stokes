@@ -43,3 +43,25 @@ This source is derived from the retained contracted candidate archive
 with explicit summability unfolding and explicit factorial/tactic imports.
 No local Lean/Lake/kernel run, CI state polling, explicit hashing,
 provider adoption, certification, or proof promotion.
+
+NATIVE WORK CHECK r1 — operator-supplied diagnostic receipt
+--------------------------------------------------------
+Request: zeta7-gdmrh-centered-disk-20261212-e01-r1
+Worker: leaner-e-01; native runner name Leaner; run 48927635623 attempt 1.
+Source: 767ba579151a735001a4f7af311173b2e7c38914.
+Target: +ZETA7_GDMRH_CONDITIONAL.main:leanArts.
+FINISHED, exit_code=1, phase=build, 2026-12-12T03:54:28.629931+00:00.
+Core.lean was built successfully; this is module work-check evidence only.
+DiskMean.lean failed at 53, 75, 76, 93 (and consequential 92), 113, 195.
+PhaseLimit.lean failed at 47 (cast of Nat.one vs ZMod.one).
+The cache-probe exit 3 records were followed by the actual build; they
+are not the terminal Lean failure. Do not clear any caches.
+
+r2 source correction (unverified until a matching native receipt):
+- explicitly rewrite indicator membership/nonmembership instead of broad simp;
+- use Measure.volume_eq_prod with both factor types;
+- instantiate translated-interval lemma with the circle-map integrand;
+- normalize the additive inequality before applying linarith;
+- explicitly identify the cast of the natural one in ZMod L.
+No mathematical endpoint, assumption, package dependency or worker changed.
+M1 remains pending. M2/M3 are not yet formalized. No closure sign issued.

@@ -48,9 +48,12 @@ theorem diskIntegral_polar (f : ℂ → ℂ) (c : ℂ) (R : ℝ)
         intro z
         have hm : c + z ∈ ball c R ↔ z ∈ ball (0 : ℂ) R := by
           simp [mem_ball, dist_eq_norm, add_sub_cancel_left]
+        change (ball c R).indicator f (c + z) =
+          (ball (0 : ℂ) R).indicator (fun z => f (c + z)) z
         by_cases hz : z ∈ ball (0 : ℂ) R
-        · simp [F, hz, hm.mpr hz]
-        · simp [F, hz, fun h => hz (hm.mp h)]
+        · rw [Set.indicator_of_mem (hm.mpr hz), Set.indicator_of_mem hz]
+        · have hcz : c + z ∉ ball c R := fun h => hz (hm.mp h)
+          rw [Set.indicator_of_notMem hcz, Set.indicator_of_notMem hz]
   let U : Set (ℝ × ℝ) := Ioi 0 ×ˢ Ioo (-Real.pi) Real.pi
   let V : Set (ℝ × ℝ) := {p | p.1 < R}
   let G : ℝ × ℝ → ℂ := fun p => p.1 • f (circleMap c p.1 p.2)
@@ -58,7 +61,7 @@ theorem diskIntegral_polar (f : ℂ → ℂ) (c : ℂ) (R : ℝ)
   have hV : MeasurableSet V := measurableSet_lt measurable_fst measurable_const
   have hUV : U ∩ V = Ioo 0 R ×ˢ Ioo (-Real.pi) Real.pi := by
     ext p
-    simp only [U, V, mem_inter_iff, mem_prod, mem_Ioi, mem_Ioo, mem_setOf_eq]
+    simp only [U, V, mem_inter_iff, mem_prod, mem_Ioi, mem_Ioo, mem_ofPred_eq]
     tauto
   have hpolar : (∫ z, F z) = ∫ p in U, p.1 • F (Complex.polarCoord.symm p) := by
     simpa [U, Complex.polarCoord_target] using (Complex.integral_comp_polarCoord_symm F).symm
@@ -71,10 +74,16 @@ theorem diskIntegral_polar (f : ℂ → ℂ) (c : ℂ) (R : ℝ)
       simp [mem_ball, dist_eq_norm, Complex.norm_polarCoord_symm, abs_of_pos hp0]
     have hpmap : c + Complex.polarCoord.symm p = circleMap c p.1 p.2 := by
       rw [Complex.polarCoord_symm_apply, circleMap, Complex.exp_mul_I] <;> simp
+    change p.1 • (ball (0 : ℂ) R).indicator (fun z => f (c + z))
+        (Complex.polarCoord.symm p) = V.indicator G p
     by_cases hr : p.1 < R
-    · simp [F, V, G, hr, hm.mpr hr, hpmap]
+    · have hv : p ∈ V := hr
+      rw [Set.indicator_of_mem (hm.mpr hr), Set.indicator_of_mem hv]
+      change p.1 • f (c + Complex.polarCoord.symm p) = p.1 • f (circleMap c p.1 p.2)
+      rw [hpmap]
     · have hnot : Complex.polarCoord.symm p ∉ ball (0 : ℂ) R := fun h => hr (hm.mp h)
-      simp [F, V, G, hr, hnot]
+      have hv : p ∉ V := hr
+      rw [Set.indicator_of_notMem hnot, Set.indicator_of_notMem hv, smul_zero]
   have hgc : ContinuousOn G (Icc 0 R ×ˢ Icc (-Real.pi) Real.pi) := by
     unfold G
     apply continuous_fst.continuousOn.smul
@@ -90,7 +99,7 @@ theorem diskIntegral_polar (f : ℂ → ℂ) (c : ℂ) (R : ℝ)
     _ = ∫ p in Ioo 0 R ×ˢ Ioo (-Real.pi) Real.pi, G p := by
       rw [setIntegral_indicator hV, hUV]
     _ = ∫ r in Ioo 0 R, ∫ θ in Ioo (-Real.pi) Real.pi, r • f (circleMap c r θ) := by
-      rw [volume_eq_prod] at hgi ⊢
+      rw [Measure.volume_eq_prod ℝ ℝ] at hgi ⊢
       exact setIntegral_prod G hgi
 
 theorem diskIntegral_mean (f : ℂ → ℂ) (c : ℂ) (R : ℝ) (hR : 0 < R)
@@ -110,9 +119,12 @@ theorem diskIntegral_mean (f : ℂ → ℂ) (c : ℂ) (R : ℝ) (hR : 0 < R)
       · intro z hz
         exact hf z (hsub (ball_subset_closedBall hz.1))
     rw [Real.circleAverage_eq_integral_add (-Real.pi)] at hm
-    rw [intervalIntegral.integral_comp_add_right] at hm
+    have hshift := intervalIntegral.integral_comp_add_right
+      (a := 0) (b := 2 * Real.pi) (fun θ : ℝ => f (circleMap c r θ)) (-Real.pi)
+    rw [hshift] at hm
     have he : 2 * Real.pi + -Real.pi = Real.pi := by ring
-    rw [zero_add, he, intervalIntegral.integral_of_le (by linarith [Real.pi_pos]),
+    rw [zero_add, he, intervalIntegral.integral_of_le
+      (show -Real.pi ≤ Real.pi by linarith [Real.pi_pos]),
       integral_Ioc_eq_integral_Ioo] at hm
     have hm' := congrArg (fun z : ℂ => (2 * Real.pi) • z) hm
     have hpi : (2 * Real.pi : ℝ) ≠ 0 := by positivity
@@ -192,7 +204,8 @@ theorem localL2_to_uniformRealBound (F : ℕ → ℂ → ℂ) (C : ℝ)
     · exact Eventually.of_forall (fun z hz => hball hz)
   have htotal : (∫ z in B0, (1 + ‖F j z‖ ^ 2)) ≤ A + C := by
     rw [integral_add hi1 hi2, setIntegral_const, smul_eq_mul, mul_one]
-    exact add_le_add_left (hL2 j) A
+    change A + (∫ z in ball (1 : ℂ) (1 / 4), ‖F j z‖ ^ 2) ≤ A + C
+    linarith [hL2 j]
   apply (le_div_iff₀ ha).mpr
   simpa only [a, mul_comm] using heval.trans (hmono.trans htotal)
 
