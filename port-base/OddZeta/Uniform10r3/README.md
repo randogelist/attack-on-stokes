@@ -94,21 +94,23 @@ theorem in the parent package provides no witness in the smaller set by itself.
 - ClassBounds handles the finite variance bound and the shifted class
   cost with total size fixed.
 
-## Remaining mathematical inputs
+## Native work checks and remaining inputs
 
-The original criterion target_of_rank_and_rates has three premises. The new
-source addresses the first two in PearsonRank and WeightControl. Consult a
-matching native build result to determine which declarations have passed.
+The original criterion target_of_rank_and_rates has three premises.
+The main module contains the reduction. Spine.ArithmeticChecks collects
+independently testable auxiliary results for the arithmetic estimates.
+No declaration of the unconditional target is claimed.
 
-1. For every allowed r, prove the rank lower bound cofinally in t for the actual
-   derivative moment matrix. The declaration pearson_rank addresses this for
-   M > r, using the transport and seed argument of the draft.
-2. Prove UpperEstimate for the same selected minors. This includes the determinant
-   expansion, uniform complex estimates and the passage from regularized
-   logarithms to an eventual estimate. Truncation and FiniteUpper reduce
-   this to a bound before taking the infinite sums. The new scalar
-   reduction targets this through WeightEstimate. WeightControl supplies the
-   proposed bound on the rational weight by the quartic.
+1. **BX01 passed.** The PearsonRank check on worker 02 finished with
+   exit 0. Both pearson_rank and eventual_rank report only propext,
+   Classical.choice and Quot.sound. In fact the rank bound holds for every
+   M > r. [Native work check](https://github.com/randogelist/test/actions/runs/48966551514/job/150607573210),
+   source 61fc00157412b656294f43fcdd69c0665d849329.
+2. **BX02 under verification.** The [weight build](https://github.com/randogelist/test/actions/runs/48966830986/job/150608498358)
+   checked finite_upper_of_weight with only the same three axioms. The
+   run exited 1 in ProfileBound. The pointwise identity for profileCoeff
+   was made explicit in the next revision. The scalar estimates and
+   their integration must pass before this bridge can be marked complete.
 3. Prove LowerEstimate under simultaneous rationality. This includes prime
    valuations at the shifted poles and the asymptotic prime sums. The
    fixed-denominator version is sufficient. LocalMinor and ClassMinor

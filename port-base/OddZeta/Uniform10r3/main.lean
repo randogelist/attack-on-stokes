@@ -1,5 +1,3 @@
-import OddZeta.Uniform10r3.Spine.ResidueEnergy
-import OddZeta.Uniform10r3.Spine.ResidueBlocks
 import OddZeta.Uniform10r3.Spine.WeightControl
 import OddZeta.Uniform10r3.Spine.WeightCriterion
 import OddZeta.Uniform10r3.Spine.Samples
@@ -26,7 +24,8 @@ import OddZeta.Uniform10r3.Spine.Valuations
 /-!
 The uniform target and its reduction to explicit statements about the concrete
 derivative Hankel matrix. No proof of the remaining hypotheses is assumed
-globally. The unconditional endpoint is still open.
+globally. The unconditional endpoint is still open. Auxiliary arithmetic checks
+are isolated in Spine.ArithmeticChecks.
 -/
 noncomputable section
 namespace UniformOddZeta
@@ -321,11 +320,6 @@ theorem target_of_primes
 #check UniformOddZeta.target_of_rates
 #print axioms UniformOddZeta.target_of_upper_and_primes
 #check UniformOddZeta.target_of_upper_and_primes
-#print axioms UniformOddZeta.block_allocation
-#print axioms UniformOddZeta.block_variance
-#print axioms UniformOddZeta.Distance.energy_triangle
-#print axioms UniformOddZeta.Distance.triangle_two
-#print axioms UniformOddZeta.Distance.direct_rate
 #print axioms UniformOddZeta.local_to_global
 #print axioms UniformOddZeta.certificate_lower
 #print axioms UniformOddZeta.target_of_exclusion_upper_primes
