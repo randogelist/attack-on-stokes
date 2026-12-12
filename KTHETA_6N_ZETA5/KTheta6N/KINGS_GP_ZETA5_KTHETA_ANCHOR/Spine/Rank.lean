@@ -160,7 +160,7 @@ theorem factorial_constant (i : ℕ) :
   unfold distanceConst amplitude gaussian spacing
   simp only [Nat.factorial_zero, Nat.cast_one, pow_zero, mul_one, one_div, div_pow]
   simp only [div_eq_mul_inv, mul_inv_rev, inv_inv]
-  ac_rfl
+  ring
 
 theorem constant_step (i : ℕ) :
     distanceConst a (i+1) = distanceConst a i * (spacing a / ((i : ℝ)+1)) := by

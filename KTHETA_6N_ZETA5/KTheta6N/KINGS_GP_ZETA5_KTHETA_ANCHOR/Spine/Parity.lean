@@ -68,6 +68,7 @@ theorem of_edge_limits {a b : ℝ} {s : ℕ → ℝ}
     filter_upwards [eventually_gt_atTop (0 : ℕ), hpos, hs] with n hn hnpos hs₀
     have hn' : 0 < (n : ℝ) := by exact_mod_cast hn
     have hep := hnpos.2
+    change (d n / s n) / (e n / ((n : ℝ) * s n)) * (n : ℝ)⁻¹ = d n / e n
     field_simp
     <;> ring
   · have h := (consecutive_quotient hd ha.ne').mul hsr

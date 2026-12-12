@@ -12,7 +12,7 @@ def M (n : ℕ) (x : ℚ) : Matrix (Fin (6*n)) (Fin (6*n)) ℚ :=
 
 theorem M_apply (n : ℕ) (x : ℚ) (i j : Fin (6*n)) :
     M n x i j = x * slope n i j + intercept n i j := by
-  simp [M, pencil, Matrix.add_apply, Matrix.smul_apply, Matrix.map_apply, smul_eq_mul]
+  simp [M, pencil, Matrix.add_apply, Matrix.smul_apply, Matrix.map_apply, smul_eq_mul, mul_comm]
 
 theorem symmetric (n : ℕ) (x : ℚ) (i j : Fin (6*n)) :
     M n x i j = M n x j i := by
