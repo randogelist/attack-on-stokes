@@ -128,9 +128,8 @@ theorem norm_taylor_two_le_of_nonneg {F g h k : ℂ → ℂ} {u v : ℂ} {M : �
     intro t ht
     have h1 := (hg _ (hmem t ht)).comp t (hasDerivAt_line u v t)
     have h2 := (hasDerivAt_ofReal' t).const_mul (h u * v)
-    convert h1.sub h2 using 1
-    · rw [hφ]; rfl
-    · ring
+    refine (h1.sub h2).congr_deriv ?_
+    ring
   have step2 : ∀ t ∈ Icc (0 : ℝ) 1, ‖φ t‖ ≤ M * ‖v‖ ^ 2 * t ^ 2 / 2 := by
     refine image_norm_le_of_norm_deriv_right_le_deriv_boundary
       (f' := fun t => h (u + (t : ℂ) * v) * v - h u * v)
@@ -139,8 +138,8 @@ theorem norm_taylor_two_le_of_nonneg {F g h k : ℂ → ℂ} {u v : ℂ} {M : �
       (fun t ht => (hφd t (Ico_subset_Icc_self ht)).hasDerivWithinAt) ?_ ?_ ?_
     · simp [hφ, hg0]
     · intro t
-      convert ((hasDerivAt_pow 2 t).const_mul (M * ‖v‖ ^ 2)).div_const 2 using 1
-      push_cast; ring
+      refine (((hasDerivAt_pow 2 t).const_mul (M * ‖v‖ ^ 2)).div_const 2).congr_deriv ?_
+      norm_num <;> ring
     · intro t ht
       have ht' := Ico_subset_Icc_self ht
       have e : h (u + (t : ℂ) * v) * v - h u * v = (h (u + (t : ℂ) * v) - h u) * v := by ring
@@ -156,19 +155,17 @@ theorem norm_taylor_two_le_of_nonneg {F g h k : ℂ → ℂ} {u v : ℂ} {M : �
     intro t ht
     have h1 := (hF _ (hmem t ht)).comp t (hasDerivAt_line u v t)
     have h2 := ((hasDerivAt_ofReal' t).fun_pow 2).const_mul (h u * v ^ 2) |>.div_const 2
-    convert (h1.sub_const (F u)).sub h2 using 1
-    · rw [hψ]; rfl
-    · simp only [hφ]
-      push_cast
-      ring
+    refine ((h1.sub_const (F u)).sub h2).congr_deriv ?_
+    simp only [hφ]
+    norm_num <;> ring
   have step3 := image_norm_le_of_norm_deriv_right_le_deriv_boundary
       (f := ψ) (a := 0) (b := 1) (f' := fun t => v * φ t)
       (B := fun t => M * ‖v‖ ^ 3 * t ^ 3 / 6) (B' := fun t => M * ‖v‖ ^ 3 * t ^ 2 / 2)
       (fun t ht => (hψd t ht).continuousAt.continuousWithinAt)
       (fun t ht => (hψd t (Ico_subset_Icc_self ht)).hasDerivWithinAt) (by simp [hψ])
       (fun t => by
-        convert ((hasDerivAt_pow 3 t).const_mul (M * ‖v‖ ^ 3)).div_const 6 using 1
-        push_cast; ring)
+        refine (((hasDerivAt_pow 3 t).const_mul (M * ‖v‖ ^ 3)).div_const 6).congr_deriv ?_
+        norm_num <;> ring)
       (fun t ht => by
         rw [norm_mul]
         have := step2 t (Ico_subset_Icc_self ht)

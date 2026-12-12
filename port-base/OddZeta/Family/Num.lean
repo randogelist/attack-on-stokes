@@ -473,12 +473,7 @@ theorem natCast_add_mem_slitPlane {u : ℂ} (hu : u ∈ slitPlane) (b : ℕ) :
 
 theorem hasDerivAt_wlog (a : ℂ) {u : ℂ} (hu : a + u ∈ slitPlane) :
     HasDerivAt (fun v => (a + v) * log (a + v)) (log (a + u) + 1) u := by
-  have h1 : HasDerivAt (fun v => a + v) 1 u := (hasDerivAt_id' u).const_add a
-  have h2 := h1.clog hu
-  have hne : a + u ≠ 0 := slitPlane_ne_zero hu
-  convert h1.mul h2 using 1
-  rw [mul_one_div_cancel hne]
-  ring
+  exact OddZeta.Cert.hasDerivAt_add_mul_log a hu
 
 theorem hasDerivAt_clog_add (a : ℂ) {u : ℂ} (hu : a + u ∈ slitPlane) :
     HasDerivAt (fun v => log (a + v)) (a + u)⁻¹ u := by
@@ -486,9 +481,7 @@ theorem hasDerivAt_clog_add (a : ℂ) {u : ℂ} (hu : a + u ∈ slitPlane) :
 
 theorem hasDerivAt_inv_add (a : ℂ) {u : ℂ} (hu : a + u ≠ 0) :
     HasDerivAt (fun v => (a + v)⁻¹) (-((a + u) ^ 2)⁻¹) u := by
-  have := ((hasDerivAt_id' u).const_add a).inv hu
-  convert this using 1
-  field_simp
+  exact OddZeta.Cert.hasDerivAt_inv_add a hu
 
 theorem hasDerivAt_sum_wlog (L : List (ℕ × ℤ)) {u : ℂ} (hu : u ∈ slitPlane) :
     HasDerivAt
@@ -612,8 +605,8 @@ theorem re_le_taylor {Φ Φ' Φ'' : ℂ → ℂ} {a w : ℂ} {B : ℝ}
     (fun t ht => (hψd t ht).continuousAt.continuousWithinAt)
     (fun t ht => (hψd t (Ico_subset_Icc_self ht)).hasDerivWithinAt) (by simp [hψ])
     (fun t => by
-      convert ((hasDerivAt_pow 2 t).const_mul (B * ‖w - a‖ ^ 2)).div_const 2 using 1
-      push_cast; ring)
+      refine (((hasDerivAt_pow 2 t).const_mul (B * ‖w - a‖ ^ 2)).div_const 2).congr_deriv ?_
+      norm_num <;> ring)
     (fun t ht => by
       rw [norm_mul]
       have := hlip _ (mem_segment_param (Ico_subset_Icc_self ht))
@@ -979,7 +972,7 @@ theorem re_antitone_ray {Φ Φ' : ℂ → ℂ} {x y₀ : ℝ}
     have h1 := (hd y hy).comp y hpath
     have h2 := Complex.reCLM.hasFDerivAt.comp_hasDerivAt y h1
     simp only [Complex.reCLM_apply, Function.comp_def] at h2
-    convert h2 using 1
+    refine h2.congr_deriv ?_
     simp
   have hanti : AntitoneOn f (Ici y₀) := by
     refine antitoneOn_of_deriv_nonpos (convex_Ici y₀)

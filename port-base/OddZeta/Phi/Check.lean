@@ -405,6 +405,9 @@ theorem phi0_add_eq_atoms {η₀ : ℕ} {zs ps : List ℕ} (hz : ∀ η ∈ zs, 
   rw [phi0_add_eq_terms hz hp x ht0 ht1, ← sum_val_atoms, atomsF, atomsS,
     ← sum_filter_add (atoms η₀ zs ps) (fun c => decide (c.l + c.e + c.r = 0))]
   congr 3
+  refine congrArg (fun p : Atom → Bool => List.filter p (atoms η₀ zs ps)) ?_
+  funext c
+  by_cases h : c.l + c.e + c.r = 0 <;> simp [h, ne_eq]
 
 /-! ## Soundness: one interval -/
 

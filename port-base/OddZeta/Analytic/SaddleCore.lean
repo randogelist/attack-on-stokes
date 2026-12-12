@@ -33,9 +33,8 @@ variable {P : Params} {D : PathData} {b c c₀ ε₀ : ℝ}
 theorem hasDerivAt_Fd {z : ℂ} (hz : P.Good z) :
     HasDerivAt P.Fd (P.f' z + I * ((P.r : ℂ) - 2) * Real.pi) z := by
   have := (hasDerivAt_f hz).add ((hasDerivAt_id' z).const_mul (I * ((P.r : ℂ) - 2) * Real.pi))
-  convert this using 1
-  · rfl
-  · ring
+  rw [mul_one] at this
+  exact this
 
 theorem re_Fd (u : ℂ) : (P.Fd u).re = (P.f u).re - (P.r - 2) * Real.pi * u.im := by
   unfold Fd

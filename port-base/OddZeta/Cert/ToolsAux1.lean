@@ -1,4 +1,5 @@
 import OddZeta.Analytic.Saddle
+import OddZeta.Analytic.SaddleAux
 
 /-!
 # Analytic tools for the saddle-point certificates, part 1: the domain `Ω` and derivatives
@@ -117,16 +118,20 @@ theorem hasDerivAt_add_mul_log (a : ℂ) {u : ℂ} (h : a + u ∈ slitPlane) :
     HasDerivAt (fun w => (a + w) * log (a + w)) (log (a + u) + 1) u := by
   have h1 : HasDerivAt (fun w => a + w) 1 u := (hasDerivAt_id' u).const_add a
   have h2 := h1.clog h
-  convert h1.mul h2 using 1
-  rw [one_mul, mul_one_div_cancel (slitPlane_ne_zero h)]
+  have hne := slitPlane_ne_zero h
+  refine (h1.mul h2).congr_deriv ?_
+  (try field_simp [hne]) <;> ring
 
 theorem hasDerivAt_neg_mul_log {u : ℂ} (h : -u ∈ slitPlane) :
     HasDerivAt (fun w => -w * log (-w)) (-log (-u) - 1) u := by
   have h1 : HasDerivAt (fun w : ℂ => -w) (-1) u := (hasDerivAt_id' u).neg
   have h2 := h1.clog h
-  convert h1.mul h2 using 1
-  rw [mul_div_cancel₀ _ (slitPlane_ne_zero h)]
-  ring
+  have hne : u ≠ 0 := by
+    intro hu
+    rw [hu, neg_zero] at h
+    exact slitPlane_ne_zero h rfl
+  refine (h1.mul h2).congr_deriv ?_
+  (try field_simp [hne]) <;> ring
 
 theorem hasDerivAt_log_add (a : ℂ) {u : ℂ} (h : a + u ∈ slitPlane) :
     HasDerivAt (fun w => log (a + w)) (a + u)⁻¹ u := by
@@ -137,50 +142,22 @@ theorem hasDerivAt_log_neg {u : ℂ} (h : -u ∈ slitPlane) :
     HasDerivAt (fun w => log (-w)) u⁻¹ u := by
   have h1 : HasDerivAt (fun w : ℂ => -w) (-1) u := (hasDerivAt_id' u).neg
   have := h1.clog h
-  convert this using 1
-  rw [neg_div_neg_eq, one_div]
+  simpa only [neg_div_neg_eq, one_div] using this
 
 theorem hasDerivAt_inv_add (a : ℂ) {u : ℂ} (h : a + u ≠ 0) :
     HasDerivAt (fun w => (a + w)⁻¹) (-((a + u) ^ 2)⁻¹) u := by
   have := ((hasDerivAt_id' u).const_add a).fun_inv h
-  convert this using 1
-  rw [neg_div, one_div]
+  simpa only [neg_div, one_div] using this
 
 /-! ### The derivatives of `f`, `f'`, `f''`, `Fd` -/
 
 variable {P : Params}
 
 theorem hasDerivAt_f {u : ℂ} (hu : u ∈ Omega P) : HasDerivAt P.f (P.f' u) u := by
-  obtain ⟨h0, h1, h2⟩ := hu
-  have hA := ((hasDerivAt_neg_mul_log h0).add (hasDerivAt_add_mul_log _ h1)).const_mul
-    (P.r : ℂ)
-  have hB := hasDerivAt_list_sum (P.zs ++ P.ps)
-    (g := fun η w => ((η : ℂ) + w) * log (η + w) - ((P.eta0 : ℂ) - η + w) * log (P.eta0 - η + w))
-    (g' := fun η => (log ((η : ℂ) + u) + 1) - (log ((P.eta0 : ℂ) - η + u) + 1))
-    (fun η hη => (hasDerivAt_add_mul_log _ (h2 η hη).1).sub
-      (hasDerivAt_add_mul_log _ (h2 η hη).2))
-  have := (hA.add hB).add_const (P.kappa0 : ℂ)
-  unfold Params.f
-  convert this using 1
-  simp only [Params.f']
-  congr 1
-  · ring
-  · congr 1
-    apply List.map_congr_left
-    intro η _
-    ring
+  exact Params.hasDerivAt_f (P := P) (z := u) hu
 
 theorem hasDerivAt_f' {u : ℂ} (hu : u ∈ Omega P) : HasDerivAt P.f' (P.f'' u) u := by
-  obtain ⟨h0, h1, h2⟩ := hu
-  have hA := ((hasDerivAt_log_add _ h1).sub (hasDerivAt_log_neg h0)).const_mul (P.r : ℂ)
-  have hB := hasDerivAt_list_sum (P.zs ++ P.ps)
-    (g := fun η w => log ((η : ℂ) + w) - log ((P.eta0 : ℂ) - η + w))
-    (g' := fun η => ((η : ℂ) + u)⁻¹ - ((P.eta0 : ℂ) - η + u)⁻¹)
-    (fun η hη => (hasDerivAt_log_add _ (h2 η hη).1).sub (hasDerivAt_log_add _ (h2 η hη).2))
-  have := hA.add hB
-  unfold Params.f'
-  convert this using 1
-  simp only [Params.f'']
+  exact Params.hasDerivAt_f' (P := P) (z := u) hu
 
 theorem hasDerivAt_f'' {u : ℂ} (hu : u ∈ Omega P) : HasDerivAt P.f'' (P.f''' u) u := by
   obtain ⟨h0, h1, h2⟩ := hu
@@ -188,17 +165,16 @@ theorem hasDerivAt_f'' {u : ℂ} (hu : u ∈ Omega P) : HasDerivAt P.f'' (P.f'''
   have hinv : HasDerivAt (fun w : ℂ => w⁻¹) (-(u ^ 2)⁻¹) u := by
     simpa using hasDerivAt_inv_add 0 (u := u) (by simpa using hu0)
   have hA := ((hasDerivAt_inv_add _ (slitPlane_ne_zero h1)).sub hinv).const_mul (P.r : ℂ)
-  have hB := hasDerivAt_list_sum (P.zs ++ P.ps)
+  have hB := OddZeta.Cert.hasDerivAt_list_sum (P.zs ++ P.ps)
     (g := fun η w => ((η : ℂ) + w)⁻¹ - ((P.eta0 : ℂ) - η + w)⁻¹)
     (g' := fun η => -((((η : ℂ) + u) ^ 2)⁻¹ - (((P.eta0 : ℂ) - η + u) ^ 2)⁻¹))
     (fun η hη => by
-      convert (hasDerivAt_inv_add _ (slitPlane_ne_zero (h2 η hη).1)).sub
-        (hasDerivAt_inv_add _ (slitPlane_ne_zero (h2 η hη).2)) using 1
+      have he := (hasDerivAt_inv_add _ (slitPlane_ne_zero (h2 η hη).1)).sub
+        (hasDerivAt_inv_add _ (slitPlane_ne_zero (h2 η hη).2))
+      refine he.congr_deriv ?_
       ring)
-  have := hA.add hB
-  unfold Params.f''
-  convert this using 1
-  simp only [Params.f''']
+  refine (hA.add hB).congr_deriv ?_
+  unfold Params.f'''
   rw [list_sum_map_neg]
   ring
 

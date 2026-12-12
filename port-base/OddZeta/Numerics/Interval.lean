@@ -536,7 +536,8 @@ theorem atan01_spec {p q P : ℕ} (hpq : p ≤ q) (hq : 0 < q) (hP : P ≤ 256) 
     simp only [Bool.cond_false, Nat.cast_zero, Nat.cast_pow, Nat.cast_ofNat]
     have hP0 : (0 : ℝ) < 2 ^ P := by positivity
     refine ⟨mul_nonneg hP0.le hval, ?_⟩
-    have h1 : arctan ((p : ℝ) / q) ≤ (p : ℝ) / q := arctan_le_self (by positivity)
+    have h1 : arctan ((p : ℝ) / q) ≤ (p : ℝ) / q := by
+      simpa only [Real.tan_arctan] using Real.le_tan hval (Real.arctan_lt_pi_div_two _)
     have h2 : (p : ℝ) / q ≤ 1 := by
       rw [div_le_one hqr]; exact_mod_cast hpq
     exact mul_le_of_le_one_right hP0.le (h1.trans h2)
