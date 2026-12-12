@@ -60,7 +60,10 @@ theorem complexTrunc_norm {r t : ℕ} (I J : Pick r t) (N : ℕ) :
     apply Matrix.ext
     intro i j
     simp [complexTrunc, truncBlock]
-  rw [he, ← RingHom.map_det, Complex.ofRealHom_apply, Complex.norm_real, Real.norm_eq_abs]
+  have hh : complexTrunc I J N = Complex.ofRealHom.mapMatrix (truncBlock r t I J N) := he
+  rw [hh, ← RingHom.map_det]
+  change ‖((truncBlock r t I J N).det : ℂ)‖ = _
+  rw [Complex.norm_real, Real.norm_eq_abs]
 
 theorem term_bound {r t : ℕ} (I J : Pick r t) (N : ℕ) (ht : 1 ≤ t) (m : ℕ)
     (hm : m < N) (B : ℝ) (hw : circleWeight r t m B) (c d : Fin (size r t) → ℂ) :

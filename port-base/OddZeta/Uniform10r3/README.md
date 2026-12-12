@@ -81,13 +81,19 @@ theorem in the parent package provides no witness in the smaller set by itself.
   costs. The scalar hypothesis WeightEstimate asks for nonnegative
   envelopes for the normalized weight on the Cauchy circles whose total
   grows at most polynomially in M.
+- PowerSums and ProfileCoeff compare the higher power sums at every
+  exponent. RealSeries, RealWeight, ProfileQuartic and ProfileBound give
+  the quartic envelope on the real axis. DiskDistortion and WeightDistortion
+  control each displaced linear factor. The degree identity reduces the
+  factor count to 1 + r + q + 4qa. WeightBudget and WeightControl use a
+  summable envelope and assemble finite_upper.
 - ClassBounds handles the finite variance bound and the shifted class
   cost with total size fixed.
 
 ## Remaining mathematical inputs
 
 The original criterion target_of_rank_and_rates has three premises. The new
-source attempts to discharge the first one in PearsonRank. Always consult a
+source addresses the first two in PearsonRank and WeightControl. Consult a
 matching native build result to determine which declarations have passed.
 
 1. For every allowed r, prove the rank lower bound cofinally in t for the actual
@@ -97,8 +103,8 @@ matching native build result to determine which declarations have passed.
    expansion, uniform complex estimates and the passage from regularized
    logarithms to an eventual estimate. Truncation and FiniteUpper reduce
    this to a bound before taking the infinite sums. The new scalar
-   reduction targets this through WeightEstimate. The uniform estimate of
-   the rational weight by the quartic is still required.
+   reduction targets this through WeightEstimate. WeightControl supplies the
+   proposed bound on the rational weight by the quartic.
 3. Prove LowerEstimate under simultaneous rationality. This includes prime
    valuations at the shifted poles and the asymptotic prime sums. The
    fixed-denominator version is sufficient. LocalMinor and ClassMinor

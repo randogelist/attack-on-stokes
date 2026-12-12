@@ -1,3 +1,4 @@
+import OddZeta.Uniform10r3.Spine.WeightControl
 import OddZeta.Uniform10r3.Spine.WeightCriterion
 import OddZeta.Uniform10r3.Spine.Samples
 import OddZeta.Uniform10r3.Spine.ReversePowers
@@ -270,6 +271,23 @@ theorem target_of_weight_and_primes
   target_of_finite_bounds
     (fun r hr h3 => Sampling.finite_upper_of_weight r hr h3 (upper r hr h3)) primes
 
+/-- Actual upper estimate, independent of any arithmetic assumption. -/
+theorem upper_estimate (r : ℕ) (hr : Odd r) (h3 : 3 ≤ r) : UpperEstimate r :=
+  finite_upper_limit r hr h3 (Sampling.finite_upper r hr h3)
+
+theorem target_of_lower
+    (lower : ∀ r : ℕ, Odd r → 3 ≤ r → LowerEstimate r) : Target :=
+  target_of_rates upper_estimate lower
+
+theorem target_of_primes
+    (primes : ∀ r : ℕ, Odd r → 3 ≤ r → PrimeEstimates r) : Target :=
+  target_of_upper_and_primes upper_estimate primes
+
+#print axioms UniformOddZeta.upper_estimate
+#print axioms UniformOddZeta.target_of_lower
+#print axioms UniformOddZeta.target_of_primes
+#check UniformOddZeta.target_of_lower
+#check UniformOddZeta.target_of_primes
 #print axioms UniformOddZeta.Sampling.determinant_from_weight
 #print axioms UniformOddZeta.Sampling.finite_upper_of_weight
 #print axioms UniformOddZeta.target_of_weight_and_primes
