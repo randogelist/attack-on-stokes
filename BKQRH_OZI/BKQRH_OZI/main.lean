@@ -1,4 +1,4 @@
-import BKQRH_OZI.Spine.VaughanBounds
+import BKQRH_OZI.Spine.VaughanSums
 import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.EMIdentity
 import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DiskBoxCheck
 import BKQRH_OZI.Spine.Apery
@@ -93,5 +93,17 @@ here and is unnecessary if polynomial cancellation is supplied directly. -/
 theorem bkqrh_implies_ozi_from_inverse
     (hi : MangoldtInverse) : CX_BKQRH → OZI :=
   bkqrh_implies_ozi_from_mangoldt (mangoldtPolynomialWeyl_of_inverse hi)
+
+open Filter
+open scoped Topology
+
+/-- Sufficient limits for one choice of power cutoffs. The Type I and
+Type II limits below are still open proof obligations. -/
+theorem bkqrh_implies_ozi_from_vaughan (γ δ : ℝ) (hδ : δ < 1)
+    (h : ∀ Q : Polynomial ℝ, 0 < Q.natDegree → Irrational Q.leadingCoeff →
+      Tendsto (fun X => vaughanI Q X (vaughanCut γ X) (vaughanCut δ X)) atTop (𝓝 0) ∧
+      Tendsto (fun X => vaughanII Q X (vaughanCut γ X) (vaughanCut δ X)) atTop (𝓝 0)) :
+    CX_BKQRH → OZI :=
+  bkqrh_implies_ozi_from_mangoldt (mangoldtPolynomialWeyl_of_power_cuts γ δ hδ h)
 
 end BKQ

@@ -193,7 +193,23 @@ exactly for every pair of cutoffs. [The short block](BKQRH_OZI/Spine/VaughanBoun
 (log 4 + 4)V/X after normalization, uniformly in the phase. This tends
 to zero for any sublinear cutoff V, including ⌊X^δ⌋ for δ < 1. The
 grouped Type I and Type II terms still require cancellation estimates.
-One must choose exponents for which both estimates can be proved.
+The theorem `bkqrh_implies_ozi_from_vaughan` keeps both estimates explicit
+for a common choice of power cutoffs.
+
+The [bilinear expansion](BKQRH_OZI/Spine/VaughanSums.lean) is over positive
+pairs m,n with mn ≤ X. Write A = μ restricted to m ≤ U, B = Λ restricted
+to n ≤ V and use * for Dirichlet convolution. Each row has the common
+factor exp(2πiQ(mn))/X.
+
+| Term | Extra restrictions | Coefficient | Bound in absolute value |
+| --- | --- | --- | --- |
+| [Type I, first](BKQRH_OZI/Spine/VaughanCoefficients.lean) | m ≤ U | A(m) log n | log n |
+| [Type I, subtracted](BKQRH_OZI/Spine/VaughanCoefficients.lean) | m ≤ UV | (A * B)(m) | log m |
+| [Type II](BKQRH_OZI/Spine/VaughanTail.lean) | m > U and n > V | (Σ_{d∣m, d>U} μ(d)) Λ(n) | τ(m) log n |
+
+Here τ(m) is the number of positive divisors of m. The Type I estimate
+is required for the difference of the first two sums. These coefficient
+bounds do not by themselves imply either limit.
 
 ## Native source configuration
 
