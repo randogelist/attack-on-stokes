@@ -94,3 +94,16 @@ globs = [
   "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.LogDerivative",
   "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.ArithmeticContradiction",
 ]
+
+# Contracted GDMRH intermediate bridge; opt-in work-check only.
+[[lean_lib]]
+name = "Zeta7GDMRHConditional"
+roots = ["ZETA7_GDMRH_CONDITIONAL.main"]
+globs = [
+  "ZETA7_GDMRH_CONDITIONAL.main",
+  "ZETA7_GDMRH_CONDITIONAL.Spine.Core",
+  "ZETA7_GDMRH_CONDITIONAL.Spine.DiskMean",
+  "ZETA7_GDMRH_CONDITIONAL.Spine.PhaseLimit",
+  "ZETA7_GDMRH_CONDITIONAL.Spine.CenteredSlice",
+  "ZETA7_GDMRH_CONDITIONAL.Spine.Arithmetic",
+]

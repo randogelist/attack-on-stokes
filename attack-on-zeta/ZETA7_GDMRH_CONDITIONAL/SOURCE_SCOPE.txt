@@ -1,0 +1,45 @@
+ZETA7_GDMRH_CONDITIONAL — NATIVE WORK-CHECK CANDIDATE
+=====================================================
+Status: SOURCE_PREPARED; not verified.
+Branch main; source baseline 84621baeee1f459438b63788e61a3760de35739e.
+Workflow provider pin observed unchanged: 286f544daf68c3dbb0aba5f3493f105d92157d78.
+Foundation: existing NativeMathlib433, Lean 4.33.0.
+Selected worker: leaner-e-01, operator authorized; user supplied the native
+service check showing active, Connected to GitHub and Listening for Jobs.
+This is an ordinary native work-check route, not production A-tier registration.
+
+Frozen final target remains ZETA7_GDMRH_CONDITIONAL_PUBLIC:
+  LAX-RH01 + LAX-GDMRH-7-COFINAL + CX-AHVR01 + CX-AHVRPNT01
+    -> Irrational(actual Mathlib oddZeta 3).
+No change in assumptions or project goal.
+This source cut proves only the intermediate conditional receiver candidate:
+  Zeta7GDMRH.ZETA7_CENTERED_DISK_BRIDGE_PUBLIC
+  (h : Zeta7GDMRH.CenteredPrimeDiskCofinalSeven) :
+  Irrational (AttackOnZetaSeriousCandidateKGRH.oddZeta 3).
+The centered disk interface is an explicit intermediate obligation,
+not an additional admitted CX, and not a substitute for GDMRH.
+No new global axiom or intentional proof hole.
+
+Microgoals:
+M1: centered prime disk mean and real boundary receiver.
+M2: literal upstream assumption interfaces and GDMRH-to-centered-disk
+    adapter, including finite-field residue convergence.
+M3: compose final four-input endpoint and audit exact theorem.
+Only M1 is in this source cut. M2 and M3 remain incomplete.
+The exact upstream proof plan is in
+attack-on-zeta-odd/STRONG_KGRH_RH_DERIVATION_B-TIER.txt and
+attack-on-zeta/ODD_ZETA_SERIOUS_CANDIDATE/KGRH-A-TIER-HANDOFF.txt.
+The local contraction retains the selected centered resolvent and all
+principal, imprimitive, archimedean, prime-power and exceptional-prime
+corrections. The residue limit needs a genuine Weil or elementary
+finite-field differencing proof; it is not assumed at the final endpoint.
+The exact GDMRH literature provenance remains unverified.
+
+Correction: direct real-axis boundary transfer avoids Montel and
+global primitive/exponential construction. The old KGRH receiver
+and all default targets are preserved. The direct absolute von-Mangoldt
+comparison avoids the older combined-indicator summability conversion.
+This source is derived from the retained contracted candidate archive
+with explicit summability unfolding and explicit factorial/tactic imports.
+No local Lean/Lake/kernel run, CI state polling, explicit hashing,
+provider adoption, certification, or proof promotion.
