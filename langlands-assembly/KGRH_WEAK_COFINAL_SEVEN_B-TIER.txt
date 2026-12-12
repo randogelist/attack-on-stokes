@@ -1,0 +1,2611 @@
+KGRH   /   THE WEAK COFINAL FORM FOR ζ(7)
+One fixed quadratic prime average and the original factorial phases
+==================================================================
+Branch main   ·   B-Tier   ·   12 December 2026   ·   Revision 4
+Target KGRH_WEAK_COFINAL_SEVEN
+Parent KGRH_ARITHMETIC_IDENTITIES_B-TIER.txt, revision 4, AI-001–066
+
+REVISION 4   ·   FROM A FULL ROW TO ITS SUCCESSOR
+!!  At a full scale N, all denominators below N have been excluded.
+    Only the fraction in (AD) can end the chain. One interior label
+    R_7(N,M) at any M≥N² gives a constructive full r with N<r≤M.
+    At the known ζ(3) scales the separate one-label test (AG) is
+    equivalent to the weak seven target. BX-29–31.
+!!  The permutation criterion in BX-37 leaves at most four additional
+    candidates per gap between ζ(7) convergent denominators. BX-38.
+    Exactly 132,862 full scales occur in [2,2^158000], comprising
+    92,288 convergent denominators and 40,574 intermediates. NUM-08.
+    Every full seed up to the cap has a proved successor. NUM-07.
+!!  For all N, D_3(N)≥min(2^158000,ceil(N/1046)), with equality at
+    an explicit scale below the cap. The constant is optimal. BX-33.
+!   Across orders 7,5,3 there are 20,406 verified increasing triples.
+    The ternary shift in (X) has optimal universal leading factor 3/2
+    for a prescribed irrational target. See BX-32 and BX-35–36.
+    The open step is to continue beyond arbitrary cutoffs. The rank
+    bound has a fixed cap. No irrationality assumption entered the
+    count, and no strong KGRH continuation is claimed.
+
+REVISION 3   ·   THE ζ(3) ANCHOR AND THE UNBOUNDED SHIFT
+!!  At index n use the pair of consecutive ζ(3) convergents and the
+    shared integer labels in (Y). The coefficient u_n satisfies
+       KGRH_WEAK_COFINAL_SEVEN ⇔ sup_n |u_n|=∞.
+    More precisely, the limsup root rate is 0 for a rational target,
+    2^(1/8) for a nontrivial rational affine function of ζ(3), and
+    at least the golden ratio for a target independent of 1,ζ(3).
+!!  Unconditionally |u_n|>2^155984 for 235000≤n≤1280000.
+    This is a finite interval, even though its 1,045,001 coefficients
+    are bounded all at once by a single dual multiplier.
+!   A positive m with 47,493 decimal digits satisfies
+       ||m ζ(7)−ζ(3)|| < 10^(−47342).
+    NUM-05 constructs it, including an error enclosure. NUM-06 gives
+    a separate obstruction to small integer coefficients.
+    Two parameter choices give identical full integer witnesses.
+    No unbounded sequence of successful shifts has been proved.
+
+REVISION 2   ·   RESULTS FOR THE ACTUAL ζ(7) PHASE
+!!  Original Q(p)=p⁸(p−1), Abel residue after normalization by φ(L)
+      |M_L| < 2^(−40000)  for every 2≤L≤2^10000.
+      |M_L| < 2^(−7500)   for every 2≤L≤2^120000, including 10000!.
+    Each limit ranges over all primes in a fixed progression. BX-15–16.
+!!  Fixed quadratic test (B) proved for 1280≤n≤1028000 inclusive.
+    This follows from an explicit prime-sum bound and two independently
+    evaluated parameters of one integer identity. BX-11–13, NUM-03.
+!   A failed block forces a unique rational approximation. BX-12,14.
+!!  A fixed polynomial combination of the unrounded ternary recurrence
+    cannot beat its denominator by the small-linear-form argument.
+    BX-17–20 give a fixed-gap fractional-part test instead.
+
+These bounds are unconditional on paper with the indicated finite
+integer checks. They do not prove exact vanishing or cofinality.
+
+QUESTION
+Which part of KGRH is needed for the ζ(7) irrationality implication?
+What would a proof of that part have to estimate?
+
+ANSWER
+Write e(x)=exp(2πix), α=ζ(7), Q(x)=x⁸(x−1), χ₄(1)=1, χ₄(3)=−1
+on odd residues mod 4, and w(p)=2+χ₄(p) for odd primes. Then
+
+   liminf   | Σ_{X≤p<2X} w(p) e(α(p−1)²) | / (X/log X) = 0       (A)
+   X=2ⁿ→∞
+
+is equivalent to the weak cofinal KGRH target at k=3. This uses one
+fixed prime family and one frequency. No exponent of distribution,
+moving modulus, general RH assumption or zero-free half-plane is
+needed for the equivalence. There is also a version with Q(p)².
+The quadratic polynomial is an auxiliary test. It does not redefine
+Q, KGRHStrongCofinalSeven, or the strong parent WX-01.
+
+!!  The structural gain is that every rational phase gives a NONZERO
+    limit in (A), even if its denominator has large prime powers.
+    A fixed periodic weight with a linear polynomial cannot do this.
+    The quantitative test (B) below even has a fixed exponent.
+    These are reductions. Whether the limit at ζ(7) vanishes remains open.
+
+INDEX
+  BX-01  What strong KGRH supplies, and the exact weak target
+  BX-02  A single prime witness on each selected progression
+  BX-03  One fixed quadratic prime average, all rational denominators
+  BX-04  Integer approximations to ζ(7) and a finite decision (B)
+  BX-05  Prime cancellation on convergent blocks, with exponent
+  BX-06  A finite centered sum over primitive zeros without GRH
+  BX-07  Local truncation on a disk crossing Re s=1
+  BX-08  An exact two-value test on a shrinking real interval
+  BX-09  A simultaneous test for the full odd family
+  BX-10  Established weak slices and joint equidistribution
+  NUM-01 Integer certificate for the dyadic block n=25
+  NUM-02 Two certified factorial prime witnesses
+  LEAN   Candidate statement and direct proof from phase collapse
+  BX-11  Explicit quadratic estimate with a numerical constant
+  BX-12  A finite inverse test and a unique rational label
+  NUM-03 Height certificate through 2^155000
+  BX-13  The proven interval of 1,026,721 consecutive blocks
+  BX-14  Asymptotic exponent 20 and separation of failed blocks
+  BX-15  Complete local sums for the original degree-nine phase
+  BX-16  Actual Abel residue and discrepancy estimates
+  BX-17  The exact unrounded ternary recurrence
+  BX-18  One rational sequence with a 1/4 gap
+  BX-19  Denominator growth and minimal order nine
+  BX-20  Pointwise obstruction for fixed polynomial filters
+  NUM-04 Finite check of the fractional-part test
+  BX-21  One factorial multiplier and a rational distance ratio
+  BX-22  One finite grid covering every target on the circle
+  NUM-05 Explicit ζ(7) shift to ζ(3) at ternary index 315
+  BX-23  Integer anchor coefficients and the three growth regimes
+  BX-24  Lower bound on 1,045,001 consecutive coefficients
+  NUM-06 One multiplier for all factorials through 13079!
+  BX-25  Optimal universal ternary limsup threshold
+  BX-26  Exact rational offsets at consecutive indices
+  BX-27  Joint equidistribution of the scaled increments
+  BX-28  Extension to the full family of odd orders
+  BX-29  All convergent denominators and the unique terminal fraction
+  BX-30  Constructive continuation from one interior label
+  BX-31  Adjacent ranks and one factorial label on the ζ(3) anchor
+  NUM-07 Six continued-fraction prefixes per order through 2^158000
+  BX-32  A chain of 61,220 alternating full scales
+  BX-33  Sharp rank lower bound with cap 2^158000
+  BX-34  An upper bound from any rational approximation
+  BX-35  Full ternary permutations with sharp upper factor 3
+  BX-36  Sharp leading factor 3/2 for prescribed irrational targets
+  BX-37  Classification and sparsity of full scales
+  BX-38  At most four intermediate candidate scales per gap
+  NUM-08 Exhaustive count and rational verification
+  WX-01  The one missing ζ(7)-specific estimate for this target
+
+INPUTS AND EVIDENCE
+  AX-01   CRT, fixed-modulus PNT in progressions, Chebyshev's bound,
+          prime-power cyclotomic polynomials, elementary Gauss sums.
+  AX-02   Vinogradov–Hua equidistribution for a polynomial with
+          irrational leading coefficient along primes. Only used in
+          the branch where irrationality is a hypothesis. The proof
+          of (B) ⇒ irrationality does not use this theorem.
+  AX-03   Continued fractions, Vaughan's convolution identity, divisor
+          bounds, partial summation, elementary Weyl differencing.
+  AX-04   For the optional spectral route only, primitive Dirichlet
+          completions and Hadamard products, the classical unit-height
+          zero count, elementary Gauss sums, the
+          large-sieve zero-density estimate stated in BX-07, and
+          standard complex analysis. The estimates are specified below.
+  AX-05   Apéry on ζ(3) in BX-10 and §§11–13. For BX-10, Zudilin on
+          ζ(5), ζ(7), ζ(9), ζ(11), the Ball–Rivoal dimension theorem,
+          and the multidimensional Weyl criterion.
+  AX-06   For BX-15, the additive Weil bound for a degree-d polynomial
+          over a prime field with d prime to its characteristic.
+  AX-07   For BX-17–20, binomial congruences, ψ(n)∼n by PNT, and
+          the beta integral with the classical gamma ratio expansion.
+  AX-08   In §§14–18, elementary continued fractions including
+          Legendre's criterion, Dirichlet approximation, Bertrand's
+          postulate, and equidistribution of an irrational rotation.
+          Apéry supplies the unconditional ζ(3) anchor.
+  CX      None invoked. In particular no Dedekind RH, Dirichlet GRH,
+          KGRH or conjectural directional bound is assumed.
+  Evidence is on paper with separate finite integer calculations.
+  No Lean build, kernel check or formal certification is claimed.
+
+1   WHAT THE IMPLICATION ACTUALLY USES
+=======================================
+
+BX-01 | CLOSED ON PAPER | Weak cofinal KGRH | AX-01–02
+For L≥2 use P_L={p prime : p≡1 mod L}. Put, for Re s>1,
+
+   D_{α,L}(s)=φ(L) Σ_{p∈P_L} log(p) p^(−s) e(αQ(p)),
+   Z_{α,L}(s)=exp(φ(L) Σ_{p∈P_L} p^(−s) e(αQ(p))),
+   M_L(α)=lim_{δ↓0} δ D_{α,L}(1+δ).
+
+The canonical strong slice asks for a holomorphic zero-free extension
+of Z to Re s>1/2. Then −Z'/Z agrees with D and is regular at 1, so
+M_L=0. Only this residue conclusion is needed for the Abel route.
+
+For any real α the prime sum with log weights up to x, including φ(L),
+has the form Mx+o(x). For irrational α the additive filter for the
+progression changes only a lower coefficient of αQ, so AX-02 and
+partial summation give M=0. For α=a/b reduced, PNT in the fixed
+classes modulo lcm(L,b) gives the finite residue-class average M.
+If b|L all terms have phase 1 and M=1. Partial summation gives the
+displayed Abel limit M: integrate (1+δ)δ(Mx+o(x))x^(−2−δ) from 1
+to infinity, splitting at a fixed large cutoff before taking δ↓0.
+
+Thus the following are equivalent for this real α.
+
+   (i)    α is irrational.
+   (ii)   For every J≥2 there exists j≥J with M_{j!}(α)=0.
+   (iii)  For every J≥2 there exists j≥J with |M_{j!}(α)|≤1/2.
+
+Indeed rationality makes M_{j!}=1 for every j≥max(2,b). Any fixed
+threshold strictly between 0 and 1 works. For α=ζ(7), (ii) is
+KGRH_WEAK_COFINAL_SEVEN. Strong cofinal KGRH implies (ii). There is
+no converse to strong continuation established here.
+
+BX-02 | CLOSED ON PAPER | One prime per selected level | AX-01
+Define W(α) by
+
+   ∀J≥2 ∃j≥J ∃p prime,   p≡1 mod j!   and   e(αQ(p))≠1.
+
+If α=a/b and j≥b, then b|j!|p−1|Q(p). This contradicts W. Conversely
+if α is irrational then every prime p has nontrivial phase because
+Q(p) is a positive integer. Dirichlet gives primes on each progression.
+The implication W ⇒ irrationality uses only the divisibility argument.
+
+Equivalently, on cofinally many such L the absolutely convergent defect
+
+   Re(D_{0,L}(2)−D_{α,L}(2))
+     = 2φ(L) Σ_{p∈P_L} log(p) p^(−2) sin²(παQ(p))
+
+is positive. One positive summand suffices. No lower bound uniform in L
+is needed. At a fixed even L the defect vanishes exactly when Lα∈ℤ.
+Indeed gcd_{p∈P_L} Q(p)=L. For each prime ℓ|L, choose p≡1+L mod ℓL
+by Dirichlet, giving v_ℓ(Q(p))=v_ℓ(L). For odd ℓ∤L choose p≡2 mod ℓ
+and p≡1 mod L, again in a reduced class, so ℓ∤Q(p). These cover all
+primes. A gcd of an infinite set is already attained by a finite subset,
+so Bézout proves the claim. This fixed-L assertion does not exclude
+rational denominators which fail to divide L.
+
+2   ONE FIXED PRIME AVERAGE
+============================
+
+BX-03 | CLOSED ON PAPER | !! A quadratic test without moving moduli
+Dependencies AX-01–02, BX-01. Use either H(x)=x−1 or H(x)=Q(x).
+Define
+   T_H(α;X)=Σ_{X≤p<2X, p odd} (2+χ₄(p)) e(α H(p)²),
+   m_H(α)=lim_{X→∞} (log X/X) T_H(α;X).
+
+The limit exists for every real α, and m_H(α)=0 iff α is irrational.
+For irrational α, use χ₄(p)=−i e(p/4) for odd p, then AX-02 twice.
+The extra linear term leaves the leading irrational coefficient intact.
+For rational α=a/b reduced, let B=lcm(4,b). Fixed-modulus PNT gives
+
+   m_H(a/b)=φ(B)^(−1) Σ_{x∈(ℤ/Bℤ)*} (2+χ₄(x)) e(a H(x)²/b).
+
+CRT factors this into local averages. At each ℓ^v exactly dividing b,
+the local numerator is a times a unit modulo ℓ^v. Only the 2-factor
+carries the weight. We prove that no factor vanishes.
+
+Odd prime ℓ. Let F(T)=Σ_{x units mod ℓ^v} T^{[H(x)²]_{ℓ^v}}, where
+brackets give the least nonnegative residue. If F vanished at a primitive
+ℓ^v-th root of unity it would be divisible over ℚ by
+   Φ_{ℓ^v}(T)=Σ_{j=0}^{ℓ−1} T^{jℓ^{v−1}}.
+The quotient would have degree <ℓ^{v−1}. In particular the coefficients
+at all jℓ^{v−1} would coincide. The constant coefficient is positive
+since H(1)=0. For even v, ℓ^{v−1} has odd valuation, so is missing.
+For odd v choose a nonsquare j mod ℓ. A square with valuation v−1 has
+square leading unit, so jℓ^{v−1} is missing, including when v=1.
+This contradiction proves local nonvanishing.
+
+At 2 write x=1+2t, H(x)=2u. Then u=t or u=t(1+2t)⁸. Each map t↦u
+permutes residues modulo every 2^h. It is the identity modulo 2 and
+its derivative is odd, so the two lifts at each stage map to distinct
+lifts. In either case χ₄(x)=(−1)^u. Write v=v₂(b). For v≤2 the local
+factor equals 2. For v=3 the phase is (−1)^u, giving factor 1.
+For v≥4 put N=2^{v−2} and let A be the odd local numerator. Write
+
+   G=N^(−1)Σ_{u mod N} e(Au²/N).
+
+The normalized squared magnitude is 2/N. Indeed, expand |G|² with
+difference h. The inner sum vanishes unless N|2h, and for h=0,N/2
+the residual phase is 1. Completing the square by translation N/4
+gives N^(−1)Σ (−1)^u e(Au²/N)=e(−AN/16)G. The weighted local factor
+is therefore (2+e(−AN/16))G≠0. The cases v<2 use modulus 4 throughout.
+
+This proves (A) and the version with Q². In particular the two prime
+averages have the same vanishing criterion, not necessarily equal values.
+The 2-adic correction is essential for this choice of unweighted phase:
+at α=1/8 the unweighted average vanishes for both H. Weighting gives 1.
+
+Minimal degree within a fixed class of tests. For any one fixed
+periodic weight of period m and any nonconstant integer linear
+polynomial cx+d, choose an odd prime ℓ∤mc. At α=1/ℓ² the rational
+average factors, and the factor Σ_{x units mod ℓ²} e(cx/ℓ²) is zero
+by summing over the ℓ lifts of each unit mod ℓ. Degree 1 therefore
+cannot yield the stated criterion in that class. Degree 0 cannot
+distinguish an irrational phase from a rational phase by vanishing.
+
+Abel interpretation. The weighted prime logarithmic derivative
+   D_H(s)=Σ_{p odd} w(p) log(p) p^(−s) e(αH(p)²)
+has lim_{δ↓0}δD_H(1+δ)=m_H(α) by partial summation. Consequently the
+vanishing of ONE such residue for H=x−1 gives every weak cofinal slice
+in BX-01, via irrationality. This is a logical equivalence of endpoints,
+not an analytic continuation of one function by the other.
+
+3   AN EXPLICIT FINITE INEQUALITY
+=================================
+
+BX-04 | CLOSED ON PAPER | Integer center for ζ(7) | AI-031
+For N≥1, a∈{1,2} set
+   T_m=Σ_{i=m}^N binom(N,i) a^i,
+   P=64 Σ_{m=1}^N (−1)^{m−1} floor(T_m/m⁷),
+   W=63(1+a)^N,    E=64(N+1).
+Then |ζ(7)−P/W|<E/W. To see this, integrate with probability measure
+(−log x)^6 dx/720 on (0,1). Its (m−1)-th moment is 1/m⁷, so the
+integral of 1/(1+x) equals (63/64)ζ(7) by the alternating series.
+Use the polynomial identity
+   ((1+a)^N−(1−ax)^N)/(1+x)=Σ_{m=1}^N(−1)^{m−1}T_m x^{m−1}.
+The omitted integral has magnitude ≤1 since |1−ax|≤1. Flooring
+costs <N before multiplying by 64. This proves the claimed enclosure.
+
+Fix n≥2, X=2ⁿ and take (N,a)=(12n,2). Then 4X^12 E<W, by checking
+n=1 and noting that 3^12/2^12 exceeds the successive ratio of E.
+In particular for X≤p<2X the error in α(p−1)² is <X^(−10).
+Define the exact finite algebraic number
+   S_n=Σ_{X≤p<2X} (2+χ₄(p)) e( [P(p−1)²]_W / W ).
+
+The following is equivalent to KGRH_WEAK_COFINAL_SEVEN:
+   for arbitrarily large n,    (4n)^40 |S_n|^40 < X^39.             (B)
+
+This test has no unknown real input. |S_n|^40=(S_n conjugate(S_n))^20
+is a real cyclotomic number, so strict comparison is decidable, including
+equality, by exact algebraic arithmetic. NUM-01 uses just integers for
+a sufficient bound. The replacement of the true sum by S_n costs at most
+6π X^(−9). If α were rational, BX-03 would give
+   S_n=(m_{x−1}(α)+o(1)) X/log X,     m_{x−1}(α)≠0,
+so (B) would eventually fail. In the converse direction BX-05 supplies
+a power saving along unbounded blocks assuming α irrational.
+
+BX-05 | CLOSED ON PAPER | Quantitative converse to (B) | AX-03
+Let α be irrational. For any sufficiently large convergent a/m of α
+choose the dyadic X with X≤m<2X. We show for every interval I⊂[X,2X)
+and every real β that
+   Σ_{v∈I} Λ(v)e(α(v−1)²+βv) ≪_ε X^(1−1/32+ε).                  (C)
+The implied constant can be taken uniform in the convergent and β.
+This is a conditional branch of the equivalence, not an assertion
+that ζ(7) has infinitely many convergents.
+
+For |α−a/m|≤1/m², (a,m)=1, the spacing estimate is
+   Σ_{1≤t≤R} min(H, ||αt||^(−1)) ≪ (R/m+1)(H+m log(2m)).
+Here || || denotes distance to the nearest integer and the summand at
+distance zero is H. On any interval of length ≤m/2, distinct phases
+are separated by at least 1/(2m). Order by distance from zero and sum.
+
+Set U=floor(X^(1/4)). Split μ and Λ at U, with subscripts 1 for ≤U
+and 2 for >U. Use Dirichlet convolution and the constant function 1:
+   Λ=Λ₁+μ₁*log−μ₁*Λ₁*1+μ₂*(Λ₂*1).
+This follows from μ*log=Λ and log=Λ*1. The first term vanishes on I.
+In the third term group μ₁*Λ₁ into u≤U², with coefficient ≤log u in
+absolute value. If u>U its partner is ≫X/U². Thus the remaining sums
+either have one short factor u≤U or two factors ≫U. Coefficients in
+the latter sums are bounded by 1+log(2X).
+
+Short factor. Let H=X/u. For an inner sum V over any allowed interval,
+one difference in the second variable has slope 2αu²h. The geometric
+series estimate, extending the frequencies to all integers, gives
+   |V/H|² ≪ 1/H + H^(−2)Σ_{t≤C u²H} min(H,||αt||^(−1))
+           ≪ (1+u³) log(2X)/X ≪ X^(−1/4) log(2X).
+This also treats the log weight by partial summation. Summing X/u
+over u≤U costs only a logarithm relative to X.
+
+Two long factors. On dyadic rectangles of sides M,N≫U and MN≍X,
+divide out logarithmic weights. For |a_r|,|b_s|≤1 let
+   S=Σ a_r b_s 1_I(rs) e(f(rs)),   f(v)=α(v−1)²+βv.
+Cauchy–Schwarz first removes one weight and then the other. Explicitly
+the normalized fourth power is bounded up to constants by
+   (MN)^(−2) Σ_{s,s'} |Σ_r F(r,s) conjugate(F(r,s'))|²,
+where F includes the product restriction and phase. Expand, group by
+one shift in r and one in s, and square using Cauchy–Schwarz over the
+shifts and the r base. The added s difference leaves a linear phase in
+r of slope 4αh k₁ k₂. For fixed shifts and s, the available r form an
+interval, an intersection of the translated interval restrictions.
+Zero shifts cost O(1/M+1/N). The nonzero absolute products have
+multiplicity O_ε(X^ε) by the fixed-order divisor bound. Consequently
+   |S/(MN)|⁸ ≪_ε X^ε [1/M+1/N+
+        (MN)^(−2) Σ_{t≤C MN²} min(M,||αt||^(−1))]
+      ≪_ε X^ε [1/M+1/N+1/m+log(2m)/M+m log(2m)/(MN)²].
+The negligible 1/(MN²) term is absorbed. This proves (C) after taking
+eighth roots, summing logarithmically many rectangles and adjusting ε.
+
+Higher prime powers contribute O(√X log² X). Partial summation removes
+log p, and χ₄(p)=−i e(p/4) on odd primes. Thus (C) with β=0 and 1/4
+gives |T_{x−1}(α;X)| ≪_ε X^(1−1/32+ε). Choose ε<1/32−1/40.
+The strict saving absorbs 4n and the error in BX-04, giving (B) for
+all sufficiently large convergent blocks. There are arbitrarily large
+such blocks if α is irrational. The rational direction required no
+minor-arc estimate at all.
+
+4   THE SAME QUESTION IN TERMS OF DIRICHLET ZEROS
+=================================================
+
+This section is optional for (A) and (B). It gives an independent way
+to formulate the missing bound. We use the actual complex zeros with
+multiplicity. Their real parts are not set to 1/2. All limits in q are
+over increasing odd primes. The real-interval test (D) has an absolute
+gap independent of the unknown denominator in the rational case.
+
+BX-06 | CLOSED ON PAPER | Centered primitive formula | AX-01, AX-04
+Fix H(x)=x−1 and consider any noninteger α. For each q choose α_q=a_q/q
+with |α_q−α|≤1/q. For ζ(7), use BX-04 with n=ceil(log₂ q) and round
+qP/W to the nearest integer, breaking ties down. This has the required
+accuracy. Since 1<ζ(7)<2, q∤a_q eventually even under rationality.
+Finitely many exceptional q are immaterial. Put f(x)=(x−1)² and
+
+   g(x)=e(a_q f(x)/q),   b_ψ=(q−1)^(−1)Σ_{x mod q, x≠0} g(x) conj ψ(x).
+
+For η principal mod 4 put c_η=2 and for η=χ₄ put c_η=1. The characters
+χ=ηψ run over all characters mod 4q. Write χ* for the inducing primitive
+character and ρ for its nontrivial zeros, counted with multiplicity.
+Define the centered kernel K(s,ρ)=1/(s−ρ)−1/(2−ρ) and the two sums
+
+   R_q(s)=Σ_{η,ψ} c_η b_ψ Σ_ρ K(s,ρ),
+   R_q^fin(s)=Σ_{η,ψ} c_η b_ψ Σ_{|Im ρ|≤q} K(s,ρ).
+
+Sum over the primitive zeros attached to the indicated character only.
+At a fixed modulus, two different characters have different primitive
+inducers. Fourier inversion gives Σ b_ψ ψ(x)=g(x) on units, Σ|b_ψ|²=1
+and Σ|b_ψ|≤√(q−1). In particular Σb_ψ=1 and Σb_ψ ψ(−1)=g(−1).
+
+A useful elementary bound is max_ψ|b_ψ|≪q^(−1/4). Expand the unnormalized
+square and put x=ty. Up to the factor conj ψ(t), the inner sum over
+y≠0 has phase a_q[(t²−1)y²−2(t−1)y]/q. For t≠±1 the complete quadratic
+sum has magnitude √q by differencing, and omitting y=0 costs one.
+The two exceptions together cost O(q). Thus the square is O(q^(3/2)).
+For ψ principal the ordinary quadratic sum gives b_ψ₀=O(q^(−1/2)).
+No hybrid Weil bound is needed for this degree.
+
+On Re s>1 write D_q(s)=Σ_{p odd} w(p) log(p) p^(−s) g(p). Then
+
+   D_q(s)=r_q/(s−1) − R_q(s) + B_q(s),       r_q=2 b_ψ₀,
+
+where B_q is holomorphic on Re s>1/2 and bounded uniformly in q on
+each compact there. We give details because a termwise absolute sum
+of corrections over all characters could lose a factor √q.
+
+(i) Let a_χ=c_η b_ψ. Expanding Euler products gives
+   D_q=−Σ a_χ L'/L(s,χ)+H_q(s).
+Here H_q adds back p=q and subtracts the character prime powers with
+exponent ≥2. The recombined coefficients at a unit p^h are
+(2+χ₄(p^h))g(p^h), of modulus ≤3. Thus H_q is bounded on these compacts.
+For J_χ=L(s,χ)/L(s,χ*) put I_q=Σ a_χ J'_χ/J_χ. This accounts only
+for missing Euler factors. At 2 only principal η contributes, and
+the sum over ψ recombines to g(2^h). At q only principal ψ contributes,
+with total coefficient bounded by 3|b_ψ₀|. Geometric sums at 2 and q
+give the same compact bound.
+
+(ii) For primitive conductor C, parity ε and δ indicating the trivial
+primitive character, the entire completion is
+   [s(s−1)]^δ (C/π)^((s+ε)/2) Γ((s+ε)/2) L(s,χ*).
+The order-one Hadamard product, logarithmically differentiated at s
+and at 2, cancels the conductor term and the constant. Subtracting gives
+   L'/L(s,χ*)−L'/L(2,χ*)=Σ_ρ K(s,ρ)−G_ε(s)
+                         −δ[(1/s−1/2)+(1/(s−1)−1)],
+where G_ε(s) is half the digamma difference at (s+ε)/2 and (2+ε)/2.
+For each fixed η the sums of b_ψ over a parity are (1±g(−1))/2.
+Thus G_q=Σ a_χ G_ε is uniformly bounded on the same compacts. Combining,
+   B_q(s)=D_q(2)−r_q+G_q(s)+r_q(1/s−1/2)
+          +H_q(s)−H_q(2)−I_q(s)+I_q(2).
+This proves the formula including its signs. The centered series is
+normally convergent away from poles by the standard uniform unit-height
+zero count O(log(C(2+|t|))) for each primitive character. In particular
+on |s−1|≤1/100 the |Im ρ|>q tail costs O(log q/√q) after summing the
+weights, since K=O(|Im ρ|^(−2)) there.
+
+A direct consequence, requiring no zero-density theorem, is
+   −δ_q R_q^fin(1+δ_q) → m_{x−1}(α),    δ_q=1/√log q.
+Indeed the difference between δ_q D_q and δ_q D_H at 1+δ_q costs
+O(q^(−δ_q/2)). Split at √q and use min(2,2πp²/q) and Chebyshev.
+The pole contributes r_q→0 and the bounded corrections cost O(δ_q).
+This already gives a finite-zero formulation whose limit vanishes
+exactly in the irrational case.
+
+BX-07 | CLOSED ON PAPER | Prime truncation across 1 | BX-05–06, AX-04
+Here and below use the following classical large-sieve zero-density
+theorem for primitive Dirichlet L-functions, in its fixed-height form:
+   Σ_{m≤Q} Σ_{χ mod m}^* N_χ(σ,2)
+      ≪ Q^{6(1−σ)/(2−σ)} (log(2Q))^C,       1/2≤σ<1,
+where zeros have real part ≥σ and |Im ρ|≤2. The standard Montgomery
+density theorem with Q²T in place of Q² implies this bound at T=2.
+Any bound O(Q^θ) with θ<1/8 at a fixed σ sufficiently close to 1
+suffices. This is a literature input, not a zero-location conjecture.
+
+Temporarily omit from R_q^fin those zeros with Re ρ>63/64 and
+|Im ρ|≤1, and denote the result by R_q^flat. By the density theorem at
+Q=4q the number omitted is O(q^(6/65) log^C q)=O(q^(1/8)). Thus their
+total absolute coefficient is O(q^(−1/8)). The retained sum is analytic
+on |s−1|≤1/128 and bounded there by O(√q log q). Indeed, retained low
+zeros are a fixed distance away, high ones use the centered kernel,
+and Σ|a_χ|≤3√q. Put V_q=−R_q^flat+B_q.
+
+Claim. For fixed 0<λ≤1 write
+   P_{q,λ}(s)=Σ_{p odd, p≤q^λ} w(p)log(p) p^(−s)g(p).
+For every fixed 1/2<λ≤1 there are constants h,c>0 depending only
+on λ such that for every sufficiently large q
+   V_q(s)=P_{q,λ}(s)+O(q^(−c))   on |s−1|≤h.                     (4.1)
+If α is irrational the same conclusion holds for any fixed λ>0 in
+this range on an unbounded subsequence of q. We prove both assertions.
+
+First record the fixed-margin version of (C). For fixed 0<τ<1, if
+   X^τ≤m≤X^(2−τ),     |γ−a/m|≤2/m²,     gcd(a,m)=1,
+then for some κ(τ)>0 and every I⊂[X,2X),
+   |Σ_{p∈I, p odd} w(p) log(p) e(γ(p−1)²)| ≪_τ X^(1−κ(τ)).
+Use intervals of length ≤m/4 for spacing, and U=floor(X^(τ/8)) in
+BX-05. For a short factor u the squared normalized bound, up to logs,
+is O(1/H+u²/m+u²/H+m/H²), H=X/u. All terms save a fixed power.
+For long factors use the final bracket in BX-05 with M,N≫U. All its
+terms save a fixed power as well. This argument allows composite m.
+
+Fix R=1/512 and then a constant K>1000/R. For q^λ≤p≤q^K the estimate
+applies with a common fixed margin on every intersecting dyadic block:
+for λ>1/2 take γ=α_q and m=q. For irrational α and general λ take a
+convergent a/m of α and a prime q∈[m^A,2m^A] for A=3+1/λ.
+Such a prime exists by Bertrand. Then |α_q−a/m|≤2/m², and log m/log X
+stays in a compact subinterval of (0,2) on all those blocks. Constant
+factors at the endpoints are absorbed by decreasing τ. Hence partial
+summation gives error O(q^(−c₀)) on Re s=1+a₀, |Im s|≤R from the range
+q^λ<p≤q^K, for some c₀>0 independent of small fixed a₀>0. The remaining
+tail costs O_{a₀}(q^(−Ka₀)) by Chebyshev.
+
+Choose a₀<R/10 so small that Ka₀<min(c₀,1/8). On the vertical diameter
+of the left half-disk of radius R centered at 1+a₀, BX-06 gives
+   |V_q−P_{q,λ}| ≪_{a₀} q^(−Ka₀).
+Indeed, the omitted zeros cost O_{a₀}(q^(−1/8)), the pole O_{a₀}(q^(−1/2))
+and the high tail O(log q/√q). On the curved edge the crude bound is
+O(q), by the retained sum estimate and Chebyshev for P_{q,λ}.
+At |s−1|≤a₀/2 the harmonic measure of this edge is ≤10a₀/R. To see it,
+use polar coordinates about 1+a₀ measured from one end of the diameter.
+The harmonic extension of edge data 1 and diameter data 0 is
+   (4/π) Σ_{k≥1 odd} (r/R)^k sin(kθ)/k,
+and here r≤3a₀/2. Decrease a₀ if necessary so the edge measure is <1/2.
+The two-constants inequality for log|V_q−P_{q,λ}| now has exponent
+at most −Ka₀/2+10a₀/R<0. This proves (4.1) with h=a₀/2.
+The order of choices K, then the prime-sum saving, then a₀ matters.
+
+BX-08 | CLOSED ON PAPER | !! A universal real-interval gap | BX-03,06–07
+Put ρ_q=1/√log q, N_q=ρ_q log q=√log q, and define the single scalar
+   J_q=(1/N_q) ∫₀¹ log(1+|R_q^fin(1−ρ_q x)|) dx.
+The integral is understood almost everywhere, allowing isolated
+logarithmic singularities. For the quadratic test and noninteger α,
+
+   α irrational   ⇒   liminf_q J_q=0,
+   α rational     ⇒   lim_q J_q=1/4.                               (D)
+
+Consequently liminf J_q<1/8, or any other fixed threshold in (0,1/4),
+suffices and is necessary for the weak cofinal ζ(7) target. These
+constants refer to this auxiliary degree-two average and its weights.
+
+First replace R_q^fin by R_q^flat. For each omitted zero,
+   ∫₀¹ |K(1−ρ_q x,ρ)|^(3/4) dx ≪ 1+ρ_q^(−3/4)
+uniformly in ρ, since sup_z ∫₀¹ |x−z|^(−3/4) dx<∞. By subadditivity
+the integral of the 3/4 power of the omitted sum is
+   O((1+ρ_q^(−3/4)) q^(1/8−3/16))=o(1).
+Use |log(1+|u|)−log(1+|v|)|≤log(1+|u−v|)≪|u−v|^(3/4).
+Thus replacing one sum by the other changes even the unscaled integral
+by o(1). No lower bound on the distance to an exceptional zero is used.
+
+If α is irrational, fix any small λ>0 and use (4.1) on its subsequence.
+By Chebyshev,
+   |P_{q,λ}(1−ρ_q x)| ≪ (log q) exp(λN_q x),     0≤x≤1.
+The bounded B_q and (4.1) give liminf J_q≤λ/2. Let λ↓0. Subsequences
+may depend on λ. Nonnegativity proves the first assertion.
+
+If α is rational, m=m_{x−1}(α)≠0 by BX-03. The exact fixed rational
+prime series D_H(s) has a meromorphic germ at 1 with residue m.
+Indeed expand its periodic weight in Dirichlet characters on the units
+modulo lcm(4,b), add the finitely many missing primes and remove prime
+powers as in BX-06. Fixed Dirichlet L-functions have no zeros at 1,
+and the principal term gives this residue. Define
+   F_q(s)=r_q+(s−1)(V_q(s)−D_H(s)),
+   G_q(z)=exp(N_q z/2) F_q(1+ρ_q z).
+Then G_q is analytic on |z|≤4 for large q, with G_q(0)=r_q−m→−m.
+
+We verify sup_{|z|≤4} log|G_q(z)|=o(N_q). For Re z≤0, (4.1) at any
+fixed λ>1/2 gives an upper bound
+   (λ−1/2) N_q |Re z| + O_λ(log log q)
+using the same Chebyshev estimate and boundedness of (s−1)D_H(s).
+Let λ↓1/2 after taking the limsup. For 0≤Re(s−1)≤1/log q the crude
+truncation bound is O(log q) before taking logarithms. For
+u=Re(s−1)≥1/log q in this scaled disk, use the original prime series:
+   |D_q(s)−D_H(s)| ≪ (1+1/u) q^(−u/2)
+by splitting at √q. The pole cancels in F_q. The discarded zero
+correction is O(q^(−1/8)(1+1/u)) and the high tail O(log q/√q).
+Multiplication by exp(N_q z/2) has modulus q^(u/2)≤exp(2N_q).
+These bounds prove the asserted upper estimate. The value at zero
+gives the matching lower bound on the supremum at scale N_q.
+
+For clarity, transfer this bound to the real segment without assuming
+nonvanishing there. Jensen's formula on a radius between 3 and 4 shows
+that the number of zeros of G_q in |z|<2, with multiplicity, is o(N_q).
+Divide by the disk-radius-2 Blaschke factors for just these zeros.
+Each factor has modulus 1 on the boundary and ≤1 at the origin. The
+quotient is zero-free in the disk and log of its modulus is harmonic,
+bounded above by o(N_q), with value at zero bounded below. Harnack
+applied to the upper bound minus this harmonic function gives a uniform
+o(N_q) bound in absolute value on |z|≤1. For each zero a the integral
+over 0≤x≤1 of −log|2(−x−a)/(4+conj(a)x)| is uniformly bounded, by
+integrability of the logarithm on an interval. Summing the factors
+proves ∫₀¹ |log|G_q(−x)|| dx=o(N_q). Hence
+   log|F_q(1−ρ_q x)|/N_q → x/2   in L¹[0,1].
+
+Finally |F_q|≪1+|R_q^flat| there, since (s−1)D_H(s) is bounded.
+This gives a lower limit ≥1/4 for J_q. Truncation (4.1) for every
+fixed λ>1/2 gives the upper limit ≤λ/2. Let λ↓1/2. Restoring the
+omitted zeros proves (D). The argument uses real parts on both sides
+of 1 and does not infer a zero-free continuation of the ζ(7) series.
+
+5   THE WHOLE ODD FAMILY
+=========================
+
+BX-09 | CLOSED ON PAPER | One simultaneous finite test at each precision
+Dependencies BX-01–04. For k≥1 write s_k=2k+1, α_k=ζ(s_k) and
+Q_k(p)=p^{3k−1}(p−1). The argument of BX-01–02 works verbatim with
+these inputs. In BX-03 the same quadratic H=x−1 works for every k.
+The proof also covers H=Q_k, since t↦t(1+2t)^{3k−1} is the identity
+mod 2 with odd derivative. No joint independence of the α_k is needed.
+
+For the integer center in BX-04 replace 7 by s_k, 64 by 2^{s_k−1},
+63 by 2^{s_k−1}−1 and the measure by (−log x)^{s_k−1} dx/(s_k−1)!.
+Use the same N=12n, a=2. The ratio 2^{s_k−1}/(2^{s_k−1}−1)≤4/3
+preserves the error bound 4X^12 E<W for n≥2. Write S_{k,n} for
+the resulting finite weighted quadratic sum. Then
+
+   KGRH_WEAK_COFINAL for every k
+   ⇔  ∀H≥2 integer  ∃n≥H,  X=2ⁿ,
+            H n |S_{k,n}| < X     for every 1≤k≤H.               (E)
+
+If all α_k are irrational, BX-03 gives n|S_{k,n}|/X→0 separately
+for each k. For a finite list choose n beyond the largest cutoff.
+If any α_k is rational, then n|S_{k,n}|/X tends to the strictly
+positive |m_{x−1}(α_k)|/log 2, ruling out (E) for all sufficiently
+large H≥k. This is a common prime block with a precision chosen first.
+No simultaneous power saving at all k is deduced from separate
+continued-fraction subsequences. The all-odd application is a schema
+for the wider project and does not change the active k=3 register.
+
+BX-10 | CLOSED ON PAPER | ! Unconditional weak slices | BX-01,03,09, AX-05
+Put m_k=m_{x−1}(ζ(2k+1)). Applying the equivalences to established
+irrationality results gives genuine unconditional instances:
+
+   m₁=0,                         by Apéry,
+   m₂ m₃ m₄ m₅=0,                by Zudilin,
+   infinitely many m_k=0,        by Ball–Rivoal.
+
+Thus the weak cofinal statement holds at k=1 and at least once among
+k=2,3,4,5. The product identity does not isolate k=3.
+
+There is also a joint statement. Put
+   r_K=dim_ℚ span_ℚ{1,ζ(3),ζ(5),…,ζ(2K+1)}−1.
+Select r_K of these zeta values so that together with 1 they form a
+basis. Let v be their vector. For every nonzero h∈ℤ^{r_K}, h·v is
+irrational, hence BX-03 applied to h·v gives vanishing of the weighted
+Fourier coefficient of (p−1)²v at h. Since the total weight is
+asymptotic to 2X/log X on [X,2X), Weyl's criterion gives convergence
+of the normalized weighted empirical measures on the r_K-dimensional
+torus to Haar measure. Conversely a rational relation with 1 gives
+a nonvanishing coefficient by BX-03. Thus the largest possible size
+of such a joint subfamily is exactly r_K. Ball–Rivoal gives
+   r_K ≥ (1/(1+log 2)−o(1)) log K.
+This proves an unbounded family of joint weak results with a common
+quadratic polynomial. It neither prescribes the selected indices nor
+asserts linear independence of the whole odd family. The individual
+weak target (E) requires only the separate coordinate tests.
+
+Literature inputs for these examples
+  R. Apéry, Irrationalité de ζ(2) et ζ(3), Astérisque 61 (1979).
+  W. Zudilin, One of the numbers ζ(5), ζ(7), ζ(9), ζ(11) is irrational,
+    Russian Mathematical Surveys 56 (2001).
+  K. Ball and T. Rivoal, Irrationalité d’une infinité de valeurs de la
+    fonction zêta aux entiers impairs, Inventiones Mathematicae 146 (2001).
+
+6   FINITE EVIDENCE AND HOW TO REPRODUCE IT
+============================================
+
+NUM-01 | VERIFIED INTEGER CALCULATION | The actual test (B) at n=25
+Take X=33,554,432, N=300, a=2. There are 1,894,120 primes in
+[X,2X). Use V=64, r=[P(p−1)²]_W, and round Vr/W to the nearest
+integer modulo V, ties up. Accumulate weight 2+χ₄(p) in its bin c_j.
+
+   C=Σ c_j=3,787,816,     A=V Σ c_j²−C²=682,037,824.
+
+The rounded sum equals Σ(c_j−C/V)e(j/V), whose modulus is at most
+√A by Cauchy–Schwarz. The angular rounding error costs at most πC/V.
+Since π<22/7,
+   |S_25| ≤ floor(√A)+1+ceil(22C/(7V)) = 212,125.
+The integer comparison (4·25·212125)^40 < (2^25)^39 holds.
+This verifies a single finite block. Infinitely many are needed.
+
+NUM-02 | VERIFIED INTEGER CALCULATION | Two prime witnesses for W
+For each row put p=c·j!+1 and Q=p⁸(p−1). The final column is the
+common floor at the lower and upper endpoints after multiplying
+the fractional-part enclosure by 10^16.
+
+   j       c      digits(p)   base g   bound B   floor
+   450     413      1003        467       19     1352334758489395
+   1000   3556      2572       1009       29     4345484693208090
+
+Primality. Put F=Π_{ℓ prime ≤B} ℓ^{v_ℓ(p−1)}. For both rows F²>p,
+g^(p−1)≡1 mod p, and gcd(g^((p−1)/ℓ)−1,p)=1 for every listed ℓ.
+For every prime divisor r of p, the order of g mod r therefore contains
+each full prime power in F. Thus r≥F+1>√p and p must be prime. No
+primality assumption on a probable prime is used.
+
+Phase. With BX-04, set R=[QP]_W. Both endpoints (R±QE)/W lie strictly
+between 0 and 1 and have the indicated common floor at scale 10^16.
+The two pairs (N,a)=(50000,2),(80000,1) give the same result. These
+are two parameter choices of the same identity. In particular
+
+   0.4345484693208090 < {ζ(7)Q(3556·1000!+1)} < 0.4345484693208091.
+
+Since j! divides 1000! for every j≤1000, the second row alone supplies
+a prime witness at each level 2≤j≤1000. These witnesses concern the
+original degree-nine phase. They do not prove cofinality or improve
+the denominator range of AI-032–033 by themselves.
+
+Reproduction in integer arithmetic (Python notation)
+----------------------------------------------------
+The checks use modular powers and integer divisions only. The table
+above was evaluated with accelerated modular exponentiation. The
+following version gives the same checks with standard integer operations.
+
+from math import factorial, gcd, isqrt
+
+def center(N, a):
+    t = (1+a)**N
+    W = 63*t
+    term, total = 1, 0
+    for m in range(1, N+1):
+        t -= term
+        term = term*a*(N-m+1)//m
+        total += (1 if m % 2 else -1)*(t//m**7)
+    assert t == term == a**N
+    return 64*total, W, 64*(N+1)
+
+def block():
+    n, V = 25, 64
+    X = 2**n
+    P, W, E = center(12*n, 2)
+    assert 4*X**12*E < W
+    sieve = bytearray([1])*(2*X)
+    sieve[:2] = bytes(2)
+    for t in range(2, isqrt(2*X-1)+1):
+        if sieve[t]:
+            sieve[t*t::t] = bytes(1+(2*X-1-t*t)//t)
+    c = [0]*V
+    count = 0
+    for p in range(X+1, 2*X, 2):
+        if sieve[p]:
+            count += 1
+            r = P*(p-1)**2 % W
+            j = ((2*V*r+W)//(2*W)) % V
+            c[j] += 3 if p % 4 == 1 else 1
+    C = sum(c)
+    A = V*sum(z*z for z in c)-C*C
+    bound = isqrt(A)+1+(22*C+7*V-1)//(7*V)
+    assert (count,C,A,bound) == (1894120,3787816,682037824,212125)
+    assert (4*n*bound)**40 < X**39
+
+def factorial_witnesses():
+    centers = [center(50000,2), center(80000,1)]
+    for j,c,g,B,h in [(450,413,467,19,1352334758489395),
+                       (1000,3556,1009,29,4345484693208090)]:
+        p = c*factorial(j)+1
+        assert pow(g,p-1,p) == 1
+        F = 1
+        for ell in range(2,B+1):
+            if any(ell % d == 0 for d in range(2,isqrt(ell)+1)):
+                continue
+            t = p-1
+            while t % ell == 0:
+                t //= ell
+                F *= ell
+            assert gcd(pow(g,(p-1)//ell,p)-1,p) == 1
+        assert (p-1) % F == 0 and F*F > p
+        Q = p**8*(p-1)
+        for P,W,E in centers:
+            R = Q*P % W
+            assert 0 < R-Q*E < R+Q*E < W
+            assert 10**16*(R-Q*E)//W == 10**16*(R+Q*E)//W == h
+
+block()
+factorial_witnesses()
+
+7   CONNECTION WITH THE EXISTING LEAN SPINE
+============================================
+
+LEAN | PREPARED ONLY | Direct consumer of a prime witness
+Repository randogelist/attack-on-stokes, branch main, directory
+attack-on-zeta/ODD_ZETA_SERIOUS_CANDIDATE_KGRH/Spine.
+PhaseCollapse.lean supplies phase_one_on_progression. Compare the
+factorial-denominator step in ArithmeticContradiction.lean. This is a
+candidate independent lemma. It neither alters the existing strong
+theorem nor constructs a proof of the witness hypothesis.
+
+import ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.PhaseCollapse
+import Mathlib.Data.Nat.Factorial.Basic
+
+set_option autoImplicit false
+noncomputable section
+
+namespace AttackOnZetaSeriousCandidateKGRH
+
+def KGRHPrimeWitness (k : ℕ) : Prop :=
+  ∀ J : ℕ, 2 ≤ J → ∃ j p : ℕ, J ≤ j ∧ 2 ≤ j.factorial ∧
+    p.Prime ∧ (p : ZMod j.factorial) = 1 ∧ kingsPhase k p ≠ 1
+
+theorem irrational_of_KGRHPrimeWitness {k : ℕ} (h : KGRHPrimeWitness k) :
+    Irrational (oddZeta k) := by
+  by_contra hnot
+  obtain ⟨r, hr⟩ := exists_rat_of_not_irrational hnot
+  obtain ⟨j, p, hj, hL, _, hp, hw⟩ :=
+    h (max 2 r.den) (le_max_left _ _)
+  have hd : r.den ∣ j.factorial :=
+    Nat.dvd_factorial r.den_pos (le_trans (le_max_right 2 r.den) hj)
+  exact hw (phase_one_on_progression k j.factorial p hL r hr hd hp)
+
+theorem zeta7_irrational_of_KGRHPrimeWitness (h : KGRHPrimeWitness 3) :
+    Irrational (oddZeta 3) :=
+  irrational_of_KGRHPrimeWitness h
+
+end AttackOnZetaSeriousCandidateKGRH
+
+8   AN EFFECTIVE BOUND FOR THE ACTUAL PRIME BLOCKS
+===================================================
+
+BX-11 | CLOSED ON PAPER | !! Explicit quadratic prime estimate | AX-03
+For n≥1280 put X=2ⁿ. Suppose (a,m)=1, |γ−a/m|≤2/m² and
+   Y=min(m,X²/m,√X)≥64.
+Then the unsmoothed sum with the weights of (A) satisfies
+   |T_{x−1}(γ;X)| ≤ 2^14 n⁴ X Y^(−1/6).                            (F)
+Here and below logarithms are natural unless a base is displayed.
+All constants in (F) are explicit. No irrationality is required.
+
+Spacing. Write w_H(t)=min(H,||γt||^(−1)) with the zero-distance
+convention of BX-05. Cut [1,R] into blocks of length floor(m/4).
+Distinct points in a block are separated on the circle by ≥1/(2m).
+The j-th smallest distance from 0 is ≥(j−1)/(4m). Hence
+   Σ_{1≤t≤R} w_H(t) ≤ (1+5R/m)(H+8mn).
+Indeed 1+log m≤2n and floor(m/4)≥m/5.
+
+Use the same convolution identity as BX-05, now U=floor(Y^(1/3)).
+For any interval I⊂[X,2X) take f(v)=γ(v−1)²+βv. The bounds are
+uniform in β and I. When grouping μ₁*Λ₁ into u≤U², if u>U its partner
+is ≥X/U²>U. The other long convolution is μ₂*(Λ₂*1).
+The product of coefficient suprema in either long sum is ≤n, by
+Σ_{l|v}Λ(l)=log v and log(2X)≤n.
+
+For u≤U, H=X/u, any inner interval has length ≤2H. Squaring its
+unweighted sum V and using one difference with slope 2γu²h yields
+   |V/H|² ≤ 2/H + 2H^(−2)(1+20u²H/m)(2H+8mn)
+           = 6/H+16mn/H²+80u²/m+320nu²/H
+           ≤ 2⁹ n Y^(−1/3).
+Here m≤X²/Y, m≥Y, u³≤Y and X≥Y². The inner log weight costs at most
+n by summing positive increments against suffix sums. Since the outer
+coefficient in the other short sum is ≤n and Σ_{u≤U}1/u≤n, the two
+short sums together cost at most 2⁶ n^(5/2) X Y^(−1/6).
+
+For a dyadic long rectangle write r∈[M,2M), s∈[N,2N), M≥N, with
+dyadic M,N. A nonempty rectangle has MN=X/2 or X. Also M≥√(X/2)
+and 2N>Y^(1/3). Scale the weights to modulus ≤1. For the rectangle
+sum S remove the r coefficient by Cauchy–Schwarz. Expand in s,s′ and
+separate s=s′ before squaring the off-diagonal average. This gives
+   |S|/(MN) ≤ N^(−1/2)+A^(1/4),
+   A=(MN)^(−2) Σ_{s≠s′} |V_{s,s′}|²,
+where V is the unweighted r sum of e(f(rs)−f(rs′)) on the intersection
+of both product restrictions. This is an interval. One r difference
+gives slopes 2γ(s−s′)(s+s′)h. With R=8MN² we have
+   A ≤ 1/M + 4(MN)^(−2) Σ_{t≤R} τ₃(t) w_M(t).
+The factor 4 covers ordering and the two signs of the shift. A triple
+(|s−s′|,s+s′,2|h|) determines the inputs up to these choices.
+
+For the ordered divisor function τ_j, τ₃(t)³≤τ₂₇(t). At each prime,
+encode the three compositions of the exponent into three parts as
+three sorted lists, then count the 27 joint symbol types position by
+position. Their marginals recover the three compositions. Summation
+gives Σ_{t≤R} τ₃(t)³≤R(1+log R)^26≤R(2n)^26 by the harmonic sum
+bound. Put
+   D=(1+5R/m)(M+8mn)/(MR)
+    =1/R+8mn/(MR)+5/m+40n/M ≤ 2⁷ n/Y.
+Here MR=8(MN)²≥2X² and 1/M≤2/Y. Hölder, with w_M^(3/2)≤√M w_M,
+now gives
+   A ≤ 1/M+32(2n)^(26/3)D^(2/3) ≤ 2^19 n^(28/3)Y^(−2/3).
+Thus |S|/(MN)≤2⁵ n^(7/3)Y^(−1/6). For each long convolution there
+are ≤2n+1 dyadic rectangles by the two possible products. Restoring
+coefficients and summing both costs ≤2⁸ n^(13/3) X Y^(−1/6).
+
+Prime powers of exponent ≥2 cost ≤2n²√X by summing over exponents
+and bounding each count by √(2X). The resulting log-weighted prime
+sum for each β is bounded by 2⁹ n^(13/3) X Y^(−1/6). Partial summation
+removes log p at cost ≤1/log X≤2/n. Finally 2+χ₄(p)=2−i e(p/4).
+This proves (F), with slack in the displayed constant.
+
+BX-12 | CLOSED ON PAPER | Effective inverse for a failed block | BX-04,11
+Define
+   Y₀(n)=2^102 n^30 X^(3/20).
+For n≥1280 we have 64≤Y₀≤√X. The upper bound follows at 1280 by
+2^102·1280^30<2^448 and thereafter by (1281/1280)^30<2^(7/20).
+Any approximation as in BX-11 with Y≥Y₀ gives
+   |T_{x−1}(α;X)| ≤ X^(39/40)/(8n),
+and hence (B) by the error 6πX^(−9). The same conclusion holds
+directly with γ=P/W, without adding the replacement error.
+
+For either γ=α or γ=P/W, apply Dirichlet with Q=floor(X²/Y₀).
+Two of the Q+1 fractional parts 0,γ,…,Qγ have circular spacing at
+most 1/(Q+1). Reduce the resulting fraction. On failure of (B) its
+reduced numerator a and denominator m must obey
+   1≤m<Y₀,      |mγ−a|<Y₀/X².                                   (G)
+Indeed m≤Q, |γ−a/m|≤1/m², and m≥Y₀ would imply Y≥Y₀.
+There is at most one such reduced fraction for that γ, since the
+absolute cross-determinant of two is <2Y₀²/X²≤2/X<1. For P/W this is
+an integer test after raising positive quantities to the twentieth
+power to remove the fractional exponent. (G) is a necessary condition
+for failure. An isolated rational approximation does not prove failure.
+
+NUM-03 | VERIFIED INTEGER CALCULATION | Denominators through 2^155000
+The two parameter choices in BX-04 were (N,a)=(200000,2) and
+(320000,1). Put D=2^155000. In both cases 2^100 E D²<W. The ordinary
+Euclidean continued fractions of P/W agreed digit by digit through the
+first convergent of denominator >D, inclusive. The integer part is
+digit zero. Reproduction data:
+
+   number of digits including the integer part       90541
+   largest partial quotient                        1096112
+   zero-based index of that quotient                  3655
+   last partial quotient                                 4
+   last denominator ≤D, modulo 10^12          102864747954
+   first denominator >D, modulo 10^12         832860502673
+
+The exact integer algorithm is given below, using center from §6.
+The computation used arbitrary-precision integer arithmetic. The
+centers use the same integral identity and two different bases.
+No decimal expansion or floating-point comparison is used.
+
+def checked_prefix(N, a):
+    P, W, E = center(N, a)
+    D = 1 << 155000
+    assert (E*D*D << 100) < W
+    u, v, p, q = P, W, 1, 0
+    digits = []
+    while q <= D:
+        assert v > 0
+        z, r = divmod(u, v)
+        digits.append(z)
+        u, v = v, r
+        p, q = q, p+z*q
+    assert (len(digits), max(digits), digits.index(max(digits))) == (90541,1096112,3655)
+    assert (digits[-1], p % 10**12, q % 10**12) == (4,102864747954,832860502673)
+    return digits, P, W, E
+
+u, P, W, E = checked_prefix(200000, 2)
+v, R, S, F = checked_prefix(320000, 1)
+assert u == v and abs(P*S-R*W) < E*S+F*W
+
+Consequence. For all integers h and 1≤b≤D,
+   |bζ(7)−h| > 1/(1100000 b).                                    (H)
+For a reduced h/b, a nonconvergent of P/W has distance ≥1/(2b²)
+by Legendre. At a convergent, b² times the distance is at least
+1/(1096112+2) by the next partial quotient formula. The nonreduced
+case only increases the scaled distance. Restoring ζ(7) subtracts
+less than 2^(−100) from b² times the distance. This proves (H).
+In particular, any rational value of ζ(7) must have denominator >D.
+
+BX-13 | CLOSED ON PAPER WITH NUM-03 | !! Proven interval for WX-01
+For every integer n in the inclusive range
+   1280 ≤ n ≤ 1028000
+the original inequality (B) holds. This is 1,026,721 consecutive
+dyadic blocks. We deduce them as a range from one height certificate.
+No enumeration of the primes in these enormous blocks is required.
+
+Indeed Y₀ is increasing and at the right endpoint
+   Y₀=2^(154200+102)·1028000^30 < 2^155000=D
+since 1028000<2^20. If (B) failed, (G) with γ=ζ(7) and (H) would give
+   X² < 1100000 mY₀ ≤ 1100000 Y₀² ≤ 1100000 X,
+which is impossible here. More generally, replacing Y₀ by any
+Y₁≤min(D,√X) in the Dirichlet argument gives an approximant with
+Y≥Y₁, by exactly the same exclusion of smaller denominators.
+
+For 4096≤n≤310000, take Y₁=√X. We obtain the stronger actual estimates
+   |T_{x−1}(ζ(7);X)| ≤ 2^14 n⁴ X^(11/12),
+   |S_n| < X^(15/16)/(4n).
+For the latter use X^(1/48)>2^17 n⁵ at n=4096 and thereafter
+((4097/4096)^240<2), then add 6πX^(−9).
+
+BX-14 | CLOSED ON PAPER | A sharper asymptotic inverse | BX-04–05,11
+The next bound has unspecified constants. It is separate from the
+explicit certificates. Fix 1/10<τ≤1/3. If |γ−a/m|≤2/m² with
+X^τ≤m≤X^(2−τ), (a,m)=1, then
+   |T_{x−1}(γ;X)| ≪_{τ,ε} X^(1−τ/4+ε).                          (I)
+
+Use U=floor(X^(τ/2)). In a short dyadic group u≈M≤U put H=X/M.
+Average the squared one-difference bound for V_u over the short
+variable, including all permissible partial inner intervals. Each
+nonzero t=2u²h occurs O_ε(X^ε) times by the divisor bound. Thus
+   Σ_{u≈M}|V_u|²/(M H²)
+    ≪_ε X^ε [1/H+(M²H/m+1)(H+m log(2m))/(M H²)]
+    ≪_ε X^(−τ/2+2ε).
+Indeed the four terms after expansion, up to logs, are M/m, M/H,
+1/(MH), m/(MH²). Each is O(X^(−τ/2)). The bound also applies to the
+supremum in each interval since the majorant sums over all shifts.
+Cauchy–Schwarz gives saving τ/4. The long rectangles of BX-11 have
+N≫X^(τ/2) and M≫√X. Bound τ₃(t) pointwise by O_ε(X^ε) in A before
+spacing. Then A≪_ε X^ε(1/M+1/m+log(2m)/M+m log(2m)/X²).
+This gives the same saving. Absorb logarithms by adjusting ε.
+
+For each fixed τ and all sufficiently large n, failure of (B) now forces a unique
+reduced a/q for γ=P/W with
+   q<X^τ,     |qP−aW|<W X^(−2+τ),
+by Dirichlet as in BX-12 and τ/4>1/40. Consequently
+   |qζ(7)−a|<2X^(−2+τ),      |ζ(7)−a/q|<2 q^(−2/τ).               (J)
+In particular τ=1/9 forces a rational approximation of exponent 18.
+If two failed indices n<n′ have different labels, their nonzero
+cross-determinant is <4·2^{τn′−(2−τ)n}. At τ=1/9 this forces
+   n′>17n−18.
+The stronger estimates are asymptotic. No finite range was inferred
+from an unspecified threshold in (I).
+
+If ζ(7) is irrational and infinitely many blocks fail, the labels
+cannot eventually come from a finite set, since the approximation
+errors tend to zero. Letting τ decrease to 1/10 in (J) gives an
+irrationality exponent of at least 20 for that case. Here the exponent
+is the supremum of u for which |α−a/q|<q^(−u) holds infinitely often. Consecutive
+failed indices with a change of label have only successes between
+them. Taking the upper asymptotic density of successful indices along
+the ends of these gaps yields at least 1−τ/(2−τ), hence ≥18/19.
+The same density conclusion is immediate if only finitely many fail.
+If ζ(7) is rational the successful set is finite by BX-04.
+No assumption on the actual irrationality exponent is made.
+
+9   BACK TO THE ORIGINAL KGRH SERIES
+=====================================
+
+BX-15 | CLOSED ON PAPER | !! Complete sums on the progression | AX-01,06
+Use the ORIGINAL Q(x)=x⁸(x−1) in this section. Put
+   G(q)=Π_{ℓ prime dividing q}(1−ℓ^(−1/2))^(−1),  r=ω(q).
+For reduced α=a/b write g=gcd(b,L) and q=b/g. Then
+   |M_L(a/b)| ≤ 9^r G(q)/√q.                                     (K)
+If gcd(q,L)>1 this residue is exactly zero. If q=1 it is exactly 1.
+
+Proof. Condition the units modulo lcm(b,L)=Lq on the progression
+x≡1 mod L. The resulting average is uniform over t mod q for which
+x=1+Lt is a unit. The phase is
+   e(a(L/g) t(1+Lt)⁸/q),    gcd(a(L/g),q)=1.
+Use CRT. At ℓ^v exactly dividing q with ℓ|L, the polynomial t(1+Lt)⁸
+is the identity modulo ℓ and has derivative 1 modulo ℓ. Thus it is a
+permutation at every power by lifting. This local average is zero.
+For ℓ∤L the change of variable x=1+Lt is invertible. We need the
+normalized sum on units of e(AQ(x)/ℓ^v) for a unit A.
+
+When v=1 and ℓ≥5 the additive Weil bound on the full polynomial sum
+is 8√ℓ, since the degree 9 is prime to ℓ. Deleting 0 costs one.
+The trivial estimate suffices for ℓ=2,3. For v≥2, translation in
+the last digit eliminates all classes with Q′(x) nonzero modulo ℓ.
+Now Q′(x)=x⁷(9x−8). For ℓ=2,3 the derivative is a unit on units.
+For ℓ≥5 there is exactly one simple critical unit modulo each ℓ^j.
+
+If v=2d, write x=y+ℓ^d z, y,z mod ℓ^d. The inner sum is zero unless
+ℓ^d|Q′(y), and the sole surviving y contributes magnitude ℓ^d.
+If v=2d+1≥3, first write x=y+ℓ^{d+1}z, z mod ℓ^d. This leaves the
+ℓ lifts y=y₀+ℓ^d t of the critical unit modulo ℓ^d. Their phases
+after removing a common factor form a quadratic sum modulo ℓ with
+nonzero quadratic coefficient A Q″(y₀)/2. Terms of order ≥3 vanish
+modulo ℓ^{2d+1}. The magnitude is ℓ^d√ℓ. Dividing by φ(ℓ^v) proves
+the local bound 9ℓ^(−v/2)/(1−ℓ^(−1/2)), and multiplying gives (K).
+
+For the original series at harmonic k≥1 replace q by q/gcd(q,k).
+Indeed the reduced denominator after multiplication and removal of
+the progression divisor has exactly these local exponents.
+
+For comparison, for H=x−1 and the quadratic test of BX-03 the
+unnormalized mean obeys
+   |m_{x−1}(a/b)| ≤ 9 G(b)/√b.                                    (L)
+At odd ℓ and v=1 deleting x=0 from the complete quadratic Gauss sum
+gives modulus ≤√ℓ+1 before normalization. At v≥2 the omitted nonunits
+sum to zero by last-digit translation, since the derivative at 0 is
+−2, and the complete quadratic sum has magnitude ℓ^(v/2). At 2,
+BX-03 gives magnitude ≤3√(8/2^v) for v≥4 and factors 2,2,2,1
+for v=0,1,2,3. This proves (L). The probability measure normalized
+by the total prime weight has first coefficient m_{x−1}/2.
+
+BX-16 | CLOSED ON PAPER WITH NUM-03 | !! Bounds for the actual limits
+For every fixed integer 2≤L≤2^10000 the actual degree-nine Abel
+residue at ζ(7) satisfies
+   |M_L(ζ(7))| < 2^(−40000).                                      (M)
+For every fixed 2≤L≤2^120000 we still have
+   |M_L(ζ(7))| < 2^(−7500).
+The second range contains j! for all 2≤j≤10000, since
+direct integer multiplication gives bit_length(10000!)=118459. For the weighted quadratic receiver
+the corresponding bound is |m_{x−1}(ζ(7))| < 2^(−77200).
+
+In fact the limiting arc discrepancies are <2^(−40000) and <2^(−7500)
+in the respective progression ranges, and <2^(−77000) for the quadratic
+probability measure. Arc discrepancy is the supremum over half-open
+arcs of |mass minus arc length| on ℝ/ℤ. Here the progression samples
+are {ζ(7)Q(p)} with primes restricted to P_L and equal weights.
+The quadratic samples are {ζ(7)(p−1)²} with weights w divided by total
+weight. Take prime cutoffs to infinity for each fixed modulus. These
+are limiting estimates. No effective PNT error at a finite cutoff
+and no interchange of an unbounded modulus with the limit is used.
+
+Proof. In the irrational branch the limiting laws are Haar by AX-02
+applied to each nonzero harmonic, with the progression or parity filter.
+In the rational branch b>2^155000 by (H). Hence q=b/gcd(L,b) exceeds
+2^145000 or 2^35000 respectively. For the quadratic law take q=b.
+The limiting measures are the finite periodic laws by PNT-AP. All
+limit statements about arcs also follow directly by summing residue
+classes in the rational case, including arcs with atoms at endpoints.
+For convergence of the discrepancies themselves, use total variation
+on that fixed finite grid, and in the Haar case approximate all arcs
+from both sides using a finite equally spaced mesh, then refine it.
+
+For such a measure ν on the q-grid, let K=9 for the degree-nine law
+and K=1 for the quadratic law. By (K)–(L), with r=ω(q),
+   |ν̂(k)| ≤ 9 K^r G(q) √(gcd(k,q)/q),        1≤k<q.
+Finite Fourier inversion for an interval of grid indices uses a
+normalized coefficient at most 1/(2 min(k,q−k)) by the geometric
+sum formula. The grid count differs from arc length by at most 1/q.
+Pair frequencies k and q−k and use
+   Σ_{k≤q} √gcd(k,q)/k
+      ≤ Σ_{d|q} √d Σ_{k≤q,d|k} 1/k
+      ≤ (1+log q) Σ_{d|q} d^(−1/2) ≤ (1+log q)G(q).
+Thus the discrepancy is at most
+   1/q + 9 K^r G(q)²(1+log q)/√q.                                (N)
+
+Numerical constants. Write h=log₂ q and R=h/16+700. Then r≤R.
+To check this, enumerate primes <65536 by sieving. Their number is
+6542 and their product has bit length 94027. Replacing each small
+prime by 2^16 loses at most 16·6542−94026=10646 bits in total,
+less than 16·700. Larger primes cost at least 16 bits each.
+A standalone reproduction of these small integer constants is
+
+from math import prod, factorial, isqrt
+pr = [p for p in range(2,65536) if all(p % d for d in range(2,isqrt(p)+1))]
+assert len(pr) == 6542 and prod(pr).bit_length() == 94027
+assert factorial(10000).bit_length() == 118459
+
+For the j-th distinct odd prime divisor ℓ we have ℓ≥2j+1, hence
+   −log(1−ℓ^(−1/2)) ≤ 1/(√ℓ−1) ≤ 1/√(2j)+1/j.
+Allow a factor <4 for 2. Summing yields
+   log₂ G(q) ≤ B(h)=2+(√(2R)+1+log R)/0.69.
+At h=35000,145000,155000 one has B(h)<130,225,230 respectively.
+Also log₂9<3.2 and log₂(1+h)<16,18,18 at the respective endpoints.
+For h≥35000, B′(h)<0.002, so
+   h/2 − R log₂K − 2B(h) − log₂(1+h) − 5
+is increasing for both K. The five bits absorb the factor 9 and the
+addition of 1/q in (N). Substitution gives the claimed strict margins.
+The same estimates in (K),(L) prove the residue bounds directly.
+
+Interpretation. The limits in (M) are about the original KGRH
+polynomial, not the auxiliary quadratic one. If ζ(7)=a/b, every
+j≥b would still give M_{j!}=1. Extremely small residues throughout
+a bounded range are compatible with that eventual obstruction.
+In particular (M) does not give the unbounded quantifier in BX-01.
+
+10   WHAT THE BINOMIAL TAILS CAN AND CANNOT DO
+================================================
+
+BX-17 | CLOSED ON PAPER | Exact ternary recurrence | BX-04, AX-07
+Retain the unrounded numerator from BX-04 at a=2. Put η=(63/64)ζ(7),
+   B_n=Σ_{j=1}^n (−1)^{j−1} T_j/j⁷,   T_j=Σ_{i=j}^n binom(n,i)2^i,
+   H_n^{(s)}=Σ_{j=1}^n (−1)^{j−1} binom(n,j)2^j/j^s,
+   I_n=3^nη−B_n.
+Start B₀=0 and H₀^{(s)}=0. The exact recurrence is
+   H_n^{(0)}=1−(−1)^n,
+   H_n^{(s)}=H_{n−1}^{(s)}+H_n^{(s−1)}/n    (1≤s≤6),
+   B_n=3B_{n−1}+H_n^{(6)}/n.                                    (R)
+Indeed T_j(n)−3T_j(n−1)=2^j binom(n−1,j−1) and the binomial
+difference gives the H recurrence. These identities also prove
+positivity for n≥1 and s≥1, and B_n>0. They require no floor operation.
+
+The measure of BX-04 gives
+   I_n=∫_{−1}¹ t^n φ(t)dt,     φ(t)=[−log((1−t)/2)]⁶/(720(3−t)).
+It gives |I_n|≤1. Telescoping (R) to infinity therefore yields
+   η=Σ_{j≥1} H_j^{(6)}/(j3^j),
+   I_n=Σ_{j≥1} 3^(−j) H_{n+j}^{(6)}/(n+j)
+      ∼ (log n)^6/(1440 n).
+For the asymptotic, H_n^{(1)}=log n+O(1) from the odd harmonic sum.
+Inductively H_n^{(s)}∼(log n)^s/s! by summation against 1/n. The
+geometric weights allow dominated convergence after normalization,
+using log(n+j)≤log n+log(1+j). In particular I_n>0 and I_n→0.
+
+BX-18 | CLOSED ON PAPER | !! A single rational sequence with a fixed gap
+For n≥4 let k(n) be the largest k with N_k=(k!)²≤n. Define
+   Z_n=max( ||k(n)! B_n||, ||(k(n)−1)! B_n|| ).
+Only rational arithmetic in (R) occurs. Then
+   ζ(7) rational    ⇒ Z_n→0,
+   ζ(7) irrational  ⇒ limsup Z_n≥1/4.                            (S)
+Thus proving Z_n>1/5 for arbitrarily large n would close WX-01.
+
+Proof. Replacing B_n by 3^nη costs ≤√n I_n=o(1). For rational η,
+both factorials eventually contain its denominator. Conversely if
+limsup Z_n<1/4, after replacement both distances are eventually ≤c
+for a fixed c<1/4. For a sufficiently large k the signed nearest
+residue t_{k,n} of k!3^nη stays in [−c,c] throughout
+   N_k ≤ n < N_{k+2}.
+The same factorial is observed for two consecutive intervals. For
+adjacent indices there, 3t_{k,n}−t_{k,n+1} is integral of magnitude
+≤4c<1, hence zero. At n=N_{k+1} this implies
+   |t_{k,n}| ≤ c 3^{−(N_{k+2}−1−n)}.
+Thus multiplying by k+1 produces no wraparound at that transition,
+and exactly
+   t_{k+1,N_{k+1}}=(k+1)3^{N_{k+1}−N_k} t_{k,N_k}.
+The left side remains bounded under iteration, so each sufficiently
+late starting residue must be zero. Then η, and hence ζ(7), is rational.
+The overlap is essential to this proof. A change of multiplier at a
+single uncontrolled digit could introduce an integer carry.
+
+BX-19 | CLOSED ON PAPER | Reduced denominators and recurrence order
+Let ψ(n)=log lcm(1,…,n). Write den for positive reduced denominator.
+Take any fixed polynomial-coefficient combination over ℚ[n] of
+   B_n, H_n^{(6)}, …, H_n^{(1)}, 1, (−1)^n.
+If its highest nonzero weight is s≥1, assigning B weight 7 and
+H^{(j)} weight j, and calling the combination F_n, then
+   log den(F_n)=s ψ(n)+O_F(n^(2/3)).                              (T)
+The same estimate holds for fixed rational-function coefficients
+away from finitely many exceptional indices, since clearing a common
+polynomial costs O(log n) in log denominator.
+
+Proof. The upper bound follows directly from the binomial formulas.
+For an odd prime p>3 with p^h≤n<p^{h+1} put n=a p^h+b, 0≤b<p^h.
+In p^{hs}H_n^{(s)} only indices divisible by p^h survive modulo p.
+By the binomial congruence (1+2x)^n≡(1+2x^{p^h})^a(1+2x)^b mod p,
+   p^{hs} H_n^{(s)} ≡ H_a^{(s)} mod p,
+   p^{7h} B_n ≡ 3^b B_a mod p.
+For the second identity the tail from index j p^h starts exactly at
+the beginning of block j, so summing the low digits gives 3^b.
+Both congruences are in the p-integral rationals.
+
+Clear fixed coefficient denominators. For n^(2/3)<p≤n we have h=1,
+a≤n^(1/3). All lower weights vanish after multiplication by p^s
+modulo p. The leading polynomial evaluated at n is nonzero eventually
+and costs O_F(log n) in the sum of logs of its prime divisors.
+Each positive B_a or H_a^{(s)} has numerator of log size O(a), since
+absolute size is at most a·3^a, denominator divides lcm(1,…,a)^7
+and ψ(a)=O(a). Summing over a≤n^(1/3) costs O(n^(2/3)).
+Every remaining large prime supplies its full p^s. The small primes
+cost O(n^(2/3)) including powers, by Chebyshev and the contribution
+O(√n log n) from exponents ≥2. This proves (T).
+
+Consequently these nine sequences are linearly independent over ℚ(n)
+as eventually defined sequences. A positive highest weight cannot
+give identically zero by (T) and ψ(n)∼n. At weight zero use even and
+odd n separately. For Df_n=n(f_n−f_{n−1}), equation (R) gives
+   D⁶[n(B_n−3B_{n−1})]=1−(−1)^n.
+Applying the backward difference of step two gives a homogeneous
+order-nine recurrence. The shifts of B generate the whole nine-term
+list by (R) and shifting the last parity sequence once. An eventual
+homogeneous recurrence of order r over ℚ(n) with nonzero end
+coefficients puts all bilateral shifts in a space of dimension ≤r.
+Thus nine is the minimum order for this unrounded sequence.
+
+BX-20 | CLOSED ON PAPER | !! Obstruction to fixed polynomial filters
+Let c_i(n)∈ℚ[n] be fixed, 0≤i≤r, and put
+   A(n)=Σ c_i(n)3^i,    F_n=Σ c_i(n) B_{n+i},    J_n=Σ c_i(n) I_{n+i}.
+Suppose A is not identically zero, so the ζ(7) term survives.
+Then log den(F_n)=7ψ(n)+O(n^(2/3)) by (T), since forward substitution
+of (R) gives leading coefficient A(n) on B_n. Moreover, for some C
+and every sufficiently large n,
+   n^(−C) ≤ |J_n| ≤ n^C.                                          (U)
+Consequently R_n=F_n/(3^n A(n)) approximates η with
+   |η−R_n|=3^{−n+o(n)},   den(R_n)≥exp((7+o(1))n),
+   den(R_n)|η−R_n|→∞.
+Indeed clearing a fixed common denominator makes A integral and
+dividing by a nonzero integer cannot reduce a reduced denominator.
+Scaling by the fixed factor 64/63 to target ζ(7) changes these bounds
+by at most fixed constants.
+
+Proof of (U). The upper bound follows from |I_n|≤1. For the lower
+bound integrate t^{n+i}φ(t) separately on the positive and negative
+halves. On each parity of n these moments admit expansions to arbitrary
+order in powers of 1/n times polynomials in log n. To verify this,
+on [0,1] Taylor expand the analytic multiplier of each power of
+log(1−t) at 1. The error after order j integrates against t^n to
+O(n^(−j−2)(1+log n)^6), by scaling 1−t or differentiating the beta
+integral. On the reflected half φ(−t) is analytic near 1, with no
+logarithms. Away from the endpoints the contribution is exponentially
+small. Polynomial factors in n only shift the required Taylor order.
+
+In that expansion the sequence of coefficients of (log n)^6 for J_n
+is exactly the power expansion of
+   K_n=Σ c_i(n) ∫₀¹ t^{n+i}/(720(3−t)) dt.
+Indeed the sixth derivative of Beta(n+1,z) at positive integers z
+supplies the top log power with coefficient Beta(n+1,z). This follows
+by expanding Γ(z)Γ(n+1)/Γ(n+1+z) in 1/n locally in z and differentiating
+the factor n^(−z) six times. Lower derivatives do not contribute that
+power, and neither does the negative half.
+
+Set D* f=−(tf)′. Moving the factors n off t^n by integration by parts
+gives
+   K_n=P(n)+∫₀¹ t^n R(t)dt,
+   R(t)=Σ c_i(D*)[t^i/(720(3−t))],
+where P is a polynomial from the boundary terms at 1. Terms at 0
+vanish. The pole part at 3 of R equals the pole part of
+A(D*)[1/(720(3−t))], since (t^i−3^i)/(3−t) is polynomial.
+The highest nonzero power of D* in A raises the pole order strictly
+and has nonzero leading coefficient there. Thus R is nonzero and
+analytic at 1. If P is nonzero it dominates the integral. Otherwise
+the first nonzero Taylor coefficient of R at 1 gives a nonzero term
+of inverse power order. In either case K_n has a nonzero expansion.
+So the expansion of J_n on each parity has a nonzero coefficient at
+some finite order, and its leading power times a nonzero log polynomial
+gives the claimed eventual lower bound.
+
+Scope. This rules out the small-integer-linear-form argument for
+every fixed finite polynomial-coefficient shift combination retaining
+the ternary ζ term, even along subsequences. It does not preclude the
+modular test (S), other sequences, or filters of growing width.
+The next arithmetic target is the fractional part in (S).
+
+
+NUM-04 | VERIFIED INTEGER CALCULATION | The fixed-gap rational test
+For 4≤n≤20000 the strict comparison Z_n>1/5 holds 17686 times.
+Counts for k(n)=2,3,4,5 are 28,463,12481,4714 respectively. These
+are deterministic finite data. No probability model or extrapolation
+is assumed.
+
+To reproduce, use the fixed-point scale M=3^N 2^256 with N=20000.
+Updating H with downward rounding gives integer-scale errors at level
+s bounded by (N+1)^s, by induction using at most N additions, each
+costing at most the preceding error plus one. For B one step introduces
+at most (N+1)^6+1 new units and triples the previous error. Reducing
+modulo M is valid because the next coefficient of B is the integer 3.
+After scaling back and multiplying by k!≤√N, the circle error is
+at most √N·((N+1)^6+1)·2^(−256)<2^(−128). The code checks a strict
+margin beyond that error at every comparison.
+
+from math import factorial
+N = 20000
+M = 3**N * 2**256
+h = [0]*7
+b, k = 0, 2
+hits = [0]*6
+for n in range(1,N+1):
+    h[0] = (1-(-1)**n)*M
+    for j in range(1,7):
+        h[j] += h[j-1]//n
+    b = (3*b+h[6]//n) % M
+    if n < 4:
+        continue
+    if factorial(k+1)**2 <= n:
+        k += 1
+    residues = [(d*b)%M for d in (factorial(k),factorial(k-1))]
+    z = max(min(t,M-t) for t in residues)
+    assert abs(5*z-M)*2**128 > 5*M
+    hits[k] += int(5*z>M)
+assert hits[2:] == [28,463,12481,4714] and sum(hits) == 17686
+
+11   A SINGLE FRACTIONAL PART AND A GROWING GRID OF SHIFTS
+============================================================
+
+Throughout §§11–13 let α=ζ(7), β=ζ(3), η=(63/64)α. Write ||x|| for
+the distance to the nearest integer. As in BX-17, B_n denotes the
+rational unrounded binomial sum.
+All continued fractions are ordinary simple continued fractions,
+indexed from zero, with the integer part at index zero.
+
+BX-21 | CLOSED ON PAPER | One factorial multiplier | BX-17–19
+For n≥4 let k=k(n) be as in BX-18, N_k=(k!)², J_k=3(k+1). Define
+   u=||k! B_n||,       V_n=||J_k k! B_n||/(J_k u).
+Set V_n=1 when u=0. In fact (T) and k!≤√n imply u>0 eventually.
+Every input in V_n is rational. We have
+   α rational    ⇒ V_n=1 for all sufficiently large n,
+   α irrational  ⇒ V_n<1/k(n) for arbitrarily large n.             (V)
+
+Proof. Let x_n=k!3^nη, and t_n its signed nearest residue. Then
+|u−|t_n||≤k! I_n. For every fixed A, k^A k! I_n→0 because
+k=O(log n), k!≤√n and I_n=O((log n)^6/n). In the rational case
+x_n is eventually integral and J_k u<1/2, proving exact equality.
+
+Suppose V_n≥1/k for every sufficiently late n. Then u≤k/(2J_k)<1/6
+and |t_n|≤1/5 eventually. Within an interval N_k≤n<N_{k+1} we have
+t_{n+1}=3t_n whenever the next index belongs to the same interval,
+since the difference is integral of modulus ≤4/5. In particular
+   |t_{N_{k+1}}|≤(1/5)3^{−(N_{k+2}−1−N_{k+1})}.
+At the last index n=N_{k+1}−1 we have x_{n+1}=J_k x_n. Therefore
+   J_k u ≤ k ||J_k k! B_n|| ≤ k(|t_{n+1}|+J_k k! I_n)=o(1).
+It follows that J_k |t_n|=o(1) at those indices as well. Hence
+t_{n+1}=J_k t_n at every sufficiently late change of multiplier.
+The signed residues would grow by a factor at least 3 at each step
+unless they were zero. Eventual zero makes η rational. This proves (V).
+
+Why the scaling matters. The unscaled single distance ||k!3^n x||
+can tend to zero even for irrational x. Take
+   x=Σ_{j≥2} 1/(j! 3^{N_j}).
+On the k-th interval the terms through j=k are integral after scaling,
+and the remaining positive tail is ≤Σ_{j>k} k!/(3j!)=O(1/k).
+Its strict positivity rules out rational x since every rational has
+eventually integral scaled values. This example does not model any
+specific zeta value. It tests the proposed single-distance inference.
+
+BX-22 | CLOSED ON PAPER | !! One finite test for all target shifts
+Fix H_n=3^{n²}, R_n=3^n, m_n=n+n²+(n+1)²+5. Use the same recurrence:
+   θ_n=R_n α,    θ̃_n=(64/63) B_{m_n}/3^{m_n−n},
+   G_n=H_{n+1} min_{1≤q≤H_n} ||q θ̃_n||.
+We write G_n only in this section, distinct from the product G(q) in §9.
+Then
+   α irrational ⇔ G_n≥1/4 at arbitrarily large n.                  (W3)
+Each such n supplies, for EVERY real y, a positive integer j≤5H_{n+1}
+with
+   ||j R_n α−y|| < 1/H_n.                                         (X)
+In particular take y=β. The shifts j R_n are multiples of 3^n.
+At these indices the size bound for the multiplier is 5·3^{n²+3n+1},
+and the error bound is 3^(−n²). This tends to the exponent-one
+approximation scale in the logarithms. It asserts no uniform result
+for all large n.
+
+Proof. Replacing θ̃_n by θ_n in G_n changes it by at most
+   H_n H_{n+1}|θ̃_n−θ_n| ≤ 64/(63·3⁵) < 1/200.
+This uses |I_{m_n}|≤1, and the error even tends to zero by BX-17.
+For rational α the true minimum is eventually zero.
+If G_n<1/4 eventually, for every late n choose a reduced a_n/q_n with
+   1≤q_n≤H_n,      |q_n θ_n−a_n|<0.26/H_{n+1}.
+Reducing can only decrease this error. The cross-determinant satisfies
+   |a_{n+1} q_n−3a_n q_{n+1}|
+       < 0.26(H_n/H_{n+2}+3)<1.
+It vanishes, whence a_n/(3^n q_n) is constant throughout the tail.
+Its error from α tends to zero, proving rationality. This is the
+unboundedness transfer. It is not a proof of the required large G_n.
+
+If G_n≥1/4, the true minimum exceeds 1/(5H_{n+1}). Dirichlet with
+budget 5H_{n+1} gives a reduced a/q with H_n<q≤5H_{n+1} and
+||q θ_n||=|q θ_n−a|<1/(5H_{n+1}). The residues of j a mod q for
+1≤j≤q run over the whole q-grid. Choosing the nearest grid point to y
+costs ≤1/(2q), and replacing a/q by θ_n adds <1/(5H_{n+1}).
+Their sum is <1/H_n, proving (X). Conversely if (X) holds at y=β
+for arbitrarily large n, rational α=a/b is impossible since every
+integer multiple of α stays at distance at least ||bβ||/b>0 from β
+by Apéry's theorem. For example, the scalar statement
+   ∀n₀ ∃n≥n₀ ∃1≤j≤5H_{n+1},  ||j3^nα−β||<3^(−n²)
+is exactly equivalent to WX-01.
+
+NUM-05 | VERIFIED INTEGER CALCULATION | A shift at n=315
+Let M=3^315 and H=3^99225. For the actual phase, put
+   μ=min_{1≤r≤H} ||r Mα||.
+The integer enclosures give
+   0.394122 < Hμ < 0.394123.
+In particular G_315>1/4. The following construction gives positive
+integers m,z with 3^315|m and
+   0.142071 < H |mα−z−β| < 0.142072,
+so the distance is below 10^(−47342). The integer m has 157767 bits,
+so 10^47492 < 2^157766 ≤ m < 2^157767 < 10^47493.
+This witnesses one index of (W3), with a simultaneous covering estimate
+for the whole circle. It does not imply infinitely many such indices.
+
+Reconstruction. Use the centers (P_s,W_s,E_s) of BX-09 for s=7,3.
+The two parameter choices (N,a)=(200000,2) and (320000,1) were
+evaluated separately. Both satisfy 2^316900 E_s<W_s. Put
+   x=M P_7/W_7,   y=P_3/W_3,   ε=M E_7/W_7,   δ=E_3/W_3.
+Let p/b be the last convergent of x of denominator ≤H and c/d the
+next. The calculation checks 10^6 d² ε<1. The closest distance
+min_{1≤r≤H}||r x|| equals |b x−p| by the best-approximation theorem
+of the second kind. Each of the finitely many distances
+changes by at most Hε. Therefore so does their minimum.
+For j=c^(−1) round(d y) mod d take the representative 1≤j≤d.
+Set m=M j and z=round(j x−y), with nearest ties up. Then
+   ||mα−β|| differs from |j x−z−y| by at most jε+δ
+whenever the interval lies inside (−1/2,1/2) before absolute values,
+which the following checks guarantee. The chosen shift is reproducible
+without a decimal expansion of either zeta value.
+
+Checks common to both centers
+   continued fraction digit count through c/d                  91825
+   floor(10^6 d/H)                                           2501152
+   floor(10^6 H (|b x−p| ± Hε)), both signs                   394122
+   floor(10^6 H (|j x−y−z| ± (jε+δ))), both signs             142071
+   m mod 10^12                                          184471103851
+   z mod 10^12                                          316176350352
+Strict endpoints are checked by integer comparison. In addition
+1.500001/d<0.6/H, so every target y₀ has a shift j M, 1≤j≤d, with
+||j Mα−y₀||<0.6/H by the same nearest-grid construction for c/d.
+
+A denominator consequence. If α=a/b₀ were rational in lowest terms,
+then b₀/gcd(b₀,M)≥d. Indeed if r=b₀/gcd(b₀,M)<d, one would have
+||r x||≤rε<10^(−6)/d whereas ||r x||≥|b x−p|>0.394122/H by the
+same best-approximation theorem for all r<d. This contradicts d>H.
+Thus the unconditional lower bound on a possible denominator exceeds
+2.501152·3^99225, improving the height alone in NUM-03. It does not
+replace the uniform lower bound (H) on all small linear forms.
+
+12   ARITHMETIC TRANSFER FROM THE ζ(3) ANCHOR
+==============================================
+
+BX-23 | CLOSED ON PAPER | !! Integer shift and exact growth trichotomy
+The following is a precise choice of anchor coordinates for this
+dossier. Unboundedness of its anchor coefficient is equivalent to
+the target. Its growth also distinguishes a stronger independence case.
+
+Write p_n/q_n for the convergents of β=ζ(3), starting with p₀/q₀=1/1.
+Let b_n be the largest factorial ≤2^{n/8} and d_n=b_{n+1}/b_n.
+Thus d_n is integral, d_n≤n+2 and b_n^{1/n}→2^{1/8}. Every fixed
+positive integer divides b_n eventually. Indeed, writing b_n=k!,
+one has 2^{n/8}<(k+1)b_n, k≤1+n/8, and adjacent thresholds can
+cross at most one new factorial. Use only one shared integer z_n
+per level. Take the nearest integer to b_n q_n times a BX-04 center
+for α with error <1/(100 b_n q_n), using a=2 and the first N meeting
+that bound, ties up. Then
+   |z_n−b_n q_n α|≤0.51.
+The β digits themselves can be enclosed by the s=3 intervals of BX-09,
+refining until each finite prefix is decided. Termination for every
+fixed prefix follows from the irrationality of β.
+
+For n≥1 solve over the integers
+   u_n p_n     + v_n q_n     = z_n,
+   u_n p_{n−1} + v_n q_{n−1} = d_{n−1} z_{n−1}.                   (Y)
+The determinant is ±1. The new shift u_n is the integer coefficient
+of the anchor. Its definition involves only finite rational decisions.
+
+Three consequences of sharing the rows:
+   |u_n| ≤ 0.51(q_{n−1}+d_{n−1}q_n),
+   |b_n α−u_n β−v_n| ≤ 0.51(2+d_{n−1})/q_n,
+   (u_{n+1},v_{n+1})−d_n(u_n,v_n)=w_n(q_n,−p_n),  w_n∈ℤ.         (Z)
+The first inequality is determinant inversion after cancellation of
+the α terms. For the second, use the first row divided by q_n and
+|p_n/q_n−β|<1/(q_n q_{n+1}). For the third, subtract d_n times the
+first row from the shared row at n+1 and use gcd(p_n,q_n)=1.
+In particular every nonzero w_n forces
+   max(|u_n|,|u_{n+1}|) ≥ q_n/(1+d_n).
+
+These estimates give the exact alternatives for limsup |u_n|^(1/n):
+
+   0          if α∈ℚ, in which case u_n=0 eventually,
+   2^(1/8)    if α=v+uβ with u,v∈ℚ and u≠0,
+   ≥φ         if 1,β,α are ℚ-linearly independent,
+              where φ=(1+√5)/2.
+
+Proof. In the first two cases b_n clears all fixed denominators.
+Since q_n≥F_{n+1}≥φ^{n−1} for n≥1, the errors
+|b_n u(q_nβ−p_n)| tend to zero. The center adds <0.01 to the
+rounding error. Thus z_n=b_n(u p_n+v q_n) exactly for all late n,
+and (Y) gives u_n=b_n u, v_n=b_n v. If w_n vanishes eventually,
+(u_n/b_n,v_n/b_n) is eventually a constant rational pair and (Z)
+implies the affine relation by passage to the limit. Otherwise the
+jump bound and exponential growth of q_n prove the last alternative.
+Since β is irrational these cases are mutually exclusive.
+
+In particular the unboundedness of |u_n| alone is equivalent to
+weak KGRH for ζ(7). Infinitely many nonzero w_n would additionally
+prove rational linear independence of 1,ζ(3),ζ(7). That is a stronger
+goal and is not required for WX-01.
+
+An exact convergent series follows by putting α_n=z_n/(b_n q_n).
+Subtracting the two rows after division gives
+   α_n−α_{n−1}=(u_n/b_n)(p_n/q_n−p_{n−1}/q_{n−1}).
+Since α_n→α, summing gives a transfer from successive anchor
+increments. The sum converges absolutely by (Z) and geometric growth
+of q_n. Analytic convergence by itself does not force |u_n| unbounded.
+
+BX-24 | CLOSED ON PAPER WITH NUM-06 | Finite lower bound on |u_n|
+For every integer n in the inclusive interval
+   235000 ≤ n ≤ 1280000,        |u_n| > 2^155984.                  (AA)
+The proof covers 1,045,001 consecutive coefficients without evaluating
+that many convergents. This is a finite statement, compatible with
+eventually zero coefficients after a still larger denominator.
+
+Here is the arithmetic transfer. For integers h≥1 and u,v and any b,
+   ||h b α|| ≤ |u|·||hβ|| + h |bα−uβ−v|.                         (AB)
+A single h given in NUM-06 below satisfies
+   h≤2^156000,   ||hβ||<(1+2^(−4900))·2^(−156000),
+   ||h k! α||>18·2^(−20)  whenever k!≤2^160000.
+Thus for all those factorials b=k!, any pair u,v with
+|bα−uβ−v|≤2^(−156020) must satisfy |u|>2^155984, since
+17·2^(−20)/(1+2^(−4900))>2^(−16).
+For the displayed range of n, b_n≤2^160000, and
+q_n≥φ^{n−1}>2^{2(n−1)/3} because φ³>4. The second bound in (Z)
+is consequently <2^(−156020) even using 2+d_{n−1}≤1280003.
+This proves (AA). At any n in this range with b_n≤2^150000,
+one also has |u_n|/b_n>2^5984.
+
+NUM-06 | VERIFIED INTEGER CALCULATION | One dual multiplier
+Use both pairs of centers from NUM-05. Let h be the last convergent
+denominator of P_3/W_3 at most 2^156000. Both choices give
+   continued fraction digit count through this denominator   91020
+   h mod 10^12                                          393748546369
+   next denominator mod 10^12                           378892957769
+   bit length of h                                             156000
+The direct modular test 2^156000·min(r,W_3−r)<W_3, r=[hP_3]_{W_3},
+together with E_3/W_3<2^(−316900), proves the β bound in (AB).
+
+For k=1,…,13079, precisely the positive k with k!≤2^160000, start
+r=[hP_7]_{W_7}, test min(r,W_7−r), and multiply r by k+1 modulo W_7
+to advance. The minimum occurs at k=2759 and
+   floor(10^15 min_k ||h k! P_7/W_7||)=18497120539.
+In particular the minimum exceeds 19·2^(−20). The true distances
+lose at most 2^(156000+160000−316900)=2^(−900) each. This proves
+the uniform 18·2^(−20) bound used above.
+
+Reproduction for NUM-05 and NUM-06
+---------------------------------
+The following is sufficient using positive integer arithmetic with
+signed intermediate numerators. The large center computations used
+accelerated exact integer operations. No logarithms enter the checks.
+
+def odd_center(N,a,s):
+    t = (1+a)**N
+    c = 1
+    total = 0
+    for j in range(1,N+1):
+        t -= c
+        c = c*a*(N-j+1)//j
+        total += (1 if j%2 else -1)*(t//j**s)
+    assert t == c == a**N
+    g = 2**(s-1)
+    return g*total, (g-1)*(1+a)**N, g*(N+1)
+
+def cross(P,D,U):
+    p,b,c,d = 0,1,1,0
+    count = 0
+    while d <= U:
+        assert D > 0
+        a,r = divmod(P,D)
+        p,c = c,a*c+p
+        b,d = d,a*d+b
+        P,D = D,r
+        count += 1
+    assert b <= U < d and abs(p*d-b*c) == 1
+    return p,b,c,d,count
+
+def verify_shifts(N,a):
+    A,W,E = odd_center(N,a,7)
+    B,V,F = odd_center(N,a,3)
+    assert E*2**316900 < W and F*2**316900 < V
+    H,M = 3**99225,3**315
+    def check(P,D,e,h):
+        assert h*D < 10**6*H*(P-e) and 10**6*H*(P+e) < (h+1)*D
+    p,b,c,d,count = cross(M*A,W,H)
+    assert count == 91825 and 10**6*d//H == 2501152
+    assert 10**6*d*d*M*E < W
+    check(abs(b*M*A-p*W),W,H*M*E,394122)
+    r = (2*d*B+V)//(2*V)
+    j = (r*pow(c,-1,d)-1)%d+1
+    m = M*j
+    t = m*A*V-B*W
+    z = (2*t+W*V)//(2*W*V)
+    check(abs(t-z*W*V),W*V,m*E*V+F*W,142071)
+    assert m.bit_length() == 157767 and m%10**12 == 184471103851
+    assert z%10**12 == 316176350352 and H > 10**47342
+    assert 10**47492 < 2**157766 and 2**157767 < 10**47493
+    _,h,_,d,count = cross(B,V,2**156000)
+    assert count-1 == 91020 and h.bit_length() == 156000
+    assert h%10**12 == 393748546369 and d%10**12 == 378892957769
+    r = h*B%V
+    assert min(r,V-r)*2**156000 < V
+    r = h*A%W
+    f,k,best,index = 1,1,W,0
+    while f <= 2**160000:
+        if min(r,W-r) < best:
+            best,index = min(r,W-r),k
+        k += 1
+        f *= k
+        r = (r*k)%W
+    assert k-1 == 13079 and index == 2759
+    assert best*10**15//W == 18497120539 and best*2**20 > 19*W
+    return m,z,h
+
+assert verify_shifts(200000,2) == verify_shifts(320000,1)
+
+13   WHAT THE TRANSFER CAN DETECT
+==================================
+
+BX-25 | CLOSED ON PAPER | Sharp ternary threshold in BX-22
+For any irrational x replace θ_n by 3^n x and define
+   T_n(x)=H_{n+1} min_{1≤q≤H_n} ||q3^n x||.
+Then limsup T_n(x)≥1/3. For each c<1/3 the proof of BX-22 works
+with c in place of 0.26 because H_n/H_{n+2}→0. For the actual
+unrounded centers G_n−T_n(α)→0. No larger universal lower bound
+holds, as the following construction shows.
+
+Start at n=1 with q₁=1 and a₁=1. Given gcd(q_n,3a_n)=1, choose
+q_{n+1}≤H_{n+1} maximal subject to
+   3a_n q_{n+1}≡−1 mod q_n,     3∤q_{n+1}.
+This is possible since the progression step is prime to 3 and
+H_{n+1}≥3q_n. Then q_{n+1}=H_{n+1}−O(q_n). Set
+a_{n+1}=(3a_n q_{n+1}+1)/q_n. The new coprimality follows at once,
+and x_n=a_n/(3^n q_n) increases by exactly
+   1/(3^{n+1} q_n q_{n+1}).
+The positive tail to its limit x is asymptotic to the first omitted
+increment because q_n/q_{n+2}→0. If x had fixed denominator b, the
+positive difference x−x_n would be ≥1/(b3^n q_n), impossible for
+large n. Hence x is irrational. Evaluating at the admissible q_n
+gives T_n(x)≤(1+o(1)) H_{n+1}/(3q_{n+1})→1/3 as an upper bound.
+This proves sharpness. It does not assert equality for ζ(7).
+
+BX-26 | CLOSED ON PAPER | !! Obstruction to exact rational matching
+Consider a different proposed transfer that would match the two
+unrounded recurrences exactly modulo rational offsets. For s=3,7
+write A_{s,n}=Σ_{j=1}^n (−1)^{j−1} T_j(n)/j^s, with T_j(n) as in
+BX-17. Thus A_{7,n}=B_n. For any rational c_n of unrestricted height
+let D_n be the least common multiple of the reduced denominators of
+   A_{7,n}−c_n A_{3,n}   and   A_{7,n−1}−c_n A_{3,n−1}.
+The same weight c_n is used at the two indices. Then
+   liminf (log D_n)/n ≥ 3.                                       (AC)
+The estimate is uniform over the chosen weights. It concerns exact
+rational offsets only, not errors of approximation on the circle.
+
+First observe that for every h≥2,
+   A_{7,h}/A_{3,h} ≤ 8/7 < 7/6 ≤ H_h^{(6)}/H_h^{(2)}.
+Indeed, after reversing the two sums in A_{s,h}, each inner alternating
+partial sum lies between 1−2^(−s) and 1. For the other ratio put
+L_j=Σ_{i≤j}1/i and O_j=Σ_{i≤j, i odd}1/i. Then H_j^{(1)}=2O_j
+and O_j≤(L_j+1)/2 by pairing each odd i≥3 with i−1. By (R),
+H_j^{(5)} is twice the sum of 1/(i₁⋯i₅) over nondecreasing indices
+up to j with i₁ odd. Keep the all-ones tuple and for each i≥2 keep
+   (1,1,1,1,i), (1,1,1,2,i), (1,1,2,2,i).
+Thus H_j^{(5)}≥2[1+(7/4)(L_j−1)]≥(3/2)H_j^{(1)} for j≥2 since
+L_j≥3/2. At j=1 both equal 2. Summing after division by j yields
+H_h^{(6)}≥(3/2)H_h^{(2)}−1. Since H_h^{(2)}≥H_2^{(2)}=3, this
+proves the separation.
+
+Fix K>2. Take primes n/K<p≤n/2 not dividing n, and let h=floor(n/p).
+For large n, h≥2 and p²>n. The two congruences of BX-19 at height 1
+give, for s=3,7,
+   p^s A_{s,n} ≡ 3^{n−hp} A_{s,h} mod p,
+   p^{s−1}H_n^{(s−1)} ≡ H_h^{(s−1)} mod p.
+All right-hand factors except the displayed power of 3 range over
+fixed finite sets of positive rationals. For large n their numerators,
+denominators and the nonzero ratio differences are p-units.
+
+Suppose p⁶∤D_n. Both rational offsets have valuation at least −5.
+At index n the two terms can cancel sufficiently only if v_p(c_n)=−4
+and p⁴c_n≡A_{7,h}/A_{3,h} mod p. Subtracting three times the earlier
+offset and multiplying by n gives H_n^{(6)}−c_n H_n^{(2)} of valuation
+at least −5 by (R). Multiplication by p⁶ now forces
+p⁴c_n≡H_h^{(6)}/H_h^{(2)} mod p, contradicting the separation above.
+For c_n=0 the first valuation alone is already impossible.
+Each such prime supplies p⁶. The primes discarded because p|n cost
+at most log n. PNT gives liminf ≥6(1/2−1/K), and K→∞ proves (AC).
+
+BX-27 | CLOSED ON PAPER | Joint equidistribution of the increments
+From (R), n(A_{s,n}−3A_{s,n−1})=H_n^{(s−1)}. For each finite list
+of distinct odd s≥3 these increments are jointly equidistributed
+modulo 1, including the pair s=3,7. This is unconditional and does
+not transfer equidistribution to the original values A_{s,n}.
+
+To see it, the recurrence gives the exact generating function
+   Σ_{r≥1} H_n^{(r)} z^{r−1}
+      = Σ_{j≤n, j odd} (2/j) Π_{l=j}^n (1−z/l)^(−1)     (|z|<1).
+A direct asymptotic is convenient. By the same integral as BX-17,
+   H_n^{(r)}=2n ∫₀¹(1−2x)^{n−1}(−log x)^r dx/r!.
+Expand the binomial and integrate powers to verify the identity.
+On x≥1/2 put v=1−x. Since −log x≤2v, this part is O_r(n^(−r)).
+On x<1/2 put u=2nx. Replacing (1−u/n)^{n−1} by e^(−u) gives
+   H_n^{(r)}=P_r(log n)+O_r((1+log n)^r/n),
+   P_r(y)=∫₀^∞ e^(−u)(y+log(2/u))^r du/r!.
+Indeed on 0≤u≤n^(1/3) the kernel difference is
+O(e^(−u)(u+u²)/n) by the Taylor expansion of log(1−u/n). On the
+remaining interval the kernels are bounded by O(e^(−u/2)), and the
+extension of the integral beyond n has exponentially small error.
+
+Every nonzero integral linear combination for distinct r=s−1≥2
+therefore has phase P(log n)+o(1) with degree d≥2, since the leading
+coefficient of P_r is 1/r!. For n∈[X,2X) comparison of the exponential
+sum with its integral costs O_P(1+(log X)^{d−1}) before the small
+phase replacement error. The derivative P′(log t)/t is eventually
+monotone of constant sign and size comparable to (log X)^{d−1}/X.
+Integration by parts gives an integral O_P(X/(log X)^{d−1}).
+The normalized Fourier coefficient is consequently O_P(1/log X).
+Weyl's criterion proves the claim on dyadic blocks and by summation
+on initial segments.
+
+Important limitation. The operation n(A_{s,n}−3A_{s,n−1}) annihilates
+the entire term 3^n(1−2^{1−s})ζ(s). The same increment law would hold
+if an arbitrary constant times 3^n were added to each sequence. It
+therefore supplies no nonvanishing assertion for the actual anchor
+coefficients of BX-23.
+
+
+BX-28 | CLOSED ON PAPER | One anchor for every odd order
+For α_k=ζ(2k+1), k≥1, use the same p_n,q_n and the same b_n,d_n
+as in BX-23. Form z_{k,n} with the integer centers of BX-09 for
+order 2k+1. Define u_{k,n},v_{k,n} by (Y). Its proof uses only the
+rounding bound, divisibility of b_n and irrationality of β. Hence
+   KGRH_WEAK_COFINAL for every k
+   ⇔ ∀k≥1, sup_n |u_{k,n}|=∞.
+At k=1, α₁=β and eventually (u_{1,n},v_{1,n})=(b_n,0).
+In particular, nonzero jumps w_n are unnecessary even in a known
+irrational case. At k=3 the open task is to exclude the eventual
+zero alternative. Neither the finite shift at n=315 nor the dual
+estimate for the given interval is asserted at any other order.
+
+14   CONTINUATION FROM ONE FULL SCALE
+=======================================
+
+Throughout §§14–16 use the notation of SHIFT_FINITE_TRANSFER.txt.
+For s=2k+1≥3, put x_s=ζ(s) and
+   h_s(N)=Σ_{m=1}^{N²} m^(−s),    τ_s(N)=1/((s−1)N^(2s−2)),
+   R_s(j,N)=floor(N j h_s(N)) mod N,           1≤j≤N,
+   D_k(N)=#{R_s(j,N) : 1≤j≤N},    A_k={N : D_k(N)=N}.
+We use h_s for that note's H_s to keep H_n=3^{n²} in §17.
+The integral test gives 0<x_s−h_s(N)<τ_s(N)≤1/(2N⁴).
+A full scale means N∈A_k. The counts concern the rational partial
+sums, with bins closed on the left and open on the right.
+
+BX-29 | CLOSED ON PAPER | Convergents and terminal scales | AX-03
+Every regular continued-fraction convergent p/q of x_s supplies a
+full scale q. Indeed q=1 is automatic. For q≥2 the next denominator
+r is ≥q+1, if present. Consequently
+   q² |h_s(q)−p/q| < q/(q+1)+1/(2q²) < 1.
+For a terminal convergent the first error term is zero. At indices
+1≤j≤q the floors are jp plus a common 0 or −1. Coprimality gives
+the permutation. This uses convergents from both sides.
+
+If x_s=a/b in lowest terms, then for every N≥b one has D_k(N)=b.
+Indeed 0<Nj(x_s−h_s(N))<1/b, so the floor is ceil(Nja/b)−1.
+Modulo N the b values are the shifted ceilings at the b-grid.
+Successive grid positions are spaced by N/b≥1, including across
+the endpoint. All b classes occur. If x_s is irrational, every
+fixed initial list of its multiples is separated on the circle.
+The corresponding h_s(N) multiples remain separated for large N,
+so D_k(N)→∞, and the convergents give arbitrarily large full scales.
+
+In particular, at a full N≥2 the following are equivalent.
+   No larger full scale exists.
+   N x_s is integral.
+   x_s = (floor(N h_s(N))+1)/N.                                 (AD)
+For the middle condition, every smaller rational denominator is
+already excluded by fullness. The last numerator is forced by the
+strict one-sided error. A terminal row must have R_s(N,N)=N−1
+and the entire row must be j↦ja−1 mod N with gcd(a,N)=1.
+Passing this row test alone does not establish termination.
+
+BX-30 | CLOSED ON PAPER | !! One label supplies a successor
+For a full N≥2 at order seven, a larger full scale exists if and
+only if there is an M≥N² such that
+   1 ≤ R_7(N,M) ≤ M−2.                                           (AE)
+Each successful M yields an explicit r∈A_3 with N<r≤M. Only the
+single input j=N is tested in the row at M. Fullness of M is not
+required. If a successor exists, (AE) holds at every sufficiently
+large M, hence a search restricted to powers of two also suffices.
+
+Proof. Write α=ζ(7). If Nα is integral the label is always M−1.
+Otherwise {N h_7(M)} tends to a point strictly between 0 and 1.
+To prove the bound and construct r, first observe that
+   ||q h_7(N)|| ≥ 1/N²                  (1≤q<N).
+If |q h_7(N)−a|<1/N² then every N j h_7(N) differs from N j a/q
+by less than 1/q, always on the same side or identically zero.
+Since the fractional grid has step 1/q, the floors agree with the
+rational floors except for a common downward shift at integral
+positions in the negative case. They are periodic modulo N with
+period q. This contradicts fullness at j=1 and j=1+q.
+It follows for every M≥N² that
+   ||q h_7(M)|| > 1/N²−1/(6N¹¹) > 1/(N²+1)       (q<N).
+At q=N, (AE) gives ||N h_7(M)||≥1/M. Choose a reduced a/r by the
+circle pigeonhole principle applied to j h_7(M), 0≤j≤M. Then
+   1≤r≤M,    |r h_7(M)−a|≤1/(M+1).
+Reduction only decreases the error. Both preceding lower bounds
+exclude r≤N. By monotonicity of h_7,
+   r² |h_7(r)−a/r| < r/(M+1)+1/(6r¹⁰) < 1.
+Thus r is full by the floor argument in BX-29. All steps are finite
+rational decisions once M is supplied.
+
+An alternative input is any proved lower bound 0<ℓ≤||Nα||.
+For M=max(N²,ceil(1/ℓ)), the same construction works, since
+   ||N h_7(M)|| > 1/M−N/(6M¹²) > 1/(M+1).
+One may use ℓ=||NP/W||−NE/W from BX-04 whenever this is positive.
+Refinement eventually yields such an ℓ exactly in the nonterminal
+case. This alternative need not wait for an interior bin.
+
+Rank version. If D_k(M)>N≥1, there is a constructive full scale
+N<r≤M² for s≥5, or N<r≤M²+M for s=3. For s≥5 choose a/r using
+h_s(M) and budget M². A denominator r≤N would force period r at M
+because |r h_s(M)−a|≤1/(M²+1). For r≤M the change to h_s(r) costs
+at most 1/(2r²) after multiplying by r². For M<r≤M² it costs at
+most M⁴/(4M⁸)<1/(M²+1), leaving r²|h_s(r)−a/r|<1 in both cases.
+For s=3 use h_3(L) and budget L=M²+M. If r≤N<M then
+   |r h_3(M)−a| < 1/(L+1)+1/(2M³) < 1/M²,
+again impossible. The change from h_3(L) to h_3(r) costs at most
+1/(2r²), which suffices since r≤L.
+
+Start at N₀=119 as certified in NUM-07. In (AE) try dyadic M in
+increasing order starting at M≥N². At the first success take the
+least possible r in the proof, and repeat with N replaced by r.
+This procedure reaches unbounded scales if and only if WX-01 holds.
+In the rational case any sequence of successful steps must stop at
+the reduced denominator, where no search succeeds. Nontermination
+of a search by itself cannot certify equality in (AD).
+
+BX-31 | CLOSED ON PAPER | !! A two-scale test on the ζ(3) anchor
+Let 2≤L₁<L₂<⋯ be ANY sequence of integers. In the notation above,
+   x_s irrational ⇔ 12 D_k(L_i) D_k(L_{i+1}) > L_i²
+                     for infinitely many i.                      (AF)
+In particular take s=7 and L_i=q_i from BX-23, the convergent
+denominators of ζ(3) after q₀=1. These scales are full for order
+three and cofinal by Apéry. The right side is a direct test of the
+weak seven target on this known sequence. No assertion about ζ(5)
+is required. In contrast SHIFT(2) uses scales full at order five,
+so its unboundedness would also prove irrationality of ζ(5).
+
+Proof. At L put D=D_k(L), x=h_s(L). Minimize ||b x|| for 1≤b≤L,
+choosing the least minimizer, and take a nearest a. Then gcd(a,b)=1
+and |bx−a|≤1/(L+1). The first b points visit all b bins of length
+1/b by the common-floor argument, since b|bx−a|<1. Each L-bin
+intersects at most two such bins, whence b≤2D. If D≤L/2, a bin with
+m≥L/D points contains two with spacing <1/(L(m−1))≤2D/L²,
+including zero spacing if points repeat. If D>L/2, use 1/(L+1).
+Thus
+   b≤2D,     |b x_s−a| < 3D/L².
+For successive L<L' the absolute integer determinant |ab'−a'b| is
+strictly below 6DD'(1/L²+1/L'²)<12DD'/L². Eventual failure of
+(AF)'s strict inequality forces the fractions to be equal throughout
+the tail. Their errors tend to zero since D≤L, so x_s is rational.
+The converse follows from eventual constant rank in BX-29.
+
+In fact the exact arithmetic obligation can be stated using one
+label at each anchor. Put t_n=R_7(b_n,q_n) with b_n as in BX-23.
+Here b₁=1, and for n≥2 we have
+b_n≤2^{n/8}≤φ^{n−1}≤q_n. Then
+   α irrational ⇔ 1≤t_n≤q_n−2 for infinitely many n.              (AG)
+If α is rational, b_n clears its denominator eventually, giving
+t_n=q_n−1. Conversely if only edge labels occur eventually, let
+c_n be a nearest integer to b_n α. Then
+   |b_n α−c_n| ≤ 1/q_n + b_n/(6q_n¹²).
+The right side tends to zero exponentially. Since d_n≤n+2,
+|c_{n+1}−d_n c_n| tends to zero. This integer vanishes eventually,
+so c_n/b_n is constant on a tail and equals α in the limit.
+For the actual 235000≤n≤1280000, NUM-06 yields
+   ||b_n α|| ≥ ||h b_n α||/h > 2^(−156016)
+whereas the edge-label bound is <2^(−156016) by BX-24. Thus (AG)
+holds at all 1,045,001 stated indices. No extrapolation is used.
+
+15   FULL SCALES AT ORDERS THREE, FIVE AND SEVEN
+=================================================
+
+NUM-07 | VERIFIED INTEGER CALCULATION | !! Six continued-fraction lists per order
+Let U=2^158000. Use odd_center from §12 separately at (200000,2)
+and (320000,1). For each order s and each center take the regular
+continued fractions of (P−E)/W, P/W, (P+E)/W through the first
+denominator >U inclusive. All six digit lists coincide at each s.
+The open interval between the endpoints lies in the resulting
+continued fraction cylinder. Indeed the numbers with a given prefix
+form the interval parametrized by the final complete quotient, with
+possible endpoint conventions immaterial here. Thus the actual x_s
+has the listed prefix. The strict bounds in BX-04 and BX-09 apply
+whether or not x_s is rational. No decimal approximation is needed.
+
+Index 0 is the integer part. The count excludes q₀=1 and the first
+denominator above U. The last column gives the index of the largest
+digit, including the digit at the crossing.
+   s    digits   count in [2,U]  first q≥2   max digit   index
+   3     92189       92187            4        197106     32858
+   5     92345       92343           27        336724     39782
+   7     92290       92288          119       1096112      3655
+
+Checks on the last denominator ≤U and the next, residues mod 10^12
+   s    last bits   last residue    next bits   next residue
+   3      158000    575606770348      158001     065786170947
+   5      157999    387553003005      158002     980030983093
+   7      158000    548944890044      158001     628763990663
+
+In order seven the convergent denominator q_* at index 3654 has
+6291 bits and residue 350746315691 modulo 10^12. The initial full
+scales in this convergent sequence are
+   119, 120, 479, 1078, 1557, 4192, 5749, …
+Every integer 2≤N≤U, full or otherwise, has a full scale r with
+   N<r<1096113 N.                                                (AH)
+Take the first convergent denominator above N. The denominator
+recurrence gives the strict upper bound, since the preceding two
+denominators are at most N and strictly smaller than N respectively.
+For the first crossing after 1 the previous denominator is 0.
+The final crossing in the table is included for precisely this reason.
+In particular the chain is proved to continue beyond U once.
+
+Here is a compact reproduction using the §12 function odd_center.
+
+U = 1 << 158000
+def prefix(P,W):
+    a = []
+    v,q = 1,0
+    while q <= U:
+        assert W > 0
+        z,r = divmod(P,W)
+        a.append(z)
+        v,q = q,v+z*q
+        P,W = W,r
+    return a
+
+def denominators(a):
+    v,q = 1,0
+    for z in a:
+        v,q = q,v+z*q
+        yield q
+
+rows = {}
+for s in (3,5,7):
+    for J,w in ((200000,2),(320000,1)):
+        P,W,E = odd_center(J,w,s)
+        assert (E*U*U << 100) < W
+        for sign in (-1,0,1):
+            a = prefix(P+sign*E,W)
+            assert rows.setdefault(s,a) == a
+    print(s,len(a),len(a)-2,a[1],max(a),a.index(max(a)))
+    v = 0
+    for i,q in enumerate(denominators(a)):
+        if s==7 and i==3654:
+            print(q.bit_length(),q%10**12)
+        if q>U:
+            print(v.bit_length(),v%10**12,q.bit_length(),q%10**12)
+        v=q
+
+For the additional ternary check, use (200000,2) and the §12 cross
+function for the first denominator d above H=3^99225 at n=315.
+With M=3^315 the integer calculation gives
+
+P,W,E = odd_center(200000,2,7)
+M,H = 3**315,3**99225
+_,_,c,d,_ = cross(M*P,W,H)
+for sign in (-1,1):
+    assert (10**6*d*(abs(d*M*P-c*W)+sign*d*M*E))//W == 388643
+
+Thus d²|Mα−c/d|<0.388644. Since d>H, even adding M/(6d¹⁰) keeps
+the result below one. Both Mα and M h_7(d) yield full permutations
+at the very same scale d in NUM-05. See also §17.
+
+BX-32 | CLOSED ON PAPER | Alternating triples and retained labels
+If q≥2 is a convergent denominator of x_s and M≥2q, the first q
+labels at M are distinct. By best approximation of the second kind,
+for 1≤j<q and the preceding denominator q' one has
+   ||j x_s|| ≥ ||q' x_s|| ≥ 1/(q+q') ≥ 1/(2q−1).
+Here the initial integer convergent is nearest for these three orders.
+The loss at h_s(M) is at most q/(2M⁴)<1/(2q−1)−1/(2q). Thus the
+points have spacing greater than 1/M. This preserves distinctness,
+without identifying the numerical labels in two different grids.
+
+Read the three rows in the repeated order 7,5,3. Start with last=1
+and each time take the least denominator in the selected row ≥2 last.
+Stop before the first term above U. The finite computation gives
+61,220 terms, comprising 20,406 complete triples and two more terms.
+   first three triples           q₇         q₅         q₃
+                                119        325       1361
+                               4192      10507     147795
+                             462555    4288942   23866267
+The final complete triple has zero-based indices 92283,92335,92185
+and bit lengths 157990,157992,157993. The trailing terms have indices
+92286 and 92343. Each complete triple satisfies
+   q₇∈A_3,  q₅∈A_2,  q₃∈A_1,  D_3(q₅)≥q₇,  D_2(q₃)≥q₅.
+The bound D_3(q₃)≥q₇ also follows directly.
+
+from itertools import cycle
+iters = {s:enumerate(denominators(rows[s])) for s in rows}
+last = 1
+out = []
+for s in cycle((7,5,3)):
+    hit = next(((i,q) for i,q in iters[s] if q>=2*last),None)
+    if hit is None or hit[1]>U:
+        break
+    i,last = hit
+    out.append((s,i,last.bit_length(),last%10**12))
+assert len(out)==61220
+assert [t[1] for t in out[-5:]]==[92283,92335,92185,92286,92343]
+
+16   A SHARP FINITE BOUND FOR THE SEVEN ROW
+=============================================
+
+BX-33 | CLOSED ON PAPER | !! Optimal constant with cap U=2^158000
+For EVERY positive integer N, without a fullness assumption,
+   D_3(N) ≥ min(U,ceil(N/1046)).                                 (AI)
+At N=1046 q_* from NUM-07 there is equality D_3(N)=q_*. Hence even
+a real constant smaller than 1046 cannot replace it in this statement.
+The result trades slope for range and has no antecedent. In particular
+it does not improve the slope 1/402 under the adjacent-order hypothesis
+of SHIFT_FINITE_TRANSFER.txt at that note's smaller cap.
+
+Step 1. For 1≤q≤U the convergent preceding the first denominator
+above q and the best-approximation theorem give
+   q ||qα|| > 1/1096115.
+Indeed for that convergent p_i/q_i the complete quotient at i+1
+is at most a_{i+1}+1 and q_{i−1}/q_i≤1. Therefore
+   q_i ||q_i α|| ≥ 1/(a_{i+1}+2).
+The next digit needed is always in the table. At q_i=1 we use
+α−1<1/2. If N>1046 q, then for x=h_7(N)
+   q ||q x|| > 1/K,      K=1096116,                              (AJ)
+since q²/(6N¹²)<1/(6·1046¹²)<1/1096115−1/K.
+
+Step 2. Put c=1046. Suppose d=D_3(N)<min(U,N/c). There is a bin
+with m≥N/d>c points. Lift the inputs to
+   (j, N²{jx}) ∈ {(u,N²(ux−v)) : u,v∈ℤ}.
+The lattice has covolume N². Every triangle of points in this bin
+has doubled area less than N². Indeed the enclosing rectangle has
+both sides <N and the maximal doubled area is its area, by maximizing
+the determinant in one vertex coordinate at a time at the corners.
+The doubled area is a multiple of N², hence zero. All m points are
+collinear. In the integer (u,v) coordinates take the primitive
+direction (q,a) with q>0. Put δ=|qx−a| and E=N²δ. Since the m
+points span at least m−1 steps,
+   q,E < N/(m−1) ≤ N/c.
+For any two inputs in any common bin, the determinant of their
+difference with this primitive lattice direction has magnitude
+<(q+E)N<N². Thus all collisions occur within residue classes mod q.
+In particular d≥q. Here a is the nearest integer to qx, since
+δ<1/(cN), and gcd(a,q)=1. Put t=N/q and θ=qδ. By (AJ),
+   c<t,   1/K<θ,   Nδ=tθ<1/c,   t<K/c<1049.
+
+Step 3. In the class represented by j∈{1,…,q}, the starting
+rational offset is {Nja/q}. At index n in this class the signed
+displacement in bin units has magnitude n Nδ/q. The first is <1/c.
+The last, with n>N−q, is
+   >(t−1)tθ > (c−1)c/K > 3/4.
+Every displacement is ≤t²θ<1049/c<2. A crossed bin boundary
+therefore cannot be undone by reducing the bin number modulo N.
+
+For nonintegral t, the offsets run uniformly over a grid of size
+l=q/gcd(q,N)≥2. At least one third lie in [1/4,3/4], since
+floor(3l/4)−ceil(l/4)+1≥l/3 (check l=2,…,5, then use l/2−1).
+For either sign these classes occupy at least two bins. Thus
+d≥4q/3>N/c, a contradiction.
+
+For integral t all offsets are zero. The last index is (t−1)q+j.
+If j/q>1−(t−K/t), its displacement is strictly greater than 1,
+forcing at least two bins for either sign. The fraction of such
+classes is at least min(1,t−K/t). At t=1047 this is 93/1047>1/c.
+At t=1048 it equals 1. Thus d≥tq/c in both cases, again impossible.
+This proves (AI) by integrality.
+
+Step 4. At q=q_*, take the convergent p/q from the actual prefix.
+The next digit 1096112 gives q²|α−p/q|≤1/1096112. For N=cq,
+   N²|h_7(N)−p/q| < c²/1096112+1/(6N¹⁰)<1
+since c²=1094116. The unperturbed N j p/q are integral and the
+floors receive a common shift 0 or −1. Exactly q classes occur.
+Here q<U, as required for the equality to test the slope.
+
+BX-34 | CLOSED ON PAPER | A rank bound in the opposite direction
+For any real x, write D(N;x)=#{floor(Njx) mod N : 1≤j≤N}.
+For a reduced a/q with 1≤q≤N, define δ=|qx−a| and g=gcd(q,N).
+Then
+   D(N;x) ≤ q + g floor(N²δ/g) ≤ q+N²δ.                          (AK)
+Partition by j mod q. Each class starts from a rational offset
+{Nja/q}, and all displacements have one sign and magnitude ≤N²δ/q.
+For each class count one initial bin plus the strictly positive
+distances to subsequent boundaries in that direction up to N²δ/q.
+For a negative displacement at an integer offset the initial bin
+is the one immediately to the left. If δ=0 there is only one bin
+per class. Across the q classes the strictly positive distances
+are g/q,2g/q,…, each with multiplicity g, for either direction.
+This proves (AK), including exact boundary cases.
+
+This bound explains the universal obstruction to continuing a row
+by a fixed factor. For a convergent p/q of α and next denominator Q,
+   D_3(N) ≤ q+N²/Q+q/(6N¹⁰)                 (q≤N<Q).
+Long gaps between convergents can prohibit long intervals of full
+scales even for an irrational phase. A growth rule derived from
+finite data cannot simply be iterated outside its proven range.
+
+17   THE TERNARY SHIFT WITH SHARP UNIVERSAL CONSTANTS
+======================================================
+
+Return to H_n=3^{n²} and write θ_n=3^n x. Here x is an arbitrary
+real phase unless specified. The two questions below have different
+budgets. The first requires a full permutation of bins. The second
+only requires some point within a prescribed distance of each target.
+
+BX-35 | CLOSED ON PAPER | Full permutations with upper factor 3
+For every irrational x there are infinitely many n with an integer
+   H_n<N≤3H_{n+1},              D(N;θ_n)=N.                      (AL)
+The same N works for any perturbed phase differing from θ_n by at
+most 3^n/(6N¹²), in particular 3^n h_7(N) when x=α. A rational x
+has no such late successes in either formulation. Indeed its scaled
+denominators are bounded, so (AK) applies with error tending to zero.
+
+For every n take reduced a_n/b_n with
+   b_n≤3H_{n+1},      |b_n θ_n−a_n|≤1/(3H_{n+1}+1).
+If b_n>H_n infinitely often take N=b_n at these indices. The bin
+error after multiplication by N² is at most N/(N+1) plus the
+perturbation 3^n/(6N¹⁰), hence less than 1. Otherwise b_n≤H_n
+eventually. If b_{n+1}>H_n infinitely often, reduce the fraction
+a_{n+1}/(3b_{n+1}) to A/N. Then b_{n+1}≤N≤3H_{n+1} and
+|Nθ_n−A|≤1/(3H_{n+2}+1), again sufficient. If both alternatives
+fail, eventually b_{n+1}≤H_n and
+   |3a_n b_{n+1}−a_{n+1}b_n|
+       ≤ 3H_n/(3H_{n+1}+1)+H_n/(3H_{n+2}+1)<1.
+The determinant vanishes, forcing a_n/(3^n b_n) constant on the tail
+and x rational, a contradiction.
+
+Sharpness over irrational sources. Modify the construction in BX-25
+by choosing q_{n+1} maximal under the smaller cap H_{n+1}−H_n.
+The two congruence restrictions cost at most 3q_n in height, so
+   H_n−4H_{n−1} ≤ q_n ≤ H_n−H_{n−1}             (n≥2).
+The same positive series gives an irrational limit x with
+   |q_n θ_n−a_n|=(1+o(1))/(3H_{n+1}).
+By (AK), for H_n<N≤C H_{n+1} and fixed 0<C<3,
+   D(N;θ_n)−N ≤ q_n−N+(1+o(1))N²/(3H_{n+1}).
+For the perturbed phases one can add a uniform o(1) on this interval.
+The quadratic is convex in N, so it suffices to check both endpoints.
+At H_n the right side is at most
+   −H_{n−1}+(1+o(1))H_{n−1}/27,
+using H_n²/H_{n+1}=H_{n−1}/9. At C H_{n+1} it is
+   (−C+C²/3+o(1))H_{n+1}.
+Both are negative eventually. Thus no universal factor below 3
+suffices for (AL), even allowing nonaffine permutations.
+
+BX-36 | CLOSED ON PAPER | !! Optimal leading factor 3/2 for (X)
+For every irrational x, at infinitely many n one has simultaneously
+   ∀y∈ℝ ∃1≤j≤T_n,    ||j θ_n−y||<1/H_n,
+   T_n=3(H_{n+1}−1)/2.                                          (AM)
+In particular the single target y=β=ζ(3) in (AM) is equivalent to
+irrationality of x, since rational x has a bounded denominator and
+β is irrational. For x=α this replaces the factor 5 of BX-22 at
+cofinal indices. It makes no claim that a particular successful
+index of (W3) works with the smaller budget.
+
+Here is the covering argument. Write H=H_n, T=T_n. Suppose a reduced
+a/b satisfies H/2<b≤T and δ=|bθ_n−a|≤1/(T+1). The first b points
+are in cyclic order of the b-grid because all perturbations have
+one sign and magnitude ≤δ<1/b. Their gaps are at most 1/b+δ and
+at least 1/b−δ. If 2b>T this upper bound is <3/T<2/H. Otherwise
+δ<1/(2b), and the next b points are a translate by ±δ. They split
+each gap into a piece of length δ and a remainder ≤1/b. If δ=0
+the original grid already suffices. Thus the largest gap is strictly
+less than 2/H, proving coverage.
+
+Choose Dirichlet fractions at each level with budget T_n. If (AM)
+fails eventually their denominators satisfy b_n≤(H_n−1)/2. Lift
+the next fraction as in BX-35. Its reduced denominator is at most
+3(H_{n+1}−1)/2=T_n and at least b_{n+1}. Its error is even smaller.
+Eventual failure forces b_{n+1}≤H_n/2 too. The determinant now has
+upper bound
+   (3H_n/2)/(T_n+1)+(H_n/2)/(T_{n+1}+1) → 0.
+This implies rationality exactly as before.
+
+Sharpness even at one prescribed irrational target β. Fix 0<C<3/2
+and choose C/3<t₋<t₊<1/2. Choose a large integer k and a small open
+interval I about 1−1/(2·3^k), with closure in (C/(3t₋),1), such that
+for r in its closure
+   {3^k r}∈(t₊,1−t₊),     {3^j r} stays away from 0,1 for 0≤j≤k.
+These conditions hold at the center and persist on a small interval.
+
+Choose indices n_i with gaps g_i=n_{i+1}−n_i≥k+2 and positive
+integers c_i coprime to 3, with b_i=3^k c_i satisfying
+   t₋ H_{n_i}<b_i<t₊ H_{n_i},         {c_i β}∈I.
+Start with a₁=1. Impose
+   a_{i+1}c_i−3^{g_i}a_i c_{i+1}=1.
+Given gcd(a_i,c_i)=1 the congruence specifies one class for c_{i+1}
+modulo c_i. Also impose c_{i+1}≡1 modulo 3. For each of the finitely
+many possible classes modulo 3c_i, the rotation by 3c_i β is
+irrational, hence uniformly distributed. In each class the interval
+of allowed c_{i+1} has length tending to infinity and endpoints in
+fixed ratio. Subtracting the two equidistribution counts shows a hit
+in every class for every sufficiently late n_{i+1}. This removes
+the dependence of the class on g_i. The equation gives the next
+coprimality gcd(a_{i+1},c_{i+1})=1.
+
+Then x_i=a_i/(3^{n_i} b_i) increases by exactly
+   1/(3^{n_{i+1}} c_i b_{i+1}).
+Successive increments have ratio tending to zero, so the positive
+tail to the limit x is asymptotic to the next increment. This is
+o(1/(3^{n_i}b_i)), excluding rational x by integer separation.
+For n=n_i+j<n_{i+1}, write
+   θ_n=3^j a_i/b_i+Δ,   Δ=(1+o(1))/(3^{n_{i+1}−n}c_i b_{i+1}).
+The relative error is uniform within each block. Let
+d=3^{max(k−j,0)}c_i. Multiplication by d clears the rational part.
+For 1≤m≤C H_{n+1} the remaining displacement is in [0,d C H_{n+1}Δ].
+If j<k, the upper endpoint tends uniformly to 0 since n+1≤n_{i+1}−2.
+At j=0 the distance of dβ to an integer exceeds t₊ with a fixed
+margin, while d/H_n<t₊. At 1≤j<k this distance stays bounded away
+from 0 while d/H_n→0. If j≥k then d=c_i, d/H_n→0 and the endpoint
+is at most C/(3t₋)+o(1), strictly below {dβ}∈I with a fixed margin
+also away from wraparound. In all cases ||mθ_n−β||≥1/H_n for every
+allowed m eventually. This proves sharpness of the leading factor,
+without claiming that the particular pair ζ(7),ζ(3) is extremal.
+
+18   CLASSIFYING EVERY FULL SCALE
+==================================
+
+BX-37 | CLOSED ON PAPER | !! Exact permutation criterion
+Fix M≥2 and x=h_s(M). Write y=Mx=a+θ with a integral, 0<θ<1.
+Put D=M+1 and c=1+floor(Mθ). We may replace x by −x before taking
+a,θ,c so that c≤D/2. Then M is full if and only if
+   gcd(c,D)=1,   floor(nθ)=floor(nc/D) for 1≤n≤M,                (AN)
+and at least one of the following holds.
+   I.   c divides M,  gcd(a,M)=c.
+   II.  a+c≡0 mod M.
+
+No n y is integral for 1≤n≤D. Indeed by Bertrand there is a prime
+M²/2<p≤M² appearing in a unique summand of h_s(M), so its valuation
+there is −s. For M≥3 this prime exceeds M+1, and for M=2 use p=3
+with s≥3. Thus changing sign replaces every bin f(n)=floor(ny)
+mod M by −1−f(n) mod M and c by D−c, preserving fullness.
+
+Necessity of (AN). Suppose f permutes the residues. Put m=c−1=f(M).
+For r=f(n), 1≤n<M, the following two maps each take r to either r
+or r+1 modulo M:
+   r ↦ f(n+1)−a,       r ↦ m−f(M−n).
+Each image misses precisely 0, so adjoining m↦0 completes each
+permutation. There is only one possible completion with this rule.
+The inputs 0,…,m−1 must advance by 1, and those >m must stay fixed.
+This follows successively from the unique preimages starting at 0,
+including the cases m=0 and m=M−1. The two carry tests therefore agree:
+   {nθ}>1−θ   ⇔   {nθ}>{Mθ}                      (1≤n<M).
+Neither threshold is attained there. If Dθ>c then {Dθ} is the
+smallest positive residue of kθ, 1≤k≤D. Indeed {Dθ}={Mθ}+θ−1<θ,
+and a smaller residue at k≥2 would put {(k−1)θ} strictly between
+the thresholds. If Dθ<c then {Dθ}={Mθ}+θ>θ is the largest residue,
+by the same subtraction. Equal residues cannot occur.
+A common divisor of c,D greater than one would give a still closer
+residue on the same side by dividing Dθ−c. Likewise, a difference
+of floors at n<D would give a closer residue on that side, since
+n|θ−c/D|<|Dθ−c|. This proves (AN).
+
+Classification under (AN). If c=1, f(n)=an mod M and I is necessary
+and sufficient. Otherwise the c−1 carry positions
+   n_h=floor(hD/c),       1≤h<c
+have f(n_h) running through 0,…,c−2 by the carry rule. Hence
+   y₀=0,    y_h=[a floor(hD/c)+h]_M        (1≤h<c)
+permute 0,…,c−1, fixing 0. Write D=lc+r with 1≤r<c. The increments
+of y_h are congruent to al+1 or al+1+a according to the increments
+of floor(hr/c). Their actual values lie in [−(c−1),c−1], an interval
+of length <M, so each residue fixes its value uniquely.
+If r=1, all increments agree and must equal 1, giving c|M and c|a.
+If r>1 both occur. Write their values as v,v+t, with t≡a mod M.
+For p_h=[rh]_c we have
+   y_h=vh+t floor(hr/c)=(v+tr/c)h−(t/c)p_h.
+Since the p_h and the y_h both permute 0,…,c−1, summing gives
+y_h=h+z(h−p_h) with z=t/c. Equality of sums of squares now yields
+   z(z+1) Σ_h (h−p_h)²=0.
+As p₁=r>1, we have z=0 or −1. The first would imply a≡0 mod M,
+so f(1)=f(2) because 2c<D. The second gives II.
+
+To finish the case c|M and c|a, put d=M/c. Then floor(nc/D)
+equals floor((n−1)/d). Each of the c groups of length d has a
+different output residue modulo c. Inside a group the step a
+permutes the corresponding class exactly when gcd(a,M)=c. This
+proves I and its sufficiency. Under II, multiplying the floor by
+D≡1 mod M shows
+   f(n)≡(aD+c)n−[cn]_D≡−[cn]_D mod M.
+These are also a permutation. This completes the criterion.
+
+Useful exact forms. For I the permitted interval for θ is
+   (c−1)/((c−1)d+1)<θ<1/d,
+from the last group start and the first group end. These extremes
+suffice for all groups. Equivalently, without choosing an orientation,
+a reduced p/d and M=cd with d≥2 give a permutation of type I exactly
+when
+   (M−d)/(M−d+1) < M |d h_s(M)−p| < 1.                          (AO)
+Here the sign chooses a=±cp. In particular c=1 means just the
+usual affine permutation, allowing a common shift of −1.
+
+For II the rational grid at (AN) has the form y₀=M p/D with
+p=(aD+c)/M coprime to D, allowing an overall sign reversal.
+Before orienting, the fractional numerator is −p mod D. Set x=h_s(M).
+For a proposed reduced p/D let e=D x−p, and take 1≤j<D with
+   (−p)j≡−sign(e) mod D.
+The floor agreement with this grid holds exactly when
+   M j |e| < 1.                                                  (AP)
+In fact the displacement in bin units at n is n M e/D. The first
+boundary distance in that direction is l/D, 1≤l<D, where
+n≡lj mod D, hence n≤lj. The most stringent test is attained at
+n=j. Agreement gives the permutation by II, also before any sign
+change. If j≤2, the oriented c is 1 or (D−1)/2 respectively.
+Both give I since c|M and a≡−c mod M. Thus a genuinely additional
+case II has j≥3.
+
+A general sparsity consequence. The number of full scales ≤X is
+O(log(2X)) uniformly for s≥3. In II, (AP) implies
+|x_s−p/D|≤1/(MD)+1/(2M⁴). In I, (AO) similarly gives
+|x_s−p/d|≤1/(Md)+1/(2M⁴). For either denominator in [V,2V) only
+O(1) reduced fractions can occur by spacing ≥1/(4V²). For a label
+in I, either M=d or d≤M/2. In the latter case t=|d x_s−p| obeys
+   |1−Mt| ≤ 1/(M−d+1)+d/(2M³) ≤ 3/M.
+For M≥6 this puts M within 6 of 1/t. The bounded smaller M cost
+only a constant. Summing over dyadic intervals proves the claim.
+It provides an upper bound even without irrationality.
+
+BX-38 | CLOSED ON PAPER | !! At most four candidates in each gap
+Specialize to α=ζ(7) and use p_i/q_i for its convergents locally,
+with q₀=1, q₁=119 and q₂=120. If q=q_i<Q=q_{i+1}, i≥1, set
+b=q_{i−1} and, for i≥2, h=q_{i−2}. Between q and Q the only possible
+full scales are
+   b+q,       Q−q,       q+b−h (i≥2),       Q−1.                  (AQ)
+Discard duplicates and entries outside the open interval. Test the
+first two by (AO) at d=M with numerators p_{i−1}+p_i and p_{i+1}−p_i
+respectively. Test the third by (AO) at d=b with numerator p_{i−1}.
+Test the fourth by (AP) at denominator Q with numerator p_{i+1}.
+A scale is included if any of its applicable tests succeeds.
+There are no full scales from 2 through 118, since the prefix yields
+α−1<1/119.5 and M²(α−1)<M−1 throughout that range. Index 1 is full.
+
+Proof for type II. In the case j≥3, (AP) implies
+   D²|α−p/D| < D/(3M)+D²/(6M¹²)<1/2
+for M≥119. Legendre's criterion forces D a convergent denominator.
+Thus D=Q in this gap. This proves the fourth candidate.
+
+For type I the denominator d≥2 satisfies
+   d²|α−p/d| < d/M + d²/(6M¹²) ≤ 1+1/(6d¹⁰).                    (AR)
+We give details on which fractions this permits. If d equals a
+convergent denominator ≥119, the numerator must be the same since
+the sum of the two bounds for |dα−p| is less than 1. Otherwise let
+v=q_l<d<q_{l+1}=a v+w with w=q_{l−1}, using w=0 at l=0.
+The determinant with p_l/v has absolute value bounded by
+   d/q_{l+1} + (v/d)(1+1/(6d¹⁰)) < 2.
+It is nonzero, hence ±1. The signed errors dα−p and vα−p_l must
+be opposite. Otherwise its magnitude is bounded by the maximum of
+these same two summands, each less than 1. The determinant sign
+therefore agrees with the next convergent. In the adjacent unimodular
+basis the fraction is
+   (p_{l−1}+k p_l)/(w+k v),      1≤k<a
+with p_{−1}=1. Let r=w/v and let a+ω be the next complete quotient,
+0≤ω<1. Set t=k+r, T=a+ω+r. The exact error is
+   d²|α−p/d|=t(T−t)/T.
+For l≥1 and 2≤k≤a−2, t≥2+r and T−t≥2. This gives a lower
+bound 1+r/(4+r)>1+1/(6d¹⁰), since r≥1/v. For l=0 we have a=119
+and the minimum on 2≤k≤117 is at least 2·117/119. Hence only
+the first or last intermediates survive. Further, for l≥1 all
+intermediates have error at least (1+r)/(2+r)>1/2+1/(6d¹⁰).
+For l=0 and d≥2 it is at least 118/119. Therefore when d≤M/2
+in (AR), d must be a convergent denominator. The case d=M already
+gives the first two candidates in (AQ).
+
+For d≤M/2 put t=|dα−p|. Formula (AO) gives
+   1−1/(M−d+1)−d/(6M¹¹) < M t < 1+d/(6M¹¹),
+so M−1<1/t<M+3 for M≥119. For the convergent with denominator d
+and next denominator v', one has v'≤1/t≤v'+d. If d≤q_{i−2},
+then v'+d≤q, impossible. If d=b then M<q+b+1, hence M≤q+b.
+The only multiple of b in (q,q+b] is q+b−h since q=a_i b+h,
+0<h<b for i≥2. At i=1, b=1 is inadmissible. Finally if d=q
+then Q−M<3, yet Q−M≥b≥119 for i≥2 because M is a multiple of q.
+The first gap after 119 is empty. This exhausts (AQ). A rational
+terminal denominator has no larger full scale by BX-29.
+
+NUM-08 | VERIFIED INTEGER CALCULATION | !! Exhaustive count through U
+The classification gives exactly
+   # (A_3 ∩ [2,2^158000]) = 132862.                               (AS)
+Here are the individual tests. If the first and last intermediate
+coincide they are counted once, under first. The other types were
+tested separately and gave no hits.
+   type                            tested      passed
+   convergent in [2,U]              92288       92288
+   first intermediate               53849       28076
+   distinct last intermediate       38177       12498
+   multiple with d=b                92286           0
+   neighbor with D=Q                92286           0
+Both parameter choices of NUM-07 gave identical counts. The full
+scales in [2,6000], also checked by a direct bin scan with rational
+enclosures, are
+   119, 120, 359, 479, 599, 1078, 1557, 2635, 4192, 5749.
+Thus the convergent list alone misses 40,574 full scales in (AS).
+
+For reproduction put S=2^60. The residuals at the center P/W are
+u=|bP−p_{i−1}W| and v=|qP−p_i W|. They obey w=u−a v at Q=b+a q.
+The intermediate residuals are u−v and w+v. For each tested pair
+(M,d) the change in M|d x−p| from P/W to x=h_7(M) is at most
+   M d (E/W+1/(6M¹²)) < 1/S.
+Here M≥119, d≤M+1, and U² E/W<2^(−100). The positive lower bound
+in the following comparison also ensures the residual signs agree
+with the actual continued fraction at the neighbor tests. There
+the inverse in (AP) is Q−q by the alternating determinant identity.
+The compact code uses the top 90 bits for outward bounds only.
+Every interval comparison is strict and a straddling test would fail.
+
+from collections import Counter
+S=1<<60
+U=1<<158000
+def top(x):
+    k=max(0,x.bit_length()-90)
+    return x>>k,k
+def enclose(m,r):
+    a,i=top(m)
+    b,j=top(r)
+    v,k=top(W)
+    f=i+j-k
+    L=max(0,f)
+    R=max(0,-f)
+    lo=(S*a*b<<L)//((v+1)<<R)-1
+    hi=(S*(a+1)*(b+1)<<L)//(v<<R)+2
+    assert 0<lo<hi
+    return lo,hi
+def test(m,r,u=0):
+    lo,hi=enclose(m,r)
+    if lo>S or (u and hi*(u+1)<u*S): return False
+    assert hi<S and (not u or lo*(u+1)>u*S)
+    return True
+def census():
+    digits=rows[7]
+    h,b,q=0,0,1
+    u,v=W,P-W
+    cats=Counter()
+    hits=Counter()
+    count=0
+    for i,a in enumerate(digits[1:]):
+        Q=b+a*q
+        w=u-a*v
+        assert 0<w<v
+        extra={}
+        def add(m,k,yes):
+            assert q<m<Q and m<=U
+            cats[k]+=1
+            if yes:
+                hits[k]+=1
+                extra.setdefault(m,[]).append(k)
+        if i>0:
+            if a>=2:
+                m=b+q
+                if m<=U: add(m,'first',test(m,u-v))
+                if a>2 and Q-q<=U: add(Q-q,'last',test(Q-q,w+v))
+            if i>=2:
+                m=q+b-h
+                if m<Q and m<=U: add(m,'multiple',test(m,u,m-b))
+            if q<Q-1<=U:
+                lo,hi=enclose(Q-1,w)
+                d=Q-q
+                assert hi*d<S or lo*d>S
+                add(Q-1,'neighbor',hi*d<S)
+        if Q<=U:
+            extra[Q]=['convergent']
+            cats['convergent']+=1
+        count+=len(extra)
+        h,b,q=b,q,Q
+        u,v=v,w
+    assert count==132862
+    assert cats==Counter(convergent=92288,first=53849,last=38177,
+                         multiple=92286,neighbor=92286)
+    assert hits==Counter(first=28076,last=12498)
+    return count
+
+for J,z in ((200000,2),(320000,1)):
+    P,W,E=odd_center(J,z,7)
+    print(census())
+
+Each top pair (a,i) encloses its integer between a·2^i inclusive
+and (a+1)·2^i exclusive. Therefore enclose gives strict bounds
+after division by S even accounting for both changes of phase.
+Only the neighbor test needs the sign to determine the inverse.
+
+A check independent of the classification through 6000 uses
+T=10^36 and the (200000,2) center. For each M from 119 to 6000 take
+   L=M(floor(T(P−E)/W)−ceil(T/(6M¹²))),   R=M ceil(T(P+E)/W).
+The floors of jL/T and jR/T agree at every index used, stopping at
+the first repeated bin or at j=M. Reducing the common floors mod M
+gives exactly the ten full scales stated above. For M<119 the initial
+inequality in BX-38 suffices, excluding M=1 from the count.
+
+The complete list in (AS) is finite. BX-37 and BX-38 neither
+supply infinitely many convergents nor exclude a terminal scale
+beyond U. In particular (AS) does not discharge WX-01.
+
+19   DEPENDENCIES AND OPEN REGISTER
+====================================
+
+Cross-notes used
+  SHIFT_FINITE_TRANSFER.txt, §§1–6. The harmonic bins and the adjacent
+    SHIFT(k) quantifier are unchanged. BX-31 uses a direct map from
+    order three to seven. The two adjacent transfers in BX-32 remain
+    finite. The new unconditional capped bound in BX-33 is specific
+    to seven and does not replace the all-order bound in that note.
+  OZI_UPSF_MASTER_ISOMETRY_MERGE.txt. The observations used here are
+    separated rank and scalar tests. No transfer to a higher moment
+    or to a half-plane of continuation is used.
+  KGRH_ARITHMETIC_IDENTITIES_B-TIER.txt, revision 4, AI-015, AI-031,
+    AI-052–055. Factorial collapse, integer center and minor-block proof.
+  KGRH_WEAK_COFINAL_B-TIER.txt, BX38–43 and BX56–63. Abel receiver,
+    centered zeros, Euler recurrence and denominator obstruction.
+    BX-17–20 here use the base-three unrounded binomial tail. The
+    surviving polynomial filters are treated via their actual reduced
+    denominators and a two-endpoint expansion. The later BX64–75
+    Padé forms involve different coefficients. Their required primitive
+    gcd estimate is not assumed in the anchor argument.
+  AHVRPNT_KGRH_MASTER_ISOMETRY_B-TIER.txt, BX25–26. Prime-denominator
+    cutoff and recovery of the residue. Section 4 here uses a quadratic
+    phase, separate composite-denominator estimates, and actual zeros.
+  KGRH_B-TIER.txt and KGRH_GENERALIZED_PROPERTIES_B-TIER.txt.
+    Compare BX71 in the first and BX38, BX46–47 in the second.
+    The local rational obstruction is retained. The height certificate
+    allows a uniform numerical bound over a finite modulus range.
+    The canonical continuation problem remains a separate parent goal.
+    Later BX84–86 and generalized BX63–64 separate orbital averages
+    from pointwise information. The present checks use the specified
+    ζ centers without any average over their conjugates.
+
+Logical order
+  Strong cofinal KGRH at k=3 ⇒ weak cofinal KGRH at k=3.
+  Weak cofinal KGRH ⇔ W ⇔ (A) ⇔ (B) ⇔ liminf J_q<1/8 ⇔ ζ(7)∉ℚ.
+  The preceding conditions are also equivalent to Z_n>1/5 infinitely
+  often in BX-18. Each equivalence separates the two possible cases.
+  The particular case realized by ζ(7) is not determined by that proof.
+  Formula (E) puts the same question simultaneously to all odd orders.
+  Revision 3 adds, at k=3, the equivalent tests (V), (W3), the
+  ζ(3) specialization of (X) at unbounded n, and sup_n |u_n|=∞.
+  The original W in BX-02 remains the prime witness statement.
+  Revision 4 adds the full-scale continuation test (AE) at every
+  full N≥119, the cofinal versions of (AF) and (AG), and the
+  ζ(3) specialization of (AM). Each is equivalent to the same target.
+  BX-37–38 and NUM-08 classify and count successes only through
+  the stated cap for the numerical application.
+
+WX-01 | OPEN | KGRH_SEVEN_QUADRATIC_PRIME_CANCELLATION
+Prove for the explicit integers in BX-04, without assuming that ζ(7)
+is irrational, that for every n₀≥2 some n≥n₀ satisfies
+   (4n)^40 |S_n|^40 < 2^(39n).
+Equivalently, prove (A), W, the real-interval gap (D), or
+   ∀n₀≥4 ∃n≥n₀, Z_n>1/5
+using the rational recurrence (R) of BX-17–18. These are alternative
+proofs of a single obligation. Invoking irrationality to generate the
+convergent blocks in BX-05 would assume the conclusion.
+
+The new integer version of this same open endpoint is
+   ∀T≥1 ∃n≥1, |u_n|>T,
+with (Y) fixed as in BX-23. Equivalently, prove u_n≠0 infinitely
+often, since the growth trichotomy upgrades these nonzero terms to
+unboundedness. A proof by assuming infinitely many nonzero w_n would
+impose a stronger independence requirement than the endpoint needs.
+
+The successor version is
+   ∀N≥119, D_3(N)=N ⇒ ∃M≥N², 1≤R_7(N,M)≤M−2.
+Equivalently, on the predetermined ζ(3) convergent denominators q_n
+of BX-23, prove
+   ∀n₀≥1 ∃n≥n₀, 1≤R_7(b_n,q_n)≤q_n−2.
+For 119≤N≤2^158000 the first statement follows from (AH) and
+BX-30. The second test passes on the full interval in BX-24. Neither
+finite assertion supplies the missing unbounded quantifier.
+
+Revision 2 proves (B) over a long finite interval and the actual
+small-residue bounds (M). A rational with a denominator beyond the
+certified height could obey all such bounds and eventually give
+identically trivial phases on the factorial progressions. A proof
+must exclude that eventual behavior. The fixed-filter obstruction
+BX-20 concerns a particular rational approximation strategy only.
+It does not rule out using modular information from (R) to prove (S)
+in its irrational branch. Revision 3 proves (AA) on the stated
+interval. The unresolved step is to force nonzero coefficients after
+arbitrarily large cutoffs. No conjectural input or Lean verification
+has been added.
+
+Remaining WX endpoints: 1
