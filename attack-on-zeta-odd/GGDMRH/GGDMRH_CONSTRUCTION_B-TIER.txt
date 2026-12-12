@@ -1,6 +1,6 @@
 GGDMRH_CONSTRUCTION
 ===================
-VERSION: 1.0
+VERSION: 1.1
 BRANCH: main
 MODE: B-Tier
 TARGET: GGDMRH_CONSTRUCTION
@@ -545,5 +545,422 @@ Lean/Lake/kernel run, explicit hashing, new worker assignment,
 compile submission, state polling, provider-pin adoption,
 project-goal change, final certification, database admission,
 or binary publication. No existing theorem receipt is promoted.
+
+
+======================================================================
+5. REVISION 2 — LOGARITHMIC MOMENTS AND EFFECTIVE TRANSLATED WITNESSES
+======================================================================
+Source snapshot before this extension: f1d23fe899221b8402826c64d399c7e8c3280427.
+The definition and CX-01 (Dirichlet GRH) are unchanged.
+The active target is still the actual unshifted odd-zeta family at all L.
+The earlier status section is the revision-1 baseline; section 6 below
+is the current endpoint status.
+
+Cross-inference:
+  langlands-assembly/AHVRPNT_KGRH_MASTER_ISOMETRY_B-TIER.txt
+    BX49--51 finite logarithmic moments for individual prime blocks;
+    BX36--39 quantitative normality transfer.
+  langlands-assembly/KGRH_GENERALIZED_PROPERTIES_B-TIER.txt
+    BX59 finite positive Gram receiver for a dyadic prime-power conductor.
+These donors are scoped to their original carriers. The following
+construction is for the literal prime-conductor GGDMRH response and
+the entire right half-plane, not a prime-power substitute or merely
+a sufficient prime-shell continuation test.
+
+AX-08  Elementary Laguerre generating series, Taylor coefficient
+       estimates, circle Parseval, computable real arithmetic and
+       exact finite rational interval unions. For the effective
+       construction, the standard classical GRH character PNT estimate
+       of AX-02 is used in its effective form, with a valid effective
+       absolute constant A. All quantitative bounds below can be
+       obtained from A by elementary estimates. No particular numerical
+       value of A or computed output digits of a witness are supplied
+       by this dossier. This is an algorithm parameterized by such a
+       constant, and a conditional existence theorem for computable
+       reals, not a numerical execution or literature audit.
+No new research CX.
+
+[BX-10] GGDMRH_LOGARITHMIC_LAGUERRE_MOMENT_COMPRESSION
+Dependencies: BX-03, BX-05, BX-08, AX-08; CX-01.
+Fix 0<r<R<1 and use the conformal map
+  s(w)=1/2+(1+w)/(1-w).
+Choose an integer m>=2 so that s(closed disk radius R) lies in
+the rectangle K_m of BX-08. Such m exists; explicitly any integer
+m>2+(1+R)/(1-R) works because Re s >= 1/2+(1-R)/(1+R) and
+|s| <= 1/2+(1+R)/(1-R) on this disk.
+Fix a good prime q, a residue a mod q (also allow zero for averages),
+X=q^m, and r_a=b_a(1). Define the entire compensated finite sum
+T_{m,a,q} from BX-08. The analytic function
+  f_{a,q}(w)=T_{m,a,q}(s(w))
+is holomorphic for |w|<1 and has the Taylor expansion
+  f_{a,q}(w)=sum_{ell>=0} c_{ell,a,q} w^ell.
+To compute the coefficients use
+  s(w)=3/2+2w/(1-w),
+  sum_{ell>=0} L_ell^(-1)(x) w^ell=exp(-x*w/(1-w)).
+This defines L_0^(-1)=1 and, for ell>=1,
+  L_ell^(-1)(x)=sum_{j=1}^ell (-1)^j binom(ell-1,j-1)x^j/j!.
+Indeed expand the exponential and then (1-w)^(-j) by the binomial
+series. For finite p and x in [1,X] the expansions converge
+locally uniformly in w, uniformly over x in that interval.
+Termwise integration of the finite compensation is legitimate.
+Thus the exact Taylor coefficients are
+  c_{ell,a,q} =
+    phi(L) sum_{p<=X,p prime,p=1 mod L}
+      log(p)*p^(-3/2)*e(aP(p)/q)*L_ell^(-1)(2 log p)
+      - r_a integral_1^X x^(-3/2)L_ell^(-1)(2 log x) dx.
+The integral is a finite polynomial-exponential integral after
+u=log x. It equals the integral of e^(-u/2)L_ell^(-1)(2u)
+from 0 to log X, and is computable by elementary antiderivatives.
+The residue is the exact finite Gauss average, not dropped.
+
+By BX-03, for every fixed compact K,
+  sup_{s in K,a mod q}|R_{a,q}(s)| <= C_K sqrt(q).
+BX-05 gives the same bound, with an added compact-uniform constant,
+for H_{a,q}. BX-08 approximates H by T on K_m with error
+O_{m,L}(q^(-1/2)log^2 q), uniformly in a, including zero.
+Consequently sup_{|w|<=R}|f_{a,q}(w)| <= C_{R,P,L} sqrt(q)
+with m chosen as above, increasing C if needed for finitely many
+small good primes. By Cauchy's estimate,
+  |c_{ell,a,q}| <= C_{R,P,L} sqrt(q) R^(-ell).
+Choose
+  N_q=ceil(log q/log(R/r)).
+For rational r,R this integer can equivalently be found by the
+exact finite integer search (r/R)^N<=1/q, taking the least N.
+Then
+  sup_{|w|<=r}|f_{a,q}(w)-sum_{ell=0}^{N_q}c_{ell,a,q}w^ell|
+       <= C sqrt(q)(r/R)^(N_q+1)/(1-r/R)
+        = O_{r,R,P,L}(q^(-1/2)).
+Combining with the compensated prime truncation gives
+  sup_{|w|<=r}|H_{a,q}(s(w))-sum_{ell=0}^{N_q}c_{ell,a,q}w^ell|
+       <= epsilon_{r,q},
+  epsilon_{r,q}=O_{r,R,m,P,L}(q^(-1/2)log^2 q).
+All constants independent of a. Define
+  E_{r,q}(a)=sum_{ell=0}^{N_q} r^(2ell)|c_{ell,a,q}|^2.
+By circle Parseval on the finite polynomial and the reverse
+triangle inequality in normalized angular L2,
+  |sqrt(E_{r,q}(a))
+    - ( (1/(2pi)) integral_0^(2pi)
+            |H_{a,q}(s(r exp(i t)))|^2 dt )^(1/2)|
+       <= epsilon_{r,q}.
+The moment count N_q+1 is O_{r,R}(log q). The length of each prime
+sum remains q^m; this is a reduction in analytic test coordinates,
+not a polylogarithmic-time prime computation or a new estimate
+for the selected row. The count is for each fixed compact radius.
+
+[BX-11] GGDMRH_FINITE_POSITIVE_MOMENT_EQUIVALENCE
+Dependencies: BX-10, BX-05/06/08, definition BX-04; CX-01.
+For definiteness set r_nu=1-2^(-nu) for nu>=1,
+R_nu=(1+r_nu)/2 and choose a fixed integer m_nu as in BX-10.
+These choices are independent of q, a, and alpha.
+For any admissible cofinal sequence, discard the finitely many
+bad primes, which cannot change the existence property.
+Then GGDMRH_MS on that same sequence is equivalent to
+  for every nu>=1, sup_j E_{r_nu,q_j}(a_j)<infinity.
+Forward: local uniform H bounds by comparison give uniformly
+bounded normalized circle L2 norms, hence bounded E.
+Reverse: write the approximating polynomial in BX-10 as T_N.
+For r'<r_nu, by Cauchy--Schwarz,
+  sup_{|w|<=r'} |T_N(w)|
+     <= sqrt(E_{r_nu,q}(a))/sqrt(1-(r'/r_nu)^2).
+Add the proved uniform approximation error. All compact subsets
+of Omega fit in the image of some smaller disk, and comparison
+BX-05 gives local uniform bounds for R_j. Definition BX-04
+recovers local L2, with integrability already established.
+The original absolute summability fields are supplied by CX-01
+and BX-02; no uniform characterwise W_chi bound is inserted.
+
+On the fixed dyadic prime sequence q_n of BX-06, the above is
+also equivalent to
+  for every nu>=1,
+    log(1+E_{r_nu,q_n}(a_n))/log q_n -> 0.
+Bounded E implies this directly. Conversely the limit zero
+means E=O(q_n^epsilon) for every epsilon>0. The polynomial
+Cauchy--Schwarz bound just proved gives the subpower compact
+bounds of BX-06 (relabeled exponent), hence uniform local
+bounds on the SAME full sequence. No assertion that an arbitrary
+existential GGDMRH witness must be dyadic is made.
+
+This is an exact finite positive arithmetic moment receiver for
+the locked construction root, not merely a sufficient condition
+for limiting KGRH continuation. The prescribed odd-zeta moment
+bound itself is not established.
+
+[BX-12] GGDMRH_EFFECTIVE_FINITE_ENERGY_AVERAGING
+Dependencies: BX-03/05/10, AX-06/08; CX-01.
+For a fixed r=r_nu, use the normalized angular L2 norm in
+BX-10. By its norm approximation and (x+y)^2<=2x^2+2y^2,
+  (1/q) sum_{a mod q} E_{r,q}(a)
+   <= (2/q) sum_a (1/(2pi)) integral
+                     |H_{a,q}(s(r exp(i t)))|^2 dt
+                  +2 epsilon_{r,q}^2
+   <= C_{r,P,L}.
+The last bound follows from BX-03 and the uniform comparison
+BX-05 on the fixed compact circle, averaging the squared
+correction by the same elementary inequality. It is independent
+of a,q and the target real parameter.
+
+Effectivity of an upper bound C:
+Use AX-02 with a valid effective absolute constant A. In BX-02
+the tail is bounded explicitly by integration of
+x^(-1-delta)log^2(Lqx) for fixed delta>0. All the resulting
+q^(-delta)log^2 q terms have computable uniform bounds, since
+t^b exp(-delta t) for t>=0 has computable supremum for b=0,1,2.
+The prime-power square sums are bounded by convergent integer
+sums of log^2(n)n^(-2sigma), with computable tails by integral
+comparison. For sigma>1/2, the principal integral I_{q-1}
+has modulus <=2 sqrt(q), sufficient for its divided square
+mean. Gamma difference terms are bounded effectively by the
+convergent elementary digamma difference series
+  psi(z)-psi(z0)=sum_{h>=0}(1/(h+z0)-1/(h+z))
+on fixed right-half-plane compacts, using inverse-square tails.
+The imprimitive corrections involve finitely many fixed primes
+and the additional possible prime q, with log(q)q^(-sigma)
+uniformly bounded. The comparison and cutoff bounds of BX-05/08
+use these same convergent majorants and the explicit integral
+tail estimates; the Cauchy estimate in BX-10 is quantitative.
+Thus each C_{r,P,L} can be replaced by a rational upper bound
+computed from A, rational radii and finite polynomial/modulus
+data. This supplies an effective majorant for the ensuing
+algorithm; no specific numerical table of constants is claimed.
+
+E_{r,q}(a) is a computable nonnegative real from finite prime
+sums, logs, algebraic roots of unity and the elementary integrals.
+For each finite row compute a rational upper approximation
+  E_{r,q}(a)<= Ehat_{r,q}(a)< E_{r,q}(a)+1.
+One may use a rational enclosure of width <1. This avoids
+undecidable exact equality comparisons of arbitrary computable
+reals. At a rational threshold B>=2 define the finite set
+  Bad_{r,q}(B)={a!=0 mod q:Ehat_{r,q}(a)>B}.
+This is decidable by rational arithmetic given the finite
+enclosures. Each such row has E_{r,q}(a)>B-1>=B/2, so
+  #Bad_{r,q}(B)<=2 C_{r,P,L} q/B.
+For an actual nearest nonzero integer lift at a real alpha,
+its residue cell lies in the circular arc dist_T(alpha,a/q)<=1/q.
+Use an open rational arc of radius 2/q to cover it; the larger
+cover handles ties and yields a closed good-set complement.
+For q>4 each arc has length 4/q (and length at most 4/q in
+all cases). The total excluded measure is at most 8 C/B.
+These are bounds on covers of all possible bad nearest rows,
+not estimates that any specified alpha avoids the covers.
+
+[BX-13] GGDMRH_EFFECTIVE_COMPACT_CONSTRUCTION
+Dependencies: BX-06/11/12, AX-06/08; CX-01.
+The following is a genuine constructive existence result for
+real parameters, not merely an almost-everywhere statement.
+
+Let (theta_j)_{j>=0} be any uniformly computable sequence of
+real shifts, including theta_0=0 if desired. Fix a closed dyadic
+subinterval I of (0,1) of positive rational length lambda.
+For every j>=0, every nonconstant integer P, L>=2, nu>=1,
+and h>=1, enumerate the tuple (j,P,L,nu,h) with index i>=1.
+The enumeration is effective, and h_i denotes its last entry.
+Take a computable dyadic prime sequence q_n by choosing the
+least prime in [2^n,2^(n+1)) for n>=2.
+For each i, enlarge the finite initial index if necessary
+so q_n is good for its fixed P,L and B_{i,n}>=2, where
+  B_{i,n}=2^floor(n/h_i).
+For each n beyond this index form Bad_i,n at threshold B_i,n
+as in BX-12. For a bad row a the parameters beta for which
+a could be selected at alpha=beta+theta_j are contained in
+dist_T(beta+theta_j,a/q_n)<=1/q_n.
+Compute a rational t_{i,n} with |t_{i,n}-theta_j|<1/(4q_n),
+possible by uniform computability. Cover the preceding closed
+arc by the rational open arc
+  dist_T(beta+t_{i,n},a/q_n)<2/q_n.
+Its length is at most 4/q_n and it contains every possible
+bad nearest choice, regardless of ties. Let V_i,n be the
+union of these finitely many arcs. Then
+  measure(V_i,n)<=8 C_i / 2^floor(n/h_i).
+For any integer J,
+  sum_{n>=h_i J} 2^(-floor(n/h_i))=2 h_i 2^(-J).
+Choose an integer J_i effectively large enough that N_i=h_i J_i
+is beyond the required finite initial index and
+  16 C_i h_i 2^(-J_i)<=lambda*2^(-i-2).
+Set
+  V=union_{i>=1} union_{n>=N_i} V_i,n,
+  G=I minus V.
+The set V is open on the circle, G is compact, and subadditivity
+gives measure(G)>=lambda-sum_i lambda*2^(-i-2)>=3lambda/4.
+In particular G is nonempty. Every beta in G avoids every
+bad row for every indexed test at every n>=N_i.
+
+The measure of G intersected with ANY rational closed interval
+J is a computable real, uniformly in J, given A and the sequence
+of shifts. To approximate it within eta>0, first bound the tail
+over i>I0 by the explicit geometric sum lambda*sum_{i>I0}2^(-i-2).
+For each remaining i choose a finite last n, at the end of
+an integer h_i block, with the remaining bound
+16 C_i h_i 2^(-block_index) small enough that the sum of all
+these finitely many remainders is <eta/2. The finite rational
+interval union up to these cutoffs has exactly computable
+measure when intersected with I and J. Subtract from
+measure(I intersect J). The unenumerated cover changes this
+result by at most eta. No membership oracle for G is used.
+
+Construct a computable beta in G as follows. Begin with I.
+Bisect the current closed interval of positive G-measure.
+At least one closed half has positive G-measure because their
+intersection is one point of measure zero. Dovetail increasingly
+accurate rational measure enclosures for the two halves until a
+positive lower bound for one appears. Choose that half. This
+finite search terminates at every stage. Nested closed intervals
+have lengths tending to zero, each meets the compact G, hence
+their unique common point belongs to G. Their rational endpoints
+give a computable name of beta. This proves conditional existence
+of a computable output and gives an algorithm, not actual output
+digits or a run of the searches.
+
+For every fixed j,P,L,nu,h and every beta in G, every possible
+nearest nonzero lift a_n at alpha=beta+theta_j satisfies
+  E_{r_nu,q_n}(a_n) <= Ehat_{r_nu,q_n}(a_n)
+                   <= 2^floor(n/h) <= q_n^(1/h)
+for n>=N_i. Initial good primes are a finite set and there are
+only finitely many rows at each such prime. Thus the subpower
+bounds of BX-11 hold UNIFORMLY in beta in G and in the choice
+of nearest lifts, for each fixed j,P,L,nu.
+The Cauchy--Schwarz estimate in BX-11 and comparison BX-05
+give the compact subpower response bounds, again uniformly.
+Apply BX-06: its initial-germ estimate is uniform in alpha
+because it uses only |a_n/q_n-alpha|<=1/q_n, and the outer
+subpower estimates are now uniform over G. The same three-circle
+inequality therefore yields summable differences with constants
+independent of beta and the nearest-lift choices, on each fixed
+compact. The initial good-prime function has a uniform bound
+over its finitely many rows. Consequently
+  for every fixed j,P,L and compact K subset Omega,
+    sup_{beta in G} sup_n sup_{s in K}
+        |R_{P,L,a_n(beta+theta_j),q_n}(s)| < infinity,
+where n ranges over the good-prime tail (and all nearest choices
+are permitted). This is a uniform GGDMRH construction on a
+compact positive-measure family, using only CX-01. It is not
+uniform in j,P,L or the choice of initial interval I.
+
+In particular for theta_0=0, under GRH every real interval
+contains a computable real satisfying GGDMRH for all integer
+P of positive degree and all L>=2. Real intervals not contained
+in (0,1) are handled by selecting an appropriate rational
+subinterval and integer translation, using periodicity in alpha.
+Since rational alpha is excluded for all L by BX-09, these
+constructed parameters are irrational under CX-01. For a
+computable irrational output, exact nearest lifts are themselves
+computable: all boundaries of the allowed-integer nearest-cell
+partition are rational midpoints, so progressively accurate
+enclosures eventually separate q*alpha from them. No claim
+of arbitrary computable-parameter tie resolution is needed.
+
+[BX-14] GGDMRH_COMMON_COMPUTABLE_ZETA_PERTURBATION
+Dependencies: BX-13; CX-01.
+Choose theta_0=0 and theta_k=zeta(2k+1) for k>=1. These shifts
+are uniformly computable: the partial sum through integer M has
+error between zero and M^(-2k)/(2k), by integral comparison.
+Given any positive rational delta, choose a nonempty closed
+dyadic interval I within (0,min(delta,1)). Apply BX-13. This
+constructs a computable beta with 0<beta<delta such that
+  GGDMRH({(beta,P):P in Z[X],deg P>=1}
+         union
+         {(zeta(2k+1)+beta,Q_k):k>=1})
+holds on the predetermined dyadic prime sequence for every L.
+Indeed the result is stronger for each shifted parameter and
+all nonconstant P. It also supplies positive-measure compact
+sets of such common perturbations with uniform compact bounds
+for each fixed slice.
+Thus one can construct arbitrarily small computable common
+perturbations of the entire prescribed odd-zeta family.
+This does not prove GGDMRH at any of the unperturbed odd-zeta
+parameters. The perturbation beta is a newly constructed
+parameter; it is not asserted algebraic or rational. Its
+irrationality and that of each shifted parameter follow under
+CX-01 by BX-09. They do not imply irrationality of the difference.
+No numerical witness is evaluated in this revision.
+
+[BX-15] GGDMRH_ZERO_SHIFT_UNIFORM_REMOVAL_RECEIVER
+Dependencies: BX-13/14, BX-11, definition D01; CX-01.
+The exact remaining obstacle for the preceding construction is
+uniformity as the common perturbation tends to zero.
+Suppose beta_v -> 0, and for each fixed k,L and compact K
+there is one finite C_{k,L,K} such that
+  sup_v sup_{n good} sup_{s in K}
+    |R_{Q_k,L,a_n(alpha_k+beta_v),q_n}(s)| <= C_{k,L,K},
+where alpha_k=zeta(2k+1) and q_n is the fixed dyadic prime
+sequence. The good-prime cutoff is independent of v. The
+hypothesis is NOT admitted or established.
+For a fixed n, the integer lifts a_n(alpha_k+beta_v) lie
+in a finite set, since beta_v is bounded and the nearest error
+is <=1. Select an integer a attained infinitely often.
+It is nonzero modulo q_n. For every allowed b in Z the nearest
+inequality at alpha_k+beta_v along that subsequence passes
+to the limit, giving the nearest inequality at alpha_k.
+The associated actual directional response depends only
+on the fixed q_n,a, not on beta_v. Hence it satisfies every
+displayed compact bound. This holds simultaneously for
+all compacts, since the same row occurred infinitely often
+and the original assumption bounds it on every compact.
+Select such a nearest lift separately for each n.
+The resulting admissible sequence is a GGDMRH witness at
+alpha_k by the local-sup equivalence in the definition
+dossier. Repeating for each k,L proves the locked unshifted
+construction target. The original definition allows either
+nearest minimizer at a tie; no fixed tie rule at the limit is
+silently required. This argument proves a sufficient receiver,
+not the uniform bound. An equivalent sufficient formulation
+uses the finite energies with uniform bounds in both v and n,
+or uniform subpower bounds in both v and n followed by BX-06.
+
+BX-14 supplies a sequence of positive computable beta_v->0,
+but the constants and thresholds in BX-13 depend on the
+chosen shrinking interval I_v. No uniformity in v is established.
+For a rational comparison parameter, BX-09 proves that
+a removal argument with those uniform bounds cannot work
+at every modulus. Consequently the missing uniformity cannot
+be obtained solely by making the perturbation small.
+This is a new way to attack WX-01, not a proof of it.
+
+[BX-16] GGDMRH_PHASE_DIFFERENCE_NONCLOSURE
+Dependencies: BX-09/13; CX-01.
+The class A of real parameters satisfying GGDMRH for every
+nonconstant integer P and every L>=2 is not closed under
+subtraction. Apply BX-13 to the shifts 0 and 1/3. It constructs
+beta and beta+1/3 both in A. Their difference 1/3 is not in A:
+for L=3 the fixed-modulus phase is a nonzero constant and
+BX-09 gives the pole obstruction under CX-01.
+Thus knowing GGDMRH for both beta and zeta(2k+1)+beta, as in
+BX-14, does not justify a multiplication/conjugation of the
+primewise phases to conclude GGDMRH for zeta(2k+1).
+This rejects a possible GP/circle algebra shortcut while
+retaining the legitimate uniform-removal receiver BX-15.
+
+6. UPDATED ACTIVE STATUS
+========================
+Existing BX-01--09: unchanged, paper-closed under indicated inputs.
+BX-10: exact Laguerre moments and O(log q) coordinate compression.
+BX-11: exact finite positive moment criterion on the same sequence.
+BX-12: effective averaged energy and rational open bad-row covers.
+BX-13: compact positive-measure uniform construction and computable
+       witnesses for arbitrary computable shifts, conditional on GRH.
+BX-14: simultaneous arbitrarily small computable common perturbation
+       of the actual odd-zeta family, conditional on GRH.
+BX-15: sufficient zero-shift removal with uniform selected-row budgets.
+BX-16: phase-difference nonclosure obstruction.
+AX-08: explicit finite analytic and computability inputs, not new CX.
+CX-01: unchanged Dirichlet GRH. No other research conjecture consumed.
+
+WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
+The original finite-grid criterion of BX-08 has the equivalent finite
+moment readout BX-11. The alternative constructive approach is to
+control the common perturbation witnesses of BX-14 uniformly as
+beta tends to zero, in the precise sense of BX-15.
+The metric theorem, effective compact families, computable real
+existence, and perturbed odd-zeta witnesses do not establish the
+unshifted construction. No altered target, irrationality assumption,
+or GGDMRH admission has been introduced.
+The active count is one semantic unresolved root, not the number
+of alternative sufficient/necessary readouts.
+
+No numeric witness or explicit GRH constant A evaluated in this
+revision. No independent external literature verification, assistant-
+local Lean/Lake/kernel run, hashing, worker assignment, submission,
+state polling, provider-pin adoption, project-goal change, final
+certification, database admission or binary publication. Existing
+source-bound receipts unchanged. B-Tier derivations only.
 
 Remaining WX endpoints: 1
