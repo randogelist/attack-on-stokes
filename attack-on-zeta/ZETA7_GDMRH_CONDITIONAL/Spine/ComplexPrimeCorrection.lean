@@ -236,7 +236,7 @@ theorem cpCorrectionCoeff_norm_le {L q : ℕ} [NeZero L] [NeZero q]
           cpPrimeCoeff_norm_le L q a n])
     · rw [if_neg hm]
       simp only [cpCorrectionCoeff, Pi.sub_apply, cp_coeff_eq_of_prime_outside hc a n hp hm,
-        sub_self, norm_zero]
+        sub_self, norm_zero, le_refl]
   · rw [if_neg hp]
     have hz : cpPrimeCoeff L q a n = 0 := by
       simp [cpPrimeCoeff, progressionPrimeWeight, hp]
@@ -448,8 +448,9 @@ theorem cpPrimeSeries_eq_rational (L q : ℕ) (a : ℤ) (σ : ℝ) :
   by_cases hn : n = 0
   · subst n
     simp [primeTerm, progressionPrimeWeight]
-  · rw [LSeries.term_of_ne_zero hn, cpPrimeCoeff, primeTerm, Complex.ofReal_div,
-      ← Complex.ofReal_cpow (Nat.cast_nonneg n), Complex.ofReal_natCast]
+  · have hpow : (((n : ℝ) ^ σ : ℝ) : ℂ) = (n : ℂ) ^ (σ : ℂ) := by
+      rw [Complex.ofReal_cpow (Nat.cast_nonneg n), Complex.ofReal_natCast]
+    rw [LSeries.term_of_ne_zero hn, cpPrimeCoeff, primeTerm, Complex.ofReal_div, hpow]
     ring
 
 /-- Exact finite character aggregation of the ordinary primitive

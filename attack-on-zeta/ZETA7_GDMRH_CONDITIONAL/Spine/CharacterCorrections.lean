@@ -90,7 +90,7 @@ theorem kingsJoined_eval_nat {L q : ℕ}
         ((ZMod.isUnit_iff_coprime n (L * q)).not.mpr hn)]
     by_cases hL : n.Coprime L
     · have hq : ¬ n.Coprime q := fun h =>
-        hn (Nat.coprime_mul_iff_right.mpr ⟨hL, h⟩)
+        hn (hL.mul_right h)
       rw [ψ.map_nonunit ((ZMod.isUnit_iff_coprime n q).not.mpr hq), mul_zero]
     · rw [η.map_nonunit ((ZMod.isUnit_iff_coprime n L).not.mpr hL), zero_mul]
 
@@ -114,14 +114,26 @@ theorem kingsJoined_primitive_eval_nat {L q : ℕ} [NeZero L] [NeZero q]
     rw [kingsJoined_conductor _ _ hc',
       (DirichletCharacter.isPrimitive_def _).mp η.primitiveCharacter_isPrimitive,
       (DirichletCharacter.isPrimitive_def _).mp ψ.primitiveCharacter_isPrimitive]
+  have hη : DirichletCharacter.changeLevel hd
+      (DirichletCharacter.changeLevel (show η.conductor ∣ d from ⟨ψ.conductor, rfl⟩)
+        η.primitiveCharacter) =
+      DirichletCharacter.changeLevel (show L ∣ L * q from ⟨q, rfl⟩) η := by
+    rw [← DirichletCharacter.changeLevel_trans]
+    rw [η.primitiveCharacter.changeLevel_trans η.conductor_dvd_level
+      (show L ∣ L * q from ⟨q, rfl⟩),
+      DirichletCharacter.changeLevel_primitiveCharacter]
+  have hψ : DirichletCharacter.changeLevel hd
+      (DirichletCharacter.changeLevel
+        (show ψ.conductor ∣ d from ⟨η.conductor, Nat.mul_comm _ _⟩)
+        ψ.primitiveCharacter) =
+      DirichletCharacter.changeLevel (show q ∣ L * q from ⟨L, Nat.mul_comm L q⟩) ψ := by
+    rw [← DirichletCharacter.changeLevel_trans]
+    rw [ψ.primitiveCharacter.changeLevel_trans ψ.conductor_dvd_level
+      (show q ∣ L * q from ⟨L, Nat.mul_comm L q⟩),
+      DirichletCharacter.changeLevel_primitiveCharacter]
   have hlift : DirichletCharacter.changeLevel hd P = kingsJoinedCharacter η ψ := by
     dsimp only [P, kingsJoinedCharacter]
-    simp only [map_mul, ← DirichletCharacter.changeLevel_trans]
-    rw [η.primitiveCharacter.changeLevel_trans η.conductor_dvd_level
-        (show L ∣ L * q from ⟨q, rfl⟩),
-      ψ.primitiveCharacter.changeLevel_trans ψ.conductor_dvd_level
-        (show q ∣ L * q from ⟨L, Nat.mul_comm L q⟩)]
-    simp only [DirichletCharacter.changeLevel_primitiveCharacter]
+    rw [map_mul, hη, hψ]
   calc
     _ = (DirichletCharacter.changeLevel hd P).primitiveCharacter
           (n : ZMod (DirichletCharacter.changeLevel hd P).conductor) :=

@@ -447,3 +447,12 @@ that have already executed. No new request, no Lean/Lake invocation.
 Previously submitted r10/r11 and verified r7 evidence retain exact scope.
 No global conjectural axiom declarations or intentional proof holes
 are added by this cut. Formal AX status must await native verification.
+
+LEANX STATIC REVIEW
+-------------------
+Spelled out the real-to-complex power cast in the prime-series
+agreement, made terminal reflexivity tactics nonredundant, and
+expanded the two primitive changeLevel transports separately.
+The original mathematical derivation, CX and target signatures remain
+unchanged. This is static source review only, not Lean elaboration,
+kernel checking or executed axiom auditing.

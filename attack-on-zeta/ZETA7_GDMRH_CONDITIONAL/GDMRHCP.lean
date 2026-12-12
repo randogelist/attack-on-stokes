@@ -46,14 +46,12 @@ theorem GDMRHCP_of_fullAHVR
     letI : Fact (A.q j).Prime := ⟨A.prime j⟩
     have hres : A.residue j =
         kingsGaussCoefficient (A.numerator j : ZMod (A.q j)) 1 := by
-      rw [kingsGaussCoefficient_one]
-      rfl
+      rw [kingsGaussCoefficient_one] <;> rfl
     change cpH L (A.q j) (A.numerator j) (σ : ℂ) =
       rationalPhasePrimeSeries 3 L (A.phase j) σ -
         A.residue j / ((σ : ℂ) - 1)
     rw [cpH_eq_centered_prime hA (hc j) (A.numerator j)
-      (σ : ℂ) (by simpa using hσ), cpPrimeSeries_eq_rational, hres]
-    rfl
+      (σ : ℂ) (by simpa using hσ), cpPrimeSeries_eq_rational, hres] <;> rfl
   · refine ⟨cpFullBound L C, cpFullBound_nonneg L C hC, ?_⟩
     intro j s hs
     letI : NeZero (A.q j) := ⟨(A.prime j).ne_zero⟩

@@ -84,7 +84,7 @@ theorem cpWeightedGamma_uniform_disk (L : ℕ) [NeZero L] :
       L.Coprime q → ∀ (a : ZMod q) (s : ℂ), s ∈ cpDisk →
         ‖weightedCenteredGamma (L := L) a s‖ ≤ B := by
   have hk : IsCompact cpDisk := isCompact_closedBall _ _
-  have hc : (1 : ℂ) ∈ cpDisk := by simp [cpDisk]
+  have hc : (1 : ℂ) ∈ cpDisk := by norm_num [cpDisk]
   obtain ⟨B0, h0⟩ := hk.exists_bound_of_continuousOn
     ((cpCenteredGamma_differentiableOn 0 (by norm_num)).continuousOn.mono
       cpDisk_subset_rightDomain)
