@@ -1,0 +1,48 @@
+import ZETA7_GDMRH_CONDITIONAL.Spine.PoissonCentered
+import ZETA7_GDMRH_CONDITIONAL.Spine.CharacterCorrections
+import ZETA7_GDMRH_CONDITIONAL.Spine.PrimitiveEulerResponse
+import ZETA7_GDMRH_CONDITIONAL.Spine.PrimitiveParity
+
+/-! Independent native work-check root. No dependence on the pending
+r10 RealPrimeCorrection/ResolventRealReceiver work-check root.
+All endpoints retain their exact original premises. This module does
+not assert the final four-input irrationality theorem. -/
+set_option autoImplicit false
+
+namespace Zeta7GDMRH
+
+#check eqOn_of_equal_realPart
+#print axioms eqOn_of_equal_realPart
+#check centeredResponse_hasSum_of_poisson
+#print axioms centeredResponse_hasSum_of_poisson
+#check actualMultiplicityPoisson_of_occurrenceFibers
+#print axioms actualMultiplicityPoisson_of_occurrenceFibers
+#check completedResponse_centered_of_actualPoisson
+#print axioms completedResponse_centered_of_actualPoisson
+
+#check conductor_product_of_coprime
+#print axioms conductor_product_of_coprime
+#check kingsJoined_primitive_eval_nat
+#print axioms kingsJoined_primitive_eval_nat
+#check primitiveGaussAggregate_eq
+#print axioms primitiveGaussAggregate_eq
+#check primitiveGaussAggregate_norm_le_totient
+#print axioms primitiveGaussAggregate_norm_le_totient
+#check primitiveEulerCorrection_norm_le
+#print axioms primitiveEulerCorrection_norm_le
+
+#check primitiveCompletionResponse_euler
+#print axioms primitiveCompletionResponse_euler
+#check primitiveEulerResponse_eq_negMangoldt
+#print axioms primitiveEulerResponse_eq_negMangoldt
+#check completionCorrection_centered
+#print axioms completionCorrection_centered
+
+#check weightedCenteredGamma_eq_twoMoments
+#print axioms weightedCenteredGamma_eq_twoMoments
+#check weightedCenteredGamma_uniform_bound
+#print axioms weightedCenteredGamma_uniform_bound
+#check weightedPrincipalCoefficient
+#print axioms weightedPrincipalCoefficient
+
+end Zeta7GDMRH

@@ -386,3 +386,21 @@ differentiation at paper level; its Lean proof remains to be added.
 All new Lean source is unverified. No new CX. No changes to the
 public root or earlier Lean modules. r10 remains unresolved; no new
 submission or worker assignment. Provider pin unchanged.
+
+M2c INDEPENDENT WORK-CHECK BATCH — Worker 1 assignment
+-----------------------------------------------------
+Operator explicitly assigned worker 1 to the prepared analytical work.
+The ordinary native scheduler serializes jobs on its single assigned slot.
+New root AnalyticChecks.lean imports PoissonCentered, CharacterCorrections,
+PrimitiveEulerResponse and PrimitiveParity, with 15 explicit endpoint
+signature/axiom readouts. It does not import the r10 main or either of the
+two real-axis receiver modules. The existing main and all prior theorem
+source files are unchanged. This is an independent work check, not a
+retry, replacement or duplicate of r10. The latter remains SUBMITTED
+with last native observation UNKNOWN; no termination is inferred.
+Selected target for the fresh request:
++ZETA7_GDMRH_CONDITIONAL.AnalyticChecks:leanArts, package attack-on-zeta,
+worker leaner-e-01. No cancellation, restart, additional execution slot,
+provider pin adoption, local Lean, explicit hashing or CI state polling.
+Final four-input closure and actual AHVR/zero-supply derivation remain
+outstanding. A successful intermediate work check is not certification.

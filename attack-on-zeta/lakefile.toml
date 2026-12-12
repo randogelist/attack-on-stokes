@@ -115,4 +115,5 @@ globs = [
   "ZETA7_GDMRH_CONDITIONAL.Spine.CharacterCorrections",
   "ZETA7_GDMRH_CONDITIONAL.Spine.PrimitiveEulerResponse",
   "ZETA7_GDMRH_CONDITIONAL.Spine.PrimitiveParity",
+  "ZETA7_GDMRH_CONDITIONAL.AnalyticChecks",
 ]
