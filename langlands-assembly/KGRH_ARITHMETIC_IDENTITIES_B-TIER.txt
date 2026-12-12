@@ -1,0 +1,2121 @@
+KGRH   /   ARITHMETIC IDENTITIES
+ζ(7)   ·   PRIME RESIDUES   ·   CYCLOTOMIC MOMENTS
+B-Tier register   |   12 December 2026   |   Revision 4   |   main
+======================================================================
+
+Target   KGRH_ARITHMETIC_IDENTITIES
+Scope    ζ(7) via cofinal KGRH, with general identities retained
+Record   66 entries, one open estimate, Dirichlet GRH only where marked
+
+Read first
+  The digit                    AI-004      r_p = floor(p{Y_p})
+  The density equivalence      AI-006      relative density 0 or 1/φ(b)
+  The sharper window           AI-008      certified width O(p^(−7))
+  Exact Galois identities      AI-010–012  unconditional averaged moments
+  Three phase replacements     AI-014      same half-plane problem
+  The single prime set         AI-020      valuation filter, density 3/7
+  The marked test              AI-026      one p⁸ divisibility condition
+  Label gap                    AI-027      distinct labels force r>12p¹⁵/455
+  Empty-block criterion        AI-028      infinitely many empty blocks
+  Rational separation          AI-031–033  integer-only denominator test
+  Elementary bound             AI-035–037  ten-point determinant
+  Unmarked hit count           AI-038–043  O_ε(X^(1/3+ε))
+  Strong KGRH reduction        AI-044      unmarked primes may be deleted
+  Positive Taylor weights      AI-045–047  exact continuation boundary
+  Integer moment test          AI-048–049  quantifiers and normalization
+  All degrees d≥5              AI-050      O_{d,C,ε}(X^(3/d+ε))
+  Major blocks excluded        AI-051      8≤X≤10^27000, dyadic
+  Actual phase cancellation    AI-052–055  blocks H≤h≤3H, nonhits only
+  Upper boundary               AI-056–060  marked series and CX-D transfer
+  Rational obstruction         AI-061–062  restricted exponent 18, CX-D
+  Strong KGRH separation       AI-063–064  fixed L, then l→∞, CX-D
+  Sharp prime-sum consequence  AI-065      necessary saving under CX-D
+  Simultaneous test            AI-066      two finite inequalities, CX-D
+  Direct prime check           NUM-01      through one million
+  Denominator certificate      NUM-02      through 10^9000
+  Missing estimate             WX-01       subexponential growth at u=1
+
+Arithmetic index    ·    search for the full ID followed by a vertical bar
+------------------------------------------------------------------------
+AI-001  AX  Polynomial correction and the mod-four sign
+AI-002  BX  Strict harmonic remainder with signs
+AI-003  BX  Modular harmonic phase without a zeta input
+AI-004  BX  One residue modulo p
+AI-005  BX  Exact prime-progression detection
+AI-006  BX  The exact density readout
+AI-007  AX  Projector, trace and gcd of the digit
+AI-008  BX  A narrower rational window
+AI-009  AX  A preceding prime supplies a new denominator
+AI-010  BX  Exact trace orthogonality for harmonic heads
+AI-011  BX  The corrected phase supplies its own prime
+AI-012  BX  Exact second-moment transport at finite cutoff
+AI-013  AX  Prime powers and logarithmic derivative
+AI-014  BX  Three exact replacements for strong KGRH
+AI-015  BX  Factorial collapse and the conditional receiver
+AI-016  BX  Finite Laguerre moment test with rational input
+AI-017  BX  The two finite hit tests are nested
+AI-018  BX  Adjacent degrees and a bounded detector
+AI-019  BX  Rational residue at prime powers
+AI-020  BX  A single fixed set of primes for ζ(7)
+AI-021  BX  Character parity and the conductor
+AI-022  BX  The dual coefficient obstruction
+AI-023  BX  Signed character counts and local moment matching
+AI-024  BX  Arithmetic growth and the averaging boundary
+AI-025  BX  Nested rational brackets
+AI-026  BX  Removing the factor p⁸ from a hit
+AI-027  BX  Determinant gap between distinct labels
+AI-028  BX  Empty prime blocks characterize irrationality
+AI-029  BX  A factorial test needing no prime theorem
+AI-030  BX  A narrower unmarked prime test
+AI-031  BX  A prime-free integer approximation to ζ(7)
+AI-032  BX  A finite denominator bound from Euclidean digits
+AI-033  BX  Transferring a denominator exclusion to hits
+AI-034  BX  Denominator recovery from nested intervals
+AI-035  BX  Ten close hits have one rational label
+AI-036  BX  A power-saving bound on the unmarked hits
+AI-037  BX  An initial progression segment plus sparse exceptions
+AI-038  BX  Two small integral coordinates for a hit
+AI-039  BX  A curve on each interval of length X^(7/9−η)
+AI-040  BX  Spacing for a primitive polynomial congruence
+AI-041  BX  Graph components in the short interval
+AI-042  BX  Degree growth under the projection x ↦ Q(x)
+AI-043  BX  An unconditional one-third exponent
+AI-044  BX  Removing the unmarked primes from strong KGRH
+AI-045  BX  Positive weights in a shrinking logarithmic range
+AI-046  BX  Exact continuation boundary from the windows
+AI-047  BX  The exact diagonal and the remaining cross terms
+AI-048  BX  A test using integers only
+AI-049  BX  What normalization detects at the upper boundary
+AI-050  BX  The degree-d counting law for KINGS phases
+AI-051  BX  Rational classification at each dyadic scale
+AI-052  BX  A uniform prime estimate on minor blocks
+AI-053  BX  Long blocks with cancellation for the nonhits
+AI-054  BX  Pointwise Gram matrix on the good blocks
+AI-055  BX  Exactly how much the block theorem decides
+AI-056  BX  The reduced marks and their gap in log scale
+AI-057  BX  Main term on a major block  [CX-D]
+AI-058  BX  Separation of a sparse Mellin series  [CX-D]
+AI-059  BX  A natural boundary for the sparse term
+AI-060  BX  Exact classification at the upper edge  [CX-D]
+AI-061  BX  Necessary size of a rational resonance  [CX-D]
+AI-062  BX  A concrete obstruction at exponent 18  [CX-D]
+AI-063  BX  Exact separation at the target line  [CX-D]
+AI-064  BX  Which marks enter the scalar condition
+AI-065  BX  When analyticity forces a prime-sum saving  [CX-D]
+AI-066  BX  One simultaneous finite test per order  [CX-D]
+
+1  PURPOSE AND SCOPE
+====================
+
+Keep this file with the KGRH arithmetic work. Retain the identifiers when
+an argument is strengthened. Append corrections with their dependencies.
+The index distinguishes an identity from any claim about its limiting size.
+
+Active problem
+  For k = 3 and cofinally many L = j!, prove the KGRH continuation at
+  the distinguished arithmetic phase α = ζ(7). The intended consequence
+  is ζ(7) ∉ ℚ. The implication is one-way. The exact zero-density test
+  below captures irrationality alone and is weaker than this route.
+
+Status key
+  AX   Established identity or standard input usable by the project.
+  BX   On-paper derivation included here, awaiting Lean verification.
+       A [CX-D] entry proves only the implication from Dirichlet GRH.
+  CX   Conjectural input, with its precise scope stated.
+  WX   A proof obligation that remains open for the active problem.
+  NUM  Reproducible finite check. No asymptotic conclusion.
+  REF  Related record or conditional consequence outside the active proof.
+
+  [ARITH] marks a durable arithmetic identity. AI numbers are permanent.
+  [!] useful reduction. [!!] substantial reduction. Neither implies novelty.
+  In this register, AX and BX are mathematical classifications only.
+  No compiler run, kernel verification or final certification is claimed.
+
+Notation
+  e(x) = exp(2πix), {x} = x − floor(x), ||x|| = dist(x,ℤ).
+  p,ℓ are primes. π(X) counts primes ≤ X. φ is Euler's totient.
+  P_L = {p prime | p ≡ 1 mod L}. π_L(X) = # {p in P_L | p ≤ X}.
+  k ≥ 1, d = 3k, n = φ(L), Q_k(x) = x^(3k−1)(x−1).
+  In the ζ(7) part take k = 3, Q(p) = p^8(p−1), α = ζ(7).
+  h, j, m are integers in counts and indices. Superscripts such as ⁷
+  and the caret denote powers. All logarithms are natural.
+  A symbol defined inside an entry is local unless reused explicitly.
+  All its finite arithmetic phases below use p ≥ 5.
+  At L ≥ 3 every member of P_L is ≥ 5. Removing finitely many primes
+  only multiplies an exponential prime series by an entire nonzero factor.
+  A prime density is relative to π(X), unless a progression is specified.
+  The same letter j is avoided for a modulus index and a moment index.
+  Use j for L = j! and h for moments.
+
+Standard inputs, all unconditional
+  AX01  Euler summation via the Laplace integral and the partial fractions
+        of coth. The geometric remainder is given explicitly in AI-002.
+  AX02  Prime number theorem in each fixed reduced arithmetic progression.
+  AX03  Vinogradov's polynomial equidistribution theorem along primes for
+        irrational leading coefficient. A fixed progression follows from
+        the additive-character filter and partial summation.
+  AX04  Bertrand's postulate, CRT, Ramanujan sums and character orthogonality.
+  AX05  Absolute convergence, termwise differentiation, existence of a
+        holomorphic logarithm for a zero-free function on a simply
+        connected domain, Cauchy estimates and Cauchy–Hadamard.
+  AX06  Laguerre orthogonality and recurrence, Weyl differencing,
+        Vaughan's identity, primitive Dirichlet functional equations.
+        These are needed only for the corresponding supporting entries.
+
+CX discipline
+  AI-057–058, AI-060–063 and AI-065–066 are conditional on CX-D, the
+  Dirichlet GRH assumption specified in section 10. All uses are marked
+  [CX-D]. The other entries do not require any RH hypothesis.
+  CX03_7 is the name of the optional input in
+  the downstream receiver. Its content is exactly the assertion in WX-01.
+  Treating it as a premise proves the conditional implication only.
+  The derivation target does not take CX03_7 as an assumption.
+
+2  THE ζ(7) ARITHMETIC CORE
+===========================
+
+AI-001 | AX | [ARITH] | Polynomial correction and the mod-four sign
+  H_p = Σ_{a=1}^{p−1} 1/a^7. The subscript here denotes the cutoff p−1.
+  P_p = (p−1)(2p²+6p+7)/12.
+  J_p = (p−1)(p+1)(p+2)/6 ∈ ℤ.
+  P_p = J_p + (p−1)/4.
+  Y_p = Q(p) H_p + (p−1)/4.
+  w_p = e(Y_p) = (−1)^((p−1)/2) e(Q(p)H_p).
+
+  Proof. Expand the products. Since p is odd and p ≠ 3, the product
+  (p−1)(p+1) is divisible by 6. The sign is +1 whenever 4 divides L
+  and p belongs to P_L. In particular this holds on every j! with j ≥ 4.
+
+AI-002 | BX | [ARITH] [!] | Strict harmonic remainder with signs
+  Uses AX01 and AI-001. Define positive rational numbers
+    a_p = 7(p−1)/(10p²),       b_p = 11(p−1)/(6p⁴),
+    c_p = 143(p−1)/(20p⁶),    d_p = 455(p−1)/(12p⁸).
+  Define E_p = Q(p)H_p + P_p − Q(p)ζ(7).
+  Then
+    0 < E_p < a_p < 1/p,
+    0 < a_p − E_p < b_p,
+    0 < E_p − a_p + b_p < c_p,
+    0 < a_p − b_p + c_p − E_p < d_p.
+
+  Proof. For the tail starting at p use the exact positive integral
+    ζ(7)−H_p = (1/720) ∫₀^∞ t⁶ exp(−pt)/(1−exp(−t)) dt.
+  For t>0 the kernel equals
+    1/t + 1/2 + 2t Σ_{m≥1} (t²+4π²m²)^(−1).
+  In each summand expand 1/(1+x) by a finite geometric sum at
+  x=t²/(4π²m²). The signed remainder is strictly bounded in absolute
+  value by the first omitted monomial. The kernel terms in order are
+    1/t, 1/2, t/12, −t³/720, t⁵/30240, −t⁷/1209600, t⁹/47900160.
+  Integrating uses ∫₀^∞ t^v exp(−pt)dt = v!/p^(v+1). The terms become
+    1/(6p⁶), 1/(2p⁷), 7/(12p⁸), −7/(10p¹⁰), 11/(6p¹²),
+    −143/(20p¹⁴), 455/(12p¹⁶).
+  Multiply by Q(p). The first three give P_p. Each later truncation
+  has the indicated strict sign since the integral weight is positive.
+
+AI-003 | BX | [ARITH] | Modular harmonic phase without a zeta input
+  Uses AI-001 and AI-002.
+    Q(p)ζ(7) = Y_p + J_p − E_p.
+    w_p = (−1)^((p−1)/2) e(Σ_{a<p} (Q(p) mod a⁷)/a⁷).
+    |e(Q(p)ζ(7))−w_p| ≤ 2πE_p < 7π/(5p).
+  Each omitted quotient in the modular sum is an integer. The last
+  estimate uses |e(x)−e(y)| ≤ 2π||x−y||.
+
+AI-004 | BX | [ARITH] [!!] | One residue modulo p
+  Uses AI-001 to AI-003. All finite inputs are rational.
+    N_p = floor(pY_p)
+        = floor(p⁹(p−1) H_p + p(p−1)/4).
+    r_p = N_p mod p = floor(p{Y_p}),       0 ≤ r_p < p.
+    p(Q(p)ζ(7)−J_p) = N_p + {pY_p} − pE_p.
+  Both {pY_p} and pE_p lie in [0,1). Hence
+    ||Q(p)ζ(7)−r_p/p|| < 1/p.
+  This inequality compares the true phase to the digit directly.
+
+  Exact integer implementation. Set M = lcm(1,...,p−1), D = 4M⁷ and
+    U = Q(p) Σ_{a<p} (D/a⁷) + (p−1)D/4.
+  Then r_p = floor(p (U mod D)/D). In particular
+    r_p = 0  ⇔  p(U mod D) < D  ⇔  p divides N_p.
+
+AI-005 | BX | [ARITH] [!] | Exact prime-progression detection
+  Uses AI-002 and AI-004. Assume only for this implication that
+  ζ(7)=a/b, gcd(a,b)=1 and b≥1. For p>max(3,b),
+    r_p=0  ⇔  b divides Q(p)  ⇔  p ≡ 1 mod b.
+  Proof. Write Y_p = Q(p)a/b − J_p + E_p. If b divides Q(p),
+  its fractional part is E_p<1/p. Otherwise the unperturbed fractional
+  part lies in [1/b,1−1/b]. Adding E_p<1/p<1/b cannot cross 1 or land
+  below 1/p. Finally gcd(p,b)=1 removes the factor p⁸.
+  A zero digit at a single prime does not imply rationality.
+
+AI-006 | BX | [ARITH] [!!] | The exact density readout
+  Uses AI-005, AX02 and AX03. Let I_p = 1_{r_p=0}. For every fixed L≥1,
+    lim_{X→∞} (Σ_{p≤X, p∈P_L, p≥5} I_p)/π_L(X)
+       = 0                                  if ζ(7) is irrational,
+       = φ(L)/φ(lcm(L,b))                   if ζ(7)=a/b in lowest terms.
+  Rational case. After finitely many primes the intersection is exactly
+  the progression 1 mod lcm(L,b). Apply AX02.
+  Irrational case. A hit implies ||Q(p)ζ(7)||<1/p by AI-004. For any
+  fixed 0<ε<1/2 all sufficiently large hits lie in the two intervals
+  of total length 2ε at the ends of the unit interval. AX03 bounds the
+  upper relative density by 2ε. Send ε to zero after X tends to infinity.
+
+  In particular for L=1 the alternatives are 0 and 1/φ(b).
+  This density determines the totient in the rational case. It does
+  not in general determine b uniquely.
+    ζ(7) ∉ ℚ  ⇔  Σ_{5≤p≤X} I_p = o(π(X)).
+  This equivalence is proved. The zero-density assertion is still open.
+
+AI-007 | AX | [ARITH] | Projector, trace and gcd of the digit
+  Uses AI-004. Let u_p=e(r_p/p), a p-th root of unity. Exactly
+    I_p = (1/p) Σ_{h=0}^{p−1} u_p^h
+        = (1 + Tr_{ℚ(e(1/p))/ℚ}(u_p))/p
+        = (gcd(p,N_p)−1)/(p−1).
+  The full sum is p or 0. The trace is p−1 or −1. The gcd is p or 1.
+  This is a finite identity for each prime, with no averaging over p.
+  The variable number of powers h<p cannot be replaced by a fixed
+  harmonic without a separate estimate.
+
+3  SHARPER RATIONAL PHASES AND EXACT GALOIS MOMENTS
+===================================================
+
+AI-008 | BX | [ARITH] [!] | A narrower rational window
+  Uses AI-002. Set
+    T_p = Y_p − a_p + b_p,       V_p = T_p − c_p,       v_p = e(V_p).
+    Q(p)ζ(7) = V_p + J_p + θ_p,        0 < θ_p < d_p.
+  Thus |v_p−e(Q(p)ζ(7))| < 2πd_p = O(p^(−7)). Define
+    I*_p = floor(V_p+d_p) − floor(V_p).
+  It takes values 0 or 1. Its window has length d_p rather than 1/p.
+  Also d_p<c_p<1 and d_p<1/p for all p≥5. The primewise criteria are
+    I*_p=1  ⇔  1−d_p < {V_p} < 1  ⇔  c_p−d_p < {T_p} < c_p.
+  Endpoint check. The denominator of V_p is divisible by p, by
+  AI-011 below. The exponent of p in the reduced denominator of d_p
+  is 8−1_{p∈{5,7,13}}, which is strictly larger than that for V_p
+  except at p=5. At p=5 check V_p+d_p directly as described below.
+  Consequently neither V_p nor V_p+d_p is integral.
+  If Q(p)ζ(7) is integral the interval (V_p,V_p+d_p) contains an integer.
+  Conversely a hit implies ||Q(p)ζ(7)||<d_p. For rational a/b and p>b
+  this forces integrality. The entire density formula of AI-006
+  therefore also holds for I*_p. There is no claim that I*_p=I_p
+  for every prime.
+
+AI-009 | AX | [ARITH] | A preceding prime supplies a new denominator
+  Uses AX04 and AI-001. Let ℓ be the prime immediately before p≥5.
+  Then p/2<ℓ<p. The only multiple of ℓ among 1,...,p−1 is ℓ.
+  Moreover ℓ cannot divide p−1, which is even and smaller than 2ℓ,
+  whereas ℓ is odd. Using ν_ℓ for the additive ℓ-adic valuation gives
+    ν_ℓ(H_p) = −7,      ν_ℓ(Q(p))=0,      ν_ℓ(Y_p)=−7.
+  For every earlier prime r≥5, r≤ℓ, the denominator of Y_r is
+  coprime to ℓ. Thus the order of w_p has a new factor ℓ⁷.
+  In particular w_p is nontrivial and the w_p are pairwise distinct.
+
+AI-010 | BX | [ARITH] [!!] | Exact trace orthogonality for harmonic heads
+  Uses AI-009. Fix any finite set F of primes ≥5. Let M be the least
+  common multiple of the orders of the w_p for p∈F. Average over units
+  u mod M acting by w_p ↦ w_p^u. External complex coefficients stay fixed.
+  Denote this finite average by E_G. For integer exponents h_p, take p
+  largest with h_p≠0 and let ℓ be its preceding prime. Then
+    ℓ⁶ does not divide h_p  ⇒  E_G ∏_{r∈F} w_r^(u h_r) = 0.
+  Proof. Omit primes of zero exponent before reducing the modulus.
+  Uniform units project uniformly onto units of every divisor modulus.
+  By CRT the ℓ-component has a primitive ℓ⁷-th root with a unit exponent
+  from w_p and no contribution from earlier terms. The sum over its
+  units is the complete sum mod ℓ⁷ minus the sum on multiples of ℓ.
+  Both vanish unless ℓ⁶ divides the exponent.
+
+  For Z_u = Σ_{p∈F} z_p w_p^u and 1≤m<3⁶=729 this gives exactly
+    E_G |Z_u|^(2m)
+      = Σ_{Σ a_p=m} (m!/∏ a_p!)² ∏ |z_p|^(2a_p),  a_p≥0 integers.
+  Expand the powers. Unmatched terms have |h_p|≤m<ℓ⁶ at their largest
+  unmatched prime. The surviving terms have identical multiplicities.
+  In particular
+    E_G (w_p^u conjugate(w_r^u)) = 1_{p=r},
+    E_G |Z_u|² = Σ |z_p|²,
+    E_G |Z_u|⁴ = 2(Σ |z_p|²)² − Σ |z_p|⁴.
+  The symbols u in E_G are unit classes, distinct from the p-th
+  root u_p in AI-007.
+  These balanced moments agree with those of independent uniform circle
+  variables through total order 1456. No full independence is claimed.
+
+AI-011 | BX | [ARITH] [!] | The corrected phase supplies its own prime
+  Uses the definition of V_p in AI-008 and the CRT argument of AI-010.
+  No window argument from AI-008 is needed here. If m_p is the exponent
+  of p in the reduced denominator of V_p, then
+    m_p = 6 + 1_{p=5} − 1_{p=11 or p=13}.
+  Indeed H_p is p-integral. The unique term of smallest valuation is
+  −143(p−1)/(20p⁶), with 143=11·13. All earlier V_r have denominators
+  prime to p. For p=5 there are no earlier primes ≥5. For p>5 the only
+  fixed denominator primes in the corrections are 2,3,5. It follows that
+    min_{p≥5} p^(m_p−1) = min(5⁶,7⁵,11⁴,13⁴,17⁵,...) = 14641.
+  The balanced formula of AI-010 therefore holds for v_p in place of
+  w_p for every 1≤m≤14640, through total order 29280.
+  This stronger range belongs to v_p only. It does not apply to u_p.
+
+  Endpoint detail for AI-008 at p=5. Multiply V_5+d_5 by 5⁷.
+  Only −c_5 and d_5 can survive modulo 5. Their sum after scaling is
+    −143·4/4 + (455/5)·4/12 = −143 + 91/3 = −338/3,
+  nonzero modulo 5. Thus V_5+d_5 also has nontrivial denominator.
+
+AI-012 | BX | [ARITH] | Exact second-moment transport at finite cutoff
+  Uses AI-010 or AI-011. Let F be finite and C_p any fixed amplitudes.
+  With W_p either all w_p or all v_p,
+    E_G |Σ C_p W_p^u|² = Σ |C_p|²
+                         = ∫₀¹ |Σ C_p e(xQ(p))|² dx.
+  The second equality uses distinct integer Q(p). By polarization the
+  same equality holds for all mixed Gram entries of two amplitude lists.
+  No such claim about the full higher moments of the x-integral is made.
+
+  Boundary example. The phases e(1/p⁷) also have the new-prime trace
+  property through m<5⁶, yet e(1/p⁷)=1+O(p^(−7)). At u=1 their
+  logarithmically weighted prime average tends to one by PNT. Thus
+  the trace identities alone cannot prove cancellation at u=1.
+
+4  THE STRONG CONTINUATION PROBLEM
+==================================
+
+AI-013 | AX | [ARITH] | Prime powers and logarithmic derivative
+  Write α_k=ζ(2k+1), or allow an arbitrary real α for the phase family.
+  For σ=Re s>1 define
+    Z_{k,L,α}(s)=exp(n Σ_{p∈P_L} e(αQ_k(p)) p^(−s)),
+    D_{k,L,α}(s)=−Z'/Z=n Σ_{p∈P_L} e(αQ_k(p)) log(p) p^(−s).
+  The ordinary Dirichlet coefficients are multiplicative, with
+    A(p^r)=n^r e(rαQ_k(p))/r!     for p∈P_L and r≥1,
+    A(p^r)=0                       otherwise, and A(1)=1.
+  Proof. Expand each local exponential and use unique factorization.
+  Absolute convergence permits logarithmic differentiation.
+  The local exponential is distinct from a degree-one geometric factor.
+  For fixed σ>1 put M_L(σ)=n Σ_{p∈P_L}p^(−σ). Then
+    sup_t |Z(σ+it)|=exp(M_L(σ)),     inf_t |Z(σ+it)|=exp(−M_L(σ)).
+  For any finite cutoff the logarithms of distinct primes are rationally
+  independent. Kronecker approximation aligns every term arbitrarily
+  close to +1 or −1. The tail is uniformly small.
+
+AI-014 | BX | [ARITH] [!!] | Three exact replacements for strong KGRH
+  Uses AI-003, AI-004, AI-008, AI-013 and AX05. For k=3 and α=ζ(7),
+  set Z[W]=exp(n Σ_{p∈P_L} W_p p^(−s)) initially for Re s>1. Then
+    W_p              coefficient error     domain of the ratio
+    w_p=e(Y_p)       O(1/p)                 Re s>0
+    u_p=e(r_p/p)     O(1/p)                 Re s>0
+    v_p=e(V_p)       O(p^(−7))              Re s>−6
+  On the initial domain Z/Z[W]=exp(n Σ (e(αQ(p))−W_p)p^(−s)).
+  For error O(p^(−a)) the difference series converges normally for
+  Re s>1−a, so the ratio there is holomorphic and zero-free. This
+  extends the ratio only. It does not separately extend either factor.
+  Each entry therefore gives an equivalence on Re s>1/2
+    KGRH(3,L) ⇔ Z[W] has a holomorphic zero-free continuation.
+  This eliminates ζ(7) from the finite input. It does not eliminate
+  the need for an estimate at the actual complex embedding.
+
+AI-015 | BX | [ARITH] | Factorial collapse and the conditional receiver
+  Uses AI-013, AX02 and AX05. For each k, strong KGRH at L means that
+  Z_{k,L,α_k} has holomorphic zero-free continuation to Re s>1/2.
+  If α_k=a/b is rational and b divides L then b divides Q_k(p) for
+  every p∈P_L. The phase is one, and
+    lim_{σ↓1}(σ−1)D_{k,L,α_k}(σ)=1.
+  AX02 and partial summation give the normalization. For contradiction
+  it already suffices that Σ_{p∈P_L} log(p)/p diverges. A holomorphic
+  zero-free continuation makes D bounded near 1. Choosing j≥b from
+  any cofinal family of successful factorial slices rules out a/b.
+  In particular
+    KGRH_STRONG_COFINAL_SEVEN ⇒ ζ(7) ∉ ℚ.
+  No reverse implication is used.
+
+AI-016 | BX | [ARITH] | Finite Laguerre moment test with rational input
+  Uses AI-014 and AX05. For h≥1 define
+    P_h(x)=L_h^(−1)(x)=Σ_{r=1}^h binom(h−1,r−1)(−x)^r/r!,
+    B_h[W,L]=n Σ_{p∈P_L, p≤exp(12h)}
+                   W_p (log p) p^(−3/2) P_h(2 log p),
+    R[W,L]=limsup_{h→∞}|B_h[W,L]|^(1/h).
+  Use s(z)=1/2+(1+z)/(1−z). The generating function
+    Σ_{h≥0} P_h(x) z^h=exp(−xz/(1−z)), P_0=1
+  identifies the infinite prime sum with [z^h](−Z[W]'/Z[W])(s(z)).
+  For |z|=1/5 we have Re s≥7/6. The tail of the logarithmic derivative
+  at Y=exp(12h) is O_L(Y^(−1/6) log Y). The Cauchy coefficient error is
+    O_L(h(5/exp(2))^h),     5/exp(2)<1.
+  The disk |z|<1/3 is inside Re s>1. If R<1 the logarithmic derivative
+  in this coordinate would be analytic across z=1. It is flat there
+  along the real radius by exponential decay as s→+∞, but is nonzero
+  by the first prime term. Thus 1≤R≤3. The unit disk maps onto Re s>1/2.
+  Cauchy–Hadamard and a primitive of the logarithmic derivative give
+    KGRH(3,L) ⇔ R[w,L]=1 ⇔ R[u,L]=1 ⇔ R[v,L]=1.
+  In fact the rates agree, since every difference of logarithmic
+  derivatives is holomorphic on the entire image of the disk.
+  The phase input is finite arithmetic. The moment still uses real
+  logarithms and complex exponentials.
+
+AI-017 | BX | [ARITH] | The two finite hit tests are nested
+  Uses AI-002, AI-004 and AI-008.
+    I*_p ≤ I_p    for every prime p≥5.
+  Indeed 0<a_p−b_p+c_p−d_p<a_p−b_p+c_p<a_p<1/p since a_p>b_p
+  and b_p>c_p>d_p. If I*_p=1, some integer m satisfies
+    V_p<m<V_p+d_p.
+  Then 0<Y_p−m<1/p by Y_p=V_p+a_p−b_p+c_p. Thus r_p=0.
+  This containment is strict, as p=47 in NUM-01 shows.
+  Furthermore, for every sufficiently large prime (p≥41 suffices),
+    I*_p=1 ⇒ ceil(p⁶ V_p) ≡ 0 mod p⁶,
+  since p⁶ d_p<1. The reverse implication is not needed.
+
+AI-018 | BX | [ARITH] | Adjacent degrees and a bounded detector
+  Uses AX02 and AX03. For fixed real α use the same coefficient α at
+  both degrees. Then Q_{k+1}(p)=p³ Q_k(p). Put x_p=α Q_k(p) and
+    F_p = |p^(−3) Σ_{h=0}^{p³−1} e(hx_p)|²
+        = |(1−e(α Q_{k+1}(p))) / (p³(1−e(x_p)))|²,
+  taking value 1 when x_p is integral.
+  For rational α=a/b reduced, F_p=1 for p≡1 mod b outside p|b, and
+  F_p=O_b(p^(−6)) for other primes away from b. For irrational α,
+  fixed ||x_p||≥ε gives F_p≤1/(4p⁶ε²). The complement has limiting
+  relative density 2ε. Thus the mean of F_p over P_L is 0 for
+  irrational α and φ(L)/φ(lcm(L,b)) for rational α.
+  In the k=3 specialization, α=ζ(7) stays fixed at degree k+1.
+  Replacing x_p by V_p changes F_p by O(p³d_p)=O(p^(−4)) via the
+  finite sum, so this is also a rational-input density detector.
+
+AI-019 | BX | [ARITH] | Rational residue at prime powers
+  Uses AX02, CRT and finite Fourier orthogonality. Let α=a/b in lowest
+  terms, d=3k, Q=Q_k. The normalized prime-progression residue
+    M_L(α) = lim_{σ↓1}(σ−1)D_{k,L,α}(σ)
+  is the mean of e(aQ(x)/b) over units x modulo lcm(L,b) reducing to
+  1 modulo L. Indeed AX02 gives equal weight to all such classes.
+  Irrational α gives M_L(α)=0 by AX03 and partial summation.
+  For each prime power ℓ^e exactly dividing b put f=ν_ℓ(L) and
+  A=a(b/ℓ^e)^(−1) modulo ℓ^e. The CRT local factor is the mean of
+  e(A Q(x)/ℓ^e) over units x ≡ 1 mod ℓ^min(e,f).
+    f≥e                       factor 1
+    0<f<e                     factor 0
+    f=0, e=1                  factor nonzero
+    f=0, e≥2, ℓ|d(d−1)        factor 0
+    f=0, e≥2, ℓ∤d(d−1)        modulus ℓ^(1−e/2)/(ℓ−1)
+  Multiply these factors, with empty product 1.
+  Proof. For 0<f<e, translation by ℓ^(e−1) stays in the class and
+  Q'(x)≡1 mod ℓ, giving cancellation. For e=1 the sum of ℓ−1
+  ℓ-th roots cannot vanish by evaluation of the cyclotomic polynomial
+  at 1. For f=0 and e≥2 the derivative is x^(d−2)(dx−d+1). If
+  ℓ|d(d−1) there is no stationary unit and the last-digit sum is zero.
+  Otherwise ℓ is odd and c=(d−1)/d modulo ℓ^e is a simple stationary
+  unit. Put r=floor(e/2). Average over translations by ℓ^(e−r) to
+  restrict to x≡c mod ℓ^r. If e=2r, the surviving ℓ^r phases coincide.
+  If e=2r+1, the survivors sum to ℓ^r times the phase at c times a
+  quadratic Gauss sum modulo ℓ with unit quadratic coefficient
+  A Q''(c)/2. Its modulus is √ℓ by squaring and summing differences.
+  Divide by φ(ℓ^e) to get the formula.
+
+AI-020 | BX | [ARITH] [!] | A single fixed set of primes for ζ(7)
+  Uses AI-019. For d=9 the bad primes dividing 9·8 are 2 and 3.
+  Write b=2^u 3^v b₀ with gcd(b₀,6)=1, and T=max(1,u,v).
+  Let C be the product of the local factors of AI-019 for ℓ|b₀
+  with f=0 and the original numerator and modulus. Then C≠0 and
+    M_{6^t}(a/b) = 0 for 1≤t<T,    M_{6^t}(a/b)=C for t≥T.
+  It is unnecessary that b divide 6^t. Define
+    V₆(m)=max{t≥0 | 6^t divides m},    P*={p | V₆(p−1) is odd}.
+  The indicator is Σ_{t≥1}(−1)^(t−1) 1_{6^t | (p−1)}.
+  Its tail after t=H is bounded in absolute value by 1_{6^(H+1)|(p−1)}.
+  Hence PNT-AP justifies truncating first and then passing to the limit.
+  The prime density of P* is 3/7. Its twisted mean satisfies
+    lim_{X→∞} (1/X) Σ_{p≤X, p∈P*} log(p) e(α Q(p))
+      = 0                                if α is irrational,
+      = (−1)^(T−1) (3/7) 6^(1−T) C       if α=a/b in lowest terms.
+  The second line sums the geometric series from T with first
+  magnitude 1/φ(6^T) and ratio −1/6. For ζ(7), AI-003, AI-004 or
+  AI-008 allows w_p, u_p or v_p instead, since the total absolute
+  error divided by X is O((log X)²/X).
+  This is a fixed-set criterion for irrationality. It does not assert
+  that one fixed strong KGRH slice implies the whole cofinal family.
+
+5  CONNECTIONS WITH THE PRECEDING KGRH WORK
+===========================================
+
+AI-021 | BX | [ARITH] | Character parity and the conductor
+  Uses AX04, AX06 and AI-013. For L≥3 put q=L^m, m≥2. Choose a≡1 mod L
+  with a/q approaching α. On units mod q expand
+    g(x)=n 1_{x≡1 mod L} e(aQ_k(x)/q) = Σ_χ c_χ χ(x).
+  Since g(1)=n and g(−1)=0, the sums of c_χ on each parity equal n/2.
+  All nonzero weights are on primitive characters. For ℓ|L, translating
+  x by q/ℓ multiplies g by e(a/ℓ) on its support because Q'_k(1)=1
+  and q divides (q/ℓ)². Every character induced modulo q/ℓ is unchanged.
+  Thus both parity sums together give the archimedean factor
+    G_L(s) = [Γ_R(s)Γ_R(s+1)]^(n/2) = [2(2π)^(−s)Γ(s)]^(n/2),
+    Γ_R(s) = π^(−s/2) Γ(s/2).
+  The conductor factor in this construction is q^(ns/2).
+  The prime-power logarithm correction Σ_p Σ_{r≥2} g(p^r)/(r p^(rs))
+  converges normally for Re s>1/2. For p|q set g(p^r)=0.
+  Complex character weights require consistent logarithms on Re s>1.
+  This construction does not give a single-valued global completion.
+
+AI-022 | BX | [ARITH] | The dual coefficient obstruction
+  Uses AI-021. For p∈P_L, write u=g(p^(−1) mod q)/n. Then exactly
+    u^(p^(3k)) = e((a/q)(1−p)).
+  Indeed p^(3k)Q_k(p^(−1)) ≡ 1−p mod q. Convergence of this dual
+  coefficient to e(−αQ_k(p)) would therefore require
+    α(p−1)(p^(6k−1)−1) ∈ ℤ.
+  At k=3, L=6, p=7 let B=6(7^17−1)=1395783083923236. The integer
+    S=Σ_{j=1}^{1000} floor(10^25/j⁷)=10083492773819228266735828
+  gives S/10^25 ≤ ζ(7) < (S+1000)/10^25 + 1/(6·1000^6). Hence
+    0.7649 < Bζ(7)−1407436864055906 < 0.7652.
+  This excludes the indicated direct dual limit only.
+
+AI-023 | BX | [ARITH] | Signed character counts and local moment matching
+  Uses AX04 and AX06. Take an even T, A=T+2n, B=T+n. Use A numerator
+  characters of conductor q, T denominator characters of conductor q
+  and n denominator characters of conductor q². Split each group evenly
+  by parity. The signed log-conductor coefficient is A−T−2n=0 and the
+  parity exponent is (A−B)/2=n/2. For target b=n e(αQ_k(p)) at eligible
+  primes, b=0 elsewhere, prescribe the lists
+    numerator    z exp((b conjugate(z)−conjugate(b)z)/A), z^A=1
+    denominator  w, w^B=1.
+  Their signed r-th power sum for 1≤r≤T is b 1_{r=1}+O_L(r²/T).
+  The constant sums vanish. The linear part is
+    (r/A)Σ_{z^A=1}(b z^(r−1)−conjugate(b)z^(r+1)).
+  Only the r=1 first term survives. The summed quadratic error is at
+  most 2n²r²/A since the perturbation exponent is purely imaginary.
+  This local identity explains the signed construction. The complete
+  quotient proof is indexed in REF-02. Poles of quotients are allowed.
+
+AI-024 | BX | [ARITH] | Arithmetic growth and the averaging boundary
+  Uses AI-010, AI-012 and AI-016. At fixed L and k=3 put
+    C_{h,p}=n (log p) p^(−3/2) P_h(2 log p)
+  on eligible primes p≤exp(12h), zero elsewhere. For W=w or v,
+    E_G |B_h[W^u,L]|² = Σ |C_{h,p}|²,
+    E_G |B_h[W^u,L]|⁴ = 2(Σ |C_{h,p}|²)² − Σ |C_{h,p}|⁴.
+  These identities include unequal complex amplitudes if the amplitudes
+  are held fixed in the cyclotomic action. At the identity u=1 there is
+  no averaging. In particular neither equality bounds that single value
+  by a constant times the average as a general pointwise principle.
+
+  The continuous phase average has the SAME finite diagonal. The limit
+  from REF-03 is (3/2)φ(L)h+o_L(1). At fixed lags 0,1,2,≥3 the
+  corresponding cross terms multiplied by 4/φ(L) are respectively
+    6h, −4h−2, h+1, 0      up to o_L(1).
+  The leading symbol is 6−8 cos t+2 cos(2t)=|1−exp(it)|⁴.
+  Nonnegative averaged energy gives no pointwise upper bound by itself.
+
+6  DENOMINATOR TRANSPORT AND THE SHARP WINDOWS
+===============================================
+
+Revision 2, 12 December 2026. All statements in this section are
+unconditional implications or equivalences. The finite range in
+NUM-02 is essential. No limiting vanishing assertion is assumed.
+
+Use α=ζ(7) and the notation Q,J_p,V_p,d_p from AI-001, AI-002, AI-008.
+For an integer x≥2 write H_x=Σ_{a=1}^{x−1} a^(−7), and define
+  L_x = H_x + 1/(6x⁶) + 1/(2x⁷) + 7/(12x⁸) − 7/(10x¹⁰)
+            + 11/(6x¹²) − 143/(20x¹⁴),
+  C = 455/12,     U_x = L_x + C/x¹⁶.
+Here L_x denotes a lower endpoint, distinct from a progression modulus L.
+
+AI-025 | BX | [ARITH] [!] | Nested rational brackets
+  Uses AI-002. The kernel proof there works for every integer x≥2,
+  irrespective of whether x is prime. It gives
+    L_x < L_{x+1} < α < U_{x+1} < U_x.
+  Indeed, for either of the two consecutive truncations the distance
+  to α is the positive Laplace integral of the signed kernel remainder,
+  with the sign chosen to make the integrand positive. The kernel is
+  independent of x except for exp(−xt), strictly decreasing in x.
+  At a prime p≥5 there are exact equalities
+    Q(p)L_p = J_p + V_p,       Q(p)U_p = J_p + V_p + d_p.
+  Thus I*_p counts integers in (Q(p)L_p,Q(p)U_p]. This interval has
+  length d_p<1. Half-open notation also works for composite cutoffs.
+
+AI-026 | BX | [ARITH] [!!] | Removing the factor p⁸ from a hit
+  Uses AI-008 and AI-025. For p≥5 define
+    M_p = floor(Q(p)U_p) = J_p + floor(V_p+d_p),
+    K_p = floor((p−1)U_p) − floor((p−1)L_p).
+  The following is an identity of zero-one valued integers
+    K_p = I*_p · 1_{p⁸ divides M_p}.
+  The marked interval counts exactly the multiples of p⁸ in the old
+  interval. Its unique possible integer is M_p. Equivalently,
+    K_p = floor((J_p+V_p+d_p)/p⁸) − floor((J_p+V_p)/p⁸).
+  If K_p=1 then m_p=M_p/p⁸ is integral and
+    L_p < m_p/(p−1) ≤ U_p,
+    |α−m_p/(p−1)| < C/p¹⁶.
+  Here m_p denotes a numerator, unrelated to the local exponent in AI-011.
+  No evaluation of α is needed to form K_p.
+
+  If α=a/b is reduced, every p≡1 mod b is marked. Conversely for p>b,
+  a marked prime must satisfy p≡1 mod b. A distinct rational with
+  denominator p−1 is at least 1/(b(p−1)) away from a/b, whereas
+  C/p¹⁶ < 1/(b(p−1)) for these p≥5.
+
+AI-027 | BX | [ARITH] [!!] | Determinant gap between distinct labels
+  Uses AI-025 and AI-026. Suppose p<r are marked. Write their fractions
+  in lowest terms as a_p/q_p and a_r/q_r. Both lie in (L_p,U_p].
+  If they differ, their cross determinant gives
+    1 ≤ |a_p q_r−a_r q_p| < C q_p q_r / p¹⁶.
+  Hence
+    q_r > p¹⁶/(C q_p) ≥ p¹⁶/(C(p−1)) > (12/455)p¹⁵.
+  In particular r>(12/455)p¹⁵. Nesting removes the factor of two
+  that one would lose by using the triangle inequality alone.
+
+  Backward propagation. Given a marked r with label a/q, every earlier
+  prime p≥5 with q | (p−1) is marked with that label by nesting.
+  Conversely, if (Cr)^(1/15)≤p<r then a marked p must have the same
+  label by the gap. In that entire range the precise pattern is
+    K_p = 1_{p≡1 mod q}.
+  The gap concerns CHANGES of labels. It does not separate two marks
+  that encode the same rational number.
+
+AI-028 | BX | [ARITH] [!] | Empty prime blocks characterize irrationality
+  Uses AI-026, AI-027 and AX02. Let D_j=[2^j,2^(j+1)).
+    α∈ℚ ⇔ every sufficiently late D_j contains a marked prime.
+    α∉ℚ ⇔ infinitely many D_j contain no marked prime.
+  Forward. For rational denominator b, the fixed progression 1 mod b
+  meets every sufficiently late dyadic block by PNT-AP. AI-026 applies.
+  Reverse. Select one marked prime in each sufficiently late block.
+  Consecutive selections have ratio <4. AI-027 forces their labels
+  to agree eventually. The common rational lies in intervals about
+  α of vanishing width. It therefore equals α.
+
+  More precisely, for irrational α and any fixed 1<β<15 there are
+  arbitrarily large X with no marked prime in [X,X^β]. If there are
+  only finitely many marks this is immediate. Otherwise their labels
+  must change infinitely often. Take X=p+1 at a change between
+  consecutive marked primes p<r and use r>(12/455)p¹⁵.
+  The existence of infinitely many such empty blocks for ζ(7) is open.
+
+AI-029 | BX | [ARITH] | A factorial test needing no prime theorem
+  Uses AI-025. For any positive integer m put
+    K(m)=floor(m U_{m+1})−floor(m L_{m+1}).
+  This is zero or one since m C/(m+1)¹⁶<1. For a prime p≥5,
+  K(p−1)=K_p. Every denominator m of α, including a nonreduced one,
+  gives K(m)=1. If K(m)=1 and the label reduces to a/b, then b|m
+  and K(t)=1 with that same label for every positive t≤m divisible by b.
+  The proof is inclusion of the intervals from AI-025.
+    ζ(7) ∈ ℚ ⇔ K(j!)=1 for all sufficiently large j.
+  Indeed rationality gives divisibility by the reduced denominator
+  eventually. Conversely successive successes at m=j! and (j+1)m
+  have two labels in one interval. Their integer cross determinant
+  is bounded in absolute value by C(j+1)m²/(m+1)¹⁶ < 1 eventually.
+  Thus the labels eventually coincide and equal the limit α.
+  This reduction needs neither prime distribution nor equidistribution.
+
+AI-030 | BX | [ARITH] [!] | A narrower unmarked prime test
+  Uses the strict kernel remainder of AI-002. Two more consecutive
+  truncations give
+    L'_x=U_x−11747/(45x¹⁸),      U'_x=L'_x+2261/x²⁰,
+    L_x < L'_x < α < U'_x < U_x     for x≥5.
+  Indeed the coefficient of x^(−2r−6) is
+    B_{2r}(2r+5)! / (720(2r)!).
+  At r=6,7 use B₁₂=−691/2730, B₁₄=7/6. Nesting within (L_x,U_x)
+  follows by comparing the successive absolute terms at x≥5.
+    I**_p = floor(Q(p)U'_p) − floor(Q(p)L'_p).
+  Then 0≤I**_p≤I*_p. A hit supplies an integer M with
+    |α−M/Q(p)| < 2261/p²⁰.
+  If α=a/b then every p≡1 mod b hits and, for p>b, these are
+  exactly the hits by AI-005 and AI-017. For irrational α the relative
+  density is zero by domination by I*_p. Thus AI-006 applies to I**_p.
+  I**_p and K_p are different restrictions of I*_p. Neither equality
+  nor a general ordering of those two restrictions is assumed.
+
+  Continuation consequence. Set v'_p=e(Q(p)L'_p). Then
+    |e(Q(p)α)−v'_p| < 2π·2261(p−1)/p¹².
+  The quotient Z/Z[v'] extends holomorphically and zero-free to
+  Re s>−10 by the logarithmic difference argument of AI-014.
+  This improves the approximation to the coefficients. It does not
+  prove continuation of either factor beyond its known domain.
+
+AI-031 | BX | [ARITH] | A prime-free integer approximation to ζ(7)
+  For s=7 the alternating Dirichlet series equals (63/64)α. Indeed
+    (63/64)α = (1/720) ∫₀¹ (−log x)^6/(1+x) dx.
+  This follows by the alternating geometric expansion and integration,
+  since (1/720)∫₀¹(−log x)^6 x^(m−1) dx = 1/m⁷.
+  Choose a=1 or 2 and a positive integer N. Define
+    T_m = Σ_{r=m}^N binom(N,r) a^r,
+    A = Σ_{m=1}^N (−1)^(m−1) floor(T_m/m⁷),
+    P=64A,    W=63(1+a)^N,    E=64(N+1).
+  Then
+    |α−P/W| < E/W.
+  Proof. By multiplication by 1+x the polynomial identity is
+    ((1+a)^N−(1−ax)^N)/(1+x)
+       = Σ_{m=1}^N (−1)^(m−1) T_m x^(m−1).
+  The discarded integral of (1−ax)^N/(1+x) has absolute normalized
+  value ≤1 since |1−ax|≤1 on [0,1]. Flooring N terms costs <N.
+  This gives the bound without any floating-point constants.
+  The cases a=1 and a=2 are two evaluations of the same identity.
+
+AI-032 | BX | [ARITH] | A finite denominator bound from Euclidean digits
+  Uses AI-031. Let x=P/W and let D≥1. Suppose the ordinary simple
+  continued fraction of x has last denominator greater than D.
+  Include in K the largest NEXT partial quotient for each convergent
+  with denominator ≤D. For any positive q≤D and any integer b,
+    q |qα−b| ≥ 1/(K+2) − D² E/W.
+  Proof. First consider the reduced rational b/q and the center x.
+  A nonconvergent has |x−b/q|≥1/(2q²) by Legendre's theorem. For
+  a convergent h_i/k_i, the exact expression is
+    k_i |k_i x−h_i| = 1/(x_{i+1}+k_{i−1}/k_i),
+  where x_{i+1} is the next complete quotient, at most a_{i+1}+1.
+  This gives the claimed center bound. Restoring a common factor
+  multiplies q |qx−b| by its square. Finally apply the triangle
+  inequality and |x−α|<E/W. No bound beyond the finite D follows.
+
+AI-033 | BX | [ARITH] [!] | Transferring a denominator exclusion to hits
+  Uses AI-026, AI-029, AI-030, AI-032. Assume the finite bound
+    |α−a/q| > 1/(K₀ q²)   for every integer a and 1≤q≤D.
+  Then the following implications are deterministic.
+  (i) K(m)=0 whenever m≤D and (m+1)¹⁶ ≥ C K₀ m².
+  (ii) I**_p=0 whenever Q(p)≤D and p² ≥ 2261 K₀.
+       Indeed 2261 Q(p)²/p²⁰ < 2261/p².
+  (iii) Any I*_p=1 with Q(p)≤D must satisfy
+    gcd(M_p,Q(p)) < sqrt(C K₀) (p−1).
+  For (iii) reduce M_p/Q(p) and compare the bound with C/p¹⁶.
+  For (i) apply the same bound to the label of denominator m.
+  Using K₀=1,100,000, part (iii) excludes p² | M_p for p≥6459.
+  The finite input, small cutoffs and tested ranges are in NUM-02.
+
+AI-034 | BX | [ARITH] | Denominator recovery from nested intervals
+  Uses AI-025. Let F_x be the least q≥1 admitting an integer a with
+    L_x < a/q ≤ U_x.
+  Equivalently F_x is the first q with floor(qU_x)>floor(qL_x).
+  Rounding upwards proves F_x≤floor(x¹⁶/C)+1. The F_x are nondecreasing.
+  If α=a/b in lowest terms, F_x=b eventually. The fraction a/b always
+  belongs to the interval and there are only finitely many distinct
+  smaller-denominator fractions in the initial interval. If the F_x
+  stay bounded, the same finite-set argument and nesting force α∈ℚ.
+  At every strict jump distinct labels yield
+    F_x F_{x+1} > x¹⁶/C.
+  Therefore the following purely arithmetic alternatives hold
+    ζ(7) rational      ⇒ lim log F_x / log x = 0,
+    ζ(7) irrational    ⇒ limsup log F_x / log x ≥ 8.
+  Proof of the second line. Unboundedness forces infinitely many
+  strict jumps, at which F_{x+1}>x⁸/sqrt(C). The open issue is
+  whether the jumps continue indefinitely for this specific sequence.
+
+AI-035 | BX | [ARITH] [!!] | Ten close hits have one rational label
+  Uses AI-025 and AI-026. Let X≥5 and H=X^(3/22)/8. Suppose ten
+  distinct primes p_i in [X,2X) have I*_{p_i}=1 and span at most H.
+  Then every one of them has K_{p_i}=1, and all their rational labels
+  M_{p_i}/Q(p_i) coincide. In particular every hit in such a cluster
+  obeys p_i⁸ | M_{p_i}. No irrationality hypothesis is needed.
+
+  Proof. Take p=min p_i, t_i=p_i−p and use columns j=0,...,9 of
+    A_{ij}=[x^j] Q(x+t_i).
+  The column polynomials in t have distinct degrees 9−j and leading
+  coefficients binom(9,j). Therefore Δ=det A is a nonzero integer by
+  the Vandermonde determinant. Write w=(1,p,...,p⁹) as a column and
+  M=(M_{p_i}) as a column. Then A w=(Q(p_i)) and
+    |M_i−α(Aw)_i| < C X^(−7).
+  This last bound follows from the width Q(p_i) C/p_i¹⁶.
+  Ten distinct integers force H≥1. Each entry in column j is bounded
+  by 256 H^(9−j). Deleting that column leaves total exponent
+  45−(9−j)=36+j. For N=adj(A) M and B=10!·256⁹·C, expansion of the
+  cofactors thus gives
+    |N_j−Δ α p^j| < B H^(36+j) X^(−7).
+  For j≤8 and X≥5, H≤X and p<2X imply
+    |N_{j+1}−pN_j| < 3 B H^44 X^(−6) = 3B / 8^44 < 1.
+  The left side is an integer in absolute value. Hence N=N_0 w.
+  Multiplying by A yields Δ M=N_0 A w. This proves equality of all
+  ten labels and does not divide by an unknown or potentially zero error.
+
+  Let a/b denote the common fraction in lowest terms. Then b divides
+  all Q(p_i). No p_i can divide b. Indeed for any other p_j it would
+  have to divide p_j−1, which is positive, even and strictly smaller
+  than 2p_i. Thus b divides every p_i−1. It also divides their
+  differences, so b≤H. AI-026 gives the assertion about the marks.
+  Larger clusters follow by applying the result to ten-element subsets.
+
+AI-036 | BX | [ARITH] [!!] | A power-saving bound on the unmarked hits
+  Uses AI-026 to AI-028 and AI-035. For every X≥5,
+    0 ≤ Σ_{X≤p<2X} (I*_p−K_p) ≤ 9 ceil(8 X^(19/22)).
+  Partition [X,2X) into at most ceil(X/H) half-open intervals of
+  length at most H. An interval with at least ten hits contributes
+  zero unmarked hits by AI-035. Each other interval contributes ≤9.
+  Dyadic summation gives the unconditional estimate
+    Σ_{5≤p≤Y} I*_p = Σ_{5≤p≤Y} K_p + O(Y^(19/22)).
+  In particular the Dirichlet series of the difference, also with
+  log p weights, converges absolutely for Re s>19/22.
+
+  On any dyadic block with no marks, the same bound applies to ALL
+  sharp hits. By AI-028, if α is irrational there are infinitely many
+  such dyadic blocks. If α is rational, the progression 1 mod b alone
+  has asymptotically X/(φ(b)log X) primes in [X,2X), larger than the
+  bound for all sufficiently large X. Therefore
+    ζ(7) ∉ ℚ ⇔ for infinitely many X=2^j,
+                  Σ_{X≤p<2X} I*_p ≤ 9 ceil(8 X^(19/22)).
+  This proof uses PNT-AP and determinant arithmetic. It does not need
+  irrational polynomial equidistribution. Proving the indicated
+  infinitely-often assertion for the actual sequence remains open.
+
+AI-037 | BX | [ARITH] | An initial progression segment plus sparse exceptions
+  Uses AI-027 and AI-036. Suppose X≥5 and [X,2X) contains a marked
+  prime. Let r be the largest marked prime there and a/q its reduced
+  label. Since 2X < X¹⁵/C, every other mark in the block has the
+  same label. By backward propagation,
+    K_p = 1_{p≤r} 1_{q|(p−1)}   on [X,2X).
+  If no mark exists, take the indicated progression segment empty.
+  Hence the original sharp hit set on this block consists of that
+  exact initial progression segment together with at most
+  9 ceil(8 X^(19/22)) further primes. There is no assertion that
+  q stays fixed as X varies.
+
+7  UNMARKED HITS BELOW THE HALF-PLANE THRESHOLD
+================================================
+
+Revision 3, 12 December 2026. AI-038–044 strengthen AI-035–037.
+The exponent 1/3+ε uses the uniform Bombieri–Pila theorem. AI-036
+remains available with its explicit elementary constant.
+
+  Write E_p^* = I*_p−K_p. The star distinguishes this indicator from
+  the Euler remainder E_p in AI-002. In this section X≤p<2X, X≥5.
+  All estimates allow enlarging constants on a bounded initial range.
+  The following more general problem suffices. For fixed real α and
+  fixed C>0 count primes p admitting an integer M such that
+    |M−αQ(p)| ≤ C X^(−7),       p⁸ does not divide M,       Q(x)=x⁹−x⁸.    (7.1)
+  This contains every E_p^*=1 by AI-025 and AI-026 with C=455/12.
+  For large X the integer is unique. All constants can be taken
+  uniformly in α by subtracting an integer times Q from M, so 0≤α<1.
+  This subtraction preserves the divisibility test.
+
+  Additional standard inputs
+    AX07  Dirichlet approximation, elementary polynomial interpolation,
+          resultants, Bézout's intersection bound and finite coverings
+          of a punctured complex plane.
+    AX08  Bombieri–Pila, The number of integral points on arcs and ovals,
+          Duke Math. J. 59 (1989), 337–357. For fixed degree d≥2, any
+          absolutely irreducible plane curve of degree d in a square
+          of side Y≥2 has O_{d,ε}(Y^(1/d+ε)) integer points, uniformly
+          in its coefficients. Translating an enclosing box by an
+          integral vector reduces our applications to a positive square.
+
+AI-038 | BX | [ARITH] [!] | Two small integral coordinates for a hit
+  Uses (7.1) and AX07. A single rational label M/Q(p) accounts for at
+  most one unmarked prime in this dyadic block. In fact if two primes
+  share a reduced fraction a/b, then b divides both Q-values. Neither
+  prime can divide the other minus one, an even positive integer less
+  than twice the first prime. Hence b divides both p−1 factors, forcing
+  p⁸ to divide the respective M in both cases.
+
+  Choose coprime a,q with 1≤q≤X⁸ and |δ|=|qα−a|≤2X^(−8) by Dirichlet
+  approximation with floor(X⁸). Put
+    k=qM−aQ(p)=δ Q(p)+O(CqX^(−7)),       |k| ≪_C X.
+  Here k is a local coordinate, unrelated to the zeta weight index.
+  Either every k is zero, already settled by the single-label argument,
+  or we may choose integers a',q' with qa'−aq'=1 such that
+    k'=q'M−a'Q(p),              |k'| ≪_C X².
+  Indeed, if q≥cX⁷ for c=1/(4(C+1)), take |q'|≤q.
+  Then |q'α−a'|=|q'δ−1|/q ≤ |δ|+1/q ≪_C X^(−7).
+  Otherwise a nonzero k implies |δ|X⁹≥3/(4·2⁹), since Q(p)≤(2X)⁹.
+  Choose q' in the prescribed residue class modulo q nearest to 1/δ.
+  Then |q'|≪X⁹ and |q'δ−1|/q≤|δ|/2. These bounds prove the claim.
+  In both cases the determinant condition gives
+    Q(p)=q'k−qk'.
+  The change between (Q(p),k) and (k,k') is invertible over ℚ.
+  Distinct p give distinct pairs since Q is increasing for p>1.
+
+AI-039 | BX | [ARITH] [!] | A curve on each interval of length X^(7/9−η)
+  Uses AI-038. Fix 0<η<7/9 and H=X^(7/9−η). Consider all hits (7.1)
+  in an interval of length H. Use columns x^i y^j, i,j≥0, i+9j≤D,
+  evaluated at (p,M). Let N be the number of columns and let I,J
+  be the sums of i,j over them. For large D,
+    I=D³/54+O(D²),     J=D³/486+O(D²),     I/J → 9.
+  These follow by summing i=0,...,D−9j for each j. Fix D=D(η)
+  large enough that (7/9−η)I < 7J.
+
+  In any N-row determinant change the columns to
+    (p−p₀)^i (M−αQ(p))^j
+  where p₀ is the left endpoint. This is a unit triangular operation
+  ordered first by j, then by i. Expanding Q never increases i+9j.
+  The original integer determinant has absolute value at most
+    N! H^I (C X^(−7))^J < 1
+  for large X. Thus all these determinants vanish. Rank deficiency
+  also holds with fewer than N points. A nonzero polynomial F(x,y)
+  over ℚ of weighted degree ≤D vanishes on the interval's hits.
+  Substitute y=(k+aQ(x))/q. This invertible triangular substitution
+  gives a nonzero polynomial of total degree ≤D through all (p,k).
+  It is essential to take the small-error determinant BEFORE introducing k.
+
+  Factor over ℚ. A factor that splits over ℂ has only O_D(1) rational
+  points, by intersection of two distinct conjugate factors. For each
+  absolutely irreducible component G of degree d with more than d²
+  points, the rational polynomials of degree ≤d vanishing on those
+  points are exactly the multiples of G by scalars, by Bézout.
+  The evaluation matrix has entries of size X^{O_D(1)} by AI-038.
+  Maximal minors therefore give a primitive integral equation G of
+  height X^{O_D(1)}. Components with at most d² points cost O_D(1) each.
+
+AI-040 | BX | [ARITH] | Spacing for a primitive polynomial congruence
+  Suppose P∈ℤ[x], deg P≤9 and gcd(J,all coefficients of P)=1, J≥1.
+  In an interval of length Y the number of integers with P(x)≡0 mod J
+  is at most
+    9^ω(J) (1+Y/J^(1/9)),
+  where ω counts distinct prime factors. For ℓ^a exactly dividing J,
+  there are at most nine occupied residue classes modulo ℓ^ceil(a/9).
+  Otherwise choose ten roots representing distinct such classes.
+  In the Lagrange formula each denominator, a product of nine
+  differences, has ℓ-adic valuation ≤9(ceil(a/9)−1)<a. Each numerator
+  has all coefficients divisible by ℓ^a. This forces every coefficient
+  of P to be divisible by ℓ, a contradiction. Combine by CRT. If
+  J≤X^{O_D(1)} the factor 9^ω(J) is O_{D,ε}(X^ε) for every ε>0,
+  by separating the finitely many primes below any fixed threshold.
+
+AI-041 | BX | [ARITH] | Graph components in the short interval
+  Uses AI-038–040. Let G(x,y)=0 be an absolutely irreducible component
+  in (p,k) of total degree d≤8, with deg_y G≤1. A vertical component
+  supplies at most one p. Otherwise write G=A(x)y−B(x), gcd(A,B)=1
+  over ℚ[x], with integer coefficients of height X^{O_D(1)}.
+
+  If A is nonconstant, A(p) divides the fixed nonzero integer
+  Res(A,B) by the integral resultant identity and B(p)=A(p)k.
+  A(p)=0 cannot occur at a hit. The resultant is X^{O_D(1)} in
+  absolute value. Each signed divisor gives at most deg A choices
+  for p, so the divisor bound gives O_{D,ε}(X^ε) points.
+
+  If A is constant, M=(aQ(p)+B(p)/A)/q=P(p)/J. Clear common factors
+  so J>0, gcd(J,coefficients of P)=1 and J≤X^{O_D(1)}. Write
+    P=bQ+W,      b=[x⁹]P,      deg W≤8.
+  Every point obeys J|P(p) and
+    |R(p)|≤C J X^(−7),     R(x)=P(x)−JαQ(x).
+
+  If W is nonconstant, the supremum of |R(Xu)| on 1≤u≤2 is ≫ X.
+  Indeed a nonzero coefficient of W of degree 1 through 7 suffices.
+  Otherwise the degree-8 and degree-9 coefficients of R sum to the
+  nonzero integer [x⁸]W, so one has magnitude at least 1/2. In bounded
+  degree the supremum on [1,2] controls all coefficients, by interpolation
+  at ten fixed nodes. The sublevel set |R(x)|≤C J X^(−7) in [X,2X]
+  is a union of O(1) intervals, each of length
+    ≪ X (J/X⁸)^(1/9).
+  To see the length bound, interpolate R at ten equally spaced points
+  of a component of length Y>0. Its supremum on [X,2X] is at most
+  a constant times (X/Y)⁹ C J X^(−7). Isolated points cost O(1).
+  AI-040 on these intervals gives O_{D,ε}(X^(1/9+ε)) points.
+
+  If W=0, apply the single-label argument. If W is a nonzero constant
+  and J≥X⁶, apply AI-040 on length H, using H/J^(1/9)≤X^(1/9).
+  If instead J<X⁶ and one hit exists, C J X^(−7)<1/2 for large X,
+  so |b−Jα| Q(p)≥1/2. Then |R'(x)|≫1/X throughout [X,2X] because
+  Q'(x)=x⁷(9x−8). Monotonicity restricts all such hits to length
+  O_C(J X^(−6))=O_C(1). This includes horizontal k-components.
+
+AI-042 | BX | [ARITH] [!!] | Degree growth under the projection x ↦ Q(x)
+  Uses AI-038, AI-039 and AX07. Let G(x,y) be an absolutely irreducible
+  real component of total degree ≤8 with r=deg_y G≥2, containing a hit.
+  It depends on both variables by irreducibility over ℂ. Let H₀(U,V)=0
+  be the irreducible image curve of (x,y)↦(Q(x),y), taking the algebraic
+  closure of the image. Its degree is bounded by 9 deg G by intersecting
+  with a generic line and pulling back. Equivalently H₀ is the irreducible
+  factor defining the image in Res_x(Q(x)−U,G(x,V)). We claim
+    deg_V H₀ ≥ 18.
+
+  First, the nine roots of Q(x)=U have full symmetric monodromy. Outside
+  its finitely many branch values the covering is transitive since the
+  punctured source plane is connected. A loop around U=0 gives an
+  8-cycle fixing the root near 1. The stabilizer of that root is
+  transitive on the other eight letters. Thus the group is doubly
+  transitive.
+  The other finite branch value Q(8/9) contributes a transposition
+  since Q'=x⁷(9x−8) has a simple zero there, with no second critical
+  point above that value. Conjugation supplies all transpositions.
+  Removing finitely many further nonbranch values does not change this
+  group, since each loop can be perturbed away from those values.
+
+  Over generic U there are nine x values and r distinct V values for
+  each x. For a generic point (U,V) of H₀, exactly e of the nine x
+  values solve G(x,V)=0. This count is constant away from finitely
+  many exceptions by separability of the finite map of irreducible
+  curves. In particular 1≤e≤deg_x G≤8. If e=1, there are 9r≥18
+  distinct V values. If 2≤e≤7, continuation of one pair (U,V)
+  around loops avoiding all exceptional and branch values transports
+  its e-element subset by the full symmetric group just proved.
+  Distinct subsets require distinct V values at the same U. Hence
+  there are at least binom(9,e)≥36 distinct values.
+
+  Finally e=8 would force deg_x G=8, with constant nonzero leading
+  coefficient by the total degree bound. Make G monic in x. For generic
+  (U,V) on H₀, G(x,V) divides Q(x)−U. Divide Q(x) by G(x,V) over ℂ[V].
+  All nonconstant x-coefficients of the remainder vanish for infinitely
+  many V and hence identically. At a real hit (p,k), evaluating at p
+  shows that G(x,k) divides Q(x)−Q(p). But Q(x)−Q(p) has just one
+  real root, p, and it is simple. Indeed Q(x)≤0 for x≤1 and Q is
+  strictly increasing above 1. The real linear quotient would supply
+  another real root or a repeated p. This rules out e=8 and proves
+  the claim for every relevant component.
+
+AI-043 | BX | [ARITH] [!!] | An unconditional one-third exponent
+  Uses AI-038–042 and AX08. For every ε>0,
+    # {p in [X,2X) satisfying (7.1)} ≪_{C,ε} X^(1/3+ε).
+  Proof. On one interval of length H, an absolutely irreducible
+  component of degree d≥9 has O_{D,ε}(X^(1/9+ε)) points by AX08
+  in the (p,k) square of side O_C(X). AI-041 gives the same bound on
+  graph components of degree ≤8. On any remaining component AI-042
+  projects to an absolutely irreducible curve of degree ≥18. The
+  invertible linear change (U,V)=(q'k−qk',k) preserves degree and
+  irreducibility. The (k,k') are distinct integer pairs in a square
+  of side O_C(X²). AX08 gives O_{D,ε}(X^(1/9+ε)) points again, using
+  ε/2 in that theorem. There are O_D(1) components. Partition into
+  O(X^(2/9+η)) intervals and choose η and the intermediate losses
+  with sum less than the requested ε. This proves the assertion.
+
+  Specialization and dyadic summation give
+    0 ≤ Σ_{5≤p≤Y} (I*_p−K_p) ≪_ε Y^(1/3+ε).
+  Thus the initial progression in AI-037 has only O_ε(X^(1/3+ε))
+  exceptions. No uniformity in ε at zero is claimed. This bound
+  concerns the unmarked hits only. The marks may have positive density
+  for rational phases. The estimate alone cannot decide irrationality.
+
+AI-044 | BX | [ARITH] [!!] | Removing the unmarked primes from strong KGRH
+  Uses AI-008, AI-013, AI-026 and AI-043. Set
+    W_p = (1−I*_p)v_p + K_p
+        = v_p on nonhits, 1 on marked hits, 0 on unmarked hits.
+  For α=ζ(7) the difference from e(αQ(p)) has magnitude O(p^(−7))
+  off the unmarked hits, since a marked phase is within d_p of an
+  integer. On unmarked hits its magnitude is 1. For σ>1/3, take
+  0<ε<σ−1/3 and sum AI-043 over dyadic blocks. This gives
+    Σ_{p≥5} |e(αQ(p))−W_p| (1+log p)^a p^(−σ) < ∞
+  for every fixed a≥0. Therefore Z/Z[W] has a holomorphic zero-free
+  continuation to Re s>1/3 by the exponential of its difference series.
+  In particular strong KGRH at each fixed L≥3 is equivalent to the
+  same continuation for Z[W]. Any uniformly bounded changes on the
+  unmarked set have this invariance. The same proof does not authorize
+  erasing K_p. No assertion about the line Re s=1/3 is made.
+
+8  AN EXACT ARITHMETIC TEST FOR THE CONTINUATION BOUNDARY
+==========================================================
+
+For AI-045–049 fix L≥3 first. Put n=φ(L), k=3 and α=ζ(7). Use the
+coefficients W of AI-044. The tests also work with v in place of W.
+No average over embeddings is required.
+
+AI-045 | BX | [ARITH] [!] | Positive weights in a shrinking logarithmic range
+  Uses AI-013, AI-044 and AX05. For integers m≥4, h≥1 set
+    r=m²,    c=r+1,    ρ=r+1/2,    b=1+1/m,
+    S_{h,m,L}={p∈P_L : b^((m−2)h) ≤ p^r ≤ b^((m+3)h)},
+    C_{h,m,p}=n (log p) p^(−c) (ρ log p)^h / h!,
+    A_{h,m,L}=Σ_{p∈S_{h,m,L}} C_{h,m,p} W_p.
+  The weights C are positive. Membership is an exact integer comparison
+  after clearing powers of m. The window is contained in
+    1−3/m ≤ r log p/h ≤ 1+3/m
+  and contains |r log p/h−1|≤2/m, by
+    1/m−1/(2m²) ≤ log(1+1/m) ≤ 1/m.
+  In particular every prime used satisfies p≤2^h.
+
+  Let D[W]=−Z[W]'/Z[W], initially on Re s>1. Then
+    [z^h] D[W](c−ρz) = A_{h,m,L} + O_{m,L}(h² exp(−h/(2r))).
+  Proof. The full Taylor sum follows by absolute convergence near z=0.
+  Cut first at p^r≤2^(4h). On |z|=1/3 one has Re(c−ρz)≥1+r/2,
+  hence the omitted Taylor coefficient is O_{m,L}(h(3/4)^h) by
+  comparison with the integral of (log x)x^(−1−r/2) and Cauchy.
+  The window is inside this cutoff since 1+3/m<4 log 2.
+
+  For a remaining prime write t=r log p/h and Φ(t)=t−1−log t.
+  The inequality h!≥(h/e)^h, with e here the base of natural logs,
+  gives
+    C_{h,m,p} ≤ n (log p)/p · exp(h[log(1+1/(2r))−Φ(t)]).
+  Outside the window, |t−1|≥u=2/m. Integration of Φ' gives
+    Φ(t)≥u²/(2(1+u))≥1/r.
+  Thus each exponential factor is at most exp(−h/(2r)). Summing
+  (log p)/p up to the first cutoff costs O(h²), which proves the
+  formula. The exponential savings are for each fixed m. No limit in
+  m was exchanged with a limit in h.
+
+AI-046 | BX | [ARITH] [!!] | Exact continuation boundary from the windows
+  Uses AI-044 and AI-045. For the ORIGINAL arithmetic phase let
+    β_L=inf{σ≥1/2 : Z extends holomorphically and without zeros
+                         to the half-plane Re s>σ}.
+  This is a boundary capped below at 1/2. It lies in [1/2,1].
+  Define
+    U_m=max(1, limsup_{h→∞}|A_{h,m,L}|^(1/h)),
+    d_m=ρ/U_m,         β_m=c−d_m.
+  Then
+    1≤U_m≤1+1/(2m²),     β_m ↑ β_L,
+    β_L−1/2 = lim_{m→∞} m²(U_m−1).                              (8.1)
+
+  Proof. By Cauchy–Hadamard and the exponentially small error in AI-045,
+  d_m is the Taylor radius of D[W] about c capped above at ρ. Its
+  uncapped radius is at least r by absolute convergence. This gives
+  the asserted bounds. For two increasing centers c<c', the disk
+  about c' with capped radius d' contains the disk about c of radius
+  d'−(c'−c) if this is positive. Both expansions agree where initially
+  defined. The latter radius is ≤c−1/2, so β_m is nondecreasing.
+
+  A zero-free holomorphic extension gives the holomorphic logarithmic
+  derivative. Conversely a holomorphic continuation of D[W] on a
+  half-plane gives a primitive there. Exponentiating its negative with
+  the constant fixed at a real point >1 recovers Z[W]. AI-044 identifies
+  the admissible half-planes for Z and Z[W]. Each admissible σ forces
+  β_m≤σ for every m. Conversely put β=sup_m β_m. The disks
+    |s−c| < c−β
+  are nested, and the expansions agree on them by uniqueness on their
+  intersection with Re s>1. Their union is Re s>β, since for fixed s
+  with Re s>β the inequality 2c(Re s−β)>|s|²−β² holds eventually.
+  Thus β=β_L and the open half-plane with boundary β_L is attained.
+  Finally β_m−1/2=ρ(U_m−1)/U_m, where ρ/(m² U_m) tends to one.
+  This proves (8.1). In particular
+    strong KGRH(3,L) ⇔ β_L=1/2 ⇔ every U_m=1.
+  The first equivalence uses the open half-plane conclusion just proved.
+  The use of m→∞ does not allow m to depend on h inside the limsup.
+
+AI-047 | BX | [ARITH] | The exact diagonal and the remaining cross terms
+  Uses AI-043–045 and AX02. At fixed L,m write A=A_{h,m,L}, C_p=C_{h,m,p}.
+  On the finite window,
+    |A|² = Δ_h + 2 Σ_{p<q} C_p C_q Re(W_p conjugate(W_q)),
+    Δ_h = Σ C_p² |W_p|²
+        ∼ n(2h+1)! / (2^(2h+2) ρ² (h!)²)
+        ∼ n sqrt(h)/(2 sqrt(π) ρ²).
+  For the full prime range and unit coefficients put
+    θ_L(y)=Σ_{p≤y,p∈P_L} log p = y/n+o(y),
+    f(y)=y^(−2r−2)(log y)^(2h+1).
+  Before the constant factor n²ρ^(2h)/(h!)² the diagonal is ∫f dθ_L.
+  The integral of f over [1,∞) is (2h+1)!/(2r+1)^(2h+2). Direct
+  differentiation yields ∫y|f'(y)|dy ≤ (4r+3)∫f dy. Partial summation,
+  splitting off any fixed bounded interval whose contribution is
+  negligible compared with the factorial, gives ∫f dθ_L ∼ (∫f dy)/n.
+  This proves the first asymptotic for the full range. Stirling gives
+  the second. AI-045 bounds the discarded sum of positive C_p
+  exponentially, so its squared sum is negligible. The removed
+  unmarked primes also have exponentially small total weight, by
+  Cauchy at any radius R with 1<R<(c−1/3)/ρ applied to their
+  unrestricted positive-weight Taylor series, using AI-043.
+  All other |W_p| are one. This proves the formula as stated.
+
+  Thus U_m is unchanged if A is divided by sqrt(Δ_h) for all sufficiently
+  large h. Only an upper estimate on the signed cross terms is missing.
+  Their lower bound −Δ_h follows from the displayed square, with the
+  factor 2 included. The diagonal is not a bound for |A|² at u=1.
+
+AI-048 | BX | [ARITH] [!] | A test using integers only
+  Uses AI-045–046. The following convention makes a finite arithmetic
+  test for each h,m,L. In each summand approximate both coordinates of
+  C_{h,m,p} W_p by rational intervals of width ≤2^(−3h−2). Round each
+  midpoint to the nearest multiple of 2^(−3h), ties downward. Let
+  R_{h,m,L}, S'_{h,m,L} be the sums of the resulting integer numerators.
+  The notation S' distinguishes an integer from the prime set S.
+    |A_{h,m,L} − 2^(−3h)(R_{h,m,L}+i S'_{h,m,L})| ≤ 2·2^(−2h).
+  Indeed each coordinate costs ≤2^(−3h) per prime, and p≤2^h.
+
+  A rational algorithm for the interval step is as follows. Use the
+  exact floors of AI-025–026 to choose 0, 1 or e(V_p). Reduce V_p
+  modulo one. Enclose log p by the series
+    2 Σ_{j=0}^{N−1} z^(2j+1)/(2j+1),    z=(p−1)/(p+1),
+  adding an upper tail 2z^(2N+1)/((2N+1)(1−z²)). Range reduction by
+  powers of two is optional. For π use
+    π=16 arctan(1/5)−4 arctan(1/239)
+  with the alternating series error. For sine and cosine use Taylor
+  polynomials with the absolute remainder ≤8^(N+1)/(N+1)! through
+  degree N for arguments of absolute value ≤8, intersecting the π
+  interval with [3,4]. Interval arithmetic at successively higher
+  precision terminates by convergence. For example start N at 1 and
+  double it until both widths suffice. Only finite integer and rational
+  operations occur. Different qualifying enclosures give the same
+  limiting criterion by the displayed error.
+
+  At a fixed L the exact criterion is
+    for every integer a≥4 there is an integer m≥a such that
+    for all sufficiently large integers h, writing r=m²,
+      (a r)^(2h) (R_{h,m,L}² + S'_{h,m,L}²) ≤ 2^(6h) (a r+1)^(2h).   (8.2)
+  If β_L=1/2, U_m=1 for all m and even m=a works since 1+1/(ar)>1.
+  Conversely (8.2) gives r(U_m−1)≤1/a along m≥a. Equation (8.1)
+  forces β_L=1/2. The rounding error has exponential rate at most 1/4,
+  so it leaves U_m unchanged. The finite predicate is decidable.
+  The quantified assertion over unbounded h and moduli remains open.
+
+AI-049 | BX | [ARITH] | What normalization detects at the upper boundary
+  Uses AI-019, AI-044 and AI-045. For each fixed L,m,
+    lim_{h→∞} r (r/ρ)^h A_{h,m,L} = M_L(ζ(7)).
+  Indeed the weighted count n Σ_{p≤y,p∈P_L} W_p log p equals
+  M_L(ζ(7)) y+o(y) by AI-019, AX02–03 and the absolutely summable
+  difference in AI-044 at any fixed σ in (1/3,1). More explicitly,
+  the sum of absolute differences with log weights up to y is O(y^σ).
+  Use g(y)=y^(−r−1)(log y)^h. Then
+    ∫₁^∞ g(y)dy = h!/r^(h+1),    ∫₁^∞ y|g'(y)|dy ≤ (2r+1)∫₁^∞ g(y)dy.
+  Partial summation as in AI-047, followed by AI-045, proves the limit.
+
+  For factorial moduli L=j! the iterated limit, first h and then j,
+  is exactly 1 if ζ(7) is rational and 0 if it is irrational. In the
+  rational case the denominator divides every sufficiently late j!,
+  so U_m=ρ/r and β_L=1 on every such slice. In the irrational case
+  vanishing of the normalized limit does not give a smaller exponential
+  rate. For example the numerical sequence (ρ/r)^h/h has zero normalized
+  limit and h-th root limit ρ/r. The actual growth rate at ζ(7) is
+  still undetermined.
+
+AI-050 | BX | [ARITH] [!] | The degree-d counting law for KINGS phases
+  We now allow the degree to vary. Uses AI-038–043.
+  Let d≥5 be any integer and Q_d(x)=x^(d−1)(x−1).
+  For fixed C>0 and every real α, uniformly in α,
+    # {p in [X,2X) : ∃M∈ℤ, |M−αQ_d(p)|≤C X^(2−d), p^(d−1)∤M}
+        ≪_{d,C,ε} X^(3/d+ε).
+  Here the letter d is the degree of Q_d. Use f for the total degree
+  of an auxiliary curve. The following substitutions give the proof,
+  including the one exceptional case where real roots alone do not suffice.
+
+  • The single-label argument uses p^(d−1) in place of p⁸. Choose
+    q≤X^(d−1) with |δ|≤2X^(1−d). The same first coordinate has size
+    O(X). Use the large-q choice for q≥c X^(d−2), giving the second
+    coordinate O(X²). Otherwise a nonzero first coordinate forces
+    |δ|X^d ≫_d 1, so |q'|≪X^d and |q'α−a'|≤|δ|/2 suffice.
+  • Use length X^(1−2/d−η) and weights i+dj≤D. Summation gives
+    I∼D³/(6d), J∼D³/(6d²), so (1−2/d−η)I < (d−2)J for large D.
+    This costs O(X^(2/d+η)) intervals. Curves with f≥d contribute
+    O(X^(1/d+ε)) each by AX08.
+  • AI-040 uses d+1 nodes, with spacing J^(1/d) and loss d^ω(J).
+    For f<d the resultant case is unchanged. For a polynomial graph
+    P=bQ_d+W, nonconstant W gives the same scaled lower bound ≫X,
+    now using degrees d−1,d if needed. The sublevel length is
+    O(X(J/X^(d−1))^(1/d)). Dividing by J^(1/d) gives O(X^(1/d)).
+    For a nonzero constant W split at J=X^(d−3). Above this cutoff
+    the interval length divided by J^(1/d) is ≤X^(1/d). Below it the
+    derivative gives length O(J X^(3−d))=O(1). W=0 is one label.
+  • For f<d and degree in the second variable ≥2 the monodromy is S_d
+    by the (d−1)-cycle at 0 and the transposition at Q_d((d−1)/d).
+    A generic subset of size 1 gives projected degree ≥2d, and sizes
+    2 through d−2 give at least binom(d,2)≥2d. For size d−1 the
+    argument of AI-042 divides Q_d(x)−Q_d(p) by a polynomial of
+    degree d−1 over ℚ at the integral hit. The remaining linear factor
+    would give a rational root different from p, since p is simple.
+    It must be an integer by monicity. No other nonnegative integer
+    works. For odd d, negative inputs give negative values. For even d,
+    Q_d(−u)=u^(d−1)(u+1) for u≥1. At u=p−1 this is strictly less
+    than Q_d(p), and at u=p strictly greater. It increases with u.
+    Thus the exceptional case is impossible for both parities.
+    The second square has side O(X²) and projected degree ≥2d, giving
+    O(X^(1/d+ε)) points. Sum over intervals and absorb the losses.
+
+  At KINGS degree d=3k the resulting exponent is 1/k+ε for k≥2.
+  For k≥3 the exceptional set is invisible to holomorphic zero-free
+  continuation on Re s>1/2 by the absolute convergence proof of AI-044.
+  For k=2 the count also suffices on the OPEN half-plane Re s>1/2
+  since ε may be chosen below σ−1/2 for each σ>1/2. This statement
+  uses the displayed phase tolerance at each degree. It assumes no
+  strong KGRH slice and makes no claim on the line Re s=1/2.
+
+9  WX-01  /  CANCELLATION AT THE ACTUAL EMBEDDING
+===================================================
+
+Revision 4, 12 December 2026. AI-051–055 use no RH hypothesis.
+Throughout this section α=ζ(7), Q(x)=x⁹−x⁸, X≥8 is dyadic, L≥3 is
+fixed and n=φ(L). For m≥4 let r=m², ρ=r+1/2, λ=ρ/r. Use the window
+S and weights C_p=C_{h,m,p} of AI-045. The scale of the unsigned sum
+is λ^h/r by the proof of AI-049 with phase one. We seek rate at most
+one, uniformly as h grows with L,m fixed.
+
+AI-051 | BX | [ARITH] | Rational classification at each dyadic scale
+  Uses AI-025. For 0<θ≤1/3 call [X,2X) major at θ if there is a
+  reduced fraction a/q with
+    1≤q≤X^θ,        |q L_X−a| ≤ X^(−9+θ).                         (9.1)
+  Otherwise call it minor. L_X is the rational lower endpoint of
+  AI-025. All comparisons are integer comparisons for rational θ.
+  Two distinct solutions would have cross determinant bounded by
+  2X^(−9+2θ)<1. Thus the label of a major block is unique.
+  For Δ=α−a/q one has
+    major  ⇒  q|Δ| ≤ 2X^(−9+θ),
+    q≤X^θ and q|Δ|≤X^(−9+θ)/2  ⇒  major with this label,
+  since q|α−L_X|≤(455/12)X^(θ−16)≤X^(−9+θ)/2.
+  On a minor block Dirichlet approximation at floor(4X^(9−θ))
+  therefore supplies a reduced a/q with
+    X^θ < q ≤ 4X^(9−θ),     |α−a/q| ≤ q^(−2).
+  Here the Dirichlet approximant need not be a mark.
+
+  Finite consequence of NUM-02. Every dyadic X with 8≤X≤10^27000
+  is minor at θ=1/3 and hence at every smaller positive θ. Otherwise
+  q≤10^9000 and
+    1/(1,100,000 q) < |qα−a| ≤ 2X^(−26/3),
+  which would force X^(25/3)<2,200,000, impossible for X≥8.
+  Only the classification is certified on this finite range. No
+  asymptotic implied constant has been evaluated there.
+
+AI-052 | BX | [ARITH] [!] | A uniform prime estimate on minor blocks
+  Uses AI-051, AX06 and elementary differencing. For θ=1/3 put
+  δ₀=10^(−7). If X is minor, for every subinterval I of [X,2X)
+    |Σ_{p∈P_L∩I} log p e(αQ(p))| ≪_L X^(1−δ₀).                    (9.2)
+  This bound also holds with α replaced by ℓα, 1≤ℓ≤X^(1/8),
+  when there is a reduced a/q with |α−a/q|≤q^(−2) and
+    X^(8/5) ≤ q ≤ 2⁸ X⁸.                                          (9.3)
+  The constants are independent of I and ℓ. For (9.2) alone use
+  X^(1/3)<q≤4X^(26/3), ℓ=1. The proof below treats both ranges.
+
+  Filter the progression with additive characters, so the phase is
+  f(z)=ℓα Q(z)+βz with β arbitrary. Prime powers of exponent ≥2 in
+  the von Mangoldt sum cost O(√X log² X). For B,H≥1 the spacing bound is
+    Σ_{1≤u≤H} min(B,||αu||^(−1)) ≪ (H/q+1)(B+q log(2q)).
+  Indeed, for 0<|t|≤q/2 one has ||tα||≥1/(2q). Split into blocks
+  of length ≤q/2 and sum by distance to the nearest integer, treating
+  a zero distance as a contribution B.
+
+  Put U=X^(1/32). With subscripts 1 and 2 denoting restriction to ≤U
+  and >U respectively, the convolution identity is
+    Λ=Λ₁+μ₁*log−μ₁*Λ₁*1+μ₂*(Λ₂*1).
+  In the third term group μ₁*Λ₁ as one factor u≤U². If u>U, the
+  other variable is ≫X/U²>U, so use the bilinear estimate below.
+  All grouped weights are bounded by 1+log(2X) by Σ_{d|a}Λ(d)=log a.
+  The first term vanishes. For u≤U remove an inner log by partial
+  summation, incurring at most a logarithmic loss.
+
+  Short factor. Let N=X/u and let V be an inner sum of e(f(uv)) on
+  any permitted interval of v. Eight differences in v leave a linear
+  coefficient 9! ℓα u⁹ times the product of the eight shifts. Every
+  nonzero product occurs O_ε(X^ε) times by the divisor bound. Taking
+  absolute values and enlarging to all integer frequencies gives
+    |V/N|^256 ≪_ε X^ε [1/N +
+       N^(−9) Σ_{s≤C ℓu⁹N⁸} min(N,||αs||^(−1))].
+  Zero shifts account for 1/N. The spacing bound gives, up to logs,
+    1/N + ℓu⁹/q + ℓu⁹/N + q/N⁹.
+  All terms are O(X^(−1/32)) in either denominator range. In the
+  first range the two close comparisons use 1/3−9/32=5/96>1/32.
+  Summing N over u≤U costs O(X log X).
+
+  Long factors. In dyadic rectangles a∼M, b∼N, take M≥N by symmetry,
+  MN comparable to X and N≫U. Divide out the logarithmic weights.
+  Write F(a,b)=1_I(ab)e(f(ab)) on this rectangle, zero elsewhere.
+  For S=Σ A_a B_b F(a,b) with |A_a|,|B_b|≤1, two applications of
+  Cauchy–Schwarz give
+    |S/(MN)|⁴ ≪ (MN)^(−2) Σ_{b,b'} |Σ_a F(a,b) conjugate(F(a,b'))|².
+  Expand the square and group by one shift in each variable. The
+  rectangle phase is a mixed first difference. Take seven more
+  differences in a and eight more in b. At each step square the
+  normalized bound, apply Cauchy–Schwarz over earlier shifts, then
+  over the unchanged coordinate, and expand. For example in a the
+  bound on one squared normalized sum is at most a constant times
+    1/M + (1/M) Σ_{1≤h≪M} |(MN)^(−1) Σ_{D∩(D−(h,0))} e(Δ_h f)|.
+  Here f in the difference denotes the current two-variable phase.
+  Intersections of translated product cutoffs have interval slices in
+  either coordinate, so this also works with the initial sharp cutoff.
+  The power is 4·2^15=2^17. Nine b-differences kill the lower degree
+  terms, leaving a linear a coefficient (9!)²ℓα times the product of
+  eight a-shifts and nine b-shifts. Zero shifts cost O(1/M+1/N).
+  The b sum costs O(N). The same divisor and spacing estimates yield
+    |S/(MN)|^(2^17) ≪_ε X^ε [1/M+1/N+
+       (MN)^(−9) Σ_{s≤C ℓ M⁸N⁹} min(M,||αs||^(−1))]
+      ≪_ε X^ε [1/M+1/N+ℓ/q+ℓ/M+q/(MN)⁹].
+  Here M≫√X and both ranges give O_ε(X^(−1/32+ε)). The saving before
+  absorbing logarithms and arbitrarily small losses is 1/2^22>δ₀.
+  Summing the rectangles proves (9.2) and its stated extension.
+  In particular the sum over minor blocks alone defines a holomorphic
+  logarithmic derivative on Re s>1−δ₀ by dyadic partial summation.
+  The loss δ₀ is a conservative explicit choice.
+
+AI-053 | BX | [ARITH] [!!] | Long blocks with cancellation for the nonhits
+  Uses AI-004, AI-008, AI-026, AI-045 and AI-052. Write
+    N_h(ℓ)=Σ_{p∈S} C_p (1−I*_p) v_p^ℓ,       P_h=Σ_{p∈S} C_p K_p,
+    A_{h,m,L}=N_h(1)+P_h.
+  P_h here denotes marked mass, not a Laguerre polynomial. Put
+    c₀=δ₀/2.
+  For α=ζ(7), unconditionally, for every sufficiently late factorial
+  L=j! and every fixed m≥4 there are arbitrarily large intervals
+  H≤h≤3H of integer orders (real H allowed) on which simultaneously
+    max_{1≤ℓ≤exp(h/(16r))} |N_h(ℓ)| ≤ λ^h exp(−c₀ h/r),
+    P_h N_h(ℓ)=0.                                                    (9.4)
+  No irrationality, Diophantine type or averaging assumption occurs
+  in this assertion. The branch determining which factor vanishes
+  is unknown for the actual phase.
+
+  Rational case. If α=a/b reduced, for every j≥max(3,b) and every
+  p∈P_{j!}, the fraction a/b occurs in the marked interval since
+  b divides p−1. All K_p=I*_p=1, whence every N_h(ℓ)=0.
+
+  Irrational case. Take any sufficiently large continued-fraction
+  denominator q of α and H=(r/6)log q. The entire window for
+  H≤h≤3H lies within q^(7/96)≤p≤q^(7/8), since
+    7/16 ≤ (m−2)log(1+1/m),   (m+3)log(1+1/m) ≤ 7/4.
+  A mark would imply ||(p−1)α||<C p^(−15)≤C q^(−105/96)<1/(2q)
+  by AI-026, contradicting spacing since p−1<q/2. Thus P_h=0.
+  In the central range 3/4≤t=r log p/h≤5/4, one has
+    q^(1/8)≤p≤q^(5/8).
+  Every dyadic X meeting this range satisfies (9.3), and
+  exp(h/(16r))≤X^(1/8) for large h. The same convergent works
+  throughout this whole block of orders.
+
+  To discard sharp hits on each central dyadic interval, let
+  J=floor(X^δ₀). The Fejér kernel J^(−1)|Σ_{u=0}^{J−1}e(ux)|²
+  is ≥4J/π² for ||x||≤1/(2J). Each sharp hit has ||αQ(p)||<1/p.
+  Expand the kernel using (9.2) in its harmonic range and Chebyshev's
+  bound for its constant coefficient. This gives
+    Σ_{X≤p<2X,p∈P_L} I*_p log p ≪_L X/J+X^(1−δ₀) ≪_L X^(1−δ₀).
+  Replacing the true harmonic phase by v_p^ℓ costs O(ℓ X^(−7))
+  per prime. Hence the same O_L(X^(1−δ₀)) estimate holds for the
+  log-weighted nonhit sum on every subinterval of the central segment.
+  There C_p/log p ≤ nλ^h/p by AI-045, and its logarithmic derivative
+  with respect to log p is −r−1+h/log p=O_m(1). Partial summation and
+  the geometric sum over X≫exp(3h/(4r)) cost
+    O_{L,m}(λ^h exp(−3δ₀ h/(4r))).
+  Outside the central range Φ(t)≥1/40 by AI-045. The tails cost
+  O_L(h² λ^h exp(−h/40)). Absorbing constants proves (9.4) for all
+  large q. This proof applies for every fixed L in the irrational case.
+
+AI-054 | BX | [ARITH] [!] | Pointwise Gram matrix on the good blocks
+  Uses AI-047 and AI-053. This time the phases are evaluated at u=1.
+  For 0≤a≤D=floor(exp(c₀h/(2r))) form vectors indexed by window primes
+    z_a(p)=C_p (1−I*_p) v_p^a.
+  On the same blocks as (9.4),
+    ||Gram(z₀,...,z_D) − Δ⁰_h I||_op ≤ exp(−c₀ h/(2r)),
+    Δ⁰_h=Σ_{p∈S} C_p²(1−I*_p).
+  In the irrational branch Δ⁰_h∼n√h/(2√πρ²) by AI-047 because P_h=0.
+  In the rational branch on late factorial slices every vector is zero.
+
+  For distinct columns use the harmonic estimate of AI-053, with
+  negative indices handled by conjugation. Now
+    C_p²≤n²(log p)² p^(−1) exp(−2h Φ(ρ log p/h)).
+  On the central interval its quotient by log p is O_L(log X/X)
+  with bounded logarithmic derivative for fixed m. Partial summation
+  gives O_{m,L}(h exp(−3δ₀ h/(4r))). Off the interval ρ/r≤33/32
+  implies |ρ log p/h−1|≥1/8. The entropy estimate makes this tail
+  exponentially smaller. Thus each off-diagonal entry is at most
+  exp(−c₀ h/r) for large h. Bound the operator norm by the maximum
+  absolute row sum. This proves the claimed pointwise estimate.
+  The estimate involves correlations between distinct harmonics.
+  It does not bound the desired inner product with the all-ones vector
+  at rate one.
+
+  All orders, fixed harmonics. For each fixed ℓ≠0 and each sufficiently
+  late factorial L one also has, unconditionally as h→∞,
+    Σ_{p∈S} C_p²(1−I*_p)v_p^ℓ = o(√h).
+  For irrational α, AX03 gives o(y) for the corresponding log-weighted
+  count up to y for the true phase. AI-008 and the fixed harmonic
+  error O_ℓ(p^(−7)) preserve that estimate. The removed hits have
+  log-weighted count o(y) by AI-006 and AI-008, since L is fixed.
+  Apply the variation estimate of AI-047 with main term zero and use
+  the exponentially small positive diagonal tail of AI-045–047.
+  For rational α the left side vanishes identically on late slices.
+
+AI-055 | BX | [ARITH] | Exactly how much the block theorem decides
+  Uses AI-049, AI-053. On those intervals the signed cross terms in
+  AI-047 satisfy
+    2 Σ_{p<q} C_p C_q Re(W_p conjugate(W_q))
+       = P_h² − Δ_h + O(λ^(2h) exp(−2c₀h/r)).
+  This follows by squaring A=N_h(1)+P_h and using exact vanishing of
+  the mixed term in (9.4). In particular for any one fixed m≥4,
+    ζ(7) irrational
+      ⇔ for cofinally many j, L=j!, there are arbitrarily large H
+         such that |A_{h,m,L}|≤λ^h exp(−c₀h/r) for every H≤h≤3H.
+  The forward implication is the irrational branch of AI-053. In
+  the rational branch AI-049 gives A_{h,m,L}∼λ^h/r at every late j,
+  contradicting even a subsequence of this bound. This distinguishes
+  an unconditional result on N_h from the unknown result on A_h.
+  Also λ exp(−c₀/r)>1. Passing from good blocks to all large h, or
+  replacing the rate by one, requires additional information.
+
+10  WX-01  /  THE BOUNDARY NEAR Re s=1
+=======================================
+
+The only conjectural input in this section and section 11 is explicitly
+marked CX-D. Every BX entry tagged [CX-D] proves an implication with
+that hypothesis. The other entries require no RH-type hypothesis.
+
+CX-D  DIRICHLET GRH. For every primitive Dirichlet character, including
+      the character of conductor one, all nontrivial zeros of its
+      L-function have real part 1/2. Its role here is the standard
+      explicit-formula bound for each character χ modulo M,
+        Σ_{p≤x} χ(p) log p = 1_{χ principal} x
+                            + O(√x log²(2Mx)).
+      Prime powers and primes dividing the modulus are included in
+      the error. No Dedekind RH, Artin holomorphy, AHVRPNT, GDMRH,
+      RR positivity or KGRH is assumed to prove this implication.
+
+AX09  Weil's additive character sum bound over a prime field for a
+      polynomial of degree 9 at primes greater than 9. Also use the
+      ordinary gamma integral, its oscillatory version by Abel damping,
+      Stirling's formula and Cauchy's estimates.
+
+AI-056 | BX | [ARITH] [!] | The reduced marks and their gap in log scale
+  Assume first that α is irrational. Form the set R of q≥1 for which
+  K(q)=1 in AI-029 and its numerator a=floor(qU_{q+1}) is coprime to q.
+  These are reduced labels. Keeping every multiple of a denominator
+  would count the same rational repeatedly. Define
+    Δ_q=α−a/q,    T_q=log(1/|Δ_q|)/9,    M_q=M_L(a/q) from AI-019.
+  Finitely many small q may be omitted in asymptotic statements.
+  The set R itself is given by rational floors alone.
+
+  (i) Each such q has |Δ_q|<C/(q+1)¹⁶, C=455/12. Conversely every
+  reduced fraction with |α−a/q|≤2q^(−27) and large q belongs to R.
+  Indeed, for x=q+1 the bounds of AI-030 give
+    α−L_x > C/x¹⁶−11747/(45x¹⁸),
+    U_x−α > 11747/(45x¹⁸)−2261/x²⁰.
+  Both exceed 2q^(−27) eventually. Thus (9.1) at θ=1/3 always uses
+  a reduced mark for large X, since q≤X^(1/3) gives |Δ_q|≤2q^(−27).
+  Any bounded q ceases to be major eventually when α is irrational.
+
+  (ii) For q<q' in R the fractions differ. Hence
+    1/(qq') ≤ |Δ_q|+|Δ_{q'}|,    q'≥1/(2q|Δ_q|) for large q.
+  In particular q'≫q¹⁵, and
+    T_{q'} ≥ (16/9)(9 T_q−log q)−O(1) ≥ 15 T_q−O(1).
+  The last step uses log q≤9T_q/16+O(1). Both gap estimates hold
+  on every subsequence, including the marks with M_q≠0.
+
+  (iii) |M_q| ≪_{L,ε} q^(−1/2+ε). At prime powers outside L apply
+  the prime-power formula in AI-019. For exponent one and prime ℓ>9
+  the full sum is bounded by 8√ℓ by AX09. Removing zero and dividing
+  by ℓ−1 gives O(ℓ^(−1/2)). Absorb the finite small primes, and use
+  AI-019 at primes dividing L, where a nonzero factor requires the
+  exponent in q to be at most that in L. The product costs at most
+  a fixed constant to the power ω(q), absorbed by q^ε. Thus Σ_R |M_q|
+  converges. No lower bound is inferred for an exponent-one factor.
+
+AI-057 | BX | [ARITH] [CX-D] | Main term on a major block
+  Uses AI-019, AI-051 and CX-D. For a label a/q put Δ=α−a/q and
+  M_q=M_L(a/q). Uniformly for X≤y≤2X on a major block,
+    n Σ_{X<p≤y,p∈P_L} log p e(αQ(p))
+      = M_q ∫_X^y e(Δ Q(x)) dx
+        + O_L(√(qX) log²(2LqX) (1+|Δ|X⁹)).                        (10.1)
+  On units modulo B=lcm(L,q), Fourier expand
+    n 1_{u≡1 mod L} e(aQ(u)/q).
+  The principal coefficient is M_q and Parseval gives sum of squared
+  coefficients n. Hence the sum of absolute coefficients is
+  ≤√(nφ(B))≪_L√q. Apply CX-D and account for primes dividing B
+  by O_L(log(2B)). Partial summation against e(ΔQ(x)) costs a factor
+  O(1+|Δ|X⁹), proving (10.1).
+
+  At θ≤1/3 the error is O_L(X^(1/2+θ) log²(2LX)) by AI-051. On any
+  compact s-set, σ=Re s, partial summation adds a factor O(X^(−σ))
+  with constant depending on the compact set. Replacing Q(x) by x⁹
+  in this integral then costs O(X^(1−σ)|Δ|X⁸)=O(X^(θ−σ)).
+  These bounds apply before any assertion about the irrationality of α.
+
+AI-058 | BX | [ARITH] [CX-D] [!!] | Separation of a sparse Mellin series
+  Assume α irrational for this entry. Uses AI-052 and AI-056–057. For
+  Re s>1 write D_L(s)=n Σ_{p∈P_L} log p e(αQ(p))p^(−s). Then
+    D_L(s)=H_L(s)+Σ_{q∈R} M_q J_q(s),
+    J_q(s)=∫₁^∞ x^(−s) e(Δ_q x⁹) dx,                             (10.2)
+  where H_L is holomorphic throughout Re s>1−δ₀, δ₀=10^(−7).
+  In particular the exponent 1−δ₀ applies to a remainder at the
+  actual phase. It is not yet a continuation bound for D_L itself.
+
+  Proof. Use θ=1/3. Split both sides into dyadic blocks. The prime
+  contribution on a minor block is O(X^(1−δ₀−σ)) by AI-052 with
+  partial summation. The major-block contribution has the one matching
+  integral by AI-057 with error O_L(X^(5/6−σ)log²(2LX)). The remaining
+  integral terms on either kind of block satisfy the following bounds.
+  For q≥X^(1/6), AI-056(ii)–(iii) give Σ|M_q|≪_{L,ε} X^(−1/12+ε)
+  over that tail, so use the absolute integral bound O(X^(1−σ)).
+  For q<X^(1/6) without a matching major label, AI-051 gives
+    |Δ_q| X⁹ > X^(1/3)/(2q) ≥ X^(1/6)/2.
+  One integration by parts on [X,2X] bounds each integral by
+  O(X^(1−σ)/(|Δ_q|X⁹)). Sum against Σ|M_q|<∞. All constants are
+  uniform on compact s-sets. Thus the series of block differences
+  converges locally normally on Re s>1−δ₀. On Re s>1 absolute
+  convergence permits regrouping. Finite initial blocks are entire.
+
+AI-059 | BX | [ARITH] [!!] | A natural boundary for the sparse term
+  This entry concerns only the series of integrals in (10.2) and
+  requires no CX-D. For irrational α define
+    ν_L = liminf_{q→∞, q∈R, M_q≠0} (−log |M_q|)/T_q,
+  with value +∞ if there are finitely many active terms. Put z=1−s,
+  λ_q=T_q+i sign(Δ_q)π/18 and F(z)=Σ_{q∈R} M_q exp(λ_q z).
+  For −9<Re z<9 the individual continued integrals satisfy
+    z J_q(1−z)
+      = Γ(1+z/9)(2π)^(−z/9) exp(λ_q z) − 1
+        − Σ_{j≥1} z (2πiΔ_q)^j / (j!(z+9j)).                       (10.3)
+  Indeed at 0<Re z<9 use the oscillatory gamma integral on (0,∞)
+  and subtract (0,1) by the power series. The integral on [1,∞)
+  converges locally uniformly for Re z<9 by integration by parts.
+  The identity therefore reaches the original half-plane as well.
+  The last two terms sum normally with coefficients M_q on the strip
+  by AI-056. The gamma factor there is nonzero.
+
+  The series F is locally normally convergent for Re z<ν_L. If ν_L
+  is finite the line Re z=ν_L is a natural boundary of F. Here is a
+  direct proof that also handles the two signs of Δ_q. Order the
+  nonzero terms by increasing q, discard finitely many, and write T_j,
+  λ_j, M_j. By AI-056 we may take T_{j+1}≥4T_j. Fix t∈ℝ and b>0,
+  take w=ν_L−b+it. On a subsequence j with
+    −log|M_j|/T_j → ν_L,       N=floor(b T_j),
+  consider b^N F^(N)(w)/N!. Its j-th summand has magnitude exp(o(N))
+  by Stirling, since |λ_j|/T_j=1+O(T_j^(−2)). For another sufficiently
+  large index l, fix a small η>0 and use
+    |M_l|≤exp((−ν_L+η b)T_l),       |λ_l|≤exp(η)T_l.
+  With u=bT_l/N its log magnitude divided by N is at most
+    1+log u−(1−η)u+η+O_t(1/N).
+  By the gaps, either u≤1/2 or u≥2. For small fixed η this bound is
+  strictly negative uniformly, and ≤−c u for u≥3 and large N.
+  Only O(log N) earlier terms occur, the later tail is geometrically
+  summable, and finitely many fixed terms decay faster than exponentially.
+  Thus all other terms together are O(exp(−c' N)). They cannot cancel
+  the selected summand at exponential scale. The Taylor radius at w
+  is exactly b by Cauchy–Hadamard and holomorphy to the left. The only
+  point of its boundary circle outside that half-plane is ν_L+it.
+  Continuation there would give a larger radius by compactness, which
+  proves the claim at every t.
+
+  It follows from (10.3) that for 0≤ν_L<9 the line Re s=1−ν_L is a
+  natural boundary for the sparse integral series, even for meromorphic
+  continuation. A meromorphic extension would be regular at some nearby
+  points of the same line. When ν_L>0 the apparent pole at z=0 cancels
+  because F(0)=Σ M_q. When ν_L=0 multiplication by z already suffices
+  for the contradiction.
+
+AI-060 | BX | [ARITH] [CX-D] [!!] | Exact classification at the upper edge
+  Assume α irrational. Combine AI-046 and AI-058–059 to obtain
+    min(1−β_L, δ₀) = min(ν_L, δ₀),         δ₀=10^(−7).              (10.4)
+  If ν_L<δ₀ the line Re s=1−ν_L is a natural boundary for D_L.
+  The remainder is holomorphic across every point there. A continuation
+  of Z across a point, even allowing zeros, would give a meromorphic
+  logarithmic derivative, so the obstruction applies to Z as well.
+  If ν_L≥δ₀ we obtain β_L≤1−δ₀ only. Equality ν_L=δ₀ gives no
+  natural-boundary assertion. With finitely many active marks the same
+  upper bound follows directly from (10.2).
+
+  In the separate rational case α=a/b reduced, M_L(a/b)≠0 forces
+  β_L=1 unconditionally by AI-019. If the coefficient vanishes, CX-D
+  and the fixed-modulus character expansion in AI-057 yield β_L=1/2.
+  Every sufficiently late factorial slice has coefficient one.
+  Consequently (10.4) never assumes the conclusion ζ(7) irrational
+  in order to infer irrationality.
+
+11  WX-01  /  THE FULL HALF-PLANE AND WHAT REMAINS
+===================================================
+
+The next reduction works in both the rational and irrational cases.
+For an arbitrary fixed L let β_L be as in AI-046. For a subset of
+dyadic blocks use the analogous boundary for holomorphic continuation
+of the restricted D series, always capped below at 1/2. Such a boundary
+is attained on the open half-plane by uniqueness and gluing. A finite
+set of blocks has boundary 1/2.
+
+AI-061 | BX | [ARITH] [CX-D] [!!] | Necessary size of a rational resonance
+  Uses AI-044–046 and AI-057. Let Y→∞ through any sequence, with reduced
+  fractions a/q, q≤Y^B for some fixed B. Suppose
+    |α−a/q|≤Y^(−9+o(1)),       limsup log q/log Y = b < 1.
+  Then at this fixed L,
+    liminf (−log |M_L(a/q)|)/log Y ≥ min(1−β_L,(1−b)/2).             (11.1)
+  A zero coefficient gives +∞. The denominator need not tend to infinity.
+
+  Proof. Fix 0<η<1/4 and then m sufficiently large depending on η.
+  Set r=m², h=floor(r(1−η)log Y). The real interval defining the
+  window in AI-045 is contained in [Y^(1−2η),Y^(1−η/2)] for large Y.
+  Use the true phase e(αQ(p)) and write its window moment as A°.
+  By AI-044, the difference between the full Taylor coefficients for
+  W and the true phase has exponential rate strictly below one at
+  fixed m, by Cauchy at a radius between 1 and (c−1/3)/ρ. AI-045
+  also applies to the true phase. Consequently
+    limsup_h |A°|^(1/h) ≤ ρ/(r+1−β_L).
+  Equivalently this follows by Cauchy directly on the continued D_L.
+  After normalizing,
+    limsup log|r λ^(−h) A°|/log Y
+       ≤ −(1−η) r log(1+(1−β_L)/r).                                (11.2)
+
+  The normalized weight against the log-prime counting measure is
+    g(y)=r^(h+1) y^(−r−1)(log y)^h/h!,         ∫₁^∞ g(y)dy=1.
+  The window contains a fixed neighborhood of t=r log y/h=1.
+  The g-mass outside it tends to zero, for example by the mean
+  (h+1)/r and variance (h+1)/r² of log y. Throughout the window
+  g(y)≤r/y and |yg'(y)|≪_m g(y). The perturbation e((α−a/q)Q(y))
+  is uniformly 1+o(1) and has y times derivative o(1) there.
+  Apply the rational character estimate used to prove (10.1) to the
+  product of g and this perturbation by partial summation, giving
+    r λ^(−h) A° = M_L(a/q)(1+o(1))
+                  + O_{L,m,B}(√q (log Y)³ Y^(−(1−2η)/2)).
+  Here (1+o(1)) is a complex factor tending to one. In particular
+  the perturbation error in the main term is relative to that term.
+  Combine with (11.2), then let m→∞ at fixed η and finally η↓0.
+  This proves (11.1) without an assumption about the Diophantine
+  type of α and without a growth condition in the vertical direction.
+
+AI-062 | BX | [ARITH] [CX-D] [!] | A concrete obstruction at exponent 18
+  Suppose strong KGRH holds at L and A≥0. For every fixed μ>18A+9
+  only finitely many reduced fractions satisfy both
+    |α−a/q|≤q^(−μ),       |M_L(a/q)|≥q^(−A).
+  Otherwise take Y=q^(μ/9) in AI-061. The upper bound 9A/μ for the
+  left side of (11.1) is strictly below (1−9/μ)/2.
+
+  In particular for squarefull q coprime to 6L, meaning every prime
+  exponent in q is at least two, AI-019 gives exactly
+    |M_L(a/q)|=q^(−1/2) ∏_{ℓ|q}(1−1/ℓ)^(−1) ≥ q^(−1/2).
+  Thus the corresponding restricted approximation exponent is at most
+  18. Conversely, if μ>18 and infinitely many such approximants exist,
+  (11.1) forces β_L≥1−9/(2μ)>1/2. Zero local factors on other
+  denominators can make this argument inapplicable. It supplies no
+  global finite irrationality measure for ζ(7).
+
+AI-063 | BX | [ARITH] [CX-D] [!!] | Exact separation at the target line
+  Uses AI-051, AI-057 and AI-061. For integers l≥3 put θ=1/l. Let
+  D_l^maj and D_l^min sum the original D_L blocks classified in (9.1).
+  Denote their respective boundaries by β_l^maj, β_l^min. Use the
+  rational label of each major X to define
+    b_l=max(1/2, limsup_{X→∞, X major at 1/l}
+                          [1+log|M_L(a/q)|/log X]).
+  A zero coefficient contributes −∞ and an empty tail gives b_l=1/2.
+  These numbers are nonincreasing in l, by nesting and uniqueness
+  of the labels. Put b_∞=lim_l b_l. Then
+    β_L=max(b_∞,liminf_l β_l^min)=max(b_∞,limsup_l β_l^min).         (11.3)
+
+  Upper bound. On a major block, (10.1) and partial summation give
+  a locally uniform bound for its D term by a constant times
+    X^(1−σ)|M_L(a/q)| + X^(1/2+1/l−σ) log²(2LX).
+  Thus β_l^maj≤max(b_l,1/2+1/l). Since D_L=D_l^maj+D_l^min,
+    β_L≤max(b_l,1/2+1/l,β_l^min).
+  Take the lower limit in l to obtain the first inequality.
+
+  Reverse bound. If b_∞>1/2, take arbitrarily large major X_l for
+  each l with the displayed label exponent ≥b_l−1/l and X_l→∞.
+  Then log q/log X_l≤1/l and |α−a/q|≤2X_l^(−9+1/l). AI-061 with
+  Y=X_l and b=0 gives b_∞≤β_L. This inequality is automatic if
+  b_∞=1/2. Now D_l^min=D_L−D_l^maj gives
+    limsup_l β_l^min ≤ max(β_L,b_∞)=β_L.
+  Combining the two bounds proves (11.3). No assertion of
+  monotonicity for the minor boundaries is used.
+
+  Thus under CX-D, at a fixed L,
+    strong KGRH(3,L) ⇔ b_∞=1/2 AND liminf_l β_l^min=1/2.           (11.4)
+  The two conditions have different arithmetic content. The first
+  excludes oversized rational averages on increasingly narrow major
+  arcs. The second requires continuation of the minor sums to approach
+  the target line. AI-052 supplies a strict but much smaller saving
+  at l=3. It does not settle the second condition. For fixed l the
+  minor test can use exactly AI-045–048, restricting each prime to its
+  minor dyadic block and replacing U_m by the corresponding capped
+  root rate. The disk and rounding proofs apply unchanged. The
+  diagonal asymptotic AI-047 is not needed for this restriction.
+
+AI-064 | BX | [ARITH] | Which marks enter the scalar condition
+  This evaluation of b_∞ itself uses no CX-D. If α=a/b is rational,
+  eventually every scale at each fixed l has label a/b. Hence b_∞
+  is 1 if M_L(a/b)≠0 and 1/2 otherwise. If α is irrational, let
+    ν_∞ = lim_{B→∞} liminf_{q→∞, q∈R, T_q≥B log q, M_q≠0}
+                         (−log|M_q|)/T_q,
+  with the empty-tail convention +∞. Then
+    b_∞ = max(1/2,1−ν_∞).                                          (11.5)
+
+  Proof. At a major block with θ=1/l, AI-051 gives
+    9 T_q ≥ (9−1/l) log X+log q−log 2.
+  If b_∞>1/2 choose X_l as in AI-063. Bounded q cannot persist.
+  The chosen labels are in R by AI-056. Along them T_q/log q→∞
+  and T_q≥(1−o(1))log X_l. Hence ν_∞≤1−b_∞. This gives the upper
+  bound in (11.5), also immediate if b_∞=1/2.
+  Conversely if ν_∞<1/2, select active marks with T_q/log q→∞ and
+  (−log |M_q|)/T_q→ν_∞ by the definition of the nested lower limits.
+  For each fixed l choose the dyadic X with X≤exp(T_q)<2X. Eventually
+  q≤X^(1/l)/2 and q|Δ_q|≤X^(−9+1/l)/2, so the label is major by
+  AI-051. Its exponent tends to 1−ν_∞. This gives b_l≥1−ν_∞ at
+  every l and proves the formula. When ν_∞≥1/2 the reverse bound is
+  automatic.
+
+  Do not identify ν_∞ with ν_L of AI-059. The former retains only
+  approximations of unbounded exponent. The latter uses all reduced
+  marks. If α has finite irrationality exponent, the first condition
+  in (11.4) holds automatically. Finite irrationality exponent is not
+  assumed for ζ(7), and this observation leaves the minor sums open.
+
+AI-065 | BX | [ARITH] [CX-D] [!!] | When analyticity forces a prime-sum saving
+  Uses AI-052 and AI-056–060. For this fixed phase and L put
+    S_L(Y)=n Σ_{p≤Y,p∈P_L} log p e(αQ(p)),
+    γ_L=max(1/2, limsup_{Y→∞} log(1+|S_L(Y)|)/log Y).
+  Under CX-D, including both arithmetic branches,
+    min(1−γ_L,δ₀) = min(1−β_L,δ₀).                                 (11.6)
+  In particular strong KGRH would imply S_L(Y)=O_{L,ε}(Y^(1−δ₀+ε))
+  for every ε>0. This is a necessary power saving obtained without
+  assuming polynomial vertical growth of the continued function.
+
+  Proof. Partial summation always gives β_L≤γ_L. For irrational α,
+  the dyadic proof of AI-058 also works with a partial last block and
+  weight one. Its error on each block is O_L(X^(1−δ₀)), after absorbing
+  logarithms in the stronger major and omitted-integral estimates.
+  The constants may depend on the fixed phase. Summing yields
+    S_L(Y)=Σ_{q∈R} M_q ∫₁^Y e(Δ_q x⁹) dx + O_L(Y^(1−δ₀)).
+  The integral costs O(min(Y,exp T_q)), by splitting at exp T_q and
+  integrating by parts above it. For 0<v<min(ν_L,1) we have
+  Σ |M_q| exp(vT_q)<∞, by the gaps and a slightly larger exponent
+  below ν_L. The inequality min(Y,exp T_q)≤Y^(1−v)exp(vT_q) gives
+  γ_L≤max(1−δ₀,1−v). Let v approach min(ν_L,1). When ν_L=0 use
+  γ_L≤1. AI-060 gives (11.6). In the rational case apply AI-057
+  with fixed q and Δ=0, using the character estimate for all Y.
+  A nonzero mean gives both boundaries one. A zero mean gives both
+  capped boundaries 1/2.
+
+  For irrational α this gives, under CX-D, the following equivalence
+    D_L holomorphic on some neighborhood of 1
+       ⇔ β_L<1 ⇔ γ_L<1 ⇔ ν_L>0.
+  Indeed ν_L=0 forces the natural boundary through 1 by AI-060.
+  A rational phase with a nonzero mean has a pole there. The result
+  distinguishes a genuine power saving from a qualitative o(Y) bound.
+  It does not justify a reverse implication from strong continuation
+  to square-root sharp prime sums.
+
+AI-066 | BX | [ARITH] [CX-D] [!!] | One simultaneous finite test per order
+  Uses AI-045–048 and AI-061–064. The two conditions at fixed L can
+  be tested with only one auxiliary integer l at each precision m.
+  For m≥4 set r=m². Fix l≥2m before sending h to infinity. Put X=2^h.
+  If [X,2X) is major at 1/l, let B_{h,l}=|M_L(a/q)| for its unique
+  label. Otherwise put B_{h,l}=0. For the minor test let R⁻,S⁻ be the
+  integer totals of AI-048 with only the primes in S_{h,m,L} whose
+  own dyadic blocks are minor at 1/l. These may lie at different
+  scales from X. Define the following conjunction T(L,m,l,h)
+    B_{h,l}^(2m) X^(m−1) ≤ 1,
+    (mr)^(2h) ((R⁻)²+(S⁻)²) ≤ 2^(6h) (mr+1)^(2h).                 (11.7)
+  All four parameters are integers. The first comparison uses the
+  square of a finite cyclotomic modulus. By AI-019, B² is an explicitly
+  specified real algebraic number. Equality can be checked by reducing
+  the resulting polynomial at a primitive root modulo its cyclotomic
+  polynomial. If unequal, rational enclosures as in AI-048 decide the
+  sign after finite refinement. Classification (9.1) uses rational
+  endpoints. Thus both tests are decidable by integer algorithms.
+
+  Under CX-D the following equivalence holds
+    strong KGRH(3,L)
+      ⇔ ∀m≥4 ∃l≥2m ∃h₀ ∀h≥h₀, T(L,m,l,h).                        (11.8)
+  Forward. If β_L=1/2 then b_∞=1/2. For each fixed m select l≥4m
+  with b_l≤1/2+1/(4m). The strict slack implies the first test
+  eventually. AI-063 bounds both β_l^maj and β_l^min by 1/2+1/(4m).
+  For the latter, Cauchy at center r+1 bounds the capped root rate by
+    ρ/(ρ−1/(4m)) < 1+1/(mr).
+  AI-044 applies to any restricted set of primes by absolute convergence.
+  The window estimate and integer rounding also hold on the restricted
+  set. This gives the second test eventually, with the same l.
+
+  Reverse. For each m take a witness l. The first test gives
+  b_l≤1/2+1/(2m) and hence β_l^maj≤1/2+1/(2m) by AI-057. At this
+  one Taylor center the second test bounds the minor capped rate by
+  1+1/(mr). The major capped rate is ≤ρ/(ρ−1/(2m))≤1+1/(mr).
+  Adding the series bounds U_m of the original phase by 1+1/(mr).
+  Indeed the full Taylor coefficients add, and all window, replacement
+  and rounding errors have exponential rate below one. This argument
+  controls the original center m without taking a limit at a moving
+  restricted series. Let m→∞ in (8.1) to obtain β_L=1/2.
+
+  At the active cofinal target the exact conditional quantifiers are
+    ∀J≥3 ∃j≥J ∀m≥4 ∃l≥2m ∃h₀ ∀h≥h₀, T(j!,m,l,h).
+  The major comparison has no prime summation over [X,2X). The minor
+  comparison still needs cancellation at the actual embedding. A
+  finite run of either comparison would not settle its eventual bound.
+
+Cross-notes used for revision 4
+  KGRH_B-TIER.txt, BX28, BX32 and BX34–37 (BX37-C). Normalized
+  moments, center translation, local factors and growing rational phases.
+  AHVRPNT_KGRH_MASTER_ISOMETRY_B-TIER.txt, BX22–24. The progression
+  error at growing conductor is the part used here.
+  KGRH_GENERALIZED_PROPERTIES_B-TIER.txt, BX01–03 and BX27–28.
+  KGRH_TRANSCENDENTAL_SUCCESSOR_B-TIER.txt, BX01–03 and BX06–07.
+  The arithmetic receiver and the distinction between pointwise
+  continuation and averaged bounds are retained. The transfer from
+  2RH to KGRH is not supplied by these records. The estimates and
+  boundary arguments needed here are given in sections 9–11.
+
+12  NUMERICAL EVIDENCE AND HOW TO REPRODUCE IT
+==============================================
+
+NUM-01 | FINITE | Prime digits and nested windows, 5 ≤ p ≤ 1,000,000
+  Primes in scope                         78,496
+  Coarse hits I_p=1                       47, 647, 103867
+  Sharp hits I*_p=1                       none
+
+  Checkpoints
+    p      5   7  11  13  17  19  23  29  31  37  41  43  47  53
+    r_p    4   4   6   9   3  14  14  13  16  11  33  28   0  47
+
+  Reproduction using only integers, with every floor checked
+    D = 10^110. Initialize H=0. Visit p=1,...,1,000,000 in order.
+    Before visiting p, H=Σ_{a<p} floor(D/a⁷). Thus H ≤ D H_p < H+p−1
+    for p≥5. Select primes with an ordinary sieve of Eratosthenes.
+    At each prime p≥5 set
+      Q = p⁸(p−1)
+      Y = Q · H + (D/4) · (p−1)
+      w = Q · (p−1)
+      S = 60 p⁸
+      V = S Y + D(p−1)(−42p⁶+110p⁴−429p²)
+      B = 2275 D(p−1)
+    For each call F(a,w,b) perform Euclidean division a=bq+r, 0≤r<b.
+    Require r+w<b, then return q. If the check fails increase precision
+    and repeat. No check failed in the stated run.
+      r_p = F(pY,pw,D) mod p
+      I*_p = F(V+B,S w,S D) − F(V,S w,S D).
+    After every integer p, including composite integers and 1, update
+      H ← H + floor(D/p⁷).
+    Direct exact rational summation through 5,000 independently agreed
+    with both hit lists and the corrected denominator exponents.
+    This computation never evaluated ζ(7).
+
+  Evidence limit. Finite lists neither prove zero density nor establish
+  any bound on all future Laguerre moments.
+
+NUM-02 | FINITE | A double integer check of the denominator bound
+  Uses AI-031 and AI-032. All divisions in this certificate are integer
+  divisions. The bound is finite. It gives no irrationality measure for
+  unbounded q. The two computations use one proved identity with two
+  different parameters, giving distinct rational approximations.
+
+    D = 10^9000,    K₀ = 1,100,000
+    Run A    N = 65536,  a = 1
+    Run B    N = 40000,  a = 2
+
+  Reproduction algorithm in Python 3, using only integers
+
+    def certificate(N, a):
+        D = 10**9000
+        T = (1+a)**N
+        c, A = 1, 0
+        for m in range(1, N+1):
+            T -= c
+            c = c * a * (N-m+1) // m
+            A += (1 if m % 2 else -1) * (T // (m**7))
+        assert T == c == a**N
+        P, W, E = 64*A, 63*(1+a)**N, 64*(N+1)
+        assert 10**14 * E * D**2 < W
+        r, s = P, W
+        previous, current = 1, 0
+        digits = []
+        while True:
+            digit, remainder = divmod(r, s)
+            digits.append(digit)
+            previous, current = current, digit*current + previous
+            if current > D:
+                break
+            assert remainder > 0
+            r, s = s, remainder
+        K = max(digits[1:])
+        assert len(digits) == 17544
+        assert (K, digits.index(K)) == (1096112, 3655)
+        assert previous % 10**12 == 636990280074
+        assert digits[-1] == 6
+        assert (1100000-K-2)*W > 1100000*(K+2)*E*D**2
+        return P, W, E, digits
+
+    P, W, E, u = certificate(65536, 1)
+    R, S, F, v = certificate(40000, 2)
+    assert u == v
+    assert abs(P*S-R*W) < E*S + F*W
+
+  Counting convention. The integer part is digit 0. Both runs count
+  17,543 convergents with denominator ≤D. The last of the 17,544 digits
+  is the first digit producing a denominator >D, needed as the NEXT
+  digit in AI-032. Both runs give the same entire list of digits.
+  This compares two computed rational centers. The bound for α uses
+  their proved errors. It requires no assumption that the digits of
+  α agree with all the digits of either center.
+
+  Verified result
+    |ζ(7)−a/q| > 1/(1,100,000 q²)   for all integers a, 1≤q≤10^9000.
+  Proof. The maximum next digit was K=1,096,112. The last inequality
+  inside the function is exactly 1/(K+2)−D²E/W > 1/1,100,000.
+  Apply AI-032. In particular any rational denominator exceeds 10^9000.
+
+  Consequences with distinct cutoffs
+    1. K(m)=0 for every 1≤m≤10^9000. For m=1,2 direct substitution
+       gives the two floors (1,1) and (2,2). For m≥3 the inequality
+       (m+1)¹⁶ ≥ (455/12)·1,100,000·m² holds by checking m=3 and
+       monotonicity of (m+1)¹⁶/m². Apply AI-033(i).
+       In particular K_p=0 for every prime 5≤p≤10^9000+1.
+    2. I**_p=0 for every prime 5≤p≤10^1000. In this range Q(p)<10^9000.
+       For p≥49,871 apply AI-033(ii), using 2261·1,100,000=2,487,100,000.
+       For smaller p use I**_p≤I*_p and NUM-01.
+    3. If 5≤p≤10^1000 and I*_p=1, then p² cannot divide M_p.
+       Use AI-033(iii) for p≥6459 and NUM-01 otherwise.
+    4. For X≥5 with 2X≤10^9000+1, the bound in AI-036 applies to the
+       entire sharp hit count in [X,2X), by the absence of marks.
+       This does not exclude isolated unmarked hits.
+
+    5. For every integer x≥2,
+         F_x > min(10^9000, x⁸/sqrt((455/12)·1,100,000)).
+       Indeed if F_x≤D its label has error <C/x¹⁶ and the certified
+       lower bound applies to its denominator. In particular
+       F_(10^1126) > 10^9000 by direct comparison of integer powers.
+       This is one finite lower bound, even though its scale is large.
+
+  The original I*_p has been directly checked through 10^6 only.
+  No claim of an exhaustive prime scan to either larger cutoff is made.
+  The larger ranges follow by rational separation and the Euclidean
+  certificate. Neither the finite bound nor its large size proves
+  irrationality, strong KGRH, or a claim of priority.
+
+13  SUPPORTING RECORDS AND STATUS
+=================================
+
+These are companion results already derived in this thread. The three
+document titles below identify historical sources. The arithmetic core,
+its strict remainders and both numerical tests are self-contained here.
+
+REF-01  KGRH_Gamma_Factor.pdf, sections 1–8.
+  Character parity, the prime-power correction, dual coefficient
+  obstruction and Mellin test at L=6. See AI-021 and AI-022.
+  The archimedean expression is a candidate for the original series.
+  No entire functional equation for that series has been established.
+
+REF-02  KGRH_Reflection_and_Zero_Moments.pdf, sections 1–9.
+  AI-023 gives the local construction. Its primitive Dirichlet quotients
+  have exact reflection and converge locally uniformly on Re s>1.
+  A conductor-one entire finite-order reflected limit of the raw
+  form is excluded. More generally, for a scalar completion
+    Λ(s) = N^(s/2) G_L(s) Z(s) = ω conjugate(Λ(1−conjugate(s))),
+  where Λ denotes that same completed function and |ω|=1,
+  entireness and finite order require
+    N > (25/36)(2π/3)^φ(L).
+  This condition does not concern half-plane KGRH alone.
+
+  Signed zero test. For a moment h use the quotient at that index,
+  its signs ε_χ, T=2·10^h, q as chosen there, U=T²(1+log q)² and
+  t_ρ=ρ−1/2 for zeros of each primitive completed Dirichlet function.
+    S_h = −2 Σ_χ ε_χ Σ_{|Im ρ|≤U}
+          ((t_ρ+1)/(t_ρ−1))^h /(1−t_ρ²).
+  Count zeros with multiplicity. For the original phase,
+    S_h = B_h − [z^h](G'_L/G_L)(s(z)) + O_L(h(5/exp(2))^h).
+  Thus the corresponding limsup bound ≤1 is equivalent to KGRH.
+  The signed zeros are those of the approximating Dirichlet factors.
+  They do not presuppose zeros of a global KGRH completion.
+
+REF-03  KGRH_Moment_Growth.pdf, sections 1–9.
+  For every α the moment rate lies in [1,3]. For almost every α
+  it equals 1 simultaneously for every k≥1 and L≥3. A dense set of
+  irrational Liouville phases has rate 3. These quantifiers do not
+  control a prescribed odd-zeta phase. The preceding fixed-type estimate
+  gives R≤299/101 at k=1, α=ζ(3), using the Rhin–Viola bound. It
+  does not furnish a finite irrationality measure at k=3.
+  For c_h=B_h−[z^h](G'_L/G_L)(s(z)), let T_N be Hermitian Toeplitz
+  with zero diagonal and lower diagonals c_h/2. Then
+    λ_N=−λ_min(T_N),     R=limsup_N (1+λ_N)^(1/N),
+    λ_N ≥ (φ(L)/2)(log N−log log N)−O_L(1).
+  A finite-section positive-real representation cannot have a single
+  bounded shift. These comparison statements are indexed here so the
+  previous proofs remain locatable. AI-045–048 provide an independent
+  test using positive weights.
+
+REF-04  Project receiver on branch main
+  https://github.com/randogelist/attack-on-stokes/blob/main/attack-on-zeta/ODD_ZETA_SERIOUS_CANDIDATE/KGRH-A-TIER-HANDOFF.txt
+  https://github.com/randogelist/attack-on-stokes/blob/main/attack-on-zeta/ODD_ZETA_SERIOUS_CANDIDATE_KGRH/Spine/Inputs.lean
+  On main at 7f422df5117268e5f730107b4888751f39c2186f the receiver
+  uses J≥2. The register uses J≥3, equivalent by taking max(J,3).
+  The cofinal-seven interface is the downstream connection. No claim
+  about the most recent worker state follows from those source files.
+
+14  ACTIVE OBLIGATION AND UPDATE RULE
+======================================
+
+WX-01 | OPEN | Distinguished phase at cofinal factorial moduli
+  For every J≥3 find j≥J such that, with L=j! fixed,
+    for every ε>0 there exists C_{ε,L}<∞ such that for every h≥1,
+       |B_h[v,L]| ≤ C_{ε,L}(1+ε)^h.
+  Here v_p=e(V_p) is evaluated at the actual embedding u=1, with no
+  average over units. AI-014 and AI-016 show that w_p or u_p can replace
+  v_p in this statement. The order of quantifiers is essential.
+  This is the cofinal strong KGRH target written in finite arithmetic
+  phases. It remains a genuine estimate to prove.
+
+  Revision 3, equivalent formulation. By AI-044–048 the same target is
+    ∀J≥3 ∃j≥J ∀a≥4 ∃m≥a ∃h₀ ∀h≥h₀, inequality (8.2) holds at L=j!.
+  The finite test uses W_p and omits the unmarked primes. Equivalently
+  at those same fixed L it suffices to show β_L=1/2 by (8.1).
+  AI-047 settles the diagonal. The off-diagonal upper estimate at u=1
+  is still missing. Both formulations describe the same obligation.
+
+  Revision 4. AI-053–055 give actual phase estimates on arbitrarily
+  large blocks of orders for the nonhit part, with exact vanishing of
+  its mixed term with the marked mass there. Neither the full sequence
+  nor the target exponential rate is controlled by this result.
+
+  Under the explicit additional hypothesis CX-D, AI-063 makes the
+  single active obligation equivalent to
+    ∀J≥3 ∃j≥J, L=j!,  b_∞(L)=1/2  and  liminf_{l→∞} β_l^min(L)=1/2.
+  Both tests must hold at the same fixed L. The first is evaluated
+  by AI-064. The second concerns the minor sums. No proof of either at
+  the required cofinal moduli is asserted. AI-060 and AI-065 identify
+  the obstruction near Re s=1, with no transfer claim outside their
+  stated strip. AI-066 combines the two tests with one choice of l
+  per m, giving the conditional formulation (11.8). The original
+  unconditioned WX-01 and the AI-048 test are retained unchanged.
+
+  What would close it. A uniform-in-h proof at those fixed moduli
+  for each ε, with the displayed quantifiers, or a proved equivalent
+  analytic estimate. Neither a finite search nor an averaged identity
+  provides it. The example in AI-012 tests purported transfer arguments.
+
+  Consequence if closed. AI-016 ⇒ AI-014 ⇒ AI-015 gives ζ(7) ∉ ℚ.
+  Alternative weaker goal. Proving zero density in AI-006 or AI-008,
+  or zero mean in AI-020 at ζ(7), would already prove irrationality.
+  These vanishing assertions are unproved. They are alternatives to
+  the strong route and are not extra assumptions or mandatory substeps.
+  Revision 3 strengthens the unconditional separation to
+    Σ I*_p = Σ K_p + O_ε(X^(1/3+ε))   (5≤p≤X, ε>0).
+  The explicit earlier O(X^(19/22)) estimate remains in AI-036.
+  Hence only the marked count matters for this alternative density
+  problem. AI-028, AI-029, AI-034 and AI-036 provide equivalent weak
+  tests. None of those tests on its own implies strong continuation.
+  Entire completion and arbitrary odd weights are outside this count.
+
+  Stable update rule. Keep AI-001 through AI-066. Assign the next unused
+  ID to a new identity, state its hypotheses, derivation and use, and
+  link any revision to its predecessor. Keep numerical checks under NUM.
+  Recount only lines beginning with a WX identifier and the OPEN status.
+  Revision 2 added AI-025 through AI-037 and NUM-02.
+  Revision 3 added AI-038 through AI-050.
+  Revision 4 added AI-051 through AI-066. Next ID AI-067.
+  A proof of an equivalence alone establishes neither side.
+
+Remaining WX endpoints: 1
