@@ -2,7 +2,7 @@ import OddZeta.Uniform10r3.Spine.Poles
 import OddZeta.Uniform10r3.Spine.Rank
 import OddZeta.Uniform10r3.Spine.ClassBounds
 import OddZeta.Uniform10r3.Spine.Vandermonde
-import OddZeta.Uniform10r3.Spine.Reflection
+import OddZeta.Uniform10r3.Spine.Expansion
 
 /-!
 The uniform target and its reduction to explicit statements about the concrete
@@ -104,6 +104,22 @@ theorem expansion_of_fractions (r : ℕ) (hr : Odd r) (h3 : 3 ≤ r)
   expansion_of_poles r (hp.mono fun _ h e he =>
     poles_of_raw (raw_of_fractions hr h3 (h e he)))
 
+theorem expansion (r : ℕ) (hr : Odd r) (h3 : 3 ≤ r) : Expansion r :=
+  Filter.Eventually.of_forall fun t e he => actual_form r t e hr h3 he
+
+/-- Only the cofinal rank bound and the two asymptotic estimates remain. -/
+theorem target_of_rank_and_rates
+    (rank : ∀ r : ℕ, Odd r → 3 ≤ r →
+      ∃ᶠ t : ℕ in atTop, size r t ≤ (hankel r t).rank)
+    (upper : ∀ r : ℕ, Odd r → 3 ≤ r → UpperEstimate r)
+    (lower : ∀ r : ℕ, Odd r → 3 ≤ r → LowerEstimate r) : Target :=
+  target_of_estimates expansion
+    (fun r hr h3 => nonvanishing_of_rank r (rank r hr h3)) upper lower
+
+#print axioms UniformOddZeta.actual_form
+#print axioms UniformOddZeta.expansion
+#print axioms UniformOddZeta.target_of_rank_and_rates
+#check UniformOddZeta.target_of_rank_and_rates
 #print axioms UniformOddZeta.expansion_of_fractions
 #print axioms UniformOddZeta.target_of_poles_and_rank
 #print axioms UniformOddZeta.uniform_gap
