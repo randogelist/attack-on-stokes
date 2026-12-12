@@ -1,4 +1,5 @@
 import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.PrimeRestriction
+import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Arithmetic
 
 /-!
 # Polynomial phases on the primes

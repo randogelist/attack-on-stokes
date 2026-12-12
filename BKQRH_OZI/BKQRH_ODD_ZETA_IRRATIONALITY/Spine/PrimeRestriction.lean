@@ -1,4 +1,5 @@
 import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.ResidueFilter
+import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.WeightedCancellation
 
 /-!
 Restrict cancellation at all linear twists to the progression of a fixed

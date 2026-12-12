@@ -1,4 +1,4 @@
-import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Arithmetic
+import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.PrimePairs
 
 /-!
 # Additive characters for the residue class 1

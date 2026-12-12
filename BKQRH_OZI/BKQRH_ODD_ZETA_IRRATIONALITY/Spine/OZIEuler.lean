@@ -1,4 +1,5 @@
 import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZICore
+import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Arithmetic
 
 /-!
 # Bounds on the OZI Euler product

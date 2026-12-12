@@ -77,7 +77,11 @@ private theorem diskEM_both (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) (3
   have hf : DifferentiableAt ℂ diskEM (center + z) := diskEM_diff (center + z) hn
   have hg : DifferentiableAt ℂ diskEM (center + z - 1) :=
     diskEM_diff (center + z - 1) hn'
-  exact ⟨hf.comp z hd, hg.comp z hd'⟩
+  constructor
+  · exact DifferentiableAt.fun_comp' (𝕜 := ℂ) (x := z) (f := fun w : ℂ => center + w)
+      (g := diskEM) hf hd
+  · exact DifferentiableAt.fun_comp' (𝕜 := ℂ) (x := z) (f := fun w : ℂ => center + w - 1)
+      (g := diskEM) hg hd'
 
 private theorem emErrorA_diff :
     DifferentiableOn ℂ emErrorA (Metric.closedBall 0 (3 / 2)) := by

@@ -1,4 +1,4 @@
-import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Arithmetic
+import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.PrimePairs
 
 /-!
 The OZI predicate uses the finite Euler product at each prime, its own
