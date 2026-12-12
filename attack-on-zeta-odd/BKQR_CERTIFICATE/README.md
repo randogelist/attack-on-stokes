@@ -2,6 +2,20 @@
 
 ## Active route through BKQRH
 
+**[CertifiedInputs](BKQR_CERTIFICATE/CertifiedInputs.lean) passed the native work check.**
+[Leaner 02](https://github.com/randogelist/test/actions/runs/48983863270/job/150662768552)
+finished with exit 0 at [ba43a6e8fd](https://github.com/randogelist/attack-on-stokes/commit/ba43a6e8fd699e45ab9f7592ed785657ce50a59b).
+The build includes the prime restriction, progression density, polynomial
+reduction, and both formulations of the two-order certificate.
+
+The checked statement `bkqrh_57_of_enclosures` still takes
+`PrimePolynomialWeyl` and `ZetaEnclosures` as proof inputs. The resulting
+`BKQRH_57` uses the project's original BKQRH conjecture. The alternative
+`bkqrh_57_of_estimates` replaces the enclosure input with the Euler–Maclaurin
+remainder and the accuracy of the 26 Taylor centers. Proving the implication
+from BKQRH alone still requires these auxiliary proofs. Lake reported local
+changes in all nine cached dependencies. Final certification remains open.
+
 [The joint certificate](BKQR_CERTIFICATE/main.lean) uses the critical-strip
 conjecture for the prime-pair continuation. The [short proof](BKQRH.md)
 identifies a bound of 1/128 on the total weight of rational rows.
@@ -30,7 +44,7 @@ pair law. The local dependency-change warnings also apply here.
 | [Enclosures](BKQR_CERTIFICATE/Spine/Strip/Enclosures.lean) | [06d81ed4ac](https://github.com/randogelist/attack-on-stokes/commit/06d81ed4ace39507226c170120457391face62a5) | [Leaner 08, exit 0](https://github.com/randogelist/test/actions/runs/48982093634/job/150657170355) |
 
 Each result covers the named module and its imports on that revision.
-The two project specializations draw on sibling source trees in the
+The project specializations draw on sibling source trees in the
 same repository. The pins are Lean 4.33.0 and Mathlib
 `db584cd6d46c92f209a44c0f1c829460d327499d`. The builds reported local
 changes in the cached dependency checkouts. Final certification is outstanding.
@@ -50,7 +64,7 @@ and [disk comparisons](witness/disk_samples.py) concern separate finite calculat
 | Native | [c0f07fbb10](https://github.com/randogelist/attack-on-stokes/commit/c0f07fbb107281a228fcae7b381926800c4846bf) | [Leaner 02](https://github.com/randogelist/test/actions/runs/48982507978/job/150658469231) | Exit 1 in Arithmetic |
 | CertifiedInputs | [dbff74a000](https://github.com/randogelist/attack-on-stokes/commit/dbff74a00033514659e9a8eed5e0dc5ca6e5c0dc) | [Leaner 02](https://github.com/randogelist/test/actions/runs/48983017470/job/150660093057) | Exit 1 in Arithmetic |
 | CertifiedInputs | [8a73390eca](https://github.com/randogelist/attack-on-stokes/commit/8a73390eca885d4b81c08a6c2fba5e5b3d158e9c) | [Leaner 02](https://github.com/randogelist/test/actions/runs/48983273544/job/150660914515) | Exit 1 in PrimeRestriction |
-| CertifiedInputs | [ba43a6e8fd](https://github.com/randogelist/attack-on-stokes/commit/ba43a6e8fd699e45ab9f7592ed785657ce50a59b) | [Leaner 02](https://github.com/randogelist/test/actions/runs/48983863270/job/150662768552) | Submitted |
+| CertifiedInputs | [ba43a6e8fd](https://github.com/randogelist/attack-on-stokes/commit/ba43a6e8fd699e45ab9f7592ed785657ce50a59b) | [Leaner 02](https://github.com/randogelist/test/actions/runs/48983863270/job/150662768552) | Exit 0 |
 
 The failures in Arithmetic and PrimeRestriction came from Lean elaboration. The runner fetched
 the requested sources and produced terminal build records for both.
