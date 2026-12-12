@@ -1,6 +1,6 @@
 GGDMRH_CONSTRUCTION
 ===================
-VERSION: 1.14
+VERSION: 1.15
 BRANCH: main
 MODE: B-Tier
 TARGET: GGDMRH_CONSTRUCTION
@@ -15,8 +15,9 @@ REVISION 12 SOURCE SNAPSHOT: dcbf42eb5b2eaf816df63165d099fffaa71ad09f
 REVISION 13 SOURCE SNAPSHOT: 696ba454a57134e19ba665f05a57a099bb75e9c6
 REVISION 14 SOURCE SNAPSHOT: a310fe1f5dcca31ca23efe972bd597f0d5211984
 REVISION 15 SOURCE SNAPSHOT: 5eb9350fe74107dd15bfc755736f8736a4725159
+REVISION 16 SOURCE SNAPSHOT: 534b5e3148a7f1a965298add3f64d7070e558021
 CURRENT RESULTS: Sections 19--20, BX-51--53. See (U8) for WX-01.
-RELATED THEOREM: GGDMRH_URH_JUNCTION_B-TIER.txt, BX-01--36.
+RELATED THEOREM: GGDMRH_URH_JUNCTION_B-TIER.txt, BX-01--41.
 The new equivalent test for WX-01 is (29) there. The one-word
 arithmetic test (40) there is for the downstream conclusion only.
 The density-one construction there is conditional on (C4).
@@ -3784,7 +3785,7 @@ BX-52 proves the conditional implication (C4) -> (C6) under CX-U.
 BX-53 proves the separate implication (C7) -> (C12) under CX-U.
 CX-U is the requested URH premise on the existing selected family.
 CORRECTION: Neither (C4) nor (C7) is admitted. The separate dossier
-GGDMRH_URH_JUNCTION_B-TIER.txt v1.5 uses classical Dirichlet GRH
+GGDMRH_URH_JUNCTION_B-TIER.txt v1.6 uses classical Dirichlet GRH
 as the literature conjecture supplied by the selected URH premise.
 Its BX-04/07/08/11 prove the conditional density-one construction
 with (C4) explicit. Its BX-12--14 compare the named literature
@@ -3810,6 +3811,11 @@ annihilators. Equation (60) controls the resolution error at fixed X.
 Equations (63)--(66) isolate the rational atom and give a finite
 denominator test, with no RH premise. These statements provide no
 bound on the prime discrepancy sufficient for WX-01.
+Junction BX-37--41 recover the prime-root dyadic annihilator,
+relate the original scalar to its signed integral, and give the
+fixed-resolution prime-difference test (72)--(77). The comparison
+with the master isometry (78) uses arithmetic alignment only. No
+estimate proving that alignment tends to zero has been supplied.
 
 WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
 The original question asks for GGDMRH from URH alone. Establishing

@@ -1,9 +1,10 @@
 GGDMRH_URH_JUNCTION
 ===================
-VERSION: 1.5
+VERSION: 1.6
 BRANCH: main
 MODE: B-Tier
 TARGET: GGDMRH_URH_JUNCTION
+REVISION 1.6 SOURCE SNAPSHOT: 534b5e3148a7f1a965298add3f64d7070e558021
 REVISION 1.5 SOURCE SNAPSHOT: 5eb9350fe74107dd15bfc755736f8736a4725159
 REVISION 1.4 SOURCE SNAPSHOT: a310fe1f5dcca31ca23efe972bd597f0d5211984
 REVISION 1.3 SOURCE SNAPSHOT: 696ba454a57134e19ba665f05a57a099bb75e9c6
@@ -30,6 +31,9 @@ Section 15, (51)--(57), gives the exact BKQR representation, both
 moment targets, and a single moving BKQR entry for zeta(7).
 Section 16, (58)--(66), constructs the BKQR kernels, exact dyadic
 filters and finite denominator certificates from the harmonic sums.
+Section 17, (67)--(78), recovers the prime-root dyadic annihilator,
+evaluates every rational branch and reduces the same-index test to
+a nonnegative fixed R=2 prime-difference observable.
 
 1. STATEMENT AND SCOPE
 ======================
@@ -52,7 +56,7 @@ alone. The original construction problem remains unchanged.
 CORRECTION: v1.0 treated a sufficient estimate devised in this project
 as an admitted research axiom. Under the literature requirement this
 estimate is a possible way to solve WX-01. It carries no admission.
-The conditional implications remain valid. See Sections 8--10 and 17.
+The conditional implications remain valid. See Sections 8--10 and 18.
 
 References within the repository
   attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt D01--D06
@@ -1804,7 +1808,232 @@ Only a finite witness and equivalences have been obtained. Producing
 witnesses for unbounded D, or producing the selected rows required
 by GGDMRH, remains outside the finite BKQR construction.
 
-17. STATUS REGISTER
+17. THE DYADIC PRIME ANNIHILATOR AND A FIXED BKQR ROW
+=====================================================
+Source distinction. The 28 November 2026 number-theoretical
+annihilator discussion used A f(x)=f(2x)-2f(x) and a Bernoulli B_2
+sum on prime roots. BX-37--38 reconstruct and prove that test, with
+its full rational value, separately from the work on GGDMRH. The
+prime-root convention is the Prime Root Theorem in Prime_Roots.tex.
+The needed sparse exception bound is weaker than PRT12 in
+prime_root_fixed_depth_proof.md. A short proof is included below.
+BX-39--41 apply the operator to the present weights and phases.
+All of this section is unconditional on paper. No RH axiom is used.
+
+[BX-37] DYADIC_BOUNDARY_IDENTITY  [AX-03, no CX]
+!  For a locally integrable f on (0,infinity), zero near 0, define
+  A f(x)=f(2x)-2f(x),     I_Y(f)=int_0^Y A f(x) dx/x^2.
+Changing variables in the FIRST term with the common cutoff gives
+  I_Y(f)=2 int_Y^(2Y) f(t) dt/t^2.                                (67)
+Consequently, if f(t)/t -> c, then
+  I(f):=lim_Y I_Y(f)=2(log 2)c,
+  |I_Y(f)-2(log 2)c| <= 2(log 2) sup_(Y<=t<=2Y)|f(t)/t-c|.
+These are signed improper integrals. There is no inference of
+absolute integrability, and one cannot subtract two independently
+divergent integrals to infinity. Vanishing near zero holds for the
+prime sums here. In general f(0)=0 alone would not suffice: if
+f(t)/t -> c_0 at zero the result is 2(log 2)(c-c_0).
+
+The multiplier of A on x^s is 2^s-2. It kills the linear function.
+For a prime staircase the integral nevertheless retains its slope
+as the upper boundary term in (67). In particular A f(x)=o(x)
+alone cannot detect c=0. This acts in X. The normalized operator
+2S-Id in BX-34 acts in R and preserves the constant in that variable.
+
+[BX-38] PRIME_ROOT_BERNOULLI_ANNIHILATOR_PNT  [AX-02/03/05, BX-37]
+Write B_2(u)=u^2-u+1/6 on [0,1] and b(t)=B_2({t}). This continuous
+periodic function is 1-Lipschitz and has mean zero. Let R_0 be
+either all primes or the odd prime roots, meaning the odd primes
+outside the image F(p)=least prime divisor of 2^p-1 for odd primes p.
+Let alpha be any real number and Z_r real with r|Z_r-alpha| -> 0.
+Define the prime staircase
+  W_Z(X)=sum_{r<=X, r in R_0} (log r) b(r Z_r).
+Then
+  W_Z(X)/X -> c(alpha),    I(W_Z)=2(log 2)c(alpha),                (68)
+  c(alpha) = 0                                      if irrational,
+           = (-1)^omega(d) rad(d)/(6 d^2)           if alpha=a/d
+                                                        in lowest terms.
+Here omega counts distinct prime divisors and rad(1)=1.
+
+Proof of the root reduction. If q=F(p) then ord_q(2)=p and
+q=2kp+1 for a positive integer k. For each fixed k the standard
+upper-bound sieve for two nonproportional primitive linear forms
+n and 2kn+1 gives O_k(X/log^2 X) such pairs up to X. The pair is
+admissible: at 2 or a divisor of k only n=0 is forbidden, at every
+other prime at most two classes are forbidden. This is the fixed
+two-form case of the upper-bound sieve cited in PRT12 (Ford,
+Konyagin and Luca, Prime chains and Pratt trees, Lemma 5.1).
+For k>K, a selected predecessor p is <=X/(2K) and contributes at
+most ONE output. The limsup of the excluded log mass divided by X
+is thus <=1/(2K) by ordinary PNT, for each fixed K. Let K increase.
+The omitted prime 2 is harmless. Hence the excluded log mass is o(X).
+For the all-prime form, this sieve step is unnecessary.
+
+By the Lipschitz bound, replacing Z_r by alpha costs o(X) by PNT.
+For irrational alpha use Vinogradov prime equidistribution and
+partial summation. For alpha=a/d use fixed-modulus PNT-AP. Multiplying
+by a permutes the units, so the main coefficient is
+  (1/phi(d)) sum_{1<=v<=d, (v,d)=1} b(v/d).
+The elementary identity sum_{j=1}^m b(j/m)=1/(6m) and Mobius
+inversion give the numerator as
+  (1/(6d)) sum_{k|d} mu(k) k = product_{l|d prime}(1-l)/(6d).
+Division by phi(d) gives (68), including d=1. In particular
+  I(W_Z)=0 iff alpha is irrational.                               (69)
+For integer alpha the answer is (log 2)/3. For nonintegral rationals
+the sign and magnitude depend on the reduced denominator. The old
+zero-polynomial witness for an algebraic number has alpha=0, hence
+the integer value. A single irrationality test does not establish
+transcendence. For instance c(1/2)=-1/12 and c(1/6)=1/36.
+The unit sums in (68) were also checked using integer arithmetic
+for 1<=d<=512 by summing 6v^2-6vd+d^2 over units and comparing
+with phi(d) (-1)^omega(d) rad(d). This check is separate from the
+proof by inversion.
+
+For a fixed rational polynomial P and odd g_j>=3 use
+  Z_r=P(H_(r-1)^(g_1),...,H_(r-1)^(g_m)),
+  alpha=P(zeta(g_1),...,zeta(g_m)).
+The harmonic tail is O(r^(1-g_j)). Bounded first derivatives on
+the relevant compact box give the required o(1/r) error. This also
+works with upper index r. The single-order choice P(t)=t gives a
+test with linear phase r H_(r-1)^(g). This phase differs from T_i.
+It is an exact fixed BKQR observable because for x=2||t||
+  b(t)=(1-x)^2/4-1/12.                                             (70)
+In particular the normalized Bernoulli mean is one quarter of
+the R=2 zero cell minus 1/12 for the corresponding prime measure.
+
+[BX-39] ORIGINAL_SAME_INDEX_SCALAR_WITH_PRIME_DILATION
+Dependencies: BX-27/29/30/37. No CX.
+For the ORIGINAL T_i(p)=P_i(p)H_(p-1)^(g) and W_i(p) define
+  F_i(X)=sum_{p<=X} log(p) W_i(p) [1/(1+x_(i,p)^2)-pi/4].
+Let A_i=lim_X A_(i,X) from (52)--(54). Then
+  I(F_i)=2(log 2) mu_g (A_i-pi/4),                                (71)
+where mu_g=(1-g^(-5))/(phi(g)(1-g^(-6)))>0.
+Indeed the unweighted-in-log sum of the bracket times W_i is
+(mu_g (A_i-pi/4)+o(1)) Pi(X). Partial summation inserts log p
+and yields X times this same coefficient plus o(X). Apply (67).
+Thus the selected average in (47) has its own exact X-annihilator
+test. It still uses pi/4. The next construction uses rational data
+at every finite cutoff and leaves both W_i and T_i unchanged.
+
+[BX-40] POSITIVE_PRIME_DIFFERENCE_TEST_AT_RESOLUTION_TWO
+Dependencies: BX-25/26/29/30/33/36/37, Bernoulli Fourier series.
+!!  CORRECTION: For the downstream irrationality test a growing R
+can be avoided if one permits two independent prime samples. Keep
+the exact same single-prime phase, weighting and cutoff. Take the
+difference BEFORE folding. At a cutoff with Z_i(X)>0 define
+  t_p=T_i(p),  lambda_p=W_i(p)/Z_i(X),
+  x_pq=2||t_p-t_q||,   beta_X=sum_{p,q<=X} lambda_p lambda_q (1-x_pq)^2,
+  E_X=(3 beta_X-1)/2.
+Both p and q are prime, ordered pairs include the diagonal. Here
+beta_X is precisely the zero coefficient of the degree-two kernel
+in (58) for the phase differences. This is the circle difference
+of two independent samples, not the ordinary square Q_2(z)^2.
+For an empty initial prefix put E_X=0 by convention.
+
+From (70) and the absolutely convergent Fourier series of b,
+  E_X = 6 sum_{p,q<=X} lambda_p lambda_q b(t_p-t_q)
+      = (6/pi^2) sum_{h>=1} |sum_{p<=X} lambda_p e(h t_p)|^2/h^2.  (72)
+Here e(u)=exp(2 pi I u). The Fourier series follows by two integrations
+by parts, giving coefficient 1/(2 pi^2 h^2) for each signed h!=0.
+The weights add to one. In particular 0<=E_X<=1 and each finite
+E_X is rational without Fourier truncation. This is the same positive
+1/h^2 law as the earlier normalized Gaussian prime-gap calculation,
+now for the selected harmonic phases and valuation weights.
+
+For every fixed h the inner mean has a limit. Indeed replace t_p
+by alpha P_i(p)-E_i(p) using (44), at cost o(1) for fixed h. Use
+the telescoping expansion of W_i in BX-26. On each fixed level,
+irrational alpha gives zero by prime polynomial equidistribution,
+since E_i(p) has degree less than 3i. For rational alpha=a/d the
+phase is periodic and fixed-progression PNT applies. The geometric
+tail is bounded uniformly by a constant times g^(-5J) after J levels
+by BX-26. Thus dominated convergence in h gives E_X -> E_infty.
+In the irrational case E_infty=0. In the rational case take D_i
+such that D_i E_i(p) is integral for all positive-weight primes.
+The coefficient denominators suffice. Let m=lcm(d,D_i). For every
+h divisible by m the limiting inner mean equals one. Hence
+  E_infty >= (6/pi^2) sum_{j>=1} 1/(jm)^2 = 1/m^2.                (73)
+For i=3 choose D_3=2 since E_3(p)=(p-1)/4 modulo 1 for p>3,
+and every positive-weight prime is >3. In particular
+  zeta(7) irrational  iff  beta_X -> 1/3  iff  E_X -> 0.          (74)
+The same equivalence holds for each i. The lower bound 1/m^2 is
+sharp among laws on the grid, since for the uniform m-grid the
+surviving frequencies are exactly the multiples of m. This does
+not require the actual rational prime law to be uniform on its grid.
+The rational-case argument
+needs no assumption of independence between primes and phases.
+
+Now set V_i(x)=floor(x) E_(floor(x)) using E_0=0. For integer N>=1
+the actual historical annihilator has an exact rational truncation
+  I_N(V_i)=2 sum_{n=N}^{2N-1} E_n/(n+1) >= 0.                     (75)
+This follows from (67) and int_n^(n+1) n dt/t^2=1/(n+1).
+The integrand itself may change sign. The result is
+  I(V_i)=2(log 2) E_infty,
+  I(V_i)=0  iff  zeta(g_i) irrational  iff  A_i=pi/4.             (76)
+Even liminf_N I_N(V_i)=0 suffices since the limit exists. For g=7
+and rational denominator d the integral is >=2(log 2)/lcm(d,2)^2.
+The equivalence is for the specified arithmetic sequence. Arbitrary
+phase measures with one prescribed resolvent value need not be uniform.
+
+Finite certificate. Put eta_X=12 sum_p lambda_p e_i(p) for the
+explicit rational envelope of BX-36. At positive mass, if d zeta(g)
+is integral, then
+  E_X+eta_X >= 1/lcm(d,D_i)^2.                                    (77)
+Indeed replace the phase by zeta(g) P_i(p)-E_i(p) at every prime.
+The error after averaging the two absolute errors and multiplying
+by 6 is at most eta_X by the Lipschitz bound in BX-38. The new
+phases lie on the exact finite grid, so (73) applies already at X.
+At i=3 use e_3(p)=1/p for all primes of positive weight in eta_X.
+Consequently E_X+eta_X<1/(4D^2) proves exclusion of every positive
+denominator <=D at order seven. The same test with 1/(D_i D)^2
+works generally. Since eta_X tends to zero by BX-26 and e_i(p)->0,
+the search succeeds for each D if zeta(g) is irrational. A proof
+that this happens for unbounded D at order seven remains open.
+
+[BX-41] IDENTIFICATION_WITH_THE_EARLIER_PRIME_SHELL_ESTIMATE
+References: langlands-assembly/AHVRPNT_KGRH_MASTER_ISOMETRY_B-TIER.txt
+BX01, BX61, BX67, BX70--73. No CX for the arithmetic comparison.
+
+The translation annihilator described in
+attack-on-tpc/TRANSLATION_DUAL_FRONTIER.md removes finitely many
+log frequencies.
+Its finite inversion has no uniform bound on the resulting moving
+tests. The master projection BX71 instead removes prime powers and
+unwanted progressions. The log-prime norm computed there by PNT-AP
+does not determine the projection onto the prescribed direction.
+
+For an exact comparison at order seven one can use the fixed auxiliary
+progression L=84: 3|L for BX67, 4|L for integral E_3, and 7|L for
+positive W_3. This is a separate equivalent test. In this paragraph
+use primes p=1 mod L on [cX,CX] with weights w_p=log(p) W(p/X),
+where W is smooth, nonnegative, nonzero and supported in [c,C],
+0<c<C. Normalize these weights to mass one in (72) in place of
+lambda_p and call the result E_X^W. For h>=1 put
+  rho_X(h)=|sum_p w_p e(h zeta(7) P_3(p))| / sqrt(n_X sum_p w_p^2)
+with n_X the number of these progression primes on the entire interval.
+This is the arithmetic alignment in BX73 at theta=h zeta(7).
+For each fixed h, E_3(p) integral and BX-36 imply an O_h(1/X) error
+when replacing the complex exponential with e(h T_3(p)). By PNT-AP,
+  n_X sum_p w_p^2/(sum_p w_p)^2 -> (C-c) int W^2 / (int W)^2.
+The latter constant is positive. Each alignment has a limit by
+BX01/BX61. Positivity and summability in (72) therefore give
+  E_X^W -> 0  iff  for each fixed h>=1, rho_X(h) -> 0
+               iff  zeta(7) is irrational.                        (78)
+The last step follows from prime equidistribution if irrational
+and the h=d obstruction if rational of denominator d. No uniformity
+in h, no growing modulus and no square-root error term is needed
+for this equivalence. There is no equality claimed between the
+finite measures of (72) and (78). The zero realization of BX71
+would require the Dirichlet GRH premise there. It is not invoked.
+
+Thus the old prime annihilator supplies a boundary identity and
+a signed denominator test. The additional step needed to conclude
+irrationality is a vanishing estimate, for example cofinally small
+values in (75). Neither ordinary PNT, the formal annihilation of
+linear functions, nor the known positive norm evaluation proves it.
+The directional test is downstream of the full construction in (T).
+
+18. STATUS REGISTER
 ===================
 AX-01--06  Classical inputs with conditional uses indicated explicitly.
 CX-D       Standard Dirichlet GRH, a conjecture. Supplied by the
@@ -1832,6 +2061,9 @@ BX-29--32  Same-index average as a BKQR/Herglotz coordinate, exact
 BX-33--36  Constructive rational rows, exact polynomial annihilation,
            uniform-reference cancellation and denominator exclusion.
            No CX. The search has no general termination proof.
+BX-37--41  Signed prime-root annihilator, original scalar integral,
+           fixed BKQR row, finite test and shell alignment comparison.
+           No CX. The required arithmetic vanishing is unproved.
 WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
       For every k>=1 and L>=2 supply one admissible sequence before
       all compact subsets of Re s>1/2, with D03--D05. This is the
