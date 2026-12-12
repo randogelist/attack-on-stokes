@@ -2,7 +2,7 @@ import OddZeta.Uniform10r3.Spine.Poles
 import OddZeta.Uniform10r3.Spine.Rank
 import OddZeta.Uniform10r3.Spine.ClassBounds
 import OddZeta.Uniform10r3.Spine.Vandermonde
-import OddZeta.Uniform10r3.Spine.Pearson
+import OddZeta.Uniform10r3.Spine.Reflection
 
 /-!
 The uniform target and its reduction to explicit statements about the concrete
@@ -98,6 +98,13 @@ theorem target_of_poles_and_rank
     (fun r hr h3 => nonvanishing_of_rank r (rank r hr h3))
     upper lower
 
+theorem expansion_of_fractions (r : ℕ) (hr : Odd r) (h3 : 3 ≤ r)
+    (hp : ∀ᶠ t : ℕ in atTop, ∀ e ≤ 2 * halfDegree r t, ProperFractions r t e) :
+    Expansion r :=
+  expansion_of_poles r (hp.mono fun _ h e he =>
+    poles_of_raw (raw_of_fractions hr h3 (h e he)))
+
+#print axioms UniformOddZeta.expansion_of_fractions
 #print axioms UniformOddZeta.target_of_poles_and_rank
 #print axioms UniformOddZeta.uniform_gap
 #print axioms UniformOddZeta.rational_minor

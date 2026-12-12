@@ -17,7 +17,8 @@ theorem independent_restriction {m n k : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
   choose g hg using pick
   have inj : Function.Injective (Fin.castLE hk) := by
     intro i j h
-    exact Fin.ext (congrArg Fin.val h)
+    have hv := congrArg Fin.val h
+    exact Fin.ext hv
   have hli : LinearIndependent ℝ (fun i => A.row (g i)) := by
     rw [show (fun i => A.row (g i)) = f ∘ Fin.castLE hk from funext hg]
     exact hi.comp _ inj
@@ -39,7 +40,7 @@ theorem exists_nonzero_minor {m n k : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
   obtain ⟨J, hj⟩ := independent_restriction B.transpose hr
   have hc : LinearIndependent ℝ (A.submatrix I J).col := hj
   have hu : IsUnit (A.submatrix I J) := Matrix.linearIndependent_cols_iff_isUnit.mp hc
-  exact ((A.submatrix I J).isUnit_iff_isUnit_det.mp hu).ne_zero
+  exact ⟨I, J, ((A.submatrix I J).isUnit_iff_isUnit_det.mp hu).ne_zero⟩
 
 def hankel (r t : ℕ) :
     Matrix (Fin (halfDegree r t + 1)) (Fin (halfDegree r t + 1)) ℝ :=
