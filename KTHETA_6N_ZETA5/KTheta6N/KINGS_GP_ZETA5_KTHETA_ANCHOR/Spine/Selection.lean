@@ -12,8 +12,8 @@ theorem score_bound {B : ℤ} (hb : 1 ≤ B) (x : ℝ) : score B x ≤ 1 := by
     rw [BX01_min F hi]
     have hgap : (B : ℝ) ≤ (F.b : ℝ) + F.d := by exact_mod_cast F.gap.le
     have hpos := (lt_min hi.1 hi.2).le
-    have h₁ : (0 : ℝ) ≤ F.b := by exact_mod_cast (show 0 ≤ F.b from (F.hb : 0 < F.b).le)
-    have h₂ : (0 : ℝ) ≤ F.d := by exact_mod_cast (show 0 ≤ F.d from (F.hd : 0 < F.d).le)
+    have h₁ : (0 : ℝ) ≤ F.b := by exact_mod_cast ((show (0 : ℤ) ≤ 1 by decide).trans F.hb)
+    have h₂ : (0 : ℝ) ≤ F.d := by exact_mod_cast ((show (0 : ℤ) ≤ 1 by decide).trans F.hd)
     linarith only [F.normalize x, mul_le_mul_of_nonneg_right hgap hpos,
       mul_le_mul_of_nonneg_left (min_le_right (F.left x) (F.right x)) h₁,
       mul_le_mul_of_nonneg_left (min_le_left (F.left x) (F.right x)) h₂]

@@ -2,6 +2,7 @@ import KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Spine.Cuts
 import KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Spine.Active
 import KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Spine.TwoAnchors
 import KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Spine.Selection
+import KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Spine.Successor
 
 /-! Second batch of arithmetic implications. -/
 namespace KThetaAnchor
