@@ -61,3 +61,44 @@ globs = [
   "OddZetaConditional.Zeta3Native.StrongPNTEnvelope",
   "OddZetaConditional.Zeta3Native.WeightedKernel",
 ]
+
+[[lean_lib]]
+name = "BKQRH_ODD_ZETA_IRRATIONALITY"
+srcDir = "../../BKQRH_OZI"
+roots = []
+globs = [
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Arithmetic",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Continuation",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Core",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DifferenceDegree",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DifferenceSolve",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.KernelApprox",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.KernelCircle",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.LevelCount",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Mass",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.MassGrowth",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.MomentLimits",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.MomentTransfer",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.PolyGrowth",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.PrimePairs",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.PrimePerturbation",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.PrimePolynomial",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.PrimeRestriction",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.RationalPhase",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.ResidueFilter",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Series",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.TailError",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.TailExpansion",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.TailTelescoping",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.WeightLevels",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.WeightedCancellation",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Weights",
+]
+
+[[lean_lib]]
+name = "BKQRH_OZI"
+srcDir = "../../BKQRH_OZI"
+roots = []
+globs = [
+  "BKQRH_OZI.Spine.Density",
+]
