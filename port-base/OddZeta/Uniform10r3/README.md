@@ -120,6 +120,30 @@ The criterion only needs cofinal rank and eventual bounds. A successful build
 of a theorem containing those hypotheses does not discharge them. No RH or
 extra global research axiom is introduced.
 
+## A finite route for the arithmetic sums
+
+Let A = a, D = M − a and L = 2a + 1. Count the integers in each
+residue class first for the interval of length D + L + D, then for
+its centered subinterval of length L. For the square of the first
+count minus x times the second count, with the subtraction inside the
+square, sum over all residue classes and all moduli up to A with von
+Mangoldt weights. ResidueEnergy expresses the result exactly as
+
+    triangle(2M+1) + x² triangle(2a+1)
+      − 2x (triangle(M+a+1) − triangle(M−a)).
+
+The kernel at positive distance j is log j less the contributions of
+divisors greater than A. Since j ≤ 2M ≤ 3A, only j and j/2 can occur.
+At zero distance the kernel is ψ(A). This gives a route using a
+triangular sum of ordinary logarithms and two prime-power sums.
+
+DistanceRate checks that the proposed limiting shape at lengths
+2, 2d, 1+d and 1−d gives the same arithmetic constant. Its theorem
+direct_rate is an identity of real expressions. A link from actual
+valuations to these full residue sums and the estimates of the limits
+are still needed. The finite identities by themselves do not establish
+the lower estimate.
+
 ## Sources
 
 The derivative construction and rank method follow Morley Davidson,
