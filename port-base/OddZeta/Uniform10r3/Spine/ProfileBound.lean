@@ -16,7 +16,13 @@ theorem profile_log (r t : ℕ) (m : ℝ) (hm : (M t:ℝ) < m) :
   have hh := ((profile_series (poleEnd t) m ha).mul_left (cutoff r:ℝ)).sub
     ((profile_series (M t) m hm).mul_left (r:ℝ))
   rw [Real.log_div (by positivity) (by positivity), Real.log_pow, Real.log_pow]
-  simpa only [profileCoeff, sub_div, mul_div_assoc, mul_neg, neg_sub_neg] using hh
+  have hc : profileCoeff r t m = fun n =>
+      (cutoff r:ℝ) * (totalPow (poleEnd t) (2*n) / ((n:ℝ) * m^(2*n))) -
+      (r:ℝ) * (totalPow (M t) (2*n) / ((n:ℝ) * m^(2*n))) := by
+    funext n
+    rw [profileCoeff, sub_div, mul_div_assoc, mul_div_assoc]
+  rw [hc]
+  simpa only [mul_neg, neg_sub_neg] using hh
 
 private theorem four_of_nonpos (f : ℕ → ℝ) (a : ℝ) (h : HasSum f a)
     (ht : ∀ n ≥ 5, f n ≤ 0) : a ≤ ∑ j ∈ Finset.range 5, f j := by
