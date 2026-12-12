@@ -1,0 +1,14 @@
+name = "OddZetaTwoThirds"
+version = "0.1.0"
+fixedToolchain = true
+defaultTargets = ["main"]
+
+[[require]]
+name = "NativeMathlib433"
+path = "../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "Spine"
+
+[[lean_lib]]
+name = "main"
