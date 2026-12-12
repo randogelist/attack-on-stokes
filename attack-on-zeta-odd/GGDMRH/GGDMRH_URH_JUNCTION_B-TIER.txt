@@ -1,9 +1,10 @@
 GGDMRH_URH_JUNCTION
 ===================
-VERSION: 1.2
+VERSION: 1.3
 BRANCH: main
 MODE: B-Tier
 TARGET: GGDMRH_URH_JUNCTION
+REVISION 1.3 SOURCE SNAPSHOT: 696ba454a57134e19ba665f05a57a099bb75e9c6
 REVISION 1.2 SOURCE SNAPSHOT: dcbf42eb5b2eaf816df63165d099fffaa71ad09f
 REVISION 1.1 SOURCE SNAPSHOT: d135ee35e3949ac4fb15c089e64dfd5eb8211df6
 SOURCE SNAPSHOT: a0d5cfc64e068da5c5d13f4552d519837976e110
@@ -20,6 +21,9 @@ Section 12, (29), is the full GGDMRH sign criterion under CX-D.
 Section 13, (35)--(42), gives the unconditional arithmetic test.
 The test for zeta(7) uses one word per prime and no input modulus.
 The necessary sign cancellation has not been proved at zeta(7).
+Section 14, (43)--(50), generalizes the harmonic arithmetic to all
+odd orders. See (47) for the same index g in v_g and H^(g), (46)
+for the original exponential and (50) for one rational sequence.
 
 1. STATEMENT AND SCOPE
 ======================
@@ -42,7 +46,7 @@ alone. The original construction problem remains unchanged.
 CORRECTION: v1.0 treated a sufficient estimate devised in this project
 as an admitted research axiom. Under the literature requirement this
 estimate is a possible way to solve WX-01. It carries no admission.
-The conditional implications remain valid. See Sections 8--10 and 14.
+The conditional implications remain valid. See Sections 8--10 and 15.
 
 References within the repository
   attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt D01--D06
@@ -75,7 +79,9 @@ AX-04  Dirichlet approximation, Harman's prime sum estimate, the
        approximation. See Sections 8--9 for their respective roles.
 AX-05  Prime polynomial equidistribution of Rhin, elementary Gauss
        sums, Euler--Maclaurin, Abel summation and Stirling. See
-       Sections 11--13 and construction BX-43/49 for sources.
+       Sections 11--14 and construction BX-43/49 for sources.
+AX-06  Irrationality of pi, elementary periodic approximation and
+       integration of the geometric series on the unit interval.
 
 CX-D   Every nontrivial zero of every primitive Dirichlet L-function,
        including conductor one, has real part 1/2. This standard
@@ -1219,9 +1225,173 @@ zeta(7). A single combined weight could conceal cancellations between
 different analytic responses away from the limit computed in (38).
 No converse to the full GGDMRH construction is inferred.
 
-14. STATUS REGISTER
+14. THE VALUATION BASE AND THE ODD HARMONIC ORDER
+==================================================
+Revision 1.3, source 696ba454a57134e19ba665f05a57a099bb75e9c6.
+All results in this section are unconditional equivalences on paper.
+The proof uses the fixed-modulus progression PNT, prime polynomial
+equidistribution (Rhin, cited in BX-17), Euler--Maclaurin, elementary
+finite character sums and the classical irrationality of pi.
+No RH, period, zero-correlation or odd-zeta irrationality input is used.
+
+For each i>=1 put
+  g=g_i=2i+1,  d=3i,  P_i(x)=x^(3i-1)(x-1),  alpha=zeta(g),
+  H_(p-1)^(g)=sum_{1<=n<p} n^(-g),    T_i(p)=P_i(p) H_(p-1)^(g).
+For any integer m>=2 and n>=1 define the divisibility exponent
+  v_m(n)=max{j>=0 : m^j divides n}
+        =min_{l prime dividing m} floor(v_l(n)/v_l(m)),
+  w_m(n)=1-m^(-5v_m(n)).
+These formulas include composite bases. In particular v_6=min(v_2,v_3).
+No additivity of v_m for a composite m is required. Put e(x)=exp(2 pi i x).
+
+Two distinct questions occur. BX-26 keeps the single exponential and
+identifies the necessary prime support of its valuation base. BX-27
+uses exactly v_g and H^(g) with the SAME odd g. BX-28 combines the
+latter tests into one sequence of nonnegative rational numbers.
+
+[BX-25] ALL_ODD_ORDERS_HARMONIC_CORRECTION  [AX-05, no CX]
+Reference: langlands-assembly/AHVRPNT_KGRH_MASTER_ISOMETRY_B-TIER.txt
+BX82--83. With rising factorial (g)_m=g(g+1)...(g+m-1), put
+  c_0=1/(2i),  c_1=1/2,
+  c_(2j)=B_(2j) (g)_(2j-1)/(2j)! for j>=1,
+  c_h=0 for odd h>=3.
+Here B_(2j) denotes the Bernoulli number. Define the rational polynomial
+  E_i(x)=(x-1) sum_{h=0}^{i-1} c_h x^(i-1-h) + c_i.              (43)
+Then
+  T_i(p)=alpha P_i(p)-E_i(p)+O_i(1/p).                            (44)
+Indeed Euler--Maclaurin on the tail starting at p gives
+  sum_{n>=p} n^(-g) = sum_{h=0}^i c_h p^(-2i-h)+O_i(p^(-3i-1)).
+To see the remainder, carry the expansion to the first even h>i
+and bound that term and the integral remainder by O_i(p^(-2i-h)).
+Multiplication by P_i leaves (43), the term -c_i/p and an O_i(1/p)
+remainder. In particular the constant c_i cannot in general be dropped
+in the phase identity, though a global phase does not affect a zero test.
+
+Examples
+  g=3, d=3: E_1(x)=x/2.
+  g=5, d=6: E_2(x)=(x-1)(x/4+1/2)+5/12.
+  g=7, d=9: E_3(x)=(x-1)(2x^2+6x+7)/12.
+For a prime p>3 the last expression equals (p-1)/4 modulo 1,
+recovering chi_4(p) exactly. This particular character need not
+supply the correction at the other orders.
+
+[BX-26] WHICH_BASE_PRESERVES_THE_EXPONENTIAL_TEST  [BX-15/25, no CX]
+Let B_i=rad(d(d-1)), the product of its distinct prime divisors.
+For the general test phase x in R one has
+  lim_{X->infinity} (1/X) sum_{p<=X} log p w_m(p-1) e(x P_i(p))=0
+           iff x is irrational, for every real x,                (45)
+precisely for bases m with B_i dividing m.
+
+Proof. Expand the bounded weight by a telescoping geometric sum
+  w_m(n)=sum_{j>=1} (1-m^(-5))m^(-5(j-1)) 1_{m^j divides n}.
+Every j is fixed before X tends to infinity. Chebyshev and geometric
+decay permit passage through the sum. The limiting total weight is
+  mu_m=(1-m^(-5))/(phi(m)(1-m^(-6))) >0.
+After division by mu_m the mean is
+  sum_{j>=1}(1-m^(-6))m^(-6(j-1)) c_(m^j)(x),
+using (16) and prime equidistribution for an irrational leading
+coefficient. If x=u/b is rational in lowest terms and B_i divides m,
+let J=max(1,max_{l prime dividing m} ceil(v_l(b)/v_l(m))).
+The factors in BX-15 give zero for j<J. For every j>=J the mean is
+the same product rho_m(u/b) of the nonzero local averages at primes
+dividing b but outside m. Hence the normalized mean is
+  m^(-6(J-1)) rho_m(u/b) != 0.
+Conversely if a prime l dividing B_i is absent from m, take x=1/l^2.
+The local unit sum vanishes at every level by BX-15. In particular
+for every odd m, x=1/4 is invisible. Among odd residues modulo 4 the
+two values P_i(1),P_i(3) are 0,2 modulo 4, so their phases cancel.
+This example tests rational separation. It asserts nothing about
+the denominator of any actual zeta value.
+
+By (44), replacing e(alpha P_i(p)) by e(T_i(p)+E_i(p)) changes the
+normalized mean by o(1), since the coefficient error is O_i(1/p).
+Thus the single-exponential generalization of the previous result is
+  zeta(g_i) irrational iff
+  lim_X (1/X) sum_{p<=X} log p w_(B_i)(p-1)
+                              e(T_i(p)+E_i(p)) = 0.              (46)
+The bases for g_i=3,5,7,9 are 6,30,6,66 respectively.
+If one wants v_g to appear explicitly in the exponential version,
+take C=B_i/gcd(B_i,g), m=gC. The factors g,C are coprime and
+v_(gC)=min(v_g,v_C). This version still requires the missing primes.
+
+[BX-27] THE_SAME_ODD_INDEX_IN_BOTH_POSITIONS  [BX-25/26, AX-02/05/06, no CX]
+!!  Let ||x|| denote distance to the nearest integer and set
+  F(x)=1/(1+4||x||^2).
+It is a continuous Lipschitz function of period 1, takes rational
+values on rational arguments and has irrational integral
+  int_0^1 F(x) dx = 2 int_0^(1/2) dx/(1+4x^2)=pi/4.
+For each fixed i, use exactly g=g_i as the base and the harmonic order:
+  A_g(X) =
+    [sum_{p<=X} log p w_g(p-1) F(p^(3i-1)(p-1) H_(p-1)^(g))]
+      / [sum_{p<=X} log p w_g(p-1)].                             (47)
+The denominator is asymptotic to mu_g X by BX-26. The limit exists and
+  lim A_g(X) = pi/4          if zeta(g) is irrational,
+  lim A_g(X) is rational     if zeta(g) is rational.              (48)
+In particular equality to pi/4 is an exact equivalence for every
+odd g>=3. One may omit both log p factors by partial summation.
+This version needs no extra prime factor, progression restriction,
+or explicit correction E_i in the summand.
+
+Proof. By (44) and the Lipschitz bound it suffices to evaluate F on
+alpha P_i(p)-E_i(p). The normalized error tends to zero by the
+O_i(1/p) estimate and the positive limiting mass. Expand w_g as in
+BX-26. For irrational alpha the polynomial has degree 3i and irrational
+leading coefficient since deg E_i<=i. On p=1 mod g^j, for each fixed j,
+the mean of F is pi/4. Indeed apply Weyl's criterion, expanding the
+progression additively. Each nonzero Fourier frequency of the argument
+has an irrational leading coefficient even after adding a linear
+progression frequency. Use Rhin's theorem and partial summation,
+then continuous periodic approximation. Geometric domination gives
+the same value in (47).
+
+Suppose instead alpha is rational. Choose D clearing every coefficient
+of alpha P_i-E_i. The function on integers is then D-periodic modulo
+1 before applying F, and the values after applying F are rational.
+For each j let a_j be its mean over the unit classes in (16) at
+modulus lcm(D,g^j) restricted to 1 mod g^j. The progression PNT gives
+this rational number as the conditional prime mean. Crucially, a_j
+is eventually constant. Write D=D_0 D_1 where D_0 is supported on
+primes dividing g and (D_1,g)=1. As soon as D_0 divides g^j, the
+residue is fixed at 1 mod D_0 and, by CRT, uniformly distributed
+over all units mod D_1. Extra powers in g^j do not affect that law.
+Consequently
+  lim A_g(X) = sum_{j>=1} (1-g^(-6)) g^(-6(j-1)) a_j
+is a finite rational sum plus a rational geometric tail. It cannot
+equal pi/4. This proves both directions. Merely knowing that each
+finite average is rational would not justify rationality of the limit.
+
+The argument also works for any fixed integer base m>=2, or with
+constant weight 1. The equality of the two indices in (47) is
+therefore allowed without assigning an unproved special property
+to primes in progressions modulo powers of g. Here the index is a divisibility
+exponent even when g is composite.
+
+[BX-28] ONE_RATIONAL_SEQUENCE_FOR_ALL_ODD_ORDERS  [BX-27, AX-06, no CX]
+For N>=2 let Pi(N) count primes <=N. Define rational numbers
+  L_N=sum_{h=0}^N (-1)^h/(2h+1),
+  U_(i,N)=(1/Pi(N)) sum_{p<=N} w_(2i+1)(p-1) [F(T_i(p))-L_N],
+  D_N=sum_{i=1}^N 2^(-i) U_(i,N)^2.                              (49)
+No logarithm, real zeta value or pi is needed to evaluate (49).
+The sums are finite, D_N>=0, and a row vanishes identically when
+2i+1>N-1. The Gregory series gives L_N -> pi/4, also by integrating
+the geometric expansion of 1/(1+x^2) on [0,1] with its remainder.
+By the unweighted-prime version of (47) and the prime number theorem,
+  lim_N U_(i,N)=mu_(2i+1) (lim_X A_(2i+1)(X)-pi/4).
+We have 0<=L_N<=1, 0<F<=1 and 0<=w_g<=1. Thus |U_(i,N)|<=1.
+Extend rows by zero for i>N and apply dominated convergence against
+2^(-i). Every coefficient is positive and mu_g>0, so
+  lim_N D_N=0  iff  for every i>=1, zeta(2i+1) is irrational.     (50)
+The liminf formulation is equivalent since the limit exists.
+
+Equations (46), (48) and (50) are equivalences. The pi/4 value for
+every odd order and the zero limit in (50) remain unproved. Neither
+a single rational computation nor a small upper bound forces equality.
+These tests concern the arithmetic endpoint. The original GGDMRH
+construction still has its fixed polynomial, all L and all compact sets.
+
+15. STATUS REGISTER
 ===================
-AX-01--05  Classical inputs with conditional uses indicated explicitly.
+AX-01--06  Classical inputs with conditional uses indicated explicitly.
 CX-D       Standard Dirichlet GRH, a conjecture. Supplied by the
            selected URH through BX-01. No additional RH is needed
            for the proved implications.
@@ -1238,6 +1408,9 @@ BX-19      Finite ternary test and interior bound, no CX.
 BX-20      Equivalence (29) for the full GGDMRH construction under D.
 BX-21--24  Arithmetic sign bounds and one-word equivalence, no CX.
            The inequalities at the specified phases remain unproved.
+BX-25--28  General harmonic phase, exact support criterion for the
+           exponential, same-index rational-kernel equivalence and
+           combined rational sequence. No CX. The limit is open.
 WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
       For every k>=1 and L>=2 supply one admissible sequence before
       all compact subsets of Re s>1/2, with D03--D05. This is the
