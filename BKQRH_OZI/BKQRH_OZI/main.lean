@@ -1,6 +1,6 @@
 import BKQRH_OZI.Spine.VonMangoldt
 import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.EMIdentity
-import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DiskAlgebraic
+import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DiskBoxCheck
 import BKQRH_OZI.Spine.Apery
 import BKQRH_OZI.Spine.Density
 import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZIImplication
@@ -9,9 +9,9 @@ import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZIImplication
 # BKQRH → OZI
 
 CX_BKQRH is exactly PrimeBKQRH. It is the only conjectural input.
-Two ordinary proof obligations remain explicit in this native reduction.
+The final reductions below leave the prime cancellation proof explicit.
 The requested final type is BKQRH_IMPLIES_OZI, definitionally
-CX_BKQRH → OZI, without the two extra arguments.
+CX_BKQRH → OZI, without additional proof arguments.
 -/
 
 namespace BKQ
@@ -72,5 +72,20 @@ theorem bkqrh_implies_ozi_from_rational_tests
     (hw : MangoldtPolynomialWeyl) (ht : AlgebraicDiskTests) :
     CX_BKQRH → OZI :=
   bkqrh_implies_ozi_from_finite_tests hw (finiteDiskTests_of_algebraic ht)
+
+/-- The arithmetic comparison closes the disk estimates without any
+hypotheses on zeta, prime phases or the critical line. -/
+theorem ozi_zeta_enclosures : ZetaEnclosures :=
+  zetaEnclosures_of_tests em12Estimate
+    (diskCoefficientTests_of_samples (sampleAccuracy_of_finite
+      (finiteDiskTests_of_algebraic algebraicDiskTests)))
+
+theorem bkqrh_implies_ozi_from_prime_weyl
+    (hw : PrimePolynomialWeyl) : CX_BKQRH → OZI :=
+  bkqrh_implies_ozi hw ozi_zeta_enclosures
+
+theorem bkqrh_implies_ozi_from_mangoldt
+    (hw : MangoldtPolynomialWeyl) : CX_BKQRH → OZI :=
+  bkqrh_implies_ozi_from_prime_weyl (primePolynomialWeyl_of_mangoldt hw)
 
 end BKQ

@@ -17,7 +17,16 @@ bkqrh_implies_ozi :
   PrimePolynomialWeyl → ZetaEnclosures → CX_BKQRH → OZI
 ```
 
-The two arguments before `CX_BKQRH` are outstanding proof obligations.
+This earlier reduction takes two arguments before `CX_BKQRH`.
+The [integer enclosure candidate](BKQRH_ODD_ZETA_IRRATIONALITY/Spine/DiskBoxCheck.lean)
+aims to supply `ZetaEnclosures` internally, leaving the following type.
+
+```lean
+bkqrh_implies_ozi_from_mangoldt :
+  MangoldtPolynomialWeyl → CX_BKQRH → OZI
+```
+
+This type still requires a proof of polynomial cancellation.
 The declaration `BKQRH_IMPLIES_OZI` names the goal. The package contains
 no proof yet of this goal with BKQRH as the sole premise.
 
@@ -153,6 +162,17 @@ complex disks with centers and error radii scaled by 10⁴⁰. All 26
 comparisons passed. The two maximum absolute errors were bounded by
 1365·10⁻¹² and 1036·10⁻¹². This script uses no transcendental functions.
 Its output does not discharge the Lean proof obligation.
+
+### Integer verification candidate
+
+The Lean source encloses each complex number by two signed integer
+coordinates and a radius at scale 10⁴⁰. Products pay for rounding of
+both coordinates and the radius. The check uses |x|+|y| to bound the
+norm of the integer center. The former Python check uses a tighter
+integer square-root estimate. For the Lean representation, an external
+recalculation bounds the two rows by 1930·10⁻¹² and 1456·10⁻¹².
+The Lean computation uses `decide +kernel` on all 13 paired comparisons.
+Only a matching native build can establish that this proof succeeds.
 
 ## Native source configuration
 
