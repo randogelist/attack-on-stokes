@@ -55,9 +55,9 @@ theorem eqOn_of_equal_realPart
         (fun y : ℂ => Complex.exp (h y)) := by
       filter_upwards [ho.mem_nhds hz] with y hy
       exact (hexp hy).symm
-    have hdexp := ((hh.differentiableAt (ho.mem_nhds hz)).hasDerivAt.cexp)
-      .congr_of_eventuallyEq hev
-    have hz0 := hdexp.unique (hasDerivAt_const z (Complex.exp (h c)))
+    have hdexp := (hh.differentiableAt (ho.mem_nhds hz)).hasDerivAt.cexp
+    have hdconst := hdexp.congr_of_eventuallyEq hev
+    have hz0 := hdconst.unique (hasDerivAt_const z (Complex.exp (h c)))
     change deriv h z = 0
     exact (mul_eq_zero.mp hz0).resolve_left (Complex.exp_ne_zero _)
   have hc0 : h c = 0 := sub_eq_zero.mpr hfg
@@ -132,7 +132,7 @@ theorem weightedCenteredTerm_norm_le
     calc
       _ = ‖((2 : ℂ) - s) + (s - ρ)‖ := by congr 1; ring
       _ ≤ ‖(2 : ℂ) - s‖ + ‖s - ρ‖ := norm_add_le _ _
-      _ ≤ A + ‖s - ρ‖ := add_le_add_right hA _
+      _ ≤ A + ‖s - ρ‖ := add_le_add hA le_rfl
       _ ≤ _ := by linarith [hA']
   have he : (s - ρ)⁻¹ - ((2 : ℂ) - ρ)⁻¹ =
       ((2 : ℂ) - s) / ((s - ρ) * ((2 : ℂ) - ρ)) := by
@@ -186,8 +186,8 @@ private theorem weightedCenteredTerm_differentiableAt
     differentiableAt_id.sub (differentiableAt_const (criticalPoint t))
   have hi : DifferentiableAt ℂ (fun z : ℂ => (z - criticalPoint t)⁻¹) s :=
     hsub.inv hn
-  exact ((hi.sub (differentiableAt_const (((2 : ℂ) - criticalPoint t)⁻¹)))
-    .const_mul (w t : ℂ))
+  have hdiff := hi.sub (differentiableAt_const (((2 : ℂ) - criticalPoint t)⁻¹))
+  exact hdiff.const_mul (w t : ℂ)
 
 /-- Normal convergence on every smaller ball in the right half-plane,
 derived only from the positive reference sum. -/
@@ -215,7 +215,7 @@ theorem weightedCenteredSeries_differentiableOn
       _ ≤ ‖(2 : ℂ) - s‖ + ‖s - z‖ := norm_add_le _ _
       _ ≤ _ := by
         rw [norm_sub_rev s z]
-        exact add_le_add_left hdist.le _
+        exact add_le_add le_rfl hdist.le
   have hlocal : DifferentiableOn ℂ (weightedCenteredSeries w) (ball s δ) := by
     apply Complex.differentiableOn_tsum_of_summable_norm
       (u := fun t => ((2 / 3 : ℝ) * A * (1 + A / δ)) * weightedPoissonTerm w 2 t)
@@ -269,7 +269,8 @@ theorem centeredResponse_hasSum_of_poisson
       (hD.sub (differentiable_const _).differentiableOn) hR h2
       (by rw [sub_self, hz]) hre
   intro s hs
-  rw [hEq hs]
+  have hsEq : D s - D 2 = weightedCenteredSeries w s := hEq hs
+  rw [hsEq]
   exact hsum s hs
 
 /-- Push forward the occurrence-indexed Poisson sum along the spectral
@@ -297,7 +298,7 @@ def actualCompletedResponse {q : ℕ} [NeZero q]
 
 def actualPoissonWeight {q : ℕ} [NeZero q]
     (χ : DirichletCharacter ℂ q) (t : ℝ) : ℝ :=
-  multiplicity χ t
+  LanglandsAssembly.AHVRPNTSharpCutoff.multiplicity χ t
 
 /-- Exact source interface for the real AHVR occurrence law and its
 analytic zero multiplicities. Both are proved in the historical donor
@@ -315,7 +316,7 @@ theorem actualMultiplicityPoisson_of_occurrenceFibers
     (hP : ∀ τ a : ℝ, 0 < a →
       HasSum (fun i => a / ((τ - γ i) ^ 2 + a ^ 2))
         (actualCompletedResponse χ (point a τ)).re)
-    (hcount : ∀ t, (multiplicity χ t : ℝ) =
+    (hcount : ∀ t, (LanglandsAssembly.AHVRPNTSharpCutoff.multiplicity χ t : ℝ) =
       ∑' i : ι, if γ i = t then (1 : ℝ) else 0) :
     ActualMultiplicityPoisson χ := by
   intro s hs
@@ -341,7 +342,7 @@ theorem completedResponse_centered_of_actualPoisson
     (hnz : ∀ s ∈ rightDomain, completion χ s ≠ 0)
     (hP : ActualMultiplicityPoisson χ) :
     ∀ s ∈ rightDomain,
-      HasSum (fun t : ℝ => (multiplicity χ t : ℂ) *
+      HasSum (fun t : ℝ => (LanglandsAssembly.AHVRPNTSharpCutoff.multiplicity χ t : ℂ) *
         ((s - criticalPoint t)⁻¹ - ((2 : ℂ) - criticalPoint t)⁻¹))
         (actualCompletedResponse χ s - actualCompletedResponse χ 2) := by
   have hd : DifferentiableOn ℂ (actualCompletedResponse χ) rightDomain := by
@@ -351,7 +352,9 @@ theorem completedResponse_centered_of_actualPoisson
   intro s hs
   have h := centeredResponse_hasSum_of_poisson (actualCompletedResponse χ)
     (actualPoissonWeight χ) (fun t => Nat.cast_nonneg _) hd hP s hs
-  simpa only [weightedCenteredTerm, actualPoissonWeight, Complex.ofReal_natCast] using h
+  refine h.congr_fun ?_
+  intro t
+  simp only [weightedCenteredTerm, actualPoissonWeight, Complex.ofReal_natCast]
 
 #check eqOn_of_equal_realPart
 #print axioms eqOn_of_equal_realPart

@@ -179,7 +179,7 @@ theorem actualResponse_scaled_tendsto_of_witness
     {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q}
     {ι : Type} {γ : ι → ℝ} (w : AHVR.CharacterWitness χ ι γ) (t : ℝ) :
     Tendsto (fun a : ℝ => a * (actualCompletedResponse χ (point a t)).re)
-      (𝓝[>] 0) (𝓝 (multiplicity χ t : ℝ)) := by
+      (𝓝[>] 0) (𝓝 (LanglandsAssembly.AHVRPNTSharpCutoff.multiplicity χ t : ℝ)) := by
   let z := criticalPoint t
   have hc : Continuous (fun a : ℝ => z + (a : ℂ)) :=
     continuous_const.add Complex.continuous_ofReal
@@ -196,7 +196,7 @@ theorem actualResponse_scaled_tendsto_of_witness
     (completion_order_finite_of_witness w z)).comp hpath
   have hre := (Complex.continuous_re.tendsto _).comp hh
   simpa [Function.comp_def, z, point_eq_criticalPoint_add, actualCompletedResponse, logDeriv_apply,
-    multiplicity, Complex.mul_re] using hre
+    LanglandsAssembly.AHVRPNTSharpCutoff.multiplicity, Complex.mul_re] using hre
 
 
 theorem poisson_fiber_tendsto_of_witness
@@ -247,7 +247,7 @@ theorem poisson_fiber_tendsto_of_witness
 theorem actual_multiplicity_eq_fiber_of_witness {q : ℕ} [NeZero q]
     {χ : DirichletCharacter ℂ q} {ι : Type} {γ : ι → ℝ}
     (w : AHVR.CharacterWitness χ ι γ) (t : ℝ) :
-    (multiplicity χ t : ℝ) = ∑' i, if γ i = t then (1 : ℝ) else 0 :=
+    (LanglandsAssembly.AHVRPNTSharpCutoff.multiplicity χ t : ℝ) = ∑' i, if γ i = t then (1 : ℝ) else 0 :=
   tendsto_nhds_unique (actualResponse_scaled_tendsto_of_witness w t)
     (poisson_fiber_tendsto_of_witness w (occurrencePoisson_of_witness w) t)
 
@@ -270,7 +270,7 @@ theorem completedResponse_centered_of_fullAHVR
     (hA : AHVR.ArithmeticHilbertVectorResolvent)
     {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (hp : χ.IsPrimitive) :
     ∀ s ∈ rightDomain,
-      HasSum (fun t : ℝ => (multiplicity χ t : ℂ) *
+      HasSum (fun t : ℝ => (LanglandsAssembly.AHVRPNTSharpCutoff.multiplicity χ t : ℂ) *
         ((s - criticalPoint t)⁻¹ - ((2 : ℂ) - criticalPoint t)⁻¹))
         (actualCompletedResponse χ s - actualCompletedResponse χ 2) :=
   completedResponse_centered_of_actualPoisson χ

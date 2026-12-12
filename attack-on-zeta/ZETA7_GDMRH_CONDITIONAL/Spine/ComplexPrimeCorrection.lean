@@ -396,7 +396,7 @@ theorem cpCorrection_norm_le {L q : ℕ} [NeZero L] [NeZero q] [Fact q.Prime]
   rw [tsum_mul_left, (cpNonprimeWeight_summable δ hδ).tsum_add hf,
     he, cpCorrectionBound]
   apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
-  apply add_le_add_left
+  apply add_le_add le_rfl
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast hn) (by positivity)
 
 private theorem cp_LSeries_norm_bound {c : ℕ → ℂ} {M : ℝ}

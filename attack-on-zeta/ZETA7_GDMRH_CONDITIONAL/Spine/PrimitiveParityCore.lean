@@ -72,9 +72,11 @@ theorem kingsJoined_conductor_one_iff {L q : ℕ} [NeZero L] [NeZero q]
     (η : DirichletCharacter ℂ L) (ψ : DirichletCharacter ℂ q)
     (hc : L.Coprime q) :
     (kingsJoinedCharacter η ψ).conductor = 1 ↔ η = 1 ∧ ψ = 1 := by
-  rw [kingsJoined_conductor η ψ hc, Nat.mul_eq_one,
-    ← DirichletCharacter.eq_one_iff_conductor_eq_one η,
-    ← DirichletCharacter.eq_one_iff_conductor_eq_one ψ]
+  have hη : η = 1 ↔ η.conductor = 1 :=
+    DirichletCharacter.eq_one_iff_conductor_eq_one
+  have hψ : ψ = 1 ↔ ψ.conductor = 1 :=
+    DirichletCharacter.eq_one_iff_conductor_eq_one
+  rw [kingsJoined_conductor η ψ hc, Nat.mul_eq_one, ← hη, ← hψ]
 
 theorem weightedPrincipalCoefficient {L q : ℕ} [NeZero L] [NeZero q]
     (hc : L.Coprime q) (a : ZMod q) :

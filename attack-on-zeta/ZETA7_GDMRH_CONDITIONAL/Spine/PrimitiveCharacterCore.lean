@@ -29,8 +29,11 @@ theorem conductor_product_of_coprime {m : ℕ}
       DirichletCharacter.conductor_inv] at hl
     have hr := DirichletCharacter.conductor_mul_dvd_lcm_conductor
         (χ * θ) χ⁻¹
-    rw [show (χ * θ) * χ⁻¹ = θ by group,
-      DirichletCharacter.conductor_inv] at hr
+    have hcancel : (χ * θ) * χ⁻¹ = θ := by
+      calc
+        (χ * θ) * χ⁻¹ = (θ * χ) * χ⁻¹ := by rw [mul_comm χ θ]
+        _ = θ := by simp [mul_assoc]
+    rw [hcancel, DirichletCharacter.conductor_inv] at hr
     exact hc.mul_dvd_of_dvd_of_dvd
       (hc.dvd_of_dvd_mul_right (hl.trans (Nat.lcm_dvd_mul _ _)))
       (hc.symm.dvd_of_dvd_mul_right (hr.trans (Nat.lcm_dvd_mul _ _)))
@@ -190,7 +193,9 @@ private theorem prime_primitive_nonprincipal_eval_zero {q : ℕ} [NeZero q]
     ψ.primitiveCharacter (n : ZMod ψ.conductor) = 0 := by
   have hc : ψ.conductor = q := by
     rcases (Nat.dvd_prime hp).mp ψ.conductor_dvd_level with h | h
-    · exact (hψ ((DirichletCharacter.eq_one_iff_conductor_eq_one ψ).mpr h)).elim
+    · have hp1 : ψ = 1 ↔ ψ.conductor = 1 :=
+        DirichletCharacter.eq_one_iff_conductor_eq_one
+      exact (hψ (hp1.mpr h)).elim
     · exact h
   apply ψ.primitiveCharacter.map_nonunit
   rw [ZMod.isUnit_iff_coprime, hc, Nat.coprime_comm,

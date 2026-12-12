@@ -532,5 +532,41 @@ historical requests with unresolved terminal receipts. No state polling.
 A native work pass and matching axiom audits are required before any
 formal closure signal; final certification remains separate.
 
+
+15. NATIVE r12 RESULT AND REPAIR
+
+r12 NATIVE RECEIPT / r13 DIAGNOSTIC REPAIR
+-----------------------------------------
+Request zeta7-gdmrh-cp-20261212-e01-r12
+Source 6a7eb2c72a745e39f9c3047bc077e570a58314cc
+Publication acknowledgment 1a0492daeb7498419658cbd1f6b4700679fa0b9e
+Worker leaner-e-01, run 48940033228, attempt 1
+Target +ZETA7_GDMRH_CONDITIONAL.GDMRHCP:leanArts
+FINISHED exit_code=1, phase=build, 2026-12-12T06:11:06.522601+00:00.
+Evidence: operator-supplied native diagnostic record.
+AHVRLiteral Built (18s), linter warnings only. This is a module
+build, not an executed root axiom audit or a verified GDMRHCP.
+PrimitiveCharacterCore errors at 32:8, 193:18:
+ explicit commutative cancellation, and typed conductor-one iff
+ (the character is an implicit parameter in the installed interface).
+PoissonCentered errors at 58:18, 135:25, 189:9, 218:8, 272:6,
+318:20, 354:2:
+ separate field-notation applications to avoid parsing a line-leading
+ dot as an argument; replace reversed add_le_add_left/right usage
+ by explicit add_le_add; beta-reduce EqOn conclusion with a typed
+ local equality; fully qualify actual analytic multiplicity;
+ replace a failed higher-order simp under HasSum by its pointwise
+ congr_fun with the actual cast equality.
+The error-recovery sorryAx readouts are NOT successful axiom audits.
+Downstream prophylactic source repairs: qualify multiplicity in
+AHVRPoisson; use typed conductor-one iff in PrimitiveParityCore;
+explicit add_le_add in ComplexPrimeCorrection. These three downstream
+edits follow the observed failure patterns, not separate native errors.
+No root statement change, new CX, or modification to AHVRLiteral.
+No cache reset, local Lean, provider pin change or CI state polling.
+r13 is a fresh corrected-source work check of the same target on
+the same operator-assigned native Worker 1. This note does not assert
+that r13 has been submitted, picked up, or passed.
+
 Remaining WX endpoints: 0
 A-Tierability ready
