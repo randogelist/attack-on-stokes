@@ -2,10 +2,10 @@
 
 Lean 4.33.0, 12 December 2026.
 
-**Native work check passed for the disk proof and the reduction.**
-[Leaner-03 result for fe34c299](https://github.com/randogelist/test/actions/runs/48986417378/job/150670892232)
-finished with exit 0. [Source for that check](https://github.com/randogelist/attack-on-stokes/tree/fe34c299cd0cb36bc30423f23a92ae9962f34540/BKQRH_OZI).
-This receipt covers the named revision. It is not final certification.
+**Native work check passed through Vaughan’s identity and the short sum.**
+[Leaner-03 finished with exit 0](https://github.com/randogelist/test/actions/runs/48987327733/job/150673782571)
+for [the source at 4ea98de8](https://github.com/randogelist/attack-on-stokes/tree/4ea98de8f56e5bc14836e00b89f95ce2c3adb25a/BKQRH_OZI).
+The open step is polynomial cancellation over primes. This is a work check only.
 
 ## Forward target
 
@@ -210,6 +210,12 @@ factor exp(2πiQ(mn))/X.
 Here τ(m) is the number of positive divisors of m. The Type I estimate
 is required for the difference of the first two sums. These coefficient
 bounds do not by themselves imply either limit.
+
+The [arithmetic check](scripts/check_vaughan.py) verifies the pointwise
+identity and coefficient bounds for 1 ≤ n ≤ 200, 14 choices of U and 12
+choices of V. These 33,600 cases include zero cutoffs and cutoffs larger
+than every index. Exponentiating converts every logarithmic comparison
+into an exact calculation with positive integers.
 
 ## Native source configuration
 
