@@ -1,6 +1,8 @@
 import OddZeta.Uniform10r3.Spine.Poles
+import OddZeta.Uniform10r3.Spine.Rank
 import OddZeta.Uniform10r3.Spine.ClassBounds
-import OddZeta.Uniform10r3.Spine.Fourier
+import OddZeta.Uniform10r3.Spine.Vandermonde
+import OddZeta.Uniform10r3.Spine.Pearson
 
 /-!
 The uniform target and its reduction to explicit statements about the concrete
@@ -29,6 +31,10 @@ theorem expansion_of_poles (r : ℕ)
 /-- Paper pp. 9-10. A cofinal sequence suffices here. -/
 def Nonvanishing (r : ℕ) : Prop :=
   ∃ᶠ t : ℕ in atTop, ∃ I J : Pick r t, delta r t I J ≠ 0
+
+theorem nonvanishing_of_rank (r : ℕ)
+    (h : ∃ᶠ t : ℕ in atTop, size r t ≤ (hankel r t).rank) : Nonvanishing r :=
+  h.mono (fun t ht => pick_of_rank r t ht)
 
 /-- Paper pp. 3-4. The index sets may vary with the scale. -/
 def UpperEstimate (r : ℕ) : Prop :=
@@ -78,10 +84,28 @@ theorem target_of_estimates
       (upper r hr h3) (lower r hr h3)
   exact ⟨s, ho, hl, hu, OddZeta.riemannZeta_ne_ratCast_of_irrational (by omega) hi⟩
 
+/-- A more concrete entry point. The first two inputs refer to the un-summed
+pole identity and the rank of the full moment matrix respectively. -/
+theorem target_of_poles_and_rank
+    (poles : ∀ r : ℕ, Odd r → 3 ≤ r →
+      ∀ᶠ t : ℕ in atTop, ∀ e ≤ 2 * halfDegree r t, PoleIdentity r t e)
+    (rank : ∀ r : ℕ, Odd r → 3 ≤ r →
+      ∃ᶠ t : ℕ in atTop, size r t ≤ (hankel r t).rank)
+    (upper : ∀ r : ℕ, Odd r → 3 ≤ r → UpperEstimate r)
+    (lower : ∀ r : ℕ, Odd r → 3 ≤ r → LowerEstimate r) : Target :=
+  target_of_estimates
+    (fun r hr h3 => expansion_of_poles r (poles r hr h3))
+    (fun r hr h3 => nonvanishing_of_rank r (rank r hr h3))
+    upper lower
+
+#print axioms UniformOddZeta.target_of_poles_and_rank
 #print axioms UniformOddZeta.uniform_gap
 #print axioms UniformOddZeta.rational_minor
 #print axioms UniformOddZeta.expansion_of_poles
 #print axioms UniformOddZeta.class_variance
+#print axioms UniformOddZeta.pearson_finite
+#print axioms UniformOddZeta.Fourier.finite_series_bound
+#print axioms UniformOddZeta.exists_nonzero_minor
 #print axioms UniformOddZeta.Fourier.finite_weight_bound
 #print axioms UniformOddZeta.target_of_estimates
 #check UniformOddZeta.target_of_estimates

@@ -41,8 +41,10 @@ theorem shifted_classes (s bad : Finset ι) (m L cost : ι → ℝ) (r K : ℝ)
         linarith only [hb i hi, sq_nonneg (m i - r * (L i - 1) / 2)]
       _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg hbad fun i hi hn =>
         add_nonneg (hg i hi hn) (mul_nonneg hr (hm i hi))
-  rw [Finset.sum_add_distrib, ← Finset.mul_sum, hK] at h
-  exact sub_le_iff_le_add.mpr h
+  rw [Finset.sum_add_distrib] at h
+  apply sub_le_iff_le_add.mpr
+  rw [← hK, Finset.mul_sum]
+  exact h
 
 end
 

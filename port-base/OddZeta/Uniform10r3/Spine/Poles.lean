@@ -17,7 +17,8 @@ theorem tail_sum (s p : ℕ) (hs : 1 < s) :
       (OddZeta.zetaR s - (harmonic s p : ℝ)) := by
   have ha : Summable (reciprocal s) := by
     have hh := (summable_nat_add_iff 1).mpr (Real.summable_one_div_nat_pow.mpr hs)
-    simpa [reciprocal, Nat.cast_add] using hh
+    change Summable (fun m : ℕ => 1 / ((m : ℝ) + 1) ^ s)
+    simpa only [Nat.cast_add, Nat.cast_one] using hh
   have hb : (harmonic s p : ℝ) = ∑ m ∈ Finset.range p, reciprocal s m := by
     simp [harmonic, reciprocal]
   rw [hasSum_nat_add_iff p, hb, sub_add_cancel]
