@@ -35,6 +35,28 @@ same repository. The pins are Lean 4.33.0 and Mathlib
 `db584cd6d46c92f209a44c0f1c829460d327499d`. The builds reported local
 changes in the cached dependency checkouts. Final certification is outstanding.
 
+## Additional native targets
+
+[CertifiedInputs](BKQR_CERTIFICATE/CertifiedInputs.lean) uses the project
+predicate `BKQ.PrimeBKQRH` directly. The final declaration consumes the
+prime polynomial theorem, an Euler–Maclaurin error bound and the accuracy
+of the 26 Taylor centers. The [proof outline](BKQRH.md) explains why these
+are distinct from the critical-line conjecture. The [adaptive examples](witness/adaptive.py)
+and [disk comparisons](witness/disk_samples.py) concern separate finite calculations.
+
+| Target | Source | Job |
+|---|---|---|
+| Native | [c0f07fbb10](https://github.com/randogelist/attack-on-stokes/commit/c0f07fbb107281a228fcae7b381926800c4846bf) | [Leaner 02](https://github.com/randogelist/test/actions/runs/48982507978/job/150658469231) |
+| DiskSamples | [2dcc2d33b2](https://github.com/randogelist/attack-on-stokes/commit/2dcc2d33b2706510c36303cd96edbd105c7227a3) | [Leaner 08](https://github.com/randogelist/test/actions/runs/48982837328/job/150659549085) |
+| CertifiedInputs | [dbff74a000](https://github.com/randogelist/attack-on-stokes/commit/dbff74a00033514659e9a8eed5e0dc5ca6e5c0dc) | [Leaner 02](https://github.com/randogelist/test/actions/runs/48983017470/job/150660093057) |
+
+These job links identify the exact requests. Only matching terminal results
+can establish native work passes. Earlier Euler–Maclaurin attempts
+[a30934927e](https://github.com/randogelist/test/actions/runs/48982370831/job/150658052169)
+and [467ba12831](https://github.com/randogelist/test/actions/runs/48982608462/job/150658800512)
+stopped at the shifted chain rule. The subsequent source specifies both
+functions in the composition explicitly.
+
 ## Earlier fixed-cutoff work
 
 **Native work checks for Lean 4.33.0** · 12 December 2026
