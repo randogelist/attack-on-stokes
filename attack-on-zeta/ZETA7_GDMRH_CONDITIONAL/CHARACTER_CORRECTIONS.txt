@@ -1,0 +1,69 @@
+ZETA7_GDMRH_CONDITIONAL — UNIFORM PRIMITIVE CHARACTER AGGREGATION
+================================================================
+M2c. Unconditional arithmetic and real-axis Euler majorants.
+Source candidate only; no native receipt in this revision.
+
+1. For characters X,Y of a common level, Mathlib gives
+ cXY | lcm(cX,cY).
+Apply this also to XY,Y^(-1) and XY,X^(-1), and use conductor
+invariance under inversion. Then cX|cXY*cY and cY|cXY*cX.
+Coprimality yields cX*cY|cXY, proving cXY=cX*cY.
+Changing levels to L*q preserves conductors. Since gcd(L,q)=1,
+ cond(eta*psi)=cond(eta)*cond(psi).
+Lift the product of their primitive inducers from this product
+conductor to L*q. By changeLevel_trans and changeLevel_primitiveCharacter
+the lift equals the joined character. The product at the product
+conductor is primitive. Hence for EVERY natural n,
+ (eta*psi)^*(n)=eta^*(n) psi^*(n).
+The nonunit case is zero on both sides.
+
+2. Every character value has modulus <=1 and every additive
+phase has modulus 1. Thus |b_psi|<=1, including |r|<=1.
+For q prime, nonprincipal psi has conductor q.
+If q does not divide n, primitive induction preserves values,
+and verified Gauss inversion gives sum_psi b_psi psi^*(n)=e_q(aQ_3(n)).
+If q divides n, all nonprincipal psi^*(n)=0; the principal
+inducer at conductor 1 takes value 1. The sum is r=b_1.
+Therefore the literal aggregate G(n) obeys
+ G(n)=sum_(eta,psi) b_psi (eta*psi)^*(n)
+     =(sum_eta eta^*(n)) *
+       (if q|n then r else e_q(aQ_3(n))).
+There are exactly phi(L) eta characters, and hence
+ |G(n)| <= phi(L)
+for every natural n, uniformly in q,a. No sqrt(q) cost remains.
+
+3. Exact target for the local Euler aggregation.
+Mathlib LFunction_changeLevel gives
+ L_m(s,chi)=L(s,chi^*) prod_(p|m)(1-chi^*(p)p^(-s)), m=Lq.
+The factors at p|cond(chi) are automatically 1, since chi^*(p)=0.
+There is no need to filter by the conductor at each prime.
+For real sigma>1 the weighted logarithmic derivative correction
+of the omitted-factor product is exactly the literal series
+ I_j(sigma)=sum_(p|Lq) sum_(v>=1) log(p) p^(-v*sigma) G(p^v).
+The source defines and bounds this series; its analytic
+identification with the derivative still requires Lean proof.
+For sigma>=1 set r_p=p^(-sigma)<=1/p<=1/2.
+log(p)*r_p<=1, so each term is bounded by phi(L)*(1/2)^(v-1).
+The whole block has norm <=2*phi(L).
+There are at most card(primeFactors(L))+1 distinct primes.
+Thus |I_j(sigma)|<=2*phi(L)*(card(primeFactors(L))+1).
+The centered correction at 2 has norm at most twice this.
+The sharper bound log(p)/(p-1) is unnecessary.
+
+4. Evidence and remaining work.
+CharacterCorrections.lean is an independent source candidate
+with its own endpoint axiom readouts, importing r7-verified modules.
+It is not yet kernel checked. The derivative identity for the omitted
+Euler factors, parity-weighted gamma cancellation, exact mixed von
+Mangoldt LSeries identity, actual AHVR Poisson/multiplicity supply,
+and final composition remain outstanding. No new CX.
+The selected four-input theorem is unchanged.
+r10, source ac01cb5d1469ef18063620811f469603915532eb,
+request zeta7-gdmrh-real-axis-20261212-e01-r10, remains SUBMITTED
+with native observation UNKNOWN. No additional compiler request.
+The initial non-force publication conflicted with concurrent main
+updates. This candidate uses the refreshed main revision with exact
+unchanged GaussDirection, CenteredComparison, lakefile and scope
+readbacks, preserving the concurrent KGRH dossier changes.
+No workflow pin adoption, local Lean, hashing, state polling,
+cache changes, certification or evidence promotion.

@@ -355,3 +355,19 @@ outstanding. These are theorem obligations, not new final premises.
 r10 is still SUBMITTED with native state UNKNOWN. No additional
 request is submitted on Worker 1 while its pending receipt is missing.
 No kernel pass, certification or evidence promotion is claimed.
+
+M2c SOURCE CANDIDATE — uniform primitive-character aggregation
+--------------------------------------------------------------
+Added Spine/CharacterCorrections.lean and CHARACTER_CORRECTIONS.txt.
+Independent of r10 and PoissonCentered. The finite arithmetic source
+constructs coprime conductor product, actual primitive evaluation at
+every natural n, and exact weighted aggregation with the exceptional
+q-divisible principal coefficient retained. It supplies |G(n)|<=phi(L)
+and a uniform bound for the literal omitted Euler-prime series.
+The analytic LFunction log-derivative comparison itself, gamma parity,
+actual AHVR integration and final composition remain outstanding.
+All earlier Lean files and the public root are unchanged.
+No new request on the pending worker; r10 is still SUBMITTED with
+native observation UNKNOWN. No new assumptions or proof promotion.
+Concurrent main changes were preserved by a refreshed non-force
+publication; the relevant source inputs were compared byte for byte.
