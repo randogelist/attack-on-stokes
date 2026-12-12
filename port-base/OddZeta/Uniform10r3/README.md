@@ -44,24 +44,35 @@ theorem in the parent package provides no witness in the smaller set by itself.
   has a characteristic polynomial of degree deg P = 2s. Division by that
   polynomial extends the tests to all degrees, including when s is zero.
   FiniteSolution retains only the initial r + width r moments.
+- Agreement, MatchSpan and Transport encode matching on polynomials of
+  degree at most twice that number, using limits of partial sums.
+  Lift and RaiseAll allow the equal tuple and the seed tuple to be compared
+  through the all-M tuple. SeedMultiplicity, SeedZero and SeedBoundary
+  compare the value of the separating polynomial in the two functionals.
+  SeedExclude and PearsonRank assemble the rank argument from these files.
 - Fourier and Vandermonde give finite pair estimates and complete the four
   squares. ClassBounds handles the finite variance bound and the shifted class
   cost with total size fixed.
 
 ## Remaining mathematical inputs
 
-The three hypotheses of target_of_rank_and_rates have distinct tasks.
+The original criterion target_of_rank_and_rates has three premises. The new
+source attempts to discharge the first one in PearsonRank. Always consult a
+matching native build result to determine which declarations have passed.
 
 1. For every allowed r, prove the rank lower bound cofinally in t for the actual
-   derivative moment matrix. The criterion target_of_no_finite_solution_and_rates
-   reduces this to ruling out FiniteSolution cofinally. The transport through
-   unequal endpoints and the seed contradiction are still open in Lean.
+   derivative moment matrix. The declaration pearson_rank addresses this for
+   M > r, using the transport and seed argument of the draft.
 2. Prove UpperEstimate for the same selected minors. This includes the determinant
    expansion, uniform complex estimates and the passage from regularized
-   logarithms to an eventual estimate.
+   logarithms to an eventual estimate. Truncation and FiniteUpper reduce
+   this to a bound before taking the infinite sums.
 3. Prove LowerEstimate under simultaneous rationality. This includes prime
    valuations at the shifted poles and the asymptotic prime sums. The
-   fixed-denominator version is sufficient.
+   fixed-denominator version is sufficient. LocalMinor and ClassMinor
+   convert entry orders into determinant orders for a single residue class.
+   The local Laurent coefficient estimates, the sum of classes and the
+   asymptotic comparison are separate tasks.
 
 The criterion only needs cofinal rank and eventual bounds. A successful build
 of a theorem containing those hypotheses does not discharge them. No RH or

@@ -72,7 +72,9 @@ theorem seed_excluded (r t : ℕ) (hr : Odd r) (h3 : 3 ≤ r) (hm : r < M t) :
     have hr' : R.eval x = x ^ (2*width r) := by simp [R]
     rw [tested, Polynomial.eval_mul, Polynomial.eval_mul, hv', hr', ← mul_sub, ← mul_assoc,
       seed_G_eq r t x hx]
-    linear_combination -(seedT_difference r (M t) hr h3 x hx)
+    have hu := seedT_difference r (M t) hr h3 x hx
+    simp only [div_eq_mul_inv] at hu ⊢
+    linear_combination -hu
   have hc := partialTest_shift r t _ _ (seedT_smooth r (M t) (r-1)) hdiff (seedT_decay r t hm)
   exact seedT_ne r (M t) h3 (neg_eq_zero.mp (tendsto_nhds_unique hc ht))
 

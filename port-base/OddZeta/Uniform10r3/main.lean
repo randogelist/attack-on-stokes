@@ -1,3 +1,5 @@
+import OddZeta.Uniform10r3.Spine.ClassMinor
+import OddZeta.Uniform10r3.Spine.FiniteUpper
 import OddZeta.Uniform10r3.Spine.PearsonRank
 import OddZeta.Uniform10r3.Spine.MatchSpan
 import OddZeta.Uniform10r3.Spine.RaiseAll
@@ -251,6 +253,18 @@ theorem target_of_upper_and_primes
   target_of_rates upper fun r hr h3 =>
     lower_of_cleared r hr h3 (cleared_of_prime_estimates r (primes r hr h3))
 
+/-- The upper estimate can be established solely for finite truncations. -/
+theorem target_of_finite_bounds
+    (upper : ∀ r : ℕ, Odd r → 3 ≤ r → FiniteUpper r)
+    (primes : ∀ r : ℕ, Odd r → 3 ≤ r → PrimeEstimates r) : Target :=
+  target_of_upper_and_primes (fun r hr h3 => finite_upper_limit r hr h3 (upper r hr h3)) primes
+
+#print axioms UniformOddZeta.trunc_bound
+#print axioms UniformOddZeta.finite_upper_limit
+#print axioms UniformOddZeta.minor_order
+#print axioms UniformOddZeta.class_minor
+#print axioms UniformOddZeta.target_of_finite_bounds
+#check UniformOddZeta.target_of_finite_bounds
 #print axioms UniformOddZeta.seed_orders
 #print axioms UniformOddZeta.seed_zero
 #print axioms UniformOddZeta.seed_excluded
