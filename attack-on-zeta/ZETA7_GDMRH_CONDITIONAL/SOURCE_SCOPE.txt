@@ -430,3 +430,20 @@ throughout Re(s)>1/2 and uniformly bounded on the closed disk. Exact
 agreement, anchor summability and finite primitive LSeries aggregation
 have source-level proof bodies. This cut is uncompiled. No new CX,
 compilation, worker request or evidence promotion.
+
+LEANX PREPARATION — full-disk comparison and exact root
+------------------------------------------------------
+Added Spine/FullDiskComparison.lean and GDMRHCP.lean.
+The full complex compact gamma estimate, actual centered primitive
+response, finite weighted principal term, explicit H and all three
+GDMRHAnalyticComparisonSeven fields have candidate Lean proof bodies.
+The exact root takes only AHVR.ArithmeticHilbertVectorResolvent and
+returns the original GDMRHComparisonProviderSeven. The GDMRH localL2
+field is not used in the provider construction.
+All BX-01 through BX-08 are now represented by source-level proof bodies.
+No kernel or elaboration check is claimed. The root includes explicit
+future #check/#print axioms readouts; these are source text, not audits
+that have already executed. No new request, no Lean/Lake invocation.
+Previously submitted r10/r11 and verified r7 evidence retain exact scope.
+No global conjectural axiom declarations or intentional proof holes
+are added by this cut. Formal AX status must await native verification.

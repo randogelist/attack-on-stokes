@@ -443,5 +443,34 @@ WX: none in this active conditional paper target.
 No independent GDMRH derivation, raw GDMRH encoding equivalence,
 unconditional AHVR proof or macro certification is included here.
 
+
+12. LEANX SOURCE CONSTRUCTION (operator: write Lean, do not compile)
+-------------------------------------------------------------------
+All eight BX endpoints now have source-level Lean candidate bodies:
+ BX-01: Spine/AHVRLiteral.lean, Spine/AHVRPoisson.lean
+ BX-02: Spine/AHVRPoisson.lean
+ BX-03: Spine/PoissonCentered.lean, Spine/AHVRPoisson.lean
+ BX-04: Spine/CharacterCorrections.lean
+ BX-05: Spine/PrimitiveEulerResponse.lean, Spine/PrimitiveParity.lean,
+        Spine/FullDiskComparison.lean
+ BX-06: Spine/ComplexPrimeCorrection.lean
+ BX-07: Spine/FullDiskComparison.lean
+ BX-08: GDMRHCP.lean
+The full historical CharacterWitness definition has been extracted with
+all seven fields; the sole completion reference change is the identical
+SharpCutoff principal xi. Its candidate equality theorem is included.
+The root theorem Zeta7GDMRH.GDMRHCP_of_fullAHVR is now written:
+ (hA : AHVR.ArithmeticHilbertVectorResolvent) :
+   Zeta7GDMRH.GDMRHComparisonProviderSeven.
+The source is intentionally uncompiled at the user's request. It uses
+real donor definitions rather than an uninterpreted FULL_AHVR symbol.
+No new axiom or intentional proof hole is part of the source.
+LeanX here means source preparation, not verified AX. The full import
+and elaboration/kernel correctness are untested. Existing candidate
+modules are not retroactively made verified. No change to the original
+four-input macro theorem. No new CI request or execution, no polling,
+no pin adoption. Future authorized native checks must verify all
+dependencies and exact axiom readouts before evidence promotion.
+
 Remaining WX endpoints: 0
 A-Tierability ready
