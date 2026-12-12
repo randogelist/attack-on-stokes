@@ -59,7 +59,7 @@ private theorem inner_sum (k : ℕ) {s : ℂ} (hs : 2 < s.re) :
       simp only [rowTerm, evaluatedRows, if_pos hk, Complex.ofReal_div,
         Complex.ofReal_add, Complex.ofReal_one, Complex.ofReal_natCast]
       rw [Complex.cpow_sub 1 s hx, Complex.cpow_one]
-      field_simp <;> ring
+      field_simp
     rw [hrow, rowValue, if_pos hk]
     exact shifted_zeta_sum (by linarith)
   · have hrow : rowTerm evaluatedRows s k =

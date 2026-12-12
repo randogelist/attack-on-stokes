@@ -52,7 +52,8 @@ private theorem column_sum (m : ℕ) : HasSum (weightTerm m) (column m) := by
   have heq : r ^ 3 * (1 - r ^ 2)⁻¹ = column m := by
     rw [← div_eq_mul_inv, div_eq_iff (sub_ne_zero.mpr (ne_of_gt hr))]
     simp only [column, boundary, r, Nat.cast_add, Nat.cast_one]
-    field_simp <;> ring
+    field_simp
+    ring
   rw [hterm, ← heq]
   exact (hasSum_geometric_of_lt_one (sq_nonneg r) hr).mul_left (r ^ 3)
 

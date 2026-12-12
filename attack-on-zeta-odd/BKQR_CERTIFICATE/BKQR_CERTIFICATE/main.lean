@@ -1,12 +1,22 @@
+import BKQR_CERTIFICATE.Characterization
 import BKQR_CERTIFICATE.Spine.Saturation
 import BKQR_CERTIFICATE.Spine.Seed
 import BKQR_CERTIFICATE.Spine.Compact
 
-/-! The two standard proof obligations and the conjectural input are
-separate. No assertion here supplies an infinite growth bound. -/
+/-! The BKQRH route is independent of the earlier growth hypotheses. -/
 
 namespace BKQ.Certificate
 noncomputable section
+
+/-- Main two-order result. The three auxiliary proofs are still required.
+Every finite comparison in CofinalChecks uses rational arithmetic. -/
+theorem bkqrh_certificate (hp : Strip.PrimeLimitEvaluation) (ha : Strip.AperyAtThree)
+    (hd : Strip.DiskBounds) (cx : Strip.CX_BKQRH) :
+    (Irrational (riemannZeta 5).re ∧ Irrational (riemannZeta 7).re) ∧
+      Strip.CofinalChecks :=
+  ⟨Strip.zeta_five_seven_of_bkqrh hp ha hd cx, Strip.cofinal_of_bkqrh hp ha hd cx⟩
+
+/-! Earlier fixed-cutoff alternatives. -/
 
 theorem conditional_step (s : Order) (eta : EtaEnclosure s)
     (seed : h s 16 < 36864) (cx : Growth (h s)) : Irrational (theta s) :=

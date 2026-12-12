@@ -1,5 +1,24 @@
 # BKQR certificates at orders five and seven
 
+## Active route through BKQRH
+
+[The joint certificate](BKQR_CERTIFICATE/main.lean) uses the critical-strip
+conjecture for the prime-pair continuation. The [short proof](BKQRH.md)
+identifies a bound of 1/128 on the total weight of rational rows.
+The three remaining Lean inputs are the prime-limit evaluation, Apéry at
+order three and the disk bounds. The [rational checker](BKQR_CERTIFICATE/Adaptive.lean)
+can use the same cutoff for both orders. The earlier finite-grid results are
+available separately below.
+
+The [native work check on Leaner 08](https://github.com/randogelist/test/actions/runs/48981607760/job/150655599424)
+for [39ce9c790f](https://github.com/randogelist/attack-on-stokes/commit/39ce9c790f271ce7dbe1b5c166e4a1fd8f709ecc)
+finished with exit 0 for the Adaptive module, including the BKQRH implication
+as an import. Lake reported local changes in the cached dependency checkouts.
+This build covers the generic checker only. The particular integer example
+is a separate arithmetic check.
+
+## Earlier fixed-cutoff work
+
 **Native work checks for Lean 4.33.0** · 12 December 2026
 
 The root, the ten Lucas proofs and the combined finite-input module compiled successfully.
@@ -23,9 +42,9 @@ before specializing to 16. The purely numerical inequality now takes the denomin
 error coefficient as parameters. This avoids evaluating a large prime window to establish
 positivity. The two thresholds and the public theorem statements are unchanged.
 
-## Entry points
+## Fixed-cutoff entry points
 
-The shortest list of premises is available in [Finite.lean](BKQR_CERTIFICATE/Finite.lean).
+The shortest list of fixed-cutoff premises is available in [Finite.lean](BKQR_CERTIFICATE/Finite.lean).
 The ten primality proofs are supplied by `primeTen_verified` in this module's imports.
 The two remaining finite scalar identities have been checked with integer arithmetic outside Lean.
 
@@ -40,7 +59,7 @@ For each order, `sumReplay` is one exact integer equality at depth 474 or 663.
 The analytic `EtaEnclosure` still needs its Lean proof. The conjectural condition
 `Dyadic` must hold at every checkpoint for the chosen order.
 
-Open [main.lean](BKQR_CERTIFICATE/main.lean). This is a standalone package using Lean 4.33.0 and the same Mathlib revision as the earlier BKQRH source. Its namespace is `BKQ.Certificate`. The two packages can coexist. This one does not import the full critical-strip proof. It uses neither RH nor a conclusion about any other odd zeta value.
+The earlier fixed-cutoff statements remain in [main.lean](BKQR_CERTIFICATE/main.lean). They use neither RH nor a conclusion about any other odd zeta value.
 
 The ten-prime interface in the original root is
 
@@ -113,7 +132,7 @@ The package is source only. The compatible Mathlib revision and toolchain are pi
 
 ## Independent check of the finite inputs
 
-The original root remains unchanged. The additional [Finite module](BKQR_CERTIFICATE/Finite.lean)
+The additional [Finite module](BKQR_CERTIFICATE/Finite.lean)
 has a separate native target `+BKQR_CERTIFICATE.Finite:leanArts`.
 Its [Lucas proofs](BKQR_CERTIFICATE/Spine/Lucas.lean) use one generator per prime,
 factor each p − 1 completely, and apply Mathlib's Lucas primality test.
