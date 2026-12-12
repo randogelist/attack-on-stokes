@@ -44,19 +44,26 @@ of the 26 Taylor centers. The [proof outline](BKQRH.md) explains why these
 are distinct from the critical-line conjecture. The [adaptive examples](witness/adaptive.py)
 and [disk comparisons](witness/disk_samples.py) concern separate finite calculations.
 
-| Target | Source | Job |
-|---|---|---|
-| Native | [c0f07fbb10](https://github.com/randogelist/attack-on-stokes/commit/c0f07fbb107281a228fcae7b381926800c4846bf) | [Leaner 02, exit 1](https://github.com/randogelist/test/actions/runs/48982507978/job/150658469231) |
-| DiskSamples | [2dcc2d33b2](https://github.com/randogelist/attack-on-stokes/commit/2dcc2d33b2706510c36303cd96edbd105c7227a3) | [Leaner 08, exit 0](https://github.com/randogelist/test/actions/runs/48982837328/job/150659549085) |
-| CertifiedInputs | [dbff74a000](https://github.com/randogelist/attack-on-stokes/commit/dbff74a00033514659e9a8eed5e0dc5ca6e5c0dc) | [Leaner 02](https://github.com/randogelist/test/actions/runs/48983017470/job/150660093057) |
-| CertifiedInputs with corrected index | [8a73390eca](https://github.com/randogelist/attack-on-stokes/commit/8a73390eca885d4b81c08a6c2fba5e5b3d158e9c) | [Leaner 02](https://github.com/randogelist/test/actions/runs/48983273544/job/150660914515) |
+| Target | Source | Native job | Result |
+|---|---|---|---|
+| DiskSamples | [2dcc2d33b2](https://github.com/randogelist/attack-on-stokes/commit/2dcc2d33b2706510c36303cd96edbd105c7227a3) | [Leaner 08](https://github.com/randogelist/test/actions/runs/48982837328/job/150659549085) | Exit 0 |
+| Native | [c0f07fbb10](https://github.com/randogelist/attack-on-stokes/commit/c0f07fbb107281a228fcae7b381926800c4846bf) | [Leaner 02](https://github.com/randogelist/test/actions/runs/48982507978/job/150658469231) | Exit 1 in Arithmetic |
+| CertifiedInputs | [dbff74a000](https://github.com/randogelist/attack-on-stokes/commit/dbff74a00033514659e9a8eed5e0dc5ca6e5c0dc) | [Leaner 02](https://github.com/randogelist/test/actions/runs/48983017470/job/150660093057) | Exit 1 in Arithmetic |
+| CertifiedInputs | [8a73390eca](https://github.com/randogelist/attack-on-stokes/commit/8a73390eca885d4b81c08a6c2fba5e5b3d158e9c) | [Leaner 02](https://github.com/randogelist/test/actions/runs/48983273544/job/150660914515) | Exit 1 in PrimeRestriction |
+| CertifiedInputs | [ba43a6e8fd](https://github.com/randogelist/attack-on-stokes/commit/ba43a6e8fd699e45ab9f7592ed785657ce50a59b) | [Leaner 02](https://github.com/randogelist/test/actions/runs/48983863270/job/150662768552) | Submitted |
 
-The Native build reached Lean and failed at `rational_model`. In
-[the corrected arithmetic module](https://github.com/randogelist/attack-on-stokes/blob/8a73390eca885d4b81c08a6c2fba5e5b3d158e9c/BKQRH_OZI/BKQRH_ODD_ZETA_IRRATIONALITY/Spine/Arithmetic.lean)
-the prime index is explicitly natural and the integer coercion is inside
-`polyValue`. The [new request](https://github.com/randogelist/test/blob/e7259c3fc1e32b33652041d34b10a748fd46cb29/requests/bkqr-runner57-8a73390eca-e02-r2.json)
-pins this change. The DiskSamples pass verifies the implication given
-the sample accuracy and remainder estimates. Those estimates remain inputs.
+The failures in Arithmetic and PrimeRestriction came from Lean elaboration. The runner fetched
+the requested sources and produced terminal build records for both.
+
+The first correction gave the polynomial's prime argument the explicit type
+`ℕ` and moved the coercion to `ℤ` into `polyValue`. At revision `8a73390eca`
+Lean built Arithmetic and stopped at a quotient in `restriction_of_twists`.
+The [next request](https://github.com/randogelist/test/blob/f1783b1bab21ddf752c1acf8bb3fe93c31234c48/requests/bkqr-divide57-ba43a6e8fd-e02-r3.json)
+uses `Pi.div_apply` before cancelling the common denominator in both
+[PrimeRestriction](https://github.com/randogelist/attack-on-stokes/blob/ba43a6e8fd699e45ab9f7592ed785657ce50a59b/BKQRH_OZI/BKQRH_ODD_ZETA_IRRATIONALITY/Spine/PrimeRestriction.lean)
+and [Density](https://github.com/randogelist/attack-on-stokes/blob/ba43a6e8fd699e45ab9f7592ed785657ce50a59b/BKQRH_OZI/BKQRH_OZI/Spine/Density.lean).
+The DiskSamples pass verifies the implication given the sample accuracy
+and remainder estimates. Those estimates remain inputs.
 
 These job links identify the exact requests. Only matching terminal results
 can establish native work passes. Earlier Euler–Maclaurin attempts
