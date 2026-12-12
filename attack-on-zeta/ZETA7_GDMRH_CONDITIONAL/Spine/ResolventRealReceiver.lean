@@ -88,9 +88,9 @@ theorem centeredCauchyTerm_differentiableOn (ρ w : ℂ) (hρ : ρ.re = 1 / 2) :
     simp only [Complex.sub_re, Complex.zero_re, hρ] at hr
     linarith [disk_re_gt z hz]
   have hsub : DifferentiableAt ℂ (fun x : ℂ => x - ρ) z :=
-    differentiableAt_id.sub differentiableAt_const
+    differentiableAt_id.sub (differentiableAt_const ρ)
   have hi : DifferentiableAt ℂ (fun x : ℂ => (x - ρ)⁻¹) z := hsub.inv hz0
-  exact ((hi.sub differentiableAt_const).const_mul w).differentiableWithinAt
+  exact ((hi.sub (differentiableAt_const (((2 : ℂ) - ρ)⁻¹))).const_mul w).differentiableWithinAt
 
 /-- Only one anchored summability statement is necessary for holomorphy
 on the disk. Finite-dimensional complex summability gives absolute

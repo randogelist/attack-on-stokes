@@ -319,3 +319,23 @@ observation. This repair follows a matching operator-supplied terminal
 receipt; no CI/GitHub state polling, background monitoring, automatic
 retry, new worker assignment, or provider pin adoption is performed.
 The consumer pin remains 286f544daf68c3dbb0aba5f3493f105d92157d78.
+
+NATIVE WORK CHECK r9 — operator-supplied diagnostic receipt
+--------------------------------------------------------
+Request: zeta7-gdmrh-real-axis-20261212-e01-r9
+Scheduler publication: eedcc9ab8dc9389e91c038444a887eb7d646e31e.
+Worker: leaner-e-01; run 48933570238 attempt 1.
+Source: d98ccd8a6f2cefb5c202ebdf0fe1add6431f6dd5.
+Target: +ZETA7_GDMRH_CONDITIONAL.main:leanArts.
+FINISHED, exit_code=1, phase=build, 2026-12-12T04:59:10.032122+00:00.
+RealPrimeCorrection.lean built successfully (3.5s, linter warning only).
+Its exact root axiom readout has not yet been reached.
+ResolventRealReceiver.lean reports two errors at 91:28 and 93:17:
+differentiableAt_const requires an explicit constant argument.
+r10 supplies rho and (2-rho)^(-1), respectively.
+No statements or hypotheses changed. r7 verified evidence is intact.
+The new root build and axiom readouts remain pending.
+Exact upstream comparison and automatic summability remain open.
+Provider main observed unchanged at 65bf1f1591988e0fb3b73260a2bee50ab815506d.
+No new CX, provider pin adoption, CI/GitHub state polling, local Lean,
+cache changes, certification, or proof promotion beyond the r9 receipt.
