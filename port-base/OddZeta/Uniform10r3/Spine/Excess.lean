@@ -20,6 +20,7 @@ theorem excess_update_lt {k : ℕ} (e : Fin k → ℕ) (i : Fin k) (n : ℕ)
       omega
     · simp only [Function.update_of_ne h, le_refl]
   · rw [Function.update_self]
+    have hk : 0 < k := Nat.zero_lt_of_lt i.isLt
     omega
 
 /-- Distinct high exponents map injectively into the interval [k,k+b).
@@ -47,7 +48,7 @@ theorem excess_le_sq {k : ℕ} (e : Fin k → ℕ) (b : ℕ)
       refine Finset.sum_le_sum fun i _ => ?_
       have hi := hb i
       omega
-    _ = s.card * b := by rw [Finset.sum_const, nsmul_eq_mul]
+    _ = s.card * b := by simp [nsmul_eq_mul]
     _ ≤ b ^ 2 := by
       rw [sq]
       exact Nat.mul_le_mul_right b hs

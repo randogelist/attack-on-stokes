@@ -24,7 +24,7 @@ private theorem seed_leading_deriv (n : ℕ) (b : ℝ) (g : ℝ → ℝ)
   rw [iteratedDeriv_fun_mul hf hg,
     Finset.sum_eq_single_of_mem n (Finset.mem_range.mpr (Nat.lt_succ_self n))]
   · rw [iteratedDeriv_comp_sub_const n (fun x : ℝ => x ^ n) b]
-    simp only [sub_self, iteratedDeriv_fun_pow_zero, if_pos rfl, Nat.choose_self, Nat.cast_one,
+    simp only [sub_self, iteratedDeriv_fun_pow_zero, if_pos rfl, if_true, Nat.choose_self, Nat.cast_one,
       one_mul, Nat.sub_self, iteratedDeriv_zero]
   · intro i _ hi
     rw [iteratedDeriv_comp_sub_const i (fun x : ℝ => x ^ n) b]
