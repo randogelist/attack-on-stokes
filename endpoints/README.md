@@ -3,7 +3,7 @@
 **Repository:** `randogelist/attack-on-stokes`  
 **Branch:** `main`  
 **Indexed source snapshot:** `c26c2c52d7a382d2c22e40923c2e75bfb886d8d0`  
-**Latest scoped refresh:** `1bb71a1c8315a558e4cef7c6cfe66fd2219ffee0` (AHVR / zeta(7) GDMRH only)  
+**Latest scoped refresh:** `244e640ac615a16ffe3be6acc1500ad678e0b061` (GGDMRH definition only)  
 **Frozen project goal:** `MMSM_ALL_DIMENSIONS_BOTH_DOMAINS`  
 **Role:** canonical project-wide navigation and precedence index  
 **Machine companion:** [`PROJECT_WIDE_ENDPOINT_INDEX.json`](PROJECT_WIDE_ENDPOINT_INDEX.json)
@@ -199,6 +199,7 @@ residue production, and record-prime publication remain distinct endpoints.
 | Surface | Canonical register |
 |---|---|
 | General odd-zeta conditional package | [`../attack-on-zeta-odd/B-Tier.txt`](../attack-on-zeta-odd/B-Tier.txt) |
+| GGDMRH generalized definition and RH-type equivalence | [`GGDMRH_DEFINITION_B-TIER.txt`](../attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt) — paper-closed definitions; conjecture truth remains CX. |
 | AHVR and zeta(7) GDMRH endpoint register | [`../attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/ENDPOINTS.json`](../attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/ENDPOINTS.json) · [`GDMRHCP B-Tier dossier`](../attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/GDMRHCP_B-TIER.txt) · [`Supplement 05`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_05.txt) |
 | Self-contained zeta(7) package | [`../selfcontained zeta 7/README.md`](../selfcontained%20zeta%207/README.md) |
 | Apéry zeta(5) overview | [`../APERY_ZETA_5/README.md`](../APERY_ZETA_5/README.md) |

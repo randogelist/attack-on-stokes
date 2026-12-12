@@ -1,0 +1,445 @@
+GGDMRH_DEFINITION
+=================
+VERSION: 1.0
+BRANCH: main
+MODE: B-Tier
+TARGET: GGDMRH_DEFINITION_EQUIVALENCE
+NAME: GGDMRH — Generalized Gauss-Directional Mean-square Riemann Hypothesis
+SOURCE SNAPSHOT: 244e640ac615a16ffe3be6acc1500ad678e0b061
+PROVIDER PIN OBSERVED: randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
+PATCH NOTES OBSERVED AT: 65bf1f1591988e0fb3b73260a2bee50ab815506d
+PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS (unchanged)
+MESO SCOPE: definition and equivalent RH-type formulations only.
+STRICT PAPER ROUTE: no research CX is consumed by the equivalence theorem.
+GGDMRH truth for a specified family is a distinct, unproved conjecture.
+No A-Tier proof, compiler pass, provider inhabitation or literature
+identification is established here.
+
+0. SOURCE ANCHORS AND EVIDENCE BOUNDARY
+=====================================
+The selected zeta(7) predecessor uses:
+  attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/GaussDirection.lean
+  attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/ResidueCancellation.lean
+  attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/CenteredComparison.lean
+  langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffClosure.lean
+  attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/ENDPOINTS.json
+  attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/GDMRHCP_B-TIER.txt
+
+The generalization below preserves the actual primitive completion,
+analytic multiplicity, integer lifts, centering at 2, local L2
+integrability and quantifier order. Specializing P to X^8(X-1) and
+alpha to zeta(7) recovers the existing GDMRHSliceSeven at paper-definition
+level. This is not a new Lean adapter receipt. Existing r7 evidence
+remains scoped to its exact historical source. No GDMRHCP result is
+inferred from this work.
+
+1. EXACT CARRIER AND QUANTIFIERS
+================================
+Definitions:
+  ell = {s in C : Re s = 1/2};
+  Omega = {s in C : Re s > 1/2};
+  OmegaMinus = {s in C : Re s < 1/2};
+  OmegaStar = C minus ell;
+  e(x) = exp(2*pi*i*x).
+  F is a prescribed subset of R x {P in Z[X] : deg P >= 1}.
+  d = deg P.
+  L is a natural integer >= 2.
+
+D01. Admissible sequence A for (alpha,P,L):
+  q_j prime, q_j > max(L,d), q_j -> infinity;
+  a_j in Z, q_j does not divide a_j;
+  for every b in Z with q_j not dividing b,
+     |a_j-q_j*alpha| <= |b-q_j*alpha|.
+Ties are permitted. Neither a restriction to canonical residues
+0,...,q_j-1 nor a common sequence across distinct (alpha,P,L) is imposed.
+
+D02. For each q=q_j and a=a_j, let eta range over characters modulo L
+and psi over characters modulo q. The product eta*psi is the product
+after induction to Lq; write chi=(eta*psi)^* for its primitive inducer.
+Use the actual normalized completion:
+  F_chi(s) = xi(s) for the primitive principal character (conductor 1);
+           = c^(s/2) completedLFunction(chi,s) otherwise,
+             where c is the conductor of chi.
+Here xi is the exact entireRiemannXi normalization of SharpCutoff.
+Define rho_t=1/2+it and m_chi(t)=ord_{rho_t} F_chi (0 at nonzeros).
+Primitive completions are entire and not identically zero by the
+classical completed L-function formulas and nonvanishing at s=2.
+Off-line zeros are not counted. This does NOT assert their absence.
+
+D03. Centered kernel and characterwise summability:
+  K_t(s) = 1/(s-rho_t) - 1/(2-rho_t)
+         = (2-s)/((s-rho_t)(2-rho_t)).
+  W_chi = sum_{t in R} m_chi(t)/(1+t^2).
+For every j,eta,psi require W_chi < infinity. This is exactly equivalent
+to absolute summability of m_chi(t) K_t(s) for every s in Omega
+(BX-02). It is retained as a well-definedness requirement, not an
+extra uniform-in-conductor hypothesis. No zero-counting theorem is
+needed to remove or silently assume this field in this dossier.
+
+D04. Gauss coefficients and directional response:
+  b_{P,a,q}(psi) =
+    (1/(q-1)) sum_{u in F_q^*} e(a*P(u)/q) conjugate(psi(u)).
+Use reduction of integer P and a modulo q in the additive character.
+  R_chi(s)=sum_{t in R} m_chi(t) K_t(s).
+  R_j(s)=sum_eta sum_psi b_{P,a_j,q_j}(psi) R_(eta*psi)^*(s).
+All finite character sums use the displayed normalization; the
+progression projection is NOT divided by phi(L) a second time.
+
+D05. GGDMRH_MS(alpha,P,L; A):
+  A admissible; the D03 summability fields hold; for every open U
+  whose closure is compact and contained in Omega there exists a
+  finite C_U >= 0 such that for every j,
+    |R_j|^2 is integrable on U with respect to planar area, and
+    integral_U |R_j(s)|^2 dA(s) <= C_U.
+D06. GGDMRH(F):
+  for every (alpha,P) in F and every L>=2 there exists ONE admissible A
+  satisfying GGDMRH_MS(alpha,P,L;A).
+In particular A is selected before all local sets U. Constants may
+depend on alpha,P,L,A,U but not j. Uniformity over L, P, alpha, or all
+admissible approximant sequences is NOT required.
+The explicit integrability field is retained to avoid vacuous bounds
+from the totalized Bochner integral of a nonintegrable function.
+
+D07. Normalized spectral family:
+  G_j(s) = integral along [2,s] R_j(w) dw;
+  Z_j(s) = exp(G_j(s)).
+Omega is convex. Under D03 the integral is the unique holomorphic
+primitive with G_j(2)=0, and
+  Z_j(2)=1; Z'_j(2)=0; Z_j is nonvanishing on Omega;
+  Z'_j/Z_j = R_j.
+The normalization at 2 is essential to prevent collapse to the
+identically zero function in the normal-family reformulation.
+
+D08. Reflected two-half-plane family:
+  Xi_j(s) = Z_j(s)                        if Re s>1/2;
+          = conjugate(Z_j(1-conjugate(s))) if Re s<1/2.
+This is a holomorphic function on the disconnected open set OmegaStar.
+Xi_j(2)=Xi_j(-1)=1. It is an auxiliary reflected completion, NOT an
+assertion of a functional equation for the original arithmetic product,
+nor a holomorphic extension across ell.
+
+2. AX / CX REGISTER
+===================
+AX-01  Euclid's infinitude of primes; integer floor and nearest lattice
+       selection; elementary field arithmetic and finite character sums.
+AX-02  Entire normalized primitive completions, not identically zero;
+       analytic multiplicity and isolated zeros (classical analytic
+       facts; no zero-location assumption).
+AX-03  Absolute/unconditional summability equivalence in finite
+       dimensional complex spaces; Weierstrass normal convergence;
+       finite sums; local power-series factorization.
+AX-04  Holomorphic mean-value inequality for |f|^2; compactness,
+       integrability of continuous functions on bounded sets.
+AX-05  Holomorphic primitives on convex domains; chain rule and
+       exponential; Cauchy differentiation estimates.
+AX-06  Montel's theorem (compact-open topology on finite holomorphic
+       functions); Hurwitz's theorem; local uniform derivative
+       convergence; reflection by complex conjugation.
+AX-07  Existing exact zeta(7) source carrier definitions, cited in
+       section 0. No new historical pass or theorem inhabitation inferred.
+
+CX-01  GGDMRH(F), when admitted for a specific prescribed F, is a
+       research hypothesis. Its truth is NOT a premise of the
+       equivalence theorem below and is NOT established by the dossier.
+CX-02  FULL_AHVR, when later used to connect zero responses to actual
+       prime responses, is a separate research hypothesis. It is NOT
+       used in this definition target.
+No research CX consumed by BX-01--08.
+
+3. PAPER-CLOSED ENDPOINTS
+=========================
+
+[BX-01] GGDMRH_ADMISSIBLE_APPROXIMANTS
+Dependencies: AX-01. Status: B-Tier closed; native verification pending.
+Choose an increasing prime sequence tending to infinity above max(L,d).
+For a fixed q let x=q*alpha. The allowed set Z minus qZ is discrete
+and nonempty. If x is not an integer, at least one of floor(x) and
+ceil(x) is allowed, as q>=2 cannot divide consecutive integers.
+If x is an integer outside qZ, choose x; if x belongs to qZ, choose
+x+1. Thus an allowed integer of distance <=1 exists. Minimization
+over the nonempty finite set of allowed integers at distance <=1
+gives a minimizer among all allowed integers, including any tie.
+Hence |a_j/q_j-alpha| <= 1/q_j -> 0. This proves admissibility exists
+independently of GGDMRH and independently of irrationality of alpha.
+
+[BX-02] GGDMRH_CENTERED_WEIGHT_EQUIVALENCE
+Dependencies: AX-02, AX-03. Status: B-Tier closed; native pending.
+At s=1:
+  |K_t(1)| = 1/(sqrt(1/4+t^2)*sqrt(9/4+t^2)).
+Since sqrt(1/4+t^2) is between (1/2)*sqrt(1+t^2) and sqrt(1+t^2),
+and sqrt(9/4+t^2) is between sqrt(1+t^2) and (3/2)*sqrt(1+t^2),
+  (2/3)/(1+t^2) <= |K_t(1)| <= 2/(1+t^2).
+Multiplying by the nonnegative multiplicity proves that W_chi is
+finite iff the centered series is absolutely summable at 1.
+For any nonempty compact K subset Omega, set
+  delta = min_{s in K}(Re s-1/2) > 0;
+  A_K = max_{s in K}|2-s|.
+Then |s-rho_t| >= delta and
+  |2-rho_t| <= |s-rho_t|+A_K
+             <= (1+A_K/delta)|s-rho_t|.
+It follows that
+  |K_t(s)| <= A_K*(1+A_K/delta)/|2-rho_t|^2
+             <= A_K*(1+A_K/delta)/(1+t^2)
+uniformly on K. Thus W_chi gives absolute summability everywhere
+in Omega and normal convergence on every compact K. Conversely
+summability everywhere includes s=1. The empty compact case is vacuous.
+The original Lean field is Summable in C over the real index; in
+finite dimension unconditional summability implies absolute
+summability. To see the reverse-to-absolute direction, partition
+the index set into four disjoint quadrants according to signs of
+real and imaginary parts. Each subfamily of an unconditionally
+summable family is unconditionally summable. On each quadrant,
+choose signs so that the signed real plus signed imaginary part
+equals |Re|+|Im|. The resulting nonnegative scalar family has a
+finite sum, and |z| <= |Re z|+|Im z|. Sum over the quadrants.
+This justifies the paper identification with the original field
+without assuming a stronger uniform W_chi bound.
+
+[BX-03] GGDMRH_NORMALIZED_HOLOMORPHIC_CARRIER
+Dependencies: BX-02, AX-03, AX-05.
+Status: B-Tier closed; native pending.
+The kernel is holomorphic on Omega. The compact majorant from
+BX-02 proves that each R_chi, and hence its finite directional
+aggregate R_j, is holomorphic there. Each term vanishes at 2, so
+R_j(2)=0. Convexity yields the unique normalized primitive G_j
+of R_j, by integration from 2. Exponentiation gives nonvanishing
+Z_j, Z_j(2)=1, Z'_j(2)=0 and Z'_j/Z_j=R_j. Uniqueness follows
+because the quotient of any two such nonvanishing normalized
+solutions has zero derivative on connected Omega and equals 1 at 2.
+
+[BX-04] GGDMRH_L2_IFF_LOCAL_SUP
+Dependencies: BX-03, AX-04.
+Status: B-Tier closed; native pending.
+For a fixed admissible sequence with D03, the MS requirement is
+equivalent to
+  (R-LOC) for every compact K subset Omega,
+      sup_j sup_{s in K}|R_j(s)| < infinity.
+Proof: choose r>0 such that the closed 2r-neighborhood of a nonempty
+K is compact in Omega. Let U={z:dist(z,K)<2r}; U is relatively
+compact in Omega and contains each ball B(s,r), s in K. Holomorphic
+mean-value gives
+  |R_j(s)|^2 <= (1/(pi*r^2)) integral_{B(s,r)} |R_j|^2
+             <= C_U/(pi*r^2).
+Conversely R-LOC applied to closure U bounds |R_j|^2 by M^2 there.
+It is continuous and integrable over U (finite area), and the
+integral is <= area(U)*M^2.
+One may use a fixed countable exhaustion instead of all U:
+  U_n={s:Re s>1/2+1/n, |s|<n}, n>=2.
+Their compact closures lie in Omega, and every compact K in Omega
+lies in some U_n. The MS estimates for all U_n imply R-LOC by
+the same ball argument in a sufficiently large U_n, then recover
+MS for arbitrary relatively compact open U. A bound for just
+one U_n is not equivalent to the full-half-plane condition.
+
+[BX-05] GGDMRH_RH_NORMALITY_EQUIVALENCE
+Dependencies: BX-03, BX-04, AX-05, AX-06.
+Status: B-Tier closed; native pending.
+On a fixed sequence satisfying D03, the following are equivalent:
+  R-LOC;
+  Z-LOC: sup_j sup_K |Z_j| < infinity for every compact K in Omega;
+  Z-BI: both Z_j and 1/Z_j are locally uniformly bounded;
+  Z-NORM: the closure of {Z_j} in O(Omega), with the compact-open
+          topology, is compact.
+Moreover every compact-open limit is nonvanishing on Omega and
+normalized at 2.
+
+R-LOC -> Z-BI:
+For K compact, the union of segments from 2 to points of K is the
+compact image of [0,1] x K under (u,s) -> 2+u*(s-2), contained in
+Omega. Let M bound all R_j there. Then |G_j(s)| <= A_K*M and
+  exp(-A_K*M) <= |Z_j(s)| <= exp(A_K*M)
+for all s in K. Z-BI -> Z-LOC is immediate.
+Z-LOC -> Z-NORM by Montel (locally bounded holomorphic functions).
+Conversely compactness of the closure implies bounded evaluations
+uniformly on each compact K by continuity of the compact sup norm.
+If Z_{j_n} converges locally uniformly to Z, then Z(2)=1. Hurwitz
+on connected Omega excludes a zero of Z, as all Z_{j_n} are
+nonvanishing and the identically zero alternative is impossible.
+Z-NORM -> R-LOC:
+If R-LOC failed, some compact K and indices j_n and points s_n in K
+would satisfy |R_{j_n}(s_n)| -> infinity. A subsequence of Z_{j_n}
+converges locally uniformly to Z by compactness (O(Omega) is
+metrizable by a countable compact exhaustion). Hurwitz gives
+min_K |Z|>0 when K is nonempty. Cauchy estimates give uniform
+convergence of derivatives on K by taking a larger compact
+neighborhood. Thus Z'_{j_n}/Z_{j_n} is bounded on K for large n,
+contradicting the unbounded values. Hence R-LOC holds.
+The same reasoning shows every convergent spectral subsequence
+has its log derivatives converge locally uniformly to Z'/Z.
+
+[BX-06] GGDMRH_CRITICAL_LINE_NORMALITY_EQUIVALENCE
+Dependencies: BX-05, AX-06.
+Status: B-Tier closed; native pending.
+Use D08. Reflection s -> 1-conjugate(s) is a continuous
+bijection of the left half-plane onto Omega. Conjugating function
+values after this anti-holomorphic change produces a holomorphic
+function. A compact subset of OmegaStar splits into compact parts
+on the two half-planes, since it is a positive distance from ell.
+The compact-open topology on the reflected family agrees with
+compact-open topology on its restrictions to Omega: restriction
+and the reflection construction are continuous inverses on the
+symmetric subspace. This subspace is closed, as the reflection
+identity is preserved under compact-open limits.
+Consequently Z-NORM holds iff Xi_j has compact closure in
+O(OmegaStar). Every finite holomorphic limit is nonzero on each
+component: it is normalized at 2 and -1, and Hurwitz applies
+componentwise. If such a limit admits holomorphic continuation
+through a point or interval of ell, every zero of that continuation
+within OmegaStar on which it agrees with the limit is excluded.
+Thus any zeros of a compatible completion are confined to ell.
+This is the exact RH-type form:
+  cofinal normality off ell + no off-line zero in any limit.
+The zero condition alone is vacuous for the nonvanishing finite
+members and cannot replace normality. Existence of an entire
+completion is NOT asserted or needed for the equivalence.
+
+[BX-07] GGDMRH_ODD_ZETA_SPECIALIZATION
+Dependencies: D01--D06, AX-07, BX-01, BX-02.
+Status: B-Tier closed at paper-definition level; native adapter pending.
+Set Q_k(X)=X^(3k-1)*(X-1), alpha_k=zeta(2k+1), k>=1, and
+  F_zeta={(alpha_k,Q_k):k>=1}.
+Then GGDMRH(F_zeta) is exactly the generalized all-k/all-L
+GDMRH definition by substitution, with the same existential
+sequence and all relatively compact open U. In particular k=3,
+P=X^8*(X-1), d=9. D01 becomes precisely the integer-lift and
+prime-size conditions of KINGSApproximantsSeven. D04 becomes
+kingsGaussCoefficient and the directionalResolvent in
+CenteredComparison.lean (same primitive inducer and multiplicity).
+D03 is equivalent to zeroSummable by BX-02. D05 is the localL2
+field, including integrability. This identifies the mathematical
+slice with Nonempty (GDMRHSliceSeven L); it does not assert that
+a Lean definitional equality has been checked.
+It follows by taking L=n! for each n>=2 and choosing n=J that
+  GGDMRH(F_zeta) -> GDMRHCofinalSeven.
+The implication is only specialization, not proof of its premise.
+The single-disk condition at 1 of radius 1/4 for cofinally many
+factorial L is a weaker sufficient input for the existing zeta(7)
+receiver with a comparison provider. It is not equivalent to
+full GGDMRH and is not substituted into the frozen definition.
+
+[BX-08] GGDMRH_CANONICAL_PRODUCT_AND_LOCAL_RESIDUE_TEST
+Dependencies: BX-02, BX-03, AX-02, AX-03, AX-05.
+Status: B-Tier closed; native pending.
+For s in Omega the numbers s-rho_t and 2-rho_t are in the open
+right half-plane. Use the single holomorphic logarithm there:
+  B_t(s) = Log(s-rho_t)-Log(2-rho_t)-(s-2)/(2-rho_t).
+Then B_t(2)=0 and B'_t=K_t. In particular B_t(s) is the
+segment integral of K_t from 2 to s. The compact segment-hull
+bound of BX-02 gives
+  sup_K |B_t(s)| <= C_K/(1+t^2)
+for a finite constant C_K depending only on K. Consequently the
+characterwise B_t series and its finite directional aggregation
+are normally convergent. By equality of derivatives and
+normalization,
+  G_j(s) = sum_eta sum_psi b_{P,a_j,q_j}(psi)
+             sum_t m_(eta*psi)^*(t) B_t(s).
+Thus Z_j is the normalized exponential of the regularized
+Gauss-weighted logarithmic product with the fixed branch.
+Its logarithmic derivative has an actual meromorphic continuation
+to C: away from the locally finite union of critical-line zeros
+the finite-character centered series converges normally. Indeed
+for any compact K, for sufficiently large |t| one has
+|s-rho_t| >= |t|/2, |2-rho_t| >= |t| uniformly on K, so the
+centered tail is bounded by a constant times 1/(1+t^2).
+Only finitely many distinct zeros occur in any bounded region,
+as each entire completion is not identically zero and the
+character family is finite.
+For a line point rho=1/2+it0 set
+  c_j(rho)=sum_eta sum_psi b_{P,a_j,q_j}(psi)
+                           m_(eta*psi)^*(t0).
+Near rho the meromorphic response is
+  R_j(s)=c_j(rho)/(s-rho)+h(s), with h holomorphic.
+If Z_j has a nonzero meromorphic continuation through rho then
+c_j(rho)=ord_rho Z_j is an integer, by the local factorization of
+a meromorphic function. If the continuation is holomorphic then
+c_j(rho) is a nonnegative integer. Conversely, if c_j(rho) is an
+integer (nonnegative for the holomorphic case), take a primitive
+H of h on a small disk and use C*(s-rho)^c_j(rho)*exp(H(s)).
+The nonzero constant C is fixed by matching to Z_j in the right
+half-disk, where their quotient has zero derivative. This gives
+the claimed local continuation.
+Complex Gauss coefficients do not by their definition provide the
+needed residue integrality. The reflected auxiliary completion
+need not match this local extension even if one exists.
+Therefore no genuine entire arithmetic completion or functional
+equation is silently inferred from GGDMRH. The local residue test
+is exact and does not require GGDMRH to be true.
+
+4. MASTER ENDPOINT
+==================
+GGDMRH_DEFINITION_EQUIVALENCE:
+For every prescribed family F of real parameters and nonconstant
+integer polynomials, with the same admissible-sequence and D03
+well-definedness fields, the following formulations are equivalent:
+  (A) GGDMRH_MS as in D05--D06;
+  (B) cofinal sequence with locally uniformly bounded R_j;
+  (C) cofinal sequence with locally uniformly bounded Z_j and 1/Z_j;
+  (D) cofinal sequence with relatively compact {Z_j} in O(Omega);
+  (E) cofinal sequence with relatively compact {Xi_j} in O(OmegaStar),
+      and every limiting function is nonvanishing off ell.
+The proof is BX-04 -> BX-05 -> BX-06. All equivalences hold for
+the SAME sequence before the existential quantifier and hence
+after applying the fixed family and modulus quantifiers.
+All limiting functions are normalized, so (E) is an RH-type
+zero-line condition WITH normality; it never replaces the
+original condition by mere finite-conductor zero location.
+
+5. NATIVE PREPARATION PLAN AND SCOPE
+===================================
+Single locked target: GGDMRH_DEFINITION_EQUIVALENCE.
+M1: actual multiplicity, centered summability, admissible sequence;
+M2: holomorphic carrier, local L2 vs local sup, normalized logarithm;
+M3: normal-family/critical-line equivalence, exact specialization.
+Reuse GaussDirection, CenteredComparison, PoissonCentered and
+DiskMean mathematical interfaces where compatible; keep actual
+SharpCutoff completion and multiplicity. Avoid importing the
+standing global AHVRPNT axiom or historic RH-dependent proof
+as a necessary premise. For the generic complex-analysis layer
+use the classical finite-dimensional summability, holomorphic
+mean value, primitive, compact exhaustion, Cauchy derivative
+convergence, Montel and Hurwitz proofs. If exact Mathlib API
+availability differs, derive needed normal-family statements
+from Cauchy bounds, Arzela-Ascoli on compact exhaustions and
+the analytic uniform-limit theorem; derive Hurwitz from local
+zero isolation and Rouche. Native API mapping and axiom audits
+belong to later A-Tier work, not to this paper closure.
+No Lean source created or executed; no native worker assigned.
+No formal bridge signal. No final certification.
+
+6. ENDPOINT STATUS REGISTER
+============================
+AX-01..07: ordinary mathematical dependencies / exact source
+            interfaces, not new global research axioms.
+CX-01: GGDMRH truth for a selected family (not consumed).
+CX-02: FULL_AHVR for later prime-side comparison (not consumed).
+BX-01: admissible approximants and phase convergence.
+BX-02: exact centered summability equivalence and compact majorant.
+BX-03: normalized holomorphic carrier.
+BX-04: local L2 iff local sup; countable exhaustion.
+BX-05: normalized spectral normality equivalence.
+BX-06: critical-line normality equivalence.
+BX-07: paper-level odd-zeta and exact zeta(7) specialization.
+BX-08: canonical logarithmic product and local residue test.
+WX: none for the locked DEFINITION_EQUIVALENCE target.
+
+OUT-OF-SCOPE OPEN RESEARCH (not WX of this definition target):
+  Truth of GGDMRH(F_zeta) or even its cofinal zeta(7) slice;
+  identification with an independently established literature axiom;
+  genuine entire continuation/functional equation across ell;
+  unconditional FULL_AHVR and any implication from ordinary RH;
+  current native GDMRHCP result and final zeta(7) irrationality closure.
+In particular no claim that the conjecture has been proved follows
+from a zero count for this definitional target.
+
+7. INDEXING AND EVIDENCE
+=======================
+The canonical family parameterization and RH-type normality
+equivalence are paper-level identities. The residue obstruction
+is an exact boundary on stronger entire-completion formulations.
+No explicit hashing, local Lean/Lake/kernel run, new worker
+assignment, request submission, polling, pin change, or change
+to the project goal. Publication of this dossier is not evidence
+promotion. Existing GDMRHCP/other KGRH dossiers are unchanged.
+
+Remaining WX endpoints: 0
+A-Tierability ready
