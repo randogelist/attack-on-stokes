@@ -5,13 +5,15 @@ import Spine.CorrectionSum
 import Spine.Grids
 import Spine.Localization
 import Spine.Shift
-import Mathlib.NumberTheory.LSeries.RiemannZeta
+import Spine.Moments
+import Spine.Root
+import Spine.Interpolation
+import Spine.Kernel
+import Spine.Zeta
 
 noncomputable section
 
 namespace OddZetaTwoThirds
-
-def oddZeta (k : ℕ) : ℝ := (riemannZeta ((2 * k + 1 : ℕ) : ℂ)).re
 
 /-- The frozen unrestricted statement, expressed without real cube roots. -/
 def ODD_ZETA_TWO_THIRDS : Prop :=
@@ -27,6 +29,39 @@ theorem odd_zeta_two_thirds_of_forms
     ODD_ZETA_TWO_THIRDS := by
   intro N hN
   exact count_bound_of_forms oddZeta N hN (forms N hN)
+
+/-- The outstanding construction at each admissible scale. Both sides of
+the argument must use the same basis values and the same grid summands. -/
+def MomentConstruction (x : ℕ → ℝ) : Prop :=
+  ∀ N : ℕ, 10^22 ≤ N → ∀ r : ℕ, 16 ≤ r →
+    (10 : ℝ)^26 * (r : ℝ)^3 * Real.log (r : ℝ) ≤ (2 * (N : ℝ) + 1)^2 →
+    ∀ I : Finset ℕ, I ⊆ Finset.Icc 1 N → 4 * I.card ≤ r →
+    ∀ n : ℕ, (∃ e : ℕ, n = 2^e) → 2*N+1 ≤ n → Nonempty (MomentData x N r I n)
+
+/-- [T′] from the analytic construction. The argument does not require
+an a priori bound on the denominators of the rational zeta values. -/
+theorem odd_zeta_two_thirds_of_moments (build : MomentConstruction oddZeta) :
+    ODD_ZETA_TWO_THIRDS := by
+  apply odd_zeta_two_thirds_of_forms
+  intro N hN r hr hrN I hI hcard Q _hQ
+  have hN₁ : 1 ≤ N := (by norm_num : 1 ≤ (10 : ℕ)^22).trans hN
+  obtain ⟨n, he, hn, hp, hpow⟩ := dyadic_length hN₁ r Q
+  obtain ⟨d⟩ := build N hN r hr hrN I hI hcard n he hn
+  exact d.smallForm hr hp hpow
+
+/-- Literal asymptotic statement [T]. -/
+def AsymptoticLowerBound : Prop :=
+  ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, 2 ≤ N₀ ∧ ∀ N : ℕ, N₀ ≤ N →
+    c * (((N : ℝ)^2 / Real.log (N : ℝ)) ^ ((1 : ℝ) / 3)) ≤ (count oddZeta N : ℝ)
+
+theorem asymptotic_of_cubic (h : ODD_ZETA_TWO_THIRDS) : AsymptoticLowerBound := by
+  refine ⟨1 / (8 * (10 : ℝ)^9), by norm_num, 10^22, by norm_num, ?_⟩
+  intro N hN
+  exact root_count hN (Nat.cast_nonneg _) (h N hN)
+
+theorem odd_zeta_asymptotic_of_moments (build : MomentConstruction oddZeta) :
+    AsymptoticLowerBound :=
+  asymptotic_of_cubic (odd_zeta_two_thirds_of_moments build)
 
 end OddZetaTwoThirds
 
