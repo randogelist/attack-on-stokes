@@ -2,9 +2,9 @@
 
 Lean 4.33.0, 12 December 2026.
 
-**Native work check passed through Vaughan’s identity and the short sum.**
-[Leaner-03 finished with exit 0](https://github.com/randogelist/test/actions/runs/48987327733/job/150673782571)
-for [the source at 4ea98de8](https://github.com/randogelist/attack-on-stokes/tree/4ea98de8f56e5bc14836e00b89f95ce2c3adb25a/BKQRH_OZI).
+**Native work check passed through the bilinear expansions and coefficient bounds.**
+[Leaner-03 finished with exit 0](https://github.com/randogelist/test/actions/runs/48987699770/job/150674953089)
+for [the source at 4b781ee7](https://github.com/randogelist/attack-on-stokes/tree/4b781ee7ce990e15144353986e24f4b98e6fd800/BKQRH_OZI).
 The open step is polynomial cancellation over primes. This is a work check only.
 
 ## Forward target
@@ -216,6 +216,23 @@ identity and coefficient bounds for 1 ≤ n ≤ 200, 14 choices of U and 12
 choices of V. These 33,600 cases include zero cutoffs and cutoffs larger
 than every index. Exponentiating converts every logarithmic comparison
 into an exact calculation with positive integers.
+
+### Type II by rows
+
+For each m > U with m(V+1) ≤ X, put
+
+    H(m) = ∑_{V<n≤X/m} Λ(n) exp(2πiQ(mn)).
+
+The [Cauchy–Schwarz bound](BKQRH_OZI/Spine/VaughanEnergy.lean) groups
+these rows by any natural-valued function of m. For the resulting
+partition into sets T it gives
+
+    |Type II| ≤ (1/X) ∑_T √((∑_{m∈T} τ(m)²) (∑_{m∈T} |H(m)|²)).
+
+Grouping m by ⌊log₂ m⌋ keeps the row lengths comparable within a block.
+This removes the Möbius factor from the oscillating sums. The bound can
+lose cancellation between rows. It is only a sufficient estimate and its
+decay has not been established for all irrational leading coefficients.
 
 ## Native source configuration
 
