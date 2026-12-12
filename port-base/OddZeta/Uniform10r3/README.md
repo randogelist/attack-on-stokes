@@ -181,6 +181,14 @@ local coefficient estimates, the small-prime basis, and the sum of
 the finite-size errors. The statements above describe the source
 under development. Only named native work checks record verified results.
 
+SeriesOrder tracks the bound v_p(F_n) ≥ w−nH. PoleOrder strips off
+the denominator by a coefficient recursion. NumeratorOrder counts
+the extracted powers for each outer linear factor, including zero
+arguments, and for the centered numerator. BlockCharge uses only the
+sum of the class sizes to complete squares. Identification of the
+centered coefficients with the shifted blocks and the passage to
+residue counts are separate obligations.
+
 ## Sources
 
 The derivative construction and rank method follow Morley Davidson,

@@ -24,7 +24,9 @@ private theorem index_injective (f : Fin k → ι × Fin n) (hf : Function.Injec
     Function.Injective (fun i => ((f i).1, (f i).2.val)) := by
   intro i j h
   apply hf
-  exact Prod.ext (congrArg Prod.fst h) (Fin.ext (congrArg Prod.snd h))
+  have h₁ := congrArg (fun z : ι × ℕ => z.1) h
+  have h₂ := congrArg (fun z : ι × ℕ => z.2) h
+  exact Prod.ext h₁ (Fin.ext h₂)
 
 theorem block_allocation (A : Matrix (Fin k) (Fin k) ℚ) (w : ι → ℤ)
     (h : BlockForm p w A) (ha : A.det ≠ 0) :
@@ -44,7 +46,8 @@ theorem block_allocation (A : Matrix (Fin k) (Fin k) ℚ) (w : ι → ℤ)
     exact block_order (H.submatrix f g) (fun i => (f i).1) (fun j => (g j).1)
       (fun i => (f i).2.val) (fun j => (g j).2.val) w L hl
       (index_injective f hf) (index_injective g hg) (fun i j => hw (f i) (g j)) hfdet
-  exact (not_le_of_gt (Int.lt_add_one _)) he
+  unfold L at he
+  omega
 
 theorem block_variance (A : Matrix (Fin k) (Fin k) ℚ) (w : ι → ℤ)
     (h : BlockForm p w A) (ha : A.det ≠ 0) (μ v : ℝ)
@@ -56,7 +59,9 @@ theorem block_variance (A : Matrix (Fin k) (Fin k) ℚ) (w : ι → ℤ)
   have ht := class_variance Finset.univ (fun i => (m i:ℝ)) (fun i => (w i:ℝ))
     1 k μ v (by exact_mod_cast hm) (by rwa [Finset.card_univ]) (by rwa [Finset.card_univ])
   simp only [one_mul, one_pow] at ht
-  exact ht.trans (by exact_mod_cast ho)
+  have he : (∑ a, ((m a:ℝ)^2 + (m a:ℝ)*(w a:ℝ))) ≤ (padicValRat p A.det:ℝ) := by
+    exact_mod_cast ho
+  exact ht.trans (by simpa only [mul_comm] using he)
 
 #print axioms UniformOddZeta.block_allocation
 #print axioms UniformOddZeta.block_variance

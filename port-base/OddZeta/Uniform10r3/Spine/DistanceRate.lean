@@ -17,8 +17,7 @@ theorem shape_values :
     shape (2*d) = 49 * Real.log (2*d) / 25 - 49 / 20 ∧
     shape (1+d) = 289 * Real.log (1+d) / 100 - 419 / 100 ∧
     shape (1-d) = 9 * Real.log (1-d) / 100 + 3 / 40 := by
-  unfold shape d
-  norm_num [max_def] <;> ring
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> unfold shape d <;> norm_num [max_def] <;> ring
 
 theorem distance_cost_eq (x : ℝ) :
     distanceCost x = varianceCost x (Real.log d) := by
