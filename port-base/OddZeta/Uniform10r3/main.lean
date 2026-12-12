@@ -1,3 +1,4 @@
+import OddZeta.Uniform10r3.Spine.PearsonRank
 import OddZeta.Uniform10r3.Spine.MatchSpan
 import OddZeta.Uniform10r3.Spine.RaiseAll
 import OddZeta.Uniform10r3.Spine.TuplePrimitive
@@ -237,6 +238,30 @@ theorem target_of_exclusion_upper_primes
   target_of_exclusion_upper_cleared exclude upper
     fun r hr h3 => cleared_of_prime_estimates r (primes r hr h3)
 
+/-- The nonvanishing input follows from the concrete Pearson proof. -/
+theorem target_of_rates
+    (upper : ∀ r : ℕ, Odd r → 3 ≤ r → UpperEstimate r)
+    (lower : ∀ r : ℕ, Odd r → 3 ≤ r → LowerEstimate r) : Target :=
+  target_of_rank_and_rates
+    (fun r hr h3 => (eventual_rank r hr h3).frequently) upper lower
+
+theorem target_of_upper_and_primes
+    (upper : ∀ r : ℕ, Odd r → 3 ≤ r → UpperEstimate r)
+    (primes : ∀ r : ℕ, Odd r → 3 ≤ r → PrimeEstimates r) : Target :=
+  target_of_rates upper fun r hr h3 =>
+    lower_of_cleared r hr h3 (cleared_of_prime_estimates r (primes r hr h3))
+
+#print axioms UniformOddZeta.seed_orders
+#print axioms UniformOddZeta.seed_zero
+#print axioms UniformOddZeta.seed_excluded
+#print axioms UniformOddZeta.fits_step
+#print axioms UniformOddZeta.exclude_finite_solution
+#print axioms UniformOddZeta.pearson_rank
+#print axioms UniformOddZeta.target_of_rates
+#check UniformOddZeta.pearson_rank
+#check UniformOddZeta.target_of_rates
+#print axioms UniformOddZeta.target_of_upper_and_primes
+#check UniformOddZeta.target_of_upper_and_primes
 #print axioms UniformOddZeta.local_to_global
 #print axioms UniformOddZeta.certificate_lower
 #print axioms UniformOddZeta.target_of_exclusion_upper_primes
