@@ -1,9 +1,10 @@
 import KTheta6N.Spine.LMiddleResidues
+import KTheta6N.Spine.Finite
 
 /-!
 # Local coefficient bounds for the fixed 6n family
 
-The one import reaches the frozen small, middle and tail proofs. The
+The imports supply the frozen small, middle and tail proofs. The
 equivalence is pointwise for all sufficiently large indices, so it also
 applies along a cofinal set of indices. No high-prime estimate is assumed
 in deriving the equivalence.
@@ -62,8 +63,8 @@ theorem localBounds_iff_highAt :
 theorem integerLift_iff_highAt :
     ∀ᶠ n : ℕ in atTop, IntegerLiftAt n ↔ HighAt n := by
   filter_upwards [localBounds_iff_highAt] with n hn
-  exact (Normalization.integral_normalizer_iff (Family.F n)
-    (Finset.range (12 * n + 1)) (Normalization.Profile.L n)).trans hn
+  unfold IntegerLiftAt
+  exact (normalized_lift_iff n).trans hn
 
 theorem integerLift_iff_highCoefficients :
     (∀ᶠ n : ℕ in atTop, IntegerLiftAt n) ↔ CustomChain.HighCoefficients := by

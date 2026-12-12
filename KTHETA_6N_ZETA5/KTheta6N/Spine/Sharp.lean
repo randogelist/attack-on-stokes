@@ -17,13 +17,14 @@ noncomputable section
 def signedValue (n : ℕ) : ℝ :=
   (Normalization.Profile.multiplier n : ℝ) * rawValue n
 
-theorem signedValue_pos (n : ℕ) : 0 < signedValue n :=
-  mul_pos (by exact_mod_cast multiplier_positive n) (Positive.rawValue_pos n)
+theorem signedValue_pos (n : ℕ) : 0 < signedValue n := by
+  unfold signedValue
+  exact mul_pos (Rat.cast_pos.mpr (multiplier_positive n)) (Positive.rawValue_pos n)
 
 theorem signedValue_log (n : ℕ) :
     Real.log (signedValue n) = Real.log (rawValue n) - CustomPrimeSum.total n := by
-  have hm : 0 < (Normalization.Profile.multiplier n : ℝ) := by
-    exact_mod_cast multiplier_positive n
+  have hm : 0 < (Normalization.Profile.multiplier n : ℝ) :=
+    Rat.cast_pos.mpr (multiplier_positive n)
   unfold signedValue
   rw [Real.log_mul hm.ne' (Positive.rawValue_pos n).ne', multiplier_log,
     sub_eq_add_neg, add_comm] <;> rfl
@@ -82,8 +83,8 @@ theorem degree_eval_of_lift {n : ℕ} {q : Polynomial ℤ} (h : Lift n q) :
   have heq : Int.castRingHom ℚ = algebraMap ℤ ℚ := Subsingleton.elim _ _
   unfold Lift at h
   rw [heq] at h
-  refine ⟨Normalizer.natDegree_of_lift n _ q h, ?_⟩
-  have he := Normalizer.eval_of_lift n _ q h
+  refine ⟨Normalizer.natDegree_of_lift n (Normalization.Profile.multiplier n) q h, ?_⟩
+  have he := Normalizer.eval_of_lift n (Normalization.Profile.multiplier n) q h
   rw [aeval_def] at he
   rw [show Int.castRingHom ℝ = algebraMap ℤ ℝ from Subsingleton.elim _ _]
   exact he

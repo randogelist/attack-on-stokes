@@ -14,6 +14,12 @@ arguments. Check the statement as well as its dependencies.
 - `+KTheta6N.Spine.Finite:leanArts` covers the coefficientwise equivalence
   for an integer lift, the signed multiplier, the large-prime selection
   identities and the integer-polynomial irrationality criterion.
+- `+KTheta6N.Spine.Normalized:leanArts` checks the denominator bound
+  and the passage from a vanishing normalized value to irrationality.
+  At x = a/b, each positive evaluation of an integer polynomial of
+  degree at most D gives b P(x)^(1/D) ≥ 1 for b and D positive.
+  With the full normalized limit zero, the degree and positivity
+  checks need hold only at arbitrarily large indices.
 - `+KTheta6N.main:leanArts` includes the signed bound and integer lift,
   the full normalized limit and their irrationality implication.
   The source uses Lean 4.33.0 and the repository-local NativeMathlib433.

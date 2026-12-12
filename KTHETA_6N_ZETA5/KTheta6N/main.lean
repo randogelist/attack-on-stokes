@@ -3,7 +3,7 @@ import KTheta6N.Spine.CheckedMiddle
 import KTheta6N.Spine.Partition
 import KTheta6N.Spine.RealBound
 import KTheta6N.Spine.Sharp
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import KTheta6N.Spine.Normalized
 
 /-!
 The target is irrationality of the actual zeta value from the fixed
@@ -42,28 +42,18 @@ theorem polynomial_rate (hval : GroupValuations) (hcap : RealEstimate.Elementary
 theorem kTheta_limit (hval : GroupValuations) (hcap : RealEstimate.ElementaryCap) :
     Tendsto (fun n : ℕ =>
       ((Q n).eval₂ (Int.castRingHom ℝ) xi) ^ (1 / (6 * (n : ℝ)))) atTop (𝓝 0) := by
-  have ht : Tendsto (fun n : ℕ => Real.exp (-((n : ℝ)/6))) atTop (𝓝 0) :=
-    Real.tendsto_exp_neg_atTop_nhds_zero.comp
-      (tendsto_natCast_atTop_atTop.atTop_div_const (by norm_num : (0 : ℝ) < 6))
-  refine squeeze_zero' ?_ ?_ ht
-  · filter_upwards [certificate hval hcap] with n hn
-    exact Real.rpow_nonneg hn.2.2.1.le _
-  · filter_upwards [certificate hval hcap, eventually_gt_atTop (0 : ℕ)] with n h hn
-    have hn' : 0 < (n : ℝ) := Nat.cast_pos.mpr hn
-    have hl := (Real.log_lt_iff_lt_exp h.2.2.1).mpr h.2.2.2
-    rw [Real.rpow_def_of_pos h.2.2.1, Real.exp_le_exp]
-    calc
-      _ ≤ -((n : ℝ)^2) * (1 / (6 * (n : ℝ))) :=
-        mul_le_mul_of_nonneg_right hl.le (by positivity)
-      _ = -((n : ℝ)/6) := by field_simp <;> ring
+  apply normalized_limit_of_quadratic (fun n => (Q n).eval₂ (Int.castRingHom ℝ) xi)
+  filter_upwards [certificate hval hcap] with n hn
+  exact hn.2.2
 
 /-- Conditional bridge. The unconditional target has neither binder. -/
 theorem irrational_of_fixed_family (hval : GroupValuations)
     (hcap : RealEstimate.ElementaryCap) :
     Irrational (riemannZeta (5 : ℂ)).re := by
-  apply irrational_of_small_integer_polynomials Q
-  filter_upwards [certificate hval hcap] with n hn
-  exact hn.2
+  refine irrational_of_normalized_cofinal Q ?_ (kTheta_limit hval hcap)
+  intro N
+  obtain ⟨n, hn, h⟩ := ((eventually_ge_atTop N).and (certificate hval hcap)).exists
+  exact ⟨n, hn, h.2.1, h.2.2.1⟩
 
 /-- Alternative interface for comparison with the archived partition. -/
 theorem irrational_of_partition (hval : GroupValuations)

@@ -20,11 +20,14 @@ theorem L_eq_compact_high {n p : ℕ} (hn : Profile.localThreshold ≤ n)
   rw [Profile.L, if_neg (not_lt.mpr hn), if_neg hs, if_neg (not_le.mpr hp),
     if_pos h12, Profile.Lhigh, highOffset_profile]
 
+/-- Specialize the generic theorem before Lean tries to infer the prime
+set and exponent function from the value of the rational product. -/
 theorem normalized_lift_iff (n : ℕ) :
     (∃ Q : Polynomial ℤ, Q.map (Int.castRingHom ℚ) =
       C (Profile.multiplier n) * Family.F n) ↔
-    LocalBounds (Family.F n) (Finset.range (12 * n + 1)) (Profile.L n) :=
-  integral_normalizer_iff _ _ _
+    LocalBounds (Family.F n) (Finset.range (12 * n + 1)) (Profile.L n) := by
+  unfold Profile.multiplier compactNormalizer
+  exact integral_normalizer_iff (Family.F n) (Finset.range (12 * n + 1)) (Profile.L n)
 
 theorem multiplier_positive (n : ℕ) : 0 < Profile.multiplier n :=
   compactNormalizer_pos Profile.L n
@@ -36,3 +39,10 @@ theorem multiplier_log (n : ℕ) :
   log_compactNormalizer Profile.L n
 
 end KTheta6N
+
+#print axioms KTheta6N.integer_scaled_eval₂
+#print axioms KTheta6N.irrational_of_small_integer_polynomials
+#print axioms KTheta6N.normalized_lift_iff
+#print axioms KTheta6N.L_eq_compact_high
+#print axioms KTheta6N.multiplier_positive
+#print axioms KTheta6N.multiplier_log
