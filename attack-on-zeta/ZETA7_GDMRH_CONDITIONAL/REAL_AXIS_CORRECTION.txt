@@ -1,0 +1,131 @@
+ZETA7_GDMRH_CONDITIONAL — REAL-AXIS ANALYTIC CONTRACTION
+========================================================
+Scope: M2c, not a change of final theorem or assumed inputs.
+Evidence: paper derivation and uncompiled source candidate only.
+Previous verified M1 at 9d99e408037886e1da71c9e880a32f39be90e825.
+r7 remains the last submitted request; its last supplied observation is
+RUNNING in cache-probe, run 48931609483, attempt 1, at 04:36:42Z.
+No terminal result was supplied. No new request is made in this cut.
+
+1. Real-axis contraction
+------------------------
+Fix L >= 2. Use D_j(s)=phi(L)*prime-only KINGS series at a_j/q_j.
+Let M_j(s) be the actual von Mangoldt series with progression
+p^v == 1 mod L, p != q_j, phase at p^v, not just at p.
+Let r_j=b_j(1). The centered literal zero resolvent is R_j.
+On U=ball(1,1/4), GDMRH supplies the uniform local L2 bound.
+
+The kernel K_rho(s)=(s-rho)^(-1)-(2-rho)^(-1), Re rho=1/2,
+satisfies
+ K_rho(s)=((2-s)(1-rho)/(s-rho))*K_rho(1).
+On ball(1,3/8), |s-rho|>1/8, |s-1|<3/8, |2-s|<2.
+Consequently |1-rho|/|s-rho|<=4 and
+ |m(t) K_rho(s)|<=8 |m(t) K_rho(1)|.
+Absolute summability at 1 gives uniform normal convergence on
+ball(1,3/8), hence holomorphy there by the Weierstrass theorem.
+Finite character sums preserve holomorphy. The existing verified
+disk receiver bounds R_j uniformly on the real interval (1,9/8).
+This argument uses the current GDMRH proposed encoding's
+zeroSummable field at 1. Its derivation from the exact selected
+inputs remains required before final four-input closure.
+
+Only the following comparison is needed:
+ sup_j sup_(1<sigma<9/8)
+    |M_j(sigma)-r_j/(sigma-1)+R_j(sigma)| < infinity.
+There is no need to continue D_j or M_j or their corrections
+holomorphically across sigma=1.
+
+2. Exact prime-only correction (unconditional)
+-----------------------------------------------
+D_j = M_j - P_j + E_j,
+where P_j is the von Mangoldt nonprime part of M_j, and E_j
+is the q_j term if q_j == 1 mod L. The phase at p^v is the
+actual KINGS polynomial, not the v-th power of the phase at p.
+Mathlib's vonMangoldt.summable_residueClass_non_primes_div
+gives C_L=sum_(n not prime) Lambda(n)*1_(n==1 mod L)/n < infinity.
+For sigma>=1, |P_j(sigma)|<=phi(L)*C_L.
+The omitted prime contribution has norm at most
+phi(L)*log(q_j)/q_j <= phi(L).
+Thus |D_j(sigma)-M_j(sigma)|<=phi(L)*(C_L+1) uniformly in j.
+This is proved in the new RealPrimeCorrection source candidate.
+The exceptional prime is not silently discarded.
+
+3. Exact remaining mixed comparison — paper calculation
+--------------------------------------------------------
+Let q=q_j, a=a_j, m=Lq. For chi=eta*psi induced to m, chi*
+denotes the primitive inducer. Write B_chi=b_j(psi), and
+delta_chi=1 exactly for the principal pair (eta,psi)=(1,1).
+By CRT character orthogonality the mixed series on sigma>1 is
+ M_j(sigma)=sum_(eta,psi) B_chi*(-L'_m/L_m)(sigma,chi).
+The principal weighted residue is r_j, NOT phi(L)*r_j.
+
+Set C_j(sigma)=M_j(sigma)-r_j/(sigma-1).
+Use the primitive completed entire function F_chi*:
+the standard gamma factor (with conductor normalization),
+and s(s-1) for the primitive principal character.
+The exact centered completed logarithmic derivative identity is
+ F'_chi*/F_chi*(sigma)-F'_chi*/F_chi*(2)=R_chi*(sigma).
+Consequently
+ C_j(sigma)+R_j(sigma)=C_j(2)+Gamma_j(sigma)
+                      +r_j*(1/sigma-1/2)
+                      -(I_j(sigma)-I_j(2)),
+where Gamma_j is the parity-weighted centered digamma correction
+and I_j is the local Euler-factor correction. This identity still
+requires a genuine Lean proof and exact primitive normalization.
+
+The centered gamma correction has no conductor log term:
+d/ds log(conductor^(s/2)) is constant and cancels at 2.
+Let S=sum B_chi, T=sum B_chi*eta(-1)*psi(-1).
+Exact orthogonality gives S=phi(L) and
+ T=phi(L)*1_(-1==1 mod L)*e_q(a Q_3(-1)).
+Thus the total coefficient on each of the two gamma parities is
+(S+T)/2 or (S-T)/2, of modulus <=phi(L). The two fixed digamma
+functions are bounded on sigma in [1,9/8]. No sqrt(q) loss.
+
+For p|m, p not dividing the primitive conductor, the extra factor is
+(1-chi*(p)p^(-s)). Its logarithmic derivative is
+  log(p)*sum_(v>=1) chi*(p^v)*p^(-v*s).
+Since gcd(q,L)=1, the CRT primitive conductor factors:
+ cond(eta*psi)=cond(eta)*cond(psi).
+For a fixed p|L, the p-not-dividing-conductor restriction depends only
+on eta. On p^v all psi values agree with their primitive inducers.
+Sum over psi FIRST by Gauss inversion. The resulting coefficient
+has norm <=phi(L), even when eta is restricted. Summing v gives
+ log(p)/(p-1) as the bound for sigma>=1.
+For p=q, only the principal psi survives; its coefficient is r_j.
+The remaining eta sum has norm <=phi(L); log(q)/(q-1)<=1.
+Since |r_j|<=1, these bounds give
+ |I_j(sigma)-I_j(2)| <=
+  2*phi(L)*(1+sum_(p|L) log(p)/(p-1)).
+The anchor has |C_j(2)|<=phi(L)*sum_n Lambda(n)/n^2 + 1,
+using the absolute series and |r_j|<=1.
+
+All constants are independent of q_j. The resulting real-axis
+bound, combined with the verified M1 arithmetic contradiction,
+preserves the original target and exact GDMRH directional bound.
+
+4. Lean status / remaining proof obligations
+---------------------------------------------
+RealPrimeCorrection.lean: prepared exact split and uniform bound.
+ResolventRealReceiver.lean: prepared anchored kernel domination,
+holomorphy, evaluation bound, and mixed comparison receiver.
+No global axiom declaration, sorry, or intentional proof hole added.
+
+The exact outstanding theorem is GDMRHMixedRealProviderSeven
+derived from the existing four selected assumptions, not admitted
+as a fifth assumption. Required remaining formalization:
+ (a) literal FULL_AHVR and universal Dedekind RH type integration;
+ (b) actual centered primitive completed-log-derivative identity
+     and automatic summability/identification of the divisor;
+ (c) finite CRT joined-character/conductor law and exact mixed
+     log-derivative, parity and exceptional Euler-factor aggregation;
+ (d) composition and native verification.
+The historical AHVRPNT donor contains theorems
+poissonIdentity_of_characterWitness and multiplicity_eq_spectral_fiber
+in LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/
+project/src/AHVRPrimeIdentification.lean. These are source hooks,
+not a new proof of complex centered response. Their historical
+dependencies and axiom readout must be checked before using them.
+Do not promote the current explicit comparison provider or
+the GDMRH encoding's well-definedness conditions to established
+consequences. No new CX, no provider pin change, no CI polling.

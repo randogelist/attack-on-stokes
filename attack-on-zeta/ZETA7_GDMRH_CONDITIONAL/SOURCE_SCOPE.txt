@@ -211,3 +211,21 @@ The prior r3 intermediate receiver evidence is preserved.
 r5 is operator-reported PASS; its exact axiom readout remains pending.
 M2c exact analytic correction derivation remains outstanding.
 No new CX, certification, or proof promotion.
+
+M2c SOURCE CANDIDATE — real-axis contraction
+--------------------------------------------
+See REAL_AXIS_CORRECTION.txt for the exact paper calculation and evidence
+boundary. Added RealPrimeCorrection.lean and ResolventRealReceiver.lean.
+The new root audits the unconditional prime-only error bound, literal
+zero-resolvent holomorphy and partial mixed-real receiver. There is no
+need to continue the rational-phase prime-only H_j holomorphically.
+The earlier centered-disk theorem and all prior declarations remain
+intact. The final theorem and four assumptions are unchanged.
+
+r7 (source 7f422df5117268e5f730107b4888751f39c2186f, request
+zeta7-gdmrh-comparison-20261212-e01-r7, run 48931609483 attempt 1)
+was last observed RUNNING in native cache-probe. No terminal receipt.
+This source cut is preparation only. No new compilation submission,
+no restart, no duplicate r7, no cache changes or CI state polling.
+The new source has not been Lean checked. Exact four-input derivation
+of GDMRHMixedRealProviderSeven and summability remains outstanding.

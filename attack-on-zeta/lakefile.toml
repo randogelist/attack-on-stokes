@@ -109,4 +109,6 @@ globs = [
   "ZETA7_GDMRH_CONDITIONAL.Spine.ResidueCancellation",
   "ZETA7_GDMRH_CONDITIONAL.Spine.GaussDirection",
   "ZETA7_GDMRH_CONDITIONAL.Spine.CenteredComparison",
+  "ZETA7_GDMRH_CONDITIONAL.Spine.RealPrimeCorrection",
+  "ZETA7_GDMRH_CONDITIONAL.Spine.ResolventRealReceiver",
 ]

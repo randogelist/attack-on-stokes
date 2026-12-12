@@ -2,6 +2,7 @@ import ZETA7_GDMRH_CONDITIONAL.Spine.Arithmetic
 import ZETA7_GDMRH_CONDITIONAL.Spine.ResidueCancellation
 import ZETA7_GDMRH_CONDITIONAL.Spine.GaussDirection
 import ZETA7_GDMRH_CONDITIONAL.Spine.CenteredComparison
+import ZETA7_GDMRH_CONDITIONAL.Spine.ResolventRealReceiver
 
 set_option autoImplicit false
 noncomputable section
@@ -36,5 +37,12 @@ theorem ZETA7_GDMRH_COMPARISON_RECEIVER_PUBLIC
 #print axioms KINGSApproximantsSeven.phase_tendsto
 #check ZETA7_GDMRH_COMPARISON_RECEIVER_PUBLIC
 #print axioms ZETA7_GDMRH_COMPARISON_RECEIVER_PUBLIC
+
+#check realPrime_mixed_difference_bound
+#print axioms realPrime_mixed_difference_bound
+#check GDMRHSliceSeven.R_differentiableOn
+#print axioms GDMRHSliceSeven.R_differentiableOn
+#check ZETA7_GDMRH_MIXED_REAL_RECEIVER_PUBLIC
+#print axioms ZETA7_GDMRH_MIXED_REAL_RECEIVER_PUBLIC
 
 end Zeta7GDMRH
