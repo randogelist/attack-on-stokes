@@ -1,6 +1,6 @@
 ZETA7_GDMRH_CONDITIONAL — NATIVE WORK-CHECK CANDIDATE
 =====================================================
-Status: SOURCE_PREPARED; not verified.
+Status: M1 NATIVE WORK-CHECK PASS at r3; M2/M3 incomplete.
 Branch main; source baseline 84621baeee1f459438b63788e61a3760de35739e.
 Workflow provider pin observed unchanged: 286f544daf68c3dbb0aba5f3493f105d92157d78.
 Foundation: existing NativeMathlib433, Lean 4.33.0.
@@ -82,3 +82,45 @@ modules and their evidence are retained. The final main module has not yet
 passed. Cache-probe exit 3 is not the final build failure.
 M1 remains pending its exact root build and axiom readout.
 M2/M3 remain outstanding. No new assumptions or closure claims.
+
+NATIVE WORK CHECK r3 — operator-supplied diagnostic receipt
+--------------------------------------------------------
+Request: zeta7-gdmrh-centered-disk-20261212-e01-r3
+Scheduler publication: 08dc773897b4bafebe47ca065c16943284457983.
+Worker: leaner-e-01; run 48928475054 attempt 1.
+Source: 9d99e408037886e1da71c9e880a32f39be90e825.
+Target: +ZETA7_GDMRH_CONDITIONAL.main:leanArts.
+FINISHED, exit_code=0, phase=build, 2026-12-12T04:03:25.153362+00:00.
+Build completed successfully (3687 jobs). Arithmetic and main freshly built.
+Exact public theorem readout:
+  Zeta7GDMRH.ZETA7_CENTERED_DISK_BRIDGE_PUBLIC
+    (h : CenteredPrimeDiskCofinalSeven) :
+    Irrational (AttackOnZetaSeriousCandidateKGRH.oddZeta 3)
+Exact axiom readout: [propext, Classical.choice, Quot.sound].
+M1: kernel-checked intermediate bridge with explicit centered-disk premise.
+!=! scoped to the M1 receiving bridge only. Not final certification,
+database admission, published binary, or the four-input conclusion.
+The cache-probe exit 3 records preceded the successful build.
+
+M2 SOURCE CANDIDATE — elementary principal residue cancellation
+--------------------------------------------------------------
+The selected final assumptions and target are unchanged. The new
+ResidueCancellation module attempts the elementary finite-field route
+instead of importing a sharp Weil bound. For degree d+1 < q, use
+W(q,0)=0, W(q,d+1)=sqrt(1/q + W(q,d)); the complete character sum
+is bounded by q*W(q,d). This follows by the exact shift-square identity,
+linear additive orthogonality, and degree descent for nonzero shifts.
+For the polynomial C(a)*X^8*(X-1), a != 0, q > 9, the degree is 9.
+The principal coefficient equals (complete sum - 1)/(q-1), exactly
+normalizing over nonzero residues, and is bounded by 2*(W(q,8)+1/q).
+W(q,8) tends to zero as q tends to infinity, giving the required limit.
+No additional CX or global axiom is introduced. This is source-prepared,
+not verified; the new root audit preserves the previous M1 theorem and
+adds the exact residue limit. M2 still requires the analytic adapter.
+The original AHVRBuild and AHVRForward source files are recovered under
+LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/.
+The archived project source lacks its Lake configuration at that path;
+its imports and the exact literal upstream interface must be integrated,
+not replaced with an abstract placeholder. The GDMRH zero-resolvent to
+centered-prime correction identity remains unformalized. Exact literature
+provenance for GDMRH is still unverified. No workflow pin changed.

@@ -106,4 +106,5 @@ globs = [
   "ZETA7_GDMRH_CONDITIONAL.Spine.PhaseLimit",
   "ZETA7_GDMRH_CONDITIONAL.Spine.CenteredSlice",
   "ZETA7_GDMRH_CONDITIONAL.Spine.Arithmetic",
+  "ZETA7_GDMRH_CONDITIONAL.Spine.ResidueCancellation",
 ]
