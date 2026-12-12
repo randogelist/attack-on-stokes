@@ -1,6 +1,6 @@
 import BKQRH_OZI.Spine.VonMangoldt
 import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.EMIdentity
-import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DiskSamples
+import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DiskFinite
 import BKQRH_OZI.Spine.Apery
 import BKQRH_OZI.Spine.Density
 import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZIImplication
@@ -59,5 +59,12 @@ theorem bkqrh_implies_ozi_from_weyl_and_samples
     (hw : MangoldtPolynomialWeyl) (hs : DiskSampleAccuracy) :
     CX_BKQRH → OZI :=
   bkqrh_implies_ozi_from_samples hw em12Estimate hs
+
+/-- The analytic checks here are just two rows of finite expressions.
+No Taylor derivatives, integral identities or zeta enclosures are inputs. -/
+theorem bkqrh_implies_ozi_from_finite_tests
+    (hw : MangoldtPolynomialWeyl) (ht : FiniteDiskTests) :
+    CX_BKQRH → OZI :=
+  bkqrh_implies_ozi_from_weyl_and_samples hw (sampleAccuracy_of_finite ht)
 
 end BKQ

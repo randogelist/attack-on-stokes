@@ -116,6 +116,24 @@ Re w > −2 by domination of its derivative. At a target with Re w ≤ 1 and
 distance at least 12 from 1, the horizontal line through the target misses
 the pole, so analytic uniqueness extends the formula to that point.
 
+### Finite numerical target
+
+[DiskFinite.lean](BKQRH_ODD_ZETA_IRRATIONALITY/Spine/DiskFinite.lean)
+expands the first 13 Taylor coefficients at each center into finite
+expressions. Its candidate endpoint takes `MangoldtPolynomialWeyl` and
+`FiniteDiskTests` before `CX_BKQRH`. At each order n, the rising-product
+derivatives obey
+
+    D(r+1,n) = (a+r)D(r,n) + n D(r,n−1).
+
+The last term vanishes at n = 0. The reciprocal term contributes
+16(−1)^n n!/(a−1)^(n+1). The exponential term at k contributes
+(−log k)^n exp(−a log k). Applying the product rule and dividing by n!
+leaves just finite arithmetic and evaluations of log and exp.
+An independent 55-digit interval computation gave maximum discrepancies
+below 1.37·10⁻⁹ and 1.04·10⁻⁹ for the two tables. The required upper bound
+is 10⁻⁶. This numerical check does not supply a proof of `FiniteDiskTests`.
+
 ## Native source configuration
 
 - Package directory `BKQRH_OZI` in randogelist/attack-on-stokes
