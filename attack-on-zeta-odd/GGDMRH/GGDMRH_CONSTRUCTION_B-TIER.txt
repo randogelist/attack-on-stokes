@@ -1,0 +1,549 @@
+GGDMRH_CONSTRUCTION
+===================
+VERSION: 1.0
+BRANCH: main
+MODE: B-Tier
+TARGET: GGDMRH_CONSTRUCTION
+DEFINITION AUTHORITY: attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt
+SOURCE SNAPSHOT: 2d7daa20aabfb89b618fd04e6f6fdd90ffe02723
+PROVIDER PIN OBSERVED: randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
+PATCH NOTES OBSERVED AT: 65bf1f1591988e0fb3b73260a2bee50ab815506d
+PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS (unchanged)
+MESO: construct actual GGDMRH witnesses for the prescribed odd-zeta
+family F_zeta={(zeta(2k+1), X^(3k-1)(X-1)): k>=1}, at every L>=2.
+The restricted zeta(7) cofinal-factorial target remains a weaker
+subcase, not a replacement of the full construction target.
+ROUTE: conditional on Dirichlet GRH only. GGDMRH is NOT admitted.
+
+0. SOURCE ANCHORS AND CLASSIFICATION
+====================================
+The definition, centering, approximants, and actual primitive
+multiplicities are unchanged. Reopened at the source snapshot:
+  attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt
+  langlands-assembly/AHVRPNT_KGRH_MASTER_ISOMETRY_B-TIER.txt
+    BX04/05 (metric KGRH and category obstruction);
+    BX36--39 (quantitative germ and subpower transfer; comparison);
+    BX74--81 (averaged frame, localization and fourth moments).
+  langlands-assembly/KGRH_GENERALIZED_PROPERTIES_B-TIER.txt
+    BX47--53 (dyadic arithmetic, Gauss frame, GRH mean-square supply).
+  langlands-assembly/KGRH_WEAK_COFINAL_SEVEN_B-TIER.txt
+    WX-01 (deterministic zeta(7) cofinal cancellation remains open).
+  attack-on-zeta-odd/STRONG_KGRH_RH_DERIVATION_B-TIER.txt
+    sections 10.10--10.12 (selected directional L2 hypothesis).
+  attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/CenteredComparison.lean
+  attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/GaussDirection.lean
+
+The new construction concerns the actual prime-conductor GGDMRH
+family, not only continuation of the limiting prime series and not
+the different prime-power conductor frame. Its metric theorem below
+constructs witnesses for almost all real alpha, simultaneously for
+all nonconstant integer polynomials and all L>=2. That does NOT
+construct witnesses at the prescribed zeta values. The previous
+DEFINITION_EQUIVALENCE target remains separately paper-closed.
+No claim of priority in the literature; no fresh literature search
+available. No theorem-level native receipt is inferred.
+
+1. INPUTS AND NOTATION
+======================
+AX-01 Finite additive and multiplicative character orthogonality,
+      Parseval, Cauchy--Schwarz, elementary polynomial fiber bound.
+AX-02 Classical conditional character PNT: under CX-01, for every
+      Dirichlet character chi modulo m and x>=2,
+        S_chi(x)=sum_{n<=x} Lambda(n)chi(n)
+          = delta_chi*x+O(sqrt(x)log^2(mx)).
+      Here delta_chi=1 for the principal character, 0 otherwise;
+      the implied constant can be taken absolute. This is the
+      standard GRH explicit-formula estimate, not a new CX. For an
+      imprimitive character subtract the missing prime-power terms
+      at primes dividing m; their total absolute value is at most
+      omega(m)log x, absorbed in the stated bound. The principal
+      character uses ordinary RH. It is used only under CX-01.
+AX-03 Classical entire primitive completion, order-one Hadamard
+      factorization and standard zero counting N_chi(T)
+      = O((T+1)log(c(T+2))) for fixed conductor c (also xi).
+      Under CX-01 the zeros lie on the critical line; the centered
+      logarithmic derivative is exactly the centered divisor sum.
+AX-04 Standard Weil bound for a nonconstant additive polynomial
+      sum of degree d<q over F_q when q does not divide its leading
+      coefficient. No finite-field RH conjecture is consumed.
+AX-05 Partial summation, absolute convergence on Re s>1,
+      holomorphic normal convergence, submean, Montel,
+      Hadamard three-circle theorem, and identity theorem.
+AX-06 Lebesgue measure, Tonelli, Fatou, Markov, Borel--Cantelli,
+      countable full-measure intersections; Euclid/Bertrand.
+AX-07 Fixed-modulus PNT in progressions, cyclotomic polynomial
+      irreducibility, Baire category theorem.
+
+CX-01 DIRICHLET_GRH:
+      Every nontrivial zero of every primitive Dirichlet L-function,
+      including conductor 1, lies on Re s=1/2.
+      Role: uniform character PNT and identification of the actual
+      critical-line divisor with the full completion divisor.
+      No universal Dedekind RH, FULL_AHVR, AHVRPNT, GDMRH, or GGDMRH
+      hypothesis is additionally consumed. This is a paper-level
+      classical comparison route, not a silent change of the
+      existing formal GDMRHCP signature.
+
+Fix L>=2, P in Z[X] of degree d>=1, and a real alpha.
+Omega={Re s>1/2}. A prime q is good if q>max(L,d) and q does not
+divide the leading coefficient of P. Only finitely many primes
+are excluded; removing them does not alter cofinal existence.
+For each a in F_q, including 0 in the averaged identities, put
+  b_a(psi)=(q-1)^(-1)sum_{u in F_q^*} e(aP(u)/q)conj(psi(u)),
+  r_a=b_a(1),
+  F_psi(s)=sum_{eta mod L} R_{(eta psi)^*}(s),
+  R_{a,q}(s)=sum_{psi mod q} b_a(psi) F_psi(s).
+All these depend on P,L as well. The character product eta psi
+is induced to modulus Lq, then its primitive inducer is taken.
+The centered R_chi and actual zero multiplicities are the D02--D04
+of the definition dossier. For construction at alpha select a_q
+as the nearest integer to q*alpha subject to q not dividing a_q,
+with ties resolved by the smaller integer. This fixed tie rule is
+an admissible choice, not a restriction on the original definition.
+It is periodic in alpha modulo 1 after reduction of a_q modulo q.
+By definition BX-01, |a_q/q-alpha|<=1/q.
+
+2. PAPER-CLOSED CONSTRUCTION ENDPOINTS
+======================================
+
+[BX-01] GGDMRH_EXACT_GAUSS_FRAME
+Dependencies: AX-01. CX: none.
+For any finite complex vector (v_psi) indexed by characters mod q,
+write f(u)=sum_psi conj(psi(u))*v_psi on F_q^*. Then
+  sum_psi b_a(psi)v_psi
+    = (q-1)^(-1)sum_u e(aP(u)/q)f(u).
+Additive orthogonality gives the exact equality
+  q^(-1)sum_{a mod q}|sum_psi b_a(psi)v_psi|^2
+    = (q-1)^(-2)sum_{v mod q}|sum_{u:P(u)=v} f(u)|^2.
+Every fiber has at most d elements because P mod q is nonconstant
+of degree d. Cauchy--Schwarz and character Parseval yield
+  <= d*(q-1)^(-2)sum_u |f(u)|^2
+   = d/(q-1)*sum_psi |v_psi|^2.
+Also sum_psi|b_a(psi)|^2=1 for every a, including a=0, by
+multiplicative Parseval of the unit-modulus phase. Thus
+  sum_psi |b_a(psi)| <= sqrt(q-1).
+No averaging identity controls a particular row without further
+information. The factor d is a fiber-size bound, not a claim that
+the Gauss matrix is unitary for arbitrary P.
+
+[BX-02] GGDMRH_GRH_CHARACTER_MEAN_SQUARE_SUPPLY
+Dependencies: AX-01--03, AX-05; CX-01.
+For chi modulo m=Lq set
+  C_chi(s)=-L'/L(s,chi)-delta_chi/(s-1),
+with the principal pole removed. It is holomorphic on Omega by
+GRH, including the removable value at 1. The pole subtraction
+also follows directly by Abel integration of AX-02.
+For a nonempty compact K subset Omega, let sigma_K=min Re s>1/2.
+Put N=q-1>=2 and E_chi(x)=S_chi(x)-delta_chi*x.
+On Re s>1, partial summation, followed by holomorphic continuation
+to Omega, gives
+  C_chi(s)=sum_{n<=N}Lambda(n)chi(n)n^(-s)
+            -delta_chi*I_N(s)+T_chi,N(s),
+  I_N(s)=integral_1^N x^(-s)dx,
+  T_chi,N(s)=-E_chi(N)N^(-s)
+             +s*integral_N^infinity E_chi(x)x^(-s-1)dx.
+The last integral converges locally normally since sigma_K>1/2.
+In particular, writing delta=sigma_K-1/2>0,
+  sup_K |T_chi,N| <<_{K,L} q^(-delta)log^2 q.
+This bound is uniform in chi modulo Lq, including principal.
+Indeed integral_N^infinity x^(-1-delta)log^2(mx)dx is
+O_delta(N^(-delta)(1+log^2(mN))).
+
+Put B_psi(s)=sum_{eta mod L} C_{eta psi}(s). Orthogonality in eta
+and the fact that eta psi is principal iff eta and psi are principal
+give
+  B_psi(s)=A_psi,N(s)-1_{psi=1}I_N(s)
+                +O_{K,L}(q^(-delta)log^2 q),
+  A_psi,N(s)=phi(L)sum_{n<=N,n=1 mod L}
+                    Lambda(n)psi(n)n^(-s).
+For n<=q-1 the residues are distinct units mod q. Therefore
+  (q-1)^(-1)sum_psi |A_psi,N(s)|^2
+   =phi(L)^2 sum_{n<=N,n=1 mod L}Lambda(n)^2 n^(-2 Re s)
+   <=phi(L)^2 sum_{n>=1}Lambda(n)^2 n^(-2 sigma_K)<infinity.
+The principal correction contributes at most
+  |I_N(s)|^2/(q-1)
+   <= (integral_1^N x^(-sigma_K)dx)^2/(q-1).
+For sigma_K<1 this is O(q^(1-2sigma_K)); at sigma_K=1 it is
+O(log^2 q/q); for sigma_K>1 it is O(1/q). In all cases it is
+bounded and tends to zero. Squaring the three summands gives
+  sup_{q good,s in K}(q-1)^(-1)sum_psi |B_psi(s)|^2 < infinity.
+
+For the actual primitive inducer chi* of chi=eta psi, Hadamard
+factorization under CX-01 gives
+  R_chi*(s)=F_chi*'(s)/F_chi*(s)-F_chi*'(2)/F_chi*(2),
+where F_chi* here denotes the normalized entire completion, not
+the eta aggregate F_psi. Zero counting in AX-03 gives
+sum_t m_chi*(t)/(1+t^2)<infinity, e.g. by dyadic decomposition;
+the centered series is normally convergent by definition BX-02.
+To compare with C_chi, set
+  J_chi(s)=sum_{p|Lq,p not dividing cond(chi*)}
+          log(p)chi*(p)p^(-s)/(1-chi*(p)p^(-s)).
+Euler-factor differentiation yields C_chi*=C_chi+J_chi.
+Using parity epsilon in {0,1} and the xi principal normalization,
+  R_chi*(s)=C_chi(2)-C_chi(s)+J_chi(2)-J_chi(s)
+             +g_epsilon(s)+delta_chi*(1/s-1/2),
+  g_epsilon(s)=(digamma((s+epsilon)/2)
+                    -digamma((2+epsilon)/2))/2.
+The conductor logarithm cancels in the centered difference. On K,
+the gamma terms and 1/s are bounded, and
+  |J_chi(s)|<=sum_{p|Lq}log(p)p^(-sigma_K)/(1-p^(-sigma_K))
+is bounded independently of q and chi, because the primes dividing
+L are fixed and there is only one possible additional prime q.
+The same is true at 2. Thus
+  F_psi(s)=B_psi(2)-B_psi(s)+O_{K,L}(1)
+uniformly in psi. Apply the previous B mean-square bound to
+K union {2}. This proves
+  sup_{q good,s in K}(q-1)^(-1)sum_psi |F_psi(s)|^2 < infinity.
+This argument uses classical GRH, not the unverified current
+GDMRHCP theorem nor any abstract AHVR witness.
+
+[BX-03] GGDMRH_AVERAGED_DIRECTIONAL_SUPPLY
+Dependencies: BX-01/02; CX-01.
+Insert v_psi=F_psi(s) into the exact frame. For every compact K in
+Omega,
+  sup_{q good,s in K} q^(-1)sum_{a mod q}|R_{a,q}(s)|^2 < infinity.
+If U is relatively compact open, all R_a,q are continuous and
+their squares integrable on U. Integrating the finite sum and
+using K=closure U proves
+  q^(-1)sum_{a mod q} integral_U |R_{a,q}(s)|^2 dA(s) <= C_U.
+This is the averaged supply needed for metric construction; it
+does not by itself identify good rows at any prescribed alpha.
+
+[BX-04] GGDMRH_METRIC_COFINAL_EXTRACTION
+Dependencies: BX-03, AX-06, definition BX-01; CX-01.
+Use the nested exhaustion
+  K_m={s:1/2+1/m<=Re s<=m, |Im s|<=m}, m>=2,
+  U_m=interior K_m.
+Fix any predetermined cofinal sequence of good primes q_n.
+Define measurable step functions on T=R/Z:
+  E_{n,m}(alpha)=integral_{U_m}|R_{a_{q_n}(alpha),q_n}|^2 dA.
+The nearest-lift error bound implies that the cell selecting any
+nonzero residue a modulo q has measure at most 2/q: it lies in
+the circular arc dist_T(alpha,a/q)<=1/q. Ties cause no problem.
+Hence
+  integral_T E_{n,m} <= (2/q_n)sum_{a!=0}integral_{U_m}|R_a,q_n|^2
+                     <= 2 C_{U_m}.
+Choose lambda_m=2^(-m)/(1+2 C_{U_m})>0 and
+  J_n(alpha)=sum_{m>=2}lambda_m E_{n,m}(alpha).
+Tonelli and the preceding estimates give integral J_n<=sum 2^-m.
+By Fatou, liminf_n J_n(alpha) is finite for Lebesgue-a.e. alpha.
+For each such alpha choose a subsequence n_j with J_{n_j}(alpha)
+bounded by one finite constant B(alpha). Every m then has
+E_{n_j,m}<=B(alpha)/lambda_m, on the SAME subsequence. Each
+relatively compact U in Omega lies in some U_m, so this is GGDMRH
+for (alpha,P,L). The characterwise summability and integrability
+fields already hold by BX-02/03.
+Intersect over the countable set of nonconstant integer P and L>=2
+to get a single full-measure set of alpha. The common set of
+parameters works for all slices, although the selected
+subsequences may depend on the slice.
+This proves an actual conditional existence theorem, not just
+a mean-square estimate or limiting prime-series continuation.
+
+[BX-05] GGDMRH_UNIFORM_CLASSICAL_PRIME_COMPARISON
+Dependencies: BX-02, AX-01/03/05; CX-01.
+For fixed a,q put
+  D_{a/q}(s)=phi(L)sum_{p prime,p=1 mod L}
+                       log(p)p^(-s)e(aP(p)/q),
+  H_{a,q}(s)=D_{a/q}(s)-r_a/(s-1) on Re s>1.
+The actual primitive coefficient
+  G(n)=sum_eta sum_psi b_a(psi)*(eta psi)^*(n)
+factorizes as (sum_eta eta*(n))*(sum_psi b_a(psi)psi*(n)).
+Indeed conductors of the two inducing factors are coprime
+because q is prime and q>L. Primitive induction is multiplicative
+for coprime conductors, also at nonunits.
+If q does not divide n, the second factor is e(aP(n)/q) by
+inversion; if q divides n, the nonprincipal characters modulo
+q vanish and only the primitive principal contribution r_a remains.
+The first factor has modulus <=phi(L). Thus |G(n)|<=phi(L)
+for every positive integer n. On gcd(n,Lq)=1,
+  G(n)=phi(L)1_{n=1 mod L}e(aP(n)/q).
+The same bound holds at the units +1 and -1.
+
+Let M(s)=sum_n Lambda(n)G(n)n^(-s) for Re s>1, the actual
+primitive Mangoldt aggregate. The difference E(s)=M(s)-D_{a/q}(s)
+is a normally convergent correction on Omega: for sigma>1/2,
+  |E(s)| <= phi(L)[ sum_p log(p)p^(-2sigma)/(1-p^(-sigma))
+                         +2 sum_{p|Lq}log(p)p^(-sigma)]
+on Re s>=sigma. This bound is uniform in a and q. It follows
+by separating prime powers of exponent >=2 and the finitely
+many exceptional primes dividing Lq. Also
+  |M(2)|<=phi(L)sum_n Lambda(n)n^(-2).
+The weighted principal coefficient is precisely r_a, since the
+primitive conductor of eta psi is 1 iff both factors are principal.
+The parity correction is exactly
+  Gamma(s)=G(1)(g_0(s)+g_1(s))/2
+          +G(-1)(g_0(s)-g_1(s))/2,
+and is compact-uniform in a,q by the two-moment bound.
+Summing the actual completed logarithmic derivatives under GRH
+now gives on Re s>1
+  R_{a,q}(s)=M(2)-M(s)+Gamma(s)
+       +r_a*(1/s-1/2+1/(s-1)-1).
+Rearranging gives the holomorphic continuation of H to Omega
+and the exact identity
+  H_{a,q}(s)+R_{a,q}(s)
+    =M(2)-r_a+Gamma(s)+r_a*(1/s-1/2)-E(s).
+Consequently
+  sup_{q good,a mod q}sup_{s in K}|H_{a,q}(s)+R_{a,q}(s)|<infinity
+for every compact K in Omega. This argument bounds the aggregate
+corrections directly: an O(1) bound on each character correction
+followed by an l1 Gauss sum would lose a factor sqrt(q).
+This is a classical comparison at paper level with Dirichlet GRH
+as the only CX. No current Lean bridge pass is asserted.
+
+[BX-06] GGDMRH_DYADIC_SUBPOWER_CONSTRUCTION
+Dependencies: BX-05, AX-04/05/06, definition BX-04; CX-01.
+Select once and for all by Bertrand a prime q_n in
+[2^n,2^(n+1)) for each sufficiently large n, discarding the
+finite bad initial primes. For a fixed real alpha choose any
+admissible nearest lifts a_n, and H_n=H_{a_n,q_n}, R_n=R_{a_n,q_n}.
+On Re s>=1+delta with 0<delta<d/2,
+  sup |H_n(s)-D_alpha(s)| <<_{P,L,delta} q_n^(-delta/d)log q_n.
+Proof: |e((a_n/q_n)P(p))-e(alpha P(p))|
+<= C_P min(1,p^d/q_n). Split the absolutely convergent prime
+series at Y=q_n^(1/d), majorize by all integers, and bound
+  q_n^(-1)sum_{2<=m<=Y}(log m)m^(d-1-delta)
+  +sum_{m>Y}(log m)m^(-1-delta)
+by O(q_n^(-delta/d)log q_n). The principal pole contribution
+is O(q_n^(-1/2)/delta) since the Weil bound for good q and a!=0
+gives |r_a|<=((d-1)sqrt(q)+1)/(q-1). This is absorbed by the
+same rate. In particular all these germs tend to D_alpha.
+
+Fix the conformal map s(w)=1/2+(1+w)/(1-w), |w|<1. Set
+h_n(w)=H_n(s(w)). On |w|<=r0=1/4, Re s(w)>=11/10, so
+  sup_{|w|<=r0}|h_(n+1)-h_n| << (n+1)2^(-n/(10d)).
+Assume the following explicit sufficient test for the SAME
+predetermined dyadic prime sequence (not admitted as a CX):
+  (SP) for every compact K in Omega and epsilon>0,
+       sup_K |R_n|=O_{K,epsilon,alpha,P,L}(q_n^epsilon).
+By BX-05 the same holds for H_n. For r0<r<R<1 let
+lambda=log(R/r)/log(R/r0) in (0,1).
+Hadamard three-circle applied to h_(n+1)-h_n gives
+  sup_{|w|<=r}|h_(n+1)-h_n|
+    << (n+1)^lambda *
+          2^(-n[lambda/(10d)-(1-lambda)epsilon]).
+Here the outer-disk bound uses q_(n+1)<2^(n+2), so no
+uncontrolled ratio of successive conductors is assumed.
+Choose epsilon small enough that the exponent in brackets is
+positive. The differences are summable on this disk. Exhaustion
+over all r<1 yields convergence in O(Omega) of H_n to a
+holomorphic continuation of D_alpha. BX-05 now gives local
+uniform boundedness of R_n, hence GGDMRH on the ENTIRE chosen
+dyadic sequence, by the definition's submean equivalence.
+Conversely GGDMRH on this same sequence immediately implies SP.
+The local L2 version of SP is equivalent by submean on a larger
+compact neighborhood and relabeling epsilon.
+Therefore on a fixed dyadic prime sequence:
+  GGDMRH_MS <=> local subpower bounds <=> locally bounded R_n.
+This does not assert that every existential GGDMRH witness can
+be chosen dyadic. It is a constructive route to a witness.
+Cross-reference: the earlier KGRH master BX36/37 obtained
+continuation of the limiting germ; the uniform comparison now
+also supplies the actual GGDMRH witness on this sequence.
+
+[BX-07] GGDMRH_METRIC_FULL_DYADIC_SEQUENCE
+Dependencies: BX-03/06, AX-06; CX-01.
+On the prescribed dyadic sequence, the step functions E_{n,m}
+in BX-04 have uniformly bounded Lebesgue expectations. For
+every m>=2 and every epsilon>0,
+  measure{alpha:E_{n,m}(alpha)>q_n^epsilon}
+     <= 2 C_{U_m} q_n^(-epsilon).
+This is summable in n because q_n>=2^n. Borel--Cantelli, followed
+by countable intersection over m and epsilon=1/r (r>=1), gives
+local subpower L2 growth along the entire dyadic sequence for
+almost every alpha. Submean gives SP; apply BX-06.
+Thus, under Dirichlet GRH, there exists a full Lebesgue-measure
+subset A of R such that for every alpha in A, every nonconstant
+P in Z[X] and every L>=2, GGDMRH holds using the prescribed
+dyadic prime sequence, after omission of the finite bad prefix.
+Countability of (P,L) proves the simultaneous statement; the
+prime sequence can be the same before omission for all slices.
+The canonical nearest-lift rule is retained. The conclusion
+includes actual local uniform bounds and not merely q^epsilon
+growth, because the quantitative germ argument removes the
+subpower loss. In particular the weaker cofinal existence
+statement is proved on a full-measure family. No membership
+assertion for any prescribed zeta(2k+1) is made.
+
+[BX-08] GGDMRH_FINITE_ARITHMETIC_GRID_RECEIVER
+Dependencies: BX-01/05/06, AX-02/05; CX-01.
+For all x>=2 write the actual rational-twist prime statistic
+  S_{a,q}(x)=phi(L)sum_{p<=x,p=1 mod L}log(p)e(aP(p)/q).
+Imprimitive character orthogonality and Gauss inversion give
+the corresponding von Mangoldt sum restricted to gcd(n,Lq)=1
+as sum_eta,psi b_a(psi) S_{eta psi}(x).
+The principal main term is r_a*x. AX-02 and
+sum_psi|b_a(psi)|<=sqrt(q-1) bound its error by
+O_L(sqrt(q*x)log^2(Lqx)). Removing proper prime powers costs
+O_L(sqrt(x)log^2 x): use p<=sqrt(x), at most log_2(x) exponents,
+and log p<=log x (or sum over the exponent levels).
+More explicitly each prime contributes at most log x across all
+proper powers, hence the crude O(sqrt(x)log x) already suffices.
+Restoring p=q if applicable costs O_L(log x). Thus
+  S_{a,q}(x)-r_a*x=O_L(sqrt(q*x)log^2(Lqx))
+uniformly in q,a. This is a standard coarse bound; its sqrt(q)
+loss is not claimed to close the selected direction.
+
+Use the rectangles K_m of BX-04 and the deterministic integer
+cutoff X=q^m. Define the finite entire function
+  T_{m,a,q}(s)=phi(L)sum_{p<=q^m,p=1 mod L}
+       log(p)p^(-s)e(aP(p)/q)-r_a*integral_1^(q^m) x^(-s)dx.
+The integral has the removable value log(q^m) at s=1.
+By centered Abel summation exactly as in BX-02,
+  H_{a,q}(s)-T_{m,a,q}(s)
+    =-[S_{a,q}(X)-r_a*X]X^(-s)
+       +s*integral_X^infinity [S_{a,q}(x)-r_a*x]x^(-s-1)dx.
+Uniformly on K_m this is
+  O_{m,L}(sqrt(q)*X^(-1/m)log^2(LqX))
+    =O_{m,L}(q^(-1/2)log^2 q).
+The continuation follows by normal convergence of the error
+integral. Together with BX-05 and the exhaustion this proves,
+for ANY admissible cofinal sequence with q good:
+  GGDMRH_MS for that sequence iff
+  for every m>=2, sup_j sup_{K_m}|T_{m,a_j,q_j}|<infinity.
+
+A finite evaluation grid is sufficient. On K_m the derivative
+bound
+  |T'_{m,a,q}(s)| <= phi(L)*q^m*(log(q^m))^2
+                         +q^m*log(q^m)
+uses |r_a|<=1 and Re s>0. Make a rectangular grid G_{m,q}
+with mesh at most q^(-m-1) in both coordinates, including each
+rectangle boundary (subdivide with rational coordinates).
+Every point of K_m is within sqrt(2)*q^(-m-1) of a grid point;
+the straight segment remains inside the convex rectangle.
+The mean-value integral bound gives
+  0<=sup_{K_m}|T|-max_{s in G_{m,q}}|T(s)|
+           =O_{m,L}(q^(-1)log^2 q).
+Hence define the finite real-valued test
+  M_{m,q}(alpha,P,L)=max_{s in G_{m,q}}|T_{m,a_q,q}(s)|.
+For the original existential slice one may choose any allowed
+nearest lift at ties and use the same test. In the fixed tie
+rule version, all M use that particular rule. The exact
+criterion with the same lift choice is
+  exists cofinal good primes q_j:
+      for every m>=2, sup_j M_{m,q_j}<infinity.
+On the fixed dyadic sequence it is equivalent also to
+  for every m>=2 and every epsilon>0,
+      M_{m,q_n}=O(q_n^epsilon),
+by BX-06. These are finite-grid readouts of finite prime sums
+and an explicit principal compensation, not tests of infinitely
+many zero ordinates. They are necessary and sufficient on the
+stated sequence and retain every quantifier of the original
+construction. No claim is made that the unbounded quantifiers
+are decidable by a finite numerical check, or that ties at
+computable real parameters can always be resolved algorithmically.
+The prescribed odd-zeta row estimate remains open.
+
+[BX-09] GGDMRH_RATIONAL_AND_CATEGORY_OBSTRUCTION
+Dependencies: BX-05, AX-05/07, definition BX-01/04; CX-01.
+For ANY GGDMRH witness sequence, H_j is locally bounded on
+Omega by BX-05. On Re s>1 it converges to D_alpha by dominated
+convergence of phases and r_j->0 by AX-04. Montel and analytic
+uniqueness produce a holomorphic continuation of D_alpha to
+Omega. This needs no dyadic assumption.
+If alpha=A/B is rational and B divides L, then on p=1 mod L
+the phase is the nonzero constant e(AP(1)/B). Fixed-modulus
+PNT gives
+  lim_{sigma down to 1}(sigma-1)D_alpha(sigma)
+     =e(AP(1)/B)!=0.
+So no GGDMRH witness exists on that modulus. In particular
+GGDMRH at all L, or at cofinally many factorial L, implies
+irrationality of alpha under CX-01. For the selected odd-zeta
+family, this would establish all odd-zeta irrationalities;
+the k=3 cofinal-factorial subcase already implies zeta(7)
+irrationality.
+
+For fixed P,L and any prime q>L with q not dividing a, the
+rational alpha=a/q gives principal residue
+  r_a=(q-1)^(-1)sum_{u!=0}e(aP(u)/q)!=0.
+Indeed vanishing would force the integer polynomial of residue
+multiplicities of degree <=q-1 to be a multiple of the
+cyclotomic polynomial Phi_q=1+X+...+X^(q-1), impossible
+since its coefficient sum q-1 is not divisible by q.
+CRT and fixed-modulus PNT give this residue exactly. Such
+rationals are dense. For each N>=1 the set
+  union_{1<sigma<1+1/N}{alpha: |D_alpha(sigma)|>N}
+is open by absolute convergence and dense by those rational
+residues. Their intersection is residual and D_alpha is
+unbounded near 1 there. It is disjoint from the GGDMRH slice
+under CX-01. Hence the set of parameters with GGDMRH at a
+fixed P,L is meagre, and by BX-07 it has full Lebesgue measure
+under CX-01. Countable intersection gives the same
+measure/category distinction for simultaneous all-P/all-L
+parameters. This reuses the established KGRH category argument,
+and is a precise obstruction to inferring the selected row
+from average, density, or irrationality alone.
+
+3. MASTER CONSTRUCTION STATUS
+==============================
+Proved conditional metric theorem:
+  DIRICHLET_GRH ->
+  exists full-measure A subset R:
+    for every alpha in A, every P in Z[X] of degree>=1,
+    every L>=2, GGDMRH(alpha,P,L) on the selected dyadic primes.
+
+Proved exact selected-sequence reduction:
+  DIRICHLET_GRH ->
+  [GGDMRH(alpha,P,L) iff there is one admissible sequence
+   with the finite-grid tests of BX-08 uniformly bounded
+   for every m>=2].
+For the fixed dyadic sequence subpower growth of these finite
+tests suffices and is equivalent to GGDMRH on that sequence.
+
+The earlier definition equivalence remains unconditional as
+an implication between well-definedness-bearing formulations.
+The actual construction results of this dossier use CX-01.
+
+[WX-01] GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION
+OPEN.
+Exact target: for every k>=1 and every L>=2, with
+alpha=zeta(2k+1), P=X^(3k-1)(X-1), construct one cofinal
+prime-conductor sequence and allowed nearest lifts such that
+for every m>=2 the BX-08 finite-grid readouts are uniformly
+bounded on that same sequence. Equivalently under CX-01,
+construct the GGDMRH witnesses of the definition dossier.
+A sufficient route is to prove, on the predetermined dyadic
+prime sequence with its nearest-lift selection, for each
+m>=2 and epsilon>0:
+  M_{m,q_n}(zeta(2k+1),Q_k,L)=O(q_n^epsilon).
+Neither this sufficient estimate nor the exact weaker cofinal
+condition is established at these prescribed parameters.
+The almost-everywhere construction does not exclude membership
+of any fixed zeta value in the exceptional null set. The
+cofinality of individual good rows in different moduli or on
+different compact sets cannot be exchanged for one witness
+sequence. For zeta(7), restricting L to cofinally many
+factorials yields the weaker original receiver; no proof of
+that restricted fixed-parameter input is supplied either.
+This is one unresolved root of the locked construction target,
+not nine independent missing analytical lemmas.
+Do not assume irrationality, GGDMRH, strong KGRH, or the desired
+selected-row estimate to claim closure of this root.
+
+4. STATUS AND EVIDENCE
+======================
+AX-01--07: ordinary mathematical inputs, with conditional uses
+            of the classical GRH estimates explicitly marked.
+CX-01: Dirichlet GRH only.
+BX-01: exact Gauss frame and l2 normalization.
+BX-02: uniform character mean square under GRH.
+BX-03: averaged local directional L2 bound.
+BX-04: metric cofinal extraction on any prescribed prime sequence.
+BX-05: uniform classical comparison, no extra FULL_AHVR premise.
+BX-06: dyadic subpower-to-GGDMRH construction.
+BX-07: conditional full-measure construction on the dyadic sequence.
+BX-08: exact finite prime-grid receiver and subpower test.
+BX-09: rational obstruction and metric/category distinction.
+WX-01: selected odd-zeta arithmetic witness construction (OPEN).
+
+All BX are paper derivations with stated dependencies; no Lean
+verification is asserted. The exact root remains open, so the
+construction target is not A-Tierability ready. The separately
+closed definition target is not reopened or weakened.
+No fresh external bibliography validation, assistant-local
+Lean/Lake/kernel run, explicit hashing, new worker assignment,
+compile submission, state polling, provider-pin adoption,
+project-goal change, final certification, database admission,
+or binary publication. No existing theorem receipt is promoted.
+
+Remaining WX endpoints: 1

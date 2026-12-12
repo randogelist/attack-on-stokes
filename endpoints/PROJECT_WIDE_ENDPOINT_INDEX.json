@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-project-wide-endpoint-index-v2",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "classification": "STATIC_PROJECT_WIDE_NAVIGATION_INDEX",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
@@ -391,7 +391,8 @@
         "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/ENDPOINTS.json",
         "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/GDMRHCP_B-TIER.txt",
         "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_05.txt",
-        "attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt"
+        "attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt",
+        "attack-on-zeta-odd/GGDMRH/GGDMRH_CONSTRUCTION_B-TIER.txt"
       ],
       "source_roots": [
         "attack-on-zeta-odd",
@@ -399,7 +400,7 @@
         "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/GDMRHCP.lean",
         "LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRBuild.lean"
       ],
-      "anti_inference": "Conditional linear-form, Hankel, spectral, and certificate receivers do not establish universal odd-zeta irrationality. The r7 work pass does not verify r16; historical AHVR donor source is not an unconditional full AHVR inhabitant; GDMRH cofinality remains an explicit input. GGDMRH_DEFINITION_EQUIVALENCE proves equivalence of formulations only, not GGDMRH truth or entire critical-line continuation."
+      "anti_inference": "Conditional linear-form, Hankel, spectral, and certificate receivers do not establish universal odd-zeta irrationality. The r7 work pass does not verify r16; historical AHVR donor source is not an unconditional full AHVR inhabitant; GDMRH cofinality remains an explicit input. GGDMRH_DEFINITION_EQUIVALENCE proves equivalence of formulations only, not GGDMRH truth or entire critical-line continuation. GGDMRH_CONSTRUCTION supplies conditional almost-everywhere witnesses and a finite-grid criterion; the fixed odd-zeta selected-row root remains open."
     },
     {
       "id": "APERY_ZETA_5",
@@ -584,8 +585,8 @@
     "Historical evidence remains bound to its exact recorded source and target."
   ],
   "latest_scoped_refresh": {
-    "source_snapshot": "244e640ac615a16ffe3be6acc1500ad678e0b061",
-    "scope": "GGDMRH definition equivalence only; earlier evidence and global snapshot preserved",
-    "family_register": "attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt"
+    "source_snapshot": "2d7daa20aabfb89b618fd04e6f6fdd90ffe02723",
+    "scope": "GGDMRH actual construction, metric theorem and selected-row frontier only",
+    "family_register": "attack-on-zeta-odd/GGDMRH/GGDMRH_CONSTRUCTION_B-TIER.txt"
   }
 }
