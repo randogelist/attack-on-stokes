@@ -1,32 +1,42 @@
 GGDMRH_URH_JUNCTION
 ===================
-VERSION: 1.0
+VERSION: 1.1
 BRANCH: main
 MODE: B-Tier
-TARGET: GGDMRH_URH_JUNCTION_CONDITIONAL
+TARGET: GGDMRH_URH_JUNCTION
+REVISION SOURCE SNAPSHOT: d135ee35e3949ac4fb15c089e64dfd5eb8211df6
 SOURCE SNAPSHOT: a0d5cfc64e068da5c5d13f4552d519837976e110
 PROVIDER PIN OBSERVED: randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
 PATCH NOTES OBSERVED AT: 65bf1f1591988e0fb3b73260a2bee50ab815506d
 PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS (unchanged)
-STATUS: conditional theorem proved on paper. No Lean verification.
-ACTIVE CX: CX-U and CX-MIX (C4). Both are unproved hypotheses.
+STATUS: construction OPEN under literature-sourced conjectures.
+ACTIVE CX: CX-D (classical Dirichlet GRH, conjectural). The requested
+URH is retained as a sufficient source of CX-D. No other tag is used.
+C4 STATUS: sufficient project estimate, no longer admitted as a CX.
+No Lean verification.
 
 1. STATEMENT AND SCOPE
 ======================
-With CX-MIX held fixed as a research axiom, the requested chain is
+The requested chain under the original selected-family premise is
 
    URH(U_sel) -> GGDMRH(F_zeta) -> GDMRH_7^cofinal -> Irrational(zeta(7)).
                                                                   (T)
-The last step retains Dirichlet GRH from URH. In fact
+Its first arrow is OPEN. Its last step retains Dirichlet GRH from URH.
+The following implications are proved on paper, with (C4) explicit
+in the first antecedent only.
 
-   Dirichlet GRH + CX-MIX -> GGDMRH(F_zeta),                     (T1)
+   Dirichlet GRH + (C4) -> GGDMRH(F_zeta),                       (T1)
    GGDMRH(F_zeta) -> GDMRH_7^cofinal,                            (T2)
    Dirichlet GRH + GDMRH_7^cofinal -> Irrational(zeta(7)).        (T3)
 
-We also obtain irrationality of every zeta(2k+1), k>=1, conditionally.
-This dossier proves the implications. It gives no proof of either CX,
-of the implication URH -> CX-MIX, or of independence between them.
-GGDMRH_CONSTRUCTION_B-TIER.txt retains the original URH-only question.
+The same antecedent as (T1) gives irrationality of every zeta(2k+1),
+k>=1. These implications establish neither (C4) nor (T) under URH
+alone. The original construction problem remains unchanged.
+
+CORRECTION: v1.0 treated a sufficient estimate devised in this project
+as an admitted research axiom. Under the literature requirement this
+estimate is a possible way to solve WX-01. It carries no admission.
+The conditional implications remain valid. See Sections 8--10.
 
 References within the repository
   attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt D01--D06
@@ -53,8 +63,20 @@ AX-02  Weil's additive character sum bound over a prime field for
 AX-03  Elementary integral and series estimates, integration by parts,
        two constants, Hadamard three circles, compact convergence,
        the submean inequality, normal families and the identity theorem.
+AX-04  Dirichlet approximation, Harman's prime sum estimate, the
+       conditional character PNT, Hoeffding's inequality, sequential
+       weak-star compactness on a compact interval and Weierstrass
+       approximation. See Sections 8--9 for their respective roles.
 
-CX-U   UNIVERSAL_RH_PLUS U_sel, where U_sel is selectedUniversal =
+CX-D   Every nontrivial zero of every primitive Dirichlet L-function,
+       including conductor one, has real part 1/2. This standard
+       conjecture is the sole RH statement consumed after BX-01.
+       For the classical GRH setting and its conditional estimates
+       see Montgomery and Vaughan, Multiplicative Number Theory I,
+       Chapter 13, especially Theorem 13.7.
+
+Original source premise U (project notation CX-U, not a second CX).
+       UNIVERSAL_RH_PLUS U_sel, where U_sel is selectedUniversal =
        canonicalDownwardFamily literalDirichletFamily selectedFamilies.
        For every represented M and complex rho, if U_sel marks rho as
        a nontrivial zero of M then Re rho=1/2. Keep the existing tags.
@@ -93,8 +115,8 @@ integrability and a finite uniform bound on int_U |R_{q,a}|^2 dA.
 The sequence must be selected before U. At k=3 and L=j!, j>=2,
 the resulting slice for cofinally many j is GDMRH_7^cofinal.
 
-3. THE EXTRA RESEARCH AXIOM
-============================
+3. SUFFICIENT ESTIMATE FOR WX-01
+================================
 For Q=2^n let P_Q be the primes Q<=q<2Q. Let J be least with
 2^J>=4Q^3. Use only rational arithmetic for the numerator rule
    A_{k,J}=(1-2^(-2k))^(-1) sum_{m=0}^{J-1} 2^(-m-1)
@@ -111,8 +133,8 @@ statistic uses all ordinates regardless of the real part. Define
 C_q is real by conjugate symmetry. The off-diagonal condition is
 on the two characters modulo q. The eta sums remain inside B.
 
-CX-MIX  ADMITTED HERE. For each fixed k>=1 and L>=2, for arbitrarily
-large positive integers H, there are constants C_{k,L,H}>0 and
+(C4), formerly CX-MIX. OPEN. For each fixed k>=1 and L>=2, for
+arbitrarily large positive integers H, there are constants C_{k,L,H}>0 and
 Q_0=Q_0(k,L,H) such that for every dyadic Q>=Q_0,
    (1/#P_Q) sum_{q in P_Q} C_q(a(q,Q),H) <= C_{k,L,H} Q^(1/H).   (C4)
 This is the one-sided signed average from Section 19 of the construction
@@ -175,7 +197,7 @@ translation and the integrals of (delta^2+t^2)^(-1) and
    |R_low(s)| <<_delta sqrt(E_q(a,H)),                           (5)
 where R_low uses |t|<=H. There is no height factor in (5).
 
-[BX-04] GOOD_ROWS_IN_EACH_BLOCK  [BX-02/03, AX-02, CX-MIX]
+[BX-04] GOOD_ROWS_IN_EACH_BLOCK  [BX-02/03, AX-02, assuming (C4)]
 At a fixed successful H, (3) and (C4) give
    Avg_{q in P_Q} E_q(a(q,Q),H) <<_{k,L,H} Q^(1/H).
 Call q good for this test if it avoids the ambiguous rounding above
@@ -329,7 +351,7 @@ No RH input is needed for this specialization.
 [BX-10] COFINAL_SLICES_TO_IRRATIONALITY  [BX-03/05, AX-01/02/03, D]
 For any fixed k suppose the slices hold for cofinally many L=j!.
 We prove this implication from the slice definition itself, without
-using CX-MIX or the stronger convergence conclusion of BX-08.
+using (C4) or the stronger convergence conclusion of BX-08.
 Suppose alpha=u/v with integers u,v and v>=1. Choose a successful
 j>=max(2,v). Then v divides L=j!. Take the sequence in this slice.
 Its responses are holomorphic by (2). For each compact in Omega,
@@ -355,23 +377,253 @@ This contradicts boundedness near 1. This proves (T3) when k=3
 and the same cofinal implication for each k>=1.
 
 [BX-11] GGDMRH_URH_JUNCTION_CONDITIONAL  [BX-01 through BX-10]
-Apply BX-01, retain D, use (C4) in BX-04 and conclude (T1) by BX-08.
+Assume (C4). Apply BX-01, retain D and use (C4) in BX-04. This
+proves (T1) via BX-08.
 Apply BX-09 and then BX-10 with D to get Irrational(zeta(7)).
 For the all-k corollary use BX-08 at all L=j! separately for each k
 and apply BX-10. No averaging over k or distribution of zeta values
 is asserted. For the cofinal k=3 conclusion alone the proof restricts
 to (C4) for that k and any cofinal set of factorial moduli.
 
-8. STATUS REGISTER
-==================
-AX-01--03  Classical inputs as listed.
-CX-U       Active, used via BX-01. Dirichlet GRH suffices in its place.
-CX-MIX     Active, equation (C4), used via BX-04. Research conjecture.
-BX-01--11  Closed on paper with the indicated dependencies, awaiting
-           formalization. No native run or certification is reported.
-WX         None for theorem (T) with the two displayed premises.
-Scope      Removing CX-MIX remains the separate URH-only construction
-           problem recorded in GGDMRH_CONSTRUCTION_B-TIER.txt.
+8. WHAT THE LITERATURE INPUTS PROVIDE
+======================================
+Scope of the references. The comparisons use the statements recorded
+in GDMRH_B-TIER.txt, version 10, Sections 05, 07, 10, 12G, 12Y and
+bibliography [3], [5]--[8]. No fresh search of primary texts was
+available for this revision. The formulas used below are explicit.
+The two arithmetic conjectures and the correlation conjecture in
+this section are comparison inputs only. They are unproved.
 
-A-Tierability ready
-Remaining WX endpoints: 0
+[BX-12] ARITHMETIC_COROLLARY_OF_WEIGHT_GRADING  [optional comparison]
+Let Z_w be the rational span of convergent numerical multiple zeta
+values of weight w. The direct-sum weight conjecture in Burgos Gil
+and Fresan, Multiple zeta values. From numbers to motives, Conjecture
+1.71 (see also Remark 1.72), implies Z_2 intersect Z_9 = {0}.
+   https://javier.fresan.perso.math.cnrs.fr/mzv.pdf#page=29
+Indeed distinct summands of a direct sum intersect trivially.
+By absolutely convergent multiplication and partitioning the two
+summation indices into greater, smaller and equal,
+   zeta(2) zeta(7) = zeta(2,7) + zeta(7,2) + zeta(9) in Z_9.
+If zeta(7) were rational this positive product would also lie in Z_2.
+This proves the arithmetic endpoint under a named conjecture, without
+RH. The same proof uses Z_2 and Z_(2k+3) for general k. It supplies
+no construction of GGDMRH witnesses. It would bypass (T).
+
+[BX-13] LITERATURE_INPUTS_TO_A_STRIP  [optional comparison]
+Here is a self-contained application of the strip argument in the
+cross-note, Section 12G. For the arithmetic input add to weight grading
+Fischler and Rivoal, On the values of G-functions, Conjecture 1
+(non-Liouville property in the fraction field of G-values).
+   https://doi.org/10.4171/CMH/321
+Membership of zeta(2k+1) among G-values is recorded in their Section 2.2.
+Since BX-12 gives irrationality, the two conjectures imply for some finite
+M>2 and c>0 that |alpha-u/b|>=c b^(-M) for all integers u and b>=1.
+Indeed choose M above the irrationality exponent and absorb finitely
+many exceptions. No numerical M at zeta(7) is assumed.
+
+Use D and this finite-type inequality only in what follows. Set
+   tau=min(1/2,d/(M+1)), kappa=4^(1-d), eta=kappa tau.
+For X>=2 put A(X)=sum_{n<=X} Lambda(n)G(n) with G from (6). When
+X>=q^2 the classical GRH character PNT, summed with the l1 bound
+in BX-03, gives
+   A(X)-r_a X <<_L sqrt(qX) log^2(2LqX) <<_L X^(3/4) log^2(2LX).
+When X<=q^2 put beta=a/q. We have |beta-alpha|<=1/q since removing
+multiples of q leaves gaps of at most two between available integers.
+If q<=X^(d-tau), take u/b=beta. Otherwise Dirichlet approximation
+at floor(X^(d-tau)) supplies a reduced u/b with b<=X^(d-tau),
+|beta-u/b|<=X^(-d+tau)/b and |beta-u/b|<=1/b^2. In the latter case
+   c b^(-M)<=|alpha-u/b|<=2X^(-d+tau),   b >> X^tau.
+In the first case b=q>=sqrt(X). Thus in either case
+   1/b + X^(-1/2) + b X^(-d) << X^(-tau).
+On the Mangoldt support, (6) differs from the progression weight
+phi(L) 1_{n=1 mod L} e(beta P(n)) only on powers of primes dividing
+Lq, costing O_L(log(2X)). Use additive inversion of the progression.
+Each polynomial beta P(n)+hn/L has the same leading coefficient.
+Harman, Trigonometric sums over primes I, equation (22), in the
+one-frequency form of Karthick Babu, Proposition 1, gives for each
+epsilon>0 the upper bound
+   X^(1+epsilon) (1/b+X^(-1/2)+b X^(-d))^kappa
+up to a constant depending on d,epsilon for its Mangoldt sum.
+   https://doi.org/10.1112/S0025579300010305
+   https://arxiv.org/pdf/1901.01853#page=4
+The term |r_a|X is O_d(X^(3/4)) in this range. Combining both
+ranges proves A(X)-r_a X << X^(1-eta+epsilon), uniformly in q,a
+for fixed k,L,alpha,M,epsilon. The integral
+   s int_1^infty (A(x)-r_a x) x^(-s-1) dx
+continues M(s)-r_a s/(s-1) locally uniformly to Re s>1-eta. In
+(7) the resulting pole cancels, leaving local uniform bounds for R
+there by analytic continuation. This yields the area bounds on
+that strip for every admissible prime. For d=9 this elementary
+application gives eta<=1/131072. The stronger strip estimates in
+the cross-note, including (79), remain intact. None of these
+estimates covers all Re s>1/2. Grading already implies the desired
+arithmetic conclusion, so these extra inputs are not used in (T).
+
+9. TESTING THE PAIR-CORRELATION INFERENCE
+=========================================
+Comparison source: Kandhil, Languasco and Moree, Pair correlation
+of zeros of Dirichlet L-functions, equations (6)--(7), Conjecture 2,
+   https://doi.org/10.1007/s00208-026-03383-y
+Use the progression tests as transcribed in Section 10 of the
+cross-note. For each unit w modulo m the tested sums have shape
+   S_m(w,t;T) = sum_{chi mod m} conj(chi(w))
+                sum_{|gamma_chi|<=T} exp(i t gamma_chi).
+The plus test retains only nonnegative ordinates. Write
+   F_m(w,x,T) = int_R |S_m(w,log x+v;T)|^2 exp(-2|v|) dv,
+likewise F_m^+. The comparison bound under GRH is
+   F_m, F_m^+ <<_epsilon phi(m) T x^epsilon,                      (13)
+for 1<=m<=x^(1-epsilon), x^epsilon<=T<x, uniformly in w.
+Terms and constants here specify exactly the inequalities tested.
+The test (C4) is at fixed H, with a different kernel, and takes
+a coherent combination of the characters. An individual progression
+bound leaves a conductor loss after applying the triangle inequality.
+
+[BX-14] PROGRESSION_TESTS_ALONE_DO_NOT_CONTROL_THE_GAUSS_DIRECTION
+Dependencies: finite characters, additive Weil bound, (4), elementary
+probability, compactness of bounded measures and polynomial approximation.
+No CX. The statement concerns the abstract inequalities (13).
+
+!  We construct artificial critical-line ordinates, with integer
+multiplicities, primitive induction and conjugate reflection, satisfying
+(13) in both versions for every modulus. Yet at k=3,L=2 the signed
+average in (C4) is at least a constant times Q^(1/2) for every fixed
+H>=76 and all large dyadic Q. The model also fails the GGDMRH area
+bound at those selected rows. It is not a family of L-functions.
+In particular it need not satisfy the Euler comparison (7). No
+implication about the independence of actual conjectures is asserted.
+
+A. Choose the coefficients. For each sufficiently large prime q,
+take the prescribed a(q,Q) with Q<=q<2Q dyadic. In fact any one
+nonzero residue per prime is allowed. Write b_psi=b_a(psi). Then
+   max_psi |b_psi| <<_d q^(-1/4),
+   B_q = sum_{psi nonprincipal} |b_psi| >>_d q^(1/4).             (14)
+For the first inequality square the numerator of b_psi in modulus
+and write x=cy in the double sum. This yields
+   sum_{c in F_q^*} conj(psi(c)) sum_{y in F_q^*}
+                                 e(a(P(cy)-P(y))/q).
+Only c=1 gives a constant polynomial, since c^d=c^(d-1)=1 forces
+c=1. The other sums are O_d(sqrt(q)) by additive Weil, so the
+squared numerator is O_d(q^(3/2)). For the second inequality use
+Parseval, subtract |b_1|^2=O_d(1/q) and divide by max |b_psi|.
+
+Choose a subset A_q of nonprincipal characters with
+   |sum_{psi in A_q} b_psi| >= B_q/4.
+Indeed the sums of the four positive parts of Re b, -Re b, Im b,
+-Im b total at least B_q. Take the positive set of the largest sum.
+
+B. Put one positive ordinate on every primitive nonprincipal character
+of prime conductor q, independently within each q. For r=ceil(log q)
+let Y_psi be the sum of r independent uniform variables on [-16/r,16/r].
+Set gamma_psi=20+Y_psi on A_q and 60+Y_psi on its complement.
+Thus these two groups lie in [4,36] and [44,76]. At psi put also
+the negative ordinate -gamma_{conj(psi)}. Give all other primitive
+characters the empty divisor and use the primitive inducer at every
+modulus. Each ordinate labels a point 1/2+i gamma. The choices have
+conjugate reflection and at most two atoms per character.
+
+C. Choose a realization with small oscillatory sums. For any unit w
+modulo q put
+   S_q^+(w,t)=sum_{psi nonprincipal} conj(psi(w)) exp(i t gamma_psi).
+For t>=(log q)/2 the modulus of each expected exponential is at most
+   |sin(16t/r)/(16t/r)|^r <= 4^(-r)
+because r<=2 log q for large q. The sum of the expectations is O(1).
+At a fixed w,t the real and imaginary parts are sums of independent
+variables in [-1,1]. Hoeffding's inequality gives
+   Pr(|S_q^+-E S_q^+|>u) <= 4 exp(-u^2/(4q)).
+Take u=6 sqrt(q log q). A mesh of step at most q^(-2) throughout
+[(log q)/2,q] needs O(q^3) points. Over all w and mesh points the
+failure probability is O(q^4 q^(-9))<1. The derivative in t has
+modulus at most 76q. Thus a deterministic realization exists with
+   sup_w |S_q^+(w,t)| << sqrt(q log q),   (log q)/2<=t<=q.       (15)
+Choose one such realization for each q. The negative part is the
+complex conjugate of the positive sum after reindexing characters.
+
+D. Check (13). Fix epsilon>0. For x large enough in terms of epsilon,
+T>=x^epsilon includes all atoms. When q divides m<=x, first take
+|v|<=(log x)/2. Here t=log x+v>=(log q)/2. If t<=q, (15) applies.
+If t>q then q<(3/2)log x and the trivial squared bound O(q^2)
+is O(q log(2x)). On the complement of this v interval the trivial
+squared bound costs O(q^2/x)=O(q) after integration. The contribution
+of each prime conductor alone is therefore O(q log(2x)) in squared
+norm, for both signs together and for the plus version.
+
+At modulus m each primitive character of conductor q dividing m
+induces exactly one character, with unchanged unit value at w.
+Cauchy-Schwarz over at most O(log(2m)) prime divisors gives a total
+O(m log^3(2x)) for either integral. Since m/phi(m)<=1+omega(m)
+by ordering the distinct prime divisors, this is O_epsilon(phi(m)
+x^epsilon), sufficient for (13). Bounded x is absorbed into the
+constant by finiteness of the possible moduli and atoms.
+
+E. Check the failure of (C4). At L=2 there is just one eta. For H>=76
+all atoms enter the measure mu of BX-03. Fix a smooth cutoff F equal
+to 1 on [4,36] and supported in (2,40). Then
+   |int F dmu|=|sum_{psi in A_q} b_psi| >= B_q/4.
+By (4), E_q(a,H) >> B_q^2 >> q^(1/2). The diagonal is bounded by
+4 sum |b_psi|^2=4. Thus C_q(a,H) >> q^(1/2), also after averaging
+over every sufficiently large dyadic prime block. This violates (C4).
+
+F. Failure also holds for the area bound. The normalized measures
+nu_q=mu/B_q have total variation at most 2 on [-76,76] and satisfy
+|int F dnu_q|>=1/4. Fix a closed disk of positive radius inside
+Omega. If the area integral of |R/B_q|^2 on that disk tended to
+zero along a subsequence, take a further weak-star convergent
+subsequence with limit nu. The kernels K_s(t) are continuous on
+the product of those compact sets, hence the transforms converge
+uniformly on the disk by a finite net argument. The limiting
+centered transform would vanish there, hence throughout Omega.
+Its uncentered transform must be constant, and tends to zero as
+s tends to positive infinity. Expanding it at infinity gives all
+polynomial moments of nu equal to zero. Polynomial approximation
+forces nu=0, contradicting |int F dnu|>=1/4. The area integral of
+|R|^2 is thus bounded below by a positive disk-dependent constant
+times B_q^2 for all sufficiently large q. To see the obstruction for
+admissible lifts throughout, make A--D using true nearest numerators.
+For all large q the true nearest lift is unique. An irrational phase
+has no ties, and for a fixed rational nonintegral phase in (1,5/4)
+a tie would require reduced denominator 2q, as in BX-02. In each
+large block the rational rule used in (C4) still agrees except at most
+once by BX-02. At that one exception C_q>=-4 by (4) and the diagonal
+bound. Thus the same dyadic lower bound holds for the rational rule.
+
+The example excludes abstract transfers based only on the two
+progression inequalities, zero location, reflection and a local
+zero-count upper bound. An argument using the actual arithmetic of
+Dirichlet L-functions can contain substantially more information.
+
+One may also test the upper bounds with a background spectrum. Suppose
+a background satisfies (13), reflection, the line condition and (2).
+Adding the displayed atoms preserves these properties by the squared
+triangle inequality and adds at most two to each primitive zero count.
+If both spectra before and after the addition satisfied (C4) at the
+same fixed H>=76 for all large blocks at k=3,L=2, their averaged full
+energies would be O_H(Q^(1/H)+log^2(2Q)) by (3). Their difference
+would satisfy twice the sum of those bounds by the Gram norm in (4),
+contradicting E above. This is a fixed-H comparison. It does not match
+two different unbounded sets of successful heights. Such a perturbation
+need not preserve any arithmetic explicit formula.
+
+10. STATUS REGISTER
+===================
+AX-01--04  Classical inputs with conditional uses indicated explicitly.
+CX-D       Standard Dirichlet GRH, a conjecture. Supplied by the
+           selected URH through BX-01. No additional RH is needed
+           for the proved implications.
+BX-01--11  Paper derivations retained. BX-04, BX-07, BX-08 and the
+           forward construction in BX-11 have (C4) as a hypothesis.
+           No instance of (C4) at the required phases is inferred.
+BX-12--13  Comparisons under named conjectures only, outside (T).
+BX-14      Abstract obstruction for the stated progression tests.
+           No counterexample for actual Dirichlet L-functions.
+WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
+      For every k>=1 and L>=2 supply one admissible sequence before
+      all compact subsets of Re s>1/2, with D03--D05. This is the
+      same WX as in GGDMRH_CONSTRUCTION_B-TIER.txt. A derivation of
+      (C4) from eligible literature inputs would suffice. Other routes
+      giving the sequence directly are equally valid. Neither the
+      stronger density-one conclusion nor a proof of (C4) is required
+      if such a direct route is found.
+
+No Lean execution, work pass or change to the project goal.
+
+Remaining WX endpoints: 1
