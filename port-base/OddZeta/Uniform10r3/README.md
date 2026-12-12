@@ -27,8 +27,9 @@ theorem in the parent package provides no witness in the smaller set by itself.
   upper boundary to the exact moment recurrence. Decay, PearsonPolynomial,
   OddPart and MomentRelation supply those two premises for all polynomials
   whose Pearson image fits within the moment matrix by the degree bound.
-  Rank extracts
-  independent rows and columns given a bound on the matrix rank.
+  Rank extracts independent rows and columns given a bound on the matrix rank.
+  Padding, HankelStep and ShortRelation turn failure of that bound into a nonzero
+  recurrence of length at most n − κ + 1 valid for every shift up to n + κ.
 - Fourier and Vandermonde give finite pair estimates and complete the four
   squares. ClassBounds handles the finite variance bound and the shifted class
   cost with total size fixed.

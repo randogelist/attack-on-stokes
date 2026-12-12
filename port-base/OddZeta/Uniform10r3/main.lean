@@ -1,5 +1,5 @@
 import OddZeta.Uniform10r3.Spine.Poles
-import OddZeta.Uniform10r3.Spine.Rank
+import OddZeta.Uniform10r3.Spine.ShortRelation
 import OddZeta.Uniform10r3.Spine.ClassBounds
 import OddZeta.Uniform10r3.Spine.Vandermonde
 import OddZeta.Uniform10r3.Spine.Expansion
@@ -144,6 +144,10 @@ theorem lower_of_fixed_denominator (r : ℕ) (hr : Odd r)
   have hv := ht I J a ha ha0
   rwa [ha] at hv
 
+#print axioms UniformOddZeta.kernel_growth
+#print axioms UniformOddZeta.hankel_step
+#print axioms UniformOddZeta.defect_relation
+#check UniformOddZeta.defect_relation
 #print axioms UniformOddZeta.proper_deriv_decay
 #print axioms UniformOddZeta.primitive_decay
 #print axioms UniformOddZeta.difference_expansion
