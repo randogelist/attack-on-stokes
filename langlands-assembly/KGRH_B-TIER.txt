@@ -1849,16 +1849,1832 @@ references, check hypotheses and evaluate novelty. No Lean compilation,
 A-Tier certification, or repository state/worker result was observed.
 
 ======================================================================
-11. INVENTORY / STATUS
+12. DETERMINISTIC KGRH CONSTRUCTION — CYCLOTOMIC TRANSFER
+======================================================================
+Source base: randogelist/attack-on-stokes, main,
+  langlands-assembly/KGRH_B-TIER.txt at
+  e73913d58715419ec556184d5776ce6b24a73694 (1,864 lines).
+The present extension is local preparation, not a further remote commit.
+The canonical all-k, all-L target WX02 and conditional implication WX03
+are unchanged; CX03 is not assumed. No new conjectural input is admitted.
+The established finite-field RH/Weil theorem and CX02 are the chosen
+2RH inputs. This is a sufficient construction route, not a claim that
+2RH already proves KGRH. Earlier entries retain their evidence scopes.
+
+BX58-C  KGRH_CYCLOTOMIC_RH_AND_FINITE_FIELD_PHASE_LIFT  [§§135–136]  !!
+Depends: CX02, classical cyclotomic Dedekind zeta factorization, TH07/TH09,
+         character orthogonality and Bertrand's postulate.
+Fix k,L, h=1,a=1, d=3k, alpha=zeta(2k+1), C=phi(L), Q=Q_k.
+The derivations of this section work for arbitrary real alpha, without
+assuming its irrationality. Choose a prime q_j in (2^j,2^(j+1)), with
+q_j>d and q_j not dividing L, for each sufficiently large j. Choose an
+integer r_j coprime to q_j such that |alpha-r_j/q_j|<=1/q_j.
+This is possible even for integral alpha: a nearest integer numerator
+can be moved to an adjacent integer if it is divisible by q_j.
+Write beta_j=r_j/q_j, M_j=Lq_j. For psi mod q_j put
+  b_j(psi)=1/(q_j-1) sum_{x in F_q_j^*}
+                     e(r_j Q(x)/q_j) conjugate(psi(x)).
+By finite character orthogonality,
+  sum_psi |b_j(psi)|^2=1.
+By the additive polynomial Weil bound over F_q_j and removal of x=0,
+  |b_j(psi_0)| <= ((d-1)sqrt(q_j)+1)/(q_j-1) = O_k(q_j^(-1/2)).
+This is a residue bound, not a uniform neighborhood bound for a pole.
+The cyclotomic factorization for every M>=1 is
+  zeta_{Q(zeta_M)}(s)=prod_{eta mod M} L(s,eta^*),
+where eta^* is the unique inducing primitive character. Here zeta_M
+in Q(zeta_M) is a primitive M-th root of unity, not a zeta value.
+All factors are holomorphic in the open critical strip, so a zero of a
+primitive Dirichlet L-function there is a zero of the Dedekind product;
+there is no pole cancellation there. CX02 implies CX01 for all moduli.
+Imprimitive Euler correction factors have no zeros in Re(s)>0.
+Therefore the functions
+  ell_eta(s)=-L'(s,eta)/L(s,eta)-1_{eta principal}/(s-1)
+extend holomorphically to H={Re(s)>1/2}, conditionally on CX02.
+The only pole of the principal logarithmic derivative on H has residue
++1 and is removed. No Artin holomorphy or new RH flavor is assumed.
+
+BX59-C  KGRH_FINITE_CONDUCTOR_REGULARIZED_APPROXIMATION  [§137]  !!
+Depends: BX58-C, AX01, AX02, AX04, BX01, TH04.
+Set
+  H_j(s)=sum_{chi mod L} sum_{psi mod q_j} b_j(psi) ell_{chi psi}(s).
+The product character is taken modulo Lq_j. On positive integers n,
+  f_j(n)=C 1_{(n,Lq_j)=1} 1_{n=1 mod L} e(beta_j Q(n))
+        =sum_{chi,psi} b_j(psi) chi(n) psi(n).
+This follows by the character expansion on F_q_j^* and the exact
+residue-class indicator on (Z/LZ)^*. Both sides vanish on nonunits.
+Absolute Euler convergence on Re(s)>1 yields
+  H_j(s)+b_j(psi_0)/(s-1)=sum_{n>=1} Lambda(n) f_j(n)n^(-s).
+There is just one principal product character, by the CRT isomorphism.
+Define
+  U_j(s)=C sum_{p not dividing Lq_j, m>=2, p^m=1 mod L}
+                 e(beta_j Q(p^m)) log(p)p^(-ms),
+  E_j(s)=C 1_{q_j=1 mod L} e(beta_j Q(q_j)) log(q_j)q_j^(-s).
+The phase in E_j equals 1, since q_j divides Q(q_j). No prime divisor
+of L belongs to class 1 mod L; q_j is the sole possible missing prime.
+Thus
+  D_{beta_j}=H_j+b_j(psi_0)/(s-1)-U_j+E_j  (Re(s)>1).
+On every compact K in H with sigma_0=min_{s in K} Re(s)>1/2,
+  sup_K |U_j| <= C sum_p log(p) p^(-2sigma_0)/(1-p^(-sigma_0))
+               < infinity,
+  sup_K |E_j| <= C log(q_j)q_j^(-sigma_0) -> 0.
+U_j and E_j are holomorphic on H. By absolute uniform convergence,
+U_j also converges locally uniformly there to the analogous prime-power
+correction for alpha with only p dividing L excluded.
+Let G_j=H_j-U_j+E_j. Under CX02, each G_j is holomorphic on H.
+For a compact K_0 in Re(s)>1 and any
+  0<tau<min(1/2,(min_{K_0} Re(s)-1)/d),
+we have
+  sup_{K_0} |G_j-D_alpha| = O_{K_0,k,L,tau}(q_j^(-tau)).
+Proof: the inequality |e(x)-e(y)|<=const_tau |x-y|^tau and
+Q(p)<=p^d bound the prime-series difference by a constant times
+  q_j^(-tau) sum_p log(p)p^(-min Re(s)+d tau),
+which is finite. Subtracting b_j(psi_0)/(s-1) contributes O(q_j^(-1/2))
+on K_0. This proves polynomial-rate agreement in the original domain.
+It does NOT prove convergence on H.
+
+BX60-C  KGRH_BASELINE_GRH_CONDUCTOR_COST  [§138]  !
+Depends: BX58-C, BX59-C, TH08 and AX04.
+Under CX02, the uniform Dirichlet-GRH explicit formula for characters
+eta mod M gives
+  A_eta(x)=sum_{n<=x} Lambda(n)eta(n)
+          =delta_eta x+O(sqrt(x)log^2(2Mx)), x>=2.
+The stated prime version TH08 implies this by adding the prime powers;
+their total weighted contribution is O(sqrt(x)log^2(2x)). Adjusting
+the constant covers x in [1,2]. Partial summation yields the continuation
+  ell_eta(s)=delta_eta+s int_1^infty
+                         (A_eta(x)-delta_eta x)x^(-s-1)dx.
+The integral converges locally absolutely on H. For compact K in H,
+  sup_{s in K}|ell_eta(s)| <= C_K log^2(2M).
+The exact Parseval identity of BX58-C and Cauchy–Schwarz imply
+  sum_{psi mod q_j}|b_j(psi)| <= sqrt(q_j-1),
+  sup_K |H_j| = O_{K,L}(sqrt(q_j)log^2(2Lq_j)).
+The same bound holds for G_j. This is a baseline upper bound, not an
+assertion that the exponent 1/2 is sharp or an unavoidable loss.
+The missing deterministic input concerns correlation of the finite-field
+coefficients with the Dirichlet logarithmic derivatives, not individual
+zero-free continuation of the latter.
+
+BX61  KGRH_SUBPOWER_NORMAL_CONVERGENCE_TRANSFER  [§139]  !!
+Depends: BX59-C when applied to the 2RH construction; classical maximum
+         principle for subharmonic functions and harmonic measure.
+General analytic lemma: let H be a connected half-plane, G_j holomorphic
+on H, and 2^j<q_j<2^(j+1). Assume for one closed disk B strictly inside H
+that G_j approximates a fixed function on B with sup error O(q_j^(-tau))
+for some tau>0. If for every compact K in H and every epsilon>0
+  sup_K |G_j| = O_{K,epsilon}(q_j^epsilon),
+then G_j converges locally uniformly to a holomorphic function on H.
+Proof: put g_j=G_{j+1}-G_j. On B, |g_j|<=C q_j^(-tau), and on each
+compact subset of H, |g_j|<=C_epsilon q_j^epsilon because successive
+q_j have bounded ratios. For any compact K, select a bounded disk or
+rectangle V with closure in H whose interior contains B and K. The
+region V minus B is connected. Let omega(z) be harmonic measure of
+its inner boundary, equal to one there and zero on the outer boundary.
+On K outside B, omega has a positive lower bound omega_0 (by the maximum
+principle and compactness), with continuous value one at the inner
+boundary. The two-constants theorem for log|g_j| gives
+  |g_j(z)|<=C q_j^(-tau omega(z)+epsilon(1-omega(z))).
+Choose epsilon<tau omega_0/2. Then sup_K |g_j|<=C_K q_j^(-delta_K)
+with some delta_K>0, using the original estimate on K intersect B.
+The geometric growth of q_j makes sum_j sup_K |g_j| finite. Telescoping
+proves normal convergence. In the application, the identity theorem
+identifies the limit with D_alpha on Re(s)>1.
+
+Applied sufficient condition (no assumption of irrationality):
+  For every compact K in H and every epsilon>0,
+    sup_{s in K} |sum_{chi mod L,psi mod q_j} b_j(psi)ell_{chi psi}(s)|
+           =O_{K,k,L,alpha,epsilon}(q_j^epsilon).           (SC)
+U_j,E_j are uniformly locally bounded, so (SC) gives the lemma's bound
+for G_j. BX59-C supplies the initial disk and a positive tau. BX01 then
+integrates the holomorphic continuation of D_alpha to F_alpha and
+exponentiates to obtain strong KGRH at (k,L,alpha).
+Thus CX02 + TH09 + (SC) for alpha=z_k and every k,L implies WX02, and
+hence WX01. (SC) is a proposed sufficient deterministic transfer estimate,
+NOT an established consequence of 2RH and NOT claimed necessary for
+KGRH. The proof of the conditional analytic implication is complete.
+CORRECTION: One may aim for the subpower estimate (SC) rather than
+initially demanding a uniformly bounded family. In the presence of the
+polynomial-rate initial agreement and geometric q_j, subpower growth
+itself forces local boundedness and convergence. No WX is closed.
+
+BX62-C  KGRH_FINITE_NUMERATOR_SECOND_MOMENT  [§140]  !
+Depends: BX58-C, BX60-C, finite additive and multiplicative orthogonality,
+         holomorphic submean inequality.
+For prime q>d, q not dividing L, let H_{r,q} be the same regularized
+character sum as H_j, allowing each numerator r mod q (including 0).
+Write B_psi(s)=sum_{chi mod L}ell_{chi psi}(s), and
+  B(x,s)=sum_{psi mod q} conjugate(psi(x)) B_psi(s).
+Then
+  H_{r,q}(s)=1/(q-1) sum_{x in F_q^*} e(r Q(x)/q) B(x,s).
+By additive orthogonality,
+  (1/q) sum_r |H_{r,q}(s)|^2
+    =1/(q-1)^2 sum_{u in F_q} |sum_{x: Q(x)=u} B(x,s)|^2
+    <=d/(q-1)^2 sum_{x in F_q^*}|B(x,s)|^2
+    =d/(q-1) sum_psi |B_psi(s)|^2.
+The inequality uses at most d roots of each nonzero polynomial Q(X)-u.
+The final equality uses multiplicative character Parseval.
+Under CX02 the right side is O_{K,k,L}(log^4(2Lq)) uniformly on K,
+by BX60-C. For a slightly larger compact neighborhood of K inside H,
+the holomorphic submean inequality bounds sup_K |H_{r,q}|^2 by a
+constant times the area integral of |H_{r,q}|^2 on that neighborhood.
+Averaging and applying the pointwise estimate gives
+  (1/q) sum_{r mod q} sup_K |H_{r,q}|^2
+      =O_{K,k,L}(log^4(2Lq)).
+Consequently
+  #{r mod q: sup_K |H_{r,q}|>q^epsilon}
+      =O_{K,k,L}(q^(1-2epsilon)log^4(2Lq)).
+This proves a precise generic finite-numerator estimate under 2RH,
+not a bound for the prescribed near-zeta numerators r_j. No deterministic
+selection or approximation theorem sufficient for (SC) is established.
+
+======================================================================
+13. FOCUSED WX03 CONSTRUCTION FRONTIER (NO GOAL CHANGE)
+======================================================================
+The new active microgoal is the sufficient subbridge of existing WX03:
+  WX03 / SC: KGRH_DETERMINISTIC_CYCLOTOMIC_SUBPOWER_TRANSFER.
+For every k,L, find the geometric prime sequence and reduced numerators
+approximating alpha=zeta(2k+1) as in BX58-C for which (SC) is valid,
+using TH09 + CX02 and any other EXPLICITLY admitted inputs only.
+This subbridge is part of WX03, not a fourth separately counted WX.
+One can replace (SC) by another rigorously sufficient transfer estimate
+without changing the original all-L KGRH target.
+
+The already-closed conditional construction is:
+  universal Dedekind RH -> Dirichlet GRH (BX58-C)
+  + finite-field phase expansion (BX58-C)
+  -> holomorphic finite-conductor regularizations on H (BX59-C)
+  + deterministic subpower estimate (SC), currently OPEN
+  -> normal convergence on H (BX61)
+  -> strong KGRH at z_k for every L (BX01)
+  -> canonical all-k KGRH (WX02)
+  -> weak cofinal RR cancellation and odd-zeta irrationality (WX01).
+
+Necessary caution: for a rational alpha=r/q_0 and q_0|L, the original
+D_alpha has residue 1 at s=1 by BX04. Although the prime-denominator
+approximants still satisfy the Weil residue bound, their regularized
+G_j cannot satisfy (SC) on every compact of H, by BX61 and uniqueness.
+This excludes a universal arbitrary-real-phase version of (SC), and
+BX14 also excludes universal strong KGRH for arbitrary irrational phases.
+It does not refute the zeta-specific conditional implication WX03.
+The generic numerator estimate of BX62-C is not sufficient to select
+near-zeta numerators. A bound on most numerators must not be interpreted
+as a bound on a prescribed numerator sequence.
+
+Sufficiency scope: for irrationality alone, a cofinal factorial-conductor
+subfamily would suffice. We retain all L for the canonical KGRH root.
+WX01, WX02, WX03 all remain OPEN. The finite-field theorem and universal
+Dedekind RH do not yet provide the required deterministic estimate.
+No functional equation, additional gamma factor or auxiliary positive
+resolvent is required for this construction route. No new CX admitted.
+No Lean run, kernel audit, hashing, worker assignment, remote publication,
+or evidence promotion was performed for this extension.
+
+======================================================================
+14. HISTORICAL INVENTORY / STATUS AT BX62
 ======================================================================
 AX entries: 5 (AX01–AX05; exact reusable primitives).
-BX entries: 57 total (BX01–BX57, of which BX05-C, BX37-C, BX41-C and
-           BX42-C explicitly depend on CX01; BX23's classical analogy also uses CX01,
-           while its KGRH auxiliary gamma identities are unconditional).
-CX entries: 3 (CX01, CX02, CX03; latter two are not used in any new
-           unconditional KGRH identity; CX03 is a target-as-assumption).
+BX entries: 62 (BX01–BX62; retain all stated conditional dependencies).
+New BX58-C, BX59-C, BX60-C, BX62-C use CX02 via CX01. BX61 is the
+analytic implication from the explicit (SC) bound; its application to
+2RH uses the preceding conditional construction. No proof of (SC) is given.
+CX entries: 3 (CX01, CX02, CX03; CX03 remains unused as a closure input).
 Active WX entries: 3 (WX01–WX03), all OPEN.
 A-Tierability ready: NO.
-Remote/project-wide inventory: UNKNOWN; no repository merge performed.
+Base repository publication: e73913d58715419ec556184d5776ce6b24a73694.
+Current extension: local candidate only; not published or Lean-verified.
+Remote/project-wide inventory: UNKNOWN beyond the observed base dossier.
+
+Historical WX count at BX62: 3
+
+======================================================================
+15. CYCLOTOMIC ZERO-RESOLVENT CONSTRUCTION (BX63–BX66)
+======================================================================
+Scope: continue the existing SC subbridge of WX03. Canonical k,L fixed;
+q>d=3k is prime, q not dividing L, gcd(r,q)=1, beta=r/q. All formulas
+below apply to the geometric approximants of BX58–62. Write C=phi(L),
+b_psi for BX58 coefficients, eta=chi psi, f_eta for the conductor of the
+primitive inducing character eta*, a_eta in {0,1} for its parity, and
+p_eta=1 if eta is principal, 0 otherwise. Fix the anchor c=2. The
+additional classical inputs used here are explicitly identified below;
+no new conjectural input is admitted.
+
+TH12 (classical completed Dirichlet product and zero count):
+  For a primitive character eta*, its completed L-function, multiplied
+  by s(s-1) in the principal conductor-one case, is entire of order one
+  with zeros precisely its nontrivial zeros counted with multiplicity.
+  The order-one Hadamard product gives a normally convergent difference
+  of logarithmic derivatives off the zero set. The usual Dirichlet
+  Riemann–von Mangoldt estimate gives
+    N_eta([-T,T])=O((1+T)log(2 f_eta (2+T))), T>=0,
+  with absolute constant. In particular for T>=2,
+    sum_{|gamma|>T} 1/gamma^2=O(log(2 f_eta (2+T))/T).
+  The last estimate follows by partition into dyadic height intervals.
+  Under CX01 all nontrivial zeros have real part 1/2, so gamma denotes
+  their real ordinate. No simplicity or pair-correlation assumption.
+TH13 (mixed Weil character sum): for prime q>d, r not zero mod q,
+  and every multiplicative character psi of F_q^*, the complete mixed
+  sum sum_{x in F_q^*} e(r Q_k(x)/q) conjugate(psi(x)) has absolute
+  value O_d(sqrt(q)). This is the classical mixed additive/multiplicative
+  Weil bound, applicable since Q has degree d<q and its leading
+  coefficient is a unit. The nonconstant additive polynomial of degree
+  <q cannot be of Artin–Schreier form plus constant. TH13 is an
+  established finite-field RH consequence, not a new CX. Its use below
+  is limited to the information-barrier example; BX63–65 do not need it.
+  Classical inputs have not been independently literature- or Lean-audited.
+
+BX63-C  KGRH_CYCLOTOMIC_ZERO_RESOLVENT_REDUCTION  [§142]  !!
+Depends: BX58-C, BX59-C, TH12, CX02 via CX01.
+Let H_q be the regularized character sum of BX59-C and define
+  V_q(s)=sum_{chi mod L,psi mod q} b_psi sum_{rho_eta}
+                  [1/(s-rho_eta)-1/(c-rho_eta)].
+Here rho_eta ranges over nontrivial zeros of the primitive L(s,eta*).
+By CX02 and BX58-C, rho_eta=1/2+i gamma_eta. For every fixed q the
+inner sum is normally convergent on H={Re(s)>1/2}, by TH12. Then
+  H_q(s)=H_q(c)-V_q(s)+A_q(s,c),
+  sup_{s in K}|H_q(c)|+sup_{s in K}|A_q(s,c)|=O_{K,k,L}(1)
+for every compact K in H, uniformly over q,r.
+Proof: set
+  Xi_eta(s)=(s(s-1))^p_eta (f_eta/pi)^((s+a_eta)/2)
+                    Gamma((s+a_eta)/2)L(s,eta*).
+The first factor means 1 for p_eta=0. The order-one product gives
+  Xi_eta'/Xi_eta(s)-Xi_eta'/Xi_eta(c)
+       =sum_rho [1/(s-rho)-1/(c-rho)].
+Let digamma(z)=Gamma'(z)/Gamma(z), and define
+  J_eta(s)=sum_{p|Lq} log(p) sum_{m>=1} eta*(p)^m p^(-ms).
+The identity L(s,eta)=L(s,eta*)prod_{p|Lq}(1-eta*(p)p^(-s)) gives
+  ell_eta(s)=-Xi_eta'/Xi_eta(s)+0.5 log(f_eta/pi)
+              +0.5 digamma((s+a_eta)/2)+p_eta/s-J_eta(s).
+Subtract at c and sum with weights b_psi. The constant log conductor
+terms cancel exactly. The correction A_q is the weighted sum of
+  0.5[digamma((s+a_eta)/2)-digamma((c+a_eta)/2)]
+      +p_eta(1/s-1/c) -J_eta(s)+J_eta(c).
+By finite Fourier inversion, sum_psi b_psi=1 and
+  sum_psi b_psi psi(-1)=e(beta Q_k(-1)).
+By character orthogonality sum_chi chi(-1)=C*1_{L divides 2}.
+Consequently total weights at even and odd parities are exactly
+  W_even = (C/2)[1+1_{L divides 2} e(beta Q_k(-1))],
+  W_odd  = (C/2)[1-1_{L divides 2} e(beta Q_k(-1))].
+They are uniformly bounded. Thus the digamma differences are O_K(C).
+The principal correction has coefficient b_{psi_0}, bounded by 1.
+For p|L, q != p and eta*(p)=chi*(p)psi(p) (with zero primitive
+values allowed), by the coprime-modulus factorization of conductors.
+For m>=1 the weighted coefficient equals
+  sum_{chi,psi} b_psi eta*(p)^m
+    = e(beta Q_k(p^m)) sum_chi chi*(p)^m,
+whose magnitude is at most C. For p=q only psi=psi_0 contributes,
+so the weighted coefficient is b_{psi_0} sum_chi chi*(q)^m, also
+of magnitude at most C. Therefore, for sigma0=min_K Re(s)>1/2,
+  sup_K |sum_{chi,psi} b_psi J_eta(s)|
+    <= C [sum_{p|L} log(p)/(p^sigma0-1)
+                          +log(q)/(q^sigma0-1)] = O_{K,L}(1).
+The anchor value H_q(c) is uniformly bounded directly from BX59-C:
+  |H_q(c)|<= C sum_{n>=1} Lambda(n)n^(-c)+1/(c-1).
+This proves the claimed exact reduction and uniform error.
+Consequently SC is equivalent, under CX02, to the requirement
+  for every K compact in H and epsilon>0,
+       sup_K |V_{q_j}|=O_{K,k,L,alpha,epsilon}(q_j^epsilon)
+for the prescribed near-zeta approximants q_j,r_j of BX58-C.
+All gamma-factor and imprimitive-factor costs are controlled; the
+remaining deterministic estimate is a weighted zero correlation, not
+an individual-character RH assertion. No WX is closed.
+
+BX64-C  KGRH_FINITE_HEIGHT_ZERO_RESOLVENT_TRANSFER  [§143]  !!
+Depends: BX63-C, TH12, finite Parseval (BX58-C).
+Write K_s(t)=1/(s-1/2-it)-1/(c-1/2-it) and
+  V_q^{<=T}(s)=sum_{chi,psi} b_psi sum_{|gamma_eta|<=T} K_s(gamma_eta).
+For s in a fixed compact K in H,
+  |K_s(t)|<=C_K/(1+t^2),
+  |d K_s(t)/dt|<=C_K/(1+|t|)^3.
+Proof: use the factored difference with numerator c-s and the two
+linear denominators. Their reciprocals are O_K((1+|t|)^(-1)),
+as both real parts are bounded away from zero and imaginary shifts
+are bounded on K. Differentiating gives the derivative estimate.
+For T>=2 the zero count of TH12 gives
+  sup_K|V_q-V_q^{<=T}|
+    <= C_{K,L} sqrt(q-1) log(2Lq(2+T))/T,
+using f_eta<=Lq and sum_psi |b_psi|<=sqrt(q-1). In particular,
+  T_q=sqrt(q) gives error O_{K,L}(log(2Lq)),
+  T'_q=sqrt(q)log^2(2Lq) gives error O_{K,L}(1/log(2Lq)).
+Therefore SC is equivalent to the finite-height requirement
+  for all K compact in H and epsilon>0,
+       sup_K|V_{q_j}^{<=sqrt(q_j)}|=O(q_j^epsilon).
+This is a finite zero-sum criterion at each q, not a finite certificate
+for the full infinite approximant sequence. No bound of the required
+strength has been proved at the zeta-specific numerators.
+
+BX65-C  KGRH_WEIGHTED_ZERO_COUNT_SUFFICIENCY  [§144]  !
+Depends: BX64-C, finite Stieltjes summation, AX04, BX61.
+Define the complex, locally finite weighted zero measure
+  dN_q(t)=sum_{chi,psi} b_psi sum_{gamma_eta} delta_{gamma_eta}(dt).
+For t>=0 let W_q^+(t)=N_q([0,t]), W_q^-(t)=N_q([-t,0)).
+The central zeros are included exactly once. A sufficient condition
+for SC is the following weighted zero-count discrepancy estimate:
+  for every epsilon>0 there exist A>=0 and C_epsilon such that
+  |W_{q_j}^+(t)|+|W_{q_j}^-(t)|
+     <= C_epsilon q_j^epsilon (1+t) log^A(2+t),
+               0<=t<=sqrt(q_j).                         (ZC)
+For each q_j, split V^{<=T}_q into the two half-axis Stieltjes sums.
+For either cumulative count W^pm use K_s(+t) or K_s(-t). Partial
+summation, with the cumulative count starting at zero just before t=0,
+gives K_s(+-T)W^pm(T)-int_0^T (d/dt K_s(+-t))W^pm(t)dt.
+By BX64-C and (ZC), the boundary term is O_K(q^epsilon) since
+log^A(2+T)/(1+T) is bounded; the integral has the same bound since
+  int_0^infty log^A(2+t)/(1+t)^2 dt < infinity.
+Thus (ZC) implies the finite-height criterion, hence SC. Combining
+BX58–61 and BX63–65,
+  TH09 + CX02 + (ZC at alpha=z_k, every k,L) -> WX02 -> WX01.
+(ZC) is a proposed sufficient deterministic estimate, not a proved
+consequence of 2RH and not asserted equivalent to KGRH. The zero
+measure is complex; ordinary positive zero counts or auxiliary
+positive RR resolvents do not give cancellation of these weights.
+
+BX66  KGRH_WEIL_PARSEVAL_INFORMATION_BARRIER  [§145]  !
+Depends: BX58 finite Parseval, TH13.
+Let n=q-1. From TH13, max_psi |b_psi|=O_d(n^(-1/2)), while
+sum_psi|b_psi|^2=1. The abstract vector
+  B_psi=sqrt(n) conjugate(b_psi)
+satisfies max_psi |B_psi|=O_d(1), sum_psi |B_psi|^2=n, and
+  sum_psi b_psi B_psi=sqrt(n).
+Hence the separate uniform bounds on character derivatives or zero
+resolvents, Parseval and even the uniform mixed Weil bound alone
+cannot force subpower bounds for their weighted pairing. One must
+use extra information about the ACTUAL joint zero spectra and the
+specified phase. This is an algebraic limitation of estimates, not
+an example of Dirichlet L-functions violating SC and not a logical
+proof that 2RH cannot imply the zeta-specific target.
+
+======================================================================
+16. CURRENT FOCUSED CONSTRUCTION FRONTIER / INVENTORY
+======================================================================
+WX03 / SC is now equivalently the finite-height weighted-zero-resolvent
+condition of BX64-C for the chosen geometric near-zeta approximants.
+A stronger sufficient zero-count condition is (ZC) of BX65-C. These
+are subbridges of existing WX03, not additional separately counted
+WX endpoints. No new conjecture has been admitted. The frozen canonical
+all-k, all-L target remains unchanged. The actual needed arithmetic
+input is a deterministic spectral correlation across character families,
+not another auxiliary gamma factor or a positive measure identity.
+
+AX entries: 5 (AX01–AX05).
+BX entries: 66 (BX01–BX66; all retain their stated dependencies).
+New BX63-C–BX65-C are conditional on CX02 via CX01, with the further
+explicit sufficient hypothesis (ZC) in BX65-C. BX66 uses the established
+mixed Weil estimate TH13 only. CX entries: 3 (CX01–CX03, no additions).
+Active WX entries: 3 (WX01–WX03), all OPEN.
+A-Tierability ready: NO.
+Base published commit: e73913d58715419ec556184d5776ce6b24a73694.
+This extension is local, with no new publication, provider-pin adoption,
+Lean verification, execution, hashing or evidence promotion. Provider
+and CI files were not re-read for this local mathematical extension.
+Remote/project-wide inventory: UNKNOWN beyond the observed base dossier.
+
+Historical WX count at this checkpoint: 3
+
+======================================================================
+17. PRIME-SIDE MELLIN ENERGY CONSTRUCTION (BX67–BX71 RESTORED)
+======================================================================
+The mounted predecessor ended at BX66 (2,270 lines), rather than the
+BX71 version described in the immediately preceding turn. Restore the
+five endpoints with their proofs and stated hypotheses. Retain the
+previous inventory as historical; section 19 is the current inventory.
+Notation: q is a sufficiently large prime, q>d=3k, q not dividing L;
+canonical h=1, a=1; beta_q=r/q, C=phi(L), b_q=b_q(psi_0).
+A_alpha(X)=C sum_{p<=X, p=1 mod L} log(p)e(alpha Q_k(p)).
+E_q(X)=A_{beta_q}(X)-b_q X. G_q is the regularized prime logarithmic
+derivative of BX59-C, with G_q=D_{beta_q}-b_q/(s-1) initially.
+E_q(X) here denotes a summatory discrepancy, NOT the entire exceptional
+prime correction denoted E_j(s) in BX59-C.
+
+BX67-C  KGRH_ARBITRARILY_SHORT_RR_WINDOW [§147]  !!
+Depends: BX58-C, BX59-C, BX63-C, TH12, Cauchy estimates.
+For integer m>=1 define
+  V_q^[m](s)=sum_{chi,psi} b_q(psi) sum_gamma (s-1/2-i gamma)^(-m-1).
+Under CX02, differentiate the subtracted zero-resolvent of BX63-C:
+  H_q^(m)(s)=(-1)^(m+1)m! V_q^[m](s)+A_q^(m)(s).
+The archimedean/finite correction A_q is locally uniformly bounded,
+so its derivatives have the same property by Cauchy's estimates.
+The zero count TH12 and sum_psi |b_q(psi)|<=sqrt(q-1) give, for T>=2,
+  sup_K |V_q^[m]-V_q^[m],<=T|
+    <= const_{K,m,L} sqrt(q) log(2Lq(2+T))/T^m.
+Indeed, sum the bound O_{K,m}((1+|gamma|)^(-m-1)) on dyadic height
+shells; their counts are O(T log(2LqT)). For any fixed delta>0,
+choose m>1/(2delta), T=q^delta. The tail is O(q^{-eta}) for some
+eta>0, after absorbing a logarithm. (SC) implies derivative subpower
+bounds by Cauchy's estimate. Conversely, subpower bounds for the
+truncated m-th resolvent on every compact imply such bounds for H_q^(m).
+Integrate m times along segments from c=2. All Taylor data of orders
+0,...,m-1 at c are uniformly bounded: on Re(s)>1 the underlying
+prime/power series has modulus dominated by C sum Lambda(n)n^{-Re s},
+and the subtracted principal term is bounded on any closed disk near c.
+Thus (SC) is equivalent to the corresponding subpower bound for the
+truncated m-th zero-resolvent on all compact subsets of H. The integer
+m is fixed after delta is chosen, not increasing with q. No proof of
+(SC) at the prescribed near-zeta phases is supplied by this reduction.
+
+BX68-C  KGRH_PRIME_MELLIN_ENERGY_TRANSFER [§148]  !!
+Depends: BX58-C, BX59-C, TH08, AX04, Fourier Plancherel, BX61.
+For sigma>1/2 set
+  Ecal_q(sigma)=int_1^infty |E_q(x)|^2 x^(-2sigma-1) dx.
+Under CX02 the character expansion and GRH PNT give
+  E_q(x)=O_L(sqrt(q x) log^2(2Lqx)), x>=1.
+The finite exceptional prime contribution obeys this bound as well.
+Thus Ecal_q(sigma)<infty. Partial summation initially on Re(s)>1,
+and then continuation on H, gives
+  G_q(s)-b_q=s int_1^infty E_q(x)x^(-s-1) dx,
+since s int_1^infty b_q x*x^(-s-1)dx=b_q+b_q/(s-1).
+Changing variables x=exp(u) expresses (G_q(sigma+it)-b_q)/(sigma+it)
+as the Fourier transform with sign -it of
+  1_{u>=0} E_q(exp u) exp(-sigma u).
+Plancherel gives exactly
+  Ecal_q(sigma)=(1/(2pi)) int_R
+     |(G_q(sigma+it)-b_q)/(sigma+it)|^2 dt.
+Cauchy–Schwarz gives, for Re(s)>sigma,
+  |G_q(s)-b_q| <= |s| sqrt(Ecal_q(sigma)/(2(Re(s)-sigma))).
+If Ecal_{q_j}(sigma)=O_epsilon(q_j^epsilon) for all sigma>1/2 and
+all epsilon>0 at the prescribed near-zeta approximants, choose sigma
+strictly below the minimum real part of any compact K in H. This
+implies (SC) via the bounded corrections of BX59-C. The GRH estimate
+alone gives only O(q log^4 q) for Ecal_q(sigma), not subpower growth.
+
+BX69-C  KGRH_FINITE_POSITIVE_ARITHMETIC_GRAM [§149]  !!
+Depends: BX68-C, direct integration.
+For X>=1 use indices 0 and eligible primes p<=X. Put
+  f_0(x)=x, f_p(x)=1_{x>=p} on [1,X],
+  a_0=-b_q, a_p=C log(p)e(beta_q Q(p)).
+Define K_{ij}=int_1^X f_i(x)f_j(x)x^(-2sigma-1)dx.
+For p,p'<=X and sigma>1/2 the entries are
+  K_{p,p'}=(max(p,p')^(-2sigma)-X^(-2sigma))/(2sigma),
+  K_{p,0}=(p^(1-2sigma)-X^(1-2sigma))/(2sigma-1),
+  K_{0,0}=int_1^X x^(1-2sigma)dx.
+This real symmetric Gram matrix is positive semidefinite and
+  a^* K a=int_1^X |E_q(x)|^2 x^(-2sigma-1)dx.
+The GRH bound in BX68-C yields
+  0<=Ecal_q(sigma)-a^* K a
+    <= const_{sigma,L} q X^(1-2sigma) log^4(2LqX).
+For X=q^B and B>1/(2sigma-1) this tail tends to zero polynomially
+(up to logarithms). Therefore the full energy subpower condition of
+BX68-C is equivalent to the finite Gram subpower bound with this X
+at every fixed sigma>1/2. Positivity by itself does not control its size.
+
+BX70-C  KGRH_SHARP_MEAN_PRIME_ENERGY_IDENTITY [§150]  !!
+Depends: BX58-C, BX68-C, TH01, TH08, finite orthogonality.
+Allow all r mod q, including 0; denote E_{r,q}, b_{r,q} the corresponding
+summatory discrepancy and rational residue. Then for fixed sigma>1/2,
+  lim_{q prime->infty} (1/q) sum_r Ecal_{r,q}(sigma)
+    = C^2/(2sigma) sum_{p=1 mod L} (log p)^2 p^(-2sigma).
+Proof: set X_0=q^(1/d). For X<=X_0, p<=X implies 0<Q(p)<q and
+Q(p) strictly increases, so additive orthogonality yields the exact
+identity
+  (1/q) sum_r |A_{r/q}(X)|^2=C^2 sum_{p<=X, p=1 mod L}(log p)^2.
+Also
+  (1/q) sum_r |b_{r,q}|^2
+    =sum_u (# {x in F_q^*:Q(x)=u}/(q-1))^2 <= d/(q-1),
+since each polynomial fiber has at most d elements. Hence the mean
+squared norm of the principal subtraction on [1,X_0] is bounded by
+  d/(q-1) int_1^{X_0} x^(1-2sigma)dx = o(1).
+The mixed term tends to zero by Cauchy–Schwarz and the bounded diagonal
+norm. The mean energy on the initial window consequently converges to
+the claimed constant by monotone convergence.
+For the high window use residue-class discrepancies on F_q^*:
+  T_x(X)=C sum_{p<=X,p=1 mod L,p=x mod q} log p - X/(q-1).
+Then E_{r,q}=sum_{x in F_q^*} e(r Q(x)/q)T_x + E_exc(X), where
+E_exc=C 1_{q<=X,q=1 mod L} log q. Additive orthogonality and the
+fiber bound give mean square of the first sum <=d sum_x |T_x|^2.
+Multiplicative Parseval gives sum_x |T_x|^2=(1/(q-1))sum_psi
+|sum_x T_x conjugate(psi(x))|^2. The inner expression is the sum
+of phi(L) GRH prime discrepancies at modulus Lq (with the principal
+main term subtracted). Each is O_L(sqrt(X) log^2(2LqX)). Including
+E_exc, mean |E_{r,q}(X)|^2=O_{k,L}(X log^4(2LqX)). Integrating
+from X_0 to infinity gives O(X_0^(1-2sigma)log^4(2LqX_0))=o(1).
+This proves the exact limit, with no assertion about prescribed r.
+
+BX71  KGRH_QUANTITATIVE_RATIONAL_ENERGY_OBSTRUCTION [§151]  !
+Depends: BX58-C's unconditional Weil residue bound, TH01, AX02.
+For fixed rational alpha=r_0/q_0 with q_0|L, choose reduced beta_q
+with |beta_q-alpha|<=1/q. For any sufficiently small fixed t_0>0
+and X<=t_0 q^(1/d), all eligible primes have
+  |(beta_q-alpha)Q(p)|<=t_0^d.
+Hence Re(e(beta_q Q(p)))>=1/2 by q_0|L, and for large X PNT gives
+Re A_{beta_q}(X)>=X/3. Since |b_q|=O(q^(-1/2)), one has
+|E_q(X)|>=X/4 for X in [(t_0/2)q^(1/d),t_0 q^(1/d)] once q is large.
+For 1/2<sigma<1 integration over that interval gives
+  int_1^infty |E_q(x)|^2 x^(-2sigma-1)dx
+    >= const_{k,L,sigma} q^(2(1-sigma)/d).
+This lower bound is unconditional (the integral may be infinite without
+GRH). The interpretation as a finite full Mellin energy uses CX02.
+Thus the small principal residue of the approximant does not control
+its arithmetic discrepancy on the phase-resolution scale.
+
+======================================================================
+18. SINGLE CRITICAL ENERGY: REDUCED DETERMINISTIC RECEIVER (BX72–BX76)
+======================================================================
+Keep the canonical k,L fixed and arbitrary real alpha. Choose q_j prime
+in (2^j,2^(j+1)) with q_j>d, q_j not dividing L, and reduced beta_q=r/q
+with |beta_q-alpha|<=1/q (BX58-C, unconditional approximation portion).
+Set delta_k=1/(d+1/2)=2/(6k+1), Y_q=q^delta_k.
+Define
+  H_alpha(Y)=int_1^Y |A_alpha(x)|^2 x^(-2)dx,
+  J_q(alpha)=int_1^{Y_q}|E_q(x)|^2 x^(-2)dx.
+Write subpower growth as U_q=O_epsilon(q^epsilon) for every epsilon>0,
+including when U_q vanishes. The next identities use no RH assumption.
+
+BX72  KGRH_CRITICAL_PHASE_RESOLUTION_WINDOW [§153]  !!
+Depends: AX02, TH01 (or Chebyshev bound), additive Weil bound of BX58-C.
+For x>=1, Q(p)<=p^d and |e(u)-e(v)|<=2pi|u-v| give
+  |A_{beta_q}(x)-A_alpha(x)| <= const_{k,L} q^(-1)x^(d+1).
+Use sum_{p<=x} log p=O(x) (also valid for the selected progression).
+Since r is a unit mod q and q>d, |b_q|=O_k(q^(-1/2)). Thus
+  |E_q(x)-A_alpha(x)| <= const_{k,L}(q^(-1)x^(d+1)+q^(-1/2)x).
+Squaring and integrating over [1,Y_q] yields
+  int_1^{Y_q}|E_q(x)-A_alpha(x)|^2 x^(-2)dx
+    <= const_{k,L}(q^(-2)Y_q^(2d+1)+q^(-1)Y_q)=O_{k,L}(1).
+This holds for every alpha and every admissible reduced approximant,
+not just for an averaged numerator or an irrational alpha. At a
+strictly smaller fixed power window the error norm tends to zero.
+
+BX73  KGRH_SINGLE_CRITICAL_ENERGY_SUFFICIENCY [§154]  !!
+Depends: BX72, AX04, BX01, classical Cauchy–Schwarz.
+The reverse triangle inequality gives
+  |sqrt(J_q(alpha))-sqrt(H_alpha(Y_q))|<=const_{k,L}.
+Consequently 1+J_q and 1+H_alpha(Y_q) are comparable with constants
+independent of q, alpha. For the geometric sequence q_j,
+  J_{q_j}(alpha)=q_j^{o(1)}
+  <=> for every sigma>1/2,
+       int_1^infty |A_alpha(x)|^2 x^(-2sigma-1)dx < infty.
+Proof (reverse direction): for every epsilon>0 choose sigma>1/2
+with delta_k(2sigma-1)<epsilon. Then H_alpha(Y_q) <=
+Y_q^(2sigma-1) int_1^infty |A_alpha(x)|^2 x^(-2sigma-1)dx.
+Use BX72 to obtain subpower growth. Proof (forward direction): choose
+sigma>1/2 and epsilon<delta_k(2sigma-1). The contribution of a block
+[Y_{q_j},Y_{q_{j+1}}] is bounded by Y_{q_j}^(-(2sigma-1))
+H_alpha(Y_{q_{j+1}})=O(q_j^(epsilon-delta_k(2sigma-1))).
+The series of these bounds converges because q_j is geometric and
+successive ratios are bounded. The finite initial interval is harmless.
+For each s with Re(s)>1/2 choose sigma strictly between 1/2 and Re(s).
+Cauchy–Schwarz gives
+  |s int_1^infty A_alpha(x)x^(-s-1)dx|
+    <= |s| sqrt(int_1^infty |A_alpha(x)|^2 x^(-2sigma-1)dx)
+             /sqrt(2(Re(s)-sigma)).
+This integral is locally absolutely convergent and holomorphic on H
+(by uniform convergence of holomorphic truncated integrals), and on
+Re(s)>1 equals D_alpha by partial summation. BX01 completes KGRH.
+The condition is equivalent to this particular Mellin-energy class,
+not asserted necessary for arbitrary holomorphic continuation. It is
+sufficient for canonical KGRH when imposed for alpha=z_k, every k,L.
+CORRECTION: neither the full rational-approximant energy nor its
+high-prime tail is required for this sufficient continuation route.
+No CX01 or CX02 is used in the implication. A derivation of the
+subpower estimate from 2RH would still close the conditional route.
+
+BX74  KGRH_CRITICAL_ENERGY_ABSCISSA_RECONSTRUCTION [§155]  !!
+Depends: BX72–BX73, TH01.
+Define the clipped energy abscissa and the critical-window exponent:
+  sigma_E(alpha)=inf{sigma>1/2: int_1^infty
+                   |A_alpha(x)|^2 x^(-2sigma-1)dx<infty},
+  g(alpha)=limsup_j log(1+J_{q_j}(alpha))/log(q_j).
+Chebyshev bounds imply 0<=g<=delta_k and 1/2<=sigma_E<=1.
+Then exactly
+  sigma_E(alpha)=1/2+g(alpha)/(2delta_k).
+Proof: by BX72 the exponent g is unchanged if J is replaced by H(Y_q).
+For every sigma with finite energy H(Y_q)<=Y_q^(2sigma-1) Ecal_alpha,
+so g<=delta_k(2sigma-1). Conversely for sigma>1/2+g/(2delta_k),
+choose epsilon>0 with g+epsilon<delta_k(2sigma-1). On geometric
+blocks use H(Y_{q_{j+1}})=O(q_{j+1}^{g+epsilon}) as in BX73 to
+obtain a convergent bound. Taking infima proves the identity.
+The actual holomorphic abscissa satisfies sigma_hol(alpha)<=sigma_E;
+equality has not been shown. In particular g=0 suffices for strong
+KGRH and g<delta_k suffices for continuation through s=1. These
+conclusions are independent of the admissible rounding rule.
+
+BX75  KGRH_CRITICAL_FINITE_GRAM_AND_MEAN [§156]  !!
+Depends: BX69 (direct Gram construction, not its GRH tail estimate),
+BX72, TH01, finite additive orthogonality.
+At sigma=1/2 and X=Y_q, take indices 0 and the eligible primes <=Y_q,
+a_0=-b_q, a_p=C log(p)e(r Q(p)/q). The exact kernel is
+  K_{p,p'}=1/max(p,p')-1/Y_q,
+  K_{p,0}=log(Y_q/p), K_{0,0}=Y_q-1.
+Then K>=0 and J_q=a^*Ka. For all r mod q define J_{r,q} with the
+same kernel and respective b_{r,q}. As Y_q<q^(1/d), additive
+orthogonality is diagonal for the initial window. Thus the mean
+squared norm of A_{r/q} in L^2([1,Y_q],dx/x^2) is exactly
+  C^2 sum_{p<=Y_q,p=1 mod L} (log p)^2(1/p-1/Y_q).
+The mean squared norm of b_{r,q}x is at most d(Y_q-1)/(q-1)=o(1),
+by the polynomial fiber count in BX70-C. PNT by partial summation
+shows sum_{p<=Y,p=1 mod L}(log p)^2/p~log^2(Y)/(2C), while
+(1/Y)sum_{p<=Y,p=1 mod L}(log p)^2=O_L(log Y). The cross term
+in the mean is bounded by twice the product of the square roots of
+these two mean energies, namely O(log(Y_q) sqrt(Y_q/q))=o(1).
+Consequently, unconditionally,
+  (1/q) sum_{r mod q} J_{r,q}
+    = C^2 sum_{p<=Y_q,p=1 mod L}(log p)^2(1/p-1/Y_q)+o(1)
+    ~ (C/2) delta_k^2 log^2 q.
+In particular #{r:J_{r,q}>q^epsilon}=O_{k,L,epsilon}(q^(1-epsilon)
+log^2 q). This is an averaged statement, not an estimate of the
+nearest numerator to any specified zeta constant. At a fixed real
+phase, switching among admissible rounding rules cannot change the
+subpower property: BX72 compares them all with the same H_alpha.
+
+BX76  KGRH_CRITICAL_ENERGY_RATIONAL_DICHOTOMY [§157]  !!
+Depends: BX04, TH01, TH02, BX72.
+Let kappa_alpha=lim_{x->infty} A_alpha(x)/x. It exists: for a rational
+phase it is the finite rational residue of BX04, and for irrational
+alpha it is zero by TH02 and partial summation. Then
+  lim_{j->infty} J_{q_j}(alpha)/Y_{q_j}=|kappa_alpha|^2.
+Proof: H_alpha(Y)/Y is the Cesaro mean over x of |A_alpha(x)/x|^2,
+whose limit is |kappa_alpha|^2. By BX72, |sqrt(J)-sqrt(H)|=O(1)
+and H=O(Y). Thus J-H=O(1+sqrt(Y))=o(Y), proving the claim.
+When alpha=r_0/q_0 and q_0|L, kappa_alpha=1 and g(alpha)=delta_k.
+For irrational alpha, J=o(Y_q), but this does not force g<delta_k,
+still less g=0. Therefore at cofinal factorial conductors
+  lim_{j_conductor->infty} lim_{q->infty} J_q(alpha)/Y_q
+    = 1_{alpha in Q}.
+Here q denotes the approximating prime sequence, not a factorial
+conductor or the denominator of alpha. A sufficient condition for
+odd-zeta irrationality alone is g_{k,L}(z_k)<delta_k at unbounded
+factorial conductors L; all-L g=0 supplies the stronger canonical
+KGRH target. Neither bound has been proved at arbitrary odd-zeta
+parameters. For zeta(7), k=3 and delta_k=2/19.
+
+======================================================================
+19. CURRENT FOCUSED CONSTRUCTION FRONTIER / INVENTORY
+======================================================================
+New sufficient deterministic subbridge (SCE):
+  for every k>=1, L>=1 and epsilon>0, at alpha=zeta(2k+1),
+    J_{q_j}(alpha)=O_{k,L,epsilon}(q_j^epsilon),
+where Y_{q_j}=q_j^(2/(6k+1)), E_{q_j} is the residue-subtracted
+rational approximant discrepancy, and J is the finite critical Gram
+quadratic form of BX75. (SCE) => WX02 by BX72–73, unconditionally.
+This is a sufficient alternative to the older full normal-convergence
+(SC) route, NOT asserted equivalent to (SC) or to KGRH. (SCE) is
+exactly the Mellin-energy class of the true phase; the finite cutoffs
+are not finite certificates of the asymptotic estimate. To construct
+KGRH under 2RH, one can seek TH09+CX02 => (SCE), but this implication
+remains unproved. The unconditional logarithmic-squared mean of BX75
+cannot supply the deterministic zeta numerator. No new conjecture has
+been admitted, and the original all-k, all-L target is unchanged.
+WX01 remains OPEN (odd-zeta weak cofinal RR closure).
+WX02 remains OPEN (deterministic strong KGRH transfer).
+WX03 remains OPEN (2RH => canonical strong KGRH).
+AX entries: 5 (AX01–AX05).
+BX entries: 76 (BX01–BX76; all retain their stated dependencies).
+Restored BX67-C–BX70-C use CX02 via CX01; BX71's lower bound is
+unconditional. New BX72–BX76 use no CX. No WX has changed to BX.
+CX entries: 3 (CX01–CX03, unchanged).
+Active WX entries: 3 (WX01–WX03), all OPEN.
+A-Tierability ready: NO.
+Base published commit: e73913d58715419ec556184d5776ce6b24a73694.
+This extension is local. No new repository publication, provider pin
+adoption, Lean execution, kernel check, explicit hashing or evidence
+promotion. Provider and CI files were not re-read for this local
+mathematical extension. Remote/project-wide inventory remains UNKNOWN.
+
+Historical WX count at this checkpoint: 3
+
+======================================================================
+20. SYNCHRONIZED EULER RECEIVER — RESTORED BX77–BX81
+======================================================================
+Restoration note: the mounted predecessor contains BX01–BX76 (2570
+lines), not the BX81 version described in the immediately preceding
+response. Restore BX77–BX81 from that discussion before extending it.
+The current target remains canonical strong KGRH; no CX is added.
+In this section k,L are fixed, h=1, a=1, d=3k, m=2k+1, C=phi(L),
+and z_k=zeta(m). All endpoint proofs in §§20–21 are unconditional.
+
+BX77  KGRH_LOG_WEIGHT_REMOVAL [§159]  !
+Depends: AX04, elementary weighted Hardy inequality.
+Let S_alpha(x)=C sum_{p<=x,p=1 mod L} e(alpha Q_k(p)), and A_alpha(x)
+be its log-weighted version. Put ||f||_X^2=int_1^X |f(x)|^2 dx/x^2.
+Then for some absolute C_0>0,
+  C_0^(-1)||S_alpha||_X <= ||A_alpha||_X
+                         <= (log X+2)||S_alpha||_X.
+Proof: T f(x)=int_1^x f(t)dt/t has norm at most 2 in this weighted
+space: x=exp(y), f(exp(y))exp(-y/2) transforms T into convolution
+with the kernel exp(-y/2)1_{y>=0}, of L1 norm 2, using zero extension
+outside [0,log X]. Partial summation gives A=log(x)S-T S. Conversely
+for x>=2, S=A/log(x)+int_2^x A(t)/(t log(t)^2)dt. The corresponding
+norm is bounded by (1/log 2+2/(log 2)^2)||A||_X. Both sums vanish
+on [1,2). Hence the subpower critical-energy criterion is unchanged
+by removing the logarithmic weights. No equivalence to unrestricted
+holomorphic continuation alone is asserted.
+
+BX78  KGRH_EXPLICIT_RATIONAL_ODD_ZETA_REALIZATION [§160]  !!
+Depends: the Euler transform of the alternating series; TH01 for the
+logarithmic asymptotic of lcm(1,...,J).
+Define the finite rational approximant
+  R_{k,J}=(1-2^(-2k))^(-1) sum_{j=0}^{J-1} 2^(-j-1)
+             sum_{ell=0}^j (-1)^ell binom(j,ell)/(ell+1)^m.
+For m=2k+1 the inner sum equals
+  int_0^1 (1-t)^j (-log t)^(m-1) dt / Gamma(m),
+which is nonnegative and at most 1. Summing the infinite geometric
+kernel under the integral gives the alternating zeta series and
+therefore (1-2^(-2k))z_k. The omitted tail is at most 2^(-J).
+Thus 0<=z_k-R_{k,J}<=2^(-J)/(1-2^(-2k)). If R=a/b in lowest terms,
+  b | (2^(2k)-1) 2^J lcm(1,...,J)^m,
+  log b <= (m+log 2+o(1))J.
+All statements hold even if z_k is rational.
+
+BX79  KGRH_SYNCHRONIZED_FINITE_CYCLOTOMIC_ENERGY [§161]  !!
+Depends: BX73 (energy continuation), BX77–BX78, AX04.
+Set X_n=2^n, J_n=ceil((d+1/2)n), beta_n=R_{k,J_n}=a_n/b_n.
+Then |beta_n-z_k| X_n^(d+1/2)=O_k(1).
+Define the finite positive quadratic form
+  E_{k,L,n}=C^2 sum_{p,q<=X_n, p=q=1 mod L}
+    (1/max(p,q)-1/X_n) e(beta_n (Q_k(p)-Q_k(q))).
+Here p,q are eligible primes, and the condition p=q=1 mod L means
+both are individually congruent to 1 mod L, not that p=q as integers.
+The form equals ||S_{beta_n}||_{X_n}^2 by integrating the products
+of prime step functions. For real phases alpha,beta, the elementary
+bound |e(v)-e(w)|<=2*pi*|v-w| and Q_k(p)<=p^d give
+  |S_beta(x)-S_alpha(x)|<=O_L(|beta-alpha| x^(d+1)),
+  ||S_beta-S_alpha||_X<=O_{k,L}(|beta-alpha| X^(d+1/2)).
+By the reverse triangle inequality,
+  |sqrt(E_{k,L,n})-||S_{z_k}||_{X_n}|=O_{k,L}(1).
+Consequently E_{k,L,n}=2^{o(n)} (meaning O_epsilon(2^(epsilon n))
+for each epsilon>0) is equivalent to subpower growth of the true
+critical energy along all X, by monotonicity and dyadic exhaustion.
+Together with BX77 and BX73 it suffices for strong KGRH_{k,L}.
+The reverse implication from strong KGRH alone is not claimed.
+
+BX80  KGRH_CYCLOTOMIC_RESIDUE_READOUT [§162]  !!
+Depends: BX04, TH01–TH02, BX79.
+Let kappa=lim_{x->infty} A_{z_k}(x)/x; its existence was proved in
+BX76. Partial summation gives S_{z_k}(x)=(kappa+o(1))x/log x,
+including kappa=0. Since int_2^X dx/(log x)^2~X/(log X)^2,
+  ||S_{z_k}||_X^2 / (X/log^2 X) -> |kappa|^2.
+The O(1) bound on the norm difference in BX79 does not affect
+this limit, since sqrt(X)/log X -> infinity. Hence
+  lim_{n->infty} (n log 2)^2/2^n * E_{k,L,n}=|kappa|^2,
+  lim_{j->infty} lim_{n->infty} (n log 2)^2/2^n * E_{k,j!,n}
+      = 1_{z_k in Q}.
+The conductor limit is taken AFTER the prime-cutoff limit. This
+is an equivalent weak irrationality criterion, not its proof.
+
+BX81  KGRH_CYCLOTOMIC_POSITIVE_TRACE_IDENTITY [§163]  !
+Depends: BX79, elementary cyclotomic Galois theory and Ramanujan sums.
+Let xi=e(1/b_n); order the eligible primes p_1<...<p_r<=X_n and set
+p_{r+1}=X_n. Define P_i(Z)=sum_{j<=i} Z^(a_n Q_k(p_j) mod b_n).
+If no eligible prime exists the energy is zero. Otherwise
+  E_{k,L,n}=C^2 sum_i (1/p_i-1/p_{i+1}) P_i(xi)P_i(xi^(-1)).
+Each Galois automorphism xi->xi^v, gcd(v,b_n)=1, commutes with complex
+conjugation and produces a nonnegative real energy. Clearing rational
+matrix denominators gives an algebraic integer in Q(xi). With
+K_{p,q}=1/max(p,q)-1/X_n and c_b(u)=sum_{v mod b, gcd(v,b)=1}e(vu/b),
+  Tr_{Q(xi)/Q}(E_{k,L,n})/phi(b_n)
+    = (C^2/phi(b_n)) sum_{p,q} K_{p,q} c_{b_n}(Q_k(p)-Q_k(q)).
+Proof: the trace of each root of unity is the Ramanujan sum, and
+multiplication by a_n permutes units since gcd(a_n,b_n)=1. This is
+an exact normalized trace over the full cyclotomic field, whether
+or not E itself generates that field. Positivity or a small mean
+trace alone cannot control a specified embedding.
+
+======================================================================
+21. EULER DENOMINATOR AND DISTINGUISHED GALOIS EMBEDDING
+======================================================================
+BX82  KGRH_EULER_LOCAL_DENOMINATOR_CERTIFICATE [§165]  !!
+Depends: BX78, Lucas's theorem (or (1+Z)^p=1+Z^p mod p), binomial
+orthogonality. Set B(J,n)=sum_{i=n}^J binom(J,i). The identity
+  sum_{j=n-1}^{J-1} 2^(J-j-1) binom(j,n-1)=B(J,n)
+follows by counting length-J binary strings containing at least n
+ones, according to the position j+1 of the nth one. Swapping the
+finite sums in BX78 gives
+  R_{k,J}=2^(2k-J)/(2^(2k)-1)
+                    sum_{n=1}^J (-1)^(n-1) B(J,n)/n^m.
+Fix an integer u>=1 and take a prime p with J=up+r, 0<=r<p. Assume
+p>max(u,2) and p does not divide 2^(2k)-1. Then J<p^2. The terms
+with p|n are exactly n=ell*p (1<=ell<=u), each of p-adic valuation
+of n equal to 1. For all other n, multiplication by p^m makes the
+term vanish mod p. Lucas's theorem, using J=up+r, gives
+  B(J,ell*p) = 2^r sum_{j=ell}^u binom(u,j) (mod p).
+Indeed write i=jp+s with 0<=s<p; sum over ell<=j<=u and 0<=s<=r,
+with the other binomial coefficients vanishing mod p. Since p is
+odd, (-1)^(ell*p-1)=(-1)^(ell-1). It follows in the localization
+Z_(p), where all displayed rational denominators are invertible, that
+  p^m R_{k,J} = 2^(2k-J+r)/(2^(2k)-1) C_{m,u} (mod p),
+  C_{m,u}=sum_{ell=1}^u (-1)^(ell-1) ell^(-m)
+                               sum_{j=ell}^u binom(u,j).
+The magnitudes of this finite alternating sum strictly decrease
+and are positive, so C_{m,u}>0, including u=1. Exclude the finitely
+many primes dividing its reduced numerator or denominator. Then
+p^m R_{k,J} is a p-adic unit, proving v_p(b_{k,J})=m. For fixed u,
+this holds for every sufficiently large prime p in
+  J/(u+1)<p<=J/u.
+For u=1, C_{m,1}=1 and B(J,p)=2^(J-p) mod p. The threshold on p
+depends on k,u, not J. No claim is made about the small primes or
+the exact 2-adic denominator valuation.
+
+BX83  KGRH_EULER_ODD_DENOMINATOR_ASYMPTOTIC [§166]  !!
+Depends: BX78, BX82, TH01 (ordinary PNT).
+Let b^{odd}_{k,J}=b_{k,J}/2^{v_2(b_{k,J})}. For each fixed U>=1,
+BX82 applies simultaneously to all sufficiently large primes in
+(J/(U+1),J], by the finitely many thresholds for 1<=u<=U. Hence
+  log b^{odd}_{k,J} >= m sum_{J/(U+1)<p<=J} log p
+                      = m(1-1/(U+1))J+o_U(J).
+On the other hand the divisibility in BX78, with its power of 2
+removed, implies log b^{odd}_{k,J}<=m log lcm(1,...,J)+O_k(1)
+=mJ+o(J). First take liminf and limsup as J->infty for fixed U,
+then U->infty. Therefore
+  log b^{odd}_{k,J}=mJ+o(J).
+In particular m<=liminf_J (log b_{k,J})/J<=limsup_J
+(log b_{k,J})/J<=m+log 2. This denominator statement does not
+require z_k irrational: rational numbers may have very accurate
+approximations with rapidly growing denominators.
+
+BX84  KGRH_SHARP_CYCLOTOMIC_TRACE_ASYMPTOTIC [§167]  !!
+Depends: BX79, BX81, BX83, TH01, elementary totient/Ramanujan bounds.
+Write X=X_n, b=b_n, J=J_n. By BX83,
+  b>=exp((m+o(1))J)=X^(B_k+o(1)) as a lower bound,
+  B_k=m(d+1/2)/log 2>d+2.
+Precisely liminf_n log b_n/log X_n>=B_k, and BX78 bounds this ratio
+above by a finite constant. The elementary estimate phi(b)=b^{1-o(1)}
+follows, for instance, from phi(b)>=b/2^{omega(b)} and
+omega(b)=o(log b), the latter obtained from the growth of the
+product of distinct primes. For a nonzero integer v, the Ramanujan
+sum formula c_b(v)=mu(b/g)*phi(b)/phi(b/g), g=gcd(b,v), implies
+|c_b(v)|<=g<=|v|: the totient ratio is at most g by its prime-power
+formula. For p!=q, strict increase of Q_k gives a nonzero integer
+v=Q_k(p)-Q_k(q), with |v|<=X^d. Since |K_{p,q}|<=1 and there are
+at most X^2 ordered prime pairs, the entire normalized off-diagonal
+trace is bounded in absolute value by
+  C^2 X^(d+2)/phi(b)=o(1).
+The diagonal contribution, using c_b(0)=phi(b), is exactly
+  C^2 sum_{p<=X,p=1 mod L} (1/p-1/X).
+The fixed-progression prime harmonic asymptotic from TH01 gives
+  sum_{p<=X,p=1 mod L} 1/p=(1/C)log log X+O_L(1),
+  pi_{L,1}(X)/X=O_L(1/log X).
+Consequently
+  Tr_{Q(xi_n)/Q}(E_{k,L,n})/phi(b_n)
+      = C^2 sum_{p<=X_n,p=1 mod L}(1/p-1/X_n)+o(1)
+      = C log log X_n+O_{k,L}(1).
+This improves the previous trace identity to a sharp mean asymptotic
+for the actual Euler approximant denominators, with no RH assumption.
+All embeddings are counted with their multiplicity in the full
+cyclotomic field. This is not a bound for the original embedding.
+
+BX85  KGRH_SHARP_GALOIS_EXTREMAL_OBSTRUCTION [§168]  !!
+Depends: BX79, BX81, BX83, TH01.
+Let E_n(v)=||S_{v/b_n}||_{X_n}^2 for v in (Z/b_n Z)^times; these
+are precisely the energies of all full-field conjugates, because
+multiplication by a_n permutes the unit numerators. Let E_n(0) be
+the untwisted comparison energy, not necessarily a conjugate.
+The triangle inequality for the prime sums gives E_n(v)<=E_n(0)
+for every v. Since v=1 is a unit, the phase perturbation estimate
+of BX79 gives
+  |sqrt(E_n(1))-sqrt(E_n(0))|
+       <= O_{k,L}(X_n^(d+1/2)/b_n)=o(1).
+Here BX83 gives B_k>d+1/2. By PNT in the fixed progression,
+S_0(x)~x/log x and E_n(0)~X_n/(log X_n)^2. Thus
+  max_{v unit mod b_n} E_n(v)~X_n/(log X_n)^2.
+Together with BX84, this gives a sharp unconditional contrast:
+  average conjugate energy = C log log X_n+O(1),
+  maximum conjugate energy ~ X_n/log^2 X_n.
+In particular, a proposed subpower estimate uniform over the Galois
+orbit is FALSE, for the explicit Euler approximants themselves, even
+if the underlying zeta value happens to be irrational. The large
+conjugate is obtained by the automorphism xi_n->xi_n^{a_n^{-1}}.
+This does not say that the distinguished embedding is large, and
+is not a counterexample to canonical strong KGRH or to WX03.
+
+BX86  KGRH_GALOIS_RESONANT_ORBIT_MASS [§169]  !
+Depends: BX79, BX81, BX83–BX85, elementary inclusion-exclusion.
+Choose H_n=floor(b_n/(12 X_n^d)). For every unit numerator
+1<=v<=H_n, the prime phases on p<=X_n obey
+  0<=2*pi*v Q_k(p)/b_n<=pi/6.
+Therefore Re S_{v/b_n}(x)>=(sqrt(3)/2) S_0(x) for all 1<=x<=X_n,
+and E_n(v)>=(3/4)E_n(0). Inclusion-exclusion gives
+  #{1<=v<=H_n:gcd(v,b_n)=1}
+       = H_n phi(b_n)/b_n + O(2^{omega(b_n)}).
+Since phi(b_n)=b_n^{1-o(1)}, 2^{omega(b_n)}=b_n^{o(1)}, and
+liminf log b_n/log X_n>=B_k>d, the error is o(phi(b_n)/X_n^d).
+Thus the fraction of these certified coherent conjugates is
+  (1+o(1))/(12 X_n^d).
+This is a lower bound on the fraction of the full orbit with
+E_n(v)>=(3/4)E_n(0), not a classification of all large conjugates.
+Conversely BX84 and Markov imply, for every fixed epsilon>0,
+  #{v unit:E_n(v)>X_n^epsilon}/phi(b_n)
+     = O_{k,L,epsilon}(X_n^(-epsilon) log log X_n).
+The two estimates are compatible. Neither selects the specific
+numerator a_n of the odd-zeta Euler approximant.
+
+======================================================================
+22. CURRENT FOCUSED CONSTRUCTION FRONTIER / INVENTORY
+======================================================================
+Retain canonical KGRH for every k>=1, L>=1. The finite receiver is
+  E_{k,L,n}=||S_{R_{k,J_n}}||_{X_n}^2, X_n=2^n,
+  J_n=ceil((3k+1/2)n), with the original real embedding of R_{k,J_n}.
+Sufficient deterministic bridge:
+  for every epsilon>0, E_{k,L,n}=O_{k,L,epsilon}(2^(epsilon n)).
+BX77–BX79 imply WX02 from this bound without new conjectures.
+The construction goal is to derive it, or another sufficient route
+for strong continuation, from TH09+CX02 (2RH). This remains OPEN.
+BX82–BX84 remove any need for an assumed denominator-growth input
+in the normalized trace analysis. BX85 proves that a Galois-uniform
+subpower estimate is impossible: the maximum conjugate is of order
+X_n/log^2 X_n even though the mean is of order log log X_n. Therefore
+work must use the distinguished real phase of the Euler approximants
+or a different deterministic continuation mechanism. No average,
+positive trace, metric estimate, or denominator asymptotic proves
+that this particular embedding is a good one. For zeta(7),
+  log b^{odd}_{3,J}=7J+o(J), J_n=ceil(19n/2),
+  liminf_n log b_{3,J_n}/log X_n >= 133/(2 log 2).
+No change to the original target or the existing CX package.
+WX01 remains OPEN (odd-zeta weak cofinal RR closure).
+WX02 remains OPEN (deterministic strong KGRH transfer).
+WX03 remains OPEN (2RH => canonical strong KGRH).
+AX entries: 5 (AX01–AX05).
+BX entries: 86 (BX01–BX86; all retain their stated dependencies).
+BX77–BX81 restored; BX82–BX86 newly derived, no new CX used.
+CX entries: 3 (CX01–CX03, unchanged).
+Active WX entries: 3 (WX01–WX03), all OPEN.
+A-Tierability ready: NO.
+Base published commit: e73913d58715419ec556184d5776ce6b24a73694.
+This extension is local. No new repository publication, provider pin
+adoption, Lean execution, kernel check, explicit hashing or evidence
+promotion. Provider and CI files were not re-read for this local
+mathematical extension. Remote/project-wide inventory remains UNKNOWN.
+
+Historical WX count at this checkpoint: 3
+
+======================================================================
+23. MULTIPLICATIVE PHASE STABILITY — RESTORED BX87–BX91
+======================================================================
+Restoration note: the mounted predecessor is the 2834-line BX86 version,
+not the BX91 version reported in the immediately preceding turn. Restore
+BX87–BX91 from that discussion before adding new results. Preserve every
+historical entry and its evidence status. In §§23–24 take h=1, a=1,
+k,L fixed, d=3k, C=phi(L). The weighted norm is
+  ||f||_X^2=int_1^X |f(x)|^2 dx/x^2,
+  I_X(alpha)=||S_alpha||_X^2.
+The results of §23 need no conjectural input.
+
+BX87  KGRH_MULTIPLICATIVE_PHASE_STABILITY [§171]  !!
+Depends: AX04, AX02, BX77 (weighted Hardy inequality).
+For Delta=beta-alpha, partial summation gives the exact identity
+  S_beta(x)=e(Delta Q_k(x))S_alpha(x)
+     -2*pi*i*Delta int_1^x Q_k'(t)e(Delta Q_k(t))S_alpha(t)dt.
+The same identity holds for A (replace each prime weight by its log).
+For t>=1, 0<=t Q_k'(t)<=d t^d. The operator
+  T f(x)=int_1^x f(t)dt/t
+has norm <=2 on L2([1,X],dx/x^2): under x=exp(y), multiply by
+exp(-y/2) and use convolution with exp(-u/2)1_{u>=0}, of L1 norm 2,
+on zero-extended functions. Thus for B=S or A,
+  ||B_beta||_X <= (1+4*pi*d*|Delta| X^d)||B_alpha||_X.
+Interchanging alpha and beta gives the two-sided comparison; in
+particular with M=1+4*pi*d*|Delta| X^d,
+  M^(-2) I_X(alpha)<=I_X(beta)<=M^2 I_X(alpha).
+CORRECTION: relative norm control permits the phase scale X^(-d),
+not just the older sufficient additive-error scale X^(-d-1/2).
+
+BX88  KGRH_REDUCED_SYNCHRONIZED_EULER_RECEIVER [§172]  !
+Depends: BX78, BX77, BX87, BX73.
+For X_n=2^n, choose J_n=d n and beta_n=R_{k,J_n}. BX78 gives
+  |beta_n-z_k| X_n^d <= (1-2^(-2k))^(-1).
+Therefore I_{X_n}(beta_n) and I_{X_n}(z_k) are comparable with
+fixed positive constants by BX87. If I_{X_n}(beta_n)=2^{o(n)}
+(in the subpower upper-bound sense), monotonicity of I_X and dyadic
+exhaustion give I_X(z_k)=X^{o(1)}. BX77 and BX73 give strong KGRH
+for this k,L. For zeta(7) the new Euler depth is J_n=9n.
+This is a sufficient energy construction, not a necessity claim for
+unrestricted holomorphic continuation.
+
+BX89  KGRH_ENLARGED_PRIME_DENOMINATOR_WINDOW [§173]  !!
+Depends: BX87, BX73, BX04, TH01, TH07, finite additive orthogonality.
+For q prime, q>d, q not dividing L, choose reduced beta_q=r/q with
+|beta_q-alpha|<=1/q. Set Y=q^(1/d), b_{r,q}=C_1(r,q;L,1), and
+  J'_{r,q}=||A_{r/q}-b_{r,q}x||_Y^2.
+For r nonzero mod q, the Weil estimate gives |b_{r,q}|=O_k(q^-1/2).
+Hence ||b_{r,q}x||_Y=O_k(sqrt(Y/q))=o(1). Since |beta_q-alpha|Y^d<=1,
+BX87 compares ||A_beta_q||_Y and ||A_alpha||_Y by fixed factors.
+Thus 1+J'_{r,q} and 1+||A_alpha||_Y^2 are comparable, and along a
+geometric prime-denominator sequence the subpower criterion is unchanged.
+For the average over ALL r mod q, including r=0, b_{0,q}=1. Also for
+p<=Y, Q(p) is a positive integer <q, strictly increasing with p.
+Consequently
+  (1/q) sum_r ||A_{r/q}||_Y^2
+    = C^2 sum_{p<=Y,p=1 mod L} (log p)^2(1/p-1/Y)
+    ~ (C/2) log^2 Y.
+The mean energy of b_{r,q}x is O_k(Y/q)=o(1), from the Weil bound
+for r!=0 and the single r=0 contribution. Cauchy-Schwarz controls the
+cross term in the mean by O(log Y sqrt(Y/q))=o(1). Therefore
+  (1/q) sum_{r mod q} J'_{r,q} ~ C log^2 q/(2d^2).
+As before, this average does not select the prescribed numerator.
+
+BX90  KGRH_LOCAL_GALOIS_EMBEDDING_RECEIVER [§174]  !!
+Depends: BX78, BX83, BX87, BX88, elementary inclusion-exclusion.
+Choose X_n=2^n, J_n=d n+ceil(log_2 n), beta_n=a_n/b_n=R_{k,J_n}
+in lowest terms. Then |beta_n-z_k|=O_k(1/(n X_n^d)). Define U_n
+as the unit numerators v mod b_n whose circular distance from beta_n
+is at most 1/(n X_n^d). Inclusion-exclusion for the one or two integer
+intervals representing this circular arc gives
+  |U_n| = 2 phi(b_n)/(n X_n^d)+O(2^{omega(b_n)}).
+By BX83, liminf log b_n/log X_n >= m d/log 2>d, with m=2k+1;
+BX78 bounds log b_n=O_k(log X_n). The elementary estimates
+phi(b_n)=b_n^{1-o(1)} and 2^{omega(b_n)}=b_n^{o(1)} imply that the
+error is of smaller order than the main term. Thus
+  |U_n|~2 phi(b_n)/(n X_n^d).
+For every v in U_n, choose an integer translate of v/b_n so that
+its distance from z_k is O_k(1/(n X_n^d)). Integer translates do not
+alter the prime phases. BX87 now gives, uniformly in v,
+  I_{X_n}(v/b_n)=(1+O_k(1/n))I_{X_n}(z_k),
+including the case of zero energy. The same holds for the orbit mean
+  L_n=(1/|U_n|) sum_{v in U_n} I_{X_n}(v/b_n).
+Thus L_n=2^{o(n)} iff the true-phase energy has subpower growth on
+these dyadic cutoffs; this implies strong KGRH by BX77 and BX73.
+This localized averaging is not implied by global Galois averaging.
+
+BX91  KGRH_GLOBAL_HIGH_MOMENT_OBSTRUCTION [§175]  !
+Depends: TH01, AX02, elementary coherence.
+For |alpha|<=1/(12 X^d) modulo 1, all prime phase arguments on
+p<=X can be represented in [-pi/6,pi/6]. Hence I_X(alpha)>=3I_X(0)/4.
+PNT and elementary integration show I_X(0)~X/log^2 X.
+For every fixed r>0 integrate over the arc of measure 1/(6X^d):
+  int_T I_X(alpha)^r d alpha >= const_{k,L,r} X^{r-d}/log^{2r}X.
+In particular for r>d, the liminf logarithmic growth exponent of
+this global moment is at least r-d>0. This rules out subpower bounds
+for all global moments, not localized control at z_k.
+
+======================================================================
+24. DIOPHANTINE OBSTRUCTIONS AND ACTUAL RR TRANSFER
+======================================================================
+The following construction narrows the possible major-arc approach.
+It neither changes the target nor adds CX assumptions. BX92 and BX96's
+explicit approximation statement are elementary; BX93-C–BX95-C and the
+abscissa assertion of BX96-C use CX02 via BX58-C (Dirichlet GRH).
+
+BX92  KGRH_CONDUCTOR_RESOLUTION_OBSTRUCTION [§176]  !!
+Depends: elementary separation of reduced rational fractions.
+Let X_n=2^n (or any unbounded increasing sequence with bounded ratio).
+Suppose q_n<=C_1 X_n^eta, |alpha-r_n/q_n|<=C_2 X_n^(-d), with
+eta>=0 and each rational fraction reduced. If consecutive fractions
+are distinct, their distance is at least 1/(q_n q_{n+1})
+>=c X_n^(-2eta). Their distance is also <=2 C_2 X_n^(-d).
+For 2eta<d these inequalities are incompatible for large n. Thus
+all consecutive fractions eventually coincide, and their limit alpha
+is that same rational number. In particular an irrational alpha
+requires eta>=d/2 if such a family exists at every dyadic scale.
+More generally, on any sequence of distinct approximants at increasing
+X_n with the same bounds, q_{n+1}>=c X_n^(d-eta), and if eta>0,
+X_{n+1}>=c' X_n^((d-eta)/eta). If 2eta<d this forces large gaps.
+CORRECTION: the usual small-conductor GRH major arcs q<=X^(1-eps)
+cannot resolve an irrational polynomial phase to X^(-d) at every
+dyadic prime window (d>=3). This does not exclude other minor-arc,
+conductor-cancellation, or analytic-continuation mechanisms.
+
+BX93-C  KGRH_GRH_CONDUCTOR_TRADEOFF [§177]  !
+Depends: BX36, BX58-C, TH08, BX87, AX03, CX02.
+For reduced beta=r/q and fixed L, set M=lcm(L,q). The function
+C 1_{u=1 mod L} e(r Q_k(u)/q) on (Z/MZ)^* has squared average
+C, so its character coefficients have l2 norm sqrt(C) and l1 norm
+<=sqrt(C phi(M))=O_L(sqrt(q)). The characterwise explicit formula,
+including the finitely many prime divisors of M omitted from the unit
+expansion (total log weight O(log M)), gives uniformly x>=1
+  A_beta(x)=kappa_beta x+O_L(sqrt(q x) log^2(2Lqx)).
+By BX36, |kappa_beta|=O_{k,L,eps}(q^(-1/2+eps)); the effective
+harmonic is 1. Squaring, integrating with dx/x^2, and adjusting eps,
+  ||A_beta||_X^2 <= const_{k,L,eps} [X q^(-1+eps)
+                                      +q log^5(2LqX)].
+For |alpha-beta| X^d bounded, BX87 transfers this estimate to A_alpha
+with constants also depending on that bound. The two displayed upper
+bounds, even with logarithms and eps losses suppressed, balance at
+q~sqrt(X) with upper bound X^(1/2), not subpower. BX92 further
+excludes a uniform dyadic sequence of these optimally sized major arcs
+for a fixed irrational alpha. This is a limitation of this proof
+method, not a lower bound on the actual irrational-phase energy.
+
+BX94-C  KGRH_RR_QUANTITATIVE_RESIDUE_TRANSFER [§178]  !!
+Depends: D04, AX04–AX05, BX93-C, CX02.
+Unlike energy comparison alone, this theorem estimates actual RR
+moments and can yield a true holomorphic-continuation obstruction.
+Let beta=r/q be reduced, Delta=alpha-beta, lambda=c-1>d,
+b=c-1/2=lambda+1/2, N>=2 an integer. Write M_N(alpha;c) for D04,
+h=1,a=1. Then
+  M_N(alpha;c) = kappa_beta (1+O_{c,k}(|Delta|
+                               (lambda/(lambda-d))^N))
+     + O_{c,k,L}(sqrt(q) (N+log(2Lq))^2
+        * [(lambda/b)^N+|Delta|(lambda/(b-d))^N]).
+Here the first big-O is an additive error inside the bracket and
+may be complex. Constants are uniform in alpha,beta,q,N for fixed
+c,k,L. No assumption of irrationality is used.
+Proof: set f_N(x)=lambda^N/Gamma(N) (log x)^{N-1} x^(-c), x>=1.
+Then M_N(alpha;c)=int_1^infty f_N(x)e(Delta Q_k(x)) d A_beta(x),
+where A_beta is the log-weighted prime sum. Substitute
+A_beta(x)=kappa_beta x+E_beta(x), with the uniform BX93-C error.
+The main term is kappa_beta int f_N(x)e(Delta Q_k(x))dx.
+AX05 after x=exp(y) gives int f_N dx=1 and
+  int f_N x^d dx=(lambda/(lambda-d))^N.
+Since Q_k(x)<=x^d for x>=1 and |e(u)-1|<=2pi|u|, the main-term
+error has the claimed relative bound. For E_beta, integrate by parts.
+There is no lower boundary because f_N(1)=0 for N>=2; the upper
+boundary vanishes since c>1. Use
+  |(f_N e(Delta Q_k))'| <= |f_N'|+2pi|Delta| |Q_k'| f_N,
+  |f_N'| <= (lambda^N/Gamma(N)) x^(-c-1)
+             [c(log x)^{N-1}+(N-1)(log x)^{N-2}],
+  |Q_k'|<=d x^{d-1}.
+After multiplying by sqrt(qx) log^2(2Lqx) and substituting x=exp(y),
+the derivative terms integrate gamma weights with rates b and b-d.
+For the first group the factor (N-1) cancels Gamma(N)/Gamma(N-1);
+for the second group b-d>0 by lambda>d. The log-square multiplier
+is bounded by a constant times log^2(2Lq)+y^2. The gamma recurrence
+Gamma(N+2)=N(N+1)Gamma(N) bounds the extra factors by
+O_c,k((N+log(2Lq))^2). Thus the first group is bounded by the stated
+polynomial factor times sqrt(q)(lambda/b)^N and the second by that
+factor times sqrt(q)|Delta|(lambda/(b-d))^N. This proves the formula.
+
+BX95-C  KGRH_RR_RESTRICTED_DIOPHANTINE_ABSCISSA_OBSTRUCTION [§179]  !!
+Depends: BX35, BX38/BX04 (CRT residue), BX94-C, AX01, AX05, TH04, CX02.
+Call a denominator q admissible here if gcd(q,L)=1, and every prime
+power l^v exactly dividing q has v>=2 and l does not divide d(d-1).
+Since d(d-1) is even these primes are odd. For each reduced r/q with
+such a denominator, BX35's nondegenerate stationary phase and CRT give
+  |kappa_{r/q}| = q^(-1/2) prod_{l|q}(1-1/l)^(-1)>=q^(-1/2).
+Suppose a fixed real alpha has an unbounded sequence of these reduced
+approximants with |alpha-r/q|<=q^(-mu), for a fixed mu>2d. Then under
+CX02 the ACTUAL holomorphic abscissa satisfies
+  sigma_hol(alpha)>=1-d/(2mu).
+Proof: choose any a in (2,mu/d). Use lambda> d arbitrarily large,
+c=1+lambda, b=lambda+1/2. Choose integers N= floor(a lambda log q)+O(1)
+(even if desired), so N/log q->a lambda. As lambda tends to infinity,
+  a lambda log(b/lambda) -> a/2 >1,
+  a lambda log(lambda/(lambda-d)) -> a d <mu,
+  1+a lambda log(lambda/(b-d)) -> 1+a(d-1/2)<a d<mu.
+Choose lambda large enough that these strict inequalities hold with
+the corresponding limiting expressions replaced by the exact ones.
+In BX94-C the relative main-term error then tends to zero as a
+negative power of q. The first explicit-formula error is
+  q^{1/2-a lambda log(b/lambda)+o(1)}=o(q^-1/2).
+The second is at most
+  q^{1/2-mu+a lambda log(lambda/(b-d))+o(1)}=o(q^-1/2).
+The displayed polynomial factor is q^{o(1)} because N=O_c(log q).
+Therefore M_N(alpha;c)=kappa_{r/q}(1+o(1)), uniformly along the chosen
+sequence, and |M_N(alpha;c)|>=(1-o(1))q^-1/2. Consequently
+  limsup_{N->infty}|M_N(alpha;c)|^(1/N)>=exp(-1/(2a lambda)).
+This applies to a subsequence of even N as well, but no symmetric-germ
+reconstruction is needed: the full germ of D satisfies
+  D_alpha(c-z)=sum_{N>=1} M_N(alpha;c) z^{N-1}/lambda^N
+for |z|<lambda, by the absolutely convergent initial prime series.
+Cauchy-Hadamard gives Taylor radius <=lambda exp(1/(2a lambda)).
+If F_alpha extends holomorphically to Re(s)>theta, then D=-F'
+extends there and its Taylor radius at c is at least c-theta.
+Taking theta down to sigma_hol gives
+  sigma_hol(alpha)>=1-lambda(exp(1/(2a lambda))-1).
+The argument holds for arbitrarily large fixed lambda, so the bound
+becomes sigma_hol(alpha)>=1-1/(2a). Finally a increases to mu/d,
+which proves the endpoint. Entire continuation is excluded by the
+same finite-radius argument. This is a lower bound on the actual
+holomorphic abscissa, not merely the clipped energy abscissa.
+In particular strong KGRH, conditional on CX02, excludes infinitely
+many approximants of any exponent mu>2d through this restricted
+admissible denominator class. It does NOT supply an unconditional
+or unrestricted irrationality-measure bound, or a sufficient
+criterion for strong KGRH. No such approximation property is assumed
+or established for the odd-zeta parameters.
+
+BX96-C  KGRH_EXPLICIT_RESTRICTED_LIOUVILLE_OBSTRUCTION [§180]  !
+Depends: BX95-C, CX02, geometric series.
+Choose a fixed prime l not dividing L*d*(d-1), and define
+  alpha_l=sum_{j>=1} l^(-j!),
+  beta_j=sum_{i<=j} l^(-i!)=r_j/l^(j!).
+The exponents are strictly increasing for j>=1. The last term in
+r_j is 1 and every earlier term is divisible by l; hence these fractions
+are reduced. For j>=2 their denominators satisfy BX95-C. The strictly
+positive tail obeys alpha_l-beta_j<=2 l^(-(j+1)!) for large j.
+Thus for every fixed mu>0 these distinct approximants eventually have
+error <=q_j^-mu. In particular alpha_l is irrational: if it were R/Q,
+its nonzero difference from r_j/q_j would be >=1/(Q q_j), contrary
+to the tail bound. BX95-C applied for arbitrarily large mu gives
+sigma_hol(alpha_l)>=1. The absolute convergence half-plane gives the
+opposite inequality, so under CX02 sigma_hol(alpha_l)=1.
+This gives an explicit class of irrational phases incompatible with
+strong KGRH even conditional on 2RH. It is not a counterexample to
+canonical KGRH at z_k. The earlier unconditional Baire-category
+obstruction remains independent of this quantitative conditional route.
+
+======================================================================
+25. CURRENT FOCUSED CONSTRUCTION FRONTIER / INVENTORY
+======================================================================
+Retain canonical KGRH for every k>=1, L>=1. The sufficient deterministic
+receiver of BX90 is the local mean L_n at the real embedding of the
+Euler approximant with X_n=2^n and J_n=3kn+ceil(log_2 n). The exact
+energy comparison reduces to I_{X_n}(z_k), so the bridge remains
+  TH09 + CX02 => L_n=2^{o(n)} for every k,L,
+OR another sufficient deterministic strong continuation mechanism.
+The major-arc obstruction of BX92 removes a possible all-scale route:
+small conductors q<=X^(1-eps) cannot resolve a fixed irrational phase
+at every dyadic scale at accuracy X^(-3k). BX93-C additionally shows
+the individual-character estimates retain a conductor loss even at
+formal optimal balance. BX94-C–BX95-C show that sufficiently deep
+restricted rational resonances obstruct the actual analytic KGRH
+continuation, not just its Mellin-energy sufficient criterion. For
+zeta(7), d=9: the excluded restricted approximation exponent is
+mu>18, with conditional lower bound sigma_hol>=1-9/(2mu) if such
+approximants occur infinitely often. Excluding them is necessary for
+strong KGRH, not sufficient, and is not established by this dossier.
+The auxiliary results do not prove a deterministic estimate at z_k.
+The frozen goal and previously explicit CX remain unchanged.
+WX01 remains OPEN (odd-zeta weak cofinal RR closure).
+WX02 remains OPEN (deterministic strong KGRH transfer).
+WX03 remains OPEN (2RH => canonical strong KGRH).
+AX entries: 5 (AX01–AX05).
+BX entries: 96 (BX01–BX96; each retains its listed dependencies).
+Restored BX87–BX91 and new BX92 use no conjectural inputs.
+New BX93-C–BX96-C use CX02 via CX01. No new CX admitted.
+CX entries: 3 (CX01–CX03, unchanged).
+Active WX entries: 3 (WX01–WX03), all OPEN.
+A-Tierability ready: NO.
+Base published commit: e73913d58715419ec556184d5776ce6b24a73694.
+This update is local, not repository publication or proof certification.
+No Lean, Lake, kernel audit, hashing, provider-pin change, worker
+execution, or evidence promotion. Provider and CI files were not re-read
+for this local mathematical extension. Remote/project-wide inventory
+remains UNKNOWN. Significance markers concern structural usefulness,
+not verified literature novelty. No external literature search performed.
+
+Historical WX count at BX96: 3
+
+======================================================================
+26. RESTORED FILTERED RR CONSTRUCTION (BX97–BX101)
+======================================================================
+The mounted predecessor at this turn is the verified 3,130-line BX96
+version, not the previously reported BX101 version. Restore BX97–BX101
+from the preceding turn with precise strip and compact restrictions.
+Retain all prior definitions, CX and active WX. Throughout q>d=3k is
+prime, q not dividing L, beta=r/q; the prescribed r is reduced and
+|beta-alpha|<=1/q. For mean estimates only, extend r over all residues,
+including r=0. CX02 implies CX01 by BX58-C. No new CX admitted.
+
+BX97-C  KGRH_DOUBLE_EXPONENTIAL_RR_FILTER [§182]  !!
+Depends: BX63-C, TH12, CX02.
+Set B_q(s)=sum_{chi,psi} b_psi Xi_eta'(s)/Xi_eta(s), with eta=chi psi
+and Xi_eta the entire completed primitive Dirichlet function as in BX63-C.
+Use the even entire function
+  g(z)=exp(1-cos(z/4)), g(0)=1.
+For |Re z|<=5/2, writing z=x+iy gives
+  |g(z)|=exp(1-cos(x/4)cosh(y/4))
+         <=exp(1-cos(5/8)cosh(y/4)).
+Define, for 1/2<Re(s)<=3/2,
+  W_q(s)=sum_{chi,psi} b_psi sum_{rho_eta}
+                         g(s-rho_eta)/(s-rho_eta).
+Under CX02 the zeros lie on Re(s)=1/2; hence the denominator is nonzero
+on this strip. TH12 and the displayed double-exponential bound give
+normal convergence on every compact in the open receiving strip (and
+on neighborhoods of the line Re(s)=3/2). No positivity of this complex
+weighted sum is asserted.
+
+BX98-C  KGRH_FILTERED_ACTUAL_RR_TRANSFER [§183]  !!
+Depends: BX97-C, BX59-C, BX63-C, TH12, CX02.
+For 1/2<Re(s)<=3/2, the residue theorem yields
+  B_q(s)=W_q(s)+(1/(2*pi*i)) [int_{Re(v)=2}-int_{Re(v)=-1}]
+                           B_q(v)g(v-s)/(v-s) dv.
+Both vertical integrals are upward. The residue at v=s is B_q(s),
+and at v=rho it is -g(s-rho)/(s-rho) times the weighted multiplicity,
+using g even. For fixed q one can let the horizontal sides go to
+infinity along heights avoiding zeros of the finitely many completed
+L-functions. More explicitly, TH12 and the order-one logarithmic
+product give a polynomial bound on those horizontal sides by choosing
+heights in each sufficiently large unit interval at distance at least
+an inverse polynomial of the height from all zero ordinates. The
+number of ordinates in the neighboring bounded-height interval is at
+most polynomial by TH12; exclude short intervals about them. The
+bounded real width gives double-exponential filter decay on those
+sides. This proves the formula by the residue theorem and absolute
+convergence of the vertical integrals. No contour through a zero is used.
+
+The completed identity of BX63-C controls the two boundary lines:
+  |B_q(2+it)|+|B_q(-1+it)|=O_L(log(2Lq)+log(2+|t|)).
+On Re(s)=2, the character-weighted primitive Dirichlet logarithmic
+series is uniformly bounded: for imprimitive characters this follows
+from BX59-C, and the primitive corrections from the prime-divisor
+calculation in BX63-C. The weighted gamma terms split into the two
+bounded parity weights W_even,W_odd of BX63-C. The conductor contribution
+is bounded because f_eta=f_chi*f_psi, f_psi=q for nonprincipal psi and
+1 otherwise, so sum_psi b_psi log f_psi=(1-b_0)log q. The principal
+completion corrections are bounded on this line. The completed
+functional equation relates the line -1 to 2 with conjugate characters
+and an overall minus sign on logarithmic derivatives. The reindexed
+weights b_{bar psi} have the same finite phase inversion bounds (the
+phase is evaluated at x^{-1} on units); their sum and parity weights
+remain bounded. Thus the same estimate holds on the left boundary.
+For fixed sigma in (1/2,3/2], the contour integrals at s=sigma+it are
+O_sigma,L(log(2Lq)+log(2+|t|)): both real separations from the boundary
+are bounded away from zero and convolution with the double-exponentially
+decaying filter preserves the indicated logarithmic bound. Applying the
+weighted completed-to-imprimitive identity of BX63-C (including its
+conductor constants) gives
+  H_q(sigma+it)=-W_q(sigma+it)+
+                      O_sigma,L(log(2Lq)+log(2+|t|)).
+This is uniform in q,r,t for fixed sigma; constants are uniform on
+closed real subintervals of (1/2,3/2]. For Re(s)>=3/2, H_q is already
+uniformly bounded on the whole half-plane by its absolutely convergent
+series and regularizing term. The filtered reduction needs only the
+receiving strip, not all complex s in the definition of g.
+
+BX99-C  KGRH_DOUBLE_LOG_ZERO_HEIGHT_REDUCTION [§184]  !!
+Depends: BX97-C, BX98-C, TH12, BX58-C, CX02.
+For compact K of the receiving strip, cut W_q at |gamma|<=T. For large
+T compared with max_K |Im s|, the tail has the bound
+  sup_K |W_q-W_q^{<=T}| <= C_K,L sqrt(q) log(2Lq(2+T))
+                                      exp(-c_K exp(T/4)).
+Proof: count the zeros in successive unit height intervals by TH12 and
+bound each filter term there by C_K exp(-c_K exp(height/4)), using
+1/(s-rho) bounded by the positive real distance to the critical line.
+Any polynomial height factor is absorbed by reducing c_K>0. Sum over
+characters with sum|b_psi|<=sqrt(q-1). In particular, with
+  T_q=8 log log(3q),
+we have exp(T_q/4)=(log(3q))^2, so the tail is O_{K,L,A}(q^{-A}) for
+every A>0. It follows that SC is equivalent to the local subpower bound
+on W_q^{<=T_q} on the receiving strip. For other compact subsets of H,
+use the already bounded Re(s)>=3/2 part. This is a fixed-compact claim;
+for moving heights use the enlarged zero window of BX103 below.
+
+BX100-C  KGRH_SHORT_ZERO_COUNT_RECEIVER [§185]  !
+Depends: BX98-C, BX99-C, BX65-C, BX62-C, CX02.
+With W_q^+(t), W_q^-(t) the signed weighted counts of BX65-C, assume
+  sup_{0<=t<=T_q} (|W_q^+(t)|+|W_q^-(t)|)=q^{o(1)}. (SZC)
+For s in a fixed receiving compact, the kernel
+  k_s(t)=g(s-1/2-it)/(s-1/2-it)
+and its t derivative decay double-exponentially as |t|->infinity.
+Stieltjes partial summation on the positive and negative intervals,
+including the atom at t=0 once, bounds the truncated W by a fixed
+constant times the displayed count supremum. Hence SZC => SC => KGRH.
+The numerator mean of sup_K|W_q^{<=T_q}|^2 is O_{K,k,L}(log^4(2Lq)):
+apply BX98-C, BX99-C and BX62-C. This is not a deterministic SZC bound.
+
+BX101-C  KGRH_LOW_ZERO_RATIONAL_RESONANCE_OBSTRUCTION [§186]  !!
+Depends: BX04, BX59-C, BX58-C, BX99-C, CX02, three circles theorem.
+For alpha rational with denominator dividing L, class a=1, D_alpha
+has residue 1 at s=1 and is holomorphic otherwise in H under CX02.
+The regularized G_q of BX59-C is holomorphic on H. The function
+  f_q(s)=(s-1)(G_q(s)-D_alpha(s))
+extends holomorphically to H with f_q(1)=-1. By BX59-C, on the circle
+|s-5/4|=1/8, f_q=O(q^{-1/(16d)}), since the minimum real part is 9/8
+and 1/(16d)<(1/8)/d. On the circle of radius 1/4, the maximum M_q is
+at least 1 from s=1. The three circles theorem for radii 1/8,1/4,1/2
+implies M_q(1/2)>=const q^{1/(16d)}. All three closed disks lie in H.
+The part with Re(s)>=3/2 has f_q=O(1) by absolute convergence. On
+  K_1=closed B(5/4,1/2) intersect {Re(s)<=3/2},
+(s-1)D_alpha is a fixed bounded holomorphic function, the U,E corrections
+are uniformly bounded, and |s-1| is bounded. Hence
+  sup_{K_1}|H_q| >= const q^{1/(16d)}
+for large q, and BX98-C–BX99-C give the same lower bound for
+sup_{K_1}|W_q^{<=T_q}|. Here constants may depend on the fixed rational
+phase and L,k. This gives exponent 1/(48k), or 1/144 for k=3.
+It is a rational obstruction, not a result at an odd-zeta parameter.
+
+======================================================================
+27. LOGARITHMIC STRIP CONSTRUCTION (BX102–BX105)
+======================================================================
+Scope: continue the existing SC subbridge of WX03 using the true
+cyclotomic H_q of BX59-C and filtered W_q of BX97-C. The following
+receivers are equivalent to SC or sufficient for it; SC is sufficient
+for canonical KGRH by BX61 and is NOT asserted necessary for KGRH.
+All statements in this section use CX02 via CX01. No new CX admitted.
+
+BX102-C  KGRH_LOGARITHMIC_STRIP_TRANSFER [§187]  !!
+Depends: BX60-C, BX61, standard Poisson majorization in a strip, CX02.
+For fixed 1/2<sigma<1 define the probability measure
+  dmu(t)=(1/2)e^{-|t|}dt
+and the logarithmic receiving budget
+  J_q(sigma)=int_R log(1+|H_q(sigma+it)|)dmu(t).
+For any sequence sigma_m in (1/2,1) tending down to 1/2,
+  SC <=> for every m, J_q(sigma_m)=o(log q).            (LS)
+Proof: the integral representation of ell_eta in BX60-C gives the
+uniform vertical bound, for fixed sigma>1/2,
+  |ell_eta(sigma+it)|<=C_sigma(1+|t|)log^2(2Lq),
+  |H_q(sigma+it)|<=C_sigma,L sqrt(q)(1+|t|)log^2(2Lq).
+These bounds are uniform on closed real substrips of H. Thus for q>=3
+  log(1+|H_q(sigma+it)|)/log q
+             <= C_sigma,L(1+log(2+|t|)),
+which is integrable against mu. If SC holds, the normalized logarithm
+converges pointwise to zero, so dominated convergence proves LS.
+
+For the reverse direction, u_q(s)=log(1+|H_q(s)|) is subharmonic:
+log|H_q| is subharmonic and x -> log(1+exp x) is convex increasing;
+at a zero use the continuous extension u_q=0. In the strip
+sigma<Re(s)<2, with a=2-sigma and x=Re(s)-sigma, its Poisson majorant
+uses the two boundary kernels
+  P_left(x,t) = sin(pi*x/a)/(2*a*(cosh(pi*t/a)-cos(pi*x/a))),
+  P_right(x,t)= sin(pi*x/a)/(2*a*(cosh(pi*t/a)+cos(pi*x/a))).
+Their integrals in t are 1-x/a and x/a respectively (e.g. by the
+conformal map to the upper half-plane). They are nonnegative. For fixed
+q the vertical growth of u_q is at most O_q(log(2+|t|)); applying the
+subharmonic maximum principle on finite rectangles and sending their
+height to infinity yields the infinite-strip Poisson majorant. Indeed
+on compact interior subsets the horizontal harmonic measure decays
+exponentially in height, so those boundary contributions vanish.
+The absolute Dirichlet series in BX59-C bounds H_q(2+it) uniformly in
+q,r,t. For any compact K inside the strip, P_left(x,t-Im(s)) is bounded
+by C_K exp(-pi|t|/a) <= C'_K exp(-|t|) since a<3/2. Hence
+  sup_{s in K} log(1+|H_q(s)|) <= C_K(1+J_q(sigma)).
+Given an arbitrary compact K in H, choose sigma_m below its minimum
+real part; the portion at Re(s)>=3/2 is already bounded, and the
+remaining compact portion lies strictly inside the receiving strip.
+LS therefore implies SC. The analytic implication SC => normal
+convergence => strong KGRH is BX61 and BX01, applied to the geometric
+prime denominators of BX58-C. No deterministic LS bound has been proved.
+
+BX103-C  KGRH_FINITE_LOGARITHMIC_ZERO_RECEIVER [§188]  !!
+Depends: BX98-C, BX99-C, BX102-C, TH12, CX02.
+Let T_q=8 log log(3q) and truncate the zero ordinates at 2*T_q. For
+fixed 1/2<sigma<1 define
+  J_q^fin(sigma)= (1/2) int_{-T_q}^{T_q} exp(-|t|)
+       log(1+|W_q^{<=2*T_q}(sigma+it)|) dt.
+Then, uniformly over r mod q,
+  J_q(sigma)=J_q^fin(sigma)+O_{sigma,k,L}(log log(3q)).
+Proof: the omitted tail of J_q at |t|>T_q is at most
+  C exp(-T_q)(log q+log(2+T_q)+1)=o(1),
+using the vertical bound in BX102-C. For |t|<=T_q and |gamma|>2*T_q,
+|t-gamma|>=T_q. The same unit-interval zero count and filter estimate as
+BX99-C, with heights now measured from t, bounds the truncation error
+by C sqrt(q) log(2Lq(2+T_q)) exp(-c exp(T_q/4)) after absorbing
+polynomial height factors into c>0. This is O_A(q^{-A}) for every A>0,
+uniform on the moving segment. The factor 2 in the zero cutoff is
+necessary for this argument; the fixed-compact estimate alone is not
+a uniform estimate on growing segments. By BX98-C, on this segment
+  |H_q+W_q^{<=2*T_q}|=O_sigma,L(log(2Lq)+log(2+T_q)).
+For complex z,w, the triangle inequality gives
+  |log(1+|z|)-log(1+|w|)|<=log(1+|z-w|).
+Apply with z=H_q and w=-W_q^{<=2*T_q} and integrate. This proves the
+claimed O(log log q) discrepancy, which is o(log q).
+Therefore the precise finite receiver is
+  SC <=> for all m, J_q^fin(sigma_m)=o(log q).
+Only zeros with |gamma|<=16 log log(3q) and a finite vertical segment
+are used in this logarithmic formulation. This is weaker as a pointwise
+requirement than a uniform bound on the entire moving segment; it is
+an equivalent sufficient subbridge of the fixed-compact SC criterion.
+
+BX104-C  KGRH_LOGARITHMIC_NUMERATOR_LARGE_DEVIATION [§189]  !
+Depends: BX62-C, BX102-C, BX103-C, Jensen, CX02.
+For each fixed sigma in (1/2,1), the additive/multiplicative Parseval
+bound of BX62-C and the single-character vertical estimate yield
+  (1/q) sum_{r mod q} |H_{r,q}(sigma+it)|^2
+             <= C_sigma,k,L (1+|t|)^2 log^4(2Lq).
+Use Jensen for the probability measure mu:
+  exp(2 J_{r,q}(sigma))
+      <= int_R (1+|H_{r,q}(sigma+it)|)^2 dmu(t).
+Since int_R (1+|t|)^2 dmu(t) is finite, average over r to obtain
+  (1/q) sum_r exp(2 J_{r,q}(sigma))=O_sigma,k,L(log^4(2Lq)).
+In particular Jensen once more gives
+  (1/q) sum_r J_{r,q}(sigma)=O_sigma,k,L(log log(3q)).
+For any fixed eta>0,
+  #{r mod q: J_{r,q}(sigma)>=eta log q}
+                 =O_sigma,k,L(q^(1-2eta) log^4(2Lq)).
+BX103-C transfers the count to J_q^fin with at most an additional fixed
+logarithmic power (depending on sigma,k,L). This is a global numerator
+estimate, not a uniform-in-r estimate or a selection theorem for the
+prescribed rational approximants of alpha=z_k. In particular it cannot
+be used to conclude deterministic LS without additional arithmetic.
+
+BX105-C  KGRH_RATIONAL_POISSON_LOG_BUDGET_OBSTRUCTION [§190]  !!
+Depends: BX101-C, BX102-C, BX103-C, BX59-C, CX02, strip Poisson formula.
+Suppose alpha is rational with denominator dividing L, a=1, and use
+reduced prime approximants beta_q with |beta_q-alpha|<=1/q. Fix
+1/2<sigma<1 and a right boundary c in (1,3/2], so (c-1)/d<1/2.
+Write a=c-sigma, x=1-sigma, and define the probability density
+  dnu_{sigma,c}(t) = (a/(c-1))
+       sin(pi*x/a)/(2*a*(cosh(pi*t/a)-cos(pi*x/a))) dt.
+It is the normalized left-boundary harmonic measure of s=1 in the strip
+sigma<Re(s)<c. Then
+  liminf_{q->infty} (1/log q) int_R
+        log(1+|H_q(sigma+it)|)dnu_{sigma,c}(t)
+                 >= (1-sigma)/d.                         (RLB)
+Proof: use f_q(s)=(s-1)(G_q(s)-D_alpha(s)) as in BX101-C, holomorphic
+on H with |f_q(1)|=1. For 0<tau<(c-1)/d, the absolutely convergent
+prime series gives the uniform bound on the right line
+  |f_q(c+it)|<=C_tau,c,k,L q^{-tau}(1+|t|).
+The estimate is BX59-C with phase Holder exponent tau: the sums are
+absolutely bounded uniformly in t on Re(s)=c, and the regularized
+residue b_q is O(q^{-1/2}). On the left line, D_alpha has fixed rational
+phase, fixed conductor, and no singularities on that line by GRH;
+its character expansion and GRH explicit formula bound it by
+C_sigma,k,L,alpha(1+|t|). The uniform prime-power corrections U_q,E_q
+are bounded there. Thus
+  log |f_q(sigma+it)| <= log(1+|H_q(sigma+it)|)+O(log(2+|t|)).
+Use the strip Poisson upper bound for log |f_q| at s=1. Zeros cause no
+problem: one can first apply it to max(log|f_q|,-M), a subharmonic
+function, and pass M->infinity; the upper bounds are integrable and
+log |f_q(1)|=0. Equivalently use the displayed boundary upper bounds
+as harmonic majorants on finite rectangles and let heights grow.
+For each q, growth of log^+|f_q| is at most logarithmic in height on
+closed strip by the GRH and fixed rational estimates; the horizontal
+contribution vanishes. The right boundary mass is (1-sigma)/a, and
+the left boundary mass is (c-1)/a. We obtain
+  0 <= ((c-1)/a) int log(1+|H_q|)dnu_{sigma,c}
+                         - ((1-sigma)/a) tau log q+O(1).
+Divide by the left mass and log q, then let tau approach (c-1)/d
+from below. This proves RLB. The density nu has exponential decay
+at rate pi/a>1, hence is bounded by a fixed multiple of mu in BX102-C.
+It follows that liminf J_q(sigma)/log q>0 for these rational phases.
+The same RLB holds with the finite filtered W_q^{<=2*T_q} on |t|<=T_q
+in place of H_q, by the proof of BX103-C and exponential decay of nu.
+
+Stronger positive-mass consequence: put b=(1-sigma)/d and 0<eta<b.
+The crude GRH bound implies that on |t|<=T_q,
+  log(1+|H_q(sigma+it)|)/log q <= 1/2+o(1),
+uniformly there, while its integral against nu outside this segment
+is o(1). Splitting the RLB integral into the sets where the normalized
+logarithm is >=eta and <eta yields
+  liminf nu_{sigma,c}{t: log(1+|H_q(sigma+it)|)>=eta log q}
+                         >= (b-eta)/(1/2-eta)>0.
+The same proof with the truncated W on |t|<=T_q works: the uniform
+additive O(log q+log(2+T_q)) correction changes the normalized
+logarithms by o(1), and their uniform upper bound remains 1/2+o(1).
+This proves a lower bound on a positive-measure set of ordinates, not
+just the supremum lower bound of BX101-C. For k=3 and sigma=3/4, b=1/36.
+No bound at alpha=zeta(7) or other prescribed odd-zeta values follows
+from this rational obstruction. It demonstrates why generic numerator
+bounds cannot by themselves resolve the deterministic transfer.
+
+======================================================================
+28. CURRENT FOCUSED CONSTRUCTION FRONTIER / INVENTORY
+======================================================================
+Canonical strong KGRH target (all k,L, h=1, a=1, alpha=z_k) unchanged.
+A sufficient subbridge of WX03 under CX02 is now the exact logarithmic
+strip criterion LS of BX102-C or its finite zero-receiver variant:
+  for every fixed sigma_m decreasing to 1/2,
+    J_{q_j}^fin(sigma_m) = o(log q_j),
+where q_j are the geometric prime denominators and r_j the near-zeta
+numerators of BX58-C. By BX103-C only ordinates |gamma|<=16 log log(3q_j)
+are needed for the receiver on the growing segment |t|<=8 log log(3q_j).
+The proven implications are
+  CX02 -> CX01 -> regularized holomorphic approximants;
+  LS <=> SC -> normal convergence -> strong canonical KGRH -> WX01.
+Finite-field RH supplies the phase coefficient/mean estimates and
+vanishing principal rational approximant residues. It does NOT supply
+LS at the chosen numerators. BX104-C bounds the exceptional proportion;
+BX105-C proves a positive logarithmic budget at denominator-compatible
+rational phases, with a positive mass of polynomially large ordinates.
+Neither establishes deterministic LS at the odd-zeta constants.
+The finite receiver is a reduction, not a proof of WX03. It is not
+claimed necessary for arbitrary strong KGRH, since SC is only a
+sufficient construction condition for the selected approximants.
+WX01 remains OPEN (odd-zeta weak cofinal RR closure).
+WX02 remains OPEN (deterministic strong KGRH transfer).
+WX03 remains OPEN (2RH => canonical strong KGRH).
+AX entries: 5 (AX01–AX05).
+BX entries: 105 (BX01–BX105; each retains its listed dependencies).
+BX97-C–BX101-C restored; BX102-C–BX105-C added, all using existing CX02
+via CX01; no new conjectural admissions.
+CX entries: 3 (CX01–CX03, unchanged; CX03 not used to close WX).
+Active WX entries: 3 (WX01–WX03), all OPEN.
+A-Tierability ready: NO.
+Base published commit: e73913d58715419ec556184d5776ce6b24a73694.
+This update is local, not repository publication or proof certification.
+No Lean, Lake, kernel audit, hashing, provider-pin change, worker
+execution, or evidence promotion. Provider and CI files were not re-read
+for this local mathematical extension. Remote/project-wide inventory
+remains UNKNOWN. Significance markers concern structural usefulness,
+not verified literature novelty. No external literature search or
+comprehensive re-audit of all historical endpoints performed.
+
+Remaining WX endpoints: 3
+
+======================================================================
+29. RESTORED POLE-CLEARED CONSTRUCTION (BX106–BX110)
+======================================================================
+Restoration note: the mounted predecessor has 3467 lines and ends at
+BX105. Restore the five intervening discussion endpoints from §§191–196.
+The restoration states hypotheses explicitly and corrects the choice of
+nonzero numerator nodes. Subsequent BX111 removes node selection from the
+crossing-s=1 construction; the higher-order bound remains available for a
+quantitative abscissa estimate.
+
+BX106-C  KGRH_POLE_CLEARED_ARITHMETIC_APPROXIMATION [§191] !
+Depends: BX58-C, BX59-C, BX60-C, AX04, CX02 via CX01.
+Fix k,L, h=1,a_res=1, d=3k and a real alpha. Let q_j be geometric prime
+moduli (2^j<q_j<2^(j+1)), q_j>d, q_j coprime to L. For beta=r/q,
+q not dividing r, put b_{r,q}=b_q(psi_0), and
+  P_{r,q}(s)=(s-1)D_{r/q}(s)
+           =(s-1)(H_{r,q}(s)-U_{r,q}(s)+E_{r,q}(s))+b_{r,q}.
+Under CX02 the right side is holomorphic on H={Re(s)>1/2}, with
+P_{r,q}(1)=b_{r,q}=O_k(q^(-1/2)). Unlike subtracting the approximating
+pole, multiplying by s-1 does not cap the initial approximation exponent
+at 1/2. For c>1, 0<tau<min(1,(c-1)/d), and |beta-alpha|<=C q^(-a),
+  |P_{r,q}(c+it)-(c+it-1)D_alpha(c+it)|
+       <= C_{k,L,c,tau}(1+|t|) q^(-a tau).                 (PC)
+Proof: |e(beta Q(p))-e(alpha Q(p))|<=C_tau|beta-alpha|^tau p^(d tau);
+sum log(p)p^(-c+d tau), absolutely convergent. Multiply by |c+it-1|.
+If such P_j converge locally uniformly on H or any half-plane containing
+s=1, the limit P agrees with (s-1)D_alpha on Re(s)>1 and satisfies
+P(1)=0. Thus P/(s-1), with its removable value, continues D_alpha there.
+BX01 then integrates and exponentiates on the simply connected domain.
+No irrationality of alpha is presumed.
+
+BX107-C  KGRH_HIGH_ORDER_CYCLOTOMIC_INTERPOLATION [§192] !
+Depends: BX106-C, Taylor's theorem for e(x), elementary interpolation.
+For fixed m>=1 and 0<a<=1 choose m distinct reduced numerators r_l
+so that beta_l=r_l/q lies within C_m q^(-a) of alpha and successive nodes
+are separated by at least c_m q^(-a). For a<1, choose near evenly spaced
+grid points at scale q^(-a); for a=1 use a fixed number of consecutive
+numerators, skipping any multiple of q. Thus no node has b_{r,q}=1
+through an accidental zero numerator. Let lambda_l be the Lagrange
+coefficients at alpha. They are uniformly bounded (fixed m) by the
+separation and diameter bounds, sum to 1, and annihilate (beta_l-alpha)^j
+for 1<=j<m. Taylor's integral remainder on the real axis gives
+  |sum_l lambda_l e(beta_l Q(p))-e(alpha Q(p))|
+       <= C_m min(1,q^(-am)p^(dm)).
+Therefore P_q^[m]=sum_l lambda_l P_{r_l,q} is holomorphic on H,
+P_q^[m](1)=O_{k,m}(q^(-1/2)), and for every c>1+dm,
+  |P_q^[m](c+it)-(c+it-1)D_alpha(c+it)|
+       <= C_{k,L,m,c}(1+|t|)q^(-am).
+The uniform GRH bound on a closed strip with left boundary sigma>1/2
+is O_{sigma,k,L,m}(sqrt(q)(1+|t|)^2 log^2(2Lq)).
+
+BX108-C  KGRH_QUANTITATIVE_CONDUCTOR_BUDGET_TRANSFER [§193] !!
+Depends: BX107-C, BX61, classical subharmonic strip Poisson majorization.
+ANALYTIC TRANSFER LEMMA. Fix 1/2<sigma<1<c and a sequence P_j holomorphic
+on H. Suppose |P_j(sigma+it)| <= C q_j^B (1+|t|)^B for a fixed B;
+on the right boundary Re(s)=c, P_j approximates a common function with
+error O((1+|t|)^B q_j^(-A)), A>0. Suppose also P_j(1)->0, and on every
+fixed left boundary segment |t|<=T, sup |P_j|<=C_{T,epsilon}q_j^(theta+epsilon)
+for theta>=0 and every epsilon>0. Assume analogous polynomial growth in
+height inside the closed strip (provided here by BX60-C). On that strip,
+use the Poisson upper bound for log|P_{j+1}-P_j|, or its truncation below
+at -M followed by M->infinity. The boundary harmonic measures at s=x+it
+have masses (c-x)/(c-sigma) on the left and (x-sigma)/(c-sigma) on the right.
+Their densities have exponentially decaying tails, uniformly on compact
+interior subsets. Thus for each such compact the normalized log difference
+is at most
+  theta*(c-x)/(c-sigma)-A*(x-sigma)/(c-sigma)+epsilon,
+up to o(1). To justify this bound, restrict left boundary to |t|<=T,
+use the assumed local exponent there and the polynomial majorant on its
+complement, taking T sufficiently large for the desired epsilon. Terms
+log(1+|t|)/log(q_j) integrate to o(1). Right boundary estimate is global
+in t. The polynomial height growth also justifies the strip Poisson bound
+by finite-rectangle exhaustion. Consequently differences decay as a fixed
+negative power of q_j on any compact with x>x0=(A sigma+c theta)/(A+theta)
+inside the strip. Geometric q_j yields summable differences, hence a
+holomorphic limit there. If x0<1, patch to the original P=(s-1)D_alpha
+on Re(s)>1 by uniqueness; convergence near 1 and P_j(1)->0 make the pole
+removable. If x0>=1, the bound sigma_hol<=1 is the original convergence
+statement. Hence sigma_hol(alpha)<=min(1,x0).
+Apply with A=am and c decreasing to 1+dm, theta=theta_m(sigma), the supremum
+over finite T of the limsup normalized logarithmic segment bounds on
+P_q^[m]. This gives
+  sigma_hol <= min(1,(am sigma+(1+dm)theta_m)/(am+theta_m)).
+Taking a subsequence of fixed m tending to infinity and theta_m tending
+to its liminf (bounded by the GRH exponent 1/2) gives
+  sigma_hol <= min(1,sigma+d liminf_m theta_m/a).
+The order m is fixed in each analytic limit; no uniformity in m is needed.
+These are sufficient conditional transfer statements, not bounds on theta_m.
+
+BX109-C  KGRH_LOCAL_NUMERATOR_MEAN_TRANSFER [§194] !!
+Depends: BX108-C, BX62-C, Markov inequality.
+For 0<a<1 let U_q={r integer: |r-q alpha|<=q^(1-a), q not dividing r};
+for large q, |U_q|~2 q^(1-a), and the numerators represent distinct residues.
+Let B_q(sigma,T;alpha,a)=|U_q|^(-1) sum_{r in U_q} sup_{|t|<=T}|H_{r,q}(sigma+it)|^2.
+Assume for every fixed T that B_q<=q^(2theta+o(1)) along the geometric
+sequence. For each fixed m, choose m disjoint subintervals of U_q of
+length comparable to q^(1-a), with gaps comparable to q^(1-a). Markov's
+inequality gives a good node in each interval with |H|<=q^(theta+epsilon)
+for any fixed T,epsilon>0, for sufficiently large q. A diagonal choice of
+T increasing to infinity and epsilon decreasing to 0 gives one sequence
+of m separated nodes with this bound on every fixed segment; this is
+possible because for each fixed T,epsilon the bad fraction tends to zero.
+Apply BX107–108 to those nodes. The coefficients lambda_l are O_m(1), so
+theta_m<=theta for every fixed m. Conclude
+  sigma_hol <= min(1,sigma+d theta/a).
+No such local mean estimate at alpha=z_k is known from the admitted RH inputs.
+
+BX110-C  KGRH_GLOBAL_MEAN_SELECTION_BARRIER [§§195–196] !
+Depends: BX62-C, BX109-C.
+The global numerator second moment O_{sigma,T,k,L}(log^4 q), on restriction
+to |U_q|~2 q^(1-a), gives only B_q=O(q^a log^4 q). It does not imply a
+local exponent theta below a/2. Crossing s=1 by BX109-C needs
+  theta<a(1-sigma)/d.
+For k=3 and sigma=3/4, sufficient local mean growth is B_q=O(q^(a/18-epsilon))
+for some epsilon>0 and every fixed T. If achieved for unbounded factorial
+conductors L (with the bound along a geometric prime sequence for each L),
+it would imply zeta(7) irrational. This is not established by global mean
+selection. To recover the canonical strong KGRH target from the local mean
+route, one sufficient condition is for each fixed k,L, lines sigma_j->1/2
+and associated a_j>0 with theta_j/a_j->0.
+
+======================================================================
+30. DIRECT AVERAGING AND THE EXACT LOCAL CONDUCTOR OBSTRUCTION
+======================================================================
+BX111-C  KGRH_DIRECT_LOCAL_AVERAGING_CONSTRUCTION [§197] !!
+Depends: BX106-C, analytic transfer lemma BX108-C, Cauchy–Schwarz.
+Instead of selecting interpolation nodes, set
+  Pbar_q=|U_q|^(-1) sum_{r in U_q} P_{r,q}.
+All terms are holomorphic on H under CX02, and Pbar_q(1)=O(q^(-1/2)).
+By (PC), on Re(s)=c>1 the error to (s-1)D_alpha is
+O((1+|t|)q^(-a tau)) for 0<tau<min(1,(c-1)/d).
+If B_q(sigma,T;alpha,a)<=q^(2theta+o(1)) on every fixed T, then
+  sup_{|t|<=T}|Pbar_q(sigma+it)| <= C_T(1+B_q^(1/2)).
+This is the triangle inequality, Cauchy–Schwarz and the locally uniform
+bounds on U_{r,q},E_{r,q},b_{r,q}. Use the strip lemma with A=a tau.
+  sigma_hol <= min(1,(a tau sigma+c theta)/(a tau+theta)).
+Choosing c=2 and tau sufficiently close to 1/d proves crossing s=1 whenever
+  theta < a(1-sigma)/d.                                     (LCT)
+For strong KGRH, take c=2, tau=1/(2d), sigma_j->1/2, theta_j/a_j->0;
+the constructed half-planes exhaust H. Their extensions agree by uniqueness.
+CORRECTION: Selection of good interpolation nodes and high order m are
+unnecessary for crossing s=1 or for constructing the full H under this
+vanishing ratio condition. Higher order is retained for BX108's quantitative
+abscissa estimate; no claim that its exact bound follows from m=1.
+
+BX112-C  KGRH_UNIFORM_LOCAL_RATIONAL_OBSTRUCTION [§198] !!
+Depends: BX04, BX106-C, BX105-C's strip Poisson argument, CX02 via CX01.
+Assume alpha rational with denominator dividing L; thus D_alpha has residue
+1 at s=1. Under GRH P_alpha=(s-1)D_alpha extends on H by rational character
+expansion (BX38), with P_alpha(1)=1 and polynomial vertical growth on the
+strip sigma<=Re(s)<=c, 1/2<sigma<1<c (prime-power corrections bounded).
+For every r in U_q, f=P_{r,q}-P_alpha has f(1)=-1+O(q^(-1/2)). Uniformly in
+these r, on the right boundary |f(c+it)|<=C(1+|t|)q^(-a tau) by (PC).
+On the left boundary log|f|<=log(1+|H_{r,q}|)+C log(2+|t|), since the
+fixed rational D_alpha and the corrections have polynomial height bounds.
+Let nu be the normalized left-boundary harmonic measure at s=1 of the
+strip sigma<Re(s)<c. Applying the strip Poisson inequality to log|f| at 1,
+with left mass (c-1)/(c-sigma), right mass (1-sigma)/(c-sigma), yields
+  int log(1+|H_{r,q}(sigma+it)|)dnu(t)
+     >= a tau (1-sigma)/(c-1) log q - O(1).
+All constants are uniform in r in the chosen sector. Fix c=2 and take tau
+arbitrarily close to 1/d. The crude GRH bound gives everywhere
+  log(1+|H_{r,q}|) <= (1/2)log q + O(log log(3q)+log(2+|t|)).
+Because nu has exponential tails, for each epsilon>0 a finite T_epsilon
+can be chosen so the complement |t|>T_epsilon contributes at most
+(epsilon/4)log q+o(log q). Choose tau with loss <epsilon/4. Then, on the
+remaining compact height interval, the maximum of log(1+|H|) is at least
+(a(1-sigma)/d-epsilon/2)log q - O(1). Taking smaller losses if necessary
+(for epsilon below the positive threshold; larger epsilon follows by
+monotonicity), we conclude uniformly over r in U_q
+  sup_{|t|<=T_epsilon}|H_{r,q}| >= c_epsilon q^(a(1-sigma)/d-epsilon).
+In particular, choosing epsilon/2 in the preceding conclusion,
+  B_q(sigma,T_epsilon;alpha,a) >= c'_epsilon q^(2a(1-sigma)/d-epsilon).
+This obstruction has the same exponent threshold as the sufficient
+crossing-s=1 condition (LCT). It is a conditional statement on rational
+phases in compatible conductors, not a sharp upper bound there. No estimate
+at a prescribed irrational or at z_k is inferred.
+
+======================================================================
+31. CURRENT CONSOLIDATED INVENTORY / PUBLICATION SCOPE
+======================================================================
+This inventory supersedes earlier count snapshots; earlier local-extraction
+and publication-status statements are historical. The current source covers
+sections 1–198 of the discussion, through BX112-C. The proposed Fejer
+receiver mentioned after BX112 is not a completed or indexed endpoint.
+
+AX entries: 5 (AX01–AX05).
+BX entries: 112 (BX01–BX112, with the explicit conditional dependencies
+  retained). BX106–BX112 use CX02 via CX01. They do not prove the missing
+  deterministic odd-zeta estimate or the implication from 2RH.
+CX entries: 3 (CX01–CX03, unchanged; CX03 is not used to close WX).
+Active WX entries: 3 (WX01–WX03), all OPEN.
+A-Tierability ready: NO.
+
+Focused sufficient bridge within WX03:
+  For each k,L, suitable lines sigma_j decreasing to 1/2 and local
+  numerator sectors with exponents theta_j/a_j tending to zero imply
+  strong KGRH under CX02 by BX111-C. For crossing s=1, the strict
+  threshold is theta<a(1-sigma)/(3k). BX112-C gives the corresponding
+  lower obstruction at denominator-compatible rational phases.
+  The distinguished odd-zeta local mean estimate is not established.
+
+Source publication destination (user authorized):
+  randogelist/attack-on-stokes, main, langlands-assembly/KGRH_B-TIER.txt.
+  Publication is of research text only; it is not proof certification,
+  native worker evidence, database admission or binary publication.
+  No project-goal change, provider-pin adoption, Lean execution, CI job
+  or evidence promotion is part of this source-only update. No explicit
+  hashing is performed. Earlier derivations and correction notes are
+  retained; no comprehensive new mathematical or literature audit.
 
 Remaining WX endpoints: 3
