@@ -10,6 +10,9 @@ import Spine.Root
 import Spine.Interpolation
 import Spine.Kernel
 import Spine.Zeta
+import Spine.GridMoments
+import Spine.Joint
+import Spine.ShiftSeries
 
 noncomputable section
 
@@ -62,6 +65,28 @@ theorem asymptotic_of_cubic (h : ODD_ZETA_TWO_THIRDS) : AsymptoticLowerBound := 
 theorem odd_zeta_asymptotic_of_moments (build : MomentConstruction oddZeta) :
     AsymptoticLowerBound :=
   asymptotic_of_cubic (odd_zeta_two_thirds_of_moments build)
+
+/-- Concrete analytic work remaining at the sorted primitive grids. -/
+def GridConstruction (x : ℕ → ℝ) : Prop :=
+  ∀ N : ℕ, 10^22 ≤ N → ∀ r : ℕ, 16 ≤ r →
+    (10 : ℝ)^26 * (r : ℝ)^3 * Real.log (r : ℝ) ≤ (2 * (N : ℝ) + 1)^2 →
+    ∀ I : Finset ℕ, I ⊆ Finset.Icc 1 N → 4 * I.card ≤ r →
+    ∀ n : ℕ, (∃ e : ℕ, n = 2^e) → 2*N+1 ≤ n → Nonempty (GridMoments x N r I n)
+
+theorem moments_of_grids {x : ℕ → ℝ} (build : GridConstruction x) :
+    MomentConstruction x := by
+  intro N hN r hr hrN I hI hcard n he hn
+  obtain ⟨g⟩ := build N hN r hr hrN I hI hcard n he hn
+  have hN' : 24 ≤ N := (by norm_num : 24 ≤ (10 : ℕ)^22).trans hN
+  exact ⟨g.toMoments hN' (by omega) (by omega)⟩
+
+theorem odd_zeta_two_thirds_of_grids (build : GridConstruction oddZeta) :
+    ODD_ZETA_TWO_THIRDS :=
+  odd_zeta_two_thirds_of_moments (moments_of_grids build)
+
+theorem odd_zeta_asymptotic_of_grids (build : GridConstruction oddZeta) :
+    AsymptoticLowerBound :=
+  asymptotic_of_cubic (odd_zeta_two_thirds_of_grids build)
 
 end OddZetaTwoThirds
 
