@@ -1,6 +1,6 @@
 GGDMRH_CONSTRUCTION
 ===================
-VERSION: 1.3
+VERSION: 1.4
 BRANCH: main
 MODE: B-Tier
 TARGET: GGDMRH_CONSTRUCTION
@@ -1746,5 +1746,340 @@ Lean/Lake/kernel run, new worker assignment, submission,
 CI/GitHub state polling, provider-pin adoption, certification,
 database admission, or binary publication. Paper derivations
 only. Existing exact-revision proof receipts remain unchanged.
+
+
+======================================================================
+11. REVISION 5 — URH / LANGLANDS CONDUCTOR-UNIFORM ARITHMETIC TRANSPORT
+======================================================================
+Source snapshot: 75e20e94f13fbecdc36f5ed741fd5deed7aa6f3b.
+The locked target and the sole research input CX-01 (Dirichlet GRH)
+remain unchanged. No general URH, Grand-RH, AHVR or HVR conjecture is
+added. The following exact historical sources were reopened:
+  langlands-assembly/UNIVERSAL_FIXED_RATIO_RIESZ_SHELL_EQUIVALENCE.md
+    section 4, UNIVERSAL_RIESZ_LOG_HILBERT_ENERGY_EQUIVALENCE.
+  langlands-assembly/UNIVERSAL_SINGLE_CHANNEL_RIESZ_SPECTRAL_RESOLVENT.md
+    sections 1--4, nonvanishing Mellin transfer and arithmetic abscissa.
+  langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean
+    primeCayley, laguerreOne, primeCutoff, finitePrimeLaguerre,
+    Subexponential, FiniteArithmeticBound.
+  langlands-assembly/LanglandsAssembly/GrandRHNativeCircle.lean
+    WeightedL2, weightedL2_iff_subexponential, AutomorphicWeightedL2.
+  langlands-assembly/LanglandsAssembly/GrandRHHVRWeightedMomentDomination.lean
+    AutomorphicHVRWeightedMomentDomination, subexponential_of_HVRWeightedMomentDomination.
+  langlands-assembly/LanglandsAssembly/GrandRHHVRPacketSubexponentialBridge.lean
+    HVRPacketSubexponential, AutomorphicHVRPacketReadout.
+  langlands-assembly/LanglandsAssembly/UniversalGrandRHBridge.lean
+    UNIVERSAL_RH_PLUS is a zero-location predicate on a specified family.
+
+Historical source equivalences and conditional providers retain their
+own scopes. Neither a visible axiom nor a Lean theorem consuming an
+uninhabited comparison structure is a proof of selected-conductor
+uniformity. The exact arithmetic normalization below is reused
+mathematically; no universal completed-L-object realization, compatible
+native import or theorem-level audit is claimed.
+
+[BX-28] GGDMRH_URH_LOGARITHMIC_HILBERT_ENERGY_COMPARISON
+Dependencies: BX-23--25; AX-05/10. Historical comparison only.
+The old URH identity in the fixed-ratio Riesz shell dossier, on its
+specified entire-completion and dual realization with pole correction,
+is
+  Delta_lambda = limsup_N log(1+E_lambda(N))/(2 log N),
+  E_lambda(N)=sum_{n=2}^N |W_lambda^pair(n)|^2/n,
+  Delta_lambda=sup_{Xi_lambda(rho)=0}|Re rho-1/2|.
+Consequently that realization satisfies URH iff
+for every fixed lambda, E_lambda(N)=O_lambda(log N).
+The source explicitly allows the constant to depend on lambda.
+The zero-defect identity uses the paired response to prevent
+cancellation of actual off-line zero poles and is not stated for
+arbitrary complex Gauss-weighted sums of log derivatives.
+
+In the GGDMRH construction, define g_{a,q}(y)=
+exp(-y/2) E_{a,q}(exp y) for y>=0, with E the compensated
+unsmoothed prime discrepancy of BX-23. By x=exp y, the exact
+moving arithmetic energy of BX-24 becomes
+  W_q(a)=integral_0^(ell_q log q)
+                 |g_{a,q}(y)|^2 exp(-2y/ell_q) dy.
+This is the positive logarithmic Hilbert energy of the actual
+Gauss direction, with the exponential cutoff at the moving
+abscissa. The historical URH shell uses a different, Riesz-smoothed
+signal and a fixed object. Both constructions test the logarithmic
+growth of a normalized arithmetic response, but GGDMRH requires
+uniform or sufficiently small conductor growth along the selected
+moving directions. No equivalence of the two historical conjectures
+follows from the change of variables.
+
+An abstract obstruction to exchanging these quantifiers is
+  f_q(w)=sqrt(q) w^floor(log q)
+on the unit disk, for integer q>=3. Each polynomial has finite
+weighted energy at every b>1 and individually subexponential
+Taylor coefficients. It even converges to zero on every compact
+disk of radius less than exp(-1/2). But at any fixed real
+w in (exp(-1/2),1) its values tend to infinity. Thus the fixed
+object analytic and coefficient properties, even with initial-germ
+convergence and a coarse O(sqrt(q)) bound, are not a uniform
+normality theorem. This example is not an arithmetic L-object.
+
+[BX-29] GGDMRH_LITERAL_LANGLANDS_PRIME_LAGUERRE_TRANSFER
+Dependencies: BX-05, AX-01/03/05/08/10. The coefficient and tail
+identities use no research CX; global disk holomorphy uses CX-01.
+Fix P,L and a good prime q with any a mod q. Retain the actual
+primitive character coefficient
+  G_{a,q}(n)=sum_eta sum_psi b_a(psi)*(eta psi)^*(n),
+and its proven uniform bound |G_{a,q}(n)|<=phi(L), including
+nonunits. Set
+  M_{a,q}(s)=sum_{n>=1} Lambda(n)G_{a,q}(n)n^(-s)
+initially in Re s>1. Its centered continuation under GRH is
+  H^Lambda_{a,q}(s)=M_{a,q}(s)-r_a/(s-1).
+By BX-05 this equals the compensated prime-only continuation
+H_{a,q}(s) plus the holomorphic prime-power and local-prime
+correction E(s), uniformly bounded on each compact in Omega.
+In particular, on each such compact, H^Lambda_{a,q}+R_{a,q}
+is uniformly bounded in a,q.
+
+Use the historical GrandRHArithmeticSkeleton.primeCayley exactly:
+  S(w)=3+5w/(1-w), S'(w)=5/(1-w)^2.
+This maps the unit disk bijectively to Omega. Define
+  F_{a,q}(w)=-S'(w) H^Lambda_{a,q}(S(w)).
+This is holomorphic throughout the disk under CX-01. It is
+a pulled-back centered logarithmic response; its definition
+does not presume that the Gauss product with complex exponents
+is an actual standard L-function or admits an entire completion.
+
+On |w|<1/4 the prime series converges locally normally.
+The ordinary generating formula is
+  (1-w)^(-2) exp(-x*w/(1-w))
+       = sum_{m>=0} L_m^(1)(x) w^m,
+  L_m^(1)(x)=sum_{j=0}^m (-1)^j binom(m+1,j+1)x^j/j!.
+It is the exact historical laguerreOne normalization.
+The principal correction is also explicit:
+  S'(w)/(S(w)-1)=3/(2+3w)+1/(1-w),
+whose m-th Taylor coefficient is
+  t_m=1+(3/2)*(-3/2)^m.
+Termwise differentiation or Cauchy's formula on |w|=1/4,
+where the Euler series is absolutely uniformly convergent,
+gives the exact Taylor coefficient d_{m,a,q}=[w^m]F_{a,q}(w):
+  d_{m,a,q}=r_a*t_m
+       -5 sum_{n>=1} Lambda(n)G_{a,q}(n)n^(-3)
+                                  L_m^(1)(5 log n).
+The n=1 term vanishes. Define the finite arithmetic coefficient
+  c_{m,a,q}=r_a*t_m
+       -5 sum_{2<=n<=floor(exp(4m))}
+             Lambda(n)G_{a,q}(n)n^(-3)L_m^(1)(5 log n).
+This is precisely the historical primeCayley / laguerreOne /
+primeCutoff arithmetic formula with the actual primitive
+Gauss-directional Mangoldt weights and explicit principal
+coefficient substituted. A literal equality with an existing
+Lean AutomorphicData instance is NOT asserted, as its poleFactor
+and standardL would require a separate exact realization.
+
+The uniform tail is particularly simple in this chart:
+  |d_{m,a,q}-c_{m,a,q}| <= C_L (4 exp(-4))^m.
+Indeed the m-th coefficient of the omitted Euler terms is
+the m-th coefficient of
+  -S'(w) sum_{n>floor(exp(4m))}
+                       Lambda(n)G_{a,q}(n)n^(-S(w)).
+On |w|=1/4, Re S(w)>=2 and |S'(w)|<=80/9. With the uniform
+coefficient bound and Chebyshev sum_{n<=x} Lambda(n)=O(x),
+partial summation gives
+  sup |omitted analytic sum| <= C_L exp(-4m).
+The floor is >=exp(4m)/2; the m=0 case is included by
+enlarging the constant. Cauchy's coefficient estimate multiplies
+this by 4^m, proving the claimed bound. No conductor dependence
+enters it. The exact principal coefficients cancel between d
+and c, so their possibly exponential individual growth is not
+an issue in this tail estimate. In particular 4 exp(-4)<1.
+
+Unlike a Taylor truncation using a separate q-dependent prime
+cutoff, the cutoff for the m-th moment is floor(exp(4m)),
+independent of q. This provides a direct uniform arithmetic
+transport into the historical Langlands Laguerre coordinates.
+
+[BX-30] GGDMRH_UNIFORM_LANGLANDS_WEIGHTED_L2_EQUIVALENCE
+Dependencies: BX-29/05, definition BX-04, AX-05/08; CX-01.
+Fix one admissible cofinal prime sequence (a_j,q_j), discarding
+its finite nongood prefix. The following are equivalent:
+  (A) GGDMRH_MS on this sequence, with the original absolute
+      centered-zero summability and local integrability fields.
+  (B) for every b>1:
+          sup_j sum_{m>=0} |c_{m,a_j,q_j}|^2 b^(-2m)<infinity.
+  (C) for every b>1 there exists C_b<infinity such that
+          for every j,m, |c_{m,a_j,q_j}|<=C_b b^m.
+The well-definedness fields of (A) hold under CX-01 by BX-02.
+By the exact uniform comparison and the conformal map S, (A)
+is equivalent to local uniform boundedness of F_{a_j,q_j}
+on the disk: S' is nonzero and both it and its reciprocal are
+bounded on each compact disk, and the difference between
+H^Lambda and -R is compact-uniform in a,q.
+Fix b>1 and choose radius R with 1/b<R<1. The local bound M_R
+and Cauchy's coefficient estimate give
+  |d_{m,a_j,q_j}|<=M_R R^(-m),
+  sum_m |d_{m,a_j,q_j}|^2 b^(-2m)
+                  <=M_R^2/[1-(bR)^(-2)].
+The uniform exponentially decaying difference of BX-29
+transfers this to (B) by the triangle inequality in weighted
+l2. Conversely assume (B). For every fixed radius r<1 choose
+b>1 with br<1. The same coefficient difference estimate gives
+uniform weighted l2 bounds for d. The power-series expansion
+and Cauchy--Schwarz give
+  sup_{|w|<=r}|F_{a_j,q_j}(w)|
+      <= (sum_m |d_{m,a_j,q_j}|^2 b^(-2m))^(1/2)
+                         /sqrt(1-b^2 r^2).
+Thus (B) yields (A), and (B)->(C) follows by bounding a
+single summand. To prove (C)->(B) at b, choose 1<b_0<b
+and sum the bound C_(b_0)^2 (b_0/b)^(2m).
+All these equivalences preserve the SAME sequence, so they
+remain equivalent after the original existential quantifier.
+
+This is the conductor-uniform extension of the historical
+GrandRHNativeCircle.weightedL2_iff_subexponential identity.
+The source FiniteArithmeticBound(A) says for every datum D,
+every b>1, there exists a constant depending on D and b that
+bounds its coefficients in the degree m. GGDMRH requires a
+single constant for the entire selected sequence of data.
+The historical HVR packet readout supplies subexponential
+growth for each D separately, under its explicit readout
+and packet-growth inputs. The weighted moment domination
+structure similarly supplies a constant depending on D,b.
+Neither supplies the required uniform bound for the actual
+Gauss-directional arithmetic coefficients without additional
+identification and uniformity. This is a new exact receiver
+for WX-01, not a proof of the required estimates.
+Ordinary URH for a universe covering the primitive characters
+would supply CX-01, but its zero-location statement alone
+does not supply the cross-conductor constants in (C).
+No additional research hypothesis is admitted.
+
+[BX-31] GGDMRH_SINGLE_LANGLANDS_DIAGONAL_BUDGET
+Dependencies: BX-06/23--26/29/30, AX-05/08/10; CX-01.
+Use ell_q=ceil(log_2 q)>=2 from BX-24. Let h_q be the least
+positive integer with 2^h_q>=ell_q, N_q=ell_q*h_q, and
+  rho_q=1-1/ell_q.
+Define the finite nonnegative Langlands energy
+  L_q(a)=sum_{m=0}^{N_q} rho_q^(2m)|c_{m,a,q}|^2.
+The number of moment coordinates is
+O(log q log log(3q)). Every term is an explicit finite
+arithmetic sum of BX-29, and the largest Mangoldt cutoff
+is floor(exp(4N_q))=q^O(log log(3q)).
+This reduces the largest cutoff asymptotically from the
+q^ell_q of the previous moving-discrepancy budget; it is
+not an assertion of efficient total computation. The
+finite coefficients may exhibit large cancellation and
+numerical precision requirements.
+
+On the fixed dyadic sequence, the following condition is
+sufficient for GGDMRH on the SAME sequence:
+  log(1+L_{q_n}(a_n))/log q_n -> 0.             (LSP)
+Indeed fix 0<r<R<1. From BX-03/05/29, the individual
+coarse compact bound is sup_|w|<=R |F_{a,q}(w)|<=C_R sqrt(q).
+Cauchy's estimate gives the tail after N_q on |w|<=r
+bounded by C_R sqrt(q)(r/R)^(N_q+1)/(1-r/R).
+Since N_q/log q tends to infinity, this is O(q^-A) for
+every fixed A>0 as q grows. The replacement of the true
+coefficients d by c through N_q incurs on the r-disk
+an additional error at most
+  C_L sum_{m>=0} (4 exp(-4)*r)^m,
+uniform in q. For q sufficiently large rho_q>r, the
+finite polynomial of coefficients c is bounded by
+  sqrt(L_q(a))/sqrt(1-(r/rho_q)^2).
+The denominator is bounded away from zero for all large
+q at each fixed r. Consequently LSP gives a subpower
+bound on F, hence on R by the compact comparison and
+the invertible chart. BX-06 upgrades to uniform local
+normality and constructs GGDMRH, preserving the original
+admissible approximants. This sufficient condition does
+not follow merely from local GGDMRH at predetermined
+moving radii; no converse is asserted.
+
+The Langlands budget is controlled by the earlier, stronger
+weighted-discrepancy budget up to polylogarithmic factors.
+On |w|=rho_q, writing ell=ell_q,
+  Re S(w)>=1/2+(5/2)(1-rho_q)/(1+rho_q)
+           >=1/2+5/(4ell),
+  |S(w)|<=5ell, |S'(w)|<=5ell^2.
+With sigma_q=1/2+1/ell from BX-24, the abscissa difference
+Re S(w)-sigma_q is at least 1/(4ell).
+The exact centered Abel Cauchy--Schwarz estimate of BX-25
+therefore gives
+  |H_{a,q}(S(w))|^2
+       <= C ell^3 (1+V_{a,q}(sigma_q)).
+For the difference H^Lambda-H, use the normally convergent
+prime-power and exceptional-prime correction of BX-05.
+Uniformly for sigma>=1/2+5/(4ell), its absolute majorant
+is O_L(ell): Chebyshev and partial summation bound
+sum_p log(p)p^(-2sigma) by O(1+1/(2sigma-1));
+1-p^(-sigma) is bounded away from zero. The exceptional
+q term and fixed primes dividing L are uniformly bounded.
+Multiplying by the squared chart derivative yields
+  sup_|w|=rho_q |F_{a,q}(w)|^2
+       <= C_L ell^7 (1+V_{a,q}(sigma_q)).
+By circle Parseval at rho_q, the weighted l2 bound for d
+and the uniform exponentially decreasing error of BX-29
+give
+  L_q(a) <= C_L ell^7 (1+V_{a,q}(sigma_q))
+         <= C_L' ell^7 (1+W_q(a)).
+For the last inequality use BX-24's uniform tail
+O_L(ell^9/q), which is bounded on q>=3. Taking the finite
+mean over all a and using BX-23 gives
+  (1/q) sum_a L_q(a) <<_{P,L} ell_q^12.
+Thus the numerator average is polylogarithmic; it does not
+prove the subpower bound at any prescribed odd-zeta parameter.
+
+As in BX-18/26, define the positive Fejer localization of
+this finite Langlands energy:
+  J^L_q(alpha)=(1/q)sum_{a mod q} L_q(a)
+                                    F_floor(q/2)(alpha-a/q).
+For any admissible nearest nonzero lift a_q, positivity
+gives L_q(a_q)<= (3pi^2/4) J^L_q(alpha).
+The absolute value of each cyclic Fourier coefficient of
+L_q is bounded by its average, so
+  sup_alpha |(J^L_q)'(alpha)| <<_{P,L} q^2 ell_q^12.
+Let T_q be the least integer with 2^T_q>=4q^3 ell_q^12,
+and use the exact rational Euler enclosure A_{k,T_q} of
+BX-19. For P=Q_k we obtain
+  |J^L_q(zeta(2k+1))-J^L_q(A_{k,T_q})|=O_{k,L}(q^-1).
+The single positive scalar B^L_{k,L}(q)=J^L_q(A_{k,T_q})
+therefore has computable finite input and no exact-real
+nearest-lift oracle. The new Langlands sufficient receiver is
+  DIRICHLET_GRH
+  + [for every k>=1,L>=2:
+       log(1+B^L_{k,L}(q_n))/log q_n -> 0]
+  -> GGDMRH(F_zeta).
+This is the original arithmetic construction target in the
+literal Langlands Cayley and Laguerre normalization, with
+one diagonal budget per conductor and slice. Its selected
+odd-zeta estimate is OPEN. All finite-row averages and tail
+estimates above do not establish it.
+
+12. UPDATED ACTIVE STATUS
+=========================
+Existing BX-01--27: retained, with indicated dependencies.
+BX-28: exact comparison to the historical URH logarithmic
+       Hilbert energy and quantifier obstruction.
+BX-29: literal Langlands Cayley--Laguerre arithmetic transport
+       with conductor-uniform exponential coefficient tail.
+BX-30: GGDMRH iff conductor-uniform Langlands WeightedL2 iff
+       uniform Subexponential coefficients on the same sequence.
+BX-31: one finite Langlands diagonal budget, polylogarithmic
+       numerator average, and rational-input sufficient criterion.
+CX-01: unchanged Dirichlet GRH only. No added research CX.
+
+WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
+The original definition and target are unchanged. The new
+exact historical connection identifies the missing provider:
+the actual selected Gauss-directional prime-Laguerre sequence
+needs the conductor-uniform version of the Langlands
+weighted-moment or packet-subexponential bound.
+The uniform bound is not a consequence of merely instantiating
+the historical per-datum URH/Grand-RH or HVR identities.
+The single Langlands budget in BX-31 is a sufficient, not
+necessary, replacement test; BX-30 is the exact equivalence.
+The prescribed odd-zeta estimates are not established.
+No actual numerical evaluation, research conjecture
+inhabitation, independent literature-priority check, Lean
+formalization or execution, explicit hashing, new worker
+assignment, request submission, CI/GitHub state polling,
+provider-pin adoption, project-goal change, certification,
+database admission or binary publication. Existing source
+receipts retain their exact scopes. Paper derivations only.
 
 Remaining WX endpoints: 1
