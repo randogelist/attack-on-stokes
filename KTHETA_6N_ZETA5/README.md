@@ -23,6 +23,30 @@ arguments. Check the statement as well as its dependencies.
 - `+KTheta6N.main:leanArts` includes the signed bound and integer lift,
   the full normalized limit and their irrationality implication.
   The source uses Lean 4.33.0 and the repository-local NativeMathlib433.
+- `+KTheta6N:leanArts` additionally checks the alternative cofinal
+  implication in [the package entry point](KTheta6N.lean).
+
+## Cofinal coefficient criterion
+
+[RawWindow](KTheta6N/Spine/RawWindow.lean) isolates a finite obstruction
+at index n. A prime 3n < p ≤ 8n and a nonzero coefficient of the raw
+determinant of index i ≤ 6n witness failure when the coefficient's
+valuation falls strictly below highOffset n p. For sufficiently large
+n the absence of this obstruction is equivalent to an integer lift with
+the original multiplier. The scale cancels coefficient by coefficient.
+Above 8n the raw determinant is already p-integral.
+
+Given the normalized limit for the signed values, rationality forces an
+obstruction at every sufficiently large n. The alternative implication
+therefore needs arbitrarily large obstruction-free indices and the real
+cap. It does not establish either premise. The main module retains the
+stronger target with eventual integrality and the original exponent.
+
+[Raw coefficient checks](checks/raw_window.py) uses standard Python
+rational arithmetic. For n from 2 through 5, all 802 coefficient-prime
+comparisons in 3n < p ≤ 12n pass. The minimum meets the raw offset in
+14 of 20 pairs (n,p) in 3n < p ≤ 8n. These examples lie below the signed
+profile's activation threshold and test only the raw formulas.
 
 ## Open formal proofs
 
