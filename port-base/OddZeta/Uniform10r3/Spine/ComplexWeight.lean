@@ -106,7 +106,7 @@ theorem iteratedDeriv_ofReal (n : ℕ) (a : ℝ) (f : ℝ → ℝ) (g : ℂ → 
     (hg : ∀ y : ℝ, a < y → AnalyticAt ℂ g (y : ℂ))
     (he : ∀ y : ℝ, a < y → (f y : ℂ) = g (y : ℂ))
     (x : ℝ) (hx : a < x) :
-    (iteratedDeriv n f x : ℂ) = iteratedDeriv n g (x : ℂ) := by
+    (↑(iteratedDeriv n f x : ℝ) : ℂ) = iteratedDeriv n g (x : ℂ) := by
   induction n generalizing f g with
   | zero => simpa only [iteratedDeriv_zero] using he x hx
   | succ n ih =>

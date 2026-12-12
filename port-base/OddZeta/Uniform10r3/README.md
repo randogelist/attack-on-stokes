@@ -67,6 +67,20 @@ theorem in the parent package provides no witness in the smaller set by itself.
   ReversePowers works with the actual Hankel embeddings and extracts the
   power of M. This gives a direct alternative to divided differences in
   the draft. The logarithm of the extra factor is O_r(K).
+- Bilinear, SampleMax, SampleMatrix and Sampling use two maximal
+  evaluation determinants. Cramer's rule bounds normalized test vectors by
+  one. Expanding the normalized matrix costs at most K! times the Kth power
+  of the bilinear bound. If either family has no nonsingular sample the
+  original determinant vanishes by successive column replacement.
+  ComplexWeight, BilinearDerivative, CauchyPoint and CauchySampling apply
+  ordinary one-variable Taylor estimates to the bilinear form.
+  SampleIdentity, Samples, SampleDet and SampleBound put half of the
+  quartic exponential on each side. The two samples can differ, since the
+  squared estimate is applied to each one separately.
+  CostMain, CostLoss and WeightCriterion absorb the size and normalization
+  costs. The scalar hypothesis WeightEstimate asks for nonnegative
+  envelopes for the normalized weight on the Cauchy circles whose total
+  grows at most polynomially in M.
 - ClassBounds handles the finite variance bound and the shifted class
   cost with total size fixed.
 
@@ -82,7 +96,9 @@ matching native build result to determine which declarations have passed.
 2. Prove UpperEstimate for the same selected minors. This includes the determinant
    expansion, uniform complex estimates and the passage from regularized
    logarithms to an eventual estimate. Truncation and FiniteUpper reduce
-   this to a bound before taking the infinite sums.
+   this to a bound before taking the infinite sums. The new scalar
+   reduction targets this through WeightEstimate. The uniform estimate of
+   the rational weight by the quartic is still required.
 3. Prove LowerEstimate under simultaneous rationality. This includes prime
    valuations at the shifted poles and the asymptotic prime sums. The
    fixed-denominator version is sufficient. LocalMinor and ClassMinor
