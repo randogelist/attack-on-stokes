@@ -1,0 +1,82 @@
+ZETA7_GDMRH_CONDITIONAL — PRIMITIVE EULER RESPONSE AND PARITY
+===========================================================
+M2c. Source candidates only. Selected four inputs unchanged.
+
+1. Reuse exact Euler germ
+-------------------------
+AHVRPNT donor:
+ LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/
+ project/src/AHVRPrimeEuler.lean
+The donor proves characterResponse_euler from its actual completion.
+The new PrimitiveEulerResponse.lean transfers this proof to the literal
+LanglandsAssembly.AHVRPNTSharpCutoff.completion, including its
+entireRiemannXi principal normalization. The only donor step depending
+on global RH is removed: on Re(s)>1 every factor in the completion
+factorization is nonzero by elementary Mathlib nonvanishing.
+For the principal primitive character, factorization follows directly
+from completedRiemannZeta_eq and riemannZeta_def_of_ne_zero.
+No global conjecture is used.
+For primitive chi of conductor c, Re(s)>1:
+ A_chi(s)=completionCorrection(chi,s)
+          - LSeries(twistCoeff chi,s) + 1_(c=1)/(s-1).
+Here completionCorrection is the literal SharpCutoff definition.
+Centering at 2 cancels log(c/pi)/2 exactly. The regularized remaining
+term is a sum of the two gamma parity functions and, only for c=1,
+the difference 1/s-1/2.
+
+2. Two parity moments
+---------------------
+Let g_e(s)=(digamma((s+e)/2)-digamma((2+e)/2))/2, e=0,1.
+Then
+ g_parity(chi)(s)=(g_0+g_1)/2+chi(-1)*(g_0-g_1)/2.
+For m=Lq and the literal primitive Gauss aggregate G(n), the
+primitive value at m-1 is its value at -1, since conductor divides m.
+Thus the aggregate centered gamma correction is EXACTLY
+ G(1)*(g_0+g_1)/2 + G(m-1)*(g_0-g_1)/2.
+Both moments have norm <=phi(L), by CharacterCorrections.
+On the compact interval [1,2], each g_e is continuous because the
+Gamma function is holomorphic and nonzero on Re(s)>0.
+Consequently the weighted gamma correction has a uniform bound
+ phi(L)*(sup_[1,2]|g_0|+sup_[1,2]|g_1|).
+The finite weighted principal-indicator sum equals b_(q,a)(1),
+by the coprime conductor product, not phi(L)*b_(q,a)(1).
+The source records these endpoints with axiom readouts.
+CharacterCorrections remains source-prepared, not kernel verified.
+
+3. Real-axis direct arithmetic support — simpler replacement
+-------------------------------------------------------------
+Rather than prove a separate logarithmic derivative formula for the
+omitted finite Euler product, define
+ P(s)=sum_n Lambda(n)G(n)/n^s
+     =-sum_(eta,psi) b_psi L'/L(s,(eta*psi)^*), Re(s)>1.
+The equality follows from the actual Dirichlet twist von Mangoldt
+LSeries formula and interchange of finite sums with absolutely
+convergent series. Let M be the previously defined mixed Mangoldt
+series at the rational phase. On gcd(n,Lq)=1 the primitive value
+equals the joined character value, and Gauss inversion gives its
+exact coefficient. Off units the joined character vanishes; M
+also vanishes since n==1 mod L and q not dividing n imply coprimality.
+Thus P-M is exactly supported on gcd(n,Lq)>1.
+At sigma>=1, the nonprime part has norm <=phi(L)*C_1, where
+ C_1=sum_(n not prime) Lambda(n)/n < infinity
+from the Mathlib residue-class nonprime summability lemma at modulus 1.
+The prime part is supported on (Lq).primeFactors, whose cardinal is
+<=L.primeFactors.card+1. Each log(p)/p<=1.
+Hence |P-M|<=phi(L)*(C_1+L.primeFactors.card+1).
+This bypasses the separate finite Euler-product derivative bridge.
+It is a paper-derived replacement; the literal series-interchange,
+pointwise coefficient identity and finite-support bound still need
+their Lean encoding. The earlier Euler-block candidate is retained.
+
+4. Evidence boundary
+--------------------
+The new modules PrimitiveEulerResponse and PrimitiveParity are
+registered as independent opt-in modules with their own audits.
+No existing root, theorem statement, or selected CX is changed.
+PrimitiveParity depends on the unverified CharacterCorrections
+candidate. The actual FULL_AHVR occurrence law and normalization,
+explicit right-half-plane nonvanishing, automatic well-definedness
+and final mixed-real comparison provider remain outstanding.
+r10 remains SUBMITTED, native observation UNKNOWN.
+No new request on the unresolved worker. No local Lean, polling,
+hashing, certification, or provider pin adoption.

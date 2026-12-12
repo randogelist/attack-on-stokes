@@ -113,4 +113,6 @@ globs = [
   "ZETA7_GDMRH_CONDITIONAL.Spine.ResolventRealReceiver",
   "ZETA7_GDMRH_CONDITIONAL.Spine.PoissonCentered",
   "ZETA7_GDMRH_CONDITIONAL.Spine.CharacterCorrections",
+  "ZETA7_GDMRH_CONDITIONAL.Spine.PrimitiveEulerResponse",
+  "ZETA7_GDMRH_CONDITIONAL.Spine.PrimitiveParity",
 ]

@@ -371,3 +371,18 @@ No new request on the pending worker; r10 is still SUBMITTED with
 native observation UNKNOWN. No new assumptions or proof promotion.
 Concurrent main changes were preserved by a refreshed non-force
 publication; the relevant source inputs were compared byte for byte.
+
+M2c SOURCE CANDIDATE — primitive Euler germ and gamma parity
+----------------------------------------------------------
+Added Spine/PrimitiveEulerResponse.lean, Spine/PrimitiveParity.lean
+and PRIMITIVE_EULER_PARITY.txt. The historical AHVRPNT Euler-germ
+proof is adapted to the literal SharpCutoff completion, with principal
+xi factorization proved directly and global RH dependencies removed
+from nonvanishing on Re(s)>1. The parity aggregate is expressed
+using the two actual primitive coefficient moments G(1),G(L*q-1).
+The principal coefficient is exactly b_1. The direct real-series
+comparison P-M on nonunits replaces the need for local Euler product
+differentiation at paper level; its Lean proof remains to be added.
+All new Lean source is unverified. No new CX. No changes to the
+public root or earlier Lean modules. r10 remains unresolved; no new
+submission or worker assignment. Provider pin unchanged.
