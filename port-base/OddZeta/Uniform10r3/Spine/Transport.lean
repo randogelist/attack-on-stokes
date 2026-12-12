@@ -79,7 +79,7 @@ theorem fits_step (r t : ℕ) (h3 : 3 ≤ r) (b : ℕ) (v : Multiset ℕ)
   have hW : ∀ j ∈ W, j ≤ M t := by
     intro j hj
     rcases Multiset.mem_cons.mp hj with h|h
-    · exact h.symm ▸ hb
+    · rw [h]; exact hb
     · exact hv j h
   have hsum : r*M t+r < W.sum := by rw [show W = (b+1) ::ₘ v from rfl, Multiset.sum_cons]; omega
   have hcard : W.card = cutoff r := by simpa only [W, Multiset.card_cons] using hc
@@ -108,7 +108,7 @@ theorem fits_step (r t : ℕ) (h3 : 3 ≤ r) (b : ℕ) (v : Multiset ℕ)
         Polynomial.C_comp, neg_sq]
     have ht : Tests L A' := by
       intro H
-      change U (sqFactor c * (A' * _)) = 0
+      change U (sqFactor c * (A' * H.comp ((Polynomial.X + Polynomial.C (1/2:ℝ))^2))) = 0
       rw [← mul_assoc, he, mul_assoc]
       have h := ha ((Polynomial.X - Polynomial.C ((c-1/2)^2))*H)
       rw [Polynomial.mul_comp, Polynomial.sub_comp, Polynomial.X_comp, Polynomial.C_comp] at h
@@ -116,18 +116,18 @@ theorem fits_step (r t : ℕ) (h3 : 3 ≤ r) (b : ℕ) (v : Multiset ℕ)
     refine ⟨L, ho, premul_finite U _ hf, ht, ?_⟩
     intro P hP
     apply (matches_move r t b v hb hv U L (fun _ => rfl) P).mp
-    apply match_down (agreement r t _ U hg) (r+width r) A
-      (tuple_match_self r t W hW hcard hsum h3 U ha) hd hx (match_even r t _ U hu) hm
+    apply match_down (agreement r t (tupleG r t W) U hg) (r+width r) A
+      (tuple_match_self r t W hW hcard hsum h3 U ha) hd hx (match_even r t (tupleG r t W) U hu) hm
     have hd2 : (sqFactor c).natDegree ≤ 2 := by
       unfold sqFactor
       apply (Polynomial.natDegree_sub_le_iff_left (by simp : (Polynomial.C (c^2)).natDegree ≤ 2)).mpr
       simp
-    exact Polynomial.natDegree_mul_le.trans (by omega)
+    exact Polynomial.natDegree_mul_le.trans ((Nat.add_le_add hd2 hP).trans (by omega))
   · rintro ⟨L,ho,hf,ha,hm⟩
     obtain ⟨U,hu,huf,hua,hl⟩ := lift_tests L A A' c ho hf ha h0 hn he
     refine ⟨U,hu,huf,hua,?_⟩
-    refine match_up (agreement r t _ U hg) (r+width r) A c
-      (tuple_match_self r t W hW hcard hsum h3 U hua) hd h0 hn (match_even r t _ U hu) ?_
+    refine match_up (agreement r t (tupleG r t W) U hg) (r+width r) A c
+      (tuple_match_self r t W hW hcard hsum h3 U hua) hd h0 hn (match_even r t (tupleG r t W) U hu) ?_
     intro P hP
     exact (matches_move r t b v hb hv U L hl P).mpr (hm P hP)
 

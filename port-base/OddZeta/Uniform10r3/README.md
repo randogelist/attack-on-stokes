@@ -58,7 +58,16 @@ theorem in the parent package provides no witness in the smaller set by itself.
   is K log 4 + 10 K²/M + 2K log M for K ≥ 1 and M ≥ 4, with the size
   correction N(K − CN)b₀ kept separately. The logarithm is used only for
   distinct reciprocal nodes. A repeated node makes the alternant zero.
-  ClassBounds handles the finite variance bound and the shifted class
+- MonomialStep expands the vanishing product ∏(X − zⱼ) at each node.
+  Each reduction of a row of degree at least K costs at most 2^K in norm.
+  Excess bounds the sum of the excess degrees by κ² for distinct exponents
+  below K + κ. OrdinaryDet and Alternant give the resulting estimate
+  |det(zⱼ^eᵢ)| ≤ 2^(Kκ²) |det V|, including colliding nodes.
+  VandermondeLog and CircleDet combine it with the Fourier argument.
+  ReversePowers works with the actual Hankel embeddings and extracts the
+  power of M. This gives a direct alternative to divided differences in
+  the draft. The logarithm of the extra factor is O_r(K).
+- ClassBounds handles the finite variance bound and the shifted class
   cost with total size fixed.
 
 ## Remaining mathematical inputs

@@ -14,10 +14,10 @@ theorem partialTest_shift (r t : ℕ) (F T : ℝ → ℝ) (ht : SmoothTail r t T
       iteratedDeriv (r-1) T (endpoint t (j+1)) - iteratedDeriv (r-1) T (endpoint t j) := by
     have hx := endpoint_gt t j
     have hloc : F =ᶠ[𝓝 (endpoint t j)] (fun x => T (x+1) - T x) :=
-      (eventually_gt_nhds hx).mono he
+      (eventually_gt_nhds hx).mono fun x hx => he x hx
     have hu : ContDiffAt ℝ (↑(r-1:ℕ)) (fun x => T (x+1)) (endpoint t j) :=
       ContDiffAt.fun_comp (g := T) (f := fun y : ℝ => y+1) (endpoint t j)
-        (ht _ (by linarith only [hx])) (by fun_prop)
+        (ht (endpoint t j + 1) (by linarith only [hx])) (by fun_prop)
     have hend : endpoint t (j+1) = endpoint t j + 1 := by unfold endpoint; push_cast; ring
     rw [hloc.iteratedDeriv_eq (r-1), iteratedDeriv_fun_sub hu (ht _ hx),
       iteratedDeriv_comp_add_const, hend]

@@ -46,7 +46,7 @@ theorem original_fits (r t : ℕ) (hr : Odd r) (h3 : 3 ≤ r) (ht : 1 ≤ t)
     exact ha H
   · rw [original_G]
     have hg : SmoothTail r t (pearsonG r t) := smooth_G r t (r-1)
-    refine low_span (agreement r t _ L hg) (r+width r) (match_even r t _ L ho) ?_
+    refine low_span (agreement r t (pearsonG r t) L hg) (r+width r) (match_even r t (pearsonG r t) L ho) ?_
     intro i hi
     have hc : r+width r ≤ 7*cutoff r - 10*r := by unfold cutoff width; omega
     have hd : r+width r ≤ halfDegree r t := hc.trans (Nat.le_mul_of_pos_right _ ht)
