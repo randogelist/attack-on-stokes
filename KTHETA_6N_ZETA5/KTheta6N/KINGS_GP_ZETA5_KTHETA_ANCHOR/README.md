@@ -1,7 +1,7 @@
 # KΘ anchor for ζ(5)
 
-These are Lean source candidates for the first BX batch of
-KINGS_GP_ZETA5_KTHETA_ANCHOR_B-TIER, sections 2, 3, 18, 24 and 26–32.
+These modules formalize selected implications from the BX index in
+KINGS_GP_ZETA5_KTHETA_ANCHOR_B-TIER. The hypotheses appear in each theorem.
 The package is KTHETA_6N_ZETA5. The target is
 `+KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.main:leanArts`.
 The original package entry point, normalization and dependencies are unchanged.
@@ -18,7 +18,13 @@ The original package entry point, normalization and dependencies are unchanged.
 | Spine/Parity | BX29 fixed increments, uniform even inclusion and strict decrease of intersections from the two edge limits. |
 | Spine/Separation | BX02, BX18, BX24, BX30 arithmetic implications from integral polynomial, decay, factorization and variation bounds. Uses KTheta6N.integer_scaled_eval₂. |
 | Spine/Transport | BX31 rational interpolation, expansion of supplied endpoint factors for the existing KTheta.Family.pencil and the two-block evaluation identity. |
-| main | rank_to_jump, zeta5_separation and zeta5_anchor. |
+| Spine/Signed | BX25 signs of Taylor coefficients and individual ranks from minor signs, expansion and dominant products. |
+| Spine/Oscillation | BX27 weak limit mass bound and equality criterion under isometry, weak convergence and pairing decay. |
+| Spine/Diagonal | BX32 positive rational diagonal factorization for the two affine entries, scheduled nesting under BX29. |
+| Spine/Successor | BX02 and BX30 positivity for all larger caps satisfying the power bound and the stated Apéry zero-slope exclusion. |
+| Spine/Window and Spine/CapWindow | BX02 reduction from positive jumps of length at least two to a two-step subinterval. At the two rates the window uses powers 440 and 278. |
+| Analytic | rank_to_scheduled. |
+| main | rank_to_jump, zeta5_separation, zeta5_anchor and zeta5_tests. |
 
 ## Proof boundary
 
@@ -36,7 +42,7 @@ covers only the exact submitted source and target.
 
 ## Additional arithmetic target
 
-The second independent target is
+A separately buildable arithmetic target is
 `+KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Additional:leanArts`.
 It imports the shared Anchor, Farey and Separation modules and adds the
 following implications.
@@ -50,5 +56,18 @@ following implications.
   pairs. Selection derives eventual denominator monotonicity from scaled
   approximation accuracy, minimization, and distinct fractions at a drop.
 
-The two work targets have different import closures. Neither includes a
-proof of WX01. Formalization of the remaining analytic endpoints is pending.
+The analytic target is
+`+KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Analytic:leanArts`.
+The integrated main imports both and the two-step window. Its zeta5_tests
+uses the actual numerator and denominator of the lower scheduled rational
+zero. Given the two line bounds and minimizers with distinct fractions
+on denominator drops, the diagonal, residue, and lag criteria are
+equivalent and imply a cofinal one-step transition. Their occurrence
+at the prescribed anchor remains WX01.
+
+For a fixed estimator exponent d, Successor.transfer gives jumps to all
+C ≥ B^d + B and excludes |Lx − p| ≤ B/(2P) when 1 ≤ L ≤ B and P ≥ B^(d+1).
+CapWindow.windows gives an internal two-step transition whenever k ≥ 2
+and 4^k ≥ 1 + B^(d−1), for all late starting caps. The fixed profile and
+the original rate have separate receiving theorems. Neither estimate
+alone establishes the one-step margin.

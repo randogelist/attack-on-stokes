@@ -187,7 +187,7 @@ theorem flip_T (F : Pair B) (G : Pair C) :
   simp only [T, inverse, basis, Mat.mul, flip]
   ring
 
-private theorem diag (F : Pair B) (G : Pair C) (hf : F.Inside x) (hg : G.Inside x) :
+theorem diag (F : Pair B) (G : Pair C) (hf : F.Inside x) (hg : G.Inside x) :
     0 < (T F G).a ∧ 0 < (T F G).d := by
   have hb : (0 : ℝ) < F.b := by exact_mod_cast (show 0 < F.b from F.hb)
   have hd : (0 : ℝ) < F.d := by exact_mod_cast (show 0 < F.d from F.hd)

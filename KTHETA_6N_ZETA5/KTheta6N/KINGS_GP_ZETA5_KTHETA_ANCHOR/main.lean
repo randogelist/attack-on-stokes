@@ -1,8 +1,6 @@
-import KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Spine.Schedule
-import KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Spine.Parity
-import KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Spine.Rank
-import KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Spine.Separation
-import KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Spine.Transport
+import KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Spine.CapWindow
+import KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Analytic
+import KTheta6N.KINGS_GP_ZETA5_KTHETA_ANCHOR.Additional
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 
 /-!
@@ -58,15 +56,76 @@ def Lines.bounds (a : Lines) (x : ℝ) : Prop :=
 def Lines.lower (a : Lines) (n : ℕ) := Schedule.lo (a.p n) (a.s n) (a.q n) (-a.t n)
 def Lines.upper (a : Lines) (n : ℕ) := Schedule.hi (a.p n) (a.s n) (a.q n) (-a.t n)
 
-theorem Lines.readout (a : Lines) {x : ℝ} (h : a.bounds x) :
-    Anchor.Readout x (a.lower ∘ Schedule.order) (a.upper ∘ Schedule.order) := by
-  apply Schedule.readout
+theorem Lines.edges (a : Lines) {x : ℝ} (h : a.bounds x) :
+    ∀ᶠ n in atTop, 0 < a.s n ∧ 0 < a.t n ∧ (a.lower n : ℝ) < x ∧ x < (a.upper n : ℝ) ∧
+      x - a.lower n < 1 / (2 : ℝ)^(62*n) ∧ (a.upper n : ℝ) - x < 1 / (2 : ℝ)^(62*n) := by
   filter_upwards [h] with n hn
   obtain ⟨hL,hs,ht,hp,hq⟩ := hn
   have hbit : (0 : ℚ) < 64^(9*n) := by positivity
   have hsp : 0 < a.s n := pos_of_mul_pos_right (hbit.trans_le hs) hL.le
   have htp : 0 < a.t n := pos_of_mul_pos_right (hbit.trans_le ht) hL.le
-  exact Schedule.zeros (oriented hL hs ht hp hq) hsp (neg_lt_zero.mpr htp) hp.1 hq.1
+  exact ⟨hsp, htp, Schedule.zeros (oriented hL hs ht hp hq) hsp (neg_lt_zero.mpr htp) hp.1 hq.1⟩
+
+theorem Lines.readout (a : Lines) {x : ℝ} (h : a.bounds x) :
+    Anchor.Readout x (a.lower ∘ Schedule.order) (a.upper ∘ Schedule.order) := by
+  apply Schedule.readout
+  filter_upwards [a.edges h] with n hn
+  exact hn.2.2
+
+def Lines.diagonals (a : Lines) : Prop :=
+  Diagonal.cofinal (a.lower ∘ Schedule.order) (a.upper ∘ Schedule.order)
+    (a.s ∘ Schedule.order) (a.t ∘ Schedule.order)
+
+theorem Lines.diagonal_iff (a : Lines) {x : ℝ} (h : a.bounds x) :
+    Anchor.H3 x ↔ a.diagonals := by
+  unfold diagonals
+  apply Diagonal.BX32_diagonal (a.readout h)
+  filter_upwards [Schedule.order_tendsto.eventually (a.edges h)] with j hj
+  have ho : a.lower (Schedule.order j) < a.upper (Schedule.order j) := by
+    exact_mod_cast hj.2.2.1.trans hj.2.2.2.1
+  exact ⟨ho, hj.1, hj.2.1⟩
+
+/-- Take the canonical numerator and positive denominator of the lower
+rational root at the scheduled order. There is no independent approximation
+hypothesis for this choice. -/
+def Lines.U (a : Lines) (j : ℕ) : ℤ := (a.lower (Schedule.order j)).num
+def Lines.V (a : Lines) (j : ℕ) : ℤ := (a.lower (Schedule.order j)).den
+
+theorem Lines.accurate (a : Lines) {x : ℝ} (h : a.bounds x) :
+    Stability.Accurate x (Stability.ratio a.U a.V) := by
+  intro ε he
+  obtain ⟨N,hN⟩ := a.readout h ε he
+  refine ⟨N,?_⟩
+  intro j hj
+  obtain ⟨hl,_,hsmall,_⟩ := hN j hj
+  have hr : Stability.ratio a.U a.V j = ((a.lower (Schedule.order j)) : ℝ) := by
+    unfold Stability.ratio U V
+    rw [Int.cast_natCast, Rat.cast_def]
+  rw [hr, abs_of_nonneg (sub_nonneg.mpr hl)]
+  exact hsmall
+
+theorem Lines.residue_iff (a : Lines) {x : ℝ} (h : a.bounds x) :
+    Anchor.H3 x ↔ Stability.Residues a.U a.V := by
+  have hv : ∀ j, 0 < a.V j := by
+    intro j
+    unfold V
+    exact_mod_cast (a.lower (Schedule.order j)).den_pos
+  exact Stability.BX04 hv (a.accurate h)
+
+/-- The identity, residue and fixed-lag tests use the same pair of forms.
+The determinant test below uses minimizers at the lower zeros. -/
+theorem zeta5_tests (a : Lines) (h : a.bounds β) (s : Lag.Selection)
+    (hb : ∀ j, |Lag.err s (Stability.ratio a.U a.V j) j| =
+      Anchor.score (Anchor.cap j) (Stability.ratio a.U a.V j))
+    (hd : Lag.DistinctOnDrop s) :
+    (Anchor.H3 β ↔ a.diagonals) ∧
+    (a.diagonals ↔ Stability.Residues a.U a.V) ∧
+    (Stability.Residues a.U a.V ↔ Lag.Pass s) ∧
+    (Lag.Pass s → Farey.P3 β) := by
+  have he := a.diagonal_iff h
+  have hr := a.residue_iff h
+  have hl := Lag.fixed_lag_of_minimizers s (a.accurate h) hb hd
+  exact ⟨he, he.symm.trans hr, hr.symm.trans hl, fun hp => Farey.H3_to_P3 (hl.mpr hp)⟩
 
 /-- The cofinal test is equivalent to the fixed threshold. Its existence
 is not an assumption of the equivalence or a conclusion without H3. -/
