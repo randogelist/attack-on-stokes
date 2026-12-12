@@ -1,12 +1,48 @@
 # BKQR certificates at orders five and seven
 
-Prepared 12 December 2026. **Uncompiled Lean source candidate.** A compiler result requires separate evidence for this exact source and target. The infinite growth hypotheses are open. Neither irrationality statement is claimed unconditionally.
+**Native work checks for Lean 4.33.0** · 12 December 2026
+
+The root, the ten Lucas proofs and the combined finite-input module compiled successfully.
+The table records the exact source revisions. No unconditional irrationality claim or
+final proof certification follows from these checks.
+
+| Module | Source | Native worker | Evidence |
+|---|---|---|---|
+| `BKQR_CERTIFICATE` | [9733a9e487](https://github.com/randogelist/attack-on-stokes/commit/9733a9e487d49863d28bc9075bcd0da0053c98c2) | Leaner 08 | [FINISHED, build exit 0](https://github.com/randogelist/test/actions/runs/48979954824/job/150650307761) |
+| `BKQR_CERTIFICATE.Spine.Lucas` | [9733a9e487](https://github.com/randogelist/attack-on-stokes/commit/9733a9e487d49863d28bc9075bcd0da0053c98c2) | Leaner 02 | [FINISHED, build exit 0](https://github.com/randogelist/test/actions/runs/48979986539/job/150650392701) |
+| `BKQR_CERTIFICATE.Finite` | [9733a9e487](https://github.com/randogelist/attack-on-stokes/commit/9733a9e487d49863d28bc9075bcd0da0053c98c2) | Leaner 08 | [FINISHED, build exit 0](https://github.com/randogelist/test/actions/runs/48980160840/job/150650938326) |
+
+Lake warned that the native dependency checkouts, including Mathlib, had local changes.
+The controller checks each pinned Git revision and the dependency lock. These checks do
+not establish a clean working tree. The results here are native work checks, with no
+separate clean-environment certification. The compiler also reported tactic style warnings and a warning about the exponentiation threshold in Scalar.lean.
+
+The [first root check](https://github.com/randogelist/test/actions/runs/48977581682/job/150642576548)
+failed in `SmallSeed.lean`. The correction proves a lower bound for a symbolic level
+before specializing to 16. The purely numerical inequality now takes the denominator and
+error coefficient as parameters. This avoids evaluating a large prime window to establish
+positivity. The two thresholds and the public theorem statements are unchanged.
 
 ## Entry points
 
+The shortest list of premises is available in [Finite.lean](BKQR_CERTIFICATE/Finite.lean).
+The ten primality proofs are supplied by `primeTen_verified` in this module's imports.
+The two remaining finite scalar identities have been checked with integer arithmetic outside Lean.
+
+```lean
+theorem zeta_seven_of_integer_sum (eta : EtaEnclosure .seven)
+    (hs : sumReplay .seven) (cx : Dyadic (h .seven)) :
+    Irrational (riemannZeta 7).re
+```
+
+The analogous order-five declaration is `zeta_five_of_integer_sum`.
+For each order, `sumReplay` is one exact integer equality at depth 474 or 663.
+The analytic `EtaEnclosure` still needs its Lean proof. The conjectural condition
+`Dyadic` must hold at every checkpoint for the chosen order.
+
 Open [main.lean](BKQR_CERTIFICATE/main.lean). This is a standalone package using Lean 4.33.0 and the same Mathlib revision as the earlier BKQRH source. Its namespace is `BKQ.Certificate`. The two packages can coexist. This one does not import the full critical-strip proof. It uses neither RH nor a conclusion about any other odd zeta value.
 
-The most economical candidate at order seven is
+The ten-prime interface in the original root is
 
 ```lean
 theorem zeta_seven_compact (eta : EtaEnclosure .seven) (hp : PrimeTen)
@@ -18,12 +54,13 @@ The same ten primes serve `zeta_five_compact`. Each order has its own scalar, in
 
 | Route | Formal inputs still to supply, by order | Mathematical status |
 |---|---|---|
+| `zeta_seven_of_integer_sum`, `zeta_five_of_integer_sum` | `EtaEnclosure`, `sumReplay`, `Dyadic` | The primality premise has been discharged. Dyadic is open. |
 | `zeta_seven_compact`, `zeta_five_compact` | `EtaEnclosure`, `PrimeTen`, `ScalarReplay`, `Dyadic` | The first three have paper or finite evidence. Dyadic is open. |
 | `zeta_seven_of_ten`, `zeta_five_of_ten` | `EtaEnclosure`, `TenCheck`, `Dyadic` | TenCheck groups the finite obligations. |
 | `zeta_seven_of_dyadic`, `zeta_five_of_dyadic` | `EtaEnclosure`, `Replay16`, `Dyadic` | Full row alternative. |
 | `zeta_seven_of_growth`, `zeta_five_of_growth` | `EtaEnclosure`, `Replay16`, `Growth` | Stronger step condition. A bound on the row also suffices via `seed_of_bound`. |
 
-There are no project axioms or placeholder proofs in the supplied text. Each input is an explicit theorem argument. All Lean proof bodies still need elaboration and kernel checking on a matching native E: Leaner worker. Static review cannot resolve tactic failures or timeouts. The source does not constitute a formal certificate or a database entry.
+There are no project axioms or placeholder proofs in the supplied text. Each input is an explicit theorem argument. Each build above checks only the named target and its imports. Additional inputs must still be discharged to obtain stronger conclusions.
 
 ## What is actually computed
 
@@ -72,7 +109,7 @@ For s = 5 or 7, put c = 2^(s−1), T_i = Σ_{k=i}^L binom(L,k) and S = Σ_{i=1}^
 * [Pairs](BKQR_CERTIFICATE/Spine/Pairs.lean) and [SmallSeed](BKQR_CERTIFICATE/Spine/SmallSeed.lean) give the ten-prime reduction.
 * [Compact](BKQR_CERTIFICATE/Spine/Compact.lean) separates primality and scalar replay from the small integer gap calculations.
 
-The package is source only. The compatible Mathlib revision and toolchain are pinned in the manifest and toolchain files. The native build target is `+BKQR_CERTIFICATE:leanArts`. The nine dependency revisions match the Lean 4.33.0 foundation of PriorityBase/CanonicalIdentities at source revision `81ee01c3d945231e6afd193cea6bfef375bd74c5`. Any later build result is external to this source snapshot.
+The package is source only. The compatible Mathlib revision and toolchain are pinned in the manifest and toolchain files. The native build target is `+BKQR_CERTIFICATE:leanArts`. The nine dependency revisions match the Lean 4.33.0 foundation of PriorityBase/CanonicalIdentities at source revision `81ee01c3d945231e6afd193cea6bfef375bd74c5`. The linked logs record the exact build source, runner and terminal exit.
 
 ## Independent check of the finite inputs
 
@@ -86,6 +123,6 @@ There are 73 modular exponent comparisons. The stand-alone module target
 [PrimeTen](BKQR_CERTIFICATE/Spine/PrimeTen.lean) connects the ten conclusions
 to the selected indices. [Scalar](BKQR_CERTIFICATE/Spine/Scalar.lean) reduces
 the real-number scalar input to an integer sum equality at the selected depth.
-These files are candidates pending matching compiler results. The two
+The two
 `zeta_*_of_integer_sum` statements explicitly require the integer equality,
 the analytic enclosure, and the respective infinite dyadic hypothesis.
