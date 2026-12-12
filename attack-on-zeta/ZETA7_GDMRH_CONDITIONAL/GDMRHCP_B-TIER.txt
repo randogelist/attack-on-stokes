@@ -472,5 +472,45 @@ four-input macro theorem. No new CI request or execution, no polling,
 no pin adoption. Future authorized native checks must verify all
 dependencies and exact axiom readouts before evidence promotion.
 
+
+13. SECOND LEANX STATIC REVIEW (no execution)
+---------------------------------------------
+Reviewed source at 1f4b3eed942b2c96d2f62be967d746b7748a4851;
+revised Lean source at 70fa375c28728831526bce4dfcd87eee8945b8df.
+The exact root signature and all seven CharacterWitness fields remain
+unchanged. The full-disk provider has its original three fields.
+PrimitiveCharacterCore and PrimitiveParityCore isolate the finite
+conductor/Gauss/parity identities. The old CharacterCorrections and
+PrimitiveParity modules retain their complete public declaration sets
+and byte-identical real-axis proof bodies as compatibility wrappers.
+Neither wrapper, RealPrimeCorrection nor ResolventRealReceiver is in
+the GDMRHCP root's target-local import closure. No old work request
+was modified or reissued.
+Explicitly named source bridges:
+ cpCharacterZeroSum_hasSum (actual centered multiplicity series)
+ cpResolvent_eq_directionalResolvent (literal original R transport).
+The provider's correctionBound consumes this equality. Primitive
+unit evaluation is shared rather than duplicated. The review also
+made the complex Gauss normalization cast, exceptional-prime
+support, finite-sum LSeries convergence, and majorant sum explicit.
+Completion transport is proved separately for both character branches.
+
+Static readback: 16 target-local modules, 3707 source lines, all
+registered in the opt-in Lake library. All expected local module
+paths were read. 17 source-level #print axioms requests at the root.
+A lexical inspection after removing comments and string literals
+found no sorry/admit/sorryAx tokens or axiom declarations in these
+16 modules. This is NOT a Lean parser, elaborator or transitive
+axiom check, and excludes external dependency declarations.
+The historical witness and input definitions were byte-compared
+against the previous literal extraction; unchanged.
+Legacy real-axis proof bodies were compared byte-for-byte; unchanged.
+No Lean, Lake or CI execution or submission was performed, by user
+instruction. No native state was inspected. No new CX, AX promotion,
+kernel pass, certification or workflow-pin adoption. The remaining
+verification risk is elaboration/kernel correctness of the prepared
+sources and their actual transitive dependency axiom readout.
+The B-Tier derivation and active mathematical WX count are unchanged.
+
 Remaining WX endpoints: 0
 A-Tierability ready
