@@ -193,3 +193,21 @@ prime-power and exceptional-prime corrections, is still unformalized.
 Literal FULL_AHVR and universal Dedekind RH dependency integration
 remain incomplete. Preserve the r3 verified source and all historical
 receipts; r6 is an unverified source cut. No provider pin changed.
+
+NATIVE WORK CHECK r6 — operator-supplied diagnostic receipt
+--------------------------------------------------------
+Request: zeta7-gdmrh-comparison-20261212-e01-r6
+Scheduler publication: 80cedbd81c31e3d04174ba96007972d7a6d3866f.
+Worker: leaner-e-01; run 48931316618 attempt 1.
+Source: 50583f6fd0ba95c67168d5a1da49627f8e9c5fd2.
+Target: +ZETA7_GDMRH_CONDITIONAL.main:leanArts.
+FINISHED, exit_code=1, phase=build, 2026-12-12T04:34:15.554468+00:00.
+One source error reported: GaussDirection.lean:66:34, omega has
+no usable numerical constraints in the proof of q != 1.
+r7 supplies the explicit consequence 2 <= q from hp.two_le.
+No theorem statements or premises changed. CenteredComparison
+and the current root axiom audit were not reached in r6.
+The prior r3 intermediate receiver evidence is preserved.
+r5 is operator-reported PASS; its exact axiom readout remains pending.
+M2c exact analytic correction derivation remains outstanding.
+No new CX, certification, or proof promotion.

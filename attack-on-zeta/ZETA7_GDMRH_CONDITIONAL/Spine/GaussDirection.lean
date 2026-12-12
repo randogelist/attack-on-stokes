@@ -63,6 +63,7 @@ theorem kingsGauss_inversion {q : ℕ} [NeZero q] [Fact q.Prime]
   have hc : c ≠ 0 := by
     dsimp [c]
     apply sub_ne_zero.mpr
+    have hq2 : 2 ≤ q := hp.two_le
     exact_mod_cast (show q ≠ 1 by omega)
   have hphi : (q.totient : ℂ) = c := by
     dsimp [c]
