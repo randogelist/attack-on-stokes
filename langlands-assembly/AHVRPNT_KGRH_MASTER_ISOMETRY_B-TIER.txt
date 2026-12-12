@@ -1,0 +1,1747 @@
+AHVRPNT_KGRH_MASTER_ISOMETRY_B-TIER.txt
+======================================================================
+TARGET: AHVRPNT_KGRH_MASTER_ISOMETRY
+SCOPE: Generalized KGRH / AHVRPNT / arithmetic and zero-spectral isometries
+MODE: B-Tier | DATE: 2026-12-12 | BRANCH: none (standalone local dossier)
+SOURCE: Discussion §§1–93, consolidated; §§94–96 direct minor-arc proof
+        and exact conductor cutoff added in B-Tier revision 2; §§97–100
+        completed reflection and solenoidal extension in revision 3;
+        revision 4 adds §§102–106: primewise independence, fiberwise
+        natural boundary, universal θ-invariance and phase coding.
+
+STATUS CONTRACT
+  AX = reusable exact on-paper identity; no Lean verification implied.
+  BX = derived on paper under the dependencies explicitly specified below;
+       awaits formal verification, including formalization of dependencies.
+  CX = explicitly admitted conjectural input; not an established theorem.
+  WX = tracked unresolved endpoint or verification requirement.
+  LIT = standard literature input used as such, not independently proved
+        or certified in this dossier. LIT availability in Lean is unknown.
+
+This TXT preserves the canonical KGRH definition and the merged master
+isometry. Conditional results are not unconditional results. A BX depending
+on a CX is conditional on that CX. No local or remote Lean execution, no
+kernel check, no repository mutation, no branch change, no publication.
+The provider pin, patch notes and remote CI contract were not inspected;
+this is a conversation-derived local dossier, not a synchronized repository
+state or a claim that the pinned workflow has been executed. External web
+verification of the literature was unavailable. No claim of novelty.
+
+SIGNIFICANCE: !! denotes a substantial structural identity in this project,
+not a claim of field novelty or of formal verification.
+
+======================================================================
+0. NOTATION, CANONICAL DEFINITIONS, INPUT REGISTER
+======================================================================
+
+  e(x) = exp(2π i x).
+  T = R/Z with normalized Haar measure dθ.
+  k >= 1, Q_k(x) = x^(3k-1)(x-1), d = 3k.
+  Q denotes a nonconstant polynomial in Z[X] unless otherwise specified.
+  L >= 1, φ = Euler totient, Λ = von Mangoldt function.
+  Ω = {s in C : Re s > 1/2}; D = {w in C : |w| < 1}.
+  Hilbert products in the analytic formulas are linear in the first entry.
+  G_M = (Z/MZ)^×; G = Zhat^×, both with normalized Haar measure.
+  Characters modulo M are extended by zero off the units; χ* is the
+  inducing primitive character. κ_χ = 0 or 1 according to χ(-1)=(-1)^κ_χ.
+  P⁺(h) = greatest prime factor of |h|, with P⁺(±1)=1.
+  All prime sums run over positive rational primes.
+
+Canonical generalized receivers (initially Re s > 1):
+
+  F_{θ,Q,L}(s) = φ(L) Σ_{p≡1 (mod L)} e(θQ(p)) / p^s.
+  Z_{θ,Q,L}(s) = exp(F_{θ,Q,L}(s)).
+  D_{θ,Q,L}(s) = -Z'_{θ,Q,L}(s)/Z_{θ,Q,L}(s)
+               = φ(L) Σ_{p≡1 (mod L)} log(p)e(θQ(p))/p^s.
+  A_{θ,Q,L}(X) = φ(L) Σ_{p≤X, p≡1 (mod L)} log(p)e(θQ(p)).
+  R_{θ,Q}(L) = lim_{σ↓1} (σ-1)D_{θ,Q,L}(σ), when it exists.
+
+KGRH-S(θ,Q,L): Z has a holomorphic zero-free continuation to Ω.
+KGRH-W(θ,Q,L): R_{θ,Q}(L)=0.
+Canonical KGRH specialization: θ = ζ(2k+1), Q = Q_k.
+Factorial/cofinal KGRH means the specified property on a divisibility-cofinal
+family of moduli; j! with arbitrarily large j is sufficient. When a result
+requires all L, that quantifier is stated explicitly.
+
+LITERATURE REGISTER (not a Lean availability register)
+  LIT01: Fixed-modulus PNT in reduced arithmetic progressions; Chebyshev
+         upper bound. In particular θ(X;M,r) ~ X/φ(M).
+  LIT02: Equidistribution of irrational polynomial phases along primes:
+         for nonconstant integer Q and irrational θ, the log-prime weighted
+         sum of e(θQ(p)) on each fixed reduced progression is o(X).
+         Classical polynomial prime exponential sum theorem (Vinogradov/Hua
+         type). The exact uniform growing-denominator refinement is NOT
+         included in LIT02. The needed prime-denominator estimate is now
+         derived independently in BX25; the cutoff is BX26.
+  LIT03: Weil's additive character sum bound over F_q for a nonconstant
+         polynomial of degree d<q: the complete sum has modulus <= (d-1)√q.
+  LIT04: Dirichlet L Euler products, primitive completions, functional
+         equations, order-one Hadamard factorization, zero counting,
+         and the standard GRH uniform estimate
+         ψ(X,χ)=δ_χ X+O(√X log²(2MX)) for chars modulo M.
+         The latter estimate uses CX01; the other listed facts do not.
+  LIT05: Standard Fourier/Mellin/complex analysis: orthogonality,
+         Borel–Cantelli, Frostman's lemma, submean/Cauchy inequalities,
+         Parseval, Mellin–Plancherel, Montel, Laguerre orthogonality and
+         completeness, nonnegative-coefficient Karamata Tauberian theorem.
+  LIT06: Cyclotomic factorization of Dedekind zeta into Dirichlet L's;
+         nonprincipal Dirichlet L's are entire. Universal Dedekind RH
+         implies Dirichlet GRH via this factorization.
+  LIT07: Elementary probability, Borel–Cantelli and Kolmogorov zero-one
+         law; the maximal and fourth-moment estimates are derived in
+         BX31/BX32 and the Paley–Zygmund bound follows from Cauchy–Schwarz.
+
+CX REGISTER
+  CX01 — DIRICHLET_GRH: Every nontrivial zero of every primitive Dirichlet
+         L-function (including ζ) has real part 1/2.
+         Sufficient standing input: universal Dedekind RH (LIT06).
+         Used for rational continuation, zero-spectral realization, and
+         the GRH cutoff. No GRH assumption is needed for prime isometries.
+  CX02 — AHVRPNT: The project's admitted prime-to-zero reconstruction,
+         in the form recalled in discussion §25, for each primitive χ.
+         s_X(t)=1/2+1/√log X+it, δ_χ=1 for the trivial primitive character
+         and 0 otherwise. Put
+           P_{χ,X}(s)=Σ_{n≤X}Λ(n)χ(n)n^(-s)-δ_χ∫_1^X u^(-s)du,
+           B_χ(s)=δ_χ/s + (1/2)log(q_χ/π)
+                  +(1/2)ψ_gamma((s+κ_χ)/2),
+           ψ_gamma=Γ'/Γ.
+         For real f in C_c(R), assume
+           lim_X (1/π) ∫ f(t) Re[B_χ(s_X(t))-P_{χ,X}(s_X(t))]dt
+                = Σ_γ m_χ(γ) f(γ).
+         Here γ are critical-line zero ordinates under CX01.
+         Role: identifies the zero measures with prime-side reconstruction.
+         The zero-measure algebra below can instead start directly from
+         the zeros under CX01 and does not require CX02 for that purpose.
+         The precise existing repository formulation has not been checked.
+
+No hypothesis of odd-zeta irrationality, strong KGRH, linear spectral
+cancellation, or a scalar KGRH functional equation is silently admitted.
+
+======================================================================
+1. AX REGISTER — EXACT REUSABLE IDENTITIES
+======================================================================
+
+AX01  KGRH_LOG_DERIVATIVE_AND_MELLIN
+  D=-Z'/Z=-F'. For Re s>1, partial summation gives
+    D(s)=s∫_1^∞ A(x)x^(-s-1)dx.
+  If A(x)=O(x^b), the same integral is holomorphic on Re s>b and
+    |D(σ+it)| <= C|σ+it|/(σ-b).
+  Proof: absolute convergence, integration by parts of the step function A,
+  uniform convergence on compact subsets. Hence the holomorphic abscissa
+  is at most the arithmetic growth exponent; no converse is asserted.
+
+AX02  KGRH_SPECTRAL_INJECTIVITY
+  Index I={(k,h,p): k>=1, h∈Z\{0}, p prime, p>P⁺(h)}.
+  ω(k,h,p)=h p^(3k-1)(p-1).
+  Inverse from a frequency ω in the image:
+    p=P⁺(ω), k=(v_p(|ω|)+1)/3, h=ω/[p^(3k-1)(p-1)].
+  Proof: p divides neither h nor p-1 and exceeds all their prime factors.
+  Therefore distinct indices in I have distinct integer frequencies and
+    ∫_T e(θ[ω(i)-ω(j)])dθ=δ_ij.
+  Finite-prime deletion p<=P⁺(h) changes a receiver only by an entire sum.
+
+AX03  PRIME_CHARACTER_DECOMPOSITION
+  For f:G_M→C extended by zero, set
+    fhat(χ)=φ(M)^(-1)Σ_{r∈G_M} f(r) conj(χ(r)).
+    V_f(s)=Σ_n Λ(n)f(n)n^(-s), P_f(s)=Σ_p log(p)f(p)p^(-s).
+  Exact on Re s>1:
+    V_f=-Σ_χ fhat(χ)L'/L(s,χ),
+    P_f=V_f-H_f,
+    H_f=Σ_p Σ_{m>=2} f(p^m)log(p)p^(-ms).
+  H_f is holomorphic on Ω, with bound for σ>1/2:
+    |H_f(s)| <= ||f||∞ Σ_p log(p)p^(-2σ)/(1-p^(-σ)).
+  Character Parseval: Σ_χ |fhat(χ)|²=φ(M)^(-1)Σ_{r∈G_M}|f(r)|².
+  Proof: finite Fourier inversion, Euler product differentiation, and
+  absolute convergence of the prime-power tail on Ω.
+
+AX04  KGRH_PROFINITE_COVARIANCE
+  v_{L,a}(x)=φ(L) 1_{x≡a mod L}, x∈G, gcd(a,L)=1.
+  For N=lcm(L,M),
+    <v_{L,a},v_{M,c}> = C((L,a),(M,c))
+      = φ(L)φ(M)/φ(N) · 1_{a≡c mod gcd(L,M)}.
+  Hence every finite matrix [C] is positive semidefinite.
+  Proof: CRT and Haar mass 1/φ(N) of each reduced residue class.
+
+AX05  KGRH_CAYLEY_AND_LAGUERRE_GENERATORS
+  s(w)=1/2+(1+w)/(1-w), s(0)=3/2, s(-1/3)=1,
+    Re s(w)-1/2=(1-|w|²)/|1-w|².
+  Σ_{n>=0} L_n^(α)(x) w^n
+    =(1-w)^(-α-1) exp[-xw/(1-w)], |w|<1.
+  L_n^(-1)(x)=-(x/n)L_{n-1}^(1)(x) for n>=1.
+  These classical polynomial identities supply the coefficient formulas.
+
+======================================================================
+2. BX REGISTER — GENERALIZED ARITHMETIC KGRH
+======================================================================
+
+BX01  KGRH_GENERALIZED_IRRATIONALITY_EQUIVALENCE  (!!)
+  Dependencies: AX01, LIT01, LIT02. CX: none.
+
+  For θ=a/b reduced, M=lcm(b,L),
+    R_{a/b,Q}(L) = φ(L)/φ(M) Σ_{r∈G_M, r≡1 mod L} e(aQ(r)/b).
+  If b|L, then R=e(aQ(1)/b)≠0; for Q_k, R=1.
+  For irrational θ, R=0.
+  In particular, |R|<=1 and
+    θ irrational  ⇔  ∀j>=1, R_{θ,Q}(j!)=0
+                  ⇔  R_{θ,Q}(j!)=0 for arbitrarily large j.
+
+  Proof: rational phases are periodic modulo b. Separate primes into
+  reduced residue classes modulo M; finitely many exceptional primes do
+  not contribute to the main term. LIT01 gives A(X)/X→the displayed
+  residue. LIT02 gives A(X)/X→0 in the irrational case. If A(X)/X→R,
+  AX01 and δ∫_1^∞ x^(-1-δ)dx=1 give δD(1+δ)→R by splitting at a
+  fixed large X; the bounded initial interval contributes o(1). The
+  denominator of any rational θ divides every sufficiently large j!.
+
+BX02  KGRH_LOGARITHMIC_CONTINUATION_EQUIVALENCE
+  Dependencies: AX01, BX01, LIT05. CX: none.
+    KGRH-S ⇔ D extends holomorphically to Ω
+           ⇔ F extends holomorphically to Ω.
+  Proof: Ω simply connected, so a zero-free Z has a holomorphic logarithm
+  normalized to F in Re s>1. A holomorphic D has a normalized primitive
+  -F; exponentiation recovers a zero-free Z. Identity theorem applies.
+  Even a holomorphic extension of D through s=1 forces R=0. Thus strong
+  KGRH along a cofinal factorial family implies irrationality. This is
+  only a sufficient condition; weak KGRH is strictly weaker (BX05).
+
+BX03  KGRH_RATIONAL_CHARACTER_FACTORIZATION
+  Dependencies: AX03, BX01, LIT04. CX01 for Ω continuation only.
+  θ=a/b, M=lcm(b,L), f(r)=φ(L)1_{r≡1 mod L}e(aQ(r)/b).
+  Write c_χ=fhat(χ); c_1=R and Σ_χ|c_χ|²=φ(L).
+  On Re s>1,
+    Z_{a/b,Q,L}(s)=exp(H(s)) Π_{χ mod M} L(s,χ)^(c_χ),
+    D_{a/b,Q,L}(s)=-Σ_χ c_χ L'/L(s,χ)+J(s),
+  with H,J holomorphic on Ω, including the finitely many exceptional
+  prime terms. Powers on Re s>1 use the Euler-product logarithms.
+  Proof: subtract the m>=2 log Euler-product terms from the prime series;
+  the residual prime-power sums converge absolutely on Ω. Differentiate.
+  Under CX01, remove the principal pole; no other Dirichlet L zeros or
+  poles lie in Ω (finite Euler factors have zeros on Re s=0). Taking
+  holomorphic logs gives
+    Z(s)=(s-1)^(-R) exp(G(s)), G∈O(Ω), initially Re s>1.
+  R=0: zero-free extension; R=1: simple pole; R=-1: simple zero;
+  R noninteger: branch point. Only these integer cases are possible as
+  |R|<=1. Thus D-R/(s-1)∈O(Ω) under CX01.
+
+BX04  METRIC_KGRH_AND_QUANTITATIVE_CANCELLATION  (!!)
+  Dependencies: AX01, BX02, LIT05. CX: none.
+  For Lebesgue-a.e. θ, simultaneously for all nonconstant Q∈Z[X], all L,
+  all ε>0,
+    A_{θ,Q,L}(X)=O_{θ,Q,L,ε}(X^(1/2+ε)), and KGRH-S holds.
+  Proof: degree d gives frequency multiplicity at most d, so for any
+  interval I, ∫|φ(L)Σ_{p∈I,p≡1 mod L}log(p)e(θQ(p))|²dθ
+  <=dφ(L)²Σ_{p∈I}log²p. Decompose any initial segment of [1,2^j] into
+  at most j+1 dyadic intervals. Cauchy–Schwarz and summation over all
+  dyadic intervals at each level yield
+    ∫ max_{Y<=2^j}|A(Y)|²dθ <<_{Q,L} 2^j (1+j)^4.
+  Chebyshev and Borel–Cantelli at threshold 2^{j(1/2+ε)} give the growth
+  bound. Intersect over ε=1/m and the countably many Q,L. AX01 extends D
+  to every half-plane Re s>1/2+ε; the continuations agree, giving BX02.
+
+BX05  KGRH_MEASURE_CATEGORY_DUALITY  (!!)
+  Dependencies: BX01, BX04, LIT05. CX: none.
+  For every fixed Q,L, the set of strong KGRH parameters has full measure
+  in T but is meagre. Strong KGRH fails on a residual subset of T.
+  Proof: for a prime q∤L and a∈{1,...,q-1}, the residue is
+    (q-1)^(-1)Σ_{r∈F_q^×} e(aQ(r)/q) ≠ 0.
+  Indeed an integer polynomial of degree <=q-1 expressing this sum in
+  powers of a primitive q-th root would have to be a multiple of
+  Φ_q=1+...+X^(q-1) if the sum vanished. Its coefficient sum q-1 is not
+  divisible by q. Thus D is unbounded on approach to 1 at a dense set
+  of rationals. For n>=1, the open set
+    U_n=⋃_{1<σ<1+1/n}{θ:|D_{θ,Q,L}(σ)|>n}
+  contains this dense set (continuity in θ follows by absolute convergence).
+  Baire gives a residual intersection, where D is unbounded near 1.
+  This is incompatible with strong KGRH, even for irrational parameters.
+
+BX06  KGRH_DIMENSIONAL_EXCEPTION_BOUND
+  Dependencies: AX01, BX02, BX04 proof, LIT05. CX: none.
+  For d=deg Q and 1/2<b<1, put E(b)={θ: no holomorphic zero-free
+  continuation to Re s>b}. Then
+    dim_H E(b) <= 1-(2b-1)/d.
+  Proof: for an α-Frostman measure μ on T, a trigonometric polynomial
+  T_N of degree at most N obeys
+    ∫|T_N|²dμ <<_μ N^(1-α)∫|T_N|²dθ.
+  Take a smooth reproducing convolution kernel for these frequencies
+  with uniformly bounded L1 norm and decay N(1+N dist(x,0))^-2.
+  Cauchy–Schwarz for convolution and the Frostman bound on dyadic
+  distance shells give sup_y ∫|K_N(x-y)|dμ(x)<<N^(1-α), proving the estimate.
+  Apply to each dyadic interval of primes up to X, frequencies O_Q(X^d).
+  The maximal second moment is O(X^{1+d(1-α)}log^4 X). If
+    α>1-(2b-1)/d,
+  Borel–Cantelli gives A(X)=O(X^b) μ-a.e. The Borel set of failure of
+  this growth bound contains E(b); Frostman's lemma bounds its dimension.
+  For Q_k: dim_H E(1/2+ε)<=1-2ε/(3k), 0<ε<1/2.
+
+BX07  POLYNOMIAL_KGRH_ALGEBRAIC_INDEPENDENCE
+  Dependencies: BX01, BX02, BX04. CX: none for the equivalence.
+  For θ⃗∈R^r and any fixed nonconstant integer Q,
+    trdeg_Q Q(θ⃗)=r
+    ⇔ ∀P∈Q[X_1,...,X_r]\Q, ∀j>=1, R_{P(θ⃗),Q}(j!)=0.
+  Proof: a nonconstant P taking a rational value creates a nonzero
+  rational polynomial relation; any polynomial relation gives a value 0.
+  Strong KGRH for all such polynomial evaluations implies this criterion.
+  It also holds for a.e. θ⃗ in its strong form: ∇P≠0 off a null algebraic
+  set; local changes of variables show P pulls back null sets to null
+  sets. Intersect over countably many P,Q,L. Specializing to odd-zeta
+  tuples is conditional, not a proof of their algebraic independence.
+
+======================================================================
+3. BX REGISTER — PRIME ISOMETRIES AND COVARIANCE GAMMA FACTOR
+======================================================================
+
+BX08  KGRH_CRITICAL_COVARIANCE_AND_GAMMA_KERNEL  (!!)
+  Dependencies: AX02, AX04, LIT01, LIT05. CX: none.
+  For α>0, Re z>0, s_ε(z)=1/2+εz, define the L²(T) receiver
+    D^{α}_{k,h;L,a}(θ,s)=φ(L)Σ_{p≡a mod L,p>P⁺(h)}
+                         χ_0(p)(log p)^α p^(-s)e(θhQ_k(p)),
+  where χ_0(p)=1 on the reduced progression (thus redundant).
+  For β>0 and Re w>0,
+    lim_{ε↓0} ε^(α+β)<D^α_{k,h;L,a}(s_ε(z)),D^β_{j,b;M,c}(s_ε(w))>
+      = δ_kj δ_hb C((L,a),(M,c)) Γ(α+β)/(z+conj(w))^(α+β).
+  Exact prelimit covariance is the corresponding prime sum on the
+  intersection of the progressions with p>P⁺(h), multiplied by φ(L)φ(M).
+  Proof: AX02 reduces the integral to equal indices. The spectral measures
+    Σ_{p≡a mod L} p^(-1) δ_{ε log p}  →  φ(L)^(-1) dt/t
+  vaguely on (0,∞): integrate by parts using LIT01 on intervals
+  [exp(A/ε),exp(B/ε)], yielding log(B/A)/φ(L). For log p in [y,2y],
+  y>=log 2, the sum of 1/p is uniformly bounded by Chebyshev and partial
+  summation. Geometric shells give uniformly vanishing endpoint tails
+  for the test t^(α+β)exp[-(z+conj(w))t]. The gamma integral evaluates it.
+  CRT gives C; finite exclusions do not affect the limit.
+
+  For h=1, Q_k strictly increasing, exact covariance of the unweighted
+  F's is φ(L)φ(M)Σ_{p≡1 mod lcm(L,M)}p^(-s-conj(w)), and
+    ||F_{·,Q_k,L}(σ)||² ~ φ(L) log[1/(2σ-1)],
+    ||D_{·,Q_k,L}(σ)||² ~ φ(L)/(2σ-1)²  (σ↓1/2).
+  Here F,D mean their L² Fourier extensions, not an assertion of pointwise
+  continuation for every parameter. For F use the prime Mertens asymptotic
+  from LIT01 and partial summation; the D asymptotic is the gamma case.
+
+BX09  KGRH_CONTINUOUS_MASTER_ISOMETRY  (!!)
+  Dependencies: AX02, BX08, LIT01, LIT05. CX: none.
+  H∞=ℓ²({k>=1}×{h≠0}) ⊗ L²(G) ⊗ L²(R_+,dt/t).
+  Character basis (primitive Dirichlet chars indexed once) and Mellin give
+    H∞ ≅ ⊕_{k,h,χ} L²(R,dτ).
+  For finitely supported character/degree/harmonic families f with
+  continuous compactly supported radial components, set
+    (A_ε f)(θ)=Σ_{k,h,χ}Σ_{p>P⁺(h)}
+      χ(p) f_{k,h,χ}(ε log p) e(θhQ_k(p))/√p.
+  Then
+    lim_{ε↓0}<A_ε f,A_ε g> = <f,g>_{H∞}.
+  Proof: AX02 eliminates cross degree/harmonic/prime terms. Remaining
+  character products are periodic on a fixed common modulus (finitely
+  many conductors); apply BX08 spectral-measure convergence residuewise.
+  Haar orthogonality eliminates unequal chars. Finite bad primes vanish.
+  Gamma test vectors t^αe^(-zt) follow by the endpoint bounds in BX08.
+  This is a quadratic-form limit on a dense test space. For a genuine
+  bounded-operator SOT limit on all H∞, use BX10 instead.
+
+BX10  AHVRPNT_KGRH_UNIVERSAL_MASTER_ISOMETRY  (!!)
+  Dependencies: AX02, BX08, LIT01. CX: none for the prime operator.
+  Let M_n=n!, Δ_n=2^(-n), u=log t. Define finite subspace V_n⊂H∞:
+    k<=n, 1<=|h|<=n, residue-step functions modulo M_n, u supported on
+    [-n,n) and constant on dyadic cells I_{n,j} of length Δ_n.
+  The spaces are nested and dense in union; projections P_n→I strongly.
+  For cell C=(k,h,r,j), choose ε_n<=e^(-2n) so that simultaneously
+    W_C=Σ_{p>P⁺(h), p≡r mod M_n, log(ε_n log p)∈I_{n,j}} 1/p,
+    |φ(M_n)W_C/Δ_n-1|<=2^(-n).
+  Existence: finitely many cells at fixed n; BX08 convergence on every
+  cell, whose limiting mass is Δ_n/φ(M_n)>0. No growing-modulus PNT is
+  needed because ε_n is chosen after M_n and the mesh are fixed.
+  Define B_n using the prime Fourier sum with P_n f evaluated at the
+  residue and log radial coordinates of each prime in the cells and
+  weights 1/√p, frequency ω(k,h,p). In the normalized cell basis e_C,
+    B_n^*B_n e_C = [φ(M_n)W_C/Δ_n]e_C; B_n=0 on V_n^⊥.
+  Thus
+    ||B_n^*B_n-P_n||_op<=2^(-n),
+    B_n^*B_n -> I_H∞ (SOT).
+  Proof: e_C has constant value √(φ(M_n)/Δ_n) on its cell. AX02 makes
+  different cell images orthogonal, so the claimed Gram matrix is exact.
+  Strong convergence follows by triangle inequality and P_n→I.
+
+  Exact normalization variant: send e_C to the normalized image
+    Ψ_C(θ)=W_C^(-1/2)Σ_{p in C}p^(-1/2)e(θω(k,h,p)).
+  Then A_n^*A_n=P_n exactly. Both formulations are valid.
+
+BX11  KGRH_FINITE_GRID_AND_ASYMMETRIC_LIMIT
+  Dependencies: AX02, BX10. CX: none.
+  Let Ω_n be the finite frequency support of B_n. Pick prime ℓ_n with
+  ℓ_n>2 max_{ω∈Ω_n}|ω|. Set S_n f=ℓ_n^(-1/2)(B_nf(a/ℓ_n))_{a=0}^{ℓ_n-1}.
+  Then S_n^*S_n=B_n^*B_n exactly, by finite character orthogonality.
+  All contributing primes obey p>=exp(e^n), because ε_n<=e^(-2n)
+  and log(ε_n log p)>=-n. Hence min |ω|→∞. Uniform boundedness of B_n
+  and the Fourier tail estimate imply
+    B_n^* -> 0 (SOT), B_n -> 0 (WOT), B_n B_n^* -> 0 (SOT),
+    B_n^*B_n -> I (SOT).
+  No strong convergence B_n→0 is possible on nonzero vectors.
+
+  Evaluation functional E_{n,θ}:f↦(B_n f)(θ) on H∞ satisfies
+    ∫_T ||E_{n,θ}||² dθ = Tr(B_n^*B_n) ~ dim V_n
+                           = 4 n³ 2^n φ(n!).
+  Proof: squared norm is the sum of squared values on a finite ON basis;
+  integrate. Therefore sup_θ||E_{n,θ}|| grows at least as √dim V_n.
+  The master isometry is not a uniform pointwise-evaluation bound.
+
+BX12  KGRH_MELLIN_CAYLEY_GAMMA_HIERARCHY  (!!)
+  Dependencies: BX08, BX09, LIT05. CX: none.
+  On L²(R_+,dt/t), M f(τ)=(2π)^(-1/2)∫ f(t)t^(-iτ)dt/t is unitary.
+  For f_{α,z}(t)=t^αe^(-zt), α>0, Re z>0,
+    M f_{α,z}(τ)=Γ(α-iτ)/[√(2π) z^(α-iτ)].
+  Mellin–Plancherel gives
+    (1/2π)∫_R Γ(α-iτ)Γ(β+iτ)
+        /[z^(α-iτ)conj(w)^(β+iτ)] dτ
+        = Γ(α+β)/(z+conj(w))^(α+β).
+  Spectral density ρ_α(τ)=|Γ(α+iτ)|²/(2π), with
+    ρ_{1/2}=1/(2cosh πτ), ρ_1=τ/(2sinh πτ) (continuous at 0).
+  These follow from the standard gamma reflection and recurrence formulas.
+
+  Renormalized α=0 vector g_z(t)=e^(-zt)-e^(-t) belongs to L²(dt/t).
+  Frullani (or differentiation and normalization at z=1) gives
+    <g_z,g_w>=log[(z+1)(conj(w)+1)/(2(z+conj(w)))].
+  Cayley ξ=(z-1)/(z+1), η=(w-1)/(w+1) yields -log(1-ξ conj(η)).
+  The mixed derivative in z,conj(w) equals (z+conj(w))^-2.
+  Normalized kernel K_α=(z+conj(w))^-2α transforms to the disk kernel
+    (1-ξ conj(η))^-2α = Σ_{n>=0} Γ(n+2α)/(Γ(2α)Γ(n+1)) (ξ conj(η))^n
+  after multiplying by the appropriate nonvanishing Cayley factors.
+  Specifically, K_α(z(ξ),z(η))=2^-2α(1-ξ)^2α(1-conj(η))^2α times
+  the disk kernel. Cases: renormalized α=0 Dirichlet space (vanishing
+  constant), α=1/2 Hardy, α=1 Bergman, α>1 weighted Bergman.
+
+  Inversion: K_α(1/z,1/w)=z^2α conj(w)^2α K_α(z,w), using the holomorphic
+  log branch on the right half-plane. The weighted composition
+    J_α f(z)=z^(-2α)f(1/z)
+  is unitary and J_α²=I. Verify on kernel sections via the kernel identity;
+  their span is dense. Under the Cayley unitary this is f(ξ)↦f(-ξ),
+  with both even and odd eigenspaces nonzero, so spec(J_α)={-1,1}.
+  This is a kernel reflection, NOT a scalar KGRH functional equation.
+
+BX13  KGRH_LAGUERRE_ISOMETRY_AND_RADIUS_EQUIVALENCE  (!!)
+  Dependencies: AX02, AX05, BX02, BX08, LIT05. CX: none.
+  Orthonormal radial basis on L²(dt/t):
+    ℓ_n(t)=2t e^(-t)L_n^(1)(2t)/√(n+1), n>=0.
+  Substitute x=2t: orthonormality and completeness follow from the
+  Laguerre weight x e^(-x)dx. Hence H∞ ≅ ℓ²(k,h,χ,n).
+  Arithmetic realization of each basis vector:
+    U_{k,h,χ,n}^ε(θ)=Σ_{p>P⁺(h)} χ(p)ℓ_n(ε log p)
+                         e(θhQ_k(p))/√p.
+  Its finite Gram matrices tend to the identity by BX09 and the radial
+  endpoint estimates. This is the discrete Laguerre form of the isometry.
+
+  Deterministic Taylor coefficients of D:
+    (1-w)^(-2)D_{θ,Q,L}(s(w))=Σ_{n>=0} a_n(θ,Q,L)w^n,
+    a_n=φ(L)Σ_{p≡1 mod L}log(p)p^(-3/2)
+                       L_n^(1)(2 log p)e(θQ(p)).
+  AX05 proves equality initially on a small disk by absolute convergence
+  (or coefficient extraction); each fixed coefficient converges absolutely.
+  Cauchy–Hadamard and BX02 imply
+    KGRH-S ⇔ limsup_n |a_n|^(1/n)<=1
+           ⇔ ∀ε>0, Σ_n e^(-2εn)|a_n|²<∞.
+  All θ have limsup<=3, since Re s(w)>1 on |w|<1/3. Metric bound <=1
+  follows from BX04. Baire-generically it equals 3: a larger Taylor disk
+  would make D bounded near s=1, contrary to BX05.
+
+  Under CX01 only, rational pole extraction via BX03 gives
+    a_n(a/b,Q,L)= (R/2)[1+3(-3)^n]+b_n,
+    limsup |b_n|^(1/n)<=1, hence lim_n a_n/(-3)^n=3R/2.
+  Proof: (1-w)^(-2)/(s(w)-1)=2/[(1-w)(1+3w)].
+  If b|L and Q=Q_k, the limit is 3/2.
+
+  Unconditionally, the Abel identity is
+    lim_{r↑1}(1-r)Σ_{n>=0}a_n(-r/3)^n = 3R/2,
+  because s(-r/3)-1=(1-r)/[2(1+r/3)], and BX01 applies. Thus vanishing
+  along cofinal factorial moduli is equivalent to irrationality; imposing
+  limsup |a_n|^(1/n)<3 along such moduli is sufficient, but not necessary.
+
+  Energy estimate: frequency multiplicity and Chebyshev bound give
+    ∫_T |(1-w)^(-2)D(s(w))|²dθ <<_{Q,L} (1-|w|²)^(-2).
+  Indeed Σ_p log²p/p^(2σ)<< (2σ-1)^(-2) for σ>1/2. Disk Parseval
+  and r²=1-1/N imply Σ_{n<=N}||a_n||²_2=O(N²). Dyadic summation yields
+    ∀δ>0, ∫_T Σ_n |a_n|²/(n+1)^(2+δ)dθ<∞.
+
+======================================================================
+4. BX REGISTER — AHVRPNT ZERO-SPECTRAL REALIZATION
+======================================================================
+
+BX14  AHVRPNT_KGRH_MASTER_TRANSFER / INVERSE_SPECTRAL_ISOMETRY
+  Dependencies: AX03, BX03, LIT01, LIT04. CX01; CX02 for AHVRPNT recovery.
+  For primitive χ of conductor q_χ define the entire completed function
+    Ξ_χ(s)=[s(s-1)]^δ_χ (q_χ/π)^((s+κ_χ)/2)
+                         Γ((s+κ_χ)/2)L(s,χ).
+  Multiplicative constants are irrelevant. The trivial primitive character
+  is included with its two pole-removing factors. Let
+    b_χ(s)=δ_χ(1/s+1/(s-1))+(1/2)log(q_χ/π)
+                  +(1/2)ψ_gamma((s+κ_χ)/2),
+    μ_χ=Σ_γ m_χ(γ)δ_γ, ρ_χ=1/2+iγ under CX01.
+  Then Ξ'/Ξ=b_χ+L'/L. For fixed s_*=2,
+    R_χ(s)=b_χ(s)-b_χ(s_*)
+          -∫[1/(s-1/2-iγ)-1/(s_*-1/2-iγ)]dμ_χ(γ)
+          = -L'/L(s,χ)+L'/L(s_*,χ).
+  Proof: subtract the two logarithmic derivatives in the order-one
+  Hadamard product. The difference sum converges absolutely locally
+  away from the zero set by the standard zero count; apparent poles
+  in the displayed difference identity are handled by meromorphic
+  continuation. Under CX02 the μ_χ are supplied by AHVRPNT.
+
+  For fixed σ>1, define prime extraction
+    E_p[R]=(p^σ/log p) lim_{T→∞}(1/2T)∫_{-T}^T R(σ+it)p^(it)dt.
+  Then E_p[R_χ]=χ(p), by absolutely convergent Dirichlet series and
+  orthogonality of distinct log n frequencies. The subtracted constant
+  does not contribute for p>1.
+  For characters modulo M and p∤M,
+    E_p[Σ_χ c_χ R_{χ*}]=Σ_χ c_χ χ(p).
+  Fixed-modulus PNT and finite character Parseval give
+    lim_{X→∞} (1/X)Σ_{p≤X,p∤M} log p |E_p[Σ_χ c_χ R_{χ*}]|²
+       = Σ_χ |c_χ|².
+  In the rational KGRH specialization this equals φ(L).
+
+  Equivalently, on H_M=L²(G_M), the prime operator
+    (P_{M,X}f)_p=√(log p/X) f(p), p≤X, p∤M,
+  satisfies P_{M,X}^*P_{M,X}→I in operator norm for fixed M: its Gram
+  matrix in the normalized residue basis is diagonal with entries
+  φ(M)θ(X;M,r)/X→1. Character transform is unitary.
+
+  AHVRPNT completion of BX10 uses the exact residue extraction
+    1_{p≡r mod M}=(1/φ(M))Σ_χ conj(χ(r))E_p[R_{χ*}], p∤M.
+  Thus its cells have a zero-spectral realization, but the isometry
+  itself does not depend on either CX.
+
+  Completed receiver for arbitrary f:G_M→C:
+    P_f(s)-fhat(1)/(s-1)
+      = Σ_χ fhat(χ)[B_{χ*}(s)-Ξ'_{χ*}/Ξ_{χ*}(s)]+E_f(s),
+  E_f holomorphic on Ω (prime-power and finite Euler corrections).
+  Under CX01, the distributional limit of
+    (1/π)Re[Ξ'_χ/Ξ_χ(1/2+ε+it)]
+  is μ_χ as ε↓0. Indeed the real part is the Poisson sum
+  Σ_γ m_χ(γ)ε/[ε²+(t-γ)²]. This follows from the functional equation
+  and Hadamard difference formula (see BX15); compactly supported
+  tests and zero counting control the distant tail. Therefore the
+  complex linear boundary measure is Σ_χ fhat(χ)μ_{χ*}. Take the real
+  part characterwise BEFORE multiplying by complex coefficients.
+
+BX15  AHVRPNT_CAYLEY_HERGLOTZ_TOEPLITZ_IDENTITY  (!!)
+  Dependencies: AX05, BX14, LIT04. CX01; CX02 for prime reconstruction.
+  Define λ_γ=(iγ+1)/(iγ-1), |λ_γ|=1, and the finite positive measure
+    ν_χ=2Σ_γ m_χ(γ)/(1+γ²) δ_{λ_γ}.
+  Put m_{χ,n}=∫ λ^n dν_χ for all integer n. Then
+    Ξ'_χ/Ξ_χ(s(w))-Ξ'_χ/Ξ_χ(3/2)
+      = ∫ λw/(1-λw) dν_χ = Σ_{n>=1} m_{χ,n}w^n.
+  Proof: use Hadamard subtraction and the exact single-zero identity
+    1/(s(w)-ρ)-1/(3/2-ρ)
+      = [2/(1+γ²)] λ_γ w/(1-λ_γ w).
+  The series and integral converge normally for |w|<1.
+  Herglotz transform H_χ(w)=∫(1+λw)/(1-λw)dν_χ satisfies
+    Re H_χ(w)=∫(1-|w|²)/|1-λw|² dν_χ >= 0.
+  For a nonzero ν it is strictly positive. Toeplitz matrix
+    T_{χ,N}=[m_{χ,j-i}]_{i,j=0}^N >= 0
+  because a* T a=∫|Σ_{j=0}^N a_j λ^j|² dν_χ.
+  No positivity of arbitrary complex linear combinations is asserted.
+
+  Mass identity:
+    m_{χ,0}=2 Re Ξ'_χ/Ξ_χ(3/2)=log q_χ+O(1), uniformly in χ.
+  Proof: the completed functional equation has the form
+  Ξ_χ(s)=ε_χ conj(Ξ_χ(1-conj(s))), |ε_χ|=1. Hence Re Ξ'/Ξ=0 at any
+  nonzero point on the critical line. Subtract the logarithmic derivative
+  there from that at s=3/2 via Hadamard. The real parts of the line
+  terms are zero, leaving Σ_γ 1/(1+γ²). The same subtraction at any
+  s off the line proves the Poisson sum in BX14. At 3/2 the gamma and
+  L'/L terms are uniformly bounded apart from (1/2)log q_χ. Trivial
+  completion contributes only O(1). This proves the claimed mass.
+
+BX16  AHVRPNT_CONDUCTOR_HAAR_AND_ZERO_SPECTRAL_ISOMETRY  (!!)
+  Dependencies: BX15. CX01; CX02 for AHVRPNT realization.
+  For n>=1, the conductor log cancels in the logarithmic-derivative
+  difference at s(w) and s(0). For |w|<=1/4, Re s(w)>=11/10, so the
+  remaining gamma, Euler-product, and pole-removal terms are uniformly
+  bounded. Cauchy gives |m_{χ,n}|<=C4^n and by positivity of the original
+  measure |m_{χ,-n}|=|m_{χ,n}|. Therefore, for q_χ→∞,
+    ν_χ/log q_χ → Haar_T in weak-* topology,
+    ||T_{χ,N}/log q_χ-I||_op << 4^N/log q_χ.
+  Proof: masses converge to 1; each fixed nonzero Fourier moment tends
+  to zero. Laurent polynomials are dense in C(T). For the norm bound,
+  use the absolute row sums of the Toeplitz difference and a geometric sum.
+  With N(q)=floor(log log q/(2 log 4)), q sufficiently large, define
+    (Z_χ a)(γ)=√[2m_χ(γ)/((1+γ²)log q_χ)] Σ_{n=0}^{N(q_χ)} a_n λ_γ^n.
+  The resulting Gram satisfies
+    ||Z_χ^*Z_χ-P_{N(q_χ)}||_op << (log q_χ)^(-1/2),
+    Z_χ^*Z_χ -> I_{ℓ²(N_0)} (SOT).
+  Here P_N is the coordinate projection n=0,...,N.
+
+BX17  AHVRPNT_KGRH_ZERO_MASTER_ISOMETRY  (!!)
+  Dependencies: BX03, BX16, LIT03. CX01; CX02 for AHVRPNT realization.
+  Fix k,L; let q be prime, q∤L, q>d, θ_q=a_q/q, a_q≠0 mod q.
+  Write χ=ξψ with ξ mod L, ψ mod q. Put
+    d_ψ=(q-1)^(-1)Σ_{r∈F_q^×} e(θ_q Q_k(r))conj(ψ(r)),
+    c_{ξψ}=d_ψ.
+  CRT and Q_k(1)=0 give the rational KGRH coefficients c_{ξψ}; also
+    Σ_ψ|d_ψ|²=1, Σ_ψ d_ψ=1, |d_1|=O_k(q^(-1/2)).
+  First two identities are character Parseval and inversion at 1;
+  the third is LIT03 (subtract the r=0 summand).
+  Define the positive measure
+    η_q=(φ(L)log q)^(-1)Σ_{ξ,ψ≠1}|d_ψ|² ν_{(ξψ)*}.
+  Nonprincipal ψ has primitive conductor q, so retained primitive
+  conductors are q·cond(ξ*) with cond(ξ*)|L. BX16 uniformly implies
+    η_q → Haar_T (weak-*),
+    ||[∫λ^(j-i)dη_q]_{i,j=0}^N-I||_op
+      <<_{k,L} 4^N/log q + 1/q.
+  Indeed total retained coefficient-square mass divided by φ(L) is
+  1-|d_1|²=1-O_k(1/q); log(cond(ξ*)q)/log q=1+O_L(1/log q).
+  The Toeplitz estimate follows by the same row-sum argument as BX16.
+  With P_N(λ)=Σ_{n=0}^N b_n λ^n, for fixed N,
+    [2/(φ(L)log q)]Σ_{ξ,ψ≠1}|d_ψ|²Σ_γ
+      m_{(ξψ)*}(γ)/(1+γ²) · |P_N(λ_γ)|² → Σ_n|b_n|².
+  Equivalently define K_{a,q,N} by the displayed weighted evaluations in
+  the orthogonal direct sum of the zero-ordinate ℓ² spaces, with domain
+  projection to coordinates n<=N. For N=N(q) from BX16,
+    K_q^*K_q -> I_{ℓ²(N_0)} (SOT), uniformly in a_q≠0 mod q.
+
+  Tensor isometry: with B_n from BX10 and K_q above,
+    (B_n⊗K_q)^*(B_n⊗K_q) -> I_{H∞⊗ℓ²(N_0)} (SOT)
+  as n,q independently tend to infinity. Proof on simple tensors, then
+  density and uniform boundedness of the Gram operators.
+  This is an isometry of positive quadratic spectral energy, not linear
+  phase cancellation or the deterministic scalar KGRH assertion.
+
+======================================================================
+5. BX REGISTER — LINEAR ZERO MOMENTS AND DETERMINISTIC CRITERIA
+======================================================================
+
+BX18  AHVRPNT_KGRH_LINEAR_MOMENT_RECONSTRUCTION
+  Dependencies: BX14, BX15, BX17 arithmetic coefficients. CX01 for zeros;
+  CX02 for AHVRPNT reconstruction. Arithmetic identities independent of CX.
+  Use q,a_q,ξ,ψ,d_ψ as in BX17. Define the complex measure and moments
+    N_q=Σ_{ξ,ψ} d_ψ ν_{(ξψ)*}, M_{q,n}=∫ λ^n dN_q.
+  This differs from η_q: it has complex linear weights, NOT |d_ψ|².
+  Define W_q(s)=-Σ_{ξ,ψ}d_ψ L'/L(s,(ξψ)*).
+  For Re s>1, with C_L(p,m)=Σ_{ξ mod L} ξ*(p)^m,
+    W_q(s)=Σ_{p,m>=1} C_L(p,m) U_q(p,m) log(p)p^(-ms),
+    U_q(p,m)=e(θ_q Q_k(p^m)) if p≠q, and d_1 if p=q.
+  Proof: primitive ξ*ψ* has coprime component conductors; for p≠q use
+  character inversion on F_q^×. At p=q every nonprincipal ψ* vanishes,
+  while the principal primitive character has value 1.
+  |C_L U_q|<=φ(L). For p∤L, C_L(p,m)=φ(L)1_{p^m≡1 mod L}.
+  Thus W_q-D_{θ_q,Q_k,L}=H_q with H_q holomorphic and uniformly bounded
+  on compact subsets of Ω. Higher prime powers are uniformly absolutely
+  convergent there; finite p|L terms are bounded; the exceptional first
+  prime p=q contributes at most 2φ(L)log(q)q^(-Re s).
+
+  Define A_{q,κ}=Σ_{ξ,ψ : κ_{(ξψ)*}=κ} d_ψ. Character inversion at 1,-1:
+    A_{q,κ}=φ(L)/2 [1+(-1)^κ 1_{L|2}e(θ_q Q_k(-1))].
+  Put G_q(s)=d_1(1/s+1/(s-1))
+                  +(1/2)Σ_{κ=0}^1 A_{q,κ}ψ_gamma((s+κ)/2).
+  Then the conductor terms cancel exactly in the difference
+    C_q(w)=Σ_{n>=1} M_{q,n}w^n
+          = ∫ λw/(1-λw) dN_q
+          = G_q(s(w))-G_q(s_0)-W_q(s(w))+W_q(s_0), s_0=3/2.
+  The formula holds meromorphically as a decomposition and holomorphically
+  on D for the combined expression under CX01. In particular the apparent
+  principal pole at s=1 cancels; G_q alone need not be holomorphic on Ω.
+
+  Mass and moment bounds:
+    M_{q,0}=φ(L)log q+O_{k,L}(1),
+    |M_{q,n}|<<_{k,L}4^|n| for n≠0,
+    ||N_q||_TV<<_L √q log q.
+  For the mass use BX15 with characterwise real parts. The log-conductor
+  contribution is φ(L)(1-d_1)log q+Σ_ξ log cond(ξ*). The remaining
+  sums are O_L(1): Σ d_ψ times the Euler logarithmic derivative is W_q,
+  whose series coefficients are uniformly bounded by φ(L)Λ(n); the
+  characterwise conjugate sum is bounded by the same argument using
+  e(θ_q Q_k((p^m)^(-1) mod q)) for p≠q, and d_1 at p=q. The analogous
+  parity coefficients for gamma terms are bounded using evaluation at
+  ±1. The pole-removal coefficient is d_1. This also proves a uniform
+  bound on the positive-moment generating function on |w|<=1/4, and
+  on the negative-moment generating function using characterwise
+  conjugates, giving Cauchy's 4^|n| bound. In particular M_{q,-n} need
+  not equal conj(M_{q,n}) because the weights d_ψ can be complex.
+  Total variation follows from Σ_ψ|d_ψ|<=√(q-1) and the mass bound for
+  each ν_χ. Hence
+    ∀Laurent polynomials P: (φ(L)log q)^(-1)∫ P dN_q → ∫ P dHaar_T.
+  This is moment convergence only; no weak-* convergence of the normalized
+  complex measures is claimed in the absence of uniform variation bounds.
+
+BX19  AHVRPNT_KGRH_QUANTITATIVE_MOMENT_TRANSFER  (!!)
+  Dependencies: AX05, BX18. CX01 only for the zero interpretation.
+  Fix any real θ. Choose primes q→∞ with q∤L, q>d and a_q not divisible
+  by q, satisfying |θ_q-θ|<=1/q, θ_q=a_q/q. For integral θ, use an
+  adjacent numerator instead of the inadmissible exact integer.
+  Define W_θ by replacing U_q(p,m) in BX18 with e(θQ_k(p^m)). Define
+  A_{θ,κ} by the same parity formula with θ_q replaced by θ and
+    G_θ(s)=(1/2)Σ_κ A_{θ,κ}ψ_gamma((s+κ)/2).
+  G_θ is holomorphic on Ω, and W_θ-D_{θ,Q_k,L} has a holomorphic
+  extension there by the uniform prime-power and finite-prime corrections.
+  The limiting germ at w=0 is
+    C_θ(w)=G_θ(s(w))-G_θ(s_0)-W_θ(s(w))+W_θ(s_0)
+          =Σ_{n>=1}M_{θ,n}w^n, initially |w|<1/3.
+  For 0<r<1/3, put σ_r=1/2+(1-r)/(1+r), η_r=(σ_r-1)/d>0.
+  Then
+    sup_{|w|<=r}|C_q(w)-C_θ(w)|<<_{k,L,r} q^(-η_r)log q,
+    |M_{q,n}-M_{θ,n}|<<_{k,L,r} r^(-n)q^(-η_r)log q.
+  Proof: |e(θ_q Q_k(n))-e(θ Q_k(n))|<<_k min(1,n^d/q).
+  Split the absolutely convergent W difference at Y=q^(1/d): using
+  Λ(n)<=log n and σ>=σ_r, the two tails are bounded by O(Y^(1-σ_r)
+  log Y). The exceptional p=q error and d_1=O(q^-1/2) are smaller.
+  The gamma parity differences are O_{k,L,r}(q^-1). Subtract at s_0;
+  Cauchy yields the coefficient bound. Consequently for any
+    0<c<η_r/log(1/r),
+    max_{1<=n<=floor(c log q)}|M_{q,n}-M_{θ,n}|→0.
+  This controls O(log q) moments, not the complete moment sequence
+  uniformly in n. In particular fixed-n limits exist independently
+  of the choice of approximating numerators within the stated bound.
+
+BX20  AHVRPNT_KGRH_LINEAR_MOMENT_EQUIVALENCE_AND_ENERGY_LAW  (!!)
+  Dependencies: AX05, BX02, BX08, BX19, LIT05.
+  CX: none for the limiting arithmetic coefficients; CX01 and CX02
+      for their interpretation as limiting AHVRPNT zero moments.
+
+  Arithmetic expansion (n>=1, g_{θ,n}=[w^n]G_θ(s(w))):
+    M_{θ,n}=g_{θ,n}-Σ_{p,m>=1} C_L(p,m) log(p)p^(-3m/2)
+                      L_n^(-1)(2m log p)e(θ Q_k(p^m))
+           =g_{θ,n}+(2/n)Σ_{p,m>=1} m C_L(p,m)(log p)² p^(-3m/2)
+                      L_{n-1}^(1)(2m log p)e(θ Q_k(p^m)).
+  This is AX05 applied to W_θ near w=0; each fixed n is absolutely
+  convergent by polynomial growth in log(p^m).
+  Exact Gram of the arithmetic parts:
+    ∫_T (M_{θ,n}-g_{θ,n})conj(M_{θ,j}-g_{θ,j})dθ
+      = Σ_{p,m>=1} |C_L(p,m)|²(log p)² p^(-3m)
+                   L_n^(-1)(2m log p)L_j^(-1)(2m log p).
+  Proof: Q_k is strictly increasing on integers >=2; unique factorization
+  gives injectivity on distinct prime powers p^m. Fourier orthogonality
+  therefore yields the sum without cross terms.
+
+  Deterministic equivalence:
+    KGRH-S ⇔ C_θ holomorphic on D
+           ⇔ limsup_n |M_{θ,n}|^(1/n)<=1
+           ⇔ ∀ε>0, Σ_{n>=1}e^(-2εn)|M_{θ,n}|²<∞.
+  Proof: the gamma correction and W_θ-D are holomorphic on Ω; the
+  Cayley map is a biholomorphism D→Ω. Apply BX02 and Cauchy–Hadamard.
+  This equivalence does not assume convergence of the full N_q measures.
+
+  SHARP AVERAGED ENERGY LAW. Put E_n=∫_T |M_{θ,n}|²dθ. Then
+    Σ_{n<=N}E_n ~ (3/4)φ(L)N²,
+    Σ_{1<=n<=N} E_n/n² ~ (3/2)φ(L)log N.
+  Proof: in L²(T) the W_θ(s) series exists and is holomorphic for σ>1/2,
+  by the same injectivity of prime-power frequencies. Its m=1, p∤L
+  part is the original D, with squared norm asymptotic
+  φ(L)/(2σ-1)² by BX08. The higher prime-power squared norm is bounded
+  by φ(L)²Σ_{p,m>=2} (log p)²/p^m<∞, and the finitely many remaining
+  first-prime terms are uniformly bounded. All these assertions are
+  about the L²(θ) extensions; they do not assert pointwise continuation.
+  The gamma correction has uniformly bounded radial H² norm: its
+  modulus is O_{k,L}(1+log^+(1/|1-w|)) on D, by the digamma bound
+  in Re argument>=1/4. The radial squared integral is bounded, e.g.
+  from the Taylor series of log(1-w). The constants at s_0 are bounded.
+  Put w=re^{it}, σ=Re s(w). Disk Parseval and the preceding estimates
+  give by dominated convergence and Cauchy–Schwarz for the cross terms
+    lim_{r↑1}(1-r²)²Σ_{n>=1}r^(2n) E_n
+       = φ(L)/4 ∫_0^{2π}|1-e^{it}|^4 dt/(2π) = (3/2)φ(L).
+  Indeed for t≠0, σ↓1/2, and the normalized variance is bounded by
+  a constant times |1-re^{it}|^4; use BX08 and the global Chebyshev
+  bound. Nonnegative-coefficient Karamata with index 2 yields the first
+  partial-sum asymptotic; partial summation yields the second.
+
+  Critical averaged Sobolev threshold:
+    Σ_{n>=1} E_n/(1+n²)^s <∞ ⇔ s>1.
+  For s>1 use dyadic blocks and the O(N²) bound. At s=1 the preceding
+  logarithmic asymptotic diverges, and for s<1 terms are larger up to
+  a constant. Thus the formal Fourier distribution with positive modes
+  M_{θ,n} belongs to L²_θ H^{-s} exactly when s>1. This is an averaged
+  assertion; it does not prove a.e. divergence at s=1 or deterministic
+  odd-zeta estimates. For exceptional θ the coefficients need not even
+  define a distribution; the positive membership statement is in the
+  indicated averaged Hilbert space.
+
+BX21  AHVRPNT_KGRH_FINITE_CONDUCTOR_AND_ABEL_EQUIVALENCE  (!!)
+  Dependencies: BX01, BX19, BX20. CX01 for finite zero moments; CX02
+  for reconstruction. The limiting arithmetic versions use no CX.
+  Choose N_q=floor(log q/(60 k log 4)), for large q. Taking r=1/4 in
+  BX19 gives η_r=1/(30k) and
+    max_{1<=n<=N_q}|M_{q,n}-M_{θ,n}|<<_{k,L}q^(-1/(60k))log q.
+  Consequently for fixed 0<r<1,
+    lim_q Σ_{n=1}^{N_q}r^(2n)|M_{q,n}|²=Σ_{n>=1}r^(2n)|M_{θ,n}|²
+  in [0,∞]. Proof: the norm of the weighted difference on the first
+  N_q coordinates tends to 0; the limiting partial squared norm grows
+  to the full extended norm. Thus KGRH-S is equivalent to finiteness of
+  the limsup on the left for every r in (0,1).
+
+  Abel limit: set r_q=1-1/√N_q and
+    J_q(θ,k,L)=(1-r_q)Σ_{n=1}^{N_q} M_{q,n}(-r_q/3)^n.
+  Then lim_q J_q=-(8/3)R_{θ,Q_k}(L).
+  Proof: the coefficient bound |M_{θ,n}|<<_{k,L}(n+1)3^n follows
+  from Cauchy's estimate with radius (1-1/(n+1))/3 and the bound
+  Σ_n Λ(n)n^(-σ)=O(1/(σ-1)) as σ↓1 (LIT01). The gamma correction is
+  bounded on these circles; the W series has this absolute bound.
+  The weighted tail after N_q is bounded by a polynomial in N_q times
+  exp(-√N_q), tending to 0. BX19 handles the difference of the retained
+  coefficients, and s(-r/3)-1=(1-r)/[2(1+r/3)] gives the constant -8/3
+  from the germ C_θ=-D plus functions bounded near s=1 and BX01.
+  It follows that
+    θ irrational ⇔ ∀j>=1, lim_q J_q(θ,k,j!)=0.
+  Arbitrarily large j suffice. For θ=ζ(2k+1), this is exactly an
+  irrationality-equivalent condition, not an unconditional vanishing result.
+
+  Order-of-limits obstruction:
+    lim_q lim_{r↑1}(1-r) C_q(-r/3)=0,
+    lim_{r↑1} lim_q (1-r) C_q(-r/3)=-(8/3)R_{θ,Q_k}(L).
+  First equality: C_q is holomorphic at -1/3 under CX01; in fact
+  rational pole cancellation at s=1 already suffices without GRH.
+  Second equality: BX19 for fixed r<1, then BX01. Hence equality of
+  the two iterated limits is itself equivalent to R=0, not automatic.
+
+======================================================================
+6. BX REGISTER — LOG-CONDUCTOR TRANSITION AND ARITHMETIC GAMMA
+======================================================================
+
+BX22  AHVRPNT_KGRH_CONDUCTOR_TRANSITION  (!!)
+  Dependencies: AX01, AX03, BX01, BX17. CX01 for the GRH cutoff only.
+  Keep q,θ_q as in BX19 and let A_q=A_{θ_q,Q_k,L}, d=3k. Define
+    B_q(u)=q^(-u) A_q(q^u), u>0.
+  (i) Unconditional bounds and early limit:
+    sup_q ||B_q||_∞ <<_L 1,
+    limsup_q |B_q(u)|<=1 for every u>0,
+    B_q(u)→R_{θ,Q_k}(L) for 0<u<1/d.
+  Proof: use the unphased log-prime sum and LIT01. On p<=q^u,
+  |e(θ_qQ_k(p))-e(θQ_k(p))|<<q^(du-1), so the normalized sums differ
+  by o(1) if u<1/d; the fixed-phase normalized sum tends to R by BX01.
+  (ii) Under CX01,
+    A_q(X)=d_1 X+O_{k,L}(√(qX)log²(2LqX)),
+    B_q(u)=O_k(q^-1/2)+O_{k,L}(q^((1-u)/2)(1+u)²log²q),
+    B_q(u)→0 for u>1.
+  Proof: apply the character PNT estimate LIT04, removing prime powers
+  (an O(√X log²(2X)) contribution per character) and the exceptional
+  prime q. By Parseval the coefficient ℓ¹ norm is at most φ(L)√(q-1).
+  Use Weil's bound on d_1 and normalize. This proves the cutoff at 1.
+  Under CX01, every weak-* accumulation point B in L∞(0,∞) satisfies
+    ||B||∞<=1, B=R on (0,1/d), B=0 on (1,∞), a.e.
+  Existence along subsequences follows from boundedness and separability
+  of the L1 predual. The pointwise bounds and dominated convergence
+  against L1 tests give the stated restrictions. No claim is made about
+  the intermediate interval [1/d,1] from this GRH argument alone.
+  BX25–26 below now resolve the cutoff on the full open range u>1/d.
+
+  For τ>0, δ_q=τ/log q, the exact Mellin scaling is
+    δ_q D_{θ_q,Q_k,L}(1+δ_q)
+       = (1+δ_q) τ∫_0^∞ B_q(u)e^(-τu)du.
+  Proof: AX01, substitute x=q^u. Under CX01 the subsequential limit is
+    T_B(τ)=τ∫_0^1 B(u)e^(-τu)du.
+  The extension T_B(z)=z∫_0^1 B(u)e^(-zu)du is entire, of exponential
+  type at most 1 (polynomial prefactor allowed). It satisfies
+    T_B(0)=0, |T_B(z)|<=|z|exp(max(0,-Re z)),
+    |T_B(τ)-R|<=(1+|R|)e^(-τ/d), τ>0.
+  Proof of last inequality: subtract R τ∫_0^∞ e^(-τu)du=R; the
+  integrand difference vanishes on (0,1/d), and B extended by zero has
+  |B-R|<=1+|R|. In particular T_B(τ)→R as τ→+∞.
+
+BX23  AHVRPNT_KGRH_FIXED_SCALE_SPECTRAL_GAP  (!!)
+  Dependencies: BX01, BX18, BX22. CX01 for zero-moment representation;
+  CX02 for AHVRPNT reconstruction. Arithmetic gap uses no CX.
+  With δ_q=τ/log q set
+    w_q=(2δ_q-1)/(2δ_q+3), s(w_q)=1+δ_q,
+    N_q=ceil(log q/log 3),
+    T_q(θ,k,L;τ)=-δ_q Σ_{n=1}^{N_q} M_{q,n} w_q^n.
+  From BX18 and uniform bounds on H_q=W_q-D, G_q-d_1/(s-1)
+  near s=1, and W_q(s_0),
+    -δ_q C_q(w_q)=δ_q D_{θ_q,Q_k,L}(1+δ_q)+O_{k,L}(δ_q+q^-1/2).
+  The total variation bound in BX18 yields |M_{q,n}|<<_L √q log q,
+  so for large q with |w_q|<=1/3,
+    δ_q |Σ_{n>N_q}M_{q,n}w_q^n|=O_{L,τ}(q^-1/2).
+  Thus T_q differs from δ_q D_{θ_q,Q_k,L}(1+δ_q) by o(1).
+
+  For the arithmetic expression, the following inequality is unconditional
+  and does not require the GRH cutoff of BX22:
+    limsup_q |δ_q D_{θ_q,Q_k,L}(1+δ_q)-R|
+                       <= (1+|R|) exp(-τ/d).
+  Proof: use the exact Mellin scaling in BX22, subtract the constant R,
+  and split at u=1/d. On (0,1/d) dominated convergence applies to B_q-R.
+  On (1/d,∞), boundedness and limsup_q |B_q(u)|<=1 give the exponential
+  upper bound by the reverse Fatou inequality (dominating integrable
+  function). This argument does not assume any global limit of B_q.
+  Under CX01 the identical bound therefore holds for T_q.
+
+  Pick τ_k=d log 4=3k log 4. Then
+    θ irrational => limsup_q |T_q(θ,k,L;τ_k)|<=1/4, for each fixed L;
+    θ rational with denominator dividing L =>
+                    liminf_q Re T_q(θ,k,L;τ_k)>=1/2.
+  Thus the two regimes are separated by the threshold 3/8:
+    θ irrational ⇔ ∀j>=1,
+         limsup_q |T_q(θ,k,j!;3k log 4)|<3/8.
+  The quantifier may equivalently use arbitrarily large j. For rational
+  θ, BX01 gives R=1 once its denominator divides L, forcing failure.
+  For irrational θ it gives R=0 for every L. Replacing T_q throughout
+  by its corresponding arithmetic Mellin expression removes CX01/CX02.
+  This reduces the target to O(log q) linear zero moments at one fixed
+  scale. It is not a finite certificate at any single conductor.
+
+BX24  KGRH_CRITICAL_BOUNDARY_LAYER_AND_ARITHMETIC_GAMMA_TRANSFER  (!!)
+  Dependencies: BX01, LIT01, LIT02; standard gamma integral. CX: none.
+  Let d=3k, Y_q=q^(1/d), β_q=q(θ_q-θ). Along any subsequence with
+  β_q→β (|β|<=1), for fixed v∈R,
+    B_q(1/d+v/log q) → R_{θ,Q_k}(L) F_{d,β}(v),
+    F_{d,β}(v)=e^(-v)∫_0^{e^v} e(β t^d)dt.
+  Proof: for p<=Y_q e^v, the rescaled polynomial obeys
+    (θ_q-θ)Q_k(Y_q t)→βt^d uniformly on bounded t-intervals.
+  The signed complex measures (φ(L)/Y_q)Σ_{p≡1 mod L}log(p)
+  e(θQ_k(p))δ_{p/Y_q} converge weakly on each compact interval to
+  R dt, by the fixed-phase partial sum asymptotic BX01. Their variations
+  on compact intervals are uniformly bounded by the unphased PNT bound.
+  Integrating against the uniformly convergent continuous phase and
+  normalizing by e^v proves the claim (the limiting measure has no
+  endpoint atoms, and partial summation supplies the interval endpoints).
+  No uniform growing-denominator prime estimate is needed for this layer.
+
+  Differential identity:
+    F'_{d,β}(v)+F_{d,β}(v)=e(β e^(dv)).
+  If β=0 then F=1. For β≠0 and d>1,
+    F(-∞)=1, F(+∞)=0,
+    lim_{v→∞} e^v F_{d,β}(v)= Γ(1/d)e^{i sgn(β)π/(2d)}
+                                /[d(2π|β|)^(1/d)].
+  Proof: derivative of upper endpoint; for v→-∞ continuity at t=0.
+  At +∞ use t^d=x and the standard oscillatory gamma integral
+    ∫_0^∞ x^(a-1) exp(i b x)dx
+       = Γ(a)|b|^(-a) exp(i sgn(b)πa/2), 0<Re a<1, b∈R\{0}.
+  Its convergence follows by integration by parts on the tail, and
+  its value by exponential damping and the gamma integral, followed
+  by removal of damping (uniform tail bound). Take a=1/d, b=2πβ.
+
+  Mellin transition, for β≠0 and 0<Re z<1:
+    ∫_R e^(zv) F_{d,β}(v)dv
+      = Γ(z/d)e^{i sgn(β)π z/(2d)} / [d(1-z)(2π|β|)^(z/d)].
+  Proof: x=e^v turns the left side into
+    ∫_0^∞ x^(z-2) I(x)dx, I(x)=∫_0^x e(βt^d)dt.
+  I(x)=O(x) at 0 and O(1) at infinity, so this integral is absolutely
+  convergent. Integration by parts kills the boundary terms in the
+  stated strip and gives (1/(1-z))∫_0^∞ x^(z-1)e(βx^d)dx.
+  Substitute t=x^d and apply the oscillatory gamma identity with
+  a=z/d. This proves the claimed exact multiplier.
+
+  Two distinct gamma sectors (do NOT identify them without a new proof):
+    Hilbert covariance gamma: Γ(α-iτ)             [BX12]
+    Arithmetic transition gamma: Γ(z/(3k))       [BX24]
+  The second has the displayed additional phase, scale and (1-z)^-1
+  factors; β=0 is excluded from that Mellin formula. Neither gamma
+  sector by itself is a completed scalar KGRH functional equation.
+
+BX25  KGRH_UNIFORM_PRIME_MINOR_ARC_BOUND  (!!)
+  Dependencies: elementary finite Fourier orthogonality, Cauchy–Schwarz,
+  polynomial differences, divisor bounds, and the convolution identities
+  for the Möbius and von Mangoldt functions. CX: none.
+  This is a direct proof of the prime-denominator case needed by WX01;
+  it makes no claim to a uniform composite-denominator theorem.
+
+  THEOREM. Fix an integer d>=2 and 0<δ<d/2. Let X>=2, let q>d be
+  prime with X^δ<=q<=X^(d-δ), and gcd(a,q)=1. For every real polynomial
+  P(x) of degree d with leading coefficient a/q, there is c=c(d,δ)>0
+  such that
+    |Σ_{n<=X} Λ(n)e(P(n))| <<_{d,δ} X^(1-c).
+  The estimate is uniform in a and every lower coefficient of P.
+
+  (a) Rational linear-sum and multiplicity bounds.
+  For positive integers H,R and q∤b, the geometric-series estimate gives
+    |Σ_{v∈J}e(buv/q)| <= min(H,1/(2||bu/q||)),
+  for every integer interval J of length <=H. Here ||x|| is distance to
+  the nearest integer, and the bound is H if q|u. Since b permutes the
+  residues modulo q,
+    Σ_{1<=u<=R} min(H,1/(2||bu/q||))
+      << (R/q+1)(H+q log(2q)).
+  Proof: split the u-range into blocks of length q. A complete block
+  has the residue-zero term H and nonzero terms bounded by q/(2r),
+  with at most two terms for each 1<=r<=q/2. The incomplete block is
+  bounded by the same nonnegative full-block sum.
+  For each fixed r>=1 and ε>0, the number τ_r(v) of ordered positive
+  r-factorizations of v is O_{r,ε}(v^ε). Indeed
+    τ_r(v)=Π_{p^j||v} binom(j+r-1,r-1).
+  The binomial is at most r^j and grows only polynomially in j for
+  fixed r. For large primes p it is at most p^(εj); for the finitely
+  many smaller primes the ratios to p^(εj) have finite suprema. Their
+  product is a constant. For signed factorizations include a factor
+  <=2^r. Below the exponent in this divisor estimate can be made
+  arbitrarily small, so a product bound R<=(MN)^d costs (MN)^ε.
+
+  (b) Two-variable weighted Weyl estimate.
+  Let I,J be consecutive integer intervals of lengths M,N, and
+    S=Σ_{m∈I,n∈J} u_m v_n e(P(mn)), |u_m|,|v_n|<=1.
+  Write Δ_h f(x)=f(x+h)-f(x) for additive differences of the phase.
+  For d differences in m and d-1 in n,
+    Δ_h^(m)Δ_j^(n)P(mn)
+      = [a(d!)²/q] (Π_{i=1}^d h_i)(Π_{l=1}^{d-1} j_l)n + C_{h,j}.
+  This is an exact polynomial identity: d m-differences kill every
+  lower-degree monomial, leaving (a/q)d!(Πh)n^d; the subsequent
+  d-1 n-differences leave a linear polynomial with slope as displayed.
+
+  Full differencing inequality, including boundary treatment:
+  Translate I,J to intervals of lengths M,N in cyclic groups of orders
+  4M,4N. Let F=e(P(mn)) on I×J and 0 elsewhere (use actual translated
+  integer coordinates inside P), and extend u,v by zero. Write D_h F
+  for the multiplicative difference F(x+h)conj(F(x)). Define B_{r,s}
+  to be the normalized average of D_h1^m ... D_hr^m D_j1^n ... D_js^n F
+  over both base coordinates and all r+s shifts. For r,s>=1 it is a
+  nonnegative real number, by averaging the final difference first.
+  Cauchy–Schwarz in n, then in (m,m'), gives
+    |E_{m,n} u_m v_n F(m,n)|^4 <= B_{1,1}.
+  Explicitly, first square and remove v; expand the squared m-average,
+  then use Cauchy–Schwarz to remove u_m conj(u_m'). The remaining
+  expression is E_{m,m'} |E_n F(m,n)conj(F(m',n))|², i.e. B_{1,1}.
+  Also B_{r,s}²<=B_{r+1,s} by applying Cauchy–Schwarz to the average
+  over all variables other than the m base, then expanding the square
+  of the m-average into a new m-difference. Similarly
+  B_{r,s}²<=B_{r,s+1}. Iteration to r=d, s=d-1 yields
+    |S/(MN)|^(2^(2d-1)) <<_d B_{d,d-1}.
+  The implicit constant accounts for padding by a factor 4 in each
+  coordinate. A nonzero summand requires every vertex of the difference
+  box to lie in I×J. Therefore each shift is represented uniquely by
+  an integer of absolute value <M or <N, respectively. All edges agree
+  with those integer differences (the cyclic modulus exceeds twice the
+  interval length). For fixed shifts the admissible base coordinates
+  form the intersections of the corresponding translated intervals,
+  hence a product of integer intervals. On this set the phase is the
+  ordinary polynomial difference above, with no wrap-around. Terms with
+  any zero shift have total normalized size O_d(1/M+1/N). For nonzero
+  shifts, fix all shifts and the m base, then sum the linear phase over
+  the admissible n interval using (a). Averaging over m costs at most
+  a constant. Put R=M^d N^(d-1); each nonzero absolute shift product is
+  <=R and occurs O_{d,ε}((MN)^ε) times by (a). Thus
+    |S/(MN)|^(2^(2d-1))
+      <<_{d,ε} 1/M+1/N
+        + (MN)^ε/(RN) · (R/q+1)(N+q log(2q))
+      <<_{d,ε} 1/M+1/N + (MN)^ε [1/q + log(2q)/N
+                                 + 1/R + q log(2q)/(MN)^d].
+  The rational linear estimate is applicable since q>d and q∤a, so
+  q∤a(d!)². No lower-coefficient restrictions occur.
+
+  (c) One-variable Weyl estimate.
+  If q∤m, the polynomial in n, P(mn), has leading coefficient am^d/q.
+  The same padded cyclic-group differencing argument, now starting
+  with |E F|²=E D_h F and applying d-1 differences in total, leaves a
+  linear phase with slope (am^d d!/q)Π_{i=1}^{d-1} h_i. The zero-shift
+  contribution is O_d(1/H); the product range is H^(d-1). Applying (a)
+  with H and R=H^(d-1) gives
+    |H^(-1)Σ_{n<=H}e(P(mn))|^(2^(d-1))
+      <<_{d,ε} 1/H + H^ε [1/q + log(2q)/H + 1/H^(d-1)
+                                  + q log(2q)/H^d].
+  As in (b), the admissible base set is an interval. This proof applies
+  to all integer H>=1 and arbitrary lower coefficients of P.
+
+  (d) Vaughan decomposition and Type I.
+  Use Dirichlet convolution *, the constant function 1, the convolution
+  identity ε_1, and μ*1=ε_1, log=1*Λ. Subscripts <=U and >U indicate
+  restrictions on the integer argument. The exact identity is
+    Λ=Λ_{<=V} + μ_{<=U}*log - μ_{<=U}*1*Λ_{<=V}
+                        +(μ_{>U}*1)*Λ_{>V}.
+  Proof: split Λ=μ*log at U, substitute log=1*Λ in the part with μ_{>U},
+  split Λ at V, and use μ_{>U}*1=ε_1-μ_{<=U}*1 on Λ_{<=V}.
+  Take η=δ/(10d), U=V=floor(X^η), c_0=η/2^(2d). The restricted first
+  term contributes O(X^η log X). In the next two terms m<=UV<=X^(2η)
+  and q>m for large X. The coefficient from μ_{<=U}*Λ_{<=V} is bounded
+  by Σ_{l|m}Λ(l)=log m. For every partial inner sum H<=X/m, either
+  H<=X^(1-η)/m, which is trivial at size (X/m)X^-η, or
+  H>X^(1-η)/m>=X^(1-3η). In the latter range q/H^d<=X^(-δ+3dη).
+  The other terms inside the bound in (c) are O_{d,δ}(X^-η log X),
+  as is q log(2q)/H^d. Take ε=η/4, and absorb log(2q)=O_d(log X)
+  into X^(η/4). The right side in (c) is O_{d,δ}(X^(-η/2)).
+  Hence uniformly in m and H,
+    |Σ_{n<=H}e(P(mn))| <<_{d,δ} (X/m)X^-c_0.
+  Partial summation handles the log n in μ_{<=U}*log at cost O(log X).
+  Summing the m-weights, using Σ_{m<=X}1/m=O(log X), bounds the two
+  Type-I terms by O_{d,δ}(X^(1-c_0)(log(2X))²).
+
+  (e) Type II, including the hyperbolic boundary.
+  The last Vaughan term has coefficients
+    A_m=Σ_{l|m,l>U} μ(l), B_n=Λ(n)1_{n>V}.
+  Thus A_m=0 for m<=U, |A_m|<=τ_2(m), |B_n|<=log X for n<=X.
+  Partition m,n into dyadic intervals [M,2M),[N,2N), padding weights by
+  zero for m,n>X or m<=U or n<=V. A contributing box has M,N>=X^η/4
+  for large X, and MN<=X; there are O(log²(2X)) such boxes. For small
+  boxes MN<=X^(1-η) use the trivial bound, with divisor losses below.
+  For large boxes MN>X^(1-η) apply (b); then
+    q/(MN)^d<=X^(-δ+dη).
+  All terms in its bound before divisor/log losses are O_{d,δ}(X^-η),
+  apart from the indicated logarithms. Taking ε=η/4 and absorbing
+  log(2q) into X^(η/4) yields |S|<<_{d,δ}MN X^-c_0 for unit weights.
+
+  The condition mn<=X can be imposed with a logarithmic loss without
+  shortening the m,n intervals. Enumerate J by n=N+j, 0<=j<N. For
+  each m the cutoff is an initial segment 0<=j<t_m of J, with
+  integer 0<=t_m<=N. Finite Fourier inversion gives
+    1_{j<t_m}=Σ_{ell=0}^{N-1} b_ell(t_m)e(ell j/N),
+    b_ell(t)=N^(-1)Σ_{v=0}^{t-1}e(-ell v/N).
+  Uniform bounds are |b_0(t)|<=1 and
+    |b_ell(t)|<=min(1,1/[2 min(ell,N-ell)]) for ell≠0.
+  These majorants have sum O(log(2N)). For each ell absorb b_ell(t_m)
+  into the m-weight and e(ell j/N) into the n-weight, divide by the
+  majorant, and apply (b). Therefore the same saving holds for the
+  hyperbolically truncated box with an extra O(log(2N)).
+
+  By the divisor estimate in (a), for sufficiently large X the product
+  of the suprema of A_m and B_n is O_{d,δ}(X^(c_0/4)) (choose exponent
+  c_0/8 for each, using log X<=X^(c_0/8)). The dyadic and Fourier log
+  losses are O_{d,δ}(X^(c_0/4)). Summing the large boxes gives
+  O_{d,δ}(X^(1-c_0/2)); summing the small boxes gives at most
+  O_{d,δ}(X^(1-η+c_0/2)), which is no larger. Together with (d), this
+  proves the theorem, for instance with c=c_0/4. The estimate for the
+  bounded range of small X is absorbed into the implied constant.
+
+  Scope/evidence: all steps are on-paper derivations from the indicated
+  elementary inputs. This is not a Lean check or a literature novelty
+  assertion. In particular it closes the necessary minor-arc input in
+  the prime-denominator setting without requiring a separately verified
+  reference for the general growing-denominator theorem.
+
+BX26  AHVRPNT_KGRH_EXACT_CONDUCTOR_CUTOFF_AND_RESIDUE_RECOVERY  (!!)
+  Dependencies: BX01, BX22(i), BX23, BX25. CX: none for the arithmetic
+  conclusions; CX01 for the AHVRPNT zero-moment realization, CX02 if
+  that measure is reconstructed from primes.
+  Fix k,L, d=3k, and let q→∞ through primes not dividing L, with
+  θ_q=a_q/q, q∤a_q, |θ_q-θ|<=1/q. Let R=R_{θ,Q_k}(L) and B_q as in
+  BX22. Then
+    B_q(u)→R·1_{(0,1/d)}(u) for every fixed u>0, u≠1/d.
+  Proof: for u<1/d apply BX22(i). For u>1/d put X=q^u and choose
+  0<δ<min(1/u,d-1/u,d/2). Then X^δ<=q<=X^(d-δ). For each
+  b mod L the polynomial P_b(x)=θ_q Q_k(x)+b(x-1)/L has leading
+  coefficient a_q/q, since d=3k>=3. The exact additive Fourier
+  identity 1_{n≡1 mod L}=L^(-1)Σ_{b mod L}e(b(n-1)/L), and BX25,
+  give
+    |φ(L)Σ_{n<=X,n≡1 mod L} Λ(n)e(θ_q Q_k(n))|
+        <<_{k,L,u} X^(1-c(k,u)).
+  Removing prime powers m>=2 costs O_L(√X(log(2X))²): p<=√X,
+  there are at most log X/log 2 exponents per p and log p<=log X.
+  Thus B_q(u)→0 with a power saving for every such fixed u. The
+  actual cutoff is 1/d, not the coarser sufficient GRH cutoff 1.
+  No value is asserted at the isolated boundary u=1/d; BX24 gives
+  the subsequential profile there, including its v-rescaled version.
+
+  STRONG WEIGHTED CONDUCTOR LIMIT. For every real τ>0 and 1<=p<∞,
+    ∫_0^∞ |B_q(u)-R·1_{(0,1/d)}(u)|^p exp(-τu)du → 0.
+  This follows by dominated convergence using the uniform bound in
+  BX22(i). In particular all polynomially weighted Laplace moments
+  converge: for integers m>=0,
+    lim_q ∫_0^∞ u^m B_q(u)e^(-τu)du
+      = R∫_0^(1/d) u^m e^(-τu)du
+      = R τ^(-m-1) γ(m+1,τ/d),
+  where γ is the lower incomplete gamma function. All of these are
+  unconditional identities given BX01's fixed-phase literature inputs.
+
+  EXACT ARITHMETIC TRANSITION. For Re z>0 define
+    F_q(z)=(z/log q)D_{θ_q,Q_k,L}(1+z/log q).
+  AX01 and x=q^u give
+    F_q(z)=(1+z/log q)z ∫_0^∞ B_q(u)e^(-zu)du.
+  For any compact K⊂{Re z>0} there is τ_0>0 such that Re z>=τ_0
+  on K; the supremum of the transform difference is bounded by a
+  constant depending on K times the L1(e^(-τ_0 u)du) difference,
+  plus O_K(1/log q). Hence locally uniformly on Re z>0,
+    F_q(z) → R (1-e^(-z/d)).
+  All complex derivatives converge locally uniformly by Cauchy's
+  integral formula. In particular, for j>=1,
+    lim_q F_q^(j)(z)=(-1)^(j+1) R d^(-j)e^(-z/d).
+  The limiting function extends to an entire function of exponential
+  type 1/d. No convergence on or left of Re z=0 is claimed. If R=0,
+  the limiting function is identically zero (so its type is not
+  asserted to be exactly 1/d in that case).
+
+  EXACT FINITE ZERO-SPECTRAL TRANSITION. BX23 gives for every fixed τ>0
+    T_q(θ,k,L;τ) → R (1-e^(-τ/(3k)))    [CX01 for the zero version].
+  Thus for any such τ,
+    R=(1-e^(-τ/(3k)))^(-1) lim_q T_q(θ,k,L;τ).
+  By BX01, for θ arbitrary real,
+    θ irrational ⇔ ∀j>=1, lim_q T_q(θ,k,j!;τ)=0.
+  The same equivalence with the arithmetic F_q(τ) is unconditional;
+  using the AHVRPNT zero moments invokes CX01. Arbitrarily large j
+  suffice. For rational θ with denominator dividing L, the exact
+  nonzero limit is 1-e^(-τ/(3k)); for irrational θ it is zero.
+
+  STATUS TRANSFER: WX01 -> BX26 via BX25. This closes the original
+  prime-denominator cutoff and exact residue-recovery endpoint on paper.
+  The broader composite-modulus minor-arc theorem was not needed or
+  asserted. WX02 (specific odd-zeta residue vanishing), WX03 (strong
+  continuation), and WX04 (scalar completion) remain open.
+
+
+======================================================================
+6A. BX REGISTER — COMPLETED REFLECTION AND SOLENOIDAL EXTENSION
+======================================================================
+
+BX27  AHVRPNT_KGRH_COMPLETED_CHARACTER_REFLECTION  (!!)
+  Dependencies: AX03, BX03, BX14, LIT04. CX: none for the completed
+  meromorphic reflection; CX01 only for the zero-moment realization.
+
+  Let M>=1, f:G_M→C and c_χ=fhat(χ). Define inversion I_M on L²(G_M):
+    f^∨(r)=f(r^(-1)).
+  Haar invariance gives I_M*=I_M=I_M^(-1); character inversion gives
+    fhat^∨(χ)=c_{conj χ}.
+  For each inducing primitive χ*, define the entire completed function
+    Ξ_{χ*}(s) = (q_{χ*}/π)^((s+κ_χ)/2)
+                Γ((s+κ_χ)/2)L(s,χ*)
+  for nontrivial χ*, with the additional factor s(s-1) in the trivial
+  case (a nonzero constant normalization is immaterial). The classical
+  functional equation is Ξ_{χ*}(s)=ε_χ Ξ_{conj(χ*)}(1-s).
+  Define the meromorphic completed logarithmic-derivative receiver
+    T_f(s)=Σ_χ c_χ Ξ'_{χ*}(s)/Ξ_{χ*}(s).
+  Differentiating each functional equation and relabeling χ gives
+    T_f(s) = -T_{f^∨}(1-s).
+  This is an exact paired functional equation on C as a meromorphic
+  identity; no GRH is needed. It does NOT assert the existence of a
+  single-valued meromorphic product Π Ξ_{χ*}^(c_χ) on C. Locally away
+  from the zeros, primitives of T_f exponentiate to such products.
+  Global single-valued meromorphic integration would require integer
+  residues of T_f at all its poles. Arbitrary complex character weights
+  do not provide this condition.
+
+  Write
+    W_f(s)=-Σ_χ c_χ L'/L(s,χ*),
+    G_f(s)=Σ_χ c_χ [(1/2)log(q_{χ*}/π)
+                  +(1/2)ψ_gamma((s+κ_χ)/2)
+                  +δ_{χ*}(1/s+1/(s-1))].
+  Then T_f=G_f-W_f. Since conjugate characters have the same conductor,
+  parity and trivial-character indicator, G_{f^∨}=G_f. In particular
+    W_f(s)+W_{f^∨}(1-s)=G_f(s)+G_f(1-s)
+  meromorphically on C. On Re s>1, the difference W_f-P_f consists of
+  finite-prime corrections and a higher-prime-power series holomorphic
+  on Ω, as in BX03. Their analytic extension to C is supplied by the
+  character decomposition, not by their original prime-power sums.
+
+  Define f_+=(f+f^∨)/2 and f_-=(f-f^∨)/2. These are the orthogonal
+  projections of f onto the +1 and -1 eigenspaces of I_M. Then
+    T_{f_+}(1-s)=-T_{f_+}(s), T_{f_-}(1-s)=T_{f_-}(s),
+    ||f||²=||f_+||²+||f_-||².
+  For fixed M the completed self-reflection T_f(1-s)=-T_f(s) holds
+  if and only if f=f^∨. Necessity: the paired equation implies
+  T_f=T_{f^∨}; since G_f=G_{f^∨}, also W_f=W_{f^∨}. Uniqueness of
+  absolutely convergent Dirichlet series identifies the coefficients at
+  every prime p∤M. These coefficients divided by log p are f(p), f^∨(p),
+  respectively. Every reduced residue class contains a prime by LIT01,
+  giving equality on G_M. Sufficiency follows directly from reflection.
+  Thus this criterion applies specifically to the natural completed
+  linear character receiver; other scalar completions are not excluded.
+
+  ZERO-SPECTRAL REFLECTION [CX01]. Let ν_χ be as in BX15, J(λ)=conj λ
+  on the unit circle, and N_f=Σ c_χ ν_{χ*}. Since conjugate primitive
+  characters have zero ordinates negated under GRH, and λ_{-γ}=conj
+  λ_γ, their measures satisfy ν_{conj χ*}=J_#ν_{χ*}. Hence
+    N_{f^∨}=J_#N_f,  M_{f^∨,n}=M_{f,-n}   (n∈Z).
+  There is no conjugation of the weights c_χ in this identity. The
+  quadratic positive measure with weights |c_χ|² obeys the same
+  pushforward law, including its nonprincipal-conductor truncation
+  whenever the retained set is stable under character conjugation.
+  CX02 is used only if these measures are identified with AHVRPNT's
+  prime-to-zero reconstruction. Inversion is unitary in the underlying
+  character Hilbert space, and J preserves Haar measure.
+
+BX28  KGRH_RECIPROCAL_POLYNOMIAL_REFLECTION_OBSTRUCTION  (!!)
+  Dependencies: AX03, BX27, elementary polynomial root bound. CX: none.
+  Let d=3k, q prime, q∤L, q∤a, and M=Lq. For the rational KGRH weight
+    f(r)=φ(L)1_{r≡1 mod L} e(aQ_k(r)/q),
+  its exact reflected weight is
+    f^∨(r)=φ(L)1_{r≡1 mod L} e(aQ_k(r^(-1))/q).
+  In the q-coordinate r∈F_q^×,
+    Q_k(r^(-1))=(1-r)/r^d.
+  This is just the identity r^(-d+1)(r^(-1)-1)=r^(-d)(1-r).
+  The CRT makes the q-coordinate range freely over F_q^× subject to
+  the fixed L-coordinate 1.
+
+  NO FIXED POLYNOMIAL DUAL. For any fixed P∈Z[X], if the reciprocal
+  phase agrees with e(aP(r)/q) for every nonzero r mod q, cancellation
+  of a in F_q gives r^d P(r)+r-1=0 for all such r. This polynomial
+  has constant coefficient -1 and degree at most max(d+deg P,1),
+  using the obvious bound for P=0 as well. If q-1 exceeds that degree,
+  the root bound yields a contradiction. Thus the reflected phase
+  cannot be represented uniformly at sufficiently large prime moduli
+  by a fixed ordinary integer polynomial with the same numerator.
+  In particular for P=Q_k, q-1>2d implies f≠f^∨, so by BX27 the natural
+  completed rational KGRH receiver has no same-receiver odd reflection
+  T_f(1-s)=-T_f(s). Its exact functional equation is paired with f^∨.
+  The result excludes that specific self-duality, not all possible
+  analytic scalar functional equations for irrational KGRH parameters.
+
+BX29  KGRH_PROFINITE_REFLECTION_LIMIT_AND_NONUNIQUENESS  (!!)
+  Dependencies: BX18, BX27, BX28, CRT, compactness of Zhat, absolute
+  convergence of Dirichlet series. CX: none on the arithmetic side.
+  Fix real θ and k,L; choose primes q→∞, q∤L, q∤a_q and
+    θ_q=a_q/q, |θ_q-θ|<=1/q.
+  For each fixed modulus m, a_q q^(-1) mod m is defined once q>m.
+  By finite pigeonhole and a diagonal subsequence through m=j!, these
+  residues can be made eventually constant for every fixed m. Their
+  compatible limits α_m define α∈Zhat. This assertion is subsequential;
+  a_q/q is not assumed to be a globally integral profinite element.
+
+  For n>=2 with q∤n, set b_q to any integer representative of
+  a_q q^(-1) mod n^d. Then
+    e(θ_q Q_k(n^(-1) mod q))
+      = e((1-n)(θ_q-b_q)/n^d).
+  Proof: (a_q-q b_q)/n^d is an integer; mod q this integer equals
+  a_q n^(-d). Multiplying by (1-n), dividing by q and exponentiating
+  gives the identity, independent of the chosen representative b_q.
+  Therefore along the diagonal subsequence the phase tends to
+    V_{θ,α}(n)=e((1-n)(θ-α_{n^d})/n^d),
+  where any integer representative of α_{n^d} gives the same value.
+  Set V_{θ,α}(1)=1. Invariance under (θ,α)→(θ+j,α+j) for j∈Z follows
+  directly, so the pair is naturally a solenoidal parameter (BX30).
+
+  REFLECTED DIRICHLET GERMS. Define, for Re s>1,
+    D^-_{θ,α,k,L}(s)=φ(L)Σ_{p≡1 mod L} log(p)p^(-s)V_{θ,α}(p),
+    W^-_{θ,α,k,L}(s)=Σ_{p,m>=1} C_L(p,m)log(p)p^(-ms)V_{θ,α}(p^m).
+  The reflected rational prime receiver formed with f_q^∨ on G_{Lq}
+  tends locally uniformly to D^- on Re s>1. W_{f_q^∨} tends there to
+  W^-: in BX18 replace d_ψ by d_{conj ψ}, use character inversion and
+  the reciprocal phase for p≠q, and use d_1 at p=q. The coefficients
+  are bounded by φ(L)log p at every prime power; dominated convergence
+  on compact subsets follows from the same absolutely summable bounds
+  as for W in BX18. Also W^- - D^- extends holomorphically to Ω by
+  the absolutely convergent higher-prime-power and finite-prime terms.
+  For the completed logarithmic-derivative difference, the conductor
+  cancels upon subtraction at s_0=3/2; the remaining G differences
+  converge since G_{f_q^∨}=G_{f_q} and d_1→0 by LIT03. Under CX01 this
+  yields the germ of the limiting negative zero moments via BX27.
+  No convergence through the critical line or normal-family bound on
+  Ω is claimed. In particular the forward and reflected limits cannot
+  yet be substituted into the functional equation on opposite half-planes.
+
+  NONUNIQUENESS AT EVERY θ UNDER THE ADMISSIBLE APPROXIMATION RULE.
+  For nonintegral θ take a_q^- = floor(qθ), a_q^+ = ceil(qθ) for all
+  sufficiently large primes q. The numerators are not divisible by q,
+  both errors are <=1/q, and a_q^+ - a_q^- =1 (if θ is rational,
+  discard the finitely many q dividing its denominator). For integral
+  θ use qθ-1 and qθ+1, so that the difference is 2. Extract a common
+  diagonal subsequence for the two profinite limits α^-,α^+. Choose
+  a fixed prime p≡1 mod L using LIT01. The difference of their residues
+  modulo p^d is eventually (a_q^+-a_q^-)q^(-1) mod p^d and cannot be
+  zero: p^d>=8 and q is coprime to p. Thus the corresponding reciprocal
+  phases at p are distinct, since gcd(1-p,p^d)=1. The absolutely
+  convergent Dirichlet germs D^- for these two limits differ by
+  uniqueness of Dirichlet coefficients. The forward receivers have
+  the same limit D_{θ,Q_k,L} by ordinary dominated convergence.
+  Consequently no reflected arithmetic germ depending only on θ can
+  represent ALL admissible rational approximation limits. A prescribed
+  numerator selection could impose further structure; the conclusion
+  does not rule out such a selection or other scalar completions.
+
+BX30  KGRH_SOLENOIDAL_DOUBLE_ISOMETRY  (!!)
+  Dependencies: AX02, BX10, BX28, BX29; elementary compact-group
+  Fourier analysis. CX: none for the Hilbert-space and arithmetic
+  identities. This extends the prime master isometry by a reciprocal
+  sector; it does not replace the canonical forward KGRH receiver.
+
+  Let Σ_Q=(R×Zhat)/ΔZ, with the diagonal subgroup {(j,j):j∈Z}.
+  This is a compact Hausdorff abelian group: the subgroup is closed
+  and each class has a representative in [0,1]×Zhat, a compact set.
+  Its Haar probability measure μ is the pushforward of Lebesgue
+  probability on [0,1) times Haar probability on Zhat. To see translation
+  invariance, add any (x,β), reduce the first coordinate modulo 1 and
+  subtract the same integer carry from the second coordinate. The
+  second coordinate remains Haar conditional on the first, and the
+  first remains uniform. The continuous character indexed by r=a/b∈Q
+  (b>=1) is
+    E_r([θ,α])=e((a/b)(θ-α_b)).
+  The expression is independent of the representative of α_b, of the
+  rational representation a/b (use compatibility of residues), and of
+  the diagonal integer representative. E_r E_t=E_{r+t}. These are all
+  the characters: a character lifted to R×Zhat is a product of an
+  ordinary real character and a finite-modulus profinite character;
+  triviality on the diagonal forces the real frequency to be rational
+  and the profinite character to be its inverse restriction. Thus
+  Pontryagin duality gives Σ_Q^=Q. Orthogonality can also be proved
+  directly with the product measure: a nonintegral rational in reduced
+  form has zero integral over α; a nonzero integer frequency has zero
+  integral over θ. In particular ∫ E_r conj(E_t)dμ=δ_{rt}.
+
+  Let I be the admissible index set of AX02, d=3k. Define
+    ω^+(k,h,p)=h p^(d-1)(p-1)∈Z,
+    ω^-(k,h,p)=h(1-p)/p^d∈Q.
+  AX02 gives injectivity of ω^+. Because p>P⁺(h), the numerator of
+  ω^- is coprime to p, so its reduced positive denominator is p^d.
+  It recovers p and d=3k, and the numerator recovers h. Hence ω^- is
+  also injective and its image avoids Z. All characters in the two
+  images together are distinct. For finite families a,b on I,
+    ∫_{Σ_Q}|Σ_i(a_i E_{ω_i^+}+b_i E_{ω_i^-})|² dμ
+       = Σ_i (|a_i|²+|b_i|²).
+  By density this extends to an isometry
+    U_double: ℓ²(I)⊕ℓ²(I)→L²(Σ_Q,μ), U_double* U_double=I.
+  It need not be surjective onto the full rational-frequency space.
+  For h=1 the reciprocal basis is exactly V_{θ,α}(p) from BX29; the
+  forward basis depends only on θ mod 1 and recovers AX02. Harmonic
+  multiplication by h gives the displayed reciprocal frequency.
+
+  DOUBLE MASTER OPERATOR. In BX10 replace every Fourier factor in B_n
+  by E_{ω_i^+} or E_{ω_i^-}, keeping the same finite prime cells,
+  weights, projections P_n and scale ε_n. Call the two resulting maps
+  B_n^+, B_n^-:H∞→L²(Σ_Q). For the operator
+    D_n:H∞⊕H∞→L²(Σ_Q), D_n(f,g)=B_n^+f+B_n^-g,
+  the exact character orthogonality proves
+    (B_n^+)*B_n^- = 0,
+    (B_n^+)*B_n^+ = (B_n^-)*B_n^- = B_n*B_n,
+    D_n*D_n = diag(B_n*B_n, B_n*B_n).
+  Hence ||D_n*D_n-diag(P_n,P_n)||_op<=2^(-n), and
+    D_n*D_n → I_{H∞⊕H∞} (SOT).
+  With the reciprocal sector included, both prime-phase coordinate
+  systems occur as orthogonal characters of one compact group. The
+  characterwise functional equation explains why the inverse-residue
+  sector is relevant. This exact Hilbert-space result does not supply
+  pointwise strong KGRH, nor imply that a scalar functional equation
+  persists under irrational limiting transfer.
+
+
+BX31  KGRH_RECIPROCAL_PRIME_INDEPENDENCE  (!!)
+  Dependencies: BX29/BX30, Chinese remainder theorem, Haar measure.
+  CX: none. Fix θ∈R, k>=1, d=3k and give Zhat Haar probability.
+  For each prime p define
+    V_p(θ,α)=e((1-p)(θ-α_{p^d})/p^d).
+  The coordinates α_{p^d} for distinct primes are independent, each
+  uniform on Z/p^dZ: every finite joint distribution is uniform on the
+  product by CRT and Haar projection. Therefore V_p are independent.
+  Since gcd(1-p,p^d)=1, for any integer m,
+    E_α V_p^m=e(m(1-p)θ/p^d) · 1_{p^d|m}.
+  In particular E V_p=E V_p²=0 and |V_p|=1 (p^d>=8).
+  For any finite family of complex coefficients a_p, put S=Σ_p a_p V_p.
+  Independence and E V_p=0 imply E|S|²=Σ_p |a_p|².
+  Expanding |S|⁴, every nonzero term must pair the two unconjugated
+  indices with the two conjugated indices, by independence and the
+  vanishing first and second moments. Count the two pairings and
+  subtract the twice-counted all-equal case. Exactly,
+    E|S|⁴=2(Σ_p |a_p|²)²-Σ_p |a_p|⁴.
+  These identities also apply to square-summable coefficients: the
+  fourth-moment estimate on finite tails implies Cauchy convergence in
+  L⁴, hence in L², and the moment identities pass to the limit.
+  Independence is across primes for a fixed degree and harmonic;
+  it is not independence across all degrees/harmonics at one prime.
+  For fixed h≠0 and p>P⁺(h), the same proof applies to V_p^h.
+
+BX32  KGRH_RECIPROCAL_FIBER_STRONG_CONTINUATION  (!!)
+  Dependencies: BX31, AX01, LIT05/LIT07. CX: none.
+  For fixed θ,k,L let
+    A^-(X)=φ(L)Σ_{p<=X,p≡1 mod L} log(p)V_p(θ,α),
+    D^-(s)=φ(L)Σ_{p≡1 mod L} log(p)p^(-s)V_p(θ,α),
+    F^-(s)=φ(L)Σ_{p≡1 mod L} p^(-s)V_p(θ,α), Z^-=exp(F^-).
+  Initially the analytic receivers are defined on Re s>1.
+  The complex-valued independent centered partial sums satisfy the
+  Kolmogorov maximal bound P(max_{j<=N}|S_j|>λ)<=E|S_N|²/λ².
+  Indeed, on the event that the first crossing occurs at j, the
+  later increments are independent and centered, so the conditional
+  second moment of S_N is at least |S_j|². Sum the first-crossing
+  events, using nonnegativity on the remaining event.
+  For primes up to 2^n, the total variance of the log-weighted sum
+  is at most φ(L)² 2^n (n log 2)². Thus
+    P(max_{Y<=2^n}|A^-(Y)|>2^{n(1/2+ε)}) <<_L n² 2^(-2nε).
+  Summability and Borel–Cantelli imply, for each fixed θ,k,L, almost
+  surely A^-(X)=O_{θ,α,k,L,ε}(X^(1/2+ε)) for every ε>0 (intersect
+  first over a countable sequence of positive ε decreasing to zero).
+  Partial summation gives the ordinary Dirichlet series locally
+  uniformly convergent on Ω, with D^-(s)=s∫ A^-(x)x^(-s-1)dx.
+  The simply connected domain Ω admits a holomorphic primitive of
+  -D^-, normalized to F^-(2) at s=2; exponentiate to continue Z^-.
+  Taking the countable intersection over k,L proves fiberwise strong
+  continuation above every fixed real θ. See BX34 for a single full-
+  measure set valid simultaneously for all real θ.
+
+BX33  KGRH_RECIPROCAL_NATURAL_BOUNDARY  (!!)
+  Dependencies: BX31/BX32, LIT01, LIT07. CX: none.
+  Fix θ,k,L and a real t. For σ>1/2 the analytic value D^-(σ+it)
+  agrees almost surely with the L⁴ limit of its prime series, since
+  BX32 gives almost-sure series convergence and BX31 gives convergence
+  in probability to that L⁴ limit. Its variance is independent of t:
+    S_σ=E|D^-(σ+it)|²=φ(L)²Σ_{p≡1 mod L} (log p)² p^(-2σ).
+  Fixed-modulus PNT and partial summation (as in BX08) yield
+    S_σ ~ φ(L)/(2σ-1)² as σ↓1/2.
+  In particular S_σ→∞. The fourth-moment formula gives E|D^-|⁴<=2S_σ².
+  For Y=|D^-|² the Cauchy–Schwarz inequality applied to Y·1_{Y>=S_σ/2}
+  gives P(Y>=S_σ/2)>=(E Y-S_σ/2)²/E Y²>=1/8.
+  Put σ_n=1/2+1/n. With probability at least 1/8 infinitely many
+  of the events |D^-(σ_n+it)|²>=S_{σ_n}/2 occur: the probability of
+  their limsup is at least the limsup of their probabilities.
+  Hence P(limsup_n |D^-(σ_n+it)|=∞)>=1/8. This latter event, defined
+  using ordinary series limits at the countably many σ_n (or zero
+  on the null exceptional convergence set), is a tail event modulo
+  null sets. Indeed deleting finitely many prime summands changes
+  the sequence of values by a bounded sequence and does not change
+  convergence of the defining series at any of the σ_n. Equivalently
+  one can define the event by requiring convergence at all σ_n and
+  unbounded limsup, which is exactly invariant under finite deletion.
+  Kolmogorov's zero-one law gives probability one.
+  Intersect over t∈Q, and with the analytic convergence event BX32.
+  For every α in the resulting full-measure set D^- is unbounded
+  along a rightward approach to each of the dense boundary points
+  1/2+it (t rational). If a meromorphic continuation across any point
+  of the line existed, there would be a disc crossing the line on
+  which every rational-height boundary point in its interior had to
+  be a pole. Such a dense set of poles is incompatible with a
+  meromorphic function. Thus the entire line Re s=1/2 is a natural
+  boundary even for meromorphic continuation. The same holds for Z^-:
+  a meromorphic continuation of Z^- (nonzero identically since it
+  agrees with the original receiver) would give a meromorphic
+  continuation of its logarithmic derivative -D^-.
+  This is a fiberwise almost-sure statement about the reciprocal germ.
+  It is not a natural-boundary theorem for the canonical forward germ.
+
+BX34  KGRH_UNIVERSAL_RECIPROCAL_FIBER_THEOREM  (!!)
+  Dependencies: BX32/BX33. CX: none.
+  For all real θ,θ', all α, and every prime,
+    |V_p(θ,α)-V_p(θ',α)|<=2π|θ-θ'| (p-1)/p^d
+                          <=2π|θ-θ'|p^(1-d).
+  Consequently D^-_{θ,α,k,L}-D^-_{θ',α,k,L} and
+  F^-_{θ,α,k,L}-F^-_{θ',α,k,L}, initially on Re s>1, are given by
+  absolutely, locally uniformly convergent series on Re s>2-d.
+  (Compare Σ_{n>=2} log(n)n^(-(σ+d-1)) with its integral.)
+  Thus their differences are holomorphic across Re s=1/2, since
+  d=3k>=3. For Z^- the quotient of the two germs is the exponential
+  of the F difference, holomorphic and zero-free on the larger domain.
+  This transports both continuation on Ω and the meromorphic natural
+  boundary in either direction between θ and θ'.
+  Take the full Haar-measure intersection of BX32/BX33 at θ'=0 for
+  every k,L. Call it A. For this single set A,
+    ∀α∈A ∀θ∈R ∀k,L: Z^-_{θ,α,k,L}∈O^×(Ω), and Re s=1/2
+                          is a meromorphic natural boundary.
+  No uncountable intersection is required. The same natural-boundary
+  conclusion holds for D^- throughout these quantifiers.
+  In particular, even above rational θ and each odd-zeta value the
+  reciprocal limit typically cannot be completed by adding to D^- a
+  term meromorphic across the line, or multiplying Z^- by a nonzero
+  factor meromorphic across it: subtraction or division would give
+  a meromorphic continuation of the original reciprocal germ.
+  This obstructs ordinary meromorphic completions of generic reflected
+  limits, not all possible completions of the forward KGRH receiver.
+
+BX35  KGRH_RECIPROCAL_PHASE_CODING_AND_ATTAINABILITY  (!!)
+  Dependencies: BX29/BX34, CRT, elementary estimates, AX01/LIT01.
+  CX: none. Fix θ,k,L. Let (u_p) be ANY unit-modulus complex numbers,
+  indexed by primes. For each prime, as α_{p^d} varies, V_p takes
+  a rotated set of p^d equally spaced roots of unity. Select a residue
+  r_p such that |V_p(θ,r_p)-u_p|<=π/p^d, using a closest root in angle.
+  These residues at distinct prime powers are independent CRT data;
+  choose a single α∈Zhat≅Π_p Z_p lifting every r_p. Then
+    D^-_{θ,α,k,L}(s) - φ(L)Σ_{p≡1 mod L} (log p)u_p p^(-s)
+       ∈ O(Re s>1-d).
+  Proof: absolute locally uniform convergence of the difference from
+  the bound πφ(L)Σ_p (log p)p^(-(σ+d)). The analogous difference of
+  F germs is also holomorphic there. Thus for fixed θ,k,L all unit-
+  modulus prime coefficient sequences are realizable by reciprocal
+  phases modulo a holomorphic error on a half-plane far larger than Ω.
+  Two examples, with no conjectural input:
+    (i) α=0 gives V_p=e(θ(1-p)/p^d)=1+O_θ(p^(1-d)). Its D^- differs
+        holomorphically on Re s>2-d from the untwisted progression
+        log-prime series. By fixed-modulus PNT and AX01,
+        lim_{σ↓1}(σ-1)D^-(σ)=1, so strong continuation fails.
+    (ii) Enumerate primes p_j≡1 mod L in increasing order and choose
+         u_{p_j}=(-1)^j; set u_p arbitrarily on the other primes.
+         The alternating partial sums of log(p_j) are O(log X) for
+         p_j<=X, by pairing consecutive increasing logarithms (or
+         alternating summation by parts). AX01 therefore extends the
+         corresponding twisted D series holomorphically to Re s>0
+         via locally uniformly convergent Mellin integrals. Phase
+         coding adds only a holomorphic error on Re s>1-d. This gives
+         an α with D^- holomorphic on Re s>0, and Z^- holomorphic and
+         zero-free there by a normalized primitive. Neither example
+         has a deterministic dependence on an irrationality hypothesis.
+  At fixed θ there are therefore reflected germs failing continuation
+  already at s=1, others with critical-line natural boundaries, and
+  others continuing holomorphically through the entire critical line.
+  The special continuation and pole examples are for each fixed k,L;
+  no simultaneous choice of these exceptional α over all k,L asserted.
+
+  ATTAINABILITY WITH RELAXED RATIONAL APPROXIMATION. For any (θ,α),
+  write M_j=j!. Choose increasing primes q_j coprime to L and M_j,
+  with q_j>(2M_j)^j (and q_j>2M_j). Choose an integer a_j congruent
+  to q_j α_{M_j} modulo M_j within M_j/2 of q_j θ. If q_j divides
+  a_j, replace a_j by a_j+M_j, which is not divisible by q_j. Then
+    q_j∤a_j, |a_j/q_j-θ|<=3M_j/(2q_j)→0,
+    a_j q_j^(-1) mod M_j=α_{M_j}.
+  For every fixed m, m|M_j eventually, so a_j q_j^(-1) mod m is
+  eventually α_m. BX29 now gives local uniform convergence of the
+  reflected rational germs on Re s>1 to exactly D^-_{θ,α,k,L}.
+  In fact the displayed approximation errors are O(q_j^(-1+1/j)).
+  Therefore all profinite reciprocal fibers are attainable if one
+  requires only a_j/q_j→θ (even with errors q_j^(-1+o(1))). This
+  argument does NOT give attainability under the narrower nearest-
+  numerator bound |a_j/q_j-θ|<=1/q_j used in BX22/BX26; it is not a
+  replacement for that bound and does not alter the conductor cutoff.
+
+
+======================================================================
+7. WX REGISTER — ACTIVE OPEN ENDPOINTS (COUNTED)
+======================================================================
+
+CLOSED HISTORY: Former WX01 — AHVRPNT_KGRH_EXACT_CONDUCTOR_CUTOFF.
+  The required uniform prime-denominator bound is proved in BX25,
+  and the exact conductor cutoff/residue recovery in BX26. No external
+  literature audit or Lean verification was performed. Not counted
+  as an active WX. The proof does not need the broader composite-
+  denominator estimate originally proposed as a candidate input.
+
+WX02  KGRH_DETERMINISTIC_ODD_ZETA_RESIDUE_VANISHING
+  Target: for all k>=1, θ_k=ζ(2k+1),
+    R_{θ_k,Q_k}(j!)=0 for cofinally many j.
+  Equivalent exact forms, by BX01, BX13, BX21, BX23:
+    ζ(2k+1) irrational for every k;
+    Abel–Laguerre vanishing (arithmetic);
+    Abel-limit commutation (arithmetic or zero formulation);
+    finite-conductor Abel vanishing (zero formulation under CX01);
+    fixed-scale spectral gap at τ_k=3k log 4 (under CX01 for zeros).
+  Blocker: no deterministic cancellation estimate at these particular
+  parameters follows from the available averaged identities. A proof of
+  any equivalent condition must supply new arithmetic information rather
+  than assume irrationality, directly or indirectly.
+  Status: WX. The k=1 case is known by Apéry's theorem; the universal
+  statement, including k=3 (ζ(7)), is not proved here.
+
+WX03  KGRH_DETERMINISTIC_STRONG_CONTINUATION
+  Target: for every k>=1 and every L>=1,
+    Z_{ζ(2k+1),Q_k,L} holomorphic and zero-free on Ω.
+  Equivalent (BX13/BX20): subexponential growth of the corresponding
+  a_n or M_{θ_k,n}. Equivalent finite-conductor weighted norm criterion
+  in BX21 (under CX01 for zeros). A cofinal modulus version suffices
+  for WX02, but is weaker than this all-L target.
+  Sufficient alternative (not asserted equivalent): let
+    R_q(s)=D_{θ_q,Q_k,L}(s)-R_{θ_q,Q_k}(L)/(s-1).
+  Under CX01 each R_q is holomorphic on Ω; BX17 and dominated convergence
+  show R_q→D_θ locally uniformly on Re s>1. If sup_q||R_q||_{C(K)}<∞
+  for every K compact in Ω, Montel plus the identity theorem extends the
+  germ to Ω, giving KGRH-S. This uniform bound has NOT been shown.
+  A different sufficient condition is A_{θ_k,Q_k,L}(X)=O(X^(1/2+ε))
+  for every ε>0, by AX01. No converse growth estimate is claimed without
+  additional vertical/analytic control.
+  Blocker: the prime/zero master isometries control quadratic averages;
+  neither controls pointwise linear coefficients at fixed θ_k.
+  Status: WX. Strong continuation implies WX02 closure, but is not
+  necessary for the weaker irrationality target.
+
+WX04  KGRH_SCALAR_FUNCTIONAL_EQUATION_AND_COMPLETION
+  Exploratory target: establish whether a natural scalar KGRH completion
+  and critical-line functional equation actually exist for the canonical
+  twisted receivers, and if so derive the correct form and gamma factor.
+  Available: BX12 kernel reflection and Mellin gamma; BX24 arithmetic
+  oscillatory gamma; BX03 character factorization; BX27 exact paired
+  completed logarithmic-derivative reflection in the rational sector;
+  BX28 obstruction to a fixed polynomial dual and to self-reflection
+  of that particular completed receiver; BX29 profinite dual limits
+  and their nonuniqueness at fixed θ; BX30 solenoidal double isometry.
+  Gap: the paired rational reflection does not give a scalar functional
+  equation for the original irrational-parameter Z_{θ,Q,L}. The natural
+  reciprocal limit depends on extra profinite data, and convergence
+  on opposite sides of the critical line has not been established.
+  No global single-valued weighted completed product or canonical scalar
+  gamma factor for irrational parameters has been derived. Existence
+  of other scalar completions is not excluded by BX28 or BX29.
+  Further obstruction (BX31–35): a single full Haar-measure set of
+  reciprocal profinite coordinates has strong continuation and a
+  meromorphic natural boundary for every θ,k,L. Exceptional coordinates
+  encode arbitrary prime phases modulo holomorphic errors; all such
+  coordinates are attainable under relaxed rational approximation.
+  This rules out a universal meromorphic completion of all reflected
+  germs by ordinary meromorphic factors, but not a special selected
+  reciprocal fiber or a different scalar completion of the forward germ.
+  Status: WX (partial progress via BX27–35; exploratory research
+  endpoint; not needed to close WX02).
+
+======================================================================
+8. CONSOLIDATED DEPENDENCY MAP AND AUDIT
+======================================================================
+
+UNCONDITIONAL PRIME/ARITHMETIC SPINE
+  AX01–05 + LIT01/LIT02 -> BX01–07
+  AX02/AX04 + LIT01 -> BX08 -> BX09 -> BX10 -> BX11
+  BX08/BX09 -> BX12/BX13
+  BX19 arithmetic germ -> BX20 averaged linear energy
+  BX01 + AX01 -> BX22(i) -> BX23 arithmetic gap / BX24 arithmetic gamma
+  Elementary polynomial differences + Vaughan identity -> BX25
+  BX25 + BX22(i) -> BX26 exact conductor cutoff / residue recovery
+  AX03 + LIT04 -> BX27 paired completed reflection -> BX28 reciprocal obstruction
+  BX18 + BX28 -> BX29 profinite dual limit and nonuniqueness
+  AX02 + BX10 + BX29 -> BX30 solenoidal double isometry
+  BX29/BX30 + CRT -> BX31 exact primewise independence/fourth moment
+  BX31 + AX01 + LIT07 -> BX32 reciprocal fiberwise strong continuation
+  BX31/BX32 + LIT01/LIT07 -> BX33 reciprocal natural boundary
+  BX32/BX33 + analytic difference estimate -> BX34 universal fiber theorem
+  BX29/BX34 + CRT -> BX35 phase coding/relaxed-approximation attainability
+
+CONDITIONAL ZERO-SPECTRAL SPINE
+  CX01 + LIT04 -> BX14 -> BX15 -> BX16 -> BX17
+  CX02 identifies the μ_χ with the AHVRPNT reconstruction (BX14 onward)
+  BX17 -> BX18 -> BX19 -> BX20 -> BX21
+  BX22(ii) under CX01 -> conductor-transition compactness
+  BX18 + BX22(i) -> BX23 zero-spectral gap under CX01
+  BX25 + BX22(i) -> BX26 exact arithmetic cutoff/residue recovery
+  BX26 + BX23 -> exact zero-spectral residue recovery under CX01
+  BX15 + BX27 -> inversion of the linear and quadratic zero measures
+
+DETERMINISTIC ENDPOINT CHAIN
+  WX03 (strong KGRH) -> WX02 (residue vanishing / irrationality)
+  BX23 (equivalence) reduces WX02 to a fixed-scale linear-moment test.
+  BX21 (equivalence) reduces WX03 to weighted finite-conductor tests.
+  BX10/BX17 are exact asymptotic isometries, not closure of WX02 or WX03.
+
+CORRECTION / AUDIT LOG
+  C01. Strong KGRH is not needed for irrationality: the cofinal residue
+       criterion is exact, and the fixed-scale gap is sufficient.
+  C02. Fixed-scale gap (BX23) needs no GRH cutoff on the arithmetic side;
+       it needs only the early-scale limit and global PNT upper bound.
+       GRH remains needed for the zero-spectral representation used here.
+  C03. The earlier exact-cutoff claim was originally held at WX01 pending
+       a uniform minor-arc theorem. Revision 2 proves the necessary
+       prime-denominator theorem directly (BX25), closing the exact cutoff
+       in BX26. The boundary-layer result remains independent of BX25.
+  C04. The normalized-cell operator proof in BX10 is SOT on the entire
+       Hilbert space; the earlier continuous test-vector identity alone
+       is not such an operator convergence statement.
+  C05. Prime and zero isometries are quadratic. Linear zero weights d_ψ
+       may be complex. Their total mass/moments require conjugation
+       characterwise, not conjugation of the final weighted sum.
+       Laurent moment convergence of complex measures is weaker than
+       weak-* convergence without total-variation control.
+  C06. At s=1 the d_1 pole-removal term of G_q is essential. The combined
+       C_q is holomorphic there, not necessarily G_q and W_q separately.
+       The limiting G_θ has no principal pole since d_1→0.
+  C07. Factorial/cofinal moduli suffice for irrationality; all moduli
+       are retained in the distinct strong KGRH target.
+  C08. Metric full measure does not imply the prescribed zeta parameters
+       are in the full-measure set; indeed strong KGRH fails on a residual
+       set of real parameters. No deterministic claim is promoted.
+  C09. The critical averaged H^{-s} threshold is not a pointwise endpoint
+       divergence theorem. The kernel inversion is not a scalar functional
+       equation. The gamma multiplier in BX24 excludes β=0.
+  C10. This dossier uses standard named literature inputs and proof
+       derivations relative to them; no bibliographic novelty, exact
+       external source audit, Lean library availability, or native
+       kernel certification has been established.
+  C11. The original choice to organize the notable identities into 24 BX families
+       and to track scalar completion as an exploratory WX is editorial.
+       It does not change the frozen canonical KGRH definition or any
+       existing project goal. No external target dossier was overwritten.
+  C12. The two-variable Weyl estimate avoids the need to cite an unverified
+       growing-denominator prime theorem. The exact cutoff requires only
+       prime denominators, and the derivation is restricted accordingly.
+       Closing WX01 does not establish WX02 or WX03. The previous locally
+       created TXT has been extended; no remote repository/provider audit
+       or Lean execution was performed.
+
+  C13. The exact characterwise functional equation is a paired meromorphic
+       logarithmic-derivative reflection, not a scalar functional equation
+       of the original Z. Its reciprocal phase is not a fixed integer
+       polynomial phase. Passing to irrational limits requires additional
+       profinite data and cannot be achieved simply by taking a limit in
+       the rational functional equation on disjoint half-planes.
+  C14. The solenoidal parameter space and double prime master operator are
+       introduced as an auxiliary extension of the existing frozen target.
+       The forward canonical definition is unchanged. The reciprocal
+       sector is exactly orthogonal to the forward sector, but this
+       does not close deterministic WX02, WX03, or scalar WX04.
+       No remote synchronization, publication, or Lean execution performed.
+
+  C15. Genuine independence applies across distinct primes in the
+       reciprocal sector at fixed k,h. A single full-measure set of α
+       works for all real θ by the holomorphic difference identity,
+       not by intersecting uncountably many measure-one sets. The
+       natural boundary is meromorphic and is only proved for the
+       reciprocal family. It is not a proof of WX02/WX03, nor a
+       disproof of every possible scalar completion in WX04.
+  C16. The phase coding examples require no RH and are specific to
+       a fixed k,L. Attainability of all α uses relaxed rational
+       approximation, not the nearest-numerator error bound. No
+       evidence promotion of WX endpoints, provider synchronization,
+       external literature verification, publication or Lean execution
+       performed in revision 4.
+
+ENDPOINT COUNTS (this updated standalone TXT only)
+  AX identities: 5
+  BX families: 35
+  CX inputs: 2
+  LIT input groups: 7
+  WX active endpoints: 3
+  Lean verification: NONE
+  A-Tierability ready: NO
+
+Remaining WX endpoints: 3
