@@ -1,4 +1,5 @@
-import OddZeta.Uniform10r3.Spine.Hankel
+import OddZeta.Uniform10r3.Spine.Poles
+import OddZeta.Uniform10r3.Spine.ClassBounds
 import OddZeta.Uniform10r3.Spine.Fourier
 
 /-!
@@ -18,6 +19,12 @@ def Target : Prop := ∀ r : ℕ, Odd r → 3 ≤ r →
 /-- Paper p. 2, the finite linear-form expansion. -/
 def Expansion (r : ℕ) : Prop :=
   ∀ᶠ t : ℕ in atTop, ∀ e ≤ 2 * halfDegree r t, IsForm r (moment r t e)
+
+/-- For the concrete weight, summation is reduced to an identity before summing. -/
+theorem expansion_of_poles (r : ℕ)
+    (hp : ∀ᶠ t : ℕ in atTop, ∀ e ≤ 2 * halfDegree r t, PoleIdentity r t e) :
+    Expansion r := by
+  exact hp.mono fun _ h e he => form_of_poles (h e he)
 
 /-- Paper pp. 9-10. A cofinal sequence suffices here. -/
 def Nonvanishing (r : ℕ) : Prop :=
@@ -73,6 +80,8 @@ theorem target_of_estimates
 
 #print axioms UniformOddZeta.uniform_gap
 #print axioms UniformOddZeta.rational_minor
+#print axioms UniformOddZeta.expansion_of_poles
+#print axioms UniformOddZeta.class_variance
 #print axioms UniformOddZeta.Fourier.finite_weight_bound
 #print axioms UniformOddZeta.target_of_estimates
 #check UniformOddZeta.target_of_estimates
