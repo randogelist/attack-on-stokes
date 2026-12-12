@@ -328,3 +328,24 @@ changed. The new predicates are equivalent representations or
 conditional consequences under the prior analytic realization;
 none is established unconditionally for the actual universal
 family. No native compilation or new axiom is claimed.
+
+## 8. GGDMRH_URH_JUNCTION (directional family continuation)
+
+The paper-level junction to the actual Gauss-directional family is indexed
+in [GGDMRH_CONSTRUCTION_B-TIER.txt](../attack-on-zeta-odd/GGDMRH/GGDMRH_CONSTRUCTION_B-TIER.txt),
+BX-32--37, revision 1.5. It retains this file's exact cubic Riesz kernel,
+fixed c=1/4, ratio-2 channel, weight Omega(v), and integer Dirichlet
+transform. Each directional signal is the finite Gauss-weighted sum of
+the signals of the actual primitive Dirichlet inducers, with the exact
+principal compensation. The elementary uniform bound on the primitive
+aggregate coefficients gives a conductor-uniform sampling correction.
+
+Under Dirichlet GRH the junction proves, on the same admissible prime
+sequence, GGDMRH iff the resulting integer arithmetic spectral transforms
+are locally uniformly bounded in Re z>0. A finite moving weighted
+logarithmic Riesz energy supplies a stronger sufficient subpower test.
+The selected odd-zeta energy bound remains open (WX-01 in the linked
+construction dossier). The individual-object URH statements above do not
+by themselves establish this additional family uniformity. This is a
+cross-reference and paper derivation only; the selected original URH
+conjecture and its analytic hypotheses remain unchanged.

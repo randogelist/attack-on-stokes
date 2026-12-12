@@ -1,6 +1,6 @@
 GGDMRH_CONSTRUCTION
 ===================
-VERSION: 1.4
+VERSION: 1.5
 BRANCH: main
 MODE: B-Tier
 TARGET: GGDMRH_CONSTRUCTION
@@ -2081,5 +2081,452 @@ assignment, request submission, CI/GitHub state polling,
 provider-pin adoption, project-goal change, certification,
 database admission or binary publication. Existing source
 receipts retain their exact scopes. Paper derivations only.
+
+
+======================================================================
+13. REVISION 6 — GGDMRH_URH_JUNCTION
+======================================================================
+Source snapshot: c6e5d5b6bf96f549c73a5c0e55084c8e7505499e.
+The locked construction target is unchanged: actual GGDMRH witnesses
+at alpha=zeta(2k+1), P=Q_k, every k>=1 and every L>=2.
+The sole research input remains CX-01 Dirichlet GRH.
+GGDMRH, ordinary irrationality of all odd zeta values, FULL_AHVR,
+and any additional URH uniformity hypothesis are NOT admitted.
+
+The exact donor sources were reopened:
+  langlands-assembly/UNIVERSAL_SINGLE_CHANNEL_RIESZ_SPECTRAL_RESOLVENT.md
+    Sections 1--3: third-order Riesz statistic, fixed c=1/4,
+    fixed cutoff ratio 2, single-channel weight, nonvanishing Mellin
+    multiplier and the continuous-to-integer sampling identity.
+  langlands-assembly/UNIVERSAL_FIXED_RATIO_RIESZ_SHELL_EQUIVALENCE.md
+    Section 4: logarithmic Hilbert energy and per-object horizontal
+    spectral defect identity on the specified analytic realization.
+The present junction uses the literal first donor's arithmetic
+normalization, not a generic analogy between RH-type criteria.
+The second donor explains the log-energy interpretation. We do not
+assume its paired-zero-defect proof applies to complex Gauss weights.
+
+All results below are proved on paper. The historical URH conjecture,
+its universal family, its selected moving-boundary definition and
+all historical source-bound evidence remain unchanged. No new
+abstract automorphic completion or functional equation is needed
+for the Gauss aggregate. No external literature-priority assertion.
+
+[BX-32] GGDMRH_URH_RIESZ_ARITHMETIC_CARRIER
+Dependencies: BX-01/05/08/23/29, AX-01/02/05/10.
+CX: none for the finite arithmetic identities and their initial
+absolute-convergence domain; CX-01 for continuation to Omega.
+
+Fix P,L and a good prime q. All finite averages may include a=0;
+the original admissible sequences always use nonzero residues.
+Write chi=(eta psi)^* for the actual primitive inducer after
+inducing both factors to modulus Lq. Retain
+  G_{a,q}(n)=sum_eta sum_psi b_a(psi) chi(n),
+  |G_{a,q}(n)|<=phi(L),
+  r_a=b_a(1), |r_a|<=1.
+The unique pair with principal primitive inducer is eta=psi=1.
+Hence the weighted principal pole coefficient is exactly r_a,
+not phi(L)*r_a.
+
+Use the historical cubic Riesz kernel:
+  K3(s)=6/[s(s+1)(s+2)(s+3)].
+For x>=1 put
+  A_{a,q}^(3)(x)=
+    sum_{n<=x} Lambda(n)G_{a,q}(n)(1-n/x)^3
+      -r_a integral_1^x (1-u/x)^3 du.
+Define H^Lambda_{a,q}(s)=M_{a,q}(s)-r_a/(s-1) as in BX-29.
+For Re s>1, absolute Fubini and the beta integral give
+  integral_n^infinity (1-n/x)^3 x^(-s-1) dx
+        =n^(-s) K3(s),
+and the same formula with continuous variable u in place of n.
+It follows exactly that
+  integral_1^infinity A_{a,q}^(3)(x)x^(-s-1) dx
+        =K3(s) H^Lambda_{a,q}(s).
+There is no additional factor 1/3! in the Riesz statistic.
+
+Define E^Lambda_{a,q}(x)=sum_{n<=x} Lambda(n)G_{a,q}(n)-r_a x.
+The primitive character GRH estimate AX-02, with conductor
+at most Lq, and sum_psi |b_a(psi)|<=sqrt(q-1), imply
+  |E^Lambda_{a,q}(x)| <<_L sqrt(q*x) log^2(2Lqx), x>=1.
+Indeed subtract the principal main term for every primitive
+constituent before summing. The total weighted main term is r_a x.
+For x=1 use the elementary bound on r_a. Ordinary Abel integration
+of the finite Riesz statistic gives exactly
+  A_{a,q}^(3)(x)=(3/x) integral_1^x
+                 [E^Lambda_{a,q}(u)+r_a](1-u/x)^2 du.
+For example the cumulative sum of the signed measure
+sum_n Lambda(n)G(n) delta_n - r_a du on [1,x] is
+E^Lambda(u)+r_a; the boundary factor at u=x is zero, and this
+cumulative sum is zero at 1. Equivalently differentiate the
+finite weight and interchange finite sums and the continuous
+integral. This justifies the +r_a term, which must not be dropped.
+Thus under CX-01
+  |A_{a,q}^(3)(x)| <<_L sqrt(q*x) log^2(2Lqx).
+For every fixed q,a the Mellin integral is therefore absolutely
+and locally normally convergent on Re s>1/2. BX-05 and BX-29 give
+holomorphy of H^Lambda on this domain. The identity theorem
+extends the exact Mellin identity to it.
+Independently of GRH the elementary bound on G and Chebyshev
+for sum_{n<=x} Lambda(n) give
+  |A_{a,q}^(3)(x)| <= C_L x
+uniformly in every q,a,x>=1. This coarser uniform bound is the
+important input for the sampling error in BX-33.
+
+Retain the original Universal single-channel normalization
+without modification:
+  c=1/4, l=log 2,
+  omega(v)=integral_1^2 u^(-5/4) (max(0,1-v/u))^3 du, v>=0.
+It is nonnegative, bounded, and vanishes on [2,infinity).
+Define the literal directional finite arithmetic signal
+  W_{a,q}(x)=x^(-1/2) [
+       sum_{n<=2x} Lambda(n)G_{a,q}(n) omega(n/x)
+       -r_a integral_1^(2x) omega(u/x) du].
+Let y=log x,
+  f_{a,q}(y)=exp(-y/2) A_{a,q}^(3)(exp y),
+  w_{a,q}(y)=W_{a,q}(exp y).
+Finite Fubini and u=exp(v) give precisely the old channel:
+  w_{a,q}(y)=integral_0^l exp(c v) f_{a,q}(y+v) dv.
+In particular the signal is also the historical finite
+response difference evaluated at s=1/2-c=1/4, a legal
+finite entire expression, without asserting convergence of
+the infinite Euler series there.
+
+For each primitive Dirichlet character chi let W_chi and
+U_chi be the historical single-channel signal and integer
+transform specialized to Lambda(n)chi(n) and the principal
+compensation delta_chi integral_1^x, with this same kernel.
+The exact coefficient identity and the unique principal
+pair imply
+  W_{a,q}(x)=sum_eta sum_psi b_a(psi) W_chi(x).
+Thus the Gauss-directional arithmetic carrier is a literal
+finite linear combination of historical URH carriers, not a
+new virtual completed L-object whose zero law is assumed.
+
+[BX-33] GGDMRH_URH_UNIFORM_INTEGER_MELLIN_TRANSFER
+Dependencies: BX-32, AX-05/10.
+CX: none for the identity on the initial half-plane and for
+the uniform sampling error; CX-01 for holomorphic extension
+and absolute convergence on the full right half-plane.
+
+Define
+  U_{a,q}(z)=sum_{N>=2} W_{a,q}(N) N^(-1-z).
+The unconditional bound on A^(3) in BX-32 gives
+  |f(y)|+|w(y)| <= C_L exp(y/2), y>=0.
+Under CX-01 the stronger per-conductor bound in BX-32 gives
+  |f(y)|+|w(y)| <<_L sqrt(q) log^2(2Lq exp(y)),
+so U is absolutely and normally convergent on Re z>0
+for each fixed q,a. Without CX-01 the initial domain
+Re z>1/2 suffices.
+
+With the historical multiplier H_c(z)=integral_0^l
+exp((c+z)v)dv, finite Fubini with the translated Laplace
+integral gives, first on Re z>1/2,
+  integral_0^infinity w(y)exp(-zy)dy
+    = H_c(z) K3(1/2+z) H^Lambda_{a,q}(1/2+z)-I_{a,q}(z),
+where the entire finite triangle correction is
+  I_{a,q}(z)=integral_0^l exp((c+z)v)
+                     integral_0^v f_{a,q}(u)exp(-zu)du dv.
+Here and below f,w are those of the given a,q.
+Every compact seminorm of I is bounded independently of q,a
+by the elementary f bound on the fixed finite interval [0,l].
+
+The Riesz statistic is continuous: each newly entering
+discrete term vanishes at its cutoff. Thus f is continuous.
+Writing w(y)=exp(-cy) integral_y^(y+l) exp(cu)f(u)du yields
+  w'(y)=exp(c l) f(y+l)-f(y)-c w(y).
+The unconditional uniform estimate consequently gives
+  |w(y)|+|w'(y)| <= C_L exp(y/2) for y>=0,
+with right derivatives at the initial endpoint sufficient.
+For g_z(x)=w(log x)x^(-1-z), x>=1,
+  g_z'(x)=x^(-2-z)[w'(log x)-(1+z)w(log x)].
+For any compact K in Re z>-1/2, with sigma=min_K Re z,
+  |g_z'(x)|<=C_{K,L} x^(-3/2-sigma).
+The exponent is strictly below -1. Hence the exact integer
+sampling correction
+  S_{a,q}(z)= -integral_1^2 g_z(x) dx
+               +sum_{N>=2}[g_z(N)-integral_N^(N+1)g_z(x)dx]
+converges normally on this entire larger half-plane. Each
+summand is entire in z, and bounded by the supremum of
+|g_z'| on its unit interval, using integration of the real
+variable derivative. The initial integral is also entire.
+The resulting compact bounds are UNIFORM in q,a. This is
+stronger than the per-object sampling statement in the
+historical URH donor, and follows without assuming any
+conductor-uniform critical-line zero estimate.
+
+Initially on Re z>1/2, the sampling sum equals U(z) minus
+integral_0^infinity w(y)exp(-zy)dy by absolute convergence.
+Define
+  mathcalM(z)=K3(1/2+z) H_c(z)
+     =K3(1/2+z)*(2^(z+1/4)-1)/(z+1/4),
+  J_{a,q}(z)=S_{a,q}(z)-I_{a,q}(z).
+The quotient defining H_c has its usual removable value.
+We obtain the literal historical integer transform formula
+  U_{a,q}(z)=mathcalM(z) H^Lambda_{a,q}(1/2+z)+J_{a,q}(z).
+For every compact K in Re z>-1/2,
+  sup_{q good,a mod q,z in K}|J_{a,q}(z)|<infinity.
+Under CX-01 both sides of the transform formula are
+holomorphic on Re z>0, so it holds there by uniqueness.
+There is no need to identify an analytic continuation of
+a divergent integer series: the original series converges
+absolutely at each point of this half-plane under CX-01.
+
+By BX-32 and finite linearity,
+  U_{a,q}(z)=sum_eta sum_psi b_a(psi) U_chi(z).
+This holds on the initial half-plane unconditionally and on
+Re z>0 under CX-01, retaining the exact original coefficients
+and the actual primitive Dirichlet character completions.
+No infinite character-family interchange occurs at a fixed q.
+
+[BX-34] GGDMRH_URH_DIRECTIONAL_NORMALITY_JUNCTION
+Dependencies: BX-05/29/32/33, definition BX-04/05, AX-05.
+CX-01 (Dirichlet GRH) only.
+
+The historical multiplier mathcalM(z) is holomorphic and
+nonzero on Re z>0. Indeed K3(1/2+z) is nonzero with none
+of its poles there, while |2^(z+1/4)|>1 and z+1/4!=0.
+Its inverse is bounded on every compact of this domain.
+By the already proved classical centered comparison
+  H^Lambda_{a,q}(s)+R_{a,q}(s)=B^Lambda_{a,q}(s)
+with B^Lambda compact-uniform in q,a on Omega, BX-33 gives
+the exact junction
+  U_{a,q}(z)+mathcalM(z) R_{a,q}(1/2+z)
+       = J_{a,q}(z)+mathcalM(z) B^Lambda_{a,q}(1/2+z).
+The right-hand side is locally uniformly bounded in q,a
+on Re z>0, with its explicitly defined components.
+Therefore, for every fixed admissible cofinal prime sequence
+(a_j,q_j), after omission of the finite nongood prefix,
+the following are equivalent:
+  (A) the original GGDMRH local L2 property on that sequence;
+  (B) for every compact K in Re z>0,
+        sup_j sup_{z in K}|U_{a_j,q_j}(z)|<infinity;
+  (C) the family of actual historical arithmetic transforms
+        {sum_eta sum_psi b_{a_j}(psi) U_(eta psi)^* : j>=1}
+      has relatively compact closure in the space of
+      holomorphic functions on Re z>0 with its compact-open
+      topology.
+To prove (A)<->(B), use the definition dossier's local L2
+iff local sup equivalence for R, then the displayed junction
+and compact bounds for mathcalM and its reciprocal.
+The summability and integrability fields of (A) are supplied
+under GRH by BX-02. Condition (B)<->(C) is Montel and continuity
+of compact seminorms on compact subsets of the function
+space. This is an equivalence on the SAME admissible sequence,
+so also an exact family-level equivalence after the original
+existential and universal quantifiers. It uses no additional CX.
+No zero-location assertion about U itself is made or needed.
+
+Ordinary URH on an actual universe containing these primitive
+Dirichlet completions with exact zero identification supplies
+CX-01. The historical URH arithmetic identity then gives
+individual admissible U_chi for each datum. It does NOT, by
+its stated quantifiers, provide (B) or (C) for the growing
+Gauss-directional family. We have closed the actual transfer
+of analytic carriers, not the required uniform arithmetic
+bound. The unproved uniformity is precisely the selected-row
+WX-01, not a new independent bridge hypothesis or an
+inhabitant of GGDMRH. No new URH strengthening is admitted.
+
+[BX-35] GGDMRH_URH_LOG_HILBERT_MEAN_SQUARE_SUPPLY
+Dependencies: BX-23/32, AX-01/02/05/10; CX-01.
+
+For a vector indexed by a mod q, use the normalized finite
+Hilbert norm ||v||_{q,2}=(q^(-1)sum_a |v_a|^2)^(1/2).
+Compare E^Lambda with E_{a,q} of BX-23. At every n coprime
+to Lq, G(n) is the original unit progression phase; for
+proper prime powers the total absolute contribution through
+x is O_L(sqrt(x)log(2x)). The exceptional primes dividing
+Lq contribute at most O_L(log(2x)): each can only contribute
+if it is <=x and there is at most one moving prime q.
+The uniform coefficient bound from BX-05 controls all these
+terms. In particular
+  |E^Lambda_{a,q}(x)-E_{a,q}(x)|
+                       <<_L sqrt(x)log(2x).
+The same principal compensation is used on both sides.
+By BX-23 and the finite Hilbert triangle inequality,
+  ||E^Lambda_{.,q}(x)+r_.||_{q,2}
+                       <<_{P,L} sqrt(x)log^2(2x).
+Apply the exact Riesz integral of BX-32 and Minkowski's
+inequality (the norm of a finite-dimensional vector
+integral is bounded by the integral of its norm):
+  ||A_{.,q}^(3)(x)||_{q,2}
+    <=(3/x) integral_1^x
+          ||E^Lambda_{.,q}(u)+r_.||_{q,2}(1-u/x)^2du
+    <<_{P,L} sqrt(x)log^2(2x).
+The channel integral on the fixed interval [0,l] then gives
+  ||W_{.,q}(x)||_{q,2} <<_{P,L} log^2(2x).
+We obtain the conductor-uniform URH-type Hilbert estimate
+  (1/q)sum_{a mod q}|W_{a,q}(x)|^2
+                          <<_{P,L} log^4(2x), x>=1.
+The arithmetic cutoff x is arbitrary, not tied to q.
+Each term W is the exact historical finite prime-power
+signal. In particular for every Y>=2,
+  (1/q)sum_a sum_{2<=N<=Y}|W_{a,q}(N)|^2/N
+                          <<_{P,L} log^5(2Y).
+This is a finite averaged version of the historical
+Universal logarithmic Hilbert energy, not its selected-row
+bound O(log Y). No claim that the polynomial logarithmic
+power is sharp. The average over a retains a=0 and is
+conditional on the existing GRH estimate, not on any new
+zero-correlation assumption.
+
+[BX-36] GGDMRH_URH_SINGLE_MOVING_RIESZ_ENERGY_RECEIVER
+Dependencies: BX-06/23/24/34/35, AX-05/06/08/10; CX-01.
+
+A conductor-scale compression is possible without changing
+the exact historical Riesz kernel. Define
+  ell_q=ceil(log_2 q),
+  h_q=1+ceil(log_2 ell_q),
+  epsilon_q=1/h_q,
+  Y_q=q^h_q.
+The positive integer h_q tends to infinity arbitrarily slowly
+on the logarithmic scale; its precise rate here is fixed
+explicitly. Define one finite weighted URH budget
+  V_q^U(a)=sum_{N=2}^{Y_q}|W_{a,q}(N)|^2 N^(-1-2/h_q).
+The same cutoff also gives the historical unweighted
+logarithmic Hilbert energy sum |W(N)|^2/N, which is an
+upper bound on V_q^U. The weighted version gives the smaller
+averaged bound, while retaining the historical finite W.
+
+The exact individual GRH envelope of BX-32 implies
+  |W_{a,q}(N)|^2 <<_L q log^4(2LqN).
+For N>Y_q, compare the summand
+N^(-1-2/h)log^4(2LqN) with its integral on [N-1,N]:
+x>=1, N<=2x, and N^(-1-2/h)<=x^(-1-2/h).
+Hence the entire omitted weighted tail is bounded by
+  C_L q integral_Y^infinity x^(-1-2/h)log^4(4Lqx)dx.
+Write x=Y exp(u). With Y=q^h,
+  q Y^(-2/h)=q^(-1),
+  log(4LqY)=O_L(h(1+log q)).
+Using (v+u)^4<=8(v^4+u^4) and the elementary integrals
+  integral_0^infinity exp(-2u/h)du=h/2,
+  integral_0^infinity u^4 exp(-2u/h)du=4! (h/2)^5,
+we obtain, uniformly in a,
+  0<=sum_{N>=2}|W(N)|^2 N^(-1-2/h_q)-V_q^U(a)
+                  <<_L q^(-1) h_q^5(1+log q)^4=o(1).
+This controls the infinite tail at the moving abscissa,
+not merely a fixed compact.
+
+The average of V_q^U is polylogarithmic in log q:
+  (1/q)sum_a V_q^U(a)
+    <<_{P,L} sum_{N>=2} log^4(2N) N^(-1-2/h_q)
+    <<_{P,L} h_q^5.
+The last estimate follows from comparison on [N-1,N] with
+integral_1^infinity log^4(4x)x^(-1-2/h_q)dx and the same
+elementary exponential moments. All terms are nonnegative.
+
+Now use a predetermined dyadic prime sequence q_n as
+in BX-06 and any original admissible nearest lifts a_n at
+alpha. Suppose the following selected energy estimate holds
+(NOT admitted or established):
+  (URH-SP) log(1+V_{q_n}^U(a_n))/log q_n -> 0.
+By the proved tail bound the infinite weighted sum at
+epsilon_q also has subpower growth. For any compact K in
+Re z>0 set delta=min_K Re z>0. Eventually epsilon_q<=delta/2.
+Cauchy--Schwarz in the exact integer transform yields
+  |U_{a_n,q_n}(z)|
+     <= (sum_{N>=2}|W(N)|^2/N^(1+2epsilon_q))^(1/2)
+          * (sum_{N>=2} N^(-1-2(Re z-epsilon_q)))^(1/2)
+     <= C_delta (V_{q_n}^U(a_n)+o(1))^(1/2).
+The second factor is bounded by the convergent sum with
+exponent 1+delta. This proves local subpower bounds on U
+throughout Re z>0. The uniform junction BX-34 gives local
+subpower bounds on R and H; BX-06 upgrades them to local
+UNIFORM boundedness on the entire same dyadic sequence.
+Thus CX-01 + URH-SP proves actual GGDMRH on the original
+sequence. The converse from ordinary GGDMRH to URH-SP
+is not asserted: a local compact bound is not automatically
+a bound on a weighted full integer energy at a moving line.
+
+The largest arithmetic cutoff in V^U is 2Y_q because each W
+uses n<=2N. Thus it is q^O(log log(3q)), compared with
+q^O(log q) in the earlier unsmoothed moving budget BX-24.
+The rate epsilon_q->0 need not be 1/log q: any slower
+choice 1/h_q with h_q->infinity and
+q^(-1)h_q^5(1+log q)^4->0 also works in this argument.
+This observation applies similarly to the integral tail
+in BX-24. This is an optional smaller cutoff sufficient
+receiver, not a proof of the selected arithmetic estimate
+or a complexity claim. Each W and V^U is computable by finite
+sums and elementary integrations in the original weight.
+No numerical values were evaluated.
+
+[BX-37] GGDMRH_URH_RATIONAL_INPUT_CONSTRUCTION_JUNCTION
+Dependencies: BX-18/19/36, AX-09; CX-01 for uniform estimates.
+
+The exact finite nonnegative numbers V_q^U(a), for all a
+mod q, admit the same positive Fejer localization as BX-18:
+  F_q^U(alpha)=(1/q)sum_a V_q^U(a)
+                          F_floor(q/2)(alpha-a/q).
+For ANY original admissible nearest nonzero lift a_q,
+  V_q^U(a_q)<=(3pi^2/4)F_q^U(alpha).
+All cyclic Fourier coefficients of the positive finite budget
+have modulus bounded by its mean. The average bound from
+BX-36 therefore gives
+  sup_alpha |(F_q^U)'(alpha)| <<_{P,L} q^2 h_q^5.
+For the odd-zeta family P=Q_k take the exact rational Euler
+approximation A_{k,T} of BX-19, with T_q the smallest integer
+such that 2^T_q>=4q^3 h_q^5. Its enclosure width is
+at most 1/(3q^3 h_q^5), and consequently
+  |F_q^U(zeta(2k+1))-F_q^U(A_{k,T_q})|=O_{k,L}(q^-1).
+The finite, nonnegative scalar
+  B^U_{k,L}(q)=F_q^U(A_{k,T_q})
+uses the literal historical URH kernel, actual primitive
+Gauss aggregate, explicit rational Euler inputs and the
+finite weighted log energy. It has no exact zeta-digit
+nearest-lift oracle. The weights may be computable real
+rather than rational numbers.
+
+The precise conditional paper junction to the desired
+construction is
+  DIRICHLET_GRH
+  + [for every k>=1,L>=2:
+       log(1+B^U_{k,L}(q_n))/log q_n -> 0]
+       -> GGDMRH(F_zeta).
+Indeed Fejer positivity and the rational enclosure give
+URH-SP at every actual admissible nearest row on the fixed
+dyadic sequence, and BX-36 constructs the desired witnesses.
+An actual universal RH assumption covering primitive
+Dirichlet characters can replace DIRICHLET_GRH in this
+conditional implication. No inference from mere zero
+location or the average O(h_q^5) to the selected estimate
+is asserted. The selected B^U bound remains OPEN and is
+one sufficient readout of the existing WX-01.
+
+14. UPDATED ACTIVE STATUS
+=========================
+Existing BX-01--31: retained with their stated dependencies.
+BX-32: literal primitive Gauss combination of historical cubic
+       Riesz arithmetic carriers and exact Mellin formula.
+BX-33: exact historical single-channel integer transform with
+       conductor-uniform sampling correction on Re z>-1/2.
+BX-34: exact GGDMRH iff selected Universal Riesz normality,
+       preserving the same original admissible sequence.
+BX-35: conductor-uniform averaged logarithmic Hilbert supply.
+BX-36: finite moving weighted Riesz energy and single-scalar
+       subpower construction; slower moving-abscissa cutoff.
+BX-37: rational-input positive Fejer receiver in the literal
+       historical URH arithmetic normalization.
+CX-01: unchanged Dirichlet GRH; no additional research CX.
+
+WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
+The analytic junction with the actual historical URH arithmetic
+transform is paper-closed, conditional on CX-01. The finite
+Riesz energy construction is sufficient, not a necessary
+replacement for the original GGDMRH definition. Its required
+selected-direction bound at the unshifted odd-zeta parameters
+has not been established. Ordinary URH for the individual
+primitive completions supplies the zero-location input but
+not a proved selected-direction uniformity theorem.
+The target, prior exact-revision proof receipts, and larger
+project goal are unchanged. The historical URH donor receives
+only an appended cross-reference to this dossier, not a new
+axiom or replacement of its selected conjecture.
+
+No numerical witness, independent literature-priority audit,
+assistant-local Lean/Lake/kernel run, explicit hashing, new
+worker assignment, submission, CI/GitHub state polling,
+provider-pin adoption, certification, database admission or
+binary publication. B-Tier paper derivations only.
 
 Remaining WX endpoints: 1
