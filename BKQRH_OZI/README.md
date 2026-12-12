@@ -189,8 +189,11 @@ vary with X. The inverse estimate itself remains unproved here. It adds
 no premise to the original prime or von Mangoldt reductions.
 
 [Vaughan's identity](BKQRH_OZI/Spine/Vaughan.lean) splits the weighted sum
-exactly for every pair of cutoffs. The identity alone gives no estimate
-for the resulting sums.
+exactly for every pair of cutoffs. [The short block](BKQRH_OZI/Spine/VaughanBounds.lean) has modulus at most
+(log 4 + 4)V/X after normalization, uniformly in the phase. This tends
+to zero for any sublinear cutoff V, including ⌊X^δ⌋ for δ < 1. The
+grouped Type I and Type II terms still require cancellation estimates.
+One must choose exponents for which both estimates can be proved.
 
 ## Native source configuration
 

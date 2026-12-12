@@ -1,4 +1,4 @@
-import BKQRH_OZI.Spine.Vaughan
+import BKQRH_OZI.Spine.VaughanBounds
 import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.EMIdentity
 import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DiskBoxCheck
 import BKQRH_OZI.Spine.Apery
