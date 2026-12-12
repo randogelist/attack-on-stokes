@@ -57,8 +57,10 @@ theorem GDMRHCP_of_fullAHVR
     letI : NeZero (A.q j) := ⟨(A.prime j).ne_zero⟩
     letI : Fact (A.q j).Prime := ⟨A.prime j⟩
     have hs' : s ∈ cpDisk := ball_subset_closedBall hs
-    change ‖cpH L (A.q j) (A.numerator j) s +
-      cpResolvent (L := L) (A.numerator j : ZMod (A.q j)) s‖ ≤ _
+    have hR : cpResolvent (L := L) (A.numerator j : ZMod (A.q j)) s =
+        D.R j s := cpResolvent_eq_directionalResolvent A D.modulus_ge_two j s
+    change ‖cpH L (A.q j) (A.numerator j) s + D.R j s‖ ≤ _
+    rw [← hR]
     exact cpH_add_resolvent_norm_le (hc j) (A.numerator j) s hs' C
       (hGamma (hc j) (A.numerator j : ZMod (A.q j)) s hs')
 
@@ -86,6 +88,10 @@ theorem GDMRHCP_of_fullAHVR
 #print axioms cpCorrection_differentiableOn
 #check cpCorrection_norm_le
 #print axioms cpCorrection_norm_le
+#check cpCharacterZeroSum_hasSum
+#print axioms cpCharacterZeroSum_hasSum
+#check cpResolvent_eq_directionalResolvent
+#print axioms cpResolvent_eq_directionalResolvent
 #check cpResolvent_euler
 #print axioms cpResolvent_euler
 #check cpH_eq_centered_prime

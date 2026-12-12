@@ -1,4 +1,4 @@
-import ZETA7_GDMRH_CONDITIONAL.Spine.CharacterCorrections
+import ZETA7_GDMRH_CONDITIONAL.Spine.PrimitiveCharacterCore
 import Mathlib.NumberTheory.LSeries.Linearity
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Data.Nat.Factorization.PrimePow
@@ -179,14 +179,6 @@ theorem cpPrimitiveCoeff_norm_le {L q : ℕ} [NeZero L] [NeZero q] [Fact q.Prime
     (primitiveGaussAggregate_norm_le_totient hc a n)
     ArithmeticFunction.vonMangoldt_nonneg
 
-private theorem cp_primitive_unit_eval {m : ℕ} (χ : DirichletCharacter ℂ m)
-    (n : ℕ) (hn : n.Coprime m) :
-    χ.primitiveCharacter (n : ZMod χ.conductor) = χ (n : ZMod m) := by
-  have he := DirichletCharacter.changeLevel_eq_cast_of_dvd χ.primitiveCharacter
-    χ.conductor_dvd_level (ZMod.unitOfCoprime n hn)
-  rw [DirichletCharacter.changeLevel_primitiveCharacter] at he
-  simpa only [ZMod.coe_unitOfCoprime, ZMod.cast_natCast] using he.symm
-
 /-- On a prime not dividing the joined level, the coefficients agree
 exactly, including the actual rational phase and progression selector. -/
 theorem cp_coeff_eq_of_prime_outside {L q : ℕ} [NeZero L] [NeZero q]
@@ -201,9 +193,9 @@ theorem cp_coeff_eq_of_prime_outside {L q : ℕ} [NeZero L] [NeZero q]
   have hnq : n.Coprime q := hn.of_dvd_right (dvd_mul_left q L)
   have hq : (n : ZMod q) ≠ 0 := by
     intro hz
-    have hu := (ZMod.isUnit_iff_coprime n q).mpr hnq
-    rw [hz] at hu
-    exact not_isUnit_zero hu
+    have hprime : q.Prime := Fact.out
+    exact (hprime.coprime_iff_not_dvd.mp hnq.symm)
+      ((ZMod.natCast_eq_zero_iff n q).mp hz)
   have hsum : (∑ η : DirichletCharacter ℂ L,
       η.primitiveCharacter (n : ZMod η.conductor)) =
       if (n : ZMod L) = 1 then (L.totient : ℂ) else 0 := by
@@ -211,7 +203,7 @@ theorem cp_coeff_eq_of_prime_outside {L q : ℕ} [NeZero L] [NeZero q]
       _ = ∑ η : DirichletCharacter ℂ L, η (n : ZMod L) := by
         apply Finset.sum_congr rfl
         intro η _
-        exact cp_primitive_unit_eval η n hnL
+        exact primitive_eval_nat_of_coprime η n hnL
       _ = _ := DirichletCharacter.sum_characters_eq ℂ _
   rw [cpPrimitiveCoeff, primitiveGaussAggregate_eq hc, hsum, if_neg hq,
     kingsFieldPhase_eq_phaseAt a n hp.pos, cpPrimeCoeff,
@@ -396,8 +388,11 @@ theorem cpCorrection_norm_le {L q : ℕ} [NeZero L] [NeZero q] [Fact q.Prime]
     simpa using Finset.card_union_le L.primeFactors ({q} : Finset ℕ)
   unfold cpCorrection LSeries
   apply hb.trans
-  rw [cpCorrectionEnvelope, tsum_mul_left,
-    (cpNonprimeWeight_summable δ hδ).tsum_add hf, he, cpCorrectionBound]
+  change (∑' n : ℕ, (L.totient : ℝ) *
+      (cpNonprimeWeight δ n + if n ∈ (L * q).primeFactors then 2 / δ else 0)) ≤
+      cpCorrectionBound L δ
+  rw [tsum_mul_left, (cpNonprimeWeight_summable δ hδ).tsum_add hf,
+    he, cpCorrectionBound]
   apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
   apply add_le_add_left
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast hn) (by positivity)
@@ -472,13 +467,17 @@ theorem cpPrimitiveSeries_eq_characterSum {L q : ℕ} [NeZero q]
     funext n
     simp only [cpPrimitiveCoeff, primitiveGaussAggregate, Finset.sum_mul,
       Finset.sum_apply, f, Pi.smul_apply, smul_eq_mul, twistCoeff, mul_assoc]
+  have hinner (η : DirichletCharacter ℂ L) :
+      LSeriesSummable (∑ ψ : DirichletCharacter ℂ q, f η ψ) s :=
+    LSeriesSummable.sum (fun ψ _ => hf η ψ)
   unfold cpPrimitiveSeries
-  rw [he, LSeries_sum (fun η _ => LSeriesSummable.sum (fun ψ _ => hf η ψ))]
+  rw [he, LSeries_sum (fun η _ => hinner η)]
   apply Finset.sum_congr rfl
   intro η _
   rw [LSeries_sum (fun ψ _ => hf η ψ)]
   apply Finset.sum_congr rfl
   intro ψ _
-  exact LSeries_smul _ _ _
+  exact LSeries_smul (twistCoeff (kingsJoinedCharacter η ψ).primitiveCharacter)
+    (kingsGaussCoefficient a ψ) s
 
 end Zeta7GDMRH

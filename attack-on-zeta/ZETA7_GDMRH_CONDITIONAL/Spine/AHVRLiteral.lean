@@ -332,7 +332,10 @@ theorem completion_differentiable (χ : DirichletCharacter ℂ N) :
 theorem completion_eq_sharp (χ : DirichletCharacter ℂ N) :
     completion χ = LanglandsAssembly.AHVRPNTSharpCutoff.completion χ := by
   classical
-  rfl
+  funext s
+  by_cases hχ : χ = 1 <;>
+    simp only [completion, LanglandsAssembly.AHVRPNTSharpCutoff.completion,
+      hχ, if_true, if_false]
 
 end AHVR.Character
 

@@ -456,3 +456,20 @@ expanded the two primitive changeLevel transports separately.
 The original mathematical derivation, CX and target signatures remain
 unchanged. This is static source review only, not Lean elaboration,
 kernel checking or executed axiom auditing.
+
+LEANX SECOND STATIC REVIEW — source only
+----------------------------------------
+Reviewed actual Mathlib433 package mapping to MMSMFoundation and pinned
+source signatures. Contracted the GDMRHCP dependency graph by extracting
+PrimitiveCharacterCore and PrimitiveParityCore. Existing CharacterCorrections
+and PrimitiveParity are compatibility wrappers retaining their original
+real-axis estimates, public declarations and audit surfaces. The immutable
+r10/r11 sources and requests remain untouched. Reused the primitive unit
+evaluation instead of copying it; made casts, support, nested LSeries
+summability and the correction majorant sum explicit. Added the actual
+centered HasSum readout and the literal directional-resolvent transport
+theorem; the root consumes that equality rather than silently changing
+the carrier. Completion equality is proved branchwise. These are source
+review changes, not compiler diagnostics. The exact FULL_AHVR signature,
+paper derivation and hypotheses remain unchanged. No execution, submission,
+global axiom declaration, proof promotion, workflow-pin or cache change.

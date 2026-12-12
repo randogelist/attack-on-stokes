@@ -79,8 +79,7 @@ theorem realPoissonKernel_coordinates (s : ℂ) (t : ℝ) :
       (s.re - 1 / 2) / ((s.im - t) ^ 2 + (s.re - 1 / 2) ^ 2) := by
   rw [realPoissonKernel, Complex.inv_re, Complex.normSq_apply,
     Complex.sub_re, Complex.sub_im, poissonCritical_re, poissonCritical_im]
-  congr 1
-  ring
+  congr 1 <;> ring
 
 theorem realPoissonKernel_two (t : ℝ) :
     realPoissonKernel (2 : ℂ) t = (3 / 2 : ℝ) / ‖(2 : ℂ) - criticalPoint t‖ ^ 2 := by

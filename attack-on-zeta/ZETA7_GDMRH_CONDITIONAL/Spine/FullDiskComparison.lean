@@ -1,6 +1,6 @@
 import ZETA7_GDMRH_CONDITIONAL.Spine.AHVRPoisson
 import ZETA7_GDMRH_CONDITIONAL.Spine.ComplexPrimeCorrection
-import ZETA7_GDMRH_CONDITIONAL.Spine.PrimitiveParity
+import ZETA7_GDMRH_CONDITIONAL.Spine.PrimitiveParityCore
 
 /-!
 BX-05/BX-07: literal complex primitive response, compact gamma bound,
@@ -128,6 +128,18 @@ def cpCharacterZeroSum {m : ℕ} [NeZero m]
     (χ : DirichletCharacter ℂ m) (s : ℂ) : ℂ :=
   ∑' t : ℝ, centeredPrimitiveZeroTerm χ s t
 
+theorem cpCharacterZeroSum_hasSum
+    (hA : AHVR.ArithmeticHilbertVectorResolvent)
+    {m : ℕ} [NeZero m] (χ : DirichletCharacter ℂ m) (s : ℂ)
+    (hs : s ∈ rightDomain) :
+    HasSum (centeredPrimitiveZeroTerm χ s)
+      (letI : NeZero χ.conductor := ⟨χ.conductor_ne_zero⟩
+       actualCompletedResponse χ.primitiveCharacter s -
+         actualCompletedResponse χ.primitiveCharacter 2) := by
+  letI : NeZero χ.conductor := ⟨χ.conductor_ne_zero⟩
+  exact completedResponse_centered_of_fullAHVR hA χ.primitiveCharacter
+    χ.primitiveCharacter_isPrimitive s hs
+
 theorem cpCharacterZeroSum_eq_response
     (hA : AHVR.ArithmeticHilbertVectorResolvent)
     {m : ℕ} [NeZero m] (χ : DirichletCharacter ℂ m) (s : ℂ)
@@ -135,10 +147,8 @@ theorem cpCharacterZeroSum_eq_response
     cpCharacterZeroSum χ s =
       (letI : NeZero χ.conductor := ⟨χ.conductor_ne_zero⟩
        actualCompletedResponse χ.primitiveCharacter s -
-         actualCompletedResponse χ.primitiveCharacter 2) := by
-  letI : NeZero χ.conductor := ⟨χ.conductor_ne_zero⟩
-  exact (completedResponse_centered_of_fullAHVR hA χ.primitiveCharacter
-    χ.primitiveCharacter_isPrimitive s hs).tsum_eq
+         actualCompletedResponse χ.primitiveCharacter 2) :=
+  (cpCharacterZeroSum_hasSum hA χ s hs).tsum_eq
 
 theorem cpCharacterZeroSum_differentiableOn
     (hA : AHVR.ArithmeticHilbertVectorResolvent)
@@ -160,6 +170,15 @@ def cpResolvent {L q : ℕ} [NeZero L] [NeZero q]
   letI : NeZero (L * q) := ⟨Nat.mul_ne_zero (NeZero.ne L) (NeZero.ne q)⟩
   exact ∑ η : DirichletCharacter ℂ L, ∑ ψ : DirichletCharacter ℂ q,
     kingsGaussCoefficient a ψ * cpCharacterZeroSum (kingsJoinedCharacter η ψ) s
+
+/-- The comparison helper is the literal r7 directional resolvent,
+not a new analytic representative. NeZero instances are proof data. -/
+theorem cpResolvent_eq_directionalResolvent {L : ℕ} [NeZero L]
+    (A : KINGSApproximantsSeven L) (hL : 2 ≤ L) (j : ℕ) (s : ℂ) :
+    (letI : NeZero (A.q j) := ⟨(A.prime j).ne_zero⟩
+     cpResolvent (L := L) (A.numerator j : ZMod (A.q j)) s) =
+      A.directionalResolvent hL j s := by
+  rfl
 
 theorem cpResolvent_differentiableOn (hA : AHVR.ArithmeticHilbertVectorResolvent)
     {L q : ℕ} [NeZero L] [NeZero q] (a : ZMod q) :
@@ -282,7 +301,7 @@ theorem cpH_eq_centered_prime (hA : AHVR.ArithmeticHilbertVectorResolvent)
       kingsGaussCoefficient (a : ZMod q) 1 / (s - 1) := by
   rw [cpH, cpResolvent_euler hA hc (a : ZMod q) s hs,
     cpCorrection_eq_sub hc a hs]
-  ring
+  simp only [div_eq_mul_inv, one_mul] <;> ring
 
 def cpAnchorBound (L : ℕ) : ℝ :=
   (L.totient : ℝ) * ∑' n, cpMangoldtWeight n 2
