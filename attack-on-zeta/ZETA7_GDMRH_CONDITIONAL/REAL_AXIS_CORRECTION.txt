@@ -129,3 +129,10 @@ dependencies and axiom readout must be checked before using them.
 Do not promote the current explicit comparison provider or
 the GDMRH encoding's well-definedness conditions to established
 consequences. No new CX, no provider pin change, no CI polling.
+
+Receipt addendum: r7 FINISHED exit 0, run 48931609483 attempt 1,
+source 7f422df5117268e5f730107b4888751f39c2186f. All five root axiom
+readouts list only propext, Classical.choice, Quot.sound. See
+SOURCE_SCOPE.txt for the exact audited signatures. The real-axis
+modules are still source-prepared, not verified; no closure of the
+mixed real comparison provider follows from r7.

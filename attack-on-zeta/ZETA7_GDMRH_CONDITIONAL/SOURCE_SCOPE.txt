@@ -229,3 +229,70 @@ This source cut is preparation only. No new compilation submission,
 no restart, no duplicate r7, no cache changes or CI state polling.
 The new source has not been Lean checked. Exact four-input derivation
 of GDMRHMixedRealProviderSeven and summability remains outstanding.
+
+NATIVE WORK CHECK r7 — operator-supplied terminal diagnostic receipt
+-------------------------------------------------------------------
+Request: zeta7-gdmrh-comparison-20261212-e01-r7
+Scheduler publication: 5370fbcda4d9d405fe87e6fa0a5fa0a5559ae77a.
+Worker: leaner-e-01; runner Leaner; run 48931609483 attempt 1.
+Source: 7f422df5117268e5f730107b4888751f39c2186f.
+Target: +ZETA7_GDMRH_CONDITIONAL.main:leanArts.
+FINISHED, exit_code=0, phase=build, 2026-12-12T04:37:38.933956+00:00.
+GaussDirection, CenteredComparison and main built successfully.
+Build completed successfully (8734 jobs).
+The earlier nonterminal observation is superseded by this receipt.
+
+Exact checked public readouts:
+  Zeta7GDMRH.ZETA7_CENTERED_DISK_BRIDGE_PUBLIC
+    (h : CenteredPrimeDiskCofinalSeven) :
+    Irrational (AttackOnZetaSeriousCandidateKGRH.oddZeta 3)
+
+  Zeta7GDMRH.kingsPrincipalResidueSequence_tendsto_zero
+    (q : Nat -> Nat) (hp : forall j, Nat.Prime (q j))
+    (a : (j : Nat) -> ZMod (q j))
+    (hq : Filter.Tendsto q Filter.atTop Filter.atTop)
+    (ha : forall j, a j != 0) :
+    Filter.Tendsto (kingsPrincipalResidueSequence q hp a)
+      Filter.atTop (nhds 0)
+
+  Zeta7GDMRH.kingsGauss_inversion
+    {q : Nat} [NeZero q] [Fact (Nat.Prime q)] (a b : ZMod q) :
+    sum_psi kingsGaussCoefficient a psi * psi b =
+      if b = 0 then 0 else kingsFieldPhase a b
+
+  Zeta7GDMRH.KINGSApproximantsSeven.phase_tendsto
+    {L : Nat} (A : KINGSApproximantsSeven L) :
+    Filter.Tendsto A.phase Filter.atTop
+      (nhds (AttackOnZetaSeriousCandidateKGRH.oddZeta 3))
+
+  Zeta7GDMRH.ZETA7_GDMRH_COMPARISON_RECEIVER_PUBLIC
+    (hG : GDMRHCofinalSeven) (hP : GDMRHComparisonProviderSeven) :
+    Irrational (AttackOnZetaSeriousCandidateKGRH.oddZeta 3)
+
+Every one of these five declarations has the exact axiom readout
+[propext, Classical.choice, Quot.sound].
+M1 and M2a verified; exact Gauss inversion and phase convergence
+verified; M2b conditional receiver verified at its explicit premise
+scope. !=! applies to those checked bridges, not to the derivation of
+the comparison provider or the final four-input theorem.
+This is native work-check evidence, not production certification,
+database admission, or a published binary. No sorryAx or other
+research axiom appears in the audited dependency lists.
+The standalone r5 report is not retroactively made an exact receipt:
+r7 independently supplies the required checked residue theorem.
+
+NEXT WORK CHECK — r8
+-------------------
+The already published RealPrimeCorrection.lean and
+ResolventRealReceiver.lean are unchanged from b5d601175182d49a1bcffe288c60753164bda0d2.
+This documentation-only update records r7 evidence. The new request
+will build the current root on the same authorized Worker 1.
+The proposed GDMRHMixedRealProviderSeven remains an explicit open
+theorem obligation, not a fifth admission. Neither automatic
+zero-summability nor the exact mixed comparison identity is closed.
+
+Live provider main advanced to 499e3e3cee9db44fe1086defac2a9b31578020bc.
+NOTE-0052 prefers concise safe single commands; no conflict with
+the current work-check route. The consumer provider pin remains
+286f544daf68c3dbb0aba5f3493f105d92157d78. No pin adoption,
+workflow change, or evidence promotion beyond the exact r7 receipt.
