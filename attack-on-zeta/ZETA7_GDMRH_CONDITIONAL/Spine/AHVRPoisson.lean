@@ -131,13 +131,12 @@ private theorem completion_order_finite_of_witness {q : ℕ} [NeZero q]
     (w : AHVR.CharacterWitness χ ι γ) (z : ℂ) :
     analyticOrderAt (completion χ) z ≠ ⊤ := by
   intro h
-  have hzero : completion χ = 0 :=
-    (analyticOrderAt_eq_top_iff_eq_zero z
-      (completion_differentiable χ).analyticAt).mp h
-  have hz : completion χ 2 = 0 := by
-    rw [hzero]
-    rfl
-  exact completion_nonzero_of_witness w 2 (by norm_num [rightDomain]) hz
+  have hA : AnalyticOnNhd ℂ (completion χ) (Set.univ : Set ℂ) :=
+    fun s _ => (completion_differentiable χ).analyticAt s
+  have hz := hA.eqOn_zero_of_preconnected_of_eventuallyEq_zero
+    isPreconnected_univ (mem_univ z) (analyticOrderAt_eq_top.mp h)
+  exact completion_nonzero_of_witness w 2 (by norm_num [rightDomain])
+    (hz (mem_univ (2 : ℂ)))
 
 private theorem scaled_logDeriv_tendsto
     (F : ℂ → ℂ) (z : ℂ) (hF : AnalyticAt ℂ F z) (hfinite : analyticOrderAt F z ≠ ⊤) :

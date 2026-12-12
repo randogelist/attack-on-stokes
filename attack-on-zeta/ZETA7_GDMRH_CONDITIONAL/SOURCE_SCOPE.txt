@@ -567,3 +567,33 @@ verified historical evidence and previous immutable requests preserved.
 No research axiom or proof placeholder added. r14 candidate is not
 verified; native check still required. No local execution, cache reset,
 pin change, CI/GitHub state polling, cancellation or restart.
+
+r14 NATIVE RECEIPT / r15 DIAGNOSTIC REPAIR
+-----------------------------------------
+Request zeta7-gdmrh-cp-20261212-e01-r14
+Source 0f15dd455de20c698ccb345ffa85e03f5377a36e
+Publication acknowledgment a3203ce0fdb1e38d0e6eaee376f10c796ae29967
+Worker leaner-e-01, run 48941260738, attempt 1
+Target +ZETA7_GDMRH_CONDITIONAL.GDMRHCP:leanArts
+FINISHED exit_code=1.
+Evidence: operator-pasted matching native record and compiler error
+extract. Three errors remain in AHVRPoisson and ComplexPrimeCorrection.
+PrimitiveParityCore is no longer in the reported error extract.
+This is not a standalone clean axiom-audit receipt for that module.
+
+AHVRPoisson 135:5: analyticOrderAt_eq_top_iff_eq_zero is not available
+in the actual native environment despite its occurrence in inspected
+foundation source. Revert to the historical analytic identity principle
+eqOn_zero_of_preconnected_of_eventuallyEq_zero, correcting the original
+pointwise differentiability error by applying the global theorem
+(completion_differentiable chi).analyticAt s.
+ComplexPrimeCorrection 83:62: move scoped set_option before the
+documentation comment so that the declaration parses correctly.
+149:74: name the prime-power subset S; type the summable restriction
+as composition with Subtype.val; pass the summand f explicitly to
+summable_subtype_iff_indicator, then transport by pointwise support.
+The root theorem, exact FULL_AHVR input, paper-level derivation and
+all other proof bodies are unchanged. No new CX. No local execution,
+pin change, cache reset, polling, restart or cancellation.
+r15 is the fresh corrected-source work check of the same target on
+the same assigned Worker 1; this note is not a terminal result.

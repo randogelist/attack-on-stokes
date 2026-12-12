@@ -78,10 +78,10 @@ private theorem cp_primePower_weight (p : Nat.Primes) (k : ℕ) (δ : ℝ) :
   rw [pow_add, inv_pow]
   field_simp [hne, pow_ne_zero k hne] <;> ring
 
+set_option maxHeartbeats 1500000 in
 /-- The nonprime Mangoldt majorant on the full half-plane, extending
 Mathlib's residueClass nonprime summability argument at exponent 1.
 The prime-power equivalence and zero first layer are exact. -/
-set_option maxHeartbeats 1500000 in
 theorem cpNonprimeWeight_summable (δ : ℝ) (hδ : 1 / 2 < δ) :
     Summable (cpNonprimeWeight δ) := by
   let r : ℝ := (2 : ℝ) ^ (-δ)
@@ -146,10 +146,17 @@ theorem cpNonprimeWeight_summable (δ : ℝ) (hδ : 1 / 2 < δ) :
       rfl
     rw [he]
     exact (Nat.Primes.prodNatEquiv.symm.summable_iff (f := F')).mpr hF
-  refine (summable_subtype_iff_indicator (s := {n : ℕ | IsPrimePow n}).mp hsub).congr
-    fun n => Set.indicator_apply_eq_self.mpr fun hn => ?_
+  let S : Set ℕ := {n | IsPrimePow n}
+  have hsub' : Summable ((cpNonprimeWeight δ) ∘ (Subtype.val : S → ℕ)) := hsub
+  have hind : Summable (S.indicator (cpNonprimeWeight δ)) :=
+    (summable_subtype_iff_indicator (s := S) (f := cpNonprimeWeight δ)).mp hsub'
+  apply hind.congr
+  intro n
+  apply Set.indicator_apply_eq_self.mpr
+  intro hn
   have hz : ArithmeticFunction.vonMangoldt n = 0 :=
-    ArithmeticFunction.vonMangoldt_eq_zero_iff.mpr hn
+    ArithmeticFunction.vonMangoldt_eq_zero_iff.mpr
+      (show ¬ IsPrimePow n from hn)
   simp [cpNonprimeWeight, cpMangoldtWeight, hz]
 
 def cpPrimeCoeff (L q : ℕ) (a : ℤ) (n : ℕ) : ℂ :=
