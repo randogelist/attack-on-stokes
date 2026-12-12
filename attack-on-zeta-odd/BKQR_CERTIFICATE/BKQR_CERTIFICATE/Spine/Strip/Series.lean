@@ -56,7 +56,6 @@ private theorem inner_sum (k : ℕ) {s : ℂ} (hs : 2 < s.re) :
       funext n
       have hx : (n : ℂ) + 1 ≠ 0 := by
         exact_mod_cast (show n + 1 ≠ 0 by omega)
-      have hp := Complex.natCast_add_one_cpow_ne_zero n s
       simp only [rowTerm, evaluatedRows, if_pos hk, Complex.ofReal_div,
         Complex.ofReal_add, Complex.ofReal_one, Complex.ofReal_natCast]
       rw [Complex.cpow_sub 1 s hx, Complex.cpow_one]

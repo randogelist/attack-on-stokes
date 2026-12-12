@@ -49,7 +49,8 @@ theorem one_exception {k : ℕ} (h : ¬ Irrational (oddValue k)) :
 theorem rho_upper (ha : AperyAtThree) : rho ≤ 1 / 16 := by
   have h0 : Irrational (oddValue 0) := by
     rw [oddValue_eq_zeta]
-    simpa [AperyAtThree, oddOrder] using ha
+    norm_num [oddOrder]
+    exact ha
   have e0 : exceptionWeight 0 = 0 := if_pos h0
   have ht : Summable (fun k : ℕ => exceptionWeight (k + 1)) :=
     (summable_nat_add_iff 1).2 exception_summable

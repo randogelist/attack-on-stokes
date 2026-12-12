@@ -90,6 +90,7 @@ theorem two_term_lower (k : ℕ) :
   change _ ≤ ∑' m, weightTerm m k
   refine le_trans (le_of_eq ?_) h
   norm_num [Finset.sum_range_succ, weightTerm]
+  simp only [one_div, inv_pow]
 
 theorem weight_step (k : ℕ) : weight (k + 1) ≤ weight k / 4 := by
   change (∑' m, weightTerm m (k + 1)) ≤ (∑' m, weightTerm m k) / 4
