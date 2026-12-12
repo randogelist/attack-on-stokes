@@ -84,7 +84,11 @@ private theorem em_error (he : EM12Estimate) (z : ℂ) (hz : ‖z‖ ≤ 1 / 4)
           (fun l hl => em_factor z hz t ht l (Finset.mem_range.mp hl))
       _ = _ := by simp
   refine (he _ hr (disk_translate_pole z (by linarith) t)).trans ?_
-  linarith only [hp]
+  have hb := mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left hp (by norm_num : (0 : ℝ) ≤ 4))
+    (by norm_num : (0 : ℝ) ≤ 256)
+  exact (div_le_div_of_nonneg_right hb
+    (by norm_num : (0 : ℝ) ≤ 96^12 * 10)).trans (by norm_num)
 
 theorem diskEMData_of_tests (he : EM12Estimate) (hc : DiskCoefficientTests) :
     DiskEMData := by

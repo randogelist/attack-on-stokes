@@ -73,7 +73,11 @@ private theorem diskEM_both (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) (3
     simp only [Complex.sub_im, Complex.add_im, Complex.one_im, Complex.zero_im, hc] at hu
     linarith [(abs_le.mp him).1]
   have hd : DifferentiableAt ℂ (fun w : ℂ => center + w) z := by fun_prop
-  exact ⟨(diskEM_diff _ hn).comp z hd, (diskEM_diff _ hn').comp z (hd.sub_const 1)⟩
+  have hd' : DifferentiableAt ℂ (fun w : ℂ => center + w - 1) z := by fun_prop
+  have hf : DifferentiableAt ℂ diskEM (center + z) := diskEM_diff (center + z) hn
+  have hg : DifferentiableAt ℂ diskEM (center + z - 1) :=
+    diskEM_diff (center + z - 1) hn'
+  exact ⟨hf.comp z hd, hg.comp z hd'⟩
 
 private theorem emErrorA_diff :
     DifferentiableOn ℂ emErrorA (Metric.closedBall 0 (3 / 2)) := by

@@ -60,7 +60,7 @@ theorem harmonic_scaled (k : ℕ) (A E : Polynomial ℤ) (D : ℕ)
   exact divide_shift_eq k hp0 _ _ _ _ (eval_shift_eq k A E D p he)
 
 private theorem divX_evaluation (A : Polynomial ℤ) (p : ℕ) :
-    polyValue A p = polyValue A.divX p * (p : ℝ) + (A.coeff 0 : ℝ) := by
+    polyValue A p = polyValue A.divX p * (p : ℝ) + ((A.coeff 0 : ℤ) : ℝ) := by
   have he := congrArg (fun R : Polynomial ℤ => polyValue R p) (divX_mul_X_add A).symm
   simpa only [polyValue, eval_add, eval_mul, eval_X, eval_C, Int.cast_add,
     Int.cast_mul, Int.cast_natCast] using he
@@ -69,7 +69,7 @@ private theorem correct_multiplier (k p D : ℕ) (hp : 1 ≤ p) (hd : 0 < D)
     (A : Polynomial ℤ) :
     ((1 - 1 / (p : ℝ)) * ((p : ℝ)^(3*(k+1)) *
       ((D : ℝ) * harmonicTail k p - polyValue A p / (p : ℝ)^(3*(k+1)))) -
-      (A.coeff 0 : ℝ) / (p : ℝ)) / (D : ℝ) =
+      ((A.coeff 0 : ℤ) : ℝ) / (p : ℝ)) / (D : ℝ) =
     polyValue (multiplier k) p * harmonicTail k p -
       polyValue (A - A.divX) p / (D : ℝ) := by
   have hp0 : 0 < (p : ℝ) := by exact_mod_cast (show 0 < p by omega)
@@ -96,7 +96,7 @@ theorem tailExpansion : TailExpansion := by
       simpa only [sub_zero] using (tendsto_const_nhds (x := (1 : ℝ))).sub
         (tendsto_const_div_atTop_nhds_zero_nat (1 : ℝ))
     have ht := ((hfactor.mul hs).sub
-      (tendsto_const_div_atTop_nhds_zero_nat (A.coeff 0 : ℝ))).div_const (D : ℝ)
+      (tendsto_const_div_atTop_nhds_zero_nat ((A.coeff 0 : ℤ) : ℝ))).div_const (D : ℝ)
     rw [mul_zero, sub_zero, zero_div] at ht
     apply ht.congr'
     filter_upwards [eventually_ge_atTop (1 : ℕ)] with p hp

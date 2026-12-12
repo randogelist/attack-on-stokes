@@ -15,12 +15,12 @@ open scoped BigOperators Topology
 
 theorem polyValue_bound (P : Polynomial ℤ) (r : ℕ) (hr : P.natDegree ≤ r) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ p : ℕ, 1 ≤ p → |polyValue P p| ≤ C * (p : ℝ) ^ r := by
-  refine ⟨∑ i ∈ Finset.range (r + 1), |(P.coeff i : ℝ)|,
+  refine ⟨∑ i ∈ Finset.range (r + 1), |((P.coeff i : ℤ) : ℝ)|,
     Finset.sum_nonneg (fun _ _ => abs_nonneg _), ?_⟩
   intro p hp
   have hp' : (1 : ℝ) ≤ p := by exact_mod_cast hp
   have heval : polyValue P p =
-      ∑ i ∈ Finset.range (r + 1), (P.coeff i : ℝ) * (p : ℝ) ^ i := by
+      ∑ i ∈ Finset.range (r + 1), ((P.coeff i : ℤ) : ℝ) * (p : ℝ) ^ i := by
     unfold polyValue
     rw [Polynomial.eval_eq_sum_range' (show P.natDegree < r + 1 by omega)]
     simp only [Int.cast_sum, Int.cast_mul, Int.cast_pow, Int.cast_natCast]

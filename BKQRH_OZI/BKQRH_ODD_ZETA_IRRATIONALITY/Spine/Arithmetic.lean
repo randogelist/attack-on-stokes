@@ -16,7 +16,7 @@ open scoped Topology ComplexConjugate
 def multiplier (k : ℕ) : Polynomial ℤ :=
   Polynomial.X ^ (3 * (k + 1) - 1) * (Polynomial.X - 1)
 
-def polyValue (P : Polynomial ℤ) (p : ℕ) : ℝ := (P.eval (p : ℤ) : ℝ)
+def polyValue (P : Polynomial ℤ) (p : ℕ) : ℝ := ((P.eval (p : ℤ) : ℤ) : ℝ)
 
 def modelPhase (k : ℕ) (α : ℝ) (P : Polynomial ℤ) (D p : ℕ) : ℝ :=
   α * polyValue (multiplier k) p - polyValue P p / (D : ℝ)
@@ -78,7 +78,7 @@ denominator. All subsequent j work for every nonzero frequency. -/
 theorem rational_model (k : ℕ) (r : ℚ) (P : Polynomial ℤ)
     (D : ℕ) (hd : 0 < D) :
     ∃ (T : Polynomial ℤ) (d : ℕ), 0 < d ∧
-      modelPhase k (r : ℝ) P D = fun p => (T.eval (p : ℤ) : ℝ) / (d : ℝ) := by
+      modelPhase k (r : ℝ) P D = fun p => ((T.eval (p : ℤ) : ℤ) : ℝ) / (d : ℝ) := by
   let T := Polynomial.C (r.num * (D : ℤ)) * multiplier k - Polynomial.C (r.den : ℤ) * P
   refine ⟨T, r.den * D, Nat.mul_pos r.den_pos hd, ?_⟩
   funext p

@@ -28,18 +28,18 @@ theorem rational_phase_translate (l q : ℤ) (x : ℝ) :
 
 private theorem rational_phase_value (T : Polynomial ℤ) (l : ℤ) {D p : ℕ}
     (hd : 0 < D) (hp : 1 ≤ p) (hdiv : D ∣ p - 1) :
-    phaseChar l ((T.eval (p : ℤ) : ℝ) / (D : ℝ)) =
-      phaseChar l ((T.eval 1 : ℝ) / (D : ℝ)) := by
+    phaseChar l (((T.eval (p : ℤ) : ℤ) : ℝ) / (D : ℝ)) =
+      phaseChar l (((T.eval 1 : ℤ) : ℝ) / (D : ℝ)) := by
   have hD : (D : ℝ) ≠ 0 := by exact_mod_cast hd.ne'
   have hint : (D : ℤ) ∣ (p : ℤ) - 1 := by
     have h : (D : ℤ) ∣ ((p - 1 : ℕ) : ℤ) := by exact_mod_cast hdiv
     rwa [Nat.cast_sub hp, Nat.cast_one] at h
   obtain ⟨q, hq⟩ := hint.trans (Polynomial.sub_dvd_eval_sub (p : ℤ) 1 T)
-  have he : (T.eval (p : ℤ) : ℝ) - (T.eval 1 : ℝ) = (D : ℝ) * (q : ℝ) := by
+  have he : ((T.eval (p : ℤ) : ℤ) : ℝ) - ((T.eval 1 : ℤ) : ℝ) = (D : ℝ) * (q : ℝ) := by
     simpa only [Int.cast_sub, Int.cast_mul, Int.cast_natCast] using
       congrArg (fun a : ℤ => (a : ℝ)) hq
-  have hx : (T.eval (p : ℤ) : ℝ) / (D : ℝ) =
-      (T.eval 1 : ℝ) / (D : ℝ) + (q : ℝ) := by
+  have hx : ((T.eval (p : ℤ) : ℤ) : ℝ) / (D : ℝ) =
+      ((T.eval 1 : ℤ) : ℝ) / (D : ℝ) + (q : ℝ) := by
     apply (div_eq_iff hD).mpr
     rw [add_mul, div_mul_cancel₀ _ hD, mul_comm (q : ℝ)]
     linarith
@@ -49,8 +49,8 @@ private theorem rational_phase_value (T : Polynomial ℤ) (l : ℤ) {D p : ℕ}
 the progression modulus absorbs the denominator. -/
 theorem rational_moment_eq (k j X : ℕ) (T : Polynomial ℤ) (D : ℕ)
     (hd : 0 < D) (hj : D ∣ (j + 1).factorial) (l : ℤ) (hm : 0 < pairMass k j X) :
-    normalizedMoment k j X l (fun p => (T.eval (p : ℤ) : ℝ) / (D : ℝ)) =
-      phaseChar l ((T.eval 1 : ℝ) / (D : ℝ)) := by
+    normalizedMoment k j X l (fun p => ((T.eval (p : ℤ) : ℤ) : ℝ) / (D : ℝ)) =
+      phaseChar l (((T.eval 1 : ℤ) : ℝ) / (D : ℝ)) := by
   have hne : (pairMass k j X : ℂ) ≠ 0 := by exact_mod_cast hm.ne'
   unfold normalizedMoment
   apply (div_eq_iff hne).mpr
@@ -65,11 +65,11 @@ limiting character is the value at the residue class 1. -/
 theorem rational_moment (k : ℕ) (T : Polynomial ℤ) (D : ℕ) (hd : 0 < D) :
     ∀ᶠ j in atTop, ∀ l : ℤ, ∃ z : ℂ, ‖z‖ = 1 ∧
       Tendsto (fun X => normalizedMoment k j X l
-        (fun p => (T.eval (p : ℤ) : ℝ) / (D : ℝ))) atTop (𝓝 z) := by
+        (fun p => ((T.eval (p : ℤ) : ℤ) : ℝ) / (D : ℝ))) atTop (𝓝 z) := by
   filter_upwards [eventually_ge_atTop D] with j hj
   have hfac : D ∣ (j + 1).factorial := Nat.dvd_factorial hd (by omega)
   intro l
-  let z := phaseChar l ((T.eval 1 : ℝ) / (D : ℝ))
+  let z := phaseChar l (((T.eval 1 : ℤ) : ℝ) / (D : ℝ))
   refine ⟨z, ?_, ?_⟩
   · unfold z phaseChar
     rw [← Complex.ofReal_mul, Complex.norm_exp_ofReal_mul_I]
