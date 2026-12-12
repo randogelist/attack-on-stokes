@@ -46,9 +46,17 @@ and [disk comparisons](witness/disk_samples.py) concern separate finite calculat
 
 | Target | Source | Job |
 |---|---|---|
-| Native | [c0f07fbb10](https://github.com/randogelist/attack-on-stokes/commit/c0f07fbb107281a228fcae7b381926800c4846bf) | [Leaner 02](https://github.com/randogelist/test/actions/runs/48982507978/job/150658469231) |
-| DiskSamples | [2dcc2d33b2](https://github.com/randogelist/attack-on-stokes/commit/2dcc2d33b2706510c36303cd96edbd105c7227a3) | [Leaner 08](https://github.com/randogelist/test/actions/runs/48982837328/job/150659549085) |
+| Native | [c0f07fbb10](https://github.com/randogelist/attack-on-stokes/commit/c0f07fbb107281a228fcae7b381926800c4846bf) | [Leaner 02, exit 1](https://github.com/randogelist/test/actions/runs/48982507978/job/150658469231) |
+| DiskSamples | [2dcc2d33b2](https://github.com/randogelist/attack-on-stokes/commit/2dcc2d33b2706510c36303cd96edbd105c7227a3) | [Leaner 08, exit 0](https://github.com/randogelist/test/actions/runs/48982837328/job/150659549085) |
 | CertifiedInputs | [dbff74a000](https://github.com/randogelist/attack-on-stokes/commit/dbff74a00033514659e9a8eed5e0dc5ca6e5c0dc) | [Leaner 02](https://github.com/randogelist/test/actions/runs/48983017470/job/150660093057) |
+| CertifiedInputs with corrected index | [8a73390eca](https://github.com/randogelist/attack-on-stokes/commit/8a73390eca885d4b81c08a6c2fba5e5b3d158e9c) | [Leaner 02](https://github.com/randogelist/test/actions/runs/48983273544/job/150660914515) |
+
+The Native build reached Lean and failed at `rational_model`. In
+[the corrected arithmetic module](https://github.com/randogelist/attack-on-stokes/blob/8a73390eca885d4b81c08a6c2fba5e5b3d158e9c/BKQRH_OZI/BKQRH_ODD_ZETA_IRRATIONALITY/Spine/Arithmetic.lean)
+the prime index is explicitly natural and the integer coercion is inside
+`polyValue`. The [new request](https://github.com/randogelist/test/blob/e7259c3fc1e32b33652041d34b10a748fd46cb29/requests/bkqr-runner57-8a73390eca-e02-r2.json)
+pins this change. The DiskSamples pass verifies the implication given
+the sample accuracy and remainder estimates. Those estimates remain inputs.
 
 These job links identify the exact requests. Only matching terminal results
 can establish native work passes. Earlier Euler–Maclaurin attempts
