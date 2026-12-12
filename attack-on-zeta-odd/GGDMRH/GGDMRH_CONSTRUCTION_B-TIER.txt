@@ -1,13 +1,17 @@
 GGDMRH_CONSTRUCTION
 ===================
-VERSION: 1.6
+VERSION: 1.7
 BRANCH: main
 MODE: B-Tier
 TARGET: GGDMRH_CONSTRUCTION
 DEFINITION AUTHORITY: attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt
 ORIGINAL SOURCE SNAPSHOT: 2d7daa20aabfb89b618fd04e6f6fdd90ffe02723
 REVISION 7 SOURCE SNAPSHOT: b462a43616f5e59bc8aa1d6b8d4727d252bd4ba8
-CURRENT RESULTS: Sections 15--16, BX-38--43. See (J8) for WX-01.
+REVISION 8 SOURCE SNAPSHOT: 48744094c7ffc2f11c421ddd492a47f9890ae278
+CURRENT RESULTS: Sections 17--18, BX-44--50. See (U8) for WX-01.
+REQUESTED ROUTE: URH(U_sel) -> GGDMRH(F_zeta) -> GDMRH_7^cofinal.
+The first implication is open. The selected URH premise supplies
+Dirichlet GRH, retained for the final irrationality deduction.
 PROVIDER PIN OBSERVED: randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
 PATCH NOTES OBSERVED AT: 65bf1f1591988e0fb3b73260a2bee50ab815506d
 PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS (unchanged)
@@ -15,7 +19,8 @@ MESO: construct actual GGDMRH witnesses for the prescribed odd-zeta
 family F_zeta={(zeta(2k+1), X^(3k-1)(X-1)): k>=1}, at every L>=2.
 The restricted zeta(7) cofinal-factorial target remains a weaker
 subcase, not a replacement of the full construction target.
-ROUTE: conditional on Dirichlet GRH only. GGDMRH is NOT admitted.
+ROUTE: the selected URH hypothesis supplies Dirichlet GRH. Sections
+1--16 need at most the latter. GGDMRH is NOT admitted.
 
 0. SOURCE ANCHORS AND CLASSIFICATION
 ====================================
@@ -3031,5 +3036,474 @@ approaches to, the same endpoint. The URH conjecture is unchanged.
 
 Paper results only. No Lean execution, work-pass, new certification,
 computed witness, literature-priority claim or change of project goal.
+
+17. REVISION 8 — URH TO GGDMRH TO THE ZETA(7) SPECIALISATION
+================================================================
+Source on main: 48744094c7ffc2f11c421ddd492a47f9890ae278.
+The requested route is
+  URH(U_sel) -> GGDMRH(F_zeta) -> GDMRH_7^cofinal -> Irrational(zeta(7)).
+The first arrow is the research target. The last arrow below retains
+the Dirichlet consequence of the original URH premise. We do not
+assume GGDMRH, a zero law for the auxiliary functions, or FULL_AHVR.
+The all-k target and the weaker k=3 cofinal target remain distinct.
+
+Source interfaces read at this revision
+  langlands-assembly/LanglandsAssembly/UniversalGrandRHBridge.lean
+  The_end_of_rh/TheEndOfRH/Core/Family.lean
+  The_end_of_rh/UniversalRH/{Statement,CanonicalFamily,AxiomaticContext}.lean
+  The_end_of_rh/DirichletGRH/{Statement,FromUniversal}.lean
+  attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt, D01--06, BX-07/08
+  attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/main.lean, GDMRHCP.lean,
+    Spine/{GaussDirection,CenteredComparison,ResolventRealReceiver,Arithmetic}.lean
+Cross-note: GDMRH_B-TIER.txt revision 7, Sections 05--06 and 12W.
+The disk argument below uses only Re s>1 for the all-zero comparison
+and gives a root count. It does not import a fixed-phase estimate.
+
+CX-U  The requested premise. For the fixed selectedUniversal family
+      U_sel and each represented object M, each rho marked as a
+      nontrivial zero of M satisfies Re rho=1/2. This is precisely
+      UNIVERSAL_RH_PLUS U_sel, with the original zero predicates.
+      Role: imply CX-01 by literal Dirichlet coverage. No second
+      independent RH premise is needed in this revision.
+AX-13 Classical complex analysis, including the argument principle,
+      Rouche, Green, the change of variables formula, Stokes, and
+      elementary planar graph counting. The covering estimate used
+      below is proved in BX-46.
+AX-14 Polynomial equidistribution on primes for an irrational leading
+      coefficient, G. Rhin, Sur la repartition modulo 1 des suites
+      f(p), Acta Arithmetica 23 (1973), 217--248. Used only in the
+      irrational direction of BX-49. The rational obstruction does
+      not require this theorem.
+
+[BX-44] URH_SELECTED_DIRICHLET_RESTRICTION_AND_ZETA7_RECEIVER
+Dependencies: stated source interfaces, BX-02/05/09, definition BX-07.
+CX-U implies CX-01. The middle specialisation needs neither premise.
+
+At the source level UNIVERSAL_RH U abbreviates UNIVERSAL_RH_PLUS U.
+The type UniversalCompletedLFamily carries an object type and a
+nontrivialZero predicate. A ZeroCover of A by U sends every marked
+zero of A to a marked zero of U at the same complex number.
+U_sel is canonicalDownwardFamily literalDirichletFamily selectedFamilies.
+Its dirichlet tag already contains every primitive Dirichlet factor
+of positive conductor with the literal L-value zero in the open
+critical strip. In particular it includes conductor one. Apply
+canonicalDirichletCover and DIRICHLET_GRH_OF_UNIVERSAL_COVER:
+  URH(U_sel) -> DIRICHLET_GRH.                                   (U1)
+Explicitly, given q, primitive chi and L(rho,chi)=0 in that strip,
+choose its tagged object and apply CX-U at rho. This uses the
+existing tag, independent of the other family data. It does not
+extend a previously assumed URH to an enlarged family.
+
+For the requested specialisation take k=3, d=9, P(n)=n^8(n-1),
+alpha=zeta(7). Given J>=2 choose j=J and L=j!. The definition of
+GGDMRH(F_zeta) gives an admissible sequence for this L with all
+centered sums, local integrability and area bounds. The multiplicities,
+anchor 2 and projection in D01--05 agree with GDMRHSliceSeven.
+Consequently
+  GGDMRH(F_zeta) -> GDMRH_7^cofinal
+    := [for every J>=2 there is j>=J with GDMRH(3,j!)].           (U2)
+There is no uniformity across j in this assertion.
+
+Under (U1) the comparison in BX-05 converts the area bound on each
+chosen slice into a compact bound for H_{a,q}. In fact just one fixed
+open disk about 1 of radius less than 1/2 suffices for the next step.
+Submean on smaller disks and the bounded comparison give a holomorphic
+subsequential limit there. To the right of 1 the limit is the prime
+series D_alpha, by absolute convergence, |a/q-alpha|<=1/q and r_a->0.
+If alpha=u/v were rational, choose J>=max(v,2). For the resulting j
+every prime p=1 mod j! has P(p)=0 mod v, so the progression PNT gives
+  lim_{sigma down to 1} (sigma-1)D_alpha(sigma)=1.
+A holomorphic limit about 1 gives zero. This proves
+  URH(U_sel) and GDMRH_7^cofinal -> Irrational(zeta(7)).          (U3)
+In the source, ZETA7_GDMRH_COMPARISON_RECEIVER_PUBLIC has an explicit
+comparison premise. GDMRHCP_of_fullAHVR uses a particular provider.
+Here BX-05 and the preceding direct proof supply the paper implication
+without an independent FULL_AHVR admission. No new Lean result is
+claimed for the composition.
+
+[BX-45] GGDMRH_ENTIRE_FUNCTIONS_FROM_PRIMITIVE_COMPLETIONS
+Dependencies: BX-02/05, AX-03/04/05, definition D02--04.
+No CX for the entire functions. CX-01 identifies their logarithmic
+derivatives with the critical-line sums used in GGDMRH.
+
+Fix a row u=(a,q) and P,L. Index the primitive completions Xi_i by
+i=(eta,psi) as in BX-32 and put b_i=b_a(psi). In particular Xi_i is
+the pole-removed xi for the principal pair. Define
+  A_u(s)=product_i Xi_i(s),
+  Rhat_u(s)=sum_i b_i [Xi_i'(s)/Xi_i(s)-Xi_i'(2)/Xi_i(2)],
+  B_u(s)=A_u(s) Rhat_u(s).
+The last expression means the entire function obtained by replacing
+A_u Xi_i'/Xi_i by Xi_i' product_{l!=i} Xi_l, including at common zeros.
+It follows without any zero conjecture that A_u,B_u are entire of
+order at most one, A_u(2)!=0 and B_u(2)=0. Hadamard gives the centered
+sum over ALL completion zeros. Under (U1), A_u is zero-free in Omega
+and Rhat_u=R_u there. This is precisely where location enters.
+
+For two rows u,v at the same L,P put
+  D=A_u A_v,    B=A_u B_v-A_v B_u,
+  P_{u,v}(s)=(D(s)-B(s))(D(s)+B(s)).                             (U4)
+This entire function is nonzero at 2. Under (U1), its zeros in Omega
+are exactly the two level sets R_v-R_u=1 and R_v-R_u=-1. Multiplicities
+are not needed in the count below. Nothing in this construction makes
+P_{u,v} a member of U_sel. Even imposing reflection by multiplying by
+a reflected copy would not supply the required zero cover.
+
+A common small disk is available for all these differences. Use
+s(w)=1/2+(3/2)(1+w)/(1-w), mapping 0 to 2. On |w|<=1/8 one has
+Re s>1+1/4. The identity before centering in BX-05 gives, for two
+admissible rows with q_v>=q_u=p,
+  sup_{|w|<=1/8} |Rhat_v(s(w))-Rhat_u(s(w))|
+             <<_{P,L} p^(-1/(4d)) log(2p).                       (U5)
+Indeed the primitive coefficients away from q are c_L(n)e(aP(n)/q)
+with |c_L|<=phi(L). Replace the phase by alpha in the absolutely
+convergent Mangoldt sum. Split at q^(1/d) and bound the error by
+C min(1,n^d/q) at n coprime to q. At multiples of q the bounded
+coefficient error is absorbed by the second range. Using Lambda<=log n
+gives O(q^(-1/(4d)) log(2q)), also at the anchor 2. The parity terms
+at 1 and -1 have coefficient errors O(1/q) and the principal term
+is O(q^(-1/2)) by Weil. Subtract the common limiting expression.
+This proof of (U5) lies in Re s>1 and needs no RH assumption.
+
+[BX-46] TWO_LEVEL_SET_COUNT_CONTROLS_COMPACT_GROWTH
+Dependencies: AX-05/13. No CX. This is the elementary three-target
+case of Ahlfors' covering surface method.
+
+Let f be holomorphic in |w|<1, with |f|<=1/2 on |w|<=1/8.
+Given 0<r<R<1, let n(R) count DISTINCT preimages of {1,-1} in
+|w|<=R. Then
+  log(1+sup_{|w|<=r}|f(w)|) <= C_{r,R}(1+n(R)).                  (U6)
+Uniformity in f and the use of distinct points are important.
+
+Proof. The constant case is immediate. Map to the unit sphere by
+stereographic projection. Let S(t) be the spherical area covered by
+|w|<t with multiplicity, divided by 4pi. Let l(t) be the spherical
+length of the image of its boundary, with parametrization retained.
+For 0<t<R we first prove
+  S(t) <= n(R)+C l(t).                                           (U7)
+
+Draw three great semicircles between two antipodal poles, with the
+three points 1,-1,infinity in different open faces. For example take
+poles i,-i and separate the three equatorial points by meridians.
+Rotate the graph by a random rotation with a smooth probability
+density supported sufficiently near the identity. The points stay in
+their respective faces. Almost surely the graph misses the finitely
+many critical values on the closed disk, its two vertices miss the
+boundary image, and its edges meet that image transversely. Indeed a
+random vertex has a smooth area density, and a random great-circle
+normal has a smooth area density. Normals producing a tangency at a
+regular point trace a curve, and the finitely many singular images
+are avoided. The pullback is a finite embedded graph with V trivalent
+interior vertices and B transverse hits at the boundary. Include the
+boundary circle, making each hit trivalent. When B=0 add a dummy
+bivalent vertex on it. Closed internal loops may likewise be given
+bivalent vertices.
+
+Euler's formula, allowing disconnected graphs, yields at least
+(V+B)/2 complementary regions inside the disk. At most B touch the
+boundary if B>0. For B=0 at most one does and Euler gives at least
+1+V/2 regions inside. Thus at least (V-B)/2 interior regions remain.
+Each such component maps properly onto its target face: its closure
+is interior to the disk, its boundary maps to the graph, and the
+nonconstant image is open and relatively closed in the connected
+face. Each therefore contains a distinct preimage of that face's
+marked point. Infinity has no preimages. It follows that
+  2 n(R) >= V-B.
+
+For each vertex its distribution omega is a smooth mass-one area
+form on the sphere. The difference from normalized spherical area
+is d eta for a smooth bounded one-form eta, by the zero-integral
+criterion for two-forms on the sphere. Change of variables and Stokes
+give its expected preimage count S(t)+O(l(t)). Hence
+E[V]=2S(t)+O(l(t)). Moreover E[B]<=C l(t): for each supporting
+great circle the probability that a fixed point is within distance
+epsilon of it is O(epsilon) by the bounded rotation density.
+Each transverse crossing costs at least 2 epsilon of parametrized
+length inside that band for small enough epsilon. Integrate first
+over the curve and then use Fatou as epsilon decreases to zero.
+Summing the three bounds and taking expectations proves (U7).
+
+The spherical length density is 2|f'|/(1+|f|^2). Cauchy-Schwarz
+on the circle gives l(t)^2<=8pi^2 t S'(t). If S(u)>2n(R) at
+some u<R, (U7) implies S'(t)>=c S(t)^2/t throughout [u,R).
+Integrating the derivative of -1/S gives S(u)<=C/log(R/u).
+Otherwise S(u)<=2n(R). Thus for r<u<R fixed,
+  S(u) <<_{u,R} 1+n(R).
+Near zero S(t)=O(t^2) for t<=1/16 by the small-disk hypothesis and
+Cauchy's estimate. For g=log(1+|f|^2) its Laplacian is the squared
+spherical length density. Green's formula gives
+  mean_{|w|=u} g = g(0)+2 int_0^u S(t)dt/t <<_{u,R} 1+n(R).
+Apply the Poisson majorant to nonnegative subharmonic g on the
+smaller radius r, and use (1+x)^2<=2(1+x^2). This proves (U6).
+
+[BX-47] URH_GGDMRH_EQUIVALENCE_WITH_OFF_LINE_ZERO_COUNTS
+Dependencies: BX-02/05/44--46, AX-05. CX-U through (U1).
+
+!!  The missing first implication has an exact test involving only
+zeros of the explicit entire functions (U4), with a logarithmic
+scale measured at the SMALLER conductor. Fix a slice (alpha,P,L).
+The following statements are equivalent under URH(U_sel).
+
+  A. There is a GGDMRH_MS witness for this slice.
+  B. There are admissible u_i=(a_i,q_i) with q_{i+1}>=2q_i such
+     that, on each compact K inside Omega, P_{u_i,u_{i+1}} has
+     no zeros in K for all sufficiently large i.
+  C. There is such a doubling sequence with, for every compact
+     K inside Omega,
+       # {s in K : P_{u_i,u_{i+1}}(s)=0} = o_K(log q_i).           (U8)
+
+Proof of A -> B. Thin the given sequence to a doubling sequence.
+By definition and submean R_i is locally bounded. Montel gives
+subsequential limits and (U5) together with the absolute convergence
+argument there gives a unique germ at 2. Thus the whole thinned
+sequence converges locally uniformly by analytic uniqueness. Its
+consecutive differences tend to zero on every compact. Now use
+(U4) and the absence of zeros of D in Omega. B -> C is immediate.
+
+Proof of C -> A. Let f_i(w)=(R_{i+1}-R_i)(s(w)). By (U5) the small
+disk condition in BX-46 holds eventually. For r<R<1 the image of
+the closed R-disk is compact in Omega. Equations (U4),(U6),(U8)
+therefore give
+  log(1+sup_{|w|<=r}|f_i(w)|)=o_r(log q_i).
+Fix 1/8<r<r'<1. Three circles between 1/8 and r' with intermediate
+radius r gives, with lambda=log(r'/r)/log(8r')>0,
+  sup_{|w|<=r}|f_i| <= q_i^(-lambda/(4d)+o(1)).
+These suprema are summable because the q_i at least double. Hence
+R_i converges locally uniformly on Omega. The centered summability
+and integrability conditions follow from CX-01, BX-02 and local
+holomorphy. This gives A and proves the equivalence. There is no
+upper restriction on the jumps q_{i+1}/q_i.
+
+For comparison, what is already supplied by individual zero location?
+BX-03 gives |R_u|<<_K sqrt(q_u) for each row by positivity of the
+all-row mean square. At w=0 we have f_i(0)=0. Apply Jensen on a disk
+strictly larger than the disk containing the inverse image of K to
+1-f_i^2, which has value 1 at 0. This gives even with multiplicity
+  # roots on K <<_K 1+log q_{i+1}.                               (U9)
+For bounded conductor ratios the gap between (U9) and the sufficient
+bound (U8) is from O(log q_i) to o(log q_i). The doubling witness
+in (U8) need not have bounded ratios. The counting estimate itself
+has not been improved to little-o at the prescribed phases.
+
+Consequence for the requested arrow. Under (U1), imposing (U8) for
+every k>=1, L>=2 at alpha=zeta(2k+1), P=Q_k, is EQUIVALENT to full
+GGDMRH(F_zeta). Restricting (U8) to k=3 and cofinally many L=j!
+is equivalent to GDMRH_7^cofinal. Neither assertion is assumed.
+
+[BX-48] GGDMRH_DIVISOR_RETENTION_AND_OBSTRUCTION_TO_DIRECT_PACKAGING
+Dependencies: AX-01/03/07, BX-45. No CX for the full divisors.
+
+Here P=Q_k, q>d, a nonzero modulo q. At any completion zero rho in
+the row, let m_psi be the sum over eta of the nonnegative integer
+multiplicities and M=sum_psi m_psi>0. The residue of Rhat_u at rho is
+  c=sum_psi b_a(psi)m_psi.
+In fact Re c is nonzero. Put
+  A_v=sum_{x in F_q^*, P(x)=v} sum_psi m_psi conj(psi(x)).
+All A_v are in Q(zeta_{q-1}), where zeta_n denotes a primitive n-th
+root of unity here. The only unit root of P is 1, so A_0=M. Also
+  (q-1)c=sum_v A_v zeta_q^(av).
+If Re c=0, sum_v (A_v+conj(A_{-v})) zeta_q^(av)=0. Since q and
+q-1 are coprime the q-th cyclotomic polynomial stays irreducible
+over Q(zeta_{q-1}) by the cyclotomic degree formula. Thus all these
+coefficients equal the constant coefficient 2M. Their sum would be
+2qM. Character orthogonality instead gives 2(q-1)m_principal<=2(q-1)M,
+a contradiction. This argument allows arbitrary common zeros.
+
+There is also a global obstruction. For q>2d+1 and any nonzero
+complex scalar lambda, infinitely many residues of lambda Rhat_u
+are nonreal. We give details to distinguish this from mere speculation
+about independence of zeros.
+
+Suppose otherwise. With i=(eta,psi) put c_i=Im(lambda b_i).
+Then sum_i c_i ord_rho Xi_i=0 except at finitely many rho.
+The order-one Hadamard formula, centered at 2, makes
+  sum_i c_i Xi_i'/Xi_i
+a constant plus a rational function. Subtract its value at s from
+that at s+2. The gamma recurrence turns every digamma difference
+into a rational function, the conductor constants cancel and the
+principal s(s-1) correction is rational too. Hence
+  g(s+2)-g(s) is rational,    g=sum_i c_i L_i'/L_i.
+Here L_i is the primitive Dirichlet L-function before completion.
+On the positive real axis this difference is O(2^(-s)) at infinity
+by the absolutely convergent Euler derivatives. A rational function
+of that decay is zero. Periodicity and the limit g(s+2n)->0 give
+g=0 on Re s>1. Uniqueness of Dirichlet series yields
+  sum_i c_i chi_i(p)=0
+at every prime p not dividing Lq. Each unit class modulo Lq contains
+such a prime. On units the primitive inducers give all the distinct
+characters of that group by CRT. Orthogonality forces all c_i=0.
+
+Consequently all lambda b_a(psi) would be real. Character inversion
+would give lambda e(aP(x^(-1))/q)=conj(lambda e(aP(x)/q)) on units,
+so P(x)+P(x^(-1)) would be constant mod q. Multiplication by x^d
+would give a polynomial of degree 2d with nonzero leading coefficient
+vanishing on q-1>2d points. This proves the claimed obstruction.
+
+A logarithmic derivative of a meromorphic function has integer
+residues. Even a scalar rescaling with an entire correction and
+finitely many pole corrections cannot turn this particular sum into
+one. Under (U1) this applies to R_u itself. It rules out identifying
+the row with one ordinary completed logarithmic derivative. It does
+not prove logical independence from URH and does not obstruct the
+separate entire products (U4). The nontrivial question for (U4)
+is the distribution of their NEW zeros in Omega.
+
+[BX-49] ZETA7_ONE_ZERO_SPECIALISATION
+Dependencies: BX-05/45 for the initial identity, AX-04/07/13/14.
+No CX for the count with Rhat. CX-U only for identification with
+the critical-line resolvent and the upstream GGDMRH comparison.
+
+!!  A weaker zero test detects the arithmetic endpoint alone. It uses
+one explicit shrinking disk per prime, entirely inside Re s>1.
+Take d=9, P(X)=X^8(X-1), any fixed L>=2 and any real alpha. For
+a nonzero row u=(a,q) with |a/q-alpha|<=2/q define
+  T_u(s)=A_u(s)+(90/log q) B_u(s),
+  Delta_q={s : |(s-1)log q - 90| < 9}.                           (U10)
+For each fixed L the following counts hold for all sufficiently
+large primes q, uniformly over these choices of a:
+  alpha irrational                      -> no zeros in Delta_q,
+  alpha rational, denominator divides L -> exactly one simple zero
+                                           in Delta_q.
+The denominator is taken in lowest terms.
+
+Proof. Write z=(s-1)log q, |z-90|<=9, x=Re z>=81. The products A_u
+are nonzero on this region by absolute convergence of the Euler
+products and the elementary completion factors. Put
+  D_beta(s)=phi(L) sum_{p=1 mod L} log(p) e(beta P(p)) p^(-s),
+where p denotes primes and beta=a/q. On this right-hand disk the
+unconditional logarithmic derivative identity of BX-05 gives
+  Rhat_u(1+z/log q)/log q = -D_beta(1+z/log q)/log q + o(1).
+Indeed the anchor, gamma corrections, higher powers and exceptional
+primes are uniformly O_L(1) before division. The remaining principal
+term after division is r_a/z=O(q^(-1/2)) by Weil.
+
+Put Y=q^(1/18). Up to Y replace beta by alpha. The phase error is
+O(q^(-1/2)), and the absolute weighted mass is O_L(log q).
+For p>Y, fixed-modulus PNT and partial summation give
+  (phi(L)/log q) sum_{p>Y,p=1 mod L} log(p) p^(-1-x/log q)
+      = exp(-x/18)/x+o(1).
+The error is uniform since the relative PNT error on [Y,infinity)
+tends to zero and x stays in [81,99].
+
+If alpha is rational with denominator dividing L, the phase at alpha
+is 1 on this progression. Up to Y the normalized sum tends uniformly
+to int_0^(1/18) exp(-zt)dt=(1-exp(-z/18))/z. This follows by partial
+summation with the same progression PNT. If alpha is irrational,
+expand the progression indicator additively. Each polynomial
+alpha P(n)+rn/L has irrational leading coefficient. Rhin's theorem
+and partial summation for the log weight give
+  phi(L) sum_{p<=y,p=1 mod L} log(p)e(alpha P(p))=o(y).
+Partial summation again gives o(1) for the normalized sum up to Y,
+uniformly on the closed z-disk. In both applications an o(y) error
+can be split at a fixed large cutoff, after which its normalized
+integral is bounded by an arbitrarily small constant times
+(1/log q) int_1^Y dt/t. The fixed prefix tends to zero.
+
+On |z-90|=9 the rational case therefore gives
+  |T_u/A_u - (1-90/z)| <= (180/81) exp(-81/18)+o(1)
+                          < 1/11 <= |1-90/z|.
+The two tail terms come from the actual tail and the omitted main
+integral. Rouche gives exactly one zero counted with multiplicity,
+hence a simple zero. In the irrational case
+  |T_u/A_u-1| <= (90/81) exp(-81/18)+o(1) < 1
+on the entire disk, so there is no zero. This proves the counts.
+
+Set alpha=zeta(7). Use a genuine nearest row, or compute the nearest
+nonzero row to q A_{3,J} of BX-19 with 2^J>=4q. Either rule obeys
+the distance bound of (U10). Thus without any RH hypothesis,
+  Irrational(zeta(7))
+    iff for cofinally many fixed L=j!, arbitrarily large prime q
+        have no T_u zero in Delta_q.                              (U11)
+In the forward direction this holds for every fixed L and eventually
+every q. In the reverse direction a rational denominator divides all
+sufficiently large factorials. Under (U1), a GGDMRH_MS witness at L
+directly gives the zero exclusion on its own sequence: local bounds
+near 1 make (90/log q)R_u uniformly small there. This is a second
+proof of (U3) using only the rational half of the count.
+
+CORRECTION: For the zeta(7) consequence alone, one may target (U11).
+It is much narrower in scope than (U8). Proving (U11) at the actual
+phase is still exactly the irrationality problem. T_u is an explicit
+combination of completions and derivatives. It has not been identified
+as an admitted object of U_sel. Its zero exclusion does not follow
+by applying URH separately to the factors A_u.
+
+[BX-50] SINGLE_FUNCTION_URH_GGDMRH_AND_ZETA7_CRITERION
+Dependencies: BX-03/05/39/44/45/49, AX-05/13. CX-U through (U1).
+
+!  One can test both stages using the SAME function T_u from (U10).
+Define it by that formula also for general k,L. On any admissible
+sequence with log q_{i+1}=O(log q_i), the following are equivalent:
+  A. GGDMRH_MS on this sequence.
+  B. Every compact K in Omega eventually contains no zero of T_{u_i}.
+  C. For every compact K in Omega,
+       number of zeros of T_{u_i} in K, WITH multiplicity,
+                           = o_K(log q_i).                       (U12)
+In particular this works on any fixed dyadic choice of primes.
+For arbitrary gaps use BX-47. We do not restrict the original
+existential definition to dyadic witnesses.
+
+A implies B because A_{u_i} is zero-free in Omega and R_{u_i} is
+locally uniformly bounded, hence T_{u_i}/A_{u_i}->1 on compacts.
+B implies C. To prove C implies A work in the chart of BX-45.
+Write g_i(w)=1+(90/log q_i) R_{u_i}(s(w)). On |w|<=1/8 the
+absolute-convergence proof of (U5) gives g_i->1 uniformly. On each
+larger fixed closed disk of radius R<1, BX-03 gives
+  sup |g_i| <= 1+C_R sqrt(q_i)/log q_i.
+Form the disk Blaschke product b_i with factors
+  R(w-a)/(R^2-conj(a)w)
+over the zeros a of g_i in |w|<R, counted with multiplicity.
+These are the zeros of T_{u_i} there by (U1). All lie outside
+|w|<=1/8 eventually. The factors have modulus one on |w|=R
+and at most one inside. On |w|<=1/16 their moduli are bounded
+below by a positive constant depending on R. There are o(log q_i)
+factors. Consequently
+  h_i(w)=log|g_i(w)/b_i(w)|/log q_i
+is harmonic on |w|<R, with removable quotients at the zeros,
+and h_i->0 uniformly on |w|<=1/16. The boundary modulus bound
+and maximum principle for g_i/b_i give h_i<=C'_R independently of i.
+Harnack applied to C'_R+1-h_i gives two-sided local bounds and
+harmonic compactness. Every subsequential limit vanishes on an
+open disk, hence vanishes everywhere. Thus h_i->0 on compacts.
+Since |b_i|<=1 we obtain
+  log(1+sup_K |R_{u_i}|)=o_K(log q_i).
+The elementary log q_i factor in recovering R_{u_i} is harmless.
+The bound on consecutive logarithms makes log q_i comparable with
+log min(q_i,q_{i-1}). The first-doubling argument of BX-39, using
+BX-05 or (U5), now gives A. This proves (U12).
+
+For k=3 and cofinally many L=j!, the no-zero conclusion in (U10)
+only asks about a shrinking region near 1. Full GGDMRH requires
+control on every compact of Omega. With CX-U one may pursue (U12)
+on a dyadic sequence as a sufficient route to the original target.
+The zero law of A_u, a product of the original completions, supplies
+only the denominators in this argument. The extra zeros of T_u still
+require an estimate.
+
+18. UPDATED ACTIVE STATUS
+=========================
+BX-01--43 retained. BX-44--50 are paper derivations.
+BX-44  Literal URH restriction, pure specialisation and receiver (U1)--(U3).
+BX-45  Entire products of completions and derivatives, common germ (U4)--(U5).
+BX-46  Two-level counting inequality with distinct points (U6)--(U7).
+BX-47  Exact off-line root-count criterion (U8), available bound (U9).
+BX-48  Survival of every constituent pole and failure of the proposed
+       identification with a single meromorphic logarithmic derivative.
+BX-49  One simple zero versus no zero in the zeta(7) test (U10)--(U11).
+BX-50  Same single function as in (U10), all-compact criterion (U12)
+       for sequences with bounded ratios of consecutive logarithms.
+CX-U   URH on the already selected tagged family. It supplies CX-01.
+       No other research premise is added to the requested chain.
+
+WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
+Under URH(U_sel), prove (U8) for every fixed k>=1, L>=2 at
+alpha=zeta(2k+1), P=Q_k. Equations (J8) and (U8) are equivalent
+ways to state this one gap in the current conditional setting.
+The k=3 cofinal-factorial restriction suffices for the specialisation
+and is also unresolved. The direct test (U11) is an alternative
+arithmetic endpoint only. No unproved zero coverage or estimate has
+been added to URH, and no implication from URH alone to GGDMRH is
+claimed. No change of the underlying project goal.
+
+No new Lean execution, work pass, certificate or priority claim.
 
 Remaining WX endpoints: 1

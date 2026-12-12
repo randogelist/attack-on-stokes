@@ -369,3 +369,22 @@ BX-43 gives a separate single-scale criterion for irrationality.
 The last two arithmetic estimates use no RH hypothesis. The comparison
 to GGDMRH still uses Dirichlet GRH. The estimate in (J8) remains open
 at the prescribed odd-zeta phases. This adds no assumption to URH.
+
+### From selected URH to the odd-zeta specialisation
+
+[Revision 1.7, Section 17](../attack-on-zeta-odd/GGDMRH/GGDMRH_CONSTRUCTION_B-TIER.txt)
+uses the existing Dirichlet tag of the selected universal family.
+Its URH premise supplies primitive Dirichlet GRH. At each fixed slice,
+BX-47 makes GGDMRH equivalent under this premise to a bound on the
+number of distinct zeros of (U4) in compact subsets of Re s > 1/2.
+For an admissible sequence with at least doubling conductors the
+required count is o(log q) at the smaller conductor of each pair.
+The existence of a suitable sequence is open.
+
+BX-48 rules out a direct identification of the weighted logarithmic
+derivative with a single meromorphic logarithmic derivative. BX-49
+gives a separate shrinking-disk zero criterion for irrationality of
+zeta(7). BX-50 connects the same single entire function to full
+GGDMRH on sequences with bounded ratios of consecutive logarithms.
+The auxiliary entire functions have no established zero cover by
+the selected family. The URH premise and its family remain unchanged.
