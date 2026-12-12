@@ -1,0 +1,80 @@
+import OddZeta.Uniform10r3.Spine.Hankel
+import OddZeta.Uniform10r3.Spine.Fourier
+
+/-!
+The uniform target and its reduction to explicit statements about the concrete
+derivative Hankel matrix. No proof of the remaining hypotheses is assumed
+globally. The unconditional endpoint is still open.
+-/
+noncomputable section
+namespace UniformOddZeta
+open Filter
+
+/-- The intended theorem in the same Riemann zeta convention as Solution6r. -/
+def Target : Prop := ∀ r : ℕ, Odd r → 3 ≤ r →
+  ∃ s : ℕ, Odd s ∧ r + 2 ≤ s ∧ 3 * s < 10 * r ∧
+    ∀ q : ℚ, riemannZeta (s : ℂ) ≠ (q : ℂ)
+
+/-- Paper p. 2, the finite linear-form expansion. -/
+def Expansion (r : ℕ) : Prop :=
+  ∀ᶠ t : ℕ in atTop, ∀ e ≤ 2 * halfDegree r t, IsForm r (moment r t e)
+
+/-- Paper pp. 9-10. A cofinal sequence suffices here. -/
+def Nonvanishing (r : ℕ) : Prop :=
+  ∃ᶠ t : ℕ in atTop, ∃ I J : Pick r t, delta r t I J ≠ 0
+
+/-- Paper pp. 3-4. The index sets may vary with the scale. -/
+def UpperEstimate (r : ℕ) : Prop :=
+  ∀ᶠ t : ℕ in atTop, ∀ I J : Pick r t, delta r t I J ≠ 0 →
+    scaledLog r t (delta r t I J) ≤ analyticRate (ratio r) + 1 / 1000
+
+/-- Paper pp. 5-8, including the fixed common denominator under rationality.
+The free real g cancels exactly, including when instantiated with Euler's constant. -/
+def LowerEstimate (r : ℕ) : Prop :=
+  RationalWindow r → ∃ g : ℝ, ∀ᶠ t : ℕ in atTop, ∀ I J : Pick r t,
+    delta r t I J ≠ 0 → RatValue (delta r t I J) →
+    arithmeticRate (ratio r) g - 1 / 1000 ≤ scaledLog r t (delta r t I J)
+
+/-- Verify that the Fourier calculation uses the energy in the comparison. -/
+theorem energy_eq (x : ℝ) :
+    Fourier.energy (U1 x) (U2 x) (U3 x) (U4 x) (C x) = T x := rfl
+
+theorem irrational_of_estimates (r : ℕ) (hr : Odd r) (h3 : 3 ≤ r)
+    (hexp : Expansion r) (hnv : Nonvanishing r)
+    (hup : UpperEstimate r) (hlo : LowerEstimate r) :
+    ∃ s : ℕ, Window r s ∧ Irrational (OddZeta.zetaR s) := by
+  classical
+  by_contra hnone
+  have hall : RationalWindow r := by
+    intro s hw
+    by_contra hnot
+    exact hnone ⟨s, hw, hnot⟩
+  obtain ⟨g, hl⟩ := hlo hall
+  unfold Expansion at hexp
+  unfold UpperEstimate at hup
+  unfold Nonvanishing at hnv
+  obtain ⟨t, ⟨I, J, hn⟩, ht, hu, hb⟩ :=
+    (hnv.and_eventually (hexp.and (hup.and hl))).exists
+  have hq := rational_minor hr hall ht I J
+  exact incompatible_estimates r hr h3 g (scaledLog r t (delta r t I J))
+    (hb I J hn hq) (hu I J hn)
+
+/-- This implication has four explicit hypotheses and is not the unconditional target. -/
+theorem target_of_estimates
+    (expansion : ∀ r : ℕ, Odd r → 3 ≤ r → Expansion r)
+    (nonvanishing : ∀ r : ℕ, Odd r → 3 ≤ r → Nonvanishing r)
+    (upper : ∀ r : ℕ, Odd r → 3 ≤ r → UpperEstimate r)
+    (lower : ∀ r : ℕ, Odd r → 3 ≤ r → LowerEstimate r) : Target := by
+  intro r hr h3
+  obtain ⟨s, ⟨ho, hl, hu⟩, hi⟩ :=
+    irrational_of_estimates r hr h3 (expansion r hr h3) (nonvanishing r hr h3)
+      (upper r hr h3) (lower r hr h3)
+  exact ⟨s, ho, hl, hu, OddZeta.riemannZeta_ne_ratCast_of_irrational (by omega) hi⟩
+
+#print axioms UniformOddZeta.uniform_gap
+#print axioms UniformOddZeta.rational_minor
+#print axioms UniformOddZeta.Fourier.finite_weight_bound
+#print axioms UniformOddZeta.target_of_estimates
+#check UniformOddZeta.target_of_estimates
+
+end UniformOddZeta

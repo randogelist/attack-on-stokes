@@ -48,8 +48,8 @@ theorem window_finset (r s : ℕ) (hr : Odd r) :
   constructor
   · rintro ⟨⟨h, h'⟩, hs⟩
     exact ⟨hs, h, by omega⟩
-  · rintro ⟨hs,h,h'⟩
-    exact ⟨⟨h, by omega⟩, hs⟩
+  · rintro ⟨⟨b, hb⟩, h, h'⟩
+    exact ⟨⟨h, by omega⟩, ⟨b, hb⟩⟩
 
 theorem window_subset_six (r s : ℕ) (hs : Window r s) :
     s ∈ (Finset.Icc (r + 2) (6 * r - 1)).filter Odd := by
