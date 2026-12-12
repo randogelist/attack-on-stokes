@@ -349,3 +349,23 @@ construction dossier). The individual-object URH statements above do not
 by themselves establish this additional family uniformity. This is a
 cross-reference and paper derivation only; the selected original URH
 conjecture and its analytic hypotheses remain unchanged.
+
+### Finite arithmetic criterion for the same junction
+
+[Revision 1.6 of the construction dossier](../attack-on-zeta-odd/GGDMRH/GGDMRH_CONSTRUCTION_B-TIER.txt)
+continues the same conditional comparison in Section 15. BX-38 integrates
+the squared modulus of a finite integer transform over a bounded
+rectangle, keeping the cross terms between integers. BX-39 proves an
+exact criterion on any admissible sequence, including arbitrarily large
+gaps. The growth scale is the smaller of two adjacent conductors.
+BX-40 uses the even values of the odd-zeta polynomial to control the
+rounding boundaries and obtains the two-way integer test (J8).
+
+BX-41 computes the first two terms of the all-numerator mean of the
+earlier diagonal energy. BX-42 proves cancellation for the prescribed
+numerators on a range of Mangoldt indices and bounds the full Riesz
+signal around the scale R^(2/d) in a dyadic prime average.
+BX-43 gives a separate single-scale criterion for irrationality.
+The last two arithmetic estimates use no RH hypothesis. The comparison
+to GGDMRH still uses Dirichlet GRH. The estimate in (J8) remains open
+at the prescribed odd-zeta phases. This adds no assumption to URH.

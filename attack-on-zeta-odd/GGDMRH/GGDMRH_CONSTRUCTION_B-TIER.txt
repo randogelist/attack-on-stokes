@@ -1,11 +1,13 @@
 GGDMRH_CONSTRUCTION
 ===================
-VERSION: 1.5
+VERSION: 1.6
 BRANCH: main
 MODE: B-Tier
 TARGET: GGDMRH_CONSTRUCTION
 DEFINITION AUTHORITY: attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt
-SOURCE SNAPSHOT: 2d7daa20aabfb89b618fd04e6f6fdd90ffe02723
+ORIGINAL SOURCE SNAPSHOT: 2d7daa20aabfb89b618fd04e6f6fdd90ffe02723
+REVISION 7 SOURCE SNAPSHOT: b462a43616f5e59bc8aa1d6b8d4727d252bd4ba8
+CURRENT RESULTS: Sections 15--16, BX-38--43. See (J8) for WX-01.
 PROVIDER PIN OBSERVED: randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
 PATCH NOTES OBSERVED AT: 65bf1f1591988e0fb3b73260a2bee50ab815506d
 PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS (unchanged)
@@ -2528,5 +2530,506 @@ assistant-local Lean/Lake/kernel run, explicit hashing, new
 worker assignment, submission, CI/GitHub state polling,
 provider-pin adoption, certification, database admission or
 binary publication. B-Tier paper derivations only.
+
+
+15. REVISION 7 — GGDMRH_URH_JUNCTION ON ARBITRARY PRIME SEQUENCES
+=================================================================
+Base on main: b462a43616f5e59bc8aa1d6b8d4727d252bd4ba8.
+This continues Sections 13 and 14 with the same cubic kernel, the same
+integer signal W, the same primitive characters and the same WX-01.
+The historical URH conjecture is unchanged. CX-01 is Dirichlet GRH,
+including conductor one. It is the only research hypothesis here.
+BX-42 and the arithmetic criterion in BX-43 do not use it.
+All new derivations are on paper.
+
+Cross-note used for comparison and derivation
+  GDMRH_B-TIER.txt, revision 6, Sections 09, 12D, 12I and 12K.
+  These supply the ideas of comparison with a rational pole, controlling
+  large gaps between primes, local sampling of the prescribed rows and
+  using a varying factorial in an irrationality test. The derivations
+  below use the historical URH signal and specify their own quantifiers.
+
+AX-11  Rational interval approximation to computable finite sums,
+       elementary integration of exponentials and circle submean.
+AX-12  Continued fractions, the fixed and polylogarithmic modulus PNT
+       (Siegel-Walfisz), and the classical polynomial prime sum bound
+       of Harman, in the single-frequency form stated in BX-43.
+       Only BX-43 uses the last two estimates.
+
+Write H(q)=1+ceil(log_2(ceil(log_2 q))) for h_q in BX-36. Use natural
+logarithms unless a base is displayed. The letter h below is an
+integer window index. H_{a,q}(s) is still the prime function of BX-05.
+
+[BX-38] GGDMRH_URH_FINITE_RECTANGLE_GRAM_EQUIVALENCE
+Dependencies: BX-02/32--34, AX-05/11. CX-01 for the equivalence.
+
+CORRECTION: The diagonal sum V_q^U controls a stronger norm than is
+needed for compact convergence. Integrate the squared modulus AFTER
+summing W(N) on a bounded rectangle. This keeps the cancellations
+between different integers. We make no converse claim for V_q^U.
+
+For an integer h>=2 put
+  D_h={z=sigma+it : 1/h<=sigma<=h, |t|<=h},  Y=q^h,
+  T_{q,h}(a;z)=sum_{2<=N<=Y} W_{a,q}(N) N^(-1-z),
+  E(q,h,a)=integral_{D_h} |T_{q,h}(a;z)|^2 dA(z).
+This quantity is a finite arithmetic expression. Set
+  K_h(N,M)=[(NM)^(-1/h)-(NM)^(-h)]/log(NM)
+            * 2 sin(h log(M/N))/log(M/N),
+where the last factor is 2h if M=N. Then
+  E(q,h,a)=sum_{2<=N,M<=Y} W(N) conj(W(M)) K_h(N,M)/(NM).       (J1)
+Integrating the two real variables proves this formula, including the
+diagonal value. The matrix K_h is positive semidefinite because it is
+a Gram matrix. Individual entries may be negative. The largest
+Mangoldt index is 2q^h, and the formula needs no zeros or continuation.
+
+Uniformly for z in D_h, BX-32 and an integral comparison give
+  |U_{a,q}(z)-T_{q,h}(a;z)|
+     <<_L sqrt(q) sum_{N>Y} log^2(2LqN) N^(-1-1/h)
+     <<_L q^(-1/2) h^3 (1+log q)^2.                              (J2)
+Indeed on [N-1,N] use N<=2x, then set x=Y exp(u). The three resulting
+moments of exp(-u/h) are h,h^2,2h^3 and Y^(-1/h)=1/q. In particular
+the right side is o(1) even uniformly for 2<=h<=H(q).
+
+For ANY fixed admissible sequence (a_j,q_j), q_j tending to infinity,
+  GGDMRH_MS on that sequence
+     iff for each fixed h>=2, sup_j E(q_j,h,a_j)<infinity.         (J3)
+The finite nongood prefix is immaterial throughout. BX-34 and (J2)
+give the forward implication. For the reverse, a compact K in Re z>0
+has a fixed closed disk neighborhood within D_h for some h. Submean
+on disks of a common radius r about its points bounds sup_K |T| by
+sqrt(E)/(sqrt(pi) r). Apply (J2) and BX-34. No single unbounded
+vertical line is being controlled by a compact seminorm.
+
+The diagonal part of (J1) is bounded by O_L(h^2) at every row. In
+fact |W(N)|<<_L sqrt(N) by BX-32 and K_h(N,N)<=h N^(-2/h)/log N.
+Use sum_{N>=2} N^(-1-2/h)<<h. Thus for fixed h one only needs an
+upper bound on the real sum of the off-diagonal terms. Bounding the
+sum of their absolute values would discard cancellation.
+
+[BX-39] GGDMRH_URH_ADJACENT_CONDUCTOR_CRITERION
+Dependencies: BX-05/06/34/38, AX-04/05. CX-01.
+
+!!  One scalar per adjacent pair suffices even if the conductors grow
+arbitrarily fast. There is no prescribed speed of approach to Re z=0.
+For j>=2 put
+  t_j=min(q_{j-1},q_j),
+  C_j=min_{2<=h<=H(q_j)} t_j^(1/h) [1+E(q_j,h,a_j)].
+Then on the SAME admissible sequence
+  GGDMRH_MS  iff  log C_j/log t_j -> 0.                           (J4)
+In particular the original existence assertion is equivalent to the
+existence of such a sequence satisfying (J4). On dyadic primes t_j
+can be replaced by q_j since their logarithms are comparable. The
+use of t_j in the general statement protects against arbitrarily
+large jumps. A bound relative only to the new q_j would not give the
+following proof when the jumps are unrestricted.
+
+Necessity follows by fixing h in (J3). Eventually h<=H(q_j), hence
+limsup log C_j/log t_j <= 1/h. Let h tend to infinity. Conversely,
+if (J4) holds, any minimizing h_j tends to infinity by the penalty
+t_j^(1/h_j), and E(q_j,h_j,a_j)<=t_j^o(1). Submean on fixed disks
+around any fixed compact K and (J2) give sup_K |U_j|=O_K(t_j^epsilon)
+for every epsilon>0. The comparison in BX-34, its nonzero multiplier
+and BX-05 give the same assertion for H_j=H_{a_j,q_j} on Omega.
+
+Here is the step needed for sparse sequences. Start at any sufficiently
+large index i with p=q_i and take the first j>i with q_j>=2p. Then
+t_i<=p and t_j<=q_{j-1}<2p. On every fixed outer disk of the chart
+s(w)=1/2+(1+w)/(1-w), |w|<=R<1, the difference H_j-H_i is therefore
+O_{R,epsilon}(p^epsilon). On |w|<=1/4 it is O(p^(-1/(10d)) log p)
+by the common-germ estimate of BX-06, since q_j>=2p, even if q_j
+is very large. For 1/4<r<R<1 set lambda=log(R/r)/log(4R).
+Three circles bounds the difference on |w|<=r by
+  O(p^(-lambda/(10d)+(1-lambda)epsilon) (log p)^lambda).
+Choose epsilon so this is O_r(p^(-c_r)) with c_r>0. All constants
+are independent of the starting index beyond a fixed threshold.
+
+Iterate this first-doubling rule. The bounds sum geometrically on
+every compact, so the resulting subsequence converges locally uniformly
+to a holomorphic function F. On Re s>1 its limit is D_alpha by
+absolute convergence and the Weil bound. The identity theorem makes
+F independent of the starting index. Summing from each i therefore
+gives the stronger conclusion
+  sup_K |H_i-F| <<_K q_i^(-c_K) for some c_K>0.                  (J5)
+This holds for the entire original sequence, including intermediate
+indices. By BX-05 and the local submean equivalence this proves (J4).
+The same reasoning applies to nonzero surrogate rows satisfying
+|a_j/q_j-alpha|<=C/q_j with fixed C, if one interprets the analytic
+conclusion as local boundedness. The common-germ bound only changes
+by a constant. Admissibility of such surrogate rows requires a proof.
+
+[BX-40] GGDMRH_URH_TWO_WAY_RATIONAL_INPUT
+Dependencies: BX-03/05/09/19/22/38/39, AX-04/05/07/11. CX-01.
+
+!!  For the original odd-zeta slices one can precompute a row using
+rational inputs. If either the actual or the precomputed test succeeds,
+these rows agree for every sufficiently large prime. This removes the
+one-way loss of positive Fejer localization for this test.
+
+Fix k>=1, d=3k, alpha=zeta(2k+1), P(X)=X^(d-1)(X-1), L>=2.
+Use the Euler rational A_{k,J} from BX-19 with
+  J(q)=2 d q ceil(log_2 q).
+Let a*(q) be the nearest integer to q A_{k,J(q)} among integers prime
+to q, ties going to the smaller integer. Then
+  0<=alpha-A_{k,J(q)}<=(4/3) q^(-2dq),
+  |a*(q)/q-alpha|<=2/q for large q.
+This number of Euler terms is sufficient. No optimality is claimed.
+
+Step 1. Assume only that the limiting prime series D_alpha of BX-05
+has a holomorphic continuation to Omega. For all sufficiently large
+primes q the distance from alpha to the closest half-grid point
+beta=(2m+1)/(2q) satisfies
+  |alpha-beta| >= exp(-(d+1)q log q).                              (J6)
+Indeed 1<alpha<5/4 by comparison of the tail after 2 with an integral
+at exponent 3, so beta is eventually separated from half-integers.
+Since q is odd, b=(2m+1+q)/2 is integral and nonzero modulo q.
+P(n) is even for every integer n. Thus D_beta=D_{b/q} exactly,
+including all AP restrictions. Its continuation has principal
+coefficient r_b. BX-09/22 give
+  |r_b| >= [(q-1)((d-1)sqrt(q)+1)^(q-2)]^(-1)
+         >= exp(-(1/2+o(1))q log q).
+In particular alpha cannot equal beta under the continuation premise.
+
+Apply three circles to f(s)=(s-1)(D_alpha(s)-D_{b/q}(s)),
+with the pole cancelled, real center C and radii
+  r_i=C-1-d-epsilon,  r_m=C-1,  r_o=C-1/2-epsilon
+for small epsilon>0 and sufficiently large fixed C. On the inner disk
+|f|<<|alpha-beta| by absolute differentiation in the phase, using
+sum_p log(p) p^(-1-epsilon)<infinity. On the outer disk |f|<<sqrt(q)
+by BX-03/05 for H_{b,q}, the fixed continuation and |r_b|<=1.
+All constants may depend on the fixed disks and slice. At s=1
+on the middle circle f(1)=-r_b. Thus
+  |r_b| << |alpha-beta|^lambda q^((1-lambda)/2),
+  lambda=log(r_o/r_m)/log(r_o/r_i).
+As C tends to infinity lambda tends to (1/2-epsilon)/(d+1/2).
+Choose epsilon small and then C large so lambda>1/(2(d+1)).
+Taking logarithms gives (J6), since 1/(2 lambda)<d+1.
+
+Step 2. At large q both q alpha and q A_{k,J(q)} are far from
+multiples of q, so no omitted grid point matters. The error in alpha
+is strictly smaller than (J6). There is no intervening rounding
+boundary, and the two choices agree uniquely. Actual GGDMRH supplies
+the continuation premise by BX-09. Conversely (J4) computed with
+a*(q_j) supplies it by the surrogate-row proof of BX-39. Hence on
+every specified sequence q_j tending to infinity,
+  existence of admissible rows giving GGDMRH_MS
+    iff (J4) computed with a*(q_j).                               (J7)
+No prior assertion of irrationality or quantitative irrationality
+measure was used. We do not assert unconditional agreement of the two
+roundings at every q. A finite initial segment can always be filled
+by genuine nearest lifts, since the local bounds are unaffected.
+
+Step 3. The finite test can even use integer upper bounds. Evaluate
+(J1) at a*(q) by rational interval arithmetic to width at most 1/2
+and let B(q,h) be the ceiling of its upper endpoint. Then
+  E(q,h,a*(q)) <= B(q,h) <= E(q,h,a*(q))+2.
+All character values are roots of unity or zero, the sets are finite,
+and the kernel and compensation integrals are computable elementary
+integrals on fixed positive intervals after splitting at cutoffs.
+In (J1) the log quotient at equality is handled separately by the
+integer test M=N. No decision of equality between arbitrary real
+numbers is required. The ceiling applies to a rational endpoint.
+Using B changes C_j by at most a factor of three.
+
+An equivalent criterion for the original EXISTENTIAL slice has no
+choice of infinite witness sequence in its statement:
+  For every integer h>=2 and all sufficiently large integers m
+  there exists a good prime q>=2^m with H(q)>=h and
+                      B(q,h)^h <= 2^m.                           (J8)
+Necessity follows from (J3) and eventual agreement. For sufficiency,
+choose increasing finite thresholds m_h>=h for (J8), strictly
+increasing after enlargement. Starting at a sufficiently large prime
+p, take the least m with 2^m>=2p. Use the largest h with m_h<=m and
+choose q by (J8). Then q>=2p, 2^m<4p and
+  C_next <= p^(1/h)(1+(4p)^(1/h))
+for the precomputed rows. Iterate with p replaced by q. The indices
+h tend to infinity and t_next=p, proving (J4) and hence (J7).
+In (J8) the budget uses the LOWER search threshold, even if q is
+enormous. Testing a specified tuple is finite. No bound on how far
+one must search and no verification of (J8) at odd zeta is supplied.
+
+[BX-41] GGDMRH_URH_TWO_TERM_MEAN_ENERGY
+Dependencies: BX-05/23/32/35/36, AX-01/02/10. CX-01.
+
+!  The original positive energy has a computable leading constant
+and secondary term. Fix P,L and write H=H(q). With omega from BX-32
+set
+  A=int_0^2 omega(v)^2 dv > 0,    B=int_0^2 omega(v)^2 log(v) dv.
+Then as good primes tend to infinity,
+  (1/q) sum_{a mod q} V_q^U(a)
+    = phi(L) [A H^2/4 + B H/2] + O_{P,L}(1).                    (J9)
+This sharpens O(H^5) in BX-36. It includes a=0, as does the integral
+over a period of the Fejer polynomial in BX-37.
+
+Proof. Take X=q^(1/(2d)). For N<=X, n<=2N implies n<q eventually.
+Use G(n)=c_L(n)e(aP(n)/q) with c_L(n)=sum_eta eta*(n) from BX-05.
+All differences P(n)-P(m) in this range have absolute value <q for
+large q. Apart from finitely many distinct positive integer pairs,
+P(n)=P(m) forces n=m by eventual strict monotonicity and escape from
+the finite initial range. Omitting the principal compensation for
+the moment, additive Parseval makes the mean square at N equal to
+  (1/N) sum_{n<=2N} Lambda(n)^2 |c_L(n)|^2 omega(n/N)^2
+    + O_{P,L}(1/N).
+Terms at primes dividing L and proper powers contribute in total
+O_L(N^(-1/2) log^2(2N)). Indeed there are O(sqrt(N)) possible bases
+and the sum of squared logs per base is O(log^2(2N)). At the other
+primes |c_L(p)|^2=phi(L)^2 1_{p=1 mod L}.
+
+The fixed-modulus prime estimate from AX-02 and character inversion,
+after deleting prime powers, gives
+  sum_{p<=x,p=1 mod L} log p = x/phi(L)+O_L(sqrt(x)log^2(2x)).
+Apply partial summation with weight (log x) omega(x/N)^2 from 1
+to 2N. The weight has variation O(log(2N)) by boundedness and
+monotonicity of omega. Extending the main integral to 0 costs O(1)
+before division by N. The resulting mean square is
+  phi(L)(A log N+B)+O_{P,L}(N^(-1/2)log^3(2N)).
+The omitted compensation has normalized row L2 norm O_{P,L}(sqrt(N/q))
+by the estimate for r_a in BX-23. Restoring it changes the square
+mean by O_{P,L}(sqrt(N log(2N)/q)+N/q) by Cauchy-Schwarz.
+
+Sum these errors with weight N^(-1-2/H) up to X. The first is
+absolutely summable and the compensation costs o(1). For N>X the
+BX-35 bound makes the entire weighted mean tail
+  <<_{P,L} X^(-2/H) H (log(2X)+H)^4 = o(1),
+by the substitution x=X exp(u), since H=O(log log q). The same
+holds for the tail of the main terms. Finally for a=2/H,
+  sum_{N>=2} N^(-1-a)=1/a+O(1),
+  sum_{N>=2} log(N) N^(-1-a)=1/a^2+O(1).
+Comparison with the integrals from 1 gives uniform errors by
+monotonicity or bounded total variation. This proves (J9).
+In particular the number of rows with V_q^U(a)>T is O_{P,L}(q H^2/T)
+for T>0. Such a bound can still leave the prescribed row exceptional.
+
+[BX-42] GGDMRH_URH_PRESCRIBED_NUMERATOR_INTERVAL
+Dependencies: BX-05/32/36/38 for the definitions, AX-01/04/06/07/10.
+CX: none for the estimates. BX-39/40 use CX-01 when invoked.
+
+!!  Here the numerator is chosen BEFORE averaging. Fix L, d>=3
+and alpha. Let R be large and average over primes R<=q<2R.
+Allow any integers a_q prime to q with |a_q/q-alpha|<=C/R for
+fixed C. This includes all original choices and the BX-40 rational
+choices. Put beta_q=a_q/q and
+  A_R=R^(1/(d-1)),    B_R=R^(2/d),    H_*=max_{R<=q<2R} H(q).
+Inside W isolate just the terms with A_R<=n<=B_R:
+  W_mid(q,N)=N^(-1/2) sum_{A_R<=n<=B_R}
+                     Lambda(n)c_L(n)e(beta_q P(n)) omega(n/N).
+The complementary signal W_rest=W-W_mid retains the ENTIRE
+compensation and both remaining ranges of n. Because B_R<R,
+these are the actual primitive coefficients on the removed interval.
+The n in the Mangoldt sum and the integer scale N are different.
+
+Let V_mid and E_mid be the BX-36 and (J1) energies using W_mid.
+For every fixed D>0,
+  Avg_q [ V_mid(q) + max_{2<=h<=H(q)} E_mid(q,h) ]
+                 = o((log R)^(-D)).                              (J10)
+For k=3 the interval is [R^(1/8),R^(2/9)] in the Mangoldt variable.
+
+Proof. Take any common coefficients u_n supported in an interval
+I inside [X,2X] with A_R<=X<=B_R. Put F(t)=sum_I u_n e(tP(n)).
+The distinct reduced fractions beta_q have mutual distances at least
+1/(4R^2). Intervals of length 1/(8R^2) about them are disjoint and
+lie in J=[alpha-(C+1)/R,alpha+(C+1)/R]. Integrating the fundamental
+theorem of calculus for |F|^2 on these intervals gives
+  sum_q |F(beta_q)|^2 <= 8R^2 int_J |F|^2 + 2 ||F||_{2,J}||F'||_{2,J}.
+For m,n on the block, |P(n)-P(m)| >>_P X^(d-1)|n-m| by the derivative
+bound at large X. Integrating each off-diagonal exponential, using
+2|u_n u_m|<=|u_n|^2+|u_m|^2 and summing the harmonic series gives
+  int_J |F|^2 << (1/R+X^(1-d)log(2X)) sum_I |u_n|^2.
+For F' this costs an extra factor O_P(X^(2d)) in the squared norm.
+Divide by the number of primes, which is >> R/log R. The result is
+  Avg_q |F(beta_q)|^2
+   << log R (1+X^d/R^2)(1+R log(2X)/X^(d-1)) sum_I |u_n|^2
+   << log^2 R sum_I |u_n|^2.                                    (J11)
+The implied constants may depend on P,L,C. Both endpoint inequalities
+X^d<=R^2 and X^(d-1)>=R are used here.
+
+At fixed N split [A_R,min(B_R,2N)] into dyadic blocks starting at
+A_R, with a possible last partial block. Before division by sqrt(N)
+the coefficients have squared sum O_L(X log(2X)) on each block by
+Chebyshev. Apply (J11) and sum the L2 norms using Minkowski. The
+geometric sum of sqrt(X) is O(sqrt(min(B_R,2N))). Consequently
+  Avg_q |W_mid(q,N)|^2 << log^3 R min(1,B_R/N),
+and the left side vanishes for 2N<A_R. Bound the variable weights
+by N^(-1-2/H_*) and extend the finite sum by positivity. This gives
+  Avg_q V_mid(q) << log^3 R H_* (A_R/2)^(-2/H_*).
+It decays faster than any negative power of log R. For z in D_h
+and h<=H(q), Cauchy-Schwarz on the original integer transform gives
+  |T_mid(z)|^2 <= V_mid(q) sum_{2<=N<=q^h} N^(-1-2(Re z-1/H(q)))
+               <= V_mid(q)(1+h log q).
+The area is <=2h^2. This proves (J10) simultaneously in h.
+
+Consequence. Except on a fraction o((log R)^(-D)) of the primes
+for any fixed D, the square roots of E and E_rest differ by at most
+1/log R simultaneously in h, by Markov and the reverse triangle
+inequality. The same holds for sqrt(V) and sqrt(V_rest). Thus a
+subpower bound for the complementary signal on a positive proportion
+of primes in every large dyadic block would suffice, using one good
+prime in each block. More precisely, it suffices that for every large
+dyadic R a fixed positive proportion satisfy
+  min_{2<=h<=H(q)} q^(1/h)(1+E_rest(q,h)) <= R^epsilon(R)
+with epsilon(R)->0. Intersect with the good primes and apply (J4).
+An arbitrarily sparse witness could be exceptional at every step.
+We have removed this interval in the stated average and dense-choice
+arguments only. It cannot simply be erased from (J7) or (J8).
+
+A second estimate controls the FULL signal on a range of scales N.
+For fixed d>=3, 2<=N<R/2, in the same prime average,
+  Avg_q |W_{a_q,q}(N)|^2
+    <<_{P,L,C} log^3 R (1+N^d/R^2)(1+B_R/N).                   (J11a)
+In particular at N comparable to B_R=R^(2/d), the full normalized
+signal has mean square O(log^3 R), including the correction r_a.
+No character GRH or Diophantine property of alpha is needed.
+
+Indeed n<=2N<q. Bound the raw sum up to min(2N,R^(1/d)) trivially
+by O_L(R^(1/d)) using Chebyshev and |G(n)|<=phi(L). On each remaining
+dyadic block X>=R^(1/d) use the FIRST inequality of (J11), whose
+proof applies without the restrictions A_R<=X<=B_R. Its L2 norm
+before division by sqrt(N) is at most
+  C log^(3/2) R (1+N^d/R^2)^(1/2)
+                       [sqrt(X)+sqrt(R) X^((2-d)/2)].
+Sum using Minkowski. The first geometric sum is O(sqrt(N)). Since
+d>2, the second is O(sqrt(R)(R^(1/d))^((2-d)/2))=O(R^(1/d)).
+After normalization the principal correction costs O_d(sqrt(N/R))
+by Weil and boundedness of omega. Squaring proves (J11a).
+
+For any real H with 2<=H<=H_* let
+  a(H)=2/[d(1+1/H)],      b(H)=2/(d-1/H),
+  I(H)=[R^a(H),R^b(H)].
+Here R^a(H) means R raised to the exponent a(H), likewise for b.
+The upper endpoint is <R/2 for all sufficiently large R uniformly
+in H. Split at B_R. For N<=B_R in I(H), B_R/N<=N^(1/H).
+For N>=B_R in I(H), N^d/R^2<=N^(1/H). Thus (J11a) implies
+  Avg_q sum_{N in I(H)} |W(N)|^2 N^(-1-2/H)
+       << log^3 R H R^(-a(H)/H).                               (J11b)
+For a fixed h take H=h. This removes a positive-width interval of
+logarithmic scales from the h-th rectangle with a power saving.
+For H=H_* the right side is o((log R)^(-D)) for every D. This moving
+interval contains B_R, and at d=9 its endpoints have exponents
+2/[9(1+1/H_*)] and 2/(9-1/H_*). These estimates control a sum of
+energies over all N in the indicated interval, without any exchange
+of a supremum and an average.
+
+The two removals are compatible. Define W_keep(q,N)=0 on I(H_*) and
+W_keep(q,N)=W(q,N)-W_mid(q,N) outside I(H_*). The difference from
+W equals W on the interval and W_mid elsewhere. Its V energy is
+bounded by the sum of the energies in (J10) and (J11b), since
+H(q)<=H_*. The same Cauchy-Schwarz argument giving (J10) applies
+to the difference on all rectangles with h<=H(q). Thus the
+positive-proportion implication above remains valid with W_keep
+in place of W_rest, avoiding any double subtraction.
+
+[BX-43] GGDMRH_URH_ONE_SCALE_IRRATIONALITY_CRITERION
+Dependencies: BX-05/19/32 for finite identities, AX-04/06/10/12.
+CX: none. This is a separate arithmetic consequence.
+
+!  The literal Riesz signal at a single integer scale has an exact
+rational limiting value and a power-saving subsequence at every
+irrational phase. The construction below works on ANY predetermined
+dyadic sequence, for example the least prime in each dyadic block.
+
+Take P=Q_k, d=3k, alpha real and q=q_j prime in [2^j,2^(j+1)).
+Let a_q be any nonzero row with |a_q/q-alpha|<=2/q. Define
+  ell=ceil(log_2 q),     L=L(q)=largest factorial m!<=log_2 q,
+  N=N(q)=floor((q/ell)^(1/d)),     kappa=4^(1-d),
+  Z_q=|W_{a_q,q}(N)|^2/N,         c_omega=(2^(3/4)-1)/3.
+Here W is evaluated with L(q). Only sufficiently large j are used.
+Then
+  alpha rational   ==> Z_q -> c_omega^2 > 0,
+  alpha irrational ==> Z_q <<_d N^(-kappa/2) for infinitely many j.
+In particular
+  alpha irrational iff liminf_j Z_{q_j}=0
+                   iff Z_{q_j}<=N(q_j)^(-kappa/4) infinitely often. (J12)
+For alpha equal to zeta(2k+1) use the row nearest q A_{k,J} from
+BX-19 with the least J satisfying 2^J>=4q, subject to q not dividing
+the row. This gives distance <=1/q+1/(3q)<2/q, so (J12) has a
+rational phase input. This result works even if the rational input
+selects a different row from the exact zeta value.
+
+Proof. Write beta=a_q/q. Since 2N<q, the finite formula for G yields
+  W(N)/sqrt(N)
+    = phi(L)/N sum_{n<=2N,n=1 mod L}
+           Lambda(n) e(beta P(n)) omega(n/N) + o(1).             (J13)
+More precisely, at primes dividing L the total contribution in absolute
+value is O(L log(2L) log(2N)/N), since only powers of such primes
+occur. The principal compensation is O_d(q^(-1/2)) by Weil.
+Both errors are smaller than the power saving required below.
+Fubini gives
+  int_0^2 omega(v) dv = (1/4) int_1^2 u^(-1/4)du = c_omega.
+
+For alpha=u/v rational in lowest terms, v divides L eventually.
+Thus e(alpha P(n))=1 on the progression. The phase perturbation
+on n<=2N is O_d(N^d/q)=O_d(1/ell). Uniformly for sqrt(N)<=x<=2N,
+L<=log_2 q <= (log x)^2 for large q, so Siegel-Walfisz gives
+  phi(L) sum_{n<=x,n=1 mod L} Lambda(n) = x+o(x).
+The range below sqrt(N) costs O(L sqrt(N)) before division by N.
+Using the bounded variation of omega and partial summation, the
+normalized weighted mass tends to c_omega. In particular it is
+bounded, so perturbing the phase costs o(1). This proves the
+rational limit with the stated constant.
+
+For irrational alpha choose reduced convergents u/b with b tending
+to infinity and |alpha-u/b|<1/b^2. For each b choose j such that
+b^d<=2^j<2 b^d. The PREDETERMINED prime then satisfies
+b^d<=q<4 b^d. Hence N is comparable to b/(log b)^(1/d).
+For sqrt(N)<=x<=2N one has
+  b^(-1)+x^(-1/2)+b x^(-d) <<_d x^(-1/2).
+Indeed b>>_d x and b<<_d x^2(log(2x))^(1/d), with d>=3.
+The single-frequency polynomial prime sum theorem used here is
+  |sum_{n<=x} Lambda(n)e(f(n))|
+    <<_{d,epsilon} x^(1+epsilon)
+                  (b^(-1)+x^(-1/2)+b x^(-d))^kappa
+when f has degree d and leading coefficient alpha with the indicated
+approximation, uniformly in its lower coefficients. See Harman,
+Trigonometric sums over primes I, Mathematika 28 (1981), eq. (22),
+doi 10.1112/S0025579300010305, and the single-frequency specialization
+of Karthick Babu, arXiv:1901.01853v2, Proposition 1. The AP modulus L
+is separate from the frequency count. For the polylogarithmic PNT
+above see the Siegel-Walfisz estimate in Rice, Acta Arithmetica 157
+(2013), Lemma 1, https://www.impan.pl/shop/publication/transaction/download/product/83828#page=6.
+
+Use epsilon=kappa/8. Expanding the AP indicator additively retains
+the leading coefficient of alpha P(n)+rn/L for each r. After
+multiplication by phi(L) the resulting partial sums are
+O_d(L x^(1-3kappa/8)) in the specified x range. The weight
+omega(x/N)e((beta-alpha)P(x)) has uniformly bounded variation there
+because |beta-alpha| N^d=O(1/ell). Partial summation and the trivial
+initial range in (J13) give
+  |W(N)|/sqrt(N) <<_d L N^(-3kappa/8) + L/sqrt(N)
+                     + L log(2L) log(2N)/N + q^(-1/2)
+                 <<_d N^(-kappa/4).
+Squaring gives (J12). The chosen indices are unbounded. The rational
+limit excludes both smallness tests, proving the converses.
+
+For k=3 the arithmetic cutoff is 2 floor((q/ell)^(1/9)) and the
+infinitely-often threshold in (J12) is N^(-1/262144). The actual
+smallness assertion at zeta(7) is unproved. A moving L(q) in this
+standalone test never replaces the fixed-L quantifier in GGDMRH.
+One small W(N) need not control a full rectangle.
+
+16. UPDATED ACTIVE STATUS
+=========================
+BX-01--37 retain their previous dependencies and evidence scope.
+BX-38  Exact finite Gram formula and compact equivalence (J1)--(J3).
+BX-39  Adjacent-conductor equivalence and quantitative local convergence
+       (J4)--(J5), including unbounded gaps and repeated conductors.
+BX-40  Two-way rational input and finite integer tests (J6)--(J8).
+BX-41  Two-term asymptotic for the original all-numerator mean (J9).
+BX-42  Prescribed-row estimates in the n and N ranges (J10)--(J11b).
+BX-43  One-scale arithmetic irrationality criterion (J12)--(J13).
+CX-01  Every nontrivial zero of every primitive Dirichlet L-function,
+       including zeta, has real part 1/2. Used for the character PNT
+       and critical-line divisor comparison in BX-38--41. The finite
+       estimates in BX-42--43 use no RH hypothesis.
+
+WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
+For every k>=1 and every fixed L>=2, prove (J8) for Q_k at the
+specified Euler inputs. Equivalently under CX-01, construct a sequence
+satisfying (J4) for each slice. The single-scale test only addresses
+irrationality. The mean in (J9) does not identify a given numerator.
+The two ranges in (J10)--(J11b) leave the other terms and their
+mutual cancellation unresolved. These are parts of, or alternative
+approaches to, the same endpoint. The URH conjecture is unchanged.
+
+Paper results only. No Lean execution, work-pass, new certification,
+computed witness, literature-priority claim or change of project goal.
 
 Remaining WX endpoints: 1
