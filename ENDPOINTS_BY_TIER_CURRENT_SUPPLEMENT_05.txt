@@ -1,0 +1,155 @@
+ATTACK-ON-STOKES CURRENT ENDPOINT TIER REGISTER — SUPPLEMENT 05
+VERSION: 1.0
+BRANCH: main
+BASE REGISTER: ENDPOINTS_BY_TIER_CURRENT.txt
+SUPPLEMENTS: 01, 02, 03, 04
+SCOPED SOURCE SNAPSHOT: 1bb71a1c8315a558e4cef7c6cfe66fd2219ffee0
+PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS
+PROVIDER OBSERVED: randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
+
+PURPOSE
+=======
+Append-only principal-endpoint delta for the current zeta(7) GDMRH route
+and the recovered historical AHVR donor. This is not a full repository
+rescan and does not supersede any unrelated tier classification. The
+canonical leaf register is:
+  attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/ENDPOINTS.json
+It links the paper dossier, exact declaration paths, input definitions,
+the historical donor, the r7 native receipt, and the r16 submitted root.
+The four established tier labels retain their original meaning; the
+mathematical tier and the exact-source evidence state are separate.
+
+1. A-TIER UNCONDITIONAL
+======================
+[AU-043] Zeta7GDMRH.kingsPrincipalResidueSequence_tendsto_zero
+  Source: attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/ResidueCancellation.lean
+  Result: For prime q_j tending to infinity and nonzero numerator residues, the principal Gauss residue tends to zero.
+  Evidence: WORK_PASS_EXACT_REVISION (r7 only).
+
+[AU-044] Zeta7GDMRH.kingsGauss_inversion
+  Source: attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/GaussDirection.lean
+  Result: Exact multiplicative character inversion on the nonzero elements of a prime field, with value zero at zero.
+  Evidence: WORK_PASS_EXACT_REVISION (r7 only).
+
+[AU-045] Zeta7GDMRH.KINGSApproximantsSeven.phase_tendsto
+  Source: attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/GaussDirection.lean
+  Result: Selected nearest nonzero integer lifts divided by cofinal prime denominators converge to oddZeta 3 = zeta(7).
+  Evidence: WORK_PASS_EXACT_REVISION (r7 only).
+
+2. A-TIER - NOT SURE IF
+======================
+No new entry in this class. Unverified GDMRHCP proof bodies remain in
+the B-Tier/LeanX category pending exact native verification.
+
+3. A-TIER SOFT
+==============
+[AS-063] Zeta7GDMRH.ZETA7_CENTERED_DISK_BRIDGE_PUBLIC
+  Source: attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/main.lean
+  Result: CenteredPrimeDiskCofinalSeven implies Irrational (oddZeta 3).
+  Evidence: WORK_PASS_EXACT_REVISION (r7 only).
+  Boundary: the receiver does not establish its input hypotheses.
+
+[AS-064] Zeta7GDMRH.ZETA7_GDMRH_COMPARISON_RECEIVER_PUBLIC
+  Source: attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/main.lean
+  Result: GDMRHCofinalSeven and GDMRHComparisonProviderSeven imply Irrational (oddZeta 3).
+  Evidence: WORK_PASS_EXACT_REVISION (r7 only).
+  Boundary: the receiver does not establish its input hypotheses.
+
+[AS-065] AHVR.arithmeticHilbertVectorResolvent_of_nonprincipal_expansions
+  Source: LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRBuild.lean
+  Signature: (supply : NonprincipalDivisorSupply) : ArithmeticHilbertVectorResolvent
+  Evidence: HISTORICAL source; matching original theorem-level audit
+  receipt not recovered in this review.
+  Boundary: Explicit nonprincipal divisor supply; historical import graph also contains RH/GRH-dependent declarations. Exact transitive axiom audit not recovered.
+
+[AS-066] AHVR.textbookGRH_of_arithmeticHilbertVectorResolvent
+  Source: LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRBuild.lean
+  Signature: (h : ArithmeticHilbertVectorResolvent) : CayleyGRHStrong.TextbookGeneralizedRiemannHypothesis
+  Evidence: HISTORICAL source; matching original theorem-level audit
+  receipt not recovered in this review.
+  Boundary: Full AHVR hypothesis; exact historical transitive axiom readout not recovered.
+
+[AS-067] AHVR.principal_character_ahvr
+  Source: LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRBuild.lean
+  Signature: CharacterWitness (1 : DirichletCharacter ℂ 1) _ xiOrdinate
+  Evidence: HISTORICAL source; matching original theorem-level audit
+  receipt not recovered in this review.
+  Boundary: Principal-character only; constructor uses historical principal Poisson law and amplitude_one, whose donor dependencies involve RH. Not classified as an unconditional witness.
+
+4. B-TIER BUT A-TIERABLE WITHIN OUR SCOPE
+=======================================
+[BA-086] Zeta7GDMRH.GDMRHCP_of_fullAHVR
+  Source: attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/GDMRHCP.lean
+  Signature: (hA : AHVR.ArithmeticHilbertVectorResolvent) :
+    GDMRHComparisonProviderSeven
+  Evidence: B_TIER_DERIVATION / PREPARED_UNVERIFIED /
+    UNKNOWN_REQUEST_RESULT.
+  All eight paper BX groups are represented by LeanX bodies and
+  the root contains seventeen planned axiom readouts. WX=0 is the
+  paper count for this comparison-provider target only.
+  r16 is SUBMITTED. No terminal receipt or clean root audit recovered.
+  The donor's seven-field witness is retained; no new CX.
+
+[BA-087] Contracted zeta(7) two-input conditional route
+  FULL_AHVR + GDMRHCofinalSeven -> Irrational (oddZeta 3).
+  Dependency: BA-086 followed by AS-064.
+  Evidence: B_TIER_DERIVATION. The composed endpoint is not verified.
+  The frozen four-input macro theorem is not silently replaced.
+
+[BA-088] Historical AHVR forward donor composition
+  NonprincipalDivisorSupply -> FULL_AHVR -> GDMRHCP_7.
+  Evidence: historical donor theorem headers plus paper-level chain.
+  Boundary: historical-to-current input transport and actual historical
+  transitive axiom dependencies require separate verification.
+  In particular no unconditional full AHVR inhabitant is supplied.
+
+5. EXPLICIT INPUT BOUNDARY
+=========================
+  FULL_AHVR = AHVR.ArithmeticHilbertVectorResolvent.
+  NonprincipalDivisorSupply = AHVR.NonprincipalDivisorSupply.
+  GDMRH_7_cofinal = Zeta7GDMRH.GDMRHCofinalSeven.
+The last predicate is cofinal existence of GDMRH slices at factorial
+moduli. For each fixed selected modulus, it requires absolute
+summability and uniform local L2 control of the actual centered
+directional zero resolvents along the selected prime-conductor sequence.
+No independent literature equivalence is verified for this exact
+formulation. Neither source registration nor zero location supplies the
+uniformity.
+
+6. EXACT NATIVE EVIDENCE
+========================
+r7: zeta7-gdmrh-comparison-20261212-e01-r7
+  Source: 7f422df5117268e5f730107b4888751f39c2186f
+  Worker: leaner-e-01; package: attack-on-zeta
+  Target: +ZETA7_GDMRH_CONDITIONAL.main:leanArts
+  Run: 48931609483; attempt: 1; FINISHED exit 0.
+  UTC: 2026-12-12T04:37:38.933956+00:00
+  Five named declarations above audited: propext, Classical.choice,
+    Quot.sound. Build completed successfully (8734 jobs).
+  Evidence: operator-supplied native log, reopened during this review.
+  Scope: exact revision, not the current consolidated root.
+
+r16: zeta7-gdmrh-cp-20261212-e01-r16
+  Source: fbcab0f830410ea0c29f02f5e8b017e46ba92f0a
+  Scheduler acknowledgment: d88abab4273ef6fadd3aa33cf924009534295c76
+  Worker: leaner-e-01; package: attack-on-zeta
+  Target: +ZETA7_GDMRH_CONDITIONAL.GDMRHCP:leanArts
+  Publication: SUBMITTED; terminal result: UNKNOWN.
+  Seventeen prepared readouts are not seventeen executed audits.
+
+7. INDEXING SUMMARY AND NON-PROMOTION
+====================================
+New principal rows: AU=3, AN=0, AS=5, BA=3 (11 rows).
+Of these, five carry matching exact-revision native work-pass
+evidence; three are historical conditional theorem entries without
+recovered theorem-level receipts; three are B-Tier architecture
+entries. The package-local JSON separately lists seventeen unverified
+audit declarations and three explicit input definitions. These are
+not additional principal rows or new A-Tier closures.
+No global cumulative count is asserted, because this delta does not
+recompute the Supplement 04 supersession or all other families.
+
+No Lean/Lake/kernel run, explicit hashing, new worker assignment,
+new request, CI/GitHub state polling, restart, provider-pin adoption,
+goal change, final certification, database admission or binary
+publication. All previous tier supplements remain intact.

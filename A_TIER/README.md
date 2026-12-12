@@ -18,6 +18,7 @@ This directory separates objects that must not be conflated:
 
 | File | Role | Evidence boundary |
 |---|---|---|
+| [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_05.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_05.txt) | AHVR donor and zeta(7) GDMRH endpoint tier delta; [`leaf manifest`](../attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/ENDPOINTS.json). | Exact r7 work pass; historical donor audit not recovered; r16 submitted, result unknown. |
 | [`../A-TIERABLE-AXIOMS.md`](../A-TIERABLE-AXIOMS.md) | Historical central register for the canonical AX batch, equivalence atlases, the original MasterPackage architecture, MMSM, QUANTUM_EXCLUSION, and GGH. | Static source register; later files below supersede its active MasterPackage dependency surface. |
 | [`CURRENT_IDENTITY_INDEX.json`](CURRENT_IDENTITY_INDEX.json) | Compact current-state precedence index across MasterPackage V16, all-cell MMSM, Strong Measureman, Priority Fourier geometry, Fourierman analytic primitives, QNSED/QFA, GGH, PDE/computability, arithmetic, and Yang–Mills. | Static current-state metadata; no theorem or evidence promotion. |
 | [`AXIOM_IDENTITY_STRENGTH_MATRIX.md`](AXIOM_IDENTITY_STRENGTH_MATRIX.md) | Separates definitional identities, exact theorems, limit passages, equivalences, receivers, visible axioms, target-strength frontiers, and evidence stages. | Classification and anti-circularity register only. |

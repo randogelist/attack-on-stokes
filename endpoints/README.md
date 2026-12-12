@@ -3,6 +3,7 @@
 **Repository:** `randogelist/attack-on-stokes`  
 **Branch:** `main`  
 **Indexed source snapshot:** `c26c2c52d7a382d2c22e40923c2e75bfb886d8d0`  
+**Latest scoped refresh:** `1bb71a1c8315a558e4cef7c6cfe66fd2219ffee0` (AHVR / zeta(7) GDMRH only)  
 **Frozen project goal:** `MMSM_ALL_DIMENSIONS_BOTH_DOMAINS`  
 **Role:** canonical project-wide navigation and precedence index  
 **Machine companion:** [`PROJECT_WIDE_ENDPOINT_INDEX.json`](PROJECT_WIDE_ENDPOINT_INDEX.json)
@@ -78,6 +79,7 @@ packaging, or an equivalence theorem does not promote WA/WX to AX.
 | [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_02.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_02.txt) | Collatz first-return and Goldbach continuation. |
 | [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt) | MasterPackage V33–V40, TPC moving tests, strengthened Hardy–Littlewood, initial Montgomery indexing, Apéry zeta(5), and Monster continuation. |
 | [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_04.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_04.txt) | Montgomery path consolidation and corrected ordinary/graded root classification. |
+| [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_05.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_05.txt) | AHVR historical donor, verified-at-r7 GDMRH receiver, and pending GDMRHCP root. |
 | [`../ENDPOINTS_BY_TIER.txt`](../ENDPOINTS_BY_TIER.txt) | Historical full-source endpoint inventory; not current precedence authority. |
 | [`../A-TIERABLE-AXIOMS.md`](../A-TIERABLE-AXIOMS.md) | Historical central AX/identity register. |
 | [`../A_TIER/README.md`](../A_TIER/README.md) | A-Tier, soft-A, AX/WA/WX, and identity-atlas navigation. |
@@ -197,6 +199,7 @@ residue production, and record-prime publication remain distinct endpoints.
 | Surface | Canonical register |
 |---|---|
 | General odd-zeta conditional package | [`../attack-on-zeta-odd/B-Tier.txt`](../attack-on-zeta-odd/B-Tier.txt) |
+| AHVR and zeta(7) GDMRH endpoint register | [`../attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/ENDPOINTS.json`](../attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/ENDPOINTS.json) · [`GDMRHCP B-Tier dossier`](../attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/GDMRHCP_B-TIER.txt) · [`Supplement 05`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_05.txt) |
 | Self-contained zeta(7) package | [`../selfcontained zeta 7/README.md`](../selfcontained%20zeta%207/README.md) |
 | Apéry zeta(5) overview | [`../APERY_ZETA_5/README.md`](../APERY_ZETA_5/README.md) |
 | Apéry zeta(5) B-Tier root | [`../APERY_ZETA_5/B-Tier.txt`](../APERY_ZETA_5/B-Tier.txt) |

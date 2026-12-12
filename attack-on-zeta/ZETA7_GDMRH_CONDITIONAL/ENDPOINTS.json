@@ -1,0 +1,400 @@
+{
+  "schema": "attack-on-stokes-zeta7-gdmrh-endpoints-v1",
+  "branch": "main",
+  "inspected_source_snapshot": "1bb71a1c8315a558e4cef7c6cfe66fd2219ffee0",
+  "scope": "AHVR provenance and ZETA7_GDMRH_CONDITIONAL; not an exhaustive whole-repository theorem census",
+  "global_supplement": "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_05.txt",
+  "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "paper_dossier": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/GDMRHCP_B-TIER.txt",
+  "source_ledger": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/SOURCE_SCOPE.txt",
+  "inputs": [
+    {
+      "id": "CX-AHVR-FULL",
+      "declaration": "AHVR.ArithmeticHilbertVectorResolvent",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/AHVRLiteral.lean",
+      "historical_path": "LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRBuild.lean",
+      "kind": "explicit conjectural input",
+      "definition": "For every nonzero modulus and every primitive Dirichlet character, there exist an occurrence type and real ordinates carrying the seven-field CharacterWitness.",
+      "inhabited_here": false,
+      "fields": [
+        "selfAdjoint",
+        "referenceSummable",
+        "referenceCoordinates",
+        "referenceTrace",
+        "normalized",
+        "determinant",
+        "ode"
+      ]
+    },
+    {
+      "id": "CX-NONPRINCIPAL-DIVISOR-SUPPLY",
+      "declaration": "AHVR.NonprincipalDivisorSupply",
+      "path": "LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRForward.lean",
+      "kind": "historical explicit analytic input",
+      "definition": "For every primitive nonprincipal Dirichlet character there exist a real-ordinate family and HasRegularizedExpansion of its actual characterResponse.",
+      "inhabited_here": false,
+      "transport_to_current_literal": "not yet separately verified"
+    },
+    {
+      "id": "CX-GDMRH-7-COFINAL",
+      "declaration": "Zeta7GDMRH.GDMRHCofinalSeven",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/CenteredComparison.lean",
+      "kind": "explicit conjectural input",
+      "definition": "For every natural J >= 2 there exists n >= J with Nonempty (GDMRHSliceSeven n.factorial). The slice supplies nearest nonzero integer lifts at cofinal primes q_j > max(L,9), absolute centered-zero-series summability, and integrable uniformly locally L2 directional resolvents on relatively compact open subsets of Re(s)>1/2. Uniformity is in j for each fixed selected L, not over L.",
+      "inhabited_here": false,
+      "literature_equivalence": "unverified exact formulation"
+    }
+  ],
+  "source_bound_evidence": {
+    "r7": {
+      "evidence": "WORK_PASS_EXACT_REVISION",
+      "source_commit": "7f422df5117268e5f730107b4888751f39c2186f",
+      "repository": "randogelist/attack-on-stokes",
+      "package": "attack-on-zeta",
+      "target": "+ZETA7_GDMRH_CONDITIONAL.main:leanArts",
+      "worker": "leaner-e-01",
+      "request_id": "zeta7-gdmrh-comparison-20261212-e01-r7",
+      "scheduler_commit": "5370fbcda4d9d405fe87e6fa0a5fa0a5559ae77a",
+      "run_id": "48931609483",
+      "attempt": 1,
+      "state": "FINISHED",
+      "exit_code": 0,
+      "finished_utc": "2026-12-12T04:37:38.933956+00:00",
+      "build_jobs": 8734,
+      "receipt_origin": "Operator-supplied native diagnostic record, Pasted text.txt, record and compiler_log (lines 3-36); reopened in this indexing review.",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "final_certification": false,
+      "database_admission": false,
+      "theorem_binary_publication": false
+    },
+    "r16": {
+      "evidence": "UNKNOWN_REQUEST_RESULT",
+      "source_commit": "fbcab0f830410ea0c29f02f5e8b017e46ba92f0a",
+      "repository": "randogelist/attack-on-stokes",
+      "package": "attack-on-zeta",
+      "target": "+ZETA7_GDMRH_CONDITIONAL.GDMRHCP:leanArts",
+      "worker": "leaner-e-01",
+      "request_id": "zeta7-gdmrh-cp-20261212-e01-r16",
+      "scheduler_commit": "d88abab4273ef6fadd3aa33cf924009534295c76",
+      "publication_state": "SUBMITTED",
+      "terminal_result": "UNKNOWN",
+      "note": "No matching terminal receipt or clean root axiom audit available to this review."
+    }
+  },
+  "audited_endpoints": [
+    {
+      "id": "AU-043",
+      "declaration": "Zeta7GDMRH.kingsPrincipalResidueSequence_tendsto_zero",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/ResidueCancellation.lean",
+      "statement": "For prime q_j tending to infinity and nonzero numerator residues, the principal Gauss residue tends to zero.",
+      "tier": "A-Tier unconditional",
+      "evidence_ref": "r7",
+      "evidence_scope": "historical exact revision only; no automatic transfer to current main"
+    },
+    {
+      "id": "AU-044",
+      "declaration": "Zeta7GDMRH.kingsGauss_inversion",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/GaussDirection.lean",
+      "statement": "Exact multiplicative character inversion on the nonzero elements of a prime field, with value zero at zero.",
+      "tier": "A-Tier unconditional",
+      "evidence_ref": "r7",
+      "evidence_scope": "historical exact revision only; no automatic transfer to current main"
+    },
+    {
+      "id": "AU-045",
+      "declaration": "Zeta7GDMRH.KINGSApproximantsSeven.phase_tendsto",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/GaussDirection.lean",
+      "statement": "Selected nearest nonzero integer lifts divided by cofinal prime denominators converge to oddZeta 3 = zeta(7).",
+      "tier": "A-Tier unconditional",
+      "evidence_ref": "r7",
+      "evidence_scope": "historical exact revision only; no automatic transfer to current main"
+    },
+    {
+      "id": "AS-063",
+      "declaration": "Zeta7GDMRH.ZETA7_CENTERED_DISK_BRIDGE_PUBLIC",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/main.lean",
+      "statement": "CenteredPrimeDiskCofinalSeven implies Irrational (oddZeta 3).",
+      "tier": "A-Tier soft",
+      "evidence_ref": "r7",
+      "evidence_scope": "historical exact revision only; no automatic transfer to current main"
+    },
+    {
+      "id": "AS-064",
+      "declaration": "Zeta7GDMRH.ZETA7_GDMRH_COMPARISON_RECEIVER_PUBLIC",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/main.lean",
+      "statement": "GDMRHCofinalSeven and GDMRHComparisonProviderSeven imply Irrational (oddZeta 3).",
+      "tier": "A-Tier soft",
+      "evidence_ref": "r7",
+      "evidence_scope": "historical exact revision only; no automatic transfer to current main"
+    }
+  ],
+  "historical_endpoints": [
+    {
+      "id": "AS-065",
+      "declaration": "AHVR.arithmeticHilbertVectorResolvent_of_nonprincipal_expansions",
+      "path": "LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRBuild.lean",
+      "signature": "(supply : NonprincipalDivisorSupply) : ArithmeticHilbertVectorResolvent",
+      "tier": "A-Tier soft",
+      "status": "HISTORICAL",
+      "evidence": "CURRENT_SOURCE (archived donor source visible at inspected revision); historical package pass reported, original theorem-level receipt not independently recovered",
+      "boundary": "Explicit nonprincipal divisor supply; historical import graph also contains RH/GRH-dependent declarations. Exact transitive axiom audit not recovered."
+    },
+    {
+      "id": "AS-066",
+      "declaration": "AHVR.textbookGRH_of_arithmeticHilbertVectorResolvent",
+      "path": "LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRBuild.lean",
+      "signature": "(h : ArithmeticHilbertVectorResolvent) : CayleyGRHStrong.TextbookGeneralizedRiemannHypothesis",
+      "tier": "A-Tier soft",
+      "status": "HISTORICAL",
+      "evidence": "CURRENT_SOURCE (archived donor source visible at inspected revision); historical package pass reported, original theorem-level receipt not independently recovered",
+      "boundary": "Full AHVR hypothesis; exact historical transitive axiom readout not recovered."
+    },
+    {
+      "id": "AS-067",
+      "declaration": "AHVR.principal_character_ahvr",
+      "path": "LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRBuild.lean",
+      "signature": "CharacterWitness (1 : DirichletCharacter ℂ 1) _ xiOrdinate",
+      "tier": "A-Tier soft",
+      "status": "HISTORICAL",
+      "evidence": "CURRENT_SOURCE (archived donor source visible at inspected revision); historical package pass reported, original theorem-level receipt not independently recovered",
+      "boundary": "Principal-character only; constructor uses historical principal Poisson law and amplitude_one, whose donor dependencies involve RH. Not classified as an unconditional witness."
+    }
+  ],
+  "prepared_endpoints": [
+    {
+      "declaration": "Zeta7GDMRH.completion_nonzero_of_fullAHVR",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/AHVRPoisson.lean",
+      "bx": "BX-01",
+      "tier": "B-Tier but A-Tierable within our scope",
+      "status": "LEANX_PREPARED",
+      "evidence": "PREPARED_UNVERIFIED",
+      "planned_audit": true,
+      "evidence_ref": "r16"
+    },
+    {
+      "declaration": "Zeta7GDMRH.actualMultiplicityPoisson_of_fullAHVR",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/AHVRPoisson.lean",
+      "bx": "BX-02",
+      "tier": "B-Tier but A-Tierable within our scope",
+      "status": "LEANX_PREPARED",
+      "evidence": "PREPARED_UNVERIFIED",
+      "planned_audit": true,
+      "evidence_ref": "r16"
+    },
+    {
+      "declaration": "Zeta7GDMRH.completedResponse_centered_of_fullAHVR",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/AHVRPoisson.lean",
+      "bx": "BX-03",
+      "tier": "B-Tier but A-Tierable within our scope",
+      "status": "LEANX_PREPARED",
+      "evidence": "PREPARED_UNVERIFIED",
+      "planned_audit": true,
+      "evidence_ref": "r16"
+    },
+    {
+      "declaration": "Zeta7GDMRH.conductor_product_of_coprime",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/PrimitiveCharacterCore.lean",
+      "bx": "BX-04",
+      "tier": "B-Tier but A-Tierable within our scope",
+      "status": "LEANX_PREPARED",
+      "evidence": "PREPARED_UNVERIFIED",
+      "planned_audit": true,
+      "evidence_ref": "r16"
+    },
+    {
+      "declaration": "Zeta7GDMRH.primitiveGaussAggregate_eq",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/PrimitiveCharacterCore.lean",
+      "bx": "BX-04",
+      "tier": "B-Tier but A-Tierable within our scope",
+      "status": "LEANX_PREPARED",
+      "evidence": "PREPARED_UNVERIFIED",
+      "planned_audit": true,
+      "evidence_ref": "r16"
+    },
+    {
+      "declaration": "Zeta7GDMRH.cpPrimitiveSeries_eq_characterSum",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/ComplexPrimeCorrection.lean",
+      "bx": "BX-05",
+      "tier": "B-Tier but A-Tierable within our scope",
+      "status": "LEANX_PREPARED",
+      "evidence": "PREPARED_UNVERIFIED",
+      "planned_audit": true,
+      "evidence_ref": "r16"
+    },
+    {
+      "declaration": "Zeta7GDMRH.primitiveEulerResponse_eq_negMangoldt",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/PrimitiveEulerResponse.lean",
+      "bx": "BX-05",
+      "tier": "B-Tier but A-Tierable within our scope",
+      "status": "LEANX_PREPARED",
+      "evidence": "PREPARED_UNVERIFIED",
+      "planned_audit": true,
+      "evidence_ref": "r16"
+    },
+    {
+      "declaration": "Zeta7GDMRH.cpWeightedGamma_uniform_disk",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/FullDiskComparison.lean",
+      "bx": "BX-05",
+      "tier": "B-Tier but A-Tierable within our scope",
+      "status": "LEANX_PREPARED",
+      "evidence": "PREPARED_UNVERIFIED",
+      "planned_audit": true,
+      "evidence_ref": "r16"
+    },
+    {
+      "declaration": "Zeta7GDMRH.cpNonprimeWeight_summable",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/ComplexPrimeCorrection.lean",
+      "bx": "BX-06",
+      "tier": "B-Tier but A-Tierable within our scope",
+      "status": "LEANX_PREPARED",
+      "evidence": "PREPARED_UNVERIFIED",
+      "planned_audit": true,
+      "evidence_ref": "r16"
+    },
+    {
+      "declaration": "Zeta7GDMRH.cpCorrection_differentiableOn",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/ComplexPrimeCorrection.lean",
+      "bx": "BX-06",
+      "tier": "B-Tier but A-Tierable within our scope",
+      "status": "LEANX_PREPARED",
+      "evidence": "PREPARED_UNVERIFIED",
+      "planned_audit": true,
+      "evidence_ref": "r16"
+    },
+    {
+      "declaration": "Zeta7GDMRH.cpCorrection_norm_le",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/ComplexPrimeCorrection.lean",
+      "bx": "BX-06",
+      "tier": "B-Tier but A-Tierable within our scope",
+      "status": "LEANX_PREPARED",
+      "evidence": "PREPARED_UNVERIFIED",
+      "planned_audit": true,
+      "evidence_ref": "r16"
+    },
+    {
+      "declaration": "Zeta7GDMRH.cpCharacterZeroSum_hasSum",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/FullDiskComparison.lean",
+      "bx": "BX-03",
+      "tier": "B-Tier but A-Tierable within our scope",
+      "status": "LEANX_PREPARED",
+      "evidence": "PREPARED_UNVERIFIED",
+      "planned_audit": true,
+      "evidence_ref": "r16"
+    },
+    {
+      "declaration": "Zeta7GDMRH.cpResolvent_eq_directionalResolvent",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/FullDiskComparison.lean",
+      "bx": "BX-07",
+      "tier": "B-Tier but A-Tierable within our scope",
+      "status": "LEANX_PREPARED",
+      "evidence": "PREPARED_UNVERIFIED",
+      "planned_audit": true,
+      "evidence_ref": "r16"
+    },
+    {
+      "declaration": "Zeta7GDMRH.cpResolvent_euler",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/FullDiskComparison.lean",
+      "bx": "BX-07",
+      "tier": "B-Tier but A-Tierable within our scope",
+      "status": "LEANX_PREPARED",
+      "evidence": "PREPARED_UNVERIFIED",
+      "planned_audit": true,
+      "evidence_ref": "r16"
+    },
+    {
+      "declaration": "Zeta7GDMRH.cpH_eq_centered_prime",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/FullDiskComparison.lean",
+      "bx": "BX-07",
+      "tier": "B-Tier but A-Tierable within our scope",
+      "status": "LEANX_PREPARED",
+      "evidence": "PREPARED_UNVERIFIED",
+      "planned_audit": true,
+      "evidence_ref": "r16"
+    },
+    {
+      "declaration": "Zeta7GDMRH.cpH_add_resolvent_norm_le",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/FullDiskComparison.lean",
+      "bx": "BX-07",
+      "tier": "B-Tier but A-Tierable within our scope",
+      "status": "LEANX_PREPARED",
+      "evidence": "PREPARED_UNVERIFIED",
+      "planned_audit": true,
+      "evidence_ref": "r16"
+    },
+    {
+      "declaration": "Zeta7GDMRH.GDMRHCP_of_fullAHVR",
+      "path": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/GDMRHCP.lean",
+      "bx": "BX-08",
+      "tier": "B-Tier but A-Tierable within our scope",
+      "status": "LEANX_PREPARED",
+      "evidence": "PREPARED_UNVERIFIED",
+      "planned_audit": true,
+      "evidence_ref": "r16"
+    }
+  ],
+  "root_architecture": [
+    {
+      "id": "BA-086",
+      "statement": "FULL_AHVR implies GDMRHComparisonProviderSeven",
+      "root": "Zeta7GDMRH.GDMRHCP_of_fullAHVR",
+      "source": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/GDMRHCP.lean",
+      "status": "BX paper-closed / LeanX / UNKNOWN_REQUEST_RESULT",
+      "paper_wx_count": 0,
+      "scope": "GDMRHCP only"
+    },
+    {
+      "id": "BA-087",
+      "statement": "FULL_AHVR and GDMRHCofinalSeven imply Irrational (oddZeta 3)",
+      "dependencies": [
+        "BA-086",
+        "AS-064",
+        "CX-GDMRH-7-COFINAL"
+      ],
+      "status": "B_TIER_DERIVATION; final composed root not verified",
+      "boundary": "Not a replacement of the frozen four-input ZETA7_GDMRH_CONDITIONAL_PUBLIC macro."
+    },
+    {
+      "id": "BA-088",
+      "statement": "NonprincipalDivisorSupply may feed the historical full AHVR constructor before the two-input chain.",
+      "dependencies": [
+        "AS-065",
+        "BA-087"
+      ],
+      "status": "B_TIER_DERIVATION; historical-to-current transport and exact donor axiom audit pending",
+      "boundary": "Do not drop historical hidden RH/GRH dependencies."
+    }
+  ],
+  "counts": {
+    "audited_exact_revision": 5,
+    "historical_theorem_headers": 3,
+    "prepared_root_audit_declarations": 17,
+    "explicit_input_definitions": 3,
+    "new_work_passes": 0
+  },
+  "evidence_boundary": {
+    "source_index_only": true,
+    "new_compilation": false,
+    "local_lean": false,
+    "kernel_audit": false,
+    "hashing": false,
+    "worker_assignment": false,
+    "compile_submission": false,
+    "ci_polling": false,
+    "pin_change": false,
+    "project_goal_change": false,
+    "certification": false,
+    "database_admission": false,
+    "binary_publication": false
+  },
+  "non_promotion": [
+    "The historical source and its reported package success do not establish unconditional FULL_AHVR.",
+    "The r7 conditional receiver does not construct its GDMRH or comparison inputs.",
+    "r16 has no matching observed terminal receipt; no AX promotion.",
+    "GDMRH remains a uniform directional resolvent hypothesis, not an ordinary zero-location RH theorem.",
+    "All prior evidence and source snapshots retain their exact scope."
+  ]
+}

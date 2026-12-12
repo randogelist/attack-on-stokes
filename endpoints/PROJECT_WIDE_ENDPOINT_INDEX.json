@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-project-wide-endpoint-index-v2",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "classification": "STATIC_PROJECT_WIDE_NAVIGATION_INDEX",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
@@ -10,7 +10,8 @@
   "human_index": "endpoints/README.md",
   "tier_deltas": [
     "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt",
-    "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_04.txt"
+    "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_04.txt",
+    "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_05.txt"
   ],
   "coverage": {
     "model": "registry_of_registries",
@@ -117,6 +118,10 @@
       "role": "Montgomery path consolidation and corrected ordinary/graded root classification; supersedes Supplement 03 Montgomery rows BA-071 through BA-076."
     },
     {
+      "path": "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_05.txt",
+      "role": "AHVR historical donor, exact-revision zeta(7) GDMRH receiver, and unverified GDMRHCP / contracted route."
+    },
+    {
       "path": "ENDPOINTS_BY_TIER.txt",
       "role": "Historical exhaustive source inventory; not current precedence authority."
     },
@@ -153,7 +158,12 @@
     {
       "id": "MMSM_GGH_QUANTUM_EXCLUSION",
       "name": "MMSM, GGH, QUANTUM_EXCLUSION, and Strong Measureman",
-      "status_surface": ["TARGET", "ID-CLOSED", "WA-OPEN", "NATIVE-OPEN"],
+      "status_surface": [
+        "TARGET",
+        "ID-CLOSED",
+        "WA-OPEN",
+        "NATIVE-OPEN"
+      ],
       "canonical_registers": [
         "endpoints/MMSM_ENDPOINTS.json",
         "endpoints/MMSM_ENDPOINTS.md",
@@ -173,7 +183,13 @@
     {
       "id": "MASTERPACKAGE_URH_PLSI",
       "name": "MasterPackage, Universal RH, PLSI, and arithmetic challengers",
-      "status_surface": ["AX-PACKAGE", "ID-CLOSED", "ID-ADAPTER", "WA-OPEN", "TARGET"],
+      "status_surface": [
+        "AX-PACKAGE",
+        "ID-CLOSED",
+        "ID-ADAPTER",
+        "WA-OPEN",
+        "TARGET"
+      ],
       "canonical_registers": [
         "master-package/README.md",
         "sieg-und-heil/CANONICAL.md",
@@ -191,7 +207,12 @@
     {
       "id": "LANGANDS_AHVRPNT",
       "name": "Langlands assembly and sharp AHVRPNT",
-      "status_surface": ["AX-LIVE", "AX-PACKAGE", "ID-CLOSED", "WA-OPEN"],
+      "status_surface": [
+        "AX-LIVE",
+        "AX-PACKAGE",
+        "ID-CLOSED",
+        "WA-OPEN"
+      ],
       "canonical_registers": [
         "A-TIERABLE-AXIOMS.md",
         "A_TIER/A_TIERABLE_AXIOM_IDENTITY_ATLAS.json"
@@ -205,7 +226,12 @@
     {
       "id": "HARDY_LITTLEWOOD",
       "name": "Affine and fixed-pair Hardy-Littlewood",
-      "status_surface": ["ID-CLOSED", "WA-OPEN", "NATIVE-OPEN", "TARGET"],
+      "status_surface": [
+        "ID-CLOSED",
+        "WA-OPEN",
+        "NATIVE-OPEN",
+        "TARGET"
+      ],
       "canonical_registers": [
         "attack-on-hardy-littlewood/README.md",
         "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_01.txt",
@@ -221,7 +247,11 @@
     {
       "id": "TWIN_PRIME",
       "name": "Twin Prime Conjecture moving-test and quarter-gap routes",
-      "status_surface": ["ID-CLOSED", "WA-OPEN", "TARGET"],
+      "status_surface": [
+        "ID-CLOSED",
+        "WA-OPEN",
+        "TARGET"
+      ],
       "canonical_registers": [
         "attack-on-tpc/README.md",
         "attack-on-tpc/TRANSLATION_DUAL_FRONTIER.md",
@@ -237,7 +267,11 @@
     {
       "id": "MONTGOMERY",
       "name": "Montgomery maximal-PNT / AM128 quantitative extension",
-      "status_surface": ["WA-OPEN", "B_TIER_DERIVATION", "TARGET"],
+      "status_surface": [
+        "WA-OPEN",
+        "B_TIER_DERIVATION",
+        "TARGET"
+      ],
       "canonical_registers": [
         "montgomery/README.md",
         "montgomery/ENDPOINTS.json",
@@ -267,18 +301,29 @@
     {
       "id": "GOLDBACH",
       "name": "Strong Goldbach and quarter-scale spectral routes",
-      "status_surface": ["ID-CLOSED", "WA-OPEN", "TARGET"],
+      "status_surface": [
+        "ID-CLOSED",
+        "WA-OPEN",
+        "TARGET"
+      ],
       "canonical_registers": [
         "Goldbach_conjecture/README.md",
         "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_02.txt"
       ],
-      "source_roots": ["Goldbach_conjecture", "sieg-und-heil/MasterPackage"],
+      "source_roots": [
+        "Goldbach_conjecture",
+        "sieg-und-heil/MasterPackage"
+      ],
       "anti_inference": "Exact weighted-count and Fourier-split identities do not supply major-arc, minor-arc, coverage, or all-range positivity."
     },
     {
       "id": "COLLATZ",
       "name": "Collatz first-return and certificate routes",
-      "status_surface": ["ID-CLOSED", "WA-OPEN", "TARGET"],
+      "status_surface": [
+        "ID-CLOSED",
+        "WA-OPEN",
+        "TARGET"
+      ],
       "canonical_registers": [
         "attack-on-collatz/README.md",
         "attack-on-collatz/frontier.json",
@@ -286,13 +331,20 @@
         "attack-on-collatz/certificate-spine.json",
         "attack-on-collatz/certificate-closure.json"
       ],
-      "source_roots": ["attack-on-collatz/AttackOnCollatz"],
+      "source_roots": [
+        "attack-on-collatz/AttackOnCollatz"
+      ],
       "anti_inference": "One-excursion termination and exact obstruction equivalences do not establish repeated first-return well-foundedness."
     },
     {
       "id": "PRIME_ROOTS_FACTOR_EXTREMA_Q41",
       "name": "Prime roots, minFac, Q41, and factor extrema",
-      "status_surface": ["ID-CLOSED", "WA-OPEN", "NATIVE-OPEN", "TARGET"],
+      "status_surface": [
+        "ID-CLOSED",
+        "WA-OPEN",
+        "NATIVE-OPEN",
+        "TARGET"
+      ],
       "canonical_registers": [
         "attack-on-primes/README.md",
         "attack-on-primes/FACTOR_EXTREMA_INDEX.md",
@@ -300,49 +352,82 @@
         "A_TIER/MINFAC_ANALYTIC_GP_IDENTITIES.md",
         "A_TIER/FACTOR_EXTREMA_DUALITY_IDENTITIES.md"
       ],
-      "source_roots": ["attack-on-primes"],
+      "source_roots": [
+        "attack-on-primes"
+      ],
       "anti_inference": "Symbolic implications, numerical residue production, primality certification, and record publication are separate evidence stages."
     },
     {
       "id": "UNIVERSAL_PRIME_MONSTER",
       "name": "Universal Prime Monster theorem",
-      "status_surface": ["ID-CLOSED", "WA-OPEN", "PREPARED_UNVERIFIED"],
+      "status_surface": [
+        "ID-CLOSED",
+        "WA-OPEN",
+        "PREPARED_UNVERIFIED"
+      ],
       "canonical_registers": [
         "Irrationality-operator/UNIVERSAL_PRIME_MONSTER_THEOREM/organisation.json",
         "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt"
       ],
-      "source_roots": ["Irrationality-operator/UNIVERSAL_PRIME_MONSTER_THEOREM"],
+      "source_roots": [
+        "Irrationality-operator/UNIVERSAL_PRIME_MONSTER_THEOREM"
+      ],
       "anti_inference": "Compiled submodules or flattened dependencies do not certify the full capstone or its optimality claim."
     },
     {
       "id": "ODD_ZETA",
       "name": "Odd-zeta irrationality and zeta(7) conditional packages",
-      "status_surface": ["ID-CLOSED", "WA-OPEN", "B_TIER_DERIVATION", "TARGET"],
+      "status_surface": [
+        "ID-CLOSED",
+        "WA-OPEN",
+        "B_TIER_DERIVATION",
+        "TARGET"
+      ],
       "canonical_registers": [
         "attack-on-zeta-odd/B-Tier.txt",
         "selfcontained zeta 7/README.md",
-        "attack-on-zeta/calibration"
+        "attack-on-zeta/calibration",
+        "attack-on-zeta-odd/A-Tierable-Axioms.txt",
+        "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/ENDPOINTS.json",
+        "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/GDMRHCP_B-TIER.txt",
+        "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_05.txt"
       ],
-      "source_roots": ["attack-on-zeta-odd", "attack-on-zeta"],
-      "anti_inference": "Conditional linear-form, Hankel, spectral, and certificate receivers do not establish universal odd-zeta irrationality."
+      "source_roots": [
+        "attack-on-zeta-odd",
+        "attack-on-zeta",
+        "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/GDMRHCP.lean",
+        "LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRBuild.lean"
+      ],
+      "anti_inference": "Conditional linear-form, Hankel, spectral, and certificate receivers do not establish universal odd-zeta irrationality. The r7 work pass does not verify r16; historical AHVR donor source is not an unconditional full AHVR inhabitant; GDMRH cofinality remains an explicit input."
     },
     {
       "id": "APERY_ZETA_5",
       "name": "Apéry-style zeta(5) certificate spine",
-      "status_surface": ["B_TIER_DERIVATION", "WA-OPEN", "TARGET"],
+      "status_surface": [
+        "B_TIER_DERIVATION",
+        "WA-OPEN",
+        "TARGET"
+      ],
       "canonical_registers": [
         "APERY_ZETA_5/README.md",
         "APERY_ZETA_5/B-Tier.txt",
         "APERY_ZETA_5/INDEX.json",
         "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt"
       ],
-      "source_roots": ["APERY_ZETA_5"],
+      "source_roots": [
+        "APERY_ZETA_5"
+      ],
       "anti_inference": "Assembly-ready linear-form and certificate architecture is not an irrationality proof until its quantitative certificate obligations are discharged."
     },
     {
       "id": "FRONTDOOR_KING_ROYAL_LINKS",
       "name": "FRONTDOOR, King, Royal Court, Links, and transcendence packages",
-      "status_surface": ["ID-CLOSED", "ID-ADAPTER", "WA-OPEN", "B_TIER_DERIVATION"],
+      "status_surface": [
+        "ID-CLOSED",
+        "ID-ADAPTER",
+        "WA-OPEN",
+        "B_TIER_DERIVATION"
+      ],
       "canonical_registers": [
         "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/README.md",
         "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/endpoints/B-Tier.txt",
@@ -351,25 +436,39 @@
         "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/ROYAL_COURT_IDENTITIES/B-Tier.txt",
         "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/README.md"
       ],
-      "source_roots": ["Irrationality-operator/FRONTDOOR_SPECIALISATION_2"],
+      "source_roots": [
+        "Irrationality-operator/FRONTDOOR_SPECIALISATION_2"
+      ],
       "anti_inference": "Identity atlases, abstract countermodels, and conditional links do not inhabit their arithmetic or PDE targets."
     },
     {
       "id": "YANG_MILLS",
       "name": "Yang-Mills transfer",
-      "status_surface": ["ID-CLOSED", "WA-OPEN", "NATIVE-OPEN", "TARGET"],
+      "status_surface": [
+        "ID-CLOSED",
+        "WA-OPEN",
+        "NATIVE-OPEN",
+        "TARGET"
+      ],
       "canonical_registers": [
         "attack-on-ym/README.md",
         "attack-on-ym/endpoints.json",
         "A_TIER/YANG_MILLS_TRANSFER_IDENTITIES.md"
       ],
-      "source_roots": ["attack-on-ym"],
+      "source_roots": [
+        "attack-on-ym"
+      ],
       "anti_inference": "Formal scalar receivers do not supply physical continuum identification or vacuum-transfer estimates."
     },
     {
       "id": "NSE_QFB_QFA_DOMAIN",
       "name": "NSE, QFB/QFA, Fourierman, computability, and domain assembly",
-      "status_surface": ["ID-CLOSED", "WA-OPEN", "NATIVE-OPEN", "TARGET"],
+      "status_surface": [
+        "ID-CLOSED",
+        "WA-OPEN",
+        "NATIVE-OPEN",
+        "TARGET"
+      ],
       "canonical_registers": [
         "A_TIER/NSE_QFB_COMPUTABILITY_IDENTITIES.md",
         "A_TIER/NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md",
@@ -380,13 +479,22 @@
         "A_TIER/DIMENSION_DOMAIN_ASSEMBLY_IDENTITIES.md",
         "A_TIER/GGH_DENSITY_EHRENFEST_IDENTITIES.md"
       ],
-      "source_roots": ["PriorityBase", "B-Tier-Lean-Tree-Mirror"],
+      "source_roots": [
+        "PriorityBase",
+        "B-Tier-Lean-Tree-Mirror"
+      ],
       "anti_inference": "Local existence, smallness, decomposition, dimensional transport, or computability endpoints do not establish global MMSM."
     },
     {
       "id": "MISC_CHALLENGERS",
       "name": "Other challenger packages and historical endpoint families",
-      "status_surface": ["ID-CLOSED", "WA-OPEN", "WX-OPEN", "TARGET", "HISTORICAL"],
+      "status_surface": [
+        "ID-CLOSED",
+        "WA-OPEN",
+        "WX-OPEN",
+        "TARGET",
+        "HISTORICAL"
+      ],
       "canonical_registers": [
         "ENDPOINTS_BY_TIER_CURRENT.txt",
         "A_TIER/ENDPOINT_TIER_REGISTER.txt"
@@ -473,5 +581,10 @@
     "This index establishes no final certification or database admission.",
     "This index does not promote WA or WX to AX or a target face to an inhabited theorem.",
     "Historical evidence remains bound to its exact recorded source and target."
-  ]
+  ],
+  "latest_scoped_refresh": {
+    "source_snapshot": "1bb71a1c8315a558e4cef7c6cfe66fd2219ffee0",
+    "scope": "AHVR historical provenance and current zeta(7) GDMRHCP endpoint index only",
+    "supplement": "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_05.txt"
+  }
 }
