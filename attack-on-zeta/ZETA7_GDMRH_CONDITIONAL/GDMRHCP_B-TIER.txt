@@ -1,0 +1,447 @@
+GDMRHCP_B-TIER
+==============
+Date: 2026-12-12
+Project: KGRH / ZETA7_GDMRH_CONDITIONAL
+Mode: B_TIER
+Active meso target: GDMRHComparisonProviderSeven (GDMRHCP).
+Macro goal remains the frozen conditional zeta(7) irrationality theorem.
+Source definitions inspected at 8de6d08b0dacc77ef8f4c400a1cc9e13825129fb.
+No Lean execution or new CI submission in this B-Tier cut.
+
+0. EXACT TARGET AND ASSUMPTION SCOPE
+------------------------------------
+Preserve the actual checked receiver's domain and signature:
+
+ def GDMRHComparisonProviderSeven : Prop :=
+   forall L : Nat, forall D : GDMRHSliceSeven L,
+     Nonempty (GDMRHAnalyticComparisonSeven D)
+
+For every such D, the comparison structure requires:
+  H : Nat -> Complex -> Complex;
+  for every j and z in closedBall(1,1/4), H_j is complex differentiable at z;
+  for every j and EVERY real sigma>1,
+    H_j(sigma) = rationalPhasePrimeSeries 3 L (A.phase j) sigma
+                 - A.residue j/(sigma-1);
+  exists B>=0, for every j and every z in ball(1,1/4),
+    |H_j(z)+D.R(j,z)|<=B.
+Here A=D.approximants; D.R is the literal Gauss-weighted primitive
+multiplicity-indexed centered zero series anchored at 2.
+In particular the real-axis mixed comparison alone is NOT this target.
+
+BX-08 (root): FULL_AHVR -> GDMRHComparisonProviderSeven.
+Planned Lean signature (NOT an existing checked declaration):
+ theorem GDMRHCP_of_fullAHVR
+   (hA : AHVR.ArithmeticHilbertVectorResolvent) :
+   Zeta7GDMRH.GDMRHComparisonProviderSeven
+
+CX-01: FULL_AHVR, the exact historical
+ AHVR.ArithmeticHilbertVectorResolvent
+ = forall (N : Nat) [NeZero N] (chi : DirichletCharacter Complex N),
+     chi.IsPrimitive -> exists (iota : Type) (gamma : iota -> Real),
+       CharacterWitness chi iota gamma.
+This is the user's admitted conjectural project input, not an unconditional
+theorem. The actual CharacterWitness includes the referenceSummable,
+normalized, determinant, ode, selfAdjoint, referenceCoordinates and
+referenceTrace fields. Only referenceSummable, normalized, determinant
+are used in this derivation. No replacement of FULL_AHVR by a weaker
+fixed-test reconstruction hypothesis is made.
+
+Universal Dedekind RH and AHVRPNT_UNCONDITIONAL are not separately used
+in the following implication. They remain the original macro theorem's
+selected admissible inputs; no goal change or removal of formal binders
+in the existing code is authorized by this dossier.
+The GDMRH uniform L2 assumption is not used to derive CP. The proof
+constructs H for arbitrary admissible approximants and therefore for
+every D in the exact provider signature. GDMRH's uniform L2 estimate
+is still needed by the downstream irrationality argument.
+No claim that FULL_AHVR implies GDMRH, or that GDMRH is standard literature.
+No additional CX.
+
+1. DEFINITIONS / PROVENANCE
+---------------------------
+Omega = {s in C : Re(s)>1/2}.
+K = closedBall(1,1/4) subset Omega; Re(s)>=3/4 on K.
+For primitive chi of conductor c let F_chi be the literal completion:
+ F_chi(s) = (1/2)s(s-1)completedRiemannZeta_0(s)+1/2
+             if chi=1 (then c=1);
+          = c^(s/2)*completedLFunction(chi,s) otherwise.
+A_chi(s)=F'_chi(s)/F_chi(s).
+rho_t=1/2+it, m_chi(t)=analyticOrderNatAt(F_chi,rho_t).
+R_chi(s)=sum_t m_chi(t)*[(s-rho_t)^(-1)-(2-rho_t)^(-1)].
+
+Source correspondence: historical AHVR.Character.completion and
+LanglandsAssembly.AHVRPNTSharpCutoff.completion have identical branches.
+The historical OverflowResidueRH.entireRiemannXi and the copied
+entireRiemannXi have exactly the same polynomial-plus-completedZeta_0
+formula. Critical-point, amplitude and analytic-order definitions match.
+This is mathematical definitional agreement, not a claim that the
+namespaces have already been linked by a compiled Lean adapter.
+
+Fix L>=2, prime q>max(L,9), an integer numerator a whose residue mod q
+is nonzero, alpha=a/q. Then gcd(L,q)=1. Let m=Lq.
+Q(n)=n^8(n-1) (natural n>=1, polynomial over F_q or integers).
+f(n)=phi(L)*1_(n==1 mod L)*exp(2*pi*i*a*Q(n)/q), for n>=1.
+For psi mod q let
+ b_psi=(q-1)^(-1)sum_(u in F_q^*) e_q(aQ(u))*conj(psi(u)).
+r=b_1, exactly kingsPrincipalResidue a.
+chi=joined character eta*psi at level m, chi*=its primitive inducer.
+Dprime(s)=sum_(p prime) f(p) log(p) p^(-s), Re(s)>1.
+Dprime(sigma) is exactly rationalPhasePrimeSeries 3 L alpha sigma.
+G(n)=sum_(eta mod L,psi mod q) b_psi chi*(n).
+P(s)=sum_(n>=1) Lambda(n)G(n)n^(-s), Re(s)>1.
+R(s)=sum_(eta,psi) b_psi R_chi*(s), exactly the slice's D.R(j,s).
+
+AX-01: actual completion entire; elementary analytic factorization,
+identity theorem, maximum principle, dominated convergence, normal
+convergence of holomorphic series. Standard analytic theorems.
+AX-02: ordinary Dirichlet Euler/logarithmic derivative identity for
+Re(s)>1; completed L-function formula, Gamma logarithmic derivative.
+Unconditional established mathematics; actual source hooks below.
+AX-03: exact finite Gauss inversion and progression projection, and
+principal coefficient identification. r7 verified source modules.
+AX-04: classical Dirichlet character orthogonality, primitive induction
+and conductor divisibility/invariance under induction/inversion.
+AX-05: elementary convergent positive prime-power and log-weighted
+p-series majorants. All convergence details supplied below.
+No use of a global RH, GRH, AHVRPNT or Artin-holomorphy axiom.
+
+2. BX-01 — NONVANISHING FROM THE FULL AHVR WITNESS
+---------------------------------------------------
+For a primitive chi choose its witness (I,gamma).
+For fixed t and x>0 put d_i=gamma_i-t,
+ f_i(x)=(d_i^2+x^2)/(d_i^2+1).
+The witness has sum_i (1+gamma_i^2)^(-1)<infinity.
+Since 1+gamma_i^2 <= 2(1+t^2)(1+d_i^2), also
+ sum_i (1+d_i^2)^(-1)<infinity.
+The occurrence set is at most countable because the reference terms
+are strictly positive and summable; all fibers over a fixed t are finite.
+
+For x in any compact interval [u,v] subset (0,infinity),
+ f_i(x) lies between min(1,u^2)>0 and max(1,v^2).
+Also f_i(x)-1=(x^2-1)/(1+d_i^2).
+The logarithm is Lipschitz on this fixed positive compact interval,
+so sum_i |log f_i(x)| converges uniformly there. In particular
+ prod_i f_i(x)=exp(sum_i log f_i(x))>0.
+The normalized amplitude at x=1 equals 1, so its denominator
+ |F_chi(3/2+it)|^2 is nonzero (also under totalized division).
+The witness determinant law is
+ |F_chi(1/2+x+it)|^2/|F_chi(3/2+it)|^2=prod_i f_i(x).
+It is positive for every x>0 and every real t.
+Thus F_chi has no zero on Omega. This proof works for the regularized
+principal completion at s=1 and does not invoke its historic GRH-based
+nonvanishing theorem. In particular F_chi is not identically zero.
+A_chi is holomorphic on Omega.
+Dependencies: CX-01, AX-01.
+Status: BX (complete conditional paper proof; Lean verification pending).
+
+3. BX-02 — ACTUAL OCCURRENCE POISSON LAW AND MULTIPLICITY
+---------------------------------------------------------
+For x in [u,v] as above,
+ |d/dx log f_i(x)| = 2x/(d_i^2+x^2)
+ <= [2v/min(1,u^2)]/(1+d_i^2).
+Termwise differentiation of the log-determinant is legitimate by
+uniform convergence of the series and its derivative series.
+Derivative of the actual log squared amplitude is 2 Re A_chi.
+Consequently
+ Re A_chi(1/2+x+it)=sum_i x/(d_i^2+x^2).
+This gives an actual convergent Poisson sum, not a default tsum value.
+
+Fix t. As F_chi is entire and not identically zero, its local
+factorization at rho_t is F_chi(s)=(s-rho_t)^h g(s), g(rho_t)!=0,
+where h=m_chi(t) (h=0 if not a zero).
+Hence x Re A_chi(rho_t+x) -> h as x downarrow 0.
+On the Poisson side each term x^2/(d_i^2+x^2) tends to 1 if d_i=0,
+and 0 otherwise. For 0<x<=1 this term is bounded by
+ 1/(1+d_i^2), whose sum is finite as in BX-01.
+Dominated convergence gives
+ m_chi(t)=sum_i 1_(gamma_i=t).
+Every occurrence is counted including repetitions and the central zero.
+Grouping the nonnegative Poisson series by fibers now gives for all s
+in Omega:
+ Re A_chi(s) = sum_t m_chi(t) Re((s-rho_t)^(-1)).
+In particular sum_t m_chi(t) Re((2-rho_t)^(-1)) is finite.
+Dependencies: BX-01, CX-01, AX-01.
+Status: BX.
+
+4. BX-03 — CENTERED COMPLEX RESOLVENT AND WELL-DEFINEDNESS
+------------------------------------------------------------
+Let U be any compact subset of Omega. Choose delta>0 and A>=0 with
+ Re(s)-1/2>=delta and |2-s|<=A for s in U.
+For every rho_t, |s-rho_t|>=delta and
+ |2-rho_t|/|s-rho_t| <= 1+A/delta.
+Since Re((2-rho_t)^(-1))=(3/2)/|2-rho_t|^2, we have
+ |(s-rho_t)^(-1)-(2-rho_t)^(-1)|
+ <= (2/3)*A*(1+A/delta)*Re((2-rho_t)^(-1)).
+Multiplication by m_chi(t)>=0 yields a summable majorant by BX-02.
+Thus R_chi(s) is absolutely and locally normally convergent on Omega
+and holomorphic there. Taking real parts and subtracting the actual
+Poisson sums at s and 2 shows
+ Re(A_chi(s)-A_chi(2)-R_chi(s))=0.
+The holomorphic difference has constant real part, hence is constant
+on the connected half-plane (Cauchy-Riemann or exp/max modulus).
+At s=2 it is zero, so
+ A_chi(s)-A_chi(2)=R_chi(s) on Omega.
+This identifies the literal multiplicity sum, not a freely chosen
+holomorphic function. It also supplies all characterwise zeroSummable
+requirements from FULL_AHVR. Every finite weighted sum R_j is
+holomorphic and locally square-integrable on relatively compact opens;
+it does NOT supply uniformity of the L2 bound as q_j changes.
+Dependencies: BX-01, BX-02, AX-01.
+Status: BX.
+
+5. BX-04 — UNIFORM PRIMITIVE GAUSS COEFFICIENT
+-----------------------------------------------
+For same-level characters X,Y let c_X,c_Y,c_XY be their conductors.
+The usual conductor law c_XY|lcm(c_X,c_Y) follows by inducing their
+primitive characters to the lcm level and multiplying.
+Apply it to (XY,Y^(-1)) and (XY,X^(-1)), with conductor invariant
+under inversion, to get c_X|c_XY*c_Y and c_Y|c_XY*c_X.
+If gcd(c_X,c_Y)=1 these imply c_X*c_Y|c_XY, hence equality.
+Changing the levels of eta,psi to Lq preserves their conductors;
+they are coprime. Therefore
+ cond(eta*psi)=cond(eta)*cond(psi).
+The product of eta*,psi* at the product conductor is primitive by
+the same conductor equality. Its induction to Lq is chi, by transitivity
+and multiplication of induction. Uniqueness of the primitive inducer
+then gives chi*(n)=eta*(n)psi*(n) for every n>=1, including nonunits.
+
+All character values have modulus <=1, so |b_psi|<=1, |r|<=1.
+For q not dividing n, psi*(n)=psi(n); Gauss inversion gives
+ sum_psi b_psi psi*(n)=e_q(aQ(n)).
+For q dividing n, nonprincipal psi has conductor q and vanishes at n;
+the primitive principal character has conductor 1 and value 1.
+Thus the same sum equals r. Consequently
+ G(n)=(sum_eta eta*(n))*[e_q(aQ(n)) if q does not divide n, else r],
+ |G(n)|<=phi(L) for every n.
+If gcd(n,Lq)=1 the primitive values agree with the joined values.
+Finite orthogonality of eta and Gauss inversion then give G(n)=f(n).
+This applies in particular to n=1 and n=Lq-1. Thus
+ G(1)=phi(L),
+ G(Lq-1)=phi(L)*1_(L divides 2)*e_q(-2a).
+For the latter, n is -1 modulo both moduli and Q(-1)=-2.
+The only conductor-one pair is eta=1 and psi=1. Its weighted
+coefficient is exactly r, not phi(L)*r.
+Dependencies: AX-03, AX-04.
+Status: BX; arithmetic source prepared in CharacterCorrections.
+
+6. BX-05 — PRIMITIVE COMPLETED EULER RESPONSE AND PARITY
+---------------------------------------------------------
+For Re(s)>1, the standard absolutely convergent identity is
+ -L'_chi/L_chi(s)=sum_n Lambda(n)chi(n)n^(-s).
+For primitive chi of conductor c, parity epsilon in {0,1},
+the literal completion factors into c^(s/2) Gamma_R(s+epsilon)
+L_chi(s) and, only in the principal c=1 branch, (1/2)s(s-1).
+Here Gamma_R(z)=pi^(-z/2)Gamma(z/2).
+Principal factorization follows also by substitution of
+ completedRiemannZeta=completedRiemannZeta_0-1/s-1/(1-s).
+All factors are nonzero on Re(s)>1 by Euler product, Gamma
+nonvanishing on Re>0, and the elementary polynomial factors.
+Differentiating gives
+ A_chi(s) = -sum_n Lambda(n)chi(n)n^(-s)
+            + (1/2)log(c/pi)
+            + (1/2)digamma((s+epsilon)/2)
+            + 1_(c=1)*(1/s+1/(s-1)).
+Thus, with g_e(s)=(digamma((s+e)/2)-digamma((2+e)/2))/2,
+ centering at 2 removes log(c/pi)/2 exactly.
+By BX-03,
+ R_chi(s)= -[P_chi(s)-P_chi(2)] + g_e(s)
+           +1_(c=1)*[1/s-1/2+1/(s-1)-1].
+P_chi is the ordinary twisted Mangoldt series.
+
+All series converge absolutely at Re(s)>1, so summing these
+equalities over finitely many eta,psi with coefficients b_psi
+is legitimate, and the aggregate primitive series is precisely
+P(s)=sum_n Lambda(n)G(n)n^(-s).
+The aggregate parity term Gamma_{L,q,a}(s) is
+ [(g_0+g_1)/2]G(1)+[(g_0-g_1)/2]G(Lq-1).
+Indeed g_e=((g_0+g_1)+chi*(-1)(g_0-g_1))/2.
+This expression is holomorphic on Omega; Gamma has no poles or
+zeros for the positive-real-part arguments in its logarithmic derivative.
+For L>=3 the second moment is zero, so the gamma correction is
+ EXACTLY phi(L)*(g_0+g_1)/2, independent of q and a.
+For L=2 both coefficients are bounded by phi(L).
+Let M_e=max_{s in K}|g_e(s)|<infinity by continuity and compactness.
+Then |Gamma_{L,q,a}(s)|<=phi(L)*(M_0+M_1) on K.
+The centered weighted principal coefficient is r by BX-04.
+It follows that, on Re(s)>1,
+ P(s)-r/(s-1) = P(2)-r+Gamma_{L,q,a}(s)
+               +r*(1/s-1/2)-R(s).
+Dependencies: BX-03, BX-04, AX-01, AX-02.
+Status: BX; PrimitiveEulerResponse and PrimitiveParity source prepared.
+
+7. BX-06 — FULL COMPLEX PRIME-ONLY CORRECTION
+----------------------------------------------
+CORRECTION to the earlier real-axis-only contraction:
+do not need a separately differentiated imprimitive Euler product, nor
+a separate continuation of the mixed Mangoldt series. Compare the
+literal primitive aggregate directly with the prime-only target.
+For Re(s)>1 define E(s)=P(s)-Dprime(s).
+On every prime p not dividing Lq, G(p)=f(p) by BX-04, so
+ E(s)=sum_(p prime)sum_(v>=2) log(p)G(p^v)p^(-vs)
+      +sum_(p prime,p|Lq) log(p)[G(p)-f(p)]p^(-s).
+The identity follows by the unique prime-power support of Lambda,
+including Lambda(p^v)=log p. The exceptional q-prime is retained
+in f(p) even when q==1 mod L. The p|L terms cause no omission either.
+For every fixed delta0>1/2 and Re(s)>=delta0, the norm of the
+double series is bounded by
+ phi(L)*sum_p log(p)*p^(-2delta0)/(1-p^(-delta0)).
+This converges, being bounded by a fixed constant times
+ sum_{n>=2} log(n)n^(-2delta0), with exponent 2delta0>1.
+For instance use log(n)<=n^epsilon/epsilon with
+ epsilon=(2delta0-1)/2>0. Every compact subset of Omega has such
+a delta0. Thus the series is locally normally convergent there;
+each summand is entire, hence the double series is holomorphic.
+The exceptional-prime sum is finite, hence entire.
+The displayed formula defines E holomorphically on Omega and agrees
+with the actual difference on Re(s)>1. No rearrangement of a
+conditionally convergent prime series is used.
+
+For delta0=3/4 put
+ C_(3/4)=sum_p log(p)p^(-3/2)/(1-p^(-3/4))<infinity.
+For s in K each exceptional-prime contribution has norm <=
+ 2*phi(L)*log(p)/p^(3/4) <= (8/3)*phi(L),
+using log(p)<=p^(3/4)/(3/4).
+There are at most omega(L)+1 distinct primes dividing Lq.
+Therefore, uniformly in q,a,s in K,
+ |E(s)| <= phi(L)[C_(3/4)+(8/3)(omega(L)+1)].
+This is a full-disk bound, not merely an estimate for real sigma>1.
+Dependencies: BX-04, AX-01, AX-05.
+Status: BX; new full complex prime-only correction proof in this dossier.
+
+8. BX-07 — EXPLICIT HOLomorphic COMPARISON AND UNIFORM CONSTANT
+---------------------------------------------------------------
+For each j take q=q_j, a=a_j in the preceding construction. Set
+ H_j(s)=P_j(2)-r_j+Gamma_j(s)+r_j*(1/s-1/2)-R_j(s)-E_j(s)
+ for s in Omega, and assign arbitrary value 0 outside Omega.
+All terms on Omega are holomorphic by BX-03, BX-05, BX-06.
+Thus H_j is differentiable at every point of the required closed disk K,
+which is contained in the open set Omega.
+
+For EVERY real sigma>1, the Euler equality in BX-05 and the exact
+prime-only difference in BX-06 give
+ H_j(sigma)=Dprime_j(sigma)-r_j/(sigma-1)
+           =rationalPhasePrimeSeries 3 L (A.phase j) sigma
+             -A.residue j/(sigma-1).
+The last equality uses the exact rational phase transport and r_j=b_1.
+
+Define Z_2=sum_(n>=1) Lambda(n)/n^2<infinity (ordinary absolute series,
+or Lambda(n)<=log n and log-weighted p-series).
+By BX-04, |P_j(2)|<=phi(L)*Z_2 and |r_j|<=1.
+On K, |s|>=3/4 so |1/s-1/2|<=4/3+1/2=11/6.
+The gamma and E bounds have already been proved. Therefore
+ |H_j(s)+R_j(s)|<=B_L
+where the explicit nonnegative constant is
+ B_L = phi(L)[Z_2+M_0+M_1+C_(3/4)+(8/3)(omega(L)+1)] +17/6.
+Here 17/6=1+11/6 bounds the constant -r_j and the centered 1/s term.
+This single bound works for every j and all s in K, hence the open disk.
+It depends on L only and fixed universal constants. It has no
+moving-conductor factor and needs no uniformity across factorial moduli.
+Dependencies: BX-03, BX-04, BX-05, BX-06.
+Status: BX.
+
+9. BX-08 — EXACT PROVIDER COMPOSITION
+--------------------------------------
+Assume FULL_AHVR. Introduce arbitrary L and arbitrary
+D : GDMRHSliceSeven L. Extract the given approximants.
+The proof of BX-07 constructs H and supplies each of the three exact
+fields of GDMRHAnalyticComparisonSeven D:
+ holomorphic, exactAgreement, correctionBound.
+Thus the structure is inhabited. Since L,D were arbitrary,
+ FULL_AHVR -> GDMRHComparisonProviderSeven.
+This is the exact universal provider, not GDMRHMixedRealProviderSeven.
+No assumption of GDMRH outside the D binder is needed for this implication.
+The proof never calls the uniform L2 field in constructing H.
+The previously verified comparison receiver can then be applied to
+GDMRHCofinalSeven and this provider, giving the mathematical corollary
+ FULL_AHVR + GDMRHCofinalSeven -> Irrational(oddZeta 3).
+This is a contracted assumption-sufficiency result, not a change to the
+frozen macro theorem or a new claim of a native pass.
+No claim that the precise paper GDMRH admission has independently
+verified literature provenance; the exact proposed Lean encoding remains
+the basis of this provider. In particular a raw GDMRH literature-to-type
+adapter, if needed, is a distinct macro-level obligation.
+Dependencies: BX-01 through BX-07, AX-03.
+Status: BX, conditional paper derivation complete.
+
+10. SOURCE AND EVIDENCE INDEX
+-------------------------------
+Exact inspected source revision: 8de6d08b0dacc77ef8f4c400a1cc9e13825129fb
+- attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/CenteredComparison.lean
+  (GDMRHSliceSeven, GDMRHAnalyticComparisonSeven,
+   GDMRHComparisonProviderSeven)
+- Spine/GaussDirection.lean and Spine/ResidueCancellation.lean
+  (actual Gauss coefficients, rational transport, principal residue)
+- POISSON_CENTERING.txt, CHARACTER_CORRECTIONS.txt,
+  PRIMITIVE_EULER_PARITY.txt, REAL_AXIS_CORRECTION.txt
+  (earlier intermediate derivations)
+- Spine/PoissonCentered.lean, Spine/CharacterCorrections.lean,
+  Spine/PrimitiveEulerResponse.lean, Spine/PrimitiveParity.lean
+  (source-prepared prior analytical modules; r11 result unknown)
+- LanglandsAssembly source:
+  langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffClosure.lean
+  (literal completion, multiplicity, rightDomain)
+- Historical exact FULL_AHVR source:
+  LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/
+  project/src/AHVRBuild.lean (CharacterWitness, ArithmeticHilbertVectorResolvent)
+  project/src/AHVRCharacter.lean (completion, normalized amplitude)
+  project/src/AHVRDiagonal.lean (reference sum, diagonalFactor,
+     diagonalProduct_eq_exp, diagonalProduct_pos, derivative)
+  dependencies/hvr-resolvent-4330-v1/project/src/
+     RiemannHypothesis/Xi/Definitions.lean (identical principal xi)
+- Historical AHVRPNT source:
+  LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/
+  project/src/AHVRPrimeIdentification.lean (Poisson and fiber readouts)
+  project/src/AHVRPrimeZeros.lean (actual analytic order and residue)
+  project/src/AHVRPrimeEuler.lean (completed Euler response)
+  The historical proofs of completion_nonzero may use global admitted RH;
+  this dossier avoids them by deriving positivity directly from the
+  actual selected witness. No silent reuse of global axioms.
+- Mathlib source hooks in pinned MMSMFoundation:
+  NumberTheory/DirichletCharacter/Basic.lean,
+  NumberTheory/DirichletCharacter/Orthogonality.lean,
+  NumberTheory/LSeries/Dirichlet.lean (LSeries_twist_vonMangoldt_eq),
+  NumberTheory/LSeries/DirichletContinuation.lean
+  (LFunction_eq_LSeries, deriv_LFunction_eq_deriv_LSeries),
+  Analysis/Complex/LocallyUniformLimit.lean,
+  Analysis/SpecialFunctions/Gamma/Digamma.lean.
+  Standard analytic results above used with explicit conditions.
+
+Native evidence: r7 source 7f422df5117268e5f730107b4888751f39c2186f,
+run 48931609483, FINISHED exit0, five audited endpoints have only
+propext, Classical.choice, Quot.sound. This includes the existing
+GDMRH comparison receiver with its explicit CP premise, not CP itself.
+r9 module build of RealPrimeCorrection succeeded, root failed.
+r10 and r11 submitted, terminal outcomes unknown. No state polling.
+No source/assumption changes to their immutable requests.
+A-Tier tasks remaining for GDMRHCP: actual FULL_AHVR type/dependency
+integration or exact definitional transport (not a new hypothesis);
+prove the determinant-based nonvanishing and multiplicity transport
+in the pinned environment; formalize the complex correction series,
+construct H, audit the root and all dependencies on authorized native
+E workers. These are formalization tasks for the paper-proved BX chain,
+not unresolved mathematical premises. The proposed signature is
+not asserted to exist in the current Lean source. No !=! or
+conditional-formal-closure signal for GDMRHCP. No final certification.
+
+11. ACTIVE ENDPOINT REGISTER
+-----------------------------
+AX-01  Standard analytic identities and convergence principles.
+AX-02  Ordinary primitive Euler and completion formulas.
+AX-03  Exact Gauss/progression/residue arithmetic (r7 source evidence).
+AX-04  Classical conductor and primitive induction identities.
+AX-05  Convergent elementary log-weighted majorants.
+CX-01  Literal FULL_AHVR only.
+BX-01  FULL_AHVR -> actual completion nonvanishing.
+BX-02  Actual Poisson identity and exact multiplicity fibers.
+BX-03  Centered complex response and normal convergence.
+BX-04  Coprime primitive coefficient aggregation and principal weight.
+BX-05  Centered primitive Euler identity and parity bound.
+BX-06  Full complex prime-only correction and uniform bound.
+BX-07  Explicit H with all required comparison fields.
+BX-08  FULL_AHVR -> exact GDMRHComparisonProviderSeven.
+WX: none in this active conditional paper target.
+No independent GDMRH derivation, raw GDMRH encoding equivalence,
+unconditional AHVR proof or macro certification is included here.
+
+Remaining WX endpoints: 0
+A-Tierability ready
