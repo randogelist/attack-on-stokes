@@ -37,7 +37,7 @@ private theorem seed_invariant_quotient (m : ℕ) (hm : 0 < m) (D : Poly)
     rw [← heq]
     exact mul_ne_zero (Polynomial.X_sub_C_ne_zero _) (Polynomial.X_sub_C_ne_zero _)
   have hflip : F.comp (-X - 1) = F := by
-    simp only [F, mul_comp, sub_comp, add_comp, X_comp, C_comp, map_add, map_one]
+    simp only [F, mul_comp, sub_comp, add_comp, X_comp, C_comp, one_comp, map_add, map_one]
     ring
   refine ⟨S, hs, mul_left_cancel₀ hf ?_⟩
   have ht := congrArg (fun Q : Poly => Q.comp (-X - 1)) hs

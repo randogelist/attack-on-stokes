@@ -11,7 +11,8 @@ namespace UniformOddZeta
 private theorem lift_sqFactor_ne (b : ℝ) : sqFactor b ≠ 0 := by
   intro he
   have hh := congrArg (fun P : Poly => P.coeff 2) he
-  norm_num [sqFactor, Polynomial.coeff_sub, Polynomial.coeff_X_pow, Polynomial.coeff_C] at hh
+  simp only [sqFactor, Polynomial.coeff_sub, Polynomial.coeff_X_pow_self, Polynomial.coeff_C, Polynomial.coeff_zero] at hh
+  norm_num at hh
 
 private def liftMult (b : ℝ) : Poly →ₗ[ℝ] Poly where
   toFun P := sqFactor b * P

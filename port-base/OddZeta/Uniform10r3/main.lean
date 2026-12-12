@@ -1,3 +1,8 @@
+import OddZeta.Uniform10r3.Spine.MatchSpan
+import OddZeta.Uniform10r3.Spine.RaiseAll
+import OddZeta.Uniform10r3.Spine.TuplePrimitive
+import OddZeta.Uniform10r3.Spine.SeedBoundary
+import OddZeta.Uniform10r3.Spine.SeedMultiplicity
 import OddZeta.Uniform10r3.Spine.SeedZero
 import OddZeta.Uniform10r3.Spine.Lift
 import OddZeta.Uniform10r3.Spine.Poles
