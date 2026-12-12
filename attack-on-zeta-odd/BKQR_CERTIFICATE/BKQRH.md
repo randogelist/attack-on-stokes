@@ -16,6 +16,29 @@ the [odd-zeta source](https://github.com/randogelist/attack-on-stokes/tree/30681
 to these two orders. The dyadic hypothesis, the eta enclosure, the level-16 seed,
 classical RH and OZI play no role here.
 
+## Exact target
+
+[CertifiedInputs](BKQR_CERTIFICATE/CertifiedInputs.lean) names the intended
+statement directly with the original project conjecture.
+
+```lean
+def BKQRH_57 : Prop :=
+  BKQ.PrimeBKQRH → (Irrational (riemannZeta 5).re ∧ Irrational (riemannZeta 7).re) ∧ CofinalChecks
+```
+
+This is a definition of the goal. The reductions explicitly take the form
+
+```lean
+BKQ.PrimePolynomialWeyl → ZetaEnclosures → BKQRH_57
+BKQ.PrimePolynomialWeyl → EM12Estimate → DiskSampleAccuracy → BKQRH_57
+```
+
+The general prime cancellation theorem remains to be supplied in Lean.
+For the disk one can either prove the two uniform enclosures directly or
+prove the Euler–Maclaurin estimate and the 26 derivative comparisons.
+The extra inputs are ordinary mathematical proof obligations. Their
+presence prevents a claim of Lean verification from BKQRH alone.
+
 ## What is assumed
 
 [PrimeBKQRH](BKQR_CERTIFICATE/Spine/Strip/Continuation.lean) requires an analytic
