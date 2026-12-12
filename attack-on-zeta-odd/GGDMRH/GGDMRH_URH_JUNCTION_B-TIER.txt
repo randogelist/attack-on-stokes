@@ -1,9 +1,10 @@
 GGDMRH_URH_JUNCTION
 ===================
-VERSION: 1.10
+VERSION: 1.11
 BRANCH: main
 MODE: B-Tier
 TARGET: GGDMRH_URH_JUNCTION
+REVISION 1.11 SOURCE SNAPSHOT: 9cda53b25b5b3ddf68e559cf42384b3833942d7a
 REVISION 1.10 SOURCE SNAPSHOT: 4b6d7d2b43337997c70cacf7031d01f43e58653d
 REVISION 1.9 SOURCE SNAPSHOT: 61fc00157412b656294f43fcdd69c0665d849329
 REVISION 1.8 SOURCE SNAPSHOT: 6300f800bfbc2736a97649ec094659bfcc2ee71c
@@ -51,6 +52,10 @@ set in the residue at s=2 of the intrinsic two-variable series.
 Section 23, (123)--(130), tests RH assumptions. A real zero records
 the first rational exception. Zero-freeness of B on Re s>1/2 is
 equivalent to ordinary RH together with the arithmetic target.
+Section 24, (131)--(140), proves the same equivalence for all zeros
+of the original B INSIDE 0<Re s<1. One simple zero in a fixed disk
+detects the odd-zeta assertion alone. Equation (138) reads each
+initial segment from its real part. Equation (140) isolates zeta(7).
 
 1. STATEMENT AND SCOPE
 ======================
@@ -73,7 +78,7 @@ alone. The original construction problem remains unchanged.
 CORRECTION: v1.0 treated a sufficient estimate devised in this project
 as an admitted research axiom. Under the literature requirement this
 estimate is a possible way to solve WX-01. It carries no admission.
-The conditional implications remain valid. See Sections 8--10 and 24.
+The conditional implications remain valid. See Sections 8--10 and 25.
 
 References within the repository
   attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt D01--D06
@@ -3034,7 +3039,335 @@ above is a weight conjecture and bypasses the selected-row problem.
 No assertion is made that an implication by a different argument
 is impossible, or that a literature search was exhaustive.
 
-24. STATUS REGISTER
+24. THE NATIVE CRITICAL-STRIP FORMULATION
+=========================================
+CORRECTION: (126) used zeros outside the open critical strip to
+detect rational exceptions. Its real zero is unnecessary. The same
+B(s)=B(1,s) defined from the BKQR prime-pair limits in (115) has a
+nonreal zero INSIDE the strip that detects the entire exception set.
+
+[BX-66] NATIVE_RH_ON_THE_ORIGINAL_BKQR_SERIES
+Dependencies: BX-54/58/61, including Apery's theorem. No CX.
+For 0<=u<=1/4 define
+  f_u(s)=(1-u) zeta(s)+u zeta(s-1).
+The intrinsic parameter is d=4 rho, where rho=Res_(s=2) B(s).
+Then
+  4 B(s)=f_d(s),   0<=d<1/4,   d=0 iff O.                        (131)
+Here O is the irrationality of every zeta(2k+1), k>=1. The bound
+uses the k=1 case of O only, proved by Apery, and the strict tail
+bound of BX-61 at N=1. The coefficients defining B in (115) use no
+rationality oracle. In (131) the parameter is evaluated from (117).
+
+Define the proposed native statement by
+  RH_BKQR: for every s with 0<Re s<1 and B(s)=0, Re s=1/2.        (132)
+All claims below concerning this statement are equivalences or
+conditional implications. It is not being admitted as a literature CX.
+There is no translation of the argument s and no change of the
+dilation coefficients. The additive B need not have an Euler product.
+
+For an explicit reflection law put
+  E(s)=(s-1)(s-2) B(s),   Xi_BKQR(s)=E(s) E(1-s).
+By (117) both are entire. Xi_BKQR(1-s)=Xi_BKQR(s), it respects
+complex conjugation, and Xi_BKQR(1/2+it)=|E(1/2+it)|^2. Inside
+the strip the polynomial factors never vanish. Thus (132) is also
+exactly the critical-line statement for Xi_BKQR. Reflection adds
+only reflected zeros, without cancellation. The zero counted as
+simple below is a zero of B. A zero of B on the critical line has
+twice its multiplicity in Xi_BKQR. This product does not assert an
+independent functional equation for B or a primitive L-function.
+
+[BX-67] A_CERTIFIED_DISK_IN_THE_CRITICAL_STRIP
+Dependencies: Euler--Maclaurin, Cauchy's estimates, finite rational
+arithmetic. No RH or tabulation of Riemann zeros is used.
+Let
+  c=0.67+14.15i,    D(s)=zeta(s)-zeta(s-1),    H(s)=zeta(s)/D(s).
+The H of this section is distinct from the harmonic sums H_n^(g).
+On |z|<=1/4 we have
+  Re D(c+z)>0.79,  |H(c+z)-P(z)|<0.00005.                         (133)
+On |z|<=0.22 we have
+  |H'(c+z)-3/4|<1/5.                                              (134)
+The following table defines polynomials A,J,P of degree four.
+Each pair (a,b) means the EXACT coefficient (a+ib)/10^6 of z^k.
+
+  k        A                   J                    P
+  0  ( 123345, 28618)   (1044326, 228622)     (118433,  1476)
+  1  ( 688090, 81694)   (-813382,-375688)     (741751,-40401)
+  2  (-271510,-87139)   ( 304401, 251085)     (310168, 55126)
+  3  (  70233, 42412)   ( -67997,-101331)     ( 75804, 23559)
+  4  ( -12835,-13508)   (   8093,  28633)     ( 13587,  5151)
+
+Proof of the enclosures. With (w)_m the rising factorial, form
+  M(w)=sum_(n=1)^15 n^(-w) + 16^(-w) [
+        1/2+16/(w-1)
+        +sum_(j=1)^6 B_(2j) (w)_(2j-1) / ((2j)! 16^(2j-1)) ].
+Here B_(2j) are Bernoulli numbers. For w=c+z or c-1+z, |z|<=1/4,
+Euler--Maclaurin after the B_12 term gives
+  |zeta(w)-M(w)| <= 4 |(w)_12| 16^(-Re w-11) /
+                    ((2 pi)^12 (Re w+11))
+                 <= 4*256/10 (20/96)^12 < 10^(-6).
+Indeed the periodic Bernoulli function divided by 12! is bounded
+by 2 zeta(12)/(2 pi)^12. Each |w+j|<20 for j=0,...,11, Re w>-1.
+
+For |z|<=3/2 both M functions are holomorphic, Re w>-2, |w-1|>12,
+and |w+j|<21 for j=0,...,10. The bracket in M has modulus at most
+  1/2+16/12+(64/21) sum_(j>=1) (21/96)^(2j) < 2,
+using |B_(2j)|/(2j)! <=4/(2 pi)^(2j). Hence |M|<4608 there.
+Cauchy's estimate bounds the Taylor tail after degree 12 on
+|z|<=1/4 by 4608*(1/6)^13*(6/5)<10^(-6) for each M.
+
+For F(z)=M(c+z) and W(z)=M(c+z)-M(c-1+z), the finite coefficient
+bounds are as follows. The last part of this section reproduces
+them with integer operations alone.
+  k=0,...,4:  |F_k-A_k|, |W_k-J_k| < 2*10^(-6).
+  k=5,...,12: |F_k|, |W_k| < 0.008.
+Thus on |z|<=1/4 both |zeta(c+z)-A(z)| and |D(c+z)-J(z)| are
+less than 2*10^(-5), since
+  2*10^(-6)*(4/3)+0.008/768+4*10^(-6)<2*10^(-5).
+The last summand covers two Taylor tails and two remainders.
+
+Write ||Q||_r=sum_k |Q_k| r^k. At r=1/4, direct calculation gives
+  ||J-J_0||_r<0.251,  ||P||_r<0.326,  ||A-P J||_r<5*10^(-6).
+Therefore Re D>1.044326-0.251-0.00002>0.79 and
+  |H-P| <= (0.000005+0.00002*(1+0.326))/0.79 < 0.00005,
+with H evaluated at c+z. On radius 0.22,
+  ||P'-3/4||_(0.22)<0.193.
+Applying Cauchy's derivative estimate to H(c+z)-P(z) with radius
+0.03 proves (134), since 0.193+0.00005/0.03<0.2.
+
+[BX-68] ONE_SIMPLE_ZERO_AND_ITS_HORIZONTAL_DISPLACEMENT
+Dependencies: BX-67, Rouche, the classical functional equation of
+Riemann zeta and holomorphic inversion. No CX.
+!!  For EVERY u in [0,1/4], f_u has exactly one zero s(u) in
+  U={s: |s-(0.67+14.15i)|<0.22} subset {0<Re s<1}.
+It is simple. Write beta(u)=Re s(u). Then
+  beta(0)=1/2,       20/19 < beta'(u) < 20/11.                     (135)
+In particular, for 0<u<=1/4,
+  (20/19)u < beta(u)-1/2 < (20/11)u.                              (136)
+The strict lower bound holds however small the positive u is.
+The existence of a zero in U does not require the arithmetic target.
+
+Proof. In U we have f_u=D(H-u) and D does not vanish. On |z|=0.22,
+  |P_0-u|<0.132,    sum_(k=2)^4 |P_k| (0.22)^k < 0.017.
+The first bound follows by checking both endpoints of the interval
+in u. By (133),
+  |H(c+z)-u-P_1 z| < 0.132+0.017+0.00005 < 0.741*0.22 < |P_1 z|.
+Rouche gives exactly one zero counted with multiplicity in U.
+
+To locate the initial zero, write z_0=s(0)-c. The same estimates
+give |z_0+P_0/P_1|<(0.017+0.00005)/0.741<0.024 and
+  |0.17-P_0/P_1|<0.016.
+Thus |s(0)-(1/2+14.15i)|<0.04. Its reflection 1-conj(s(0)) is
+another Riemann zero by the functional equation and conjugation.
+Its distance from c is <0.17+0.04<0.22. Uniqueness forces
+s(0)=1-conj(s(0)), with no assumption about any other zeta zero.
+
+Now H(s(u))=u with nonvanishing H' by (134). Local holomorphic
+inverses agree along the real interval by uniqueness, so
+  s'(u)=1/H'(s(u)).
+Inversion maps |w-3/4|<1/5 to a disk whose real extremes are
+1/(3/4+1/5)=20/19 and 1/(3/4-1/5)=20/11. Taking real parts and
+integrating proves (135)--(136). The analytic bounds apply to a
+continuum of parameters. No extrapolation from sampled zeros occurs.
+
+[BX-69] EXACT_STRENGTH_OF_THE_NATIVE_CRITICAL_LINE
+Dependencies: BX-58/61/66--68. No CX for the equivalences.
+Let s_B=s(d) be the unique simple zero of B in U, beta_B=Re s_B.
+This is a fixed disk specified independently of the exceptions.
+Then
+  beta_B=1/2   iff O,
+  RH_BKQR      iff RH_zeta AND O.                                 (137)
+Here RH_zeta means that all Riemann zeta zeros in 0<Re s<1
+have real part 1/2. Indeed the first line follows from (131) and
+(135). In the second, (132) applies to s_B and forces d=0. Now
+B=zeta/4, so (132) supplies RH_zeta as well. Conversely O gives
+this same identity, and RH_zeta puts every strip zero on the line.
+Restricting (132) to nonreal strip zeros gives the same result
+since s_B is nonreal and zeta has no real zero on (0,1).
+Ordinary RH is unnecessary for the local test in the first line.
+
+For every N>=1 let A(N) count the irrational zeta(2k+1), 1<=k<=N.
+The first N orders can be tested using the real part alone:
+  A(N)=N  iff beta_B-1/2 < 2*4^(-N),
+  A(N)<N  iff beta_B-1/2 > 2*4^(-N).                              (138)
+Indeed, with b=4^(-N), BX-61 gives d<b if A(N)=N and d>2b
+otherwise. By (135)--(136) the displacement is respectively
+<20b/11 or >40b/19. Equality at the stated threshold is excluded.
+Thus for a least exceptional index K, the displacement lies strictly
+between 2*4^(-K) and 2*4^(-(K-1)). In particular a first exception
+at zeta(7) corresponds to the interval (1/32,1/8).
+
+The full complex zero gives d=H(s_B) directly. Even the real part
+alone determines d uniquely by (135), with inverse Lipschitz
+constant 19/20. Apply BX-59 to rho=d/4 to recover the full set.
+There is no claim of an effective approximation to the zero of the
+actual B from a finite prime cutoff. Computing s(0) is insufficient.
+
+[BX-70] RESTRICTING_THE_CRITICAL_LINE_TEST_TO_ONE_ORDER
+Dependencies: BX-54/58/66--69. No CX.
+For any subset T of positive indices define on Re s>2
+  4 B_T(s)=zeta(s)+4 sum_(k in T) a_k
+                    sum_(n>=1) (n c_k(n)-1) n^(-s).               (139)
+This keeps the ordinary zeta contribution of every unselected
+order. It uses only the cofinal BKQR coefficients (107) and the
+weights in (115). Absolute convergence follows from sum a_k=1/4
+and 0<=c_k(n)<=1. By (112) and (117),
+  4 B_T=f_(d_T),  d_T=4 sum_(k in T: zeta(2k+1) rational) a_k.
+In particular d_T<=d, and taking all k gives the original B.
+The single zero in U lies on the critical line exactly when every
+selected odd zeta value is irrational. For T={3}, with this zero s_7,
+  Re s_7=1/2  iff zeta(7) is irrational,
+  zeta(7) rational -> 80 a_3/19 < Re s_7-1/2 < 80 a_3/11.         (140)
+This is independent of the status of zeta(5). For the unmodified B,
+the threshold at N=3 in (138) tests zeta(3), zeta(5), zeta(7)
+together. The two tests answer different questions.
+
+Status. These are paper results about the original arithmetic
+consequence. Neither (132) nor centrality of s_B is imported as
+a conjecture. Classical RH for zeta does not by substitution control
+the additive mixture with unknown d. The selected URH has not been
+shown to force beta_B=1/2, or to construct the GGDMRH rows.
+No logical independence of RH and O is asserted.
+
+REPRODUCIBLE FINITE ARITHMETIC FOR BX-67--68
+Python 3, integer operations, assertions enabled. This calculation
+checks the finite inequalities only. The analytic tail estimates,
+zero count and implications are proved above. No Lean execution.
+
+A triple (a,b,r) encloses a complex number in the closed disk
+of center (a+ib)/10^36 and radius r/10^36. Products use the two
+center norms rounded up, both first-order errors and the product
+of radii. Two extra units suffice to round a complex center.
+For log n use x=(n-1)/(n+1) and the first 400 odd terms of
+2 atanh x. Rounding costs at most 400 units and the remaining tail
+is <=2(15/17)^801/[801(1-(15/17)^2)]<10^(-36). For n^(-s) use
+exp(-s log n/64) and six squarings. The inner exponent has modulus
+<1 at both centers, with Taylor tail <=3/37!<10^(-36).
+The geometric expansion for 1/(s-1+z) and the exponential for
+n^(-z) are truncated in degree 12. Products at this precision
+retain every required coefficient. The norm tests for the table
+use polynomials of degree at most eight, so nothing is lost there.
+
+--- BEGIN INTEGER CHECK ---
+from math import factorial, isqrt
+
+D = 10**36
+
+# A disk (a+ib)/D with Euclidean radius r/D.
+def plus(x,y):
+    a,b,r=x
+    c,d,t=y
+    return a+c,b+d,r+t
+
+def times(x,y):
+    a,b,r=x
+    c,d,t=y
+    err=(isqrt(a*a+b*b)+1)*t + (isqrt(c*c+d*d)+1)*r + r*t
+    return (a*c-b*d)//D,(b*c+a*d)//D,3+err//D
+
+def rat(a,b=1):
+    return D*a//b,0,int((D*a)%b!=0)
+
+def logn(n):
+    v=sum(2*D*(n-1)**k//(k*(n+1)**k) for k in range(1,800,2))
+    return v,0,401
+
+logs=[logn(n) for n in range(1,17)]
+def powers(s):
+    out=[]
+    for l in logs:
+        z=times(times(s,l),rat(-1,64))
+        y=rat(1)
+        for k in range(36,0,-1):
+            y=plus(rat(1),times(times(y,z),rat(1,k)))
+        y=plus(y,(0,0,1))
+        for _ in range(6):
+            y=times(y,y)
+        out.append(y)
+    return out
+
+B=[(1,6),(-1,30),(1,42),(-1,30),(5,66),(-691,2730)]
+coef=[rat(a,b*factorial(2*j)*16**(2*j-1))
+      for j,(a,b) in enumerate(B,1)]
+def neg(x):
+    a,b,r=x
+    return -a,-b,r
+
+def add(A,B):
+    return [plus(x,y) for x,y in zip(A,B)]
+
+def mul(A,B):
+    C=[rat(0)]*13
+    for j,x in enumerate(A):
+        for k,y in enumerate(B[:13-j]):
+            C[j+k]=plus(C[j+k],times(x,y))
+    return C
+
+def scalar(x):
+    return [x]+[rat(0)]*12
+
+def scale(x,A):
+    return [times(x,v) for v in A]
+
+def EM(x):
+    s=(x*D//100,1415*D//100,0)
+    a,b,r=plus(s,rat(-1))
+    den=a*a+b*b
+    inv=(D*D*a//den,-D*D*b//den,2)
+    d=[inv]
+    for _ in range(12):d.append(times(d[-1],neg(inv)))
+    A=add(scalar(rat(1,2)),scale(rat(16),d))
+    f=scalar(rat(1))
+    for k in range(11):
+        f=mul(f,[plus(s,rat(k)),rat(1)])
+        if k%2==0:A=add(A,scale(coef[k//2],f))
+    V=scalar(rat(0))
+    for j,(p,l) in enumerate(zip(powers(s),logs)):
+        poly=[p]
+        for k in range(1,13):
+            poly.append(times(times(poly[-1],neg(l)),rat(1,k)))
+        V=add(V,poly if j<15 else mul(A,poly))
+    return V
+
+def sup(x):
+    a,b,r=x
+    return isqrt(a*a+b*b)+1+r
+
+def norm(A):
+    return sum(sup(x)//4**k+1 for k,x in enumerate(A))
+
+F=EM(67)
+G=EM(-33)
+W=add(F,scale(rat(-1),G))
+P=[(u*D//10**6,v*D//10**6,0) for u,v in [(118433,1476),(741751,-40401),(310168,55126),(75804,23559),(13587,5151)]]+[(0,0,0)]*8
+def table(T):
+    return [(u*D//10**6,v*D//10**6,0) for u,v in T]+[rat(0)]*8
+A=table([(123345,28618),(688090,81694),(-271510,-87139),
+         (70233,42412),(-12835,-13508)])
+J=table([(1044326,228622),(-813382,-375688),(304401,251085),
+         (-67997,-101331),(8093,28633)])
+for T,T0 in [(F,A),(W,J)]:
+    assert all(10**6*sup(plus(x,neg(y)))<2*D for x,y in zip(T[:5],T0[:5]))
+    assert all(1000*sup(x)<8*D for x in T[5:])
+    print('coefficient error <=',max(sup(plus(x,neg(y))) for x,y in zip(T[:5],T0[:5]))*10**9//D+1,'billionths')
+    print('orders 5 through 12 <=',max(sup(x) for x in T[5:])*10**6//D+1,'millionths')
+Q=add(A,scale(rat(-1),mul(P,J)))
+assert 10**6*norm(Q)<5*D and 1000*norm(P)<326*D
+assert 1000*norm([rat(0)]+J[1:])<251*D
+h=rat(22,100)
+def power(m):
+    t=rat(1)
+    for _ in range(m): t=times(t,h)
+    return t
+a=sup(plus(P[1],rat(-3,4)))+sum(k*sup(times(power(k-1),P[k])) for k in range(2,5))
+b=sum(sup(times(power(k),P[k])) for k in range(2,5))
+assert a*1000<193*D and b*1000<17*D
+assert all(sup(plus(P[0],rat(-j,4)))*1000 <132*D for j in [0,1])
+assert P[1][0]>741*D//1000
+assert sup(plus(times(P[1],rat(17,100)),neg(P[0])))*1000<16*P[1][0]
+print('all polynomial bounds verified with rational disks')
+--- END INTEGER CHECK ---
+
+25. STATUS REGISTER
 ===================
 AX-01--06  Classical inputs with conditional uses indicated explicitly.
 CX-D       Standard Dirichlet GRH, a conjecture. Supplied by the
@@ -3084,6 +3417,9 @@ BX-61--64  Real and nonreal zero tests and the critical-line
            comparisons. The new zero tests are not admitted as CX.
 BX-65      Optional literature grading conjecture implies all odd
            irrationality and residue removal, independently of RH.
+BX-66--70  Critical-strip statement, disk bounds, simple nonreal zero,
+           exact equivalences, prefix and singleton tests. No CX for
+           these derivations. Centrality of the actual zero is open.
 WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
       For every k>=1 and L>=2 supply one admissible sequence before
       all compact subsets of Re s>1/2, with D03--D05. This is the
