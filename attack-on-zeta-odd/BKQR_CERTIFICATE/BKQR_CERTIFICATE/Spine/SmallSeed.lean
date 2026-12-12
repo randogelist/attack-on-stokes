@@ -47,28 +47,40 @@ theorem loss_lower (s : Order) (hc : TenCheck s) :
   change 525 * (grid 16 * mass16 s ^ 2) ≤ 67108864 * loss s 16
   linarith only [hl,hm]
 
-theorem err_budget (s : Order) (hc : TenCheck s) :
-    33554432 * (2 * (3 * errDen s 16 + errCoeff s * grid 16)) ≤
-      13 * (errDen s 16 * grid 16) := by
-  have hw : (window 16).Nonempty := ⟨leftP 0, (members hc 0).1⟩
-  have hmin : firstPrime 16 ∈ window 16 := by
-    unfold firstPrime
-    rw [dif_pos hw]
-    exact Finset.min'_mem _ _
-  have hbig := (selected hmin).2.2.2
-  have hk : 100000 ≤ firstPrime 16 :=
-    le_trans (show 100000 ≤ Nat.factorial 16 by decide) hbig.le
-  have hu : 1000000000 ≤ errDen s 16 := by
-    cases s with
-    | five =>
-        exact le_trans (show 1000000000 ≤ 24 * 100000 ^ 2 by decide)
-          (Nat.mul_le_mul_left 24 (Nat.pow_le_pow_left hk 2))
-    | seven =>
-        exact le_trans (show 1000000000 ≤ 6 * 100000 ^ 3 by decide)
-          (Nat.mul_le_mul_left 6 (Nat.pow_le_pow_left hk 3))
-  have hc' : errCoeff s ≤ 11 := by cases s <;> decide
+/-- Use a symbolic level so the membership proof never reduces the level-16 window. -/
+private theorem first_mem {j : ℕ} (hw : (window j).Nonempty) :
+    firstPrime j ∈ window j := by
+  unfold firstPrime
+  rw [dif_pos hw]
+  exact Finset.min'_mem _ _
+
+private theorem errDen_lower (s : Order) {j : ℕ} (hw : (window j).Nonempty)
+    (hj : 100000 ≤ j.factorial) : 1000000000 ≤ errDen s j := by
+  have hk : 100000 ≤ firstPrime j := hj.trans (selected (first_mem hw)).2.2.2.le
+  cases s with
+  | five =>
+      exact le_trans (show 1000000000 ≤ 24 * 100000 ^ 2 by decide)
+        (Nat.mul_le_mul_left 24 (Nat.pow_le_pow_left hk 2))
+  | seven =>
+      exact le_trans (show 1000000000 ≤ 6 * 100000 ^ 3 by decide)
+        (Nat.mul_le_mul_left 6 (Nat.pow_le_pow_left hk 3))
+
+private theorem errDen16_lower (s : Order) (hc : TenCheck s) :
+    1000000000 ≤ errDen s 16 :=
+  errDen_lower s (j := 16) ⟨leftP 0, (members hc 0).1⟩ (by decide)
+
+set_option maxRecDepth 4096 in
+/-- This arithmetic proof has no dependence on the definition of the first prime. -/
+private theorem err_numeric (v e : ℕ) (hv : 1000000000 ≤ v) (he : e ≤ 11) :
+    33554432 * (2 * (3 * v + e * grid 16)) ≤ 13 * (v * grid 16) := by
   rw [show grid 16 = 72057594037927936 by decide]
   omega
+
+theorem err_budget (s : Order) (hc : TenCheck s) :
+    33554432 * (2 * (3 * errDen s 16 + errCoeff s * grid 16)) ≤
+      13 * (errDen s 16 * grid 16) :=
+  err_numeric (errDen s 16) (errCoeff s) (errDen16_lower s hc)
+    (show errCoeff s ≤ 11 by cases s <;> decide)
 
 private theorem numeric_seed (D S V E : ℕ) (hd : 0 < D) (hv : 0 < V)
     (lossBound : 525 * D ≤ 67108864 * S)
@@ -93,10 +105,9 @@ theorem dyadic_seed_of_ten (s : Order) (hc : TenCheck s) : h s 16 < 65536 := by
   have hd : 0 < baseMass s 16 :=
     Nat.mul_pos hg (pow_pos (mass_bounds s hc).1 _)
   have he := err_budget s hc
-  have hepos : 0 < 33554432 * (2 * (3 * errDen s 16 + errCoeff s * grid 16)) := by
-    have : 0 < errCoeff s := by cases s <;> decide
-    positivity
-  have hv : 0 < errDen s 16 * grid 16 := by omega
+  have hv : 0 < errDen s 16 * grid 16 :=
+    Nat.mul_pos (lt_of_lt_of_le (by decide : 0 < (1000000000 : ℕ))
+      (errDen16_lower s hc)) hg
   unfold h
   have hdata : rowData s 16 =
       ((baseMass s 16 - 2 * loss s 16) * (errDen s 16 * grid 16) +
