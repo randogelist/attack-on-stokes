@@ -124,3 +124,22 @@ its imports and the exact literal upstream interface must be integrated,
 not replaced with an abstract placeholder. The GDMRH zero-resolvent to
 centered-prime correction identity remains unformalized. Exact literature
 provenance for GDMRH is still unverified. No workflow pin changed.
+
+NATIVE WORK CHECK r4 — operator-supplied diagnostic receipt
+--------------------------------------------------------
+Request: zeta7-gdmrh-residue-20261212-e01-r4
+Scheduler publication: f56a73ae79809946ab5e6bab2dadddcb6e3cc0c5.
+Worker: leaner-e-01; run 48929584548 attempt 1.
+Source: b6923379219bedac9641bc92782e6b476e04721b.
+Target: +ZETA7_GDMRH_CONDITIONAL.main:leanArts.
+FINISHED, exit_code=1, phase=build, 2026-12-12T04:15:19.301039+00:00.
+Two errors reported in ResidueCancellation.lean:
+  126:52: AddChar.sum_mulShift returns an explicit natural-number cast;
+          rewrite mul_zero alone cannot match the cast of zero.
+  140:74: finite double sum expansion leaves reversed summation order.
+r5 candidate normalizes Nat.cast_zero before mul_zero and explicitly
+applies Finset.sum_comm to the double sum. All theorem statements,
+dependencies, M1 verified evidence, assumptions, and worker are preserved.
+No source change outside ResidueCancellation and this evidence register.
+M2a remains pending an exact successful native receipt and axiom readout.
+M2b and M3 remain incomplete. No closure sign issued for M2.

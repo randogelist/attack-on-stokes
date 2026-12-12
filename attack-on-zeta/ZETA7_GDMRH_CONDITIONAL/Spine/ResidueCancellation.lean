@@ -123,7 +123,8 @@ theorem completeCharacterSum_linear_zero {q : ℕ} [NeZero q]
       rw [he, AddChar.map_add_eq_mul, mul_comm (P.coeff 1) x]
     _ = 0 := by
       rw [← Finset.mul_sum, AddChar.sum_mulShift (P.coeff 1)
-        (ZMod.isPrimitive_stdAddChar q), if_neg h1, mul_zero]
+        (ZMod.isPrimitive_stdAddChar q), if_neg h1]
+      simp only [Nat.cast_zero, mul_zero]
 
 theorem completeCharacterSum_square_identity {q : ℕ} [NeZero q]
     (P : (ZMod q)[X]) :
@@ -139,6 +140,7 @@ theorem completeCharacterSum_square_identity {q : ℕ} [NeZero q]
     _ = ∑ y : ZMod q, ∑ x : ZMod q,
         ZMod.stdAddChar (P.eval y) * conj (ZMod.stdAddChar (P.eval x)) := by
       simp only [completeCharacterSum, map_sum, Finset.sum_mul, Finset.mul_sum]
+      exact Finset.sum_comm
     _ = ∑ x : ZMod q, ∑ y : ZMod q,
         ZMod.stdAddChar (P.eval y - P.eval x) := by
       rw [Finset.sum_comm]
