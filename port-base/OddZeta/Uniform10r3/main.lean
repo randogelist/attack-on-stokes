@@ -1,3 +1,4 @@
+import OddZeta.Uniform10r3.Spine.Samples
 import OddZeta.Uniform10r3.Spine.ReversePowers
 import OddZeta.Uniform10r3.Spine.Circles
 import OddZeta.Uniform10r3.Spine.ClassMinor
@@ -261,6 +262,9 @@ theorem target_of_finite_bounds
     (primes : ∀ r : ℕ, Odd r → 3 ≤ r → PrimeEstimates r) : Target :=
   target_of_upper_and_primes (fun r hr h3 => finite_upper_limit r hr h3 (upper r hr h3)) primes
 
+#print axioms UniformOddZeta.Sampling.finite_comparison
+#print axioms UniformOddZeta.Sampling.sample_det_square
+#print axioms UniformOddZeta.Sampling.complexTrunc_norm
 #print axioms UniformOddZeta.Alternant.alternant_bound
 #print axioms UniformOddZeta.Fourier.vandermonde_log
 #print axioms UniformOddZeta.Fourier.circle_alternants
