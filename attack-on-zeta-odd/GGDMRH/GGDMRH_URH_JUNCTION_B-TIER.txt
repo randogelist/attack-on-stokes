@@ -1,9 +1,10 @@
 GGDMRH_URH_JUNCTION
 ===================
-VERSION: 1.3
+VERSION: 1.4
 BRANCH: main
 MODE: B-Tier
 TARGET: GGDMRH_URH_JUNCTION
+REVISION 1.4 SOURCE SNAPSHOT: a310fe1f5dcca31ca23efe972bd597f0d5211984
 REVISION 1.3 SOURCE SNAPSHOT: 696ba454a57134e19ba665f05a57a099bb75e9c6
 REVISION 1.2 SOURCE SNAPSHOT: dcbf42eb5b2eaf816df63165d099fffaa71ad09f
 REVISION 1.1 SOURCE SNAPSHOT: d135ee35e3949ac4fb15c089e64dfd5eb8211df6
@@ -24,6 +25,8 @@ The necessary sign cancellation has not been proved at zeta(7).
 Section 14, (43)--(50), generalizes the harmonic arithmetic to all
 odd orders. See (47) for the same index g in v_g and H^(g), (46)
 for the original exponential and (50) for one rational sequence.
+Section 15, (51)--(57), gives the exact BKQR representation, both
+moment targets, and a single moving BKQR entry for zeta(7).
 
 1. STATEMENT AND SCOPE
 ======================
@@ -46,7 +49,7 @@ alone. The original construction problem remains unchanged.
 CORRECTION: v1.0 treated a sufficient estimate devised in this project
 as an admitted research axiom. Under the literature requirement this
 estimate is a possible way to solve WX-01. It carries no admission.
-The conditional implications remain valid. See Sections 8--10 and 15.
+The conditional implications remain valid. See Sections 8--10 and 16.
 
 References within the repository
   attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt D01--D06
@@ -1389,7 +1392,219 @@ a single rational computation nor a small upper bound forces equality.
 These tests concern the arithmetic endpoint. The original GGDMRH
 construction still has its fixed polynomial, all L and all compact sets.
 
-15. STATUS REGISTER
+15. BKQR REPRESENTATION OF THE SAME-INDEX ODD-ZETA AVERAGE
+==========================================================
+Revision 1.4. Source snapshot a310fe1f5dcca31ca23efe972bd597f0d5211984.
+All results here are unconditional on paper. In this section i is
+the odd-order index and I=sqrt(-1) is the imaginary unit. The input
+average is exactly the version of (47) WITHOUT the two log p weights.
+Replacing the prime weights by log p times those weights gives the
+log-weighted version, with the same limiting laws by partial summation.
+
+Source interfaces read at this snapshot
+  sieg-und-heil/MasterPackage/FiveFormulations.lean
+    BKQRData and BKQRAt, plus moments and first differences
+  sieg-und-heil/MasterPackage/MomentBKQRRib.lean
+    derivedBKQRData, HVR_MOMENT_TO_DERIVED_BKQR
+  Irrationality-operator/FRONTDOOR_SPECIALISATION_2/KINGS_THEOREM/
+    KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md KH02--04, KH06--07
+    KINGS_GP_HVR_BKQR_HERGLOTZ/SPECTRAL_ARITHMETIC_DUALITY.md KH09--10
+  LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/Derivations/BKQR/DefectGramSquare.lean
+    the contractive-orbit Gram identity, in the real Hilbert space
+    on the prime coordinates (complexified for the resolvent)
+
+Scope. We instantiate the common moment formulas at each odd order.
+The measure is new. Its support is determined by the prime harmonic
+phases. It need not be the King measure supported at n^(-2), or an
+existing arithmetic sector of the Master package. The results here
+neither identify the actual-xi orbit nor supply an AHVR provider.
+The formulas are paper identifications, with no new Lean adapter.
+
+[BX-29] EXACT_BKQR_AND_RESOLVENT_REALIZATION  [BX-25/27, no CX]
+Fix i>=1, g=2i+1, W_i(p)=w_g(p-1), and use the exact finite rational
+T_i(p)=p^(3i-1)(p-1) H_(p-1)^(g) of Section 14. For integer X>=2 put
+  Z_i(X)=sum_{p<=X} W_i(p),    x_(i,p)=2||T_i(p)|| in [0,1],
+  lambda_p=W_i(p)/Z_i(X),     mu_(i,X)=sum_{p<=X} lambda_p delta_(x_(i,p)).
+Here || || is distance to the nearest integer. By BX-26 and partial
+summation Z_i(X)~mu_g Pi(X)>0 eventually for fixed i. If Z_i(X)=0
+use the probability measure delta_0 only as a totalization convention.
+No identity with an undefined quotient is claimed on that prefix.
+
+For nonnegative integers r,s use
+  M_r=int x^r dmu,   B(r,s)=int x^r (1-x)^s dmu
+         =sum_{h=0}^s (-1)^h binom(s,h) M_(r+h) >= 0.             (51)
+The two literal BKQR towers are M_r^+=B(r,0)=M_r and
+M_r^-=B(r,1)=M_r-M_(r+1). Every finite coordinate is rational.
+The normalized measure has M_0=1 and M_0^- = 1-M_1.
+
+On the finite space indexed by the primes with positive weight take
+  T=diag(x_(i,p)),  D=diag(lambda_p),  u=(sqrt(lambda_p))_p.
+Then 0<=T<=Id, Tr D=||u||^2=1 and
+  B(r,s)=Tr[D T^r(Id-T)^s]=<u,T^r(Id-T)^s u>.
+In particular the contractive-orbit defect splits exactly as
+  1-M_r^2=(1-M_(2r))+(M_(2r)-M_r^2).
+These are the contraction loss and the variance of x^r respectively.
+Either term can be zero. No finite cutoff is assumed to have infinite
+Hankel rank.
+
+For z outside [0,1] the Herglotz convention is
+  G_(i,X)(z)=Tr[D(T-z Id)^(-1)]=int (x-z)^(-1) dmu_(i,X)(x).
+Since Im (x-I)^(-1)=1/(1+x^2), the selected average satisfies exactly
+  A_(i,X) = Im G_(i,X)(I)
+          = <u,(Id+T^2)^(-1)u>                                  (52)
+          = sum_{j>=0} 2^(-j-1) sum_{h=0}^j binom(j,h) B(h,j).
+The last equality uses
+  (1+x^2)^(-1)=sum_{j>=0} (1-x^2)^j/2^(j+1),
+  (1-x^2)^j=(1-x)^j (1+x)^j.
+Thus only nonnegative BKQR terms occur. Keeping j=0,...,J has
+one-sided error at most 2^(-J-1) at EVERY cutoff, since the omitted
+part of the integrand is ((1-x^2)/2)^(J+1)/(1+x^2). Moments through
+degree 2J suffice. This approximation error does not estimate the
+error from passing to the prime limit.
+
+The argument I is in the open upper half-plane and is not one of
+the integer marks in KH10. On the analytic domain the profile is the
+actual resolvent. For the marked convention, use M_m at m>=0 and
+M_m-M_(m+1) at -(m+1), the true transform at unmarked points outside
+[0,1] and zero on the remaining segment, as in KH10. No claim is made
+that the raw transform at an integer is its marked moment.
+
+[BX-30] LIMITING_LAW_AND_EXACT_TWO_TOWER_EQUIVALENCE
+Dependencies: BX-25--27/29, AX-01/02/03/05/06. No CX.
+
+The measures mu_(i,X) converge weakly for every i. More precisely,
+  zeta(g) irrational  ->  mu_i=Lebesgue probability on [0,1],
+  zeta(g) rational    ->  mu_i is finitely supported, with rational
+                           support points and rational masses.    (53)
+Indeed for any continuous f on [0,1] apply the argument of BX-27
+to the continuous periodic function t -> f(2||t||). The O_i(1/p)
+change in the argument in (44) is negligible by uniform continuity
+and the positive limiting mass. In the irrational case integration
+of f(2||t||) over t in [0,1] equals int_0^1 f(x) dx by folding the
+two halves of the interval. In the rational case clear denominators
+of alpha P_i-E_i by D_0. There are finitely many possible points
+2||alpha P_i(a)-E_i(a)|| for residue classes a modulo D_0.
+The conditional distribution of these points at each level g^j is
+a finite rational vector. It stabilizes as soon as g^j absorbs the
+part of D_0 supported on primes dividing g, exactly as in BX-27.
+Summing the rational geometric tail gives rational masses. This
+proves (53) for the limiting measure, independently of any evaluation
+of the scalar (52).
+
+For each fixed i, all the following statements are equivalent:
+  (a) zeta(2i+1) is irrational.
+  (b) lim_X A_(i,X)=pi/4.
+  (c) mu_(i,X) converges weakly to uniform probability on [0,1].
+  (d) For all r>=0 the two BKQR towers tend to
+        M_r^+ -> 1/(r+1),   M_r^- -> 1/((r+1)(r+2)).
+  (e) For all r,s>=0, B(r,s) -> r! s!/(r+s+1)!.
+  (f) The limiting Hankel matrix (lim_X M_(r+s))_(r,s>=0)
+      has infinite rank.                                          (54)
+
+Proof. (53) gives (a) iff (c). The uniform integral of 1/(1+x^2)
+is pi/4, whereas any rational case of (53) has a rational integral.
+This gives (b) iff (c). A single resolvent sample would not identify
+an arbitrary measure. The arithmetic dichotomy is essential here.
+Integrating monomials and beta polynomials gives (d),(e) from (c).
+Conversely (e) contains (d), and the plus tower in (d) implies (c)
+by polynomial approximation on a compact interval with unit masses.
+Finally the quadratic form of a limiting Hankel section is the
+integral of the squared modulus of a polynomial. Uniform measure
+makes every such section positive definite. A measure on h distinct
+points has rank h by the Vandermonde matrix. This proves (f).
+
+The uniform limiting transform is int_0^1 (x-z)^(-1) dx. At I it
+equals (log 2)/2 + I*pi/4. The complementary first-difference
+Hankel tower is also strictly positive definite at every fixed size
+in the irrational case, since its limiting measure is (1-x) dx.
+The rational case still has bounded rank for that tower.
+
+The exact same-index universal assertion is (54)(d) for every i>=1.
+For the fallback delta_0 convention the corresponding plus/minus pair
+is 1,1 at r=0 and 0,0 for r>0. That convention never affects a fixed
+order's limit.
+
+[BX-31] ONE_NONNEGATIVE_BKQR_TEST_FOR_EACH_ORDER  [BX-25/29/30, no CX]
+!!  The limiting value pi/4 can be eliminated from the test, with no
+change of the finite measure in (51). Define its rational anchor
+  a_i=2||E_i(1)||=2||c_i||
+using (43). Let
+  L_(i,X)=int [1-(x-a_i)^2]^X dmu_(i,X)(x).
+This is a nonnegative rational in [0,1] and a finite positive
+combination of BKQR coordinates. Indeed
+  1-(x-a)^2=(1-a^2)(1-x)^2+2(1+a-a^2)x(1-x)+(2a-a^2)x^2.
+All coefficients are nonnegative for a in [0,1]. Raising this
+polynomial to the power X uses only B(r,2X-r), 0<=r<=2X.
+Equivalently L_(i,X) is the X-th plus moment of the positive
+contraction Id-(T-a_i Id)^2 at u.
+
+The moving test has an exact limit:
+  lim_X L_(i,X)=mu_i({a_i}),                                      (55)
+  mu_i({a_i})=0  iff  zeta(2i+1) is irrational.
+
+Proof. In the uniform case, for any fixed 0<delta<1, the integrand
+is bounded above by the indicator of the closed delta-neighborhood
+of a_i plus (1-delta^2)^X. Weak convergence bounds the limsup by
+the uniform mass of that neighborhood, at most 2 delta. Let delta
+decrease to zero. This argument needs no discrepancy rate.
+
+In the rational case, use D_0 of BX-30. At primes p=1 mod D_0,
+alpha P_i(p)-E_i(p) is congruent to -E_i(1) modulo 1 since P_i(1)=0.
+The limiting law therefore has mass at least 1/phi(D_0) at a_i.
+Indeed the conditional fraction of these primes among p=1 mod g^j is
+phi(g^j)/phi(lcm(D_0,g^j)) >= 1/phi(D_0), by the progression PNT.
+All levels have positive weights summing to one.
+
+To prove (55) with the growing exponent, discard p<=X^(3/4) at cost
+o(1) for fixed i by the prime number theorem and BX-26. At remaining
+primes, x_(i,p) is within O_i(X^(-3/4)) of its rational residue-class
+point by (44). At points equal to a_i the integrand differs from 1
+by at most X times the squared error, hence O_i(X^(-1/2)).
+The other points are separated from a_i by a positive fixed gap,
+so their contribution tends uniformly to zero. The residue-class
+weights converge by BX-30. This proves (55). Weak convergence alone
+would not justify this direction with an exponent growing with X.
+
+In particular for g=7, i=3, one has c_3=0, hence a_3=0. One original
+BKQR coordinate even suffices:
+  zeta(7) irrational  iff  lim_X B_(3,X)(0,floor(sqrt(X)))=0.    (56)
+Here x_(3,p)=2||p^8(p-1)H_(p-1)^(7)|| and W_3(p)=1-7^(-5v_7(p-1)).
+Indeed for m=floor(sqrt(X)) and an ideal point 0, the error in
+(1-x)^m is <=m x=O(X^(-1/4)) on the retained primes. The closed
+neighborhood and positive-gap arguments apply as above. The same
+formula holds for any i with a_i=0. In general the correction at 1
+must be taken into account. For example a_1=1.
+
+[BX-32] SINGLE_BKQR_FAMILY_FOR_ALL_ODD_ORDERS  [BX-29--31, no CX]
+For each X define the weighted mixture of probability measures
+  nu_X=sum_{i>=1} 2^(-i) mu_(i,X).
+For i>X all weights vanish at the primes in question. These fallback
+measures have combined mass 2^(-X) at 0. Thus the mixture and every
+one of its finite BKQR entries are rational finite data. By dominated
+convergence nu_X tends weakly to nu=sum_i 2^(-i) mu_i. By (53),
+this is uniform exactly when all odd zeta values of order >=3 are
+irrational. Any single rational slice gives a surviving positive
+atom. Hence the two towers of the one mixture have the targets in
+(54)(d) exactly for the universal assertion. No identification from
+just Im G_nu(I) for an arbitrary countable mixture is required.
+
+A separate single nonnegative rational sequence uses (55) directly:
+  L_X=sum_{i=1}^X 2^(-i) L_(i,X),
+  lim_X L_X=sum_{i>=1} 2^(-i) mu_i({a_i}).
+Here again dominated convergence applies because the summands before
+weighting lie in [0,1]. Consequently
+  lim_X L_X=0  iff  for every i>=1, zeta(2i+1) is irrational.     (57)
+All terms use positive contractions. There is no pi approximation
+and there are no signed cancellations between orders in (57).
+This is an alternative to (49), not an estimate of its limiting size.
+
+These equivalences give the BKQR representation, including an exact
+positive test for the zeta(7) specialization. Establishing the moment
+limits, (56) or (57) at the designated orders is a separate arithmetic
+problem. BKQR positivity alone holds on both sides of the dichotomy
+and does not construct the GGDMRH sequences.
+
+16. STATUS REGISTER
 ===================
 AX-01--06  Classical inputs with conditional uses indicated explicitly.
 CX-D       Standard Dirichlet GRH, a conjecture. Supplied by the
@@ -1411,6 +1626,9 @@ BX-21--24  Arithmetic sign bounds and one-word equivalence, no CX.
 BX-25--28  General harmonic phase, exact support criterion for the
            exponential, same-index rational-kernel equivalence and
            combined rational sequence. No CX. The limit is open.
+BX-29--32  Same-index average as a BKQR/Herglotz coordinate, exact
+           two-tower equivalence, moving atom test and universal
+           positive mixture. No CX. The target limits are open.
 WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
       For every k>=1 and L>=2 supply one admissible sequence before
       all compact subsets of Re s>1/2, with D03--D05. This is the
