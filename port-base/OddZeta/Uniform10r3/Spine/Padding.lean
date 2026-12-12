@@ -16,10 +16,10 @@ def tailPad (b : ℕ) : (Fin (b+1) → ℝ) →ₗ[ℝ] (Fin (b+2) → ℝ) wher
     refine Fin.lastCases ?_ (fun i => ?_) j <;> simp
 
 @[simp] theorem tailPad_last (b : ℕ) (x : Fin (b+1) → ℝ) :
-    tailPad b x (Fin.last (b+1)) = 0 := Fin.snoc_last _ _
+    tailPad b x (Fin.last (b+1)) = 0 := by simp [tailPad]
 
 @[simp] theorem tailPad_castSucc (b : ℕ) (x : Fin (b+1) → ℝ) (i : Fin (b+1)) :
-    tailPad b x i.castSucc = x i := Fin.snoc_castSucc _ _ _
+    tailPad b x i.castSucc = x i := by simp [tailPad]
 
 theorem tailPad_injective (b : ℕ) : Function.Injective (tailPad b) := by
   intro x y he

@@ -1,10 +1,9 @@
 import OddZeta.Uniform10r3.Spine.Poles
-import OddZeta.Uniform10r3.Spine.ShortRelation
+import OddZeta.Uniform10r3.Spine.FiniteModel
 import OddZeta.Uniform10r3.Spine.ClassBounds
 import OddZeta.Uniform10r3.Spine.Vandermonde
 import OddZeta.Uniform10r3.Spine.Expansion
 import OddZeta.Uniform10r3.Spine.Denominator
-import OddZeta.Uniform10r3.Spine.MomentRelation
 
 /-!
 The uniform target and its reduction to explicit statements about the concrete
@@ -144,6 +143,22 @@ theorem lower_of_fixed_denominator (r : ℕ) (hr : Odd r)
   have hv := ht I J a ha ha0
   rwa [ha] at hv
 
+/-- A rank-free criterion. It suffices to rule out short linearly recurrent
+models for the initial moments satisfying the first 2s Pearson tests. -/
+theorem target_of_exclusion_and_rates
+    (exclude : ∀ r : ℕ, Odd r → 3 ≤ r →
+      ∃ᶠ t : ℕ in atTop, ¬FiniteModel r t)
+    (upper : ∀ r : ℕ, Odd r → 3 ≤ r → UpperEstimate r)
+    (lower : ∀ r : ℕ, Odd r → 3 ≤ r → LowerEstimate r) : Target := by
+  apply target_of_rank_and_rates _ upper lower
+  intro r hr h3
+  exact ((exclude r hr h3).and_eventually (eventually_ge_atTop 1)).mono
+    fun t ht => rank_of_no_model r t hr h3 ht.2 ht.1
+
+#print axioms UniformOddZeta.finite_extension
+#print axioms UniformOddZeta.finite_model_of_defect
+#print axioms UniformOddZeta.target_of_exclusion_and_rates
+#check UniformOddZeta.target_of_exclusion_and_rates
 #print axioms UniformOddZeta.kernel_growth
 #print axioms UniformOddZeta.hankel_step
 #print axioms UniformOddZeta.defect_relation

@@ -24,7 +24,7 @@ theorem pearsonPoly_degree (r t : ℕ) (H : Polynomial ℝ) :
   refine Polynomial.natDegree_mul_le.trans (Nat.add_le_add ?_ ?_)
   · refine Polynomial.natDegree_mul_le.trans ?_
     simp only [Polynomial.natDegree_pow, Polynomial.natDegree_X_add_C,
-      Polynomial.natDegree_X_sub_C, mul_one, one_mul, le_refl]
+      Polynomial.natDegree_X_sub_C, mul_one, le_refl]
   · refine Polynomial.natDegree_comp_le.trans ?_
     rw [Polynomial.natDegree_pow, Polynomial.natDegree_X_add_C]
     omega

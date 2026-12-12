@@ -30,6 +30,9 @@ theorem in the parent package provides no witness in the smaller set by itself.
   Rank extracts independent rows and columns given a bound on the matrix rank.
   Padding, HankelStep and ShortRelation turn failure of that bound into a nonzero
   recurrence of length at most n − κ + 1 valid for every shift up to n + κ.
+  LastCoefficient and Extension trim the vector, then construct the infinite
+  recurrence. FiniteModel shows this sequence passes all the Pearson tests
+  of degree less than twice the actual recurrence order s.
 - Fourier and Vandermonde give finite pair estimates and complete the four
   squares. ClassBounds handles the finite variance bound and the shifted class
   cost with total size fixed.
@@ -39,8 +42,8 @@ theorem in the parent package provides no witness in the smaller set by itself.
 The three hypotheses of target_of_rank_and_rates have distinct tasks.
 
 1. For every allowed r, prove the rank lower bound cofinally in t for the actual
-   derivative moment matrix. The truncated Pearson recurrence leaves the
-   passage from rank defect to a finite functional and its exclusion.
+   derivative moment matrix. The alternate criterion target_of_exclusion_and_rates
+   reduces this to ruling out FiniteModel cofinally. Exclusion is still open.
 2. Prove UpperEstimate for the same selected minors. This includes the determinant
    expansion, uniform complex estimates and the passage from regularized
    logarithms to an eventual estimate.
