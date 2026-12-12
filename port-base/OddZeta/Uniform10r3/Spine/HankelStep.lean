@@ -19,7 +19,8 @@ theorem rect_nullity (m : ℕ → ℝ) (a b : ℕ) :
 theorem rect_kernel_iff (m : ℕ → ℝ) (a b : ℕ) (x : Fin (b + 1) → ℝ) :
     x ∈ LinearMap.ker (rectH m a b).mulVecLin ↔
       ∀ i : Fin (a + 1), (∑ j : Fin (b + 1), m (i.val + j.val) * x j) = 0 := by
-  rw [LinearMap.mem_ker, funext_iff] <;> rfl
+  rw [LinearMap.mem_ker, funext_iff]
+  rfl
 
 theorem rect_kernel_tail (m : ℕ → ℝ) (a b : ℕ) (x : Fin (b + 1) → ℝ)
     (hx : x ∈ LinearMap.ker (rectH m (a + 1) b).mulVecLin) :
@@ -51,9 +52,11 @@ theorem hankel_step (m : ℕ → ℝ) (a b : ℕ) (h : (rectH m (a + 1) b).rank 
   have hn' := rect_nullity m a (b + 1)
   have hk : 0 < Module.finrank ℝ (LinearMap.ker (rectH m (a + 1) b).mulVecLin) := by
     omega
-  have hg := kernel_growth b (LinearMap.ker (rectH m (a + 1) b).mulVecLin)
-    (LinearMap.ker (rectH m a (b + 1)).mulVecLin) hk
-    (rect_kernel_tail m a b) (rect_kernel_head m a b)
+  have hg : Module.finrank ℝ (LinearMap.ker (rectH m (a + 1) b).mulVecLin) <
+      Module.finrank ℝ (LinearMap.ker (rectH m a (b + 1)).mulVecLin) :=
+    kernel_growth b (LinearMap.ker (rectH m (a + 1) b).mulVecLin)
+      (LinearMap.ker (rectH m a (b + 1)).mulVecLin) hk
+      (rect_kernel_tail m a b) (rect_kernel_head m a b)
   omega
 
 end UniformOddZeta

@@ -1,5 +1,5 @@
 import OddZeta.Uniform10r3.Spine.Poles
-import OddZeta.Uniform10r3.Spine.FiniteModel
+import OddZeta.Uniform10r3.Spine.FiniteSolution
 import OddZeta.Uniform10r3.Spine.ClassBounds
 import OddZeta.Uniform10r3.Spine.Vandermonde
 import OddZeta.Uniform10r3.Spine.Expansion
@@ -155,6 +155,24 @@ theorem target_of_exclusion_and_rates
   exact ((exclude r hr h3).and_eventually (eventually_ge_atTop 1)).mono
     fun t ht => rank_of_no_model r t hr h3 ht.2 ht.1
 
+/-- The first premise now concerns only finite odd functionals tested on
+all polynomials and matching the first r + width r moments. -/
+theorem target_of_no_finite_solution_and_rates
+    (exclude : ∀ r : ℕ, Odd r → 3 ≤ r →
+      ∃ᶠ t : ℕ in atTop, ¬FiniteSolution r t)
+    (upper : ∀ r : ℕ, Odd r → 3 ≤ r → UpperEstimate r)
+    (lower : ∀ r : ℕ, Odd r → 3 ≤ r → LowerEstimate r) : Target := by
+  apply target_of_exclusion_and_rates _ upper lower
+  intro r hr h3
+  exact ((exclude r hr h3).and_eventually (eventually_ge_atTop 1)).mono
+    fun t ht hm => ht.1 (finite_solution_of_model r t hr h3 ht.2 hm)
+
+#print axioms UniformOddZeta.exists_annihilator
+#print axioms UniformOddZeta.all_composition_tests
+#print axioms UniformOddZeta.finite_solution_of_model
+#print axioms UniformOddZeta.rank_of_no_finite_solution
+#print axioms UniformOddZeta.target_of_no_finite_solution_and_rates
+#check UniformOddZeta.target_of_no_finite_solution_and_rates
 #print axioms UniformOddZeta.finite_extension
 #print axioms UniformOddZeta.finite_model_of_defect
 #print axioms UniformOddZeta.target_of_exclusion_and_rates

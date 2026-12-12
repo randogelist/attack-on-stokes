@@ -11,7 +11,8 @@ theorem last_coefficient (b : ℕ) (c : Fin (b + 1) → ℝ) (hc : c ≠ 0) :
   classical
   let d : ℕ → ℝ := fun j => if h : j < b + 1 then c ⟨j, h⟩ else 0
   have hd (j : Fin (b + 1)) : d j.val = c j := by
-    simp [d, j.isLt]
+    unfold d
+    rw [dif_pos j.isLt]
   let S := (Finset.range (b + 1)).filter (fun j => d j ≠ 0)
   have hn : ∃ j : Fin (b + 1), c j ≠ 0 := by
     by_contra! h

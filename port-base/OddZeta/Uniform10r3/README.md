@@ -33,6 +33,12 @@ theorem in the parent package provides no witness in the smaller set by itself.
   LastCoefficient and Extension trim the vector, then construct the infinite
   recurrence. FiniteModel shows this sequence passes all the Pearson tests
   of degree less than twice the actual recurrence order s.
+  OddFunctional and Annihilator realize the recurrence as a finite odd
+  functional. Composition uses Cayley–Hamilton on the polynomial quotient
+  by its annihilator P. Multiplication by the residue class of (X+1/2)²
+  has a characteristic polynomial of degree deg P = 2s. Division by that
+  polynomial extends the tests to all degrees, including when s is zero.
+  FiniteSolution retains only the initial r + width r moments.
 - Fourier and Vandermonde give finite pair estimates and complete the four
   squares. ClassBounds handles the finite variance bound and the shifted class
   cost with total size fixed.
@@ -42,8 +48,9 @@ theorem in the parent package provides no witness in the smaller set by itself.
 The three hypotheses of target_of_rank_and_rates have distinct tasks.
 
 1. For every allowed r, prove the rank lower bound cofinally in t for the actual
-   derivative moment matrix. The alternate criterion target_of_exclusion_and_rates
-   reduces this to ruling out FiniteModel cofinally. Exclusion is still open.
+   derivative moment matrix. The criterion target_of_no_finite_solution_and_rates
+   reduces this to ruling out FiniteSolution cofinally. The transport through
+   unequal endpoints and the seed contradiction are still open in Lean.
 2. Prove UpperEstimate for the same selected minors. This includes the determinant
    expansion, uniform complex estimates and the passage from regularized
    logarithms to an eventual estimate.
