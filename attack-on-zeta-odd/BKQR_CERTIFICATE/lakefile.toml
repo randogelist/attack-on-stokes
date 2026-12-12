@@ -11,3 +11,53 @@ rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
 
 [[lean_lib]]
 name = "BKQR_CERTIFICATE"
+
+# Project-only sources for the optional Apéry specialization.
+[[lean_lib]]
+name = "KTheta6N"
+srcDir = "../../KTHETA_6N_ZETA5"
+roots = []
+globs = [
+  "KTheta6N.Spine.PNTA_Consequences",
+  "KTheta6N.Spine.PNTA_Defs",
+  "KTheta6N.Spine.PNTA_Fourier",
+  "KTheta6N.Spine.PNTA_Mathlib_Algebra_Notation_Support",
+  "KTheta6N.Spine.PNTA_Mathlib_Analysis_Asymptotics_Asymptotics",
+  "KTheta6N.Spine.PNTA_Mathlib_Analysis_SpecialFunctions_Log_Basic",
+  "KTheta6N.Spine.PNTA_SmoothExistence",
+  "KTheta6N.Spine.PNTA_Sobolev",
+  "KTheta6N.Spine.PNTA_Wiener",
+]
+
+[[lean_lib]]
+name = "Intermediate"
+srcDir = "../../Irrationality-operator"
+roots = []
+globs = [
+  "Intermediate.Core",
+  "Intermediate.Edge01",
+]
+
+[[lean_lib]]
+name = "OddZetaConditional"
+srcDir = "../../attack-on-zeta"
+roots = []
+globs = [
+  "OddZetaConditional.Zeta3Native.AHVREnvelope",
+  "OddZetaConditional.Zeta3Native.BeukersCutout",
+  "OddZetaConditional.Zeta3Native.BeukersKernel",
+  "OddZetaConditional.Zeta3Native.BeukersReplay",
+  "OddZetaConditional.Zeta3Native.BeukersSource.Basic",
+  "OddZetaConditional.Zeta3Native.BeukersSource.Bound",
+  "OddZetaConditional.Zeta3Native.BeukersSource.Denominator",
+  "OddZetaConditional.Zeta3Native.BeukersSource.Integral",
+  "OddZetaConditional.Zeta3Native.BeukersSource.LegendrePoly",
+  "OddZetaConditional.Zeta3Native.BeukersSource.LinearForm",
+  "OddZetaConditional.Zeta3Native.FiniteDenominator",
+  "OddZetaConditional.Zeta3Native.IntegerForms",
+  "OddZetaConditional.Zeta3Native.IntegerRodrigues",
+  "OddZetaConditional.Zeta3Native.LCMArithmetic",
+  "OddZetaConditional.Zeta3Native.Spine",
+  "OddZetaConditional.Zeta3Native.StrongPNTEnvelope",
+  "OddZetaConditional.Zeta3Native.WeightedKernel",
+]
