@@ -22,7 +22,7 @@ theorem in the parent package provides no witness in the smaller set by itself.
   Reflection, Differentiate and Poles give the parity cancellations, derivatives
   and summation of the shifted series. Denominator handles one common integer
   across the whole finite window, independent of the scale.
-- Pearson proves the shift and finite telescoping identity. Rank extracts
+- Pearson and Boundary prove the shift and the derivative identity. Telescope,\n  Summability and Recurrence connect a polynomial representation with vanishing\n  upper boundary to the exact moment recurrence. Rank extracts
   independent rows and columns given a bound on the matrix rank.
 - Fourier and Vandermonde give finite pair estimates and complete the four
   squares. ClassBounds handles the finite variance bound and the shifted class

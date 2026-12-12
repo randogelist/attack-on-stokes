@@ -66,7 +66,8 @@ theorem pearson_derivative_step (r t n : ℕ) (H : ℝ → ℝ) (hH : ContDiff �
       (fun y => F (y + 1) - F y) :=
     (eventually_gt_nhds hx).mono fun y hy => weight_pearson_difference r t H y hy
   have hu : ContDiffAt ℝ n (fun y => F (y + 1)) x :=
-    (hc (x+1) (by linarith only [hx])).comp x (by fun_prop : ContDiffAt ℝ n (fun y : ℝ => y + 1) x)
+    ContDiffAt.fun_comp (g := F) (f := fun y : ℝ => y + 1) x
+      (hc (x+1) (by linarith only [hx])) (by fun_prop)
   rw [he.iteratedDeriv_eq n, iteratedDeriv_fun_sub hu (hc x hx),
     iteratedDeriv_comp_add_const n F 1]
 

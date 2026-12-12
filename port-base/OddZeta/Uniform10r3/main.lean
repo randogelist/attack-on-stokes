@@ -4,7 +4,7 @@ import OddZeta.Uniform10r3.Spine.ClassBounds
 import OddZeta.Uniform10r3.Spine.Vandermonde
 import OddZeta.Uniform10r3.Spine.Expansion
 import OddZeta.Uniform10r3.Spine.Denominator
-import OddZeta.Uniform10r3.Spine.Boundary
+import OddZeta.Uniform10r3.Spine.Recurrence
 
 /-!
 The uniform target and its reduction to explicit statements about the concrete
@@ -144,6 +144,9 @@ theorem lower_of_fixed_denominator (r : ℕ) (hr : Odd r)
   have hv := ht I J a ha ha0
   rwa [ha] at hv
 
+#print axioms UniformOddZeta.hasSum_moment
+#print axioms UniformOddZeta.pearson_relation
+#print axioms UniformOddZeta.sum_difference
 #print axioms UniformOddZeta.pearson_derivative_step
 #print axioms UniformOddZeta.pearson_derivative_boundary
 #print axioms UniformOddZeta.lower_of_fixed_denominator
