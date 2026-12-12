@@ -1,3 +1,4 @@
+import OddZeta.Uniform10r3.Spine.Circles
 import OddZeta.Uniform10r3.Spine.ClassMinor
 import OddZeta.Uniform10r3.Spine.FiniteUpper
 import OddZeta.Uniform10r3.Spine.PearsonRank
@@ -259,6 +260,7 @@ theorem target_of_finite_bounds
     (primes : ∀ r : ℕ, Odd r → 3 ≤ r → PrimeEstimates r) : Target :=
   target_of_upper_and_primes (fun r hr h3 => finite_upper_limit r hr h3 (upper r hr h3)) primes
 
+#print axioms UniformOddZeta.Fourier.circle_bound
 #print axioms UniformOddZeta.trunc_bound
 #print axioms UniformOddZeta.finite_upper_limit
 #print axioms UniformOddZeta.minor_order

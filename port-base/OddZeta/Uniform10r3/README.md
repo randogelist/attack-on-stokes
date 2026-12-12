@@ -51,7 +51,14 @@ theorem in the parent package provides no witness in the smaller set by itself.
   compare the value of the separating polynomial in the two functionals.
   SeedExclude and PearsonRank assemble the rank argument from these files.
 - Fourier and Vandermonde give finite pair estimates and complete the four
-  squares. ClassBounds handles the finite variance bound and the shifted class
+  squares. ChordSeries, ChordBound and PairSeries pass to the logarithm
+  series inside the unit disk, with all diagonal terms accounted for.
+  RadialBound, RadialError, RadialNode and Circles specialize the weighted
+  bound to complex reciprocal nodes on the Cauchy circles. The explicit error
+  is K log 4 + 10 K²/M + 2K log M for K ≥ 1 and M ≥ 4, with the size
+  correction N(K − CN)b₀ kept separately. The logarithm is used only for
+  distinct reciprocal nodes. A repeated node makes the alternant zero.
+  ClassBounds handles the finite variance bound and the shifted class
   cost with total size fixed.
 
 ## Remaining mathematical inputs
