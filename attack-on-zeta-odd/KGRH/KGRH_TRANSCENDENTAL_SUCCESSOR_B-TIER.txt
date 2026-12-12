@@ -1,0 +1,540 @@
+KGRH_TRANSCENDENTAL_SUCCESSOR_B-TIER.txt
+=====================================
+Scope: notable identities derived in the KGRH generalized-properties / TRANSCENDENTAL_SUCCESSOR discussion, §§1–124, with scalar spiral advance BX32–33 and irrational spectral advance BX34–37.
+Mode: B-Tier | Branch: none (no repository branch resolved)
+Status: mathematical paper dossier; no Lean execution, kernel check, remote submission, repository publication, or final certification.
+Workflow: 2.5-WSL-LEANER-3MODE (user-supplied conversation instructions). The pinned provider and project CI contract have not been independently recovered for this local export; repository integration is not certified.
+Goal preservation: this dossier consolidates the discussion; it does not change the existing odd-zeta project goal or adopt any new conjecture as an axiom.
+
+INDEX / EVIDENCE POLICY
+-----------------------
+AX = established mathematical input, usable as a dependency (not a claim of project-local Lean verification).
+BX = complete on-paper derivation recorded here, awaiting Lean verification. A conditional BX proves an implication/equivalence, NOT its conjectural antecedent.
+CX = explicitly named conjectural statement; none is silently admitted.
+WX = unresolved active research endpoint of this dossier. Only the lines beginning 'WXnn | OPEN' in the terminal register count as remaining WX.
+! = useful; !! = substantial structural identity within this dossier. No claim of literature novelty or field-changing discovery.
+
+AX REGISTER
+-----------
+AX01 | Classical Fourier/complex analysis: Parseval, holomorphic submean inequality, Tonelli, locally uniform convergence, holomorphic logarithms on simply connected zero-free domains, uniqueness of Dirichlet series, Mellin inversion, Gaussian Fourier transform, Schur bound.
+AX02 | Elementary number theory: unique factorization, CRT, Dirichlet characters and finite Fourier inversion, Euler products, Möbius inversion, Dirichlet's theorem, PNT in fixed arithmetic progressions, Chebyshev bound, cyclotomic polynomials, Carmichael exponent.
+AX03 | Classical Dirichlet L theory: primitive induction, analytic continuation, functional equations, nonvanishing on Re s=1, zero counting N_chi(T)=T/(2π) log T+O_chi(T) with the standard refined formula and O_chi(log(T+2)) error, local multiplicity O_chi(log(|T|+2)); imprimitive Euler factors have no zeros in Re s>0. More precisely use N_chi(T)=T/(2π) log(q_chi T/(2π e))+O_chi(log(T+2)) for positive heights, and the analogous negative-height formula. These are established inputs, not new conjectures.
+AX04 | Gelfond–Schneider: for algebraic a≠0,1 and irrational algebraic b, every value of a^b is transcendental. Positive real a uses its real logarithm.
+AX05 | Classical field/Galois theory, rational function field degrees, fixed fields, Galois correspondence, finite abelian character extension; abelian Artin induction and cyclotomic factorization.
+AX06 | Compact abelian dynamics: irrational rotations, Haar measure, Pontryagin duality, character density, simultaneous Diophantine approximation, Wiener's lemma.
+AX07 | Classical Gaussian Hecke theory: Z[i] is a PID; prime splitting/inertia/ramification; nontrivial unitary Hecke characters with nonzero infinity type have entire completed L-functions, no zeros on Re s=1, and prime number theorem for each fixed character. Standard explicit formula / zero-counting for the fixed-character sharp cutoff. Gamma estimates and Hadamard factorization. The uniform smoothed estimate used below is derived, not assumed as a separate CX.
+AX08 | Poisson summation with harmonic homogeneous polynomials; gamma duplication; digamma and Stirling estimates; ordinary algebraic number field norm and valuation facts.
+AX09 | Classical van der Corput exponential-sum inequalities: finite differencing inequality and second-derivative bound for e(g(n)) when |g''| lies between λ and a fixed multiple of λ. Used in BX33; the Vaughan convolution identity is derived directly there.
+
+AX10 | Classical Vinogradov–Hua prime polynomial equidistribution theorem: for a fixed real polynomial with irrational leading coefficient and positive degree, Σ_{p<=X}e(P(p))=o(π(X)). Only this qualitative form is used; arithmetic progression restrictions and logarithmic weights are derived by finite additive Fourier inversion and partial summation. No conjectural input or uniform rate.
+AX11 | Kaczorowski–Perelli degree-one classification of the ordinary Selberg class: an element of degree one is L(s+it,χ) for a primitive Dirichlet character χ and real t (the classification includes the additional pole restriction for the principal case). Only the stated necessary form is used. This is an established literature input, not a theorem proved in this dossier.
+
+CX REGISTER (NOT AUTOMATICALLY ADMITTED)
+---------------------------------------
+CX01 | Universal Dirichlet GRH: all primitive Dirichlet L-functions have every nontrivial zero on Re s=1/2. Local version GRH_N uses characters modulo N. Used as antecedent in BX07–08 and BX22; equivalent statements are unconditional equivalences.
+CX02 | Universal Dedekind RH: all Dedekind zeta functions of number fields have nontrivial zeros on Re s=1/2. Implies CX01 through cyclotomic zeta factorization. Does NOT automatically imply RH for nonzero infinity-type Hecke characters.
+CX03 | Canonical odd-zeta KGRH: for every k,L>=1, Z_{ζ(2k+1),k,L} extends holomorphically and zero-free to Re s>1/2. This is the target of WX01, not an available proof ingredient for that target.
+CX04 | TSRH := for every integer m>=1, RH(L_m), where L_m is the Gaussian infinite-order Hecke family in BX26. Used only as antecedent for the quantitative energy implications BX29–31. BX30–31 give equivalences, not an unconditional proof of TSRH.
+
+NOTATION
+--------
+e(x)=exp(2π i x); Ω_c={s∈C: Re s>c}; φ=Euler totient; μ=Möbius; λ_Carm=Carmichael function; ord_{s0} L = zero multiplicity, negative for pole order. P denotes primes. All sums over primes p≡1 (mod L) include p=2 when applicable. Algebraic real field A=Qbar∩R; A_f denotes finite adeles of Q (not A). Complex powers use consistent branches on the initial half-plane, then analytic continuation. Empty or finite Euler corrections are treated explicitly.
+
+PART I — KGRH GENERALIZED PRIME RECEIVERS
+==========================================
+
+BX01 | CLOSED-ON-PAPER | KGRH_BASIC_RECEIVER_AND_EULER_EQUIVALENCE | AX01–02
+For k,L>=1 put Q_k(x)=x^(3k-1)(x-1). On Ω_1 define
+  F_{α,k,L}(s)=φ(L) Σ_{p≡1(L)} e(αQ_k(p)) p^(-s),
+  Z_{α,k,L}=exp F_{α,k,L},
+  D_{α,k,L}=-Z'/Z=-F'=φ(L) Σ log(p)e(αQ_k(p))p^(-s).
+Original KGRH takes α=ζ(2k+1). The generalized assertion K(α,k,L) means Z extends holomorphically and zero-free on Ω_{1/2}.
+Identities: Z_{α+1/L}=Z_α; conjugate(Z_α(conjugate(s)))=Z_{-α}(s); Z(σ)→1 as σ→∞.
+Euler receiver E=∏_{p≡1(L)}(1-e(αQ_k(p))p^(-s))^(-φ(L)).
+  E=Z exp R,
+  R=φ(L) Σ_p Σ_{j>=2} e(jαQ_k(p))/(j p^(js)).
+R is normally convergent on Ω_{1/2}, since on Re s>=σ>1/2 the tail is bounded by a constant times Σ_p p^(-2σ).
+Thus K(Z)⇔K(E). Since Ω_{1/2} is simply connected, a zero-free Z has a holomorphic logarithm matching F on Ω_1 (adjust by 2πi times an integer). Conversely exp F is zero-free. A holomorphic D has a primitive -F with additive constant fixed on Ω_1. Therefore K(Z)⇔F holomorphic on Ω_{1/2}⇔D holomorphic there.
+CORRECTION: no functional equation or separate zero theorem is necessary to prove KGRH if D can be continued holomorphically.
+
+BX02 | CLOSED-ON-PAPER | !! KGRH_HILBERT_CRITICALITY_AND_METRIC_THEOREM | AX01–02
+For any integer-valued frequency Q(p) injective on the relevant primes (in particular Q_k),
+  ∫_0^1 |F_{α,L}(s)|² dα = φ(L)² Σ_{p≡1(L)} p^(-2 Re s).
+The L² convergence threshold of the defining series is exactly Re s>1/2, by Fourier orthogonality and divergence of the reciprocal prime sum in the progression. At σ↓1/2 the norm squared is asymptotic to φ(L) log(1/(2σ-1)).
+Metric proof: let B_j(α,s) be the sum over 2^j<=p<2^(j+1). For Re s>=σ0>1/2,
+  ∫|B_j|² <= φ(L)² 2^(-j(2σ0-1)) times an absolute constant.
+On any compact K⊂Ω_{1/2}, choose a bounded neighborhood with positive distance from its boundary and Re s>=σ0>1/2. The holomorphic L² submean bound gives ∫ sup_K |B_j|² <= C_K φ(L)² 2^(-j(2σ0-1)). Cauchy–Schwarz then bounds ∫ sup_K |B_j| by a summable geometric series. Tonelli and a countable compact exhaustion give almost-everywhere local normal convergence of the block series. This agrees with F on Ω_1, so exp F supplies KGRH. Countable intersections over k,L preserve full measure.
+Result: Lebesgue-a.e. α satisfies K(α,k,L) simultaneously for every k,L. This is a metric theorem, not pointwise arithmetic control.
+The argument extends to every nonconstant P∈Z[x] with P(1)=0: P is eventually injective on positive integers; finitely many initial terms are entire and do not affect convergence or continuation.
+
+BX03 | CLOSED-ON-PAPER | !! KGRH_RATIONAL_OBSTRUCTION_AND_MEASURE_CATEGORY | AX01–03; BX02
+If α=a/b is rational and L=b, then e(αQ_k(p))=1 on the progression. By PNT_AP and partial summation,
+  lim_{σ↓1}(σ-1)D_{a/b,k,b}(σ)=1.
+The same holds for any P(1)=0. Thus K(α,k,L) for all L forces irrational α.
+For fixed k,L, choose prime q∤L, 1<=a<q. CRT and PNT_AP give the residue at s=1:
+  μ_{a/q,k,L}=1/(q-1) Σ_{r=1}^{q-1} e(aQ_k(r)/q) ≠0.
+Nonvanishing: a polynomial with nonnegative integral coefficients encoding q-th root multiplicities, of degree<=q-1, vanishes at a primitive q-th root only if it is a multiple of 1+X+...+X^(q-1). The total multiplicity q-1 is not divisible by q. These rational parameters are dense.
+For n>=1 set C_n=∩_{j>=2}{α: |D_{α,k,L}(1+1/j)|<=n}. Each C_n is closed by absolute convergence, and has empty interior by the dense residue obstruction. K implies membership in some C_n by regularity at 1. Hence the K set is meagre.
+  G_univ={α: K_P(α,L) for every nonconstant P∈Z[x] with P(1)=0 and every L}.
+  Leb(G_univ∩[0,1])=1; G_univ∩Q=∅; G_univ is meagre in R.
+No contradiction: full measure and meagre are different notions of genericity.
+
+BX04 | CLOSED-ON-PAPER | !! KGRH_GRADED_BERGMAN_KERNEL | AX01–03
+Let P_L(z)=Σ_{p≡1(L)}p^(-z), holomorphic for Re z>1. Canonical frequency injectivity across degrees:
+  Q_k(p)=Q_j(q) ⇔ (k,p)=(j,q),
+since p is the largest prime divisor of Q_k(p) and v_p(Q_k(p))=3k-1. Therefore for N=lcm(L,M),
+  ∫_0^1 F_{α,k,L}^{(a)}(s) conjugate(F_{α,j,M}^{(b)}(w)) dα
+    =δ_kj (-1)^(a+b) φ(L)φ(M) P_N^{(a+b)}(s+conj(w)),
+valid for s,w∈Ω_{1/2} as L² series (derivatives converge there by log-weighted square summability).
+For the D kernel use a=b=1. Character expansion of P_N plus the absolutely convergent prime-power remainder implies locally at z=1:
+  P_N(z)=-(1/φ(N))log(z-1)+H_N(z), H_N holomorphic.
+Hence, locally uniformly for Re z,Re w>0,
+  lim_{ε↓0} ε² ∫ D_{α,k,L}(1/2+εz) conjugate(D_{α,j,M}(1/2+εw)) dα
+    = δ_kj φ(gcd(L,M))/(z+conj(w))².
+Here φ(L)φ(M)/φ(lcm(L,M))=φ(gcd(L,M)). The analytic factor is π times the right-half-plane Bergman kernel.
+
+BX05 | CLOSED-ON-PAPER | !! KGRH_MASTER_KERNEL_FACTORIZATION | AX01–02; BX04
+Let a(d)=(μ*φ)(d). Multiplicativity and a(p)=p-2, a(p^r)=p^(r-2)(p-1)² (r>=2) give a(d)>=0. Möbius inversion:
+  φ(gcd(L,M))=Σ_{d|L,d|M}a(d).
+Also ∫_0^∞ t exp(-t(z+conj(w)))dt=(z+conj(w))^(-2).
+Thus the kernel in BX04 is the tensor Gram kernel of degree δ_kj, the divisibility features sqrt(a(d))1_{d|L}, and the Laplace features sqrt(t)exp(-tz). This is an exact positive kernel, not a proof of an individual KGRH zero assertion.
+
+PART II — RATIONAL KGRH, DIRICHLET AND HECKE COMPLETION
+=====================================================
+
+BX06 | CLOSED-ON-PAPER | KGRH_RATIONAL_MOBIUS_CONTINUATION | AX01–03
+Let α=a/b reduced, N=lcm(b,L), G=(Z/NZ)^×, h=exp(G),
+  f(r)=φ(L)1_{r≡1(L)} e(aQ_k(r)/b),
+  c_χ=(1/φ(N)) Σ_{r∈G} f(r) conjugate(χ(r)).
+Then f=Σ c_χχ. Let E(s)=Σ_{p|N,p≡1(L)} φ(L)e(αQ_k(p))log(p)p^(-s).
+Möbius inversion on prime powers yields
+  D_{a/b,k,L}(s)=E(s)-Σ_{χ mod N}c_χ Σ_{n>=1} μ(n)L'(ns,χ^n)/L(ns,χ^n).
+For proof, on Ω_1 expand each logarithmic derivative into prime powers; the coefficient on exponent j is Σ_{n|j} μ(n), which equals 1 if j=1 and 0 otherwise. On compact sets in Ω_0 the large-n tail converges normally by the Euler series bound O(2^(-nσ)) times a constant for σ bounded away from 0. Thus D is single-valued meromorphic on Ω_0, with only simple poles. On Ω_{1/2}, all n>=2 terms are holomorphic.
+
+BX07 | CLOSED-ON-PAPER | !! KGRH_CANONICAL_GRH_EQUIVALENCE | AX02–03,05; BX06
+For α=0, N=L and all c_χ=1. Hence
+  D_{0,k,L}= -Σ_{χ mod L} L'/L(s,χ)+H(s), H∈O(Ω_{1/2}).
+At any nontrivial zero ρ in Ω_{1/2}, the residue is -Σ m_χ(ρ), so cancellation is impossible. At 1, the residue is +1. Functional-equation symmetry gives the reverse half of GRH.
+  GRH_L ⇔ D_{0,k,L}-1/(s-1)∈O(Ω_{1/2})
+        ⇔ (s-1)Z_{0,k,L} is holomorphic and zero-free on Ω_{1/2}
+        ⇔ RH(Q(ζ_L)).
+The second equivalence follows from BX01 applied to the renormalized product; the third from the cyclotomic Dedekind zeta factorization (imprimitive Euler factors irrelevant in Ω_0).
+General rational sector, μ_f=c_{χ0}:
+  Universal Dirichlet GRH ⇔ ∀a/b,k,L, D_{a/b,k,L}-μ_f/(s-1)∈O(Ω_{1/2}).
+Forward: BX06; reverse: α=0. CX01 is the statement being characterized, not a proof assumption for the equivalence. CX02 implies CX01 by cyclotomic specialization.
+
+BX08 | CLOSED-ON-PAPER | !! KGRH_DIRICHLET_BETA_EQUIVALENCE | AX02–03; BX06–07
+For α=1/4,L=1 and any k>=1, e(Q_k(p)/4)=χ_4(p) on odd primes and equals 1 at p=2. Thus Z is independent of k:
+  Z_β(s)=exp(2^(-s)+Σ_{p>2}χ_4(p)p^(-s)),
+  β(s)=L(s,χ_4)=Z_β(s) exp(R_β(s)-2^(-s)),
+  R_β=Σ_{p>2}Σ_{n>=2} χ_4(p)^n/(n p^(ns)).
+R_β is holomorphic on Ω_{1/2}. Consequently
+  K(1/4,k,1) ⇔ RH(β).
+  ζ_{Q(i)}(s)=ζ(s)β(s), hence RH(Q(i))⇔RH(ζ) AND RH(β).
+Canonical completed beta: Λ_β(s)=(4/π)^((s+1)/2) Γ((s+1)/2)β(s)=Λ_β(1-s).
+CX02 implies this KGRH specialization; it does not imply canonical odd-zeta KGRH by this argument.
+
+BX09 | CLOSED-ON-PAPER | !! KGRH_BETA_CRITICAL_RAMIFICATION | AX01–03; BX08
+Split R_β=(1/2)Σ_{p>2}p^(-2s)+R_{>=3}, with R_{>=3} holomorphic on Ω_{1/3}. Then
+  Z_β(s)=β(s) ζ(2s)^(-1/2) H_β(s),
+  H_β=(1-2^(-2s))^(-1/2) exp(2^(-s)+(1/2)Σ_{p>2,n>=2}p^(-2ns)/n-R_{>=3}).
+H_β is holomorphic and nonvanishing on Ω_{1/3}; square root on Ω_1 is continued along paths avoiding singularities. Z_β² is single-valued meromorphic on Ω_{1/3}. Since β(1/2)>0 by the alternating real series and ζ(2σ)~1/(2σ-1),
+  Z_β(σ)~β(1/2)H_β(1/2) sqrt(2σ-1)  (σ↓1/2 along the real continuation).
+  D_β=-β'/β + ζ'(2s)/ζ(2s)-H_β'/H_β.
+Residue at 1/2 = -1/2; residue at a nontrivial β zero with Re ρ>=1/2 = -m_β(ρ). An ordinary meromorphic gamma factor cannot remove the fractional ramification; reconstruction of β requires the prime-power correction.
+
+BX10 | CLOSED-ON-PAPER | KGRH_ALGEBRAIC_RESIDUE_AND_FINITE_POWER_CLASSIFICATION | AX01–03,08; BX06
+Let K=Q(ζ_lcm(b,h)). Then φ(N)c_χ∈O_K. At s0∈Ω_0,
+  r(s0)=Res_{s0} D=-Σ_χ Σ_n c_χ μ(n)/n · ord_{ns0}L(·,χ^n) ∈K.
+Only finitely many terms contribute. Integration of -D gives locally Z=(s-s0)^(-r)H, H holomorphic nonzero; monodromy exp(-2πir). Its order equals the denominator of r in lowest terms when r∈Q, and is infinite otherwise.
+On Ω_{1/2} only n=1 contributes, so φ(N)r∈O_K. The following are equivalent:
+  (i) some positive integer power Z^M is single-valued meromorphic on Ω_{1/2};
+  (ii) all residues there are rational;
+  (iii) Z^φ(N) is single-valued meromorphic there.
+(i) forces M r integral. (ii) gives φ(N)r∈O_K∩Q=Z. Loops in the half-plane punctured by discrete poles have integrals of -φ(N)D in 2πiZ by the residue theorem; exponentiating its primitive gives the globally single-valued function, meromorphic at punctures. (iii) implies (i).
+Example α=1/3,L=1: c_χ0=(1+(-1)^(k-1)i√3)/4. At s=1, r=c_χ0; the monodromy modulus is exp((-1)^(k-1)π√3/2)≠1. Thus even a rational parameter can have infinite-order local monodromy.
+
+BX11 | CLOSED-ON-PAPER | !! KGRH_BETA_INFINITE_RAMIFICATION | AX02–03; BX06,08–10
+For χ=χ_4,
+  D_β(s)=log(2)2^(-s)-Σ_{n>=1} μ(n)L'(ns,χ^n)/L(ns,χ^n),
+with L(s,χ^n)=β(s) if n odd and (1-2^(-s))ζ(s) if n even.
+On the positive real axis β and ζ have no zeros (β alternating, ζ via η on 0<s<1 and Euler product on s>1). Thus the positive real poles of D_β are exactly 1/n for n even squarefree, with residue μ(n)/n. Locally
+  Z_β=(s-1/n)^(-μ(n)/n)H_n, monodromy order n.
+For any J>=1, let M_J=lcm(1,...,J). By the logarithmic version of Möbius inversion,
+  Z_β^M_J = H_J ∏_{n<=J} L(ns,χ^n)^(M_J μ(n)/n),
+where H_J is holomorphic nonzero on Ω_{1/(J+1)} (the large-n log series converges normally there). Hence this power is meromorphic on that half-plane. No fixed positive integer power is meromorphic on all Ω_0, because it cannot be divisible by all even squarefree n.
+
+BX12 | CLOSED-ON-PAPER | !! KGRH_RATIONAL_NATURAL_BOUNDARY | AX02–03,08; BX06,10
+For every rational α and k,L>=1, the imaginary axis is a natural boundary even for meromorphic continuation of D_{α,k,L}. This proof is unconditional.
+Proof: fix real t≠0. Choose arbitrarily large rational primes q≡1 (mod h). For the interval I_q=[qt-√q,qt+√q], each character's refined zero-counting formula gives (√q/π)log q+O_N,t(√q) zeros counted with multiplicity. Since Σ c_χ=f(1)=φ(L)>0, the weighted sum over distinct zeros in I_q is nonzero for large q. Reflection ρ↦1-conj(ρ) preserves multiplicities of each individual L(s,χ) in the critical strip (functional equation plus conjugation). Hence some ρ_q with Re ρ_q>=1/2 and Im ρ_q∈I_q has
+  A_q=φ(N)Σ_χ c_χ m_χ(ρ_q)≠0.
+This is an algebraic integer in K. At every embedding its magnitude is O_N,b,t(log q) by the zero multiplicity bound. Therefore 0<|Norm(A_q)|=O((log q)^[K:Q])<q for large q. No prime ideal above q divides A_q.
+Set s_q=ρ_q/q. Since χ^q=χ, the n=q term contributes A_q/q to φ(N)r(s_q). Every other contributing index n has q∤n: n>=2q gives Re(ns_q)>=1 and Im(ns_q)≠0, where there are no zeros or poles. All other terms are integral at every prime ideal ℘|q. Thus
+  φ(N)r(s_q)=A_q/q+B_q, B_q integral at ℘;
+  v_℘(φ(N)r(s_q))=-v_℘(q)<0.
+Hence s_q is a genuine pole, and s_q→it. Every nonzero point of the imaginary axis is an accumulation point of poles, and so is 0 by taking such points approaching 0. A meromorphic continuation across any boundary point is impossible.
+For a single character prime receiver the same proof applies with the sole coefficient c_χ=1 (use q≡1 modulo the character order); for beta it applies with the finite entire prime-2 term. In that case v_q(r(s_q))=-1, giving unbounded ramification orders near every boundary point.
+For any integer M>0, meromorphic continuation of Z^M across the axis would imply continuation of D=-(Z^M)'/(M Z^M), contradiction. Multiplying by any nonzero meromorphic correction defined across the axis cannot cure this obstruction. Nonmeromorphic/multivalued prime-power reconstruction is not ruled out; it is exactly how the full L-function is recovered.
+
+BX13 | CLOSED-ON-PAPER | KGRH_RATIONAL_GAMMA_COMPLETION | AX03,08; BX06
+For χ mod N let χ* be its primitive inducing character, q_χ conductor, ε_χ=(1-χ(-1))/2. Define
+  Γ_f(s)=∏_χ [(q_χ/π)^((s+ε_χ)/2) Γ((s+ε_χ)/2)]^c_χ.
+If C_±=Σ_{χ(-1)=±1}c_χ, Fourier inversion gives C_±=(f(1)±f(-1))/2. For L>=3, f(-1)=0, so C_+=C_-=φ(L)/2. Duplication gives
+  Γ_f(s)=A_f(s)[2^(1-s)√π Γ(s)]^(φ(L)/2),
+where A_f=exp((1/2)Σ c_χ(s+ε_χ)log(q_χ/π)) is nonvanishing. The gamma-power part is independent of α,k (the conductor factor need not be).
+Let E_f(s) be the finite prime contribution to F (without log p), R_f(s)=Σ_χ c_χ Σ_{p∤N,n>=2}χ(p)^n/(n p^(ns)), B_χ(s)=∏_{p|N,p∤q_χ}(1-χ*(p)p^(-s)). Then initially on Ω_1,
+  Λ_f=Γ_f Z exp(R_f-E_f)∏ B_χ^(-c_χ)=∏ Λ(s,χ*)^c_χ.
+This is an equality with consistent logarithm branches, not necessarily a single-valued entire completion when c_χ are complex/nonintegral.
+The uncorrected Mellin identity valid for arbitrary real α is
+  π^(-s/2)Γ(s/2)F(s)=∫_0^∞ [φ(L)Σ e(αQ_k(p))exp(-πp²t)]t^(s/2-1)dt
+on Ω_1. It alone does not provide theta inversion or a canonical functional equation.
+
+BX14 | CLOSED-ON-PAPER | !! KGRH_RECIPROCAL_FUNCTIONAL_EQUATION | AX02–03; BX13
+Let f^∨(r)=f(r^(-1)). Then c^∨_χ=c_conj(χ). The single-valued meromorphic completed logarithmic derivative W_f=Σ c_χ Λ'/Λ(s,χ*) satisfies
+  W_f(s)=-W_{f^∨}(1-s).
+This follows by logarithmically differentiating each primitive functional equation; root numbers disappear.
+Moreover W_f(s)=-W_f(1-s) ⇔ f=f^∨. Necessity: the equation forces W_f=W_{f^∨}; gamma components cancel since conjugate characters have the same conductor/parity. Uniqueness of the remaining Dirichlet series gives f(p)=f^∨(p) for p∤N; Dirichlet's theorem gives equality on each unit class. Sufficiency is immediate. If self-dual, the Laurent expansion at 1/2 has only odd powers (at most a simple pole), so W_f(1/2)=0 whenever regular.
+
+BX15 | CLOSED-ON-PAPER | !! KGRH_SELF_DUAL_DENOMINATOR_CLASSIFICATION | AX02; BX14
+For reduced a/b, self-duality is equivalent to b|(r-1)(r^(6k-1)+1) for every unit r≡1 mod L, since Q_k(r)-Q_k(r^-1)=r^(-3k)(r-1)(r^(6k-1)+1) mod b.
+Define C(L)=2^max(3,v2(L)+1) · 3^max(1,v3(L)) · ∏_{p>=5}p^v_p(L).
+  f=f^∨ ⇔ b|C(L).
+Proof via CRT and minimum valuations: for odd r, v2(r^odd+1)=v2(r+1), so min v2((r-1)(r+1)) under r≡1 mod L is max(3,v2(L)+1). At odd p|L, r≡1 mod p so second factor is a unit; min valuation v_p(L). At 3∤L all units are ±1 mod 3, min 1 (choose r≡1 mod 3 but not mod 9). At p>=5 not dividing L, choose a primitive root g; g and g² are nonidentity and cannot both have odd power equal to -1. Thus some admissible r gives valuation zero. CRT combines local choices and sufficiency follows from the same minima. For L=1 the criterion is b|24, independent of k.
+
+BX16 | CLOSED-ON-PAPER | !! KGRH_MULTIPLICATIVE_DENOMINATOR_CLASSIFICATION | AX02,05; BX15
+Let H=ker((Z/NZ)^×→(Z/LZ)^×), ψ(r)=e(aQ_k(r)/b) on H, d=3k-1. The defect is
+  Δ(x,y)=Q_k(xy)-Q_k(x)-Q_k(y)
+        =(x^(d+1)-1)(y^(d+1)-1)-(x^d-1)(y^d-1).
+For x=1+t,y=1+u, the terms of total degree<=3 are
+  Δ=(6k-1)tu + d(3d+1)/2 · tu(t+u),
+and every higher term is divisible by tu and has total degree>=4.
+At odd p|L, ℓ=v_p(L)>=1, the minimum valuation is 2ℓ+min(ℓ,v_p(6k-1)). Lower bound follows by expansion. If v_p(6k-1)<ℓ, choose t,u of valuation ℓ, so the first term dominates. If v_p(6k-1)>=ℓ, cubic coefficient ≡1/8 mod p; choose t=p^ℓT,u=p^ℓU with T,U units so the combined normalized leading coefficient is nonzero. Such a choice exists: p|6k-1 implies p>=5, so varying U among nonzero residues avoids the at most one forbidden value. Higher terms have valuation at least 4ℓ. At p=2, all units are odd and 6k-1 odd, giving min 2max(1,v2(L)) with t,u of this base valuation. At odd p∤L, a putative additive homomorphism from (Z/p^vZ)^× to Z/p^vZ has image divisible by p (group order p^(v-1)(p-1)), while Q_k(2)≠0 mod p. CRT permits independent local tests.
+Therefore, with M_k(L)=2^(2max(1,v2(L))) ∏_{p|L,p odd}p^(2v_p(L)+min(v_p(L),v_p(6k-1))),
+  ψ is a character of H ⇔ b|M_k(L).
+Also ψ principal ⇔ b|lcm(2,L), since gcd of the Q values with b is gcd(b,lcm(2,L)) by the minimum valuations of r-1 on the local units. Thus in the character sector ord(ψ)=b/gcd(b,lcm(2,L)).
+  gcd(M_k(L),C(L))=2 lcm(2,L).
+So multiplicative and self-dual ⇔ b|2lcm(2,L) ⇔ character order at most 2.
+
+BX17 | CLOSED-ON-PAPER | !! KGRH_HECKE_RH_EQUIVALENCE | AX02–03,05; BX16
+If ψ is a character of H, let X_ψ={χ mod N: χ|H=ψ}. Characters extend on finite abelian groups; |X_ψ|=φ(L), and orthogonality on the quotient gives f=Σ_{χ∈X_ψ}χ, so c_χ∈{0,1}. Therefore
+  Z=H_*(s)∏_{χ∈X_ψ} L(s,χ*)
+with H_* holomorphic zero-free on Ω_{1/2} (finite Euler factors and higher prime powers). By abelian Artin induction for E=Q(ζ_N), F=Q(ζ_L), this product is the Hecke/Artin L_F(s,ψ) of the character of Gal(E/F). If ψ is nonprincipal, every extension χ is nonprincipal. Consequently
+  K(a/b,k,L)⇔RH(L_F(s,ψ))⇔AND_{χ∈X_ψ}RH(L(s,χ*)).
+For principal ψ one must remove the pole at 1. For L=1, multiplicative denominators are divisors of 4 and the only nonprincipal weight on odd primes is χ_4 (phases 1/4 and 3/4 agree).
+
+PART III — EXPONENTIAL AND COMPLEX-POWER DEFORMATION
+====================================================
+
+BX18 | CLOSED-ON-PAPER | KGRH_EXPONENTIAL_POWER_DEFORMATION | AX01–03; BX02,04,06,12
+Replace Q_k(p) by Q_exp(p)=p^p-1. This is integer-valued and strictly increasing. All fixed-generator orthogonality, metric convergence, and the same arithmetic/Bergman kernel follow as in BX02,04, with no degree index. If α=a/b is rational, take N=lcm(b,λ_Carm(b),L). For p,q coprime to N and congruent modulo N, p≡q mod b and p≡q mod λ_Carm(b); hence p^p≡q^q mod b. The weight is a function on the finite unit group, with f(1)=φ(L). BX06 and BX12 apply: the logarithmic derivative is meromorphic on Ω_0 with natural boundary iR. Choosing L=b untwists all primes and proves the rational obstruction as in BX03.
+
+BX19 | CLOSED-ON-PAPER | !! KGRH_COMPLEX_POWER_RIESZ_IDENTITY | AX01–02; BX02
+Let Q_τ(p)=p^(1+iτ)-1, τ∈R, using the real logarithm. Its real and imaginary parts are p cos(τ log p)-1 and p sin(τ log p).
+CORRECTION: directly using e(αQ_τ(p)) for real α with ατ≠0 does not yield a convergent Dirichlet series on any right half-plane. There are arbitrarily large prime intervals on which α sin(τ log p) is bounded above by a negative constant; these intervals have endpoints in a fixed ratio >1, so PNT_AP gives primes there. The coefficient modulus grows exponentially in p, and terms do not tend to zero.
+Use instead the real phase e(<U,Q_τ(p)>), U=(u,v)∈R², with Q_τ identified with its real vector. Reverse triangle inequality gives |Q_τ(p)-Q_τ(q)|>=|p-q| uniformly in τ. Gaussian probability dγ(U)=exp(-π|U|²)dU yields the Gram matrix
+  ∫ e(<U,Q_τ(p)-Q_τ(q)>)dγ(U)=exp(-π|Q_τ(p)-Q_τ(q)|²).
+The diagonal is 1 and off-diagonal row sums are <=C=2Σ_{j>=1}exp(-πj²)<1. Schur's bound proves, for finite (a_p),
+  (1-C)Σ|a_p|² <= ∫|Σ a_p e(<U,Q_τ(p)>)|² dγ <= (1+C)Σ|a_p|².
+Thus the phase family is a uniformly bounded Riesz sequence. The L² convergence threshold is exactly Re s>1/2; the dyadic proof of BX02 using the upper bound proves a.e. U holomorphic zero-free continuation for every L simultaneously, for each fixed τ. No assertion of one common full-measure U set for all uncountably many τ is made.
+A separate scale deformation is Z_rot(s)=Z((1+iτ)s), giving the transformed domain Re s-τ Im s>1/2 and boundary Re s-τ Im s=1/2. This is a coordinate transformation, not a new zero theorem.
+
+BX20 | CLOSED-ON-PAPER | !! SPIRAL_TRANSCENDENTAL_PROJECTION | AX04
+For positive real algebraic x≠1 and nonzero real algebraic τ, put z_x=x^(iτ), R=x cos(τ log x), I=x sin(τ log x). Gelfond–Schneider makes z_x transcendental. If a,b are real algebraic, not both zero, and c=aR+bI were algebraic, then
+  (a-ib)z_x²-(2c/x)z_x+(a+ib)=0,
+contradiction. Thus every nontrivial algebraic real linear projection aR+bI is transcendental, and 1,R,I are linearly independent over A. But R²+I²=x², so trdeg_Q Q(R,I)=1. In particular R and I are not algebraically independent.
+The real projection of positive algebraic inputs x≠1 is a countable dense subset of transcendental reals: x cos(τ log x) is continuous and surjective onto R (unbounded positive and negative values on subsequences as x→∞); algebraic x≠1 are dense; an image of this countable set is dense and hence countably infinite. The unrestricted real-input projection is all R, not a transcendental-only set.
+Prime specialization Q_spiral(p)=p cos(log p)-1 is transcendental for every prime p. This arithmetic transcendence alone gives no quantitative scalar-frequency separation or pointwise KGRH; see WX03.
+
+PART IV — TRANSCENDENTAL SUCCESSOR, FIELD TOWERS, ADELES
+=======================================================
+
+BX21 | CLOSED-ON-PAPER | !! TRANSCENDENTAL_SUCCESSOR_SEPARATION | AX04,06
+Fix a positive algebraic a≠1, θ=log a, t=tan θ. For the main encoding take a=2. Define on RP¹
+  S_t(x)=(x+t)/(1-tx), C(x)=(1+ix)/(1-ix),
+with the usual projective conventions at poles and C(∞)=-1. Then C(S_t x)=a^(2i)C(x) and S_t^n(x)=(x+tan(nθ))/(1-x tan(nθ)). Gelfond–Schneider proves a^(2in) transcendental for n≠0, so tan(nθ) is finite and transcendental, and θ/π irrational.
+If x,y∈A∪{∞} and y=S_t^n(x), then C(y)/C(x) is nonzero algebraic, contradicting a^(2in) transcendental for n≠0. Hence S_t^n(A∪{∞}) consists entirely of finite transcendental reals. The layers T_n=S_t^n(A∪{∞}) are countable, dense in RP¹ and pairwise disjoint for distinct n: a common point would imply an algebraic-to-algebraic shift by n-m≠0.
+Integer encoding T(n)=tan((n+1/2)log 2) is finite and transcendental because C(T(n))=2^(i(2n+1)) is transcendental. It is injective by irrational rotation, dense in R, and T(n+1)=S_t(T(n)). Thus T is a bijection Z→its countable dense transcendental image, NOT a bijection with all transcendental reals. T(n)∈Q(T(0))\Q since tangent multiple maps are rational over Q; Q(T(0))∩Qbar=Q by the rational function field property.
+Optional recoverable encoding J(n)=n+(1/4)cos((2n+1)log2), transcendental by BX20 applied to x=2^(2n+1); |J(n)-n|<=1/4, inverse floor(J(n)+1/2).
+
+BX22 | CLOSED-ON-PAPER | TRANSCENDENTAL_SUCCESSOR_DYNAMICS_AND_PRIME_GROUP | AX02,04,06; BX21
+The invariant probability measure is dμ_C(x)=dx/[π(1+x²)], the pullback of Haar measure by C. Equivalently S_t'(x)/(1+S_t(x)²)=1/(1+x²). Irrational rotation is uniquely ergodic, so for every continuous f on RP¹ and every starting point, Cesàro orbit averages converge to ∫f dμ_C.
+Koopman U f=f∘S_t has ON basis C(x)^m, eigenvalues a^(2im), m∈Z. Spectrum is the whole unit circle (closure of these eigenvalues); all eigenvalues except 1 are transcendental.
+For positive algebraic b,c, S_{tan(log b)}∘S_{tan(log c)}=S_{tan(log(bc))}. The map b↦S_{tan(log b)} is faithful, by GS and the Cayley coordinate, so this group is isomorphic to (A_{>0},×). On positive rationals it is isomorphic to ⊕_{p prime}Z by unique factorization. Equivalently τ(bc)=τ(b)⊕τ(c), τ(b)=tan(log b), x⊕y=(x+y)/(1-xy), with projective interpretation.
+For each integer m,
+  φ(L)Σ_{p≡1(L)} log(p) C(S_{tan(log p)}(0))^m p^(-s)=D_{0,k,L}(s-2im).
+After subtracting 1/(s-1-2im), this is holomorphic on Ω_{1/2} under CX01 (GRH_L), by BX07. This is a translated ordinary Dirichlet sector, not a proof of odd-zeta KGRH.
+
+BX23 | CLOSED-ON-PAPER | !! TRANSCENDENTAL_FIELD_DEGREE_DIVISOR_LATTICE | AX04–05; BX21
+Take a=2, θ=log2, z=2^(2i), t=tan θ, A=Qbar∩R. For positive n,
+  R_n(X)=((1+iX)^n-(1-iX)^n)/(i[(1+iX)^n+(1-iX)^n])∈Q(X),
+  C(R_n(X))=C(X)^n, R_m∘R_n=R_mn, deg R_n=n.
+In particular R_n(t)=tan(nθ), and R_n∘S_t=S_{R_n(t)}∘R_n on RP¹.
+Let K_n=A(tan(nθ)), E_n=A(tan(θ/n)). Complexification gives
+  K_n(i)=Qbar(z^n), E_n(i)=Qbar(z^(1/n)),
+with the coherent branches z^r=exp(2irθ) for r∈Q. Since z is transcendental, standard rational function degrees and cyclic root-of-unity actions give
+  [K_1:K_n]=n; Gal(K_1/K_n)≅Z/nZ; Gal(E_n/K_1)≅Z/nZ.
+These descend to the real fields since the rotations commute with complex conjugation (conjugation sends z^r to z^(-r) and algebraic constants to their conjugates). Their explicit actions on tangent generators use angle addition by jπ/n, with algebraic sine and cosine coefficients. Degrees are unchanged upon adjoining i because the real fields have quadratic complexification.
+Galois correspondence in the common rational field gives
+  K_m⊂K_n iff n|m; K_m∩K_n=K_lcm(m,n); K_m K_n=K_gcd(m,n).
+For the intersection, the subgroup generated by μ_m,μ_n is μ_lcm; for compositum, their intersection is μ_gcd. Thus integer primality is equivalent to K_1/K_n having no proper intermediate field (n>=2). The map n↦K_n is an order isomorphism from divisibility to reverse field inclusion. ∩_n K_n=A, since a nonconstant rational function in z has finite degree and cannot lie in Qbar(z^n) for arbitrarily large n.
+The substitution endomorphism Φ_n(f(t))=f(R_n(t)) has image K_n, index n and Φ_mΦ_n=Φ_mn.
+CORRECTION: the original T(n)↦T(n+1) is NOT one field endomorphism on the entire sequence. Indeed T(1)=R_3(T(0)), T(2)=R_5(T(0)); any unital field map implementing the shift would send T(1) to R_3(T(1))=R_9(T(0))=T(4), contradicting injectivity. This does not preclude the modified automorphic encoding in BX25.
+
+BX24 | CLOSED-ON-PAPER | !! TRANSCENDENTAL_SUCCESSOR_PROFINITE_ADELIC_AUTOMORPHISM | AX04–06; BX23
+The directed union E_∞=∪_n E_n (directed by lcm) has E_∞(i)=Qbar(z^r:r∈Q), a rational-exponent function field. Compatible cyclic Galois groups give
+  Gal(E_∞/K_1)=lim← Z/nZ=Zhat=∏_p Z_p.
+For u∈Zhat, σ_u(z^(m/n))=exp(2πi m(u mod n)/n) z^(m/n). For a∈Q^× let Φ_a(z^r)=z^(ar). These descend to real-field automorphisms, with Φ_aΦ_b=Φ_ab. For integers n>=1,
+  Φ_n^(-1) σ_u Φ_n=σ_(nu), Gal(E_∞/E_n)=nZhat, [Zhat:nZhat]=n.
+Localizing gives ∪_n (1/n)Zhat=A_f (finite adeles), hence
+  ∪_n Gal(E_∞/K_n)≅(A_f,+), Φ_a^(-1)σ_uΦ_a=σ_(au),
+where the extended σ_(u/n) is obtained by conjugating σ_u by Φ_n. Compatibility follows from the integer conjugation law. Prime-local towers E_{p^∞}=∪_r E_{p^r} have Galois group Z_p; distinct prime-local towers intersect in K_1; their compositum is E_∞ by the finite Galois correspondence.
+Supernatural field lattice: for N=∏p^e_p with e_p∈N_0∪{∞}, E_N=∪_{n|N}E_n corresponds to H_N=∏p p^e_p Z_p (p^∞ Z_p={0}). Every closed subgroup of Zhat is of this form: it is stable under scalar multiplication by Zhat by density of Z, so its p-components are closed ideals, and all their products lie in the subgroup by closedness and finite-coordinate approximation. Consequently E_N∩E_M=E_gcd, E_N E_M=E_lcm, and Gal(E_N/K_1)=∏p Z_p/p^e_p Z_p. All procyclic profinite groups are realized this way.
+Full automorphism classification: set F=E_∞(i), U_alg={c∈Qbar: |c|=1}. The intrinsic infinitely divisible multiplicative group is
+  ∩_{n>=1}(F^×)^n={c z^r:c∈Qbar^×,r∈Q}.
+Proof: write f as a rational function of w=z^(1/N). At a finite nonzero point w=b, every further root extension is unramified (the map v↦v^d has nonzero derivative there); if f is an n-th power in any further layer, the valuation at b is divisible by n. Infinite divisibility forces all such valuations zero, so f=cw^m. Conversely every cz^r has every root in F. Modulo Qbar^× this group is Q. Every Qbar-automorphism of F therefore maps z^r to χ(r)z^(ar), a∈Q^×, χ∈Hom(Q,Qbar^×). Commutation with conjugation is equivalent to |χ(r)|=1. Conversely such maps are automorphisms by rational function substitution and inversion. Thus
+  Aut_A(E_∞)≅X⋊Q^×, X=Hom(Q,U_alg), action (a·χ)(r)=χ(r/a).
+Here the semidirect coordinates mean σ_χΦ_a. The finite adele subgroup corresponds to characters taking only root-of-unity values.
+Evaluation at 1 gives exact sequences
+  0→Zhat→X→U_alg→1,
+  0→A_f→X→U_alg/μ_∞→0.
+Surjectivity of evaluation follows from coherent roots in U_alg (choose roots successively along factorial denominators). If χ(1) is a root of unity, some χ(n)=1, and conversely; this identifies the second kernel with the localized Galois group. X is a torsion-free divisible group, since dividing a character by n is precomposition with r↦r/n and finite-image characters of the divisible group Q are trivial. U_alg/μ_∞ is a countably infinite-dimensional Q-vector space: it is countable and divisible, torsion-free, and the ratios of distinct Gaussian primes over distinct split rational primes are independent modulo roots of unity by valuations. Therefore
+  X≅A_f⊕Q^(aleph0) noncanonically as Q-vector spaces.
+Group consequences: G=Aut_A(E_∞) is metabelian, centerless, [G,G]=X, G_ab≅Q^×. Indeed dilation by 2 acts on X by scalar 1/2 so its commutators span X; commuting with all X forces the dilation part to be 1, and commuting with dilation 2 forces the remaining X component zero. A nonidentity finite-order element has order 2, precisely when its dilation part is -1 (the inversion action cancels the two translation components).
+For a single character σ_χ, the fixed field satisfies
+  E_∞^<σ_χ>(i)=Qbar(z^r:r∈ker χ).
+On each layer w=z^(1/n), the map w↦χ(1/n)w has invariant field Qbar(w^d) if the multiplier has order d, and only constants if infinite order (a nonconstant rational invariant would have infinitely many equal values along an infinite orbit). Take the union. In particular χ(1) not a root of unity forces the fixed field A.
+
+BX25 | CLOSED-ON-PAPER | !! TRANSCENDENTAL_AUTOMORPHIC_SUCCESSOR_AND_SOLENOID | AX04–06; BX23–24
+Let φ=arctan(1/2), η=(3+4i)/5=e^(2iφ). η is algebraic and not a root of unity: the roots of unity in Q(i) are μ_4. Define the genuine A-automorphism of K_1 by
+  A_succ(t)=(2t+1)/(2-t).
+Then A_succ^n(t)=tan(θ+nφ), all transcendental because each is a nonconstant rational Möbius map of t with algebraic coefficients. The orbit is dense by irrationality of φ/π. A_succ extends to E_∞ by A_succ(z^r)=e^(2irφ) z^r; the multipliers are coherent algebraic roots. Its nonzero iterates have fixed field A by BX24.
+The rational solenoid Σ_Q=lim←_{m|n} S¹, transition w_n↦w_n^(n/m), has dual Q. Translation by g=(e^(2iφ/n))_n is uniquely ergodic: every nontrivial character r∈Q has χ_r(g)=e^(2irφ)≠1, so its orbit-average geometric sum vanishes; character density gives convergence for every continuous function and every starting point. The Koopman operator has ON character basis indexed by Q, eigenvalues e^(2irφ), spectrum S¹, and L²≅ℓ²(Q). These eigenvalues are algebraic, unlike BX22's eigenvalues, although the distinguished orbit of t is transcendental.
+Gaussian prime automorphisms: for split primes p≡1 mod4 choose π_p with p=π_p conj(π_p), η_p=π_p/conj(π_p). The unit-norm rational Gaussian group is
+  {η∈Q(i):|η|=1}≅μ_4×⊕_{p≡1(4)}Z,
+by Gaussian valuations (inert primes and the ramified prime have zero valuation in an element of norm one, conjugate split valuations are opposite). Its action z↦ηz is by real-field automorphisms. The subgroup generated by η_p is free abelian on the split primes; every nonidentity element has infinite order and fixed field A. This gives the prime-generated automorphism realization used in Part V.
+
+PART V — GAUSSIAN HECKE SPECTRAL FAMILY AND RH ENERGY
+=====================================================
+
+BX26 | CLOSED-ON-PAPER | !! TRANSCENDENTAL_SUCCESSOR_HECKE_THETA_EQUIVALENCE | AX02–03,07–08; BX25
+For every Gaussian nonzero ideal a=(α) define Ψ_m(a)=(α/conj(α))^(2m), m∈Z. This is well-defined because the Gaussian units are μ_4, and is multiplicative. It is a unitary Hecke character of angular frequency 4m. Let
+  L_m(s)=∏_{prime ideals 𝔭}(1-Ψ_m(𝔭)N(𝔭)^(-s))^(-1).
+Conjugating Gaussian ideals shows L_{-m}=L_m and gives real Dirichlet coefficients. For m=0, L_0=ζ_{Q(i)}=ζβ. For m>=1, set u_p=η_p² and
+  D_m(s)=Σ_{p≡1(4)} log(p)(u_p^m+u_p^(-m))p^(-s).
+Then D_m=-L_m'/L_m+H_m, H_m holomorphic on Ω_{1/2}, since inert prime ideals have norm p², higher powers of split primes have norm at least p², and the ramified prime contributes a holomorphic Euler term on Ω_0. Thus RH(L_m)⇔D_m∈O(Ω_{1/2}) by the functional equation and noncancellation of individual zero residues.
+Exact theta completion: define, for m>=1,
+  Θ_m(t)=(1/4)Σ_{a,b∈Z}(a+ib)^(4m) exp(-πt(a²+b²)).
+The harmonic homogeneous polynomial Fourier transform and Poisson summation give Θ_m(t)=t^(-4m-1)Θ_m(1/t), since i^(-4m)=1. Termwise Mellin transform on Ω_1 yields
+  Λ_m(s)=π^(-(s+2m))Γ(s+2m)L_m(s)
+        =∫_0^∞ Θ_m(t)t^(s+2m-1)dt
+        =∫_1^∞ Θ_m(t)[t^(s+2m-1)+t^(2m-s)]dt.
+The last integral is entire by exponential decay at infinity and proves Λ_m(s)=Λ_m(1-s). Its growth is of order at most one: on |s|<=R the integral is bounded by a fixed-m constant times a gamma integral of exponent R+O_m(1), hence log max modulus=O_m(R log(R+2)).
+For Ξ_m(w)=Λ_m(1/2+iw),
+  Ξ_m(w)=2∫_0^∞ exp((2m+1/2)v)Θ_m(e^v)cos(wv)dv.
+The theta series is real by conjugate terms. Thus Ξ_m is even and real on the real axis. RH(L_m)⇔all zeros of Ξ_m are real. This is the classical Hecke RH family, reconstructed by successor automorphisms; no claim that its RH is settled.
+
+BX27 | CLOSED-ON-PAPER | !! TRANSCENDENTAL_SUCCESSOR_SPECTRAL_OBSTRUCTION | AX06–07; BX26
+For X>=5 put A(X)=2Σ_{p<=X,p≡1(4)}log p and
+  μ_X=(1/A(X))Σ_{p<=X,p≡1(4)}log(p)(δ_{u_p}+δ_{conj(u_p)}).
+Then A(X)~X by PNT_AP. The classical Hecke PNT implies μhat_X(m)→δ_m0: for nonzero m the sum over all prime ideals weighted by Ψ_m is o(X), inert prime ideals contribute O(√X), and the ramified contribution is bounded. Trigonometric polynomial density gives weak convergence to Haar.
+For each fixed m≠0 the classical fixed-character RH explicit formula implies μhat_X(m)=O_m(X^(-1/2)log²X); conversely a bound O_{m,ε}(X^(-1/2+ε)) for every ε>0 extends D_m by partial summation to Ω_{1/2}, giving RH(L_m) via BX26. Thus both bounds are equivalent to RH(L_m).
+Let A_X act by convolution with μ_X on L²(S¹), P_0 the projection onto constants. Then A_X(z^m)=μhat_X(m)z^m, so dominated convergence on Fourier coefficients gives strong convergence A_X→P_0, and likewise A_X* A_X→P_0.
+But for every finite X>=5, simultaneous Diophantine approximation gives arbitrarily large m with all u_p^m arbitrarily close to 1. Hence sup_{m≠0}|μhat_X(m)|=1, and ||A_X-P_0||_op=1. This remains true under RH.
+If P_H projects onto modes 0<|m|<=H, then ||(A_X-P_0)P_H||=max_{0<|m|<=H}|μhat_X(m)|. Therefore TSRH is equivalent to X^(1/2-ε)||(A_X-P_0)P_H||→0 for every H and ε>0. For the reverse implication, each fixed mode is bounded by O(X^(-1/2+ε)) and BX26 applies. This is a graded operator convergence law.
+
+BX28 | CLOSED-ON-PAPER | !! TRANSCENDENTAL_SUCCESSOR_SOBOLEV_CRITICALITY | AX01–02,06; BX26
+Exponential smoothing: for X>0 set
+  S(X)=2Σ_{p≡1(4)}log(p)exp(-p/X),
+  μtilde_X=(1/S(X))Σ_{p≡1(4)}log(p)exp(-p/X)(δ_{u_p}+δ_{conj(u_p)}),
+  b_m(X)=μtildehat_X(m).
+Then S(X)~X by PNT_AP and partial summation; S(X)>0. It follows that S(X) is bounded above and below by positive constants times X for X>=1. The Mellin identity on Ω_1 is
+  Γ(s)D_m(s)=∫_0^∞ S(X)b_m(X)X^(-s-1)dX,
+since ∫_0^∞ exp(-p/X)X^(-s-1)dX=p^(-s)Γ(s).
+Let B_r=(I-∂_θ²)^(-r/2), Atilde_X convolution by μtilde_X. The extended nonnegative sum
+  E_r(X)=Σ_{m≠0}|b_m(X)|²/(1+m²)^r
+        =||(Atilde_X-P_0)B_r||_HS²
+is the squared Hilbert–Schmidt norm when finite (for r<0 use the Fourier-domain operator on finite Fourier sums).
+All atoms u_p,conj(u_p) are distinct by Gaussian prime valuations. Wiener's lemma gives
+  lim_{H→∞}(1/(2H+1))Σ_{|m|<=H}|b_m(X)|²
+    = (2/S(X)²) Σ_{p≡1(4)}(log p)²exp(-2p/X)>0.
+Thus E_r(X)<∞ iff r>1/2: sufficiency follows from |b_m|<=1 and summability; necessity follows by partial summation (or positive block averages) from the positive Cesàro limit, including logarithmic divergence at r=1/2. Even the smoothed convolution has ||Atilde_X-P_0||=1: truncate to finitely many atoms of mass arbitrarily close to one and approximate their phases simultaneously. The regularizer is essential.
+
+BX29 | CLOSED-ON-PAPER, CONDITIONAL IMPLICATION | TSRH_UNIFORM_SMOOTHED_EXPLICIT_FORMULA | AX01–02,07–08; BX26,28; CX04 (only corresponding RH(L_m))
+Claim: for all m>=1 and X>=5, assuming RH(L_m),
+  |b_m(X)| <= C X^(-1/2)log(2+m),
+with one absolute C for this Gaussian family. Derivation of the uniformity (not an additional conjecture):
+(i) The completed function Λ_m is entire of order at most one and is symmetric about 1/2 by BX26. Under RH its zeros are ρ=1/2+iγ, including multiplicities. Centered Hadamard factorization pairs γ and -γ, and evenness removes the linear exponential factor. Thus on s=2+it,
+  Re Λ_m'/Λ_m(s)=Σ_ρ (3/2)/((3/2)²+(t-γ)²).
+The real-part sum converges absolutely. By the Euler product |L_m'/L_m(2+it)|<=-ζ_{Q(i)}'/ζ_{Q(i)}(2), uniformly in m. The remaining gamma/log-π term is bounded by C log(2+m+|t|) via the digamma estimate. Positivity gives the uniform local zero count
+  #{ρ: |γ-t|<=1} <= C log(2+m+|t|),
+counted with multiplicity.
+(ii) Subtract the centered Hadamard logarithmic derivative at s=2+it from that at s=1/4+it. The difference is the absolutely convergent sum of 1/(s-ρ)-1/(2+it-ρ); each term is O((1+|t-γ|²)^(-1)). The unit-window bound from (i) sums to O(log(2+m+|t|)), since log(2+m+|t|+j)<=log(2+m+|t|)+log(1+j). Subtracting gamma terms yields
+  |L_m'/L_m(1/4+it)| <= C log(2+m+|t|).
+For horizontal contours one may choose T_j∈[j,j+1] with distance >=c/log(2+m+j) from every zero ordinate (remove the union of short intervals around the O(log(2+m+j)) nearby ordinates). The same difference-of-derivatives formula then bounds L_m'/L_m on 1/4<=Re s<=2 at t=±T_j by O(log²(2+m+T_j)). For fixed m, this is more than sufficient for the horizontal integrals to vanish by Stirling's formula.
+(iii) Mellin inversion for the full smoothed ideal prime-power sum V_m(X) gives
+  V_m(X)=(1/(2πi))∫_{Re s=2} Γ(s)(-L_m'/L_m(s)) X^s ds.
+Shift to Re s=1/4 as above. There are no gamma poles or trivial L zeros in the crossed strip; only nontrivial zeros contribute. Hence
+  V_m(X)=-Σ_ρ Γ(ρ) X^ρ + O(X^(1/4)log(2+m)).
+The integral bound is uniform by (ii) and exponential gamma decay. The sum is absolutely convergent and has magnitude O(√X log(2+m)) by (i), grouping ordinates into unit intervals and using |Γ(1/2+it)|<<exp(-π|t|/2). The possible central zeros are included with multiplicity.
+(iv) The difference between V_m and S(X)b_m(X) consists of inert prime ideals, split prime powers of exponent>=2, and ramified contributions. Their absolute sum is O(√X) uniformly in m: |Ψ_m|=1; the total corresponding log-weight below a norm bound Y is O(√Y) by Chebyshev, using Σ_{j>=2}Y^(1/j)=O(√Y) up to j<=log_2 Y (the j>=3 sum is O(Y^(1/3)log Y)=O(√Y)). The single ramified prime adds O(log(Y+2)). Integration against exp(-Y/X) preserves the O(√X) bound.
+Thus
+  S(X)b_m(X)=-Σ_ρ Γ(ρ)X^ρ+O(√X+X^(1/4)log(2+m)).
+Divide by S(X)≍X. This proves the claimed uniform estimate under RH(L_m), with all dependence on m logarithmic. The argument uses established Hecke analytic theory and classical complex analysis; it is a paper proof, not an independently checked Lean result.
+
+BX30 | CLOSED-ON-PAPER, EQUIVALENCE | !! TRANSCENDENTAL_SUCCESSOR_ENERGY_EQUIVALENCE | AX01,07; BX26,28–29; CX04 is the conjecture being characterized
+Let TSRH=AND_{m>=1}RH(L_m). From BX29, if TSRH holds then for each r>1/2,
+  E_r(X)<=C² X^(-1)Σ_{m≠0}log²(2+|m|)/(1+m²)^r=O_r(X^(-1)).
+Conversely, an O(X^(-1)) energy bound for any fixed r>1/2 gives |b_m(X)|=O_{r,m}(X^(-1/2)) for each m≠0. BX28 then extends Γ(s)D_m(s) holomorphically to Ω_{1/2}: the integrand at infinity is bounded by a constant times X^(-Re s-1/2), and the integral near zero is entire by exponential decay. Gamma has no zeros. BX26 gives RH(L_m). Consequently
+  TSRH ⇔ ∃r>1/2: sup_{X>=5} X E_r(X)<∞
+       ⇔ ∀r>1/2: sup_{X>=5} X E_r(X)<∞.
+This is one scalar, nonnegative energy criterion for the entire Hecke family. It does not settle TSRH.
+
+BX31 | CLOSED-ON-PAPER, EQUIVALENCE | !! TRANSCENDENTAL_SUCCESSOR_DOUBLE_CRITICALITY | AX01,07; BX26,28–30
+For real λ and r>1/2 put I_r(λ)=∫_1^∞ X^(λ-1) E_r(X)dX. Forward implication: TSRH gives I_r(λ)<∞ whenever λ<1 by BX30. Conversely, for a fixed r>1/2, if I_r(λ)<∞ for every λ<1, Cauchy–Schwarz gives
+  ∫_1^∞ |b_m(X)|X^(-σ)dX
+    <= (1+m²)^(r/2) I_r(λ)^(1/2) [∫_1^∞ X^(1-λ-2σ)dX]^(1/2),
+which is finite for 2-2σ<λ<1. Hence BX28 extends D_m to Ω_{1/2} (locally uniform absolute integral bound), proving TSRH. Therefore
+  TSRH ⇔ ∀λ<1: I_r(λ)<∞, for any fixed r>1/2.
+Unconditional critical divergence: suppose I_r(1)<∞. Then all I_r(λ)<∞ for λ<1, so TSRH follows by the equivalence. Choose any nontrivial zero ρ=1/2+iγ of L_1 (existence follows from classical Hecke zero counting, or Hadamard factorization and growth). For δ>0, the Mellin identity and Cauchy–Schwarz now give D_1(ρ+δ)=O(δ^(-1/2)), since ∫_1^∞ X^(-1-2δ)dX=1/(2δ), S(X)≪X, and Γ is finite and nonzero near ρ. But BX26 gives D_1(ρ+δ)=-mult(ρ)/δ+O(1). Contradiction. Thus I_r(1)=∞ for every r>1/2, without assuming RH, and monotonicity yields divergence for λ>=1.
+Extend I_r(λ) to r<=1/2 as the integral of the extended nonnegative Fourier energy. By BX28 E_r(X)=∞ for every X>0. Therefore under TSRH the exact two-parameter threshold is
+  I_r(λ)<∞ ⇔ r>1/2 AND λ<1.
+The Sobolev threshold arises from atomic prime-angle measures; the Mellin energy threshold corresponds to the Hecke zero boundary. This identity is conditional, with an unconditional divergence statement at and beyond both thresholds.
+
+PART V-A — SCALAR SPIRAL: METRIC AND POINTWISE ADVANCE
+=====================================================
+
+BX32 | CLOSED-ON-PAPER | !! KGRH_SCALAR_SPIRAL_METRIC_THEOREM | AX01–02; BX02,19–20
+Fix real τ≠0 and put q_τ(x)=x cos(τ log x)-1. For X>=2 let M_j(X)=#{n∈[X,2X]∩Z : j<=q_τ(n)<j+1}, j∈Z. Then
+  Σ_j M_j(X)^2 ≪_τ X log(2X).
+Proof: q'_τ(x)=cos(τ log x)-τ sin(τ log x) is a sinusoid of log x. There are O_τ(1) zeros in a fixed multiplicative enlargement of [X,2X]. At any such zero x0, |q''_τ(x0)|=|τ|√(1+τ²)/x0. Split [X,2X] into O_τ(1) intervals: neighborhoods of zeros on which |q''_τ|≍_τ 1/X, each split at its turning point, and the remaining intervals on which |q'_τ|≳_τ 1. This follows by choosing a fixed small angular neighborhood of each simple zero of the sinusoid in log x. A neighboring x0 just outside [X,2X] can be included for the estimate. On the regular pieces each unit output bin has O_τ(1) integer preimages. On either side of x0, |q'_τ(x)|≍_τ |x-x0|/X and |q_τ(x)-q_τ(x0)|≍_τ |x-x0|²/X. A unit output bin at distance d>=1 from the turning value has preimage length O_τ(√(X/d)); bins within distance 1 have length O_τ(√X). Thus the number of integer preimages is O_τ(1+√(X/(1+d))). There are O(X) bins altogether because |q_τ(x)|<=2X+1. Squaring, summing over bins using the harmonic series, then using Cauchy–Schwarz across the bounded number of pieces proves the claim.
+With dγ(α)=e^(-πα²)dα, Gaussian Fourier inversion gives the Gram entry exp(-π(q_τ(p)-q_τ(p'))²). Grouping p,p' by their unit output bins j,l bounds its absolute value by w_{j-l}=exp(-π max(|j-l|-1,0)²), with w∈ℓ¹(Z). For any s with σ=Re s, the block sum over X<=p<2X, p≡1 mod L therefore satisfies
+  ∫ |Σ_p e(αq_τ(p))p^(-s)|² dγ(α)
+    ≪_τ X^(-2σ) Σ_{j,l} M_j(X) M_l(X) w_{j-l}
+    ≪_τ X^(1-2σ) log(2X).
+Here for σ<0 an additional harmless constant depending on σ may be used; only σ>1/2 is needed. The last bound is Young's inequality (or Cauchy–Schwarz on each shifted sequence). On a compact K⊂Ω_{1/2}, the holomorphic submean argument of BX02 bounds the expected sup norm of dyadic blocks by C_K,τ 2^(-j(σ0-1/2))√(1+j), for some σ0>1/2. Summation, Tonelli and countable compact exhaustion give local normal convergence of the block series for γ-a.e. α; Gaussian and Lebesgue measure have the same null sets. Countably intersect over L. Hence for each fixed τ≠0, for Lebesgue-a.e. α and every L>=1, F_{α,τ,L}=φ(L)Σ e(αq_τ(p))p^(-s) has holomorphic continuation to Ω_{1/2}, and exp F is zero-free there.
+At real σ<=1/2, the positive Gaussian Gram matrix implies that the L²(γ) norm squared of the real-s partial sums is at least φ(L)²Σ p^(-2σ), which diverges. Thus 1/2 is also the exact real-axis L² convergence threshold. This does not claim a lower Riesz bound on arbitrary complex coefficients or a simultaneous full-measure set for all real τ. This metric result does not close WX03, which specifies α=τ=1.
+
+BX33 | CLOSED-ON-PAPER | !! KGRH_SCALAR_SPIRAL_POINTWISE_PARTIAL_CONTINUATION | AX01–02,09; BX01,32
+Fix α,τ∈R with ατ≠0. For every L>=1, the scalar spiral receiver Z=exp(φ(L)Σ_{p≡1(L)}e(αq_τ(p))p^(-s)) has an unconditional holomorphic zero-free continuation to Ω_{25/26}. This is weaker than Ω_{1/2} (WX03). We derive the quantitative estimate, not assuming any prime cancellation conjecture:
+  sup_{X<=Y<=2X}|Σ_{X<p<=Y,p≡1(L)} log(p)e(αq_τ(p))| ≪_{α,τ} X^(25/26) log^C(2X)
+for an absolute finite C (e.g. C=6). No assertion that this exponent is optimal is made.
+
+(a) Oscillatory sum lemma. Let A=|c|>0, τ≠0 fixed, and g(x)=Re(c x^(1+iτ))+B x, B real. On any subinterval J⊂[M,2M], M>=2, and 0<δ<=1/2,
+  |Σ_{n∈J∩Z} e(g(n))| ≪_τ δ M+1+√(AM)+√(M/(δ A)).
+Indeed g''(x)=Re(c(1+iτ)iτ x^(-1+iτ)), with envelope ≍_τ A/M and sinusoid in log x. Excise intervals where the absolute sinusoid is <δ; on [M,2M] their total length is O_τ(δ M) and number O_τ(1), since zeros are simple. On the complement split into O_τ(1) intervals per dyadic absolute-sinusoid level v with δ≲v<=1. There |g''|≍_τ v A/M. The classical second-derivative estimate for an exponential sum over an interval of length ≤M is O_τ((M+1)√(v A/M)+√(M/(v A))). Summing over levels uses geometric series, giving the displayed bound. The linear term B is unrestricted; all constants are independent of its value and of arg(c).
+
+(b) Vaughan decomposition. Let Λ be von Mangoldt, μ Möbius, 1 the constant arithmetic function and log(n) the arithmetic logarithm. Subscripts <=U, >U denote truncation. For positive U,V,
+  Λ=μ_{<=U}*log + Λ_{<=V} - μ_{<=U}*1*Λ_{<=V} + μ_{>U}*1*Λ_{>V}.
+This is immediate from log=1*Λ and μ*1=δ_1. Choose U=V=X^(3/13) (truncations to integer indices are implicit). In sums X<n<=Y<=2X the Λ_{<=V} term is absent. Work uniformly in β∈R with phase f(x)=α x cos(τ log x)+β x; the constant -α in αq_τ is a harmless unit multiplier.
+
+(c) Type I. In the first and third convolution terms, after grouping, the outer index d<=UV=X^(6/13) has coefficient bounded by log(2X) (third term: Σ_{v|d}Λ(v)=log d), and the inner sum is over X<dn<=Y, with weight either 1 or log n. For fixed d, apply (a) to n∈[X/d,2X/d] with c=α d^(1+iτ), B=βd, M=X/d, A=|α|d. Uniformly for every inner subinterval the bound is
+  ≪_{α,τ} δ X/d+1+√X+√(X/δ)/d.
+Partial summation handles log n with an additional O(log(2X)) factor. Taking δ=X^(-1/13) (and enlarging constants for bounded X), the sum over d<=X^(6/13) is
+  ≪_{α,τ} log^C(2X) [δ X+X^(6/13)+X^(1/2+6/13)+√(X/δ)]
+  ≪_{α,τ} X^(25/26)log^C(2X).
+
+(d) Type II. Write the last convolution as Σ_{dn} a_d b_n with d>U, n>V, a_d=μ(d), b_n=Σ_{v|n,v>V}Λ(v), so |a_d|<=1, |b_n|<=log(2X) for terms used. Split d,n into dyadic intervals [M,2M], [N,2N] (integer endpoints assigned once); keep X<dn<=Y. In any nonempty block MN≍X and M,N≳X^(3/13). Define S=Σ_d a_d Σ_n b_n 1_{X<dn<=Y}e(f(dn)), with truncations of d and n also imposed. Apply Cauchy–Schwarz over d and the elementary finite van der Corput differencing inequality in the n variable with integer 1<=H<=N (extend the inner summands by zero). After summing the inequality over d, then using the triangle inequality after swapping the d and n sums, one obtains
+  |S|² ≪ (MN)² log²(2X) [1/H+(1/H)Σ_{1<=h<H} sup_n |T_{n,h}|/M],
+where T_{n,h}=Σ_d e(f(d(n+h))-f(dn)), and d ranges over the intersection of its dyadic interval, d>U, X<dn<=Y and X<d(n+h)<=Y. This is a single interval (possibly empty). To see the factors explicitly, Cauchy contributes M, the differencing prefactor is O(N/H), the diagonal sum is O(MN log²(2X)), and each h off-diagonal sum is bounded by O(N log²(2X) sup_n|T_{n,h}|). Restrictions n,n+h>V and both in the dyadic interval are included in the sup.
+For h>=1 the coefficient in the phase of T is c=α[(n+h)^(1+iτ)-n^(1+iτ)], and its linear term is β h d. By the reverse triangle inequality and integration of the derivative (1+iτ)x^(iτ),
+  |α| h <= |c| <= |α|√(1+τ²)h.
+Apply (a) to d, giving
+  |T_{n,h}|/M ≪_{α,τ} δ+1/M+√(h/M)+1/√(δ h M).
+Choose H=floor(X^(1/13)) and δ=X^(-1/13); for sufficiently large X, 1<=H<=N. As M≳X^(3/13), each displayed term is O(X^(-1/13)) for 1<=h<H, and 1/H≪X^(-1/13). It follows that
+  |S| ≪_{α,τ} X^(1-1/26)log(2X).
+Summing the O(log²(2X)) dyadic pairs preserves X^(25/26) with a logarithmic factor. All estimates are uniform in Y and β.
+
+(e) Remove prime powers and impose the progression. The contribution of nonprime prime powers to Λ in (X,2X] is O(√X log²(2X)), even by the trivial counting estimate, and hence is absorbed. The identity 1_{n≡1 mod L}=L^(-1)Σ_{j=0}^{L-1}e(j(n-1)/L) reduces the progression to the uniform β estimate. Thus the claimed prime bound follows (indeed C=6 suffices for the displayed crude logarithmic losses).
+
+(f) Holomorphic continuation. Dyadic summation yields the same O_{α,τ}(Y^(25/26)log^C(2Y)) bound for the cumulative log-weighted prime sum up to Y. Partial summation, or the integral s∫_1^∞ A(y)y^(-s-1)dy with A(y) the cumulative weighted sum, extends D_{α,τ,L}=φ(L)Σ log(p)e(αq_τ(p))p^(-s) to Ω_{25/26}, locally normally. The half-plane is simply connected, so integrate -D, matching the original F on Ω_1, and exponentiate. This proves zero-free continuation, including for α=τ=1 and every L. For the full KGRH half-plane the missing saving is from exponent 25/26 to a square-root exponent; holomorphic continuation to Ω_{1/2} could also be proved by other methods without such a prime-sum bound. No claim that this classical method reaches the full critical domain.
+
+PART V-B — IRRATIONAL PHASES AND FINITE-SPECTRAL COMPLETION OBSTRUCTION
+========================================================================
+
+BX34 | CLOSED-ON-PAPER, EQUIVALENCE | !! KGRH_IRRATIONAL_PHASE_EQUIVALENCE | AX01–02,10; BX01,03
+For k,L>=1 define A_{α,k,L}(X)=φ(L)/X Σ_{p<=X,p≡1(L)} log(p)e(αQ_k(p)). If α is irrational, AX10 applies to αQ_k(x)+jx/L for each integer 0<=j<L: its highest coefficient is irrational since deg Q_k=3k>=3. The finite additive-character progression indicator, followed by partial summation and the prime number theorem, gives Σ_{p<=X,p≡1(L)} log(p)e(αQ_k(p))=o(X). More explicitly, a prime exponential sum o(π(X))=o(X/log X) implies its log-weighted sum is o(X) by summation by parts. No rate uniform in α is asserted.
+If α=a/b is rational, taking L=b makes the phase identically 1 and PNT_AP gives A_{a/b,k,b}(X)→1. Thus for each fixed k>=1,
+  α irrational ⇔ ∀L>=1: A_{α,k,L}(X)→0.
+For the Abelian version write B(x)=φ(L)Σ_{p<=x,p≡1(L)}log(p)e(αQ_k(p)). For real σ>1, D(σ)=σ∫_1^∞B(x)x^(-σ-1)dx. If B(x)=o(x), split the integral at a fixed Y beyond which |B(x)|<=ε x; multiplying by σ-1 gives a limsup at most ε, and then let ε→0. For a rational α and L=b, B(x)~x and the analogous integral gives limit 1. Hence
+  α irrational ⇔ ∀L>=1: lim_{σ↓1}(σ-1)D_{α,k,L}(σ)=0.
+The vanishing residue limit is not sufficient for holomorphic continuation through 1 or to Ω_{1/2}; e.g. it allows weaker singular behavior. This equivalence does not prove irrationality of any unknown odd zeta value.
+
+BX35 | CLOSED-ON-PAPER, EQUIVALENCE | !! KGRH_JOINT_TORUS_EQUIVALENCE | AX02,06,10; BX34
+Take distinct k_1,...,k_d>=1 and arbitrary real α_1,...,α_d. Put U(p)=(e(α_jQ_{k_j}(p)))_{j=1}^d. For every fixed L>=1 the measures
+  ν_{X,L}=φ(L)/X Σ_{p<=X,p≡1(L)} log(p) δ_{U(p)}
+are positive finite measures with total mass tending to 1. If all α_j are irrational, every nonzero integer vector h gives P_h(x)=Σ_j h_j α_j Q_{k_j}(x) with irrational leading coefficient, since the degrees 3k_j are distinct. As in BX34, AX10 implies that the h-th Fourier integral of ν_{X,L} tends to zero. Density of trigonometric polynomials in continuous functions gives weak convergence to Haar measure on T^d. Conversely, if α_j=a/b is rational, the j-th coordinate lies among b-th roots of unity, so the Fourier integral at h=b e_j equals the total mass and tends to 1, not 0. Hence for each fixed L the joint Haar limit holds iff all α_j are irrational.
+For an infinite sequence α_k, k>=1, the analogous measures on T^N converge weakly to product Haar iff every α_k is irrational: necessity follows by coordinate projection, sufficiency by the finite-coordinate result and uniform density of continuous cylinder functions on the compact product (Stone–Weierstrass). Specializing α_k=ζ(2k+1) yields an exact universal odd-zeta irrationality equivalence. This is qualitative, not a simultaneous quantitative estimate or an assertion of KGRH.
+
+BX36 | CLOSED-ON-PAPER, EQUIVALENCE | !! KGRH_FINITE_DIRICHLET_SPECTRAL_OBSTRUCTION | AX01–03,10; BX06,13,34
+Fix k,L and define a(p)=e(αQ_k(p)) on p≡1(L). Use the prime seminorm ||f||_X²=φ(L)/X Σ_{p<=X,p≡1(L)} log(p)|f(p)|². If α is irrational, for each fixed Dirichlet character χ (any modulus) and each real t,
+  φ(L)/X Σ_{p<=X,p≡1(L)} log(p)a(p) conjugate(χ(p)) p^(it) →0.
+Proof: without p^(it), partition into residue classes modulo the lcm of L and the character modulus. Each periodic weight is a finite additive Fourier sum, so AX10 and the same log-weighted partial summation as BX34 give cumulative sum B(x)=o(x). With the factor p^(it), partial summation gives B(X)X^(it)-it∫_1^X B(y)y^(it-1)dy=o(X) for fixed t. This also holds uniformly for t in a fixed compact interval, since |p^(it)|=1 and |t| is bounded.
+For any finite combination f(p)=Σ_{j=1}^J d_j χ_j(p)p^(-it_j), with d_j∈C and t_j∈R, the mixed inner product tends to zero. Since ||a||_X²→1 by PNT_AP,
+  liminf_{X→∞} ||a-f||_X² = 1+liminf_{X→∞} ||f||_X² >=1.
+The infimum over these finite combinations is exactly 1, as f=0 is allowed. In particular no exact agreement, even outside a finite prime set, is possible. This is an orthogonality statement for all fixed unitary Dirichlet spectral modes, not a uniform assertion for modes depending on X.
+Define the finite unitary Dirichlet reconstruction class precisely: on Ω_1 a receiver is of the form
+  Z_{α,k,L}(s)=exp(R(s)) Π_{j=1}^J L(s+it_j,χ_j)^{c_j},
+with t_j∈R, c_j∈C, branches normalized by Euler logarithms tending to zero at real +∞, and R an absolutely convergent Dirichlet series on Ω_1 supported at prime powers p^m with m>=2 and at finitely many exceptional primes (including their powers). The same class is obtained by allowing an additional constant in R and consistent logarithm branches; constants do not affect first-prime coefficients. This class preserves the first-prime coefficients away from finitely many primes and includes the rational-sector reconstruction of BX13. Compare logarithms, or their derivatives, on Ω_1. Uniqueness of Dirichlet series implies for p≡1(L) outside that finite set
+  φ(L)a(p)=Σ_j c_j χ_j(p)p^(-it_j).
+The lower bound just proved, applied to f/φ(L), rules this out for irrational α. Conversely if α is rational, BX06 and BX13 supply a finite character decomposition and the prime-power and finite-prime corrections; take all t_j=0. Thus for every k,L,
+  Z_{α,k,L} admits finite unitary Dirichlet reconstruction ⇔ α∈Q.
+No CX used. This closes the obstruction for this specified correction class only; WX02 stays open for more general functional equations or correction mechanisms not constrained to preserve the prime coefficients of a finite unitary Dirichlet spectrum.
+
+BX37 | CLOSED-ON-PAPER, EQUIVALENCE | ! KGRH_RAW_DEGREE_ONE_SELBERG_CLASSIFICATION | AX02,11; BX01,36
+Use the uncorrected full Euler receiver at L=1,
+  E_{α,k,1}(s)=Π_p (1-e(αQ_k(p))p^(-s))^(-1).
+Its Dirichlet coefficients are completely multiplicative and have modulus 1 at every positive integer. If E belongs to the (ordinary) Selberg class with degree exactly one, the established degree-one classification AX11 gives E(s)=L(s+it,χ) for some primitive Dirichlet character χ and real t. Uniqueness of coefficients at primes gives e(αQ_k(p))=χ(p)p^(-it). Because the left side never vanishes, χ has conductor 1 and hence E(s)=ζ(s+it). BX36 excludes irrational α. If α=a/b, choose two distinct primes p,q≡1 mod b. At these primes p^(-it)=q^(-it)=1. If t≠0, both t log(p)/(2π) and t log(q)/(2π) would be nonzero integers, forcing log(p)/log(q) rational, impossible by unique factorization. Therefore t=0 and b|Q_k(p) for every prime p. The gcd of all these Q_k(p) is 2: all values are even, Q_k(2)=2^(3k-1), and Q_k(3)=2·3^(3k-1). Thus b|2. Conversely for b|2 every phase is 1 and E=ζ, of degree one in the Selberg class. Therefore
+  E_{α,k,1}∈Selberg class of degree one ⇔ α∈(1/2)Z,
+with E=ζ in all such cases.
+The proof invokes the classical degree-one classification as an established literature theorem (AX11); no claim to a new proof of that classification. It concerns the raw full Euler receiver, not the original exponential prime receiver nor a corrected Hecke or higher-degree completion. In particular the Dirichlet beta specialization after a finite-prime adjustment is not an exception. More general completions remain outside the scope of this result.
+
+PART VI — SYNTHESIS AND ACTIVE GAPS
+====================================
+Core structural chain (proved identities/equivalences, not conjecture promotion):
+  KGRH graded Fourier kernel
+    → rational-character Möbius continuation and natural boundary
+    → rational gamma/functional-equation classifications
+    → spiral transcendence and projective successor
+    → rational-function divisor-field lattice
+    → cyclic/profinite/finite-adelic Galois tower
+    → automorphic successor and solenoidal spectrum
+    → Gaussian prime automorphisms and Hecke theta completion
+    → TSRH scalar energy equivalence.
+These are related constructions, NOT a logical implication from a metric KGRH theorem to TSRH or odd-zeta irrationality. In particular Gaussian infinite-order Hecke characters are distinct from the finite Dirichlet-character sectors.
+
+Highest-priority identities for eventual formalization (no worker assigned):
+  BX04–05: exact graded positive kernel and Bergman critical scaling.
+  BX07–08: exact classical GRH/beta embeddings.
+  BX12: rational-sector natural boundary via prime-denominator residue noncancellation.
+  BX14–17: reciprocal, multiplicative and Hecke classifications.
+  BX20–24: GS projection, successor separation, divisor lattice and adelic Galois completion.
+  BX25–26: genuine automorphic successor and exact Hecke theta reconstruction.
+  BX28–31: sharp Sobolev threshold and single-energy TSRH equivalence.
+  BX32–33: scalar spiral metric theorem at 1/2 and unconditional pointwise continuation at 25/26.
+  BX34–35: exact irrationality criteria via qualitative prime cancellation and joint torus Haar limits.
+  BX36–37: exact obstruction to finite unitary Dirichlet reconstruction; degree-one raw Selberg-class classification.
+
+Explicit non-implications / scope boundaries:
+  • Full-measure KGRH in α does not prove KGRH for any specified ζ(2k+1).
+  • A dense countable transcendental set is not all real transcendentals; linear independence of spiral projections does not mean algebraic independence.
+  • Prime-receiver natural boundaries are compatible with entire completed L-functions after nonmeromorphic prime-power reconstruction.
+  • Universal Dedekind RH implies finite-order cyclotomic Dirichlet GRH, but no proof of TSRH (nonzero infinity type) has been supplied.
+  • The scalar real spiral projection has not been proved to inherit the two-dimensional Riesz lower bound. BX32 bypasses this for the metric theorem via a logarithmic local energy bound; BX33 proves pointwise continuation on Ω_{25/26}. Neither closes WX03 on Ω_{1/2}.
+  • Labels BX refer to paper derivation, never to Lean passes or final certification.
+
+ACTIVE WX REGISTER (three endpoints selected from the unresolved discussion; not an exhaustive research agenda)
+-------------------------------------------------------------------------------------------------------
+WX01 | OPEN | KGRH_ODD_ZETA_POINTWISE_SPECIALIZATION
+Target: prove canonical KGRH at α=ζ(2k+1) for every k,L>=1, unconditionally or as a theorem from explicitly identified noncircular RH-type inputs. Progress: BX34–35 give exact qualitative irrationality equivalences, including the joint torus formulation. Gap: neither metric genericity, rational GRH decomposition, qualitative prime equidistribution nor spiral transcendence supplies pointwise continuation for these specified α; applying AX10 to an unknown odd zeta value would require its irrationality and would be circular as a proof of it. If reached, BX03 gives odd-zeta irrationality. CX03 itself cannot be used to close its own derivation.
+WX02 | OPEN | KGRH_IRRATIONAL_CORRECTED_COMPLETION
+Target: construct and prove an appropriate functional equation for a precisely specified corrected irrational KGRH receiver, or prove a rigorous obstruction for that specified correction class. Gap: the Mellin gamma factor alone does not give theta inversion; the finite-character construction relies on periodic weights. Progress: BX36 proves a necessary and sufficient rationality criterion for finite unitary Dirichlet reconstruction preserving first-prime coefficients, and BX37 classifies raw degree-one Selberg-class membership. These are closed obstruction subresults; the broader irrational completion or obstruction outside those classes remains open. No universal existence claim has been made. No narrowing of WX02 to a solved subclass is assumed.
+WX03 | OPEN | KGRH_SCALAR_SPIRAL_POINTWISE
+Target: establish, or find an obstruction to, the holomorphic zero-free continuation of the scalar spiral receiver for a specified nonzero arithmetic parameter (working candidate α=1, τ=1, all L), with real phase e(α(p cos(log p)-1)). Progress: BX32 proves scalar metric KGRH at Re s>1/2 for each fixed τ≠0 and almost every α; BX33 proves unconditional pointwise zero-free continuation to Re s>25/26 for ατ≠0, including the working candidate. Gap: neither statement reaches the specified α=τ=1 at Re s>1/2. The candidate parameter is a local research choice, not a change of the macro goal.
+
+CX04 (TSRH) is a named open conjecture characterized by BX30–31; proving it unconditionally is not an additional active WX in this selected dossier. Classical RH/GRH statements are likewise not counted as WX merely because they occur as conjectural antecedents. Literature novelty and formal verification are separate evidence obligations, not mathematical WX counted here.
+
+AUDIT / EXPORT STATUS
+---------------------
+Local TXT created from the supplied discussion. The earlier uniform-in-m smoothed estimate was supplied with a detailed Hadamard/contour proof in BX29. Rational-weight natural-boundary proof, real-field descent, scalar-vs-vector spiral distinctions and original-vs-modified successor distinctions are explicit. No claim is made about independently verified novelty, pinned-provider compliance, project publication, CI work pass, or A-Tierability. Update: BX32–33 added with derivations. Classical van der Corput estimates are explicit AX09 dependencies; the local pointwise bound is not presented as literature novelty. Update: BX34–37 added with derivations. AX10–11 are established classical/literature dependencies, not conjectural admissions; exact source citations and novelty have not been independently checked in this session. No local or remote Lean execution performed.
+
+Remaining WX endpoints: 3

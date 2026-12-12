@@ -1,0 +1,481 @@
+KGRH_WEAK_COFINAL_B-TIER.txt
+===========================
+Mode: B-Tier | Branch: none (no repository branch resolved)
+Parent dossier: KGRH_TRANSCENDENTAL_SUCCESSOR_B-TIER.txt, through BX37.
+Scope: focus the existing odd-zeta KGRH program on the weakest cofinal Abel endpoint sufficient for irrationality, without assuming irrationality. This is a new focused working dossier; the canonical strong KGRH target and the three parent WX endpoints are retained unchanged in the parent dossier. No change of the macro project goal.
+Evidence: paper derivations only. No Lean execution, remote request, repository publication, provider-pin verification, or final certification. External literature verification unavailable in this session. AX dependencies are established mathematical results, not claimed locally formalized.
+
+AX REGISTER
+-----------
+AX01 | Classical complex analysis, absolute and locally normal convergence, partial summation, submean inequality, Hadamard logarithmic-derivative difference for entire functions of order one.
+AX02 | PNT in fixed arithmetic progressions; Chebyshev bound theta(x)=sum_{p<=x} log p << x; CRT, Dirichlet characters, finite Fourier inversion and Parseval.
+AX03 | Primitive Dirichlet L-functions: standard completed functional equation, entire completion of order one after removing the principal poles by s(s-1), nontrivial zero set, nonvanishing on Re s=1. Uniform zero count in a unit height interval: N_chi(T+1)-N_chi(T) << log(C_chi(2+|T|)), including both signs of height, where C_chi is the primitive conductor. This follows from the classical Dirichlet Riemann-von Mangoldt formula with uniform O(log(C_chi(2+|T|))) error. Include zeta at conductor 1. These are literature inputs, not new derivations here.
+AX04 | Artin-Schreier/Weil polynomial exponential sum theorem: for prime q>d, nonzero a mod q, P mod q of degree d, |sum_{r mod q} e(aP(r)/q)| <= (d-1)sqrt(q).
+AX05 | Vinogradov-Hua prime polynomial equidistribution theorem with irrational leading coefficient. Use via parent BX34, whose qualitative irrationality/Abel equivalence is unconditional. No claim that any unknown zeta value meets the theorem's irrationality hypothesis.
+AX06 | Classical Mertens estimates for primes and fixed arithmetic progressions, including sum_{p<=x,p=1 mod L} phi(L)/p=log log x+O_L(1); Chebyshev pi(x)<<x/log x and sum_{p<=x} log(p)/p<<log x. Standard Dirichlet GRH prime-number theorem, conditional on CX01: for every character chi modulo N, sum_{p<=x} chi(p)log(p)=1_{chi principal}x+O(sqrt(x)log^2(Nx)), uniformly in N and chi for x>=2. This standard explicit-formula consequence includes imprimitive characters and the conversion from prime powers to primes. Its uniformity is a stated classical dependency, not an independently literature-checked result here.
+AX07 | Lucas theorem for binomial coefficients modulo a prime; Chebyshev extremal inequality for monic polynomials on [0,1], and Markov polynomial derivative inequality on [0,1]. PNT consequences theta(x)~x and log lcm(1,...,n)=psi(n)~n. These are classical dependencies, not conjectural inputs.
+
+AX08 | Classical binomial polynomial calculus (formal coefficient extraction), Stirling asymptotics, residue theorem and derivatives of pi cot(pi t); exact rational arithmetic and standard integer gcd identities. No new conjectural input.
+
+AX09 | Classical full-rank lattice facts: index and determinant, dual lattice of a congruence kernel, Minkowski successive-minima transference in a norm and its polar, and exact rational lattice reduction as a finite computational method. Finite reductions do not imply asymptotic bounds.
+AX10 | Poisson summation for the Gaussian on a full-rank Euclidean lattice and its translates. The shifted Gaussian maximum and scaling bounds used in BX93 are derived explicitly below. No new conjectural input.
+
+CX REGISTER
+-----------
+CX01 | Universal Dedekind RH (UDRH): every nontrivial zero of every number-field Dedekind zeta function has real part 1/2. Its cyclotomic factorization consequence is universal primitive Dirichlet GRH. Admitted conditionally for critical-line zero placement in BX41, holomorphy of the centered zero-resolvent on Omega_{1/2} in BX42–43, and the uniform Dirichlet GRH prime-number theorem in BX46–47 and the endpoint-at-1 version of BX49. The moving-point logarithmic transfer BX48 is unconditional.
+CX02 | Prior GDMRH(k,L), in the centered primitive zero-resolvent formulation: for each relatively compact open U in Omega_{1/2}, sup_q integral_U |R_{q,k,L}(s)|^2 dA(s) < infinity (or the same condition on the prescribed approximant sequence). This is a project-defined conjectural directional-energy input; no standard literature identification established. Not assumed in this dossier. BX42 supplies a weaker sufficient requirement by implication; strictness and the converse implication are not established.
+CX03 | KGRH_WEAK_COFINAL is the desired conjectural conclusion, not an available proof input. WX01 below is a sufficient spectral endpoint whose derivation from noncircular inputs is open.
+
+NOTATION AND APPROXIMANTS
+------------------------
+e(x)=exp(2*pi*i*x), Omega_c={s:Re(s)>c}, d=3k, alpha_k=zeta(2k+1), Q_k(x)=x^d-x^(d-1). For any real alpha and Re s>1,
+ D_{alpha,k,L}(s)=phi(L) sum_{p congruent 1 mod L} log(p)e(alpha Q_k(p))p^(-s).
+For every fixed k,L choose primes q tending to infinity, q not dividing L, q>d. Choose integer a_q with |a_q/q-alpha_k|<=1/q and q not dividing a_q; possible for all sufficiently large q since 1<alpha_k<2. The construction does NOT assume irrationality. For reproducible approximants, take a rational partial zeta sum S_N with integral-tail error <1/(4q), and round q S_N to the nearest integer; then |a_q/q-alpha_k|<3/(4q). Choose N with N^(-2k)/(2k)<1/(4q). The nearest-integer rounding is of the rational S_N, so no decision about whether alpha_k is rational is needed. The same derivations work for any real noninteger alpha in place of alpha_k and any such approximants, even if alpha is rational. For integer alpha one can choose adjacent numerators a_q=q alpha+1. Let alpha_q=a_q/q. For q sufficiently large set delta_q=(log q)^(-1/2), so delta_q<=1/8; finitely many earlier q are irrelevant.
+
+BX38 | CLOSED-ON-PAPER, EQUIVALENCE | KGRH_MINIMAL_REQUIRED_FORM | AX02,05; parent BX03,34–35
+For a fixed k and real alpha the Abel residue limit
+ M_{alpha,k,L}=lim_{delta->0+} delta D_{alpha,k,L}(1+delta)
+exists for all L. If alpha is irrational, parent BX34 (prime polynomial equidistribution followed by partial summation) gives M=0 for every L. If alpha=a/b is rational, periodicity and PNT in fixed residue classes imply existence; if b|L, every phase on the progression equals 1, so M=1. Therefore
+ KGRH_WC := forall k,J>=1 exists j>=J: M_{alpha_k,k,j!}=0
+    iff forall k>=1: alpha_k irrational.
+Strong cofinal canonical KGRH implies KGRH_WC, but the reverse is not asserted. It is enough to derive a fixed strict gap from 1 for cofinally many factorial moduli, since for rational alpha all sufficiently large factorial moduli have M=1. For irrational alpha, M=0 for all moduli. Quantifier order fixes j (hence L) before the limit in q or delta. A modulus j!(q) varying with q is not justified by these estimates.
+
+BX39 | CLOSED-ON-PAPER | !! KGRH_DIAGONAL_ABEL_TRANSFER | AX02
+For 0<delta<=1/8, using |e(u)-e(v)|<=min(2,2*pi*|u-v|) and |Q_k(p)|<=p^d,
+ delta |D_{alpha,k,L}(1+delta)-D_{alpha_q,k,L}(1+delta)|
+   <<_L delta sum_p log(p)p^(-1-delta) min(1,p^d/q).
+Set Y=q^(1/d). For the primes p<=Y, Chebyshev and partial summation give
+ sum_{p<=Y} log(p)p^(d-1-delta) <<_k Y^(d-delta)
+ (the summand power d-1-delta is positive; a direct bound by Y^(d-1-delta)theta(Y) also suffices).
+For the primes p>Y, partial summation gives
+ sum_{p>Y} log(p)p^(-1-delta) <= C(1+delta) Y^(-delta)/delta.
+Multiplying by delta and by 1/q for the first range gives
+ delta |D_alpha(1+delta)-D_alpha_q(1+delta)| <<_{k,L} q^(-delta/d).
+In particular for delta_q=(log q)^(-1/2), the error is O_{k,L}(exp(-sqrt(log q)/d))=o(1). More generally any positive delta_q->0 with delta_q log q->infinity works. At the scale delta=C/log q for fixed C>0 the error is O_{k,L}(exp(-C/d)), uniform in q for q large. This last scale is used in BX42. No irrationality, RH, or uniform-in-L estimate is assumed.
+
+BX40 | CLOSED-ON-PAPER | !! KGRH_CENTERED_PRIMITIVE_ZERO_RECONSTRUCTION | AX01–04; parent BX06
+Fix k,L and q prime not dividing L. Put g_q(r)=e(a_q Q_k(r)/q) on (Z/qZ)^* and
+ b_psi=(q-1)^(-1)sum_{r in (Z/qZ)^*} g_q(r) conjugate(psi(r)).
+By finite Fourier inversion,
+ g_q(r)=sum_psi b_psi psi(r), sum_psi b_psi=1, sum_psi |b_psi|^2=1,
+ sum_psi b_psi psi(-1)=g_q(-1), and |sum_{psi of either fixed parity} b_psi|<=1.
+Write N=Lq. Every character mod N is chi=eta psi, with eta mod L and psi mod q. The Fourier coefficients of f_q(r)=phi(L)1_{r congruent 1 mod L}g_q(r) on units mod N are c_chi=b_psi, by the character orthogonality identity sum_eta eta(r)=phi(L)1_{r congruent 1 mod L}.
+The principal coefficient r_q=b_{psi0} is O_k(q^(-1/2)) by AX04, subtracting the r=0 term from the full finite-field sum. This estimate holds regardless of alpha's rationality.
+
+(a) Prime-power and finite-prime corrections. On Omega_1,
+ D_{alpha_q,k,L}(s)=-sum_chi c_chi L'(s,chi)/L(s,chi)+H_q(s),
+ H_q(s)=E_q(s)-sum_{p not dividing N,m>=2} log(p)p^(-ms) sum_chi c_chi chi(p)^m,
+ E_q(s)=phi(L)sum_{p|N,p congruent 1 mod L} log(p)e(alpha_q Q_k(p))p^(-s).
+The coefficient sum in H_q is f_q(p^m), bounded in modulus by phi(L). Therefore H_q is holomorphic and uniformly bounded in q on each compact subset of Omega_{1/2}. E_q is bounded there too: p divides fixed L or p=q, and log(q)q^(-sigma0) is uniformly bounded for sigma0>1/2.
+
+(b) Inducing-character corrections. Write chi^* for the primitive character inducing chi, C_chi for its conductor, and
+ L(s,chi)=L(s,chi^*) J_chi(s),
+ J_chi(s)=product_{p|N,p not dividing C_chi}(1-chi^*(p)p^(-s)).
+Set I_q(s)=sum_chi c_chi J_chi'(s)/J_chi(s). Each derivative is a sum over those p of log(p)sum_{m>=1}chi^*(p)^m p^(-ms). For a fixed p|L, the condition p not dividing C_chi is determined by eta; p differs from q. The sum over psi of b_psi psi^*(p)^m equals g_q(p^m), including the principal psi, since p is a unit mod q. The remaining eta sum is bounded by phi(L). Thus the contribution is bounded uniformly in q for Re s>=sigma0>1/2 by phi(L)sum_{p|L}log(p)/(p^sigma0-1). At p=q only psi0 contributes, with bound phi(L)|b_{psi0}|log(q)/(q^sigma0-1), uniformly bounded. Hence I_q is holomorphic and uniformly bounded on every such compact set.
+
+(c) Primitive centered Hadamard formula. Let eps_chi=(1-chi^*(-1))/2 and delta_chi=1 if chi^* is trivial, 0 otherwise. Complete by
+ xi_chi(s)=[s(s-1)]^(delta_chi)(C_chi/pi)^((s+eps_chi)/2) Gamma((s+eps_chi)/2)L(s,chi^*).
+By AX03 this is entire of order one with zeros the nontrivial zeros rho of L(s,chi^*), counted with multiplicity. On the complement of the zero set define
+ R_{chi^*}(s)=sum_rho [1/(s-rho)-1/(2-rho)].
+The series is normally convergent away from poles by the zero count. Hadamard factorization (the constant term cancels on subtraction) gives
+ L'/L(s,chi^*)-L'/L(2,chi^*)
+   =R_{chi^*}(s)-G_chi(s)-delta_chi[(1/s-1/2)+(1/(s-1)-1)],
+ G_chi(s)=(1/2)[digamma((s+eps_chi)/2)-digamma((2+eps_chi)/2)].
+The conductor log cancels identically. Define
+ R_q(s)=sum_{eta mod L,psi mod q} b_psi R_{(eta psi)^*}(s),
+ G_q(s)=sum_chi c_chi G_chi(s).
+There are just two possible G_chi, according to parity. For each eta, the coefficient sum over psi with either prescribed parity is (1 +/- g_q(-1))/2, bounded in modulus by 1. Therefore G_q is uniformly bounded on compacts of Omega_{1/2}; digamma poles are outside that domain.
+Only eta0 psi0 is induced by the trivial character, so sum_chi c_chi delta_chi=r_q. Combining (a)–(c) yields the exact identity
+ D_{alpha_q,k,L}(s)-r_q/(s-1)=-R_q(s)+B_q(s),
+ B_q(s)=D_{alpha_q,k,L}(2)-r_q + G_q(s)+r_q(1/s-1/2)
+          +H_q(s)-H_q(2)-I_q(s)+I_q(2).
+D_{alpha_q,k,L}(2) is bounded by phi(L)sum_p log(p)p^(-2) independent of q. All corrections B_q are holomorphic and uniformly bounded on each compact U in Omega_{1/2} by the preceding estimates. The identity holds on Omega_1 unconditionally and as a meromorphic identity on Omega_{1/2} for the rational-phase receiver. Under CX01 every R_q is holomorphic there, since all its zero poles lie on Re s=1/2. No assumption on zero correlations has been used.
+With delta_q from BX39, multiply by delta_q and obtain
+ delta_q D_{alpha,k,L}(1+delta_q)=-delta_q R_q(1+delta_q)+o(1),
+since r_q->0, delta_q B_q->0 and the approximation error tends to zero. This comparison on the real axis does not need GRH.
+
+BX41 | CLOSED-ON-PAPER, CONDITIONAL EQUIVALENCE | !! KGRH_FINITE_ZERO_RECEIVER | AX03–05, BX38–40; CX01
+Under CX01 all rho=1/2+i gamma. For delta_q=(log q)^(-1/2) define
+ C_{q,k,L}=-delta_q sum_{eta,psi} b_psi sum_{rho of (eta psi)^*, |gamma|<=q}
+             (1-delta_q)/[(1/2+delta_q-i gamma)(3/2-i gamma)].
+The sum uses multiplicities and includes gamma=0 if present. For |gamma|>q, the absolute value of the centered kernel is O(gamma^(-2)) uniformly for delta_q<=1/8. AX03, summing over unit intervals, gives for each primitive conductor <=Lq a tail O_L(log q/q). Parseval and Cauchy-Schwarz give sum_psi |b_psi|<=sqrt(q-1), so the entire weighted tail is O_L(log q/sqrt(q)); multiplying by delta_q still tends to zero. Therefore
+ delta_q D_{alpha,k,L}(1+delta_q) = C_{q,k,L}+o(1).
+By BX38 the left side tends to M_{alpha,k,L} for every real alpha; thus C_{q,k,L}->M_{alpha,k,L}. This uses no irrationality assumption. For irrational alpha the limit is 0 for every L, by AX05. For rational alpha=a/b and b|L the limit is 1. Consequently, conditional on CX01,
+ KGRH_WC iff forall k,J>=1 exists j>=J: liminf_{q->infinity,q prime,q not dividing j!} |C_{q,k,j!}|<=1/2.
+Equivalently for each k,J one may choose a fixed j>=J and then require arbitrarily large q with |C_{q,k,j!}|<=1/2 (at the boundary the two scalar conditions differ, but both global assertions are equivalent to KGRH_WC by the 0-versus-1 cases). Any fixed threshold strictly between 0 and 1 works. This is a finite spectral expression at each q, not an algorithm shown to find certificates or an unconditional irrationality proof.
+
+BX42 | CLOSED-ON-PAPER, CONDITIONAL SUFFICIENCY | !! KGRH_LOG_SQUARED_DIRECTIONAL_ENERGY_TRANSFER | BX38–40; CX01
+Fix the single disk U={s:|s-1|<1/4}, compact closure in Omega_{1/2}, and define
+ E_{q,k,L}=integral_U |R_{q,k,L}(s)|^2 dA(s)
+          = b_q^* G_{q,k,L}(U) b_q,
+where A_psi(s)=sum_{eta mod L} R_{(eta psi)^*}(s) and G_{psi,psi'}=integral_U conjugate(A_psi(s)) A_{psi'}(s) dA(s). This matrix is positive semidefinite by its Gram form. Use ordinary (unnormalized) planar area dA. Under CX01 R_q is holomorphic on a neighborhood of the closed disk U; E is finite. For 0<delta<=1/8, the disk of radius 1/8 around 1+delta is contained in U up to boundary points. The holomorphic submean inequality gives
+ |R_q(1+delta)|^2 <= (64/pi) E_{q,k,L}.
+Suppose for fixed k,L the sublevel condition
+ liminf_{q->infinity} E_{q,k,L}/(log q)^2=0.
+Select a subsequence q_l with sqrt(E_q_l)/log q_l->0. For any fixed C>0 take delta=C/log q_l, which is <=1/8 eventually. Then
+ delta |R_q_l(1+delta)| <= (8/sqrt(pi)) C sqrt(E_q_l)/log q_l ->0.
+By BX39 and BX40,
+ |delta D_{alpha,k,L}(1+delta)| <= C_{k,L} exp(-C/d) + |r_q_l| + delta |R_q_l| + delta |B_q_l|.
+Take l->infinity, using existence of the Abel residue by BX38, r_q_l->0 and the uniform B bound. Obtain |M_{alpha,k,L}| <= C_{k,L} exp(-C/d). The constant C_{k,L} does not depend on the scale parameter C. Let C->infinity to get M=0.
+Thus, conditional on CX01,
+ forall k,J exists j>=J: liminf_q E_{q,k,j!}/(log q)^2=0
+   ==> KGRH_WC ==> all odd zeta values irrational.
+The previous GDMRH compact-area uniform boundedness implies this single-disk sublog-squared condition, but its converse has not been proved. A single disk and a subsequence with sublog-squared growth suffice; uniform boundedness, full critical-half-plane continuation, AHVR and AHVRPNT are not required for this particular transfer. No claim that those other ingredients are unnecessary for the stronger prior architecture or a derivation of the new spectral assumption.
+
+BX43 | CLOSED-ON-PAPER, CONDITIONAL OBSTRUCTION | !! KGRH_RATIONAL_LOG_SQUARED_BARRIER | BX38–40,42; CX01
+For a rational phase alpha=a/b with b|L, M=1 by BX38. The same prime-denominator approximants, Weil residue bound, normalization and centered reconstruction apply (for alpha integer choose adjacent numerators as described). By contraposition of BX42, under CX01,
+ liminf_q E_{q,k,L}/(log q)^2>0.
+A quantitative version follows directly: fix C>0 large enough that the BX39 comparison bound at delta=C/log q is <=1/4. For large q the rational target has delta D_alpha(1+delta) within 1/8 of 1, while r_q and delta B_q have total modulus <=1/8. Thus |delta R_q(1+delta)|>=1/2, so the submean inequality gives
+ E_{q,k,L} >= pi (log q)^2/(256 C^2)
+for sufficiently large q, with C depending on k,L and the Chebyshev constants. Also BX41 gives C_{q,k,L}->1. In particular a generic uniform estimate that proves the BX42 small-energy condition for all real limiting phases solely from the rational approximation rate, Weil residue estimate and Dirichlet zero placement is false: rational limits obey those same prerequisites. This is an obstruction to blanket conductor transfer, not a disproof of UDRH implying the special odd-zeta irrationality statement. A new input specific to the zeta phase or a noncircular structural restriction is required.
+
+BX44 | CLOSED-ON-PAPER | KGRH_LOGARITHMIC_CONTRACTION | AX01,02; BX38
+Define F_alpha(s)=phi(L)sum_{p=1 mod L} e(alpha Q_k(p))p^(-s), so D_alpha=-F_alpha'. For 0<delta<delta0, F_alpha(1+delta)=F_alpha(1+delta0)+integral_delta^delta0 D_alpha(1+t)dt. BX38 gives tD_alpha(1+t)=M+o(1). Splitting the integral at any fixed small positive t, the integral of the o(1)/t term is o(log(1/delta)), hence
+ F_alpha(1+delta)/log(1/delta) -> M_{alpha,k,L}.
+The proof applies to complex M and needs no RH. Also the prime-weighted mean A_alpha(x)=phi(L)sum_{p<=x,p=1 mod L} log(p)e(alpha Q_k(p)) satisfies A_alpha(x)=Mx+o(x) by the rational periodic PNT or irrational polynomial equidistribution in BX38. Partial summation with 1/(x log x) gives
+ phi(L)sum_{p<=X,p=1 mod L} e(alpha Q_k(p))/p = M log log X+o(log log X).
+For the rational case b|L the error is O_L(1) by AX06, because every phase is exactly one.
+
+BX45 | CLOSED-ON-PAPER | KGRH_RENORMALIZED_DIRICHLET_LOG_VALUE | BX40(a), AX03
+Use N=Lq, f_q(p)=phi(L)1_{p=1 mod L} e(alpha_q Q_k(p)), r_q=b_{psi0}, and c_{eta psi}=b_psi as in BX40. For s>1 real, define
+ J_q(s)=sum_{(eta,psi) != (eta0,psi0)} b_psi log L(s,eta psi),
+using the branch from the absolutely convergent Euler-product logarithm, continued along the real interval to s=1 for nonprincipal characters. These characters have nonzero L(1), so this limit exists, including for imprimitive characters. Define Lmom_q=J_q(1). Do not replace these logs by unrelated principal-branch logs of the complex special values.
+Euler expansion and finite Fourier inversion give on s>1
+ F_alpha_q(s)-r_q log zeta(s)=J_q(s)+T_q(s),
+ T_q(s)=E_q^F(s)-sum_{p not dividing N,m>=2} f_q(p^m)/(m p^(ms))
+             +r_q sum_{p|N} log(1-p^(-s)),
+ E_q^F(s)=sum_{p|N} f_q(p)p^(-s), and f_q(p^m) uses the periodic weight on units defined in BX40. The second sum is bounded absolutely for s>=1 by phi(L)sum_p sum_{m>=2}1/(m p^m). The finite terms are uniformly bounded in q since p divides fixed L or equals q, and |r_q|<=1. Thus |T_q(s)|<<_L1 uniformly for real s>=1; it has a finite value at 1. Consequently
+ lim_{s->1+}[F_alpha_q(s)-r_q log zeta(s)]=Lmom_q+O_L(1).
+This endpoint uses no RH; the uniform conductor transfer to the limit phase at the exact point s=1 is the conditional next step.
+
+BX46 | CLOSED-ON-PAPER, CONDITIONAL TRANSFER | !! KGRH_EXACT_LOGARITHMIC_CONDUCTOR_TRANSFER | AX02,04,06; BX40,45; CX01
+Under CX01 apply the uniform Dirichlet GRH prime-number theorem of AX06 to the characters eta psi modulo N. Fourier inversion, sum_psi|b_psi|<=sqrt(q-1), and the exceptional primes dividing N give
+ A_q(x)=sum_{p<=x} (f_q(p)-r_q)log(p) <<_L sqrt(qx)log^2(qLx),
+where the subtraction uses the same estimate for the trivial character (ordinary RH); the finitely many exceptional contributions are O_L(log q), absorbed for x>=2. Thus for Y=q^2, partial summation against 1/(x log x) gives convergence of the series sum_p (f_q(p)-r_q)/p and
+ |sum_{p>Y}(f_q(p)-r_q)/p| <<_L sqrt(q/Y)log^2(qLY) = O_L(q^(-1/2)log^2 q).
+Indeed, the boundary term at infinity vanishes and the derivative of 1/(x log x) is O(1/(x^2 log x)); integrating the estimate gives the stated, deliberately loose bound. By dominated partial summation for real s down to 1,
+ lim_{s->1+}[F_alpha_q(s)-r_q log zeta(s)]
+    =sum_p (f_q(p)-r_q)/p - r_q sum_{p,m>=2}1/(m p^m).
+Weil's bound |r_q|<<_k q^(-1/2) and Mertens give r_q sum_{p<=Y}1/p=o(1). BX45 now gives Lmom_q=sum_{p<=q^2}f_q(p)/p+O_{k,L}(1).
+Put Z=q^(1/d), d=3k. For p<=Z, the phase difference inequality and |alpha-alpha_q|<=1/q give
+ sum_{p<=Z}|f_q(p)-f_alpha(p)|/p <<_L q^(-1)sum_{n<=Z}n^(d-1) <<_{k,L} 1.
+The entire intermediate range Z<p<=q^2 has absolute harmonic weight <=phi(L)(log(2d)+O(1)), by Mertens. Therefore
+ Lmom_q=phi(L)sum_{p<=q^(1/d),p=1 mod L} e(alpha Q_k(p))/p+O_{k,L}(1).
+The constants are independent of q, alpha and the approximant numerator under the stated assumptions (nonzero a_q mod q, q>d, q not dividing L). No irrationality assumption. The q^2 cutoff is chosen for convenience, not claimed optimal.
+
+BX47 | CLOSED-ON-PAPER, CONDITIONAL LIMIT | !! KGRH_LOG_LOG_DIRECTIONAL_LIMIT | BX44,46; CX01
+Since log log(q^(1/d))=log log q-log d, the preceding comparison gives the exact limit
+ Lmom_q/log log q -> M_{alpha,k,L}.
+In particular, for irrational alpha, Lmom_q=o(log log q) for all fixed L, and for alpha=a/b with b|L, Lmom_q=log log q+O_{k,L}(1). The latter is a sharp rational saturation obstruction, not just a failure of a sufficient condition. The estimate does not show the former case for the unknown odd-zeta parameters. No claim that this equivalent moment is easier to prove than the original irrationality conjecture without further zeta-specific arithmetic input.
+
+BX48 | CLOSED-ON-PAPER, UNCONDITIONAL TRANSFER | !! KGRH_MOVING_LOG_VALUE_TRANSFER | AX02,04,06 (unconditional prime estimates only); BX44,45
+Set delta=1/log q and s_q=1+delta, and define Lmom_q^+=J_q(s_q). Unlike BX46, this moving-real-point receiver requires no GRH. Since |r_q|<<_k q^(-1/2) and log zeta(1+delta)=log(1/delta)+O(1), BX45 yields
+ Lmom_q^+=F_alpha_q(s_q)+O_{k,L}(1).
+For Z=q^(1/d), the phase approximation error up to Z is O_{k,L}(1) as in BX46, since p^(-delta)<=1. For the tail, Chebyshev pi(x)<<x/log x and partial summation give, uniformly in q large,
+ sum_{p>Z} p^(-1-delta) << (1+delta) integral_Z^infty x^(-1-delta)/log x dx
+   = (1+delta) integral_(1/d)^infty e^(-u)/u du <<_k 1.
+Also for p<=Z, 1-p^(-delta)<=delta log p, so replacing p^(-1-delta) by p^(-1) costs at most O_L(delta sum_{p<=Z} log(p)/p)=O_{k,L}(1). Therefore, unconditionally,
+ Lmom_q^+=phi(L)sum_{p<=Z,p=1 mod L} e(alpha Q_k(p))/p+O_{k,L}(1),
+ Lmom_q^+/log log q -> M_{alpha,k,L}.
+Under CX01, comparing BX46 and BX48 additionally yields Lmom_q-Lmom_q^+=O_{k,L}(1) for the weighted sum; no such uniform statement for each individual logarithm is needed. This is a contraction of the proof dependencies for the moving-point criterion, not a proof of the required moment gap.
+
+BX49 | CLOSED-ON-PAPER, EQUIVALENCE | !! KGRH_MINIMAL_LOG_VALUE_GAP | BX38,47,48
+For the explicit zeta approximants in the notation section, define Lmom_{q,k,L}^+ as BX48 with alpha=alpha_k. Then, unconditionally,
+ KGRH_WC iff forall k,J>=1 exists j>=J: liminf_q Re(Lmom_{q,k,j!}^+)/log log q <= 1/2.
+The limit exists by BX48. The implication from KGRH_WC uses BX38 (all alpha_k irrational) and hence limit zero at every L. Conversely, if alpha_k=a/b is rational, then for every j>=b the limit at L=j! equals 1, violating the asserted gap. Any fixed threshold strictly between zero and one works; the real part suffices. Under CX01 one may replace Lmom^+ by Lmom at the exact point s=1 by BX47, without changing the limit. The earlier finite-zero gap is an equivalent alternative under CX01; the directional L^2 area energy in BX42 is a sufficient alternative, not claimed equivalent. These are reformulations of the same unresolved target, not additional proof inputs or new required endpoints.
+
+BX50 | CLOSED-ON-PAPER | ! KGRH_EXACT_GAUSS_TAIL_ISOMETRY | BX40,45,48; AX02,04,06
+Fix k,L, d=3k, prime q>d, q not dividing L, and let J_q(a)=J_q(1+1/log q) with the Fourier coefficients from BX40 evaluated at alpha_q=a/q, 1<=a<q. Apply BX48 with alpha=a/q; its errors are uniform in a. Thus J_q(a)=phi(L)sum_{p<=Z,p=1 mod L} e(aQ_k(p)/q)/p+O_{k,L}(1), Z=q^(1/d). For p<=Z, the strictly increasing positive integers Q_k(p)<q are pairwise distinct mod q. For any Y>=0,
+ (1/q)sum_{a=0}^{q-1}|phi(L)sum_{Y<p<=Z,p=1 mod L} e(aQ_k(p)/q)/p|^2
+    =phi(L)^2 sum_{Y<p<=Z,p=1 mod L}1/p^2.
+The a=0 term here is the finite polynomial, not the nonprincipal log-value receiver J_q(0). Taking Y=0, using the uniform O(1) error for nonzero a, and the bound sum_p p^(-2)<infty proves (1/(q-1))sum_{a=1}^{q-1}|J_q(a)|^2<<_{k,L}1.
+
+BX51 | CLOSED-ON-PAPER | !! KGRH_DIRECTIONAL_LARGE_DEVIATION | BX50; AX06
+Fix 0<eta<1 and let B_q(eta)={a in [1,q-1]:|J_q(a)|>=eta log log q}. Take Y=exp(c(log q)^eta) with c>0 sufficiently small depending on k,L and the uniform error in BX50. For q large, Y<Z; Mertens gives phi(L)sum_{p<=Y,p=1 mod L}1/p=eta log log q+log c+O_L(1). Choose c so this upper bound plus the uniform error in BX50 is <=eta log log q-1. Thus every exceptional a has absolute harmonic tail over Y<p<=Z at least 1. BX50 and Markov's inequality give |B_q(eta)|/q<<_L sum_{p>Y}p^(-2)<<_L exp(-c(log q)^eta). Constants may depend on the fixed eta as well. This is a global average bound, not a pointwise statement for rounded zeta numerators.
+
+BX52 | CLOSED-ON-PAPER | !! KGRH_SHARP_DIRECTIONAL_DEVIATION_EXPONENT | BX50–51; AX06
+Put B_q^+(eta)={1<=a<q:Re J_q(a)>=eta log log q}. Let Y=exp(C(log q)^eta), A=floor(q/Y^d) for sufficiently large fixed C. For q large, A grows and Y<(q/2)^(1/d)=Z'. Replacing Z by Z' in BX50 costs O_{k,L}(1) by Mertens. On p<=Y, |(1/A)sum_{a=1}^A e(aQ_k(p)/q)-1|<< A p^d/q; summing with weight 1/p costs O_{k,L}(1) by A<=q/Y^d. For Y<p<=Z', use the geometric sum bound |(1/A)sum_{a=1}^A e(aQ_k(p)/q)|<<q/(A Q_k(p))<<_k q/(A p^d), since 0<Q_k(p)<=q/2. Summing with 1/p costs O_{k,L}(1) by A>=q/(2Y^d) for large q. Hence the mean of Re J_q(a) over 1<=a<=A is log log Y+O_{k,L}(1)=eta log log q+log C+O_{k,L}(1). These error constants can be chosen independent of C once q is sufficiently large. Choose C large so the mean exceeds eta log log q+1. Each Re J_q(a) is bounded above by log log q+O_{k,L}(1) by BX50. The number of exceptions among the first A must then be at least c_{k,L,eta} A/log log q. In particular |B_q^+(eta)|/q >>_{k,L,eta} exp(-d C(log q)^eta)/(log log q). With BX51 this implies
+ log(-log(|B_q^+(eta)|/q))/log log q -> eta.
+This sharp logarithmic exponent does not establish a limiting constant in the exponential rate.
+
+BX53 | CLOSED-ON-PAPER | KGRH_RATIONAL_DIRECTIONAL_PLATEAU | BX50; AX06
+Let r=u/v rational with v|L, and suppose 1<=a<q and |a/q-r|<=q^(-beta), fixed 0<beta<=1 (phase representatives may be translated by integers). For p=1 mod L, e(r Q_k(p))=1. Put Y=q^(beta/d). For p<=Y the harmonic error incurred by replacing the phase by 1 is <<_L q^(-beta)sum_{n<=Y}n^(d-1)<<_{k,L}1. Mertens gives the harmonic sum there as log log Y+O_L(1). The absolute harmonic mass for Y<p<=Z is bounded by log(1/beta)+O_L(1) with L fixed. Therefore J_q(a)=log log q+O_{k,L,beta}(1). This exhibits explicit persistent exceptional directions and shows why a universal strict gap cannot follow merely from global moment bounds, nonzero numerator, and the rational approximation rate.
+
+BX54 | CLOSED-ON-PAPER | !! KGRH_EXACT_RATIONAL_SATURATION | BX38; AX02,05
+Let g_L=lcm(2,L). For every k>=1, gcd_{p prime,p=1 mod L} Q_k(p)=g_L, even after deleting finitely many primes. Proof: L|p-1, and Q_k(p) is even for every prime p, including p=2 where 3k-1>=2. Thus g_L divides every Q_k(p). For any odd prime ell dividing L, use CRT to choose a unit residue class with p=1 mod L and p=1+ell^v mod ell^(v+1), v=v_ell(L). Dirichlet's theorem supplies infinitely many such primes, and v_ell(Q_k(p))=v. If odd ell does not divide L, use p=2 mod ell and p=1 mod L, obtaining valuation zero. For ell=2 with v_2(L)>=1 use the same exact valuation construction; for odd L choose p=3 mod 4, obtaining valuation 1. Hence the minimum valuations match g_L. For rational alpha=a/b reduced, PNT in the residue classes mod lcm(L,b) expresses M_{alpha,k,L} as the average of e(a Q_k(r)/b) over unit residues r=1 mod L. The real part is 1 iff all those phases are 1, equivalently b divides every Q_k(p) in the progression outside the finite primes dividing bL. The gcd identity proves this iff b|g_L. For irrational alpha, M=0 by BX38. Thus
+ Re M_{alpha,k,L}=1 iff g_L alpha in Z.
+For L=j!, j>=2, this is iff j! alpha in Z. A fixed-modulus strict gap from 1 is now characterized exactly, though not necessarily by the threshold 1/2 for each individual modulus.
+
+BX55 | CLOSED-ON-PAPER | KGRH_POSITIVE_ARITHMETIC_DEFECT | BX54
+Define Ddef_{alpha,k,L}=sum_{p=1 mod L}(1-cos(2*pi*alpha Q_k(p)))/p^2, an absolutely convergent nonnegative series. It vanishes iff every phase is 1, iff g_L alpha in Z by BX54. Consequently KGRH_WC iff forall k>=1,j>=2 Ddef_{alpha_k,k,j!}>0, equivalently forall such k,j some prime p=1 mod j! has a strictly positive summand. In fact one can choose a finite set p_1,...,p_r in the progression with gcd(Q_k(p_i))=g_L: successively adjoining primes reduces the gcd until it reaches its minimum. Let integers c_i satisfy sum_i c_i Q_k(p_i)=g_L. For unit complex numbers the triangle inequality and |1-u^c|<=|c||1-u| give |1-e(alpha g_L)|<=sum_i |c_i||1-e(alpha Q_k(p_i))|. By Cauchy-Schwarz,
+ Ddef_{alpha,k,L} >= (1-cos(2*pi*alpha g_L))/(sum_i c_i^2 p_i^2).
+This supplies a finite witness and a quantitative lower bound once the arithmetic nonintegrality is established. It does not establish that nonintegrality for arbitrary k,j.
+
+BX56 | CLOSED-ON-PAPER | KGRH_POSITIVE_RATIONAL_ZETA_EXPANSION
+For integer s>=2 put C_s=1/(1-2^(1-s)) and B_{s,n}=sum_{r=0}^n(-1)^r binom(n,r)/(r+1)^s. The elementary gamma integral int_0^1 x^r(-log x)^(s-1)dx=(s-1)!/(r+1)^s yields B_{s,n}=int_0^1(1-x)^n(-log x)^(s-1)dx/(s-1)!, so 0<B_{s,n+1}<B_{s,n}<=1. The absolutely convergent eta integral and 1/(1+x)=sum_{n>=0}(1-x)^n/2^(n+1) give zeta(s)=C_s sum_{n>=0}B_{s,n}/2^(n+1) (exchange by positivity). For |t|<1,
+ sum_{s>=1}B_{s,n} t^(s-1)=sum_{r=0}^n(-1)^r binom(n,r)/(r+1-t)
+   =n!/product_{r=1}^{n+1}(r-t)=(1/(n+1))product_{r=1}^{n+1}(1-t/r)^(-1).
+The middle equality follows by matching residues at each simple pole and vanishing at infinity. Thus B_{s,n}=h_{s-1}(1,1/2,...,1/(n+1))/(n+1), where h_j is the complete homogeneous symmetric polynomial. Exact positive recurrence: initialize h_0=1 and h_j=0 (j>0); when adjoining u=1/(n+1), update h_j <- h_j+u*h_(j-1) in ascending order j=1,...,s-1. The updated h_(s-1)/(n+1) is B_{s,n}. This avoids cancellation from the alternating binomial expansion.
+
+BX57 | CLOSED-ON-PAPER, EQUIVALENCE | !! KGRH_FINITE_ARITHMETIC_CERTIFICATE_EQUIVALENCE | BX38,54–56
+Let S_{s,N}=C_s sum_{n=0}^{N-1}2^(-n-1)B_{s,n}, U_{s,N}=S_{s,N}+C_s 2^(-N)B_{s,N}. Strict monotonicity and positivity of B show
+ 0<C_s 2^(-N-1)B_{s,N}<zeta(s)-S_{s,N}<C_s 2^(-N)B_{s,N}.
+For positive integer L define C(s,L,N) := L U_{s,N}<=floor(L S_{s,N})+1. If this holds then floor(L S_{s,N})<L zeta(s)<floor(L S_{s,N})+1. Conversely if L zeta(s) is nonintegral, S_{s,N} and U_{s,N} both converge to zeta(s), so the inequality holds for all sufficiently large N. If L zeta(s) is an integer it never holds. Thus C has an eventual witness iff L zeta(s) is nonintegral. In particular KGRH_WC iff forall k>=1,j>=2 exists N>=0 C(2k+1,j!,N).
+Integer-only implementation: let M_N=lcm(1,...,N+1), D'_N=(2^(s-1)-1)2^N M_N^s, A_N=D'_N S_{s,N}, T_N=D'_N C_s 2^(-N)B_{s,N}. Both A_N,T_N are integers by the binomial sum and denominator clearing. Set r_N=(L A_N mod D'_N) in [0,D'_N-1]. Then C(s,L,N) iff r_N+L T_N<=D'_N. This is an exact modular inequality, not a numerical test involving zeta itself. A positive certificate for L excludes every rational denominator dividing L. For any fixed k,j, the search terminates iff the required nonintegrality holds; universal termination is precisely the open problem.
+Exact rational arithmetic checks (using the positive h_j recurrence and testing N from 0 upward). Columns L=5!,10!,20!,50!; entries first successful N:
+ s=3:  9,25,60,214
+ s=5:  8,23,62,214
+ s=7: 16,22,62,216
+ s=9:  9,26,62,215
+ s=11:11,24,62,215
+These certify nonintegrality of 50!*zeta(s) for the five displayed exponents. No inference to arbitrary denominators or irrationality (except independently known zeta(3)) is made. Checks used Python Fraction exact rational arithmetic, not Lean.
+
+BX58 | CLOSED-ON-PAPER | KGRH_EULER_DENOMINATOR_CLEARING_OBSTRUCTION | BX56–57
+Fix s>=2. The generating polynomial identity in BX56 gives
+ B_{s,n} ~ (log n)^(s-1)/((s-1)! n).
+Indeed, write H_j=sum_{r=1}^{n+1}r^(-j). The formal expansion product_{r<=n+1}(1-t/r)^(-1)=exp(sum_{j>=1}H_j t^j/j) has coefficient at t^(s-1) equal to H_1^(s-1)/(s-1)! plus lower-degree terms in H_1, with bounded coefficients since H_j=O_j(1) for j>=2; H_1~log n. Then B_{s,N+h}/B_{s,N}->1 for each fixed h>=0, and these ratios lie in (0,1] by monotonicity. Dominated convergence for the geometric weights implies
+ zeta(s)-S_{s,N} ~ C_s 2^(-N) (log N)^(s-1)/((s-1)! N).
+Use the explicit common denominator D_N=(2^(s-1)-1)2^N lcm(1,...,N)^s (N>=1), so D_N S_{s,N} in Z. Then
+ D_N(zeta(s)-S_{s,N}) ~ 2^(s-1) lcm(1,...,N)^s (log N)^(s-1)/((s-1)! N) -> infinity.
+The last implication already follows from lcm(1,...,N)>=N. Thus the naive denominator-clearing strategy using D_N or any positive multiple of it cannot give positive integer linear forms tending to zero. This does not rule out smaller reduced denominators, cancellations, Padé approximants, or a proof of the modular inequality in BX57.
+
+BX59 | CLOSED-ON-PAPER | !! KGRH_EULER_FROBENIUS_CONTRACTION | AX07, BX56
+Fix integer s>=2 and odd prime p not dividing 2^(s-1)-1. For p^r<=N<p^(r+1), r>=1, put M=floor(N/p^r), so 1<=M<p. Then p^(rs) S_{s,N} is p-integral and
+ p^(rs) S_{s,N} = S_{s,M} (mod p).
+Proof: expand S_{s,N}=C_s sum_{n=0}^{N-1}2^(-n-1) sum_{j=1}^{n+1}(-1)^(j-1)binom(n,j-1)/j^s. Since p is odd and C_s is a p-adic unit, each summand after multiplication by p^(rs) is p-integral. Every j with v_p(j)<r gives zero modulo p. For j=m p^r, 1<=m<=M, the low r base-p digits of j-1 all equal p-1. Lucas's theorem shows binom(n,j-1)=0 mod p unless n=l p^r-1 for an integer l, m<=l<=M. Then binom(l p^r-1,m p^r-1)=binom(l-1,m-1) mod p. Also (-1)^(m p^r-1)=(-1)^(m-1), and 2^(-l p^r)=2^(-l) mod p by Fermat. The surviving double sum is C_s sum_{l=1}^M 2^(-l) sum_{m=1}^l (-1)^(m-1)binom(l-1,m-1)/m^s=S_{s,M}. Thus if S_{s,M} is nonzero modulo p, v_p(S_{s,N})=-rs and the reduced denominator has p-adic exponent rs. The congruence includes all prime powers, not only primes in (N/2,N]. No conjectural input.
+
+BX60 | CLOSED-ON-PAPER | !! KGRH_REDUCED_DENOMINATOR_ASYMPTOTIC | BX58–59, AX07
+Let b_{s,N}>0 be the reduced denominator of S_{s,N}, and b_odd its odd part. For every fixed integer A>=2, if N>A^2 and N/A<p<=N then p^2>N and M=floor(N/p) belongs to {1,...,A-1}. Each S_{s,M} is a fixed positive rational by BX56. For sufficiently large N all such p exceed every prime dividing the numerators or denominators of those finitely many rationals, and exceed every prime dividing 2^(s-1)-1. BX59 implies v_p(b_{s,N})=s throughout that prime interval. Hence log b_odd >= s(theta(N)-theta(N/A)). PNT implies liminf_N log b_odd/N >= s(1-1/A), for every fixed A; taking A->infinity gives >=s. The common denominator D_N in BX58 bounds b_odd by (2^(s-1)-1) lcm(1,...,N)^s, giving limsup<=s. Therefore
+ lim_{N->infinity} (log b_odd)/N = s.
+In particular the odd denominator alone has exponential growth exp(s N+o(N)). This is the actual reduced denominator, not just an upper bound or a selected denominator. The order of limits (first N at fixed A, then A->infinity) is essential.
+
+BX61 | CLOSED-ON-PAPER | KGRH_EXACT_DYADIC_DENOMINATOR | BX56,60
+For N=2^h with h>=1, v_2(B_{s,N-1})=-sh: the term j=N in the binomial sum has coefficient +/-1 and has strictly smaller valuation than all j<N. Every earlier Euler term C_s 2^(-n-1)B_{s,n} (n<N-1) has valuation at least (s-1)-(N-1)-s(h-1), since j<=n+1<N and v_2(C_s)=s-1. The last term has valuation (s-1)-N-sh, strictly smaller. Thus v_2(S_{s,N})=s-1-N-sh and
+ v_2(b_{s,2^h})=2^h+sh-s+1 (h>=1).
+At h=0, S_{s,1}=2^(s-2)/(2^(s-1)-1) has odd denominator, so the correct denominator exponent there is 0. Combining the h>=1 identity with BX60 gives log b_{s,2^h}/2^h -> s+log 2. BX58 bounds log b_{s,N}/N above by s+log 2+o(1) for general N. Hence limsup_N log b_{s,N}/N=s+log 2. No assertion about exact full-denominator growth along every sequence N.
+
+BX62 | CLOSED-ON-PAPER | !! KGRH_INTRINSIC_EULER_APPROXIMATION_OBSTRUCTION | BX58,60–61
+Let R_{s,N}=zeta(s)-S_{s,N}>0. BX58 gives log R_{s,N}/N -> -log 2. By BX60, b_{s,N}>=b_odd=exp(s N+o(N)). Consequently
+ liminf_N (1/N)log(b_{s,N} R_{s,N})>=s-log 2>0,
+ limsup_N (1/N)log(b_{s,N} R_{s,N})=s.
+In particular b_{s,N} R_{s,N}->+infinity. This rules out direct denominator clearing even at the exact reduced denominator, and therefore at every positive integer denominator clearing S_{s,N}. It does not rule out more general linear combinations of truncations, Padé approximants, or proofs using a different arithmetic mechanism. Nor does it decide WX01: a finite modular interval certificate remains possible despite the divergence of this cleared error.
+
+BX63 | CLOSED-ON-PAPER | !! KGRH_POSITIVE_POLYNOMIAL_NO_GO | AX07, BX56
+Fix integer s>=2. For nonzero P in Z[X] of degree n>=1 with P>=0 on [0,1], put
+ I_s(P)=1/(s-1)! integral_0^1 P(x)(-log x)^(s-1)/(1+x) dx.
+Polynomial division by the monic x+1 gives P(x)=P(-1)+(1+x)A(x), A=sum_{j=0}^{n-1} a_j x^j in Z[X]. The gamma integral of BX56 and the eta identity imply
+ I_s(P)=(1-2^(1-s)) P(-1) zeta(s)+sum_{j=0}^{n-1} a_j/(j+1)^s.
+For D_n=2^(s-1) lcm(1,...,n)^s, both D_n(1-2^(1-s))P(-1) and D_n sum_j a_j/(j+1)^s are integers. Thus D_n I_s(P) belongs to Z+Z zeta(s).
+Let M=max_{[0,1]}P=||P||_infty>0. The absolute leading coefficient of P is >=1. Chebyshev's extremal inequality on [0,1] implies M>=2^(1-2n). Markov's inequality (rescale from [-1,1]) gives ||P'||_infty<=2 n^2 M. Around a maximizer x0, intersect [x0-1/(4n^2),x0+1/(4n^2)] with [0,1], obtaining an interval of length >=ell=1/(4n^2) on which P>=M/2. For 0<x<1, -log x>=1-x and 1/(1+x)>=1/2. On any interval in [0,1] of length ell, the integral of (1-x)^(s-1) is at least ell^s/s, since the minimum is attained at the right endpoint. Therefore
+ I_s(P)>= M ell^s/(4 s!) >= c_s n^(-2s)4^(-n), c_s>0.
+As log D_n=s n+o(n) by AX07, every sequence of such polynomials of degree n->infinity satisfies
+ liminf_n (1/n)log(D_n I_s(P_n))>=s-log 4>0.
+Hence positive integer-polynomial one-variable integrals with this full LCM multiplier cannot produce vanishing linear forms. For any alternative positive integer multiplier q_n clearing both coefficients in the displayed linear form, q_n I_s(P_n)->0 requires q_n=o(n^(2s)4^n). Relative to D_n this requires an exponential saving in growth rate of at least s-log 4. This is a necessary condition, not a sufficient one. It does NOT rule out reduced multipliers for arbitrary P_n, sign-changing polynomials, multi-variable integral methods or rational/Padé constructions. BX62 proves the stronger reduced-denominator obstruction only for the specific Euler truncations.
+
+BX64 | CLOSED-ON-PAPER | !! KGRH_SINGLE_ODD_ZETA_LINEAR_FORM | AX01
+Fix h>=1, s=2h+1, integers M>=0 and n>=hM. Let R(t)=(n!/(t(t+1)...(t+n)))^2 binom(t-1,M)^(2h). Here binom(t-1,M)=product_{l=1}^M(t-l)/M!. The rational function decays as O(t^(-2)) because n>=hM. At -j its double-pole coefficient and simple-pole coefficient are
+ B_j=binom(n,j)^2 binom(j+M,M)^(2h)>0,
+ A_j=2 B_j (H_j-H_(n-j)-h(H_(j+M)-H_j)).
+These follow by evaluating (t+j)^2 R(t) and its derivative at -j. The partial fraction expansion is sum_j[A_j/(t+j)+B_j/(t+j)^2]; the O(t^(-2)) decay gives sum_j A_j=0. Put d=s-2 (odd), Lcal=-(1/d!) sum_{l>=1} R^(d)(l). The differentiated series is absolutely convergent. Differentiating the partial fractions and summing yields Lcal=Bcal*zeta(s)-Ccal, where
+ Bcal=(s-1)sum_j B_j in Z_{>0},
+ Ccal=sum_j[(s-1) B_j H_j^(s)+A_j H_j^(s-1)], H_j^(t)=sum_{l=1}^j l^(-t), H_0^(t)=0.
+The term zeta(s-1) has coefficient sum_j A_j=0. No other zeta values occur. This is an exact single-value linear form, not a proof of irrationality.
+
+BX65 | CLOSED-ON-PAPER | KGRH_PADE_DENOMINATOR_CLEARING | BX64; AX08
+Write d_n=lcm(1,...,n), with d_0=1. The derivative of the binomial polynomial at any integer a is sum_{l=1}^M (-1)^(l-1) binom(a,M-l)/l. This follows by extracting the coefficient of X^M in (1+X)^a log(1+X), valid as formal series also for negative a. Therefore d_M times that derivative is integral. Write (t+j)^2 R(t)=F_j(t) binom(t-1,M)^(2h), where F_j(-j)=binom(n,j)^2 and F'_j(-j)=2 F_j(-j)(H_j-H_(n-j)). Since M<=n, d_M|d_n. The product derivative and integer binomial values imply d_n A_j in Z, even though H_(j+M) may have denominator involving primes >n. Thus d_n^s Ccal in Z and d_n^s Lcal in Z+Z*zeta(s). This proof avoids incorrectly clearing H_(j+M) separately by d_n.
+
+BX66 | CLOSED-ON-PAPER | !! KGRH_PADE_PRIME_LOCAL_CANCELLATION | BX64–65, AX07
+Let (n+M)/2<p<=n be prime with p>s+1, write r=n-p. For j=u or p+u, 0<=u<=r, Lucas gives B_j=binom(r,u)^2 binom(u+M,M)^(2h) mod p (since r+M<p); other j give 0. Put T_{r,M,h}=sum_{u=0}^r binom(r,u)^2 binom(u+M,M)^(2h). Then Bcal=2(s-1)T_{r,M,h} mod p. For j>=p, p A_j=2 B_j mod p (j-p and n-j below p; j+M<2p), and p^t H_j^(t)=1 mod p. For j<p, p^t H_j^(t)=0 mod p, and p A_j is integral by n+M<2p and p^2>n+M. Thus p^s Ccal=(s+1)T_{r,M,h} mod p. In particular p^s Ccal=0 mod p iff T=0 mod p, and if T!=0 then v_p(Bcal)=0, v_p(Ccal)=-s, v_p(Ccal/Bcal)=-s. If T=0 no claim about the exact lower denominator digits follows.
+
+BX67 | CLOSED-ON-PAPER | KGRH_PADE_PRIME_INDEX_NONVANISHING | BX66
+Take n=p>s+1 prime and M<p, n>=hM. Then r=0 and T=1. Therefore v_p(Ccal/Bcal)=-s. If zeta(s)=a/b rational, for all primes p not dividing b, Ccal/Bcal cannot equal zeta(s). If zeta(s) is irrational, equality with a rational is already impossible. Thus for every fixed s, all sufficiently large prime indices give Lcal!=0, uniformly in the admissible M<p. This does not give a quantitative lower bound on |Lcal| independent of its denominator.
+
+BX68 | CLOSED-ON-PAPER | !! KGRH_EXPONENTIAL_SINGLE_ZETA_APPROXIMATION | BX64, AX08
+For M>=1 all R^(d)(l)=0 for 1<=l<=M, since the numerator zeros have multiplicity s-1>d. The meromorphic function R(t) (pi cot(pi t))^(d) has residues (-1)^d R^(d)(l) at integers l>M. Integrate over rectangles to the right of Re t=M+1/2, with right edge a half-integer and heights tending to infinity. The cot derivative for d>=1 decays as exp(-2*pi*|Im t|) on horizontal edges of large height and on the two half-integer vertical lines; at bounded heights the latter lines stay uniformly away from its poles. For fixed n,M, R=O(t^(-2)), so the other three edges vanish in the limits. Hence |Lcal|<<_s integral_R |R(M+1/2+iy)| exp(-2*pi*|y|) dy. Let n/M->K>=h and y=M u. Stirling and the numerator/denominator product Riemann sums give the exponent
+ Psi_{h,K}(u)=2K log K-2K+2h+h int_0^1 log(x^2+u^2)dx-int_1^{K+1} log(x^2+u^2)dx-2*pi*u.
+The convergence of the normalized log integrand is uniform for u in compact subsets of [0,infty): in the numerator the midpoint Riemann sums for log(x^2+u^2) differ from the integrals by O(log M/M), uniformly on bounded u, by monotonicity on x>=1/(2M) and a direct integral estimate on the first cell. Denominator sums have x>=1. For u>=U>=1, the scaled product is bounded by an exp(O_{h,K}(M)) factor times u^{-2}(1+O(u^{-2}))^(hM), since n>=hM; multiplication by exp(-2*pi*M*u) makes the normalized logarithmic tail arbitrarily negative as U->infty. The factor M from dy has zero exponential rate. Thus limsup_M (log |Lcal|)/M <=sup_{u>=0} Psi_{h,K}(u) (allow log 0=-infty). For u>0, Psi'=2(h+1)atan(1/u)-2atan((K+1)/u)-2*pi. Also Psi(0)=2K log K-2(K+1)log(K+1). For fixed h, Psi(u)-Psi(0)<= h int_0^1 log(1+u^2/x^2)dx-2*pi*u, with bounded supremum independent of K, because the integral is O(log(2+u)) for large u. Hence sufficiently large fixed K gives kappa=-sup Psi>0. Taking prime n and M=floor(n/K) then gives eventually nonzero Lcal with |Lcal|<=exp(-kappa M+o(M)) by BX67. This is an upper bound on the decay exponent, not an asserted exact saddle-point asymptotic.
+
+BX69 | CLOSED-ON-PAPER | KGRH_ZETA7_ISOLATED_EXPONENTIAL_FORM | BX68
+Take h=K=3 and s=7. Psi''(u)=-8/(1+u^2)+8/(16+u^2)<0; its right derivative at zero is pi and its limit at infinity is -2*pi. The unique maximizer u=1/sqrt(5) follows from 4 atan(sqrt(5))-atan(4 sqrt(5))=pi, using the tangent multiple-angle formula and the correct angle branch. Integrating log(x^2+u^2) explicitly and using the stationary equation gives Psi(u)=6 log 3+4 log(1+u^2)-4 log(16+u^2) there, equal to 4 log 2-6 log 3. Thus for prime n and M=floor(n/3), eventually 0<|Lcal|<=exp(-log(729/16) M+o(M)). No denominator saving implied.
+
+BX70 | CLOSED-ON-PAPER, SUFFICIENT CRITERION | KGRH_PADE_GCD_SAVING | BX65,67–69, AX07
+Let D_n=d_n^s, W_n=D_n Ccal in Z, G_n=gcd(D_n,|W_n|). Then D_n/G_n is the smallest positive integer clearing Ccal, and also clears both coefficients of Lcal since Bcal is integral. On an infinite prime subsequence with n/M->K>=h and kappa=-sup Psi>0, the condition liminf (log G_n)/M >s K-kappa implies nonzero integer linear forms (D_n/G_n)Lcal tend to zero. A rational zeta(s)=a/b would force their absolute values >=1/b, a contradiction. For s=7,h=K=3 the sufficient threshold is 21-log(729/16)=17.18091499... . This is only sufficient, relative to the contour upper bound; it is not a necessary bound for every possible proof. BX75 improves the multiplier by primitive coefficient reduction.
+
+BX71 | CLOSED-ON-PAPER | !! KGRH_PADE_FROBENIUS_CONTRACTION | BX64–66, AX07
+Let p be prime, P=p^ell with ell>=1, P<=n and n+M<pP. Write n=aP+r, M=bP+v with 0<=r,v<P. Then a>=h b, a+b<p. Define T_h(r,v)=sum_{w=0}^r binom(r,w)^2 binom(w+v,v)^(2h). For j=cP+w, 0<=w<P, Lucas's theorem in blocks yields B_j^(n,M)=B_c^(a,b)*binom(r,w)^2 binom(w+v,v)^(2h) mod p. Indeed, any carry across the block in j+M makes binom(j+M,M) zero modulo p, and also makes the low-block factor zero. If no such carry occurs the high block is c+b and the low block w+v. Internal carries also give the corresponding Lucas zeros. Indices c=a,w>r may be added with zero low binomial factor. For all t>=1 and j<=n+M<pP, P^t H_j^(t)=H_floor(j/P)^(t) mod p: terms not divisible by P vanish modulo p and multiples of P have quotient <p. When B_j is nonzero modulo p, Lucas implies w<=r and w+v<P, so floor((n-j)/P)=a-c and floor((j+M)/P)=c+b. Applying harmonic contraction to the exact A_j formula gives P A_j=A_c^(a,b)*binom(r,w)^2 binom(w+v,v)^(2h) mod p. If B_j=0 mod p the same congruence holds since the scaled harmonic combination is p-integral and the product on the right vanishes. Summing the terms of Bcal and P^s Ccal, which contract separately, gives
+ Bcal_(n,M,s) = T_h(r,v) Bcal_(a,b,s) (mod p),
+ P^s Ccal_(n,M,s) = T_h(r,v) Ccal_(a,b,s) (mod p).
+Both scaled quantities and all small-index coefficients are p-integral since a+b<p. Useful positivity: the function j->A_j/B_j=2[H_j-H_(n-j)-h(H_(j+M)-H_j)] is increasing. As sum_j A_j=0, the weighted covariance identity yields sum_j A_j H_j^(s-1)>=0: it equals (1/(2 sum_j B_j)) sum_{i,j} B_i B_j (A_i/B_i-A_j/B_j)(H_i^(s-1)-H_j^(s-1)). Hence Ccal>0 whenever n>=1, because the first term (s-1)sum_j B_j H_j^(s)>0. In particular for fixed h and primes p>=epsilon*n with epsilon>0, quotients a,b range over a finite set and Ccal_(a,b,s), Bcal_(a,b,s) are fixed positive rationals. For n sufficiently large they are p-adic units. Thus for those primes (P=p), v_p(Ccal_(n,M,s))=-s iff T_h(r,v)!=0 mod p; in this case v_p(Bcal)=0. The valuation when T=0 is at least -s+1 for Ccal, not determined exactly by this first-digit identity.
+
+BX72 | CLOSED-ON-PAPER | !! KGRH_PADE_DIGITAL_ARITHMETIC | BX71, AX07
+For r,v<P=p^ell write r=sum r_i p^i, v=sum v_i p^i. Lucas gives binom(r,w)=product binom(r_i,w_i) mod p. The binomial binom(w+v,v) vanishes modulo p if any carry occurs in adding w and v; if no carry, its digits factor as product binom(w_i+v_i,v_i). For an addition with a carry, the first digit that carries has binom(w_i+v_i,v_i)=0 mod p, so the latter product is also zero. Thus both binomial factors factor modulo p for each w. Extend the sum to all 0<=w<P (the terms w>r have zero binom(r,w)); sum independently over the ell digits to get T_h(r,v)=product_{i=0}^{ell-1} T_h(r_i,v_i) mod p. This gives the stated leading prime-power denominator digit through independent finite-field sums. It does not determine higher p-adic digits.
+
+BX73 | CLOSED-ON-PAPER | !! KGRH_PADE_DEGREE_CANCELLATION | BX72
+For prime p and 0<=r,v<p define over F_p the polynomial P_{r,v,h}(X)=binom(X+p-1-r,p-1-r)^2 binom(X+v,v)^(2h). Denominators of these binomial polynomials are units. For u=0,...,p-1, the congruence binom(r,u)=(-1)^u binom(u+p-1-r,p-1-r) follows either from the product formula for binom(-1-r+u,u) or from the polynomial binomial identities, including both sides zero for u>r. Thus T_h(r,v)=sum_{u in F_p} P_{r,v,h}(u) mod p. Its degree d=2(p-1-r)+2hv and leading coefficient ((p-1-r)!)^(-2)(v!)^(-2h) is nonzero. Since sum_{u in F_p} u^m is 0 mod p for m=0 and for positive m not divisible by p-1, and is -1 mod p for positive multiples of p-1, T_h(r,v)=-sum_{j>=1, j(p-1)<=d}[X^(j(p-1))]P mod p. In particular T=0 if 2r-2hv>p-1 and T!=0 if equality holds. Special case v=0: Vandermonde's identity gives T_h(r,0)=binom(2r,r) exactly, so for single digits T=0 mod p iff 2r>=p. These are sufficient explicit criteria; no converse to the general strict degree inequality is claimed.
+
+BX74 | CLOSED-ON-PAPER | KGRH_PADE_PRIME_WINDOW_SAVINGS | BX70–73, AX07
+Suppose n/M->K>4h. For primes n/2<p<2(n-hM)/3, for sufficiently large n we have p^2>n+M, p>M, a=1,b=0,r=n-p,v=M. Then 2r-2hv>p-1, so p^s Ccal=0 mod p and p|G_n, as v_p(D_n)=s. PNT gives liminf log G_n/M >= (K-4h)/6. Generalize to any K>=h by defining S_{h,K}={x in (0,K] : [2 floor(K/x)-2h floor(1/x)+1]x<2(K-h)}. Away from the finitely many quotient boundaries on any [epsilon,K], primes p/M in compact subintervals of S have the same a,b as the limiting quotients and satisfy 2(n-ap)-2h(M-bp)>p-1 for large M. Also p^2>n+M and p<=n. Therefore each contributes at least log p to log G_n. PNT on a finite union of compact intervals, then exhaustion away from the floor boundaries and epsilon->0, gives liminf log G_n/M >= Lebesgue measure(S_{h,K}). These are unconditional lower bounds, possibly zero. At K=h the strict inequality gives S empty, so this degree test alone supplies no positive exponential rate for the h=K=3 zeta(7) choice. Moreover this argument only certifies one prime factor per prime, so the credited contribution cannot exceed theta(n)=n+o(n). It cannot alone reach the BX70 zeta(7) threshold (17.1809... times M versus n~3M), nor does this prove that the actual G_n is small.
+
+BX75 | CLOSED-ON-PAPER, SUFFICIENT CRITERION | !! KGRH_PADE_PRIMITIVE_COEFFICIENT_SAVING | BX65,67–70
+CORRECTION to optimization: clearing the rational coefficient Ccal need not give the primitive integer linear form. Define Gstar_n=gcd(D_n Bcal, |D_n Ccal|), with D_n=d_n^s. Write Ccal=c_n/d'_n in lowest terms, d'_n>0. Because d'_n|D_n and gcd(c_n,d'_n)=1,
+ G_n=D_n/d'_n,
+ Gstar_n=(D_n/d'_n) gcd(Bcal,|c_n|)=G_n gcd(Bcal,|c_n|).
+Hence the primitive form is (D_n/Gstar_n)Lcal with integral, coprime coefficients. Its coefficient of zeta(s) is the exact reduced denominator of Ccal/Bcal, namely d'_n Bcal/gcd(Bcal,|c_n|). A prime subsequence with liminf log Gstar_n/M >sK-kappa now suffices for irrationality by the same nonvanishing and decay argument as BX70. This is weaker as a sufficient requirement than imposing the same threshold on G_n: it can also exploit common numerator factors, including primes larger than n, and not only factors of the LCM denominator. No estimate sufficient for any unknown odd zeta value is proved. The required limit remains an arithmetic gap, not an available AX or CX.
+
+BX76 | CLOSED-ON-PAPER | KGRH_PADE_MOVABLE_CONTOUR | BX64,68
+CORRECTION to contour choice. The derivative R^(s-2)(l) vanishes for 1<=l<=M, so any half-integer line Re(t)=lambda M+O(1), 0<lambda<=1, may be used for the rightward residue integral. The same bound with exp(-2*pi*|Im t|) holds. For n/M->K>=h the exponent becomes
+ Psi_{h,K,lambda}(u)=2K log K-2K+2h+h int_0^1 log((lambda-x)^2+u^2)dx-int_0^K log((lambda+x)^2+u^2)dx-2*pi*u.
+At fixed lambda, the scaled log integrand converges uniformly on compact u intervals, with error O(log M/M) apart from the continuous dependence on n/M and the O(1/M) perturbation of lambda. For the numerator, split the midpoint Riemann sum at its nearest cell to lambda, where direct integration gives O(log M/M) uniformly for u>=0; use monotonicity on the other cells. The denominator is bounded away from zero in scaled variables. The large-u tail is controlled as in BX68, since n>=hM. Thus limsup (log|Lcal|)/M <= inf_{0<lambda<=1} sup_{u>=0} Psi_{h,K,lambda}(u). This is an upper bound, not an asserted exact saddle-point asymptotic.
+
+BX77 | CLOSED-ON-PAPER | !! KGRH_ZETA7_OPTIMIZED_CONTOUR | BX76
+At h=K=3, let w=lambda+iu. For 0<lambda<1 and u>0, Psi_u=2[(h+1)atan(lambda/u)+h atan((1-lambda)/u)-atan((lambda+K)/u)]-2*pi. Its u derivative is -2[(h+1)lambda/(lambda^2+u^2)+h(1-lambda)/((1-lambda)^2+u^2)-(lambda+K)/((lambda+K)^2+u^2)]<0 for K=h: the first two denominators are strictly smaller than the third and their numerator weights sum to lambda+K. Since Psi is harmonic in the open rectangle (the last term is linear), Psi_{lambda,lambda}=-Psi_{u,u}>0. Stationarity is equivalent to (h+1)Log(w)-h Log(w-1)-Log(w+K)=-i*pi, taking principal upper-half-plane logs. For h=K=3 this gives w^4=-(w-1)^3(w+3), i.e. 2w^4-6w^2+8w-3=0. The polynomial has exactly two real roots: its derivative has exactly one real root (the cubic 2w^3-3w+2 is positive at both local extrema), and its value at 0 is negative. Direct sign checks enclose the real roots in (-2.253,-2.252) and (0.640,0.641). Vieta then gives the upper nonreal root w with 0.80<Re(w)<0.81 and 0.61<Im(w)<0.64. These bounds imply arg(w) between pi/6 and pi/4, arg(w-1) between pi/2 and 3pi/4, and arg(w+3) between 0 and pi/4. Thus 4arg(w)-3arg(w-1)-arg(w+3) belongs to (-2*pi,0); the polynomial forces it to equal -pi. This verifies the actual logarithmic stationary equations, not just their exponentiation. The separate convexity and concavity establish the saddle and its global optimality over 0<lambda<=1,u>=0 by continuity at the edges.
+Integrating log(w-x) and log(w+x) explicitly, one gets Psi=2K log K+2 Re((h+1)w Log(w)-h(w-1)Log(w-1)-(w+K)Log(w+K))-2*pi*u. At the stationary point the linear w term cancels, leaving Psi=2K log K+2h log|w-1|-2K log|w+K|. For h=K=3, kappa7*=6 log(|w+3|/(3|w-1|)) approximately 4.052250196. At prime n and M=floor(n/3), BX67 and BX76 give eventual nonvanishing and |Lcal|<=exp(-kappa7* M+o(M)). Required primitive gcd exponent in BX75 becomes 21-kappa7* approximately 16.947749804, instead of 21-log(729/16). No sufficient gcd growth proved.
+
+BX78 | CLOSED-ON-PAPER | !! KGRH_PADE_SECOND_DIGIT_CONTRACTION | BX64,71; AX07–08
+Let p be odd, p<=n, p^2>n+M; write n=ap+r, M=bp+v, j=cp+w. For no-carry indices 0<=c<=a, 0<=w<=r and w+v<p, write W_w=binom(r,w)^2 binom(w+v,v)^(2h), B_c,A_c for the small kernel (a,b), and V_c=(s-1) B_c H_c^(s)+A_c H_c^(s-1). The first-order factorial-unit expansion gives
+ binom(ap+r,cp+w)=binom(a,c)binom(r,w)[1+p(a H_r-c H_w-(a-c)H_(r-w))] mod p^2.
+Indeed (lp+r)!=p^l l! F_p(lp+r), where F_p omits multiples of p; each complete block has product (p-1)! mod p^2 since H_(p-1)=0 mod p, and the last partial block has product r!(1+lp H_r) mod p^2. Quotient gives the formula. Thus B_j=B_c W_w(1+p E_cw) mod p^2, where
+ E_cw=2(a H_r-c H_w-(a-c)H_(r-w))+2h((c+b)H_(w+v)-c H_w-b H_v).
+Harmonic splitting gives p H_(cp+w)=H_c+p H_w mod p^2 because full blocks of nonmultiples have zero harmonic sum modulo p; similarly p^t H_(cp+w)^(t)=H_c^(t) mod p^2 for t>=2. Substitution yields
+ p^s Ccal = T_h(r,v) Ccal_(a,b) + p sum_{c,w} W_w [ E_cw V_c + B_c U_w H_c^(s-1)] mod p^2,
+ U_w=2(H_w-H_(r-w)-h(H_(w+v)-H_w)).
+Carry terms vanish modulo p^2 because v_p(B_j)>=2 and pA_j has at least that valuation. This proves the second-digit contraction without presupposing no carries in the complete sum.
+
+BX79 | CLOSED-ON-PAPER | KGRH_PADE_EXACT_SECOND_LAYER_TEST | BX78
+For (n+M)/2<p<=n, p>s+1, put r=n-p and T=T_h(r,M). In BX78, a=1,b=0,v=M, V_0=0,V_1=s+1, and U_w=E_0w-E_1w with E_0w=2(H_r-H_(r-w)), E_1w=2(H_r-H_w)+2h(H_(w+M)-H_w). Hence p^s Ccal=(s+1)T+p sum_w W_w(E_0w+s E_1w) mod p^2. If p|T, then p^2|Gstar iff (s+1)(T/p)+sum_w W_w(E_0w+s E_1w)=0 mod p. Indeed v_p(D_n)=s>=3, so D_n Bcal has valuation >=2; v_p(D_n Ccal)=v_p(p^s Ccal). This is a local criterion, not a prime-density result.
+
+BX80 | CLOSED-ON-PAPER | !! KGRH_PADE_MASTER_LAYER_BUDGET | BX75,78–79, AX07
+For j=1,...,s let S_j(n)={p prime: sqrt(n+M)<p<=n and v_p(p^s Ccal)>=j}, allowing v_p(0)=+infty. For these primes v_p(d_n)=1, and v_p(G_n)=min(s,v_p(p^s Ccal)) by p-integrality. Therefore log G_n=sum_{j=1}^s sum_{p in S_j(n)} log p+O_s(sqrt(n+M) log n). The small-prime bound follows directly from sum_{p<=sqrt(n+M)} v_p(d_n) log p <=sqrt(n+M) log n; M<=n. With Ccal=c_n/d'_n reduced, BX75 gives
+ log Gstar_n=sum_{j=1}^s sum_{p in S_j(n)}log p+log gcd(Bcal,|c_n|)+o(n).
+For h=K=3 the first two layers contribute at most 2 theta(n)=6M+o(M), insufficient by themselves for the 16.947749804... threshold. This does not upper-bound the other layers or common numerator gcd.
+
+BX81 | CLOSED-ON-PAPER | !! KGRH_PADE_ALL_LAYER_CONTRACTION | BX64,65,80
+Let p prime, p<=n, p^2>n+M, n=ap+r, M=bp+v, j=cp+w, all lower digits in [0,p-1]. Set e1=1_{w>r}, e2=1_{w+v>=p}. All factorial arguments are <p^2; Legendre's formula gives v_p(B_j)=2e1+2h e2. All upper digits including c+b+e2 are <p, and a-c-e1>=0. For U_t(N)=sum_{1<=l<=N,p not dividing l} l^(-t), exact splitting gives p^t H_N^(t)=H_floor(N/p)^(t)+p^t U_t(N). Put J_j=H_c-H_(a-c-e1)-h(H_(c+b+e2)-H_c), V_j=U_1(j)-U_1(n-j)-h(U_1(j+M)-U_1(j)). Both are p-integral. Then p A_j=2 B_j(J_j+p V_j), exactly. Substitute this and the harmonic splitting into p^s Ccal. The term (s-1) B_j p^s U_s(j) and the cross term 2 B_j p^s V_j U_(s-1)(j) vanish mod p^s. What remains is the complete all-layer congruence
+ p^s Ccal = sum_{j=0}^n B_j[(s-1)H_c^(s)+2(J_j+p V_j)H_c^(s-1)+2p^(s-1)J_j U_(s-1)(j)] mod p^s.
+All denominators in this formula are p-units. It determines min(s,v_p(p^s Ccal)) and hence every LCM denominator layer from BX80. It is not a bound for the density of vanishing digits.
+
+BX82 | CLOSED-ON-PAPER | KGRH_PADE_CARRY_FILTRATION | BX81
+With F_p(N)=product_{1<=l<=N,p not dividing l} l, exact N!=p^floor(N/p) floor(N/p)! F_p(N) for N<p^2. Write B_j=p^(2e1+2h e2) beta_j. Explicit p-unit beta_j equals
+ [a! F_p(n)/(c!(a-c-e1)! F_p(j) F_p(n-j))]^2
+ *[(c+b+e2)! F_p(j+M)/(c! b! F_p(j) F_p(M))]^(2h).
+Thus beta_j can be evaluated directly in Z/p^s Z using unit inverses. The (e1,e2)=(0,0) terms may contribute from digit 1, (1,0) from digit 3, (0,1) from digit s=2h+1, and (1,1) vanish mod p^s. For e2=1,e1=0 the complete contribution mod p^s reduces to p^(s-1) beta_j[(s-1)H_c^(s)+2 J_j H_c^(s-1)]. Therefore the sum of these terms is the exact last-layer numerator-carry correction. This includes h=1, when both single-carry strata start at digit 3. CORRECTION to any proposed no-carry extension of first/second digit formulas: omitting denominator carries beyond digit 2 or numerator carries at digit s is not justified. No uniform nonzero assertion about the correction is made.
+
+BX83 | CLOSED-ON-PAPER | !! KGRH_PADE_NEIGHBOR_SEPARATION | BX64,67,81
+Take prime n=p>s+1 and M<p, hM<=p. Set r_M=Ccal_(p,M,s)/Bcal_(p,M,s). Modulo p^2 only j=0,p contribute to Bcal and p^s Ccal since p divides binom(p,j) for 0<j<p and the p-scaled harmonics are p-integral. B_0=1, B_p=binom(p+M,M)^(s-1)=1+(s-1)p H_M mod p^2. Since H_(p-1)=0 mod p by inverse-residue pairing, pH_p=1 mod p^2 and p^t H_p^(t)=1 mod p^2 for t>=2. Further p(H_(p+M)-H_p)=p H_M mod p^2. Thus p A_p=2B_p(1-h p H_M) mod p^2. The j=0 constant coefficient term vanishes. It follows
+ Bcal=2(s-1)+(s-1)^2 p H_M mod p^2,
+ p^s Ccal=s+1+s(s-1)p H_M mod p^2,
+ p^s r_M=(s+1)/(2(s-1))+(s-1)p H_M/4 mod p^2.
+The denominators are p-units. If M+1 also admissible, p^s(r_(M+1)-r_M)=(s-1)p/(4(M+1)) mod p^2. Hence v_p(r_(M+1)-r_M)=1-s. In particular adjacent rational approximants cannot both equal any real target (including zeta(s)), without a sufficiently-large-prime qualifier. This is distinct from BX67's eventual nonvanishing of every form.
+
+BX84 | CLOSED-ON-PAPER | !! KGRH_PADE_LOCAL_SMITH_STRUCTURE | BX67,75,83
+Write r_M=N_M/A_M in lowest terms with A_M>0. By BX67 v_p(A_M)=s and v_p(N_M)=0. Put c0=(s+1)/(2(s-1)), a p-unit. BX83 implies N_M = c0(A_M/p^s) mod p. Every pair of primitive coefficient vectors therefore lies in L0={(p^s x,y):x,y in Z_p, y=c0 x mod p}. This submodule has index p^(s+1), since p^s imposes s digits and the congruence adds one digit. For adjacent M,M+1 the determinant has valuation 2s+(1-s)=s+1 by BX83; their span over Z_p has exactly that index (elementary divisor theorem over the DVR, or elementary row operations with a unit entry). Hence their span is L0, and the full local lattice for any admissible set containing neighbors is exactly L0. Because c0 is a unit the second coordinate of a generator is a unit; the first invariant factor is a unit and the second has valuation s+1. Equivalently L0 is the kernel of (a,b)->a-p^s c0^(-1)b mod p^(s+1), a surjection, so Z_p^2/L0 is cyclic of order p^(s+1). The statement is local at the prime index p only; it is not a global gcd-growth estimate.
+
+BX85 | CLOSED-ON-PAPER | KGRH_PADE_APPROXIMANT_MULTIPLICITY | BX76,77,83
+On any interval of J consecutive admissible indices M at a prime n=p>s+1, let R be the number of distinct residues H_M mod p. The J-1 successive differences are distinct nonzero residues 1/(M+1), all with M+1<p. They are ordered differences of elements of a set of R residues, so J-1<=R(R-1). Hence R>=ceil((1+sqrt(4J-3))/2). By BX83, distinct H_M mod p give distinct residues p^s r_M mod p^2, and thus distinct rational approximants. This gives >=sqrt(J-1) distinct approximants. For the zeta(7) choice h=3, fix a small positive eps and take p/(h+eps)<=M<=p/h. The optimized fixed lambda of BX77 supplies a negative supremum of Psi uniformly for K in [h,h+eps] by continuity (compact-u uniformity and the uniform exponential tail of BX76). This provides J proportional to p and hence order sqrt(p) distinct rational approximants from isolated linear forms with uniform exponential upper bounds. It does not show the cleared primitive forms vanish in the real limit.
+
+BX86 | CLOSED-ON-PAPER | KGRH_PADE_NORMALIZED_APPROXIMATION_RATE | BX64,76–77; AX08
+For fixed h and n/M->K>=h, Bcal=(s-1)sum_{j=0}^n binom(n,j)^2 binom(j+M,M)^(2h), with s=2h+1. Stirling's formula uniformly for 0<=j<=n (using 0 log 0=0 and the O(log M) factorial error), then bounding the sum between its maximal term and (n+1) times that term, gives log Bcal/M -> beta_{h,K}=max_{0<=x<=K} b(x), where
+ b(x)=2K log K-2(K-x)log(K-x)+2h(x+1)log(x+1)-2(h+1)x log x.
+Its derivative is 2 log((K-x)(x+1)^h/x^(h+1)); it is strictly decreasing on (0,K) because b''/2=-1/(K-x)+h/(x+1)-(h+1)/x<0. The derivative tends to opposite infinities at the endpoints. Hence the unique maximizer x_* satisfies x_*^(h+1)=(K-x_*)(x_*+1)^h. Substitution gives beta=2K log(K/(K-x_*))+2h log(x_*+1). For h=K=3, x_*=2.252083734793896..., beta=15.410234885486260..., kappa7*=4.052250196247212... from BX77. Thus |zeta(7)-Ccal/Bcal|<=exp(-(beta+kappa7*)M+o(M)) with beta+kappa7*=19.462485081733472... . This is an upper bound on the error; the reduced denominator height is not controlled by it.
+
+BX87 | CLOSED-ON-PAPER, POTENTIALLY ZERO FORMS | !! KGRH_MULTIKERNEL_EXPONENTIAL_COMPRESSION | BX64–65,77,83; AX07,09
+For p=n prime sufficiently large, put M=floor(p/3), and use six consecutive kernels with parameters M_i=M-5+i, 0<=i<6. Denote their coefficients by B_i,C_i and L_i=B_i zeta(7)-C_i. BX76–77 with the fixed optimized contour and M_i/M->1 give max_i |L_i|<=exp(-kappa7* M+o(M)). Put D=d_p^7, W_i=D C_i in Z. Define Lambda={x in Z^6:W dot x=0 mod D}. Every x in Lambda gives A(x)=B dot x, C(x)=W dot x/D integers. With g=gcd(D,W_0,...,W_5), the image of the homomorphism Z^6->Z/D, x->W dot x, has size I=D/g. Thus [Z^6:Lambda]=I. The (floor(D^(1/6))+1)^6 integer vectors in a coordinate cube with side floor(D^(1/6)) already exceed D unless D is a perfect sixth power, in which case take side one larger. Pigeonhole in the residue group gives a nonzero x in Lambda with ||x||_infty<=D^(1/6)+1. By log D=21M+o(M), its linear form has absolute value at most exp(-(kappa7*-21/6)M+o(M))=exp(-0.552250196247212... M+o(M)). The nonzero x may lie in ker(A,C), so the linear form could be identically zero. No irrationality conclusion follows from pigeonhole alone.
+
+BX88 | CLOSED-ON-PAPER, SUFFICIENT CRITERION | KGRH_MULTIKERNEL_RANK_TWO_NONVANISHING | BX83,87
+The rational coefficient map V(x)=(A(x),C(x)) has rank two because at least two neighboring C_i/B_i differ by BX83; restricting to the finite-index lattice Lambda preserves the rank. If x,y in Lambda have nonzero determinant det(V(x),V(y)), then their real linear forms A zeta(7)-C cannot both vanish, for ANY real zeta(7). If in addition max(||x||_infty,||y||_infty)<=exp((kappa7*-eps)M) for some fixed eps>0 along infinitely many prime p, then both absolute values are <=exp(-eps M+o(M)). If zeta(7)=a/b rational, any nonzero integer linear form has absolute value >=1/b, a contradiction. Hence the rank-two short-vector estimate is sufficient for irrationality; rank two of the entire image lattice is not itself enough.
+
+BX89 | CLOSED-ON-PAPER, SUFFICIENT CRITERION | KGRH_MULTIKERNEL_DUAL_RESIDUE_GAP | BX87–88; AX09
+The exact dual lattice is Lambda^*=Z^6+Z W/D: the right side is contained in the dual and has index I over Z^6, equal to [Z^6:Lambda]. Define Delta=min_{1<=m<I} max_i ||m W_i/D||_{R/Z}. Here I>1 at prime n by BX83 (p^7|I). This is the shortest nonzero dual vector's infinity norm, because one may independently subtract a nearest integer in each coordinate, Delta<=1/2, and the shortest nonzero integer vector has norm 1. Classical successive-minima transference for the cube and its polar cross-polytope, with ||y||_infty<=||y||_1<=6||y||_infty, gives 1/(6 Delta)<=lambda_6(Lambda)<=C_6/Delta for an absolute dimension-six constant. If liminf_p (-log Delta)/M<kappa7*, along a subsequence all six independent lattice vectors may be chosen at norms <=exp((kappa7*-eps)M), for some eps>0. Their real span is R^6, so two coefficient images are independent; BX88 applies. This is a sufficient gap, not an unconditional bound. BX92–94 improve it by excluding the original dual lattice from the minimization.
+
+BX90 | CLOSED-ON-PAPER, FINITE CERTIFICATES ONLY | KGRH_MULTIKERNEL_FINITE_LATTICE_CERTIFICATES | BX56–57,87–88; AX09
+Exact lattice reduction and integer/rational verification at p=31,61,97 reproduce independent pairs with minimal rank-two coefficient norm rates (among the respective reduced basis vectors) 3.6101734580, 3.5424043333, 3.3890658223 per M. These are finite basis-dependent rates, not asymptotic successive minima. The original unconditional rank-two finite denominator bound at p=97 was b>=93757584615 if zeta(7)=a/b in lowest terms. Proof: bound both absolute linear forms by their exact maximum E on the rational enclosing interval from BX57, and use that at least one is nonzero. Then b>=ceil(1/E). Exact coefficient input vectors, the interval indices, and reproducibility instructions are retained below in FINITE CERTIFICATES. BX95 improves the finite bound and adds p=151. No asymptotic estimate inferred.
+
+BX91 | CLOSED-ON-PAPER, SUFFICIENT CRITERION | !! KGRH_MULTIKERNEL_MODULAR_NONVANISHING | BX66,83,87
+General form: take fixed s=2h+1, p=n prime >s+1, sufficiently large for the chosen fixed number J of consecutive kernels, each M_i<p and hM_i<=p. Write D=d_p^s, W_i=D C_i. By BX66, B_i=2(s-1) mod p and p^s C_i=s+1 mod p, independently of M_i. Thus all W_i are p-adic units with the same nonzero residue ((D/p^s) mod p)*(s+1). If x in Lambda={W dot x=0 mod D}, then sum x_i=0 mod p, hence p|A(x)=B dot x. Introduce Lambda'={W dot x=0 mod pD}, a sublattice of Lambda. Then x in Lambda\Lambda' iff C(x)=W dot x/D is an integer not divisible by p. Such x has p|A(x) and p not dividing C(x), so for any rational alpha=a/b with p not dividing b, b(A(x)alpha-C(x))=a A(x)-b C(x) is a nonzero integer modulo p. In particular |A(x)alpha-C(x)|>=1/b.
+For zeta(s) let M=min(floor(p/K),p-1), with K>=h fixed and kappa_{h,K}>0 from BX68 or a valid improved contour, and choose J consecutive admissible M_i=M-J+1+i. For sufficiently large p all M_i>=1, M_i<p, hM_i<=p, and max|L_i|<=exp(-kappa_{h,K} M+o(M)). If for some eps>0 and infinitely many primes p there exists x in Lambda\Lambda' with ||x||_infty<=exp((kappa_{h,K}-eps)M), then its nonzero linear form under rationality at all p outside the finitely many denominator primes tends to zero, contradiction. Thus the corresponding zeta(s) is irrational. In the zeta(7) specialization K=h=3,J=6, kappa=kappa7*. CORRECTION to BX88: two short independent coefficient images are unnecessary when the prime-local witness holds along an infinite prime subsequence. A single such short vector suffices.
+
+BX92 | CLOSED-ON-PAPER | KGRH_RELATIVE_DUAL_RESIDUE_IDENTITY | BX89,91; AX09
+Put g=gcd(D,W_0,...,W_(J-1)), I=D/g. The W_i are p-adic units, so p does not divide g and gcd(pD,W_0,...,W_(J-1))=g. Therefore [Z^J:Lambda']=pI and [Lambda:Lambda']=p. The dual identities, by inclusion and the exact indices, are Lambda^*=Z^J+Z W/D and (Lambda')^*=Z^J+Z W/(pD). The finite cyclic quotient (Lambda')^*/Z^J has order pI; the subgroup Lambda^*/Z^J is represented by multiples p of its generator. Consequently the relative dual gap is precisely
+ delta_p=min_{1<=m<pI, p not dividing m} max_i ||m W_i/(pD)||_{R/Z}=min_{y in (Lambda')^*\Lambda^*}||y||_infty>0.
+All nearest-integer reductions stay in the same dual coset. Define ell_p=min_{x in Lambda\Lambda'}||x||_infty>0. The old gap Delta of BX89 includes potentially short vectors in Lambda^*; the new gap measures only characters nontrivial on the prime quotient. No independence or randomness assumption on W is made.
+
+BX93 | CLOSED-ON-PAPER | !! KGRH_RELATIVE_TRANSFERENCE | AX10; BX92
+GENERAL THEOREM: let L' subset L be full-rank lattices in R^J, with [L:L']=p prime. Set ell=min_{x in L\L'}||x||_infty and delta=min_{y in (L')^*\L^*}||y||_infty. Then
+ 1/(J p) <= ell delta <= (J+4)log(2)/pi.
+Proof of lower bound: any y in the new dual cosets induces a nontrivial character x+L' -> exp(2*pi*i <x,y>) of the cyclic prime-order group L/L'. Its value is nontrivial on every nonzero class. Thus for x outside L', <x,y> belongs to (1/p)Z\Z, so |<x,y>|>=1/p. Choose minimizers x,y and apply |<x,y>|<=J||x||_infty||y||_infty.
+Proof of upper bound: for t>0 put Z_L(t)=sum_{x in L} exp(-pi||x||_2^2/t^2) and Theta_A(t)=sum_{y in A}exp(-pi t^2||y||_2^2). Poisson summation gives Z_L(t)=t^J Theta_{L^*}(t)/det L. For any full-rank A and translate A+u, Poisson summation with Gaussian Fourier transform writes Theta_{A+u}(t) as a positive constant times a sum over A^* of nonnegative Gaussian weights times phases exp(2*pi*i<x,u>); taking absolute values shows Theta_{A+u}(t)<=Theta_A(t). Also Theta_A(t/sqrt(2))<=2^(J/2)Theta_A(t) by Poisson and monotonicity of the primal Gaussian at the reciprocal scale. Similarly Z_L(sqrt(2)t)<=2^(J/2)Z_L(t).
+For every nontrivial coset U of L^* in (L')^*, all y in U have ||y||_2>=||y||_infty>=delta. Splitting the Gaussian exponent gives
+ Theta_U(t)<=exp(-pi t^2 delta^2/2) Theta_U(t/sqrt(2))<=2^(J/2)exp(-pi t^2 delta^2/2)Theta_{L^*}(t).
+Set c_J=sqrt((J+4)log(2)/pi), t=c_J/delta. Then each new coset contributes at most Theta_{L^*}(t)/4. There are p-1 new cosets, and det L'=p det L, so
+ Z_{L'}(t)/Z_L(t)<=1/p+(p-1)/(4p)<=5/8.
+Hence the mass of L\L' is >=(3/8)Z_L(t). The mass of all x in L with ||x||_2>=c_J t is bounded by exp(-pi c_J^2/2)Z_L(sqrt(2)t)<=Z_L(t)/4. Therefore at least one x outside L' has ||x||_2<c_J t, giving ell<=c_J^2/delta. This proof is independent of the shape, covolume or dimension-six special structure of the original lattice. For J=6 the constants are 1/(6p) and 10 log(2)/pi. All facts used are ordinary Euclidean lattice and Gaussian analysis, not a conjectural estimate on the particular KGRH lattice.
+
+BX94 | CLOSED-ON-PAPER, SUFFICIENT CRITERION | !! KGRH_RELATIVE_DUAL_EXPONENTIAL_RATE | BX91–93
+For fixed J and M~p/K, BX93 implies log ell_p=-log delta_p+O_J(log p). Thus
+ liminf_p (log ell_p)/M = liminf_p (-log delta_p)/M.
+The strict rate condition liminf_p (-log delta_p)/M<kappa_{h,K} is exactly equivalent to the existence of eps>0 and infinitely many prime indices with a witness of norm <=exp((kappa_{h,K}-eps)M), and implies irrationality by BX91. It is not asserted equivalent to irrationality itself. For the six-kernel zeta(7) family the threshold is kappa7*=4.052250196247212... . Conversely if zeta(s)=a/b rational, for all sufficiently large prime indices and every x outside Lambda', BX91 gives 1/b<=|sum x_i L_i|<=J||x||_infty max_i|L_i|. Hence ell_p>=1/(bJ max_i|L_i|). The upper bound ell_p delta_p<=c_J^2 from BX93 then gives delta_p<=c_J^2 bJ max_i|L_i|<=exp(-kappa M+o(M)). This is the necessary relative-coset concentration under rationality; it is not shown impossible. The trivial residue lower bound delta_p>=1/(pI) has rate at worst sK, which does not suffice in the zeta(7) case (21 versus 4.05225...). A zeta-specific arithmetic estimate on these nontrivial dual cosets is still required. For general s, each successful fixed-degree estimate would close that individual irrationality endpoint; the universal WX01 requires all degrees (or another genuinely uniform sufficient route).
+
+BX95 | CLOSED-ON-PAPER, FINITE CERTIFICATES ONLY | KGRH_MODULAR_WITNESS_FINITE_DENOMINATOR_EXCLUSION | BX56–57,91; AX09
+For any single integer pair A!=0,C, let b0=|A|/gcd(|A|,|C|), the denominator of C/A in lowest terms. If E is an exact rational upper bound for |A zeta(s)-C| with E>0, then rationality zeta(s)=a/b in lowest terms implies b>=min(b0,ceil(1/E)): if the form vanishes, b=b0, otherwise |A zeta(s)-C|>=1/b. This yields a finite unconditional denominator exclusion without requiring two independent images or assuming p does not divide b. Exact finite lattice reduction at p=151, M=50 and M_i=45,...,50 supplies a vector in Lambda\Lambda' (C mod 151=77 and v_151(A)=1). The reduced denominator b0 has 403 decimal digits. The rational interval obtained from N=1444 Euler terms by the positive complete homogeneous coefficient recurrence of BX56 gives an E with log10 E approximately -12.90762755164269 and exact ceil(1/E)=8084023208103. The displayed decimal error is <1.2371e-13; the integer bound uses exact rational arithmetic. The same procedure gives 150997 at p=61 and 426123491894 at p=97. These improve the earlier finite rank-two bounds; no finite list proves irrationality.
+
+FINITE CERTIFICATES (BX90,95; exact input vectors and verification recipe)
+-----------------------------------------------------------------------
+For each record below M_i are in increasing order. Recompute B_i,C_i using the exact binomial/harmonic formulas in BX64, and D=d_p^7. The witness row x and the two rank-two rows are integer vectors. The following procedure uses only rational arithmetic: compute A=B dot x, C=(W dot x)/D, assert C is integral, A mod p=0, C mod p as recorded, and gcd reduction for b0. To compute the interval: start H=[1,0,0,0,0,0,0], S=0. For i=1,...,N+1 update H[r] <- H[r]+H[r-1]/i for r=1,...,6 in increasing order, b_i=H[6]/i. For i<=N add b_i/2^i to S. After i=N+1 form lo=(64/63)(S+b_(N+1)/2^(N+1)), hi=(64/63)(S+b_(N+1)/2^N). BX56–57 give lo<zeta(7)<hi. Compute E=max(|A lo-C|,|A hi-C|), then b>=min(b0,ceil(1/E)). For the rank-two rows compute their pairs, check determinant nonzero, and take the larger of their interval errors. Its reciprocal ceiling is the rank-two bound. These interval calculations do not rely on floating-point estimates. Norm rates are descriptive logarithmic approximations; they are not used in the finite certificates.
+
+p=31, M=10, M_i=[5, 6, 7, 8, 9, 10], N=362
+ witness x=[929605659688326, 91482010044737, 2096633169723621, -1485803702386184, 7769380962816418, 3478943839492680]
+ C mod p=15, v_p(A)=1, reduced denominator digits=78
+ exact reciprocal-ceiling=1, finite denominator lower bound=1
+ rank-two rows=[[1527739719180907, -5357284226200055, -2436669795027187, 6195877770142198, -1017494800753858, -26164249781780], [929605659688326, 91482010044737, 2096633169723621, -1485803702386184, 7769380962816418, 3478943839492680]]
+ rank-two reciprocal-ceiling=1, rank-two basis norm rate/M approximately 3.610173458037
+
+p=61, M=20, M_i=[15, 16, 17, 18, 19, 20], N=631
+ witness x=[-37746640079359445622595719881, 1464261064858609261080849016721, 2239555918796377231370174406954, -5355510402571417793320404249109, 2357302693217180396476573877390, 5873988502075459685779955881910]
+ C mod p=9, v_p(A)=1, reduced denominator digits=159
+ exact reciprocal-ceiling=150997, finite denominator lower bound=150997
+ rank-two rows=[[615716949489182220975966731063, 3279867871489038307467315153622, -2379608443751093379911399738982, 3207405253692348826986198568661, 5882263771462454086997069151583, -41286102993001457517799876065], [-37746640079359445622595719881, 1464261064858609261080849016721, 2239555918796377231370174406954, -5355510402571417793320404249109, 2357302693217180396476573877390, 5873988502075459685779955881910]]
+ rank-two reciprocal-ceiling=21453, rank-two basis norm rate/M approximately 3.542404333258
+
+p=97, M=32, M_i=[27, 28, 29, 30, 31, 32], N=950
+ witness x=[-27173839450926796243489976848291090401738095538, 34876682120139344031057774508469851934183654953, 42923439306294149853940036245207764273497633201, 10471070197426403980830442606793979924666215205, -80016296311141129498323572972845772034186278966, 125684793049199713762532922627622513426607041816]
+ C mod p=68, v_p(A)=1, reduced denominator digits=255
+ exact reciprocal-ceiling=426123491894, finite denominator lower bound=426123491894
+ rank-two rows=[[-27173839450926796243489976848291090401738095538, 34876682120139344031057774508469851934183654953, 42923439306294149853940036245207764273497633201, 10471070197426403980830442606793979924666215205, -80016296311141129498323572972845772034186278966, 125684793049199713762532922627622513426607041816], [36434032725621225142392637827938493715724620917, -60938244779736673549013409161927194528660375498, 164137939503014075187850482521204277058726849809, 160794358217256759256814197096260820039203021460, -26836477885586991916135720617629854851917953601, 28023104578586189051900863693229871001116132512]]
+ rank-two reciprocal-ceiling=93757584615, rank-two basis norm rate/M approximately 3.389065822340
+
+p=151, M=50, M_i=[45, 46, 47, 48, 49, 50], N=1444
+ witness x=[4290272426206408294321670777483073107431223431848726135241539173231990570982, 13632277634544403254693664957940303269409033240370350957430990257531603251427, -8542143618241670586676687591207135320224837001592598509151756372932811802194, -95489165057321415731659222538629415085412118446684860312532681161382319415100, 52217906837657814695310876555275359098139141927902551481804869876258867715150, 9492234800139456923961961656287784883942820795901379428092810040146156673122]
+ C mod p=77, v_p(A)=1, reduced denominator digits=403
+ exact reciprocal-ceiling=8084023208103, finite denominator lower bound=8084023208103
+ rank-two rows=[[6784146506507893340228156524118073432449924788466401618029639884994072001931, -18831784814854050010399297331144900916138815799724228501956855007189090239914, -19011183230248119862390750959535987546593220508797677883158461525249224965128, 13872084495604998290360705007368409302646849790079706795214912735813049696074, 18867794751807985256209695489719470200139105079676232259642828348554466505405, 10207225751728151459706427380043226737738669099197624785529467171344956683830], [4290272426206408294321670777483073107431223431848726135241539173231990570982, 13632277634544403254693664957940303269409033240370350957430990257531603251427, -8542143618241670586676687591207135320224837001592598509151756372932811802194, -95489165057321415731659222538629415085412118446684860312532681161382319415100, 52217906837657814695310876555275359098139141927902551481804869876258867715150, 9492234800139456923961961656287784883942820795901379428092810040146156673122]]
+ rank-two reciprocal-ceiling=7154202475147, rank-two basis norm rate/M approximately 3.512190357762
+
+ACTIVE WX REGISTER (focused local target)
+----------------------------------------
+WX01 | OPEN | KGRH_ZETA_SPECIFIC_DIAGONAL_GAUSS_DIRECTIONAL_GAP
+Required: for the explicit zeta approximants above, and every k,J>=1, establish some fixed j>=J such that the finite critical-zero receiver has liminf_q |C_{q,k,j!}|<=1/2 (BX41). Sufficient route: prove liminf_q E_{q,k,j!}/(log q)^2=0 on the single disk U (BX42), using only established inputs or explicitly scoped noncircular CX. The finite receiver gap and the single-disk energy estimate are alternative routes to the same focused endpoint, not two additional required WX. New alternative (BX49): prove the cofinal real-part gap liminf_q Re(Lmom_{q,k,j!}^+)/log log q<=1/2 for the explicit zeta approximants, unconditionally, or the same gap with Lmom at s=1 under CX01. This is equivalent to KGRH_WC, not a proof of it. BX47 gives rational saturation at log log q+O(1), so an estimate relying only on nonzero numerator, Weil cancellation and GRH cannot prove a strict gap for every limiting real phase. None of these routes follows from the supplied 2RH assumptions alone by any known derivation in this dossier. No zeta-specific estimate has been proved. Deriving it by first invoking the irrational-leading-coefficient theorem at alpha_k would be circular. Do not mark WX01 closed just by naming a new conjecture.
+Alternative arithmetic formulation (BX54–57): prove forall k>=1,j>=2 exists N>=0 with C(2k+1,j!,N), equivalently the explicit modular inequality r_N+j! T_N<=D'_N. This is an exact equivalent to KGRH_WC, not a proof of it. BX50–53 show why averaged Gauss bounds alone are insufficient; BX58 shows why naive denominator clearing of the positive Euler expansion cannot produce a vanishing integer linear form. The finite rational checks in BX57 are not a closure of this universal endpoint. All the above are alternative routes to the same single WX01.
+
+BX59–63 supply an arithmetic audit of the approximation route: exact Lucas contraction at odd prime powers, true reduced odd-denominator exponential rate s, exact dyadic valuation, intrinsic divergence of the reduced Euler cleared error, and a positive integer-polynomial full-LCM obstruction. The naive Euler route cannot be repaired by merely computing reduced denominators. A distinct construction exploiting coefficient cancellation, a different approximation class, or a genuine zeta-specific spectral estimate is required. The modular certificate existence itself remains open for all unknown odd-zeta values. These are restrictions on proof strategies, not a proof of rationality or irrationality.
+
+Alternative Padé route (BX64–75): the isolated single-odd-zeta linear forms have eventual prime-index nonvanishing and exponential upper bounds, but neither a sufficiently large denominator gcd G_n nor a sufficiently large primitive coefficient gcd Gstar_n has been proved. For each h, a sufficient route is to select K>=h with kappa=-sup Psi>0 and infinitely many prime indices n, M=floor(n/K), with liminf log Gstar_n/M > (2h+1)K-kappa. This route would establish the corresponding irrationality and therefore the weak cofinal KGRH endpoint. The exact prime-power and digit contractions, the finite-field degree criterion and the unconditional prime-window saving are partial arithmetic results, not a proof of the sufficient gcd bound. These are alternative sufficient mechanisms for the single WX01, not added mandatory endpoints.
+
+Continuation (BX76–85): the optimized contour reduces the zeta(7) sufficient primitive gcd threshold to 21-kappa7*=16.947749804... . BX81–82 give all LCM denominator digits at p>sqrt(n+M) with exact carry correction; they do not prove cancellation across sufficiently many primes. BX83–85 establish neighbor separation, exact prime-local Smith structure and multiplicity of distinct rational approximants. No estimate controlling the global common numerator factors or giving the required primitive gcd growth has been proved. These are partial results within the same alternative Padé route to WX01; no additional mandatory WX endpoint is introduced.
+
+Continuation (BX86–95): the six-kernel congruence lattice supplies potentially zero small integer linear forms, and rank-two short images would suffice. The improved alternative is to escape the index-p sublattice Lambda' using the modular witness p|A, p not dividing C. The exact relative transference theorem controls the shortest escaping vector through the new dual cosets only. For each h a sufficient route is liminf_p (-log delta_p)/M < kappa_{h,K}, for an admissible fixed kernel scale and fixed J. For zeta(7) with h=K=3,J=6 the threshold is 4.052250196247212... . Neither this relative dual gap estimate nor the older rank-two/global gcd estimates have been proved asymptotically. The finite certificates at p<=151 do not establish an infinite subsequence. All these are alternative sufficient mechanisms for the same open WX01, not added mandatory endpoints.
+
+SYNTHESIS / EVIDENCE
+-------------------
+Prior architecture: Artin-Schreier/Weil RH (established AX04) + universal Dedekind RH (CX01) + Gauss-directional transfer. Prior GDMRH is recorded as CX02, not automatically admitted or called a literature conjecture. The present weak route supplies the full arithmetic, centered primitive, and real-axis transfer bridges as BX38–43 relative to the stated dependencies. It reduces the previous uniform compactness demand to a single-disk subsequence sublog-squared energy sufficient condition and, more directly, one finite zero-resolvent gap. BX44–49 additionally replace zero sums by a single directional moment of logarithms of Dirichlet L-values, with an exact log-log conductor normalization. The moving-point comparison is unconditional; the comparison at s=1 uses CX01 via AX06. No claim that CX01 or 2RH proves the new gap, no claim of novelty verification, and no Lean execution or worker assignment. This focused dossier leaves the parent strong KGRH/irrational completion/scalar spiral WX register intact.
+
+Continuation audit: the mounted version had BX38–49 (190 lines), rather than the earlier chat's reported BX38–53. BX50–53 have been reconstructed here from the chat with full proofs before adding BX54–58. No existing endpoint removed. BX54–58 contract the target to a positive arithmetic defect and explicit finite modular certificate, and identify the denominator-clearing obstruction. These new endpoints use no conjectural input. Exact finite checks were performed in ordinary Python rational arithmetic; no local Lean/Lake/kernel execution. The universal certificate existence remains WX01. Provider pin and repository branch have not been verified; no publication or external literature novelty check.
+
+Continuation audit (BX59–63): added classical AX07, and five paper-closed endpoints. Exact Python Fraction checks verified 9,432 instances of the Frobenius congruence (s=3,5,7,9,11; 1<=N<=128; all applicable odd primes p<=N) and 35 dyadic valuations (h=1,...,7 for the same exponents). An initial test at h=0 revealed the denominator-exponent boundary case, corrected explicitly in BX61. Finite tests are consistency checks only; the general proofs are above. No new CX used. No Lean execution, remote worker assignment, repository publication, provider-pin verification, or literature novelty verification performed.
+
+Continuation audit (BX64–75): the actual mounted file at the start of this turn stopped at BX63. Restored BX64–70 from the preceding chat, supplying the binomial derivative denominator proof, contour estimate and stationary-point derivation. Added BX71–75 (prime-power contraction, digit factorization, finite-field degree cancellation, prime-window savings and primitive coefficient reduction). Exact Python Fraction/integers checks: 1,497 positivity/coefficient cases, 11,373 prime-power contraction cases (both Bcal and Ccal), 11,373 digit factorizations, 2,286 strict degree-vanishing cases, 316 boundary nonvanishing cases, and 1,124 v=0 Vandermonde identities. Tests covered h=1..4, n=1..36 and admissible M, primes <=43 as applicable; digit degree tests used all r,v<p. Finite tests are consistency checks only. AX08 added; no additional CX. The original conjectural KGRH target and active WX01 are unchanged. No local Lean execution, remote worker assignment, literature novelty verification, pinned-provider verification or repository publication.
+
+Continuation audit (BX76–85): the mounted file actually ended at BX75 (342 lines); restored BX76–80 from the preceding response, with the stationary branch and convexity/concavity proof for BX77 and complete first-order block derivation for BX78. Added BX81–85. Exact Python Fraction checks on h=1..4, n=1..36, admissible M, all primes p<=n with p^2>n+M verified 8,552 all-layer congruences and 8,552 carry-correction congruences; 538 adjacent prime-index ratio valuations passed for h=1..4 and primes <=43. These checks are consistency tests only; the general proofs are above. No new CX used. No local Lean execution, remote worker assignment, repository publication, provider-pin verification, or literature novelty verification performed. The active target and single WX01 remain unchanged.
+
+Continuation audit (BX86–95): the actual mounted file ended at BX85 (397 lines), so BX86–90 were restored from the preceding response, with the coefficient-growth proof, congruence-lattice argument and explicit rank-two criterion. Added BX91–95, including the exact Gaussian relative transference proof, the modular escaping-vector criterion and the finite denominator bound. Added AX09 (classical lattice facts) and AX10 (Gaussian Poisson summation). Recomputed exact lattice bases and coefficient images at p=31,61,97,151 using ordinary Python integers, rational arithmetic, HNF and LLL; checked lattice determinant/index, congruences, rank-two determinants, and exact Euler rational intervals. The finite witness vectors and recomputation instructions are retained. The bound b>=8084023208103 at p=151 is an exact finite denominator exclusion. The relative dual rate and universal WX01 remain open. No new CX used, no local Lean/Lake/kernel execution, no remote assignment or compilation, no repository publication, no provider-pin verification, and no external literature novelty verification performed.
+
+Remaining WX endpoints: 1
