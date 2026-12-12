@@ -79,7 +79,7 @@ theorem restriction_of_twists (hd : FixedProgressionDensity) (M : ℕ) (hm : 0 <
   have hcard : ((primeWindow 0 X).card : ℂ) ≠ 0 := by
     have hnat : 0 < (primeWindow 0 X).card := Finset.card_pos.mpr ⟨2, hmem⟩
     exact_mod_cast hnat.ne'
-  rw [div_div_div_cancel_right₀ hcard]
+  rw [Pi.div_apply, div_div_div_cancel_right₀ hcard]
 
 /-- The two divisibility requirements amount to a single residue class. -/
 theorem levelPrimes_as_progression (k j h X : ℕ) :

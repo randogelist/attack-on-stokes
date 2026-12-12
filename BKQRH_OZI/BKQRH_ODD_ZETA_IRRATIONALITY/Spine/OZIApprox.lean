@@ -31,21 +31,30 @@ private theorem ozi_power_le (k p n : ℕ) (h : p < n) :
     pow_add (n : ℝ) (k+1) (k+2),
     ← div_div, ← mul_div_assoc, mul_div_cancel₀ _ (pow_pos hn _).ne']
 
-theorem ozi_scaled_error_le (k p : ℕ) :
-    |(p : ℝ)^(k+1) * oziEuler k p - (p : ℝ)^(k+1) * oddValue k| ≤
+set_option maxHeartbeats 800000 in
+private theorem ozi_scaled_tail_le (k p : ℕ) :
+    (p : ℝ)^(k+1) * harmonicTail k (p+1) ≤
       ∑' i : ℕ, 1 / ((i + (p+1) : ℕ) : ℝ)^(k+2) := by
   have hg : Summable (fun n : ℕ => 1 / (n : ℝ)^oddOrder k) :=
     Real.summable_one_div_nat_pow.mpr (by unfold oddOrder; omega)
   have ht : Summable (fun n : ℕ => 1 / (n : ℝ)^(k+2)) :=
     Real.summable_one_div_nat_pow.mpr (by omega)
+  have hs : Summable (fun i : ℕ => 1 / ((i + (p+1) : ℕ) : ℝ)^oddOrder k) :=
+    (summable_nat_add_iff (p+1)).mpr hg
+  have hb : Summable (fun i : ℕ => 1 / ((i + (p+1) : ℕ) : ℝ)^(k+2)) :=
+    (summable_nat_add_iff (p+1)).mpr ht
+  rw [harmonicTail, ← hs.tsum_mul_left]
+  exact (hs.mul_left ((p : ℝ)^(k+1))).tsum_le_tsum
+    (fun i => ozi_power_le k p (i+(p+1)) (by omega)) hb
+
+set_option maxHeartbeats 800000 in
+theorem ozi_scaled_error_le (k p : ℕ) :
+    |(p : ℝ)^(k+1) * oziEuler k p - (p : ℝ)^(k+1) * oddValue k| ≤
+      ∑' i : ℕ, 1 / ((i + (p+1) : ℕ) : ℝ)^(k+2) := by
   have hnn : 0 ≤ (p : ℝ)^(k+1) := pow_nonneg (Nat.cast_nonneg _) _
   rw [abs_sub_comm, ← mul_sub, abs_of_nonneg
     (mul_nonneg hnn (sub_nonneg.mpr (oziEuler_upper k p)))]
-  refine (mul_le_mul_of_nonneg_left (oziEuler_tail k p) hnn).trans ?_
-  have hs := (summable_nat_add_iff (p+1)).mpr hg
-  rw [harmonicTail, ← hs.tsum_mul_left]
-  exact (hs.mul_left _).tsum_le_tsum (fun i => ozi_power_le k p (i+(p+1)) (by omega))
-    ((summable_nat_add_iff (p+1)).mpr ht)
+  exact (mul_le_mul_of_nonneg_left (oziEuler_tail k p) hnn).trans (ozi_scaled_tail_le k p)
 
 theorem ozi_scaled_error_zero (k : ℕ) :
     Tendsto (fun p : ℕ => (p : ℝ)^(k+1) * oziEuler k p -

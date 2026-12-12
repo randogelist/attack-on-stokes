@@ -1,4 +1,5 @@
 import BKQRH_OZI.Spine.VonMangoldt
+import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.EMIntegral
 import BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DiskSamples
 import BKQRH_OZI.Spine.Apery
 import BKQRH_OZI.Spine.Density
@@ -44,5 +45,12 @@ theorem bkqrh_implies_ozi_from_samples
     (hw : MangoldtPolynomialWeyl) (he : EM12Estimate) (hs : DiskSampleAccuracy) :
     CX_BKQRH → OZI :=
   bkqrh_implies_ozi_from_estimates hw he (diskCoefficientTests_of_samples hs)
+
+/-- The order-twelve integral identity supplies the error estimate.
+The exact identity, sample accuracy and cancellation remain explicit. -/
+theorem bkqrh_implies_ozi_from_integral
+    (hw : MangoldtPolynomialWeyl) (he : EM12Identity) (hs : DiskSampleAccuracy) :
+    CX_BKQRH → OZI :=
+  bkqrh_implies_ozi_from_samples hw (em12Estimate_of_identity he) hs
 
 end BKQ

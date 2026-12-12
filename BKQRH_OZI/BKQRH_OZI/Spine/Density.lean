@@ -115,7 +115,7 @@ theorem fixedProgressionDensity : FixedProgressionDensity := by
   have hw : primeWindow 0 X = Nat.primesLE X := by
     ext p
     simp [primeWindow, Nat.primesLE_eq_filter_range]
-  rw [div_div_div_cancel_right₀ (zero_lt_one.trans hx).ne',
+  rw [Pi.div_apply, div_div_div_cancel_right₀ (zero_lt_one.trans hx).ne',
     mul_div_mul_right _ _ (Real.log_pos hx).ne', hw, primesOneMod]
 
 end BKQ

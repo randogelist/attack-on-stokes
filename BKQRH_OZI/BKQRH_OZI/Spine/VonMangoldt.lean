@@ -97,7 +97,7 @@ theorem primePolynomialWeyl_of_mangoldt
     ext p
     simp [primeWindow, Nat.primesLE_eq_filter_range]
   unfold f
-  rw [div_div_div_cancel_right₀ hn, ← Finset.mul_sum, mul_comm (Real.log X : ℂ),
+  rw [Pi.div_apply, div_div_div_cancel_right₀ hn, ← Finset.mul_sum, mul_comm (Real.log X : ℂ),
     mul_div_mul_right _ _ hl, hp]
 
 end BKQ

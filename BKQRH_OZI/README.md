@@ -90,6 +90,19 @@ The derivatives of the explicit formula must still be related to these
 centers within 10⁻⁶ in Lean. The finite calculation cannot establish the
 analytic remainder or the prime limit.
 
+The [integral reduction](BKQRH_ODD_ZETA_IRRATIONALITY/Spine/EMIntegral.lean)
+starts from the exact Euler–Maclaurin identity at cutoff 16. Writing
+u = x(1−x) on [0,1] gives
+
+    B₁₂(x) = −691/2730 + 5u² + 10u³ + (17/2)u⁴ + 4u⁵ + u⁶.
+
+Since 0 ≤ u ≤ 1/4, [the polynomial bound](BKQRH_ODD_ZETA_IRRATIONALITY/Spine/EMBernoulli.lean)
+gives |B₁₂(x)| ≤ 1/3. For Re w ≥ −1 the absolute integral of the
+remainder kernel is at most 16⁻¹⁰/30. After division by 12! the resulting
+coefficient is 729/1925 of the previous allowance. The theorem
+`bkqrh_implies_ozi_from_integral` still takes three explicit inputs,
+`MangoldtPolynomialWeyl`, `EM12Identity` and `DiskSampleAccuracy`.
+
 ## Native source configuration
 
 - Package directory `BKQRH_OZI` in randogelist/attack-on-stokes
