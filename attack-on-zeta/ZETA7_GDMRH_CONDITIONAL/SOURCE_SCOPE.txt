@@ -404,3 +404,16 @@ worker leaner-e-01. No cancellation, restart, additional execution slot,
 provider pin adoption, local Lean, explicit hashing or CI state polling.
 Final four-input closure and actual AHVR/zero-supply derivation remain
 outstanding. A successful intermediate work check is not certification.
+
+LEANX PREPARATION — GDMRHCP, literal AHVR input and Poisson bridge
+-----------------------------------------------------------------
+Operator explicitly requests source construction only, no compilation.
+AHVRLiteral extracts actual donor definitions and all seven CharacterWitness
+fields under their historical names. The only completion change is reference
+to the identical SharpCutoff xi formula. No donor global GRH proof imported.
+AHVRPoisson derives nonvanishing from determinant positivity and derives
+the occurrence Poisson identity by differentiating the determinant and
+actual amplitude; then the actual local analytic residue and dominated
+fiber limit identify multiplicities. It composes with PoissonCentered.
+These are uncompiled candidate proof bodies, not kernel evidence.
+No new CX or Lean execution/CI submission. All previous requests preserved.
