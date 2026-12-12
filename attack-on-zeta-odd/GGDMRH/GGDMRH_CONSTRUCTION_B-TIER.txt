@@ -1,6 +1,6 @@
 GGDMRH_CONSTRUCTION
 ===================
-VERSION: 1.8
+VERSION: 1.9
 BRANCH: main
 MODE: B-Tier
 TARGET: GGDMRH_CONSTRUCTION
@@ -9,7 +9,12 @@ ORIGINAL SOURCE SNAPSHOT: 2d7daa20aabfb89b618fd04e6f6fdd90ffe02723
 REVISION 7 SOURCE SNAPSHOT: b462a43616f5e59bc8aa1d6b8d4727d252bd4ba8
 REVISION 8 SOURCE SNAPSHOT: 48744094c7ffc2f11c421ddd492a47f9890ae278
 REVISION 9 SOURCE SNAPSHOT: b69725b9be9fd536f167adfc60f727072632248f
+REVISION 10 SOURCE SNAPSHOT: a0d5cfc64e068da5c5d13f4552d519837976e110
 CURRENT RESULTS: Sections 19--20, BX-51--53. See (U8) for WX-01.
+RELATED THEOREM: GGDMRH_URH_JUNCTION_B-TIER.txt, BX-01--11.
+That conditional target adopts CX-MIX (C4) alongside CX-U. Its
+density-one construction gives the full family and the zeta(7)
+specialisation. The URH-only target in this file is unchanged.
 OPTIONAL INPUTS: (C4) for GGDMRH and (C7) for zeta(7) alone.
 REQUESTED ROUTE: URH(U_sel) -> GGDMRH(F_zeta) -> GDMRH_7^cofinal.
 The first implication is open. The selected URH premise supplies
@@ -3512,7 +3517,7 @@ No new Lean execution, work pass, certificate or priority claim.
 19. REVISION 9 — CANDIDATE CORRELATION INPUTS FOR WX-01
 ===================================================================
 Base on main: b69725b9be9fd536f167adfc60f727072632248f.
-The proposed inputs below are optional, unproved, and not adopted.
+The proposed inputs below are unproved and optional for this file.
 They are project proposals, with no claim of published equivalents.
 The target remains the implication from URH alone.
 
@@ -3628,7 +3633,8 @@ Indeed the centered summands are O_{D,H}((1+gamma^2)^(-1)) there.
 Apply the uniform zero bound and sum_psi |b_a(psi)|<=sqrt(q-1).
 This extension is only for the high part.
 
-CX-MIX  PROPOSED ONLY. For every fixed k>=1, L>=2 and arbitrarily
+CX-MIX  ADMITTED ONLY IN THE CONDITIONAL JUNCTION DOSSIER.
+For every fixed k>=1, L>=2 and arbitrarily
 large fixed integers H, for all sufficiently large dyadic Q, require
 the ONE-SIDED inequality
   Avg_{Q<=q<2Q, q prime} C_q(a(q,Q),H) <= C_{k,L,H} Q^(1/H).     (C4)
@@ -3770,7 +3776,12 @@ diagonal bound and unconditional mean over all numerators.
 BX-52 proves the conditional implication (C4) -> (C6) under CX-U.
 BX-53 proves the separate implication (C7) -> (C12) under CX-U.
 CX-U is the requested URH premise on the existing selected family.
-CX-MIX and CX-SIX are proposals only. Neither has been admitted.
+Neither CX-MIX nor CX-SIX is admitted for the URH-only construction.
+The separate GGDMRH_URH_JUNCTION_B-TIER.txt adopts CX-MIX (C4).
+There BX-04 bounds the exceptional proportion, BX-06 transfers to
+compacts, BX-07/08 construct simultaneous witnesses of relative prime
+density one, and BX-09--11 prove the conditional zeta(7) conclusion.
+The height-six alternative remains unused.
 
 WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
 The original question asks for GGDMRH from URH alone. Establishing

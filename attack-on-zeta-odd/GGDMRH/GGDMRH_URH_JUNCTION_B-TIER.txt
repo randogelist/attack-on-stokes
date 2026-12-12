@@ -1,0 +1,377 @@
+GGDMRH_URH_JUNCTION
+===================
+VERSION: 1.0
+BRANCH: main
+MODE: B-Tier
+TARGET: GGDMRH_URH_JUNCTION_CONDITIONAL
+SOURCE SNAPSHOT: a0d5cfc64e068da5c5d13f4552d519837976e110
+PROVIDER PIN OBSERVED: randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
+PATCH NOTES OBSERVED AT: 65bf1f1591988e0fb3b73260a2bee50ab815506d
+PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS (unchanged)
+STATUS: conditional theorem proved on paper. No Lean verification.
+ACTIVE CX: CX-U and CX-MIX (C4). Both are unproved hypotheses.
+
+1. STATEMENT AND SCOPE
+======================
+With CX-MIX held fixed as a research axiom, the requested chain is
+
+   URH(U_sel) -> GGDMRH(F_zeta) -> GDMRH_7^cofinal -> Irrational(zeta(7)).
+                                                                  (T)
+The last step retains Dirichlet GRH from URH. In fact
+
+   Dirichlet GRH + CX-MIX -> GGDMRH(F_zeta),                     (T1)
+   GGDMRH(F_zeta) -> GDMRH_7^cofinal,                            (T2)
+   Dirichlet GRH + GDMRH_7^cofinal -> Irrational(zeta(7)).        (T3)
+
+We also obtain irrationality of every zeta(2k+1), k>=1, conditionally.
+This dossier proves the implications. It gives no proof of either CX,
+of the implication URH -> CX-MIX, or of independence between them.
+GGDMRH_CONSTRUCTION_B-TIER.txt retains the original URH-only question.
+
+References within the repository
+  attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt D01--D06
+  attack-on-zeta-odd/GGDMRH/GGDMRH_CONSTRUCTION_B-TIER.txt
+    BX-05/06/19/44/51/52 and Section 19, equation (C4)
+  langlands-assembly/LanglandsAssembly/UniversalGrandRHBridge.lean
+  The_end_of_rh/UniversalRH/{CanonicalFamily,AxiomaticContext}.lean
+  The_end_of_rh/DirichletGRH/FromUniversal.lean
+  attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/
+    GaussDirection.lean, CenteredComparison.lean and Arithmetic.lean
+The last sources identify the intended specialization. The proof here
+is analytic and does not rely on a compiler receipt or a provider for
+an explicit-formula interface.
+
+2. INPUTS AND CARRIER
+=====================
+AX-01  Finite character orthogonality, primitive conductors, classical
+       analytic theory of primitive Dirichlet L-functions, including
+       the functional equation, nonvanishing on Re s=1, order-one
+       factorization, the Euler logarithmic derivative and Stirling.
+AX-02  Weil's additive character sum bound over a prime field for
+       nonconstant polynomials of degree smaller than the prime.
+       The prime number theorem and its fixed-progression form.
+AX-03  Elementary integral and series estimates, integration by parts,
+       two constants, Hadamard three circles, compact convergence,
+       the submean inequality, normal families and the identity theorem.
+
+CX-U   UNIVERSAL_RH_PLUS U_sel, where U_sel is selectedUniversal =
+       canonicalDownwardFamily literalDirichletFamily selectedFamilies.
+       For every represented M and complex rho, if U_sel marks rho as
+       a nontrivial zero of M then Re rho=1/2. Keep the existing tags.
+       Role: place all actual primitive Dirichlet zeros on the line.
+
+[BX-01] SELECTED_URH_TO_DIRICHLET_GRH  [CX-U, AX-01]
+Every primitive Dirichlet character, including conductor one, has
+its literal zero predicate in the Dirichlet tag. The map into the
+selected family preserves the complex number at a zero. Applying CX-U
+at that tag gives Re rho=1/2 at every zero in the open critical strip.
+This is the canonicalDirichletCover restriction used by
+DIRICHLET_GRH_OF_UNIVERSAL_COVER. By AX-01 these are all zeros of the
+entire primitive completions below. No separate Dedekind or Artin
+hypothesis is used. Write D for this Dirichlet GRH consequence.
+
+Definitions. Fix integers k>=1, L>=2, d=3k and put
+   alpha=zeta(2k+1), P(X)=X^(d-1)(X-1), e(x)=exp(2*pi*i*x).
+F_zeta consists of all these (alpha,P). For a prime q>max(d,L)
+and an integer a with q not dividing a, write
+   b_a(psi)=(q-1)^(-1) sum_{x in F_q^*} e(aP(x)/q) conj(psi(x)).
+Let psi run over characters modulo q and eta over characters modulo L.
+Use the primitive inducer chi=(eta psi)^* of the product modulo Lq.
+Write Xi_chi for the actual entire completion in D02, with the
+conductor factor and Riemann xi at conductor one. Sum zeros with
+analytic multiplicity, retaining repetitions across characters. Put
+   Omega={s : Re s>1/2}, rho_t=1/2+it,
+   K_s(t)=1/(s-rho_t)-1/(2-rho_t),
+   R_{q,a}(s)=sum_psi b_a(psi) sum_eta sum_{rho_t zero of Xi_chi} K_s(t).
+Only line zeros enter R. Under D these are all nontrivial zeros.
+
+GGDMRH(F_zeta) requires, for each fixed k,L, one sequence of such
+primes tending to infinity, with a nearest integer to q alpha among
+integers coprime to q (ties allowed). Require characterwise absolute
+summability and, for every open U with compact closure in Omega,
+integrability and a finite uniform bound on int_U |R_{q,a}|^2 dA.
+The sequence must be selected before U. At k=3 and L=j!, j>=2,
+the resulting slice for cofinally many j is GDMRH_7^cofinal.
+
+3. THE EXTRA RESEARCH AXIOM
+============================
+For Q=2^n let P_Q be the primes Q<=q<2Q. Let J be least with
+2^J>=4Q^3. Use only rational arithmetic for the numerator rule
+   A_{k,J}=(1-2^(-2k))^(-1) sum_{m=0}^{J-1} 2^(-m-1)
+                sum_{u=0}^m (-1)^u binom(m,u)/(u+1)^(2k+1),
+   a(q,Q)=nearest integer to q A_{k,J} among integers coprime to q,
+          breaking ties by the smaller integer.
+
+Let Z_psi(H) list Im rho for every zero rho of Xi_{(eta psi)^*}
+with |Im rho|<=H, over all eta, retaining every multiplicity. This
+statistic uses all ordinates regardless of the real part. Define
+   B_{psi,psi'}(H)=sum_{t in Z_psi(H), v in Z_psi'(H)} exp(-|t-v|),
+   C_q(a,H)=sum_{psi != psi'} b_a(psi) conj(b_a(psi')) B_{psi,psi'}(H),
+   E_q(a,H)=sum_{psi,psi'} b_a(psi) conj(b_a(psi')) B_{psi,psi'}(H).
+C_q is real by conjugate symmetry. The off-diagonal condition is
+on the two characters modulo q. The eta sums remain inside B.
+
+CX-MIX  ADMITTED HERE. For each fixed k>=1 and L>=2, for arbitrarily
+large positive integers H, there are constants C_{k,L,H}>0 and
+Q_0=Q_0(k,L,H) such that for every dyadic Q>=Q_0,
+   (1/#P_Q) sum_{q in P_Q} C_q(a(q,Q),H) <= C_{k,L,H} Q^(1/H).   (C4)
+This is the one-sided signed average from Section 19 of the construction
+dossier. Each H is fixed before Q tends to infinity. The successful H
+and constants may depend on k,L. We require no uniformity as H grows.
+It is a project conjecture on correlations between distinct characters
+in prescribed rational directions. It is not a known consequence of
+zero location. Neither GGDMRH, a sequence of good rows, nor any zeta
+irrationality is an input. The height-six alternative is unused.
+
+4. ROW SELECTION AND THE LOW ORDINATES
+======================================
+[BX-02] RATIONAL_ROWS_TO_TRUE_ROWS  [AX-02/03]
+The inner difference in A equals the integral on (0,infinity) of
+   t^(2k) exp(-t) (1-exp(-t))^m / (2k)! .
+It belongs to [0,1]. Summing the infinite geometric series under
+the integral gives the Dirichlet eta value at 2k+1, since the
+exponential factor becomes 1/(exp(t)+1). Expanding it into its
+alternating series is justified by absolute integrated convergence.
+Consequently
+   0 <= alpha-A_{k,J} <= (4/3)2^(-J) <= 1/(3Q^3).               (1)
+Also 1<alpha<5/4 by the integral comparison for the tail after 2.
+For fixed k the interval I=[A_{k,J},A_{k,J}+1/(3Q^3)] is eventually
+a positive distance from all integers and half-integers. Multiples
+of q cannot be nearest to qx for x in I. A possible rounding change
+requires I to contain (2m+1)/(2q) for some integer m. This fraction
+has reduced denominator 2q, as q is prime and half-integers are
+excluded. Boundaries for distinct primes in P_Q differ by at least
+1/(16Q^2). Hence at most one q in the block needs discarding. All
+other chosen a are true nearest integers and |a/q-alpha|<=1/(2q).
+For any admissible sequence, the same error bound holds eventually.
+
+[BX-03] ZERO_SIZE_AND_GRAM_BOUND  [AX-01/03, D for the line response]
+For a primitive constituent of conductor f<=Lq one has
+   sum_rho 1/(1+(Im rho)^2) << log(2f).                          (2)
+Indeed the real part of Xi'/Xi(2)-Xi'/Xi(-1) is twice the real
+part at 2 by conjugate reflection. At 2 the gamma, conductor,
+pole-removal and Euler terms give O(log(2f)). The centered Hadamard
+expansion has summands in real part
+   (2-Re rho)/|2-rho|^2 + (1+Re rho)/|1+rho|^2,
+which dominate a constant times 1/(1+(Im rho)^2) in the critical
+strip. This proves (2). The line sums converge absolutely and locally
+normally in Omega by the centered numerator 2-s. In particular R is
+holomorphic there for each row and #Z_psi(H)<<_{H,L} log(2q).
+
+Finite Fourier inversion gives sum_psi |b_a(psi)|^2=1 and hence
+sum_psi |b_a(psi)|<=sqrt(q-1). The diagonal therefore satisfies
+   0 <= E_q(a,H)-C_q(a,H) <<_{H,L} log^2(2q).                    (3)
+Give every atom t in Z_psi(H) weight b_a(psi), and denote the resulting
+measure by mu=sum_i c_i delta_{t_i}. Set u(x)=sum_i c_i exp(-|x-t_i|).
+Then u-u''=2mu by the derivative jumps. Integrating by parts yields
+   ||u||_{H^1(R)}^2=2 E_q(a,H),   E_q(a,H)>=0,
+   |sum_i c_i F(t_i)| <= sqrt(E_q(a,H)/2) ||F||_{H^1(R)}.        (4)
+For the inequality apply Cauchy-Schwarz to
+2 sum_i c_i F(t_i)=int (uF+u'F'). The decay of u removes boundary
+terms. For Re s>=1/2+delta, delta>0, take F(t)=K_s(t) on the full
+real line. Its H^1 norm is bounded solely in terms of delta, by
+translation and the integrals of (delta^2+t^2)^(-1) and
+(delta^2+t^2)^(-2), plus the fixed term centered at 2. Thus under D
+   |R_low(s)| <<_delta sqrt(E_q(a,H)),                           (5)
+where R_low uses |t|<=H. There is no height factor in (5).
+
+[BX-04] GOOD_ROWS_IN_EACH_BLOCK  [BX-02/03, AX-02, CX-MIX]
+At a fixed successful H, (3) and (C4) give
+   Avg_{q in P_Q} E_q(a(q,Q),H) <<_{k,L,H} Q^(1/H).
+Call q good for this test if it avoids the ambiguous rounding above
+and E_q(a(q,Q),H)<=Q^(2/H). Markov's inequality and the prime number
+theorem show that the exceptional fraction is O_{k,L,H}(Q^(-1/H))
+for H>=2. In particular every sufficiently large block has good rows.
+
+5. THE RIGHT HALF-PLANE AND CONTINUATION
+=========================================
+[BX-05] PRIMITIVE_COMPARISON_AND_LIMIT  [AX-01/02/03, D]
+For an integer n write
+   c_L(n)=sum_eta eta^*(n),     r_a=b_a(1),
+   G(n)=sum_{eta,psi} b_a(psi) (eta psi)^*(n).
+The conductor factors are coprime. For psi nonprincipal its primitive
+inducer has conductor q, and for psi principal it has conductor 1.
+Fourier inversion yields
+   G(n)=c_L(n) e((a/q)P(n))  if q does not divide n,
+   G(n)=c_L(n) r_a           if q divides n.                      (6)
+In particular |G(n)|<=phi(L), including at n=1,-1. For (n,L)=1,
+c_L(n)=phi(L) 1_{n=1 mod L}. On nonunits keep the primitive formula.
+Weil's bound on the complete polynomial sum, subtracting its term at
+0, gives |r_a|<=((d-1)sqrt(q)+1)/(q-1)<<_d q^(-1/2).
+
+For Re s>1 write, with Lambda the von Mangoldt function,
+   M(s)=sum_{n>=1} Lambda(n)G(n)n^(-s),
+   g_b(s)=(digamma((s+b)/2)-digamma((2+b)/2))/2, b=0,1,
+   T(s)=(1/2) sum_{b=0,1} (G(1)+(-1)^b G(-1))g_b(s),
+   h(s)=1/s-1/2+1/(s-1)-1.
+Taking centered logarithmic derivatives of the actual completions gives
+   R(s)=M(2)-M(s)+T(s)+r_a h(s).                                (7)
+Indeed D identifies the zero sum with the full Hadamard difference.
+Centering removes constant factors in the logarithmic derivatives,
+including the log conductor. The Euler derivative has negative sign.
+The parity projection is (1+(-1)^b chi(-1))/2. Only the two principal
+characters paired together contribute the xi pole-removal term.
+In particular at Re s>=2 the response is O_L(1+log(2+|Im s|))
+uniformly in q,a by Stirling and absolute convergence.
+
+Define G_infty(n)=c_L(n)e(alpha P(n)), with M_infty,T_infty obtained
+by substitution. On Re s>1 the limiting function is
+   B(s)=M_infty(2)-M_infty(s)+T_infty(s).                        (8)
+Along admissible rows convergence to B is locally uniform there by
+dominated convergence. There is also a power rate for all rows with
+|a/q-alpha|<=1/(2q). On Re s>=5/4 in a fixed compact set,
+   R(s)-B(s) <<_{k,L,compact} q^(-1/(4d)) log(2q).               (9)
+Here and below bounds for complex functions mean absolute values.
+For n<=N=q^(1/d)<q the difference in (6) is O_L(n^d/q).
+For n>N use 2 phi(L). Summing against log(n) n^(-5/4) gives
+O_{k,L}((N^(d-1/4)/q + N^(-1/4)) log(2N)). The parity error is
+O_{k,L}(1/q) on the compact, and r_a h is O_{k,L,compact}(q^(-1/2)).
+This proves (9) including the subtraction at 2.
+
+[BX-06] FIXED_HEIGHT_TO_COMPACT_BOUND  [BX-03/05, AX-03, D]
+For a compact K in Omega put R_K=max(1,max_{s in K}|s-2|).
+For H>=4R_K, with E=E_q(a,H), we claim
+   sup_K |R| <= C_{K,L}(1+sqrt(E))(2q)^(4R_K/H).                (10)
+In the disk |s-2|<=H/2 the high part R_high=R-R_low extends
+holomorphically to a neighborhood by its centered series. Indeed for
+|t|>H, |s-rho_t|>=|t|/2, so the summand is O(H/(1+t^2)).
+Equation (2) and the coefficient l1 bound give
+   sup_{|s-2|<=H/2} |R_high(s)| <<_L H sqrt(q) log(2q).
+Only the high part is continued across the line.
+
+In the left half of this disk use V(s)=R_high(s)/(3-s)^2. On the
+arc, |3-s|>=H/2 and hence |V|<=C_L(2q). On the diameter Re s=2,
+(5) and (7) give |V|<=C_L(1+sqrt(E)), uniformly including its ends.
+Write z=2(2-s)/H. In the right half unit disk the harmonic measure
+of the circular arc is
+   u(z)=(4/pi) Re arctan(z)=(2/pi) arctan(2 Re z/(1-|z|^2)).
+It is harmonic with boundary values 0 on the diameter and 1 on the
+open arc. The two endpoints have harmonic measure zero. On the part
+of K with Re s<=2, |z|<=1/2, so
+   u(z) <= (16/(3 pi))|z| <= 4R_K/H.
+Two constants applied to log|V| gives there
+   |V(s)| <= C_L (1+sqrt(E))^(1-u(z)) (2q)^u(z).
+Restoring the bounded factor on K, adding (5) with the distance of K
+to the line and using (7) on Re s>=2 proves (10).
+
+6. SIMULTANEOUS WITNESSES
+==========================
+[BX-07] COMPACT_CONVERGENCE_ON_GOOD_ROWS  [BX-04/05/06, AX-03]
+!!  For each compact a single fixed height gives a power rate on all
+its good rows. This permits a common density-one set in BX-08.
+
+Use s(w)=1/2+(3/2)(1+w)/(1-w) from the unit disk onto Omega. For
+|w|<=1/8 the real part is at least 5/3. Fix 1/8<r<1, put r'=(1+r)/2,
+K'=s({|w|<=r'}) and lambda=log(r'/r)/log(8r') in (0,1).
+Choose one successful fixed H>=4R_{K'} large enough that
+   beta=(1+4R_{K'})/H < lambda/(8d).                             (11)
+This choice precedes the limit in Q. Take any two good rows for
+this test from the same or consecutive dyadic blocks beginning at
+Q and possibly 2Q. Write f(w) for the difference of their responses
+at s(w). By (9), (10) and the good-row threshold,
+   sup_{|w|<=1/8} |f| << Q^(-1/(4d)) log(2Q),
+   sup_{|w|<=r'}  |f| << Q^beta.
+The constants can depend on k,L,r,H. Three circles gives
+   sup_{|w|<=r} |f| << Q^(-lambda/(4d)+(1-lambda)beta) log(2Q)^lambda
+                     << Q^(-lambda/(16d)).                      (12)
+Choose one representative in every sufficiently large block. Consecutive
+differences are summable by (12), since Q doubles. The representatives
+converge uniformly on the closed r-disk, with the same power rate by
+summing a geometric tail. Comparing within each block proves the rate
+for every good row. The limit is holomorphic on the interior and equals
+B on the small disk. For varying r and choices of H, the limits agree
+on overlaps by the identity theorem, with boundary values following
+by continuity. They define one holomorphic function R_infty on Omega
+with R_infty=B on Re s>1.
+
+[BX-08] SIMULTANEOUS_DENSITY_ONE_GGDMRH  [BX-02/03/04/07, AX-02/03]
+Enumerate all triples k>=1, L>=2, m>=1, using r_m=1-2^(-m), one
+successful H as in (11) per triple, and its own good-row test.
+For the first j triples, choose a strictly increasing sequence of
+integer thresholds n_j>=j so that on every block Q=2^n, n>=n_j,
+all their estimates apply and the union of their bad sets occupies
+at most 1/j of the primes. Such n_j exist by the finite union bound
+and BX-04. In the n-th block keep the intersection of the first j
+good sets for the largest j with n_j<=n. Ignore finitely many initial
+blocks. Call the resulting set S.
+
+Then # {q<=X prime : q not in S}=o(pi(X)). Indeed after any fixed
+threshold n_j, the number lost up through the block containing X
+is bounded by pi(2X)/j, plus a fixed initial count. Use the prime
+number theorem and then let j increase. For every fixed triple the
+estimates hold eventually on S. This argument needs no uniformity
+in triples. The set S is a single set of primes of relative natural
+density one, without a claim of effective construction.
+
+Fix k,L. In increasing order take S above max(d,L), using true nearest
+coprime integers throughout. By BX-02 the rational rule agrees eventually
+on S for these k,L. Every compact in Omega fits in one of the chart disks.
+Thus (12) proves local uniform convergence with a power
+rate depending on the compact, k and L. In particular for every U
+in the definition the tail has uniformly bounded suprema on its
+closure. Each omitted finite initial response is holomorphic by (2),
+hence bounded on that closure as well. Multiplying the squared bound
+by the area of U supplies the required uniform integral bound and
+integrability. Characterwise summability is (2). This proves (T1),
+including the selection order. The density statement concerns the
+prime conductors q, with separate numerators for each k.
+
+7. SPECIALIZATION AND THE ARITHMETIC ENDPOINT
+==============================================
+[BX-09] GGDMRH_TO_GDMRH_SEVEN_COFINAL  [definitions only]
+At k=3 the degree is 9, P(X)=X^8(X-1), alpha=zeta(7). Given any
+integer J>=2 take j=J and L=j!. The GGDMRH sequence meets the
+KINGSApproximantsSeven and GDMRHSliceSeven conditions, literally
+including the coprime nearest lifts, primitive multiplicities, center
+at 2 and local area bounds. This gives GDMRHCofinalSeven, proving (T2).
+No RH input is needed for this specialization.
+
+[BX-10] COFINAL_SLICES_TO_IRRATIONALITY  [BX-03/05, AX-01/02/03, D]
+For any fixed k suppose the slices hold for cofinally many L=j!.
+We prove this implication from the slice definition itself, without
+using CX-MIX or the stronger convergence conclusion of BX-08.
+Suppose alpha=u/v with integers u,v and v>=1. Choose a successful
+j>=max(2,v). Then v divides L=j!. Take the sequence in this slice.
+Its responses are holomorphic by (2). For each compact in Omega,
+choose a relatively compact open neighborhood and a common positive
+radius such that disks at every point of the compact lie inside
+the neighborhood. The area submean inequality for |R|^2 gives
+uniform local sup bounds from the slice. Montel's theorem and an
+exhaustion give a subsequential holomorphic limit on Omega. By (7)--(9)
+and the identity theorem it equals B on Re s>1. Thus (8) continues
+M_infty(s)=M_infty(2)+T_infty(s)-B(s) holomorphically through 1.
+The gamma terms are regular there.
+
+For primes p not dividing L, G_infty(p) vanishes outside p=1 mod L.
+On that progression v divides P(p), and G_infty(p)=phi(L).
+The primes dividing L contribute a bounded finite sum. Proper prime
+powers contribute O_L(1) uniformly for real sigma>=1 since
+sum_p log(p)/(p(p-1)) converges. Hence as sigma decreases to 1,
+   M_infty(sigma)
+     = phi(L) sum_{p prime, p=1 mod L} log(p) p^(-sigma) + O_L(1).
+The sum diverges to positive infinity by the
+fixed-progression prime number theorem and partial summation.
+This contradicts boundedness near 1. This proves (T3) when k=3
+and the same cofinal implication for each k>=1.
+
+[BX-11] GGDMRH_URH_JUNCTION_CONDITIONAL  [BX-01 through BX-10]
+Apply BX-01, retain D, use (C4) in BX-04 and conclude (T1) by BX-08.
+Apply BX-09 and then BX-10 with D to get Irrational(zeta(7)).
+For the all-k corollary use BX-08 at all L=j! separately for each k
+and apply BX-10. No averaging over k or distribution of zeta values
+is asserted. For the cofinal k=3 conclusion alone the proof restricts
+to (C4) for that k and any cofinal set of factorial moduli.
+
+8. STATUS REGISTER
+==================
+AX-01--03  Classical inputs as listed.
+CX-U       Active, used via BX-01. Dirichlet GRH suffices in its place.
+CX-MIX     Active, equation (C4), used via BX-04. Research conjecture.
+BX-01--11  Closed on paper with the indicated dependencies, awaiting
+           formalization. No native run or certification is reported.
+WX         None for theorem (T) with the two displayed premises.
+Scope      Removing CX-MIX remains the separate URH-only construction
+           problem recorded in GGDMRH_CONSTRUCTION_B-TIER.txt.
+
+A-Tierability ready
+Remaining WX endpoints: 0
