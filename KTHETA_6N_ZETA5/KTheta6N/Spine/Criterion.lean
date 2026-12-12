@@ -32,7 +32,9 @@ theorem integer_scaled_eval₂ (P : Polynomial ℤ) {D : ℕ} (hP : P.natDegree 
     rw [← pow_add, Nat.sub_add_cancel hjD]
   simp only [Int.coe_castRingHom, Int.cast_mul, Int.cast_pow, Int.cast_natCast]
   rw [hb, ← hx, mul_pow]
-  ac_rfl
+  have reorder (t u c v : ℝ) : (t * u) * (c * v) = c * (u * v) * t := by
+    rw [mul_assoc t u, mul_comm t, mul_left_comm u c v]
+  exact reorder ((b : ℝ) ^ (D - j)) ((b : ℝ) ^ j) (P.coeff j : ℝ) (x ^ j)
 
 private theorem scale_mul_exp_le_one {n b : ℕ} (hb : 0 < (b : ℝ))
     (hn : 6 * Real.log (b : ℝ) ≤ (n : ℝ)) :
