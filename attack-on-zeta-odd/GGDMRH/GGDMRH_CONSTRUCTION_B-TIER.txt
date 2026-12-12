@@ -1,6 +1,6 @@
 GGDMRH_CONSTRUCTION
 ===================
-VERSION: 1.18
+VERSION: 1.19
 BRANCH: main
 MODE: B-Tier
 TARGET: GGDMRH_CONSTRUCTION
@@ -19,8 +19,9 @@ REVISION 16 SOURCE SNAPSHOT: 534b5e3148a7f1a965298add3f64d7070e558021
 REVISION 17 SOURCE SNAPSHOT: d7e07df1a9b94a74936ceb5276aabee50cac48b9
 REVISION 18 SOURCE SNAPSHOT: 6300f800bfbc2736a97649ec094659bfcc2ee71c
 REVISION 19 SOURCE SNAPSHOT: 61fc00157412b656294f43fcdd69c0665d849329
+REVISION 20 SOURCE SNAPSHOT: 4b6d7d2b43337997c70cacf7031d01f43e58653d
 CURRENT RESULTS: Sections 19--20, BX-51--53. See (U8) for WX-01.
-RELATED THEOREM: GGDMRH_URH_JUNCTION_B-TIER.txt, BX-01--60.
+RELATED THEOREM: GGDMRH_URH_JUNCTION_B-TIER.txt, BX-01--65.
 The new equivalent test for WX-01 is (29) there. The one-word
 arithmetic test (40) there is for the downstream conclusion only.
 The density-one construction there is conditional on (C4).
@@ -3788,7 +3789,7 @@ BX-52 proves the conditional implication (C4) -> (C6) under CX-U.
 BX-53 proves the separate implication (C7) -> (C12) under CX-U.
 CX-U is the requested URH premise on the existing selected family.
 CORRECTION: Neither (C4) nor (C7) is admitted. The separate dossier
-GGDMRH_URH_JUNCTION_B-TIER.txt v1.9 uses classical Dirichlet GRH
+GGDMRH_URH_JUNCTION_B-TIER.txt v1.10 uses classical Dirichlet GRH
 as the literature conjecture supplied by the selected URH premise.
 Its BX-04/07/08/11 prove the conditional density-one construction
 with (C4) explicit. Its BX-12--14 compare the named literature
@@ -3833,6 +3834,10 @@ Junction BX-55--60 identify the pole of the arithmetic resolution
 series, the Euler factors of the dilation counts, and the intrinsic
 exception residue at 2. Formula (118) is equivalent to the downstream
 universal assertion. No estimate resolving WX-01 follows.
+Junction BX-61--65 identify the first rational exception via a real
+zero, separate ordinary RH from the additional arithmetic assertion
+in (126), and give a nonreal zero-density alternative. The comparison
+using numerical MZV grading does not construct the required rows.
 
 WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
 The original question asks for GGDMRH from URH alone. Establishing

@@ -1,9 +1,10 @@
 GGDMRH_URH_JUNCTION
 ===================
-VERSION: 1.9
+VERSION: 1.10
 BRANCH: main
 MODE: B-Tier
 TARGET: GGDMRH_URH_JUNCTION
+REVISION 1.10 SOURCE SNAPSHOT: 4b6d7d2b43337997c70cacf7031d01f43e58653d
 REVISION 1.9 SOURCE SNAPSHOT: 61fc00157412b656294f43fcdd69c0665d849329
 REVISION 1.8 SOURCE SNAPSHOT: 6300f800bfbc2736a97649ec094659bfcc2ee71c
 REVISION 1.7 SOURCE SNAPSHOT: d7e07df1a9b94a74936ceb5276aabee50cac48b9
@@ -47,6 +48,9 @@ test and (104)--(107) give the cofinal polynomial, pair and pi/4 formulas.
 Sections 21--22, (108)--(122), read A(S) from a pole, identify the
 Euler product of the dilation counts, and encode the full exception
 set in the residue at s=2 of the intrinsic two-variable series.
+Section 23, (123)--(130), tests RH assumptions. A real zero records
+the first rational exception. Zero-freeness of B on Re s>1/2 is
+equivalent to ordinary RH together with the arithmetic target.
 
 1. STATEMENT AND SCOPE
 ======================
@@ -69,7 +73,7 @@ alone. The original construction problem remains unchanged.
 CORRECTION: v1.0 treated a sufficient estimate devised in this project
 as an admitted research axiom. Under the literature requirement this
 estimate is a possible way to solve WX-01. It carries no admission.
-The conditional implications remain valid. See Sections 8--10 and 23.
+The conditional implications remain valid. See Sections 8--10 and 24.
 
 References within the repository
   attack-on-zeta-odd/GGDMRH/GGDMRH_DEFINITION_B-TIER.txt D01--D06
@@ -2840,7 +2844,197 @@ The zeta series are derived from the BKQR resolution and prime
 experiments. They do not inherit an extra zero-free region from RH,
 and they do not supply the selected rows required in (T).
 
-23. STATUS REGISTER
+23. TESTING RH ON THE NEW ZETA FUNCTIONS
+=========================================
+Question. Does an RH hypothesis from the literature make (118)
+follow? The arithmetic target in this section is O: zeta(2k+1)
+is irrational for every k>=1. An equivalent zero condition on a
+new function is useful for analysis, but will not be treated as an
+independent conjectural input. In particular no new CX is admitted.
+
+Let B(s)=B(1,s) of (115), a_k=zeta(2k+1)-1, and
+  rho=sum_{k: zeta(2k+1) rational} a_k,  a=1/4-rho.
+By (117), B(s)=a zeta(s)+rho zeta(s-1), and O iff rho=0. The value
+a is positive by Apery's theorem on zeta(3). All zeros below are
+zeros of the meromorphic function. Poles do not count as zeros.
+
+[BX-61] REAL_ZERO_AND_THE_FIRST_RATIONAL_EXCEPTION
+Dependencies: BX-58/59, Apery, elementary estimates. No CX.
+!!  Write sigma_N=2-4^(-N) for N>=1. One has the separated alternatives
+  A(N)=N    -> B(sigma_N) > (3 zeta(2)-4)/16 > 0,
+  A(N)<N    -> B(sigma_N) < (zeta(7/4)-2)/4 < 0.                 (123)
+If any rational exception exists, write K for the least index with
+zeta(2K+1) rational. The function B then has exactly one real zero
+sigma_* in (1,2). It is simple, and
+  2-4^(-(K-1)) < sigma_* < 2-4^(-K).                            (124)
+If all are irrational B has no real zero on (1,2).
+
+Proof. Put d=4^(-N). The zeta tail identity used in (119) gives
+  sum_{k>N} a_k = sum_{m>=2} m^(-2N)/[m(m^2-1)] < d/4,
+since the weights 1/[m(m^2-1)] sum to 1/4 and the bound is strict
+for m>2. But a_N>d/2 using just the term m=2 and the positive tail.
+Hence rho<d/4 when A(N)=N and rho>d/2 when A(N)<N.
+
+For 0<u<1, partial summation and analytic continuation give
+  zeta(u)=u/(u-1)-u int_1^infinity {x} x^(-u-1) dx,
+so 1/d-1 < -zeta(1-d) < 1/d. Also
+  4/3 < zeta(2) <= zeta(2-d) <= zeta(7/4) < 2.
+For the last bound, convexity gives sum_{m>=2} m^(-7/4) <=
+int_(3/2)^infinity x^(-7/4)dx=(4/3)(3/2)^(-3/4)<1.
+If rho<d/4 then B(2-d)>(1-d)zeta(2)/4-1/4. If rho>d/2 then
+  B(2-d)<zeta(2-d)/4 - 1/2 - d(zeta(2-d)-1)/2.
+This proves (123), including the strict margins.
+
+Since K>=2 by Apery, rho<1/16. For 1<sigma<=7/4 we have
+  B(sigma) > (3/16) zeta(2)-4/16 > 0.
+On 7/4<sigma<2 the derivative of each zeta term is negative.
+For the shifted term differentiate the integral formula at
+u=sigma-1>3/4. Its derivative is bounded above by
+  -1/(1-u)^2+u int_1^infinity log(x) x^(-u-1)dx
+    = -1/(1-u)^2+1/u < 0.
+The unshifted derivative is negative by the Dirichlet series.
+Therefore B decreases strictly with nonzero derivative there.
+If rho>0 its value tends to minus infinity at 2 from the left.
+Apply (123) at K-1 and K to finish the proof.
+
+In particular the first rational exception would be zeta(7) exactly
+when 31/16 < sigma_* < 127/64. A prior exception at zeta(5) would
+move the zero to the preceding interval. To distinguish zeta(7)
+without assuming anything about zeta(5), recover the entire residue:
+  rho = zeta(sigma_*)/[4(zeta(sigma_*)-zeta(sigma_*-1))].          (125)
+Then apply (119)--(120) and the two-interval test of BX-59. The zero
+would encode the full exception set. This gives no claim that such
+a zero exists or is computationally accessible.
+
+[BX-62] PRECISE_LOGICAL_STRENGTH_OF_ZERO_FREE_HYPOTHESES
+Dependencies: BX-56--58/61, classical zeta functional equation and
+theorems on the existence and location of nontrivial zeta zeros.
+Define RH_zeta to mean that every nontrivial zero of the Riemann
+zeta function has real part 1/2. It is considered here in conditional
+comparisons only. One has the exact logical equivalences
+  B has no zero on (7/4,2)          iff O,
+  B has no zero in Re s>1          iff O,
+  B has no zero in Re s>1/2        iff RH_zeta AND O.             (126)
+For necessity (123)--(124) force rho=0 in each case. Then
+B=zeta/4, so use the classical Euler product, nonvanishing on
+Re s=1 and reflection symmetry. Conversely these same facts give
+the asserted zero restrictions. Under ordinary RH the last line
+therefore has exactly the missing arithmetic content. Restricting
+a new RH to zeros in 0<Re s<1 would not even address the real
+zero of (124). Zero-freeness of B on these larger domains is not
+a literature CX in this project.
+
+The block functions exhibit a different obstruction. For a finite
+set S put b=|S|-A(S). Its cofinal zeta function is zeta(s-b), and
+the Euler form is zeta(s-b)/zeta(s). Under RH_zeta the nontrivial
+numerator zeros are on Re s=b+1/2 for EVERY b. For b>=1 take any
+nontrivial zero z of ordinary zeta. Then b+z is a genuine zero
+of the quotient, since Re(b+z)>1 and zeta(b+z) is nonzero and
+finite. For b=0 the quotient is identically 1. Consequently
+  zeta(s-b)/zeta(s) has no zero in Re s>1 iff b=0.                (127)
+This statement needs no RH. The completed numerator is symmetric
+about b+1/2. The usual weight shift of the Tate factor in (114)
+is compatible with every possible b. Requiring an unshifted
+critical line would impose the conclusion one seeks to prove.
+
+The normalized coefficients of 4 B(s) on Re s>2 are
+  c(n)=1+t(n-1),  t=4 rho in [0,1).
+For coprime m,n>1 one has
+  c(mn)-c(m)c(n)=t(1-t)(m-1)(n-1).
+Thus multiplicativity itself is equivalent to O here. One cannot
+supply an ordinary Euler product for this sum by treating the two
+summands separately. No ordinary Dirichlet, Dedekind or automorphic
+GRH statement for individual Euler factors controls zeros of an
+arbitrary additive mixture just by controlling those factors.
+This is a limitation of the proposed inference, not an independence
+result between RH and O.
+
+[BX-63] CRITICAL_LINE_COMPARISON_WITH_AND_WITHOUT_RH
+Dependencies: BX-58, classical zeta functional equation, Stirling,
+convexity, Hardy's critical-line theorem. No CX for the equivalences.
+For |t| large the functional equation gives
+  |zeta(-1/2+it)| comparable to |t| |zeta(3/2-it)|,
+and the Euler products of zeta and its reciprocal bound the last
+zeta factor above and away from zero. Convexity at 1/2 therefore
+gives, for every epsilon>0,
+  B(1/2+it)/zeta(-1/2+it) = rho + O_epsilon(|t|^(-3/4+epsilon)).
+Under RH_zeta, use its classical Lindelof consequence to improve
+the error to O_epsilon(|t|^(-1+epsilon)). The main term is unchanged.
+In particular
+  B has infinitely many zeros on Re s=1/2 iff O.                 (128)
+Indeed if rho>0 the ratio is bounded away from zero at all large
+heights, and B has only finitely many zeros in the remaining
+compact segment. If rho=0 use Hardy's theorem for zeta. Even a
+single common zero of B and zeta in the open critical strip is
+equivalent to O: zeta(s-1) has no zeros in -1<Re(s-1)<0 by the
+functional equation and the Euler product to the right of 1.
+The existence of a zeta zero in that strip does not give a common
+zero without further information about B.
+
+[BX-64] A_NONREAL_ZERO_TEST_FROM_VORONIN_UNIVERSALITY
+Dependencies: BX-58 and the classical Voronin universality theorem
+for zeta, in its closed disk form centered at 3/4 of radius <1/4.
+Reference: S. M. Voronin, Theorem on the universality of the Riemann
+zeta-function, Math. USSR-Izvestiya 9 (1975), 443--453.
+!  For any fixed 0<r<1/4 let N_B(r,T) count distinct zeros of B
+in |Re s-7/4|<r, 0<Im s<=T. Then
+  O     -> N_B(r,T)=0 for every T,
+  not O -> liminf_(T->infinity) N_B(r,T)/T > 0.                   (129)
+So even requiring sublinear growth on a subsequence in just one
+such band is equivalent to O. This is a result about nonreal zeros,
+independent of how the real zero in (124) is classified.
+
+Proof. The first claim uses the Euler product when B=zeta/4.
+Otherwise a,rho>0. Put z_0=3/4, K={|z-z_0|<=r}, and choose L>0
+with Lr>log 2+log zeta(7/4-r). The target
+  g(z)=-(a/rho) exp(L(z-z_0))
+is holomorphic and nonzero on K. Voronin's theorem gives a set of
+positive lower density of shifts tau>0 with
+  zeta(z+i tau)=g(z)(1+e_tau(z)),   sup_K |e_tau|<1/2.
+This follows from uniform additive approximation with error less
+than half the positive minimum of |g|. The power-series logarithm
+of 1+e_tau has modulus <=log 2, and the absolutely convergent
+Euler logarithm of zeta(1+z+i tau) has modulus <=log zeta(7/4-r).
+By Rouche's theorem,
+  L(z-z_0)+log(1+e_tau(z))-log zeta(1+z+i tau)
+has a zero in the interior of K. Exponentiating gives
+zeta(z+i tau)=-(a/rho)zeta(1+z+i tau), hence B(1+z+i tau)=0.
+Restrict tau to (r,T-r). Any one zero can account for a subset
+of shifts of length <=2r. The positive lower density of shifts
+therefore gives the second assertion. No universality hypothesis
+on B itself has been assumed.
+
+[BX-65] LITERATURE_INPUT_THAT_DOES_PROVE_THE_ARITHMETIC_STATEMENT
+Dependencies: BX-12/58 and the explicitly stated conjecture below.
+Comparison only. The project already records the weight grading
+conjecture for numerical multiple zeta values, Burgos Gil and Fresan,
+Multiple zeta values. From numbers to motives, Conjecture 1.71
+(see BX-12 for the link and source status). With Z_w the rational
+span of convergent numerical MZVs of weight w, its direct-sum
+assertion implies the following restricted consequence:
+  Z_2 intersect Z_(2k+3) = {0} for every k>=1.                    (130)
+This assertion is conjectural. It concerns numerical values, so
+a grading of formal or motivic elements alone does not supply it.
+
+For every g=2k+1>=3 the absolutely convergent product identity gives
+  0 < zeta(2) zeta(g)=zeta(2,g)+zeta(g,2)+zeta(g+2) in Z_(g+2).
+If zeta(g) were rational this would be a nonzero element of Z_2,
+contradicting (130). Thus the literature conjecture gives O, whence
+rho=0 and B=zeta/4. It does not need an RH premise. Direct grading
+also implies rational linear independence of 1 and the individual
+odd values by multiplying a finite linear relation by zeta(2) and
+separating the distinct weights. No joint algebraic independence
+is deduced from that argument.
+
+Conclusion. The old selected-family URH provides Dirichlet GRH
+in its stated scope. It has not supplied the missing Gauss-direction
+cancellation. None of the equivalences (126)--(129) is being admitted
+as a published RH conjecture. The independent sufficient input
+above is a weight conjecture and bypasses the selected-row problem.
+No assertion is made that an implication by a different argument
+is impossible, or that a literature search was exhaustive.
+
+24. STATUS REGISTER
 ===================
 AX-01--06  Classical inputs with conditional uses indicated explicitly.
 CX-D       Standard Dirichlet GRH, a conjecture. Supplied by the
@@ -2885,6 +3079,11 @@ BX-55--57  BKQR resolution series, Riemann zeta shifts and local
 BX-58--60  Intrinsic residue, recovery of the rational exceptions,
            abscissa and finite-coefficient boundary criterion. No CX.
            Required regularity at 2 in (118) remains unproved.
+BX-61--64  Real and nonreal zero tests and the critical-line
+           comparison. Classical RH only for the indicated conditional
+           comparisons. The new zero tests are not admitted as CX.
+BX-65      Optional literature grading conjecture implies all odd
+           irrationality and residue removal, independently of RH.
 WX-01 GGDMRH_ODD_ZETA_SELECTED_ROW_CONSTRUCTION remains OPEN.
       For every k>=1 and L>=2 supply one admissible sequence before
       all compact subsets of Re s>1/2, with D03--D05. This is the
