@@ -1,0 +1,362 @@
+BOREL_GEOMETRY_DALEMBERT_TOROIDAL_OPERATOR_EXTENSION
+B-TIER | Frozen endpoint | 2026-12-14
+======================================================================
+
+Repository: randogelist/attack-on-stokes
+Destination: main / Frontier_reformulation/
+Scope: auxiliary frontier reformulation; no change to the project goal
+MMSM_ALL_DIMENSIONS_BOTH_DOMAINS.
+Evidence: paper derivation only; no Lean execution or certification.
+
+0. FROZEN STATEMENT AND ENDPOINT REGISTER
+----------------------------------------------------------------------
+For each integer d >= 2, the native spatial carrier is T^d = R^d/Z^d.
+The ordinary Euclidean incompressible Navier-Stokes operator on R^d is
+unitarily represented by a coupled Bloch-Floquet family on T^d with
+quasimomentum theta in Q = [0,1)^d. Both the linear Stokes operator and
+the projected quadratic convection are transported exactly, including
+operator domains and the real solenoidal state spaces. Consequently,
+solutions in the specified finite-horizon strong or mild classes
+correspond in both directions. Existence for arbitrary data is NOT
+part of this statement.
+
+Write D_theta,j = partial_xj + 2*pi*i*theta_j and
+A_theta = -sum_j D_theta,j^2. The master operator identity is
+
+  B (-Delta_R^d) B^(-1) = direct_integral_Q A_theta dtheta,
+
+  B P_R^d B^(-1) = direct_integral_Q P_theta dtheta,
+
+  B B_R^d(u,v) = C(Bu,Bv),
+
+where B is the Bloch transform, P is the Leray projector,
+B_R^d(u,v) = P_R^d[(u dot grad)v], and C is the gauge-coupled
+convection defined in Section 5. Thus
+
+  NSE_R^d <=> NSE_T^d^(theta-coupled),
+
+as equations and as corresponding specified solution classes.
+This is not NSE_R^d <=> ordinary NSE_T^d global regularity.
+
+ENDPOINT INDEX (all statuses are scoped to this TXT):
+  BX01  Bloch unitary, inverse and Sobolev transport.       Sec. 1-2
+  BX02  Gauge, derivative, Laplacian and spectral domain.   Sec. 2-3
+  BX03  Solenoidal space, Leray and Stokes semigroup.       Sec. 4
+  BX04  Gauge-twisted quadratic product and convection.    Sec. 5
+  BX05  Real structure and pressure reconstruction.        Sec. 4,6
+  BX06  Strong/mild solution equivalence with traces.       Sec. 7
+  BX07  Periodic fiber, dimensional scope and limitations. Sec. 8
+
+Dependencies:
+  BX01 -> BX02 -> BX03.
+  BX01 + BX02 + BX03 -> BX04.
+  BX01 + BX03 + BX04 -> BX05.
+  BX01 + BX02 + BX03 + BX04 + BX05 -> BX06.
+  BX06 + distinguished periodic algebra -> BX07.
+
+Classical inputs: Fourier-Plancherel on R^d and Parseval on T^d,
+Fourier series inversion in L^2(Q), Fubini/Tonelli, multiplication
+operator spectral calculus, Sobolev multiplication (also derived
+in Sec. 5), and Bochner integration/time differentiation.
+These are established analysis, not new conjectural admissions.
+CX: none. AX-backed research hypotheses: none used.
+
+1. DEFINITIONS AND THE BLOCH UNITARY (BX01)
+----------------------------------------------------------------------
+Use Euclidean Fourier convention
+  uhat(xi) = integral_R^d exp(-2*pi*i*xi dot z) u(z) dz.
+The torus carries volume-one Haar measure, and Q carries Lebesgue
+measure (also of mass one). All statements are componentwise for
+vectors and tensors. Work over C and recover the real space in Sec. 4.
+
+For Schwartz u define
+  (Bu)(theta,x) = sum_(n in Z^d)
+      exp(-2*pi*i*theta dot (x+n)) u(x+n).
+The sum converges absolutely with all x derivatives on compact
+parameter sets. Reindexing shows periodicity in x. For x in Q,
+exp(2*pi*i*theta dot x)(Bu)(theta,x) is the Fourier series in theta
+of the sequence (u(x+n))_n. Parseval and integration in x give
+
+  int_Q int_T^d |Bu|^2 dx dtheta = int_R^d |u|^2 dz.
+
+Equivalently, writing U_theta,k for the k-th spatial Fourier
+coefficient of U(theta,.) = Bu(theta,.), integration over Q+n gives
+
+  U_theta,k = uhat(k+theta).
+
+The half-open cubes k+Q partition R^d up to null sets. Conversely,
+for any square-integrable measurable fiber field U, the assignment
+uhat(k+theta)=U_theta,k defines a unique L^2 Fourier field. Fourier
+inversion yields u with Bu=U. Hence B is unitary onto
+
+  H_B^0 = L^2(Q; L^2(T^d)).
+
+The inverse, in the L^2 Fourier-series sense for x in Q, is
+  u(x+n) = int_Q exp(2*pi*i*theta dot (x+n)) U(theta,x) dtheta.
+
+For real s define H_B^s by the norm
+  ||U||_(B,s)^2 = int_Q sum_(k in Z^d)
+      (1+4*pi^2|k+theta|^2)^s |U_theta,k|^2 dtheta.
+For negative s take the corresponding weighted coefficient space.
+The change xi=k+theta gives exactly
+  ||Bu||_(B,s) = ||u||_(H^s(R^d)).
+It proves an isometric isomorphism for each s, not just for smooth data.
+For bounded theta in Q these weights are uniformly comparable to
+ordinary periodic H^s weights (constants depend on d and s).
+
+2. GAUGE COMPATIBILITY AND DERIVATIVES (BX01, BX02)
+----------------------------------------------------------------------
+Extend the theta representative to R^d by the gauge rule
+  U(theta+l,x) = G_l U(theta,x),
+  G_l = multiplication by exp(-2*pi*i*l dot x), l in Z^d.
+This is immediate from the defining sum and defines an a.e. extension
+for general L^2 sections. The parameter is a spectral torus with this
+transition rule, not a naive periodic scalar parameter.
+
+By differentiating the sum on the Schwartz core,
+  B partial_j u = D_theta,j Bu,
+  D_theta,j = partial_xj + 2*pi*i*theta_j.
+Equivalently, the multipliers on both sides are 2*pi*i(k_j+theta_j).
+The derivative therefore extends continuously H_B^s -> H_B^(s-1).
+
+The gauge respects the differential structure:
+  D_(theta+l),j G_l = G_l D_theta,j.
+All polynomial combinations of the shifted derivatives have the same
+covariance. In a fixed theta chart, on the common H^2(T^d) domain,
+  A_theta = A_0 - 4*pi*i*theta dot grad_x + 4*pi^2|theta|^2 I,
+  partial_theta_j A_theta = -4*pi*i D_theta,j,
+  partial_theta_j partial_theta_k A_theta = 8*pi^2 delta_jk I.
+These derivatives are identities of operators H^2 -> L^2. Gauge
+transition is required at the seam. No differentiability of the
+Leray symbol at zero frequency is assumed.
+
+3. EXACT SPECTRAL DOMAIN AND OPERATOR EXTENSION (BX02)
+----------------------------------------------------------------------
+The shifted Laplacian on each periodic fiber is the nonnegative
+self-adjoint Fourier multiplier
+  lambda_theta,k = 4*pi^2|k+theta|^2,
+  A_theta e_k = lambda_theta,k e_k.
+Its operator domain is H^2(T^d), with the graph norm of A_theta.
+The direct integral domain consists exactly of U in H_B^0 for which
+  int_Q sum_k lambda_theta,k^2 |U_theta,k|^2 dtheta < infinity.
+This is H_B^2 as a space, with equivalent graph norm.
+The identification U_theta,k=uhat(k+theta) proves, with equality of
+domains, the claimed direct integral formula for -Delta_R^d.
+
+More generally, for a Borel function m on [0,infinity),
+  B m(-Delta_R^d) B^(-1) U = (m(lambda_theta,k) U_theta,k)_(theta,k)
+on its natural maximal multiplication domain. In particular, both
+resolvents and heat semigroups transport exactly. There is no limiting
+argument or approximation by large tori in this equivalence.
+
+4. SOLENOIDAL FIBERS, PRESSURE PROJECTION AND REALITY (BX03, BX05)
+----------------------------------------------------------------------
+Define div_theta U = sum_j D_theta,j U_j. In Fourier coordinates the
+constraint is (k+theta) dot U_theta,k = 0. Its orthogonal projector is
+
+  P_theta(k) = I_d - (k+theta) tensor (k+theta) / |k+theta|^2
+                if k+theta != 0,
+  P_theta(k) = I_d if k+theta = 0.
+
+The value at zero is irrelevant a.e. for the Euclidean direct integral;
+it is specified for the actual periodic zero mode. A mean-zero
+periodic space additionally removes that mode.
+
+P_theta is self-adjoint, idempotent and a contraction in every weighted
+Sobolev norm. The Euclidean Leray multiplier is the same formula at xi;
+therefore B P_R^d B^(-1)=direct_integral P_theta. This maps the real or
+complex solenoidal spaces bijectively and preserves their norms.
+
+The solenoidal Stokes operator is the restriction of A_theta to the
+range of P_theta, with domain H_B^2 intersected with that range.
+P_theta commutes with A_theta and its spectral calculus. In particular
+  B exp(-nu*t*A_R^d) u = (exp(-nu*t*A_theta) U_theta)_theta
+for solenoidal u, for every nu>0 and t>=0.
+
+If u is real, the defining formula gives
+  conjugate(U(theta,x)) = U(-theta,x),
+with the gauge extension understood. Conversely this identity is
+exactly the Fourier reality condition for u. All transported linear
+operators preserve it. Sec. 5 shows the same for the nonlinear map.
+
+5. THE GAUGE-COUPLED NONLINEAR PRODUCT (BX04)
+----------------------------------------------------------------------
+For Bloch sections U,V define the twisted product
+
+  (U star V)(theta,x) = int_Q U(alpha,x) V(theta-alpha,x) dalpha,
+
+where the second factor is evaluated using the gauge extension in
+Sec. 2. Componentwise product, tensor product and contraction use the
+same rule. For Schwartz u,v, substituting their defining sums and
+integrating exp(-2*pi*i*alpha dot (n-m)) over Q selects n=m.
+The result is exactly B(uv), since the remaining term is
+exp(-2*pi*i*theta dot (x+n)) u(x+n)v(x+n).
+This proves B(uv)=(Bu) star (Bv) on the core.
+
+Explicit carry rule: if beta=theta-alpha-l lies in Q, l in Z^d, then
+  (U star V)_theta,k
+     = int_Q sum_p U_alpha,p V_beta,k-p+l dalpha.
+Indeed V(theta-alpha,x)=exp(-2*pi*i*l dot x)V(beta,x), and
+(p+alpha)+(k-p+l+beta)=k+theta. Omitting the carry would change the
+Euclidean convolution. The product satisfies the same theta gauge
+rule as U, and preserves the real structure when its inputs are real.
+
+Define the transported projected convection
+
+  C(U,V)_theta = P_theta int_Q sum_j
+        U_j(alpha,x) D_(theta-alpha),j V(theta-alpha,x) dalpha.
+
+Here D_(theta-alpha) is evaluated before reducing to Q, or equivalently
+using its gauge covariance. Derivative transport and the product
+identity prove C(Bu,Bv)=B(P_R^d[(u dot grad)v]). In particular, for
+solenoidal u this also equals the projected divergence of the tensor
+v tensor u, with divergence on the second tensor index. No individual
+fiber is assumed to evolve independently.
+
+Analytical extension: take any real s>d/2+1. On R^d, H^(s-1) is an
+algebra. One direct proof uses w_r(xi)=(1+4*pi^2|xi|^2)^(r/2), r=s-1,
+  w_r(xi+zeta) <= C_r(w_r(xi)+w_r(zeta)),
+Young's convolution inequality, and
+  ||fhat||_1 <= ||w_r^(-1)||_2 ||f||_(H^r),
+where the inverse weight is square-integrable since r>d/2.
+Thus
+  ||B_R^d(u,v)||_(H^(s-1)) <= C_(d,s)||u||_(H^s)||v||_(H^s).
+The exact isometry in Sec. 1 gives the identical bound
+  ||C(U,V)||_(B,s-1) <= C_(d,s)||U||_(B,s)||V||_(B,s).
+The core identity extends by density to these spaces. The displayed
+fiber integral represents that extension a.e.: the periodic
+H^(s-1) product estimate, uniform comparability of fiber weights on Q,
+the bounded integer carries, and Cauchy-Schwarz in alpha give its
+convergence in H^(s-1)(T^d). The same convolution estimate gives
+continuity of the map in its stated norms. In this way the exact
+nonlinearity is a well-defined bilinear operator, not merely a formal
+fiber expansion.
+
+6. PRESSURE AND THE UNPROJECTED EQUATION (BX05)
+----------------------------------------------------------------------
+For a real solenoidal u in H^s, the normalized Euclidean pressure is
+obtained from the quadratic tensor by the Fourier multiplier
+  phat(xi) = -sum_(i,j) xi_i xi_j / |xi|^2 * hat(u_i u_j)(xi),
+for xi!=0. At zero choose zero; the value is irrelevant in L^2.
+It belongs to H^s because the multiplier is bounded and H^s is an
+algebra. Applying B gives the fiber pressure coefficient
+  p_theta,k = -sum_(i,j) (k_i+theta_i)(k_j+theta_j)
+           / |k+theta|^2 * (U_i star U_j)_theta,k.
+The gradient has multiplier 2*pi*i(k+theta). It reconstructs the
+removed gradient component of convection with the correct sign.
+The pressure is determined in the finite-energy Sobolev class; the
+usual freedom to add a spatial constant may be treated separately.
+Consequently the projected and velocity-pressure equations correspond
+under B, with the same initial readout and reality condition.
+
+7. EXACT FINITE-HORIZON SOLUTION RECEIVER (BX06)
+----------------------------------------------------------------------
+Fix d>=2, nu>0, T<infinity and s>d/2+1. Define the real solenoidal
+strong-solution class
+  X_T^s = C([0,T];H^s) intersect L^2(0,T;H^(s+1))
+          intersect H^1(0,T;H^(s-1)).
+Use the analogous transported space X_(B,T)^s with H_B in place of H.
+The time-independent isometries of Sec. 1 give a bijection of these
+spaces. They commute with weak time differentiation, integration and
+the initial trace. Sections are understood modulo a.e. equivalence
+with the continuous-in-time representative in H_B^s.
+
+For u in X_T^s, the projected NSE residual is
+  R_R(u) = partial_t u + nu A_R u + B_R^d(u,u).
+Every term belongs to L^2_t H^(s-1). The corresponding Bloch residual is
+  R_B(U) = partial_t U + nu A_B U + C(U,U),
+with A_B acting by the fiber Laplacian on the solenoidal range.
+Sections 1-5 prove the exact residual and trace identity
+  B R_R(u) = R_B(Bu),  (Bu)(0)=B(u(0)).
+Therefore R_R(u)=0 with datum a iff R_B(U)=0 with datum Ba, and the
+inverse is u=B^(-1)U. This proves solution-set equivalence on any
+finite horizon, with existence and uniqueness transferred only when
+one side has been established.
+
+Likewise the mild equation transports exactly:
+  U(t)=S_B(nu*t) U(0)
+       -int_0^t S_B(nu*(t-sigma)) C(U(sigma),U(sigma)) dsigma,
+where S_B(t) is the direct integral heat semigroup. For continuous
+H_B^s paths the integral is well-defined in H_B^s, because
+  ||S_B(nu*t)F||_(B,s)
+     <= C(1+(nu*t)^(-1/2)) ||F||_(B,s-1), t>0.
+This bound follows by maximizing sqrt(1+lambda)*exp(-nu*t*lambda)
+over lambda>=0. B and B^(-1) commute with the Bochner integral. This
+proves equivalence of the corresponding continuous mild classes,
+without adding any existence or regularity assumption implicitly.
+
+Compatible finite-horizon paths are transported with the same
+restrictions and traces, since B does not depend on time. Thus the
+same equivalence holds for the union of compatible regular paths on
+all finite horizons. This is a receiver for already established
+regularity, not a proof of global regularity.
+
+8. DISTINGUISHED TOROIDAL ANCHOR AND PROJECT BOUNDARY (BX07)
+----------------------------------------------------------------------
+At theta=0, D_0,j=partial_j, A_0=-Delta_T^d, and P_0 is the ordinary
+periodic Leray projector. With the constant mode removed and the
+ordinary pointwise product on the single-fiber algebra, this is the
+native mean-zero toroidal NSE. It is the anchor of the construction.
+
+CORRECTION: The distinguished single fiber is not a nonzero
+positive-measure summand of the Euclidean L^2 direct integral.
+An arbitrary L^2 section has no defined pointwise trace at theta=0.
+Even for smooth sections, evaluating the Euclidean nonlinear equation
+at theta=0 generally retains the integral over all other fibers.
+The ordinary toroidal nonlinearity is NOT that evaluated integral.
+One cannot evolve the Euclidean system by solving independent
+ordinary toroidal equations for each theta. The full twisted
+convolution, including integer carries, is indispensable.
+
+Rational theta shifts and the polynomial theta dependence of A_theta
+are exact on the specified charts. They are separate from a rational
+change in the dimension d. This file quantifies over finite INTEGER
+d>=2; it does not assert a fractional spatial-dimensional geometry.
+
+Optional time compactification: t=T0*tau/(1-tau), T0>0, 0<=tau<1,
+replaces partial_t by ((1-tau)^2/T0) partial_tau on differentiable
+paths. This introduces no new regularity assertion at tau=1. The
+quasimomentum coupling remains part of the compact representation.
+
+Relation to attack-on-stokes: the construction supplies an exact
+operator/trace/solution-space reformulation for the Euclidean native
+cell using a toroidal carrier. It preserves the same physical datum
+via B^(-1), not just an isomorphic data space. A fixed probability law
+on an explicitly specified measurable native space can be pushed
+forward under B; its events and probabilities are preserved by that
+measurable isomorphism. This does not identify a prescribed toroidal
+Gaussian law with the Euclidean law, establish MMSM full mass, remove
+a representation gap, prove GGH, or prove QUANTUM_EXCLUSION.
+Those are separate project frontiers and are not assumed as CX here.
+
+9. B-TIER CLOSURE AND FORMALIZATION PLAN
+----------------------------------------------------------------------
+The seven BX endpoints above are closed by the preceding on-paper
+derivations. The exact locked target is only the operator extension
+and its stated solution receivers. No WX remains for that scope.
+
+Compatible formalization route (source preparation only):
+  (i) represent the Bloch space by measurable coefficients (theta,k),
+      using partition of R^d into k+Q, weighted L^2 and Plancherel;
+  (ii) prove derivative, real structure, Leray and spectral-domain
+       identities as multiplier lemmas on that carrier;
+  (iii) prove the product/carry identity on Schwartz fields, extend
+        through the stated Sobolev estimate, and transport the
+        residual, trace, pressure and Duhamel identities.
+Direct-integral notation may be implemented through this concrete
+weighted coefficient model; abstract bundle machinery is unnecessary.
+Use existing verified analysis primitives where compatible. Native
+Lean definitions/import availability and kernel acceptance have not
+been tested. No external conjectural input is needed for the theorem.
+
+Repository authority: README.md, PROJECT_GOAL.txt and AGENTS.md at
+observed project revision 7ca98638d8c470badf0c89b5b3b0f8e14b02dfba.
+The CI mirror and contract record workflow-provider observation
+286f544daf68c3dbb0aba5f3493f105d92157d78; this is not a pin adoption.
+No worker assigned, no compile request, no local Lean/Lake/kernel
+execution, no polling and no explicit hashing. Source preparation
+and publication are distinct from proof certification.
+
+Remaining WX endpoints: 0
+A-Tierability ready
+(On-paper locked operator-extension target only. Lean unverified.)
