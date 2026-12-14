@@ -1,0 +1,70 @@
+CX_GRC_RH_BKQRH — LITERATURE-ANCHORED MASTER CHAIN
+==================================================
+DATE: 2026-12-14
+BRANCH: main
+MODE: B-Tier / A-Tier preparation
+STATUS: PREPARED, UNCOMPILED. No new native work pass.
+TARGET: (CX_GRC and CX_RH) -> BKQRH -> AllOddIrrational,
+        under explicit CX_GR and canonical BKQR input data.
+
+Frozen paper source:
+  https://github.com/randogelist/BKQRH/blob/main/URH/CX_GR_B-TIER.txt
+  version 1.2, publication commit 24bee2a1bf979a5cbc0136f6f9f3216eb9cc47a1
+Native source baseline:
+  attack-on-stokes main 8daa59e93eb331cc6c5c39a718ff6dca74c32d1d
+Provider observation:
+  workflows-paradise 65bf1f1591988e0fb3b73260a2bee50ab815506d
+No provider pin adopted or changed.
+
+AX-01 — CX_RH is the existing literal Mathlib RiemannHypothesis.
+AX-02 — CanonicalBKQRData: previously passed conditional interface for
+  rho >= 0, rho < 1/16, OZI iff rho=0 and BKQRH iff RH and OZI.
+AX-03 — CanonicalBKQROddData adds AllOddIrrational -> rho=0, used ONLY
+  for reverse arithmetic equivalence.
+CX-01 — CX_GRC: all local components of unitary cuspidal automorphic
+  GL_n representations over number fields are tempered. Literature
+  anchor: P. Sarnak, Notes on the Generalized Ramanujan Conjectures (2005).
+  Formal interface quantifies over actual Mathlib NumberField K and
+  n>=1, representation and all-place carriers and temperedness predicate.
+  Actual automorphic carriers/coverage/temperedness interpretation are
+  external, not constructed or asserted in this module.
+CX-02 — CX_GR A D := CX_GRC A iff RAM_BKQR D (frozen conjectural edge,
+  explicit theorem argument, not a global axiom or derived theorem).
+BX-01 — (CX_GRC and CX_RH) -> CX_BKQRH: forward CX_GR plus prior
+  rh_and_rank_one_ramanujan_iff_bkqrh.
+BX-02 — CX_BKQRH -> AllOddIrrational: prior bkqrh_implies_all_odd;
+  independent of CX_GR.
+BX-03 — Master chain: compose BX-01 and BX-02.
+BX-04 — (CX_GRC and CX_RH) iff CX_BKQRH: also use reverse CX_GR.
+BX-05 — CX_GRC -> AllOddIrrational: forward CX_GR plus residue decoder.
+BX-06 — CX_GRC iff AllOddIrrational: compose CX_GR with prior
+  ramanujan_iff_all_odd using CanonicalBKQROddData.
+
+Prior native work passes (unchanged):
+  RHRamanujan.main, source a31470da28c753f48e55d50ce2bd328ddfafb881,
+    leaner-e-03, request bkqrh-rh-ramanujan-a31470d-e03-r1, exit 0.
+  RHRamanujan.OddZeta.main, source 9cfe38fd9ff87cfefaf0724bf033abf20433e8fb,
+    leaner-e-03, request bkqrh-ram-odd-9cfe38f-e03-r1, exit 0.
+  These were conditional, not final certification.
+
+New source target:
+  package: BKQRH_OZI
+  target: +BKQRH_OZI.RHRamanujan.Literature.main:leanArts
+  Lean: leanprover/lean4:v4.33.0
+  Mathlib: db584cd6d46c92f209a44c0f1c829460d327499d
+  namespace: BKQ.RHRamanujan.Literature
+  main.lean exposes six declarations with #print axioms commands.
+  These are source commands only; no audits have been executed.
+
+OPEN OUTSIDE CONDITIONAL COMPOSITION:
+  Actual full automorphic formalization and identification of the
+  interface with literature GRC, both directions of CX_GR, and the
+  canonical analytic BKQR data providers. GRC and RH are not proved.
+  No claim of two-literature-conjecture-only implication absent CX_GR.
+  No transcendence claim.
+  No source modifications to earlier passed modules or dependencies.
+  No local Lean, native execution, CI submission, certification,
+  database admission, binary publication, or evidence promotion.
+  Worker assignment required separately; leaner-e-03 is historical only.
+
+Remaining WX endpoints: 0 (conditional algebraic composition only)
