@@ -1,0 +1,13 @@
+-- G080 GGH_CONDITIONAL_TARGET_HIT: comment-only group navigation.
+-- Role A_ENGINE; inputs G079, G033, G032; output Conditional unique native graph-hit receiver from uniform floor, graph continuity and raw target readout.; guard Do not claim actual G085 floor; finite-library donor has extra hypotheses. Additional recurrent-layer receiver in CLOSURE_REFINEMENTS is not replacement.; notes N2, N3.
+-- GGH-0791: GGH_0791.lean — Apply continuity of F to the strongly convergent certificate orbit.
+-- GGH-0792: GGH_0792.lean — Use residual decay to identify F(U_infty)=Ea.
+-- GGH-0793: GGH_0793.lean — Translate the normalized equation into the native graph equality N(U_infty)=(a,0).
+-- GGH-0794: GGH_0794.lean — Apply native graph soundness to recover the ordinary unforced strong solution.
+-- GGH-0795: GGH_0795.lean — Verify the initial trace is exactly the originally prescribed a.
+-- GGH-0796: GGH_0796.lean — Apply native uniqueness to show any other native graph hit equals U_infty.
+-- GGH-0797: GGH_0797.lean — State the per-datum existence-and-uniqueness theorem from the explicit orbit floor.
+-- GGH-0798: GGH_0798.lean — Provide the optional finite-packet premise version using group 60 if that interface is constructed.
+-- GGH-0799: GGH_0799.lean — Quantify the conditional receiver over all native contexts without asserting its hypotheses hold universally.
+-- GGH-0800: GGH_0800.lean — Register the exact conditional GGH root and list the missing native coverage estimate as a separate provider.
+-- Review all matching donor contracts. No actual imports or proof.

@@ -1,0 +1,13 @@
+-- G088 GGH_TOWER_OSGOOD: comment-only group navigation.
+-- Role ABSTRACT; inputs none; output Scalar tower intervals with divergent charge, locally Lipschitz Theta and a.e. chain rule.; guard Can construct independently of PDE; fix phi before path estimates, handle jump points/plateaus and q=1.; notes none.
+-- GGH-0871: GGH_0871.lean — Choose the increasing tower thresholds b_0=1 and b_{j+1}=2^{b_j}.
+-- GGH-0872: GGH_0872.lean — Fix positive charges c_j with divergent sum independently of the unknown admission boundary.
+-- GGH-0873: GGH_0873.lean — Define phi(q)=q log(b_{j+1}/b_j)/c_j on 1/b_{j+1}<q<=1/b_j.
+-- GGH-0874: GGH_0874.lean — Prove phi is positive and bounded below on every compact subinterval of (0,1].
+-- GGH-0875: GGH_0875.lean — Define Theta(q)=integral_q^1 ds/phi(s) and prove local Lipschitz continuity.
+-- GGH-0876: GGH_0876.lean — Compute Theta(1/b_j)=sum_{i<j}c_i exactly from the piecewise definition.
+-- GGH-0877: GGH_0877.lean — Prove divergence Theta(q)->infinity as q decreases to zero.
+-- GGH-0878: GGH_0878.lean — Justify the almost-everywhere chain rule on locally absolutely continuous positive q(tau), including threshold plateaus.
+-- GGH-0879: GGH_0879.lean — Derive dTheta(q(tau))/dtau<= [-Dq_W(a)[a]]_+/phi(q(tau)) on the existing radial solution branch.
+-- GGH-0880: GGH_0880.lean — Register the Osgood charge identity; divergence of the coordinate alone does not bound the actual flux.
+-- Review all matching donor contracts. No actual imports or proof.

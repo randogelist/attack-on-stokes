@@ -1,0 +1,6 @@
+-- Assembly: COMMENT-ONLY LANE INDEX V6
+-- MM32 -> Spine/MMSM/Assembly/MM32_ConullMixedHorizonGate.lean | OPEN_CONULL_ADMISSION_GATE
+-- MM33 -> Spine/MMSM/Assembly/MM33_ConullGlobalPhysicalMass.lean | CONDITIONAL_RECEIVER
+-- MM34 -> Spine/MMSM/Assembly/MM34_CellCoverageAlternatives.lean | OPEN_CELL_COVERAGE_GATE
+-- MM35 -> Spine/MMSM/Assembly/MM35_AllCellMMSM.lean | OPEN_MMSM_ROOT
+-- No imports or theorem bodies; gates are explicit alternative planning contracts.

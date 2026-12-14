@@ -1,0 +1,13 @@
+-- G018 GGH_GRAPH_ISOMETRY: comment-only group navigation.
+-- Role COMMON; inputs G017; output Exact pulled-back real Hilbert norm and equivalence to original intersection norm.; guard All subsequent adjoints use this norm; explicitly compare weighted product and intersection norm, not equality by notation.; notes N0.
+-- GGH-0171: GGH_0171.lean — Define the Stokes graph inner product by pullback of the calibrated target product inner product.
+-- GGH-0172: GGH_0172.lean — Prove positive definiteness using injectivity of S_T.
+-- GGH-0173: GGH_0173.lean — Derive the exact squared-sum formula for the graph norm.
+-- GGH-0174: GGH_0174.lean — Show this norm is bounded by the standard intersection norm.
+-- GGH-0175: GGH_0175.lean — Prove the reverse comparison using native maximal regularity.
+-- GGH-0176: GGH_0176.lean — Prove completeness under the graph norm via the bounded inverse.
+-- GGH-0177: GGH_0177.lean — Verify that S_T is an onto linear isometry for this norm, not necessarily for the original intersection norm.
+-- GGH-0178: GGH_0178.lean — Calibrate the adjoint convention to this graph norm and the target norm.
+-- GGH-0179: GGH_0179.lean — Derive the norm identity for the heat lift and zero-trace forcing lift.
+-- GGH-0180: GGH_0180.lean — Freeze one equivalent Hilbert norm for all Gram, normal-flow and response estimates.
+-- Review all matching donor contracts. No actual imports or proof.

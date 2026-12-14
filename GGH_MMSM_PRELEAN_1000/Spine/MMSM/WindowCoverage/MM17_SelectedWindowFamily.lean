@@ -1,0 +1,24 @@
+-- MM17 | Selected window family | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role NATIVE_SELECTION; status PLANNED_CONTRACT; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: For integer horizons m+1, W_m with exact trace and trace-preserving shortening; A_m antitone.
+-- COMMON PREREQUISITES: MM07
+-- Prior planning refs: MM07; references are not executable imports.
+-- V5 construction steps:
+-- 1. At each integer horizon construct the actual selected witness type W_m and trace map to the same D_i. Write A_m=range trace_m.
+-- 2. Provide shortening inside the selected witness class, preserving the original datum. Physical restriction alone does not guarantee selected membership.
+-- 3. Construct equality-of-readout quotient and canonical shortening where used; prove antitonicity of the selected images. Identify donor Windows.admitted with the exact A_m.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Use equal-readout quotient classes to define canonical shortening only if every selected longer witness has a selected shorter witness of the same datum. Distinguish the raw witness from its trace equivalence class.
+-- 2. Antitone selected trace images follow from the shortening law; native restriction alone does not ensure a smaller prescribed selected family is closed under restriction.
+-- SOURCE DONORS:
+-- [MMSM-FINITETRACE] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/FiniteTrace.lean @ 17–33: Windows.admitted; Windows.allAdmitted; finiteTraces; finiteTraces_exhaust. Input/output: Windows from imported finite trace core; allAdmitted iff membership in every window; union of finiteTraces over k equals admitted m.. Boundary: Cost and finite trace model must be actual selected witnesses; no proof of full mass.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [MMSM-WINDOW] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Window.lean @ 24–78: Windows.admitted_antitone; Windows.Realizes; window_mass; coverage_of_sections; coverage_of_realization. Input/output: Measurable finiteTraces; window_mass = inf_m sup_k μ(finiteTraces m k). Each horizon sup mass 1 plus null allAdmitted\selected gap (or exact Realizes equality) yields coverage.. Boundary: Restriction preserves datum; independent finite-horizon raw witnesses do not by themselves yield a selected global witness.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0348 -> Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0348.lean
+-- GGH-0349 -> Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0349.lean
+-- GGH-0390 -> Spine/P07/G039_GGH_REPRESENTATION_SURJECTIVE/GGH_0390.lean
+-- GGH-0934 -> Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0934.lean
+-- GGH-0946 -> Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0946.lean
+-- GGH-0949 -> Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0949.lean
+-- ACCEPTANCE: Trace-preserving hereditary selected family with antitone images and correct relation to physical windows D_{m+1}.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

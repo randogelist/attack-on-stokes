@@ -1,0 +1,13 @@
+-- G052 GGH_SPATIAL_BANDS: comment-only group navigation.
+-- Role SPECTRAL_SUPPORT; inputs G011, G003; output Measurable disjoint spatial band partition respecting conjugate symmetry and weighted norm Pythagoras.; guard Euclidean continuous spectral bands not finite rank; prime labels not arithmetic positivity proof.; notes none.
+-- GGH-0511: GGH_0511.lean — Choose a disjoint measurable spatial-frequency band partition with explicit low-mode handling.
+-- GGH-0512: GGH_0512.lean — If prime-labelled bands are used, define the label assignment without assuming number-theoretic cancellation.
+-- GGH-0513: GGH_0513.lean — Prove the band projections preserve the solenoidal real restrictions.
+-- GGH-0514: GGH_0514.lean — Prove orthogonality of disjoint bands in the calibrated spatial Hilbert norms.
+-- GGH-0515: GGH_0515.lean — Establish the periodic finite-mode truncation estimate.
+-- GGH-0516: GGH_0516.lean — For the Euclidean domain, prove band projection need not be finite rank and select finite wave-packet subspaces instead.
+-- GGH-0517: GGH_0517.lean — Construct smooth dense approximants inside the permitted spatial frequency subspaces.
+-- GGH-0518: GGH_0518.lean — Calibrate band restriction to the Stokes-coordinate graph norm.
+-- GGH-0519: GGH_0519.lean — Identify the possible cross-band convection interactions using the actual Fourier convolution.
+-- GGH-0520: GGH_0520.lean — Register spatial band decomposition as coordinate organization, not a proof of coercivity.
+-- Review all matching donor contracts. No actual imports or proof.

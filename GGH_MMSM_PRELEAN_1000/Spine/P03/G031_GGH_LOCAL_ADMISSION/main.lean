@@ -1,0 +1,13 @@
+-- G031 GGH_LOCAL_ADMISSION: comment-only group navigation.
+-- Role COMMON; inputs G022, G014; output Small-data finite-horizon hit by contraction; local arbitrary-datum hit via short-T gain, explicit ball radius.; guard DC08 4 beta||b||<1; beta=||Q||. Local small time and fixed-horizon small datum are different quantifiers.; notes none.
+-- GGH-0301: GGH_0301.lean — Construct the local mild solution by contraction around the native heat trajectory.
+-- GGH-0302: GGH_0302.lean — Prove the contraction-ball self-map inequality with explicit smallness conditions.
+-- GGH-0303: GGH_0303.lean — Choose a time interval using the actual data norm and local Duhamel constants.
+-- GGH-0304: GGH_0304.lean — Prove uniqueness inside the contraction ball.
+-- GGH-0305: GGH_0305.lean — Verify that the contraction limit has the exact prescribed initial trace.
+-- GGH-0306: GGH_0306.lean — Show the fixed point solves the native graph equation on its local interval.
+-- GGH-0307: GGH_0307.lean — Establish continuous dependence on the initial datum on a common local interval.
+-- GGH-0308: GGH_0308.lean — Prove fixed-horizon small-data admission by applying the same contraction with the horizon fixed.
+-- GGH-0309: GGH_0309.lean — Define the maximal strong lifetime using compatible local continuations, without assuming it is infinite.
+-- GGH-0310: GGH_0310.lean — Record local existence, small-data admission and restart as separately usable theorems.
+-- Review all matching donor contracts. No actual imports or proof.

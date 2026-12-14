@@ -1,0 +1,13 @@
+-- G085 GGH_UNIVERSAL_GRAM_FLOOR: comment-only group navigation.
+-- Role OPEN_A; inputs G077, G064; output Actual positive uniform native Gram floor before all certificate times, per fixed i,a.; guard Open; G080 receiver downstream; alternative donor proofs require their specific gates; recurrence/decay candidate does not discharge GGH-0848.; notes N2, N3, N4, N5.
+-- GGH-0841: GGH_0841.lean — Define the actual normalized dissipation ratio eta_sigma=<r_sigma,C_{U_sigma}r_sigma>/||r_sigma||^2 for nonzero r_sigma.
+-- GGH-0842: GGH_0842.lean — Prove 0<eta_sigma<=1 pointwise using native invertibility, but make no claim yet about its infimum.
+-- GGH-0843: GGH_0843.lean — If group 84 is discharged, derive eta_sigma>=1/(1+M_a,context^2) for all nonzero residual times.
+-- GGH-0844: GGH_0844.lean — Alternatively construct a uniform full variational score floor directly in the native path space.
+-- GGH-0845: GGH_0845.lean — Alternatively prove a uniform finite tangent-packet score floor using the calibrated library receiver of group 60.
+-- GGH-0846: GGH_0846.lean — For a spectral donor use group 69 with the same residual measure, not a separate abstract positive moment family.
+-- GGH-0847: GGH_0847.lean — Check that the positive constant can depend on the fixed datum and context, but not on sigma or an arbitrary truncation cutoff.
+-- GGH-0848: GGH_0848.lean — OPEN PROVIDER: establish a positive uniform lower bound by at least one of these routes for every required datum and native context.
+-- GGH-0849: GGH_0849.lean — Apply the conditional convergence receiver of group 80 only to contexts for which the provider has actually been discharged.
+-- GGH-0850: GGH_0850.lean — Register completion of Route A only if the universal quantifier is proved; otherwise record the precise remaining floor provider and no GGH closure.
+-- Review all matching donor contracts. No actual imports or proof.

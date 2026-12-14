@@ -1,0 +1,13 @@
+-- G074 GGH_VECTORFIELD_REGULARITY: comment-only group navigation.
+-- Role A_ENGINE; inputs G073, G024, G064; output Local Lipschitz vector field via operator product difference, resolvent and reciprocal-norm Lipschitz; local ODE.; guard Do not differentiate norm at zero; require actual Banach ODE or prove integral contraction in C([0,h],X).; notes N1.
+-- GGH-0731: GGH_0731.lean — Prove local Lipschitz continuity of the polynomial residual map.
+-- GGH-0732: GGH_0732.lean — Prove local operator-norm Lipschitz continuity of u->L_u from the bilinear derivative formula.
+-- GGH-0733: GGH_0733.lean — Transfer this estimate to the adjoint family.
+-- GGH-0734: GGH_0734.lean — Bound the local variation of G_u by the product difference identity.
+-- GGH-0735: GGH_0735.lean — Use the positive resolvent identity and inverse norm at most one to bound variation of A_u.
+-- GGH-0736: GGH_0736.lean — Prove the scalar reciprocal (1+||r_a(u)||)^{-1} is locally Lipschitz, including at zero residual.
+-- GGH-0737: GGH_0737.lean — Combine the component estimates to show local Lipschitz continuity of V_a on all X_T.
+-- GGH-0738: GGH_0738.lean — Show its continuity with respect to the fixed datum parameter on bounded neighborhoods.
+-- GGH-0739: GGH_0739.lean — Apply the Banach-space local ODE existence theorem under the proved hypotheses.
+-- GGH-0740: GGH_0740.lean — Register local existence and uniqueness of the certificate orbit separately from infinite-time convergence.
+-- Review all matching donor contracts. No actual imports or proof.

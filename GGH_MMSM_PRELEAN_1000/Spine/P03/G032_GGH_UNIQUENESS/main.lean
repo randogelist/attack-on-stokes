@@ -1,0 +1,13 @@
+-- G032 GGH_UNIQUENESS: comment-only group navigation.
+-- Role COMMON; inputs G025, G029, G023; output Global injectivity of normalized graph under pointwise inverse at all midpoints; same trace/forcing unique velocity.; guard For F(u)=F(v), apply inverse at midpoint. No all-data existence or arbitrary weak uniqueness needed.; notes none.
+-- GGH-0311: GGH_0311.lean — Subtract two native strong equations with identical initial trace and forcing.
+-- GGH-0312: GGH_0312.lean — Write the convection difference using the actual bilinear expansion.
+-- GGH-0313: GGH_0313.lean — Apply the energy cancellation to the divergence-free advecting field.
+-- GGH-0314: GGH_0314.lean — Estimate the remaining term with the appropriate native strong norms.
+-- GGH-0315: GGH_0315.lean — Establish the integrability of the difference-energy coefficient on every finite interval.
+-- GGH-0316: GGH_0316.lean — Derive the zero-initial-data Gronwall inequality for the velocity difference.
+-- GGH-0317: GGH_0317.lean — Conclude equality of the two continuous trajectory representatives.
+-- GGH-0318: GGH_0318.lean — Verify the pressure gradients agree, modulo the stipulated pressure gauge.
+-- GGH-0319: GGH_0319.lean — Prove the same uniqueness on every restricted prefix or shifted restart interval.
+-- GGH-0320: GGH_0320.lean — Export the native uniqueness theorem for the exact graph-hit class, not an unrestricted weak uniqueness claim.
+-- Review all matching donor contracts. No actual imports or proof.

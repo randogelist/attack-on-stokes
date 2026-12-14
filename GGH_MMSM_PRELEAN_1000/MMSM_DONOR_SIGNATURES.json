@@ -1,0 +1,186 @@
+{
+  "schema": "mmsm-donor-signatures-v4",
+  "source_snapshot": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+  "donors": [
+    {
+      "key": "MMSM-COMMON",
+      "file": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Common.lean",
+      "range": "29–69",
+      "declarations": "Model; Model.admitted; NativeSpine; NativeSpine.soundness; FrontierAt; CoverageRoute; full_of_null_gap",
+      "contract": "Model has a selected Witness, trace and regular set. NativeSpine contains m4 evidence, m4→m3, m3→m1m2 and m3→admitted⊆regular. FrontierAt requires measurable admitted, soundness and mass one. full_of_null_gap consumes mass-one W and null W\\A.",
+      "limitation": "Native physical identification and actual selection not constructed. Generic probability measure is not automatically the prescribed Gaussian.",
+      "source_revision": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "key": "MMSM-FRONTIER",
+      "file": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Frontier.lean",
+      "range": "27–54",
+      "declarations": "MMSM; MMSM_of_routes; MMSM_with_exceptions",
+      "contract": "For every Case i and positive viscosity ν, native spine + measurable selected image + CoverageRoute under μ i imply MMSM; exceptions gives null physical complement and null regular-to-selected gap.",
+      "limitation": "No universal GGH or probability provider constructed by this assembly.",
+      "source_revision": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "key": "MMSM-ACTION",
+      "file": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Action.lean",
+      "range": "20–40",
+      "declarations": "coverage_of_cutoffs",
+      "contract": "B : Nat×Nat×D→ENNReal; regularᶜ⊆⋃m{sup_n B m n=∞}; each infinite-budget event null; lift gap null.",
+      "limitation": "Require native physical budget calibration and fixed-law estimate; not a certificate-time orbit budget without adapter.",
+      "source_revision": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "key": "MMSM-FINITETRACE",
+      "file": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/FiniteTrace.lean",
+      "range": "17–33",
+      "declarations": "Windows.admitted; Windows.allAdmitted; finiteTraces; finiteTraces_exhaust",
+      "contract": "Windows from imported finite trace core; allAdmitted iff membership in every window; union of finiteTraces over k equals admitted m.",
+      "limitation": "Cost and finite trace model must be actual selected witnesses; no proof of full mass.",
+      "source_revision": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "key": "MMSM-WINDOW",
+      "file": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Window.lean",
+      "range": "24–78",
+      "declarations": "Windows.admitted_antitone; Windows.Realizes; window_mass; coverage_of_sections; coverage_of_realization",
+      "contract": "Measurable finiteTraces; window_mass = inf_m sup_k μ(finiteTraces m k). Each horizon sup mass 1 plus null allAdmitted\\selected gap (or exact Realizes equality) yields coverage.",
+      "limitation": "Restriction preserves datum; independent finite-horizon raw witnesses do not by themselves yield a selected global witness.",
+      "source_revision": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "key": "MMSM-PREFIX",
+      "file": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/PrefixTightness.lean",
+      "range": "24–120",
+      "declarations": "PrefixTightness; cutoffTailMass_bounds; infiniteBudget_null_of_prefixTightness; coverage_of_prefixTightness",
+      "contract": "For every ε>0 exists finite integer M and arbitrarily late n with μ.real{C_n>M}<ε. Null infinite K if C_n≤K and K=∞ implies C_n→∞. All-horizon version also needs physical failure inclusion and lift gap.",
+      "limitation": "Tightness is open; finite-dimensional boundedness at a fixed cutoff does not prove a uniform-in-cutoff tail estimate.",
+      "source_revision": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "key": "MMSM-CAPPED",
+      "file": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/CappedTightness.lean",
+      "range": "34–109",
+      "declarations": "tail_mul_le_cappedMean; CappedBurstPremise; prefixTightness_of_cappedBurst; coverage_of_cappedBurst",
+      "contract": "For each ε>0 choose band E, measurable nonnegative W_n, x>0,M finite; μ(Eᶜ)≤ε; on E W_n<x ⇒ C_n≤M for all n; cofinally ∫min(W_n,x)≤εx. Then PrefixTightness.",
+      "limitation": "Construction of W_n, band and cofinal capped mean is a provider, not a consequence of Markov inequality.",
+      "source_revision": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "key": "QE-CORE",
+      "file": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/Core.lean",
+      "range": "25–95",
+      "declarations": "ActionProfile; finiteRegularity; regularityDomain; badSet; regularityDomain_eq_of_criterion; measurable_regularityDomain",
+      "contract": "ActionProfile n a : ENNReal. R=intersection of finite-action events; bad union of infinite-action events; equality with physical R requires iff criterion.",
+      "limitation": "No definition-by-infinity at a hypothesized failure; actual action divergence or sufficient calibrated inclusion required.",
+      "source_revision": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "key": "QE-CONT",
+      "file": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/ActionContinuation.lean",
+      "range": "22–38",
+      "declarations": "ContinuationInputs; QE_PDE_ACTION_CONTINUATION",
+      "contract": "Survival implies finite A; finite A implies finite amplification M; finite M implies survival. Then both finiteness iff survival.",
+      "limitation": "All three inputs are substantive native analytical interfaces.",
+      "source_revision": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "key": "QE-CERT",
+      "file": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/Certificates.lean",
+      "range": "27–204",
+      "declarations": "CertificateFamily; SoundComplete; prefix_exhaust; domain_mass; zeroDefect_iff_prefix_full",
+      "contract": "C.prefix n N = union over j≤N; C.horizon n=union_j; domain=intersection_n. SoundComplete means C.horizon n=finiteRegularity A n; measurable regions and antitone horizons give inf sup mass and zero-defect equivalence.",
+      "limitation": "Do not identify a finite certificate budget with Galerkin cutoff. Completeness, measurability and mass estimates must be shown.",
+      "source_revision": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "key": "QE-BRIDGE",
+      "file": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/MMSMBridge.lean",
+      "range": "26–127",
+      "declarations": "coverage_of_quantum_exclusion; coverage_of_certificate_exhaustion; frontier_iff_quantum_exclusion_and_null_gap; MMSM_of_quantum_exclusion; MMSM_iff_quantum_exclusion_and_null_gap",
+      "contract": "Identify action regularity domain with M.regular, zero defect under fixed law, and null M.regular\\M.admitted. Frontier equivalence additionally uses soundness and measurable admitted. All-cell forms quantify every i,ν.",
+      "limitation": "QE structural equivalence does not prove zero defect. MMSM cannot be inferred from physical regularity alone for arbitrary selected family.",
+      "source_revision": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "key": "SM-ATLAS",
+      "file": "A_TIER/STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md",
+      "range": "sections 1–end",
+      "declarations": "measure_iInter_eq_one_iff; equal-readout window restriction; finite-section and gluing identities",
+      "contract": "Countable conull conjunction, trace-preserving quotient restriction, global realization and half-line gluing; documentation register.",
+      "limitation": "Reopen exact source before formal reuse; no current native pass inferred.",
+      "source_revision": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+      "status": "DOCUMENTED_SOURCE_CONTRACT"
+    },
+    {
+      "key": "T3-PLAN",
+      "file": "endpoints/T3_FIXED_LAW_CLOSURE.md",
+      "range": "sections 1–3",
+      "declarations": "T3_PREFIX_TIGHTNESS; T3_RESOLUTION_PASS_MASS",
+      "contract": "Fixed T3 Gaussian; original and projected QFB horizons; same-regularity detection with actual native calibration.",
+      "limitation": "T3-only source. Do not transplant QFB time formula to all dimensions or whole space.",
+      "source_revision": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+      "status": "DOCUMENTED_SOURCE_CONTRACT"
+    },
+    {
+      "key": "GGH-REC",
+      "file": "CLOSURE_REFINEMENTS.md",
+      "range": "N2–N5 (local V3 package)",
+      "declarations": "Bounded cofinal recurrence → exact graph hit, local trapping and uniform floor; integrated coercivity; weighted numerator",
+      "contract": "Conditional paper reductions using calibrated global certificate flow, same-norm bounded-layer inverse, midpoint and uniqueness.",
+      "limitation": "Not a repository theorem, nor checked Lean; recurrence/tightness remains open.",
+      "source_revision": "local V3",
+      "status": "CONDITIONAL_PAPER_NOTE"
+    },
+    {
+      "key": "GGH-ROOT",
+      "file": "endpoints/GGH_ENDPOINT.txt",
+      "range": "sections 1–4",
+      "declarations": "GGH; native graph root; Candidate One",
+      "contract": "Universal safe H^s graph hit (s>d/2+1), exact trace and residual.",
+      "limitation": "Original GGH root remains open and stronger than measured smooth-core coverage.",
+      "source_revision": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+      "status": "DOCUMENTED_SOURCE_CONTRACT"
+    },
+    {
+      "key": "GGH-RADIAL",
+      "file": "endpoints/DIFFERENTIAL_CLOSURE.txt",
+      "range": "sections 1–6",
+      "declarations": "AB59–AB64",
+      "contract": "Weighted numerator; graph escape; radial signed flux; tower Osgood primitive; ambient majorant/path-integrability condition and conditional closure.",
+      "limitation": "Original AB63 uses smooth/critical context; safe variant requires its own calibrated flux.",
+      "source_revision": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+      "status": "DOCUMENTED_SOURCE_CONTRACT"
+    },
+    {
+      "key": "MMSM-GOAL",
+      "file": "PROJECT_GOAL.txt",
+      "range": "sections 1–7",
+      "declarations": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+      "contract": "Fixed centered full-support Gaussian per d,Ω chosen before ν,h,budget; sound measurable selected global trace image of mass one.",
+      "limitation": "No goal change or evidence promotion.",
+      "source_revision": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+      "status": "DOCUMENTED_SOURCE_CONTRACT"
+    },
+    {
+      "key": "MEASURED-CORE",
+      "file": "B-Tier.txt",
+      "range": "section 1",
+      "declarations": "X_T(d), X_S(d), X_H(d), X_loc(d)",
+      "contract": "C∞ solenoidal mean-zero torus; Schwartz solenoidal R^d measured datum spaces. Euclidean solution may develop non-Schwartz tails.",
+      "limitation": "Measured carrier is not the whole safe Sobolev space.",
+      "source_revision": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+      "status": "DOCUMENTED_SOURCE_CONTRACT"
+    }
+  ]
+}

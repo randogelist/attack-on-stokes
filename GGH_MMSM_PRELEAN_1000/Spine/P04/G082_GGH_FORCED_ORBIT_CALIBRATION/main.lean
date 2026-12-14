@@ -1,0 +1,13 @@
+-- G082 GGH_FORCED_ORBIT_CALIBRATION: comment-only group navigation.
+-- Role A_ENGINE; inputs G081, G023; output Actual physical trace a_sigma and forcing g_sigma of off-shell U_sigma; exact residual components and norm budgets.; guard Use normalized S_T and g=N_force, distinguish Stokes forcing f=g-B; any energy estimate must include g.; notes N4, N5.
+-- GGH-0811: GGH_0811.lean — For each certificate time define a_sigma=tr_0 U(sigma) in the native data space.
+-- GGH-0812: GGH_0812.lean — Define f_sigma=partial_t U(sigma)+nu A U(sigma)+B(U(sigma),U(sigma)) in the native forcing space.
+-- GGH-0813: GGH_0813.lean — Prove S_T r(sigma)=(a_sigma-a,f_sigma) with the fixed Stokes isometry.
+-- GGH-0814: GGH_0814.lean — Derive uniform boundedness of the trace deviations from the residual bound and target norm.
+-- GGH-0815: GGH_0815.lean — Derive the uniform weighted L2 forcing bound with its exact viscosity normalization.
+-- GGH-0816: GGH_0816.lean — Interpret U(sigma) as an actual forced strong path for its own data and forcing, without changing the unforced target.
+-- GGH-0817: GGH_0817.lean — Derive its physical energy estimate from the native forced equation, justifying the forcing pairing.
+-- GGH-0818: GGH_0818.lean — Track all constants uniformly in sigma and distinguish physical time from certificate time.
+-- GGH-0819: GGH_0819.lean — Identify which higher-norm or critical-action estimates do not follow from these energy bounds in arbitrary dimension.
+-- GGH-0820: GGH_0820.lean — Produce the off-shell native provider specification with bounded data and forcing but no assumed all-time path-norm bound.
+-- Review all matching donor contracts. No actual imports or proof.

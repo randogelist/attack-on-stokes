@@ -1,0 +1,13 @@
+-- G039 GGH_REPRESENTATION_SURJECTIVE: comment-only group navigation.
+-- Role SUPPORT; inputs G037, G035; output Surjective readout on already admitted D_i; exact-hit witness or matched chart/reference construction.; guard If narrower certificate family, explicitly prove membership, using G019 and donor hypotheses if required; fallback cannot prove coverage.; notes none.
+-- GGH-0381: GGH_0381.lean — For each admitted smooth datum, construct a representative from its native regular trajectory.
+-- GGH-0382: GGH_0382.lean — Show its readout equals that same datum rather than a nearby datum.
+-- GGH-0383: GGH_0383.lean — Prove surjectivity of the quotient readout onto D_T^smooth.
+-- GGH-0384: GGH_0384.lean — Choose a regular zero witness as the fallback seed for a total set-level retraction.
+-- GGH-0385: GGH_0385.lean — Define P_T:S->D_T^smooth to fix admitted points and send other points to the fallback.
+-- GGH-0386: GGH_0386.lean — Prove P_T is a retraction and is onto its actual admitted image.
+-- GGH-0387: GGH_0387.lean — Compose the inverse quotient readout with P_T to obtain a total map from S onto Qrep_T.
+-- GGH-0388: GGH_0388.lean — Check that the composite readout is P_T, not the identity on S.
+-- GGH-0389: GGH_0389.lean — Prove exact-data fidelity of the total map iff the original datum is admitted.
+-- GGH-0390: GGH_0390.lean — Record that continuity of this total fallback map is not supplied by its set-level definition.
+-- Review all matching donor contracts. No actual imports or proof.

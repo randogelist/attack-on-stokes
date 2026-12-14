@@ -1,0 +1,6 @@
+-- CellLaw: COMMENT-ONLY LANE INDEX V6
+-- MM01 -> Spine/MMSM/CellLaw/MM01_CellQuantifiers.lean | PLANNED_CONTRACT
+-- MM02 -> Spine/MMSM/CellLaw/MM02_MeasuredCarrier.lean | PLANNED_CONTRACT
+-- MM03 -> Spine/MMSM/CellLaw/MM03_GaussianLaw.lean | CONDITIONAL_PAPER_CONSTRUCTION_NATIVE_REALIZATION_OPEN
+-- MM04 -> Spine/MMSM/CellLaw/MM04_FixedLawTransport.lean | PLANNED_CONTRACT
+-- No imports or theorem bodies; gates are explicit alternative planning contracts.

@@ -1,0 +1,13 @@
+-- G008 GGH_RESIDUAL: comment-only group navigation.
+-- Role COMMON; inputs G006, G007; output Native momentum residual on paths with integrable derivatives and convection; pressure compatibility as an adapter.; guard Keep a nonzero forcing residual on arbitrary paths; no hidden unforced solution premise.; notes none.
+-- GGH-0071: GGH_0071.lean — Define the distributional physical-time derivative on the trajectory interval.
+-- GGH-0072: GGH_0072.lean — Define the linear residual u_t+nu Au with its native codomain.
+-- GGH-0073: GGH_0073.lean — Identify the nonlinear residual u_t+nu Au+B(u,u) wherever the product is integrable.
+-- GGH-0074: GGH_0074.lean — Check the projected equation is equivalent to the unforced solenoidal momentum equation.
+-- GGH-0075: GGH_0075.lean — Describe reconstruction of the pressure gradient from the complementary Leray projection.
+-- GGH-0076: GGH_0076.lean — Fix the pressure additive-gauge convention independently of velocity uniqueness.
+-- GGH-0077: GGH_0077.lean — Prove that the residual of an exact smooth solution vanishes as a distribution.
+-- GGH-0078: GGH_0078.lean — State the converse regularity conditions needed to recover an ordinary strong solution.
+-- GGH-0079: GGH_0079.lean — Define the off-shell residual for arbitrary native trajectory-space elements, not only exact solutions.
+-- GGH-0080: GGH_0080.lean — Freeze the physical residual and reject any substitution by modified-viscosity dynamics.
+-- Review all matching donor contracts. No actual imports or proof.

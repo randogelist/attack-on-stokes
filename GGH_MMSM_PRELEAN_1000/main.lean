@@ -1,0 +1,6 @@
+-- GGH_MMSM_PRELEAN_1000 V6 — navigation only; no executable Lean.
+-- Repository source snapshot b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- Frozen goal MMSM_ALL_DIMENSIONS_BOTH_DOMAINS; preserve the original GGH deterministic root.
+-- Spine/P01 through P10: 100 groups, 1,000 stable GGH endpoints. See GGH_V3_INTERFACE_AND_ENDPOINT_INDEX.txt.
+-- Spine/MMSM/main.lean: 36 companion contracts, eight lanes. MM34 accepts one full per-cell route; MM35 all-cell MMSM; MM36 later evidence handoff.
+-- No imports, executable declarations, theorem bodies or axiom assumptions. All actual providers remain open until proved. No worker assignment or proof status change.

@@ -1,0 +1,27 @@
+-- MM09 | Cofinal native gluing | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role NATIVE_CONSTRUCTION; status PLANNED_CONTRACT; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: Reg∞=intersection_h D_h; exact compatible velocity paths glue for same datum.
+-- COMMON PREREQUISITES: MM06, MM07
+-- Prior planning refs: MM06, MM07; references are not executable imports.
+-- V5 construction steps:
+-- 1. Use integer horizons h=m+1, cofinal in positive physical time, for the same datum a and viscosity. Prove restrictions preserve the graph and trace.
+-- 2. By native strong uniqueness, solutions on overlapping horizons coincide in the physical velocity class; handle pressure gradients and a chosen compatible gauge if pressure is part of the carrier.
+-- 3. Construct the half-line trajectory by consistent restrictions and local regularity on every bounded interval. A uniform global-in-time norm is not required.
+-- 4. Identify R_infty=intersection_m D_{m+1}; distinguish this physical gluing from the selected realization property in MM21/MM30.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. For a datum with all integer finite-horizon solutions, restrict the longer path and apply native uniqueness on the shorter path. Define the global path by agreement on overlaps and check each finite local regularity requirement.
+-- 2. This gives ordinary global realization. Transfer to the selected witness family only with the explicit MM21 or MM30 lift.
+-- SOURCE DONORS:
+-- [MMSM-WINDOW] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Window.lean @ 24–78: Windows.admitted_antitone; Windows.Realizes; window_mass; coverage_of_sections; coverage_of_realization. Input/output: Measurable finiteTraces; window_mass = inf_m sup_k μ(finiteTraces m k). Each horizon sup mass 1 plus null allAdmitted\selected gap (or exact Realizes equality) yields coverage.. Boundary: Restriction preserves datum; independent finite-horizon raw witnesses do not by themselves yield a selected global witness.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [SM-ATLAS] A_TIER/STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md @ sections 1–end: measure_iInter_eq_one_iff; equal-readout window restriction; finite-section and gluing identities. Input/output: Countable conull conjunction, trace-preserving quotient restriction, global realization and half-line gluing; documentation register.. Boundary: Reopen exact source before formal reuse; no current native pass inferred.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0941 -> Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0941.lean
+-- GGH-0947 -> Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0947.lean
+-- GGH-0948 -> Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0948.lean
+-- GGH-0949 -> Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0949.lean
+-- GGH-0950 -> Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0950.lean
+-- GGH-0951 -> Spine/P09/G096_GGH_GLOBALIZATION/GGH_0951.lean
+-- GGH-0958 -> Spine/P09/G096_GGH_GLOBALIZATION/GGH_0958.lean
+-- GGH-0960 -> Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean
+-- ACCEPTANCE: A Borel physical global regularity set with a same-datum native gluing theorem, not merely arbitrary compatible quotient labels or a global selected witness assertion.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

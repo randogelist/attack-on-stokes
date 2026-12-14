@@ -1,0 +1,16 @@
+-- GGH-0153 | G016 | GGH_MAXIMAL_REGULARITY | E0153 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Integrate the weighted estimate for the Euclidean realization.
+-- Retained local instructions: Integrate over Euclidean frequency with Tonelli.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: COMMON; candidate inputs (group-level, not Lean imports): G015, G012
+-- Group output: Uniform native Stokes energy and weak-derivative estimates, including Euclidean integral version.
+-- Anti-circularity: Test zero frequency and nu>0; constants independent of modal cutoff; DC02 differentiable primitive must be extended to AC data.
+-- Paper notes: none; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [MODE] Spine/M06/ScalarDecay.lean: AttackOnStokes.gghStokesMode_square; AttackOnStokes.gghStokesMode_energy; AttackOnStokes.GGH_STOKES_FORCED_MODE_CONSTRUCTION; AttackOnStokes.GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL; AttackOnStokes.GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET. Limitation: Scalar/finite-mode primitives; pass to complex real-compatible Fourier and Bochner limits, including low frequencies.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [BRIDGES] endpoints/BRIDGE_IMPORT_DERIVATIONS.md: M4.1–M6.7; DU01–03; EH01–05. Limitation: Critical-space donor derivations and pinned source references; safe-space adaptation required.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: NATIVE_FOUNDATION; direct MM contracts: none; group MM contracts: none.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

@@ -1,0 +1,16 @@
+-- GGH-0164 | G017 | GGH_STOKES_INVERSE | E0164 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Show S_T applied to that inverse reproduces both input coordinates.
+-- Retained local instructions: Substitute exact forcing and trace.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: COMMON; candidate inputs (group-level, not Lean imports): G009, G012, G015, G016
+-- Group output: Actual Stokes bijection S_T and both inverse laws with native velocity, initial trace and arbitrary forcing.
+-- Anti-circularity: Use dense-class Cauchy construction and pass equation/trace; defining X as Y alone is not native realization.
+-- Paper notes: N0; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [MODE] Spine/M06/ScalarDecay.lean: AttackOnStokes.gghStokesMode_square; AttackOnStokes.gghStokesMode_energy; AttackOnStokes.GGH_STOKES_FORCED_MODE_CONSTRUCTION; AttackOnStokes.GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL; AttackOnStokes.GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET. Limitation: Scalar/finite-mode primitives; pass to complex real-compatible Fourier and Bochner limits, including low frequencies.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [STOKES] Spine/M01/CriticalStokes.lean: AttackOnStokes.CriticalStokesData; AttackOnStokes.criticalHeat_zeroTrace_split; AttackOnStokes.criticalHeat_normSq_split; AttackOnStokes.criticalDuhamelGraph; AttackOnStokes.criticalDuhamelGraph_add. Limitation: Abstract Stokes contract assumes its native coordinate realization; not a construction of actual Sobolev spaces.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: NATIVE_FOUNDATION; direct MM contracts: none; group MM contracts: MM05.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

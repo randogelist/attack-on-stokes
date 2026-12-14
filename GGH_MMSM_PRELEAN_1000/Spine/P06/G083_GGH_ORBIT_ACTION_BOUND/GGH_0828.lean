@@ -1,0 +1,16 @@
+-- GGH-0828 | G083 | GGH_ORBIT_ACTION_BOUND | E0608 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: If using a critical action, prove the exact critical-to-safe response or continuation adapter needed by the original root.
+-- Retained local instructions: If critical bound used, prove transport to exact safe direction or path class.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: OPEN_A; candidate inputs (group-level, not Lean imports): G082
+-- Group output: Actual independently derived uniform graph/action estimate on the forced orbit, if available.
+-- Anti-circularity: Open; bounded residual/weighted numerator is not bounded graph denominator. Cofinal bounded-layer candidate is separately weaker sufficient provider, not proof of this original milestone.
+-- Paper notes: N2, N4, N5; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [ACTION] endpoints/M6_ACTION_FRONTIER_B_TIER.md: GGH_CRITICAL_ACTION_RESPONSE_EXPONENTIAL; GGH_LOGARITHMIC_BOUNDARY_ACTION; GGH_ACTION_COMPACTIFIED_ADMISSION; GGH_GLOBAL_FLAT_ADMISSION_GAUGE. Limitation: Bound on existing inverse: ||R_u|| ≤ 4 exp(nu T+109 Z_T(u)) in calibrated critical graph; not a uniform action upper bound or safe response without adapter.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [JUNCTION] endpoints/CONJECTURAL_CLOSURE_JUNCTION.json: CJ01; CJ03; CJ-C; CJ-O. Limitation: Canonical Galerkin equivalences need actual compactness, trace and nonlinear limit; T3 first, other dimensions conditional; not a third proved coverage route.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: OPEN_PROVIDER_ALTERNATIVES; direct MM contracts: MM22; group MM contracts: MM24,MM12,MM15,MM22,MM26,MM25.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

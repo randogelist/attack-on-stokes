@@ -1,0 +1,13 @@
+-- G010 GGH_NATIVE_GRAPH: comment-only group navigation.
+-- Role COMMON; inputs G001, G008, G009; output Typed graph/target contract, with total nonlinear extension deferred to G023.; guard Do not use this signature to assert graph solvability or boundedness of B on all X.; notes N0.
+-- GGH-0091: GGH_0091.lean — Specify the native path space with its complete intersection norm before renormalization.
+-- GGH-0092: GGH_0092.lean — Specify the target space H^s_sigma direct sum L2_t H^{s-1}_sigma.
+-- GGH-0093: GGH_0093.lean — Define N(u)=(tr_0 u,u_t+nu Au+B(u,u)) on the class where the nonlinear map is defined.
+-- GGH-0094: GGH_0094.lean — Define the native target embedding a -> (a,0).
+-- GGH-0095: GGH_0095.lean — Verify both components are invariant under the required real and solenoidal restrictions.
+-- GGH-0096: GGH_0096.lean — Calibrate the target equality with exact initial trace and vanishing physical residual.
+-- GGH-0097: GGH_0097.lean — Declare the product estimate of group 21 as the remaining totality obligation for N on X.
+-- GGH-0098: GGH_0098.lean — Distinguish GGHAt(graph,target) from the represented set of admitted traces.
+-- GGH-0099: GGH_0099.lean — Check that the root asserts unique velocity, not a particular pressure representative.
+-- GGH-0100: GGH_0100.lean — State the typed root contract pending the native product, soundness and uniqueness proofs.
+-- Review all matching donor contracts. No actual imports or proof.

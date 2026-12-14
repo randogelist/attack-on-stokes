@@ -1,0 +1,16 @@
+-- GGH-0332 | G034 | GGH_GRAPH_COMPLETENESS | E0332 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Prove its continuous H^s trace is the prescribed datum.
+-- Retained local instructions: Read C_t H^s trace.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: SUPPORT; candidate inputs (group-level, not Lean imports): G033, G017
+-- Group output: Converse native regular-trajectory-to-graph-hit map for registered solution class.
+-- Anti-circularity: Endpoint through T vs maximal lifetime strict >T requires valid restart; distinguish H^s initial from C-infinity initial.
+-- Paper notes: none; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [BRIDGES] endpoints/BRIDGE_IMPORT_DERIVATIONS.md: M4.1–M6.7; DU01–03; EH01–05. Limitation: Critical-space donor derivations and pinned source references; safe-space adaptation required.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [REP] Spine/M07/RegularRepresentation.lean: AttackOnStokes.GGHGraphRegular; AttackOnStokes.GGHRegularRepresentative; AttackOnStokes.GGH_REGULAR_REPRESENTATION_SOUND; AttackOnStokes.GGH_REGULAR_REPRESENTATION_APPROX; AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ; AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY; AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS; AttackOnStokes.GGHSmoothReferenceDense; AttackOnStokes.GGH_REGULAR_REPRESENTATION_QUOTIENT. Limitation: Native exact readout, actual reference density and inverse approximation still required; image only admitted domain.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: NATIVE_FOUNDATION; direct MM contracts: none; group MM contracts: none.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

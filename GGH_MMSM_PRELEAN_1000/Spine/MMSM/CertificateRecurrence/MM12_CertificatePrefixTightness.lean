@@ -1,0 +1,25 @@
+-- MM12 | Fixed-law certificate recurrence provider | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role OPEN_ANALYTICAL_PROVIDER; status OPEN_PROVIDER_CERTIFICATE_TIGHTNESS; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: For each i,ν,h, ε>0, ∃M finite such that arbitrarily late n: μ_i{a:||U_a(n)||_X>M}<ε.
+-- COMMON PREREQUISITES: MM04, MM11
+-- Prior planning refs: MM11; references are not executable imports.
+-- V5 construction steps:
+-- 1. For fixed i,nu,h, define C_n=||U_a(n)|| in the actual graph space; restrict all probability reasoning to the same mu_i.
+-- 2. Given epsilon>0, seek one finite M such that arbitrarily late n have mu_i{C_n>M}<epsilon. M cannot grow with n. Record the exact threshold and cutoff order.
+-- 3. Investigate an independent estimate from off-shell energy, weighted numerator, high-mass bands or capped observable. Bound any bad-set probability from a proven inequality, not from already-assumed recurrence.
+-- 4. If using CappedBurstPremise generically, instantiate it for these certificate norms, not Galerkin budgets; the capped-mean estimate must be separately proved.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Keep a single threshold M for each epsilon, cell and physical horizon, independent of the integer certificate cutoff n. A bound on the residual or on each fixed n is insufficient.
+-- 2. Try a high-mass data band and a capped observable controlling the actual graph norm on that band. If using the generic capped-burst lemma, prove its full threshold, measurability, comparison and cofinal capped-mean hypotheses for this certificate orbit.
+-- SOURCE DONORS:
+-- [GGH-REC] CLOSURE_REFINEMENTS.md @ N2–N5 (local V3 package): Bounded cofinal recurrence → exact graph hit, local trapping and uniform floor; integrated coercivity; weighted numerator. Input/output: Conditional paper reductions using calibrated global certificate flow, same-norm bounded-layer inverse, midpoint and uniqueness.. Boundary: Not a repository theorem, nor checked Lean; recurrence/tightness remains open.. Evidence: CONDITIONAL_PAPER_NOTE; source local V3.
+-- [MMSM-PREFIX] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/PrefixTightness.lean @ 24–120: PrefixTightness; cutoffTailMass_bounds; infiniteBudget_null_of_prefixTightness; coverage_of_prefixTightness. Input/output: For every ε>0 exists finite integer M and arbitrarily late n with μ.real{C_n>M}<ε. Null infinite K if C_n≤K and K=∞ implies C_n→∞. All-horizon version also needs physical failure inclusion and lift gap.. Boundary: Tightness is open; finite-dimensional boundedness at a fixed cutoff does not prove a uniform-in-cutoff tail estimate.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0810 -> Spine/P04/G081_GGH_RESIDUAL_CONTROL/GGH_0810.lean
+-- GGH-0824 -> Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0824.lean
+-- GGH-0829 -> Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0829.lean
+-- GGH-0833 -> Spine/P06/G084_GGH_UNIFORM_RESPONSE/GGH_0833.lean
+-- GGH-0839 -> Spine/P06/G084_GGH_UNIFORM_RESPONSE/GGH_0839.lean
+-- GGH-0848 -> Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0848.lean
+-- ACCEPTANCE: An actual proof of fixed-law cofinal tightness under the prescribed law for the required context/horizon. Bounded speed, bounded residual, or compact high-mass initial-data sets alone do not prove it.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

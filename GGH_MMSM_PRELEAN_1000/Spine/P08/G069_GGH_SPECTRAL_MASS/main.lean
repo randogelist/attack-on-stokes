@@ -1,0 +1,13 @@
+-- G069 GGH_SPECTRAL_MASS: comment-only group navigation.
+-- Role SPECTRAL_SUPPORT; inputs G066; output Quantitative first moment/spectral-cell mass implication both ways with explicit constants.; guard No uniform mass without actual measure estimate; eps->delta conversion requires eps<1; handle zero r separately.; notes N5.
+-- GGH-0681: GGH_0681.lean — Fix a nonzero residual and its native spectral probability measure mu.
+-- GGH-0682: GGH_0682.lean — Define its first moment eta=integral q dmu(q).
+-- GGH-0683: GGH_0683.lean — Prove mass at least theta on [epsilon,1] implies eta>=epsilon theta.
+-- GGH-0684: GGH_0684.lean — Conversely suppose eta>=eta0>0 and choose epsilon=eta0/2.
+-- GGH-0685: GGH_0685.lean — Use q<=1 and q<epsilon on the complementary region to derive a positive lower bound for mu([epsilon,1]).
+-- GGH-0686: GGH_0686.lean — Translate a threshold epsilon in the contraction coordinate to delta=epsilon/(1-epsilon) in the raw Gram coordinate.
+-- GGH-0687: GGH_0687.lean — Check epsilon is strictly between zero and one in that translation.
+-- GGH-0688: GGH_0688.lean — Calibrate any finite-library cell certificate to its own projected Gram and residual measure.
+-- GGH-0689: GGH_0689.lean — Prove the cofinal finite spectral floor receiver with the appropriate strict constants.
+-- GGH-0690: GGH_0690.lean — Distinguish these equivalences of floor formulations from a proof that a uniform floor actually exists along a native orbit.
+-- Review all matching donor contracts. No actual imports or proof.

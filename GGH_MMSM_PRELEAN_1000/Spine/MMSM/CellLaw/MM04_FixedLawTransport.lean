@@ -1,0 +1,24 @@
+-- MM04 | Fixed-law transport discipline | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role LAW_INTERFACE; status PLANNED_CONTRACT; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: One probability measure with all events on the same D_i; retain sampler identity for each provider.
+-- COMMON PREREQUISITES: MM01, MM02, MM03
+-- Prior planning refs: MM03; references are not executable imports.
+-- V5 construction steps:
+-- 1. Bind all route instances to the same law identity mu_i, actual measurable carrier, and probability-space completion convention. Record pushforward formula for each native measurable embedding.
+-- 2. Keep thresholds and deterministic estimates allowed to depend on i,nu,h,tolerance, but never change mu_i when those parameters vary.
+-- 3. For viscosity scaling or other transport, prove the measure relation needed for the particular conclusion (e.g. appropriate absolute continuity), or prove the estimate directly under mu_i for each nu.
+-- 4. Before using a law-specific historical T3 estimate, match the exact sampler, normalization, carrier and observable. Full support does not prove equality or equivalence of laws.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Freeze the pushforward on the declared Borel sigma algebra (or its explicitly declared completion). Store sampler and carrier identities with every provider.
+-- 2. A viscosity rescaling transports the law to a pushforward; do not identify it with mu_i without an explicit equality or absolute-continuity proof. Null statements are per nu, not one joint conull event for uncountably many nu.
+-- SOURCE DONORS:
+-- [MMSM-GOAL] PROJECT_GOAL.txt @ sections 1–7: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS. Input/output: Fixed centered full-support Gaussian per d,Ω chosen before ν,h,budget; sound measurable selected global trace image of mass one.. Boundary: No goal change or evidence promotion.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [T3-PLAN] endpoints/T3_FIXED_LAW_CLOSURE.md @ sections 1–3: T3_PREFIX_TIGHTNESS; T3_RESOLUTION_PASS_MASS. Input/output: Fixed T3 Gaussian; original and projected QFB horizons; same-regularity detection with actual native calibration.. Boundary: T3-only source. Do not transplant QFB time formula to all dimensions or whole space.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0016 -> Spine/P01/G002_GGH_DATA/GGH_0016.lean
+-- GGH-0019 -> Spine/P01/G002_GGH_DATA/GGH_0019.lean
+-- GGH-0036 -> Spine/P01/G004_GGH_ZERO_MODE/GGH_0036.lean
+-- GGH-0966 -> Spine/P09/G097_GGH_ALL_VISCOSITIES/GGH_0966.lean
+-- GGH-0970 -> Spine/P09/G097_GGH_ALL_VISCOSITIES/GGH_0970.lean
+-- ACCEPTANCE: A single law identity and explicit transport or direct-law argument exists for every claimed provider. No simultaneous conull claim across all positive real nu.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

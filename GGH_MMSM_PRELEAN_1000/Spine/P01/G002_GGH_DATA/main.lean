@@ -1,0 +1,13 @@
+-- G002 GGH_DATA: comment-only group navigation.
+-- Role COMMON; inputs G003, G004, G005; output Native H^r_sigma identified with the closed real transverse weighted L2 carrier; norm, addition and physical reconstruction.; guard A Fourier subtype without inverse physical realization is insufficient; show completeness, not just integrability.; notes N0.
+-- GGH-0011: GGH_0011.lean — Define H^s on the periodic domain by its weighted Fourier series norm.
+-- GGH-0012: GGH_0012.lean — Define H^s on the Euclidean domain by its weighted Fourier integral norm.
+-- GGH-0013: GGH_0013.lean — Identify the real Hilbert inner product underlying the complex Fourier coordinates.
+-- GGH-0014: GGH_0014.lean — Prove completeness of each weighted Sobolev data space using its coordinate realization.
+-- GGH-0015: GGH_0015.lean — Define distributional divergence as a continuous map into the lower Sobolev space.
+-- GGH-0016: GGH_0016.lean — Prove that the kernel of divergence is a closed subspace.
+-- GGH-0017: GGH_0017.lean — Impose the periodic zero-mean condition by a continuous coordinate functional.
+-- GGH-0018: GGH_0018.lean — Establish the closed real solenoidal subspace H^s_sigma with inherited Hilbert structure.
+-- GGH-0019: GGH_0019.lean — Show the compatible continuous inclusions between the required Sobolev levels.
+-- GGH-0020: GGH_0020.lean — Supply the native data equivalences with the exact source types used by the root.
+-- Review all matching donor contracts. No actual imports or proof.

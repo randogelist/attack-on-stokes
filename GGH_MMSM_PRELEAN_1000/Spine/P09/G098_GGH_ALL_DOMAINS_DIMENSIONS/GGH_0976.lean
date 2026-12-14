@@ -1,0 +1,16 @@
+-- GGH-0976 | G098 | GGH_ALL_DOMAINS_DIMENSIONS | E0966 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Audit the dependence of constants on dimension and ensure no hidden upper dimension cutoff.
+-- Retained local instructions: Check constants may depend on d but hold for each d.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: COVERAGE; candidate inputs (group-level, not Lean imports): G093, G094
+-- Group output: Unconditional original finite-horizon root over all finite d, both domains, all positive nu,T and safe integer s, all data.
+-- Anti-circularity: Direct family or explicit proven adapters; no open CX/provider or restricted physical model. G096 is consequence, not hidden premise.
+-- Paper notes: N5; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [ROOT] Spine/GGH.lean: AttackOnStokes.GGHAt; AttackOnStokes.GGH; AttackOnStokes.nativeResidual; AttackOnStokes.nativeGraph; AttackOnStokes.nativeTarget. Limitation: Abstract definitions only; instantiate actual real solenoidal safe spaces, norms and PDE maps.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [FRONTIER] endpoints/MAIN_FRONTIER.json: M1–M8; DU; EH; CH01. Limitation: Canonical public architecture; status stays at exact listed scope, not a proof.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: MEASURED_ASSEMBLY; direct MM contracts: none; group MM contracts: MM01,MM35,MM34,MM33.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

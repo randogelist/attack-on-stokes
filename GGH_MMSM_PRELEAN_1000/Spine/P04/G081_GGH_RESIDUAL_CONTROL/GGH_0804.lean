@@ -1,0 +1,16 @@
+-- GGH-0804 | G081 | GGH_RESIDUAL_CONTROL | E0494 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Derive the squared-integrable certificate-speed estimate from the resolvent form and dissipation.
+-- Retained local instructions: Use normalEquation_mass: ||L^*z||²<=<r,C r>; divide by normalization squared.
+-- V3 refinement: Combine p=L*z and D=||Lp||²+||p||² to get ||U'||²<=D/(1+R)^2<=-E'. Record interval tail integral <=E(start).
+-- Group role: A_ENGINE; candidate inputs (group-level, not Lean imports): G077, G075
+-- Group output: Unconditional-on-floor residual monotonicity and integrated squared-speed control along actual orbit.
+-- Anti-circularity: With d=<r,C r>, ||U'||²<=d/(1+R)²<=-E'; not L1 or graph bound; optional dyadic tail receiver needs extra decay.
+-- Paper notes: N2, N3, N4, N5; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [FLOW] Spine/M06/NormalFlow.lean: AttackOnStokes.normalFlow_pointwise; AttackOnStokes.finiteGramCoercivity_targetHit. Limitation: Pointwise and conditional normal-flow receiver; does not construct global orbit or uniform floor.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [DUAL] Spine/M04/DualGP.lean: AttackOnStokes.normalEquation_mass; AttackOnStokes.normalEquation_halfBound; AttackOnStokes.packetScore_completion; AttackOnStokes.packetScore_le_normalMass; AttackOnStokes.packetScore_optimum. Limitation: Algebra of the actual normal equation with supplied solution; positivity alone is not uniform coercivity.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: CONULL_CERTIFICATE_ROUTE_SUPPORT; direct MM contracts: none; group MM contracts: MM12.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

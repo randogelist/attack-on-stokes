@@ -1,0 +1,26 @@
+-- MM22 | Physical finite-horizon action | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role NATIVE_ANALYTICAL_CONSTRUCTION; status PLANNED_CONTRACT; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: A_m(a)=ν^{-3}∫_[0,min(h,τ(a))) ||u_a(t)||_{Ḣ^{(d-1)/2}}^4 dt (actual improper integral; h=m+1), with native identification.
+-- COMMON PREREQUISITES: MM05, MM06
+-- Prior planning refs: MM05, MM06; references are not executable imports.
+-- V5 construction steps:
+-- 1. At each h=m+1 define A_m(a)=nu^{-3} integral up to min(h,tau(a)) of ||u_a(t)||_{dot H^{(d-1)/2}}^4 using the actual maximal physical solution; treat a finite terminal time as an improper integral.
+-- 2. Prove action finiteness on a native solution surviving strictly past h. For the converse use an actual continuation estimate (e.g. energy/amplification control or local L^{2d} restart) with all needed finite-energy low-frequency and domain adapters.
+-- 3. At tau=h or tau<h prove divergence if the criterion is claimed; do not assign infinity by convention. Match ContinuationInputs action_of_survival, amplification_of_action, survival_of_amplification for QE_PDE_ACTION_CONTINUATION.
+-- 4. For a cutoff-only route, isolate just the needed physical failure-to-cutoff implication; a full QE action identification is an extra obligation only when invoking QE-specific receivers.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Define the improper action using the actual maximal strong trajectory before min(h,tau), not a convention assigning infinity at breakdown. Establish action finite before lifetime and divergent at a finite terminal time using the native Sobolev/energy or restart criterion.
+-- 2. Keep homogeneous/inhomogeneous low-frequency calibration, dimension and domain explicit. Do not import a T3 criterion into all dimensions or R^d without adapters.
+-- SOURCE DONORS:
+-- [QE-CONT] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/ActionContinuation.lean @ 22–38: ContinuationInputs; QE_PDE_ACTION_CONTINUATION. Input/output: Survival implies finite A; finite A implies finite amplification M; finite M implies survival. Then both finiteness iff survival.. Boundary: All three inputs are substantive native analytical interfaces.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [QE-CORE] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/Core.lean @ 25–95: ActionProfile; finiteRegularity; regularityDomain; badSet; regularityDomain_eq_of_criterion; measurable_regularityDomain. Input/output: ActionProfile n a : ENNReal. R=intersection of finite-action events; bad union of infinite-action events; equality with physical R requires iff criterion.. Boundary: No definition-by-infinity at a hypothesized failure; actual action divergence or sufficient calibrated inclusion required.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0342 -> Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0342.lean
+-- GGH-0345 -> Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0345.lean
+-- GGH-0346 -> Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0346.lean
+-- GGH-0825 -> Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0825.lean
+-- GGH-0828 -> Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0828.lean
+-- GGH-0929 -> Spine/P09/G093_GGH_ALL_DATA_ADMISSION/GGH_0929.lean
+-- GGH-0938 -> Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0938.lean
+-- ACCEPTANCE: Full A_m<infinity iff tau>h for the QE branch, or explicitly scoped failure calibration for the direct cutoff branch. No proof of uniform a.s. action finiteness inferred.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

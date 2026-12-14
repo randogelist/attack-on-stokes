@@ -1,0 +1,13 @@
+-- G027 GGH_CELL_INVERSE: comment-only group navigation.
+-- Role ABSTRACT; inputs none; output Neumann inverse of I-D for ||D||<=1/2, norm<=2, preservation of commuting prefix operators.; guard Abstract complete Hilbert/Banach proof; D=0 and n=1 check; no smallness of full nonlinear linearization.; notes none.
+-- GGH-0261: GGH_0261.lean — Write the cellwise linearized problem in its native Stokes coordinates.
+-- GGH-0262: GGH_0262.lean — Separate prescribed entering trace and cell forcing from the unknown correction.
+-- GGH-0263: GGH_0263.lean — Establish the contraction estimate for the cell's diagonal perturbation.
+-- GGH-0264: GGH_0264.lean — Construct the inverse by a convergent Neumann series or equivalent contraction argument.
+-- GGH-0265: GGH_0265.lean — Prove the left inverse identity on the local cell path space.
+-- GGH-0266: GGH_0266.lean — Prove the right inverse identity on local coordinate data.
+-- GGH-0267: GGH_0267.lean — Derive the inverse norm bound from the strict contraction margin.
+-- GGH-0268: GGH_0268.lean — Verify that the local inverse preserves the real solenoidal subspace.
+-- GGH-0269: GGH_0269.lean — Establish uniqueness and the exact outgoing trace of the cell solution.
+-- GGH-0270: GGH_0270.lean — Supply the cellwise response packet with no nonlinear solution assumption on the background path.
+-- Review all matching donor contracts. No actual imports or proof.

@@ -1,0 +1,13 @@
+-- G016 GGH_MAXIMAL_REGULARITY: comment-only group navigation.
+-- Role COMMON; inputs G015, G012; output Uniform native Stokes energy and weak-derivative estimates, including Euclidean integral version.; guard Test zero frequency and nu>0; constants independent of modal cutoff; DC02 differentiable primitive must be extended to AC data.; notes none.
+-- GGH-0151: GGH_0151.lean — Prove the modal energy estimate uniformly over finite frequency cutoffs.
+-- GGH-0152: GGH_0152.lean — Sum the weighted estimate for the periodic realization.
+-- GGH-0153: GGH_0153.lean — Integrate the weighted estimate for the Euclidean realization.
+-- GGH-0154: GGH_0154.lean — Control the inhomogeneous low frequencies on the finite interval without a spectral-gap premise.
+-- GGH-0155: GGH_0155.lean — Bound the L2_t H^{s+1} norm in terms of initial data and L2 forcing.
+-- GGH-0156: GGH_0156.lean — Bound the L2_t H^{s-1} weak derivative using the equation and the Stokes estimate.
+-- GGH-0157: GGH_0157.lean — Establish the supremum H^s trace bound for differences of smooth-coordinate solutions.
+-- GGH-0158: GGH_0158.lean — Extend the estimates to arbitrary coordinate pairs by Cauchy completion.
+-- GGH-0159: GGH_0159.lean — Identify the limiting derivative, forcing and initial trace with their native weak meanings.
+-- GGH-0160: GGH_0160.lean — State the full maximal-regularity estimate with constants independent of the approximating cutoff.
+-- Review all matching donor contracts. No actual imports or proof.

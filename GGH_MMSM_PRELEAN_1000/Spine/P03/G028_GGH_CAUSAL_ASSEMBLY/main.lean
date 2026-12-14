@@ -1,0 +1,13 @@
+-- G028 GGH_CAUSAL_ASSEMBLY: comment-only group navigation.
+-- Role ABSTRACT; inputs G027; output Finite causal inversion with P strictly advancing, H=(I-D)^-1 P, H^n=0 and both inverse laws.; guard Check multiplication order R=(sum H^j)S and both left/right inverses; require supplied cut axioms, not actual PDE here.; notes none.
+-- GGH-0271: GGH_0271.lean — Define the finite block matrix of the causal linearized operator.
+-- GGH-0272: GGH_0272.lean — Separate its invertible diagonal blocks from the strictly advancing past interaction.
+-- GGH-0273: GGH_0273.lean — Prove strict advancement of the past operator with the chosen cell ordering.
+-- GGH-0274: GGH_0274.lean — Establish nilpotence after at most the number of cells.
+-- GGH-0275: GGH_0275.lean — Construct the finite inverse series for the strictly advancing correction.
+-- GGH-0276: GGH_0276.lean — Prove both algebraic inverse identities for the assembled block system.
+-- GGH-0277: GGH_0277.lean — Bound the finite inverse series by its explicit finite polynomial majorant.
+-- GGH-0278: GGH_0278.lean — Reconstruct the native trajectory from cell solutions with matching traces.
+-- GGH-0279: GGH_0279.lean — Verify that gluing does not introduce distributional jumps in the time derivative.
+-- GGH-0280: GGH_0280.lean — Export the assembled global finite-horizon linearized inverse.
+-- Review all matching donor contracts. No actual imports or proof.

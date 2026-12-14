@@ -1,0 +1,13 @@
+-- G017 GGH_STOKES_INVERSE: comment-only group navigation.
+-- Role COMMON; inputs G009, G012, G015, G016; output Actual Stokes bijection S_T and both inverse laws with native velocity, initial trace and arbitrary forcing.; guard Use dense-class Cauchy construction and pass equation/trace; defining X as Y alone is not native realization.; notes N0.
+-- GGH-0161: GGH_0161.lean — Define S_Tu=(tr_0u,u_t+nu Au) on the completed native path space.
+-- GGH-0162: GGH_0162.lean — Prove S_T is bounded into the coordinate Hilbert product.
+-- GGH-0163: GGH_0163.lean — Construct a bounded inverse using the arbitrary-data forced Stokes solver.
+-- GGH-0164: GGH_0164.lean — Show S_T applied to that inverse reproduces both input coordinates.
+-- GGH-0165: GGH_0165.lean — Prove uniqueness of the homogeneous linear Stokes equation with zero trace.
+-- GGH-0166: GGH_0166.lean — Use uniqueness to show the other inverse composition is the identity on the native path space.
+-- GGH-0167: GGH_0167.lean — Check real linearity of the inverse under the physical coordinate restrictions.
+-- GGH-0168: GGH_0168.lean — Show pure initial-coordinate inversion agrees with E_T.
+-- GGH-0169: GGH_0169.lean — Show pure forcing-coordinate inversion agrees with the native Duhamel convolution.
+-- GGH-0170: GGH_0170.lean — Export a genuine bounded linear isomorphism, rather than a formal completion with unspecified readout.
+-- Review all matching donor contracts. No actual imports or proof.

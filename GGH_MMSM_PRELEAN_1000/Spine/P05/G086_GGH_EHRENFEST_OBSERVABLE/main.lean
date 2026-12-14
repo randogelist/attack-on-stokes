@@ -1,0 +1,13 @@
+-- G086 GGH_EHRENFEST_OBSERVABLE: comment-only group navigation.
+-- Role B_ENGINE; inputs G018, G033, G035; output Weighted graph observable W at stated level, actual numerator bound and escape coordinate on nonzero admitted ray.; guard Registered critical AB59 vs safe S2 distinguished; constant independent of unknown endpoint; no nonzero trace lower bound for arbitrary forced path without proof.; notes N4, N5.
+-- GGH-0851: GGH_0851.lean — Fix the calibrated radial admitted-domain setting and specify its relation to the original high-Sobolev root.
+-- GGH-0852: GGH_0852.lean — Define a positive bounded self-adjoint observable W in the actual graph Hilbert space, with the normalization 0<=W<=I.
+-- GGH-0853: GGH_0853.lean — Establish strict positivity of its quadratic form on nonzero admitted trajectories using its actual construction.
+-- GGH-0854: GGH_0854.lean — Define q_W(a)=<W u_a,u_a>/||u_a||_X^2 for nonzero admitted data.
+-- GGH-0855: GGH_0855.lean — Prove 0<q_W(a)<=1 and ensure the denominator is nonzero by exact trace fidelity.
+-- GGH-0856: GGH_0856.lean — Prove an independent upper bound C_E on the numerator along each prescribed bounded radial data segment.
+-- GGH-0857: GGH_0857.lean — Justify this numerator bound from native energy or the registered observable, not from already-assumed graph boundedness.
+-- GGH-0858: GGH_0858.lean — Show graph-norm escape along a radial admitted branch forces q_W to tend to zero.
+-- GGH-0859: GGH_0859.lean — Show a positive lower bound for q_W combined with C_E bounds the graph norm on that same branch.
+-- GGH-0860: GGH_0860.lean — Export the observable and escape-detection lemma, stating any unresolved native calibration explicitly.
+-- Review all matching donor contracts. No actual imports or proof.

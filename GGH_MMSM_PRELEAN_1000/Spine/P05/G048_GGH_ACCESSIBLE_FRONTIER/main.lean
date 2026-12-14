@@ -1,0 +1,13 @@
+-- G048 GGH_ACCESSIBLE_FRONTIER: comment-only group navigation.
+-- Role SUPPORT; inputs G047; output Borel accessible endpoint relation by semicontinuity of rationally anchored interval endpoint maps.; guard Check infinite endpoints discarded and relative Borel subsets; not required for topological first endpoint.; notes N5.
+-- GGH-0471: GGH_0471.lean — Define the accessible radial frontier using finite interval endpoints only.
+-- GGH-0472: GGH_0472.lean — For each rational anchor define the open direction subdomain in which it is admitted.
+-- GGH-0473: GGH_0473.lean — Define the extended-real left and right endpoint maps of the anchored component.
+-- GGH-0474: GGH_0474.lean — Prove persistence of compact admitted radial segments under small changes of direction.
+-- GGH-0475: GGH_0475.lean — Derive the appropriate semicontinuity of the endpoint maps.
+-- GGH-0476: GGH_0476.lean — Restrict to finite endpoint values and prove measurability of their graphs.
+-- GGH-0477: GGH_0477.lean — Express the accessible radial relation as a countable union over rational anchors.
+-- GGH-0478: GGH_0478.lean — Transport that relation by the radial coordinate map on nonzero data.
+-- GGH-0479: GGH_0479.lean — Show a finite interval endpoint is outside the open radial admission set.
+-- GGH-0480: GGH_0480.lean — Export the Borel statement on finite-dimensional sections with the ambient measurability assumptions explicit.
+-- Review all matching donor contracts. No actual imports or proof.

@@ -1,0 +1,13 @@
+-- G098 GGH_ALL_DOMAINS_DIMENSIONS: comment-only group navigation.
+-- Role COVERAGE; inputs G093, G094; output Unconditional original finite-horizon root over all finite d, both domains, all positive nu,T and safe integer s, all data.; guard Direct family or explicit proven adapters; no open CX/provider or restricted physical model. G096 is consequence, not hidden premise.; notes N5.
+-- GGH-0971: GGH_0971.lean — Check coverage and native calibration for every finite integer dimension d>=2, not merely d=3.
+-- GGH-0972: GGH_0972.lean — Check the torus branch uses its actual periodic Hilbert spaces and equation.
+-- GGH-0973: GGH_0973.lean — Check the whole-space branch uses its actual Euclidean Hilbert spaces and equation.
+-- GGH-0974: GGH_0974.lean — Verify that the full-data theorem is available in both branches without assuming an unproved domain equivalence.
+-- GGH-0975: GGH_0975.lean — If a domain transfer is used, prove preservation of the actual data class, forcing, trace and native uniqueness before applying it.
+-- GGH-0976: GGH_0976.lean — Audit the dependence of constants on dimension and ensure no hidden upper dimension cutoff.
+-- GGH-0977: GGH_0977.lean — Check the root for every required integer s>d/2+1, including any regularity propagation used between Sobolev levels.
+-- GGH-0978: GGH_0978.lean — Assemble the family of positive-viscosity and finite-horizon native unique-hit theorems.
+-- GGH-0979: GGH_0979.lean — Restate the exact context-indexed GGH proposition with no extra research assumptions.
+-- GGH-0980: GGH_0980.lean — Accept mathematical full-root closure only if every context and native data class is covered; optional forced and fixed-law targets remain separate.
+-- Review all matching donor contracts. No actual imports or proof.

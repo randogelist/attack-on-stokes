@@ -1,0 +1,16 @@
+-- GGH-0290 | G029 | GGH_GLOBAL_RESPONSE | E0290 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Register the pointwise native response theorem separately from every uniform orbit-conditioning conjecture.
+-- Retained local instructions: Keep uniform layer/route provider in separate result.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: COMMON; candidate inputs (group-level, not Lean imports): G024, G026, G028
+-- Group output: R_u actual bounded inverse of L_u on every supplied safe graph path; both inverse equations and bounded-layer constants.
+-- Anti-circularity: DC03–DC06 apply after actual cuts; transport raw Y inverse by S_T; no uniformity on unbounded orbit.
+-- Paper notes: N0, N2, N5; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [RESP] Spine/M07/RegularRepresentation.lean: AttackOnStokes.gghLinearized; AttackOnStokes.gghSmallOperatorInverse; AttackOnStokes.GGH_REFERENCE_INVERSE_STABILITY. Limitation: Abstract inverse stability; supply native maps and correct operator-norm estimates.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [BRIDGES] endpoints/BRIDGE_IMPORT_DERIVATIONS.md: M4.1–M6.7; DU01–03; EH01–05. Limitation: Critical-space donor derivations and pinned source references; safe-space adaptation required.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: NATIVE_FOUNDATION; direct MM contracts: none; group MM contracts: none.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

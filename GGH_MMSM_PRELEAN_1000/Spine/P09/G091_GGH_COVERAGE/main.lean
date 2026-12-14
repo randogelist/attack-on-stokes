@@ -1,0 +1,13 @@
+-- G091 GGH_COVERAGE: comment-only group navigation.
+-- Role COVERAGE; inputs G035, G033, G032; output Quantified per-context/datum disjunction of complete native route instances, with actual provider proof and compatible receiver.; guard Use COVERAGE_GATES.json OR-of-AND, not group list as conjunction; candidate new receivers require separate review and explicit gate extension.; notes N5.
+-- GGH-0901: GGH_0901.lean — For any context assigned to Route A, identify its precise receiver hypotheses and which have actually been established.
+-- GGH-0902: GGH_0902.lean — For any context assigned to Route B, identify its precise receiver hypotheses, provider status and calibrated radial data class.
+-- GGH-0903: GGH_0903.lean — For every required context and datum, select at least one complete route; allow different justified routes on different contexts or data classes.
+-- GGH-0904: GGH_0904.lean — If Route A is chosen, attach the actual uniform native floor proof to the conditional target-hit theorem.
+-- GGH-0905: GGH_0905.lean — If Route B is chosen, attach the independent oriented-flux bound to the bounded-layer closure theorem.
+-- GGH-0906: GGH_0906.lean — Check that the selected route supplies existence for arbitrary data of its declared class, not only selected or typical data.
+-- GGH-0907: GGH_0907.lean — Verify that no conjectural arithmetic donor or target-strength provider remains an unstated premise.
+-- GGH-0908: GGH_0908.lean — State the resulting exact coverage theorem with its context, topology, class and quantifiers.
+-- GGH-0909: GGH_0909.lean — OPEN GATE: if any required context or datum lacks a discharged route, retain the universal coverage target as OPEN; do not combine conditional implications into a proof.
+-- GGH-0910: GGH_0910.lean — Record the proved contextwise coverage and any necessary adapter for the original root; accept universal coverage only with complete quantified scope.
+-- Review all matching donor contracts. No actual imports or proof.

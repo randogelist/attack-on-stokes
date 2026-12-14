@@ -1,0 +1,13 @@
+-- G045 GGH_TANGENT_DENSITY: comment-only group navigation.
+-- Role SUPPORT; inputs G043, G019; output Density of smooth tangent directions in closed tangent image for same chart and data level.; guard Use continuous J and dense smooth data; not a claim about nonlinear manifold density or Lie bracket continuity.; notes none.
+-- GGH-0441: GGH_0441.lean — Identify the chosen smooth data subspace dense in the native datum Hilbert space.
+-- GGH-0442: GGH_0442.lean — For an arbitrary datum direction h, construct smooth approximants h_n.
+-- GGH-0443: GGH_0443.lean — Use continuity of J_a to show J_a h_n converges in graph norm to J_a h.
+-- GGH-0444: GGH_0444.lean — Prove the closed tangent range contains all such limits.
+-- GGH-0445: GGH_0445.lean — Establish equality of the closure of J_a(S) and J_a(H^s_sigma).
+-- GGH-0446: GGH_0446.lean — Check the corresponding density statement for the critical tangent range when calibrated.
+-- GGH-0447: GGH_0447.lean — Verify trace convergence of the smooth tangent approximants.
+-- GGH-0448: GGH_0448.lean — Distinguish this tangent density from density of exact nonlinear graph hits in the full ambient space.
+-- GGH-0449: GGH_0449.lean — State what the density theorem does and does not imply about extension of the Lie bracket.
+-- GGH-0450: GGH_0450.lean — Export the tangent Hilbert density identity for the native admitted chart.
+-- Review all matching donor contracts. No actual imports or proof.

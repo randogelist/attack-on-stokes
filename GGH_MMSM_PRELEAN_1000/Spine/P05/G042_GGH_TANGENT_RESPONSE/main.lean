@@ -1,0 +1,13 @@
+-- G042 GGH_TANGENT_RESPONSE: comment-only group navigation.
+-- Role B_ENGINE; inputs G041, G025, G029; output J_a=R_u E, trace J_a=Id; radial identity J_a a=u+R_u Q(u,u); second derivative when C2 supplied.; guard Differentiate F(u(a))=Ea; datum derivative not certificate or physical-time derivative.; notes none.
+-- GGH-0411: GGH_0411.lean — Differentiate F(u_a)=E_Ta in an arbitrary native datum direction h.
+-- GGH-0412: GGH_0412.lean — Derive L_{u_a} D u_a[h]=E_T h.
+-- GGH-0413: GGH_0413.lean — Apply the actual inverse response to identify D u_a[h]=R_{u_a}E_T h.
+-- GGH-0414: GGH_0414.lean — Prove the trace of D u_a[h] equals h.
+-- GGH-0415: GGH_0415.lean — Compute the second solution-map derivative through the differentiated inverse response.
+-- GGH-0416: GGH_0416.lean — Identify D^2u_a[h,k]=2R_{u_a}Q(R_{u_a}Eh,R_{u_a}Ek).
+-- GGH-0417: GGH_0417.lean — Derive D u_a[a]=u_a+R_{u_a}Q(u_a,u_a) by the quadratic graph equation.
+-- GGH-0418: GGH_0418.lean — Check derivative continuity on local bounded response layers.
+-- GGH-0419: GGH_0419.lean — Distinguish a datum-parameter derivative from physical-time evolution.
+-- GGH-0420: GGH_0420.lean — Register the first, second and radial derivatives for the later Ehrenfest calculation.
+-- Review all matching donor contracts. No actual imports or proof.

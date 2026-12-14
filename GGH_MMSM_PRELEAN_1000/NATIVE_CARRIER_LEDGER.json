@@ -1,0 +1,121 @@
+{
+  "schema": "ggh-prelean-carrier-ledger-v3",
+  "status": "PROPOSED_TYPE_MATCHING_NOT_LEAN_DECLARATIONS",
+  "context": "i=(d,Omega,nu,T,s), exact original safe constraints; critical lane separate",
+  "carriers": [
+    {
+      "symbol": "Data_i",
+      "type": "H^s_sigma native real datum space",
+      "owners": "G002; G003; G004; G005; G011",
+      "guard": "Full native datum carrier; D_i in the existing admitted-domain plans denotes the admitted set, not this full carrier."
+    },
+    {
+      "symbol": "X_i",
+      "type": "Actual time-Sobolev intersection in original target",
+      "owners": "G009; G017; G018",
+      "guard": "Complete in Stokes graph norm after S bijection, norm-equivalent to intersection"
+    },
+    {
+      "symbol": "Y_i",
+      "type": "H^s_sigma × L²([0,T];H^(s-1)_sigma)",
+      "owners": "G012",
+      "guard": "Norm squared=||a||²+nu^-1||f||²"
+    },
+    {
+      "symbol": "S_i",
+      "type": "X_i → Y_i, u ↦ (trace, u_t+nu A u)",
+      "owners": "G017; G018",
+      "guard": "Actual onto isometry in graph norm"
+    },
+    {
+      "symbol": "E_i",
+      "type": "Data_i → X_i, a ↦ S_i^-1(a,0)",
+      "owners": "G014",
+      "guard": "Linear heat lift, isometric, not NSE hit"
+    },
+    {
+      "symbol": "B_raw",
+      "type": "Physical spatial projected convection",
+      "owners": "G007; G021",
+      "guard": "B_sym=(B_raw(u,v)+B_raw(v,u))/2; diagonal unchanged"
+    },
+    {
+      "symbol": "Q_i",
+      "type": "X_i × X_i → X_i, S_i^-1(0,-B_sym(u,v))",
+      "owners": "G022",
+      "guard": "Symmetric bounded bilinear, zero trace"
+    },
+    {
+      "symbol": "F_i",
+      "type": "X_i → X_i, F(u)=u-Q(u,u)",
+      "owners": "G023",
+      "guard": "Normalized graph, N=S_i F; target Ea"
+    },
+    {
+      "symbol": "L_u",
+      "type": "X_i → X_i, I-Q(u,·)-Q(·,u)",
+      "owners": "G024; G025",
+      "guard": "Actual derivative, raw derivative S_i L_u"
+    },
+    {
+      "symbol": "R_u",
+      "type": "X_i → X_i, inverse of L_u when established",
+      "owners": "G029; G030",
+      "guard": "Both laws; norm bound K_M on whole bounded graph ball"
+    },
+    {
+      "symbol": "A_res,u",
+      "type": "X_i → X_i, (I+L_u L_u*)^-1",
+      "owners": "G061; G064",
+      "guard": "N1 direct construction; no inverse L assumed"
+    },
+    {
+      "symbol": "C_u",
+      "type": "X_i → X_i, I-A_res,u",
+      "owners": "G064",
+      "guard": "Positive contraction in same graph metric"
+    },
+    {
+      "symbol": "U_sigma",
+      "type": "X_i, global certificate-time path for fixed i,a",
+      "owners": "G071–G076",
+      "guard": "Separate sigma and physical t; not necessarily unforced"
+    },
+    {
+      "symbol": "r_sigma",
+      "type": "X_i, F(U_sigma)-Ea",
+      "owners": "G071; G077; G082",
+      "guard": "Raw residual S_i r=(trace discrepancy,g_sigma)"
+    },
+    {
+      "symbol": "f_sigma",
+      "type": "L²_t H^(s-1)_sigma, Stokes forcing coordinate",
+      "owners": "G017; G082",
+      "guard": "f_sigma=U_t+nu A U; g_sigma=f_sigma+B(U,U)"
+    },
+    {
+      "symbol": "W_{s,d}",
+      "type": "X_i → X_i, S_i^-1 w S_i",
+      "owners": "G086; N4",
+      "guard": "w=(1+lambda)^(-(s+d/2)); same graph level"
+    },
+    {
+      "symbol": "q_adm(a)",
+      "type": "(0,1] at admitted nonzero unforced datum",
+      "owners": "G086; G087",
+      "guard": "Original AB59/63 context or separate safe variant"
+    },
+    {
+      "symbol": "q_cert(sigma)",
+      "type": "(0,1] when U_sigma nonzero",
+      "owners": "N4",
+      "guard": "Forced certificate path; never differentiate as q_adm(a)"
+    },
+    {
+      "symbol": "D_adm (existing D_i)",
+      "type": "Subset of Data_i, admits actual native graph hit",
+      "owners": "G035",
+      "guard": "Subset of Data_i, not measure-one image nor entire Data_i unless coverage proved."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+-- GGH-0869 | G087 | GGH_EHRENFEST_DERIVATIVE | E0579 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Distinguish the oriented negative flux from its absolute-value bound and from physical-time enstrophy evolution.
+-- Retained local instructions: Use negative part for oriented flux, not total variation unless justified.
+-- V3 refinement: Do not mix derivative with respect to a (or log amplitude) and sigma on a forced orbit. At U=0 handle bounded visit without q division.
+-- Group role: B_ENGINE; candidate inputs (group-level, not Lean imports): G086, G042
+-- Group output: Exact normalized datum differential and radial response identity; signed oriented log-amplitude flux.
+-- Anti-circularity: Do not bound absolute flux by scalar numerator alone; use same norm and observable, actual admitted hit only.
+-- Paper notes: N4; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [RADIAL] endpoints/DIFFERENTIAL_CLOSURE.txt: AB38; AB39; AB59–AB64. Limitation: Weighted observable and derivative, scalar tower identity, conditional AB64; AB63 and path bound explicitly open.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [AB] endpoints/DIFFERENTIAL_CLOSURE_ENDPOINTS.json: AB20–AB64; AB22 bounded layer; AB23 escape; AB28 viscosity scaling. Limitation: Derivation index, not verified Lean declarations; AB63 open and AB64 conditional.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: RADIAL_ROUTE_SUPPORT; direct MM contracts: none; group MM contracts: none.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

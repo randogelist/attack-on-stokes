@@ -1,0 +1,16 @@
+-- GGH-0529 | G053 | GGH_TEMPORAL_BANDS | E0759 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Check initial trace and weak derivative of each finite library vector using the Stokes inverse.
+-- Retained local instructions: Recover trace/forcing exactly and weak derivative via Stokes solver.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: SPECTRAL_SUPPORT; candidate inputs (group-level, not Lean imports): G051, G052, G018
+-- Group output: Genuinely finite-dimensional space-time forcing and initial-coordinate subspaces; pullback to actual X.
+-- Anti-circularity: Temporal truncation compulsory if finite rank used; retain trace coordinate and norm scaling.
+-- Paper notes: none; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [TANGENT] Spine/GGH.lean: AttackOnStokes.TangentLibrary; AttackOnStokes.TangentLibrary.correction; AttackOnStokes.packetScore; AttackOnStokes.CandidateOneFiniteGramPremise. Limitation: Actual orthonormal finite space-time libraries and a uniform floor must be constructed.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [REP] Spine/M07/RegularRepresentation.lean: AttackOnStokes.GGHGraphRegular; AttackOnStokes.GGHRegularRepresentative; AttackOnStokes.GGH_REGULAR_REPRESENTATION_SOUND; AttackOnStokes.GGH_REGULAR_REPRESENTATION_APPROX; AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ; AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY; AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS; AttackOnStokes.GGHSmoothReferenceDense; AttackOnStokes.GGH_REGULAR_REPRESENTATION_QUOTIENT. Limitation: Native exact readout, actual reference density and inverse approximation still required; image only admitted domain.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: OPTIONAL_CERTIFICATE_SPECTRAL_DONOR; direct MM contracts: none; group MM contracts: none.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

@@ -1,0 +1,13 @@
+-- G029 GGH_GLOBAL_RESPONSE: comment-only group navigation.
+-- Role COMMON; inputs G024, G026, G028; output R_u actual bounded inverse of L_u on every supplied safe graph path; both inverse equations and bounded-layer constants.; guard DC03–DC06 apply after actual cuts; transport raw Y inverse by S_T; no uniformity on unbounded orbit.; notes N0, N2, N5.
+-- GGH-0281: GGH_0281.lean — Define R_u=L_u^{-1} for each supplied path in the native normalized graph space.
+-- GGH-0282: GGH_0282.lean — Verify L_u R_u=I on the normalized target space.
+-- GGH-0283: GGH_0283.lean — Verify R_u L_u=I on the trajectory space.
+-- GGH-0284: GGH_0284.lean — Prove boundedness and real linearity of R_u.
+-- GGH-0285: GGH_0285.lean — Identify the native linearized initial-value solution for arbitrary trace and forcing perturbations.
+-- GGH-0286: GGH_0286.lean — Prove inverse-response continuity in u locally by the inverse perturbation formula.
+-- GGH-0287: GGH_0287.lean — Compute R_u-R_v=R_u(L_v-L_u)R_v.
+-- GGH-0288: GGH_0288.lean — Derive the exact first inverse-response differentiation formula wherever needed.
+-- GGH-0289: GGH_0289.lean — Show the inverse depends only on the supplied path and native coefficients, not a presumed solution at the target.
+-- GGH-0290: GGH_0290.lean — Register the pointwise native response theorem separately from every uniform orbit-conditioning conjecture.
+-- Review all matching donor contracts. No actual imports or proof.

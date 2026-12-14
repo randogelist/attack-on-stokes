@@ -1,0 +1,13 @@
+-- G047 GGH_RADIAL_COMPONENTS: comment-only group navigation.
+-- Role B_ENGINE; inputs G036; output Open log-amplitude admission set on each nonzero direction and connected interval components.; guard Use continuity of ray map and openness; countable components via rational anchors, no single-interval assumption.; notes N5.
+-- GGH-0461: GGH_0461.lean — Fix the nonzero data directions in the chosen smooth or safe Hilbert data class.
+-- GGH-0462: GGH_0462.lean — For a unit direction theta define the logarithmic radial map tau->exp(tau)theta.
+-- GGH-0463: GGH_0463.lean — Prove continuity of that map in the selected native topology.
+-- GGH-0464: GGH_0464.lean — Pull back the open admitted domain to an open subset U_theta of R.
+-- GGH-0465: GGH_0465.lean — Decompose U_theta into pairwise disjoint open interval components.
+-- GGH-0466: GGH_0466.lean — Choose a rational point in each nonempty component.
+-- GGH-0467: GGH_0467.lean — Use those anchors to establish countability of the components.
+-- GGH-0468: GGH_0468.lean — Account for intervals unbounded at either endpoint.
+-- GGH-0469: GGH_0469.lean — Show the component containing the small-data ray has a negative unbounded end in log coordinates.
+-- GGH-0470: GGH_0470.lean — Register the finite endpoint set on each ray as countable, without declaring any endpoint exists.
+-- Review all matching donor contracts. No actual imports or proof.

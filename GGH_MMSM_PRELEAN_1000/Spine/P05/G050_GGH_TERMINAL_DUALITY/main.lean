@@ -1,0 +1,13 @@
+-- G050 GGH_TERMINAL_DUALITY: comment-only group navigation.
+-- Role B_ENGINE; inputs G047, G031; output For open admission containing a small ball, missing target gives first finite radial endpoint; iff absence and totality.; guard Only uses topology; not Borel/null frontier; neither branch asserted without actual proof.; notes N5.
+-- GGH-0491: GGH_0491.lean — Fix a calibrated context with small-data admission and open D_T.
+-- GGH-0492: GGH_0492.lean — Assume a specified nonzero datum is missing from D_T.
+-- GGH-0493: GGH_0493.lean — Choose a smaller positive multiple of it in the fixed-horizon small-data ball.
+-- GGH-0494: GGH_0494.lean — Locate the first finite endpoint of the component issuing from that smaller datum.
+-- GGH-0495: GGH_0495.lean — Prove this endpoint is an actual nonadmitted datum on the prescribed ray.
+-- GGH-0496: GGH_0496.lean — Conclude that any missing datum forces a nonempty accessible frontier.
+-- GGH-0497: GGH_0497.lean — Conversely show every accessible radial endpoint is outside D_T.
+-- GGH-0498: GGH_0498.lean — Derive D_T=S iff F_acc is empty for the selected data class S.
+-- GGH-0499: GGH_0499.lean — Quantify the equivalence contextwise without choosing either outcome.
+-- GGH-0500: GGH_0500.lean — Register DU as the common logical support for GGH_C and GGH_O, independently of measure-nullity.
+-- Review all matching donor contracts. No actual imports or proof.

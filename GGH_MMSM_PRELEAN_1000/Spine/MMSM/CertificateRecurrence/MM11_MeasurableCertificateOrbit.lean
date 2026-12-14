@@ -1,0 +1,26 @@
+-- MM11 | Measurable certificate family | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role NATIVE_CONSTRUCTION; status PLANNED_CONTRACT; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: For fixed i,ν,h,s, a↦U_a(σ) constructed globally and jointly continuous or sufficiently measurable for integer σ.
+-- COMMON PREREQUISITES: MM05
+-- Prior planning refs: MM05; references are not executable imports.
+-- V5 construction steps:
+-- 1. Fix the native graph and heat seed Ea for each a. Solve the canonical normalized normal-flow ODE using locally Lipschitz vector field and the bounded-speed finite-time extension argument.
+-- 2. Prove dependence on a and sigma over finite certificate intervals from the locally controlled parameter-dependent ODE; patch local neighborhoods along an individual finite orbit. Use the same Hilbert norm throughout.
+-- 3. For each integer n prove a↦U_a(n) measurable and hence C_n(a)=||U_a(n)|| measurable. Define the residual, normal mass and weighted quotient using actual same-context objects.
+-- 4. Handle the zero datum via the stationary zero orbit; this is not physical global existence for arbitrary data.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Construct the globally defined canonical certificate orbit for each a after actual Hilbert/normal-equation calibration. For measurable dependence, prove local continuous dependence on the heat seed and target and extend on each finite certificate interval; composition with D_i -> H^s gives measurable integer-time maps.
+-- 2. If using a weaker measurable construction, establish all integer maps on a common measurable domain of full mass or the entire carrier with an explicitly sound extension. Do not assume pointwise convergence to prove measurable dependence.
+-- SOURCE DONORS:
+-- [GGH-REC] CLOSURE_REFINEMENTS.md @ N2–N5 (local V3 package): Bounded cofinal recurrence → exact graph hit, local trapping and uniform floor; integrated coercivity; weighted numerator. Input/output: Conditional paper reductions using calibrated global certificate flow, same-norm bounded-layer inverse, midpoint and uniqueness.. Boundary: Not a repository theorem, nor checked Lean; recurrence/tightness remains open.. Evidence: CONDITIONAL_PAPER_NOTE; source local V3.
+-- [GGH-ROOT] endpoints/GGH_ENDPOINT.txt @ sections 1–4: GGH; native graph root; Candidate One. Input/output: Universal safe H^s graph hit (s>d/2+1), exact trace and residual.. Boundary: Original GGH root remains open and stronger than measured smooth-core coverage.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0711 -> Spine/P04/G072_GGH_CANONICAL_SEED/GGH_0711.lean
+-- GGH-0720 -> Spine/P04/G072_GGH_CANONICAL_SEED/GGH_0720.lean
+-- GGH-0730 -> Spine/P04/G073_GGH_NORMAL_FLOW/GGH_0730.lean
+-- GGH-0740 -> Spine/P04/G074_GGH_VECTORFIELD_REGULARITY/GGH_0740.lean
+-- GGH-0759 -> Spine/P04/G076_GGH_GLOBAL_CERTIFICATE_FLOW/GGH_0759.lean
+-- GGH-0760 -> Spine/P04/G076_GGH_GLOBAL_CERTIFICATE_FLOW/GGH_0760.lean
+-- GGH-0770 -> Spine/P04/G077_GGH_RESIDUAL_DISSIPATION/GGH_0770.lean
+-- ACCEPTANCE: For every fixed i,nu,h,s, a genuinely constructed global certificate-time family with measurable integer evaluations and valid normal-flow identities. No uniform-in-sigma data Lipschitz claim.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

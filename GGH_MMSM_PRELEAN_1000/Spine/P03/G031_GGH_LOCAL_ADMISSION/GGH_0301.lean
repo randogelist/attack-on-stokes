@@ -1,0 +1,16 @@
+-- GGH-0301 | G031 | GGH_LOCAL_ADMISSION | E0301 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Construct the local mild solution by contraction around the native heat trajectory.
+-- Retained local instructions: Construct native local mild equation on X.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: COMMON; candidate inputs (group-level, not Lean imports): G022, G014
+-- Group output: Small-data finite-horizon hit by contraction; local arbitrary-datum hit via short-T gain, explicit ball radius.
+-- Anti-circularity: DC08 4 beta||b||<1; beta=||Q||. Local small time and fixed-horizon small datum are different quantifiers.
+-- Paper notes: none; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [FIX] Spine/M02/CriticalFixedPoint.lean: AttackOnStokes.criticalResponse_fixedPoint; AttackOnStokes.CriticalResponseWitness; AttackOnStokes.criticalResponse_targetHit. Limitation: Conditional abstract fixed point; instantiate calibrated bilinear bound, inverse and smallness; not global coverage.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [HEATBUD] Spine/M02/HeatBudgetAdmission.lean: AttackOnStokes.heatBudgetGauge; AttackOnStokes.heatBudget_unit_iff; AttackOnStokes.heatBudget_strict_iff; AttackOnStokes.heatBudget_forwardInvariant; AttackOnStokes.heatBudget_frontier_enters_strict; AttackOnStokes.heatBudget_error_inside. Limitation: Scalar budget receivers; native budget bound and exact readout are separate.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: NATIVE_FOUNDATION; direct MM contracts: none; group MM contracts: MM06.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

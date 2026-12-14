@@ -1,0 +1,23 @@
+-- MM31 | Exact two-defect decomposition | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role CONDITIONAL_RECEIVER; status CONDITIONAL_PAPER_RECEIVER; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: Under measurable A∞⊆Reg∞ and measurable Reg∞, 1=μ(A∞)+δ+g; FrontierAt iff δ=g=0 with measurability and soundness.
+-- COMMON PREREQUISITES: MM08, MM09, MM10
+-- Prior planning refs: MM08, MM10; references are not executable imports.
+-- V5 construction steps:
+-- 1. Under measurable A_infty and R_infty and A_infty⊆R_infty, form the disjoint partition D_i=A_infty disjoint union (R_infty\A_infty) disjoint union R_infty^c.
+-- 2. By finite additivity and probability, 1=mu(A_infty)+g+delta, where g=mu(R_infty\A_infty), delta=mu(R_infty^c); keep extended nonnegative reals finite or pass explicitly to real masses.
+-- 3. Infer full selected mass iff g=delta=0. When Q=R_infty, match frontier_iff_quantum_exclusion_and_null_gap. Otherwise state only the physical defect decomposition.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. In probability space with measurable A_infty subset R_infty, disjointly partition the carrier into A_infty, R_infty\A_infty, and R_infty^c. Their masses sum to one; nonnegativity gives the two-defect equivalence.
+-- 2. This is a receiver, not a proof of either defect. Retain the selected trace model identity.
+-- SOURCE DONORS:
+-- [MMSM-COMMON] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Common.lean @ 29–69: Model; Model.admitted; NativeSpine; NativeSpine.soundness; FrontierAt; CoverageRoute; full_of_null_gap. Input/output: Model has a selected Witness, trace and regular set. NativeSpine contains m4 evidence, m4→m3, m3→m1m2 and m3→admitted⊆regular. FrontierAt requires measurable admitted, soundness and mass one. full_of_null_gap consumes mass-one W and null W\A.. Boundary: Native physical identification and actual selection not constructed. Generic probability measure is not automatically the prescribed Gaussian.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [QE-BRIDGE] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/MMSMBridge.lean @ 26–127: coverage_of_quantum_exclusion; coverage_of_certificate_exhaustion; frontier_iff_quantum_exclusion_and_null_gap; MMSM_of_quantum_exclusion; MMSM_iff_quantum_exclusion_and_null_gap. Input/output: Identify action regularity domain with M.regular, zero defect under fixed law, and null M.regular\M.admitted. Frontier equivalence additionally uses soundness and measurable admitted. All-cell forms quantify every i,ν.. Boundary: QE structural equivalence does not prove zero defect. MMSM cannot be inferred from physical regularity alone for arbitrary selected family.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0490 -> Spine/P07/G049_GGH_NULL_FRONTIER/GGH_0490.lean
+-- GGH-0500 -> Spine/P05/G050_GGH_TERMINAL_DUALITY/GGH_0500.lean
+-- GGH-0913 -> Spine/P09/G092_GGH_NO_ACCESSIBLE_OBSTRUCTION/GGH_0913.lean
+-- GGH-0918 -> Spine/P09/G092_GGH_NO_ACCESSIBLE_OBSTRUCTION/GGH_0918.lean
+-- GGH-0960 -> Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean
+-- ACCEPTANCE: Exact two-defect identity and conditional equivalence with the cell frontier; proves neither defect vanishes. No null-radial-frontier inference.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

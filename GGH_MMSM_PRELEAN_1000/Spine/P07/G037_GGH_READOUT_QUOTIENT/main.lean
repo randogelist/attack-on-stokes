@@ -1,0 +1,13 @@
+-- G037 GGH_READOUT_QUOTIENT: comment-only group navigation.
+-- Role SUPPORT; inputs G035, G033; output Setoid on sound witnesses, equality of readout, quotient and typed readout to D_i.; guard Raw encoding may not inject; no topology or fallback exactness asserted.; notes none.
+-- GGH-0361: GGH_0361.lean — Define the actual witness family and its initial-readout map.
+-- GGH-0362: GGH_0362.lean — Restrict to witness representatives with the prescribed smooth readout when using S.
+-- GGH-0363: GGH_0363.lean — Define the equivalence relation by equality of the exact native readout.
+-- GGH-0364: GGH_0364.lean — Prove reflexivity, symmetry and transitivity of that relation.
+-- GGH-0365: GGH_0365.lean — Construct the quotient type or set of witness equivalence classes.
+-- GGH-0366: GGH_0366.lean — Show the readout is constant on equivalence classes.
+-- GGH-0367: GGH_0367.lean — Descend the readout to a well-defined map from the quotient into D_T.
+-- GGH-0368: GGH_0368.lean — Distinguish raw representative multiplicity from uniqueness of the physical velocity.
+-- GGH-0369: GGH_0369.lean — Check that every quotient element still carries a sound ordinary trajectory witness.
+-- GGH-0370: GGH_0370.lean — Record the exact quotient/readout definition without assuming universal smooth admission.
+-- Review all matching donor contracts. No actual imports or proof.

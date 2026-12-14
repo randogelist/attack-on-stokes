@@ -1,0 +1,25 @@
+-- MM03 | Constructible Gaussian candidate | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role LAW_PROVIDER; status CONDITIONAL_PAPER_CONSTRUCTION_NATIVE_REALIZATION_OPEN; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: One candidate centered full-support Borel Gaussian law on each separable complete real Fréchet D_i.
+-- COMMON PREREQUISITES: MM02
+-- Prior planning refs: MM02; references are not executable imports.
+-- V5 construction steps:
+-- 1. If a sampler is already prescribed, reconstruct its law and prove its properties; use the following series construction only if law choice is authorized by the existing goal.
+-- 2. Choose a countable dense sequence (v_j) in D_i and increasing seminorms p_k. Choose positive c_j with c_j(1+max_{k<=j} p_k(v_j))<=2^{-j}. Under an independent standard real Gaussian product law, E sum_j |Z_j|c_j p_k(v_j)<infinity for each k.
+-- 3. Use Tonelli and countable conull intersection for absolute convergence in every seminorm. Completeness gives a D_i-valued limit; define a measurable version on the convergence event, with a fixed zero on its complement.
+-- 4. For each continuous real linear functional ell, sum_j c_j^2 ell(v_j)^2<infinity; characteristic functions of the finite sums and their limit yield centered Gaussian law. Push forward the product probability.
+-- 5. For any nonempty open neighborhood, approximate its center by a finite linear combination from the dense sequence. Extend the finite head with zero target coefficients as needed; a finite Gaussian box has positive probability. Choose its cutoff so the independent tail is small with positive probability via a finite seminorm expectation bound.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Fix an increasing sequence of separating seminorms p_k and a countable dense sequence e_j in the actual measured Frechet carrier. Choose c_j>0 with sum_j c_j p_k(e_j)<infty for every k, e.g. c_j=2^(-j)/(1+sum_{k<=j} p_k(e_j)).
+-- 2. On one product Gaussian probability space let a=sum_j c_j Z_j e_j. Tonelli and E|Z_j|<infty give almost-sure absolute convergence for every p_k simultaneously; completeness and the measurable limit give a D_i-valued random variable. For every continuous real linear functional the series has summable variances and centered Gaussian law.
+-- 3. For full support, approximate a target by a finite span, choose a large head including it, use positive-probability small neighborhoods of the finite Gaussian coefficients and independently a small tail in the controlling seminorm by Markov. This proves positive mass of every basic neighborhood. If a specific sampler is prescribed, instead verify that sampler and do not silently replace it.
+-- SOURCE DONORS:
+-- [MEASURED-CORE] B-Tier.txt @ section 1: X_T(d), X_S(d), X_H(d), X_loc(d). Input/output: C∞ solenoidal mean-zero torus; Schwartz solenoidal R^d measured datum spaces. Euclidean solution may develop non-Schwartz tails.. Boundary: Measured carrier is not the whole safe Sobolev space.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [MMSM-GOAL] PROJECT_GOAL.txt @ sections 1–7: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS. Input/output: Fixed centered full-support Gaussian per d,Ω chosen before ν,h,budget; sound measurable selected global trace image of mass one.. Boundary: No goal change or evidence promotion.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0181 -> Spine/P02/G019_GGH_SMOOTH_CORE/GGH_0181.lean
+-- GGH-0182 -> Spine/P02/G019_GGH_SMOOTH_CORE/GGH_0182.lean
+-- GGH-0185 -> Spine/P02/G019_GGH_SMOOTH_CORE/GGH_0185.lean
+-- GGH-0190 -> Spine/P02/G019_GGH_SMOOTH_CORE/GGH_0190.lean
+-- ACCEPTANCE: One actual probability measure on the specified D_i, centered Gaussian under all continuous real linear functionals, full support in the specified topology; prove compatibility with any frozen sampler, not just existence of a different convenient law.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

@@ -1,0 +1,13 @@
+-- G099 GGH_FORMAL_VERIFICATION: comment-only group navigation.
+-- Role OPERATIONAL; inputs G098; output Future exact-source theorem/dependency verification on authorized assigned native E-backed Leaner.; guard No executable code or compilation in this refinement; work check distinct from final certification.; notes N5.
+-- GGH-0981: GGH_0981.lean — Audit the completed paper derivations and map each required root dependency to its actual Lean owner; leave open proof obligations visible.
+-- GGH-0982: GGH_0982.lean — Create or update a separate GGH B-Tier endpoint register only when B-Tier work is authorized, and count its genuine remaining WX endpoints.
+-- GGH-0983: GGH_0983.lean — When no required WX remains, record A-Tierability readiness; do not infer native verification from paper closure.
+-- GGH-0984: GGH_0984.lean — Resolve and read the authorized workflow pin, applicable provider notes and scheduler contract before the requested A-Tier batch.
+-- GGH-0985: GGH_0985.lean — Prepare the target main.lean and layered Spine proof modules with the native endpoint statement and explicit imports.
+-- GGH-0986: GGH_0986.lean — Perform static dependency and source inspection only in the assistant workspace; do not execute Lean, Lake, kernel audits or hashing locally.
+-- GGH-0987: GGH_0987.lean — Obtain explicit authorization for the exact source, package, target and native E-backed Leaner worker; confirm the permitted route and compatible pinned foundation.
+-- GGH-0988: GGH_0988.lean — Submit scoped work through the authorized route with a fresh immutable request identity; if unavailable retain source and report obstruction without fallback.
+-- GGH-0989: GGH_0989.lean — Use only permitted request-bound observations to obtain FINISHED exit and diagnostics; missing or stale results remain UNKNOWN, and no CI/GitHub polling is permitted.
+-- GGH-0990: GGH_0990.lean — Require matching kernel-check and axiom/dependency evidence for each bridge before signaling closure; distinguish a scoped conditional or unconditional work pass from final certification.
+-- Review all matching donor contracts. No actual imports or proof.

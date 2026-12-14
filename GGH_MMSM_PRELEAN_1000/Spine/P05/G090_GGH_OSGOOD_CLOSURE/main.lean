@@ -1,0 +1,13 @@
+-- G090 GGH_OSGOOD_CLOSURE: comment-only group navigation.
+-- Role B_ENGINE; inputs G087, G088, G030, G031, G036; output Conditional first-endpoint exclusion receiver with initial charge, independent numerator bound and bounded-layer continuation.; guard No Borel/null-frontier prerequisite. Accept B_K or B_path as explicit premise; no proof of AB63 by conditional theorem.; notes N5.
+-- GGH-0891: GGH_0891.lean — Fix a nonzero target A in the calibrated radial data class and choose lambda_0 A in the admitted small-data ball.
+-- GGH-0892: GGH_0892.lean — Assume a first finite endpoint lambda_*<=1 of the component issuing from lambda_0.
+-- GGH-0893: GGH_0893.lean — Integrate the Osgood differential inequality along lambda A for lambda below lambda_*.
+-- GGH-0894: GGH_0894.lean — In the conditional AB64 proof, assume AB63 or the independently proved path-specific integrability premise and use it to control the flux integral; distinguish the implication from actual provider discharge.
+-- GGH-0895: GGH_0895.lean — Include the initial charge Theta(q_W(lambda_0 A)) in the resulting upper bound.
+-- GGH-0896: GGH_0896.lean — Invert the monotone divergent coordinate to obtain a uniform positive lower bound on q_W along that branch.
+-- GGH-0897: GGH_0897.lean — Combine the lower bound with C_E from group 86 to bound the actual native graph layer.
+-- GGH-0898: GGH_0898.lean — Use bounded-layer closure to admit the first endpoint with its exact target and then use openness to continue if needed.
+-- GGH-0899: GGH_0899.lean — Conclude admission of A, and quantify over the calibrated radial class without claiming an unproved high-Sobolev adapter.
+-- GGH-0900: GGH_0900.lean — Register Route B as a conditional receiver until AB63 or its sufficient path variant and all native calibration inputs are proved.
+-- Review all matching donor contracts. No actual imports or proof.

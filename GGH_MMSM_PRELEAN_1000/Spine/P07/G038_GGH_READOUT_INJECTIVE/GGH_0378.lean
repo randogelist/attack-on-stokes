@@ -1,0 +1,16 @@
+-- GGH-0378 | G038 | GGH_READOUT_INJECTIVE | E0658 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Define the inverse readout on the image using the existence and uniqueness of a class.
+-- Retained local instructions: Construct inverse on image via unique class.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: SUPPORT; candidate inputs (group-level, not Lean imports): G037
+-- Group output: Injectivity of descended readout; velocity equality from G032 if needed.
+-- Anti-circularity: Equality of classes is exactly equivalence by readout; does not prove ambient retraction injectivity.
+-- Paper notes: none; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [READ] Spine/M07/Readout.lean: AttackOnStokes.GGHReadoutSetoid; AttackOnStokes.gghQuotientReadout; AttackOnStokes.gghQuotientReadout_injective; AttackOnStokes.gghQuotientReadout_surjective. Limitation: Set-theoretic quotient identities; surjectivity requires underlying readout coverage of the chosen codomain.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [REP] Spine/M07/RegularRepresentation.lean: AttackOnStokes.GGHGraphRegular; AttackOnStokes.GGHRegularRepresentative; AttackOnStokes.GGH_REGULAR_REPRESENTATION_SOUND; AttackOnStokes.GGH_REGULAR_REPRESENTATION_APPROX; AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ; AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY; AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS; AttackOnStokes.GGHSmoothReferenceDense; AttackOnStokes.GGH_REGULAR_REPRESENTATION_QUOTIENT. Limitation: Native exact readout, actual reference density and inverse approximation still required; image only admitted domain.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: SELECTION_OR_GEOMETRY_SUPPORT; direct MM contracts: none; group MM contracts: MM07.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

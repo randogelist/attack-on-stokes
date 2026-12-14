@@ -1,0 +1,16 @@
+-- GGH-0039 | G004 | GGH_ZERO_MODE | E0039 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: After the native convection/product calibration (G007 and G021), pass the smooth zero-mode identity to the native product class.
+-- Retained local instructions: Defer limit until GGH-0210; use continuity of mean functional.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: COMMON; candidate inputs (group-level, not Lean imports): G011
+-- Group output: Linear mean-zero periodic projection; Euclidean finite-energy convention.
+-- Anti-circularity: Zero mode removed only on torus; defer nonlinear mean cancellation to G007 and G021; do not assume a Euclidean gap.
+-- Paper notes: none; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [BRIDGES] endpoints/BRIDGE_IMPORT_DERIVATIONS.md: M4.1–M6.7; DU01–03; EH01–05. Limitation: Critical-space donor derivations and pinned source references; safe-space adaptation required.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [ROOTDOC] endpoints/GGH_ENDPOINT.txt: GGH root §1; Candidate 1 §2–4. Limitation: Original safe H^s root; no universal existence or uniform floor supplied.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: NATIVE_FOUNDATION; direct MM contracts: none; group MM contracts: MM04.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

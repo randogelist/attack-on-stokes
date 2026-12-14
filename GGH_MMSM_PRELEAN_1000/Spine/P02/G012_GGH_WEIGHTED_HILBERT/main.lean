@@ -1,0 +1,13 @@
+-- G012 GGH_WEIGHTED_HILBERT: comment-only group navigation.
+-- Role COMMON; inputs G002; output Complete real weighted initial/forcing Hilbert sum Y with viscosity factor nu^-1.; guard Both terms in norm square nonnegative and finite; check scale sqrt(nu) when extracting forcing.; notes N0.
+-- GGH-0111: GGH_0111.lean — Define the weighted initial-data coordinate Hilbert space.
+-- GGH-0112: GGH_0112.lean — Define the weighted time-forcing coordinate Hilbert space.
+-- GGH-0113: GGH_0113.lean — Prove closedness of the divergence-free and real symmetry restrictions in both spaces.
+-- GGH-0114: GGH_0114.lean — Verify the coordinate norm equals the native initial Sobolev norm.
+-- GGH-0115: GGH_0115.lean — Verify the coordinate norm equals the native Bochner forcing norm.
+-- GGH-0116: GGH_0116.lean — Choose the positive viscosity weight in the product Hilbert norm explicitly.
+-- GGH-0117: GGH_0117.lean — Construct the product inner product and its norm identity.
+-- GGH-0118: GGH_0118.lean — Prove completeness of the weighted product without assuming trajectory solvability.
+-- GGH-0119: GGH_0119.lean — Define the coordinate injection of pure initial data and pure forcing separately.
+-- GGH-0120: GGH_0120.lean — Export a complete target Hilbert structure with the norm used in every subsequent adjoint.
+-- Review all matching donor contracts. No actual imports or proof.

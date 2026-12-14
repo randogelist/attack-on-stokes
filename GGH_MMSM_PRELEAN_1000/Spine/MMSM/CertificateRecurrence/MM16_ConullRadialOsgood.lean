@@ -1,0 +1,25 @@
+-- MM16 | Conull Osgood route alternative | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role OPEN_ANALYTICAL_PROVIDER; status OPEN_PROVIDER_AVERAGED_RADIAL_FLUX; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: For each measured target a in a conull set, finite independent oriented flux integral up to its first radial endpoint.
+-- COMMON PREREQUISITES: MM04, MM05, MM06
+-- Prior planning refs: MM05, MM06; references are not executable imports.
+-- V5 construction steps:
+-- 1. Use the admitted solution chart only on D_h, with native bounded-layer continuation and calibrated q_W>0 detecting norm escape near a nonzero endpoint. Keep critical AB63 and safe-space variant separate.
+-- 2. For lambda_j=2^{-j} define B_j of targets whose scaled datum lies in the small-data core. The union covers D_i. Prove the initial-component segment predicate measurable in (a,lambda) by compactness of the radial parameter and openness of D_h.
+-- 3. On admitted initial segments define f_j(a,lambda)=[-Dq_W(lambda a)[lambda a]]_+/phi(q_W(lambda a)); elsewhere set zero, without declaring any off-domain solution. Establish Borel measurability and positive denominator.
+-- 4. Prove an independent a.s. finite integral of f_j d lambda/lambda up to the first possible exit; a sufficient estimate is finite integral over B_j with respect to the fixed mu_i and the radial measure. Tonelli and countable union transfer it to conull targets.
+-- 5. Apply the AB64 chain rule and divergent Osgood primitive. The finite oriented flux bounds Theta(q); the numerator estimate bounds the trajectory graph layer, admitting the first endpoint and contradicting failure. Include lambda=1.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Choose a measurable positive dyadic starting amplitude lambda_0(a) in the small-data core; use the first connected admitted radial segment for each measured target a. Define a stopped, nonnegative oriented charge with the AB61–62 integrand on admitted points only.
+-- 2. For measurability of the first endpoint, use compact radial segments inside the open survival set and positive distance from its closed complement in a compatible metric. Rational samples of an open set alone can miss an isolated omitted point. Prove the stopped integrand measurable in (a,lambda).
+-- 3. Sufficient fixed-law provider: the stopped charge J(a)=integral_{lambda_0(a)}^1 1_{lambda before first exit} D_T(lambda a) d lambda/lambda is finite almost surely (include the initial Osgood charge). It suffices to prove a finite mean or tightness of a monotone family of truncated charges via continuity from below. No Gaussian radial quasi-invariance is assumed. The estimate itself remains open.
+-- SOURCE DONORS:
+-- [GGH-RADIAL] endpoints/DIFFERENTIAL_CLOSURE.txt @ sections 1–6: AB59–AB64. Input/output: Weighted numerator; graph escape; radial signed flux; tower Osgood primitive; ambient majorant/path-integrability condition and conditional closure.. Boundary: Original AB63 uses smooth/critical context; safe variant requires its own calibrated flux.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0880 -> Spine/P05/G088_GGH_TOWER_OSGOOD/GGH_0880.lean
+-- GGH-0888 -> Spine/P06/G089_GGH_PRIME_OSGOOD_CONDITION/GGH_0888.lean
+-- GGH-0889 -> Spine/P06/G089_GGH_PRIME_OSGOOD_CONDITION/GGH_0889.lean
+-- GGH-0890 -> Spine/P06/G089_GGH_PRIME_OSGOOD_CONDITION/GGH_0890.lean
+-- GGH-0905 -> Spine/P09/G091_GGH_COVERAGE/GGH_0905.lean
+-- ACCEPTANCE: Conull finite-window native admission through the actual radial route, with independent path-flux bound and all native receiver assumptions. No universal ambient AB63 majorant or Gaussian scaling invariance inferred.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

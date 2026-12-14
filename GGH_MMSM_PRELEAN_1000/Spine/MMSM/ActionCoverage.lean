@@ -1,0 +1,10 @@
+-- ActionCoverage: COMMENT-ONLY LANE INDEX V6
+-- MM22 -> Spine/MMSM/ActionCoverage/MM22_NativeActionCriterion.lean | PLANNED_CONTRACT
+-- MM23 -> Spine/MMSM/ActionCoverage/MM23_QERegularityDomain.lean | PLANNED_CONTRACT
+-- MM24 -> Spine/MMSM/ActionCoverage/MM24_CanonicalCutoffProfile.lean | PLANNED_CONTRACT
+-- MM25 -> Spine/MMSM/ActionCoverage/MM25_NativePrefixTightness.lean | OPEN_PROVIDER_NATIVE_PREFIX_TIGHTNESS
+-- MM26 -> Spine/MMSM/ActionCoverage/MM26_CappedBurst.lean | OPEN_PROVIDER_CAPPED_BURST
+-- MM27 -> Spine/MMSM/ActionCoverage/MM27_CutoffTightnessReceiver.lean | CONDITIONAL_RECEIVER
+-- MM28 -> Spine/MMSM/ActionCoverage/MM28_QECertificateExhaustion.lean | OPEN_PROVIDER_QE_CERTIFICATE_MASS
+-- MM29 -> Spine/MMSM/ActionCoverage/MM29_QEZeroDefect.lean | OPEN_ZERO_DEFECT_GATE
+-- No imports or theorem bodies; gates are explicit alternative planning contracts.

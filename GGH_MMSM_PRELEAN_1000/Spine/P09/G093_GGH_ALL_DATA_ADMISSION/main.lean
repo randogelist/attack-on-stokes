@@ -1,0 +1,13 @@
+-- G093 GGH_ALL_DATA_ADMISSION: comment-only group navigation.
+-- Role COVERAGE; inputs G091; output All original H^s data coverage with either identity of carrier or proved safe-upgrade adapter.; guard If only smooth data, require actual uniformly bounded approximants or native propagation; density alone fails. G030 only for bounded-layer option.; notes N5.
+-- GGH-0921: GGH_0921.lean — Compare the class actually covered by the selected route with H^s_sigma in the original root.
+-- GGH-0922: GGH_0922.lean — If the route already quantifies over all high-Sobolev data, use the direct class identity.
+-- GGH-0923: GGH_0923.lean — If only smooth data are covered, construct smooth solenoidal approximants to every H^s datum with exact restrictions.
+-- GGH-0924: GGH_0924.lean — Do not infer high-Sobolev admission from density of smooth admitted data alone.
+-- GGH-0925: GGH_0925.lean — Prove a uniform finite-horizon native estimate for the approximating trajectories if using a bounded-layer limit.
+-- GGH-0926: GGH_0926.lean — Alternatively prove native critical-to-safe propagation of regularity from an independently established critical solution, with exact initial trace.
+-- GGH-0927: GGH_0927.lean — Verify convergence or propagation in the original X_T trajectory class, including the initial endpoint.
+-- GGH-0928: GGH_0928.lean — Apply continuity of the native graph and trace to any limiting construction.
+-- GGH-0929: GGH_0929.lean — OPEN ADAPTER GATE: discharge all data-class upgrades required by the chosen coverage route; otherwise record the narrower theorem only.
+-- GGH-0930: GGH_0930.lean — Conclude D_{i,T}=H^s_sigma for each required context only after the actual class adapter and native coverage are proved.
+-- Review all matching donor contracts. No actual imports or proof.

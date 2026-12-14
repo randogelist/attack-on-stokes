@@ -1,0 +1,16 @@
+-- GGH-0665 | G067 | GGH_HVR | E0875 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Derive holomorphic dependence in its natural resolvent domain.
+-- Retained local instructions: Prove holomorphic on actual resolvent domain, no arbitrary continuation.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: SPECTRAL_SUPPORT; candidate inputs (group-level, not Lean imports): G066
+-- Group output: Moment generating resolvent and integral for |z|<1; optional response endpoint with G065.
+-- Anti-circularity: Complexify real space; justify geometric series/termwise integration, endpoint passage separately.
+-- Paper notes: none; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [HVR] A_TIER/MASTERPACKAGE_CURRENT_FRONTIER_V16.md: Canonical GP/HVR/BKQR Hausdorff tower; marked Herglotz sampling and controlled truncations. Limitation: Arithmetic master carrier is not native GGH Gram measure; build explicit same-object transport, with no arithmetic conjecture imported.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [SPECTRAL] Spine/M05/SpectralProvider.lean: AttackOnStokes.FiniteSpectralMassPacket; AttackOnStokes.finiteSpectralMass_floor; AttackOnStokes.CandidateOneSpectralTailPremise; AttackOnStokes.finiteGram_of_spectralTail. Limitation: Conditional scalar/finite-packet reduction; prove actual spectral-measure realization and finite-library tail.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: OPTIONAL_CERTIFICATE_SPECTRAL_DONOR; direct MM contracts: none; group MM contracts: none.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

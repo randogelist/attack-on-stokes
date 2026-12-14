@@ -1,0 +1,26 @@
+-- MM07 | Selected witness and readout | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role NATIVE_SELECTION; status PLANNED_CONTRACT; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: W_h selected, A_h=image(trace_h); W∞ selected, A∞=image(trace∞)⊆Reg∞.
+-- COMMON PREREQUISITES: MM05, MM06
+-- Prior planning refs: MM05, MM06; references are not executable imports.
+-- V5 construction steps:
+-- 1. Freeze the selected finite-window witness types W_h and selected global witness type W_infty, their selection predicates, and exact trace maps before invoking a coverage proof.
+-- 2. Define A_h=range(trace_h), A_infty=range(trace_infty); retain separate physical sets D_h and R_infty.
+-- 3. Prove every selected witness has the intended physical carrier and exact datum. For arbitrary selection, record its closure obligations under horizon shortening and global realization separately.
+-- 4. If the existing goal permits selecting the entire sound compatible global family, make that choice explicitly before use. If the witness model is already prescribed, do not replace it; prove its actual lift properties.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Specify whether selection is prescribed or an exhaustive model is permitted. If exhaustive selection is authorized, let a witness be an actual compatible global native GGH representative with exact trace, not just a regularity predicate.
+-- 2. If prescribed, keep its identity immutable through all routes. Every selected trace requires exact original datum; a fallback retraction cannot supply the missing datum.
+-- SOURCE DONORS:
+-- [MMSM-COMMON] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Common.lean @ 29–69: Model; Model.admitted; NativeSpine; NativeSpine.soundness; FrontierAt; CoverageRoute; full_of_null_gap. Input/output: Model has a selected Witness, trace and regular set. NativeSpine contains m4 evidence, m4→m3, m3→m1m2 and m3→admitted⊆regular. FrontierAt requires measurable admitted, soundness and mass one. full_of_null_gap consumes mass-one W and null W\A.. Boundary: Native physical identification and actual selection not constructed. Generic probability measure is not automatically the prescribed Gaussian.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [SM-ATLAS] A_TIER/STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md @ sections 1–end: measure_iInter_eq_one_iff; equal-readout window restriction; finite-section and gluing identities. Input/output: Countable conull conjunction, trace-preserving quotient restriction, global realization and half-line gluing; documentation register.. Boundary: Reopen exact source before formal reuse; no current native pass inferred.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0350 -> Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0350.lean
+-- GGH-0370 -> Spine/P07/G037_GGH_READOUT_QUOTIENT/GGH_0370.lean
+-- GGH-0380 -> Spine/P07/G038_GGH_READOUT_INJECTIVE/GGH_0380.lean
+-- GGH-0390 -> Spine/P07/G039_GGH_REPRESENTATION_SURJECTIVE/GGH_0390.lean
+-- GGH-0400 -> Spine/P07/G040_GGH_REPRESENTATION_IDENTITY/GGH_0400.lean
+-- GGH-0946 -> Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0946.lean
+-- GGH-0950 -> Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0950.lean
+-- ACCEPTANCE: One specified Model on D_i with genuine exact trace and ordinary regular set, no definitional trick that silently asserts mass one or changes the prescribed selection.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

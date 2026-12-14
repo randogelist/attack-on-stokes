@@ -1,0 +1,21 @@
+-- MM19 | Full finite-section mass provider | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role OPEN_ANALYTICAL_PROVIDER; status OPEN_PROVIDER_WINDOW_MASS; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: For every m, sup_k μ_i S_{m,k}=1.
+-- COMMON PREREQUISITES: MM04, MM18
+-- Prior planning refs: MM18, MM04; references are not executable imports.
+-- V5 construction steps:
+-- 1. For fixed m,nu and tolerance epsilon>0, seek a finite budget k with mu_i(S_{m,k})>1-epsilon, where S is the exact family from MM18.
+-- 2. Use actual fixed-law estimates or an independent conull native-and-selected window coverage theorem plus completeness. Reconnect any historical T3 result only within its exact sampler and horizon.
+-- 3. Take sup over budgets after proving the finite-tolerance estimate. Do not require one budget for all horizons or exchange inf and sup.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. For every fixed horizon m and epsilon>0 supply a finite k with mu_i(S_{m,k})>1-epsilon. Keep the same law, selection and budget family; no law conditioned on the successful finite sections.
+-- 2. Positive mass from small-data openness or density of certificates is not full mass. If proposing a high-probability estimate, state the independent probability inequality and its cutoff quantifiers.
+-- SOURCE DONORS:
+-- [MMSM-WINDOW] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Window.lean @ 24–78: Windows.admitted_antitone; Windows.Realizes; window_mass; coverage_of_sections; coverage_of_realization. Input/output: Measurable finiteTraces; window_mass = inf_m sup_k μ(finiteTraces m k). Each horizon sup mass 1 plus null allAdmitted\selected gap (or exact Realizes equality) yields coverage.. Boundary: Restriction preserves datum; independent finite-horizon raw witnesses do not by themselves yield a selected global witness.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0900 -> Spine/P05/G090_GGH_OSGOOD_CLOSURE/GGH_0900.lean
+-- GGH-0909 -> Spine/P09/G091_GGH_COVERAGE/GGH_0909.lean
+-- GGH-0938 -> Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0938.lean
+-- GGH-0940 -> Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0940.lean
+-- ACCEPTANCE: For every m the inner sup over k equals one, under the same law. One positive mass window or a numerical coverage rate is not proof.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

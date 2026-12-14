@@ -1,0 +1,13 @@
+-- G071 GGH_CERTIFICATE_TIME: comment-only group navigation.
+-- Role A_ENGINE; inputs G023; output Certificate time parameter, actual entire physical path U and normalized residual energy definition.; guard Physical time and certificate time never interchanged; residual does not mean physical dissipation.; notes N0.
+-- GGH-0701: GGH_0701.lean — Define sigma>=0 as a parameter in the native trajectory Hilbert space X_T.
+-- GGH-0702: GGH_0702.lean — Distinguish each point U(sigma), an entire physical-time path, from u(t), a physical velocity.
+-- GGH-0703: GGH_0703.lean — Fix the target initial datum and physical horizon before varying sigma.
+-- GGH-0704: GGH_0704.lean — Define the residual r(sigma)=F(U(sigma))-Ea in the normalized graph convention.
+-- GGH-0705: GGH_0705.lean — Define its residual energy E(sigma)=||r(sigma)||^2/2.
+-- GGH-0706: GGH_0706.lean — Specify the derivative in sigma as a Hilbert-space strong derivative.
+-- GGH-0707: GGH_0707.lean — Check all adjoints act on the native graph and normalized target Hilbert structures.
+-- GGH-0708: GGH_0708.lean — Record that U(sigma) need not solve the target NSE for finite sigma.
+-- GGH-0709: GGH_0709.lean — Specify the terminal certificate condition r(sigma)=0 independently of physical-time blow-up terminology.
+-- GGH-0710: GGH_0710.lean — Freeze the certificate-time initial-value problem without a physical global-solution assumption.
+-- Review all matching donor contracts. No actual imports or proof.

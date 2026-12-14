@@ -1,0 +1,24 @@
+-- MM24 | Native cutoff profile calibration | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role NATIVE_ANALYTICAL_CONSTRUCTION; status PLANNED_CONTRACT; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: Measurable B_{m,n}, C_{m,n}, K_m=sup_n B_{m,n}; Reg∞ᶜ⊆⋃_m{K_m=∞}; C≤K, K=∞⇒C_n→∞.
+-- COMMON PREREQUISITES: MM04, MM05, MM06, MM09
+-- Prior planning refs: MM22, MM04; references are not executable imports.
+-- V5 construction steps:
+-- 1. Construct actual canonical Galerkin or otherwise calibrated finite approximation family for fixed i,nu,m. Identify initial cutoff, actual ODE/PDE, physical norms and original/projected horizons.
+-- 2. Define measurable B_{m,n}, C_{m,n} and K_m=sup_n B_{m,n}. Prove R_infty^c⊆union_m{K_m=infinity} via actual physical failure calibration from the applicable MM22 seam; prove full equivalence only if needed.
+-- 3. Prove C_{m,n}≤K_m and K_m=infinity implies C_{m,n}→infinity. This requires actual native escape control, not just unboundedness of a sequence.
+-- 4. Use the historical T3 projected QFB horizon formula only for its literal torus 3D source with matched law and cutoff. For other cells construct independent physical adapters; no implicit T^d↔R^d transfer.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Fix actual physical Galerkin/cutoff budget B_{m,n}, envelope K_m=sup_n B and observed profile C_{m,n} on the same initial-data carrier. Prove failure inclusion, C<=K and pathwise full escape K=infty => C_n->infty independently of any probability estimate.
+-- 2. The historical projected-horizon T3 action is only a donor for its exact normalization, cutoff and horizon. Generalize via separately proved native compactness, continuation and low-frequency estimates; no certificate-time/physical-time identification.
+-- SOURCE DONORS:
+-- [MMSM-ACTION] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Action.lean @ 20–40: coverage_of_cutoffs. Input/output: B : Nat×Nat×D→ENNReal; regularᶜ⊆⋃m{sup_n B m n=∞}; each infinite-budget event null; lift gap null.. Boundary: Require native physical budget calibration and fixed-law estimate; not a certificate-time orbit budget without adapter.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [MMSM-PREFIX] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/PrefixTightness.lean @ 24–120: PrefixTightness; cutoffTailMass_bounds; infiniteBudget_null_of_prefixTightness; coverage_of_prefixTightness. Input/output: For every ε>0 exists finite integer M and arbitrarily late n with μ.real{C_n>M}<ε. Null infinite K if C_n≤K and K=∞ implies C_n→∞. All-horizon version also needs physical failure inclusion and lift gap.. Boundary: Tightness is open; finite-dimensional boundedness at a fixed cutoff does not prove a uniform-in-cutoff tail estimate.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [T3-PLAN] endpoints/T3_FIXED_LAW_CLOSURE.md @ sections 1–3: T3_PREFIX_TIGHTNESS; T3_RESOLUTION_PASS_MASS. Input/output: Fixed T3 Gaussian; original and projected QFB horizons; same-regularity detection with actual native calibration.. Boundary: T3-only source. Do not transplant QFB time formula to all dimensions or whole space.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0823 -> Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0823.lean
+-- GGH-0825 -> Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0825.lean
+-- GGH-0829 -> Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0829.lean
+-- GGH-0938 -> Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0938.lean
+-- ACCEPTANCE: Actual measurable profiles, physical failure inclusion, domination and escape at each horizon. Direct coverage_of_cutoffs needs failure inclusion; exact QE identification is not required merely to use that receiver.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

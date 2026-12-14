@@ -1,0 +1,16 @@
+-- GGH-0859 | G086 | GGH_EHRENFEST_OBSERVABLE | E0569 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Show a positive lower bound for q_W combined with C_E bounds the graph norm on that same branch.
+-- Retained local instructions: Positive q lower plus C_E gives ||u||²<=C_E/q_min.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: B_ENGINE; candidate inputs (group-level, not Lean imports): G018, G033, G035
+-- Group output: Weighted graph observable W at stated level, actual numerator bound and escape coordinate on nonzero admitted ray.
+-- Anti-circularity: Registered critical AB59 vs safe S2 distinguished; constant independent of unknown endpoint; no nonzero trace lower bound for arbitrary forced path without proof.
+-- Paper notes: N4, N5; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [RADIAL] endpoints/DIFFERENTIAL_CLOSURE.txt: AB38; AB39; AB59–AB64. Limitation: Weighted observable and derivative, scalar tower identity, conditional AB64; AB63 and path bound explicitly open.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [AB] endpoints/DIFFERENTIAL_CLOSURE_ENDPOINTS.json: AB20–AB64; AB22 bounded layer; AB23 escape; AB28 viscosity scaling. Limitation: Derivation index, not verified Lean declarations; AB63 open and AB64 conditional.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: RADIAL_ROUTE_SUPPORT; direct MM contracts: none; group MM contracts: MM15.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

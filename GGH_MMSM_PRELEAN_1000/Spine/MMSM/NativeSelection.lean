@@ -1,0 +1,8 @@
+-- NativeSelection: COMMENT-ONLY LANE INDEX V6
+-- MM05 -> Spine/MMSM/NativeSelection/MM05_NativeGraphSoundness.lean | PLANNED_CONTRACT
+-- MM06 -> Spine/MMSM/NativeSelection/MM06_FiniteSurvivalEvent.lean | PLANNED_CONTRACT
+-- MM07 -> Spine/MMSM/NativeSelection/MM07_SelectedWitnessModel.lean | PLANNED_CONTRACT
+-- MM08 -> Spine/MMSM/NativeSelection/MM08_SelectedImageMeasurable.lean | PLANNED_CONTRACT
+-- MM09 -> Spine/MMSM/NativeSelection/MM09_CofinalNativeGluing.lean | PLANNED_CONTRACT
+-- MM10 -> Spine/MMSM/NativeSelection/MM10_NativeSpineInstance.lean | PLANNED_CONTRACT
+-- No imports or theorem bodies; gates are explicit alternative planning contracts.

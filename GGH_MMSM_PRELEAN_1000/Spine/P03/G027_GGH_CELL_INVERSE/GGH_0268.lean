@@ -1,0 +1,16 @@
+-- GGH-0268 | G027 | GGH_CELL_INVERSE | E0268 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Verify that the local inverse preserves the real solenoidal subspace.
+-- Retained local instructions: Pass prefix commutation through series.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: ABSTRACT; candidate inputs (group-level, not Lean imports): none
+-- Group output: Neumann inverse of I-D for ||D||<=1/2, norm<=2, preservation of commuting prefix operators.
+-- Anti-circularity: Abstract complete Hilbert/Banach proof; D=0 and n=1 check; no smallness of full nonlinear linearization.
+-- Paper notes: none; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [CELLS] Spine/M07/RegularRepresentation.lean: AttackOnStokes.gghFiniteCausalNilpotent; AttackOnStokes.GGHFiniteCellDecomposition; AttackOnStokes.GGH_FINITE_CELL_INVERSE; AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS; AttackOnStokes.GGHOrthogonalCausalCuts; AttackOnStokes.GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS. Limitation: Finite-cell algebra is conditional on actual causal cuts and small diagonal; layer-uniform count must be proved.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [RESP] Spine/M07/RegularRepresentation.lean: AttackOnStokes.gghLinearized; AttackOnStokes.gghSmallOperatorInverse; AttackOnStokes.GGH_REFERENCE_INVERSE_STABILITY. Limitation: Abstract inverse stability; supply native maps and correct operator-norm estimates.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: NATIVE_FOUNDATION; direct MM contracts: none; group MM contracts: none.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

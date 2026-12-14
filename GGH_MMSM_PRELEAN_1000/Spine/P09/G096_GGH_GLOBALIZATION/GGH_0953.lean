@@ -1,0 +1,16 @@
+-- GGH-0953 | G096 | GGH_GLOBALIZATION | E0943 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Show its restriction to each finite horizon equals the unique native witness.
+-- Retained local instructions: Show any finite interval restriction equals native witness.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: GLOBAL_CONSEQUENCE; candidate inputs (group-level, not Lean imports): G094, G095
+-- Group output: Compatible global trajectory assembled from unique finite hits with local X and ordinary solution property.
+-- Anti-circularity: No uniform-in-time Sobolev bound claimed; finite-horizon GGH statement does not require separate globalization proof.
+-- Paper notes: none; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [BRIDGES] endpoints/BRIDGE_IMPORT_DERIVATIONS.md: M4.1–M6.7; DU01–03; EH01–05. Limitation: Critical-space donor derivations and pinned source references; safe-space adaptation required.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [POINT] PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanPointwiseEndpoint.lean: Mejor.Fourierman.fourierman_pointwise_pressure_overlap; Mejor.Fourierman.fourierman_euclidean_finite_budget_pointwise; Mejor.Fourierman.fourierman_periodic_finite_budget_pointwise. Limitation: Finite budget, matching and physical interfaces explicit; no universal finite budget proved.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: MEASURED_ASSEMBLY; direct MM contracts: none; group MM contracts: MM09,MM21,MM30,MM08,MM10,MM20,MM29,MM31,MM33,MM34.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

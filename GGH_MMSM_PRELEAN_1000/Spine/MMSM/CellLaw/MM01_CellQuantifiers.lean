@@ -1,0 +1,23 @@
+-- MM01 | Quantifier and cell lock | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role FOUNDATION; status PLANNED_CONTRACT; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: i=(d,Ω), d≥2, Ω=T^d or R^d; ν>0; h=m+1; fixed D_i and μ_i.
+-- COMMON PREREQUISITES: none
+-- Prior planning refs: none; references are not executable imports.
+-- V5 construction steps:
+-- 1. Freeze i=(d,Omega), d a finite natural number with 2<=d; Omega is the registered torus or Euclidean domain. Distinguish i from the cell (i,nu).
+-- 2. Index the measured carrier D_i and law mu_i by i alone. Quantify positive nu only after the law. Freeze model M_{i,nu} with actual global witness type, trace, and physical regular set.
+-- 3. Name h=m+1 (physical time), sigma (certificate time), n (Galerkin resolution), k or j (certificate budget/index), and s (safe Sobolev regularity). Do not interchange these axes.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Record the immutable binding (i, D_i, mu_i) before nu, h, certificate time and numerical resolution. Keep quantifier order: for every i there is one chosen mu_i; for every nu there is one cell frontier.
+-- 2. Use h=m+1 for countable physical horizons. Do not equate GGH's all-H^s universal target with MMSM's measured smooth core.
+-- SOURCE DONORS:
+-- [MMSM-GOAL] PROJECT_GOAL.txt @ sections 1–7: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS. Input/output: Fixed centered full-support Gaussian per d,Ω chosen before ν,h,budget; sound measurable selected global trace image of mass one.. Boundary: No goal change or evidence promotion.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [MMSM-COMMON] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Common.lean @ 29–69: Model; Model.admitted; NativeSpine; NativeSpine.soundness; FrontierAt; CoverageRoute; full_of_null_gap. Input/output: Model has a selected Witness, trace and regular set. NativeSpine contains m4 evidence, m4→m3, m3→m1m2 and m3→admitted⊆regular. FrontierAt requires measurable admitted, soundness and mass one. full_of_null_gap consumes mass-one W and null W\A.. Boundary: Native physical identification and actual selection not constructed. Generic probability measure is not automatically the prescribed Gaussian.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0001 -> Spine/P01/G001_GGH_CONTEXT/GGH_0001.lean
+-- GGH-0006 -> Spine/P01/G001_GGH_CONTEXT/GGH_0006.lean
+-- GGH-0010 -> Spine/P01/G001_GGH_CONTEXT/GGH_0010.lean
+-- GGH-0971 -> Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0971.lean
+-- GGH-0978 -> Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0978.lean
+-- ACCEPTANCE: A typed-in-prose family table gives every object, its parameter dependence and quantifier order, matching PROJECT_GOAL.txt and Case/RealViscosity/Model. No proof of probability-one coverage is inferred.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

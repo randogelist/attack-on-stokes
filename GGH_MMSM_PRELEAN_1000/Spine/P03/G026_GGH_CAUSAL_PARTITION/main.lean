@@ -1,0 +1,13 @@
+-- G026 GGH_CAUSAL_PARTITION: comment-only group navigation.
+-- Role COMMON; inputs G022, G024, G018; output Actual graph-coordinate prefix projections and block energy split, causality and small diagonal on bounded layers.; guard DC03 cut contract: initial coordinate in first block only; difference of cuts orthogonal; count chosen from M before u in layer.; notes none.
+-- GGH-0251: GGH_0251.lean — Define restriction and restart coordinates for any partition of [0,T].
+-- GGH-0252: GGH_0252.lean — Prove the local Stokes estimates on subintervals with explicitly controlled constants.
+-- GGH-0253: GGH_0253.lean — Identify the coefficient norm of the supplied path that controls diagonal linearized smallness.
+-- GGH-0254: GGH_0254.lean — Prove absolute continuity of the relevant time-integral coefficient for each supplied path.
+-- GGH-0255: GGH_0255.lean — Construct a finite partition on which the local linearized operator norm is below one.
+-- GGH-0256: GGH_0256.lean — Treat the case of vanishing coefficient without dividing by its norm.
+-- GGH-0257: GGH_0257.lean — Establish that partition existence uses a supplied path only, not universal NSE admission.
+-- GGH-0258: GGH_0258.lean — Where bounded-layer uniformity is needed, derive a count bound from the controlled coefficient budget.
+-- GGH-0259: GGH_0259.lean — Check that time-cell coordinates use a compatible trace and forcing decomposition.
+-- GGH-0260: GGH_0260.lean — Export the finite causal partition lemma for the calibrated linearized response.
+-- Review all matching donor contracts. No actual imports or proof.

@@ -1,0 +1,16 @@
+-- GGH-0255 | G026 | GGH_CAUSAL_PARTITION | E0255 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Construct a finite partition on which the local linearized operator norm is below one.
+-- Retained local instructions: Prove causality of K_u under coordinate cuts.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: COMMON; candidate inputs (group-level, not Lean imports): G022, G024, G018
+-- Group output: Actual graph-coordinate prefix projections and block energy split, causality and small diagonal on bounded layers.
+-- Anti-circularity: DC03 cut contract: initial coordinate in first block only; difference of cuts orthogonal; count chosen from M before u in layer.
+-- Paper notes: none; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [CELLS] Spine/M07/RegularRepresentation.lean: AttackOnStokes.gghFiniteCausalNilpotent; AttackOnStokes.GGHFiniteCellDecomposition; AttackOnStokes.GGH_FINITE_CELL_INVERSE; AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS; AttackOnStokes.GGHOrthogonalCausalCuts; AttackOnStokes.GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS. Limitation: Finite-cell algebra is conditional on actual causal cuts and small diagonal; layer-uniform count must be proved.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [BRIDGES] endpoints/BRIDGE_IMPORT_DERIVATIONS.md: M4.1–M6.7; DU01–03; EH01–05. Limitation: Critical-space donor derivations and pinned source references; safe-space adaptation required.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: NATIVE_FOUNDATION; direct MM contracts: none; group MM contracts: none.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

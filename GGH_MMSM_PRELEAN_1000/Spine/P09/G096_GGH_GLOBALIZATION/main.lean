@@ -1,0 +1,13 @@
+-- G096 GGH_GLOBALIZATION: comment-only group navigation.
+-- Role GLOBAL_CONSEQUENCE; inputs G094, G095; output Compatible global trajectory assembled from unique finite hits with local X and ordinary solution property.; guard No uniform-in-time Sobolev bound claimed; finite-horizon GGH statement does not require separate globalization proof.; notes none.
+-- GGH-0951: GGH_0951.lean — Define u(t) by evaluation on any solved cofinal finite horizon containing t.
+-- GGH-0952: GGH_0952.lean — Prove well-definedness from the restriction compatibility theorem.
+-- GGH-0953: GGH_0953.lean — Show its restriction to each finite horizon equals the unique native witness.
+-- GGH-0954: GGH_0954.lean — Deduce the required local-in-time Bochner regularity on every finite interval.
+-- GGH-0955: GGH_0955.lean — Deduce continuous native initial trace and the stipulated positive-time smoothness.
+-- GGH-0956: GGH_0956.lean — Establish the ordinary momentum equation on the entire half-line by local restriction.
+-- GGH-0957: GGH_0957.lean — Construct compatible pressure gradients and fix a consistent pressure gauge when required.
+-- GGH-0958: GGH_0958.lean — Prove uniqueness of the global velocity by finite-horizon uniqueness.
+-- GGH-0959: GGH_0959.lean — State global strong regularity for the original data class, without an unproved uniform-in-time higher-norm estimate.
+-- GGH-0960: GGH_0960.lean — Export globalization as a consequence of the full finite-horizon root, not as a substitute for proving it.
+-- Review all matching donor contracts. No actual imports or proof.

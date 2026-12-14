@@ -1,0 +1,13 @@
+-- G007 GGH_CONVECTION: comment-only group navigation.
+-- Role COMMON; inputs G002, G005, G006; output Smooth projected bilinear convection, symmetrization, signed convolution and energy cancellation on justified smooth inputs.; guard Distinguish B_raw(u,v) from B_sym(u,v); total safe-space bilinear continuity is G021, not an input here.; notes N4.
+-- GGH-0061: GGH_0061.lean — Define the componentwise distribution (u dot grad)v for smooth vector fields.
+-- GGH-0062: GGH_0062.lean — Identify its tensor-divergence form when div u=0.
+-- GGH-0063: GGH_0063.lean — Apply P_sigma and verify the resulting field is solenoidal.
+-- GGH-0064: GGH_0064.lean — Establish the periodic integration-by-parts cancellation for smooth divergence-free u.
+-- GGH-0065: GGH_0065.lean — Establish the Euclidean cancellation with a justified cutoff or density limit.
+-- GGH-0066: GGH_0066.lean — Prove the real bilinearity of projected convection on smooth inputs.
+-- GGH-0067: GGH_0067.lean — Define the symmetric bilinear version B_sym=(B(u,v)+B(v,u))/2.
+-- GGH-0068: GGH_0068.lean — Verify B_sym(u,u)=B(u,u) without a symmetry assumption on B.
+-- GGH-0069: GGH_0069.lean — Record the distinction between the energy cancellation and any higher Sobolev product estimate.
+-- GGH-0070: GGH_0070.lean — Specify the target convection spaces to be completed by the native estimates in group 21.
+-- Review all matching donor contracts. No actual imports or proof.

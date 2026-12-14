@@ -1,0 +1,3 @@
+-- Evidence: COMMENT-ONLY LANE INDEX V6
+-- MM36 -> Spine/MMSM/Evidence/MM36_FormalEvidenceHandoff.lean | OPERATIONAL_NOT_AUTHORIZED
+-- No imports or theorem bodies; gates are explicit alternative planning contracts.

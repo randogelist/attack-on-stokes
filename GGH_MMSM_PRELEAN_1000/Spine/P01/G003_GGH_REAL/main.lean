@@ -1,0 +1,13 @@
+-- G003 GGH_REAL: comment-only group navigation.
+-- Role COMMON; inputs G011; output Real-linear conjugation involution J and its fixed subspace; real inner-product convention.; guard Test derivative i*xi_j and heat multiplier under xi->-xi; complex Hilbert adjoints are not automatically the real adjoints.; notes N0.
+-- GGH-0021: GGH_0021.lean — Define the reflection and conjugation involution on periodic Fourier coefficients.
+-- GGH-0022: GGH_0022.lean — Define the reflection and conjugation involution on Euclidean Fourier functions.
+-- GGH-0023: GGH_0023.lean — Prove the forward conjugate-symmetry relation for real test fields.
+-- GGH-0024: GGH_0024.lean — Prove the converse real reconstruction for square-integrable conjugate-symmetric coefficients.
+-- GGH-0025: GGH_0025.lean — Show that conjugate symmetry is preserved by weighted Sobolev completion.
+-- GGH-0026: GGH_0026.lean — Calibrate vector-valued Fourier transforms componentwise with real inner products.
+-- GGH-0027: GGH_0027.lean — Prove compatibility of weak spatial derivatives with the conjugate-symmetry condition.
+-- GGH-0028: GGH_0028.lean — Show that real multiplication of fields preserves the reconstructed real subspace when the product exists.
+-- GGH-0029: GGH_0029.lean — Prove preservation under real even scalar Fourier multipliers.
+-- GGH-0030: GGH_0030.lean — Construct a reusable real-readout lemma for every subsequent velocity and forcing operator.
+-- Review all matching donor contracts. No actual imports or proof.

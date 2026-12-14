@@ -1,0 +1,13 @@
+-- G009 GGH_TRACE: comment-only group navigation.
+-- Role COMMON; inputs G002, G006; output Continuous H^s trace for the actual time-Sobolev intersection, including both endpoints.; guard Construct weak derivative representatives and Hilbert-triple estimate before evaluating u(0); no nonlinear premise.; notes N0.
+-- GGH-0081: GGH_0081.lean — Define the Bochner intersection H^1_t H^{s-1} cap L2_t H^{s+1}.
+-- GGH-0082: GGH_0082.lean — Show the distributional derivative is closed under convergence in the intersection norm.
+-- GGH-0083: GGH_0083.lean — Prove the Hilbert-valued energy identity for smooth time-dependent Fourier cutoffs.
+-- GGH-0084: GGH_0084.lean — Pass that identity to the Bochner intersection by the weak-derivative approximation argument.
+-- GGH-0085: GGH_0085.lean — Establish the continuous embedding into C([0,T];H^s_sigma).
+-- GGH-0086: GGH_0086.lean — Define the initial trace as evaluation at time zero of the continuous representative.
+-- GGH-0087: GGH_0087.lean — Define the terminal trace with the same representative and bound.
+-- GGH-0088: GGH_0088.lean — Check traces commute with spatial Leray projection and real reconstruction.
+-- GGH-0089: GGH_0089.lean — Prove consistency of traces under restriction to a subinterval.
+-- GGH-0090: GGH_0090.lean — Register the bounded native trace operator with its domain, codomain and constants.
+-- Review all matching donor contracts. No actual imports or proof.

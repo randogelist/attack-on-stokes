@@ -1,0 +1,170 @@
+{
+  "source_snapshot": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+  "classification": "ACTIVE_V5_GGH_GATE_PROJECTION; historical V1 duplicate fields retained in local archive, not copied here",
+  "route_selection": {
+    "normal_flow": {
+      "milestones": [
+        "GGH-0801",
+        "GGH-0850"
+      ],
+      "principal_provider": "GGH-0848",
+      "receiver_group": "G080",
+      "conditional_receiver": "G080",
+      "optional_donors": [
+        "G083",
+        "G084",
+        "G060",
+        "G069"
+      ]
+    },
+    "radial": {
+      "milestones": [
+        "GGH-0851",
+        "GGH-0900"
+      ],
+      "principal_provider": "GGH-0888",
+      "legacy": "AB63",
+      "receiver_group": "G090",
+      "conditional_receiver": "G090",
+      "alternative_provider": "GGH-0889"
+    },
+    "coverage_gate": "G091",
+    "data_class_adapter": "G093",
+    "note": "Per-context/datum disjunction; all applicable native and class adapters required. G0850 universal single-route registration is not a mandatory premise of a mixed route. No actual provider proved.",
+    "coverage_acceptance": {
+      "kind": "CONTEXTWISE_COVERAGE_GATE",
+      "quantifier": "For each required native context and datum (or explicitly justified auxiliary class plus exact safe adapter)",
+      "any_of_all": [
+        {
+          "route": "A",
+          "receiver": "GGH-0800",
+          "provider_instance": {
+            "owner": "GGH-0848",
+            "scope": "fixed i,a",
+            "proof": "actual uniform floor before all certificate times"
+          }
+        },
+        {
+          "route": "B",
+          "receiver": "GGH-0900",
+          "provider_instance_any_of": [
+            {
+              "owner": "GGH-0888",
+              "scope": "ambient class, matching registered AB63 or explicit safe-variant estimate"
+            },
+            {
+              "owner": "GGH-0889",
+              "scope": "fixed target radial component, independent improper integral bound"
+            }
+          ],
+          "scope_gate": "GGH-0890"
+        }
+      ],
+      "condition": "For every required context and datum, prove that a complete A-instance or B-instance applies (or justified coverage of a specified auxiliary class followed by GGH-0929). A table of finitely many tested cases or prepared receivers is not a proof of the quantified disjunction.",
+      "instance_contract": "ROUTE_INSTANCE_CONTRACT.json",
+      "universal_single_route_not_required": true,
+      "status": "OPEN"
+    }
+  },
+  "gate_A": {
+    "kind": "OPEN_COVERAGE_PROVIDER",
+    "condition": "For every context/datum claimed under Route A, prove an actual positive uniform dissipation floor; then apply G080. Alternative donor choices below are sufficient, not cumulative.",
+    "alternative_donors": [
+      {
+        "name": "directional response",
+        "requires": [
+          "GGH-0839",
+          "GGH-0698"
+        ]
+      },
+      {
+        "name": "direct variational score",
+        "requires": [
+          "GGH-0844"
+        ]
+      },
+      {
+        "name": "finite tangent-packet score",
+        "requires": [
+          "GGH-0845",
+          "GGH-0600"
+        ]
+      },
+      {
+        "name": "native spectral mass",
+        "requires": [
+          "GGH-0846",
+          "GGH-0690"
+        ]
+      }
+    ],
+    "provider": "GGH-0848",
+    "universal_route_gate": "GGH-0850",
+    "provider_instance_contract": "ROUTE_INSTANCE_CONTRACT.json#route_A"
+  },
+  "gate_B": {
+    "kind": "OPEN_COVERAGE_PROVIDER",
+    "condition": "Prove AB63 or the independently integrable path version on the required radial data class; the two alternatives are not simultaneous prerequisites.",
+    "alternative_providers": [
+      "GGH-0888",
+      "GGH-0889"
+    ],
+    "scope_gate": "GGH-0890",
+    "provider_instance_contract": "ROUTE_INSTANCE_CONTRACT.json#route_B"
+  },
+  "gate_coverage": {
+    "kind": "CONTEXTWISE_COVERAGE_GATE",
+    "quantifier": "For each required native context and datum (or explicitly justified auxiliary class plus exact safe adapter)",
+    "any_of_all": [
+      {
+        "route": "A",
+        "receiver": "GGH-0800",
+        "provider_instance": {
+          "owner": "GGH-0848",
+          "scope": "fixed i,a",
+          "proof": "actual uniform floor before all certificate times"
+        }
+      },
+      {
+        "route": "B",
+        "receiver": "GGH-0900",
+        "provider_instance_any_of": [
+          {
+            "owner": "GGH-0888",
+            "scope": "ambient class, matching registered AB63 or explicit safe-variant estimate"
+          },
+          {
+            "owner": "GGH-0889",
+            "scope": "fixed target radial component, independent improper integral bound"
+          }
+        ],
+        "scope_gate": "GGH-0890"
+      }
+    ],
+    "condition": "For every required context and datum, prove that a complete A-instance or B-instance applies (or justified coverage of a specified auxiliary class followed by GGH-0929). A table of finitely many tested cases or prepared receivers is not a proof of the quantified disjunction.",
+    "instance_contract": "ROUTE_INSTANCE_CONTRACT.json",
+    "universal_single_route_not_required": true,
+    "status": "OPEN"
+  },
+  "gate_data": {
+    "kind": "OPEN_DATA_CLASS_GATE",
+    "condition": "Establish all high-Sobolev data in the exact original path space. Smooth density, critical-space results or a conditional adapter do not suffice without the needed propagation or uniform estimate. Direct exact safe-class coverage requires no further upgrade."
+  },
+  "principal_open": {
+    "GGH-0829": "OPEN_OPTIONAL_DONOR",
+    "GGH-0839": "OPEN_OPTIONAL_DONOR",
+    "GGH-0848": "OPEN_ROUTE_A_PROVIDER",
+    "GGH-0888": "OPEN_ROUTE_B_PROVIDER",
+    "GGH-0889": "OPEN_ROUTE_B_ALTERNATIVE",
+    "GGH-0929": "OPEN_SCOPE_ADAPTER_IF_NEEDED",
+    "GGH-0980": "OPEN_ROOT_ASSEMBLY",
+    "GGH-1000": "UNESTABLISHED_FINAL_GATE"
+  },
+  "planning_back_edges": [],
+  "refinement_status": "PRELEAN_ONLY",
+  "v3_research_overlay": {
+    "file": "PROVIDER_RESEARCH_CANDIDATES.json",
+    "active": false,
+    "rule": "Optional N2/N3/N4 receivers target original GGH-0848. Actual providers open; original OR-gates unchanged."
+  }
+}

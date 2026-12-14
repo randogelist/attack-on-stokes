@@ -1,0 +1,13 @@
+-- G015 GGH_FORCED_STOKES: comment-only group navigation.
+-- Role COMMON; inputs G006, G012, G013; output Smooth modal forced integrating-factor construction in actual frequency variables.; guard DC01 assumes smooth scalar primitive on R; construct real/imaginary/vector split and preserve initial condition before extending.; notes none.
+-- GGH-0141: GGH_0141.lean — Solve the scalar modal forced heat ODE for smooth temporal forcing.
+-- GGH-0142: GGH_0142.lean — Check the integrating-factor primitive vanishes at the initial time.
+-- GGH-0143: GGH_0143.lean — Compute the exact modal derivative including the forcing term.
+-- GGH-0144: GGH_0144.lean — Construct finite-frequency smooth forced trajectories with arbitrary smooth coordinate pairs.
+-- GGH-0145: GGH_0145.lean — Verify the modewise real and solenoidal restrictions are preserved.
+-- GGH-0146: GGH_0146.lean — Derive the scalar modal energy balance with the selected viscosity and Fourier weights.
+-- GGH-0147: GGH_0147.lean — Establish linearity in the initial value and forcing for smooth pairs.
+-- GGH-0148: GGH_0148.lean — Treat the periodic zero mode consistently and Euclidean low-frequency modes separately.
+-- GGH-0149: GGH_0149.lean — Construct differences of two smooth-coordinate solutions through the same linear formula.
+-- GGH-0150: GGH_0150.lean — Supply a dense-class exact Stokes solver ready for completion by uniform estimates.
+-- Review all matching donor contracts. No actual imports or proof.

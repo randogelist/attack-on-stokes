@@ -1,0 +1,30 @@
+-- MM32 | Conull mixed-route horizon gate | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role OPEN_ROUTE_GATE; status OPEN_CONULL_ADMISSION_GATE; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: For each i,ν,h, measurable E_h⊆D_h with μ_i E_h=1; per datum in E_h one fully discharged A/B instance suffices.
+-- COMMON PREREQUISITES: MM04, MM06
+-- Alternative 1: MM14; conull recurrence receiver at the given horizon.
+-- Alternative 2: MM16; conull radial Osgood receiver at the given horizon.
+-- Alternative 3: independent proof; independent native conull admission or measurable conull union of justified per-datum route events.
+-- Prior planning refs: MM06, MM04; references are not executable imports.
+-- V5 construction steps:
+-- 1. For each fixed i,nu,h construct a measurable E_h⊆D_h with mu_i(E_h)=1. It is sufficient to prove mass one for the measurable D_h directly.
+-- 2. If mixing pointwise routes, identify measurable route events and show their union conull; each member has an actual discharged native admission receiver. A pointwise disjunction without a conull proof is not enough.
+-- 3. Quantify over horizons before using countable conjunction; choices may vary by datum/horizon but all use the same law and native physical equation. Do not require universal deterministic GGH or both route providers.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. For a fixed physical horizon choose measurable route-success events E_A,E_B (and any additional sound native route) each contained in D_h. Their union may have full mass even when neither event does individually. Supply the actual full-mass union estimate.
+-- 2. Do not make an uncountable disjunction of arbitrary unmeasurable chosen witnesses. Exact native admission at each datum in the measurable union is sufficient.
+-- SOURCE DONORS:
+-- [GGH-REC] CLOSURE_REFINEMENTS.md @ N2–N5 (local V3 package): Bounded cofinal recurrence → exact graph hit, local trapping and uniform floor; integrated coercivity; weighted numerator. Input/output: Conditional paper reductions using calibrated global certificate flow, same-norm bounded-layer inverse, midpoint and uniqueness.. Boundary: Not a repository theorem, nor checked Lean; recurrence/tightness remains open.. Evidence: CONDITIONAL_PAPER_NOTE; source local V3.
+-- [GGH-RADIAL] endpoints/DIFFERENTIAL_CLOSURE.txt @ sections 1–6: AB59–AB64. Input/output: Weighted numerator; graph escape; radial signed flux; tower Osgood primitive; ambient majorant/path-integrability condition and conditional closure.. Boundary: Original AB63 uses smooth/critical context; safe variant requires its own calibrated flux.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [MMSM-WINDOW] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Window.lean @ 24–78: Windows.admitted_antitone; Windows.Realizes; window_mass; coverage_of_sections; coverage_of_realization. Input/output: Measurable finiteTraces; window_mass = inf_m sup_k μ(finiteTraces m k). Each horizon sup mass 1 plus null allAdmitted\selected gap (or exact Realizes equality) yields coverage.. Boundary: Restriction preserves datum; independent finite-horizon raw witnesses do not by themselves yield a selected global witness.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0901 -> Spine/P09/G091_GGH_COVERAGE/GGH_0901.lean
+-- GGH-0902 -> Spine/P09/G091_GGH_COVERAGE/GGH_0902.lean
+-- GGH-0903 -> Spine/P09/G091_GGH_COVERAGE/GGH_0903.lean
+-- GGH-0904 -> Spine/P09/G091_GGH_COVERAGE/GGH_0904.lean
+-- GGH-0905 -> Spine/P09/G091_GGH_COVERAGE/GGH_0905.lean
+-- GGH-0908 -> Spine/P09/G091_GGH_COVERAGE/GGH_0908.lean
+-- GGH-0909 -> Spine/P09/G091_GGH_COVERAGE/GGH_0909.lean
+-- GGH-0910 -> Spine/P09/G091_GGH_COVERAGE/GGH_0910.lean
+-- ACCEPTANCE: For every integer horizon one complete measurable conull native admission statement, with explicit route proofs or direct donor.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

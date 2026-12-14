@@ -1,0 +1,13 @@
+-- G070 GGH_DIRECTIONAL_COERCIVITY: comment-only group navigation.
+-- Role A_ENGINE; inputs G029, G064; output Directional coercivity receiver from h=tRr and full score inequality, no finite library required.; guard Choose t=||r||²/(||r||²+||Rr||²); include zero r. Uniform directional bound is a distinct open premise.; notes N0, N1, N2.
+-- GGH-0691: GGH_0691.lean — For an invertible L_u and nonzero r set h=tR_ur with real t.
+-- GGH-0692: GGH_0692.lean — Compute L_u h=tr in the actual normalized target Hilbert space.
+-- GGH-0693: GGH_0693.lean — Expand the full score as 2t||r||^2-t^2(||r||^2+||R_ur||^2).
+-- GGH-0694: GGH_0694.lean — Compute its scalar maximizing coefficient t=||r||^2/(||r||^2+||R_ur||^2).
+-- GGH-0695: GGH_0695.lean — Compute the resulting score ||r||^4/(||r||^2+||R_ur||^2).
+-- GGH-0696: GGH_0696.lean — Prove the full score supremum equals <r,C_u r> by the bounded regularized normal equations.
+-- GGH-0697: GGH_0697.lean — Deduce the directional lower bound on <r,C_u r>.
+-- GGH-0698: GGH_0698.lean — If ||R_ur||<=M||r||, derive the floor eta=1/(1+M^2).
+-- GGH-0699: GGH_0699.lean — Prove the zero-residual inequality independently of the quotient formula.
+-- GGH-0700: GGH_0700.lean — If finite certificates are selected, transfer a strictly smaller floor to a finite library after G060 is established; otherwise record the direct inequality as independent of the finite-library donor.
+-- Review all matching donor contracts. No actual imports or proof.

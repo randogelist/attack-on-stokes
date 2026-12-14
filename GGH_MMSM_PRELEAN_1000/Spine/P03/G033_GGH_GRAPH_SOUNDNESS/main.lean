@@ -1,0 +1,13 @@
+-- G033 GGH_GRAPH_SOUNDNESS: comment-only group navigation.
+-- Role COMMON; inputs G023, G021, G009; output Native soundness for graph hits, actual projected momentum and continuous exact trace; pressure/smoothing in calibrated class.; guard Pressure gauge and weak product identified physically; no need to prove universal hit to establish implication.; notes N4.
+-- GGH-0321: GGH_0321.lean — Extract the initial datum from the first coordinate of a native graph hit.
+-- GGH-0322: GGH_0322.lean — Extract the zero distributional momentum residual from its second coordinate.
+-- GGH-0323: GGH_0323.lean — Show the trajectory has the native strong regularity guaranteed by X_T membership.
+-- GGH-0324: GGH_0324.lean — Recover the ordinary projected NSE almost everywhere in physical time.
+-- GGH-0325: GGH_0325.lean — Recover an ordinary pressure gradient with its exact domain normalization.
+-- GGH-0326: GGH_0326.lean — Prove compatibility with the native mild formulation by the linear Stokes inverse.
+-- GGH-0327: GGH_0327.lean — Establish positive-time smoothing for safe strong solutions where required by the ordinary classical readout.
+-- GGH-0328: GGH_0328.lean — Verify the unforced energy balance in the strong class by approximation.
+-- GGH-0329: GGH_0329.lean — Show no hidden forcing or altered viscosity enters the physical readout.
+-- GGH-0330: GGH_0330.lean — Export the soundness implication from a graph hit to the specified ordinary NSE solution.
+-- Review all matching donor contracts. No actual imports or proof.

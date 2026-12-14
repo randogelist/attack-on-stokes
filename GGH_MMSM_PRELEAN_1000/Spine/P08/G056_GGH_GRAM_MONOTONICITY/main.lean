@@ -1,0 +1,13 @@
+-- G056 GGH_GRAM_MONOTONICITY: comment-only group navigation.
+-- Role SPECTRAL_SUPPORT; inputs G055, G054, G061; output Positive monotone G_m<=G and strong convergence for fixed u,r; resolvent comparison.; guard No uniform cutoff along unbounded orbit; prove inverse order for strictly positive I+G_m.; notes N5.
+-- GGH-0551: GGH_0551.lean — Define G_u=L_u L_u^* on the full calibrated target space.
+-- GGH-0552: GGH_0552.lean — Prove positivity from the squared adjoint norm identity.
+-- GGH-0553: GGH_0553.lean — Express G_u-G_{u,m}=L_u(I-P_m)L_u^*.
+-- GGH-0554: GGH_0554.lean — Prove this difference is positive semidefinite.
+-- GGH-0555: GGH_0555.lean — Prove monotonicity of G_{u,m} in the nested library index.
+-- GGH-0556: GGH_0556.lean — Establish strong convergence G_{u,m}r->G_u r for every residual r.
+-- GGH-0557: GGH_0557.lean — Verify the uniform operator bound ||G_{u,m}||<=||L_u||^2.
+-- GGH-0558: GGH_0558.lean — Use the positive resolvent identity to compare (I+G_{u,m})^{-1} and (I+G_u)^{-1} in operator order.
+-- GGH-0559: GGH_0559.lean — Derive the corresponding monotonicity of G_{u,m}(I+G_{u,m})^{-1}.
+-- GGH-0560: GGH_0560.lean — Record the convergence and order estimates as pointwise statements for each supplied u.
+-- Review all matching donor contracts. No actual imports or proof.

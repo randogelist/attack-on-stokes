@@ -1,0 +1,13 @@
+-- G035 GGH_ADMITTED_DOMAIN: comment-only group navigation.
+-- Role COMMON; inputs G023, G032; output Actual admitted set D_i and unique selected solution on D_i, with safe/smooth/critical carriers indexed.; guard No measurable selected MMSM image substituted for D_i; choice only for admitted data.; notes N5.
+-- GGH-0341: GGH_0341.lean — Define D_{i,T} for each calibrated context by existence of an exact graph hit.
+-- GGH-0342: GGH_0342.lean — Define its smooth restriction D_T^smooth using the selected smooth data core S.
+-- GGH-0343: GGH_0343.lean — Define the critical admitted domain separately if the critical graph has been realized.
+-- GGH-0344: GGH_0344.lean — Identify membership with finite-horizon regularity using soundness and completeness.
+-- GGH-0345: GGH_0345.lean — Specify whether finite-horizon survival means maximal lifetime strictly greater than T.
+-- GGH-0346: GGH_0346.lean — Prove the strict endpoint convention using the terminal-trace restart theorem.
+-- GGH-0347: GGH_0347.lean — Show zero belongs to each admitted domain.
+-- GGH-0348: GGH_0348.lean — Show restriction of a longer-horizon admitted path gives shorter-horizon admission.
+-- GGH-0349: GGH_0349.lean — Define the unique solution map only on the admitted domain by native uniqueness.
+-- GGH-0350: GGH_0350.lean — Establish the distinction between all admitted traces and the selected witness image used by MMSM.
+-- Review all matching donor contracts. No actual imports or proof.

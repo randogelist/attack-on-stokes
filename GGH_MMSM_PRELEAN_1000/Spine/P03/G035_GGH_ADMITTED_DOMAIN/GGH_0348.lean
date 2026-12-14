@@ -1,0 +1,16 @@
+-- GGH-0348 | G035 | GGH_ADMITTED_DOMAIN | E0348 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Show restriction of a longer-horizon admitted path gives shorter-horizon admission.
+-- Retained local instructions: Restrict longer actual path.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: COMMON; candidate inputs (group-level, not Lean imports): G023, G032
+-- Group output: Actual admitted set D_i and unique selected solution on D_i, with safe/smooth/critical carriers indexed.
+-- Anti-circularity: No measurable selected MMSM image substituted for D_i; choice only for admitted data.
+-- Paper notes: N5; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [REP] Spine/M07/RegularRepresentation.lean: AttackOnStokes.GGHGraphRegular; AttackOnStokes.GGHRegularRepresentative; AttackOnStokes.GGH_REGULAR_REPRESENTATION_SOUND; AttackOnStokes.GGH_REGULAR_REPRESENTATION_APPROX; AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ; AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY; AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS; AttackOnStokes.GGHSmoothReferenceDense; AttackOnStokes.GGH_REGULAR_REPRESENTATION_QUOTIENT. Limitation: Native exact readout, actual reference density and inverse approximation still required; image only admitted domain.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [ROOT] Spine/GGH.lean: AttackOnStokes.GGHAt; AttackOnStokes.GGH; AttackOnStokes.nativeResidual; AttackOnStokes.nativeGraph; AttackOnStokes.nativeTarget. Limitation: Abstract definitions only; instantiate actual real solenoidal safe spaces, norms and PDE maps.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: NATIVE_FOUNDATION; direct MM contracts: MM17,MM23; group MM contracts: MM22,MM06,MM23,MM17,MM07,MM30.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

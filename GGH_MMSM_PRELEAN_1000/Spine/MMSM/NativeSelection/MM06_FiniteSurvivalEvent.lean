@@ -1,0 +1,25 @@
+-- MM06 | Finite survival and openness | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role NATIVE_MEASURABILITY; status PLANNED_CONTRACT; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: D_{i,ν,h}={a∈D_i: τ(a)>h}=exact finite-window native admission, Borel under calibrated topology.
+-- COMMON PREREQUISITES: MM05
+-- Prior planning refs: MM05; references are not executable imports.
+-- V5 construction steps:
+-- 1. Construct maximal lifetime tau(a) in the actual strong solution class from local existence, uniqueness and continuation; use a fixed physical horizon h=m+1.
+-- 2. Prove graph admission iff tau(a)>h, including local continuation from the terminal H^s trace and restriction of an already-existing native solution. Treat tau=h as failure at h.
+-- 3. Use native continuous dependence/finite-horizon openness in H^s, then pull back along MM02 into D_i; obtain a Borel survival event D_h.
+-- 4. Prove D_{h2} subset D_{h1} if h1<=h2. Keep the global regular set as countable intersection, without asserting global openness.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Use local continuation at the terminal strong trace to identify finite-window exact graph admission with tau(a)>h, rather than tau(a)>=h. Prove stability in the safe H^s topology and pull back to D_i to get Borel survival.
+-- 2. Handle zero data separately. Define R_infty as countable intersection of these finite survival events only after native restriction/gluing.
+-- SOURCE DONORS:
+-- [GGH-ROOT] endpoints/GGH_ENDPOINT.txt @ sections 1–4: GGH; native graph root; Candidate One. Input/output: Universal safe H^s graph hit (s>d/2+1), exact trace and residual.. Boundary: Original GGH root remains open and stronger than measured smooth-core coverage.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [MEASURED-CORE] B-Tier.txt @ section 1: X_T(d), X_S(d), X_H(d), X_loc(d). Input/output: C∞ solenoidal mean-zero torus; Schwartz solenoidal R^d measured datum spaces. Euclidean solution may develop non-Schwartz tails.. Boundary: Measured carrier is not the whole safe Sobolev space.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0310 -> Spine/P03/G031_GGH_LOCAL_ADMISSION/GGH_0310.lean
+-- GGH-0320 -> Spine/P03/G032_GGH_UNIQUENESS/GGH_0320.lean
+-- GGH-0344 -> Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0344.lean
+-- GGH-0345 -> Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0345.lean
+-- GGH-0346 -> Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0346.lean
+-- GGH-0360 -> Spine/P03/G036_GGH_ADMISSION_OPEN/GGH_0360.lean
+-- ACCEPTANCE: D_h is the actual strict-survival event, Borel and antitone in h, with both directions of native identification. A graph restricted only to the open interval [0,h) is insufficient.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

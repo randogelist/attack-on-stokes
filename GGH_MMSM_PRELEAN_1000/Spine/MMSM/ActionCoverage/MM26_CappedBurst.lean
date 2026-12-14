@@ -1,0 +1,22 @@
+-- MM26 | Capped-burst alternative | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role OPEN_ANALYTICAL_PROVIDER; status OPEN_PROVIDER_CAPPED_BURST; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: For each tolerance construct band E, x>0, M finite, measurable nonnegative W_n with μ(Eᶜ)≤ε; on E W_n<x⇒C_n≤M; cofinally E[min(W_n,x)]≤εx.
+-- COMMON PREREQUISITES: MM24
+-- Prior planning refs: MM24; references are not executable imports.
+-- V5 construction steps:
+-- 1. Given target epsilon, choose tolerance e=epsilon/3, a high-mass band E with mu_i.real(E^c)≤e, threshold x>0 and finite M, and a measurable nonnegative W_n.
+-- 2. Prove for every n and a in E that W_n(a)<x implies C_{m,n}(a)≤M. Show W_n comes from the actual physical profile and selected band, with no hidden desired tail bound.
+-- 3. Prove the independent cofinal estimate integral min(W_n,x) d mu_i≤e*x. Integrability of the cap is elementary but its small mean is not.
+-- 4. Use x 1_{W_n≥x}≤min(W_n,x) and the band complement to obtain mu_i.real{C_n>M}≤2e<epsilon at arbitrarily late n; match the inspected CappedBurstPremise and receiver.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. For target tolerance epsilon apply the capped-burst premise with epsilon/2. On E where W_n<x, C_n<=M, so {C_n>M} subset E^c union {W_n>=x}. The capped Markov estimate yields mu(C_n>M)<=epsilon/2+epsilon/2 for cofinal n; use epsilon/3 if strict inequality is required.
+-- 2. Prove the comparison, measurable W_n, positive x, high-mass band and capped means before applying the source lemma. Capped expectations are bounded for fixed x, but their small ratio is not automatic.
+-- SOURCE DONORS:
+-- [MMSM-CAPPED] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/CappedTightness.lean @ 34–109: tail_mul_le_cappedMean; CappedBurstPremise; prefixTightness_of_cappedBurst; coverage_of_cappedBurst. Input/output: For each ε>0 choose band E, measurable nonnegative W_n, x>0,M finite; μ(Eᶜ)≤ε; on E W_n<x ⇒ C_n≤M for all n; cofinally ∫min(W_n,x)≤εx. Then PrefixTightness.. Boundary: Construction of W_n, band and cofinal capped mean is a provider, not a consequence of Markov inequality.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0826 -> Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0826.lean
+-- GGH-0829 -> Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0829.lean
+-- GGH-0839 -> Spine/P06/G084_GGH_UNIFORM_RESPONSE/GGH_0839.lean
+-- GGH-0848 -> Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0848.lean
+-- ACCEPTANCE: An inhabited literal capped-burst packet with one band, threshold and cap estimate for each tolerance; output native prefix tightness after the receiver. No invented analytical input.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

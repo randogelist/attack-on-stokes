@@ -1,0 +1,26 @@
+-- MM33 | Physical full mass from conull finite windows | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role CONDITIONAL_RECEIVER; status CONDITIONAL_RECEIVER; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: μ_i(Reg∞)=1 from μ_i D_h=1 all h and native horizon equivalence; selection still separate.
+-- COMMON PREREQUISITES: MM09
+-- Alternative 1: MM32; conull finite-horizon coverage for all integer horizons.
+-- Alternative 2: independent proof; independently completed GGH-0980 plus exact measured-core embedding and native gluing.
+-- Prior planning refs: MM09, MM32; references are not executable imports.
+-- V5 construction steps:
+-- 1. With measurable D_{m+1} and native identification R_infty=intersection_m D_{m+1}, use countable union of null complements to conclude mu_i(R_infty)=1.
+-- 2. For a deterministic donor, restrict the independently proved original all-H^s GGH root to the measured carrier using MM02, then apply MM09. Do not assume GGH in an ostensibly unconditional MMSM proof.
+-- 3. If selected realization is also supplied, route through MM30 to full selected mass. No requirement of a single common conull event over all nu.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Use countably many integer physical horizons and MM09 gluing under a fixed i,nu. Since each measurable D_h has complement null, their countable union is null and R_infty has mass one.
+-- 2. A universal GGH proof with the measured-core adapter gives this immediately but is optional. This does not select arbitrary witnesses, and the conull set may depend on nu.
+-- SOURCE DONORS:
+-- [MMSM-COMMON] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Common.lean @ 29–69: Model; Model.admitted; NativeSpine; NativeSpine.soundness; FrontierAt; CoverageRoute; full_of_null_gap. Input/output: Model has a selected Witness, trace and regular set. NativeSpine contains m4 evidence, m4→m3, m3→m1m2 and m3→admitted⊆regular. FrontierAt requires measurable admitted, soundness and mass one. full_of_null_gap consumes mass-one W and null W\A.. Boundary: Native physical identification and actual selection not constructed. Generic probability measure is not automatically the prescribed Gaussian.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [QE-BRIDGE] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/MMSMBridge.lean @ 26–127: coverage_of_quantum_exclusion; coverage_of_certificate_exhaustion; frontier_iff_quantum_exclusion_and_null_gap; MMSM_of_quantum_exclusion; MMSM_iff_quantum_exclusion_and_null_gap. Input/output: Identify action regularity domain with M.regular, zero defect under fixed law, and null M.regular\M.admitted. Frontier equivalence additionally uses soundness and measurable admitted. All-cell forms quantify every i,ν.. Boundary: QE structural equivalence does not prove zero defect. MMSM cannot be inferred from physical regularity alone for arbitrary selected family.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [SM-ATLAS] A_TIER/STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md @ sections 1–end: measure_iInter_eq_one_iff; equal-readout window restriction; finite-section and gluing identities. Input/output: Countable conull conjunction, trace-preserving quotient restriction, global realization and half-line gluing; documentation register.. Boundary: Reopen exact source before formal reuse; no current native pass inferred.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0934 -> Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0934.lean
+-- GGH-0940 -> Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0940.lean
+-- GGH-0950 -> Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0950.lean
+-- GGH-0960 -> Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean
+-- GGH-0980 -> Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0980.lean
+-- ACCEPTANCE: Physical full mass for the fixed cell and law. The selected model, measurable selected image and gap are independent.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

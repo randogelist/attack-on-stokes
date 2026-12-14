@@ -1,0 +1,63 @@
+{
+  "schema": "ggh-mmsm-coverage-overlay-v4",
+  "classification": "PROPOSED_MATHEMATICAL_CONTRACTS_NOT_PROVED_OR_IMPORTED",
+  "source_snapshot": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+  "root": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "original_GGH_gate_unchanged": true,
+  "cell_quantifier": "∀ i=(finite d≥2, Ω∈{T^d,R^d}), fix μ_i before ν,h,budget; ∀ν>0",
+  "common": [
+    "MM01",
+    "MM02",
+    "MM03 or exact prescribed-law construction",
+    "MM04",
+    "MM07",
+    "MM08",
+    "MM10"
+  ],
+  "provider_logic": {
+    "MM13": "MM11 AND (MM12 OR alternate direct conull recurrence proof; MM15 yields this after its own receiver)",
+    "MM14": "MM13 AND native V3 recurrence receiver",
+    "MM16": "independent conull radial flux bound AND calibrated AB64 receiver",
+    "MM19": "actual window prefix full mass OR conull selected window coverage plus completeness",
+    "MM25": "direct native prefix tightness OR MM26",
+    "MM27": "MM24 AND MM25",
+    "MM29": "MM23 AND (MM27 OR MM28 OR direct proof of zero defect OR MM33 after exact identification)",
+    "MM32": "for every integer horizon h: (MM14 OR MM16 OR direct native conull proof OR measurable conull mixed union), with native calibration",
+    "MM33": "MM09 AND MM32, OR completed original GGH plus measured-core embedding and horizon gluing"
+  },
+  "coverage_gate_any_of_all": [
+    {
+      "route": "WINDOW",
+      "requires": [
+        "MM20",
+        "MM21"
+      ]
+    },
+    {
+      "route": "PHYSICAL_QE",
+      "requires": [
+        "MM29",
+        "MM30"
+      ]
+    },
+    {
+      "route": "GGH_CONULL",
+      "requires": [
+        "MM33",
+        "MM30"
+      ]
+    },
+    {
+      "route": "UNIVERSAL_GGH_DONOR",
+      "requires": [
+        "GGH-0980 completed proof with no remaining CX",
+        "MM02",
+        "MM09",
+        "MM30"
+      ]
+    }
+  ],
+  "all_cell_gate": "All common gates and one complete per-cell coverage route for every cell; MM35 uses MMSM_of_routes. No all-provider gate; no universal GGH prerequisite.",
+  "status": "OPEN",
+  "operational": "No compiler or scheduler actions. All original GGH gates retained verbatim."
+}

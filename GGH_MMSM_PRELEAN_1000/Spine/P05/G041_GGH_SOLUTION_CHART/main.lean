@@ -1,0 +1,13 @@
+-- G041 GGH_SOLUTION_CHART: comment-only group navigation.
+-- Role B_ENGINE; inputs G036, G029; output C1 solution chart on open admitted safe data via inverse-function theorem or differentiated contraction, patch by G032.; guard Only at actual hits; all-level Frechet chart optional; safe Banach C1 suffices for radial closure.; notes none.
+-- GGH-0401: GGH_0401.lean — Fix an admitted point and use its native inverse response to construct a local analytic inverse chart.
+-- GGH-0402: GGH_0402.lean — Apply the Banach inverse-function theorem with the graph derivative and its inverse explicitly calibrated.
+-- GGH-0403: GGH_0403.lean — Identify the chart restriction to the unforced target axis.
+-- GGH-0404: GGH_0404.lean — Check differentiability in the chosen safe Sobolev norm.
+-- GGH-0405: GGH_0405.lean — Construct the corresponding critical chart only under the separate critical native derivative theorem.
+-- GGH-0406: GGH_0406.lean — Prove local chart agreement by native uniqueness on overlapping data neighborhoods.
+-- GGH-0407: GGH_0407.lean — Derive a C^1 solution map on the entire admitted domain by gluing local charts.
+-- GGH-0408: GGH_0408.lean — Establish higher smoothness from the polynomial graph and invertible derivative.
+-- GGH-0409: GGH_0409.lean — Verify differentiation of the trace identity along data directions.
+-- GGH-0410: GGH_0410.lean — Export the solution-chart theorem with its actual open domain and no extension across missing data.
+-- Review all matching donor contracts. No actual imports or proof.

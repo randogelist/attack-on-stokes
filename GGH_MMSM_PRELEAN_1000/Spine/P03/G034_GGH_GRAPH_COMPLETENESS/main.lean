@@ -1,0 +1,13 @@
+-- G034 GGH_GRAPH_COMPLETENESS: comment-only group navigation.
+-- Role SUPPORT; inputs G033, G017; output Converse native regular-trajectory-to-graph-hit map for registered solution class.; guard Endpoint through T vs maximal lifetime strict >T requires valid restart; distinguish H^s initial from C-infinity initial.; notes none.
+-- GGH-0331: GGH_0331.lean — State the exact ordinary regular solution class over a closed finite horizon.
+-- GGH-0332: GGH_0332.lean — Prove its continuous H^s trace is the prescribed datum.
+-- GGH-0333: GGH_0333.lean — Establish L2_t H^{s+1} and weak H^1_t H^{s-1} membership from the specified solution regularity or estimates.
+-- GGH-0334: GGH_0334.lean — Handle the initial endpoint for merely H^s data using the native local solution.
+-- GGH-0335: GGH_0335.lean — Verify the terminal endpoint admits the local continuation required by the survival convention.
+-- GGH-0336: GGH_0336.lean — Apply Leray projection to the ordinary momentum equation.
+-- GGH-0337: GGH_0337.lean — Identify the residual with zero in the calibrated L2 forcing space.
+-- GGH-0338: GGH_0338.lean — Identify the initial coordinate of the Stokes graph with the actual data.
+-- GGH-0339: GGH_0339.lean — Prove completeness from the ordinary regular solution class to the native graph-hit class.
+-- GGH-0340: GGH_0340.lean — Record exactly which smooth and strong solution classes are now known to coincide on the finite horizon.
+-- Review all matching donor contracts. No actual imports or proof.

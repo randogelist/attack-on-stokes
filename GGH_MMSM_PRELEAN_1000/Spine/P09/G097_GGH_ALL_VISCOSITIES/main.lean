@@ -1,0 +1,13 @@
+-- G097 GGH_ALL_VISCOSITIES: comment-only group navigation.
+-- Role OPTIONAL_ADAPTER; inputs G001, G023, G033; output Exact amplitude/time scaling from viscosity one to nu, original datum a=nu*v(0), horizon nu*T.; guard All PDE terms scale nu²; preserve native path membership, no cross-domain/dimension result from viscosity scaling.; notes none.
+-- GGH-0961: GGH_0961.lean — Prove the time-amplitude rescaling u_nu(t,x)=nu u_1(nu t,x) from unit viscosity.
+-- GGH-0962: GGH_0962.lean — Compute the time derivative of the rescaled trajectory explicitly.
+-- GGH-0963: GGH_0963.lean — Compute the viscous Stokes term and quadratic convection scaling.
+-- GGH-0964: GGH_0964.lean — Verify that every term scales by nu^2 in the unforced equation.
+-- GGH-0965: GGH_0965.lean — Identify the unit-viscosity datum as a/nu for a prescribed viscosity-nu datum a.
+-- GGH-0966: GGH_0966.lean — Identify the corresponding unit-viscosity horizon as nu T.
+-- GGH-0967: GGH_0967.lean — Prove the native path-space membership survives the finite time and amplitude scaling.
+-- GGH-0968: GGH_0968.lean — Verify solenoidality, real symmetry, mean-zero or finite-energy restrictions survive the rescaling.
+-- GGH-0969: GGH_0969.lean — Prove inverse scaling and uniqueness transport; do not infer uniform constants over all viscosities.
+-- GGH-0970: GGH_0970.lean — If using a unit-viscosity-only coverage proof, use this exact adapter to obtain every positive viscosity; otherwise record it as a consistency theorem.
+-- Review all matching donor contracts. No actual imports or proof.

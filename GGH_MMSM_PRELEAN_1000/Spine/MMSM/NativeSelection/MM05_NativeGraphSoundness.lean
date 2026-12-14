@@ -1,0 +1,25 @@
+-- MM05 | Native Stokes–PDE calibration | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role NATIVE_CONSTRUCTION; status PLANNED_CONTRACT; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: Actual finite-window graph, exact trace and ordinary unforced PDE soundness on measured data.
+-- COMMON PREREQUISITES: MM02
+-- Prior planning refs: MM02; references are not executable imports.
+-- V5 construction steps:
+-- 1. Instantiate S_T u=(tr_0 u,u_t+nu A u) as an actual Stokes-coordinate isometry onto datum/forcing space; prove equivalence with the native trajectory graph space.
+-- 2. Calibrate the normalized residual F(u)-Ea=S_T^{-1}(N_nu(u)-(a,0)); the same Hilbert norm must be used for derivative, adjoint, inverse, packet and flow.
+-- 3. Identify a zero residual with the actual ordinary projected NSE and exact strong initial trace. Establish solenoidality, correct pressure reconstruction/gauge and local physical uniqueness at the chosen regularity.
+-- 4. Use the safe graph route directly when possible; only invoke critical-space donors after their explicit calibration. Match all-dimensional/whole-space assumptions separately.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Bind the actual graph using the normalized Stokes isometry and same physical forcing/readout. Prove solution equivalence and local uniqueness on each safe level; no critical adapter needed if the safe construction suffices.
+-- 2. Use original M4 -> M3 -> M1/M2 chain with actual propositions. Zero residual means exact native solution; finite certificate time or off-shell forcing does not.
+-- SOURCE DONORS:
+-- [GGH-ROOT] endpoints/GGH_ENDPOINT.txt @ sections 1–4: GGH; native graph root; Candidate One. Input/output: Universal safe H^s graph hit (s>d/2+1), exact trace and residual.. Boundary: Original GGH root remains open and stronger than measured smooth-core coverage.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [MMSM-COMMON] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Common.lean @ 29–69: Model; Model.admitted; NativeSpine; NativeSpine.soundness; FrontierAt; CoverageRoute; full_of_null_gap. Input/output: Model has a selected Witness, trace and regular set. NativeSpine contains m4 evidence, m4→m3, m3→m1m2 and m3→admitted⊆regular. FrontierAt requires measurable admitted, soundness and mass one. full_of_null_gap consumes mass-one W and null W\A.. Boundary: Native physical identification and actual selection not constructed. Generic probability measure is not automatically the prescribed Gaussian.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0100 -> Spine/P01/G010_GGH_NATIVE_GRAPH/GGH_0100.lean
+-- GGH-0170 -> Spine/P02/G017_GGH_STOKES_INVERSE/GGH_0170.lean
+-- GGH-0180 -> Spine/P02/G018_GGH_GRAPH_ISOMETRY/GGH_0180.lean
+-- GGH-0200 -> Spine/P02/G020_GGH_HILBERT_COMPLETE/GGH_0200.lean
+-- GGH-0230 -> Spine/P03/G023_GGH_QUADRATIC_GRAPH/GGH_0230.lean
+-- GGH-0330 -> Spine/P03/G033_GGH_GRAPH_SOUNDNESS/GGH_0330.lean
+-- ACCEPTANCE: For actual measured datum a and a hit at horizon h, prove ordinary native solution through h with its own trace, and the reverse completeness for an already regular solution when used.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

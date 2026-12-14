@@ -1,0 +1,7 @@
+-- WindowCoverage: COMMENT-ONLY LANE INDEX V6
+-- MM17 -> Spine/MMSM/WindowCoverage/MM17_SelectedWindowFamily.lean | PLANNED_CONTRACT
+-- MM18 -> Spine/MMSM/WindowCoverage/MM18_FiniteSectionExhaustion.lean | PLANNED_CONTRACT
+-- MM19 -> Spine/MMSM/WindowCoverage/MM19_FullWindowMass.lean | OPEN_PROVIDER_WINDOW_MASS
+-- MM20 -> Spine/MMSM/WindowCoverage/MM20_WindowMassReceiver.lean | CONDITIONAL_RECEIVER
+-- MM21 -> Spine/MMSM/WindowCoverage/MM21_SelectedGlobalWindowRealization.lean | OPEN_NATIVE_SELECTED_WINDOW_REALIZATION
+-- No imports or theorem bodies; gates are explicit alternative planning contracts.

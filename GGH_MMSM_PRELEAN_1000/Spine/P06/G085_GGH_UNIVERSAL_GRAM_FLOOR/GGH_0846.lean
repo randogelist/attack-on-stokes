@@ -1,0 +1,16 @@
+-- GGH-0846 | G085 | GGH_UNIVERSAL_GRAM_FLOOR | E0626 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: For a spectral donor use group 69 with the same residual measure, not a separate abstract positive moment family.
+-- Retained local instructions: Spectral donor: require actual native residual measure and uniform cell mass; add finite tail only if needed.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: OPEN_A; candidate inputs (group-level, not Lean imports): G077, G064
+-- Group output: Actual positive uniform native Gram floor before all certificate times, per fixed i,a.
+-- Anti-circularity: Open; G080 receiver downstream; alternative donor proofs require their specific gates; recurrence/decay candidate does not discharge GGH-0848.
+-- Paper notes: N2, N3, N4, N5; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [SPECTRAL] Spine/M05/SpectralProvider.lean: AttackOnStokes.FiniteSpectralMassPacket; AttackOnStokes.finiteSpectralMass_floor; AttackOnStokes.CandidateOneSpectralTailPremise; AttackOnStokes.finiteGram_of_spectralTail. Limitation: Conditional scalar/finite-packet reduction; prove actual spectral-measure realization and finite-library tail.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [DUAL] Spine/M04/DualGP.lean: AttackOnStokes.normalEquation_mass; AttackOnStokes.normalEquation_halfBound; AttackOnStokes.packetScore_completion; AttackOnStokes.packetScore_le_normalMass; AttackOnStokes.packetScore_optimum. Limitation: Algebra of the actual normal equation with supplied solution; positivity alone is not uniform coercivity.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: OPEN_PROVIDER_ALTERNATIVES; direct MM contracts: none; group MM contracts: MM12,MM13,MM14,MM15,MM25,MM26.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

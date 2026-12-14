@@ -1,0 +1,22 @@
+-- MM28 | Physical QE certificate exhaustion alternative | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role OPEN_ANALYTICAL_PROVIDER; status OPEN_PROVIDER_QE_CERTIFICATE_MASS; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: Countable measurable regions C_{m,j} with union_j C_{m,j}=finiteRegularity(A,m), and each horizon sup_N μ(prefix)=1.
+-- COMMON PREREQUISITES: MM04, MM23
+-- Prior planning refs: MM23; references are not executable imports.
+-- V5 construction steps:
+-- 1. Construct a separate countable measurable certificate region C_{m,j} for actual physical action finiteness. Prove union_j C_{m,j}=finiteRegularity(A,m).
+-- 2. For prefix P_{m,N}=union_{j≤N} C_{m,j}, establish monotonicity and measurability; prove horizon sets antitone from physical survival.
+-- 3. For each m and epsilon>0 prove independent full-prefix mass: some N gives mu_i(P_{m,N})>1-epsilon. Use actual certificate estimates, not mere countability.
+-- 4. Use CertificateFamily.SoundComplete, regularityDomain_mass and zeroDefect_iff_prefix_full. Keep the QE physical certificate region distinct from the selected-window region in MM18.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Require each measurable region C_{m,j} sound and their union complete for finiteRegularity(A,m). Prove antitone horizon events from the physical action or another justified shortening law.
+-- 2. Finite-prefix mass tending to one must be independently supplied at every horizon. Do not infer this from merely countable completeness.
+-- SOURCE DONORS:
+-- [QE-CERT] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/Certificates.lean @ 27–204: CertificateFamily; SoundComplete; prefix_exhaust; domain_mass; zeroDefect_iff_prefix_full. Input/output: C.prefix n N = union over j≤N; C.horizon n=union_j; domain=intersection_n. SoundComplete means C.horizon n=finiteRegularity A n; measurable regions and antitone horizons give inf sup mass and zero-defect equivalence.. Boundary: Do not identify a finite certificate budget with Galerkin cutoff. Completeness, measurability and mass estimates must be shown.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0600 -> Spine/P08/G060_GGH_PACKET_CERTIFICATE/GGH_0600.lean
+-- GGH-0900 -> Spine/P05/G090_GGH_OSGOOD_CLOSURE/GGH_0900.lean
+-- GGH-0938 -> Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0938.lean
+-- GGH-0940 -> Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0940.lean
+-- ACCEPTANCE: Sound and complete measurable QE certificate family, horizon shortening, and the actual full-prefix mass estimate. Output physical zero defect conditional on those obligations.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

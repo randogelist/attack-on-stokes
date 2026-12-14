@@ -1,0 +1,30 @@
+-- MM34 | Per-cell MMSM coverage OR gate | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role OPEN_ROUTE_GATE; status OPEN_CELL_COVERAGE_GATE; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: One of: window mass+null window gap; QE zero defect+null regular gap; conull finite-horizon admission+null regular gap; proven exhaustive GGH+null regular gap. All produce μ_i A∞=1.
+-- COMMON PREREQUISITES: MM04, MM08, MM10
+-- Alternative 1: MM20 AND MM21; WINDOW: full window-intersection mass plus exact or null selected-window gap.
+-- Alternative 2: MM29 AND MM30; PHYSICAL_QE: exact QE zero defect plus null regular-to-selected gap.
+-- Alternative 3: MM27 AND MM30; PHYSICAL_CUTOFF_DIRECT: physical full mass from calibrated cutoff tightness plus null regular-to-selected gap.
+-- Alternative 4: MM33 AND MM30; GGH_CONULL or independently proved universal GGH donor: physical full mass plus null selected gap.
+-- Prior planning refs: MM08, MM10; references are not executable imports.
+-- V5 construction steps:
+-- 1. For the fixed i,nu,D_i,mu_i,M choose one complete route packet, not a collection of unproved alternatives.
+-- 2. Window route: invoke coverage_of_sections or coverage_of_realization with actual finite section, mass and realization data. QE route: invoke coverage_of_quantum_exclusion with action identification, zero defect and lift gap.
+-- 3. Direct physical cutoff route: use coverage_of_cutoffs or full_of_null_gap after MM27 and MM30; do not unnecessarily require QE regularityDomain equality for this generic receiver.
+-- 4. Conull GGH route: use full_of_null_gap from MM33 and MM30. In every case produce exactly CoverageRoute mu_i M, i.e. mu_i(M.admitted)=1; combine separately with MM08 and MM10.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Keep AND/OR proof gates explicit: window route uses actual measurable finite sections, full mass and selected-window gap; QE route uses exact action-domain identification, ZeroDefect and lift gap; direct cutoff route uses calibrated failure inclusion, null infinite budgets and lift gap; conull native route uses physical full mass and lift gap.
+-- 2. Do not require all routes or both domains to be equivalent. Match the exact donor signature; use MM08 and MM10 for measurable and sound selected admission on the same model and law.
+-- SOURCE DONORS:
+-- [MMSM-COMMON] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Common.lean @ 29–69: Model; Model.admitted; NativeSpine; NativeSpine.soundness; FrontierAt; CoverageRoute; full_of_null_gap. Input/output: Model has a selected Witness, trace and regular set. NativeSpine contains m4 evidence, m4→m3, m3→m1m2 and m3→admitted⊆regular. FrontierAt requires measurable admitted, soundness and mass one. full_of_null_gap consumes mass-one W and null W\A.. Boundary: Native physical identification and actual selection not constructed. Generic probability measure is not automatically the prescribed Gaussian.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [MMSM-FRONTIER] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Frontier.lean @ 27–54: MMSM; MMSM_of_routes; MMSM_with_exceptions. Input/output: For every Case i and positive viscosity ν, native spine + measurable selected image + CoverageRoute under μ i imply MMSM; exceptions gives null physical complement and null regular-to-selected gap.. Boundary: No universal GGH or probability provider constructed by this assembly.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [MMSM-WINDOW] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Window.lean @ 24–78: Windows.admitted_antitone; Windows.Realizes; window_mass; coverage_of_sections; coverage_of_realization. Input/output: Measurable finiteTraces; window_mass = inf_m sup_k μ(finiteTraces m k). Each horizon sup mass 1 plus null allAdmitted\selected gap (or exact Realizes equality) yields coverage.. Boundary: Restriction preserves datum; independent finite-horizon raw witnesses do not by themselves yield a selected global witness.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [QE-BRIDGE] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/MMSMBridge.lean @ 26–127: coverage_of_quantum_exclusion; coverage_of_certificate_exhaustion; frontier_iff_quantum_exclusion_and_null_gap; MMSM_of_quantum_exclusion; MMSM_iff_quantum_exclusion_and_null_gap. Input/output: Identify action regularity domain with M.regular, zero defect under fixed law, and null M.regular\M.admitted. Frontier equivalence additionally uses soundness and measurable admitted. All-cell forms quantify every i,ν.. Boundary: QE structural equivalence does not prove zero defect. MMSM cannot be inferred from physical regularity alone for arbitrary selected family.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0909 -> Spine/P09/G091_GGH_COVERAGE/GGH_0909.lean
+-- GGH-0910 -> Spine/P09/G091_GGH_COVERAGE/GGH_0910.lean
+-- GGH-0940 -> Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0940.lean
+-- GGH-0960 -> Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean
+-- GGH-0978 -> Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0978.lean
+-- ACCEPTANCE: One fully discharged OR-of-AND route instance proving CoverageRoute on the same cell/model/law. Alternatives not required jointly. No partial result, donor signature or tested example is a completed packet.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

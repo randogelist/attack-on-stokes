@@ -1,0 +1,25 @@
+-- MM14 | Conull GGH finite-window admission | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role CONDITIONAL_RECEIVER; status CONDITIONAL_PAPER_RECEIVER; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: μ_i D_{i,ν,h}=1 from conull recurrence and full native V3 receiver.
+-- COMMON PREREQUISITES: MM05, MM06, MM11, MM13
+-- Prior planning refs: MM05, MM13; references are not executable imports.
+-- V5 construction steps:
+-- 1. For a recurrent datum choose visits sigma_j→infinity in a fixed bounded layer; bounded speed ensures a short fixed-length interval after each visit lies in a slightly larger layer. Pass to disjoint intervals.
+-- 2. On that layer use uniform inverse norm bound from native causal-cell response to obtain a positive coercivity constant. Residual squared is nonincreasing and its total dissipation finite; if residual limit>0 the infinitely many intervals contradict finite dissipation.
+-- 3. Use exact quadratic midpoint identity F(x)-F(y)=L_{(x+y)/2}(x-y), with inverse bound on the same bounded layer, to make the visited states Cauchy as residual→0.
+-- 4. Completeness and continuity yield one exact graph hit at datum a; MM05–MM06 give physical finite-horizon admission. Use local trapping only if the original stronger deterministic GGH-0848 floor is additionally sought.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Use the actual V3 N2 hypotheses: globally constructed U, residual monotonicity and finite dissipation, midpoint identity, layer-uniform inverse bound, and native soundness/uniqueness. Disjoint unit intervals after bounded visits force residual convergence; the midpoint bound makes the visited sequence Cauchy.
+-- 2. Apply the resulting native finite-window existence only on the conull recurrence event. It gives physical full mass, not membership in an arbitrary selected A_h.
+-- SOURCE DONORS:
+-- [GGH-REC] CLOSURE_REFINEMENTS.md @ N2–N5 (local V3 package): Bounded cofinal recurrence → exact graph hit, local trapping and uniform floor; integrated coercivity; weighted numerator. Input/output: Conditional paper reductions using calibrated global certificate flow, same-norm bounded-layer inverse, midpoint and uniqueness.. Boundary: Not a repository theorem, nor checked Lean; recurrence/tightness remains open.. Evidence: CONDITIONAL_PAPER_NOTE; source local V3.
+-- [GGH-ROOT] endpoints/GGH_ENDPOINT.txt @ sections 1–4: GGH; native graph root; Candidate One. Input/output: Universal safe H^s graph hit (s>d/2+1), exact trace and residual.. Boundary: Original GGH root remains open and stronger than measured smooth-core coverage.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0786 -> Spine/P04/G079_GGH_FINITE_LENGTH/GGH_0786.lean
+-- GGH-0790 -> Spine/P04/G079_GGH_FINITE_LENGTH/GGH_0790.lean
+-- GGH-0799 -> Spine/P04/G080_GGH_CONDITIONAL_TARGET_HIT/GGH_0799.lean
+-- GGH-0800 -> Spine/P04/G080_GGH_CONDITIONAL_TARGET_HIT/GGH_0800.lean
+-- GGH-0848 -> Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0848.lean
+-- GGH-0904 -> Spine/P09/G091_GGH_COVERAGE/GGH_0904.lean
+-- ACCEPTANCE: For the same cell/horizon, the measurable conull recurrence event is contained in D_h, hence mu_i(D_h)=1. No universal GGH floor or a.s. claim about other models follows.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

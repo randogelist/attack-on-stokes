@@ -1,0 +1,16 @@
+-- GGH-0696 | G070 | GGH_DIRECTIONAL_COERCIVITY | E0386 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Prove the full score supremum equals <r,C_u r> by the bounded regularized normal equations.
+-- Retained local instructions: Use full packetScore optimum with z=(I+G)^-1r.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: A_ENGINE; candidate inputs (group-level, not Lean imports): G029, G064
+-- Group output: Directional coercivity receiver from h=tRr and full score inequality, no finite library required.
+-- Anti-circularity: Choose t=||r||²/(||r||²+||Rr||²); include zero r. Uniform directional bound is a distinct open premise.
+-- Paper notes: N0, N1, N2; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [DUAL] Spine/M04/DualGP.lean: AttackOnStokes.normalEquation_mass; AttackOnStokes.normalEquation_halfBound; AttackOnStokes.packetScore_completion; AttackOnStokes.packetScore_le_normalMass; AttackOnStokes.packetScore_optimum. Limitation: Algebra of the actual normal equation with supplied solution; positivity alone is not uniform coercivity.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [BRREG] endpoints/BRIDGE_REGISTER.txt: B01–B10; O01–O09; E04.08 directional response bound. Limitation: Native uniform response O07 and universal coverage O09 open; older M01–M07 is distinct numbering from public M1–M7.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: CONULL_CERTIFICATE_ROUTE_SUPPORT; direct MM contracts: none; group MM contracts: none.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

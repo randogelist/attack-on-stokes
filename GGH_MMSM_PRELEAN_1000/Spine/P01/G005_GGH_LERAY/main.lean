@@ -1,0 +1,13 @@
+-- G005 GGH_LERAY: comment-only group navigation.
+-- Role COMMON; inputs G003, G004, G011; output Real self-adjoint idempotent transverse projection, bounded at every weighted level and exact divergence kernel.; guard At xi=0 use the separate domain rule; test parallel and perpendicular vectors and P^2=P.; notes none.
+-- GGH-0041: GGH_0041.lean — Define the matrix multiplier P(k)=I-kk^*/|k|^2 at nonzero periodic frequencies.
+-- GGH-0042: GGH_0042.lean — Define the Euclidean analogue almost everywhere and choose a harmless measurable value at zero.
+-- GGH-0043: GGH_0043.lean — Check the multiplier is self-adjoint at each nonzero frequency.
+-- GGH-0044: GGH_0044.lean — Check idempotence and the range orthogonality to the frequency vector.
+-- GGH-0045: GGH_0045.lean — Derive the uniform multiplier norm bound at every Sobolev level.
+-- GGH-0046: GGH_0046.lean — Prove commutation with real conjugate symmetry and spatial derivatives.
+-- GGH-0047: GGH_0047.lean — Identify the multiplier range with the distributional divergence-free subspace.
+-- GGH-0048: GGH_0048.lean — Construct the complementary gradient projection and its orthogonality.
+-- GGH-0049: GGH_0049.lean — Verify periodic zero-mode handling within the mean-zero native space.
+-- GGH-0050: GGH_0050.lean — Assemble the bounded orthogonal Leray projector with an exact Fourier-to-physical interface.
+-- Review all matching donor contracts. No actual imports or proof.

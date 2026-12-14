@@ -1,0 +1,13 @@
+-- G023 GGH_QUADRATIC_GRAPH: comment-only group navigation.
+-- Role COMMON; inputs G022, G010, G018; output Total native normalized graph F=Id-Q_diag, target Ea, raw N=S_T F, residual r in normalized X.; guard Verify target/graph-hit equivalence and exact zero forcing; do not mix raw and normalized adjoints.; notes N0, N4.
+-- GGH-0221: GGH_0221.lean — Define the normalized graph F(u)=u-Q(u,u) in the Stokes coordinate realization.
+-- GGH-0222: GGH_0222.lean — Prove F(u)=S_T^{-1} N(u) for the actual physical residual graph.
+-- GGH-0223: GGH_0223.lean — Identify the normalized unforced target with E_T a.
+-- GGH-0224: GGH_0224.lean — Show native graph equality iff F(u)=E_Ta.
+-- GGH-0225: GGH_0225.lean — Define the normalized residual r_a(u)=F(u)-E_Ta.
+-- GGH-0226: GGH_0226.lean — Verify its norm equals the corresponding native target residual norm under S_T.
+-- GGH-0227: GGH_0227.lean — Derive the exact trace identity tr F(u)=tr u.
+-- GGH-0228: GGH_0228.lean — Record the graph on arbitrary off-shell paths, including their forcing coordinates.
+-- GGH-0229: GGH_0229.lean — Prove the graph difference formula F(u)-F(v)=(u-v)-Q(u+v,u-v).
+-- GGH-0230: GGH_0230.lean — Freeze this normalized graph convention for the subsequent derivative, Gram and flow calculations.
+-- Review all matching donor contracts. No actual imports or proof.

@@ -1,0 +1,27 @@
+-- MM35 | All-cell MMSM capstone | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role OPEN_ROOT; status OPEN_MMSM_ROOT; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: For every finite d≥2, both Ω, and every ν>0: MeasurableSet A∞ ∧ A∞⊆Reg∞ ∧ μ_i A∞=1.
+-- COMMON PREREQUISITES: MM01, MM02, MM03, MM04, MM08, MM10, MM34
+-- Prior planning refs: MM01, MM08, MM10, MM34; references are not executable imports.
+-- V5 construction steps:
+-- 1. Construct the indexed measured carrier D_i, prescribed probability law mu_i, and selected M_{i,nu} as actual families for every finite d≥2, both domains and every nu>0.
+-- 2. Supply NativeSpine(M_{i,nu}), MeasurableSet M.admitted and a completed CoverageRoute mu_i M for each cell. Choose any valid route separately; no all-route obligation.
+-- 3. Apply the inspected MMSM_of_routes receiver. If additionally reporting null physical and selected exceptions, use MMSM_with_exceptions with the same packet.
+-- 4. Check direct all-dimensional quantification. A T3 proof, R3 proof, or finite test matrix does not prove every cell. Cross-domain transfer is optional and requires law and readout preservation when used.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. For each i fix the same constructed or prescribed mu_i. For each positive viscosity instantiate M, NativeSpine, measurable admitted and one CoverageRoute. Apply the source MMSM_of_routes capstone to the actual families.
+-- 2. Record all quantifiers and independent analytical premises. Unit-viscosity scaling or T3 evidence alone cannot give every law-preserving cell. No hidden target-strength axiom.
+-- SOURCE DONORS:
+-- [MMSM-FRONTIER] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Frontier.lean @ 27–54: MMSM; MMSM_of_routes; MMSM_with_exceptions. Input/output: For every Case i and positive viscosity ν, native spine + measurable selected image + CoverageRoute under μ i imply MMSM; exceptions gives null physical complement and null regular-to-selected gap.. Boundary: No universal GGH or probability provider constructed by this assembly.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [MMSM-GOAL] PROJECT_GOAL.txt @ sections 1–7: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS. Input/output: Fixed centered full-support Gaussian per d,Ω chosen before ν,h,budget; sound measurable selected global trace image of mass one.. Boundary: No goal change or evidence promotion.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0971 -> Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0971.lean
+-- GGH-0972 -> Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0972.lean
+-- GGH-0973 -> Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0973.lean
+-- GGH-0974 -> Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0974.lean
+-- GGH-0975 -> Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0975.lean
+-- GGH-0978 -> Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0978.lean
+-- GGH-0979 -> Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0979.lean
+-- GGH-0980 -> Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0980.lean
+-- ACCEPTANCE: Exact original MMSM_ALL_DIMENSIONS_BOTH_DOMAINS statement, with no hidden conjectural inputs or missing providers. No common conull event over uncountably many viscosities and no claim of deterministic GGH.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

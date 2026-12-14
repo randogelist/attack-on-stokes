@@ -1,0 +1,24 @@
+-- MM25 | Native prefix tightness provider | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role OPEN_ANALYTICAL_PROVIDER; status OPEN_PROVIDER_NATIVE_PREFIX_TIGHTNESS; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: ∀m,ε>0 ∃M ∃ cofinally n: μ_i{C_{m,n}>M}<ε.
+-- COMMON PREREQUISITES: MM24
+-- Alternative 1: independent proof; independent proof of prefix tightness.
+-- Alternative 2: MM26; capped-burst receiver supplies prefix tightness.
+-- Prior planning refs: MM24; references are not executable imports.
+-- V5 construction steps:
+-- 1. Fix m and tolerance epsilon>0; find M in N independent of cutoff n such that arbitrarily late n satisfy mu_i.real{C_{m,n}>M}<epsilon.
+-- 2. Investigate high-mass initial-energy caps, coarse-to-fine resolution or an actual uniform estimate. For T3 match T3_PREFIX_TIGHTNESS and T3_RESOLUTION_PASS_MASS; other cells require separate proofs.
+-- 3. For direct use prove the displayed probability estimate; if using MM26, normalize through prefixTightness_of_cappedBurst. Do not infer tightness from finite-cutoff existence or choose M_n after n.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. At each m, verify cofinal tightness of C_n under the fixed mu_i. Conditional on MM24, null infinite K implies uniform tightness of all C_n by domination and continuity from above; conversely cofinal tightness plus full escape implies null infinite K by Fatou.
+-- 2. This equivalence is a receiver and does not provide either probability estimate. Do not replace cofinal escape by merely unbounded subsequences.
+-- SOURCE DONORS:
+-- [MMSM-PREFIX] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/PrefixTightness.lean @ 24–120: PrefixTightness; cutoffTailMass_bounds; infiniteBudget_null_of_prefixTightness; coverage_of_prefixTightness. Input/output: For every ε>0 exists finite integer M and arbitrarily late n with μ.real{C_n>M}<ε. Null infinite K if C_n≤K and K=∞ implies C_n→∞. All-horizon version also needs physical failure inclusion and lift gap.. Boundary: Tightness is open; finite-dimensional boundedness at a fixed cutoff does not prove a uniform-in-cutoff tail estimate.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [T3-PLAN] endpoints/T3_FIXED_LAW_CLOSURE.md @ sections 1–3: T3_PREFIX_TIGHTNESS; T3_RESOLUTION_PASS_MASS. Input/output: Fixed T3 Gaussian; original and projected QFB horizons; same-regularity detection with actual native calibration.. Boundary: T3-only source. Do not transplant QFB time formula to all dimensions or whole space.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0829 -> Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0829.lean
+-- GGH-0839 -> Spine/P06/G084_GGH_UNIFORM_RESPONSE/GGH_0839.lean
+-- GGH-0848 -> Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0848.lean
+-- GGH-0909 -> Spine/P09/G091_GGH_COVERAGE/GGH_0909.lean
+-- ACCEPTANCE: For every m, literal PrefixTightness under the fixed native law, with quantifier order retained. Native probability estimate remains open until derived.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

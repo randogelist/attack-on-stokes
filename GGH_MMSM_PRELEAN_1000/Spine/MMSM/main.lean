@@ -1,0 +1,12 @@
+-- MMSM V6 — all-cell measured closure skeleton, comment-only
+-- Frozen macro goal MMSM_ALL_DIMENSIONS_BOTH_DOMAINS; GGH deterministic root retained as foundation and independent research target.
+-- For each finite d>=2 and Omega in {T^d,R^d}, choose one fixed centered full-support Gaussian law mu_i on measured smooth solenoidal carrier before nu/horizon/budget. For every nu>0 prove selected global trace admission measurable, sound, and mu_i(A_infty)=1.
+-- CellLaw.lean: MM01, MM02, MM03, MM04
+-- NativeSelection.lean: MM05, MM06, MM07, MM08, MM09, MM10
+-- CertificateRecurrence.lean: MM11, MM12, MM13, MM14, MM15, MM16
+-- WindowCoverage.lean: MM17, MM18, MM19, MM20, MM21
+-- ActionCoverage.lean: MM22, MM23, MM24, MM25, MM26, MM27, MM28, MM29
+-- Gap.lean: MM30, MM31
+-- Assembly.lean: MM32, MM33, MM34, MM35
+-- Evidence.lean: MM36
+-- MM34 accepts one complete coverage route, not every route; MM35 assembles all cells; MM36 is an operational handoff. No imports, executable Lean or evidence promotion.

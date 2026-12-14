@@ -1,0 +1,24 @@
+-- MM18 | Finite section model | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role CERTIFICATE_CONSTRUCTION; status PLANNED_CONTRACT; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: S_{m,k} measurable increasing-in-k subsets exhausting selected A_m.
+-- COMMON PREREQUISITES: MM17
+-- Prior planning refs: MM17; references are not executable imports.
+-- V5 construction steps:
+-- 1. Choose an actual finite-cost function on W_m or a countable sound certificate-region library. Every selected finite-window witness used in the exhaustion must have finite cost or be covered by one region.
+-- 2. Construct measurable S_{m,k} with increasing budget k; prove S_{m,k}⊆A_m and union_k S_{m,k}=A_m. Establish measurability for the real selected trace sets, not just a finite index type.
+-- 3. Possible paper route: if local exact-readout certificates cover the admitted selected region by open sets in a second-countable topology, extract a countable subcover and enumerate finite prefixes; verify selection soundness and completeness before using this route.
+-- 4. Match either finiteTraces W c m k or the separately calibrated QE CertificateFamily; do not identify their meanings without proof.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Prove each cost/certificate region is measurable and its union is exactly the selected window image. One countable covering can be converted into increasing finite prefixes by unions.
+-- 2. No enumerability of all smooth data is needed. A countable certificate cover must have completeness on the actual selected image, not just a dense subset.
+-- SOURCE DONORS:
+-- [MMSM-FINITETRACE] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/FiniteTrace.lean @ 17–33: Windows.admitted; Windows.allAdmitted; finiteTraces; finiteTraces_exhaust. Input/output: Windows from imported finite trace core; allAdmitted iff membership in every window; union of finiteTraces over k equals admitted m.. Boundary: Cost and finite trace model must be actual selected witnesses; no proof of full mass.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [QE-CERT] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/Certificates.lean @ 27–204: CertificateFamily; SoundComplete; prefix_exhaust; domain_mass; zeroDefect_iff_prefix_full. Input/output: C.prefix n N = union over j≤N; C.horizon n=union_j; domain=intersection_n. SoundComplete means C.horizon n=finiteRegularity A n; measurable regions and antitone horizons give inf sup mass and zero-defect equivalence.. Boundary: Do not identify a finite certificate budget with Galerkin cutoff. Completeness, measurability and mass estimates must be shown.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0515 -> Spine/P08/G052_GGH_SPATIAL_BANDS/GGH_0515.lean
+-- GGH-0540 -> Spine/P08/G054_GGH_LIBRARY_EXHAUSTION/GGH_0540.lean
+-- GGH-0600 -> Spine/P08/G060_GGH_PACKET_CERTIFICATE/GGH_0600.lean
+-- GGH-0925 -> Spine/P09/G093_GGH_ALL_DATA_ADMISSION/GGH_0925.lean
+-- GGH-0938 -> Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0938.lean
+-- ACCEPTANCE: Measurable finite sections, monotonicity and exact exhaustion of the selected window image. Finite tangent libraries alone are not coverage certificates.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

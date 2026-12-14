@@ -1,0 +1,13 @@
+-- G064 GGH_CAYLEY: comment-only group navigation.
+-- Role A_ENGINE; inputs G061; output For bounded L, A_res=(I+LL*)^-1 via coercivity and closed dense range; C=I-A_res positive contraction.; guard No inverse L or spectral measure needed to construct resolvent. Prove unique normal equation, ||A_res||<=1, perturbation identity.; notes N0, N1, N5.
+-- GGH-0631: GGH_0631.lean — Prove I+G_u is coercive with lower bound one.
+-- GGH-0632: GGH_0632.lean — Construct its bounded inverse using the Hilbert positive-operator theorem.
+-- GGH-0633: GGH_0633.lean — Prove the inverse is self-adjoint and positive.
+-- GGH-0634: GGH_0634.lean — Show G_u commutes with (I+G_u)^{-1}.
+-- GGH-0635: GGH_0635.lean — Define C_u=G_u(I+G_u)^{-1} as a bounded self-adjoint operator.
+-- GGH-0636: GGH_0636.lean — Derive C_u=I-(I+G_u)^{-1}.
+-- GGH-0637: GGH_0637.lean — Prove 0<=C_u<=I in the operator order.
+-- GGH-0638: GGH_0638.lean — Compute its kernel and identify it with ker G_u.
+-- GGH-0639: GGH_0639.lean — Establish continuity of C_u under local operator-norm changes of G_u via the resolvent identity.
+-- GGH-0640: GGH_0640.lean — Export the positive residual dissipation operator for the canonical normal flow.
+-- Review all matching donor contracts. No actual imports or proof.

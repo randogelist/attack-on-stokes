@@ -1,0 +1,26 @@
+-- MM02 | Measured native data carrier | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role NATIVE_CONSTRUCTION; status PLANNED_CONTRACT; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: D_{d,T}=C∞_{σ,0}(T^d), D_{d,R}=Schwartz_σ(R^d); continuous embeddings j_s into actual H^s_σ.
+-- COMMON PREREQUISITES: MM01
+-- Prior planning refs: MM01; references are not executable imports.
+-- V5 construction steps:
+-- 1. Use the actual real divergence-free C-infinity mean-zero torus carrier or real divergence-free Schwartz initial-data carrier on R^d; check divergence and mean are continuous linear constraints.
+-- 2. Construct complete separable Frechet topology and Borel measurable space from a countable seminorm family. Prove the closed-subspace and second-countability claims in that topology.
+-- 3. Construct each continuous injection into the safe H^s_sigma graph-data carrier; on R^d use polynomially weighted seminorm estimates for L2 integrability. Record the initial-data/trajectory distinction.
+-- 4. Prove the measured-to-native maps preserve exactly the data and sigma-algebra needed for pullback events. A density statement in H^s does not prove a Frechet density statement.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Establish D_i as a closed real solenoidal subspace of the standard separable complete Frechet smooth carrier: divergence and torus mean are continuous linear constraints. Use continuous inclusions into each safe H^s.
+-- 2. For R^d the initial carrier is Schwartz_sigma, not all H^infty; a native strong trajectory need not remain Schwartz. Prove the trace and the topology adapter, not an equality of these spaces.
+-- SOURCE DONORS:
+-- [MEASURED-CORE] B-Tier.txt @ section 1: X_T(d), X_S(d), X_H(d), X_loc(d). Input/output: C∞ solenoidal mean-zero torus; Schwartz solenoidal R^d measured datum spaces. Euclidean solution may develop non-Schwartz tails.. Boundary: Measured carrier is not the whole safe Sobolev space.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [GGH-ROOT] endpoints/GGH_ENDPOINT.txt @ sections 1–4: GGH; native graph root; Candidate One. Input/output: Universal safe H^s graph hit (s>d/2+1), exact trace and residual.. Boundary: Original GGH root remains open and stronger than measured smooth-core coverage.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0011 -> Spine/P01/G002_GGH_DATA/GGH_0011.lean
+-- GGH-0012 -> Spine/P01/G002_GGH_DATA/GGH_0012.lean
+-- GGH-0018 -> Spine/P01/G002_GGH_DATA/GGH_0018.lean
+-- GGH-0019 -> Spine/P01/G002_GGH_DATA/GGH_0019.lean
+-- GGH-0020 -> Spine/P01/G002_GGH_DATA/GGH_0020.lean
+-- GGH-0182 -> Spine/P02/G019_GGH_SMOOTH_CORE/GGH_0182.lean
+-- GGH-0929 -> Spine/P09/G093_GGH_ALL_DATA_ADMISSION/GGH_0929.lean
+-- ACCEPTANCE: Actual carrier, topology, Borel structure and continuous Sobolev embeddings specified for every i; Euclidean solution need not be Schwartz at later times.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

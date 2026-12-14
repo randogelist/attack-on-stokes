@@ -1,0 +1,23 @@
+-- MM27 | Cutoff tightness receiver | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role CONDITIONAL_RECEIVER; status CONDITIONAL_RECEIVER; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: μ_i{K_m=∞}=0 for each m, hence μ_i(Reg∞ᶜ)=0.
+-- COMMON PREREQUISITES: MM24, MM25
+-- Prior planning refs: MM24, MM25; references are not executable imports.
+-- V5 construction steps:
+-- 1. Apply domination C≤K and full escape K=infinity⇒C_n→infinity in cutoffTailMass_bounds. For each threshold M, mu_i.real{K_m=infinity}≤liminf_n mu_i.real{C_{m,n}>M}.
+-- 2. Use the cofinal tightness sequence for each tolerance to make the lower bound zero. Convert between real and ENNReal probability masses using finiteness.
+-- 3. Take countable union in m and use the exact physical failure inclusion. Conclude mu_i(R_infty^c)=0, hence physical full mass when R_infty is measurable.
+-- 4. If MM30 is already proved, the actual coverage_of_cutoffs receiver can produce CoverageRoute directly; no full QE criterion is necessary on this route.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. For fixed m, Fatou on indicator of {C_n>M} and full escape show mu(K=infty)<=liminf_n mu(C_n>M). Apply MM25 and take epsilon arbitrary, then use countable failure inclusion.
+-- 2. Return physical nullity as its own output. Use coverage_of_cutoffs with MM30 for selected full mass; no need for the stronger exact QE action-domain equality on this route.
+-- SOURCE DONORS:
+-- [MMSM-PREFIX] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/PrefixTightness.lean @ 24–120: PrefixTightness; cutoffTailMass_bounds; infiniteBudget_null_of_prefixTightness; coverage_of_prefixTightness. Input/output: For every ε>0 exists finite integer M and arbitrarily late n with μ.real{C_n>M}<ε. Null infinite K if C_n≤K and K=∞ implies C_n→∞. All-horizon version also needs physical failure inclusion and lift gap.. Boundary: Tightness is open; finite-dimensional boundedness at a fixed cutoff does not prove a uniform-in-cutoff tail estimate.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [MMSM-ACTION] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Action.lean @ 20–40: coverage_of_cutoffs. Input/output: B : Nat×Nat×D→ENNReal; regularᶜ⊆⋃m{sup_n B m n=∞}; each infinite-budget event null; lift gap null.. Boundary: Require native physical budget calibration and fixed-law estimate; not a certificate-time orbit budget without adapter.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0899 -> Spine/P05/G090_GGH_OSGOOD_CLOSURE/GGH_0899.lean
+-- GGH-0909 -> Spine/P09/G091_GGH_COVERAGE/GGH_0909.lean
+-- GGH-0938 -> Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0938.lean
+-- GGH-0940 -> Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0940.lean
+-- ACCEPTANCE: Null infinite physical budget at every horizon and physical full mass, with a recorded native failure calibration and tightness proof. No conflation with certificate-time norms.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

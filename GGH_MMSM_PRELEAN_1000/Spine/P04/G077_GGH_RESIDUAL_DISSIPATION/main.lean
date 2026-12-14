@@ -1,0 +1,13 @@
+-- G077 GGH_RESIDUAL_DISSIPATION: comment-only group navigation.
+-- Role A_ENGINE; inputs G076, G064; output Exact residual ODE r'=-C r/(1+R) and E'=-d/(1+R), integrated dissipation.; guard Use E=R²/2 and d=<r,C r>; factor two if using R²; handle stationary r=0.; notes N1, N2, N3.
+-- GGH-0761: GGH_0761.lean — Differentiate r(sigma)=F(U(sigma))-Ea by the Hilbert chain rule.
+-- GGH-0762: GGH_0762.lean — Obtain r'=L_U U' in the normalized target.
+-- GGH-0763: GGH_0763.lean — Substitute the canonical vector field and use G_U=L_UL_U^*.
+-- GGH-0764: GGH_0764.lean — Derive r'=-C_U r/(1+||r||).
+-- GGH-0765: GGH_0765.lean — Differentiate the squared residual norm using the real Hilbert inner product.
+-- GGH-0766: GGH_0766.lean — Prove E'=-<r,C_Ur>/(1+||r||).
+-- GGH-0767: GGH_0767.lean — Use positivity of C_U to conclude residual energy is nonincreasing.
+-- GGH-0768: GGH_0768.lean — Integrate the energy identity over a finite certificate interval.
+-- GGH-0769: GGH_0769.lean — Bound the accumulated nonnegative dissipation by the initial residual energy.
+-- GGH-0770: GGH_0770.lean — Export the exact dissipation formula with no assertion of a uniform positive rate.
+-- Review all matching donor contracts. No actual imports or proof.

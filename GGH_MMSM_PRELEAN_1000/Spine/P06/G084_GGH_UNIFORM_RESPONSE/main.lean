@@ -1,0 +1,13 @@
+-- G084 GGH_UNIFORM_RESPONSE: comment-only group navigation.
+-- Role OPEN_A; inputs G029, G082; output Actual uniform directional ratio ||R_U r||/||r|| bound along nonzero residual times.; guard Independent estimate, not pointwise existence or bound on finite time. Don't infer from orbit recurrence alone before proving convergence.; notes N2, N5.
+-- GGH-0831: GGH_0831.lean — Define the actual direction r_sigma for the inverse-response comparison on the canonical orbit.
+-- GGH-0832: GGH_0832.lean — Set the target ratio M_sigma=||R_{U_sigma}r_sigma||/||r_sigma|| only at nonzero residual times.
+-- GGH-0833: GGH_0833.lean — If group 83 supplies a uniform native graph bound, apply the matching bounded-layer inverse estimate.
+-- GGH-0834: GGH_0834.lean — If group 83 supplies only critical action, use the proved critical-to-safe adapter rather than silently changing the norm.
+-- GGH-0835: GGH_0835.lean — Develop an alternative direct directional estimate from the actual linearized PDE with source r_sigma, without requiring full operator-norm control.
+-- GGH-0836: GGH_0836.lean — Exploit the exact residual forcing and trace relation of group 82 in that directional equation.
+-- GGH-0837: GGH_0837.lean — Track possible degeneracy as sigma grows; distinguish fixed-time conditioning from a uniform directional bound.
+-- GGH-0838: GGH_0838.lean — Check every proposed donor estimate against the same physical background path, residual direction and Hilbert norm.
+-- GGH-0839: GGH_0839.lean — OPEN PROVIDER: prove existence of a finite M_a,context bounding M_sigma uniformly, or leave this estimate unresolved and seek a different floor in group 85.
+-- GGH-0840: GGH_0840.lean — Record a complete noncircular derivation or an explicit open obligation; no numerical test or finite certificate window suffices.
+-- Review all matching donor contracts. No actual imports or proof.

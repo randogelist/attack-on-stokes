@@ -1,0 +1,13 @@
+-- G068 GGH_BKQR_HERGLOTZ: comment-only group navigation.
+-- Role SPECTRAL_SUPPORT; inputs G067; output Herglotz positive-real transform H_+=2H-1 on disk and optional BKQR identity on same native coordinates.; guard Require literal carrier comparison before using arithmetic MasterPackage; no automatic equivalence or coverage.; notes none.
+-- GGH-0671: GGH_0671.lean — Construct the analytic Herglotz transform of the actual residual spectral measure with a fixed domain convention.
+-- GGH-0672: GGH_0672.lean — Verify the positivity property of the transform directly from the positive measure.
+-- GGH-0673: GGH_0673.lean — Identify its moments with the same native GP/HVR sequence by an exact expansion.
+-- GGH-0674: GGH_0674.lean — Specify the precise existing BKQR coordinate definition proposed as the donor interface.
+-- GGH-0675: GGH_0675.lean — Derive a marked-coordinate sampling formula from the actual transform rather than assigning the same name to unrelated measures.
+-- GGH-0676: GGH_0676.lean — Prove uniqueness of the recovered measure or moment sequence under the chosen coordinate family.
+-- GGH-0677: GGH_0677.lean — For a finite-truncation reconstruction route, prove the exact finite coordinate representation.
+-- GGH-0678: GGH_0678.lean — Prove the required uniform truncation error and target convergence in the claimed topology before reconstructing the full transform.
+-- GGH-0679: GGH_0679.lean — If the BKQR adapter is not justified, retain it as an open optional interface and use the direct Gram route instead.
+-- GGH-0680: GGH_0680.lean — Register the common-carrier correspondence only for the coordinate maps actually derived; no MasterPackage axiom is imported silently.
+-- Review all matching donor contracts. No actual imports or proof.

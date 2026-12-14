@@ -1,0 +1,13 @@
+-- G021 GGH_PRODUCT_ESTIMATE: comment-only group navigation.
+-- Role COMMON; inputs G020, G007; output Safe bound ||B_raw(v,h)||_{H^(s-1)}<=C_s||v||_Hs||h||_Hs and its L2_t extension; symmetric form as needed.; guard H^(s-1) algebra at s>d/2+1; verify both domains; optional critical fractional estimate separate.; notes N4.
+-- GGH-0201: GGH_0201.lean — Prove the high-Sobolev multiplication estimate using s>d/2+1 and the chosen native norms.
+-- GGH-0202: GGH_0202.lean — Derive the spatial estimate for (u dot grad)v into H^{s-1}.
+-- GGH-0203: GGH_0203.lean — Apply the bounded Leray projection without changing the derivative-loss count.
+-- GGH-0204: GGH_0204.lean — Extend the bilinear operator from smooth fields by density and the product bound.
+-- GGH-0205: GGH_0205.lean — Prove the Bochner-time product bound using continuous H^s traces and L2 integrability.
+-- GGH-0206: GGH_0206.lean — Check symmetry of the bound under exchange of the inputs where a symmetric bound is claimed.
+-- GGH-0207: GGH_0207.lean — Establish a separate critical convection estimate at the exponents used by existing M4, with all endpoint conditions explicit.
+-- GGH-0208: GGH_0208.lean — Derive the required L4_t intermediate Sobolev interpolation estimate for that critical route.
+-- GGH-0209: GGH_0209.lean — Record periodic low-mode and Euclidean inhomogeneous adjustments in the constants.
+-- GGH-0210: GGH_0210.lean — Discharge totality and continuity of B:X_T times X_T -> L2_t H^{s-1} for the safe graph.
+-- Review all matching donor contracts. No actual imports or proof.

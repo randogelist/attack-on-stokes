@@ -1,0 +1,13 @@
+-- G060 GGH_PACKET_CERTIFICATE: comment-only group navigation.
+-- Role SPECTRAL_SUPPORT; inputs G059, G064, G054; output Finite-packet bridge using exact full score optimizer and norm-plus-L tail with slack.; guard DC13 requires full mass >=2 eta||r||² and explicit approximation error <=eta||r||²; m may depend on u,r, eta may not depend on sigma.; notes N5.
+-- GGH-0591: GGH_0591.lean — Suppose a finite correction h has J_r(h)>=eta||r||^2 with eta>0.
+-- GGH-0592: GGH_0592.lean — Compare its score with the maximum over its library from group 59.
+-- GGH-0593: GGH_0593.lean — Apply the operator-order comparison of the finite and full positive contractions.
+-- GGH-0594: GGH_0594.lean — Deduce the full native residual coercivity inequality <r,C_u r>>=eta||r||^2.
+-- GGH-0595: GGH_0595.lean — Derive the same conclusion directly by maximizing the full Hilbert score.
+-- GGH-0596: GGH_0596.lean — Show the full maximum is attained at (I+L_u^*L_u)^{-1}L_u^*r.
+-- GGH-0597: GGH_0597.lean — Use strong library exhaustion to approximate that full maximizer in graph norm.
+-- GGH-0598: GGH_0598.lean — Show any strictly smaller positive floor than the full normalized score is attained by a sufficiently large finite library for the given residual.
+-- GGH-0599: GGH_0599.lean — Distinguish a cofinal library index depending on (u,r) from a uniform finite cutoff.
+-- GGH-0600: GGH_0600.lean — Export the two-way finite-score/full-floor receiver with the necessary strict margin in the approximation direction.
+-- Review all matching donor contracts. No actual imports or proof.

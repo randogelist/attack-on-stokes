@@ -1,0 +1,13 @@
+-- G020 GGH_HILBERT_COMPLETE: comment-only group navigation.
+-- Role COMMON; inputs G014, G018; output Core Stokes-Hilbert packet for native safe X: S_T, E, complete metric, trace and native coordinate identification.; guard Smooth reference-density and projective-level extras may be added from G019; they do not block a minimal direct safe route.; notes N0.
+-- GGH-0191: GGH_0191.lean — Assemble the safe native trajectory and coordinate Hilbert structures into one context packet.
+-- GGH-0192: GGH_0192.lean — Check that all Stokes estimates are stated for arbitrary initial values and forcing, not selected trajectories.
+-- GGH-0193: GGH_0193.lean — Record the native S_T inverse and trace as reusable declarations.
+-- GGH-0194: GGH_0194.lean — Compare the root's intersection space and the graph-norm realization by an explicit identity map.
+-- GGH-0195: GGH_0195.lean — Identify the separately registered critical Sobolev exponents and norms used in imported M4 results.
+-- GGH-0196: GGH_0196.lean — Specify the native inclusion from the safe trajectory space into the relevant critical spaces when valid.
+-- GGH-0197: GGH_0197.lean — Identify every critical-to-safe continuation or smoothing step still needing an adapter.
+-- GGH-0198: GGH_0198.lean — Prohibit transferring a critical norm estimate to a high-Sobolev norm without that adapter.
+-- GGH-0199: GGH_0199.lean — Create domain-indexed interface records for the torus and whole space with common abstract signatures.
+-- GGH-0200: GGH_0200.lean — Close the linear Hilbert construction checkpoint only once both domain realizations and norm calibrations are proved.
+-- Review all matching donor contracts. No actual imports or proof.

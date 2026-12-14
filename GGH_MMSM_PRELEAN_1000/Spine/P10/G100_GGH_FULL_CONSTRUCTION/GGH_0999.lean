@@ -1,0 +1,16 @@
+-- GGH-0999 | G100 | GGH_FULL_CONSTRUCTION | E0999 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Preserve the frozen theorem statement, source identifiers, dependencies, and evidence distinctions in the completed package register without unauthorized hashing or evidence promotion.
+-- Retained local instructions: Preserve exact source IDs and evidence distinctions; no new hashes.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: OPERATIONAL; candidate inputs (group-level, not Lean imports): G099
+-- Group output: Separate final certification and any required publication/admission record matching the exact unconditional root.
+-- Anti-circularity: No evidence promotion by plan, cache, source publication, or unrelated native pass; user authorization required.
+-- Paper notes: N5; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [ROOTDOC] endpoints/GGH_ENDPOINT.txt: GGH root §1; Candidate 1 §2–4. Limitation: Original safe H^s root; no universal existence or uniform floor supplied.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [CI] CI_WORKFLOW.md: Native E work-check contract and immutable requests. Limitation: Read exact provider and scheduler again before authorized work; no execution or evidence promotion now.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: SEPARATE_EVIDENCE; direct MM contracts: MM36; group MM contracts: MM36.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

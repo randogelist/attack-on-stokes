@@ -1,0 +1,13 @@
+-- G019 GGH_SMOOTH_CORE: comment-only group navigation.
+-- Role SUPPORT; inputs G018, G003, G005; output Dense smooth Stokes reference paths and smooth coordinate pairs, with solenoidal and reality preservation.; guard No density of exact NSE hits; Euclidean frequency approximants must respect origin and real transverse condition.; notes none.
+-- GGH-0181: GGH_0181.lean — Construct a dense set of smooth real solenoidal periodic initial coordinates.
+-- GGH-0182: GGH_0182.lean — Construct a dense set of smooth real solenoidal Euclidean initial coordinates.
+-- GGH-0183: GGH_0183.lean — Construct dense smooth-in-time forcing coordinates in the periodic weighted Bochner space.
+-- GGH-0184: GGH_0184.lean — Construct dense smooth-in-time forcing coordinates in the Euclidean weighted Bochner space.
+-- GGH-0185: GGH_0185.lean — Ensure the selected approximants preserve the exact Fourier symmetry and divergence restrictions.
+-- GGH-0186: GGH_0186.lean — Map each smooth coordinate pair through the native Stokes inverse.
+-- GGH-0187: GGH_0187.lean — Prove approximation of arbitrary native paths in the Stokes graph norm.
+-- GGH-0188: GGH_0188.lean — Verify smooth reference paths have the claimed physical regularity without requiring nonlinear graph hits.
+-- GGH-0189: GGH_0189.lean — Distinguish heat-image density in the heat subspace from density in the full path space.
+-- GGH-0190: GGH_0190.lean — Register the dense reference-path family as an independent foundation for later tangent libraries.
+-- Review all matching donor contracts. No actual imports or proof.

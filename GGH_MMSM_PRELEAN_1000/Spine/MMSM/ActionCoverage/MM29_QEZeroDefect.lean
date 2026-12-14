@@ -1,0 +1,25 @@
+-- MM29 | Quantum exclusion zero defect | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role OPEN_ROUTE_GATE; status OPEN_ZERO_DEFECT_GATE; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: δ=μ_i(Qᶜ)=0; β=μ_i restricted to Qᶜ=0; μ_i(Reg∞)=1.
+-- COMMON PREREQUISITES: MM23
+-- Alternative 1: MM27; native cutoff full physical mass.
+-- Alternative 2: MM28; QE certificate exhaustion supplies zero defect.
+-- Alternative 3: MM33; conull native windows give physical full mass.
+-- Alternative 4: independent proof; independently proved ZeroDefect for actual QE action.
+-- Prior planning refs: MM23; references are not executable imports.
+-- V5 construction steps:
+-- 1. Use exact Q=R_infty from MM23 and actual probability law mu_i. Define beta=mu_i restricted to Q^c and delta=mu_i(Q^c).
+-- 2. Use one independently proved physical mass provider to infer delta=0; verify beta=0 and mass Q=1 under the actual generic QE definition.
+-- 3. If the selected route is not QE-specific, do not force this contract as a prerequisite to MM34. Record the chosen proof route and scope, and keep selected gap MM30 separate.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. With MM23, physical nullity and zero defect are the same event. Use actual mu_i restriction to badSet(A) and the probability-one regularity equivalence; check the measure is zero as a measure, not just a scalar if needed.
+-- 2. Alternatives MM27, MM28, MM33 or independently proved zero defect are sufficient after action-domain identification. No common exceptional set over all real viscosities is claimed.
+-- SOURCE DONORS:
+-- [QE-BRIDGE] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/MMSMBridge.lean @ 26–127: coverage_of_quantum_exclusion; coverage_of_certificate_exhaustion; frontier_iff_quantum_exclusion_and_null_gap; MMSM_of_quantum_exclusion; MMSM_iff_quantum_exclusion_and_null_gap. Input/output: Identify action regularity domain with M.regular, zero defect under fixed law, and null M.regular\M.admitted. Frontier equivalence additionally uses soundness and measurable admitted. All-cell forms quantify every i,ν.. Boundary: QE structural equivalence does not prove zero defect. MMSM cannot be inferred from physical regularity alone for arbitrary selected family.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [QE-CORE] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/Core.lean @ 25–95: ActionProfile; finiteRegularity; regularityDomain; badSet; regularityDomain_eq_of_criterion; measurable_regularityDomain. Input/output: ActionProfile n a : ENNReal. R=intersection of finite-action events; bad union of infinite-action events; equality with physical R requires iff criterion.. Boundary: No definition-by-infinity at a hypothesized failure; actual action divergence or sufficient calibrated inclusion required.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0909 -> Spine/P09/G091_GGH_COVERAGE/GGH_0909.lean
+-- GGH-0940 -> Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0940.lean
+-- GGH-0960 -> Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean
+-- ACCEPTANCE: Actual ZeroDefect mu_i A for the identified physical action; no promotion from the structural equivalence alone.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

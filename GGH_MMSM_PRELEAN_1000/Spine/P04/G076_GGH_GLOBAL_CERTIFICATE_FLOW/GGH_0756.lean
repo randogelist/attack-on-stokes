@@ -1,0 +1,16 @@
+-- GGH-0756 | G076 | GGH_GLOBAL_CERTIFICATE_FLOW | E0446 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Start the local ODE at U_* using local Lipschitz continuity there.
+-- Retained local instructions: Start local solution at limit.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: A_ENGINE; candidate inputs (group-level, not Lean imports): G074, G075, G072
+-- Group output: Global certificate orbit by Cauchy extension at finite certificate endpoint.
+-- Anti-circularity: Use complete X and local ODE at limit, no uniform large-ball existence needed; no physical target hit asserted.
+-- Paper notes: N1, N2; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [FLOWDEF] Spine/GGH.lean: AttackOnStokes.IsCandidateOneNormalFlow; AttackOnStokes.GGH_CANDIDATE_1_FINITE_GRAM_COERCIVITY_CLOSURE. Limitation: Proposition/contract, not proof; global flow and actual uniform packet premise must be discharged.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [FLOW] Spine/M06/NormalFlow.lean: AttackOnStokes.normalFlow_pointwise; AttackOnStokes.finiteGramCoercivity_targetHit. Limitation: Pointwise and conditional normal-flow receiver; does not construct global orbit or uniform floor.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: CONULL_CERTIFICATE_ROUTE_SUPPORT; direct MM contracts: none; group MM contracts: MM13,MM11.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

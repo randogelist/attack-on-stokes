@@ -1,0 +1,13 @@
+-- G094 GGH_ALL_HORIZONS: comment-only group navigation.
+-- Role COVERAGE; inputs G093; output All finite horizon coverage, direct quantifier or cofinal family plus restriction interface G095.; guard A fixed T or finite list of horizons insufficient; use same viscosity/datum/context convention.; notes none.
+-- GGH-0931: GGH_0931.lean — Quantify finite-horizon admission over an arbitrary T>0, not over a single selected window.
+-- GGH-0932: GGH_0932.lean — Check every estimate in the selected coverage proof allows arbitrary finite T with finite context-dependent constants.
+-- GGH-0933: GGH_0933.lean — Verify that the original proof never substitutes a fixed physical cutoff for arbitrary-horizon solvability.
+-- GGH-0934: GGH_0934.lean — For a cofinal-integer route, prove that for every finite T there is a solved longer integer horizon.
+-- GGH-0935: GGH_0935.lean — Restrict its actual native trajectory to [0,T] and check the path-space membership.
+-- GGH-0936: GGH_0936.lean — Verify its initial trace and vanishing physical residual under restriction.
+-- GGH-0937: GGH_0937.lean — Use native uniqueness to identify it with any separately constructed solution at horizon T.
+-- GGH-0938: GGH_0938.lean — Record the all-finite-horizons theorem with all remaining context quantifiers explicit.
+-- GGH-0939: GGH_0939.lean — Check terminal-time regularity and restart do not require a separate unproved universal tail hypothesis.
+-- GGH-0940: GGH_0940.lean — Close the horizon-admission checkpoint only when every required horizon is supplied.
+-- Review all matching donor contracts. No actual imports or proof.

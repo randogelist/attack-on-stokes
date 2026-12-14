@@ -1,0 +1,13 @@
+-- G095 GGH_HORIZON_COMPATIBILITY: comment-only group navigation.
+-- Role COMMON; inputs G033, G032, G017; output Restriction maps on actual native trajectory spaces preserve equation, initial trace and uniqueness, with composition laws.; guard Independent lemma on supplied hits; no all-horizon coverage premise; norm may change with T, restrict physically.; notes none.
+-- GGH-0941: GGH_0941.lean — Take arbitrary 0<T1<=T2 and the two unique native solutions with the same datum.
+-- GGH-0942: GGH_0942.lean — Show restriction of the longer solution belongs to the shorter trajectory space.
+-- GGH-0943: GGH_0943.lean — Show restriction preserves the continuous initial and terminal traces.
+-- GGH-0944: GGH_0944.lean — Prove restriction of the weak time derivative equals the derivative of the restricted path.
+-- GGH-0945: GGH_0945.lean — Prove restriction of projected convection agrees with its native shorter-horizon version.
+-- GGH-0946: GGH_0946.lean — Verify the restricted path has zero residual and the original initial datum.
+-- GGH-0947: GGH_0947.lean — Apply native uniqueness on [0,T1] to prove equality with the shorter solution.
+-- GGH-0948: GGH_0948.lean — Establish transitivity of all restriction identifications across triples of horizons.
+-- GGH-0949: GGH_0949.lean — Construct a compatible cofinal sequence of solutions with no independent choice of mismatched physical branches.
+-- GGH-0950: GGH_0950.lean — Export the exact horizon-compatibility theorem as the globalization prerequisite.
+-- Review all matching donor contracts. No actual imports or proof.

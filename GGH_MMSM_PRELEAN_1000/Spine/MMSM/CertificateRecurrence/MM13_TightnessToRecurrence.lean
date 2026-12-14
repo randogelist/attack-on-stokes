@@ -1,0 +1,28 @@
+-- MM13 | Tightness to conull recurrence | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role CONDITIONAL_RECEIVER; status CONDITIONAL_PAPER_RECEIVER; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: μ_i{liminf_n ||U_a(n)||_X=∞}=0.
+-- COMMON PREREQUISITES: MM11
+-- Alternative 1: MM12; fixed-law certificate prefix tightness.
+-- Alternative 2: MM15; proved weighted nonescape receiver yields the same conull recurrence.
+-- Alternative 3: independent proof; independent measurable conull bounded-recurrence proof.
+-- Prior planning refs: MM11, MM12; references are not executable imports.
+-- V5 construction steps:
+-- 1. For measurable C_n define E={liminf_n C_n=infinity}. For every finite M, E subset union_N intersection_{n>=N}{C_n>M}. Establish its measurability using countable events.
+-- 2. Fatou for the indicators gives mu(E)<=liminf_n mu{C_n>M}. Apply MM12 with each positive tolerance to force mu(E)=0. No monotonicity of C_n is required.
+-- 3. For each a outside E, choose a finite bound and unbounded sequence of integer visits. This is pathwise bounded recurrence, not a global bound uniform over data.
+-- 4. If instead using the exact prefix-tightness receiver with K=sup C_n, separately establish K=infinity implies C_n→infinity using the V3 trapping result; do not assume that escape law merely from the definition of sup.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Define E={liminf_n C_n=infty} for C_n(a)=||U_a(n)||_X. For fixed M, 1_E <= liminf_n 1_{C_n>M}; Fatou gives mu(E)<=liminf_n mu(C_n>M). Use MM12 and epsilon arbitrary.
+-- 2. New conditional equivalence: with the N2 recurrence-to-trapping receiver valid on every datum, conull bounded recurrence implies sup_n C_n<infty almost surely. The measurable countable supremum then gives sup_n mu(C_n>M) <= mu(sup_n C_n>M) -> 0. Thus cofinal prefix tightness, conull recurrence and uniform integer-time tightness are equivalent under N2. Without N2, asynchronous bounded visits need not give deterministic-time marginal tightness.
+-- 3. For continuous certificate time the half-speed bound makes bounded integer and continuous cofinal visits equivalent; do not require compactness of infinite-dimensional balls.
+-- SOURCE DONORS:
+-- [GGH-REC] CLOSURE_REFINEMENTS.md @ N2–N5 (local V3 package): Bounded cofinal recurrence → exact graph hit, local trapping and uniform floor; integrated coercivity; weighted numerator. Input/output: Conditional paper reductions using calibrated global certificate flow, same-norm bounded-layer inverse, midpoint and uniqueness.. Boundary: Not a repository theorem, nor checked Lean; recurrence/tightness remains open.. Evidence: CONDITIONAL_PAPER_NOTE; source local V3.
+-- [MMSM-PREFIX] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/PrefixTightness.lean @ 24–120: PrefixTightness; cutoffTailMass_bounds; infiniteBudget_null_of_prefixTightness; coverage_of_prefixTightness. Input/output: For every ε>0 exists finite integer M and arbitrarily late n with μ.real{C_n>M}<ε. Null infinite K if C_n≤K and K=∞ implies C_n→∞. All-horizon version also needs physical failure inclusion and lift gap.. Boundary: Tightness is open; finite-dimensional boundedness at a fixed cutoff does not prove a uniform-in-cutoff tail estimate.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0757 -> Spine/P04/G076_GGH_GLOBAL_CERTIFICATE_FLOW/GGH_0757.lean
+-- GGH-0770 -> Spine/P04/G077_GGH_RESIDUAL_DISSIPATION/GGH_0770.lean
+-- GGH-0788 -> Spine/P04/G079_GGH_FINITE_LENGTH/GGH_0788.lean
+-- GGH-0799 -> Spine/P04/G080_GGH_CONDITIONAL_TARGET_HIT/GGH_0799.lean
+-- GGH-0848 -> Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0848.lean
+-- ACCEPTANCE: A measurable conull recurrence event and actual pointwise bounded cofinal visits on that event. This receiver is conditional on a supplied probability estimate or equivalent direct recurrence proof.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

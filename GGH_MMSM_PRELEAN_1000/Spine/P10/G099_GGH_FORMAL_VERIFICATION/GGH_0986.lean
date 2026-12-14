@@ -1,0 +1,16 @@
+-- GGH-0986 | G099 | GGH_FORMAL_VERIFICATION | E0986 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Perform static dependency and source inspection only in the assistant workspace; do not execute Lean, Lake, kernel audits or hashing locally.
+-- Retained local instructions: Static inspect only, not execute.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: OPERATIONAL; candidate inputs (group-level, not Lean imports): G098
+-- Group output: Future exact-source theorem/dependency verification on authorized assigned native E-backed Leaner.
+-- Anti-circularity: No executable code or compilation in this refinement; work check distinct from final certification.
+-- Paper notes: N5; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [CI] CI_WORKFLOW.md: Native E work-check contract and immutable requests. Limitation: Read exact provider and scheduler again before authorized work; no execution or evidence promotion now.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [CICONTRACT] ci/workflow.json: Native work check, worker/cache/diagnostic contracts. Limitation: No polling or local fallback; route availability not established by this map.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: SEPARATE_EVIDENCE; direct MM contracts: none; group MM contracts: MM36.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

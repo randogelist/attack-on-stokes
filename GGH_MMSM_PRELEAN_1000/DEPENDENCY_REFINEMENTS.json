@@ -1,0 +1,313 @@
+{
+  "schema": "ggh-prelean-refinements-v2",
+  "source_snapshot": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+  "classification": "PLANNING_AND_MATHEMATICAL_CONTRACTS_ONLY",
+  "stable_count": 1000,
+  "changed_group_readiness": [
+    {
+      "group": "G011",
+      "before": [
+        [
+          "GGH-0030",
+          "GGH-0060",
+          "GGH-0090"
+        ]
+      ],
+      "after": [
+        [
+          "GGH-0010"
+        ]
+      ],
+      "reason": "Fourier normalization and linear Plancherel transport do not consume Stokes operator or trace proofs. Start this calibration immediately after context convention, in parallel with P01. G002 native proof consumes matched G011 realization, but its coordinate-type preparation may start earlier."
+    },
+    {
+      "group": "G050",
+      "before": [
+        [
+          "GGH-0470",
+          "GGH-0480",
+          "GGH-0310"
+        ]
+      ],
+      "after": [
+        [
+          "GGH-0310",
+          "GGH-0360",
+          "GGH-0470"
+        ]
+      ],
+      "reason": "DU uses small-data admission, openness and the first radial component. Borel endpoint measurability and finite-section nullity are separate supports, not proof premises."
+    },
+    {
+      "group": "G088",
+      "before": [
+        [
+          "GGH-0870"
+        ]
+      ],
+      "after": [],
+      "reason": "Scalar tower Osgood construction is independent of native graph and can be prepared immediately. Applying its chain rule to a native q still requires G087."
+    },
+    {
+      "group": "G090",
+      "before": [
+        [
+          "GGH-0880",
+          "GGH-0500",
+          "GGH-0300",
+          "GGH-0860"
+        ]
+      ],
+      "after": [
+        [
+          "GGH-0880",
+          "GGH-0870",
+          "GGH-0860",
+          "GGH-0310",
+          "GGH-0360",
+          "GGH-0300"
+        ]
+      ],
+      "reason": "AB64 conditional proof needs small data, open native chart, escape observable, scalar derivative/chain rule and bounded-layer closure. It does not need the Borel/null frontier or the truth of AB63 as an already-proved theorem."
+    },
+    {
+      "group": "G083",
+      "before": [
+        [
+          "GGH-0820",
+          "GGH-0300"
+        ]
+      ],
+      "after": [
+        [
+          "GGH-0820"
+        ]
+      ],
+      "reason": "Independent orbit action bound may be investigated directly from off-shell data/forcing. A critical inverse estimate or bounded-layer theorem is not a premise of constructing this upper bound."
+    },
+    {
+      "group": "G084",
+      "before": [
+        [
+          "GGH-0820",
+          "GGH-0700",
+          "GGH-0300"
+        ]
+      ],
+      "after": [
+        [
+          "GGH-0820",
+          "GGH-0290"
+        ]
+      ],
+      "reason": "Actual direction R_U r requires native response and off-shell data, not the conditional target-hit receiver or a pre-proved uniform graph bound."
+    },
+    {
+      "group": "G085",
+      "before": [
+        [
+          "GGH-0770",
+          "GGH-0290",
+          "GGH-0800"
+        ]
+      ],
+      "after": [
+        [
+          "GGH-0770",
+          "GGH-0640"
+        ]
+      ],
+      "reason": "Uniform full dissipation floor is an independent provider. G080 is downstream conditional receiver; G029 is needed for inverse-based donors, not every direct variational/spectral proof."
+    },
+    {
+      "group": "G089",
+      "before": [
+        [
+          "GGH-0880",
+          "GGH-0860"
+        ]
+      ],
+      "after": [
+        [
+          "GGH-0880",
+          "GGH-0870",
+          "GGH-0860"
+        ]
+      ],
+      "reason": "After separating scalar tower construction, actual flux provider uses the matched native observable and its signed derivative explicitly."
+    },
+    {
+      "group": "G060",
+      "before": [
+        [
+          "GGH-0590",
+          "GGH-0560"
+        ]
+      ],
+      "after": [
+        [
+          "GGH-0590",
+          "GGH-0560"
+        ],
+        [
+          "GGH-0640",
+          "GGH-0540"
+        ]
+      ],
+      "reason": "Direct full normal-equation square completion plus library exhaustion is sufficient; finite resolvent order and finite optimizer provide an alternative proof."
+    },
+    {
+      "group": "G098",
+      "before": [
+        [
+          "GGH-0940",
+          "GGH-0970",
+          "GGH-0010"
+        ]
+      ],
+      "after": [
+        [
+          "GGH-0940",
+          "GGH-0010"
+        ]
+      ],
+      "reason": "All-horizon root assembly may use direct all-viscosity proof or the exact unit-viscosity scaling adapter G097 when needed. G097 is not a mandatory prerequisite for a direct proof. Acceptance still includes every viscosity and both domains."
+    }
+  ],
+  "deferred_and_route_conditional_edges": {
+    "GGH-0020": {
+      "requires": [
+        "G011 native Fourier realization"
+      ],
+      "note": "Coordinate type design can precede native transport; actual proof of native equivalence cannot."
+    },
+    "GGH-0039": {
+      "requires": [
+        "GGH-0210"
+      ],
+      "note": "Late nonlinear zero-mode extension, not a prerequisite of G005."
+    },
+    "GGH-0040": {
+      "requires": [
+        "GGH-0050",
+        "GGH-0210"
+      ],
+      "note": "Late invariance audit; not a prerequisite of G005."
+    },
+    "GGH-0097": {
+      "requires": [
+        "GGH-0210"
+      ],
+      "note": "Declare totality obligation now; do not mark N total before safe bounded B."
+    },
+    "GGH-0207": {
+      "requires": [
+        "actual critical native calibration"
+      ],
+      "note": "Critical fractional bound is optional for direct safe route; original milestone preserved."
+    },
+    "GGH-0208": {
+      "requires": [
+        "actual critical trace/interpolation calibration"
+      ],
+      "note": "Critical estimate separate from GGH-0210 safe product."
+    },
+    "GGH-0600": {
+      "requires": [
+        "GGH-0640",
+        "GGH-0540"
+      ],
+      "note": "Direct full-score proof with finite approximation is valid without finite operator order; alternative finite proof retained."
+    },
+    "GGH-0700": {
+      "requires": [
+        "GGH-0600"
+      ],
+      "note": "Only if finite-packet implementation selected; otherwise direct GGH-0698 inequality is enough."
+    },
+    "GGH-0798": {
+      "requires": [
+        "GGH-0600"
+      ],
+      "note": "Optional finite-packet receiver; no dependency for direct full-floor route."
+    },
+    "GGH-0843": {
+      "requires": [
+        "GGH-0839",
+        "GGH-0698"
+      ],
+      "note": "Only directional donor; not mandatory for other floors."
+    },
+    "GGH-0845": {
+      "requires": [
+        "GGH-0600"
+      ],
+      "note": "Only selected finite-packet route."
+    },
+    "GGH-0846": {
+      "requires": [
+        "GGH-0690"
+      ],
+      "note": "Only selected actual spectral route."
+    },
+    "GGH-0849": {
+      "requires": [
+        "GGH-0800",
+        "proved A_floor(i,a) instance"
+      ],
+      "note": "Apply already prepared conditional receiver after provider; no reverse dependency."
+    },
+    "GGH-0850": {
+      "requires": [
+        "universal A_floor across original required contexts/data"
+      ],
+      "note": "Universal A registration only; per-instance A proof can enter mixed gate without this whole milestone being completed."
+    },
+    "GGH-0890": {
+      "requires": [
+        "proved B_K or B_path at applicable scope"
+      ],
+      "note": "Per-target path proof can enter mixed gate; no requirement to prove ambient class-wide K simultaneously."
+    },
+    "GGH-0894": {
+      "requires": [
+        "B_K or B_path as explicit conditional hypothesis"
+      ],
+      "note": "Receiver derivation can use hypothesis without asserting it is proved."
+    },
+    "GGH-0900": {
+      "requires": [
+        "conditional native B receiver proof"
+      ],
+      "note": "Receiver proof does not discharge provider."
+    },
+    "GGH-0929": {
+      "requires": [
+        "actual narrower class coverage",
+        "proved exact safe adapter if needed"
+      ],
+      "note": "If safe class covered directly, identity adapter suffices."
+    },
+    "GGH-0970": {
+      "requires": [
+        "proved unit-viscosity coverage if scaling selected"
+      ],
+      "note": "Direct all-viscosity proof does not need scaling as premise."
+    },
+    "GGH-0980": {
+      "requires": [
+        "complete contextwise coverage",
+        "all original data/horizon/domain/dimension/viscosity/regularity parameters",
+        "native soundness and uniqueness"
+      ],
+      "note": "Do not infer universal proof from either conditional receiver or an evidence checklist."
+    }
+  },
+  "planning_vs_proof": "Stable execution order is a preferred sequence. Later optional/deferred mathematical obligations are tracked separately and do not induce mandatory preparation cycles. Exact Lean imports not yet matched.",
+  "new_safe_notes": [
+    "S1 safe finite-cell bound",
+    "S2 level-invariant weighted graph numerator",
+    "S3 instancewise coverage"
+  ],
+  "no_new_evidence": true
+}

@@ -1,0 +1,13 @@
+-- G040 GGH_REPRESENTATION_IDENTITY: comment-only group navigation.
+-- Role SUPPORT; inputs G038, G039; output Bijection Qrep_i~D_i and optional total fallback retraction with exact fidelity iff admission.; guard A quotient of regular witnesses is not the whole nonlinear ambient space; set equivalence distinct from diffeomorphism.; notes none.
+-- GGH-0391: GGH_0391.lean — Assemble the quotient/readout bijection Qrep_T equiv D_T^smooth.
+-- GGH-0392: GGH_0392.lean — Prove the two inverse compositions on their actual domains.
+-- GGH-0393: GGH_0393.lean — Identify the representation image with the already-regular smooth domain.
+-- GGH-0394: GGH_0394.lean — Relate the quotient bijection to the unique physical solution map without conflating codomains.
+-- GGH-0395: GGH_0395.lean — Derive the retraction identity pi_bar o Gamma_T=P_T.
+-- GGH-0396: GGH_0396.lean — Show the total map is injective exactly when every datum is admitted, under the stated fallback construction.
+-- GGH-0397: GGH_0397.lean — Verify restriction maps preserve the represented readout for compatible horizons.
+-- GGH-0398: GGH_0398.lean — Establish the same abstract representation theorem for any calibrated admitted data class.
+-- GGH-0399: GGH_0399.lean — Record the explicit distinction between nonlinear solution manifold and ambient Hilbert vector space.
+-- GGH-0400: GGH_0400.lean — Close the representation milestone only for the admitted domain; retain universal admission as a separate open target.
+-- Review all matching donor contracts. No actual imports or proof.

@@ -1,0 +1,16 @@
+-- GGH-0517 | G052 | GGH_SPATIAL_BANDS | E0747 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Construct smooth dense approximants inside the permitted spatial frequency subspaces.
+-- Retained local instructions: Use dense smooth frequency approximants in band via support-preserving L2 approximation.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: SPECTRAL_SUPPORT; candidate inputs (group-level, not Lean imports): G011, G003
+-- Group output: Measurable disjoint spatial band partition respecting conjugate symmetry and weighted norm Pythagoras.
+-- Anti-circularity: Euclidean continuous spectral bands not finite rank; prime labels not arithmetic positivity proof.
+-- Paper notes: none; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [SECTOR] PriorityBase/CanonicalIdentities/PriorityIdentities/H1SectorPartition.lean: PriorityIdentities.H1SectorPartition.sectorIndex_eq_iff; PriorityIdentities.H1SectorPartition.sectorIndex_neg; PriorityIdentities.H1SectorPartition.measurableSet_sector; PriorityIdentities.H1SectorPartition.sum_sector_integral; PriorityIdentities.H1SectorPartition.sum_norm_sector_sq_of_ae. Limitation: Linear coordinate-sector partition; no nonlinear estimate or temporal finite-rank construction.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [PERSECTOR] PriorityBase/CanonicalIdentities/PriorityIdentities/PeriodicH1Sectors.lean: PriorityIdentities.PeriodicH1Sectors.velocity_real; PriorityIdentities.PeriodicH1Sectors.sum_norm_sector_sq. Limitation: Periodic H1 reality and linear splitting; not automatically higher H^s or Euclidean.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: OPTIONAL_CERTIFICATE_SPECTRAL_DONOR; direct MM contracts: none; group MM contracts: MM18.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

@@ -1,0 +1,13 @@
+-- G062 GGH_RESPONSE_GP: comment-only group navigation.
+-- Role SPECTRAL_SUPPORT; inputs G029; output Full response Gram R*R with quadratic evaluation ||Rr||² and exact inverse correction.; guard Pseudoinverse is a separate closed-range variant; no finite projection automatically equals full inverse.; notes N0.
+-- GGH-0611: GGH_0611.lean — Define the full inverse response R_u on the same normalized target space.
+-- GGH-0612: GGH_0612.lean — Construct the bounded positive response Gram H_u=R_u^*R_u.
+-- GGH-0613: GGH_0613.lean — Derive its quadratic form <r,H_ur>=||R_ur||^2.
+-- GGH-0614: GGH_0614.lean — Establish self-adjointness and positivity in the native target inner product.
+-- GGH-0615: GGH_0615.lean — Prove the upper operator bound by ||R_u||^2.
+-- GGH-0616: GGH_0616.lean — Identify the minimum-norm correction problem in the invertible case.
+-- GGH-0617: GGH_0617.lean — Show the exact correction for target direction r is R_ur.
+-- GGH-0618: GGH_0618.lean — Relate the response-Gram form to the actual linearized path norm.
+-- GGH-0619: GGH_0619.lean — Define the finite-library response analogue only with its proper range or pseudoinverse convention.
+-- GGH-0620: GGH_0620.lean — Register the full response Gram separately from the finite projected Gram and its possible kernel.
+-- Review all matching donor contracts. No actual imports or proof.

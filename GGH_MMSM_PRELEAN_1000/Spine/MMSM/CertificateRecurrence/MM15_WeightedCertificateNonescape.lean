@@ -1,0 +1,23 @@
+-- MM15 | Alternative weighted certificate provider | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role OPEN_ANALYTICAL_PROVIDER; status OPEN_PROVIDER_WEIGHTED_RECURRENCE; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: Conull positive limsup q_cert(n) (nonzero data), or fixed-law cofinal lower-tail control.
+-- COMMON PREREQUISITES: MM04, MM11
+-- Prior planning refs: MM11; references are not executable imports.
+-- V5 construction steps:
+-- 1. Calibrate W_{s,d} as a bounded positive coordinate multiplier on the actual graph Hilbert space; define q_n=⟨U_a(n),WU_a(n)⟩/||U_a(n)||^2 for nonzero U. Give a measurable zero convention, treating a=0 separately.
+-- 2. Prove per-datum weighted numerator bound uniformly in certificate time using bounded residual, off-shell forcing and native forced energy. This is a separate premise, not automatic for arbitrary abstract graph.
+-- 3. Seek for every epsilon>0 a delta>0 with arbitrarily late n satisfying mu_i{a≠0:q_n(a)<delta}<epsilon. Fatou on E={a≠0:limsup q_n=0} proves E null.
+-- 4. Where limsup q_n>0, choose cofinal n with q_n bounded below; numerator upper bound gives bounded ||U_a(n)||. Thus the same conull recurrence event is obtained. Zero datum uses its stationary orbit.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. For nonzero data define q_cert with the same weighted graph numerator and actual graph denominator. If the numerator is uniformly bounded along a fixed datum's orbit, a positive limsup q_cert implies a bounded cofinal subsequence; a positive data-dependent threshold suffices.
+-- 2. Handle U=0 explicitly without dividing by zero, and distinguish nonzero a from nonzero off-shell path. A bound on the numerator alone supplies no lower bound for q. If using a probabilistic lower-tail estimate, establish measurability and translate on high-mass bands with finite numerator caps.
+-- SOURCE DONORS:
+-- [GGH-REC] CLOSURE_REFINEMENTS.md @ N2–N5 (local V3 package): Bounded cofinal recurrence → exact graph hit, local trapping and uniform floor; integrated coercivity; weighted numerator. Input/output: Conditional paper reductions using calibrated global certificate flow, same-norm bounded-layer inverse, midpoint and uniqueness.. Boundary: Not a repository theorem, nor checked Lean; recurrence/tightness remains open.. Evidence: CONDITIONAL_PAPER_NOTE; source local V3.
+-- [GGH-RADIAL] endpoints/DIFFERENTIAL_CLOSURE.txt @ sections 1–6: AB59–AB64. Input/output: Weighted numerator; graph escape; radial signed flux; tower Osgood primitive; ambient majorant/path-integrability condition and conditional closure.. Boundary: Original AB63 uses smooth/critical context; safe variant requires its own calibrated flux.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0824 -> Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0824.lean
+-- GGH-0829 -> Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0829.lean
+-- GGH-0860 -> Spine/P05/G086_GGH_EHRENFEST_OBSERVABLE/GGH_0860.lean
+-- GGH-0848 -> Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0848.lean
+-- ACCEPTANCE: Actual conull nonescape proof, including numerator estimate and lower-tail bound or another proof of positive limsup. A bounded numerator or positivity at each finite n alone is insufficient.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

@@ -1,0 +1,13 @@
+-- G053 GGH_TEMPORAL_BANDS: comment-only group navigation.
+-- Role SPECTRAL_SUPPORT; inputs G051, G052, G018; output Genuinely finite-dimensional space-time forcing and initial-coordinate subspaces; pullback to actual X.; guard Temporal truncation compulsory if finite rank used; retain trace coordinate and norm scaling.; notes none.
+-- GGH-0521: GGH_0521.lean — Choose a countable complete temporal basis in each forcing-coordinate Bochner realization.
+-- GGH-0522: GGH_0522.lean — Represent pure initial coordinates separately from time-forcing coordinates.
+-- GGH-0523: GGH_0523.lean — Construct finite tensor-product subspaces using both temporal and spatial truncation.
+-- GGH-0524: GGH_0524.lean — Handle real symmetry in the tensor-coordinate basis explicitly.
+-- GGH-0525: GGH_0525.lean — Map the finite coordinate subspaces into native paths via S_T^{-1}.
+-- GGH-0526: GGH_0526.lean — Verify they are genuinely finite-dimensional in the full trajectory Hilbert norm.
+-- GGH-0527: GGH_0527.lean — Orthogonalize in that norm if the original basis is not already isometric.
+-- GGH-0528: GGH_0528.lean — Prove the finite projectors are compatible with the intended nested ordering.
+-- GGH-0529: GGH_0529.lean — Check initial trace and weak derivative of each finite library vector using the Stokes inverse.
+-- GGH-0530: GGH_0530.lean — Export space-time finite-rank tangent libraries instead of spatial-only infinite-rank bands.
+-- Review all matching donor contracts. No actual imports or proof.

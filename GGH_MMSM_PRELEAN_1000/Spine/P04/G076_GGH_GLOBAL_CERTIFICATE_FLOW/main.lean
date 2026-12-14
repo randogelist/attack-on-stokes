@@ -1,0 +1,13 @@
+-- G076 GGH_GLOBAL_CERTIFICATE_FLOW: comment-only group navigation.
+-- Role A_ENGINE; inputs G074, G075, G072; output Global certificate orbit by Cauchy extension at finite certificate endpoint.; guard Use complete X and local ODE at limit, no uniform large-ball existence needed; no physical target hit asserted.; notes N1, N2.
+-- GGH-0751: GGH_0751.lean — Consider the maximal forward certificate interval from the local ODE theorem.
+-- GGH-0752: GGH_0752.lean — Assume for contradiction that its right endpoint sigma_* is finite.
+-- GGH-0753: GGH_0753.lean — Apply the universal speed bound to show the orbit is Cauchy as sigma approaches sigma_*.
+-- GGH-0754: GGH_0754.lean — Use completeness of X_T to construct its strong limit U_*.
+-- GGH-0755: GGH_0755.lean — Use continuity of the vector field at U_* to identify the limiting integral equation.
+-- GGH-0756: GGH_0756.lean — Start the local ODE at U_* using local Lipschitz continuity there.
+-- GGH-0757: GGH_0757.lean — Glue the continuation to the earlier orbit by local uniqueness and continuity.
+-- GGH-0758: GGH_0758.lean — Contradict finite maximality of the certificate interval.
+-- GGH-0759: GGH_0759.lean — Conclude global existence and uniqueness for every fixed datum and calibrated context.
+-- GGH-0760: GGH_0760.lean — Record that global certificate time does not imply the native physical trajectory has solved the target equation.
+-- Review all matching donor contracts. No actual imports or proof.

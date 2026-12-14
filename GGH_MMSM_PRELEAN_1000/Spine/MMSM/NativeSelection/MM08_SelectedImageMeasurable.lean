@@ -1,0 +1,25 @@
+-- MM08 | Selected image measurability | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role MEASURABILITY_PROVIDER; status PLANNED_CONTRACT; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: MeasurableSet A∞ (actual Borel or declared measurable structure), plus measurable A_h when used.
+-- COMMON PREREQUISITES: MM06, MM07
+-- Prior planning refs: MM06, MM07; references are not executable imports.
+-- V5 construction steps:
+-- 1. Choose the exact measurable-space convention (Borel or declared completion) used by FrontierAt. Range of a measurable trace map alone is not generally Borel.
+-- 2. Prove A_infty Borel by exact identified image, for example equality with the countable intersection of measurable selected windows once both realization directions are proved.
+-- 3. Alternatively supply an appropriate Borel-image theorem on the actual carriers, or an exact measurable null-sandwich proof in the declared complete measure space. Do not invoke the final MMSM conclusion to get the premise.
+-- 4. If the selected model is exhaustive on regular data, use the proved equality A_infty=R_infty and native Borel regularity. Measurability of each used A_h or finite section is its own requirement.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. First seek a Borel description from equality with a countable intersection of measurable finite-window events, or prove a direct measurable representation.
+-- 2. A continuous image of a Borel set need not be Borel. An analytic or universally measurable image is not automatically measurable in the chosen sigma algebra; a completion may be used only when declared and reconciled with the actual fixed law.
+-- SOURCE DONORS:
+-- [MMSM-COMMON] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Common.lean @ 29–69: Model; Model.admitted; NativeSpine; NativeSpine.soundness; FrontierAt; CoverageRoute; full_of_null_gap. Input/output: Model has a selected Witness, trace and regular set. NativeSpine contains m4 evidence, m4→m3, m3→m1m2 and m3→admitted⊆regular. FrontierAt requires measurable admitted, soundness and mass one. full_of_null_gap consumes mass-one W and null W\A.. Boundary: Native physical identification and actual selection not constructed. Generic probability measure is not automatically the prescribed Gaussian.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [MMSM-WINDOW] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Window.lean @ 24–78: Windows.admitted_antitone; Windows.Realizes; window_mass; coverage_of_sections; coverage_of_realization. Input/output: Measurable finiteTraces; window_mass = inf_m sup_k μ(finiteTraces m k). Each horizon sup mass 1 plus null allAdmitted\selected gap (or exact Realizes equality) yields coverage.. Boundary: Restriction preserves datum; independent finite-horizon raw witnesses do not by themselves yield a selected global witness.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0351 -> Spine/P03/G036_GGH_ADMISSION_OPEN/GGH_0351.lean
+-- GGH-0360 -> Spine/P03/G036_GGH_ADMISSION_OPEN/GGH_0360.lean
+-- GGH-0389 -> Spine/P07/G039_GGH_REPRESENTATION_SURJECTIVE/GGH_0389.lean
+-- GGH-0400 -> Spine/P07/G040_GGH_REPRESENTATION_IDENTITY/GGH_0400.lean
+-- GGH-0940 -> Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0940.lean
+-- GGH-0960 -> Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean
+-- ACCEPTANCE: MeasurableSet M.admitted in the same measurable space consumed by NativeSpine/FrontierAt. If the proof uses realization or null gap, identify the already established independent lemma; no circular coverage argument.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

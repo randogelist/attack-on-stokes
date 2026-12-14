@@ -1,0 +1,13 @@
+-- G044 GGH_LIE_TRANSPORT: comment-only group navigation.
+-- Role SUPPORT; inputs G042, G007; output Smooth solenoidal Lie bracket transported by J_a on actual smooth tangent fibre.; guard Requires smooth-level compatible chart and bracket closure; no continuity in rough Hilbert topology by default.; notes none.
+-- GGH-0431: GGH_0431.lean — Define the smooth solenoidal vector-field core with its specified Frechet topology.
+-- GGH-0432: GGH_0432.lean — Verify the classical vector-field bracket remains divergence-free.
+-- GGH-0433: GGH_0433.lean — Verify periodic zero-mean preservation by integration by parts.
+-- GGH-0434: GGH_0434.lean — For Euclidean data, establish closure in the chosen smooth finite-energy or Schwartz core before using it.
+-- GGH-0435: GGH_0435.lean — Prove antisymmetry of the native smooth bracket.
+-- GGH-0436: GGH_0436.lean — Prove the Jacobi identity by the derivation or commutator representation.
+-- GGH-0437: GGH_0437.lean — Prove bracket continuity in the actual smooth topology, accounting for derivative loss.
+-- GGH-0438: GGH_0438.lean — Transport the bracket by J_a on its smooth tangent range.
+-- GGH-0439: GGH_0439.lean — Verify antisymmetry, Jacobi and the adjoint representation under this transport.
+-- GGH-0440: GGH_0440.lean — Register the Lie algebra only on the justified smooth tangent space, not on all Hilbert directions.
+-- Review all matching donor contracts. No actual imports or proof.

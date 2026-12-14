@@ -1,0 +1,16 @@
+-- GGH-0761 | G077 | GGH_RESIDUAL_DISSIPATION | E0451 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Differentiate r(sigma)=F(U(sigma))-Ea by the Hilbert chain rule.
+-- Retained local instructions: Use strong chain rule along actual global U.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: A_ENGINE; candidate inputs (group-level, not Lean imports): G076, G064
+-- Group output: Exact residual ODE r'=-C r/(1+R) and E'=-d/(1+R), integrated dissipation.
+-- Anti-circularity: Use E=R²/2 and d=<r,C r>; factor two if using R²; handle stationary r=0.
+-- Paper notes: N1, N2, N3; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [FLOW] Spine/M06/NormalFlow.lean: AttackOnStokes.normalFlow_pointwise; AttackOnStokes.finiteGramCoercivity_targetHit. Limitation: Pointwise and conditional normal-flow receiver; does not construct global orbit or uniform floor.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [DUAL] Spine/M04/DualGP.lean: AttackOnStokes.normalEquation_mass; AttackOnStokes.normalEquation_halfBound; AttackOnStokes.packetScore_completion; AttackOnStokes.packetScore_le_normalMass; AttackOnStokes.packetScore_optimum. Limitation: Algebra of the actual normal equation with supplied solution; positivity alone is not uniform coercivity.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: CONULL_CERTIFICATE_ROUTE_SUPPORT; direct MM contracts: none; group MM contracts: MM11,MM13.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

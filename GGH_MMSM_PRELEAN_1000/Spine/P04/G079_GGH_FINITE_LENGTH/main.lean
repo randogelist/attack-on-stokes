@@ -1,0 +1,13 @@
+-- G079 GGH_FINITE_LENGTH: comment-only group navigation.
+-- Role A_ENGINE; inputs G078, G075; output Conditional finite-length and strong-limit tail bound R0/(2alpha)e^-alpha sigma.; guard L1 from exponential bound, not L2; verify continuous orbit limit not just integer subsequence.; notes N2, N3.
+-- GGH-0781: GGH_0781.lean — Combine the speed estimate with the conditional exponential residual bound.
+-- GGH-0782: GGH_0782.lean — Bound ||U'(sigma)|| by ||r(0)||exp(-alpha sigma)/2.
+-- GGH-0783: GGH_0783.lean — Integrate this bound over [0,infinity) to obtain a finite total path length.
+-- GGH-0784: GGH_0784.lean — Derive a quantitative bound on the tail length from any finite certificate time.
+-- GGH-0785: GGH_0785.lean — Use that tail estimate to show the orbit is Cauchy in the native graph norm.
+-- GGH-0786: GGH_0786.lean — Invoke Hilbert completeness to construct U_infty in X_T.
+-- GGH-0787: GGH_0787.lean — Prove strong convergence of the entire orbit rather than only a subsequence.
+-- GGH-0788: GGH_0788.lean — Derive the quantitative norm distance from U(sigma) to U_infty.
+-- GGH-0789: GGH_0789.lean — Show the limiting trace is the limit of the certificate traces by bounded trace continuity.
+-- GGH-0790: GGH_0790.lean — Register the finite-length convergence theorem with the same coercivity hypothesis as group 78.
+-- Review all matching donor contracts. No actual imports or proof.

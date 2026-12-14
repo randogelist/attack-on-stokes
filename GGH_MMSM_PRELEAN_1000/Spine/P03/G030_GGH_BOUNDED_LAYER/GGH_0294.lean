@@ -1,0 +1,16 @@
+-- GGH-0294 | G030 | GGH_BOUNDED_LAYER | E0294 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Prove the energy identity for linearized paths in the relevant weak-derivative pivot space.
+-- Retained local instructions: Use Hilbert pivot identity via Fourier cutoffs.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: COMMON; candidate inputs (group-level, not Lean imports): G025, G029
+-- Group output: For each M finite K_M bounding ||R_w|| on ||w||<=M; midpoint Lipschitz bound and closed bounded graph-image layer.
+-- Anti-circularity: If u_n bounded and F(u_n) Cauchy, then u_n Cauchy. Do not claim global properness or uniform solution bounds.
+-- Paper notes: N2, N5; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [AB] endpoints/DIFFERENTIAL_CLOSURE_ENDPOINTS.json: AB20–AB64; AB22 bounded layer; AB23 escape; AB28 viscosity scaling. Limitation: Derivation index, not verified Lean declarations; AB63 open and AB64 conditional.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [ACTION] endpoints/M6_ACTION_FRONTIER_B_TIER.md: GGH_CRITICAL_ACTION_RESPONSE_EXPONENTIAL; GGH_LOGARITHMIC_BOUNDARY_ACTION; GGH_ACTION_COMPACTIFIED_ADMISSION; GGH_GLOBAL_FLAT_ADMISSION_GAUGE. Limitation: Bound on existing inverse: ||R_u|| ≤ 4 exp(nu T+109 Z_T(u)) in calibrated critical graph; not a uniform action upper bound or safe response without adapter.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: NATIVE_FOUNDATION; direct MM contracts: none; group MM contracts: none.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

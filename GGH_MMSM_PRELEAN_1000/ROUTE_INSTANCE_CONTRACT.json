@@ -1,0 +1,82 @@
+{
+  "schema": "ggh-prelean-contextwise-instance-v2",
+  "source_snapshot": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+  "classification": "COMMENT_ONLY_UNINHABITED_PROOF_CONTRACT",
+  "context": {
+    "dimension": "finite integer d>=2",
+    "domain": "T^d or R^d",
+    "viscosity": "nu>0",
+    "physical_horizon": "T>0",
+    "sobolev_level": "safe integer s>d/2+1; critical auxiliary level explicitly tagged",
+    "data_carrier": "actual native H^s_sigma or declared auxiliary class",
+    "norm_id": "one calibrated Stokes graph norm per level and domain"
+  },
+  "route_A": {
+    "provider_schema": "For fixed i,a, exists eta in (0,1] such that for every sigma>=0 on the actual canonical orbit, <r_sigma,C_sigma r_sigma> >= eta ||r_sigma||².",
+    "owner": "GGH-0848",
+    "conditional_receiver": "GGH-0800",
+    "instance_requires": [
+      "actual native calibration of F, trace, adjoints, global certificate flow and uniqueness",
+      "proved provider for this fixed datum and context, with zero-residual case included",
+      "actual receiver implication in same norm"
+    ],
+    "universal_registration": "GGH-0850 is the universal-A checkpoint, not a required premise of the mixed-route gate."
+  },
+  "route_B": {
+    "provider_schema_K": "For fixed i and stated ambient class/observable, finite nonnegative K locally bounded on the entire nonzero ambient space dominates Dflux on admitted nonzero data.",
+    "provider_schema_path": "For fixed target A in calibrated class, independently bound the oriented improper integral over its initial admitted radial component up to any first endpoint before or at lambda=1.",
+    "provider_owners": [
+      "GGH-0888",
+      "GGH-0889"
+    ],
+    "conditional_receiver": "GGH-0900",
+    "instance_requires": [
+      "actual local-admission ball, C1 chart, exact weighted observable/escape bound, scalar Osgood chain rule, bounded-layer continuation and native soundness",
+      "proved one provider with full applicable quantifier scope",
+      "use the same observable, data class and trajectory norm in bound and receiver"
+    ],
+    "observable_variants": [
+      {
+        "name": "REGISTERED_AB59_CRITICAL",
+        "scope": "AB63 original registered smooth data/critical graph formulation",
+        "evidence": "OPEN_PROVIDER"
+      },
+      {
+        "name": "SAFE_LEVEL_WEIGHTED_NUMERATOR_CANDIDATE",
+        "scope": "Native H^s_sigma, W_{s,d} as SAFE_CONSTRUCTIONS.md S2; requires own safe flux estimate, not deduced from critical AB63",
+        "evidence": "OPEN_PROVIDER"
+      }
+    ]
+  },
+  "mixed_coverage": {
+    "owner": "GGH-0909/GGH-0910",
+    "proof_requirement": "For every required context and datum, prove that a complete A-instance or B-instance applies (or justified coverage of a specified auxiliary class followed by GGH-0929). A table of finitely many tested cases or prepared receivers is not a proof of the quantified disjunction.",
+    "no_required_universal_single_route": true,
+    "adapter": "GGH-0929 only when the proved route is narrower than original H^s_sigma. Direct safe proof uses identity adapter.",
+    "status": "OPEN"
+  },
+  "instance_record_template": {
+    "context_id": null,
+    "datum_or_quantified_subclass": null,
+    "norm_id": null,
+    "route": null,
+    "observable_id": null,
+    "provider_statement": null,
+    "provider_derivation_ref": null,
+    "receiver_statement_ref": null,
+    "native_adapter_ref": null,
+    "explicit_CX": [],
+    "mathematical_status": "NOT_ASSESSED",
+    "native_evidence": []
+  },
+  "root_acceptance": {
+    "owner": "GGH-0980",
+    "condition": "Original all-dimensional, both-domain, all-nu, all-finite-horizon, all-s, all-datum unique native graph hit, with no undischarged research provider.",
+    "verified_status": "OPEN"
+  },
+  "certification": {
+    "owner": "GGH-1000",
+    "status": "UNESTABLISHED",
+    "separate_from_mathematical_proof": true
+  }
+}

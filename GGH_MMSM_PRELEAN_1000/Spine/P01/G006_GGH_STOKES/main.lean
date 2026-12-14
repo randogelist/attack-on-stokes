@@ -1,0 +1,13 @@
+-- G006 GGH_STOKES: comment-only group navigation.
+-- Role COMMON; inputs G002, G005; output Physical Stokes multiplier lambda and level-shift map with maximal domain; real spectral positivity.; guard Check the physical frequency convention, lambda=(2*pi)^2|k|^2 on unit torus; handle low frequencies inhomogeneously.; notes none.
+-- GGH-0051: GGH_0051.lean — Define A=-P_sigma Delta on the dense solenoidal H^{s+2} domain in H^s_sigma.
+-- GGH-0052: GGH_0052.lean — Prove that A acts as the nonnegative scalar |k|^2 on periodic solenoidal modes.
+-- GGH-0053: GGH_0053.lean — Prove the analogous multiplication-operator description on Euclidean frequencies.
+-- GGH-0054: GGH_0054.lean — Establish symmetry by the Fourier inner-product identity.
+-- GGH-0055: GGH_0055.lean — Identify the maximal domain of the self-adjoint multiplication operator.
+-- GGH-0056: GGH_0056.lean — Verify equality with the distributional Laplacian on that domain.
+-- GGH-0057: GGH_0057.lean — Prove nonnegativity and the quadratic energy identity for A.
+-- GGH-0058: GGH_0058.lean — Relate the powers of I+A to the inhomogeneous Sobolev norms.
+-- GGH-0059: GGH_0059.lean — Establish the bounded map A:H^{s+1}_sigma -> H^{s-1}_sigma.
+-- GGH-0060: GGH_0060.lean — Record the exact domain and self-adjointness assumptions for later heat and resolvent constructions.
+-- Review all matching donor contracts. No actual imports or proof.

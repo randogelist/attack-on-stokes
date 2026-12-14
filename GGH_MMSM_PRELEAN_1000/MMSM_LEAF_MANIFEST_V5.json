@@ -1,0 +1,1849 @@
+{
+  "schema": "mmsm-leaf-manifest-v5",
+  "classification": "COMMENT_ONLY_UNVERIFIED",
+  "source_snapshot": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+  "original_ggH_milestone_count": 1000,
+  "leaf_count": 36,
+  "lane_count": 8,
+  "subcontracts_are_not_milestones": true,
+  "root": "MM35",
+  "records": [
+    {
+      "id": "MM01",
+      "title": "Quantifier and cell lock",
+      "lane": "CellLaw",
+      "path": "Spine/MMSM/CellLaw/MM01_CellQuantifiers.lean",
+      "role": "FOUNDATION",
+      "retained_status": "PLANNED_CONTRACT",
+      "retained_output": "i=(d,Ω), d≥2, Ω=T^d or R^d; ν>0; h=m+1; fixed D_i and μ_i.",
+      "owner_ids": [
+        "GGH-0001",
+        "GGH-0006",
+        "GGH-0010",
+        "GGH-0971",
+        "GGH-0978"
+      ],
+      "owner_paths": [
+        "Spine/P01/G001_GGH_CONTEXT/GGH_0001.lean",
+        "Spine/P01/G001_GGH_CONTEXT/GGH_0006.lean",
+        "Spine/P01/G001_GGH_CONTEXT/GGH_0010.lean",
+        "Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0971.lean",
+        "Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0978.lean"
+      ],
+      "original_v4_planning_references": [],
+      "proof_gate": {
+        "all_of": [],
+        "any_of": null
+      },
+      "donor_keys": [
+        "MMSM-GOAL",
+        "MMSM-COMMON"
+      ],
+      "acceptance_test": "A typed-in-prose family table gives every object, its parameter dependence and quantifier order, matching PROJECT_GOAL.txt and Case/RealViscosity/Model. No proof of probability-one coverage is inferred.",
+      "construction_steps": [
+        "Freeze i=(d,Omega), d a finite natural number with 2<=d; Omega is the registered torus or Euclidean domain. Distinguish i from the cell (i,nu).",
+        "Index the measured carrier D_i and law mu_i by i alone. Quantify positive nu only after the law. Freeze model M_{i,nu} with actual global witness type, trace, and physical regular set.",
+        "Name h=m+1 (physical time), sigma (certificate time), n (Galerkin resolution), k or j (certificate budget/index), and s (safe Sobolev regularity). Do not interchange these axes."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM02",
+      "title": "Measured native data carrier",
+      "lane": "CellLaw",
+      "path": "Spine/MMSM/CellLaw/MM02_MeasuredCarrier.lean",
+      "role": "NATIVE_CONSTRUCTION",
+      "retained_status": "PLANNED_CONTRACT",
+      "retained_output": "D_{d,T}=C∞_{σ,0}(T^d), D_{d,R}=Schwartz_σ(R^d); continuous embeddings j_s into actual H^s_σ.",
+      "owner_ids": [
+        "GGH-0011",
+        "GGH-0012",
+        "GGH-0018",
+        "GGH-0019",
+        "GGH-0020",
+        "GGH-0182",
+        "GGH-0929"
+      ],
+      "owner_paths": [
+        "Spine/P01/G002_GGH_DATA/GGH_0011.lean",
+        "Spine/P01/G002_GGH_DATA/GGH_0012.lean",
+        "Spine/P01/G002_GGH_DATA/GGH_0018.lean",
+        "Spine/P01/G002_GGH_DATA/GGH_0019.lean",
+        "Spine/P01/G002_GGH_DATA/GGH_0020.lean",
+        "Spine/P02/G019_GGH_SMOOTH_CORE/GGH_0182.lean",
+        "Spine/P09/G093_GGH_ALL_DATA_ADMISSION/GGH_0929.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM01"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM01"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "MEASURED-CORE",
+        "GGH-ROOT"
+      ],
+      "acceptance_test": "Actual carrier, topology, Borel structure and continuous Sobolev embeddings specified for every i; Euclidean solution need not be Schwartz at later times.",
+      "construction_steps": [
+        "Use the actual real divergence-free C-infinity mean-zero torus carrier or real divergence-free Schwartz initial-data carrier on R^d; check divergence and mean are continuous linear constraints.",
+        "Construct complete separable Frechet topology and Borel measurable space from a countable seminorm family. Prove the closed-subspace and second-countability claims in that topology.",
+        "Construct each continuous injection into the safe H^s_sigma graph-data carrier; on R^d use polynomially weighted seminorm estimates for L2 integrability. Record the initial-data/trajectory distinction.",
+        "Prove the measured-to-native maps preserve exactly the data and sigma-algebra needed for pullback events. A density statement in H^s does not prove a Frechet density statement."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM03",
+      "title": "Constructible Gaussian candidate",
+      "lane": "CellLaw",
+      "path": "Spine/MMSM/CellLaw/MM03_GaussianLaw.lean",
+      "role": "LAW_PROVIDER",
+      "retained_status": "CONDITIONAL_PAPER_CONSTRUCTION_NATIVE_REALIZATION_OPEN",
+      "retained_output": "One candidate centered full-support Borel Gaussian law on each separable complete real Fréchet D_i.",
+      "owner_ids": [
+        "GGH-0181",
+        "GGH-0182",
+        "GGH-0185",
+        "GGH-0190"
+      ],
+      "owner_paths": [
+        "Spine/P02/G019_GGH_SMOOTH_CORE/GGH_0181.lean",
+        "Spine/P02/G019_GGH_SMOOTH_CORE/GGH_0182.lean",
+        "Spine/P02/G019_GGH_SMOOTH_CORE/GGH_0185.lean",
+        "Spine/P02/G019_GGH_SMOOTH_CORE/GGH_0190.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM02"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM02"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "MEASURED-CORE",
+        "MMSM-GOAL"
+      ],
+      "acceptance_test": "One actual probability measure on the specified D_i, centered Gaussian under all continuous real linear functionals, full support in the specified topology; prove compatibility with any frozen sampler, not just existence of a different convenient law.",
+      "construction_steps": [
+        "If a sampler is already prescribed, reconstruct its law and prove its properties; use the following series construction only if law choice is authorized by the existing goal.",
+        "Choose a countable dense sequence (v_j) in D_i and increasing seminorms p_k. Choose positive c_j with c_j(1+max_{k<=j} p_k(v_j))<=2^{-j}. Under an independent standard real Gaussian product law, E sum_j |Z_j|c_j p_k(v_j)<infinity for each k.",
+        "Use Tonelli and countable conull intersection for absolute convergence in every seminorm. Completeness gives a D_i-valued limit; define a measurable version on the convergence event, with a fixed zero on its complement.",
+        "For each continuous real linear functional ell, sum_j c_j^2 ell(v_j)^2<infinity; characteristic functions of the finite sums and their limit yield centered Gaussian law. Push forward the product probability.",
+        "For any nonempty open neighborhood, approximate its center by a finite linear combination from the dense sequence. Extend the finite head with zero target coefficients as needed; a finite Gaussian box has positive probability. Choose its cutoff so the independent tail is small with positive probability via a finite seminorm expectation bound."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM04",
+      "title": "Fixed-law transport discipline",
+      "lane": "CellLaw",
+      "path": "Spine/MMSM/CellLaw/MM04_FixedLawTransport.lean",
+      "role": "LAW_INTERFACE",
+      "retained_status": "PLANNED_CONTRACT",
+      "retained_output": "One probability measure with all events on the same D_i; retain sampler identity for each provider.",
+      "owner_ids": [
+        "GGH-0016",
+        "GGH-0019",
+        "GGH-0036",
+        "GGH-0966",
+        "GGH-0970"
+      ],
+      "owner_paths": [
+        "Spine/P01/G002_GGH_DATA/GGH_0016.lean",
+        "Spine/P01/G002_GGH_DATA/GGH_0019.lean",
+        "Spine/P01/G004_GGH_ZERO_MODE/GGH_0036.lean",
+        "Spine/P09/G097_GGH_ALL_VISCOSITIES/GGH_0966.lean",
+        "Spine/P09/G097_GGH_ALL_VISCOSITIES/GGH_0970.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM03"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM01",
+          "MM02",
+          "MM03"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "MMSM-GOAL",
+        "T3-PLAN"
+      ],
+      "acceptance_test": "A single law identity and explicit transport or direct-law argument exists for every claimed provider. No simultaneous conull claim across all positive real nu.",
+      "construction_steps": [
+        "Bind all route instances to the same law identity mu_i, actual measurable carrier, and probability-space completion convention. Record pushforward formula for each native measurable embedding.",
+        "Keep thresholds and deterministic estimates allowed to depend on i,nu,h,tolerance, but never change mu_i when those parameters vary.",
+        "For viscosity scaling or other transport, prove the measure relation needed for the particular conclusion (e.g. appropriate absolute continuity), or prove the estimate directly under mu_i for each nu.",
+        "Before using a law-specific historical T3 estimate, match the exact sampler, normalization, carrier and observable. Full support does not prove equality or equivalence of laws."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM05",
+      "title": "Native Stokes–PDE calibration",
+      "lane": "NativeSelection",
+      "path": "Spine/MMSM/NativeSelection/MM05_NativeGraphSoundness.lean",
+      "role": "NATIVE_CONSTRUCTION",
+      "retained_status": "PLANNED_CONTRACT",
+      "retained_output": "Actual finite-window graph, exact trace and ordinary unforced PDE soundness on measured data.",
+      "owner_ids": [
+        "GGH-0100",
+        "GGH-0170",
+        "GGH-0180",
+        "GGH-0200",
+        "GGH-0230",
+        "GGH-0330"
+      ],
+      "owner_paths": [
+        "Spine/P01/G010_GGH_NATIVE_GRAPH/GGH_0100.lean",
+        "Spine/P02/G017_GGH_STOKES_INVERSE/GGH_0170.lean",
+        "Spine/P02/G018_GGH_GRAPH_ISOMETRY/GGH_0180.lean",
+        "Spine/P02/G020_GGH_HILBERT_COMPLETE/GGH_0200.lean",
+        "Spine/P03/G023_GGH_QUADRATIC_GRAPH/GGH_0230.lean",
+        "Spine/P03/G033_GGH_GRAPH_SOUNDNESS/GGH_0330.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM02"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM02"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "GGH-ROOT",
+        "MMSM-COMMON"
+      ],
+      "acceptance_test": "For actual measured datum a and a hit at horizon h, prove ordinary native solution through h with its own trace, and the reverse completeness for an already regular solution when used.",
+      "construction_steps": [
+        "Instantiate S_T u=(tr_0 u,u_t+nu A u) as an actual Stokes-coordinate isometry onto datum/forcing space; prove equivalence with the native trajectory graph space.",
+        "Calibrate the normalized residual F(u)-Ea=S_T^{-1}(N_nu(u)-(a,0)); the same Hilbert norm must be used for derivative, adjoint, inverse, packet and flow.",
+        "Identify a zero residual with the actual ordinary projected NSE and exact strong initial trace. Establish solenoidality, correct pressure reconstruction/gauge and local physical uniqueness at the chosen regularity.",
+        "Use the safe graph route directly when possible; only invoke critical-space donors after their explicit calibration. Match all-dimensional/whole-space assumptions separately."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM06",
+      "title": "Finite survival and openness",
+      "lane": "NativeSelection",
+      "path": "Spine/MMSM/NativeSelection/MM06_FiniteSurvivalEvent.lean",
+      "role": "NATIVE_MEASURABILITY",
+      "retained_status": "PLANNED_CONTRACT",
+      "retained_output": "D_{i,ν,h}={a∈D_i: τ(a)>h}=exact finite-window native admission, Borel under calibrated topology.",
+      "owner_ids": [
+        "GGH-0310",
+        "GGH-0320",
+        "GGH-0344",
+        "GGH-0345",
+        "GGH-0346",
+        "GGH-0360"
+      ],
+      "owner_paths": [
+        "Spine/P03/G031_GGH_LOCAL_ADMISSION/GGH_0310.lean",
+        "Spine/P03/G032_GGH_UNIQUENESS/GGH_0320.lean",
+        "Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0344.lean",
+        "Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0345.lean",
+        "Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0346.lean",
+        "Spine/P03/G036_GGH_ADMISSION_OPEN/GGH_0360.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM05"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM05"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "GGH-ROOT",
+        "MEASURED-CORE"
+      ],
+      "acceptance_test": "D_h is the actual strict-survival event, Borel and antitone in h, with both directions of native identification. A graph restricted only to the open interval [0,h) is insufficient.",
+      "construction_steps": [
+        "Construct maximal lifetime tau(a) in the actual strong solution class from local existence, uniqueness and continuation; use a fixed physical horizon h=m+1.",
+        "Prove graph admission iff tau(a)>h, including local continuation from the terminal H^s trace and restriction of an already-existing native solution. Treat tau=h as failure at h.",
+        "Use native continuous dependence/finite-horizon openness in H^s, then pull back along MM02 into D_i; obtain a Borel survival event D_h.",
+        "Prove D_{h2} subset D_{h1} if h1<=h2. Keep the global regular set as countable intersection, without asserting global openness."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM07",
+      "title": "Selected witness and readout",
+      "lane": "NativeSelection",
+      "path": "Spine/MMSM/NativeSelection/MM07_SelectedWitnessModel.lean",
+      "role": "NATIVE_SELECTION",
+      "retained_status": "PLANNED_CONTRACT",
+      "retained_output": "W_h selected, A_h=image(trace_h); W∞ selected, A∞=image(trace∞)⊆Reg∞.",
+      "owner_ids": [
+        "GGH-0350",
+        "GGH-0370",
+        "GGH-0380",
+        "GGH-0390",
+        "GGH-0400",
+        "GGH-0946",
+        "GGH-0950"
+      ],
+      "owner_paths": [
+        "Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0350.lean",
+        "Spine/P07/G037_GGH_READOUT_QUOTIENT/GGH_0370.lean",
+        "Spine/P07/G038_GGH_READOUT_INJECTIVE/GGH_0380.lean",
+        "Spine/P07/G039_GGH_REPRESENTATION_SURJECTIVE/GGH_0390.lean",
+        "Spine/P07/G040_GGH_REPRESENTATION_IDENTITY/GGH_0400.lean",
+        "Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0946.lean",
+        "Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0950.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM05",
+        "MM06"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM05",
+          "MM06"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "MMSM-COMMON",
+        "SM-ATLAS"
+      ],
+      "acceptance_test": "One specified Model on D_i with genuine exact trace and ordinary regular set, no definitional trick that silently asserts mass one or changes the prescribed selection.",
+      "construction_steps": [
+        "Freeze the selected finite-window witness types W_h and selected global witness type W_infty, their selection predicates, and exact trace maps before invoking a coverage proof.",
+        "Define A_h=range(trace_h), A_infty=range(trace_infty); retain separate physical sets D_h and R_infty.",
+        "Prove every selected witness has the intended physical carrier and exact datum. For arbitrary selection, record its closure obligations under horizon shortening and global realization separately.",
+        "If the existing goal permits selecting the entire sound compatible global family, make that choice explicitly before use. If the witness model is already prescribed, do not replace it; prove its actual lift properties."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM08",
+      "title": "Selected image measurability",
+      "lane": "NativeSelection",
+      "path": "Spine/MMSM/NativeSelection/MM08_SelectedImageMeasurable.lean",
+      "role": "MEASURABILITY_PROVIDER",
+      "retained_status": "PLANNED_CONTRACT",
+      "retained_output": "MeasurableSet A∞ (actual Borel or declared measurable structure), plus measurable A_h when used.",
+      "owner_ids": [
+        "GGH-0351",
+        "GGH-0360",
+        "GGH-0389",
+        "GGH-0400",
+        "GGH-0940",
+        "GGH-0960"
+      ],
+      "owner_paths": [
+        "Spine/P03/G036_GGH_ADMISSION_OPEN/GGH_0351.lean",
+        "Spine/P03/G036_GGH_ADMISSION_OPEN/GGH_0360.lean",
+        "Spine/P07/G039_GGH_REPRESENTATION_SURJECTIVE/GGH_0389.lean",
+        "Spine/P07/G040_GGH_REPRESENTATION_IDENTITY/GGH_0400.lean",
+        "Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0940.lean",
+        "Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM06",
+        "MM07"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM06",
+          "MM07"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "MMSM-COMMON",
+        "MMSM-WINDOW"
+      ],
+      "acceptance_test": "MeasurableSet M.admitted in the same measurable space consumed by NativeSpine/FrontierAt. If the proof uses realization or null gap, identify the already established independent lemma; no circular coverage argument.",
+      "construction_steps": [
+        "Choose the exact measurable-space convention (Borel or declared completion) used by FrontierAt. Range of a measurable trace map alone is not generally Borel.",
+        "Prove A_infty Borel by exact identified image, for example equality with the countable intersection of measurable selected windows once both realization directions are proved.",
+        "Alternatively supply an appropriate Borel-image theorem on the actual carriers, or an exact measurable null-sandwich proof in the declared complete measure space. Do not invoke the final MMSM conclusion to get the premise.",
+        "If the selected model is exhaustive on regular data, use the proved equality A_infty=R_infty and native Borel regularity. Measurability of each used A_h or finite section is its own requirement."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM09",
+      "title": "Cofinal native gluing",
+      "lane": "NativeSelection",
+      "path": "Spine/MMSM/NativeSelection/MM09_CofinalNativeGluing.lean",
+      "role": "NATIVE_CONSTRUCTION",
+      "retained_status": "PLANNED_CONTRACT",
+      "retained_output": "Reg∞=intersection_h D_h; exact compatible velocity paths glue for same datum.",
+      "owner_ids": [
+        "GGH-0941",
+        "GGH-0947",
+        "GGH-0948",
+        "GGH-0949",
+        "GGH-0950",
+        "GGH-0951",
+        "GGH-0958",
+        "GGH-0960"
+      ],
+      "owner_paths": [
+        "Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0941.lean",
+        "Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0947.lean",
+        "Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0948.lean",
+        "Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0949.lean",
+        "Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0950.lean",
+        "Spine/P09/G096_GGH_GLOBALIZATION/GGH_0951.lean",
+        "Spine/P09/G096_GGH_GLOBALIZATION/GGH_0958.lean",
+        "Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM06",
+        "MM07"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM06",
+          "MM07"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "MMSM-WINDOW",
+        "SM-ATLAS"
+      ],
+      "acceptance_test": "A Borel physical global regularity set with a same-datum native gluing theorem, not merely arbitrary compatible quotient labels or a global selected witness assertion.",
+      "construction_steps": [
+        "Use integer horizons h=m+1, cofinal in positive physical time, for the same datum a and viscosity. Prove restrictions preserve the graph and trace.",
+        "By native strong uniqueness, solutions on overlapping horizons coincide in the physical velocity class; handle pressure gradients and a chosen compatible gauge if pressure is part of the carrier.",
+        "Construct the half-line trajectory by consistent restrictions and local regularity on every bounded interval. A uniform global-in-time norm is not required.",
+        "Identify R_infty=intersection_m D_{m+1}; distinguish this physical gluing from the selected realization property in MM21/MM30."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM10",
+      "title": "NativeSpine instance",
+      "lane": "NativeSelection",
+      "path": "Spine/MMSM/NativeSelection/MM10_NativeSpineInstance.lean",
+      "role": "CONDITIONAL_RECEIVER",
+      "retained_status": "PLANNED_CONTRACT",
+      "retained_output": "NativeSpine(M_{i,ν}) and A∞⊆Reg∞, actual m4/m3/m1m2 propositions and evidence.",
+      "owner_ids": [
+        "GGH-0393",
+        "GGH-0400",
+        "GGH-0950",
+        "GGH-0960"
+      ],
+      "owner_paths": [
+        "Spine/P07/G040_GGH_REPRESENTATION_IDENTITY/GGH_0393.lean",
+        "Spine/P07/G040_GGH_REPRESENTATION_IDENTITY/GGH_0400.lean",
+        "Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0950.lean",
+        "Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM07",
+        "MM09"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM05",
+          "MM07",
+          "MM09"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "MMSM-COMMON",
+        "MMSM-WINDOW"
+      ],
+      "acceptance_test": "NativeSpine of the actual model and the subset A_infty⊆R_infty; no True placeholders and no automatic measurability or coverage.",
+      "construction_steps": [
+        "Bind m4 to native Stokes-Hilbert realization, m3 to exact ordinary NSE soundness/readout, and m1m2 to the chosen selected representation and exact trace contract.",
+        "Give actual m4Evidence, m4→m3, m3→m1m2, and m3→A_infty⊆R_infty, as required by the inspected NativeSpine signature.",
+        "Use NativeSpine.soundness only after constructing those inputs. Keep the law and selected model identity aligned with MM01/MM04/MM07."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM11",
+      "title": "Measurable certificate family",
+      "lane": "CertificateRecurrence",
+      "path": "Spine/MMSM/CertificateRecurrence/MM11_MeasurableCertificateOrbit.lean",
+      "role": "NATIVE_CONSTRUCTION",
+      "retained_status": "PLANNED_CONTRACT",
+      "retained_output": "For fixed i,ν,h,s, a↦U_a(σ) constructed globally and jointly continuous or sufficiently measurable for integer σ.",
+      "owner_ids": [
+        "GGH-0711",
+        "GGH-0720",
+        "GGH-0730",
+        "GGH-0740",
+        "GGH-0759",
+        "GGH-0760",
+        "GGH-0770"
+      ],
+      "owner_paths": [
+        "Spine/P04/G072_GGH_CANONICAL_SEED/GGH_0711.lean",
+        "Spine/P04/G072_GGH_CANONICAL_SEED/GGH_0720.lean",
+        "Spine/P04/G073_GGH_NORMAL_FLOW/GGH_0730.lean",
+        "Spine/P04/G074_GGH_VECTORFIELD_REGULARITY/GGH_0740.lean",
+        "Spine/P04/G076_GGH_GLOBAL_CERTIFICATE_FLOW/GGH_0759.lean",
+        "Spine/P04/G076_GGH_GLOBAL_CERTIFICATE_FLOW/GGH_0760.lean",
+        "Spine/P04/G077_GGH_RESIDUAL_DISSIPATION/GGH_0770.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM05"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM05"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "GGH-REC",
+        "GGH-ROOT"
+      ],
+      "acceptance_test": "For every fixed i,nu,h,s, a genuinely constructed global certificate-time family with measurable integer evaluations and valid normal-flow identities. No uniform-in-sigma data Lipschitz claim.",
+      "construction_steps": [
+        "Fix the native graph and heat seed Ea for each a. Solve the canonical normalized normal-flow ODE using locally Lipschitz vector field and the bounded-speed finite-time extension argument.",
+        "Prove dependence on a and sigma over finite certificate intervals from the locally controlled parameter-dependent ODE; patch local neighborhoods along an individual finite orbit. Use the same Hilbert norm throughout.",
+        "For each integer n prove a↦U_a(n) measurable and hence C_n(a)=||U_a(n)|| measurable. Define the residual, normal mass and weighted quotient using actual same-context objects.",
+        "Handle the zero datum via the stationary zero orbit; this is not physical global existence for arbitrary data."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM12",
+      "title": "Fixed-law certificate recurrence provider",
+      "lane": "CertificateRecurrence",
+      "path": "Spine/MMSM/CertificateRecurrence/MM12_CertificatePrefixTightness.lean",
+      "role": "OPEN_ANALYTICAL_PROVIDER",
+      "retained_status": "OPEN_PROVIDER_CERTIFICATE_TIGHTNESS",
+      "retained_output": "For each i,ν,h, ε>0, ∃M finite such that arbitrarily late n: μ_i{a:||U_a(n)||_X>M}<ε.",
+      "owner_ids": [
+        "GGH-0810",
+        "GGH-0824",
+        "GGH-0829",
+        "GGH-0833",
+        "GGH-0839",
+        "GGH-0848"
+      ],
+      "owner_paths": [
+        "Spine/P04/G081_GGH_RESIDUAL_CONTROL/GGH_0810.lean",
+        "Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0824.lean",
+        "Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0829.lean",
+        "Spine/P06/G084_GGH_UNIFORM_RESPONSE/GGH_0833.lean",
+        "Spine/P06/G084_GGH_UNIFORM_RESPONSE/GGH_0839.lean",
+        "Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0848.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM11"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM04",
+          "MM11"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "GGH-REC",
+        "MMSM-PREFIX"
+      ],
+      "acceptance_test": "An actual proof of fixed-law cofinal tightness under the prescribed law for the required context/horizon. Bounded speed, bounded residual, or compact high-mass initial-data sets alone do not prove it.",
+      "construction_steps": [
+        "For fixed i,nu,h, define C_n=||U_a(n)|| in the actual graph space; restrict all probability reasoning to the same mu_i.",
+        "Given epsilon>0, seek one finite M such that arbitrarily late n have mu_i{C_n>M}<epsilon. M cannot grow with n. Record the exact threshold and cutoff order.",
+        "Investigate an independent estimate from off-shell energy, weighted numerator, high-mass bands or capped observable. Bound any bad-set probability from a proven inequality, not from already-assumed recurrence.",
+        "If using CappedBurstPremise generically, instantiate it for these certificate norms, not Galerkin budgets; the capped-mean estimate must be separately proved."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM13",
+      "title": "Tightness to conull recurrence",
+      "lane": "CertificateRecurrence",
+      "path": "Spine/MMSM/CertificateRecurrence/MM13_TightnessToRecurrence.lean",
+      "role": "CONDITIONAL_RECEIVER",
+      "retained_status": "CONDITIONAL_PAPER_RECEIVER",
+      "retained_output": "μ_i{liminf_n ||U_a(n)||_X=∞}=0.",
+      "owner_ids": [
+        "GGH-0757",
+        "GGH-0770",
+        "GGH-0788",
+        "GGH-0799",
+        "GGH-0848"
+      ],
+      "owner_paths": [
+        "Spine/P04/G076_GGH_GLOBAL_CERTIFICATE_FLOW/GGH_0757.lean",
+        "Spine/P04/G077_GGH_RESIDUAL_DISSIPATION/GGH_0770.lean",
+        "Spine/P04/G079_GGH_FINITE_LENGTH/GGH_0788.lean",
+        "Spine/P04/G080_GGH_CONDITIONAL_TARGET_HIT/GGH_0799.lean",
+        "Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0848.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM11",
+        "MM12"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM11"
+        ],
+        "any_of": [
+          {
+            "ids": [
+              "MM12"
+            ],
+            "condition": "fixed-law certificate prefix tightness"
+          },
+          {
+            "ids": [
+              "MM15"
+            ],
+            "condition": "proved weighted nonescape receiver yields the same conull recurrence"
+          },
+          {
+            "ids": [],
+            "condition": "independent measurable conull bounded-recurrence proof"
+          }
+        ]
+      },
+      "donor_keys": [
+        "GGH-REC",
+        "MMSM-PREFIX"
+      ],
+      "acceptance_test": "A measurable conull recurrence event and actual pointwise bounded cofinal visits on that event. This receiver is conditional on a supplied probability estimate or equivalent direct recurrence proof.",
+      "construction_steps": [
+        "For measurable C_n define E={liminf_n C_n=infinity}. For every finite M, E subset union_N intersection_{n>=N}{C_n>M}. Establish its measurability using countable events.",
+        "Fatou for the indicators gives mu(E)<=liminf_n mu{C_n>M}. Apply MM12 with each positive tolerance to force mu(E)=0. No monotonicity of C_n is required.",
+        "For each a outside E, choose a finite bound and unbounded sequence of integer visits. This is pathwise bounded recurrence, not a global bound uniform over data.",
+        "If instead using the exact prefix-tightness receiver with K=sup C_n, separately establish K=infinity implies C_n→infinity using the V3 trapping result; do not assume that escape law merely from the definition of sup."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM14",
+      "title": "Conull GGH finite-window admission",
+      "lane": "CertificateRecurrence",
+      "path": "Spine/MMSM/CertificateRecurrence/MM14_RecurrenceToNativeAdmission.lean",
+      "role": "CONDITIONAL_RECEIVER",
+      "retained_status": "CONDITIONAL_PAPER_RECEIVER",
+      "retained_output": "μ_i D_{i,ν,h}=1 from conull recurrence and full native V3 receiver.",
+      "owner_ids": [
+        "GGH-0786",
+        "GGH-0790",
+        "GGH-0799",
+        "GGH-0800",
+        "GGH-0848",
+        "GGH-0904"
+      ],
+      "owner_paths": [
+        "Spine/P04/G079_GGH_FINITE_LENGTH/GGH_0786.lean",
+        "Spine/P04/G079_GGH_FINITE_LENGTH/GGH_0790.lean",
+        "Spine/P04/G080_GGH_CONDITIONAL_TARGET_HIT/GGH_0799.lean",
+        "Spine/P04/G080_GGH_CONDITIONAL_TARGET_HIT/GGH_0800.lean",
+        "Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0848.lean",
+        "Spine/P09/G091_GGH_COVERAGE/GGH_0904.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM05",
+        "MM13"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM05",
+          "MM06",
+          "MM11",
+          "MM13"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "GGH-REC",
+        "GGH-ROOT"
+      ],
+      "acceptance_test": "For the same cell/horizon, the measurable conull recurrence event is contained in D_h, hence mu_i(D_h)=1. No universal GGH floor or a.s. claim about other models follows.",
+      "construction_steps": [
+        "For a recurrent datum choose visits sigma_j→infinity in a fixed bounded layer; bounded speed ensures a short fixed-length interval after each visit lies in a slightly larger layer. Pass to disjoint intervals.",
+        "On that layer use uniform inverse norm bound from native causal-cell response to obtain a positive coercivity constant. Residual squared is nonincreasing and its total dissipation finite; if residual limit>0 the infinitely many intervals contradict finite dissipation.",
+        "Use exact quadratic midpoint identity F(x)-F(y)=L_{(x+y)/2}(x-y), with inverse bound on the same bounded layer, to make the visited states Cauchy as residual→0.",
+        "Completeness and continuity yield one exact graph hit at datum a; MM05–MM06 give physical finite-horizon admission. Use local trapping only if the original stronger deterministic GGH-0848 floor is additionally sought."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM15",
+      "title": "Alternative weighted certificate provider",
+      "lane": "CertificateRecurrence",
+      "path": "Spine/MMSM/CertificateRecurrence/MM15_WeightedCertificateNonescape.lean",
+      "role": "OPEN_ANALYTICAL_PROVIDER",
+      "retained_status": "OPEN_PROVIDER_WEIGHTED_RECURRENCE",
+      "retained_output": "Conull positive limsup q_cert(n) (nonzero data), or fixed-law cofinal lower-tail control.",
+      "owner_ids": [
+        "GGH-0824",
+        "GGH-0829",
+        "GGH-0860",
+        "GGH-0848"
+      ],
+      "owner_paths": [
+        "Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0824.lean",
+        "Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0829.lean",
+        "Spine/P05/G086_GGH_EHRENFEST_OBSERVABLE/GGH_0860.lean",
+        "Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0848.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM11"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM04",
+          "MM11"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "GGH-REC",
+        "GGH-RADIAL"
+      ],
+      "acceptance_test": "Actual conull nonescape proof, including numerator estimate and lower-tail bound or another proof of positive limsup. A bounded numerator or positivity at each finite n alone is insufficient.",
+      "construction_steps": [
+        "Calibrate W_{s,d} as a bounded positive coordinate multiplier on the actual graph Hilbert space; define q_n=⟨U_a(n),WU_a(n)⟩/||U_a(n)||^2 for nonzero U. Give a measurable zero convention, treating a=0 separately.",
+        "Prove per-datum weighted numerator bound uniformly in certificate time using bounded residual, off-shell forcing and native forced energy. This is a separate premise, not automatic for arbitrary abstract graph.",
+        "Seek for every epsilon>0 a delta>0 with arbitrarily late n satisfying mu_i{a≠0:q_n(a)<delta}<epsilon. Fatou on E={a≠0:limsup q_n=0} proves E null.",
+        "Where limsup q_n>0, choose cofinal n with q_n bounded below; numerator upper bound gives bounded ||U_a(n)||. Thus the same conull recurrence event is obtained. Zero datum uses its stationary orbit."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM16",
+      "title": "Conull Osgood route alternative",
+      "lane": "CertificateRecurrence",
+      "path": "Spine/MMSM/CertificateRecurrence/MM16_ConullRadialOsgood.lean",
+      "role": "OPEN_ANALYTICAL_PROVIDER",
+      "retained_status": "OPEN_PROVIDER_AVERAGED_RADIAL_FLUX",
+      "retained_output": "For each measured target a in a conull set, finite independent oriented flux integral up to its first radial endpoint.",
+      "owner_ids": [
+        "GGH-0880",
+        "GGH-0888",
+        "GGH-0889",
+        "GGH-0890",
+        "GGH-0905"
+      ],
+      "owner_paths": [
+        "Spine/P05/G088_GGH_TOWER_OSGOOD/GGH_0880.lean",
+        "Spine/P06/G089_GGH_PRIME_OSGOOD_CONDITION/GGH_0888.lean",
+        "Spine/P06/G089_GGH_PRIME_OSGOOD_CONDITION/GGH_0889.lean",
+        "Spine/P06/G089_GGH_PRIME_OSGOOD_CONDITION/GGH_0890.lean",
+        "Spine/P09/G091_GGH_COVERAGE/GGH_0905.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM05",
+        "MM06"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM04",
+          "MM05",
+          "MM06"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "GGH-RADIAL"
+      ],
+      "acceptance_test": "Conull finite-window native admission through the actual radial route, with independent path-flux bound and all native receiver assumptions. No universal ambient AB63 majorant or Gaussian scaling invariance inferred.",
+      "construction_steps": [
+        "Use the admitted solution chart only on D_h, with native bounded-layer continuation and calibrated q_W>0 detecting norm escape near a nonzero endpoint. Keep critical AB63 and safe-space variant separate.",
+        "For lambda_j=2^{-j} define B_j of targets whose scaled datum lies in the small-data core. The union covers D_i. Prove the initial-component segment predicate measurable in (a,lambda) by compactness of the radial parameter and openness of D_h.",
+        "On admitted initial segments define f_j(a,lambda)=[-Dq_W(lambda a)[lambda a]]_+/phi(q_W(lambda a)); elsewhere set zero, without declaring any off-domain solution. Establish Borel measurability and positive denominator.",
+        "Prove an independent a.s. finite integral of f_j d lambda/lambda up to the first possible exit; a sufficient estimate is finite integral over B_j with respect to the fixed mu_i and the radial measure. Tonelli and countable union transfer it to conull targets.",
+        "Apply the AB64 chain rule and divergent Osgood primitive. The finite oriented flux bounds Theta(q); the numerator estimate bounds the trajectory graph layer, admitting the first endpoint and contradicting failure. Include lambda=1."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM17",
+      "title": "Selected window family",
+      "lane": "WindowCoverage",
+      "path": "Spine/MMSM/WindowCoverage/MM17_SelectedWindowFamily.lean",
+      "role": "NATIVE_SELECTION",
+      "retained_status": "PLANNED_CONTRACT",
+      "retained_output": "For integer horizons m+1, W_m with exact trace and trace-preserving shortening; A_m antitone.",
+      "owner_ids": [
+        "GGH-0348",
+        "GGH-0349",
+        "GGH-0390",
+        "GGH-0934",
+        "GGH-0946",
+        "GGH-0949"
+      ],
+      "owner_paths": [
+        "Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0348.lean",
+        "Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0349.lean",
+        "Spine/P07/G039_GGH_REPRESENTATION_SURJECTIVE/GGH_0390.lean",
+        "Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0934.lean",
+        "Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0946.lean",
+        "Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0949.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM07"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM07"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "MMSM-FINITETRACE",
+        "MMSM-WINDOW"
+      ],
+      "acceptance_test": "Trace-preserving hereditary selected family with antitone images and correct relation to physical windows D_{m+1}.",
+      "construction_steps": [
+        "At each integer horizon construct the actual selected witness type W_m and trace map to the same D_i. Write A_m=range trace_m.",
+        "Provide shortening inside the selected witness class, preserving the original datum. Physical restriction alone does not guarantee selected membership.",
+        "Construct equality-of-readout quotient and canonical shortening where used; prove antitonicity of the selected images. Identify donor Windows.admitted with the exact A_m."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM18",
+      "title": "Finite section model",
+      "lane": "WindowCoverage",
+      "path": "Spine/MMSM/WindowCoverage/MM18_FiniteSectionExhaustion.lean",
+      "role": "CERTIFICATE_CONSTRUCTION",
+      "retained_status": "PLANNED_CONTRACT",
+      "retained_output": "S_{m,k} measurable increasing-in-k subsets exhausting selected A_m.",
+      "owner_ids": [
+        "GGH-0515",
+        "GGH-0540",
+        "GGH-0600",
+        "GGH-0925",
+        "GGH-0938"
+      ],
+      "owner_paths": [
+        "Spine/P08/G052_GGH_SPATIAL_BANDS/GGH_0515.lean",
+        "Spine/P08/G054_GGH_LIBRARY_EXHAUSTION/GGH_0540.lean",
+        "Spine/P08/G060_GGH_PACKET_CERTIFICATE/GGH_0600.lean",
+        "Spine/P09/G093_GGH_ALL_DATA_ADMISSION/GGH_0925.lean",
+        "Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0938.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM17"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM17"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "MMSM-FINITETRACE",
+        "QE-CERT"
+      ],
+      "acceptance_test": "Measurable finite sections, monotonicity and exact exhaustion of the selected window image. Finite tangent libraries alone are not coverage certificates.",
+      "construction_steps": [
+        "Choose an actual finite-cost function on W_m or a countable sound certificate-region library. Every selected finite-window witness used in the exhaustion must have finite cost or be covered by one region.",
+        "Construct measurable S_{m,k} with increasing budget k; prove S_{m,k}⊆A_m and union_k S_{m,k}=A_m. Establish measurability for the real selected trace sets, not just a finite index type.",
+        "Possible paper route: if local exact-readout certificates cover the admitted selected region by open sets in a second-countable topology, extract a countable subcover and enumerate finite prefixes; verify selection soundness and completeness before using this route.",
+        "Match either finiteTraces W c m k or the separately calibrated QE CertificateFamily; do not identify their meanings without proof."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM19",
+      "title": "Full finite-section mass provider",
+      "lane": "WindowCoverage",
+      "path": "Spine/MMSM/WindowCoverage/MM19_FullWindowMass.lean",
+      "role": "OPEN_ANALYTICAL_PROVIDER",
+      "retained_status": "OPEN_PROVIDER_WINDOW_MASS",
+      "retained_output": "For every m, sup_k μ_i S_{m,k}=1.",
+      "owner_ids": [
+        "GGH-0900",
+        "GGH-0909",
+        "GGH-0938",
+        "GGH-0940"
+      ],
+      "owner_paths": [
+        "Spine/P05/G090_GGH_OSGOOD_CLOSURE/GGH_0900.lean",
+        "Spine/P09/G091_GGH_COVERAGE/GGH_0909.lean",
+        "Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0938.lean",
+        "Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0940.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM18",
+        "MM04"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM04",
+          "MM18"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "MMSM-WINDOW"
+      ],
+      "acceptance_test": "For every m the inner sup over k equals one, under the same law. One positive mass window or a numerical coverage rate is not proof.",
+      "construction_steps": [
+        "For fixed m,nu and tolerance epsilon>0, seek a finite budget k with mu_i(S_{m,k})>1-epsilon, where S is the exact family from MM18.",
+        "Use actual fixed-law estimates or an independent conull native-and-selected window coverage theorem plus completeness. Reconnect any historical T3 result only within its exact sampler and horizon.",
+        "Take sup over budgets after proving the finite-tolerance estimate. Do not require one budget for all horizons or exchange inf and sup."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM20",
+      "title": "Window mass exhaustion",
+      "lane": "WindowCoverage",
+      "path": "Spine/MMSM/WindowCoverage/MM20_WindowMassReceiver.lean",
+      "role": "CONDITIONAL_RECEIVER",
+      "retained_status": "CONDITIONAL_RECEIVER",
+      "retained_output": "μ_i(∩_m A_m)=inf_m sup_k μ_i S_{m,k}=1.",
+      "owner_ids": [
+        "GGH-0938",
+        "GGH-0940",
+        "GGH-0950",
+        "GGH-0960"
+      ],
+      "owner_paths": [
+        "Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0938.lean",
+        "Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0940.lean",
+        "Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0950.lean",
+        "Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM17",
+        "MM18",
+        "MM19"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM17",
+          "MM18",
+          "MM19"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "MMSM-WINDOW",
+        "SM-ATLAS"
+      ],
+      "acceptance_test": "The exact inf_m sup_k formula and mass one for the intersection of selected windows, with all measurability and antitone premises.",
+      "construction_steps": [
+        "Use monotone continuity from below on S_{m,k} to derive mu_i(A_m)=sup_k mu_i(S_{m,k}).",
+        "Use finite probability continuity from above on antitone measurable A_m: mu_i(intersection_m A_m)=inf_m mu_i(A_m).",
+        "Combine with MM19 to obtain mass one; match finiteTraces_exhaust and window_mass. Do not infer mass of selected global A_infty without MM21."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM21",
+      "title": "Window-to-global selected gap",
+      "lane": "WindowCoverage",
+      "path": "Spine/MMSM/WindowCoverage/MM21_SelectedGlobalWindowRealization.lean",
+      "role": "OPEN_NATIVE_SELECTION_GATE",
+      "retained_status": "OPEN_NATIVE_SELECTED_WINDOW_REALIZATION",
+      "retained_output": "μ_i((∩_m A_m)\\A∞)=0, or exact Windows.Realizes(M).",
+      "owner_ids": [
+        "GGH-0949",
+        "GGH-0950",
+        "GGH-0951",
+        "GGH-0958",
+        "GGH-0960"
+      ],
+      "owner_paths": [
+        "Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0949.lean",
+        "Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0950.lean",
+        "Spine/P09/G096_GGH_GLOBALIZATION/GGH_0951.lean",
+        "Spine/P09/G096_GGH_GLOBALIZATION/GGH_0958.lean",
+        "Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM07",
+        "MM09",
+        "MM17"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM07",
+          "MM09",
+          "MM17"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "MMSM-WINDOW",
+        "SM-ATLAS"
+      ],
+      "acceptance_test": "Exact Windows.Realizes or null window-to-global selected gap on the actual same model. Do not derive the gap from desired full mass.",
+      "construction_steps": [
+        "Given a datum belonging to every selected window, construct native gluing by MM09; prove the resulting object belongs to the frozen selected global witness type and has the same trace.",
+        "If deriving exact Windows.Realizes, also restrict a selected global witness into every selected window and prove the reverse inclusion. For the coverage receiver only the forward inclusion up to a null gap suffices.",
+        "If realization holds only a.e., specify a measurable or outer-null exceptional set containing (intersection_m A_m) minus A_infty under the fixed mu_i.",
+        "Keep selected family identity fixed; uniqueness of physical paths does not itself imply their selected membership."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM22",
+      "title": "Physical finite-horizon action",
+      "lane": "ActionCoverage",
+      "path": "Spine/MMSM/ActionCoverage/MM22_NativeActionCriterion.lean",
+      "role": "NATIVE_ANALYTICAL_CONSTRUCTION",
+      "retained_status": "PLANNED_CONTRACT",
+      "retained_output": "A_m(a)=ν^{-3}∫_[0,min(h,τ(a))) ||u_a(t)||_{Ḣ^{(d-1)/2}}^4 dt (actual improper integral; h=m+1), with native identification.",
+      "owner_ids": [
+        "GGH-0342",
+        "GGH-0345",
+        "GGH-0346",
+        "GGH-0825",
+        "GGH-0828",
+        "GGH-0929",
+        "GGH-0938"
+      ],
+      "owner_paths": [
+        "Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0342.lean",
+        "Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0345.lean",
+        "Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0346.lean",
+        "Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0825.lean",
+        "Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0828.lean",
+        "Spine/P09/G093_GGH_ALL_DATA_ADMISSION/GGH_0929.lean",
+        "Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0938.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM05",
+        "MM06"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM05",
+          "MM06"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "QE-CONT",
+        "QE-CORE"
+      ],
+      "acceptance_test": "Full A_m<infinity iff tau>h for the QE branch, or explicitly scoped failure calibration for the direct cutoff branch. No proof of uniform a.s. action finiteness inferred.",
+      "construction_steps": [
+        "At each h=m+1 define A_m(a)=nu^{-3} integral up to min(h,tau(a)) of ||u_a(t)||_{dot H^{(d-1)/2}}^4 using the actual maximal physical solution; treat a finite terminal time as an improper integral.",
+        "Prove action finiteness on a native solution surviving strictly past h. For the converse use an actual continuation estimate (e.g. energy/amplification control or local L^{2d} restart) with all needed finite-energy low-frequency and domain adapters.",
+        "At tau=h or tau<h prove divergence if the criterion is claimed; do not assign infinity by convention. Match ContinuationInputs action_of_survival, amplification_of_action, survival_of_amplification for QE_PDE_ACTION_CONTINUATION.",
+        "For a cutoff-only route, isolate just the needed physical failure-to-cutoff implication; a full QE action identification is an extra obligation only when invoking QE-specific receivers."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM23",
+      "title": "QE action-domain identification",
+      "lane": "ActionCoverage",
+      "path": "Spine/MMSM/ActionCoverage/MM23_QERegularityDomain.lean",
+      "role": "CONDITIONAL_NATIVE_RECEIVER",
+      "retained_status": "PLANNED_CONTRACT",
+      "retained_output": "Q={a:∀m,A_m(a)<∞}=Reg∞, each finite event measurable.",
+      "owner_ids": [
+        "GGH-0345",
+        "GGH-0348",
+        "GGH-0360",
+        "GGH-0938",
+        "GGH-0940"
+      ],
+      "owner_paths": [
+        "Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0345.lean",
+        "Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0348.lean",
+        "Spine/P03/G036_GGH_ADMISSION_OPEN/GGH_0360.lean",
+        "Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0938.lean",
+        "Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0940.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM22"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM22",
+          "MM09"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "QE-CORE",
+        "QE-CONT"
+      ],
+      "acceptance_test": "Exact action-domain identification and measurable action-finiteness events. This contract does not prove zero defect.",
+      "construction_steps": [
+        "For exact QE action identification use the full MM22 criterion, not its weaker cutoff-only variant. Define Q={a:forall m,A_m(a)<infinity}, badSet=Q^c.",
+        "Apply cofinal native lifetime identification to derive Q=R_infty and badSet=union_m{A_m=infinity}.",
+        "Prove measurable finiteRegularity events from strict survival and hence measurable Q and badSet. If later arguments use finite thresholds A_m>M or integrals, supply the additional full action measurability.",
+        "Match QE.Core.regularityDomain_eq_of_criterion and measurable_regularityDomain on the same native D_i."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM24",
+      "title": "Native cutoff profile calibration",
+      "lane": "ActionCoverage",
+      "path": "Spine/MMSM/ActionCoverage/MM24_CanonicalCutoffProfile.lean",
+      "role": "NATIVE_ANALYTICAL_CONSTRUCTION",
+      "retained_status": "PLANNED_CONTRACT",
+      "retained_output": "Measurable B_{m,n}, C_{m,n}, K_m=sup_n B_{m,n}; Reg∞ᶜ⊆⋃_m{K_m=∞}; C≤K, K=∞⇒C_n→∞.",
+      "owner_ids": [
+        "GGH-0823",
+        "GGH-0825",
+        "GGH-0829",
+        "GGH-0938"
+      ],
+      "owner_paths": [
+        "Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0823.lean",
+        "Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0825.lean",
+        "Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0829.lean",
+        "Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0938.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM22",
+        "MM04"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM04",
+          "MM05",
+          "MM06",
+          "MM09"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "MMSM-ACTION",
+        "MMSM-PREFIX",
+        "T3-PLAN"
+      ],
+      "acceptance_test": "Actual measurable profiles, physical failure inclusion, domination and escape at each horizon. Direct coverage_of_cutoffs needs failure inclusion; exact QE identification is not required merely to use that receiver.",
+      "construction_steps": [
+        "Construct actual canonical Galerkin or otherwise calibrated finite approximation family for fixed i,nu,m. Identify initial cutoff, actual ODE/PDE, physical norms and original/projected horizons.",
+        "Define measurable B_{m,n}, C_{m,n} and K_m=sup_n B_{m,n}. Prove R_infty^c⊆union_m{K_m=infinity} via actual physical failure calibration from the applicable MM22 seam; prove full equivalence only if needed.",
+        "Prove C_{m,n}≤K_m and K_m=infinity implies C_{m,n}→infinity. This requires actual native escape control, not just unboundedness of a sequence.",
+        "Use the historical T3 projected QFB horizon formula only for its literal torus 3D source with matched law and cutoff. For other cells construct independent physical adapters; no implicit T^d↔R^d transfer."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM25",
+      "title": "Native prefix tightness provider",
+      "lane": "ActionCoverage",
+      "path": "Spine/MMSM/ActionCoverage/MM25_NativePrefixTightness.lean",
+      "role": "OPEN_ANALYTICAL_PROVIDER",
+      "retained_status": "OPEN_PROVIDER_NATIVE_PREFIX_TIGHTNESS",
+      "retained_output": "∀m,ε>0 ∃M ∃ cofinally n: μ_i{C_{m,n}>M}<ε.",
+      "owner_ids": [
+        "GGH-0829",
+        "GGH-0839",
+        "GGH-0848",
+        "GGH-0909"
+      ],
+      "owner_paths": [
+        "Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0829.lean",
+        "Spine/P06/G084_GGH_UNIFORM_RESPONSE/GGH_0839.lean",
+        "Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0848.lean",
+        "Spine/P09/G091_GGH_COVERAGE/GGH_0909.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM24"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM24"
+        ],
+        "any_of": [
+          {
+            "ids": [],
+            "condition": "independent proof of prefix tightness"
+          },
+          {
+            "ids": [
+              "MM26"
+            ],
+            "condition": "capped-burst receiver supplies prefix tightness"
+          }
+        ]
+      },
+      "donor_keys": [
+        "MMSM-PREFIX",
+        "T3-PLAN"
+      ],
+      "acceptance_test": "For every m, literal PrefixTightness under the fixed native law, with quantifier order retained. Native probability estimate remains open until derived.",
+      "construction_steps": [
+        "Fix m and tolerance epsilon>0; find M in N independent of cutoff n such that arbitrarily late n satisfy mu_i.real{C_{m,n}>M}<epsilon.",
+        "Investigate high-mass initial-energy caps, coarse-to-fine resolution or an actual uniform estimate. For T3 match T3_PREFIX_TIGHTNESS and T3_RESOLUTION_PASS_MASS; other cells require separate proofs.",
+        "For direct use prove the displayed probability estimate; if using MM26, normalize through prefixTightness_of_cappedBurst. Do not infer tightness from finite-cutoff existence or choose M_n after n."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM26",
+      "title": "Capped-burst alternative",
+      "lane": "ActionCoverage",
+      "path": "Spine/MMSM/ActionCoverage/MM26_CappedBurst.lean",
+      "role": "OPEN_ANALYTICAL_PROVIDER",
+      "retained_status": "OPEN_PROVIDER_CAPPED_BURST",
+      "retained_output": "For each tolerance construct band E, x>0, M finite, measurable nonnegative W_n with μ(Eᶜ)≤ε; on E W_n<x⇒C_n≤M; cofinally E[min(W_n,x)]≤εx.",
+      "owner_ids": [
+        "GGH-0826",
+        "GGH-0829",
+        "GGH-0839",
+        "GGH-0848"
+      ],
+      "owner_paths": [
+        "Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0826.lean",
+        "Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0829.lean",
+        "Spine/P06/G084_GGH_UNIFORM_RESPONSE/GGH_0839.lean",
+        "Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0848.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM24"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM24"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "MMSM-CAPPED"
+      ],
+      "acceptance_test": "An inhabited literal capped-burst packet with one band, threshold and cap estimate for each tolerance; output native prefix tightness after the receiver. No invented analytical input.",
+      "construction_steps": [
+        "Given target epsilon, choose tolerance e=epsilon/3, a high-mass band E with mu_i.real(E^c)≤e, threshold x>0 and finite M, and a measurable nonnegative W_n.",
+        "Prove for every n and a in E that W_n(a)<x implies C_{m,n}(a)≤M. Show W_n comes from the actual physical profile and selected band, with no hidden desired tail bound.",
+        "Prove the independent cofinal estimate integral min(W_n,x) d mu_i≤e*x. Integrability of the cap is elementary but its small mean is not.",
+        "Use x 1_{W_n≥x}≤min(W_n,x) and the band complement to obtain mu_i.real{C_n>M}≤2e<epsilon at arbitrarily late n; match the inspected CappedBurstPremise and receiver."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM27",
+      "title": "Cutoff tightness receiver",
+      "lane": "ActionCoverage",
+      "path": "Spine/MMSM/ActionCoverage/MM27_CutoffTightnessReceiver.lean",
+      "role": "CONDITIONAL_RECEIVER",
+      "retained_status": "CONDITIONAL_RECEIVER",
+      "retained_output": "μ_i{K_m=∞}=0 for each m, hence μ_i(Reg∞ᶜ)=0.",
+      "owner_ids": [
+        "GGH-0899",
+        "GGH-0909",
+        "GGH-0938",
+        "GGH-0940"
+      ],
+      "owner_paths": [
+        "Spine/P05/G090_GGH_OSGOOD_CLOSURE/GGH_0899.lean",
+        "Spine/P09/G091_GGH_COVERAGE/GGH_0909.lean",
+        "Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0938.lean",
+        "Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0940.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM24",
+        "MM25"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM24",
+          "MM25"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "MMSM-PREFIX",
+        "MMSM-ACTION"
+      ],
+      "acceptance_test": "Null infinite physical budget at every horizon and physical full mass, with a recorded native failure calibration and tightness proof. No conflation with certificate-time norms.",
+      "construction_steps": [
+        "Apply domination C≤K and full escape K=infinity⇒C_n→infinity in cutoffTailMass_bounds. For each threshold M, mu_i.real{K_m=infinity}≤liminf_n mu_i.real{C_{m,n}>M}.",
+        "Use the cofinal tightness sequence for each tolerance to make the lower bound zero. Convert between real and ENNReal probability masses using finiteness.",
+        "Take countable union in m and use the exact physical failure inclusion. Conclude mu_i(R_infty^c)=0, hence physical full mass when R_infty is measurable.",
+        "If MM30 is already proved, the actual coverage_of_cutoffs receiver can produce CoverageRoute directly; no full QE criterion is necessary on this route."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM28",
+      "title": "Physical QE certificate exhaustion alternative",
+      "lane": "ActionCoverage",
+      "path": "Spine/MMSM/ActionCoverage/MM28_QECertificateExhaustion.lean",
+      "role": "OPEN_ANALYTICAL_PROVIDER",
+      "retained_status": "OPEN_PROVIDER_QE_CERTIFICATE_MASS",
+      "retained_output": "Countable measurable regions C_{m,j} with union_j C_{m,j}=finiteRegularity(A,m), and each horizon sup_N μ(prefix)=1.",
+      "owner_ids": [
+        "GGH-0600",
+        "GGH-0900",
+        "GGH-0938",
+        "GGH-0940"
+      ],
+      "owner_paths": [
+        "Spine/P08/G060_GGH_PACKET_CERTIFICATE/GGH_0600.lean",
+        "Spine/P05/G090_GGH_OSGOOD_CLOSURE/GGH_0900.lean",
+        "Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0938.lean",
+        "Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0940.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM23"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM04",
+          "MM23"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "QE-CERT"
+      ],
+      "acceptance_test": "Sound and complete measurable QE certificate family, horizon shortening, and the actual full-prefix mass estimate. Output physical zero defect conditional on those obligations.",
+      "construction_steps": [
+        "Construct a separate countable measurable certificate region C_{m,j} for actual physical action finiteness. Prove union_j C_{m,j}=finiteRegularity(A,m).",
+        "For prefix P_{m,N}=union_{j≤N} C_{m,j}, establish monotonicity and measurability; prove horizon sets antitone from physical survival.",
+        "For each m and epsilon>0 prove independent full-prefix mass: some N gives mu_i(P_{m,N})>1-epsilon. Use actual certificate estimates, not mere countability.",
+        "Use CertificateFamily.SoundComplete, regularityDomain_mass and zeroDefect_iff_prefix_full. Keep the QE physical certificate region distinct from the selected-window region in MM18."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM29",
+      "title": "Quantum exclusion zero defect",
+      "lane": "ActionCoverage",
+      "path": "Spine/MMSM/ActionCoverage/MM29_QEZeroDefect.lean",
+      "role": "OPEN_ROUTE_GATE",
+      "retained_status": "OPEN_ZERO_DEFECT_GATE",
+      "retained_output": "δ=μ_i(Qᶜ)=0; β=μ_i restricted to Qᶜ=0; μ_i(Reg∞)=1.",
+      "owner_ids": [
+        "GGH-0909",
+        "GGH-0940",
+        "GGH-0960"
+      ],
+      "owner_paths": [
+        "Spine/P09/G091_GGH_COVERAGE/GGH_0909.lean",
+        "Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0940.lean",
+        "Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM23"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM23"
+        ],
+        "any_of": [
+          {
+            "ids": [
+              "MM27"
+            ],
+            "condition": "native cutoff full physical mass"
+          },
+          {
+            "ids": [
+              "MM28"
+            ],
+            "condition": "QE certificate exhaustion supplies zero defect"
+          },
+          {
+            "ids": [
+              "MM33"
+            ],
+            "condition": "conull native windows give physical full mass"
+          },
+          {
+            "ids": [],
+            "condition": "independently proved ZeroDefect for actual QE action"
+          }
+        ]
+      },
+      "donor_keys": [
+        "QE-BRIDGE",
+        "QE-CORE"
+      ],
+      "acceptance_test": "Actual ZeroDefect mu_i A for the identified physical action; no promotion from the structural equivalence alone.",
+      "construction_steps": [
+        "Use exact Q=R_infty from MM23 and actual probability law mu_i. Define beta=mu_i restricted to Q^c and delta=mu_i(Q^c).",
+        "Use one independently proved physical mass provider to infer delta=0; verify beta=0 and mass Q=1 under the actual generic QE definition.",
+        "If the selected route is not QE-specific, do not force this contract as a prerequisite to MM34. Record the chosen proof route and scope, and keep selected gap MM30 separate."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM30",
+      "title": "Regular-to-selected trace gap",
+      "lane": "Gap",
+      "path": "Spine/MMSM/Gap/MM30_RegularToSelectedGap.lean",
+      "role": "OPEN_NATIVE_SELECTION_GATE",
+      "retained_status": "OPEN_SELECTED_GAP",
+      "retained_output": "g=μ_i(Reg∞\\A∞)=0.",
+      "owner_ids": [
+        "GGH-0350",
+        "GGH-0390",
+        "GGH-0400",
+        "GGH-0949",
+        "GGH-0958",
+        "GGH-0960"
+      ],
+      "owner_paths": [
+        "Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0350.lean",
+        "Spine/P07/G039_GGH_REPRESENTATION_SURJECTIVE/GGH_0390.lean",
+        "Spine/P07/G040_GGH_REPRESENTATION_IDENTITY/GGH_0400.lean",
+        "Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0949.lean",
+        "Spine/P09/G096_GGH_GLOBALIZATION/GGH_0958.lean",
+        "Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM07",
+        "MM09"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM04",
+          "MM07",
+          "MM09"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "MMSM-COMMON",
+        "QE-BRIDGE"
+      ],
+      "acceptance_test": "mu_i(R_infty\\A_infty)=0, via actual exact or conull selected realization. Ordinary global regularity or universal GGH alone is not a proof of arbitrary selected lift.",
+      "construction_steps": [
+        "Freeze A_infty and R_infty on the same native carrier and law. Prove every physically regular datum has a selected witness, or construct a measurable conull subset of the regular set with exact selected lift.",
+        "If an exhaustive global family was explicitly chosen at MM07, show both inclusions by actual native readout/gluing; then the gap is empty. If a smaller prescribed model is frozen, prove its actual a.e. realization without changing it.",
+        "For a conull lift, bound the actual difference R_infty minus A_infty by a null exceptional set, in the same law and declared measurability convention. No mass-one claim about A_infty is needed to prove an exact exhaustive lift.",
+        "Use full_of_null_gap only after physical full mass is independently supplied. Preserve the difference between physical singularity and failure of selected representation."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM31",
+      "title": "Exact two-defect decomposition",
+      "lane": "Gap",
+      "path": "Spine/MMSM/Gap/MM31_TwoDefectDecomposition.lean",
+      "role": "CONDITIONAL_RECEIVER",
+      "retained_status": "CONDITIONAL_PAPER_RECEIVER",
+      "retained_output": "Under measurable A∞⊆Reg∞ and measurable Reg∞, 1=μ(A∞)+δ+g; FrontierAt iff δ=g=0 with measurability and soundness.",
+      "owner_ids": [
+        "GGH-0490",
+        "GGH-0500",
+        "GGH-0913",
+        "GGH-0918",
+        "GGH-0960"
+      ],
+      "owner_paths": [
+        "Spine/P07/G049_GGH_NULL_FRONTIER/GGH_0490.lean",
+        "Spine/P05/G050_GGH_TERMINAL_DUALITY/GGH_0500.lean",
+        "Spine/P09/G092_GGH_NO_ACCESSIBLE_OBSTRUCTION/GGH_0913.lean",
+        "Spine/P09/G092_GGH_NO_ACCESSIBLE_OBSTRUCTION/GGH_0918.lean",
+        "Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM08",
+        "MM10"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM08",
+          "MM09",
+          "MM10"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "MMSM-COMMON",
+        "QE-BRIDGE"
+      ],
+      "acceptance_test": "Exact two-defect identity and conditional equivalence with the cell frontier; proves neither defect vanishes. No null-radial-frontier inference.",
+      "construction_steps": [
+        "Under measurable A_infty and R_infty and A_infty⊆R_infty, form the disjoint partition D_i=A_infty disjoint union (R_infty\\A_infty) disjoint union R_infty^c.",
+        "By finite additivity and probability, 1=mu(A_infty)+g+delta, where g=mu(R_infty\\A_infty), delta=mu(R_infty^c); keep extended nonnegative reals finite or pass explicitly to real masses.",
+        "Infer full selected mass iff g=delta=0. When Q=R_infty, match frontier_iff_quantum_exclusion_and_null_gap. Otherwise state only the physical defect decomposition."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM32",
+      "title": "Conull mixed-route horizon gate",
+      "lane": "Assembly",
+      "path": "Spine/MMSM/Assembly/MM32_ConullMixedHorizonGate.lean",
+      "role": "OPEN_ROUTE_GATE",
+      "retained_status": "OPEN_CONULL_ADMISSION_GATE",
+      "retained_output": "For each i,ν,h, measurable E_h⊆D_h with μ_i E_h=1; per datum in E_h one fully discharged A/B instance suffices.",
+      "owner_ids": [
+        "GGH-0901",
+        "GGH-0902",
+        "GGH-0903",
+        "GGH-0904",
+        "GGH-0905",
+        "GGH-0908",
+        "GGH-0909",
+        "GGH-0910"
+      ],
+      "owner_paths": [
+        "Spine/P09/G091_GGH_COVERAGE/GGH_0901.lean",
+        "Spine/P09/G091_GGH_COVERAGE/GGH_0902.lean",
+        "Spine/P09/G091_GGH_COVERAGE/GGH_0903.lean",
+        "Spine/P09/G091_GGH_COVERAGE/GGH_0904.lean",
+        "Spine/P09/G091_GGH_COVERAGE/GGH_0905.lean",
+        "Spine/P09/G091_GGH_COVERAGE/GGH_0908.lean",
+        "Spine/P09/G091_GGH_COVERAGE/GGH_0909.lean",
+        "Spine/P09/G091_GGH_COVERAGE/GGH_0910.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM06",
+        "MM04"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM04",
+          "MM06"
+        ],
+        "any_of": [
+          {
+            "ids": [
+              "MM14"
+            ],
+            "condition": "conull recurrence receiver at the given horizon"
+          },
+          {
+            "ids": [
+              "MM16"
+            ],
+            "condition": "conull radial Osgood receiver at the given horizon"
+          },
+          {
+            "ids": [],
+            "condition": "independent native conull admission or measurable conull union of justified per-datum route events"
+          }
+        ]
+      },
+      "donor_keys": [
+        "GGH-REC",
+        "GGH-RADIAL",
+        "MMSM-WINDOW"
+      ],
+      "acceptance_test": "For every integer horizon one complete measurable conull native admission statement, with explicit route proofs or direct donor.",
+      "construction_steps": [
+        "For each fixed i,nu,h construct a measurable E_h⊆D_h with mu_i(E_h)=1. It is sufficient to prove mass one for the measurable D_h directly.",
+        "If mixing pointwise routes, identify measurable route events and show their union conull; each member has an actual discharged native admission receiver. A pointwise disjunction without a conull proof is not enough.",
+        "Quantify over horizons before using countable conjunction; choices may vary by datum/horizon but all use the same law and native physical equation. Do not require universal deterministic GGH or both route providers."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM33",
+      "title": "Physical full mass from conull finite windows",
+      "lane": "Assembly",
+      "path": "Spine/MMSM/Assembly/MM33_ConullGlobalPhysicalMass.lean",
+      "role": "CONDITIONAL_RECEIVER",
+      "retained_status": "CONDITIONAL_RECEIVER",
+      "retained_output": "μ_i(Reg∞)=1 from μ_i D_h=1 all h and native horizon equivalence; selection still separate.",
+      "owner_ids": [
+        "GGH-0934",
+        "GGH-0940",
+        "GGH-0950",
+        "GGH-0960",
+        "GGH-0980"
+      ],
+      "owner_paths": [
+        "Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0934.lean",
+        "Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0940.lean",
+        "Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0950.lean",
+        "Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean",
+        "Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0980.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM09",
+        "MM32"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM09"
+        ],
+        "any_of": [
+          {
+            "ids": [
+              "MM32"
+            ],
+            "condition": "conull finite-horizon coverage for all integer horizons"
+          },
+          {
+            "ids": [],
+            "condition": "independently completed GGH-0980 plus exact measured-core embedding and native gluing"
+          }
+        ]
+      },
+      "donor_keys": [
+        "MMSM-COMMON",
+        "QE-BRIDGE",
+        "SM-ATLAS"
+      ],
+      "acceptance_test": "Physical full mass for the fixed cell and law. The selected model, measurable selected image and gap are independent.",
+      "construction_steps": [
+        "With measurable D_{m+1} and native identification R_infty=intersection_m D_{m+1}, use countable union of null complements to conclude mu_i(R_infty)=1.",
+        "For a deterministic donor, restrict the independently proved original all-H^s GGH root to the measured carrier using MM02, then apply MM09. Do not assume GGH in an ostensibly unconditional MMSM proof.",
+        "If selected realization is also supplied, route through MM30 to full selected mass. No requirement of a single common conull event over all nu."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM34",
+      "title": "Per-cell MMSM coverage OR gate",
+      "lane": "Assembly",
+      "path": "Spine/MMSM/Assembly/MM34_CellCoverageAlternatives.lean",
+      "role": "OPEN_ROUTE_GATE",
+      "retained_status": "OPEN_CELL_COVERAGE_GATE",
+      "retained_output": "One of: window mass+null window gap; QE zero defect+null regular gap; conull finite-horizon admission+null regular gap; proven exhaustive GGH+null regular gap. All produce μ_i A∞=1.",
+      "owner_ids": [
+        "GGH-0909",
+        "GGH-0910",
+        "GGH-0940",
+        "GGH-0960",
+        "GGH-0978"
+      ],
+      "owner_paths": [
+        "Spine/P09/G091_GGH_COVERAGE/GGH_0909.lean",
+        "Spine/P09/G091_GGH_COVERAGE/GGH_0910.lean",
+        "Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0940.lean",
+        "Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean",
+        "Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0978.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM08",
+        "MM10"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM04",
+          "MM08",
+          "MM10"
+        ],
+        "any_of": [
+          {
+            "ids": [
+              "MM20",
+              "MM21"
+            ],
+            "condition": "WINDOW: full window-intersection mass plus exact or null selected-window gap"
+          },
+          {
+            "ids": [
+              "MM29",
+              "MM30"
+            ],
+            "condition": "PHYSICAL_QE: exact QE zero defect plus null regular-to-selected gap"
+          },
+          {
+            "ids": [
+              "MM27",
+              "MM30"
+            ],
+            "condition": "PHYSICAL_CUTOFF_DIRECT: physical full mass from calibrated cutoff tightness plus null regular-to-selected gap"
+          },
+          {
+            "ids": [
+              "MM33",
+              "MM30"
+            ],
+            "condition": "GGH_CONULL or independently proved universal GGH donor: physical full mass plus null selected gap"
+          }
+        ]
+      },
+      "donor_keys": [
+        "MMSM-COMMON",
+        "MMSM-FRONTIER",
+        "MMSM-WINDOW",
+        "QE-BRIDGE"
+      ],
+      "acceptance_test": "One fully discharged OR-of-AND route instance proving CoverageRoute on the same cell/model/law. Alternatives not required jointly. No partial result, donor signature or tested example is a completed packet.",
+      "construction_steps": [
+        "For the fixed i,nu,D_i,mu_i,M choose one complete route packet, not a collection of unproved alternatives.",
+        "Window route: invoke coverage_of_sections or coverage_of_realization with actual finite section, mass and realization data. QE route: invoke coverage_of_quantum_exclusion with action identification, zero defect and lift gap.",
+        "Direct physical cutoff route: use coverage_of_cutoffs or full_of_null_gap after MM27 and MM30; do not unnecessarily require QE regularityDomain equality for this generic receiver.",
+        "Conull GGH route: use full_of_null_gap from MM33 and MM30. In every case produce exactly CoverageRoute mu_i M, i.e. mu_i(M.admitted)=1; combine separately with MM08 and MM10."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM35",
+      "title": "All-cell MMSM capstone",
+      "lane": "Assembly",
+      "path": "Spine/MMSM/Assembly/MM35_AllCellMMSM.lean",
+      "role": "OPEN_ROOT",
+      "retained_status": "OPEN_MMSM_ROOT",
+      "retained_output": "For every finite d≥2, both Ω, and every ν>0: MeasurableSet A∞ ∧ A∞⊆Reg∞ ∧ μ_i A∞=1.",
+      "owner_ids": [
+        "GGH-0971",
+        "GGH-0972",
+        "GGH-0973",
+        "GGH-0974",
+        "GGH-0975",
+        "GGH-0978",
+        "GGH-0979",
+        "GGH-0980"
+      ],
+      "owner_paths": [
+        "Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0971.lean",
+        "Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0972.lean",
+        "Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0973.lean",
+        "Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0974.lean",
+        "Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0975.lean",
+        "Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0978.lean",
+        "Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0979.lean",
+        "Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0980.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM01",
+        "MM08",
+        "MM10",
+        "MM34"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM01",
+          "MM02",
+          "MM03",
+          "MM04",
+          "MM08",
+          "MM10",
+          "MM34"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "MMSM-FRONTIER",
+        "MMSM-GOAL"
+      ],
+      "acceptance_test": "Exact original MMSM_ALL_DIMENSIONS_BOTH_DOMAINS statement, with no hidden conjectural inputs or missing providers. No common conull event over uncountably many viscosities and no claim of deterministic GGH.",
+      "construction_steps": [
+        "Construct the indexed measured carrier D_i, prescribed probability law mu_i, and selected M_{i,nu} as actual families for every finite d≥2, both domains and every nu>0.",
+        "Supply NativeSpine(M_{i,nu}), MeasurableSet M.admitted and a completed CoverageRoute mu_i M for each cell. Choose any valid route separately; no all-route obligation.",
+        "Apply the inspected MMSM_of_routes receiver. If additionally reporting null physical and selected exceptions, use MMSM_with_exceptions with the same packet.",
+        "Check direct all-dimensional quantification. A T3 proof, R3 proof, or finite test matrix does not prove every cell. Cross-domain transfer is optional and requires law and readout preservation when used."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    },
+    {
+      "id": "MM36",
+      "title": "Scoped formal/evidence handoff",
+      "lane": "Evidence",
+      "path": "Spine/MMSM/Evidence/MM36_FormalEvidenceHandoff.lean",
+      "role": "OPERATIONAL_GATE",
+      "retained_status": "OPERATIONAL_NOT_AUTHORIZED",
+      "retained_output": "One exact mathematical MMSM target and all remaining assumptions explicit, separate from GGH certificate.",
+      "owner_ids": [
+        "GGH-0981",
+        "GGH-0990",
+        "GGH-0999",
+        "GGH-1000"
+      ],
+      "owner_paths": [
+        "Spine/P10/G099_GGH_FORMAL_VERIFICATION/GGH_0981.lean",
+        "Spine/P10/G099_GGH_FORMAL_VERIFICATION/GGH_0990.lean",
+        "Spine/P10/G100_GGH_FULL_CONSTRUCTION/GGH_0999.lean",
+        "Spine/P10/G100_GGH_FULL_CONSTRUCTION/GGH_1000.lean"
+      ],
+      "original_v4_planning_references": [
+        "MM35"
+      ],
+      "proof_gate": {
+        "all_of": [
+          "MM35"
+        ],
+        "any_of": null
+      },
+      "donor_keys": [
+        "MMSM-FRONTIER",
+        "MMSM-GOAL"
+      ],
+      "acceptance_test": "A reviewed handoff specification only; future evidence is attached only upon matching authorized observations. No executable Lean or evidence promotion in this package.",
+      "construction_steps": [
+        "Freeze the exact mathematical endpoint, explicit inputs, chosen route proof packet, donor signatures and actual intended future module dependencies. Record any unresolved provider as OPEN rather than as an axiom or placeholder.",
+        "Only after explicit authorized A-Tier assignment, check the exact compatible source/toolchain and assigned native E-backed Leaner worker. This file is a planning note; no build is authorized by it.",
+        "Keep request-bound source/target/worker/terminal evidence separate from final certification, database admission and theorem-binary publication. A successful scoped work check cannot fill an unresolved analytical provider.",
+        "Preserve all original GGH evidence, project-goal authority, provider pin and cache rules. No local Lean/Lake/kernel run, CI polling or explicit hashing."
+      ],
+      "review_state": "NOT_ASSESSED",
+      "executable_lean": false,
+      "new_evidence": []
+    }
+  ]
+}

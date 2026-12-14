@@ -1,0 +1,16 @@
+-- GGH-0686 | G069 | GGH_SPECTRAL_MASS | E0896 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Translate a threshold epsilon in the contraction coordinate to delta=epsilon/(1-epsilon) in the raw Gram coordinate.
+-- Retained local instructions: Use monotone Cayley t/(1+t) threshold equivalence.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: SPECTRAL_SUPPORT; candidate inputs (group-level, not Lean imports): G066
+-- Group output: Quantitative first moment/spectral-cell mass implication both ways with explicit constants.
+-- Anti-circularity: No uniform mass without actual measure estimate; eps->delta conversion requires eps<1; handle zero r separately.
+-- Paper notes: N5; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [DUAL] Spine/M04/DualGP.lean: AttackOnStokes.normalEquation_mass; AttackOnStokes.normalEquation_halfBound; AttackOnStokes.packetScore_completion; AttackOnStokes.packetScore_le_normalMass; AttackOnStokes.packetScore_optimum. Limitation: Algebra of the actual normal equation with supplied solution; positivity alone is not uniform coercivity.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [SPECTRAL] Spine/M05/SpectralProvider.lean: AttackOnStokes.FiniteSpectralMassPacket; AttackOnStokes.finiteSpectralMass_floor; AttackOnStokes.CandidateOneSpectralTailPremise; AttackOnStokes.finiteGram_of_spectralTail. Limitation: Conditional scalar/finite-packet reduction; prove actual spectral-measure realization and finite-library tail.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: OPTIONAL_CERTIFICATE_SPECTRAL_DONOR; direct MM contracts: none; group MM contracts: none.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

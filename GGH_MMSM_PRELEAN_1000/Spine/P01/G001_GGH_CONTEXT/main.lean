@@ -1,0 +1,13 @@
+-- G001 GGH_CONTEXT: comment-only group navigation.
+-- Role COMMON; inputs none; output Context signature with d finite, d>=2, domain, nu,T>0, integer 2s>d+2; target universally indexed.; guard Check odd dimensions without integer division; keep original all-H^s quantifier.; notes N0.
+-- GGH-0001: GGH_0001.lean — Freeze the integer dimension index d>=2; exclude infinite-dimensional spatial domains from the claim.
+-- GGH-0002: GGH_0002.lean — Specify torus period and Euclidean domain normalization; use one convention throughout all Fourier identities.
+-- GGH-0003: GGH_0003.lean — Quantify viscosity nu>0 independently of the initial datum and horizon.
+-- GGH-0004: GGH_0004.lean — Quantify every finite physical horizon T>0, not just a selected cutoff.
+-- GGH-0005: GGH_0005.lean — Freeze integer s>d/2+1 for the original safe Sobolev endpoint.
+-- GGH-0006: GGH_0006.lean — Define the context-indexed initial-data and trajectory type families, allowing their dependence on d and domain.
+-- GGH-0007: GGH_0007.lean — Record torus mean-zero and Euclidean finite-energy restrictions as data hypotheses, not conclusions.
+-- GGH-0008: GGH_0008.lean — Specify real-valued divergence-free velocity and unforced equation; pressure reconstruction is an adapter.
+-- GGH-0009: GGH_0009.lean — Separate the safe high-Sobolev root from critical, selected, forced, and fixed-law targets.
+-- GGH-0010: GGH_0010.lean — State the full context-indexed unique-graph-hit proposition with every quantifier explicit.
+-- Review all matching donor contracts. No actual imports or proof.

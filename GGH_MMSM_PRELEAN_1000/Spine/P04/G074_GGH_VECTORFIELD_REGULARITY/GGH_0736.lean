@@ -1,0 +1,16 @@
+-- GGH-0736 | G074 | GGH_VECTORFIELD_REGULARITY | E0426 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Prove the scalar reciprocal (1+||r_a(u)||)^{-1} is locally Lipschitz, including at zero residual.
+-- Retained local instructions: Use reverse triangle and denominator>=1 for reciprocal.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: A_ENGINE; candidate inputs (group-level, not Lean imports): G073, G024, G064
+-- Group output: Local Lipschitz vector field via operator product difference, resolvent and reciprocal-norm Lipschitz; local ODE.
+-- Anti-circularity: Do not differentiate norm at zero; require actual Banach ODE or prove integral contraction in C([0,h],X).
+-- Paper notes: N1; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [RESP] Spine/M07/RegularRepresentation.lean: AttackOnStokes.gghLinearized; AttackOnStokes.gghSmallOperatorInverse; AttackOnStokes.GGH_REFERENCE_INVERSE_STABILITY. Limitation: Abstract inverse stability; supply native maps and correct operator-norm estimates.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [DUAL] Spine/M04/DualGP.lean: AttackOnStokes.normalEquation_mass; AttackOnStokes.normalEquation_halfBound; AttackOnStokes.packetScore_completion; AttackOnStokes.packetScore_le_normalMass; AttackOnStokes.packetScore_optimum. Limitation: Algebra of the actual normal equation with supplied solution; positivity alone is not uniform coercivity.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: CONULL_CERTIFICATE_ROUTE_SUPPORT; direct MM contracts: none; group MM contracts: MM11.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

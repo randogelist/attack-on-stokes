@@ -1,0 +1,13 @@
+-- G081 GGH_RESIDUAL_CONTROL: comment-only group navigation.
+-- Role A_ENGINE; inputs G077, G075; output Unconditional-on-floor residual monotonicity and integrated squared-speed control along actual orbit.; guard With d=<r,C r>, ||U'||²<=d/(1+R)²<=-E'; not L1 or graph bound; optional dyadic tail receiver needs extra decay.; notes N2, N3, N4, N5.
+-- GGH-0801: GGH_0801.lean — Derive a context- and datum-dependent bound R0=||F(Ea)-Ea|| for the seed residual.
+-- GGH-0802: GGH_0802.lean — Use the exact dissipation identity to prove ||r(sigma)||<=R0 at every certificate time.
+-- GGH-0803: GGH_0803.lean — Establish the exact bound on the total accumulated residual dissipation over the infinite certificate interval.
+-- GGH-0804: GGH_0804.lean — Derive the squared-integrable certificate-speed estimate from the resolvent form and dissipation.
+-- GGH-0805: GGH_0805.lean — Check that squared-integrable speed on an infinite interval does not imply finite length.
+-- GGH-0806: GGH_0806.lean — Record that bounded residual alone is not a bound for the path norm; do not assume properness of F.
+-- GGH-0807: GGH_0807.lean — Use pointwise invertibility to establish strict instantaneous dissipation when r is nonzero.
+-- GGH-0808: GGH_0808.lean — Distinguish strict pointwise dissipation from a uniform exponential decay rate.
+-- GGH-0809: GGH_0809.lean — Identify the exact normalized residual components available to native PDE estimates.
+-- GGH-0810: GGH_0810.lean — Export the orbit residual estimates without promoting them to uniform response or global physical regularity.
+-- Review all matching donor contracts. No actual imports or proof.

@@ -1,0 +1,24 @@
+-- MM23 | QE action-domain identification | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role CONDITIONAL_NATIVE_RECEIVER; status PLANNED_CONTRACT; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: Q={a:∀m,A_m(a)<∞}=Reg∞, each finite event measurable.
+-- COMMON PREREQUISITES: MM22, MM09
+-- Prior planning refs: MM22; references are not executable imports.
+-- V5 construction steps:
+-- 1. For exact QE action identification use the full MM22 criterion, not its weaker cutoff-only variant. Define Q={a:forall m,A_m(a)<infinity}, badSet=Q^c.
+-- 2. Apply cofinal native lifetime identification to derive Q=R_infty and badSet=union_m{A_m=infinity}.
+-- 3. Prove measurable finiteRegularity events from strict survival and hence measurable Q and badSet. If later arguments use finite thresholds A_m>M or integrals, supply the additional full action measurability.
+-- 4. Match QE.Core.regularityDomain_eq_of_criterion and measurable_regularityDomain on the same native D_i.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Use the exact action criterion at each integer horizon to identify finiteRegularity(A,m) with D_h. Countable intersections identify the regularity domain with R_infty; prove Borel/measurable events via MM06.
+-- 2. Check A_m monotonicity from integration over increasing horizons. The QE set identity does not assert mu(R_infty)=1.
+-- SOURCE DONORS:
+-- [QE-CORE] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/Core.lean @ 25–95: ActionProfile; finiteRegularity; regularityDomain; badSet; regularityDomain_eq_of_criterion; measurable_regularityDomain. Input/output: ActionProfile n a : ENNReal. R=intersection of finite-action events; bad union of infinite-action events; equality with physical R requires iff criterion.. Boundary: No definition-by-infinity at a hypothesized failure; actual action divergence or sufficient calibrated inclusion required.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [QE-CONT] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/ActionContinuation.lean @ 22–38: ContinuationInputs; QE_PDE_ACTION_CONTINUATION. Input/output: Survival implies finite A; finite A implies finite amplification M; finite M implies survival. Then both finiteness iff survival.. Boundary: All three inputs are substantive native analytical interfaces.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0345 -> Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0345.lean
+-- GGH-0348 -> Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0348.lean
+-- GGH-0360 -> Spine/P03/G036_GGH_ADMISSION_OPEN/GGH_0360.lean
+-- GGH-0938 -> Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0938.lean
+-- GGH-0940 -> Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0940.lean
+-- ACCEPTANCE: Exact action-domain identification and measurable action-finiteness events. This contract does not prove zero defect.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

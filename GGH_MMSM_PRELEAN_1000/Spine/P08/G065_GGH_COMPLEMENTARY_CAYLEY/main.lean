@@ -1,0 +1,13 @@
+-- G065 GGH_COMPLEMENTARY_CAYLEY: comment-only group navigation.
+-- Role SPECTRAL_SUPPORT; inputs G063, G064; output Complementarity of tangent and response contraction, with kernel term in closed-range variant.; guard In invertible case C+C_rsp=I; do not omit P_ker for finite singular Gram.; notes none.
+-- GGH-0641: GGH_0641.lean — Construct the response contraction C_rsp=H_u(I+H_u)^{-1}.
+-- GGH-0642: GGH_0642.lean — Prove C_rsp=(I+G_u)^{-1} in the invertible derivative case.
+-- GGH-0643: GGH_0643.lean — Derive C_u+C_rsp=I in that case.
+-- GGH-0644: GGH_0644.lean — Derive the complementary formula with P_ker(G_u) in the bounded closed-range case.
+-- GGH-0645: GGH_0645.lean — Check the action of both contractions separately on the range and kernel.
+-- GGH-0646: GGH_0646.lean — For finite coefficient Gram data compute the unreachable residual mass using the pseudoinverse.
+-- GGH-0647: GGH_0647.lean — Compute the regularized tangent score as the second component of the finite decomposition.
+-- GGH-0648: GGH_0648.lean — Compute the remaining soft response component with its exact coefficient formula.
+-- GGH-0649: GGH_0649.lean — Prove the three components sum to the original residual squared norm.
+-- GGH-0650: GGH_0650.lean — Register complementary Cayley identities with explicit invertibility or closed-range hypotheses.
+-- Review all matching donor contracts. No actual imports or proof.

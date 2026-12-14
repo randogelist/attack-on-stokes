@@ -1,0 +1,4 @@
+-- P10 COMMENT-ONLY PHASE NAVIGATION
+-- G099: GGH_FORMAL_VERIFICATION
+-- G100: GGH_FULL_CONSTRUCTION
+-- Phase ordering is advisory. Alternative routes are not conjunctive.

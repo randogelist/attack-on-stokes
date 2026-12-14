@@ -1,0 +1,13 @@
+-- G067 GGH_HVR: comment-only group navigation.
+-- Role SPECTRAL_SUPPORT; inputs G066; output Moment generating resolvent and integral for |z|<1; optional response endpoint with G065.; guard Complexify real space; justify geometric series/termwise integration, endpoint passage separately.; notes none.
+-- GGH-0661: GGH_0661.lean — Define the moment generating resolvent H(z)=integral (1-zq)^{-1} dmu(q).
+-- GGH-0662: GGH_0662.lean — Establish absolute convergence for |z|<1.
+-- GGH-0663: GGH_0663.lean — Expand into its convergent power series with coefficients m_k.
+-- GGH-0664: GGH_0664.lean — Prove the exact equality with the operator residual resolvent form.
+-- GGH-0665: GGH_0665.lean — Derive holomorphic dependence in its natural resolvent domain.
+-- GGH-0666: GGH_0666.lean — For the complementary response contraction define the corresponding residual moments.
+-- GGH-0667: GGH_0667.lean — Use nonnegative monotone convergence to identify the response unit-radius sum, allowing infinity where appropriate.
+-- GGH-0668: GGH_0668.lean — In the invertible case identify the finite response endpoint with the calibrated least correction norm.
+-- GGH-0669: GGH_0669.lean — Check that reflection of moments is restricted appropriately if a tangent kernel is present.
+-- GGH-0670: GGH_0670.lean — Export the HVR/resolvent identity without asserting analytic continuation or uniform moment bounds outside the proved domain.
+-- Review all matching donor contracts. No actual imports or proof.

@@ -1,0 +1,13 @@
+-- G038 GGH_READOUT_INJECTIVE: comment-only group navigation.
+-- Role SUPPORT; inputs G037; output Injectivity of descended readout; velocity equality from G032 if needed.; guard Equality of classes is exactly equivalence by readout; does not prove ambient retraction injectivity.; notes none.
+-- GGH-0371: GGH_0371.lean — Take two quotient classes with equal descended readout.
+-- GGH-0372: GGH_0372.lean — Choose representatives solely for the proof of equality of their classes.
+-- GGH-0373: GGH_0373.lean — Identify equal readout with the defining equivalence relation.
+-- GGH-0374: GGH_0374.lean — Conclude quotient equality without imposing injectivity of the raw witness map.
+-- GGH-0375: GGH_0375.lean — Use native uniqueness to identify the physical velocities associated with equal readout.
+-- GGH-0376: GGH_0376.lean — Check that this implication does not identify distinct certificate encodings before quotienting.
+-- GGH-0377: GGH_0377.lean — Prove exact readout fidelity for any admitted datum represented by its class.
+-- GGH-0378: GGH_0378.lean — Define the inverse readout on the image using the existence and uniqueness of a class.
+-- GGH-0379: GGH_0379.lean — Verify compatibility of the inverse with restriction on overlapping admissible horizons.
+-- GGH-0380: GGH_0380.lean — Export admitted-domain readout injectivity as a separate structural theorem.
+-- Review all matching donor contracts. No actual imports or proof.

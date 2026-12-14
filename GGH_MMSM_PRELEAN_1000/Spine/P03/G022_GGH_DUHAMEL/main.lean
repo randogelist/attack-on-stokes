@@ -1,0 +1,13 @@
+-- G022 GGH_DUHAMEL: comment-only group navigation.
+-- Role COMMON; inputs G021, G017; output Q=S_T^-1(0,-B_sym) bounded bilinear, zero trace, causal and norm bound O(sqrt(T)).; guard Check sign by S_T(u-Q(u,u))=N(u); use cut forcing, not time truncation of paths.; notes none.
+-- GGH-0211: GGH_0211.lean — Define Q(u,v) as the Stokes inverse of (0,-B_sym(u,v)).
+-- GGH-0212: GGH_0212.lean — Verify the sign convention yields the physical equation u=Ea+Q(u,u).
+-- GGH-0213: GGH_0213.lean — Prove that Q is a bounded real symmetric bilinear map into X_T.
+-- GGH-0214: GGH_0214.lean — Derive its operator norm estimate from the convection and Stokes bounds.
+-- GGH-0215: GGH_0215.lean — Show Q has zero initial trace.
+-- GGH-0216: GGH_0216.lean — Identify Q with the native causal time convolution for smooth inputs.
+-- GGH-0217: GGH_0217.lean — Extend causality to all native inputs using the continuous bilinear realization.
+-- GGH-0218: GGH_0218.lean — Verify restriction of Q to a prefix agrees with the shorter-horizon Q.
+-- GGH-0219: GGH_0219.lean — Establish the quadratic difference identity in the exact graph norm.
+-- GGH-0220: GGH_0220.lean — Export a single calibrated Q rather than an abstract bilinear map with hidden PDE identification.
+-- Review all matching donor contracts. No actual imports or proof.

@@ -1,0 +1,16 @@
+-- GGH-1000 | G100 | GGH_FULL_CONSTRUCTION | E1000 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. UNESTABLISHED_FINAL_GATE.
+-- Original objective: Declare GGH fully constructed only when unconditional mathematical closure and the required matching verification/certification evidence are established; otherwise state the exact unresolved stage.
+-- Retained local instructions: Keep GGH full construction open until mathematical and required evidence gates discharged.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: OPERATIONAL; candidate inputs (group-level, not Lean imports): G099
+-- Group output: Separate final certification and any required publication/admission record matching the exact unconditional root.
+-- Anti-circularity: No evidence promotion by plan, cache, source publication, or unrelated native pass; user authorization required.
+-- Paper notes: N5; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [CERT] A_TIER/FRONTDOOR.json: Historical FRONTDOOR certification record (operational comparison only). Limitation: Unrelated theorem; cannot certify GGH or establish production route availability.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [ROOTDOC] endpoints/GGH_ENDPOINT.txt: GGH root §1; Candidate 1 §2–4. Limitation: Original safe H^s root; no universal existence or uniform floor supplied.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: SEPARATE_EVIDENCE; direct MM contracts: MM36; group MM contracts: MM36.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

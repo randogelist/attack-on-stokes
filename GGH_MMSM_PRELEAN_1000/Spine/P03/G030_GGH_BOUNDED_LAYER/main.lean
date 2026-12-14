@@ -1,0 +1,13 @@
+-- G030 GGH_BOUNDED_LAYER: comment-only group navigation.
+-- Role COMMON; inputs G025, G029; output For each M finite K_M bounding ||R_w|| on ||w||<=M; midpoint Lipschitz bound and closed bounded graph-image layer.; guard If u_n bounded and F(u_n) Cauchy, then u_n Cauchy. Do not claim global properness or uniform solution bounds.; notes N2, N5.
+-- GGH-0291: GGH_0291.lean — Derive a uniform safe-space response majorant on each bounded graph-norm layer.
+-- GGH-0292: GGH_0292.lean — Justify dependence of that majorant on the context and layer radius only.
+-- GGH-0293: GGH_0293.lean — For the critical route define the dimension-appropriate L4_t H^alpha action with alpha=(d-1)/2.
+-- GGH-0294: GGH_0294.lean — Prove the energy identity for linearized paths in the relevant weak-derivative pivot space.
+-- GGH-0295: GGH_0295.lean — Estimate the linearized convection by the calibrated product and interpolation bounds.
+-- GGH-0296: GGH_0296.lean — Derive the Gronwall response bound with explicit constants; use the registered exponential formula only after matching its norm and exponent.
+-- GGH-0297: GGH_0297.lean — Prove graph-norm control from data norm and critical action for exact graph hits where the critical estimate applies.
+-- GGH-0298: GGH_0298.lean — Establish the midpoint identity L_{(u+v)/2}(u-v)=F(u)-F(v).
+-- GGH-0299: GGH_0299.lean — Use a uniform bounded-layer response estimate to prove Cauchy convergence for bounded witnesses with convergent targets.
+-- GGH-0300: GGH_0300.lean — Register the bounded-layer closure criterion, with no assertion that arbitrary witnesses remain on a bounded layer.
+-- Review all matching donor contracts. No actual imports or proof.

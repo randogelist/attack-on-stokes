@@ -1,0 +1,1682 @@
+{
+  "schema": "ggh-prelean-proof-interface-overlay-v3",
+  "classification": "COMMENT_ONLY_CANDIDATE_PROOF_INTERFACES_NOT_VERIFIED_DEPENDENCY_AUDIT",
+  "source_snapshot": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+  "stable_milestones": 1000,
+  "work_package_interfaces": 100,
+  "semantics": {
+    "inputs": "Proposed direct inputs to the named group output contract; not mandatory for every local milestone and not actual Lean imports. Conditions on conditional receiver theorems remain hypotheses; a provider need not be proved to derive the receiver.",
+    "order": "Acyclic review order for these 100 base interface contracts only. It is not a minimal necessary proof of GGH and does not encode the OR-gates as conjunctions.",
+    "alternatives": "Original COVERAGE_GATES.json acceptance remains controlling; new N2/N3/N4 are optional candidate ways to establish the same Route A provider, not new accepted coverage routes.",
+    "evidence": "All interface review fields are unassessed. No proof evidence promoted."
+  },
+  "topological_review_order": [
+    "G001",
+    "G011",
+    "G027",
+    "G028",
+    "G088",
+    "G003",
+    "G004",
+    "G005",
+    "G002",
+    "G006",
+    "G007",
+    "G008",
+    "G009",
+    "G010",
+    "G012",
+    "G013",
+    "G015",
+    "G016",
+    "G017",
+    "G018",
+    "G014",
+    "G019",
+    "G020",
+    "G021",
+    "G022",
+    "G023",
+    "G024",
+    "G025",
+    "G026",
+    "G029",
+    "G030",
+    "G031",
+    "G032",
+    "G033",
+    "G034",
+    "G035",
+    "G036",
+    "G037",
+    "G038",
+    "G039",
+    "G040",
+    "G041",
+    "G042",
+    "G043",
+    "G044",
+    "G045",
+    "G046",
+    "G047",
+    "G048",
+    "G049",
+    "G050",
+    "G051",
+    "G052",
+    "G053",
+    "G054",
+    "G055",
+    "G061",
+    "G056",
+    "G057",
+    "G058",
+    "G059",
+    "G064",
+    "G060",
+    "G062",
+    "G063",
+    "G065",
+    "G066",
+    "G067",
+    "G068",
+    "G069",
+    "G070",
+    "G071",
+    "G072",
+    "G073",
+    "G074",
+    "G075",
+    "G076",
+    "G077",
+    "G078",
+    "G079",
+    "G080",
+    "G081",
+    "G082",
+    "G083",
+    "G084",
+    "G085",
+    "G086",
+    "G087",
+    "G089",
+    "G090",
+    "G091",
+    "G092",
+    "G093",
+    "G094",
+    "G095",
+    "G096",
+    "G097",
+    "G098",
+    "G099",
+    "G100"
+  ],
+  "interfaces": [
+    {
+      "id": "G001",
+      "name": "GGH_CONTEXT",
+      "inputs": [],
+      "role": "COMMON",
+      "output_contract": "Context signature with d finite, d>=2, domain, nu,T>0, integer 2s>d+2; target universally indexed.",
+      "acceptance_negative_control": "Check odd dimensions without integer division; keep original all-H^s quantifier.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G002",
+      "name": "GGH_DATA",
+      "inputs": [
+        "G003",
+        "G004",
+        "G005"
+      ],
+      "role": "COMMON",
+      "output_contract": "Native H^r_sigma identified with the closed real transverse weighted L2 carrier; norm, addition and physical reconstruction.",
+      "acceptance_negative_control": "A Fourier subtype without inverse physical realization is insufficient; show completeness, not just integrability.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G003",
+      "name": "GGH_REAL",
+      "inputs": [
+        "G011"
+      ],
+      "role": "COMMON",
+      "output_contract": "Real-linear conjugation involution J and its fixed subspace; real inner-product convention.",
+      "acceptance_negative_control": "Test derivative i*xi_j and heat multiplier under xi->-xi; complex Hilbert adjoints are not automatically the real adjoints.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G004",
+      "name": "GGH_ZERO_MODE",
+      "inputs": [
+        "G011"
+      ],
+      "role": "COMMON",
+      "output_contract": "Linear mean-zero periodic projection; Euclidean finite-energy convention.",
+      "acceptance_negative_control": "Zero mode removed only on torus; defer nonlinear mean cancellation to G007 and G021; do not assume a Euclidean gap.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G005",
+      "name": "GGH_LERAY",
+      "inputs": [
+        "G003",
+        "G004",
+        "G011"
+      ],
+      "role": "COMMON",
+      "output_contract": "Real self-adjoint idempotent transverse projection, bounded at every weighted level and exact divergence kernel.",
+      "acceptance_negative_control": "At xi=0 use the separate domain rule; test parallel and perpendicular vectors and P^2=P.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G006",
+      "name": "GGH_STOKES",
+      "inputs": [
+        "G002",
+        "G005"
+      ],
+      "role": "COMMON",
+      "output_contract": "Physical Stokes multiplier lambda and level-shift map with maximal domain; real spectral positivity.",
+      "acceptance_negative_control": "Check the physical frequency convention, lambda=(2*pi)^2|k|^2 on unit torus; handle low frequencies inhomogeneously.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G007",
+      "name": "GGH_CONVECTION",
+      "inputs": [
+        "G002",
+        "G005",
+        "G006"
+      ],
+      "role": "COMMON",
+      "output_contract": "Smooth projected bilinear convection, symmetrization, signed convolution and energy cancellation on justified smooth inputs.",
+      "acceptance_negative_control": "Distinguish B_raw(u,v) from B_sym(u,v); total safe-space bilinear continuity is G021, not an input here.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G008",
+      "name": "GGH_RESIDUAL",
+      "inputs": [
+        "G006",
+        "G007"
+      ],
+      "role": "COMMON",
+      "output_contract": "Native momentum residual on paths with integrable derivatives and convection; pressure compatibility as an adapter.",
+      "acceptance_negative_control": "Keep a nonzero forcing residual on arbitrary paths; no hidden unforced solution premise.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G009",
+      "name": "GGH_TRACE",
+      "inputs": [
+        "G002",
+        "G006"
+      ],
+      "role": "COMMON",
+      "output_contract": "Continuous H^s trace for the actual time-Sobolev intersection, including both endpoints.",
+      "acceptance_negative_control": "Construct weak derivative representatives and Hilbert-triple estimate before evaluating u(0); no nonlinear premise.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G010",
+      "name": "GGH_NATIVE_GRAPH",
+      "inputs": [
+        "G001",
+        "G008",
+        "G009"
+      ],
+      "role": "COMMON",
+      "output_contract": "Typed graph/target contract, with total nonlinear extension deferred to G023.",
+      "acceptance_negative_control": "Do not use this signature to assert graph solvability or boundedness of B on all X.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G011",
+      "name": "GGH_FOURIER_COORDINATES",
+      "inputs": [
+        "G001"
+      ],
+      "role": "COMMON",
+      "output_contract": "Domain-specific Fourier normalization and Plancherel convention table; physical lambda calibration.",
+      "acceptance_negative_control": "Use counting measure versus Lebesgue measure and explicit transform constants; no dependency on nonlinear PDE.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G012",
+      "name": "GGH_WEIGHTED_HILBERT",
+      "inputs": [
+        "G002"
+      ],
+      "role": "COMMON",
+      "output_contract": "Complete real weighted initial/forcing Hilbert sum Y with viscosity factor nu^-1.",
+      "acceptance_negative_control": "Both terms in norm square nonnegative and finite; check scale sqrt(nu) when extracting forcing.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G013",
+      "name": "GGH_HEAT_SEMIGROUP",
+      "inputs": [
+        "G006"
+      ],
+      "role": "COMMON",
+      "output_contract": "Linear heat multiplier, semigroup and continuity, smoothing at positive lag.",
+      "acceptance_negative_control": "Check t=0 via dominated convergence; avoid t^-k estimates at zero lag; no nonlinear regularity conclusion.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G014",
+      "name": "GGH_HEAT_LIFT",
+      "inputs": [
+        "G017",
+        "G013",
+        "G018"
+      ],
+      "role": "COMMON",
+      "output_contract": "E a is homogeneous Stokes lift with S_T E a=(a,0), isometric in the graph norm.",
+      "acceptance_negative_control": "Not a nonlinear graph hit except special data; compute actual seed residual after G023.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G015",
+      "name": "GGH_FORCED_STOKES",
+      "inputs": [
+        "G006",
+        "G012",
+        "G013"
+      ],
+      "role": "COMMON",
+      "output_contract": "Smooth modal forced integrating-factor construction in actual frequency variables.",
+      "acceptance_negative_control": "DC01 assumes smooth scalar primitive on R; construct real/imaginary/vector split and preserve initial condition before extending.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G016",
+      "name": "GGH_MAXIMAL_REGULARITY",
+      "inputs": [
+        "G015",
+        "G012"
+      ],
+      "role": "COMMON",
+      "output_contract": "Uniform native Stokes energy and weak-derivative estimates, including Euclidean integral version.",
+      "acceptance_negative_control": "Test zero frequency and nu>0; constants independent of modal cutoff; DC02 differentiable primitive must be extended to AC data.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G017",
+      "name": "GGH_STOKES_INVERSE",
+      "inputs": [
+        "G009",
+        "G012",
+        "G015",
+        "G016"
+      ],
+      "role": "COMMON",
+      "output_contract": "Actual Stokes bijection S_T and both inverse laws with native velocity, initial trace and arbitrary forcing.",
+      "acceptance_negative_control": "Use dense-class Cauchy construction and pass equation/trace; defining X as Y alone is not native realization.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G018",
+      "name": "GGH_GRAPH_ISOMETRY",
+      "inputs": [
+        "G017"
+      ],
+      "role": "COMMON",
+      "output_contract": "Exact pulled-back real Hilbert norm and equivalence to original intersection norm.",
+      "acceptance_negative_control": "All subsequent adjoints use this norm; explicitly compare weighted product and intersection norm, not equality by notation.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G019",
+      "name": "GGH_SMOOTH_CORE",
+      "inputs": [
+        "G018",
+        "G003",
+        "G005"
+      ],
+      "role": "SUPPORT",
+      "output_contract": "Dense smooth Stokes reference paths and smooth coordinate pairs, with solenoidal and reality preservation.",
+      "acceptance_negative_control": "No density of exact NSE hits; Euclidean frequency approximants must respect origin and real transverse condition.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G020",
+      "name": "GGH_HILBERT_COMPLETE",
+      "inputs": [
+        "G014",
+        "G018"
+      ],
+      "role": "COMMON",
+      "output_contract": "Core Stokes-Hilbert packet for native safe X: S_T, E, complete metric, trace and native coordinate identification.",
+      "acceptance_negative_control": "Smooth reference-density and projective-level extras may be added from G019; they do not block a minimal direct safe route.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G021",
+      "name": "GGH_PRODUCT_ESTIMATE",
+      "inputs": [
+        "G020",
+        "G007"
+      ],
+      "role": "COMMON",
+      "output_contract": "Safe bound ||B_raw(v,h)||_{H^(s-1)}<=C_s||v||_Hs||h||_Hs and its L2_t extension; symmetric form as needed.",
+      "acceptance_negative_control": "H^(s-1) algebra at s>d/2+1; verify both domains; optional critical fractional estimate separate.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G022",
+      "name": "GGH_DUHAMEL",
+      "inputs": [
+        "G021",
+        "G017"
+      ],
+      "role": "COMMON",
+      "output_contract": "Q=S_T^-1(0,-B_sym) bounded bilinear, zero trace, causal and norm bound O(sqrt(T)).",
+      "acceptance_negative_control": "Check sign by S_T(u-Q(u,u))=N(u); use cut forcing, not time truncation of paths.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G023",
+      "name": "GGH_QUADRATIC_GRAPH",
+      "inputs": [
+        "G022",
+        "G010",
+        "G018"
+      ],
+      "role": "COMMON",
+      "output_contract": "Total native normalized graph F=Id-Q_diag, target Ea, raw N=S_T F, residual r in normalized X.",
+      "acceptance_negative_control": "Verify target/graph-hit equivalence and exact zero forcing; do not mix raw and normalized adjoints.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G024",
+      "name": "GGH_FRECHET_DERIVATIVE",
+      "inputs": [
+        "G023"
+      ],
+      "role": "COMMON",
+      "output_contract": "Derivative L_u=I-Q(u,·)-Q(·,u) and remainder norm <=||Q||||h||².",
+      "acceptance_negative_control": "Check bounded Fréchet derivative, exact expansion, variation of L on whole X; no inverse premise.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G025",
+      "name": "GGH_SECOND_DERIVATIVE",
+      "inputs": [
+        "G024"
+      ],
+      "role": "COMMON",
+      "output_contract": "D²F=-2Q_sym, higher derivatives zero, exact midpoint relation F(u)-F(v)=L_{(u+v)/2}(u-v).",
+      "acceptance_negative_control": "Use actual symmetry or symmetrize Q; midpoint is in convex graph space, not necessarily a solution.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G026",
+      "name": "GGH_CAUSAL_PARTITION",
+      "inputs": [
+        "G022",
+        "G024",
+        "G018"
+      ],
+      "role": "COMMON",
+      "output_contract": "Actual graph-coordinate prefix projections and block energy split, causality and small diagonal on bounded layers.",
+      "acceptance_negative_control": "DC03 cut contract: initial coordinate in first block only; difference of cuts orthogonal; count chosen from M before u in layer.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G027",
+      "name": "GGH_CELL_INVERSE",
+      "inputs": [],
+      "role": "ABSTRACT",
+      "output_contract": "Neumann inverse of I-D for ||D||<=1/2, norm<=2, preservation of commuting prefix operators.",
+      "acceptance_negative_control": "Abstract complete Hilbert/Banach proof; D=0 and n=1 check; no smallness of full nonlinear linearization.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G028",
+      "name": "GGH_CAUSAL_ASSEMBLY",
+      "inputs": [
+        "G027"
+      ],
+      "role": "ABSTRACT",
+      "output_contract": "Finite causal inversion with P strictly advancing, H=(I-D)^-1 P, H^n=0 and both inverse laws.",
+      "acceptance_negative_control": "Check multiplication order R=(sum H^j)S and both left/right inverses; require supplied cut axioms, not actual PDE here.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G029",
+      "name": "GGH_GLOBAL_RESPONSE",
+      "inputs": [
+        "G024",
+        "G026",
+        "G028"
+      ],
+      "role": "COMMON",
+      "output_contract": "R_u actual bounded inverse of L_u on every supplied safe graph path; both inverse equations and bounded-layer constants.",
+      "acceptance_negative_control": "DC03–DC06 apply after actual cuts; transport raw Y inverse by S_T; no uniformity on unbounded orbit.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G030",
+      "name": "GGH_BOUNDED_LAYER",
+      "inputs": [
+        "G025",
+        "G029"
+      ],
+      "role": "COMMON",
+      "output_contract": "For each M finite K_M bounding ||R_w|| on ||w||<=M; midpoint Lipschitz bound and closed bounded graph-image layer.",
+      "acceptance_negative_control": "If u_n bounded and F(u_n) Cauchy, then u_n Cauchy. Do not claim global properness or uniform solution bounds.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G031",
+      "name": "GGH_LOCAL_ADMISSION",
+      "inputs": [
+        "G022",
+        "G014"
+      ],
+      "role": "COMMON",
+      "output_contract": "Small-data finite-horizon hit by contraction; local arbitrary-datum hit via short-T gain, explicit ball radius.",
+      "acceptance_negative_control": "DC08 4 beta||b||<1; beta=||Q||. Local small time and fixed-horizon small datum are different quantifiers.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G032",
+      "name": "GGH_UNIQUENESS",
+      "inputs": [
+        "G025",
+        "G029",
+        "G023"
+      ],
+      "role": "COMMON",
+      "output_contract": "Global injectivity of normalized graph under pointwise inverse at all midpoints; same trace/forcing unique velocity.",
+      "acceptance_negative_control": "For F(u)=F(v), apply inverse at midpoint. No all-data existence or arbitrary weak uniqueness needed.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G033",
+      "name": "GGH_GRAPH_SOUNDNESS",
+      "inputs": [
+        "G023",
+        "G021",
+        "G009"
+      ],
+      "role": "COMMON",
+      "output_contract": "Native soundness for graph hits, actual projected momentum and continuous exact trace; pressure/smoothing in calibrated class.",
+      "acceptance_negative_control": "Pressure gauge and weak product identified physically; no need to prove universal hit to establish implication.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G034",
+      "name": "GGH_GRAPH_COMPLETENESS",
+      "inputs": [
+        "G033",
+        "G017"
+      ],
+      "role": "SUPPORT",
+      "output_contract": "Converse native regular-trajectory-to-graph-hit map for registered solution class.",
+      "acceptance_negative_control": "Endpoint through T vs maximal lifetime strict >T requires valid restart; distinguish H^s initial from C-infinity initial.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G035",
+      "name": "GGH_ADMITTED_DOMAIN",
+      "inputs": [
+        "G023",
+        "G032"
+      ],
+      "role": "COMMON",
+      "output_contract": "Actual admitted set D_i and unique selected solution on D_i, with safe/smooth/critical carriers indexed.",
+      "acceptance_negative_control": "No measurable selected MMSM image substituted for D_i; choice only for admitted data.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G036",
+      "name": "GGH_ADMISSION_OPEN",
+      "inputs": [
+        "G031",
+        "G029",
+        "G035"
+      ],
+      "role": "COMMON",
+      "output_contract": "Open admitted set and local inverse chart from shadow h=R_u E b+R_u Q(h,h).",
+      "acceptance_negative_control": "Quantify a local radius at actual hit, not a global ball; fixed-point beta must be norm of R_u Q, not beta from seed alone.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G037",
+      "name": "GGH_READOUT_QUOTIENT",
+      "inputs": [
+        "G035",
+        "G033"
+      ],
+      "role": "SUPPORT",
+      "output_contract": "Setoid on sound witnesses, equality of readout, quotient and typed readout to D_i.",
+      "acceptance_negative_control": "Raw encoding may not inject; no topology or fallback exactness asserted.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G038",
+      "name": "GGH_READOUT_INJECTIVE",
+      "inputs": [
+        "G037"
+      ],
+      "role": "SUPPORT",
+      "output_contract": "Injectivity of descended readout; velocity equality from G032 if needed.",
+      "acceptance_negative_control": "Equality of classes is exactly equivalence by readout; does not prove ambient retraction injectivity.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G039",
+      "name": "GGH_REPRESENTATION_SURJECTIVE",
+      "inputs": [
+        "G037",
+        "G035"
+      ],
+      "role": "SUPPORT",
+      "output_contract": "Surjective readout on already admitted D_i; exact-hit witness or matched chart/reference construction.",
+      "acceptance_negative_control": "If narrower certificate family, explicitly prove membership, using G019 and donor hypotheses if required; fallback cannot prove coverage.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G040",
+      "name": "GGH_REPRESENTATION_IDENTITY",
+      "inputs": [
+        "G038",
+        "G039"
+      ],
+      "role": "SUPPORT",
+      "output_contract": "Bijection Qrep_i~D_i and optional total fallback retraction with exact fidelity iff admission.",
+      "acceptance_negative_control": "A quotient of regular witnesses is not the whole nonlinear ambient space; set equivalence distinct from diffeomorphism.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G041",
+      "name": "GGH_SOLUTION_CHART",
+      "inputs": [
+        "G036",
+        "G029"
+      ],
+      "role": "B_ENGINE",
+      "output_contract": "C1 solution chart on open admitted safe data via inverse-function theorem or differentiated contraction, patch by G032.",
+      "acceptance_negative_control": "Only at actual hits; all-level Frechet chart optional; safe Banach C1 suffices for radial closure.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G042",
+      "name": "GGH_TANGENT_RESPONSE",
+      "inputs": [
+        "G041",
+        "G025",
+        "G029"
+      ],
+      "role": "B_ENGINE",
+      "output_contract": "J_a=R_u E, trace J_a=Id; radial identity J_a a=u+R_u Q(u,u); second derivative when C2 supplied.",
+      "acceptance_negative_control": "Differentiate F(u(a))=Ea; datum derivative not certificate or physical-time derivative.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G043",
+      "name": "GGH_TANGENT_METRIC",
+      "inputs": [
+        "G042"
+      ],
+      "role": "SUPPORT",
+      "output_contract": "Closed tangent range and transported metric from trace left inverse.",
+      "acceptance_negative_control": "Show J bounded below, hence image closed; nonlinear solution manifold need not be a vector space.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G044",
+      "name": "GGH_LIE_TRANSPORT",
+      "inputs": [
+        "G042",
+        "G007"
+      ],
+      "role": "SUPPORT",
+      "output_contract": "Smooth solenoidal Lie bracket transported by J_a on actual smooth tangent fibre.",
+      "acceptance_negative_control": "Requires smooth-level compatible chart and bracket closure; no continuity in rough Hilbert topology by default.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G045",
+      "name": "GGH_TANGENT_DENSITY",
+      "inputs": [
+        "G043",
+        "G019"
+      ],
+      "role": "SUPPORT",
+      "output_contract": "Density of smooth tangent directions in closed tangent image for same chart and data level.",
+      "acceptance_negative_control": "Use continuous J and dense smooth data; not a claim about nonlinear manifold density or Lie bracket continuity.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G046",
+      "name": "GGH_RELATIVE_DENSITY",
+      "inputs": [
+        "G036",
+        "G019"
+      ],
+      "role": "SUPPORT",
+      "output_contract": "Smooth core dense relative to D_i and in linear reference/heat spaces, three separate statements.",
+      "acceptance_negative_control": "Relative density only; approximating regular points by smooth regular points does not admit missing data.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G047",
+      "name": "GGH_RADIAL_COMPONENTS",
+      "inputs": [
+        "G036"
+      ],
+      "role": "B_ENGINE",
+      "output_contract": "Open log-amplitude admission set on each nonzero direction and connected interval components.",
+      "acceptance_negative_control": "Use continuity of ray map and openness; countable components via rational anchors, no single-interval assumption.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G048",
+      "name": "GGH_ACCESSIBLE_FRONTIER",
+      "inputs": [
+        "G047"
+      ],
+      "role": "SUPPORT",
+      "output_contract": "Borel accessible endpoint relation by semicontinuity of rationally anchored interval endpoint maps.",
+      "acceptance_negative_control": "Check infinite endpoints discarded and relative Borel subsets; not required for topological first endpoint.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G049",
+      "name": "GGH_NULL_FRONTIER",
+      "inputs": [
+        "G048",
+        "G047"
+      ],
+      "role": "SUPPORT",
+      "output_contract": "Finite-dimensional radial frontier nullity via Tonelli and dilation or polar coordinates.",
+      "acceptance_negative_control": "Need Borel measurable F and d_V>=1; scaling factor integral positive; no statement about entire complement.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G050",
+      "name": "GGH_TERMINAL_DUALITY",
+      "inputs": [
+        "G047",
+        "G031"
+      ],
+      "role": "B_ENGINE",
+      "output_contract": "For open admission containing a small ball, missing target gives first finite radial endpoint; iff absence and totality.",
+      "acceptance_negative_control": "Only uses topology; not Borel/null frontier; neither branch asserted without actual proof.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G051",
+      "name": "GGH_TANGENT_LIBRARY",
+      "inputs": [
+        "G018"
+      ],
+      "role": "SPECTRAL_SUPPORT",
+      "output_contract": "Finite orthonormal library with coefficient isometry and nested exhaustive basis in separable native X.",
+      "acceptance_negative_control": "Allow finite-dimensional exhaustion; do not assume every prime-band label is basis vector.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G052",
+      "name": "GGH_SPATIAL_BANDS",
+      "inputs": [
+        "G011",
+        "G003"
+      ],
+      "role": "SPECTRAL_SUPPORT",
+      "output_contract": "Measurable disjoint spatial band partition respecting conjugate symmetry and weighted norm Pythagoras.",
+      "acceptance_negative_control": "Euclidean continuous spectral bands not finite rank; prime labels not arithmetic positivity proof.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G053",
+      "name": "GGH_TEMPORAL_BANDS",
+      "inputs": [
+        "G051",
+        "G052",
+        "G018"
+      ],
+      "role": "SPECTRAL_SUPPORT",
+      "output_contract": "Genuinely finite-dimensional space-time forcing and initial-coordinate subspaces; pullback to actual X.",
+      "acceptance_negative_control": "Temporal truncation compulsory if finite rank used; retain trace coordinate and norm scaling.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G054",
+      "name": "GGH_LIBRARY_EXHAUSTION",
+      "inputs": [
+        "G051",
+        "G053"
+      ],
+      "role": "SPECTRAL_SUPPORT",
+      "output_contract": "Nested orthogonal projection strong exhaustion and norm<=1, with exact finite library IDs.",
+      "acceptance_negative_control": "Strong pointwise convergence, not uniform operator-norm convergence on infinite-dimensional unit ball.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G055",
+      "name": "GGH_TANGENT_GRAM",
+      "inputs": [
+        "G024",
+        "G051"
+      ],
+      "role": "SPECTRAL_SUPPORT",
+      "output_contract": "Xi=L i_m, coefficient C_m=Xi*Xi, residual G_m=Xi Xi*, b=Xi*r with typed carriers.",
+      "acceptance_negative_control": "C_m lives in coefficients, G_m in target; record adjoints for actual real norms; permit kernel.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G056",
+      "name": "GGH_GRAM_MONOTONICITY",
+      "inputs": [
+        "G055",
+        "G054",
+        "G061"
+      ],
+      "role": "SPECTRAL_SUPPORT",
+      "output_contract": "Positive monotone G_m<=G and strong convergence for fixed u,r; resolvent comparison.",
+      "acceptance_negative_control": "No uniform cutoff along unbounded orbit; prove inverse order for strictly positive I+G_m.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G057",
+      "name": "GGH_SCHUR_REDUCTION",
+      "inputs": [
+        "G055"
+      ],
+      "role": "SPECTRAL_SUPPORT",
+      "output_contract": "Finite least-squares normal equation and minimum residual with range-restricted pseudoinverse.",
+      "acceptance_negative_control": "Check b perpendicular ker Xi; singular blocks require range and minimum-norm convention.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G058",
+      "name": "GGH_PACKET_SCORE",
+      "inputs": [
+        "G055"
+      ],
+      "role": "SPECTRAL_SUPPORT",
+      "output_contract": "Finite score expansion J(i_m c)=2<b,c>-<c,(I+C_m)c> in real inner product.",
+      "acceptance_negative_control": "Test c=0 and r=0; a nonoptimal score can be negative, no floor follows.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G059",
+      "name": "GGH_OPTIMAL_PACKET",
+      "inputs": [
+        "G058"
+      ],
+      "role": "SPECTRAL_SUPPORT",
+      "output_contract": "Unique regularized maximizer c* and value, residual-space identity using (I+G_m)^-1.",
+      "acceptance_negative_control": "I+C_m strictly positive even singular C_m; don't import unregularized inverse on kernel.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G060",
+      "name": "GGH_PACKET_CERTIFICATE",
+      "inputs": [
+        "G059",
+        "G064",
+        "G054"
+      ],
+      "role": "SPECTRAL_SUPPORT",
+      "output_contract": "Finite-packet bridge using exact full score optimizer and norm-plus-L tail with slack.",
+      "acceptance_negative_control": "DC13 requires full mass >=2 eta||r||² and explicit approximation error <=eta||r||²; m may depend on u,r, eta may not depend on sigma.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G061",
+      "name": "GGH_TANGENT_GP",
+      "inputs": [
+        "G024"
+      ],
+      "role": "A_ENGINE",
+      "output_contract": "Full bounded positive G=L L* in normalized residual Hilbert space; pointwise adjoint identities.",
+      "acceptance_negative_control": "No invertibility needed for positivity; pointwise lower spectrum if invertible is not uniform along orbit.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G062",
+      "name": "GGH_RESPONSE_GP",
+      "inputs": [
+        "G029"
+      ],
+      "role": "SPECTRAL_SUPPORT",
+      "output_contract": "Full response Gram R*R with quadratic evaluation ||Rr||² and exact inverse correction.",
+      "acceptance_negative_control": "Pseudoinverse is a separate closed-range variant; no finite projection automatically equals full inverse.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G063",
+      "name": "GGH_GRAM_DUALITY",
+      "inputs": [
+        "G061",
+        "G062"
+      ],
+      "role": "SPECTRAL_SUPPORT",
+      "output_contract": "Full inverse Gram correspondence G^-1=R*R, optional closed-range pseudoinverse variant.",
+      "acceptance_negative_control": "Check order of operator products and source/target; kernel case separately proved.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G064",
+      "name": "GGH_CAYLEY",
+      "inputs": [
+        "G061"
+      ],
+      "role": "A_ENGINE",
+      "output_contract": "For bounded L, A_res=(I+LL*)^-1 via coercivity and closed dense range; C=I-A_res positive contraction.",
+      "acceptance_negative_control": "No inverse L or spectral measure needed to construct resolvent. Prove unique normal equation, ||A_res||<=1, perturbation identity.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G065",
+      "name": "GGH_COMPLEMENTARY_CAYLEY",
+      "inputs": [
+        "G063",
+        "G064"
+      ],
+      "role": "SPECTRAL_SUPPORT",
+      "output_contract": "Complementarity of tangent and response contraction, with kernel term in closed-range variant.",
+      "acceptance_negative_control": "In invertible case C+C_rsp=I; do not omit P_ker for finite singular Gram.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G066",
+      "name": "GGH_HAUSDORFF_MOMENTS",
+      "inputs": [
+        "G064"
+      ],
+      "role": "SPECTRAL_SUPPORT",
+      "output_contract": "Positive normalized spectral/Hausdorff moments m_k on [0,1] from actual C and r!=0.",
+      "acceptance_negative_control": "If r=0 avoid division; measure realization requires same native spectral carrier, not just a scalar moment table.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G067",
+      "name": "GGH_HVR",
+      "inputs": [
+        "G066"
+      ],
+      "role": "SPECTRAL_SUPPORT",
+      "output_contract": "Moment generating resolvent and integral for |z|<1; optional response endpoint with G065.",
+      "acceptance_negative_control": "Complexify real space; justify geometric series/termwise integration, endpoint passage separately.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G068",
+      "name": "GGH_BKQR_HERGLOTZ",
+      "inputs": [
+        "G067"
+      ],
+      "role": "SPECTRAL_SUPPORT",
+      "output_contract": "Herglotz positive-real transform H_+=2H-1 on disk and optional BKQR identity on same native coordinates.",
+      "acceptance_negative_control": "Require literal carrier comparison before using arithmetic MasterPackage; no automatic equivalence or coverage.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G069",
+      "name": "GGH_SPECTRAL_MASS",
+      "inputs": [
+        "G066"
+      ],
+      "role": "SPECTRAL_SUPPORT",
+      "output_contract": "Quantitative first moment/spectral-cell mass implication both ways with explicit constants.",
+      "acceptance_negative_control": "No uniform mass without actual measure estimate; eps->delta conversion requires eps<1; handle zero r separately.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G070",
+      "name": "GGH_DIRECTIONAL_COERCIVITY",
+      "inputs": [
+        "G029",
+        "G064"
+      ],
+      "role": "A_ENGINE",
+      "output_contract": "Directional coercivity receiver from h=tRr and full score inequality, no finite library required.",
+      "acceptance_negative_control": "Choose t=||r||²/(||r||²+||Rr||²); include zero r. Uniform directional bound is a distinct open premise.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G071",
+      "name": "GGH_CERTIFICATE_TIME",
+      "inputs": [
+        "G023"
+      ],
+      "role": "A_ENGINE",
+      "output_contract": "Certificate time parameter, actual entire physical path U and normalized residual energy definition.",
+      "acceptance_negative_control": "Physical time and certificate time never interchanged; residual does not mean physical dissipation.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G072",
+      "name": "GGH_CANONICAL_SEED",
+      "inputs": [
+        "G071",
+        "G014"
+      ],
+      "role": "A_ENGINE",
+      "output_contract": "Heat seed U(0)=Ea, r(0)=-Q(Ea,Ea), exact initial residual and bound.",
+      "acceptance_negative_control": "Check sign from normalized F and zero forcing coordinate; seed need not solve NSE.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G073",
+      "name": "GGH_NORMAL_FLOW",
+      "inputs": [
+        "G071",
+        "G064"
+      ],
+      "role": "A_ENGINE",
+      "output_contract": "Canonical vector field V=-L* A_res r/(1+||r||), defined on full graph space.",
+      "acceptance_negative_control": "Raw-coordinate donor via isometric S_T transport; V defined even when r=0; no orbit theorem yet.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G074",
+      "name": "GGH_VECTORFIELD_REGULARITY",
+      "inputs": [
+        "G073",
+        "G024",
+        "G064"
+      ],
+      "role": "A_ENGINE",
+      "output_contract": "Local Lipschitz vector field via operator product difference, resolvent and reciprocal-norm Lipschitz; local ODE.",
+      "acceptance_negative_control": "Do not differentiate norm at zero; require actual Banach ODE or prove integral contraction in C([0,h],X).",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G075",
+      "name": "GGH_SPEED_BOUND",
+      "inputs": [
+        "G073",
+        "G064"
+      ],
+      "role": "A_ENGINE",
+      "output_contract": "Exact normal equation square identity and half-speed bound on entire X.",
+      "acceptance_negative_control": "DC10 supplied z equation; test r=0 and scalar L=1 where bound sharp; finite displacement not bounded orbit.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G076",
+      "name": "GGH_GLOBAL_CERTIFICATE_FLOW",
+      "inputs": [
+        "G074",
+        "G075",
+        "G072"
+      ],
+      "role": "A_ENGINE",
+      "output_contract": "Global certificate orbit by Cauchy extension at finite certificate endpoint.",
+      "acceptance_negative_control": "Use complete X and local ODE at limit, no uniform large-ball existence needed; no physical target hit asserted.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G077",
+      "name": "GGH_RESIDUAL_DISSIPATION",
+      "inputs": [
+        "G076",
+        "G064"
+      ],
+      "role": "A_ENGINE",
+      "output_contract": "Exact residual ODE r'=-C r/(1+R) and E'=-d/(1+R), integrated dissipation.",
+      "acceptance_negative_control": "Use E=R²/2 and d=<r,C r>; factor two if using R²; handle stationary r=0.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G078",
+      "name": "GGH_EXPONENTIAL_CONTRACTION",
+      "inputs": [
+        "G077"
+      ],
+      "role": "A_ENGINE",
+      "output_contract": "Conditional uniform floor -> exponential residual estimate with alpha=eta/(1+R0).",
+      "acceptance_negative_control": "Floor is explicit hypothesis for receiver, not proof dependency requiring G085 first; alpha constant per instance.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G079",
+      "name": "GGH_FINITE_LENGTH",
+      "inputs": [
+        "G078",
+        "G075"
+      ],
+      "role": "A_ENGINE",
+      "output_contract": "Conditional finite-length and strong-limit tail bound R0/(2alpha)e^-alpha sigma.",
+      "acceptance_negative_control": "L1 from exponential bound, not L2; verify continuous orbit limit not just integer subsequence.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G080",
+      "name": "GGH_CONDITIONAL_TARGET_HIT",
+      "inputs": [
+        "G079",
+        "G033",
+        "G032"
+      ],
+      "role": "A_ENGINE",
+      "output_contract": "Conditional unique native graph-hit receiver from uniform floor, graph continuity and raw target readout.",
+      "acceptance_negative_control": "Do not claim actual G085 floor; finite-library donor has extra hypotheses. Additional recurrent-layer receiver in CLOSURE_REFINEMENTS is not replacement.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G081",
+      "name": "GGH_RESIDUAL_CONTROL",
+      "inputs": [
+        "G077",
+        "G075"
+      ],
+      "role": "A_ENGINE",
+      "output_contract": "Unconditional-on-floor residual monotonicity and integrated squared-speed control along actual orbit.",
+      "acceptance_negative_control": "With d=<r,C r>, ||U'||²<=d/(1+R)²<=-E'; not L1 or graph bound; optional dyadic tail receiver needs extra decay.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G082",
+      "name": "GGH_FORCED_ORBIT_CALIBRATION",
+      "inputs": [
+        "G081",
+        "G023"
+      ],
+      "role": "A_ENGINE",
+      "output_contract": "Actual physical trace a_sigma and forcing g_sigma of off-shell U_sigma; exact residual components and norm budgets.",
+      "acceptance_negative_control": "Use normalized S_T and g=N_force, distinguish Stokes forcing f=g-B; any energy estimate must include g.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G083",
+      "name": "GGH_ORBIT_ACTION_BOUND",
+      "inputs": [
+        "G082"
+      ],
+      "role": "OPEN_A",
+      "output_contract": "Actual independently derived uniform graph/action estimate on the forced orbit, if available.",
+      "acceptance_negative_control": "Open; bounded residual/weighted numerator is not bounded graph denominator. Cofinal bounded-layer candidate is separately weaker sufficient provider, not proof of this original milestone.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G084",
+      "name": "GGH_UNIFORM_RESPONSE",
+      "inputs": [
+        "G029",
+        "G082"
+      ],
+      "role": "OPEN_A",
+      "output_contract": "Actual uniform directional ratio ||R_U r||/||r|| bound along nonzero residual times.",
+      "acceptance_negative_control": "Independent estimate, not pointwise existence or bound on finite time. Don't infer from orbit recurrence alone before proving convergence.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G085",
+      "name": "GGH_UNIVERSAL_GRAM_FLOOR",
+      "inputs": [
+        "G077",
+        "G064"
+      ],
+      "role": "OPEN_A",
+      "output_contract": "Actual positive uniform native Gram floor before all certificate times, per fixed i,a.",
+      "acceptance_negative_control": "Open; G080 receiver downstream; alternative donor proofs require their specific gates; recurrence/decay candidate does not discharge GGH-0848.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G086",
+      "name": "GGH_EHRENFEST_OBSERVABLE",
+      "inputs": [
+        "G018",
+        "G033",
+        "G035"
+      ],
+      "role": "B_ENGINE",
+      "output_contract": "Weighted graph observable W at stated level, actual numerator bound and escape coordinate on nonzero admitted ray.",
+      "acceptance_negative_control": "Registered critical AB59 vs safe S2 distinguished; constant independent of unknown endpoint; no nonzero trace lower bound for arbitrary forced path without proof.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G087",
+      "name": "GGH_EHRENFEST_DERIVATIVE",
+      "inputs": [
+        "G086",
+        "G042"
+      ],
+      "role": "B_ENGINE",
+      "output_contract": "Exact normalized datum differential and radial response identity; signed oriented log-amplitude flux.",
+      "acceptance_negative_control": "Do not bound absolute flux by scalar numerator alone; use same norm and observable, actual admitted hit only.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G088",
+      "name": "GGH_TOWER_OSGOOD",
+      "inputs": [],
+      "role": "ABSTRACT",
+      "output_contract": "Scalar tower intervals with divergent charge, locally Lipschitz Theta and a.e. chain rule.",
+      "acceptance_negative_control": "Can construct independently of PDE; fix phi before path estimates, handle jump points/plateaus and q=1.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G089",
+      "name": "GGH_PRIME_OSGOOD_CONDITION",
+      "inputs": [
+        "G087",
+        "G088"
+      ],
+      "role": "OPEN_B",
+      "output_contract": "Actual ambient locally bounded K (AB63) or independent oriented integral for first radial component.",
+      "acceptance_negative_control": "Open; local boundedness on admitted set alone is automatic and insufficient; no majorant using solution beyond first endpoint.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G090",
+      "name": "GGH_OSGOOD_CLOSURE",
+      "inputs": [
+        "G087",
+        "G088",
+        "G030",
+        "G031",
+        "G036"
+      ],
+      "role": "B_ENGINE",
+      "output_contract": "Conditional first-endpoint exclusion receiver with initial charge, independent numerator bound and bounded-layer continuation.",
+      "acceptance_negative_control": "No Borel/null-frontier prerequisite. Accept B_K or B_path as explicit premise; no proof of AB63 by conditional theorem.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G091",
+      "name": "GGH_COVERAGE",
+      "inputs": [
+        "G035",
+        "G033",
+        "G032"
+      ],
+      "role": "COVERAGE",
+      "output_contract": "Quantified per-context/datum disjunction of complete native route instances, with actual provider proof and compatible receiver.",
+      "acceptance_negative_control": "Use COVERAGE_GATES.json OR-of-AND, not group list as conjunction; candidate new receivers require separate review and explicit gate extension.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G092",
+      "name": "GGH_NO_ACCESSIBLE_OBSTRUCTION",
+      "inputs": [
+        "G091",
+        "G050"
+      ],
+      "role": "SUPPORT",
+      "output_contract": "No accessible obstruction in covered contexts, exact consequence of totality and topology.",
+      "acceptance_negative_control": "Not an additional mandatory proof of GGH; method failure is not counterexample.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G093",
+      "name": "GGH_ALL_DATA_ADMISSION",
+      "inputs": [
+        "G091"
+      ],
+      "role": "COVERAGE",
+      "output_contract": "All original H^s data coverage with either identity of carrier or proved safe-upgrade adapter.",
+      "acceptance_negative_control": "If only smooth data, require actual uniformly bounded approximants or native propagation; density alone fails. G030 only for bounded-layer option.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G094",
+      "name": "GGH_ALL_HORIZONS",
+      "inputs": [
+        "G093"
+      ],
+      "role": "COVERAGE",
+      "output_contract": "All finite horizon coverage, direct quantifier or cofinal family plus restriction interface G095.",
+      "acceptance_negative_control": "A fixed T or finite list of horizons insufficient; use same viscosity/datum/context convention.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G095",
+      "name": "GGH_HORIZON_COMPATIBILITY",
+      "inputs": [
+        "G033",
+        "G032",
+        "G017"
+      ],
+      "role": "COMMON",
+      "output_contract": "Restriction maps on actual native trajectory spaces preserve equation, initial trace and uniqueness, with composition laws.",
+      "acceptance_negative_control": "Independent lemma on supplied hits; no all-horizon coverage premise; norm may change with T, restrict physically.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G096",
+      "name": "GGH_GLOBALIZATION",
+      "inputs": [
+        "G094",
+        "G095"
+      ],
+      "role": "GLOBAL_CONSEQUENCE",
+      "output_contract": "Compatible global trajectory assembled from unique finite hits with local X and ordinary solution property.",
+      "acceptance_negative_control": "No uniform-in-time Sobolev bound claimed; finite-horizon GGH statement does not require separate globalization proof.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G097",
+      "name": "GGH_ALL_VISCOSITIES",
+      "inputs": [
+        "G001",
+        "G023",
+        "G033"
+      ],
+      "role": "OPTIONAL_ADAPTER",
+      "output_contract": "Exact amplitude/time scaling from viscosity one to nu, original datum a=nu*v(0), horizon nu*T.",
+      "acceptance_negative_control": "All PDE terms scale nu²; preserve native path membership, no cross-domain/dimension result from viscosity scaling.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G098",
+      "name": "GGH_ALL_DOMAINS_DIMENSIONS",
+      "inputs": [
+        "G093",
+        "G094"
+      ],
+      "role": "COVERAGE",
+      "output_contract": "Unconditional original finite-horizon root over all finite d, both domains, all positive nu,T and safe integer s, all data.",
+      "acceptance_negative_control": "Direct family or explicit proven adapters; no open CX/provider or restricted physical model. G096 is consequence, not hidden premise.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G099",
+      "name": "GGH_FORMAL_VERIFICATION",
+      "inputs": [
+        "G098"
+      ],
+      "role": "OPERATIONAL",
+      "output_contract": "Future exact-source theorem/dependency verification on authorized assigned native E-backed Leaner.",
+      "acceptance_negative_control": "No executable code or compilation in this refinement; work check distinct from final certification.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    },
+    {
+      "id": "G100",
+      "name": "GGH_FULL_CONSTRUCTION",
+      "inputs": [
+        "G099"
+      ],
+      "role": "OPERATIONAL",
+      "output_contract": "Separate final certification and any required publication/admission record matching the exact unconditional root.",
+      "acceptance_negative_control": "No evidence promotion by plan, cache, source publication, or unrelated native pass; user authorization required.",
+      "kind": "PROPOSED_MATHEMATICAL_INTERFACE_NOT_LEAN_IMPORTS",
+      "review": "NOT_ASSESSED",
+      "evidence": []
+    }
+  ],
+  "route_gates": [
+    {
+      "owner": "G091",
+      "requires": "actual per-context/datum disjunction",
+      "alternatives": [
+        {
+          "provider": "G085 actual A_floor instance",
+          "receiver": "G080 conditional receiver with all native hypotheses discharged"
+        },
+        {
+          "provider": "G089 actual B_K or B_path instance",
+          "receiver": "G090 conditional receiver with all native hypotheses discharged"
+        }
+      ],
+      "status": "OPEN"
+    },
+    {
+      "owner": "G093",
+      "alternatives": [
+        "Exact original H^s carrier already covered",
+        "Independently proved safe-level bounded-approximation or propagation adapter"
+      ],
+      "status": "OPEN_WHERE_REQUIRED"
+    },
+    {
+      "owner": "G094",
+      "alternatives": [
+        "All T direct",
+        "Cofinal horizons plus actual G095 restriction"
+      ],
+      "status": "OPEN_COVERAGE"
+    },
+    {
+      "owner": "G098",
+      "alternatives": [
+        "Direct all nu coverage",
+        "Unit viscosity coverage and G097 exact scaling"
+      ],
+      "status": "OPEN"
+    }
+  ],
+  "conditional_research_notes": [
+    {
+      "id": "N0",
+      "title": "Carrier and norm discipline",
+      "groups": [
+        "G001",
+        "G002",
+        "G003",
+        "G009",
+        "G010",
+        "G011",
+        "G012",
+        "G017",
+        "G018",
+        "G020",
+        "G023",
+        "G024",
+        "G025",
+        "G029",
+        "G055",
+        "G061",
+        "G062",
+        "G063",
+        "G064",
+        "G070",
+        "G071",
+        "G073"
+      ],
+      "status": "PROPOSED_TYPE_CONTRACT",
+      "new_milestones": 0
+    },
+    {
+      "id": "N1",
+      "title": "Coercive normal-equation resolvent, no spectral machinery",
+      "groups": [
+        "G061",
+        "G064",
+        "G070",
+        "G073",
+        "G074",
+        "G075",
+        "G076",
+        "G077"
+      ],
+      "status": "CONDITIONAL_PAPER_CONSTRUCTION_TO_REVIEW",
+      "new_milestones": 0
+    },
+    {
+      "id": "N2",
+      "title": "Bounded cofinal subsequence to uniform floor",
+      "groups": [
+        "G025",
+        "G029",
+        "G030",
+        "G070",
+        "G076",
+        "G077",
+        "G078",
+        "G079",
+        "G080",
+        "G081",
+        "G083",
+        "G084",
+        "G085"
+      ],
+      "status": "CONDITIONAL_PAPER_RECEIVER; REC_PROVIDER_OPEN",
+      "new_milestones": 0
+    },
+    {
+      "id": "N3",
+      "title": "Integrated coercivity and dyadic finite-length criterion",
+      "groups": [
+        "G075",
+        "G077",
+        "G078",
+        "G079",
+        "G080",
+        "G081",
+        "G085"
+      ],
+      "status": "CONDITIONAL_PAPER_RECEIVER; INTEGRATED_PROVIDER_OPEN",
+      "new_milestones": 0
+    },
+    {
+      "id": "N4",
+      "title": "Forced AB59 weighted numerator and non-escape test",
+      "groups": [
+        "G007",
+        "G021",
+        "G023",
+        "G033",
+        "G081",
+        "G082",
+        "G083",
+        "G085",
+        "G086",
+        "G087"
+      ],
+      "status": "CONDITIONAL_NATIVE_EXTENSION; NONESCAPE_PROVIDER_OPEN",
+      "new_milestones": 0
+    },
+    {
+      "id": "N5",
+      "title": "Negative controls and exact donor review",
+      "groups": [
+        "G029",
+        "G030",
+        "G035",
+        "G036",
+        "G047",
+        "G048",
+        "G049",
+        "G050",
+        "G056",
+        "G060",
+        "G064",
+        "G069",
+        "G081",
+        "G082",
+        "G083",
+        "G084",
+        "G085",
+        "G086",
+        "G089",
+        "G090",
+        "G091",
+        "G093",
+        "G098",
+        "G099",
+        "G100"
+      ],
+      "status": "REVIEW_GUARDS",
+      "new_milestones": 0
+    }
+  ]
+}

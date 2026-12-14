@@ -1,0 +1,23 @@
+-- MM36 | Scoped formal/evidence handoff | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role OPERATIONAL_GATE; status OPERATIONAL_NOT_AUTHORIZED; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: One exact mathematical MMSM target and all remaining assumptions explicit, separate from GGH certificate.
+-- COMMON PREREQUISITES: MM35
+-- Prior planning refs: MM35; references are not executable imports.
+-- V5 construction steps:
+-- 1. Freeze the exact mathematical endpoint, explicit inputs, chosen route proof packet, donor signatures and actual intended future module dependencies. Record any unresolved provider as OPEN rather than as an axiom or placeholder.
+-- 2. Only after explicit authorized A-Tier assignment, check the exact compatible source/toolchain and assigned native E-backed Leaner worker. This file is a planning note; no build is authorized by it.
+-- 3. Keep request-bound source/target/worker/terminal evidence separate from final certification, database admission and theorem-binary publication. A successful scoped work check cannot fill an unresolved analytical provider.
+-- 4. Preserve all original GGH evidence, project-goal authority, provider pin and cache rules. No local Lean/Lake/kernel run, CI polling or explicit hashing.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Before any native work, finish the chosen mathematical contracts, record exact source and remaining explicit CX, and obtain an assigned native E-backed Leaner worker. Static source preparation is not compilation authorization.
+-- 2. Keep native work pass, final certification, database admission and theorem-binary publication separate; no local Lean/Lake/kernel audit, explicit hashing, CI polling or fallback. This publication is comments only.
+-- SOURCE DONORS:
+-- [MMSM-FRONTIER] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Frontier.lean @ 27–54: MMSM; MMSM_of_routes; MMSM_with_exceptions. Input/output: For every Case i and positive viscosity ν, native spine + measurable selected image + CoverageRoute under μ i imply MMSM; exceptions gives null physical complement and null regular-to-selected gap.. Boundary: No universal GGH or probability provider constructed by this assembly.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [MMSM-GOAL] PROJECT_GOAL.txt @ sections 1–7: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS. Input/output: Fixed centered full-support Gaussian per d,Ω chosen before ν,h,budget; sound measurable selected global trace image of mass one.. Boundary: No goal change or evidence promotion.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0981 -> Spine/P10/G099_GGH_FORMAL_VERIFICATION/GGH_0981.lean
+-- GGH-0990 -> Spine/P10/G099_GGH_FORMAL_VERIFICATION/GGH_0990.lean
+-- GGH-0999 -> Spine/P10/G100_GGH_FULL_CONSTRUCTION/GGH_0999.lean
+-- GGH-1000 -> Spine/P10/G100_GGH_FULL_CONSTRUCTION/GGH_1000.lean
+-- ACCEPTANCE: A reviewed handoff specification only; future evidence is attached only upon matching authorized observations. No executable Lean or evidence promotion in this package.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

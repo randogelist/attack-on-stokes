@@ -1,0 +1,13 @@
+-- G043 GGH_TANGENT_METRIC: comment-only group navigation.
+-- Role SUPPORT; inputs G042; output Closed tangent range and transported metric from trace left inverse.; guard Show J bounded below, hence image closed; nonlinear solution manifold need not be a vector space.; notes none.
+-- GGH-0421: GGH_0421.lean — Define the tangent injection J_a=R_{u_a}E_T from the native data Hilbert space.
+-- GGH-0422: GGH_0422.lean — Prove J_a is bounded and linear.
+-- GGH-0423: GGH_0423.lean — Use tr J_a=I to derive a lower norm bound for J_a.
+-- GGH-0424: GGH_0424.lean — Prove its range is closed in the graph Hilbert space.
+-- GGH-0425: GGH_0425.lean — Equip the range with the inherited graph inner product.
+-- GGH-0426: GGH_0426.lean — Pull back this inner product to the datum tangent Hilbert space.
+-- GGH-0427: GGH_0427.lean — Establish positive definiteness and equivalence to the data norm.
+-- GGH-0428: GGH_0428.lean — Check local variation of the transported metric from the response continuity.
+-- GGH-0429: GGH_0429.lean — Identify the tangent space to the admitted solution chart with the range of J_a.
+-- GGH-0430: GGH_0430.lean — Export the tangent metric without asserting that the entire admitted solution manifold is linear.
+-- Review all matching donor contracts. No actual imports or proof.

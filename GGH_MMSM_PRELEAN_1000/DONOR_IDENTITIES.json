@@ -1,0 +1,738 @@
+{
+  "schema": "ggh-prelean-donor-catalog-v1",
+  "source_repository": "randogelist/attack-on-stokes",
+  "source_snapshot": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+  "classification": "STATIC_SOURCE_CANDIDATES_NOT_VERIFIED_IMPORTS",
+  "donors": [
+    {
+      "id": "ROOT",
+      "source": "Spine/GGH.lean",
+      "declarations": [
+        "AttackOnStokes.GGHAt",
+        "AttackOnStokes.GGH",
+        "AttackOnStokes.nativeResidual",
+        "AttackOnStokes.nativeGraph",
+        "AttackOnStokes.nativeTarget"
+      ],
+      "kind": "DIRECT_HEADER",
+      "limitation": "Abstract definitions only; instantiate actual real solenoidal safe spaces, norms and PDE maps.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/GGH.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "ROOTDOC",
+      "source": "endpoints/GGH_ENDPOINT.txt",
+      "declarations": [
+        "GGH root §1",
+        "Candidate 1 §2–4"
+      ],
+      "kind": "PAPER_CONTRACT",
+      "limitation": "Original safe H^s root; no universal existence or uniform floor supplied.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/endpoints/GGH_ENDPOINT.txt",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "FRONTIER",
+      "source": "endpoints/MAIN_FRONTIER.json",
+      "declarations": [
+        "M1–M8",
+        "DU",
+        "EH",
+        "CH01"
+      ],
+      "kind": "REGISTER",
+      "limitation": "Canonical public architecture; status stays at exact listed scope, not a proof.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/endpoints/MAIN_FRONTIER.json",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "BRIDGES",
+      "source": "endpoints/BRIDGE_IMPORT_DERIVATIONS.md",
+      "declarations": [
+        "M4.1–M6.7",
+        "DU01–03",
+        "EH01–05"
+      ],
+      "kind": "PAPER_DERIVATION",
+      "limitation": "Critical-space donor derivations and pinned source references; safe-space adaptation required.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/endpoints/BRIDGE_IMPORT_DERIVATIONS.md",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "REFINEMENTS",
+      "source": "endpoints/BRIDGE_NATIVE_SOURCE_REFINEMENTS.md",
+      "declarations": [
+        "ML_BESSEL",
+        "ML_GNS",
+        "ML_IFT",
+        "native-source refinement catalog"
+      ],
+      "kind": "INDEXED_DONOR",
+      "limitation": "Mathlib declarations located in indexed revision; multiplier normalization and native product/trace hypotheses remain.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/endpoints/BRIDGE_NATIVE_SOURCE_REFINEMENTS.md",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "STOKES",
+      "source": "Spine/M01/CriticalStokes.lean",
+      "declarations": [
+        "AttackOnStokes.CriticalStokesData",
+        "AttackOnStokes.criticalHeat_zeroTrace_split",
+        "AttackOnStokes.criticalHeat_normSq_split",
+        "AttackOnStokes.criticalDuhamelGraph",
+        "AttackOnStokes.criticalDuhamelGraph_add"
+      ],
+      "kind": "DIRECT_HEADER",
+      "limitation": "Abstract Stokes contract assumes its native coordinate realization; not a construction of actual Sobolev spaces.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M01/CriticalStokes.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "MODE",
+      "source": "Spine/M06/ScalarDecay.lean",
+      "declarations": [
+        "AttackOnStokes.gghStokesMode_square",
+        "AttackOnStokes.gghStokesMode_energy",
+        "AttackOnStokes.GGH_STOKES_FORCED_MODE_CONSTRUCTION",
+        "AttackOnStokes.GGH_FINITE_SPECTRAL_STOKES_DIFFERENTIAL",
+        "AttackOnStokes.GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET"
+      ],
+      "kind": "DIRECT_HEADER",
+      "limitation": "Scalar/finite-mode primitives; pass to complex real-compatible Fourier and Bochner limits, including low frequencies.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M06/ScalarDecay.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "FIX",
+      "source": "Spine/M02/CriticalFixedPoint.lean",
+      "declarations": [
+        "AttackOnStokes.criticalResponse_fixedPoint",
+        "AttackOnStokes.CriticalResponseWitness",
+        "AttackOnStokes.criticalResponse_targetHit"
+      ],
+      "kind": "DIRECT_HEADER",
+      "limitation": "Conditional abstract fixed point; instantiate calibrated bilinear bound, inverse and smallness; not global coverage.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M02/CriticalFixedPoint.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "HEATBUD",
+      "source": "Spine/M02/HeatBudgetAdmission.lean",
+      "declarations": [
+        "AttackOnStokes.heatBudgetGauge",
+        "AttackOnStokes.heatBudget_unit_iff",
+        "AttackOnStokes.heatBudget_strict_iff",
+        "AttackOnStokes.heatBudget_forwardInvariant",
+        "AttackOnStokes.heatBudget_frontier_enters_strict",
+        "AttackOnStokes.heatBudget_error_inside"
+      ],
+      "kind": "DIRECT_HEADER",
+      "limitation": "Scalar budget receivers; native budget bound and exact readout are separate.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M02/HeatBudgetAdmission.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "RESP",
+      "source": "Spine/M07/RegularRepresentation.lean",
+      "declarations": [
+        "AttackOnStokes.gghLinearized",
+        "AttackOnStokes.gghSmallOperatorInverse",
+        "AttackOnStokes.GGH_REFERENCE_INVERSE_STABILITY"
+      ],
+      "kind": "DIRECT_HEADER",
+      "limitation": "Abstract inverse stability; supply native maps and correct operator-norm estimates.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M07/RegularRepresentation.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "CELLS",
+      "source": "Spine/M07/RegularRepresentation.lean",
+      "declarations": [
+        "AttackOnStokes.gghFiniteCausalNilpotent",
+        "AttackOnStokes.GGHFiniteCellDecomposition",
+        "AttackOnStokes.GGH_FINITE_CELL_INVERSE",
+        "AttackOnStokes.GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS",
+        "AttackOnStokes.GGHOrthogonalCausalCuts",
+        "AttackOnStokes.GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS"
+      ],
+      "kind": "DIRECT_HEADER",
+      "limitation": "Finite-cell algebra is conditional on actual causal cuts and small diagonal; layer-uniform count must be proved.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M07/RegularRepresentation.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "REP",
+      "source": "Spine/M07/RegularRepresentation.lean",
+      "declarations": [
+        "AttackOnStokes.GGHGraphRegular",
+        "AttackOnStokes.GGHRegularRepresentative",
+        "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SOUND",
+        "AttackOnStokes.GGH_REGULAR_REPRESENTATION_APPROX",
+        "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ",
+        "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_INVERSE_DENSITY",
+        "AttackOnStokes.GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS",
+        "AttackOnStokes.GGHSmoothReferenceDense",
+        "AttackOnStokes.GGH_REGULAR_REPRESENTATION_QUOTIENT"
+      ],
+      "kind": "DIRECT_HEADER",
+      "limitation": "Native exact readout, actual reference density and inverse approximation still required; image only admitted domain.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M07/RegularRepresentation.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "READ",
+      "source": "Spine/M07/Readout.lean",
+      "declarations": [
+        "AttackOnStokes.GGHReadoutSetoid",
+        "AttackOnStokes.gghQuotientReadout",
+        "AttackOnStokes.gghQuotientReadout_injective",
+        "AttackOnStokes.gghQuotientReadout_surjective"
+      ],
+      "kind": "DIRECT_HEADER",
+      "limitation": "Set-theoretic quotient identities; surjectivity requires underlying readout coverage of the chosen codomain.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M07/Readout.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "RETRACT",
+      "source": "Spine/M09/RegularRetraction.lean",
+      "declarations": [
+        "AttackOnStokes.GGH_REGULAR_RETRACTION",
+        "AttackOnStokes.GGH_REGULAR_RETRACTION_SURJ",
+        "AttackOnStokes.GGH_REGULAR_RETRACTION_IDEMPOTENT",
+        "AttackOnStokes.GGH_INJECTIVITY_IFF_CLOSURE",
+        "AttackOnStokes.GGH_RETRACTION_ID_IFF_CLOSURE",
+        "AttackOnStokes.GGH_RETRACTION_COLLISION",
+        "AttackOnStokes.GGH_INJECTIVITY_IFF_SMOOTH_ADMISSION",
+        "AttackOnStokes.GGH_RETRACTION_CONTINUITY_IFF_INJECTIVITY"
+      ],
+      "kind": "DIRECT_HEADER",
+      "limitation": "Fallback retraction is exact only on regular data; injectivity iff closure does not prove closure.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M09/RegularRetraction.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "TANGENT",
+      "source": "Spine/GGH.lean",
+      "declarations": [
+        "AttackOnStokes.TangentLibrary",
+        "AttackOnStokes.TangentLibrary.correction",
+        "AttackOnStokes.packetScore",
+        "AttackOnStokes.CandidateOneFiniteGramPremise"
+      ],
+      "kind": "DIRECT_HEADER",
+      "limitation": "Actual orthonormal finite space-time libraries and a uniform floor must be constructed.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/GGH.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "PACKET",
+      "source": "Spine/M03/FinitePacket.lean",
+      "declarations": [
+        "AttackOnStokes.finitePacket_of_resolvent_tail"
+      ],
+      "kind": "DIRECT_HEADER",
+      "limitation": "Requires quantitative tail control for actual library approximation; no uniform cutoff bound inferred.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M03/FinitePacket.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "DUAL",
+      "source": "Spine/M04/DualGP.lean",
+      "declarations": [
+        "AttackOnStokes.normalEquation_mass",
+        "AttackOnStokes.normalEquation_halfBound",
+        "AttackOnStokes.packetScore_completion",
+        "AttackOnStokes.packetScore_le_normalMass",
+        "AttackOnStokes.packetScore_optimum"
+      ],
+      "kind": "DIRECT_HEADER",
+      "limitation": "Algebra of the actual normal equation with supplied solution; positivity alone is not uniform coercivity.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M04/DualGP.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "SPECTRAL",
+      "source": "Spine/M05/SpectralProvider.lean",
+      "declarations": [
+        "AttackOnStokes.FiniteSpectralMassPacket",
+        "AttackOnStokes.finiteSpectralMass_floor",
+        "AttackOnStokes.CandidateOneSpectralTailPremise",
+        "AttackOnStokes.finiteGram_of_spectralTail"
+      ],
+      "kind": "DIRECT_HEADER",
+      "limitation": "Conditional scalar/finite-packet reduction; prove actual spectral-measure realization and finite-library tail.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M05/SpectralProvider.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "FLOWDEF",
+      "source": "Spine/GGH.lean",
+      "declarations": [
+        "AttackOnStokes.IsCandidateOneNormalFlow",
+        "AttackOnStokes.GGH_CANDIDATE_1_FINITE_GRAM_COERCIVITY_CLOSURE"
+      ],
+      "kind": "DIRECT_HEADER",
+      "limitation": "Proposition/contract, not proof; global flow and actual uniform packet premise must be discharged.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/GGH.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "FLOW",
+      "source": "Spine/M06/NormalFlow.lean",
+      "declarations": [
+        "AttackOnStokes.normalFlow_pointwise",
+        "AttackOnStokes.finiteGramCoercivity_targetHit"
+      ],
+      "kind": "DIRECT_HEADER",
+      "limitation": "Pointwise and conditional normal-flow receiver; does not construct global orbit or uniform floor.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M06/NormalFlow.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "DECAY",
+      "source": "Spine/M06/ScalarDecay.lean",
+      "declarations": [
+        "AttackOnStokes.scalarDecay_of_deriv_le",
+        "AttackOnStokes.exponentialSpeed_tail",
+        "AttackOnStokes.targetHit_of_exponentialBounds"
+      ],
+      "kind": "DIRECT_HEADER",
+      "limitation": "Scalar differential and finite-length implications with explicit decay hypotheses.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M06/ScalarDecay.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "CLOSE",
+      "source": "Spine/M07/Closure.lean",
+      "declarations": [
+        "AttackOnStokes.candidateOne_finiteHorizonRegularity",
+        "AttackOnStokes.allDatumConditionalClosures_imply_GGHAt"
+      ],
+      "kind": "DIRECT_HEADER",
+      "limitation": "Conditional endpoint receiver; exact uniqueness and coverage inputs remain.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M07/Closure.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "COND",
+      "source": "Spine/M07/ConditionalPackage.lean",
+      "declarations": [
+        "AttackOnStokes.HeatBudgetReadoutWitness",
+        "AttackOnStokes.heatBudgetReadout_targetHit",
+        "AttackOnStokes.GGHConditionalCoverage",
+        "AttackOnStokes.conditionalPackage_GGHAt",
+        "AttackOnStokes.allContextsConditionalPackage_imply_GGH"
+      ],
+      "kind": "DIRECT_HEADER",
+      "limitation": "Explicit per-datum witnesses; receiver does not construct them.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M07/ConditionalPackage.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "BRREG",
+      "source": "endpoints/BRIDGE_REGISTER.txt",
+      "declarations": [
+        "B01–B10",
+        "O01–O09",
+        "E04.08 directional response bound"
+      ],
+      "kind": "PAPER_DERIVATION",
+      "limitation": "Native uniform response O07 and universal coverage O09 open; older M01–M07 is distinct numbering from public M1–M7.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/endpoints/BRIDGE_REGISTER.txt",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "ACTION",
+      "source": "endpoints/M6_ACTION_FRONTIER_B_TIER.md",
+      "declarations": [
+        "GGH_CRITICAL_ACTION_RESPONSE_EXPONENTIAL",
+        "GGH_LOGARITHMIC_BOUNDARY_ACTION",
+        "GGH_ACTION_COMPACTIFIED_ADMISSION",
+        "GGH_GLOBAL_FLAT_ADMISSION_GAUGE"
+      ],
+      "kind": "PAPER_DERIVATION",
+      "limitation": "Bound on existing inverse: ||R_u|| ≤ 4 exp(nu T+109 Z_T(u)) in calibrated critical graph; not a uniform action upper bound or safe response without adapter.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/endpoints/M6_ACTION_FRONTIER_B_TIER.md",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "RADIAL",
+      "source": "endpoints/DIFFERENTIAL_CLOSURE.txt",
+      "declarations": [
+        "AB38",
+        "AB39",
+        "AB59–AB64"
+      ],
+      "kind": "PAPER_DERIVATION",
+      "limitation": "Weighted observable and derivative, scalar tower identity, conditional AB64; AB63 and path bound explicitly open.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/endpoints/DIFFERENTIAL_CLOSURE.txt",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "AB",
+      "source": "endpoints/DIFFERENTIAL_CLOSURE_ENDPOINTS.json",
+      "declarations": [
+        "AB20–AB64",
+        "AB22 bounded layer",
+        "AB23 escape",
+        "AB28 viscosity scaling"
+      ],
+      "kind": "REGISTER",
+      "limitation": "Derivation index, not verified Lean declarations; AB63 open and AB64 conditional.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/endpoints/DIFFERENTIAL_CLOSURE_ENDPOINTS.json",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "GEOM",
+      "source": "A_TIER/GGH_DENSITY_EHRENFEST_IDENTITIES.md",
+      "declarations": [
+        "M1–M6",
+        "DU",
+        "EH",
+        "quantitative action and frontier identities"
+      ],
+      "kind": "PAPER_DERIVATION",
+      "limitation": "Admitted relative density and finite-section nullity do not imply universal admission.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/A_TIER/GGH_DENSITY_EHRENFEST_IDENTITIES.md",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "JUNCTION",
+      "source": "endpoints/CONJECTURAL_CLOSURE_JUNCTION.json",
+      "declarations": [
+        "CJ01",
+        "CJ03",
+        "CJ-C",
+        "CJ-O"
+      ],
+      "kind": "REGISTER",
+      "limitation": "Canonical Galerkin equivalences need actual compactness, trace and nonlinear limit; T3 first, other dimensions conditional; not a third proved coverage route.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/endpoints/CONJECTURAL_CLOSURE_JUNCTION.json",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "FOURIERREAL",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanReality.lean",
+      "declarations": [
+        "Mejor.Fourierman.fourierman_restart_hermitian",
+        "Mejor.Fourierman.fourierman_pressure_hermitian",
+        "Mejor.Fourierman.fourierman_euclidean_real_restart",
+        "Mejor.Fourierman.fourierman_torus_real_restart"
+      ],
+      "kind": "INDEXED_DONOR",
+      "limitation": "Selected local restart reality; extend to native safe-space transform/trajectory via exact normalization.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanReality.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "SECTOR",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/H1SectorPartition.lean",
+      "declarations": [
+        "PriorityIdentities.H1SectorPartition.sectorIndex_eq_iff",
+        "PriorityIdentities.H1SectorPartition.sectorIndex_neg",
+        "PriorityIdentities.H1SectorPartition.measurableSet_sector",
+        "PriorityIdentities.H1SectorPartition.sum_sector_integral",
+        "PriorityIdentities.H1SectorPartition.sum_norm_sector_sq_of_ae"
+      ],
+      "kind": "INDEXED_DONOR",
+      "limitation": "Linear coordinate-sector partition; no nonlinear estimate or temporal finite-rank construction.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/PriorityBase/CanonicalIdentities/PriorityIdentities/H1SectorPartition.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "PERSECTOR",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/PeriodicH1Sectors.lean",
+      "declarations": [
+        "PriorityIdentities.PeriodicH1Sectors.velocity_real",
+        "PriorityIdentities.PeriodicH1Sectors.sum_norm_sector_sq"
+      ],
+      "kind": "INDEXED_DONOR",
+      "limitation": "Periodic H1 reality and linear splitting; not automatically higher H^s or Euclidean.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/PriorityBase/CanonicalIdentities/PriorityIdentities/PeriodicH1Sectors.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "EUSECTOR",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/EuclideanH1Sectors.lean",
+      "declarations": [
+        "PriorityIdentities.EuclideanH1Sectors.sum_norm_sector_sq"
+      ],
+      "kind": "INDEXED_DONOR",
+      "limitation": "Linear Fourier partition, not nonlinear control.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/PriorityBase/CanonicalIdentities/PriorityIdentities/EuclideanH1Sectors.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "HEAT",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanHeat.lean",
+      "declarations": [
+        "Mejor.Fourierman.fourierman_bilinear_time_kernel",
+        "Mejor.Fourierman.fourierman_heat_derivative_bound",
+        "Mejor.Fourierman.fourierman_projected_heat_convolution_L1",
+        "Mejor.Fourierman.fourierman_duhamel_fourierL1"
+      ],
+      "kind": "INDEXED_DONOR",
+      "limitation": "Fourier L1 heat/Duhamel estimates; not automatically the native Sobolev maximal-regularity/product norm.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanHeat.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "WHOLE",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanWholeSpace.lean",
+      "declarations": [
+        "Mejor.Fourierman.wholeSpaceThree_enstrophy_eq_fourier_lintegral",
+        "Mejor.Fourierman.wholeSpaceThree_enstrophy_time_budget",
+        "Mejor.Fourierman.fourierman_euclidean_heat_fourierL1"
+      ],
+      "kind": "INDEXED_DONOR",
+      "limitation": "Enstrophy normalization in R3 and one-slice estimate; no all-dimensional budget bound.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanWholeSpace.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "LATTICE",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanLattice.lean",
+      "declarations": [
+        "Mejor.Fourierman.fourierman_lattice_shell_card",
+        "Mejor.Fourierman.fourierman_lattice_heat_mass",
+        "Mejor.Fourierman.fourierman_periodic_heat_fourierL1"
+      ],
+      "kind": "INDEXED_DONOR",
+      "limitation": "Counting and heat estimates; handle zero mode, high-Sobolev weights and all contexts separately.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanLattice.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "RESTART",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanRestart.lean",
+      "declarations": [
+        "Mejor.Fourierman.fouriermanHeatL1Bilinear",
+        "Mejor.Fourierman.fourierman_heatL1Bilinear_continuous",
+        "Mejor.Fourierman.fourierman_mild_path_existsUnique",
+        "Mejor.Fourierman.fourierman_restart_time_eq",
+        "Mejor.Fourierman.fourierman_euclidean_restart",
+        "Mejor.Fourierman.fourierman_periodic_restart"
+      ],
+      "kind": "INDEXED_DONOR",
+      "limitation": "Local L1 mild theorem; not universal budget or arbitrary-datum safe Sobolev native solution without adapter.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanRestart.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "PRESSURE",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanPressure.lean",
+      "declarations": [
+        "Mejor.Fourierman.fourierman_pressure_L1",
+        "Mejor.Fourierman.fourierman_pressure_weighted",
+        "Mejor.Fourierman.fourierman_convection_pressure_split",
+        "Mejor.Fourierman.fourierman_euclidean_pressure_readout",
+        "Mejor.Fourierman.fourierman_periodic_pressure_readout"
+      ],
+      "kind": "INDEXED_DONOR",
+      "limitation": "Selected Fourier path and integrability/gauge hypotheses; cannot assume pressure reconstruction in all spaces.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanPressure.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "POINT",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanPointwiseEndpoint.lean",
+      "declarations": [
+        "Mejor.Fourierman.fourierman_pointwise_pressure_overlap",
+        "Mejor.Fourierman.fourierman_euclidean_finite_budget_pointwise",
+        "Mejor.Fourierman.fourierman_periodic_finite_budget_pointwise"
+      ],
+      "kind": "INDEXED_DONOR",
+      "limitation": "Finite budget, matching and physical interfaces explicit; no universal finite budget proved.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanPointwiseEndpoint.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "TRACE",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanUniformTrace.lean",
+      "declarations": [
+        "Mejor.Fourierman.fourierman_euclidean_uniform_trace",
+        "Mejor.Fourierman.fourierman_periodic_uniform_trace"
+      ],
+      "kind": "INDEXED_DONOR",
+      "limitation": "Selected restart trace with supplied matching; not general trace theorem by itself.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanUniformTrace.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "MAXFRONT",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/MaximalClassicalFront.lean",
+      "declarations": [
+        "MethbokeAddon.WeakFouriermanB.smooth_datum_maximal_classical_front_exists"
+      ],
+      "kind": "INDEXED_DONOR",
+      "limitation": "Periodic smooth datum in registered class; maximal lifetime not proved infinite.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/PriorityBase/CanonicalIdentities/PriorityIdentities/MaximalClassicalFront.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "XREG",
+      "source": "PriorityBase/CanonicalIdentities/XRegular.lean",
+      "declarations": [
+        "AttackOnStokes.XRegular.T3_ACTION_FINITE_IFF_BEFORE",
+        "AttackOnStokes.XRegular.T3_ACTION_TOP_IFF_AT_OR_AFTER",
+        "AttackOnStokes.XRegular.T3_X_EQ_REGULAR",
+        "AttackOnStokes.XRegular.T3_QFB_ACTION_IFF_REGULAR"
+      ],
+      "kind": "INDEXED_DONOR",
+      "limitation": "T3 scope; equivalence is not a finite-budget upper bound.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/PriorityBase/CanonicalIdentities/XRegular.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "QFA",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFAH1Window.lean",
+      "declarations": [
+        "AttackOnStokes.QFAEquivalence3.qfa_h1_local"
+      ],
+      "kind": "INDEXED_DONOR",
+      "limitation": "Local H1 restart in registered class; historical exact-revision work receipt only, not global safe root.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/PriorityBase/CanonicalIdentities/XRegular/QFAH1Window.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "QFACOMP",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFACalibratedContinuation.lean",
+      "declarations": [
+        "AttackOnStokes.QFAEquivalence3.uniqueFuture_after_cutoff_of_h1_window_comparison"
+      ],
+      "kind": "INDEXED_DONOR",
+      "limitation": "H1WindowWeakComparison remains load-bearing; not unrestricted uniqueness/coverage.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/PriorityBase/CanonicalIdentities/XRegular/QFACalibratedContinuation.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "QFAHEAT",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFAEnergyApproximation.lean",
+      "declarations": [
+        "AttackOnStokes.QFAEquivalence3.qfa_energy_heat_trace"
+      ],
+      "kind": "INDEXED_DONOR",
+      "limitation": "Linear L2 approximation; not general high-Sobolev adapter.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/PriorityBase/CanonicalIdentities/XRegular/QFAEnergyApproximation.lean",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "FOURIERATLAS",
+      "source": "A_TIER/FOURIERMAN_ANALYTIC_PRIMITIVES_IDENTITIES.md",
+      "declarations": [
+        "Fourierman analytic primitives",
+        "V13 root index"
+      ],
+      "kind": "REGISTER",
+      "limitation": "Prepared source catalogue; no current combined native pass asserted.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/A_TIER/FOURIERMAN_ANALYTIC_PRIMITIVES_IDENTITIES.md",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "PRIORITYATLAS",
+      "source": "A_TIER/PRIORITY_FOURIER_GEOMETRY_IDENTITIES.md",
+      "declarations": [
+        "Fourier geometry",
+        "finite-budget continuation",
+        "V11 root index"
+      ],
+      "kind": "REGISTER",
+      "limitation": "Continuation conditional on finite budget/front/matching; phase invariance does not preserve nonlinear interactions.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/A_TIER/PRIORITY_FOURIER_GEOMETRY_IDENTITIES.md",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "QFAATLAS",
+      "source": "A_TIER/QNSED_QFA_CLOSURE_IDENTITIES.md",
+      "declarations": [
+        "QFA/QFB local and tail receiver atlas",
+        "V12 root index"
+      ],
+      "kind": "REGISTER",
+      "limitation": "Historical named local receipts only; full all-data QFA open.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/A_TIER/QNSED_QFA_CLOSURE_IDENTITIES.md",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "HVR",
+      "source": "A_TIER/MASTERPACKAGE_CURRENT_FRONTIER_V16.md",
+      "declarations": [
+        "Canonical GP/HVR/BKQR Hausdorff tower",
+        "marked Herglotz sampling and controlled truncations"
+      ],
+      "kind": "CROSS_PROGRAM_CANDIDATE",
+      "limitation": "Arithmetic master carrier is not native GGH Gram measure; build explicit same-object transport, with no arithmetic conjecture imported.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/A_TIER/MASTERPACKAGE_CURRENT_FRONTIER_V16.md",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "MASTER",
+      "source": "endpoints/README.md",
+      "declarations": [
+        "MasterPackage / spectral-arithmetic family navigation"
+      ],
+      "kind": "CROSS_PROGRAM_CANDIDATE",
+      "limitation": "V33 conditional and V40 source-only; no universal RH or arithmetic result supplies GGH coercivity without a bridge.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/endpoints/README.md",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "CI",
+      "source": "CI_WORKFLOW.md",
+      "declarations": [
+        "Native E work-check contract and immutable requests"
+      ],
+      "kind": "OPERATIONAL",
+      "limitation": "Read exact provider and scheduler again before authorized work; no execution or evidence promotion now.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/CI_WORKFLOW.md",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "CICONTRACT",
+      "source": "ci/workflow.json",
+      "declarations": [
+        "Native work check, worker/cache/diagnostic contracts"
+      ],
+      "kind": "OPERATIONAL",
+      "limitation": "No polling or local fallback; route availability not established by this map.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/ci/workflow.json",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "EVIDENCE",
+      "source": "Spine/ENDPOINTS.json",
+      "declarations": [
+        "Historical scoped work receipt",
+        "explicit open list"
+      ],
+      "kind": "REGISTER",
+      "limitation": "Recorded historical prior pass at 910c5063e4754b3b7eeb2ca7093cd9ad40fd6327, 31 endpoints; not current-source or full-root verification.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/ENDPOINTS.json",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "CERT",
+      "source": "A_TIER/FRONTDOOR.json",
+      "declarations": [
+        "Historical FRONTDOOR certification record (operational comparison only)"
+      ],
+      "kind": "OPERATIONAL",
+      "limitation": "Unrelated theorem; cannot certify GGH or establish production route availability.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/A_TIER/FRONTDOOR.json",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    },
+    {
+      "id": "GOAL",
+      "source": "PROJECT_GOAL.txt",
+      "declarations": [
+        "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+        "GGH representation spine"
+      ],
+      "kind": "REGISTER",
+      "limitation": "Official macro goal unchanged until explicit Change command; this package targets original unforced GGH only.",
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/PROJECT_GOAL.txt",
+      "evidence_status": "STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF"
+    }
+  ]
+}

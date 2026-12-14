@@ -1,0 +1,13 @@
+-- G058 GGH_PACKET_SCORE: comment-only group navigation.
+-- Role SPECTRAL_SUPPORT; inputs G055; output Finite score expansion J(i_m c)=2<b,c>-<c,(I+C_m)c> in real inner product.; guard Test c=0 and r=0; a nonoptimal score can be negative, no floor follows.; notes none.
+-- GGH-0571: GGH_0571.lean — Define J_r(h)=||r||^2-||r-L_u h||^2-||h||^2 in the native norms.
+-- GGH-0572: GGH_0572.lean — Expand the square and identify the linear term 2 Re<r,L_u h>.
+-- GGH-0573: GGH_0573.lean — Identify the quadratic penalty ||L_u h||^2+||h||^2.
+-- GGH-0574: GGH_0574.lean — Substitute h=i_m c and use the exact library isometry.
+-- GGH-0575: GGH_0575.lean — Derive J_r(i_m c)=2 Re<b_m,c>-<c,(I+C_m)c>.
+-- GGH-0576: GGH_0576.lean — Show J_r(0)=0 and J_r(h)<=||r||^2.
+-- GGH-0577: GGH_0577.lean — Show strict concavity of the finite coefficient functional.
+-- GGH-0578: GGH_0578.lean — Establish continuity of J_r in h and r for each bounded L_u.
+-- GGH-0579: GGH_0579.lean — Verify the zero-residual case requires no normalization or positive spectral measure.
+-- GGH-0580: GGH_0580.lean — Export the finite packet score in the actual native graph Hilbert metric.
+-- Review all matching donor contracts. No actual imports or proof.

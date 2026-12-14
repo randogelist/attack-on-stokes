@@ -1,0 +1,13 @@
+-- G083 GGH_ORBIT_ACTION_BOUND: comment-only group navigation.
+-- Role OPEN_A; inputs G082; output Actual independently derived uniform graph/action estimate on the forced orbit, if available.; guard Open; bounded residual/weighted numerator is not bounded graph denominator. Cofinal bounded-layer candidate is separately weaker sufficient provider, not proof of this original milestone.; notes N2, N4, N5.
+-- GGH-0821: GGH_0821.lean — Fix the precise safe or critical trajectory norm in which the prospective uniform estimate will be proved.
+-- GGH-0822: GGH_0822.lean — Define the actual off-shell action A_T(U_sigma)=integral_0^T ||U_sigma(t)||_{H^alpha}^4 dt for the calibrated alpha.
+-- GGH-0823: GGH_0823.lean — Prove its finiteness for each supplied certificate trajectory under the appropriate embedding, not yet uniformly in sigma.
+-- GGH-0824: GGH_0824.lean — Derive the native forced energy and interpolation inequalities applicable to that action without assuming a target graph hit.
+-- GGH-0825: GGH_0825.lean — Identify the uncontrolled signed nonlinear interaction in the candidate upper estimate.
+-- GGH-0826: GGH_0826.lean — Separate estimates valid in two dimensions or small-data sectors from the required arbitrary-data all-dimensional statement.
+-- GGH-0827: GGH_0827.lean — Test any proposed upper bound for circular use of universal regularity, inverse-response uniformity, or compactness at an unknown boundary.
+-- GGH-0828: GGH_0828.lean — If using a critical action, prove the exact critical-to-safe response or continuation adapter needed by the original root.
+-- GGH-0829: GGH_0829.lean — OPEN PROVIDER: construct a finite sigma-independent action or safe graph-norm bound from independent datum, context and orbit estimates, or record failure of this route.
+-- GGH-0830: GGH_0830.lean — Register the precise bound with all constants and quantifiers; treat this as one sufficient route, not a necessary consequence of bounded residual.
+-- Review all matching donor contracts. No actual imports or proof.

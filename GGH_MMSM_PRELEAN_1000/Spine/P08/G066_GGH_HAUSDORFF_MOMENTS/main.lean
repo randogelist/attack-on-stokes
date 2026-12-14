@@ -1,0 +1,13 @@
+-- G066 GGH_HAUSDORFF_MOMENTS: comment-only group navigation.
+-- Role SPECTRAL_SUPPORT; inputs G064; output Positive normalized spectral/Hausdorff moments m_k on [0,1] from actual C and r!=0.; guard If r=0 avoid division; measure realization requires same native spectral carrier, not just a scalar moment table.; notes none.
+-- GGH-0651: GGH_0651.lean — For nonzero r define the normalized residual state r/||r||.
+-- GGH-0652: GGH_0652.lean — Use the spectral theorem for C_u to construct the residual probability measure on [0,1].
+-- GGH-0653: GGH_0653.lean — Define its moments m_k=<r,C_u^k r>/||r||^2 for k>=0.
+-- GGH-0654: GGH_0654.lean — Prove m_0=1 and 0<=m_k<=1.
+-- GGH-0655: GGH_0655.lean — Prove complete monotonicity via the operator product C_u^k(I-C_u)^j.
+-- GGH-0656: GGH_0656.lean — Derive the associated finite Hankel positivity identities.
+-- GGH-0657: GGH_0657.lean — Establish log-convexity from Cauchy–Schwarz on the moment measure.
+-- GGH-0658: GGH_0658.lean — Show finite moments determine the integrals of polynomial tests.
+-- GGH-0659: GGH_0659.lean — State the full Hausdorff moment uniqueness theorem for the complete sequence.
+-- GGH-0660: GGH_0660.lean — Handle r=0 separately without constructing a normalized probability measure.
+-- Review all matching donor contracts. No actual imports or proof.

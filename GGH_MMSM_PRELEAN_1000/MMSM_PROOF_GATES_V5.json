@@ -1,0 +1,631 @@
+{
+  "schema": "mmsm-leaf-proof-gates-v5",
+  "classification": "PROPOSED_GATE_MAP_NOT_PROOF_OR_IMPORT_GRAPH",
+  "source_snapshot": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+  "goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "quantifiers": "For each i=(finite d>=2, domain), construct or identify the prescribed fixed mu_i; for each nu>0, one model and one complete per-cell route. For horizon claims, quantify m in Nat with h=m+1.",
+  "gate_semantics": "all_of are common proof-contract references; any_of requires at least one complete packet with all listed IDs AND the stated condition. Empty packet ID list still requires its stated independent proof. Contract refs are planning/receiving boundaries, not theorem proofs or executable imports. MM03 may construct a candidate only if law choice is allowed, otherwise it proves the prescribed law. Conditional receivers may be prepared without inhabiting providers; do not report them closed merely by preparation. A leaf may be prepared before its prerequisite mathematical proof exists.",
+  "original_ggH_gate_unchanged": true,
+  "original_v4_gate_register": "MMSM_COVERAGE_GATES.json",
+  "nodes": [
+    {
+      "id": "MM01",
+      "path": "Spine/MMSM/CellLaw/MM01_CellQuantifiers.lean",
+      "role": "FOUNDATION",
+      "retained_status": "PLANNED_CONTRACT",
+      "proof_gate": {
+        "all_of": [],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM02",
+      "path": "Spine/MMSM/CellLaw/MM02_MeasuredCarrier.lean",
+      "role": "NATIVE_CONSTRUCTION",
+      "retained_status": "PLANNED_CONTRACT",
+      "proof_gate": {
+        "all_of": [
+          "MM01"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM03",
+      "path": "Spine/MMSM/CellLaw/MM03_GaussianLaw.lean",
+      "role": "LAW_PROVIDER",
+      "retained_status": "CONDITIONAL_PAPER_CONSTRUCTION_NATIVE_REALIZATION_OPEN",
+      "proof_gate": {
+        "all_of": [
+          "MM02"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM04",
+      "path": "Spine/MMSM/CellLaw/MM04_FixedLawTransport.lean",
+      "role": "LAW_INTERFACE",
+      "retained_status": "PLANNED_CONTRACT",
+      "proof_gate": {
+        "all_of": [
+          "MM01",
+          "MM02",
+          "MM03"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM05",
+      "path": "Spine/MMSM/NativeSelection/MM05_NativeGraphSoundness.lean",
+      "role": "NATIVE_CONSTRUCTION",
+      "retained_status": "PLANNED_CONTRACT",
+      "proof_gate": {
+        "all_of": [
+          "MM02"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM06",
+      "path": "Spine/MMSM/NativeSelection/MM06_FiniteSurvivalEvent.lean",
+      "role": "NATIVE_MEASURABILITY",
+      "retained_status": "PLANNED_CONTRACT",
+      "proof_gate": {
+        "all_of": [
+          "MM05"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM07",
+      "path": "Spine/MMSM/NativeSelection/MM07_SelectedWitnessModel.lean",
+      "role": "NATIVE_SELECTION",
+      "retained_status": "PLANNED_CONTRACT",
+      "proof_gate": {
+        "all_of": [
+          "MM05",
+          "MM06"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM08",
+      "path": "Spine/MMSM/NativeSelection/MM08_SelectedImageMeasurable.lean",
+      "role": "MEASURABILITY_PROVIDER",
+      "retained_status": "PLANNED_CONTRACT",
+      "proof_gate": {
+        "all_of": [
+          "MM06",
+          "MM07"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM09",
+      "path": "Spine/MMSM/NativeSelection/MM09_CofinalNativeGluing.lean",
+      "role": "NATIVE_CONSTRUCTION",
+      "retained_status": "PLANNED_CONTRACT",
+      "proof_gate": {
+        "all_of": [
+          "MM06",
+          "MM07"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM10",
+      "path": "Spine/MMSM/NativeSelection/MM10_NativeSpineInstance.lean",
+      "role": "CONDITIONAL_RECEIVER",
+      "retained_status": "PLANNED_CONTRACT",
+      "proof_gate": {
+        "all_of": [
+          "MM05",
+          "MM07",
+          "MM09"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM11",
+      "path": "Spine/MMSM/CertificateRecurrence/MM11_MeasurableCertificateOrbit.lean",
+      "role": "NATIVE_CONSTRUCTION",
+      "retained_status": "PLANNED_CONTRACT",
+      "proof_gate": {
+        "all_of": [
+          "MM05"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM12",
+      "path": "Spine/MMSM/CertificateRecurrence/MM12_CertificatePrefixTightness.lean",
+      "role": "OPEN_ANALYTICAL_PROVIDER",
+      "retained_status": "OPEN_PROVIDER_CERTIFICATE_TIGHTNESS",
+      "proof_gate": {
+        "all_of": [
+          "MM04",
+          "MM11"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM13",
+      "path": "Spine/MMSM/CertificateRecurrence/MM13_TightnessToRecurrence.lean",
+      "role": "CONDITIONAL_RECEIVER",
+      "retained_status": "CONDITIONAL_PAPER_RECEIVER",
+      "proof_gate": {
+        "all_of": [
+          "MM11"
+        ],
+        "any_of": [
+          {
+            "ids": [
+              "MM12"
+            ],
+            "condition": "fixed-law certificate prefix tightness"
+          },
+          {
+            "ids": [
+              "MM15"
+            ],
+            "condition": "proved weighted nonescape receiver yields the same conull recurrence"
+          },
+          {
+            "ids": [],
+            "condition": "independent measurable conull bounded-recurrence proof"
+          }
+        ]
+      }
+    },
+    {
+      "id": "MM14",
+      "path": "Spine/MMSM/CertificateRecurrence/MM14_RecurrenceToNativeAdmission.lean",
+      "role": "CONDITIONAL_RECEIVER",
+      "retained_status": "CONDITIONAL_PAPER_RECEIVER",
+      "proof_gate": {
+        "all_of": [
+          "MM05",
+          "MM06",
+          "MM11",
+          "MM13"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM15",
+      "path": "Spine/MMSM/CertificateRecurrence/MM15_WeightedCertificateNonescape.lean",
+      "role": "OPEN_ANALYTICAL_PROVIDER",
+      "retained_status": "OPEN_PROVIDER_WEIGHTED_RECURRENCE",
+      "proof_gate": {
+        "all_of": [
+          "MM04",
+          "MM11"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM16",
+      "path": "Spine/MMSM/CertificateRecurrence/MM16_ConullRadialOsgood.lean",
+      "role": "OPEN_ANALYTICAL_PROVIDER",
+      "retained_status": "OPEN_PROVIDER_AVERAGED_RADIAL_FLUX",
+      "proof_gate": {
+        "all_of": [
+          "MM04",
+          "MM05",
+          "MM06"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM17",
+      "path": "Spine/MMSM/WindowCoverage/MM17_SelectedWindowFamily.lean",
+      "role": "NATIVE_SELECTION",
+      "retained_status": "PLANNED_CONTRACT",
+      "proof_gate": {
+        "all_of": [
+          "MM07"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM18",
+      "path": "Spine/MMSM/WindowCoverage/MM18_FiniteSectionExhaustion.lean",
+      "role": "CERTIFICATE_CONSTRUCTION",
+      "retained_status": "PLANNED_CONTRACT",
+      "proof_gate": {
+        "all_of": [
+          "MM17"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM19",
+      "path": "Spine/MMSM/WindowCoverage/MM19_FullWindowMass.lean",
+      "role": "OPEN_ANALYTICAL_PROVIDER",
+      "retained_status": "OPEN_PROVIDER_WINDOW_MASS",
+      "proof_gate": {
+        "all_of": [
+          "MM04",
+          "MM18"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM20",
+      "path": "Spine/MMSM/WindowCoverage/MM20_WindowMassReceiver.lean",
+      "role": "CONDITIONAL_RECEIVER",
+      "retained_status": "CONDITIONAL_RECEIVER",
+      "proof_gate": {
+        "all_of": [
+          "MM17",
+          "MM18",
+          "MM19"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM21",
+      "path": "Spine/MMSM/WindowCoverage/MM21_SelectedGlobalWindowRealization.lean",
+      "role": "OPEN_NATIVE_SELECTION_GATE",
+      "retained_status": "OPEN_NATIVE_SELECTED_WINDOW_REALIZATION",
+      "proof_gate": {
+        "all_of": [
+          "MM07",
+          "MM09",
+          "MM17"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM22",
+      "path": "Spine/MMSM/ActionCoverage/MM22_NativeActionCriterion.lean",
+      "role": "NATIVE_ANALYTICAL_CONSTRUCTION",
+      "retained_status": "PLANNED_CONTRACT",
+      "proof_gate": {
+        "all_of": [
+          "MM05",
+          "MM06"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM23",
+      "path": "Spine/MMSM/ActionCoverage/MM23_QERegularityDomain.lean",
+      "role": "CONDITIONAL_NATIVE_RECEIVER",
+      "retained_status": "PLANNED_CONTRACT",
+      "proof_gate": {
+        "all_of": [
+          "MM22",
+          "MM09"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM24",
+      "path": "Spine/MMSM/ActionCoverage/MM24_CanonicalCutoffProfile.lean",
+      "role": "NATIVE_ANALYTICAL_CONSTRUCTION",
+      "retained_status": "PLANNED_CONTRACT",
+      "proof_gate": {
+        "all_of": [
+          "MM04",
+          "MM05",
+          "MM06",
+          "MM09"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM25",
+      "path": "Spine/MMSM/ActionCoverage/MM25_NativePrefixTightness.lean",
+      "role": "OPEN_ANALYTICAL_PROVIDER",
+      "retained_status": "OPEN_PROVIDER_NATIVE_PREFIX_TIGHTNESS",
+      "proof_gate": {
+        "all_of": [
+          "MM24"
+        ],
+        "any_of": [
+          {
+            "ids": [],
+            "condition": "independent proof of prefix tightness"
+          },
+          {
+            "ids": [
+              "MM26"
+            ],
+            "condition": "capped-burst receiver supplies prefix tightness"
+          }
+        ]
+      }
+    },
+    {
+      "id": "MM26",
+      "path": "Spine/MMSM/ActionCoverage/MM26_CappedBurst.lean",
+      "role": "OPEN_ANALYTICAL_PROVIDER",
+      "retained_status": "OPEN_PROVIDER_CAPPED_BURST",
+      "proof_gate": {
+        "all_of": [
+          "MM24"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM27",
+      "path": "Spine/MMSM/ActionCoverage/MM27_CutoffTightnessReceiver.lean",
+      "role": "CONDITIONAL_RECEIVER",
+      "retained_status": "CONDITIONAL_RECEIVER",
+      "proof_gate": {
+        "all_of": [
+          "MM24",
+          "MM25"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM28",
+      "path": "Spine/MMSM/ActionCoverage/MM28_QECertificateExhaustion.lean",
+      "role": "OPEN_ANALYTICAL_PROVIDER",
+      "retained_status": "OPEN_PROVIDER_QE_CERTIFICATE_MASS",
+      "proof_gate": {
+        "all_of": [
+          "MM04",
+          "MM23"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM29",
+      "path": "Spine/MMSM/ActionCoverage/MM29_QEZeroDefect.lean",
+      "role": "OPEN_ROUTE_GATE",
+      "retained_status": "OPEN_ZERO_DEFECT_GATE",
+      "proof_gate": {
+        "all_of": [
+          "MM23"
+        ],
+        "any_of": [
+          {
+            "ids": [
+              "MM27"
+            ],
+            "condition": "native cutoff full physical mass"
+          },
+          {
+            "ids": [
+              "MM28"
+            ],
+            "condition": "QE certificate exhaustion supplies zero defect"
+          },
+          {
+            "ids": [
+              "MM33"
+            ],
+            "condition": "conull native windows give physical full mass"
+          },
+          {
+            "ids": [],
+            "condition": "independently proved ZeroDefect for actual QE action"
+          }
+        ]
+      }
+    },
+    {
+      "id": "MM30",
+      "path": "Spine/MMSM/Gap/MM30_RegularToSelectedGap.lean",
+      "role": "OPEN_NATIVE_SELECTION_GATE",
+      "retained_status": "OPEN_SELECTED_GAP",
+      "proof_gate": {
+        "all_of": [
+          "MM04",
+          "MM07",
+          "MM09"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM31",
+      "path": "Spine/MMSM/Gap/MM31_TwoDefectDecomposition.lean",
+      "role": "CONDITIONAL_RECEIVER",
+      "retained_status": "CONDITIONAL_PAPER_RECEIVER",
+      "proof_gate": {
+        "all_of": [
+          "MM08",
+          "MM09",
+          "MM10"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM32",
+      "path": "Spine/MMSM/Assembly/MM32_ConullMixedHorizonGate.lean",
+      "role": "OPEN_ROUTE_GATE",
+      "retained_status": "OPEN_CONULL_ADMISSION_GATE",
+      "proof_gate": {
+        "all_of": [
+          "MM04",
+          "MM06"
+        ],
+        "any_of": [
+          {
+            "ids": [
+              "MM14"
+            ],
+            "condition": "conull recurrence receiver at the given horizon"
+          },
+          {
+            "ids": [
+              "MM16"
+            ],
+            "condition": "conull radial Osgood receiver at the given horizon"
+          },
+          {
+            "ids": [],
+            "condition": "independent native conull admission or measurable conull union of justified per-datum route events"
+          }
+        ]
+      }
+    },
+    {
+      "id": "MM33",
+      "path": "Spine/MMSM/Assembly/MM33_ConullGlobalPhysicalMass.lean",
+      "role": "CONDITIONAL_RECEIVER",
+      "retained_status": "CONDITIONAL_RECEIVER",
+      "proof_gate": {
+        "all_of": [
+          "MM09"
+        ],
+        "any_of": [
+          {
+            "ids": [
+              "MM32"
+            ],
+            "condition": "conull finite-horizon coverage for all integer horizons"
+          },
+          {
+            "ids": [],
+            "condition": "independently completed GGH-0980 plus exact measured-core embedding and native gluing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "MM34",
+      "path": "Spine/MMSM/Assembly/MM34_CellCoverageAlternatives.lean",
+      "role": "OPEN_ROUTE_GATE",
+      "retained_status": "OPEN_CELL_COVERAGE_GATE",
+      "proof_gate": {
+        "all_of": [
+          "MM04",
+          "MM08",
+          "MM10"
+        ],
+        "any_of": [
+          {
+            "ids": [
+              "MM20",
+              "MM21"
+            ],
+            "condition": "WINDOW: full window-intersection mass plus exact or null selected-window gap"
+          },
+          {
+            "ids": [
+              "MM29",
+              "MM30"
+            ],
+            "condition": "PHYSICAL_QE: exact QE zero defect plus null regular-to-selected gap"
+          },
+          {
+            "ids": [
+              "MM27",
+              "MM30"
+            ],
+            "condition": "PHYSICAL_CUTOFF_DIRECT: physical full mass from calibrated cutoff tightness plus null regular-to-selected gap"
+          },
+          {
+            "ids": [
+              "MM33",
+              "MM30"
+            ],
+            "condition": "GGH_CONULL or independently proved universal GGH donor: physical full mass plus null selected gap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "MM35",
+      "path": "Spine/MMSM/Assembly/MM35_AllCellMMSM.lean",
+      "role": "OPEN_ROOT",
+      "retained_status": "OPEN_MMSM_ROOT",
+      "proof_gate": {
+        "all_of": [
+          "MM01",
+          "MM02",
+          "MM03",
+          "MM04",
+          "MM08",
+          "MM10",
+          "MM34"
+        ],
+        "any_of": null
+      }
+    },
+    {
+      "id": "MM36",
+      "path": "Spine/MMSM/Evidence/MM36_FormalEvidenceHandoff.lean",
+      "role": "OPERATIONAL_GATE",
+      "retained_status": "OPERATIONAL_NOT_AUTHORIZED",
+      "proof_gate": {
+        "all_of": [
+          "MM35"
+        ],
+        "any_of": null
+      }
+    }
+  ],
+  "root": "MM35",
+  "operational": "MM36",
+  "alternative_note": "Direct cutoff full mass plus selected null gap may feed the generic CoverageRoute without full QE identification (existing coverage_of_cutoffs). QE-specific route still needs MM22 full criterion and MM23 identification. This is a sufficient extra route, not a change to the goal or old acceptance.",
+  "measurability_note": "MM08 can use an independently proved exact realization/equality or an adequate image/measurability argument; if using a null sandwich, establish the actual null gap first. MM34 mass receivers are not premises for MM08.",
+  "reference_topological_order": [
+    "MM01",
+    "MM02",
+    "MM03",
+    "MM04",
+    "MM05",
+    "MM06",
+    "MM07",
+    "MM08",
+    "MM09",
+    "MM10",
+    "MM11",
+    "MM12",
+    "MM15",
+    "MM13",
+    "MM14",
+    "MM16",
+    "MM17",
+    "MM18",
+    "MM19",
+    "MM20",
+    "MM21",
+    "MM22",
+    "MM23",
+    "MM24",
+    "MM26",
+    "MM25",
+    "MM27",
+    "MM28",
+    "MM32",
+    "MM33",
+    "MM29",
+    "MM30",
+    "MM31",
+    "MM34",
+    "MM35",
+    "MM36"
+  ]
+}

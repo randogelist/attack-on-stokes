@@ -1,0 +1,13 @@
+-- G024 GGH_FRECHET_DERIVATIVE: comment-only group navigation.
+-- Role COMMON; inputs G023; output Derivative L_u=I-Q(u,·)-Q(·,u) and remainder norm <=||Q||||h||².; guard Check bounded Fréchet derivative, exact expansion, variation of L on whole X; no inverse premise.; notes N0.
+-- GGH-0231: GGH_0231.lean — Expand F(u+h)-F(u) by bilinearity.
+-- GGH-0232: GGH_0232.lean — Identify the linear part h-Q(u,h)-Q(h,u).
+-- GGH-0233: GGH_0233.lean — Bound the remainder by ||Q|| times ||h||^2.
+-- GGH-0234: GGH_0234.lean — Prove the bounded linear derivative statement in the native graph norm.
+-- GGH-0235: GGH_0235.lean — Compute the derivative of the unnormalized graph through S_T.
+-- GGH-0236: GGH_0236.lean — Derive continuity of u -> L_u in operator norm.
+-- GGH-0237: GGH_0237.lean — Prove the derivative is real linear and compatible with the real Hilbert structure.
+-- GGH-0238: GGH_0238.lean — Identify the physical linearized convection B(u,h)+B(h,u).
+-- GGH-0239: GGH_0239.lean — Prove the derivative's trace coordinate equals the perturbation trace.
+-- GGH-0240: GGH_0240.lean — Export the derivative and exact quadratic remainder with the same target convention.
+-- Review all matching donor contracts. No actual imports or proof.

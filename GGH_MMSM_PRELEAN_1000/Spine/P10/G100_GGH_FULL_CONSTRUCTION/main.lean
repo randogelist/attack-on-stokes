@@ -1,0 +1,13 @@
+-- G100 GGH_FULL_CONSTRUCTION: comment-only group navigation.
+-- Role OPERATIONAL; inputs G099; output Separate final certification and any required publication/admission record matching the exact unconditional root.; guard No evidence promotion by plan, cache, source publication, or unrelated native pass; user authorization required.; notes N5.
+-- GGH-0991: GGH_0991.lean — Check the final theorem type matches the original full GGH quantifiers and native graph equality exactly.
+-- GGH-0992: GGH_0992.lean — Audit whether every required bridge is closed with matching native proof evidence, including domain and Sobolev adapters.
+-- GGH-0993: GGH_0993.lean — Verify that the unconditional root has no unproved project CX, target-equivalent provider, sorryAx or hidden analytical hypothesis; ordinary stated data conditions remain legitimate.
+-- GGH-0994: GGH_0994.lean — Separate the checked mathematical theorem and scoped work receipt from production certification requirements.
+-- GGH-0995: GGH_0995.lean — Obtain explicit authorization and use the actual available production-certification route under its separate contract; do not infer coordinator availability.
+-- GGH-0996: GGH_0996.lean — Require the exact-source final certificate and all required independent checks; report obstruction if that capability is unavailable.
+-- GGH-0997: GGH_0997.lean — Record database admission only if the corresponding separately authorized operation actually succeeds.
+-- GGH-0998: GGH_0998.lean — Record binary publication and fresh-import/readback only if separately authorized and evidenced by matching receipts.
+-- GGH-0999: GGH_0999.lean — Preserve the frozen theorem statement, source identifiers, dependencies, and evidence distinctions in the completed package register without unauthorized hashing or evidence promotion.
+-- GGH-1000: GGH_1000.lean — Declare GGH fully constructed only when unconditional mathematical closure and the required matching verification/certification evidence are established; otherwise state the exact unresolved stage.
+-- Review all matching donor contracts. No actual imports or proof.

@@ -1,0 +1,22 @@
+-- MM10 | NativeSpine instance | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role CONDITIONAL_RECEIVER; status PLANNED_CONTRACT; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: NativeSpine(M_{i,ν}) and A∞⊆Reg∞, actual m4/m3/m1m2 propositions and evidence.
+-- COMMON PREREQUISITES: MM05, MM07, MM09
+-- Prior planning refs: MM07, MM09; references are not executable imports.
+-- V5 construction steps:
+-- 1. Bind m4 to native Stokes-Hilbert realization, m3 to exact ordinary NSE soundness/readout, and m1m2 to the chosen selected representation and exact trace contract.
+-- 2. Give actual m4Evidence, m4→m3, m3→m1m2, and m3→A_infty⊆R_infty, as required by the inspected NativeSpine signature.
+-- 3. Use NativeSpine.soundness only after constructing those inputs. Keep the law and selected model identity aligned with MM01/MM04/MM07.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Instantiate NativeSpine's m4,m3,m1m2 with their genuine native predicates, not True or the desired conclusion as an input. Record the graph and selected model identity.
+-- 2. The source receiver yields admitted subset regular. It does not construct the law, measurable image or full mass.
+-- SOURCE DONORS:
+-- [MMSM-COMMON] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Common.lean @ 29–69: Model; Model.admitted; NativeSpine; NativeSpine.soundness; FrontierAt; CoverageRoute; full_of_null_gap. Input/output: Model has a selected Witness, trace and regular set. NativeSpine contains m4 evidence, m4→m3, m3→m1m2 and m3→admitted⊆regular. FrontierAt requires measurable admitted, soundness and mass one. full_of_null_gap consumes mass-one W and null W\A.. Boundary: Native physical identification and actual selection not constructed. Generic probability measure is not automatically the prescribed Gaussian.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [MMSM-WINDOW] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Window.lean @ 24–78: Windows.admitted_antitone; Windows.Realizes; window_mass; coverage_of_sections; coverage_of_realization. Input/output: Measurable finiteTraces; window_mass = inf_m sup_k μ(finiteTraces m k). Each horizon sup mass 1 plus null allAdmitted\selected gap (or exact Realizes equality) yields coverage.. Boundary: Restriction preserves datum; independent finite-horizon raw witnesses do not by themselves yield a selected global witness.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0393 -> Spine/P07/G040_GGH_REPRESENTATION_IDENTITY/GGH_0393.lean
+-- GGH-0400 -> Spine/P07/G040_GGH_REPRESENTATION_IDENTITY/GGH_0400.lean
+-- GGH-0950 -> Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0950.lean
+-- GGH-0960 -> Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean
+-- ACCEPTANCE: NativeSpine of the actual model and the subset A_infty⊆R_infty; no True placeholders and no automatic measurability or coverage.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

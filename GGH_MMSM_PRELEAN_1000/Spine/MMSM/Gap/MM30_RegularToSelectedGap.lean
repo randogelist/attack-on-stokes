@@ -1,0 +1,25 @@
+-- MM30 | Regular-to-selected trace gap | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role OPEN_NATIVE_SELECTION_GATE; status OPEN_SELECTED_GAP; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: g=μ_i(Reg∞\A∞)=0.
+-- COMMON PREREQUISITES: MM04, MM07, MM09
+-- Prior planning refs: MM07, MM09; references are not executable imports.
+-- V5 construction steps:
+-- 1. Freeze A_infty and R_infty on the same native carrier and law. Prove every physically regular datum has a selected witness, or construct a measurable conull subset of the regular set with exact selected lift.
+-- 2. If an exhaustive global family was explicitly chosen at MM07, show both inclusions by actual native readout/gluing; then the gap is empty. If a smaller prescribed model is frozen, prove its actual a.e. realization without changing it.
+-- 3. For a conull lift, bound the actual difference R_infty minus A_infty by a null exceptional set, in the same law and declared measurability convention. No mass-one claim about A_infty is needed to prove an exact exhaustive lift.
+-- 4. Use full_of_null_gap only after physical full mass is independently supplied. Preserve the difference between physical singularity and failure of selected representation.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Separate the two lifts: exact exhaustive model equality R_infty=A_infty if selection permits, or an a.e. lift into a fixed prescribed family. Do not assume selected full mass to prove the gap if it is later used to derive selected full mass.
+-- 2. If only a null covering is established, ensure the actual difference is measurable in the chosen sigma algebra or use the outer-null inequality correctly; reconcile MM08 before FrontierAt.
+-- SOURCE DONORS:
+-- [MMSM-COMMON] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Common.lean @ 29–69: Model; Model.admitted; NativeSpine; NativeSpine.soundness; FrontierAt; CoverageRoute; full_of_null_gap. Input/output: Model has a selected Witness, trace and regular set. NativeSpine contains m4 evidence, m4→m3, m3→m1m2 and m3→admitted⊆regular. FrontierAt requires measurable admitted, soundness and mass one. full_of_null_gap consumes mass-one W and null W\A.. Boundary: Native physical identification and actual selection not constructed. Generic probability measure is not automatically the prescribed Gaussian.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [QE-BRIDGE] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/MMSMBridge.lean @ 26–127: coverage_of_quantum_exclusion; coverage_of_certificate_exhaustion; frontier_iff_quantum_exclusion_and_null_gap; MMSM_of_quantum_exclusion; MMSM_iff_quantum_exclusion_and_null_gap. Input/output: Identify action regularity domain with M.regular, zero defect under fixed law, and null M.regular\M.admitted. Frontier equivalence additionally uses soundness and measurable admitted. All-cell forms quantify every i,ν.. Boundary: QE structural equivalence does not prove zero defect. MMSM cannot be inferred from physical regularity alone for arbitrary selected family.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0350 -> Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0350.lean
+-- GGH-0390 -> Spine/P07/G039_GGH_REPRESENTATION_SURJECTIVE/GGH_0390.lean
+-- GGH-0400 -> Spine/P07/G040_GGH_REPRESENTATION_IDENTITY/GGH_0400.lean
+-- GGH-0949 -> Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0949.lean
+-- GGH-0958 -> Spine/P09/G096_GGH_GLOBALIZATION/GGH_0958.lean
+-- GGH-0960 -> Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean
+-- ACCEPTANCE: mu_i(R_infty\A_infty)=0, via actual exact or conull selected realization. Ordinary global regularity or universal GGH alone is not a proof of arbitrary selected lift.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

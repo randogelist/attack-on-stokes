@@ -1,0 +1,13 @@
+-- G014 GGH_HEAT_LIFT: comment-only group navigation.
+-- Role COMMON; inputs G017, G013, G018; output E a is homogeneous Stokes lift with S_T E a=(a,0), isometric in the graph norm.; guard Not a nonlinear graph hit except special data; compute actual seed residual after G023.; notes none.
+-- GGH-0131: GGH_0131.lean — Define E_T a by restriction of the native heat semigroup to [0,T].
+-- GGH-0132: GGH_0132.lean — Prove its L2_t H^{s+1} membership using integrated modal estimates.
+-- GGH-0133: GGH_0133.lean — Prove its H^1_t H^{s-1} membership by the generator relation.
+-- GGH-0134: GGH_0134.lean — Establish the norm bound of E_T in the standard intersection norm.
+-- GGH-0135: GGH_0135.lean — Show the initial trace equals a exactly.
+-- GGH-0136: GGH_0136.lean — Show the linear forcing residual of E_T a vanishes.
+-- GGH-0137: GGH_0137.lean — Prove the map E_T is real linear and continuous.
+-- GGH-0138: GGH_0138.lean — Show the zero datum produces the zero path.
+-- GGH-0139: GGH_0139.lean — Establish restriction compatibility E_{T2}a|_{[0,T1]}=E_{T1}a.
+-- GGH-0140: GGH_0140.lean — Record E_T as the canonical initial coordinate and eventual heat seed.
+-- Review all matching donor contracts. No actual imports or proof.

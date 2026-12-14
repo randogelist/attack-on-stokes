@@ -1,0 +1,13 @@
+-- G087 GGH_EHRENFEST_DERIVATIVE: comment-only group navigation.
+-- Role B_ENGINE; inputs G086, G042; output Exact normalized datum differential and radial response identity; signed oriented log-amplitude flux.; guard Do not bound absolute flux by scalar numerator alone; use same norm and observable, actual admitted hit only.; notes N4.
+-- GGH-0861: GGH_0861.lean — Differentiate the quadratic numerator a-><W u_a,u_a> by the actual solution chart.
+-- GGH-0862: GGH_0862.lean — Differentiate ||u_a||_X^2 using the same real graph inner product.
+-- GGH-0863: GGH_0863.lean — Derive Dq_W(a)[h]=2<(W-q_W(a)I)u_a,R_{u_a}Eh>/||u_a||_X^2.
+-- GGH-0864: GGH_0864.lean — Specialize to the radial direction h=a using the exact radial response identity.
+-- GGH-0865: GGH_0865.lean — Cancel the pure amplitude component because <(W-q_W I)u_a,u_a>=0.
+-- GGH-0866: GGH_0866.lean — Obtain the signed nonlinear radial formula with R_{u_a}Q(u_a,u_a).
+-- GGH-0867: GGH_0867.lean — Parametrize a nonzero radial segment by tau=log lambda and derive dq/dtau=Dq_W(a)[a].
+-- GGH-0868: GGH_0868.lean — If using the normalized-state commutator formulation, prove its skew generator and recover the same scalar derivative exactly.
+-- GGH-0869: GGH_0869.lean — Distinguish the oriented negative flux from its absolute-value bound and from physical-time enstrophy evolution.
+-- GGH-0870: GGH_0870.lean — Register the exact differential identity only on already-admitted data where the chart exists.
+-- Review all matching donor contracts. No actual imports or proof.

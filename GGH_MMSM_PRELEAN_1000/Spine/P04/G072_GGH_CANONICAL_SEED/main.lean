@@ -1,0 +1,13 @@
+-- G072 GGH_CANONICAL_SEED: comment-only group navigation.
+-- Role A_ENGINE; inputs G071, G014; output Heat seed U(0)=Ea, r(0)=-Q(Ea,Ea), exact initial residual and bound.; guard Check sign from normalized F and zero forcing coordinate; seed need not solve NSE.; notes none.
+-- GGH-0711: GGH_0711.lean — Set U(0)=E_Ta for the actual prescribed datum.
+-- GGH-0712: GGH_0712.lean — Prove this seed belongs to X_T using the Stokes heat-lift construction.
+-- GGH-0713: GGH_0713.lean — Compute F(E_Ta)-E_Ta=-Q(E_Ta,E_Ta).
+-- GGH-0714: GGH_0714.lean — Relate that normalized residual to the actual native nonlinear forcing coordinate.
+-- GGH-0715: GGH_0715.lean — Derive a finite seed residual bound in terms of the data norm and bilinear constant.
+-- GGH-0716: GGH_0716.lean — Check the initial trace of the seed is precisely a.
+-- GGH-0717: GGH_0717.lean — Check the zero datum yields zero seed and zero residual.
+-- GGH-0718: GGH_0718.lean — Compare this seed with other possible regular references without requiring such references for arbitrary data.
+-- GGH-0719: GGH_0719.lean — For a change of horizon, identify the compatible heat seed by native restriction.
+-- GGH-0720: GGH_0720.lean — Register the heat seed and its residual as the fixed starting packet of the direct closure route.
+-- Review all matching donor contracts. No actual imports or proof.

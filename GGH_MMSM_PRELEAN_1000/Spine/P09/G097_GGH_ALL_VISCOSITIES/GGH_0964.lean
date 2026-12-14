@@ -1,0 +1,16 @@
+-- GGH-0964 | G097 | GGH_ALL_VISCOSITIES | E0954 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Verify that every term scales by nu^2 in the unforced equation.
+-- Retained local instructions: Quadratic B(nu v,nu v)=nu² B(v,v).
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: OPTIONAL_ADAPTER; candidate inputs (group-level, not Lean imports): G001, G023, G033
+-- Group output: Exact amplitude/time scaling from viscosity one to nu, original datum a=nu*v(0), horizon nu*T.
+-- Anti-circularity: All PDE terms scale nu²; preserve native path membership, no cross-domain/dimension result from viscosity scaling.
+-- Paper notes: none; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [AB] endpoints/DIFFERENTIAL_CLOSURE_ENDPOINTS.json: AB20–AB64; AB22 bounded layer; AB23 escape; AB28 viscosity scaling. Limitation: Derivation index, not verified Lean declarations; AB63 open and AB64 conditional.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [ROOTDOC] endpoints/GGH_ENDPOINT.txt: GGH root §1; Candidate 1 §2–4. Limitation: Original safe H^s root; no universal existence or uniform floor supplied.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: MEASURED_ASSEMBLY; direct MM contracts: none; group MM contracts: MM04.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

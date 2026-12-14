@@ -1,0 +1,16 @@
+-- GGH-0915 | G092 | GGH_NO_ACCESSIBLE_OBSTRUCTION | E0975 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Reconcile the mathematical implication with the native bounded-layer continuation criterion.
+-- Retained local instructions: Check bounded-layer continuation as support, not premise of trivial consequence.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: SUPPORT; candidate inputs (group-level, not Lean imports): G091, G050
+-- Group output: No accessible obstruction in covered contexts, exact consequence of totality and topology.
+-- Anti-circularity: Not an additional mandatory proof of GGH; method failure is not counterexample.
+-- Paper notes: none; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [GEOM] A_TIER/GGH_DENSITY_EHRENFEST_IDENTITIES.md: M1–M6; DU; EH; quantitative action and frontier identities. Limitation: Admitted relative density and finite-section nullity do not imply universal admission.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [FRONTIER] endpoints/MAIN_FRONTIER.json: M1–M8; DU; EH; CH01. Limitation: Canonical public architecture; status stays at exact listed scope, not a proof.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: MEASURED_ASSEMBLY; direct MM contracts: none; group MM contracts: MM31.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

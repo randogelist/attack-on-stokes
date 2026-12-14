@@ -1,0 +1,420 @@
+{
+  "schema": "ggh-inspected-donor-signatures-v2",
+  "source_snapshot": "b7819c6b9a35400978f9e448993ad10c7fe70b13",
+  "classification": "STATIC_SIGNATURE_SHAPES_FROM_INSPECTED_SOURCE_NOT_KERNEL_AUDIT",
+  "count": 19,
+  "cards": [
+    {
+      "id": "DC01",
+      "donor_id": "MODE",
+      "source": "Spine/M06/ScalarDecay.lean",
+      "declaration": "GGH_STOKES_FORCED_MODE_CONSTRUCTION",
+      "lines": [
+        306,
+        333
+      ],
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M06/ScalarDecay.lean#L306-L333",
+      "input_shape": "Real scalar nu, lambda, a; f and differentiable primitive P with P(0)=0 and P'=exp(nu lambda t)f(t) on R.",
+      "output_shape": "Exists y with y(0)=a and y'=f-nu lambda y.",
+      "missing_native_matching": "Need vector/complex split, actual Fourier mode and smooth primitive extension, Bochner limit and weak derivative. No arbitrary L2 forcing directly.",
+      "candidate_groups": [
+        "G015",
+        "G016"
+      ],
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "id": "DC02",
+      "donor_id": "MODE",
+      "source": "Spine/M06/ScalarDecay.lean",
+      "declaration": "GGH_STOKES_INHOMOGENEOUS_ENERGY_BUDGET",
+      "lines": [
+        245,
+        258
+      ],
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M06/ScalarDecay.lean#L245-L258",
+      "input_shape": "nu>0,T>=0; scalar Y,Z,F,D,G; D(0)=G(0)=0; D'=Z,G'=nu^-1 F; differentiability and nonnegative D,F on interval; Y'+nu Z<=2nu Y+nu^-1 F.",
+      "output_shape": "Y(t)+nu D(t)<=exp(2nu t)(Y(0)+G(t)) for 0<=t<=T.",
+      "missing_native_matching": "Supply actual energy quantities, differentiable approximants or AC version, native Fourier/Bochner limit; not a native Stokes theorem alone.",
+      "candidate_groups": [
+        "G009",
+        "G016",
+        "G017",
+        "G018",
+        "G026",
+        "G030"
+      ],
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "id": "DC03",
+      "donor_id": "CELLS",
+      "source": "Spine/M07/RegularRepresentation.lean",
+      "declaration": "GGHOrthogonalCausalCuts",
+      "lines": [
+        656,
+        671
+      ],
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M07/RegularRepresentation.lean#L656-L671",
+      "input_shape": "Actual bounded K:X->X; finite count and bounded cuts; zero/full/nested, orthogonal energy split, prefix causality, local block norm<=1/2.",
+      "output_shape": "Structure of exact cut hypotheses for subsequent finite-cell construction.",
+      "missing_native_matching": "Use S_T coordinate prefix cuts (trace in first block). Neither arbitrary time cut of velocities nor pointwise Fourier projection supplies these fields automatically.",
+      "candidate_groups": [
+        "G026",
+        "G027",
+        "G028",
+        "G029"
+      ],
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "id": "DC04",
+      "donor_id": "CELLS",
+      "source": "Spine/M07/RegularRepresentation.lean",
+      "declaration": "GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS",
+      "lines": [
+        850,
+        868
+      ],
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M07/RegularRepresentation.lean#L850-L868",
+      "input_shape": "A supplied GGHOrthogonalCausalCuts(K) record.",
+      "output_shape": "Nonempty GGHFiniteCellDecomposition(K).",
+      "missing_native_matching": "Must instantiate actual K_u, not a surrogate. Second theorem on those lines gives two inverse laws, not explicit layer-uniform norm bound by itself.",
+      "candidate_groups": [
+        "G026",
+        "G028",
+        "G029"
+      ],
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "id": "DC05",
+      "donor_id": "CELLS",
+      "source": "Spine/M07/RegularRepresentation.lean",
+      "declaration": "GGH_FINITE_CELL_INVERSE",
+      "lines": [
+        515,
+        550
+      ],
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M07/RegularRepresentation.lean#L515-L550",
+      "input_shape": "Bounded K; decomposition with diagonal norm<=1/2, zero/full prefix, diagonal commutation and strict advancement of past part.",
+      "output_shape": "Exists bounded R, R e-K(R e)=e, R(h-K h)=h, norm R<=2*gghCellGain(2 norm past,cells).",
+      "missing_native_matching": "Prove finite causal record, identify gain definition before exporting exact numerical bound. Uniform orbit bound not supplied.",
+      "candidate_groups": [
+        "G027",
+        "G028",
+        "G029",
+        "G030"
+      ],
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "id": "DC06",
+      "donor_id": "RESP",
+      "source": "Spine/M07/RegularRepresentation.lean",
+      "declaration": "GGH_LINEARIZED_INVERSE_OF_FINITE_CELLS",
+      "lines": [
+        609,
+        625
+      ],
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M07/RegularRepresentation.lean#L609-L625",
+      "input_shape": "Actual bounded bilinear Q (curried continuous linear map), u, finite-cell decomposition of Q u+Q.flip u.",
+      "output_shape": "Bounded inverse R for gghLinearized Q u with both inverse laws and explicit gain bound.",
+      "missing_native_matching": "Match Q sign and Hilbert norm; actual physical causal cuts and layer uniformity needed.",
+      "candidate_groups": [
+        "G024",
+        "G026",
+        "G028",
+        "G029",
+        "G030",
+        "G032",
+        "G036",
+        "G041",
+        "G042"
+      ],
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "id": "DC07",
+      "donor_id": "REP",
+      "source": "Spine/M07/RegularRepresentation.lean",
+      "declaration": "GGH_REGULAR_REPRESENTATION_SURJ_OF_FINITE_CELLS",
+      "lines": [
+        626,
+        645
+      ],
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M07/RegularRepresentation.lean#L626-L645",
+      "input_shape": "Q, heat, trace, smoothData,smoothRef; GGHSmoothReferenceDense; finite-cell decomposition at every already regular graph hit.",
+      "output_shape": "Surjectivity of gghRegularReadout onto its defined admitted domain.",
+      "missing_native_matching": "No surjection onto all ambient data; exact native representation and density of reference paths must be supplied.",
+      "candidate_groups": [
+        "G019",
+        "G037",
+        "G039",
+        "G040",
+        "G046"
+      ],
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "id": "DC08",
+      "donor_id": "FIX",
+      "source": "Spine/M02/CriticalFixedPoint.lean",
+      "declaration": "criticalResponse_fixedPoint",
+      "lines": [
+        16,
+        44
+      ],
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M02/CriticalFixedPoint.lean#L16-L44",
+      "input_shape": "Bounded bilinear Q, b, beta; norm Q(x,z)<=beta norm x norm z; StrictCriticalAdmission(beta,norm b) with beta>=0 and 4 beta norm b<1.",
+      "output_shape": "Exists h with norm h<=2 norm b and h=b+Q(h,h).",
+      "missing_native_matching": "For shadow use b=R E delta a and Q'=R Q; for local existence use heat and actual small-time constant. Does not provide unconditional global existence or general uniqueness.",
+      "candidate_groups": [
+        "G030",
+        "G031",
+        "G036",
+        "G041"
+      ],
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "id": "DC09",
+      "donor_id": "DUAL",
+      "source": "Spine/M04/DualGP.lean",
+      "declaration": "normalEquation_mass",
+      "lines": [
+        25,
+        32
+      ],
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M04/DualGP.lean#L25-L32",
+      "input_shape": "Bounded real Hilbert operator L:X->Y; r,z in Y; z+L L* z=r.",
+      "output_shape": "<r,L L* z>=||L L* z||²+||L* z||².",
+      "missing_native_matching": "Need actual positive resolvent witness z, calibrated adjoints. Gives nonnegative mass only, no uniform floor.",
+      "candidate_groups": [
+        "G060",
+        "G061",
+        "G064",
+        "G070",
+        "G075",
+        "G077",
+        "G081",
+        "G085"
+      ],
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "id": "DC10",
+      "donor_id": "DUAL",
+      "source": "Spine/M04/DualGP.lean",
+      "declaration": "normalEquation_halfBound",
+      "lines": [
+        33,
+        67
+      ],
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M04/DualGP.lean#L33-L67",
+      "input_shape": "Same actual z normal equation for bounded L.",
+      "output_shape": "||L* z||<=||r||/2.",
+      "missing_native_matching": "No global orbit or finite total length implied. Apply after constructing resolvent.",
+      "candidate_groups": [
+        "G073",
+        "G075",
+        "G076",
+        "G079",
+        "G081"
+      ],
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "id": "DC11",
+      "donor_id": "DUAL",
+      "source": "Spine/M04/DualGP.lean",
+      "declaration": "packetScore_completion",
+      "lines": [
+        79,
+        111
+      ],
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M04/DualGP.lean#L79-L111",
+      "input_shape": "Actual L,r,z,h with z+L L* z=r.",
+      "output_shape": "J_r(h)+||h-L* z||²+||L(h-L* z)||²=<r,L L* z>.",
+      "missing_native_matching": "Use exact real norm and adjoint convention. Tail must approximate the actual full optimizer in the same graph norm.",
+      "candidate_groups": [
+        "G058",
+        "G059",
+        "G060",
+        "G064",
+        "G070",
+        "G084",
+        "G085"
+      ],
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "id": "DC12",
+      "donor_id": "DUAL",
+      "source": "Spine/M04/DualGP.lean",
+      "declaration": "packetScore_le_normalMass; packetScore_optimum",
+      "lines": [
+        112,
+        131
+      ],
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M04/DualGP.lean#L112-L131",
+      "input_shape": "Same normal equation; arbitrary h for upper bound; choose h=L* z for equality.",
+      "output_shape": "J_r(h)<=<r,L L* z> and optimum J_r(L* z)=that mass.",
+      "missing_native_matching": "This is the direct route without spectral theorem; actual score floor still open.",
+      "candidate_groups": [
+        "G059",
+        "G060",
+        "G069",
+        "G070",
+        "G085"
+      ],
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "id": "DC13",
+      "donor_id": "PACKET",
+      "source": "Spine/M03/FinitePacket.lean",
+      "declaration": "finitePacket_of_resolvent_tail",
+      "lines": [
+        17,
+        29
+      ],
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M03/FinitePacket.lean#L17-L29",
+      "input_shape": "Actual library, coefficients c, eta, L,r,z; normal equation; mass>=2 eta ||r||²; error²+||L error||²<=eta||r||² for error=lib.correction(c)-L*z.",
+      "output_shape": "Finite packet score>=eta||r||².",
+      "missing_native_matching": "Needs quantitative tail control for actual path library; m may depend on u,r. Uniform eta not supplied.",
+      "candidate_groups": [
+        "G054",
+        "G059",
+        "G060",
+        "G069",
+        "G080",
+        "G085"
+      ],
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "id": "DC14",
+      "donor_id": "FLOW",
+      "source": "Spine/M06/NormalFlow.lean",
+      "declaration": "normalFlow_pointwise",
+      "lines": [
+        17,
+        46
+      ],
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M06/NormalFlow.lean#L17-L46",
+      "input_shape": "C² graph, target y, seed, supplied U:R->X satisfying IsCandidateOneNormalFlow; t>=0.",
+      "output_shape": "Exists d>=0 with derivative U, norm deriv U<=norm r/2, derivative of norm r squared=-2d/(1+norm r), all packetScore<=d.",
+      "missing_native_matching": "Existing theorem assumes normal-flow witness. To use at t=0 match two-sided HasDerivAt by extending local solution or prove one-sided adapter. No global existence or uniform rate.",
+      "candidate_groups": [
+        "G073",
+        "G074",
+        "G075",
+        "G077",
+        "G078",
+        "G081"
+      ],
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "id": "DC15",
+      "donor_id": "FLOW",
+      "source": "Spine/M06/NormalFlow.lean",
+      "declaration": "finiteGramCoercivity_targetHit",
+      "lines": [
+        71,
+        106
+      ],
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M06/NormalFlow.lean#L71-L106",
+      "input_shape": "C² graph, global candidate normal flow, CandidateOneFiniteGramPremise with actual finite libraries and coefficients.",
+      "output_shape": "Exists x with graph x=y.",
+      "missing_native_matching": "For direct full-floor route, use scalar decay and exponential target-hit receivers, or first prove finite approximation with strict slack. Never silently omit finite-packet premise.",
+      "candidate_groups": [
+        "G078",
+        "G079",
+        "G080",
+        "G085"
+      ],
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "id": "DC16",
+      "donor_id": "DECAY",
+      "source": "Spine/M06/ScalarDecay.lean",
+      "declaration": "scalarDecay_of_deriv_le",
+      "lines": [
+        15,
+        32
+      ],
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M06/ScalarDecay.lean#L15-L32",
+      "input_shape": "Real E defined on R differentiable at each t>=0; deriv E<=-k E there.",
+      "output_shape": "E(t)<=E(0) exp(-k t).",
+      "missing_native_matching": "For residual energy use k=2eta/(1+R0); match endpoint differentiability or AC extension.",
+      "candidate_groups": [
+        "G078",
+        "G079"
+      ],
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "id": "DC17",
+      "donor_id": "DECAY",
+      "source": "Spine/M06/ScalarDecay.lean",
+      "declaration": "exponentialSpeed_tail",
+      "lines": [
+        55,
+        70
+      ],
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M06/ScalarDecay.lean#L55-L70",
+      "input_shape": "U:R->X, K>=0, alpha>0, HasDerivAt along t>=0, speed<=K/2 exp(-alpha t), 0<=a<=b.",
+      "output_shape": "dist(U(a),U(b))<=K/(2alpha) exp(-alpha a).",
+      "missing_native_matching": "Uniform positive alpha derived only conditionally; this is stronger than L2 speed.",
+      "candidate_groups": [
+        "G079",
+        "G080"
+      ],
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "id": "DC18",
+      "donor_id": "DECAY",
+      "source": "Spine/M06/ScalarDecay.lean",
+      "declaration": "targetHit_of_exponentialBounds",
+      "lines": [
+        102,
+        122
+      ],
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M06/ScalarDecay.lean#L102-L122",
+      "input_shape": "Continuous graph, U with derivatives, K>=0, alpha>0; residual norm<=K exp(-alpha t), speed<=K/2 exp(-alpha t) for t>=0.",
+      "output_shape": "Exists x with graph x=y.",
+      "missing_native_matching": "Actual completeness and exact native graph transport; uniqueness must be established separately.",
+      "candidate_groups": [
+        "G079",
+        "G080",
+        "G085"
+      ],
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    },
+    {
+      "id": "DC19",
+      "donor_id": "CLOSE",
+      "source": "Spine/M07/Closure.lean",
+      "declaration": "candidateOne_finiteHorizonRegularity; allDatumConditionalClosures_imply_GGHAt",
+      "lines": [
+        14,
+        37
+      ],
+      "source_url": "https://github.com/randogelist/attack-on-stokes/blob/b7819c6b9a35400978f9e448993ad10c7fe70b13/Spine/M07/Closure.lean#L14-L37",
+      "input_shape": "First theorem receives C² graph, actual candidate normal flow, actual finite Gram premise, uniqueness; second requires these for each datum in a single context.",
+      "output_shape": "Unique hit per target; conditional GGHAt for all data with all premises supplied.",
+      "missing_native_matching": "Universal receiver is not universal provider. Direct full-floor case either calibrate finite packets or use DC18 and native uniqueness. Mixed-route case needs per-datum assembly.",
+      "candidate_groups": [
+        "G080",
+        "G085",
+        "G091",
+        "G098"
+      ],
+      "status": "SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED"
+    }
+  ]
+}

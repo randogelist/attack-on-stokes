@@ -1,0 +1,13 @@
+-- G061 GGH_TANGENT_GP: comment-only group navigation.
+-- Role A_ENGINE; inputs G024; output Full bounded positive G=L L* in normalized residual Hilbert space; pointwise adjoint identities.; guard No invertibility needed for positivity; pointwise lower spectrum if invertible is not uniform along orbit.; notes N0, N1.
+-- GGH-0601: GGH_0601.lean — Define G_u=L_uL_u^* using the normalized graph derivative and its calibrated adjoint.
+-- GGH-0602: GGH_0602.lean — Prove self-adjointness of G_u on the complete native Hilbert target.
+-- GGH-0603: GGH_0603.lean — Derive <r,G_ur>=||L_u^*r||^2 for every residual.
+-- GGH-0604: GGH_0604.lean — Identify ker G_u=ker L_u^* without assuming invertibility.
+-- GGH-0605: GGH_0605.lean — Bound ||G_u|| by the squared derivative norm.
+-- GGH-0606: GGH_0606.lean — Prove G_u is strictly positive in the bounded-below operator sense when L_u is an isomorphism.
+-- GGH-0607: GGH_0607.lean — Derive the lower bound in terms of ||R_u|| for that fixed path.
+-- GGH-0608: GGH_0608.lean — Establish continuity of u->G_u locally in operator norm.
+-- GGH-0609: GGH_0609.lean — Identify finite projected Gram operators with the same full G_u if the optional library construction is used.
+-- GGH-0610: GGH_0610.lean — Export the full positive Gram operator with pointwise rather than uniform-in-orbit coercivity.
+-- Review all matching donor contracts. No actual imports or proof.

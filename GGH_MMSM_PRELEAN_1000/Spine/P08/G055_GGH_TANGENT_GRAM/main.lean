@@ -1,0 +1,13 @@
+-- G055 GGH_TANGENT_GRAM: comment-only group navigation.
+-- Role SPECTRAL_SUPPORT; inputs G024, G051; output Xi=L i_m, coefficient C_m=Xi*Xi, residual G_m=Xi Xi*, b=Xi*r with typed carriers.; guard C_m lives in coefficients, G_m in target; record adjoints for actual real norms; permit kernel.; notes N0.
+-- GGH-0541: GGH_0541.lean — Fix a supplied native path u and derivative L_u.
+-- GGH-0542: GGH_0542.lean — Define the finite response map Xi_m=L_u i_m from coefficient space to target space.
+-- GGH-0543: GGH_0543.lean — Construct the Hilbert adjoints of i_m and Xi_m in the calibrated norms.
+-- GGH-0544: GGH_0544.lean — Define the coefficient Gram matrix C_m=Xi_m^* Xi_m.
+-- GGH-0545: GGH_0545.lean — Define the projected target Gram G_{u,m}=Xi_m Xi_m^*.
+-- GGH-0546: GGH_0546.lean — Prove G_{u,m}=L_u P_m L_u^*.
+-- GGH-0547: GGH_0547.lean — Prove C_m and G_{u,m} are self-adjoint and positive semidefinite.
+-- GGH-0548: GGH_0548.lean — Identify their nonzero eigenvalues with multiplicity through singular vectors.
+-- GGH-0549: GGH_0549.lean — Verify the coefficient vector b_m=Xi_m^*r is the native residual readout.
+-- GGH-0550: GGH_0550.lean — Register the finite Gram data without any claim of uniform strictly positive spectrum.
+-- Review all matching donor contracts. No actual imports or proof.

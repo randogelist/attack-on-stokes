@@ -1,0 +1,16 @@
+-- GGH-0819 | G082 | GGH_FORCED_ORBIT_CALIBRATION | E0509 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Identify which higher-norm or critical-action estimates do not follow from these energy bounds in arbitrary dimension.
+-- Retained local instructions: Expose unclosed higher norm nonlinear interaction.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: A_ENGINE; candidate inputs (group-level, not Lean imports): G081, G023
+-- Group output: Actual physical trace a_sigma and forcing g_sigma of off-shell U_sigma; exact residual components and norm budgets.
+-- Anti-circularity: Use normalized S_T and g=N_force, distinguish Stokes forcing f=g-B; any energy estimate must include g.
+-- Paper notes: N4, N5; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [STOKES] Spine/M01/CriticalStokes.lean: AttackOnStokes.CriticalStokesData; AttackOnStokes.criticalHeat_zeroTrace_split; AttackOnStokes.criticalHeat_normSq_split; AttackOnStokes.criticalDuhamelGraph; AttackOnStokes.criticalDuhamelGraph_add. Limitation: Abstract Stokes contract assumes its native coordinate realization; not a construction of actual Sobolev spaces.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [ACTION] endpoints/M6_ACTION_FRONTIER_B_TIER.md: GGH_CRITICAL_ACTION_RESPONSE_EXPONENTIAL; GGH_LOGARITHMIC_BOUNDARY_ACTION; GGH_ACTION_COMPACTIFIED_ADMISSION; GGH_GLOBAL_FLAT_ADMISSION_GAUGE. Limitation: Bound on existing inverse: ||R_u|| ≤ 4 exp(nu T+109 Z_T(u)) in calibrated critical graph; not a uniform action upper bound or safe response without adapter.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: CONULL_CERTIFICATE_ROUTE_SUPPORT; direct MM contracts: none; group MM contracts: none.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

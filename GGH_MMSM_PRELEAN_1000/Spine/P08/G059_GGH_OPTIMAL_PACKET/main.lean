@@ -1,0 +1,13 @@
+-- G059 GGH_OPTIMAL_PACKET: comment-only group navigation.
+-- Role SPECTRAL_SUPPORT; inputs G058; output Unique regularized maximizer c* and value, residual-space identity using (I+G_m)^-1.; guard I+C_m strictly positive even singular C_m; don't import unregularized inverse on kernel.; notes none.
+-- GGH-0581: GGH_0581.lean — Prove I+C_m is positive definite with all eigenvalues at least one.
+-- GGH-0582: GGH_0582.lean — Construct its inverse and bound its operator norm by one.
+-- GGH-0583: GGH_0583.lean — Solve the finite first-order optimality equation (I+C_m)c=b_m.
+-- GGH-0584: GGH_0584.lean — Complete the coefficient square about c_m^*=(I+C_m)^{-1}b_m.
+-- GGH-0585: GGH_0585.lean — Prove this coefficient is the unique maximizer of J_r on the finite library.
+-- GGH-0586: GGH_0586.lean — Compute the maximum b_m^*(I+C_m)^{-1}b_m.
+-- GGH-0587: GGH_0587.lean — Identify it with <r,G_{u,m}(I+G_{u,m})^{-1}r> via the finite resolvent intertwining identity.
+-- GGH-0588: GGH_0588.lean — Derive the optimal correction vector i_m c_m^* in the native path space.
+-- GGH-0589: GGH_0589.lean — Compute the regularized residual and correction terms at that optimizer.
+-- GGH-0590: GGH_0590.lean — Register the exact finite variational identity, including singular unregularized Gram cases.
+-- Review all matching donor contracts. No actual imports or proof.

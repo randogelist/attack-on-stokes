@@ -1,0 +1,16 @@
+-- GGH-0679 | G068 | GGH_BKQR_HERGLOTZ | E0889 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: If the BKQR adapter is not justified, retain it as an open optional interface and use the direct Gram route instead.
+-- Retained local instructions: If no adapter, keep optional unresolved boundary.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: SPECTRAL_SUPPORT; candidate inputs (group-level, not Lean imports): G067
+-- Group output: Herglotz positive-real transform H_+=2H-1 on disk and optional BKQR identity on same native coordinates.
+-- Anti-circularity: Require literal carrier comparison before using arithmetic MasterPackage; no automatic equivalence or coverage.
+-- Paper notes: none; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [HVR] A_TIER/MASTERPACKAGE_CURRENT_FRONTIER_V16.md: Canonical GP/HVR/BKQR Hausdorff tower; marked Herglotz sampling and controlled truncations. Limitation: Arithmetic master carrier is not native GGH Gram measure; build explicit same-object transport, with no arithmetic conjecture imported.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [MASTER] endpoints/README.md: MasterPackage / spectral-arithmetic family navigation. Limitation: V33 conditional and V40 source-only; no universal RH or arithmetic result supplies GGH coercivity without a bridge.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: OPTIONAL_CERTIFICATE_SPECTRAL_DONOR; direct MM contracts: none; group MM contracts: none.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

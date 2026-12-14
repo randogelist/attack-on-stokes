@@ -1,0 +1,22 @@
+-- MM20 | Window mass exhaustion | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role CONDITIONAL_RECEIVER; status CONDITIONAL_RECEIVER; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: μ_i(∩_m A_m)=inf_m sup_k μ_i S_{m,k}=1.
+-- COMMON PREREQUISITES: MM17, MM18, MM19
+-- Prior planning refs: MM17, MM18, MM19; references are not executable imports.
+-- V5 construction steps:
+-- 1. Use monotone continuity from below on S_{m,k} to derive mu_i(A_m)=sup_k mu_i(S_{m,k}).
+-- 2. Use finite probability continuity from above on antitone measurable A_m: mu_i(intersection_m A_m)=inf_m mu_i(A_m).
+-- 3. Combine with MM19 to obtain mass one; match finiteTraces_exhaust and window_mass. Do not infer mass of selected global A_infty without MM21.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Use increasing continuity in k and decreasing continuity in m under the probability law to derive mu(intersection_m A_m)=inf_m sup_k mu(S_{m,k}). Nonnegative extended reals are allowed.
+-- 2. Preserve order of limits; do not exchange inf and sup. Full mass of the window intersection still needs selected global realization.
+-- SOURCE DONORS:
+-- [MMSM-WINDOW] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Window.lean @ 24–78: Windows.admitted_antitone; Windows.Realizes; window_mass; coverage_of_sections; coverage_of_realization. Input/output: Measurable finiteTraces; window_mass = inf_m sup_k μ(finiteTraces m k). Each horizon sup mass 1 plus null allAdmitted\selected gap (or exact Realizes equality) yields coverage.. Boundary: Restriction preserves datum; independent finite-horizon raw witnesses do not by themselves yield a selected global witness.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [SM-ATLAS] A_TIER/STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md @ sections 1–end: measure_iInter_eq_one_iff; equal-readout window restriction; finite-section and gluing identities. Input/output: Countable conull conjunction, trace-preserving quotient restriction, global realization and half-line gluing; documentation register.. Boundary: Reopen exact source before formal reuse; no current native pass inferred.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0938 -> Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0938.lean
+-- GGH-0940 -> Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0940.lean
+-- GGH-0950 -> Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0950.lean
+-- GGH-0960 -> Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean
+-- ACCEPTANCE: The exact inf_m sup_k formula and mass one for the intersection of selected windows, with all measurability and antitone premises.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

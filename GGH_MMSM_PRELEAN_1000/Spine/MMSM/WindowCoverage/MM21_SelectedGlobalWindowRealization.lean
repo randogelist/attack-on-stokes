@@ -1,0 +1,24 @@
+-- MM21 | Window-to-global selected gap | MMSM PRE-LEAN V6
+-- Source randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13; retained role OPEN_NATIVE_SELECTION_GATE; status OPEN_NATIVE_SELECTED_WINDOW_REALIZATION; review NOT_ASSESSED.
+-- EXACT RETAINED OUTPUT: μ_i((∩_m A_m)\A∞)=0, or exact Windows.Realizes(M).
+-- COMMON PREREQUISITES: MM07, MM09, MM17
+-- Prior planning refs: MM07, MM09, MM17; references are not executable imports.
+-- V5 construction steps:
+-- 1. Given a datum belonging to every selected window, construct native gluing by MM09; prove the resulting object belongs to the frozen selected global witness type and has the same trace.
+-- 2. If deriving exact Windows.Realizes, also restrict a selected global witness into every selected window and prove the reverse inclusion. For the coverage receiver only the forward inclusion up to a null gap suffices.
+-- 3. If realization holds only a.e., specify a measurable or outer-null exceptional set containing (intersection_m A_m) minus A_infty under the fixed mu_i.
+-- 4. Keep selected family identity fixed; uniqueness of physical paths does not itself imply their selected membership.
+-- V6 refinement (conditional mathematical instructions, not new proof evidence):
+-- 1. Distinguish exact Windows.Realizes(M) from a null window-to-global gap. For a prescribed family, prove the actual selected gluing/lift; equal physical readouts or ordinary native gluing alone may not supply a selected global witness.
+-- 2. If exact compatible selected witnesses are part of the frozen exhaustive family, prove the image equality with the same datum. Otherwise provide a measurable null exceptional set containing the actual gap.
+-- SOURCE DONORS:
+-- [MMSM-WINDOW] B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Window.lean @ 24–78: Windows.admitted_antitone; Windows.Realizes; window_mass; coverage_of_sections; coverage_of_realization. Input/output: Measurable finiteTraces; window_mass = inf_m sup_k μ(finiteTraces m k). Each horizon sup mass 1 plus null allAdmitted\selected gap (or exact Realizes equality) yields coverage.. Boundary: Restriction preserves datum; independent finite-horizon raw witnesses do not by themselves yield a selected global witness.. Evidence: SOURCE_SIGNATURE_INSPECTED_NOT_IMPORT_VERIFIED; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- [SM-ATLAS] A_TIER/STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md @ sections 1–end: measure_iInter_eq_one_iff; equal-readout window restriction; finite-section and gluing identities. Input/output: Countable conull conjunction, trace-preserving quotient restriction, global realization and half-line gluing; documentation register.. Boundary: Reopen exact source before formal reuse; no current native pass inferred.. Evidence: DOCUMENTED_SOURCE_CONTRACT; source b7819c6b9a35400978f9e448993ad10c7fe70b13.
+-- ORIGINAL GGH OWNERS:
+-- GGH-0949 -> Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0949.lean
+-- GGH-0950 -> Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0950.lean
+-- GGH-0951 -> Spine/P09/G096_GGH_GLOBALIZATION/GGH_0951.lean
+-- GGH-0958 -> Spine/P09/G096_GGH_GLOBALIZATION/GGH_0958.lean
+-- GGH-0960 -> Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean
+-- ACCEPTANCE: Exact Windows.Realizes or null window-to-global selected gap on the actual same model. Do not derive the gap from desired full mass.
+-- A conditional receiver does not inhabit its inputs. No evidence promotion, new CX or executable Lean. Original GGH objectives preserved.

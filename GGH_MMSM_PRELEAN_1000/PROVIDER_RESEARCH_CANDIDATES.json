@@ -1,0 +1,69 @@
+{
+  "schema": "ggh-provider-research-v3",
+  "classification": "OPEN_RESEARCH_STRATEGIES_NOT_ACCEPTED_PROVIDERS",
+  "unchanged_target": "GGH-0848 uniform floor; GGH-0888 AB63 or GGH-0889 independent radial integrability",
+  "candidates": [
+    {
+      "id": "REC",
+      "owner": "GGH-0848",
+      "scope": "fixed native i,a",
+      "goal": "exists M<∞ and sigma_j→∞ with ||U(sigma_j)||_X<=M",
+      "receiver": "N2",
+      "required_interfaces": [
+        "G023",
+        "G025",
+        "G029",
+        "G030",
+        "G070",
+        "G076",
+        "G077"
+      ],
+      "actual_provider": "OPEN",
+      "receiver_review": "PAPER_CANDIDATE_NOT_LEAN_VERIFIED"
+    },
+    {
+      "id": "INT",
+      "owner": "GGH-0848",
+      "scope": "fixed native i,a; nonzero residual times",
+      "goal": "integral_0^sigma eta >= (1/2+epsilon)log(1+sigma)-C0 for all sufficiently large sigma, or prove an actual summable dyadic length bound",
+      "receiver": "N3 then bounded-layer inverse",
+      "required_interfaces": [
+        "G029",
+        "G030",
+        "G064",
+        "G075",
+        "G076",
+        "G077",
+        "G081"
+      ],
+      "actual_provider": "OPEN",
+      "receiver_review": "PAPER_CANDIDATE_NOT_LEAN_VERIFIED"
+    },
+    {
+      "id": "QREC",
+      "owner": "GGH-0848",
+      "scope": "fixed native i,a!=0; zero datum stationary",
+      "goal": "limsup_{sigma→∞} q_cert(sigma)>0 on actual forced orbit, with zero visits handled separately",
+      "receiver": "N4 ⇒ REC ⇒ N2",
+      "required_interfaces": [
+        "G007",
+        "G021",
+        "G023",
+        "G025",
+        "G029",
+        "G030",
+        "G070",
+        "G076",
+        "G077",
+        "G081",
+        "G082",
+        "G086 weighted-numerator construction"
+      ],
+      "actual_provider": "OPEN",
+      "receiver_review": "PAPER_CANDIDATE_NOT_LEAN_VERIFIED",
+      "guard": "Conditional uniform numerator upper bound is not the limsup estimate. Distinct from AB63."
+    }
+  ],
+  "activation": "No gate changed. To contribute, prove candidate provider and all stated native/receiver hypotheses, derive the original quantified A_floor, then use existing G080/G091 gate.",
+  "new_milestones": 0
+}

@@ -1,0 +1,13 @@
+-- G089 GGH_PRIME_OSGOOD_CONDITION: comment-only group navigation.
+-- Role OPEN_B; inputs G087, G088; output Actual ambient locally bounded K (AB63) or independent oriented integral for first radial component.; guard Open; local boundedness on admitted set alone is automatic and insufficient; no majorant using solution beyond first endpoint.; notes N5.
+-- GGH-0881: GGH_0881.lean — Define the oriented flux D_T(a)=[-Dq_W(a)[a]]_+/phi(q_W(a)) on nonzero admitted data only.
+-- GGH-0882: GGH_0882.lean — Specify the ambient nonzero data space and topology on which a majorant K must be defined and locally bounded.
+-- GGH-0883: GGH_0883.lean — Use the exact signed derivative formula to express the numerator through W, the nonlinear interaction and inverse response.
+-- GGH-0884: GGH_0884.lean — Identify independent datum-side quantities available along a radial segment before any unknown endpoint.
+-- GGH-0885: GGH_0885.lean — Investigate prime-fibre, tower, GP or other donor bounds only after proving their native identification with this exact signed flux.
+-- GGH-0886: GGH_0886.lean — Check whether each candidate estimate remains locally bounded at every potential nonadmitted endpoint of the ambient segment.
+-- GGH-0887: GGH_0887.lean — Reject bounds depending on the graph norm at the unknown missing solution or otherwise assuming the conclusion.
+-- GGH-0888: GGH_0888.lean — OPEN PROVIDER AB63: prove D_T(a)<=K(a) for every nonzero admitted a with an independently finite locally bounded ambient K.
+-- GGH-0889: GGH_0889.lean — Alternative AB63-path: prove integrability of the oriented flux through each first finite radial endpoint with an independent path-specific bound.
+-- GGH-0890: GGH_0890.lean — Register exactly which sufficient version, if any, is proved and its full domain coverage; retain OPEN when neither is discharged.
+-- Review all matching donor contracts. No actual imports or proof.

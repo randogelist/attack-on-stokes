@@ -1,0 +1,13 @@
+-- G011 GGH_FOURIER_COORDINATES: comment-only group navigation.
+-- Role COMMON; inputs G001; output Domain-specific Fourier normalization and Plancherel convention table; physical lambda calibration.; guard Use counting measure versus Lebesgue measure and explicit transform constants; no dependency on nonlinear PDE.; notes N0.
+-- GGH-0101: GGH_0101.lean — Choose the exact Fourier transform and inverse transform constants on each domain.
+-- GGH-0102: GGH_0102.lean — Prove the corresponding Plancherel identity for scalar test functions.
+-- GGH-0103: GGH_0103.lean — Lift Plancherel to vector fields and the solenoidal coordinate subspace.
+-- GGH-0104: GGH_0104.lean — Compute the multiplier for each spatial derivative under those conventions.
+-- GGH-0105: GGH_0105.lean — Derive the inhomogeneous H^r weights at all levels r required by the safe root.
+-- GGH-0106: GGH_0106.lean — Check real inner-product equality under the chosen Fourier identification.
+-- GGH-0107: GGH_0107.lean — Prove Fourier transform commutation with Bochner time integration by density.
+-- GGH-0108: GGH_0108.lean — Establish the modal weak time-derivative correspondence.
+-- GGH-0109: GGH_0109.lean — Verify low-frequency normalization in the linear energy calculation.
+-- GGH-0110: GGH_0110.lean — Export the single calibrated Fourier coordinate interface for all later Stokes estimates.
+-- Review all matching donor contracts. No actual imports or proof.

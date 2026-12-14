@@ -1,0 +1,16 @@
+-- GGH-0777 | G078 | GGH_EXPONENTIAL_CONTRACTION | E0467 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Deduce ||r(sigma)||<=||r(0)||exp(-alpha sigma).
+-- Retained local instructions: Take square roots.
+-- V3 refinement: Optional exact integrated estimate: R<=R0 exp(R0) exp(-integral eta), with eta=d/R². Divergence of integral eta alone is not finite length.
+-- Group role: A_ENGINE; candidate inputs (group-level, not Lean imports): G077
+-- Group output: Conditional uniform floor -> exponential residual estimate with alpha=eta/(1+R0).
+-- Anti-circularity: Floor is explicit hypothesis for receiver, not proof dependency requiring G085 first; alpha constant per instance.
+-- Paper notes: N2, N3; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [DECAY] Spine/M06/ScalarDecay.lean: AttackOnStokes.scalarDecay_of_deriv_le; AttackOnStokes.exponentialSpeed_tail; AttackOnStokes.targetHit_of_exponentialBounds. Limitation: Scalar differential and finite-length implications with explicit decay hypotheses.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [FLOW] Spine/M06/NormalFlow.lean: AttackOnStokes.normalFlow_pointwise; AttackOnStokes.finiteGramCoercivity_targetHit. Limitation: Pointwise and conditional normal-flow receiver; does not construct global orbit or uniform floor.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: CONULL_CERTIFICATE_ROUTE_SUPPORT; direct MM contracts: none; group MM contracts: none.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

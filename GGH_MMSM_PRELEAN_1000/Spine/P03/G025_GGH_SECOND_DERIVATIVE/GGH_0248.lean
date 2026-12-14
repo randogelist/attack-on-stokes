@@ -1,0 +1,16 @@
+-- GGH-0248 | G025 | GGH_SECOND_DERIVATIVE | E0248 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Derive the exact Taylor formula with no omitted higher-order term.
+-- Retained local instructions: Check same normalized and raw derivative via S_T.
+-- V3 refinement: Expand F(v+h)=F(v)+L_v h-Q(h,h) exactly, with no higher-order remainder. The related midpoint identity in GGH-0298 uses the same symmetric Q and graph norm.
+-- Group role: COMMON; candidate inputs (group-level, not Lean imports): G024
+-- Group output: D²F=-2Q_sym, higher derivatives zero, exact midpoint relation F(u)-F(v)=L_{(u+v)/2}(u-v).
+-- Anti-circularity: Use actual symmetry or symmetrize Q; midpoint is in convex graph space, not necessarily a solution.
+-- Paper notes: N0, N2; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [STOKES] Spine/M01/CriticalStokes.lean: AttackOnStokes.CriticalStokesData; AttackOnStokes.criticalHeat_zeroTrace_split; AttackOnStokes.criticalHeat_normSq_split; AttackOnStokes.criticalDuhamelGraph; AttackOnStokes.criticalDuhamelGraph_add. Limitation: Abstract Stokes contract assumes its native coordinate realization; not a construction of actual Sobolev spaces.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [RESP] Spine/M07/RegularRepresentation.lean: AttackOnStokes.gghLinearized; AttackOnStokes.gghSmallOperatorInverse; AttackOnStokes.GGH_REFERENCE_INVERSE_STABILITY. Limitation: Abstract inverse stability; supply native maps and correct operator-norm estimates.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: NATIVE_FOUNDATION; direct MM contracts: none; group MM contracts: none.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

@@ -1,0 +1,16 @@
+-- GGH-0357 | G036 | GGH_ADMISSION_OPEN | E0357 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Prove every target in that data neighborhood has an exact native graph hit.
+-- Retained local instructions: Construct exact nearby hit.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: COMMON; candidate inputs (group-level, not Lean imports): G031, G029, G035
+-- Group output: Open admitted set and local inverse chart from shadow h=R_u E b+R_u Q(h,h).
+-- Anti-circularity: Quantify a local radius at actual hit, not a global ball; fixed-point beta must be norm of R_u Q, not beta from seed alone.
+-- Paper notes: N5; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [BRIDGES] endpoints/BRIDGE_IMPORT_DERIVATIONS.md: M4.1–M6.7; DU01–03; EH01–05. Limitation: Critical-space donor derivations and pinned source references; safe-space adaptation required.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [RESP] Spine/M07/RegularRepresentation.lean: AttackOnStokes.gghLinearized; AttackOnStokes.gghSmallOperatorInverse; AttackOnStokes.GGH_REFERENCE_INVERSE_STABILITY. Limitation: Abstract inverse stability; supply native maps and correct operator-norm estimates.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: NATIVE_FOUNDATION; direct MM contracts: none; group MM contracts: MM08,MM06,MM23.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

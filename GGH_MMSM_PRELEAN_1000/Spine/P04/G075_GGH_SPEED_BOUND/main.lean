@@ -1,0 +1,13 @@
+-- G075 GGH_SPEED_BOUND: comment-only group navigation.
+-- Role A_ENGINE; inputs G073, G064; output Exact normal equation square identity and half-speed bound on entire X.; guard DC10 supplied z equation; test r=0 and scalar L=1 where bound sharp; finite displacement not bounded orbit.; notes N1, N3.
+-- GGH-0741: GGH_0741.lean — Set z=(I+G_u)^{-1}r for an arbitrary residual.
+-- GGH-0742: GGH_0742.lean — Use r=z+G_uz and expand ||r||^2 in the real target inner product.
+-- GGH-0743: GGH_0743.lean — Prove ||r||^2>=4<z,G_uz> using ||z-G_uz||^2>=0.
+-- GGH-0744: GGH_0744.lean — Identify <z,G_uz>=||L_u^*z||^2.
+-- GGH-0745: GGH_0745.lean — Deduce ||L_u^*(I+G_u)^{-1}r||<=||r||/2.
+-- GGH-0746: GGH_0746.lean — Divide by the positive normalization factor 1+||r||.
+-- GGH-0747: GGH_0747.lean — Derive ||V_a(u)||<=||r||/[2(1+||r||)]<=1/2.
+-- GGH-0748: GGH_0748.lean — Check the zero-residual case gives zero speed.
+-- GGH-0749: GGH_0749.lean — Integrate the bound over any finite certificate interval to control path-space displacement.
+-- GGH-0750: GGH_0750.lean — Register the global speed bound without claiming a finite total length on [0,infinity).
+-- Review all matching donor contracts. No actual imports or proof.

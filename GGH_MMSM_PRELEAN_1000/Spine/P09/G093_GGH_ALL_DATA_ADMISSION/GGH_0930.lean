@@ -1,0 +1,16 @@
+-- GGH-0930 | G093 | GGH_ALL_DATA_ADMISSION | E0920 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Conclude D_{i,T}=H^s_sigma for each required context only after the actual class adapter and native coverage are proved.
+-- Retained local instructions: Export D_i=H^s_sigma only in proved scope.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: COVERAGE; candidate inputs (group-level, not Lean imports): G091
+-- Group output: All original H^s data coverage with either identity of carrier or proved safe-upgrade adapter.
+-- Anti-circularity: If only smooth data, require actual uniformly bounded approximants or native propagation; density alone fails. G030 only for bounded-layer option.
+-- Paper notes: N5; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [BRIDGES] endpoints/BRIDGE_IMPORT_DERIVATIONS.md: M4.1–M6.7; DU01–03; EH01–05. Limitation: Critical-space donor derivations and pinned source references; safe-space adaptation required.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [AB] endpoints/DIFFERENTIAL_CLOSURE_ENDPOINTS.json: AB20–AB64; AB22 bounded layer; AB23 escape; AB28 viscosity scaling. Limitation: Derivation index, not verified Lean declarations; AB63 open and AB64 conditional.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: MEASURED_ASSEMBLY; direct MM contracts: none; group MM contracts: MM18,MM02,MM22.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

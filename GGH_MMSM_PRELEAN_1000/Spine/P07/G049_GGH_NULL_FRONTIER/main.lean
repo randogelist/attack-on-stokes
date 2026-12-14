@@ -1,0 +1,13 @@
+-- G049 GGH_NULL_FRONTIER: comment-only group navigation.
+-- Role SUPPORT; inputs G048, G047; output Finite-dimensional radial frontier nullity via Tonelli and dilation or polar coordinates.; guard Need Borel measurable F and d_V>=1; scaling factor integral positive; no statement about entire complement.; notes N5.
+-- GGH-0481: GGH_0481.lean — Fix an arbitrary positive-dimensional finite-dimensional linear section V of the native data space.
+-- GGH-0482: GGH_0482.lean — Identify V with Euclidean space by a calibrated orthonormal coordinate map.
+-- GGH-0483: GGH_0483.lean — Cover its nonzero points by signed radial coordinate charts.
+-- GGH-0484: GGH_0484.lean — Show the accessible endpoint relation pulls back to a Borel subset of each chart domain.
+-- GGH-0485: GGH_0485.lean — For each fixed angular coordinate, use countability to prove one-dimensional radial nullity.
+-- GGH-0486: GGH_0486.lean — Apply product-measure Fubini to obtain nullity of the coordinate relation.
+-- GGH-0487: GGH_0487.lean — Restrict the chart maps to countably many bounded boxes on which they are Lipschitz.
+-- GGH-0488: GGH_0488.lean — Transport the null relation back through those charts using the appropriate same-dimension measure result.
+-- GGH-0489: GGH_0489.lean — Handle the origin and dimension-one case explicitly.
+-- GGH-0490: GGH_0490.lean — Conclude finite-section Lebesgue nullity of F_acc; make no claim of ambient infinite-dimensional Gaussian nullity.
+-- Review all matching donor contracts. No actual imports or proof.

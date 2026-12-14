@@ -1,0 +1,13 @@
+-- G078 GGH_EXPONENTIAL_CONTRACTION: comment-only group navigation.
+-- Role A_ENGINE; inputs G077; output Conditional uniform floor -> exponential residual estimate with alpha=eta/(1+R0).; guard Floor is explicit hypothesis for receiver, not proof dependency requiring G085 first; alpha constant per instance.; notes N2, N3.
+-- GGH-0771: GGH_0771.lean — Introduce a named hypothesis eta>0 for uniform residual coercivity along the actual orbit.
+-- GGH-0772: GGH_0772.lean — State its scope for all certificate times with nonzero residual, allowing eta to depend on datum and context.
+-- GGH-0773: GGH_0773.lean — Apply monotonicity to bound the normalization denominator by 1+||r(0)||.
+-- GGH-0774: GGH_0774.lean — Derive E'<=-2eta E/(1+||r(0)||).
+-- GGH-0775: GGH_0775.lean — Set alpha=eta/(1+||r(0)||)>0.
+-- GGH-0776: GGH_0776.lean — Integrate the scalar Gronwall inequality for squared residual energy.
+-- GGH-0777: GGH_0777.lean — Deduce ||r(sigma)||<=||r(0)||exp(-alpha sigma).
+-- GGH-0778: GGH_0778.lean — Treat the initial zero-residual case using the stationary solution of the ODE.
+-- GGH-0779: GGH_0779.lean — Establish the same estimate across any later zero-residual time by uniqueness.
+-- GGH-0780: GGH_0780.lean — Register exponential decay as a conditional receiver, with uniform coercivity still an explicit premise.
+-- Review all matching donor contracts. No actual imports or proof.

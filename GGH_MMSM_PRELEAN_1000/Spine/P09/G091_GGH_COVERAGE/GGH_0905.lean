@@ -1,0 +1,16 @@
+-- GGH-0905 | G091 | GGH_COVERAGE | E0905 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: If Route B is chosen, attach the independent oriented-flux bound to the bounded-layer closure theorem.
+-- Retained local instructions: Apply B receiver only with actual independent bound, and scope match.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: COVERAGE; candidate inputs (group-level, not Lean imports): G035, G033, G032
+-- Group output: Quantified per-context/datum disjunction of complete native route instances, with actual provider proof and compatible receiver.
+-- Anti-circularity: Use COVERAGE_GATES.json OR-of-AND, not group list as conjunction; candidate new receivers require separate review and explicit gate extension.
+-- Paper notes: N5; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [CLOSE] Spine/M07/Closure.lean: AttackOnStokes.candidateOne_finiteHorizonRegularity; AttackOnStokes.allDatumConditionalClosures_imply_GGHAt. Limitation: Conditional endpoint receiver; exact uniqueness and coverage inputs remain.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [RADIAL] endpoints/DIFFERENTIAL_CLOSURE.txt: AB38; AB39; AB59–AB64. Limitation: Weighted observable and derivative, scalar tower identity, conditional AB64; AB63 and path bound explicitly open.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: MEASURED_ASSEMBLY; direct MM contracts: MM16,MM32; group MM contracts: MM32,MM14,MM16,MM19,MM25,MM27,MM29,MM34.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

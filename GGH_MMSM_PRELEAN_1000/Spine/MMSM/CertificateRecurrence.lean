@@ -1,0 +1,8 @@
+-- CertificateRecurrence: COMMENT-ONLY LANE INDEX V6
+-- MM11 -> Spine/MMSM/CertificateRecurrence/MM11_MeasurableCertificateOrbit.lean | PLANNED_CONTRACT
+-- MM12 -> Spine/MMSM/CertificateRecurrence/MM12_CertificatePrefixTightness.lean | OPEN_PROVIDER_CERTIFICATE_TIGHTNESS
+-- MM13 -> Spine/MMSM/CertificateRecurrence/MM13_TightnessToRecurrence.lean | CONDITIONAL_PAPER_RECEIVER
+-- MM14 -> Spine/MMSM/CertificateRecurrence/MM14_RecurrenceToNativeAdmission.lean | CONDITIONAL_PAPER_RECEIVER
+-- MM15 -> Spine/MMSM/CertificateRecurrence/MM15_WeightedCertificateNonescape.lean | OPEN_PROVIDER_WEIGHTED_RECURRENCE
+-- MM16 -> Spine/MMSM/CertificateRecurrence/MM16_ConullRadialOsgood.lean | OPEN_PROVIDER_AVERAGED_RADIAL_FLUX
+-- No imports or theorem bodies; gates are explicit alternative planning contracts.

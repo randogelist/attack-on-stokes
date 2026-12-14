@@ -1,0 +1,16 @@
+-- GGH-0555 | G056 | GGH_GRAM_MONOTONICITY | E0785 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Prove monotonicity of G_{u,m} in the nested library index.
+-- Retained local instructions: Use P_m<=P_n.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: SPECTRAL_SUPPORT; candidate inputs (group-level, not Lean imports): G055, G054, G061
+-- Group output: Positive monotone G_m<=G and strong convergence for fixed u,r; resolvent comparison.
+-- Anti-circularity: No uniform cutoff along unbounded orbit; prove inverse order for strictly positive I+G_m.
+-- Paper notes: N5; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [TANGENT] Spine/GGH.lean: AttackOnStokes.TangentLibrary; AttackOnStokes.TangentLibrary.correction; AttackOnStokes.packetScore; AttackOnStokes.CandidateOneFiniteGramPremise. Limitation: Actual orthonormal finite space-time libraries and a uniform floor must be constructed.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [PACKET] Spine/M03/FinitePacket.lean: AttackOnStokes.finitePacket_of_resolvent_tail. Limitation: Requires quantitative tail control for actual library approximation; no uniform cutoff bound inferred.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: OPTIONAL_CERTIFICATE_SPECTRAL_DONOR; direct MM contracts: none; group MM contracts: none.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

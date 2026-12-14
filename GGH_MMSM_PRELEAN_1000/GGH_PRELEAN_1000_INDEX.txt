@@ -1,0 +1,2137 @@
+GGH_PRELEAN_1000 | MASTER SOURCE MAP
+Version 1.0 | COMMENT ONLY | No new evidence
+Source snapshot: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13
+1,000 stable endpoint files; 100 group indexes; 10 phase indexes; 1 root index.
+No active project-goal change. Original root is unforced GGH. Remaining authoritative WX: UNKNOWN.
+
+OPEN COVERAGE JUNCTIONS:
+GGH-0829 | OPEN_OPTIONAL_DONOR | Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0829.lean
+GGH-0839 | OPEN_OPTIONAL_DONOR | Spine/P06/G084_GGH_UNIFORM_RESPONSE/GGH_0839.lean
+GGH-0848 | OPEN_ROUTE_A_PROVIDER | Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0848.lean
+GGH-0888 | OPEN_ROUTE_B_PROVIDER | Spine/P06/G089_GGH_PRIME_OSGOOD_CONDITION/GGH_0888.lean
+GGH-0889 | OPEN_ROUTE_B_ALTERNATIVE | Spine/P06/G089_GGH_PRIME_OSGOOD_CONDITION/GGH_0889.lean
+GGH-0929 | OPEN_SCOPE_ADAPTER_IF_NEEDED | Spine/P09/G093_GGH_ALL_DATA_ADMISSION/GGH_0929.lean
+GGH-0980 | OPEN_ROOT_ASSEMBLY | Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0980.lean
+GGH-1000 | UNESTABLISHED_FINAL_GATE | Spine/P10/G100_GGH_FULL_CONSTRUCTION/GGH_1000.lean
+
+READOUT: [phase] [execution position] [stable milestone] [donor lookup keys] [planned file] [objective]
+
+P01 — Native foundations and exact root contract (100)
+  G001 GGH_CONTEXT | COMMON | donors: ROOT,ROOTDOC,GOAL
+    E0001 GGH-0001 [ROOT,ROOTDOC] Spine/P01/G001_GGH_CONTEXT/GGH_0001.lean
+      Freeze the integer dimension index d>=2; exclude infinite-dimensional spatial domains from the claim.
+    E0002 GGH-0002 [ROOT,ROOTDOC] Spine/P01/G001_GGH_CONTEXT/GGH_0002.lean
+      Specify torus period and Euclidean domain normalization; use one convention throughout all Fourier identities.
+    E0003 GGH-0003 [ROOT,ROOTDOC] Spine/P01/G001_GGH_CONTEXT/GGH_0003.lean
+      Quantify viscosity nu>0 independently of the initial datum and horizon.
+    E0004 GGH-0004 [ROOT,ROOTDOC] Spine/P01/G001_GGH_CONTEXT/GGH_0004.lean
+      Quantify every finite physical horizon T>0, not just a selected cutoff.
+    E0005 GGH-0005 [ROOT,ROOTDOC] Spine/P01/G001_GGH_CONTEXT/GGH_0005.lean
+      Freeze integer s>d/2+1 for the original safe Sobolev endpoint.
+    E0006 GGH-0006 [ROOT,ROOTDOC] Spine/P01/G001_GGH_CONTEXT/GGH_0006.lean
+      Define the context-indexed initial-data and trajectory type families, allowing their dependence on d and domain.
+    E0007 GGH-0007 [ROOT,ROOTDOC] Spine/P01/G001_GGH_CONTEXT/GGH_0007.lean
+      Record torus mean-zero and Euclidean finite-energy restrictions as data hypotheses, not conclusions.
+    E0008 GGH-0008 [ROOT,ROOTDOC] Spine/P01/G001_GGH_CONTEXT/GGH_0008.lean
+      Specify real-valued divergence-free velocity and unforced equation; pressure reconstruction is an adapter.
+    E0009 GGH-0009 [ROOT,ROOTDOC] Spine/P01/G001_GGH_CONTEXT/GGH_0009.lean
+      Separate the safe high-Sobolev root from critical, selected, forced, and fixed-law targets.
+    E0010 GGH-0010 [ROOT,ROOTDOC] Spine/P01/G001_GGH_CONTEXT/GGH_0010.lean
+      State the full context-indexed unique-graph-hit proposition with every quantifier explicit.
+  G002 GGH_DATA | COMMON | donors: ROOTDOC,REFINEMENTS,BRIDGES
+    E0011 GGH-0011 [REFINEMENTS,BRIDGES] Spine/P01/G002_GGH_DATA/GGH_0011.lean
+      Define H^s on the periodic domain by its weighted Fourier series norm.
+    E0012 GGH-0012 [REFINEMENTS,BRIDGES] Spine/P01/G002_GGH_DATA/GGH_0012.lean
+      Define H^s on the Euclidean domain by its weighted Fourier integral norm.
+    E0013 GGH-0013 [REFINEMENTS,ROOTDOC] Spine/P01/G002_GGH_DATA/GGH_0013.lean
+      Identify the real Hilbert inner product underlying the complex Fourier coordinates.
+    E0014 GGH-0014 [REFINEMENTS,BRIDGES] Spine/P01/G002_GGH_DATA/GGH_0014.lean
+      Prove completeness of each weighted Sobolev data space using its coordinate realization.
+    E0015 GGH-0015 [REFINEMENTS,BRIDGES] Spine/P01/G002_GGH_DATA/GGH_0015.lean
+      Define distributional divergence as a continuous map into the lower Sobolev space.
+    E0016 GGH-0016 [ROOTDOC,REFINEMENTS] Spine/P01/G002_GGH_DATA/GGH_0016.lean
+      Prove that the kernel of divergence is a closed subspace.
+    E0017 GGH-0017 [ROOTDOC,REFINEMENTS] Spine/P01/G002_GGH_DATA/GGH_0017.lean
+      Impose the periodic zero-mean condition by a continuous coordinate functional.
+    E0018 GGH-0018 [ROOTDOC,REFINEMENTS] Spine/P01/G002_GGH_DATA/GGH_0018.lean
+      Establish the closed real solenoidal subspace H^s_sigma with inherited Hilbert structure.
+    E0019 GGH-0019 [REFINEMENTS,BRIDGES] Spine/P01/G002_GGH_DATA/GGH_0019.lean
+      Show the compatible continuous inclusions between the required Sobolev levels.
+    E0020 GGH-0020 [BRIDGES,ROOTDOC] Spine/P01/G002_GGH_DATA/GGH_0020.lean
+      Supply the native data equivalences with the exact source types used by the root.
+  G003 GGH_REAL | COMMON | donors: FOURIERREAL,PERSECTOR,BRIDGES
+    E0021 GGH-0021 [FOURIERREAL,PERSECTOR] Spine/P01/G003_GGH_REAL/GGH_0021.lean
+      Define the reflection and conjugation involution on periodic Fourier coefficients.
+    E0022 GGH-0022 [FOURIERREAL,PERSECTOR] Spine/P01/G003_GGH_REAL/GGH_0022.lean
+      Define the reflection and conjugation involution on Euclidean Fourier functions.
+    E0023 GGH-0023 [FOURIERREAL,PERSECTOR] Spine/P01/G003_GGH_REAL/GGH_0023.lean
+      Prove the forward conjugate-symmetry relation for real test fields.
+    E0024 GGH-0024 [FOURIERREAL,PERSECTOR] Spine/P01/G003_GGH_REAL/GGH_0024.lean
+      Prove the converse real reconstruction for square-integrable conjugate-symmetric coefficients.
+    E0025 GGH-0025 [FOURIERREAL,BRIDGES] Spine/P01/G003_GGH_REAL/GGH_0025.lean
+      Show that conjugate symmetry is preserved by weighted Sobolev completion.
+    E0026 GGH-0026 [FOURIERREAL,BRIDGES] Spine/P01/G003_GGH_REAL/GGH_0026.lean
+      Calibrate vector-valued Fourier transforms componentwise with real inner products.
+    E0027 GGH-0027 [FOURIERREAL,PERSECTOR] Spine/P01/G003_GGH_REAL/GGH_0027.lean
+      Prove compatibility of weak spatial derivatives with the conjugate-symmetry condition.
+    E0028 GGH-0028 [FOURIERREAL,PERSECTOR] Spine/P01/G003_GGH_REAL/GGH_0028.lean
+      Show that real multiplication of fields preserves the reconstructed real subspace when the product exists.
+    E0029 GGH-0029 [FOURIERREAL,PERSECTOR] Spine/P01/G003_GGH_REAL/GGH_0029.lean
+      Prove preservation under real even scalar Fourier multipliers.
+    E0030 GGH-0030 [FOURIERREAL,PERSECTOR] Spine/P01/G003_GGH_REAL/GGH_0030.lean
+      Construct a reusable real-readout lemma for every subsequent velocity and forcing operator.
+  G004 GGH_ZERO_MODE | COMMON | donors: BRIDGES,ROOTDOC,PERSECTOR
+    E0031 GGH-0031 [BRIDGES,ROOTDOC] Spine/P01/G004_GGH_ZERO_MODE/GGH_0031.lean
+      Compute the periodic constant Fourier mode of a vector field.
+    E0032 GGH-0032 [BRIDGES,ROOTDOC] Spine/P01/G004_GGH_ZERO_MODE/GGH_0032.lean
+      Identify its vanishing with the specified zero-mean condition.
+    E0033 GGH-0033 [BRIDGES,ROOTDOC] Spine/P01/G004_GGH_ZERO_MODE/GGH_0033.lean
+      Prove the periodic mean-zero projection is orthogonal and bounded in each weighted level.
+    E0034 GGH-0034 [BRIDGES,ROOTDOC] Spine/P01/G004_GGH_ZERO_MODE/GGH_0034.lean
+      State the periodic Poincare estimate with the chosen period normalization.
+    E0035 GGH-0035 [BRIDGES,ROOTDOC] Spine/P01/G004_GGH_ZERO_MODE/GGH_0035.lean
+      Separate the Euclidean zero frequency, a measure-zero coordinate, from a periodic constant mode.
+    E0036 GGH-0036 [BRIDGES,ROOTDOC] Spine/P01/G004_GGH_ZERO_MODE/GGH_0036.lean
+      Show that nonzero constant fields are excluded by Euclidean L2 finite energy.
+    E0037 GGH-0037 [BRIDGES,ROOTDOC] Spine/P01/G004_GGH_ZERO_MODE/GGH_0037.lean
+      Establish low-frequency inhomogeneous estimates on Euclidean Sobolev spaces without a Poincare assumption.
+    E0038 GGH-0038 [BRIDGES,ROOTDOC] Spine/P01/G004_GGH_ZERO_MODE/GGH_0038.lean
+      Prove the smooth periodic zero-mean convection identity by integration by parts; identify its preservation by the Leray projection when the latter is constructed.
+    E0039 GGH-0039 [BRIDGES,ROOTDOC] Spine/P01/G004_GGH_ZERO_MODE/GGH_0039.lean
+      After the native convection/product calibration (G007 and G021), pass the smooth zero-mode identity to the native product class.
+    E0040 GGH-0040 [BRIDGES,ROOTDOC] Spine/P01/G004_GGH_ZERO_MODE/GGH_0040.lean
+      After the relevant linear and nonlinear operator calibrations, record invariance of domain-specific restrictions; this deferred check is not a prerequisite for defining Leray.
+  G005 GGH_LERAY | COMMON | donors: REFINEMENTS,BRIDGES,ROOTDOC
+    E0041 GGH-0041 [REFINEMENTS,BRIDGES] Spine/P01/G005_GGH_LERAY/GGH_0041.lean
+      Define the matrix multiplier P(k)=I-kk^*/|k|^2 at nonzero periodic frequencies.
+    E0042 GGH-0042 [REFINEMENTS,BRIDGES] Spine/P01/G005_GGH_LERAY/GGH_0042.lean
+      Define the Euclidean analogue almost everywhere and choose a harmless measurable value at zero.
+    E0043 GGH-0043 [REFINEMENTS,BRIDGES] Spine/P01/G005_GGH_LERAY/GGH_0043.lean
+      Check the multiplier is self-adjoint at each nonzero frequency.
+    E0044 GGH-0044 [REFINEMENTS,BRIDGES] Spine/P01/G005_GGH_LERAY/GGH_0044.lean
+      Check idempotence and the range orthogonality to the frequency vector.
+    E0045 GGH-0045 [REFINEMENTS,BRIDGES] Spine/P01/G005_GGH_LERAY/GGH_0045.lean
+      Derive the uniform multiplier norm bound at every Sobolev level.
+    E0046 GGH-0046 [REFINEMENTS,BRIDGES] Spine/P01/G005_GGH_LERAY/GGH_0046.lean
+      Prove commutation with real conjugate symmetry and spatial derivatives.
+    E0047 GGH-0047 [REFINEMENTS,BRIDGES] Spine/P01/G005_GGH_LERAY/GGH_0047.lean
+      Identify the multiplier range with the distributional divergence-free subspace.
+    E0048 GGH-0048 [REFINEMENTS,BRIDGES] Spine/P01/G005_GGH_LERAY/GGH_0048.lean
+      Construct the complementary gradient projection and its orthogonality.
+    E0049 GGH-0049 [BRIDGES,REFINEMENTS] Spine/P01/G005_GGH_LERAY/GGH_0049.lean
+      Verify periodic zero-mode handling within the mean-zero native space.
+    E0050 GGH-0050 [REFINEMENTS,BRIDGES] Spine/P01/G005_GGH_LERAY/GGH_0050.lean
+      Assemble the bounded orthogonal Leray projector with an exact Fourier-to-physical interface.
+  G006 GGH_STOKES | COMMON | donors: STOKES,MODE,ROOTDOC
+    E0051 GGH-0051 [STOKES,MODE] Spine/P01/G006_GGH_STOKES/GGH_0051.lean
+      Define A=-P_sigma Delta on the dense solenoidal H^{s+2} domain in H^s_sigma.
+    E0052 GGH-0052 [MODE,STOKES] Spine/P01/G006_GGH_STOKES/GGH_0052.lean
+      Prove that A acts as the nonnegative scalar |k|^2 on periodic solenoidal modes.
+    E0053 GGH-0053 [STOKES,MODE] Spine/P01/G006_GGH_STOKES/GGH_0053.lean
+      Prove the analogous multiplication-operator description on Euclidean frequencies.
+    E0054 GGH-0054 [STOKES,MODE] Spine/P01/G006_GGH_STOKES/GGH_0054.lean
+      Establish symmetry by the Fourier inner-product identity.
+    E0055 GGH-0055 [STOKES,MODE] Spine/P01/G006_GGH_STOKES/GGH_0055.lean
+      Identify the maximal domain of the self-adjoint multiplication operator.
+    E0056 GGH-0056 [STOKES,MODE] Spine/P01/G006_GGH_STOKES/GGH_0056.lean
+      Verify equality with the distributional Laplacian on that domain.
+    E0057 GGH-0057 [MODE,STOKES] Spine/P01/G006_GGH_STOKES/GGH_0057.lean
+      Prove nonnegativity and the quadratic energy identity for A.
+    E0058 GGH-0058 [STOKES,MODE] Spine/P01/G006_GGH_STOKES/GGH_0058.lean
+      Relate the powers of I+A to the inhomogeneous Sobolev norms.
+    E0059 GGH-0059 [STOKES,MODE] Spine/P01/G006_GGH_STOKES/GGH_0059.lean
+      Establish the bounded map A:H^{s+1}_sigma -> H^{s-1}_sigma.
+    E0060 GGH-0060 [STOKES,MODE] Spine/P01/G006_GGH_STOKES/GGH_0060.lean
+      Record the exact domain and self-adjointness assumptions for later heat and resolvent constructions.
+  G009 GGH_TRACE | COMMON | donors: MODE,TRACE,BRIDGES,REFINEMENTS
+    E0061 GGH-0081 [MODE,TRACE] Spine/P01/G009_GGH_TRACE/GGH_0081.lean
+      Define the Bochner intersection H^1_t H^{s-1} cap L2_t H^{s+1}.
+    E0062 GGH-0082 [MODE,TRACE] Spine/P01/G009_GGH_TRACE/GGH_0082.lean
+      Show the distributional derivative is closed under convergence in the intersection norm.
+    E0063 GGH-0083 [MODE,REFINEMENTS] Spine/P01/G009_GGH_TRACE/GGH_0083.lean
+      Prove the Hilbert-valued energy identity for smooth time-dependent Fourier cutoffs.
+    E0064 GGH-0084 [MODE,TRACE] Spine/P01/G009_GGH_TRACE/GGH_0084.lean
+      Pass that identity to the Bochner intersection by the weak-derivative approximation argument.
+    E0065 GGH-0085 [MODE,TRACE] Spine/P01/G009_GGH_TRACE/GGH_0085.lean
+      Establish the continuous embedding into C([0,T];H^s_sigma).
+    E0066 GGH-0086 [MODE,BRIDGES] Spine/P01/G009_GGH_TRACE/GGH_0086.lean
+      Define the initial trace as evaluation at time zero of the continuous representative.
+    E0067 GGH-0087 [MODE,BRIDGES] Spine/P01/G009_GGH_TRACE/GGH_0087.lean
+      Define the terminal trace with the same representative and bound.
+    E0068 GGH-0088 [MODE,BRIDGES] Spine/P01/G009_GGH_TRACE/GGH_0088.lean
+      Check traces commute with spatial Leray projection and real reconstruction.
+    E0069 GGH-0089 [MODE,BRIDGES] Spine/P01/G009_GGH_TRACE/GGH_0089.lean
+      Prove consistency of traces under restriction to a subinterval.
+    E0070 GGH-0090 [MODE,BRIDGES] Spine/P01/G009_GGH_TRACE/GGH_0090.lean
+      Register the bounded native trace operator with its domain, codomain and constants.
+  G007 GGH_CONVECTION | COMMON | donors: ROOT,REFINEMENTS,HEAT,BRIDGES
+    E0071 GGH-0061 [ROOT,REFINEMENTS] Spine/P01/G007_GGH_CONVECTION/GGH_0061.lean
+      Define the componentwise distribution (u dot grad)v for smooth vector fields.
+    E0072 GGH-0062 [ROOT,REFINEMENTS] Spine/P01/G007_GGH_CONVECTION/GGH_0062.lean
+      Identify its tensor-divergence form when div u=0.
+    E0073 GGH-0063 [ROOT,REFINEMENTS] Spine/P01/G007_GGH_CONVECTION/GGH_0063.lean
+      Apply P_sigma and verify the resulting field is solenoidal.
+    E0074 GGH-0064 [ROOT,REFINEMENTS] Spine/P01/G007_GGH_CONVECTION/GGH_0064.lean
+      Establish the periodic integration-by-parts cancellation for smooth divergence-free u.
+    E0075 GGH-0065 [BRIDGES,ROOT] Spine/P01/G007_GGH_CONVECTION/GGH_0065.lean
+      Establish the Euclidean cancellation with a justified cutoff or density limit.
+    E0076 GGH-0066 [HEAT,ROOT] Spine/P01/G007_GGH_CONVECTION/GGH_0066.lean
+      Prove the real bilinearity of projected convection on smooth inputs.
+    E0077 GGH-0067 [ROOT,REFINEMENTS] Spine/P01/G007_GGH_CONVECTION/GGH_0067.lean
+      Define the symmetric bilinear version B_sym=(B(u,v)+B(v,u))/2.
+    E0078 GGH-0068 [ROOT,REFINEMENTS] Spine/P01/G007_GGH_CONVECTION/GGH_0068.lean
+      Verify B_sym(u,u)=B(u,u) without a symmetry assumption on B.
+    E0079 GGH-0069 [REFINEMENTS,BRIDGES] Spine/P01/G007_GGH_CONVECTION/GGH_0069.lean
+      Record the distinction between the energy cancellation and any higher Sobolev product estimate.
+    E0080 GGH-0070 [ROOT,HEAT] Spine/P01/G007_GGH_CONVECTION/GGH_0070.lean
+      Specify the target convection spaces to be completed by the native estimates in group 21.
+  G008 GGH_RESIDUAL | COMMON | donors: ROOT,STOKES,BRIDGES
+    E0081 GGH-0071 [BRIDGES,ROOT] Spine/P01/G008_GGH_RESIDUAL/GGH_0071.lean
+      Define the distributional physical-time derivative on the trajectory interval.
+    E0082 GGH-0072 [ROOT,BRIDGES] Spine/P01/G008_GGH_RESIDUAL/GGH_0072.lean
+      Define the linear residual u_t+nu Au with its native codomain.
+    E0083 GGH-0073 [ROOT,STOKES] Spine/P01/G008_GGH_RESIDUAL/GGH_0073.lean
+      Identify the nonlinear residual u_t+nu Au+B(u,u) wherever the product is integrable.
+    E0084 GGH-0074 [ROOT,STOKES] Spine/P01/G008_GGH_RESIDUAL/GGH_0074.lean
+      Check the projected equation is equivalent to the unforced solenoidal momentum equation.
+    E0085 GGH-0075 [ROOT,STOKES] Spine/P01/G008_GGH_RESIDUAL/GGH_0075.lean
+      Describe reconstruction of the pressure gradient from the complementary Leray projection.
+    E0086 GGH-0076 [ROOT,STOKES] Spine/P01/G008_GGH_RESIDUAL/GGH_0076.lean
+      Fix the pressure additive-gauge convention independently of velocity uniqueness.
+    E0087 GGH-0077 [ROOT,STOKES] Spine/P01/G008_GGH_RESIDUAL/GGH_0077.lean
+      Prove that the residual of an exact smooth solution vanishes as a distribution.
+    E0088 GGH-0078 [ROOT,STOKES] Spine/P01/G008_GGH_RESIDUAL/GGH_0078.lean
+      State the converse regularity conditions needed to recover an ordinary strong solution.
+    E0089 GGH-0079 [ROOT,BRIDGES] Spine/P01/G008_GGH_RESIDUAL/GGH_0079.lean
+      Define the off-shell residual for arbitrary native trajectory-space elements, not only exact solutions.
+    E0090 GGH-0080 [ROOT,BRIDGES] Spine/P01/G008_GGH_RESIDUAL/GGH_0080.lean
+      Freeze the physical residual and reject any substitution by modified-viscosity dynamics.
+  G010 GGH_NATIVE_GRAPH | COMMON | donors: ROOT,ROOTDOC,STOKES
+    E0091 GGH-0091 [STOKES,ROOT] Spine/P01/G010_GGH_NATIVE_GRAPH/GGH_0091.lean
+      Specify the native path space with its complete intersection norm before renormalization.
+    E0092 GGH-0092 [ROOT,ROOTDOC] Spine/P01/G010_GGH_NATIVE_GRAPH/GGH_0092.lean
+      Specify the target space H^s_sigma direct sum L2_t H^{s-1}_sigma.
+    E0093 GGH-0093 [ROOT,ROOTDOC] Spine/P01/G010_GGH_NATIVE_GRAPH/GGH_0093.lean
+      Define N(u)=(tr_0 u,u_t+nu Au+B(u,u)) on the class where the nonlinear map is defined.
+    E0094 GGH-0094 [ROOT,ROOTDOC] Spine/P01/G010_GGH_NATIVE_GRAPH/GGH_0094.lean
+      Define the native target embedding a -> (a,0).
+    E0095 GGH-0095 [ROOT,ROOTDOC] Spine/P01/G010_GGH_NATIVE_GRAPH/GGH_0095.lean
+      Verify both components are invariant under the required real and solenoidal restrictions.
+    E0096 GGH-0096 [ROOT,STOKES] Spine/P01/G010_GGH_NATIVE_GRAPH/GGH_0096.lean
+      Calibrate the target equality with exact initial trace and vanishing physical residual.
+    E0097 GGH-0097 [ROOT,ROOTDOC] Spine/P01/G010_GGH_NATIVE_GRAPH/GGH_0097.lean
+      Declare the product estimate of group 21 as the remaining totality obligation for N on X.
+    E0098 GGH-0098 [ROOT,STOKES] Spine/P01/G010_GGH_NATIVE_GRAPH/GGH_0098.lean
+      Distinguish GGHAt(graph,target) from the represented set of admitted traces.
+    E0099 GGH-0099 [ROOT,ROOTDOC] Spine/P01/G010_GGH_NATIVE_GRAPH/GGH_0099.lean
+      Check that the root asserts unique velocity, not a particular pressure representative.
+    E0100 GGH-0100 [ROOT,ROOTDOC] Spine/P01/G010_GGH_NATIVE_GRAPH/GGH_0100.lean
+      State the typed root contract pending the native product, soundness and uniqueness proofs.
+
+P02 — Stokes–Hilbert realization (100)
+  G011 GGH_FOURIER_COORDINATES | COMMON | donors: BRIDGES,REFINEMENTS,WHOLE,LATTICE
+    E0101 GGH-0101 [BRIDGES,REFINEMENTS] Spine/P02/G011_GGH_FOURIER_COORDINATES/GGH_0101.lean
+      Choose the exact Fourier transform and inverse transform constants on each domain.
+    E0102 GGH-0102 [BRIDGES,REFINEMENTS] Spine/P02/G011_GGH_FOURIER_COORDINATES/GGH_0102.lean
+      Prove the corresponding Plancherel identity for scalar test functions.
+    E0103 GGH-0103 [BRIDGES,REFINEMENTS] Spine/P02/G011_GGH_FOURIER_COORDINATES/GGH_0103.lean
+      Lift Plancherel to vector fields and the solenoidal coordinate subspace.
+    E0104 GGH-0104 [REFINEMENTS,BRIDGES] Spine/P02/G011_GGH_FOURIER_COORDINATES/GGH_0104.lean
+      Compute the multiplier for each spatial derivative under those conventions.
+    E0105 GGH-0105 [BRIDGES,REFINEMENTS] Spine/P02/G011_GGH_FOURIER_COORDINATES/GGH_0105.lean
+      Derive the inhomogeneous H^r weights at all levels r required by the safe root.
+    E0106 GGH-0106 [REFINEMENTS,BRIDGES] Spine/P02/G011_GGH_FOURIER_COORDINATES/GGH_0106.lean
+      Check real inner-product equality under the chosen Fourier identification.
+    E0107 GGH-0107 [REFINEMENTS,BRIDGES] Spine/P02/G011_GGH_FOURIER_COORDINATES/GGH_0107.lean
+      Prove Fourier transform commutation with Bochner time integration by density.
+    E0108 GGH-0108 [BRIDGES,REFINEMENTS] Spine/P02/G011_GGH_FOURIER_COORDINATES/GGH_0108.lean
+      Establish the modal weak time-derivative correspondence.
+    E0109 GGH-0109 [BRIDGES,REFINEMENTS] Spine/P02/G011_GGH_FOURIER_COORDINATES/GGH_0109.lean
+      Verify low-frequency normalization in the linear energy calculation.
+    E0110 GGH-0110 [BRIDGES,REFINEMENTS] Spine/P02/G011_GGH_FOURIER_COORDINATES/GGH_0110.lean
+      Export the single calibrated Fourier coordinate interface for all later Stokes estimates.
+  G012 GGH_WEIGHTED_HILBERT | COMMON | donors: STOKES,BRIDGES,REFINEMENTS
+    E0111 GGH-0111 [STOKES,BRIDGES] Spine/P02/G012_GGH_WEIGHTED_HILBERT/GGH_0111.lean
+      Define the weighted initial-data coordinate Hilbert space.
+    E0112 GGH-0112 [STOKES,BRIDGES] Spine/P02/G012_GGH_WEIGHTED_HILBERT/GGH_0112.lean
+      Define the weighted time-forcing coordinate Hilbert space.
+    E0113 GGH-0113 [STOKES,BRIDGES] Spine/P02/G012_GGH_WEIGHTED_HILBERT/GGH_0113.lean
+      Prove closedness of the divergence-free and real symmetry restrictions in both spaces.
+    E0114 GGH-0114 [STOKES,BRIDGES] Spine/P02/G012_GGH_WEIGHTED_HILBERT/GGH_0114.lean
+      Verify the coordinate norm equals the native initial Sobolev norm.
+    E0115 GGH-0115 [STOKES,BRIDGES] Spine/P02/G012_GGH_WEIGHTED_HILBERT/GGH_0115.lean
+      Verify the coordinate norm equals the native Bochner forcing norm.
+    E0116 GGH-0116 [STOKES,REFINEMENTS] Spine/P02/G012_GGH_WEIGHTED_HILBERT/GGH_0116.lean
+      Choose the positive viscosity weight in the product Hilbert norm explicitly.
+    E0117 GGH-0117 [STOKES,REFINEMENTS] Spine/P02/G012_GGH_WEIGHTED_HILBERT/GGH_0117.lean
+      Construct the product inner product and its norm identity.
+    E0118 GGH-0118 [REFINEMENTS,STOKES] Spine/P02/G012_GGH_WEIGHTED_HILBERT/GGH_0118.lean
+      Prove completeness of the weighted product without assuming trajectory solvability.
+    E0119 GGH-0119 [STOKES,BRIDGES] Spine/P02/G012_GGH_WEIGHTED_HILBERT/GGH_0119.lean
+      Define the coordinate injection of pure initial data and pure forcing separately.
+    E0120 GGH-0120 [STOKES,BRIDGES] Spine/P02/G012_GGH_WEIGHTED_HILBERT/GGH_0120.lean
+      Export a complete target Hilbert structure with the norm used in every subsequent adjoint.
+  G013 GGH_HEAT_SEMIGROUP | COMMON | donors: MODE,HEAT,WHOLE,LATTICE
+    E0121 GGH-0121 [HEAT,MODE] Spine/P02/G013_GGH_HEAT_SEMIGROUP/GGH_0121.lean
+      Define the periodic and Euclidean heat multipliers exp(-nu t|k|^2).
+    E0122 GGH-0122 [MODE,HEAT] Spine/P02/G013_GGH_HEAT_SEMIGROUP/GGH_0122.lean
+      Show the semigroup law for nonnegative times.
+    E0123 GGH-0123 [MODE,HEAT] Spine/P02/G013_GGH_HEAT_SEMIGROUP/GGH_0123.lean
+      Prove strong continuity at zero in the required data Sobolev norm.
+    E0124 GGH-0124 [MODE,HEAT] Spine/P02/G013_GGH_HEAT_SEMIGROUP/GGH_0124.lean
+      Prove the contraction bound at fixed Sobolev level.
+    E0125 GGH-0125 [MODE,HEAT] Spine/P02/G013_GGH_HEAT_SEMIGROUP/GGH_0125.lean
+      Derive the positive-time gain of spatial derivatives with explicit nu t dependence.
+    E0126 GGH-0126 [MODE,HEAT] Spine/P02/G013_GGH_HEAT_SEMIGROUP/GGH_0126.lean
+      Verify preservation of the real, divergence-free and mean-zero subspaces.
+    E0127 GGH-0127 [MODE,HEAT] Spine/P02/G013_GGH_HEAT_SEMIGROUP/GGH_0127.lean
+      Establish the distributional generator relation d_t e^{-nu t A}a=-nu A e^{-nu t A}a.
+    E0128 GGH-0128 [MODE,HEAT] Spine/P02/G013_GGH_HEAT_SEMIGROUP/GGH_0128.lean
+      Prove integrated smoothing estimates on each finite horizon including low frequencies.
+    E0129 GGH-0129 [MODE,HEAT] Spine/P02/G013_GGH_HEAT_SEMIGROUP/GGH_0129.lean
+      Establish compatibility of the semigroup across the required Sobolev levels.
+    E0130 GGH-0130 [MODE,HEAT] Spine/P02/G013_GGH_HEAT_SEMIGROUP/GGH_0130.lean
+      Register the native semigroup theorem with all bounds scoped to the chosen domain.
+  G014 GGH_HEAT_LIFT | COMMON | donors: STOKES,MODE,QFAHEAT
+    E0131 GGH-0131 [STOKES,MODE] Spine/P02/G014_GGH_HEAT_LIFT/GGH_0131.lean
+      Define E_T a by restriction of the native heat semigroup to [0,T].
+    E0132 GGH-0132 [STOKES,MODE] Spine/P02/G014_GGH_HEAT_LIFT/GGH_0132.lean
+      Prove its L2_t H^{s+1} membership using integrated modal estimates.
+    E0133 GGH-0133 [STOKES,MODE] Spine/P02/G014_GGH_HEAT_LIFT/GGH_0133.lean
+      Prove its H^1_t H^{s-1} membership by the generator relation.
+    E0134 GGH-0134 [STOKES,MODE] Spine/P02/G014_GGH_HEAT_LIFT/GGH_0134.lean
+      Establish the norm bound of E_T in the standard intersection norm.
+    E0135 GGH-0135 [STOKES,MODE] Spine/P02/G014_GGH_HEAT_LIFT/GGH_0135.lean
+      Show the initial trace equals a exactly.
+    E0136 GGH-0136 [MODE,STOKES] Spine/P02/G014_GGH_HEAT_LIFT/GGH_0136.lean
+      Show the linear forcing residual of E_T a vanishes.
+    E0137 GGH-0137 [STOKES,MODE] Spine/P02/G014_GGH_HEAT_LIFT/GGH_0137.lean
+      Prove the map E_T is real linear and continuous.
+    E0138 GGH-0138 [STOKES,MODE] Spine/P02/G014_GGH_HEAT_LIFT/GGH_0138.lean
+      Show the zero datum produces the zero path.
+    E0139 GGH-0139 [STOKES,MODE] Spine/P02/G014_GGH_HEAT_LIFT/GGH_0139.lean
+      Establish restriction compatibility E_{T2}a|_{[0,T1]}=E_{T1}a.
+    E0140 GGH-0140 [STOKES,MODE] Spine/P02/G014_GGH_HEAT_LIFT/GGH_0140.lean
+      Record E_T as the canonical initial coordinate and eventual heat seed.
+  G015 GGH_FORCED_STOKES | COMMON | donors: MODE,BRIDGES,HEAT
+    E0141 GGH-0141 [MODE,HEAT] Spine/P02/G015_GGH_FORCED_STOKES/GGH_0141.lean
+      Solve the scalar modal forced heat ODE for smooth temporal forcing.
+    E0142 GGH-0142 [MODE,BRIDGES] Spine/P02/G015_GGH_FORCED_STOKES/GGH_0142.lean
+      Check the integrating-factor primitive vanishes at the initial time.
+    E0143 GGH-0143 [MODE,BRIDGES] Spine/P02/G015_GGH_FORCED_STOKES/GGH_0143.lean
+      Compute the exact modal derivative including the forcing term.
+    E0144 GGH-0144 [MODE,BRIDGES] Spine/P02/G015_GGH_FORCED_STOKES/GGH_0144.lean
+      Construct finite-frequency smooth forced trajectories with arbitrary smooth coordinate pairs.
+    E0145 GGH-0145 [MODE,BRIDGES] Spine/P02/G015_GGH_FORCED_STOKES/GGH_0145.lean
+      Verify the modewise real and solenoidal restrictions are preserved.
+    E0146 GGH-0146 [MODE,BRIDGES] Spine/P02/G015_GGH_FORCED_STOKES/GGH_0146.lean
+      Derive the scalar modal energy balance with the selected viscosity and Fourier weights.
+    E0147 GGH-0147 [MODE,BRIDGES] Spine/P02/G015_GGH_FORCED_STOKES/GGH_0147.lean
+      Establish linearity in the initial value and forcing for smooth pairs.
+    E0148 GGH-0148 [MODE,BRIDGES] Spine/P02/G015_GGH_FORCED_STOKES/GGH_0148.lean
+      Treat the periodic zero mode consistently and Euclidean low-frequency modes separately.
+    E0149 GGH-0149 [MODE,BRIDGES] Spine/P02/G015_GGH_FORCED_STOKES/GGH_0149.lean
+      Construct differences of two smooth-coordinate solutions through the same linear formula.
+    E0150 GGH-0150 [MODE,BRIDGES] Spine/P02/G015_GGH_FORCED_STOKES/GGH_0150.lean
+      Supply a dense-class exact Stokes solver ready for completion by uniform estimates.
+  G016 GGH_MAXIMAL_REGULARITY | COMMON | donors: MODE,BRIDGES,REFINEMENTS
+    E0151 GGH-0151 [MODE,BRIDGES] Spine/P02/G016_GGH_MAXIMAL_REGULARITY/GGH_0151.lean
+      Prove the modal energy estimate uniformly over finite frequency cutoffs.
+    E0152 GGH-0152 [MODE,BRIDGES] Spine/P02/G016_GGH_MAXIMAL_REGULARITY/GGH_0152.lean
+      Sum the weighted estimate for the periodic realization.
+    E0153 GGH-0153 [MODE,BRIDGES] Spine/P02/G016_GGH_MAXIMAL_REGULARITY/GGH_0153.lean
+      Integrate the weighted estimate for the Euclidean realization.
+    E0154 GGH-0154 [MODE,BRIDGES] Spine/P02/G016_GGH_MAXIMAL_REGULARITY/GGH_0154.lean
+      Control the inhomogeneous low frequencies on the finite interval without a spectral-gap premise.
+    E0155 GGH-0155 [MODE,BRIDGES] Spine/P02/G016_GGH_MAXIMAL_REGULARITY/GGH_0155.lean
+      Bound the L2_t H^{s+1} norm in terms of initial data and L2 forcing.
+    E0156 GGH-0156 [MODE,BRIDGES] Spine/P02/G016_GGH_MAXIMAL_REGULARITY/GGH_0156.lean
+      Bound the L2_t H^{s-1} weak derivative using the equation and the Stokes estimate.
+    E0157 GGH-0157 [MODE,BRIDGES] Spine/P02/G016_GGH_MAXIMAL_REGULARITY/GGH_0157.lean
+      Establish the supremum H^s trace bound for differences of smooth-coordinate solutions.
+    E0158 GGH-0158 [MODE,BRIDGES] Spine/P02/G016_GGH_MAXIMAL_REGULARITY/GGH_0158.lean
+      Extend the estimates to arbitrary coordinate pairs by Cauchy completion.
+    E0159 GGH-0159 [MODE,BRIDGES] Spine/P02/G016_GGH_MAXIMAL_REGULARITY/GGH_0159.lean
+      Identify the limiting derivative, forcing and initial trace with their native weak meanings.
+    E0160 GGH-0160 [MODE,BRIDGES] Spine/P02/G016_GGH_MAXIMAL_REGULARITY/GGH_0160.lean
+      State the full maximal-regularity estimate with constants independent of the approximating cutoff.
+  G017 GGH_STOKES_INVERSE | COMMON | donors: MODE,STOKES,BRIDGES
+    E0161 GGH-0161 [BRIDGES,MODE] Spine/P02/G017_GGH_STOKES_INVERSE/GGH_0161.lean
+      Define S_Tu=(tr_0u,u_t+nu Au) on the completed native path space.
+    E0162 GGH-0162 [MODE,STOKES] Spine/P02/G017_GGH_STOKES_INVERSE/GGH_0162.lean
+      Prove S_T is bounded into the coordinate Hilbert product.
+    E0163 GGH-0163 [MODE,STOKES] Spine/P02/G017_GGH_STOKES_INVERSE/GGH_0163.lean
+      Construct a bounded inverse using the arbitrary-data forced Stokes solver.
+    E0164 GGH-0164 [MODE,STOKES] Spine/P02/G017_GGH_STOKES_INVERSE/GGH_0164.lean
+      Show S_T applied to that inverse reproduces both input coordinates.
+    E0165 GGH-0165 [MODE,STOKES] Spine/P02/G017_GGH_STOKES_INVERSE/GGH_0165.lean
+      Prove uniqueness of the homogeneous linear Stokes equation with zero trace.
+    E0166 GGH-0166 [BRIDGES,MODE] Spine/P02/G017_GGH_STOKES_INVERSE/GGH_0166.lean
+      Use uniqueness to show the other inverse composition is the identity on the native path space.
+    E0167 GGH-0167 [BRIDGES,MODE] Spine/P02/G017_GGH_STOKES_INVERSE/GGH_0167.lean
+      Check real linearity of the inverse under the physical coordinate restrictions.
+    E0168 GGH-0168 [MODE,STOKES] Spine/P02/G017_GGH_STOKES_INVERSE/GGH_0168.lean
+      Show pure initial-coordinate inversion agrees with E_T.
+    E0169 GGH-0169 [MODE,STOKES] Spine/P02/G017_GGH_STOKES_INVERSE/GGH_0169.lean
+      Show pure forcing-coordinate inversion agrees with the native Duhamel convolution.
+    E0170 GGH-0170 [MODE,STOKES] Spine/P02/G017_GGH_STOKES_INVERSE/GGH_0170.lean
+      Export a genuine bounded linear isomorphism, rather than a formal completion with unspecified readout.
+  G018 GGH_GRAPH_ISOMETRY | COMMON | donors: STOKES,MODE,BRIDGES
+    E0171 GGH-0171 [STOKES,MODE] Spine/P02/G018_GGH_GRAPH_ISOMETRY/GGH_0171.lean
+      Define the Stokes graph inner product by pullback of the calibrated target product inner product.
+    E0172 GGH-0172 [STOKES,MODE] Spine/P02/G018_GGH_GRAPH_ISOMETRY/GGH_0172.lean
+      Prove positive definiteness using injectivity of S_T.
+    E0173 GGH-0173 [STOKES,MODE] Spine/P02/G018_GGH_GRAPH_ISOMETRY/GGH_0173.lean
+      Derive the exact squared-sum formula for the graph norm.
+    E0174 GGH-0174 [STOKES,MODE] Spine/P02/G018_GGH_GRAPH_ISOMETRY/GGH_0174.lean
+      Show this norm is bounded by the standard intersection norm.
+    E0175 GGH-0175 [BRIDGES,STOKES] Spine/P02/G018_GGH_GRAPH_ISOMETRY/GGH_0175.lean
+      Prove the reverse comparison using native maximal regularity.
+    E0176 GGH-0176 [STOKES,MODE] Spine/P02/G018_GGH_GRAPH_ISOMETRY/GGH_0176.lean
+      Prove completeness under the graph norm via the bounded inverse.
+    E0177 GGH-0177 [STOKES,MODE] Spine/P02/G018_GGH_GRAPH_ISOMETRY/GGH_0177.lean
+      Verify that S_T is an onto linear isometry for this norm, not necessarily for the original intersection norm.
+    E0178 GGH-0178 [STOKES,BRIDGES] Spine/P02/G018_GGH_GRAPH_ISOMETRY/GGH_0178.lean
+      Calibrate the adjoint convention to this graph norm and the target norm.
+    E0179 GGH-0179 [STOKES,MODE] Spine/P02/G018_GGH_GRAPH_ISOMETRY/GGH_0179.lean
+      Derive the norm identity for the heat lift and zero-trace forcing lift.
+    E0180 GGH-0180 [STOKES,MODE] Spine/P02/G018_GGH_GRAPH_ISOMETRY/GGH_0180.lean
+      Freeze one equivalent Hilbert norm for all Gram, normal-flow and response estimates.
+  G019 GGH_SMOOTH_CORE | COMMON | donors: REP,STOKES,BRIDGES,REFINEMENTS
+    E0181 GGH-0181 [REP,STOKES] Spine/P02/G019_GGH_SMOOTH_CORE/GGH_0181.lean
+      Construct a dense set of smooth real solenoidal periodic initial coordinates.
+    E0182 GGH-0182 [REP,STOKES] Spine/P02/G019_GGH_SMOOTH_CORE/GGH_0182.lean
+      Construct a dense set of smooth real solenoidal Euclidean initial coordinates.
+    E0183 GGH-0183 [REP,STOKES] Spine/P02/G019_GGH_SMOOTH_CORE/GGH_0183.lean
+      Construct dense smooth-in-time forcing coordinates in the periodic weighted Bochner space.
+    E0184 GGH-0184 [REP,STOKES] Spine/P02/G019_GGH_SMOOTH_CORE/GGH_0184.lean
+      Construct dense smooth-in-time forcing coordinates in the Euclidean weighted Bochner space.
+    E0185 GGH-0185 [REFINEMENTS,REP] Spine/P02/G019_GGH_SMOOTH_CORE/GGH_0185.lean
+      Ensure the selected approximants preserve the exact Fourier symmetry and divergence restrictions.
+    E0186 GGH-0186 [STOKES,BRIDGES] Spine/P02/G019_GGH_SMOOTH_CORE/GGH_0186.lean
+      Map each smooth coordinate pair through the native Stokes inverse.
+    E0187 GGH-0187 [STOKES,BRIDGES] Spine/P02/G019_GGH_SMOOTH_CORE/GGH_0187.lean
+      Prove approximation of arbitrary native paths in the Stokes graph norm.
+    E0188 GGH-0188 [REP,BRIDGES] Spine/P02/G019_GGH_SMOOTH_CORE/GGH_0188.lean
+      Verify smooth reference paths have the claimed physical regularity without requiring nonlinear graph hits.
+    E0189 GGH-0189 [REP,STOKES] Spine/P02/G019_GGH_SMOOTH_CORE/GGH_0189.lean
+      Distinguish heat-image density in the heat subspace from density in the full path space.
+    E0190 GGH-0190 [REP,STOKES] Spine/P02/G019_GGH_SMOOTH_CORE/GGH_0190.lean
+      Register the dense reference-path family as an independent foundation for later tangent libraries.
+  G020 GGH_HILBERT_COMPLETE | COMMON | donors: STOKES,MODE,BRIDGES
+    E0191 GGH-0191 [BRIDGES,STOKES] Spine/P02/G020_GGH_HILBERT_COMPLETE/GGH_0191.lean
+      Assemble the safe native trajectory and coordinate Hilbert structures into one context packet.
+    E0192 GGH-0192 [STOKES,MODE] Spine/P02/G020_GGH_HILBERT_COMPLETE/GGH_0192.lean
+      Check that all Stokes estimates are stated for arbitrary initial values and forcing, not selected trajectories.
+    E0193 GGH-0193 [STOKES,MODE] Spine/P02/G020_GGH_HILBERT_COMPLETE/GGH_0193.lean
+      Record the native S_T inverse and trace as reusable declarations.
+    E0194 GGH-0194 [STOKES,MODE] Spine/P02/G020_GGH_HILBERT_COMPLETE/GGH_0194.lean
+      Compare the root's intersection space and the graph-norm realization by an explicit identity map.
+    E0195 GGH-0195 [STOKES,BRIDGES] Spine/P02/G020_GGH_HILBERT_COMPLETE/GGH_0195.lean
+      Identify the separately registered critical Sobolev exponents and norms used in imported M4 results.
+    E0196 GGH-0196 [BRIDGES,STOKES] Spine/P02/G020_GGH_HILBERT_COMPLETE/GGH_0196.lean
+      Specify the native inclusion from the safe trajectory space into the relevant critical spaces when valid.
+    E0197 GGH-0197 [STOKES,MODE] Spine/P02/G020_GGH_HILBERT_COMPLETE/GGH_0197.lean
+      Identify every critical-to-safe continuation or smoothing step still needing an adapter.
+    E0198 GGH-0198 [STOKES,BRIDGES] Spine/P02/G020_GGH_HILBERT_COMPLETE/GGH_0198.lean
+      Prohibit transferring a critical norm estimate to a high-Sobolev norm without that adapter.
+    E0199 GGH-0199 [BRIDGES,STOKES] Spine/P02/G020_GGH_HILBERT_COMPLETE/GGH_0199.lean
+      Create domain-indexed interface records for the torus and whole space with common abstract signatures.
+    E0200 GGH-0200 [STOKES,BRIDGES] Spine/P02/G020_GGH_HILBERT_COMPLETE/GGH_0200.lean
+      Close the linear Hilbert construction checkpoint only once both domain realizations and norm calibrations are proved.
+
+P03 — Nonlinear response and physical admission (160)
+  G021 GGH_PRODUCT_ESTIMATE | COMMON | donors: REFINEMENTS,BRIDGES,HEAT,ACTION
+    E0201 GGH-0201 [REFINEMENTS,BRIDGES] Spine/P03/G021_GGH_PRODUCT_ESTIMATE/GGH_0201.lean
+      Prove the high-Sobolev multiplication estimate using s>d/2+1 and the chosen native norms.
+    E0202 GGH-0202 [REFINEMENTS,BRIDGES] Spine/P03/G021_GGH_PRODUCT_ESTIMATE/GGH_0202.lean
+      Derive the spatial estimate for (u dot grad)v into H^{s-1}.
+    E0203 GGH-0203 [REFINEMENTS,BRIDGES] Spine/P03/G021_GGH_PRODUCT_ESTIMATE/GGH_0203.lean
+      Apply the bounded Leray projection without changing the derivative-loss count.
+    E0204 GGH-0204 [REFINEMENTS,BRIDGES] Spine/P03/G021_GGH_PRODUCT_ESTIMATE/GGH_0204.lean
+      Extend the bilinear operator from smooth fields by density and the product bound.
+    E0205 GGH-0205 [REFINEMENTS,BRIDGES] Spine/P03/G021_GGH_PRODUCT_ESTIMATE/GGH_0205.lean
+      Prove the Bochner-time product bound using continuous H^s traces and L2 integrability.
+    E0206 GGH-0206 [REFINEMENTS,BRIDGES] Spine/P03/G021_GGH_PRODUCT_ESTIMATE/GGH_0206.lean
+      Check symmetry of the bound under exchange of the inputs where a symmetric bound is claimed.
+    E0207 GGH-0207 [HEAT,REFINEMENTS] Spine/P03/G021_GGH_PRODUCT_ESTIMATE/GGH_0207.lean
+      Establish a separate critical convection estimate at the exponents used by existing M4, with all endpoint conditions explicit.
+    E0208 GGH-0208 [REFINEMENTS,BRIDGES] Spine/P03/G021_GGH_PRODUCT_ESTIMATE/GGH_0208.lean
+      Derive the required L4_t intermediate Sobolev interpolation estimate for that critical route.
+    E0209 GGH-0209 [REFINEMENTS,BRIDGES] Spine/P03/G021_GGH_PRODUCT_ESTIMATE/GGH_0209.lean
+      Record periodic low-mode and Euclidean inhomogeneous adjustments in the constants.
+    E0210 GGH-0210 [REFINEMENTS,BRIDGES] Spine/P03/G021_GGH_PRODUCT_ESTIMATE/GGH_0210.lean
+      Discharge totality and continuity of B:X_T times X_T -> L2_t H^{s-1} for the safe graph.
+  G022 GGH_DUHAMEL | COMMON | donors: STOKES,HEAT,BRIDGES
+    E0211 GGH-0211 [STOKES,HEAT] Spine/P03/G022_GGH_DUHAMEL/GGH_0211.lean
+      Define Q(u,v) as the Stokes inverse of (0,-B_sym(u,v)).
+    E0212 GGH-0212 [BRIDGES,STOKES] Spine/P03/G022_GGH_DUHAMEL/GGH_0212.lean
+      Verify the sign convention yields the physical equation u=Ea+Q(u,u).
+    E0213 GGH-0213 [STOKES,HEAT] Spine/P03/G022_GGH_DUHAMEL/GGH_0213.lean
+      Prove that Q is a bounded real symmetric bilinear map into X_T.
+    E0214 GGH-0214 [STOKES,HEAT] Spine/P03/G022_GGH_DUHAMEL/GGH_0214.lean
+      Derive its operator norm estimate from the convection and Stokes bounds.
+    E0215 GGH-0215 [STOKES,BRIDGES] Spine/P03/G022_GGH_DUHAMEL/GGH_0215.lean
+      Show Q has zero initial trace.
+    E0216 GGH-0216 [BRIDGES,STOKES] Spine/P03/G022_GGH_DUHAMEL/GGH_0216.lean
+      Identify Q with the native causal time convolution for smooth inputs.
+    E0217 GGH-0217 [BRIDGES,STOKES] Spine/P03/G022_GGH_DUHAMEL/GGH_0217.lean
+      Extend causality to all native inputs using the continuous bilinear realization.
+    E0218 GGH-0218 [STOKES,HEAT] Spine/P03/G022_GGH_DUHAMEL/GGH_0218.lean
+      Verify restriction of Q to a prefix agrees with the shorter-horizon Q.
+    E0219 GGH-0219 [STOKES,HEAT] Spine/P03/G022_GGH_DUHAMEL/GGH_0219.lean
+      Establish the quadratic difference identity in the exact graph norm.
+    E0220 GGH-0220 [BRIDGES,STOKES] Spine/P03/G022_GGH_DUHAMEL/GGH_0220.lean
+      Export a single calibrated Q rather than an abstract bilinear map with hidden PDE identification.
+  G023 GGH_QUADRATIC_GRAPH | COMMON | donors: STOKES,ROOT,RESP
+    E0221 GGH-0221 [STOKES,ROOT] Spine/P03/G023_GGH_QUADRATIC_GRAPH/GGH_0221.lean
+      Define the normalized graph F(u)=u-Q(u,u) in the Stokes coordinate realization.
+    E0222 GGH-0222 [ROOT,STOKES] Spine/P03/G023_GGH_QUADRATIC_GRAPH/GGH_0222.lean
+      Prove F(u)=S_T^{-1} N(u) for the actual physical residual graph.
+    E0223 GGH-0223 [STOKES,ROOT] Spine/P03/G023_GGH_QUADRATIC_GRAPH/GGH_0223.lean
+      Identify the normalized unforced target with E_T a.
+    E0224 GGH-0224 [ROOT,STOKES] Spine/P03/G023_GGH_QUADRATIC_GRAPH/GGH_0224.lean
+      Show native graph equality iff F(u)=E_Ta.
+    E0225 GGH-0225 [STOKES,ROOT] Spine/P03/G023_GGH_QUADRATIC_GRAPH/GGH_0225.lean
+      Define the normalized residual r_a(u)=F(u)-E_Ta.
+    E0226 GGH-0226 [STOKES,ROOT] Spine/P03/G023_GGH_QUADRATIC_GRAPH/GGH_0226.lean
+      Verify its norm equals the corresponding native target residual norm under S_T.
+    E0227 GGH-0227 [STOKES,ROOT] Spine/P03/G023_GGH_QUADRATIC_GRAPH/GGH_0227.lean
+      Derive the exact trace identity tr F(u)=tr u.
+    E0228 GGH-0228 [ROOT,STOKES] Spine/P03/G023_GGH_QUADRATIC_GRAPH/GGH_0228.lean
+      Record the graph on arbitrary off-shell paths, including their forcing coordinates.
+    E0229 GGH-0229 [ROOT,STOKES] Spine/P03/G023_GGH_QUADRATIC_GRAPH/GGH_0229.lean
+      Prove the graph difference formula F(u)-F(v)=(u-v)-Q(u+v,u-v).
+    E0230 GGH-0230 [STOKES,ROOT] Spine/P03/G023_GGH_QUADRATIC_GRAPH/GGH_0230.lean
+      Freeze this normalized graph convention for the subsequent derivative, Gram and flow calculations.
+  G024 GGH_FRECHET_DERIVATIVE | COMMON | donors: RESP,STOKES,AB
+    E0231 GGH-0231 [RESP,STOKES] Spine/P03/G024_GGH_FRECHET_DERIVATIVE/GGH_0231.lean
+      Expand F(u+h)-F(u) by bilinearity.
+    E0232 GGH-0232 [RESP,STOKES] Spine/P03/G024_GGH_FRECHET_DERIVATIVE/GGH_0232.lean
+      Identify the linear part h-Q(u,h)-Q(h,u).
+    E0233 GGH-0233 [RESP,STOKES] Spine/P03/G024_GGH_FRECHET_DERIVATIVE/GGH_0233.lean
+      Bound the remainder by ||Q|| times ||h||^2.
+    E0234 GGH-0234 [RESP,STOKES] Spine/P03/G024_GGH_FRECHET_DERIVATIVE/GGH_0234.lean
+      Prove the bounded linear derivative statement in the native graph norm.
+    E0235 GGH-0235 [RESP,STOKES] Spine/P03/G024_GGH_FRECHET_DERIVATIVE/GGH_0235.lean
+      Compute the derivative of the unnormalized graph through S_T.
+    E0236 GGH-0236 [STOKES,RESP] Spine/P03/G024_GGH_FRECHET_DERIVATIVE/GGH_0236.lean
+      Derive continuity of u -> L_u in operator norm.
+    E0237 GGH-0237 [RESP,AB] Spine/P03/G024_GGH_FRECHET_DERIVATIVE/GGH_0237.lean
+      Prove the derivative is real linear and compatible with the real Hilbert structure.
+    E0238 GGH-0238 [RESP,STOKES] Spine/P03/G024_GGH_FRECHET_DERIVATIVE/GGH_0238.lean
+      Identify the physical linearized convection B(u,h)+B(h,u).
+    E0239 GGH-0239 [RESP,STOKES] Spine/P03/G024_GGH_FRECHET_DERIVATIVE/GGH_0239.lean
+      Prove the derivative's trace coordinate equals the perturbation trace.
+    E0240 GGH-0240 [RESP,AB] Spine/P03/G024_GGH_FRECHET_DERIVATIVE/GGH_0240.lean
+      Export the derivative and exact quadratic remainder with the same target convention.
+  G025 GGH_SECOND_DERIVATIVE | COMMON | donors: STOKES,RESP,AB
+    E0241 GGH-0241 [STOKES,RESP] Spine/P03/G025_GGH_SECOND_DERIVATIVE/GGH_0241.lean
+      Differentiate the operator-valued map u -> L_u.
+    E0242 GGH-0242 [STOKES,RESP] Spine/P03/G025_GGH_SECOND_DERIVATIVE/GGH_0242.lean
+      Identify D^2F(u)[h,k]=-2Q(h,k) for the symmetric convention.
+    E0243 GGH-0243 [RESP,AB] Spine/P03/G025_GGH_SECOND_DERIVATIVE/GGH_0243.lean
+      Prove the bilinear derivative is continuous and independent of u.
+    E0244 GGH-0244 [RESP,AB] Spine/P03/G025_GGH_SECOND_DERIVATIVE/GGH_0244.lean
+      Prove symmetry of the second derivative in the native real Hilbert space.
+    E0245 GGH-0245 [RESP,AB] Spine/P03/G025_GGH_SECOND_DERIVATIVE/GGH_0245.lean
+      Show the third derivative and every higher derivative vanish.
+    E0246 GGH-0246 [STOKES,RESP] Spine/P03/G025_GGH_SECOND_DERIVATIVE/GGH_0246.lean
+      Establish globally C^2, indeed polynomial smoothness, of the safe graph.
+    E0247 GGH-0247 [STOKES,RESP] Spine/P03/G025_GGH_SECOND_DERIVATIVE/GGH_0247.lean
+      Bound the variation of L_u on arbitrary path pairs.
+    E0248 GGH-0248 [STOKES,RESP] Spine/P03/G025_GGH_SECOND_DERIVATIVE/GGH_0248.lean
+      Derive the exact Taylor formula with no omitted higher-order term.
+    E0249 GGH-0249 [RESP,AB] Spine/P03/G025_GGH_SECOND_DERIVATIVE/GGH_0249.lean
+      Verify the corresponding derivatives for the native graph by composing with S_T.
+    E0250 GGH-0250 [STOKES,RESP] Spine/P03/G025_GGH_SECOND_DERIVATIVE/GGH_0250.lean
+      Register C^2 regularity as the noncircular prerequisite for the certificate-flow vector field.
+  G026 GGH_CAUSAL_PARTITION | COMMON | donors: CELLS,BRIDGES,ACTION
+    E0251 GGH-0251 [CELLS,BRIDGES] Spine/P03/G026_GGH_CAUSAL_PARTITION/GGH_0251.lean
+      Define restriction and restart coordinates for any partition of [0,T].
+    E0252 GGH-0252 [CELLS,BRIDGES] Spine/P03/G026_GGH_CAUSAL_PARTITION/GGH_0252.lean
+      Prove the local Stokes estimates on subintervals with explicitly controlled constants.
+    E0253 GGH-0253 [CELLS,BRIDGES] Spine/P03/G026_GGH_CAUSAL_PARTITION/GGH_0253.lean
+      Identify the coefficient norm of the supplied path that controls diagonal linearized smallness.
+    E0254 GGH-0254 [CELLS,BRIDGES] Spine/P03/G026_GGH_CAUSAL_PARTITION/GGH_0254.lean
+      Prove absolute continuity of the relevant time-integral coefficient for each supplied path.
+    E0255 GGH-0255 [CELLS,BRIDGES] Spine/P03/G026_GGH_CAUSAL_PARTITION/GGH_0255.lean
+      Construct a finite partition on which the local linearized operator norm is below one.
+    E0256 GGH-0256 [CELLS,BRIDGES] Spine/P03/G026_GGH_CAUSAL_PARTITION/GGH_0256.lean
+      Treat the case of vanishing coefficient without dividing by its norm.
+    E0257 GGH-0257 [CELLS,BRIDGES] Spine/P03/G026_GGH_CAUSAL_PARTITION/GGH_0257.lean
+      Establish that partition existence uses a supplied path only, not universal NSE admission.
+    E0258 GGH-0258 [ACTION,CELLS] Spine/P03/G026_GGH_CAUSAL_PARTITION/GGH_0258.lean
+      Where bounded-layer uniformity is needed, derive a count bound from the controlled coefficient budget.
+    E0259 GGH-0259 [CELLS,BRIDGES] Spine/P03/G026_GGH_CAUSAL_PARTITION/GGH_0259.lean
+      Check that time-cell coordinates use a compatible trace and forcing decomposition.
+    E0260 GGH-0260 [CELLS,BRIDGES] Spine/P03/G026_GGH_CAUSAL_PARTITION/GGH_0260.lean
+      Export the finite causal partition lemma for the calibrated linearized response.
+  G027 GGH_CELL_INVERSE | COMMON | donors: CELLS,RESP
+    E0261 GGH-0261 [CELLS,RESP] Spine/P03/G027_GGH_CELL_INVERSE/GGH_0261.lean
+      Write the cellwise linearized problem in its native Stokes coordinates.
+    E0262 GGH-0262 [CELLS,RESP] Spine/P03/G027_GGH_CELL_INVERSE/GGH_0262.lean
+      Separate prescribed entering trace and cell forcing from the unknown correction.
+    E0263 GGH-0263 [CELLS,RESP] Spine/P03/G027_GGH_CELL_INVERSE/GGH_0263.lean
+      Establish the contraction estimate for the cell's diagonal perturbation.
+    E0264 GGH-0264 [CELLS,RESP] Spine/P03/G027_GGH_CELL_INVERSE/GGH_0264.lean
+      Construct the inverse by a convergent Neumann series or equivalent contraction argument.
+    E0265 GGH-0265 [CELLS,RESP] Spine/P03/G027_GGH_CELL_INVERSE/GGH_0265.lean
+      Prove the left inverse identity on the local cell path space.
+    E0266 GGH-0266 [CELLS,RESP] Spine/P03/G027_GGH_CELL_INVERSE/GGH_0266.lean
+      Prove the right inverse identity on local coordinate data.
+    E0267 GGH-0267 [CELLS,RESP] Spine/P03/G027_GGH_CELL_INVERSE/GGH_0267.lean
+      Derive the inverse norm bound from the strict contraction margin.
+    E0268 GGH-0268 [CELLS,RESP] Spine/P03/G027_GGH_CELL_INVERSE/GGH_0268.lean
+      Verify that the local inverse preserves the real solenoidal subspace.
+    E0269 GGH-0269 [CELLS,RESP] Spine/P03/G027_GGH_CELL_INVERSE/GGH_0269.lean
+      Establish uniqueness and the exact outgoing trace of the cell solution.
+    E0270 GGH-0270 [CELLS,RESP] Spine/P03/G027_GGH_CELL_INVERSE/GGH_0270.lean
+      Supply the cellwise response packet with no nonlinear solution assumption on the background path.
+  G028 GGH_CAUSAL_ASSEMBLY | COMMON | donors: CELLS,BRIDGES
+    E0271 GGH-0271 [CELLS,BRIDGES] Spine/P03/G028_GGH_CAUSAL_ASSEMBLY/GGH_0271.lean
+      Define the finite block matrix of the causal linearized operator.
+    E0272 GGH-0272 [CELLS,BRIDGES] Spine/P03/G028_GGH_CAUSAL_ASSEMBLY/GGH_0272.lean
+      Separate its invertible diagonal blocks from the strictly advancing past interaction.
+    E0273 GGH-0273 [CELLS,BRIDGES] Spine/P03/G028_GGH_CAUSAL_ASSEMBLY/GGH_0273.lean
+      Prove strict advancement of the past operator with the chosen cell ordering.
+    E0274 GGH-0274 [CELLS,BRIDGES] Spine/P03/G028_GGH_CAUSAL_ASSEMBLY/GGH_0274.lean
+      Establish nilpotence after at most the number of cells.
+    E0275 GGH-0275 [CELLS,BRIDGES] Spine/P03/G028_GGH_CAUSAL_ASSEMBLY/GGH_0275.lean
+      Construct the finite inverse series for the strictly advancing correction.
+    E0276 GGH-0276 [CELLS,BRIDGES] Spine/P03/G028_GGH_CAUSAL_ASSEMBLY/GGH_0276.lean
+      Prove both algebraic inverse identities for the assembled block system.
+    E0277 GGH-0277 [CELLS,BRIDGES] Spine/P03/G028_GGH_CAUSAL_ASSEMBLY/GGH_0277.lean
+      Bound the finite inverse series by its explicit finite polynomial majorant.
+    E0278 GGH-0278 [CELLS,BRIDGES] Spine/P03/G028_GGH_CAUSAL_ASSEMBLY/GGH_0278.lean
+      Reconstruct the native trajectory from cell solutions with matching traces.
+    E0279 GGH-0279 [CELLS,BRIDGES] Spine/P03/G028_GGH_CAUSAL_ASSEMBLY/GGH_0279.lean
+      Verify that gluing does not introduce distributional jumps in the time derivative.
+    E0280 GGH-0280 [CELLS,BRIDGES] Spine/P03/G028_GGH_CAUSAL_ASSEMBLY/GGH_0280.lean
+      Export the assembled global finite-horizon linearized inverse.
+  G029 GGH_GLOBAL_RESPONSE | COMMON | donors: CELLS,RESP,BRIDGES
+    E0281 GGH-0281 [BRIDGES,CELLS] Spine/P03/G029_GGH_GLOBAL_RESPONSE/GGH_0281.lean
+      Define R_u=L_u^{-1} for each supplied path in the native normalized graph space.
+    E0282 GGH-0282 [CELLS,RESP] Spine/P03/G029_GGH_GLOBAL_RESPONSE/GGH_0282.lean
+      Verify L_u R_u=I on the normalized target space.
+    E0283 GGH-0283 [CELLS,RESP] Spine/P03/G029_GGH_GLOBAL_RESPONSE/GGH_0283.lean
+      Verify R_u L_u=I on the trajectory space.
+    E0284 GGH-0284 [CELLS,RESP] Spine/P03/G029_GGH_GLOBAL_RESPONSE/GGH_0284.lean
+      Prove boundedness and real linearity of R_u.
+    E0285 GGH-0285 [RESP,BRIDGES] Spine/P03/G029_GGH_GLOBAL_RESPONSE/GGH_0285.lean
+      Identify the native linearized initial-value solution for arbitrary trace and forcing perturbations.
+    E0286 GGH-0286 [CELLS,RESP] Spine/P03/G029_GGH_GLOBAL_RESPONSE/GGH_0286.lean
+      Prove inverse-response continuity in u locally by the inverse perturbation formula.
+    E0287 GGH-0287 [CELLS,RESP] Spine/P03/G029_GGH_GLOBAL_RESPONSE/GGH_0287.lean
+      Compute R_u-R_v=R_u(L_v-L_u)R_v.
+    E0288 GGH-0288 [CELLS,RESP] Spine/P03/G029_GGH_GLOBAL_RESPONSE/GGH_0288.lean
+      Derive the exact first inverse-response differentiation formula wherever needed.
+    E0289 GGH-0289 [CELLS,RESP] Spine/P03/G029_GGH_GLOBAL_RESPONSE/GGH_0289.lean
+      Show the inverse depends only on the supplied path and native coefficients, not a presumed solution at the target.
+    E0290 GGH-0290 [RESP,BRIDGES] Spine/P03/G029_GGH_GLOBAL_RESPONSE/GGH_0290.lean
+      Register the pointwise native response theorem separately from every uniform orbit-conditioning conjecture.
+  G030 GGH_BOUNDED_LAYER | COMMON | donors: ACTION,AB,CELLS
+    E0291 GGH-0291 [ACTION,AB] Spine/P03/G030_GGH_BOUNDED_LAYER/GGH_0291.lean
+      Derive a uniform safe-space response majorant on each bounded graph-norm layer.
+    E0292 GGH-0292 [ACTION,AB] Spine/P03/G030_GGH_BOUNDED_LAYER/GGH_0292.lean
+      Justify dependence of that majorant on the context and layer radius only.
+    E0293 GGH-0293 [ACTION,AB] Spine/P03/G030_GGH_BOUNDED_LAYER/GGH_0293.lean
+      For the critical route define the dimension-appropriate L4_t H^alpha action with alpha=(d-1)/2.
+    E0294 GGH-0294 [AB,ACTION] Spine/P03/G030_GGH_BOUNDED_LAYER/GGH_0294.lean
+      Prove the energy identity for linearized paths in the relevant weak-derivative pivot space.
+    E0295 GGH-0295 [ACTION,AB] Spine/P03/G030_GGH_BOUNDED_LAYER/GGH_0295.lean
+      Estimate the linearized convection by the calibrated product and interpolation bounds.
+    E0296 GGH-0296 [ACTION,AB] Spine/P03/G030_GGH_BOUNDED_LAYER/GGH_0296.lean
+      Derive the Gronwall response bound with explicit constants; use the registered exponential formula only after matching its norm and exponent.
+    E0297 GGH-0297 [ACTION,AB] Spine/P03/G030_GGH_BOUNDED_LAYER/GGH_0297.lean
+      Prove graph-norm control from data norm and critical action for exact graph hits where the critical estimate applies.
+    E0298 GGH-0298 [ACTION,AB] Spine/P03/G030_GGH_BOUNDED_LAYER/GGH_0298.lean
+      Establish the midpoint identity L_{(u+v)/2}(u-v)=F(u)-F(v).
+    E0299 GGH-0299 [ACTION,AB] Spine/P03/G030_GGH_BOUNDED_LAYER/GGH_0299.lean
+      Use a uniform bounded-layer response estimate to prove Cauchy convergence for bounded witnesses with convergent targets.
+    E0300 GGH-0300 [ACTION,AB] Spine/P03/G030_GGH_BOUNDED_LAYER/GGH_0300.lean
+      Register the bounded-layer closure criterion, with no assertion that arbitrary witnesses remain on a bounded layer.
+  G031 GGH_LOCAL_ADMISSION | COMMON | donors: FIX,HEATBUD,RESTART,QFA
+    E0301 GGH-0301 [FIX,HEATBUD] Spine/P03/G031_GGH_LOCAL_ADMISSION/GGH_0301.lean
+      Construct the local mild solution by contraction around the native heat trajectory.
+    E0302 GGH-0302 [FIX,HEATBUD] Spine/P03/G031_GGH_LOCAL_ADMISSION/GGH_0302.lean
+      Prove the contraction-ball self-map inequality with explicit smallness conditions.
+    E0303 GGH-0303 [FIX,HEATBUD] Spine/P03/G031_GGH_LOCAL_ADMISSION/GGH_0303.lean
+      Choose a time interval using the actual data norm and local Duhamel constants.
+    E0304 GGH-0304 [FIX,HEATBUD] Spine/P03/G031_GGH_LOCAL_ADMISSION/GGH_0304.lean
+      Prove uniqueness inside the contraction ball.
+    E0305 GGH-0305 [FIX,HEATBUD] Spine/P03/G031_GGH_LOCAL_ADMISSION/GGH_0305.lean
+      Verify that the contraction limit has the exact prescribed initial trace.
+    E0306 GGH-0306 [FIX,HEATBUD] Spine/P03/G031_GGH_LOCAL_ADMISSION/GGH_0306.lean
+      Show the fixed point solves the native graph equation on its local interval.
+    E0307 GGH-0307 [FIX,HEATBUD] Spine/P03/G031_GGH_LOCAL_ADMISSION/GGH_0307.lean
+      Establish continuous dependence on the initial datum on a common local interval.
+    E0308 GGH-0308 [FIX,HEATBUD] Spine/P03/G031_GGH_LOCAL_ADMISSION/GGH_0308.lean
+      Prove fixed-horizon small-data admission by applying the same contraction with the horizon fixed.
+    E0309 GGH-0309 [FIX,HEATBUD] Spine/P03/G031_GGH_LOCAL_ADMISSION/GGH_0309.lean
+      Define the maximal strong lifetime using compatible local continuations, without assuming it is infinite.
+    E0310 GGH-0310 [FIX,HEATBUD] Spine/P03/G031_GGH_LOCAL_ADMISSION/GGH_0310.lean
+      Record local existence, small-data admission and restart as separately usable theorems.
+  G032 GGH_UNIQUENESS | COMMON | donors: BRIDGES,CELLS,QFACOMP
+    E0311 GGH-0311 [BRIDGES,CELLS] Spine/P03/G032_GGH_UNIQUENESS/GGH_0311.lean
+      Subtract two native strong equations with identical initial trace and forcing.
+    E0312 GGH-0312 [BRIDGES,CELLS] Spine/P03/G032_GGH_UNIQUENESS/GGH_0312.lean
+      Write the convection difference using the actual bilinear expansion.
+    E0313 GGH-0313 [CELLS,BRIDGES] Spine/P03/G032_GGH_UNIQUENESS/GGH_0313.lean
+      Apply the energy cancellation to the divergence-free advecting field.
+    E0314 GGH-0314 [BRIDGES,CELLS] Spine/P03/G032_GGH_UNIQUENESS/GGH_0314.lean
+      Estimate the remaining term with the appropriate native strong norms.
+    E0315 GGH-0315 [BRIDGES,CELLS] Spine/P03/G032_GGH_UNIQUENESS/GGH_0315.lean
+      Establish the integrability of the difference-energy coefficient on every finite interval.
+    E0316 GGH-0316 [BRIDGES,CELLS] Spine/P03/G032_GGH_UNIQUENESS/GGH_0316.lean
+      Derive the zero-initial-data Gronwall inequality for the velocity difference.
+    E0317 GGH-0317 [BRIDGES,CELLS] Spine/P03/G032_GGH_UNIQUENESS/GGH_0317.lean
+      Conclude equality of the two continuous trajectory representatives.
+    E0318 GGH-0318 [BRIDGES,CELLS] Spine/P03/G032_GGH_UNIQUENESS/GGH_0318.lean
+      Verify the pressure gradients agree, modulo the stipulated pressure gauge.
+    E0319 GGH-0319 [BRIDGES,CELLS] Spine/P03/G032_GGH_UNIQUENESS/GGH_0319.lean
+      Prove the same uniqueness on every restricted prefix or shifted restart interval.
+    E0320 GGH-0320 [BRIDGES,CELLS] Spine/P03/G032_GGH_UNIQUENESS/GGH_0320.lean
+      Export the native uniqueness theorem for the exact graph-hit class, not an unrestricted weak uniqueness claim.
+  G033 GGH_GRAPH_SOUNDNESS | COMMON | donors: ROOT,REP,PRESSURE,POINT
+    E0321 GGH-0321 [ROOT,REP] Spine/P03/G033_GGH_GRAPH_SOUNDNESS/GGH_0321.lean
+      Extract the initial datum from the first coordinate of a native graph hit.
+    E0322 GGH-0322 [ROOT,REP] Spine/P03/G033_GGH_GRAPH_SOUNDNESS/GGH_0322.lean
+      Extract the zero distributional momentum residual from its second coordinate.
+    E0323 GGH-0323 [ROOT,REP] Spine/P03/G033_GGH_GRAPH_SOUNDNESS/GGH_0323.lean
+      Show the trajectory has the native strong regularity guaranteed by X_T membership.
+    E0324 GGH-0324 [ROOT,REP] Spine/P03/G033_GGH_GRAPH_SOUNDNESS/GGH_0324.lean
+      Recover the ordinary projected NSE almost everywhere in physical time.
+    E0325 GGH-0325 [ROOT,REP] Spine/P03/G033_GGH_GRAPH_SOUNDNESS/GGH_0325.lean
+      Recover an ordinary pressure gradient with its exact domain normalization.
+    E0326 GGH-0326 [ROOT,REP] Spine/P03/G033_GGH_GRAPH_SOUNDNESS/GGH_0326.lean
+      Prove compatibility with the native mild formulation by the linear Stokes inverse.
+    E0327 GGH-0327 [REP,ROOT] Spine/P03/G033_GGH_GRAPH_SOUNDNESS/GGH_0327.lean
+      Establish positive-time smoothing for safe strong solutions where required by the ordinary classical readout.
+    E0328 GGH-0328 [ROOT,REP] Spine/P03/G033_GGH_GRAPH_SOUNDNESS/GGH_0328.lean
+      Verify the unforced energy balance in the strong class by approximation.
+    E0329 GGH-0329 [REP,ROOT] Spine/P03/G033_GGH_GRAPH_SOUNDNESS/GGH_0329.lean
+      Show no hidden forcing or altered viscosity enters the physical readout.
+    E0330 GGH-0330 [ROOT,REP] Spine/P03/G033_GGH_GRAPH_SOUNDNESS/GGH_0330.lean
+      Export the soundness implication from a graph hit to the specified ordinary NSE solution.
+  G034 GGH_GRAPH_COMPLETENESS | COMMON | donors: REP,BRIDGES,MAXFRONT
+    E0331 GGH-0331 [REP,BRIDGES] Spine/P03/G034_GGH_GRAPH_COMPLETENESS/GGH_0331.lean
+      State the exact ordinary regular solution class over a closed finite horizon.
+    E0332 GGH-0332 [BRIDGES,REP] Spine/P03/G034_GGH_GRAPH_COMPLETENESS/GGH_0332.lean
+      Prove its continuous H^s trace is the prescribed datum.
+    E0333 GGH-0333 [REP,BRIDGES] Spine/P03/G034_GGH_GRAPH_COMPLETENESS/GGH_0333.lean
+      Establish L2_t H^{s+1} and weak H^1_t H^{s-1} membership from the specified solution regularity or estimates.
+    E0334 GGH-0334 [BRIDGES,REP] Spine/P03/G034_GGH_GRAPH_COMPLETENESS/GGH_0334.lean
+      Handle the initial endpoint for merely H^s data using the native local solution.
+    E0335 GGH-0335 [REP,BRIDGES] Spine/P03/G034_GGH_GRAPH_COMPLETENESS/GGH_0335.lean
+      Verify the terminal endpoint admits the local continuation required by the survival convention.
+    E0336 GGH-0336 [REP,BRIDGES] Spine/P03/G034_GGH_GRAPH_COMPLETENESS/GGH_0336.lean
+      Apply Leray projection to the ordinary momentum equation.
+    E0337 GGH-0337 [BRIDGES,REP] Spine/P03/G034_GGH_GRAPH_COMPLETENESS/GGH_0337.lean
+      Identify the residual with zero in the calibrated L2 forcing space.
+    E0338 GGH-0338 [REP,BRIDGES] Spine/P03/G034_GGH_GRAPH_COMPLETENESS/GGH_0338.lean
+      Identify the initial coordinate of the Stokes graph with the actual data.
+    E0339 GGH-0339 [BRIDGES,REP] Spine/P03/G034_GGH_GRAPH_COMPLETENESS/GGH_0339.lean
+      Prove completeness from the ordinary regular solution class to the native graph-hit class.
+    E0340 GGH-0340 [REP,BRIDGES] Spine/P03/G034_GGH_GRAPH_COMPLETENESS/GGH_0340.lean
+      Record exactly which smooth and strong solution classes are now known to coincide on the finite horizon.
+  G035 GGH_ADMITTED_DOMAIN | COMMON | donors: REP,ROOT,FRONTIER
+    E0341 GGH-0341 [ROOT,REP] Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0341.lean
+      Define D_{i,T} for each calibrated context by existence of an exact graph hit.
+    E0342 GGH-0342 [REP,ROOT] Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0342.lean
+      Define its smooth restriction D_T^smooth using the selected smooth data core S.
+    E0343 GGH-0343 [ROOT,REP] Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0343.lean
+      Define the critical admitted domain separately if the critical graph has been realized.
+    E0344 GGH-0344 [REP,ROOT] Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0344.lean
+      Identify membership with finite-horizon regularity using soundness and completeness.
+    E0345 GGH-0345 [REP,ROOT] Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0345.lean
+      Specify whether finite-horizon survival means maximal lifetime strictly greater than T.
+    E0346 GGH-0346 [REP,ROOT] Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0346.lean
+      Prove the strict endpoint convention using the terminal-trace restart theorem.
+    E0347 GGH-0347 [REP,ROOT] Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0347.lean
+      Show zero belongs to each admitted domain.
+    E0348 GGH-0348 [REP,ROOT] Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0348.lean
+      Show restriction of a longer-horizon admitted path gives shorter-horizon admission.
+    E0349 GGH-0349 [REP,ROOT] Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0349.lean
+      Define the unique solution map only on the admitted domain by native uniqueness.
+    E0350 GGH-0350 [REP,ROOT] Spine/P03/G035_GGH_ADMITTED_DOMAIN/GGH_0350.lean
+      Establish the distinction between all admitted traces and the selected witness image used by MMSM.
+  G036 GGH_ADMISSION_OPEN | COMMON | donors: RESP,FIX,BRIDGES,AB
+    E0351 GGH-0351 [BRIDGES,RESP] Spine/P03/G036_GGH_ADMISSION_OPEN/GGH_0351.lean
+      Fix an actual admitted datum and its unique native graph witness.
+    E0352 GGH-0352 [RESP,AB] Spine/P03/G036_GGH_ADMISSION_OPEN/GGH_0352.lean
+      Use the invertible derivative at that witness to set up a local inverse problem.
+    E0353 GGH-0353 [RESP,FIX] Spine/P03/G036_GGH_ADMISSION_OPEN/GGH_0353.lean
+      Derive the exact shadow equation for a perturbation of the target datum.
+    E0354 GGH-0354 [RESP,FIX] Spine/P03/G036_GGH_ADMISSION_OPEN/GGH_0354.lean
+      Bound the linear shadow by the response norm times the datum perturbation norm.
+    E0355 GGH-0355 [RESP,BRIDGES] Spine/P03/G036_GGH_ADMISSION_OPEN/GGH_0355.lean
+      Bound the quadratic shadow by the calibrated bilinear constant and response norm.
+    E0356 GGH-0356 [RESP,FIX] Spine/P03/G036_GGH_ADMISSION_OPEN/GGH_0356.lean
+      Choose a strictly positive perturbation radius giving contraction around the witness.
+    E0357 GGH-0357 [BRIDGES,RESP] Spine/P03/G036_GGH_ADMISSION_OPEN/GGH_0357.lean
+      Prove every target in that data neighborhood has an exact native graph hit.
+    E0358 GGH-0358 [RESP,BRIDGES] Spine/P03/G036_GGH_ADMISSION_OPEN/GGH_0358.lean
+      Show the local inverse agrees with the unique native solution map on overlaps.
+    E0359 GGH-0359 [BRIDGES,RESP] Spine/P03/G036_GGH_ADMISSION_OPEN/GGH_0359.lean
+      Derive continuity of the map and openness of D_{i,T} in the native data topology.
+    E0360 GGH-0360 [RESP,FIX] Spine/P03/G036_GGH_ADMISSION_OPEN/GGH_0360.lean
+      Transport openness to the smooth subspace topology only after checking its continuous embedding.
+
+P04 — Route A — normal-flow engine and native residual (150)
+  G061 GGH_TANGENT_GP | A | donors: DUAL,FLOWDEF
+    E0361 GGH-0601 [DUAL,FLOWDEF] Spine/P04/G061_GGH_TANGENT_GP/GGH_0601.lean
+      Define G_u=L_uL_u^* using the normalized graph derivative and its calibrated adjoint.
+    E0362 GGH-0602 [DUAL,FLOWDEF] Spine/P04/G061_GGH_TANGENT_GP/GGH_0602.lean
+      Prove self-adjointness of G_u on the complete native Hilbert target.
+    E0363 GGH-0603 [DUAL,FLOWDEF] Spine/P04/G061_GGH_TANGENT_GP/GGH_0603.lean
+      Derive <r,G_ur>=||L_u^*r||^2 for every residual.
+    E0364 GGH-0604 [DUAL,FLOWDEF] Spine/P04/G061_GGH_TANGENT_GP/GGH_0604.lean
+      Identify ker G_u=ker L_u^* without assuming invertibility.
+    E0365 GGH-0605 [DUAL,FLOWDEF] Spine/P04/G061_GGH_TANGENT_GP/GGH_0605.lean
+      Bound ||G_u|| by the squared derivative norm.
+    E0366 GGH-0606 [DUAL,FLOWDEF] Spine/P04/G061_GGH_TANGENT_GP/GGH_0606.lean
+      Prove G_u is strictly positive in the bounded-below operator sense when L_u is an isomorphism.
+    E0367 GGH-0607 [DUAL,FLOWDEF] Spine/P04/G061_GGH_TANGENT_GP/GGH_0607.lean
+      Derive the lower bound in terms of ||R_u|| for that fixed path.
+    E0368 GGH-0608 [DUAL,FLOWDEF] Spine/P04/G061_GGH_TANGENT_GP/GGH_0608.lean
+      Establish continuity of u->G_u locally in operator norm.
+    E0369 GGH-0609 [DUAL,FLOWDEF] Spine/P04/G061_GGH_TANGENT_GP/GGH_0609.lean
+      Identify finite projected Gram operators with the same full G_u if the optional library construction is used.
+    E0370 GGH-0610 [DUAL,FLOWDEF] Spine/P04/G061_GGH_TANGENT_GP/GGH_0610.lean
+      Export the full positive Gram operator with pointwise rather than uniform-in-orbit coercivity.
+  G064 GGH_CAYLEY | A | donors: DUAL,FLOWDEF
+    E0371 GGH-0631 [DUAL,FLOWDEF] Spine/P04/G064_GGH_CAYLEY/GGH_0631.lean
+      Prove I+G_u is coercive with lower bound one.
+    E0372 GGH-0632 [DUAL,FLOWDEF] Spine/P04/G064_GGH_CAYLEY/GGH_0632.lean
+      Construct its bounded inverse using the Hilbert positive-operator theorem.
+    E0373 GGH-0633 [DUAL,FLOWDEF] Spine/P04/G064_GGH_CAYLEY/GGH_0633.lean
+      Prove the inverse is self-adjoint and positive.
+    E0374 GGH-0634 [DUAL,FLOWDEF] Spine/P04/G064_GGH_CAYLEY/GGH_0634.lean
+      Show G_u commutes with (I+G_u)^{-1}.
+    E0375 GGH-0635 [DUAL,FLOWDEF] Spine/P04/G064_GGH_CAYLEY/GGH_0635.lean
+      Define C_u=G_u(I+G_u)^{-1} as a bounded self-adjoint operator.
+    E0376 GGH-0636 [DUAL,FLOWDEF] Spine/P04/G064_GGH_CAYLEY/GGH_0636.lean
+      Derive C_u=I-(I+G_u)^{-1}.
+    E0377 GGH-0637 [DUAL,FLOWDEF] Spine/P04/G064_GGH_CAYLEY/GGH_0637.lean
+      Prove 0<=C_u<=I in the operator order.
+    E0378 GGH-0638 [DUAL,FLOWDEF] Spine/P04/G064_GGH_CAYLEY/GGH_0638.lean
+      Compute its kernel and identify it with ker G_u.
+    E0379 GGH-0639 [DUAL,FLOWDEF] Spine/P04/G064_GGH_CAYLEY/GGH_0639.lean
+      Establish continuity of C_u under local operator-norm changes of G_u via the resolvent identity.
+    E0380 GGH-0640 [DUAL,FLOWDEF] Spine/P04/G064_GGH_CAYLEY/GGH_0640.lean
+      Export the positive residual dissipation operator for the canonical normal flow.
+  G070 GGH_DIRECTIONAL_COERCIVITY | A | donors: BRREG,DUAL,RESP
+    E0381 GGH-0691 [BRREG,DUAL] Spine/P04/G070_GGH_DIRECTIONAL_COERCIVITY/GGH_0691.lean
+      For an invertible L_u and nonzero r set h=tR_ur with real t.
+    E0382 GGH-0692 [DUAL,BRREG] Spine/P04/G070_GGH_DIRECTIONAL_COERCIVITY/GGH_0692.lean
+      Compute L_u h=tr in the actual normalized target Hilbert space.
+    E0383 GGH-0693 [DUAL,BRREG] Spine/P04/G070_GGH_DIRECTIONAL_COERCIVITY/GGH_0693.lean
+      Expand the full score as 2t||r||^2-t^2(||r||^2+||R_ur||^2).
+    E0384 GGH-0694 [BRREG,DUAL] Spine/P04/G070_GGH_DIRECTIONAL_COERCIVITY/GGH_0694.lean
+      Compute its scalar maximizing coefficient t=||r||^2/(||r||^2+||R_ur||^2).
+    E0385 GGH-0695 [DUAL,BRREG] Spine/P04/G070_GGH_DIRECTIONAL_COERCIVITY/GGH_0695.lean
+      Compute the resulting score ||r||^4/(||r||^2+||R_ur||^2).
+    E0386 GGH-0696 [DUAL,BRREG] Spine/P04/G070_GGH_DIRECTIONAL_COERCIVITY/GGH_0696.lean
+      Prove the full score supremum equals <r,C_u r> by the bounded regularized normal equations.
+    E0387 GGH-0697 [BRREG,DUAL] Spine/P04/G070_GGH_DIRECTIONAL_COERCIVITY/GGH_0697.lean
+      Deduce the directional lower bound on <r,C_u r>.
+    E0388 GGH-0698 [BRREG,DUAL] Spine/P04/G070_GGH_DIRECTIONAL_COERCIVITY/GGH_0698.lean
+      If ||R_ur||<=M||r||, derive the floor eta=1/(1+M^2).
+    E0389 GGH-0699 [BRREG,DUAL] Spine/P04/G070_GGH_DIRECTIONAL_COERCIVITY/GGH_0699.lean
+      Prove the zero-residual inequality independently of the quotient formula.
+    E0390 GGH-0700 [BRREG,DUAL] Spine/P04/G070_GGH_DIRECTIONAL_COERCIVITY/GGH_0700.lean
+      If finite certificates are selected, transfer a strictly smaller floor to a finite library after G060 is established; otherwise record the direct inequality as independent of the finite-library donor.
+  G071 GGH_CERTIFICATE_TIME | A | donors: FLOWDEF,ROOTDOC
+    E0391 GGH-0701 [FLOWDEF,ROOTDOC] Spine/P04/G071_GGH_CERTIFICATE_TIME/GGH_0701.lean
+      Define sigma>=0 as a parameter in the native trajectory Hilbert space X_T.
+    E0392 GGH-0702 [FLOWDEF,ROOTDOC] Spine/P04/G071_GGH_CERTIFICATE_TIME/GGH_0702.lean
+      Distinguish each point U(sigma), an entire physical-time path, from u(t), a physical velocity.
+    E0393 GGH-0703 [FLOWDEF,ROOTDOC] Spine/P04/G071_GGH_CERTIFICATE_TIME/GGH_0703.lean
+      Fix the target initial datum and physical horizon before varying sigma.
+    E0394 GGH-0704 [FLOWDEF,ROOTDOC] Spine/P04/G071_GGH_CERTIFICATE_TIME/GGH_0704.lean
+      Define the residual r(sigma)=F(U(sigma))-Ea in the normalized graph convention.
+    E0395 GGH-0705 [FLOWDEF,ROOTDOC] Spine/P04/G071_GGH_CERTIFICATE_TIME/GGH_0705.lean
+      Define its residual energy E(sigma)=||r(sigma)||^2/2.
+    E0396 GGH-0706 [FLOWDEF,ROOTDOC] Spine/P04/G071_GGH_CERTIFICATE_TIME/GGH_0706.lean
+      Specify the derivative in sigma as a Hilbert-space strong derivative.
+    E0397 GGH-0707 [FLOWDEF,ROOTDOC] Spine/P04/G071_GGH_CERTIFICATE_TIME/GGH_0707.lean
+      Check all adjoints act on the native graph and normalized target Hilbert structures.
+    E0398 GGH-0708 [FLOWDEF,ROOTDOC] Spine/P04/G071_GGH_CERTIFICATE_TIME/GGH_0708.lean
+      Record that U(sigma) need not solve the target NSE for finite sigma.
+    E0399 GGH-0709 [FLOWDEF,ROOTDOC] Spine/P04/G071_GGH_CERTIFICATE_TIME/GGH_0709.lean
+      Specify the terminal certificate condition r(sigma)=0 independently of physical-time blow-up terminology.
+    E0400 GGH-0710 [FLOWDEF,ROOTDOC] Spine/P04/G071_GGH_CERTIFICATE_TIME/GGH_0710.lean
+      Freeze the certificate-time initial-value problem without a physical global-solution assumption.
+  G072 GGH_CANONICAL_SEED | A | donors: STOKES,MODE,FLOWDEF
+    E0401 GGH-0711 [STOKES,MODE] Spine/P04/G072_GGH_CANONICAL_SEED/GGH_0711.lean
+      Set U(0)=E_Ta for the actual prescribed datum.
+    E0402 GGH-0712 [STOKES,MODE] Spine/P04/G072_GGH_CANONICAL_SEED/GGH_0712.lean
+      Prove this seed belongs to X_T using the Stokes heat-lift construction.
+    E0403 GGH-0713 [STOKES,MODE] Spine/P04/G072_GGH_CANONICAL_SEED/GGH_0713.lean
+      Compute F(E_Ta)-E_Ta=-Q(E_Ta,E_Ta).
+    E0404 GGH-0714 [STOKES,MODE] Spine/P04/G072_GGH_CANONICAL_SEED/GGH_0714.lean
+      Relate that normalized residual to the actual native nonlinear forcing coordinate.
+    E0405 GGH-0715 [STOKES,MODE] Spine/P04/G072_GGH_CANONICAL_SEED/GGH_0715.lean
+      Derive a finite seed residual bound in terms of the data norm and bilinear constant.
+    E0406 GGH-0716 [STOKES,MODE] Spine/P04/G072_GGH_CANONICAL_SEED/GGH_0716.lean
+      Check the initial trace of the seed is precisely a.
+    E0407 GGH-0717 [STOKES,MODE] Spine/P04/G072_GGH_CANONICAL_SEED/GGH_0717.lean
+      Check the zero datum yields zero seed and zero residual.
+    E0408 GGH-0718 [STOKES,MODE] Spine/P04/G072_GGH_CANONICAL_SEED/GGH_0718.lean
+      Compare this seed with other possible regular references without requiring such references for arbitrary data.
+    E0409 GGH-0719 [STOKES,MODE] Spine/P04/G072_GGH_CANONICAL_SEED/GGH_0719.lean
+      For a change of horizon, identify the compatible heat seed by native restriction.
+    E0410 GGH-0720 [STOKES,MODE] Spine/P04/G072_GGH_CANONICAL_SEED/GGH_0720.lean
+      Register the heat seed and its residual as the fixed starting packet of the direct closure route.
+  G073 GGH_NORMAL_FLOW | A | donors: FLOWDEF,DUAL,FLOW
+    E0411 GGH-0721 [DUAL,FLOWDEF] Spine/P04/G073_GGH_NORMAL_FLOW/GGH_0721.lean
+      Define A_u=(I+L_uL_u^*)^{-1} on the normalized target.
+    E0412 GGH-0722 [FLOWDEF,DUAL] Spine/P04/G073_GGH_NORMAL_FLOW/GGH_0722.lean
+      Define the vector field V_a(u)=-L_u^* A_u r_a(u)/(1+||r_a(u)||).
+    E0413 GGH-0723 [FLOWDEF,DUAL] Spine/P04/G073_GGH_NORMAL_FLOW/GGH_0723.lean
+      Check the expression has values in the actual trajectory Hilbert space.
+    E0414 GGH-0724 [FLOWDEF,DUAL] Spine/P04/G073_GGH_NORMAL_FLOW/GGH_0724.lean
+      Prove the denominator is strictly positive at every u.
+    E0415 GGH-0725 [FLOWDEF,DUAL] Spine/P04/G073_GGH_NORMAL_FLOW/GGH_0725.lean
+      Show the auxiliary z=A_u r_a(u) satisfies (I+G_u)z=r_a(u).
+    E0416 GGH-0726 [DUAL,FLOWDEF] Spine/P04/G073_GGH_NORMAL_FLOW/GGH_0726.lean
+      Show uniqueness of this auxiliary resolvent solution.
+    E0417 GGH-0727 [FLOWDEF,DUAL] Spine/P04/G073_GGH_NORMAL_FLOW/GGH_0727.lean
+      Define the canonical certificate ODE U'=V_a(U), U(0)=Ea.
+    E0418 GGH-0728 [DUAL,FLOWDEF] Spine/P04/G073_GGH_NORMAL_FLOW/GGH_0728.lean
+      Prove the ODE is equivalent to the resolvent-form candidate recorded in Spine/GGH.lean after norm transport.
+    E0419 GGH-0729 [FLOWDEF,DUAL] Spine/P04/G073_GGH_NORMAL_FLOW/GGH_0729.lean
+      Compute V_a(u)=0 whenever r_a(u)=0.
+    E0420 GGH-0730 [DUAL,FLOW] Spine/P04/G073_GGH_NORMAL_FLOW/GGH_0730.lean
+      Register the normal-flow formulation without treating its existence or convergence as an assumption-free theorem yet.
+  G074 GGH_VECTORFIELD_REGULARITY | A | donors: RESP,DUAL,FLOWDEF
+    E0421 GGH-0731 [RESP,DUAL] Spine/P04/G074_GGH_VECTORFIELD_REGULARITY/GGH_0731.lean
+      Prove local Lipschitz continuity of the polynomial residual map.
+    E0422 GGH-0732 [RESP,DUAL] Spine/P04/G074_GGH_VECTORFIELD_REGULARITY/GGH_0732.lean
+      Prove local operator-norm Lipschitz continuity of u->L_u from the bilinear derivative formula.
+    E0423 GGH-0733 [DUAL,RESP] Spine/P04/G074_GGH_VECTORFIELD_REGULARITY/GGH_0733.lean
+      Transfer this estimate to the adjoint family.
+    E0424 GGH-0734 [RESP,DUAL] Spine/P04/G074_GGH_VECTORFIELD_REGULARITY/GGH_0734.lean
+      Bound the local variation of G_u by the product difference identity.
+    E0425 GGH-0735 [RESP,DUAL] Spine/P04/G074_GGH_VECTORFIELD_REGULARITY/GGH_0735.lean
+      Use the positive resolvent identity and inverse norm at most one to bound variation of A_u.
+    E0426 GGH-0736 [RESP,DUAL] Spine/P04/G074_GGH_VECTORFIELD_REGULARITY/GGH_0736.lean
+      Prove the scalar reciprocal (1+||r_a(u)||)^{-1} is locally Lipschitz, including at zero residual.
+    E0427 GGH-0737 [RESP,DUAL] Spine/P04/G074_GGH_VECTORFIELD_REGULARITY/GGH_0737.lean
+      Combine the component estimates to show local Lipschitz continuity of V_a on all X_T.
+    E0428 GGH-0738 [RESP,DUAL] Spine/P04/G074_GGH_VECTORFIELD_REGULARITY/GGH_0738.lean
+      Show its continuity with respect to the fixed datum parameter on bounded neighborhoods.
+    E0429 GGH-0739 [RESP,DUAL] Spine/P04/G074_GGH_VECTORFIELD_REGULARITY/GGH_0739.lean
+      Apply the Banach-space local ODE existence theorem under the proved hypotheses.
+    E0430 GGH-0740 [RESP,DUAL] Spine/P04/G074_GGH_VECTORFIELD_REGULARITY/GGH_0740.lean
+      Register local existence and uniqueness of the certificate orbit separately from infinite-time convergence.
+  G075 GGH_SPEED_BOUND | A | donors: DUAL,FLOW
+    E0431 GGH-0741 [DUAL,FLOW] Spine/P04/G075_GGH_SPEED_BOUND/GGH_0741.lean
+      Set z=(I+G_u)^{-1}r for an arbitrary residual.
+    E0432 GGH-0742 [DUAL,FLOW] Spine/P04/G075_GGH_SPEED_BOUND/GGH_0742.lean
+      Use r=z+G_uz and expand ||r||^2 in the real target inner product.
+    E0433 GGH-0743 [DUAL,FLOW] Spine/P04/G075_GGH_SPEED_BOUND/GGH_0743.lean
+      Prove ||r||^2>=4<z,G_uz> using ||z-G_uz||^2>=0.
+    E0434 GGH-0744 [DUAL,FLOW] Spine/P04/G075_GGH_SPEED_BOUND/GGH_0744.lean
+      Identify <z,G_uz>=||L_u^*z||^2.
+    E0435 GGH-0745 [DUAL,FLOW] Spine/P04/G075_GGH_SPEED_BOUND/GGH_0745.lean
+      Deduce ||L_u^*(I+G_u)^{-1}r||<=||r||/2.
+    E0436 GGH-0746 [DUAL,FLOW] Spine/P04/G075_GGH_SPEED_BOUND/GGH_0746.lean
+      Divide by the positive normalization factor 1+||r||.
+    E0437 GGH-0747 [DUAL,FLOW] Spine/P04/G075_GGH_SPEED_BOUND/GGH_0747.lean
+      Derive ||V_a(u)||<=||r||/[2(1+||r||)]<=1/2.
+    E0438 GGH-0748 [DUAL,FLOW] Spine/P04/G075_GGH_SPEED_BOUND/GGH_0748.lean
+      Check the zero-residual case gives zero speed.
+    E0439 GGH-0749 [DUAL,FLOW] Spine/P04/G075_GGH_SPEED_BOUND/GGH_0749.lean
+      Integrate the bound over any finite certificate interval to control path-space displacement.
+    E0440 GGH-0750 [DUAL,FLOW] Spine/P04/G075_GGH_SPEED_BOUND/GGH_0750.lean
+      Register the global speed bound without claiming a finite total length on [0,infinity).
+  G076 GGH_GLOBAL_CERTIFICATE_FLOW | A | donors: FLOWDEF,FLOW,DECAY
+    E0441 GGH-0751 [FLOWDEF,FLOW] Spine/P04/G076_GGH_GLOBAL_CERTIFICATE_FLOW/GGH_0751.lean
+      Consider the maximal forward certificate interval from the local ODE theorem.
+    E0442 GGH-0752 [FLOWDEF,FLOW] Spine/P04/G076_GGH_GLOBAL_CERTIFICATE_FLOW/GGH_0752.lean
+      Assume for contradiction that its right endpoint sigma_* is finite.
+    E0443 GGH-0753 [FLOW,DECAY] Spine/P04/G076_GGH_GLOBAL_CERTIFICATE_FLOW/GGH_0753.lean
+      Apply the universal speed bound to show the orbit is Cauchy as sigma approaches sigma_*.
+    E0444 GGH-0754 [FLOWDEF,FLOW] Spine/P04/G076_GGH_GLOBAL_CERTIFICATE_FLOW/GGH_0754.lean
+      Use completeness of X_T to construct its strong limit U_*.
+    E0445 GGH-0755 [FLOWDEF,FLOW] Spine/P04/G076_GGH_GLOBAL_CERTIFICATE_FLOW/GGH_0755.lean
+      Use continuity of the vector field at U_* to identify the limiting integral equation.
+    E0446 GGH-0756 [FLOWDEF,FLOW] Spine/P04/G076_GGH_GLOBAL_CERTIFICATE_FLOW/GGH_0756.lean
+      Start the local ODE at U_* using local Lipschitz continuity there.
+    E0447 GGH-0757 [FLOW,FLOWDEF] Spine/P04/G076_GGH_GLOBAL_CERTIFICATE_FLOW/GGH_0757.lean
+      Glue the continuation to the earlier orbit by local uniqueness and continuity.
+    E0448 GGH-0758 [FLOWDEF,FLOW] Spine/P04/G076_GGH_GLOBAL_CERTIFICATE_FLOW/GGH_0758.lean
+      Contradict finite maximality of the certificate interval.
+    E0449 GGH-0759 [FLOWDEF,FLOW] Spine/P04/G076_GGH_GLOBAL_CERTIFICATE_FLOW/GGH_0759.lean
+      Conclude global existence and uniqueness for every fixed datum and calibrated context.
+    E0450 GGH-0760 [FLOWDEF,FLOW] Spine/P04/G076_GGH_GLOBAL_CERTIFICATE_FLOW/GGH_0760.lean
+      Record that global certificate time does not imply the native physical trajectory has solved the target equation.
+  G077 GGH_RESIDUAL_DISSIPATION | A | donors: FLOW,DUAL,DECAY
+    E0451 GGH-0761 [FLOW,DUAL] Spine/P04/G077_GGH_RESIDUAL_DISSIPATION/GGH_0761.lean
+      Differentiate r(sigma)=F(U(sigma))-Ea by the Hilbert chain rule.
+    E0452 GGH-0762 [DUAL,FLOW] Spine/P04/G077_GGH_RESIDUAL_DISSIPATION/GGH_0762.lean
+      Obtain r'=L_U U' in the normalized target.
+    E0453 GGH-0763 [FLOW,DUAL] Spine/P04/G077_GGH_RESIDUAL_DISSIPATION/GGH_0763.lean
+      Substitute the canonical vector field and use G_U=L_UL_U^*.
+    E0454 GGH-0764 [FLOW,DUAL] Spine/P04/G077_GGH_RESIDUAL_DISSIPATION/GGH_0764.lean
+      Derive r'=-C_U r/(1+||r||).
+    E0455 GGH-0765 [FLOW,DUAL] Spine/P04/G077_GGH_RESIDUAL_DISSIPATION/GGH_0765.lean
+      Differentiate the squared residual norm using the real Hilbert inner product.
+    E0456 GGH-0766 [FLOW,DUAL] Spine/P04/G077_GGH_RESIDUAL_DISSIPATION/GGH_0766.lean
+      Prove E'=-<r,C_Ur>/(1+||r||).
+    E0457 GGH-0767 [FLOW,DUAL] Spine/P04/G077_GGH_RESIDUAL_DISSIPATION/GGH_0767.lean
+      Use positivity of C_U to conclude residual energy is nonincreasing.
+    E0458 GGH-0768 [FLOW,DUAL] Spine/P04/G077_GGH_RESIDUAL_DISSIPATION/GGH_0768.lean
+      Integrate the energy identity over a finite certificate interval.
+    E0459 GGH-0769 [FLOW,DECAY] Spine/P04/G077_GGH_RESIDUAL_DISSIPATION/GGH_0769.lean
+      Bound the accumulated nonnegative dissipation by the initial residual energy.
+    E0460 GGH-0770 [FLOW,DECAY] Spine/P04/G077_GGH_RESIDUAL_DISSIPATION/GGH_0770.lean
+      Export the exact dissipation formula with no assertion of a uniform positive rate.
+  G078 GGH_EXPONENTIAL_CONTRACTION | A | donors: DECAY,FLOW,BRREG
+    E0461 GGH-0771 [FLOW,DECAY] Spine/P04/G078_GGH_EXPONENTIAL_CONTRACTION/GGH_0771.lean
+      Introduce a named hypothesis eta>0 for uniform residual coercivity along the actual orbit.
+    E0462 GGH-0772 [DECAY,FLOW] Spine/P04/G078_GGH_EXPONENTIAL_CONTRACTION/GGH_0772.lean
+      State its scope for all certificate times with nonzero residual, allowing eta to depend on datum and context.
+    E0463 GGH-0773 [DECAY,FLOW] Spine/P04/G078_GGH_EXPONENTIAL_CONTRACTION/GGH_0773.lean
+      Apply monotonicity to bound the normalization denominator by 1+||r(0)||.
+    E0464 GGH-0774 [DECAY,FLOW] Spine/P04/G078_GGH_EXPONENTIAL_CONTRACTION/GGH_0774.lean
+      Derive E'<=-2eta E/(1+||r(0)||).
+    E0465 GGH-0775 [DECAY,FLOW] Spine/P04/G078_GGH_EXPONENTIAL_CONTRACTION/GGH_0775.lean
+      Set alpha=eta/(1+||r(0)||)>0.
+    E0466 GGH-0776 [DECAY,FLOW] Spine/P04/G078_GGH_EXPONENTIAL_CONTRACTION/GGH_0776.lean
+      Integrate the scalar Gronwall inequality for squared residual energy.
+    E0467 GGH-0777 [DECAY,FLOW] Spine/P04/G078_GGH_EXPONENTIAL_CONTRACTION/GGH_0777.lean
+      Deduce ||r(sigma)||<=||r(0)||exp(-alpha sigma).
+    E0468 GGH-0778 [DECAY,FLOW] Spine/P04/G078_GGH_EXPONENTIAL_CONTRACTION/GGH_0778.lean
+      Treat the initial zero-residual case using the stationary solution of the ODE.
+    E0469 GGH-0779 [DECAY,FLOW] Spine/P04/G078_GGH_EXPONENTIAL_CONTRACTION/GGH_0779.lean
+      Establish the same estimate across any later zero-residual time by uniqueness.
+    E0470 GGH-0780 [DECAY,FLOW] Spine/P04/G078_GGH_EXPONENTIAL_CONTRACTION/GGH_0780.lean
+      Register exponential decay as a conditional receiver, with uniform coercivity still an explicit premise.
+  G079 GGH_FINITE_LENGTH | A | donors: DECAY,FLOW
+    E0471 GGH-0781 [DECAY,FLOW] Spine/P04/G079_GGH_FINITE_LENGTH/GGH_0781.lean
+      Combine the speed estimate with the conditional exponential residual bound.
+    E0472 GGH-0782 [DECAY,FLOW] Spine/P04/G079_GGH_FINITE_LENGTH/GGH_0782.lean
+      Bound ||U'(sigma)|| by ||r(0)||exp(-alpha sigma)/2.
+    E0473 GGH-0783 [DECAY,FLOW] Spine/P04/G079_GGH_FINITE_LENGTH/GGH_0783.lean
+      Integrate this bound over [0,infinity) to obtain a finite total path length.
+    E0474 GGH-0784 [DECAY,FLOW] Spine/P04/G079_GGH_FINITE_LENGTH/GGH_0784.lean
+      Derive a quantitative bound on the tail length from any finite certificate time.
+    E0475 GGH-0785 [DECAY,FLOW] Spine/P04/G079_GGH_FINITE_LENGTH/GGH_0785.lean
+      Use that tail estimate to show the orbit is Cauchy in the native graph norm.
+    E0476 GGH-0786 [DECAY,FLOW] Spine/P04/G079_GGH_FINITE_LENGTH/GGH_0786.lean
+      Invoke Hilbert completeness to construct U_infty in X_T.
+    E0477 GGH-0787 [DECAY,FLOW] Spine/P04/G079_GGH_FINITE_LENGTH/GGH_0787.lean
+      Prove strong convergence of the entire orbit rather than only a subsequence.
+    E0478 GGH-0788 [DECAY,FLOW] Spine/P04/G079_GGH_FINITE_LENGTH/GGH_0788.lean
+      Derive the quantitative norm distance from U(sigma) to U_infty.
+    E0479 GGH-0789 [DECAY,FLOW] Spine/P04/G079_GGH_FINITE_LENGTH/GGH_0789.lean
+      Show the limiting trace is the limit of the certificate traces by bounded trace continuity.
+    E0480 GGH-0790 [DECAY,FLOW] Spine/P04/G079_GGH_FINITE_LENGTH/GGH_0790.lean
+      Register the finite-length convergence theorem with the same coercivity hypothesis as group 78.
+  G080 GGH_CONDITIONAL_TARGET_HIT | A | donors: CLOSE,COND,FLOW,DECAY
+    E0481 GGH-0791 [FLOW,DECAY] Spine/P04/G080_GGH_CONDITIONAL_TARGET_HIT/GGH_0791.lean
+      Apply continuity of F to the strongly convergent certificate orbit.
+    E0482 GGH-0792 [DECAY,CLOSE] Spine/P04/G080_GGH_CONDITIONAL_TARGET_HIT/GGH_0792.lean
+      Use residual decay to identify F(U_infty)=Ea.
+    E0483 GGH-0793 [CLOSE,COND] Spine/P04/G080_GGH_CONDITIONAL_TARGET_HIT/GGH_0793.lean
+      Translate the normalized equation into the native graph equality N(U_infty)=(a,0).
+    E0484 GGH-0794 [CLOSE,COND] Spine/P04/G080_GGH_CONDITIONAL_TARGET_HIT/GGH_0794.lean
+      Apply native graph soundness to recover the ordinary unforced strong solution.
+    E0485 GGH-0795 [CLOSE,COND] Spine/P04/G080_GGH_CONDITIONAL_TARGET_HIT/GGH_0795.lean
+      Verify the initial trace is exactly the originally prescribed a.
+    E0486 GGH-0796 [CLOSE,COND] Spine/P04/G080_GGH_CONDITIONAL_TARGET_HIT/GGH_0796.lean
+      Apply native uniqueness to show any other native graph hit equals U_infty.
+    E0487 GGH-0797 [CLOSE,FLOW] Spine/P04/G080_GGH_CONDITIONAL_TARGET_HIT/GGH_0797.lean
+      State the per-datum existence-and-uniqueness theorem from the explicit orbit floor.
+    E0488 GGH-0798 [CLOSE,COND] Spine/P04/G080_GGH_CONDITIONAL_TARGET_HIT/GGH_0798.lean
+      Provide the optional finite-packet premise version using group 60 if that interface is constructed.
+    E0489 GGH-0799 [CLOSE,COND] Spine/P04/G080_GGH_CONDITIONAL_TARGET_HIT/GGH_0799.lean
+      Quantify the conditional receiver over all native contexts without asserting its hypotheses hold universally.
+    E0490 GGH-0800 [COND,CLOSE] Spine/P04/G080_GGH_CONDITIONAL_TARGET_HIT/GGH_0800.lean
+      Register the exact conditional GGH root and list the missing native coverage estimate as a separate provider.
+  G081 GGH_RESIDUAL_CONTROL | A | donors: FLOW,DUAL,DECAY
+    E0491 GGH-0801 [FLOW,DUAL] Spine/P04/G081_GGH_RESIDUAL_CONTROL/GGH_0801.lean
+      Derive a context- and datum-dependent bound R0=||F(Ea)-Ea|| for the seed residual.
+    E0492 GGH-0802 [FLOW,DECAY] Spine/P04/G081_GGH_RESIDUAL_CONTROL/GGH_0802.lean
+      Use the exact dissipation identity to prove ||r(sigma)||<=R0 at every certificate time.
+    E0493 GGH-0803 [FLOW,DECAY] Spine/P04/G081_GGH_RESIDUAL_CONTROL/GGH_0803.lean
+      Establish the exact bound on the total accumulated residual dissipation over the infinite certificate interval.
+    E0494 GGH-0804 [FLOW,DUAL] Spine/P04/G081_GGH_RESIDUAL_CONTROL/GGH_0804.lean
+      Derive the squared-integrable certificate-speed estimate from the resolvent form and dissipation.
+    E0495 GGH-0805 [FLOW,DUAL] Spine/P04/G081_GGH_RESIDUAL_CONTROL/GGH_0805.lean
+      Check that squared-integrable speed on an infinite interval does not imply finite length.
+    E0496 GGH-0806 [FLOW,DUAL] Spine/P04/G081_GGH_RESIDUAL_CONTROL/GGH_0806.lean
+      Record that bounded residual alone is not a bound for the path norm; do not assume properness of F.
+    E0497 GGH-0807 [FLOW,DECAY] Spine/P04/G081_GGH_RESIDUAL_CONTROL/GGH_0807.lean
+      Use pointwise invertibility to establish strict instantaneous dissipation when r is nonzero.
+    E0498 GGH-0808 [FLOW,DECAY] Spine/P04/G081_GGH_RESIDUAL_CONTROL/GGH_0808.lean
+      Distinguish strict pointwise dissipation from a uniform exponential decay rate.
+    E0499 GGH-0809 [DUAL,FLOW] Spine/P04/G081_GGH_RESIDUAL_CONTROL/GGH_0809.lean
+      Identify the exact normalized residual components available to native PDE estimates.
+    E0500 GGH-0810 [FLOW,DUAL] Spine/P04/G081_GGH_RESIDUAL_CONTROL/GGH_0810.lean
+      Export the orbit residual estimates without promoting them to uniform response or global physical regularity.
+  G082 GGH_FORCED_ORBIT_CALIBRATION | A | donors: ROOT,STOKES,BRREG,ACTION
+    E0501 GGH-0811 [ROOT,STOKES] Spine/P04/G082_GGH_FORCED_ORBIT_CALIBRATION/GGH_0811.lean
+      For each certificate time define a_sigma=tr_0 U(sigma) in the native data space.
+    E0502 GGH-0812 [ROOT,STOKES] Spine/P04/G082_GGH_FORCED_ORBIT_CALIBRATION/GGH_0812.lean
+      Define f_sigma=partial_t U(sigma)+nu A U(sigma)+B(U(sigma),U(sigma)) in the native forcing space.
+    E0503 GGH-0813 [STOKES,ROOT] Spine/P04/G082_GGH_FORCED_ORBIT_CALIBRATION/GGH_0813.lean
+      Prove S_T r(sigma)=(a_sigma-a,f_sigma) with the fixed Stokes isometry.
+    E0504 GGH-0814 [ROOT,STOKES] Spine/P04/G082_GGH_FORCED_ORBIT_CALIBRATION/GGH_0814.lean
+      Derive uniform boundedness of the trace deviations from the residual bound and target norm.
+    E0505 GGH-0815 [STOKES,ROOT] Spine/P04/G082_GGH_FORCED_ORBIT_CALIBRATION/GGH_0815.lean
+      Derive the uniform weighted L2 forcing bound with its exact viscosity normalization.
+    E0506 GGH-0816 [ROOT,STOKES] Spine/P04/G082_GGH_FORCED_ORBIT_CALIBRATION/GGH_0816.lean
+      Interpret U(sigma) as an actual forced strong path for its own data and forcing, without changing the unforced target.
+    E0507 GGH-0817 [ROOT,STOKES] Spine/P04/G082_GGH_FORCED_ORBIT_CALIBRATION/GGH_0817.lean
+      Derive its physical energy estimate from the native forced equation, justifying the forcing pairing.
+    E0508 GGH-0818 [ROOT,STOKES] Spine/P04/G082_GGH_FORCED_ORBIT_CALIBRATION/GGH_0818.lean
+      Track all constants uniformly in sigma and distinguish physical time from certificate time.
+    E0509 GGH-0819 [STOKES,ACTION] Spine/P04/G082_GGH_FORCED_ORBIT_CALIBRATION/GGH_0819.lean
+      Identify which higher-norm or critical-action estimates do not follow from these energy bounds in arbitrary dimension.
+    E0510 GGH-0820 [STOKES,ROOT] Spine/P04/G082_GGH_FORCED_ORBIT_CALIBRATION/GGH_0820.lean
+      Produce the off-shell native provider specification with bounded data and forcing but no assumed all-time path-norm bound.
+
+P05 — Route B — radial chart and conditional Osgood engine (90)
+  G041 GGH_SOLUTION_CHART | B | donors: RESP,AB,GEOM,REFINEMENTS
+    E0511 GGH-0401 [RESP,AB] Spine/P05/G041_GGH_SOLUTION_CHART/GGH_0401.lean
+      Fix an admitted point and use its native inverse response to construct a local analytic inverse chart.
+    E0512 GGH-0402 [RESP,AB] Spine/P05/G041_GGH_SOLUTION_CHART/GGH_0402.lean
+      Apply the Banach inverse-function theorem with the graph derivative and its inverse explicitly calibrated.
+    E0513 GGH-0403 [RESP,AB] Spine/P05/G041_GGH_SOLUTION_CHART/GGH_0403.lean
+      Identify the chart restriction to the unforced target axis.
+    E0514 GGH-0404 [REFINEMENTS,RESP] Spine/P05/G041_GGH_SOLUTION_CHART/GGH_0404.lean
+      Check differentiability in the chosen safe Sobolev norm.
+    E0515 GGH-0405 [RESP,AB] Spine/P05/G041_GGH_SOLUTION_CHART/GGH_0405.lean
+      Construct the corresponding critical chart only under the separate critical native derivative theorem.
+    E0516 GGH-0406 [RESP,AB] Spine/P05/G041_GGH_SOLUTION_CHART/GGH_0406.lean
+      Prove local chart agreement by native uniqueness on overlapping data neighborhoods.
+    E0517 GGH-0407 [RESP,AB] Spine/P05/G041_GGH_SOLUTION_CHART/GGH_0407.lean
+      Derive a C^1 solution map on the entire admitted domain by gluing local charts.
+    E0518 GGH-0408 [RESP,AB] Spine/P05/G041_GGH_SOLUTION_CHART/GGH_0408.lean
+      Establish higher smoothness from the polynomial graph and invertible derivative.
+    E0519 GGH-0409 [RESP,AB] Spine/P05/G041_GGH_SOLUTION_CHART/GGH_0409.lean
+      Verify differentiation of the trace identity along data directions.
+    E0520 GGH-0410 [RESP,AB] Spine/P05/G041_GGH_SOLUTION_CHART/GGH_0410.lean
+      Export the solution-chart theorem with its actual open domain and no extension across missing data.
+  G042 GGH_TANGENT_RESPONSE | B | donors: RESP,AB,RADIAL
+    E0521 GGH-0411 [RESP,AB] Spine/P05/G042_GGH_TANGENT_RESPONSE/GGH_0411.lean
+      Differentiate F(u_a)=E_Ta in an arbitrary native datum direction h.
+    E0522 GGH-0412 [RESP,AB] Spine/P05/G042_GGH_TANGENT_RESPONSE/GGH_0412.lean
+      Derive L_{u_a} D u_a[h]=E_T h.
+    E0523 GGH-0413 [RESP,AB] Spine/P05/G042_GGH_TANGENT_RESPONSE/GGH_0413.lean
+      Apply the actual inverse response to identify D u_a[h]=R_{u_a}E_T h.
+    E0524 GGH-0414 [RESP,AB] Spine/P05/G042_GGH_TANGENT_RESPONSE/GGH_0414.lean
+      Prove the trace of D u_a[h] equals h.
+    E0525 GGH-0415 [RESP,AB] Spine/P05/G042_GGH_TANGENT_RESPONSE/GGH_0415.lean
+      Compute the second solution-map derivative through the differentiated inverse response.
+    E0526 GGH-0416 [RESP,AB] Spine/P05/G042_GGH_TANGENT_RESPONSE/GGH_0416.lean
+      Identify D^2u_a[h,k]=2R_{u_a}Q(R_{u_a}Eh,R_{u_a}Ek).
+    E0527 GGH-0417 [RESP,AB] Spine/P05/G042_GGH_TANGENT_RESPONSE/GGH_0417.lean
+      Derive D u_a[a]=u_a+R_{u_a}Q(u_a,u_a) by the quadratic graph equation.
+    E0528 GGH-0418 [RESP,AB] Spine/P05/G042_GGH_TANGENT_RESPONSE/GGH_0418.lean
+      Check derivative continuity on local bounded response layers.
+    E0529 GGH-0419 [RESP,AB] Spine/P05/G042_GGH_TANGENT_RESPONSE/GGH_0419.lean
+      Distinguish a datum-parameter derivative from physical-time evolution.
+    E0530 GGH-0420 [RESP,AB] Spine/P05/G042_GGH_TANGENT_RESPONSE/GGH_0420.lean
+      Register the first, second and radial derivatives for the later Ehrenfest calculation.
+  G047 GGH_RADIAL_COMPONENTS | B | donors: GEOM,FRONTIER,BRIDGES
+    E0531 GGH-0461 [GEOM,FRONTIER] Spine/P05/G047_GGH_RADIAL_COMPONENTS/GGH_0461.lean
+      Fix the nonzero data directions in the chosen smooth or safe Hilbert data class.
+    E0532 GGH-0462 [GEOM,FRONTIER] Spine/P05/G047_GGH_RADIAL_COMPONENTS/GGH_0462.lean
+      For a unit direction theta define the logarithmic radial map tau->exp(tau)theta.
+    E0533 GGH-0463 [BRIDGES,GEOM] Spine/P05/G047_GGH_RADIAL_COMPONENTS/GGH_0463.lean
+      Prove continuity of that map in the selected native topology.
+    E0534 GGH-0464 [BRIDGES,GEOM] Spine/P05/G047_GGH_RADIAL_COMPONENTS/GGH_0464.lean
+      Pull back the open admitted domain to an open subset U_theta of R.
+    E0535 GGH-0465 [GEOM,FRONTIER] Spine/P05/G047_GGH_RADIAL_COMPONENTS/GGH_0465.lean
+      Decompose U_theta into pairwise disjoint open interval components.
+    E0536 GGH-0466 [GEOM,FRONTIER] Spine/P05/G047_GGH_RADIAL_COMPONENTS/GGH_0466.lean
+      Choose a rational point in each nonempty component.
+    E0537 GGH-0467 [GEOM,FRONTIER] Spine/P05/G047_GGH_RADIAL_COMPONENTS/GGH_0467.lean
+      Use those anchors to establish countability of the components.
+    E0538 GGH-0468 [GEOM,FRONTIER] Spine/P05/G047_GGH_RADIAL_COMPONENTS/GGH_0468.lean
+      Account for intervals unbounded at either endpoint.
+    E0539 GGH-0469 [GEOM,FRONTIER] Spine/P05/G047_GGH_RADIAL_COMPONENTS/GGH_0469.lean
+      Show the component containing the small-data ray has a negative unbounded end in log coordinates.
+    E0540 GGH-0470 [GEOM,FRONTIER] Spine/P05/G047_GGH_RADIAL_COMPONENTS/GGH_0470.lean
+      Register the finite endpoint set on each ray as countable, without declaring any endpoint exists.
+  G048 GGH_ACCESSIBLE_FRONTIER | B | donors: GEOM,BRIDGES,FRONTIER
+    E0541 GGH-0471 [GEOM,BRIDGES] Spine/P05/G048_GGH_ACCESSIBLE_FRONTIER/GGH_0471.lean
+      Define the accessible radial frontier using finite interval endpoints only.
+    E0542 GGH-0472 [BRIDGES,GEOM] Spine/P05/G048_GGH_ACCESSIBLE_FRONTIER/GGH_0472.lean
+      For each rational anchor define the open direction subdomain in which it is admitted.
+    E0543 GGH-0473 [GEOM,BRIDGES] Spine/P05/G048_GGH_ACCESSIBLE_FRONTIER/GGH_0473.lean
+      Define the extended-real left and right endpoint maps of the anchored component.
+    E0544 GGH-0474 [GEOM,BRIDGES] Spine/P05/G048_GGH_ACCESSIBLE_FRONTIER/GGH_0474.lean
+      Prove persistence of compact admitted radial segments under small changes of direction.
+    E0545 GGH-0475 [GEOM,BRIDGES] Spine/P05/G048_GGH_ACCESSIBLE_FRONTIER/GGH_0475.lean
+      Derive the appropriate semicontinuity of the endpoint maps.
+    E0546 GGH-0476 [GEOM,BRIDGES] Spine/P05/G048_GGH_ACCESSIBLE_FRONTIER/GGH_0476.lean
+      Restrict to finite endpoint values and prove measurability of their graphs.
+    E0547 GGH-0477 [GEOM,BRIDGES] Spine/P05/G048_GGH_ACCESSIBLE_FRONTIER/GGH_0477.lean
+      Express the accessible radial relation as a countable union over rational anchors.
+    E0548 GGH-0478 [GEOM,BRIDGES] Spine/P05/G048_GGH_ACCESSIBLE_FRONTIER/GGH_0478.lean
+      Transport that relation by the radial coordinate map on nonzero data.
+    E0549 GGH-0479 [GEOM,BRIDGES] Spine/P05/G048_GGH_ACCESSIBLE_FRONTIER/GGH_0479.lean
+      Show a finite interval endpoint is outside the open radial admission set.
+    E0550 GGH-0480 [GEOM,BRIDGES] Spine/P05/G048_GGH_ACCESSIBLE_FRONTIER/GGH_0480.lean
+      Export the Borel statement on finite-dimensional sections with the ambient measurability assumptions explicit.
+  G050 GGH_TERMINAL_DUALITY | B | donors: GEOM,RETRACT,FRONTIER
+    E0551 GGH-0491 [GEOM,RETRACT] Spine/P05/G050_GGH_TERMINAL_DUALITY/GGH_0491.lean
+      Fix a calibrated context with small-data admission and open D_T.
+    E0552 GGH-0492 [GEOM,RETRACT] Spine/P05/G050_GGH_TERMINAL_DUALITY/GGH_0492.lean
+      Assume a specified nonzero datum is missing from D_T.
+    E0553 GGH-0493 [GEOM,RETRACT] Spine/P05/G050_GGH_TERMINAL_DUALITY/GGH_0493.lean
+      Choose a smaller positive multiple of it in the fixed-horizon small-data ball.
+    E0554 GGH-0494 [GEOM,RETRACT] Spine/P05/G050_GGH_TERMINAL_DUALITY/GGH_0494.lean
+      Locate the first finite endpoint of the component issuing from that smaller datum.
+    E0555 GGH-0495 [GEOM,RETRACT] Spine/P05/G050_GGH_TERMINAL_DUALITY/GGH_0495.lean
+      Prove this endpoint is an actual nonadmitted datum on the prescribed ray.
+    E0556 GGH-0496 [GEOM,RETRACT] Spine/P05/G050_GGH_TERMINAL_DUALITY/GGH_0496.lean
+      Conclude that any missing datum forces a nonempty accessible frontier.
+    E0557 GGH-0497 [GEOM,RETRACT] Spine/P05/G050_GGH_TERMINAL_DUALITY/GGH_0497.lean
+      Conversely show every accessible radial endpoint is outside D_T.
+    E0558 GGH-0498 [GEOM,RETRACT] Spine/P05/G050_GGH_TERMINAL_DUALITY/GGH_0498.lean
+      Derive D_T=S iff F_acc is empty for the selected data class S.
+    E0559 GGH-0499 [GEOM,RETRACT] Spine/P05/G050_GGH_TERMINAL_DUALITY/GGH_0499.lean
+      Quantify the equivalence contextwise without choosing either outcome.
+    E0560 GGH-0500 [GEOM,RETRACT] Spine/P05/G050_GGH_TERMINAL_DUALITY/GGH_0500.lean
+      Register DU as the common logical support for GGH_C and GGH_O, independently of measure-nullity.
+  G086 GGH_EHRENFEST_OBSERVABLE | B | donors: RADIAL,AB,GEOM,BRIDGES
+    E0561 GGH-0851 [RADIAL,AB] Spine/P05/G086_GGH_EHRENFEST_OBSERVABLE/GGH_0851.lean
+      Fix the calibrated radial admitted-domain setting and specify its relation to the original high-Sobolev root.
+    E0562 GGH-0852 [RADIAL,AB] Spine/P05/G086_GGH_EHRENFEST_OBSERVABLE/GGH_0852.lean
+      Define a positive bounded self-adjoint observable W in the actual graph Hilbert space, with the normalization 0<=W<=I.
+    E0563 GGH-0853 [RADIAL,AB] Spine/P05/G086_GGH_EHRENFEST_OBSERVABLE/GGH_0853.lean
+      Establish strict positivity of its quadratic form on nonzero admitted trajectories using its actual construction.
+    E0564 GGH-0854 [RADIAL,AB] Spine/P05/G086_GGH_EHRENFEST_OBSERVABLE/GGH_0854.lean
+      Define q_W(a)=<W u_a,u_a>/||u_a||_X^2 for nonzero admitted data.
+    E0565 GGH-0855 [BRIDGES,RADIAL] Spine/P05/G086_GGH_EHRENFEST_OBSERVABLE/GGH_0855.lean
+      Prove 0<q_W(a)<=1 and ensure the denominator is nonzero by exact trace fidelity.
+    E0566 GGH-0856 [RADIAL,AB] Spine/P05/G086_GGH_EHRENFEST_OBSERVABLE/GGH_0856.lean
+      Prove an independent upper bound C_E on the numerator along each prescribed bounded radial data segment.
+    E0567 GGH-0857 [RADIAL,BRIDGES] Spine/P05/G086_GGH_EHRENFEST_OBSERVABLE/GGH_0857.lean
+      Justify this numerator bound from native energy or the registered observable, not from already-assumed graph boundedness.
+    E0568 GGH-0858 [RADIAL,AB] Spine/P05/G086_GGH_EHRENFEST_OBSERVABLE/GGH_0858.lean
+      Show graph-norm escape along a radial admitted branch forces q_W to tend to zero.
+    E0569 GGH-0859 [RADIAL,AB] Spine/P05/G086_GGH_EHRENFEST_OBSERVABLE/GGH_0859.lean
+      Show a positive lower bound for q_W combined with C_E bounds the graph norm on that same branch.
+    E0570 GGH-0860 [RADIAL,BRIDGES] Spine/P05/G086_GGH_EHRENFEST_OBSERVABLE/GGH_0860.lean
+      Export the observable and escape-detection lemma, stating any unresolved native calibration explicitly.
+  G087 GGH_EHRENFEST_DERIVATIVE | B | donors: RADIAL,AB,GEOM
+    E0571 GGH-0861 [RADIAL,AB] Spine/P05/G087_GGH_EHRENFEST_DERIVATIVE/GGH_0861.lean
+      Differentiate the quadratic numerator a-><W u_a,u_a> by the actual solution chart.
+    E0572 GGH-0862 [RADIAL,AB] Spine/P05/G087_GGH_EHRENFEST_DERIVATIVE/GGH_0862.lean
+      Differentiate ||u_a||_X^2 using the same real graph inner product.
+    E0573 GGH-0863 [RADIAL,AB] Spine/P05/G087_GGH_EHRENFEST_DERIVATIVE/GGH_0863.lean
+      Derive Dq_W(a)[h]=2<(W-q_W(a)I)u_a,R_{u_a}Eh>/||u_a||_X^2.
+    E0574 GGH-0864 [RADIAL,AB] Spine/P05/G087_GGH_EHRENFEST_DERIVATIVE/GGH_0864.lean
+      Specialize to the radial direction h=a using the exact radial response identity.
+    E0575 GGH-0865 [RADIAL,AB] Spine/P05/G087_GGH_EHRENFEST_DERIVATIVE/GGH_0865.lean
+      Cancel the pure amplitude component because <(W-q_W I)u_a,u_a>=0.
+    E0576 GGH-0866 [RADIAL,AB] Spine/P05/G087_GGH_EHRENFEST_DERIVATIVE/GGH_0866.lean
+      Obtain the signed nonlinear radial formula with R_{u_a}Q(u_a,u_a).
+    E0577 GGH-0867 [RADIAL,AB] Spine/P05/G087_GGH_EHRENFEST_DERIVATIVE/GGH_0867.lean
+      Parametrize a nonzero radial segment by tau=log lambda and derive dq/dtau=Dq_W(a)[a].
+    E0578 GGH-0868 [AB,RADIAL] Spine/P05/G087_GGH_EHRENFEST_DERIVATIVE/GGH_0868.lean
+      If using the normalized-state commutator formulation, prove its skew generator and recover the same scalar derivative exactly.
+    E0579 GGH-0869 [RADIAL,AB] Spine/P05/G087_GGH_EHRENFEST_DERIVATIVE/GGH_0869.lean
+      Distinguish the oriented negative flux from its absolute-value bound and from physical-time enstrophy evolution.
+    E0580 GGH-0870 [RADIAL,AB] Spine/P05/G087_GGH_EHRENFEST_DERIVATIVE/GGH_0870.lean
+      Register the exact differential identity only on already-admitted data where the chart exists.
+  G088 GGH_TOWER_OSGOOD | B | donors: RADIAL,AB
+    E0581 GGH-0871 [AB,RADIAL] Spine/P05/G088_GGH_TOWER_OSGOOD/GGH_0871.lean
+      Choose the increasing tower thresholds b_0=1 and b_{j+1}=2^{b_j}.
+    E0582 GGH-0872 [RADIAL,AB] Spine/P05/G088_GGH_TOWER_OSGOOD/GGH_0872.lean
+      Fix positive charges c_j with divergent sum independently of the unknown admission boundary.
+    E0583 GGH-0873 [RADIAL,AB] Spine/P05/G088_GGH_TOWER_OSGOOD/GGH_0873.lean
+      Define phi(q)=q log(b_{j+1}/b_j)/c_j on 1/b_{j+1}<q<=1/b_j.
+    E0584 GGH-0874 [RADIAL,AB] Spine/P05/G088_GGH_TOWER_OSGOOD/GGH_0874.lean
+      Prove phi is positive and bounded below on every compact subinterval of (0,1].
+    E0585 GGH-0875 [RADIAL,AB] Spine/P05/G088_GGH_TOWER_OSGOOD/GGH_0875.lean
+      Define Theta(q)=integral_q^1 ds/phi(s) and prove local Lipschitz continuity.
+    E0586 GGH-0876 [RADIAL,AB] Spine/P05/G088_GGH_TOWER_OSGOOD/GGH_0876.lean
+      Compute Theta(1/b_j)=sum_{i<j}c_i exactly from the piecewise definition.
+    E0587 GGH-0877 [RADIAL,AB] Spine/P05/G088_GGH_TOWER_OSGOOD/GGH_0877.lean
+      Prove divergence Theta(q)->infinity as q decreases to zero.
+    E0588 GGH-0878 [RADIAL,AB] Spine/P05/G088_GGH_TOWER_OSGOOD/GGH_0878.lean
+      Justify the almost-everywhere chain rule on locally absolutely continuous positive q(tau), including threshold plateaus.
+    E0589 GGH-0879 [RADIAL,AB] Spine/P05/G088_GGH_TOWER_OSGOOD/GGH_0879.lean
+      Derive dTheta(q(tau))/dtau<= [-Dq_W(a)[a]]_+/phi(q(tau)) on the existing radial solution branch.
+    E0590 GGH-0880 [RADIAL,AB] Spine/P05/G088_GGH_TOWER_OSGOOD/GGH_0880.lean
+      Register the Osgood charge identity; divergence of the coordinate alone does not bound the actual flux.
+  G090 GGH_OSGOOD_CLOSURE | B | donors: RADIAL,AB,GEOM,ACTION
+    E0591 GGH-0891 [RADIAL,AB] Spine/P05/G090_GGH_OSGOOD_CLOSURE/GGH_0891.lean
+      Fix a nonzero target A in the calibrated radial data class and choose lambda_0 A in the admitted small-data ball.
+    E0592 GGH-0892 [RADIAL,AB] Spine/P05/G090_GGH_OSGOOD_CLOSURE/GGH_0892.lean
+      Assume a first finite endpoint lambda_*<=1 of the component issuing from lambda_0.
+    E0593 GGH-0893 [RADIAL,AB] Spine/P05/G090_GGH_OSGOOD_CLOSURE/GGH_0893.lean
+      Integrate the Osgood differential inequality along lambda A for lambda below lambda_*.
+    E0594 GGH-0894 [RADIAL,AB] Spine/P05/G090_GGH_OSGOOD_CLOSURE/GGH_0894.lean
+      In the conditional AB64 proof, assume AB63 or the independently proved path-specific integrability premise and use it to control the flux integral; distinguish the implication from actual provider discharge.
+    E0595 GGH-0895 [RADIAL,AB] Spine/P05/G090_GGH_OSGOOD_CLOSURE/GGH_0895.lean
+      Include the initial charge Theta(q_W(lambda_0 A)) in the resulting upper bound.
+    E0596 GGH-0896 [RADIAL,AB] Spine/P05/G090_GGH_OSGOOD_CLOSURE/GGH_0896.lean
+      Invert the monotone divergent coordinate to obtain a uniform positive lower bound on q_W along that branch.
+    E0597 GGH-0897 [ACTION,RADIAL] Spine/P05/G090_GGH_OSGOOD_CLOSURE/GGH_0897.lean
+      Combine the lower bound with C_E from group 86 to bound the actual native graph layer.
+    E0598 GGH-0898 [RADIAL,ACTION] Spine/P05/G090_GGH_OSGOOD_CLOSURE/GGH_0898.lean
+      Use bounded-layer closure to admit the first endpoint with its exact target and then use openness to continue if needed.
+    E0599 GGH-0899 [RADIAL,AB] Spine/P05/G090_GGH_OSGOOD_CLOSURE/GGH_0899.lean
+      Conclude admission of A, and quantify over the calibrated radial class without claiming an unproved high-Sobolev adapter.
+    E0600 GGH-0900 [RADIAL,AB] Spine/P05/G090_GGH_OSGOOD_CLOSURE/GGH_0900.lean
+      Register Route B as a conditional receiver until AB63 or its sufficient path variant and all native calibration inputs are proved.
+
+P06 — Priority frontier — actual analytical providers (40)
+  G083 GGH_ORBIT_ACTION_BOUND | A_OPTIONAL_DONOR | donors: ACTION,JUNCTION,XREG,POINT
+    E0601 GGH-0821 [ACTION,JUNCTION] Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0821.lean
+      Fix the precise safe or critical trajectory norm in which the prospective uniform estimate will be proved.
+    E0602 GGH-0822 [ACTION,JUNCTION] Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0822.lean
+      Define the actual off-shell action A_T(U_sigma)=integral_0^T ||U_sigma(t)||_{H^alpha}^4 dt for the calibrated alpha.
+    E0603 GGH-0823 [ACTION,JUNCTION] Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0823.lean
+      Prove its finiteness for each supplied certificate trajectory under the appropriate embedding, not yet uniformly in sigma.
+    E0604 GGH-0824 [ACTION,JUNCTION] Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0824.lean
+      Derive the native forced energy and interpolation inequalities applicable to that action without assuming a target graph hit.
+    E0605 GGH-0825 [ACTION,JUNCTION] Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0825.lean
+      Identify the uncontrolled signed nonlinear interaction in the candidate upper estimate.
+    E0606 GGH-0826 [ACTION,JUNCTION] Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0826.lean
+      Separate estimates valid in two dimensions or small-data sectors from the required arbitrary-data all-dimensional statement.
+    E0607 GGH-0827 [ACTION,JUNCTION] Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0827.lean
+      Test any proposed upper bound for circular use of universal regularity, inverse-response uniformity, or compactness at an unknown boundary.
+    E0608 GGH-0828 [ACTION,JUNCTION] Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0828.lean
+      If using a critical action, prove the exact critical-to-safe response or continuation adapter needed by the original root.
+    E0609 GGH-0829 [ACTION,JUNCTION] Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0829.lean
+      OPEN PROVIDER: construct a finite sigma-independent action or safe graph-norm bound from independent datum, context and orbit estimates, or record failure of this route.
+    E0610 GGH-0830 [ACTION,JUNCTION] Spine/P06/G083_GGH_ORBIT_ACTION_BOUND/GGH_0830.lean
+      Register the precise bound with all constants and quantifiers; treat this as one sufficient route, not a necessary consequence of bounded residual.
+  G084 GGH_UNIFORM_RESPONSE | A_OPTIONAL_DONOR | donors: BRREG,RESP,ACTION,DUAL
+    E0611 GGH-0831 [RESP,ACTION] Spine/P06/G084_GGH_UNIFORM_RESPONSE/GGH_0831.lean
+      Define the actual direction r_sigma for the inverse-response comparison on the canonical orbit.
+    E0612 GGH-0832 [BRREG,RESP] Spine/P06/G084_GGH_UNIFORM_RESPONSE/GGH_0832.lean
+      Set the target ratio M_sigma=||R_{U_sigma}r_sigma||/||r_sigma|| only at nonzero residual times.
+    E0613 GGH-0833 [RESP,ACTION] Spine/P06/G084_GGH_UNIFORM_RESPONSE/GGH_0833.lean
+      If group 83 supplies a uniform native graph bound, apply the matching bounded-layer inverse estimate.
+    E0614 GGH-0834 [ACTION,BRREG] Spine/P06/G084_GGH_UNIFORM_RESPONSE/GGH_0834.lean
+      If group 83 supplies only critical action, use the proved critical-to-safe adapter rather than silently changing the norm.
+    E0615 GGH-0835 [RESP,BRREG] Spine/P06/G084_GGH_UNIFORM_RESPONSE/GGH_0835.lean
+      Develop an alternative direct directional estimate from the actual linearized PDE with source r_sigma, without requiring full operator-norm control.
+    E0616 GGH-0836 [BRREG,RESP] Spine/P06/G084_GGH_UNIFORM_RESPONSE/GGH_0836.lean
+      Exploit the exact residual forcing and trace relation of group 82 in that directional equation.
+    E0617 GGH-0837 [BRREG,RESP] Spine/P06/G084_GGH_UNIFORM_RESPONSE/GGH_0837.lean
+      Track possible degeneracy as sigma grows; distinguish fixed-time conditioning from a uniform directional bound.
+    E0618 GGH-0838 [BRREG,RESP] Spine/P06/G084_GGH_UNIFORM_RESPONSE/GGH_0838.lean
+      Check every proposed donor estimate against the same physical background path, residual direction and Hilbert norm.
+    E0619 GGH-0839 [BRREG,RESP] Spine/P06/G084_GGH_UNIFORM_RESPONSE/GGH_0839.lean
+      OPEN PROVIDER: prove existence of a finite M_a,context bounding M_sigma uniformly, or leave this estimate unresolved and seek a different floor in group 85.
+    E0620 GGH-0840 [BRREG,RESP] Spine/P06/G084_GGH_UNIFORM_RESPONSE/GGH_0840.lean
+      Record a complete noncircular derivation or an explicit open obligation; no numerical test or finite certificate window suffices.
+  G085 GGH_UNIVERSAL_GRAM_FLOOR | A_PROVIDER | donors: DUAL,PACKET,SPECTRAL,BRREG,FLOW
+    E0621 GGH-0841 [DUAL,FLOW] Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0841.lean
+      Define the actual normalized dissipation ratio eta_sigma=<r_sigma,C_{U_sigma}r_sigma>/||r_sigma||^2 for nonzero r_sigma.
+    E0622 GGH-0842 [DUAL,PACKET] Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0842.lean
+      Prove 0<eta_sigma<=1 pointwise using native invertibility, but make no claim yet about its infimum.
+    E0623 GGH-0843 [DUAL,PACKET] Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0843.lean
+      If group 84 is discharged, derive eta_sigma>=1/(1+M_a,context^2) for all nonzero residual times.
+    E0624 GGH-0844 [DUAL,PACKET] Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0844.lean
+      Alternatively construct a uniform full variational score floor directly in the native path space.
+    E0625 GGH-0845 [DUAL,PACKET] Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0845.lean
+      Alternatively prove a uniform finite tangent-packet score floor using the calibrated library receiver of group 60.
+    E0626 GGH-0846 [SPECTRAL,DUAL] Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0846.lean
+      For a spectral donor use group 69 with the same residual measure, not a separate abstract positive moment family.
+    E0627 GGH-0847 [DUAL,PACKET] Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0847.lean
+      Check that the positive constant can depend on the fixed datum and context, but not on sigma or an arbitrary truncation cutoff.
+    E0628 GGH-0848 [DUAL,PACKET] Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0848.lean
+      OPEN PROVIDER: establish a positive uniform lower bound by at least one of these routes for every required datum and native context.
+    E0629 GGH-0849 [DUAL,PACKET] Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0849.lean
+      Apply the conditional convergence receiver of group 80 only to contexts for which the provider has actually been discharged.
+    E0630 GGH-0850 [DUAL,PACKET] Spine/P06/G085_GGH_UNIVERSAL_GRAM_FLOOR/GGH_0850.lean
+      Register completion of Route A only if the universal quantifier is proved; otherwise record the precise remaining floor provider and no GGH closure.
+  G089 GGH_PRIME_OSGOOD_CONDITION | B_PROVIDER | donors: RADIAL,AB,ACTION,JUNCTION
+    E0631 GGH-0881 [RADIAL,AB] Spine/P06/G089_GGH_PRIME_OSGOOD_CONDITION/GGH_0881.lean
+      Define the oriented flux D_T(a)=[-Dq_W(a)[a]]_+/phi(q_W(a)) on nonzero admitted data only.
+    E0632 GGH-0882 [RADIAL,AB] Spine/P06/G089_GGH_PRIME_OSGOOD_CONDITION/GGH_0882.lean
+      Specify the ambient nonzero data space and topology on which a majorant K must be defined and locally bounded.
+    E0633 GGH-0883 [AB,ACTION] Spine/P06/G089_GGH_PRIME_OSGOOD_CONDITION/GGH_0883.lean
+      Use the exact signed derivative formula to express the numerator through W, the nonlinear interaction and inverse response.
+    E0634 GGH-0884 [RADIAL,AB] Spine/P06/G089_GGH_PRIME_OSGOOD_CONDITION/GGH_0884.lean
+      Identify independent datum-side quantities available along a radial segment before any unknown endpoint.
+    E0635 GGH-0885 [RADIAL,AB] Spine/P06/G089_GGH_PRIME_OSGOOD_CONDITION/GGH_0885.lean
+      Investigate prime-fibre, tower, GP or other donor bounds only after proving their native identification with this exact signed flux.
+    E0636 GGH-0886 [RADIAL,AB] Spine/P06/G089_GGH_PRIME_OSGOOD_CONDITION/GGH_0886.lean
+      Check whether each candidate estimate remains locally bounded at every potential nonadmitted endpoint of the ambient segment.
+    E0637 GGH-0887 [ACTION,RADIAL] Spine/P06/G089_GGH_PRIME_OSGOOD_CONDITION/GGH_0887.lean
+      Reject bounds depending on the graph norm at the unknown missing solution or otherwise assuming the conclusion.
+    E0638 GGH-0888 [RADIAL,AB] Spine/P06/G089_GGH_PRIME_OSGOOD_CONDITION/GGH_0888.lean
+      OPEN PROVIDER AB63: prove D_T(a)<=K(a) for every nonzero admitted a with an independently finite locally bounded ambient K.
+    E0639 GGH-0889 [RADIAL,AB] Spine/P06/G089_GGH_PRIME_OSGOOD_CONDITION/GGH_0889.lean
+      Alternative AB63-path: prove integrability of the oriented flux through each first finite radial endpoint with an independent path-specific bound.
+    E0640 GGH-0890 [RADIAL,AB] Spine/P06/G089_GGH_PRIME_OSGOOD_CONDITION/GGH_0890.lean
+      Register exactly which sufficient version, if any, is proved and its full domain coverage; retain OPEN when neither is discharged.
+
+P07 — Independent representation, Lie and measure geometry (90)
+  G037 GGH_READOUT_QUOTIENT | SUPPORT_GEOMETRY | donors: READ,REP
+    E0641 GGH-0361 [READ,REP] Spine/P07/G037_GGH_READOUT_QUOTIENT/GGH_0361.lean
+      Define the actual witness family and its initial-readout map.
+    E0642 GGH-0362 [READ,REP] Spine/P07/G037_GGH_READOUT_QUOTIENT/GGH_0362.lean
+      Restrict to witness representatives with the prescribed smooth readout when using S.
+    E0643 GGH-0363 [READ,REP] Spine/P07/G037_GGH_READOUT_QUOTIENT/GGH_0363.lean
+      Define the equivalence relation by equality of the exact native readout.
+    E0644 GGH-0364 [READ,REP] Spine/P07/G037_GGH_READOUT_QUOTIENT/GGH_0364.lean
+      Prove reflexivity, symmetry and transitivity of that relation.
+    E0645 GGH-0365 [READ,REP] Spine/P07/G037_GGH_READOUT_QUOTIENT/GGH_0365.lean
+      Construct the quotient type or set of witness equivalence classes.
+    E0646 GGH-0366 [READ,REP] Spine/P07/G037_GGH_READOUT_QUOTIENT/GGH_0366.lean
+      Show the readout is constant on equivalence classes.
+    E0647 GGH-0367 [READ,REP] Spine/P07/G037_GGH_READOUT_QUOTIENT/GGH_0367.lean
+      Descend the readout to a well-defined map from the quotient into D_T.
+    E0648 GGH-0368 [REP,READ] Spine/P07/G037_GGH_READOUT_QUOTIENT/GGH_0368.lean
+      Distinguish raw representative multiplicity from uniqueness of the physical velocity.
+    E0649 GGH-0369 [READ,REP] Spine/P07/G037_GGH_READOUT_QUOTIENT/GGH_0369.lean
+      Check that every quotient element still carries a sound ordinary trajectory witness.
+    E0650 GGH-0370 [READ,REP] Spine/P07/G037_GGH_READOUT_QUOTIENT/GGH_0370.lean
+      Record the exact quotient/readout definition without assuming universal smooth admission.
+  G038 GGH_READOUT_INJECTIVE | SUPPORT_GEOMETRY | donors: READ,REP,RETRACT
+    E0651 GGH-0371 [READ,REP] Spine/P07/G038_GGH_READOUT_INJECTIVE/GGH_0371.lean
+      Take two quotient classes with equal descended readout.
+    E0652 GGH-0372 [REP,READ] Spine/P07/G038_GGH_READOUT_INJECTIVE/GGH_0372.lean
+      Choose representatives solely for the proof of equality of their classes.
+    E0653 GGH-0373 [READ,REP] Spine/P07/G038_GGH_READOUT_INJECTIVE/GGH_0373.lean
+      Identify equal readout with the defining equivalence relation.
+    E0654 GGH-0374 [READ,REP] Spine/P07/G038_GGH_READOUT_INJECTIVE/GGH_0374.lean
+      Conclude quotient equality without imposing injectivity of the raw witness map.
+    E0655 GGH-0375 [READ,REP] Spine/P07/G038_GGH_READOUT_INJECTIVE/GGH_0375.lean
+      Use native uniqueness to identify the physical velocities associated with equal readout.
+    E0656 GGH-0376 [READ,REP] Spine/P07/G038_GGH_READOUT_INJECTIVE/GGH_0376.lean
+      Check that this implication does not identify distinct certificate encodings before quotienting.
+    E0657 GGH-0377 [READ,REP] Spine/P07/G038_GGH_READOUT_INJECTIVE/GGH_0377.lean
+      Prove exact readout fidelity for any admitted datum represented by its class.
+    E0658 GGH-0378 [READ,REP] Spine/P07/G038_GGH_READOUT_INJECTIVE/GGH_0378.lean
+      Define the inverse readout on the image using the existence and uniqueness of a class.
+    E0659 GGH-0379 [READ,REP] Spine/P07/G038_GGH_READOUT_INJECTIVE/GGH_0379.lean
+      Verify compatibility of the inverse with restriction on overlapping admissible horizons.
+    E0660 GGH-0380 [READ,REP] Spine/P07/G038_GGH_READOUT_INJECTIVE/GGH_0380.lean
+      Export admitted-domain readout injectivity as a separate structural theorem.
+  G039 GGH_REPRESENTATION_SURJECTIVE | SUPPORT_GEOMETRY | donors: REP,READ,RETRACT
+    E0661 GGH-0381 [REP,READ] Spine/P07/G039_GGH_REPRESENTATION_SURJECTIVE/GGH_0381.lean
+      For each admitted smooth datum, construct a representative from its native regular trajectory.
+    E0662 GGH-0382 [REP,READ] Spine/P07/G039_GGH_REPRESENTATION_SURJECTIVE/GGH_0382.lean
+      Show its readout equals that same datum rather than a nearby datum.
+    E0663 GGH-0383 [REP,READ] Spine/P07/G039_GGH_REPRESENTATION_SURJECTIVE/GGH_0383.lean
+      Prove surjectivity of the quotient readout onto D_T^smooth.
+    E0664 GGH-0384 [RETRACT,REP] Spine/P07/G039_GGH_REPRESENTATION_SURJECTIVE/GGH_0384.lean
+      Choose a regular zero witness as the fallback seed for a total set-level retraction.
+    E0665 GGH-0385 [RETRACT,REP] Spine/P07/G039_GGH_REPRESENTATION_SURJECTIVE/GGH_0385.lean
+      Define P_T:S->D_T^smooth to fix admitted points and send other points to the fallback.
+    E0666 GGH-0386 [RETRACT,REP] Spine/P07/G039_GGH_REPRESENTATION_SURJECTIVE/GGH_0386.lean
+      Prove P_T is a retraction and is onto its actual admitted image.
+    E0667 GGH-0387 [REP,READ] Spine/P07/G039_GGH_REPRESENTATION_SURJECTIVE/GGH_0387.lean
+      Compose the inverse quotient readout with P_T to obtain a total map from S onto Qrep_T.
+    E0668 GGH-0388 [REP,READ] Spine/P07/G039_GGH_REPRESENTATION_SURJECTIVE/GGH_0388.lean
+      Check that the composite readout is P_T, not the identity on S.
+    E0669 GGH-0389 [REP,READ] Spine/P07/G039_GGH_REPRESENTATION_SURJECTIVE/GGH_0389.lean
+      Prove exact-data fidelity of the total map iff the original datum is admitted.
+    E0670 GGH-0390 [RETRACT,REP] Spine/P07/G039_GGH_REPRESENTATION_SURJECTIVE/GGH_0390.lean
+      Record that continuity of this total fallback map is not supplied by its set-level definition.
+  G040 GGH_REPRESENTATION_IDENTITY | SUPPORT_GEOMETRY | donors: REP,READ,GEOM
+    E0671 GGH-0391 [REP,READ] Spine/P07/G040_GGH_REPRESENTATION_IDENTITY/GGH_0391.lean
+      Assemble the quotient/readout bijection Qrep_T equiv D_T^smooth.
+    E0672 GGH-0392 [REP,READ] Spine/P07/G040_GGH_REPRESENTATION_IDENTITY/GGH_0392.lean
+      Prove the two inverse compositions on their actual domains.
+    E0673 GGH-0393 [REP,READ] Spine/P07/G040_GGH_REPRESENTATION_IDENTITY/GGH_0393.lean
+      Identify the representation image with the already-regular smooth domain.
+    E0674 GGH-0394 [REP,READ] Spine/P07/G040_GGH_REPRESENTATION_IDENTITY/GGH_0394.lean
+      Relate the quotient bijection to the unique physical solution map without conflating codomains.
+    E0675 GGH-0395 [REP,READ] Spine/P07/G040_GGH_REPRESENTATION_IDENTITY/GGH_0395.lean
+      Derive the retraction identity pi_bar o Gamma_T=P_T.
+    E0676 GGH-0396 [READ,REP] Spine/P07/G040_GGH_REPRESENTATION_IDENTITY/GGH_0396.lean
+      Show the total map is injective exactly when every datum is admitted, under the stated fallback construction.
+    E0677 GGH-0397 [REP,READ] Spine/P07/G040_GGH_REPRESENTATION_IDENTITY/GGH_0397.lean
+      Verify restriction maps preserve the represented readout for compatible horizons.
+    E0678 GGH-0398 [REP,READ] Spine/P07/G040_GGH_REPRESENTATION_IDENTITY/GGH_0398.lean
+      Establish the same abstract representation theorem for any calibrated admitted data class.
+    E0679 GGH-0399 [REP,READ] Spine/P07/G040_GGH_REPRESENTATION_IDENTITY/GGH_0399.lean
+      Record the explicit distinction between nonlinear solution manifold and ambient Hilbert vector space.
+    E0680 GGH-0400 [REP,READ] Spine/P07/G040_GGH_REPRESENTATION_IDENTITY/GGH_0400.lean
+      Close the representation milestone only for the admitted domain; retain universal admission as a separate open target.
+  G043 GGH_TANGENT_METRIC | SUPPORT_GEOMETRY | donors: STOKES,GEOM,AB
+    E0681 GGH-0421 [GEOM,STOKES] Spine/P07/G043_GGH_TANGENT_METRIC/GGH_0421.lean
+      Define the tangent injection J_a=R_{u_a}E_T from the native data Hilbert space.
+    E0682 GGH-0422 [STOKES,GEOM] Spine/P07/G043_GGH_TANGENT_METRIC/GGH_0422.lean
+      Prove J_a is bounded and linear.
+    E0683 GGH-0423 [STOKES,GEOM] Spine/P07/G043_GGH_TANGENT_METRIC/GGH_0423.lean
+      Use tr J_a=I to derive a lower norm bound for J_a.
+    E0684 GGH-0424 [STOKES,GEOM] Spine/P07/G043_GGH_TANGENT_METRIC/GGH_0424.lean
+      Prove its range is closed in the graph Hilbert space.
+    E0685 GGH-0425 [STOKES,GEOM] Spine/P07/G043_GGH_TANGENT_METRIC/GGH_0425.lean
+      Equip the range with the inherited graph inner product.
+    E0686 GGH-0426 [GEOM,STOKES] Spine/P07/G043_GGH_TANGENT_METRIC/GGH_0426.lean
+      Pull back this inner product to the datum tangent Hilbert space.
+    E0687 GGH-0427 [STOKES,GEOM] Spine/P07/G043_GGH_TANGENT_METRIC/GGH_0427.lean
+      Establish positive definiteness and equivalence to the data norm.
+    E0688 GGH-0428 [STOKES,GEOM] Spine/P07/G043_GGH_TANGENT_METRIC/GGH_0428.lean
+      Check local variation of the transported metric from the response continuity.
+    E0689 GGH-0429 [GEOM,STOKES] Spine/P07/G043_GGH_TANGENT_METRIC/GGH_0429.lean
+      Identify the tangent space to the admitted solution chart with the range of J_a.
+    E0690 GGH-0430 [GEOM,STOKES] Spine/P07/G043_GGH_TANGENT_METRIC/GGH_0430.lean
+      Export the tangent metric without asserting that the entire admitted solution manifold is linear.
+  G044 GGH_LIE_TRANSPORT | SUPPORT_GEOMETRY | donors: GEOM,BRIDGES,AB
+    E0691 GGH-0431 [GEOM,BRIDGES] Spine/P07/G044_GGH_LIE_TRANSPORT/GGH_0431.lean
+      Define the smooth solenoidal vector-field core with its specified Frechet topology.
+    E0692 GGH-0432 [GEOM,BRIDGES] Spine/P07/G044_GGH_LIE_TRANSPORT/GGH_0432.lean
+      Verify the classical vector-field bracket remains divergence-free.
+    E0693 GGH-0433 [GEOM,BRIDGES] Spine/P07/G044_GGH_LIE_TRANSPORT/GGH_0433.lean
+      Verify periodic zero-mean preservation by integration by parts.
+    E0694 GGH-0434 [GEOM,BRIDGES] Spine/P07/G044_GGH_LIE_TRANSPORT/GGH_0434.lean
+      For Euclidean data, establish closure in the chosen smooth finite-energy or Schwartz core before using it.
+    E0695 GGH-0435 [BRIDGES,GEOM] Spine/P07/G044_GGH_LIE_TRANSPORT/GGH_0435.lean
+      Prove antisymmetry of the native smooth bracket.
+    E0696 GGH-0436 [GEOM,BRIDGES] Spine/P07/G044_GGH_LIE_TRANSPORT/GGH_0436.lean
+      Prove the Jacobi identity by the derivation or commutator representation.
+    E0697 GGH-0437 [AB,GEOM] Spine/P07/G044_GGH_LIE_TRANSPORT/GGH_0437.lean
+      Prove bracket continuity in the actual smooth topology, accounting for derivative loss.
+    E0698 GGH-0438 [GEOM,BRIDGES] Spine/P07/G044_GGH_LIE_TRANSPORT/GGH_0438.lean
+      Transport the bracket by J_a on its smooth tangent range.
+    E0699 GGH-0439 [GEOM,BRIDGES] Spine/P07/G044_GGH_LIE_TRANSPORT/GGH_0439.lean
+      Verify antisymmetry, Jacobi and the adjoint representation under this transport.
+    E0700 GGH-0440 [GEOM,BRIDGES] Spine/P07/G044_GGH_LIE_TRANSPORT/GGH_0440.lean
+      Register the Lie algebra only on the justified smooth tangent space, not on all Hilbert directions.
+  G045 GGH_TANGENT_DENSITY | SUPPORT_GEOMETRY | donors: REP,GEOM,AB
+    E0701 GGH-0441 [REP,GEOM] Spine/P07/G045_GGH_TANGENT_DENSITY/GGH_0441.lean
+      Identify the chosen smooth data subspace dense in the native datum Hilbert space.
+    E0702 GGH-0442 [REP,GEOM] Spine/P07/G045_GGH_TANGENT_DENSITY/GGH_0442.lean
+      For an arbitrary datum direction h, construct smooth approximants h_n.
+    E0703 GGH-0443 [REP,GEOM] Spine/P07/G045_GGH_TANGENT_DENSITY/GGH_0443.lean
+      Use continuity of J_a to show J_a h_n converges in graph norm to J_a h.
+    E0704 GGH-0444 [GEOM,REP] Spine/P07/G045_GGH_TANGENT_DENSITY/GGH_0444.lean
+      Prove the closed tangent range contains all such limits.
+    E0705 GGH-0445 [REP,GEOM] Spine/P07/G045_GGH_TANGENT_DENSITY/GGH_0445.lean
+      Establish equality of the closure of J_a(S) and J_a(H^s_sigma).
+    E0706 GGH-0446 [REP,GEOM] Spine/P07/G045_GGH_TANGENT_DENSITY/GGH_0446.lean
+      Check the corresponding density statement for the critical tangent range when calibrated.
+    E0707 GGH-0447 [GEOM,REP] Spine/P07/G045_GGH_TANGENT_DENSITY/GGH_0447.lean
+      Verify trace convergence of the smooth tangent approximants.
+    E0708 GGH-0448 [REP,GEOM] Spine/P07/G045_GGH_TANGENT_DENSITY/GGH_0448.lean
+      Distinguish this tangent density from density of exact nonlinear graph hits in the full ambient space.
+    E0709 GGH-0449 [REP,GEOM] Spine/P07/G045_GGH_TANGENT_DENSITY/GGH_0449.lean
+      State what the density theorem does and does not imply about extension of the Lie bracket.
+    E0710 GGH-0450 [REP,GEOM] Spine/P07/G045_GGH_TANGENT_DENSITY/GGH_0450.lean
+      Export the tangent Hilbert density identity for the native admitted chart.
+  G046 GGH_RELATIVE_DENSITY | SUPPORT_GEOMETRY | donors: GEOM,REP,FRONTIER
+    E0711 GGH-0451 [GEOM,REP] Spine/P07/G046_GGH_RELATIVE_DENSITY/GGH_0451.lean
+      Prove density of smooth reference paths in the full ambient graph Hilbert space.
+    E0712 GGH-0452 [GEOM,REP] Spine/P07/G046_GGH_RELATIVE_DENSITY/GGH_0452.lean
+      Prove density of smooth heat lifts only inside the closed heat-image subspace.
+    E0713 GGH-0453 [GEOM,REP] Spine/P07/G046_GGH_RELATIVE_DENSITY/GGH_0453.lean
+      Fix an arbitrary point of the open native admitted domain.
+    E0714 GGH-0454 [GEOM,REP] Spine/P07/G046_GGH_RELATIVE_DENSITY/GGH_0454.lean
+      Approximate its datum by smooth data in the correct Hilbert topology.
+    E0715 GGH-0455 [GEOM,REP] Spine/P07/G046_GGH_RELATIVE_DENSITY/GGH_0455.lean
+      Use openness to show sufficiently late approximants are also admitted.
+    E0716 GGH-0456 [GEOM,REP] Spine/P07/G046_GGH_RELATIVE_DENSITY/GGH_0456.lean
+      Use local chart continuity to obtain convergence of their exact physical trajectories.
+    E0717 GGH-0457 [GEOM,REP] Spine/P07/G046_GGH_RELATIVE_DENSITY/GGH_0457.lean
+      Identify the closure of smooth admitted data relative to the admitted Hilbert domain.
+    E0718 GGH-0458 [GEOM,REP] Spine/P07/G046_GGH_RELATIVE_DENSITY/GGH_0458.lean
+      Identify the corresponding relative density of smooth solution trajectories in its chart image.
+    E0719 GGH-0459 [GEOM,REP] Spine/P07/G046_GGH_RELATIVE_DENSITY/GGH_0459.lean
+      Check the smooth topology of any stronger claimed relative statement independently.
+    E0720 GGH-0460 [GEOM,REP] Spine/P07/G046_GGH_RELATIVE_DENSITY/GGH_0460.lean
+      Reject the inference that admitted data are dense in the entire ambient space merely from these relative identities.
+  G049 GGH_NULL_FRONTIER | SUPPORT_GEOMETRY | donors: GEOM,BRIDGES
+    E0721 GGH-0481 [BRIDGES,GEOM] Spine/P07/G049_GGH_NULL_FRONTIER/GGH_0481.lean
+      Fix an arbitrary positive-dimensional finite-dimensional linear section V of the native data space.
+    E0722 GGH-0482 [BRIDGES,GEOM] Spine/P07/G049_GGH_NULL_FRONTIER/GGH_0482.lean
+      Identify V with Euclidean space by a calibrated orthonormal coordinate map.
+    E0723 GGH-0483 [GEOM,BRIDGES] Spine/P07/G049_GGH_NULL_FRONTIER/GGH_0483.lean
+      Cover its nonzero points by signed radial coordinate charts.
+    E0724 GGH-0484 [BRIDGES,GEOM] Spine/P07/G049_GGH_NULL_FRONTIER/GGH_0484.lean
+      Show the accessible endpoint relation pulls back to a Borel subset of each chart domain.
+    E0725 GGH-0485 [GEOM,BRIDGES] Spine/P07/G049_GGH_NULL_FRONTIER/GGH_0485.lean
+      For each fixed angular coordinate, use countability to prove one-dimensional radial nullity.
+    E0726 GGH-0486 [GEOM,BRIDGES] Spine/P07/G049_GGH_NULL_FRONTIER/GGH_0486.lean
+      Apply product-measure Fubini to obtain nullity of the coordinate relation.
+    E0727 GGH-0487 [GEOM,BRIDGES] Spine/P07/G049_GGH_NULL_FRONTIER/GGH_0487.lean
+      Restrict the chart maps to countably many bounded boxes on which they are Lipschitz.
+    E0728 GGH-0488 [GEOM,BRIDGES] Spine/P07/G049_GGH_NULL_FRONTIER/GGH_0488.lean
+      Transport the null relation back through those charts using the appropriate same-dimension measure result.
+    E0729 GGH-0489 [GEOM,BRIDGES] Spine/P07/G049_GGH_NULL_FRONTIER/GGH_0489.lean
+      Handle the origin and dimension-one case explicitly.
+    E0730 GGH-0490 [GEOM,BRIDGES] Spine/P07/G049_GGH_NULL_FRONTIER/GGH_0490.lean
+      Conclude finite-section Lebesgue nullity of F_acc; make no claim of ambient infinite-dimensional Gaussian nullity.
+
+P08 — Optional finite Gram and spectral donors (170)
+  G051 GGH_TANGENT_LIBRARY | SUPPORT_SPECTRAL | donors: TANGENT,PACKET,REP
+    E0731 GGH-0501 [TANGENT,PACKET] Spine/P08/G051_GGH_TANGENT_LIBRARY/GGH_0501.lean
+      Prove separability of the native trajectory Hilbert space from its Stokes coordinates.
+    E0732 GGH-0502 [TANGENT,PACKET] Spine/P08/G051_GGH_TANGENT_LIBRARY/GGH_0502.lean
+      Choose a countable dense sequence of real solenoidal smooth coordinate paths.
+    E0733 GGH-0503 [TANGENT,PACKET] Spine/P08/G051_GGH_TANGENT_LIBRARY/GGH_0503.lean
+      Remove redundant vectors and construct orthonormal directions by Gram-Schmidt.
+    E0734 GGH-0504 [TANGENT,PACKET] Spine/P08/G051_GGH_TANGENT_LIBRARY/GGH_0504.lean
+      Justify completion if the Hilbert space is infinite-dimensional and the dense list is not independent.
+    E0735 GGH-0505 [TANGENT,PACKET] Spine/P08/G051_GGH_TANGENT_LIBRARY/GGH_0505.lean
+      Define each finite library by a finite sequence of actual trajectory vectors.
+    E0736 GGH-0506 [TANGENT,PACKET] Spine/P08/G051_GGH_TANGENT_LIBRARY/GGH_0506.lean
+      Prove orthonormality in the exact graph Hilbert inner product.
+    E0737 GGH-0507 [TANGENT,PACKET] Spine/P08/G051_GGH_TANGENT_LIBRARY/GGH_0507.lean
+      Define the isometric inclusion i_m from its finite coefficient space.
+    E0738 GGH-0508 [TANGENT,PACKET] Spine/P08/G051_GGH_TANGENT_LIBRARY/GGH_0508.lean
+      Define the adjoint coefficient extraction i_m^* using the native inner product.
+    E0739 GGH-0509 [TANGENT,PACKET] Spine/P08/G051_GGH_TANGENT_LIBRARY/GGH_0509.lean
+      Construct the finite-rank orthogonal projector P_m=i_m i_m^*.
+    E0740 GGH-0510 [TANGENT,PACKET] Spine/P08/G051_GGH_TANGENT_LIBRARY/GGH_0510.lean
+      Register the library type and its exact path-space realization for finite certificates.
+  G052 GGH_SPATIAL_BANDS | SUPPORT_SPECTRAL | donors: SECTOR,PERSECTOR,EUSECTOR,TANGENT
+    E0741 GGH-0511 [SECTOR,PERSECTOR] Spine/P08/G052_GGH_SPATIAL_BANDS/GGH_0511.lean
+      Choose a disjoint measurable spatial-frequency band partition with explicit low-mode handling.
+    E0742 GGH-0512 [SECTOR,PERSECTOR] Spine/P08/G052_GGH_SPATIAL_BANDS/GGH_0512.lean
+      If prime-labelled bands are used, define the label assignment without assuming number-theoretic cancellation.
+    E0743 GGH-0513 [TANGENT,SECTOR] Spine/P08/G052_GGH_SPATIAL_BANDS/GGH_0513.lean
+      Prove the band projections preserve the solenoidal real restrictions.
+    E0744 GGH-0514 [SECTOR,PERSECTOR] Spine/P08/G052_GGH_SPATIAL_BANDS/GGH_0514.lean
+      Prove orthogonality of disjoint bands in the calibrated spatial Hilbert norms.
+    E0745 GGH-0515 [TANGENT,SECTOR] Spine/P08/G052_GGH_SPATIAL_BANDS/GGH_0515.lean
+      Establish the periodic finite-mode truncation estimate.
+    E0746 GGH-0516 [TANGENT,SECTOR] Spine/P08/G052_GGH_SPATIAL_BANDS/GGH_0516.lean
+      For the Euclidean domain, prove band projection need not be finite rank and select finite wave-packet subspaces instead.
+    E0747 GGH-0517 [SECTOR,PERSECTOR] Spine/P08/G052_GGH_SPATIAL_BANDS/GGH_0517.lean
+      Construct smooth dense approximants inside the permitted spatial frequency subspaces.
+    E0748 GGH-0518 [SECTOR,PERSECTOR] Spine/P08/G052_GGH_SPATIAL_BANDS/GGH_0518.lean
+      Calibrate band restriction to the Stokes-coordinate graph norm.
+    E0749 GGH-0519 [SECTOR,PERSECTOR] Spine/P08/G052_GGH_SPATIAL_BANDS/GGH_0519.lean
+      Identify the possible cross-band convection interactions using the actual Fourier convolution.
+    E0750 GGH-0520 [SECTOR,PERSECTOR] Spine/P08/G052_GGH_SPATIAL_BANDS/GGH_0520.lean
+      Register spatial band decomposition as coordinate organization, not a proof of coercivity.
+  G053 GGH_TEMPORAL_BANDS | SUPPORT_SPECTRAL | donors: TANGENT,REP,BRREG
+    E0751 GGH-0521 [TANGENT,REP] Spine/P08/G053_GGH_TEMPORAL_BANDS/GGH_0521.lean
+      Choose a countable complete temporal basis in each forcing-coordinate Bochner realization.
+    E0752 GGH-0522 [REP,TANGENT] Spine/P08/G053_GGH_TEMPORAL_BANDS/GGH_0522.lean
+      Represent pure initial coordinates separately from time-forcing coordinates.
+    E0753 GGH-0523 [TANGENT,REP] Spine/P08/G053_GGH_TEMPORAL_BANDS/GGH_0523.lean
+      Construct finite tensor-product subspaces using both temporal and spatial truncation.
+    E0754 GGH-0524 [TANGENT,REP] Spine/P08/G053_GGH_TEMPORAL_BANDS/GGH_0524.lean
+      Handle real symmetry in the tensor-coordinate basis explicitly.
+    E0755 GGH-0525 [TANGENT,REP] Spine/P08/G053_GGH_TEMPORAL_BANDS/GGH_0525.lean
+      Map the finite coordinate subspaces into native paths via S_T^{-1}.
+    E0756 GGH-0526 [TANGENT,REP] Spine/P08/G053_GGH_TEMPORAL_BANDS/GGH_0526.lean
+      Verify they are genuinely finite-dimensional in the full trajectory Hilbert norm.
+    E0757 GGH-0527 [TANGENT,REP] Spine/P08/G053_GGH_TEMPORAL_BANDS/GGH_0527.lean
+      Orthogonalize in that norm if the original basis is not already isometric.
+    E0758 GGH-0528 [TANGENT,REP] Spine/P08/G053_GGH_TEMPORAL_BANDS/GGH_0528.lean
+      Prove the finite projectors are compatible with the intended nested ordering.
+    E0759 GGH-0529 [TANGENT,REP] Spine/P08/G053_GGH_TEMPORAL_BANDS/GGH_0529.lean
+      Check initial trace and weak derivative of each finite library vector using the Stokes inverse.
+    E0760 GGH-0530 [TANGENT,REP] Spine/P08/G053_GGH_TEMPORAL_BANDS/GGH_0530.lean
+      Export space-time finite-rank tangent libraries instead of spatial-only infinite-rank bands.
+  G054 GGH_LIBRARY_EXHAUSTION | SUPPORT_SPECTRAL | donors: TANGENT,PACKET,REP
+    E0761 GGH-0531 [TANGENT,PACKET] Spine/P08/G054_GGH_LIBRARY_EXHAUSTION/GGH_0531.lean
+      Define a nested sequence of finite space-time subspaces with dense union.
+    E0762 GGH-0532 [TANGENT,PACKET] Spine/P08/G054_GGH_LIBRARY_EXHAUSTION/GGH_0532.lean
+      Prove P_m is an orthogonal projector for every m.
+    E0763 GGH-0533 [TANGENT,PACKET] Spine/P08/G054_GGH_LIBRARY_EXHAUSTION/GGH_0533.lean
+      Show P_m P_n=P_m for m<=n under the nested construction.
+    E0764 GGH-0534 [TANGENT,PACKET] Spine/P08/G054_GGH_LIBRARY_EXHAUSTION/GGH_0534.lean
+      Derive the best-approximation property of P_m in graph norm.
+    E0765 GGH-0535 [TANGENT,PACKET] Spine/P08/G054_GGH_LIBRARY_EXHAUSTION/GGH_0535.lean
+      Use the dense union to prove ||P_m h-h|| tends to zero for every native h.
+    E0766 GGH-0536 [TANGENT,PACKET] Spine/P08/G054_GGH_LIBRARY_EXHAUSTION/GGH_0536.lean
+      Prove uniform boundedness of the projections by one.
+    E0767 GGH-0537 [TANGENT,PACKET] Spine/P08/G054_GGH_LIBRARY_EXHAUSTION/GGH_0537.lean
+      Establish monotonicity of the projected squared norms.
+    E0768 GGH-0538 [TANGENT,PACKET] Spine/P08/G054_GGH_LIBRARY_EXHAUSTION/GGH_0538.lean
+      Check the finite-dimensional special case terminates at the identity.
+    E0769 GGH-0539 [TANGENT,PACKET] Spine/P08/G054_GGH_LIBRARY_EXHAUSTION/GGH_0539.lean
+      State pointwise strong exhaustion separately from uniform approximation over unbounded sets.
+    E0770 GGH-0540 [TANGENT,PACKET] Spine/P08/G054_GGH_LIBRARY_EXHAUSTION/GGH_0540.lean
+      Export the approximation theorem needed to turn a full optimizer into a finite certificate.
+  G055 GGH_TANGENT_GRAM | SUPPORT_SPECTRAL | donors: TANGENT,DUAL,BRREG
+    E0771 GGH-0541 [TANGENT,DUAL] Spine/P08/G055_GGH_TANGENT_GRAM/GGH_0541.lean
+      Fix a supplied native path u and derivative L_u.
+    E0772 GGH-0542 [TANGENT,DUAL] Spine/P08/G055_GGH_TANGENT_GRAM/GGH_0542.lean
+      Define the finite response map Xi_m=L_u i_m from coefficient space to target space.
+    E0773 GGH-0543 [DUAL,TANGENT] Spine/P08/G055_GGH_TANGENT_GRAM/GGH_0543.lean
+      Construct the Hilbert adjoints of i_m and Xi_m in the calibrated norms.
+    E0774 GGH-0544 [DUAL,TANGENT] Spine/P08/G055_GGH_TANGENT_GRAM/GGH_0544.lean
+      Define the coefficient Gram matrix C_m=Xi_m^* Xi_m.
+    E0775 GGH-0545 [DUAL,TANGENT] Spine/P08/G055_GGH_TANGENT_GRAM/GGH_0545.lean
+      Define the projected target Gram G_{u,m}=Xi_m Xi_m^*.
+    E0776 GGH-0546 [TANGENT,DUAL] Spine/P08/G055_GGH_TANGENT_GRAM/GGH_0546.lean
+      Prove G_{u,m}=L_u P_m L_u^*.
+    E0777 GGH-0547 [TANGENT,DUAL] Spine/P08/G055_GGH_TANGENT_GRAM/GGH_0547.lean
+      Prove C_m and G_{u,m} are self-adjoint and positive semidefinite.
+    E0778 GGH-0548 [TANGENT,DUAL] Spine/P08/G055_GGH_TANGENT_GRAM/GGH_0548.lean
+      Identify their nonzero eigenvalues with multiplicity through singular vectors.
+    E0779 GGH-0549 [TANGENT,DUAL] Spine/P08/G055_GGH_TANGENT_GRAM/GGH_0549.lean
+      Verify the coefficient vector b_m=Xi_m^*r is the native residual readout.
+    E0780 GGH-0550 [TANGENT,DUAL] Spine/P08/G055_GGH_TANGENT_GRAM/GGH_0550.lean
+      Register the finite Gram data without any claim of uniform strictly positive spectrum.
+  G056 GGH_GRAM_MONOTONICITY | SUPPORT_SPECTRAL | donors: DUAL,TANGENT,PACKET
+    E0781 GGH-0551 [DUAL,TANGENT] Spine/P08/G056_GGH_GRAM_MONOTONICITY/GGH_0551.lean
+      Define G_u=L_u L_u^* on the full calibrated target space.
+    E0782 GGH-0552 [DUAL,TANGENT] Spine/P08/G056_GGH_GRAM_MONOTONICITY/GGH_0552.lean
+      Prove positivity from the squared adjoint norm identity.
+    E0783 GGH-0553 [DUAL,TANGENT] Spine/P08/G056_GGH_GRAM_MONOTONICITY/GGH_0553.lean
+      Express G_u-G_{u,m}=L_u(I-P_m)L_u^*.
+    E0784 GGH-0554 [TANGENT,DUAL] Spine/P08/G056_GGH_GRAM_MONOTONICITY/GGH_0554.lean
+      Prove this difference is positive semidefinite.
+    E0785 GGH-0555 [TANGENT,PACKET] Spine/P08/G056_GGH_GRAM_MONOTONICITY/GGH_0555.lean
+      Prove monotonicity of G_{u,m} in the nested library index.
+    E0786 GGH-0556 [DUAL,TANGENT] Spine/P08/G056_GGH_GRAM_MONOTONICITY/GGH_0556.lean
+      Establish strong convergence G_{u,m}r->G_u r for every residual r.
+    E0787 GGH-0557 [DUAL,TANGENT] Spine/P08/G056_GGH_GRAM_MONOTONICITY/GGH_0557.lean
+      Verify the uniform operator bound ||G_{u,m}||<=||L_u||^2.
+    E0788 GGH-0558 [DUAL,PACKET] Spine/P08/G056_GGH_GRAM_MONOTONICITY/GGH_0558.lean
+      Use the positive resolvent identity to compare (I+G_{u,m})^{-1} and (I+G_u)^{-1} in operator order.
+    E0789 GGH-0559 [DUAL,TANGENT] Spine/P08/G056_GGH_GRAM_MONOTONICITY/GGH_0559.lean
+      Derive the corresponding monotonicity of G_{u,m}(I+G_{u,m})^{-1}.
+    E0790 GGH-0560 [DUAL,TANGENT] Spine/P08/G056_GGH_GRAM_MONOTONICITY/GGH_0560.lean
+      Record the convergence and order estimates as pointwise statements for each supplied u.
+  G057 GGH_SCHUR_REDUCTION | SUPPORT_SPECTRAL | donors: DUAL,TANGENT,BRREG
+    E0791 GGH-0561 [TANGENT,DUAL] Spine/P08/G057_GGH_SCHUR_REDUCTION/GGH_0561.lean
+      Define the finite least-squares residual map c->r-Xi_m c.
+    E0792 GGH-0562 [DUAL,TANGENT] Spine/P08/G057_GGH_SCHUR_REDUCTION/GGH_0562.lean
+      Expand its squared norm into the exact coefficient quadratic form.
+    E0793 GGH-0563 [DUAL,TANGENT] Spine/P08/G057_GGH_SCHUR_REDUCTION/GGH_0563.lean
+      Identify the normal equations C_m c=b_m.
+    E0794 GGH-0564 [TANGENT,DUAL] Spine/P08/G057_GGH_SCHUR_REDUCTION/GGH_0564.lean
+      Prove b_m lies in the range of C_m in the finite-dimensional setting.
+    E0795 GGH-0565 [TANGENT,DUAL] Spine/P08/G057_GGH_SCHUR_REDUCTION/GGH_0565.lean
+      Construct the minimum-norm solution using the finite pseudoinverse.
+    E0796 GGH-0566 [DUAL,TANGENT] Spine/P08/G057_GGH_SCHUR_REDUCTION/GGH_0566.lean
+      Compute the minimum residual squared norm ||r||^2-b_m^*C_m^dagger b_m.
+    E0797 GGH-0567 [DUAL,TANGENT] Spine/P08/G057_GGH_SCHUR_REDUCTION/GGH_0567.lean
+      Introduce a split of coefficient variables into retained and eliminated coordinates.
+    E0798 GGH-0568 [DUAL,TANGENT] Spine/P08/G057_GGH_SCHUR_REDUCTION/GGH_0568.lean
+      Derive the Schur-complement minimization formula under the explicit invertible-block hypothesis.
+    E0799 GGH-0569 [DUAL,TANGENT] Spine/P08/G057_GGH_SCHUR_REDUCTION/GGH_0569.lean
+      Treat singular blocks by a justified pseudoinverse or restriction to their ranges.
+    E0800 GGH-0570 [TANGENT,DUAL] Spine/P08/G057_GGH_SCHUR_REDUCTION/GGH_0570.lean
+      Register the calibrated finite residual and response-ellipsoid identities used by QFB.
+  G058 GGH_PACKET_SCORE | SUPPORT_SPECTRAL | donors: TANGENT,DUAL
+    E0801 GGH-0571 [TANGENT,DUAL] Spine/P08/G058_GGH_PACKET_SCORE/GGH_0571.lean
+      Define J_r(h)=||r||^2-||r-L_u h||^2-||h||^2 in the native norms.
+    E0802 GGH-0572 [TANGENT,DUAL] Spine/P08/G058_GGH_PACKET_SCORE/GGH_0572.lean
+      Expand the square and identify the linear term 2 Re<r,L_u h>.
+    E0803 GGH-0573 [TANGENT,DUAL] Spine/P08/G058_GGH_PACKET_SCORE/GGH_0573.lean
+      Identify the quadratic penalty ||L_u h||^2+||h||^2.
+    E0804 GGH-0574 [TANGENT,DUAL] Spine/P08/G058_GGH_PACKET_SCORE/GGH_0574.lean
+      Substitute h=i_m c and use the exact library isometry.
+    E0805 GGH-0575 [TANGENT,DUAL] Spine/P08/G058_GGH_PACKET_SCORE/GGH_0575.lean
+      Derive J_r(i_m c)=2 Re<b_m,c>-<c,(I+C_m)c>.
+    E0806 GGH-0576 [TANGENT,DUAL] Spine/P08/G058_GGH_PACKET_SCORE/GGH_0576.lean
+      Show J_r(0)=0 and J_r(h)<=||r||^2.
+    E0807 GGH-0577 [TANGENT,DUAL] Spine/P08/G058_GGH_PACKET_SCORE/GGH_0577.lean
+      Show strict concavity of the finite coefficient functional.
+    E0808 GGH-0578 [TANGENT,DUAL] Spine/P08/G058_GGH_PACKET_SCORE/GGH_0578.lean
+      Establish continuity of J_r in h and r for each bounded L_u.
+    E0809 GGH-0579 [DUAL,TANGENT] Spine/P08/G058_GGH_PACKET_SCORE/GGH_0579.lean
+      Verify the zero-residual case requires no normalization or positive spectral measure.
+    E0810 GGH-0580 [TANGENT,DUAL] Spine/P08/G058_GGH_PACKET_SCORE/GGH_0580.lean
+      Export the finite packet score in the actual native graph Hilbert metric.
+  G059 GGH_OPTIMAL_PACKET | SUPPORT_SPECTRAL | donors: DUAL,TANGENT
+    E0811 GGH-0581 [TANGENT,DUAL] Spine/P08/G059_GGH_OPTIMAL_PACKET/GGH_0581.lean
+      Prove I+C_m is positive definite with all eigenvalues at least one.
+    E0812 GGH-0582 [DUAL,TANGENT] Spine/P08/G059_GGH_OPTIMAL_PACKET/GGH_0582.lean
+      Construct its inverse and bound its operator norm by one.
+    E0813 GGH-0583 [TANGENT,DUAL] Spine/P08/G059_GGH_OPTIMAL_PACKET/GGH_0583.lean
+      Solve the finite first-order optimality equation (I+C_m)c=b_m.
+    E0814 GGH-0584 [DUAL,TANGENT] Spine/P08/G059_GGH_OPTIMAL_PACKET/GGH_0584.lean
+      Complete the coefficient square about c_m^*=(I+C_m)^{-1}b_m.
+    E0815 GGH-0585 [TANGENT,DUAL] Spine/P08/G059_GGH_OPTIMAL_PACKET/GGH_0585.lean
+      Prove this coefficient is the unique maximizer of J_r on the finite library.
+    E0816 GGH-0586 [DUAL,TANGENT] Spine/P08/G059_GGH_OPTIMAL_PACKET/GGH_0586.lean
+      Compute the maximum b_m^*(I+C_m)^{-1}b_m.
+    E0817 GGH-0587 [DUAL,TANGENT] Spine/P08/G059_GGH_OPTIMAL_PACKET/GGH_0587.lean
+      Identify it with <r,G_{u,m}(I+G_{u,m})^{-1}r> via the finite resolvent intertwining identity.
+    E0818 GGH-0588 [DUAL,TANGENT] Spine/P08/G059_GGH_OPTIMAL_PACKET/GGH_0588.lean
+      Derive the optimal correction vector i_m c_m^* in the native path space.
+    E0819 GGH-0589 [DUAL,TANGENT] Spine/P08/G059_GGH_OPTIMAL_PACKET/GGH_0589.lean
+      Compute the regularized residual and correction terms at that optimizer.
+    E0820 GGH-0590 [DUAL,TANGENT] Spine/P08/G059_GGH_OPTIMAL_PACKET/GGH_0590.lean
+      Register the exact finite variational identity, including singular unregularized Gram cases.
+  G060 GGH_PACKET_CERTIFICATE | SUPPORT_SPECTRAL | donors: DUAL,PACKET,SPECTRAL,TANGENT
+    E0821 GGH-0591 [TANGENT,DUAL] Spine/P08/G060_GGH_PACKET_CERTIFICATE/GGH_0591.lean
+      Suppose a finite correction h has J_r(h)>=eta||r||^2 with eta>0.
+    E0822 GGH-0592 [DUAL,PACKET] Spine/P08/G060_GGH_PACKET_CERTIFICATE/GGH_0592.lean
+      Compare its score with the maximum over its library from group 59.
+    E0823 GGH-0593 [TANGENT,DUAL] Spine/P08/G060_GGH_PACKET_CERTIFICATE/GGH_0593.lean
+      Apply the operator-order comparison of the finite and full positive contractions.
+    E0824 GGH-0594 [DUAL,PACKET] Spine/P08/G060_GGH_PACKET_CERTIFICATE/GGH_0594.lean
+      Deduce the full native residual coercivity inequality <r,C_u r>>=eta||r||^2.
+    E0825 GGH-0595 [DUAL,PACKET] Spine/P08/G060_GGH_PACKET_CERTIFICATE/GGH_0595.lean
+      Derive the same conclusion directly by maximizing the full Hilbert score.
+    E0826 GGH-0596 [DUAL,PACKET] Spine/P08/G060_GGH_PACKET_CERTIFICATE/GGH_0596.lean
+      Show the full maximum is attained at (I+L_u^*L_u)^{-1}L_u^*r.
+    E0827 GGH-0597 [PACKET,TANGENT] Spine/P08/G060_GGH_PACKET_CERTIFICATE/GGH_0597.lean
+      Use strong library exhaustion to approximate that full maximizer in graph norm.
+    E0828 GGH-0598 [DUAL,PACKET] Spine/P08/G060_GGH_PACKET_CERTIFICATE/GGH_0598.lean
+      Show any strictly smaller positive floor than the full normalized score is attained by a sufficiently large finite library for the given residual.
+    E0829 GGH-0599 [PACKET,TANGENT] Spine/P08/G060_GGH_PACKET_CERTIFICATE/GGH_0599.lean
+      Distinguish a cofinal library index depending on (u,r) from a uniform finite cutoff.
+    E0830 GGH-0600 [DUAL,TANGENT] Spine/P08/G060_GGH_PACKET_CERTIFICATE/GGH_0600.lean
+      Export the two-way finite-score/full-floor receiver with the necessary strict margin in the approximation direction.
+  G062 GGH_RESPONSE_GP | SUPPORT_SPECTRAL | donors: RESP,DUAL,BRREG
+    E0831 GGH-0611 [RESP,DUAL] Spine/P08/G062_GGH_RESPONSE_GP/GGH_0611.lean
+      Define the full inverse response R_u on the same normalized target space.
+    E0832 GGH-0612 [RESP,DUAL] Spine/P08/G062_GGH_RESPONSE_GP/GGH_0612.lean
+      Construct the bounded positive response Gram H_u=R_u^*R_u.
+    E0833 GGH-0613 [RESP,DUAL] Spine/P08/G062_GGH_RESPONSE_GP/GGH_0613.lean
+      Derive its quadratic form <r,H_ur>=||R_ur||^2.
+    E0834 GGH-0614 [DUAL,RESP] Spine/P08/G062_GGH_RESPONSE_GP/GGH_0614.lean
+      Establish self-adjointness and positivity in the native target inner product.
+    E0835 GGH-0615 [RESP,DUAL] Spine/P08/G062_GGH_RESPONSE_GP/GGH_0615.lean
+      Prove the upper operator bound by ||R_u||^2.
+    E0836 GGH-0616 [RESP,DUAL] Spine/P08/G062_GGH_RESPONSE_GP/GGH_0616.lean
+      Identify the minimum-norm correction problem in the invertible case.
+    E0837 GGH-0617 [RESP,DUAL] Spine/P08/G062_GGH_RESPONSE_GP/GGH_0617.lean
+      Show the exact correction for target direction r is R_ur.
+    E0838 GGH-0618 [RESP,DUAL] Spine/P08/G062_GGH_RESPONSE_GP/GGH_0618.lean
+      Relate the response-Gram form to the actual linearized path norm.
+    E0839 GGH-0619 [RESP,DUAL] Spine/P08/G062_GGH_RESPONSE_GP/GGH_0619.lean
+      Define the finite-library response analogue only with its proper range or pseudoinverse convention.
+    E0840 GGH-0620 [RESP,DUAL] Spine/P08/G062_GGH_RESPONSE_GP/GGH_0620.lean
+      Register the full response Gram separately from the finite projected Gram and its possible kernel.
+  G063 GGH_GRAM_DUALITY | SUPPORT_SPECTRAL | donors: DUAL,RESP,BRREG
+    E0841 GGH-0621 [DUAL,RESP] Spine/P08/G063_GGH_GRAM_DUALITY/GGH_0621.lean
+      Compute G_u^{-1}=(L_u^*)^{-1}L_u^{-1} when L_u is invertible.
+    E0842 GGH-0622 [DUAL,RESP] Spine/P08/G063_GGH_GRAM_DUALITY/GGH_0622.lean
+      Prove G_u^{-1}=R_u^*R_u by the adjoint inverse identity.
+    E0843 GGH-0623 [RESP,DUAL] Spine/P08/G063_GGH_GRAM_DUALITY/GGH_0623.lean
+      Verify both inverse compositions directly on the native Hilbert target.
+    E0844 GGH-0624 [RESP,DUAL] Spine/P08/G063_GGH_GRAM_DUALITY/GGH_0624.lean
+      In a separate closed-range setting, define the Moore–Penrose inverse on the orthogonal range decomposition.
+    E0845 GGH-0625 [RESP,DUAL] Spine/P08/G063_GGH_GRAM_DUALITY/GGH_0625.lean
+      Prove boundedness of that inverse under the closed-range hypothesis.
+    E0846 GGH-0626 [DUAL,RESP] Spine/P08/G063_GGH_GRAM_DUALITY/GGH_0626.lean
+      Identify the corresponding positive response Gram with the pseudoinverse of the tangent Gram.
+    E0847 GGH-0627 [RESP,DUAL] Spine/P08/G063_GGH_GRAM_DUALITY/GGH_0627.lean
+      Track the kernel projection in all identities involving a noninvertible derivative.
+    E0848 GGH-0628 [RESP,DUAL] Spine/P08/G063_GGH_GRAM_DUALITY/GGH_0628.lean
+      Establish finite-dimensional pseudoinverse duality for Xi_m without assuming full target surjectivity.
+    E0849 GGH-0629 [RESP,DUAL] Spine/P08/G063_GGH_GRAM_DUALITY/GGH_0629.lean
+      Compare full response and finite-library response only via their actual range and limit interfaces.
+    E0850 GGH-0630 [RESP,DUAL] Spine/P08/G063_GGH_GRAM_DUALITY/GGH_0630.lean
+      Register the inverse case as the direct GGH route and the closed-range case as a supporting extension.
+  G065 GGH_COMPLEMENTARY_CAYLEY | SUPPORT_SPECTRAL | donors: DUAL,BRREG
+    E0851 GGH-0641 [DUAL,BRREG] Spine/P08/G065_GGH_COMPLEMENTARY_CAYLEY/GGH_0641.lean
+      Construct the response contraction C_rsp=H_u(I+H_u)^{-1}.
+    E0852 GGH-0642 [DUAL,BRREG] Spine/P08/G065_GGH_COMPLEMENTARY_CAYLEY/GGH_0642.lean
+      Prove C_rsp=(I+G_u)^{-1} in the invertible derivative case.
+    E0853 GGH-0643 [DUAL,BRREG] Spine/P08/G065_GGH_COMPLEMENTARY_CAYLEY/GGH_0643.lean
+      Derive C_u+C_rsp=I in that case.
+    E0854 GGH-0644 [DUAL,BRREG] Spine/P08/G065_GGH_COMPLEMENTARY_CAYLEY/GGH_0644.lean
+      Derive the complementary formula with P_ker(G_u) in the bounded closed-range case.
+    E0855 GGH-0645 [DUAL,BRREG] Spine/P08/G065_GGH_COMPLEMENTARY_CAYLEY/GGH_0645.lean
+      Check the action of both contractions separately on the range and kernel.
+    E0856 GGH-0646 [DUAL,BRREG] Spine/P08/G065_GGH_COMPLEMENTARY_CAYLEY/GGH_0646.lean
+      For finite coefficient Gram data compute the unreachable residual mass using the pseudoinverse.
+    E0857 GGH-0647 [DUAL,BRREG] Spine/P08/G065_GGH_COMPLEMENTARY_CAYLEY/GGH_0647.lean
+      Compute the regularized tangent score as the second component of the finite decomposition.
+    E0858 GGH-0648 [DUAL,BRREG] Spine/P08/G065_GGH_COMPLEMENTARY_CAYLEY/GGH_0648.lean
+      Compute the remaining soft response component with its exact coefficient formula.
+    E0859 GGH-0649 [DUAL,BRREG] Spine/P08/G065_GGH_COMPLEMENTARY_CAYLEY/GGH_0649.lean
+      Prove the three components sum to the original residual squared norm.
+    E0860 GGH-0650 [DUAL,BRREG] Spine/P08/G065_GGH_COMPLEMENTARY_CAYLEY/GGH_0650.lean
+      Register complementary Cayley identities with explicit invertibility or closed-range hypotheses.
+  G066 GGH_HAUSDORFF_MOMENTS | SUPPORT_SPECTRAL | donors: SPECTRAL,DUAL,BRREG
+    E0861 GGH-0651 [DUAL,SPECTRAL] Spine/P08/G066_GGH_HAUSDORFF_MOMENTS/GGH_0651.lean
+      For nonzero r define the normalized residual state r/||r||.
+    E0862 GGH-0652 [SPECTRAL,DUAL] Spine/P08/G066_GGH_HAUSDORFF_MOMENTS/GGH_0652.lean
+      Use the spectral theorem for C_u to construct the residual probability measure on [0,1].
+    E0863 GGH-0653 [SPECTRAL,DUAL] Spine/P08/G066_GGH_HAUSDORFF_MOMENTS/GGH_0653.lean
+      Define its moments m_k=<r,C_u^k r>/||r||^2 for k>=0.
+    E0864 GGH-0654 [SPECTRAL,DUAL] Spine/P08/G066_GGH_HAUSDORFF_MOMENTS/GGH_0654.lean
+      Prove m_0=1 and 0<=m_k<=1.
+    E0865 GGH-0655 [SPECTRAL,DUAL] Spine/P08/G066_GGH_HAUSDORFF_MOMENTS/GGH_0655.lean
+      Prove complete monotonicity via the operator product C_u^k(I-C_u)^j.
+    E0866 GGH-0656 [SPECTRAL,DUAL] Spine/P08/G066_GGH_HAUSDORFF_MOMENTS/GGH_0656.lean
+      Derive the associated finite Hankel positivity identities.
+    E0867 GGH-0657 [SPECTRAL,DUAL] Spine/P08/G066_GGH_HAUSDORFF_MOMENTS/GGH_0657.lean
+      Establish log-convexity from Cauchy–Schwarz on the moment measure.
+    E0868 GGH-0658 [SPECTRAL,DUAL] Spine/P08/G066_GGH_HAUSDORFF_MOMENTS/GGH_0658.lean
+      Show finite moments determine the integrals of polynomial tests.
+    E0869 GGH-0659 [SPECTRAL,DUAL] Spine/P08/G066_GGH_HAUSDORFF_MOMENTS/GGH_0659.lean
+      State the full Hausdorff moment uniqueness theorem for the complete sequence.
+    E0870 GGH-0660 [SPECTRAL,DUAL] Spine/P08/G066_GGH_HAUSDORFF_MOMENTS/GGH_0660.lean
+      Handle r=0 separately without constructing a normalized probability measure.
+  G067 GGH_HVR | SUPPORT_SPECTRAL | donors: HVR,SPECTRAL,BRREG
+    E0871 GGH-0661 [SPECTRAL,HVR] Spine/P08/G067_GGH_HVR/GGH_0661.lean
+      Define the moment generating resolvent H(z)=integral (1-zq)^{-1} dmu(q).
+    E0872 GGH-0662 [HVR,SPECTRAL] Spine/P08/G067_GGH_HVR/GGH_0662.lean
+      Establish absolute convergence for |z|<1.
+    E0873 GGH-0663 [HVR,SPECTRAL] Spine/P08/G067_GGH_HVR/GGH_0663.lean
+      Expand into its convergent power series with coefficients m_k.
+    E0874 GGH-0664 [HVR,SPECTRAL] Spine/P08/G067_GGH_HVR/GGH_0664.lean
+      Prove the exact equality with the operator residual resolvent form.
+    E0875 GGH-0665 [HVR,SPECTRAL] Spine/P08/G067_GGH_HVR/GGH_0665.lean
+      Derive holomorphic dependence in its natural resolvent domain.
+    E0876 GGH-0666 [SPECTRAL,HVR] Spine/P08/G067_GGH_HVR/GGH_0666.lean
+      For the complementary response contraction define the corresponding residual moments.
+    E0877 GGH-0667 [HVR,SPECTRAL] Spine/P08/G067_GGH_HVR/GGH_0667.lean
+      Use nonnegative monotone convergence to identify the response unit-radius sum, allowing infinity where appropriate.
+    E0878 GGH-0668 [HVR,SPECTRAL] Spine/P08/G067_GGH_HVR/GGH_0668.lean
+      In the invertible case identify the finite response endpoint with the calibrated least correction norm.
+    E0879 GGH-0669 [SPECTRAL,HVR] Spine/P08/G067_GGH_HVR/GGH_0669.lean
+      Check that reflection of moments is restricted appropriately if a tangent kernel is present.
+    E0880 GGH-0670 [SPECTRAL,HVR] Spine/P08/G067_GGH_HVR/GGH_0670.lean
+      Export the HVR/resolvent identity without asserting analytic continuation or uniform moment bounds outside the proved domain.
+  G068 GGH_BKQR_HERGLOTZ | SUPPORT_SPECTRAL | donors: HVR,MASTER,SPECTRAL
+    E0881 GGH-0671 [SPECTRAL,HVR] Spine/P08/G068_GGH_BKQR_HERGLOTZ/GGH_0671.lean
+      Construct the analytic Herglotz transform of the actual residual spectral measure with a fixed domain convention.
+    E0882 GGH-0672 [SPECTRAL,HVR] Spine/P08/G068_GGH_BKQR_HERGLOTZ/GGH_0672.lean
+      Verify the positivity property of the transform directly from the positive measure.
+    E0883 GGH-0673 [SPECTRAL,HVR] Spine/P08/G068_GGH_BKQR_HERGLOTZ/GGH_0673.lean
+      Identify its moments with the same native GP/HVR sequence by an exact expansion.
+    E0884 GGH-0674 [HVR,MASTER] Spine/P08/G068_GGH_BKQR_HERGLOTZ/GGH_0674.lean
+      Specify the precise existing BKQR coordinate definition proposed as the donor interface.
+    E0885 GGH-0675 [SPECTRAL,HVR] Spine/P08/G068_GGH_BKQR_HERGLOTZ/GGH_0675.lean
+      Derive a marked-coordinate sampling formula from the actual transform rather than assigning the same name to unrelated measures.
+    E0886 GGH-0676 [SPECTRAL,HVR] Spine/P08/G068_GGH_BKQR_HERGLOTZ/GGH_0676.lean
+      Prove uniqueness of the recovered measure or moment sequence under the chosen coordinate family.
+    E0887 GGH-0677 [HVR,MASTER] Spine/P08/G068_GGH_BKQR_HERGLOTZ/GGH_0677.lean
+      For a finite-truncation reconstruction route, prove the exact finite coordinate representation.
+    E0888 GGH-0678 [HVR,MASTER] Spine/P08/G068_GGH_BKQR_HERGLOTZ/GGH_0678.lean
+      Prove the required uniform truncation error and target convergence in the claimed topology before reconstructing the full transform.
+    E0889 GGH-0679 [HVR,MASTER] Spine/P08/G068_GGH_BKQR_HERGLOTZ/GGH_0679.lean
+      If the BKQR adapter is not justified, retain it as an open optional interface and use the direct Gram route instead.
+    E0890 GGH-0680 [HVR,MASTER] Spine/P08/G068_GGH_BKQR_HERGLOTZ/GGH_0680.lean
+      Register the common-carrier correspondence only for the coordinate maps actually derived; no MasterPackage axiom is imported silently.
+  G069 GGH_SPECTRAL_MASS | SUPPORT_SPECTRAL | donors: SPECTRAL,PACKET,DUAL
+    E0891 GGH-0681 [SPECTRAL,PACKET] Spine/P08/G069_GGH_SPECTRAL_MASS/GGH_0681.lean
+      Fix a nonzero residual and its native spectral probability measure mu.
+    E0892 GGH-0682 [SPECTRAL,PACKET] Spine/P08/G069_GGH_SPECTRAL_MASS/GGH_0682.lean
+      Define its first moment eta=integral q dmu(q).
+    E0893 GGH-0683 [SPECTRAL,PACKET] Spine/P08/G069_GGH_SPECTRAL_MASS/GGH_0683.lean
+      Prove mass at least theta on [epsilon,1] implies eta>=epsilon theta.
+    E0894 GGH-0684 [SPECTRAL,PACKET] Spine/P08/G069_GGH_SPECTRAL_MASS/GGH_0684.lean
+      Conversely suppose eta>=eta0>0 and choose epsilon=eta0/2.
+    E0895 GGH-0685 [SPECTRAL,PACKET] Spine/P08/G069_GGH_SPECTRAL_MASS/GGH_0685.lean
+      Use q<=1 and q<epsilon on the complementary region to derive a positive lower bound for mu([epsilon,1]).
+    E0896 GGH-0686 [DUAL,SPECTRAL] Spine/P08/G069_GGH_SPECTRAL_MASS/GGH_0686.lean
+      Translate a threshold epsilon in the contraction coordinate to delta=epsilon/(1-epsilon) in the raw Gram coordinate.
+    E0897 GGH-0687 [SPECTRAL,PACKET] Spine/P08/G069_GGH_SPECTRAL_MASS/GGH_0687.lean
+      Check epsilon is strictly between zero and one in that translation.
+    E0898 GGH-0688 [SPECTRAL,PACKET] Spine/P08/G069_GGH_SPECTRAL_MASS/GGH_0688.lean
+      Calibrate any finite-library cell certificate to its own projected Gram and residual measure.
+    E0899 GGH-0689 [SPECTRAL,PACKET] Spine/P08/G069_GGH_SPECTRAL_MASS/GGH_0689.lean
+      Prove the cofinal finite spectral floor receiver with the appropriate strict constants.
+    E0900 GGH-0690 [SPECTRAL,PACKET] Spine/P08/G069_GGH_SPECTRAL_MASS/GGH_0690.lean
+      Distinguish these equivalences of floor formulations from a proof that a uniform floor actually exists along a native orbit.
+
+P09 — Selected-route integration and global root assembly (80)
+  G091 GGH_COVERAGE | ASSEMBLY | donors: CLOSE,COND,RADIAL,FRONTIER
+    E0901 GGH-0901 [CLOSE,COND] Spine/P09/G091_GGH_COVERAGE/GGH_0901.lean
+      For any context assigned to Route A, identify its precise receiver hypotheses and which have actually been established.
+    E0902 GGH-0902 [CLOSE,COND] Spine/P09/G091_GGH_COVERAGE/GGH_0902.lean
+      For any context assigned to Route B, identify its precise receiver hypotheses, provider status and calibrated radial data class.
+    E0903 GGH-0903 [CLOSE,COND] Spine/P09/G091_GGH_COVERAGE/GGH_0903.lean
+      For every required context and datum, select at least one complete route; allow different justified routes on different contexts or data classes.
+    E0904 GGH-0904 [CLOSE,COND] Spine/P09/G091_GGH_COVERAGE/GGH_0904.lean
+      If Route A is chosen, attach the actual uniform native floor proof to the conditional target-hit theorem.
+    E0905 GGH-0905 [CLOSE,RADIAL] Spine/P09/G091_GGH_COVERAGE/GGH_0905.lean
+      If Route B is chosen, attach the independent oriented-flux bound to the bounded-layer closure theorem.
+    E0906 GGH-0906 [CLOSE,COND] Spine/P09/G091_GGH_COVERAGE/GGH_0906.lean
+      Check that the selected route supplies existence for arbitrary data of its declared class, not only selected or typical data.
+    E0907 GGH-0907 [CLOSE,COND] Spine/P09/G091_GGH_COVERAGE/GGH_0907.lean
+      Verify that no conjectural arithmetic donor or target-strength provider remains an unstated premise.
+    E0908 GGH-0908 [COND,CLOSE] Spine/P09/G091_GGH_COVERAGE/GGH_0908.lean
+      State the resulting exact coverage theorem with its context, topology, class and quantifiers.
+    E0909 GGH-0909 [CLOSE,COND] Spine/P09/G091_GGH_COVERAGE/GGH_0909.lean
+      OPEN GATE: if any required context or datum lacks a discharged route, retain the universal coverage target as OPEN; do not combine conditional implications into a proof.
+    E0910 GGH-0910 [COND,CLOSE] Spine/P09/G091_GGH_COVERAGE/GGH_0910.lean
+      Record the proved contextwise coverage and any necessary adapter for the original root; accept universal coverage only with complete quantified scope.
+  G093 GGH_ALL_DATA_ADMISSION | ASSEMBLY | donors: ROOTDOC,BRIDGES,AB,QFAATLAS
+    E0911 GGH-0921 [ROOTDOC,BRIDGES] Spine/P09/G093_GGH_ALL_DATA_ADMISSION/GGH_0921.lean
+      Compare the class actually covered by the selected route with H^s_sigma in the original root.
+    E0912 GGH-0922 [BRIDGES,ROOTDOC] Spine/P09/G093_GGH_ALL_DATA_ADMISSION/GGH_0922.lean
+      If the route already quantifies over all high-Sobolev data, use the direct class identity.
+    E0913 GGH-0923 [ROOTDOC,BRIDGES] Spine/P09/G093_GGH_ALL_DATA_ADMISSION/GGH_0923.lean
+      If only smooth data are covered, construct smooth solenoidal approximants to every H^s datum with exact restrictions.
+    E0914 GGH-0924 [BRIDGES,ROOTDOC] Spine/P09/G093_GGH_ALL_DATA_ADMISSION/GGH_0924.lean
+      Do not infer high-Sobolev admission from density of smooth admitted data alone.
+    E0915 GGH-0925 [BRIDGES,ROOTDOC] Spine/P09/G093_GGH_ALL_DATA_ADMISSION/GGH_0925.lean
+      Prove a uniform finite-horizon native estimate for the approximating trajectories if using a bounded-layer limit.
+    E0916 GGH-0926 [BRIDGES,ROOTDOC] Spine/P09/G093_GGH_ALL_DATA_ADMISSION/GGH_0926.lean
+      Alternatively prove native critical-to-safe propagation of regularity from an independently established critical solution, with exact initial trace.
+    E0917 GGH-0927 [ROOTDOC,BRIDGES] Spine/P09/G093_GGH_ALL_DATA_ADMISSION/GGH_0927.lean
+      Verify convergence or propagation in the original X_T trajectory class, including the initial endpoint.
+    E0918 GGH-0928 [BRIDGES,ROOTDOC] Spine/P09/G093_GGH_ALL_DATA_ADMISSION/GGH_0928.lean
+      Apply continuity of the native graph and trace to any limiting construction.
+    E0919 GGH-0929 [AB,ROOTDOC] Spine/P09/G093_GGH_ALL_DATA_ADMISSION/GGH_0929.lean
+      OPEN ADAPTER GATE: discharge all data-class upgrades required by the chosen coverage route; otherwise record the narrower theorem only.
+    E0920 GGH-0930 [BRIDGES,AB] Spine/P09/G093_GGH_ALL_DATA_ADMISSION/GGH_0930.lean
+      Conclude D_{i,T}=H^s_sigma for each required context only after the actual class adapter and native coverage are proved.
+  G094 GGH_ALL_HORIZONS | ASSEMBLY | donors: ROOT,ROOTDOC,CLOSE,BRIDGES
+    E0921 GGH-0931 [ROOT,ROOTDOC] Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0931.lean
+      Quantify finite-horizon admission over an arbitrary T>0, not over a single selected window.
+    E0922 GGH-0932 [ROOT,ROOTDOC] Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0932.lean
+      Check every estimate in the selected coverage proof allows arbitrary finite T with finite context-dependent constants.
+    E0923 GGH-0933 [BRIDGES,ROOT] Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0933.lean
+      Verify that the original proof never substitutes a fixed physical cutoff for arbitrary-horizon solvability.
+    E0924 GGH-0934 [ROOT,ROOTDOC] Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0934.lean
+      For a cofinal-integer route, prove that for every finite T there is a solved longer integer horizon.
+    E0925 GGH-0935 [BRIDGES,ROOT] Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0935.lean
+      Restrict its actual native trajectory to [0,T] and check the path-space membership.
+    E0926 GGH-0936 [ROOT,BRIDGES] Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0936.lean
+      Verify its initial trace and vanishing physical residual under restriction.
+    E0927 GGH-0937 [CLOSE,BRIDGES] Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0937.lean
+      Use native uniqueness to identify it with any separately constructed solution at horizon T.
+    E0928 GGH-0938 [ROOT,ROOTDOC] Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0938.lean
+      Record the all-finite-horizons theorem with all remaining context quantifiers explicit.
+    E0929 GGH-0939 [ROOT,ROOTDOC] Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0939.lean
+      Check terminal-time regularity and restart do not require a separate unproved universal tail hypothesis.
+    E0930 GGH-0940 [ROOT,ROOTDOC] Spine/P09/G094_GGH_ALL_HORIZONS/GGH_0940.lean
+      Close the horizon-admission checkpoint only when every required horizon is supplied.
+  G095 GGH_HORIZON_COMPATIBILITY | ASSEMBLY | donors: BRIDGES,MAXFRONT,QFACOMP
+    E0931 GGH-0941 [BRIDGES,MAXFRONT] Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0941.lean
+      Take arbitrary 0<T1<=T2 and the two unique native solutions with the same datum.
+    E0932 GGH-0942 [BRIDGES,MAXFRONT] Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0942.lean
+      Show restriction of the longer solution belongs to the shorter trajectory space.
+    E0933 GGH-0943 [BRIDGES,MAXFRONT] Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0943.lean
+      Show restriction preserves the continuous initial and terminal traces.
+    E0934 GGH-0944 [BRIDGES,MAXFRONT] Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0944.lean
+      Prove restriction of the weak time derivative equals the derivative of the restricted path.
+    E0935 GGH-0945 [BRIDGES,MAXFRONT] Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0945.lean
+      Prove restriction of projected convection agrees with its native shorter-horizon version.
+    E0936 GGH-0946 [BRIDGES,MAXFRONT] Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0946.lean
+      Verify the restricted path has zero residual and the original initial datum.
+    E0937 GGH-0947 [BRIDGES,MAXFRONT] Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0947.lean
+      Apply native uniqueness on [0,T1] to prove equality with the shorter solution.
+    E0938 GGH-0948 [BRIDGES,MAXFRONT] Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0948.lean
+      Establish transitivity of all restriction identifications across triples of horizons.
+    E0939 GGH-0949 [BRIDGES,MAXFRONT] Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0949.lean
+      Construct a compatible cofinal sequence of solutions with no independent choice of mismatched physical branches.
+    E0940 GGH-0950 [BRIDGES,MAXFRONT] Spine/P09/G095_GGH_HORIZON_COMPATIBILITY/GGH_0950.lean
+      Export the exact horizon-compatibility theorem as the globalization prerequisite.
+  G096 GGH_GLOBALIZATION | ASSEMBLY | donors: BRIDGES,POINT,ROOTDOC
+    E0941 GGH-0951 [BRIDGES,POINT] Spine/P09/G096_GGH_GLOBALIZATION/GGH_0951.lean
+      Define u(t) by evaluation on any solved cofinal finite horizon containing t.
+    E0942 GGH-0952 [BRIDGES,POINT] Spine/P09/G096_GGH_GLOBALIZATION/GGH_0952.lean
+      Prove well-definedness from the restriction compatibility theorem.
+    E0943 GGH-0953 [BRIDGES,POINT] Spine/P09/G096_GGH_GLOBALIZATION/GGH_0953.lean
+      Show its restriction to each finite horizon equals the unique native witness.
+    E0944 GGH-0954 [BRIDGES,POINT] Spine/P09/G096_GGH_GLOBALIZATION/GGH_0954.lean
+      Deduce the required local-in-time Bochner regularity on every finite interval.
+    E0945 GGH-0955 [BRIDGES,POINT] Spine/P09/G096_GGH_GLOBALIZATION/GGH_0955.lean
+      Deduce continuous native initial trace and the stipulated positive-time smoothness.
+    E0946 GGH-0956 [BRIDGES,POINT] Spine/P09/G096_GGH_GLOBALIZATION/GGH_0956.lean
+      Establish the ordinary momentum equation on the entire half-line by local restriction.
+    E0947 GGH-0957 [BRIDGES,POINT] Spine/P09/G096_GGH_GLOBALIZATION/GGH_0957.lean
+      Construct compatible pressure gradients and fix a consistent pressure gauge when required.
+    E0948 GGH-0958 [BRIDGES,POINT] Spine/P09/G096_GGH_GLOBALIZATION/GGH_0958.lean
+      Prove uniqueness of the global velocity by finite-horizon uniqueness.
+    E0949 GGH-0959 [BRIDGES,POINT] Spine/P09/G096_GGH_GLOBALIZATION/GGH_0959.lean
+      State global strong regularity for the original data class, without an unproved uniform-in-time higher-norm estimate.
+    E0950 GGH-0960 [BRIDGES,POINT] Spine/P09/G096_GGH_GLOBALIZATION/GGH_0960.lean
+      Export globalization as a consequence of the full finite-horizon root, not as a substitute for proving it.
+  G097 GGH_ALL_VISCOSITIES | ASSEMBLY | donors: AB,ROOTDOC,BRIDGES
+    E0951 GGH-0961 [AB,ROOTDOC] Spine/P09/G097_GGH_ALL_VISCOSITIES/GGH_0961.lean
+      Prove the time-amplitude rescaling u_nu(t,x)=nu u_1(nu t,x) from unit viscosity.
+    E0952 GGH-0962 [AB,ROOTDOC] Spine/P09/G097_GGH_ALL_VISCOSITIES/GGH_0962.lean
+      Compute the time derivative of the rescaled trajectory explicitly.
+    E0953 GGH-0963 [AB,ROOTDOC] Spine/P09/G097_GGH_ALL_VISCOSITIES/GGH_0963.lean
+      Compute the viscous Stokes term and quadratic convection scaling.
+    E0954 GGH-0964 [AB,ROOTDOC] Spine/P09/G097_GGH_ALL_VISCOSITIES/GGH_0964.lean
+      Verify that every term scales by nu^2 in the unforced equation.
+    E0955 GGH-0965 [AB,ROOTDOC] Spine/P09/G097_GGH_ALL_VISCOSITIES/GGH_0965.lean
+      Identify the unit-viscosity datum as a/nu for a prescribed viscosity-nu datum a.
+    E0956 GGH-0966 [AB,ROOTDOC] Spine/P09/G097_GGH_ALL_VISCOSITIES/GGH_0966.lean
+      Identify the corresponding unit-viscosity horizon as nu T.
+    E0957 GGH-0967 [AB,BRIDGES] Spine/P09/G097_GGH_ALL_VISCOSITIES/GGH_0967.lean
+      Prove the native path-space membership survives the finite time and amplitude scaling.
+    E0958 GGH-0968 [AB,ROOTDOC] Spine/P09/G097_GGH_ALL_VISCOSITIES/GGH_0968.lean
+      Verify solenoidality, real symmetry, mean-zero or finite-energy restrictions survive the rescaling.
+    E0959 GGH-0969 [AB,ROOTDOC] Spine/P09/G097_GGH_ALL_VISCOSITIES/GGH_0969.lean
+      Prove inverse scaling and uniqueness transport; do not infer uniform constants over all viscosities.
+    E0960 GGH-0970 [AB,ROOTDOC] Spine/P09/G097_GGH_ALL_VISCOSITIES/GGH_0970.lean
+      If using a unit-viscosity-only coverage proof, use this exact adapter to obtain every positive viscosity; otherwise record it as a consistency theorem.
+  G098 GGH_ALL_DOMAINS_DIMENSIONS | ASSEMBLY | donors: ROOT,FRONTIER,BRIDGES
+    E0961 GGH-0971 [BRIDGES,ROOT] Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0971.lean
+      Check coverage and native calibration for every finite integer dimension d>=2, not merely d=3.
+    E0962 GGH-0972 [ROOT,FRONTIER] Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0972.lean
+      Check the torus branch uses its actual periodic Hilbert spaces and equation.
+    E0963 GGH-0973 [ROOT,FRONTIER] Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0973.lean
+      Check the whole-space branch uses its actual Euclidean Hilbert spaces and equation.
+    E0964 GGH-0974 [BRIDGES,ROOT] Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0974.lean
+      Verify that the full-data theorem is available in both branches without assuming an unproved domain equivalence.
+    E0965 GGH-0975 [BRIDGES,ROOT] Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0975.lean
+      If a domain transfer is used, prove preservation of the actual data class, forcing, trace and native uniqueness before applying it.
+    E0966 GGH-0976 [ROOT,FRONTIER] Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0976.lean
+      Audit the dependence of constants on dimension and ensure no hidden upper dimension cutoff.
+    E0967 GGH-0977 [BRIDGES,ROOT] Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0977.lean
+      Check the root for every required integer s>d/2+1, including any regularity propagation used between Sobolev levels.
+    E0968 GGH-0978 [BRIDGES,ROOT] Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0978.lean
+      Assemble the family of positive-viscosity and finite-horizon native unique-hit theorems.
+    E0969 GGH-0979 [ROOT,FRONTIER] Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0979.lean
+      Restate the exact context-indexed GGH proposition with no extra research assumptions.
+    E0970 GGH-0980 [ROOT,BRIDGES] Spine/P09/G098_GGH_ALL_DOMAINS_DIMENSIONS/GGH_0980.lean
+      Accept mathematical full-root closure only if every context and native data class is covered; optional forced and fixed-law targets remain separate.
+  G092 GGH_NO_ACCESSIBLE_OBSTRUCTION | SUPPORT_GEOMETRY | donors: GEOM,FRONTIER,RETRACT
+    E0971 GGH-0911 [GEOM,FRONTIER] Spine/P09/G092_GGH_NO_ACCESSIBLE_OBSTRUCTION/GGH_0911.lean
+      Identify the data class for which universal admission has actually been obtained.
+    E0972 GGH-0912 [GEOM,FRONTIER] Spine/P09/G092_GGH_NO_ACCESSIBLE_OBSTRUCTION/GGH_0912.lean
+      Apply the established duality in that same class to exclude every finite accessible radial endpoint.
+    E0973 GGH-0913 [GEOM,FRONTIER] Spine/P09/G092_GGH_NO_ACCESSIBLE_OBSTRUCTION/GGH_0913.lean
+      Verify the conclusion is not based merely on finite-dimensional frontier nullity.
+    E0974 GGH-0914 [GEOM,FRONTIER] Spine/P09/G092_GGH_NO_ACCESSIBLE_OBSTRUCTION/GGH_0914.lean
+      For a context with incomplete coverage, retain the possible obstruction set without claiming nonemptiness.
+    E0975 GGH-0915 [GEOM,FRONTIER] Spine/P09/G092_GGH_NO_ACCESSIBLE_OBSTRUCTION/GGH_0915.lean
+      Reconcile the mathematical implication with the native bounded-layer continuation criterion.
+    E0976 GGH-0916 [GEOM,FRONTIER] Spine/P09/G092_GGH_NO_ACCESSIBLE_OBSTRUCTION/GGH_0916.lean
+      Show every radial component containing a small-data point contains the prescribed positive target radius under full admission.
+    E0977 GGH-0917 [GEOM,FRONTIER] Spine/P09/G092_GGH_NO_ACCESSIBLE_OBSTRUCTION/GGH_0917.lean
+      If an obstruction is proposed instead, require an actual nonadmitted native datum and exact first-endpoint identification.
+    E0978 GGH-0918 [GEOM,FRONTIER] Spine/P09/G092_GGH_NO_ACCESSIBLE_OBSTRUCTION/GGH_0918.lean
+      Separate graph-representation failure from physical irregularity using the soundness/completeness equivalence.
+    E0979 GGH-0919 [GEOM,FRONTIER] Spine/P09/G092_GGH_NO_ACCESSIBLE_OBSTRUCTION/GGH_0919.lean
+      Record which contexts have excluded accessible obstructions and which remain undetermined.
+    E0980 GGH-0920 [GEOM,FRONTIER] Spine/P09/G092_GGH_NO_ACCESSIBLE_OBSTRUCTION/GGH_0920.lean
+      Export the no-obstruction consequence for fully covered contexts; do not count this optional geometric consequence as a second independent coverage proof.
+
+P10 — Native verification and separate certification (20)
+  G099 GGH_FORMAL_VERIFICATION | EVIDENCE | donors: CI,CICONTRACT,EVIDENCE
+    E0981 GGH-0981 [CI,CICONTRACT] Spine/P10/G099_GGH_FORMAL_VERIFICATION/GGH_0981.lean
+      Audit the completed paper derivations and map each required root dependency to its actual Lean owner; leave open proof obligations visible.
+    E0982 GGH-0982 [CI,CICONTRACT] Spine/P10/G099_GGH_FORMAL_VERIFICATION/GGH_0982.lean
+      Create or update a separate GGH B-Tier endpoint register only when B-Tier work is authorized, and count its genuine remaining WX endpoints.
+    E0983 GGH-0983 [CI,CICONTRACT] Spine/P10/G099_GGH_FORMAL_VERIFICATION/GGH_0983.lean
+      When no required WX remains, record A-Tierability readiness; do not infer native verification from paper closure.
+    E0984 GGH-0984 [CI,CICONTRACT] Spine/P10/G099_GGH_FORMAL_VERIFICATION/GGH_0984.lean
+      Resolve and read the authorized workflow pin, applicable provider notes and scheduler contract before the requested A-Tier batch.
+    E0985 GGH-0985 [CI,CICONTRACT] Spine/P10/G099_GGH_FORMAL_VERIFICATION/GGH_0985.lean
+      Prepare the target main.lean and layered Spine proof modules with the native endpoint statement and explicit imports.
+    E0986 GGH-0986 [CI,CICONTRACT] Spine/P10/G099_GGH_FORMAL_VERIFICATION/GGH_0986.lean
+      Perform static dependency and source inspection only in the assistant workspace; do not execute Lean, Lake, kernel audits or hashing locally.
+    E0987 GGH-0987 [CI,CICONTRACT] Spine/P10/G099_GGH_FORMAL_VERIFICATION/GGH_0987.lean
+      Obtain explicit authorization for the exact source, package, target and native E-backed Leaner worker; confirm the permitted route and compatible pinned foundation.
+    E0988 GGH-0988 [CI,CICONTRACT] Spine/P10/G099_GGH_FORMAL_VERIFICATION/GGH_0988.lean
+      Submit scoped work through the authorized route with a fresh immutable request identity; if unavailable retain source and report obstruction without fallback.
+    E0989 GGH-0989 [CI,CICONTRACT] Spine/P10/G099_GGH_FORMAL_VERIFICATION/GGH_0989.lean
+      Use only permitted request-bound observations to obtain FINISHED exit and diagnostics; missing or stale results remain UNKNOWN, and no CI/GitHub polling is permitted.
+    E0990 GGH-0990 [CI,CICONTRACT] Spine/P10/G099_GGH_FORMAL_VERIFICATION/GGH_0990.lean
+      Require matching kernel-check and axiom/dependency evidence for each bridge before signaling closure; distinguish a scoped conditional or unconditional work pass from final certification.
+  G100 GGH_FULL_CONSTRUCTION | EVIDENCE | donors: ROOTDOC,CI,CICONTRACT,CERT
+    E0991 GGH-0991 [ROOTDOC,CI] Spine/P10/G100_GGH_FULL_CONSTRUCTION/GGH_0991.lean
+      Check the final theorem type matches the original full GGH quantifiers and native graph equality exactly.
+    E0992 GGH-0992 [ROOTDOC,CI] Spine/P10/G100_GGH_FULL_CONSTRUCTION/GGH_0992.lean
+      Audit whether every required bridge is closed with matching native proof evidence, including domain and Sobolev adapters.
+    E0993 GGH-0993 [ROOTDOC,CI] Spine/P10/G100_GGH_FULL_CONSTRUCTION/GGH_0993.lean
+      Verify that the unconditional root has no unproved project CX, target-equivalent provider, sorryAx or hidden analytical hypothesis; ordinary stated data conditions remain legitimate.
+    E0994 GGH-0994 [CERT,ROOTDOC] Spine/P10/G100_GGH_FULL_CONSTRUCTION/GGH_0994.lean
+      Separate the checked mathematical theorem and scoped work receipt from production certification requirements.
+    E0995 GGH-0995 [CI,CERT] Spine/P10/G100_GGH_FULL_CONSTRUCTION/GGH_0995.lean
+      Obtain explicit authorization and use the actual available production-certification route under its separate contract; do not infer coordinator availability.
+    E0996 GGH-0996 [CERT,ROOTDOC] Spine/P10/G100_GGH_FULL_CONSTRUCTION/GGH_0996.lean
+      Require the exact-source final certificate and all required independent checks; report obstruction if that capability is unavailable.
+    E0997 GGH-0997 [CERT,ROOTDOC] Spine/P10/G100_GGH_FULL_CONSTRUCTION/GGH_0997.lean
+      Record database admission only if the corresponding separately authorized operation actually succeeds.
+    E0998 GGH-0998 [CERT,ROOTDOC] Spine/P10/G100_GGH_FULL_CONSTRUCTION/GGH_0998.lean
+      Record binary publication and fresh-import/readback only if separately authorized and evidenced by matching receipts.
+    E0999 GGH-0999 [ROOTDOC,CI] Spine/P10/G100_GGH_FULL_CONSTRUCTION/GGH_0999.lean
+      Preserve the frozen theorem statement, source identifiers, dependencies, and evidence distinctions in the completed package register without unauthorized hashing or evidence promotion.
+    E1000 GGH-1000 [CERT,ROOTDOC] Spine/P10/G100_GGH_FULL_CONSTRUCTION/GGH_1000.lean
+      Declare GGH fully constructed only when unconditional mathematical closure and the required matching verification/certification evidence are established; otherwise state the exact unresolved stage.

@@ -1,0 +1,4 @@
+-- Gap: COMMENT-ONLY LANE INDEX V6
+-- MM30 -> Spine/MMSM/Gap/MM30_RegularToSelectedGap.lean | OPEN_SELECTED_GAP
+-- MM31 -> Spine/MMSM/Gap/MM31_TwoDefectDecomposition.lean | CONDITIONAL_PAPER_RECEIVER
+-- No imports or theorem bodies; gates are explicit alternative planning contracts.

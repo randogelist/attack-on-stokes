@@ -1,0 +1,16 @@
+-- GGH-0022 | G003 | GGH_REAL | E0022 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Define the reflection and conjugation involution on Euclidean Fourier functions.
+-- Retained local instructions: Define reflection on L2 equivalence classes using measure preservation.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: COMMON; candidate inputs (group-level, not Lean imports): G011
+-- Group output: Real-linear conjugation involution J and its fixed subspace; real inner-product convention.
+-- Anti-circularity: Test derivative i*xi_j and heat multiplier under xi->-xi; complex Hilbert adjoints are not automatically the real adjoints.
+-- Paper notes: N0; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [FOURIERREAL] PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanReality.lean: Mejor.Fourierman.fourierman_restart_hermitian; Mejor.Fourierman.fourierman_pressure_hermitian; Mejor.Fourierman.fourierman_euclidean_real_restart; Mejor.Fourierman.fourierman_torus_real_restart. Limitation: Selected local restart reality; extend to native safe-space transform/trajectory via exact normalization.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [PERSECTOR] PriorityBase/CanonicalIdentities/PriorityIdentities/PeriodicH1Sectors.lean: PriorityIdentities.PeriodicH1Sectors.velocity_real; PriorityIdentities.PeriodicH1Sectors.sum_norm_sector_sq. Limitation: Periodic H1 reality and linear splitting; not automatically higher H^s or Euclidean.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: NATIVE_FOUNDATION; direct MM contracts: none; group MM contracts: none.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

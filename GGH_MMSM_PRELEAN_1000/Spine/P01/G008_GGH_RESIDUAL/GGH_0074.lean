@@ -1,0 +1,16 @@
+-- GGH-0074 | G008 | GGH_RESIDUAL | E0084 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Check the projected equation is equivalent to the unforced solenoidal momentum equation.
+-- Retained local instructions: Use P annihilates gradients and acts as identity on transverse fields.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: COMMON; candidate inputs (group-level, not Lean imports): G006, G007
+-- Group output: Native momentum residual on paths with integrable derivatives and convection; pressure compatibility as an adapter.
+-- Anti-circularity: Keep a nonzero forcing residual on arbitrary paths; no hidden unforced solution premise.
+-- Paper notes: none; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [ROOT] Spine/GGH.lean: AttackOnStokes.GGHAt; AttackOnStokes.GGH; AttackOnStokes.nativeResidual; AttackOnStokes.nativeGraph; AttackOnStokes.nativeTarget. Limitation: Abstract definitions only; instantiate actual real solenoidal safe spaces, norms and PDE maps.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [STOKES] Spine/M01/CriticalStokes.lean: AttackOnStokes.CriticalStokesData; AttackOnStokes.criticalHeat_zeroTrace_split; AttackOnStokes.criticalHeat_normSq_split; AttackOnStokes.criticalDuhamelGraph; AttackOnStokes.criticalDuhamelGraph_add. Limitation: Abstract Stokes contract assumes its native coordinate realization; not a construction of actual Sobolev spaces.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: NATIVE_FOUNDATION; direct MM contracts: none; group MM contracts: none.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

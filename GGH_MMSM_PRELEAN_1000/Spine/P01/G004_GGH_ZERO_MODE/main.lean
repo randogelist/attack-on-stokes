@@ -1,0 +1,13 @@
+-- G004 GGH_ZERO_MODE: comment-only group navigation.
+-- Role COMMON; inputs G011; output Linear mean-zero periodic projection; Euclidean finite-energy convention.; guard Zero mode removed only on torus; defer nonlinear mean cancellation to G007 and G021; do not assume a Euclidean gap.; notes none.
+-- GGH-0031: GGH_0031.lean — Compute the periodic constant Fourier mode of a vector field.
+-- GGH-0032: GGH_0032.lean — Identify its vanishing with the specified zero-mean condition.
+-- GGH-0033: GGH_0033.lean — Prove the periodic mean-zero projection is orthogonal and bounded in each weighted level.
+-- GGH-0034: GGH_0034.lean — State the periodic Poincare estimate with the chosen period normalization.
+-- GGH-0035: GGH_0035.lean — Separate the Euclidean zero frequency, a measure-zero coordinate, from a periodic constant mode.
+-- GGH-0036: GGH_0036.lean — Show that nonzero constant fields are excluded by Euclidean L2 finite energy.
+-- GGH-0037: GGH_0037.lean — Establish low-frequency inhomogeneous estimates on Euclidean Sobolev spaces without a Poincare assumption.
+-- GGH-0038: GGH_0038.lean — Prove the smooth periodic zero-mean convection identity by integration by parts; identify its preservation by the Leray projection when the latter is constructed.
+-- GGH-0039: GGH_0039.lean — After the native convection/product calibration (G007 and G021), pass the smooth zero-mode identity to the native product class.
+-- GGH-0040: GGH_0040.lean — After the relevant linear and nonlinear operator calibrations, record invariance of domain-specific restrictions; this deferred check is not a prerequisite for defining Leray.
+-- Review all matching donor contracts. No actual imports or proof.

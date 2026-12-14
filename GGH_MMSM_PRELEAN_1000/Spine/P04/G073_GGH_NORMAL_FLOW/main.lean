@@ -1,0 +1,13 @@
+-- G073 GGH_NORMAL_FLOW: comment-only group navigation.
+-- Role A_ENGINE; inputs G071, G064; output Canonical vector field V=-L* A_res r/(1+||r||), defined on full graph space.; guard Raw-coordinate donor via isometric S_T transport; V defined even when r=0; no orbit theorem yet.; notes N0, N1.
+-- GGH-0721: GGH_0721.lean — Define A_u=(I+L_uL_u^*)^{-1} on the normalized target.
+-- GGH-0722: GGH_0722.lean — Define the vector field V_a(u)=-L_u^* A_u r_a(u)/(1+||r_a(u)||).
+-- GGH-0723: GGH_0723.lean — Check the expression has values in the actual trajectory Hilbert space.
+-- GGH-0724: GGH_0724.lean — Prove the denominator is strictly positive at every u.
+-- GGH-0725: GGH_0725.lean — Show the auxiliary z=A_u r_a(u) satisfies (I+G_u)z=r_a(u).
+-- GGH-0726: GGH_0726.lean — Show uniqueness of this auxiliary resolvent solution.
+-- GGH-0727: GGH_0727.lean — Define the canonical certificate ODE U'=V_a(U), U(0)=Ea.
+-- GGH-0728: GGH_0728.lean — Prove the ODE is equivalent to the resolvent-form candidate recorded in Spine/GGH.lean after norm transport.
+-- GGH-0729: GGH_0729.lean — Compute V_a(u)=0 whenever r_a(u)=0.
+-- GGH-0730: GGH_0730.lean — Register the normal-flow formulation without treating its existence or convergence as an assumption-free theorem yet.
+-- Review all matching donor contracts. No actual imports or proof.

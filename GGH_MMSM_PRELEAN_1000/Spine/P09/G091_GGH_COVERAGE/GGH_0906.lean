@@ -1,0 +1,16 @@
+-- GGH-0906 | G091 | GGH_COVERAGE | E0906 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Check that the selected route supplies existence for arbitrary data of its declared class, not only selected or typical data.
+-- Retained local instructions: Check arbitrary target quantifier within declared class.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: COVERAGE; candidate inputs (group-level, not Lean imports): G035, G033, G032
+-- Group output: Quantified per-context/datum disjunction of complete native route instances, with actual provider proof and compatible receiver.
+-- Anti-circularity: Use COVERAGE_GATES.json OR-of-AND, not group list as conjunction; candidate new receivers require separate review and explicit gate extension.
+-- Paper notes: N5; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [CLOSE] Spine/M07/Closure.lean: AttackOnStokes.candidateOne_finiteHorizonRegularity; AttackOnStokes.allDatumConditionalClosures_imply_GGHAt. Limitation: Conditional endpoint receiver; exact uniqueness and coverage inputs remain.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [COND] Spine/M07/ConditionalPackage.lean: AttackOnStokes.HeatBudgetReadoutWitness; AttackOnStokes.heatBudgetReadout_targetHit; AttackOnStokes.GGHConditionalCoverage; AttackOnStokes.conditionalPackage_GGHAt; AttackOnStokes.allContextsConditionalPackage_imply_GGH. Limitation: Explicit per-datum witnesses; receiver does not construct them.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: MEASURED_ASSEMBLY; direct MM contracts: none; group MM contracts: MM32,MM14,MM16,MM19,MM25,MM27,MM29,MM34.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

@@ -1,0 +1,13 @@
+-- G046 GGH_RELATIVE_DENSITY: comment-only group navigation.
+-- Role SUPPORT; inputs G036, G019; output Smooth core dense relative to D_i and in linear reference/heat spaces, three separate statements.; guard Relative density only; approximating regular points by smooth regular points does not admit missing data.; notes none.
+-- GGH-0451: GGH_0451.lean — Prove density of smooth reference paths in the full ambient graph Hilbert space.
+-- GGH-0452: GGH_0452.lean — Prove density of smooth heat lifts only inside the closed heat-image subspace.
+-- GGH-0453: GGH_0453.lean — Fix an arbitrary point of the open native admitted domain.
+-- GGH-0454: GGH_0454.lean — Approximate its datum by smooth data in the correct Hilbert topology.
+-- GGH-0455: GGH_0455.lean — Use openness to show sufficiently late approximants are also admitted.
+-- GGH-0456: GGH_0456.lean — Use local chart continuity to obtain convergence of their exact physical trajectories.
+-- GGH-0457: GGH_0457.lean — Identify the closure of smooth admitted data relative to the admitted Hilbert domain.
+-- GGH-0458: GGH_0458.lean — Identify the corresponding relative density of smooth solution trajectories in its chart image.
+-- GGH-0459: GGH_0459.lean — Check the smooth topology of any stronger claimed relative statement independently.
+-- GGH-0460: GGH_0460.lean — Reject the inference that admitted data are dense in the entire ambient space merely from these relative identities.
+-- Review all matching donor contracts. No actual imports or proof.

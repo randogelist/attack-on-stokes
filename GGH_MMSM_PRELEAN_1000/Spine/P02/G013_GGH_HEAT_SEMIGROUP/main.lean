@@ -1,0 +1,13 @@
+-- G013 GGH_HEAT_SEMIGROUP: comment-only group navigation.
+-- Role COMMON; inputs G006; output Linear heat multiplier, semigroup and continuity, smoothing at positive lag.; guard Check t=0 via dominated convergence; avoid t^-k estimates at zero lag; no nonlinear regularity conclusion.; notes none.
+-- GGH-0121: GGH_0121.lean — Define the periodic and Euclidean heat multipliers exp(-nu t|k|^2).
+-- GGH-0122: GGH_0122.lean — Show the semigroup law for nonnegative times.
+-- GGH-0123: GGH_0123.lean — Prove strong continuity at zero in the required data Sobolev norm.
+-- GGH-0124: GGH_0124.lean — Prove the contraction bound at fixed Sobolev level.
+-- GGH-0125: GGH_0125.lean — Derive the positive-time gain of spatial derivatives with explicit nu t dependence.
+-- GGH-0126: GGH_0126.lean — Verify preservation of the real, divergence-free and mean-zero subspaces.
+-- GGH-0127: GGH_0127.lean — Establish the distributional generator relation d_t e^{-nu t A}a=-nu A e^{-nu t A}a.
+-- GGH-0128: GGH_0128.lean — Prove integrated smoothing estimates on each finite horizon including low frequencies.
+-- GGH-0129: GGH_0129.lean — Establish compatibility of the semigroup across the required Sobolev levels.
+-- GGH-0130: GGH_0130.lean — Register the native semigroup theorem with all bounds scoped to the chosen domain.
+-- Review all matching donor contracts. No actual imports or proof.

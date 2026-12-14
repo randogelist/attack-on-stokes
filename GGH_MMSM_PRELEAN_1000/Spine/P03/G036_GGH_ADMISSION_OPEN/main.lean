@@ -1,0 +1,13 @@
+-- G036 GGH_ADMISSION_OPEN: comment-only group navigation.
+-- Role COMMON; inputs G031, G029, G035; output Open admitted set and local inverse chart from shadow h=R_u E b+R_u Q(h,h).; guard Quantify a local radius at actual hit, not a global ball; fixed-point beta must be norm of R_u Q, not beta from seed alone.; notes N5.
+-- GGH-0351: GGH_0351.lean — Fix an actual admitted datum and its unique native graph witness.
+-- GGH-0352: GGH_0352.lean — Use the invertible derivative at that witness to set up a local inverse problem.
+-- GGH-0353: GGH_0353.lean — Derive the exact shadow equation for a perturbation of the target datum.
+-- GGH-0354: GGH_0354.lean — Bound the linear shadow by the response norm times the datum perturbation norm.
+-- GGH-0355: GGH_0355.lean — Bound the quadratic shadow by the calibrated bilinear constant and response norm.
+-- GGH-0356: GGH_0356.lean — Choose a strictly positive perturbation radius giving contraction around the witness.
+-- GGH-0357: GGH_0357.lean — Prove every target in that data neighborhood has an exact native graph hit.
+-- GGH-0358: GGH_0358.lean — Show the local inverse agrees with the unique native solution map on overlaps.
+-- GGH-0359: GGH_0359.lean — Derive continuity of the map and openness of D_{i,T} in the native data topology.
+-- GGH-0360: GGH_0360.lean — Transport openness to the smooth subspace topology only after checking its continuous embedding.
+-- Review all matching donor contracts. No actual imports or proof.

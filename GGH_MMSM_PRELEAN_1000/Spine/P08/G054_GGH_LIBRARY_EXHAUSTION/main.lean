@@ -1,0 +1,13 @@
+-- G054 GGH_LIBRARY_EXHAUSTION: comment-only group navigation.
+-- Role SPECTRAL_SUPPORT; inputs G051, G053; output Nested orthogonal projection strong exhaustion and norm<=1, with exact finite library IDs.; guard Strong pointwise convergence, not uniform operator-norm convergence on infinite-dimensional unit ball.; notes none.
+-- GGH-0531: GGH_0531.lean — Define a nested sequence of finite space-time subspaces with dense union.
+-- GGH-0532: GGH_0532.lean — Prove P_m is an orthogonal projector for every m.
+-- GGH-0533: GGH_0533.lean — Show P_m P_n=P_m for m<=n under the nested construction.
+-- GGH-0534: GGH_0534.lean — Derive the best-approximation property of P_m in graph norm.
+-- GGH-0535: GGH_0535.lean — Use the dense union to prove ||P_m h-h|| tends to zero for every native h.
+-- GGH-0536: GGH_0536.lean — Prove uniform boundedness of the projections by one.
+-- GGH-0537: GGH_0537.lean — Establish monotonicity of the projected squared norms.
+-- GGH-0538: GGH_0538.lean — Check the finite-dimensional special case terminates at the identity.
+-- GGH-0539: GGH_0539.lean — State pointwise strong exhaustion separately from uniform approximation over unbounded sets.
+-- GGH-0540: GGH_0540.lean — Export the approximation theorem needed to turn a full optimizer into a finite certificate.
+-- Review all matching donor contracts. No actual imports or proof.

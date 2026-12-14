@@ -1,0 +1,16 @@
+-- GGH-0929 | G093 | GGH_ALL_DATA_ADMISSION | E0919 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. OPEN_SCOPE_ADAPTER_IF_NEEDED.
+-- Original objective: OPEN ADAPTER GATE: discharge all data-class upgrades required by the chosen coverage route; otherwise record the narrower theorem only.
+-- Retained local instructions: Accept only with fully discharged adapter, else OPEN.
+-- V3 refinement: If coverage lives at critical/smooth level, show actual original H^s native output and trace. Weak/low-level convergence or density alone cannot discharge safe-data adapter.
+-- Group role: COVERAGE; candidate inputs (group-level, not Lean imports): G091
+-- Group output: All original H^s data coverage with either identity of carrier or proved safe-upgrade adapter.
+-- Anti-circularity: If only smooth data, require actual uniformly bounded approximants or native propagation; density alone fails. G030 only for bounded-layer option.
+-- Paper notes: N5; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [AB] endpoints/DIFFERENTIAL_CLOSURE_ENDPOINTS.json: AB20–AB64; AB22 bounded layer; AB23 escape; AB28 viscosity scaling. Limitation: Derivation index, not verified Lean declarations; AB63 open and AB64 conditional.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [ROOTDOC] endpoints/GGH_ENDPOINT.txt: GGH root §1; Candidate 1 §2–4. Limitation: Original safe H^s root; no universal existence or uniform floor supplied.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: MEASURED_ASSEMBLY; direct MM contracts: MM02,MM22; group MM contracts: MM18,MM02,MM22.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

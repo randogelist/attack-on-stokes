@@ -1,0 +1,13 @@
+-- G051 GGH_TANGENT_LIBRARY: comment-only group navigation.
+-- Role SPECTRAL_SUPPORT; inputs G018; output Finite orthonormal library with coefficient isometry and nested exhaustive basis in separable native X.; guard Allow finite-dimensional exhaustion; do not assume every prime-band label is basis vector.; notes none.
+-- GGH-0501: GGH_0501.lean — Prove separability of the native trajectory Hilbert space from its Stokes coordinates.
+-- GGH-0502: GGH_0502.lean — Choose a countable dense sequence of real solenoidal smooth coordinate paths.
+-- GGH-0503: GGH_0503.lean — Remove redundant vectors and construct orthonormal directions by Gram-Schmidt.
+-- GGH-0504: GGH_0504.lean — Justify completion if the Hilbert space is infinite-dimensional and the dense list is not independent.
+-- GGH-0505: GGH_0505.lean — Define each finite library by a finite sequence of actual trajectory vectors.
+-- GGH-0506: GGH_0506.lean — Prove orthonormality in the exact graph Hilbert inner product.
+-- GGH-0507: GGH_0507.lean — Define the isometric inclusion i_m from its finite coefficient space.
+-- GGH-0508: GGH_0508.lean — Define the adjoint coefficient extraction i_m^* using the native inner product.
+-- GGH-0509: GGH_0509.lean — Construct the finite-rank orthogonal projector P_m=i_m i_m^*.
+-- GGH-0510: GGH_0510.lean — Register the library type and its exact path-space realization for finite certificates.
+-- Review all matching donor contracts. No actual imports or proof.

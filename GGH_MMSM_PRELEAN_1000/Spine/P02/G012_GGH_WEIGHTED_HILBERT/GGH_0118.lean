@@ -1,0 +1,16 @@
+-- GGH-0118 | G012 | GGH_WEIGHTED_HILBERT | E0118 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Prove completeness of the weighted product without assuming trajectory solvability.
+-- Retained local instructions: Use product completeness with equivalent positive scaling.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: COMMON; candidate inputs (group-level, not Lean imports): G002
+-- Group output: Complete real weighted initial/forcing Hilbert sum Y with viscosity factor nu^-1.
+-- Anti-circularity: Both terms in norm square nonnegative and finite; check scale sqrt(nu) when extracting forcing.
+-- Paper notes: N0; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [REFINEMENTS] endpoints/BRIDGE_NATIVE_SOURCE_REFINEMENTS.md: ML_BESSEL; ML_GNS; ML_IFT; native-source refinement catalog. Limitation: Mathlib declarations located in indexed revision; multiplier normalization and native product/trace hypotheses remain.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [STOKES] Spine/M01/CriticalStokes.lean: AttackOnStokes.CriticalStokesData; AttackOnStokes.criticalHeat_zeroTrace_split; AttackOnStokes.criticalHeat_normSq_split; AttackOnStokes.criticalDuhamelGraph; AttackOnStokes.criticalDuhamelGraph_add. Limitation: Abstract Stokes contract assumes its native coordinate realization; not a construction of actual Sobolev spaces.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: NATIVE_FOUNDATION; direct MM contracts: none; group MM contracts: none.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.

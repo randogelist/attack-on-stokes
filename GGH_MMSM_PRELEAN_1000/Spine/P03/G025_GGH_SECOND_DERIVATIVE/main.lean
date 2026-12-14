@@ -1,0 +1,13 @@
+-- G025 GGH_SECOND_DERIVATIVE: comment-only group navigation.
+-- Role COMMON; inputs G024; output D²F=-2Q_sym, higher derivatives zero, exact midpoint relation F(u)-F(v)=L_{(u+v)/2}(u-v).; guard Use actual symmetry or symmetrize Q; midpoint is in convex graph space, not necessarily a solution.; notes N0, N2.
+-- GGH-0241: GGH_0241.lean — Differentiate the operator-valued map u -> L_u.
+-- GGH-0242: GGH_0242.lean — Identify D^2F(u)[h,k]=-2Q(h,k) for the symmetric convention.
+-- GGH-0243: GGH_0243.lean — Prove the bilinear derivative is continuous and independent of u.
+-- GGH-0244: GGH_0244.lean — Prove symmetry of the second derivative in the native real Hilbert space.
+-- GGH-0245: GGH_0245.lean — Show the third derivative and every higher derivative vanish.
+-- GGH-0246: GGH_0246.lean — Establish globally C^2, indeed polynomial smoothness, of the safe graph.
+-- GGH-0247: GGH_0247.lean — Bound the variation of L_u on arbitrary path pairs.
+-- GGH-0248: GGH_0248.lean — Derive the exact Taylor formula with no omitted higher-order term.
+-- GGH-0249: GGH_0249.lean — Verify the corresponding derivatives for the native graph by composing with S_T.
+-- GGH-0250: GGH_0250.lean — Register C^2 regularity as the noncircular prerequisite for the certificate-flow vector field.
+-- Review all matching donor contracts. No actual imports or proof.

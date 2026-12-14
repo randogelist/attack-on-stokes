@@ -1,0 +1,13 @@
+-- G057 GGH_SCHUR_REDUCTION: comment-only group navigation.
+-- Role SPECTRAL_SUPPORT; inputs G055; output Finite least-squares normal equation and minimum residual with range-restricted pseudoinverse.; guard Check b perpendicular ker Xi; singular blocks require range and minimum-norm convention.; notes none.
+-- GGH-0561: GGH_0561.lean — Define the finite least-squares residual map c->r-Xi_m c.
+-- GGH-0562: GGH_0562.lean — Expand its squared norm into the exact coefficient quadratic form.
+-- GGH-0563: GGH_0563.lean — Identify the normal equations C_m c=b_m.
+-- GGH-0564: GGH_0564.lean — Prove b_m lies in the range of C_m in the finite-dimensional setting.
+-- GGH-0565: GGH_0565.lean — Construct the minimum-norm solution using the finite pseudoinverse.
+-- GGH-0566: GGH_0566.lean — Compute the minimum residual squared norm ||r||^2-b_m^*C_m^dagger b_m.
+-- GGH-0567: GGH_0567.lean — Introduce a split of coefficient variables into retained and eliminated coordinates.
+-- GGH-0568: GGH_0568.lean — Derive the Schur-complement minimization formula under the explicit invertible-block hypothesis.
+-- GGH-0569: GGH_0569.lean — Treat singular blocks by a justified pseudoinverse or restriction to their ranges.
+-- GGH-0570: GGH_0570.lean — Register the calibrated finite residual and response-ellipsoid identities used by QFB.
+-- Review all matching donor contracts. No actual imports or proof.

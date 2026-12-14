@@ -1,0 +1,13 @@
+-- G063 GGH_GRAM_DUALITY: comment-only group navigation.
+-- Role SPECTRAL_SUPPORT; inputs G061, G062; output Full inverse Gram correspondence G^-1=R*R, optional closed-range pseudoinverse variant.; guard Check order of operator products and source/target; kernel case separately proved.; notes N0.
+-- GGH-0621: GGH_0621.lean — Compute G_u^{-1}=(L_u^*)^{-1}L_u^{-1} when L_u is invertible.
+-- GGH-0622: GGH_0622.lean — Prove G_u^{-1}=R_u^*R_u by the adjoint inverse identity.
+-- GGH-0623: GGH_0623.lean — Verify both inverse compositions directly on the native Hilbert target.
+-- GGH-0624: GGH_0624.lean — In a separate closed-range setting, define the Moore–Penrose inverse on the orthogonal range decomposition.
+-- GGH-0625: GGH_0625.lean — Prove boundedness of that inverse under the closed-range hypothesis.
+-- GGH-0626: GGH_0626.lean — Identify the corresponding positive response Gram with the pseudoinverse of the tangent Gram.
+-- GGH-0627: GGH_0627.lean — Track the kernel projection in all identities involving a noninvertible derivative.
+-- GGH-0628: GGH_0628.lean — Establish finite-dimensional pseudoinverse duality for Xi_m without assuming full target surjectivity.
+-- GGH-0629: GGH_0629.lean — Compare full response and finite-library response only via their actual range and limit interfaces.
+-- GGH-0630: GGH_0630.lean — Register the inverse case as the direct GGH route and the closed-range case as a supporting extension.
+-- Review all matching donor contracts. No actual imports or proof.

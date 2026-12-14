@@ -1,0 +1,16 @@
+-- GGH-0881 | G089 | GGH_PRIME_OSGOOD_CONDITION | E0631 | COMMENT-ONLY V6 PUBLICATION MAP
+-- Original inspected source: randogelist/attack-on-stokes@b7819c6b9a35400978f9e448993ad10c7fe70b13. Stable ID and acceptance objective preserved from V3 index; V4 MMSM crosswalk retained.
+-- Review state NOT_ASSESSED; no new native evidence. PLANNING_CONTRACT (not a closed theorem).
+-- Original objective: Define the oriented flux D_T(a)=[-Dq_W(a)[a]]_+/phi(q_W(a)) on nonzero admitted data only.
+-- Retained local instructions: Define oriented flux on D\{0}.
+-- V3 refinement: Apply group interface and review template to the preserved local objective.
+-- Group role: OPEN_B; candidate inputs (group-level, not Lean imports): G087, G088
+-- Group output: Actual ambient locally bounded K (AB63) or independent oriented integral for first radial component.
+-- Anti-circularity: Open; local boundedness on admitted set alone is automatic and insufficient; no majorant using solution beyond first endpoint.
+-- Paper notes: N5; see CLOSURE_REFINEMENTS.md and SAFE_CONSTRUCTIONS.md in this package.
+-- Project donors (source matching required):
+-- [RADIAL] endpoints/DIFFERENTIAL_CLOSURE.txt: AB38; AB39; AB59–AB64. Limitation: Weighted observable and derivative, scalar tower identity, conditional AB64; AB63 and path bound explicitly open.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- [AB] endpoints/DIFFERENTIAL_CLOSURE_ENDPOINTS.json: AB20–AB64; AB22 bounded layer; AB23 escape; AB28 viscosity scaling. Limitation: Derivation index, not verified Lean declarations; AB63 open and AB64 conditional.. Evidence: STATIC_REUSE_CANDIDATE_NOT_A_NEW_PROOF.
+-- MMSM role: RADIAL_ROUTE_SUPPORT; direct MM contracts: none; group MM contracts: MM16.
+-- MMSM use: keep the measured carrier, selected exact trace, fixed law, and deterministic GGH target separate; follow corresponding MM leaf. Universal GGH is a sufficient donor, not a required MMSM premise.
+-- Acceptance: exact stated local objective with matching carrier and explicit hypotheses; no provider assumed, no silent CX; any unresolved estimate stays open. No executable Lean or evidence promotion.
