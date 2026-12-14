@@ -1,0 +1,90 @@
+CX_GRC_RH_BKQRH_CONVERSE
+========================
+DATE: 2026-12-14
+BRANCH: main
+MODE: B-Tier / A-Tier preparation
+STATUS: PREPARED, UNCOMPILED. No new native work pass.
+TARGET: Converse of (GRC and RH) -> BKQRH -> universal odd-zeta
+        irrationality (O), keeping the frozen CX_GR bridge explicit.
+        Full unrestricted converse remains open at WX-C01.
+
+BASELINE AND EVIDENCE
+  Parent source: 31f4805e30c57edd3d3f69d411bfda64b5135a21
+  Paper dossier:
+    https://github.com/randogelist/BKQRH/blob/main/URH/CX_GR_B-TIER.txt
+    v1.2, publication 24bee2a1bf979a5cbc0136f6f9f3216eb9cc47a1
+  Provider observation: 65bf1f1591988e0fb3b73260a2bee50ab815506d
+  Prior Literature.main request:
+    bkqrh-literature-31f4805-e01-r1
+    scheduler submission e833fbb196f4b1a2fc702503c1b300c92ce6a050
+    worker leaner-e-01, USER-REPORTED PASS only.
+    No matching native terminal receipt independently verified here.
+  All existing source modules and prior evidence classifications preserved.
+
+CONTEXT AND EXACT SCOPE
+  CX_GRC A: the all-place GRC proposition relative to the inherited typed
+    automorphic interface A. Genuine literature-domain coverage and
+    temperedness interpretation remain external.
+  CX_RH: literal Mathlib RiemannHypothesis.
+  CX_GR A D: CX_GRC A iff RAM_BKQR D, the admitted bidirectional bridge.
+    Its forward and reverse directions remain unproved independently.
+  CanonicalBKQRData / CanonicalBKQROddData: inherited explicit analytic
+    identity providers. The latter supplies O -> rho=0.
+  O := AllOddIrrational, the literal Mathlib odd-zeta irrationality
+    statement in the prior package. No OZI notation ambiguity.
+  No new conjecture admitted; no new global Lean axiom declaration.
+
+BX-C01 — BKQRH -> GRC and RH
+  Reverse the existing conditional equivalence GRC and RH iff BKQRH.
+  Dependencies: CX_GR and CanonicalBKQRData.
+
+BX-C02 — RH and O -> BKQRH
+  Reverse the canonical BKQR equivalence BKQRH iff RH and O.
+  Dependencies: CanonicalBKQROddData. No CX_GR or GRC required.
+
+BX-C03 — O -> GRC
+  Reverse GRC iff O, obtained from CX_GR and the residue decoder.
+  Dependencies: CX_GR and CanonicalBKQROddData. No RH required.
+
+BX-C04 — RH and O -> BKQRH and (GRC and RH)
+  Compose BX-C02 and BX-C01.
+  The RH premise is explicit and not deduced from O.
+
+BX-C05 — (GRC and RH) iff (RH and O)
+  Compose GRC and RH iff BKQRH with BKQRH iff RH and O.
+  Dependencies: CX_GR and CanonicalBKQROddData.
+
+BX-C06 — EXACT UNRESTRICTED ARITHMETIC CONVERSE REDUCTION
+  (O -> BKQRH) iff (O -> RH).
+  Forward: BKQRH entails RH by the canonical equivalence.
+  Reverse: combine O -> RH with O and apply BX-C02.
+  Dependencies: CanonicalBKQROddData; no CX_GR.
+
+BX-C07 — EXACT UNRESTRICTED FULL CHAIN REDUCTION
+  (O -> BKQRH and (GRC and RH)) iff (O -> RH).
+  Forward: project RH from the conclusion.
+  Reverse: combine O -> RH with O and apply BX-C04.
+  Dependencies: CX_GR and CanonicalBKQROddData.
+
+WX-C01 — DERIVE RH FROM UNIVERSAL ODD-ZETA IRRATIONALITY
+  O -> RH.
+  This is the exact remaining implication for the unrestricted converse
+  in the standing conditional context, not a proved theorem, not an
+  impossibility statement, and not an additional admitted CX.
+  Without the standing context, independent CX_GR and analytic/interface
+  providers remain separate obligations; !DIR is not established.
+
+NATIVE CANDIDATE
+  package: BKQRH_OZI
+  target: +BKQRH_OZI.RHRamanujan.Literature.Converse.main:leanArts
+  Lean: leanprover/lean4:v4.33.0
+  Mathlib: db584cd6d46c92f209a44c0f1c829460d327499d
+  7 public endpoints and 7 source-only #print axioms commands.
+  The candidate checks the conditional converse and its obstruction
+  equivalence, not WX-C01 itself.
+  Native worker assignment for this new exact target required separately.
+  No local Lean, native execution, CI submission, provider-pin adoption,
+  proof certification, database admission, or binary publication.
+
+Remaining WX endpoints: 1
+RH-conditioned converse subtarget: 0 WX (paper-closed).
