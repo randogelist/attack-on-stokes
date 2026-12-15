@@ -123,6 +123,14 @@ globs = [
   "FRONTDOOR_SPECIALISATION_2.Target_Theorem",
 ]
 
+[[lean_lib]]
+name = "Fdsp2Hypertranscendence"
+roots = []
+globs = [
+  "FDSP2_HYPERTRANSCENDENCE.main",
+  "FDSP2_HYPERTRANSCENDENCE.Spine.+",
+]
+
 # Stable Lean-level links to native project endpoints.
 [[lean_lib]]
 name = "NativeImports"
