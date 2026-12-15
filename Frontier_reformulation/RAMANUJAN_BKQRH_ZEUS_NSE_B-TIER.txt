@@ -1,0 +1,1253 @@
+GOD-COMPLEX                                                    15 December 2026
+RAMANUJAN_BKQRH_ZEUS_NSE                                     B-Tier  |  v1.1
+Branch: main        Root status: OPEN        Evidence: mathematical derivation
+══════════════════════════════════════════════════════════════════════════════
+
+Revision 1.1  |  New results and reading order
+
+§11 gives a sharp bound on prime coefficient approximation with growing
+arithmetic degree, derivative order and coefficient size. §12 derives a
+rational test on short integer progressions and checks four orders using
+two truncations. §13 measures the fraction of a rising enstrophy record
+where the positive intermediate strain is large. At each fixed radius
+the worst such fraction tends to one or eventually vanishes. §14 combines
+the arithmetic and fluid tests without needing the unknown moment entries.
+§15 supplies the original CROWN independence argument. The four implications
+in §17 are still open. No change to MMSM_ALL_DIMENSIONS_BOTH_DOMAINS.
+
+01   Requested theorem and precise meanings
+
+     (Ramanujan ∧ RH)  ⇔  BKQRH  ⇔  ZEUS  ⇔  NSE regularity
+
+The unresolved issue is whether the arithmetic and fluid tests vanish
+together. We can put them in the same differential field and prove exactly
+how the differential transcendence degree changes in every case. The tests
+can also be compared at the same integer degree n. Neither construction
+by itself forces their outcomes to agree.
+
+G    Generalized Ramanujan for every unitary cuspidal GL_d over every
+     number field, d ≥ 1, at every place, including the archimedean and
+     ramified places. The condition is temperedness of each local component.
+H    Classical RH for the Riemann zeta function. Write A = G ∧ H.
+B    Canonical BKQRH for every zero of 𝓑 in 0 < Re s < 1.
+O    ζ(2k+1) is irrational for every integer k ≥ 1.
+I    The frozen ZEUS_IDENTITY of §03, including the independence of the
+     original KINGS and CROWN families. See §§03 and 15 for the proof.
+Z    The ZEUS test for 𝓑 from the preceding discussion, namely that 𝓑 is
+     differentially algebraic over the original ZEUS field 𝒵.
+S    Global smooth solvability for all smooth, real, divergence-free,
+     mean-zero initial velocities of unforced incompressible NSE on the
+     unit three-torus and every positive viscosity. Failure means one
+     finite maximal smooth lifespan. This is the deterministic assertion.
+
+CORRECTION: I and Z are distinct propositions. I concerns the original
+generators. Z asks what happens on adjoining 𝓑. The name ZEUS_IDENTITY
+continues to mean I. In particular I cannot be silently redefined as Z
+or as H ∧ Z. The following three readings have different logical costs.
+
+     Literal named theorem     A ⇔ B ⇔ I ⇔ S                   WX01–WX04
+     Test from the discussion  A ⇔ B ⇔ Z ⇔ S                   WX01–WX03
+     RH included in the test   A ⇔ B ⇔ (H ∧ Z) ⇔ S             see §09
+
+The literal theorem is the full target of this file. The middle row gives
+the separate result if “ZEUS” denotes the test just introduced for 𝓑.
+The third row records the exact BKQRH reformulation. Under an explicit
+CX_RH the last two rows agree. The literal theorem, with the on-paper I,
+requires actual truth of all its nodes. An equivalence among three open
+statements could otherwise hold with all three false.
+
+The scope of S follows [2]. The separate unramified-over-ℚ target,
+the almost-sure certificate problem canonical_NSRH, and regularity on
+other domains or in other dimensions have their own quantifiers. No
+equivalence with those problems is assumed here.
+
+02   Endpoint and dependency index
+
+AX entries are inherited project identities at their stated scope. BX
+entries are on-paper results. Standard inputs are listed in §16. WX entries
+are precisely the remaining proof obligations in this file. The existing
+source dossiers keep their own counts.
+
+ID     Result or missing proof                                  Dependencies
+──────────────────────────────────────────────────────────────────────────────
+AX01   Original CROWN theorem and KINGS Jacobian                 [1], §§03,15
+AX02   BKQR coefficients, residue and disk lemma                 [4]–[6]
+AX03   H¹ theory, localization, Galerkin stability               [2] §§04–05
+AX04   Compact moment compression estimate                        [2] §§07–09
+BX01   Independence after adjoining ζ(s−1)                      AX01, §03
+BX02   B ⇔ H ∧ Z and the two relative degrees                   AX02, BX01
+BX03   All-place norm and classical RH sequences                §05, ST1–ST2
+BX04   Periodic regularity and the localized coefficients        AX03, §06
+BX05   Jacobi inverse norm and exact finite cutoff in degree     AX04, BX04
+BX06   Joint independence of the active dyadic traces            §07, ST3
+BX07   Relative rank formula and the translate family            BX01–BX06
+BX08   Exact comparison criterion for each direction              BX02–05
+BX09   Three directed implications and the literal ZEUS case     BX08, AX01
+BX10   Local forms, strict upper bounds and obstruction          BX02–05, §10
+BX11   Prime coefficient bound under explicit size limits        §11.1
+BX12   Sharpness at the boundary with variable fields           §11.2
+BX13   Finite rational windows for the odd-zeta condition        §12
+BX14   Denominator exclusions at orders 3, 5, 7 and 9           §12.1, [8]
+BX15   Rising records and the intermediate strain eigenvalue     §13.1
+BX16   Zero-or-one limit and the finite Galerkin comparison      §13.2–13.3
+BX17   Equivalent finite comparisons for WX02 and consequence    §14
+WX01   A ⇒ Z                                                     §§08,11–12
+WX02   Z ⇒ S                                                     §§08,13–14
+WX03   S ⇒ A                                                      §08.3
+WX04   I ⇒ Z  (literal ZEUS_IDENTITY only)                        §09
+
+CX ledger. The main reductions admit no conjecture. The enlarged class
+in §11.1 explicitly assumes G for its automorphic coefficient bound.
+In §09, CX_RH means H and CX_GR means the separate
+conjectural equivalence G ⇔ |1+4ρ|=1 from [7]. No arithmetic-to-fluid
+implication is admitted. No conjecture is inferred from its label.
+
+03   BX01  Extending ZEUS by the backward zeta shift
+
+Let D = −d/ds. Work with meromorphic functions on sufficiently far right
+half-planes, identified on overlaps. Angle brackets mean differential
+field generation using this one derivation. Write
+
+    𝒵 = ℂ(s)⟨Lχ,Fχ,Gχ,H_{u,q,a}⟩.
+
+Use one fixed W(n)=A₀(n⁻²) for all sufficiently large n, arbitrary finite
+values elsewhere, where A₀ is analytic near 0 and has two distinct nonzero
+positive-degree Taylor coefficients. For primitive characters χ, including
+the conductor-one character, set
+
+    (Lχ,Fχ,Gχ)(s) = ∑_{n≥1} χ(n)n^(−s) (1,W(n),Λ(n)W(n)).
+
+Here Λ is the von Mangoldt function. In particular ζ belongs to 𝒵.
+The CROWN labels are u,q real and a complex. Put
+
+    ε_j = 3^(−j²−j−1)(log 3)^(j+1),    λ_j = (1+ε_j)²,
+    ω_j = 3^j + ε_j,
+    H_{u,q,a}(s) = ∑_{j≥1} 2^(−j) exp(iu(λ_j−1)² + 2πiqω_j − (s+a)λ_j).
+
+The assertion I is joint algebraic independence of all D-derivatives of
+these indexed families, at distinct labels and derivative orders, over
+ℂ(s), with differential transcendence degree 𝔠 = 2^ℵ₀ and the phase law
+∂_u H = i(D−1)²H. The phase law follows termwise by normal convergence.
+Derivatives in u are not extra independent variables. The stronger base
+used for CROWN alone in §15 contains all absolutely convergent ordinary
+Dirichlet series. Using that larger field as 𝒵 would put 𝓑 there from the
+outset. No closure under backward translation of Lχ is included either.
+
+Claim. Y(s)=ζ(s−1) is differentially transcendental over 𝒵. In fact the
+same proof allows adjoining all ζ(s−t), real t>0, jointly.
+
+Proof. Test finitely many labels and derivative orders. The KINGS argument
+of [1] uses independent formal prime variables X_p for p^(−s), with
+multiplication corresponding to Dirichlet convolution. Replace Gχ by
+Vχ=DFχ−Gχ, an invertible differential change. It suffices to treat the
+transformed list because substitution on the formal differential polynomial
+ring has an inverse. At X_r=T for one prime r coprime to all conductors and
+all other variables zero, form the columns ∂/∂X_p, p≠r. Divide the Vχ rows
+by T. They were divisible by T since log p−Λ(p)=0. Writing x=log p, the
+constant terms in these rows and in the additional rows are
+
+    D^m Lχ             χ(p)x^m
+    D^m Fχ             χ(p)x^m W(p)
+    D^m Vχ             χ(pr)(x+log r)^(m+1) W(pr)
+    D^m ζ(s−t)         p^t x^m.
+
+In any linear relation among the rows, take the largest t with a nonzero
+polynomial multiplier. After division by p^t its polynomial in x must tend
+to 0 along the primes. All smaller positive shifts and all original rows
+are exponentially smaller in x up to powers of x. This is impossible for
+a nonzero polynomial. Remove each shift in decreasing order.
+
+For the remaining rows, in each reduced residue class modulo the common
+conductor multiple, the relation becomes
+
+    P(x)+Q(x)A₀(e^(−2x))+R(x)A₀(r⁻²e^(−2x))=0.
+
+Primes in this class have unbounded x. The first nonzero polynomial in the
+expansion in e^(−2x) would dominate the tail. Thus all vanish. Two distinct
+positive Taylor indices k force Q+r^(−2k)R=0 at two distinct multipliers,
+giving Q=R=P=0. Orthogonality of the induced distinct characters and the
+linear independence of the indicated powers recover every original row.
+
+Therefore some finite square minor is nonzero. After restriction to those
+primes and r the formal Jacobian has full row rank over its fraction field.
+A nonzero relation of minimal total degree, differentiated in the selected
+prime variables, would make all its formal partial derivatives vanish at
+the series. At least one is a nonzero polynomial of lower degree. This
+contradicts minimality. Coefficientwise uniqueness after clearing rational
+functions of s follows by extracting powers of s as in §07. Finally, all
+the added series and their derivatives converge absolutely far enough to
+the right. The CROWN theorem over ordinary Dirichlet series [1, Theorem 1]
+therefore applies to the enlarged arithmetic list. This proves BX01.
+
+04   BX02  What the BKQR function detects
+
+Use the prime-pair definition in [4]. For k≥1 put g=2k+1,
+
+    t_k(p)=p^(3k−1)(p−1)∑_{m<p} m^(−g),       a_k=ζ(g)−1,
+    W_k(p)=1−g^(−5v_g(p−1)),   v_g(b)=max{h≥0 : g^h divides b}.
+
+Here m starts at 1. This uses the whole base g, even if composite. On
+primes p≤X with p≡1 modulo j!, normalize the weights W_k(p) to sum to 1.
+Let c_k(n) be the expectation of (1−2‖t_k(p)−t_k(q)‖_{ℝ/ℤ})^(n−1)
+for two independent draws, first taking X→∞ and then j→∞. At n=1 take
+the kernel identically 1. For Re s>2,
+
+    𝓑(s)=∑_{k≥1} a_k ∑_{n≥1} n^(1−s)c_k(n).
+
+AX02. The coefficient calculation [5] gives c_k(n)=1/n if ζ(g) is
+irrational and 1 if it is rational. The former uses prime polynomial
+equidistribution after the harmonic tail expansion. In the latter case
+the rational polynomial phase is constant modulo one on sufficiently
+deep factorial progressions in the limit. The two independent uniform
+phases give integral 1/n, and equal limiting point masses give 1.
+Also ∑ a_k=∑_{m≥2}1/[m(m²−1)]=1/4 by telescoping. Thus
+
+    𝓑(s) = (1/4−ρ)ζ(s)+ρY(s),
+    ρ = Res_{s=2}𝓑(s) = ∑_{k≥1, ζ(2k+1) rational} a_k.
+
+Each a_k>0. Apéry's theorem removes k=1 and the remaining sum is <1/16
+by comparing m⁻² with 1/4 in the telescoping sum. By [6] the zero s(u)
+of (1−u)ζ(s)+uζ(s−1) in |s−(0.67+14.15i)|<0.22 is unique and simple
+for 0≤u≤1/4. Its real part starts at 1/2 and has derivative between
+20/19 and 20/11. Since 4𝓑 corresponds to u=4ρ, B forces ρ=0. In that
+case 𝓑=ζ/4 and the full-strip assertion is exactly H. Conversely H and
+ρ=0 suffice. The disk test alone detects only ρ=0.
+
+Write δ_B=dtrdeg_{𝒵} 𝒵⟨𝓑⟩. If ρ=0 then 𝓑∈𝒵. If ρ>0 then
+𝒵⟨𝓑⟩=𝒵⟨Y⟩ by solving the linear formula for Y. By BX01,
+
+    δ_B = 0 if ρ=0,     δ_B = 1 if ρ>0,
+    Z ⇔ (δ_B=0) ⇔ (𝓑∈𝒵) ⇔ (ρ=0) ⇔ O,
+    B ⇔ H ∧ Z.                                                        (1)
+
+These are relative degrees. The absolute degree 𝔠 of ZEUS is unchanged
+by adjoining one new generator. Likewise I alone tests no residue.
+
+An exact sequence comes from the actual Dirichlet coefficients. Let [m]
+denote the coefficient of m^(−s). For n≥1 define
+
+    Z_n = [4^n](4𝓑) = 1+4ρ(4^n−1).                                  (2)
+
+Under Z every term is 1. Under ¬Z one has 4ρ·4^n ≤ Z_n ≤ 4^n.
+No oracle for ρ is supplied. Formula (2) also gives the original nested
+prime-pair expression Z_n=4^(n+1)∑_k a_k c_k(4^n).
+
+05   BX03  Genuine Ramanujan tests and RH
+
+05.1   All places
+
+A test F=(K,d,π,v,f) has the quantifiers of G, with f∈C_c(GL_d(K_v)).
+Use the same Haar measure in π_v(f) and the left regular representation
+λ_v(f). Normalize ‖λ_v(f)‖≤1 and ‖π_v(f)‖≤2. Write 𝓕_n for the normalized
+tests with ‖f‖₁≤n. Define
+
+    g_n = sup({1} ∪ {‖π_v(f)‖² : F∈𝓕_n}),       G_n=g_n^n.
+
+By weak containment, G gives g_n=1 for all n. If G fails, some actual
+g∈C_c has a=‖π_v(g)‖>b=‖λ_v(g)‖. Write g⋆ for the involution of the
+group algebra. For sufficiently large k the test
+
+    f=2(g⋆ * g)^{*k}/a^(2k)
+
+has norms 2 and 2(b/a)^(2k)≤1 respectively, by positivity and convolution.
+Its L¹ norm is finite. Thus ¬G gives g_n=4 for every sufficiently large n.
+This covers all places. The scalar 1+4ρ is not asserted to occur among
+these local components.
+
+05.2   A test for H independent of G
+
+Put ξ(s)=s(s−1)π^(−s/2)Γ(s/2)ζ(s)/2 and define real coefficients ℓ_m by
+
+    log(ξ(1/(1−z))/ξ(1)) = ∑_{m≥1} ℓ_m z^m
+
+near z=0 with logarithm zero there. These are Li's coefficients divided
+by m. They are all nonnegative under H. If H fails they are unbounded
+below. Here is a proof of both claims.
+
+Under H the even entire function ξ(1/2+w) of order one has its zeros
+at ±iγ, paired with multiplicities. Its Hadamard product pairs the two
+factors into 1+w²/γ². The linear exponential vanishes by evenness and
+the product converges since ∑_{γ>0} γ⁻²<∞. There is no real nontrivial
+zero, as follows on (0,1) from the alternating eta series. Normalize at
+s=1. Each pair ϱ=1/2+iγ and its conjugate contributes the factor
+
+    (1−u z)(1−conj(u)z)/(1−z)²,       u=ϱ/(ϱ−1),       |u|=1.
+
+Its logarithmic coefficient is 2(1−Re(u^m))/m≥0. Local normal convergence
+of the paired product and the logarithm near 0 justifies adding the
+coefficients.
+
+If H fails, symmetry gives a zero with real part >1/2. Its image
+z=1−1/ϱ lies inside the unit disc. The logarithm has a singularity
+there, so its Taylor radius r is positive and <1. If all ℓ_m≥−C with
+C≥0, adding Cz/(1−z) makes all coefficients nonnegative and preserves
+this radius. Pringsheim's theorem forces a singularity at the positive
+real r. But ξ(1/(1−x)) is positive and finite for 0≤x<1, giving analytic
+continuation of the real logarithm through r. This is a contradiction.
+
+Write [x]_+=max(x,0). Define the bounded bases and their powers
+
+    h_n = min(4,max({1} ∪ {[−ℓ_m]_+ : 1≤m≤n})),      H_n=h_n^n,
+    A_n = max(G_n,H_n),          B_n = max(H_n,Z_n).
+
+Thus H_n is identically 1 under H, and eventually 4^n otherwise. The
+same alternatives hold for A_n with A. For B_n the two alternatives
+are 1 and comparability with 4^n by (1)–(2). The normalization at 4
+is chosen for comparison. Equal growth scales are not a transfer law.
+
+06   BX04–BX05  The actual periodic evolution at a fixed data radius
+
+Use normalized Haar measure on (ℝ/ℤ)³. Data are real solenoidal mean-zero
+vector fields. Let P be Leray projection, P_N the Fourier cutoff at
+0<|k|≤N, and L=−Δ. The cutoff solution is defined by
+
+    u_N′+νLu_N+P_N P((u_N·∇)u_N)=0,           u_N(0)=P_N a.
+
+Set K_N=‖u_N‖₂²/2 and E_N=‖∇u_N‖₂²/2. Write K₀(a),E₀(a) for the
+unprojected initial energies. The substitution u_ν(t,a)=νu₁(νt,a/ν)
+holds at every cutoff and for strong solutions. It suffices to take ν=1
+and all positive integer radii R. Put V=H³_{σ,0}, D_R={a∈V:‖a‖_{H³}<R},
+
+    Y_R=sup_{a∈D_R,N≥1,t≥0} E_N(t)/E₀(a),       0/0 counted as 0.
+
+Then S ⇔ ∀R Y_R<∞. We give the compactness argument because pointwise
+existence alone would not justify an unbounded-data supremum.
+
+Energy and integration by parts give K_N′=−2E_N and, by the mean-zero
+Fourier bound ‖u‖∞≤C‖Lu‖₂,
+
+    E_N′ ≤ (C√(2E_N)−1) ‖Lu_N‖₂².
+
+For E_N≤e_*=1/(8C²) enstrophy is nonincreasing and the region is
+invariant. This controls the ratio for E₀≤e_*. The energy integral forces
+entry into this region before any fixed T>R²/(4e_*). Hence it suffices to
+bound absolute enstrophy on [0,T] for E₀>e_*.
+
+Under S, positive-time smoothing and restart make every H¹ limit of data
+in D_R global as a strong solution. If enstrophies on [0,T] were unbounded,
+the cutoffs would have to tend to infinity on a subsequence by the energy
+bound at fixed N. Compact embedding gives an H¹-convergent subsequence of
+data. Galerkin stability [2, BX02] then gives convergence in C([0,T],H¹)
+to the limit solution, a contradiction. The local estimate used there is
+‖P((u·∇)v)‖_{L²_t L²_x}≤CT^(1/4)‖u‖_X‖v‖_X for X=C_t H¹∩L²_t H².
+It follows from Agmon's inequality and time Cauchy–Schwarz. The Stokes
+energy estimate gives the local contraction with the same constants for
+the cutoffs. Subdivide a compact strong interval to obtain stability.
+Conversely a smooth finite-lifespan solution has unbounded H¹ norm by
+restart. For each desired level take a time below the lifespan and then
+a cutoff approximating that solution there. One fixed ball containing the
+datum gives Y_R=∞, as does every larger ball.
+
+Use a fixed Borel probability μ of full support on V, chosen before R.
+Put b_{R,0}=1 and for m≥1 set
+
+    b_{R,m} = ∫_{D_R} (2/K₀(a)) ∑_{N≥1}2^(−N)
+                       ∫₀^∞ [E_N(t)−2^m E₀(a)]_+ dt dμ(a),
+
+with integrand zero at a=0. Energy gives 1≥b_{R,1}≥b_{R,2}≥⋯≥0.
+Finite-time continuous dependence makes a strict exceedance persist on
+a time interval and an open neighborhood of its datum. Full support then
+gives b_{R,m}>0. Conversely a positive integral requires an exceedance.
+Thus for m≥1,
+
+    b_{R,m}>0 ⇔ Y_R>2^m,      M_R=sup{m≥0 : b_{R,m}>0},
+    S ⇔ ∀R M_R<∞.                                                      (3)
+
+This tests eventual vanishing at each radius. It never replaces a
+deterministic conclusion by a probability-one statement.
+
+For q=1/4 define x_m=q^m, w_m=q^m b_{R,m} and σ_R=∑_{m≥0}w_m δ_{x_m}.
+The moments d_k=∫x^k dσ_R are finite. With indices 0≤i,j≤n set
+
+    K_{R,n}=(d_{i+j}),          K⁺_{R,n}=(d_{i+j+1}),
+    N_R(n)=sup_{deg P≤n, ∫|P|²>0} ∫|P|²dσ_R / ∫x|P|²dσ_R.
+
+The positivity condition uses the same measure. This is the norm of the
+inverse compression of multiplication by x to polynomials modulo their
+nullspace. There is no atom at zero. Thus N_R(n)≤C iff K_{R,n}≼C K⁺_{R,n}
+in the positive semidefinite order, including for singular moment matrices.
+
+The exact estimate from [2] is
+
+    4^{min(n,M_R)} ≤ N_R(n) ≤ 3·4^{min(n,M_R)}.                              (4)
+
+For M_R≤n equality holds on the left by interpolating at the last node.
+For M_R≥n, ∏_{i<n}(x−x_i) proves the lower bound. For the upper bound
+interpolate at x₀,…,x_n. For m>n the Lagrange basis satisfies
+
+    |L_i(x_m)| ≤ q^((n−i)(n−i+1)/2) /
+                 (∏_{j=1}^i(1−q^j) ∏_{j=1}^{n−i}(1−q^j))
+               ≤ (9/4)q^(n−i),
+
+by comparing each factor and using ∏(1−q^j)≥1−∑_{j≥1}q^j=2/3.
+Thus ∑_i|L_i(x_m)|²≤27/5<6. The tail mass is ≤w_n/3 and w_i≥w_n for
+i≤n. Cauchy–Schwarz bounds the tail of the numerator by twice its first
+n+1 terms. The denominator is at least q^n times those first terms.
+This proves (4). In particular
+
+    N_R(n)<4^n ⇔ M_R<n ⇔ Y_R≤2^n ⇔ det K_{R,n}=0,   n≥1.              (5)
+
+The determinant assertion is the Vandermonde rank of the evaluation map.
+Matrix size is finite. The entries still involve limits and integration.
+
+07   BX06–BX07  All four tests in the same differential field
+
+07.1   Traces and the rank formula
+
+Write 𝒦=𝒵⟨Y⟩ with Y=ζ(s−1). Then 𝓑∈𝒦 in both arithmetic cases.
+For a bounded sequence c=(c_m)_{m≥1} and α>0 set
+
+    T_{α,c}(s)=∑_{m≥1}2^(−m)c_m exp(−α 2^(−m)s).
+
+All derivatives converge normally on compact sets. Use three sequences
+
+    U_G=T_{√2,c^G},     c^G_m=(g_m−1)/3,
+    U_H=T_{√3,c^H},     c^H_m=[−ℓ_m]_+/(1+[−ℓ_m]_+),
+    U_R=T_{1,b_R},      b_R=(b_{R,m})_{m≥1}.
+
+The first two scales are chosen to keep the three exponent families
+linearly separable over ℚ. They have no claimed physical interpretation.
+The last trace is the original localized germ of [2] after the substitution
+1−z=e^(−s) near the origin. Its variable s is auxiliary. It is not physical
+NSE time. Below R is fixed when testing independence.
+
+For a finite set of distinct complex shifts a₁,…,a_l one has
+
+    dtrdeg_{𝒵} 𝒵⟨𝓑,U_G,U_H,U_R(s+a₁),…,U_R(s+a_l)⟩
+      = 1_{ρ>0} + 1_{¬G} + 1_{¬H} + l·1_{M_R=∞}.                       (6)
+
+Every finite-support trace is killed by the constant-coefficient operator
+∏_{m in support}(D−α2^(−m)), with the empty product acting as identity.
+The arithmetic cases follow from (1), the support alternatives for G and
+H from §05, and the fluid alternative from (3). The required independence
+for all infinite-support traces together over 𝒦 is proved next.
+
+07.2   Proof of the simultaneous independence assertion
+
+Consider any finite nonempty selection of the scales 1,√2,√3 having
+infinite support. At each scale use one fixed sequence with that support.
+Allow finitely many distinct translates of its trace, and finitely many
+D-derivatives of each. We prove that the resulting list is algebraically
+independent over 𝒦. Only one radius is used at the fluid scale. No
+independence between different radii is presumed.
+
+(a) Uniqueness. After clearing field denominators, a proposed nonzero
+relation is a polynomial in the selected variables whose coefficients are
+polynomials in s, ordinary Dirichlet series and their derivatives, and
+CROWN traces and their derivatives. Choose a line Re s=σ>2 sufficiently
+far to the right for the ordinary series. Products expand absolutely as
+sums of exponentials e^(−βs) with polynomial coefficients of bounded
+degree in s. Their weighted coefficient sums at σ are finite, even if
+the real spectrum has accumulation points. Collect identical frequencies.
+If the sum vanishes, divide on s=σ+iy by its highest power s^L, multiply
+by e^(iβ₀y), and average over 1≤y≤T. Lower powers contribute O(log T/T)
+or less. Dominated convergence for the summable coefficients leaves only
+e^(−σβ₀) times the leading coefficient at β₀. Remove the vanishing top
+power and repeat. Every grouped polynomial coefficient is therefore zero.
+
+(b) Isolating a finite set of possible offsets. Before substitution of the
+selected trace variables, every coefficient frequency belongs to
+
+    β = log n + ∑_j k_j λ_j,   n≥1,  k_j≥0 integers of finite support.
+
+Let V₀=span_ℚ{1,√2,√3}. The λ_j are independent modulo V₀ over ℚ.
+Indeed each is a polynomial in log 3 with rational coefficients and
+distinct highest degree 2j+2. A nonzero rational combination cannot be
+algebraic because log 3 is transcendental. This argument does not assume
+joint independence of log primes and powers of log 3.
+
+Fix a total degree d≥1 maximal among the nonzero polynomial terms. Pick
+one monomial of degree d, one coefficient frequency β and one power of s
+at which its grouped coefficient is nonzero. Consider frequencies β+h
+where h is a sum of d chosen trace frequencies, all at sufficiently late
+indices, with 0<h<1. A competing term has exponent β′+h′, with h′ a sum
+of ≤d trace frequencies. Thus β′≤β+1 and β′−β∈V₀. There are finitely many
+candidate integers n′≤exp(β+1). For each n′ at most one CROWN multiplicity
+vector is possible by independence modulo V₀. Therefore the list of
+offsets β−β′ is finite independently of the late indices.
+
+(c) Binary separation. Write each offset uniquely in the basis 1,√2,√3.
+Each coordinate of h and h′ in this basis is a nonnegative sum of dyadic
+powers. Discard offsets with a nondyadic coordinate. For every remaining
+one, the equality reads h′=h+(β−β′). At sufficiently late indices the
+coordinates of h are too small to offset any negative coordinate. Choose
+the indices later also than the last fractional bit of every positive
+offset coordinate. Use distinct indices within each scale, choosing their
+counts from the multidegree of the monomial in (b). Then h has exactly
+d binary ones in total across its coordinates.
+
+A nonzero nonnegative offset now adds at least one binary one, counting
+integer bits too. It cannot be represented on the right by ≤d individual
+powers of two in the coordinates of h′. Every carry decreases the count.
+Only offset zero survives. Equality forces exactly d terms, with precisely
+the same powers at each scale. In particular no lower-degree monomial or
+other multidegree interferes. This uses the rational independence of
+1,√2,√3 and permits arbitrary coincidences already grouped inside β.
+
+(d) Recovery of the coefficient polynomial. At a scale α put x=α2^(−m).
+The column attached to this index for the selected translate and derivative
+labels is
+
+    v(x)=(x^j e^(−a x))_{(a,j)}.
+
+These columns span their full finite-dimensional space on every infinite
+tail of the support. Otherwise a nonzero exponential polynomial
+∑_a P_a(x)e^(−a x) would vanish on points tending to 0 and hence vanish
+identically. For any one index a, applying the product of
+(d/dx+b)^(deg P_b+1) over b≠a with P_b nonzero kills all other terms.
+On e^(−a x) times polynomials it is injective, since b−a≠0. This forces
+P_a=0, a contradiction.
+
+Take the nonzero multihomogeneous part at the frequency and s-power
+chosen in (b), and polarize separately in each scale. By (a)–(c) the
+coefficient at β+h is the value of this multilinear form on the chosen
+columns times the product of nonzero amplitudes 2^(−m)c_m and the
+factorials of the degrees at the respective scales. It must vanish.
+In each scale choose disjoint finite bases from successive tails, one
+basis per argument. The form vanishes on their Cartesian product, so it
+is zero by multilinearity. This contradicts the choice in (b).
+
+This establishes BX06. The proof uses only the frequency shapes of the
+coefficient field. It needs no assumption that the arithmetic and NSE
+truth values agree. By differential transcendence degree in towers,
+finite-support additions contribute zero and the remaining traces
+contribute exactly as in (6). The same proof applies to any finite
+selection of translates, so for each fixed R,
+
+    dtrdeg_{𝒵⟨𝓑⟩} 𝒵⟨𝓑, U_R(s+a) : a∈ℂ⟩
+      = 0 if M_R<∞,     = 𝔠 if M_R=∞.                                  (7)
+
+For the upper bound there are only 𝔠 generators. For the lower bound
+every finite family is independent even over 𝒦. Taking all radii as well
+gives relative degree 0 under S and 𝔠 under ¬S, since a single fixed
+radius then suffices. No exchange of a supremum over radii with a limit
+over degrees occurs. Taking l=1 and a₁=0 in (6) also gives the exact test
+
+    S ⇔ ∀R  U_R is differentially algebraic over 𝒵⟨𝓑⟩.                 (8)
+
+Consequence. If ρ>0 and M_R=∞ then 𝓑 and U_R are jointly differentially
+independent over 𝒵. A proposed nonzero polynomial relation in their
+derivatives over 𝒵 would rule out this simultaneous failure. The target
+equivalence must allow simultaneous failure in the test reading. Thus
+constructing a relation between the two active traces is a stronger
+restriction than matching their failure indicators in that case.
+
+08   BX08  Exact analytic form of the three transfers
+
+For positive sequences P_n,Q_n write P≲Q if some finite constant C≥1
+satisfies P_n≤C Q_n for every n≥1. Subscripts permit dependence on a
+fixed radius. Let P≍Q denote both inequalities. The four sequences
+
+    A_n       all-place Ramanujan and classical RH       §05
+    B_n       full BKQRH                                 §05
+    Z_n       BKQR coefficient and ZEUS dependence       §04
+    N_R(n)    localized inverse Jacobi norm              §06
+
+are each bounded above and at least 1 in the corresponding good case,
+and comparable to 4^n in the bad case. The good case for the last row
+is M_R<∞. All constants for that row may depend on R.
+
+Fix 1≤β<4, for instance β=2. If P tests a proposition P₀ and Q tests Q₀
+in this manner, then
+
+    P₀ ⇒ Q₀    ⇔    ∃C≥1 ∀n≥1   Q_n ≤ C β^n P_n.                      (9)
+
+Indeed P₀ true and Q₀ false would force c4^n≤C′β^n forever. In every
+other case Q_n/P_n is bounded, so β=1 already works. The argument
+classifies the strength of the comparisons. It does not construct an
+estimate without first knowing the cases. At β=4 the implication from
+the bound fails as a general criterion because every pair has the bound.
+
+08.1   WX01  From Ramanujan and RH to ZEUS dependence
+
+    A ⇒ Z    ⇔    ∃C≥1 ∀n≥1   Z_n ≤ C β^n A_n.                          (10)
+
+This is (9). Under A one has A_n=1. The proposed estimate would give
+4ρ≤C(β/4)^n for every n and hence ρ=0. It is also exactly A ⇒ B
+since A already includes H. The unproved part is (10) for the actual
+prime-pair coefficients and genuine automorphic data.
+
+08.2   WX02  From ZEUS dependence to smooth NSE
+
+    Z ⇒ S    ⇔    ∀R ∃C_R≥1 ∀n≥1   N_R(n) ≤ C_R β^n Z_n.               (11)
+
+Apply (9) separately at each R and then use (3). Equivalently, on each
+ball prove K_{R,n}≼C_R β^n Z_n K⁺_{R,n} at all degrees. When Z holds,
+put n=M_R if M_R≥1 and use the lower bound (4). It first rules out
+M_R=∞, and then gives
+
+    M_R ≤ floor(log C_R / log(4/β)),      Y_R ≤ 2^(M_R+1).
+
+There is an alternative exact criterion using one strict comparison
+per radius, with no arbitrary multiplicative constant.
+
+    Z ⇒ S    ⇔    ∀R ∃n≥1   N_R(n) < 4^n Z_n.                            (12)
+
+When Z holds, (5) makes the right side exactly S. When Z fails, Z_n→∞
+and N_R(n)≤3·4^n for every R, so any n with Z_n>3 works. This proves
+both directions of (12). In matrix form one may seek a single n and
+ε>0 such that K_{R,n}≼(4^n Z_n−ε)K⁺_{R,n}. This avoids requiring a
+strict matrix inequality on common nullspaces. The unknown existence
+of such n for all radii is the same problem as WX02.
+
+08.3   WX03  From smooth NSE to genuine Ramanujan and RH
+
+    S ⇒ A    ⇔    ∃R_* ∃C≥1 ∀n≥1   A_n ≤ C β^n N_{R_*}(n).              (13)
+
+Under S any fixed radius has bounded N_{R_*}, which forces A if (13)
+holds. Conversely, if S⇒A and S holds, any radius works with C=1.
+If S fails, choose the fixed radius containing a smooth singular witness.
+Then N_{R_*}(n)≥4^n≥A_n for every n. This proves the equivalence.
+The comparison covers both S⇒G and S⇒H. A moving radius R(n) would
+not have this consequence. A proof must supply control of the actual
+norms and the zeta test, or otherwise prove the implication.
+
+09   BX09  Proof of the exact logical reduction
+
+09.1   The test on 𝓑
+
+    (A ⇔ B ⇔ Z ⇔ S)   ⇔   (WX01 ∧ WX02 ∧ WX03).                         (14)
+
+The forward implication follows by transitivity. For the converse use
+A⇒Z⇒S⇒A. Then Z implies H through S and A. Identity (1) gives Z⇒B
+and B⇒Z. This proves all requested directions for the test reading.
+In particular the reverse arithmetic arrow B⇒A follows by B⇒Z⇒S⇒A.
+It needs no separate fourth transfer for that reading.
+
+One symmetric criterion equivalent to (14) is
+
+    ∃R₀ ∀R≥R₀    A_n ≍ Z_n ≍ N_R(n)      uniformly in n,              (15)
+                                        with constants depending on R.
+
+If the statements hold, all these sequences are bounded and at least 1
+at every fixed R. If they all fail, choose R₀ containing a singular
+datum and use the 4^n comparisons at all larger radii. Conversely (15)
+forces A and Z to share their truth value. If both hold, every sufficiently
+large ball has finite M_R and smaller balls inherit finiteness by (3).
+If both fail, the sequence for any large fixed ball is unbounded, giving
+¬S. This proves (15) without a uniform bound as R→∞.
+
+09.2   The literal named identity and WX04
+
+Assume the inherited paper proof of I in [1]. The chain requested with
+that exact identity in its third position is equivalent to
+
+    (A ⇔ B ⇔ I ⇔ S)   ⇔   (WX01 ∧ WX02 ∧ WX03 ∧ WX04),
+    WX04               =   I ⇒ Z.                                       (16)
+
+If the left side holds then I gives A,B,S and (1) gives Z, whence every
+listed implication. Conversely (14) together with I⇒Z and the on-paper I
+gives Z,S,A,B, hence the literal chain. Accordingly the fourth obligation
+requires an actual proof of O given the already derived I. The independence
+of the original generators alone has supplied no such proof.
+
+A precise obstruction to one proposed argument is visible in the pencil
+
+    𝓑_t=(1/4−t)ζ+tY,          0≤t<1/16.
+
+The very same ZEUS generators and phase law occur for every t. BX01
+gives relative degree zero at t=0 and one at every t>0. A derivation
+applicable to this whole pencil from I and the displayed analytic shape
+alone cannot force degree zero. The actual t=ρ is selected by the
+prime-pair law. This observation does not disprove any implication for
+that particular t and makes no claim of logical independence in ZFC.
+
+09.3   RH and the scope of the earlier conjectural transport
+
+If the third node is defined separately as Z_H=H∧Z, then B⇔Z_H is
+closed on paper by (1). For A⇔B⇔Z_H⇔S the exact three obligations are
+A⇒Z, (H∧Z)⇒S and S⇒A. Only the middle premise has changed from (14).
+In (11) and (12) substitute B_n for Z_n for this version. In the bad
+case B_n→∞, so the proofs are unchanged. This formulation retains RH
+at the middle node even when no RH assumption is made.
+
+The first adjacent pair alone satisfies
+
+    (A ⇔ B)   ⇔   [H ⇒ (G ⇔ O)].
+
+When H is false both A and B are false. When H is true the two assertions
+reduce to G and O. Hence it is sufficient to prove the arithmetic transfer
+on the RH branch. The standing conjectural equivalence CX_GR of [7] would
+give G⇔O without restricting to that branch, since ρ≥0. It is stronger
+as an input and is kept explicit.
+
+With CX_RH alone, (14) reduces to G⇔O⇔S. With CX_GR alone the adjacent
+pair A⇔B follows, while B⇔Z still needs O⇒H. With both CX_RH and CX_GR,
+the test reading reduces exactly to G⇔S, the deterministic problem in
+[2]. Even with both inputs, the literal reading needs actual truth of G
+and S given I. None of these specializations changes the active count.
+
+10   BX10  Local tests for a possible proof and their limits
+
+10.1   One arithmetic frequency suffices
+
+For the normalized prime law of §04 write M_{k,j}(X) for the weighted
+mean of exp(2πi t_k(p)). The calculation in [5] gives M_{k,j}(X)→0 for
+each fixed j in the irrational case. In the rational case, for all large
+fixed j the phase law converges to a point mass and |M_{k,j}(X)|→1.
+It follows without assuming RH that
+
+    Z ⇔ ∀k≥1 ∀J≥1 ∃j≥J   liminf_{X→∞}|M_{k,j}(X)| < 1.                (17)
+
+Thus WX01 needs only (17) under A. No uniform power saving is required.
+For example, suppose that under H one can find the indicated j and a
+sequence X→∞ on which each mean is a finite sum of normalized traces of
+actual unramified local Satake matrices times coefficients, plus an error.
+If the limsup of the sum of absolute coefficients plus absolute error is
+strictly below 1, G bounds each normalized trace by 1. The triangle
+inequality proves the strict inequality in (17). Such a representation
+with this strict bound is open. An analogous direct proof of (17) using I
+would supply WX04.
+
+10.2   A restriction from multiplicativity
+
+For a(m)=[m](4𝓑)=1+t(m−1), t=4ρ, and distinct primes p,q, direct
+expansion gives
+
+    a(pq)−a(p)a(q)=t(1−t)(p−1)(q−1).
+
+At positive residue this is strictly positive. Consequently a proof
+identifying the actual 4𝓑 with a normalized multiplicative Dirichlet series,
+even away from finitely many places, would already have forced ρ=0.
+One cannot assume an Euler product in order to invoke G. The scalar
+|1+4ρ|=1 has an exact arithmetic meaning, but no genuine local component
+realizing it has been produced.
+
+10.3   Concrete subcases of the physical comparison
+
+If all data in D_R satisfy E₀≤e_* then §06 gives Y_R≤1. Therefore
+N_R(n)=1 for every n and (12) holds already at n=1. This covers the
+small-data regime only. At a general R the strict test (12) could be
+proved by bounding the numerator of the Rayleigh quotient on the whole
+polynomial space. Exhibiting one polynomial with a small quotient does
+not control the supremum.
+
+For a reverse comparison at a fixed R_*, if one normalized local test F
+has ‖π_v(f)‖²>β, it belongs to 𝓕_n eventually. Then (13) would give
+
+    N_{R_*}(n) ≥ C^(−1)(‖π_v(f)‖²/β)^n
+
+for all large n, forcing M_{R_*}=∞. A violation of H makes H_n=4^n
+eventually and yields the same conclusion. Neither phenomenon has been
+derived from the fluid equation. These are consequences any proof of
+WX03 must justify, including the RH part.
+
+11   BX11–BX12  What prime coefficients can detect
+
+11.1   A bound with variable degree, derivative order and coefficients
+
+For a fixed X→∞ use any finite sum W_X of monomials with complex scalar
+coefficients. The list can change with X but is fixed across all primes
+of [X,2X]. We specify the allowed expressions since the size constraint
+below would be false with arbitrary division or translation.
+
+  • Arithmetic factors are D-derivatives of the unshifted KINGS series
+    of §03. Optionally one may also use derivatives of the standard
+    incomplete automorphic L-functions of genuine unitary cuspidal GL_d
+    over K, retaining unramified finite factors with coefficients grouped
+    by integer norm. For that larger class the upper bound assumes G.
+    In both classes one may use ζ_K for the trivial GL₁ character. Its
+    prime coefficient bound is unconditional.
+  • Auxiliary factors are any CROWN traces or traces of §07 with fixed
+    scales 1,√2,√3, their translates and any finite derivatives. Their
+    frequencies are positive and the coefficient sums are absolutely
+    convergent on a common right half-plane for each finite expression.
+    At most L_X=o(log X) such factors occur in each monomial.
+  • The effective arithmetic degree is the sum of 1 per KINGS factor
+    and d[K:ℚ] per automorphic factor, including [K:ℚ] for ζ_K. Each
+    monomial has effective degree ≤ X^(α+o(1)).
+  • In each monomial add all arithmetic derivative orders and one for
+    every Gχ factor containing Λ. This sum is at most
+    (γ+o(1))log X/log log X.
+  • Multiply the modulus of each scalar coefficient by the product of
+    max(1,sup_n |W(n)|) over its weighted KINGS factors. The sum over
+    monomials is at most X^(h+o(1)). The exponents α,γ,h are nonnegative.
+
+Write [log p] for the grouped coefficient at the exponential e^(−s log p).
+For ordinary Dirichlet series this is [p] of §04. There is a set of at
+most X^o(1) exceptional primes in [X,2X] outside which
+
+    |[log p]W_X| ≤ X^(α+γ+h+o(1)).                                      (18)
+
+Proof. Any term involving an auxiliary factor needs log(p/n) equal to
+a sum of at most L_X positive frequencies. Hence n is a positive integer
+strictly below p. Round the late dyadic frequencies to 0 and the late
+CROWN frequencies to 1 with individual errors ≤X^(−4). There are O(log X)
+possible rounded individual values because λ_j−1=O(exp(−c j²)). The sum
+is within X^(−3) of an unordered sum of these values, for X large. The
+number of rounded sums, including all lengths up to L_X, is at most
+
+    binom(O(log X)+L_X,L_X) = X^o(1).
+
+For example its log is bounded by L_X log(e(1+C log X/L_X))=o(log X)
+when L_X>0. Distinct log(p/n) under consideration have spacing at least
+1/(4X²), by comparing the integer cross-products pn′ and p′n and using
+the mean value theorem for log. The reduced numerator of p/n is p.
+Consequently these sums can affect at most X^o(1) primes, independently
+of the number of monomials or the size of the auxiliary amplitudes.
+
+At every other prime, only purely arithmetic monomials contribute. In
+a product evaluated at p, one factor supplies p and all others supply
+the coefficient at 1. KINGS contributes at most the weight bound and
+the indicated log powers. Under G the unramified first coefficient at
+a prime ideal has modulus ≤d. At most [K:ℚ] degree-one prime ideals lie
+over p. Higher residue degrees cannot contribute to the coefficient at p.
+This also gives the unconditional GL₁ estimate for ζ_K by counting.
+Derivatives multiply the coefficient by powers of log p. Summing the
+single-factor contributions and the scalar heights proves (18).
+
+Since [p]𝓑=1/4−ρ+ρp, when α+γ+h<1 we obtain uniformly off the exceptions
+
+    [log p](𝓑−W_X)/p = ρ+o(1).                                        (19)
+
+In particular, matching to o(X) on a fixed positive proportion of primes
+along an unbounded sequence of blocks forces ρ=0, by the prime number
+theorem. The converse uses W_X=ζ/4. The purely KINGS and auxiliary version
+is unconditional. With the larger automorphic class, constructing such
+an approximation under G and H would prove WX01. Its existence has not
+been derived from automorphic temperedness.
+
+11.2   Sharp boundary when fields and coefficients may vary
+
+At α+γ+h=1 every fixed member 𝓑_t of the §09 pencil can be matched on
+all primes of the block to o(X) in this class. This concerns the allowed
+sizes in (18), with no discriminant or conductor constraint. We construct
+a prime coefficient p+o(X), then multiply by t and add (1/4−t)ζ.
+This example may use t. It does not evaluate the unknown canonical ρ.
+
+Case α>0. Put J=floor(γ log X/log log X), and for each prime p in the
+block take b_p=floor(p/(X^h (log p)^J)). Then 0≤b_p≤p and
+b_p=X^(α+o(1)) uniformly. Let r=2+max_p b_p. Construct a monic polynomial
+of degree r over ℤ whose reduction at each p has b_p distinct linear
+factors and one irreducible factor of degree r−b_p≥2. Such squarefree
+reductions exist over every finite field. For X>2, the Chinese remainder
+theorem on coefficients also permits Eisenstein conditions at 2 modulo 4.
+The resulting degree-r field K_X has b_p primes of norm p at each selected
+p, by squarefree reduction and the factorization theorem. Therefore
+
+    [p] X^h D^J ζ_{K_X} = X^h(log p)^J b_p = p+O(X^(1−α+o(1))).
+
+This uses only the trivial character. It works without G.
+
+Case α=0. Put L=log X, J=ceil(γL/log L), M=floor(√L) and
+
+    P_X(y)=X(y/L)^J ∑_{m=0}^M (y−L)^m/m!.
+
+The degree is (γ+o(1))L/log L and the sum of absolute coefficients is
+at most X L^(−J)(M+1)(1+L)^M=X^(h+o(1)). Uniformly on 0≤t′≤log 2,
+(1+t′/L)^J→1 and the exponential polynomial sum at y=L+t′ tends to
+exp(t′). Hence [p]P_X(D)ζ=p+o(X). This covers γ=0 as well.
+
+Thus the strict inequality in the sufficient test cannot be relaxed to
+equality under the stated rules. This conclusion applies to approximation
+on varying blocks. It does not contradict independence for a fixed finite
+differential polynomial in §03. No claim is made for absolute coefficient
+height with denominators inverted, or for a family of fixed fields with
+additional uniform restrictions.
+
+12   BX13  Finite rational witnesses on bounded windows
+
+The canonical prime weights and their limiting order in §04 are unchanged.
+Here integer arguments supply a separate rational certificate for the
+same odd values. It avoids any need to quantify prime equidistribution.
+
+For k≥1 put g=2k+1, P_k(x)=x^(3k−1)(x−1), and for an integer x≥2k set
+
+    T_k(x)=x^(1−g)/(g−1)+1/(2x^g)
+          + ∑_{r=1}^x B_{2r}(g)_{2r−1} x^(1−g−2r)/(2r)!,
+    θ_k(x)=P_k(x)(∑_{1≤m<x} m^(−g)+T_k(x)),
+    E_k(x)=P_k(x)|B_{2x}|(g)_{2x−1} x^(1−g−2x)/(2x)!.
+
+Here (g)_j=g(g+1)⋯(g+j−1) and B_{2r} are Bernoulli numbers. All three
+expressions are rational. Euler–Maclaurin at x through order 2x gives
+
+    |θ_k(x)−P_k(x)ζ(g)| ≤ E_k(x)
+       ≤ 4·3^(2k−1) x^(3k−1) 4^(−x)/(2k)!.                             (20)
+
+Indeed the periodic Bernoulli polynomial in the integral remainder has
+supremum |B_{2x}| by its Fourier expansion. Integrating the absolute
+2x-th derivative of t^(−g) gives (g)_{2x−1}x^(1−g−2x). For the second
+bound use |B_{2x}|/(2x)!≤4/(2π)^(2x), (g)_{2x−1}=(2x+2k−1)!/(2k)!,
+2x+2k−1≤3x, P_k(x)≤x^(3k), and 3/(2π)<1/2.
+
+For integers L≥1 and j≥2L let W(L,j) be the following finite test.
+
+    For every 1≤k≤L there is an i in {0,…,3k} for which
+    x=1+(j+i)L! satisfies ‖θ_k(x)‖_{ℝ/ℤ} > E_k(x).                       (21)
+
+Its values are established by exact rational comparisons. A success
+excludes denominators dividing L!, hence all denominators ≤L, at all
+orders k≤L. In fact P_k(x) is a multiple of L!, so any exceptional
+rational with such a denominator would contradict (20).
+
+Conversely, fix k,L. If all 3k+1 tests for that k fail in a window, (20)
+puts each ζ(g)P_k(1+(j+i)L!) within 2E_k(x) of an integer. The 3k-th
+forward difference of the monic degree-3k polynomial P_k along this
+progression is exactly (3k)!(L!)^(3k). Taking the same signed combination
+of the nearby integers gives
+
+    ‖(3k)!(L!)^(3k) ζ(g)‖_{ℝ/ℤ} ≤ 2^(3k+1) max_{0≤i≤3k} E_k(x).        (22)
+
+The right side tends to zero as j→∞. For irrational ζ(g) the left side
+is fixed and positive. Hence every sufficiently late window works, and
+taking the maximum of the finitely many starting indices handles all
+k≤L at once. Consequently
+
+    Z ⇔ ∀L ∃j≥2L W(L,j) ⇔ ∀L ∃j₀≥2L ∀j≥j₀ W(L,j).                       (23)
+
+If Z fails, for every L large enough to include one rational order and
+its denominator, every window fails. No bound on the first successful
+window in the irrational case follows without a lower bound in (22).
+
+12.1   BX14  An exact finite certificate through order nine
+
+At L=4, j=8 and i=0 the same argument x=193 works for all four orders.
+The adjacent integer calculations are reproduced by the companion
+RAMANUJAN_BKQRH_ZEUS_NSE_check.js. The last column is a strict lower
+bound on a hypothetical reduced denominator, rounded down in units of
+10^158. It applies without assuming H, G or any zero condition.
+
+    g      floor(10⁶ ‖θ_k(193)‖)     E_k(193)       denominator >
+    3               176472             <10⁻²⁰         167 × 10^158
+    5                53218             <10⁻²⁰         126 × 10^158
+    7               285455             <10⁻²⁰         226 × 10^158
+    9               318138             <10⁻²⁰         251 × 10^158
+
+Method. For the unscaled ζ(g) enclose the sum by the Euler–Maclaurin
+center and the magnitude of the last retained correction, as proved in
+(20). Use (x,number of Bernoulli terms)=(193,193) and independently
+(211,180), with B₂ as the first term. The integral remainder bound works
+also with this separate truncation order. Both radii are below 10^(−350).
+For each g take consecutive continued-fraction convergents of the first
+center, stopping at the first denominator exceeding 10^160. Sort them
+as a/b<c/d. Exact cross-multiplication checks that both closed enclosures
+lie strictly inside the same interval and that bc−ad=1. For a reduced
+fraction h/q inside it,
+
+    q=d(bh−aq)+b(cq−dh) ≥ b+d.
+
+The verifier prints the endpoints and b+d. It checks all four cases with
+integer arithmetic. Order three is a consistency check since Apéry already
+excludes every denominator. The checks for orders five, seven and nine
+exclude all denominators ≤10^160, independently of (21). They supply no
+unbounded sequence of exclusions for any fixed order.
+
+13   BX15–BX16  An intermediate-strain condition for WX02
+
+13.1   How much of a rising record can have small strain?
+
+Use the variables, radius and unit viscosity of §06. For each nonzero
+datum a and cutoff write u=u_N, X=‖∇u‖₂², X₀=‖∇a‖₂², V=‖Lu‖₂²,
+S_u=(∇u+∇uᵀ)/2 and ω=curl u. Order the eigenvalues of S_u increasingly
+and put l=max(λ₂(S_u),0). Let C_S be any valid constant in
+‖S_u‖₆≤C_S‖∇S_u‖₂, with the pointwise Frobenius norm. Each entry has
+mean zero. For any M≥0 put h(M)=‖(l−M)_+‖_{3/2}. Then
+
+    X′/2 = −V−4∫det S_u
+         ≤ M X − (1−C_S² h(M)) V.                                      (24)
+
+Proof. The Galerkin projector drops out when pairing with Lu, and the
+curl identity gives X′/2=−V+∫ω·S_uω by periodic integration by parts.
+For the trace-free matrix ∇u=S_u+Ω we have tr((∇u)³)=3det∇u and
+Ω²=(ω⊗ω−|ω|²I)/4. The integral of det∇u vanishes by periodicity,
+for example by writing it as div(u₁∇u₂×∇u₃). Expanding the trace gives
+0=3∫det S_u+(3/4)∫ω·S_uω. Pointwise −4det S_u≤2l|S_u|² by the ordered
+trace-free eigenvalues. More explicitly when λ₂≥0,
+−det S_u=λ₂(|S_u|²/2−λ₂²), and when λ₂≤0 the determinant is nonnegative.
+Finally 2‖S_u‖₂²=X and 2‖∇S_u‖₂²=V by incompressibility and integration
+by parts. Splitting l at M and applying Hölder proves (24).
+
+Let r(t)=log(max{X₀,max_{0≤τ≤t}X(τ)}/X₀). This nondecreasing running
+record is locally absolutely continuous. Its derivative vanishes off
+increasing records, and equals X′/X at almost every time with r′>0.
+Indeed on strict gaps the maximum is locally constant, while at contact
+the two differentiable functions have the same derivative almost
+everywhere on their equality set. The maximum is clipped at X₀ to
+accommodate the cutoff at time zero.
+
+For a fixed κ>0 define the bad times to be increasing records where
+
+    M(t)=κ X(t)(1+r(t)),             h(M(t))>C_S^(−2).                  (25)
+
+Use the word “good” only for the complementary increasing records.
+Off the increasing records all integrals against dr vanish. On good
+records (24) yields dr/(1+r)≤2κ X dt. Therefore
+
+    ∫_{good} dr/(1+r) ≤ κ ‖a‖₂² ≤ κ R².                                (26)
+
+Only positive intermediate strain above the moving threshold enters.
+At a bad time ∫(l−M)_+^(3/2)>C_S^(−3) and |{l>M}|≤X/(12M²):
+the ordered trace-free eigenvalues give |S_u|²≥6l². A high maximum
+of strain at an arbitrarily small set need not meet (25).
+
+13.2   A quantitative alternative on one radius
+
+For n≥1 put b=log 2, Q_n=log((1+2nb)/(1+nb)). Define
+
+    F_R(n;κ)=sup_{a∈D_R, a≠0, N≥1}
+       (1/Q_n) ∫_{nb<r<2nb, bad} dr/(1+r).                              (27)
+
+This is the fraction of a logarithmically weighted record interval
+covered by bad records, maximized over actual trajectories. Unreached
+levels contribute zero. It lies in [0,1]. For every fixed κ>0,
+
+    Y_R<∞   ⇒ F_R(n;κ)=0 for all sufficiently large n,
+    Y_R=∞   ⇒ F_R(n;κ)→1.                                                (28)
+
+The first implication is immediate. For the second, select data with
+unbounded amplification. Their X₀ are bounded away from zero by §06.
+The times are in a fixed bounded interval by the energy entry estimate,
+and cutoffs tend to infinity on a subsequence. Extract an H¹ limit a_*
+from the bounded H³ ball. The limit has positive X_*^0=‖∇a_*‖₂² and H³ norm ≤R
+by lower semicontinuity. If its strong solution existed through that
+interval the convergence argument of §06 would contradict divergence.
+It therefore has a finite maximal time T_* and unbounded X_*(t) there,
+but ∫₀^{T_*}X_* dt≤‖a_*‖₂²/2.
+
+For each n choose t_n<T_* with X_*(t_n)>2^(2n+2) X_*^0. First fix n.
+Then choose one member of the converging subsequence close enough on
+[0,t_n] that X₀ lies in [X_*^0/2,2X_*^0] and sup|X−X_*|≤2^(−n)X_*^0.
+It traverses the entire interval in (27). On its good records in that
+interval X≥2^(n−1)X_*^0, and for n≥2 we have X_*≥2^(n−2)X_*^0.
+Their unnormalized contribution is at most
+
+    2κ ( ∫_{0<t<T_*, X_*≥2^(n−2)X_*^0} X_*(t)dt + T_* 2^(−n) X_*^0 ).
+
+This tends to zero by integrability. Since Q_n→log 2, (28) follows.
+This order of choices allows a boundary limit of the original ball.
+It does not assume any singular datum in its interior.
+
+For a finite comparison fix κ_R=1/(8R²) and write F_R(n)=F_R(n;κ_R).
+We have Q_n≥Q₁>1/4, using log 2>1/2 and log(4/3)>1/4.
+If Y_R>2^(2n), a full traversal and (26) give
+
+    F_R(n) ≥ 1−1/(8Q_n) > 1/2.
+
+Together with the first implication in (28) this yields
+
+    Y_R<∞  ⇔  ∃n≥1 F_R(n)≤1/2,
+    F_R(n)≤1/2  ⇒  Y_R≤2^(2n)  ⇒  N_R(2n)≤4^(2n−1).                     (29)
+
+For the last implication use M_R<2n and the exact finite-support case
+of (4). This test permits large strain at all nonrecord times, and on
+as much as half of the weighted record interval at the chosen scale.
+No estimate of F_R from arithmetic has been used.
+
+13.3   One finite fluid calculation and the missing transport
+
+By [2, §§15–16] at s=3 the fixed radius and level have a terminating
+rational test p(R,m)∈{0,1} satisfying
+
+    1_{Y_R>2^(m+1)} ≤ p(R,m) ≤ 1_{Y_R>2^m}.                              (30)
+
+For clarity the gap in this test is essential. For h=2^m one takes
+T=2R²+1, U=R²+4h²R⁶ and K=16(4R²+16hU)3^(6hR⁴). The stopping and
+stability estimate in [2] transfers a strict crossing of 2h times
+initial enstrophy to a crossing of 5h/4 at a cutoff ≤K by T. The
+finite maximum uses X(t)/max(X₀,1/4) with finite-mode data on the closed
+H³ ball. In the norm of [2] the squared Fourier weights are
+(1+|2πk|²)³. The clipped denominator is harmless for a crossing by
+small-data decay. Enclose this maximum, floored at 1, to error h/16
+and test whether the rational approximant exceeds 9h/8. This gives
+(30). The proof in [2] supplies the finite nets and ODE discretization
+error. There is no practical runtime claim.
+
+Combining the two tests gives the bounds
+
+    p(R,n)=0         ⇒ F_R(n+1)=0,
+    F_R(n)≤1/2       ⇒ p(R,2n)=0,
+    p(R,2n)=1        ⇒ F_R(n)>1/2.                                      (31)
+
+The first follows from Y_R≤2^(n+1), the others from (29)–(30). Thus at
+any fixed radius either the large-record fractions tend to 1 or they
+eventually vanish. The bits decide implications with a gap. They need
+not determine F_R(n) exactly.
+
+14   BX17  What arithmetic information must transfer to the fluid?
+
+There are now two exact forms of WX02 with no unknown matrix entries.
+The first uses (2), (28) and (29).
+
+    Z ⇒ S   ⇔   ∀R ∃n≥1   2F_R(n) ≤ Z_n.                                (32)
+
+When Z holds the right side is exactly S. Otherwise Z_n→∞ and F_R(n)≤1.
+The second formulation uses only finite rational comparisons after
+fixing the integer parameters. Write
+
+    T(L,m)=1 if some j with 2L≤j≤m passes W(L,j), otherwise 0.
+
+Then
+
+    Z ⇒ S   ⇔   ∀R ∃L≥1 ∀m≥L   T(L,m)·p(R,m)=0.                         (33)
+
+Proof. Under Z every fixed L eventually has T(L,m)=1 by (23). If the
+right side holds, this forces a zero of p at each radius, so (30) gives
+S. Conversely, if S holds, for each R choose L so large that Y_R≤2^L.
+Then p(R,m)=0 for m≥L. If Z fails choose L containing one exceptional
+order and its rational denominator. By §12 no j can pass and the whole
+T row vanishes. This proves (33).
+
+The following sufficient route makes (33) amenable to falsification at
+specific integers. Propose a function L(R) independently of a decision of
+Z or S. One pair R,m≥L(R) with both bits equal to 1 rules out that rule.
+If the rule succeeds under Z, let j_R be the first window at width L(R)
+to pass. Then p(R,j_R)=0 forces Y_R≤2^(j_R+1), and F_R(j_R+1)=0.
+The universal statement in m is still required. No search terminating
+at a single favorable pair of bits establishes that statement.
+
+A reduction in the converse direction is also useful. Fix any integer
+1≤n and radius R with F_R(n)≤1/2. For every j≥2n the data at this
+radius satisfy N_R(j)≤4^(2n−1). If the bound (13) has been proved at
+this same R, then
+
+    max(g_j,h_j) ≤ β (C·4^(2n−1))^(1/j)   for every j≥2n.              (34)
+
+Since β<4, the eventual saturation of either sequence is impossible.
+This would imply G and H. Without the proposed bound at that radius no
+local regularity certificate entails either arithmetic assertion.
+
+15   Proof supplement for AX01  |  CROWN over ordinary series
+
+Here is the part of [1] used by §03. Work over the field generated by
+ℂ(s) and all ordinary Dirichlet series absolutely converging on some
+right half-plane. Every relation uses only finitely many of them.
+
+15.1   Rank on every tail
+
+Remove the common nonzero factor 2^(−j) from each frequency column.
+Suppose a nonzero finite linear combination of distinct rows vanishes
+for all j≥J. Retain the nonzero multipliers b_i and set
+
+    f_i(X)=b_i(1+X)^(2m_i)
+       exp(iu_i((1+X)²−1)²−a_i(1+X)²+2πiq_i X).
+
+These entire functions are linearly independent. On grouping equal
+(u_i,a_i,q_i), the polynomials of distinct degrees in a group are
+independent. Distinct groups have polynomial exponents differing by
+a nonconstant polynomial, by comparing degrees 4,2 and 1. Along a ray
+avoiding the finitely many angles of leading real-part ties for those
+differences, the dominant nonzero group cannot cancel.
+
+Put y_j=(log 3)3^(−2j−2). We have ε_{j+k}=ε_j y_j^k 3^(−k(k−1)).
+The alleged relation at every successive index gives simultaneous zeros
+
+    ∑_i Z_i^(3^k) f_i(X Y^k 3^(−k(k−1))) = 0,      k=0,1,…
+    X=ε_j,  Y=y_j,  Z_i=exp(2πiq_i 3^j).
+
+No nonzero entire function in X,Y vanishes at all these base points
+for j≥J. Factor out its lowest power of X. The coefficient at X=0
+then has finite vanishing order in Y at zero, whereas ε_j=o(y_j^N)
+for every fixed N. Higher powers of X are negligible by local convergence.
+
+Over the fraction field of entire functions in X,Y, these equations
+generate a proper ideal in the Laurent polynomials in the finitely many
+Z_i. Otherwise clearing the denominators of a finite expression for 1
+would give a nonzero entire function vanishing on that sequence. By the
+weak Nullstellensatz the equations have a common solution with invertible
+coordinates in a finite algebraic extension. In characteristic zero take
+a primitive element, avoid zeros of its discriminant, poles and the
+finitely many denominators needed to represent the coordinates and their
+inverses. A simple local root gives holomorphic nonzero branches Z_i on
+a polydisc. All the equations hold there by the field embedding into
+meromorphic germs and the identity theorem.
+
+Avoid the loci |Z_i/Z_l|=1 for nonconstant ratios. They have empty
+interior. On a smaller polydisc choose a maximal-modulus coordinate Z_*.
+The maximal group has ratios c_i=Z_i/Z_* constant of modulus one. All
+other ratios are bounded by η<1. Fix Y≠0 there and put δ_k=Y^k 3^(−k(k−1)).
+Divide by Z_*^(3^k) to obtain, uniformly at any finite list of X-values,
+
+    ∑_{i maximal} c_i^(3^k) f_i(Xδ_k)=O(η^(3^k)).
+
+Choose as many points X_l in the disc as there are maximal indices so
+that (f_i(X_l)) is invertible, possible by linear independence. The
+determinant with X_l replaced by X_l δ is entire in δ and nonzero at 1.
+Its order at zero is finite, so the inverse matrix at δ_k has norm
+O(|δ_k|^(−N))=exp(O(k²)) for some N and large k. Multiplying forces
+each |c_i|^(3^k) to tend to zero, contradicting modulus one.
+
+15.2   Separation from log n
+
+Clear denominators in any relation. Its coefficients are finite sums of
+polynomials in s times absolutely convergent ordinary series. Choose a
+highest CROWN degree d≥1 with some nonzero coefficient at n₀ and some
+power of s. A degree-d term using d late CROWN indices has exponent
+
+    log n₀ + κ·λ,     |κ|=d.
+
+Any collision with log n+β·λ, |β|≤d, has n≤n₀ exp(d sup λ_j). For each
+of these finitely many n the difference equation
+(κ−β)·λ=log(n/n₀) has at most one finitely supported integer difference
+vector by rational independence of the λ_j, proved in §07. Discard the
+finite union of their supports. For κ supported in the remaining tail,
+β agrees with κ there. The degree bound then gives β=κ everywhere and
+n=n₀. By the coefficient uniqueness argument in §07 every coefficient
+of the resulting homogeneous polynomial in the tail variables is zero.
+Selecting an invertible finite set of columns from §15.1 makes the
+substitution injective. This is a contradiction. Combined with §03 it
+gives I at the base field used in this dossier.
+
+16   Source register and evidence
+
+[1]  Crown_Kings_Independence.pdf, §§01–04. Original ZEUS definitions,
+     full-rank tail proof and arithmetic Jacobian. The needed arguments
+     are included in §§03 and 15. No external copy is required.
+
+[2]  RAMANUJAN_NSE_ANALYTICAL_DICHOTOMY_B-TIER.txt, v1.1, §§03–17.
+     All-place tests, Galerkin stability, dyadic supports, compact moments,
+     the comparison method and the finite test (30).
+     https://github.com/randogelist/attack-on-stokes/blob/d816d1c54f994f6cf2e3065cb7428a5188fa024c/Frontier_reformulation/RAMANUJAN_NSE_ANALYTICAL_DICHOTOMY_B-TIER.txt
+
+[3]  Project goal and distinction between all-data and almost-sure results.
+     https://github.com/randogelist/attack-on-stokes/blob/d816d1c54f994f6cf2e3065cb7428a5188fa024c/PROJECT_GOAL.txt
+
+[4]  Canonical full-strip BKQRH and prime-pair definition.
+     https://github.com/randogelist/BKQRH/blob/24bee2a1bf979a5cbc0136f6f9f3216eb9cc47a1/README.md
+[5]  Coefficient proof, continuation, positivity and disk reduction.
+     https://github.com/randogelist/BKQRH/blob/24bee2a1bf979a5cbc0136f6f9f3216eb9cc47a1/PROOF.md
+[6]  Fixed-disk lemma and displacement estimates.
+     https://github.com/randogelist/BKQRH/blob/24bee2a1bf979a5cbc0136f6f9f3216eb9cc47a1/DISK.md
+[7]  CX_GR, version 1.2. The bidirectional conjectural equivalence.
+     https://github.com/randogelist/BKQRH/blob/24bee2a1bf979a5cbc0136f6f9f3216eb9cc47a1/URH/CX_GR_B-TIER.txt
+
+[8]  RAMANUJAN_BKQRH_ZEUS_NSE_check.js, in this directory.
+     Exact rational arithmetic for §12.1. The certificate uses no
+     numerical zeta function and does not check the disk lemma.
+
+ST1  Weak containment characterization of tempered representations,
+     group convolution, Dirichlet's theorem in progressions and character
+     orthogonality. See [2] for the normalization and [5] for prime phases.
+ST2  Order-one Hadamard factorization of ξ, its functional equation and
+     zero symmetry, Pringsheim's theorem for nonnegative power series.
+ST3  Hermite–Lindemann, elementary Fourier uniqueness by averaging,
+     normal convergence, polarization and the identity theorem. Periodic
+     energy, Sobolev, compactness and local strong-solution inputs as in [2].
+
+ST4  Chinese remainder theorem, Eisenstein's criterion, finite fields and
+     squarefree factorization of primes. Euler–Maclaurin with integral
+     remainder and the Fourier formula for the Bernoulli polynomials.
+ST5  The periodic strain identity (Betchov), proven directly in §13,
+     and the weak Nullstellensatz and primitive element theorem in §15.
+
+The finite checks in §12.1 passed in exact integer arithmetic. The
+calculation behind the inherited disk estimate [6] was not independently
+repeated. The finite Galerkin rule (30) is used as a proved algorithm,
+without a claim that its very large searches were carried out. No
+priority, Lean execution, kernel verification or certification is claimed.
+This separate deterministic study leaves the all-cell goal [3] unchanged.
+
+17   Active WX register     RAMANUJAN_BKQRH_ZEUS_NSE
+
+WX01  OPEN   (G ∧ H) ⇒ Z. Prove (10), or (23) under G and H.
+WX02  OPEN   Z ⇒ S. Prove (12), (32) or (33) at all radii.
+WX03  OPEN   S ⇒ (G ∧ H). Prove (13) with one fixed radius.
+WX04  OPEN   I ⇒ Z. Prove (23) for all widths using the actual arithmetic.
+
+The first three are the exact cycle for the test on 𝓑. The fourth retains
+the original frozen meaning of ZEUS in the literal requested chain.
+The tasks overlap logically. Proving WX04 with the inherited I would
+also discharge WX01. Until then WX01 tracks the weaker conditional
+arithmetic route in its own right.
+No alternative estimate or root is counted again.
+
+Remaining WX endpoints: 4
