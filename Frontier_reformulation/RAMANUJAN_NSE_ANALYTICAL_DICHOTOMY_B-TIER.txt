@@ -1,7 +1,23 @@
 RAMANUJAN_NSE_ANALYTICAL_DICHOTOMY
-B-Tier research record   |   Version 1.0   |   15 December 2026
+B-Tier research record   |   Version 1.1   |   15 December 2026
 Branch: main             |   Target: B-Tier
 Root status: OPEN        |   Active endpoints: WX01, WX02
+
+Version 1.1  |  What changed
+
+Sections 14–17 derive an L¹ budget for Chebyshev amplification and a
+finite cutoff for the physical threshold test. At fixed radius L and
+level m, one terminating rational calculation gives a bit p(L,m) with
+
+    1_{Y(1,L) > 2^{m+1}} ≤ p(L,m) ≤ 1_{Y(1,L) > 2^m}.
+
+For each fixed L a single zero bounds the entire Galerkin supremum.
+An infinite row of ones implies breakdown. This does not give a decision
+algorithm for global regularity. The matrices in §07 may have unknown
+real entries, but the growth in (33) can be bounded within a factor of
+12 without evaluating any such entry. The cutoff is a theoretical bound
+and is too large for a practical computation. Neither transfer between
+the two subjects is established.
 
 01  THE EXACT THEOREM SOUGHT
 ════════════════════════════════════════════════════════════════════════
@@ -63,8 +79,14 @@ BX08  paper   Two-sided finite-degree bound with constant 3   BX07
 BX09  paper   Deterministic NSE growth dichotomy              BX03–BX08
 BX10  paper   Exact reduction of WX01 and WX02                BX01, BX09
 BX11  paper   Quantitative sufficient condition               BX01, BX08
-WX01  OPEN    G ⇒ S                                          §10.1
-WX02  OPEN    S ⇒ G                                          §10.2
+BX12  paper   Chebyshev amplification and L¹ cost             BX01, ST4
+BX13  paper   Explicit Fourier and high-frequency bounds     ST2
+BX14  paper   Finite cutoff for threshold transfer           AX01, BX13
+BX15  paper   Terminating rational test at one level         BX14, ST2
+BX16  paper   Factor 12 comparison and quantifier order      BX03–04, BX08, BX15
+BX17  paper   Finite-test reductions for (15) and (16)       BX11–12, BX16
+WX01  OPEN    G ⇒ S                                          §§10.1, 17.1
+WX02  OPEN    S ⇒ G                                          §§10.2, 17.2–17.3
 
 The root is the conjunction of the two WX directions. It is not counted
 a third time. Dependencies for applying a receiver do not supply the
@@ -79,7 +101,8 @@ ST2   Periodic Sobolev and compact embedding theorems, the Hilbert space
 ST3   Normal convergence, the identity theorem, polarization and the
       Vandermonde determinant over ℂ.
 ST4   Spectral theorem for bounded self-adjoint operators, finite
-      Rayleigh quotients and orthogonal polynomial compression.
+      Rayleigh quotients, polar decomposition, continuous functional
+      calculus and orthogonal polynomial compression.
 
 No claim is made here about the availability of these results as Lean
 declarations. The formulas and proof obligations below specify the
@@ -740,8 +763,370 @@ standard mathematical dependencies. No Lean compilation, worker pass,
 kernel verification or certification is claimed. No singular trajectory,
 non-tempered cuspidal component or proof excluding either is supplied.
 
+14  BX12  AMPLIFYING A LOCAL NORM GAP WITH AN L¹ BUDGET
+════════════════════════════════════════════════════════════════════════
+
+The test family and α_L are exactly those in §§03 and 11. In particular
+α_L is a supremum of squared norms with a floor at 1. Its equality to
+4 need not imply attainment. We distinguish that issue from the
+construction using an actual test.
+
+For positive odd d let P_d(x) = cos(d arccos x) be the Chebyshev
+polynomial, understood by polynomial continuation. The letter d here
+denotes polynomial degree, independent of the rank of the local group.
+Write P_d(x) = ∑_{j=0}^{(d−1)/2} c_j x^{2j+1}. For F ∈ 𝓕_L form
+
+    g_d = ∑_j c_j f * (f^⋆ * f)^{*j},                                (18)
+
+with the j = 0 term interpreted as c₀f. It is an actual compactly
+supported continuous function on the same local group.
+
+For either integrated representation σ = λ_v or π_v, put σ(f) = U|σ(f)|
+in polar form. Multiplication in the convolution algebra gives
+
+    σ(g_d) = U P_d(|σ(f)|).
+
+Because P_d(0) = 0, the range of P_d(|σ(f)|) is in the initial space of
+the partial isometry U. The operator norm is therefore the maximum of
+|P_d| on the spectrum of |σ(f)|. On [0,1] it is at most 1. Above 1,
+P_d(x) = cosh(d arcosh x) increases strictly. If r = ‖π_v(f)‖ > 1 then
+r belongs to the positive operator's spectrum, so
+
+    ‖λ_v(g_d)‖ ≤ 1,           ‖π_v(g_d)‖ = cosh(d arcosh r).            (19)
+
+Young's convolution inequality gives
+
+    ‖g_d‖₁ ≤ ∑_j |c_j| L^{2j+1}
+           = |P_d(iL)| = sinh(d arsinh L) = J_d(L).                  (20)
+
+To see the equality, i^(−k) P_k(iL) satisfies the recurrence
+p_{k+1} = 2L p_k + p_{k−1}, with p₀ = 1, p₁ = L. All coefficients are
+nonnegative, which proves the absolute-coefficient formula. Solving
+the recurrence at odd k gives the hyperbolic sine. Thus J_d(L) is an
+integer for integer L. It bounds the L¹ cost, without implying optimality
+for any particular representation.
+
+Scale g_d down by min(1,2/P_d(r)) when r > 1. The result belongs to
+𝓕_{J_d(L)}. Taking tests approaching the supremum if α_L > 1 gives
+
+    α_{J_d(L)} ≥ min(4, cosh²(d arcosh √α_L)).                       (21)
+
+For α_L = 1 the floor proves (21). For a specific r > 1, an odd degree
+d ≥ arcosh(2)/arcosh(r) produces an actual test of norm 2 after scaling.
+At a supremum equal to the threshold, (21) by itself asserts only a
+supremum. The least such odd degree for r = 1+ε grows as O(ε^(−1/2))
+as ε decreases to zero, compared with O(ε^(−1)) for plain powers.
+
+The underlying extremal property has a precise restriction. If a
+polynomial p has degree at most d and |p| ≤ 1 on [−1,1], then for r > 1
+one has |p(r)| ≤ P_d(r). Interpolate at x_j = cos(jπ/d), 0 ≤ j ≤ d.
+The Lagrange values at r have signs (−1)^j, equal to P_d(x_j).
+Their absolute values therefore sum to P_d(r). This proves the bound,
+also for complex coefficients. It concerns a whole-interval scalar
+constraint. It gives no universal lower bound on convolution cost.
+
+15  BX13–BX14  A FINITE GALERKIN CUTOFF FOR A STRICT CROSSING
+════════════════════════════════════════════════════════════════════════
+
+15.1  Statement and constants
+
+Use the unit-viscosity reduction of §04. Keep the integer s ≥ 3 fixed
+and use the inhomogeneous norm with Fourier weight (1+|2πk|²)^s on
+squared coefficients. Let L ≥ 1 and h ≥ 1 be integers. In this section
+write G(u) = ‖∇u‖₂, X(u) = G(u)², Z(u) = ‖Au‖₂² and X₀ = G(a)².
+The function G(u) is a norm, distinct from the proposition G. Then
+X_N/X₀ = E_N/E₀ for nonzero data. Define integers
+
+    T = 2L²+1,             U = L²+4h²L⁶,
+    K = 16(4L²+16hU) 3^{6hL⁴}.                                       (22)
+
+If a ∈ B_L and any cutoff N at any time has X_N > 2h X₀, then for
+that same datum a there is an index N' ≤ K and 0 ≤ t ≤ T with
+
+    X_{N'}(t) > (5/4)h X₀.                                           (23)
+
+One may take N' = min(N,K). The bound is deliberately large. It gives
+a finite reduction at a specified gap without assuming S. In particular
+it does not assert a cutoff uniform in h.
+
+15.2  BX13. Explicit Fourier bounds
+
+For a mean-zero trigonometric vector polynomial u the shell |k|_∞ = j
+has 24j²+2 ≤ 26j² lattice points. By Cauchy–Schwarz and ∑ j^(−2) ≤ 2,
+
+    ‖u‖∞ ≤ ‖û‖₁ ≤ √52 (2π)^(−2) √Z(u) ≤ √Z(u).
+
+For u ≠ 0, take r = floor(√(Z(u)/X(u))/(2π)) ≥ 1. Splitting at the
+r-th shell and using ∑_{j>r} j^(−2) ≤ 1/r gives
+
+    ‖û‖₁ ≤ √(26r) √X(u)/(2π) + √(26/r) √Z(u)/(2π)²
+          ≤ [(√26+√52)/(2π)^{3/2}] (X(u) Z(u))^{1/4}
+          ≤ (X(u) Z(u))^{1/4}.                                       (24)
+
+Here r lies between one half and one times the value being rounded
+down. Both bounds also hold at zero.
+
+For a real frequency radius H ≥ 1, the modes with |k|₂ ≤ H have
+coefficient ℓ¹ norm at most √H √X(u) by the same low-shell estimate.
+Modes with |k|₂ > H have coefficient ℓ¹ norm at most H^(−1/2) √Z(u).
+Indeed they have |k|_∞ > H/√3 and ∑_{j>y} j^(−2) ≤ 2/y for y > 0.
+The resulting prefactor √(52√3)/(2π)² is less than one.
+
+For v = P_K v split v = p+z at Euclidean radius K/2, keeping the low
+frequencies in p. The Fourier support of B(p,p) lies in |k|₂ ≤ K.
+For N > K the projection Q = P_N−P_K thus satisfies
+
+    ‖Q B(v,v)‖₂ ≤ ‖z‖∞ G(v) + ‖p‖∞ G(z)
+                ≤ 2 K^(−1/2) √X(v) √Z(v).                          (25)
+
+This uses B(v,v)−B(p,p) = B(z,v)+B(p,z), G(z) ≤ √Z(v)/(πK), and
+√2 + 1/(π√2) < 2. Leray and frequency projections contract L².
+
+15.3  BX14. Stopping and stability
+
+Equation (1) gives ∫₀^∞ X_N dt ≤ L²/2. The first bound in §15.2 implies
+X_N' ≤ 2(√X_N−1)Z_N. Once X_N ≤ 1/4 it cannot increase. Thus a crossing
+as in §15.1 requires X₀ > 1/4, and its first hit of 2hX₀ occurs before
+T. Otherwise either the small region was reached earlier or the energy
+budget would be exceeded. If N ≤ K take the first hit and we are done.
+
+For N > K let u = u_N and v = u_K. Stop at the first time τ when either
+X(u) or X(v) reaches 2hX₀. Both initial values are at most X₀, and
+τ < T by the crossing of u. If v hits first, use v. We give the
+difference estimate also when u hits first.
+
+Up to τ, X ≤ 2hX₀ ≤ 2hL² for either path. From (24) and the energy
+pairing,
+
+    X' + 2Z ≤ 2X^{3/4} Z^{3/4} ≤ Z + 2X³.
+
+The last inequality follows by maximizing 2b y^{3/4}−y over y ≥ 0,
+whose maximum is 27b⁴/16 ≤ 2b⁴. Integration gives for each path
+
+    ∫₀^τ X² dt ≤ hL⁴,         ∫₀^τ Z dt ≤ L²+4h²L⁶ = U.               (26)
+
+Set w = u−v and W = X(w). Embed both equations in the N-mode space.
+Their nonlinear difference is P_N[B(w,u)+B(v,w)] + Q B(v,v).
+Pairing with 2Aw, the first two contributions in absolute value are
+
+    2 √X(u) W^{1/4} Z(w)^{3/4} ≤ Z(w) + 2 X(u)² W,
+    2 ‖v‖∞ √W √Z(w) ≤ Z(w)/2 + 2√(X(v)Z(v)) W.
+
+The last contribution is ≤ Z(w)/2 + 2‖Q B(v,v)‖₂². Cancel the three
+Z(w) terms against dissipation. By (25),
+
+    W' ≤ [2 X(u)² + 2√(X(v)Z(v))] W + (8/K) X(v) Z(v).                (27)
+
+The integrated bracket is at most 2hL⁴+√(2L²U) ≤ 6hL⁴ by (26).
+The initial tail satisfies W(0) ≤ L²/(2πK)^{2(s−1)}. Since X₀ > 1/4,
+W(0)/X₀ ≤ 4L²/K. Also ∫ X(v)Z(v) ≤ 2hX₀ U. Grönwall and (22) give
+
+    W(τ)/X₀ ≤ exp(6hL⁴)(4L²+16hU)/K ≤ 1/16.
+
+If u hits first, the triangle inequality yields
+
+    X(v(τ))/X₀ ≥ (√(2h)−1/4)² > (5/4)h.
+
+The strict inequality holds already at h=1 after dividing by h. This
+proves (23). The argument uses no limit of Galerkin paths and no lower
+bound on how long an individual crossing persists.
+
+16  BX15–BX16  FINITE TESTS AT EACH DYADIC LEVEL
+════════════════════════════════════════════════════════════════════════
+
+16.1  A finite-dimensional maximum
+
+Use (22) with h = 2^m for m ≥ 1 and write Y_L = Y(1,L). On the closed
+finite-dimensional radius-L ball take
+
+    Z_{L,m} = max {1, max X(u_N(t,a)) / max(X(a),1/4) },               (28)
+
+where the inner maximum ranges over 1 ≤ N ≤ K, a = P_N a,
+‖a‖_{Hˢ} ≤ L and 0 ≤ t ≤ T. These are compact sets and the denominator
+never vanishes. The symbol Z_{L,m} denotes a maximum of ratios, distinct
+from the dissipation Z(u) in §15.
+
+    Z_{L,m} ≤ Y_L,
+    Y_L > 2h  ⇒  Z_{L,m} > 5h/4.                                     (29)
+
+For the first inequality Y_L ≥ 1 already at time zero with nonzero
+finite-mode data. The clipped denominator can only reduce the ratio for
+nonzero a. Boundary data are approximated from within B_L by continuity.
+For the second inequality choose a strict witness in the supremum and
+apply (23). Replace a by P_{N'}a. This leaves the cutoff trajectory
+unchanged and does not increase the Hˢ norm. Its clipped denominator is
+at most X₀ because the original X₀ exceeds 1/4. This proves (29).
+
+16.2  BX15. A terminating rule using rational arithmetic
+
+We give details so that the finite test does not rely on an exact
+comparison of real maxima or on oracle access to the law μ. For each
+fixed integer input (s,L,m), a rational z_{L,m} can be produced with
+
+    |z_{L,m} − Z_{L,m}| ≤ h/16.                                       (30)
+
+Use a real orthonormal solenoidal Fourier basis at each N. For each
+nonzero frequency an orthonormal basis of its perpendicular plane can
+be chosen by normalizing cross products with rational coordinate vectors.
+Use one representative of each opposite pair and the normalized sine
+and cosine modes. The coefficients of the polynomial vector field and
+of the diagonal Laplacian are computable real numbers by Fourier
+convolution, using only algebraic constants and π. The initial ball is
+the image of the Euclidean unit ball under L(I+A)^(−s/2).
+
+Here is one explicit error control. Put Ω = 7K, c = (2K+1)²,
+D = Ω² + 4cΩL and E = 3^{DT}. The L² norm of the finite vector field
+F_N is bounded by D‖u‖₂ for ‖u‖₂ ≤ 2L, and its Lipschitz constant is
+at most D there. Indeed ‖∇u‖₂ ≤ Ω‖u‖₂, ‖u‖∞ ≤ c‖u‖₂ and the two
+bilinear differences together cost at most 4cΩL‖u−v‖₂. Exact solutions
+from the prescribed ball stay within radius L by energy. Their initial
+data Lipschitz constant through T is at most E, and the time Lipschitz
+constant is at most DL.
+
+For a positive integer p, use the lattice of coordinate multiples of
+1/p inside the real Euclidean unit ball in dimension d_N. Rounding
+toward zero yields a net of mesh at most d_N/p. Map it into the initial
+ball as above. Write ε = L d_N/p. Use a uniform time grid of step
+δ = T/J with integer J ≥ 1. Euler iterates at the grid times with exact
+coefficients differ from the exact grid trajectories in L² by at most
+
+    e = D L E δ / 2,
+
+provided e ≤ L. Indeed the local truncation error is at most D²Lδ²/2.
+Iteration with factor 1+Dδ gives the stated bound and inductively keeps
+every iterate in the ball of radius 2L. Therefore the numerator path
+argument can be approximated in L² with error ≤ Eε + DLδ + e.
+
+For the ratio Φ(u,a) = X(u)/max(X(a),1/4), on ‖u‖₂,‖u'‖₂ ≤ 2L and
+‖a‖₂,‖a'‖₂ ≤ L we have
+
+    |Φ(u,a)−Φ(u',a')|
+        ≤ 16Ω²L ‖u−u'‖₂ + 128Ω⁴ L³ ‖a−a'‖₂.
+
+This follows from |X(v)−X(w)| ≤ Ω²(‖v‖₂+‖w‖₂)‖v−w‖₂ and the
+16-Lipschitz bound on x ↦ 1/max(x,1/4) for x ≥ 0. Choose p,J by
+doubling until e ≤ L and
+
+    16Ω²L (Eε+DLδ+e) + 128Ω⁴L³ ε ≤ h/32.
+
+This search terminates. The same estimate in the other direction
+uses the exact trajectory from each net point at its grid time. The
+finite Euler maximum, including 1, therefore differs from (28) by at
+most h/32. Evaluate its finitely many expressions to absolute error
+h/32 by rational interval arithmetic with increasing precision. There
+is no division by a quantity tending to zero, since the denominator
+is clipped. The maximum is 1-Lipschitz in the list of values in sup norm.
+This proves (30). Fix the least successful precision and a rational
+midpoint for definiteness. No simulation or practical runtime bound is
+asserted. Even small inputs can give prohibitively large integers.
+
+Define the bit p(L,m) by the strict comparison of rational numbers
+
+    p(L,m) = 1  if z_{L,m} > 9h/8,     and 0 otherwise.                (31)
+
+For a fixed choice of the preceding rational algorithm this is decidable.
+From (29)–(30) we obtain
+
+    1_{Y_L > 2^{m+1}} ≤ p(L,m) ≤ 1_{Y_L > 2^m}.                       (32)
+
+In fact if p = 1 then Y_L > 17h/16. If Y_L > 2h then z_{L,m} >
+19h/16. Equality at a boundary of the original strict test causes no
+problem. Equation (32) leaves one possible dyadic level undecided by
+the true threshold count. It does not claim that p computes b_m.
+
+16.3  BX16. A computable substitute for the inverse Jacobi norm
+
+For n ≥ 1 put d_L(n) = ∑_{m=1}^n p(L,m) and C_L(n) = 4^{d_L(n)}.
+The symbol C_L(n) here is a finite integer, distinct from the two
+comparison statements C₁(β), C₂(β) in §10. With M = M_{1,L},
+
+    max(0,min(n,M)−1) ≤ d_L(n) ≤ min(n,M).
+
+Indeed all indices m < M give one, all m > M give zero and only a
+finite last index m = M ≥ 1 can be ambiguous. Infinite M gives all
+ones. Combining with (10) and (14) proves
+
+    C_L(n) ≤ Λ_{1,L}(n) ≤ B_L(n) ≤ 12 C_L(n).                         (33)
+
+The same conclusion follows from (32) for every valid choice of rational
+approximations in (30). In particular, relative to standard mathematical
+analysis and the explicit algorithm above,
+
+    S  ⇔ ∀ integer L ≥ 1  ∃ integer m ≥ 1  p(L,m) = 0,
+    ¬S ⇔ ∃ integer L ≥ 1  ∀ integer m ≥ 1  p(L,m) = 1.                 (34)
+
+For a fixed L, a zero supplies an upper bound Y_L ≤ 2^{m+1}. A bounded
+ball eventually yields a zero. This supplies a semidecision procedure
+for bounded amplification on one ball. A single one does not certify
+blowup. Different levels may use different trajectories. The compactness
+and continuation arguments of §04 are still needed to conclude ¬S from
+an infinite row of ones. The fixed radius and the order of quantifiers
+are indispensable.
+
+17  BX17  THE REMAINING TRANSFERS IN TERMS OF FINITE TESTS
+════════════════════════════════════════════════════════════════════════
+
+17.1  WX01. A forward inequality at a single active level
+
+Fix proposed functions h₁(L), K₁(L) as in §11. If (15) holds, then
+
+    p(L,m) = 1  ⇒  α_{h₁(L)} ≥ 2 K₁(L)^(−1/m).                       (35)
+
+Indeed (32) gives M_{1,L} ≥ m and (14) gives B_L(m) ≥ 4^m.
+Conversely, suppose (35) holds at every L,m. Set j = d_L(n). If j > 0
+then p(L,j) = 1 by the initial-interval structure in (32). Consequently
+
+    C_L(n) = 4^j ≤ K₁(L) [2α_{h₁(L)}]^j
+                 ≤ K₁(L) [2α_{h₁(L)}]^n.
+
+For j = 0 the last bound follows from K₁(L),α_{h₁(L)} ≥ 1. Thus (33)
+gives (15) with 12K₁ in place of K₁. In particular it suffices for WX01
+to have an independently specified integer m(L) at which a positive bit
+forces an actual automorphic norm strictly above 1. Under G all such bits
+must be zero, and (34) gives S. In (35) any m > log₂ K₁(L) would serve.
+No arithmetic lower bound of this kind has been proved.
+
+17.2  WX02. Exact simplification of the reverse estimate
+
+For any prescribed function h₂ of positive integers into positive
+integers, (16) with some finite K₂(L) ≥ 1 is equivalent to
+
+    α_L > 2  ⇒  p(h₂(L),m) = 1 for every m ≥ 1.                       (36)
+
+For the forward implication take n-th roots in (16) and use (14).
+A zero bit on the specified ball forces bounded B_{h₂(L)}, so α_L ≤ 2.
+Conversely, if α_L ≤ 2, (16) holds with K₂(L) = 1 since B ≥ 1. If
+α_L > 2 and (36) holds, then M_{1,h₂(L)} = ∞ and B_{h₂(L)}(n) ≥ 4^n.
+Since α_L ≤ 4 the same choice K₂(L) = 1 works in that case as well.
+
+CORRECTION: For fixed h₂, the multiplicative constant in the reverse
+estimate can always be chosen equal to one whenever the estimate holds.
+The open question is how a genuine norm violation forces every threshold
+on the same radius. No optimization of K₂ is required.
+
+17.3  Consequence for a proposed arithmetic-to-physical rule
+
+For any positive odd d, integer L ≥ 1 and h₂ satisfying (36), one zero
+bit on the ball of radius h₂(J_d(L)) would imply
+
+    α_L ≤ cosh²( arcosh(√2) / d ).                                   (37)
+
+In fact (36) gives α_{J_d(L)} ≤ 2 at that ball. Apply (21) and invert
+the increasing hyperbolic cosine. Conversely, if an actual test of
+budget L has ‖π_v(f)‖ > cosh(arcosh(√2)/d), (21) and (36) require an
+infinite row of ones at this specified radius. Any fixed strict norm
+violation eventually exceeds the displayed threshold as d increases.
+
+Equations (35) and (36) separate the two tasks. The NSE bit at each
+specified radius and level has a finite algorithm. The supremum defining
+α_L still ranges over actual local components and is not known to be
+computable from the NSE tests. Chebyshev amplification never changes
+the group or supplies the map from its test functions to fluid data.
+Arbitrary functions h_i chosen after deciding the target would give no
+new proof. Neither WX direction is discharged by these reductions.
+
 Active WX register for RAMANUJAN_NSE_ANALYTICAL_DICHOTOMY
-    WX01   OPEN   Prove G ⇒ S, e.g. by an independent derivation of (12).
-    WX02   OPEN   Prove ¬G ⇒ ¬S, e.g. by an independent derivation of (13).
+    WX01   OPEN   Prove G ⇒ S. See (12), (15) and the target in (35).
+    WX02   OPEN   Prove ¬G ⇒ ¬S. See (13), (16) and the target in (36).
 
 Remaining WX endpoints: 2
