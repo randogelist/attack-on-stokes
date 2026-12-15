@@ -1,0 +1,747 @@
+RAMANUJAN_NSE_ANALYTICAL_DICHOTOMY
+B-Tier research record   |   Version 1.0   |   15 December 2026
+Branch: main             |   Target: B-Tier
+Root status: OPEN        |   Active endpoints: WX01, WX02
+
+01  THE EXACT THEOREM SOUGHT
+════════════════════════════════════════════════════════════════════════
+
+Let G be the literature Generalized Ramanujan Conjecture for unitary
+cuspidal GL_d representations over number fields, at all places.
+Let S be deterministic smooth global regularity for the unforced
+incompressible Navier–Stokes equations on the unit three-torus, with
+real, smooth, mean-zero, solenoidal data and every viscosity ν > 0.
+
+    ROOT       G ⇔ S
+
+The two cases required by the target are
+
+    WX01       G ⇒ S
+    WX02       ¬G ⇒ ¬S, equivalently S ⇒ G.
+
+Here ¬S means that a single smooth datum at one positive viscosity has
+a finite maximal strong lifespan. All negations and equivalences use
+classical logic. No assumption is made about which case holds.
+
+The analytical results below establish independently a dichotomy for
+each side. A failed local temperedness test can be amplified to norm
+growth 4^n. Breakdown forces growth between 4^n and 3·4^n for finite
+inverse Jacobi norms on one fixed ball. These facts give two equivalent
+comparison problems. They do not determine whether the alternatives
+occur together.
+
+CORRECTION: Each existential comparison in §10 is equivalent to its
+target implication, including the converse. An existence proof that
+chooses a test by first deciding G or S would be circular as a proof of
+the root. Section 11 specifies a quantitative route that would give
+additional bounds.
+
+Scope. The earlier BKQRH, RH, NSERH and MMSM identifications are recorded
+in §12. They are separate from this one root. The macro project goal
+MMSM_ALL_DIMENSIONS_BOTH_DOMAINS is unchanged.
+
+02  ENDPOINT AND DEPENDENCY INDEX
+════════════════════════════════════════════════════════════════════════
+
+AX denotes a reusable identity with the stated scope. Standard results
+used below are listed separately as ST. BX means derived here on paper,
+pending formal verification. WX denotes a missing mathematical proof.
+CX inputs to this root: none. In particular neither G nor RH is admitted.
+
+ID    Status  Statement                                      Depends on
+────────────────────────────────────────────────────────────────────────
+AX01  reuse   Fourier energy and enstrophy identities        §04
+AX02  reuse   Dyadic threshold coefficient definition        §05
+BX01  paper   Temperedness and norm amplification            ST1, §03
+BX02  paper   Local H¹ theory and Galerkin stability          ST2, §04
+BX03  paper   Uniform bounds on each data ball iff S          AX01, BX02
+BX04  paper   Positive coefficients and exact localization   AX02, BX03
+BX05  paper   Algebraicity, monodromy and independence       BX04, ST3
+BX06  paper   Compact measure and moment conversion           BX04
+BX07  paper   Finite Jacobi and Hankel representation        BX06, ST4
+BX08  paper   Two-sided finite-degree bound with constant 3   BX07
+BX09  paper   Deterministic NSE growth dichotomy              BX03–BX08
+BX10  paper   Exact reduction of WX01 and WX02                BX01, BX09
+BX11  paper   Quantitative sufficient condition               BX01, BX08
+WX01  OPEN    G ⇒ S                                          §10.1
+WX02  OPEN    S ⇒ G                                          §10.2
+
+The root is the conjunction of the two WX directions. It is not counted
+a third time. Dependencies for applying a receiver do not supply the
+missing theorem that feeds it.
+
+ST1   Local unitary temperedness is weak containment in the left regular
+      representation, equivalently domination of all integrated C_c
+      convolution norms. This is the reduced group C*-algebra criterion.
+ST2   Periodic Sobolev and compact embedding theorems, the Hilbert space
+      contraction principle, Fourier approximation, energy estimates
+      and finite-dimensional ODE theory.
+ST3   Normal convergence, the identity theorem, polarization and the
+      Vandermonde determinant over ℂ.
+ST4   Spectral theorem for bounded self-adjoint operators, finite
+      Rayleigh quotients and orthogonal polynomial compression.
+
+No claim is made here about the availability of these results as Lean
+declarations. The formulas and proof obligations below specify the
+interfaces needed for a later formalization.
+
+03  BX01  THE AUTOMORPHIC ALTERNATIVES
+════════════════════════════════════════════════════════════════════════
+
+An actual test F = (K,d,π,v,f) consists of a number field K, integer
+d ≥ 1, unitary cuspidal automorphic representation π of GL_d(𝔸_K), a
+place v and a complex f ∈ C_c(G_v), G_v = GL_d(K_v). Use one fixed Haar
+measure for both integrated representations. Let λ_v be the left regular
+representation on L²(G_v). Write * for convolution and f^⋆ for the group
+algebra involution. GL_d(K_v) is unimodular.
+
+    π_v(f) = ∫ f(g)π_v(g) dg
+    T_F    = π_v(f)^* π_v(f) = π_v(f^⋆ * f)
+    A_F(n) = ‖T_F^n‖ = ‖π_v(f)‖^(2n),                  n ≥ 1.
+
+The normalized family 𝓕 consists of these tests satisfying
+
+    ‖λ_v(f)‖ ≤ 1,       ‖π_v(f)‖ ≤ 2.
+
+This restriction is solely a normalization for the proof. The quantified
+conjecture G is that π_v is tempered for every such K,d,π,v. At an
+unramified finite place this is the unit-modulus condition on normalized
+Satake parameters. No rank-one proxy or quarter-power bound replaces G.
+
+If G holds, ST1 gives A_F(n) ≤ 1 throughout 𝓕. If G fails, ST1 gives
+a test g with a = ‖π_v(g)‖ > b = ‖λ_v(g)‖. In particular a > 0.
+Put h_k = (g^⋆ * g)^{*k}, the k-fold convolution power. Positivity gives
+‖π_v(h_k)‖ = a^(2k) and ‖λ_v(h_k)‖ = b^(2k). Choose a single k such
+that 2(b/a)^(2k) ≤ 1, and set f = 2h_k/a^(2k). Then F ∈ 𝓕 and
+
+    A_F(n) = 4^n for every n ≥ 1.
+
+Conversely, any normalized test exceeding one contradicts G. In summary,
+
+    G  ⇔ ∀F ∈ 𝓕, ∀n ≥ 1, A_F(n) ≤ 1.
+    ¬G ⇔ ∃F ∈ 𝓕, ∀n ≥ 1, A_F(n) = 4^n.
+
+The amplified test is fixed before n varies. The value 4 is chosen by
+normalization. Its agreement with a dyadic scale has no arithmetic
+content by itself.
+
+04  BX02–BX03  PERIODIC EVOLUTION AND UNIFORM ENSTROPHY AMPLIFICATION
+════════════════════════════════════════════════════════════════════════
+
+AX01  Energy identities and the physical setting
+
+Use the unit three-torus with normalized Haar measure, real fields,
+zero forcing and ν>0. All velocity Sobolev spaces are solenoidal and
+mean-zero. Write Hʳ for Hʳ_{σ,0} in this section. On these spaces the
+homogeneous and inhomogeneous norms are equivalent by Poincaré. Use the
+inhomogeneous norm for the data balls. Fix an integer s>5/2, V=Hˢ and
+B_R={a∈V : ‖a‖_{Hˢ}<R}, R a positive integer. S asserts global smooth
+periodic velocity and pressure existence for every smooth datum and every
+ν>0, with pressure determined up to a function of time.
+
+Let P be the Leray projection, A=−Δ on solenoidal fields, P_N the Fourier
+projection onto 0<|k|≤N, and B(u,v)=P((u·∇)v). Write u_N for the solution
+of u_N′+νAu_N+P_N B(u_N,u_N)=0 with u_N(0)=P_N a. For the unprojected
+initial datum put H₀=‖a‖₂²/2 and E₀=‖∇a‖₂²/2. For the cutoff solution put
+H_N=‖u_N‖₂²/2, E_N=‖∇u_N‖₂²/2 and Z_N=‖Au_N‖₂². Taking inner products
+with u_N and Au_N, using orthogonality and periodic integration by parts,
+gives
+
+    H_N′=−2νE_N,    E_N′=−νZ_N−⟨B(u_N,u_N),Au_N⟩.                (1)
+
+The convection term in the first identity is the integral of a divergence.
+Energy bounds the finite-dimensional solution for all positive time.
+In particular ∫₀^∞ E_N(t)dt ≤ H₀/(2ν). On the mean-zero torus,
+‖u‖∞≤C‖Au‖₂ by Fourier Cauchy–Schwarz and ∑_{k≠0}|k|⁻⁴<∞. Hence
+
+    E_N′≤(C√(2E_N)−ν)Z_N.                                          (2)
+
+The constants in these two estimates are independent of N.
+
+BX02  Strong solutions, approximation and continuation
+
+For 0<T≤1 use X_T=C([0,T],H¹) ∩ L²(0,T,H²), with the sum of the two
+norms. Let L(a,F) solve v′+νAv=F, v(0)=a. Fourier variation of constants
+and testing with Av give
+
+    ‖L(a,F)‖_{X_T} ≤ C_ν(‖a‖_{H¹}+‖F‖_{L²_t L²_x}).
+
+Indeed d‖∇v‖₂²/dt+ν‖Av‖₂²≤ν⁻¹‖F‖₂². Applying the same estimate to
+differences of Fourier truncations proves convergence in X_T and hence
+the asserted time continuity. The equation gives v′∈L²_t L²_x.
+
+The periodic Agmon bound ‖u‖∞≤C‖u‖_{H¹}^{1/2}‖u‖_{H²}^{1/2} follows by
+splitting the Fourier sum at K≥1. The low and high parts cost at most
+C K^{1/2}‖u‖_{H¹} and C K^{−1/2}‖u‖_{H²}, respectively. Take K comparable
+to ‖u‖_{H²}/‖u‖_{H¹} for u≠0. Squaring the pointwise convection estimate
+and integrating in time then gives
+
+    ‖B(u,v)‖_{L²_t L²_x} ≤ C T^{1/4}‖u‖_{X_T}‖v‖_{X_T}.           (3)
+
+Here the factor T^{1/4} comes from ∫₀^T ‖u‖_{H²}dt≤√T‖u‖_{L²_t H²}.
+For ‖a‖_{H¹}≤K₀ take radius L₀=2C_ν(K₀+1) and choose T so small that
+2C_ν C T^{1/4}L₀≤1/2. The map u↦L(a,−B(u,u)) preserves this closed
+X_T ball and contracts there with constant at most 1/2. The difference
+estimate follows by expanding the bilinear difference into two terms.
+Exactly the same argument applies with projected initial data and
+projected forcing, since P_N is contractive in every indicated norm.
+Completeness gives local existence. On any common compact interval,
+subdivide until (3) times the sum of the two solution norms and C_ν
+is less than one on each piece. This proves uniqueness in the full
+strong class. Restart gives a maximal lifespan T_*(a,ν). A finite T_*
+requires unbounded H¹ norm as t approaches T_*, since a bounded sequence
+of norms at times approaching T_* would give a common restart time.
+
+For a_j→a in H¹ and N_j→∞, the local fixed points converge in X_T.
+Comparing the two contractions at the limiting solution u bounds their
+distance by twice
+
+    C_ν(‖P_{N_j}a_j−a‖_{H¹}
+           + ‖(I−P_{N_j})B(u,u)‖_{L²_t L²_x}).
+
+Both terms tend to zero by strong Fourier convergence and (3). On any
+compact interval of the strong lifespan, take K₀ larger by one than the
+maximum H¹ norm of u. Subdivide by the common local existence time.
+Convergence at each subdivision endpoint permits the same argument on
+the next piece for all sufficiently large j. Thus the convergence holds
+on every compact interval of the strong lifespan, also for varying data.
+
+For persistence and smoothing, for any integer r≥1 the Fourier inequality
+⟨k⟩ʳ≤C_r(⟨ℓ⟩ʳ+⟨k−ℓ⟩ʳ), convolution ℓ¹*ℓ²→ℓ² and
+‖û‖_{ℓ¹}≤C‖u‖_{H²} yield
+
+    ‖u⊗u‖_{Hʳ}≤C_r‖u‖_{H²}‖u‖_{Hʳ}.
+
+In the cutoff equation write B(u,u)=P div(u⊗u). Pairing after r Sobolev
+derivatives and moving the divergence to the test field gives, by Young
+and Poincaré,
+
+    d‖u_N‖_{Hʳ}²/dt + cν‖u_N‖_{H^{r+1}}²
+        ≤ C_{ν,r}‖u_N‖_{H²}²‖u_N‖_{Hʳ}².
+
+If a∈Hʳ, convergence in X_T bounds the integrated coefficient uniformly
+on each compact strong interval. Grönwall and passage through finite
+Fourier sums give u∈L^∞_t Hʳ ∩ L²_t H^{r+1}. The product estimate gives
+u′∈L²_t H^{r−1}. The Stokes estimate at order r, obtained as above with
+r−1 additional derivatives, gives u∈C_t Hʳ. For H¹ data, choose a time
+of H² membership before any prescribed positive time and restart. Repeat
+with H³ and higher orders at successively later times still before the
+prescribed time. This gives every spatial order on positive-time compact
+intervals. Smooth initial data give the same conclusion from time zero.
+The equation yields time regularity by successive differentiation, and
+the complementary Leray projection recovers the smooth periodic pressure
+from −(I−P)((u·∇)u)=∇p. Thus S implies global strong existence for every
+H¹ datum by smoothing and restarting at a positive time. Conversely,
+global H¹ strong existence for all smooth data implies S by persistence.
+
+BX03  Localized deterministic criterion
+
+Define the amplification, with the ratio taken as zero at a=0, by
+
+    Y(ν,R)=sup_{a∈B_R, N≥1, t≥0} E_N(t)/E₀(a).
+    S  ⇔  for every ν>0 and every integer R≥1, Y(ν,R)<∞.             (4)
+
+Proof. Set e_*=ν²/(8C²) using (2). The region E_N≤e_* is forward
+invariant and E_N is nonincreasing there. For E₀≤e_* this controls the
+ratio by one. For every a∈B_R the energy budget forces each cutoff to
+enter that region by any fixed T>R²/(4νe_*), since H₀≤R²/2. For E₀>e_*
+it remains to bound absolute enstrophy through time T.
+
+Under S, every H¹ limit of data from B_R generates a strong solution
+through T by BX02. If enstrophy were unbounded, take a diverging sequence
+of values with times in [0,T]. Bounded cutoffs are excluded by (1) and
+E_N≤(2πN)²H_N. Pass to N_j→∞ and to a subsequence of data converging
+in H¹ by relative compactness of the bounded Hˢ ball in the weaker topology.
+Equivalently, the Fourier tails in H¹ are uniformly small and the low
+modes are bounded in finite dimension. BX02 now gives uniform H¹
+convergence through T, a contradiction.
+
+If S fails, smooth persistence and continuation give one smooth datum
+with unbounded enstrophy before a finite maximal time. For each desired
+level choose a time strictly below that lifespan and then a cutoff by
+BX02. The same datum exceeds every normalized level along such cutoffs,
+so any open ball containing it has infinite Y. In the converse sequence
+argument a limiting datum may lie on the boundary of the ball. Restart
+after positive-time smoothing gives a smooth witness whenever such a
+limit has a finite lifespan. No claim of an interior singular datum in
+each ball with infinite Y is required.
+
+The scaling u_ν(t,a)=νu₁(νt,a/ν) holds also at every cutoff by substitution.
+Both enstrophies scale by ν², so Y(ν,R)=Y(1,R/ν) with real radii allowed
+on the right. Monotonicity and cofinal integer radii permit testing ν=1
+alone. This argument makes no invariance assumption on a Gaussian law.
+
+
+05  BX04  POSITIVE DYADIC COEFFICIENTS AND LOCALIZATION
+════════════════════════════════════════════════════════════════════════
+
+AX02  For a≠0 and m≥1 set [x]_+=max(x,0) and define
+
+    a_m(a)=(2ν/H₀(a)) ∑_{N≥1}2^{−N}∫₀^∞[E_N(t)−2^m E₀(a)]_+ dt.     (5)
+
+Put a_m(0)=0. Energy gives 0≤a_{m+1}≤a_m≤1. These are measurable
+functions of a. Finite-time cutoff flows are continuous in their data,
+and integrals and series follow by nonnegative limits. Positivity is
+equivalent to a strict exceedance at some finite N and some time t,
+since a strict exceedance persists on a time interval of positive length.
+
+BX04  Fix a Borel probability μ of full support on V, for instance the
+prescribed Gaussian if its law on V has full support. A full-support law
+on the smooth core pushes forward to such a law by continuity and density.
+Fix μ before varying ν, R or any cutoff or threshold. Take the original
+law restricted to the ball without renormalizing it. Define
+
+    b₀=1,   b_m=∫_{B_R} a_m(a)dμ(a)  (m≥1),
+    M_{ν,R}=sup{m≥0 : b_m>0} ∈ {0,1,2,…} ∪ {∞}.                      (6)
+
+The auxiliary atom b₀ keeps the constant polynomial nonzero even on a
+small-data ball. The support indices form an initial interval because
+1=b₀≥b₁≥b₂≥⋯≥0. For m≥1 the event U_m={a : a_m(a)>0} is open in V.
+Indeed it is a union of strict finite-cutoff, fixed-time inequalities.
+The intersection B_R∩U_m has positive μ-measure whenever nonempty by
+full support. The integral of a nonnegative measurable function positive
+on a set of positive measure is positive. Consequently
+
+    b_m>0  ⇔  B_R∩U_m≠∅  ⇔  Y(ν,R)>2^m       (m≥1).
+
+Thus M_{ν,R}<∞ iff Y(ν,R)<∞. In particular S holds iff every such M is
+finite. One singular smooth datum gives infinite support in every ball
+containing it even if the datum itself has probability zero. Positive
+measure of every finite superlevel event need not give positive measure
+of their intersection. The law and all conclusions here concern the
+periodic three-dimensional cell only.
+
+
+06  BX05  MONODROMY AND DIFFERENTIAL ALGEBRAIC INDEPENDENCE
+════════════════════════════════════════════════════════════════════════
+
+For the single datum use coefficients a_m(a). For the localized result
+use c_m=b_m from (6). The following argument applies to either choice
+0≤c_m≤1. Near z=0 take w=log(1−z) with w(0)=0, D=d/dw=−(1−z)d/dz,
+λ_m=2^{−m} and
+
+    F(z)=∑_{m≥1}2^{−m} c_m (1−z)^{λ_m}
+        =∑_{m≥1}2^{−m} c_m exp(λ_m w).                              (7)
+
+For c_m=b_m this is the unnormalized integral of the single-datum germ
+over B_R by uniform absolute convergence on compact w-sets. The series
+in w and every differentiated series converge normally on compact sets,
+so the lift is entire. The auxiliary b₀ plays no role in this germ.
+One positive loop around z=1 shifts w by 2πi. If the support is finite,
+F is a polynomial in a common dyadic root of 1−z, with the zero series
+included. It is algebraic over ℂ(z) and its monodromy is finite.
+
+For infinite support and any nonzero integer h, the real part of the
+difference between the values at w=0 and w=2πih is
+
+    ∑_{m≥1} 2^{−m} c_m (1−cos(2πhλ_m)) > 0.
+
+Indeed all terms are nonnegative and sufficiently large active m have
+2^m not dividing h. No nonzero shift fixes the germ. Equal shifted germs
+would yield a nonzero stabilizing shift by continuation backwards. Hence
+the monodromy orbit is infinite.
+
+For differential independence suppose there is a nonzero polynomial
+relation in F,DF,…,DʳF over ℂ(z). Clear denominators to get a polynomial
+Q(z,X₀,…,X_r) with polynomial coefficients in z. Its highest total
+degree d in the X variables is positive, since a degree-zero relation
+would be an identically zero coefficient. Choose z_* near 0 where the
+degree-d part remains nonzero. Put w_*=log(1−z_*). The relation lifts to
+an entire identity in w with z=1−exp(w). At w_*+2πiℓ, ℓ a nonnegative
+integer, the derivative vector is
+
+    V_ℓ=∑_{m≥1} γ_m exp(2πiℓλ_m)v(λ_m),
+    γ_m=2^{−m}c_m exp(λ_m w_*),    v(x)=(1,x,…,xʳ).
+
+Write L for the symmetric d-linear polarization of the leading part of
+Q(z_*,·), normalized by L(X,…,X)=Q_d(z_*,X). Select d distinct active
+indices m₁,…,m_d and put h=λ_{m₁}+⋯+λ_{m_d}∈(0,1). Multiply Q(z_*,V_ℓ)=0
+by exp(−2πiℓh) and take the Cesàro average over 0≤ℓ<K as K→∞. All
+multilinear expansions are absolutely summable uniformly in ℓ since
+∑|γ_m|<∞ and v is bounded on [0,1]. Termwise averaging is therefore
+valid and retains exactly frequencies congruent to h modulo one.
+
+The terminating binary expansion of h contains d ones. A sum of at
+most d terms 2^{−m}, m≥1, has at most that many ones in its terminating
+fractional expansion. Every carry replaces two equal powers by one,
+strictly decreasing the count, and discarding an integer part cannot
+increase it. To have fractional part h requires exactly d terms, all
+distinct, and precisely the chosen indices by uniqueness of the
+terminating expansion. This excludes every lower-degree term. The
+surviving coefficient is
+
+    d! γ_{m₁}⋯γ_{m_d} L(v(λ_{m₁}),…,v(λ_{m_d})) = 0.
+
+Each γ_{m_i} is nonzero. Take d disjoint blocks of r+1 active indices.
+The vectors belonging to any one block form a basis of ℂ^{r+1} by the
+Vandermonde determinant. Choosing one index from each block makes L
+zero on a product of bases, so L=0 by multilinearity. This contradicts
+the choice of z_*. Thus {DʲF : j≥0} is algebraically independent over
+ℂ(z). The change to ordinary z-derivatives is invertible triangular over
+ℂ(z) at each finite order. The proof uses the dyadic frequency structure
+and gives no general theorem equating infinite monodromy with differential
+transcendence.
+
+For the averaged germ, infinite support, infinite monodromy and the stated
+algebraic independence are equivalent for each pair (ν,R). Existence of
+such a pair is equivalent to failure of S by BX03–BX04. For the individual
+germ, the same equivalences hold with finite maximal strong lifespan by
+BX02, (1)–(2) and the fixed-datum version of the argument in BX03.
+
+07  BX06–BX07  THE COMPACT JACOBI MEASURE
+════════════════════════════════════════════════════════════════════════
+
+07.1  A finite measure with safe ordinary moments
+
+Put q = 1/4, x_m = q^m and w_m = q^m b_m, including m = 0. Define
+
+    σ = σ_{ν,R} = ∑_{m≥0} w_m δ_{x_m},
+    h_k = ∫ x^k dσ(x) = ∑_{m≥0} q^{m(k+1)} b_m,       k ≥ 0.
+
+The mass is between 1 and 4/3. For infinite support, zero is a limit point
+and has no atom. The earlier averaged factorial moments are recovered as
+
+    s_{2n} = 2(2n)! ∑_{m≥1} 4^{mn} b_m
+           = 2(2n)! ( ∫ x^{−n−1} dσ(x) − 1 ).                       (8)
+
+Indeed w_m x_m^{−n−1} = 4^{mn} b_m. Both sides of (8) may be infinite.
+Even s₀ need not be finite from the bound b_m ≤ 1 alone. All h_k are
+finite. The operator below is defined from these ordinary h_k. It is
+not asserted to be the Jacobi matrix of the original factorial moments.
+
+07.2  Finite compressions and an exact matrix inequality
+
+On L²(σ) take J to be multiplication by x. Polynomials are dense by
+continuous approximation on the compact support. Orthogonalizing them
+gives the Jacobi matrix of J. If M is finite this process terminates at
+dimension M+1. For n ≥ 0 let V_n be the image of polynomials of degree
+at most n modulo those vanishing σ-almost everywhere, and J_n the
+orthogonal compression to V_n. Since σ has no mass at zero, every J_n
+is positive definite on V_n. Define
+
+    Λ_{ν,R}(n) = ‖J_n^(−1)‖
+               = sup_{deg P≤n, ∫|P|²dσ>0} ∫|P|²dσ / ∫x|P|²dσ.
+
+Equivalently, set H_n = (h_{i+j}) and H_n⁺ = (h_{i+j+1}), 0 ≤ i,j ≤ n.
+Here H_n is a matrix, distinct from the scalar kinetic energy of a
+cutoff in §04. For a polynomial coefficient vector c their quadratic
+forms are exactly the two integrals. Their nullspaces agree. Thus
+
+    Λ_{ν,R}(n) ≤ L  ⇔  H_n ≼ L H_n⁺.                                (9)
+
+The order is the Hermitian positive-semidefinite order. This formulation
+remains valid when a raw Hankel matrix is singular. One must not invert
+a singular raw matrix. A finite matrix size does not mean that its entries
+are known from finitely many Galerkin runs.
+
+08  BX08  FINITE-DEGREE ESTIMATE
+════════════════════════════════════════════════════════════════════════
+
+For every ν,R and n ≥ 0, with min(n,∞) = n,
+
+    4^{min(n,M)} ≤ Λ_{ν,R}(n) ≤ 3·4^{min(n,M)}.                      (10)
+
+If M is finite and n ≥ M, equality holds in the lower bound. Indeed
+x ≥ q^M on the support. The polynomial ∏_{0≤j<M}(x−q^j) vanishes at
+all nodes except the last and attains q^(−M). For M = 0 use P = 1.
+
+Suppose M ≥ n. The degree-n polynomial P_n(x) = ∏_{j=0}^{n−1}(x−q^j)
+has positive norm since b_n > 0. Its nonzero values on the support
+occur only at x ≤ q^n. This gives the lower bound q^(−n).
+
+For the upper bound interpolate on x_0,...,x_n. Write L_i for the basis
+polynomial with L_i(x_j) = 1 if i=j and 0 otherwise. For m > n,
+
+    |L_i(x_m)| = ∏_{0≤j≤n, j≠i} |(q^m−q^j)/(q^i−q^j)|
+        ≤ q^{(n−i)(n−i+1)/2}
+          / [ ∏_{r=1}^i (1−q^r) ∏_{r=1}^{n−i} (1−q^r) ]
+        ≤ (9/4) q^{n−i}.
+
+In the first inequality j<i contributes a factor at most 1/(1−q^{i−j})
+and j>i a factor at most q^{j−i}/(1−q^{j−i}). Each product in the
+denominator is ≥ 1−∑_{r≥1}q^r = 2/3. Therefore
+
+    ∑_{i=0}^n |L_i(x_m)|² ≤ (81/16)/(1−q²) = 27/5 < 6.
+
+For every polynomial of degree ≤ n, interpolation and Cauchy–Schwarz
+give |P(x_m)|² ≤ 6∑_{i=0}^n |P(x_i)|². Since b_m decreases,
+
+    ∑_{m>n} w_m ≤ w_n q/(1−q) = w_n/3,         w_i ≥ w_n for i ≤ n.
+
+Set U = ∑_{i=0}^n w_i |P(x_i)|². The weighted tail contributes at most
+2U to the numerator of the Rayleigh quotient. The denominator is at
+least q^n U. If U = 0 the polynomial vanishes on n+1 distinct nodes
+and is zero. Otherwise the quotient is at most 3q^(−n), proving (10).
+The proof uses no lower bound on the sizes of positive b_m.
+
+09  BX09  READING THE PERIODIC PROBLEM FROM THE COMPRESSIONS
+════════════════════════════════════════════════════════════════════════
+
+Taking n-th roots in (10) gives an actual limit for every fixed pair.
+
+    lim_{n→∞} Λ_{ν,R}(n)^(1/n) = 1  if M_{ν,R} < ∞,
+                              = 4  if M_{ν,R} = ∞.
+
+Together with §§04–06 this gives
+
+    S ⇔ ∀ν,R, sup_n Λ_{ν,R}(n) < ∞
+      ⇔ ∀ν,R, the averaged dyadic germ is algebraic over ℂ(z).
+
+    ¬S ⇔ ∃ν,R, ∀n ≥ 1, 4^n ≤ Λ_{ν,R}(n) ≤ 3·4^n
+       ⇔ ∃ν,R, the derivative family of that germ is algebraically
+                independent over ℂ(z).
+
+One fixed pair must work at all degrees in the failure case. Taking a
+supremum over increasing data radii before the growth limit would change
+the test. If M = ∞ the smallest compression eigenvalue lies between
+4^(−n)/3 and 4^(−n). Zero lies in the spectrum of J as a limit point,
+without becoming an eigenvalue.
+
+A useful finite check follows from the rank of the evaluation map.
+
+    rank H_n = min(n,M)+1.
+    For n ≥ 1, det H_n > 0 ⇔ M ≥ n ⇔ Y(ν,R) > 2^n.                  (11)
+
+Indeed the weighted evaluation map has kernel precisely the polynomials
+vanishing on all active nodes. The first min(n,M)+1 nodes give a
+Vandermonde matrix of full row rank, and the Gram matrix has the same
+rank. This also distinguishes exact rank loss from numerical near-
+singularity. No tolerance test proves that an arbitrarily small atom
+vanishes.
+
+10  BX10  THE TWO COMPARISONS AND THEIR EXACT LOGICAL STRENGTH
+════════════════════════════════════════════════════════════════════════
+
+The original loss is 2^n. The proofs work for any one fixed real
+1 ≤ β < 4 in place of 2. Constants are positive and finite. Witnesses
+and constants are selected before n varies.
+
+10.1  WX01  From Ramanujan to deterministic regularity
+
+    C₁(β)  ∀ν,R  ∃F ∈ 𝓕, C > 0  ∀n ≥ 1,
+            Λ_{ν,R}(n) ≤ C β^n (1 + A_F(n)).                        (12)
+
+If C₁ holds and G is true, the right side is at most 2Cβ^n. A fixed
+ball with M = ∞ would force 4^n ≤ 2Cβ^n for every n, which is impossible.
+Thus S follows.
+
+Conversely, suppose G ⇒ S. If G holds, S gives finite M on every ball.
+Use a zero test f = 0 on any actual component and C = 4^M, since the
+whole support is contained in [4^(−M),1]. A GL₁ unitary character is
+enough for the zero test. If G fails, use the fixed saturated test
+of §03 and C = 3 on every ball by (10). These cases prove
+
+    C₁(β) ⇔ (G ⇒ S).
+
+Unconditional subcase. If every datum of B_R satisfies E₀ ≤ e_* from
+§04, then M = 0 and Λ(n) = 1 for all n. The zero test and C = 1 work.
+This covers small data only.
+
+10.2  WX02  From a failure of Ramanujan to an actual singular datum
+
+    C₂(β)  ∀F ∈ 𝓕  ∃ν,R, C > 0  ∀n ≥ 1,
+            A_F(n) ≤ C β^n Λ_{ν,R}(n).                              (13)
+
+If G fails, apply C₂ to the single saturated test. Then Λ_{ν,R}(n) is
+at least (4/β)^n/C on one fixed ball. A finite M is impossible, so ¬S
+follows by BX09. Equivalently, S and C₂ imply G.
+
+Conversely, suppose S ⇒ G. If S holds, G gives A_F(n) ≤ 1 and any
+ball works with C = 1 because Λ ≥ 1. If S fails, choose the fixed ball
+from BX09. Then A_F(n) ≤ 4^n ≤ Λ_{ν,R}(n) for all tests. Hence
+
+    C₂(β) ⇔ (S ⇒ G).
+
+Unconditional subcase. For ‖π_v(f)‖² ≤ β any ball and C = 1 suffice.
+For β = 2 every actual test above √2 would require an infinite-support
+ball under (13). A failure of G can always be amplified past this level.
+
+10.3  Why a common exponent does not supply a proof
+
+At β = 4 both comparisons hold trivially from the separate bounds,
+irrespective of G and S. At any β < 4 in the stated range, their
+conjunction is exactly the desired equivalence. The apparent gain from
+a loss of 2^n is a useful sufficient margin for an independent estimate.
+It supplies no such estimate by itself. Neither choice of f nor choice
+of a ball in the converse proofs is an independent construction.
+
+11  BX11  A QUANTITATIVE ROUTE TO THE OPEN DIRECTIONS
+════════════════════════════════════════════════════════════════════════
+
+This section proves a conditional reduction. No functions providing
+these bounds have been constructed. Its two requirements are alternative
+ways to attack WX01 and WX02, not additional endpoints of the root.
+
+For integer L ≥ 1 fix an exhaustion using the same Haar conventions as
+in §03. Define
+
+    𝓕_L = {F ∈ 𝓕 : ‖f‖_{L¹(G_v)} ≤ L},
+    a_L^aut = sup( {1} ∪ { ‖π_v(f)‖² : F ∈ 𝓕_L } ),
+    B_L(n) = max_{1≤R≤L} Λ_{1,R}(n),           R an integer.
+
+Write α_L = a_L^aut for brevity. We have 1 ≤ α_L ≤ 4. Every actual
+normalized test belongs to some 𝓕_L. These sets may be infinite.
+G implies α_L = 1 for all L. Failure of G gives α_L = 4 for all
+sufficiently large L by BX01. Scaling in §04 and (6) allow unit viscosity
+without changing the root. Since M_{1,R} increases weakly with R, (10)
+gives
+
+    4^{min(n,M_{1,L})} ≤ B_L(n) ≤ 3·4^{min(n,M_{1,L})}.              (14)
+
+No monotonicity of the Rayleigh quotients in R is required.
+
+Seek explicit integer functions h₁(L), h₂(L) ≥ 1 and finite bounds
+K₁(L), K₂(L) ≥ 1, derived from the native operators and data norms
+without deciding the conjectures or using unknown blowup thresholds.
+
+    Forward    B_L(n) ≤ K₁(L) 2^n (α_{h₁(L)})^n.                    (15)
+    Reverse    (α_L)^n ≤ K₂(L) 2^n B_{h₂(L)}(n).                    (16)
+
+Both must hold for all L,n ≥ 1. For (15), (9) gives the concrete finite
+matrix target at every integer 1 ≤ R ≤ L,
+
+    H_n(1,R) ≼ K₁(L) [2α_{h₁(L)}]^n H_n⁺(1,R).
+
+If α_{h₁(L)} < 2, then (14) and (15) exclude M_{1,L} = ∞ and give the
+explicit bound
+
+    M_{1,L} ≤ floor( log K₁(L) / log(2/α_{h₁(L)}) ).                (17)
+
+For M_{1,L} ≥ 1 use n = M_{1,L}. For M_{1,L} = 0 the bound is immediate.
+Under G this gives M_{1,L} ≤ floor(log₂ K₁(L)) and hence
+Y(1,L) ≤ 2^{1+floor(log₂ K₁(L))}. This would quantify the control of
+Galerkin amplification, in addition to yielding S.
+
+If α_L > 2, (16) and (14) force M_{1,h₂(L)} = ∞. In fact (11) gives
+det H_n(1,h₂(L)) > 0 at every degree n ≥ 1. Under ¬G choose L containing
+the saturated test, then apply §04 to get a smooth singular witness.
+The argument only locates unbounded thresholds in the prescribed ball.
+It does not assert that a singular limit lies in its interior.
+
+Accordingly a forward proof must control native Hankel forms using
+actual reduced and automorphic norms if it follows (15). A reverse
+proof via (16) must turn an actual non-tempered input into threshold
+persistence at bounded data radius. Neither estimate has been derived
+in general. Allowing arbitrary after-the-fact choices of h_i and K_i
+would restore the logical difficulty exposed in §10.
+
+12  RELATION TO THE WIDER CHAIN
+════════════════════════════════════════════════════════════════════════
+
+The broader target proposed in discussion is
+
+    BKQRH ⇔ (G ∧ RH) ⇔ NSERH ⇔ S.
+
+This section maps that target to this record. It is not a second root.
+The earlier project reductions, with their own scopes, are as follows.
+
+12.1  Arithmetic and probabilistic conditions
+
+For the BKQR prime-pair definition put
+
+    ρ = ∑_{k≥1, ζ(2k+1) rational} (ζ(2k+1)−1).
+
+The project's coefficient and disk arguments give on paper
+
+    𝓑_BKQR(s) = (1/4−ρ)ζ(s) + ρζ(s−1),
+    BKQRH ⇔ RH ∧ (ρ = 0).
+
+Zero residue means that every ζ(2k+1), k ≥ 1, is irrational. A rank-one
+parameter 1+4ρ is unimodular iff ρ = 0. Its definition does not exhibit
+an actual cuspidal local component or establish the literature GRC.
+The earlier all-rank quarter-power conjecture is also distinct from G.
+
+Use NSERH as the frontier label for the frozen canonical_NSRH question.
+For each original cell θ let A_∞ be the selected global certificate
+event and R_∞ the genuine regularity event. Under measurability and
+soundness A_∞ ⊆ R_∞ the prescribed moment defect is
+
+    D_θ = μ(A_∞^c) = μ(R_∞^c) + μ(R_∞ \ A_∞).
+
+The completed function is ξ(s)[(2s−1)²−D_θ]. Its additional zeros are
+1/2 ± √D_θ/2, so the all-cell statement is RH ∧ (∀θ, D_θ = 0).
+This concerns the original laws, dimensions, domains and selected
+certificates. A positive measure of regular data missed by a certificate
+can create a defect. Conversely a null set of genuine singular data can
+escape the probability test. Even full support does not turn a zero
+limit of probabilities into eventual vanishing on each bounded ball.
+
+For the periodic three-dimensional data of §05 we have the exact test
+
+    S ⇔ ∀ν,R  ∃m ≥ 1, μ(B_R ∩ U_m) = 0.
+
+Vanishing of lim_m μ(B_R ∩ U_m) alone does not give that test.
+The dyadic germ uses threshold events supplied by actual cutoff flows.
+The monodromy is in the auxiliary z variable and asserts no branch
+singularity in complex physical time.
+
+12.2  The earlier joint zero as a check on the logical direction
+
+The project's disk lemma for f_u(s)=(1−u)ζ(s)+uζ(s−1) gives a unique
+simple zero s(u) in |s−(0.67+14.15i)| < 0.22, with Re s(0) = 1/2 and
+strictly increasing Re s(u) for 0 ≤ u ≤ 1/4. The following calculation
+uses that lemma only in this section.
+
+Write a = ζ(3)−1. By Apéry and ∑_{k≥1}(ζ(2k+1)−1)=1/4,
+ρ ≤ 1/4−a. The finite sum ∑_{j=2}^{16}j^(−3)>1/5 gives a>1/5.
+For 0 ≤ p ≤ 1 define s_p = s(4ρ + ap/4). Its argument is nonnegative
+and at most 1−15a/4 < 1/4. Thus, writing s_B = s(4ρ),
+
+    s_p = s_B   ⇔ p = 0,
+    Re s_p = 1/2 ⇔ ρ = 0 and p = 0.
+
+Taking p = μ(B_R ∩ U_m) yields an equivalent auxiliary zero-coincidence
+test for S, with the quantifiers in §12.1. Taking p = D_θ instead gives
+a test for a conjunction. Neither choice proves transfer between ρ and p.
+These zero locations are not inputs to BX01–BX11.
+
+12.3  What would still be needed
+
+Under a separately declared CX_RH, the wider target would reduce to
+
+    (ρ = 0) ⇔ G ⇔ (∀θ, D_θ = 0) ⇔ S.
+
+Even a proof of G ⇔ S leaves open the arithmetic identification and
+the comparison of all original cells and their certificates with the
+periodic deterministic problem. Without CX_RH, the displayed wider
+target also implies S ⇒ RH. No such deduction is claimed.
+
+The older R_{1/4} ⇒ strong stopped commutator bound ⇒ ¬S proposal aimed
+at the opposite sign. Its arithmetic-to-physical provider was left open.
+No obstruction axiom, certificate completeness assumption or part of that
+unproved implication is imported here.
+
+13  SOURCE REGISTER AND EVIDENCE
+════════════════════════════════════════════════════════════════════════
+
+Core derivations are given above. The following project sources identify
+the original contracts and the external references in §12.
+
+• B-Tier-Ramanujan-StrongCommutatorBound.txt, §§00–02 and 13–15.
+  Periodic source convention, earlier R_{1/4} and stopped obstruction.
+  https://github.com/randogelist/attack-on-stokes/blob/63eca69377f297140f374714c494a565606259eb/Ramanujanse/B-Tier-Ramanujan-StrongCommutatorBound.txt
+
+• COMPLEX_DIMENSIONAL_TRACE_SPACE_B-TIER.txt, v1.6, BX07–BX10.
+  Original regularity graph, selected certificates and canonical_NSRH.
+
+• BKQRH_ODD_ZETA_IRRATIONALITY_B-TIER.txt, BX01–BX06, and project proofs.
+  https://github.com/randogelist/BKQRH/blob/main/PROOF.md
+  https://github.com/randogelist/BKQRH/blob/main/DISK.md
+
+• Standing macro goal and distinction between all-data and measure-one.
+  https://github.com/randogelist/attack-on-stokes/blob/main/PROJECT_GOAL.txt
+
+Provider snapshot observed for this record
+  randogelist/workflows-paradise at 65bf1f1591988e0fb3b73260a2bee50ab815506d.
+No workflow pin adoption or project goal change.
+
+Evidence level. The BX entries are on-paper results with their stated
+standard mathematical dependencies. No Lean compilation, worker pass,
+kernel verification or certification is claimed. No singular trajectory,
+non-tempered cuspidal component or proof excluding either is supplied.
+
+Active WX register for RAMANUJAN_NSE_ANALYTICAL_DICHOTOMY
+    WX01   OPEN   Prove G ⇒ S, e.g. by an independent derivation of (12).
+    WX02   OPEN   Prove ¬G ⇒ ¬S, e.g. by an independent derivation of (13).
+
+Remaining WX endpoints: 2
