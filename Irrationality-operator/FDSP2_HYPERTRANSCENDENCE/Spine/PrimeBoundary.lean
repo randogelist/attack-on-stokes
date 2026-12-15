@@ -30,7 +30,8 @@ def primePhase (τ : ℝ) (n : ℕ) : ℂ :=
 
 @[simp] theorem norm_primePhase (τ : ℝ) (n : ℕ) : ‖primePhase τ n‖ = 1 := by
   rw [primePhase, Complex.norm_exp]
-  simp [Complex.mul_re]
+  simp only [Complex.mul_re, Complex.neg_re, Complex.I_re, Complex.ofReal_im,
+    mul_zero, zero_mul, sub_zero, neg_zero, Real.exp_zero]
 
 theorem primePhase_add (τ υ : ℝ) (n : ℕ) :
     primePhase (τ + υ) n = primePhase τ n * primePhase υ n := by
@@ -131,9 +132,10 @@ theorem apAbel_phase_tendsto (ha : IsUnit a) (τ : ℝ) :
       have hne : boundaryPoint τ 0 - 1 ≠ 0 := by
         simpa [boundaryPoint] using
           mul_ne_zero (Complex.ofReal_ne_zero.mpr hτ) Complex.I_ne_zero
-      simpa only [zero_mul] using
-        hδ.mul ((tendsto_const_nhds (x := (q.totient : ℂ)⁻¹)).div
-          (hpoint.sub_const 1) hne)
+      have hprod := hδ.mul ((tendsto_const_nhds (x := (q.totient : ℂ)⁻¹)).div
+        (hpoint.sub_const 1) hne)
+      rw [zero_mul] at hprod
+      exact hprod
   have hlim := (hδ.mul haux).add hpole
   rw [zero_mul, zero_add] at hlim
   refine hlim.congr' ?_
@@ -183,6 +185,7 @@ theorem apWeight_exceptional_majorant (a : ZMod q) (N : ℕ) :
   refine ⟨fun n => small n + other n, hs.add ho, fun n => add_nonneg (hs₀ n) (ho₀ n), ?_⟩
   intro δ hδ n hn
   refine (apWeight_le_boundary a hδ n).trans ?_
+  change residueClass a n / (n : ℝ) ≤ small n + other n
   rcases hn with hn | hn
   · rw [show small n = residueClass a n / n from if_pos hn]
     exact le_add_of_nonneg_right (ho₀ n)

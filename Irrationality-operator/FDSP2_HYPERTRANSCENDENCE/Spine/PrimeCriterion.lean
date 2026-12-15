@@ -112,11 +112,10 @@ private theorem constant_of_partials (P : MvPolynomial ι ℂ)
   obtain ⟨i, hi⟩ := hex
   have hc := coeff_pderiv (i := i) P (m - Finsupp.single i 1)
   rw [hp i, coeff_zero, Finsupp.sub_add_single_one_cancel hi] at hc
-  have hne : (((m - Finsupp.single i 1) i : ℂ) + 1) ≠ 0 := by
-    rw [← Nat.cast_one (R := ℂ), ← Nat.cast_add]
-    exact Nat.cast_ne_zero.mpr (Nat.succ_ne_zero _)
-  rw [coeff_C, if_neg hm.symm]
-  exact (mul_eq_zero.mp hc.symm).resolve_right hne
+  rw [coeff_C_of_ne_zero hm]
+  refine (mul_eq_zero.mp hc.symm).resolve_right ?_
+  rw [← Nat.cast_one (R := ℂ), ← Nat.cast_add]
+  exact Nat.cast_ne_zero.mpr (Nat.succ_ne_zero _)
 
 private theorem relation_degree [Fintype ι] (f : ι → PrimeAF)
     (h : LinearIndependent ℂ (fun i (p : Nat.Primes) => f i p.val))

@@ -103,7 +103,7 @@ theorem series_aeval (f : ι → ArithmeticFunction ℂ) (hf : ∀ i, ConvergesR
       constructor
       · exact (hp.1.and hq.1).mono fun _ h => h.1.add h.2
       · unfold series
-        rw [← map_add]
+        rw [← map_add germ]
         apply (germ_eq_iff _ _).mpr
         exact (hp.1.and hq.1).mono fun _ h => LSeries_add h.1 h.2
   | mul_X p i hp =>
@@ -113,7 +113,7 @@ theorem series_aeval (f : ι → ArithmeticFunction ℂ) (hf : ∀ i, ConvergesR
           ArithmeticFunction.LSeriesSummable_mul h.1 h.2
       · change series _ = series _ * series (f i)
         unfold series
-        rw [← map_mul]
+        rw [← map_mul germ]
         apply (germ_eq_iff _ _).mpr
         exact (hp.1.and (hf i)).mono fun _ h =>
           ArithmeticFunction.LSeries_mul' h.1 h.2

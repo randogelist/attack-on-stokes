@@ -50,7 +50,7 @@ private theorem le_square (n : ℕ) : n ≤ n ^ 2 := by
   cases n with
   | zero => norm_num
   | succ n =>
-    rw [Nat.succ_eq_add_one, sq]
+    rw [sq]
     exact Nat.le_mul_of_pos_right _ (Nat.succ_pos n)
 
 private theorem exponent_bound (k n : ℕ) (hn : k + 4 ≤ n) :

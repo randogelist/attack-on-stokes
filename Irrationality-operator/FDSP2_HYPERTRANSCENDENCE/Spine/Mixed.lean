@@ -251,8 +251,10 @@ theorem mixed_eval {A : ℂ → ℂ} (hA : Differentiable ℂ A)
     filter_upwards [ho.mem_nhds hmem] with w hw
     exact congrFun (transform_tJet ω hA l (s := w + h) hw) t
   rw [Filter.EventuallyEq.iteratedDeriv_eq m hlocal,
-    iteratedDeriv_comp_add_const m (LSeries (tWeight ω A l t)) h,
-    LSeries_iteratedDeriv m (tWeight_abscissa ω hA l t hs), ← LSeries_smul]
+    iteratedDeriv_comp_add_const m (LSeries (tWeight ω A l t)) h]
+  change iteratedDeriv m (LSeries (tWeight ω A l t)) (s + h) =
+    LSeries (twistedCoeff ω A h t m l) s
+  rw [LSeries_iteratedDeriv m (tWeight_abscissa ω hA l t hs), ← LSeries_smul]
   exact congrArg (fun f : ℕ → ℂ => ∑' n, f n) (mixed_term ω A h t m l s).symm
 
 /-- The same identity along the positive real tail, for coefficient extraction. -/
