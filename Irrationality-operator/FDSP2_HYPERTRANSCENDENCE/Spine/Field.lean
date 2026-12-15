@@ -42,6 +42,24 @@ def coefficientField (b : ℕ) (c : ℕ → ℕ) [IsDomain (Generated ω b c)] :
     IntermediateField ℂ (Ambient ω b c) :=
   IntermediateField.adjoin ℂ (Set.range (baseInField ω b c))
 
+/-- Split the family in an abstract field so the change of scalars does not
+have to reduce the concrete localization of the germ algebra. -/
+private theorem independent_over_right {K : Type*} [Field K] [Algebra ℂ K]
+    (f : Generator → K) (hf : AlgebraicIndependent ℂ f) :
+    AlgebraicIndependent
+      (IntermediateField.adjoin ℂ (Set.range (fun v => f (.inr v))))
+      (fun j => f (.inl j)) := by
+  let jets : Jet → K := fun j => f (.inl j)
+  let base : Option Ordinary → K := fun v => f (.inr v)
+  have heq : f = Sum.elim jets base := by
+    funext i
+    cases i <;> rfl
+  rw [heq] at hf
+  exact (IntermediateField.algebraicIndependent_adjoin_iff
+    (F := ℂ) (s := Set.range base) (x := jets)).mpr
+      (AlgebraicIndependent.sumElim_iff.mp hf).2
+
+set_option maxHeartbeats 1000000 in
 theorem fraction_independent {b : ℕ} {c : ℕ → ℕ} [IsDomain (Generated ω b c)]
     (hi : AlgebraicIndependent ℂ (family ω b c)) :
     AlgebraicIndependent (coefficientField ω b c) (jetInField ω b c) := by
@@ -50,14 +68,9 @@ theorem fraction_independent {b : ℕ} {c : ℕ → ℕ} [IsDomain (Generated ω
   let ι := IsScalarTower.toAlgHom ℂ (Generated ω b c) (Ambient ω b c)
   have he : Function.Injective ι :=
     IsFractionRing.injective (Generated ω b c) (Ambient ω b c)
-  have hf : AlgebraicIndependent ℂ (generatorInField ω b c) := ha.map' he
-  have heq : generatorInField ω b c = Sum.elim (jetInField ω b c) (baseInField ω b c) := by
-    funext x
-    cases x <;> rfl
-  rw [heq] at hf
-  unfold coefficientField
-  exact IntermediateField.algebraicIndependent_adjoin_iff.mpr
-    (AlgebraicIndependent.sumElim_iff.mp hf).2
+  have hf : AlgebraicIndependent ℂ (generatorInField ω b c) :=
+    ha.map' (f := ι) he
+  exact independent_over_right (generatorInField ω b c) hf
 
 end NumberTheory.FrontdoorSpecialisation2.Hyper
 
