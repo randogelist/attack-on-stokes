@@ -28,8 +28,15 @@ theorem prime_rows_independent (hb : 2 ≤ b) (hc : Admissible b σ c) :
   apply linearIndependent_iff'.mpr
   intro S a ha
   have hp (p : ℕ) (h : p.Prime) : ∑ i ∈ S, a i * twistedRow ω b c i p = 0 := by
-    simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] using
-      congrFun ha (⟨p,h⟩ : Nat.Primes)
+    let ev : (Nat.Primes → ℂ) →+ ℂ :=
+      { toFun := fun g => g ⟨p, h⟩
+        map_zero' := rfl
+        map_add' := fun _ _ => rfl }
+    have heval := congrArg ev ha
+    rw [map_sum, map_zero] at heval
+    refine Eq.trans (Finset.sum_congr rfl ?_) heval
+    intro i _
+    rfl
   obtain ⟨M, hM, hm⟩ := commonLevel S
   let Q := M * ω.level
   letI : NeZero Q := ⟨(Nat.mul_pos hM ω.positive).ne'⟩
