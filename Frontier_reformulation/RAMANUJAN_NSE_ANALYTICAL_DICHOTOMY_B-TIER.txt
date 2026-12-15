@@ -1,9 +1,31 @@
 RAMANUJAN_NSE_ANALYTICAL_DICHOTOMY
-B-Tier research record   |   Version 1.1   |   15 December 2026
+B-Tier research record   |   Version 1.2   |   15 December 2026
 Branch: main             |   Target: B-Tier
 Root status: OPEN        |   Active endpoints: WX01, WX02
 
-Version 1.1  |  What changed
+Version 1.2  |  Summary of the new results
+
+Sections 18–22 give the arithmetic side its own finite test. The tests
+use compactly supported local functions and global periodizations, with
+no supplied cuspidal eigenvalues. The proof uses the standard cuspidal
+decomposition and effective number field arithmetic (ST5–ST6).
+
+    All-place GRC       ⇔  ∀i ∃J  q(i,J) = 0.
+    Periodic regularity ⇔  ∀L ∃m  p(L,m) = 0.
+
+A single arithmetic row of budget L that stays at one would yield an
+actual amplified test with budget at most 3^{8L}. The two assertions
+have matching quantifier order. No implication between them follows
+from this fact. The two missing estimates are displayed in (47)–(48).
+
+Section 23 proves a physical subcase by a weighted Fourier inequality.
+At viscosity 1 on the unit torus with the specified H³ norm, amplification
+is below 2 through radius 750 and below 2^16 through radius 1500.
+In particular a ball of radius at most 1500 cannot be the infinite
+physical row required for a persistent arithmetic obstruction.
+No arithmetic obstruction is asserted to exist.
+
+Version 1.1  |  Earlier development
 
 Sections 14–17 derive an L¹ budget for Chebyshev amplification and a
 finite cutoff for the physical threshold test. At fixed radius L and
@@ -85,8 +107,15 @@ BX14  paper   Finite cutoff for threshold transfer           AX01, BX13
 BX15  paper   Terminating rational test at one level         BX14, ST2
 BX16  paper   Factor 12 comparison and quantifier order      BX03–04, BX08, BX15
 BX17  paper   Finite-test reductions for (15) and (16)       BX11–12, BX16
-WX01  OPEN    G ⇒ S                                          §§10.1, 17.1
-WX02  OPEN    S ⇒ G                                          §§10.2, 17.2–17.3
+BX18  paper   Split-center cusp test with unit slack          BX01, ST1, ST5
+BX19  paper   Projection by constant-term adjoints            BX18, ST4–ST5
+BX20  paper   Finite rational tests for all places            BX19, ST6
+BX21  paper   Budget for a persistent arithmetic row          BX12, BX18–20
+BX22  paper   Finite comparisons and quantifier audit        BX16, BX20–21
+BX23  paper   Two weighted shells in the Fourier estimate     AX01, ST2
+BX24  paper   Bounded-radius regularity and bit exclusion     BX03–04, BX15, BX23
+WX01  OPEN    G ⇒ S                                          §§10.1, 17.1, 22
+WX02  OPEN    S ⇒ G                                          §§10.2, 17.2, 22
 
 The root is the conjunction of the two WX directions. It is not counted
 a third time. Dependencies for applying a receiver do not supply the
@@ -103,6 +132,27 @@ ST3   Normal convergence, the identity theorem, polarization and the
 ST4   Spectral theorem for bounded self-adjoint operators, finite
       Rayleigh quotients, polar decomposition, continuous functional
       calculus and orthogonal polynomial compression.
+
+ST5   Classical cuspidal spectral decomposition for GL_d over a number
+      field. The cuspidal L² space modulo the positive split center
+      is a Hilbert direct sum of unitary cuspidal representations,
+      decomposable into local factors, with central characters as in
+      §18. Standard parabolics suffice by rational conjugacy. The
+      norm-one idèle class group is compact. This is a structural
+      theorem, independent of any bounds toward Ramanujan.
+ST6   Effective number field arithmetic. Use exact algorithms for
+      irreducibility, integral bases, field embeddings with isolating
+      intervals, ideals, local residue rings and valuations. Rational
+      approximations to algebraic real and complex numbers are effective.
+      Section 20 supplies the reduction of the required adelic integrals
+      to such operations and compact real integration. No effectivity
+      assumption on the actual cuspidal spectrum is made.
+
+Background for ST5–ST6 includes A. Borel and H. Jacquet, Automorphic
+forms and automorphic representations (Corvallis, 1979), and H. Cohen,
+A Course in Computational Algebraic Number Theory (1993). These are
+background references. The specific finite comparison formulas below
+are derived in this record.
 
 No claim is made here about the availability of these results as Lean
 declarations. The formulas and proof obligations below specify the
@@ -1125,8 +1175,549 @@ the group or supplies the map from its test functions to fluid data.
 Arbitrary functions h_i chosen after deciding the target would give no
 new proof. Neither WX direction is discharged by these reductions.
 
+18  BX18  A CUSPIDAL TEST FOR ALL PLACES WITH FIXED SLACK
+════════════════════════════════════════════════════════════════════════
+
+The arithmetic input to §17 was a supremum over actual cuspidal local
+components. We now derive a test whose finite stages do not require a
+list of those components, any Satake parameters or an oracle for a
+reduced convolution norm. The proof uses the classical cuspidal spectral
+decomposition. The evaluation of each stage uses compact integrations.
+
+18.1  The global Hilbert space
+
+For each number field K and d ≥ 1 write H = GL_d(𝔸_K), Γ = GL_d(K),
+and n_K = [K:ℚ]. Let z be 2I at every infinite place and I elsewhere.
+Use the normalized idelic absolute value, including the squared complex
+absolute value. Put
+
+    δ(x) = |det x|_𝔸,      Δ = Γ ⟨z⟩,       X = Δ \ H.
+
+The product formula gives δ(Γ) = 1 and δ(z) = 2^{d n_K}. Put H¹ = ker δ
+in this section only. The positive scalar t^{1/(d n_K)}I at all infinite
+places, identity elsewhere, splits δ centrally. Thus H ≅ H¹ × ℝ_{>0},
+Δ is discrete, and X is the product of Γ \ H¹ and a split-center circle.
+We use Haar measure on H and the quotient by counting measure on Δ.
+No unknown covolume is used to normalize the tests.
+
+Let 𝓒 ⊂ L²(X) be the cusp subspace and P its orthogonal projection.
+For d = 1 take all of L²(X). For d > 1 impose the zero constant term
+for every proper standard parabolic, as in §19. Right translations
+preserve 𝓒 and commute with P. For a place v let R_v(f) integrate
+right translations by H_v = GL_d(K_v) against f ∈ C_c(H_v). Write
+λ_v(f) for the left regular convolution operator with the same Haar
+normalization. Put b(f) = ‖λ_v(f)‖.
+
+By ST5 the cusp spectrum is a Hilbert direct sum of unitary cuspidal
+representations for which z acts trivially. Equivalently, decompose
+on the norm-one group and expand on the split-center circle. The
+norm-one center modulo rational scalars is compact. This allows all its
+central characters in this one space. For any unitary cuspidal π, a
+twist by δ^{it} makes z act trivially since δ(z)>1. Such a unitary twist
+preserves local temperedness. If it is necessary to preserve the norm
+of a particular test too, multiply the local f by the inverse of that
+unitary character. This preserves its L¹ norm and conjugates the regular
+action by a unitary multiplier. In particular it preserves the budgets
+of §11. The local restriction on a tensor product acts on the local
+factor with the other factors as multiplicity spaces.
+
+Consequently G is equivalent to
+
+    ‖P R_v(f) ψ‖² ≤ b(f)² ‖ψ‖²                                       (38)
+
+for all K,d,v,f and ψ ∈ L²(X). The upper bound follows by applying the
+local inequality to Pψ. The reverse follows by restricting to each
+cuspidal summand and undoing the twists. This construction includes
+ramified and infinite places and does not replace G by its unramified
+finite subfamily.
+
+18.2  A fixed gap after amplification
+
+For an integer budget L ≥ 1 restrict to ‖f‖₁ ≤ L, ‖ψ‖ ≤ 1 and put
+
+    E(f,ψ) = ‖P R_v(f)ψ‖² − b(f)² ‖ψ‖².
+
+Under G, every E ≤ 0. If G fails, BX01 gives a normalized test with
+local operator norm 2 and b(f) ≤ 1 at some finite budget. After twisting
+as above, unit vectors in a cuspidal summand give E arbitrarily close
+to 4−b(f)² ≥ 3. Thus there are tests with E > 1. In fact if α_L > 2
+then the same reasoning gives E > 1 at that very budget by choosing an
+actual squared norm strictly above 2. Attainment of α_L is unnecessary.
+
+In either case we may use the following countable dense families.
+On H and on H_v use compact tests as specified in §20. Periodize a
+global test a by
+
+    Φ(a)(Δx) = ∑_{γ∈Δ} a(γx).
+
+Periodizations of the test span are dense in L²(X). Indeed orthogonality
+to every Φ(a) gives a zero lift by unfolding against all compact tests.
+The lift is locally square integrable by discreteness. Countable test
+spans suffice by approximation on each compact set with controlled
+support. Apply the continuous normalizations
+
+    f ← f / max(1,‖f‖₁/L),           ψ = Φ(a) / max(1,‖Φ(a)‖).
+
+Their images are dense in the respective balls. Integrated operator
+norms change by at most the L¹ distance of the functions, so the strict
+gap survives. Use a row i coding K,d,v,L and these two input tests.
+The budget tag of row i is L(i). With E_i the normalized excess,
+
+    G ⇔ ∀i, E_i < 1,           ¬G ⇔ ∃i, E_i ≥ 1.                      (39)
+
+The slack 1 is deliberate. No equality decision at the threshold is
+needed. The right-to-left implication in the first assertion uses
+amplification, not a claim that a unit of slack implies contractivity
+for an isolated representation and one test.
+
+19  BX19  APPROXIMATING THE CUSP PROJECTION FROM ABOVE
+════════════════════════════════════════════════════════════════════════
+
+For each proper standard parabolic with unipotent radical N use a
+relatively compact measurable fundamental domain F_N for N(K) \ N(𝔸_K),
+with Haar measure normalized to mass 1 on F_N. Define
+
+    C_N φ(x) = ∫_{F_N} φ(Δ n x) dn,
+    J_N a(x) = ∫_{F_N} a(n^{−1}x) dn.
+
+The first integral is independent of representatives. On each compact
+V ⊂ H, Jensen and the local multiplicity bound for the lift give
+
+    ∫_V |C_N φ|² ≤ ∫_{closure(F_N)V} |φ(Δx)|² dx ≤ c_V ‖φ‖².
+
+For example c_V can be the cardinality of Δ ∩ D D^{−1}, where
+D = closure(F_N)V, enlarged to at least one. This proves local L²
+continuity. The function J_N a has compact support. With inner product
+linear in the first variable, unfolding and the substitution x = n y give
+
+    ⟨φ, Φ(J_N a)⟩_X = ∫_H C_N φ(y) overline{a(y)} dy.                  (40)
+
+Indeed after unfolding the integrand is φ(Δx) overline{a(n^{−1}x)}.
+Compact support and the preceding estimate justify the interchange.
+No unperiodized integral is claimed to be independent of F_N.
+
+Since a cusp function is exactly one for which all these constant terms
+vanish almost everywhere, (40) proves
+
+    𝓒^⊥ = closed span { Φ(J_N a) : N proper, a ∈ C_c(H) }.       (41)
+
+Only finitely many standard parabolics are needed for a fixed d. The
+rational complex span of the countable test families suffices. For d=1
+the right side is {0}. Enumerate this rational span as u_j, including
+zero. Then for v_i = R_v(f)ψ,
+
+    inf_j ‖v_i − u_j‖² = ‖P v_i‖².
+
+Independently, let g_l run through the countable compact local test span.
+For nonzero g_l, the supremum of ‖f*g_l‖²/‖g_l‖² is b(f)² by L²
+density. The norms involving g_l use the left regular representation.
+
+For each i,j,l form the scalar
+
+    D(i,j,l) = (‖v_i−u_j‖²−1) ‖g_l‖² − ‖f*g_l‖² ‖ψ‖².                 (42)
+
+Then E_i < 1 iff some D(i,j,l) < 0. For a strict gap choose independent
+approximations to the infimum and supremum until their combined error
+fits the gap. Conversely, for g_l ≠ 0 divide (42) by ‖g_l‖² and use the
+two one-sided bounds. If g_l = 0 the expression is exactly zero and
+never gives a spurious certificate. This avoids numerical division by
+a possible zero and requires no rate for the cusp projection.
+
+20  BX20  EFFECTIVE COMPACT INTEGRATION AND THE ARITHMETIC BIT
+════════════════════════════════════════════════════════════════════════
+
+20.1  Coding and Haar conventions
+
+Use effective number field arithmetic as specified in ST6. Enumerate
+monic irreducible integer polynomials defining number fields, allowing
+duplicates, their finite prime ideals and their archimedean embeddings
+up to conjugation. Every number field occurs. Ranks, budgets, places and
+finite rational descriptions of the tests can be enumerated uniformly.
+
+At an infinite place use finite rational complex linear combinations
+of products of real tent functions in the real matrix coordinates.
+Use rational compact boxes with a certified positive lower bound for
+the absolute determinant, found for example by interval subdivision.
+At a complex place use real and imaginary coordinates. At finite places
+use Gaussian-rational combinations of indicator functions of matrix congruence
+boxes inside the invertible matrices, refining until determinant
+valuations are fixed. Outside a finite set use 1_{GL_d(𝒪_v)}. These are
+dense test families by uniform approximation on compact sets in local
+charts, the clopen basis at finite places and the restricted product
+topology. Enumerate valid boxes by their finite certificates. This
+avoids needing to decide whether an arbitrary box meets det = 0.
+
+Use |det x|_v^(−d) times additive matrix Haar at each place, with
+additive volumes of 𝒪_v equal to 1 at finite places. There multiply by
+∏_{j=1}^d (1−q_v^(−j))^(−1) to give GL_d(𝒪_v) mass 1, where q_v is
+the residue field size. This follows by counting invertible matrices
+modulo the maximal ideal. Ordinary real Lebesgue measure is used in
+the real coordinates at infinity. These choices give mutually compatible
+Haar conventions. Changing Haar normalization on one group accompanied
+by the inverse scaling of a test preserves the integrated operator and
+its L¹ budget.
+
+For each free matrix entry of N take the additive fundamental domain
+for K \ 𝔸_K consisting of the integral-basis unit parallelepiped at
+infinity times ∏_{v finite}𝒪_v. Clearing the finitely many nonintegral
+parts uses the Chinese remainder theorem in a fractional ideal, then an
+integral translation reduces the infinite coordinates. In upper
+unitriangular coordinates reduce the free entries by left translation
+in order of increasing superdiagonal. Cross terms involve only shorter
+superdiagonals already treated. This gives F_N up to null boundaries,
+with product measure, since triangular translations have Jacobian one.
+Use half-open parallelepipeds and divide by their computable volume.
+No fundamental domain for Δ \ H has to be integrated numerically.
+
+20.2  From automorphic norms to finitely many compact integrals
+
+The local action R_v(f)Φ(a) is the periodization of the compact function
+x ↦ ∫ f(t) a(x ι_v(t)) dt, where ι_v inserts the local element. This
+also holds with the constant scalar normalizations of §18. Similarly
+the u_j are sums of periodizations by (40). For compact c,e,
+
+    ⟨Φ(c),Φ(e)⟩_X = ∑_{γ∈Δ} ∫_H c(x) overline{e(γx)} dx.             (43)
+
+Unfold the first sum to prove (43). Only γ in supp(e) supp(c)^{−1}
+can occur. Compact envelopes for all supports follow from the input
+boxes by products and inverses, including closure(F_N) and supp(f).
+It is enough to enumerate a finite superset of the possible γ.
+
+Here is that enumeration. Envelopes bound both matrix entries and
+inverse entries at the exceptional places, with GL_d(𝒪_v) elsewhere.
+They give effective positive lower and finite upper bounds for δ(γ).
+For γ = γ₀ z^j with γ₀ ∈ Γ the value δ(γ) = 2^{j d n_K} restricts j
+to an explicit finite interval. Remove each possible z^j. The entries
+of γ₀ now lie in a known fractional ideal at the finite places. Clear
+these denominators by one positive integer. At infinity the bounds
+on all embeddings and the inverse of the integral-basis embedding
+matrix bound all resulting integer coordinates. Enumerate the finite
+box of these coordinates and discard singular matrices by field
+arithmetic. Extra translates have zero integral. This construction
+does not require exact support-intersection decisions.
+
+Expand all remaining inner integrals as product integrals on the
+compact envelopes. Outside a computable finite set of places all group
+variables are in the standard compact groups, unipotent entries are
+integral and each translate is an integral invertible matrix. These
+factors contribute one. At the finitely many exceptional finite places
+cover the effective compact sets by disjoint bounded congruence boxes.
+A bound on inverse entries gives a lower bound for |det|, so one may
+integrate over a larger finite union of compact-open boxes with bounded
+entries and determinant valuation. Membership is decided by finite
+residues. Refine product boxes until input indicators and determinant
+valuations are constant under all products and inverses used. Local
+constancy on the compact set guarantees termination. Their integrals
+are finite sums with rational volumes.
+
+At infinity cover the compact envelopes by finite unions of rational
+boxes separated from singular matrices. Explicit entry bounds and a
+positive determinant lower bound permit subdivision of an enclosing
+box until every retained cell is separated from det = 0 and every
+omitted cell is outside the support. For example omit cells certified
+below the lower bound and keep cells certified above half that bound.
+The overlap between those two tests guarantees termination. Partition
+unions into disjoint interiors. The additive parallelepipeds can be
+parametrized by unit cubes. The integrands use continuous tents, field
+embeddings and matrix operations with denominators bounded away from
+zero. Rational interval subdivision gives arbitrary absolute accuracy
+on these compact boxes. This applies also to the absolute value in
+‖f‖₁, ordinary local convolution norms and the normalization by max(1,·).
+A square root of a nonnegative computable number is computable at zero.
+Neither a period of an unknown eigenform nor a test of equality between
+two real integrals enters (42).
+
+20.3  A rational bit for the full conjecture
+
+At stage J ≥ 1, enclose D(i,j,l) for j,l ≤ J by rational intervals of
+width at most 2^(−J). Fix an enumeration and deterministic subdivision
+rule. Define q(i,J) = 0 if at this or any earlier stage an upper
+endpoint is strictly negative. Otherwise put q(i,J) = 1. Each stage
+is finite. The bits decrease in J and obey
+
+    q(i,J) = 1 for all J   ⇔ E_i ≥ 1,
+    G  ⇔ ∀i ∃J  q(i,J) = 0,       ¬G ⇔ ∃i ∀J  q(i,J) = 1.             (44)
+
+A strictly negative D is eventually recognized, even if its margin is
+unknown. If E_i ≥ 1 no such D exists. Equation (39) gives the universal
+statement. This is a proof of an effective test on paper using ST5–ST6,
+not a claim that automorphic representations are effectively listed.
+In particular no global stage cutoff and no decision of G are asserted.
+
+21  BX21  EXPLICIT COMPARISON WITH THE ORIGINAL NORM BUDGET
+════════════════════════════════════════════════════════════════════════
+
+Write Q(L) for the assertion that one fixed row i of budget L has
+q(i,J)=1 for every J. For all integers L ≥ 1 we have
+
+    α_L > 2   ⇒   Q(L)   ⇒   α_{3^{8L}} = 4.                         (45)
+
+The first implication is §18.2 with (44). The second has a quantitative
+proof. A persistent row gives E_i ≥ 1. Put b = ‖λ_v(f)‖. The cusp
+operator norm squared is at least b²+1, since ‖ψ‖ ≤ 1 and P commutes
+with the action. ST5 therefore supplies an actual component with
+a = ‖π_v(f)‖ and a² > b² + 1/2. Also a ≤ ‖f‖₁ ≤ L. Neither a nor b
+needs to be computable from a finite prefix of this row.
+
+Put t = √(b²+1/4) ≥ 1/2. The test f/t has reduced norm ≤ 1 and local
+norm r = a/t > √(1+1/(4t²)). Take the least odd d ≥ 4t, so d ≤ 8t.
+The polynomial estimate of §14 works before the final normalization,
+even for r > 2, and also with a positive real L¹ budget. In particular
+
+    d arcosh r > 4t arsinh(1/(2t))
+                ≥ 4t / √(4t²+1) ≥ √2.
+
+Here arsinh x ≥ x/√(1+x²) for x ≥ 0 follows by integration. Since
+cosh(√2) > 2, the Chebyshev output can be scaled down to norm exactly
+2 without increasing its reduced norm or cost. Its L¹ cost is at most
+
+    sinh(d arsinh(L/t)) ≤ exp(d L/t) ≤ exp(8L) ≤ 3^{8L}.
+
+This proves (45) with an actual saturated test. A budget-one row cannot
+persist because its integrated norm is at most one. The bound 3^{8L}
+is an upper bound and no optimality claim is made.
+
+Consequence for the reverse transfer in §17. If (36) holds with a
+specified h₂, then Q(L) implies p(h₂(3^{8L}),m)=1 for every m. Conversely
+if Q(L) implies an infinite row on radius R(L), then (36) holds with
+h₂(L)=R(L). The changes of budget are fixed before the level varies.
+
+22  BX22  TRANSFER TARGETS WITH FINITE INPUTS AND FINITE OUTPUTS
+════════════════════════════════════════════════════════════════════════
+
+The two independent normal forms are now
+
+    G ⇔ ∀i ∃J  q(i,J)=0,              S ⇔ ∀L ∃m  p(L,m)=0.              (46)
+
+Both have a Π⁰₂ description in the ordinary language of arithmetic after
+coding the algorithms. This is an upper bound on logical complexity.
+It proves neither Π⁰₂-completeness nor any independence assertion about
+ZFC. The programs need not have comparable growth or failure sets.
+
+Here are two sufficient estimates. The functions I,T,R,U below should
+be supplied by independent analysis of the input data, with positive
+integer outputs. Use q on the actual arithmetic tests of §20. Use p
+on the actual periodic equations of §16. For arbitrary L,J,i,m ≥ 1
+the estimates sought are
+
+    WX01   min_{1≤m≤T(L,J)} p(L,m) ≤ max_{1≤i≤I(L)} q(i,J),            (47)
+
+    WX02   min_{1≤J≤U(i,m)} q(i,J) ≤ p(R(i),m).                        (48)
+
+A fixed value of I(L) must work for all J. A fixed value of R(i) must
+work for all m. With specified evaluable bounds every individual
+instance is a comparison of two finite lists of bits.
+
+Proof of sufficiency. Under G all of the finitely many rows i ≤ I(L)
+are zero by a common stage J because q decreases. Then (47) gives
+a zero of p on the chosen radius. This proves S. Conversely, if one
+arithmetic row persists, (48) forces every p on its one chosen radius
+to be one. By (34) this yields ¬S.
+
+A quantitative use of (47) is possible even before assuming G. If
+p(L,m)=1 for every m, some single i ≤ I(L) must persist. Otherwise all
+finitely many right-side rows eventually vanish together. By (45) this
+would force α_{3^{8L_*}}=4 for L_* = max_{i≤I(L)} L(i). Likewise (48)
+would locate unbounded amplification on a fixed ball of radius R(i) from
+an actual persistent input, with the boundary caveat of §04.
+
+Logical audit. If I,T are allowed to be arbitrary total computable
+functions chosen after the truth values are known, their mere existence
+in (47) is equivalent to G ⇒ S. Indeed if ¬G choose one persistent row
+as a constant upper index and T=1. If G and S hold, search for the first
+zero on each radius L and use that terminating search for T, with I=1.
+For (48), if ¬S choose one bad radius and U=1. If G holds, search for
+each arithmetic row's first zero and use that as U, with R=1. This gives
+the corresponding equivalence with S ⇒ G. These case splits cannot be
+used to prove either open implication. What is missing is a derivation
+of the inequalities for independently given bounds or a different
+argument transporting the actual witnesses.
+
+23  BX23–BX24  AN UNCONDITIONAL RANGE FOR THE PHYSICAL TESTS
+════════════════════════════════════════════════════════════════════════
+
+The transfer statements must apply to the actual torus and norm in
+§§04 and 15. We derive a range in which WX01 already has the desired
+conclusion without using any arithmetic assumption. It also excludes
+those radii as possible sources of an infinite row for WX02.
+
+23.1  Normalization and a weighted Fourier estimate
+
+Let κ = 2π. In the 2π-periodic coordinates y = κx, τ = κ²νt, set
+v(τ,y) = u(t,x)/(κν). Then v solves the unit-viscosity equation with
+Fourier multipliers ik and −|k|². The same change holds for every
+Galerkin cutoff and preserves the enstrophy amplification ratio. All
+measures on the two tori are normalized Haar. In the following equations
+time refers to τ. Write c_k = |v̂(k)| for the Euclidean vector length.
+Real data give c_{−k}=c_k. Use the exact weights
+
+    a = 77/100,  b = 88/100,
+    w(1) = a,    w(√2) = b,    w(r) = 1 at all other lattice radii.
+    X = ∑_{k≠0} w(|k|) c_k/|k|,      Y = ∑_{k≠0} w(|k|) |k| c_k,
+    V = ∑_{k≠0} c_k.
+
+These symbols are local to §23. In particular Y here is a dissipation
+sum, distinct from the amplification Y(ν,R). All sums are initially
+taken on finite trajectories, zero outside the cutoff. We prove
+
+    X' ≤ −Y + XY/2.                                                   (49)
+
+For modes h,l ≠ 0, k = h+l ≠ 0, put e=k/|k| and let P_e project
+orthogonally to e. Normalize the two nonzero Fourier vectors to unit
+complex vectors U⊥h and W⊥l. Define
+
+    C(h,l) = | (e·U) P_e W + (e·W) P_e U |.
+
+Set the contribution to zero for zero coefficients, zero output or
+omitted outputs. Symmetrizing the ordered pairs in the divergence
+form of convection gives
+
+    X' ≤ −Y + (1/2) ∑_{h,l} w(|h+l|) C(h,l) c_h c_l,
+
+with the zero outputs omitted. The finite sums are absolutely continuous
+and the norm derivative inequality holds almost everywhere, including
+zeros. Decomposition parallel and perpendicular to e followed by
+Cauchy–Schwarz gives C(h,l) ≤ 1. Collinear pairs contribute zero.
+
+For a sharper estimate put s₀ = |h| ≤ r = |l|, let θ be their angle and
+R = |h+l|. In their real plane choose unit perpendiculars to each of h
+and l, and use the same normal to the plane. Let x,y be the absolute
+values of the two in-plane coefficients of U,W. Their normal components
+have magnitudes √(1−x²), √(1−y²). Set
+
+    A = r sinθ/R,    B = s₀ sinθ/R,    C = (r²−s₀²) sinθ/R².
+
+For example, with h=(s₀,0,0), l=(r cosθ,r sinθ,0), use perpendiculars
+(0,1,0) and (−sinθ,cosθ,0). Their scalar products with e are A and −B.
+Projecting the in-plane part onto the perpendicular to e gives the
+coefficient A(r+s₀ cosθ)/R − B(s₀+r cosθ)/R = C. Thus
+
+    C(h,l)² ≤ C² x² y² + (A x√(1−y²)+B y√(1−x²))²
+             ≤ C² y² + A²(1−y²) + B² y².
+
+Whenever R² ≥ r²−s₀², we have A² ≥ B²+C², so C(h,l) ≤ A. In particular
+this holds at nonnegative dot product and for equal lengths. At equal
+lengths the bound is √((1−cosθ)/2). Averaging the bounds for l and −l
+uses reality of the coefficients. For equal lengths the mean is at most
+1/√2 by concavity. For unequal lengths the positive-dot bound and the
+universal bound on the other sign give the mean bound
+
+    (1 + r/√(s₀²+r²))/2.                                              (50)
+
+This includes orthogonal pairs by the stronger bound A for both signs.
+Whenever weights on the output are discarded we use w ≤ 1.
+
+23.2  Verification of the weighted pair bound
+
+In the double sum the symmetrized coefficient supplied by XY is
+
+    w(s₀)w(r) (r/s₀ + s₀/r)/2.
+
+Pairs of lengths at least √3 are covered by 1. For the other pairs
+except those within the first two shells use these comparisons.
+
+  • For (1,√3), the absolute dot product is 1. The positive-dot bound
+    is 1/√3, so the mean is < 0.789, below a(√3+1/√3)/2.
+  • For (1,2), (50) alone is too large for some weight choices. Here
+    the possible absolute dot products are 0 and 2. A noncollinear
+    pair is orthogonal and its bound 2/√5 < 0.895 lies below 5a/4.
+    For r ≥ √5 use 1 ≤ a(r+1/r)/2.
+  • For (√2,r) with r = √3, 2, √5, respectively, (50) gives upper
+    bounds 0.888, 0.909, 0.923, each smaller than the corresponding
+    b(r/√2+√2/r)/2. For r ≥ √6 that coefficient is at least one.
+
+For the first two shells let l_i be the sum of c_k on the two unit
+vectors of axis i, L₁ = ∑ l_i, L₂ = ∑_{|k|=√2} c_k, and
+t_i = l_i−L₁/3. Use the ordered pair sum before its external factor 1/2.
+
+  • Unit pairs on the same axis vanish. Others output a mode of length
+    √2. Their cost is ≤ b(2L₁²/3−‖t‖²) by the universal bound.
+  • Equal pairs on the second shell cost at most L₂²/√2 by sign averaging.
+  • Each second-shell mode is perpendicular to exactly one coordinate
+    axis. Mixed pairs on that axis cost at most √(2/3) < 0.82. On the
+    other axes the positive dot product gives the bound 1/√5, and the
+    negative dot product gives a unit output with weight a. The mean is
+    at most (a+1/√5)/2 < 0.61. Since ∑ t_i=0, each |t_i| ≤ √(2/3)‖t‖.
+    Counting both orders gives the mixed cost bound
+
+        2(0.68 L₁L₂ + 0.21√(2/3) ‖t‖ L₂).
+
+Now 2b/3 ≤ a², 0.68 ≤ 3ab/(2√2), and
+0.21²(2/3) ≤ b(b²−1/√2). By the last inequality the term in ‖t‖L₂
+is absorbed by b‖t‖²+(b²−1/√2)L₂². Hence the total contribution of
+these shells is at most
+
+    a² L₁² + b² L₂² + ab(√2+1/√2) L₁ L₂,
+
+precisely their part of XY. All decimal comparisons use the displayed
+terminating rationals and follow by squaring positive quantities.
+This proves (49).
+
+23.3  BX24. A uniform regularity and amplification bound
+
+If x = X(0) < 2, inequality (49) keeps X nonincreasing. Put
+Φ(y) = −4 log(1−y/2)−2y. Its derivative is y/(1−y/2), so
+
+    (Φ(X))' ≤ −XY ≤ −a² V².
+
+The second inequality follows from Cauchy–Schwarz and w ≥ a. Write
+E = ‖∇v‖₂²/2. When E>0, the enstrophy equation with
+z = ‖Av‖₂/√(2E) gives E'/(2E) ≤ Vz−z² ≤ V²/4. The zero solution is
+separate. Integrating gives, with x also allowed to be any uniform
+upper bound below 2 for the initial X of the cutoffs,
+
+    sup_{N,t} E_N(t)/E₀ ≤ exp(Φ(x)/(2a²)).                            (51)
+
+Here the ratio has been returned to the original physical coordinates.
+This provides regularity by the continuation and approximation argument
+of §04. The first-shell weights improve the sufficient smallness test
+for data concentrated in the lowest modes. They do not control arbitrary
+large initial X.
+
+In the original unit-torus norm an initial radius L satisfies
+
+    X(0) ≤ (L/ν) √D_s,
+    D_s = ∑_{k≠0} w(|k|)²/[κ²|k|²(1+κ²|k|²)^s].                       (52)
+
+To bound the sum, put u = 197/5 < κ² and s ≥ 3. Enumerating the first
+two max-norm shells and then using at most 26j² lattice points per shell,
+
+    D_s ≤ (1+u)^{3−s} D_*,
+    D_* = 6a²/[u(1+u)^3] + 6b²/[u(1+2u)^3] + 8/[3u(1+3u)^3]
+        + u^(−4) [ 6/4^4 + 24/5^4 + 24/6^4 + 12/8^4 + 24/9^4 + 8/12^4
+                    + 26(3^(−6) + 1/(5·3^5)) ]
+        < (131/100000)².
+
+The second shell has squared lengths 4,5,6,8,9,12 with multiplicities
+6,24,24,12,24,8. The remaining tail uses the integral test for j^(−6).
+The last comparison is rational, for instance D_* < 171/10^8, which
+is smaller than the stated square. Put B_s = (202/5)^{(s−3)/2}.
+
+    L ≤ 750 ν B_s   ⇒ Y(ν,L) < 2,       M_{ν,L} = 0.
+    L ≤ 1500 ν B_s  ⇒ Y(ν,L) < 2^16,    M_{ν,L} ≤ 15.                 (53)
+
+Indeed (52) gives x < 1 and x < 63/32 respectively. In (51) use
+Φ(1)=4 log 2−2, Φ(63/32)=24 log 2−63/16 and log 2 < 7/10.
+Both desired strict comparisons follow after multiplication by 2a².
+These estimates apply to the indicated closed balls as well.
+
+At ν = 1 and s = 3, (32) therefore proves p(L,1)=0 for L ≤ 750 and
+p(L,16)=0 for L ≤ 1500. For the latter radii (47) holds with T=16
+and any positive I. In particular a persistent arithmetic row cannot
+satisfy (48) at a chosen radius ≤ 1500. A proposed map working for all
+rows would have to assign every persistent row a radius at least 1501
+at this normalization. This does not show that such a row exists.
+
+Provenance and scope. The companion RAMANUJAN_NSE_B-TIER.txt, revision 2,
+§19 uses the unweighted inverse-frequency estimate on the 2π-periodic
+torus. Its arithmetic test is restricted to the specified unramified
+family. Here §23 uses two different low-frequency weights, normalized
+Haar and the unit-torus Sobolev norm of §15. Numerical radii in different
+norms cannot be compared directly. Sections 18–22 retain the all-place
+scope of this file and do not assume the additional BKQRH or ZEUS links.
+
 Active WX register for RAMANUJAN_NSE_ANALYTICAL_DICHOTOMY
-    WX01   OPEN   Prove G ⇒ S. See (12), (15) and the target in (35).
-    WX02   OPEN   Prove ¬G ⇒ ¬S. See (13), (16) and the target in (36).
+    WX01   OPEN   Prove G ⇒ S, for example by (47) beyond §23.
+    WX02   OPEN   Prove ¬G ⇒ ¬S, for example by (48) with fixed R(i).
 
 Remaining WX endpoints: 2
