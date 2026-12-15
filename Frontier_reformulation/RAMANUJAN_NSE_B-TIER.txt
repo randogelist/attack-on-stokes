@@ -1,0 +1,1469 @@
+GOD-COMPLEX                                                   15 December 2026
+RAMANUJAN_NSE  |  B-Tier  |  Revision 3
+Generalized Ramanujan and smooth periodic Navier–Stokes evolution
+Branch: main   |   Frontier_reformulation   |   Analytical root open
+=============================================================================
+
+01  Target and verdict
+
+    GRC(W)   ⇔   REG(r)                                              [OPEN]
+
+For the main reading W contains all pairs (π,p) for unitary cuspidal GL_d
+representations over Q, d≥1, and unramified finite primes p, in unitary
+normalization. The reduction also holds for any fixed nonempty W of such
+pairs, with the corresponding change of scope. REG(r) is global smooth
+existence for every smooth, real, divergence-free, mean-zero datum on the
+three-dimensional torus for the unforced equations with fixed viscosity r>0.
+See §03. The theorem concerns the chosen W. This document does not identify
+conjectures for different choices of W.
+
+The arithmetic and fluid quantities have two possible asymptotic regimes.
+In the vanishing regime their common scale is 1/(1+H_N), with H_N the
+harmonic number, apart from the zero measure. In the other regime they stay
+bounded below by a positive constant. Which regime occurs on one side has
+yet to be inferred from the other.
+
+CORRECTION: Each proposed uniform estimate is equivalent to the implication
+it was meant to prove. Matching the two lists of rates proves this reduction
+but establishes neither implication. Section 10 gives a single bounded
+operator formulation and a construction from the finite inequalities.
+
+Revision 3. Sections 20–25 add an energy–enstrophy threshold, a finite
+time window for every ZEUS level, an independent Fourier criterion and
+a uniform comparison using d arithmetic power sums at each rank-d place.
+The normalized H⁵ ball of radius 12r is regular. For v_c of §12 and r=1,
+every positive contribution to every a_m occurs before time 2.205. Neither
+transfer is assumed or proved.
+
+Repository scope. The neighboring RAMANUJAN_NSE_ANALYTICAL_DICHOTOMY_B-TIER.txt
+uses a broader automorphic family and a compact moment construction. Here
+the local data are unramified Satake parameters and the Hankel measure in
+D04 is on the real line. Identical endpoint numbers are local to each file.
+The separate Ramanujanse quarter-power implication to a stopped commutator
+bound and the main MMSM_ALL_DIMENSIONS_BOTH_DOMAINS goal are unchanged.
+
+Revision 2. At polynomial degree 2N a cutoff of 256(N+1)⌈log₂(2N+2)⌉
+bounds the error in the minimum by 2^(−cutoff/2), uniformly over all data.
+This gives a finite rational predicate for each radius and degree. Its
+quantifiers over radii and degrees are essential. An actual local arithmetic
+failure has a negative direction in one matrix of size at most the rank.
+The H⁵ ball of radius 4r is regular by §19. Neither finite test establishes
+that a failure on one side occurs on the other.
+
+Evidence status
+    BX   On-paper derivations below, using §03 and the additional standard
+         inputs of §20 (Gaussian Poisson summation and the three-lines theorem).
+    WX   Two open transfers. All other results are supporting statements.
+    CX   None invoked. GRC is a proposition under study.
+    Lean No formal verification, compilation or certification claimed.
+
+02  Index and dependencies
+
+ID      Endpoint                                                  Depends on
+BX01    Local Dirichlet minimum and the arithmetic alternative     D01
+BX02    Smooth existence, enstrophy and Fourier cutoffs             D02, D03
+BX03    ZEUS density, moment formula and zero case                 BX02, D04
+BX04    First-hit estimate and weighted logarithmic summability    BX02, BX03
+BX05    Finite logarithmic integral in the singular case           BX04
+BX06    Hankel minima and the two fluid regimes                    BX03, BX05
+BX07    Jacobi interpretation and a real-energy criterion          BX06
+BX08    A globally regular datum with nonzero density              BX02, BX03
+BX09    Exact logical strength of both comparisons                 BX01, BX06, BX08
+BX10    One bounded map for all degrees, with optimal norm         BX01, BX06
+BX11    Compact exhaustion and the fixed-witness requirement        BX02, BX03, BX06, BX08
+BX12    Obstruction to a continuous local parametrization          BX02
+BX13    Exact leading constant for the regular fluid minimum      BX03, BX06
+BX14    Uniform coefficient bound for a minimizing polynomial    BX03, BX06
+BX15    Uniform finite Galerkin tail at order N                    BX14
+BX16    Finite rational enclosure of bounded-data suprema          BX11, BX15
+BX17    A finite certificate on every regular data ball           BX04–06, BX16
+BX18    Finite local Toeplitz inertia and exact sign tests         BX01, BX17
+BX19    Uniform regularity through H⁵ radius 4r                    BX02, BX03
+BX20    Strict energy–enstrophy threshold on the normalized torus  BX02
+BX21    Uniform time window for all threshold integrals            BX03, BX20
+BX22    Opposite-frequency estimate in a critical Fourier norm     BX02, BX19
+BX23    Size of the negative local Toeplitz eigenvalue            BX18
+BX24    Local Dirichlet readout from d power sums                 BX01
+BX25    Finite-degree comparison and its quantifiers             BX16–18, BX24
+WX01    Arithmetic control of every fluid minimum                 BX01, BX06, BX09–11, BX18, BX25
+WX02    Reverse control at a fixed datum for each place            BX01, BX06, BX09–11, BX18, BX25
+
+Read §§03–04 for the definitions, §§05–08 for the fluid argument and
+§§09–12 for the comparisons. §§13–25 strengthen both tests. The final
+ledger is in §26.
+
+03  Definitions and mathematical inputs
+
+D01. Write w=(π,p)∈W, with p an unramified finite place and α_{w,j} its
+Satake parameters. Use the normalization in which
+
+    L_p(s,π) = ∏_{j=1}^d (1−α_{w,j} q_p^(−s))^(−1),
+    |∏_j α_{w,j}| = 1,           ρ_w = max_j |α_{w,j}| ≥ 1.
+
+Here q_p is the residue field size. One may take W to be all such pairs
+for GL_d over Q, or specify the field and the ranks before applying the
+reduction. Each place has finite rank. The argument also covers their
+union. GRC(W) means |α_{w,j}|=1 for every w,j, equivalently every ρ_w=1.
+The classical τ conjecture and a bound by q_p^(1/4) do not stand in for
+the full-family GRC used here.
+
+D02. Use T³=(R/2πZ)³ with normalized Haar measure. Put A=−Δ and let P be
+the Leray projection. Write B(u,v)=P((u·∇)v). The equation is
+
+    u' + r A u + B(u,u) = 0,       u(0)=v.
+
+Let V be the nonzero smooth real solenoidal mean-zero data on T³. Let T*(v)
+be the maximal smooth existence time. Set
+
+    G = REG(r) = [∀v∈V, T*(v)=∞],      ¬G = [∃v∈V, T*(v)<∞].
+
+Zero data are globally smooth. Changing r>0 preserves this universal
+statement, since u(t)=r U(rt) transfers unit viscosity to r with data rU(0).
+Selecting one datum instead changes the claim.
+
+D03. Use n≥1 for a spherical Fourier cutoff and N≥0 for polynomial degree.
+Let P_n keep 0<|k|≤n. Define
+
+    v_n' + r A v_n + P_n B(v_n,v_n)=0,          v_n(0)=P_n v,
+    H(u)=||u||₂²/2,       E(u)=||∇u||₂²/2,      H₀=H(v),   E₀=E(v),
+    H_n(t)=H(v_n(t)),     E_n(t)=E(v_n(t)).
+
+Use a constant S valid in ||f||₆ ≤ S||∇f||₂ for mean-zero vector and
+tensor fields. We use torus Sobolev and Poincaré inequalities, Parseval,
+Hölder, Young, Grönwall, the contraction principle, compact Sobolev
+embedding, standard integration and complex analysis. The continuation
+and approximation arguments are in §05. The classical Hamburger–Jacobi
+theorem is needed only for the spectral interpretation in BX07.
+
+D04. Set L_m=2^m E₀ for m≥1, [t]₊=max(t,0), and define
+
+    a_m = (2r/H₀) Σ_{n≥1} 2^(−n) ∫₀^∞ [E_n(t)−L_m]₊ dt,
+    ℬ_v(z) = Σ_{m≥1} 2^(−m) a_m (1−z)^(2^(−m)),
+    F_v(x) = ℬ_v(1−e^(−x)) = Σ_{m≥1} 2^(−m) a_m exp(−2^(−m)x), x≥0,
+    dν_v(x) = F_v(|x|) dx,                      x∈R.
+
+The branch is principal near z=0. This auxiliary variable is independent
+of physical time. Define s_j=∫x^j dν_v and the unnormalized minimum
+
+    λ_N(v) = inf { ∫|Q(x)|² dν_v(x) | deg Q≤2N, Q(0)=1 }.
+
+Even and odd parts are orthogonal. One may minimize over even Q only.
+We retain λ_N=0 when ν_v=0. No background measure is added.
+
+04  Arithmetic extremum                                                  BX01
+
+Write H_N^harm=Σ_{k=1}^N 1/k, H_0^harm=0 and h_N=1/(1+H_N^harm).
+In the Dirichlet space of polynomials give P(z)=Σ c_k z^k the norm
+
+    ||P||²_D = |c₀|² + Σ_{k≥1} k|c_k|².
+
+Choose α of maximal modulus at w, set z_w=1/α and put
+
+    R_N(w) = min_{deg P≤N, P(z_w)=1} ||P||²_D,
+    R_N    = sup_{w∈W} R_N(w).
+
+The representing polynomial K_N(z,z_w)=1+Σ_{k=1}^N (z z̄_w)^k/k has
+squared norm K_N(z_w,z_w). Cauchy–Schwarz gives the lower bound and
+K_N(·,z_w)/K_N(z_w,z_w) attains it. Thus
+
+    R_N(w) = [1+Σ_{k=1}^N ρ_w^(−2k)/k]^(−1).
+    R_N(w) = min_{deg Q<N} ||1−(1−αz)Q||²_D.
+
+For the second identity divide 1−P by 1−αz. At N=0 take Q=0.
+For all w, h_N≤R_N(w)≤1. If ρ_w=1 then R_N(w)=h_N. If ρ_w>1 then
+
+    R_N(w) ↓ d_w = [1−log(1−ρ_w^(−2))]^(−1) > 0.
+
+Write R=GRC(W). Then R implies R_N=h_N for all N. If ¬R, a single
+failing w gives R_N≥d_w for every N. No interchange of a supremum and
+a limit is needed. The supremum may be evaluated at the formal radius
+r_* = inf_w 1/ρ_w ∈ [0,1] by continuity of the finite sum. This radius
+need not be attained at an automorphic place.
+
+05  Galerkin dynamics and the moment sequence                       BX02–BX03
+
+BX02. Energy cancellation gives H' = −2rE both on the smooth interval and
+at each cutoff. The cutoff ODE is global by the energy bound in finite
+dimension. In particular ∫ E_n dt≤H₀/(2r).
+
+On H⁴ the Fourier multiplier estimate
+
+    ||exp(−rtA) P div T||_{H⁴} ≤ C (rt)^(−1/2) ||T||_{H⁴}
+
+and the H⁴ algebra inequality make the mild quadratic map a contraction
+on a ball in C([0,h],H⁴) for h small depending only on the norm bound
+and r. P_n has norm at most one, so the same interval works at all
+cutoffs. On a compact smooth time interval, the projected integral
+equation converges in this norm by the projection tails of the exact
+continuous trajectory and the contraction bound. Iterate over finitely
+many short intervals. The same proof works with initial data v_j→v in
+H⁴ and cutoffs n_j→∞. Applying the heat estimate with any additional
+gain 0<σ<1 gives an integrable time power (1+σ)/2. Iterating away from
+zero gives smoothing and smooth continuation while H⁴ is bounded.
+
+With u a true solution, or a Galerkin solution, testing against Au gives
+
+    E' ≤ −r||Au||₂² + S^(3/2)(2E)^(3/4)||Au||₂^(3/2) ≤ K E³,
+    K = 27 S⁶/(32 r³).                                               (1)
+
+Here ||∇u||₃ ≤ ||∇u||₂^(1/2)||∇u||₆^(1/2). Keeping half the viscous
+term instead gives E' + (r/2)||Au||₂² ≤ C_r E³. If E is bounded on a
+finite maximal interval this bounds ∫||u||_{H²}². The product estimate
+
+    ||u⊗u||_{H⁴} ≤ C||u||_{H⁴}||u||_{H²}
+
+follows by putting the order-four Fourier weight on either input and
+using the ℓ¹ bound from H² on the other. The H⁴ energy estimate, with
+one derivative moved onto u, now bounds the derivative of ||u||_{H⁴}² by
+C_r ||u||_{H²}²||u||_{H⁴}². Grönwall contradicts finite maximality.
+Thus breakdown forces arbitrarily large true enstrophy and, by convergence
+on every preceding compact interval, arbitrarily large Galerkin records.
+
+Conversely, let C₄=Σ_{k≠0}|k|^(−4)<∞. Fourier Cauchy–Schwarz gives
+||u||∞ ≤ √C₄ ||Au||₂, so
+
+    E' ≤ (√(2C₄ E)−r)||Au||₂².
+
+The region E≤q=r²/(8C₄) is invariant. Every cutoff enters it by
+T₀=8 C₄ H₀/r³ because otherwise its integral exceeds H₀/(2r).
+If u is global, convergence through T₀ and finiteness of the remaining
+cutoffs bound all E_n on that interval, hence also for later times.
+Consequently
+
+    T*(v)<∞  ⇔  sup_{n≥1,t≥0} E_n(t)=∞.                              (2)
+
+BX03. The a_m decrease, lie in [0,1], and a_m>0 exactly when some cutoff
+strictly exceeds L_m. One direction uses continuity in time at a strict
+hit. The active indices are therefore the initial segment 1,…,M, with
+M=0 or M=∞ allowed. By (2), M=∞ exactly at breakdown. Also E_n≤n²H₀, so
+
+    a_m ≤ 2^(−floor(2^(m/2)√(E₀/H₀))) ≤ 2^(−floor(2^(m/2))).
+
+This uniform bound justifies every fixed moment by integration of positive
+terms. The exact formula is
+
+    s_{2k} = 2(2k)! Σ_{m≥1} 2^(2mk) a_m,          s_{2k+1}=0.         (3)
+
+If M=0 all minima vanish and (2) implies global smoothness. Otherwise the
+density is positive everywhere. All finite Hankel forms are positive
+definite by integration of the square of a nonzero polynomial.
+
+06  Why breakdown forces a positive uniform minimum                 BX04–BX05
+
+BX04. Assume T*=T*(v)<∞ solely for this implication. Put L=L_m,
+t_m=first time E(u)=8L, and I_m=∫₀^{t_m}E(u)² dt. Each t_m exists by
+§05. For t<t_m we have E(u(t))<8·2^m E₀. Summing a geometric tail gives
+
+    Σ_{m:t<t_m}2^(−m) ≤ 16 E₀ / E(u(t))
+
+when E>0. Multiplying by E², integrating and using Tonelli gives
+
+    Σ_{m≥1}2^(−m) I_m ≤ U = 8 E₀ H₀/r.                              (4)
+
+Fix a cutoff n with sup_t E_n≤2L. Write w=u−v_n, y=||w||₂² and
+R_n=(I−P_n)B(v_n,v_n). In the difference equation use
+B(w,u)+B(v_n,w). The second term cancels against w. For the first,
+
+    |⟨B(w,u),w⟩| ≤ S^(3/2) √(2E(u)) y^(1/4) ||∇w||₂^(3/2).
+
+The product of two inputs of frequencies ≤n/2 cannot produce frequency
+>n. For h the part of v_n above n/2, interpolation gives
+||h||₃≤(2S/n)^(1/2)||∇v_n||₂. The tensor-product tail therefore gives
+
+    ||R_n||_{Ḣ⁻¹} ≤ 2||v_n||₆||h||₃ ≤ 4√2 S^(3/2) E_n/√n.
+
+Use Young's inequality, allocating (r/2)||∇w||₂² to each error in the
+half-energy identity. With A₁=27S⁶/(4r³) this gives
+
+    y' ≤ A₁ E(u)² y + 32 S³ E_n²/(rn).
+    y(t_m) ≤ [2E₀/n² + 32 S³ L H₀/(r²n)] exp(A₁ I_m),               (5)
+
+since y(0)≤2E₀/n² and ∫ E_n²≤2L∫ E_n≤L H₀/r.
+
+At the first hit E'≥0. The first inequality of (1) implies
+||Au||₂≤ S³||∇u||₂³/r². Since ||∇v_n||₂≤||∇u||₂/2 at t_m, we have
+⟨Au,w⟩≥||∇u||₂²/2, so y(t_m)≥r⁴/(64 S⁶ L). Combining with (5) yields
+
+    n ≤ (128 S⁶ E₀ L/r⁴ + 2048 S⁹ H₀ L²/r⁶) exp(A₁ I_m)
+      ≤ C 4^m exp(A₁ I_m) = B_m,
+    C = 128 S⁶ E₀²/r⁴ + 2048 S⁹ H₀ E₀²/r⁶.
+
+Every n>B_m must cross from L to 2L. No monotonicity is required.
+Between the last hit of L preceding the first hit of 2L and that first
+hit, use E_n'≤K E_n³ to integrate the derivative of a primitive of
+(x−L)/(Kx³). It follows that
+
+    ∫ [E_n−L]₊ dt ≥ ∫_L^{2L}(x−L)/(Kx³) dx = 1/(8KL).
+
+Summing the weights for n>B_m gives 2^(−floor B_m)≥2^(−B_m). Hence
+
+    a_m ≥ r 2^(−B_m)/(4H₀ K L_m).                                    (6)
+
+BX05. Write g(x)=−log F_v(x), b̃_m=m log 2+log(1/a_m), x_m=2^m b̃_m.
+The sequence x_m increases at least geometrically. By (6),
+
+    b̃_m ≤ W₀ 4^m exp(A₁ I_m),
+    W₀ = 1 + max(0,log(4H₀ K E₀/r)) + C log 2.
+
+Indeed 2m log 2 ≤ 4^m. Equation (4) now implies
+
+    Σ 2^(−m) log x_m ≤ log W₀ + 2 log 8 + A₁ U < ∞.
+
+On [x_m,x_{m+1}], the m-th term alone gives
+0≤g(x)≤b̃_m+2^(−m)x≤2^(1−m)x. Integrating bounds the contribution to
+∫g(x) dx/x² by 2^(1−m) log(x_{m+1}/x_m). The sum converges, and g is
+bounded on [0,x₁]. Thus, under breakdown,
+
+    I(v) = (2/π) ∫₀^∞ g(x)/(1+x²) dx < ∞.                             (7)
+
+This argument uses the dynamics. Infinite support of an arbitrary positive
+sequence alone would not justify (7). When 0<M<∞ the exponential upper
+bound on F_v instead makes I(v) infinite. At M=0 set I(v)=+∞.
+
+07  The fluid minimum and its Jacobi representation                  BX06–BX07
+
+BX06, singular case. Write w(x)=F_v(|x|) in this section only. The Poisson
+density P_i(x)=1/[π(1+x²)] obeys ∫P_i log(1/P_i)=log(4π), by x=tan t.
+For any nonzero polynomial Q, ∫P_i log|Q| ≥ log|Q(i)|. For a linear
+factor with root a+ib the left side is ½ log(a²+(1+|b|)²), as follows
+from the Poisson formula for a root in the closed lower half-plane,
+reflecting upper roots and using a limit for real roots. Factorization
+proves the polynomial claim. Jensen applied to |Q|²w/P_i yields
+
+    ∫|Q|²dν_v ≥ 4π exp(−I(v)) |Q(i)|².                              (8)
+
+To use (8) at zero, let p_k be the real orthonormal polynomials with
+positive leading coefficients. All their roots are real. Otherwise the
+product of the real sign-changing factors would have lower degree and
+a nonzero pairing with p_k, contradicting orthogonality. Consequently
+|p_k(i)|≥|p_k(0)| by taking the product over roots. This comparison need
+not hold for an arbitrary competitor Q.
+
+In the space of degree ≤2N the minimum at z is
+1/Σ_{k=0}^{2N}|p_k(z)|² by Cauchy–Schwarz and its equality case. Applying
+the preceding comparison to the sum and (8) to the minimum at i gives
+
+    λ_N(v) ≥ 4π exp(−I(v)) > 0             for every N.               (9)
+
+BX06, regular case. Suppose 1≤M<∞. Set α=2^(−M), c=2^(−M)a_M. Then
+
+    (c/2) sech(αx) ≤ w(x) ≤ F_v(0) sech(αx).
+
+For the probability measure sech(πy)dy the generating function
+
+    G_t(y) = (1+t²)^(−1/2) exp(2y arctan t)
+
+has orthonormal coefficients. Indeed ∫exp(by)sech(πy)dy=sec(b/2)
+for real |b|<π by the substitution u=exp(2πy) and the beta integral.
+Thus ∫G_tG_s sech(πy)dy=1/(1−ts) for small real t,s. Exponential
+domination permits coefficient comparison. The coefficient of t^k
+is a degree-k polynomial with leading coefficient 2^k/k!.
+At y=0 the even coefficients are (−1)^j binom(2j,j)/4^j. Changing
+variables y=αx/π, the minimum for sech(αx)dx is
+
+    (π/α) / Σ_{j=0}^N [binom(2j,j)/4^j]²  ≍  h_N / α.
+
+The last estimate follows from Stirling's formula, with the j=0 term
+retained. Comparison of squared norms passes to their minima. Therefore
+
+    M=0       ⇒ λ_N(v)=0 for all N.
+    1≤M<∞     ⇒ λ_N(v) ≍_v h_N.
+    M=∞       ⇒ 0<4π exp(−I(v))≤λ_N(v)≤s₀ for all N.
+
+Here ≍_v means two positive finite comparison constants depending on v
+and the fixed viscosity, independent of N. The sequence λ_N decreases
+in the non-strict sense. In particular
+
+    T*(v)<∞ ⇔ inf_N λ_N(v)>0.                                       (10)
+
+BX07. Define D_n^(k)=det[s_{2(i+j+k)}]_{0≤i,j<n}, D_0^(k)=1. For a
+nonzero measure the Schur complement and the even reproducing kernel give
+
+    λ_N = D_{N+1}^(0)/D_N^(2) = 1/Σ_{j=0}^N |p_{2j}(0)|².
+    λ_N ≥ γ ⇔ [s_{2(i+j)}]_{0≤i,j≤N} − γ e₀ e₀* ⪰ 0.                (11)
+
+The matrix statement follows by testing every coefficient vector and
+rescaling its constant term. It still holds when ν_v=0. The determinant
+ratio then has no meaning in general.
+
+With Δ_n=det[s_{i+j}]_{0≤i,j<n}, Δ₀=1, put b_n=√(Δ_{n+1}Δ_{n−1})/Δ_n
+for n≥1. Orthogonalizing monomials gives monic squared norms Δ_{n+1}/Δ_n
+by the same Schur complement. Symmetry and orthogonality yield
+
+    x p_n=b_{n+1}p_{n+1}+b_n p_{n−1},       b₀=0,  p₀=1/√s₀.
+    λ_N=s₀ / Σ_{j=0}^N ∏_{k=1}^j (b_{2k−1}/b_{2k})².
+
+The empty product is one. On finitely supported sequences take the closure
+of this tridiagonal matrix. Its adjoint equation at i has a unique formal
+solution up to scale, with entries p_n(i), by the recurrence at n=0 and
+then successively. Testing on the coordinate vectors identifies the
+deficiency space with square-summable such solutions. Conjugation gives
+equal indices. In the singular case (8) bounds the full kernel sum at i,
+so the indices are (1,1). In the regular nonzero case the sum at zero
+diverges by (10), and the sum at i is larger, giving (0,0). By the
+classical Hamburger–Jacobi correspondence these are the indeterminate
+and determinate cases respectively. No operator extension is needed to
+prove (10). For zero measure the moment problem is determinate directly
+from mass zero, and no infinite Jacobi chain was formed.
+
+08  A regular positive example                                          BX08
+
+Take coordinates (x,y,z) and v=A₀(sin y,sin z,0), A₀>0. Put τ=A₀t
+and ε=r/A₀. The exact solution divided by A₀ has form
+
+    (U(τ,y,z), e^(−ετ) sin z, 0),
+    U_τ + e^(−ετ) sin z U_y = ε(∂_y²+∂_z²)U,      U(0)=sin y.
+
+Divergence vanishes and pressure may be constant. Linear transport with
+smooth bounded spatial derivatives on finite intervals and dissipation
+gives global smoothness by differentiated energy estimates. At ε=0,
+U⁰=sin(y−τ sin z). On each fixed 0≤τ≤T the difference U−U⁰ has zero
+initial value and forcing εΔU⁰+(1−e^(−ετ))sin z ∂_yU⁰ of H¹ norm O_T(ε).
+Testing the equation and its first derivatives, with the transport
+commutator bounded by ||∇(e^(−ετ)sin z)||∞≤1, gives H¹ convergence.
+
+The limiting enstrophy ratio is 1+τ²/4, by integrating the squared cosine
+in y and then cos² z. At τ=3 the ratio exceeds 2. For sufficiently large
+fixed A₀ the actual ratio still exceeds 2, and a finite Galerkin cutoff
+also crosses the threshold by §05. Thus one regular v_ref with a₁>0
+exists without modifying the measure. Taking larger fixed τ before
+choosing A₀ permits arbitrarily many active levels among global data.
+This cannot supply a fixed datum with infinitely many active levels.
+
+09  Exact strength of the proposed comparisons                          BX09
+
+Symbols R and G abbreviate GRC(W) and REG(r). Constants below are positive,
+finite, and independent of N. A datum chosen before ∀N remains fixed.
+
+    FWD   ∀v∈V ∃C_v ∀N≥0      λ_N(v) ≤ C_v R_N.
+    REV   ∀w∈W ∃v_w∈V ∃C_w ∀N≥0      R_N(w) ≤ C_w λ_N(v_w).
+
+    THEOREM ON THE REDUCTION
+    FWD ⇔ (R ⇒ G).          REV ⇔ (¬R ⇒ ¬G) ⇔ (G ⇒ R).
+    In particular (FWD ∧ REV) ⇔ (R ⇔ G).
+
+Proof. FWD with R gives λ_N(v)≤C_v h_N→0 for every v. Apply (10).
+Conversely assume R⇒G. If R holds, BX06 gives the bound including
+zero measures. If R fails, fix a failing w. Then R_N≥d_w>0 and
+λ_N(v)≤s₀(v), so C_v=1+s₀(v)/d_w suffices.
+
+REV with a failing w gives λ_N(v_w)≥d_w/C_w>0 for all N. Apply (10).
+Conversely assume ¬R⇒¬G. If ¬R holds, take one singular v_* and use
+R_N(w)≤1 and inf_N λ_N(v_*)>0 simultaneously for all w. If R holds,
+all R_N(w)=h_N and BX08 supplies one v_ref with λ_N(v_ref)≍h_N.
+
+In fact REV ⇔ ∃v_*∈V ∃C ∀N R_N≤C λ_N(v_*). The same proof gives
+this stronger quantifier arrangement. The existential v_* need not be
+the cyclic datum of the discussion. This case analysis proves equivalence
+of assertions only. It cannot be used to assert FWD or REV unconditionally.
+
+10  One operator for all degrees                                        BX10
+
+Let X_N, Y_N be nested polynomial spaces, with orthonormal bases e_j,f_j
+ordered by degree so the first N+1 vectors span the indicated spaces.
+For even polynomials use half-degree. Let ℓ_X,ℓ_Y be linear evaluations
+on the polynomial unions. Write u_j=ℓ_X(e_j), v_j=ℓ_Y(f_j) and assume
+u₀,v₀≠0. The squared-norm minima for evaluation one are
+
+    m_X(N)=1/Σ_{j≤N}|u_j|²,           m_Y(N)=1/Σ_{j≤N}|v_j|².
+
+The following are equivalent for C>0.
+
+    (a) For every N, m_Y(N)≤C m_X(N).
+    (b) There is one linear T with T(X_N)⊂Y_N for all N,
+        ℓ_Y T=ℓ_X on polynomials and ||T||≤√C.
+
+Necessity follows by applying T to each minimizing polynomial. To construct
+T from (a), lay consecutive intervals I_j of lengths |u_j|² on [0,∞),
+starting at zero. Independently lay intervals J_k of lengths C|v_k|²
+starting at zero. Set d_kj=length(J_k∩I_j). Condition (a) says that
+each I_j ends no later than the end of J_j. Hence d_kj=0 for k>j,
+Σ_k d_kj=|u_j|² and Σ_j d_kj≤C|v_k|². Set
+
+    T e_j = Σ_{k≤j} d_kj / (conj(u_j) v_k) f_k,
+
+with zero summand whenever either denominator factor vanishes. The column
+sum after evaluation equals u_j. Row-wise Cauchy–Schwarz gives
+
+    ||T x||² ≤ C Σ_k Σ_{j:u_j≠0} d_kj |x_j|²/|u_j|² ≤ C||x||².
+
+Thus T extends boundedly to the completions, with the evaluation identity
+required on polynomials only. The optimal squared norm is sup_N m_Y/m_X
+when this supremum is finite. No continuity of the evaluations on the
+completed spaces was assumed.
+
+Application. For arithmetic use e₀=1, e_j=z^j/√j, ℓ_X(P)=P(r_*), where
+r_* is from §04. For the fluid use f_j=p_{2j}, ℓ_Y(Q)=Q(0). For nonzero
+ν_v, FWD for v is exactly existence of this map with some finite norm.
+The zero-measure FWD inequality is automatic. REV reverses source and
+target with evaluation at z_w and always needs a nonzero fluid measure.
+Thus the kernel formulation is exact, up to the zero case and domain
+stipulation. It does not assert an intertwining of the Hecke or NSE
+evolutions. Constructing overlap lengths from the desired inequalities
+cannot itself furnish those inequalities.
+
+11  Uniformity over bounded initial data                                 BX11
+
+For integers j≥1 put V_j={v∈V : ||v||_{H⁵}≤j} and
+B_j(N)=sup_{v∈V_j} λ_N(v). Equation (3) bounds B_j(N) uniformly by the
+convergent number 2Σ_m 2^(−floor(2^(m/2))). Each V_j is relatively
+compact in H⁴. Its smooth members need not form a closed set.
+
+If G holds then all H⁴ data are global. Indeed the short H⁴ solution
+smooths at positive time. Its positive-time trace is covered by G, or
+is zero. Uniqueness supplies continuation. This observation applies to
+limits of sequences from V_j. All active levels on V_j are uniformly
+bounded under G. Otherwise choose a sequence with unbounded amplification
+sup E_n/E₀. Data with E₀≤q are excluded by §05, so E₀ is bounded below.
+The uniform H⁵ bound makes H₀ bounded above and supplies a common entry
+horizon. On a subsequence the data converge in H⁴, and the cutoffs tend
+to infinity because E_n/E₀≤n². Convergence through the common horizon
+to the global limit solution contradicts the records. The invariant
+region handles later times. The reference upper bound in §07 therefore
+gives B_j(N)≤C_j h_N. For j≥||v_ref||_{H⁵}, BX08 gives the lower bound.
+
+If ¬G holds, one singular smooth datum belongs to some V_j, so B_j(N)
+has a positive lower bound for all larger j. Hence the following replaces
+both comparisons by one family on bounded sets.
+
+    (R ⇔ G) ⇔ ∃j₀ ∀j≥j₀ ∃c_j,C_j>0 ∀N≥0
+                        c_j R_N ≤ B_j(N) ≤ C_j R_N.                 (12)
+
+Proof. When both statements hold the two quantities are comparable to h_N
+for large enough j. When both fail they are bounded above and bounded away
+from zero. In either mixed case one vanishes and the other stays positive
+for every sufficiently large j. No maximizing datum or worst place has
+been assumed to exist. An unrestricted supremum over moving, unbounded
+data is not a substitute for the bounded sets in this proof.
+
+12  Restrictions, a quantitative check and the original example
+
+BX12. The GL₂ local complementary deformation (p^t,p^(−t)), 0≤t<1/2,
+is tempered precisely at t=0. Global regularity is open in the H⁴ data
+topology. A global solution has an instant with E<q by dissipation.
+Continuous dependence until that instant, the invariant region and §05
+then give globality for all sufficiently close data. Thus a continuous
+map t↦v(t) in H⁴ cannot make v(0) global and every v(t), t>0, singular.
+This eliminates one proposed type of local assignment. These local pairs
+need not be realized by a continuous family of global cuspidal forms.
+No impossibility for the two global implications follows.
+
+Quantitative consequence of BX04–BX06. A positive lower bound independent
+of the unknown solution can be extracted from (7). With the constants of
+§06 set X_m=W₀ 8^m exp(A₁ I_m), so X_m≥x_m and X_m increases. For
+0≤x≤X₁, g(x)≤b̃₁+x/2≤X₁. For X_m≤x≤X_{m+1}, g(x)≤2^(1−m)x.
+Now I₁≤U by E≤8L₁ before t₁ and ∫E≤H₀/(2r). By telescoping,
+
+    Σ_{m≥1}2^(1−m) log(X_{m+1}/X_m) ≤ 2 log 8 + 2 A₁ U.
+
+Indeed the I_m differences contribute at most 2Σ 2^(−m) I_m after
+summation, with the boundary term vanishing by (4). It follows that
+
+    I(v) ≤ B = 8 W₀ exp(A₁ U) + (4/π)(log 8 + A₁ U)
+    γ(v) = 4π exp(−B) > 0.
+
+Under breakdown (9) yields λ_N(v)≥γ(v) for every N. Conversely, for a
+globally smooth solution λ_N→0. Therefore a strict inequality λ_N<γ(v)
+at any one degree certifies global regularity, and such a degree exists
+for every regular datum. This theoretical bound may be extremely small.
+
+For a real even trial Q(x)=Σ_{k=0}^N c_k x^(2k), c₀=1, use (3) to bound
+the effect of keeping only cutoffs n≤L in its quadratic form. Write
+
+    C_Q=Σ_{i,j=0}^N |c_i c_j| (2i+2j)! .
+
+Only m with 2^m<n² can contribute at cutoff n. There are at most 2n
+such m, and 2^(2m(i+j))≤n^(8N). The normalized time integral at that
+cutoff is at most one by energy. Thus the absolute error is at most
+
+    4 C_Q Σ_{n>L} 2^(−n) n^(8N+1).
+
+Time may be cut at a common finite point for each datum. Once E≤q,
+the bound of §05 implies E'≤−r E by Poincaré. For E₀>q all active
+integrands vanish after T₀, and for E₀≤q they vanish from the start.
+This controls the truncation only. Certified enclosures of the retained
+finite ODE integrals and a strict margin are still needed to use the test.
+
+For the previously discussed v_c=12f−3(f·∇)f with
+f=(sin x₂,sin x₃,sin x₁), r=1, direct orthogonality gives H₀=891/8,
+E₀=459/4. The cutoffs n=1,2 do not cross 2E₀. For n=2 this also follows
+from the following exact reduction. Let g=(f·∇)f. Projected convection
+on f,f gives g, the mixed sum on f,g gives −f/2, and the g,g term
+vanishes after projection to |k|≤2. In the first mixed component,
+−sin x₂ sin² x₃ contributes −sin x₂/2 plus squared frequency 5,
+while 2 sin x₁ cos x₂ cos x₃ is the first component of a gradient.
+The g,g terms have squared frequency 6. Cyclic permutations give the
+other components. Thus v₂=A₀(t)f−b(t)g with A₀'=−(1+b/2)A₀ and
+b'=A₀²−2b, starting at (12,3). Only squared frequencies 1,2 occur,
+so E₂≤2H₀<2E₀. At n=1 only the first shell survives and E₁≤H₀.
+This work gives no conclusion for the full trajectory of this datum. The
+reverse implication in the main target need not use this datum.
+
+13  Exact regular asymptotic                                             BX13
+
+For finite nonempty support the rate in §07 has an exact constant.
+
+    lim_{N→∞} (log N) λ_N(v) = π² 2^M F_v(0),       1≤M<∞.             (13)
+
+Consequently lim (log N) λ_N(v)/(π² F_v(0)) recovers the last active
+dyadic scale 2^M for every nonzero regular measure and equals +∞ under
+breakdown by (9). The all-zero case needs no division.
+
+Proof. Retain the reference measure dμ(y)=sech(πy)dy from §07. Denote
+its orthonormal polynomials by P_n and the reference reproducing kernel
+by K_l(y,t)=Σ_{k=0}^l P_k(y)P_k(t) for real t. The generating function
+satisfies (1+z²)∂_z G_z=(2y−z)G_z. Thus
+
+    2yP_n=(n+1)P_{n+1}+nP_{n−1},          P_n(i/2)=i^n.
+
+The evaluation follows by inserting y=i/2 to obtain 1/(1−iz). For
+φ_n=∫P_n(y)/(y−i/2) dμ put u_n=i^(n−1)φ_n. Orthogonality to the
+polynomial [P_n(y)−P_n(i/2)]/(y−i/2) gives
+
+    i^n φ_n = ∫P_n(y)²/(y−i/2)dμ
+            = (i/2)∫P_n(y)²/(y²+1/4)dμ,
+
+where parity cancels the real part. Integrating the three-term recurrence
+after division by y−i/2 gives u₀+u₁=2 and
+(n+1)(u_n+u_{n+1})=n(u_{n−1}+u_n) for n≥1. Therefore
+
+    ∫ P_n(y)²/(y²+1/4) dμ = 2u_n ≤ 4/(n+1).                           (14)
+
+Telescoping the recurrence gives the Christoffel–Darboux formula at zero
+
+    y K_{2N}(y,0) = (2N+1) P_{2N}(0) P_{2N+1}(y)/2.
+
+For |y|≥δ>0, 1/y²≤(1+1/(4δ²))/(y²+1/4). By (14) and
+P_{2N}(0)²∼1/(πN), the integral of |K_{2N}(y,0)|² outside (−δ,δ) is
+bounded independently of N. Its full integral is K_{2N}(0,0)∼(log N)/π.
+Thus the probability measures dκ_N=|K_{2N}(y,0)|²dμ/K_{2N}(0,0)
+concentrate at zero.
+
+Put α=2^(−M) and h(y)=F_v(π|y|/α)cosh(πy). By §07 both h and 1/h are
+bounded and continuous, and h(0)=F_v(0). For λ_N in the y coordinate,
+reproduction at zero followed by Cauchy–Schwarz gives the left side of
+
+    1/∫h^(−1)dκ_N ≤ λ_N(hμ)/λ_N(μ) ≤ ∫h dκ_N.
+
+The upper side uses K_{2N}(·,0)/K_{2N}(0,0) as trial polynomial. Both
+sides tend to F_v(0). Since λ_N(μ)=1/K_{2N}(0,0), the change of variables
+dx=(π/α)dy proves (13). This proof requires no universality conjecture.
+
+14  Uniform control of the optimizing polynomial                         BX14
+
+The trial bound in §12 contains C_Q. To truncate before knowing the
+minimizer one needs a bound uniform in the measure, including mixtures
+with arbitrarily small active coefficients. Denote by a_m^[L], ν_v^[L]
+and λ_N^[L] the quantities in D04 restricted to cutoffs 1≤n≤L, with
+unchanged H₀,E₀. Both the full and truncated densities are nonnegative
+mixtures of exp(−α|x|) with 0<α≤1/2.
+
+Claim. For either measure there is a minimizing real even polynomial
+Q(x)=Σ_{k=0}^N c_k x^(2k), c₀=1, with
+
+    Σ |c_k| ≤ A_N = (1+4N²)^N,            A₀=1.                      (15)
+
+The zero measure and N=0 allow Q=1. For the other cases first prove, for
+a polynomial P of degree at most d and the norm on [0,∞) with weight
+exp(−t), that ||P'||≤d||P||. The Laguerre polynomials generated by
+
+    Σ_{n≥0} L_n(t)z^n = (1−z)^(−1) exp(−tz/(1−z))
+
+are orthonormal by integrating the product of two generating functions
+against exp(−t) to get 1/(1−zw) for small z,w. Differentiating in t
+gives L_n'=−Σ_{k<n}L_k. The squared Frobenius norm of the derivative
+matrix on degrees 0,…,d is d(d+1)/2≤d², including d=0. Integrating
+(t|P|²exp(−t))' gives
+
+    ||P||² ≤ ||tP|| (||P||+2||P'||) ≤ (1+2d)||tP|| ||P||.
+
+Rescale t=α|x| on the two half-lines separately and sum the squared
+bounds with the mixture weights. For either measure η this proves
+
+    ||xP||_{L²(η)} ≥ 2/(1+2d) ||P||_{L²(η)}.                         (16)
+
+Push η forward by x↦y=x² to a measure σ. Real coefficients suffice by
+separating the imaginary part. The minimizer R(y) with R(0)=1 and
+degree ≤N is orthogonal to every polynomial of degree <N for the
+measure y dσ, by varying it in the directions y,…,y^N. It has degree N,
+since a smaller degree would give zero norm for y dσ. It has N positive
+simple roots by the sign-change argument on (0,∞). For any such root ξ
+write U=R/(y−ξ). Orthogonality gives
+
+    ξ = ∫y² U² dσ / ∫y U² dσ
+      = ||xP||²_{L²(η)} / ||P||²_{L²(η)},       P(x)=xU(x²).
+
+Using (16) with d=2N−1 yields ξ≥4/(4N−1)². Now
+R(y)=∏_{j=1}^N(1−y/ξ_j), so Σ|c_k|=∏(1+1/ξ_j)≤(1+4N²)^N.
+This also makes the minimization exact over the fixed real coefficient
+box c₀=1, |c_k|≤A_N, even as the measure degenerates to zero.
+
+15  A prescribed finite cutoff with a uniform error                       BX15
+
+For all v∈V and all L≥1, the positive tail and (15) give
+
+    0 ≤ λ_N(v)−λ_N^[L](v)
+      ≤ 4 (4N)! A_N² Σ_{n>L} 2^(−n) n^(8N+1).                      (17)
+
+Indeed take a minimizer of the truncated form, use it in the full one
+and apply the trial bound of §12. Its C_Q is at most (4N)! A_N².
+No lower bound on a nonzero Hankel determinant is required.
+
+For N≥0 let h=N+1, ℓ=⌈log₂(2h)⌉ and
+
+    L(N)=256 h ℓ,          ε_N=2^(−L(N)/2).
+
+Then, uniformly over all data and viscosities,
+
+    0 ≤ λ_N−λ_N^[L(N)] ≤ ε_N.                                        (18)
+
+For the constants, log₂[4(4N)! A_N²]≤16hℓ follows from (4N)!≤(4h)^(4N)
+and A_N≤(8h²)^N. Since log₂ L≤6+2ℓ, (8N+1)log₂ L≤64hℓ=L/4.
+Monotonicity of log₂ x / x for x≥L gives n^(8N+1)≤2^(n/4) for n>L.
+The geometric tail is at most 2·2^(−3L/4). Multiplying by the prefactor
+gives at most 2^(−L/2). The bound concerns the number of spatial cutoffs,
+not the total cost of solving the systems or optimizing the data.
+
+In particular replacing λ_N by λ_N^[L(N)] in the numerator of (13)
+preserves its limit. At finite N a truncated zero is never by itself
+evidence of an exact zero in the full measure.
+
+16  Rational enclosure on a bounded data set                              BX16
+
+Use r=1 from here through §18, valid for the universal target by §03.
+Use the H⁵ norm ||(1+A)^(5/2)v||₂. The following explicit upper constants
+are convenient for a finite predicate.
+
+    S=9,           C₄≤52,           q₀=1/(8·52).
+
+For C₄, group by max |k_i|=b≥1, with 24b²+2 points on that shell.
+Sum (24b²+2)/b⁴ using Σ b^(−2)<2. To see the Sobolev bound, use normalized
+one-dimensional Haar integration in each coordinate. For nonnegative g,
+
+    g≤A_i=∫(g+π|∂_i g|) dx_i/(2π)
+
+since the oscillation is bounded by half the periodic total variation.
+Integrating g^(3/2)≤(A₁A₂A₃)^(1/2) by successive Cauchy–Schwarz bounds the
+integral by ∏(∫ A_i)^(1/2), each A_i independent of coordinate i. Thus
+||g||_{3/2}≤||g||₁+(π/3)Σ||∂_i g||₁. Apply this to g=|f|⁴ and divide
+by ||f||₆³ for f≠0. Hölder gives
+||f||₆≤||f||₂+(4π/√3)||∇f||₂. Mean-zero Poincaré yields S=9.
+
+Let K_j be the closed solenoidal mean-zero H⁵ ball of integer radius j≥1,
+including zero, viewed in H⁴. It is compact by the compact embedding and
+lower semicontinuity of the H⁵ norm. Use λ_N(0)=0. All preceding estimates
+apply to H⁵ data by the H⁴ local construction and positive-time smoothing.
+Set J=j²/2, L=L(N), and
+
+    D_{j,N}= max { λ_N^[L](v) | v∈K_j, P_L v=v }.
+
+The finite maximum satisfies
+
+    D_{j,N} ≤ B_j(N) ≤ D_{j,N}+ε_N,                                   (19)
+
+with B_j(N) as in §11. Indeed projection to P_L v leaves the dynamics
+unchanged for all n≤L while it can only decrease E₀ and H₀. Hence each
+retained a_m can only increase, as can the minimum. If P_L v=0, all
+retained contributions are zero. Apply (18). The same enclosure holds
+for the supremum over K_j including nonsmooth limits. The proof uses
+monotonicity of the measures for this projection only. It never orders
+the nonlinear solutions at successive cutoffs.
+
+The following defines a terminating rational algorithm for a number
+Z(j,N) with
+
+    B_j(N) ≤ Z(j,N) ≤ B_j(N)+3ε_N.                                    (20)
+
+It also encloses the supremum over K_j with the same error. All constants
+in this construction may be extremely large.
+
+1. Work with the rational Fourier coordinates |k|≤L, imposing reality,
+   solenoidality and zero mean. The squared H⁵ norm is a rational quadratic
+   form. The admissible set is a compact ellipsoid. Only levels 2^m<L²
+   need be kept. Use the common interval [0,T], T=8·52·J. By §05 with
+   q₀, later integrands vanish, including for small initial data.
+   On this ellipsoid replace H₀ in the denominator by max(H₀,q₀/L²).
+   Where this matters E₀≤L²H₀≤q₀, so the numerator vanishes. This defines
+   the continuous extension at zero exactly.
+
+2. Optimize over the box in (15) with c₀=1. The objective is the real
+   quadratic form Σ_{i,k=0}^N c_i c_k s_{2(i+k)}^[L], using (3). It is
+   continuous in data and coefficients. Thus a minimum and then a maximum
+   exist. Finite rational nets with prescribed error exist constructively.
+   For the data net, first shrink by a factor 1−δ/(2j) for 0<δ<j. Round
+   independent Fourier real and imaginary parts respecting conjugation
+   at spacing η≤δ/[2(1+L²)^3·6(2L+1)^3], then project by the rational
+   Leray matrices. The H⁵ rounding error is ≤δ/2 by Parseval. Enumerating
+   coordinates of magnitude ≤j+η and filtering by the quadratic norm gives
+   a finite δ-net within the ball. A rectangular rational grid works for
+   the coefficient box.
+
+3. The Galerkin vector fields are rational in the real Fourier coordinates
+   since differentiation has multiplier ik. On ||u||₂≤2j a common
+   Lipschitz bound in L² is
+
+       D=L²+4Lj(2L+1)².
+
+   Use ||u||∞≤(2L+1)^(3/2)||u||₂ and ||∇u||₂≤L||u||₂. Exact trajectories
+   stay in ||u||₂≤j and have speed ≤jD. For rational Euler time step k
+   dividing T the local defect is ≤k²jD²/2. Iterating the error gives
+   k jD 3^⌈DT⌉/2 as a valid global bound as long as it is ≤j/2. Induction
+   then keeps all computed values inside the stated ball. Left-endpoint
+   time sampling adds at most k jD in state norm. Initial data within δ
+   add at most 3^⌈DT⌉δ to the state uncertainty. These bounds follow
+   directly from the Lipschitz estimate. The finite Euler evaluations
+   and their enclosures use only rational arithmetic.
+
+4. Propagate these intervals through the finite quadratic energies, the
+   1-Lipschitz positive part, the bounded reciprocal from step 1 and the
+   finite objective from step 2. Integrate time intervals by multiplying
+   by their lengths and summing. The resulting bounds on each data and
+   coefficient cell shrink uniformly as k,δ and the coefficient mesh go
+   to zero. This follows from the uniform state error and bounded rational
+   operations with denominator ≥q₀/L². For each data center take minima
+   across the coefficient net, then maxima across the data net. If the
+   uniform error per pair including its cells is ≤ε_N, taking minima
+   and maxima preserves that error because the nets cover the domains.
+   Halving the meshes until this condition holds terminates. Denote the
+   resulting rational approximation by d, so |d−D_{j,N}|≤ε_N. Fix any
+   deterministic tie convention and take Z(j,N)=d+2ε_N. This proves (20).
+
+This is a finite construction at fixed j,N. Its cost grows far too fast
+to infer practical feasibility from termination. No trajectory search
+is reported here.
+
+17  A rational regularity certificate for an entire ball                   BX17
+
+A bound uniform over possible singular data is needed to distinguish a
+positive minimum from a small numerical error. In the following formulas
+S=9, J=j²/2 and r=1. Replace both H₀,E₀ by J in the constants of §12 and
+bound the logarithms by rational upper estimates. Specifically use
+
+    K=27 S⁶/32,                A₁=27 S⁶/4,           U_j=8J²,
+    C_j^+=128 S⁶J²+2048 S⁹J²,
+    W_j^+=1+4J²K+C_j^+,
+    B_j^+=8 W_j^+ 3^⌈A₁ U_j⌉+8+2A₁ U_j,
+    γ_j=3^(−⌈B_j^+⌉)>0.
+
+The quantity B_j^+ is an upper bound for B of §12 and differs from the
+degree-dependent B_j(N). Indeed log₊(t)≤t, log 2<1 and e<3. Thus
+4π exp(−B)≥γ_j for every singular datum in K_j. In particular any one
+singular datum there forces Z(j,N)≥γ_j at every degree N.
+
+Define the decidable predicate
+
+    PASS(j,N)     ⇔     Z(j,N)<γ_j.                                    (21)
+
+Let G_j mean every datum in K_j is global in the strong H⁴ solution
+class. Then
+
+    G_j   ⇔   ∃N≥0 PASS(j,N),
+    ¬G_j  ⇔   ∀N≥0 ¬PASS(j,N).                                        (22)
+
+The preceding lower bound proves soundness. For completeness, if G_j
+holds, the compactness proof of §11 applies to K_j itself with that
+hypothesis alone. All its active levels are uniformly bounded. Thus
+B_j(N)≤C(j)h_N for some finite C(j), and (20) tends to zero.
+No bound on the first successful degree is asserted.
+
+If a datum in K_j fails, a positive-time restart supplies a smooth
+singular datum, possibly at another radius. Conversely each smooth datum
+belongs to some K_j. Hence for the target in this document
+
+    G    ⇔    ∀j≥1 ∃N≥0 PASS(j,N),
+    ¬G   ⇔    ∃j≥1 ∀N≥0 ¬PASS(j,N).                                   (23)
+
+The failure alternative produces one singular datum by compactness, not
+necessarily one of the rational net points. In classical arithmetic this
+gives a Π⁰₂ formulation of G and a Σ⁰₂ formulation of ¬G. It does not show
+completeness at either level, a decision procedure for G, or independence
+from ZFC.
+
+18  Arithmetic sign, admissible losses and the remaining work              BX18
+
+A finite local obstruction. Unitarity implies that the normalized Satake
+multiset at w is invariant under ι(α)=1/conj(α), including multiplicities.
+Indeed the contragredient representation has inverse parameters and for
+a unitary representation is equivalent to the complex conjugate. For d
+parameters define t_k=d^(−1)Σ_j α_{w,j}^k for signed integers k and
+
+    T_w = [t_{b−a}]_{0≤a,b<d}.
+
+This matrix is Hermitian. For P(z)=Σ_{b=0}^{d−1} c_b z^b,
+
+    c* T_w c = d^(−1) Σ_j P(α_{w,j}) conj(P(ι(α_{w,j}))).
+
+Evaluation at the distinct roots is onto by Lagrange interpolation.
+A unit-circle root of multiplicity m contributes a positive scalar m/d.
+A two-element orbit of common multiplicity m contributes the matrix with
+zero diagonal and off-diagonal entries m/d. It contributes exactly one
+negative direction. Repeated roots add evaluation-kernel null directions.
+Therefore
+
+    R ⇔ ∀w∈W, T_w ⪰ 0,
+    ¬R ⇔ ∃w∈W ∃c∈(Q+iQ)^d, c* T_w c < 0.                              (24)
+
+For a failing pair prescribe the values 1,−1 on that pair and zero on the
+other distinct roots. Openness of strict negativity permits rational
+approximation of the interpolating coefficients. The GRC quantifier over
+actual cuspidal components remains. A finite matrix for a specified place
+does not by itself supply a computable enumeration of W or certified
+approximations of its Satake parameters.
+
+Together (23) and (24) give the exact two missing sign implications.
+
+    WX01 requires failure of regularity to yield a negative direction
+        [∃j ∀N ¬PASS(j,N)] ⇒ [∃w,c  c* T_w c<0].                    (25)
+
+    WX02 requires failure of temperedness to yield one failing ball
+        [∃w,c  c* T_w c<0] ⇒ [∃j ∀N ¬PASS(j,N)].                    (26)
+
+These are respectively the contrapositive of WX01 and WX02 itself.
+A successful test in (21) certifies an entire ball, whereas one failed
+test has no implication about breakdown.
+
+Sharp permissible comparison loss. Choose any fixed function ℓ(N)≥1,
+finite at every degree. Degrees may be restricted to any unbounded set
+D⊂{0,1,…}. Assume
+
+    liminf_{N→∞, N∈D} ℓ(N) h_N = 0.                                   (27)
+
+Then each of the following is equivalent to the indicated open direction.
+
+    WX01 ⇔ ∀j≥1 ∃C_j>0 ∀N∈D, Z(j,N) ≤ C_j ℓ(N) R_N.                    (28)
+    WX02 ⇔ ∃j≥1 ∃C>0 ∀N∈D,   R_N ≤ C ℓ(N) Z(j,N).                      (29)
+
+For (28), under R take a subsequence in (27). The right side tends to
+zero for each fixed j, forcing a PASS, hence G. Conversely if R⇒G and
+R holds, (20) and §11 give Z(j,N)=O_j(h_N). If R fails, R_N is bounded
+below by one place's d_w, while all Z are bounded above by (3) and (20).
+
+For (29), if R fails but G holds, Z(j,N)=O_j(h_N) on the proposed fixed
+ball, contradicting R_N≥d_w on the same subsequence. Conversely under
+¬R⇒¬G, if R fails choose one singular ball and use Z(j,N)≥γ_j.
+If R holds choose j containing v_ref from BX08. Then Z(j,N)≥c_j h_N
+for all N with c_j>0, whether or not any other data are singular.
+
+The threshold (27) is sharp for this class of existential comparisons.
+If the liminf is positive, ℓ(N)h_N is bounded below on D, after absorbing
+finitely many exceptions. Then (28) follows just from bounded Z and
+R_N≥h_N, and (29) from the ball containing v_ref and R_N≤1. Both estimates
+become unconditional and lose their ability to distinguish the cases.
+In particular, loss (1+H_N^harm)^θ is allowed for 0≤θ<1. The endpoint
+θ=1 gives no test. One can seek a proof just on N=2^k with square-root
+harmonic loss, still with the constants and ball fixed before k varies.
+
+Equations (25)–(29) are reductions. Their derivations do not assert
+that the transferred signs or the subcritical comparisons hold. The
+arithmetic sign proof is for the unramified finite family in §03. A
+statement at all places over all number fields would require a separate
+scope argument. The finite rational construction concerns the fluid
+side only. No actual Satake violation or smooth singular datum has been
+deduced.
+
+19  A proved subcase on bounded balls                                     BX19
+
+At viscosity one, data in K₄ are global. The smaller ball K₂ satisfies
+
+    sup_t E_n(t) ≤ exp(49/500) E₀ < 2E₀      for nonzero v and every n,
+    B_2(N)=0 for all N.                                                  (30)
+
+K₃ has at most one active level and K₄ at most five. Thus all three balls
+obey the forward estimate for every W without assuming Ramanujan. None
+can give a singular witness for a failing place.
+
+Proof. For a finite Galerkin solution write X_s=Σ_{k≠0}|k|^s |û(k)|
+with Euclidean vector length. Cauchy–Schwarz bounds X_s(0)² by 4D_s
+on K₂, where D_s=Σ_{k≠0}|k|^(2s)(1+|k|²)^(−5). The shell max|k_i|=1
+has 6,12,8 points of squared lengths 1,2,3. The next shell has 98 points.
+The remaining shells have ≤26b² points each. Direct upper bounds are
+
+    D₀ ≤ 6/32+12/243+8/1024+98/3125
+          +26(3^(−8)+3^(−7)/7) < (107/200)²,
+    D_{−1} ≤ 6/32+12/(2·243)+8/(3·1024)+98/(4·3125)
+          +26(3^(−10)+3^(−9)/9) < (19/40)².
+
+For the tails use Σ_{b≥3} b^(−p)≤3^(−p)+3^(1−p)/(p−1). Thus X₀(0)<1.07
+and X_{−1}(0)<0.95. The projected convolution in divergence form, then
+in advective form, gives almost everywhere
+
+    X_{−1}' ≤ −X₁ + X₀²,         X₀' ≤ −X₂ + X₀ X₁.
+
+Indeed the nonlinear coefficient in the first estimate is bounded by
+|k| Σ_{h+l=k}|û(h)||û(l)| before division by |k|. In the second one
+uses |l| instead of |k|. Leray projection is contractive in each mode.
+All finite sums are locally absolutely continuous, including at zeros.
+Log-convexity of these positive moments gives X₀²≤X_{−1}X₁ and
+X₀X₁≤X_{−1}X₂. The first differential inequality keeps X_{−1}≤0.95.
+The second gives X₀'≤−X₂/20≤−X₀/20. Until X₀ drops to one its slope
+is at most −1/20. It never rises above one thereafter. Hence
+
+    ∫₀^∞ (X₀−1)₊ dt ≤ 10(7/100)².
+
+At E_n>0 put z=||Av_n||₂/√(2E_n)≥1. Testing against Av_n and using
+||v_n||∞≤X₀ yields E_n'/(2E_n)≤X₀z−z²≤X₀−1, because X₀<2 and z≥1.
+Zero solutions need no division. Integrating gives (30), since
+20(7/100)²=49/500. Equation (2) gives regularity, and the same bound
+passes to the true solution on each finite interval. By scaling the
+zero-coefficient conclusion holds for ||v||_{H⁵}≤2r at viscosity r.
+
+This estimate uses the normalized torus and the inhomogeneous H⁵ norm.
+For the larger balls there is a stronger estimate in the X_{−1} equation.
+For k≠0 put e=k/|k| and let P_e be projection onto its orthogonal plane.
+Symmetrize the ordered Fourier pairs h+l=k. For two complex Fourier
+vectors a,b the contribution after division by |k| has magnitude bounded by
+
+    |(e·a)P_e b+(e·b)P_e a|/2 ≤ |a| |b| /2.
+
+Indeed decompose each vector into its parallel and perpendicular parts
+and apply Cauchy–Schwarz to the two scalar products of their lengths.
+The divergence form and summation over ordered pairs therefore imply
+
+    X_{−1}' ≤ −X₁+X₀²/2 ≤ −(1−X_{−1}/2)X₁.
+
+This improves the previous smallness threshold to 2. Put a=X_{−1}(0)<2
+and Φ(s)=−4 log(1−s/2)−2s. Then Φ'(s)=s/(1−s/2), and
+(d/dt)Φ(X_{−1})≤−X_{−1}X₁≤−X₀². In particular ∫₀^∞ X₀² dt≤Φ(a).
+For arbitrary X₀ the same energy estimate has X₀z−z²≤X₀²/4, so
+
+    sup_t E_n(t) ≤ E₀ exp(Φ(a)/2) = E₀ exp(−a)/(1−a/2)².            (31)
+
+On K_j, D_{−1} from above yields a≤j√D_{−1}<19j/40. The factor in
+(31) increases for 0≤a<2. At 57/40 it is <4 and at 19/10 it is <64.
+For instance exp(57/40)>1+57/40+(57/40)²/2 and the Taylor sum for
+exp(19/10) through degree four exceeds 25/4. These prove the two stated
+bounds on the number of active levels. The argument for (31) also works
+for any fixed smooth datum with Σ |v̂(k)|/|k|<2 at unit viscosity.
+
+By scaling, ||v||_{H⁵}≤4r implies regularity at viscosity r. In fact
+the explicit D_{−1} estimate gives a strict margin at radius 4r. The
+cyclic datum in §12 at unit viscosity lies outside these balls. A singular
+datum, if any, has H⁵ norm greater than 4r. Thus the unit-viscosity
+integer radius search in (23) may start at j=5.
+
+Numerical normalization checks on the formulas
+    A formal density with only a₁=a>0 gives s₀=2a, s₂=16a, s₄=768a.
+    The minimum λ₁=s₀−s₂²/s₄=5a/3 is attained by Q=1−x²/48.
+    N=1 in (18) gives L=1024 and ε=2^(−512). No such cutoff run is
+    claimed. For the hypothetical local pair (2,1/2), the off-diagonal
+    entry of T is 5/4, so (1,−1) gives −1/2. This calculation asserts
+    no occurrence of that pair in W.
+
+20  A monotone energy–enstrophy quantity and a larger regular ball        BX20
+
+Keep the normalized 2π-torus of D02. Write M=∇u, S_u=(M+Mᵀ)/2,
+Ω=(M−Mᵀ)/2 and D=||Au||₂². All matrix norms in spatial integrals are
+Frobenius norms. The calculations apply to a smooth solution and every
+orthogonal spherical Galerkin evolution, since Au belongs to the retained
+subspace. The symbol S_u denotes strain, distinct from the constant S.
+
+Step 1. The periodic strain identity.
+
+    E' = −rD − ∫tr(Mᵀ M²) = −rD − 4∫det S_u.                       (32)
+
+For the first equality integrate the convection term by parts. Transport
+of |∇u|² integrates to zero. Since tr M=0, tr(M³)=3 det M, and the integral
+of det ∇u vanishes by periodicity. For example, write the determinant as
+div(u₁ ∇u₂ × ∇u₃). Expanding the traces gives
+
+    tr(M³) = tr(S_u³)+3tr(S_u Ω²),
+    tr(Mᵀ M²) = tr(S_u³)−tr(S_u Ω²).
+
+After integration tr(S_u³)=3det S_u gives (32). For real trace-free
+symmetric matrices |det S_u|≤|S_u|³/(3√6), by maximizing the product of
+three eigenvalues with zero sum and fixed sum of squares. A nonzero
+extremum has two equal eigenvalues. Incompressibility and Parseval give
+
+    ||S_u||₂²=E,                    ||∇S_u||₂²=D/2.
+
+Step 2. Strict lattice bound.
+
+For Θ(t)=Σ_{k∈Z³, k≠0} exp(−t|k|²) we have Θ(t)<(π/t)^(3/2), t>0.
+Indeed t^(3/2)Θ(t) decreases term by term for t≥π and
+Θ(π)≤(1+2/(exp(π)−1))³−1<1. For 0<t<π use the Gaussian Poisson
+summation identity
+
+    1+Θ(t)=(π/t)^(3/2)[1+Θ(π²/t)].
+
+The bound just proved at π²/t gives the claim. Integrating the heat sum
+with weight t² exp(−a t)/2 gives, for a>0,
+
+    Σ_{k≠0}(a+|k|²)^(−3) < π²/(4a^(3/2)).                            (33)
+
+Step 3. A Fourier estimate using the symmetry of the real data.
+
+Let c_k be finite Hilbert-space coefficients with c₀=0 and |c_k|=|c_{−k}|.
+Let T c=Σ c_k exp(ik·x) and put ρ=(2+√3)/4. This ρ is unrelated to the
+arithmetic radii ρ_w. We claim
+
+    ||T c||₄ ≤ ρ^(1/4) ||c||_{ℓ^(4/3)},
+    ||T c||₃ ≤ ρ^(1/6) ||c||_{ℓ^(3/2)}.                               (34)
+
+Normalize Σ|c_k|^(4/3)=1 for the first bound. Put f(k)=|c_k|^(4/3),
+a symmetric probability on the lattice with no mass at zero. Parseval
+on |T c|² and Cauchy–Schwarz in each translated convolution give
+
+    ||T c||₄⁴ ≤ Σ_l (f*f)(l) G(l),
+    G(l)=Σ_k √[f(k) f(k−l)].
+
+Indeed each absolute convolution is bounded by Σ_k [f(k)f(k−l)]^(3/4).
+Split the exponent as 1/2+1/4 and square. Symmetry gives (f*f)(l).
+For the total variation distance V(l) between f and its translate by l,
+Cauchy–Schwarz on the difference of the two square roots times their sum
+gives V(l)≤√(1−G(l)²).
+
+Order the lattice lexicographically, a translation-invariant total order.
+For independent X,Y with law f, X+Y has law f*f. The signs agree with
+probability 1/2. Conditional on X,Y positive, write F for their common
+conditional distribution function in that order. At l=X+Y, the event
+{k≤X} gives
+
+    V(l) ≥ Pr_f{−Y<k≤X} = [F(X)+F(Y−)]/2,
+
+where F(Y−) means conditional mass strictly below Y. The expected sum
+F(X)+F(Y−) is 1, including ties, by using an independent third draw.
+By concavity of √(1−v²), the conditional mean of G(X+Y) is at most √3/2.
+Reflection gives the same for two negative signs. Use G≤1 otherwise.
+This proves the first inequality of (34).
+
+For interpolation, normalize ||c||_{ℓ^(3/2)}=1. Use the analytic family
+c_k(z)=(c_k/|c_k|)|c_k|^[(3/2)(1/2+z/4)] on 0≤Re z≤1 with zero entries
+kept zero. On the boundary lines the ℓ² and ℓ^(4/3) norms respectively
+are one, and magnitude symmetry is preserved. At z=2/3 the array is c.
+Pair T c(z) bilinearly with the analogous dual simple-function family
+built from any unit L^(3/2) dual test, with its fixed dual direction and
+the same powers. Its boundary norms are L² and L^(4/3). Parseval on the
+first line, the first inequality of (34) on the second and the three-lines
+theorem give ρ^(1/6). Duality proves the second inequality. Truncation
+extends the estimate to the Fourier coefficients used below.
+
+Step 4. Threshold and regularity.
+
+For a real nonzero mean-zero tensor f put P=||f||₂², Q=||∇f||₂². From
+(34), weighted Hölder and (33), with a=Q/P,
+
+    ||f||₃³ ≤ √ρ (Σ |f̂(k)|^(3/2))²
+            ≤ √ρ (aP+Q)^(3/2) [Σ_{k≠0}(a+|k|²)^(−3)]^(1/2)
+            < √(2ρ) π (PQ)^(3/4).                                    (35)
+
+For strain, (32) and (35) yield, whenever u is nonzero,
+
+    E' < −rD + b (ED)^(3/4) ≤ π⁴ρ² E³/(216 r³),
+    b = 2^(5/4) π√ρ/(3√3).
+
+Indeed max_{D≥0}(−rD+b E^(3/4)D^(3/4))=27 b⁴ E³/(256r³). Since
+H'=−2rE, the following function is strictly increasing whenever E>0.
+
+    c_r=π⁴ρ²/(432 r⁴),        D_r(t)=1/E(t)−c_r H(t),       D_r'(t)>0.  (36)
+
+If E reaches zero, forward uniqueness gives the zero solution thereafter.
+If D_r(0)>0, enstrophy is bounded by 1/D_r(0). For equality start at
+any positive smooth time before maximality. The strict sign gives D_r>0
+there. The continuation argument of §05 proves
+
+    H₀ E₀ ≤ 432 r⁴/(π⁴ρ²)     ⇒     T*(v)=∞.                           (37)
+
+Whenever c_r H₀ E₀<1, projection decreases H₀ and E₀, so (36) also gives
+
+    sup_{n,t} E_n(t)/E₀ ≤ 1/(1−c_r H₀ E₀).                             (38)
+
+Use ||v||_{H⁵}=||(1+A)^(5/2)v||₂. Both H₀ and E₀ are at most
+||v||_{H⁵}²/64 since b/(1+b)^5 and 1/(1+b)^5 are ≤1/32 for b≥1.
+Consequently
+
+    ||v||_{H⁵} ≤ (16·3^(3/4)/(π√ρ)) r     ⇒     T*(v)=∞.              (39)
+
+The multiplier is approximately 12.01897. The proof with ordinary
+Hausdorff–Young alone sets ρ=1 and gives approximately 11.60943.
+For r=1, (38) gives amplification <2 on K₁₀, <4 on K₁₁ and <256 on K₁₂
+by substitution, using 1/√c₁>2.256. Hence these three balls have M≤0,
+M≤1 and M≤7 respectively. In (23) one may start at integer j=13.
+No sharpness of the universal threshold is asserted.
+
+21  Localizing the entire ZEUS time integral                              BX21
+
+Put H_c=1/√c_r=12√3 r²/(π²ρ), h=min(H₀,H_c), and log₊ x=max(0,log x).
+Define
+
+    T_b = log₊(H₀/H_c)/(2r) + c_r h²/(4r).
+
+Suppose a cutoff has E_n(t)>L>0. At every s≤t, positivity of E_n on that
+interval and (36) imply
+
+    1/E_n(s) < c_r H_n(s)+1/L.
+
+Also E_n≥H_n since the zero mode is absent. Hence H_n reaches H_c, if
+needed, in at most log₊(H₀/H_c)/(2r). From this instant, or from time
+zero if already below H_c, integrate −H_n'=2rE_n using H_n≤h. The
+time spent on this part is bounded by ∫₀^h (c_r u+1/L)du/(2r).
+If the hit precedes the first part's end, the same total bound holds.
+Therefore
+
+    E_n(t)>L  ⇒  t < T_b + h/(2rL),     uniformly over cutoffs n.      (40)
+
+For any genuine finite-time singularity take enstrophy records on the
+true solution diverging along times tending to T*. The same proof gives
+T*≤T_b. The strict sign in (36) also implies c_r H(t)E(t)>1 at every
+preceding nonzero time for such a singular solution, by restarting (37).
+
+For v_c in §12 and r=1, H₀=891/8 and L_m≥459/2. Then
+2.256<H_c<2.258 and log(H₀/H_c)<3.9. These follow from
+3.1415<π<3.1416, 1.732<√3<1.7321 and the degree-16 lower Taylor sum
+for exp(3.9), which exceeds 49.40. Consequently
+
+    T_b < 2.2,                 T_b + h/(2L_m) < 2.205.
+
+Every coefficient of the fixed cyclic datum can thus be written exactly as
+
+    a_m = (16/891) Σ_{n≥3} 2^(−n) ∫₀^{441/200} [E_n(t)−2^m·459/4]₊ dt.
+
+The first two cutoffs were removed in §12. Smooth existence through 2.2
+would suffice for global regularity of this datum. No such existence
+bound or singularity has been established here. Formula (40) shortens
+the necessary horizon and leaves the unbounded-cutoff issue intact.
+
+22  A separate estimate for the critical Fourier norm                     BX22
+
+Use X_s=Σ_{p≠0}|p|^s |û(p)| as in §19. We prove
+
+    X_{−1}(v) < (500/189) r    ⇒    T*(v)=∞.                          (41)
+
+This criterion is useful for data concentrated at high frequencies where
+the H⁵ norm can be large. It uses reality of the fields. We first prove
+a two-frequency estimate, then use an averaged bound for the full sum.
+
+For each pair p,q with nonzero coefficients write a=|p|≥b=|q|, after
+interchange if needed. Let u=û(p)/|û(p)|, v₊=û(q)/|û(q)|, v₋=conj(v₊).
+For k=p±q, let C_± be the length of
+
+    P_k[(k·u)v_±+(k·v_±)u] / (2|k|),
+
+where here P_k is projection onto the plane perpendicular to k.
+Take C_±=0 at k=0. Collinear interactions vanish. In the noncollinear
+case write c=cos∠(p,q), s=sin∠(p,q), and set
+
+    P=a/√(a²+b²), Q=b/√(a²+b²), t=P²−Q², g=2PQ, d_±=1±gc.
+
+Let x,y be the magnitudes of the in-plane components of u and v₊.
+Set W=Qx√(1−y²)+Py√(1−x²). The normal component of the numerator
+before division is ≤s√(a²+b²)W. For the in-plane component choose
+p=(a,0), q=b(c,s) in the plane. The in-plane parts have directions
+(0,1), (−s,c) respectively. Dotting the numerator with the unit
+in-plane perpendicular to p±q gives magnitude s|a²−b²|xy/|p±q|.
+Therefore
+
+    2C_± ≤ s √(t²x²y²+d_±W²)/d_±.
+
+Cauchy–Schwarz with weights 1/d_±, using
+1/d₊+1/d₋=2/(1−g²c²), gives
+
+    [g(C₊+C₋)]² ≤ (1−Z)(Zx²y²+W²),      Z=t²/(1−g²c²).
+
+Here t²≤Z≤1 and 1−Z≤g². At Z=t the identity
+
+    P²−W²−t x²y² =
+       (P√[(1−x²)(1−y²)]−Qxy)² + t x²(1−y²) ≥ 0
+
+holds. At Z=1, W²+x²y²≤x²+y²−x²y²≤1 by Cauchy–Schwarz.
+For Z≤t the bracket is ≤P². For Z≥t linear interpolation bounds it
+by (1+Z)/2. In the second case the full product is ≤(1−Z²)/2≤g²/2.
+In either case C₊+C₋≤P. Equivalently, writing d=|log(a/b)|,
+
+    (C₊+C₋)/2 ≤ f(d)=√[(1+tanh d)/8].                                (42)
+
+All ordered pairs in the cutoff sum can be averaged with q↦−q because
+the magnitudes agree. Dropping output restrictions after taking absolute
+values can only increase the bound.
+
+For completeness a scalar averaging improvement is given explicitly.
+Put d₀=0.356, η=0.0178, and let W₀ be the even 2d₀-periodic function
+equal to 1−2|d|/d₀ on [−d₀,d₀]. It is the normalized autocorrelation of
+the square wave equal to +1 on one half-period and −1 on the other.
+Hence every matrix [W₀(z_i−z_j)] is positive semidefinite by integration
+of a squared linear combination of translates. For d≥0 we claim
+
+    f(d)+ηW₀(d) ≤ 0.378 cosh d.                                      (43)
+
+The tent term is at most max(0.0178−0.1d, −0.0534+0.1d). The function
+f is concave since f'=f(1−tanh d)/2 and f''≤0 on d≥0. Use the tangent
+at tanh d=1/8 for the first line and the tangent at tanh d=1/2 for
+the second. The inequalities arctanh(1/8)≥1/8, arctanh(1/2)>0.549
+and √3/4<0.4331 give respectively
+
+    f(d) ≤ 363/1024+(21/128)d,
+    f(d) ≤ 0.4331(1−0.549/4+d/4).
+
+The second bound on arctanh follows by its positive power series through
+the term of degree nine. After adding the corresponding tent line, each
+affine expression A+Bd satisfies A+B²/0.756<0.378 by rational arithmetic.
+Complete the square and use cosh d≥1+d²/2 to obtain (43).
+
+Apply (43) with z_p=log|p| and sum against |û(p)||û(q)|. The tent sum
+is nonnegative. The cosh sum is X_{−1}X₁. Thus for every cutoff
+
+    X_{−1}' ≤ −[r−(189/500)X_{−1}] X₁.
+
+Under (41) the bracket stays bounded below by the initial positive
+margin, uniformly in n. This bounds ∫ X₁ dt by the initial X_{−1}
+divided by that margin. The differentiated convection identity gives
+E_n'≤2||∇v_n||∞ E_n≤2X₁ E_n. Grönwall and (2) conclude the proof.
+For example a fixed-amplitude shear supported at wave number k has
+X_{−1} proportional to 1/|k|, while its H⁵ norm grows like |k|⁵.
+
+23  Quantitative local Toeplitz obstruction                              BX23
+
+Keep the actual unitary Satake data of §18. Fix rank d≥2, put R=ρ_w
+locally in this section, a=log R, q=floor(d/2) and
+δ_w=max(0,−λ_min(T_w)). Then
+
+    d^(−2) [tanh(a/2)/(2q)]^[2(d−1)] ≤ δ_w
+                   ≤ Σ_{k=1}^{d−1} (cosh(ka)−1).                      (44)
+
+The estimates allow collisions of parameters. For d=1 the radius is one
+and the defect zero.
+
+Upper bound. Replace every Satake parameter by its phase. The new matrix
+is positive semidefinite. In each off-circle reciprocal pair the phases
+agree and the two log-radii are opposite. Thus the change on diagonal k
+has magnitude ≤cosh(|k|a)−1. Every absolute row sum is bounded by the
+right side of (44), since the summands increase with k. Use the Hermitian
+operator norm bound by the largest absolute row sum.
+
+Lower bound. Suppose R>1. There are at most q distinct moduli above one.
+Among these and 1 choose a gap of length g≥(R−1)/q between consecutive
+values. Order the distinct parameters by modulus. Interpolate the value
+1 at each point above the gap and 0 below, by a polynomial P of degree
+≤d−1. Let θ≥1/d be the fraction of all parameters above the gap, counting
+multiplicity. No point and its reciprocal conjugate both lie above the
+gap. Both marginal means of P equal θ. Hence for f=P−θ the form in §18
+equals −θ².
+
+Here is the quantitative conditioning estimate. A divided difference of
+order k≥1 on a contiguous block is zero on a pure block, and on a mixed
+block it is at most 2^(k−1)/g^k in modulus. The order-one estimate is
+immediate. In the recursion, subtract the two lower-order values and
+divide by the endpoint difference, whose modulus is at least g for a
+mixed block. Each order-k Newton basis polynomial has coefficient ℓ¹
+norm at most (1+R)^k. Put b=(1+R)/g≥1. Since the constant Newton datum
+of f has modulus ≤1, its monomial coefficient vector c satisfies
+
+    ||c||₂ ≤ 1+Σ_{k=1}^{d−1}2^(k−1)b^k ≤ (2b)^(d−1).
+
+The final inequality follows by replacing b^k by b^(d−1). The negative
+Rayleigh quotient proves (44), using (R−1)/(R+1)=tanh(a/2). No lower
+bound on distances between roots within a single block was used.
+
+For a reciprocal rank-two pair off the circle, the eigenvalues are
+1±cosh(a). Thus δ_w=cosh(a)−1. This is a local identity and supplies
+no example of a non-tempered cuspidal place.
+
+24  A rank-d arithmetic approximation without computing roots             BX24
+
+For each N≥1 let K=2N⌈log₂(2d)⌉. With the signed power averages t_k from
+§18, define the following radius estimate using d samples.
+
+    σ_N(w)=max(1, max_{1≤j≤d} |t_{Kj}|^(1/(Kj))).
+
+Then
+
+    σ_N(w) ≤ ρ_w < (2d)^(1/K) σ_N(w),
+    0 ≤ log ρ_w − log σ_N(w) < 1/(2N).                                (45)
+
+The triangle inequality gives the left side. For the other side put
+β_l=(α_{w,l}/σ_N)^K. Its power sums p_j have |p_j|≤d for 1≤j≤d.
+Newton's identities j e_j=Σ_{i=1}^j(−1)^(i−1)e_{j−i}p_i, with e₀=1,
+imply |e_j|≤d^j by induction. A root of modulus ≥2d of the monic
+polynomial with these elementary coefficients would imply
+1≤Σ_{j=1}^d 2^(−j)<1 after division by the leading term. Hence every
+|β_l|<2d. The definition of K gives (45). In particular, if log ρ_w>0
+then every N≥1/(2 log ρ_w) reveals a sample with |t_{Kj}|>1.
+
+Without fractional roots, define the damping test at any H≥d by
+
+    T_H(u)=[exp(−u|j−i|) t_{j−i}]_{0≤i,j≤H},
+    u_H=inf {u≥0 : T_H(u) ⪰ 0}.
+
+For u≥log ρ_w each positive-lag sequence is an average of powers of
+exp(−u)α_l inside the closed disk. Completing negative lags by conjugation
+gives positive Toeplitz matrices by the Poisson kernel, including its
+point-mass limit at radius one. Increasing u is Schur multiplication by
+a positive Toeplitz kernel. Continuity gives a minimum, and principal
+compression makes u_H nondecreasing. At u=u_H the two-by-two minors
+give |exp(−ku)t_k|≤1 for k≤H. Repeat the Newton argument with
+K'=floor(H/d) and σ=exp(u_H), obtaining
+
+    0≤log ρ_w−u_H<log(2d)/floor(H/d).                                  (46)
+
+Thus the exact undamped sign at order d−1 from §18 and the quantitative
+damping limit are compatible. Full temperedness requires log ρ_w=0.
+The quarter-power allowance only requires log ρ_w≤(log q_p)/4.
+
+25  Transfer tests using finite data at each place and degree             BX25
+
+Define R̃_N(w) by the formula for R_N(w) with σ_N(w) in place of ρ_w.
+At N=0 set both values to one. Put R̃_N=sup_{w∈W} R̃_N(w). For k≤N,
+(45) gives ρ_w^(−2k)≤σ_N(w)^(−2k)≤e ρ_w^(−2k). Therefore
+
+    R̃_N(w) ≤ R_N(w) ≤ e R̃_N(w),
+    R̃_N    ≤ R_N    ≤ e R̃_N.                                        (47)
+
+The same estimate holds with exp(u_{dK}) in place of σ_N by (46).
+The factor e can be replaced by exp(ε) for 0<ε<1 if K is increased to
+⌈2N log(2d)/ε⌉. A pair of power sums at fixed small indices need not
+detect a radial excess. The d samples in (45) depend on degree.
+
+This also gives a version using rational approximations given a certified
+oracle for the input traces. If |t_{Kj}| is enclosed by an interval of
+width at most 1, use its nonnegative upper endpoint b_j. Then
+max(1,b_j)≤2 max(1,|t_{Kj}|), so the estimated σ lies between σ_N and
+2^(1/K)σ_N. In the denominators at k≤N this costs at most 2^(2N/K)≤2.
+Together with (47) this still gives absolute comparison constants. No
+such oracle over the complete cuspidal family is assumed here.
+
+With Z(j,N) as in §16, the open directions admit the following exact
+forms using only one sparse sequence of polynomial degrees N=2^m, m≥0.
+
+    WX01 ⇔ ∀j≥13 ∃C_j>0 ∀m≥0
+            Z(j,2^m) ≤ C_j √(1+H_{2^m}^harm) R̃_{2^m}.                (48)
+
+    WX02 ⇔ ∃j≥13 ∃C>0 ∀m≥0
+            R̃_{2^m} ≤ C √(1+H_{2^m}^harm) Z(j,2^m).                  (49)
+
+Proof. Use (47) and the loss criterion (27)–(29). For the forward
+implication the omitted balls are regular by §20. In the reverse proof
+one can choose a ball of radius at least 13 containing the regular
+reference datum or the singular witness. For arbitrary fixed W no
+uniform rank bound is needed. The arithmetic supremum need not be
+attained, and computing it is not part of the finite fluid algorithm.
+
+An independent proof of (48) must derive an estimate from actual
+automorphic information for every required radius. An independent proof
+of (49) must control a single radius before degrees vary. Bounds (44)
+through (47) prove neither. They replace root separation by quantitative
+testing within one side of the comparison. The other side uses a finite
+rational construction for each radius and degree. Deciding the two
+unbounded quantifier patterns is precisely the remaining task.
+
+26  Final ledger and scope
+
+WX01  OPEN  Prove FWD independently of the truth of R⇒G.
+             A uniform-in-N bound on the forward maps in §10 for each
+             datum suffices. Alternatively prove (25), (28) or (48).
+
+WX02  OPEN  Prove REV independently of the truth of G⇒R.
+             Construct or control a fixed admissible datum per place,
+             or prove (29) or (49) at a fixed radius. A sequence of unrelated
+             finite-degree examples alone cannot establish this.
+
+BX13–BX25 add no new open endpoint. The two transfers suffice. BX09 proves
+only the exact reduction. BX10 supplies an operator from a valid comparison.
+An independent arithmetic estimate is still needed. No rate match, numerical
+experiment or adopted truth value has been counted as either transfer.
+
+The wider BKQRH, RH, NSERH and probability-law program is unchanged. This
+target uses no identification of those statements. An almost-sure result
+would require a separate argument to cover every smooth datum. Neither SCB
+nor a physical complex-time branch singularity is assumed. The count below
+is restricted to RAMANUJAN_NSE. No Lean verification has been performed.
+
+Remaining WX endpoints: 2
