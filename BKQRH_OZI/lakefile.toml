@@ -74,4 +74,4 @@ globs = ["OZDI.main", "OZDI.Spine.Receiver"]
 [[lean_lib]]
 name = "BKQRH_OZDI"
 roots = ["BKQRH_OZDI.main"]
-globs = ["BKQRH_OZDI.main", "BKQRH_OZDI.Spine.Transport"]
+globs = ["BKQRH_OZDI.main", "BKQRH_OZDI.Spine.Transport", "BKQRH_OZDI.Spine.Reverse"]
