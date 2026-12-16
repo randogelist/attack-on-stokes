@@ -105,3 +105,8 @@ globs = ["BKQRH_OZDI.Moment.main", "BKQRH_OZDI.Moment.Spine.Support", "BKQRH_OZD
 name = "OZI_RAMANUJAN_OZDI"
 roots = ["OZI_RAMANUJAN_OZDI.main"]
 globs = ["OZI_RAMANUJAN_OZDI.main", "OZI_RAMANUJAN_OZDI.Spine.S01_Definitions", "OZI_RAMANUJAN_OZDI.Spine.S02_Arithmetic", "OZI_RAMANUJAN_OZDI.Spine.S03_Orbit", "OZI_RAMANUJAN_OZDI.Spine.S04_Energy", "OZI_RAMANUJAN_OZDI.Spine.S05_Ramanujan", "OZI_RAMANUJAN_OZDI.Spine.S06_Receiver", "OZI_RAMANUJAN_OZDI.Spine.S07_Conditional", "OZI_RAMANUJAN_OZDI.Spine.S08_CanonicalLocalization", "OZI_RAMANUJAN_OZDI.Spine.S09_SeparationAudit", "OZI_RAMANUJAN_OZDI.Spine.S10_Degree", "OZI_RAMANUJAN_OZDI.Spine.S11_ThreeCX", "OZI_RAMANUJAN_OZDI.Spine.S69_LatticeReceiver", "OZI_RAMANUJAN_OZDI.Spine.S132_RecurrenceReceiver", "OZI_RAMANUJAN_OZDI.Spine.S211_InterpolationReceiver", "OZI_RAMANUJAN_OZDI.Spine.S264_ShiftEscapeReceiver", "OZI_RAMANUJAN_OZDI.Spine.S427_PearsonDegreeBudget"]
+
+[[lean_lib]]
+name = "RH_GRC_TO_GARH"
+roots = ["RH_GRC_TO_GARH.main"]
+globs = ["RH_GRC_TO_GARH.main", "RH_GRC_TO_GARH.Spine.Receivers"]
