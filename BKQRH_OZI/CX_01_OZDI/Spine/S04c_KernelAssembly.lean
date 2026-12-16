@@ -85,7 +85,7 @@ noncomputable def boundaryKernel (b : ℕ → ℂ) (N : ℕ) (y : ℝ) (n : ℕ)
 set_option maxHeartbeats 2000000 in
 theorem boundaryKernel_diag (b : ℕ → ℂ) (N : ℕ) (y : ℝ) (hy : 0 < y) :
     boundaryKernel b N y N = Complex.I * ((((N : ℝ) + 1)^2 : ℝ) : ℂ) * b N := by
-  simpa [boundaryKernel, neg_mul] using kernel_diagonal (b N) (((N : ℝ) + 1)^2) y hy
+  simpa [boundaryKernel, neg_mul, Complex.ofReal_pow, Complex.ofReal_add, Complex.ofReal_natCast, Complex.ofReal_one] using kernel_diagonal (b N) (((N : ℝ) + 1)^2) y hy
 
 theorem boundaryKernel_offdiag (b : ℕ → ℂ) (N n : ℕ) (y : ℝ)
     (hy : 0 < y) (hne : n ≠ N) :
