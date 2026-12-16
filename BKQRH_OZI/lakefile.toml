@@ -74,7 +74,7 @@ globs = ["OZDI.main", "OZDI.Spine.Receiver"]
 [[lean_lib]]
 name = "BKQRH_OZDI"
 roots = ["BKQRH_OZDI.main"]
-globs = ["BKQRH_OZDI.main", "BKQRH_OZDI.Spine.Transport", "BKQRH_OZDI.Spine.FourierCertificate", "BKQRH_OZDI.Spine.TwoCXAdmission", "BKQRH_OZDI.Spine.PoleAdmission", "BKQRH_OZDI.Spine.SpectralFactorWitness", "BKQRH_OZDI.Spine.AHVRCollapse", "BKQRH_OZDI.Spine.AdmissionEmitter", "BKQRH_OZDI.Spine.FrozenLink", "BKQRH_OZDI.Spine.Reverse", "BKQRH_OZDI.Spine.RealAxis", "BKQRH_OZDI.Stage2.main", "BKQRH_OZDI.Stage2.Spine.Obstruction", "BKQRH_OZDI.Stage2.Spine.SpectralTransport", "BKQRH_OZDI.Stage2.Spine.TransportAudit", "BKQRH_OZDI.Stage2.Spine.ResidueCover", "BKQRH_OZDI.Stage2.Spine.FixedCover"]
+globs = ["BKQRH_OZDI.main", "BKQRH_OZDI.Spine.Transport", "BKQRH_OZDI.Spine.FourierCertificate", "BKQRH_OZDI.Spine.TwoCXAdmission", "BKQRH_OZDI.Spine.PoleAdmission", "BKQRH_OZDI.Spine.SpectralFactorWitness", "BKQRH_OZDI.Spine.AHVRCollapse", "BKQRH_OZDI.Spine.AdmissionEmitter", "BKQRH_OZDI.Spine.FrozenLink", "BKQRH_OZDI.Spine.Reverse", "BKQRH_OZDI.Spine.RealAxis", "BKQRH_OZDI.Stage2.main", "BKQRH_OZDI.Stage2.Spine.Obstruction", "BKQRH_OZDI.Stage2.Spine.SpectralTransport", "BKQRH_OZDI.Stage2.Spine.TransportAudit", "BKQRH_OZDI.Stage2.Spine.ResidueCover", "BKQRH_OZDI.Stage2.Spine.FixedCover", "BKQRH_OZDI.Spine.ArithmeticRH"]
 
 [[lean_lib]]
 name = "BKQRHPhase"
