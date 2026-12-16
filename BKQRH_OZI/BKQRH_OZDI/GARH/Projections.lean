@@ -5,60 +5,44 @@ noncomputable section
 
 namespace BKQRH_OZDI.GARH
 
-open BKQRH_OZDI.FourierCertificate
+open BKQRH_OZDI.AutomorphicRH
 open BKQ
-open BKQ.RHRamanujan
 open BKQ.RHRamanujan.Literature
 
 universe u v w
 
 theorem unifiedDefect_zero_iff
-    (A : AutomorphicGRCInterface.{u,v,w})
-    (S : Finset Probe) (K N : ℕ) :
-    unifiedDefect A S K N = 0 ↔
-      (CX_GRC A ∧ CX_BKQRH) ∧
-      energy S (fun P => mean (value P / (K : ℂ)) N) < 1 := by
+    (A : AutomorphicGRCInterface.{u,v,w}) :
+    unifiedDefect A = 0 ↔
+      CX_GRC A ∧ RH_BKQR_AUTO := by
   unfold unifiedDefect localDefect globalDefect
-  by_cases hL : CX_GRC A ∧ CX_BKQRH <;>
-    by_cases hF : energy S (fun P => mean (value P / (K : ℂ)) N) < 1 <;>
-    simp [hL, hF]
+  by_cases hGR : CX_GRC A <;>
+    by_cases hRH : RH_BKQR_AUTO <;>
+    simp [hGR, hRH]
 
-theorem GARH_implies_local_components
+theorem GARH_implies_GR
     (A : AutomorphicGRCInterface.{u,v,w})
-    (hGARH : CX_GARH A) :
-    CX_GRC A ∧ CX_BKQRH := by
-  have hOne : (1 : Probe) ≠ 0 := one_ne_zero
-  obtain ⟨K,N,hK,hN,hD⟩ :=
-    hGARH {1} (by simp) (by
-      intro P hP
-      have hEq : P = 1 := Finset.mem_singleton.mp hP
-      simpa [hEq] using hOne)
-  exact (unifiedDefect_zero_iff A {1} K N).mp hD |>.1
+    (h : CX_GARH A) : CX_GRC A :=
+  (unifiedDefect_zero_iff A).mp h |>.1
 
-theorem GARH_implies_Fourier_energy
+theorem GARH_implies_RH_BKQR_AUTO
     (A : AutomorphicGRCInterface.{u,v,w})
-    (hGARH : CX_GARH A)
-    (S : Finset Probe)
-    (hS : S.Nonempty)
-    (hP : ∀ P ∈ S, P ≠ 0) :
-    ∃ K N : ℕ, K ≠ 0 ∧ N ≠ 0 ∧
-      energy S (fun P => mean (value P / (K : ℂ)) N) < 1 := by
-  obtain ⟨K,N,hK,hN,hD⟩ := hGARH S hS hP
-  exact ⟨K,N,hK,hN,
-    ((unifiedDefect_zero_iff A S K N).mp hD).2⟩
+    (h : CX_GARH A) : RH_BKQR_AUTO :=
+  (unifiedDefect_zero_iff A).mp h |>.2
 
-theorem GARH_implies_FiniteFourier
+theorem GR_and_RH_BKQR_AUTO_implies_GARH
     (A : AutomorphicGRCInterface.{u,v,w})
-    (hGARH : CX_GARH A) :
-    CX_FINITE_FOURIER := by
-  obtain ⟨_,hBK⟩ := GARH_implies_local_components A hGARH
-  intro _hBK' S hP
-  by_cases hS : S.Nonempty
-  · exact GARH_implies_Fourier_energy A hGARH S hS hP
-  · have hEmpty : S = ∅ :=
-      Finset.not_nonempty_iff_eq_empty.mp hS
-    subst S
-    refine ⟨1,1,by norm_num,by norm_num,?_⟩
-    simp [energy]
+    (hGR : CX_GRC A) (hRH : RH_BKQR_AUTO) :
+    CX_GARH A :=
+  (unifiedDefect_zero_iff A).mpr ⟨hGR, hRH⟩
+
+theorem GARH_iff_GR_and_RH_BKQR_AUTO
+    (A : AutomorphicGRCInterface.{u,v,w}) :
+    CX_GARH A ↔ CX_GRC A ∧ RH_BKQR_AUTO := by
+  constructor
+  · intro h
+    exact ⟨GARH_implies_GR A h, GARH_implies_RH_BKQR_AUTO A h⟩
+  · rintro ⟨hGR, hRH⟩
+    exact GR_and_RH_BKQR_AUTO_implies_GARH A hGR hRH
 
 end BKQRH_OZDI.GARH
