@@ -100,3 +100,8 @@ globs = ["BKQRH_OZDI.Unbounded.main", "BKQRH_OZDI.Unbounded.Spine.Resolution", "
 name = "BKQRHMoment"
 roots = ["BKQRH_OZDI.Moment.main"]
 globs = ["BKQRH_OZDI.Moment.main", "BKQRH_OZDI.Moment.Spine.Support", "BKQRH_OZDI.Moment.Spine.Detection"]
+
+[[lean_lib]]
+name = "OZI_RAMANUJAN_OZDI"
+roots = ["OZI_RAMANUJAN_OZDI.main"]
+globs = ["OZI_RAMANUJAN_OZDI.main", "OZI_RAMANUJAN_OZDI.Spine.S01_Definitions", "OZI_RAMANUJAN_OZDI.Spine.S02_Arithmetic", "OZI_RAMANUJAN_OZDI.Spine.S03_Orbit", "OZI_RAMANUJAN_OZDI.Spine.S04_Energy", "OZI_RAMANUJAN_OZDI.Spine.S05_Ramanujan", "OZI_RAMANUJAN_OZDI.Spine.S06_Receiver", "OZI_RAMANUJAN_OZDI.Spine.S07_Conditional"]
