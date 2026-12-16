@@ -28,23 +28,24 @@ theorem mean_zero (N : ℕ) (hN : N ≠ 0) : mean 0 N = 1 := by
 abbrev Probe := MvPolynomial (ℕ × ℕ) ℚ
 def value (P : Probe) : ℂ := MvPolynomial.aeval OZDI.jet P
 
--- Finite certificates on polynomial probes, including singleton sectors.
+-- A positive integer frequency divisor avoids spurious integer resonances.
 def CX_FINITE_FOURIER : Prop :=
   CX_BKQRH → ∀ S : Finset Probe, (∀ P ∈ S, P ≠ 0) →
-    ∃ N : ℕ, N ≠ 0 ∧ energy S (fun P => mean (value P) N) < 1
+    ∃ K N : ℕ, K ≠ 0 ∧ N ≠ 0 ∧
+      energy S (fun P => mean (value P / (K : ℂ)) N) < 1
 
 theorem probe_nonvanishing (hBK : CX_BKQRH)
     (hCX : CX_FINITE_FOURIER) (P : Probe) (hP : P ≠ 0) :
     value P ≠ 0 := by
   classical
-  obtain ⟨N, hN, hSmall⟩ := hCX hBK {P} (by
+  obtain ⟨K, hK, N, hN, hSmall⟩ := hCX hBK {P} (by
     intro Q hQ
     have he : Q = P := Finset.mem_singleton.mp hQ
     simpa [he] using hP)
   intro hz
-  have hn := excludes_resonance {P} (fun Q => mean (value Q) N)
+  have hn := excludes_resonance {P} (fun Q => mean (value Q / (K : ℂ)) N)
     P (Finset.mem_singleton_self P) hSmall
-  exact hn (by rw [hz]; exact mean_zero N hN)
+  exact hn (by rw [hz, zero_div]; exact mean_zero N hN)
 
 theorem conditional_OZDI (hBK : CX_BKQRH)
     (hCX : CX_FINITE_FOURIER) : OZDI.Statement := by
