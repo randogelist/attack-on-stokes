@@ -12,7 +12,7 @@ structure MomentRepresentation (h : ℕ) (a : ℝ) where
   direction : Matrix (Fin h) (Fin h) ℚ
   remainder : Matrix (Fin h) (Fin h) ℚ
   identity : ∀ i j, gram i j = a * (direction i j : ℝ) + (remainder i j : ℝ)
-def Probe := MvPolynomial (ℕ × ℕ) ℚ
+abbrev Probe := MvPolynomial (ℕ × ℕ) ℚ
 def probeValue (P : Probe) : ℂ := MvPolynomial.aeval jet P
 end
 end GeneralizedRHOdd
