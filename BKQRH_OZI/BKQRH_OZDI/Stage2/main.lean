@@ -1,4 +1,4 @@
-import BKQRH_OZDI.Stage2.Spine.ResidueCover
+import BKQRH_OZDI.Stage2.Spine.FixedCover
 namespace BKQRH_OZDI.Stage2
 open BKQ BKQ.RHRamanujan
 theorem GR_URH_TO_EXTENSION (GR : Prop) (U : OZDI.ZeroFamily)
@@ -44,3 +44,6 @@ theorem RESIDUE_COVER_BKQRH (D : CanonicalBKQROddData)
 end BKQRH_OZDI.Stage2
 #print axioms BKQRH_OZDI.Stage2.RESIDUE_COVER_STAGE2
 #print axioms BKQRH_OZDI.Stage2.RESIDUE_COVER_BKQRH
+
+#print axioms BKQRH_OZDI.Stage2.fixed_cover_iff_residue_cover
+#print axioms BKQRH_OZDI.Stage2.fixed_cover_stage2
