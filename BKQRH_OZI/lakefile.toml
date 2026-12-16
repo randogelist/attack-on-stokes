@@ -85,3 +85,8 @@ globs = ["BKQRH_OZDI.Phase.main", "BKQRH_OZDI.Phase.Spine.Stability", "BKQRH_OZD
 name = "BKQRHAccelerated"
 roots = ["BKQRH_OZDI.Accelerated.main"]
 globs = ["BKQRH_OZDI.Accelerated.main", "BKQRH_OZDI.Accelerated.Spine.Kernel", "BKQRH_OZDI.Accelerated.Spine.Decay", "BKQRH_OZDI.Accelerated.Spine.Receiver"]
+
+[[lean_lib]]
+name = "BKQRHAsymptotic"
+roots = ["BKQRH_OZDI.Asymptotic.main"]
+globs = ["BKQRH_OZDI.Asymptotic.main", "BKQRH_OZDI.Asymptotic.Spine.Hierarchy", "BKQRH_OZDI.Asymptotic.Spine.Diagonal", "BKQRH_OZDI.Asymptotic.Spine.Rank"]
