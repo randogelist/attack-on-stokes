@@ -25,10 +25,10 @@ theorem resolvent_denominator_bound (a : ℝ) (ha : 0 < a)
   have he : (1 : ℂ)/(1-z/(a : ℂ)) = (a : ℂ)/((a : ℂ)-z) := by
     field_simp
     <;> ring
-  rw [he, norm_div, Complex.norm_real, abs_of_pos ha]
+  rw [he, norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha]
   have ht : a ≤ ‖(a : ℂ)-z‖ + ‖z‖ := by
     calc
-      a = ‖(a : ℂ)‖ := by simp [abs_of_pos ha]
+      a = ‖(a : ℂ)‖ := by rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha]
       _ = ‖((a : ℂ)-z)+z‖ := by ring_nf
       _ ≤ _ := norm_add_le _ _
   have hd : 0 < ‖(a : ℂ)-z‖ := lt_of_lt_of_le hz hl
@@ -40,7 +40,7 @@ theorem resolvent_denominator_bound (a : ℝ) (ha : 0 < a)
 theorem resolventTerm_majorant (z : ℂ) (hz : 0 < z.im) (i : Index) (n : ℕ) :
     ‖resolventTerm z i n‖ ≤
       (1 + ‖z‖ / z.im) * (i.2.factorial : ℝ) / ((n : ℝ)+1)^2 := by
-  have hbase := gradient_term_majorant 1 ((n : ℝ)+1) i.1 i.2 (by positivity)
+  have hbase := gradient_term_majorant 1 ((n : ℝ)+1) i.1 i.2 (by linarith [Nat.cast_nonneg (α := ℝ) n])
   have hres := resolvent_denominator_bound (((n : ℝ)+1)^2) (by positivity) z hz
   have he : resolventTerm z i n =
       (((( -Real.log ((n : ℝ)+1)) ^ i.2 : ℝ) : ℂ) / (((n : ℂ)+1)^(2*i.1+3))) *
