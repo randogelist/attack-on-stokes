@@ -30,11 +30,11 @@ theorem ambientWeighted_smul (h : OZDI.Statement) (w : Index → ℂ) (q : ℚ) 
   have ha := fun i hi => (hs i hi).1
   have hqa : ∀ i, i ∉ s → coordinateDerivation h i (q • a) = 0 := by
     intro i hi
-    rw [map_smul, ha i hi, smul_zero]
+    rw [show coordinateDerivation h i (q • a) = q • coordinateDerivation h i a from (coordinateDerivation h i).toLinearMap.map_smul q a, ha i hi, smul_zero]
   rw [ambientWeighted_eq_sum h w _ s hqa, ambientWeighted_eq_sum h w _ s ha, Finset.smul_sum]
   apply Finset.sum_congr rfl
   intro i hi
-  rw [map_smul]
+  rw [show coordinateDerivation h i (q • a) = q • coordinateDerivation h i a from (coordinateDerivation h i).toLinearMap.map_smul q a]
   simp [Algebra.smul_def, mul_left_comm]
 
 theorem ambientWeighted_one (h : OZDI.Statement) (w : Index → ℂ) :
