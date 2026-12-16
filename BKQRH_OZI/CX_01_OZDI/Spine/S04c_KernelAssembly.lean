@@ -86,7 +86,7 @@ set_option maxHeartbeats 2000000 in
 theorem boundaryKernel_diag (b : ℕ → ℂ) (N : ℕ) (y : ℝ) (hy : 0 < y) :
     boundaryKernel b N y N = Complex.I * ((((N : ℝ) + 1)^2 : ℝ) : ℂ) * b N := by
   unfold boundaryKernel
-  rw [sub_self, Complex.ofReal_zero, zero_sub, neg_mul]
+  rw [sub_self, Complex.ofReal_zero, zero_sub, ← neg_mul]
   exact kernel_diagonal (b N) (((N : ℝ) + 1)^2) y hy
 
 theorem boundaryKernel_offdiag (b : ℕ → ℂ) (N n : ℕ) (y : ℝ)
