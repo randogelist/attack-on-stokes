@@ -17,9 +17,6 @@ def fractionField : IntermediateField ℚ ℂ where
     refine ⟨p*r, q*s, by simpa using mul_ne_zero hq hs, ?_⟩
     simp only [fractionValue, map_mul]
     field_simp [hq, hs] <;> ring
-  neg_mem' := by
-    rintro a ⟨p,q,hq,rfl⟩
-    exact ⟨-p,q,hq,by simp [fractionValue]⟩
   inv_mem' := by
     rintro a ⟨p,q,hq,rfl⟩
     by_cases hp : evalP p = 0
