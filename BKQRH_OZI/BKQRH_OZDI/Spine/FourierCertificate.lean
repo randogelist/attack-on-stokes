@@ -38,7 +38,7 @@ theorem probe_nonvanishing (hBK : CX_BKQRH)
     (hCX : CX_FINITE_FOURIER) (P : Probe) (hP : P ≠ 0) :
     value P ≠ 0 := by
   classical
-  obtain ⟨K, hK, N, hN, hSmall⟩ := hCX hBK {P} (by
+  obtain ⟨K, N, hK, hN, hSmall⟩ := hCX hBK {P} (by
     intro Q hQ
     have he : Q = P := Finset.mem_singleton.mp hQ
     simpa [he] using hP)
