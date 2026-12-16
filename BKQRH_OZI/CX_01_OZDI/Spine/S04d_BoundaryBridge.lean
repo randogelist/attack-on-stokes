@@ -33,10 +33,8 @@ theorem scaled_functional_term (p : Poly) (N n : ℕ) (y : ℝ)
       ((((n : ℂ) + 1)^2) - (((N : ℂ) + 1)^2) - (y : ℂ) * Complex.I) / (((n : ℂ) + 1)^2) := by
     field_simp [hn] <;> ring
   rw [hden, div_div_eq_mul_div]
-  have hd' : ((n : ℂ) + 1)^2 - (((N : ℂ) + 1)^2) - (y : ℂ) * Complex.I =
-      ((n : ℂ) + 1)^2 - ((N : ℂ) + 1)^2 - (y : ℂ) * Complex.I := rfl
-  rw [mul_div_assoc]
-  congr 1 <;> ring
+  rw [← mul_div_assoc]
+  exact congrArg (fun z : ℂ => z / (((n : ℂ) + 1)^2 - ((N : ℂ) + 1)^2 - (y : ℂ) * Complex.I)) (by ring)
 
 theorem scaled_functional_tsum (p : Poly) (N : ℕ) (y : ℝ) (hy : 0 < y) :
     (y : ℂ) * PFunctional p ((((N : ℂ) + 1)^2) + (y : ℂ) * Complex.I) =
