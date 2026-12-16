@@ -29,12 +29,12 @@ theorem weightedCoordinate_smul (h : OZDI.Statement) (w : Index → Kodd) (q : �
   have ha := fun i hi => (hs i hi).1
   have hqa : ∀ i, i ∉ s → coordinateDerivation h i (q • a) = 0 := by
     intro i hi
-    rw [map_smul, ha i hi, smul_zero]
+    rw [show coordinateDerivation h i (q • a) = q • coordinateDerivation h i a from (coordinateDerivation h i).toLinearMap.map_smul q a, ha i hi, smul_zero]
   rw [weightedCoordinate_eq_sum h w _ s hqa, weightedCoordinate_eq_sum h w _ s ha,
     Finset.smul_sum]
   apply Finset.sum_congr rfl
   intro i hi
-  rw [map_smul]
+  rw [show coordinateDerivation h i (q • a) = q • coordinateDerivation h i a from (coordinateDerivation h i).toLinearMap.map_smul q a]
   simp only [Algebra.smul_def]
   ring
 
