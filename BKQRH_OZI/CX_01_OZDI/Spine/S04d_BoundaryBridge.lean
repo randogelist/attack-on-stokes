@@ -29,7 +29,14 @@ theorem scaled_functional_term (p : Poly) (N n : ℕ) (y : ℝ)
     have h' := (sub_eq_zero.mp h).symm
     have hh := (div_eq_iff (pow_ne_zero 2 hn)).mp h'
     linear_combination -hh
-  field_simp [hn, hd, he] <;> ring
+  have hden : 1 - ((((N : ℂ) + 1)^2) + (y : ℂ) * Complex.I) / (((n : ℂ) + 1)^2) =
+      ((((n : ℂ) + 1)^2) - (((N : ℂ) + 1)^2) - (y : ℂ) * Complex.I) / (((n : ℂ) + 1)^2) := by
+    field_simp [hn] <;> ring
+  rw [hden, div_div_eq_mul_div]
+  have hd' : ((n : ℂ) + 1)^2 - (((N : ℂ) + 1)^2) - (y : ℂ) * Complex.I =
+      ((n : ℂ) + 1)^2 - ((N : ℂ) + 1)^2 - (y : ℂ) * Complex.I := rfl
+  rw [mul_div_assoc]
+  congr 1 <;> ring
 
 theorem scaled_functional_tsum (p : Poly) (N : ℕ) (y : ℝ) (hy : 0 < y) :
     (y : ℂ) * PFunctional p ((((N : ℂ) + 1)^2) + (y : ℂ) * Complex.I) =
