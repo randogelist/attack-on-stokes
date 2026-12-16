@@ -6,6 +6,7 @@ noncomputable section
 namespace BKQRH_OZDI.GARH
 
 open BKQRH_OZDI.FourierCertificate
+open BKQ
 open BKQ.RHRamanujan
 open BKQ.RHRamanujan.Literature
 
