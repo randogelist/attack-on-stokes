@@ -109,4 +109,4 @@ globs = ["OZI_RAMANUJAN_OZDI.main", "OZI_RAMANUJAN_OZDI.Spine.S01_Definitions", 
 [[lean_lib]]
 name = "RH_GRC_TO_GARH"
 roots = ["RH_GRC_TO_GARH.main"]
-globs = ["RH_GRC_TO_GARH.main", "RH_GRC_TO_GARH.Spine.Receivers", "RH_GRC_TO_GARH.Spine.ArithmeticInversion"]
+globs = ["RH_GRC_TO_GARH.main", "RH_GRC_TO_GARH.Spine.Receivers", "RH_GRC_TO_GARH.Spine.ArithmeticInversion", "RH_GRC_TO_GARH.Spine.DerivativeLayers"]
