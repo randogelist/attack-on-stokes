@@ -80,3 +80,8 @@ globs = ["BKQRH_OZDI.main", "BKQRH_OZDI.Spine.Transport", "BKQRH_OZDI.Spine.Reve
 name = "BKQRHPhase"
 roots = ["BKQRH_OZDI.Phase.main"]
 globs = ["BKQRH_OZDI.Phase.main", "BKQRH_OZDI.Phase.Spine.Stability", "BKQRH_OZDI.Phase.Spine.Polynomial"]
+
+[[lean_lib]]
+name = "BKQRHAccelerated"
+roots = ["BKQRH_OZDI.Accelerated.main"]
+globs = ["BKQRH_OZDI.Accelerated.main", "BKQRH_OZDI.Accelerated.Spine.Kernel", "BKQRH_OZDI.Accelerated.Spine.Decay", "BKQRH_OZDI.Accelerated.Spine.Receiver"]
