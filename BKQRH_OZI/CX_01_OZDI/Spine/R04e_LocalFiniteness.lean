@@ -12,8 +12,8 @@ theorem coordinate_zero_outside_rep (h : OZDI.Statement) (i : Index)
   apply Subtype.ext
   change (nativeCoordinate i a : ℂ) = 0
   rw [nativeCoordinate_of_rep h i a p q hq he]
-  simp [fractionPartial, MvPolynomial.pderiv_eq_zero_of_not_mem_vars hp,
-    MvPolynomial.pderiv_eq_zero_of_not_mem_vars hqv]
+  simp [fractionPartial, MvPolynomial.pderiv_eq_zero_of_notMem_vars hp,
+    MvPolynomial.pderiv_eq_zero_of_notMem_vars hqv]
 
 theorem coordinate_finite_support (h : OZDI.Statement) (a : Kodd) :
     (Function.support (fun i : Index => coordinateDerivation h i a)).Finite := by
