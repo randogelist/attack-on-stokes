@@ -183,7 +183,7 @@ theorem separation_small_tail (A M : ℝ) (hA : 0 < A) (hM : 0 ≤ M) :
   change M * (1 / Real.log x + 1 / x) < A
   calc
     M * (1 / Real.log x + 1 / x) ≤ M * (1 / Real.log x + 1 / Real.log x) :=
-      mul_le_mul_of_nonneg_left (add_le_add_left hi _) hM
+      mul_le_mul_of_nonneg_left (add_le_add_right hi _) hM
     _ = (2*M) / Real.log x := by ring
     _ < A := (div_lt_iff₀ hl0).2 hmul
 
@@ -256,7 +256,7 @@ theorem separation_derived : SeparationBridge := by
           have hh := mul_le_mul_of_nonneg_left hfac (norm_nonneg (gradient p j))
           rw [mul_one] at hh
           simpa [mul_comm] using mul_le_mul_of_nonneg_left hh (show 0 ≤ 1/t by positivity)
-        _ ≤ ε * mass j := mul_le_mul_of_nonneg_right (by dsimp [ε]; positivity) (by unfold mass; positivity)
+        _ ≤ ε * mass j := mul_le_mul_of_nonneg_right (by dsimp [ε]; linarith [show 0 ≤ 1/x by positivity]) (by unfold mass; positivity)
   have hsum : w * coefficient p n = ∑ j ∈ p.vars, f j := by
     unfold coefficient f
     rw [Finset.mul_sum]
