@@ -17,7 +17,7 @@ theorem transportedPartial_add_eval (h : OZDI.Statement) (i : Index) (p q : Poly
       (transportedPartial h i (evalImageMap q)).val := by
   rw [transportedPartial_eval, transportedPartial_eval, transportedPartial_eval]
   change evalP (MvPolynomial.pderiv i (p + q)) = _
-  rw [map_add, map_add]
+  simp only [evalImageMap, map_add]
 
 theorem transportedPartial_mul_eval (h : OZDI.Statement) (i : Index) (p q : Poly) :
     (transportedPartial h i (evalImageMap (p * q))).val =
@@ -25,7 +25,7 @@ theorem transportedPartial_mul_eval (h : OZDI.Statement) (i : Index) (p q : Poly
       evalP q * (transportedPartial h i (evalImageMap p)).val := by
   rw [transportedPartial_eval, transportedPartial_eval, transportedPartial_eval]
   change evalP (MvPolynomial.pderiv i (p * q)) = _
-  rw [MvPolynomial.pderiv_mul, map_add, map_mul, map_mul]
+  simp only [evalImageMap, MvPolynomial.pderiv_mul, map_add, map_mul]
   ring
 
 theorem transportedPartial_const (h : OZDI.Statement) (i : Index) (q : ℚ) :
