@@ -10,7 +10,7 @@ theorem log_power_le_factorial_mul (x : ℝ) (m : ℕ) (hx : 1 ≤ x) :
   have hx0 : 0 < x := by linarith
   have hl : 0 ≤ Real.log x := Real.log_nonneg hx
   have hf : 0 < (m.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos m
-  have h := Real.pow_div_factorial_le_exp (Real.log x) m hl
+  have h := Real.pow_div_factorial_le_exp (Real.log x) hl m
   rw [Real.exp_log hx0] at h
   exact (div_le_iff₀ hf).mp h
 
