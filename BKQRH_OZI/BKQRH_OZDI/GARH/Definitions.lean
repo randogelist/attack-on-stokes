@@ -1,5 +1,4 @@
 import BKQRH_OZDI.AutomorphicRH.Admission
-import BKQ.RHRamanujan.Literature.Spine.Definitions
 
 set_option autoImplicit false
 noncomputable section
