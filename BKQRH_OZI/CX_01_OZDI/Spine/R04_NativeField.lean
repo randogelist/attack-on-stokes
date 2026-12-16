@@ -6,7 +6,7 @@ namespace CX01OZDI
 abbrev Kodd := IntermediateField.adjoin ℚ (Set.range OZDI.jet)
 
 theorem jet_mem_Kodd (i : Index) : OZDI.jet i ∈ Kodd :=
-  IntermediateField.subset_adjoin (Set.mem_range_self i)
+  IntermediateField.subset_adjoin ℚ (Set.mem_range_self i)
 
 def nativeJet (i : Index) : Kodd := ⟨OZDI.jet i, jet_mem_Kodd i⟩
 
@@ -16,7 +16,9 @@ theorem nativeEval_coe (p : Poly) : (nativeEval p : ℂ) = evalP p := by
   have h : Kodd.val.comp nativeEval = evalP := by
     apply MvPolynomial.algHom_ext
     intro i
-    simp [nativeEval, evalP, nativeJet]
+    rw [AlgHom.comp_apply]
+    change ((MvPolynomial.aeval nativeJet (MvPolynomial.X i) : Kodd) : ℂ) = evalP (MvPolynomial.X i)
+    simp [evalP, nativeJet]
   exact DFunLike.congr_fun h p
 
 theorem eval_mem_Kodd (p : Poly) : evalP p ∈ Kodd := by
