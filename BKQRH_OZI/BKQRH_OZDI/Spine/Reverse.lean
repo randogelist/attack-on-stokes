@@ -6,7 +6,9 @@ theorem rational_coordinate_impossible (h : OZDI.Statement)
     (i : ℕ × ℕ) (q : ℚ) : OZDI.jet i ≠ (q : ℂ) := by
   intro he
   have hi := h.transcendental i
-  exact hi (he ▸ (isIntegral_algebraMap : IsIntegral ℚ (algebraMap ℚ ℂ q))).isAlgebraic
+  apply hi
+  rw [he]
+  exact (isIntegral_algebraMap : IsIntegral ℚ (algebraMap ℚ ℂ q)).isAlgebraic
 -- The real-axis identity is a separate analytic bridge, not an arithmetic CX.
 theorem reverse_of_real_axis (h : OZDI.Statement)
     (real_axis : ∀ k : ℕ, 1 ≤ k →
