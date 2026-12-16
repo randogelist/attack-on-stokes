@@ -5,8 +5,7 @@ namespace RH_GRC_TO_GARH
 theorem exclusion_indicator (p a b : ℕ) (hp : Nat.Prime p) :
     (if p ∣ a * b then (0 : ℝ) else 1) =
       (if p ∣ a then 0 else 1) * (if p ∣ b then 0 else 1) := by
-  rw [hp.dvd_mul]
-  by_cases ha : p ∣ a <;> by_cases hb : p ∣ b <;> simp [ha, hb]
+  by_cases ha : p ∣ a <;> by_cases hb : p ∣ b <;> simp [hp.dvd_mul, ha, hb]
 
 /-- Finite convolution exclusion on an arbitrary pair of finite carriers. -/
 theorem finite_exclusion_mul
@@ -30,7 +29,7 @@ theorem cutoff_two (P Q : Prop) [Decidable P] [Decidable Q] :
     (if P ∧ Q then (1 : ℝ) else 0) =
       1 - (if ¬ P then 1 else 0) - (if ¬ Q then 1 else 0) +
       (if ¬ P ∧ ¬ Q then 1 else 0) := by
-  by_cases hP : P <;> by_cases hQ : Q <;> simp [hP,hQ] <;> norm_num
+  by_cases hP : P <;> by_cases hQ : Q <;> simp [hP,hQ]
 
 /-- Finite valuation boxes distinguish a point via coordinate differences.
 The box evaluation is abstract; the actual summation adapter is separate. -/
@@ -63,11 +62,13 @@ theorem discrete_escape (f : ℕ → ℂ)
     (hEscape : ∃ n, f n ≠ 0)
     (hStable : ∀ n, f n = 0 → f (n+1) = 0) : f 0 ≠ 0 := by
   intro hz
-  obtain ⟨n,hn⟩ := hEscape
-  apply hn
-  induction n with
-  | zero => exact hz
-  | succ n ih => exact hStable n ih
+  have hall : ∀ n : ℕ, f n = 0 := by
+    intro n
+    induction n with
+    | zero => exact hz
+    | succ n ih => exact hStable n ih
+  obtain ⟨n, hn⟩ := hEscape
+  exact hn (hall n)
 
 #print axioms exclusion_indicator
 #print axioms finite_exclusion_mul
