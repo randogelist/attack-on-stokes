@@ -129,7 +129,7 @@ theorem constant_of_partial_coefficients
       have hh : ((b i + 1 : ℕ) : ℚ) * MvPolynomial.coeff a p = 0 := by
         simpa using he.symm
       exact (mul_eq_zero.mp hh).resolve_left (ne_of_gt hpos)
-    simp [MvPolynomial.coeff_C, ha, hzero]
+    simp [MvPolynomial.coeff_C, ha, Ne.symm ha, hzero]
 end CX01OZDI
 
 namespace CX01OZDI
@@ -175,6 +175,7 @@ theorem strict_partial_degree_derived : StrictPartialDegree := by
     unfold MvPolynomial.totalDegree
     apply Finset.sup_le
     intro a ha
+    change (a.sum fun _ e => e) ≤ p.totalDegree - 1
     have h := hbound a ha
     omega
   omega
