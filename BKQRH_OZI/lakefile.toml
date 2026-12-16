@@ -65,3 +65,7 @@ globs = [
   "OddZetaConditional.Zeta3Native.StrongPNTEnvelope",
   "OddZetaConditional.Zeta3Native.WeightedKernel",
 ]
+
+[[lean_lib]]
+name = "OZDI"
+roots = ["OZDI.main"]
