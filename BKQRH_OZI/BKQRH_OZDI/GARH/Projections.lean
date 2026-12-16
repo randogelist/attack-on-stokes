@@ -29,7 +29,7 @@ theorem GARH_implies_local_components
     CX_GRC A ∧ CX_BKQRH := by
   have hOne : (1 : Probe) ≠ 0 := one_ne_zero
   obtain ⟨K,N,hK,hN,hD⟩ :=
-    hGARH {1} Finset.singleton_nonempty (by
+    hGARH {1} (by simp) (by
       intro P hP
       have hEq : P = 1 := Finset.mem_singleton.mp hP
       simpa [hEq] using hOne)
@@ -45,7 +45,7 @@ theorem GARH_implies_Fourier_energy
       energy S (fun P => mean (value P / (K : ℂ)) N) < 1 := by
   obtain ⟨K,N,hK,hN,hD⟩ := hGARH S hS hP
   exact ⟨K,N,hK,hN,
-    ((unifiedDefect_zero_iff A S K N).mp hD).2.2⟩
+    ((unifiedDefect_zero_iff A S K N).mp hD).2⟩
 
 theorem GARH_implies_FiniteFourier
     (A : AutomorphicGRCInterface.{u,v,w})
