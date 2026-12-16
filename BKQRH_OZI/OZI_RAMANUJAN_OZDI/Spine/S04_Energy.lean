@@ -16,7 +16,7 @@ theorem ozdi_of_localized_energy (E : Probe → ℕ → ℝ)
     unfold value
     rw [map_sub, h, sub_self]
   obtain ⟨ε, hε, hb⟩ := hLower (P-Q) (sub_ne_zero.mpr hn)
-  have hle := le_of_tendsto (hLimit (P-Q)) hb
+  have hle := ge_of_tendsto (hLimit (P-Q)) hb
   simp [hz] at hle
   linarith
 end OZI_RAMANUJAN_OZDI
