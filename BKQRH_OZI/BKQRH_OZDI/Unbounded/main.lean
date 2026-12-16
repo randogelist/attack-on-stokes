@@ -1,4 +1,4 @@
-import BKQRH_OZDI.Unbounded.Spine.Transport
+import BKQRH_OZDI.Unbounded.Spine.ExponentGap
 namespace BKQRH_OZDI.Unbounded
 open BKQ BKQ.RHRamanujan
 theorem residue_cover_of_unbounded (GR : Prop) (U : OZDI.ZeroFamily)
