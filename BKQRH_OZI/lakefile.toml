@@ -90,3 +90,8 @@ globs = ["BKQRH_OZDI.Accelerated.main", "BKQRH_OZDI.Accelerated.Spine.Kernel", "
 name = "BKQRHAsymptotic"
 roots = ["BKQRH_OZDI.Asymptotic.main"]
 globs = ["BKQRH_OZDI.Asymptotic.main", "BKQRH_OZDI.Asymptotic.Spine.Hierarchy", "BKQRH_OZDI.Asymptotic.Spine.Diagonal", "BKQRH_OZDI.Asymptotic.Spine.Rank"]
+
+[[lean_lib]]
+name = "BKQRHUnbounded"
+roots = ["BKQRH_OZDI.Unbounded.main"]
+globs = ["BKQRH_OZDI.Unbounded.main", "BKQRH_OZDI.Unbounded.Spine.Resolution", "BKQRH_OZDI.Unbounded.Spine.Transport"]
