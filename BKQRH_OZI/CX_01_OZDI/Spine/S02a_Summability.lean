@@ -10,7 +10,7 @@ theorem log_power_le_factorial_mul (x : ℝ) (m : ℕ) (hx : 1 ≤ x) :
   have hx0 : 0 < x := by linarith
   have hl : 0 ≤ Real.log x := Real.log_nonneg hx
   have hf : 0 < (m.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos m
-  have h := Real.pow_div_factorial_le_exp hl m
+  have h := Real.pow_div_factorial_le_exp (Real.log x) m hl
   rw [Real.exp_log hx0] at h
   exact (div_le_iff₀ hf).mp h
 
@@ -47,7 +47,7 @@ theorem gradient_term_majorant (c : ℂ) (x : ℝ) (k m : ℕ)
   have hpow : 1 ≤ x^(2*k) := one_le_pow₀ hx
   have hlog := log_power_le_factorial_mul x m hx
   rw [norm_div, norm_mul, norm_pow, Complex.norm_real, Complex.norm_real,
-    abs_of_pos hx0, abs_pow, abs_neg, abs_of_nonneg hl]
+    Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos hx0, abs_pow, abs_neg, abs_of_nonneg hl]
   rw [show 2*k+3 = 2*k+1+2 by omega, pow_add, pow_add, pow_one]
   apply (div_le_div_iff₀ (by positivity) (by positivity)).2
   have hfac : 0 ≤ (m.factorial : ℝ) := by positivity
@@ -71,7 +71,7 @@ theorem quadratic_majorant_derived : QuadraticMajorantBridge := by
           ((n : ℝ) + 1)^2 := by
       apply Finset.sum_le_sum
       intro i hi
-      simpa using gradient_term_majorant (gradient p i) ((n : ℝ)+1) i.1 i.2 (by positivity)
+      simpa using gradient_term_majorant (gradient p i) ((n : ℝ)+1) i.1 i.2 (by linarith [Nat.cast_nonneg (α := ℝ) n])
     _ = _ := by rw [Finset.sum_div]
 
 end CX01OZDI
