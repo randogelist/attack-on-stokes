@@ -1,0 +1,12 @@
+R1 — scoped receiver work check; PREPARED, not verified.
+CX: classical RH and genuine GRC (authorized).
+AX: project A11 functional independence; existing native GARH receiver.
+BX: generic unbounded wedge equivalence; finite approximation separation;
+rational kernel descent receiver; positive energy receiver.
+Paper derivations retained: RH prime-error Laplace moments and factorial bound;
+unramified Satake domination; Dirichlet convolution energy and vertical mean
+square; finite-dimensional confluent observation injectivity.
+These analytical derivations are not formalized in R1.
+WX01: RH and GRC imply native RH_BKQR_AUTO (arithmetic admission).
+The explicit hBridge parameter is an unresolved obligation, not a third CX.
+No theorem claiming unconditional GARH or OZDI is introduced.
