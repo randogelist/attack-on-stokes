@@ -1,4 +1,4 @@
-import BKQRH_OZDI.Stage2.Spine.SpectralTransport
+import BKQRH_OZDI.Stage2.Spine.TransportAudit
 namespace BKQRH_OZDI.Stage2
 open BKQ BKQ.RHRamanujan
 theorem GR_URH_TO_EXTENSION (GR : Prop) (U : OZDI.ZeroFamily)
@@ -21,3 +21,6 @@ end BKQRH_OZDI.Stage2
 #print axioms BKQRH_OZDI.Stage2.GR_URH_TO_EXTENSION
 #print axioms BKQRH_OZDI.Stage2.GR_URH_OZI_IFF_OZDI
 #print axioms BKQRH_OZDI.Stage2.GR_URH_BKQRH_IFF_RH_OZDI
+
+#print axioms BKQRH_OZDI.Stage2.transport_iff_extension
+#print axioms BKQRH_OZDI.Stage2.bkqrh_to_extension_of_ozdi
