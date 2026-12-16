@@ -15,3 +15,5 @@ R1 native FINISHED exit 0: run 49878798359 job 153708682155, source 96772b9a6575
 R2 PREPARED: finite prime exclusion product identity; finite double sum multiplicativity; two-cutoff inclusion-exclusion; nested cutoff difference; multiples inversion receiver with inversion hypothesis; discrete escape receiver.
 Paper only: infinite multiple-sum Mobius inversion (absolute divisor-weighted summability), full valuation-box detection, Euler-factor deletion, prime-local response asymptotics and character phase density. These are not verified by R2 receiver compilation.
 WX01 unchanged: RH and GRC imply arithmetic admission; sufficient valuation-cutoff kernel preservation remains unproved. No third CX.
+
+R2 FINISHED exit 1, run 49882876602 job 153723091914: dependent rewrite at exclusion_indicator and induction context at discrete_escape. R3 repairs both proof bodies without changing statements; verification pending. WX01 unchanged.
