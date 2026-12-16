@@ -1,0 +1,1 @@
+Scoped arithmetic work-check authorized by operator for leaner-e-01. MMSM project goal unchanged. WX01 and WX02 explicit hypotheses; AX/CX proposition parameters not native imports. No final certification or database admission claimed.
