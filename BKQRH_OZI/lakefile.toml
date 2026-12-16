@@ -75,3 +75,8 @@ globs = ["OZDI.main", "OZDI.Spine.Receiver"]
 name = "BKQRH_OZDI"
 roots = ["BKQRH_OZDI.main"]
 globs = ["BKQRH_OZDI.main", "BKQRH_OZDI.Spine.Transport", "BKQRH_OZDI.Spine.Reverse", "BKQRH_OZDI.Spine.RealAxis", "BKQRH_OZDI.Stage2.main", "BKQRH_OZDI.Stage2.Spine.Obstruction", "BKQRH_OZDI.Stage2.Spine.SpectralTransport", "BKQRH_OZDI.Stage2.Spine.TransportAudit", "BKQRH_OZDI.Stage2.Spine.ResidueCover", "BKQRH_OZDI.Stage2.Spine.FixedCover"]
+
+[[lean_lib]]
+name = "BKQRHPhase"
+roots = ["BKQRH_OZDI.Phase.main"]
+globs = ["BKQRH_OZDI.Phase.main", "BKQRH_OZDI.Phase.Spine.Stability", "BKQRH_OZDI.Phase.Spine.Polynomial"]
