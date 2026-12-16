@@ -1,5 +1,5 @@
 import BKQRH_OZDI.Spine.FourierCertificate
-import BKQ.RHRamanujan.Literature.Spine.Definitions
+import BKQRH_OZI.RHRamanujan.Literature.Spine.Definitions
 
 set_option autoImplicit false
 noncomputable section
