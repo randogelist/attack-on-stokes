@@ -15,7 +15,7 @@ theorem fractionPartial_add (i : Index) (p q r s : Poly)
     (hq : evalP q ≠ 0) (hs : evalP s ≠ 0) :
     fractionPartial i (p*s+r*q) (q*s) =
       fractionPartial i p q + fractionPartial i r s := by
-  simp only [fractionPartial, MvPolynomial.pderiv_add, MvPolynomial.pderiv_mul,
+  simp only [fractionPartial, MvPolynomial.pderiv_mul,
     map_add, map_mul]
   field_simp [hq, hs] <;> ring
 
