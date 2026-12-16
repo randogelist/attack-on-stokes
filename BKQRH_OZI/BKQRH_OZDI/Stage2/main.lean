@@ -1,4 +1,4 @@
-import BKQRH_OZDI.Stage2.Spine.TransportAudit
+import BKQRH_OZDI.Stage2.Spine.ResidueCover
 namespace BKQRH_OZDI.Stage2
 open BKQ BKQ.RHRamanujan
 theorem GR_URH_TO_EXTENSION (GR : Prop) (U : OZDI.ZeroFamily)
@@ -24,3 +24,6 @@ end BKQRH_OZDI.Stage2
 
 #print axioms BKQRH_OZDI.Stage2.transport_iff_extension
 #print axioms BKQRH_OZDI.Stage2.bkqrh_to_extension_of_ozdi
+
+#print axioms BKQRH_OZDI.Stage2.extension_of_residue_cover
+#print axioms BKQRH_OZDI.Stage2.residue_cover_iff_extension
