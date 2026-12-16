@@ -1,0 +1,10 @@
+CANONICAL TARGET: CX_OZD_OZDI
+SOLE CX: CX_ODD_ZETA_DERIVATION (CX_OZD).
+Kodd = Q(zeta^(m)(2k+3): k,m natural).
+CX_OZD: exists Q-derivation Kodd -> Kodd mapping each jet to its next derivative.
+TARGET: CX_OZD iff OZDI (algebraic independence over Q of the indexed jets).
+No additional CX. This is a frozen target, not a proof.
+Intermediate work check: ordinary germ restriction and zero-sensitive kernel receiver.
+Open: trivial character identification, polynomial shift derivation, analytic escape,
+numerical derivation compatibility, converse extension to fraction field.
+Existing FDSP2 source reused in its own package; no cross-package cache assumption.
