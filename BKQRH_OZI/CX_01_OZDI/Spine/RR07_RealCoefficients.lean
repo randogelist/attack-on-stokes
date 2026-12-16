@@ -21,18 +21,23 @@ theorem rr_eval_real (hj : RRRealJet) (p : Poly) : (evalP p).im = 0 := by
 theorem rr_gradient_real (hj : RRRealJet) (p : Poly) (i : Index) :
     (gradient p i).im = 0 := rr_eval_real hj _
 
+private theorem rr_pow_im_zero (z : ℂ) (hz : z.im = 0) (m : ℕ) :
+    (z ^ m).im = 0 := by
+  induction m with
+  | zero => simp
+  | succ m ih => rw [pow_succ, Complex.mul_im, ih, hz]; ring
+
 theorem rr_real_coefficients (hj : RRRealJet) : RRRealCoefficients := by
   intro p n
   unfold coefficient
   rw [Complex.im_sum]
   apply Finset.sum_eq_zero
   intro i hi
-  have hnum : (gradient p i *
-      (((-Real.log ((n : ℝ) + 1)) ^ i.2 : ℝ) : ℂ)).im = 0 := by
-    simp [Complex.mul_im, rr_gradient_real hj p i]
-  have hden : ((((n : ℂ) + 1) ^ (2 * i.1 + 3))).im = 0 := by
-    have he : (n : ℂ) + 1 = (((n : ℝ) + 1 : ℝ) : ℂ) := by push_cast <;> rfl
-    rw [he, ← Complex.ofReal_pow]
-    simp
-  simp [Complex.div_im, hnum, hden]
+  have hl : (-((Real.log ((n : ℝ) + 1) : ℝ) : ℂ)).im = 0 := by simp
+  have hp := rr_pow_im_zero _ hl i.2
+  have hb : ((n : ℂ) + 1).im = 0 := by simp
+  have hd := rr_pow_im_zero _ hb (2 * i.1 + 3)
+  push_cast
+  rw [Complex.div_im, Complex.mul_im, rr_gradient_real hj p i, hp, hd]
+  ring
 end CX01OZDI
