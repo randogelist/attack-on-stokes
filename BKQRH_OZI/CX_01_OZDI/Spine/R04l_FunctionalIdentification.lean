@@ -27,7 +27,7 @@ theorem generatingDerivation_eval_functional (h : OZDI.Statement)
   classical
   rw [generatingDerivation_eval_finite]
   simp only [resolventWeight_eq_tsum, ← tsum_mul_right]
-  rw [← tsum_finset_sum (fun i hi => (resolventTerm_summable z hz i).mul_right (gradient p i))]
+  rw [← Summable.tsum_finsetSum (fun i hi => (resolventTerm_summable z hz i).mul_right (gradient p i))]
   unfold PFunctional
   apply tsum_congr
   intro n
@@ -38,7 +38,9 @@ theorem generatingDerivation_relation_zero (h : OZDI.Statement)
     PFunctional p z = 0 := by
   have he : nativeEval p = 0 := by
     apply Subtype.ext
-    simpa [nativeEval_coe] using hp
+    change (nativeEval p : ℂ) = 0
+    rw [nativeEval_coe]
+    exact hp
   rw [← generatingDerivation_eval_functional h z hz p, he, map_zero]
 
 end CX01OZDI
