@@ -17,7 +17,14 @@ theorem dual_weak_hb_of_annihilation (S : ℂ → ℂ)
     (h : FunctionalAnnihilation) : DualWeakHB S := by
   intro p hp
   have hz : ∀ z, PFunctional p z = 0 := h p hp
-  constructor <;> intro z _ <;> simp [reflect, hz, show star (S (star z)) = S z from hS z]
+  have hp1 : (fun z => S z * (1 + Complex.I * PFunctional p z)) = S := by
+    funext z
+    simp [hz]
+  have hp2 : (fun z => S z * (1 - Complex.I * PFunctional p z)) = S := by
+    funext z
+    simp [hz]
+  rw [hp1, hp2]
+  exact ⟨fun z _ => le_of_eq (congrArg norm (hS z)), fun z _ => le_of_eq (congrArg norm (hS z))⟩
 
 theorem dual_weak_hb_of_ozdi (S : ℂ → ℂ)
     (hS : ∀ z, reflect S z = S z)
