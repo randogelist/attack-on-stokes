@@ -114,7 +114,7 @@ theorem gradient_mem_vars (p : Poly) (i : Index)
   by_contra hn
   apply h
   unfold gradient
-  rw [MvPolynomial.pderiv_eq_zero_of_not_mem_vars hn, map_zero]
+  rw [MvPolynomial.pderiv_eq_zero_of_notMem_vars hn, map_zero]
 
 end CX01OZDI
 
@@ -182,7 +182,7 @@ theorem separation_small_tail (A M : ℝ) (hA : 0 < A) (hM : 0 ≤ M) :
   refine ⟨n, by change 1 ≤ Real.log x; linarith, ?_⟩
   change M * (1 / Real.log x + 1 / x) < A
   calc
-    _ ≤ M * (1 / Real.log x + 1 / Real.log x) :=
+    M * (1 / Real.log x + 1 / x) ≤ M * (1 / Real.log x + 1 / Real.log x) :=
       mul_le_mul_of_nonneg_left (add_le_add_left hi _) hM
     _ = (2*M) / Real.log x := by ring
     _ < A := (div_lt_iff₀ hl0).2 hmul
@@ -198,6 +198,7 @@ namespace CX01OZDI
 open scoped BigOperators
 
 -- R23: assemble the finite tail using the full vars set and erase the leader.
+set_option maxHeartbeats 2000000 in
 theorem separation_derived : SeparationBridge := by
   classical
   intro p h
@@ -212,7 +213,7 @@ theorem separation_derived : SeparationBridge := by
     (norm_pos_iff.mpr hca) hM
   let x : ℝ := (n : ℝ) + 1
   let t := Real.log x
-  have hx : 1 ≤ x := by dsimp [x]; positivity
+  have hx : 1 ≤ x := by dsimp [x]; linarith [Nat.cast_nonneg (α := ℝ) n]
   have hx0 : 0 < x := by linarith
   have ht : 1 ≤ t := hl
   have ht0 : 0 < t := by linarith
@@ -242,7 +243,7 @@ theorem separation_derived : SeparationBridge := by
         _ ≤ ‖gradient p j‖ * ((j.2.factorial : ℝ)/x) :=
           mul_le_mul_of_nonneg_left (separation_higher_index_bound x d j.2 a.2 hx hl hd) (norm_nonneg _)
         _ = (1/x) * mass j := by unfold mass; ring
-        _ ≤ ε * mass j := mul_le_mul_of_nonneg_right (by dsimp [ε]; positivity) (by unfold mass; positivity)
+        _ ≤ ε * mass j := mul_le_mul_of_nonneg_right (by dsimp [ε]; linarith [show 0 ≤ 1/t by positivity]) (by unfold mass; positivity)
     · have hnorm : ‖f j‖ = ‖gradient p j‖ * (t^j.2 / t^a.2) := by
         unfold f w
         rw [hk]
