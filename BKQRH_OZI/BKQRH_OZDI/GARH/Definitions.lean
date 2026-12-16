@@ -15,13 +15,15 @@ universe u v w
 
 /-- Local component: native all-place generalized Ramanujan together
 with the native BKQRH arithmetic hypothesis. -/
-def localDefect (A : AutomorphicGRCInterface.{u,v,w}) : ℝ :=
-  if CX_GRC A ∧ CX_BKQRH then 0 else 1
+noncomputable def localDefect (A : AutomorphicGRCInterface.{u,v,w}) : ℝ := by
+  classical
+  exact if CX_GRC A ∧ CX_BKQRH then 0 else 1
 
 /-- Global component: the existing finite Fourier energy criterion. -/
-def globalDefect (S : Finset Probe) (K N : ℕ) : ℝ :=
-  if energy S (fun P => mean (value P / (K : ℂ)) N) < 1
-  then 0 else 1
+noncomputable def globalDefect (S : Finset Probe) (K N : ℕ) : ℝ := by
+  classical
+  exact if energy S (fun P => mean (value P / (K : ℂ)) N) < 1
+    then 0 else 1
 
 /-- Unified nonnegative local-global defect. -/
 def unifiedDefect (A : AutomorphicGRCInterface.{u,v,w})
