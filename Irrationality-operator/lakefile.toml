@@ -246,3 +246,8 @@ globs = [
   "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Reduced_Target_Theorem",
   "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Unconditional_Target_Theorem",
 ]
+
+[[lean_lib]]
+name = "CxOzdOzdi"
+roots = ["CX_OZD_OZDI.main"]
+globs = ["CX_OZD_OZDI.main", "CX_OZD_OZDI.Spine.+"]
