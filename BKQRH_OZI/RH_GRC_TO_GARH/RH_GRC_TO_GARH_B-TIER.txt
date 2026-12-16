@@ -10,3 +10,8 @@ These analytical derivations are not formalized in R1.
 WX01: RH and GRC imply native RH_BKQR_AUTO (arithmetic admission).
 The explicit hBridge parameter is an unresolved obligation, not a third CX.
 No theorem claiming unconditional GARH or OZDI is introduced.
+
+R1 native FINISHED exit 0: run 49878798359 job 153708682155, source 96772b9a6575ee1757978d328c1ba67f7f8057b2. Six axiom reports: propext, Classical.choice, Quot.sound.
+R2 PREPARED: finite prime exclusion product identity; finite double sum multiplicativity; two-cutoff inclusion-exclusion; nested cutoff difference; multiples inversion receiver with inversion hypothesis; discrete escape receiver.
+Paper only: infinite multiple-sum Mobius inversion (absolute divisor-weighted summability), full valuation-box detection, Euler-factor deletion, prime-local response asymptotics and character phase density. These are not verified by R2 receiver compilation.
+WX01 unchanged: RH and GRC imply arithmetic admission; sufficient valuation-cutoff kernel preservation remains unproved. No third CX.
