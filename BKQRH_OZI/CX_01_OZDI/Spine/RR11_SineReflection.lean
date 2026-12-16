@@ -23,7 +23,19 @@ theorem rr_scaled_sinc_star (w : ℂ)
     (hsin : ∀ a : ℂ, star (Complex.sin a) = Complex.sin (star a)) :
     star (rrScaledSinc w) = rrScaledSinc (star w) := by
   unfold rrScaledSinc
-  simp only [star_div, hsin, star_mul, Complex.star_def, map_ofReal]
+  change (starRingEnd ℂ) (Complex.sin ((Real.pi : ℂ) * w) /
+    ((Real.pi : ℂ) * w)) = _
+  rw [map_div₀]
+  change star (Complex.sin ((Real.pi : ℂ) * w)) /
+    star ((Real.pi : ℂ) * w) = _
+  rw [hsin]
+  have hmul : star ((Real.pi : ℂ) * w) = (Real.pi : ℂ) * star w := by
+    change (starRingEnd ℂ) ((Real.pi : ℂ) * w) = _
+    rw [map_mul]
+    congr 1
+    change star (Real.pi : ℂ) = (Real.pi : ℂ)
+    simp
+  rw [hmul]
 
 theorem rr_sine_reflection
     (hsq : ∀ z : ℂ, Complex.sqrt z ^ 2 = z)
