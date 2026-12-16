@@ -1,7 +1,6 @@
-import Mathlib
 import BKQRH_OZI.RHRamanujan.OddZeta.main
 namespace OZDI
-open BKQ.RHRamanujan
+open BKQ BKQ.RHRamanujan
 noncomputable def jet (i : ℕ × ℕ) : ℂ :=
   iteratedDeriv i.2 riemannZeta (2 * (i.1 : ℂ) + 3)
 def Statement : Prop := AlgebraicIndependent ℚ jet

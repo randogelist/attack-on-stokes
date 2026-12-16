@@ -69,3 +69,4 @@ globs = [
 [[lean_lib]]
 name = "OZDI"
 roots = ["OZDI.main"]
+globs = ["OZDI.main", "OZDI.Spine.Receiver"]

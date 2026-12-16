@@ -1,6 +1,6 @@
 import OZDI.Spine.Receiver
 namespace OZDI
-open BKQ.RHRamanujan
+open BKQ BKQ.RHRamanujan
 theorem BKQRH_CX_TO_OZDI (D : CanonicalBKQROddData)
     (h : CX_BKQRH) (U : ZeroFamily) (hu : URH U)
     (hc : CX_ZERO_COVER U) : Statement :=
