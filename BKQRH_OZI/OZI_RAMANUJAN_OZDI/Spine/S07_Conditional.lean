@@ -30,7 +30,7 @@ theorem relationFree_of_energy (A : AutomorphicGRCInterface.{u,v,w})
   intro P hp hz
   obtain ⟨ε, hε, hb⟩ := hSep hOZI hGR P hp
   have hle : ε ≤ (0 : ℝ) :=
-    le_of_tendsto (hCollapse P ⟨hp, hz⟩) hb
+    ge_of_tendsto (hCollapse P ⟨hp, hz⟩) hb
   exact (not_le_of_gt hε) hle
 
 theorem conditional_energy_OZDI (A : AutomorphicGRCInterface.{u,v,w})
