@@ -23,8 +23,7 @@ theorem rr_scaled_sinc_star (w : ℂ)
     (hsin : ∀ a : ℂ, star (Complex.sin a) = Complex.sin (star a)) :
     star (rrScaledSinc w) = rrScaledSinc (star w) := by
   unfold rrScaledSinc
-  rw [star_div, hsin]
-  simp [star_mul]
+  simp only [star_div, hsin, star_mul, Complex.star_def, map_ofReal]
 
 theorem rr_sine_reflection
     (hsq : ∀ z : ℂ, Complex.sqrt z ^ 2 = z)
