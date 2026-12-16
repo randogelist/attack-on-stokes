@@ -17,3 +17,5 @@ Paper only: infinite multiple-sum Mobius inversion (absolute divisor-weighted su
 WX01 unchanged: RH and GRC imply arithmetic admission; sufficient valuation-cutoff kernel preservation remains unproved. No third CX.
 
 R2 FINISHED exit 1, run 49882876602 job 153723091914: dependent rewrite at exclusion_indicator and induction context at discrete_escape. R3 repairs both proof bodies without changing statements; verification pending. WX01 unchanged.
+
+R4 PREPARED: native OZDI.jet polynomial support derivative layers, finite support bound, monotonicity, all-layer equivalence, layer zero receiver. Layer is defined by bounded vars of both polynomials in evaluation injectivity; no motivic theorem or RH/GRC specialization is claimed. R3 result not observed. WX01 unchanged.
