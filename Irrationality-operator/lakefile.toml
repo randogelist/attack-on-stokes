@@ -238,6 +238,7 @@ globs = [
   "PARTIAL_SCHANUEL.ActualDomainField",
   "PARTIAL_SCHANUEL.ConstantFieldPrelude",
   "PARTIAL_SCHANUEL.AxOneDerivationInterface",
+  "PARTIAL_SCHANUEL.FiniteGeneratorBasis",
   "PARTIAL_SCHANUEL.ZeroSetBridge",
   "PARTIAL_SCHANUEL.Core_uncompiled",
   "PARTIAL_SCHANUEL.AxBridge_uncompiled",
