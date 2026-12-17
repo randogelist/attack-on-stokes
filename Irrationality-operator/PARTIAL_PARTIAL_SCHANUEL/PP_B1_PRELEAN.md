@@ -464,3 +464,28 @@ The coefficient cast and natDegree orientation, polynomial derivative import, po
 Preflight confirmed the exact module remains registered in Lake and the induction theorem is present. The initial workflow lookup returned no run; execution is UNKNOWN. No polling/retry was performed.
 
 R6 source was submitted for the next compiler diagnostics, but it should not be described as fixed/passing: the product-rule algebra, iteration reductions, coordinatewise iterate inference, and strong-induction pattern still need validation/correction.
+## 44. R6 diagnostics and safe reduction
+
+R6 (`ppsch-expalg-53e3a85-e01-r6`) failed native compilation with exit code 1. Confirmed errors:
+
+- `expFrequencyStep_natDegree`: the constant-polynomial branch did not simplify the natDegree of a nonzero scalar multiple; the positive-degree branch used the left-addition theorem with the wrong summand orientation.
+- `hasDerivAt_expFrequency`: the product-rule result was not normalized to the proposed expression; the `ring`/`simp` sequence left an unsolved goal.
+- `iterate_expEliminationOperator_expPolynomial` and `iterate_top_frequency`: successor-iterate reductions remained unsolved.
+- `expPolynomial_support_reduction` and `expPolynomial_relation_erases_max`: the local coordinatewise iterate function was inferred as a polynomial endomorphism instead of a function-family endomorphism, and max/erase argument order mismatches remained.
+- `polynomial_ne_zero_has_nonzero_eval`: the referenced polynomial root theorem name was unavailable in the pinned API.
+- strong induction: the alternative binder pattern did not match Lean's generated hygienic constructor name.
+
+Rather than continue layering speculative patches over an extensively failing file, the source was safely reduced to the independent derivative core: coefficient transformation, top-frequency identity, polynomial-exponential derivative, and the one-frequency `(d/dw-m)` identity. The unverified finite-support induction and root-existence helpers were removed from the submitted module. `ExpPolynomialIndependence` remains an explicit Prop target, not a proved theorem.
+
+## 45. R7 reduced-core submission
+
+- Request: `ppsch-expalg-bb09436-e01-r7`.
+- Source commit: `bb0943609c8c27e406ebe503064e4b82b7fc7cec`.
+- Request publication commit: `9be5fb669596c356ffc55ca2dcbeff82c13191d8`.
+- Package: `Irrationality-operator`.
+- Target: `+PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialAlgebra:leanArts`.
+- Worker: `leaner-e-01`.
+
+Preflight confirmed the exact module remains registered in Lake and the submitted source contains no `sorry`, `admit`, or global `axiom`. Initial workflow lookup returned no associated run; execution is UNKNOWN.
+
+R7 only checks the reduced derivative core. It does not check or prove finite-support induction, exponential-polynomial independence, or PP-B1. Those remain open and must be rebuilt incrementally after the derivative core compiles.
