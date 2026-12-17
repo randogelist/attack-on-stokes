@@ -29,13 +29,13 @@ theorem deriv_expFrequency_base (j : ℕ) (p : Polynomial ℂ) (w : ℂ) :
 
 /-- The operator d/dw-m acts on one frequency term by expFrequencyStep. -/
 theorem deriv_expFrequency (j m : ℕ) (p : Polynomial ℂ) (w : ℂ) :
-    deriv (fun z : ℂ => Complex.exp ((j : ℂ) * z) * p.eval z) w
+    deriv (fun z : ℂ => p.eval z * Complex.exp ((j : ℂ) * z)) w
       - (m : ℂ) * (p.eval w * Complex.exp ((j : ℂ) * w))
-      = Complex.exp ((j : ℂ) * w) * (expFrequencyStep j m p).eval w := by
-  have h := (hasDerivAt_expFrequency j p w).deriv
-  rw [h]
+      = (expFrequencyStep j m p).eval w * Complex.exp ((j : ℂ) * w) := by
+  rw [deriv_expFrequency_base]
   simp [expFrequencyStep, Polynomial.eval_add, Polynomial.eval_mul,
     Polynomial.eval_C, mul_add, mul_comm, mul_left_comm, mul_assoc]
+  ring
 
 /-- Finite-support exponential-polynomial independence, retained as an
 explicit theorem target. It is not asserted as proved in this module. -/
