@@ -60,6 +60,7 @@ theorem axGeneratedObservation_finite_basis
       T.Finite ∧
       AlgebraicIndependent ℂ (fun t : T => (t : axGeneratedField x y)) ∧
       (m + 1 : Cardinal) ≤ Cardinal.mk T := by
+  classical
   let obs := axGeneratedObservation x y
   let S : Finset (axGeneratedField x y) := Finset.univ.image obs
   have hrange : (S : Set (axGeneratedField x y)) = Set.range obs := by
