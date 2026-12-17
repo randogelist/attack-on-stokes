@@ -243,6 +243,8 @@ globs = [
   "PARTIAL_SCHANUEL.ConcreteAxApplication",
   "PARTIAL_SCHANUEL.ActualAxInstantiation",
   "PARTIAL_SCHANUEL.ModConstantIndependence",
+  "PARTIAL_SCHANUEL.BranchValueIndependence",
+  "PARTIAL_SCHANUEL.ActualAxFromFDSP2",
   "PARTIAL_SCHANUEL.GermTransferPrelude",
   "PARTIAL_SCHANUEL.PolynomialGermCompatibility",
   "PARTIAL_SCHANUEL.ZeroSetBridge",
