@@ -1,5 +1,6 @@
 import PARTIAL_SCHANUEL.FiniteGeneratorBasis
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 
 noncomputable section
 
@@ -70,11 +71,15 @@ theorem axGeneratedObservation_finite_basis
       IntermediateField.adjoin ℂ (S : Set (axGeneratedField x y)) = ⊤ := by
     rw [hrange]
     exact axGeneratedObservation_adjoin_eq_top x y
-  have hgen : Algebra.IsAlgebraic
+  have hgenI : Algebra.IsAlgebraic
       (IntermediateField.adjoin ℂ (S : Set (axGeneratedField x y)))
       (axGeneratedField x y) := by
     rw [hgen_eq]
     infer_instance
+  have hgen : Algebra.IsAlgebraic
+      (Algebra.adjoin ℂ (S : Set (axGeneratedField x y)))
+      (axGeneratedField x y) :=
+    IntermediateField.isAlgebraic_adjoin_iff_top.mp hgenI
   exact finite_generator_basis_card_ge S hgen m htr
 
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
