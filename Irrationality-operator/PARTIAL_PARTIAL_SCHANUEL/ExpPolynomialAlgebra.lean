@@ -19,9 +19,9 @@ def expFrequencyStep (j m : ℕ) (p : Polynomial ℂ) : Polynomial ℂ :=
 /-- Polynomial-exponential term derivative. -/
 theorem hasDerivAt_expFrequency (j : ℕ) (p : Polynomial ℂ) (w : ℂ) :
     HasDerivAt
-      (fun z : ℂ => p.eval z * Complex.exp ((j : ℂ) * z))
-      ((p.derivative.eval w + (j : ℂ) * p.eval w) *
-        Complex.exp ((j : ℂ) * w)) w := by
+      (fun z : ℂ => Complex.exp ((j : ℂ) * z) * p.eval z)
+      (Complex.exp ((j : ℂ) * w) *
+        (p.derivative.eval w + (j : ℂ) * p.eval w)) w := by
   have hp : HasDerivAt (fun z : ℂ => p.eval z) (p.derivative.eval w) w :=
     p.hasDerivAt w
   have he : HasDerivAt (fun z : ℂ => Complex.exp ((j : ℂ) * z))
@@ -29,18 +29,17 @@ theorem hasDerivAt_expFrequency (j : ℕ) (p : Polynomial ℂ) (w : ℂ) :
     simpa [Function.comp_def] using
       (Complex.hasDerivAt_exp ((j : ℂ) * w)).comp w
         (hasDerivAt_const_mul (j : ℂ))
-  simpa only [Pi.mul_apply, mul_assoc, mul_comm, mul_left_comm] using hp.mul he
+  simpa only [Pi.mul_apply, mul_assoc, mul_comm, mul_left_comm, mul_add] using hp.mul he
 
 /-- The operator d/dw-m acts on one frequency term by expFrequencyStep. -/
 theorem deriv_expFrequency (j m : ℕ) (p : Polynomial ℂ) (w : ℂ) :
-    deriv (fun z : ℂ => p.eval z * Complex.exp ((j : ℂ) * z)) w
+    deriv (fun z : ℂ => Complex.exp ((j : ℂ) * z) * p.eval z) w
       - (m : ℂ) * (p.eval w * Complex.exp ((j : ℂ) * w))
-      = (expFrequencyStep j m p).eval w * Complex.exp ((j : ℂ) * w) := by
+      = Complex.exp ((j : ℂ) * w) * (expFrequencyStep j m p).eval w := by
   have h := (hasDerivAt_expFrequency j p w).deriv
   rw [h]
   simp [expFrequencyStep, Polynomial.eval_add, Polynomial.eval_mul,
-    Polynomial.eval_C]
-  ring
+    Polynomial.eval_C, mul_add, mul_comm, mul_left_comm, mul_assoc]
 
 /-- Finite-support exponential-polynomial independence, retained as an
 explicit theorem target. It is not asserted as proved in this module. -/
