@@ -10,14 +10,14 @@ theorem exists_finite_transcendence_basis_subset
     {K : Type*} [Field K] [Algebra ℂ K] [FaithfulSMul ℂ K]
     (S : Finset K)
     (hgen : Algebra.IsAlgebraic
-      (IntermediateField.adjoin ℂ (S : Set K)) K) :
+      (Algebra.adjoin ℂ (S : Set K)) K) :
     ∃ T : Set K,
       T ⊆ (S : Set K) ∧
       T.Finite ∧
       AlgebraicIndependent ℂ (fun t : T => (t : K)) ∧
       Cardinal.mk T = Algebra.trdeg ℂ K := by
   letI : Algebra.IsAlgebraic
-      (IntermediateField.adjoin ℂ (S : Set K)) K := hgen
+      (Algebra.adjoin ℂ (S : Set K)) K := hgen
   have hEmpty : AlgebraicIndepOn ℂ id (∅ : Set K) := by
     simpa [AlgebraicIndepOn] using
       (algebraicIndependent_empty_iff (R := ℂ) (A := K)).mpr
@@ -33,7 +33,7 @@ in the finite observation basis extracted above. -/
 theorem finite_generator_basis_card_ge
     {K : Type*} [Field K] [Algebra ℂ K] [FaithfulSMul ℂ K]
     (S : Finset K) (hgen : Algebra.IsAlgebraic
-      (IntermediateField.adjoin ℂ (S : Set K)) K)
+      (Algebra.adjoin ℂ (S : Set K)) K)
     (n : ℕ)
     (htr : (n + 1 : Cardinal) ≤ Algebra.trdeg ℂ K) :
     ∃ T : Set K,
