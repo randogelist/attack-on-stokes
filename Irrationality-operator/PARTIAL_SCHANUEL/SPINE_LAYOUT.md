@@ -1,149 +1,90 @@
-# PARTIAL_SCHANUEL — rearranged dependency spine
+# SCHANUEL-oriented rearranged spine
 
 Branch: main  
-Target: PARTIAL_SCHANUEL  
+Research goal: universal SCHANUEL  
+Active implementation target: PARTIAL_SCHANUEL  
 Mode: source architecture / PRELEAN  
-Parent input: FDSP2_HYPERTRANSCENDENCE_GERMS  
-Evidence status: no promotion; no new native submission
+Evidence status: no promotion
 
-## 1. Frozen endpoint
+## Goal boundary
 
-Fix admissible FDSP₂ data with b >= 2, rho > 0 and lambda > 0. For the branch family f_k on the common connected half-plane D_rho, and a specialization point s₀ in D_rho, put z_k=f_k(s₀).
+The research direction is classical universal Schanuel:
 
-The frozen target remains the conjunction:
+  for every finite Q-linearly independent tuple z₁,…,zₙ in C,
+  trdeg_Q Q(z₁,…,zₙ, exp(z₁),…,exp(zₙ)) >= n.
 
-1. (z_k) is Q-linearly independent;
-2. for every nonempty finite I subset N,
-   trdeg_Q Q(z_k, exp(z_k) : k in I) >= |I|+1;
-3. trdeg_Q Q(z_k, exp(z_k) : k in N) = aleph_0.
+The existing PARTIAL_SCHANUEL target remains a restricted FDSP₂-family theorem. This file rearranges its dependencies as a subordinate route toward the universal goal; it does not rename the restricted endpoint or claim that it implies universal Schanuel.
 
-This is a restricted FDSP₂-generated endpoint, not the universal Schanuel conjecture.
+The canonical goal-oriented hierarchy, including the universalization gap, is [SCHANUEL_GOAL_SPINE.md](SCHANUEL_GOAL_SPINE.md). The target-separation audit remains in [SCHANUEL_HIERARCHY.md](SCHANUEL_HIERARCHY.md).
 
-## 2. Revised architecture: two lanes, one root
+## Lane V — Ax-free value-family independence
 
-The former linear spine incorrectly made the differential-Ax route look like a prerequisite for the entire endpoint. It is not. Split the proof into an Ax-free value lane and an optional/parallel mixed-observation lane.
+FDSP₂ `family_independent`
+→ `branchGerms_independent`
+→ common-domain analyticity and rightHalf/codiscrete germ transfer
+→ nonzero rational polynomial tests
+→ discrete/countable zero sets
+→ one countable exceptional set E_V
+→ numerical algebraic independence of all z_k over Q outside E_V.
 
-### Lane V — Ax-free universal value independence
+This proves value-family independence for generic points of the designated FDSP₂ analytic family. It does not prove joint independence of z_k and exp(z_k), and does not cover arbitrary complex tuples.
 
-`Core_uncompiled.branchGerms_independent` already supplies algebraic independence over C of the full analytic-germ sequence (f_k)_k. Use this directly.
+## Lane C — exact infinite transcendence degree
 
-V1. Common-domain analyticity:
-- identify the connected open domain D_rho;
-- prove every f_k is analytic on D_rho;
-- retain the exact rightHalf-germ to D_rho identity transfer.
+Lane V
+→ countably infinite algebraically independent value family in
+  L = IntermediateField.adjoin Q (Set.range (z_k, exp(z_k)))
+→ aleph0 lower bound for trdeg_Q L.
 
-V2. Nonzero polynomial tests:
-- index all finite supports I subset N and all nonzero rational multivariate polynomials P in variables indexed by I;
-- define g_{I,P}(s)=P((f_k(s))_{k in I});
-- germ algebraic independence over C implies g_{I,P} is not identically zero on D_rho.
+Countable generation of L
+→ aleph0 upper bound.
 
-V3. Countable zero sets:
-- prove each zero set {s in D_rho | g_{I,P}(s)=0} is countable using isolated zeros/discreteness and second countability of C.
+Together:
+  trdeg_Q L = aleph0.
 
-V4. One common exceptional set:
-- the index family (I,P) is countable;
-- take E_V as the union of all these zero sets;
-- prove E_V is countable and contained in D_rho.
+This capstone is independent of Ax and Lane M.
 
-V5. Numerical conclusion:
-- for every s₀ in D_rho  E_V, no nonzero rational polynomial in any finite set of z_k vanishes;
-- therefore (z_k)_k is algebraically independent over Q;
-- rational linear independence follows as a special case.
+## Lane M — restricted finite mixed Schanuel bound
 
-This lane proves endpoint item 1 and supplies the strong lower bound needed for item 3. It does not use Ax, PS09, PS10, PS11, or the meromorphic differential field.
+FDSP₂ value independence modulo constants
+→ actual meromorphic differential field and constant field C
+→ exponential differential identity
+→ exact authenticated one-derivation Ax theorem
+→ finite |I|+1 functional mixed rank
+→ finite independent mixed subfamily
+→ countable simultaneous numerical specialization.
 
-### Lane M — finite mixed value/exponential rank
+This lane supplies only the restricted FDSP₂ finite mixed-rank clause. It is not the universal Schanuel theorem. Keep the explicit Ax theorem dependency and all actual-field hypotheses visible.
 
-This lane retains the one-derivation Ax construction.
+## Lane PP — optional stronger restricted endpoint
 
-M1. Actual meromorphic differential field on D_rho; descended derivation and exponential compatibility (PS04/PS05/PS09).
-M2. Constant field C and branch-value independence modulo constants (PS10 plus PS01/germ transfer).
-M3. Authenticated one-derivation Ax theorem and finite observation extraction (PS11).
-M4. Convert the selected |I|+1 mixed germs into analytic polynomial tests and specialize them outside a countable exceptional set.
+Prove joint functional algebraic independence of both branch values and their exponentials, then transfer and specialize all paired rational polynomial tests. The existing FDSP₂ anchor proves only value-family independence; PP-B1 remains the critical open theorem. Full paired independence implies the restricted PARTIAL_SCHANUEL result, but not universal Schanuel.
 
-Output: for each nonempty finite I, at least |I|+1 algebraically independent members selected from {z_k, exp(z_k) : k in I}; hence endpoint item 2.
+## Lane U — universalization (critical open bridge)
 
-Lane M is independent of the proof of Lane V. It must not be made a prerequisite for V or for the infinite lower bound in item 3.
+For an arbitrary Q-linearly independent tuple a₁,…,aₙ∈C, prove the lower bound for exactly a_i and exp(a_i).
 
-### Lane C — exact countable transcendence degree
+Potential route U1: exact realization of every tuple as an admissible FDSP₂ specialization, with proof that the prescribed point is covered by the exceptional-set theorem.
 
-C1. Define L=IntermediateField.adjoin Q (Set.range obs), where obs : Nat ⊕ Nat -> C enumerates z_k and exp(z_k).
-C2. Upper bound: the generating set is countable, so trdeg_Q L <= aleph_0 via the pinned countable-generation/algebraicity theorem.
-C3. Lower bound: Lane V gives algebraic independence of the sequence (z_k)_k. Lift it through the inclusion of the value observations into L, obtaining aleph_0 <= trdeg_Q L.
-C4. Conclude trdeg_Q L=aleph_0.
+Potential route U2: a direct universal argument independent of exact FDSP₂ realization.
 
-Lane C uses Lane V and countable generation only. It does not depend on Ax or Lane M.
+The current generic specialization theorem only works outside a countable exceptional set. It does not imply that an arbitrary prescribed realization point lies outside that set. No such avoidance theorem is known in the current source. This is not a technical detail: it is the quantifier gap between a generic family theorem and universal Schanuel.
 
-## 3. Root assembly
+## Root assembly
 
-The frozen endpoint is assembled as follows:
+- Restricted family result: Lane V + Lane M.
+- Restricted infinite-field result: Lane V + Lane C.
+- Stronger restricted paired result: Lane PP, if PP-B1 is proved.
+- Universal SCHANUEL: requires Lane U in addition to any useful restricted lanes.
 
-- Item 1: Lane V.
-- Item 2: Lane M.
-- Item 3: Lane V + Lane C.
+## Work order
 
-Thus the complete conjunction still requires Lane M for its finite mixed-rank clause, but the infinite transcendence-degree capstone is independently provable without Ax. Do not block or delay Lane V/C while Lane M remains open.
+1. Complete V1–V5 and C1–C4 in the revised PS-B2.2 / PS-B3 files.
+2. Keep Lane M and its Ax dependency separate.
+3. Audit PP-B1 independently; do not infer exponential independence from value independence.
+4. Make U the explicit top-level research question. Test exact tuple realization and the prescribed-point exceptional-set obstruction before proposing any formal bridge.
+5. No universal endpoint assembly until U is proved.
 
-## 4. Active dependency graph
+## Evidence
 
-```text
-FDSP2 family_independent
-        |
-        v
-branchGerms_independent
-        |
-        v
-common-domain analytic transfer
-        |
-        v
-all finite nonzero Q-polynomial tests
-        |
-        v
-discrete/countable zero sets
-        |
-        v
-single countable E_V
-        |
-        +--------------------------+
-        |                          |
-        v                          v
-AlgInd_Q {z_k : k in N}      rational linear independence
-        |
-        v
-aleph0 lower bound for trdeg_Q L
-        |
-countable generation of L
-        |
-        v
-trdeg_Q L = aleph0
-
-
-PS09 + PS10 + authenticated Ax
-        |
-        v
-finite mixed |I|+1 selection
-        |
-        v
-mixed analytic polynomial tests
-        |
-        v
-finite mixed numerical rank (item 2)
-```
-
-## 5. Work order
-
-1. Implement and statically audit V1–V4 in the existing PS-B2.1/PS-B2.2 modules.
-2. Implement V5 and the Lane C lower/upper bounds in PS-B3.
-3. Keep the existing Ax work isolated under PS09–PS11; finish it only for item 2.
-4. Integrate both lanes at the root after their individual interfaces are checked.
-5. Native worker compilation is a separate authorized step; this rearrangement itself is not a compilation assignment.
-
-## 6. Evidence boundary
-
-- `branchGerms_independent`: source declaration present in Core_uncompiled; its historical native evidence must be tied to the exact source revision before relying on it as current evidence.
-- Countable specialization lane: PRELEAN derivation/source work; not native-verified by this rearrangement.
-- Ax lane: conditional interface and PRELEAN work only; Ax theorem is not authenticated or discharged.
-- Lane C: mathematical reduction identified; Lean implementation and native verification outstanding.
-- No bridge closure signal, conditional-formal-closure signal, final certification, or A-Tier promotion is issued here.
-
-Historical PS01–PS14 records and immutable worker requests remain unchanged. This document supersedes the earlier linear dependency presentation, not their historical evidence records.
+This is an architectural rearrangement only. No Lean compilation, worker submission, bridge closure, conditional-formal-closure, final certification, or A-Tier promotion is claimed.
