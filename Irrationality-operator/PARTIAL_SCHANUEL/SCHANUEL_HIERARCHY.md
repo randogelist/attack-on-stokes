@@ -119,3 +119,11 @@ No global axioms, sorry, or admit may be introduced to conceal PP-B1. A conditio
 4. Isolate PP-B1 as the sole new mathematical dependency.
 5. Reuse the countable-zero machinery only after PP-B1 is proved.
 6. Mark PRELEAN ADMISSIBLE only when the paired germ-independence derivation and exact pinned APIs are complete.
+
+## 8. Universal-goal orientation (2026-12-18)
+
+The research root is now explicitly oriented toward S1, the universal classical Schanuel conjecture. The restricted endpoints S2 (PARTIAL_SCHANUEL) and S3 (PARTIAL_PARTIAL_SCHANUEL) remain subordinate programs and retain their original definitions.
+
+The new [SCHANUEL_GOAL_SPINE.md](SCHANUEL_GOAL_SPINE.md) records the universalization bridge U. The current generic FDSP₂ specialization theorem only applies outside a countable exceptional set for a designated analytic family; it does not establish the lower bound for an arbitrary prescribed tuple. Exact realization with prescribed-point coverage or an independent universal argument is required.
+
+This is a change in research orientation and dependency presentation, not an evidence promotion or a claim that the universal conjecture follows from either restricted endpoint.
