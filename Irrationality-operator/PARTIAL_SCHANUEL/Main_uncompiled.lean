@@ -15,27 +15,28 @@ namespace NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 /-- The finite numerical PARTIAL_SCHANUEL conclusion, together with
 simultaneous rational linear independence of the branch values. -/
 def PartialSchanuelConclusion
-    (b : ℕ) (c : FrontdoorCode b (0 : ℝ))
+    (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma)
     (rho lambda : ℝ) (hlambda : 0 < lambda)
     (s₀ : ℂ) : Prop :=
   (∀ I : Finset ℕ,
-    FinitePartialSchanuelBound b c rho lambda hlambda s₀ I) ∧
+    FinitePartialSchanuelBound b sigma c rho lambda hlambda s₀ I) ∧
   (∀ I : Finset ℕ,
     LinearIndependent ℚ
-      (fun k : I => branchFunction b c rho lambda hlambda k.1 s₀))
+      (fun k : I => branchFunction b sigma c rho lambda hlambda k.1 s₀))
 
 /-- Prepared conditional theorem. The two providers are explicit proof
 arguments and must be discharged before any unconditional endpoint claim. -/
 theorem PARTIAL_SCHANUEL
-    (b : ℕ) (c : FrontdoorCode b (0 : ℝ)) (hb : 2 ≤ b)
+    (b : ℕ) (c : FrontdoorCode b sigma) (hb : 2 ≤ b)
     (rho lambda : ℝ) (hrho : 0 < rho) (hlambda : 0 < lambda)
-    (hAx : AxFiniteObservationProvider b c hb rho lambda hrho hlambda)
-    (hSpec : NumericalSpecializationProvider b c rho lambda hrho hlambda) :
-    ∃ E : Set ℂ, E.Countable ∧
-      ∀ s₀ : ℂ, s₀ ∉ E →
+    (hAx : AxFiniteObservationProvider b sigma c hb rho lambda hrho hlambda)
+    (hSpec : NumericalSpecializationProvider b sigma c rho lambda hrho hlambda) :
+    ∃ E : Set ℂ, E.Countable ∧ E ⊆ branchDomain rho ∧
+      ∀ s₀ : ℂ, s₀ ∈ branchDomain rho → s₀ ∉ E →
         PartialSchanuelConclusion b c rho lambda hlambda s₀ := by
-  refine ⟨hSpec.exceptional, hSpec.exceptional_countable, ?_⟩
-  intro s₀ hs
+  refine ⟨hSpec.exceptional, hSpec.exceptional_countable,
+    hSpec.exceptional_subset_domain, ?_⟩
+  intro s₀ hdomain hs
   constructor
   · intro I
     obtain ⟨J, hJsub, hJcard, hJind⟩ := hAx.finite_bound I
