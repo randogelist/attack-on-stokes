@@ -90,8 +90,7 @@ noncomputable instance instDivInvMonoid :
 theorem nontrivial (h : (codiscreteWithin U).NeBot) :
     Nontrivial (functionRing 𝕜 𝕜' U) :=
   ⟨0, 1, fun hcon => zero_ne_one
-    (α := Germ (codiscreteWithin U) 𝕜')
-      (Germ.const_inj.1 (congrArg Subtype.val hcon))⟩
+    (α := 𝕜') (Germ.const_inj.1 (congrArg Subtype.val hcon))⟩
 
 instance [h₁U : Fact (IsConnected U)] [h₂U : Fact U.Nontrivial] :
     Nontrivial (functionRing 𝕜 𝕜' U) :=
