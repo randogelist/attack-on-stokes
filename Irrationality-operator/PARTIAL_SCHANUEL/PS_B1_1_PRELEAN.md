@@ -140,3 +140,33 @@ Prefer the codiscrete meromorphic germ construction if its local field proof is 
 Do not mark PS-B1.1 closed merely because the data type is a field: the derivation, its well-definedness, C-linearity, and Leibniz law are all part of this bridge.
 
 Current state remains PRELEAN. No Lean source or CI request has been submitted, and no `!=!` signal is issued.
+## 11. Exact pinned zero-set lemma located
+
+At the pinned Mathlib 4.33 revision, `Mathlib.Analysis.Meromorphic.IsolatedZeros` contains:
+
+  MeromorphicOn.codiscreteWithin_setOfPred_ne_zero
+
+with hypotheses:
+
+  h₁f : MeromorphicOn f U
+  h₂f : ∀ u ∈ U, meromorphicOrderAt f u ≠ ⊤
+
+and conclusion:
+
+  ∀ᶠ x in codiscreteWithin U, f x ≠ 0.
+
+This is the exact nonvanishing-on-a-codiscrete-set lemma needed for the field inverse proof. The remaining step is to derive `h₂f` from nonzero function-ring germ using the meromorphic identity principle on the preconnected domain. Thus the local field proof is now reduced to a specific identity-principle lemma, not a generic isolated-zero argument.
+
+The same pinned file also confirms `MeromorphicOn.deriv_eventuallyEq_codiscreteWithin`, so the derivative descends to the codiscrete germ quotient without a fraction-rule representative-independence proof.
+
+## 12. Revised bridge decomposition
+
+- PS-B1.1a: prove D_rho is open, convex/preconnected, and nontrivial.
+- PS-B1.1b: construct the meromorphic-function subalgebra and its map into `Germ (codiscreteWithin D_rho) ℂ`.
+- PS-B1.1c: show a nonzero germ has no point of local identically-zero order; use the meromorphic identity principle.
+- PS-B1.1d: use `codiscreteWithin_setOfPred_ne_zero` to prove the representative is nonzero codiscretely, then prove the image subalgebra is a field.
+- PS-B1.1e: descend derivative using `deriv_eventuallyEq_codiscreteWithin`.
+- PS-B1.1f: prove C-linearity and Leibniz on the quotient and package as `Derivation ℂ Kρ Kρ`.
+- PS-B1.1g: embed each FDSP₂ branch function and exponential in Kρ and verify the exponential differential equation.
+
+Prelean remains in progress. No source has been submitted to CI. No bridge closure signal.
