@@ -2,6 +2,7 @@ import PARTIAL_SCHANUEL.ConcreteAxApplication
 import PARTIAL_SCHANUEL.ActualDomainField
 import PARTIAL_SCHANUEL.ConstantFieldPrelude
 import PARTIAL_SCHANUEL.BranchHolomorphy
+import PARTIAL_SCHANUEL.ModConstantIndependence
 
 noncomputable section
 
@@ -114,6 +115,38 @@ theorem actual_branch_ax_finite_observations
       AlgebraicIndependent ℂ
         (fun j : J.attach => if j.1.2 then y j.1.1 else x j.1.1)
       from ⟨J, hJcard, hJambient'⟩)
+
+/-- Actual-domain Ax application with the mod-constant hypothesis reduced
+to algebraic independence of the finite branch-value family. -/
+theorem actual_branch_ax_finite_observations_of_value_independence
+    (hAx : AxOneDerivationTheorem)
+    (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma) (hb : 2 ≤ b)
+    (rho lambda : ℝ) (hlambda : 0 < lambda)
+    (n : ℕ) (hn : 0 < n) (κ : Fin n → ℕ)
+    (hAIx : AlgebraicIndependent ℂ
+      (fun i => branchValueElement b sigma c hb rho lambda hlambda (κ i)
+        ⟨branchDomain_connected rho⟩ (branchDomain_codiscrete_neBot rho))) :
+    ∃ J : Finset (Fin n × Bool),
+      J.card = n + 1 ∧
+      AlgebraicIndependent ℂ
+        (fun j : J.attach =>
+          (if j.1.2 then
+            branchExponentialElement b sigma c hb rho lambda hlambda (κ j.1.1)
+              ⟨branchDomain_connected rho⟩ (branchDomain_codiscrete_neBot rho)
+           else
+            branchValueElement b sigma c hb rho lambda hlambda (κ j.1.1)
+              ⟨branchDomain_connected rho⟩ (branchDomain_codiscrete_neBot rho))) := by
+  let hconn : Fact (IsConnected (branchDomain rho)) := ⟨branchDomain_connected rho⟩
+  let hne : (codiscreteWithin (branchDomain rho)).NeBot :=
+    branchDomain_codiscrete_neBot rho
+  letI := hconn
+  letI := hne
+  let K := branchMeromorphicField rho
+  let x : Fin n → K := fun i =>
+    branchValueElement b sigma c hb rho lambda hlambda (κ i) hconn hne
+  have hmod := algebraicIndependent_qLinearIndependent_mod_constants x hAIx
+  exact actual_branch_ax_finite_observations hAx b sigma c hb rho lambda hlambda
+    n hn κ (by simpa [K, x, branchValueElement, hconn, hne] using hmod)
 
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 
