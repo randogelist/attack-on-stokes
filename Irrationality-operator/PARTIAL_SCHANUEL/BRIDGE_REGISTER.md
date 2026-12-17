@@ -270,3 +270,22 @@ For an analytic polynomial test g on connected Dρ:
 - Therefore the two relation tests agree for analytic functions on Dρ. The rightHalf filter-to-open-tail equivalence still needs its short pinned-filter Lean lemma, and the polynomial tests must be shown analytic on Dρ using PS12.
 
 PS11 remains PRELEAN IN PROGRESS: the finite basis theorem is implemented but not natively checked; label lifting and the rightHalf tail adapter are not yet implemented. No submission and no `!=!` signal.
+## PS10 corrected native admission
+
+The PS10 R2 failure (#1674) was isolated to the imported `DomainGeometry.lean` dependency; `ConstantFieldPrelude.lean` was not reached. The reported errors in the real-part distinctness normalization and codiscrete-filter nontriviality proof have been corrected in the source. A fresh immutable request is now submitted:
+
+- Request: `partial-schanuel-ps10-prelude-939531c-e01-r3`
+- Worker: `leaner-e-01`
+- Source: `939531c3af0118520c1dd259d4e226d699bf829e`
+- Target: `+PARTIAL_SCHANUEL.ConstantFieldPrelude:leanArts`
+- Execution: UNKNOWN.
+
+## PS11 additional PRELEAN progress
+
+- `FiniteGeneratorBasis.lean`: generic maximal-independent-subset extraction from a finite generating set, with cardinality identified by `IsTranscendenceBasis.cardinalMk_eq_trdeg`.
+- `lift_finite_independent_values_to_labels`: candidate generic adapter lifting a finite independent set of values back to distinct labels in a finite observation family. Static source is present; native elaboration remains unverified.
+- `GermTransferPrelude.lean`: proves `rightHalf` eventuality is an actual full right tail, proves `branchDomain_eventually_rightHalf`, and proves the analytic zero-equivalence between rightHalf and codiscrete germs on a connected domain by the pinned analytic identity principle.
+
+These are substantial substeps, but PS11 remains PRELEAN IN PROGRESS because the finite generator basis must be instantiated on the exact generated intermediate field, the finite `n+1` shrink and label adapter must be assembled for `branchSupport I`, polynomial evaluation/germ compatibility must be integrated with PS12, and the explicit Ax theorem parameter must be applied to the actual meromorphic differential field after PS10 is verified.
+
+Current accounting: 6/14 historical native-verified endpoints; 4/14 PRELEAN-admissible endpoints (PS07–PS10); 4/14 not yet admissible (PS11–PS14). The corrected PS10 R3, PS07/08 R2, and PS09 R2 requests are immutable and their current execution states remain UNKNOWN unless a request-bound terminal result is observed. No `!=!` signal issued.
