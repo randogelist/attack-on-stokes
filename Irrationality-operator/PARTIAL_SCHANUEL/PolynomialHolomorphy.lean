@@ -16,7 +16,7 @@ theorem rationalPolynomial_analytic {ι : Type} {U : Set ℂ}
       simpa only [MvPolynomial.aeval_C] using
         (analyticOnNhd_const : AnalyticOnNhd ℂ (fun _ : ℂ => algebraMap ℚ ℂ a) U)
   | add p q hp hq =>
-      simpa only [map_add] using hp.add hq
+      convert hp.add hq using 1 <;> ext z <;> simp
   | mul_X p i hp =>
       simpa only [map_mul, MvPolynomial.aeval_X] using hp.mul (hf i)
 
