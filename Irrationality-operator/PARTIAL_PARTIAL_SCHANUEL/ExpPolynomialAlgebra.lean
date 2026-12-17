@@ -183,15 +183,15 @@ theorem iterate_lower_frequency_ne_zero
 
 /-- Iterating a pointwise coefficient transformation acts independently
 on each frequency coordinate. -/
-theorem iterate_family_apply (G : Polynomial ℂ → Polynomial ℂ)
+theorem iterate_family_apply (G : ℕ → Polynomial ℂ → Polynomial ℂ)
     (p : ℕ → Polynomial ℂ) (j r : ℕ) :
-    ((fun q : ℕ → Polynomial ℂ => fun i => G (q i))^[r] p) j =
-      (G^[r]) (p j) := by
+    ((fun q : ℕ → Polynomial ℂ => fun i => G i (q i))^[r] p) j =
+      ((G j)^[r]) (p j) := by
   induction r with
   | zero => rfl
   | succ r ih =>
       simp only [Function.iterate_succ_apply', Function.comp_apply]
-      exact congrArg G ih
+      exact congrArg (G j) ih
 
 /-- After enough applications of d/dw-m, the maximal frequency disappears
 while every smaller frequency in the original support remains nonzero. -/
@@ -324,12 +324,13 @@ theorem expPolynomial_independence_proved : ExpPolynomialIndependence := by
           rw [hT, Finset.card_empty] at hcardT
           omega
         have hTcard : T.card < S.card := by
-          simp [T, Finset.card_erase_of_mem (Finset.max'_mem S hS)]
+          rw [Finset.card_erase_of_mem hm]
+          omega
         have hTcoeff : ∀ j ∈ T, q j ≠ 0 := by
           intro j hj
           have hjS : j ∈ S := (Finset.mem_erase.mp hj).2
           have hjlt : j < m := lt_of_le_of_ne
-            (Finset.le_max' j hjS) (Ne.symm (Finset.mem_erase.mp hj).1)
+            (Finset.le_max' j hjS) (Finset.mem_erase.mp hj).1
           exact iterate_lower_frequency_ne_zero hjlt
             ((p m).natDegree + 1) (hp j hjS)
         have hTzero : ∀ w : ℂ, expPolynomial T q w = 0 := by
