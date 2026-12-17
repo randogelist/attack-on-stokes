@@ -81,7 +81,7 @@ theorem actual_branch_ax_finite_observations
     simpa [K, branchMeromorphicField] using ha.symm
   have hy : ∀ i, y i ≠ 0 := by
     intro i
-    exact branchExponential_nonzero_in_field
+    exact MeromorphicOn.FunctionRing.exponential_germ_ne_zero
       (branchFunction b sigma c rho lambda hlambda (κ i))
       (branchExponential_meromorphic b sigma c hb rho lambda hlambda (κ i))
   have hdy : ∀ i, D (y i) = y i * D (x i) := by
