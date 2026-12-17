@@ -1,82 +1,110 @@
-# PS-B1.3 — Ax differential inequality and finite observation extraction (prelean)
+# PS11 — Ax finite functional rank and observation selection
 
-Status: PRELEAN DESIGN; PS-B1.1 and PS-B1.2 remain open.  
-Target: PARTIAL_SCHANUEL.  
-External source: James Ax, “On Schanuel's Conjectures,” Annals of Mathematics 93 (1971), 252–268.
+Status: PRELEAN IN PROGRESS; not yet admissible.
+Target: PARTIAL_SCHANUEL.
+Depends on: PS01, PS03, PS05, PS09, PS10.
+Native foundation: Lean 4.33.0 / Mathlib db584cd6d46c92f209a44c0f1c829460d327499d.
 
-## 1. Exact one-derivation statement required
+## 1. Exact Ax input
 
-Let (K,D) be a differential field of characteristic zero with constant field C. Let n≥1, x₁,…,xₙ∈K and y₁,…,yₙ∈Kˣ satisfy:
+Primary reference: J. Ax, “On Schanuel's Conjectures,” Annals of Mathematics (2) 93 (1971), 252–268:
+https://annals.math.princeton.edu/1971/93-2/p03
+DOI: https://doi.org/10.2307/1970774
 
-1. x₁,…,xₙ are Q-linearly independent modulo C;
-2. D(yᵢ)=yᵢ D(xᵢ) for every i.
-
-The one-derivation Ax inequality is
-
-  trdeg_C C(x₁,…,xₙ,y₁,…,yₙ) ≥ n + rank_K(Dx₁,…,Dxₙ),
-
-where the rank term is the rank of the 1×n derivative matrix. If at least one D(xᵢ) is nonzero, this rank is 1, giving
+Use the one-derivation differential Ax–Schanuel theorem, not classical complex Schanuel. In a characteristic-zero differential field (F,D) with constant field C, if x₁,…,xₙ are Q-linearly independent modulo C, yᵢ∈Fˣ, and D yᵢ=yᵢ D xᵢ, then
 
   trdeg_C C(x₁,…,xₙ,y₁,…,yₙ) ≥ n+1.
 
-Do not replace the rank by n. The one-derivation matrix has rank at most one.
+The multi-derivation rank formulation has lower bound n+rank of the derivative matrix. With one derivation the matrix is one row, so its rank is at most one. The mod-constants independence and n≥1 imply at least one D xᵢ≠0; hence its rank is exactly one. Never replace this rank by n.
 
-## 2. Application to the FDSP₂ family
+The exact Lean theorem boundary must be an explicit theorem parameter in the conditional result (or a separately proved/ported module). Do not declare a global axiom. The intended parameter is the above theorem specialized to a ℂ-algebra K whose derivation is ℂ-linear and whose full constant field is exactly the image of ℂ.
 
-For a nonempty finite I⊂ℕ, let xᵢ be the image in Kρ of the FDSP₂ branch function fᵢ, and let yᵢ be the image of exp(fᵢ).
+## 2. Concrete differential field
 
-PS-B1.1 supplies the differential field (Kρ,D). PS-B1.2 supplies Const(Kρ)=ℂ and Q-linear independence modulo ℂ.
+For fixed admissible FDSP₂ data and rho>0, take
 
-The analytic chain rule gives
+  Kρ = Mer(Dρ),   Dρ = {s : 1 < Re(s)+rho log rho},
 
-  D(yᵢ)=D(exp(fᵢ))=exp(fᵢ)D(fᵢ)=yᵢD(xᵢ).
+with the descended derivation d/ds from PS05.
 
-Each xᵢ is nonconstant: the FDSP₂ branch family is algebraically independent over ℂ, so no individual branch germ is constant. By the constant-field identity, D(xᵢ)≠0. Thus the derivative row is nonzero and has rank exactly one.
+PS09 supplies connectedness and nontriviality of the codiscrete filter, and the meromorphic function field construction. PS10 is intended to identify the constant field with ℂ. The current PS10 candidate has not yet passed native compilation; therefore PS11 may only be prepared conditionally on the complete PS10 theorem.
 
-Ax therefore yields
+For each k define in Kρ: xₖ=[fₖ], yₖ=[exp(fₖ)]. PS03 supplies holomorphy/meromorphicity. PS09 supplies the exponential nonvanishing and D yₖ=yₖ D xₖ. The exponential relation must be used as a theorem of PS09/ExponentialCompatibility, not reproved by informal pointwise manipulation of arbitrary meromorphic representatives.
 
-  trdeg_ℂ ℂ(xᵢ,exp(xᵢ):i∈I) ≥ |I|+1.
+## 3. Mod-constant Q-independence
 
-## 3. Finite observation selection
+Required statement for every nonempty finite I:
 
-The existing `AxFiniteObservationProvider.finite_bound` asks for a set J⊆branchSupport(I) with card J=|I|+1 whose corresponding observations are algebraically independent over ℂ as right-half-plane germs.
+  sum_{k∈I} qₖ xₖ ∈ ℂ  ⇒  qₖ=0 for all k.
 
-From the Ax transcendence-degree bound, choose |I|+1 algebraically independent elements among the 2|I| generators {xᵢ,yᵢ}. This is the finite matroid/exchange step. The formal proof should use the finite-generator transcendence-degree API, not an informal cardinality argument.
+Proof: PS01 gives algebraic independence of the FDSP₂ branch germs over ℂ. If the displayed linear combination equals c∈ℂ, then the nonzero polynomial P((Xₖ))=sum qₖXₖ−c vanishes on the branch family. Algebraic independence forces P=0, hence all qₖ=0.
 
-Then transfer algebraic independence from Kρ to the right-half-plane germ field:
+Transfer from the existing right-half-plane germ field to Kρ must be proved using the analytic identity theorem on connected Dρ. A relation in Kρ means the analytic polynomial combination vanishes codiscretely; its zeros have an accumulation point in Dρ, so it vanishes identically. Conversely, a right-half-plane germ relation vanishes on a nonempty right tail contained in Dρ and hence identically on Dρ.
 
-- A polynomial relation among the right-half-plane germs means the corresponding analytic polynomial combination vanishes on a sufficiently far-right half-plane.
-- That polynomial combination is analytic on the connected common domain Dρ.
-- The analytic identity theorem extends the vanishing to all of Dρ.
-- Hence it is zero as an element of Kρ, contradicting the selected algebraic independence there.
+This transfer lemma is an explicit PS11 dependency. Do not silently identify the two germ constructions.
 
-This proves the exact `finite_bound` output expected by `AxFiniteObservationProvider`.
+## 4. Nonzero derivative row
 
-## 4. Formal theorem-input boundary
+For nonempty I, mod-constant independence implies not all D xₖ vanish. If all vanished, PS10's constant-field identity would put every xₖ in ℂ, contradicting the nontrivial singleton case of mod-constant independence. Therefore rank_{Kρ}(D xₖ)_{k∈I}=1.
 
-The classical Ax differential theorem is a published theorem, not a conjecture. However, the current pinned Mathlib source tree does not provide a formal Ax theorem declaration.
+## 5. Ax conclusion
 
-Therefore the Lean architecture must choose explicitly between:
+Applying the exact one-derivation Ax theorem gives
 
-A. formally proving/porting the exact Ax theorem into a separately audited module; or
+  trdeg_ℂ ℂ(xₖ,yₖ : k∈I) ≥ |I|+1.
 
-B. making the exact one-derivation Ax theorem an explicit theorem parameter to a conditional PARTIAL_SCHANUEL result.
+Here the field on the left is the intermediate field of Kρ generated by the finite set of xₖ and yₖ. This is the precise output needed before observation selection.
 
-Do not introduce a global `axiom`, `sorry`, or `admit`. If route B is used, name and document the exact external theorem hypothesis in the theorem statement. The resulting endpoint is conditional on Ax's theorem formalization; it is not an unconditional kernel proof of Ax.
+## 6. Extracting |I|+1 observations from the 2|I| generators
 
-The existing `AxFiniteObservationProvider` is an explicit interface, but its current finite-bound proposition is already the desired consequence. To make the bridge auditable, replace the opaque provider with the exact differential-field Ax theorem parameter plus a proved application theorem.
+The existing AxFiniteObservationProvider.finite_bound asks for a finite label set J contained in I×{value, exponential}, with |J|=|I|+1, whose corresponding observations are algebraically independent over ℂ.
 
-## 5. What the +1 does and does not mean
+Do not infer this merely from the transcendence-degree inequality without a finite-generation argument. Use the finite maximal-independent-subset route:
 
-For each nonempty finite I, the result gives at least |I|+1 algebraically independent elements selected from the 2|I| observations fᵢ and exp(fᵢ). It does not assert that all 2|I| observations are algebraically independent.
+1. Let S be the finite set of the 2|I| generators in Kρ.
+2. Choose a maximal subset T⊆S algebraically independent over ℂ (finite Zorn/maximality, or a finite induction).
+3. Maximality implies every element of S is algebraic over ℂ(T); hence the generated field ℂ(S) is algebraic over ℂ(T).
+4. Therefore |T|=trdeg_ℂ ℂ(S)≥|I|+1.
+5. Lift T back to its observation labels. Since T is independent, its selected labels have distinct values; choose one label for each element of T. This produces J with the required cardinality.
+6. Transfer algebraic independence from Kρ to the existing right-half-plane germ family using the analytic identity theorem from §3.
 
-The +1 is exactly the one-derivation rank contribution. A stronger 2|I| bound would require additional independent derivations/rank and is not justified by this setup.
+Pinned Mathlib candidates inspected:
+- Algebra.trdeg is the supremum of cardinalities of algebraically independent subsets.
+- AlgebraicIndependent.cardinalMk_le_trdeg.
+- exists_maximal_algebraicIndependent in Mathlib.RingTheory.AlgebraicIndependent.Basic.
+- IntermediateField.adjoin_induction and AlgebraicIndependent.cardinalMk_eq_trdeg / IsTranscendenceBasis.cardinalMk_eq_trdeg for the finite-generation comparison.
+- exists_isTranscendenceBasis and IsTranscendenceBasis.isAlgebraic for the maximal-subset proof.
 
-## 6. Status
+The exact finite-subset selection lemma still needs to be written against the pinned API. Do not replace it by an opaque provider that already asserts the desired J.
 
-- Exact mathematical rank contribution: identified as 1 for the one-derivation setting, once nonzero derivatives are proved from PS-B1.2.
-- Ax application: paper-level route specified.
-- Finite selection: requires the pinned Mathlib finite transcendence-degree API.
-- Transfer Kρ → rightHalf germs: identity-theorem proof specified.
-- Formal Ax theorem source: not found in current Mathlib; explicit theorem parameter or separate formalization required.
-- PS-B1.3: OPEN; no CI admission; no `!=!` signal.
+## 7. External formalization lead — not accepted as evidence
+
+A separate public repository contains a proposed formalization:
+https://github.com/oovm/FormalDerivative/tree/c9dd5ffeac2b832884ec9ef4e446b4b14dea400a/projects/formal-derivative.lean/formal-derivative-schanuel-theorem
+
+Relevant files: AxStatements.lean, AxTrdeg.lean, AxLogIndependence.lean, AxModel.lean, AxN1Algebraic.lean, and AxN2Rank.lean.
+
+Its stated foundation is Lean 4.36.0 and Mathlib commit fc4f59e…, not this project's pinned Lean 4.33.0 / Mathlib db584cd6…. Its source claims a proof via logarithmic-derivative pairing, Kähler differential forms, a nonzero dx direction, and a transcendence-basis rank bound. Treat this only as a proof blueprint. It has not been independently built or audited here, and it cannot be imported into the current target without a compatibility review.
+
+## 8. Lean architecture
+
+Replace the current opaque AxFiniteObservationProvider obligation with:
+- an explicit AxOneDerivationTheorem parameter containing the exact theorem in §1;
+- a proved branchFamily_modConstant_independent lemma from PS01 plus the germ-transfer lemma;
+- a proved branchFamily_exponential_differential_relation lemma from PS09;
+- a proved branchFamily_nonzero_derivative lemma from PS10;
+- a proved finite_generators_extract_independent_observations lemma from §6;
+- a final axFiniteObservationProvider_of_Ax application theorem.
+
+The Ax theorem parameter remains an explicit dependency of the conditional PARTIAL_SCHANUEL capstone. No global axiom, sorry, or admit is introduced.
+
+## 9. Remaining obligations before PRELEAN ADMISSIBLE
+
+1. Confirm PS10's actual-domain constant-field theorem passes native CI.
+2. Formalize the right-half-plane germ ↔ meromorphic codiscrete-germ relation for analytic polynomial combinations on Dρ.
+3. Write the exact Ax theorem parameter and application theorem in Lean using Derivation ℂ K K and Algebra.trdeg.
+4. Prove the finite maximal-independent-subset extraction and label-lifting lemma.
+5. Statically inspect all exact imports and signatures on the pinned Mathlib 4.33 source.
+6. Only then mark PS11 PRELEAN ADMISSIBLE and submit its scoped target.
+
+Current assessment: PS11 PRELEAN IN PROGRESS, not admissible. The Ax inequality and rank contribution are mathematically identified; finite observation extraction and the concrete germ transfer are still formal obligations.
