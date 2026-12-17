@@ -667,3 +667,29 @@ Static source review then found a downstream stale reference: `deriv_expFrequenc
 Preflight confirmed the exact module remains registered and the downstream theorem now uses `deriv_expFrequency_base`. Initial workflow lookup returned no run; execution is UNKNOWN.
 
 R14 checks the reduced derivative core with the stale dependency removed. It does not yet include or verify finite-support exponential-polynomial independence.
+## 62. R14 observation and next coefficient layer
+
+R14 (`ppsch-expalg-f28f805-e01-r14`) is bound to source `f28f805379e74ee0f6671f0480fa92729b804515`, request publication commit `b3d89a37cf46c26be996f7b764f859a59b1896f4`, and was observed `in_progress` in workflow run `50186521551` at the last lookup. It checks the derivative core before the next layer is restored.
+
+## 63. Isolated coefficient-degree layer
+
+Created `ExpPolynomialCoefficients.lean` with the following declarations:
+
+- `natDegree_C_mul_of_ne_zero`: nonzero scalar multiplication preserves polynomial natDegree, via `Polynomial.natDegree_C_mul_of_isUnit`.
+- `expFrequencyStep_natDegree`: for j<m, the coefficient transform p' + C(j-m)*p preserves natDegree.
+- `expFrequencyStep_ne_zero`: derives nonvanishing from degree preservation.
+
+Registered the module in an opt-in `PairExpCoefficientCheck` Lake library. It imports the derivative core, so the scoped native build checks both dependency layers without modifying the default target.
+
+## 64. Coefficient-layer native request
+
+- Request: `ppsch-coeff-23d3554-e01-r1`.
+- Source commit: `23d3554560a127121bb9f93a2c2ef5ea7bb1bde3`.
+- Request publication commit: `6c359c8fe6ff1f2bdf5cd66f4dfd13d4b9e800bd`.
+- Package: `Irrationality-operator`.
+- Target: `+PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialCoefficients:leanArts`.
+- Worker: `leaner-e-01`.
+
+Preflight confirms exact module and Lake registration. Initial workflow lookup returned no run; execution is UNKNOWN.
+
+Current state: R14 derivative-core request and coefficient-layer request are separate immutable submissions. Neither has a recorded pass at this point. Do not issue `!=!`.
