@@ -15,11 +15,13 @@ theorem germ_aeval
         (fun i => Filter.Germ.coeRingHom l (f i)) P := by
   induction P using MvPolynomial.induction_on with
   | C a =>
-      simp only [MvPolynomial.aeval_C, map_const]
+      simp [MvPolynomial.aeval_C]
   | add p q hp hq =>
-      simp only [MvPolynomial.aeval_add, map_add, hp, hq]
+      simpa only [map_add, hp, hq] using
+        congrArg (Filter.Germ.coeRingHom l) (funext fun z => by simp [MvPolynomial.aeval])
   | mul_X p i hp =>
-      simp only [MvPolynomial.aeval_mul, MvPolynomial.aeval_X, map_mul, hp]
+      simpa only [map_mul, hp] using
+        congrArg (Filter.Germ.coeRingHom l) (funext fun z => by simp [MvPolynomial.aeval])
 
 /-- Every rational polynomial relation among analytic branch observations
 has the same zero status in the right-half-plane germ and in the
@@ -43,9 +45,9 @@ theorem polynomial_relation_transfer
         simpa [g] using
           (analyticOnNhd_const : AnalyticOnNhd ℂ (fun _ : ℂ => a) U)
     | add p q hp hq =>
-        simpa [g, MvPolynomial.aeval_add] using hp.add hq
+        convert hp.add hq using 1 <;> ext z <;> simp [g, MvPolynomial.aeval]
     | mul_X p i hp =>
-        simpa [g, MvPolynomial.aeval_mul, MvPolynomial.aeval_X] using hp.mul (hf i)
+        convert hp.mul (hf i) using 1 <;> ext z <;> simp [g, MvPolynomial.aeval]
   change g =ᶠ[NumberTheory.FrontdoorSpecialisation2.Hyper.rightHalf] 0 ↔
     g =ᶠ[codiscreteWithin U] 0
   exact analytic_zero_rightHalf_iff_codiscrete hU hTail hg
