@@ -320,3 +320,29 @@ The finite-sum derivative API was checked against pinned Mathlib 4.33 `Mathlib/A
 For a finite nonempty support S, choose a maximal frequency m∈S and let r=(p m).natDegree+1. The iterated correspondence plus `iterate_top_frequency` proves the transformed coefficient at m is zero. For every j∈S with j<m, `iterate_lower_frequency_ne_zero` proves the transformed coefficient remains nonzero. The remaining work is to formalize the finite-set maximum interface and rewrite the transformed sum over S as a sum over S.erase m. Then induction on S.card proves `ExpPolynomialIndependence`.
 
 Current source contains no `sorry`, `admit`, or global axiom. This update has not been natively compiled. PRELEAN remains in progress; no CI submission or closure signal.
+## 30. Finite-support reduction theorem prepared
+
+`ExpPolynomialAlgebra.lean` now includes `iterate_family_apply`, which commutes a coordinatewise coefficient transformation with iteration, and `expPolynomial_support_reduction`.
+
+For nonempty finite S, choose m=max S and r=natDegree(p m)+1. The theorem packages q as the r-fold coefficient transformation and proves:
+
+- q(m)=0 by the top-frequency derivative-killing theorem;
+- q(j)≠0 for every j∈S.erase m by iterated lower-frequency nonvanishing;
+- the transformed exponential polynomial equals the sum over S.erase m by `Finset.sum_erase_add`.
+
+This is the exact support-shrink lemma needed by the induction on |S|. The final induction proving `ExpPolynomialIndependence` is still not assembled; the support reduction theorem is a component, not the finished theorem.
+
+## 31. Native admission R2
+
+The updated `ExpPolynomialAlgebra.lean` and isolated Lake target `PairExpAlgebraCheck` were published and admitted for native checking.
+
+- Request: `ppsch-expalg-da57ba2-e01-r2`.
+- Source: `randogelist/attack-on-stokes` commit `da57ba2d5f2b817ba175465ce242ef55d0e40851`.
+- Scheduler request publication commit: `4e38f06fe23d20d728b21fb3feb4616b29b140c8`.
+- Package: `Irrationality-operator`.
+- Target: `+PairExpAlgebraCheck:leanArts`.
+- Worker: `leaner-e-01`.
+
+The one-shot lookup found no associated workflow run. Execution is UNKNOWN; no polling or retry was performed. This request is a scoped compiler work check for the algebra/support-reduction module only. It does not prove the final exponential-polynomial independence theorem or close PP-B1a.
+
+Current assessment: the finite-support reduction is PRELEAN-assembled and admitted for native diagnostics. Full PP-B1 remains open pending native diagnostics, final support-card induction, and open-mapping/identity transfer assembly. No `!=!` closure signal.
