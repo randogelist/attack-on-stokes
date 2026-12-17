@@ -67,8 +67,7 @@ separated as a proof obligation from its analytic use. -/
 def ExpPolynomialIndependence : Prop :=
   ∀ (S : Finset ℕ) (p : ℕ → Polynomial ℂ),
     (∀ j ∈ S, p j ≠ 0) → S.Nonempty →
-    ¬ ∀ w : ℂ,
-      (∑ j ∈ S, (p j).eval w * Complex.exp ((j : ℂ) * w)) = 0
+    ¬ ∀ w : ℂ, expPolynomial S p w = 0
 
 /-- Pointwise derivative of one polynomial-exponential frequency. -/
 theorem hasDerivAt_expFrequency (j m : ℕ) (p : Polynomial ℂ) (w : ℂ) :
