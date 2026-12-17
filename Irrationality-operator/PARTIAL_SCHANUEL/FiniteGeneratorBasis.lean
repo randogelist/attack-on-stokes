@@ -134,12 +134,12 @@ theorem finite_independent_subset_exact
   have hvalinj : Function.Injective val := by
     intro u v h
     apply Subtype.ext
+    apply Subtype.ext
     exact congrArg Subtype.val h
   let T' : Set K := Set.range val
   let toT' : V → T' := fun u => ⟨val u, ⟨u, rfl⟩⟩
   have htoT'inj : Function.Injective toT' := by
     intro u v h
-    apply Subtype.ext
     exact hvalinj (congrArg Subtype.val h)
   have htoT'surj : Function.Surjective toT' := by
     rintro ⟨z, ⟨u, rfl⟩⟩
@@ -155,10 +155,14 @@ theorem finite_independent_subset_exact
     exact h
   have hsub : T' ⊆ T := by
     rintro z ⟨u, rfl⟩
-    exact u.1.2
+    exact u.1.1.2
   have hfinite : T'.Finite := Set.finite_range val
   have hcard' : Cardinal.mk T' = n + 1 := by
-    rw [← Fintype.card_congr e, Cardinal.mk_fintype, hUcard]
+    calc
+      Cardinal.mk T' = Fintype.card T' := Cardinal.mk_fintype _
+      _ = Fintype.card V := (Fintype.card_congr e).symm
+      _ = U.card := by simp [V]
+      _ = n + 1 := hUcard
   exact ⟨T', hsub, hfinite, hAI', hcard'⟩
 
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
