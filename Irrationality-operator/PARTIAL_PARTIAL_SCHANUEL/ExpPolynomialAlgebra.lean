@@ -29,10 +29,7 @@ theorem hasDerivAt_expFrequency (j : ℕ) (p : Polynomial ℂ) (w : ℂ) :
     simpa [Function.comp_def] using
       (Complex.hasDerivAt_exp ((j : ℂ) * w)).comp w
         (hasDerivAt_const_mul (j : ℂ))
-  convert hp.mul he using 1
-  · funext z
-    rfl
-  · ring
+  simpa only [Pi.mul_apply, mul_assoc, mul_comm, mul_left_comm] using hp.mul he
 
 /-- The operator d/dw-m acts on one frequency term by expFrequencyStep. -/
 theorem deriv_expFrequency (j m : ℕ) (p : Polynomial ℂ) (w : ℂ) :
