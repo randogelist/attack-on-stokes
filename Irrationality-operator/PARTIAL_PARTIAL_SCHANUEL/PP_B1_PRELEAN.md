@@ -386,3 +386,20 @@ R3 (`ppsch-expalg-8beeaad-e01-r3`) reached the native worker but failed in the c
 The exact source readback confirms that the module is present, the Lake library glob includes it, and the latest support-relation transfer lemma is included. The initial workflow lookup for the request publication commit returned no run; execution state is UNKNOWN. No polling or retry was performed.
 
 R4 is the first request with the corrected module-target syntax. A successful result will check this module only. It will not establish the final `ExpPolynomialIndependence` theorem, which remains a named proposition rather than a proved theorem.
+## 37. Strong-induction assembly prepared
+
+`ExpPolynomialAlgebra.lean` now includes the singleton-support base case and a candidate `expPolynomial_independence_proved` using strong induction on `S.card`.
+
+Supporting base case: `polynomial_ne_zero_has_nonzero_eval` uses the pinned infinite-field polynomial root bound; `expPolynomial_singleton_ne_zero` combines a nonzero polynomial evaluation with `Complex.exp_ne_zero`.
+
+The induction step uses `expPolynomial_relation_erases_max` and recurses on `S.erase m`. The erasure nonemptiness argument is reduced to `Finset.card_erase_of_mem` and the assumption `S.card ≠ 1`.
+
+Static review caught and corrected a substantive mismatch: the coordinatewise iteration lemma must allow a different coefficient map at each frequency (`G : ℕ → Polynomial ℂ → Polynomial ℂ`), because `expFrequencyStep j m` depends on j. The lemma was generalized accordingly. The strict inequality `j<m` is now taken directly from `j≤max(S)` and `j≠max(S)`.
+
+These are source-level corrections only. The new strong-induction declaration and recent support-reduction code have not yet been natively compiled. In particular, exact elaboration of `Finset.strongInductionOn`, the local `let` reductions, and the sum-erasure rewrites remains to be confirmed by Lean.
+
+## 38. R4 execution observation
+
+R4 request `ppsch-expalg-6d0ad3e-e01-r4` is bound to source `6d0ad3ea50532fe04c3863cf857b78cc0734575e` and the corrected exact module target. Its workflow run `50182973329` was still `queued` at the last one-shot observation. This request predates the new strong-induction source and therefore does not check it.
+
+Current decision: PRELEAN IN PROGRESS; no new CI admission for the strong-induction revision. The finite-support induction candidate is now written, but not verified. Do not mark ExpPolynomialIndependence closed until native compilation and mathematical audit both succeed.
