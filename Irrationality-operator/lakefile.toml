@@ -247,6 +247,14 @@ globs = [
   "PARTIAL_SCHANUEL.Main_uncompiled",
 ]
 
+# PARTIAL_PARTIAL_SCHANUEL pairwise specialization: opt-in prelean target.
+[[lean_lib]]
+name = "PairwisePartialSchanuel"
+roots = []
+globs = [
+  "PARTIAL_PARTIAL_SCHANUEL.PairwiseSpecialization",
+]
+
 # Universal Prime Monster: opt-in conditional source; unchanged default target.
 [[lean_lib]]
 name = "UniversalPrimeMonsterTheorem"
