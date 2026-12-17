@@ -1,4 +1,5 @@
 import PARTIAL_SCHANUEL.CountableExclusion
+import PARTIAL_SCHANUEL.PolynomialCountability
 import PARTIAL_SCHANUEL.PolynomialHolomorphy
 import PARTIAL_SCHANUEL.BranchHolomorphy
 
