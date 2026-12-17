@@ -587,3 +587,25 @@ R10 exact-source request:
 Preflight confirms exact source and Lake module registration. Initial workflow lookup returned no run; execution is UNKNOWN.
 
 R10 checks only the reduced derivative core. No native pass or PP-B1 closure is claimed.
+## 54. R10 diagnosis and R11 correction
+
+R10 failed at the product-rule conversion. The compiler clarified that the first goal after `convert hp.mul he using 1` was not the expected function equality but a typeclass instance equality (`Complex.addCommGroup = NormedField.toNormedCommRing.toAddCommGroup`). The `convert` tactic had introduced an unnecessary heterogeneous structure conversion, so adding `funext` was the wrong repair.
+
+**CORRECTION:** Removed `convert` entirely. The product derivative is now proved by applying `HasDerivAt.mul` and normalizing the pointwise product and commutative-ring expression directly:
+
+  simpa only [Pi.mul_apply, mul_assoc, mul_comm, mul_left_comm] using hp.mul he
+
+This is the appropriate proof shape: no typeclass equality subgoal and no manual function extensionality.
+
+## 55. R11 submission
+
+- Request: `ppsch-expalg-69a3835-e01-r11`.
+- Source commit: `69a383567061c750eaa9e23f4fe3fb1f8c423135`.
+- Request publication commit: `1dd457a6dd4d686f5d2569ea1c8e1fb53c6a5799`.
+- Package: `Irrationality-operator`.
+- Target: `+PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialAlgebra:leanArts`.
+- Worker: `leaner-e-01`.
+
+Preflight confirmed the exact-source proof expression and Lake registration. Initial workflow lookup returned no associated run; execution is UNKNOWN.
+
+R11 checks the reduced derivative core only. No native pass or bridge closure is claimed.
