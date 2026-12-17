@@ -16,20 +16,16 @@ def expFrequencyStep (j m : ℕ) (p : Polynomial ℂ) : Polynomial ℂ :=
     expFrequencyStep m m p = p.derivative := by
   simp [expFrequencyStep]
 
-/-- Polynomial-exponential term derivative. -/
-theorem hasDerivAt_expFrequency (j : ℕ) (p : Polynomial ℂ) (w : ℂ) :
-    HasDerivAt
-      (fun z : ℂ => Complex.exp ((j : ℂ) * z) * p.eval z)
-      (Complex.exp ((j : ℂ) * w) *
-        (p.derivative.eval w + (j : ℂ) * p.eval w)) w := by
-  have hp : HasDerivAt (fun z : ℂ => p.eval z) (p.derivative.eval w) w :=
-    p.hasDerivAt w
-  have he : HasDerivAt (fun z : ℂ => Complex.exp ((j : ℂ) * z))
-      (Complex.exp ((j : ℂ) * w) * (j : ℂ)) w := by
-    simpa [Function.comp_def] using
-      (Complex.hasDerivAt_exp ((j : ℂ) * w)).comp w
-        (hasDerivAt_const_mul (j : ℂ))
-  simpa only [Pi.mul_apply, mul_assoc, mul_comm, mul_left_comm, mul_add] using hp.mul he
+/-- Polynomial-exponential term derivative, using the pointwise derivative
+rule to avoid coercion-sensitive HasDerivAt product instances. -/
+theorem deriv_expFrequency_base (j : ℕ) (p : Polynomial ℂ) (w : ℂ) :
+    deriv (fun z : ℂ => p.eval z * Complex.exp ((j : ℂ) * z)) w =
+      p.derivative.eval w * Complex.exp ((j : ℂ) * w) +
+        p.eval w * (Complex.exp ((j : ℂ) * w) * (j : ℂ)) := by
+  rw [deriv_mul]
+  · simp [deriv_exp, deriv_const_mul]
+  · exact p.differentiableAt_eval
+  · fun_prop
 
 /-- The operator d/dw-m acts on one frequency term by expFrequencyStep. -/
 theorem deriv_expFrequency (j m : ℕ) (p : Polynomial ℂ) (w : ℂ) :
