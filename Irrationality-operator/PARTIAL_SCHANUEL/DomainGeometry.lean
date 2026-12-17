@@ -43,8 +43,7 @@ theorem branchDomain_nontrivial (rho : ℝ) : (branchDomain rho).Nontrivial := b
     linarith
   · intro h
     have h' := congrArg Complex.re h
-    have h'' : (2 - rho * Real.log rho : ℝ) = 3 - rho * Real.log rho := by
-      simpa using h'
+    simp only [Complex.ofReal_re] at h'
     linarith
 
 /-- The actual branch domain is preperfect: every point is an accumulation
@@ -69,8 +68,8 @@ theorem branchDomain_not_discrete (rho : ℝ) :
 theorem branchDomain_codiscrete_neBot (rho : ℝ) :
     (codiscreteWithin (branchDomain rho)).NeBot := by
   apply neBot_iff.mpr
-  rw [codiscreteWithin_eq_bot_iff]
-  exact branchDomain_not_discrete rho
+  intro hbot
+  exact branchDomain_not_discrete rho (codiscreteWithin_eq_bot_iff.mp hbot)
 
 /-- All domain hypotheses required by the meromorphic function field
 construction are discharged for the actual FDSP₂ domain. -/
