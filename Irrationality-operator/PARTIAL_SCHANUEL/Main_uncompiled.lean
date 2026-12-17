@@ -13,6 +13,7 @@ noncomputable section
 namespace NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 
 open NumberTheory.Frontdoor
+open scoped NumberTheory.FrontdoorSpecialisation2.Hyper
 
 /-- The finite numerical PARTIAL_SCHANUEL conclusion, together with
 simultaneous rational linear independence of the branch values. -/
