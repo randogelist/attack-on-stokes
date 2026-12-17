@@ -36,12 +36,14 @@ theorem branchDomain_connected (rho : ℝ) : IsConnected (branchDomain rho) :=
 
 /-- The branch half-plane has two distinct points. -/
 theorem branchDomain_nontrivial (rho : ℝ) : (branchDomain rho).Nontrivial := by
-  refine ⟨(2 - rho * Real.log rho : ℝ), (3 - rho * Real.log rho : ℝ), ?_, ?_, ?_⟩
+  refine ⟨((2 - rho * Real.log rho : ℝ) : ℂ), ?_, ((3 - rho * Real.log rho : ℝ) : ℂ), ?_, ?_⟩
   · change 1 < (2 - rho * Real.log rho) + rho * Real.log rho
     linarith
   · change 1 < (3 - rho * Real.log rho) + rho * Real.log rho
     linarith
-  · norm_num
+  · intro h
+    have := congrArg Complex.re h
+    norm_num at this
 
 /-- The actual branch domain is preperfect: every point is an accumulation
 point of the domain. This is stronger than mere nonemptiness. -/
@@ -62,7 +64,8 @@ theorem branchDomain_not_discrete (rho : ℝ) :
 
 theorem branchDomain_codiscrete_neBot (rho : ℝ) :
     (codiscreteWithin (branchDomain rho)).NeBot := by
-  rw [neBot_iff, not_iff_not, codiscreteWithin_eq_bot_iff]
+  change codiscreteWithin (branchDomain rho) ≠ ⊥
+  rw [codiscreteWithin_eq_bot_iff]
   exact branchDomain_not_discrete rho
 
 /-- All domain hypotheses required by the meromorphic function field
