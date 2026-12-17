@@ -241,6 +241,7 @@ globs = [
   "PARTIAL_SCHANUEL.FiniteGeneratorBasis",
   "PARTIAL_SCHANUEL.ConcreteAxGenerators",
   "PARTIAL_SCHANUEL.ConcreteAxApplication",
+  "PARTIAL_SCHANUEL.ActualAxInstantiation",
   "PARTIAL_SCHANUEL.GermTransferPrelude",
   "PARTIAL_SCHANUEL.PolynomialGermCompatibility",
   "PARTIAL_SCHANUEL.ZeroSetBridge",
