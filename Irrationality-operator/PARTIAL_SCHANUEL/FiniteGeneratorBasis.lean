@@ -165,4 +165,32 @@ theorem finite_independent_subset_exact
       _ = n + 1 := hUcard
   exact ⟨T', hsub, hfinite, hAI', hcard'⟩
 
+
+/-- Combined finite extraction: from a finite independent value set of
+cardinality at least n+1, select exactly n+1 independent observation labels. -/
+theorem lift_exact_finite_independent_values_to_labels
+    {α K : Type*} [Field K] [Algebra ℂ K]
+    [DecidableEq α] [DecidableEq K]
+    (A : Finset α) (obs : α → K)
+    (T : Set K) (hTfinite : T.Finite)
+    (hTsub : T ⊆ obs '' (A : Set α))
+    (hAI : AlgebraicIndependent ℂ (fun t : T => (t : K)))
+    (n : ℕ) (hcard : (n + 1 : Cardinal) ≤ Cardinal.mk T) :
+    ∃ J : Finset α,
+      J ⊆ A ∧ J.card = n + 1 ∧
+      AlgebraicIndependent ℂ (fun j : J.attach => obs j.1) := by
+  obtain ⟨T', hT'T, hT'finite, hT'AI, hT'card⟩ :=
+    finite_independent_subset_exact T hTfinite hAI n hcard
+  obtain ⟨J, hJA, hJcard, hJAI⟩ :=
+    lift_finite_independent_values_to_labels A obs T' hT'finite
+      (fun z hz => by
+        obtain ⟨t, ht, rfl⟩ := hTsub (hT'T hz)
+        exact ⟨t, ht, rfl⟩) hT'AI
+  have hcardJ : J.card = n + 1 := by
+    calc
+      J.card = Fintype.card T' := hJcard
+      _ = Cardinal.mk T' := (Cardinal.mk_fintype _).symm
+      _ = n + 1 := hT'card
+  exact ⟨J, hJA, hcardJ, hJAI⟩
+
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
