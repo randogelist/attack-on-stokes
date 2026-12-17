@@ -73,8 +73,10 @@ theorem meromorphicDeriv_smul (c : ℂ) (a : K) :
   have hfg : f =ᶠ[codiscreteWithin U] (fun z => c * g z) := by
     apply Germ.coe_eq.mp
     change (f : G) = (fun z => c * g z : ℂ → ℂ)
-    rw [representative_germ, representative_germ]
-    simp [Algebra.smul_def]
+    rw [show (f : G) = (c • a : K).1 from representative_germ _]
+    change c • a.1 = (fun z => c * g z : ℂ → ℂ)
+    rw [← representative_germ a]
+    rfl
   have hderiv := MeromorphicOn.deriv_eventuallyEq_codiscreteWithin
     (representative_meromorphic (c • a))
     ((MeromorphicOn.const c).mul (representative_meromorphic a)) hfg
@@ -90,6 +92,9 @@ theorem meromorphicDeriv_mul (a b : K) :
     meromorphicDeriv (a * b) =
       a * meromorphicDeriv b + b * meromorphicDeriv a := by
   apply Subtype.ext
+  change (deriv (representative (a * b)) : G) =
+    a.1 * (deriv (representative b) : G) + b.1 * (deriv (representative a) : G)
+  rw [← representative_germ a, ← representative_germ b]
   apply Germ.coe_eq.2
   let f := representative (a * b)
   let g := representative a
@@ -122,7 +127,7 @@ def derivLinear : K →ₗ[ℂ] K where
 def meromorphicDerivation : Derivation ℂ K K :=
   Derivation.mk' derivLinear (by
     intro a b
-    simpa [smul_eq_mul] using meromorphicDeriv_mul a b)
+    simpa [smul_eq_mul, derivLinear] using meromorphicDeriv_mul a b)
 
 end MeromorphicOn.FunctionRing
 
