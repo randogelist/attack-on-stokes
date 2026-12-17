@@ -19,6 +19,7 @@ theorem branchDomain_convex (rho : ℝ) : Convex ℝ (branchDomain rho) := by
     · have hb' : 0 < b := by linarith
       exact add_pos_of_nonneg_of_pos (mul_nonneg ha (by linarith))
         (mul_pos hb' (by linarith))
+  simp only [smul_eq_mul]
   nlinarith [congrArg (fun t : ℝ => t * (rho * Real.log rho - 1)) hab]
 
 theorem branchDomain_nonempty (rho : ℝ) : (branchDomain rho).Nonempty := by
