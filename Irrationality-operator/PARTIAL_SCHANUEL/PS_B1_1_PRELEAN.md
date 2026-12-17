@@ -303,3 +303,25 @@ Two immutable native CI requests have been published:
 2. `partial-schanuel-b11-deriv-cdb1c28-e01-r1`, source `cdb1c28c38d6b7eabb3ac6f54d7837e34b9b37bd`, target `+PARTIAL_SCHANUEL.DifferentialField_uncompiled:leanArts`.
 
 At the time of this note, no request-bound workflow result has been observed. Both states remain UNKNOWN, not queued/pass/fail. No local Lean execution was performed. PS-B1.1 remains OPEN and `!=!` has not been issued.
+
+## 17. CORRECTION — exact connected-domain order theorem
+
+The earlier note in §15 named `MeromorphicOn.meromorphicOrderAt_ne_top_of_isPreconnected`. That declaration is NOT present in the pinned 4.33 source and must not be used.
+
+The exact pinned theorem is:
+
+  MeromorphicOn.exists_meromorphicOrderAt_ne_top_iff_forall_mem
+
+with signature:
+
+  (hf : MeromorphicOn f U) (hU : IsConnected U) :
+    (∃ u ∈ U, meromorphicOrderAt f u ≠ ⊤) ↔
+    (∀ u ∈ U, meromorphicOrderAt f u ≠ ⊤).
+
+This is exactly the required propagation statement, and it is proved from the clopen theorem `MeromorphicOn.isClopen_setOfPred_meromorphicOrderAt_eq_top` plus connectedness.
+
+The field inverse proof is corrected accordingly: nonzero germ gives existence of one finite-order point (otherwise the representative is zero codiscretely); `exists_meromorphicOrderAt_ne_top_iff_forall_mem` then gives finite order everywhere; `codiscreteWithin_setOfPred_ne_zero` gives eventual nonvanishing; the reciprocal gives the inverse.
+
+`MeromorphicFunctionField.lean` now requires `Fact (IsConnected U)` rather than only `Fact (IsPreconnected U)` for its field instance. The branch half-plane is convex and nonempty, hence connected.
+
+PS-B1.1 remains OPEN. This correction supersedes the false theorem name in §15; no `!=!` signal.
