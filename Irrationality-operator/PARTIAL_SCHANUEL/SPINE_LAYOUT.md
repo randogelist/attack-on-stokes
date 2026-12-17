@@ -1,90 +1,105 @@
-# SCHANUEL-oriented rearranged spine
+# SCHANUEL — endpoint-calibrated dependency spine
 
 Branch: main  
-Research goal: universal SCHANUEL  
-Active implementation target: PARTIAL_SCHANUEL  
-Mode: source architecture / PRELEAN  
+Goal: universal SCHANUEL (CX)  
+Restricted implementation targets: PARTIAL_SCHANUEL and its existing subprograms  
+Mode: B-Tier architecture / PRELEAN  
 Evidence status: no promotion
 
-## Goal boundary
+## 1. Root goal
 
-The research direction is classical universal Schanuel:
+For every finite Q-linearly independent tuple z₁,…,zₙ∈C:
 
-  for every finite Q-linearly independent tuple z₁,…,zₙ in C,
-  trdeg_Q Q(z₁,…,zₙ, exp(z₁),…,exp(zₙ)) >= n.
+  trdeg_Q Q(z₁,…,zₙ, exp(z₁),…,exp(zₙ)) ≥ n.
 
-The existing PARTIAL_SCHANUEL target remains a restricted FDSP₂-family theorem. This file rearranges its dependencies as a subordinate route toward the universal goal; it does not rename the restricted endpoint or claim that it implies universal Schanuel.
+This is universal classical Schanuel. Existing FDSP₂ results are restricted inputs and do not yet imply this quantifier.
 
-The canonical goal-oriented hierarchy, including the universalization gap, is [SCHANUEL_GOAL_SPINE.md](SCHANUEL_GOAL_SPINE.md). The target-separation audit remains in [SCHANUEL_HIERARCHY.md](SCHANUEL_HIERARCHY.md).
+The canonical endpoint inventory and implication audit are in [SCHANUEL_GOAL_SPINE.md](SCHANUEL_GOAL_SPINE.md).
 
-## Lane V — Ax-free value-family independence
+## 2. Existing endpoint lanes
 
-FDSP₂ `family_independent`
-→ `branchGerms_independent`
-→ common-domain analyticity and rightHalf/codiscrete germ transfer
+### Lane F — FDSP₂ functional independence
+
+FDSP2_HYPERTRANSCENDENCE_GERMS
+→ algebraic independence over C of the full indexed jet/ordinary-derivative germ family
+→ selected zero-order branch-value germs f_k are algebraically independent.
+
+FDSP2_CONTINUUM_DILATIONS additionally gives a continuum-indexed independent dilation family over the coefficient field.
+
+Boundary: these are functional/coefficient-field endpoints, not arbitrary numerical realization results. The FDSP₂ repository source is currently classified as an unsubmitted candidate.
+
+### Lane V — numerical value-only specialization
+
+Lane F branch-value independence
+→ common-domain analyticity and identity transfer
 → nonzero rational polynomial tests
 → discrete/countable zero sets
 → one countable exceptional set E_V
-→ numerical algebraic independence of all z_k over Q outside E_V.
+→ outside E_V, the numerical value sequence z_k is algebraically independent over Q.
 
-This proves value-family independence for generic points of the designated FDSP₂ analytic family. It does not prove joint independence of z_k and exp(z_k), and does not cover arbitrary complex tuples.
+This yields rational linear independence and an aleph₀ lower bound for the generated observation field. Together with countable generation, it yields exact aleph₀ transcendence degree. It does not include exp(z_k) in the independent family.
 
-## Lane C — exact infinite transcendence degree
+### Lane P — pairwise value/exponential independence
 
-Lane V
-→ countably infinite algebraically independent value family in
-  L = IntermediateField.adjoin Q (Set.range (z_k, exp(z_k)))
-→ aleph0 lower bound for trdeg_Q L.
+For each nonconstant analytic branch f_k, the pair (f_k, exp(f_k)) is algebraically independent over C. The on-paper proof uses open mapping and exponential-polynomial independence.
 
-Countable generation of L
-→ aleph0 upper bound.
+Then countably many tests indexed by (k,P), P a nonzero rational polynomial in two variables, yield one countable exceptional set and simultaneous pairwise numerical independence.
 
-Together:
-  trdeg_Q L = aleph0.
+This is PAIRWISE_PARTIAL_SCHANUEL, not joint independence across different branch indices. The differential-operator proof of exponential-polynomial independence and its Lean implementation remain open.
 
-This capstone is independent of Ax and Lane M.
+### Lane A — restricted finite mixed rank
 
-## Lane M — restricted finite mixed Schanuel bound
+Lane F
+→ Q-linear independence modulo constants
+→ meromorphic differential field on Dρ with constants C
+→ D(exp f_k)=exp(f_k) Df_k
+→ authenticated one-derivation Ax theorem
+→ trdeg_C of the finite mixed function field ≥ |I|+1
+→ select |I|+1 independent observations
+→ countable numerical specialization
+→ PARTIAL_SCHANUEL.
 
-FDSP₂ value independence modulo constants
-→ actual meromorphic differential field and constant field C
-→ exponential differential identity
-→ exact authenticated one-derivation Ax theorem
-→ finite |I|+1 functional mixed rank
-→ finite independent mixed subfamily
-→ countable simultaneous numerical specialization.
+The current source has explicit AxFiniteObservationProvider and NumericalSpecializationProvider arguments. Their conditional assembly has historical native build evidence, but the providers themselves are not discharged. Preserve this distinction.
 
-This lane supplies only the restricted FDSP₂ finite mixed-rank clause. It is not the universal Schanuel theorem. Keep the explicit Ax theorem dependency and all actual-field hypotheses visible.
+### Lane PP — restricted full paired independence
 
-## Lane PP — optional stronger restricted endpoint
+FDSP₂-specific proof that all {f_k, exp(f_k)} are jointly algebraically independent over C
+→ domain transfer
+→ countable polynomial tests
+→ common exceptional set
+→ full finite paired numerical independence
+→ PARTIAL_PARTIAL_SCHANUEL.
 
-Prove joint functional algebraic independence of both branch values and their exponentials, then transfer and specialize all paired rational polynomial tests. The existing FDSP₂ anchor proves only value-family independence; PP-B1 remains the critical open theorem. Full paired independence implies the restricted PARTIAL_SCHANUEL result, but not universal Schanuel.
+The existing FDSP₂ germ theorem supplies only f_k, not the joint exponential family. PP-B1a (each individual pair) has an on-paper route; PP-B1b (joint family) remains open. Ordinary one-derivation Ax rank one does not give 2|I|.
 
-## Lane U — universalization (critical open bridge)
+## 3. Exact implications
 
-For an arbitrary Q-linearly independent tuple a₁,…,aₙ∈C, prove the lower bound for exactly a_i and exp(a_i).
+- PARTIAL_PARTIAL_SCHANUEL ⇒ PARTIAL_SCHANUEL.
+- PARTIAL_PARTIAL_SCHANUEL ⇒ PAIRWISE_PARTIAL_SCHANUEL.
+- PARTIAL_SCHANUEL does not imply full paired independence.
+- Pairwise independence does not imply joint independence across indices.
+- Universal SCHANUEL gives only the classical |I| bound for a specialized finite tuple once Q-linear independence is known; it does not give the stronger restricted +1 bound.
+- No current restricted endpoint implies universal SCHANUEL.
 
-Potential route U1: exact realization of every tuple as an admissible FDSP₂ specialization, with proof that the prescribed point is covered by the exceptional-set theorem.
+## 4. Universal bridge U — not yet identified
 
-Potential route U2: a direct universal argument independent of exact FDSP₂ realization.
+The universal root requires the classical lower bound for arbitrary finite Q-linearly independent tuples in C.
 
-The current generic specialization theorem only works outside a countable exceptional set. It does not imply that an arbitrary prescribed realization point lies outside that set. No such avoidance theorem is known in the current source. This is not a technical detail: it is the quantifier gap between a generic family theorem and universal Schanuel.
+Before proposing a new realization mechanism, inspect the existing endpoints, including FDSP2_CONTINUUM_DILATIONS and the actual parameter maps. Cardinality continuum is not surjectivity onto C and does not establish exact tuple realization.
 
-## Root assembly
+The current generic specialization theorem applies outside a countable exceptional set. It does not automatically apply at an arbitrary prescribed point.
 
-- Restricted family result: Lane V + Lane M.
-- Restricted infinite-field result: Lane V + Lane C.
-- Stronger restricted paired result: Lane PP, if PP-B1 is proved.
-- Universal SCHANUEL: requires Lane U in addition to any useful restricted lanes.
+U remains OPEN as a new universal theorem obligation. Its exact mathematical route is not yet established. Do not designate exact realization as the default route or assume a parameter-surjectivity lemma.
 
-## Work order
+## 5. Work order
 
-1. Complete V1–V5 and C1–C4 in the revised PS-B2.2 / PS-B3 files.
-2. Keep Lane M and its Ax dependency separate.
-3. Audit PP-B1 independently; do not infer exponential independence from value independence.
-4. Make U the explicit top-level research question. Test exact tuple realization and the prescribed-point exceptional-set obstruction before proposing any formal bridge.
-5. No universal endpoint assembly until U is proved.
+1. Finish Lane V and its countable transcendence-degree capstone.
+2. Finish Lane P as a distinct pairwise endpoint.
+3. Discharge Lane A for PARTIAL_SCHANUEL's restricted +1 bound.
+4. Investigate Lane PP-B1b independently.
+5. Audit all existing FDSP₂ parameterization endpoints for a genuine universal bridge U.
+6. Formulate and prove U before claiming universal SCHANUEL.
 
-## Evidence
+## 6. Evidence
 
-This is an architectural rearrangement only. No Lean compilation, worker submission, bridge closure, conditional-formal-closure, final certification, or A-Tier promotion is claimed.
+This is a dependency recalibration only. It does not alter source declarations, historical requests, provider assumptions, or evidence status. No compilation or worker submission is made.
