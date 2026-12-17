@@ -58,7 +58,7 @@ theorem lift_finite_independent_values_to_labels
     (hAI : AlgebraicIndependent ℂ (fun t : T => (t : K))) :
     ∃ J : Finset α,
       J ⊆ A ∧
-      J.card = Fintype.card T ∧
+      J.card = hTfinite.toFinset.card ∧
       AlgebraicIndependent ℂ (fun j : J.attach => obs j.1) := by
   classical
   let chooseLabel : T → α := fun t =>
@@ -74,17 +74,16 @@ theorem lift_finite_independent_values_to_labels
       _ = obs (chooseLabel t₂) := by rw [h]
       _ = (t₂ : K) := (hchoose t₂).2
   letI : Fintype T := Fintype.ofFinite T
-  let J : Finset α := Finset.univ.image chooseLabel
+  let J : Finset α := hTfinite.toFinset.image chooseLabel
   have hJsub : J ⊆ A := by
     intro a ha
     rcases Finset.mem_image.mp ha with ⟨t, ht, rfl⟩
     exact (hchoose t).1
   have hJcard : J.card = Fintype.card T := by
-    simpa [J] using
-      (Finset.card_image_of_injective (Finset.univ : Finset T) hchoose_inj)
+    exact Finset.card_image_of_injective _ hchoose_inj
   let toJ : T → J.attach := fun t =>
     ⟨chooseLabel t, Finset.mem_image.mpr
-      ⟨t, Finset.mem_univ _, rfl⟩⟩
+      ⟨t, Finset.mem_toFinset.mpr t.2, rfl⟩⟩
   have htoJ_inj : Function.Injective toJ := by
     intro t₁ t₂ h
     apply Subtype.ext
@@ -153,9 +152,10 @@ theorem finite_independent_subset_exact
     apply Subtype.ext
     apply Subtype.ext
     exact h
+  letI : Fintype T' := Fintype.ofFinite (Set.finite_range val)
   have hsub : T' ⊆ T := by
     rintro z ⟨u, rfl⟩
-    exact u.1.1.2
+    exact u.1.2
   have hfinite : T'.Finite := Set.finite_range val
   have hcard' : Cardinal.mk T' = n + 1 := by
     calc
@@ -188,7 +188,8 @@ theorem lift_exact_finite_independent_values_to_labels
         exact ⟨t, ht, hzt⟩) hT'AI
   have hcardJ : J.card = n + 1 := by
     calc
-      J.card = Fintype.card T' := hJcard
+      J.card = hT'finite.toFinset.card := hJcard
+      _ = Fintype.card T' := by simp
       _ = Cardinal.mk T' := (Cardinal.mk_fintype _).symm
       _ = n + 1 := hT'card
   exact ⟨J, hJA, hcardJ, hJAI⟩
