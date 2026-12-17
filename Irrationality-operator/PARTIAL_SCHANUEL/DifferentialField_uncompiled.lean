@@ -117,6 +117,17 @@ theorem meromorphicDeriv_mul (a b : K) :
   filter_upwards [hderiv, hprod] with z hz₁ hz₂
   simpa [mul_comm, mul_left_comm, mul_assoc] using hz₁.trans hz₂
 
+/-- Differentiation agrees with every meromorphic representative. -/
+theorem meromorphicDeriv_ofFun (f : ℂ → ℂ) (hf : MeromorphicOn f U) :
+    (meromorphicDeriv (⟨(f : G), MeromorphicOn.coe_mem_functionRing hf⟩ : K)).1 =
+      (deriv f : G) := by
+  let a : K := ⟨(f : G), MeromorphicOn.coe_mem_functionRing hf⟩
+  have he : representative a =ᶠ[codiscreteWithin U] f :=
+    Germ.coe_eq.mp (representative_germ a)
+  exact Germ.coe_eq.mpr
+    (MeromorphicOn.deriv_eventuallyEq_codiscreteWithin
+      (representative_meromorphic a) hf he)
+
 /-- The C-linear map induced by complex differentiation. -/
 def derivLinear : K →ₗ[ℂ] K where
   toFun := meromorphicDeriv
