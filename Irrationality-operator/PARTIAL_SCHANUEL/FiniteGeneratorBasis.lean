@@ -36,8 +36,7 @@ theorem finite_generator_basis_card_ge
     (S : Finset K) (hgen : Algebra.IsAlgebraic
       (IntermediateField.adjoin ℂ (S : Set K)) K)
     (n : ℕ)
-    (htr : (n + 1 : Cardinal) ≤
-      Algebra.trdeg ℂ (IntermediateField.adjoin ℂ (S : Set K))) :
+    (htr : (n + 1 : Cardinal) ≤ Algebra.trdeg ℂ K) :
     ∃ T : Set K,
       T ⊆ (S : Set K) ∧ T.Finite ∧
       AlgebraicIndependent ℂ (fun t : T => (t : K)) ∧
