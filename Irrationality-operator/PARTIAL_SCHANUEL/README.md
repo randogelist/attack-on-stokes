@@ -104,3 +104,5 @@ The opt-in Lake library `PartialSchanuel` is registered in `lakefile.toml`; it i
 The formal target is restricted to nonempty finite branch sets, since the `|I|+1` bound is not meaningful for the empty set. The specialization domain is explicitly `{s : ℂ | 1 < s.re + rho * Real.log rho}`.
 
 All source files are uncompiled. The Ax and specialization providers remain explicit proof obligations; no global axiom, `sorry`, or `admit` is introduced.
+
+The capstone also includes `PARTIAL_SCHANUEL_unbounded_finite_rank`: from the finite bound it derives algebraically independent observation subfamilies of arbitrarily large finite size. Together with countability of the observation family, this is the intended `aleph_0` transcendence-degree conclusion; the current Lean source avoids depending on a particular transcendence-degree API.
