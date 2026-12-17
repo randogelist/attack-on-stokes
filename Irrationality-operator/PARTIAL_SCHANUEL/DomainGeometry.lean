@@ -42,8 +42,8 @@ theorem branchDomain_nontrivial (rho : ℝ) : (branchDomain rho).Nontrivial := b
   · change 1 < (3 - rho * Real.log rho) + rho * Real.log rho
     linarith
   · intro h
-    have := congrArg Complex.re h
-    norm_num at this
+    have h' := congrArg Complex.re h
+    linarith
 
 /-- The actual branch domain is preperfect: every point is an accumulation
 point of the domain. This is stronger than mere nonemptiness. -/
@@ -60,7 +60,9 @@ theorem branchDomain_not_discrete (rho : ℝ) :
   obtain ⟨x, hx⟩ := branchDomain_nonempty rho
   have hacc := branchDomain_preperfect rho x hx
   have hbot := (isDiscrete_iff_nhdsNE.mp hdis) x hx
-  exact (by simpa [AccPt] using hacc) hbot
+  have hne : (𝓝[≠] x ⊓ 𝓟 (branchDomain rho)).NeBot := by
+    simpa [AccPt] using hacc
+  exact hne hbot
 
 theorem branchDomain_codiscrete_neBot (rho : ℝ) :
     (codiscreteWithin (branchDomain rho)).NeBot := by
