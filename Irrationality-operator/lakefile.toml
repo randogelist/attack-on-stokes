@@ -280,6 +280,14 @@ globs = [
   "PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialCoefficients",
 ]
 
+# PP-B1 finite-sum derivative layer: isolated opt-in native check.
+[[lean_lib]]
+name = "PairExpFiniteSumCheck"
+roots = []
+globs = [
+  "PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialFiniteSum",
+]
+
 # Universal Prime Monster: opt-in conditional source; unchanged default target.
 [[lean_lib]]
 name = "UniversalPrimeMonsterTheorem"
