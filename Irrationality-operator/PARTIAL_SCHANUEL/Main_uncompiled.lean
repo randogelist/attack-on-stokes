@@ -1,0 +1,48 @@
+import PARTIAL_SCHANUEL.Specialization_uncompiled
+
+/-!
+Conditional source assembly for PARTIAL_SCHANUEL.
+
+All unresolved analytic/Ax and specialization results remain explicit
+provider arguments. No research axiom, sorry, or admit is introduced.
+This file is prepared source only and has not been compiled.
+-/
+
+noncomputable section
+
+namespace NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
+
+/-- The finite numerical PARTIAL_SCHANUEL conclusion, together with
+simultaneous rational linear independence of the branch values. -/
+def PartialSchanuelConclusion
+    (b : ℕ) (c : FrontdoorCode b (0 : ℝ))
+    (rho lambda : ℝ) (hlambda : 0 < lambda)
+    (s₀ : ℂ) : Prop :=
+  (∀ I : Finset ℕ,
+    FinitePartialSchanuelBound b c rho lambda hlambda s₀ I) ∧
+  (∀ I : Finset ℕ,
+    LinearIndependent ℚ
+      (fun k : I => branchFunction b c rho lambda hlambda k.1 s₀))
+
+/-- Prepared conditional theorem. The two providers are explicit proof
+arguments and must be discharged before any unconditional endpoint claim. -/
+theorem PARTIAL_SCHANUEL
+    (b : ℕ) (c : FrontdoorCode b (0 : ℝ)) (hb : 2 ≤ b)
+    (rho lambda : ℝ) (hrho : 0 < rho) (hlambda : 0 < lambda)
+    (hAx : AxFiniteObservationProvider b c hb rho lambda hrho hlambda)
+    (hSpec : NumericalSpecializationProvider b c rho lambda hrho hlambda) :
+    ∃ E : Set ℂ, E.Countable ∧
+      ∀ s₀ : ℂ, s₀ ∉ E →
+        PartialSchanuelConclusion b c rho lambda hlambda s₀ := by
+  refine ⟨hSpec.exceptional, hSpec.exceptional_countable, ?_⟩
+  intro s₀ hs
+  constructor
+  · intro I
+    obtain ⟨J, hJsub, hJcard, hJind⟩ := hAx.finite_bound I
+    exact ⟨J, hJsub, hJcard, hSpec.finite_specializes I J hJsub hJcard hJind s₀ hs⟩
+  · intro I
+    exact hSpec.rational_independence I s₀ hs
+
+end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
+
+end
