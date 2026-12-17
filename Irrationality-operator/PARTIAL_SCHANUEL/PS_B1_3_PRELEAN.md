@@ -145,3 +145,10 @@ Source: `GermTransferPrelude.lean`. This establishes the function-level relation
 ## 14. Current PS11 assessment
 
 PS11 remains PRELEAN IN PROGRESS, not admissible. Two major substeps are now prepared: (i) finite transcendence-basis selection from finite generators, and (ii) analytic rightHalf/codiscrete relation equivalence. Still open: the polynomial-evaluation/germ compatibility adapter, finite value-to-label lifting into `Finset (Nat ⊕ Nat)`, and actual application of the explicit Ax theorem parameter to the FDSP₂ meromorphic differential field. No native submission or closure signal.
+## 15. Finite value-to-label lift implemented
+
+`FiniteGeneratorBasis.lean` now also contains `lift_finite_independent_values_to_labels`. Given a finite label set A, an observation map `obs : α → K`, and a finite algebraically independent value set T contained in `obs '' A`, it chooses one label for each value, proves the chosen label map injective, forms the image Finset J, and transports algebraic independence across the induced equivalence `T ≃ J.attach`.
+
+This removes the abstract value-versus-label obstruction at the generic level. The theorem is statically prepared but not natively compiled. Its integration still needs the `n+1` shrink of the finite transcendence basis and the concrete `branchSupport I` observation map.
+
+Updated PS11 state: finite basis selection implemented; generic label lifting implemented; analytic rightHalf/codiscrete zero transfer implemented. Remaining: assemble the finite `n+1` subset, instantiate the observation-label map on the two FDSP₂ rows, prove polynomial evaluation/germ compatibility, and apply the explicit Ax theorem to the actual meromorphic differential field with PS10 verified.
