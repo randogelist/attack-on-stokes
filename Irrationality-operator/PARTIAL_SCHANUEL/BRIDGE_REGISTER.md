@@ -377,3 +377,28 @@ The active PS-B2.2 specification is replaced by the value-only simultaneous spec
 - No new CI request was submitted. No request state was polled. No `!=!` closure signal, conditional-formal-closure signal, or final certification was issued.
 
 This revision supersedes the earlier linear dependency presentation while preserving all historical PS01–PS14 evidence records and request bindings.
+
+
+## 2026-12-18 — endpoint recalibration toward universal SCHANUEL
+
+The canonical goal spine and hierarchy were corrected against the existing source endpoints. The prior U1 exact-realization suggestion is demoted from a proposed route to an unverified possibility: no existing endpoint currently states surjectivity or exact realization of arbitrary finite Q-linearly independent complex tuples.
+
+The actual inventory is:
+
+- `FDSP2_HYPERTRANSCENDENCE_GERMS`: algebraic independence over C of the indexed jet/ordinary-derivative germ family; selected branch values are a subfamily.
+- `FDSP2_CONTINUUM_DILATIONS`: continuum-indexed independent dilation family over the coefficient field. Cardinality does not imply surjectivity onto C or arbitrary tuple realization.
+- `PARTIAL_SCHANUEL`: conditional restricted finite mixed-rank |I|+1 result, with explicit Ax and numerical-specialization providers.
+- `PAIRWISE_PARTIAL_SCHANUEL`: individual (z_k, exp(z_k)) pair independence route; the analytic argument is on paper, but the exponential-polynomial differential-operator lemma and Lean/native verification remain outstanding.
+- `PARTIAL_PARTIAL_SCHANUEL`: full joint paired independence; PP-B1b remains open.
+
+The Ax-free value-only specialization remains a useful independent component: it can give generic numerical algebraic independence of the value sequence and the aleph-zero lower bound, but not joint value/exponential independence or universal Schanuel.
+
+Implication corrections:
+- `PARTIAL_PARTIAL_SCHANUEL` implies `PARTIAL_SCHANUEL` and `PAIRWISE_PARTIAL_SCHANUEL`.
+- Pairwise independence does not imply joint independence across distinct branch indices.
+- No current restricted endpoint implies universal SCHANUEL.
+- Universal SCHANUEL gives the classical |I| bound on a finite FDSP₂ tuple once its values are Q-linearly independent; it does not give the stronger +1 bound.
+
+The universal bridge U remains a new, unidentified theorem obligation. First inspect the actual parameter maps and existing realization/invariance endpoints; do not assume exact realization, surjectivity, or exceptional-set avoidance.
+
+No source theorem, native evidence, provider discharge, bridge closure, or certification is promoted by this recalibration.
