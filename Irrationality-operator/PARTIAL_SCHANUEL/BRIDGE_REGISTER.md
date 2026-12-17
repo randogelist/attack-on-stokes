@@ -136,3 +136,19 @@ Neither matching workflow result has been observed yet. Both execution states ar
 ## Correction to PS-B1.1 field proof
 
 The exact pinned Mathlib 4.33 connected-domain order theorem is `MeromorphicOn.exists_meromorphicOrderAt_ne_top_iff_forall_mem` (requires `IsConnected U`), not `meromorphicOrderAt_ne_top_of_isPreconnected`. The field implementation now uses the correct theorem and requires `Fact (IsConnected U)`. See the correction in [PS_B1_1_PRELEAN.md](PS_B1_1_PRELEAN.md). The bridge remains OPEN.
+
+## Additional bridge prelean documents
+
+- [PS-B1.2 — constants and rational independence](PS_B1_2_PRELEAN.md)
+- [PS-B1.3 — Ax differential inequality](PS_B1_3_PRELEAN.md)
+- [PS-B2.1 — discrete and countable zero sets](PS_B2_1_PRELEAN.md)
+- [PS-B2.2 — simultaneous countable exceptional set](PS_B2_2_PRELEAN.md)
+- [PS-B3 — exact transcendence-degree equality](PS_B3_PRELEAN.md)
+
+These are proof plans only. Their statuses remain OPEN pending the sequential implementation, native worker diagnostics and exact bridge closure criteria.
+
+## PS-B1.1 mathematical refinement
+
+The branch-function holomorphy input is now reduced to existing FDSP₂ results: `weight_entire`, `mixed_summable`, `LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable`, `LSeries_analyticOnNhd`, and `mixed_eval`. The abscissa bound is `≤ 1 - rho*log(rho)`, matching the exact half-plane `branchDomain rho`. See §18 of [PS-B1.1 PRELEAN](PS_B1_1_PRELEAN.md).
+
+The exact connected-order API correction is recorded in §17. The source now uses `MeromorphicOn.exists_meromorphicOrderAt_ne_top_iff_forall_mem` and `Fact (IsConnected U)`.
