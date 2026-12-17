@@ -60,3 +60,22 @@ No changes to the existing FDSP₂ target, FRONTDOOR targets, KingsTheorem targe
 - Native work pass: not established.
 - Final certification / axiom audit: not established.
 - Published binary: not established.
+
+## Prelean source status
+
+The following source files have been prepared and registered in the opt-in `PartialSchanuel` Lake library:
+
+- `Core_uncompiled.lean`
+- `AxBridge_uncompiled.lean`
+- `Specialization_uncompiled.lean`
+- `Main_uncompiled.lean`
+
+The core imports `FDSP2_HYPERTRANSCENDENCE.main` and extracts the fixed-dilation, zero-derivative branch-shift subfamily from the existing `family_independent` theorem. The branch labels are pairwise distinct for rho > 0.
+
+The capstone remains conditional on two explicit provider records:
+- `AxFiniteObservationProvider`: the exact finite `|I|+1` analytic independence consequence of the differential Ax theorem;
+- `NumericalSpecializationProvider`: one countable exceptional set supporting all finite rational-polynomial specialization tests and rational linear-independence tests.
+
+These are not axioms. Their inhabitants are the remaining mathematical proof work. The Ax provider must be derived from an authenticated one-derivation Ax theorem in the meromorphic differential field; the specialization provider must be proved from zero-set discreteness and countability.
+
+No local Lean execution or compilation was performed. No worker submission was made. Static source preparation is not proof verification.
