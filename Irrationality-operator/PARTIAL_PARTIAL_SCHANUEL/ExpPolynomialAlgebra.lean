@@ -74,4 +74,31 @@ def ExpPolynomialIndependence : Prop :=
     ¬ ∀ w : ℂ,
       (∑ j ∈ S, (p j).eval w * Complex.exp ((j : ℂ) * w)) = 0
 
+/-- Pointwise derivative of one polynomial-exponential frequency. -/
+theorem hasDerivAt_expFrequency (j m : ℕ) (p : Polynomial ℂ) (w : ℂ) :
+    HasDerivAt
+      (fun z : ℂ => p.eval z * Complex.exp ((j : ℂ) * z))
+      ((expFrequencyStep j m p).eval w * Complex.exp ((j : ℂ) * w)
+        + (m : ℂ) * (p.eval w * Complex.exp ((j : ℂ) * w))) w := by
+  have hp : HasDerivAt (fun z : ℂ => p.eval z) (p.derivative.eval w) w :=
+    p.hasDerivAt w
+  have he : HasDerivAt (fun z : ℂ => Complex.exp ((j : ℂ) * z))
+      (Complex.exp ((j : ℂ) * w) * (j : ℂ)) w := by
+    convert (Complex.hasDerivAt_exp ((j : ℂ) * w)).comp w
+      (hasDerivAt_const_mul (j : ℂ)) using 1 <;> ring
+  have hprod := hp.mul he
+  convert hprod using 1 <;>
+    simp [expFrequencyStep, Polynomial.eval_add, Polynomial.eval_mul,
+      Polynomial.eval_C] <;> ring
+
+/-- The differential operator d/dw - m acts on the j-frequency term
+by the polynomial coefficient transformation `expFrequencyStep`. -/
+theorem deriv_expFrequency (j m : ℕ) (p : Polynomial ℂ) (w : ℂ) :
+    deriv (fun z : ℂ => p.eval z * Complex.exp ((j : ℂ) * z)) w
+      - (m : ℂ) * (p.eval w * Complex.exp ((j : ℂ) * w))
+      = (expFrequencyStep j m p).eval w * Complex.exp ((j : ℂ) * w) := by
+  have h := (hasDerivAt_expFrequency j m p w).deriv
+  rw [h]
+  ring
+
 end NumberTheory.FrontdoorSpecialisation2.PairwisePartialSchanuel
