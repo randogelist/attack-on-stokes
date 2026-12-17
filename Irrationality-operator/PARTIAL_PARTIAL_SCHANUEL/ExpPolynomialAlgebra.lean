@@ -26,9 +26,12 @@ theorem hasDerivAt_expFrequency (j : ℕ) (p : Polynomial ℂ) (w : ℂ) :
     p.hasDerivAt w
   have he : HasDerivAt (fun z : ℂ => Complex.exp ((j : ℂ) * z))
       (Complex.exp ((j : ℂ) * w) * (j : ℂ)) w := by
-    convert (Complex.hasDerivAt_exp ((j : ℂ) * w)).comp w
-      (hasDerivAt_const_mul (j : ℂ)) using 1 <;> ring
-  convert hp.mul he using 1 <;> ring
+    simpa [Function.comp_def] using
+      (Complex.hasDerivAt_exp ((j : ℂ) * w)).comp w
+        (hasDerivAt_const_mul (j : ℂ))
+  convert hp.mul he using 1
+  · rfl
+  · ring
 
 /-- The operator d/dw-m acts on one frequency term by expFrequencyStep. -/
 theorem deriv_expFrequency (j m : ℕ) (p : Polynomial ℂ) (w : ℂ) :
