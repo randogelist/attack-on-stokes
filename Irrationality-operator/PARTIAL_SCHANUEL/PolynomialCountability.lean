@@ -1,0 +1,17 @@
+import Mathlib.Algebra.MvPolynomial.Cardinal
+import Mathlib.Data.Rat.Encodable
+
+open Cardinal
+
+namespace NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
+
+/-- All rational polynomial tests on countably many observation labels
+form a countable type, even before restricting to finite subfamilies. -/
+theorem rationalPolynomial_countable (ι : Type) [Countable ι] :
+    Countable (MvPolynomial ι ℚ) := by
+  apply Cardinal.mk_le_aleph0_iff.mp
+  exact MvPolynomial.cardinalMk_le_max.trans
+    (sup_le (sup_le (Cardinal.mk_le_aleph0_iff.mpr inferInstance)
+      (Cardinal.mk_le_aleph0_iff.mpr inferInstance)) le_rfl)
+
+end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
