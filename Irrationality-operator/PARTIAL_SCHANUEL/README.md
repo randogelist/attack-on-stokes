@@ -88,3 +88,19 @@ The branch shifts h_k are the inputs to FDSP₂. The Schanuel inputs are z_k = f
 ## Canonical dependency chain
 
 The ordered derivation is now frozen in [DEPENDENCY_CHAIN.md](DEPENDENCY_CHAIN.md). It records PS-01 through PS-09, including the common analytic domain, Q-linear independence modulo constants, Ax's one-derivation inequality, finite independent-subfamily selection, simultaneous numerical specialization, and the countable endpoint.
+
+
+## Prelean source spine
+
+The initial uncompiled Lean source layer is now present:
+
+- `Core_uncompiled.lean` — exact logarithmic branch shifts, zero-order FDSP₂ jet labels, and extraction of the branch family from `family_independent`.
+- `AxBridge_uncompiled.lean` — explicit finite Ax-observation provider; its discharge must use the meromorphic differential field and the published Ax theorem.
+- `Specialization_uncompiled.lean` — explicit common exceptional-set and numerical specialization provider.
+- `Main_uncompiled.lean` — conditional assembly of the finite numerical conclusion and simultaneous rational linear independence.
+
+The opt-in Lake library `PartialSchanuel` is registered in `lakefile.toml`; it is not a default target. No existing target was changed.
+
+The formal target is restricted to nonempty finite branch sets, since the `|I|+1` bound is not meaningful for the empty set. The specialization domain is explicitly `{s : ℂ | 1 < s.re + rho * Real.log rho}`.
+
+All source files are uncompiled. The Ax and specialization providers remain explicit proof obligations; no global axiom, `sorry`, or `admit` is introduced.
