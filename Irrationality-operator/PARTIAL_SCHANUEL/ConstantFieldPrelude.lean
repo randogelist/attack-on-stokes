@@ -176,3 +176,22 @@ theorem exists_const_of_meromorphicDeriv_eq_zero (a : K)
 end MeromorphicOn.FunctionRing
 
 end
+
+namespace NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
+
+/-- On the actual FDSP₂ half-plane, the constants of the descended
+meromorphic derivation are precisely the complex constant germs. -/
+theorem branchMeromorphicDeriv_constant_field (rho : ℝ)
+    (a : branchMeromorphicField rho)
+    (hD : MeromorphicOn.FunctionRing.meromorphicDeriv a = 0) :
+    ∃ c : ℂ, a =
+      ⟨(fun _ : ℂ => c : ℂ → ℂ),
+        MeromorphicOn.coe_mem_functionRing (MeromorphicOn.const c)⟩ := by
+  letI : Fact (IsConnected (branchDomain rho)) :=
+    ⟨branchDomain_connected rho⟩
+  letI : (codiscreteWithin (branchDomain rho)).NeBot :=
+    branchDomain_codiscrete_neBot rho
+  exact MeromorphicOn.FunctionRing.exists_const_of_meromorphicDeriv_eq_zero
+    a hD (branchDomain_open rho) (branchDomain_connected rho)
+
+end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
