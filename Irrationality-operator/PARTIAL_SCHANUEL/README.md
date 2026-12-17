@@ -111,3 +111,8 @@ The capstone also includes `PARTIAL_SCHANUEL_unbounded_finite_rank`: from the fi
 ## Prelean audit
 
 [PRELEAN_AUDIT.md](PRELEAN_AUDIT.md) records the source-only review, the exact remaining Ax and specialization obligations, and the distinction between unbounded finite rank and a formally assembled aleph-zero transcendence-degree equality. No Lean execution or native verification is claimed.
+
+
+## Differential-field prelean design
+
+[AX_DIFFERENTIAL_FIELD_DESIGN.md](AX_DIFFERENTIAL_FIELD_DESIGN.md) specifies a candidate field of analytic germs at positive real-part infinity, its quotient-rule derivation, the constant-field obligation, and the embedding of FDSP₂ germs. The exact Ax rank term remains to be authenticated; the proposed `|I|+1` bound uses only rank one and must not be strengthened to `2|I|` without further proof.
