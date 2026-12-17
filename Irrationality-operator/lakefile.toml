@@ -255,6 +255,7 @@ roots = []
 globs = [
   "PARTIAL_PARTIAL_SCHANUEL.PairwiseSpecialization",
   "PARTIAL_PARTIAL_SCHANUEL.PairExponential",
+  "PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialAlgebra",
 ]
 
 # Universal Prime Monster: opt-in conditional source; unchanged default target.
