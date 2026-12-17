@@ -22,6 +22,8 @@ theorem deriv_expFrequency_base (j : ℕ) (p : Polynomial ℂ) (w : ℂ) :
     deriv (fun z : ℂ => p.eval z * Complex.exp ((j : ℂ) * z)) w =
       p.derivative.eval w * Complex.exp ((j : ℂ) * w) +
         p.eval w * (Complex.exp ((j : ℂ) * w) * (j : ℂ)) := by
+  change deriv ((fun z : ℂ => p.eval z) *
+    (fun z : ℂ => Complex.exp ((j : ℂ) * z))) w = _
   rw [deriv_mul]
   · simp [deriv_exp, deriv_const_mul]
   · exact p.differentiableAt_eval
