@@ -46,25 +46,20 @@ theorem expFrequencyStep_natDegree
 theorem expFrequencyStep_ne_zero
     {j m : ℕ} (hjm : j < m) {p : Polynomial ℂ} (hp : p ≠ 0) :
     expFrequencyStep j m p ≠ 0 := by
-  intro h
   have hdeg := expFrequencyStep_natDegree hjm p hp
-  rw [h, Polynomial.natDegree_zero] at hdeg
+  by_contra hzero
+  have hz : expFrequencyStep j m p = 0 := by
+    simpa using hzero
+  rw [hz, Polynomial.natDegree_zero] at hdeg
   by_cases hpdeg : p.natDegree = 0
   · have hder : p.derivative = 0 :=
       (Polynomial.derivative_eq_zero).2 hpdeg
-    have hpC : p = Polynomial.C (p.coeff 0) :=
-      Polynomial.eq_C_of_derivative_eq_zero hder
-    have hcoeff : p.coeff 0 ≠ 0 := by
-      intro hz
-      apply hp
-      rw [hpC, hz]
-      simp
     have hc : ((j : ℂ) - (m : ℂ)) ≠ 0 := by
       exact_mod_cast (ne_of_lt hjm)
     have hmul : Polynomial.C ((j : ℂ) - (m : ℂ)) * p ≠ 0 :=
       mul_ne_zero (Polynomial.C_ne_zero.mpr hc) hp
     apply hmul
-    simpa [expFrequencyStep, hder] using h
+    simpa [expFrequencyStep, hder] using hz
   · omega
 
 /-- The finite-support exponential-polynomial independence theorem,
