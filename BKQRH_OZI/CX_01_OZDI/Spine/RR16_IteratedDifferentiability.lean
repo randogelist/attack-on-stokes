@@ -12,11 +12,20 @@ theorem rr_iterated_zeta_differentiable (m : ℕ) (x : ℝ)
     intro he
     rw [he] at hz
     norm_num at hz
-  exact?
+  have ha : AnalyticAt ℂ riemannZeta (x : ℂ) :=
+    analyticOn_riemannZeta _ (by simpa using hn)
+  have hi : AnalyticAt ℂ (iteratedDeriv m riemannZeta) (x : ℂ) := by
+    induction m with
+    | zero => simpa using ha
+    | succ m ih =>
+      rw [iteratedDeriv_succ]
+      exact ih.deriv
+  exact hi.differentiableAt
 
 theorem rr_native_complex_step : RRNativeComplexStep := by
   intro m x hx
   have hd := (rr_iterated_zeta_differentiable m x hx).hasDerivAt
-  convert hd using 1 <;> first | rfl | exact?
+  rw [iteratedDeriv_succ]
+  exact hd
 
 end CX01OZDI
