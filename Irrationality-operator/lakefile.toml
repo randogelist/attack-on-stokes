@@ -224,6 +224,7 @@ globs = [
   "PARTIAL_SCHANUEL.GermAlgebraBackport",
   "PARTIAL_SCHANUEL.MeromorphicFunctionField",
   "PARTIAL_SCHANUEL.ActualDomainField",
+  "PARTIAL_SCHANUEL.ConstantFieldPrelude",
   "PARTIAL_SCHANUEL.PolynomialHolomorphy",
   "PARTIAL_SCHANUEL.PolynomialExclusionComplete",
   "PARTIAL_SCHANUEL.PolynomialExclusion",
