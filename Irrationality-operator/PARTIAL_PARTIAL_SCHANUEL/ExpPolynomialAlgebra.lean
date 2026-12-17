@@ -101,4 +101,45 @@ theorem deriv_expFrequency (j m : ℕ) (p : Polynomial ℂ) (w : ℂ) :
   rw [h]
   ring
 
+/-- The finite exponential-polynomial sum is differentiable, with derivative
+obtained by differentiating each frequency term. -/
+theorem deriv_expPolynomial_sum (S : Finset ℕ)
+    (p : ℕ → Polynomial ℂ) (w : ℂ) :
+    deriv (fun z : ℂ =>
+      ∑ j ∈ S, (p j).eval z * Complex.exp ((j : ℂ) * z)) w =
+      ∑ j ∈ S,
+        ((p j).derivative.eval w + (j : ℂ) * (p j).eval w) *
+          Complex.exp ((j : ℂ) * w) := by
+  rw [deriv_fun_sum]
+  · congr 1
+    ext j
+    rw [deriv_mul]
+    · simp [deriv_expFrequency, expFrequencyStep, sub_add_cancel]
+    · exact (p j).differentiableAt_eval
+    · fun_prop
+  · intro j hj
+    exact ((p j).hasDerivAt w).differentiableAt.mul (by fun_prop)
+
+/-- The operator d/dw-m acts termwise on a finite exponential polynomial.
+This is the finite-sum bridge needed for support elimination. -/
+theorem deriv_sub_frequency_expPolynomial_sum (S : Finset ℕ)
+    (p : ℕ → Polynomial ℂ) (m : ℕ) (w : ℂ) :
+    deriv (fun z : ℂ =>
+      ∑ j ∈ S, (p j).eval z * Complex.exp ((j : ℂ) * z)) w
+      - (m : ℂ) *
+        (∑ j ∈ S, (p j).eval w * Complex.exp ((j : ℂ) * w)) =
+      ∑ j ∈ S,
+        (expFrequencyStep j m (p j)).eval w *
+          Complex.exp ((j : ℂ) * w) := by
+  rw [deriv_expPolynomial_sum]
+  rw [Finset.mul_sum]
+  simp only [Polynomial.eval_add, Polynomial.eval_derivative,
+    Polynomial.eval_mul, Polynomial.eval_C]
+  simp_rw [sub_mul]
+  rw [← Finset.sum_sub_distrib]
+  congr 1
+  ext j
+  simp [expFrequencyStep, sub_mul, add_mul, sub_eq_add_neg]
+  ring
+
 end NumberTheory.FrontdoorSpecialisation2.PairwisePartialSchanuel
