@@ -124,4 +124,4 @@ globs = ["CX_01_RR_OZDI.main"]
 [[lean_lib]]
 name = "BKQRH_DUAL_HB"
 roots = ["BKQRH_DUAL_HB.main"]
-globs = ["BKQRH_DUAL_HB.main", "BKQRH_DUAL_HB.Spine.B01_NativeReceiver", "BKQRH_DUAL_HB.Spine.B08_NativeRealAxis", "BKQRH_DUAL_HB.Spine.B06_EnergyExclusion", "BKQRH_DUAL_HB.Spine.B05_LocalEnergy", "BKQRH_DUAL_HB.Spine.B07_LocalCoverReceiver", "BKQRH_DUAL_HB.Spine.B04_CoverAudit"]
+globs = ["BKQRH_DUAL_HB.main", "BKQRH_DUAL_HB.Spine.B01_NativeReceiver", "BKQRH_DUAL_HB.Spine.B08_NativeRealAxis", "BKQRH_DUAL_HB.Spine.B06_EnergyExclusion", "BKQRH_DUAL_HB.Spine.B05_LocalEnergy", "BKQRH_DUAL_HB.Spine.B07_LocalCoverReceiver", "BKQRH_DUAL_HB.Spine.B04_CoverAudit", "BKQRH_DUAL_HB.Spine.B11_KernelURH"]
