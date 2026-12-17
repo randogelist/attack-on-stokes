@@ -223,6 +223,11 @@ roots = []
 globs = [
   "PARTIAL_SCHANUEL.GermAlgebraBackport",
   "PARTIAL_SCHANUEL.MeromorphicFunctionField",
+  "PARTIAL_SCHANUEL.ActualDomainField",
+  "PARTIAL_SCHANUEL.PolynomialHolomorphy",
+  "PARTIAL_SCHANUEL.PolynomialExclusionComplete",
+  "PARTIAL_SCHANUEL.PolynomialExclusion",
+  "PARTIAL_SCHANUEL.ExponentialCompatibility",
   "PARTIAL_SCHANUEL.DifferentialField_uncompiled",
   "PARTIAL_SCHANUEL.AnalyticZeroSets",
   "PARTIAL_SCHANUEL.PolynomialCountability",
