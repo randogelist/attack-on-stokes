@@ -2,6 +2,8 @@ import PARTIAL_SCHANUEL.AnalyticZeroSets
 
 open Set
 
+noncomputable section
+
 namespace NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 
 /-- Simultaneous exclusion for any countable family of nonzero analytic tests. -/
@@ -19,8 +21,9 @@ theorem countable_analytic_exclusion {ι : Type*} [Countable ι]
   refine ⟨⋃ i, Z i, Set.countable_iUnion hc, ?_, ?_⟩
   · intro z hz
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hz
-    exact hi.2
+    exact (show z ∈ {w | g i w = 0} ∩ U from hi).2
   · intro z hz he i hzero
-    exact he (Set.mem_iUnion.mpr ⟨i, hzero, hz⟩)
+    have hzi : z ∈ Z i := ⟨hzero, hz⟩
+    exact he (Set.mem_iUnion.mpr ⟨i, hzi⟩)
 
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
