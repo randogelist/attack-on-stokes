@@ -25,12 +25,46 @@ theorem iterate_derivative_kills (p : Polynomial ℂ) :
   apply Polynomial.iterate_derivative_eq_zero
   omega
 
-/-- Exact degree preservation for a lower-frequency coefficient operator.
-This is the algebraic core used to prove the transformed coefficient
-remains nonzero. -/
-def LowerFrequencyStepDegree : Prop :=
-  ∀ (j m : ℕ), j < m → ∀ p : Polynomial ℂ, p ≠ 0 →
-    (expFrequencyStep j m p).natDegree = p.natDegree
+/-- A lower-frequency coefficient operator preserves polynomial
+degree, hence cannot kill a nonzero coefficient polynomial. -/
+theorem expFrequencyStep_natDegree
+    {j m : ℕ} (hjm : j < m) (p : Polynomial ℂ) (hp : p ≠ 0) :
+    (expFrequencyStep j m p).natDegree = p.natDegree := by
+  have hc : ((j : ℂ) - (m : ℂ)) ≠ 0 := by
+    exact_mod_cast (ne_of_lt hjm)
+  by_cases hdeg : p.natDegree = 0
+  · have hder : p.derivative = 0 :=
+      (Polynomial.derivative_eq_zero).2 hdeg
+    simp [expFrequencyStep, hder, hc]
+  · have hlt : p.derivative.natDegree < p.natDegree :=
+      Polynomial.natDegree_derivative_lt hdeg
+    rw [expFrequencyStep,
+      Polynomial.natDegree_add_eq_left_of_natDegree_lt hlt]
+    simp [hc]
+
+theorem expFrequencyStep_ne_zero
+    {j m : ℕ} (hjm : j < m) {p : Polynomial ℂ} (hp : p ≠ 0) :
+    expFrequencyStep j m p ≠ 0 := by
+  intro h
+  have hdeg := expFrequencyStep_natDegree hjm p hp
+  rw [h, Polynomial.natDegree_zero] at hdeg
+  by_cases hpdeg : p.natDegree = 0
+  · have hder : p.derivative = 0 :=
+      (Polynomial.derivative_eq_zero).2 hpdeg
+    have hpC : p = Polynomial.C (p.coeff 0) :=
+      Polynomial.eq_C_of_derivative_eq_zero hder
+    have hcoeff : p.coeff 0 ≠ 0 := by
+      intro hz
+      apply hp
+      rw [hpC, hz]
+      simp
+    have hc : ((j : ℂ) - (m : ℂ)) ≠ 0 := by
+      exact_mod_cast (ne_of_lt hjm)
+    have hmul : Polynomial.C ((j : ℂ) - (m : ℂ)) * p ≠ 0 :=
+      mul_ne_zero (Polynomial.C_ne_zero.mpr hc) hp
+    apply hmul
+    simpa [expFrequencyStep, hder] using h
+  · omega
 
 /-- The finite-support exponential-polynomial independence theorem,
 separated as a proof obligation from its analytic use. -/
