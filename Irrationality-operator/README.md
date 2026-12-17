@@ -112,3 +112,8 @@ complete family assembly is Intermediate.Bridge07 and its concrete witness
 extension is Intermediate.Bridge09. The infinite witnessed family is
 Intermediate.Bridge13. See INTERMEDIATE_ADMISSION.md
 for edge-first, bridge-second ordering and the workers 05/09 submission record.
+
+
+## PARTIAL_SCHANUEL — FDSP₂ exponential-transcendence extension
+
+The opt-in package [PARTIAL_SCHANUEL](PARTIAL_SCHANUEL/README.md) develops a restricted numerical Schanuel-type theorem from the FDSP₂ branch-shift family. Its canonical proof chain is [DEPENDENCY_CHAIN.md](PARTIAL_SCHANUEL/DEPENDENCY_CHAIN.md). The prelean Lean source is registered as the non-default `PartialSchanuel` library. Its Ax and generic-specialization providers remain explicit and unproved; no native verification or certification is claimed.
