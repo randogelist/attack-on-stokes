@@ -61,3 +61,26 @@ Thus f and the constant c define the same element of K, so a is the constant c.
 ## Status
 
 The mathematical route is complete on paper, with exact pinned theorem names identified. The Lean proof still requires the explicit neighborhood/ball construction and the analytic identity-principle application. Do not mark PS10 PRELEAN ADMISSIBLE until that construction is written and statically checked. No CI request or closure signal.
+## 7. Implemented prelude lemmas
+
+`ConstantFieldPrelude.lean` now provides:
+
+- `meromorphicDeriv_eq_zero_iff`: D(a)=0 iff the derivative of the selected meromorphic representative vanishes along `codiscreteWithin U`.
+- `exists_analytic_point`: every meromorphic representative has at least one analytic point in U, using `analyticAt_mem_codiscreteWithin`, `self_mem_codiscreteWithin`, and nontriviality of the filter.
+- `deriv_eventually_zero_nhdsNE`: codiscrete derivative vanishing restricts to punctured-neighborhood vanishing at every point of the open domain. It uses `mem_codiscreteWithin_iff_forall_mem_nhdsNE` and the openness of U.
+- `deriv_eventually_zero_nhds`: at an analytic point, punctured-neighborhood derivative zeros upgrade to full-neighborhood zeros by `AnalyticAt.deriv` and `AnalyticAt.frequently_zero_iff_eventually_zero`.
+
+These declarations reduce the analytic core to the local ball construction.
+
+## 8. Remaining local ball construction
+
+Given x from `exists_analytic_point`, use the pinned theorem `AnalyticAt.exists_ball_analyticOnNhd` to obtain r₁>0 with f analytic on `Metric.ball x r₁`. The previous lemma gives `∀ᶠ z in 𝓝 x, deriv f z=0`; use `Metric.mem_nhds_iff` to obtain r₂>0 on which the derivative is zero. Since U is open, obtain r₃>0 with `Metric.ball x r₃ ⊆ U`. Set r to a positive minimum (for example `min r₁ (min r₂ r₃) / 2`).
+
+On B=Metric.ball x r:
+- f is analytic and hence differentiable on B;
+- deriv f is zero on B;
+- B is open and convex, hence preconnected.
+
+Apply `IsOpen.exists_is_const_of_deriv_eq_zero` to obtain c with f=c on B. Then use the connected meromorphic-order propagation argument in §2 to prove f-c is zero as a codiscrete germ on all U.
+
+API note: inspect the exact pinned `Metric.mem_nhds_iff` direction when writing the radius extraction; do not assume the ball inclusion orientation. This is the remaining implementation step before PS10 can be called PRELEAN ADMISSIBLE.
