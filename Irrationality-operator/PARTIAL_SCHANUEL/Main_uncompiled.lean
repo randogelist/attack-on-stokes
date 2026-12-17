@@ -18,7 +18,7 @@ def PartialSchanuelConclusion
     (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma)
     (rho lambda : ℝ) (hlambda : 0 < lambda)
     (s₀ : ℂ) : Prop :=
-  (∀ I : Finset ℕ,
+  (∀ I : Finset ℕ, I.Nonempty →
     FinitePartialSchanuelBound b sigma c rho lambda hlambda s₀ I) ∧
   (∀ I : Finset ℕ,
     LinearIndependent ℚ
@@ -33,16 +33,16 @@ theorem PARTIAL_SCHANUEL
     (hSpec : NumericalSpecializationProvider b sigma c rho lambda hrho hlambda) :
     ∃ E : Set ℂ, E.Countable ∧ E ⊆ branchDomain rho ∧
       ∀ s₀ : ℂ, s₀ ∈ branchDomain rho → s₀ ∉ E →
-        PartialSchanuelConclusion b c rho lambda hlambda s₀ := by
+        PartialSchanuelConclusion b sigma c rho lambda hlambda s₀ := by
   refine ⟨hSpec.exceptional, hSpec.exceptional_countable,
     hSpec.exceptional_subset_domain, ?_⟩
   intro s₀ hdomain hs
   constructor
-  · intro I
+  · intro I hI
     obtain ⟨J, hJsub, hJcard, hJind⟩ := hAx.finite_bound I
-    exact ⟨J, hJsub, hJcard, hSpec.finite_specializes I J hJsub hJcard hJind s₀ hs⟩
+    exact ⟨J, hJsub, hJcard, hSpec.finite_specializes I J hJsub hJcard hI hJind s₀ hdomain hs⟩
   · intro I
-    exact hSpec.rational_independence I s₀ hs
+    exact hSpec.rational_independence I s₀ hdomain hs
 
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 
