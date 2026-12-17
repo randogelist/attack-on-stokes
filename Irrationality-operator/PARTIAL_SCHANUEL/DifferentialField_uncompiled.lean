@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Complex.Basic
 import PARTIAL_SCHANUEL.MeromorphicFunctionField
 import Mathlib.RingTheory.Derivation.Basic
 
@@ -12,10 +13,12 @@ This module is source preparation for the native Leaner-01 work check.
 
 noncomputable section
 
+open Filter Set Topology
+
 namespace MeromorphicOn.FunctionRing
 
 variable {U : Set ℂ}
-  [Fact (IsPreconnected U)] [Fact U.Nontrivial]
+  [Fact (IsConnected U)] [(codiscreteWithin U).NeBot]
 
 local notation "K" => MeromorphicOn.functionRing ℂ ℂ U
 local notation "G" => Germ (codiscreteWithin U) ℂ
