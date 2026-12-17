@@ -125,8 +125,10 @@ theorem meromorphic_eq_const_of_local_eq
   have hzeroNhds : g =ᶠ[𝓝 x] (0 : ℂ) := by
     filter_upwards [Metric.ball_mem_nhds hr] with z hz
     simp [g, hlocal z hz]
+  have hzeroPunct : g =ᶠ[𝓝[≠] x] (0 : ℂ) :=
+    hzeroNhds.filter_mono nhdsWithin_le_nhds
   have htop : meromorphicOrderAt g x = ⊤ :=
-    meromorphicOrderAt_eq_top_iff.mpr hzeroNhds
+    meromorphicOrderAt_eq_top_iff.mpr hzeroPunct
   have hnot : ¬ ∃ y ∈ U, meromorphicOrderAt g y ≠ ⊤ := by
     intro h
     have hall := (hg.exists_meromorphicOrderAt_ne_top_iff_forall_mem hU).mp h
@@ -138,8 +140,7 @@ theorem meromorphic_eq_const_of_local_eq
   have hcodiscrete : {z | g z = 0} ∈ codiscreteWithin U := by
     rw [mem_codiscreteWithin_iff_forall_mem_nhdsNE]
     intro y hy
-    exact (meromorphicOrderAt_eq_top_iff.mp (htopAll y hy)).filter_mono
-      nhdsWithin_le_nhds
+    exact meromorphicOrderAt_eq_top_iff.mp (htopAll y hy)
   have hEq : f =ᶠ[codiscreteWithin U] (fun _ : ℂ => c) := by
     filter_upwards [hcodiscrete] with z hz
     exact sub_eq_zero.mp (by simpa [g] using hz)
