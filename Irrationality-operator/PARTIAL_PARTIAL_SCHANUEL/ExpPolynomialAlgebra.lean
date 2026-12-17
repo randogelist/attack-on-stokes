@@ -310,7 +310,8 @@ theorem expPolynomial_independence_proved : ExpPolynomialIndependence := by
       · have hcard2 : 1 < S.card := by
           have hpos : 0 < S.card := Finset.card_pos.mpr hS
           omega
-        obtain ⟨m, hm⟩ := S.max'_exists hS
+        let m := S.max' hS
+        have hm : m ∈ S := Finset.max'_mem S hS
         have hred := expPolynomial_relation_erases_max S hS p hp hzero
         let T := S.erase m
         let q : ℕ → Polynomial ℂ :=
@@ -318,20 +319,9 @@ theorem expPolynomial_independence_proved : ExpPolynomialIndependence := by
         have hTne : T.Nonempty := by
           by_contra ht
           have hT : T = ∅ := Finset.not_nonempty_iff_eq_empty.mp ht
-          have : S.card = 1 := by
-            have hmS : m ∈ S := Finset.max'_mem S hS
-            have hEq : S = {m} := by
-              ext j
-              simp only [Finset.mem_singleton]
-              by_cases hj : j = m
-              · simp [hj, hmS]
-              · have : j ∈ S.erase m := Finset.mem_erase.mpr ⟨hj, by
-                  have hle := Finset.le_max' j
-                    (show j ∈ S from (Finset.mem_erase.mp (by simpa [T] using hj)).2)
-
-                  exact hle⟩
-                simpa [T, hT] using this
-            simp [hEq]
+          have hcardT : T.card = S.card - 1 :=
+            Finset.card_erase_of_mem hm
+          rw [hT, Finset.card_empty] at hcardT
           omega
         have hTcard : T.card < S.card := by
           simp [T, Finset.card_erase_of_mem (Finset.max'_mem S hS)]
