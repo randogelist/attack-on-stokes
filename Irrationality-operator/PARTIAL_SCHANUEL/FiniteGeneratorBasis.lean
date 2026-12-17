@@ -32,7 +32,7 @@ theorem exists_finite_transcendence_basis_subset
 /-- Ax's finite transcendence-degree bound forces at least n+1 members
 in the finite observation basis extracted above. -/
 theorem finite_generator_basis_card_ge
-    {K : Type*} [Field K] [Algebra ℂ K]
+    {K : Type*} [Field K] [Algebra ℂ K] [FaithfulSMul ℂ K]
     (S : Finset K) (hgen : Algebra.IsAlgebraic
       (IntermediateField.adjoin ℂ (S : Set K)) K)
     (n : ℕ)
