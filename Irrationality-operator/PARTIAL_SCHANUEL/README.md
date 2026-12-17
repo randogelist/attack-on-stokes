@@ -116,3 +116,12 @@ The capstone also includes `PARTIAL_SCHANUEL_unbounded_finite_rank`: from the fi
 ## Differential-field prelean design
 
 [AX_DIFFERENTIAL_FIELD_DESIGN.md](AX_DIFFERENTIAL_FIELD_DESIGN.md) specifies a candidate field of analytic germs at positive real-part infinity, its quotient-rule derivation, the constant-field obligation, and the embedding of FDSP₂ germs. The exact Ax rank term remains to be authenticated; the proposed `|I|+1` bound uses only rank one and must not be strengthened to `2|I|` without further proof.
+
+
+## Frozen closure protocol
+
+The complete six-bridge closure checklist and work protocol are frozen in [BRIDGE_REGISTER.md](BRIDGE_REGISTER.md). The six bridges are PS-B1.1 through PS-B3. Each is closed only after its mathematical derivation, actual Lean proof, all subbridges, and exact native E-worker exit-zero diagnostics are established. Emit `!=!` once per individually closed bridge, with its evidence. A conditional provider-interface build does not close a bridge.
+
+## Current native evidence correction
+
+The four conditional source modules (`Core_uncompiled`, `AxBridge_uncompiled`, `Specialization_uncompiled`, `Main_uncompiled`) were successfully built on `leaner-e-01` in run #1657, request `partial-schanuel-ax01-ba8caec-e01-r6`, with exit code zero. The earlier statements in this README describing those modules as uncompiled are superseded. Their provider assumptions remain unproved; none of the six bridges is closed.
