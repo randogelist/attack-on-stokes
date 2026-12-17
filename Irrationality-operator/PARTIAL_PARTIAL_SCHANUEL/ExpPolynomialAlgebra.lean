@@ -232,4 +232,45 @@ theorem expPolynomial_support_reduction
     simp [htop]
   exact ⟨htop, hlow, hsum⟩
 
+/-- If an exponential polynomial vanishes identically, then every iterate
+of the elimination operator also vanishes identically. -/
+theorem iterate_expEliminationOperator_eq_zero
+    (S : Finset ℕ) (p : ℕ → Polynomial ℂ) (m r : ℕ)
+    (hzero : ∀ w : ℂ, expPolynomial S p w = 0) :
+    ∀ w : ℂ,
+      ((expEliminationOperator m)^[r] (expPolynomial S p)) w = 0 := by
+  have hfun : expPolynomial S p = 0 := funext hzero
+  rw [hfun]
+  simp
+
+/-- The support-reduction lemma transfers an identically zero relation
+to an identically zero relation on the erased support. -/
+theorem expPolynomial_relation_erases_max
+    (S : Finset ℕ) (hS : S.Nonempty)
+    (p : ℕ → Polynomial ℂ) (hp : ∀ j ∈ S, p j ≠ 0)
+    (hzero : ∀ w : ℂ, expPolynomial S p w = 0) :
+    let m := S.max' hS
+    let r := (p m).natDegree + 1
+    let q := (fun q : ℕ → Polynomial ℂ =>
+      (fun j => expFrequencyStep j m (q j))^[r]) p
+    ∀ w : ℂ, expPolynomial (S.erase m) q w = 0 := by
+  classical
+  dsimp
+  let m := S.max' hS
+  let r := (p m).natDegree + 1
+  let F := fun q : ℕ → Polynomial ℂ =>
+    fun j => expFrequencyStep j m (q j)
+  let q := F^[r] p
+  have hiter := iterate_expEliminationOperator_eq_zero S p m r hzero
+  have hcorr := iterate_expEliminationOperator_expPolynomial S p m r
+  have hq : ∀ w : ℂ, expPolynomial S q w = 0 := by
+    intro w
+    have := hiter w
+    rw [hcorr] at this
+    exact this
+  obtain ⟨_, _, herase⟩ := expPolynomial_support_reduction S hS p hp
+  intro w
+  rw [← herase w]
+  exact hq w
+
 end NumberTheory.FrontdoorSpecialisation2.PairwisePartialSchanuel
