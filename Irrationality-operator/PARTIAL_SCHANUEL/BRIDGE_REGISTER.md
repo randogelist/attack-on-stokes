@@ -341,3 +341,17 @@ CORRECTION: `AxOneDerivationInterface.lean` is now decoupled from `ConstantField
 Parent PS11 remains PRELEAN IN PROGRESS, not admissible. Still required: transfer selected observations from the generated-field subtype to Kρ via the injective intermediate-field inclusion (`AlgebraicIndependent.map'`); convert `Fin n × Bool` labels to `Nat ⊕ Nat` with an enumeration of I; instantiate the actual branch observations and prove the Ax hypotheses from PS01/PS09/PS10; obtain native success.
 
 Current parent endpoint accounting unchanged: 6/14 historical native-verified; 4/14 PRELEAN-admissible parent endpoints (PS07–PS10); 4/14 not yet admissible (PS11–PS14). Additional PS11 component checks submitted: finite basis/germ transfer requests against the earlier immutable source, plus the current concrete Ax application request. No parent closure signal.
+## PS11 actual FDSP₂ specialization — PRELEAN continuation
+
+New source modules are registered in the opt-in `PartialSchanuel` Lake library:
+
+- `ModConstantIndependence.lean`: derives Q-linear independence modulo ℂ from algebraic independence via the nonzero affine relation polynomial ΣqᵢXᵢ−c.
+- `BranchValueIndependence.lean`: transfers the existing `branchGerms_independent` result into the actual meromorphic function field, using analytic rightHalf/codiscrete polynomial-relation equivalence.
+- `ActualAxInstantiation.lean`: constructs the actual value/exponential elements in Kρ, supplies the PS09 exponential identity and nonvanishing, and uses the PS10 constant-field theorem as the explicit differential-field hypothesis.
+- `ActualAxFromFDSP2.lean`: composes the finite Ax selection with the analytic germ transfer and returns |I|+1 algebraically independent mixed value/exponential rightHalf germs for every injectively indexed finite family.
+
+CORRECTION: `exists_isTranscendenceBasis_between` expects `Algebra.IsAlgebraic (Algebra.adjoin ℂ S) K`, not the direct `IntermediateField.adjoin` type. `FiniteGeneratorBasis.lean` now exposes the correct ring-adjoin premise. `ConcreteAxGenerators.lean` converts the generated-top intermediate-field result through `IntermediateField.isAlgebraic_adjoin_iff_top` before invoking the pinned transcendence-basis theorem.
+
+The connected PS11 source chain is now prepared, but not natively compiled. It remains conditional on the explicit `AxOneDerivationTheorem` parameter and the PS10 constant-field theorem. The final adapter from `Fin n × Bool` to the frozen `Nat ⊕ Nat` support and integration into `AxFiniteObservationProvider` remain. PS11 is still PRELEAN IN PROGRESS, not admissible. No CI admission or `!=!` signal was made in this cycle.
+
+Accounting unchanged: 6/14 historical native-verified endpoints; 4/14 PRELEAN-admissible parent endpoints (PS07–PS10); 4/14 not yet admissible (PS11–PS14).
