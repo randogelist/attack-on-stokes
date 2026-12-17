@@ -273,4 +273,79 @@ theorem expPolynomial_relation_erases_max
   rw [← herase w]
   exact hq w
 
+/-- A nonzero polynomial cannot vanish at every complex number. -/
+theorem polynomial_ne_zero_has_nonzero_eval
+    {p : Polynomial ℂ} (hp : p ≠ 0) :
+    ∃ w : ℂ, p.eval w ≠ 0 := by
+  exact Polynomial.exists_eval_ne_zero_of_natDegree_lt_card p hp
+    (by simp)
+
+/-- Singleton-support exponential polynomials are nonzero: the exponential
+factor never vanishes and the polynomial has a nonzero evaluation. -/
+theorem expPolynomial_singleton_ne_zero
+    (m : ℕ) {p : Polynomial ℂ} (hp : p ≠ 0) :
+    ¬ ∀ w : ℂ, expPolynomial {m} (fun _ => p) w = 0 := by
+  intro h
+  obtain ⟨w, hw⟩ := polynomial_ne_zero_has_nonzero_eval hp
+  have hz := h w
+  simp only [expPolynomial, Finset.sum_singleton] at hz
+  have he : Complex.exp ((m : ℂ) * w) ≠ 0 := Complex.exp_ne_zero _
+  exact hw (mul_eq_zero.mp hz |>.resolve_right he)
+
+/-- Finite-support exponential-polynomial independence, proved by strong
+induction on support cardinality using the maximal-frequency elimination.
+This is the central PP-B1 algebraic theorem. -/
+theorem expPolynomial_independence_proved : ExpPolynomialIndependence := by
+  classical
+  intro S
+  induction S using Finset.strongInductionOn with
+  | h S ih =>
+      intro p hp hS hzero
+      by_cases hcard : S.card = 1
+      · obtain ⟨m, hm⟩ := Finset.card_eq_one.mp hcard
+        subst S
+        apply expPolynomial_singleton_ne_zero m (hp m (by simp))
+        intro w
+        simpa [expPolynomial] using hzero w
+      · have hcard2 : 1 < S.card := by
+          have hpos : 0 < S.card := Finset.card_pos.mpr hS
+          omega
+        obtain ⟨m, hm⟩ := S.max'_exists hS
+        have hred := expPolynomial_relation_erases_max S hS p hp hzero
+        let T := S.erase m
+        let q : ℕ → Polynomial ℂ :=
+          (fun q j => expFrequencyStep j m (q j))^[(p m).natDegree + 1] p
+        have hTne : T.Nonempty := by
+          by_contra ht
+          have hT : T = ∅ := Finset.not_nonempty_iff_eq_empty.mp ht
+          have : S.card = 1 := by
+            have hmS : m ∈ S := Finset.max'_mem S hS
+            have hEq : S = {m} := by
+              ext j
+              simp only [Finset.mem_singleton]
+              by_cases hj : j = m
+              · simp [hj, hmS]
+              · have : j ∈ S.erase m := Finset.mem_erase.mpr ⟨hj, by
+                  have hle := Finset.le_max' j
+                    (show j ∈ S from (Finset.mem_erase.mp (by simpa [T] using hj)).2)
+
+                  exact hle⟩
+                simpa [T, hT] using this
+            simp [hEq]
+          omega
+        have hTcard : T.card < S.card := by
+          simp [T, Finset.card_erase_of_mem (Finset.max'_mem S hS)]
+        have hTcoeff : ∀ j ∈ T, q j ≠ 0 := by
+          intro j hj
+          have hjS : j ∈ S := (Finset.mem_erase.mp hj).2
+          have hjlt : j < m := lt_of_le_of_ne
+            (Finset.le_max' j hjS) (Ne.symm (Finset.mem_erase.mp hj).1)
+          exact iterate_lower_frequency_ne_zero hjlt
+            ((p m).natDegree + 1) (hp j hjS)
+        have hTzero : ∀ w : ℂ, expPolynomial T q w = 0 := by
+          intro w
+          have h := hred w
+          simpa [T, q, expPolynomial] using h
+        exact ih T hTcard q hTcoeff hTne hTzero
+
 end NumberTheory.FrontdoorSpecialisation2.PairwisePartialSchanuel
