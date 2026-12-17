@@ -256,3 +256,17 @@ Current parent-endpoint accounting: 6/14 native-verified; 4/14 PRELEAN-admissibl
 - PS11 remains not PRELEAN ADMISSIBLE until the right-half-plane-germ to meromorphic-germ transfer and finite label-selection theorem are implemented and statically audited, and PS10's constant-field dependency is natively verified.
 
 Accounting unchanged: 6/14 historical native-verified endpoints; 4/14 PRELEAN-admissible endpoints (PS07–PS10); 4/14 not yet admissible (PS11–PS14). PS11 is in progress but is not counted as admissible. The PS10 R2 request failed; PS07/08 R2 and PS09 R2 have no new observation in this update. No parent closure signal issued.
+## PS11 PRELEAN continuation — finite basis extraction
+
+`FiniteGeneratorBasis.lean` is now registered in the PartialSchanuel Lake library. It uses pinned Mathlib's `exists_isTranscendenceBasis_between` to choose a transcendence basis from a finite generating set, then `IsTranscendenceBasis.cardinalMk_eq_trdeg` to identify its cardinality with the transcendence degree. The generic lemma requires an explicit faithful ℂ-action and algebraicity of the ambient field over the generated subfield.
+
+This closes the abstract finite-value selection argument on paper: the Ax bound gives at least n+1 values in a finite independent basis, and `Finset.exists_subset_card_eq` shrinks it to exactly n+1. The conversion from selected values to the original `Nat ⊕ Nat` observation labels is still open.
+
+### Germ-transfer route
+
+For an analytic polynomial test g on connected Dρ:
+- Right-half-plane germ zero means g vanishes on an entire sufficiently far-right open half-plane, not merely along a sequence. That open half-plane lies in Dρ and supplies a neighborhood of zeros. The pinned identity theorem `AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero` then gives g=0 on Dρ.
+- Codiscrete meromorphic-germ zero gives punctured-neighborhood zeros at every x∈Dρ via `mem_codiscreteWithin_iff_forall_mem_nhdsNE`. Analyticity and `AnalyticAt.frequently_zero_iff_eventually_zero` upgrade this to neighborhood vanishing at any chosen x; the same identity theorem gives g=0 on Dρ.
+- Therefore the two relation tests agree for analytic functions on Dρ. The rightHalf filter-to-open-tail equivalence still needs its short pinned-filter Lean lemma, and the polynomial tests must be shown analytic on Dρ using PS12.
+
+PS11 remains PRELEAN IN PROGRESS: the finite basis theorem is implemented but not natively checked; label lifting and the rightHalf tail adapter are not yet implemented. No submission and no `!=!` signal.
