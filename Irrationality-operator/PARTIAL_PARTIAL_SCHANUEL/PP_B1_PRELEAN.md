@@ -160,3 +160,23 @@ The exponential-polynomial differential-operator lemma has not yet been formaliz
 ## 15. Lake and CI boundary
 
 `PairwiseSpecialization.lean` currently proves the common-exceptional-set construction conditional on `hNonzero`, but the module is not yet registered in a dedicated opt-in Lake library. Do not admit it as if it proved the pairwise nontriviality premise. First add the generic analytic pair theorem and derive `hNonzero` for every nonzero rational polynomial from it. Then register a dedicated pairwise target and assess PRELEAN admissibility.
+## 16. PairExponential.lean theorem boundary
+
+Created `PairExponential.lean` and registered it in the opt-in `PairwisePartialSchanuel` Lake library. It contains:
+
+- `ExpPolynomialIndependence`: the exact finite-frequency exponential-polynomial theorem required by the differential-operator proof.
+- `AnalyticPairExpIndependence`: the generic nonconstant analytic pair theorem stated as a Prop target, not assumed as an axiom.
+- `analytic_nonconstant_open_map`: proved directly from the pinned `AnalyticOnNhd.is_constant_or_isOpen` API.
+- `expPolynomial_analytic`: analyticity of the finite exponential-polynomial composition.
+
+Important evidence boundary: the two independence declarations are targets, not proofs. No `sorry`, `admit`, or global axiom is used. The module therefore does not yet prove PP-B1a.
+
+## 17. PairwiseSpecialization source correction
+
+Corrected the polynomial subtype projection in the test evaluator: the index is `ℕ × {P : MvPolynomial (Fin 2) ℚ // P ≠ 0}`, so evaluation must use `t.2.1`, not the subtype value `t.2`. This is a static source correction, not a native-verified result.
+
+## 18. Current PRELEAN decision
+
+Pairwise specialization remains conditional on the nontriviality of every polynomial test. The generic pair theorem is not yet proved because `ExpPolynomialIndependence` remains the principal open formalization obligation. The open-mapping component is proved and uses the pinned API.
+
+Status: **PRELEAN IN PROGRESS; not admissible for CI.** Do not submit the target until the exponential-polynomial theorem is proved or a verified pinned Mathlib theorem discharges it. No closure signal.
