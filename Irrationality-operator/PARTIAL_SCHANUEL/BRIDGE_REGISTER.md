@@ -1,0 +1,102 @@
+# PARTIAL_SCHANUEL — frozen bridge register
+
+Branch: main  
+Target: PARTIAL_SCHANUEL  
+Status: six-bridge closure plan frozen  
+Parent input: FDSP2_HYPERTRANSCENDENCE_GERMS  
+Successful conditional-source build: Leaner-01, run #1657, exit code 0
+
+## Frozen endpoint
+
+Fix b >= 2, sigma, an admissible FrontdoorCode c, rho>0 and lambda>0. Set
+
+  h_k = rho(log rho + 2 pi i k),
+  f_k(s) = F_{A_c}(s+h_k,lambda),
+  D_rho = {s in C : 1 < Re(s)+rho log rho},
+  z_k = f_k(s_0).
+
+Target: there is a countable E subset D_rho such that for every s_0 in D_rho  E:
+
+1. (z_k) is Q-linearly independent;
+2. for every nonempty finite I subset N,
+
+     trdeg_Q Q(z_k, exp(z_k) : k in I) >= |I|+1;
+
+3. trdeg_Q Q(z_k, exp(z_k) : k in N) = aleph_0.
+
+This is restricted to the FDSP₂-generated branch family. It is not the universal Schanuel conjecture.
+
+## Six frozen bridges
+
+| ID | Frozen bridge | Required closure output | Current status |
+|---|---|---|---|
+| PS-B1.1 | Meromorphic differential field | Construct K=Mer(D_rho), derivation d/ds, characteristic zero, and verify the relevant exponential elements belong to K. | OPEN |
+| PS-B1.2 | Constants and rational independence | Prove Const(K)=C and the selected f_k are Q-linearly independent modulo C. | OPEN |
+| PS-B1.3 | Ax inequality | Authenticate exact Ax theorem/rank term; apply it to every nonempty finite branch family; select |I|+1 algebraically independent elements from {f_k,exp(f_k)}. | OPEN |
+| PS-B2.1 | Discrete-zero-set theorem | Prove a nonzero holomorphic function on connected D_rho has a discrete, countable zero set; formalize countability of rational polynomial tests. | OPEN |
+| PS-B2.2 | Countable exceptional set | Assemble one E for all finite I, polynomial tests and nonzero rational linear combinations; prove Countable E and E subset D_rho. | OPEN |
+| PS-B3 | Exact transcendence-degree equality | Prove countable-generation upper bound and unbounded finite-rank lower bound yield trdeg_Q L=aleph_0. | OPEN |
+
+These six are the complete closure checklist for the frozen endpoint. No seventh bridge is required unless a proof exposes a missing hypothesis or a counterexample.
+
+## Parent and existing compiled source
+
+`Core_uncompiled.lean`, `AxBridge_uncompiled.lean`, `Specialization_uncompiled.lean`, and `Main_uncompiled.lean` all compiled in the successful native build:
+
+- Request: `partial-schanuel-ax01-ba8caec-e01-r6`
+- Worker: `leaner-e-01`
+- Run: `https://github.com/randogelist/test/actions/runs/50167015894`
+- Native job exit: 0
+
+This build proves that the conditional interfaces and their assembly elaborate. It does not discharge the provider assumptions and does not close any of the six mathematical bridges.
+
+## Work protocol for each bridge
+
+Use one of two source-preparation routes, selected according to the bridge:
+
+### Route A — PRELEAN first
+
+1. Inspect the exact parent declarations, relevant Mathlib APIs and dependencies.
+2. Write the on-paper derivation and list every hypothesis.
+3. Prepare the Lean source statically; do not run Lean locally.
+4. Check imports, namespaces, signatures, theorem dependencies, and absence of `sorry`, `admit`, or unapproved axioms.
+5. Submit the scoped target to the authorized native E worker through the pinned CI workflow.
+6. Read the exact request-bound finished result and diagnostics.
+7. If CI fails, repair the reported source issue and submit a new immutable request. Do not treat a source edit as a verified result.
+
+### Route B — direct CI admission
+
+Use only when the bridge's mathematical derivation, exact interfaces and source are already sufficiently settled. Submit the scoped source directly to the authorized native E worker. If CI fails, return to Route A for static diagnosis and repair.
+
+CI is the native compilation/check route. No local Lean/Lake/kernel execution is permitted.
+
+## Closure and signal rule
+
+A bridge is CLOSED only when all of the following hold:
+
+1. Its on-paper derivation is complete, with every hypothesis and dependency explicit.
+2. Its Lean implementation proves the bridge theorem without an unapproved axiom, `sorry`, or `admit`.
+3. The exact bridge target finishes on the authorized native E worker with exit code zero and request-bound diagnostics.
+4. Every subbridge is closed.
+5. The parent bridge theorem is included in the successful Lean-checked dependency chain.
+
+Only then emit the exact signal:
+
+  !=!
+
+Emit `!=!` once per bridge, with its bridge ID and matching evidence. A successful build of a conditional provider interface is not a bridge closure signal. A parent target's exit code zero is not sufficient if it merely accepts the provider as an argument.
+
+After all six bridges are closed, the PARTIAL_SCHANUEL capstone must be rebuilt against the closed providers and checked on the native worker. Only then may the target be marked A-Tier. A-Tierability readiness and successful conditional compilation are not A-Tier verification.
+
+## Current evidence state
+
+- Conditional source build: PASS (run #1657, exit code 0).
+- PS-B1.1: OPEN.
+- PS-B1.2: OPEN.
+- PS-B1.3: OPEN.
+- PS-B2.1: OPEN.
+- PS-B2.2: OPEN.
+- PS-B3: OPEN.
+- `!=!` signals issued: none.
+- Conditional-formal-closure signal: not issued.
+- Final certification: not issued.
