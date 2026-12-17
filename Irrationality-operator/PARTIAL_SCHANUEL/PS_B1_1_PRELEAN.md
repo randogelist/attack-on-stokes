@@ -261,3 +261,29 @@ Still to check in exact source before writing the Lean module:
 5. exact differentiability hypotheses for `deriv_add` and `deriv_mul` and the filter proof that meromorphic functions are analytic/differentiable codiscretely.
 
 PS-B1.1 remains PRELEAN, not closed. No source module has yet been admitted to CI, and no `!=!` signal is issued.
+## 15. Exact connected-domain order lemma — direct field proof
+
+Further inspection of the pinned `Mathlib.Analysis.Meromorphic.Order` source located the precise theorem:
+
+  MeromorphicOn.meromorphicOrderAt_ne_top_of_isPreconnected
+
+Its hypotheses are a meromorphic function on U, a proof `IsPreconnected U`, two points x,y∈U, and finite order at x; it concludes finite order at y. The same pinned file also contains:
+
+  MeromorphicOn.isClopen_setOfPred_meromorphicOrderAt_eq_top
+  MeromorphicOn.exists_meromorphicOrderAt_ne_top_iff_forall
+
+These are sufficient for the field inverse proof. The correct argument is:
+
+1. If the germ of f is nonzero, not every point of U can have order ⊤. Otherwise `meromorphicOrderAt_eq_top_iff` gives a punctured neighborhood of zero at every point. Since U is open, this says f=0 along `codiscreteWithin U`, contradicting the nonzero germ.
+2. Therefore choose x∈U with `meromorphicOrderAt f x ≠ ⊤`.
+3. Apply `meromorphicOrderAt_ne_top_of_isPreconnected` to propagate finite order to every y∈U.
+4. Apply `MeromorphicOn.codiscreteWithin_setOfPred_ne_zero` to obtain eventual nonvanishing.
+5. The reciprocal is meromorphic by `MeromorphicOn.inv`, and multiplication by the reciprocal is 1 on that eventual nonzero set. Thus the germ is invertible.
+
+This removes the previously described need to prove a general meromorphic identity theorem from scratch. It also avoids confusing the newer `FunctionRing` implementation with what exists in the pinned 4.33 source.
+
+### Exact correction to API names
+
+The pinned source's propagation theorem is named `MeromorphicOn.meromorphicOrderAt_ne_top_of_isPreconnected` (not `MeromorphicOn.order_ne_top_of_isPreconnected`). The `exists_order_ne_top_iff_forall` spelling mentioned in newer `Divisor.lean` documentation is not the declaration name in this pinned source; use the actual `meromorphicOrderAt` names above.
+
+PS-B1.1 remains PRELEAN: the mathematical field inverse argument is now reduced to existing pinned lemmas, but the concrete `Kρ` subtype/subalgebra, its field instance, and the descended derivation still need Lean source and native CI verification.
