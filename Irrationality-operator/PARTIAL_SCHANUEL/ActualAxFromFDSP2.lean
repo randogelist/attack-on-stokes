@@ -14,7 +14,7 @@ the common branch domain. -/
 def selectedBranchObservationFunction
     (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma)
     (rho lambda : ℝ) (hlambda : 0 < lambda)
-    (κ : Fin n → ℕ) (j : Fin n × Bool) : ℂ → ℂ :=
+    {n : ℕ} (κ : Fin n → ℕ) (j : Fin n × Bool) : ℂ → ℂ :=
   if j.2 then
     fun s => Complex.exp (branchFunction b sigma c rho lambda hlambda (κ j.1) s)
   else branchFunction b sigma c rho lambda hlambda (κ j.1)
