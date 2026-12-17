@@ -95,14 +95,13 @@ theorem branchGerms_independent
       (branchGerm b sigma c rho lambda hlambda) := by
   have hfamily := family_independent untwisted hb c.property
   have hinj : Function.Injective
-      (fun k : ℕ => Sum.inl (branchJet rho lambda hlambda k) :
-        Generator) := by
+      (fun k : ℕ => (Sum.inl (branchJet rho lambda hlambda k) : Generator)) := by
     intro i j hij
     apply branchJet_injective hrho hlambda
     exact Sum.inl.inj hij
   have hsub := hfamily.comp
     (fun k : ℕ => Sum.inl (branchJet rho lambda hlambda k)) hinj
-  simpa [branchGerm, branchFunction, family, jetGerm] using hsub
+  simpa [branchGerm, branchFunction, branchJet, family, jetGerm] using hsub
 
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 
