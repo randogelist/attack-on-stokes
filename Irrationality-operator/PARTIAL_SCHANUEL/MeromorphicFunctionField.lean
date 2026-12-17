@@ -104,7 +104,7 @@ theorem mul_inv_cancel (hU : IsPreconnected U)
     intro h
     apply ha
     apply Subtype.ext
-    exact (Germ.coe_eq.2 h).symm.trans hfa
+    exact hfa.symm.trans (Germ.coe_eq.2 h)
   have hexists : ∃ u ∈ U, meromorphicOrderAt f u ≠ ⊤ := by
     by_contra hnone
     have htop : ∀ u ∈ U, meromorphicOrderAt f u = ⊤ := by
