@@ -47,3 +47,28 @@ theorem PARTIAL_SCHANUEL
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 
 end
+
+
+/-- The finite PARTIAL_SCHANUEL bounds give arbitrarily large finite
+algebraically independent subfamilies. Since the total observation family
+is countable, this is the formal finite-rank content of the aleph-zero
+transcendence-degree conclusion. -/
+theorem PARTIAL_SCHANUEL_unbounded_finite_rank
+    (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma)
+    (rho lambda : ℝ) (hlambda : 0 < lambda) (s₀ : ℂ)
+    (h : PartialSchanuelConclusion b sigma c rho lambda hlambda s₀) :
+    ∀ n : ℕ,
+      ∃ J : Finset (Nat ⊕ Nat),
+        n ≤ J.card ∧
+        AlgebraicIndependent ℚ
+          (fun j : J.attach =>
+            branchNumericalObservation b sigma c rho lambda hlambda s₀ j.1) := by
+  intro n
+  let I : Finset ℕ := Finset.range (n + 1)
+  have hI : I.Nonempty := by
+    refine ⟨0, ?_⟩
+    simp [I]
+  obtain ⟨J, hJsub, hJcard, hJind⟩ := h.1 I hI
+  have hIcard : I.card = n + 1 := by simp [I]
+  rw [hIcard] at hJcard
+  exact ⟨J, by omega, hJind⟩
