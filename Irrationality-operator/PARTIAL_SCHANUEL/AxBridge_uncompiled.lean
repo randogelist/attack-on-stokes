@@ -25,7 +25,7 @@ f_k and exp(f_k), algebraically independent over C as right-half-plane
 germs. The proof obligation is the analytic differential-field realization
 plus the one-derivation Ax theorem; it is not assumed as a global axiom. -/
 structure AxFiniteObservationProvider
-    (b : ℕ) (c : FrontdoorCode b (0 : ℝ)) (hb : 2 ≤ b)
+    (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma) (hb : 2 ≤ b)
     (rho lambda : ℝ) (hrho : 0 < rho) (hlambda : 0 < lambda) : Prop where
   finite_bound :
     ∀ I : Finset ℕ,
@@ -34,7 +34,7 @@ structure AxFiniteObservationProvider
         J.card = I.card + 1 ∧
         AlgebraicIndependent ℂ
           (fun j : J.attach =>
-            branchObservationGerm b c rho lambda hlambda j.1)
+            branchObservationGerm b sigma c rho lambda hlambda j.1)
 
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 
