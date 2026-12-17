@@ -287,3 +287,19 @@ This removes the previously described need to prove a general meromorphic identi
 The pinned source's propagation theorem is named `MeromorphicOn.meromorphicOrderAt_ne_top_of_isPreconnected` (not `MeromorphicOn.order_ne_top_of_isPreconnected`). The `exists_order_ne_top_iff_forall` spelling mentioned in newer `Divisor.lean` documentation is not the declaration name in this pinned source; use the actual `meromorphicOrderAt` names above.
 
 PS-B1.1 remains PRELEAN: the mathematical field inverse argument is now reduced to existing pinned lemmas, but the concrete `Kρ` subtype/subalgebra, its field instance, and the descended derivation still need Lean source and native CI verification.
+
+## 16. Source implementation and CI admission
+
+The pinned-4.33 field construction has now been written in two modules:
+
+- `GermAlgebraBackport.lean` — local germ-algebra compatibility layer.
+- `MeromorphicFunctionField.lean` — codiscrete meromorphic function ring and field instance.
+
+A descended derivation candidate is written in `DifferentialField_uncompiled.lean`. It chooses meromorphic representatives, defines the derivative germ, and attempts to prove representative independence, C-linearity and Leibniz using `MeromorphicOn.deriv_eventuallyEq_codiscreteWithin`, `MeromorphicOn.analyticAt_mem_codiscreteWithin`, `deriv_add`, `deriv_const_smul`, and `deriv_mul`.
+
+Two immutable native CI requests have been published:
+
+1. `partial-schanuel-b11-field-26eef74-e01-r1`, source `26eef746e9ff15b4b2d2820493c8363edbb1445f`, target `+PARTIAL_SCHANUEL.MeromorphicFunctionField:leanArts`.
+2. `partial-schanuel-b11-deriv-cdb1c28-e01-r1`, source `cdb1c28c38d6b7eabb3ac6f54d7837e34b9b37bd`, target `+PARTIAL_SCHANUEL.DifferentialField_uncompiled:leanArts`.
+
+At the time of this note, no request-bound workflow result has been observed. Both states remain UNKNOWN, not queued/pass/fail. No local Lean execution was performed. PS-B1.1 remains OPEN and `!=!` has not been issued.
