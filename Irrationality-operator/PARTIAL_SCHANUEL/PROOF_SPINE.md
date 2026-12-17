@@ -99,3 +99,7 @@ The field is generated over Q by countably many elements. Its transcendence degr
 6. Assemble the finite and countable transcendence-degree conclusions.
 
 No obligation is discharged merely by this index.
+
+## Canonical ordered chain
+
+[DEPENDENCY_CHAIN.md](DEPENDENCY_CHAIN.md) is the canonical expanded dependency chain. It fixes the common domain, branch indexing, and the order PS-01 through PS-09. Use it as the primary derivation reference; this file remains the compact obligation index.
