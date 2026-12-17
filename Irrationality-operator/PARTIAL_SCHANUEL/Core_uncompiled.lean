@@ -66,7 +66,7 @@ def branchGerm (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma)
 /-- The exponential observation, represented as a right-half-plane germ. -/
 def branchExpGerm (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma)
     (rho lambda : ℝ) (hlambda : 0 < lambda) (k : ℕ) : RightGerm :=
-  germ (fun s => Complex.exp (branchFunction b c rho lambda hlambda k s))
+  germ (fun s => Complex.exp (branchFunction b sigma c rho lambda hlambda k s))
 
 /-- The two observation types: the FDSP value and its exponential. -/
 def branchObservationGerm (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma)
@@ -92,7 +92,7 @@ theorem branchGerms_independent
     (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma) (hb : 2 ≤ b)
     (rho lambda : ℝ) (hrho : 0 < rho) (hlambda : 0 < lambda) :
     AlgebraicIndependent ℂ
-      (branchGerm b c rho lambda hlambda) := by
+      (branchGerm b sigma c rho lambda hlambda) := by
   have hfamily := family_independent untwisted hb c.property
   have hinj : Function.Injective
       (fun k : ℕ => Sum.inl (branchJet rho lambda hlambda k) :
