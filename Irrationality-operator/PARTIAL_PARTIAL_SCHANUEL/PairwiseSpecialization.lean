@@ -56,7 +56,7 @@ theorem pairwise_countable_specialization
   let T : Type := PairTest
   let g : T → ℂ → ℂ := fun t s =>
     MvPolynomial.aeval
-      (fun i => pairObservation b sigma c rho lambda hlambda t.1 i s) t.2
+      (fun i => pairObservation b sigma c rho lambda hlambda t.1 i s) t.2.1
   have hg : ∀ t : T, AnalyticOnNhd ℂ (g t) (branchDomain rho) := by
     intro t
     exact pairPolynomial_analytic b sigma c hb rho lambda hlambda t.1 t.2.1
