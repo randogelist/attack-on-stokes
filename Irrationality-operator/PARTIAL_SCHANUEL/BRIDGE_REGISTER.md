@@ -163,3 +163,8 @@ A corrected immutable request was published after the latest static source corre
 - Target: `+PARTIAL_SCHANUEL.DifferentialField_uncompiled:leanArts`
 
 This supersedes the earlier field/derivation admission candidates for the next source check. No matching execution result has been observed in this turn. Status is UNKNOWN; no compilation pass/failure and no `!=!` signal is claimed.
+
+
+## Rearranged spine (current dependency authority)
+
+See [SPINE_LAYOUT.md](SPINE_LAYOUT.md). Shared holomorphy and domain geometry feed independent functional Ax and numerical specialization paths. PS-B3 depends directly on the strengthened numerical specialization, not Ax. All six IDs and closure criteria remain frozen. Historical statuses above are retained as history; no bridge is promoted. Physical module relocation deferred to preserve active request bindings.
