@@ -22,19 +22,21 @@ structure NumericalSpecializationProvider
     (hrho : 0 < rho) (hlambda : 0 < lambda) : Prop where
   exceptional : Set ℂ
   exceptional_countable : exceptional.Countable
+  exceptional_subset_domain : exceptional ⊆ branchDomain rho
   finite_specializes :
     ∀ (I : Finset ℕ) (J : Finset (Nat ⊕ Nat)),
       J ⊆ branchSupport I →
+      I.Nonempty →
       J.card = I.card + 1 →
       AlgebraicIndependent ℂ
         (fun j : J.attach =>
           branchObservationGerm b sigma c rho lambda hlambda j.1) →
-      ∀ s₀ : ℂ, s₀ ∉ exceptional →
+      ∀ s₀ : ℂ, s₀ ∈ branchDomain rho → s₀ ∉ exceptional →
         AlgebraicIndependent ℚ
           (fun j : J.attach =>
             branchNumericalObservation b sigma c rho lambda hlambda s₀ j.1)
   rational_independence :
-    ∀ (I : Finset ℕ) (s₀ : ℂ), s₀ ∉ exceptional →
+    ∀ (I : Finset ℕ) (s₀ : ℂ), s₀ ∈ branchDomain rho → s₀ ∉ exceptional →
       LinearIndependent ℚ
         (fun k : I =>
           branchFunction b sigma c rho lambda hlambda k.1 s₀)
@@ -43,7 +45,7 @@ structure NumericalSpecializationProvider
 algebraically independent subfamily of size |I|+1 among z_k and exp(z_k).
 This avoids depending on a particular transcendence-degree API. -/
 def FinitePartialSchanuelBound
-    (b : ℕ) (c : FrontdoorCode b sigma)
+    (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma)
     (rho lambda : ℝ) (hlambda : 0 < lambda)
     (s₀ : ℂ) (I : Finset ℕ) : Prop :=
   ∃ J : Finset (Nat ⊕ Nat),
@@ -51,7 +53,7 @@ def FinitePartialSchanuelBound
     J.card = I.card + 1 ∧
     AlgebraicIndependent ℚ
       (fun j : J.attach =>
-        branchNumericalObservation b c rho lambda hlambda s₀ j.1)
+        branchNumericalObservation b sigma c rho lambda hlambda s₀ j.1)
 
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 
