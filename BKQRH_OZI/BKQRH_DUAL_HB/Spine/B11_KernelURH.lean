@@ -1,4 +1,6 @@
 import BKQRH_DUAL_HB.Spine.B07_LocalCoverReceiver
+import BKQRH_DUAL_HB.Spine.B08_NativeRealAxis
+import BKQRH_OZDI.Spine.Reverse
 
 noncomputable section
 namespace BKQRHDualHB
@@ -35,7 +37,11 @@ theorem kernel_transfer (h : URH_kernel) :
     AllOddIrrational ↔ OZDI.Statement := by
   -- The reverse implication uses the native odd-value projection.
   exact ⟨fun _ => kernel_urh_to_ozdi h, fun _ => by
-    exact all_odd_of_ozdi (kernel_urh_to_ozdi h)⟩
+    apply BKQRH_OZDI.reverse_of_real_axis (kernel_urh_to_ozdi h)
+    intro k hk
+    have hx : (1 : ℝ) < ((2 * k + 1 : ℕ) : ℝ) := by
+      exact_mod_cast (show 1 < 2 * k + 1 by omega)
+    simpa using native_real_axis ((2 * k + 1 : ℕ) : ℝ) hx⟩
 
 end BKQRHDualHB
 #print axioms BKQRHDualHB.kernel_urh_iff_ozdi
