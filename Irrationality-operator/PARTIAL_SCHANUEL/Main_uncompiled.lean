@@ -27,7 +27,7 @@ def PartialSchanuelConclusion
 /-- Prepared conditional theorem. The two providers are explicit proof
 arguments and must be discharged before any unconditional endpoint claim. -/
 theorem PARTIAL_SCHANUEL
-    (b : ℕ) (c : FrontdoorCode b sigma) (hb : 2 ≤ b)
+    (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma) (hb : 2 ≤ b)
     (rho lambda : ℝ) (hrho : 0 < rho) (hlambda : 0 < lambda)
     (hAx : AxFiniteObservationProvider b sigma c hb rho lambda hrho hlambda)
     (hSpec : NumericalSpecializationProvider b sigma c rho lambda hrho hlambda) :
@@ -39,8 +39,8 @@ theorem PARTIAL_SCHANUEL
   intro s₀ hdomain hs
   constructor
   · intro I hI
-    obtain ⟨J, hJsub, hJcard, hJind⟩ := hAx.finite_bound I
-    exact ⟨J, hJsub, hJcard, hSpec.finite_specializes I J hJsub hJcard hI hJind s₀ hdomain hs⟩
+    obtain ⟨J, hJsub, hJcard, hJind⟩ := hAx.finite_bound I hI
+    exact ⟨J, hJsub, hJcard, hSpec.finite_specializes I J hJsub hI hJcard hJind s₀ hdomain hs⟩
   · intro I
     exact hSpec.rational_independence I s₀ hdomain hs
 
