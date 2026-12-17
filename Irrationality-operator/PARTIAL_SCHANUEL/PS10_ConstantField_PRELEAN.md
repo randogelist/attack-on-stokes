@@ -1,0 +1,63 @@
+# PS10 — constant field of the actual meromorphic differential field
+
+Status: PRELEAN IN PROGRESS; not yet admissible.
+Depends on: PS04, PS05, PS09.
+Pinned foundation: Lean 4.33.0 / Mathlib db584cd6d46c92f209a44c0f1c829460d327499d.
+
+## Target
+
+For U = branchDomain rho and K = MeromorphicOn.functionRing ℂ ℂ U with derivative D from DifferentialField_uncompiled, prove
+
+  D a = 0 ↔ ∃ c : ℂ, a = algebraMap ℂ K c.
+
+The right-to-left implication follows because D is a ℂ-derivation. The substantive direction is that a meromorphic function with zero derivative germ is constant as a meromorphic germ on connected U.
+
+## Proof route
+
+Choose a meromorphic representative f of a. The equality D a=0, together with the representative-compatibility theorem, gives
+
+  deriv f =ᶠ[codiscreteWithin U] 0.
+
+The actual domain is preperfect and its codiscrete filter is nontrivial (PS09). Hence the set of points where f is analytic is nonempty: use MeromorphicOn.analyticAt_mem_codiscreteWithin and Filter.Eventually.exists.
+
+Choose x∈U with AnalyticAt ℂ f x. At x, f is analytic on some neighborhood. Its derivative is analytic there. From the codiscrete germ equality and mem_codiscreteWithin_iff_forall_mem_nhdsNE, deriv f vanishes eventually in the punctured neighborhood of x. Apply the pinned theorem
+
+  AnalyticAt.frequently_zero_iff_eventually_zero
+
+to conclude deriv f=0 on a full neighborhood of x.
+
+Shrink to an open ball B around x contained in U and in the analytic neighborhood. The derivative is analytic on B. The analytic identity principle AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq (or the pinned equivalent eqOn_zero_of_preconnected_of_eventuallyEq_zero) propagates deriv f=0 from the neighborhood of x to all of B. The ball is convex, hence preconnected. Then
+
+  IsOpen.exists_is_const_of_deriv_eq_zero
+
+gives a constant c with f=c on B.
+
+Set g=f-c. It is meromorphic on U and has order ⊤ at x because it vanishes on a neighborhood of x. The pinned meromorphic connected-order theorem
+
+  MeromorphicOn.exists_meromorphicOrderAt_ne_top_iff_forall_mem
+
+shows that if g had finite order at any point, it would have finite order at every point, contradicting order ⊤ at x. Therefore meromorphicOrderAt g y = ⊤ for every y∈U. By meromorphicOrderAt_eq_top_iff and mem_codiscreteWithin_iff_forall_mem_nhdsNE, g=0 along codiscreteWithin U.
+
+Thus f and the constant c define the same element of K, so a is the constant c.
+
+## Exact API facts inspected
+
+- MeromorphicOn.analyticAt_mem_codiscreteWithin — available in pinned Mathlib.Analysis.Meromorphic.Basic.
+- AnalyticAt.frequently_zero_iff_eventually_zero — available in pinned Mathlib.Analysis.Analytic.IsolatedZeros; it converts frequent zeros on 𝓝[≠] x to eventual zero on 𝓝 x.
+- AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq / eqOn_zero_of_preconnected_of_eventuallyEq_zero — identity principle in pinned Mathlib.Analysis.Analytic.IsolatedZeros.
+- IsOpen.exists_is_const_of_deriv_eq_zero — available in pinned Mathlib.Analysis.Calculus.MeanValue.
+- MeromorphicOn.exists_meromorphicOrderAt_ne_top_iff_forall_mem — available in pinned Mathlib.Analysis.Meromorphic.Order.
+- meromorphicOrderAt_eq_top_iff — used in the existing meromorphic field construction.
+- mem_codiscreteWithin_iff_forall_mem_nhdsNE — available in pinned Mathlib.Topology.DiscreteSubset.
+
+## Formalization hazards
+
+1. Do not claim f is analytic on all U; meromorphic f may have poles. Construct a ball around an analytic point.
+2. Keep the two filters distinct: the codiscrete equality gives eventual equality on punctured neighborhoods; the analytic isolated-zero theorem upgrades it to a full neighborhood.
+3. The meromorphic order propagation theorem is connected-domain sensitive and requires IsConnected U.
+4. The proof concludes equality in the meromorphic germ field, not pointwise equality of chosen representatives at every point.
+5. The proof must use the exact derivative representative-compatibility lemma from PS05.
+
+## Status
+
+The mathematical route is complete on paper, with exact pinned theorem names identified. The Lean proof still requires the explicit neighborhood/ball construction and the analytic identity-principle application. Do not mark PS10 PRELEAN ADMISSIBLE until that construction is written and statically checked. No CI request or closure signal.
