@@ -44,4 +44,26 @@ theorem branchFunction_analytic
   exact mixed_eval untwisted (weight_entire hb c.property)
     (branchShift rho k) (lambda : ℂ) 0 0 hshift
 
+/-- The exponential observations are holomorphic on the same domain. -/
+theorem branchExp_analytic
+    (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma) (hb : 2 ≤ b)
+    (rho lambda : ℝ) (hlambda : 0 < lambda) (k : ℕ) :
+    AnalyticOnNhd ℂ
+      (fun s => Complex.exp (branchFunction b sigma c rho lambda hlambda k s))
+      (branchDomain rho) := by
+  intro s hs
+  exact Complex.analyticAt_exp.comp
+    (branchFunction_analytic b sigma c hb rho lambda hlambda k s hs)
+
+/-- Both types of numerical observations share the holomorphic domain. -/
+theorem branchObservation_analytic
+    (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma) (hb : 2 ≤ b)
+    (rho lambda : ℝ) (hlambda : 0 < lambda) (j : Nat ⊕ Nat) :
+    AnalyticOnNhd ℂ
+      (fun s => branchNumericalObservation b sigma c rho lambda hlambda s j)
+      (branchDomain rho) := by
+  cases j with
+  | inl k => exact branchFunction_analytic b sigma c hb rho lambda hlambda k
+  | inr k => exact branchExp_analytic b sigma c hb rho lambda hlambda k
+
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
