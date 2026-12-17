@@ -140,7 +140,9 @@ theorem meromorphic_eq_const_of_local_eq
   have hcodiscrete : {z | g z = 0} ∈ codiscreteWithin U := by
     rw [mem_codiscreteWithin_iff_forall_mem_nhdsNE]
     intro y hy
-    exact meromorphicOrderAt_eq_top_iff.mp (htopAll y hy)
+    exact Filter.mem_of_superset
+      (meromorphicOrderAt_eq_top_iff.mp (htopAll y hy))
+      (by intro z hz; exact Or.inl hz)
   have hEq : f =ᶠ[codiscreteWithin U] (fun _ : ℂ => c) := by
     filter_upwards [hcodiscrete] with z hz
     exact sub_eq_zero.mp (by simpa [g] using hz)
