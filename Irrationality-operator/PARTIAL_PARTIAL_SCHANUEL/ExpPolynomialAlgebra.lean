@@ -30,7 +30,8 @@ theorem hasDerivAt_expFrequency (j : ℕ) (p : Polynomial ℂ) (w : ℂ) :
       (Complex.hasDerivAt_exp ((j : ℂ) * w)).comp w
         (hasDerivAt_const_mul (j : ℂ))
   convert hp.mul he using 1
-  · rfl
+  · funext z
+    rfl
   · ring
 
 /-- The operator d/dw-m acts on one frequency term by expFrequencyStep. -/
