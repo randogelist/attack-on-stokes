@@ -120,3 +120,8 @@ globs = ["CX_01_OZDI.main","CX_01_OZDI.Spine.R00_FaithfulEvaluation","CX_01_OZDI
 name = "CX_01_RR_OZDI"
 roots = ["CX_01_RR_OZDI.main"]
 globs = ["CX_01_RR_OZDI.main"]
+
+[[lean_lib]]
+name = "BKQRH_DUAL_HB"
+roots = ["BKQRH_DUAL_HB.main"]
+globs = ["BKQRH_DUAL_HB.main", "BKQRH_DUAL_HB.Spine.B01_NativeReceiver", "BKQRH_DUAL_HB.Spine.B08_NativeRealAxis"]
