@@ -135,7 +135,7 @@ theorem finite_independent_subset_exact
     intro u v h
     apply Subtype.ext
     apply Subtype.ext
-    exact congrArg Subtype.val h
+    exact h
   let T' : Set K := Set.range val
   let toT' : V → T' := fun u => ⟨val u, ⟨u, rfl⟩⟩
   have htoT'inj : Function.Injective toT' := by
