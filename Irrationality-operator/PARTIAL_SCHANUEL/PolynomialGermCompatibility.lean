@@ -41,8 +41,9 @@ theorem polynomial_relation_transfer
   let g : ℂ → ℂ := fun z => MvPolynomial.aeval (fun i => f i z) P
   have hg : AnalyticOnNhd ℂ g U := by
     exact AnalyticOnNhd.aeval_mvPolynomial hf P
-  change g =ᶠ[NumberTheory.FrontdoorSpecialisation2.Hyper.rightHalf] 0 ↔
-    g =ᶠ[codiscreteWithin U] 0
+  change (g : Germ NumberTheory.FrontdoorSpecialisation2.Hyper.rightHalf ℂ) = 0 ↔
+    (g : Germ (codiscreteWithin U) ℂ) = 0
+  rw [Germ.coe_eq, Germ.coe_eq]
   exact analytic_zero_rightHalf_iff_codiscrete hU hOpen hTail hg
 
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
