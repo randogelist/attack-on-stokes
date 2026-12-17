@@ -627,3 +627,23 @@ R11 failed with a precise mismatch: `HasDerivAt.mul hp he` elaborated to the pro
 Preflight confirms exact source and Lake module registration. Initial workflow lookup returned no associated run; execution is UNKNOWN.
 
 R12 tests the reduced derivative core only. No native pass or PP-B1 closure is claimed.
+## 58. R12 product-rule diagnosis and R13 derivative rewrite
+
+R12 failed because the `HasDerivAt.mul` result carried a different inferred normed-field/additive-structure instance from the target. Reordering the product did not resolve that instance mismatch. The same result also showed the derivative expression factorization differs: `exp*p' + j*(exp*p)` versus `exp*(p'+j*p)`.
+
+**CORRECTION:** Removed the `HasDerivAt.mul` route entirely. `ExpPolynomialAlgebra.lean` now proves the base derivative using `deriv_mul` with explicit `DifferentiableAt` hypotheses for polynomial evaluation and the exponential. The elimination identity is derived from that pointwise derivative formula. This avoids the coercion-sensitive derivative structure mismatch.
+
+New declarations: `deriv_expFrequency_base` and rebuilt `deriv_expFrequency`.
+
+## 59. R13 submission
+
+- Request: `ppsch-expalg-b007615-e01-r13`.
+- Source commit: `b00761513fe8dd9438b269927b49b03c819e3ddc`.
+- Request publication commit: `9695de88b97c5bac0a489283c67ce6634ecda502`.
+- Package: `Irrationality-operator`.
+- Target: `+PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialAlgebra:leanArts`.
+- Worker: `leaner-e-01`.
+
+Preflight confirmed the exact module target and both derivative declarations. Initial workflow lookup returned no run; execution is UNKNOWN.
+
+R13 checks only the derivative core. No native pass or PP-B1 closure is claimed.
