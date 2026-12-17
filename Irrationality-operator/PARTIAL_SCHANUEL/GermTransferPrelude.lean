@@ -42,7 +42,7 @@ right-half-plane germ is equivalent to vanishing as a codiscrete meromorphic
 germ on the domain. The proof uses the open right tail and the analytic
 identity theorem in both directions. -/
 theorem analytic_zero_rightHalf_iff_codiscrete
-    {U : Set ℂ} (hU : IsConnected U)
+    {U : Set ℂ} (hU : IsConnected U) (hOpen : IsOpen U)
     (hTail : ∀ᶠ z in rightHalf, z ∈ U)
     {f : ℂ → ℂ} (hf : AnalyticOnNhd ℂ f U) :
     f =ᶠ[rightHalf] (0 : ℂ → ℂ) ↔
@@ -71,9 +71,14 @@ theorem analytic_zero_rightHalf_iff_codiscrete
     obtain ⟨x, hx⟩ := hU.nonempty
     have hpunct :=
       (mem_codiscreteWithin_iff_forall_mem_nhdsNE.mp hset) x hx
+    have hpunct0 : ∀ᶠ z in 𝓝[≠] x, f z = 0 := by
+      filter_upwards [hpunct, hOpen.mem_nhds hx] with z hz hzU
+      rcases hz with hz | hz
+      · exact hz
+      · exact (hz hzU).elim
     have hEq : EqOn f 0 U :=
       hf.eqOn_zero_of_preconnected_of_frequently_eq_zero
-        hU.isPreconnected hx hpunct.frequently
+        hU.isPreconnected hx hpunct0.frequently
     filter_upwards [hTail] with z hz
     exact hEq hz
 
