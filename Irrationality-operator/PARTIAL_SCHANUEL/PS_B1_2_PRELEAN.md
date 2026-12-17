@@ -24,7 +24,7 @@ Take a∈K with D(a)=0 and choose a meromorphic representative f on U.
 
 1. The equality D(a)=0 says `deriv f =ᶠ[codiscreteWithin U] 0`.
 2. `MeromorphicOn.analyticAt_mem_codiscreteWithin` supplies points where f is analytic; choose x∈U with `AnalyticAt ℂ f x`.
-3. Since f is meromorphic on U and analytic at x, `MeromorphicOn.eventually_analyticAt` plus openness of U gives a neighborhood V⊂U on which f is analytic. The derivative is analytic on V by `AnalyticOnNhd.deriv_of_isOpen`.
+3. Since f is analytic at x, `AnalyticAt.eventually_analyticAt` plus openness of U gives a neighborhood V⊂U on which f is analytic. The derivative is analytic on V by `AnalyticOnNhd.deriv_of_isOpen`.
 4. The germ equality D(a)=0 gives frequent zeros of `deriv f` in every sufficiently small punctured neighborhood of x. Apply the analytic isolated-zero theorem (`AnalyticAt.frequently_eq_iff_eventually_eq`, or the equivalent pinned analytic identity lemma) to obtain `deriv f=0` on a neighborhood of x.
 5. Use `IsOpen.exists_is_const_of_deriv_eq_zero` on a small connected ball V to obtain c∈ℂ such that f=c on V.
 6. The meromorphic function f-c therefore has order ⊤ at a point of U. The pinned connected-order theorem `MeromorphicOn.exists_meromorphicOrderAt_ne_top_iff_forall_mem` implies its order is ⊤ at every point of U. By `meromorphicOrderAt_eq_top_iff` and `mem_codiscreteWithin_iff_forall_mem_nhdsNE`, f-c is zero along `codiscreteWithin U`.
@@ -56,7 +56,7 @@ Important: the transfer is not merely injectivity of arbitrary function germs. I
 
 - PS-B1.1: field K, embedding of constants, induced derivation.
 - `MeromorphicOn.analyticAt_mem_codiscreteWithin`.
-- `MeromorphicOn.eventually_analyticAt`.
+- `AnalyticAt.eventually_analyticAt`.
 - `AnalyticOnNhd.deriv_of_isOpen`.
 - `AnalyticAt.frequently_eq_iff_eventually_eq` (exact pinned signature to be checked).
 - `IsOpen.exists_is_const_of_deriv_eq_zero` from `Mathlib.Analysis.Calculus.MeanValue`.
