@@ -29,7 +29,8 @@ theorem rationalAffineRelation_ne_zero {n : ℕ} (q : Fin n → ℚ)
   have hqi : (rationalAffineRelation q c).coeff (Finsupp.single i 1) = (q i : ℂ) := by
     simp [rationalAffineRelation, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X, hi]
   rw [hqi] at hcoeff
-  exact hi (by exact_mod_cast hcoeff)
+  have hqi0 : (q i : ℂ) = 0 := by simpa using hcoeff
+  exact hi (by exact_mod_cast hqi0)
 
 /-- Algebraic independence over ℂ implies rational linear independence
 modulo the constant field ℂ. -/
