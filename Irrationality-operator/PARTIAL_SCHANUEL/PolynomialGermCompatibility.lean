@@ -2,6 +2,8 @@ import PARTIAL_SCHANUEL.GermTransferPrelude
 import Mathlib.Algebra.MvPolynomial.Basic
 import Mathlib.Analysis.Analytic.Polynomial
 
+open scoped NumberTheory.FrontdoorSpecialisation2.Hyper
+
 noncomputable section
 
 namespace NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
@@ -45,6 +47,26 @@ theorem polynomial_relation_transfer
     (g : Germ (codiscreteWithin U) ℂ) = 0
   rw [Germ.coe_eq, Germ.coe_eq]
   exact analytic_zero_rightHalf_iff_codiscrete hU hOpen hTail hg
+
+/-- Algebraic independence of an analytic observation family is equivalent
+for the right-half-plane and codiscrete germ realizations on the common
+connected open domain. -/
+theorem analytic_germ_algebraicIndependent_iff
+    {U : Set ℂ} (hU : IsConnected U) (hOpen : IsOpen U)
+    (hTail : ∀ᶠ z in NumberTheory.FrontdoorSpecialisation2.Hyper.rightHalf, z ∈ U)
+    {ι : Type*} (f : ι → ℂ → ℂ)
+    (hf : ∀ i, AnalyticOnNhd ℂ (f i) U) :
+    AlgebraicIndependent ℂ
+        (fun i => Filter.Germ.coeRingHom
+          NumberTheory.FrontdoorSpecialisation2.Hyper.rightHalf (f i)) ↔
+      AlgebraicIndependent ℂ
+        (fun i => Filter.Germ.coeRingHom (codiscreteWithin U) (f i)) := by
+  rw [algebraicIndependent_iff, algebraicIndependent_iff]
+  constructor
+  · intro h P hp
+    exact h P ((polynomial_relation_transfer hU hOpen hTail f hf P).mpr hp)
+  · intro h P hp
+    exact h P ((polynomial_relation_transfer hU hOpen hTail f hf P).mp hp)
 
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 
