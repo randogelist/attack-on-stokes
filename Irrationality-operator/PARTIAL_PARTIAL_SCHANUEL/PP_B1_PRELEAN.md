@@ -647,3 +647,23 @@ New declarations: `deriv_expFrequency_base` and rebuilt `deriv_expFrequency`.
 Preflight confirmed the exact module target and both derivative declarations. Initial workflow lookup returned no run; execution is UNKNOWN.
 
 R13 checks only the derivative core. No native pass or PP-B1 closure is claimed.
+## 60. R13 observation and R14 source correction
+
+R13 (`ppsch-expalg-b007615-e01-r13`) was last observed in progress. It tests the `deriv_mul` base derivative declaration.
+
+Static source review then found a downstream stale reference: `deriv_expFrequency` still invoked the removed `hasDerivAt_expFrequency` theorem. This was an internal source dependency error introduced during the switch from `HasDerivAt.mul` to `deriv_mul`.
+
+**CORRECTION:** Rewrote `deriv_expFrequency` to invoke `deriv_expFrequency_base` directly, then normalize the coefficient expression. This makes the dependency chain explicit and removes the stale reference.
+
+## 61. R14 submission
+
+- Request: `ppsch-expalg-f28f805-e01-r14`.
+- Source commit: `f28f805379e74ee0f6671f0480fa92729b804515`.
+- Request publication commit: `b3d89a37cf46c26be996f7b764f859a59b1896f4`.
+- Package: `Irrationality-operator`.
+- Target: `+PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialAlgebra:leanArts`.
+- Worker: `leaner-e-01`.
+
+Preflight confirmed the exact module remains registered and the downstream theorem now uses `deriv_expFrequency_base`. Initial workflow lookup returned no run; execution is UNKNOWN.
+
+R14 checks the reduced derivative core with the stale dependency removed. It does not yet include or verify finite-support exponential-polynomial independence.
