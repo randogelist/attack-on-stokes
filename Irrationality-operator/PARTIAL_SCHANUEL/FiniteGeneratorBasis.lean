@@ -58,7 +58,7 @@ theorem lift_finite_independent_values_to_labels
     (hAI : AlgebraicIndependent ℂ (fun t : T => (t : K))) :
     ∃ J : Finset α,
       J ⊆ A ∧
-      J.card = hTfinite.toFinset.card ∧
+      J.card = Fintype.card T ∧
       AlgebraicIndependent ℂ (fun j : J.attach => obs j.1) := by
   classical
   let chooseLabel : T → α := fun t =>
@@ -73,16 +73,17 @@ theorem lift_finite_independent_values_to_labels
       (t₁ : K) = obs (chooseLabel t₁) := (hchoose t₁).2.symm
       _ = obs (chooseLabel t₂) := by rw [h]
       _ = (t₂ : K) := (hchoose t₂).2
-  let J : Finset α := hTfinite.toFinset.image chooseLabel
+  letI : Fintype T := Fintype.ofFinite T
+  let J : Finset α := Finset.univ.image chooseLabel
   have hJsub : J ⊆ A := by
     intro a ha
     rcases Finset.mem_image.mp ha with ⟨t, ht, rfl⟩
     exact (hchoose t).1
-  have hJcard : J.card = hTfinite.toFinset.card :=
+  have hJcard : J.card = Fintype.card T :=
     Finset.card_image_of_injective _ hchoose_inj
   let toJ : T → J.attach := fun t =>
     ⟨chooseLabel t, Finset.mem_image.mpr
-      ⟨t, Finset.mem_toFinset.mpr t.2, rfl⟩⟩
+      ⟨t, Finset.mem_univ _, rfl⟩⟩
   have htoJ_inj : Function.Injective toJ := by
     intro t₁ t₂ h
     apply Subtype.ext
