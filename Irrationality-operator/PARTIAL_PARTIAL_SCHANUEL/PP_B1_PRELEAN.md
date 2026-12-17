@@ -110,3 +110,16 @@ At present no one of these routes is complete. Do not label PP-B1b PRELEAN ADMIS
 - Full PARTIAL_PARTIAL_SCHANUEL: A-Tierable-potential, not PRELEAN ADMISSIBLE.
 
 Next implementation unit: create a dedicated pairwise target and formalize the generic theorem `nonconstant_analytic_pair_exp_algInd`, then construct the countable exceptional set indexed by (k,P). Keep it separate from the full paired-family target.
+## 11. Pairwise specialization source prepared
+
+`../PARTIAL_PARTIAL_SCHANUEL/PairwiseSpecialization.lean` now defines the two-observation family indexed by `Fin 2`, proves polynomial evaluation holomorphy using the existing structural-induction lemma, and constructs one countable exceptional set for all branch indices k and all nonzero rational two-variable polynomials.
+
+The only nontriviality premise is explicit:
+
+  ∀ k P, P ≠ 0 → ∃ s ∈ Dρ, P(f_k(s), exp(f_k(s))) ≠ 0.
+
+This premise is exactly the pairwise functional algebraic-independence obligation. It is not inferred from the existing branch-value independence theorem. The construction indexes tests by `ℕ × {P // P ≠ 0}`, making the test family countable.
+
+Thus the source isolates the remaining proof obligation cleanly: prove pairwise analytic independence for each k, then instantiate `hNonzero`. The common-exceptional-set step is already assembled conditionally.
+
+PRELEAN status: the pairwise specialization assembly is structurally prepared, but not yet admissible for CI because the pairwise analytic independence theorem has not yet been formalized in Lean and the new source has not been checked against the exact Lake target. No CI admission or closure signal.
