@@ -46,4 +46,67 @@ theorem finite_generator_basis_card_ge
   refine ⟨T, hTS, hTf, hAI, ?_⟩
   simpa [hcard] using htr
 
+
+/-- Lift a finite algebraically independent set of values back to distinct
+labels in a finite observation family. -/
+theorem lift_finite_independent_values_to_labels
+    {α K : Type*} [Field K] [Algebra ℂ K]
+    [DecidableEq α] [DecidableEq K]
+    (A : Finset α) (obs : α → K)
+    (T : Set K) (hTfinite : T.Finite)
+    (hTsub : T ⊆ obs '' (A : Set α))
+    (hAI : AlgebraicIndependent ℂ (fun t : T => (t : K))) :
+    ∃ J : Finset α,
+      J ⊆ A ∧
+      J.card = hTfinite.toFinset.card ∧
+      AlgebraicIndependent ℂ (fun j : J.attach => obs j.1) := by
+  classical
+  let chooseLabel : T → α := fun t =>
+    Classical.choose (Set.mem_image.mp (hTsub t.2))
+  have hchoose (t : T) :
+      chooseLabel t ∈ A ∧ obs (chooseLabel t) = (t : K) :=
+    Classical.choose_spec (Set.mem_image.mp (hTsub t.2))
+  have hchoose_inj : Function.Injective chooseLabel := by
+    intro t₁ t₂ h
+    apply Subtype.ext
+    calc
+      (t₁ : K) = obs (chooseLabel t₁) := (hchoose t₁).2.symm
+      _ = obs (chooseLabel t₂) := by rw [h]
+      _ = (t₂ : K) := (hchoose t₂).2
+  let J : Finset α := hTfinite.toFinset.image chooseLabel
+  have hJsub : J ⊆ A := by
+    intro a ha
+    rcases Finset.mem_image.mp ha with ⟨t, ht, rfl⟩
+    exact hchoose t.1
+  have hJcard : J.card = hTfinite.toFinset.card :=
+    Finset.card_image_of_injective _ hchoose_inj
+  let e : T ≃ J.attach where
+    toFun t := ⟨chooseLabel t, Finset.mem_image.mpr
+      ⟨t, Finset.mem_toFinset.mpr t.2, rfl⟩⟩
+    invFun j := Classical.choice
+      (show Nonempty T from ⟨(Classical.choose
+        (Finset.mem_image.mp j.2)).1⟩)
+    left_inv t := by
+      apply Subtype.ext
+      exact (hchoose t).2.symm.trans (hchoose (e.invFun (e.toFun t))).2
+    right_inv j := by
+      apply Subtype.ext
+      rcases Finset.mem_image.mp j.2 with ⟨t, ht, hlabel⟩
+      subst hlabel
+      rfl
+  have hAI' : AlgebraicIndependent ℂ
+      (fun j : J.attach => ((e.symm j : T) : K)) :=
+    hAI.comp e.symm e.symm.injective
+  have heval (j : J.attach) :
+      obs j.1 = ((e.symm j : T) : K) := by
+    have hj : chooseLabel (e.symm j) = j.1 :=
+      congrArg Subtype.val (Equiv.apply_symm_apply e j)
+    rw [← hj]
+    exact (hchoose (e.symm j)).2
+  have hAIobs : AlgebraicIndependent ℂ (fun j : J.attach => obs j.1) := by
+    convert hAI' using 1
+    funext j
+    exact heval j
+  exact ⟨J, hJsub, hJcard, hAIobs⟩
+
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
