@@ -272,6 +272,14 @@ globs = [
   "PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialAlgebra",
 ]
 
+# PP-B1 coefficient-degree layer: isolated opt-in native check.
+[[lean_lib]]
+name = "PairExpCoefficientCheck"
+roots = []
+globs = [
+  "PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialCoefficients",
+]
+
 # Universal Prime Monster: opt-in conditional source; unchanged default target.
 [[lean_lib]]
 name = "UniversalPrimeMonsterTheorem"
