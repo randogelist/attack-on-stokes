@@ -77,30 +77,30 @@ theorem lift_finite_independent_values_to_labels
   have hJsub : J ⊆ A := by
     intro a ha
     rcases Finset.mem_image.mp ha with ⟨t, ht, rfl⟩
-    exact hchoose t.1
+    exact hchoose t
   have hJcard : J.card = hTfinite.toFinset.card :=
     Finset.card_image_of_injective _ hchoose_inj
-  let e : T ≃ J.attach where
-    toFun t := ⟨chooseLabel t, Finset.mem_image.mpr
+  let toJ : T → J.attach := fun t =>
+    ⟨chooseLabel t, Finset.mem_image.mpr
       ⟨t, Finset.mem_toFinset.mpr t.2, rfl⟩⟩
-    invFun j := Classical.choice
-      (show Nonempty T from ⟨(Classical.choose
-        (Finset.mem_image.mp j.2)).1⟩)
-    left_inv t := by
-      apply Subtype.ext
-      exact (hchoose t).2.symm.trans (hchoose (e.invFun (e.toFun t))).2
-    right_inv j := by
-      apply Subtype.ext
-      rcases Finset.mem_image.mp j.2 with ⟨t, ht, hlabel⟩
-      subst hlabel
-      rfl
+  have htoJ_inj : Function.Injective toJ := by
+    intro t₁ t₂ h
+    apply Subtype.ext
+    exact hchoose_inj (congrArg Subtype.val h)
+  have htoJ_surj : Function.Surjective toJ := by
+    intro j
+    rcases Finset.mem_image.mp j.2 with ⟨t, ht, hlabel⟩
+    refine ⟨t, ?_⟩
+    apply Subtype.ext
+    exact hlabel
+  let e : T ≃ J.attach := Equiv.ofBijective toJ ⟨htoJ_inj, htoJ_surj⟩
   have hAI' : AlgebraicIndependent ℂ
       (fun j : J.attach => ((e.symm j : T) : K)) :=
     hAI.comp e.symm e.symm.injective
   have heval (j : J.attach) :
       obs j.1 = ((e.symm j : T) : K) := by
-    have hj : chooseLabel (e.symm j) = j.1 :=
-      congrArg Subtype.val (Equiv.apply_symm_apply e j)
+    have hj := congrArg Subtype.val (Equiv.apply_symm_apply e j)
+    change chooseLabel (e.symm j) = j.1 at hj
     rw [← hj]
     exact (hchoose (e.symm j)).2
   have hAIobs : AlgebraicIndependent ℂ (fun j : J.attach => obs j.1) := by
