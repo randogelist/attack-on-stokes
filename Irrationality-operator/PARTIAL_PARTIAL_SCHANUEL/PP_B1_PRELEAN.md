@@ -180,3 +180,56 @@ Corrected the polynomial subtype projection in the test evaluator: the index is 
 Pairwise specialization remains conditional on the nontriviality of every polynomial test. The generic pair theorem is not yet proved because `ExpPolynomialIndependence` remains the principal open formalization obligation. The open-mapping component is proved and uses the pinned API.
 
 Status: **PRELEAN IN PROGRESS; not admissible for CI.** Do not submit the target until the exponential-polynomial theorem is proved or a verified pinned Mathlib theorem discharges it. No closure signal.
+## 19. Branch nonconstancy transfer is now reduced
+
+For each k, `branchGerms_independent` already gives algebraic independence of the singleton right-half-plane germ. A constant function has a constant germ, and every constant germ is algebraic over ℂ. Hence the right-half-plane germ is nonconstant.
+
+The common branch domain Dρ is a right half-plane `{s | 1 < s.re + ρ log ρ}`. Its filter contains a right-half-plane tail: for every fixed shift threshold A, eventually `A < s.re` along `rightHalf`. Therefore, if the analytic representative were constant on all Dρ, its restriction to that tail would give a constant rightHalf germ, contradiction.
+
+Thus the nonconstancy input to the open mapping theorem is available from the existing FDSP2 germ anchor plus the tail inclusion. This is a separate, relatively elementary Lean lemma; it does not supply the exponential-polynomial independence theorem.
+
+## 20. Refined exponential-polynomial induction — formal proof obligations
+
+Represent a finite relation with distinct natural frequencies by a finite support `S : Finset ℕ` and coefficients `p : ℕ → Polynomial ℂ`, with each `p j ≠ 0` for j∈S:
+
+  F(w) = Σ j∈S, (p j).eval w * exp ((j:ℂ)*w).
+
+Choose m=max S and r=(p m).natDegree+1. Repeated differentiation of `p(w)e^{jw}` gives
+
+  d^r/dw^r (p(w)e^{jw}) = ((D + j)^r p)(w) * e^{jw},
+
+where D is polynomial differentiation. For j=m, applying (D−m)^r to the original term is more directly expressed as
+
+  (d/dw − m)^r (p(w)e^{jw}) = p.derivative^[r](w) * e^{mw} = 0.
+
+For j<m, define T_j(p)=p.derivative + (j-m)•p. Its leading coefficient is `(j-m) * leadingCoeff(p)`, so T_j(p)≠0 and `natDegree (T_j p)=natDegree p`. Hence T_j^[r](p) remains nonzero. The transformed identity has support S\{m}, contradicting minimality of |S|.
+
+Formalization should avoid `Fin (m+1)` with zero coefficients, because the earlier interface incorrectly required every coefficient to be nonzero. Use a finite support set and a coefficient function with explicit nonzero hypotheses on that support. This handles sparse polynomials and the constant-frequency case uniformly.
+
+Required Lean helper lemmas:
+- `deriv_exp_frequency`: derivative of `w ↦ p.eval w * exp ((j:ℂ)*w)` equals `(p.derivative.eval w + (j:ℂ)*p.eval w) * exp ((j:ℂ)*w)`.
+- `deriv_exp_frequency_iterate`: iterate the operator `T_j` for repeated derivatives.
+- `leadingCoeff_T_ne_zero`: if j≠m and p≠0, then `T_j p≠0` and its degree is unchanged.
+- `kill_top_frequency`: `T_m^[p.natDegree+1] p = 0`.
+- `expPolynomial_support_shrinks`: applying `(d/dw−m)^[r]` to a zero exponential polynomial yields a zero exponential polynomial supported on S.erase m, with all remaining coefficients nonzero.
+
+The induction on finite support then proves the exponential-polynomial independence lemma.
+
+## 21. Alternative proof route: real-axis dominance
+
+After the open mapping and identity theorem, F(w)=0 for all complex w. Set w=t∈ℝ and divide by e^{mt}:
+
+  p_m(t) = -Σ_{j<m} p_j(t)e^{-(m-j)t}.
+
+Each right-hand term tends to zero as t→∞. Thus p_m(t)→0, impossible for nonzero p_m. This is shorter on paper, but Lean requires a polynomial-versus-exponential asymptotic lemma. The differential-operator proof is algebraic and avoids analytic estimates, so it remains the preferred formal route.
+
+## 22. Revised PRELEAN status
+
+- Open-mapping theorem: implemented against the pinned API.
+- Entire composition analyticity: implemented.
+- Branch nonconstancy transfer: proof route reduced to the right-tail filter inclusion; Lean lemma not yet written.
+- Exponential-polynomial independence: complete finite-support induction plan; Lean helper lemmas not yet written.
+- Pairwise algebraic independence: follows from the preceding two items; not yet implemented.
+- Pairwise numerical specialization: conditional source exists; still needs integration with the proved nontriviality theorem.
+
+Assessment remains PRELEAN IN PROGRESS, not PRELEAN ADMISSIBLE. No CI submission and no closure signal.
