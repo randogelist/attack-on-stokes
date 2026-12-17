@@ -289,3 +289,12 @@ The PS10 R2 failure (#1674) was isolated to the imported `DomainGeometry.lean` d
 These are substantial substeps, but PS11 remains PRELEAN IN PROGRESS because the finite generator basis must be instantiated on the exact generated intermediate field, the finite `n+1` shrink and label adapter must be assembled for `branchSupport I`, polynomial evaluation/germ compatibility must be integrated with PS12, and the explicit Ax theorem parameter must be applied to the actual meromorphic differential field after PS10 is verified.
 
 Current accounting: 6/14 historical native-verified endpoints; 4/14 PRELEAN-admissible endpoints (PS07–PS10); 4/14 not yet admissible (PS11–PS14). The corrected PS10 R3, PS07/08 R2, and PS09 R2 requests are immutable and their current execution states remain UNKNOWN unless a request-bound terminal result is observed. No `!=!` signal issued.
+## PS11 latest finite extraction update
+
+`FiniteGeneratorBasis.lean` now contains both the generic finite transcendence-basis subset theorem and `lift_finite_independent_values_to_labels`. The latter chooses one label per selected value, proves injectivity from value equality, forms the label Finset, and transfers algebraic independence through an equivalence with the selected-value subtype. `GermTransferPrelude.lean` contains the analytic rightHalf/codiscrete zero-equivalence. These are source candidates only; no native verification has occurred.
+
+Remaining PS11 assembly: shrink the finite basis to exactly n+1 values; instantiate the generic label map as `branchObservationGerm` over `branchSupport I`; prove polynomial evaluation commutes with the two germ maps using the pinned `MvPolynomial.induction_on`; instantiate the Ax theorem parameter with the actual branch meromorphic differential field and PS10 constant-field result. PS11 is still not PRELEAN ADMISSIBLE.
+
+PS10 R3 remains the only new native admission in this update: request `partial-schanuel-ps10-prelude-939531c-e01-r3`, source `939531c3af0118520c1dd259d4e226d699bf829e`, worker `leaner-e-01`, target `+PARTIAL_SCHANUEL.ConstantFieldPrelude:leanArts`, execution UNKNOWN.
+
+Accounting remains 6/14 historical native-verified; 4/14 PRELEAN-admissible (PS07–PS10); 4/14 not yet admissible (PS11–PS14). No new `!=!` signal.
