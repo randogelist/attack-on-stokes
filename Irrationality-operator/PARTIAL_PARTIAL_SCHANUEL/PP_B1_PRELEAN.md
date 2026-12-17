@@ -403,3 +403,18 @@ These are source-level corrections only. The new strong-induction declaration an
 R4 request `ppsch-expalg-6d0ad3e-e01-r4` is bound to source `6d0ad3ea50532fe04c3863cf857b78cc0734575e` and the corrected exact module target. Its workflow run `50182973329` was still `queued` at the last one-shot observation. This request predates the new strong-induction source and therefore does not check it.
 
 Current decision: PRELEAN IN PROGRESS; no new CI admission for the strong-induction revision. The finite-support induction candidate is now written, but not verified. Do not mark ExpPolynomialIndependence closed until native compilation and mathematical audit both succeed.
+## 39. Strong-induction source consistency audit
+
+Static review found a type mismatch: the earlier `ExpPolynomialIndependence` proposition was expressed using `Fin (m+1)`, while the completed induction was over arbitrary finite supports `S : Finset ℕ`. The proposition has now been corrected to the finite-support formulation matching `expPolynomial_independence_proved`.
+
+A second namespace collision was found: `PairExponential.lean` had declared another, incompatible `ExpPolynomialIndependence`. That duplicate has been removed; the module now imports and uses the canonical finite-support declaration from `ExpPolynomialAlgebra.lean`.
+
+Static source checks confirm: the canonical proposition and proof theorem now have matching finite-support interfaces; the singleton base case, support-reduction lemma, and strong-induction assembly are present; no `sorry`, `admit`, or global `axiom` appears in the algebra module.
+
+These are source consistency checks, not Lean elaboration. The exact proof still needs native compilation. In particular, check the pinned signatures/elaboration of `Polynomial.iterate_derivative_eq_zero`, `Finset.strongInductionOn`, the local-let reductions in the induction step, and `Finset.sum_erase_add` rewrites.
+
+## 40. R4 execution state
+
+One-shot workflow observation for R4 (`ppsch-expalg-6d0ad3e-e01-r4`, publication commit `a39f48ff29704934abb50c0b29eaafa9b4399389`) returned run `50182973329` in progress. Its frozen source is `6d0ad3e…`, before the finite-support strong induction and the two source consistency corrections. Therefore even a successful R4 build will not verify the current `main` revision.
+
+Current assessment: finite-support induction is now fully assembled as a Lean source candidate, but PRELEAN ADMISSIBLE remains withheld pending pinned API audit and native elaboration of a fresh exact-source request. No new request submitted in this prelean pass and no `!=!` closure signal.
