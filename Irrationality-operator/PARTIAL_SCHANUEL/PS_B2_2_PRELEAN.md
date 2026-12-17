@@ -73,3 +73,7 @@ Avoid an unindexed informal phrase “union over all polynomials”: define the 
 ## 6. Status
 
 PS-B2.2 is not closed. Its derivation is complete modulo the exact pinned countability API and the proved PS-B1.2/B1.3/B2.1 endpoints. No CI request or `!=!` signal has been issued for this bridge.
+
+## 7. CORRECTION — universal admissible finite families
+
+The unrestricted triples in section 2 are not valid: a dependent J can give an identically zero polynomial test. Replace that construction by the subtype of finite J for which the observation germs are algebraically independent over C. For each such J use every nonzero rational MvPolynomial indexed by the subtype J. The dependent sum of these countable types is countable. Each polynomial test is analytic and nonzero on the domain: otherwise its germ is zero, contradicting independence, since the right-half filter eventually lies in the domain and Q embeds injectively into C. PS-B2.1 gives countable zeros. Their union E is countable and contained in the domain. Outside E every admissible finite family specializes independently over Q. The compiled branch independence supplies every finite family of inl labels, so rational linear independence follows from the same E, with no separate linear exceptional set. Ax is only needed to supply J of size |I|+1, not to construct E. This supersedes sections 2–4 without changing the frozen endpoint. PRELEAN only; no native verification.
