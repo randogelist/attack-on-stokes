@@ -170,3 +170,94 @@ The same pinned file also confirms `MeromorphicOn.deriv_eventuallyEq_codiscreteW
 - PS-B1.1g: embed each FDSP₂ branch function and exponential in Kρ and verify the exponential differential equation.
 
 Prelean remains in progress. No source has been submitted to CI. No bridge closure signal.
+## 13. Pinned-API resolution: construct the field as a meromorphic germ subalgebra
+
+The pinned 4.33 source has `Mathlib.Order.Filter.Germ.Basic` (not the newer `Germ.Algebra` file). It supplies:
+
+- `Germ` as a quotient by `EventuallyEq`;
+- `Germ.coe_eq` characterizing equality of function germs;
+- `Germ.lift` / quotient lifting;
+- `Germ.coeRingHom` and the commutative-ring structure on germs;
+- `Module R (Germ l M)` for pointwise scalar multiplication.
+
+`Algebra.ofModule` is available in the pinned algebra API. Therefore the scalar algebra structure on germs can be built from the pointwise C-module action, the germ-ring multiplication, and the commuting/scalar-tower identities. Do not rely on the newer `Germ.coeAlgHom` declaration.
+
+### 13.1 Domain
+
+Let `cρ := 1 - rho * Real.log rho` and
+
+  Dρ := {z : ℂ | cρ < z.re}.
+
+Then:
+
+- `isOpen` follows as the preimage of `Set.Ioi cρ` under `Complex.re`;
+- `Convex ℝ Dρ` follows from `convex_halfSpace_re_gt cρ`;
+- `IsPreconnected Dρ` follows from `Convex.isPreconnected`;
+- `Dρ.Nontrivial` follows by choosing two distinct real numbers strictly greater than cρ.
+
+Relate this set to the existing `branchDomain rho` by unfolding both definitions and `sub_lt_iff_lt_add`/`linarith`.
+
+### 13.2 Meromorphic germ subalgebra
+
+Set `lρ := Filter.codiscreteWithin Dρ` and `Gρ := Filter.Germ lρ ℂ`.
+
+Define the candidate subalgebra Kρ of Gρ by its carrier:
+
+  γ ∈ Kρ ↔ ∃ f : ℂ → ℂ, MeromorphicOn f Dρ ∧ (f : Gρ) = γ.
+
+Construct the subalgebra operations from `MeromorphicOn.zero`, `.one`, `.add`, `.mul`, and constant meromorphic functions. The C-algebra map is the germ of constant functions. The pointwise C-module structure on Gρ and `Algebra.ofModule` supply the ambient algebra structure; verify the scalar tower and smul multiplication identity explicitly.
+
+### 13.3 Field inverse
+
+Take γ∈Kρ with γ≠0 and choose a meromorphic representative f with germ f=γ.
+
+1. From γ≠0 and `Germ.coe_eq`, derive `¬ f =ᶠ[lρ] 0`.
+2. Prove `∀ z∈Dρ, meromorphicOrderAt f z ≠ ⊤`. If the order were ⊤ at some z, the meromorphic normal-form theorem gives f=0 on a punctured neighborhood of z; because Dρ is open, choose the neighborhood inside Dρ. The analytic/meromorphic identity principle on preconnected Dρ then gives f=0 codiscretely on Dρ, contradiction.
+3. Apply the pinned theorem `MeromorphicOn.codiscreteWithin_setOfPred_ne_zero` to get `∀ᶠ z in lρ, f z ≠ 0`.
+4. `MeromorphicOn.inv` gives a meromorphic representative f⁻¹. Pointwise `f*f⁻¹=1` on the eventual nonzero set, so `Germ.coe_eq` proves γ * germ(f⁻¹)=1.
+5. This proves the nonzero elements of Kρ are invertible. Install the field structure by the exact `Field`/`IsField` constructor available in pinned Lean 4.33; do not assume an ambient field instance on all germs.
+
+### 13.4 Derivation descends to Kρ
+
+Define on representatives
+
+  Dρ(germ(f)) := germ(deriv f).
+
+Well-definedness is exactly the pinned theorem:
+
+  MeromorphicOn.deriv_eventuallyEq_codiscreteWithin
+
+applied to two meromorphic representatives agreeing on `lρ`. The target belongs to Kρ because `MeromorphicOn.deriv` proves the derivative remains meromorphic.
+
+Use `Germ.lift` (or its underlying quotient lift) to define the map on all germs, then restrict/codRestrict to Kρ. Prove:
+
+- additivity from `deriv_add` on the codiscrete set where representatives are differentiable;
+- C-linearity from `deriv_const_smul`;
+- Leibniz from `deriv_mul` on the codiscrete set where the meromorphic representatives are analytic/differentiable.
+
+Then package the resulting C-linear map as `Derivation.mk'` using its Leibniz rule. The derivative of the constant function is zero, as required by the derivation structure.
+
+### 13.5 Branch and exponential elements
+
+Show each `branchFunction ... k` is analytic, hence meromorphic, on Dρ using the FDSP₂ Dirichlet-series convergence theorem already used to define its right-half-plane germ. Its exponential is analytic by analytic composition. Map both representatives into Kρ. The identity
+
+  deriv (fun z => Complex.exp (f z)) = (deriv f) * (fun z => Complex.exp (f z))
+
+holds on Dρ by `HasDerivAt.cexp` / the analytic chain rule and yields the differential exponential equation in Kρ.
+
+## 14. Exact scope and outstanding checks
+
+This design now avoids both unsupported shortcuts:
+
+- no import of the post-4.33 `Mathlib.Analysis.Meromorphic.FunctionField`;
+- no quotient-rule extension through a separately constructed fraction field.
+
+Still to check in exact source before writing the Lean module:
+
+1. exact signatures of `Germ.lift`, `Germ.coe_eq`, and the pointwise Module instance in `Germ.Basic`;
+2. exact `Algebra.ofModule` arguments and scalar-tower instances;
+3. the meromorphic identity-principle theorem needed in step 13.3.2, including its open-domain neighborhood argument;
+4. exact names of `MeromorphicOn.zero`, `.one`, `.add`, `.mul`, `.inv`, and `.deriv` in the pinned source;
+5. exact differentiability hypotheses for `deriv_add` and `deriv_mul` and the filter proof that meromorphic functions are analytic/differentiable codiscretely.
+
+PS-B1.1 remains PRELEAN, not closed. No source module has yet been admitted to CI, and no `!=!` signal is issued.
