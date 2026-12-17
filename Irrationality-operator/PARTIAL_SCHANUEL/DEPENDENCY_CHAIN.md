@@ -231,3 +231,13 @@ flowchart TD
 - I -> J combines the unbounded finite lower bounds with the countably generated upper bound.
 
 The diagram records the intended proof dependencies. It is not evidence that the unverified Lean source has compiled or that the Ax interface has been formalized.
+
+
+## 14. Prelean source mapping
+
+- PS-01 branch labels and FDSP₂ subfamily extraction: `Core_uncompiled.lean` (`branchShift_injective`, `branchJet_injective`, `branchGerms_independent`).
+- PS-04 analytic Ax consequence: `AxBridge_uncompiled.lean` (`AxFiniteObservationProvider`). This is still a provider obligation, not a proved theorem.
+- PS-06 through PS-08: `Specialization_uncompiled.lean` (`NumericalSpecializationProvider`). The common exceptional set is still a provider obligation.
+- Conditional assembly and arbitrarily large finite rank: `Main_uncompiled.lean` (`PARTIAL_SCHANUEL`, `PARTIAL_SCHANUEL_unbounded_finite_rank`).
+
+The `PartialSchanuel` Lake library is opt-in and excluded from `defaultTargets`. All four source modules are uncompiled. No native work check or certification is claimed.
