@@ -152,3 +152,14 @@ These are proof plans only. Their statuses remain OPEN pending the sequential im
 The branch-function holomorphy input is now reduced to existing FDSP₂ results: `weight_entire`, `mixed_summable`, `LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable`, `LSeries_analyticOnNhd`, and `mixed_eval`. The abscissa bound is `≤ 1 - rho*log(rho)`, matching the exact half-plane `branchDomain rho`. See §18 of [PS-B1.1 PRELEAN](PS_B1_1_PRELEAN.md).
 
 The exact connected-order API correction is recorded in §17. The source now uses `MeromorphicOn.exists_meromorphicOrderAt_ne_top_iff_forall_mem` and `Fact (IsConnected U)`.
+
+## Current PS-B1.1 native admission
+
+A corrected immutable request was published after the latest static source corrections:
+
+- Request: `partial-schanuel-b11-deriv-afe05cd-e01-r3`
+- Worker: `leaner-e-01`
+- Source: `afe05cd5a9eac17f55f3dc2414a35dfea31b582b`
+- Target: `+PARTIAL_SCHANUEL.DifferentialField_uncompiled:leanArts`
+
+This supersedes the earlier field/derivation admission candidates for the next source check. No matching execution result has been observed in this turn. Status is UNKNOWN; no compilation pass/failure and no `!=!` signal is claimed.
