@@ -181,4 +181,42 @@ theorem iterate_lower_frequency_ne_zero
       rw [Function.iterate_succ_apply']
       exact expFrequencyStep_ne_zero hjm ih
 
+/-- After enough applications of d/dw-m, the maximal frequency disappears
+while every smaller frequency in the original support remains nonzero. -/
+theorem expPolynomial_support_reduction
+    (S : Finset ℕ) (hS : S.Nonempty)
+    (p : ℕ → Polynomial ℂ) (hp : ∀ j ∈ S, p j ≠ 0) :
+    let m := S.max' hS
+    let r := (p m).natDegree + 1
+    let q := (fun q : ℕ → Polynomial ℂ =>
+      (fun j => expFrequencyStep j m (q j))^[r]) p
+    q m = 0 ∧
+      (∀ j ∈ S.erase m, q j ≠ 0) ∧
+      (∀ w : ℂ, expPolynomial S q w = expPolynomial (S.erase m) q w) := by
+  classical
+  dsimp
+  let m := S.max' hS
+  let r := (p m).natDegree + 1
+  let q := (fun q : ℕ → Polynomial ℂ =>
+    fun j => expFrequencyStep j m (q j))^[r] p
+  have hm : m ∈ S := Finset.max'_mem S hS
+  have htop : q m = 0 := by
+    dsimp [q]
+    rw [Function.iterate_apply]
+    rw [iterate_top_frequency]
+    exact iterate_derivative_kills (p m)
+  have hlow : ∀ j ∈ S.erase m, q j ≠ 0 := by
+    intro j hj
+    have hjS : j ∈ S := (Finset.mem_erase.mp hj).2
+    have hjne : j ≠ m := (Finset.mem_erase.mp hj).1
+    have hjlt : j < m := lt_of_le_of_ne (Finset.le_max' j hjS) (Ne.symm hjne)
+    exact iterate_lower_frequency_ne_zero hjlt r (hp j hjS)
+  have hsum : ∀ w : ℂ, expPolynomial S q w = expPolynomial (S.erase m) q w := by
+    intro w
+    unfold expPolynomial
+    rw [← Finset.sum_erase_add S (fun j =>
+      q j |>.eval w * Complex.exp ((j : ℂ) * w)) hm]
+    simp [htop]
+  exact ⟨htop, hlow, hsum⟩
+
 end NumberTheory.FrontdoorSpecialisation2.PairwisePartialSchanuel
