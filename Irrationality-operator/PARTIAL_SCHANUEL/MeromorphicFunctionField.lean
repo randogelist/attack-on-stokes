@@ -93,10 +93,9 @@ theorem nontrivial (h : (codiscreteWithin U).NeBot) :
     (α := Germ (codiscreteWithin U) 𝕜')
       (Germ.const_inj.1 (congrArg Subtype.val hcon))⟩
 
-instance [Fact (IsPreconnected U)] [Fact U.Nontrivial] :
+instance [h₁U : Fact (IsPreconnected U)] [h₂U : Fact U.Nontrivial] :
     Nontrivial (functionRing 𝕜 𝕜' U) :=
-  nontrivial (Fact.out (α := IsPreconnected U) |>.codiscreteWithin_neBot
-    (Fact.out (α := U.Nontrivial)))
+  nontrivial (h₁U.out.codiscreteWithin_neBot h₂U.out)
 
 theorem mul_inv_cancel (hU : IsPreconnected U)
     {a : functionRing 𝕜 𝕜' U} (ha : a ≠ 0) : a * a⁻¹ = 1 := by
@@ -106,25 +105,34 @@ theorem mul_inv_cancel (hU : IsPreconnected U)
     apply ha
     apply Subtype.ext
     exact (Germ.coe_eq.2 h).symm.trans hfa
-  have horder : ∀ u ∈ U, meromorphicOrderAt f u ≠ ⊤ := by
-    by_contra h
-    push Not at h
-    obtain ⟨u, hu, htop⟩ := h
-    have hfinite := (hf.meromorphicOrderAt_ne_top_of_isPreconnected
-      hU hu hu htop)
-    exact hfinite htop
+  have hexists : ∃ u ∈ U, meromorphicOrderAt f u ≠ ⊤ := by
+    by_contra hnone
+    have htop : ∀ u ∈ U, meromorphicOrderAt f u = ⊤ := by
+      intro u hu
+      have hne : ¬ meromorphicOrderAt f u ≠ ⊤ := by
+        intro hne
+        exact hnone ⟨u, hu, hne⟩
+      exact not_ne_iff.mp hne
+    apply h0
+    rw [EventuallyEq, Filter.Eventually,
+      mem_codiscreteWithin_iff_forall_mem_nhdsNE]
+    intro u hu
+    exact meromorphicOrderAt_eq_top_iff.mp (htop u hu)
+  obtain ⟨u, hu, hfinite⟩ := hexists
+  have horder : ∀ v ∈ U, meromorphicOrderAt f v ≠ ⊤ := by
+    intro v hv
+    exact hf.meromorphicOrderAt_ne_top_of_isPreconnected hU hu hv hfinite
   have hne := hf.codiscreteWithin_setOfPred_ne_zero horder
   apply Subtype.ext
   apply Germ.coe_eq.2
   filter_upwards [hne] with z hz
   simp [hz]
 
-instance isField [Fact (IsPreconnected U)] [Fact U.Nontrivial] :
+instance isField [h₁U : Fact (IsPreconnected U)] [h₂U : Fact U.Nontrivial] :
     IsField (functionRing 𝕜 𝕜' U) where
-  exists_pair_ne := (nontrivial (Fact.out (α := IsPreconnected U) |>.codiscreteWithin_neBot
-    (Fact.out (α := U.Nontrivial)))).exists_pair_ne
+  exists_pair_ne := (nontrivial (h₁U.out.codiscreteWithin_neBot h₂U.out)).exists_pair_ne
   mul_comm := mul_comm
-  mul_inv_cancel a ha := ⟨_, mul_inv_cancel (Fact.out (α := IsPreconnected U)) ha⟩
+  mul_inv_cancel ha := ⟨_, FunctionRing.mul_inv_cancel h₁U.out ha⟩
 
 noncomputable instance instField [Fact (IsPreconnected U)] [Fact U.Nontrivial] :
     Field (functionRing 𝕜 𝕜' U) where
@@ -133,7 +141,8 @@ noncomputable instance instField [Fact (IsPreconnected U)] [Fact U.Nontrivial] :
   inv_zero := FunctionRing.inv_zero
   nnratCast q := ⟨((fun _ => (q : 𝕜') : 𝕜 → 𝕜') : Germ (codiscreteWithin U) 𝕜'),
     coe_mem_functionRing (MeromorphicOn.const _)⟩
-  nnratCast_def q := Subtype.ext (congrArg Germ.ofFun (funext fun _ => (NNRat.cast_def q)))
+  nnratCast_def q := Subtype.ext <| congrArg Germ.ofFun <| funext fun _ =>
+    (NNRat.cast_def q).trans (div_eq_mul_inv _ _)
   nnqsmul q a := ⟨q • (a : Germ (codiscreteWithin U) 𝕜'), by
     obtain ⟨f, hf, hfa⟩ := mem_functionRing_iff.1 a.property
     refine mem_functionRing_iff.2 ⟨fun z => (q : 𝕜') * f z,
@@ -146,7 +155,8 @@ noncomputable instance instField [Fact (IsPreconnected U)] [Fact U.Nontrivial] :
     | _ f => exact Subtype.ext (congrArg Germ.ofFun (funext fun z => NNRat.smul_def q (f z)))
   ratCast q := ⟨((fun _ => (q : 𝕜') : 𝕜 → 𝕜') : Germ (codiscreteWithin U) 𝕜'),
     coe_mem_functionRing (MeromorphicOn.const _)⟩
-  ratCast_def q := Subtype.ext (congrArg Germ.ofFun (funext fun _ => (Rat.cast_def q)))
+  ratCast_def q := Subtype.ext <| congrArg Germ.ofFun <| funext fun _ =>
+    (Rat.cast_def q).trans (div_eq_mul_inv _ _)
   qsmul q a := ⟨q • (a : Germ (codiscreteWithin U) 𝕜'), by
     obtain ⟨f, hf, hfa⟩ := mem_functionRing_iff.1 a.property
     refine mem_functionRing_iff.2 ⟨fun z => (q : 𝕜') * f z,
