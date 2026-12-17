@@ -216,6 +216,17 @@ globs = [
   "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.Aligned_Target_Theorem",
 ]
 
+# PARTIAL_SCHANUEL: opt-in prelean source spine; excluded from default targets.
+[[lean_lib]]
+name = "PartialSchanuel"
+roots = []
+globs = [
+  "PARTIAL_SCHANUEL.Core_uncompiled",
+  "PARTIAL_SCHANUEL.AxBridge_uncompiled",
+  "PARTIAL_SCHANUEL.Specialization_uncompiled",
+  "PARTIAL_SCHANUEL.Main_uncompiled",
+]
+
 # Universal Prime Monster: opt-in conditional source; unchanged default target.
 [[lean_lib]]
 name = "UniversalPrimeMonsterTheorem"
