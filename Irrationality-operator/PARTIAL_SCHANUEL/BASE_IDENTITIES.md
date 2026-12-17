@@ -50,7 +50,7 @@ The source theorem FDSP2_HYPERTRANSCENDENCE_GERMS gives algebraic independence o
 
 For fixed admissible code, the selected f_k are a subfamily: their labels have shift h_k, dilation lambda, and derivative orders m = ell = 0.
 
-Therefore, for every finite I subset N,
+Therefore, for every nonempty finite I subset N,
 
   {f_k : k in I}
 
@@ -99,7 +99,7 @@ The same argument applies to a nonzero rational linear combination of the f_k. T
 
 ## 7. Exact finite conclusion
 
-For finite I = {k_1,...,k_n}, Ax gives
+For nonempty finite I = {k_1,...,k_n}, Ax gives
 
   trdeg_C C(f_(k_1),...,f_(k_n),
              exp(f_(k_1)),...,exp(f_(k_n))) >= n+1.
