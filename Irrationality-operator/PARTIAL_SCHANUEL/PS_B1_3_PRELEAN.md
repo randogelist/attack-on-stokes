@@ -132,3 +132,16 @@ The finite basis lemma selects distinct *values* from the finite generator set. 
 5. Reindex the resulting finite label subset to the required `J : Finset (Nat ⊕ Nat)` and transfer algebraic independence along that equivalence.
 
 This is finite and constructive up to `Classical.choose`; no additional transcendence theorem is required. It has not yet been implemented, so PS11 remains PRELEAN IN PROGRESS.
+## 13. Analytic germ-transfer theorem implemented
+
+`GermTransferPrelude.lean` now proves the exact equivalence for every function analytic on the connected common domain:
+
+  f =ᶠ[rightHalf] 0  ↔  f =ᶠ[codiscreteWithin Dρ] 0.
+
+The proof first establishes `rightHalf_eventually_iff`: rightHalf eventuality is exactly vanishing on some complete right half-plane. It also proves `branchDomain_eventually_rightHalf`. In the forward direction, the zero tail contains an open neighborhood inside Dρ, and `AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero` propagates zero to all of Dρ. In the reverse direction, codiscrete zero gives punctured-neighborhood zeros at any point of Dρ; `AnalyticAt.frequently_zero_iff_eventually_zero` upgrades these to local zero, and `AnalyticOnNhd.eqOn_zero_of_preconnected_of_frequently_eq_zero` propagates globally.
+
+Source: `GermTransferPrelude.lean`. This establishes the function-level relation transfer. The remaining adapter is to show that evaluating a rational polynomial in the germ observations is the germ of its pointwise polynomial evaluation; the polynomial holomorphy lemma from PS12 then supplies analyticity of that evaluation.
+
+## 14. Current PS11 assessment
+
+PS11 remains PRELEAN IN PROGRESS, not admissible. Two major substeps are now prepared: (i) finite transcendence-basis selection from finite generators, and (ii) analytic rightHalf/codiscrete relation equivalence. Still open: the polynomial-evaluation/germ compatibility adapter, finite value-to-label lifting into `Finset (Nat ⊕ Nat)`, and actual application of the explicit Ax theorem parameter to the FDSP₂ meromorphic differential field. No native submission or closure signal.
