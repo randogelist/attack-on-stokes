@@ -65,12 +65,12 @@ protected theorem div_eq_mul_inv (a b : functionRing 𝕜 𝕜' U) :
 @[simp, norm_cast] theorem coe_div (a b : functionRing 𝕜 𝕜' U) :
     ((a / b : functionRing 𝕜 𝕜' U) : Germ (codiscreteWithin U) 𝕜') =
       (a : Germ (codiscreteWithin U) 𝕜') /
-        (b : Germ (codiscreteWithin U) 𝕜') := rfl
+        (b : Germ (codiscreteWithin U) 𝕜') :=
+  (div_eq_mul_inv _ _).symm
 
 protected theorem inv_zero :
-    (0 : functionRing 𝕜 𝕜' U)⁻¹ = 0 := by
-  apply Subtype.ext
-  simp
+    (0 : functionRing 𝕜 𝕜' U)⁻¹ = 0 :=
+  Subtype.ext (congrArg Germ.ofFun (funext fun _ => inv_zero))
 
 noncomputable instance instDivInvMonoid :
     DivInvMonoid (functionRing 𝕜 𝕜' U) where
@@ -109,10 +109,8 @@ theorem mul_inv_cancel (hU : IsPreconnected U)
     by_contra hnone
     have htop : ∀ u ∈ U, meromorphicOrderAt f u = ⊤ := by
       intro u hu
-      have hne : ¬ meromorphicOrderAt f u ≠ ⊤ := by
-        intro hne
-        exact hnone ⟨u, hu, hne⟩
-      exact not_ne_iff.mp hne
+      by_contra hne
+      exact hnone ⟨u, hu, hne⟩
     apply h0
     rw [EventuallyEq, Filter.Eventually,
       mem_codiscreteWithin_iff_forall_mem_nhdsNE]
