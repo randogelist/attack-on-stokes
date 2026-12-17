@@ -49,7 +49,7 @@ theorem deriv_eventually_zero_nhdsNE
   filter_upwards [hp, hU.mem_nhds hx] with z hz hzU
   rcases hz with hz | hz
   · exact hz
-  · exact (hzU hz).elim
+  · exact (hz hzU).elim
 
 /-- At an analytic point, punctured-neighborhood vanishing of the derivative
 upgrades to full-neighborhood vanishing by the isolated-zero theorem. -/
