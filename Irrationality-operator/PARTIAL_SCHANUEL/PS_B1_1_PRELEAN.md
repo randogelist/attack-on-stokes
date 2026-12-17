@@ -1,0 +1,116 @@
+# PS-B1.1 — meromorphic differential field (prelean)
+
+Status: PRELEAN IN PROGRESS; no bridge closure signal.  
+Target: PARTIAL_SCHANUEL.  
+Toolchain target: pinned Lean 4.33.0 / NativeMathlib433.  
+Execution boundary: static preparation only; no local Lean/Lake/kernel execution.
+
+## 1. Objective
+
+Construct a characteristic-zero differential field K containing the selected branch functions f_k and their exponentials, with derivation D satisfying
+
+  D(f_k) = d f_k / ds,
+  D(exp(f_k)) = D(f_k) * exp(f_k).
+
+This bridge only constructs the differential-field setting. The constant-field identification and rational independence are PS-B1.2, not silently included here.
+
+## 2. CORRECTION — use the holomorphic-function fraction field on the actual domain
+
+Do not construct a second analytic-tail germ ring unless the direct route fails. The clean candidate is:
+
+  D_rho = {z : C | 1 < z.re + rho * log rho},
+  H_rho = {f : C -> C | AnalyticOnNhd C f D_rho},
+  K_rho = FractionRing(H_rho).
+
+Here H_rho is the commutative ring of holomorphic functions on the connected half-plane D_rho. It is an integral domain by the identity theorem. Its fraction field is the meromorphic function field on D_rho in the usual analytic sense.
+
+The exact field construction is deliberately phrased as a fraction field of holomorphic functions. This avoids dependence on `Mathlib.Analysis.Meromorphic.FunctionField`, which is present in newer Mathlib snapshots but is absent from the pinned Mathlib 4.33 source revision `db584cd6d46c92f209a44c0f1c829460d327499d`.
+
+## 3. Pinned Mathlib facts inspected
+
+The following declarations were checked against the pinned Mathlib 4.33 source revision:
+
+- `AnalyticOnNhd` and analytic uniqueness infrastructure are available through the analytic modules.
+- `AnalyticOnNhd.fderiv_of_isOpen` is the candidate closure theorem for derivatives on an open domain; specialize to complex one-dimensional `deriv`.
+- `Mathlib.Analysis.Meromorphic.IsolatedZeros` contains `MeromorphicOn.deriv_eventuallyEq_codiscreteWithin` and the meromorphic identity-principle infrastructure.
+- `Mathlib.RingTheory.Derivation.Basic` contains `Derivation` and `Derivation.mk'`.
+- `Mathlib.Analysis.Meromorphic.FunctionField` is NOT present at the pinned revision; do not import it or rely on its `MeromorphicOn.functionRing` API.
+
+## 4. Source construction layers
+
+### PS-B1.1a — domain geometry
+
+Define D_rho as the strict real half-space `z.re > 1 - rho * log rho`. Prove:
+
+1. D_rho is convex using the real-part half-space convexity lemma.
+2. D_rho is therefore preconnected via `Convex.isPreconnected`.
+3. D_rho is nontrivial by exhibiting two distinct real points above its boundary.
+4. D_rho is open, as the preimage of an open real interval under `Complex.re`.
+
+### PS-B1.1b — holomorphic function ring
+
+Define H_rho as the subtype of functions analytic on a neighborhood of every point of D_rho.
+
+Give H_rho its pointwise commutative-ring and C-algebra structures by subtype inheritance. Prove the carrier is closed under 0, 1, addition, negation, multiplication and constant functions using the corresponding `AnalyticOnNhd` closure lemmas.
+
+### PS-B1.1c — integral-domain proof
+
+Suppose f*g=0 in H_rho. If f is not the zero function, choose z₀ in D_rho with f(z₀)≠0. Continuity gives a neighborhood on which f is nonzero; therefore g vanishes on that neighborhood. Analytic uniqueness on the preconnected domain D_rho forces g=0 on D_rho. Thus H_rho has no zero divisors.
+
+Careful: the proof uses the global function equality and analytic uniqueness; it must not infer pointwise nonvanishing everywhere from f≠0.
+
+### PS-B1.1d — fraction field
+
+Use Mathlib's `FractionRing` / `IsFractionRing` construction for the integral domain H_rho. Establish the canonical algebra map H_rho -> K_rho is injective and that K_rho is a field of characteristic zero.
+
+### PS-B1.1e — derivation on H_rho
+
+Define δ_H(f) as the pointwise complex derivative `deriv f`. Use `AnalyticOnNhd.fderiv_of_isOpen` (or its exact pinned equivalent) to show δ_H(f) remains in H_rho.
+
+Prove δ_H is C-linear and satisfies the Leibniz rule using `deriv_add`, `deriv_const`, `deriv_mul`, and the corresponding scalar derivative identities. Package it as `Derivation ℂ H_rho H_rho` using `Derivation.mk'` after constructing its underlying linear map.
+
+### PS-B1.1f — extend to the fraction field
+
+Define on fractions by the quotient rule:
+
+  δ_K(a / b) = (δ_H(a) * b - a * δ_H(b)) / b^2,  b ≠ 0.
+
+Prove this is independent of the chosen numerator/denominator representation, is C-linear, and satisfies Leibniz. Prefer an existing pinned Mathlib derivation-localization extension if one is found; otherwise prove the quotient-rule extension directly from `IsFractionRing` representation lemmas.
+
+Do not use a choice of numerator/denominator without proving representative independence.
+
+## 5. Embedding the FDSP₂ branch functions
+
+For each k, the source already supplies the analytic branch function `branchFunction ... k`. Prove it belongs to H_rho by the Dirichlet-series holomorphy theorem on D_rho. Then map it into K_rho through the fraction-field algebra map.
+
+Likewise, `Complex.exp ∘ branchFunction` belongs to H_rho by analytic composition. Verify in K_rho that
+
+  δ_K (exp(f_k)) = δ_K(f_k) * exp(f_k).
+
+This identity is the differential exponential equation required by the later Ax bridge.
+
+## 6. Important dependency boundary
+
+PS-B1.1 does NOT prove that the constant field of K_rho is exactly C. That is PS-B1.2. The proof of `Const(K_rho)=C` is a separate theorem about zero derivative in the fraction field and must account for denominator zeros.
+
+PS-B1.1 also does not apply Ax. The exact Ax theorem and rank hypothesis belong to PS-B1.3.
+
+## 7. Prelean checks before CI admission
+
+1. Confirm every import and declaration exists in the exact pinned Mathlib 4.33 snapshot.
+2. Confirm the half-space geometry lemmas and their arguments.
+3. Confirm the `AnalyticOnNhd` derivative closure theorem's exact signature.
+4. Confirm the `FractionRing` construction and representation lemmas.
+5. Confirm `Derivation.mk'`'s exact signature.
+6. Write the fraction-representative-independence proof before admitting the derivation source to CI.
+7. Ensure no `sorry`, `admit`, or unapproved axiom is introduced.
+
+## 8. Evidence state
+
+- Mathematical construction route: identified.
+- New Lean source: not yet written.
+- Static API compatibility: partially checked; exact signatures still need inspection against pinned source.
+- CI admission: not submitted.
+- Native compilation: not run.
+- PS-B1.1 closure: OPEN.
+- `!=!` signal: NOT ISSUED.
