@@ -181,6 +181,18 @@ theorem iterate_lower_frequency_ne_zero
       rw [Function.iterate_succ_apply']
       exact expFrequencyStep_ne_zero hjm ih
 
+/-- Iterating a pointwise coefficient transformation acts independently
+on each frequency coordinate. -/
+theorem iterate_family_apply (G : Polynomial ℂ → Polynomial ℂ)
+    (p : ℕ → Polynomial ℂ) (j r : ℕ) :
+    ((fun q : ℕ → Polynomial ℂ => fun i => G (q i))^[r] p) j =
+      (G^[r]) (p j) := by
+  induction r with
+  | zero => rfl
+  | succ r ih =>
+      simp only [Function.iterate_succ_apply', Function.comp_apply]
+      exact congrArg G ih
+
 /-- After enough applications of d/dw-m, the maximal frequency disappears
 while every smaller frequency in the original support remains nonzero. -/
 theorem expPolynomial_support_reduction
@@ -197,25 +209,26 @@ theorem expPolynomial_support_reduction
   dsimp
   let m := S.max' hS
   let r := (p m).natDegree + 1
-  let q := (fun q : ℕ → Polynomial ℂ =>
-    fun j => expFrequencyStep j m (q j))^[r] p
+  let G := fun q : Polynomial ℂ => expFrequencyStep m m q
+  let F := fun q : ℕ → Polynomial ℂ => fun j => expFrequencyStep j m (q j)
+  let q := F^[r] p
   have hm : m ∈ S := Finset.max'_mem S hS
   have htop : q m = 0 := by
-    dsimp [q]
-    rw [Function.iterate_apply]
+    dsimp [q, F, G]
+    rw [iterate_family_apply]
     rw [iterate_top_frequency]
     exact iterate_derivative_kills (p m)
   have hlow : ∀ j ∈ S.erase m, q j ≠ 0 := by
     intro j hj
     have hjS : j ∈ S := (Finset.mem_erase.mp hj).2
     have hjne : j ≠ m := (Finset.mem_erase.mp hj).1
-    have hjlt : j < m := lt_of_le_of_ne (Finset.le_max' j hjS) (Ne.symm hjne)
+    have hjlt : j < m := lt_of_le_of_ne (Finset.le_max' j hjS) hjne
+    dsimp [q, F]
     exact iterate_lower_frequency_ne_zero hjlt r (hp j hjS)
   have hsum : ∀ w : ℂ, expPolynomial S q w = expPolynomial (S.erase m) q w := by
     intro w
     unfold expPolynomial
-    rw [← Finset.sum_erase_add S (fun j =>
-      q j |>.eval w * Complex.exp ((j : ℂ) * w)) hm]
+    rw [← Finset.sum_erase_add S _ hm]
     simp [htop]
   exact ⟨htop, hlow, hsum⟩
 
