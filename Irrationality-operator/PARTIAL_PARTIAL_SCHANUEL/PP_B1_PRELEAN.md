@@ -368,3 +368,21 @@ Added `iterate_expEliminationOperator_eq_zero` and `expPolynomial_relation_erase
 This still does not complete the induction proving `ExpPolynomialIndependence`: a nontrivial base case for singleton support and the strong induction assembly remain. The helper addition is newer than R3's frozen source commit and is not included in that request.
 
 Status: PRELEAN IN PROGRESS. R2 failure is diagnosed; R3 is running. No native theorem pass or closure signal.
+## 35. CI correction: target must name the Lean module
+
+R3 (`ppsch-expalg-8beeaad-e01-r3`) reached the native worker but failed in the cache-probe phase with `error: unknown module PairExpAlgebraCheck`. The isolated `lean_lib` existed in the Lake configuration, but the CI request target parser expects a Lean module target, not a Lake library name. Thus `+PairExpAlgebraCheck:leanArts` was the wrong target form.
+
+**CORRECTION:** The request target is now the exact module `+PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialAlgebra:leanArts`, while retaining the `PairExpAlgebraCheck` library registration as the isolated build grouping.
+
+## 36. Corrected R4 request
+
+- Request: `ppsch-expalg-6d0ad3e-e01-r4`.
+- Source commit: `6d0ad3ea50532fe04c3863cf857b78cc0734575e`.
+- Request publication commit: `a39f48ff29704934abb50c0b29eaafa9b4399389`.
+- Package: `Irrationality-operator`.
+- Target: `+PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialAlgebra:leanArts`.
+- Worker: `leaner-e-01`.
+
+The exact source readback confirms that the module is present, the Lake library glob includes it, and the latest support-relation transfer lemma is included. The initial workflow lookup for the request publication commit returned no run; execution state is UNKNOWN. No polling or retry was performed.
+
+R4 is the first request with the corrected module-target syntax. A successful result will check this module only. It will not establish the final `ExpPolynomialIndependence` theorem, which remains a named proposition rather than a proved theorem.
