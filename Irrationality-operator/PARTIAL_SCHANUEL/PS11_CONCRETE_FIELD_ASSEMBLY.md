@@ -81,3 +81,37 @@ CORRECTION: the generic `AxOneDerivationInterface.lean` no longer imports the PS
 4. Obtain native success for the current source; repair diagnostics if necessary.
 
 PS11 remains PRELEAN IN PROGRESS at parent level. The concrete generated-field/finite-selection component is admissible and submitted; this does not prove Ax's theorem or discharge its hypotheses.
+## 10. Corrected finite-basis algebraicity API
+
+CORRECTION: the pinned `exists_isTranscendenceBasis_between` theorem expects algebraicity over `Algebra.adjoin ℂ S`, not directly over `IntermediateField.adjoin ℂ S`. `FiniteGeneratorBasis.lean` has been corrected to expose the exact `Algebra.adjoin` premise. `ConcreteAxGenerators.lean` first proves the lifted observations generate the whole intermediate field, obtains algebraicity over that top intermediate field, and transports it with the pinned `IntermediateField.isAlgebraic_adjoin_iff_top` theorem. This is the precise Mathlib 4.33 bridge; the earlier direct type assignment was not valid.
+
+## 11. Actual FDSP₂ field instantiation
+
+Added `ActualAxInstantiation.lean`:
+- `branchValueElement` and `branchExponentialElement` place the two actual analytic observations in the meromorphic function field on Dρ.
+- `actual_branch_ax_finite_observations` instantiates the generic one-derivation Ax interface with the descended meromorphic derivative, PS10's constant-field candidate, and PS09's exponential nonvanishing/differential identity.
+- `actual_branch_ax_finite_observations_of_value_independence` reduces the mod-constant Q-independence input to ordinary algebraic independence of the finite branch-value family.
+
+Added `ModConstantIndependence.lean`, proving the latter implication by the explicit affine linear polynomial `Σ (qᵢ)Xᵢ−c`. Its coefficient at the monomial Xᵢ is qᵢ, so a nonzero rational vector cannot yield the zero polynomial.
+
+## 12. Transfer PS01 branch independence into the meromorphic field
+
+Added `BranchValueIndependence.lean`. It starts from the existing FDSP₂ theorem `branchGerms_independent`, restricts to any injectively indexed finite family κ, and transfers polynomial zero-relations from the right-half-plane germ to the codiscrete germ on Dρ using `PolynomialGermCompatibility.polynomial_relation_transfer`. This proves algebraic independence of the actual branch-value elements in the meromorphic field. The key is that every polynomial evaluation is analytic on Dρ; no identification of the two germ constructions is assumed.
+
+Added `PolynomialGermCompatibility.analytic_germ_algebraicIndependent_iff`, the family-level form of that relation transfer.
+
+## 13. Conditional Ax result returned to the original right-half-plane germs
+
+Added `ActualAxFromFDSP2.lean`. It composes the branch-value independence transfer, actual meromorphic-field Ax adapter, finite value/exponential selection, and analytic germ transfer for the selected mixed family. Its endpoint is:
+
+  for every injectively indexed finite branch family κ of size n>0,
+  ∃ J ⊆ Fin(n) × Bool, |J|=n+1,
+  the selected value/exponential right-half-plane germs are algebraically independent over ℂ.
+
+This is a genuine conditional derivation from the explicit `AxOneDerivationTheorem` parameter and the PS10 constant-field theorem. It is not unconditional Ax verification, and the final relabeling from `Fin(n) × Bool` to the frozen `Nat ⊕ Nat` support remains.
+
+## 14. Current PS11 status
+
+The actual field, mod-constant reduction, PS01-to-meromorphic independence transfer, finite Ax selection, and return to right-half-plane germs are now represented by a connected source chain. However, the candidate modules have not been natively compiled. PS10's constant-field dependency is also still awaiting successful native verification. The final support-label adapter and exact source-level integration with `AxFiniteObservationProvider` remain.
+
+PS11 remains PRELEAN IN PROGRESS, not PRELEAN ADMISSIBLE. No CI admission was made in this PRELEAN cycle and no `!=!` signal was issued.
