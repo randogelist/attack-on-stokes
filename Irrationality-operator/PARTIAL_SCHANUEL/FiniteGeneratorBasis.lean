@@ -184,8 +184,8 @@ theorem lift_exact_finite_independent_values_to_labels
   obtain ⟨J, hJA, hJcard, hJAI⟩ :=
     lift_finite_independent_values_to_labels A obs T' hT'finite
       (fun z hz => by
-        obtain ⟨t, ht, rfl⟩ := hTsub (hT'T hz)
-        exact ⟨t, ht, rfl⟩) hT'AI
+        obtain ⟨t, ht, hzt⟩ := hTsub (hT'T hz)
+        exact ⟨t, ht, hzt⟩) hT'AI
   have hcardJ : J.card = n + 1 := by
     calc
       J.card = Fintype.card T' := hJcard
