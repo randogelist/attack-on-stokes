@@ -1,5 +1,6 @@
 import PARTIAL_SCHANUEL.GermTransferPrelude
 import Mathlib.Algebra.MvPolynomial.Basic
+import Mathlib.Analysis.Analytic.Polynomial
 
 noncomputable section
 
@@ -15,13 +16,12 @@ theorem germ_aeval
         (fun i => Filter.Germ.coeRingHom l (f i)) P := by
   induction P using MvPolynomial.induction_on with
   | C a =>
-      simp [MvPolynomial.aeval_C]
+      simp only [MvPolynomial.aeval_C]
+      rfl
   | add p q hp hq =>
-      simpa only [map_add, hp, hq] using
-        congrArg (Filter.Germ.coeRingHom l) (funext fun z => by simp [MvPolynomial.aeval])
+      simp only [map_add, hp, hq]
   | mul_X p i hp =>
-      simpa only [map_mul, hp] using
-        congrArg (Filter.Germ.coeRingHom l) (funext fun z => by simp [MvPolynomial.aeval])
+      simp only [map_mul, MvPolynomial.aeval_X, hp]
 
 /-- Every rational polynomial relation among analytic branch observations
 has the same zero status in the right-half-plane germ and in the
@@ -40,14 +40,7 @@ theorem polynomial_relation_transfer
         (fun z => MvPolynomial.aeval (fun i => f i z) P) = 0) := by
   let g : ℂ → ℂ := fun z => MvPolynomial.aeval (fun i => f i z) P
   have hg : AnalyticOnNhd ℂ g U := by
-    induction P using MvPolynomial.induction_on with
-    | C a =>
-        simpa [g] using
-          (analyticOnNhd_const : AnalyticOnNhd ℂ (fun _ : ℂ => a) U)
-    | add p q hp hq =>
-        convert hp.add hq using 1 <;> ext z <;> simp [g, MvPolynomial.aeval]
-    | mul_X p i hp =>
-        convert hp.mul (hf i) using 1 <;> ext z <;> simp [g, MvPolynomial.aeval]
+    exact AnalyticOnNhd.aeval_mvPolynomial hf P
   change g =ᶠ[NumberTheory.FrontdoorSpecialisation2.Hyper.rightHalf] 0 ↔
     g =ᶠ[codiscreteWithin U] 0
   exact analytic_zero_rightHalf_iff_codiscrete hU hOpen hTail hg
