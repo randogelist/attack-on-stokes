@@ -52,9 +52,7 @@ theorem branchExp_analytic
     AnalyticOnNhd ℂ
       (fun s => Complex.exp (branchFunction b sigma c rho lambda hlambda k s))
       (branchDomain rho) := by
-  intro s hs
-  exact Complex.analyticAt_cexp.comp
-    (branchFunction_analytic b sigma c hb rho lambda hlambda k s hs)
+  exact (branchFunction_analytic b sigma c hb rho lambda hlambda k).cexp
 
 /-- Both types of numerical observations share the holomorphic domain. -/
 theorem branchObservation_analytic
