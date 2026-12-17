@@ -31,4 +31,35 @@ theorem branchDomain_nonempty (rho : ℝ) : (branchDomain rho).Nonempty := by
 theorem branchDomain_connected (rho : ℝ) : IsConnected (branchDomain rho) :=
   ⟨branchDomain_nonempty rho, (branchDomain_convex rho).isPreconnected⟩
 
+
+/-- The branch half-plane has two distinct points. -/
+theorem branchDomain_nontrivial (rho : ℝ) : (branchDomain rho).Nontrivial := by
+  refine ⟨(2 - rho * Real.log rho : ℝ), (3 - rho * Real.log rho : ℝ), ?_, ?_, ?_⟩
+  · change 1 < (2 - rho * Real.log rho) + rho * Real.log rho
+    norm_num
+  · change 1 < (3 - rho * Real.log rho) + rho * Real.log rho
+    norm_num
+  · norm_num
+
+/-- The actual branch domain is preperfect: every point is an accumulation
+point of the domain. This is stronger than mere nonemptiness. -/
+theorem branchDomain_preperfect (rho : ℝ) :
+    Preperfect (branchDomain rho) :=
+  (branchDomain_convex rho).isPreconnected.preperfect_of_nontrivial
+    (branchDomain_nontrivial rho)
+
+/-- The codiscrete filter used by the meromorphic function field is
+nontrivial on the actual FDSP₂ half-plane. -/
+theorem branchDomain_codiscrete_neBot (rho : ℝ) :
+    (codiscreteWithin (branchDomain rho)).NeBot :=
+  (branchDomain_preperfect rho).codiscreteWithin_neBot
+    (branchDomain_nonempty rho)
+
+/-- All domain hypotheses required by the meromorphic function field
+construction are discharged for the actual FDSP₂ domain. -/
+theorem branchDomain_field_context (rho : ℝ) :
+    IsConnected (branchDomain rho) ∧
+      (codiscreteWithin (branchDomain rho)).NeBot :=
+  ⟨branchDomain_connected rho, branchDomain_codiscrete_neBot rho⟩
+
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
