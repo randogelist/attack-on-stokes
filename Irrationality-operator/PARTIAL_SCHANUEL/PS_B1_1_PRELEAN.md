@@ -114,3 +114,29 @@ PS-B1.1 also does not apply Ax. The exact Ax theorem and rank hypothesis belong 
 - Native compilation: not run.
 - PS-B1.1 closure: OPEN.
 - `!=!` signal: NOT ISSUED.
+## 9. Second route inspection — codiscrete meromorphic germs
+
+Further inspection of the exact pinned Mathlib 4.33 source shows that the derivative can be made well-defined on codiscrete meromorphic germs directly:
+
+- `Mathlib.Analysis.Meromorphic.IsolatedZeros` contains `MeromorphicOn.deriv_eventuallyEq_codiscreteWithin` at the pinned revision.
+- The same file provides the local meromorphic identity principle `MeromorphicAt.eventuallyEq_nhdsNE_of_eventuallyEq_codiscreteWithin`.
+- `Mathlib.RingTheory.Derivation.Basic` provides `Derivation.mk'`.
+- The newer `Mathlib.Analysis.Meromorphic.FunctionField` module is absent at the pinned revision.
+
+This suggests a shorter alternative to the fraction-field quotient-rule extension:
+
+1. Define `M_rho := {f : C -> C // MeromorphicOn f D_rho}` with the pointwise subalgebra structure over C.
+2. Map `M_rho` into `Germ (codiscreteWithin D_rho) C` using `Germ.coeAlgHom`; define K_rho as the range subalgebra.
+3. Prove K_rho is a field by the meromorphic identity theorem: a nonzero codiscrete germ has a representative not eventually zero; on a preconnected domain, `f * f⁻¹` agrees with 1 on a codiscrete subset. This is the proof that the newer FunctionField module packages as `MeromorphicOn.mul_inv_eventuallyEq`.
+4. Define D on the image by sending the germ of f to the germ of `deriv f`. Well-definedness is exactly `MeromorphicOn.deriv_eventuallyEq_codiscreteWithin`.
+5. Prove D is C-linear and Leibniz using `deriv_add`, `deriv_const_smul`, and `deriv_mul`, then package with `Derivation.mk'`.
+
+This route avoids the fraction-field quotient-rule representative problem. It still requires a local proof of the field inverse identity and a careful construction of the range subalgebra and induced derivative.
+
+## 10. Revised preferred implementation
+
+Prefer the codiscrete meromorphic germ construction if its local field proof is manageable. It makes the derivation descend directly and uses an exact pinned theorem for derivative congruence. Keep the holomorphic fraction-field construction as fallback.
+
+Do not mark PS-B1.1 closed merely because the data type is a field: the derivation, its well-definedness, C-linearity, and Leibniz law are all part of this bridge.
+
+Current state remains PRELEAN. No Lean source or CI request has been submitted, and no `!=!` signal is issued.
