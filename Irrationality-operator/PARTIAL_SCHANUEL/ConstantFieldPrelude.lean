@@ -38,6 +38,28 @@ theorem exists_analytic_point (f : ℂ → ℂ) (hf : MeromorphicOn f U) :
   obtain ⟨x, hax, hux⟩ := (ha.and hu).exists
   exact ⟨x, hux, hax⟩
 
+/-- Codiscrete vanishing of a function on an open domain gives
+vanishing on every punctured neighborhood centered inside the domain. -/
+theorem deriv_eventually_zero_nhdsNE
+    (f : ℂ → ℂ) (hU : IsOpen U) {x : ℂ} (hx : x ∈ U)
+    (hderiv : deriv f =ᶠ[codiscreteWithin U] (0 : ℂ)) :
+    deriv f =ᶠ[𝓝[≠] x] (0 : ℂ) := by
+  have hset : {z | deriv f z = 0} ∈ codiscreteWithin U := hderiv
+  have hp := (mem_codiscreteWithin_iff_forall_mem_nhdsNE.mp hset) x hx
+  filter_upwards [hp, hU.mem_nhds hx] with z hz hzU
+  rcases hz with hz | hz
+  · exact hz
+  · exact (hzU hz).elim
+
+/-- At an analytic point, punctured-neighborhood vanishing of the derivative
+upgrades to full-neighborhood vanishing by the isolated-zero theorem. -/
+theorem deriv_eventually_zero_nhds
+    (f : ℂ → ℂ) {x : ℂ} (hf : AnalyticAt ℂ f x)
+    (hpunct : deriv f =ᶠ[𝓝[≠] x] (0 : ℂ)) :
+    ∀ᶠ z in 𝓝 x, deriv f z = 0 := by
+  apply (hf.deriv.frequently_zero_iff_eventually_zero).mp
+  exact hpunct.frequently
+
 end MeromorphicOn.FunctionRing
 
 end
