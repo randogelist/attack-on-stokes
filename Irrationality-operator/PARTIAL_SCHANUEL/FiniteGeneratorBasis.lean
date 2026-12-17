@@ -111,4 +111,56 @@ theorem lift_finite_independent_values_to_labels
     exact heval j
   exact ⟨J, hJsub, hJcard, hAIobs⟩
 
+
+/-- Shrink a finite independent value set to exactly n+1 values while
+preserving algebraic independence. -/
+theorem finite_independent_subset_exact
+    {K : Type*} [Field K] [Algebra ℂ K]
+    (T : Set K) (hTf : T.Finite)
+    (hAI : AlgebraicIndependent ℂ (fun t : T => (t : K)))
+    (n : ℕ) (hcard : (n + 1 : Cardinal) ≤ Cardinal.mk T) :
+    ∃ T' : Set K,
+      T' ⊆ T ∧ T'.Finite ∧
+      AlgebraicIndependent ℂ (fun t : T' => (t : K)) ∧
+      Cardinal.mk T' = n + 1 := by
+  classical
+  letI : Fintype T := Fintype.ofFinite T
+  have hcardNat : n + 1 ≤ Fintype.card T := by
+    simpa only [Cardinal.mk_fintype] using hcard
+  obtain ⟨U, hUsub, hUcard⟩ :=
+    Finset.exists_subset_card_eq (s := (Finset.univ : Finset T)) hcardNat
+  let V := U.attach
+  let val : V → K := fun u => (u.1 : K)
+  have hvalinj : Function.Injective val := by
+    intro u v h
+    apply Subtype.ext
+    exact congrArg Subtype.val h
+  let toT : V → T := fun u => u.1.1
+  let toT' : V → T' where
+    val := val
+    property := ⟨fun u => u.1.2, rfl⟩
+  have htoT'inj : Function.Injective toT' := by
+    intro u v h
+    apply Subtype.ext
+    exact hvalinj (congrArg Subtype.val h)
+  have htoT'surj : Function.Surjective toT' := by
+    rintro ⟨z, ⟨u, rfl⟩⟩
+    exact ⟨u, rfl⟩
+  let e : V ≃ T' := Equiv.ofBijective toT' ⟨htoT'inj, htoT'surj⟩
+  have hAI' : AlgebraicIndependent ℂ (fun z : T' => ((e.symm z).1.1 : K)) := by
+    apply hAI.comp
+      (fun z : T' => (e.symm z).1.1)
+    intro z₁ z₂ h
+    apply Subtype.ext
+    apply e.symm.injective
+    apply Subtype.ext
+    exact congrArg Subtype.val h
+  have hsub : T' ⊆ T := by
+    rintro z ⟨u, rfl⟩
+    exact u.1.2
+  have hfinite : T'.Finite := Set.finite_range val
+  have hcard' : Cardinal.mk T' = n + 1 := by
+    rw [← Fintype.card_congr e, Cardinal.mk_fintype, hUcard]
+  exact ⟨T', hsub, hfinite, hAI', hcard'⟩
+
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
