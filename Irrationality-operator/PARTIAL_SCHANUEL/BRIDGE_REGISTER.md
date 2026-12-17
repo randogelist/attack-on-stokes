@@ -106,3 +106,19 @@ After all six bridges are closed, the PARTIAL_SCHANUEL capstone must be rebuilt 
 Prelean work has started. The concrete route is documented in [PS_B1_1_PRELEAN.md](PS_B1_1_PRELEAN.md). It uses the fraction field of holomorphic functions on the actual half-plane D_rho, rather than a second tail-germ construction. The newer `MeromorphicOn.functionRing` API is not available in the pinned Mathlib 4.33 revision, so the plan avoids importing that newer module. The derivation is to be defined on holomorphic functions and extended to the fraction field by the quotient rule, with representative-independence proved explicitly.
 
 Current PS-B1.1 state: prelean design prepared; exact pinned API signatures and the quotient-rule extension remain to be checked. No source has been admitted to CI yet. No `!=!` signal.
+
+## PS-B1.1 implementation update
+
+Two support modules have been added against the pinned Lean 4.33 / Mathlib db584cd6 foundation:
+
+- `GermAlgebraBackport.lean`: minimal local backport of the germ algebra instance and coefficient algebra hom, because the pinned source has `Germ.Basic` but not the newer `Germ.Algebra` module.
+- `MeromorphicFunctionField.lean`: meromorphic functions on a preconnected domain modulo `codiscreteWithin`, with the field inverse proof reduced to pinned `meromorphicOrderAt_ne_top_of_isPreconnected` and `codiscreteWithin_setOfPred_ne_zero`.
+
+Native CI admission:
+
+- Request: `partial-schanuel-b11-field-26eef74-e01-r1`
+- Worker: `leaner-e-01`
+- Target: `+PARTIAL_SCHANUEL.MeromorphicFunctionField:leanArts`
+- Source commit: `26eef746e9ff15b4b2d2820493c8363edbb1445f`
+
+The request is published. A matching workflow run has not yet been observed. This is a scoped field-construction check only; the induced derivation and exponential compatibility are not yet implemented. PS-B1.1 remains OPEN and no `!=!` signal is issued.
