@@ -274,3 +274,29 @@ Request publication commit: `8e39aa43ee6e6f1a5d4e75e6e45db4e722b38ef4`.
 A one-shot workflow lookup for the request publication commit returned no associated run. Execution state is therefore UNKNOWN; no polling or retry was performed. This is a scoped native work check of the coefficient-algebra module only, not a check of the full PP-B1 analytic theorem.
 
 No `!=!` closure signal. The exponential-polynomial independence theorem and the analytic derivative/support-reduction bridge remain open.
+## 26. Analytic derivative identity implemented
+
+`ExpPolynomialAlgebra.lean` now includes `hasDerivAt_expFrequency` and `deriv_expFrequency`.
+
+For each polynomial p and integer frequencies j,m, the pointwise product/chain-rule calculation is formalized through:
+
+  d/dw [p(w) exp(jw)] = [p'(w)+j p(w)] exp(jw).
+
+Equivalently, with `expFrequencyStep j m p = p' +(j-m)p`,
+
+  (d/dw - m)[p(w) exp(jw)] = (expFrequencyStep j m p)(w) exp(jw).
+
+The proof uses the pinned `Polynomial.hasDerivAt`, `Complex.hasDerivAt_exp`, `hasDerivAt_const_mul`, and `HasDerivAt.mul` APIs. This establishes the one-step analytic bridge at the level of an individual frequency.
+
+## 27. Remaining iteration and finite-sum work
+
+Still required:
+1. Prove the corresponding identity for a finite sum over S using `HasDerivAt.fun_sum`.
+2. Iterate the operator `(deriv - m)` and show the coefficient at frequency j is `expFrequencyStep j m` iterated r times.
+3. At j=m, use `iterate_derivative_kills` to eliminate the top coefficient.
+4. At j<m, use `expFrequencyStep_ne_zero` repeatedly to preserve nonzero coefficients.
+5. Reindex the resulting identity over `S.erase m` and complete induction on `S.card`.
+
+The current module contains the one-frequency derivative identity but not yet the finite-sum iteration or support-shrinking theorem. The previously submitted isolated target commit predates this latest derivative addition, so it does not cover this new declaration. Do not treat it as verified.
+
+Current assessment: PRELEAN IN PROGRESS. The new derivative declaration has not yet been statically validated by native CI. No new submission or closure signal.
