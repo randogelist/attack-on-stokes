@@ -106,3 +106,8 @@ The formal target is restricted to nonempty finite branch sets, since the `|I|+1
 All source files are uncompiled. The Ax and specialization providers remain explicit proof obligations; no global axiom, `sorry`, or `admit` is introduced.
 
 The capstone also includes `PARTIAL_SCHANUEL_unbounded_finite_rank`: from the finite bound it derives algebraically independent observation subfamilies of arbitrarily large finite size. Together with countability of the observation family, this is the intended `aleph_0` transcendence-degree conclusion; the current Lean source avoids depending on a particular transcendence-degree API.
+
+
+## Prelean audit
+
+[PRELEAN_AUDIT.md](PRELEAN_AUDIT.md) records the source-only review, the exact remaining Ax and specialization obligations, and the distinction between unbounded finite rank and a formally assembled aleph-zero transcendence-degree equality. No Lean execution or native verification is claimed.
