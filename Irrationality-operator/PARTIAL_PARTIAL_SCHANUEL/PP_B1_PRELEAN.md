@@ -561,3 +561,29 @@ This discharges function equality by reflexivity and uses commutative-ring norma
 Preflight confirmed the exact module target is registered and the product-rule goals are split as intended. Initial workflow lookup returned no run; execution is UNKNOWN.
 
 R9 tests the reduced derivative core only. It does not establish exponential-polynomial independence or PP-B1. No closure signal.
+## 53. R9 diagnostic and R10 correction
+
+R9 failed with exit code 1. The chain-rule derivative `he` was established. The remaining product-rule conversion generated a function-equality goal:
+
+  (fun z => p.eval z * exp ((j:ℂ)*z)) = (fun z => p.eval z) * (fun z => exp ((j:ℂ)*z)).
+
+This is pointwise function equality, not definitional equality at the function level. The previous `rfl` therefore failed.
+
+**CORRECTION:** Prove the function equality extensionally:
+
+  convert hp.mul he using 1
+  · funext z
+    rfl
+  · ring
+
+R10 exact-source request:
+- Request: `ppsch-expalg-a267904-e01-r10`.
+- Source commit: `a267904a0aeeb1bf51c93f72d1276b14915eecbb`.
+- Request publication commit: `d4f31fdeb83f4e34d0cbea5085eb3d23c007fba1`.
+- Package: `Irrationality-operator`.
+- Target: `+PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialAlgebra:leanArts`.
+- Worker: `leaner-e-01`.
+
+Preflight confirms exact source and Lake module registration. Initial workflow lookup returned no run; execution is UNKNOWN.
+
+R10 checks only the reduced derivative core. No native pass or PP-B1 closure is claimed.
