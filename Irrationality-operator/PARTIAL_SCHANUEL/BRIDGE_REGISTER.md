@@ -210,3 +210,32 @@ PRELEAN assessment: admissible for scoped native verification. Request `partial-
 - **PS09 does not close PS04/PS05 generically by itself; it discharges their domain side conditions and embeds the actual FDSP₂ observations.** Full PS09 closure still requires the exact source to compile and its stated theorems to be checked.
 
 Current accounting at this update: 6/14 native-verified endpoints; 1/14 PRELEAN-admissible endpoint (PS09), already submitted; 3/14 endpoints in outstanding grouped submissions (PS07, PS08, PS09); 5/14 not yet admissible. No new !=! signal issued in this update.
+## PRELEAN → CI fix → PRELEAN cycle (latest)
+
+### CI diagnostics fixed
+
+- PS09 R1 failed in run #1670: `DomainGeometry.branchDomain_nontrivial` used the wrong `Set.Nontrivial` constructor shape; the distinctness proof and codiscrete-filter contradiction were also malformed. `ExponentialCompatibility.exponential_derivative_germ` left representative-meromorphicity side goals from an under-specified rewrite.
+- PS07/PS08 R1 failed in run #1669: the polynomial-addition induction case did not normalize pointwise `MvPolynomial.aeval` addition to the function-level addition required by `AnalyticOnNhd.add`.
+- Corrections published: explicit complex witnesses and membership fields for `Set.Nontrivial`; linear arithmetic for distinctness; direct `codiscreteWithin_eq_bot_iff` contradiction; explicit arguments to `meromorphicDeriv_ofFun`; and `convert hp.add hq using 1 <;> ext z <;> simp` for the polynomial-addition case.
+
+### Corrected native admissions
+
+- PS09 R2: `partial-schanuel-ps09-domain-d61b5a6-e01-r2`, worker `leaner-e-01`, source `d61b5a6ea12212d62687513aa5b057b6a42cb067`, target `+PARTIAL_SCHANUEL.ActualDomainField:leanArts`. Last one-shot observation: queued; current state UNKNOWN.
+- PS07/PS08 R2: `partial-schanuel-psb2-d61b5a6-e01-r2`, worker `leaner-e-01`, same source, target `+PARTIAL_SCHANUEL.PS_B2_Native:leanArts`. Last one-shot observation: in progress; current state UNKNOWN.
+
+### PS10 prelean
+
+`ConstantFieldPrelude.lean` implements the first four exact lemmas: derivative-zero/germ equivalence; existence of an analytic point for a meromorphic representative; restriction of codiscrete derivative vanishing to punctured neighborhoods; and isolated-zero upgrade to full-neighborhood derivative vanishing. Pinned declarations were inspected in Mathlib 4.33, including `analyticAt_mem_codiscreteWithin`, `mem_codiscreteWithin_iff_forall_mem_nhdsNE`, `AnalyticAt.deriv`, and `AnalyticAt.frequently_zero_iff_eventually_zero`.
+
+PS10 local-ball extraction and meromorphic propagation remain open, so PS10 itself is not yet PRELEAN ADMISSIBLE. The helper module is submitted as a subordinate work check:
+
+- Request `partial-schanuel-ps10-prelude-5ac52ad-e01-r1`, worker `leaner-e-01`, source `5ac52ada69ce68f358ccd855c54c07f3b0517ac6`, target `+PARTIAL_SCHANUEL.ConstantFieldPrelude:leanArts`.
+
+### Current accounting
+
+- Native-verified endpoints: 6/14.
+- PRELEAN-admissible parent endpoints: 3/14 (PS07, PS08, PS09), already submitted.
+- Additional submitted subordinate check: PS10 prelude (not counted as a parent endpoint).
+- Parent endpoints not yet admissible: 5/14 (PS10 completion, PS11, PS12, PS13, PS14).
+- Outstanding request execution states: UNKNOWN unless a request-bound terminal result is observed.
+- No parent bridge closure signal issued by this cycle.
