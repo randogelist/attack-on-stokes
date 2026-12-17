@@ -693,3 +693,21 @@ Registered the module in an opt-in `PairExpCoefficientCheck` Lake library. It im
 Preflight confirms exact module and Lake registration. Initial workflow lookup returned no run; execution is UNKNOWN.
 
 Current state: R14 derivative-core request and coefficient-layer request are separate immutable submissions. Neither has a recorded pass at this point. Do not issue `!=!`.
+## 65. Finite-sum request diagnostic
+
+The coefficient-layer request `ppsch-coeff-23d3554-e01-r1` failed before reaching its own declarations because its imported `ExpPolynomialAlgebra` dependency failed. The compiler's exact error at `ExpPolynomialAlgebra.lean:25` was that `rw [deriv_mul]` could not find a syntactic product function: the target was written as a lambda `fun z => p.eval z * exp ...`, whereas the theorem expects a product of functions.
+
+**CORRECTION:** Added an explicit `change` exposing the lambda as `(fun z => p.eval z) * (fun z => exp ...)` before rewriting with `deriv_mul`. This is a syntactic elaboration correction; the coefficient-degree lemmas themselves have not yet been reached by native compilation.
+
+## 66. R15 derivative-core submission
+
+- Request: `ppsch-expalg-fbf592d-e01-r15`.
+- Source commit: `fbf592df1088835403252167d657757d48df5a32`.
+- Request publication commit: `3d435dd665334bf831076e4d08cc95f3ee7d3fb5`.
+- Package: `Irrationality-operator`.
+- Target: `+PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialAlgebra:leanArts`.
+- Worker: `leaner-e-01`.
+
+Preflight confirmed the exact module registration and the explicit product-form change. The request has been published; no associated workflow run has yet been observed. Execution is UNKNOWN.
+
+R15 isolates the corrected derivative dependency. The finite-sum and coefficient modules remain unverified. No bridge closure signal.
