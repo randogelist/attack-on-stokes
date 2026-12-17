@@ -711,3 +711,28 @@ The coefficient-layer request `ppsch-coeff-23d3554-e01-r1` failed before reachin
 Preflight confirmed the exact module registration and the explicit product-form change. The request has been published; no associated workflow run has yet been observed. Execution is UNKNOWN.
 
 R15 isolates the corrected derivative dependency. The finite-sum and coefficient modules remain unverified. No bridge closure signal.
+## 67. R15 native diagnostics
+
+R15 (`ppsch-expalg-fbf592d-e01-r15`) failed at the reduced derivative core. The diagnostics identify two issues:
+
+- `rw [deriv_mul]` did not match because the target was a lambda whose body contained a product; the product had to be exposed as a product of functions using `change`.
+- `Polynomial.differentiableAt_eval` is not present in the pinned Mathlib API. The polynomial evaluation differentiability proof must use `fun_prop` or the derivative provider `Polynomial.hasDerivAt`.
+
+The attempted explicit `change` was applied after R15's source commit and is not included in its diagnostics. The current source now uses `change` before `rw [deriv_mul]`, explicit `fun_prop` differentiability goals, and the exact derivative identities `(p.hasDerivAt w).deriv` and `he.deriv`.
+
+## 68. R16 corrected derivative-core request
+
+- Request: `ppsch-expalg-2496133-e01-r16`.
+- Source commit: `24961332aa0db73130716378a7f2585f85a83b55`.
+- Request publication commit: `554d2835938d86b272bfd83a56acd9040bc7a2c1`.
+- Package: `Irrationality-operator`.
+- Target: `+PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialAlgebra:leanArts`.
+- Worker: `leaner-e-01`.
+
+R16 includes the corrected product-function form and explicit polynomial/exponential derivative identities. Preflight confirmed the exact module remains registered. Initial workflow lookup is not yet available; execution is UNKNOWN.
+
+## 69. Finite-sum layer prelean correction
+
+`ExpPolynomialFiniteSum.lean` has also been revised to expose each summand as a product of functions before applying `deriv_mul`, using `Finset.sum_congr` rather than the earlier `congr 1; ext` pattern. This is static preparation only; it is not admitted separately because it imports the derivative module, whose R16 check is still pending.
+
+Current state: PRELEAN IN PROGRESS. R15 failed; R16 is the corrected derivative-core request. Coefficient and finite-sum layers remain unverified. No closure signal.
