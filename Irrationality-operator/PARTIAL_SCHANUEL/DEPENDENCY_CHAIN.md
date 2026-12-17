@@ -143,7 +143,7 @@ There are countably many finite I and rational vectors. Excluding the union of t
 
   {z_k : k in I}
 
-is Q-linearly independent for every finite I. Thus the full sequence (z_k) is Q-linearly independent.
+is Q-linearly independent for every nonempty finite I. Thus the full sequence (z_k) is Q-linearly independent.
 
 ## 8. Node PS-08 — one exceptional set
 
@@ -155,7 +155,7 @@ This is a countable union of countable sets, hence countable.
 
 For every s_0 in D_rho \ E, both conclusions hold simultaneously:
 
-  (i) for every finite I,
+  (i) for every nonempty finite I,
       trdeg_Q Q(z_k, exp(z_k) : k in I) >= |I|+1;
 
   (ii) (z_k) is Q-linearly independent.
@@ -179,7 +179,7 @@ Therefore
 For every fixed admissible FDSP₂ code and every rho,lambda>0, there is a countable exceptional set E subset D_rho such that for every s_0 outside E, with z_k=F_{A_c}(s_0+h_k,lambda):
 
   (a) the z_k are Q-linearly independent;
-  (b) for every finite I subset N,
+  (b) for every nonempty finite I subset N,
 
       trdeg_Q Q(z_k, exp(z_k) : k in I) >= |I|+1;
   (c) trdeg_Q Q(z_k, exp(z_k) : k in N) = aleph_0.
