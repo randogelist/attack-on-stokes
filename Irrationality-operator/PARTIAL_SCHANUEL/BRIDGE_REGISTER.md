@@ -100,3 +100,9 @@ After all six bridges are closed, the PARTIAL_SCHANUEL capstone must be rebuilt 
 - `!=!` signals issued: none.
 - Conditional-formal-closure signal: not issued.
 - Final certification: not issued.
+
+## Active bridge: PS-B1.1
+
+Prelean work has started. The concrete route is documented in [PS_B1_1_PRELEAN.md](PS_B1_1_PRELEAN.md). It uses the fraction field of holomorphic functions on the actual half-plane D_rho, rather than a second tail-germ construction. The newer `MeromorphicOn.functionRing` API is not available in the pinned Mathlib 4.33 revision, so the plan avoids importing that newer module. The derivation is to be defined on holomorphic functions and extended to the fraction field by the quotient rule, with representative-independence proved explicitly.
+
+Current PS-B1.1 state: prelean design prepared; exact pinned API signatures and the quotient-rule extension remain to be checked. No source has been admitted to CI yet. No `!=!` signal.
