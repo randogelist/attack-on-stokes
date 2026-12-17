@@ -325,3 +325,24 @@ The field inverse proof is corrected accordingly: nonzero germ gives existence o
 `MeromorphicFunctionField.lean` now requires `Fact (IsConnected U)` rather than only `Fact (IsPreconnected U)` for its field instance. The branch half-plane is convex and nonempty, hence connected.
 
 PS-B1.1 remains OPEN. This correction supersedes the false theorem name in §15; no `!=!` signal.
+## 18. FDSP₂ branch holomorphy on the actual half-plane
+
+The branch-function inclusion into Kρ can be proved from the existing FDSP₂ `Mixed.lean` results; no new convergence theorem is needed.
+
+For a branch jet j=(h,lambda,0,0), put
+
+  a_j := twistedCoeff untwisted (weightFunction b c.val) h lambda 0 0.
+
+`weight_entire hb c.property` gives differentiability of `weightFunction b c.val`. The existing theorem `mixed_summable` shows `LSeriesSummable a_j (y:ℂ)` for every real y with 1 < (y+h).re. Since h=branchShift rho k has h.re=rho*log rho, this holds for every y>1-rho*log rho. Therefore
+
+  LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable
+
+gives `abscissaOfAbsConv a_j ≤ 1-rho*log rho`.
+
+Then `LSeries_analyticOnNhd a_j` gives analyticity on its absolute-convergence half-plane. Compose with translation s↦s+h; `branchDomain rho` maps into that half-plane because
+
+  1 < s.re + rho*log rho = (s+h).re.
+
+Finally, `mixed_eval` identifies the translated L-series with `branchFunction` pointwise on `branchDomain rho`. Hence `branchFunction` is analytic on the entire domain Dρ and belongs to Kρ. Its exponential is analytic by composition with `Complex.exp`, hence also belongs to Kρ.
+
+This closes the remaining representation input of PS-B1.1 at the paper/API level. The exact Lean source still needs to be added and checked in CI.
