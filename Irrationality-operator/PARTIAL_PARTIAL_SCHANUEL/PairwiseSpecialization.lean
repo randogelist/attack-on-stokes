@@ -9,7 +9,7 @@ namespace NumberTheory.FrontdoorSpecialisation2.PairwisePartialSchanuel
 open NumberTheory.Frontdoor
 open NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 
-abbrev PairTest := ℕ × MvPolynomial (Fin 2) ℚ
+abbrev PairTest := ℕ × {P : MvPolynomial (Fin 2) ℚ // P ≠ 0}
 
 /-- The two analytic observations for one branch index. -/
 def pairObservation
@@ -58,18 +58,15 @@ theorem pairwise_countable_specialization
       (fun i => pairObservation b sigma c rho lambda hlambda t.1 i s) t.2
   have hg : ∀ t : T, AnalyticOnNhd ℂ (g t) (branchDomain rho) := by
     intro t
-    exact pairPolynomial_analytic b sigma c hb rho lambda hlambda t.1 t.2
+    exact pairPolynomial_analytic b sigma c hb rho lambda hlambda t.1 t.2.1
   have hnon : ∀ t : T, (∃ s ∈ branchDomain rho, g t s ≠ 0) := by
     intro t
-    exact hNonzero t.1 t.2 (by
-      intro h
-      subst t
-      simp at h)
+    exact hNonzero t.1 t.2.1 t.2.2
   obtain ⟨E, hE, hEU, hAvoid⟩ :=
     countable_nonzero_test_exclusion
       (branchDomain_connected rho) g hg hnon
   refine ⟨E, hE, hEU, ?_⟩
   intro s hs hne k P hP
-  exact hAvoid s hs hne (k, P)
+  exact hAvoid s hs hne (k, ⟨P, hP⟩)
 
 end NumberTheory.FrontdoorSpecialisation2.PairwisePartialSchanuel
