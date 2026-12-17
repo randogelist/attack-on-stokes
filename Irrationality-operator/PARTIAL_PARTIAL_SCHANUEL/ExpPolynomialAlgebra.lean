@@ -133,4 +133,56 @@ theorem deriv_sub_frequency_expPolynomial_sum (S : Finset ℕ)
     Polynomial.eval_C]
   ring
 
+/-- The finite exponential-polynomial associated to a coefficient family
+and finite frequency support. -/
+def expPolynomial (S : Finset ℕ) (p : ℕ → Polynomial ℂ) : ℂ → ℂ :=
+  fun w => ∑ j ∈ S, (p j).eval w * Complex.exp ((j : ℂ) * w)
+
+/-- The differential operator d/dw-m on complex-valued functions. -/
+def expEliminationOperator (m : ℕ) (g : ℂ → ℂ) : ℂ → ℂ :=
+  fun w => deriv g w - (m : ℂ) * g w
+
+/-- One application of the differential operator corresponds exactly to
+one coefficient transformation on every frequency in the finite support. -/
+theorem expEliminationOperator_expPolynomial (S : Finset ℕ)
+    (p : ℕ → Polynomial ℂ) (m : ℕ) :
+    expEliminationOperator m (expPolynomial S p) =
+      expPolynomial S (fun j => expFrequencyStep j m (p j)) := by
+  funext w
+  exact deriv_sub_frequency_expPolynomial_sum S p m w
+
+/-- Iterating the analytic elimination operator corresponds to iterating
+the coefficient transformation, with the same finite support. -/
+theorem iterate_expEliminationOperator_expPolynomial
+    (S : Finset ℕ) (p : ℕ → Polynomial ℂ) (m r : ℕ) :
+    (expEliminationOperator m)^[r] (expPolynomial S p) =
+      expPolynomial S ((fun q j => expFrequencyStep j m (q j))^[r] p) := by
+  induction r with
+  | zero => rfl
+  | succ r ih =>
+      rw [Function.iterate_succ_apply', ih,
+        expEliminationOperator_expPolynomial]
+
+/-- At the top frequency, iterated coefficient elimination is iterated
+ordinary polynomial differentiation. -/
+theorem iterate_top_frequency (m r : ℕ) (p : Polynomial ℂ) :
+    ((fun q : Polynomial ℂ => expFrequencyStep m m q)^[r]) p =
+      (Polynomial.derivative^[r]) p := by
+  induction r with
+  | zero => rfl
+  | succ r ih =>
+      rw [Function.iterate_succ_apply', expFrequencyStep_top, ih]
+
+/-- At every lower frequency, iterated coefficient elimination preserves
+nonzeroness. -/
+theorem iterate_lower_frequency_ne_zero
+    {j m : ℕ} (hjm : j < m) (r : ℕ)
+    {p : Polynomial ℂ} (hp : p ≠ 0) :
+    ((fun q : Polynomial ℂ => expFrequencyStep j m q)^[r]) p ≠ 0 := by
+  induction r with
+  | zero => simpa using hp
+  | succ r ih =>
+      rw [Function.iterate_succ_apply']
+      exact expFrequencyStep_ne_zero hjm ih
+
 end NumberTheory.FrontdoorSpecialisation2.PairwisePartialSchanuel
