@@ -1,5 +1,6 @@
 import PARTIAL_SCHANUEL.Core_uncompiled
 import Mathlib.Analysis.Convex.Topology
+import Mathlib.Topology.Perfect
 
 open Set Filter Topology
 
