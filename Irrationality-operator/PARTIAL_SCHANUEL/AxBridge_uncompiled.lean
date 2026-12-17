@@ -22,7 +22,7 @@ open NumberTheory.Frontdoor
 
 /-- Ax's finite lower-bound output on the two analytic observation rows.
 
-For a finite branch set I, the provider selects |I|+1 observations among
+For a nonempty finite branch set I, the provider selects |I|+1 observations among
 f_k and exp(f_k), algebraically independent over C as right-half-plane
 germs. The proof obligation is the analytic differential-field realization
 plus the one-derivation Ax theorem; it is not assumed as a global axiom. -/
