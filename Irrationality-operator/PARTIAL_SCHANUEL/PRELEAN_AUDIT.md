@@ -103,3 +103,10 @@ This audit records source preparation only. It does not promote FDSP₂ evidence
 [AX_DIFFERENTIAL_FIELD_DESIGN.md](AX_DIFFERENTIAL_FIELD_DESIGN.md) now records a concrete candidate: holomorphic germs on sufficiently far-right half-planes, the identity-theorem domain argument, quotient-field construction, induced derivative, quotient-rule extension, and constant-field identification. These remain unformalized obligations. The current Ax provider still bundles them and the external Ax theorem; it does not discharge them.
 
 The safe numerical lower bound remains `|I|+1`, using only the one-derivation rank-one consequence. No `2|I|` conclusion is asserted.
+
+
+## 7. Superseding native build evidence and frozen bridge protocol
+
+The four conditional source modules were subsequently compiled successfully on `leaner-e-01` in run #1657, request `partial-schanuel-ax01-ba8caec-e01-r6`, with native exit code zero. This supersedes the earlier statements above that the Lean parser/elaborator/build had not been run. The build checked the conditional source assembly only; it did not prove the Ax or specialization providers.
+
+The six frozen closure bridges, their exact requirements, and the `!=!` evidence rule are recorded in [BRIDGE_REGISTER.md](BRIDGE_REGISTER.md). All six remain OPEN. No `!=!` signal has been issued.
