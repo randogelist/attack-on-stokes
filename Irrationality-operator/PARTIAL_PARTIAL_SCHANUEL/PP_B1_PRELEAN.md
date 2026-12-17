@@ -66,3 +66,47 @@ PP-B1a is enough for a weaker target asserting simultaneous pairwise numerical i
 ## 7. Evidence status
 
 No CI submission in this step. No native verification. No bridge closure signal. Full target remains A-Tierable-potential.
+## 8. Strongest currently defensible replacement target: pairwise numerical Schanuel
+
+The full PP target asks for joint independence across all k. PP-B1b is open. Do not block all progress on it: the pairwise theorem PP-B1a supports a distinct weaker target.
+
+Define PAIRWISE_PARTIAL_SCHANUEL as follows. There is one countable E⊂Dρ such that for every s∈Dρ\\E and every k∈ℕ,
+
+  AlgebraicIndependent ℚ (fun b : Bool => if b then exp(f_k(s)) else f_k(s)).
+
+Equivalently, for every k,
+
+  trdeg_ℚ ℚ(f_k(s), exp(f_k(s))) = 2.
+
+### Proof of one common exceptional set
+
+Index tests by pairs (k,P), where k∈ℕ and P∈MvPolynomial (Fin 2) ℚ is nonzero. This index type is countable: ℕ is countable and the rational polynomial type in two variables is countable. For each (k,P), define
+
+  g_(k,P)(s) = P(f_k(s), exp(f_k(s))).
+
+Branch holomorphy and closure of analytic functions under polynomial evaluation make g_(k,P) analytic on Dρ. PP-B1a says the pair (f_k,exp(f_k)) is algebraically independent over ℂ as analytic functions, so every nonzero rational P gives a function g_(k,P) that is not identically zero. Its zero set is discrete and countable. The countable union over (k,P) is countable. Outside that union, no nonzero rational polynomial vanishes at any pair, which is exactly algebraic independence over ℚ for every k simultaneously.
+
+This argument uses the existing analytic-zero and polynomial-countability infrastructure, but the current `rational_polynomial_exclusion_complete` is indexed by a single countable observation family and all polynomials in that family. Here the index is a countable disjoint union of per-k two-variable polynomial spaces. A small adapter lemma or an equivalent `Countable` instance/encoding is required.
+
+### Why it is strictly weaker
+
+PAIRWISE_PARTIAL_SCHANUEL does not imply full PARTIAL_PARTIAL_SCHANUEL. It proves each two-element pair independently, but it does not rule out polynomial relations involving observations from distinct indices.
+
+## 9. PP-B1b structural avenues — none currently proved
+
+Potential routes specific to the FDSP₂ shifts:
+
+1. **Asymptotic separation:** derive uniform expansions of f_k(σ+it) as the real part tends to +∞, with coefficients carrying distinct phase characters n^{-2πiρk}. Then show a finite polynomial relation among f_k and exp(f_k) has a uniquely dominant asymptotic term. This requires a rigorous ordering/noncancellation theorem; distinct phases alone are insufficient.
+2. **Differential-algebraic route:** use D(exp f_k)=exp(f_k)Df_k and prove an appropriate multi-function Ax-type inequality. The ordinary one-derivation Ax theorem contributes derivative-matrix rank at most one, so it cannot by itself yield the full 2|I| independence.
+3. **Exponential-polynomial independence:** prove that the specific FDSP₂ functions satisfy no nontrivial algebraic relation P(f_1,…,f_n,exp f_1,…,exp f_n)=0. This is essentially PP-B1b itself and needs an independent structural argument, not a restatement.
+
+At present no one of these routes is complete. Do not label PP-B1b PRELEAN ADMISSIBLE.
+
+## 10. Updated decision
+
+- PP-B1a: complete on-paper proof for each individual pair; Lean formalization and pinned API audit remain.
+- PAIRWISE_PARTIAL_SCHANUEL: A-Tierable-potential, with a complete exceptional-set proof plan conditional only on PP-B1a and the already developed analytic-zero machinery.
+- PP-B1b: OPEN.
+- Full PARTIAL_PARTIAL_SCHANUEL: A-Tierable-potential, not PRELEAN ADMISSIBLE.
+
+Next implementation unit: create a dedicated pairwise target and formalize the generic theorem `nonconstant_analytic_pair_exp_algInd`, then construct the countable exceptional set indexed by (k,P). Keep it separate from the full paired-family target.
