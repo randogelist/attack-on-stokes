@@ -77,7 +77,7 @@ theorem lift_finite_independent_values_to_labels
   have hJsub : J ⊆ A := by
     intro a ha
     rcases Finset.mem_image.mp ha with ⟨t, ht, rfl⟩
-    exact hchoose t
+    exact (hchoose t).1
   have hJcard : J.card = hTfinite.toFinset.card :=
     Finset.card_image_of_injective _ hchoose_inj
   let toJ : T → J.attach := fun t =>
