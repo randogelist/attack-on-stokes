@@ -18,6 +18,8 @@ noncomputable section
 
 namespace NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 
+open NumberTheory.Frontdoor
+
 /-- Ax's finite lower-bound output on the two analytic observation rows.
 
 For a finite branch set I, the provider selects |I|+1 observations among
