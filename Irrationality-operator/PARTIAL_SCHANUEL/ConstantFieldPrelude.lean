@@ -128,7 +128,7 @@ theorem meromorphic_eq_const_of_local_eq
   have hnot : ¬ ∃ y ∈ U, meromorphicOrderAt g y ≠ ⊤ := by
     intro h
     have hall := (hg.exists_meromorphicOrderAt_ne_top_iff_forall_mem hU).mp h
-    exact hall x hx htop.ne
+    exact hall x hx htop
   have htopAll : ∀ y ∈ U, meromorphicOrderAt g y = ⊤ := by
     intro y hy
     by_contra hne
@@ -146,6 +146,7 @@ theorem meromorphic_eq_const_of_local_eq
 /-- The constant-field implication in the meromorphic function field:
 zero derivative forces the element to be represented by a complex constant. -/
 theorem exists_const_of_meromorphicDeriv_eq_zero (a : K)
+    (hD : meromorphicDeriv a = 0)
     (hU : IsOpen U) (hconn : IsConnected U) :
     ∃ c : ℂ, a =
       ⟨(fun _ : ℂ => c : ℂ → ℂ),
@@ -153,7 +154,7 @@ theorem exists_const_of_meromorphicDeriv_eq_zero (a : K)
   obtain ⟨x, hx, hax⟩ :=
     exists_analytic_point (representative a) (representative_meromorphic a)
   have hderivCodiscrete :=
-    (meromorphicDeriv_eq_zero_iff a).mp (by assumption)
+    (meromorphicDeriv_eq_zero_iff a).mp hD
   have hpunct := deriv_eventually_zero_nhdsNE
     (representative a) hU hx hderivCodiscrete
   have hnhds := deriv_eventually_zero_nhds
