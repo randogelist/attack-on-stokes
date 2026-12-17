@@ -436,3 +436,31 @@ The one-shot workflow lookup for the request publication commit returned no asso
 R4 remains a separate immutable request against an older source. Its earlier target was corrected in R5; R4 cannot verify the current source.
 
 Current state: PRELEAN source submitted for native diagnostics. No native result observed and no `!=!` closure signal.
+## 42. R5 native diagnostics
+
+R5 (`ppsch-expalg-e839a9e-e01-r5`) reached native Lean compilation and failed with exit code 1. This is the first actual theorem elaboration diagnostic for the module. The main errors were:
+
+- Lines 35/58: `exact_mod_cast (ne_of_lt hjm)` was being cast across Nat subtraction notation, producing `Int.subNatNat`; corrected by first proving inequality of the coerced naturals and then using `sub_ne_zero`.
+- Lines 37/43: polynomial `natDegree` addition rewrite had the wrong summand orientation; corrected by commuting the summands before applying `natDegree_add_eq_left_of_natDegree_lt` and simplifying the nonzero scalar factor.
+- Line 80: `Polynomial.hasDerivAt` was unavailable because `Mathlib.Analysis.Calculus.Deriv.Polynomial` was not imported; added the exact pinned module.
+- Line 84: the product/chain-rule algebra normalization did not close; remains subject to the next native diagnostic.
+- Line 87: a redundant `simp` made no progress; the derivative identity proof was adjusted.
+- Lines 158/169: function-iterate successor reductions did not normalize; added explicit function extensionality/simplification after the rewrite.
+- Lines 204/207/255/256: the coordinatewise transformation was inferred with the wrong function type in downstream support-reduction code; remains a target for the next compiler result.
+- Line 280: `Polynomial.exists_eval_ne_zero_of_natDegree_lt_card` was unavailable because `Mathlib.Algebra.Polynomial.Roots` was not imported; added the exact import.
+- Lines 301/302: strong-induction alternative binder generated a hygienic name mismatch; remains to be corrected after the other elaboration errors are cleared.
+
+The coefficient cast and natDegree orientation, polynomial derivative import, polynomial roots import, and iterate simplification were corrected in the new source. Some diagnostic sites remain unresolved; the source is not yet a passing Lean module.
+
+## 43. R6 corrected-source submission
+
+- Request: `ppsch-expalg-53e3a85-e01-r6`.
+- Source commit: `53e3a859210ce4c8d594ade83299fe751000311f`.
+- Request publication commit: `75122cf69f3bad3d4dc462ee84cf38e4fc2ceafe`.
+- Package: `Irrationality-operator`.
+- Target: `+PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialAlgebra:leanArts`.
+- Worker: `leaner-e-01`.
+
+Preflight confirmed the exact module remains registered in Lake and the induction theorem is present. The initial workflow lookup returned no run; execution is UNKNOWN. No polling/retry was performed.
+
+R6 source was submitted for the next compiler diagnostics, but it should not be described as fixed/passing: the product-rule algebra, iteration reductions, coordinatewise iterate inference, and strong-induction pattern still need validation/correction.
