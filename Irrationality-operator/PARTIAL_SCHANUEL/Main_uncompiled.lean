@@ -12,6 +12,8 @@ noncomputable section
 
 namespace NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 
+open NumberTheory.Frontdoor
+
 /-- The finite numerical PARTIAL_SCHANUEL conclusion, together with
 simultaneous rational linear independence of the branch values. -/
 def PartialSchanuelConclusion
@@ -40,14 +42,10 @@ theorem PARTIAL_SCHANUEL
   constructor
   · intro I hI
     obtain ⟨J, hJsub, hJcard, hJind⟩ := hAx.finite_bound I hI
-    exact ⟨J, hJsub, hJcard, hSpec.finite_specializes I J hJsub hI hJcard hJind s₀ hdomain hs⟩
+    exact ⟨J, hJsub, hJcard,
+      hSpec.finite_specializes I J hJsub hI hJcard hJind s₀ hdomain hs⟩
   · intro I
     exact hSpec.rational_independence I s₀ hdomain hs
-
-end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
-
-end
-
 
 /-- The finite PARTIAL_SCHANUEL bounds give arbitrarily large finite
 algebraically independent subfamilies. Since the total observation family
@@ -72,3 +70,7 @@ theorem PARTIAL_SCHANUEL_unbounded_finite_rank
   have hIcard : I.card = n + 1 := by simp [I]
   rw [hIcard] at hJcard
   exact ⟨J, by omega, hJind⟩
+
+end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
+
+end
