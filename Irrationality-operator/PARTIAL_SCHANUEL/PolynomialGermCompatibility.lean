@@ -27,7 +27,7 @@ theorem germ_aeval
 has the same zero status in the right-half-plane germ and in the
 codiscrete meromorphic germ on the common connected domain. -/
 theorem polynomial_relation_transfer
-    {U : Set ℂ} (hU : IsConnected U)
+    {U : Set ℂ} (hU : IsConnected U) (hOpen : IsOpen U)
     (hTail : ∀ᶠ z in NumberTheory.FrontdoorSpecialisation2.Hyper.rightHalf,
       z ∈ U)
     {ι : Type*} (f : ι → ℂ → ℂ)
@@ -50,7 +50,7 @@ theorem polynomial_relation_transfer
         convert hp.mul (hf i) using 1 <;> ext z <;> simp [g, MvPolynomial.aeval]
   change g =ᶠ[NumberTheory.FrontdoorSpecialisation2.Hyper.rightHalf] 0 ↔
     g =ᶠ[codiscreteWithin U] 0
-  exact analytic_zero_rightHalf_iff_codiscrete hU hTail hg
+  exact analytic_zero_rightHalf_iff_codiscrete hU hOpen hTail hg
 
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 
