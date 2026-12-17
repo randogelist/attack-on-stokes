@@ -145,14 +145,11 @@ theorem finite_independent_subset_exact
     rintro ⟨z, ⟨u, rfl⟩⟩
     exact ⟨u, rfl⟩
   let e : V ≃ T' := Equiv.ofBijective toT' ⟨htoT'inj, htoT'surj⟩
-  have hAI' : AlgebraicIndependent ℂ (fun z : T' => ((e.symm z).1.1 : K)) := by
-    apply hAI.comp
-      (fun z : T' => (e.symm z).1.1)
+  have hAI' : AlgebraicIndependent ℂ (fun z : T' => ((e.symm z).1 : K)) := by
+    apply hAI.comp (fun z : T' => (e.symm z).1)
     intro z₁ z₂ h
     apply e.symm.injective
-    apply Subtype.ext
-    apply Subtype.ext
-    exact h
+    exact Subtype.ext h
   letI : Fintype T' := Fintype.ofFinite (Set.finite_range val)
   have hsub : T' ⊆ T := by
     rintro z ⟨u, rfl⟩
