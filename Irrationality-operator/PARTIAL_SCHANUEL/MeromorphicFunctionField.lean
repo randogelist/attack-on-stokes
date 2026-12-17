@@ -37,8 +37,8 @@ def functionRing : Subalgebra 𝕜 (Germ (codiscreteWithin U) 𝕜') :=
 theorem mem_functionRing_iff {γ : Germ (codiscreteWithin U) 𝕜'} :
     γ ∈ functionRing 𝕜 𝕜' U ↔
       ∃ f : 𝕜 → 𝕜', MeromorphicOn f U ∧
-        (f : Germ (codiscreteWithin U) 𝕜') = γ := by
-  rw [functionRing, Subalgebra.mem_map]
+        (f : Germ (codiscreteWithin U) 𝕜') = γ :=
+  Subalgebra.mem_map
 
 theorem coe_mem_functionRing (hf : MeromorphicOn f U) :
     (f : Germ (codiscreteWithin U) 𝕜') ∈ functionRing 𝕜 𝕜' U :=
