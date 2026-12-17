@@ -93,11 +93,11 @@ theorem nontrivial (h : (codiscreteWithin U).NeBot) :
     (α := Germ (codiscreteWithin U) 𝕜')
       (Germ.const_inj.1 (congrArg Subtype.val hcon))⟩
 
-instance [h₁U : Fact (IsPreconnected U)] [h₂U : Fact U.Nontrivial] :
+instance [h₁U : Fact (IsConnected U)] [h₂U : Fact U.Nontrivial] :
     Nontrivial (functionRing 𝕜 𝕜' U) :=
-  nontrivial (h₁U.out.codiscreteWithin_neBot h₂U.out)
+  nontrivial (h₁U.out.isPreconnected.codiscreteWithin_neBot h₂U.out)
 
-theorem mul_inv_cancel (hU : IsPreconnected U)
+theorem mul_inv_cancel (hU : IsConnected U)
     {a : functionRing 𝕜 𝕜' U} (ha : a ≠ 0) : a * a⁻¹ = 1 := by
   obtain ⟨f, hf, hfa⟩ := mem_functionRing_iff.1 a.property
   have h0 : ¬ f =ᶠ[codiscreteWithin U] 0 := by
@@ -116,26 +116,25 @@ theorem mul_inv_cancel (hU : IsPreconnected U)
       mem_codiscreteWithin_iff_forall_mem_nhdsNE]
     intro u hu
     exact meromorphicOrderAt_eq_top_iff.mp (htop u hu)
-  obtain ⟨u, hu, hfinite⟩ := hexists
-  have horder : ∀ v ∈ U, meromorphicOrderAt f v ≠ ⊤ := by
-    intro v hv
-    exact hf.meromorphicOrderAt_ne_top_of_isPreconnected hU hu hv hfinite
+  have horder : ∀ v ∈ U, meromorphicOrderAt f v ≠ ⊤ :=
+    (hf.exists_meromorphicOrderAt_ne_top_iff_forall_mem hU).mp hexists
   have hne := hf.codiscreteWithin_setOfPred_ne_zero horder
   apply Subtype.ext
   apply Germ.coe_eq.2
   filter_upwards [hne] with z hz
   simp [hz]
 
-instance isField [h₁U : Fact (IsPreconnected U)] [h₂U : Fact U.Nontrivial] :
+instance isField [h₁U : Fact (IsConnected U)] [h₂U : Fact U.Nontrivial] :
     IsField (functionRing 𝕜 𝕜' U) where
-  exists_pair_ne := (nontrivial (h₁U.out.codiscreteWithin_neBot h₂U.out)).exists_pair_ne
+  exists_pair_ne :=
+    (nontrivial (h₁U.out.isPreconnected.codiscreteWithin_neBot h₂U.out)).exists_pair_ne
   mul_comm := mul_comm
   mul_inv_cancel ha := ⟨_, FunctionRing.mul_inv_cancel h₁U.out ha⟩
 
-noncomputable instance instField [Fact (IsPreconnected U)] [Fact U.Nontrivial] :
+noncomputable instance instField [Fact (IsConnected U)] [Fact U.Nontrivial] :
     Field (functionRing 𝕜 𝕜' U) where
   mul_inv_cancel _ ha :=
-    FunctionRing.mul_inv_cancel (Fact.out (α := IsPreconnected U)) ha
+    FunctionRing.mul_inv_cancel (Fact.out (α := IsConnected U)) ha
   inv_zero := FunctionRing.inv_zero
   nnratCast q := ⟨((fun _ => (q : 𝕜') : 𝕜 → 𝕜') : Germ (codiscreteWithin U) 𝕜'),
     coe_mem_functionRing (MeromorphicOn.const _)⟩
