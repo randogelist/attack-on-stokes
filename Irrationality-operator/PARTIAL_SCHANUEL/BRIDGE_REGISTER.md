@@ -309,3 +309,13 @@ Both modules are registered in the package Lake library. These are source candid
 PS10 R3 request `partial-schanuel-ps10-prelude-939531c-e01-r3` was submitted at source `939531c3af0118520c1dd259d4e226d699bf829e`; a one-shot workflow lookup returned no matching run, so execution remains UNKNOWN. No status promotion.
 
 Current counts unchanged: 6/14 historical native-verified; 4/14 PRELEAN-admissible (PS07–PS10); 4/14 not admissible (PS11–PS14). No `!=!` signal.
+## PS11 scoped native work checks submitted
+
+The two independently prepared PRELEAN components have been admitted as scoped native work checks on worker `leaner-e-01`, both against source commit `241dcb72ae9e03ba30746b66d3ba07e11ad2fda4`:
+
+- `partial-schanuel-ps11-finite-basis-241dcb7-e01-r1` → `+PARTIAL_SCHANUEL.FiniteGeneratorBasis:leanArts`.
+- `partial-schanuel-ps11-germ-transfer-241dcb7-e01-r1` → `+PARTIAL_SCHANUEL.PolynomialGermCompatibility:leanArts`.
+
+These are component checks, not admission or closure of parent PS11. Execution states have not yet been observed and remain UNKNOWN. The concrete finite generator set and Ax application are still outstanding.
+
+Updated submission count: two new immutable PS11 component requests. No evidence promotion.
