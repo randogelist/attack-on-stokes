@@ -1,129 +1,76 @@
-# Schanuel hierarchy — canonical target separation
+# Schanuel hierarchy — endpoint-calibrated register
 
-Branch: main
-Scope: FDSP₂ family versus universal complex inputs
-Status: prelean architecture; no theorem strength or evidence is promoted by naming.
+Branch: main  
+Scope: universal classical Schanuel and existing FDSP₂ subprograms  
+Status: conjectural root; restricted endpoints retain their exact scopes
 
-## 1. Three frozen targets
+## S0 — SCHANUEL (universal CX)
 
-### S1 — SCHANUEL (universal CX)
-
-For every finite Q-linearly independent family z₁,…,zₙ∈ℂ:
+For every finite Q-linearly independent z₁,…,zₙ∈C:
 
   trdeg_Q Q(z₁,…,zₙ, exp(z₁),…,exp(zₙ)) ≥ n.
 
-This is the classical universal Schanuel conjecture. Its domain is arbitrary finite complex tuples.
+This is the top-level research goal.
 
-### S2 — PARTIAL_SCHANUEL (FDSP₂ finite excess-one specialization)
+## S1 — FDSP2_HYPERTRANSCENDENCE_GERMS / CONTINUUM_DILATIONS
 
-Retain the existing formal endpoint in Main_uncompiled.lean:
+The germ theorem gives algebraic independence over C of the indexed FDSP₂ jet/ordinary-derivative germ family. The selected branch-value germs are a subfamily. The continuum-dilations endpoint gives continuum many independent dilation-indexed elements over the coefficient field.
 
-For fixed admissible FDSP₂ data, there is a countable exceptional set E in the branch domain such that, outside E:
-- every finite branch-value family is Q-linearly independent; and
-- for every nonempty finite I⊂ℕ there is J⊂I×{value, exponential}, |J|=|I|+1, whose selected numerical observations are algebraically independent over Q.
+Neither theorem asserts numerical independence at arbitrary prescribed points or represents every finite Q-independent complex tuple. Repository evidence currently classifies the FDSP₂ Lean source as an unsubmitted candidate.
 
-Equivalently, the finite numerical transcendence degree is at least |I|+1.
+## S2 — value-only numerical specialization
 
-This is stronger than the lower bound n supplied by classical Schanuel on the same tuple, but it is restricted to this special FDSP₂ family and currently has explicit Ax and specialization providers. Do not identify it with the generic differential Ax statement without retaining its provider assumptions and transfer lemmas.
+Using the selected branch-value germ family, common-domain analyticity, nonzero rational polynomial tests and countable isolated-zero sets, one obtains a countable exceptional set outside which the numerical sequence z_k is algebraically independent over Q.
 
-### S3 — PARTIAL_PARTIAL_SCHANUEL (FDSP₂ full paired specialization)
+This yields rational linear independence and, with countable generation, exact aleph₀ transcendence degree of the generated observation field. It does not prove independence involving exponentials.
 
-Proposed stronger endpoint:
+## S3 — PAIRWISE_PARTIAL_SCHANUEL
 
-For fixed admissible FDSP₂ data, there is a countable exceptional set E⊂Dρ such that for every s∈Dρ\E and every finite I⊂ℕ:
+For each k, nonconstant analytic f_k gives algebraic independence of f_k and exp(f_k) over C. The on-paper proof uses open mapping and exponential-polynomial independence. Countably many rational polynomial tests give a common exceptional set for all k.
 
-  AlgebraicIndependent_Q (fun j : I × Bool => if j.2 then exp(f_j.1(s)) else f_j.1(s)).
+Status: on-paper derivation, with the exponential-polynomial differential-operator lemma and Lean/native verification outstanding. Pairwise independence is not joint independence across indices.
 
-Equivalently:
+## S4 — PARTIAL_SCHANUEL
 
-  trdeg_Q Q(f_j(s), exp(f_j(s)) : j∈I) = 2|I|.
+The frozen conditional FDSP₂ theorem requires a countable exceptional set such that:
+- every finite branch-value tuple is Q-linearly independent;
+- for every nonempty finite I, some |I|+1 observations among the values and exponentials are algebraically independent over Q.
 
-This is a full paired-independence assertion for one constructed family, not classical Schanuel for arbitrary complex inputs.
+The finite +1 clause is supplied conditionally by AxFiniteObservationProvider; numerical specialization is supplied conditionally by NumericalSpecializationProvider. The conditional assembly's historical native work pass does not discharge these providers.
 
-## 2. Correct implication graph
+## S5 — PARTIAL_PARTIAL_SCHANUEL
 
-The valid strength implication is:
+For every finite I, all 2|I| paired observations {z_k, exp(z_k)} are jointly algebraically independent over Q outside one common countable exceptional set.
 
-  PARTIAL_PARTIAL_SCHANUEL → PARTIAL_SCHANUEL
+This implies S4 and S3. It does not follow from S3 or S4.
 
-Reason: from 2|I| algebraically independent observations, choose any |I|+1 distinct labels in I×Bool. Their subfamily is algebraically independent. The branch values are also a subfamily, hence Q-linearly independent. The same exceptional set works.
+The existing FDSP₂ anchor gives independence of the values, not their exponentials jointly. PP-B1a (each individual pair) has an on-paper proof route; PP-B1b (full joint family) remains OPEN. One-derivation Ax rank one does not supply the required 2|I| rank.
 
-There is also a separate implication from universal SCHANUEL:
+## 6. Implication graph
 
-  SCHANUEL → FDSP₂ classical-bound corollary
+- S5 ⇒ S4.
+- S5 ⇒ S3.
+- S4 ⇏ S5 on current information.
+- S3 ⇏ S5.
+- S0 ⇒ the classical ≥|I| lower bound for every FDSP₂ finite tuple whose values are Q-linearly independent.
+- S0 does not by itself imply the stronger +1 clause S4.
+- No S1–S5 restricted endpoint currently implies S0.
 
-with trdeg_Q Q(f_j(s), exp(f_j(s)) : j∈I) ≥ |I|, provided the specialized values f_j(s) are Q-linearly independent.
+## 7. Universal bridge U
 
-Do NOT draw SCHANUEL → PARTIAL_SCHANUEL: classical Schanuel only gives |I|, whereas the current PARTIAL_SCHANUEL endpoint requires |I|+1. No general implication is known from the current assumptions.
+The universal goal requires the classical lower bound for arbitrary finite Q-linearly independent complex tuples. No existing endpoint in this register establishes a map or invariant that transports the restricted FDSP₂ statements to arbitrary tuples.
 
-Do NOT draw PARTIAL_SCHANUEL → SCHANUEL: the FDSP₂ theorem only treats its designated family, not arbitrary complex tuples.
+The continuum cardinality of the dilation family is not a surjectivity theorem. The generic countable-exceptional-set specialization is not a theorem about every prescribed point.
 
-PARTIAL_PARTIAL_SCHANUEL does not imply universal SCHANUEL either; it proves full independence only for the FDSP₂ family.
+U is therefore an OPEN new theorem obligation. Its route must be derived from an actual existing endpoint or a separate universal argument; exact realization is not assumed.
 
-## 3. Existing anchor audit — critical correction
+## 8. Work order and evidence
 
-The current FDSP2_HYPERTRANSCENDENCE_GERMS theorem states algebraic independence over ℂ of:
+1. Complete value-only specialization and its aleph₀ capstone.
+2. Complete PAIRWISE_PARTIAL_SCHANUEL.
+3. Discharge the Ax and specialization providers for PARTIAL_SCHANUEL.
+4. Investigate PP-B1b for full paired independence.
+5. Audit FDSP2_CONTINUUM_DILATIONS and all actual parameter maps for a genuine universal bridge.
+6. Only after U is proved may the universal SCHANUEL root be assembled.
 
-  Sum.elim (fun j => germ (jetValue untwisted ... j)) baseGerm.
-
-baseGerm consists of the argument coordinate and ordinary shifted L-derivative rows. It is NOT the family of exponentials of the selected zero-order branch functions.
-
-The existing branchGerms_independent theorem extracts the selected branch-value germs from this source. It does not establish joint independence of {branchGerm k, branchExpGerm k : k∈ℕ}.
-
-In particular, algebraic independence of the f_k as functions does not by itself imply algebraic independence of exp(f_k) jointly with the f_k. That is the decisive additional lemma for PARTIAL_PARTIAL_SCHANUEL.
-
-The present NumericalSpecializationProvider.finite_specializes assumes algebraic independence of branchObservationGerm, whose right summand is branchExpGerm. It is a provider interface, not a proof of that germ-independence hypothesis.
-
-## 4. Proof spine for PARTIAL_PARTIAL_SCHANUEL
-
-PP-B1 — Paired functional independence:
-Prove AlgebraicIndependent ℂ (branchObservationGerm ...) on the right half-plane, including both branch functions and their exponentials. Existing FDSP2 germ theorem only proves the branch-value subfamily. A new analytic/differential argument is required for the exponentials.
-
-PP-B2 — Domain transfer:
-Transfer paired independence from right-half-plane germs to holomorphic functions on Dρ. Prove the restriction/identity map is injective on the relevant analytic functions on the common connected domain. Do not silently identify the germ types.
-
-PP-B3 — Countable polynomial tests:
-Use the analytic polynomial-evaluation lemma, countability of MvPolynomial over a countable index type, and the countable analytic-zero exclusion theorem. The actual tests must be indexed by all rational polynomials in the paired observations.
-
-PP-B4 — One common exceptional set:
-Show the union of all zero sets is countable and contained in Dρ. Ensure every polynomial that is not identically zero is excluded.
-
-PP-B5 — Numerical specialization:
-Outside E, every nonzero rational polynomial in every finite paired subfamily is nonzero. Conclude algebraic independence over Q and exact finite trdeg 2|I|.
-
-## 5. Relation to PARTIAL_SCHANUEL
-
-PARTIAL_PARTIAL_SCHANUEL → PARTIAL_SCHANUEL is a purely finite-subfamily argument, once both targets use the same branch family, domain, and exceptional set.
-
-For each nonempty finite I, choose J⊂I×Bool with |J|=|I|+1. Restrict full paired algebraic independence to J. Restricting to the value coordinates also gives Q-linear independence of the branch values.
-
-This implication does not require Ax–Schanuel.
-
-The converse is not justified: an |I|+1 independent subfamily among 2|I| observations need not make all 2|I| observations independent.
-
-## 6. Status and PRELEAN decision
-
-- SCHANUEL: CX, universal conjecture.
-- PARTIAL_SCHANUEL: existing conditional FDSP₂ target; provider obligations remain explicit.
-- PARTIAL_PARTIAL_SCHANUEL: A-Tierable-potential, not PRELEAN ADMISSIBLE.
-
-The first admissibility gate for PARTIAL_PARTIAL_SCHANUEL is PP-B1. The existing germ anchor does not discharge it. Before submission, either prove the joint exponential-germ independence theorem or weaken the proposed target to a paired subfamily statement whose functional independence is actually established.
-
-No global axioms, sorry, or admit may be introduced to conceal PP-B1. A conditional theorem may expose a named conjectural/provider parameter, but must label it explicitly.
-
-## 7. Immediate work order
-
-1. Preserve the existing PARTIAL_SCHANUEL source and its frozen theorem unchanged.
-2. Create a separate PARTIAL_PARTIAL_SCHANUEL directory and theorem namespace.
-3. Define the full paired numerical target and the finite restriction lemma.
-4. Isolate PP-B1 as the sole new mathematical dependency.
-5. Reuse the countable-zero machinery only after PP-B1 is proved.
-6. Mark PRELEAN ADMISSIBLE only when the paired germ-independence derivation and exact pinned APIs are complete.
-
-## 8. Universal-goal orientation (2026-12-18)
-
-The research root is now explicitly oriented toward S1, the universal classical Schanuel conjecture. The restricted endpoints S2 (PARTIAL_SCHANUEL) and S3 (PARTIAL_PARTIAL_SCHANUEL) remain subordinate programs and retain their original definitions.
-
-The new [SCHANUEL_GOAL_SPINE.md](SCHANUEL_GOAL_SPINE.md) records the universalization bridge U. The current generic FDSP₂ specialization theorem only applies outside a countable exceptional set for a designated analytic family; it does not establish the lower bound for an arbitrary prescribed tuple. Exact realization with prescribed-point coverage or an independent universal argument is required.
-
-This is a change in research orientation and dependency presentation, not an evidence promotion or a claim that the universal conjecture follows from either restricted endpoint.
+No theorem strength or evidence is promoted by this register. No global axiom, sorry, or admit may conceal an open endpoint.
