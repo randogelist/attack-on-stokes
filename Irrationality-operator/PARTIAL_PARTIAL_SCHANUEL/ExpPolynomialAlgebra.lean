@@ -110,15 +110,9 @@ theorem deriv_expPolynomial_sum (S : Finset ℕ)
       ∑ j ∈ S,
         ((p j).derivative.eval w + (j : ℂ) * (p j).eval w) *
           Complex.exp ((j : ℂ) * w) := by
-  rw [deriv_fun_sum]
-  · congr 1
-    ext j
-    rw [deriv_mul]
-    · simp [deriv_expFrequency, expFrequencyStep, sub_add_cancel]
-    · exact (p j).differentiableAt_eval
-    · fun_prop
-  · intro j hj
-    exact ((p j).hasDerivAt w).differentiableAt.mul (by fun_prop)
+  have hsum := HasDerivAt.fun_sum
+    (u := S) (fun j hj => hasDerivAt_expFrequency j 0 (p j) w)
+  simpa [expFrequencyStep] using hsum.deriv
 
 /-- The operator d/dw-m acts termwise on a finite exponential polynomial.
 This is the finite-sum bridge needed for support elimination. -/
@@ -131,15 +125,12 @@ theorem deriv_sub_frequency_expPolynomial_sum (S : Finset ℕ)
       ∑ j ∈ S,
         (expFrequencyStep j m (p j)).eval w *
           Complex.exp ((j : ℂ) * w) := by
-  rw [deriv_expPolynomial_sum]
-  rw [Finset.mul_sum]
-  simp only [Polynomial.eval_add, Polynomial.eval_derivative,
-    Polynomial.eval_mul, Polynomial.eval_C]
-  simp_rw [sub_mul]
+  rw [deriv_expPolynomial_sum, Finset.mul_sum]
   rw [← Finset.sum_sub_distrib]
-  congr 1
-  ext j
-  simp [expFrequencyStep, sub_mul, add_mul, sub_eq_add_neg]
+  apply Finset.sum_congr rfl
+  intro j hj
+  simp [expFrequencyStep, Polynomial.eval_add, Polynomial.eval_mul,
+    Polynomial.eval_C]
   ring
 
 end NumberTheory.FrontdoorSpecialisation2.PairwisePartialSchanuel
