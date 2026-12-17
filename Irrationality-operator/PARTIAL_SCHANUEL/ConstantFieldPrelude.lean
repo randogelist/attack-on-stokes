@@ -106,6 +106,67 @@ theorem exists_local_constant_of_deriv_eventually_zero
       (convex_ball x r).isPreconnected hballDiff hballDeriv
   exact ⟨r, hr, c, hballU, hc⟩
 
+
+/-- If a meromorphic function is constant on a neighborhood of one point
+of a connected domain, it is the same constant as a meromorphic germ
+throughout the domain. -/
+theorem meromorphic_eq_const_of_local_eq
+    (f : ℂ → ℂ) (hf : MeromorphicOn f U)
+    (hU : IsConnected U) {x : ℂ} (hx : x ∈ U)
+    {r : ℝ} (hr : 0 < r) (c : ℂ)
+    (hlocal : ∀ z ∈ Metric.ball x r, f z = c) :
+    (f : Germ (codiscreteWithin U) ℂ) =
+      (fun _ : ℂ => c : ℂ → ℂ) := by
+  let g : ℂ → ℂ := fun z => f z - c
+  have hg : MeromorphicOn g U :=
+    hf.sub (MeromorphicOn.const c)
+  have hzeroNhds : g =ᶠ[𝓝 x] (0 : ℂ) := by
+    filter_upwards [Metric.ball_mem_nhds hr] with z hz
+    simp [g, hlocal z hz]
+  have htop : meromorphicOrderAt g x = ⊤ :=
+    meromorphicOrderAt_eq_top_iff.mpr hzeroNhds
+  have hnot : ¬ ∃ y ∈ U, meromorphicOrderAt g y ≠ ⊤ := by
+    intro h
+    have hall := (hg.exists_meromorphicOrderAt_ne_top_iff_forall_mem hU).mp h
+    exact hall x hx htop.ne
+  have htopAll : ∀ y ∈ U, meromorphicOrderAt g y = ⊤ := by
+    intro y hy
+    by_contra hne
+    exact hnot ⟨y, hy, hne⟩
+  have hcodiscrete : {z | g z = 0} ∈ codiscreteWithin U := by
+    rw [mem_codiscreteWithin_iff_forall_mem_nhdsNE]
+    intro y hy
+    exact (meromorphicOrderAt_eq_top_iff.mp (htopAll y hy)).filter_mono
+      nhdsWithin_le_nhds
+  have hEq : f =ᶠ[codiscreteWithin U] (fun _ : ℂ => c) := by
+    filter_upwards [hcodiscrete] with z hz
+    exact sub_eq_zero.mp (by simpa [g] using hz)
+  exact Germ.coe_eq.mpr hEq
+
+/-- The constant-field implication in the meromorphic function field:
+zero derivative forces the element to be represented by a complex constant. -/
+theorem exists_const_of_meromorphicDeriv_eq_zero (a : K)
+    (hU : IsOpen U) (hconn : IsConnected U) :
+    ∃ c : ℂ, a =
+      ⟨(fun _ : ℂ => c : ℂ → ℂ),
+        MeromorphicOn.coe_mem_functionRing (MeromorphicOn.const c)⟩ := by
+  obtain ⟨x, hx, hax⟩ :=
+    exists_analytic_point (representative a) (representative_meromorphic a)
+  have hderivCodiscrete :=
+    (meromorphicDeriv_eq_zero_iff a).mp (by assumption)
+  have hpunct := deriv_eventually_zero_nhdsNE
+    (representative a) hU hx hderivCodiscrete
+  have hnhds := deriv_eventually_zero_nhds
+    (representative a) hax hpunct
+  obtain ⟨r, hr, c, hballU, hlocal⟩ :=
+    exists_local_constant_of_deriv_eventually_zero
+      (representative a) hU hx hax hnhds
+  have hrep := meromorphic_eq_const_of_local_eq
+    (representative a) (representative_meromorphic a) hconn hx hr c hlocal
+  refine ⟨c, ?_⟩
+  apply Subtype.ext
+  exact (representative_germ a).symm.trans hrep
+
 end MeromorphicOn.FunctionRing
 
 end
