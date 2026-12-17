@@ -70,3 +70,7 @@ Likewise, the lower bound uses the specialized numerical algebraic independence 
 ## 6. Status
 
 PS-B3 is not closed. The paper derivation is complete modulo exact cardinal arithmetic signatures and the finite-family-to-trdeg application. No Lean source or CI request has been submitted for PS-B3; no `!=!` signal.
+
+## 7. CORRECTION — Ax-independent capstone
+
+The universal admissible-family specialization in PS-B2.2 preserves every finite family of inl branch labels, using the compiled FDSP2 branchGerms_independent theorem. Algebraic independence is finitely characterizable (every polynomial has finite variable support), hence the entire numerical sequence z : Nat → C is algebraically independent over Q outside E. Lift z into L = IntermediateField.adjoin Q (Set.range obs) using membership of each inl observation. Independence of the lifted family follows by composing polynomial evaluation with the inclusion L →ₐ[Q] C. AlgebraicIndependent.cardinalMk_le_trdeg then gives aleph0 ≤ trdeg Q L directly, without finite-rank extraction or Ax. Countable generation gives the upper bound as before. The frozen endpoint is unchanged. PS-B3 now directly depends on FDSP2 and the strengthened PS-B2.2 specialization, not PS-B1.1–B1.3. Lean implementation and native verification remain outstanding.
