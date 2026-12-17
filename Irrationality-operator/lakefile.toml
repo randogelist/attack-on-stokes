@@ -258,6 +258,14 @@ globs = [
   "PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialAlgebra",
 ]
 
+# PP-B1 polynomial coefficient algebra: isolated native work check.
+[[lean_lib]]
+name = "PairExpAlgebraCheck"
+roots = []
+globs = [
+  "PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialAlgebra",
+]
+
 # Universal Prime Monster: opt-in conditional source; unchanged default target.
 [[lean_lib]]
 name = "UniversalPrimeMonsterTheorem"
