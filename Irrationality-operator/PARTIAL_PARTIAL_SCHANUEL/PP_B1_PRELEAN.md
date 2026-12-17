@@ -346,3 +346,25 @@ The updated `ExpPolynomialAlgebra.lean` and isolated Lake target `PairExpAlgebra
 The one-shot lookup found no associated workflow run. Execution is UNKNOWN; no polling or retry was performed. This request is a scoped compiler work check for the algebra/support-reduction module only. It does not prove the final exponential-polynomial independence theorem or close PP-B1a.
 
 Current assessment: the finite-support reduction is PRELEAN-assembled and admitted for native diagnostics. Full PP-B1 remains open pending native diagnostics, final support-card induction, and open-mapping/identity transfer assembly. No `!=!` closure signal.
+## 32. R2 diagnostic: source/Lake commit mismatch
+
+Request `ppsch-expalg-da57ba2-e01-r2` failed before Lean elaboration. The native log reports `error: unknown module PairExpAlgebraCheck`. The source commit bound to R2 (`da57ba2…`) predates the Lakefile commit that registered the isolated library. This is a submission-binding/configuration failure, not a Lean theorem diagnostic.
+
+## 33. R3 resubmission with exact Lake registration
+
+Published immutable request `ppsch-expalg-8beeaad-e01-r3`.
+- Source commit: `8beeaad82a2806bbab5ba4d7eb7b428a32b9bc7c`.
+- Request publication commit: `197515a666538f822d3200a6ebbc25e9147efa8e`.
+- Package: `Irrationality-operator`.
+- Target: `+PairExpAlgebraCheck:leanArts`.
+- Worker: `leaner-e-01`.
+
+The exact source commit was checked to contain both the `PairExpAlgebraCheck` Lake library and its `ExpPolynomialAlgebra` glob. The associated workflow run `50182762960` was observed `in_progress` in a one-shot lookup. No polling/retry was performed.
+
+## 34. Zero-relation transfer lemma prepared
+
+Added `iterate_expEliminationOperator_eq_zero` and `expPolynomial_relation_erases_max`. These transfer an identically zero exponential-polynomial relation through the iterated differential operator and then use the support-reduction equality to obtain an identically zero relation on `S.erase m`.
+
+This still does not complete the induction proving `ExpPolynomialIndependence`: a nontrivial base case for singleton support and the strong induction assembly remain. The helper addition is newer than R3's frozen source commit and is not included in that request.
+
+Status: PRELEAN IN PROGRESS. R2 failure is diagnosed; R3 is running. No native theorem pass or closure signal.
