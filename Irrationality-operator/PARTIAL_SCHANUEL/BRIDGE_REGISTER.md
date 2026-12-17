@@ -131,3 +131,8 @@ The implementation now includes `GermAlgebraBackport.lean`, `MeromorphicFunction
 - `partial-schanuel-b11-deriv-cdb1c28-e01-r1` — descended derivation, source `cdb1c28c38d6b7eabb3ac6f54d7837e34b9b37bd`.
 
 Neither matching workflow result has been observed yet. Both execution states are UNKNOWN. No CI pass, proof closure, or `!=!` signal is claimed. Continue from exact request-bound diagnostics when available; do not overwrite or reuse request IDs.
+
+
+## Correction to PS-B1.1 field proof
+
+The exact pinned Mathlib 4.33 connected-domain order theorem is `MeromorphicOn.exists_meromorphicOrderAt_ne_top_iff_forall_mem` (requires `IsConnected U`), not `meromorphicOrderAt_ne_top_of_isPreconnected`. The field implementation now uses the correct theorem and requires `Fact (IsConnected U)`. See the correction in [PS_B1_1_PRELEAN.md](PS_B1_1_PRELEAN.md). The bridge remains OPEN.
