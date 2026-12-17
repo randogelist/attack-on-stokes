@@ -246,3 +246,8 @@ The `PartialSchanuel` Lake library is opt-in and excluded from `defaultTargets`.
 ## 15. Differential-field implementation route
 
 See [AX_DIFFERENTIAL_FIELD_DESIGN.md](AX_DIFFERENTIAL_FIELD_DESIGN.md). The candidate is the fraction field of the integral domain of holomorphic germs at positive real-part infinity. The derivative descends to germs and extends by the quotient rule. The constant-field proof uses the identity theorem and must handle denominator zeros. The one-derivation Ax rank term is only used at rank one; no stronger `2|I|` conclusion is claimed.
+
+
+## 16. Frozen closure register
+
+The six remaining mathematical bridges and the required evidence protocol are frozen in [BRIDGE_REGISTER.md](BRIDGE_REGISTER.md): PS-B1.1, PS-B1.2, PS-B1.3, PS-B2.1, PS-B2.2, and PS-B3. A bridge receives `!=!` only after its complete derivation, actual Lean proof, all subbridges, and exact native-worker exit-zero diagnostics are established. The successful run #1657 compiled the conditional interfaces and capstone assembly; it did not close any of these bridges.
