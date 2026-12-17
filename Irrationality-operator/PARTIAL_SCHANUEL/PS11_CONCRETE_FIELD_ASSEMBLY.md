@@ -55,3 +55,29 @@ FiniteGeneratorBasis.lean and PolynomialGermCompatibility.lean are prepared sour
 Those requests check their exact immutable source commit only; subsequent source corrections require fresh requests. No native result has been promoted here.
 
 PS11 remains PRELEAN IN PROGRESS, not admissible. No !=! closure signal.
+## 7. Concrete generated-field Lean assembly
+
+Added `ConcreteAxGenerators.lean` and `ConcreteAxApplication.lean`.
+
+- `axGeneratedField x y` is exactly the intermediate field adjoined by the two finite observation rows.
+- `axGeneratedObservation x y : Fin n × Bool → axGeneratedField x y` lifts each value/exponential generator into that field.
+- `axGeneratedObservation_adjoin_eq_top` proves, by the pinned `IntermediateField.adjoin_induction` cases (generator, algebraMap, addition, inverse, multiplication), that these lifted observations generate the whole intermediate field.
+- `axGeneratedObservation_finite_basis` converts the equality with top into the exact algebraicity premise for `FiniteGeneratorBasis`, then extracts a finite transcendence basis from the observations.
+- `ax_finite_observation_labels` applies the explicit `AxOneDerivationTheorem` parameter and returns exactly n+1 algebraically independent labels in `Fin n × Bool`.
+
+Static API inspection covered the exact pinned declarations `IntermediateField.adjoin_induction`, `IntermediateField.subset_adjoin`, `IntermediateField.algebraMap_mem`, the instance `Algebra.IsAlgebraic (⊤ : IntermediateField ℂ L) L`, `exists_isTranscendenceBasis_between`, `IsTranscendenceBasis.cardinalMk_eq_trdeg`, and the finite-subset/cardinality APIs used in `FiniteGeneratorBasis.lean`.
+
+## 8. Scoped native admission
+
+PRELEAN ADMISSIBLE as a component check (not as closure of parent PS11). Submitted to `leaner-e-01`: request `partial-schanuel-ps11-concrete-ax-0f91b36-e01-r1`, source `0f91b360feaea1a4cf8df3223c126c165cf03f4a`, target `+PARTIAL_SCHANUEL.ConcreteAxApplication:leanArts`. Execution UNKNOWN.
+
+CORRECTION: the generic `AxOneDerivationInterface.lean` no longer imports the PS10 implementation. It imports the pinned derivation API directly, so the abstract Ax boundary can be checked independently of the still-unverified constant-field module. The actual field instantiation still requires PS10.
+
+## 9. Remaining PS11 obligations
+
+1. Transfer the selected algebraically independent observations from the generated-field subtype L into the ambient meromorphic field Kρ using the injective intermediate-field inclusion (`AlgebraicIndependent.map'`).
+2. Convert `Fin n × Bool` labels to the frozen `Nat ⊕ Nat` labels using an enumeration `Fin n ≃ I.attach`, preserving support inclusion and cardinality.
+3. Instantiate x and y with the actual branch meromorphic elements and supply the PS09 exponential identity, PS10 constant-field theorem, and mod-constant independence derived from PS01 plus germ transfer.
+4. Obtain native success for the current source; repair diagnostics if necessary.
+
+PS11 remains PRELEAN IN PROGRESS at parent level. The concrete generated-field/finite-selection component is admissible and submitted; this does not prove Ax's theorem or discharge its hypotheses.
