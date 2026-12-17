@@ -65,15 +65,15 @@ theorem axGeneratedObservation_finite_basis
   have hrange : (S : Set (axGeneratedField x y)) = Set.range obs := by
     ext z
     simp [S]
+  have hgen_eq :
+      IntermediateField.adjoin ℂ (S : Set (axGeneratedField x y)) = ⊤ := by
+    rw [hrange]
+    exact axGeneratedObservation_adjoin_eq_top x y
   have hgen : Algebra.IsAlgebraic
       (IntermediateField.adjoin ℂ (S : Set (axGeneratedField x y)))
       (axGeneratedField x y) := by
     rw [hgen_eq]
     infer_instance
-  have hgen_eq :
-      IntermediateField.adjoin ℂ (S : Set (axGeneratedField x y)) = ⊤ := by
-    rw [hgen_eq]
-    exact axGeneratedObservation_adjoin_eq_top x y
   exact finite_generator_basis_card_ge S hgen m htr
 
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
