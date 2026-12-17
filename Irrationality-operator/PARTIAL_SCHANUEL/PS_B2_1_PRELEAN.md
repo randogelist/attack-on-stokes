@@ -25,7 +25,7 @@ The pinned Mathlib 4.33 source contains:
 
 Assume `AnalyticOnNhd ℂ g Dρ` and choose z₀∈Dρ with g z₀≠0. The theorem
 
-  hg.preimage_zero_mem_codiscreteWithin hz₀ hz hU
+  hg.preimage_zero_mem_codiscreteWithin hg0 hz₀ hU
 
 gives
 
@@ -61,4 +61,4 @@ PS-B2.1 remains OPEN. No CI request or `!=!` signal has been issued for this bri
 
 ## Exact signature correction
 
-The pinned theorem has signature `(h₁f : AnalyticOnNhd ℂ g U) (h₂f : g x ≠ 0) (hx : x ∈ U) (hU : IsConnected U)`. The call is `hg.preimage_zero_mem_codiscreteWithin hg0 hz hU` with `hg0 : g z₀ ≠ 0` and `hz : z₀ ∈ Dρ`. It returns `g ⁻¹' {0}ᶜ ∈ codiscreteWithin Dρ`.
+The pinned theorem has signature `(h₁f : AnalyticOnNhd ℂ g U) (h₂f : g x ≠ 0) (hx : x ∈ U) (hU : IsConnected U)`. The call is `hg.preimage_zero_mem_codiscreteWithin hg0 hz hU` with `hg0 : g z₀ ≠ 0` and `hz₀ : z₀ ∈ Dρ`. It returns `g ⁻¹' {0}ᶜ ∈ codiscreteWithin Dρ`.
