@@ -15,6 +15,8 @@ noncomputable section
 
 namespace NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 
+open NumberTheory.Frontdoor
+
 /-- Simultaneous generic specialization of all finite analytic observation
 subfamilies and all rational linear-independence tests. -/
 structure NumericalSpecializationProvider
