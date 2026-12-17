@@ -21,7 +21,7 @@ open NumberTheory.Frontdoor
 subfamilies and all rational linear-independence tests. -/
 structure NumericalSpecializationProvider
     (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma) (rho lambda : ℝ)
-    (hrho : 0 < rho) (hlambda : 0 < lambda) : Prop where
+    (hrho : 0 < rho) (hlambda : 0 < lambda) where
   exceptional : Set ℂ
   exceptional_countable : exceptional.Countable
   exceptional_subset_domain : exceptional ⊆ branchDomain rho
