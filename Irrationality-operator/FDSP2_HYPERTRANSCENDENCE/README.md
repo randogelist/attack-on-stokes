@@ -55,3 +55,10 @@ The code uses `AlgebraicIndependent` on all derivative labels. It does not asser
 5. [Uniqueness](Spine/Uniqueness.lean) and [Realization](Spine/Realization.lean) transfer the argument to function germs and adjoin the coordinate. [Family](Spine/Family.lean) assembles the rows. [Field](Spine/Field.lean) first constructs a domain witness for the generated subalgebra and then takes its fraction field. This avoids imposing a domain assumption on the full ring of function germs.
 
 The second static review traced the local import graph and the nine existing project modules used by the package. It checked the direct Mathlib source paths and looked for proof placeholders in the proposed source. The review made finite-sum arguments and coefficient bounds explicit. It also replaced a comparison with the zero series by Mathlib's direct eventual-zero criterion in [Realization.lean](Spine/Realization.lean). Only a future authorized Lean check can establish whether the proof terms elaborate.
+
+
+## Downstream bridge: PARTIAL_SCHANUEL
+
+The separate package [PARTIAL_SCHANUEL](../PARTIAL_SCHANUEL/README.md) uses the zero-order, fixed-dilation subfamily of the FDSP₂ jet labels along a logarithmic branch-shift orbit. Its base identities, Ax differential-Schanuel step, common-domain argument, generic numerical specialization, and formalization obligations are recorded in that package.
+
+The proposed numerical conclusion is restricted to the FDSP₂-generated values. It does not assert classical Schanuel for arbitrary complex tuples. This downstream package does not alter the FDSP₂ theorem or promote this source candidate's evidence status.
