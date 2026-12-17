@@ -28,7 +28,7 @@ structure AxFiniteObservationProvider
     (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma) (hb : 2 ≤ b)
     (rho lambda : ℝ) (hrho : 0 < rho) (hlambda : 0 < lambda) : Prop where
   finite_bound :
-    ∀ I : Finset ℕ,
+    ∀ I : Finset ℕ, I.Nonempty →
       ∃ J : Finset (Nat ⊕ Nat),
         J ⊆ branchSupport I ∧
         J.card = I.card + 1 ∧
