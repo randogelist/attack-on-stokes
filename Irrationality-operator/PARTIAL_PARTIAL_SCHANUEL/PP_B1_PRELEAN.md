@@ -123,3 +123,40 @@ This premise is exactly the pairwise functional algebraic-independence obligatio
 Thus the source isolates the remaining proof obligation cleanly: prove pairwise analytic independence for each k, then instantiate `hNonzero`. The common-exceptional-set step is already assembled conditionally.
 
 PRELEAN status: the pairwise specialization assembly is structurally prepared, but not yet admissible for CI because the pairwise analytic independence theorem has not yet been formalized in Lean and the new source has not been checked against the exact Lake target. No CI admission or closure signal.
+## 12. Refined proof of the pairwise analytic lemma
+
+Let U be connected and open and f:U→ℂ analytic and nonconstant. Suppose P(f,exp∘f)=0 on U for P∈ℂ[X,Y].
+
+Write P(X,Y)=Σ_{j=0}^m p_j(X)Y^j. Define the entire exponential polynomial F(w)=Σ p_j(w)e^{jw}. Since f is nonconstant analytic, `AnalyticOnNhd.is_constant_or_isOpen` (pinned Mathlib 4.33, `Mathlib.Analysis.Complex.OpenMapping`) makes f an open map on U. Therefore f(U) is a nonempty open set. The relation gives F=0 on f(U), and the analytic identity theorem on ℂ gives F≡0.
+
+To prove the exponential-polynomial independence without an asymptotic estimate, use the differential operator L_m = d/dw − m. For a term p(w)e^{jw},
+
+  L_m(p(w)e^{jw}) = (p'(w)+(j-m)p(w))e^{jw}.
+
+For j=m this lowers the polynomial degree by one and hence L_m^(deg p_m+1) kills the top term p_m(w)e^{mw}. For j<m, the operator p↦p'+(j-m)p is injective on ℂ[w]: if p≠0, its leading coefficient is multiplied by the nonzero scalar (j-m), so the output is nonzero and has the same degree. Thus applying L_m^(deg p_m+1) to F≡0 produces a relation with one fewer exponential frequency and nonzero transformed coefficients. Induction on the number of nonzero p_j forces all coefficients to vanish, contradiction.
+
+This is a cleaner algebraic proof than the earlier positive-real-axis limit argument. It makes no unproved assertion about cancellation of asymptotic phases.
+
+## 13. Lean formalization decomposition
+
+Split the analytic lemma into three independent declarations:
+
+1. `expPolynomial_eq_zero_forces_coefficients_zero`: for finitely many distinct natural frequencies j and polynomial coefficients p_j, if Σ p_j(w) * exp((j:ℂ)*w)=0 for all w, then every p_j=0. Formalize the differential operator argument above. Use `deriv_exp_mul` and polynomial degree/leading coefficient lemmas; exact names must be checked on the pinned Mathlib commit.
+2. `analytic_nonconstant_image_open`: from `AnalyticOnNhd ℂ f U`, `IsPreconnected U`, and nonconstancy, obtain `IsOpen (f '' U)` using `AnalyticOnNhd.is_constant_or_isOpen`.
+3. `analytic_pair_exp_algInd`: use `MvPolynomial.induction_on` to reduce a polynomial relation to an exponential polynomial F(f)=0; open mapping makes F vanish on an open set, the identity theorem extends it to all ℂ, and item 1 forces P=0.
+
+Do not write a purported complete Lean proof using `fun_prop` alone: the difficult part is item 1, the exponential-polynomial linear independence argument.
+
+## 14. Exact pinned API confirmation
+
+The pinned source `Mathlib/Analysis/Complex/OpenMapping.lean` at Mathlib commit db584cd6d46c92f209a44c0f1c829460d327499d contains:
+
+  theorem AnalyticOnNhd.is_constant_or_isOpen (hg : AnalyticOnNhd ℂ g U) (hU : IsPreconnected U) : (∃ w, ∀ z ∈ U, g z = w) ∨ ∀ s ⊆ U, IsOpen s → IsOpen (g '' s)
+
+This is sufficient for the open-mapping step on the connected branch domain. The corresponding identity theorem is `AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq` (also identified in the pinned API).
+
+The exponential-polynomial differential-operator lemma has not yet been formalized or API-audited. Therefore PP-B1a remains an on-paper theorem, not PRELEAN ADMISSIBLE.
+
+## 15. Lake and CI boundary
+
+`PairwiseSpecialization.lean` currently proves the common-exceptional-set construction conditional on `hNonzero`, but the module is not yet registered in a dedicated opt-in Lake library. Do not admit it as if it proved the pairwise nontriviality premise. First add the generic analytic pair theorem and derive `hNonzero` for every nonzero rational polynomial from it. Then register a dedicated pairwise target and assess PRELEAN admissibility.
