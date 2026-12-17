@@ -135,10 +135,8 @@ theorem finite_independent_subset_exact
     intro u v h
     apply Subtype.ext
     exact congrArg Subtype.val h
-  let toT : V → T := fun u => u.1.1
-  let toT' : V → T' where
-    val := val
-    property := ⟨fun u => u.1.2, rfl⟩
+  let T' : Set K := Set.range val
+  let toT' : V → T' := fun u => ⟨val u, ⟨u, rfl⟩⟩
   have htoT'inj : Function.Injective toT' := by
     intro u v h
     apply Subtype.ext
@@ -151,10 +149,10 @@ theorem finite_independent_subset_exact
     apply hAI.comp
       (fun z : T' => (e.symm z).1.1)
     intro z₁ z₂ h
-    apply Subtype.ext
     apply e.symm.injective
     apply Subtype.ext
-    exact congrArg Subtype.val h
+    apply Subtype.ext
+    exact h
   have hsub : T' ⊆ T := by
     rintro z ⟨u, rfl⟩
     exact u.1.2
