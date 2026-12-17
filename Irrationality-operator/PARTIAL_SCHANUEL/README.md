@@ -84,3 +84,7 @@ This package does not:
 - promote the FDSP₂ source candidate to native-verified or certified status.
 
 The branch shifts h_k are the inputs to FDSP₂. The Schanuel inputs are z_k = f_k(s_0), not h_k themselves.
+
+## Canonical dependency chain
+
+The ordered derivation is now frozen in [DEPENDENCY_CHAIN.md](DEPENDENCY_CHAIN.md). It records PS-01 through PS-09, including the common analytic domain, Q-linear independence modulo constants, Ax's one-derivation inequality, finite independent-subfamily selection, simultaneous numerical specialization, and the countable endpoint.
