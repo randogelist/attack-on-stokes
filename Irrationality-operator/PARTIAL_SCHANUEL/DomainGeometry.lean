@@ -1,6 +1,7 @@
 import PARTIAL_SCHANUEL.Core_uncompiled
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Topology.Perfect
+import Mathlib.Topology.DiscreteSubset
 
 open Set Filter Topology
 
@@ -37,9 +38,9 @@ theorem branchDomain_connected (rho : ℝ) : IsConnected (branchDomain rho) :=
 theorem branchDomain_nontrivial (rho : ℝ) : (branchDomain rho).Nontrivial := by
   refine ⟨(2 - rho * Real.log rho : ℝ), (3 - rho * Real.log rho : ℝ), ?_, ?_, ?_⟩
   · change 1 < (2 - rho * Real.log rho) + rho * Real.log rho
-    norm_num
+    linarith
   · change 1 < (3 - rho * Real.log rho) + rho * Real.log rho
-    norm_num
+    linarith
   · norm_num
 
 /-- The actual branch domain is preperfect: every point is an accumulation
@@ -51,10 +52,18 @@ theorem branchDomain_preperfect (rho : ℝ) :
 
 /-- The codiscrete filter used by the meromorphic function field is
 nontrivial on the actual FDSP₂ half-plane. -/
+theorem branchDomain_not_discrete (rho : ℝ) :
+    ¬ IsDiscrete (branchDomain rho) := by
+  intro hdis
+  obtain ⟨x, hx⟩ := branchDomain_nonempty rho
+  have hacc := branchDomain_preperfect rho x hx
+  have hbot := (isDiscrete_iff_nhdsNE.mp hdis) x hx
+  exact (by simpa [AccPt] using hacc) hbot
+
 theorem branchDomain_codiscrete_neBot (rho : ℝ) :
-    (codiscreteWithin (branchDomain rho)).NeBot :=
-  (branchDomain_preperfect rho).codiscreteWithin_neBot
-    (branchDomain_nonempty rho)
+    (codiscreteWithin (branchDomain rho)).NeBot := by
+  rw [neBot_iff, not_iff_not, codiscreteWithin_eq_bot_iff]
+  exact branchDomain_not_discrete rho
 
 /-- All domain hypotheses required by the meromorphic function field
 construction are discharged for the actual FDSP₂ domain. -/
