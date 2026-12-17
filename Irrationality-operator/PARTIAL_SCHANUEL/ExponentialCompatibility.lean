@@ -24,7 +24,8 @@ theorem exponential_derivative_germ (f : ℂ → ℂ)
   apply Subtype.ext
   change (meromorphicDeriv _).1 = ((fun z => Complex.exp (f z)) : G) *
     (meromorphicDeriv _).1
-  rw [meromorphicDeriv_ofFun, meromorphicDeriv_ofFun]
+  rw [meromorphicDeriv_ofFun (fun z => Complex.exp (f z)) he,
+      meromorphicDeriv_ofFun f hf]
   apply Germ.coe_eq.mpr
   filter_upwards [hf.analyticAt_mem_codiscreteWithin] with z hz
   exact ((Complex.hasDerivAt_exp (f z)).comp z
