@@ -239,3 +239,12 @@ PS10 local-ball extraction and meromorphic propagation remain open, so PS10 itse
 - Parent endpoints not yet admissible: 5/14 (PS10 completion, PS11, PS12, PS13, PS14).
 - Outstanding request execution states: UNKNOWN unless a request-bound terminal result is observed.
 - No parent bridge closure signal issued by this cycle.
+## PS10 — PRELEAN ADMISSIBLE and submitted
+
+The constant-field implication is now implemented in ConstantFieldPrelude.lean. It proves that zero meromorphic derivative implies the element is represented by a complex constant, via: (i) derivative-zero/codiscrete germ equivalence; (ii) selection of an analytic point; (iii) codiscrete-to-punctured and punctured-to-full local derivative vanishing; (iv) a positive-radius ball construction and `IsOpen.exists_is_const_of_deriv_eq_zero`; (v) propagation of infinite meromorphic order on the connected domain; and (vi) conversion back to codiscrete germ equality.
+
+Static API audit was performed against pinned Mathlib 4.33 for the metric ball, convexity, analytic differentiability, local constancy, and meromorphic order lemmas. A correction was made to respect that `meromorphicOrderAt_eq_top_iff` is a punctured-neighborhood statement. The actual FDSP₂ specialization `branchMeromorphicDeriv_constant_field` is included.
+
+PRELEAN ADMISSIBLE. Submitted request `partial-schanuel-ps10-prelude-144c5da-e01-r2` to `leaner-e-01`, source `144c5dac464bced5c922a6c84353d10afab5d3e0`, target `+PARTIAL_SCHANUEL.ConstantFieldPrelude:leanArts`. Execution UNKNOWN. This does not close PS10 before a successful request-bound native result.
+
+Current parent-endpoint accounting: 6/14 native-verified; 4/14 PRELEAN-admissible (PS07, PS08, PS09, PS10), with all four represented in outstanding native submissions; 4/14 not yet admissible (PS11–PS14). Previous requests remain immutable. No evidence promotion or closure signal.
