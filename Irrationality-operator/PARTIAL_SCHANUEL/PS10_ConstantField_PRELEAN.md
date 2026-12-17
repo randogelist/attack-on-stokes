@@ -84,3 +84,25 @@ On B=Metric.ball x r:
 Apply `IsOpen.exists_is_const_of_deriv_eq_zero` to obtain c with f=c on B. Then use the connected meromorphic-order propagation argument in §2 to prove f-c is zero as a codiscrete germ on all U.
 
 API note: inspect the exact pinned `Metric.mem_nhds_iff` direction when writing the radius extraction; do not assume the ball inclusion orientation. This is the remaining implementation step before PS10 can be called PRELEAN ADMISSIBLE.
+## 9. Completed local-to-global Lean candidate
+
+`ConstantFieldPrelude.lean` now implements the complete generic implication:
+
+  meromorphicDeriv a = 0 → a is represented by a complex constant.
+
+The proof is factored into:
+
+1. `exists_local_constant_of_deriv_eventually_zero`: extracts three metric radii (analyticity, derivative vanishing, and containment in U), takes a positive minimum, and applies `IsOpen.exists_is_const_of_deriv_eq_zero` on the resulting convex ball.
+2. `meromorphic_eq_const_of_local_eq`: subtracts the local constant, obtains infinite meromorphic order at the center from local vanishing on a punctured neighborhood, propagates infinite order to every point using `MeromorphicOn.exists_meromorphicOrderAt_ne_top_iff_forall_mem`, then converts pointwise punctured-neighborhood vanishing into codiscrete germ equality.
+3. `exists_const_of_meromorphicDeriv_eq_zero`: combines the representative derivative-zero equivalence, existence of an analytic point, punctured-to-full neighborhood zero upgrade, local constancy, and global meromorphic identity.
+4. `branchMeromorphicDeriv_constant_field`: instantiates the result on the actual FDSP₂ half-plane using the connectedness and codiscrete-filter hypotheses from PS09.
+
+### Filter correction
+
+`meromorphicOrderAt_eq_top_iff` is a punctured-neighborhood characterization, not a full-neighborhood characterization. The implementation explicitly restricts the local full-neighborhood zero to `𝓝[≠] x`, and uses the resulting punctured-neighborhood conclusion directly in `mem_codiscreteWithin_iff_forall_mem_nhdsNE`. This is necessary for the pinned Mathlib 4.33 API and avoids a filter-direction error.
+
+### Static API audit
+
+The exact pinned 4.33 source was inspected for `Metric.mem_nhds_iff`, `Metric.ball_subset_ball`, `convex_ball`, `AnalyticOnNhd.differentiableOn`, `AnalyticAt.deriv`, `IsOpen.exists_is_const_of_deriv_eq_zero`, `meromorphicOrderAt_eq_top_iff`, and `MeromorphicOn.exists_meromorphicOrderAt_ne_top_iff_forall_mem`.
+
+Assessment: **PRELEAN ADMISSIBLE** for a scoped native check of `PARTIAL_SCHANUEL.ConstantFieldPrelude`. The Lean implementation is complete on paper and its used API signatures have been inspected against the pinned source. Native elaboration remains the next evidence gate; no closure signal is issued before the worker result.
