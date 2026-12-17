@@ -222,7 +222,7 @@ theorem expPolynomial_support_reduction
     intro j hj
     have hjS : j ∈ S := (Finset.mem_erase.mp hj).2
     have hjne : j ≠ m := (Finset.mem_erase.mp hj).1
-    have hjlt : j < m := lt_of_le_of_ne (Finset.le_max' j hjS) hjne
+    have hjlt : j < m := Finset.lt_max'_of_mem_erase_max' hS hj
     dsimp [q, F]
     exact iterate_lower_frequency_ne_zero hjlt r (hp j hjS)
   have hsum : ∀ w : ℂ, expPolynomial S q w = expPolynomial (S.erase m) q w := by
