@@ -21,8 +21,10 @@ theorem deriv_expPolynomialSum (S : Finset ℕ)
   classical
   unfold expPolynomialSum
   rw [deriv_fun_sum]
-  · congr 1
-    ext j
+  · apply Finset.sum_congr rfl
+    intro j hj
+    change deriv ((fun z : ℂ => (p j).eval z) *
+      (fun z : ℂ => Complex.exp ((j : ℂ) * z))) w = _
     rw [deriv_mul]
     · simp [deriv_exp, deriv_const_mul]
     · exact (p j).differentiableAt_eval
