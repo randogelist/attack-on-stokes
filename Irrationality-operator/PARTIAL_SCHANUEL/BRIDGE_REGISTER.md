@@ -168,3 +168,29 @@ This supersedes the earlier field/derivation admission candidates for the next s
 ## Rearranged spine (current dependency authority)
 
 See [SPINE_LAYOUT.md](SPINE_LAYOUT.md). Shared holomorphy and domain geometry feed independent functional Ax and numerical specialization paths. PS-B3 depends directly on the strengthened numerical specialization, not Ax. All six IDs and closure criteria remain frozen. Historical statuses above are retained as history; no bridge is promoted. Physical module relocation deferred to preserve active request bindings.
+
+
+## Revised bridge partition — operator-authorized unfreeze
+
+The operator explicitly unfreezes the six parent bridges. The mathematical root, assumptions, worker assignment, and evidence requirements are unchanged. Historical PS-B IDs remain traceable but are superseded for active counting.
+
+| New ID | Endpoint | Old scope | Evidence status |
+|---|---|---|---|
+| PS01 | FDSP2 branch germ independence | B1.2 | native pass #1657 |
+| PS02 | Common domain geometry | B1.1/B2.1 | native pass #1667 |
+| PS03 | Branch and exponential observation holomorphy | B1.1/B2.2 | native pass #1668 |
+| PS04 | Meromorphic field construction on connected domain with nontrivial codiscrete filter | B1.1 | native pass #1663 |
+| PS05 | Descended complex derivation under same domain hypotheses | B1.1 | native pass #1665 |
+| PS06 | Countable analytic zero sets | B2.1 | native pass #1664 |
+| PS07 | Rational polynomial test countability | B2.1 | PRELEAN |
+| PS08 | Universal countable analytic exclusion | B2.2 | candidate |
+| PS09 | Actual domain filter nontriviality and branch embedding, including representative compatibility and exponential differential identity/nonvanishing | B1.1 | candidate/open |
+| PS10 | Constant field and independence modulo constants | B1.2 | open |
+| PS11 | Ax finite functional rank and observation selection | B1.3 | open |
+| PS12 | Polynomial evaluation holomorphy, germ nonvanishing, simultaneous numerical specialization | B2.2 | open |
+| PS13 | Exact numerical transcendence degree | B3 | open |
+| PS14 | Final provider-free root assembly | root | open |
+
+PS01–PS06 are historical native-verified endpoints at the stated source revisions, not a new verification of current main. PS02 and PS03 closure signals already issued; do not repeat. PS04–PS05 are explicitly generic conditional domain constructions, not proof of actual-domain filter nontriviality. PS09 must discharge that requirement. No final certification or provider assumption discharge is inferred.
+
+Dependency graph: PS01+PS02+PS03 feed PS09 and PS12. PS04→PS05→PS09→PS10→PS11. PS06+PS07→PS08→PS12. PS12→PS13. PS11+PS12+PS13→PS14. PS09 also depends on PS02/PS03; PS10 depends on PS01. PS12 is independent of Ax. PS14 is the unchanged root. Retain all historical sources and requests. No new compilation requested by this rearrangement.
