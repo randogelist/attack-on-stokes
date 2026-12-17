@@ -17,7 +17,13 @@ polynomial, independently of its constant term. -/
 theorem rationalAffineRelation_ne_zero {n : ℕ} (q : Fin n → ℚ)
     (hq : q ≠ 0) (c : ℂ) : rationalAffineRelation q c ≠ 0 := by
   classical
-  obtain ⟨i, hi⟩ := not_forall.mp (by simpa [Function.funext_iff] using hq)
+  have hq' : ∃ i, q i ≠ 0 := by
+    by_contra h
+    push_neg at h
+    apply hq
+    funext i
+    exact h i
+  obtain ⟨i, hi⟩ := hq'
   intro hP
   have hcoeff := congrArg (MvPolynomial.coeff (Finsupp.single i 1)) hP
   have hqi : (rationalAffineRelation q c).coeff (Finsupp.single i 1) = q i := by
