@@ -233,3 +233,28 @@ Each right-hand term tends to zero as t→∞. Thus p_m(t)→0, impossible for n
 - Pairwise numerical specialization: conditional source exists; still needs integration with the proved nontriviality theorem.
 
 Assessment remains PRELEAN IN PROGRESS, not PRELEAN ADMISSIBLE. No CI submission and no closure signal.
+## 23. Polynomial elimination algebra module
+
+Created `ExpPolynomialAlgebra.lean` and registered it in the opt-in `PairwisePartialSchanuel` Lake library.
+
+Implemented declarations:
+- `expFrequencyStep`: the polynomial coefficient transformation `p' + C(j-m)*p` induced by `d/dw-m`.
+- `expFrequencyStep_top`: at the top frequency the transformation is exactly ordinary polynomial differentiation.
+- `iterate_derivative_kills`: uses the exact pinned Mathlib theorem `Polynomial.iterate_derivative_eq_zero` to kill a polynomial after more than its degree many derivatives.
+- `expFrequencyStep_natDegree`: proves that for j<m, the transformed coefficient has the same natDegree. The proof splits off constant polynomials; for positive degree it uses `natDegree_derivative_lt` and `natDegree_add_eq_left_of_natDegree_lt`.
+- `expFrequencyStep_ne_zero`: derives nonvanishing of every lower-frequency transformed coefficient.
+
+These are algebraic coefficient lemmas only. The analytic identity `L_m(p(w)e^{jw}) = (p'+(j-m)p)e^{jw}`, its iterated form, and the finite-support induction assembling `ExpPolynomialIndependence` remain to be formalized. No native build has been run.
+
+## 24. Revised PP-B1 progress
+
+- Open mapping: implemented.
+- Entire composition analyticity: implemented.
+- Polynomial coefficient operator: implemented.
+- Top-frequency killing at polynomial level: implemented.
+- Lower-frequency degree preservation/nonvanishing: implemented.
+- Derivative action on exponential-polynomial terms: OPEN.
+- Iterated action and support reduction: OPEN.
+- Full exponential-polynomial independence: OPEN.
+
+Status remains PRELEAN IN PROGRESS, not PRELEAN ADMISSIBLE. No CI request or closure signal.
