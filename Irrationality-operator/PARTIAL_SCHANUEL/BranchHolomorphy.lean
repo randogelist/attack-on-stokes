@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import PARTIAL_SCHANUEL.Core_uncompiled
 import Mathlib.NumberTheory.LSeries.Deriv
 
@@ -52,7 +53,7 @@ theorem branchExp_analytic
       (fun s => Complex.exp (branchFunction b sigma c rho lambda hlambda k s))
       (branchDomain rho) := by
   intro s hs
-  exact Complex.analyticAt_exp.comp
+  exact (Complex.analyticAt_exp).comp
     (branchFunction_analytic b sigma c hb rho lambda hlambda k s hs)
 
 /-- Both types of numerical observations share the holomorphic domain. -/
