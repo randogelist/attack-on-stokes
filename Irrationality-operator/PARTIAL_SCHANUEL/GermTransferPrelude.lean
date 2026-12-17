@@ -36,6 +36,47 @@ theorem branchDomain_eventually_rightHalf (rho : ℝ) :
   rw [hz]
   linarith
 
+
+/-- For a function analytic on the common branch domain, vanishing as a
+right-half-plane germ is equivalent to vanishing as a codiscrete meromorphic
+germ on the domain. The proof uses the open right tail and the analytic
+identity theorem in both directions. -/
+theorem analytic_zero_rightHalf_iff_codiscrete
+    {U : Set ℂ} (hU : IsConnected U)
+    (hTail : ∀ᶠ z in rightHalf, z ∈ U)
+    {f : ℂ → ℂ} (hf : AnalyticOnNhd ℂ f U) :
+    f =ᶠ[rightHalf] (0 : ℂ → ℂ) ↔
+      f =ᶠ[codiscreteWithin U] (0 : ℂ → ℂ) := by
+  constructor
+  · intro hright
+    obtain ⟨R, hR⟩ := rightHalf_eventually_iff.mp hright
+    obtain ⟨RU, hRU⟩ := rightHalf_eventually_iff.mp hTail
+    let z₀ : ℂ := (max R RU + 1 : ℝ)
+    have hz₀U : z₀ ∈ U := by
+      apply hRU z₀
+      simp [z₀]
+    have hlocal : f =ᶠ[𝓝 z₀] (0 : ℂ → ℂ) := by
+      have hopen : {z : ℂ | R < z.re} ∈ 𝓝 z₀ := by
+        apply (isOpen_lt continuous_const Complex.continuous_re).mem_nhds
+        simp [z₀]
+      filter_upwards [hopen] with z hz
+      exact hR z (le_of_lt hz)
+    have hEq : EqOn f 0 U :=
+      hf.eqOn_zero_of_preconnected_of_eventuallyEq_zero
+        hU.isPreconnected hz₀U hlocal
+    filter_upwards [Filter.self_mem_codiscreteWithin U] with z hz
+    exact hEq hz
+  · intro hcod
+    have hset : {z : ℂ | f z = 0} ∈ codiscreteWithin U := hcod
+    obtain ⟨x, hx⟩ := hU.nonempty
+    have hpunct :=
+      (mem_codiscreteWithin_iff_forall_mem_nhdsNE.mp hset) x hx
+    have hEq : EqOn f 0 U :=
+      hf.eqOn_zero_of_preconnected_of_frequently_eq_zero
+        hU.isPreconnected hx hpunct.frequently
+    filter_upwards [hTail] with z hz
+    exact hEq hz
+
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 
 end
