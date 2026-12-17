@@ -300,3 +300,23 @@ Still required:
 The current module contains the one-frequency derivative identity but not yet the finite-sum iteration or support-shrinking theorem. The previously submitted isolated target commit predates this latest derivative addition, so it does not cover this new declaration. Do not treat it as verified.
 
 Current assessment: PRELEAN IN PROGRESS. The new derivative declaration has not yet been statically validated by native CI. No new submission or closure signal.
+## 28. Finite-sum and iterated operator bridge implemented
+
+`ExpPolynomialAlgebra.lean` now includes:
+
+- `deriv_expPolynomial_sum`: differentiates a finite exponential-polynomial sum termwise using the pinned `HasDerivAt.fun_sum` API.
+- `deriv_sub_frequency_expPolynomial_sum`: proves that d/dw−m acts termwise on the finite sum and produces the transformed coefficient family.
+- `expPolynomial`: packages a finite-support exponential polynomial as a function.
+- `expEliminationOperator`: packages the analytic operator g↦g'−mg.
+- `expEliminationOperator_expPolynomial`: one-step correspondence between the analytic operator and the coefficient transformation.
+- `iterate_expEliminationOperator_expPolynomial`: iterated correspondence, preserving the finite support.
+- `iterate_top_frequency`: iterated top-frequency transformation agrees with iterated polynomial differentiation.
+- `iterate_lower_frequency_ne_zero`: every lower-frequency coefficient remains nonzero under any finite number of transformations.
+
+The finite-sum derivative API was checked against pinned Mathlib 4.33 `Mathlib/Analysis/Calculus/Deriv/Add.lean`, specifically `HasDerivAt.fun_sum` and `deriv_fun_sum`. The exponential chain rule uses `Complex.hasDerivAt_exp`; polynomial evaluation uses `Polynomial.hasDerivAt`.
+
+## 29. Remaining support-shrink step
+
+For a finite nonempty support S, choose a maximal frequency m∈S and let r=(p m).natDegree+1. The iterated correspondence plus `iterate_top_frequency` proves the transformed coefficient at m is zero. For every j∈S with j<m, `iterate_lower_frequency_ne_zero` proves the transformed coefficient remains nonzero. The remaining work is to formalize the finite-set maximum interface and rewrite the transformed sum over S as a sum over S.erase m. Then induction on S.card proves `ExpPolynomialIndependence`.
+
+Current source contains no `sorry`, `admit`, or global axiom. This update has not been natively compiled. PRELEAN remains in progress; no CI submission or closure signal.
