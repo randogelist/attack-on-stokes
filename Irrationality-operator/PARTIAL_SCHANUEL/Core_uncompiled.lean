@@ -99,9 +99,11 @@ theorem branchGerms_independent
     intro i j hij
     apply branchJet_injective hrho hlambda
     exact Sum.inl.inj hij
-  have hsub := hfamily.comp
-    (fun k : ℕ => Sum.inl (branchJet rho lambda hlambda k)) hinj
-  simpa [branchGerm, branchFunction, branchJet, family, jetGerm] using hsub
+  change AlgebraicIndependent ℂ
+    (jetGerm untwisted b c.val ∘ branchJet rho lambda hlambda)
+  exact hfamily.comp
+    (fun k : ℕ => (Sum.inl (branchJet rho lambda hlambda k) : Generator))
+    hinj
 
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 
