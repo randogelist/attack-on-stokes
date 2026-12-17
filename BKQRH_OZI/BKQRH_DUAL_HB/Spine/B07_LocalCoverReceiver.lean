@@ -21,3 +21,18 @@ theorem local_cover_to_ozdi (U : OZDI.ZeroFamily)
 
 end BKQRHDualHB
 #print axioms BKQRHDualHB.local_cover_to_ozdi
+
+namespace BKQRHDualHB
+open CX01OZDI
+
+theorem local_cover_of_ozdi (U : OZDI.ZeroFamily)
+    (h : OZDI.Statement) : LocalCover U := by
+  intro p hp n he
+  exact False.elim (hp.1 (relation_zero_of_ozdi h p hp.2.1))
+
+theorem local_cover_iff_ozdi (U : OZDI.ZeroFamily)
+    (hu : OZDI.URH U) : LocalCover U ↔ OZDI.Statement :=
+  ⟨local_cover_to_ozdi U hu, local_cover_of_ozdi U⟩
+
+end BKQRHDualHB
+#print axioms BKQRHDualHB.local_cover_iff_ozdi
