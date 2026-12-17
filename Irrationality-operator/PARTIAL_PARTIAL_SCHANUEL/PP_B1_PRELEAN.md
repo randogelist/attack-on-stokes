@@ -537,3 +537,27 @@ R7 (`ppsch-expalg-bb09436-e01-r7`) failed with exit code 1. Its reduced module i
 Preflight confirmed the source is the exact current revision and the Lake module registration remains present. Initial workflow lookup returned no run; execution is UNKNOWN.
 
 R8 checks only the reduced derivative core. The finite-support exponential-polynomial theorem and PP-B1 remain open. No native pass or closure signal has been recorded.
+## 51. R8 diagnosis and R9 correction
+
+R8 failed with exit code 1. The exponential chain-rule subproof itself now elaborated and produced the expected derivative `he`. The remaining error was the product-rule `convert hp.mul he using 1`: Lean generated two goals, one function equality and one derivative-value equality. The previous `ring` was incorrectly applied to both.
+
+**CORRECTION:** Split the goals explicitly:
+
+  convert hp.mul he using 1
+  · rfl
+  · ring
+
+This discharges function equality by reflexivity and uses commutative-ring normalization only for the derivative expression.
+
+## 52. R9 submission
+
+- Request: `ppsch-expalg-9a80ba4-e01-r9`.
+- Source commit: `9a80ba44f7a79e68168e855d8ae0aab2f4d5c1f2`.
+- Request publication commit: `ef3a48d7604d37668b5019c50113903fb2af071a`.
+- Package: `Irrationality-operator`.
+- Target: `+PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialAlgebra:leanArts`.
+- Worker: `leaner-e-01`.
+
+Preflight confirmed the exact module target is registered and the product-rule goals are split as intended. Initial workflow lookup returned no run; execution is UNKNOWN.
+
+R9 tests the reduced derivative core only. It does not establish exponential-polynomial independence or PP-B1. No closure signal.
