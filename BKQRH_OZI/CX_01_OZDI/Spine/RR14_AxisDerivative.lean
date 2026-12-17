@@ -7,7 +7,7 @@ namespace CX01OZDI
 theorem rr_axis_scalar_zero (g : ℝ → ℝ) (x d : ℝ)
     (hg : HasDerivAt g d x)
     (hz : g =ᶠ[nhds x] (fun _ : ℝ => 0)) : d = 0 := by
-  have hzero : HasDerivAt (fun _ : ℝ => 0) 0 x := hasDerivAt_const x 0
+  have hzero : HasDerivAt (fun _ : ℝ => 0) 0 x := by simpa using (hasDerivAt_const x (0 : ℝ))
   have hgzero : HasDerivAt g 0 x := hzero.congr_of_eventuallyEq hz
   exact hg.unique hgzero
 
