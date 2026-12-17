@@ -97,3 +97,9 @@ The exact equality of transcendence degree with aleph_0 still needs a formal cou
 - Kernel audit/final certification: not performed.
 
 This audit records source preparation only. It does not promote FDSP₂ evidence or the PARTIAL_SCHANUEL endpoint.
+
+## 6. Differential-field route
+
+[AX_DIFFERENTIAL_FIELD_DESIGN.md](AX_DIFFERENTIAL_FIELD_DESIGN.md) now records a concrete candidate: holomorphic germs on sufficiently far-right half-planes, the identity-theorem domain argument, quotient-field construction, induced derivative, quotient-rule extension, and constant-field identification. These remain unformalized obligations. The current Ax provider still bundles them and the external Ax theorem; it does not discharge them.
+
+The safe numerical lower bound remains `|I|+1`, using only the one-derivation rank-one consequence. No `2|I|` conclusion is asserted.
