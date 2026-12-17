@@ -8,12 +8,12 @@ namespace CX01OZDI
 theorem rr_scalar_chain (f : ℂ → ℂ) (x : ℝ) (d : ℂ)
     (hf : HasDerivAt f d (x : ℂ)) :
     HasDerivAt (fun t : ℝ => (f (t : ℂ)).im) d.im x := by
-  have hinc : HasDerivAt (fun t : ℝ => (t : ℂ)) (1 : ℂ) x := by
-    simpa using (Complex.ofRealCLM.hasFDerivAt (x := x)).hasDerivAt
+  letI : NormedSpace ℝ ℂ := NormedSpace.complexToReal
+  have hinc := Complex.ofRealCLM.hasFDerivAt (x := x)
   have hfr := hf.hasFDerivAt.restrictScalars ℝ
-  have hc := hfr.comp_hasDerivAt x hinc
-  have hi := Complex.imCLM.hasFDerivAt.comp_hasDerivAt x hc
-  convert hi using 1 <;> first | rfl | simp [ContinuousLinearMap.comp_apply, mul_comm]
+  have hc := hfr.comp x hinc
+  have hi := Complex.imCLM.hasFDerivAt.comp x hc
+  convert hi.hasDerivAt using 1 <;> first | rfl | simp [ContinuousLinearMap.comp_apply, mul_comm]
 
 -- The remaining contract concerns holomorphicity and the native
 -- iterated derivative successor identity, not the scalar chain rule.
