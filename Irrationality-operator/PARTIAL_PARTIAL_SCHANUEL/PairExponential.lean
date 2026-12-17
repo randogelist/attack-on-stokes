@@ -1,20 +1,11 @@
 import Mathlib.Analysis.Complex.OpenMapping
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.RingTheory.MvPolynomial.Basic
+import PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialAlgebra
 
 noncomputable section
 
 namespace NumberTheory.FrontdoorSpecialisation2.PairwisePartialSchanuel
-
-/-- The finite exponential-polynomial independence lemma: distinct integer
-frequencies with polynomial coefficients are linearly independent as
-entire functions. This is a theorem target, not an axiom. -/
-def ExpPolynomialIndependence : Prop :=
-  ∀ (m : ℕ) (p : Fin (m + 1) → Polynomial ℂ),
-    (∀ j, p j ≠ 0) →
-    ¬ ∀ w : ℂ,
-      (∑ j : Fin (m + 1),
-        (Polynomial.eval w (p j)) * Complex.exp ((j.1 : ℂ) * w)) = 0
 
 /-- The pairwise analytic independence target, stated separately from its
 proof. It follows from open mapping, identity continuation, and
