@@ -239,6 +239,7 @@ globs = [
   "PARTIAL_SCHANUEL.ConstantFieldPrelude",
   "PARTIAL_SCHANUEL.AxOneDerivationInterface",
   "PARTIAL_SCHANUEL.FiniteGeneratorBasis",
+  "PARTIAL_SCHANUEL.GermTransferPrelude",
   "PARTIAL_SCHANUEL.ZeroSetBridge",
   "PARTIAL_SCHANUEL.Core_uncompiled",
   "PARTIAL_SCHANUEL.AxBridge_uncompiled",
