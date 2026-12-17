@@ -119,7 +119,7 @@ def derivLinear : K →ₗ[ℂ] K where
 def meromorphicDerivation : Derivation ℂ K K :=
   Derivation.mk' derivLinear (by
     intro a b
-    exact meromorphicDeriv_mul a b)
+    simpa [smul_eq_mul] using meromorphicDeriv_mul a b)
 
 end MeromorphicOn.FunctionRing
 
