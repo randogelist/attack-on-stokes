@@ -1,7 +1,6 @@
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.RingTheory.Polynomial.Roots
 
 noncomputable section
 
