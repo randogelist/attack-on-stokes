@@ -609,3 +609,21 @@ This is the appropriate proof shape: no typeclass equality subgoal and no manual
 Preflight confirmed the exact-source proof expression and Lake registration. Initial workflow lookup returned no associated run; execution is UNKNOWN.
 
 R11 checks the reduced derivative core only. No native pass or bridge closure is claimed.
+## 56. R11 diagnosis and R12 product-orientation correction
+
+R11 failed with a precise mismatch: `HasDerivAt.mul hp he` elaborated to the product function `exp * eval`, not `eval * exp`, and its derivative was represented as `exp * p' + j * (exp * p)`. The prior target used the opposite pointwise function order and a differently factored derivative. This was not a compiler or CI infrastructure failure.
+
+**CORRECTION:** Aligned the theorem's function and derivative targets with the actual `HasDerivAt.mul` result: use `exp ((j:ℂ)*z) * p.eval z` and derivative `exp ((j:ℂ)*w) * (p'.eval w + j*p.eval w)`. The downstream `deriv_expFrequency` statement now uses the same product orientation. This removes the unnecessary heterogeneous function conversion.
+
+## 57. R12 submission
+
+- Request: `ppsch-expalg-077964d-e01-r12`.
+- Source commit: `077964d967024d552a6f6ddac9522c75183bbc25`.
+- Request publication commit: `b7b6b278ebf2c484fc6e6b7989c8c3e0f7798692`.
+- Package: `Irrationality-operator`.
+- Target: `+PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialAlgebra:leanArts`.
+- Worker: `leaner-e-01`.
+
+Preflight confirms exact source and Lake module registration. Initial workflow lookup returned no associated run; execution is UNKNOWN.
+
+R12 tests the reduced derivative core only. No native pass or PP-B1 closure is claimed.
