@@ -82,7 +82,7 @@ def branchSupport (I : Finset ℕ) : Finset (Nat ⊕ Nat) :=
 def branchNumericalObservation (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma)
     (rho lambda : ℝ) (hlambda : 0 < lambda) (s₀ : ℂ) :
     Nat ⊕ Nat → ℂ
-  | Sum.inl k => branchFunction b c rho lambda hlambda k s₀
+  | Sum.inl k => branchFunction b sigma c rho lambda hlambda k s₀
   | Sum.inr k => Complex.exp (branchFunction b c rho lambda hlambda k s₀)
 
 /-- The FDSP₂ theorem supplies algebraic independence of every finite
