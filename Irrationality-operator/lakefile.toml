@@ -254,6 +254,7 @@ name = "PairwisePartialSchanuel"
 roots = []
 globs = [
   "PARTIAL_PARTIAL_SCHANUEL.PairwiseSpecialization",
+  "PARTIAL_PARTIAL_SCHANUEL.PairExponential",
 ]
 
 # Universal Prime Monster: opt-in conditional source; unchanged default target.
