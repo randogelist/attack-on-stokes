@@ -79,8 +79,9 @@ theorem lift_finite_independent_values_to_labels
     intro a ha
     rcases Finset.mem_image.mp ha with ⟨t, ht, rfl⟩
     exact (hchoose t).1
-  have hJcard : J.card = Fintype.card T :=
-    Finset.card_image_of_injective _ hchoose_inj
+  have hJcard : J.card = Fintype.card T := by
+    simpa [J] using
+      (Finset.card_image_of_injective (Finset.univ : Finset T) hchoose_inj)
   let toJ : T → J.attach := fun t =>
     ⟨chooseLabel t, Finset.mem_image.mpr
       ⟨t, Finset.mem_univ _, rfl⟩⟩
