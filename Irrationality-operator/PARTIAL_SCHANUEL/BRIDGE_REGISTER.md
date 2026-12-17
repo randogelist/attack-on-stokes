@@ -122,3 +122,12 @@ Native CI admission:
 - Source commit: `26eef746e9ff15b4b2d2820493c8363edbb1445f`
 
 The request is published. A matching workflow run has not yet been observed. This is a scoped field-construction check only; the induced derivation and exponential compatibility are not yet implemented. PS-B1.1 remains OPEN and no `!=!` signal is issued.
+
+## PS-B1.1 source/CI work
+
+The implementation now includes `GermAlgebraBackport.lean`, `MeromorphicFunctionField.lean`, and `DifferentialField_uncompiled.lean`. Two immutable requests were published to `randogelist/test/main` for `leaner-e-01`:
+
+- `partial-schanuel-b11-field-26eef74-e01-r1` — field construction, source `26eef746e9ff15b4b2d2820493c8363edbb1445f`.
+- `partial-schanuel-b11-deriv-cdb1c28-e01-r1` — descended derivation, source `cdb1c28c38d6b7eabb3ac6f54d7837e34b9b37bd`.
+
+Neither matching workflow result has been observed yet. Both execution states are UNKNOWN. No CI pass, proof closure, or `!=!` signal is claimed. Continue from exact request-bound diagnostics when available; do not overwrite or reuse request IDs.
