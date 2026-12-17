@@ -19,6 +19,7 @@ noncomputable section
 namespace NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 
 open NumberTheory.Frontdoor
+open scoped NumberTheory.FrontdoorSpecialisation2.Hyper
 
 /-- Ax's finite lower-bound output on the two analytic observation rows.
 
