@@ -1,0 +1,86 @@
+# PARTIAL_SCHANUEL
+
+Branch: main  
+Repository: randogelist/attack-on-stokes  
+Package: Irrationality-operator  
+Parent analytic source: FDSP2_HYPERTRANSCENDENCE  
+Classification: A-Tierable-potential  
+Evidence status: mathematical bridge prepared; no Lean implementation, native work pass, or final certification claimed.
+
+## Frozen objective
+
+Construct a countable FDSP₂-generated family of complex numbers satisfying a Schanuel-type lower bound for every finite subfamily.
+
+Fix:
+- an integer b >= 2;
+- a real parameter sigma and one admissible FrontdoorCode b sigma;
+- a positive dilation lambda;
+- a positive real branch parameter rho;
+- the logarithmic branch shifts
+
+  h_k = rho (log rho + 2 pi i k),  k in N.
+
+Let
+
+  f_k(s) = F_{A_c}(s + h_k, lambda)
+
+on the common right half-plane
+
+  D_rho = {s in C : Re(s) > 1 - rho log rho}.
+
+The numerical observations are
+
+  z_k = f_k(s_0).
+
+The proposed endpoint asserts that there is a countable exceptional set E in D_rho such that, for every s_0 outside E:
+
+1. (z_k) is linearly independent over Q;
+2. for every finite I subset N,
+
+   trdeg_Q Q(z_k, exp(z_k) : k in I) >= |I| + 1.
+
+In particular, the classical Schanuel lower bound >= |I| holds for this structured FDSP₂ family. The stronger +1 bound is the one supplied by the one-derivation Ax inequality before specialization.
+
+For the infinite family:
+
+  trdeg_Q Q(z_k, exp(z_k) : k in N) = aleph_0.
+
+This is a restricted, FDSP₂-generated Schanuel theorem. It is not the universal Schanuel conjecture for arbitrary Q-linearly independent complex tuples.
+
+## Native source anchors
+
+The exact FDSP₂ source anchor is:
+
+- FDSP2_HYPERTRANSCENDENCE/README.md
+- FDSP2_HYPERTRANSCENDENCE/main.lean
+- FDSP2_HYPERTRANSCENDENCE/Spine/Family.lean
+- FDSP2_HYPERTRANSCENDENCE/Spine/Realization.lean
+- FDSP2_HYPERTRANSCENDENCE/Spine/Field.lean
+- FDSP2_HYPERTRANSCENDENCE/Spine/Labels.lean
+
+The key declaration is FDSP2_HYPERTRANSCENDENCE_GERMS. It states algebraic independence over C of the full indexed jet family together with the argument coordinate and ordinary shifted L-derivative rows. The selected functions f_k are the subfamily with derivative orders m = ell = 0, fixed lambda, and pairwise distinct shifts h_k.
+
+The current repository source identifies FDSP2 as an unsubmitted Lean source candidate. Its mathematical theorem is used here as the parent theorem, but the repository evidence is not upgraded by this downstream package.
+
+## Base identities
+
+See BASE_IDENTITIES.md.
+
+## Proof spine
+
+See PROOF_SPINE.md.
+
+## Formalization plan
+
+See FORMALIZATION_PLAN.md. The project Lake configuration is deliberately unchanged at this stage: the Ax differential theorem and the meromorphic-function specialization layer must be represented by real theorem providers, not placeholder axioms.
+
+## Scope boundary
+
+This package does not:
+- prove classical Schanuel for arbitrary complex tuples;
+- assert algebraic independence of every pair (z_k, exp(z_k));
+- infer numerical independence from functional independence without the Ax and specialization steps;
+- use KING or FDSP₁ as premises;
+- promote the FDSP₂ source candidate to native-verified or certified status.
+
+The branch shifts h_k are the inputs to FDSP₂. The Schanuel inputs are z_k = f_k(s_0), not h_k themselves.
