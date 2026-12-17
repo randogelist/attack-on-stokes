@@ -63,7 +63,7 @@ theorem branchDomain_not_discrete (rho : ℝ) :
   have hbot := (isDiscrete_iff_nhdsNE.mp hdis) x hx
   have hne : (𝓝[≠] x ⊓ 𝓟 (branchDomain rho)).NeBot := by
     simpa [AccPt] using hacc
-  exact hne.ne hbot
+  exact (NeBot.ne hne) hbot
 
 theorem branchDomain_codiscrete_neBot (rho : ℝ) :
     (codiscreteWithin (branchDomain rho)).NeBot := by
