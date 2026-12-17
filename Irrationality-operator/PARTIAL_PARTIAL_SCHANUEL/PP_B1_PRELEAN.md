@@ -258,3 +258,19 @@ These are algebraic coefficient lemmas only. The analytic identity `L_m(p(w)e^{j
 - Full exponential-polynomial independence: OPEN.
 
 Status remains PRELEAN IN PROGRESS, not PRELEAN ADMISSIBLE. No CI request or closure signal.
+## 25. Publication and native submission
+
+`ExpPolynomialAlgebra.lean` is published and registered through the isolated opt-in Lake library `PairExpAlgebraCheck`, keeping the existing default target unchanged.
+
+Immutable native work request: `ppsch-expalg-d94cb8a-e01-r1`.
+Scheduler repository: `randogelist/test`, branch `main`.
+Source repository: `randogelist/attack-on-stokes`.
+Source commit: `d94cb8a4df93da978abfffefdeea177c0905fa74`.
+Package: `Irrationality-operator`.
+Target: `+PairExpAlgebraCheck:leanArts`.
+Assigned worker: `leaner-e-01`.
+Request publication commit: `8e39aa43ee6e6f1a5d4e75e6e45db4e722b38ef4`.
+
+A one-shot workflow lookup for the request publication commit returned no associated run. Execution state is therefore UNKNOWN; no polling or retry was performed. This is a scoped native work check of the coefficient-algebra module only, not a check of the full PP-B1 analytic theorem.
+
+No `!=!` closure signal. The exponential-polynomial independence theorem and the analytic derivative/support-reduction bridge remain open.
