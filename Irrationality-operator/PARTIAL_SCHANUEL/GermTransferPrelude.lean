@@ -29,12 +29,12 @@ theorem rightHalf_eventually_iff {p : ℂ → Prop} :
 right half-plane, including the FDSP₂ common branch domain. -/
 theorem branchDomain_eventually_rightHalf (rho : ℝ) :
     ∀ᶠ z in rightHalf, z ∈ branchDomain rho := by
-  obtain ⟨R, hR⟩ :=
-    (Filter.eventually_atTop.mpr
-      ⟨2 - rho * Real.log rho, fun r hr => ?_⟩)
-  · exact (Filter.eventually_comap.mpr hR)
-  · change 1 < r + rho * Real.log rho
-    linarith
+  rw [rightHalf, Filter.eventually_comap, Filter.eventually_atTop]
+  refine ⟨2 - rho * Real.log rho, ?_⟩
+  intro r hr z hz
+  change 1 < z.re + rho * Real.log rho
+  rw [hz]
+  linarith
 
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 
