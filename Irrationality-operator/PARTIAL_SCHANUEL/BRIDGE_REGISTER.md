@@ -194,3 +194,10 @@ The operator explicitly unfreezes the six parent bridges. The mathematical root,
 PS01–PS06 are historical native-verified endpoints at the stated source revisions, not a new verification of current main. PS02 and PS03 closure signals already issued; do not repeat. PS04–PS05 are explicitly generic conditional domain constructions, not proof of actual-domain filter nontriviality. PS09 must discharge that requirement. No final certification or provider assumption discharge is inferred.
 
 Dependency graph: PS01+PS02+PS03 feed PS09 and PS12. PS04→PS05→PS09→PS10→PS11. PS06+PS07→PS08→PS12. PS12→PS13. PS11+PS12+PS13→PS14. PS09 also depends on PS02/PS03; PS10 depends on PS01. PS12 is independent of Ax. PS14 is the unchanged root. Retain all historical sources and requests. No new compilation requested by this rearrangement.
+
+
+## PS09 prelean and native admission
+
+Pinned Mathlib 4.33 lacks the later `Preperfect.codiscreteWithin_neBot` convenience theorem. The actual-domain proof now uses the pinned `Preperfect`/`IsPreconnected.preperfect_of_nontrivial` route together with `codiscreteWithin_eq_bot_iff` and `neBot_iff`. It proves that the actual branch half-plane is connected and its codiscrete filter is nontrivial. `ActualDomainField.lean` instantiates the meromorphic function field there, converts branch and exponential holomorphy to meromorphicity, and applies the derivative/nonvanishing lemmas to the actual observations.
+
+PRELEAN assessment: admissible for scoped native verification. Request `partial-schanuel-ps09-domain-5e83487-e01-r1` submitted to `leaner-e-01` for `+PARTIAL_SCHANUEL.ActualDomainField:leanArts`, source `5e83487d29cefd7ceacc2e6245d0f559b5484bdc`. Execution result not yet observed. This is a work check, not bridge closure.
