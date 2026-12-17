@@ -355,3 +355,25 @@ CORRECTION: `exists_isTranscendenceBasis_between` expects `Algebra.IsAlgebraic (
 The connected PS11 source chain is now prepared, but not natively compiled. It remains conditional on the explicit `AxOneDerivationTheorem` parameter and the PS10 constant-field theorem. The final adapter from `Fin n × Bool` to the frozen `Nat ⊕ Nat` support and integration into `AxFiniteObservationProvider` remain. PS11 is still PRELEAN IN PROGRESS, not admissible. No CI admission or `!=!` signal was made in this cycle.
 
 Accounting unchanged: 6/14 historical native-verified endpoints; 4/14 PRELEAN-admissible parent endpoints (PS07–PS10); 4/14 not yet admissible (PS11–PS14).
+
+## 2026-12-18 — revised dependency architecture
+
+The active dependency spine is now defined by `SPINE_LAYOUT.md`. This is an architectural correction; it does not promote any historical endpoint or alter immutable worker requests.
+
+The former linear presentation conflated two logically separate conclusions. The frozen target still has three clauses, but their proof dependencies are now separated:
+
+- **Lane V (Ax-free):** the existing FDSP₂ `branchGerms_independent` result gives algebraic independence of the full analytic value-germ family over C. Common-domain analyticity, polynomial/germ compatibility, and countable isolated-zero sets yield one countable exceptional set outside which all numerical values z_k are algebraically independent over Q. This proves rational linear independence as a consequence.
+- **Lane C (Ax-free capstone):** the value sequence gives the aleph_0 lower bound for the generated observation field; countable generation gives the upper bound. Hence the exact transcendence degree clause can be completed without Ax.
+- **Lane M (Ax-dependent):** the meromorphic differential field, constant-field theorem, authenticated one-derivation Ax input, and finite observation extraction remain necessary only for the finite mixed value/exponential bound |I|+1.
+
+The active PS-B2.2 specification is replaced by the value-only simultaneous specialization construction. The active PS-B3 specification now uses the full value-family algebraic independence for its lower bound. Their previous mixed-family/finite-rank descriptions are superseded for those endpoints.
+
+### Evidence boundary after rearrangement
+
+- `branchGerms_independent` is present in source; its historical native evidence is not treated as a fresh build of the current source revision.
+- Lane V: PRELEAN specification; no native verification from this update.
+- Lane C: PRELEAN specification; no native verification from this update.
+- Lane M: remains open and conditional on an authenticated Ax theorem; its prior PRELEAN and request history is retained.
+- No new CI request was submitted. No request state was polled. No `!=!` closure signal, conditional-formal-closure signal, or final certification was issued.
+
+This revision supersedes the earlier linear dependency presentation while preserving all historical PS01–PS14 evidence records and request bindings.
