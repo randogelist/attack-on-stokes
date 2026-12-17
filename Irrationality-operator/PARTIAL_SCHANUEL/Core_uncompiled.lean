@@ -15,6 +15,9 @@ open NumberTheory.Frontdoor
 open NumberTheory.FrontdoorSpecialisation2.Hyper
 
 /-- The logarithmic branch shift for a fixed positive real rho. -/
+def branchDomain (rho : ℝ) : Set ℂ :=
+  {s | 1 < s.re + rho * Real.log rho}
+
 def branchShift (rho : ℝ) (k : ℕ) : ℂ :=
   (↑(rho * Real.log rho) : ℂ) +
     (↑(2 * Real.pi * rho * (k : ℝ)) : ℂ) * Complex.I
@@ -50,33 +53,33 @@ theorem branchJet_injective {rho lambda : ℝ}
   exact congrArg Jet.h hij
 
 /-- The analytic representative associated with a branch label. -/
-def branchFunction (b : ℕ) (c : FrontdoorCode b (0 : ℝ))
+def branchFunction (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma)
     (rho lambda : ℝ) (hlambda : 0 < lambda) (k : ℕ) : ℂ → ℂ :=
   jetValue untwisted (weightFunction b c.val)
     (branchJet rho lambda hlambda k)
 
 /-- Its right-half-plane germ. -/
-def branchGerm (b : ℕ) (c : FrontdoorCode b (0 : ℝ))
+def branchGerm (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma)
     (rho lambda : ℝ) (hlambda : 0 < lambda) (k : ℕ) : RightGerm :=
-  germ (branchFunction b c rho lambda hlambda k)
+  germ (branchFunction b sigma c rho lambda hlambda k)
 
 /-- The exponential observation, represented as a right-half-plane germ. -/
-def branchExpGerm (b : ℕ) (c : FrontdoorCode b (0 : ℝ))
+def branchExpGerm (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma)
     (rho lambda : ℝ) (hlambda : 0 < lambda) (k : ℕ) : RightGerm :=
   germ (fun s => Complex.exp (branchFunction b c rho lambda hlambda k s))
 
 /-- The two observation types: the FDSP value and its exponential. -/
-def branchObservationGerm (b : ℕ) (c : FrontdoorCode b (0 : ℝ))
+def branchObservationGerm (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma)
     (rho lambda : ℝ) (hlambda : 0 < lambda) : Nat ⊕ Nat → RightGerm
-  | Sum.inl k => branchGerm b c rho lambda hlambda k
-  | Sum.inr k => branchExpGerm b c rho lambda hlambda k
+  | Sum.inl k => branchGerm b sigma c rho lambda hlambda k
+  | Sum.inr k => branchExpGerm b sigma c rho lambda hlambda k
 
 /-- The finite observation coordinates associated with a finite branch set. -/
 def branchSupport (I : Finset ℕ) : Finset (Nat ⊕ Nat) :=
   I.image Sum.inl ∪ I.image Sum.inr
 
 /-- Numerical observations at a common specialization point. -/
-def branchNumericalObservation (b : ℕ) (c : FrontdoorCode b (0 : ℝ))
+def branchNumericalObservation (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma)
     (rho lambda : ℝ) (hlambda : 0 < lambda) (s₀ : ℂ) :
     Nat ⊕ Nat → ℂ
   | Sum.inl k => branchFunction b c rho lambda hlambda k s₀
@@ -86,7 +89,7 @@ def branchNumericalObservation (b : ℕ) (c : FrontdoorCode b (0 : ℝ))
 zero-order branch family. This is the exact subfamily extraction; it does
 not yet include exponentials or numerical specialization. -/
 theorem branchGerms_independent
-    (b : ℕ) (c : FrontdoorCode b (0 : ℝ)) (hb : 2 ≤ b)
+    (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma) (hb : 2 ≤ b)
     (rho lambda : ℝ) (hrho : 0 < rho) (hlambda : 0 < lambda) :
     AlgebraicIndependent ℂ
       (branchGerm b c rho lambda hlambda) := by
@@ -96,9 +99,7 @@ theorem branchGerms_independent
         Generator) := by
     intro i j hij
     apply branchJet_injective hrho hlambda
-    exact congrArg Sum.inl hij |> fun h => by
-      injection h with h'
-      exact h'
+    exact Sum.inl.inj hij
   have hsub := hfamily.comp
     (fun k : ℕ => Sum.inl (branchJet rho lambda hlambda k)) hinj
   simpa [branchGerm, branchFunction, family, jetGerm] using hsub
