@@ -223,6 +223,7 @@ roots = []
 globs = [
   "PARTIAL_SCHANUEL.GermAlgebraBackport",
   "PARTIAL_SCHANUEL.MeromorphicFunctionField",
+  "PARTIAL_SCHANUEL.DifferentialField_uncompiled",
   "PARTIAL_SCHANUEL.Core_uncompiled",
   "PARTIAL_SCHANUEL.AxBridge_uncompiled",
   "PARTIAL_SCHANUEL.Specialization_uncompiled",
