@@ -153,7 +153,7 @@ theorem finite_independent_subset_exact
   letI : Fintype T' := Fintype.ofFinite (Set.finite_range val)
   have hsub : T' ⊆ T := by
     rintro z ⟨u, rfl⟩
-    exact u.1.2
+    exact u.1.1.2
   have hfinite : T'.Finite := Set.finite_range val
   have hcard' : Cardinal.mk T' = n + 1 := by
     calc
