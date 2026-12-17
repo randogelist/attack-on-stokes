@@ -1,5 +1,7 @@
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Algebra.Polynomial.Degree.Operations
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.Deriv.Add
 
@@ -32,15 +34,17 @@ theorem expFrequencyStep_natDegree
     {j m : ℕ} (hjm : j < m) (p : Polynomial ℂ) (hp : p ≠ 0) :
     (expFrequencyStep j m p).natDegree = p.natDegree := by
   have hc : ((j : ℂ) - (m : ℂ)) ≠ 0 := by
-    exact_mod_cast (ne_of_lt hjm)
+    have hcast : (j : ℂ) ≠ (m : ℂ) := by exact_mod_cast (ne_of_lt hjm)
+    exact sub_ne_zero.mpr hcast
   by_cases hdeg : p.natDegree = 0
   · have hder : p.derivative = 0 :=
       (Polynomial.derivative_eq_zero).2 hdeg
-    simp [expFrequencyStep, hder, hc]
+    rw [expFrequencyStep, hder, zero_add]
+    simp [hc]
   · have hlt : p.derivative.natDegree < p.natDegree :=
       Polynomial.natDegree_derivative_lt hdeg
-    rw [expFrequencyStep,
-      Polynomial.natDegree_add_eq_left_of_natDegree_lt hlt]
+    rw [expFrequencyStep, add_comm]
+    rw [Polynomial.natDegree_add_eq_left_of_natDegree_lt hlt]
     simp [hc]
 
 theorem expFrequencyStep_ne_zero
@@ -55,7 +59,8 @@ theorem expFrequencyStep_ne_zero
   · have hder : p.derivative = 0 :=
       (Polynomial.derivative_eq_zero).2 hpdeg
     have hc : ((j : ℂ) - (m : ℂ)) ≠ 0 := by
-      exact_mod_cast (ne_of_lt hjm)
+      have hcast : (j : ℂ) ≠ (m : ℂ) := by exact_mod_cast (ne_of_lt hjm)
+      exact sub_ne_zero.mpr hcast
     have hmul : Polynomial.C ((j : ℂ) - (m : ℂ)) * p ≠ 0 :=
       mul_ne_zero (Polynomial.C_ne_zero.mpr hc) hp
     apply hmul
@@ -158,6 +163,9 @@ theorem iterate_expEliminationOperator_expPolynomial
   | succ r ih =>
       rw [Function.iterate_succ_apply', ih,
         expEliminationOperator_expPolynomial]
+      congr 1
+      funext j
+      simp [Function.iterate_succ_apply']
 
 /-- At the top frequency, iterated coefficient elimination is iterated
 ordinary polynomial differentiation. -/
@@ -168,6 +176,7 @@ theorem iterate_top_frequency (m r : ℕ) (p : Polynomial ℂ) :
   | zero => rfl
   | succ r ih =>
       rw [Function.iterate_succ_apply', expFrequencyStep_top, ih]
+      simp [Function.iterate_succ_apply']
 
 /-- At every lower frequency, iterated coefficient elimination preserves
 nonzeroness. -/
