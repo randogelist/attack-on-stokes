@@ -225,6 +225,8 @@ globs = [
   "PARTIAL_SCHANUEL.MeromorphicFunctionField",
   "PARTIAL_SCHANUEL.DifferentialField_uncompiled",
   "PARTIAL_SCHANUEL.AnalyticZeroSets",
+  "PARTIAL_SCHANUEL.PolynomialCountability",
+  "PARTIAL_SCHANUEL.ZeroSetBridge",
   "PARTIAL_SCHANUEL.CountableExclusion",
   "PARTIAL_SCHANUEL.BranchHolomorphy",
   "PARTIAL_SCHANUEL.DomainGeometry",
