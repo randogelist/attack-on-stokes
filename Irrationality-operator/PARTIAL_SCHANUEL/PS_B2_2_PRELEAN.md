@@ -1,79 +1,85 @@
-# PS-B2.2 — one simultaneous countable exceptional set (prelean)
+# PS-B2.2 — simultaneous countable specialization of the value family
 
-Status: PRELEAN DESIGN.  
+Status: PRELEAN DESIGN / revised Ax-free route.  
 Target: PARTIAL_SCHANUEL.  
-Depends on: PS-B1.2, PS-B1.3, PS-B2.1.
+Depends on: FDSP₂ branch-germ independence, common-domain analyticity, and PS-B2.1 only.  
+Does not depend on PS09, PS10, PS11, or Ax.
 
 ## 1. Exact endpoint
 
-Construct one set E⊆Dρ such that:
+Construct one countable set E_V subset D_rho such that, for every s₀ in D_rho  E_V, the numerical sequence
 
-- E is countable;
-- every point outside E preserves every selected finite algebraically independent observation family;
-- every point outside E preserves rational linear independence of all branch values.
+  z_k := f_k(s₀)
 
-This single E must work simultaneously for all finite branch sets I⊂ℕ.
+is algebraically independent over Q:
 
-## 2. Finite-observation exceptional sets
+  AlgebraicIndependent Q (fun k => f_k(s₀)).
 
-For each nonempty finite I, the Ax provider gives at least one J⊆branchSupport(I) with |J|=|I|+1 and functional algebraic independence over ℂ.
+This immediately implies rational linear independence.
 
-Define the countable index set T of all triples (I,J,P) such that:
+## 2. Finite polynomial tests
 
-- I is a nonempty finite subset of ℕ;
-- J is a finite subset of Nat⊕Nat, J⊆branchSupport(I), and |J|=|I|+1;
-- P is a nonzero polynomial over ℚ in variables indexed by J.
+For each finite set I subset N, let Q[X_i : i in I] denote the corresponding finite-variable polynomial ring. For each nonzero polynomial P in this ring, define
 
-One may restrict T to those J supplied by the Ax provider, using a fixed choice function I↦J_I. The unrestricted T is also countable and avoids choosing representatives.
+  g_{I,P}(s) := P((f_i(s))_{i in I}).
 
-For each (I,J,P)∈T define the analytic function
+The existing source theorem `branchGerms_independent` states algebraic independence over C of the full analytic-germ family k ↦ germ(f_k). Therefore, for every nonzero P, the right-half-plane germ of g_{I,P} is nonzero.
 
-  g_{I,J,P}(s) = P((branchObservationFunction(j,s))_{j∈J}).
+The exact domain-transfer lemma must then show that g_{I,P} is not identically zero on the connected common domain D_rho. This uses the established rightHalf/codiscrete analytic identity transfer, not a new Ax argument.
 
-By PS-B1.3, the observations indexed by J are algebraically independent over ℂ as analytic germs. Hence g_{I,J,P} is not identically zero. By PS-B2.1 its zero set Z_{I,J,P} is countable.
+By closure of analytic functions under finite sums, products and scalar multiplication, g_{I,P} is analytic on D_rho.
 
-Let E_alg be the union of all Z_{I,J,P}. Since T is countable and each zero set is countable, E_alg is countable.
+## 3. Countable exceptional set
 
-## 3. Rational-linear exceptional sets
+Let T be the dependent sum of:
+- finite supports I : Finset N;
+- nonzero polynomials P over Q in the finite variable type I.
 
-For each nonzero finitely supported vector q:ℕ→ℚ, define
+T is countable because Finset N is countable, Q is countable, and every finite-variable polynomial is a finite-support coefficient function over a countable type.
 
-  r_q(s) = ∑ k, q(k) f_k(s).
+For each (I,P) in T, define
 
-By PS-B1.2, the branch family is Q-linearly independent modulo constants. In particular r_q is not identically zero. It is analytic on Dρ, so PS-B2.1 gives a countable zero set Z_q.
+  Z_{I,P} := {s in D_rho | g_{I,P}(s)=0}.
 
-The set QFin of nonzero finitely supported rational vectors is countable: it is the countable union over finite supports of finite products of ℚ.
-
-Let E_Q be the union of all Z_q. Then E_Q is countable.
-
-## 4. Simultaneous exceptional set
+Since g_{I,P} is analytic and not identically zero on connected D_rho, PS-B2.1 gives Countable Z_{I,P}.
 
 Set
 
-  E := E_alg ∪ E_Q.
+  E_V := ⋃ (I,P) in T, Z_{I,P}.
 
-Then E is countable and E⊆Dρ. For every s₀∈Dρ\E:
+Countable union of countable sets gives Countable E_V. By construction E_V subset D_rho.
 
-1. every selected J for every finite I remains algebraically independent after evaluation at s₀ over ℚ;
-2. no nonzero finite rational linear combination of the values f_k(s₀) vanishes.
+## 4. Specialization outside E_V
 
-Therefore the same s₀ simultaneously satisfies all finite PARTIAL_SCHANUEL bounds and universal rational linear independence.
+Fix s₀ in D_rho  E_V. Suppose a nonzero rational polynomial P in finitely many coordinates satisfies
 
-## 5. Formal countability details
+  P(z_{i_1},...,z_{i_n})=0.
 
-Use:
+Then s₀ belongs to Z_{I,P}, hence to E_V, contradiction.
 
-- `Set.Countable` closure under countable unions (`Set.Countable.biUnion` or the pinned equivalent);
-- countability of `Finset ℕ` and `Finset (Nat ⊕ Nat)`;
-- countability of ℚ and finite-support functions into ℚ;
-- countability of finite-variable polynomial rings over ℚ.
+Thus every nonzero rational polynomial in every finite subfamily evaluates nonzero. This is precisely algebraic independence of the full numerical sequence over Q.
 
-Avoid an unindexed informal phrase “union over all polynomials”: define the index type explicitly as a dependent sum over I, J and the corresponding finite polynomial type, then prove it countable.
+Rational linear independence is a special case: a nonzero rational linear relation is a nonzero degree-one polynomial relation.
 
-## 6. Status
+## 5. Important correction to the former construction
 
-PS-B2.2 is not closed. Its derivation is complete modulo the exact pinned countability API and the proved PS-B1.2/B1.3/B2.1 endpoints. No CI request or `!=!` signal has been issued for this bridge.
+Do not index arbitrary mixed observation subsets J and then test every polynomial on J: dependent J can make a polynomial test identically zero. The revised value-only construction avoids this defect because every finite subset of the value family is already algebraically independent by `branchGerms_independent`.
 
-## 7. CORRECTION — universal admissible finite families
+Do not choose Ax-selected subsets here. The finite mixed rank theorem belongs to Lane M in SPINE_LAYOUT.md. Ax is not an input to this specialization theorem.
 
-The unrestricted triples in section 2 are not valid: a dependent J can give an identically zero polynomial test. Replace that construction by the subtype of finite J for which the observation germs are algebraically independent over C. For each such J use every nonzero rational MvPolynomial indexed by the subtype J. The dependent sum of these countable types is countable. Each polynomial test is analytic and nonzero on the domain: otherwise its germ is zero, contradicting independence, since the right-half filter eventually lies in the domain and Q embeds injectively into C. PS-B2.1 gives countable zeros. Their union E is countable and contained in the domain. Outside E every admissible finite family specializes independently over Q. The compiled branch independence supplies every finite family of inl labels, so rational linear independence follows from the same E, with no separate linear exceptional set. Ax is only needed to supply J of size |I|+1, not to construct E. This supersedes sections 2–4 without changing the frozen endpoint. PRELEAN only; no native verification.
+## 6. Formalization checklist
+
+1. Confirm the exact type and theorem signature of `branchGerms_independent` in the current source.
+2. Prove the polynomial-evaluation/germ compatibility for the finite value family.
+3. Transfer nonzero rightHalf germs to nonzero analytic functions on D_rho using the identity theorem.
+4. Instantiate PS-B2.1 for each g_{I,P}.
+5. Define the dependent-sum index type T and prove it countable.
+6. Form E_V and prove countability and subset D_rho.
+7. Prove the outside-E_V specialization theorem for every finite polynomial test.
+8. State full-sequence algebraic independence using the pinned Mathlib definition.
+
+No unverified Ax provider, meromorphic differential-field result, or global research axiom may be introduced into this lane.
+
+## 7. Evidence status
+
+This is a paper-level dependency reduction and PRELEAN specification. It is not yet a Lean-checked theorem. No native submission, bridge closure, or `!=!` signal is claimed.
