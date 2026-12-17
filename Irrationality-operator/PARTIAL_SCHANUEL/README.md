@@ -35,7 +35,7 @@ The numerical observations are
 The proposed endpoint asserts that there is a countable exceptional set E in D_rho such that, for every s_0 outside E:
 
 1. (z_k) is linearly independent over Q;
-2. for every finite I subset N,
+2. for every nonempty finite I subset N,
 
    trdeg_Q Q(z_k, exp(z_k) : k in I) >= |I| + 1.
 
