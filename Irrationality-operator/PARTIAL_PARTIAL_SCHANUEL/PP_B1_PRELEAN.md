@@ -418,3 +418,21 @@ These are source consistency checks, not Lean elaboration. The exact proof still
 One-shot workflow observation for R4 (`ppsch-expalg-6d0ad3e-e01-r4`, publication commit `a39f48ff29704934abb50c0b29eaafa9b4399389`) returned run `50182973329` in progress. Its frozen source is `6d0ad3e…`, before the finite-support strong induction and the two source consistency corrections. Therefore even a successful R4 build will not verify the current `main` revision.
 
 Current assessment: finite-support induction is now fully assembled as a Lean source candidate, but PRELEAN ADMISSIBLE remains withheld pending pinned API audit and native elaboration of a fresh exact-source request. No new request submitted in this prelean pass and no `!=!` closure signal.
+## 41. Corrected exact-module admission R5
+
+Published immutable request `ppsch-expalg-e839a9e-e01-r5` for the current source revision.
+
+- Source commit: `e839a9e6f7fbf1e51829a54c0df220c1436e9b69`.
+- Request publication commit: `f14a9c14bd87fdba5f663743845d3e870046e188`.
+- Repository: `randogelist/attack-on-stokes`.
+- Package: `Irrationality-operator`.
+- Target: `+PARTIAL_PARTIAL_SCHANUEL.ExpPolynomialAlgebra:leanArts`.
+- Worker: `leaner-e-01`.
+
+Pre-submission checks confirmed that the exact source contains the finite-support induction theorem, the Lake configuration registers its module, and the algebra module contains no `sorry`, `admit`, or global `axiom`.
+
+The one-shot workflow lookup for the request publication commit returned no associated run. Execution is UNKNOWN; no polling or duplicate submission was performed.
+
+R4 remains a separate immutable request against an older source. Its earlier target was corrected in R5; R4 cannot verify the current source.
+
+Current state: PRELEAN source submitted for native diagnostics. No native result observed and no `!=!` closure signal.
