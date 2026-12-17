@@ -22,6 +22,7 @@ theorem ax_finite_observation_labels
       J.card = n + 1 ∧
       AlgebraicIndependent ℂ
         (fun j : J.attach => axGeneratedObservation x y j.1) := by
+  classical
   have htr := ax_trdeg_bound hAx D hconst n hn x y hy hdy hmod
   obtain ⟨T, hTsub, hTfinite, hTind, hTcard⟩ :=
     axGeneratedObservation_finite_basis x y n htr
