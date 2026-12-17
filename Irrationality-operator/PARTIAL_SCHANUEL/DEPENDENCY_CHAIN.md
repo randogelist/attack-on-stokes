@@ -200,3 +200,34 @@ Outstanding formal work:
 7. countable transcendence-degree upper and lower bounds.
 
 No Lean source, worker submission, native work pass, final certification, or kernel audit is claimed by this document.
+
+## 12. Dependency graph
+
+~~~mermaid
+flowchart TD
+  A["FDSP2_HYPERTRANSCENDENCE_GERMS"] --> B["PS-01: Select distinct branch-shift rows"]
+  B --> C["PS-02: Q-linear independence modulo C"]
+  C --> D["PS-03: Meromorphic differential field; constants C"]
+  D --> E["PS-04: Ax differential Schanuel inequality"]
+  E --> F["PS-05: Select |I|+1 independent analytic observations"]
+  F --> G["PS-06: Generic numerical specialization"]
+  B --> H["PS-07: Exclude rational linear-relation zeros"]
+  G --> I["PS-08: One countable exceptional set"]
+  H --> I
+  I --> J["PS-09: Finite lower bounds + countable upper bound"]
+  J --> K["PARTIAL_SCHANUEL"]
+~~~
+
+## 13. Logical status of the arrows
+
+- A -> B is subfamily extraction from the FDSP₂ germ theorem.
+- B -> C is the polynomial-relation argument for rational linear combinations modulo constants.
+- C -> D supplies the Ax differential-field hypotheses; the meromorphic field construction and constant-field identification must be formalized.
+- D -> E is an application of the published Ax theorem, not a new axiom.
+- E -> F is finite transcendence-basis selection from a finite generating family.
+- F -> G is the discrete-zero-set specialization argument.
+- B -> H separately ensures numerical Q-linear independence at the same specialization point.
+- G and H -> I use countability of finite index sets and rational polynomials/vectors.
+- I -> J combines the unbounded finite lower bounds with the countably generated upper bound.
+
+The diagram records the intended proof dependencies. It is not evidence that the unverified Lean source has compiled or that the Ax interface has been formalized.
