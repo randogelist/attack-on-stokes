@@ -201,3 +201,12 @@ Dependency graph: PS01+PS02+PS03 feed PS09 and PS12. PS04→PS05→PS09→PS10�
 Pinned Mathlib 4.33 lacks the later `Preperfect.codiscreteWithin_neBot` convenience theorem. The actual-domain proof now uses the pinned `Preperfect`/`IsPreconnected.preperfect_of_nontrivial` route together with `codiscreteWithin_eq_bot_iff` and `neBot_iff`. It proves that the actual branch half-plane is connected and its codiscrete filter is nontrivial. `ActualDomainField.lean` instantiates the meromorphic function field there, converts branch and exponential holomorphy to meromorphicity, and applies the derivative/nonvanishing lemmas to the actual observations.
 
 PRELEAN assessment: admissible for scoped native verification. Request `partial-schanuel-ps09-domain-5e83487-e01-r1` submitted to `leaner-e-01` for `+PARTIAL_SCHANUEL.ActualDomainField:leanArts`, source `5e83487d29cefd7ceacc2e6245d0f559b5484bdc`. Execution result not yet observed. This is a work check, not bridge closure.
+
+## Latest PRELEAN state
+
+- **PS09 — PRELEAN ADMISSIBLE; submitted.** Actual-domain connectedness and nontriviality of codiscreteWithin (branchDomain rho) are derived using pinned 4.33 APIs. ActualDomainField.lean instantiates the field on the actual domain and embeds the analytic branch and exponential observations as meromorphic functions, including the exponential differential identity/nonvanishing candidates. Request: partial-schanuel-ps09-domain-5e83487-e01-r1, worker leaner-e-01, source 5e83487d29cefd7ceacc2e6245d0f559b5484bdc. Execution UNKNOWN.
+- **PS10 — PRELEAN in progress; not yet admissible.** Constant-field proof plan is in [PS10_ConstantField_PRELEAN.md](PS10_ConstantField_PRELEAN.md). The analytic local-constancy and meromorphic order-propagation route is identified; the explicit ball/neighborhood construction remains to be implemented.
+- **PS07/PS08 — submitted as combined PS-B2 work check.** Request partial-schanuel-psb2-e9fbb5f0-e01-r1, source e9fbb5f005927e658d68a00e34f5532982cd9c16; execution UNKNOWN at last observation.
+- **PS09 does not close PS04/PS05 generically by itself; it discharges their domain side conditions and embeds the actual FDSP₂ observations.** Full PS09 closure still requires the exact source to compile and its stated theorems to be checked.
+
+Current accounting at this update: 6/14 native-verified endpoints; 1/14 PRELEAN-admissible endpoint (PS09), already submitted; 3/14 endpoints in outstanding grouped submissions (PS07, PS08, PS09); 5/14 not yet admissible. No new !=! signal issued in this update.
