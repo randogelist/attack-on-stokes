@@ -241,3 +241,8 @@ The diagram records the intended proof dependencies. It is not evidence that the
 - Conditional assembly and arbitrarily large finite rank: `Main_uncompiled.lean` (`PARTIAL_SCHANUEL`, `PARTIAL_SCHANUEL_unbounded_finite_rank`).
 
 The `PartialSchanuel` Lake library is opt-in and excluded from `defaultTargets`. All four source modules are uncompiled. No native work check or certification is claimed.
+
+
+## 15. Differential-field implementation route
+
+See [AX_DIFFERENTIAL_FIELD_DESIGN.md](AX_DIFFERENTIAL_FIELD_DESIGN.md). The candidate is the fraction field of the integral domain of holomorphic germs at positive real-part infinity. The derivative descends to germs and extends by the quotient rule. The constant-field proof uses the identity theorem and must handle denominator zeros. The one-derivation Ax rank term is only used at rank one; no stronger `2|I|` conclusion is claimed.
