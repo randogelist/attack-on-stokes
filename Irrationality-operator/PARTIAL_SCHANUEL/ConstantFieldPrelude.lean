@@ -1,6 +1,8 @@
 import PARTIAL_SCHANUEL.ActualDomainField
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.FDeriv.Analytic
+import Mathlib.Analysis.Meromorphic.Order
 
 open Filter Set Topology
 
