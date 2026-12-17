@@ -5,11 +5,21 @@ namespace CX01OZDI
 
 -- Candidate API searches, to be elaborated only on an authorized worker.
 theorem rr_native_sqrt_sq (z : ℂ) : Complex.sqrt z ^ 2 = z := by
-  exact?
+  first
+  | exact Complex.sq_sqrt z
+  | exact Complex.sqrt_sq z
+  | simpa [pow_two] using Complex.sqrt_mul_self z
+  | simp [Complex.sqrt, ← Complex.cpow_nat_mul]
+  | exact?
 
 theorem rr_native_sin_star (z : ℂ) :
     star (Complex.sin z) = Complex.sin (star z) := by
-  exact?
+  change (starRingEnd ℂ) (Complex.sin z) = Complex.sin ((starRingEnd ℂ) z)
+  first
+  | exact Complex.conj_sin z
+  | exact (Complex.sin_conj z).symm
+  | simp [Complex.sin, map_div₀, map_sub, map_mul, Complex.exp_conj]
+  | exact?
 
 theorem rr_native_sin_zero (w : ℂ)
     (h : Complex.sin ((Real.pi : ℂ) * w) = 0) :
