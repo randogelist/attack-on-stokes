@@ -298,3 +298,14 @@ Remaining PS11 assembly: shrink the finite basis to exactly n+1 values; instanti
 PS10 R3 remains the only new native admission in this update: request `partial-schanuel-ps10-prelude-939531c-e01-r3`, source `939531c3af0118520c1dd259d4e226d699bf829e`, worker `leaner-e-01`, target `+PARTIAL_SCHANUEL.ConstantFieldPrelude:leanArts`, execution UNKNOWN.
 
 Accounting remains 6/14 historical native-verified; 4/14 PRELEAN-admissible (PS07–PS10); 4/14 not yet admissible (PS11–PS14). No new `!=!` signal.
+## PS11 PRELEAN — exact finite observation assembly
+
+`FiniteGeneratorBasis.lean` now includes exact-cardinality independent subset extraction and the combined `lift_exact_finite_independent_values_to_labels` theorem. The latter is designed to output exactly n+1 observation labels from a finite independent value set of size at least n+1.
+
+`PolynomialGermCompatibility.lean` now includes `germ_aeval` and `polynomial_relation_transfer`; the analytic evaluation premise uses the pinned Mathlib 4.33 theorem `AnalyticOnNhd.aeval_mvPolynomial`.
+
+Both modules are registered in the package Lake library. These are source candidates only; no native compilation has been performed. PS11 still lacks the concrete finite generator set inside the Ax intermediate field, the proof that this field is algebraic over the chosen finite set (by construction), and the actual Ax theorem application to the branch meromorphic differential field. PS11 remains not PRELEAN ADMISSIBLE.
+
+PS10 R3 request `partial-schanuel-ps10-prelude-939531c-e01-r3` was submitted at source `939531c3af0118520c1dd259d4e226d699bf829e`; a one-shot workflow lookup returned no matching run, so execution remains UNKNOWN. No status promotion.
+
+Current counts unchanged: 6/14 historical native-verified; 4/14 PRELEAN-admissible (PS07–PS10); 4/14 not admissible (PS11–PS14). No `!=!` signal.
