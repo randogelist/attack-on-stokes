@@ -319,3 +319,12 @@ The two independently prepared PRELEAN components have been admitted as scoped n
 These are component checks, not admission or closure of parent PS11. Execution states have not yet been observed and remain UNKNOWN. The concrete finite generator set and Ax application are still outstanding.
 
 Updated submission count: two new immutable PS11 component requests. No evidence promotion.
+## PS11 concrete Ax field boundary
+
+Added `PS11_CONCRETE_FIELD_ASSEMBLY.md` to make the ambient-field distinction explicit. Ax is applied in the full meromorphic differential field Kρ but returns a lower bound for the transcendence degree of the finite generated intermediate field L=ℂ(xᵢ,yᵢ). The finite transcendence-basis lemma must then be applied with L itself as its ambient field and with the finite observations viewed as elements of L. Applying its algebraicity premise to Kρ would be invalid because Kρ need not be algebraic over L.
+
+The finite observation set inside L is indexed by Fin(n)×Bool. Its generated subfield is top by the definition of L; the remaining Lean work is to prove that equality with the pinned IntermediateField API and connect the labels back to Nat⊕Nat.
+
+Current source corrections to FiniteGeneratorBasis and PolynomialGermCompatibility were made after the two initial PS11 requests. Those immutable requests still check commit 241dcb72ae9e03ba30746b66d3ba07e11ad2fda4; they do not check the corrected source. Fresh admission must bind the new source commit after PS11 is PRELEAN ADMISSIBLE.
+
+PS11 remains PRELEAN IN PROGRESS, not admissible. Current parent counts unchanged: 6/14 historical native-verified; 4/14 PRELEAN-admissible (PS07–PS10); 4/14 not admissible (PS11–PS14). No closure signal.
