@@ -79,8 +79,10 @@ theorem lift_finite_independent_values_to_labels
     intro a ha
     rcases Finset.mem_image.mp ha with ⟨t, ht, rfl⟩
     exact (hchoose t).1
-  have hJcard : J.card = Fintype.card T := by
-    exact Finset.card_image_of_injective _ hchoose_inj
+  have hJcard : J.card = hTfinite.toFinset.card := by
+    calc
+      J.card = Fintype.card T := Finset.card_image_of_injective _ hchoose_inj
+      _ = hTfinite.toFinset.card := by simp
   let toJ : T → J.attach := fun t =>
     ⟨chooseLabel t, Finset.mem_image.mpr
       ⟨t, Finset.mem_toFinset.mpr t.2, rfl⟩⟩
@@ -186,12 +188,14 @@ theorem lift_exact_finite_independent_values_to_labels
       (fun z hz => by
         obtain ⟨t, ht, hzt⟩ := hTsub (hT'T hz)
         exact ⟨t, ht, hzt⟩) hT'AI
+  letI : Fintype T' := Fintype.ofFinite T'
+  have hcardT' : Fintype.card T' = n + 1 := by
+    simpa only [Cardinal.mk_fintype] using hT'card
   have hcardJ : J.card = n + 1 := by
     calc
       J.card = hT'finite.toFinset.card := hJcard
       _ = Fintype.card T' := by simp
-      _ = Cardinal.mk T' := (Cardinal.mk_fintype _).symm
-      _ = n + 1 := hT'card
+      _ = n + 1 := hcardT'
   exact ⟨J, hJA, hcardJ, hJAI⟩
 
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
