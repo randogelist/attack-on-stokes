@@ -209,3 +209,20 @@ No Lean execution or worker submission is claimed here.
 - NOT ESTABLISHED: unconditional OZDI.
 
 Remaining WX endpoints: 1
+
+## 9. CORRECTION: canonical RH/cofinal-QQRH source attachment
+
+The earlier sections treated cofinal QQRH as a separate user-authorized CX and described a local wedge predicate awaiting source reconciliation. Both points are superseded.
+
+The exact pinned RemoteQQRH source now provides the canonical predicate and theorem:
+
+    RHMaster.rh_iff_cofinalSlopeQQRH :
+      _root_.RiemannHypothesis ↔ RHMaster.CofinalSlopeQQRH.
+
+Source pin: randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS@ae2d1401c94fa8d4c3c2d178d8a2965df0010718. The packet's source manifest lists 110 modules, and its native receipt is in LeanCutout/CompilePackets/RemoteQQRH/verification.json. BKQRH_OZI/lakefile.toml now registers these modules as the opt-in RemoteQQRH library.
+
+SelectedAXInputs.lean uses AngularMaster.QQRH directly. The finite slope entries A39-A42 and A46 are theorem aliases to the packet's source results. A16 is derived from Mathlib. CofinalQQRH and the selected unbounded slope sequence are derived from classical RH. The only remaining standing CX in the selected input bundle is classical RH.
+
+The corrected parent source is Framework/AnalyticalArithmeticClosure.lean. It targets RH/cofinal-QQRH -> FunctionalAnnihilation, then applies the existing natural-index structural equivalence OZDI ↔ PFA. It does not depend on the speculative FDSP2 twisted-prime-row or AHVR moment coefficient route.
+
+The mathematical WX remains the relation-sensitive RH-to-PFA theorem. The equivalence RH ↔ cofinal QQRH does not prove PFA; it only identifies the analytical and scale interfaces.
