@@ -3046,3 +3046,39 @@ NativeMathlib433 source tree. These edits reduce the import closure and
 remove a fragile proof script. They are static repairs, not Lean-checked.
 
 Remaining WX endpoints: 6
+
+
+CI REPAIR — TARGETED IMPORTS AND FRESH FOUNDATION REQUEST
+--------------------------------------------------------
+
+The first-wave source was hardened:
+
+- GPFiniteGram now imports only Real.Basic, Complex.Basic, Log.Basic,
+  ordered Finset big operators, NormNum, Positivity and Ring.
+- PFunctional now imports only MvPolynomial Basic/Eval/PDeriv,
+  IteratedDeriv.Defs, RiemannZeta and ordered Finset big operators.
+- PFunctional_add_tangent now has an explicit mul_add rewrite and
+  Finset.sum_add_distrib proof.
+
+Every directly named import source path was read from the pinned
+NativeMathlib433 tree and confirmed present. This is static source-path
+validation, not elaboration.
+
+A fresh integration request was published:
+  request_id = secondgen-prelean-c0-foundation-e03
+  repository = randogelist/attack-on-stokes
+  source commit = 9e6fb7f5a3f7fa59fec51155bbbd3ca6adb91b2f
+  package = secondgen
+  target = SecondgenPreLean
+  worker = leaner-e-01
+
+The request JSON was read back and all five fields verified.
+It supersedes earlier C0 requests for testing the current source, without
+editing or deleting any historical request.
+
+Execution state:
+  SUBMITTED = confirmed.
+  QUEUED/RUNNING/FINISHED = UNKNOWN.
+No status polling or local Lean execution was performed.
+
+Remaining WX endpoints: 6
