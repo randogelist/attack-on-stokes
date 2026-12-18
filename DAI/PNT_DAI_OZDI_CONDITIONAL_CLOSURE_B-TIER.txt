@@ -786,3 +786,41 @@ No polling, restart, or duplicate retry was performed after publication.
 The next evidence must be a request-bound native scheduler receipt.
 
 Remaining WX endpoints: 3
+
+
+## 21. Parent-route correction — experimental child no longer active CI target
+
+The active parent build has been redirected to:
+  OZDI_ANALYTICAL_ARITHMETIC_CLOSURE
+
+The PNT-DAI moment/prime-row construction remains a separate
+experimental conditional subroute. Its previous source fixes and
+immutable request history are retained. No further retry is submitted
+for this child in the current parent CI batch.
+
+Reason:
+  The canonical parent already has the natural-index P-functional
+  receiver and the exact RH <-> cofinal-QQRH source identification.
+  Pulling the moment/prime-row adapters into the parent unnecessarily
+  reintroduces the known AHVRMomentInterchange and PrimeLift failures
+  and their transitive sorryAx audit issue.
+
+This does not close or delete the child's mathematical obligations.
+It only removes the child from the active parent build dependency set.
+
+Active parent request:
+  ozdi-analytical-arithmetic-e01-20261218
+  target:
+    +FDSN_OZDI_TRANSFER.PreLean.Framework.AdmissionCheck:leanArts
+  source:
+    a1e57e4ad00b496105624e1f869ab78cd31a2f1d
+  worker:
+    leaner-e-01
+
+Parent request state at the recorded one-shot lookup:
+  SUBMITTED; workflow run not observed; compiler result UNKNOWN.
+
+This child remains source-prepared and unverified. Its local WX count
+is not added to the parent count.
+
+Remaining WX endpoints: 3
