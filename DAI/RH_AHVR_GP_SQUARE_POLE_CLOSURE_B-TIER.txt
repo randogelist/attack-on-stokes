@@ -2820,3 +2820,73 @@ test family; RH plus the principal density subtraction suffices.
 AM128 remains a possible source of uniformity for growing families.
 
 Remaining WX endpoints: 1
+
+================================================================================
+24. EXACT PFA COEFFICIENT AS A DIFFERENCE OF SOLOBOLO GRAM TAILS
+================================================================================
+
+The SOLOBOLO carrier gives an exact all-natural coefficient identity,
+independent of AHVR prime-power reconstruction.
+
+Recall
+  H_S=L2((0,1),dx/(1-x)), S=M_x,
+  psi_k(x)=(-log x)^(k+1)/sqrt((2k+2)!).
+
+For real s>1 define the analytic weight family
+  psi_s(x)=(-log x)^((s-1)/2)/sqrt(Gamma(s)).
+Then
+  G_s(N):=<S^N psi_s,psi_s>_H_S
+         =integral_0^1 x^N(-log x)^(s-1)/(Gamma(s)(1-x))dx
+         =sum_(n>=N+1)n^(-s).
+The identity follows by expanding (1-x)^(-1) and evaluating the
+Gamma integral. At s=2k+3, psi_s=psi_k.
+
+Taking a finite difference gives
+  G_s(N)-G_s(N+1)=(N+1)^(-s).
+Differentiating m times in s,
+  (-log(N+1))^m/(N+1)^s
+    =(-1)^m partial_s^m [G_s(N)-G_s(N+1)].
+
+Therefore for every finite P-gradient
+  b_P(N)=sum_(k,m) a_(k,m)(P)
+       (-log(N+1))^m/(N+1)^(2k+3),
+we have the exact SOLOBOLO Gram-increment representation
+  b_P(N)=sum_(k,m) a_(k,m)(P)(-1)^m
+       partial_s^m [G_s(N)-G_s(N+1)]_(s=2k+3).
+
+This is the exact finite map from the PFA natural-index coefficients
+to derivatives of SOLOBOLO diagonal Gram tails. It uses every natural
+index, not only prime powers.
+
+Equivalently, if c_N(s)=G_s(N)-G_s(N+1), then the PFA functional
+for a single exponent channel is
+  H_s(z)=sum_(N>=0)c_N(s)/(1-z/(N+1)^2).
+The general H_P is the finite gradient combination of the
+s-derivatives of these H_s at s=2k+3.
+
+This closes the arithmetic PFA-to-SOLOBOLO coefficient map on paper.
+It does not prove that the resulting PFA resolvent has removable
+square poles. The latter is exactly the relation-sensitive admission.
+
+CORRECTION — AHVR PRIME RESPONSE IS NOT THE SOLOBOLO GRAM
+
+The RH-conditional noncompact AHVR test calculation in Section 22
+is valid for the AHVR prime-response statistic. Its Fourier transform
+against n^(-it) produces
+  Lambda(n)(log n)^(r+1)n^(-(sigma+A)),
+because the prime response contains the Mangoldt coefficient.
+
+A SOLOBOLO Gram entry is instead the unweighted tail
+  G_s(N)=sum_(n>=N+1)n^(-s).
+Partial fractions of rational Fourier kernels do not remove the
+Mangoldt factor. Therefore the cutoff theorem in Section 22 is an
+AHVR explicit-formula identity, not an equality between the
+SOLOBOLO Gram and the AHVR zero Gram.
+
+The exact Gram-increment identity above supplies the missing
+arithmetic coefficient map, but an additional explicit-formula
+intertwiner is still needed to connect those unweighted Gram
+increments to the AHVR zero-side statistic. No such identity is
+claimed here.
+
+Remaining WX endpoints: 1
