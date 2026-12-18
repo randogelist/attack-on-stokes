@@ -4,13 +4,12 @@ import FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence
 /-!
 # Conditional FDSN ↔ PFA ↔ OZDI theorem
 
-The natural left endpoint is rational algebraic independence of
-the selected FDSN germ family. The actual FDSN relative endpoint
-over coefficientField implies this rational shadow by restrictScalars.
+FDSP2's faithful germ realization supplies the arithmetic-to-germ
+step. The numerical specialization remains an explicit CX.
 
-The numerical specialization CX then identifies the rational germ
-shadow with OZDI. The previously checked receiver identifies OZDI
-with P-functional annihilation.
+The natural biconditional is for rational algebraic independence
+of the selected FDSN germ family. The actual FDSN relative endpoint
+over coefficientField implies this rational shadow by restrictScalars.
 
 A biconditional for the stronger relative endpoint requires the
 additional RelativeBaseChange condition.
@@ -40,7 +39,7 @@ theorem rationalFDSN_iff_PFA_under_CX
     RationalGermEndpoint K B f ↔ CX01OZDI.FunctionalAnnihilation :=
   (rationalGerm_iff_OZDI K B f x hCX).trans numericalOZDI_iff_PFA
 
-/-- The actual relative FDSN endpoint always implies its rational
+/-- The actual FDSN relative endpoint always implies its rational
 germ shadow by restriction of scalars. -/
 theorem fdsnEndpoint_implies_rationalGerm
     (hF : FDSNEndpoint K B f) :
@@ -48,7 +47,7 @@ theorem fdsnEndpoint_implies_rationalGerm
   AlgebraicIndependent.restrictScalars
     (FaithfulSMul.algebraMap_injective ℚ B) hF
 
-/-- The requested chain for the rational FDSN-OZDI specialization:
+/-- Main equivalence for the rational FDSN-OZDI specialization:
 under CONDITION, rational germ independence iff PFA iff OZDI. -/
 theorem conditional_FDSN_PFA_OZDI_equivalence
     (hCX : FDSN_OZDI_FAITHFUL_SPECIALIZATION K f x) :
