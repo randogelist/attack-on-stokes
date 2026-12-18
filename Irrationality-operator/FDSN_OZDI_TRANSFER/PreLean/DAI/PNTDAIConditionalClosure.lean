@@ -1,25 +1,20 @@
-import FDSN_OZDI_TRANSFER.PreLean.Framework.MomentPrimeRecovery
+import Mathlib.NumberTheory.LSeries.Injectivity
+import FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentAdapter
+import FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence
 import FDSN_OZDI_PRIME_LIFT.PrimeLift
 
 /-!
-# PNT-DAI conditional closure to numerical OZDI
+# PNT-DAI => OZDI: minimal conditional receiver
 
-This module formalizes only the downstream conditional composition.
+This module deliberately avoids importing AHVRMomentInterchange and
+MomentPrimeRecovery. Those experimental files currently contain
+unresolved elaboration failures and a transitive sorryAx warning.
 
-The upstream PNT-DAI theorem is represented by the explicit implication
-  CX_PNT -> RelationImpliesMomentAnnihilation D.
-
-No generalized PNT estimate, RH consequence, shifted AHVR theorem, or
-relation-sensitive admission is proved or assumed as a global axiom here.
-The supplied transfer theorem is an ordinary theorem argument.
-
-The canonical logarithmic von-Mangoldt moment reconstruction is derived
-from the existing pointwise term identity and finite Fubini theorem.
-The final numerical receiver is the existing
-ozdi_of_relation_moment_admission.
-
-The prime-row independence input remains explicit. It is not silently
-promoted to an unconditional theorem by this wrapper.
+The PNT-DAI hypothesis is relation-sensitive annihilation of the
+finite P-gradient moment combination. The exact moment reconstruction,
+Dirichlet-series summability, and prime-row independence remain
+separate explicit hypotheses. This is the intended conditional
+closure contract; it does not prove the analytical PNT-DAI input.
 -/
 
 noncomputable section
@@ -29,91 +24,129 @@ namespace FDSNOZDITransfer.PreLean.DAI
 open FDSNOZDITransfer.PreLean
 open FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
 open FDSNOZDIPrimeLift
+open CX01OZDI
 
-/-- The exact relation-sensitive output required from the PNT-DAI
-analytical transfer. This is deliberately separate from generic
-prime equidistribution. -/
+/-- Relation-sensitive output required from PNT-DAI. -/
 abbrev PNT_DAI_RELATION_MOMENT_ADMISSION
     (D : PrincipalAHVRMomentData) : Prop :=
   RelationImpliesMomentAnnihilation D
 
-/-- The conditional PNT-DAI bridge: the selected PNT CX package
-must imply relation-sensitive annihilation of every finite
-P-gradient moment combination on Re(s) > 1. -/
-def PNT_DAI_TRANSFER
-    (CX_PNT : Prop) (D : PrincipalAHVRMomentData) : Prop :=
-  CX_PNT → PNT_DAI_RELATION_MOMENT_ADMISSION D
+/-- PNT-DAI's conditional analytical output, kept distinct from
+ordinary prime equidistribution. -/
+def PNT_DAI (D : PrincipalAHVRMomentData) : Prop :=
+  PNT_DAI_RELATION_MOMENT_ADMISSION D
 
-/-- Generic conditional closure. All analytical strength is visible
-in hTransfer; all arithmetic receiver strength is visible in
-hRows; reconstruction is supplied separately. -/
-theorem ozdi_of_PNT_DAI_transfer
-    (CX_PNT : Prop)
+/-- A relation-annihilated P-gradient transform has zero Dirichlet
+coefficients, provided its exact reconstruction and summability are
+supplied. -/
+theorem dirichletCoeff_zero_of_PNT_DAI
     (D : PrincipalAHVRMomentData)
-    (hRows : PrimeRowsIndependent)
     (hReconstruction : PGradientMomentReconstruction D)
-    (hTransfer : PNT_DAI_TRANSFER CX_PNT D)
-    (hCX : CX_PNT) :
-    _root_.OZDI.Statement :=
-  ozdi_of_relation_moment_admission
-    hRows D hReconstruction (hTransfer hCX)
+    (hSummable : ∀ P : Poly,
+      LSeriesSummable (pGradientDirichletCoeff P) (2 : ℂ))
+    (hPNT_DAI : PNT_DAI D)
+    (P : Poly) (hP : Relation P)
+    {n : ℕ} (hn : n ≠ 0) :
+    pGradientDirichletCoeff P n = 0 := by
+  have hAbscissa :
+      LSeries.abscissaOfAbsConv (pGradientDirichletCoeff P) < ⊤ := by
+    have hs := hSummable P
+    exact hs.abscissaOfAbsConv_le.trans_lt (EReal.coe_lt_top 2)
+  have hZeroAbscissa :
+      LSeries.abscissaOfAbsConv (fun _ : ℕ => (0 : ℂ)) < ⊤ := by
+    have hle :
+        LSeries.abscissaOfAbsConv (fun _ : ℕ => (0 : ℂ)) ≤ 1 :=
+      LSeries.abscissaOfAbsConv_le_of_le_const
+        ⟨0, by intro j hj; simp⟩
+    exact hle.trans_lt (EReal.coe_lt_top 1)
+  have hEvent :
+      (fun x : ℝ => LSeries (pGradientDirichletCoeff P) (x : ℂ)) =ᶠ[atTop]
+      (fun x : ℝ => LSeries (fun _ : ℕ => (0 : ℂ)) (x : ℂ)) := by
+    filter_upwards [eventually_ge_atTop (2 : ℝ)] with x hx
+    have hx' : 1 < (x : ℂ).re := by
+      exact_mod_cast (lt_of_lt_of_le (by norm_num : (1 : ℝ) < 2) hx)
+    have hzero : pGradientVonMangoldtTransform P (x : ℂ) = 0 := by
+      rw [← hReconstruction P (x : ℂ) hx']
+      exact hPNT_DAI P hP (x : ℂ) hx'
+    simpa [pGradientVonMangoldtTransform] using hzero
+  exact LSeries.eq_of_LSeries_eventually_eq
+    hAbscissa hZeroAbscissa hEvent hn
 
-/-- Canonical principal moment reconstruction is derived from the
-exact single-row identity, predecessor-index identity, and finite
-Fubini. No RH or AHVR zero-counting assumption is used here. -/
-theorem canonicalPrincipalMomentReconstruction :
-    PGradientMomentReconstruction canonicalPrincipalMomentData := by
-  apply pGradientMomentReconstruction_of_finite_interchange
-    canonicalPrincipalMomentData
-  · exact pointwiseIdentity_of_rowIdentities
-      singleRowTermIdentity_derived
-      predecessorCoefficientIdentity_derived
-  · exact finiteMomentFubini_of_summability
-      principalMomentSummability_derived
+/-- Von-Mangoldt is nonzero at every prime, so Dirichlet coefficient
+vanishing gives vanishing of the P-functional predecessor coefficient. -/
+theorem coefficient_zero_at_prime_of_PNT_DAI
+    (D : PrincipalAHVRMomentData)
+    (hReconstruction : PGradientMomentReconstruction D)
+    (hSummable : ∀ P : Poly,
+      LSeriesSummable (pGradientDirichletCoeff P) (2 : ℂ))
+    (hPNT_DAI : PNT_DAI D)
+    (P : Poly) (hP : Relation P) (p : Nat.Primes) :
+    coefficient P (p.val - 1) = 0 := by
+  have hDirichlet :=
+    dirichletCoeff_zero_of_PNT_DAI
+      D hReconstruction hSummable hPNT_DAI P hP p.property.ne_zero
+  have hLambda :
+      (ArithmeticFunction.vonMangoldt p.val : ℂ) ≠ 0 := by
+    rw [ArithmeticFunction.vonMangoldt_apply_prime p.property]
+    exact_mod_cast
+      (ne_of_gt (Real.log_pos (by exact_mod_cast p.property.one_lt)))
+  have hmul :
+      (ArithmeticFunction.vonMangoldt p.val : ℂ) *
+        coefficient P (p.val - 1) = 0 := by
+    simpa [pGradientDirichletCoeff] using hDirichlet
+  exact (mul_eq_zero.mp hmul).resolve_left hLambda
 
-/-- Canonical conditional closure from PNT-DAI to OZDI.
+/-- Conditional PNT-DAI closure. The minimal-relation bridge supplies
+a relation with a nonzero evaluated gradient; prime-row independence
+then finds a prime contradicting the coefficient vanishing. -/
+theorem ozdi_of_PNT_DAI
+    (D : PrincipalAHVRMomentData)
+    (hReconstruction : PGradientMomentReconstruction D)
+    (hSummable : ∀ P : Poly,
+      LSeriesSummable (pGradientDirichletCoeff P) (2 : ℂ))
+    (hRows : PrimeRowsIndependent)
+    (hPNT_DAI : PNT_DAI D) :
+    _root_.OZDI.Statement := by
+  by_contra hOZDI
+  obtain ⟨P, hminimal, hRelation, hGradient⟩ :=
+    minimalRelationBridge_derived hOZDI
+  obtain ⟨i, hi⟩ := hGradient
+  obtain ⟨p, hrow⟩ :=
+    exists_prime_nonzero_gradient_row hRows P ⟨i, hi⟩
+  have hcoeff :=
+    coefficient_zero_at_prime_of_PNT_DAI
+      D hReconstruction hSummable hPNT_DAI P hRelation p
+  have hrowCoeff := coefficient_at_prime_predecessor P p
+  exact hrow (hrowCoeff.symm.trans hcoeff)
 
-Assumptions are intentionally explicit:
-* hCX: the selected generalized PNT input package;
-* hTransfer: the PNT-DAI relation-sensitive moment-admission theorem;
-* hRows: the finite prime-row independence receiver.
-
-The coefficient reconstruction is derived internally. -/
-theorem ozdi_of_CX_PNT_DAI
-    (CX_PNT : Prop)
-    (hCX : CX_PNT)
-    (hTransfer :
-      PNT_DAI_TRANSFER CX_PNT canonicalPrincipalMomentData)
-    (hRows : PrimeRowsIndependent) :
-    _root_.OZDI.Statement :=
-  ozdi_of_PNT_DAI_transfer
-    CX_PNT canonicalPrincipalMomentData hRows
-    canonicalPrincipalMomentReconstruction hTransfer hCX
-
-/-- Named conditional endpoint, useful as the public theorem contract. -/
+/-- Public conditional endpoint: PNT-DAI plus exact arithmetic
+reconstruction, coefficient summability and prime-row independence
+imply numerical odd-zeta algebraic independence. -/
 def PNT_DAI_OZDI_CONDITIONAL_CLOSURE : Prop :=
-  ∀ (CX_PNT : Prop),
-    CX_PNT →
-    PNT_DAI_TRANSFER CX_PNT canonicalPrincipalMomentData →
+  ∀ (D : PrincipalAHVRMomentData),
+    PGradientMomentReconstruction D →
+    (∀ P : Poly, LSeriesSummable (pGradientDirichletCoeff P) (2 : ℂ)) →
     PrimeRowsIndependent →
+    PNT_DAI D →
     _root_.OZDI.Statement
 
 theorem pnt_dai_ozdi_conditional_closure :
     PNT_DAI_OZDI_CONDITIONAL_CLOSURE := by
-  intro CX_PNT hCX hTransfer hRows
-  exact ozdi_of_CX_PNT_DAI CX_PNT hCX hTransfer hRows
+  intro D hReconstruction hSummable hRows hPNT_DAI
+  exact ozdi_of_PNT_DAI
+    D hReconstruction hSummable hRows hPNT_DAI
 
+#check PNT_DAI
 #check PNT_DAI_RELATION_MOMENT_ADMISSION
-#check PNT_DAI_TRANSFER
-#check ozdi_of_PNT_DAI_transfer
-#check canonicalPrincipalMomentReconstruction
-#check ozdi_of_CX_PNT_DAI
+#check dirichletCoeff_zero_of_PNT_DAI
+#check coefficient_zero_at_prime_of_PNT_DAI
+#check ozdi_of_PNT_DAI
 #check PNT_DAI_OZDI_CONDITIONAL_CLOSURE
 #check pnt_dai_ozdi_conditional_closure
 
-#print axioms canonicalPrincipalMomentReconstruction
-#print axioms ozdi_of_PNT_DAI_transfer
-#print axioms ozdi_of_CX_PNT_DAI
+#print axioms dirichletCoeff_zero_of_PNT_DAI
+#print axioms coefficient_zero_at_prime_of_PNT_DAI
+#print axioms ozdi_of_PNT_DAI
 #print axioms pnt_dai_ozdi_conditional_closure
 
 end FDSNOZDITransfer.PreLean.DAI
