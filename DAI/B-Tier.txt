@@ -15862,3 +15862,274 @@ No new Lean verification, worker submission, or evidence promotion.
 No claim of a newly proved classical irrationality theorem.
 Remaining WX endpoints: 8
 
+
+
+================================================================================
+130. FULL PRIME-VALUATION TENSOR DECOMPOSITION — COMPLETING THE GP CARRIER BEYOND FIRST CHAOS
+================================================================================
+
+This section extends Section 129's single-prime Riesz rows to the
+full independent prime-valuation product space. It identifies the
+exact finite P-native feature Gram and separates first-chaos
+prime energy from higher prime-interaction modes.
+
+130.1 PRODUCT-PROBABILITY IDENTIFICATION
+
+Let:
+  Z=ζ(3),
+  ν({n})=1/(Z n^3), n>=1,
+  v_p(n)=the p-adic valuation of n,
+  q_p=p^(-3).
+
+For every finite set of distinct primes p_1,...,p_r and integers
+j_i>=0:
+  ν(v_(p_i)=j_i for all i)
+    =product_i (1-q_(p_i))q_(p_i)^(j_i)
+after marginalizing all other prime valuations.
+
+Equivalently, the random variables (v_p)_p under ν are mutually
+independent geometric variables:
+  Pr(v_p=j)=(1-q_p)q_p^j.
+
+Because:
+  sum_p Pr(v_p>=1)=sum_p p^(-3)<infinity,
+only finitely many valuations are nonzero almost surely. The
+valuation map identifies the GP probability space with the
+corresponding countable product probability space, up to its
+full-measure finite-support subset.
+
+Finite cylinder functions (functions of finitely many v_p) are
+dense in L²(ν).
+
+130.2 LOCAL ORTHONORMAL BASES
+
+For each prime p, let H_p be L² of the geometric law:
+  pi_p(j)=(1-q_p)q_p^j, j>=0.
+
+Choose a complete orthonormal basis:
+  e_(p,0),e_(p,1),e_(p,2),...
+with:
+  e_(p,0)=1,
+  e_(p,1)=(H_(v_p)-ell_p)/sqrt(lambda_p),
+where:
+  ell_p=-log(1-q_p),
+  lambda_p=Li_2(q_p)>0.
+
+The first nonconstant basis vector is exactly the normalized
+centered harmonic valuation row from Section 129.
+
+For every finite set S of primes and every choice r_p>=1,
+define the tensor cylinder:
+  E_(S,r)(n)=product_(p in S)e_(p,r_p)(v_p(n)).
+
+Together with the constant 1, these tensors form an orthonormal
+basis of L²(ν). This follows from independence, completeness of
+each local basis, and density of finite cylinder functions.
+
+Therefore every f in L²(ν) has the unique expansion:
+  f=sum_(S finite,r) c_(S,r)(f) E_(S,r),
+with Parseval identity:
+  ||f||²_(L²(ν))=sum_(S finite,r)|c_(S,r)(f)|².
+
+130.3 FIRST CHAOS IS ONLY THE SINGLE-PRIME PART
+
+The centered prime rows:
+  u_p=H_(v_p)-ell_p
+satisfy:
+  e_(p,1)=u_p/sqrt(lambda_p).
+
+The first-chaos projection is:
+  Pi_1 f=sum_p <e_(p,1),f> e_(p,1).
+
+Its energy is:
+  ||Pi_1 f||²=sum_p |<u_p,f>|²/lambda_p.
+
+This is not generally the full centered norm. Higher local modes
+e_(p,r), r>=2, and mixed-prime tensors with |S|>=2 contribute
+additional nonnegative terms.
+
+The exact full centered energy is:
+  ||f-Eν(f)||²
+    =sum_(S finite,r, not all constant)|c_(S,r)(f)|².
+
+This corrects any possible interpretation of the single-prime
+Gram from Section 129 as a complete basis of the whole GP carrier.
+It is the exact first-chaos Gram, not the full product-space
+decomposition.
+
+130.4 EXACT P-NATIVE FEATURE GRAM
+
+For i=(k,m) define:
+  phi_i(n)=n^(-2k)(-log n)^m.
+
+These features lie in L²(ν), since:
+  ||phi_i||²
+    =1/Z sum_(n>=1)(log n)^(2m)n^(-(3+4k))<infinity.
+
+For i=(k,m), j=(k',m'):
+  C_(i,j)=<phi_i,phi_j>_(L²(ν))
+    =ζ^(m+m')(3+2k+2k')/ζ(3).
+
+This is the exact GP mixed-derivative Gram matrix.
+
+For a finite coefficient vector a=(a_i), put:
+  f_a=sum_i a_i phi_i.
+
+Then:
+  ||f_a||²=a* C a.
+
+The matrix C is positive definite for every finite distinct
+coordinate set I. Indeed, if f_a=0 in L²(ν), then f_a(n)=0
+for every n because every atom has positive measure. Choose the
+least k_0 with an active coefficient and the greatest m_0 in
+that block. As n tends to infinity:
+  n^(2k_0) f_a(n)/(-log n)^(m_0)
+    -> (-1)^(m_0)a_(k_0,m_0)!=0,
+a contradiction. Hence the features are linearly independent
+and C is positive definite.
+
+130.5 MEAN AND HOMOGENEOUS RELATIONS
+
+The feature means are:
+  Eν(phi_(k,m))=ζ^(m)(2k+3)/ζ(3)=Z_(k,m)/Z.
+
+Thus:
+  Eν(f_a)=sum_i a_i Z_i/Z.
+
+If P is homogeneous of total degree d and:
+  P(Z_I)=0,
+then Euler's identity gives:
+  sum_i a_i Z_i=dP(Z_I)=0.
+
+Therefore:
+  Eν(f_a)=0,
+and:
+  ||f_a||²=||f_a-Eν(f_a)||²
+          =sum_(S finite,r)|c_(S,r)(f_a)|².
+
+For a minimal nonzero homogeneous relation, a!=0 and the
+feature Gram is positive definite, so:
+  ||f_a||²=a*Ca>0.
+
+This yields a complete positive tensor-energy decomposition of
+the homogeneous relation's evaluated gradient on the GP carrier.
+
+For a nonhomogeneous P, the relation P(Z)=0 does not imply
+sum_i a_i Z_i=0. Its centered energy is:
+  ||f_a-Eν(f_a)||²
+    =a*Ca-|sum_i a_i Z_i/Z|².
+This is nonnegative, but may be zero if f_a is constant. The
+homogeneous simplification must not be applied to arbitrary P.
+
+130.6 CONNECTION TO THE EULER PRIME ENERGY
+
+Section 129 gives:
+  J^T a=-Z T f_a,
+where:
+  (T f)_p=<h_p,f>,
+  h_p=H_(v_p).
+
+Since:
+  h_p=ell_p+u_p,
+we have:
+  (T f_a)_p
+    =ell_p Eν(f_a)+<u_p,f_a>.
+
+For homogeneous relation P(Z)=0:
+  Eν(f_a)=0,
+so:
+  (T f_a)_p=<u_p,f_a>.
+
+Consequently:
+  E_all(a)
+    =Z² sum_p |<u_p,f_a>|²
+    =Z² sum_p lambda_p |c_({p},1)(f_a)|².
+
+This is exactly the weighted first-chaos energy of f_a. It is
+bounded above by:
+  Z² sup_p(lambda_p) ||f_a||²,
+and is strictly positive for nonzero a by the arbitrary-prime
+separation theorem of Section 129.6.
+
+However, it is only the first-chaos contribution. The full
+feature norm also contains:
+  - higher single-prime modes r>=2;
+  - mixed-prime interaction modes |S|>=2.
+
+The full Parseval energy is:
+  ||f_a||²
+    =sum_(S,r)|c_(S,r)(f_a)|²,
+and for a homogeneous relation its constant coefficient is zero.
+
+130.7 MULTI-PRIME DILATION DONORS
+
+Every finite cylinder basis vector E_(S,r) is a function of
+finitely many valuations. Since each local geometric space has
+countable support, its basis functions can be approximated in
+L² by finite linear combinations of indicators:
+  1_(p^j|n).
+
+Products of such indicators are exactly:
+  1_(d|n)
+for integers d with prime factors in S.
+
+Thus finite products of prime-power dilation measures from GP
+generate a dense family of cylinder readouts on the original
+atomic carrier.
+
+This supplies a systematic multi-prime extension of the signed
+single-prime dilation density in Section 129. It gives a complete
+arithmetic test-function family, not just first-chaos rows.
+
+A future KING identification should therefore compare either:
+  (A) the exact first-chaos Gram
+      delta_(p,q)lambda_p+ell_p ell_q;
+or:
+  (B) the full tensor-cylinder Gram, including all finite
+      prime subsets and local mode indices.
+A first-chaos match alone does not identify the full GP carrier.
+
+130.8 WHAT THIS DOES AND DOES NOT CLOSE
+
+Derived:
+  - full independent geometric prime-valuation product model;
+  - complete tensor-cylinder orthonormal basis of L²(ν);
+  - exact first-chaos projection and its limitation;
+  - exact finite P-native feature Gram C;
+  - positive definiteness of C for arbitrary finite sparse support;
+  - homogeneous-relation mean-zero identity;
+  - exact interpretation of Euler prime energy as first-chaos energy;
+  - dense multi-prime dilation test family.
+
+Not derived:
+  - vanishing of the first-chaos or full tensor energy from P(Z)=0;
+  - equality of the GP tensor Gram with a pre-existing KING packet;
+  - an intertwiner from this atomic GP carrier to the existing
+    SOLOBOLO/HVR/AHVR carrier;
+  - the relation-sensitive PNT-DAI/PFA admission.
+
+The positive tensor decomposition sharpens the representation
+of the obstruction. It does not itself supply the missing
+arithmetic cancellation.
+
+130.9 TEN-OBLIGATION SUBSPINE — FULL GP PRIME TENSOR
+
+130.9.01 Identify the GP atomic measure with the independent
+         geometric prime-valuation product law.
+130.9.02 Prove finite cylinder functions are dense.
+130.9.03 Construct local orthonormal bases beginning with 1 and
+         the centered harmonic valuation.
+130.9.04 Form the finite tensor-cylinder basis and prove orthogonality.
+130.9.05 Prove completeness by density of finite cylinders.
+130.9.06 Compute the exact first-chaos projection and Parseval remainder.
+130.9.07 Compute the finite feature Gram C from zeta derivatives.
+130.9.08 Prove strict positive definiteness for arbitrary finite support.
+130.9.09 Specialize Euler's homogeneous identity and identify the
+         first-chaos part of the Euler prime energy.
+130.9.10 State the independent relation-sensitive zero-energy
+         provider and keep it open.
+
+No new Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+No OZDI or additional odd-zeta irrationality theorem is claimed.
+Remaining WX endpoints: 8
