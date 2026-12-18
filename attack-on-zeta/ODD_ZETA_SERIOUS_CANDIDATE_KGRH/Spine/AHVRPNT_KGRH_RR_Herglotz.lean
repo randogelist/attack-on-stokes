@@ -86,7 +86,8 @@ theorem KGRRAllScaleRRHerglotz.rrSubexponential
   have hscaled : rho ^ n * ‖I.rrCoeff n‖ ≤ H.mass := by
     simpa [norm_mul, Complex.norm_real, abs_of_pos hrho] using hnorm
   have hpow : 0 < rho ^ n := pow_pos hrho _
-  have hdiv := (le_div_iff₀ hpow).2 hscaled
+  have hdiv : ‖I.rrCoeff n‖ ≤ H.mass / rho ^ n :=
+    (le_div_iff₀ hpow).2 (by simpa [mul_comm] using hscaled)
   have hrpow : rho ^ n = (b ^ n)⁻¹ := by
     simp [rho, inv_pow]
   rw [hrpow] at hdiv
