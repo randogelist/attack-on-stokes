@@ -72,12 +72,12 @@ theorem rationalGerm_iff_numerical
     (hReflect : PolynomialRelationReflection K f x) :
     RationalGermEndpoint K f ↔ NumericalEndpoint x := by
   rcases hReflect with ⟨hDown, hUp⟩
-  rw [RationalGermEndpoint, NumericalEndpoint, algebraicIndependent_iff]
+  change AlgebraicIndependent ℚ f ↔ AlgebraicIndependent ℚ x
   constructor
-  · intro h P hP
-    exact h P (hUp P hP)
-  · intro h P hP
-    exact h P (hDown P hP)
+  · intro hGerm P hPoint
+    exact hGerm.eq_zero_of_aeval_eq_zero P (hUp P hPoint)
+  · intro hPoint P hGerm
+    exact hPoint.eq_zero_of_aeval_eq_zero P (hDown P hGerm)
 
 /-- Once FDSP2 has supplied germ algebraic independence, the
 no-exceptional-specialization condition is equivalent to numerical
@@ -85,13 +85,20 @@ algebraic independence itself. -/
 theorem noExceptionalSpecialization_iff_numerical
     (hGerm : RationalGermEndpoint K f) :
     NoExceptionalSpecialization K f x ↔ NumericalEndpoint x := by
-  rw [NoExceptionalSpecialization, NumericalEndpoint, algebraicIndependent_iff]
+  change (∀ P : MvPolynomial ι ℚ,
+      MvPolynomial.aeval x P = 0 → MvPolynomial.aeval f P = 0) ↔
+    AlgebraicIndependent ℚ x
   constructor
-  · intro h P hP
-    exact hGerm P (h P hP)
-  · intro h P hP
-    have hPzero := h P hP
-    simpa [hPzero]
+  · intro hNo
+    change AlgebraicIndependent ℚ f at hGerm
+    change AlgebraicIndependent ℚ x
+    rw [algebraicIndependent_iff]
+    intro P hPoint
+    exact hGerm.eq_zero_of_aeval_eq_zero P (hNo P hPoint)
+  · intro hPoint P hPointRel
+    have hPzero : P = 0 :=
+      hPoint.eq_zero_of_aeval_eq_zero P hPointRel
+    simp [hPzero]
 
 /-- Numerical family indexing transports algebraic independence
 to the canonical OZDI jet family. -/
@@ -99,21 +106,24 @@ theorem numericalEndpoint_iff_OZDI
     (hID : NumericalFamilyIdentification x) :
     NumericalEndpoint x ↔ OZDI.Statement := by
   obtain ⟨e, he⟩ := hID
+  change AlgebraicIndependent ℚ x ↔ AlgebraicIndependent ℚ OZDI.jet
   constructor
   · intro hx
     have hx' : AlgebraicIndependent ℚ (fun j : ℕ × ℕ => x (e.symm j)) :=
       hx.comp e.symm e.symm.injective
     have hEq : (fun j : ℕ × ℕ => x (e.symm j)) = OZDI.jet := by
       funext j
-      rw [he, e.apply_symm_apply]
-    exact hEq ▸ hx'
+      exact he (e.symm j)
+    rw [hEq] at hx'
+    exact hx'
   · intro hO
     have hO' : AlgebraicIndependent ℚ (fun i : ι => OZDI.jet (e i)) :=
       hO.comp e e.injective
     have hEq : x = fun i : ι => OZDI.jet (e i) := by
       funext i
       exact he i
-    exact hEq ▸ hO'
+    rw [← hEq] at hO'
+    exact hO'
 
 /-- The rational FDSN germ shadow is conditionally equivalent to
 numerical OZDI. -/
