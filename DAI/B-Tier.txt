@@ -16378,3 +16378,200 @@ promotion is claimed.
 No OZDI conclusion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+132. P-ADMISSION CROSSWALK — CONSTRUCTIVE GP RIESZ DATA VERSUS RELATION-SENSITIVE ADMISSION
+================================================================================
+
+This section answers whether the GP prime-valuation / tensor Gram
+construction uses P-admission. It distinguishes the native
+P-functional representation endpoint from the stronger
+relation-sensitive admission needed for OZDI.
+
+132.1 CANONICAL P-ADMISSION OBJECT
+
+For finite support I, let:
+  Z_i=zeta^(m)(2k+3),
+  a_i(P)=partial_i P(Z),
+  PFunctional(I,P,h)=sum_(i in I)a_i(P)h_i.
+
+The polynomial path identity is:
+  PFunctional(I,P,h)
+    =d/dε P(Z+εh)|_(ε=0).
+
+This is the native directional derivative of polynomial evaluation.
+The P-functional is a linear functional of the tangent h.
+
+The existing Secondgen endpoint is:
+  secondgen/P_NATIVE_IDENTIFIED_B-TIER.txt, Endpoint 05;
+  source structure:
+  secondgen/PreLean/Spine/Admission/PAdmissionNode.lean.
+
+132.2 CONSTRUCTIVE RIESZ DATA FROM THE GP FEATURE GRAM
+
+The normalized GP feature Gram on I is:
+  C_I(i,j)
+    =ζ^(m_i+m_j)(3+2k_i+2k_j)/ζ(3).
+
+For every finite set of distinct coordinates, Section 130 proves
+C_I is real symmetric positive definite. Therefore C_I is invertible.
+
+For the real untwisted zeta branch define:
+  a_P=(a_i(P))_i,
+  u_P=C_I^(-1)a_P.
+
+Then:
+  C_I u_P=a_P.
+
+For every tangent h in the native real coordinate space:
+  u_P^T C_I h
+    =a_P^T h
+    =PFunctional(I,P,h).
+
+This is the constructive inverse-Gram Riesz representation.
+For complex tangent inputs, extend this real identity complex-bilinearly,
+matching the native PFunctional convention. Do not silently replace
+the bilinear pairing by a Hermitian pairing with conjugated gradient.
+
+Thus the GP feature Gram supplies the concrete positivity and
+Riesz coefficient data required by the finite P-native admission
+interface.
+
+132.3 WHAT THIS DOES TO THE EXISTING PAdmissionNode
+
+The existing PAdmissionNode is witness-carrying:
+  - positivity data;
+  - Riesz coefficients;
+  - Gram representation equality
+are supplied as fields.
+
+Its accessor theorem returns those supplied fields. It does not
+itself construct the inverse-Gram vector.
+
+Sections 129–131 now give an on-paper construction for the
+untwisted finite zeta branch:
+  finite GP feature support
+    -> exact C_I
+    -> strict positive definiteness
+    -> invert C_I
+    -> construct u_P=C_I^(-1)a_P
+    -> prove u_P^T C_I h=PFunctional(I,P,h).
+
+This is precisely the missing constructive direction for the
+finite Gram/Riesz portion of Secondgen Endpoint 05.
+
+It does not yet close Endpoint 05 as a source/Lean endpoint:
+the exact finite support, matrix, real/complex conventions, and
+existing PAdmissionNode fields must be reconciled in Lean.
+
+132.4 DISTINGUISH THE TWO MEANINGS OF P-ADMISSION
+
+There are two logically different admissions in this program.
+
+(A) NATIVE P-ADMISSION:
+  identify PFunctional as the derivative of polynomial evaluation
+  and construct its finite positive-Gram/Riesz representation.
+
+Sections 129–131 provide the on-paper GP construction for this
+part. The existing Secondgen register still classifies Endpoint 05
+as WX pending source-level construction and Lean integration.
+
+(B) RELATION-SENSITIVE ARITHMETIC P-ADMISSION:
+  starting from a hypothetical numerical relation P(Z)=0, prove
+  that PFunctional(I,P,h) vanishes on a sufficiently rich
+  arithmetic/spectral family of directions h.
+
+Examples of sufficient receiver statements include:
+  P(Z)=0 -> M_P(s)=0 on Re(s)>1;
+  P(Z)=0 -> all required PFA square-pole residues vanish;
+  P(Z)=0 -> the required AHVR/FDSP2 prime-boundary response vanishes.
+
+This second statement is the genuinely open OZDI-strength bridge.
+It is not supplied by the Riesz representation. A Riesz vector
+represents the functional; it does not make that functional zero.
+
+132.5 COMPOSITION WITH THE PRIME-VALUATION TENSOR DECOMPOSITION
+
+For a_P=grad P(Z), define:
+  f_a=sum_(i in I)a_i phi_i.
+
+The GP feature Gram gives:
+  ||f_a||²=a_P^T C_I a_P
+for the real branch.
+
+The prime-valuation tensor decomposition gives:
+  f_a = Eν(f_a)1 + Pi_1 f_a + Pi_(>=2)f_a.
+
+For homogeneous P with P(Z)=0:
+  Eν(f_a)=0
+by Euler's identity, and:
+  ||f_a||²
+    =||Pi_1 f_a||²+||Pi_(>=2)f_a||².
+
+The Euler prime response reads only the first-chaos coefficients
+with the lambda_p weights. The full P-functional Riesz vector
+contains the entire finite feature-space information.
+
+Consequently, a future arithmetic admission can be formulated
+either as:
+  - annihilation of PFunctional on a dense GP dilation family; or
+  - vanishing of the corresponding Riesz vector/readout on a
+    separating family of prime and multi-prime test functions.
+
+If the test family is dense in the finite feature span, either
+form forces a_P=0. The exact density/readout map must be retained;
+first-chaos orthogonality alone does not automatically control
+the higher-chaos remainder.
+
+132.6 UPDATED DEPENDENCY SPINE
+
+  P_CANONICAL_RELATION_INTERFACE
+    -> GP_NATIVE_MEASURE / MIXED MOMENTS
+    -> exact finite feature Gram C_I
+    -> constructive inverse-Gram Riesz vector u_P
+    -> NATIVE P-ADMISSION
+    -> PFA / Mangoldt / AHVR receivers
+    -> RELATION-SENSITIVE ARITHMETIC P-ADMISSION
+    -> OZDI.
+
+The first four arrows have on-paper derivations in Sections 129–132.
+The native P-admission source integration remains WX.
+The final relation-sensitive admission remains a separate open WX.
+
+132.7 TEN-OBLIGATION SUBSPINE — P-ADMISSION CONSTRUCTION
+
+132.7.01 Fix the canonical finite support I and zeta-jet coordinates.
+132.7.02 Define the native evaluated gradient a_P.
+132.7.03 Identify PFunctional with the polynomial directional derivative.
+132.7.04 Construct the exact normalized GP feature Gram C_I.
+132.7.05 Prove strict positive definiteness for arbitrary finite sparse I.
+132.7.06 Construct u_P=C_I^(-1)a_P.
+132.7.07 Prove C_Iu_P=a_P.
+132.7.08 Prove the real bilinear Gram representation and its
+         complex-bilinear extension.
+132.7.09 Instantiate the existing PAdmissionNode from constructed
+         data rather than supplied witness fields.
+132.7.10 Separately formulate and prove the relation-sensitive
+         arithmetic annihilation required by the OZDI receiver.
+
+132.8 STATUS
+
+Derived on paper:
+  - exact identification of the GP carrier with P-native mixed moments;
+  - strict positive finite feature Gram;
+  - constructive inverse-Gram Riesz vector;
+  - exact native P-functional Gram representation;
+  - separation of native P-admission from relation-sensitive
+    arithmetic admission.
+
+Still open:
+  - source-faithful Lean construction of PAdmissionNode and Endpoint 05;
+  - exact adapter between the DAI finite support and Secondgen types;
+  - relation-sensitive P-functional annihilation from P(Z)=0;
+  - composition with PNT-DAI / PFA / AHVR and OZDI.
+
+No P-admission source endpoint is promoted to BX or Lean-verified here.
+No relation-sensitive admission or OZDI conclusion is claimed.
+
+Remaining WX endpoints: 8
