@@ -4422,3 +4422,172 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+41. SCALAR-CHARACTER NONVANISHING — EXACT STRENGTH AND KNOWN PARTIAL RECEIVERS
+================================================================================
+
+This section calibrates the central remaining specialization condition.
+
+For finite I and:
+  alpha_(k,m)(n)=(-log n)^m/n^(2k+3),
+let:
+  Phi_I : Q[X_(k,m):(k,m) in I] -> ell^1(N)
+be the Dirichlet-convolution algebra homomorphism, and:
+  L_0(a)=sum_(n>=1)a(n).
+
+The numerical coordinate evaluation is:
+  ev_Z(P)=P((zeta^(m)(2k+3))_(k,m in I))
+        =L_0(Phi_I(P)).
+
+Section 38 establishes injectivity of Phi_I over C, hence:
+  P!=0 -> Phi_I(P)!=0.
+
+The remaining scalar condition is:
+  Phi_I(P)!=0 -> L_0(Phi_I(P))!=0
+for every nonzero rational polynomial P.
+
+41.1 THIS CONDITION ALREADY CONTAINS TRANSCENDENCE OF zeta(3)
+
+Take I={(0,0)}. Then:
+  Z_(0,0)=zeta(3),
+and Phi_I maps Q[X] injectively into the convolution algebra.
+
+The scalar nonvanishing assertion becomes:
+  P(zeta(3))!=0 for every nonzero P in Q[X].
+
+This is exactly transcendence of zeta(3), which is not known.
+Apéry's theorem proves irrationality of zeta(3), not transcendence.
+
+Therefore the unrestricted P_SCALAR_CHARACTER_NONVANISHING endpoint
+is at least as difficult as the transcendence of zeta(3), and in
+its full finite-coordinate form is the universal algebraic
+independence target.
+
+This is a calibration of theorem strength, not a proof obstruction
+specific to the current representation.
+
+41.2 KNOWN RESTRICTED RECEIVER: CONSTANTS AND AFFINE zeta(3)
+
+For I={(0,0)} and a polynomial of degree at most one:
+  P(X)=aX+b, a,b in Q.
+
+If a=0 and b!=0, then P(zeta(3))=b!=0.
+If a!=0 and P(zeta(3))=0, then zeta(3)=-b/a is rational,
+contradicting Apéry's theorem.
+
+Thus:
+  P!=0, deg(P)<=1 -> P(zeta(3))!=0.
+
+This proves only the affine one-coordinate receiver. It does not
+prove transcendence of zeta(3), nor any nonlinear polynomial
+nonvanishing.
+
+41.3 RESTRICTED-TARGET STATUS MATRIX
+
+  Target:
+    nonzero affine P in zeta(3)
+  Status:
+    established by Apéry irrationality.
+
+  Target:
+    arbitrary nonzero P in Q[X] evaluated at zeta(3)
+  Status:
+    open; equivalent to transcendence of zeta(3).
+
+  Target:
+    affine P in zeta(5)
+  Status:
+    irrationality of zeta(5) itself is not known.
+
+  Target:
+    affine P in zeta(2k+1), k>=2
+  Status:
+    generally open; no universal irrationality theorem is available.
+
+  Target:
+    polynomial relations among multiple odd zeta values
+  Status:
+    open, substantially stronger than individual irrationality.
+
+  Target:
+    polynomial relations involving odd zeta derivatives
+  Status:
+    open; no general numerical algebraic-independence theorem.
+
+41.4 CONSEQUENCE FOR THE PNT-DAI / OZDI PROGRAM
+
+The established conditional receiver:
+  M_P identically zero -> gradient(P,Z)=0
+is mathematically useful.
+
+But deriving:
+  P(Z)=0 -> M_P identically zero
+for every nonzero rational P would imply the numerical independence
+target, including transcendence of zeta(3).
+
+Therefore this admission cannot be presented as a routine consequence
+of PNT, RH, GRC, Montgomery, or the FDSP2 convolution criterion.
+Any such implication needs a genuinely new theorem whose strength
+is at least the corresponding numerical transcendence statement.
+
+The same applies to:
+  P(Z)=0 -> H_P holomorphic at every positive square.
+By Sections 23–24, that property contradicts a minimal relation
+and hence is also an OZDI-strength admission principle.
+
+41.5 TEN-OBLIGATION SUBSPINE — GRADED SCALAR SPECIALIZATION
+
+41.5.01 CONSTANT POLYNOMIAL RECEIVER:
+  prove nonvanishing for nonzero constants.
+
+41.5.02 AFFINE zeta(3) RECEIVER:
+  apply Apéry irrationality to nonzero rational affine polynomials.
+
+41.5.03 NONLINEAR zeta(3):
+  isolate the transcendence obstruction; no proof currently.
+
+41.5.04 AFFINE zeta(5):
+  identify the missing irrationality theorem.
+
+41.5.05 GENERAL SINGLE ODD-ZETA COORDINATE:
+  separate individual irrationality from transcendence.
+
+41.5.06 FINITE MULTICOORDINATE LINEAR RELATIONS:
+  identify exact rational linear-independence requirements.
+
+41.5.07 ODD-ZETA POLYNOMIAL RELATIONS:
+  formulate finite-support algebraic-independence targets.
+
+41.5.08 DERIVATIVE COORDINATES:
+  keep numerical derivative independence separate from value independence.
+
+41.5.09 CONDITIONAL INPUT ROUTES:
+  state explicitly any CX assumptions that would imply a restricted
+  scalar receiver; do not promote them to unconditional facts.
+
+41.5.10 UNIVERSAL SCALAR CHARACTER:
+  prove L_0(Phi_I(P))!=0 for every nonzero rational P;
+  this is the full numerical OZDI-strength endpoint.
+
+41.6 STRATEGIC CORRECTION
+
+CORRECTION:
+  P_SCALAR_CHARACTER_NONVANISHING is not a small intermediate
+  lemma whose proof can be expected from convolution independence.
+  Its unrestricted version is the numerical algebraic-independence
+  problem itself.
+
+The productive next work is therefore:
+  - preserve the exact conditional PNT-DAI receiver;
+  - prove and formalize genuinely known restricted cases;
+  - investigate new assumptions only with explicit CX labels;
+  - do not count convolution-algebraic independence as numerical
+    scalar-character injectivity.
+
+No universal scalar nonvanishing, odd-zeta transcendence, or OZDI
+result is claimed. No Lean compilation, worker submission, kernel
+audit or evidence promotion is claimed.
+
+Remaining WX endpoints: 2
