@@ -38,7 +38,7 @@ def FDSNEndpoint : Prop :=
   AlgebraicIndependent B f
 
 /-- Numerical algebraic independence of the specialized tuple over ℚ. -/
-def NumericalEndpoint : Prop :=
+def NumericalEndpoint (x : ι → ℂ) : Prop :=
   AlgebraicIndependent ℚ x
 
 /-- The FDSN coefficient field introduces no transcendental constants
@@ -64,7 +64,7 @@ def FDSN_OZDI_FAITHFUL_SPECIALIZATION : Prop :=
 This is a target proposition, not a proved theorem in this PreLean
 revision. -/
 def ConditionalEquivalenceTarget : Prop :=
-  FDSNEndpoint K B f ↔ NumericalEndpoint B x
+  FDSNEndpoint K B f ↔ NumericalEndpoint x
 
 /-- The unresolved transfer obligation. A proof must derive this
 from algebraicity of B/ℚ and faithful specialization, not assume it
