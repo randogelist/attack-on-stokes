@@ -1,7 +1,7 @@
 import Mathlib.NumberTheory.LSeries.Injectivity
 import FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentAdapter
 import FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence
-import FDSN_OZDI_PRIME_LIFT.PrimeLift
+import FDSN_OZDI_PRIME_LIFT.PrimeLiftCanonical
 
 /-!
 # PNT-DAI => OZDI: minimal conditional receiver
