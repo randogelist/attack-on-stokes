@@ -28,6 +28,7 @@ Irrationality-operator/
     AdmissionCheck.lean
     Spine/
       Interfaces.lean
+      AperyMomentState.lean
       ConcreteOddZeta.lean
       KingsPrimeSeries.lean
       StrongToWeak.lean
@@ -97,12 +98,12 @@ a nonconstant rational-polynomial observable with value zero.
 - `KingsPrimeSeries.lean`: literal KINGS product and Dirichlet series,
   rational phase collapse, untwisted series and initial analytic adapter.
 - `StrongToWeak.lean`: analyticity at (1) implies vanishing normalized
-  Abelian residue; proves C → B.
+  Abelian residue; proves C₁ → B.
 - `WeakToIrrational.lean`: B → A0 using internal factorial cofinality,
   exact phase collapse and the untwisted PNT provider.
 - `TranscendenceReceiver.lean`: proves A0 → A1 by minimal-polynomial
   composition and A1 ↔ OZI.
-- `Capstone.lean`: assembles the abstract C → B → A0 → A1 → OZI chain.
+- `Capstone.lean`: assembles the abstract C₀ → C₁ → B → A0 → A1 → OZI chain.
 - `ConcreteCapstone.lean`: specializes the receiver to the concrete
   odd-zeta polynomial carrier and actual KINGS series.
 - `AdmissionCheck.lean`: checks declarations and prints the capstone
@@ -123,8 +124,9 @@ a nonconstant rational-polynomial observable with value zero.
 5. **Minimal-polynomial composition:** prove the concrete adapter for
    finite rational multivariate polynomials evaluated at the odd-zeta
    tuple.
-6. **CX binding:** instantiate `StrongKGRHCofinal` with the exact
-   polynomial KGRH cofinal conjecture as an explicit theorem argument.
+6. **CX binding:** instantiate `StrongKGRHZeroFreeCofinal` with the exact
+   polynomial KGRH zero-free cofinal conjecture, then apply the C₁
+   analytic upgrade.
 
 The abstract and concrete conditional receivers do not close these
 analytic adapters. The strong polynomial KGRH cofinality remains the
