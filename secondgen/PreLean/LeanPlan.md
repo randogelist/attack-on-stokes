@@ -88,3 +88,10 @@ weight_iteratedDeriv_zero, the former supports the exact coefficient
 evaluation at t=0. The remaining issue is not analytic evaluation but transfer
 of functional algebraic independence to the numerical boundary specialization.
 See FDSP2_BOUNDARY_JET_DERIVATION.md.
+
+The FDSP boundary adapter source is now present at
+`Spine/FDSP/BoundaryJetCoefficients.lean`. It reuses the parent
+`mixed_eval` and `weight_iteratedDeriv_zero` declarations to isolate the
+boundary Dirichlet coefficients. The final identification with zeta
+derivatives and the transfer of algebraic independence to the boundary
+specialization remain separate obligations.
