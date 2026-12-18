@@ -122,5 +122,11 @@ globs = [
   "PreLean.Spine.Admission.PAHVRAsymptotic",
   "PreLean.Spine.Admission.PAHVRRelation",
   "PreLean.Spine.Admission.PAHVRCutoff",
+  "PreLean.Spine.Admission.PAHVROrbit",
+  "PreLean.Spine.Admission.PAHVRGeometric",
+  "PreLean.Spine.Admission.PAHVRPadding",
+  "PreLean.Spine.Admission.PAHVRPowerBasis",
+  "PreLean.Spine.Admission.PAHVRVandermonde",
+  "PreLean.Spine.Admission.PAHVRPowerMoments",
   "PreLean.Spine.Admission.PAHVRPNT",
 ]

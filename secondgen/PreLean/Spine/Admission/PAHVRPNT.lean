@@ -3,6 +3,7 @@ import PreLean.Spine.Admission.PAHVRInverse
 import PreLean.Spine.Admission.PAHVRAsymptotic
 import PreLean.Spine.Admission.PAHVRRelation
 import PreLean.Spine.Admission.PAHVRCutoff
+import PreLean.Spine.Admission.PAHVRPowerMoments
 
 /-!
 # Exact recovery of the original transform with compact AHVR tests
@@ -175,11 +176,8 @@ theorem exists_ahvr_finite_transfer (I : Finset Index) (B : ℕ) :
     apply W.injective
     rw [LinearEquiv.trans_apply, W.apply_symm_apply, hgrad, ahvrSamples_eq, hW]
 
-/-- A single exponential threshold works for every polynomial on I.
-Any arithmetic cutoff admitting a left inverse supplies such a threshold. -/
-theorem ahvr_threshold_of_cutoff {I : Finset Index} (q : I → ℕ) (N : ℕ)
-    (D : (I → ℂ) ≃ₗ[ℂ] (I → ℂ))
-    (hD : ∀ p : Poly, D (ahvrCutoffSamples q N p) = ahvrGradient I p) (p : Poly) :
+private theorem ahvr_threshold_of_atoms {I : Finset Index} (N : ℕ) (p : Poly)
+    (hdetect : (∀ n, n < N → mangoldtBeta I p n = 0) → ∀ i ∈ I, gradient p i = 0) :
     (∃ᶠ r in atTop, ‖ahvrResponseSeq I p r‖ ≤ point N ^ r) ↔
       ∀ i ∈ I, gradient p i = 0 := by
   have hpos (n : ℕ) : 0 < point n := by unfold point; positivity
@@ -189,15 +187,7 @@ theorem ahvr_threshold_of_cutoff {I : Finset Index} (q : I → ℕ) (N : ℕ)
     obtain ⟨k, _, hmin, hk, ht⟩ := exists_ahvr_leading_prime_power I p ⟨i, hi, hne⟩
     have hlt : k < N := by
       by_contra! hle
-      have hy : ahvrCutoffSamples q N p = 0 := by
-        funext j
-        change (∑ n ∈ Finset.range N, mangoldtBeta I p n * (point n : ℂ) ^ q j) = 0
-        apply Finset.sum_eq_zero
-        intro n hn
-        rw [hmin n ((Finset.mem_range.mp hn).trans_le hle), zero_mul]
-      have hg := hD p
-      rw [hy, map_zero] at hg
-      exact hne (congrFun hg.symm ⟨i, hi⟩)
+      exact hne (hdetect (fun n hn => hmin n (hn.trans_le hle)) i hi)
     have hratio := tendsto_pow_atTop_nhds_zero_of_lt_one
       (div_nonneg (hpos N).le (hpos k).le)
       ((div_lt_one (hpos k)).mpr (point_strictAnti hlt))
@@ -210,13 +200,40 @@ theorem ahvr_threshold_of_cutoff {I : Finset Index} (q : I → ℕ) (N : ℕ)
       rw [hr, norm_zero]
       exact pow_nonneg (hpos N).le r
 
+/-- Any arithmetic cutoff admitting a left inverse supplies a threshold. -/
+theorem ahvr_threshold_of_cutoff {I : Finset Index} (q : I → ℕ) (N : ℕ)
+    (D : (I → ℂ) ≃ₗ[ℂ] (I → ℂ))
+    (hD : ∀ p : Poly, D (ahvrCutoffSamples q N p) = ahvrGradient I p) (p : Poly) :
+    (∃ᶠ r in atTop, ‖ahvrResponseSeq I p r‖ ≤ point N ^ r) ↔
+      ∀ i ∈ I, gradient p i = 0 := by
+  apply ahvr_threshold_of_atoms
+  intro h i hi
+  have hy : ahvrCutoffSamples q N p = 0 := by
+    funext j
+    change (∑ n ∈ Finset.range N, mangoldtBeta I p n * (point n : ℂ) ^ q j) = 0
+    apply Finset.sum_eq_zero
+    intro n hn
+    rw [h n (Finset.mem_range.mp hn), zero_mul]
+  have hg := hD p
+  rw [hy, map_zero] at hg
+  exact congrFun hg.symm ⟨i, hi⟩
+
+/-- This threshold depends explicitly on the completed coordinate set alone.
+No numerical inversion or choice of spectral sample positions is required. -/
+theorem ahvr_explicit_threshold (I : Finset Index) (p : Poly) :
+    (∃ᶠ r in atTop, ‖ahvrResponseSeq I p r‖ ≤ point (2 ^ (jetClosure I).card) ^ r) ↔
+      ∀ i ∈ I, gradient p i = 0 := by
+  apply ahvr_threshold_of_atoms
+  intro h i hi
+  by_contra hne
+  obtain ⟨j, hj, hn⟩ := exists_ahvr_dyadic_atom I p ⟨i, hi, hne⟩
+  exact hn (h _ hj)
+
 theorem exists_ahvr_single_threshold (I : Finset Index) :
     ∃ N : ℕ, ∀ p : Poly,
       (∃ᶠ r in atTop, ‖ahvrResponseSeq I p r‖ ≤ point N ^ r) ↔
         ∀ i ∈ I, gradient p i = 0 := by
-  obtain ⟨q, _, _, _, _, N, _, hN⟩ := exists_ahvr_finite_transfer I 0
-  obtain ⟨D, _, hD, _⟩ := hN N le_rfl
-  exact ⟨N, ahvr_threshold_of_cutoff q N D (fun p => (hD p).1)⟩
+  exact ⟨2 ^ (jetClosure I).card, ahvr_explicit_threshold I⟩
 
 /-- Exact cancellation on any unbounded set of even shifts for each
 relation is equivalent to algebraic independence of the evaluated jets. -/
@@ -265,5 +282,22 @@ theorem algebraicIndependent_iff_ahvr_diagonal :
     refine ((eventually_ge_atTop N).and_frequently (h I p hp)).mono ?_
     intro r hr
     exact hr.2.trans (pow_le_pow_left₀ (point_mem r).1 (point_strictAnti.antitone hr.1) r)
+
+/-- One geometric rate per polynomial, with the exponent computed from
+the variables actually occurring in it. The smallness condition is open. -/
+theorem algebraicIndependent_iff_ahvr_exponential :
+    AlgebraicIndependent ℚ zetaJet ↔
+      ∀ p : Poly, Relation p → ∃ᶠ r in atTop,
+        ‖ahvrResponseSeq p.vars p r‖ ≤ point (2 ^ (jetClosure p.vars).card) ^ r := by
+  constructor
+  · intro h p hp
+    apply (ahvr_explicit_threshold p.vars p).mpr
+    rw [relation_zero_of_independent h hp]
+    intro i _
+    simp [gradient]
+  · intro h
+    by_contra hn
+    obtain ⟨p, hp, _, _, ⟨i, hi⟩, hg⟩ := exists_minimal_transverse_relation hn
+    exact hg i hi ((ahvr_explicit_threshold p.vars p).mp (h p hp) i hi)
 
 end Secondgen.Admission
