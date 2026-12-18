@@ -1,0 +1,8 @@
+import PAdmissionOZIConditional.main
+
+#check PAdmissionOZIConditional.DUMMY_oddZetaAlgebraicIndependence
+#check PAdmissionOZIConditional.CX_STRONG_POLYNOMIAL_KGRH_ZERO_FREE_COFINAL
+#check PAdmissionOZIConditional.AX_C0_TO_B_ANALYTIC
+#check PAdmissionOZIConditional.AX_B_TO_A0_PNT_AP
+#check PAdmissionOZIConditional.AX_MINIMAL_POLYNOMIAL_COMPOSITION
+#print axioms PAdmissionOZIConditional.DUMMY_oddZetaAlgebraicIndependence
