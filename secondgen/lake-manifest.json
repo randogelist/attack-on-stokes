@@ -10,15 +10,6 @@
       "manifestFile": "lake-manifest.json",
       "inherited": false,
       "configFile": "lakefile.toml"
-    },
-    {
-      "type": "path",
-      "scope": "",
-      "name": "IrrationalityOperator",
-      "dir": "../Irrationality-operator",
-      "manifestFile": "lake-manifest.json",
-      "inherited": false,
-      "configFile": "lakefile.toml"
     }
   ],
   "name": "Secondgen",
