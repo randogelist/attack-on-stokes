@@ -5098,3 +5098,122 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Section 74.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+75. AHVR JORDAN-JET LIFT — HIGHER RESOLVENT POWERS AS ONE
+    ENLARGED RESOLVENT
+================================================================================
+
+This section makes the Jordan-jet construction in the discussion
+precise. It is an auxiliary nonnormal extension of the AHVR
+occurrence-space operator; it is not claimed to be an existing
+self-adjoint AHVR witness.
+
+Let
+  A_xi=(1/2)I+i*Gamma
+on the principal occurrence space H_xi, and
+  R_k(s)=(s+s_k-A_xi)^(-1), s_k=2*k+3.
+
+For q>=1 let J_q=C^q with basis e_0,...,e_(q-1), and define the
+nilpotent Jordan shift
+  N_q e_0=0,
+  N_q e_j=e_(j-1) for j>=1.
+Then N_q^q=0.
+
+Define the enlarged operator
+  A_(k,q)^J
+    :=(A_xi-s_k*I) tensor I_(J_q)
+       + I_(H_xi) tensor N_q
+on H_xi tensor J_q.
+
+For s in the resolvent set, factor
+  s-A_(k,q)^J
+    =((s+s_k-A_xi) tensor I)
+       *(I-R_k(s) tensor N_q).
+Since N_q^q=0, the inverse is a finite geometric series:
+  (s-A_(k,q)^J)^(-1)
+    =sum_(j=0)^(q-1) R_k(s)^(j+1) tensor N_q^j.
+
+Let E_j:H_xi -> H_xi tensor J_q be
+  E_j(v)=v tensor e_j,
+and let E_0^* be the corresponding coordinate projection. Since
+  N_q^(q-1)e_(q-1)=e_0
+and all other powers have zero e_0-coordinate on e_(q-1),
+  E_0^*(s-A_(k,q)^J)^(-1)E_(q-1)
+    =R_k(s)^q.
+
+Thus every higher resolvent power is an operator-valued matrix
+coefficient (compression) of one ordinary resolvent on the
+Jordan-jet extension.
+
+For PNT-DAI, q=m+2. Define
+  c_(k,m)(P):=a_(k,m)(P)*(-1)^(m+2)*(m+1)!.
+Then
+  K_P^(1)(s)
+    =sum_(k,m)c_(k,m)(P)R_k(s)^(m+2)
+is the finite weighted sum of these Jordan-jet compressions, and
+  C_P'(s)=A_P^arch'(s)+Tr K_P^(1)(s).
+
+The trace-class property is unchanged: each R_k(s)^q, q>=2,
+is trace class away from its translated zero divisor.
+
+75.1 DIRECT-SUM PACKAGING
+
+For finite support I define
+  J_P:=direct_sum_(k,m in I) J_(m+2),
+  H_P^J:=H_xi tensor J_P,
+and the block-diagonal operator
+  A_P^J:=direct_sum_(k,m in I) A_(k,m+2)^J.
+
+The blockwise coordinate compressions recover every
+R_k(s)^(m+2). A finite coefficient-weighted trace of these
+compressions is exactly Tr K_P^(1)(s). Thus the whole differentiated
+PNT-DAI response is a finite matrix-coefficient trace of one
+enlarged AHVR resolvent.
+
+This does not require a literal similarity between the arithmetic
+compact operator S_P and the AHVR zero operator.
+
+75.2 LOCAL ALGEBRAIC MULTIPLICITY
+
+At a zero rho of multiplicity r_rho, the original A_xi eigenspace
+has dimension r_rho. Tensoring with J_q produces a generalized
+eigenspace of dimension r_rho*q, with Jordan block length q for
+each occurrence.
+
+The compressed resolvent matrix coefficient has a pole of order q,
+while the full generalized eigenspace has algebraic multiplicity
+r_rho*q. For q=m_0+2 this explains the determinant pole order
+r_rho*(m_0+2) found in Section 74.
+
+The higher-order PNT-DAI poles are therefore ordinary resolvent
+behavior on a finite Jordan-jet enlargement. They are not poles of
+the original self-adjoint/normal AHVR resolvent; they arise from the
+explicit nonnormal jet extension.
+
+75.3 IMPORTANT LIMITATION
+
+The Jordan-jet extension is nonnormal whenever q>1. The original
+AHVR CharacterWitness supplies a self-adjoint multiplication
+operator Gamma and its normal resolvent. It does not automatically
+supply an AHVR theorem for arbitrary nonnormal Jordan extensions.
+
+The construction proves an exact operator identity on the enlarged
+space. To use AHVR determinant/ODE estimates on it, one must extend
+the source theory to this finite jet bundle and prove compatibility
+of:
+  - resolvent compression;
+  - trace-class powers;
+  - regularized determinant normalization;
+  - translated zero-divisor multiplicities;
+  - the P-dependent coefficient functional.
+
+The Jordan lift does not imply local removability. It makes the
+higher-pole structure geometrically transparent and supplies a
+concrete candidate extension of the AHVR framework.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Section 75.
+
+Remaining WX endpoints: 1
