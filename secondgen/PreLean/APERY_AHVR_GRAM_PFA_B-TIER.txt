@@ -1371,3 +1371,51 @@ zero. BX-10 supplies a transverse boundary tangent, not relation persistence.
 WX-01 and WX-07 remain open.
 
 Remaining WX endpoints: 6
+
+
+PRELEAN CI ADMISSION — R5 CANDIDATE
+-----------------------------------
+
+The current package has been statically re-audited against the consumer
+controller contract.
+
+Package:
+  secondgen/
+Toolchain:
+  leanprover/lean4:v4.33.0
+Direct local dependencies in lakefile.toml:
+  NativeMathlib433 -> ../LeanCutout/NativeMathlib/Mathlib433
+  IrrationalityOperator -> ../Irrationality-operator
+Manifest:
+  secondgen/lake-manifest.json lists the same two direct path dependencies.
+Default library:
+  SecondgenPreLean = GPFiniteGram, AperyAnchor, PFunctional.
+Opt-in libraries:
+  SecondgenAdmissionNode = PAdmissionNode.
+  SecondgenFDSP = FDSP2 source and boundary adapters.
+
+First-wave source modules:
+  C1 +PreLean.Spine.Arithmetic.GPFiniteGram:leanArts
+  C2 +PreLean.Spine.Arithmetic.AperyAnchor:leanArts
+  C3 +PreLean.Spine.Admission.PFunctional:leanArts
+
+Static import/path audit:
+  - all directly imported Mathlib source paths exist in the pinned
+    NativeMathlib433 source tree;
+  - the toolchain files agree at Lean 4.33.0;
+  - GPFiniteGram defines gramPairing required by the opt-in admission node;
+  - the default library does not include PAdmissionNode or FDSP adapters;
+  - the request target syntax and five-field schema match the consumer
+    controller.
+
+Remaining unverified by design:
+  - Lake manifest resolution on the native worker;
+  - Lean elaboration of each source module;
+  - any kernel-checked theorem result.
+
+The previous R4 requests bind source commit
+06b405e6f968c9e1525a224fe1fe94a90e39bb01. The current main source has since
+advanced. They remain immutable historical requests and are not reused as
+evidence for the current tree.
+
+No CI request has yet been admitted against the current source commit.
