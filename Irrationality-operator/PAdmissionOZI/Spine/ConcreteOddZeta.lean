@@ -39,9 +39,9 @@ theorem oddZeta_eq_realCast (k : ℕ) :
 def oddZetaEval : OddZetaPoly →ₐ[ℚ] ℝ :=
   MvPolynomial.aeval oddZetaReal
 
-/-- A polynomial is nonconstant when its support contains a nonzero
-    exponent vector. This is the exact finite-support notion needed by
-    the polynomial KINGS quantifier. -/
+/-- A polynomial is nonconstant when it is not a constant polynomial.
+    The definition is phrased as exclusion from the range of the constant
+    embedding so the constant/nonconstant split is explicit. -/
 def HasPositiveDegree (p : OddZetaPoly) : Prop :=
   ¬ ∃ c : ℚ, p = MvPolynomial.C c
 
