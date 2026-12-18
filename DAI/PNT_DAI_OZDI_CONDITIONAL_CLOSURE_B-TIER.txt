@@ -2152,3 +2152,67 @@ the old Complex.log row, stop and diagnose the source staging path
 before making another mathematical edit.
 
 Remaining WX endpoints: 3
+
+
+## 32. CORRECTION — PRT Bernoulli average does not recover the prime-gradient rows
+
+The finite-difference identity in Section 31 is correct, but its
+consequence for the PRT statistic must be stated more sharply.
+
+For P(Z)=0 and finite derivative support,
+  alpha_r=P(Z_r),
+  alpha_r-alpha_(r-1)=G_P(r)+O((log r)^(2M)/r^5),
+with
+  G_P(r)=O((log r)^M/r^3).
+
+Consequently,
+  alpha_r=-sum_(n>r)(alpha_n-alpha_(n-1))
+         =O((log r)^M/r^2),
+and
+  r*alpha_r=O((log r)^M/r) -> 0.
+
+For all sufficiently large r,
+  B_2({r*alpha_r})
+    =1/6-|r*alpha_r|+(r*alpha_r)^2.
+
+Hence, on any prime-root set R_0,
+  sum_(r<=X,r in R_0) log(r) B_2({r alpha_r})
+    = (1/6) sum_(r<=X,r in R_0)log(r)
+      + O((log X)^(M+2)).
+
+The error estimate follows by bounding the sum over R_0 by the
+corresponding sum over all integers:
+  sum_(r<=X) (log r)^(M+1)/r = O((log X)^(M+2)).
+
+Thus the normalized PRT limit at alpha=0 is controlled by the
+weighted mass of R_0. It is not sensitive to the individual
+gradient rows G_P(r). The PRT theorem remains a rationality detector
+for alpha=P(Z), but it does not yield prime-row tangency.
+
+The prime-restricted finite-difference sum
+  D_P(X)=sum_(p<=X)log(p)(alpha_p-alpha_(p-1))
+has a finite limit, since
+  sum_p log(p)|G_P(p)| < infinity
+and the Taylor errors are absolutely summable. There is no reason
+for this limit to be zero. Therefore Dirichlet GRH cannot be invoked
+to force D_P(X)=0 from the truncation identity.
+
+Exact inversion would require pointwise knowledge of alpha_r (or
+r alpha_r), because
+  G_P(r)=alpha_r-alpha_(r-1)+O((log r)^(2M)/r^5).
+The PRT theorem supplies only one normalized nonlinear average of
+B_2({r alpha_r}); it does not determine those pointwise values.
+
+Correct status:
+  - finite-difference / gradient identity: valid on paper;
+  - derivative-polynomial PRT rationality detector: valid subject
+    to the cited PRT theorem and its prime-root mass hypothesis;
+  - PRT -> prime-only tangency: NOT derived;
+  - GRH + PRT -> PNT-DAI: NOT derived.
+
+The next possible bridge must be a genuinely new statistic retaining
+linear information in alpha_r-alpha_(r-1), or a local sign/positivity
+principle strong enough to recover the increments. The existing
+Bernoulli average alone is insufficient.
+
+Remaining WX endpoints: 3
