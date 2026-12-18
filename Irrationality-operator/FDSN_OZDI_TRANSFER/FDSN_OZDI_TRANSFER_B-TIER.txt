@@ -144,3 +144,44 @@ required OZDI conclusion, not a closed sublemma. A useful next subproblem
 is a quantitative arithmetic restriction on the first nonzero orbit
 derivative at a hypothetical relation. No such restriction is currently
 proved. Sole WX remains numerical evaluation faithfulness.
+
+TWO-PART PROOF ARCHITECTURE: INITIAL CONDITION + INDUCTION LAW
+
+For a finite polynomial P in the abstract generators X_(k,m), define
+δX_(k,m)=X_(k,m+1), P_r=δ^r P, and
+c_r=ev₀(P_r)=G_P^(r)(0).
+
+Initial condition:
+  P != 0 and c_0=ev₀(P)=0,
+where P is a hypothetical numerical relation. Minimal-degree choice
+provides a nonzero evaluated polynomial gradient in characteristic zero.
+The FDSN prime-vector lemma detects that gradient at some prime.
+
+Induction condition:
+Find an independently proved relation among the c_r (or among the
+corresponding prime-coordinate witnesses) such that
+
+  c_0=...=c_r=0 => c_(r+1)=0.
+
+If this holds for every r, induction gives c_r=0 for all r. Analyticity
+then gives G_P=0 identically, contradicting germ algebraic independence.
+
+CRITICAL LIMITATION:
+The induction law is not currently established. The identity
+c_(r+1)=ev₀(δ^(r+1)P) is only a definition, not a recurrence. The
+commutator [A,D_p]=(log p)D_p does not by itself imply the induction law.
+Nor does minimal polynomial degree: δ preserves total polynomial degree.
+The prime derivations do not descend through χ₀ in general.
+
+Thus the proof has been split conceptually into:
+  I0: the initial relation and nonzero gradient/witness;
+  I1: the missing zero-propagation induction law.
+I0 is available under the hypothetical relation. I1 remains the sole
+singular WX and must be derived without assuming OZDI or CX_01.
+
+A useful refinement is to seek a finite-order recurrence
+  c_(r+d) = sum_(j<d) q_(r,j)c_(r+j)
+with coefficients q_(r,j) determined independently of the unknown
+relation P. Such a recurrence would propagate d consecutive zero
+initial values. It must be proved for the specific FDSN character orbit;
+it cannot be postulated from analyticity alone.
