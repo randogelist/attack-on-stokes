@@ -24,10 +24,9 @@ namespace FDSNOZDITransfer.PreLean.PrimePowerAdmission
 
 open FDSNOZDITransfer.PreLean
 open FDSNOZDITransfer.PreLean.SelectedAX
+open FDSNOZDITransfer.PreLean.PrimePowerMoments
 open CX01OZDI
 
-/-- The arithmetic output of the cofinal QQRH moment branch is
-factored through the principal prime-power moment family. -/
 /-- Finite-support prime separation: vanishing of the P-gradient
 Dirichlet coefficients at every prime forces the evaluated gradient to
 vanish. The intended proof selects the least exponent k and, within that
