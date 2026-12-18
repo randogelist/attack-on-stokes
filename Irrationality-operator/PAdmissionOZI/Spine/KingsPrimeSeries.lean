@@ -166,6 +166,9 @@ def concreteOddZetaObservableSystem : ObservableSystem :=
     (fun f j s => kingsProduct (oddZetaEval f.1) (Nat.factorial j) s)
     oddZetaKingsLogDerivative
     oddZetaKingsUntwistedLogDerivative
+    (fun f j =>
+      KINGSInitialAnalyticAdapter
+        (oddZetaEval f.1) (Nat.factorial j))
     (by
       intro f j a q hq hqdiv hL hvalue σ
       exact oddZetaKings_rationalPhaseCollapse f j a q hq hqdiv hvalue σ)
@@ -179,6 +182,9 @@ theorem oddZetaValueOZI_iff_concreteSystem :
       (fun f j s => kingsProduct (oddZetaEval f.1) (Nat.factorial j) s)
       oddZetaKingsLogDerivative
       oddZetaKingsUntwistedLogDerivative
+      (fun f j =>
+        KINGSInitialAnalyticAdapter
+          (oddZetaEval f.1) (Nat.factorial j))
       (by
         intro f j a q hq hqdiv hL hvalue σ
         exact oddZetaKings_rationalPhaseCollapse f j a q hq hqdiv hvalue σ)
