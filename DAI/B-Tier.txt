@@ -6130,3 +6130,387 @@ Active WX endpoints remain the eight entries in Section 14:
   8.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+48. NINETEENTH-PASS PREINDEX — MASTER AX REGISTER, CURRENT RH→PFA CHECKPOINT, AND CROSS-INFERENCE
+================================================================================
+
+This pass reconciles the joint DAI parent with the current OZDI
+Analytical-Arithmetic PreLean checkpoint, the secondgen GP/APERY
+ledger, and the uploaded master endpoint-axiom register.
+
+48.1 MASTER REGISTER — RELEVANT DECLARATIONS ONLY
+
+Source:
+  uploaded project file master.txt
+  371 lines; register header: 48 endpoint axioms.
+  This is a user-provided endpoint register, not a Lean source module
+  and not a fresh native verification receipt.
+
+Relevant entries for this branch:
+
+  A02:
+    Conjecturized.Zeta3Original.ORIGINAL_ZETA3_RIEMANN_NO_RATIONAL
+    Scope: original Apéry–Beukers irrationality at zeta(3).
+    Reuse: single-value anchor only; not universal OZDI.
+
+  A05:
+    Conjecturized.AngularMaster.native_RH_iff_theta_zeros_nonpositive
+    Scope: RH / theta-zero criterion.
+    Reuse: possible RH-side representation; inspect exact source and
+    receipt before importing into this branch.
+
+  A06:
+    Conjecturized.NumberTheory.FrontdoorSpecialisation2.Hyper
+      .FDSP2_HYPERTRANSCENDENCE
+    Scope: FDSP2 function/germ hypertranscendence.
+    Reuse: candidate function-level provider only. Does not itself
+    imply numerical boundary odd-zeta independence.
+
+  A10:
+    Conjecturized.NumberTheory.FrontdoorSpecialisation2.Hyper
+      .FDSP2_HYPERTRANSCENDENCE_GERMS
+    Scope: joint right-half-plane germ independence.
+    Reuse: germ-side source for FDSP2 adapters; boundary relation
+    persistence remains separate.
+
+  A11:
+    Conjecturized.NumberTheory.FrontdoorSpecialisation2.Hyper
+      .ordinary_with_argument
+    Scope: base/ordinary germ independence.
+    Reuse: auxiliary germ endpoint, not numerical OZDI.
+
+  A12:
+    Conjecturized.NumberTheory.FrontdoorSpecialisation2.Hyper
+      .FDSP2_CONTINUUM_DILATIONS
+    Scope: continuum positive dilations and family independence.
+    Reuse: parameter-family geometry; does not prove an admissible
+    independent-parameter deformation at the numerical boundary.
+
+  A16:
+    Conjecturized.HVRNativeArithmeticZeta.mangoldt_mul_zeta_apply
+    Scope: von-Mangoldt divisor-sum identity.
+    Reuse: exact arithmetic normalization in the AHVRPNT / prime-power
+    interface. It does not provide P-dependent moving-test estimates.
+
+  A34:
+    Conjecturized.LeanPaper.CarlemanFactorialCriterion
+      .carleman_not_summable_of_factorial_growth
+    Scope: factorial upper bound implies divergence of the declared
+    Carleman series, under its exact positivity and convention hypotheses.
+    Reuse: candidate shortcut for GP_MOMENT_DETERMINACY after matching
+    the moment indexing and carlemanTerm convention.
+
+  A39-A42:
+    Conjecturized.QQRH.two
+    Conjecturized.QQRH.ten
+    Conjecturized.QQRH.eleven
+    Conjecturized.QQRH.of_sq_lt_122
+    Scope: finite QQRH slope certificates.
+
+  A43-A45:
+    Conjecturized.QQRH.second_full_x_monotone
+    Conjecturized.QQRH.second_full_x_positive
+    Conjecturized.QQRH.second_full_x_range_anchor
+    Scope: angular-profile monotonicity/positivity and derivative
+    nonnegativity in the stated bounded region.
+
+  A46:
+    Conjecturized.RHMaster.QQRH_thirteen
+    Scope: QQRH slope 13 certificate.
+
+Evidence rule:
+  The master register labels these as A-Tier endpoint axioms. Their
+  appearance in master.txt does not prove them in the DAI target.
+  Treat them as named registered inputs with exact source obligations.
+  Where the repository has a theorem source (for example the pinned
+  RemoteQQRH finite-slope package), prefer that source over reintroducing
+  a duplicate axiom. Do not silently convert a register entry into an
+  unconditional theorem.
+
+48.2 CURRENT OZDI ANALYTICAL-ARITHMETIC CHECKPOINT
+
+Source inspected:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/Framework/
+  AnalyticalArithmeticClosure.lean
+  blob:
+    5bb789979e1980405662b7507c6c44f0542f5870
+
+AdmissionCheck:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/Framework/
+  AdmissionCheck.lean
+  blob:
+    700c5917ff14e9db2072aa1254f3962635a8abf2
+
+Exact declarations:
+  Inputs
+  selected
+  cofinalQQRH_from_RH
+  cofinalQQRHSlope
+  cofinalQQRHSlope_spec
+  RHQQRHToPFA
+  RHToPFA
+  RHQQRHToPFA_iff_RHToPFA
+  RHToOZDI
+  RHToPFA_iff_RHToOZDI
+  OZDI_ANALYTICAL_ARITHMETIC_CLOSURE
+  ozdi_of_analytical_arithmetic_closure
+  ozdi_of_RH_and_cofinalQQRH
+  finite_arithmetic_inputs_available
+
+Exact source logic:
+  Inputs stores classicalRH and finiteArithmeticAX.
+  Cofinal QQRH is derived using the pinned
+    RHMaster.rh_iff_cofinalSlopeQQRH
+  equivalence.
+  cofinalQQRHSlope_spec constructs an unbounded sequence of slopes
+  with QQRH certificates.
+  RHQQRHToPFA and RHToPFA are equivalent.
+  RHToPFA and RHToOZDI are equivalent through the canonical
+  OZDI.Statement ↔ FunctionalAnnihilation receiver.
+
+The uploaded Fix CI Failure.txt independently records the same
+simplification and states:
+  - RH is the analytical interface;
+  - cofinal QQRH is its equivalent unbounded-slope representation;
+  - finite arithmetic inputs are sourced rather than duplicated as
+    local axioms;
+  - the sole focused mathematical WX is RH -> PFA;
+  - FDSP2 prime rows and AHVR moment experiments are not mandatory
+    inputs to this minimal parent checkpoint.
+
+Important distinction:
+  This focused checkpoint has one central mathematical WX:
+    DIRECT_RELATION_SENSITIVE_RH_TO_PFA.
+  The joint DAI parent still retains its broader eight-item provider
+  and evidence register in Section 14. These counts refer to different
+  scopes and must not be added or substituted without changing the
+  active target definition.
+
+48.3 CORRECTION — COFINAL QQRH IS NOT A SECOND CX
+
+The exact source theorem is:
+  RHMaster.rh_iff_cofinalSlopeQQRH.
+
+Therefore the minimal route is:
+
+  Classical RH
+      -> derived CofinalSlopeQQRH
+      -> RH_TO_PFA
+      -> FunctionalAnnihilation
+      -> OZDI.Statement.
+
+The cofinal slope sequence is a useful scale-indexed representation
+for quantitative estimates. It is not an independent conjectural
+input once RH is assumed.
+
+This removes a redundant hypothesis from the central theorem statement.
+It does not prove RH_TO_PFA.
+
+48.4 CROSS-INFERENCE — MASTER A34 AND GP MOMENT DETERMINACY
+
+The GP moment dossier proves on paper:
+  M_(2r) <= (2r)!,
+  M_(2r) > 0,
+  sum_r M_(2r)^(-1/(2r)) = infinity.
+
+The master register A34 has a factorial-growth Carleman criterion.
+At the level of intended mathematics, the GP bound is a direct
+candidate instance with C=1 and A=0, provided:
+  - the indexed moment sequence is supplied with the required positivity;
+  - the exact factorial argument 2*r+A matches;
+  - the register's carlemanTerm convention matches the GP criterion.
+
+This can reduce formalization work: prove the GP moment bound and
+positivity, then invoke the existing Carleman endpoint rather than
+re-proving the divergence comparison.
+
+Evidence boundary:
+  A34 is a registered axiom in master.txt, not automatically a theorem
+  available from the current DAI imports. Its actual source and
+  permitted evidence status must be reconciled before use. The standard
+  Carleman theorem remains the mathematical basis.
+
+48.5 CROSS-INFERENCE — A16 AND AHVRPNT PRIME-POWER NORMALIZATION
+
+A16 supplies the divisor-sum identity for von Mangoldt convolution.
+The AHVRPNT source already has:
+  - prime-power support;
+  - logarithmically weighted prime-power moments;
+  - Euler-germ derivative identities;
+  - finite moment interchange at the abstract adapter level.
+
+The useful composition is:
+  A16 / Mathlib arithmetic-function identity
+    -> exact Euler-product coefficient normalization
+    -> AHVRPNT prime-power moment sequence
+    -> P-gradient finite moment transform.
+
+The remaining gap is not the divisor identity. It is the relation-sensitive
+annihilation and transfer from prime-power response to the canonical
+all-natural-index square-pole P-functional. A16 does not close either.
+
+48.6 CROSS-INFERENCE — A06/A10/A11/A12 FDSP2 FAMILY
+
+The master register's FDSP2 entries strengthen the function/germ side:
+  A06: generated-field jet hypertranscendence;
+  A10: joint right-half-plane germ independence;
+  A11: ordinary base-germ independence;
+  A12: continuum dilation family.
+
+Together with the indexed FDSP2 source spine, these can support:
+  - analytic germ uniqueness;
+  - coefficient extraction;
+  - prime-row independence in the appropriate deformed family;
+  - continuum parameter cardinality.
+
+They do not resolve the boundary specialization:
+  positive-t/germ independence
+    -/-> numerical algebraic independence at t=0.
+
+The source-level counterexample f(t)=t remains decisive: an independent
+germ can specialize to a rational/algebraic value. The native one-shared-
+parameter FDSP2 family also has tangent rank at most one on a finite
+multi-coordinate block. Therefore FDSP2 remains a provider candidate,
+not the central proof of RH -> PFA.
+
+48.7 CROSS-INFERENCE — FINITE GP RIESZ NODE AND THE CANONICAL P-RECEIVER
+
+The secondgen source provides:
+  GPFiniteGram.gramQuadratic_nonneg;
+  GPFiniteGram.gramFinite_symm;
+  PFunctional finite relation/gradient definitions;
+  PAdmissionNode witness-carrying structure.
+
+The paper derivation supplies the next exact construction:
+  strict finite-cutoff Gram matrix K_I^(M);
+  M >= M0(I) from eventual full rank;
+  r = K^(-1) g;
+  K r = g;
+  PFunctional_P(h) = r^T K h.
+
+This is the right finite-dimensional construction of the canonical
+derivative P-covector in GP geometry. It can replace the arbitrary
+Riesz-vector fields currently stored in PAdmissionNode once the
+strict cutoff and matrix inversion are formalized.
+
+It still does not imply relation-sensitive annihilation:
+  P(Z)=0 does not imply grad(P)(Z)=0;
+  a nonzero Riesz representation identifies the covector but does not
+  force its value on the selected tangent to vanish.
+
+48.8 CROSS-INFERENCE — APÉRY / GP / VALUE-ONLY KINGS / DERIVATIVE OZDI
+
+The exact marginal identity remains:
+  mu_A = (pi_t)_* mu_GP
+       = sum_N N^(-3) delta_(N^(-2)).
+
+Thus:
+  - Apéry moments encode zeta(2k+3), the m=0 slice;
+  - GP mixed moments encode zeta^(m)(2k+3), all m>=0;
+  - value-only KINGS OZI is a specialization on the Apéry marginal;
+  - canonical derivative OZDI uses the full GP mixed-moment system.
+
+The value-only KINGS route is stronger than individual irrationality
+of each odd zeta value, because it targets algebraic independence of
+the whole value family. It is still weaker than algebraic independence
+of the full derivative family.
+
+The two P-admission notions remain different:
+  KINGS PAdm_K(F): factorial-cofinal Abelian residue of a polynomially
+    phase-twisted prime progression;
+  canonical PFA: annihilation of the derivative-gradient square-pole
+    functional at all natural-index poles.
+
+No transform identifying these two admission notions is currently
+proved.
+
+48.9 CROSS-INFERENCE — THE SHORTEST CONSTRUCTIVE ROUTE
+
+The sources now suggest a two-level strategy.
+
+LEVEL 1 — minimal theorem target:
+  Classical RH
+    -> derived cofinal QQRH
+    -> RH_TO_PFA
+    -> OZDI.
+
+Only RH_TO_PFA is the central mathematical WX at this level.
+
+LEVEL 2 — candidate provider derivation:
+  GP strict Gram + GP moment determinacy
+    -> finite GP Riesz realization
+    -> Apéry/value marginal and derivative mixed-moment carrier
+    -> P_COHERENCE transform into the actual AHVRPNT response space
+    -> relation-sensitive spectral annihilation
+    -> RH_TO_PFA / PFA.
+
+The KINGS route is a separate value-only conditional receiver:
+  polynomial strong-KGRH C0
+    -> analytic upgrade C1
+    -> weak KINGS Abelian admission
+    -> value-only OZI.
+
+The FDSP2 route is an auxiliary germ/prime-row provider whose
+numerical boundary specialization remains open.
+
+The 4D radial Laplacian is optional: the explicit GP discrete measure
+already gives the positive arithmetic moment model. Retain the Laplacian
+only if it supplies a genuinely new operator identity or a simpler
+positive realization.
+
+48.10 UPDATED ENDPOINT PREINDEX SUMMARY
+
+| Endpoint/source | Exact status | Cross-inferred use |
+|---|---|---|
+| master A02 | Registered original zeta(3) endpoint | Single-value anchor |
+| master A05 | Registered RH/theta criterion | RH representation |
+| master A06/A10/A11/A12 | Registered FDSP2 endpoints | Germ/function provider; boundary gap remains |
+| master A16 | Registered von-Mangoldt convolution identity | Prime-power normalization |
+| master A34 | Registered Carleman factorial criterion | Candidate GP determinacy shortcut |
+| master A39-A46 | Registered finite QQRH/angular endpoints | Finite arithmetic inputs; cofinality derived from RH |
+| RHMaster.rh_iff_cofinalSlopeQQRH | Pinned upstream source theorem | RH/cofinal-QQRH equivalence |
+| RHQQRHToPFA / RHToPFA | Prepared conditional target definitions | Sole focused mathematical WX |
+| GP finite Gram / PAdmissionNode | Prepared Lean source | Constructive finite P-functional representation |
+| AHVRPNT moment chain | Pinned Lean source | Prime-power response provider |
+| KINGS PAdmissionOZI | Prepared conditional Lean source | Value-only OZI receiver |
+
+48.11 STATUS RECONCILIATION
+
+The uploaded Fix CI Failure.txt describes the focused
+OZDI_ANALYTICAL_ARITHMETIC_CLOSURE checkpoint and records one remaining
+mathematical WX. The current DAI/B-Tier parent target remains
+DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE and its Section 14 retains
+eight aggregate provider/evidence WX items.
+
+These are not contradictory if the scopes are kept explicit:
+  - focused RH -> PFA theorem: one central mathematical WX;
+  - full constructive GP/KING/SOLOBOLO/HVR/AHVRPNT provider programme:
+    six provider adapters plus the parent integration/evidence items.
+
+No target change is made by this reconciliation. No endpoint is promoted.
+
+================================================================================
+49. NINETEENTH-PASS STATUS
+================================================================================
+
+This pass adds:
+  - relevant master.txt A-tier endpoint register preindex;
+  - exact RH/cofinal-QQRH simplification;
+  - A34/GP Carleman cross-inference;
+  - A16/AHVRPNT prime-power normalization cross-inference;
+  - FDSP2 master endpoints and boundary limitations;
+  - GP finite Riesz construction and its exact limitation;
+  - Apéry/GP/KINGS/OZDI scope hierarchy;
+  - explicit reconciliation of one focused WX versus eight parent WX.
+
+No Lean execution, worker result, kernel audit, or evidence promotion is
+claimed. The active parent target remains unchanged.
+
+Active parent:
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints in this parent: 8.
+
+Remaining WX endpoints: 8
