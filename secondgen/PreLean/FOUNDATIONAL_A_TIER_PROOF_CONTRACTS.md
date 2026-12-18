@@ -253,3 +253,17 @@ Cross-module consistency:
 - A10 remains finite-dimensional at its first proof layer; the infinite-dimensional trace-class extension is not smuggled into the contract.
 
 Remaining mathematical proof obligations are unchanged in status: this round sharpens hypotheses and proof architecture but does not discharge the Stone–Weierstrass, Fubini, trace-class, Bell induction, or Jacobi proof obligations.
+## Pre-fix round 3 — final source/API check
+
+An additional pinned-source check found that A8's integral target should explicitly import the Bochner integral API. `Mathlib.MeasureTheory.Integral.Bochner.Basic` exists in the inspected NativeMathlib foundation and is now imported by A8.
+
+Third-pass source state:
+
+- A2's local-log chart, derivative-indexed Bell coordinates, and `eval₂` coefficient transport are explicit.
+- A6's finite and countable Stieltjes kernels consistently use real support in [0,1], with termwise majorant and moment-summability obligations separated.
+- A7's polynomial test subspace is the span of restricted monomials; the density theorem and complex Riesz measure uniqueness remain separate.
+- A8 has the explicit Bochner integral import and the full scalar majorant statement.
+- A9's inverse family is restricted to an open domain and its spectral summability is locally uniform on compacta.
+- A10 has no theorem-shaped placeholder for the Fredholm extension.
+
+Remaining caveat: this is static source preparation, not elaboration. The exact syntax and API compatibility of all modules still require the authorized native build.
