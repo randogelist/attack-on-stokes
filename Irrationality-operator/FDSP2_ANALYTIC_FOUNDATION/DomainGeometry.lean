@@ -1,4 +1,4 @@
-import FDSP2_ANALYTIC_FOUNDATION.Core_uncompiled
+import FDSP2_ANALYTIC_FOUNDATION.Core
 import Mathlib.Analysis.Convex.Topology
 import Mathlib.Topology.Perfect
 import Mathlib.Topology.DiscreteSubset
