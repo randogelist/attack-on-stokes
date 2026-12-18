@@ -903,8 +903,9 @@ The explicit CX register now contains exactly:
 plus the existing cx_classicalRH. Moment-to-prime recovery is derived;
 there is no separate broad prime-separation CX.
 
-Source commit for the corrected PreLean candidate:
-  dbf75da63601d364c20643add61a2d4713204096
+Source commit for the corrected PreLean candidate (including final CX
+register clarification):
+  4019bed745b171eb3ca15a4c19b108b1e98a7d0f
 
 Static readback confirmed the corrected PrimePowerAdmission,
 MomentPrimeRecovery, CXArithmeticRemainders, ConditionalArithmeticClosure
