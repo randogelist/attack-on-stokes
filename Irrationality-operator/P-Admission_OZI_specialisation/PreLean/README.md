@@ -27,7 +27,7 @@ The source keeps the conjectural input and its classical adapters explicit:
 3. KINGSInitialAnalyticAdapter: absolute convergence, holomorphy of the initial logarithmic series, and the termwise product/logarithmic-derivative identity.
 4. MinimalPolynomialComposition: the classical algebra adapter that turns an algebraic observable value into a zero-valued nonconstant rational polynomial observable.
 
-The analytic-upgrade, initial-series, PNT-AP, and minimal-polynomial items are standard proof adapters, not additional CX inputs. Their concrete proofs remain to be formalized.
+The initial-series, PNT-AP, and minimal-polynomial items are standard proof adapters, not additional CX inputs. The C₀ → C₁ bridge is now derived in source; compilation and kernel checking remain pending.
 
 ## Important limitation
 
