@@ -7698,3 +7698,205 @@ specific PNT-DAI test family.
   must be located or restored before claiming an exact source endpoint.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+61. TWENTY-FIFTH-PASS CROSS-INFERENCE — PRT DERIVATIVE OBSERVABLE DETECTOR AND MONTGOMERY WAVELET INTERFACE
+================================================================================
+
+This pass refines the four-provider attachment analysis. The PRT
+prime-root Bernoulli detector extends to arbitrary finite polynomials
+in the derivative-family coordinates by truncated Dirichlet series.
+The Montgomery local-prime-moment dossier supplies exact wavelet
+identities but leaves its decisive NEAR/FAR moment estimates open.
+
+61.1 PRT EXTENSION TO THE FULL DERIVATIVE FAMILY
+
+For finite I subset N x N define
+  Z_(k,m)=zeta^(m)(2k+3),
+  Z_(k,m;R)=sum_(2<=n<=R)(-log n)^m/n^(2k+3).
+
+The standard Dirichlet-tail estimate gives
+  |Z_(k,m)-Z_(k,m;R)|
+    <= C_(k,m)(log R)^m/R^(2k+2).
+
+For a fixed finite polynomial P over Q, put
+  alpha=P((Z_i)_(i in I)),
+  alpha_R=P((Z_(i;R))_(i in I)).
+
+Polynomial Lipschitz continuity on a compact box yields
+  R|alpha_R-alpha| -> 0.
+
+This is precisely the approximation hypothesis in the GGDMRH
+prime-root Bernoulli detector. Hence for
+  W_P(X)=sum_(r<=X,r in R_0)(log r)B_2({r alpha_r}),
+the recorded PRT theorem gives
+  W_P(X)/X -> c(alpha),
+where c(alpha)=0 for irrational alpha and is explicitly nonzero
+for rational alpha.
+
+In particular, P(Z)=0 implies alpha=0 and c(alpha)=1/6.
+
+New receiver:
+  PRT_ZERO_LIMIT(P) -> Irrational(P(Z)).
+
+This extends the value-only harmonic-polynomial detector to every
+finite derivative-polynomial observable, on paper. The exact
+Prime_Roots.tex source artifact remains absent from the inspected
+GGDMRH directory, and no Lean theorem/worker receipt is claimed.
+
+61.2 REQUIRED PRT-TO-PNT-DAI TRANSFORM
+
+PNT-DAI moment annihilation currently controls
+  M_P(s)=sum_n Lambda(n)b_P(n-1)n^(-s)
+on Re(s)>1.
+
+The PRT statistic instead uses the prime-root-restricted Bernoulli
+staircase B_2({r alpha_r}). To use PRT as the terminal arithmetic
+detector, prove a transform:
+  PNT_DAI_RELATION_MOMENT_ADMISSION
+    -> PRT_ZERO_LIMIT(P).
+
+No such transform is presently available. It must preserve:
+  - all-prime versus prime-root restriction;
+  - von-Mangoldt prime-power versus prime-only weighting;
+  - the polynomial approximation alpha_r;
+  - Bernoulli normalization and the logarithmic prime weight;
+  - the required limiting error uniformly in the finite support.
+
+PRT is therefore a powerful optional receiver, not yet an attached
+consequence of the PNT-DAI moment theorem.
+
+61.3 MONTGOMERY LOCAL-PRIME-MOMENT SOURCE AUDIT
+
+Source:
+  Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/
+  MONTGOMERY_LOCAL_PRIME_MOMENTS.md
+  blob:
+    37440d1b100f6324957aa6cbff91c41b7d6a1238
+
+Exact Li_89--Li_94 identities include:
+  - compact smooth prime wavelet P_h(t);
+  - exact smoothing-difference identity;
+  - dyadic telescoping of smoothed prime error;
+  - unconditional prime-power removal from the telescoping receiver;
+  - RH-conditional low-amplitude and derivative bounds;
+  - exact finite signed fourth-prime-correlation expansion;
+  - King-weight perturbation estimate.
+
+The two key Li_92 hypotheses remain OPEN:
+  NEAR:
+    uniform 2k_h-th moment bound for H<=h<Y^10;
+  FAR:
+    uniform fourth-moment bound for Y^10<=h<exp(Y).
+
+The dossier explicitly says these are not established consequences
+of RH, ELI, AHVRPNT or King's theorem. Under RH plus NEAR/FAR it
+derives the sharp ordinary Montgomery upper envelope. The lower
+extremum is a separate condition.
+
+61.4 PNT-DAI WEIGHT AS AN EXPONENTIAL-POLYNOMIAL TEST
+
+For finite P-gradient coefficients a_(k,m), define
+  K_(P,s)(t)
+    =sum_(k,m in I) a_(k,m)(-1)^m
+       t^m exp(-(s+2k+3)t).
+
+Then exactly:
+  M_P(s)
+    =integral_(1,infinity) K_(P,s)(log x) dpsi(x),
+where
+  psi(x)=sum_(n<=x)Lambda(n).
+
+Writing
+  G(t)=psi(exp t)-exp t=exp(t/2)E(t),
+and using Stieltjes integration by parts on [0,infinity),
+  M_P(s)
+    = integral_0^infinity K_(P,s)(t)e^t dt
+      + K_(P,s)(0)
+      - integral_0^infinity exp(t/2)E(t)K'_(P,s)(t)dt,
+for Re(s)>1, with the endpoint convention psi(1)=0.
+
+This is an exact weighted prime-error representation. It shows
+precisely how the P-gradient moment transform samples the ordinary
+Montgomery error function through a finite exponential-polynomial
+kernel.
+
+The Montgomery local wavelets P_h could control this pairing if
+one proves a compact-window synthesis identity expressing
+K_(P,s) against their dyadic wavelet differences, with a remainder
+uniform over the finite coordinate support and compact s-sets in
+Re(s)>1.
+
+No such P-gradient wavelet synthesis theorem is in Li_89--Li_94.
+Even after it is proved, NEAR/FAR give quantitative estimates;
+an additional relation-sensitive identity is needed to obtain exact
+M_P(s)=0 from Relation(P).
+
+61.5 FOUR-PROVIDER ATTACHMENT MATRIX — REVISED
+
+| Provider | Exact contribution | Open attachment |
+|---|---|---|
+| Mangoldt | Exact Lambda coefficients and Dirichlet-series reconstruction | Instantiate actual principal AHVR data |
+| AHVRPNT | Prime-power moments, Euler-germ derivatives, fixed-test zero reconstruction | P-gradient moving-test / relation transfer |
+| Montgomery | Prime wavelets, explicit formula, NEAR/FAR sufficient moment bounds | Prove NEAR/FAR and P-gradient wavelet synthesis |
+| PRT | Prime-root sparsity and derivative-polynomial Bernoulli detector | Prove PNT-DAI response implies PRT zero limit |
+
+The best combined candidate chain is now:
+  Mangoldt exact coefficient model
+    -> AHVRPNT principal prime-power representation
+    -> Montgomery wavelet control of the weighted prime-error pairing
+    -> PNT-DAI relation-sensitive annihilation
+    -> PRT derivative-observable rationality detector
+    -> OZDI.
+
+This chain is still a proposed composition. In particular PRT's
+zero-limit input is not derived by the currently indexed PNT-DAI
+receiver, and Montgomery's NEAR/FAR providers remain open.
+
+61.6 CORRECTION — DO NOT PROMOTE ORDINARY MONTGOMERY TO A GENERALIZED PNT
+
+The ordinary target
+  MONTGOMERY_MAXIMAL_PNT
+and graded target
+  UNIVERSAL_GRADED_MONTGOMERY
+are distinct.
+
+AM128 assumes AHVRPNT and RH, then requires three further open
+graded roots (grade lattice, uniform explicit-formula tail, and
+phase recurrence). The local Li_92 NEAR/FAR moment conditions are
+another explicit sufficient route for the ordinary upper envelope.
+
+None of these, without the P-gradient grade identification and
+relation-sensitive step, implies PNT_DAI_RELATION_MOMENT_ADMISSION.
+
+No target or endpoint status is changed by this cross-inference.
+
+================================================================================
+62. TWENTY-FIFTH-PASS STATUS
+================================================================================
+
+New on-paper deduction:
+  PRT's prime-root Bernoulli detector extends to every finite
+  polynomial in zeta^(m)(2k+3), using truncated Dirichlet series and
+  the required R*error -> 0 approximation rate.
+
+New exact representation:
+  PNT-DAI's P-gradient moment transform is a weighted Stieltjes
+  pairing of the ordinary Mangoldt prime-error function against a
+  finite exponential-polynomial kernel.
+
+New source audit:
+  Montgomery Li_89--Li_94 supplies exact wavelet identities and
+  open NEAR/FAR moment providers, not an already proved PNT-DAI
+  compatibility theorem.
+
+No WX endpoint is closed. No Lean execution, worker result, kernel
+audit, or evidence promotion is claimed.
+
+Active parent:
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints in this parent: 8.
+
+Remaining WX endpoints: 8
