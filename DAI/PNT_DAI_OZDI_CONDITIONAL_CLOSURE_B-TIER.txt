@@ -3933,3 +3933,100 @@ Evidence status:
   Source published and read back. No native Lean/Lake/kernel check.
   No worker result or evidence promotion.
 Remaining WX endpoints: 3
+
+
+================================================================================
+52. DISCRETE SHIFT-TAIL EQUIVALENCE — CONTINUOUS PNT-DAI REDUCED TO COUNTABLE TESTS
+================================================================================
+
+Detailed derivation:
+  DAI/PNT_DAI_DISCRETE_SHIFT_ADMISSION.md
+
+52.1 SHIFT RESPONSE
+
+For a finite relation P with support I and evaluated gradient
+  g_(k,m)=(partial_(k,m)P)(Z),
+define:
+  S^a Z(k,m)=zeta^(m)(2k+2a+3),
+  D_P(a)=sum_(k,m in I)g_(k,m)zeta^(m)(2k+2a+3).
+
+The canonical Mangoldt moment-test vector at s=2a is exactly S^a Z:
+  (-1)^m D.moment(m,2a+2k+3)
+    =zeta^(m)(2k+2a+3).
+
+Therefore:
+  D_P(a)=PFunctional(P.vars,P,S^a Z).
+
+52.2 TAIL TOTALITY
+
+The arithmetic shift-orbit totality proof in secondgen/P_NATIVE_IDENTIFIED_B-TIER.txt §46 extends to every tail a≥A, A≥1.
+
+If c_i annihilates all shifts a≥A, Dirichlet expansion gives
+  sum_n C_n n^(-2a)=0,
+where
+  C_n=sum_i c_i(-log n)^(m_i)n^(-(2k_i+3)).
+
+The finite support bound gives sum_n |C_n|n^(-2A)<∞. Multiply by N^(2a), induct on N, and apply dominated convergence to obtain C_N=0 for every N. The finite exponential-polynomial separation theorem then gives c_i=0. Thus:
+  span_C{S^a Z|_I:a≥A}=C^I.
+
+In particular, the positive tail a≥1 is total; the a=0 sample is unnecessary.
+
+52.3 EQUIVALENCE OF CONTINUOUS AND DISCRETE ADMISSION
+
+For each finite P:
+  [D_P(a)=0 for all integers a≥1]
+    -> [g=0]
+by tail totality.
+
+If g=0, then every complex moment test vanishes:
+  sum_(k,m)g_(k,m)zeta^(m)(s+2k+3)=0
+for every Re(s)>1.
+
+Conversely, the full PNT-DAI condition implies the discrete tests by s=2a.
+
+Hence:
+  PNT_DAI(D)
+  iff for every numerical relation P(Z)=0,
+       D_P(a)=0 for every integer a≥1
+  iff for every numerical relation P(Z)=0,
+       gradient(P)(Z)=0.
+
+This is an exact equivalence for the canonical moment data. It does not weaken the conjectural strength: the discrete annihilation condition is itself equivalent to OZDI after the existing minimal-relation argument.
+
+52.4 GENERATING FUNCTION
+
+  H_P(z)=sum_(a≥0)D_P(a)z^a
+        =sum_(n≥1)b_P(n-1)/(1-z/n²), |z|<1.
+
+The positive-tail discrete admission says:
+  H_P(z)=D_P(0), not necessarily H_P≡0.
+
+For homogeneous positive-degree P with P(Z)=0, Euler's identity gives D_P(0)=0, hence H_P≡0. For nonhomogeneous P, do not infer D_P(0)=0 from P(Z)=0; cancellation between homogeneous components and the constant term remains.
+
+The direct tail-totality proof handles nonhomogeneous P without a homogeneous decomposition.
+
+52.5 AHVR CONSEQUENCE AND THE TRUE REMAINING OBSTRUCTION
+
+The principal AHVR zero-ordinate representation in DAI/RH_AHVR_GP_SQUARE_POLE_CLOSURE_B-TIER.txt §19 reconstructs each real shifted value:
+  zeta^(m)(2k+2a+3)
+as a finite expression in principal zero-resolvent logarithmic jets plus explicit Gamma/pole factors.
+
+Thus each discrete D_P(a) has an explicit principal AHVR representation. The analytic transfer target can be narrowed from a continuum of complex s to:
+  PNT_DAI_AHVR_DISCRETE_SHIFT_TRANSFER:
+    Relation(P) + selected RH/AHVR hypotheses
+      -> D_P(a)=0 for every integer a≥1.
+
+But this is not obtained from AHVR's fixed-test weak convergence or from P(Z)=0 alone. It is equivalent in strength to full relation-sensitive admission because the shift tail is total. The exact unresolved issue is why a numerical relation at Z forces the gradient covector to annihilate every positive arithmetic shift vector.
+
+Geometric restatement:
+  span_C{S^a Z:a≥1}=C^I,
+so if every relation gradient annihilates all these shifts, it must be zero. The premise that it annihilates them is precisely the relation-persistence / analytical admission obligation.
+
+52.6 CORRECTION TO THE "CONTINUOUS UNIFORMITY" PRIORITY
+
+We do not need to prove a uniform-in-s P-dependent moving-test theorem as the first receiver. A direct discrete shift-transfer is sufficient. The continuous completed-zeta/Mangoldt representation remains a provider route, but it is stronger than necessary at the receiver interface.
+
+This is a proof-engineering reduction, not a reduction in logical strength:
+  full half-plane annihilation <-> positive integer shift-tail annihilation.
+
+Remaining WX endpoints: 3
