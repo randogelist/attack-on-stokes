@@ -2936,3 +2936,329 @@ Active parent:
   DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+28. SEVENTH-PASS PREINDEX — AHVRPNT REMAINING MODULES, FULL AHVR AXIOM REGISTER, ZETA-7 SIDE BRANCH
+================================================================================
+
+This pass fills in the remaining AHVRPNT modules and records the exact
+historical AHVR endpoint contract as it appears in the odd-zeta axiom
+register. It also indexes the existing Zeta(7)-specific conditional
+Lean branch, while keeping it separate from the universal OZDI parent.
+
+28.1 AHVRPNT — PRIME RESPONSE
+
+Source:
+  LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/
+  project/src/AHVRPrimeResponse.lean
+
+Blob:
+  f470eb934e3f6bc24280c0a29dff690a62beaf86
+
+Declarations:
+  exactResponse                              line 14
+  weightedStatistic                          line 17
+  exactResponse_continuous                   line 20
+  zeroStatistic_from_logDerivative           line 37
+
+Role:
+  Defines the exact character response and its pairing with compactly
+  supported test functions. This is the statistic layer consumed by
+  the prime-power and zero-counting reconstruction.
+
+28.2 AHVRPNT — EULER RESPONSE
+
+Source:
+  .../project/src/AHVRPrimeEuler.lean
+
+Blob:
+  7de4081496b64dfb3649d25678f9562e34f9b1d2
+
+Declarations:
+  characterResponse_euler                    line 117
+  correctedResponse_tendsto_euler            line 155
+
+Role:
+  Identifies the character response with its Euler-germ expression
+  and records the corrected response limit. The earlier declarations
+  in this module are local definitions/auxiliary lemmas; these two
+  are its principal named exported theorems.
+
+28.3 AHVRPNT — MELLIN CONTINUATION
+
+Source:
+  .../project/src/AHVRPrimeContinuation.lean
+
+Blob:
+  9a713234f7c42d627ac1e777017b30f52fb068d8
+
+Declaration:
+  fullMellin_eq_correctedResponse             line 161
+
+Role:
+  Under the explicit RawCharacterEstimate and primitive-character
+  hypotheses, identifies the full Mellin transform with the corrected
+  response/completion expression in Re(s)>1/2.
+
+This is conditional on the stated character error estimate; it is not
+an unconditional additive-phase estimate or a P-gradient relation
+annihilation theorem.
+
+28.4 AHVRPNT — EXPLICIT FORMULA AND ZERO COUNTING
+
+Source:
+  .../project/src/AHVRPrimeExplicitFormula.lean
+
+Blob:
+  92ee796ad90d93406b1bae0666df5c80b19ff6e5
+
+Declarations:
+  IsTruncatedLZeroSet                         line 19
+  truncatedLZeroSum                           line 24
+  TruncatedCharacterExplicitFormula           line 29
+  CharacterReciprocalZeroBound                line 35
+  norm_truncatedLZeroSum_le                   line 39
+  rawCharacterEstimate_of_truncatedExplicitFormula line 76
+  CharacterDyadicZeroCount                    line 135
+  reciprocalZeroBound_of_dyadicCount          line 141
+  zeroCountingMeasure_from_primePowers_of_explicitFormula_and_zeroCounts line 198
+
+Role:
+  Provides the truncated L-zero sum, explicit-formula contract,
+  reciprocal-zero bound, and route from explicit formula plus
+  zero-counting control to prime-power zero-statistic convergence.
+
+Proof dependency:
+  The theorem rawCharacterEstimate_of_truncatedExplicitFormula
+  requires the explicit formula and reciprocal zero bound. The latter
+  is supplied by the dyadic zero-count estimate. These are concrete
+  analytic hypotheses; do not erase them when composing the theorem.
+
+28.5 AHVRPNT — DYADIC ZERO COUNT
+
+Source:
+  .../project/src/AHVRPrimeCount.lean
+
+Blob:
+  37e8c33747c2ac87474433ad8cd172a39c160062
+
+Declarations:
+  CharacterDyadicZeroCount                    line 35
+  characterDyadicZeroCount_of_ahvr            line 35
+  zeroCountingMeasure_from_primePowers_of_explicitFormula line 92
+
+Role:
+  Exports the dyadic zero-count consequence of full AHVR and combines
+  explicit formula/zero-counting inputs for the prime-power statistic.
+
+28.6 AHVR — PRINCIPAL AND FULL CHARACTER WITNESSES: EXACT INPUT CLASSIFICATION
+
+Source record:
+  attack-on-zeta-odd/A-Tierable-Axioms.txt
+  blob:
+    4c2a371fd4bdc132cea209cf04bcc2d19f42fb40
+  excerpted historical source package:
+    AHVR-4330-v6.zip, project/src/AHVRBuild.lean and AHVRForward.lean
+  Lean/Mathlib pin recorded by the register:
+    Lean 4.33.0 / Mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+
+Exact contract declarations in namespace AHVR, as transcribed in the
+A-Tierable-Axioms source register:
+
+  CharacterWitness χ ι γ
+  ArithmeticHilbertVectorResolvent
+  NonprincipalDivisorSupply
+  principal_character_ahvr
+  arithmeticHilbertVectorResolvent_of_nonprincipal_expansions
+  textbookGRH_of_arithmeticHilbertVectorResolvent
+
+Logical content:
+  - principal_character_ahvr supplies a separate principal-character
+    witness using xiOrdinate;
+  - full ArithmeticHilbertVectorResolvent quantifies over every
+    primitive character and requires a CharacterWitness;
+  - arithmeticHilbertVectorResolvent_of_nonprincipal_expansions
+    consumes NonprincipalDivisorSupply;
+  - textbookGRH_of_arithmeticHilbertVectorResolvent derives the
+    textbook generalized RH conclusion from the full AHVR package.
+
+Evidence boundary:
+  A-Tierable-Axioms.txt is a source-signature register, not the original
+  Lean implementation. Its own header states the declarations are
+  copied from an archived package and that no archive hashing or
+  compilation was performed in that audit. Do not treat the text
+  register as a current source module or a new native verification.
+
+The pinned AHVRPNT principal theorem is narrower:
+  principal_zeroCountingMeasure_from_primePowerMoments
+requires no full AHVR argument in its signature.
+The general characterwise theorem consumes full AHVR. Preserve this
+principal/general distinction.
+
+28.7 ZETA(7) CONDITIONAL AHVRPNT SIDE BRANCH
+
+These are real Lean source files in attack-on-zeta-odd, but they form a
+separate specialized conditional route. They are not the universal
+finite shifted P-gradient/OZDI parent.
+
+A. ZetaOddConditional.lean
+   blob:
+     89a9d4c5b6f334ebe5c6c29d00a0e92eed6312f2
+   declarations:
+     zetaSeven
+     harmonicSeven
+     gramMatrix
+     momentMatrix
+     determinantValue
+     determinantApproximant
+     phase
+     principalResidue
+     additivePhase
+     regularizedPrimeSeries
+     mixedCircleEnergy
+     defect
+     diskMaximum
+     innerMaximum
+     outerMaximum
+     obstructionRate
+     CofinalSubexponential
+     CircleProviders
+     cofinalSubexponential_mono
+     cofinalSubexponential_sqrt
+     rationalityForcesExponentialNorm
+     irrationalOfNormAdmission
+     HVR_GP_AHVRPNT_ZETA7_IRRATIONALITY
+     packetVariation
+     HVR_MIXED_GAUSS_PACKET_CELL_READOUT
+
+   Role:
+     Builds a Zeta(7)-specific conditional obstruction from a mixed
+     prime/Mellin circle budget and norm-admission provider package.
+     Inspect the exact theorem hypotheses before using it as a
+     conditional receiver. It is not universal in k.
+
+B. ZetaOddExceptionalPhase.lean
+   blob:
+     e0d2287f1f3fe43822770b00ac02dbabfd7cfda8
+   declarations:
+     modulus
+     selectedNumerator
+     cutoff
+     residuePhase
+     residueCorrection
+     primeMass
+     residuePrimeSum
+     residuePrimeError
+     normalizedMagnitude
+     unitResidues
+     unitResidues_card
+     exceptionalSet
+     residueMeanSquare
+     exceptionalDensity
+     mem_exceptionalSet
+     exceptional_count_le_four_sum
+     exceptionalDensity_le_four_meanSquare
+     envelope
+     GRHSpecializedMeanSquare
+     GRH_AHVRPNT_EXCEPTIONAL_DENSITY
+     CoherenceProviders
+     rationality_eventually_exceptional
+     CofinalExceptionalExclusion
+     CofinalMeanSquareDominance
+     cofinalExclusion_of_GRH_meanSquare
+     ZETA7_IRRATIONAL_OF_COFINAL_EXCEPTIONAL_EXCLUSION
+     GRH_AHVRPNT_ZETA7_EXCEPTIONAL_PHASE_EXCLUSION
+
+   Role:
+     Specialized rational-phase residue decomposition and exceptional
+     density estimate for Zeta(7), conditional on the GRH specialized
+     mean-square and cofinal coherence/exclusion inputs.
+
+Scope:
+  These Zeta(7) branches may be useful testbeds for the AHVRPNT
+  additive-phase adapter. They do not prove the all-k OZDI statement,
+  and their specialized CX assumptions must not be silently promoted
+  into the universal DAI_OZDI parent.
+
+C. Zeta7Spine.lean
+   blob:
+     f17c12557330140caac1949147eaa96f41a6817d
+   imports:
+     Zeta7Spine.PolynomialLattice
+     Zeta7Spine.QuadraticDecay
+     Zeta7Spine.FactorBudget
+     Zeta7Spine.SquareBudget
+     Zeta7Spine.PolynomialBridge
+     Zeta7Spine.SquareBudgetBridge
+     Zeta7Spine.ZetaSevenBridge
+     Zeta7Spine.DenominatorBridge
+     Zeta7Spine.CanonicalNormalization
+     Zeta7Spine.AffineMomentDeterminant
+     Zeta7Spine.NormalizedFiniteBridge
+     Zeta7Spine.NormalizedCofinalBridge
+     Zeta7Spine.LagrangeRemainder
+     Zeta7Spine.WeightedVandermonde
+     Zeta7Spine.PartialFractionBridge
+     Zeta7Spine.LeadingCoefficientBridge
+     Zeta7Spine.PositivePolynomialIntegral
+     Zeta7Spine.PolynomialMomentFunctional
+     Zeta7Spine.RationalSeedBridge
+     Zeta7Spine.ActualMomentCertificate
+     Zeta7Spine.CofinalLogMargin
+     Zeta7Spine.RecoveryRateBudget
+     Zeta7Spine.RecoveryClosureBridge
+
+   Role:
+     This is a separate Zeta(7) finite/moment certificate spine.
+     Its root imports identify the module graph; each imported child
+     must be separately inspected for declarations and proof status
+     before claiming a completed theorem.
+
+28.8 INTEGRATION CONSEQUENCE FOR THE OZDI PARENT
+
+The additional AHVRPNT modules make the prime-power reconstruction
+chain more complete:
+  prime arithmetic
+    -> Euler response
+    -> Mellin continuation
+    -> explicit formula / zero counts
+    -> prime-power response and moments
+    -> boundary/zero-statistic reconstruction.
+
+They still do not provide the missing relation-sensitive implication:
+  Relation(P) -> BoundaryBounded(P).
+
+The Zeta(7) side branches may offer a controlled exceptional-phase
+laboratory, but they are not a substitute for the universal P-gradient
+receiver.
+
+No 4D radial-Laplacian Lean endpoint was found in this pass.
+No GP-Stokes AX21 Lean implementation was found.
+No exact GP/KING/SOLOBOLO common-carrier Lean adapter was found.
+
+================================================================================
+29. SEVENTH-PASS STATUS
+================================================================================
+
+This pass adds:
+  - AHVRPrimeResponse exact declarations;
+  - AHVRPrimeEuler exact declarations;
+  - AHVRPrimeContinuation Mellin identity;
+  - AHVRPrimeExplicitFormula and zero-counting contracts;
+  - AHVRPrimeCount dyadic zero-count declarations;
+  - archived AHVR CharacterWitness / full AHVR / principal witness
+    signature register with explicit archive-evidence boundary;
+  - Zeta(7) conditional and exceptional-phase Lean side branches;
+  - Zeta7Spine root import map.
+
+It closes no mathematical WX endpoint. It creates no Lean worker
+receipt and no evidence promotion.
+
+Active parent:
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints remain the eight entries in Section 14:
+  8.
+
+Remaining WX endpoints: 8
