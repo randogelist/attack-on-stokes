@@ -13,8 +13,22 @@ theorem weakKings_implies_polynomialIrrationality
     hPNT.factorial.eventually_dvd_factorial q hq
   obtain ⟨j, hj, hzero⟩ := hB f hf J hJ2
   have hdiv : q ∣ Nat.factorial j := hfactorial j hj
-  have hone :=
-    hPNT.rationalPhaseLimit f hf j a q hq hdiv hvalue
+  have hL : 0 < Nat.factorial j := Nat.factorial_pos j
+  have hphase :
+      ∀ σ : ℝ,
+        S.twistedLogDerivative f j σ =
+          S.untwistedLogDerivative j σ :=
+    S.rationalPhaseCollapse f j a q hq hdiv hL hvalue
+  let U : ℝ → ℂ := fun σ =>
+    ((σ - 1 : ℝ) : ℂ) * S.untwistedLogDerivative j σ
+  let T : ℝ → ℂ := fun σ =>
+    ((σ - 1 : ℝ) : ℂ) * S.twistedLogDerivative f j σ
+  have heq : U =ᶠ[nhdsWithin 1 (Set.Ioi 1)] T := by
+    filter_upwards [] with σ
+    simp [U, T, hphase σ]
+  have hone0 := hPNT.untwistedAbelianLimit j
+  have hone : Tendsto T (nhdsWithin 1 (Set.Ioi 1)) (𝓝 (1 : ℂ)) :=
+    hone0.congr' heq
   have hEq : (0 : ℂ) = 1 :=
     tendsto_nhds_unique hzero hone
   exact zero_ne_one hEq
