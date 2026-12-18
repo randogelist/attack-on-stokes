@@ -128,3 +128,22 @@ Seven corrected, disjoint request files were published in one push and individua
 GitHub Actions created workflow run `50395456317` for admission commit `ef414c8da65ff060d81e1b4275fa5ab9d73b653f`; at the single post-publication read it was `queued`. This is the hosted workflow state only. It does not prove that the private planner started or that any native worker request reached QUEUED/RUNNING.
 
 All seven request payloads were read back with exact repository, source commit, package, target, and worker bindings. No native compiler result is yet available for Round 4.
+## Pre-Lean round 5 — post-correction audit and admission readback
+
+Audited the current ten source modules on `main` at source-tree head `7645a3d38cc8caf4955b37b6b90e19873ecfc517`. All ten module files were read back; each has one expected namespace, a closing namespace declaration, and no literal `sorry`, `admit`, or `axiom` command. The ten individual Lake targets remain registered and `defaultTargets = [SecondgenPreLean]` is unchanged. The package toolchain remains `leanprover/lean4:v4.33.0`.
+
+Seven corrected request payloads were independently read back from scheduler commit `ef414c8da65ff060d81e1b4275fa5ab9d73b653f`: A2 and A5–A10. All seven have exactly the intended repository (`randogelist/attack-on-stokes`), package (`secondgen`), source commit (`35b3a72ea9ec99c27d2d38013673e346075756db`), one-module target, and worker (`leaner-e-01`). The source commit exists. These requests are the current corrected resubmissions; no duplicate requests were created in this audit.
+
+Round 5 static review findings:
+
+- A2 now avoids the incorrectly referenced `MvPolynomial.eval₂` constant and uses a ring-hom evaluation interface with an explicit generator law. This is a source contract, not yet the Bell identity proof.
+- A5 now represents the positive-base decay using `Real.exp (-α * Real.log n)`; the asymptotic separation theorem remains unproved.
+- A6 uses `tsum (fun n => ...)` and imports the complex topology instance; convergence bounds and the Stieltjes expansion remain unproved.
+- A7 imports the real topological-ring, topology basics, and complex topology modules before defining `C(Set.Icc 0 1, ℂ)`. Stone–Weierstrass and measure uniqueness remain unproved.
+- A8 imports the real topological-ring, Lebesgue measure, measure topology, and interval-integral modules. The scalar Laplace identity and Fubini theorem remain unproved.
+- A9 uses `[SeminormedRing A] [NormedAlgebra ℂ A]`, matching the class prerequisites identified in the pinned Mathlib source. The resolvent derivative hierarchy remains unproved.
+- A10 no longer names unresolved `Matrix.det` or `Matrix.trace` declarations in the core contract; it parameterizes determinant and trace maps. The concrete Matrix adapters and Jacobi proof remain open.
+
+Submission decision: A2 and A5–A10 are already resubmitted with immutable request IDs, so no duplicate retry was emitted. A1, A3, and A4 retain their prior successful native build receipts; their sources are unchanged in the corrected source revision.
+
+No CI/GitHub execution state was polled during this round. The existing corrected request set has publication/readback evidence only; native execution results for the corrected source remain UNKNOWN.
