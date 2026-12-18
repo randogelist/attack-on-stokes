@@ -18,7 +18,7 @@ The Lean module namespace is PAdmissionOZI. The human-readable research folder u
 
 The source keeps three inputs visible:
 
-1. StrongKGRHCofinal: the polynomial KGRH cofinal CX.
+1. StrongKGRHCofinal: the polynomial KGRH cofinal CX. Each certificate now explicitly carries a continuation function, differentiability on Re(s)>1/2, nonvanishing there, agreement of its logarithmic derivative with the initial Dirichlet-series logarithmic derivative on Re(s)>1, and continuity at s=1.
 2. PNTAbelianProvider: the exact fixed-modulus PNT-AP Abelian limit for rational phases, plus factorial divisibility cofinality.
 3. MinimalPolynomialComposition: the classical algebra adapter that turns an algebraic observable value into a zero-valued nonconstant rational polynomial observable.
 
