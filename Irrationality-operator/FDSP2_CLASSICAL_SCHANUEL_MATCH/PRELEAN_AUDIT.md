@@ -20,6 +20,11 @@ selected from the FDSP2 family. It does not assert universal Schanuel.
 
 ## Spine and dependencies
 
+The common analytic layer has been extracted into the separate opt-in
+`FDSP2_ANALYTIC_FOUNDATION` library. The active classical target no longer
+imports modules from `PARTIAL_SCHANUEL`; the old Ax-oriented package is
+preserved independently.
+
 - Functional.lean: wraps the selected zero-order, fixed-dilation branch
   family extracted from FDSP2_HYPERTRANSCENDENCE_GERMS via
   PARTIAL_SCHANUEL.branchGerms_independent.
@@ -69,7 +74,9 @@ These are not needed for the requested lower bound n.
    intermediate-field embedding.
 4. Confirm the Cardinal.mk (Fin n) simplification in the trdeg lower bound.
 5. Check the exact Lake target against the pinned Mathlib 4.33 dependency.
-6. Reconcile the FDSP2 parent source's repository evidence with the project's
+6. Confirm the copied analytic foundation modules elaborate as a standalone
+   opt-in library and remain definitionally aligned with the reviewed source.
+7. Reconcile the FDSP2 parent source's repository evidence with the project's
    separate A-Tier foundation record before any parent-dependent final
    certification.
 
