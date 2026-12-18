@@ -1011,3 +1011,86 @@ kernel verification is claimed. The exact conditional theorem remains
 conditional on classical RH and the two explicit CX remainders.
 
 Remaining WX endpoints: 1
+
+
+## 33. Native CI run diagnosis and dependency-closure repair
+
+### Observed failed run
+
+Request:
+  p-admission-conditional-e01-r2
+GitHub run:
+  50326144025
+Worker:
+  leaner-e-01
+Target:
+  +FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalAdmissionCheck:leanArts
+Observed terminal state:
+  FINISHED / build / exit_code=1
+
+The runner startup and request admission succeeded. The failure was in
+the Lean build, not in runner availability.
+
+### Compiler defects found
+
+The request log identified three errors in
+`FDSN_OZDI_PRIME_LIFT.PrimeLift`:
+- malformed row-expression parse;
+- negated existential used as though it were a pointwise hypothesis;
+- unresolved prime-derivation evaluation equality.
+
+It also showed unused prime-derivation/algebraic-criterion imports and
+their unrelated sorry warnings.
+
+### Source repair
+
+`PrimeLift.lean` was reduced to the exact P-admission interface:
+- logarithmic prime row;
+- `PrimeRowsIndependent`;
+- prime witness theorem from finite linear independence;
+- predecessor coefficient identity.
+
+The unused FDSN derivation and algebraic-independence adapter layer was
+removed from this target. The existential contradiction is now explicitly
+constructed pointwise, and the coefficient identity is normalized after
+the predecessor cast rewrites.
+
+### Dependency-closure repair
+
+The first run expanded to 8,833 Lake jobs because
+`SelectedAXInputs` imported broad `Mathlib` and the RemoteQQRH packet.
+The packet's downstream imports failed and propagated into the target.
+
+The conditional P-admission target no longer imports:
+- `AX_main`;
+- `SelectedAXInputs`;
+- `PrimePowerMoments`;
+- `PrimePowerAdmission`;
+- the RemoteQQRH library.
+
+Instead, the RH-to-moment implication is an explicit CX, as requested.
+The selected classical RH CX is retained. The two arithmetic CX inputs
+are relation-sensitive moment annihilation and prime-row independence.
+
+The Lake library now has only the exact target root
+`ConditionalAdmissionCheck` and the eight direct source modules required
+by its import closure. The PrimeLift library now has only the PrimeLift
+root and glob. The broad RemoteQQRH library remains available to other
+project targets but is not pulled into this conditional admission build.
+
+### Frozen repaired source
+
+  source commit = e421aaf95eb933701b4cf4c22dd9bb304e2b3395
+  toolchain = Lean 4.33.0
+  package = BKQRH_OZI
+  target = +FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalAdmissionCheck:leanArts
+
+Static readback confirmed all direct target modules, the exact target
+root/globs, the pinned toolchain and unchanged Mathlib manifest.
+
+No native retry result is yet observed. This repair is source preparation,
+not compilation or kernel evidence. The conditional capstone remains
+dependent on classical RH and the two explicit CX assumptions; the
+AHVRPNT spectral identification remains an integration obligation.
+
+Remaining WX endpoints: 1
