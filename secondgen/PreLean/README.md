@@ -22,3 +22,7 @@ This directory contains static mathematical preparation and source candidates. I
 3. Audit the Apéry companion against the exact classical normalization.
 4. Define the finite polynomial relation ideal and differential P-functional.
 5. Only then add AHVRPNT and QQRH adapters.
+
+- [PFunctional.lean](Spine/Admission/PFunctional.lean): finite-coordinate
+  polynomial evaluation, its exact relation ideal, evaluated formal gradient,
+  and a finite tangent P-functional. No separation theorem is asserted.
