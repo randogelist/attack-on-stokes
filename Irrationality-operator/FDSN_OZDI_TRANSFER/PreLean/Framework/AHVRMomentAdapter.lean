@@ -19,7 +19,6 @@ noncomputable section
 namespace FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
 
 open CX01OZDI
-open FDSNOZDIPrimeLift
 
 /-- Abstract principal logarithmic moment data with the exact Dirichlet
 series law needed by the adapter. The intended source instance is
