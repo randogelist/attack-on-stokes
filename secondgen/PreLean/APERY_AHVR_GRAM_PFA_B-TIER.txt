@@ -1419,3 +1419,39 @@ advanced. They remain immutable historical requests and are not reused as
 evidence for the current tree.
 
 No CI request has yet been admitted against the current source commit.
+
+
+PRELEAN CI ADMISSION — R5 REQUESTS PUBLISHED
+--------------------------------------------
+
+Three fresh immutable requests were added to randogelist/test/main:
+
+  C1 secondgen-prelean-c1-gpgram-e01-r5
+     +PreLean.Spine.Arithmetic.GPFiniteGram:leanArts
+
+  C2 secondgen-prelean-c2-apery-e01-r5
+     +PreLean.Spine.Arithmetic.AperyAnchor:leanArts
+
+  C3 secondgen-prelean-c3-pfunctional-e01-r5
+     +PreLean.Spine.Admission.PFunctional:leanArts
+
+Exact shared binding:
+  repository = randogelist/attack-on-stokes
+  source commit = 590ab7309dcccaa18ea5519b8c5cd974d321ff45
+  package = secondgen
+  worker = leaner-e-01
+
+All three request files were read back; their five fields match the
+intended immutable bindings. The R1-R4 requests remain historical and are
+not reused for this source revision.
+
+State:
+  SUBMITTED = confirmed by publication and readback.
+  QUEUED = UNKNOWN.
+  RUNNING = UNKNOWN.
+  FINISHED = UNKNOWN.
+
+No status was polled. No native build or Lean theorem verification is
+claimed. C4 PAdmissionNode remains gated on successful C1 and C3 results.
+
+Remaining WX endpoints: 6
