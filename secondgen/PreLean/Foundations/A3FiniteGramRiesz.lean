@@ -1,3 +1,4 @@
+import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
