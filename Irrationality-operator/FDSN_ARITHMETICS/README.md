@@ -85,11 +85,14 @@ not a theorem about arbitrary prescribed numerical complex tuples.
   independence, zeta and fixed-character specializations.
 - [Spine/FiniteRank.lean](Spine/FiniteRank.lean): finite relative-rank
   corollary.
+- [Spine/AxiomAudit.lean](Spine/AxiomAudit.lean): exact declaration-level `#print axioms` audit module, to be compiled natively.
 - [PRELEAN_AUDIT.md](PRELEAN_AUDIT.md): exact dependency, static-risk, and
   evidence audit.
 
 Lake target: `FdsnArithmetics`. It is opt-in and excluded from the existing
-default target.
+default target. The recursive `FDSN_ARITHMETICS.Spine.+` glob includes the
+separate `AxiomAudit` module; the canonical `main.lean` does not import the
+audit module, avoiding a proof/audit cycle.
 
 ## Dependency and assumption boundary
 
