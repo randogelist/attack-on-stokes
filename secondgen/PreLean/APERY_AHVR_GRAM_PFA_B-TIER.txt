@@ -279,7 +279,7 @@ Moment:
 
 Gram entry:
   sum_n w_n phi_(k,m)(n) phi_(l,r)(n)
-    = (-1)^(m+r) zeta^(m+r)(2k+2l+3).
+    = zeta^(m+r)(2k+2l+3).
 
 This replaces the previous +6 Gram exponent, which belonged to a different
 unweighted l2 feature embedding and was inconsistent with the canonical
