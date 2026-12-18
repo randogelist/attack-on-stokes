@@ -55,16 +55,16 @@ nonvanishing of von Mangoldt at primes. -/
 theorem canonical_moment_annihilation_to_prime_coefficients :
     MomentAnnihilationToPrimeCoefficients canonicalMomentFamily := by
   intro P hP hMoment q hq
-  have hAdmission : RelationImpliesMomentAnnihilation
-      canonicalPrincipalMomentData := by
-    intro P' hP' s hs
+  have hAdmission : ∀ s : ℂ, 1 < s.re →
+      pGradientMomentCombination canonicalPrincipalMomentData P s = 0 := by
+    intro s hs
     have h := hMoment s
     simpa [gradientMomentTransform, canonicalMomentFamily,
       pGradientMomentCombination] using h
   have hDirichlet :=
-    dirichletCoeff_zero_of_relation_moment_admission
+    dirichletCoeff_zero_of_single_relation_moment_admission
       canonicalPrincipalMomentData canonicalMomentReconstruction
-      hAdmission P hP hq.ne_zero
+      P hP hAdmission hq.ne_zero
   have hLambda :
       (ArithmeticFunction.vonMangoldt q.val : ℂ) ≠ 0 := by
     rw [ArithmeticFunction.vonMangoldt_apply_prime hq]
