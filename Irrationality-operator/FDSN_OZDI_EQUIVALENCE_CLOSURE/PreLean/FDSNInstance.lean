@@ -18,6 +18,8 @@ A(t₀/n²). The finite-point value identity below records this
 deformation exactly.
 -/
 
+set_option maxHeartbeats 1000000
+
 noncomputable section
 
 namespace FDSNOZDIFaithfulSpecialization
