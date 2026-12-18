@@ -153,14 +153,14 @@ theorem PNT_DAI_iff_AHVREulerCorrectionBalance :
       calc
         _ = ahvrEulerGermCombination P s := hId.symm
         _ = ahvrEulerCorrectionCombination P s := hBal
-    exact sub_eq_zero.mp (by
-      calc
-        ahvrEulerCorrectionCombination P s -
-            ahvrEulerCorrectionCombination P s =
-          (ahvrEulerCorrectionCombination P s -
-            pGradientMomentCombination ahvrPrincipalMomentData P s) -
+    calc
+      pGradientMomentCombination ahvrPrincipalMomentData P s =
+          ahvrEulerCorrectionCombination P s -
+            (ahvrEulerCorrectionCombination P s -
+              pGradientMomentCombination ahvrPrincipalMomentData P s) := by ring
+      _ = ahvrEulerCorrectionCombination P s -
             ahvrEulerCorrectionCombination P s := by rw [hEq]
-        _ = 0 := sub_self _)
+      _ = 0 := sub_self _
 
 #check ahvrEulerGermCombination
 #check ahvrEulerCorrectionCombination
