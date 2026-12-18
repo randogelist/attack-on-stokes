@@ -6,9 +6,9 @@ import Mathlib.Tactic.FunProp
 /-!
 # A7 — Hausdorff moment determinacy
 
-This module isolates the continuous-functional core. A finite complex
-measure is mapped to this functional by integration; that representation
-and its uniqueness are separate Riesz-measure adapter obligations.
+Moment vanishing is imposed on the actual monomial test functions.
+Polynomial density and uniqueness of the representing complex measure
+are kept as separate proof obligations.
 -/
 
 namespace Secondgen.Foundations.A7
@@ -16,20 +16,30 @@ namespace Secondgen.Foundations.A7
 abbrev TestSpace := C(Set.Icc (0 : ℝ) 1, ℂ)
 abbrev TestFunctional := TestSpace →L[ℂ] ℂ
 
-/-- The n-th monomial, restricted to the compact unit interval. -/
 def monomial (n : ℕ) : TestSpace :=
   ⟨fun x => (x : ℂ) ^ n, by fun_prop⟩
 
-/-- Moment-vanishing condition on a continuous test functional. -/
+def PolynomialSubspace : Submodule ℂ TestSpace :=
+  Submodule.span ℂ (Set.range monomial)
+
 def VanishesOnMonomials (L : TestFunctional) : Prop :=
   ∀ n : ℕ, L (monomial n) = 0
 
-/-- The conclusion required from polynomial density and continuity. -/
+def VanishesOnPolynomials (L : TestFunctional) : Prop :=
+  ∀ f, f ∈ PolynomialSubspace → L f = 0
+
 def AnnihilatesAllTests (L : TestFunctional) : Prop :=
   ∀ f : TestSpace, L f = 0
 
-/-- Exact core implication for Hausdorff moment determinacy. -/
+/-- Density is the exact Stone-Weierstrass input. -/
+def PolynomialDensity : Prop :=
+  Dense (PolynomialSubspace : Set TestSpace)
+
+/-- Core continuous-functional implication, conditional on the
+polynomial-density theorem. -/
 def HausdorffMomentCore (L : TestFunctional) : Prop :=
-  VanishesOnMonomials L → AnnihilatesAllTests L
+  PolynomialDensity →
+  VanishesOnMonomials L →
+  AnnihilatesAllTests L
 
 end Secondgen.Foundations.A7
