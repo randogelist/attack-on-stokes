@@ -361,3 +361,34 @@ validation. If Lake reports manifest inconsistency, stop and repair the
 manifest before running further batches.
 
 Remaining WX endpoints: 7
+
+
+CI REPAIR — LAKE CONFIGURATION AND FIRST-WAVE SCOPE
+---------------------------------------------------
+
+Corrected secondgen/lakefile.toml to declare both direct path dependencies:
+  NativeMathlib433
+  IrrationalityOperator
+
+This now matches the two entries in secondgen/lake-manifest.json. The
+manifest uses the same local path-package representation as the existing
+attack-on-zeta package.
+
+Simplified GPFiniteGram.lean for the first native batch:
+  - use the package's standard Mathlib umbrella import;
+  - retain finite weights, features, moments, Gram entries;
+  - retain the direct sum-of-squares nonnegativity proof;
+  - retain diagonal nonnegativity, symmetry and complex-bilinear pairing;
+  - defer the double-sum matrix expansion to a later isolated target.
+
+PAdmissionNode.lean now states its finite positivity obligation using the
+same gramQuadratic object, rather than depending on the deferred
+gramMatrixQuadratic expansion.
+
+The previous C1-C3 requests were bound to source commit
+b4602b208fe85558996715368690104efc0ce1f9 and are stale relative to these
+repairs. They are not modified. Fresh request IDs must bind the repaired
+source commit. No old request state has been polled or inferred.
+
+This is static repair only. Lake manifest consistency and all Lean proofs
+remain unverified until the authorized native worker runs.
