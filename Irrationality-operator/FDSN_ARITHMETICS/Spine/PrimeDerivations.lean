@@ -22,6 +22,24 @@ theorem FDSN_ARITHMETICS_PRIME_DERIVATION (p : Nat.Primes) :
       (∀ f, D f 1 = f p.val) :=
   primeLeibniz p
 
+/-- A fixed choice of the prime-indexed derivation for each prime. -/
+noncomputable def primeDerivation (p : Nat.Primes) :
+    ArithmeticFunction ℂ →ₗ[ℂ] ArithmeticFunction ℂ :=
+  Classical.choose (FDSN_ARITHMETICS_PRIME_DERIVATION p)
+
+/-- The chosen prime derivation satisfies Leibniz. -/
+theorem primeDerivation_leibniz (p : Nat.Primes)
+    (f g : ArithmeticFunction ℂ) :
+    primeDerivation p (f * g) =
+      f * primeDerivation p g + g * primeDerivation p f :=
+  (Classical.choose_spec (FDSN_ARITHMETICS_PRIME_DERIVATION p)).1 f g
+
+/-- The chosen prime derivation extracts the p-th coefficient at 1. -/
+theorem primeDerivation_extract (p : Nat.Primes)
+    (f : ArithmeticFunction ℂ) :
+    primeDerivation p f 1 = f p.val :=
+  (Classical.choose_spec (FDSN_ARITHMETICS_PRIME_DERIVATION p)).2 f
+
 end NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics
 
 end
