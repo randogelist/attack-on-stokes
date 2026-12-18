@@ -1983,3 +1983,194 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+26. DETERMINANT-WEIGHTED MULTI-TRACE LIFT OF THE P-FUNCTIONAL
+================================================================================
+
+This section develops a spectral representation that avoids any
+assumption that the native arithmetic eigenvalues 1/n^2 coincide
+with AHVR eigenvalues 1/(1+gamma_i^2).
+
+Work under the principal CharacterWitness for the actual xi
+occurrence family, hence under the explicit CX_RH dependency audited
+in Section 19.
+
+Let:
+  T e_i=(1+gamma_i^2)^(-1)e_i,
+  R(a)=T(I+(a^2-1)T)^(-1).
+
+Then:
+  R(a)e_i=(a^2+gamma_i^2)^(-1)e_i.
+
+For each integer r>=1 define:
+  S_r(a)=Tr(R(a)^r)
+        =sum_i (a^2+gamma_i^2)^(-r).
+
+Because R(a) is bounded and trace-class for a>0, every S_r(a)
+converges absolutely. Differentiating the diagonal terms locally
+uniformly gives:
+  S_r'(a)=-2ra S_(r+1)(a).
+
+Let:
+  q_r(a)=d^(r-1)/da^(r-1) [a S_1(a)].
+
+Then:
+  q_1=aS_1,
+  q_2=S_1-2a^2 S_2,
+  q_3=-6aS_2+8a^3S_3,
+  q_4=-6S_2+48a^2S_3-48a^4S_4.
+
+CORRECTION to the preceding conversational q_4 display:
+  the coefficient of a^2 S_3 is 48, not 24.
+This follows by differentiating q_3 and using
+  S_2'=-4aS_3, S_3'=-6aS_4.
+
+The general recurrence is:
+  q_(r+1)=d q_r/da,
+with every q_r a finite polynomial in a and S_1,...,S_r.
+
+26.1 BELL-POLYNOMIAL ZETA DERIVATIVES
+
+The principal determinant identity gives:
+  Xi'(1/2+a)/Xi(1/2+a)=aS_1(a).
+
+Therefore:
+  Xi^(m)(s)/Xi(s)
+    = B_m(q_1(a),...,q_m(a)),
+  a=s-1/2,
+where B_m is the complete exponential Bell polynomial and B_0=1.
+
+With:
+  g(s)=2*pi^(s/2)/(s(s-1)Gamma(s/2)),
+  zeta(s)=g(s)Xi(s),
+
+Leibniz gives:
+  zeta^(m)(s)
+    = Xi(s) sum_(r=0)^m binom(m,r)
+        g^(m-r)(s) B_r(q_1(a),...,q_r(a)).
+
+This is an exact finite-order expression in:
+  - the Fredholm determinant value Xi(s);
+  - finitely many AHVR resolvent power traces S_1,...,S_m;
+  - explicit Gamma/completion derivatives.
+
+26.2 TENSOR-PRODUCT MULTI-TRACE IDENTITY
+
+For positive integers r_1,...,r_d:
+  product_(ell=1)^d S_(r_ell)(a)
+    = Tr( tensor_(ell=1)^d R(a)^(r_ell) ).
+
+Each Bell polynomial is a finite sum of products of q_r, and
+each q_r is a finite polynomial in a and S_1,...,S_r.
+Thus every Xi derivative is a finite combination of tensor-product
+traces, multiplied by the determinant factor Xi(s).
+
+These tensor traces are multi-point products of one-point resolvent
+traces. They do not by themselves encode Montgomery difference
+correlations gamma_i-gamma_j. That requires a separate two-point
+kernel depending on ordinate differences.
+
+26.3 PFA DETERMINANT-WEIGHTED MULTI-TRACE FORMULA
+
+For:
+  s_(j,k)=2j+2k+3,
+  a_(j,k)=s_(j,k)-1/2,
+
+define:
+  D_(k,m)(j;T)
+    = Xi(s_(j,k)) *
+      sum_(r=0)^m binom(m,r) g^(m-r)(s_(j,k))
+        B_r(q_1(a_(j,k)),...,q_r(a_(j,k))).
+
+Then:
+  D_(k,m)(j;T)=zeta^(m)(s_(j,k)).
+
+For finite P-gradient support I:
+  H_P(z)
+    = sum_(j>=0) z^j
+        sum_(k,m in I) a_(k,m)(P) D_(k,m)(j;T),
+  |z|<1.
+
+The equality follows from the determinant reconstruction of Xi,
+the Bell-polynomial derivative formula, and the original PFA
+Dirichlet/geometric expansion. The finite P support permits the
+finite coordinate sum to be interchanged with the j-series.
+The j-series is locally uniformly convergent for |z|<1.
+
+This formula preserves the original P-gradient coefficients and
+does not require spectral equality between A e_n=n^(-2)e_n and T.
+
+26.4 NEW ENDPOINT
+
+P_DETERMINANT_WEIGHTED_MULTI_TRACE_LIFT
+
+Subspine:
+  26.4.01 AHVR_RESOLVENT_POWER_TRACES:
+    establish S_r(a)=Tr(R(a)^r) and absolute convergence.
+
+  26.4.02 TRACE_DIFFERENTIATION:
+    prove S_r'=-2raS_(r+1), with local uniform domination.
+
+  26.4.03 LOGARITHMIC_JET_RECURRENCE:
+    derive q_1,...,q_m for arbitrary finite m.
+
+  26.4.04 BELL_POLYNOMIAL_RECONSTRUCTION:
+    express Xi derivatives through B_m(q_1,...,q_m).
+
+  26.4.05 GAMMA_COMPLETION:
+    derive zeta derivatives by Leibniz with the exact g(s).
+
+  26.4.06 TENSOR_MULTI_TRACE:
+    identify products of S_r as tensor-product traces.
+
+  26.4.07 COMPLEX P-GRADIENT PRESERVATION:
+    preserve the original finite linear coefficients a_(k,m)(P)
+    without replacing the bilinear P-functional by a Hermitian form.
+
+  26.4.08 EVEN-SHIFT GENERATING SUM:
+    sum the shifted derivative expressions with z^j.
+
+  26.4.09 LOCAL UNIFORM CONVERGENCE:
+    justify all finite derivative orders and compact subsets |z|<1.
+
+  26.4.10 NATIVE PFA COMPARISON:
+    identify the resulting determinant-weighted multi-trace expression
+    with the native arithmetic two-vector resolvent of Section 25.
+
+26.5 LIMITATIONS AND OPEN POINTS
+
+  - The entire construction is conditional on the actual principal
+    CharacterWitness; its source proof currently consumes CX_RH.
+  - The multi-trace identity is a scalar spectral representation,
+    not yet a single bounded two-vector AHVR resolvent.
+  - Tensor products of one-point resolvent traces do not establish
+    Montgomery pair correlation.
+  - The formula is initially on |z|<1; scalar PFA continuation is
+    already supplied by Section 20, but continuation of a chosen
+    AHVR multi-trace realization must be proved separately.
+  - No relation-sensitive implication P(Z)=0 -> H_P vanishing
+    or square-boundary removability follows from this representation.
+
+26.6 STATUS
+
+On-paper derivation:
+  - resolvent power trace hierarchy;
+  - recurrence S_r'=-2raS_(r+1);
+  - Bell-polynomial derivative reconstruction;
+  - Gamma-completed zeta derivative formula;
+  - tensor-product multi-trace identity;
+  - determinant-weighted multi-trace PFA representation on |z|<1.
+
+Open:
+  - exact source-level integration with CharacterWitness and T;
+  - uniform operator-valued packaging of the infinite even-shift sum;
+  - P-dependent two-vector or multi-vector realization;
+  - AHVR multi-trace boundary continuation;
+  - relation-sensitive square-boundary admission.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 2
