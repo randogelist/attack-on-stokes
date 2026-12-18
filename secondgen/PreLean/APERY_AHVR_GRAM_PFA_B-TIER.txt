@@ -197,3 +197,12 @@ and the FDSP2 boundary coefficient. The bridge is on paper; its Lean adapter
 has not been written or compiled.
 
 Remaining WX endpoints: 7
+
+BX-05  P_ADMISSION_DIRECTIONAL_DERIVATIVE
+  For a finite polynomial P and tangent h, the P-functional is exactly
+  d/dε P(Z+εh)|_(ε=0), by the multivariate chain rule. The finite support
+  condition is encoded in PFunctional.lean via SupportedOn I.
+  Derivation: P_ADMISSION_DIRECTIONAL_DERIVATIVE.md.
+  Lean formalization pending.
+
+Remaining WX endpoints: 7
