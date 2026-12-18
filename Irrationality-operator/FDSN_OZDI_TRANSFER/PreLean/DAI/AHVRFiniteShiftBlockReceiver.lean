@@ -32,9 +32,9 @@ to use an explicit coordinate block I. -/
 def pfaShiftBlockResponse (I : Finset Index) (P : Poly) (a : ℕ) : ℂ :=
   ∑ i ∈ I, gradient P i * pfaShiftJet i a
 
-/-- The finite shift response is exactly the P-functional on the
-ordinary shifted zeta-jet vector. -/
-theorem pfaShiftResponse_eq_PFunctional
+/-- The finite shift response is its explicit finite gradient pairing
+with the ordinary shifted zeta-jet vector. -/
+theorem pfaShiftResponse_eq_finite_gradient_pairing
     (P : Poly) (a : ℕ) :
     pfaShiftResponse P a =
       ∑ i ∈ P.vars, gradient P i * pfaShiftJet i a := by
