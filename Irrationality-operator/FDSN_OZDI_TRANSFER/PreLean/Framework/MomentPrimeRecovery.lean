@@ -51,8 +51,9 @@ theorem dirichletCoeff_zero_of_single_relation_moment_admission
     filter_upwards [eventually_ge_atTop (2 : ℝ)] with x hx
     have hx' : 1 < (x : ℂ).re := by
       exact_mod_cast (lt_of_lt_of_le (by norm_num : (1 : ℝ) < 2) hx)
-    have hzero := hAdmission (x : ℂ) hx'
-    rw [← hReconstruction P (x : ℂ) hx'] at hzero
+    have hzero : pGradientVonMangoldtTransform P (x : ℂ) = 0 := by
+      rw [← hReconstruction P (x : ℂ) hx']
+      exact hAdmission (x : ℂ) hx'
     simpa [pGradientVonMangoldtTransform] using hzero
   exact LSeries.eq_of_LSeries_eventually_eq
     hAbscissa hZeroAbscissa hEvent hn
