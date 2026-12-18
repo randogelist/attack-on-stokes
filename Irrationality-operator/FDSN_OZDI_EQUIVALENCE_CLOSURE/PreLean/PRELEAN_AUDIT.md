@@ -166,3 +166,49 @@ do not suffice.
 
 FDSP2 already supplies arithmetic-function-to-germ faithfulness
 and germ algebraic independence. It does not discharge FS-02.
+
+
+## FDSP2 faithful germ assessment and strengthened source
+
+Added PreLean/FDSP2FaithfulGerm.lean:
+- series_polynomial_relation_iff
+- series_injective_on_convergent
+
+These package the existing FDSP2 Realization.lean theorems
+series_zero_iff and series_aeval. They establish faithful
+arithmetic-function to right-half-plane-germ realization.
+
+This is NOT faithful finite-point specialization at s=0. The
+rightHalf germ only records eventual equality as Re(s) tends to
+infinity. The numerical no-exceptional-specialization implication
+remains explicit in Condition.lean.
+
+The actual FDSN theorem is relative over coefficientField. It
+implies rational germ independence by AlgebraicIndependent.restrictScalars.
+The converse is not automatic. The natural equivalence is for the
+rational germ shadow. A full relative-endpoint biconditional needs
+the additional RelativeBaseChange CX, bundled as
+FullRelativeEquivalenceCondition.
+
+## Corrected FDSN odd-jet slice
+
+FDSNInstance.lean now uses:
+
+  (k,m) ↦ Jet(h=2k+3, t=t₀>0, m=m, l=0).
+
+This is the countable slice relevant to odd-zeta derivative orders.
+The full Jet type is not misidentified with ℕ×ℕ.
+
+The exact finite-point value theorem
+fdsnOddJet_value_eq_weighted_LSeries records the weighted L-series
+specialization. Its coefficient is
+(-log n)^m A(t₀/n²)/n^(2k+3), not the classical unweighted
+zeta derivative. Since A has constant coefficient 1 and positive
+higher coefficients, the deformation is nontrivial.
+
+AdmissionCheck now checks the faithful germ theorem, exact slice,
+weighted L-series value, rational shadow equivalence, and optional
+full relative equivalence.
+
+The new modules and changes remain PRELEAN_UNCOMPILED. No native
+work pass is claimed for this revision.
