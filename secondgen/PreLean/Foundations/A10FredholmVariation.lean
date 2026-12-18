@@ -65,7 +65,10 @@ theorem jacobi_matrix {n : ℕ} (K : Matrix (Fin n) (Fin n) ℝ) :
       (f' := fun i => K (σ i) i) (fun i _ => ha σ i)
   have hd : ∑ σ, w σ * d σ = Matrix.trace K := by
     rw [Finset.sum_eq_single (1 : Equiv.Perm (Fin n))]
-    · simp [w, d, a, Matrix.trace, Matrix.diag_apply]
+    · have hdiag (j : Fin n) : a (1 : Equiv.Perm (Fin n)) j 0 = 1 := by
+        change (1 + (0 : ℝ) • K : Matrix (Fin n) (Fin n) ℝ) j j = 1
+        simp [Matrix.one_apply]
+      simp [w, d, hdiag, Matrix.trace, Matrix.diag_apply]
     · intro σ _ hσ
       have hz : d σ = 0 := by
         unfold d
