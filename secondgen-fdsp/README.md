@@ -1,34 +1,39 @@
 # secondgen-fdsp — isolated FDSP PreLean package
 
-Toolchain: Lean 4.33.0  
-Native worker candidate: leaner-e-02  
-Status: source prepared; native build not yet observed.
+Toolchain: Lean 4.33.0
+Status: source prepared; native build not run.
 
-This package is deliberately separate from `secondgen/`. The core
-P-ADMISSION package does not acquire the FDSP parent dependency or its
-transitive package closure.
+This package remains separate from the default secondgen core. It consumes
+the existing secondgen GP source through a one-way local package dependency;
+the default secondgen package does not acquire an FDSP dependency.
 
 ## Libraries
 
-- `SecondgenFdspBoundary`: source-grounded parent FDSP2 boundary coefficient
-  adapter.
-- `SecondgenFdspOsculating`: shared-parameter curve composition and
-  iterated-derivative response interface; imports the boundary adapter.
+- SecondgenFdspOsculating: shared-parameter curve composition and
+  iterated-derivative response interface.
+- SecondgenFdspGramPencil: finite FDSP2 × GP × HVR Gram-pencil source.
+  It imports the existing GPFiniteGram module and the parent FDSP2 boundary
+  coefficient adapter. It defines the Mangoldt-weighted finite Gram,
+  its quadratic form, symmetry, and the finite pencil matrix.
 
 ## Targets
 
-- `SecondgenFdspBoundary`
-- `SecondgenFdspOsculating`
+- SecondgenFdspOsculating (existing default target)
+- SecondgenFdspGramPencil (new opt-in target)
 
-The osculating module defines the composition and response objects only.
-It does not prove that a nonzero osculating response exists for every
-arithmetic relation, nor that numerical relations lift to FDSP germ
-relations.
+The Gram-pencil B-Tier derivation is in
+PreLean/FDSP2_GP_HVR_GRAM_PENCIL_B-TIER.txt.
+
+The first source layer proves finite HVR quadratic nonnegativity and
+symmetry. Eventual strict positive definiteness, the generalized positive
+spectrum, and FDSP2 congruence are derived on paper but remain uncompiled.
+No GP/AHVR zero-measure identification, numerical boundary independence,
+P-admission, or OZDI claim is made.
 
 ## Dependencies
 
-Both `NativeMathlib433` and `IrrationalityOperator` are pinned as local
-path dependencies in `lake-manifest.json`. The latter contains the parent
-FDSP2 source modules used by the adapter.
+NativeMathlib433, IrrationalityOperator, and Secondgen are local path
+dependencies. The new dependency is one-way: secondgen-fdsp imports the
+secondgen arithmetic foundation, not vice versa.
 
-No Lean/Lake build or kernel check has been run.
+No Lean/Lake build, kernel audit, or native worker verification has been run.
