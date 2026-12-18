@@ -134,4 +134,14 @@ theorem fdsnEndpoint_iff_OZDI
     FDSNEndpoint K B f ↔ OZDI.Statement :=
   hBase.trans (rationalGerm_iff_OZDI K B f x hCX)
 
+
+/-- Combined CX condition for a literal biconditional using the
+full relative FDSN endpoint over coefficientField. It contains:
+(1) relative-to-rational base-change, and
+(2) faithful specialization of the rational germ relation ideal
+to the numerical OZDI tuple. -/
+def FullFDSN_OZDI_EQUIVALENCE_CONDITION : Prop :=
+  RelativeBaseChange K B f ∧
+  FDSN_OZDI_FAITHFUL_SPECIALIZATION K f x
+
 end FDSNOZDIFaithfulSpecialization
