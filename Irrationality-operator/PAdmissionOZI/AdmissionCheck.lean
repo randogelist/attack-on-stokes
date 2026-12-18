@@ -11,9 +11,9 @@ import PAdmissionOZI.main
 #check PAdmissionOZI.natFactorialCofinality
 #check PAdmissionOZI.kingsPhase_eq_one_of_rational_on_progression
 #check PAdmissionOZI.kingsLogDerivativeSeries_eq_untwisted_of_rational
-#check PAdmissionOZI.oddZetaValueOZI_of_strongKGRH
-#check PAdmissionOZI.oddZetaAlgebraicIndependence_of_strongKGRH
-#print axioms PAdmissionOZI.oddZetaAlgebraicIndependence_of_strongKGRH
+#check PAdmissionOZI.oddZetaValueOZI_of_zeroFreeStrongKGRH
+#check PAdmissionOZI.oddZetaAlgebraicIndependence_of_zeroFreeStrongKGRH
+#print axioms PAdmissionOZI.oddZetaAlgebraicIndependence_of_zeroFreeStrongKGRH
 #check PAdmissionOZI.oddZeta_im_eq_zero
 #check PAdmissionOZI.oddZetaValueOZI_iff_systemOZI
 #check PAdmissionOZI.kingsProduct
@@ -32,6 +32,6 @@ import PAdmissionOZI.main
 #check PAdmissionOZI.irrationality_implies_transcendence
 #check PAdmissionOZI.OZI_iff_polynomialObservableTranscendence
 #check PAdmissionOZI.OZI_of_strongKGRH
-#check PAdmissionOZI.oddZetaValueOZI_of_strongKGRH
-#print axioms PAdmissionOZI.oddZetaValueOZI_of_strongKGRH
+#check PAdmissionOZI.oddZetaValueOZI_of_zeroFreeStrongKGRH
+#print axioms PAdmissionOZI.oddZetaValueOZI_of_zeroFreeStrongKGRH
 #print axioms PAdmissionOZI.OZI_of_strongKGRH
