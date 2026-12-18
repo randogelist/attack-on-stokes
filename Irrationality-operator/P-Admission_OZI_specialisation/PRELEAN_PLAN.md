@@ -68,6 +68,7 @@ and termwise logarithmic-derivative obligations as an explicit adapter.
 - a continued logarithmic derivative equal to the continuation's
   logarithmic derivative;
 - analyticity of that continued logarithmic derivative at (s=1);
+- the initial identity between the prime logarithmic-derivative series and the logarithmic derivative of the initial KINGS product;
 - agreement with the initial Dirichlet series on the initial half-plane.
 
 `PNTAbelianProvider` now requires only the fixed-modulus untwisted
