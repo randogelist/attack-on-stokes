@@ -14,7 +14,7 @@ namespace NumberTheory.FrontdoorSpecialisation2.ClassicalSchanuelMatch
 
 open NumberTheory.Frontdoor
 open NumberTheory.FrontdoorSpecialisation2.Hyper
-open NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
+open NumberTheory.FrontdoorSpecialisation2.AnalyticFoundation
 
 /-- Both the values and their ordinary complex exponentials generate the
 finite observation field. -/
