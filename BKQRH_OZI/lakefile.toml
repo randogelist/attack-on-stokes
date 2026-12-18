@@ -150,9 +150,10 @@ globs = [
 [[lean_lib]]
 name = "FDSN_OZDI_PRIME_LIFT"
 srcDir = "../Irrationality-operator"
-roots = ["FDSN_OZDI_PRIME_LIFT.PrimeLift"]
+roots = ["FDSN_OZDI_PRIME_LIFT.PrimeLift", "FDSN_OZDI_PRIME_LIFT.PrimeLiftCanonical"]
 globs = [
   "FDSN_OZDI_PRIME_LIFT.PrimeLift",
+  "FDSN_OZDI_PRIME_LIFT.PrimeLiftCanonical",
 ]
 
 # Conditional FDSN-to-numerical-OZDI equivalence contract.
@@ -334,7 +335,7 @@ globs = [
   "FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck",
   "FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentAdapter",
   "FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence",
-  "FDSN_OZDI_PRIME_LIFT.PrimeLift",
+  "FDSN_OZDI_PRIME_LIFT.PrimeLiftCanonical",
 ]
 
 
@@ -375,5 +376,5 @@ globs = [
   "FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosure",
   "FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentAdapter",
   "FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence",
-  "FDSN_OZDI_PRIME_LIFT.PrimeLift",
+  "FDSN_OZDI_PRIME_LIFT.PrimeLiftCanonical",
 ]
