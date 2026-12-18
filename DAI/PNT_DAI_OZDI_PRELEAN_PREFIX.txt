@@ -349,3 +349,36 @@ No runner restart or cache mutation was performed.
 Next gate: inspect the native result for fix2 and verify that the build actually invokes PrimeLiftCanonical. If any diagnostic still names the old PrimeLift source, stop and inspect source staging rather than changing the mathematical proof again.
 
 Remaining WX endpoints: UNKNOWN
+
+
+## PrimeLift native-log alignment and third prefix request
+
+Second prefix run:
+  workflow 50350176583
+  request pntdai-prefix-e01-fix2-20261218
+  source d6f5e61ea015c7415751cd130110cebbeeafadb7
+  exact compiled module: FDSN_OZDI_PRIME_LIFT.PrimeLiftCanonical
+  exit 1 at PrimeLiftCanonical.lean:59.
+
+The source staging was confirmed: the unique canonical module was compiled. Its goal showed the coefficient side uses Complex.log, whereas the receiver row used a cast of Real.log. Therefore the mismatch was mathematical representation, not stale source.
+
+Correction at source commit:
+  cb80920129d44b75068f485c691eaf93a0edc66d
+Canonical row now uses the native coefficient expansion:
+  Complex.log(p)^m * (p⁻¹)^3 * (p⁻¹)^(2k) * (-1)^m.
+This avoids an unnecessary real/complex logarithm conversion and aligns the receiver with the actual coefficient definition. The coefficient-at-prime proof still requires native compilation; no pass is assumed.
+
+Third immutable prefix request:
+  pntdai-prefix-e01-fix3-20261218
+  scheduler publication commit 1bac7b5940fc90f57c00e2b6c6c486ea4a7fd2d5
+  source repository randogelist/attack-on-stokes
+  source commit cb80920129d44b75068f485c691eaf93a0edc66d
+  package BKQRH_OZI
+  target +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefixCheck:leanArts
+  worker leaner-e-01
+
+Request readback matched the immutable binding. Workflow run 50350752087 is QUEUED. No compiler result or axiom audit is yet available. Runner and caches were left untouched.
+
+Next gate: inspect fix3 and verify PrimeLiftCanonical is the module compiled; then proceed to Prefix04/05 only after Prefix03 passes.
+
+Remaining WX endpoints: UNKNOWN
