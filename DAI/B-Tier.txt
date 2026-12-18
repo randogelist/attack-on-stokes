@@ -10009,3 +10009,39 @@ AHVR zero-side data plus exact correction terms. No equality of the
 SOLOBOLO Gram and AHVR zero Gram is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+95. SQUARE-POLE RESIDUES AS SOLOBOLO GRAM INCREMENTS
+================================================================================
+
+Define
+  G_s(N)=<S^N psi_s,psi_s>=sum_(n>=N+1)n^(-s),
+  D_s(N)=G_s(N)-G_s(N+1)=(N+1)^(-s).
+For the canonical P-gradient,
+  b_P(N)=sum_(k,m)a_(k,m)(P)
+       [partial_s^m D_s(N)]_(s=2k+3).
+
+Therefore the PFA square-pole residue is exactly
+  Res_(z=(N+1)^2) H_P(z)
+    =-(N+1)^2 b_P(N)
+    =-(N+1)^2 sum_(k,m)a_(k,m)(P)
+       [partial_s^m (G_s(N)-G_s(N+1))]_(s=2k+3).
+
+Equivalently the scaled boundary value is
+  lim_(y downarrow 0) y H_P((N+1)^2+i y)
+    =i (N+1)^2 sum_(k,m)a_(k,m)(P)
+       [partial_s^m D_s(N)]_(s=2k+3).
+
+Thus the finite square-pole evaluation matrix from the focused
+closure dossier is exactly the matrix of derivative Gram increments
+of the SOLOBOLO carrier. The AHVR/Montgomery task can be narrowed to
+these finite increment functionals, rather than a global unitary
+identification of the two carriers.
+
+The receiver still requires every such increment to vanish for a
+hypothetical relation. Positivity of each diagonal D_s(N) does not
+force an arbitrary signed finite combination of its s-derivatives
+to vanish. The missing relation-sensitive cancellation remains open.
+
+Remaining WX endpoints: 8
