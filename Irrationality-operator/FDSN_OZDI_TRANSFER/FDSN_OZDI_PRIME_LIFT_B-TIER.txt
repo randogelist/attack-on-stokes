@@ -1,0 +1,247 @@
+# FDSN_OZDI_PRIME_LIFT — B-Tier derivation
+
+Target: FDSN_OZDI_PRIME_LIFT
+Parent: FDSN_ARITHMETICS
+Receiver: FDSN_OZDI_TRANSFER / FunctionalAnnihilation
+Mode: B-Tier
+Status: algebraic transport derived; exact prime-row adapter and Lean work remain
+RH input: none
+Dual Hermite–Biehler: excluded
+
+## 1. Objective and endpoint typing
+
+The purpose is to connect the FDSN prime-coordinate derivation to the
+OZDI P-functional coefficient. We do not identify the full
+FDSN_ARITHMETICS theorem with OZDI.
+
+Let I=ℕ×ℕ and define, for primes p,
+
+  q_(k,m)(p)=(-log p)^m/p^(2k+3).
+
+For a numerical polynomial relation P among
+x_(k,m)=ζ^(m)(2k+3), define
+
+  a_(k,m)(P)=ev(∂P/∂X_(k,m)).
+
+The OZDI coefficient is
+
+  b_P(n)=Σ_(k,m) a_(k,m)(P)
+                 (-log(n+1))^m/(n+1)^(2k+3).
+
+Define arithmetic functions, supported on integers at least two,
+
+  Q_(k,m)(n)=
+    if n≥2 then (-log n)^m/n^(2k+3), else 0.
+
+Then Q_(k,m)(p)=q_(k,m)(p) for every prime p.
+
+The FDSN prime derivation gives, for each prime p, a complex-linear
+derivation D_p of the Dirichlet-convolution algebra satisfying
+
+  D_p(f*g)=f*D_p(g)+g*D_p(f),
+  D_p(f)(1)=f(p).
+
+This is exactly the coefficient extractor needed by the OZDI
+gradient family.
+
+## 2. Finite gradient arithmetic function
+
+For each finite-support gradient define
+
+  G_P = Σ_(k,m)∈vars(P) a_(k,m)(P) • Q_(k,m),
+
+where • denotes scalar multiplication in ArithmeticFunction ℂ.
+
+By linearity of D_p and the extraction law,
+
+  D_p(G_P)(1)
+    = Σ_(k,m)∈vars(P) a_(k,m)(P) Q_(k,m)(p)
+    = Σ_(k,m) a_(k,m)(P) q_(k,m)(p).
+
+At n=p-1, the OZDI coefficient has n+1=p, hence
+
+  b_P(p-1)
+    = Σ_(k,m) a_(k,m)(P)(-log p)^m/p^(2k+3).
+
+Therefore the exact bridge is
+
+  D_p(G_P)(1)=b_P(p-1).
+
+No RH premise is involved. No analytic continuation is involved.
+This is a direct identity in the Dirichlet-convolution arithmetic
+function algebra.
+
+## 3. Prime-row independence
+
+The required row family is
+
+  q_(k,m): Prime -> ℂ,
+  q_(k,m)(p)=(-log p)^m/p^(2k+3).
+
+Claim: every finite subfamily is linearly independent over ℂ.
+
+Proof. Suppose a finite combination vanishes for all primes:
+
+  Σ_(k,m) c_(k,m)(-log p)^m/p^(2k+3)=0.
+
+Choose the least k₀ for which some c_(k₀,m) is nonzero, and among
+those choose the greatest m₀ with c_(k₀,m₀)≠0. Multiply the
+identity by p^(2k₀+3)/(log p)^m₀. The (k₀,m₀) term tends to
+(-1)^m₀ c_(k₀,m₀). Terms at the same k₀ with lower m tend to
+zero. Terms with k>k₀ have an additional factor at most p^-2
+times a fixed logarithmic power, and also tend to zero. Since
+primes are unbounded, taking p→∞ through primes gives
+c_(k₀,m₀)=0, contradiction.
+
+This proof is unconditional and uses only the unboundedness of
+the primes.
+
+Important distinction: this is linear independence of the
+prime-coordinate functions. FDSN_ARITHMETICS_PRIME_CRITERION then
+upgrades it to algebraic independence of the arithmetic functions
+Q_(k,m) under Dirichlet convolution. The upgrade is a separate
+algebraic theorem; it is not itself the proof of row independence.
+
+## 4. FDSN criterion application
+
+Once the row-independence lemma is formalized, instantiate
+
+  FDSN_ARITHMETICS_PRIME_CRITERION Q hQ
+
+to obtain
+
+  AlgebraicIndependent ℂ Q
+
+in ArithmeticFunction ℂ with Dirichlet convolution.
+
+This establishes that the OZDI-shaped arithmetic functions form
+an algebraically independent family in the convolution algebra.
+
+It does not, by itself, establish algebraic independence of the
+numerical values ζ^(m)(2k+3). The evaluation map from arithmetic
+functions to the numerical OZDI tuple is a distinct map and needs
+the P-functional receiver argument.
+
+## 5. Prime witness for a nonzero evaluated gradient
+
+If the evaluated gradient has finite support and is not identically
+zero, prime-row linear independence gives
+
+  ∃p prime,
+    Σ_(k,m) a_(k,m)(P) q_(k,m)(p) ≠ 0.
+
+By Section 2 this is equivalent to
+
+  ∃p prime, D_p(G_P)(1) ≠ 0,
+and also to
+  ∃p prime, b_P(p-1) ≠ 0.
+
+The corresponding P-functional has a pole at z=p² with residue
+
+  Res_(z=p²) H_P(z) = -p² b_P(p-1) ≠ 0.
+
+Thus the FDSN derivation detects the exact square-pole coefficient
+used by FunctionalAnnihilation.
+
+## 6. Link to the already native-compiled endpoint
+
+The existing PreLean theorem is
+
+  OZDI ↔ FunctionalAnnihilation.
+
+Its reverse direction currently uses the natural-index
+separation_derived theorem from CX_01_OZDI.Spine.S02b_Separation.
+
+The FDSN prime lift supplies an independent prime-indexed witness
+route. It should be added as an alternative proof of the coefficient
+witness, not substituted into the existing theorem until the new
+route itself has passed native compilation and axiom inspection.
+
+The prime route is stronger in index type (prime versus arbitrary
+natural), but not needed to re-prove the existing structural
+equivalence. Its value is that it makes the arithmetic source of
+the P-functional residue explicit and connects the OZDI endpoint
+to FDSN_ARITHMETICS.
+
+## 7. Exact Lean endpoint map
+
+Existing FDSN anchors:
+
+| ID | Source | Declaration | Role |
+|---|---|---|---|
+| FDSN-01 | Irrationality-operator/FDSN_ARITHMETICS/Spine/PrimeDerivations.lean | FDSN_ARITHMETICS_PRIME_DERIVATION | Derivation existence |
+| FDSN-02 | same | primeDerivation, primeDerivation_leibniz, primeDerivation_extract | Chosen derivation and laws |
+| FDSN-03 | Irrationality-operator/FDSN_ARITHMETICS/Spine/ArithmeticCriterion.lean | FDSN_ARITHMETICS_PRIME_CRITERION | Prime rows to convolution-algebraic independence |
+| FDSN-04 | Irrationality-operator/FDSP2_HYPERTRANSCENDENCE/Spine/PrimeLeibniz.lean | primeLeibniz | Parent derivation construction |
+| FDSN-05 | Irrationality-operator/FDSP2_HYPERTRANSCENDENCE/Spine/PrimeCriterion.lean | algebraicIndependent_of_primeCoefficients | Parent generic criterion |
+
+Existing OZDI anchors:
+
+| ID | Source | Declaration | Role |
+|---|---|---|---|
+| OZ-01 | BKQRH_OZI/CX_01_OZDI/Spine/S00_Native.lean | Index, Poly, evalP, gradient | Numerical gradient |
+| OZ-02 | BKQRH_OZI/CX_01_OZDI/Spine/S02_DirichletGradient.lean | coefficient | Exact b_P(n) |
+| OZ-03 | BKQRH_OZI/CX_01_OZDI/Spine/S02b_Separation.lean | separation_derived | Existing natural-index witness |
+| OZ-04 | BKQRH_OZI/CX_01_OZDI/Spine/S03_LocalFunctional.lean | PFunctional | H_P |
+| OZ-05 | BKQRH_OZI/CX_01_OZDI/Spine/S04d_BoundaryBridge.lean | boundary_estimate_derived | Residue/boundary recovery |
+| OZ-06 | Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/Spine/StructuralEquivalence.lean | ozdi_iff_functionalAnnihilation | Native work-pass receiver |
+
+Proposed new Lean modules:
+
+| ID | Module | Proposed declaration | Obligation |
+|---|---|---|---|
+| PL-01 | Spine/PrimeRows.lean | ozdiPrimeRows_linearIndependent | Formal least-k/largest-m asymptotic proof |
+| PL-02 | Spine/ArithmeticRows.lean | ozdiArithmeticRow | Define Q_(k,m) in ArithmeticFunction ℂ |
+| PL-03 | Spine/DerivationTransport.lean | primeDerivation_eq_coefficient | Prove D_p(G_P)(1)=b_P(p-1) |
+| PL-04 | Spine/PrimeWitness.lean | exists_prime_nonzero_coefficient | Apply row LI to finite gradient |
+| PL-05 | Spine/FDSNApplication.lean | ozdiRows_arithmetic_algebraicIndependent | Apply FDSN prime criterion |
+| PL-06 | main.lean | FDSN_OZDI_PRIME_LIFT | Export exact bridge |
+
+## 8. Lake integration strategy
+
+The current FDSN_ARITHMETICS package is an opt-in library in the
+separate Irrationality-operator Lake package. BKQRH_OZI already
+uses srcDir = ../Irrationality-operator for selected imported
+libraries, but it does not yet register FDSN_ARITHMETICS modules.
+
+For the minimal bridge, register only these modules as opt-in
+sources in BKQRH_OZI:
+- FDSP2_HYPERTRANSCENDENCE.Spine.PrimeLeibniz
+- FDSP2_HYPERTRANSCENDENCE.Spine.PrimeCriterion
+- FDSN_ARITHMETICS.Spine.PrimeDerivations
+- FDSN_ARITHMETICS.Spine.ArithmeticCriterion
+
+The FDSN parent modules and any transitive imports must be included
+through their existing package globs or explicit module entries.
+Do not import RelativeRank, FiniteRank, or the whole FDSN main
+root into the OZDI target unless actually required.
+
+Keep all new libraries opt-in and leave defaultTargets unchanged.
+Use the BKQRH_OZI pinned Lean 4.33.0 and Mathlib revision
+db584cd6d46c92f209a44c0f1c829460d327499d.
+
+## 9. Evidence status and remaining WX
+
+- FDSN derivation and criterion are existing source endpoints; their
+  exact current revision must be natively checked in the consuming
+  package before relying on them here.
+- The OZDI structural equivalence has a request-bound native work
+  pass on source commit 82b99157e1c716a4b22440a952f9e3853cae524c,
+  target +FDSN_OZDI_TRANSFER.PreLean.AdmissionCheck:leanArts,
+  worker leaner-e-01, exit 0.
+- The FDSN prime-row asymptotic specialization is mathematically
+  derived above but has not yet been encoded or Lean-checked in the
+  consuming package.
+- The exact derivation transport identity is a straightforward
+  linearity/extraction composition but has not yet been encoded or
+  Lean-checked in the consuming package.
+- FDSN arithmetic algebraic independence is not numerical OZDI;
+  only the explicit coefficient/residue adapter links them.
+- No RH assumption is used in this bridge.
+
+Active WX for this bridge:
+  PL-01: formal prime-row linear independence.
+The remaining modules are finite algebraic transport and package
+integration, subject to native diagnostics.
+
+Remaining WX endpoints: 1
