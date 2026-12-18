@@ -194,11 +194,6 @@ WX-04  QQRH faithful-nullspace/reconstruction theorem on the actual admitted
 WX-05  KING/Royal Court rank-transfer theorem for the specific FDSP
        deformation and specialization maps.
 
-WX-06  CLOSED ON PAPER by BX-10: explicit FDSP2 boundary product Jacobian
-       gives full finite tangent rank at the arithmetic boundary. Lean
-       formalization pending; positive-t hypertranscendence transfer remains
-       part of WX-01, not included in this closure.
-
 WX-07  Exact relation-ideal completeness and GLOBAL_P_CLOSURE.
 
 Remaining WX endpoints: 6
@@ -626,9 +621,9 @@ BX-09  FDSP_TANGENT_SEPARATION_CRITERION
   linear-algebra criterion.
   Derivation: FDSP_TANGENT_SEPARATION_CRITERION.md.
 
-  Important: the actual FDSP2 finite parameter map and its nonzero minor
-  have not been identified. The application-specific KING/Royal Court
-  rank-transfer obligation remains WX-05/WX-06.
+  This abstract criterion is instantiated by BX-10 below. The separate
+  KING/Royal Court rank-transfer obligation for other specializations
+  remains WX-05.
 
 Remaining WX endpoints: 6
 
