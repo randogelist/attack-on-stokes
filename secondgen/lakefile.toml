@@ -7,6 +7,10 @@ fixedToolchain = true
 name = "NativeMathlib433"
 path = "../LeanCutout/NativeMathlib/Mathlib433"
 
+[[require]]
+name = "AHVRPNT"
+path = "../LeanCutout/CompilePackets/AHVRPNT"
+
 # Stable first-wave foundation only.
 [[lean_lib]]
 name = "SecondgenPreLean"
@@ -95,4 +99,14 @@ globs = [
   "PreLean.Spine.Admission.PResolvent",
   "PreLean.Spine.Admission.PVariation",
   "PreLean.Spine.Admission.PLinks",
+]
+
+# Opt-in applications of the pinned AHVR prime-power moments.
+[[lean_lib]]
+name = "SecondgenPAHVRPNT"
+roots = []
+globs = [
+  "PreLean.Spine.Admission.PAHVRGerm",
+  "PreLean.Spine.Admission.PAHVRSeries",
+  "PreLean.Spine.Admission.PAHVRPNT",
 ]

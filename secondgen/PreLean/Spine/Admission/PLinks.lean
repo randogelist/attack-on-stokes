@@ -40,10 +40,12 @@ theorem radial_homogeneous (I : Finset Index) (q : MvPolynomial (↥I) ℚ)
   rw [MvPolynomial.pderiv_rename he, mul_comm]
   simp only [evalP, MvPolynomial.aeval_X]
 
-/-- Recover both parts of the complex gradient from the real A5 separation theorem. -/
-theorem gradient_of_beta_zero (I : Finset Index) (p : Poly) (h : ∀ n, beta I p n = 0) :
+/-- Recover both parts of the complex gradient from any infinite set of Dirichlet indices. -/
+theorem gradient_of_beta_zero_on (I : Finset Index) (p : Poly) (U : Set ℕ) (hU : U.Infinite)
+    (h : ∀ n : ℕ, n + 1 ∈ U → beta I p n = 0) :
     ∀ i ∈ I, gradient p i = 0 := by
-  have hrow (n : ℕ) : (∑ i ∈ I, gradient p i * (GP.feature i.1 i.2 n : ℂ)) = 0 := by
+  have hrow (n : ℕ) (hn : n + 1 ∈ U) :
+      (∑ i ∈ I, gradient p i * (GP.feature i.1 i.2 n : ℂ)) = 0 := by
     have he : (GP.weight n : ℂ) *
         (∑ i ∈ I, gradient p i * (GP.feature i.1 i.2 n : ℂ)) = beta I p n := by
       unfold beta
@@ -51,15 +53,19 @@ theorem gradient_of_beta_zero (I : Finset Index) (p : Poly) (h : ∀ n, beta I p
       refine Finset.sum_congr rfl ?_
       intro i _
       rw [Complex.ofReal_mul, mul_left_comm]
-    exact (mul_eq_zero.mp (he.trans (h n))).resolve_left
+    exact (mul_eq_zero.mp (he.trans (h n hn))).resolve_left
       (Complex.ofReal_ne_zero.mpr (GP.weight_pos n).ne')
-  have hr := gp_separation I (fun i => (gradient p i).re) (fun n => by
+  have hr := gp_separation_on I (fun i => (gradient p i).re) U hU (fun n hn => by
     simpa only [Complex.re_sum, Complex.re_mul_ofReal, Complex.zero_re] using
-      congrArg Complex.re (hrow n))
-  have hi := gp_separation I (fun i => (gradient p i).im) (fun n => by
+      congrArg Complex.re (hrow n hn))
+  have hi := gp_separation_on I (fun i => (gradient p i).im) U hU (fun n hn => by
     simpa only [Complex.im_sum, Complex.im_mul_ofReal, Complex.zero_im] using
-      congrArg Complex.im (hrow n))
+      congrArg Complex.im (hrow n hn))
   exact fun i hmem => Complex.ext (hr i hmem) (hi i hmem)
+
+theorem gradient_of_beta_zero (I : Finset Index) (p : Poly) (h : ∀ n, beta I p n = 0) :
+    ∀ i ∈ I, gradient p i = 0 :=
+  gradient_of_beta_zero_on I p Set.univ Set.infinite_univ (fun n _ => h n)
 
 /-- A4 turns the shifts into moments, A7 recovers the atoms and A5 separates the features. -/
 theorem shifted_vanishing_iff (I : Finset Index) (p : Poly) :

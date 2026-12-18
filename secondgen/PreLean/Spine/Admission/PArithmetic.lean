@@ -12,7 +12,8 @@ namespace Secondgen.Admission
 
 open Secondgen.Foundations.A4
 
-private theorem shifted_term (k m r n : ℕ) :
+/-- A single GP feature as a Dirichlet term, including the logarithmic sign. -/
+theorem shifted_term (k m r n : ℕ) :
     ((GP.weight n * GP.feature k m n : ℝ) : ℂ) * (point n : ℂ) ^ r =
       (-1 : ℂ) ^ m * LSeries.term (fun j => Complex.log (j : ℂ) ^ m)
         ((2 * (k + r) + 3 : ℕ) : ℂ) (n + 1) := by

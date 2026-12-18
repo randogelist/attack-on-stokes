@@ -16,8 +16,9 @@ namespace Secondgen.Admission
 
 open Secondgen.Foundations
 
-theorem gp_separation (I : Finset Index) (c : Index → ℝ)
-    (hz : ∀ n : ℕ, (∑ i ∈ I, c i * GP.feature i.1 i.2 n) = 0) :
+/-- A5 separates GP features on any infinite set of Dirichlet indices. -/
+theorem gp_separation_on (I : Finset Index) (c : Index → ℝ) (U : Set ℕ) (hU : U.Infinite)
+    (hz : ∀ n : ℕ, n + 1 ∈ U → (∑ i ∈ I, c i * GP.feature i.1 i.2 n) = 0) :
     ∀ i ∈ I, c i = 0 := by
   let α (i : Index) : ℝ := ((2 * i.1 : ℕ) : ℝ)
   let d (i : Index) := c i * (-1 : ℝ) ^ i.2
@@ -29,14 +30,14 @@ theorem gp_separation (I : Finset Index) (c : Index → ℝ)
       have he' : 2 * i.1 = 2 * j.1 := by exact_mod_cast he
       omega
     · exact congrArg (fun x : ℝ × ℕ => x.2) h
-  have hv : A5.VanishesOnUnboundedRows I d α Prod.snd Set.univ := by
-    refine ⟨Set.infinite_univ, ?_⟩
-    intro n _ hn
+  have hv : A5.VanishesOnUnboundedRows I d α Prod.snd U := by
+    refine ⟨hU, ?_⟩
+    intro n hmem hn
     cases n with
     | zero => omega
     | succ k =>
       unfold A5.row
-      rw [← hz k]
+      rw [← hz k hmem]
       refine Finset.sum_congr rfl ?_
       intro i _
       have hk : 0 < (k : ℝ) + 1 := by positivity
@@ -47,6 +48,11 @@ theorem gp_separation (I : Finset Index) (c : Index → ℝ)
   intro i hi
   exact (mul_eq_zero.mp (A5.separation hd hv i hi)).resolve_right
     (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero))
+
+theorem gp_separation (I : Finset Index) (c : Index → ℝ)
+    (hz : ∀ n : ℕ, (∑ i ∈ I, c i * GP.feature i.1 i.2 n) = 0) :
+    ∀ i ∈ I, c i = 0 :=
+  gp_separation_on I c Set.univ Set.infinite_univ (fun n _ => hz n)
 
 private def gpKernel (I : Finset Index) (N : ℕ) : Submodule ℝ (I → ℝ) where
   carrier := {x | ∀ n < N, (∑ i ∈ I.attach, x i * GP.feature i.1.1 i.1.2 n) = 0}
