@@ -50,6 +50,10 @@ See [CS08_BINARY_UNISOLVENCE_ALL_SIGMA.md](CS08_BINARY_UNISOLVENCE_ALL_SIGMA.md)
 
 See [CS08_TAIL_RANK_EXPLICIT_SEPARATION.md](CS08_TAIL_RANK_EXPLICIT_SEPARATION.md). The coefficient relation is expanded as a Dirichlet series with polynomial-in-shift coefficients. A least-index argument gives an explicit exponentially decaying remainder, forcing each coefficient polynomial to vanish. Falling-factorial independence separates the t-derivative orders, and the existing FDSP2 prime-row theorem separates the remaining character/shift/log-derivative rows. This proves tail spanning and supplies arbitrarily late invertible digit blocks on paper; Lean formalization remains pending.
 
+## Reuse of the existing CS04 fusion engine
+
+See [CS08_EXISTING_CS04_FUSION_REUSE.md](CS08_EXISTING_CS04_FUSION_REUSE.md). The enhanced index (primitive character, odd weight, s-derivative order, t-derivative order) is explicitly recodable as the existing DirichletLIndex by encoding the triple of natural indices into its positive weight coordinate. After this bijective reindexing, the existing generic CS04PerfectFusion and RCBlockNowhereDense interfaces can be reused unchanged. The only new CS03 obligation is the enhanced nowhere-dense provider; no second Cantor/Mycielski engine is needed. The frozen cardinal-spectrum root remains unchanged.
+
 ## Evidence boundary
 
 The KINGS donor root has a native work pass at 3fac855b3e2f7ca139fc0705f389ef75644b4432, run 48181576671, worker leaner-e-02, exit 0. No transitive axiom audit or final certification is promoted by this extension. All CS obligations are new formal work. This publication adds only documentation and index files; no Lean library/default target change, compiler assignment, scheduling, or new axioms.
