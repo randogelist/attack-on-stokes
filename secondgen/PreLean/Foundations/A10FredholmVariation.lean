@@ -1,21 +1,34 @@
+import Mathlib.Data.Matrix.Basic
+import Mathlib.Analysis.Calculus.Deriv.Basic
+
 /-!
 # A10 — Fredholm determinant first variation
 
-The required full theorem is for trace-class operator families and the
-ordinary Fredholm determinant. The finite-dimensional Jacobi formula is
-the first formalization layer. Hilbert-Schmidt operators require det_2
-and its correction term; they must not be silently treated as
-trace-class.
-
-The pinned Mathlib source tree has not yet been shown to expose the
-needed Fredholm determinant API. This module is therefore a contract
-boundary only; it introduces no determinant constant, axiom, or
-theorem-shaped placeholder.
+The first formalization layer is the finite-dimensional Jacobi identity
+at the identity matrix. The trace-class Fredholm determinant theorem is
+a later analytic extension and must not be conflated with this layer.
 -/
 
 namespace Secondgen.Foundations.A10
 
-/-- The auxiliary scalar parameter used in determinant first variation. -/
-abbrev Coupling := ℝ
+/-- The finite-dimensional determinant curve associated with K. -/
+def determinantCurve {n : ℕ}
+    (K : Matrix (Fin n) (Fin n) ℝ) (t : ℝ) : ℝ :=
+  Matrix.det (1 + t • K)
+
+/-- Jacobi's first-variation identity at the identity matrix.
+This is the exact finite-dimensional endpoint to formalize first. -/
+def JacobiAtIdentity {n : ℕ}
+    (K : Matrix (Fin n) (Fin n) ℝ) : Prop :=
+  HasDerivAt (determinantCurve K) (Matrix.trace K) 0
+
+/-- Trace-class Fredholm first variation, stated as a provider interface.
+The trace-class determinant implementation is not assumed to exist in
+the pinned Mathlib package. -/
+structure FredholmVariationContract (H : Type*) where
+  Operator : Type*
+  determinant : Operator → ℂ
+  logDerivative : Operator → Operator
+  firstVariation : Prop
 
 end Secondgen.Foundations.A10
