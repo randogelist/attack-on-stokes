@@ -66,7 +66,7 @@ and termwise logarithmic-derivative obligations as an explicit adapter.
 - zero-freeness on that half-plane;
 - agreement with the actual KINGS product on `Re(s)>1`.
 
-`StrongKGRHAnalyticUpgrade` is the C₁ classical analytic adapter. It
+`StrongKGRHAnalyticUpgrade` is the C₁ standard complex-analytic proof adapter (not a second CX); its derivation remains to be formalized. It
 adds:
 - the initial identity between the prime logarithmic-derivative series
   and the logarithmic derivative of the initial KINGS product;
