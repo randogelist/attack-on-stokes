@@ -260,3 +260,54 @@ Next gate:
   until Prefix03 is successful.
 
 Remaining WX endpoints: UNKNOWN
+
+
+## Second PreLean review — contract precision and source revision
+
+The first prefix worker run used source commit:
+  693ba1fb2da48f0aaec539ca656c76aba6398661
+
+It built:
+  Prefix01_Base
+  Prefix02_Structure
+
+It failed at:
+  FDSN_OZDI_PRIME_LIFT.PrimeLift
+
+The diagnostic recommended ring_nf in place of ring. The run's source snapshot predates that correction. Current main PrimeLift source has the final ring_nf at the predecessor identity. Therefore the first prefix result does not test the current PrimeLift correction.
+
+Current PrimeLift source blob:
+  448402cec68b0a12120fc9d52d9f805a59432419
+
+The next native prefix request, if admitted, must pin the current main source commit containing this blob, not reuse 693ba1fb.
+
+### Contract precision
+
+In the current Lean receiver:
+  PNT_DAI(D) := RelationImpliesMomentAnnihilation(D).
+
+This is a naming/contract choice: PNT_DAI is the explicit relation-sensitive analytical hypothesis supplied to the conditional receiver. It is not, by definition alone, a proved generalized prime number theorem. The actual closure theorem also assumes:
+  PGradientMomentReconstruction(D);
+  forall P, LSeriesSummable(pGradientDirichletCoeff(P), 2);
+  PrimeRowsIndependent.
+
+Thus the exact formal implication is:
+  RelationImpliesMomentAnnihilation(D)
+  and PGradientMomentReconstruction(D)
+  and coefficient summability
+  and prime-row independence
+  -> OZDI.Statement.
+
+No implication from a conventional PNT or from RH to RelationImpliesMomentAnnihilation is established in this prefix.
+
+### Prefix state after review
+
+01. Moment adapter: native build passed on first run.
+02. Structural receiver: native build passed on first run.
+03. PrimeLift: first run failed with a tactic-normalization issue; current source correction uses ring_nf, not yet tested by a request pinned to the current source revision.
+04. Conditional receiver: not reached in the first run.
+05. Final audit root: not reached in the first run.
+
+No new worker request is submitted by this PreLean update.
+
+Remaining WX endpoints: UNKNOWN
