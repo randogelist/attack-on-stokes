@@ -11,8 +11,18 @@ path = "../LeanCutout/NativeMathlib/Mathlib433"
 name = "IrrationalityOperator"
 path = "../Irrationality-operator"
 
-# The osculating module is the sole library root. Its import of
-# BoundaryJetCoefficients defines the transitive build dependency.
+# Reuse the GP finite feature/Gram foundation without widening the
+# default secondgen package to depend on FDSP2.
+[[require]]
+name = "Secondgen"
+path = "../secondgen"
+
+# Existing shared-parameter osculating interface.
 [[lean_lib]]
 name = "SecondgenFdspOsculating"
 roots = ["SecondgenFdsp.OsculatingPrelude"]
+
+# Separate opt-in FDSP2 × GP × HVR finite Gram pencil.
+[[lean_lib]]
+name = "SecondgenFdspGramPencil"
+roots = ["SecondgenFdsp.GramPencil"]
