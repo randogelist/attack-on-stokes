@@ -112,11 +112,8 @@ a nonconstant rational-polynomial observable with value zero.
 
 ## 5. Remaining concrete adapters
 
-1. **Initial KINGS convergence:** prove absolute/local uniform convergence
-   of both prime Dirichlet series on `Re(s)>1` and holomorphy of the
-   logarithmic series on that half-plane.
-2. **Termwise logarithmic derivative:** prove
-   `-K'/K = D` for the actual KINGS product on the initial half-plane.
+1. **Initial KINGS convergence:** the unconditional local-uniform majorant argument is derived in `INITIAL_KINGS_ANALYTIC_DERIVATION.md`; formalize its absolute/local uniform convergence and holomorphy on `Re(s)>1`.
+2. **Termwise logarithmic derivative:** the chain-rule derivation of `-K'/K = D` is complete on paper in the same note; formalize the locally uniform derivative series and exact identity.
 3. **Strong continuation adapter:** construct the zero-free holomorphic
    continuation and derive analyticity of its logarithmic derivative at
    (s=1), with agreement to the initial product and series.
