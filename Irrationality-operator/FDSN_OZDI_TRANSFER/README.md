@@ -33,8 +33,9 @@ with the usual convention for the zeroth power. Its Dirichlet series is
     = sum_(n>=1) a_(k,m)(n) n^(-s)
     = ζ^(m)(2*k+3+s)
 
-in the half-plane of absolute convergence, and then by analytic continuation
-where defined. In particular,
+in the half-plane of absolute convergence, on the half-plane of absolute convergence. In fact, for every k>=0 and
+m>=0 the series already converges absolutely at s=0, so no analytic
+continuation is needed to identify the target value. In particular,
 
   L_(k,m)(0) = ζ^(m)(2*k+3).
 
@@ -159,6 +160,9 @@ The prime derivations D_p on the convolution algebra are not automatically
 derivations of the scalar field C after applying χ_0. No descent of D_p
 through the evaluation character is asserted.
 
+
+Further structural audit: [Spine/EVALUATION_CHARACTER_OBSTRUCTION.md](Spine/EVALUATION_CHARACTER_OBSTRUCTION.md). It proves that χ₀ is a character on the ℓ¹ Dirichlet-convolution algebra and shows explicitly that the existing prime derivations do not descend through χ₀ in general.
+
 ## 6. Proposed dependency spine
 
 T0. **ODD_ZETA_DIRICHLET_ENCODING** — identify each odd-zeta derivative
@@ -171,8 +175,10 @@ T2. **FDSN_GERM_INDEPENDENCE** — apply the verified FDSN prime-coordinate
 criterion and injective Dirichlet-series transform to obtain germ
 algebraic independence.
 
-T3. **EVALUATION_CHARACTER_ANALYSIS** — establish the precise analytic
-and algebraic properties of χ_s, including continuation to s=0.
+T3. **EVALUATION_CHARACTER_ANALYSIS** — establish χ_s on the common
+half-plane Re(s)>-2 and its multiplicativity. Since s=0 lies inside this
+half-plane for every generator, no analytic continuation is needed for the
+individual target values.
 
 T4. **FDSN_OZDI_EVALUATION_FAITHFULNESS** — derive that a polynomial
 relation at s=0 forces its Dirichlet-gradient witness to vanish
