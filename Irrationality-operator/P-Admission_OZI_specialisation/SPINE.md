@@ -102,7 +102,7 @@ D_{F,L}(s)
 
 Absolute and locally uniform convergence on (\Re s>1) justifies the initial definition and differentiation.
 
-## 4. Strong cofinal CX
+## 4. Stage C — strong polynomial KGRH cofinality
 
 The explicit conjectural input is
 [
@@ -118,7 +118,7 @@ The selector (j) may depend on (F). No common factorial subsequence for all poly
 
 This is an explicit CX, not a theorem and not a classical RH consequence.
 
-## 5. Strong continuation gives weak P-admission
+## 5. Stage C implies Stage B — weak polynomial KINGS cofinality
 
 If (\mathscr K_{F,L}) is holomorphic and zero-free on (\Re s>1/2), then its logarithmic derivative (D_{F,L}) is holomorphic near (s=1). Hence
 [
@@ -140,7 +140,7 @@ Thus
 \forall F\neq\text{constant},\ \operatorname{PAdm}_{\rm K}(F).
 ]
 
-## 6. PNT contradiction: weak admission excludes rational values
+## 6. Stage B implies Stage A — polynomial-observable transcendence
 
 Suppose (\alpha_F=a/q\in\mathbb Q) in lowest terms, with (q\geq1).
 
@@ -181,7 +181,7 @@ In particular, if (F(Z_0,\ldots,Z_r)=0), then (\alpha_F=0\in\mathbb Q), which is
 
 Only the fixed-modulus PNT-in-AP is needed for this forward conditional closure.
 
-## 7. Converse calibration (not needed for the forward receiver)
+## 7. Stage A implies OZI — algebraic independence
 
 For a fixed (F), if (\alpha_F) is irrational, Vinogradov's theorem for the linear phase (\alpha_F p) over primes gives cancellation. After restricting to (p\equiv1\pmod L) by finite additive Fourier inversion and applying partial summation,
 [
@@ -192,6 +192,32 @@ for each fixed (L\geq2).
 Algebraic independence implies every nonconstant rational polynomial value (F(Z_0,\ldots,Z_r)) is transcendental: if it were algebraic, composing (F) with its nonzero minimal polynomial would produce a polynomial relation among the (Z_k).
 
 Thus, with the classical prime-polynomial equidistribution input, the universal weak admission condition is equivalent to odd-zeta algebraic independence. This converse is a calibration of logical strength; it is not needed to prove the conditional implication from strong CX.
+
+## 7A. Stage A exact statement and proof of A -> OZI
+
+Define
+[
+\operatorname{POT}(F):=
+F(Z_0,\ldots,Z_r)\text{ is transcendental over }\mathbb Q
+]
+for every finite (r) and every nonconstant
+(F\in\mathbb Q[X_0,\ldots,X_r]).
+
+Stage A is the universal assertion (\forall r\,\forall F\text{ nonconstant},\operatorname{POT}(F)).
+
+If a nonzero polynomial relation (P(Z_0,\ldots,Z_r)=0) existed, then (P) could not be a nonzero constant. Stage A would say (P(Z_0,\ldots,Z_r)) is transcendental, whereas it equals zero, a contradiction. Hence Stage A implies OZI.
+
+Conversely, OZI implies Stage A: if a nonconstant (F) evaluated to an algebraic number (alpha), choose a nonzero minimal polynomial (G\in\mathbb Q[Y]) with (G(\alpha)=0). Then (G\circ F) is a nonzero nonconstant rational polynomial and ((G\circ F)(Z_0,\ldots,Z_r)=0), contradicting OZI. Thus Stage A is equivalent to OZI. This converse is a logical calibration, not an additional proof.
+
+## 7B. Why Stage B yields transcendence, not merely irrationality
+
+For a fixed (F), Stage B and the rational-phase PNT argument first exclude rational values. To exclude every algebraic value, suppose (alpha_F=F(Z_0,\ldots,Z_r)) is algebraic. Choose its minimal polynomial (G\in\mathbb Q[Y]). The composite (H=G\circ F) is nonconstant and satisfies (H(Z_0,\ldots,Z_r)=0). Stage B applies to (H). Its phase is identically one, so for every fixed modulus (L),
+[
+\lim_{\sigma\downarrow1}(\sigma-1)D_{H,L}(\sigma)=1
+]
+by PNT in the progression (1\pmod L), contradicting the selected zero limit supplied by Stage B. Therefore (alpha_F) is transcendental.
+
+This composition step is essential. The direct rational-phase argument for (F) alone proves only irrationality of (F(Z)); it is the universal quantification over all nonconstant polynomial observables, applied to (G\circ F), that upgrades the conclusion to transcendence.
 
 ## 8. Critical distinction: two P-functionals
 
