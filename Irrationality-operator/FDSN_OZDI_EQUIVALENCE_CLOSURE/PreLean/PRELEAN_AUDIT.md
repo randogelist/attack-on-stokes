@@ -191,3 +191,40 @@ Fresh request a3:
 
 Request a3 has been published. Its native compiler result has not
 yet been observed. No local Lean execution was performed.
+
+
+## 11. CI repair record — request a3
+
+Request a3 reached the native build phase and exposed:
+- FDSP2FaithfulGerm now compiled successfully.
+- Condition.lean: polynomial relation proof binders and family
+  reindexing needed explicit correction.
+- FDSP2BoundaryJet: RightGerm relation polynomial needed the
+  existing complex scalar algebra; coefficient formula was
+  normalized to inverse powers.
+- FDSP2Deformation: positive-neighborhood notation was unsupported
+  in this context; replaced by nhdsWithin (0) (Set.Ioi 0), and
+  coefficient powers normalized to inverse powers.
+- FDSNInstance: rational algebra on RightGerm needs composition of
+  the existing scoped ℂ-algebra with algebraMap ℚ ℂ.
+
+Repairs published:
+- Condition.lean uses named polynomial binders and explicit
+  reindexing simplification.
+- FDSP2BoundaryJet and FDSP2Deformation use ℂ-coefficient
+  polynomial relation interfaces, matching the scoped
+  Algebra ℂ RightGerm.
+- Boundary coefficients use multiplication by inverse powers,
+  avoiding division normalization failures.
+- FDSNInstance installs the rational scalar algebra via
+  Algebra.compHom RightGerm (algebraMap ℚ ℂ).
+
+Fresh request a4:
+- request ID: fdsn-ozdi-equiv-prelean-e01-20261218-a4
+- worker: leaner-e-01
+- source commit: 0e45e5af3730e6340b51ec008c31964a32df144d
+- scheduler commit: 42f078b7a286270e68219525af480ce04237b4dc
+- target: +FDSN_OZDI_EQUIVALENCE_CLOSURE.PreLean.AdmissionCheck:leanArts
+
+Request a4 is published. Workflow execution result was not yet
+visible when this audit update was written.
