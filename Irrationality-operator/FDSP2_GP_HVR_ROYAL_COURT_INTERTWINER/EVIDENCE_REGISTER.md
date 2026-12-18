@@ -46,3 +46,16 @@ This freeze does not:
 
 The consumer repository records provider observation
 randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78 in CI_WORKFLOW.md and ci/workflow.json. The provider NOTE-0051 makes native E-backed WSL-Leaner the sole new-work route and retires Netcup. The provider pin remains an observation, not an adoption. Its production runtime is specified but unimplemented/unverified. This documentation freeze makes no execution request.
+
+## External PNT-DAI / P_ADMISSION integration audit
+
+The exact P-functional/moment-tangent identity is derived by unfolding the source definitions: pGradientMomentCombination(D,P,s)=PFunctional(P,h_s^D), with h_s^D(k,m)=(-1)^m D.moment(m,s+2k+3). For canonical von-Mangoldt moment data this is the Mellin transform of the P-gradient symbol against μ_Λ=ΣΛ(n)n^(-3)δ_(n^(-2),log n). The same b_P(n−1) coefficients occur in the DAI PFA square-pole resolvent H_P(z), while the PNT-DAI Dirichlet series weights them by Λ(n). This gives an exact proposed bridge from relation-sensitive moment annihilation to vanishing of prime-square residues.
+
+Source facts:
+- PNTDAIConditionalClosure.lean defines PNT_DAI as RelationImpliesMomentAnnihilation.
+- JointClosure.lean defines CX_PNT_DAI := PNT_DAI canonicalPrincipalMomentData.
+- JointMomentBackend.lean derives canonical reconstruction and coefficient summability from the exact von-Mangoldt Dirichlet-series law.
+- JointPrimeDetector.lean supplies direct prime detection.
+- JointConsequences.lean states CX_PNT_DAI_iff_OZDI.
+
+Evidence boundary: the historical PNTDAIPrefixCheck native pass at source commit 2561c482e61528fff3741a454b0472ad74e9b5e2 covers the generic conditional receiver and its explicit hypotheses. It does not cover the newer Joint* modules. Their current native state is UNKNOWN. The CX_PNT_DAI relation-annihilation input is not derived by these receiver modules and is source-claimed equivalent to OZDI for the canonical instance. No RH-to-CX_PNT_DAI proof or external AHVR zero-measure identification is established here.
