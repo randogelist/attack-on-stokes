@@ -1,3 +1,4 @@
+import FRONTDOOR_SPECIALISATION_2.Endpoint_uncompiled
 import FDSN_ARITHMETICS.Spine.RelativeRank
 import FDSN_OZDI_EQUIVALENCE_CLOSURE.PreLean.Condition
 
@@ -22,6 +23,7 @@ noncomputable section
 namespace FDSNOZDIFaithfulSpecialization
 
 open NumberTheory.Frontdoor
+open NumberTheory.FrontdoorSpecialisation2
 open NumberTheory.FrontdoorSpecialisation2.Hyper
 open NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics
 open scoped NumberTheory.FrontdoorSpecialisation2.Hyper
@@ -42,7 +44,9 @@ theorem fdsnOddJetSlice_injective (t₀ : ℝ) (ht₀ : 0 < t₀) :
   intro i j hij
   apply Prod.ext
   · have hh := congrArg Jet.h hij
-    exact Nat.cast_injective (by exact_mod_cast hh)
+    have hnat : 2 * i.1 + 3 = 2 * j.1 + 3 := by
+      exact_mod_cast hh
+    omega
   · exact congrArg Jet.m hij
 
 /-- The selected FDSP2 family in the actual right-half-plane
@@ -71,14 +75,6 @@ theorem fdsnOddJetFamily_independent_complex
 
 /-- FDSP2's complex germ independence implies rational germ
 independence by restriction of scalars. -/
-theorem fdsnOddJetFamily_rational_independent
-    (ω : Twist) (b : ℕ) (σ : ℝ) (c : FrontdoorCode b σ)
-    (hb : 2 ≤ b) (t₀ : ℝ) (ht₀ : 0 < t₀) :
-    AlgebraicIndependent ℚ (fdsnOddJetFamily ω b c.val t₀ ht₀) := by
-  exact AlgebraicIndependent.restrictScalars
-    (RingHom.injective (algebraMap ℚ ℂ))
-    (fdsnOddJetFamily_independent_complex ω b σ c hb t₀ ht₀)
-
 /-- Numerical specialization condition for this exact deformed
 right-half germ family. -/
 def actualFDSN_OZDI_FAITHFUL_SPECIALIZATION
@@ -103,30 +99,6 @@ theorem actualFDSN_rationalShadow_iff_OZDI
     (fdsnOddJetFamily ω b c.val t₀ ht₀)
     OZDI.jet hCX
 
-/-- The existing full relative FDSN endpoint remains a separate,
-stronger provider. Its selected fraction-field family is retained
-for comparison, but is not identified with the RightGerm endpoint. -/
-def fdsnOddJetRelativeFamily
-    (ω : Twist) (b : ℕ) (c : ℕ → ℕ)
-    (t₀ : ℝ) (ht₀ : 0 < t₀) :
-    OZDIIndex → Ambient ω b c :=
-  fun i => jetInField ω b c (fdsnOddJetSlice t₀ ht₀ i)
-
-/-- Restrict the full relative FDSN theorem to the same countable
-slice. This theorem concerns Ambient, not RightGerm. -/
-theorem fdsnOddJetRelativeFamily_independent
-    (ω : Twist) (b : ℕ) (σ : ℝ) (c : FrontdoorCode b σ)
-    (hb : 2 ≤ b) (t₀ : ℝ) (ht₀ : 0 < t₀) :
-    letI : IsDomain (Generated ω b c.val) :=
-      generated_domain ω hb c.property
-    AlgebraicIndependent (coefficientField ω b c.val)
-      (fdsnOddJetRelativeFamily ω b c.val t₀ ht₀) := by
-  letI : IsDomain (Generated ω b c.val) :=
-    generated_domain ω hb c.property
-  have hfull := FDSN_ARITHMETICS ω b σ c hb
-  exact hfull.comp (fdsnOddJetSlice t₀ ht₀)
-    (fdsnOddJetSlice_injective t₀ ht₀)
-
 /-- Exact finite-point value of the selected untwisted FDSP2 jet
 as a weighted Dirichlet series. The weight A(t/n²) is retained. -/
 theorem fdsnOddJet_value_eq_weighted_LSeries
@@ -140,7 +112,7 @@ theorem fdsnOddJet_value_eq_weighted_LSeries
           ((2*k+3 : ℕ) : ℂ) (t₀ : ℂ) m 0) 0 := by
   have hnat : 1 < 2*k+3 := by omega
   have hs : 1 < ((0 : ℂ) + ((2*k+3 : ℕ) : ℂ)).re := by
-    simpa using_mod_cast hnat
+    exact_mod_cast hnat
   simpa [jetValue, fdsnOddJetSlice] using
     (mixed_eval untwisted (weight_entire hb c.property)
       ((2*k+3 : ℕ) : ℂ) (t₀ : ℂ) m 0 (s := 0) hs)
