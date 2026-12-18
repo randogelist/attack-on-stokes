@@ -21,8 +21,16 @@ def WeakAbelianLimit (D : ℝ → ℂ) : Prop :=
 
 structure StrongKGRHCertificate
     (S : ObservableSystem) (f : S.Observable) (j : ℕ) where
-  zeroFreeHolomorphicContinuation : Prop
-  zeroFree : zeroFreeHolomorphicContinuation
+  continuation : ℂ → ℂ
+  holomorphicOnCriticalHalfPlane :
+    ∀ z : ℂ, (1 / 2 : ℝ) < z.re →
+      DifferentiableAt ℂ continuation z
+  zeroFreeOnCriticalHalfPlane :
+    ∀ z : ℂ, (1 / 2 : ℝ) < z.re → continuation z ≠ 0
+  agreesWithInitialLogDerivative :
+    ∀ σ : ℝ, 1 < σ →
+      S.twistedLogDerivative f j σ =
+        -deriv continuation (σ : ℂ) / continuation (σ : ℂ)
   logDerivativeContinuousAtOne :
     ContinuousAt (S.twistedLogDerivative f j) 1
 
