@@ -491,3 +491,39 @@ Request readback matched the immutable binding. One-shot workflow lookup returne
 The prior `sorryAx` diagnostics are retained as a warning until the corrected receiver compiles and a clean declaration-level axiom report is obtained. No promotion or proof claim is made.
 
 Remaining WX endpoints: UNKNOWN
+
+
+## Seventh prefix request — explicit zero-LSeries equality
+
+Sixth prefix run:
+  workflow 50352477154
+  request pntdai-prefix-e01-fix6-20261218
+  source cbd734f5b6f84d7b0759f9946ec03ffef342c106
+  exit 1 in Prefix04.
+
+The Filter namespace correction was accepted: no remaining unknown `atTop` or `eventually_ge_atTop` diagnostics. One mismatch remained: the proof had `LSeries f s = 0`, while the event-level equality was `LSeries f s = LSeries (fun _ => 0) s`. The `simpa only` did not rewrite the right side as expected.
+
+Correction published in source commit:
+  2561c482e61528fff3741a454b0472ad74e9b5e2
+Proof now makes the target explicit:
+  change LSeries f s = LSeries (0 : ℕ → ℂ) s
+  rw [LSeries_zero]
+  exact hzero
+
+The four edited files (receiver, structural bridge, moment adapter, canonical prime lift) contain no literal `sorry` tokens in their current source. However, the prior transitive `sorryAx` audit remains unresolved: it may originate deeper in imported dependencies. The next native audit must identify the exact declaration introducing it; do not infer its absence from source grep.
+
+Seventh immutable request:
+  pntdai-prefix-e01-fix7-20261218
+  scheduler publication commit 1abd6e7701b24d3bb77bfa1b9da5fee1f077d381
+  source repository randogelist/attack-on-stokes
+  source commit 2561c482e61528fff3741a454b0472ad74e9b5e2
+  package BKQRH_OZI
+  target +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefixCheck:leanArts
+  worker leaner-e-01
+
+Request readback matched the immutable binding. One-shot workflow lookup returned no run. State: SUBMITTED; QUEUED/RUNNING/FINISHED/exit/axiom audit UNKNOWN.
+No runner restart or cache mutation performed.
+
+Next gate: current-source Prefix04 compile, then trace any remaining sorryAx from the earliest imported declaration before proceeding to Prefix05.
+
+Remaining WX endpoints: UNKNOWN
