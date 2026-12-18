@@ -8071,3 +8071,185 @@ Active parent:
 Active WX endpoints in this parent: 8.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+65. TWENTY-SEVENTH-PASS CROSS-INFERENCE — EXACT MONTGOMERY WAVELET SYNTHESIS FOR THE PNT-DAI TEST
+================================================================================
+
+This pass derives the valid analytic interface between the PNT-DAI
+Dirichlet transform and the existing Montgomery smoothing-difference
+wavelets. It also identifies a scope mismatch: the sharp large-time
+Montgomery extrema do not by themselves imply exact PNT-DAI moment
+annihilation in Re(s)>1.
+
+65.1 EXACT PNT-DAI STIELTJES TEST
+
+For finite support I and coefficients a_(k,m), define
+  K_(P,s)(t)=sum_(k,m in I)
+      a_(k,m)(-1)^m t^m exp(-(s+2k+3)t).
+
+With psi(x)=sum_(n<=x)Lambda(n), the moment transform is exactly
+  M_P(s)=integral_[0,infinity) K_(P,s)(log x) dpsi(x)
+       =integral_[0,infinity) K_(P,s)(t) dPsi(t),
+where dPsi is the prime-power measure on logarithmic coordinates
+  dPsi=sum_(n>=2)Lambda(n) delta_(log n).
+
+Writing
+  G(t)=psi(exp(t))-exp(t)=exp(t/2)E(t),
+Stieltjes integration by parts gives, for Re(s)>1,
+  M_P(s)=integral_0^infinity K_(P,s)(t)exp(t)dt
+          +K_(P,s)(0)
+          -integral_0^infinity exp(t/2)E(t)K'_(P,s)(t)dt.
+
+The boundary term uses psi(1)=0, hence G(0)=-1.
+All integrals converge absolutely in Re(s)>1 because K and K'
+are finite sums of polynomial-exponential terms with exponents
+Re(s)+2k+3.
+
+65.2 EXACT MONTGOMERY SMOOTHING-DIFFERENCE SYNTHESIS
+
+Use the center-normalized Montgomery smoothing
+  S_h(t)=exp(-t/2) integral K0(u)
+      [psi(exp(t+u/h))-exp(t+u/h)]du,
+where K0 is the even compactly supported smoothing kernel in the
+Montgomery local-prime-moment dossier.
+
+Define
+  B_h(t)=S_(2h)(t)-S_h(t).
+
+For dyadic h_j=2^j H, the finite telescoping identity is exact:
+  S_(2^J H)(t)=S_H(t)+sum_(j=0)^(J-1)B_(h_j)(t).
+
+At Lebesgue points of E, the approximate-identity limit gives
+  S_h(t)->E(t) as h->infinity.
+On compact t-intervals this convergence holds in L1 under the
+standard local integrability assumptions. Thus the PNT-DAI weighted
+pairing has the exact limiting decomposition
+  integral exp(t/2)E(t)K'_(P,s)(t)dt
+   = integral exp(t/2)S_H(t)K'_(P,s)(t)dt
+     + sum_(j>=0) integral exp(t/2)B_(h_j)(t)K'_(P,s)(t)dt,
+provided the series of pairings converges. For Re(s)>1, the
+exponential decay of K' and the elementary growth bound
+psi(x)=O(x log x) give an integrable majorant; the limit can be
+justified first on compact intervals and then by a tail estimate.
+
+This is the exact synthesis interface: the PNT-DAI test is paired
+with the low-frequency smoothed error plus the full dyadic wavelet
+stack. No approximation of the test kernel by a single wavelet is
+needed.
+
+65.3 PRIME-ONLY WAVELETS AND PRIME-POWER CORRECTION
+
+The Montgomery dossier also defines prime-only wavelets P_h using
+theta(x)=sum_(p<=x)log p. The exact difference B_h-P_h is the
+prime-power correction analyzed in Li_90.
+
+That correction is negligible after summing the dyadic scales in
+the Li_89--Li_90 range under the dossier's stated Y,H choices.
+For the PNT-DAI weighted integral, however, one must also integrate
+the correction against exp(t/2)K'_(P,s)(t). The Li_90 uniform
+local error estimate is sufficient on finite large-time blocks;
+the remaining small-time block is finite and can be handled directly.
+
+Thus the Mangoldt prime-power measure can be replaced by prime-only
+wavelets only with the explicit Li_90 correction retained. It is not
+legitimate to drop prime powers by notation alone.
+
+65.4 SCOPE MISMATCH — MONTGOMERY EXTREMA DO NOT IMPLY PNT-DAI ZERO
+
+The PNT-DAI transform is required to satisfy
+  M_P(s)=0 for every Re(s)>1
+whenever P(Z)=0.
+
+The Montgomery Li_89--Li_94 estimates control smoothed prime-error
+wavelets for large t, with the key NEAR/FAR moment estimates still
+open. Even if those estimates were proved, they would give quantitative
+bounds on the weighted error pairing. They do not force that pairing
+to be exactly zero for a polynomial relation.
+
+Moreover, in Re(s)>1 the PNT-DAI kernel decays exponentially and the
+Dirichlet series is already absolutely convergent. The sharp
+Montgomery limsup/liminf regime is therefore not the missing
+convergence theorem for this transform.
+
+A valid attachment would need an additional identity:
+  Relation(P)
+    -> exact cancellation of the low-frequency term plus the complete
+       dyadic wavelet pairing,
+or an analytic continuation/rigidity theorem that forces the entire
+transform to vanish.
+
+No such identity is currently present in the inspected sources.
+
+65.5 REVISED ROLE OF THE FOUR PROVIDERS
+
+Mangoldt:
+  supplies the exact prime-power Stieltjes measure and coefficient
+  identity.
+
+AHVRPNT:
+  supplies the principal logarithmic moments and their Euler-germ /
+  spectral reconstruction.
+
+Montgomery:
+  supplies an exact smoothing-difference decomposition and candidate
+  quantitative bounds for the large-time error component. It does
+  not supply exact relation-sensitive cancellation.
+
+PRT:
+  supplies a rationality detector once the PNT-DAI statistic is shown
+  to have the required zero limit. It does not derive that zero limit.
+
+Therefore the most direct provider path is now:
+  Mangoldt + AHVRPNT
+    -> exact PNT-DAI Stieltjes / moment identity;
+  Montgomery
+    -> optional quantitative estimate for the wavelet part;
+  relation-sensitive cancellation theorem
+    -> PNT-DAI moment annihilation;
+  PRT
+    -> rationality contradiction / OZDI receiver.
+
+65.6 CORRECTION — DO NOT USE AM128 AS A SUBSTITUTE FOR RELATION ANNIHILATION
+
+CORRECTION:
+  AM128 and Li_92 NEAR/FAR are large-time prime-error control
+  mechanisms. The PNT-DAI target is an exact analytic identity in
+  Re(s)>1. There is no implication from a sharp limsup bound for E(t)
+  to M_P(s)=0 without a separate relation-dependent cancellation
+  identity.
+
+The wavelet synthesis is useful for estimating or representing the
+PNT-DAI functional, but the main open theorem remains
+  Relation(P) -> M_P(s)=0.
+
+No existing WX endpoint is closed by this identity/scope audit.
+
+================================================================================
+66. TWENTY-SEVENTH-PASS STATUS
+================================================================================
+
+New exact interface:
+  The PNT-DAI moment transform is a weighted Stieltjes pairing of
+  the Mangoldt prime-power measure with a finite exponential-
+  polynomial test, and its error component has an exact dyadic
+  Montgomery smoothing-difference decomposition.
+
+New correction:
+  Montgomery's sharp large-time extrema or NEAR/FAR bounds do not
+  imply exact PNT-DAI moment annihilation in Re(s)>1.
+
+Open:
+  relation-sensitive exact cancellation;
+  PRT-statistic transfer;
+  actual AHVR principal moment instance integration.
+
+No Lean execution, worker result, kernel audit, or evidence promotion.
+
+Active parent:
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints in this parent: 8.
+
+Remaining WX endpoints: 8
