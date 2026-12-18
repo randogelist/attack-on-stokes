@@ -59,7 +59,6 @@ structure Inputs where
   selectedSliceIdentity :
     SelectedSliceWeightIdentity base code dilation
   principalMoments : PrincipalAHVRMomentData
-  singleRowTermIdentity : PGradientSingleRowTermIdentity
   predecessorCoefficientIdentity : PGradientPredecessorCoefficientIdentity
   finiteMomentFubini : PGradientFiniteMomentFubini
 
@@ -68,7 +67,7 @@ separate finite-sum obligations carried by the framework input. -/
 theorem pointwise_moment_reconstruction (I : Inputs) :
     PGradientPointwiseTermIdentity :=
   pointwiseIdentity_of_rowIdentities
-    I.singleRowTermIdentity I.predecessorCoefficientIdentity
+    singleRowTermIdentity_derived I.predecessorCoefficientIdentity
 
 theorem moment_reconstruction (I : Inputs) :
     PGradientMomentReconstruction I.principalMoments :=
