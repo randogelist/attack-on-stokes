@@ -1,0 +1,84 @@
+import PreLean.Spine.Arithmetic.GPFiniteGram
+import SecondgenFdsp.BoundaryJetCoefficients
+import Mathlib.Data.Matrix.Basic
+import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+/-!
+# FDSP2–GP–HVR finite Gram pencil
+
+This is a finite-truncation source layer. It reuses the GP feature and
+weight definitions from the secondgen arithmetic package and the exact
+FDSP2 boundary-coefficient adapter from SecondgenFdsp.
+
+The Mangoldt-weighted Gram is kept distinct from the GP Gram. No
+identification with the AHVRPNT zero-counting measure is asserted.
+
+The source proves finite positive semidefiniteness and symmetry. Strict
+positive definiteness is recorded as an on-paper eventual-truncation
+derivation in the accompanying B-Tier ledger; it is not claimed here as
+Lean-verified.
+-/
+
+noncomputable section
+
+open scoped BigOperators
+
+namespace Secondgen.FDSPGram
+
+/-- The von-Mangoldt weight at the GP support point indexed by n+1. -/
+def mangoldtWeight (n : ℕ) : ℝ :=
+  ArithmeticFunction.vonMangoldt (n + 1)
+
+theorem mangoldtWeight_nonneg (n : ℕ) : 0 ≤ mangoldtWeight n := by
+  dsimp [mangoldtWeight]
+  exact ArithmeticFunction.vonMangoldt_nonneg
+
+/-- Finite Mangoldt-weighted Gram entry on the existing GP features. -/
+def hvrGramFinite (N : ℕ) (α β : ℕ × ℕ) : ℝ :=
+  ∑ n ∈ Finset.range N,
+    Secondgen.GP.weight n * mangoldtWeight n *
+      Secondgen.GP.feature α.1 α.2 n *
+      Secondgen.GP.feature β.1 β.2 n
+
+/-- Feature-map quadratic form for the finite HVR Gram truncation. -/
+def hvrGramQuadratic (N : ℕ) (I : Finset (ℕ × ℕ))
+    (c : ℕ × ℕ → ℝ) : ℝ :=
+  ∑ n ∈ Finset.range N,
+    Secondgen.GP.weight n * mangoldtWeight n *
+      (∑ α ∈ I, c α * Secondgen.GP.feature α.1 α.2 n) ^ 2
+
+/-- Every finite HVR feature-map quadratic is nonnegative. -/
+theorem hvrGramQuadratic_nonneg (N : ℕ) (I : Finset (ℕ × ℕ))
+    (c : ℕ × ℕ → ℝ) :
+    0 ≤ hvrGramQuadratic N I c := by
+  unfold hvrGramQuadratic
+  apply Finset.sum_nonneg
+  intro n hn
+  exact mul_nonneg
+    (mul_nonneg (Secondgen.GP.weight_nonneg n) (mangoldtWeight_nonneg n))
+    (sq_nonneg _)
+
+/-- The finite HVR Gram kernel is symmetric. -/
+theorem hvrGramFinite_symm (N : ℕ) (α β : ℕ × ℕ) :
+    hvrGramFinite N α β = hvrGramFinite N β α := by
+  unfold hvrGramFinite
+  apply Finset.sum_congr rfl
+  intro n hn
+  ring
+
+/-- Entry of the finite GP/HVR generalized Gram pencil. -/
+def gramPencilEntry (N : ℕ) (λ : ℝ) (α β : ℕ × ℕ) : ℝ :=
+  hvrGramFinite N α β - λ * Secondgen.GP.gramFinite N α β
+
+/-- Finite coordinate type for a selected GP/FDSP jet block. -/
+abbrev CoordinateIndex (I : Finset (ℕ × ℕ)) :=
+  {i : ℕ × ℕ // i ∈ I}
+
+/-- Matrix form of the finite GP/HVR pencil on a selected coordinate block. -/
+def gramPencilMatrix (N : ℕ) (I : Finset (ℕ × ℕ)) (λ : ℝ) :
+    Matrix (CoordinateIndex I) (CoordinateIndex I) ℝ :=
+  fun i j => gramPencilEntry N λ i.1 j.1
+
+end Secondgen.FDSPGram
