@@ -74,17 +74,20 @@ theorem moment_reconstruction (I : Inputs) :
     canonicalPrincipalMomentData (pointwise_moment_reconstruction I)
     (finiteMomentFubini_of_summability principalMomentSummability_derived)
 
-/-- The actual parent checkpoint: RH and cofinal QQRH must yield
-relation-sensitive annihilation of the canonical principal P-gradient
-moment transform. Together with the FDSP2/FDSN prime-row receiver this
-is sufficient for P-admission and OZDI.
+/-- The moment-admission output required from one complete framework
+input package. Its Inputs fields include classical RH and cofinal QQRH;
+the synthesis proof must use those conditions to establish this relation
+annihilation statement. -/
+def MomentAdmissionFromFrameworkInputs (I : Inputs) : Prop :=
+  ∀ P : Poly, Relation P →
+    ∀ s : ℂ, 1 < s.re →
+      pGradientMomentCombination canonicalPrincipalMomentData P s = 0
 
-This is the upstream synthesis goal, not an axiom or a field of Inputs.
-AHVRPNT's principal zero-counting reconstruction is a candidate analytic
-donor for proving this moment-annihilation statement. -/
+/-- The actual parent checkpoint: each RH/cofinal-QQRH framework input
+package must establish relation-sensitive annihilation of the canonical
+principal P-gradient moment transform. -/
 def OZDI_ANALYTICAL_ARITHMETIC_CLOSURE : Prop :=
-  ∀ I : Inputs,
-    RHQQRHImpliesMomentAnnihilation canonicalPrincipalMomentData
+  ∀ I : Inputs, MomentAdmissionFromFrameworkInputs I
 
 /-- Stronger optional boundary formulation of the same parent task. -/
 def OZDI_BOUNDARY_CLOSURE : Prop :=
@@ -96,14 +99,13 @@ and the selected FDSP2/FDSN prime rows imply OZDI by Dirichlet coefficient
 uniqueness. This is the direct downstream P-admission route. -/
 theorem ozdi_of_moment_admission
     (I : Inputs)
-    (hAdmission :
-      RHQQRHImpliesMomentAnnihilation canonicalPrincipalMomentData) :
+    (hAdmission : MomentAdmissionFromFrameworkInputs I) :
     _root_.OZDI.Statement :=
-  ozdi_of_RH_cofinal_moment_admission
+  ozdi_of_relation_moment_admission
     (selected_prime_rows I)
     canonicalPrincipalMomentData
     (moment_reconstruction I)
-    I.classicalRH I.cofinalQQRH hAdmission
+    (fun P hP s hs => hAdmission P hP s hs)
 
 /-- Boundary boundedness implies annihilation through the existing
 summability and scaled-boundary recovery theorems. -/
@@ -159,6 +161,7 @@ theorem selected_prime_rows
 #check fdsp2_ozdi_deformed_rows_independent
 #check ozdi_prime_rows_independent_of_fdsp2_slice
 #check Inputs
+#check MomentAdmissionFromFrameworkInputs
 #check OZDI_ANALYTICAL_ARITHMETIC_CLOSURE
 #check OZDI_BOUNDARY_CLOSURE
 #check functionalAnnihilation_of_boundaryBounded
