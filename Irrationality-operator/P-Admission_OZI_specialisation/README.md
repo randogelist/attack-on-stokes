@@ -43,21 +43,27 @@ The second is the admission criterion used by the new conditional receiver. An e
 
 ## Reduced downstream chain
 
-The letter labels are **representational stage markers**, not a requirement that the proof contain a fixed number of intermediate stages. Split, merge, or insert stages whenever the mathematics benefits from a precise dependency boundary.
+The letter labels are representational stage markers, not a requirement
+that the proof contain a fixed number of intermediate stages. Split,
+merge, or insert stages whenever the mathematics benefits from a precise
+dependency boundary.
 
 The current refined receiver is
 
-[
-\boxed{C\to B\to A_0\to A_1\to\mathrm{OZI}}.
-]
+\[
+\boxed{C_0\to C_1\to B\to A_0\to A_1\to\mathrm{OZI}}.
+\]
 
-- **C:** polynomial KGRH strong cofinality.
+- **C₀:** polynomial KGRH zero-free cofinality (the sole CX).
+- **C₁:** classical analytic upgrade, including the initial product/logarithmic-derivative identity and analyticity of the continued logarithmic derivative at (s=1).
 - **B:** polynomial KINGS weak cofinality / zero normalized Abelian residue.
 - **A₀:** every nonconstant rational polynomial observable of the odd-zeta tuple is irrational.
 - **A₁:** every nonconstant rational polynomial observable is transcendental.
 - **OZI:** algebraic independence of `ζ(3), ζ(5), …`.
 
-The step B → A₀ uses rational phase collapse and fixed-modulus PNT-AP. The step A₀ → A₁ uses composition with the minimal polynomial of an algebraic observable. A₁ is equivalent to OZI.
+The step B → A₀ uses rational phase collapse and fixed-modulus PNT-AP.
+The step A₀ → A₁ uses composition with the minimal polynomial of an
+algebraic observable. A₁ is equivalent to OZI.
 
 ## New intermediate construction
 
