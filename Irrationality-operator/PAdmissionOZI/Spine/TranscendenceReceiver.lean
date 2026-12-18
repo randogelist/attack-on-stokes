@@ -35,7 +35,8 @@ theorem OZI_iff_polynomialObservableTranscendence
     (hComp : MinimalPolynomialComposition S) :
     OZI S ↔ PolynomialObservableTranscendence S := by
   constructor
-  · exact OZI_implies_transcendence S · hComp
+  · intro hOZI
+    exact OZI_implies_transcendence S hOZI hComp
   · exact transcendence_implies_OZI S
 
 end PAdmissionOZI
