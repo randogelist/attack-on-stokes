@@ -92,13 +92,13 @@ uniqueness. This is the direct downstream P-admission route. -/
 theorem ozdi_of_moment_admission
     (I : Inputs)
     (hAdmission :
-      RelationImpliesMomentAnnihilation canonicalPrincipalMomentData) :
+      RHQQRHImpliesMomentAnnihilation canonicalPrincipalMomentData) :
     _root_.OZDI.Statement :=
-  ozdi_of_relation_moment_admission
+  ozdi_of_RH_cofinal_moment_admission
     (selected_prime_rows I)
     canonicalPrincipalMomentData
     (moment_reconstruction I)
-    hAdmission
+    I.classicalRH I.cofinalQQRH hAdmission
 
 /-- Boundary boundedness implies annihilation through the existing
 summability and scaled-boundary recovery theorems. -/
