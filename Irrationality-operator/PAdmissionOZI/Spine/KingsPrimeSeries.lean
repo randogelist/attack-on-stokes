@@ -2,7 +2,7 @@ import PAdmissionOZI.Spine.ConcreteOddZeta
 
 /-!
 The concrete polynomial KINGS Euler-type exponential and its formal
-logarithmic-derivative Dirichlet series.
+logarithmic-derivative Dirichlet series, with exact rational phase collapse.
 
 The definitions are literal. Analytic convergence, termwise
 differentiation, continuation and zero-freeness are separate obligations.
