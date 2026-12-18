@@ -28,8 +28,14 @@ endpoint to theorem status.
 5. **UNIVERSAL_ARITHMETIC_SPECTRAL_THEOREM** — extract downstream results only
    after the preceding obligations have been proved.
 
-P_ADMISSION is the principal convergence node. It is not itself a proof of
+P_ADMISSION is the principal convergence node and is frozen as a strategic identity. It is not itself a proof of
 faithfulness, completeness, or any downstream independence conjecture.
+
+Its cross-package attachment to the FDSP₂/GP/HVR/Royal Court program is recorded in
+[Irrationality-operator/FDSP2_GP_HVR_ROYAL_COURT_INTERTWINER/P_ADMISSION_STRATEGIC_ANCHOR.md](../Irrationality-operator/FDSP2_GP_HVR_ROYAL_COURT_INTERTWINER/P_ADMISSION_STRATEGIC_ANCHOR.md).
+That record preserves P_ADMISSION as an external anchor, not an S08 prerequisite,
+and keeps the canonical undeformed GP measure distinct from the code-dependent
+S02 derived measures until an explicit common-moment map is proved.
 
 ## Foundational research engines
 
