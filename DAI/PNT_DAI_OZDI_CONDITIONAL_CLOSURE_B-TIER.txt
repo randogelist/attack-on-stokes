@@ -620,3 +620,62 @@ No CI/GitHub polling was performed. A status read is not a start/restart operati
 This is a scoped native work-check request, not final certification, database admission, theorem-binary publication, or proof of the PNT-DAI analytical admission. The relation-sensitive transfer and prime-row independence remain explicit assumptions in the submitted conditional receiver.
 
 Remaining WX endpoints: 3
+
+
+## 16. First native attempt — target-addressing failure
+
+Request:
+  pntdai-ozdi-conditional-e01-20261218
+Worker: leaner-e-01
+Run: 50338528229, attempt 1
+Source: 6e9b830e7857fc2bae57ceec661579d79204cad4
+Requested target:
+  +PNTDAIOZDIConditionalClosure:leanArts
+
+Native terminal receipt:
+  FINISHED, exit 1, phase cache-probe.
+
+Exact diagnostic:
+  error: unknown module PNTDAIOZDIConditionalClosure
+
+The planner and source checkout succeeded. Failure occurred before
+Lean elaboration: the request addressed the Lake library label as if
+it were a Lean module target. The workflow's +MODULE:leanArts contract
+requires an explicit module root.
+
+No mathematical source error has yet been observed in this attempt.
+No theorem compilation or kernel check occurred.
+
+## 17. Corrected immutable module-target request
+
+A new request was published; the first request was not overwritten.
+
+Request:
+  pntdai-ozdi-conditional-e01-module-20261218
+
+Scheduler publication commit:
+  615ec1bd1298b9a965221c5aa85d8a8558d49bb7
+
+Exact binding:
+  repository: randogelist/attack-on-stokes
+  source commit: 6e9b830e7857fc2bae57ceec661579d79204cad4
+  package: BKQRH_OZI
+  target:
+    +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck:leanArts
+  worker: leaner-e-01
+
+Request readback matched the five fields exactly.
+
+Workflow run:
+  50338903732
+
+Observed state at last one-shot read:
+  workflow: QUEUED
+  native job: not yet observed
+  compiler state: UNKNOWN
+  exit code: UNKNOWN
+
+No polling or restart was performed. Await a matching native receipt
+or a separately requested one-shot status read.
+
+Remaining WX endpoints: 3
