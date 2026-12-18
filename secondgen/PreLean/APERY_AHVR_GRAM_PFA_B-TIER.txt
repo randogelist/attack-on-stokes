@@ -3480,3 +3480,51 @@ SUBMITTED is confirmed. QUEUED/RUNNING/FINISHED remain UNKNOWN.
 No status polling, native build or kernel verification is claimed.
 
 Remaining WX endpoints: 7
+
+
+CI REPAIR — BOUNDARY HALF-PLANE PROOF
+-------------------------------------
+
+Static signature comparison found a concrete mismatch in
+SecondgenFdsp.BoundaryJetCoefficients.boundaryJet_mixed_eval.
+
+The wrapper accepts:
+  hs : 1 < s.re
+
+The parent mixed_eval at h=0 expects:
+  1 < (s + 0).re
+
+The previous source passed hs directly. It now supplies the explicit
+conversion:
+  (by simpa using hs)
+
+This is a source-level Lean proof repair; it has not yet been compiler
+checked.
+
+The repaired source commit is:
+  6e6f96d298b8b30ef4fc93bead0b895957c294ba
+
+Fresh Worker-02 diagnostic requests were published and read back:
+
+  Boundary:
+    secondgen-fdsp-boundary-e02-r2
+    +SecondgenFdsp.BoundaryJetCoefficients:leanArts
+
+  Osculating:
+    secondgen-fdsp-osculating-e02-r4
+    +SecondgenFdsp.OsculatingPrelude:leanArts
+
+Both bind:
+  repository = randogelist/attack-on-stokes
+  commit = 6e6f96d298b8b30ef4fc93bead0b895957c294ba
+  package = secondgen-fdsp
+  worker = leaner-e-02
+
+The boundary request isolates the parent mixed-evaluation adapter.
+The osculating request checks its transitive consumer separately.
+
+Both request files were read back and their five fields match exactly.
+SUBMITTED is confirmed. QUEUED/RUNNING/FINISHED remain UNKNOWN.
+No native compilation, status polling, or kernel verification is claimed.
+
+Remaining WX endpoints: 7
