@@ -137,9 +137,7 @@ theorem strongKGRHAnalyticUpgrade_of_initialIdentity
           f j hcont.initialAnalyticCertificate σ hσ
       _ = -deriv hcont.continuation (σ : ℂ) /
             hcont.continuation (σ : ℂ) := by
-        rw [hderivEq, hvalueEq]
-      _ = -deriv hcont.continuation (σ : ℂ) /
-            hcont.continuation (σ : ℂ) := rfl
+        rw [hderivEq.symm, hvalueEq.symm]
 
 /-- C0 plus the analytic upgrade gives the packaged C1 certificates. -/
 theorem strongKGRHAnalyticUpgrade_of_cofinal
