@@ -88,3 +88,9 @@ the finite sum to the polynomial's coordinate support.
 - [P_ADMISSION_NODE_CONSTRUCTION.md](P_ADMISSION_NODE_CONSTRUCTION.md):
   separates the current PAdmissionNode's explicit proof-obligation fields
   from the future constructor theorem that computes the Riesz vector.
+
+The first CI source pass has been statically tightened: GPFiniteGram now
+contains only the finite weighted Gram/PSD/symmetry core; the FDSP2 boundary
+adapter explicitly imports Mixed and Weight; and the PFunctional tangent
+homogeneity proof is explicit. The earlier C1-C3 r2 requests bind an older
+commit and do not test these repairs.
