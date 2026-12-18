@@ -8672,3 +8672,69 @@ CORRECTION TO SECTION 70:
   since it asks for prime-indexed annihilation rather than the full
   half-plane Dirichlet transform.
 
+
+
+================================================================================
+72. THIRTY-FIRST-PASS CROSS-INFERENCE — PRT TRUNCATION DIFFERENCE IS THE PNT-DAI PRIME ROW
+================================================================================
+
+For finite I subset N x N, define
+  Z_(k,m;r)=sum_(2<=n<=r)(-log n)^m/n^(2k+3),
+  alpha_r=P(Z_r),
+  alpha=P(Z)=0.
+
+Let
+  G_P(r)=sum_(k,m in I) partial_(k,m)P(Z)
+             (-log r)^m/r^(2k+3).
+
+The exact vector increment is
+  Z_r-Z_(r-1)=u_r,
+  u_r(k,m)=(-log r)^m/r^(2k+3).
+
+Taylor's formula along the segment from Z_(r-1) to Z_r gives
+  alpha_r-alpha_(r-1)
+    = integral_0^1 grad P(Z_(r-1)+t*u_r) dot u_r dt.
+
+For finite I and fixed polynomial P, the Dirichlet tails satisfy
+  ||Z-Z_(r-1)||=O((log r)^M/r^2),
+  ||u_r||=O((log r)^M/r^3),
+where M=max derivative order in I. Boundedness of the Hessian on a
+compact neighbourhood of Z yields
+  alpha_r-alpha_(r-1)
+    =G_P(r)+O((log r)^(2M)/r^5).
+
+The error is absolutely summable. Thus the canonical PNT-DAI
+all-integer gradient row is the discrete derivative of the PRT
+truncated polynomial observable, up to a summable error.
+
+Since alpha_r -> 0,
+  alpha_r=-sum_(n>r)G_P(n)+O((log r)^(2M)/r^4),
+and
+  r alpha_r=-r sum_(n>r)G_P(n)+O((log r)^(2M)/r^3).
+
+The PRT Bernoulli statistic therefore sees a nonlinear tail transform
+of the gradient rows:
+  B_2({r alpha_r})-1/6
+    =-|r alpha_r|+(r alpha_r)^2
+for all sufficiently large r. It does not see G_P(r) termwise.
+
+A new prime-localized partial sum is:
+  D_P(X)=sum_(p<=X)log(p)(alpha_p-alpha_(p-1))
+        =sum_(p<=X)log(p)G_P(p)+O(1).
+
+This is the direct PRT-truncation / PNT-DAI-gradient relation. It
+provides a concrete statistic whose asymptotics could be studied
+with Dirichlet GRH, Montgomery prime-wavelet estimates and the PRT
+prime-root sparse-set decomposition.
+
+Critical limitation:
+  the existing PRT theorem controls the nonlinear average
+  sum log(r)B_2({r alpha_r})/X, not D_P(X), and does not imply
+  D_P(X)=0 or G_P(p)=0 termwise. A new weighted finite-difference
+  / partial-summation theorem and relation-sensitive cancellation
+  estimate are required.
+
+No WX endpoint is closed. No Lean execution, worker result, kernel
+audit, or evidence promotion is claimed.
+
+Remaining WX endpoints: 8
