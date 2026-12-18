@@ -34,6 +34,7 @@ open CX01OZDI
 open FDSNOZDIPrimeLift
 open NumberTheory.FrontdoorSpecialisation2.Hyper
 open FDSNOZDITransfer.PreLean
+open FDSNOZDITransfer.PreLean.SelectedAX
 open FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.FDSP2PrimeRowSlice
 open FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
 
