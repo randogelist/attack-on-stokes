@@ -50,7 +50,6 @@ the proof of the synthesis target, not a conjectural premise here.
 -/
 structure Inputs where
   classicalRH : ClassicalRH
-  cofinalQQRH : CofinalQQRH
   base : ℕ
   parameter : ℝ
   code : ℕ → ℕ
@@ -108,7 +107,7 @@ theorem ozdi_of_moment_admission
       I.dilation I.dilation_pos I.selectedSliceIdentity)
     canonicalPrincipalMomentData
     (moment_reconstruction I)
-    (hAdmission I.classicalRH I.cofinalQQRH)
+    (hAdmission I.classicalRH (cofinalQQRH_of_RH I.classicalRH))
 
 /-- Boundary boundedness implies annihilation through the existing
 summability and scaled-boundary recovery theorems. -/
