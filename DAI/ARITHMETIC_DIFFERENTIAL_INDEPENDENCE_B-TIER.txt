@@ -1094,3 +1094,270 @@ No Lean execution, CI submission, worker assignment, kernel audit,
 final certification, or proof-evidence promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+29. NEW BX CANDIDATE: POLYHOMOGENEOUS MULTI-GENERATOR JET SEPARATION
+================================================================================
+
+This section closes a useful sufficient-condition case of WX-01.
+It does not classify all unbounded progressions.
+
+Let J be finite. For each j in J, suppose the prime coefficients
+satisfy
+
+  a_j(p) = p^(-lambda_j)
+           (P_j(log p) + O(p^(-delta_j)))
+
+as p tends to infinity through primes, where:
+  - lambda_j is real;
+  - delta_j > 0;
+  - P_j is a nonzero polynomial over C.
+
+For each selected jet label (j,m), its prime coefficient is
+
+  a_{j,m}(p) = (-log p)^m a_j(p).
+
+For each exponent lambda, define the finite polynomial family
+
+  Q_{j,m}(X) = (-X)^m P_j(X),   lambda_j=lambda.
+
+HYPOTHESIS POLY-NEWTON-RANK:
+  For every exponent lambda occurring in J, the polynomials
+  {(-X)^m P_j(X) : j in J, lambda_j=lambda,
+                    (j,m) in I}
+  are linearly independent over C.
+
+Then the prime-coordinate rows indexed by I are linearly independent.
+
+PROOF:
+
+Assume a finite relation
+
+  sum_(j,m in I) c_(j,m)(-log p)^m a_j(p)=0
+
+for every prime p.
+
+Group by lambda and define
+
+  Q_lambda(X)
+    = sum_{j,m in I, lambda_j=lambda}
+        c_(j,m)(-X)^m P_j(X).
+
+The relation becomes
+
+  sum_lambda p^(-lambda)
+      (Q_lambda(log p) + E_lambda(p)) = 0,
+
+where, because I is finite and every delta_j is positive,
+
+  E_lambda(p) = O(p^(-delta) (log p)^M)
+
+for some common delta>0 and finite M after taking the minimum
+delta_j and maximum relevant polynomial degree.
+
+Suppose some Q_lambda is nonzero. Choose the smallest lambda_0
+for which Q_lambda is nonzero. Let d be the degree of Q_lambda_0
+and q its leading coefficient. Multiply the relation by
+p^(lambda_0)/(log p)^d.
+
+The lambda_0 term tends to q. Its error tends to zero because
+p^(-delta)(log p)^(M-d) tends to zero. Every term with
+lambda>lambda_0 tends to zero because exponential decay in p
+dominates every fixed power of log p. This contradicts q != 0.
+
+Hence every Q_lambda is the zero polynomial. By
+POLY-NEWTON-RANK, every c_(j,m)=0.
+
+Therefore the prime rows are linearly independent. By the finite
+prime-minor lemma, a nonzero finite prime determinant exists.
+
+This is a complete on-paper derivation under the displayed
+asymptotic hypotheses.
+
+CLASSIFICATION:
+  BX candidate: DAI_POLYHOMOGENEOUS_JET_SEPARATION.
+  Lean verification: pending.
+  This is a sufficient-condition theorem, not a classification of
+  arbitrary unbounded arithmetic progressions.
+
+================================================================================
+30. COROLLARY: DISTINCT EXPONENTS NEED NO EXTRA POLYNOMIAL RANK
+================================================================================
+
+Assume the same asymptotic expansion
+
+  a_j(p)=p^(-lambda_j)(P_j(log p)+O(p^(-delta_j))),
+
+with every P_j nonzero, but now assume the exponents lambda_j
+are pairwise distinct.
+
+For any finite jet-label set I, each exponent group contains
+only one generator j. Its selected jet signatures are
+
+  P_j(X), (-X)P_j(X), ..., (-X)^M P_j(X)
+
+for whichever derivative orders occur in I.
+
+These polynomials are linearly independent: if
+
+  P_j(X) sum_m c_m(-X)^m = 0,
+
+then, since C[X] is an integral domain and P_j != 0,
+
+  sum_m c_m(-X)^m = 0,
+
+so every c_m=0.
+
+Thus POLY-NEWTON-RANK holds automatically.
+
+THEOREM DAI-DISTINCT-EXPONENT JETS:
+
+If the prime coefficients of a family have nonzero leading
+polyhomogeneous terms with pairwise distinct real decay exponents
+and power-saving remainders, then the complete finite family of
+ordinary derivative jets has linearly independent prime-coordinate
+rows.
+
+Applying DAI-CORE gives algebraic independence of the corresponding
+arithmetic jet family in the Dirichlet-convolution algebra.
+
+Under an injective Dirichlet-series realization, the analytic jets
+are algebraically independent over the constant field C.
+
+This is a reusable multi-generator theorem, stronger than the
+single-generator jet lemma in Section 20.
+
+================================================================================
+31. COROLLARY: EVENTUALLY STRICT POLYNOMIAL EXPONENT PROGRESSIONS
+================================================================================
+
+Let P in R[X] be a nonconstant polynomial with positive leading
+coefficient. Then P(j) is strictly increasing for all sufficiently
+large integers j and tends to infinity.
+
+For each sufficiently large j, let a_j be an arithmetic coefficient
+sequence whose prime coefficients satisfy
+
+  a_j(p)=c_j p^(-P(j))(1+O(p^(-delta_j))),
+
+with c_j != 0 and delta_j>0.
+
+Assume each corresponding Dirichlet series and every finite
+derivative-jet family converge absolutely in a common sufficiently
+far-right half-plane.
+
+Then the exponents P(j) are pairwise distinct on a sufficiently
+late tail. Section 30 applies to every finite subset of that tail.
+
+Consequently:
+  (i) every finite collection of distinct labels (j,m) in the tail
+      has linearly independent prime-coordinate rows;
+  (ii) every such finite collection has a finite nonzero prime
+       determinant witness;
+  (iii) the full tail of arithmetic jet functions is algebraically
+        independent in the convolution algebra;
+  (iv) under faithful analytic realization, the analytic jet family
+       is algebraically independent over C, hence differentially
+       algebraically independent over C in the constant-field sense.
+
+This is the first explicit polynomial-progression theorem in DAI.
+
+It does NOT prove that every unbounded polynomial progression has
+this property. The conclusion depends on the specified prime
+coefficient asymptotics and the nonzero leading coefficients.
+
+It also does NOT establish independence over C(s) or over an
+arbitrary field of ordinary shifted L-functions. That remains WX-03.
+
+================================================================================
+32. CONCRETE MODEL SHOWING THE HYPOTHESES ARE NONEMPTY
+================================================================================
+
+Fix a nonconstant polynomial P with positive leading coefficient,
+and choose j beyond the point where P is strictly increasing.
+
+Define an arithmetic coefficient sequence by
+
+  a_j(1)=0;
+  a_j(p)=p^(-P(j)) for primes p;
+  a_j(n)=0 for composite n.
+
+Its Dirichlet series is
+
+  F_j(s)=sum_p p^(-(s+P(j))),
+
+which converges absolutely for Re(s)+P(j)>1.
+
+For every m>=0,
+
+  F_j^(m)(s)
+    = sum_p (-log p)^m p^(-(s+P(j))).
+
+The prime-coordinate row for (j,m) is exactly
+
+  p |-> (-log p)^m p^(-P(j)).
+
+For a finite relation among such rows, choose the smallest P(j)
+with a nonzero polynomial in log p, divide by the corresponding
+power of p and logarithm, and let p tend to infinity through primes.
+The leading nonzero polynomial coefficient survives; all larger
+P(j) terms vanish. Hence all relation coefficients are zero.
+
+This is an explicit family realizing the DAI distinct-exponent
+hypotheses. It is a prime-supported Dirichlet-series model, not an
+Euler product and not a numerical zeta specialization.
+
+================================================================================
+33. WHAT THIS CLOSES — AND WHAT IT DOES NOT
+================================================================================
+
+New on-paper BX candidates:
+  DAI_POLYHOMOGENEOUS_JET_SEPARATION;
+  DAI_DISTINCT_EXPONENT_JET_INDEPENDENCE;
+  DAI_EVENTUALLY_POLYNOMIAL_EXPONENT_PROGRESSION;
+  DAI_PRIME_SUPPORTED_MODEL.
+
+These close the specific sufficient-condition derivation:
+  distinct polynomial exponent progression
+    + nonzero prime asymptotic leading coefficients
+    + power-saving remainders
+    -> all finite derivative-jet prime-row ranks
+    -> finite prime determinants
+    -> DAI-CORE
+    -> algebraic independence in the convolution algebra
+    -> analytic differential independence over constants,
+       when the Dirichlet realization is faithful.
+
+They do not close:
+  - arbitrary unbounded progression prime separation;
+  - coincident-exponent families without POLY-NEWTON-RANK;
+  - generic confluent prime-frequency extraction;
+  - relative independence over C(s) or other nonconstant base fields;
+  - FDSP1 spectral-to-arithmetic transfer;
+  - SOLOBOLO/GP Gram recovery;
+  - KING base-point relation transport;
+  - general Euler/FDSP compatibility.
+
+No numerical odd-zeta conclusion follows from this theorem. The
+prime-supported model above is a demonstration of the arithmetic
+criterion, not an identification with the odd-zeta derivative family.
+
+================================================================================
+34. UPDATED LOCAL ENDPOINT INDEX
+================================================================================
+
+Endpoint                                      Paper status
+---------------------------------------------------------------
+DAI_PRIME_DERIVATION                          BX candidate
+DAI_PRIME_CRITERION                           BX candidate
+DAI_FINITE_PRIME_MINOR                        BX candidate
+DAI_SINGLE_GENERATOR_JET_RANK                 BX candidate
+DAI_POLYHOMOGENEOUS_JET_SEPARATION            BX candidate
+DAI_DISTINCT_EXPONENT_JET_INDEPENDENCE        BX candidate
+DAI_EVENTUALLY_POLYNOMIAL_EXPONENT_PROGRESSION BX candidate
+DAI_PRIME_SUPPORTED_MODEL                     BX candidate
+
+All listed BX candidates await exact Lean source integration,
+native worker verification, and the relevant axiom/dependency audit.
+No A-Tier proof evidence is asserted by this B-Tier derivation.
