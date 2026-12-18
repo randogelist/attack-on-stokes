@@ -123,3 +123,10 @@ Added aggregate source entry `secondgen/FoundationalIdentities.lean`, importing 
 Static readback confirms the aggregate module and library registration are present. The default target remains `SecondgenPreLean`; the Lean 4.33.0 pin and NativeMathlib433 dependency are unchanged.
 
 No Lean/Lake/kernel execution, worker submission, or CI request was performed. The aggregate module is an integration seam awaiting native elaboration.
+## Queue-failure static preflight correction
+
+A static import audit found that A2 and A8 use `Complex.exp` and should explicitly import `Mathlib.Analysis.SpecialFunctions.ExpDeriv`. This import was added to both modules. This is a source-level preflight correction, not a confirmed diagnosis of a native worker failure.
+
+The existing ten requests remain bound to their original source commit. Do not overwrite or silently rebind them. Before resubmission, inspect the matching local E: diagnostics under slot 01 and distinguish terminal failures from requests that are still active or have no record.
+
+No CI/GitHub polling, Lean/Lake execution, cancellation, or resubmission has been performed as part of this correction.
