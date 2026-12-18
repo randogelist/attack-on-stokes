@@ -75,6 +75,17 @@ theorem hvrGramQuadratic_nonneg (N : ℕ) (I : Finset (ℕ × ℕ))
     (mul_nonneg (Secondgen.GP.weight_nonneg n) (mangoldtWeight_nonneg n))
     (sq_nonneg _)
 
+/-- Every diagonal entry of the finite HVR Gram is nonnegative. -/
+theorem hvrGramFinite_diag_nonneg (N : ℕ) (α : ℕ × ℕ) :
+    0 ≤ hvrGramFinite N α α := by
+  unfold hvrGramFinite
+  apply Finset.sum_nonneg
+  intro n hn
+  have hw := Secondgen.GP.weight_nonneg n
+  have hΛ := mangoldtWeight_nonneg n
+  have hs : 0 ≤ (Secondgen.GP.feature α.1 α.2 n) ^ 2 := sq_nonneg _
+  positivity
+
 /-- The finite HVR Gram kernel is symmetric. -/
 theorem hvrGramFinite_symm (N : ℕ) (α β : ℕ × ℕ) :
     hvrGramFinite N α β = hvrGramFinite N β α := by
@@ -86,6 +97,13 @@ theorem hvrGramFinite_symm (N : ℕ) (α β : ℕ × ℕ) :
 /-- Entry of the finite GP/HVR generalized Gram pencil. -/
 def gramPencilEntry (N : ℕ) (λ : ℝ) (α β : ℕ × ℕ) : ℝ :=
   hvrGramFinite N α β - λ * Secondgen.GP.gramFinite N α β
+
+/-- The finite GP/HVR pencil entry is symmetric in its feature indices. -/
+theorem gramPencilEntry_symm (N : ℕ) (λ : ℝ)
+    (α β : ℕ × ℕ) :
+    gramPencilEntry N λ α β = gramPencilEntry N λ β α := by
+  simp [gramPencilEntry, hvrGramFinite_symm,
+    Secondgen.GP.gramFinite_symm]
 
 /-- Finite coordinate type for a selected GP/FDSP jet block. -/
 abbrev CoordinateIndex (I : Finset (ℕ × ℕ)) :=
