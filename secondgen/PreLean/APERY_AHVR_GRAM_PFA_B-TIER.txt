@@ -5,387 +5,175 @@ Target: APERY_AHVR_GRAM_PFA
 Branch: main
 Research workspace: secondgen/
 Current mode: PRELEAN / static preparation
-Evidence: no secondgen native compilation or kernel verification
+Lean toolchain candidate: 4.33.0
+No secondgen Lean/Lake/kernel execution has been performed.
 
-CHECKPOINTS
------------
+MAJOR CHECKPOINTS
+-----------------
 
 P_ADMISSION
-  One common interface for arithmetic polynomial relations and the
-  functional/spectral data used to investigate them.
+  Common finite-coordinate relation/evaluation/P-functional interface.
 
 P_COHERENCE
-  Compatibility of evaluation, Gram pairing, FDSP deformation, prime-local
-  resolvents, AHVRPNT representation, and admissible rank specializations.
+  Compatibility of arithmetic moments, FDSP deformation, Gram pairing,
+  prime-local resolvents, AHVRPNT representation, and rank specialization.
 
 UNIVERSAL_P_REALIZATION
-  Faithful forward realization plus reconstruction on explicitly specified
-  arithmetic and spectral domains.
+  Faithful forward realization and reconstruction on specified domains.
 
 GLOBAL_P_CLOSURE
-  Exact recovery of the specified arithmetic relation ideal.
+  Exact recovery and separation of the target arithmetic relation ideal.
 
-FOUNDATION 01 — APERY / GP MOMENTS
-----------------------------------
+EXACT GP FOUNDATION
+-------------------
+
+For N >= 1:
+  t_N = N^(-2), x_N = log N, w_N = N^(-3).
+
+  mu_GP = sum_{N>=1} w_N delta_(t_N,x_N).
 
 For k,m >= 0:
-  Z[k,m] := zeta^(m)(2k+3).
-
-Define:
-  mu_GP := sum_{n>=1} n^(-3) delta_(n^(-2), log n).
+  phi_(k,m)(N) = N^(-2k) (-log N)^m.
 
 Then:
-  integral t^k x^m d mu_GP
-    = sum_{n>=1} (log n)^m / n^(2k+3)
-    = (-1)^m zeta^(m)(2k+3).
+  integral t^k (-x)^m d mu_GP
+    = sum_N (-log N)^m / N^(2k+3)
+    = zeta^(m)(2k+3).
 
-Also:
   mass(mu_GP) = zeta(3).
 
-The normalized measure mu_GP / zeta(3) is a probability measure.
-
-For v[k,m](t,x)=t^k (-x)^m:
+The Gram entries are:
   K[(k,m),(l,r)]
+    = sum_N N^(-3) phi_(k,m)(N) phi_(l,r)(N)
     = zeta^(m+r)(2k+2l+3).
 
-For every finite coefficient family c:
-  c* K c = ||sum c[k,m] v[k,m]||^2_(L2(mu_GP)) >= 0.
+The finite Gram feature quadratic is a weighted sum of squares. Its matrix
+expansion has a source proof candidate in GPFiniteGram.lean; it has not been
+compiled.
 
-STATUS:
-  Moment identity: exact.
-  Gram positive semidefiniteness: exact.
-  Strict positive definiteness: WX; do not assume.
-  Apéry recurrence-to-mass approximation interface: classical value known,
-  but any quantitative use must specify its error bounds.
+BX ENDPOINTS — COMPLETE ON PAPER
+--------------------------------
 
-FOUNDATION 02 — FDSP2 BOUNDARY JETS
------------------------------------
+BX-03  GP_STRICT_GRAM
+  Every finite family N ↦ N^(-2k)(-log N)^m is linearly independent.
+  The limiting GP Gram kernel is strictly positive definite on every finite
+  coordinate set. For each fixed finite set, finite truncation Gram matrices
+  have full rank for all sufficiently large cutoffs.
+  Derivation: GP_STRICT_GRAM_DERIVATION.md.
 
-Parent family:
-  F_A(s,t) = sum_{n>=1} A(t/n^2) n^(-s).
+BX-04  GP_MOMENT_DETERMINACY
+  The even moments of the log-coordinate marginal satisfy
+  M_(2r) <= (2r)!. Hence the x-marginal and every t^k-weighted x-marginal
+  satisfy Carleman. Hausdorff determinacy on t in [0,1] recovers each
+  conditional fibre. The full two-variable GP measure is uniquely determined
+  by its mixed moments among finite positive measures on [0,1] x [0,infinity).
+  Derivation: GP_MOMENT_DETERMINACY.md.
 
-For A(u)=1+sum_{j>=1} a_j u^j, under justified termwise differentiation:
-  partial_t^l F_A(s,0) = l! a_l zeta(s+2l).
+BX means complete on-paper derivation awaiting Lean verification. Neither
+endpoint has been kernel-verified.
 
-Therefore:
-  partial_s^m partial_t^l F_A(3,0)
-    = l! a_l zeta^(m)(2l+3).
+CURRENT SOURCE MODULES
+----------------------
 
-This is a candidate arithmetic coordinate extraction identity.
+  Spine/Arithmetic/GPFiniteGram.lean
+    finite weights, features, moments, Gram entries, sum-of-squares PSD,
+    finite matrix expansion candidate, symmetry and diagonal positivity.
 
-CRITICAL SCOPE:
-  Parent FDSP2 Jet uses positive evaluation parameter lambda > 0.
-  t=0 is not a direct instance of the parent theorem.
-  Boundary extension and numerical specialization transfer remain WX.
-  Functional algebraic independence does not automatically imply algebraic
-  independence of the boundary values.
+  Spine/Arithmetic/AperyAnchor.lean
+    exact integer Apéry sequence, rational cubic-harmonic companion,
+    elementary initial values. Classical ratio limit not proved here.
 
-FOUNDATION 03 — P-ADMISSION
----------------------------
+  Spine/Admission/PFunctional.lean
+    finite polynomial evaluation, relation ideal as evaluation kernel,
+    evaluated formal gradient, finite tangent P-functional.
 
-For finite I and P in Q[X_alpha : alpha in I]:
-  ev_Z(P) := P((Z_alpha)_(alpha in I)).
+  Spine/FDSP/SourceAdapter.lean
+    narrow adapter to parent FDSP2 functional hypertranscendence and
+    continuum-dilation theorem source.
 
-Relation ideal:
-  I_I := ker(ev_Z).
+  Spine/FDSP/BoundaryJetCoefficients.lean
+    parent mixed_eval specialized at t=0; boundary Dirichlet coefficient
+    representation. Numerical specialization independence is not asserted.
 
-For P in I_I:
-  grad_Z(P) := ((partial P / partial X_alpha)(Z))_(alpha in I).
+  lakefile.toml / lean-toolchain
+    separate opt-in secondgen package, Lean 4.33.0, parent
+    IrrationalityOperator dependency. Package resolution/build untested.
 
-P-functional:
-  Pcal_P(h) := sum_alpha
-    (partial P / partial X_alpha)(Z) h_alpha.
+MASTER.TXT INTEGRATION
+---------------------
 
-A minimal-total-degree nonzero relation in characteristic zero has at least
-one nonzero evaluated partial derivative. This does not show that the
-P-functional separates all admissible tangent directions.
+Uploaded master.txt has 48 declarations written as Lean axioms. A-Tier labels
+in that register do not turn those declarations into proof terms.
 
-Polynomial products require a graded symmetric tensor or equivalent
-multiplicative evaluation construction.
+Direct candidate providers:
+  A02      Apéry–Beukers zeta(3)
+  A06-A12  FDSP2 functional/germ independence and extensions
+  A16      von Mangoldt divisor identity
+  A25-A27  Fourier/HVR realization and phase bounds
+  A32-A34  moment pencil, derivative-matrix factorization, Carleman
+  A39-A47  finite-slope QQRH and angular-region results
 
-STATUS:
-  Definitions: ready for formal interface design.
-  P_ADMISSION theorem: not yet proved as a coverage or universal admission
-  result. Specify exactly what is admitted and by which map.
+Full classification and source evidence:
+  MASTER_TXT_PRELEAN_AUDIT.md.
 
-FOUNDATION 04 — AHVRPNT / QQRH
-------------------------------
-
-AHVRPNT:
-  Need exact source theorem, coefficient domain, averaging functional,
-  normalization, convergence hypotheses, and polarization.
-
-Required bridge:
-  GP Gram pairing = transported AHVRPNT pairing.
-
-QQRH:
-  Must be an explicit assumption or separately proved provider.
-  Its required consequence is faithful nullspace/reconstruction on the
-  designated admitted subspace.
-
-Do not infer surjectivity or evaluation-functional transport from isometry.
+Source-specific cautions:
+  - A02's original package is Lean 4.18 and is not directly imported into
+    secondgen Lean 4.33.
+  - FDSP2 README records an R4 pass at source revision c82cc4f4, while the
+    current main.lean header says the source candidate has not been submitted.
+    Reconcile the exact revision and dependency closure before evidence reuse.
+  - A39-A47 are finite-slope/region results, not cofinal QQRH or the
+    secondgen faithful Gram-nullspace theorem.
+  - A05 is an RH/theta-zero equivalence, not RH itself.
 
 OPEN WX ENDPOINTS
 -----------------
 
-WX-01  FDSP2 boundary coefficient-to-zeta-derivative identification and numerical t=0 algebraic-independence transfer.
-WX-02  Functional-germ to numerical-specialization transfer.
-BX-03  Strict positive definiteness of the limiting GP Gram kernel and eventual full rank of finite truncations; complete on-paper proof in GP_STRICT_GRAM_DERIVATION.md, Lean verification pending.
-WX-04  Exact AHVRPNT polarized Gram intertwiner.
-WX-05  Transport of polynomial evaluation through the spectral map.
-WX-06  QQRH faithful-nullspace theorem on the actual target domain.
-WX-07  KING/Royal Court rank-transfer theorem for the FDSP deformation map.
-WX-08  Full tangent separation / rank theorem needed by P-functional closure.
-WX-09  Exact relation-ideal completeness and global P-closure.
+WX-01  Functional-germ to numerical-specialization transfer, including the
+       t=0 boundary specialization needed for numerical odd-zeta derivative
+       independence. The coefficient identity itself has an on-paper
+       derivation and a source adapter; the independence transfer remains open.
 
-No WX endpoint is promoted by naming, diagrams, or source preparation.
+WX-02  Exact AHVRPNT polarized Gram intertwiner: identify the actual
+       AHVRPNT coefficient space, averaging functional, domains,
+       normalization, convergence and mixed moments with the GP measure.
 
-NEXT PRELEAN TASKS
+WX-03  Transport of polynomial evaluation through the arithmetic-to-spectral
+       map; isometry alone is insufficient.
+
+WX-04  QQRH faithful-nullspace/reconstruction theorem on the actual admitted
+       domain. Finite-slope QQRH inputs do not supply this automatically.
+
+WX-05  KING/Royal Court rank-transfer theorem for the specific FDSP
+       deformation and specialization maps.
+
+WX-06  Full tangent separation / rank theorem needed for P-functional
+       relation detection.
+
+WX-07  Exact relation-ideal completeness and GLOBAL_P_CLOSURE.
+
+Remaining WX endpoints: 7
+
+NEXT PRELEAN BATCH
 ------------------
 
-1. Verify parent FDSP2 coefficient indexing against its actual definitions.
-2. Inspect exact imports and public theorem signatures at a pinned source
-   revision.
-3. Define GP moment and finite Gram structures with the correct PSD claim.
-4. Define the finite polynomial relation ideal and P-functional.
-5. State AHVRPNT and QQRH adapters as explicit interfaces with assumptions.
-6. Produce an import-acyclic module plan.
-7. Only then author the Lean source candidate and admission harness.
+1. Formalize the strict GP Gram proof:
+   logarithmic-polynomial decay -> feature sequence independence ->
+   limiting Gram positive definiteness -> eventual finite truncation rank.
+2. Formalize the GP moment-determinacy proof:
+   factorial moment bound -> Carleman for weighted marginals ->
+   Hausdorff conditional-fibre recovery.
+3. Prove the finite Gram expansion in the current source candidate.
+4. Formalize the FDSP2 boundary coefficient adapter and differentiated zeta
+   Dirichlet-series identification separately from numerical independence.
+5. Define an AHVRPNT positive-measure adapter only after its exact source
+   coefficient space and averaging functional are pinned.
 
-EVIDENCE
---------
+EVIDENCE BOUNDARY
+-----------------
 
-Prepared source is not a proof.
-PRELEAN static review is not compilation.
-A native worker work pass is not final certification.
-No secondgen Lean target has been submitted or verified.
-
-Remaining WX endpoints: 9
-
-
-PRELEAN SOURCE ADDED — FINITE ARITHMETIC LAYER
-----------------------------------------------
-
-Added:
-  Spine/Arithmetic/GPFiniteGram.lean
-  Spine/Arithmetic/AperyAnchor.lean
-
-GPFiniteGram.lean defines:
-  weight(n) = 1/(n+1)^3;
-  feature(k,m,n) = (-log(n+1))^m / (n+1)^(2k);
-  momentFinite(N,k,m);
-  gramFinite(N,alpha,beta);
-  gramQuadratic(N,I,c).
-
-It proves directly:
-  gramQuadratic(N,I,c) >= 0;
-  gramFinite(N,alpha,alpha) >= 0;
-  gramFinite(N,alpha,beta) = gramFinite(N,beta,alpha).
-
-Scope: finite truncations only. The finite feature-map quadratic is a sum of
-squares. The double-sum matrix expansion has not yet been proved in Lean.
-No infinite-series/zeta-derivative identity or strict positive definiteness
-is claimed.
-
-AperyAnchor.lean defines:
-  aperyA(n) in Nat;
-  harmonicCube(j) in Rat;
-  aperyB(n) in Rat.
-
-It includes elementary initial-value declarations:
-  aperyA(0)=1;
-  aperyA(1)=5;
-  harmonicCube(0)=0;
-  aperyB(0)=0.
-
-The classical limit aperyB(n)/aperyA(n) -> zeta(3) is not proved in this
-module. The recurrence and limit must be imported from a verified source or
-developed as a separate endpoint.
-
-PRELEAN SOURCE STATUS:
-  Static source authored and published.
-  No Lean parser/elaborator/Lake/kernel execution.
-  No native worker submission.
-  No evidence promotion.
-
-The current WX ledger is unchanged: the finite foundations are source
-preparation, not closure of the infinite moment, boundary, intertwining,
-rank-transfer, or global relation obligations.
-
-Remaining WX endpoints: 9
-
-PRELEAN SOURCE ADDED — FINITE P-ADMISSION INTERFACE
---------------------------------------------------
-
-Added:
-  Spine/Admission/PFunctional.lean
-
-It follows the existing repository pattern:
-  Poly := MvPolynomial (Nat x Nat) Rat
-  evalP := MvPolynomial.aeval zetaJet
-  relationIdeal := RingHom.ker evalP.toRingHom
-  gradient(P,i) := evalP (MvPolynomial.pderiv i P)
-  PFunctional(I,P,h) := finite sum over the declared tangent index set I.
-
-This is an exact definition of the finite-coordinate relation interface. It
-makes no claim that the relation ideal is zero, that the gradient is nonzero
-for every relation, or that the selected tangent set separates relations.
-
-No Lean execution or native verification has occurred.
-
-Remaining WX endpoints: 9
-
-
-CORRECTION — FDSP2 BOUNDARY EVALUATION
---------------------------------------
-
-Source inspection of the parent FDSP2 Mixed.lean and Weight.lean identifies
-an exact route for the boundary evaluation identity:
-
-  mixed_eval accepts arbitrary complex t;
-  weight_iteratedDeriv_zero gives A_c^(l)(0) = l! * coeff(b,c,l).
-
-Hence, for the untwisted transform and Re(s)>1:
-
-  partial_s^m partial_t^l F_A(s,0)
-    = l! * coeff(b,c,l) * zeta^(m)(s+2l).
-
-At s=3 this extracts zeta^(m)(2l+3), with a nonzero coefficient by coeff_pos.
-
-This corrects the earlier claim that a new analytic continuation is needed
-just to evaluate the mixed derivative at t=0. The public hypertranscendence
-family still indexes only positive t, so numerical boundary independence
-remains WX-01. See FDSP2_BOUNDARY_JET_DERIVATION.md.
-
-Remaining WX endpoints: 9
-
-
-CORRECTION — CANONICAL GP GRAM NORMALIZATION
---------------------------------------------
-
-The finite GP Gram source has been aligned with the Apéry-normalized measure
-rather than the earlier unweighted l2 feature convention.
-
-Atomic weight:
-  w_n = (n+1)^(-3).
-
-Feature:
-  phi_(k,m)(n) = (-log(n+1))^m / (n+1)^(2k).
-
-Moment:
-  sum_n w_n phi_(k,m)(n)
-    = sum_n (-log(n+1))^m / (n+1)^(2k+3)
-    = zeta^(m)(2k+3).
-
-Gram entry:
-  sum_n w_n phi_(k,m)(n) phi_(l,r)(n)
-    = zeta^(m+r)(2k+2l+3).
-
-This replaces the previous +6 Gram exponent, which belonged to a different
-unweighted l2 feature embedding and was inconsistent with the canonical
-Apéry-normalized GP measure. The finite code now uses the weighted measure
-directly. The infinite moment and zeta-derivative passage remains unformalized.
-
-Remaining WX endpoints: 9
-
-PRELEAN SOURCE ADDED — FDSP2 BOUNDARY COEFFICIENT ADAPTER
----------------------------------------------------------
-
-Added:
-  Spine/FDSP/BoundaryJetCoefficients.lean
-
-The adapter imports the parent FDSP2 Labels spine and:
-  - defines the untwisted mixed coefficient at t=0;
-  - rewrites the weight derivative using weight_iteratedDeriv_zero;
-  - identifies the untwisted coefficient row;
-  - specializes mixed_eval at h=0 and t=0 on Re(s)>1.
-
-This establishes the boundary Dirichlet coefficient representation at source
-level, conditional on the parent theorem imports. The further identification
-with iterated derivatives of riemannZeta and, especially, numerical algebraic
-independence at the boundary are not claimed as proved.
-
-Remaining WX endpoints: 9
-
-MASTER.TXT PRELEAN INTEGRATION
-------------------------------
-
-The uploaded master.txt contains 48 Lean axiom declarations. A-Tier labels
-in that file do not turn those declarations into proof terms. The full
-source-bound classification is in MASTER_TXT_PRELEAN_AUDIT.md.
-
-Direct candidate providers:
-  A02      Apéry–Beukers zeta(3) theorem source
-  A06-A12  FDSP2 function/germ independence source family
-  A16      von Mangoldt divisor identity
-  A25-A27  Fourier/HVR realization and phase estimates
-  A32-A34  moment pencil, derivative-matrix factorization, Carleman
-  A39-A47  finite-slope QQRH and angular-region providers
-
-Source policy:
-  - A02: reuse Zeta3Original theorem source; its package is Lean 4.18 and
-    cannot be assumed compatible with secondgen Lean 4.33.
-  - A06-A12: reuse FDSP2 theorem source, not copied master axioms. Historical
-    R4 evidence is revision-bound and must be reconciled with current source.
-  - A39-A47: use the separate RemoteQQRH theorem package and its exact
-    finite-slope/region scope. Do not infer cofinal QQRH.
-  - A16 and A25-A34: import only after exact theorem sources, signatures,
-    and object-level bridges are identified.
-
-A01/A03/A04 are downstream odd-zeta consequences; A05 is an RH equivalence
-criterion, not RH itself. A13-A15, A17-A24, A28-A31, A35-A38 and A48 have no
-established initial dependency in the secondgen spine.
-
-No master axiom has been copied into secondgen as a proved theorem.
-No evidence promotion has occurred.
-
-Remaining WX endpoints: 9
-
-PRELEAN SOURCE ADDED — FDSP2 PARENT THEOREM ADAPTER
---------------------------------------------------
-
-Added:
-  Spine/FDSP/SourceAdapter.lean
-
-The adapter imports the existing parent theorem module
-FDSP2_HYPERTRANSCENDENCE.main and re-exports:
-  - FDSP2_HYPERTRANSCENDENCE;
-  - FDSP2_CONTINUUM_DILATIONS.
-
-It does not redeclare these as axioms and does not change their scope:
-functional/germ algebraic independence over the stated coefficient field.
-The adapter is not compiled. Parent evidence remains revision-bound:
-README records an R4 pass at c82cc4f4, while current main.lean contains a
-source-candidate header; reconcile before treating the current source revision
-as verified.
-
-Remaining WX endpoints: 9
-
-
-B-TIER DERIVATION — GP STRICT GRAM
-----------------------------------
-
-The canonical GP feature sequences
-  N ↦ N^(-2k) (-log N)^m
-are linearly independent on N≥1. Proof: group a finite relation by k,
-choose the least k with a nonzero polynomial P_k(log N), multiply by
-N^(2k), and let N→∞. Every higher-k term tends to zero, forcing the
-nonzero polynomial P_k(log N) to tend to zero along an unbounded sequence,
-which is impossible.
-
-Since every atomic weight N^(-3) is strictly positive, a zero Gram quadratic
-forces the feature combination to vanish at every N. The sequence
-independence then forces every coefficient to vanish. Thus every finite
-principal submatrix of the limiting GP Gram kernel is positive definite.
-
-For a fixed finite coordinate set I, the evaluation rows span the full
-finite-dimensional coefficient space. Otherwise a nonzero vector orthogonal
-to all rows would give a forbidden sequence relation. A finite subset of
-rows therefore already spans; all truncations beyond its largest index have
-full rank.
-
-This closes the on-paper strictness obligation. The formal Lean proof of the
-log-polynomial decay lemma, row-span argument, and Gram strictness theorem
-remains to be written and checked. Status BX, not AX.
-
-Remaining WX endpoints: 8
+Prepared source is not compiled proof.
+On-paper BX is not Lean verification.
+Historical parent worker evidence is revision-bound.
+No secondgen native worker submission, kernel audit, final certification,
+database admission, or publication certification is claimed.
