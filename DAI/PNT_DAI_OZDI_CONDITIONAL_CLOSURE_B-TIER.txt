@@ -481,3 +481,104 @@ Not performed:
 - no native result.
 
 The exact target is prepared for the authorized native worker.
+
+
+## 13. PreLean formal closure prepared
+
+Lean theorem module:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/
+    PNTDAIConditionalClosure.lean
+
+Native audit root:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/
+    PNTDAIConditionalClosureCheck.lean
+
+Package:
+  BKQRH_OZI
+
+Separate opt-in Lake library:
+  PNTDAIOZDIConditionalClosure
+
+Exact target:
+  +PNTDAIOZDIConditionalClosure:leanArts
+
+The new library is registered in BKQRH_OZI/lakefile.toml. The
+existing defaultTargets and the existing
+FDSN_OZDI_TRANSFER_PreLean library root are unchanged.
+
+The formal bridge is:
+  PNT_DAI_TRANSFER(CX_PNT,D)
+    := CX_PNT -> RelationImpliesMomentAnnihilation(D).
+
+The generic conditional closure takes:
+- hCX : CX_PNT;
+- hTransfer : PNT_DAI_TRANSFER(CX_PNT,D);
+- hReconstruction : PGradientMomentReconstruction(D);
+- hRows : PrimeRowsIndependent.
+
+It composes these with the existing
+  ozdi_of_relation_moment_admission
+to obtain OZDI.Statement.
+
+The canonical specialization derives
+  canonicalPrincipalMomentReconstruction
+from the exact single-row identity, predecessor-index identity,
+principal moment summability and finite Fubini. It then exposes:
+  ozdi_of_CX_PNT_DAI
+and the named endpoint:
+  PNT_DAI_OZDI_CONDITIONAL_CLOSURE.
+
+Important scope:
+- CX_PNT is an abstract proposition parameter at this receiver layer.
+  Its selected mathematical contents must be supplied by the upstream
+  PNT package.
+- hTransfer is the genuine relation-sensitive analytical admission
+  theorem. This wrapper does not prove it.
+- hRows remains an explicit prime-row independence assumption.
+- The canonical moment data is the exact von-Mangoldt Dirichlet-series
+  model. It is not yet an imported instance of the external AHVRPNT
+  zero-counting package.
+- No new axiom is introduced by the wrapper; all unresolved inputs
+  remain visible as theorem arguments.
+
+Static inspection:
+- the theorem module imports the existing MomentPrimeRecovery and
+  PrimeLift source modules;
+- the audit root checks the conditional capstones and prints their
+  axiom dependencies;
+- the new opt-in Lake library is registered separately.
+
+Not performed:
+- no Lean or Lake execution;
+- no local kernel audit;
+- no worker assignment or submission;
+- no native result.
+
+## 14. Scope correction — experimental conditional subroute
+
+The current authoritative DAI/B-Tier.txt targets
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE
+and explicitly excludes a universal generalized DAI-PNT from that
+main branch.
+
+This PNT-DAI conditional closure is therefore retained as a separate
+experimental moment/prime-row subroute. It does not redefine the
+current DAI parent target, does not alter its active WX register, and
+does not claim to be the selected full GP/KING/SOLOBOLO/HVR/AHVRPNT
+provider chain.
+
+The formal theorem is still useful as a conditional receiver:
+if a later provider establishes the exact relation-moment admission
+and the prime-row input, the downstream OZDI composition is already
+prepared. It does not show that the provider exists.
+
+Current status:
+  source prepared;
+  static inspection only;
+  authorized native verification pending;
+  no conditional proof result claimed until the worker checks the
+  exact registered target.
+
+No unconditional OZDI conclusion.
+
+Remaining WX endpoints: 3
