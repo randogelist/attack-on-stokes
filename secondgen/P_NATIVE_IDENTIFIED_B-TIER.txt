@@ -6,6 +6,26 @@ Target: P_NATIVE_IDENTIFIED
 Parent architecture: P_NATIVE_IDENTIFIED -> P_FUNCTIONAL_MANGOLDT_AHVR_COHERENCE -> EFSC
 Status: active B-Tier; no A-Tier claim
 
+## Principal AHVRPNT finite windows, 2026-12-18 UTC
+
+Source 153cce9e9942ac95e9ad50b5e8b6e5b9b6b61411 passed
++PreLean.Spine.Admission.PAHVRPNT:leanArts on leaner-e-01.
+https://github.com/randogelist/test/actions/runs/50412237119/job/155541448141
+
+For any prescribed starting index, |I| distinct positive even shifts
+suffice and are optimal for linear recovery on the full complex coordinate
+space. A common spectral tail bounds the change in the sampling matrix.
+Every sufficiently large compact window has its own inverse with a
+uniform norm bound. This recovers the finite gradient exactly and gives
+a stable reconstruction on closed subdisks. At fixed window size the
+prime-moment approximations converge uniformly on those disks.
+
+See exists_pTransform_finite_window and exists_pTransform_prime_limit
+in PreLean/Spine/Admission/PAHVRPNT.lean. The proof provides a sufficient
+tail inequality without numerical cutoffs. The spectral argument uses
+the pinned principal witness. Operator intertwining and persistence of
+polynomial relations remain open.
+
 ## Principal AHVRPNT spectral reconstruction, 2026-12-18 UTC
 
 Source d694b3ff27be343675fe022edd452b56f9f5eb53 passed
@@ -18,7 +38,8 @@ prefix of positive even shifts recovers every pairing on I. One matrix
 depending only on I then reconstructs the original all-natural transform
 on |z| < 1 using the coordinate transforms. Compact zero tests converge
 to this result as their windows expand. See exists_pTransform_ahvr_reconstruction
-in PreLean/Spine/Admission/PAHVRPNT.lean and the receipt in README.md.
+in PreLean/Spine/Admission/PAHVRPNT.lean at that revision. The theorem
+has since moved to PreLean/Spine/Admission/PAHVRSpectral.lean.
 
 This scalar identity uses the pinned principal witness. The sample count
 is existential. Endpoint 10 still requires an operator intertwiner and

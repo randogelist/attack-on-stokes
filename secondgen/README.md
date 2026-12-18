@@ -221,11 +221,11 @@ uses the pinned [AHVRPNT prime-power moments](../LeanCutout/AHVRPNT/03d04eadf1a3
 for the character of conductor one. The original shifted zeta tangent and the
 new prime-power moment tangent have different weights.
 
-[Source `d694b3ff27`](https://github.com/randogelist/attack-on-stokes/commit/d694b3ff27be343675fe022edd452b56f9f5eb53)
-passed the native work check on `leaner-e-01` on 2026-12-18 at 23:33 UTC.
-[Request `secondgen-pahvrpnt-d694b3ff27-e01`](https://github.com/randogelist/test/blob/e1c2e5c5e350fab661c3ead8baf0d62ae1099137/requests/secondgen-pahvrpnt-d694b3ff27-e01.json)
+[Source `153cce9e99`](https://github.com/randogelist/attack-on-stokes/commit/153cce9e9942ac95e9ad50b5e8b6e5b9b6b61411)
+passed the native work check on `leaner-e-01` on 2026-12-18 at 23:43 UTC.
+[Request `secondgen-pahvrpnt-153cce9e99-e01`](https://github.com/randogelist/test/blob/f1e768d17a93e5f6dbb06e5ecfb75ab9829da6db/requests/secondgen-pahvrpnt-153cce9e99-e01.json)
 built `secondgen` target `+PreLean.Spine.Admission.PAHVRPNT:leanArts`
-with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50411018452/job/155537284148).
+with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50412237119/job/155541448141).
 The receipt covers this target at that revision.
 
 Write $g_{k,m}=(\partial_{k,m}p)(Z)$ and keep the GP indexing $N=n+1$ from
@@ -275,7 +275,7 @@ For real $s\ge 0$, put $u_k=s+2k+3$. Let $C$ be the principal Euler
 correction and $\gamma_j$ the ordinates indexed by AHVR with multiplicity.
 The [real trace identity](PreLean/Spine/Admission/PAHVRTrace.lean) and
 [termwise differentiation](PreLean/Spine/Admission/PAHVRKernel.lean) give
-the following form of [`ahvr_spectral_eq_moment`](PreLean/Spine/Admission/PAHVRPNT.lean).
+the following form of [`ahvr_spectral_eq_moment`](PreLean/Spine/Admission/PAHVRSpectral.lean).
 
 $$
 K_m(u,t)=\operatorname{Re}\frac{(-1)^m m!}{(u-\tfrac12+it)^{m+1}},
@@ -297,7 +297,7 @@ dual. Every direction has a linear reconstruction valid for all $p$.
 
 In particular, let $F_i(z)$ denote the original atomic transform of the
 coordinate polynomial $X_i$ on $\{i\}$. For $|z|<1$,
-[`exists_pTransform_ahvr_reconstruction`](PreLean/Spine/Admission/PAHVRPNT.lean)
+[`exists_pTransform_ahvr_reconstruction`](PreLean/Spine/Admission/PAHVRSpectral.lean)
 gives one matrix $A$ depending only on $I$ such that
 
 $$
@@ -312,9 +312,61 @@ on $z$. The proof gives existence of $L$ and $A$ without numerical values.
 For the compact version, [`ahvrWindow`](PreLean/Spine/Admission/PAHVRWindow.lean)
 multiplies each $K_m$ by $\min(1,\max(0,R+1-|t|))$.
 `ahvr_window_response_limit` and the same matrix formula recover $P_p(z)$
-as $R\to\infty$ from the corrected compact zero statistics. Finitely many
-shifts suffice, while each exact sample still uses the full spectrum.
-There is no truncation error estimate here.
+as $R\to\infty$ from the corrected compact zero statistics.
 
+### Exact recovery at a fixed window
+
+**Sample count.** Fix a finite coordinate set $I$ and any $B\in\mathbb N$.
+[`exists_ahvr_sample_equiv`](PreLean/Spine/Admission/PAHVRFinite.lean)
+selects $|I|$ distinct shifts $2q_r$ with $q_r>B$. The proof inserts
+$x_n^{B+1}$ in the atomic weights, so discarding an initial segment still
+leaves a separating family. Selecting a basis from that family gives the
+count. The [dimension lower bound](PreLean/Spine/Admission/PAHVRSampling.lean)
+is sharp for complex-linear measurements on all of $\mathbb C^I$.
+The selected shifts need not be consecutive.
+
+**Window size.** Write $E$ for the full sampling matrix and $W_R$ for
+the same matrix using compact tests, both with the Euler correction.
+For $v=(g_i)_{i\in I}$ the entries of $W_Rv$ are the corrected compact
+zero statistics. Each test has [finite support on the zeros](../LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean#L87).
+The [kernel estimates](PreLean/Spine/Admission/PAHVRTail.lean) give a
+common tail bound in the sup norm.
+
+$$
+T(R)=\sum_{|\gamma_j|>R}\frac{1}{1+\gamma_j^2}\longrightarrow 0,
+\qquad \|(W_R-E)v\|_\infty\le S\,T(R)\,\|v\|_\infty .
+$$
+
+Here $S$ sums the entry bounds over the chosen shifts and coordinates.
+At argument $u$, the entry bound is $u-1/2$ for order zero and $m!$ for
+order $m>0$. If $\|E^{-1}\|\le K$ and $K S T(R)\le 1/2$, the
+[perturbation estimate](PreLean/Spine/Admission/PAHVRInverse.lean) gives
+an inverse $D_R=W_R^{-1}$ with $\|D_R\|\le 2K$.
+
+**Reconstruction and stability.**
+[`exists_pTransform_finite_window`](PreLean/Spine/Admission/PAHVRPNT.lean)
+uses this inverse for every sufficiently large fixed $R$. Given samples
+$y$, put $\widehat P_R(z;y)=\sum_{i\in I}(D_R y)_i F_i(z)$.
+For every $0\le\rho<1$ there is a constant $C_\rho$ such that
+
+$$
+\widehat P_R(z;W_Rv)=P_p(z),\qquad
+|\widehat P_R(z;y)-P_p(z)|\le C_\rho\|y-W_Rv\|_\infty
+\quad (|z|\le\rho).
+$$
+
+The bound is uniform in $p$, $z$ on this disk and all sufficiently large
+$R$. Exact recovery uses the inverse calibrated for the chosen window.
+Individual windowed samples can still differ from the full moments.
+
+**Prime-power limit.**
+[`exists_pTransform_prime_limit`](PreLean/Spine/Admission/PAHVRPNT.lean)
+replaces each compact zero statistic by AHVRPNT's weighted
+`primeMomentResponse` statistic. At fixed sufficiently large $R$, the
+reconstructed functions converge uniformly to $P_p$ on each closed
+subdisk as the provider's width index $X$ tends to infinity.
+The prime moments themselves use infinite series.
+
+The proofs give no numerical shifts, radius threshold or condition number.
 The scalar reconstruction leaves the operator intertwining problem open.
 Deriving vanishing of the samples from $p(Z)=0$ also remains open.
