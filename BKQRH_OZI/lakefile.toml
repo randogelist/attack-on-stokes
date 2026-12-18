@@ -405,10 +405,11 @@ globs = ["AHVRPrimeMoments"]
 [[lean_lib]]
 name = "PNTDAIOZDIFutureEndpoints"
 srcDir = "../Irrationality-operator"
-roots = ["FDSN_OZDI_TRANSFER.PreLean.DAI.JointConverseCore", "FDSN_OZDI_TRANSFER.PreLean.DAI.JointProjections", "FDSN_OZDI_TRANSFER.PreLean.DAI.JointConsequences"]
+roots = ["FDSN_OZDI_TRANSFER.PreLean.DAI.JointConverseCore", "FDSN_OZDI_TRANSFER.PreLean.DAI.JointProjections", "FDSN_OZDI_TRANSFER.PreLean.DAI.JointConsequences", "FDSN_OZDI_TRANSFER.PreLean.DAI.AHVREulerGermIntertwiner"]
 globs = [
   "FDSN_OZDI_TRANSFER.PreLean.DAI.JointConverseCore",
   "FDSN_OZDI_TRANSFER.PreLean.DAI.JointProjections",
   "FDSN_OZDI_TRANSFER.PreLean.DAI.JointConsequences",
   "FDSN_OZDI_TRANSFER.PreLean.DAI.AHVRPrincipalMomentAdapter",
+  "FDSN_OZDI_TRANSFER.PreLean.DAI.AHVREulerGermIntertwiner",
 ]
