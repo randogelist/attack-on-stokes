@@ -216,8 +216,7 @@ globs = [
   "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.Aligned_Target_Theorem",
 ]
 
-# PARTIAL_SCHANUEL: optional restricted FDSP2 +1 research branch; not the universal SCHANUEL root.
-# Retained as an opt-in library; no module is a default target.
+# PARTIAL_SCHANUEL: opt-in prelean source spine; excluded from default targets.
 [[lean_lib]]
 name = "PartialSchanuel"
 roots = []
@@ -255,8 +254,7 @@ globs = [
   "PARTIAL_SCHANUEL.Main_uncompiled",
 ]
 
-# PAIRWISE / PARTIAL_PARTIAL_SCHANUEL: optional restricted exponential-pair research.
-# Neither pairwise nor full paired independence is required by classical SCHANUEL.
+# PARTIAL_PARTIAL_SCHANUEL pairwise specialization: opt-in prelean target.
 [[lean_lib]]
 name = "PairwisePartialSchanuel"
 roots = []
@@ -325,6 +323,7 @@ globs = [
 name = "CxOzdOzdi"
 roots = ["CX_OZD_OZDI.main"]
 globs = ["CX_OZD_OZDI.main", "CX_OZD_OZDI.Spine.+"]
+
 
 # Shared FDSP2 analytic specialization foundation. Extracted from the old
 # PARTIAL_SCHANUEL tree so the exact-strength classical target has no legacy
