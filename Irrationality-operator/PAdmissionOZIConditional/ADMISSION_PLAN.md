@@ -16,10 +16,10 @@ Request publication commit in randogelist/test: cf3250d44f8e18c88869263eb0556c01
 
 The primary endpoint is
 `PAdmissionOZIConditional.conditional_formal_closure`.
-It takes three explicit hypotheses: C₀ cofinal zero-free continuation
-of the fixed KINGS product (including the initial analytic certificate),
-the fixed-modulus untwisted PNT-AP residue-one provider, It returns algebraic independence of
-the sequence `oddZetaReal`.
+It takes two explicit hypotheses: C₀ cofinal zero-free continuation
+of the fixed KINGS product (including the initial analytic certificate)
+and the fixed-modulus untwisted PNT-AP residue-one provider. It returns
+algebraic independence of the sequence `oddZetaReal`.
 
 The separate
 `DUMMY_oddZetaAlgebraicIndependence` declaration instantiates this
@@ -40,7 +40,7 @@ Lean foundational axioms.
 - `Spine/AnalyticBridges.lean`: actual C₀ → B theorem.
 - `Spine/ArithmeticBridge.lean`: actual B → A₀ theorem, conditional
   on the explicit PNT-AP provider.
-- `Spine/Assumptions.lean`: three named DUMMY inputs.
+- `Spine/Assumptions.lean`: two named DUMMY inputs.
 - `Spine/Closure.lean`: parameterized conditional theorem and DUMMY
   instantiation.
 - `AdmissionCheck.lean`: endpoint checks and separate axiom audits.
@@ -50,7 +50,8 @@ Lean foundational axioms.
 The initial KINGS convergence, analyticity and logarithmic-derivative
 identity remain explicit fields inside each C₀ witness. They are not
 proved by zero-freeness alone. The two DUMMY inputs remain conjectural
-or unresolved assumptions.
+or unresolved assumptions. Minimal-polynomial composition is proved
+internally in `AlgebraicReceiver.lean`.
 
 R1 native diagnostics for run 50331419832 identified KINGSCore elaboration defects: redundant tactic after field_simp, ZMod numeral coercion mismatch, complex normalization, and missing classical decidability. These have been corrected in the new source. No assistant-local Lean/Lake/kernel execution was performed. Fresh request: p-admission-ozi-conditional-closure-e02-5897de4-r2.
 Request publication commit in randogelist/test: 048c358abb6555cbab4222c94f4c34060094d5ff.
