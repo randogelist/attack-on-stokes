@@ -95,4 +95,46 @@ theorem exists_prime_derivation_detects_gradient
   obtain ⟨p, hp⟩ := exists_prime_nonzero_gradient_row hRows P hgrad
   exact ⟨p, by rw [primeDerivation_gradient_extract]; exact hp⟩
 
+
+/-- Evaluation of an OZDI arithmetic row at a prime is its defining
+logarithmic prime coordinate. -/
+theorem ozdiArithmeticRow_at_prime (i : Index) (p : Nat.Primes) :
+    ozdiArithmeticRow i p.val =
+      ((((-Real.log (p.val : ℝ)) ^ i.2 : ℝ) : ℂ) /
+        (p.val : ℂ) ^ (2 * i.1 + 3)) := by
+  have hp : 2 ≤ p.val := p.property.two_le
+  simp [ozdiArithmeticRow, hp]
+
+/-- At the predecessor index p-1, the OZDI coefficient is exactly
+the finite prime-row evaluation. -/
+theorem coefficient_at_prime_predecessor (P : Poly) (p : Nat.Primes) :
+    coefficient P (p.val - 1) =
+      ∑ i ∈ P.vars, gradient P i * ozdiArithmeticRow i p.val := by
+  classical
+  have hp1 : 1 ≤ p.val :=
+    Nat.one_le_iff_ne_zero.mpr p.property.ne_zero
+  have hnat : p.val - 1 + 1 = p.val := Nat.sub_add_cancel hp1
+  have hreal :
+      ((p.val - 1 : ℕ) : ℝ) + 1 = (p.val : ℝ) := by
+    exact_mod_cast hnat
+  have hcomplex :
+      ((p.val - 1 : ℕ) : ℂ) + 1 = (p.val : ℂ) := by
+    exact_mod_cast hnat
+  unfold coefficient
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [hreal, hcomplex]
+  rw [ozdiArithmeticRow_at_prime]
+  push_cast
+  ring
+
+/-- The FDSN derivation extraction value is literally the OZDI
+P-functional coefficient at the corresponding prime predecessor. -/
+theorem primeDerivation_eq_ozdiCoefficient
+    (P : Poly) (p : Nat.Primes) :
+    primeDerivation p (gradientArithmeticFunction P) 1 =
+      coefficient P (p.val - 1) := by
+  rw [primeDerivation_gradient_extract,
+    ← coefficient_at_prime_predecessor]
+
 end FDSNOZDIPrimeLift
