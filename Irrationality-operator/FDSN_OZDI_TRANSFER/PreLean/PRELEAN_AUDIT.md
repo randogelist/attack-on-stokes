@@ -183,3 +183,17 @@ Evidence classification:
 - Axiom audit: only standard Lean axioms listed above.
 - Not final mathematical certification, not database admission, not
   published binary, and not proof of the RH-to-PFA WX.
+
+## Conditional P-admission CX branch
+
+A new opt-in branch registers the three unresolved prime-power admission
+interfaces as explicit CX assumptions and composes them into
+`P_ADMISSION_ARITHMETIC_CLOSURE_of_selected_CX`. The branch uses the
+existing classical RH CX and derives cofinal QQRH from the pinned RH
+equivalence. Its admission audit runs `#print axioms` on the selected PFA
+and OZDI capstones.
+
+This is conditional formalization only. The three CX assumptions are not
+proved, the abstract principal moment family is not yet identified with
+the canonical AHVR principal moment family, and the original unconditional
+RH-to-PFA implication remains open.
