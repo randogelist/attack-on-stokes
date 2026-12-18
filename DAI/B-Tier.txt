@@ -9931,3 +9931,54 @@ Any earlier all-natural formula carrying an extra (-1)^m is superseded
 by this section. The Mangoldt formula with (-1)^m is unchanged.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+93. EXACT PFA AS A DIFFERENTIAL SOLOBOLO RESOLVENT OF GRAM TAILS
+================================================================================
+
+Use the analytic SOLOBOLO family
+  psi_s(x)=(-log x)^((s-1)/2)/sqrt(Gamma(s)), Re(s)>1,
+in H_S=L2((0,1),dx/(1-x)), with S=M_x. Define
+  G_s(N)=<S^N psi_s,psi_s>
+        =sum_(n>=N+1)n^(-s).
+Then
+  G_s(N)-G_s(N+1)=(N+1)^(-s).
+
+Define the SOLOBOLO Gram-tail resolvent
+  K_s(z)=sum_(N>=0)
+      [G_s(N)-G_s(N+1)]/[1-z/(N+1)^2].
+For |z|<1, absolute convergence and the geometric expansion give
+  K_s(z)
+    =sum_(n>=1)n^(-s)/(1-z/n^2)
+    =sum_(j>=0)z^j zeta(s+2j).
+
+Differentiating m times in s is justified locally uniformly for
+Re(s)>1 and |z|<1. Since
+  partial_s^m n^(-s)=(-log n)^m n^(-s),
+we get
+  partial_s^m K_s(z)
+    =sum_(j>=0)z^j zeta^(m)(s+2j).
+
+Therefore the canonical P-functional has the exact representation
+  H_P(z)
+    =sum_(k,m) a_(k,m)(P)
+       [partial_s^m K_s(z)]_(s=2k+3),
+for |z|<1.
+
+This is stronger than coefficientwise identification: it packages
+the entire PFA generating function as a finite differential
+combination of SOLOBOLO Gram-tail resolvents. It uses all natural
+indices and the correct derivative signs.
+
+The AHVR prime-response identity is a different transform because
+its prime side inserts Lambda(n). It cannot be substituted for K_s.
+The remaining spectral task is to represent K_s(z), or its finite
+s-derivative combination, by an AHVR zero-side function with the
+required square-pole continuation. The RH-conditional rational-test
+cutoff result in the focused dossier does not by itself provide this
+unweighted Gram-tail identity.
+
+No relation-sensitive cancellation is inferred from this formula.
+
+Remaining WX endpoints: 8
