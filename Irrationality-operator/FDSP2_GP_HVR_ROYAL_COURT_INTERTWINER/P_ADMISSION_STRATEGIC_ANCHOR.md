@@ -150,3 +150,10 @@ The DAI coefficient sequence b_P(n-1) is also the coefficient sequence of the au
 ## Completed-zeta / AHVR logarithmic response attachment
 
 The PNT-DAI Mangoldt moment-test vector has the exact identity v_s^D(k,m)=(-1)^mD.moment(m,s+2k+3)=L^(m)(s+2k+3), where L=-ζ'/ζ on Re(s)>1. The completed-zeta factorization expresses each L^(m) as a derivative of -ξ'/ξ plus explicit gamma, pole and normalization corrections. The principal AHVR CharacterWitness supplies the zero-resolvent representation of ξ'/ξ on its initial domain. The PNT-DAI transform is therefore a finite P-dependent shifted derivative combination of the principal AHVR response. The missing step is a P-dependent moving-resolvent test transfer with uniform shift and zero-tail control; fixed compact-test weak convergence does not supply it. See [DAI/PNT_DAI_COMPLETED_ZETA_LOGDERIVATIVE_AHVR_BRIDGE.md](../../DAI/PNT_DAI_COMPLETED_ZETA_LOGDERIVATIVE_AHVR_BRIDGE.md). This is a proposed analytical provider, not a proof of relation-sensitive annihilation.
+
+
+## Arithmetic Zariski-tangent layer
+
+The PNT-DAI branch gives P_ADMISSION a precise algebraic tangent interpretation. For the relation ideal I_Z=ker(ev_Z), define T_Z(I_Z) as the directions v satisfying ∇P(Z)·v=0 for every P∈I_Z. The positive arithmetic shift vectors v_a(k,m)=ζ^(m)(2k+2a+3) are the proposed tangent directions. Their finite-support tails span every coordinate block, so if all v_a belong to T_Z(I_Z), the tangent space is full and the relation ideal is zero (OZDI). See [P_ADMISSION_ZARISKI_TANGENT_SHIFT_CRITERION.md](../../DAI/P_ADMISSION_ZARISKI_TANGENT_SHIFT_CRITERION.md).
+
+The existing PAdmissionNode's arbitrary tangent witness is not enough: it must be connected to these arithmetic shift directions, or an independent AHVR theorem must prove their annihilation. This is the exact relation-sensitive gap. The finite AHVR entry detector is documented in [PNT_DAI_AHVR_FINITE_SHIFT_DETECTOR.md](../../DAI/PNT_DAI_AHVR_FINITE_SHIFT_DETECTOR.md).
