@@ -55,7 +55,7 @@ def boundaryDiagonalScalar (b : ℕ) (c : ℕ → ℕ) (k : ℕ) : ℂ :=
 m logarithmic derivatives and l=k is the ordinary odd-zeta
 Dirichlet row multiplied by the nonzero diagonal scalar. -/
 theorem boundaryOddJetCoefficient_eq_scaled_zetaRow
-    (b : ℕ) (c : ℕ → ℕ) (hb : 2 ≤ b) (hc : Admissible b σ c)
+    (b : ℕ) (σ : ℝ) (c : ℕ → ℕ) (hb : 2 ≤ b) (hc : Admissible b σ c)
     (k m n : ℕ) (hn : n ≠ 0) :
     boundaryOddJetCoefficient b c ⟨m,k⟩ n =
       boundaryDiagonalScalar b c k *
