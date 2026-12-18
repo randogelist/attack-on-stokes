@@ -3411,3 +3411,37 @@ request tests package integration and elaboration of the current source; it
 does not certify BX-12.
 
 Remaining WX endpoints: 7
+
+
+CI REPAIR — FDSP OSCULATING LIBRARY CLOSURE
+-------------------------------------------
+
+The previous package declared the boundary adapter and osculating module
+as separate Lake libraries but did not express an explicit intra-package
+library dependency. To make the requested build closure unambiguous,
+secondgen-fdsp/lakefile.toml now declares one library:
+  SecondgenFdspOsculating
+with both roots:
+  SecondgenFdsp.BoundaryJetCoefficients
+  SecondgenFdsp.OsculatingPrelude
+
+The package default target is now SecondgenFdspOsculating. The target
+therefore compiles both modules in one library closure. The pinned toolchain
+and two direct local path dependencies are unchanged.
+
+Fresh immutable request:
+  request_id = secondgen-fdsp-osculating-e02-r2
+  repository = randogelist/attack-on-stokes
+  source commit = 5e48ecdda2e2349692a44833d71a7c56122c332e
+  package = secondgen-fdsp
+  target = SecondgenFdspOsculating
+  worker = leaner-e-02
+
+The request was read back and all five fields verified. The prior e02-r1
+request remains immutable and is superseded for testing the repaired
+Lake configuration.
+
+SUBMITTED is confirmed. QUEUED/RUNNING/FINISHED remain UNKNOWN.
+No native build, status poll, or kernel verification is claimed.
+
+Remaining WX endpoints: 7
