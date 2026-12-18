@@ -174,3 +174,19 @@ series. This supplies a concrete separating tangent for any nonzero
 minimal-relation gradient. It closes the abstract tangent-rank obligation on
 paper, but not numerical algebraic independence or positive-t
 hypertranscendence specialization.
+
+
+## Constructive finite P-ADMISSION
+
+`P_ADMISSION_FINITE_GRAM_CONSTRUCTOR.md` gives the finite sum-of-squares /
+matrix-quadratic identity and constructs the unique Riesz vector by
+(r=K^{-1}g) once a strict finite-cutoff Gram certificate is supplied.
+The current PAdmissionNode remains a witness-carrying interface until the
+matrix inverse constructor is implemented in Lean.
+
+## Boundary relation-persistence obstruction
+
+`P_RELATION_PERSISTENCE_OBSTRUCTION.md` shows that function-germ
+algebraic independence and a nonzero boundary derivative do not rule out a
+numerical boundary relation. WX-01 therefore needs an actual relation lift
+or persistence theorem. BX-10 is a transversality result only.
