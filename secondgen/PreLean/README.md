@@ -123,3 +123,8 @@ on worker `leaner-e-01`.
   constructs an independent-dilation product map whose finite Jacobian is
   diagonal with explicitly nonzero entries, giving full tangent rank at the
   arithmetic boundary coordinates.
+
+The FDSP boundary product Jacobian now provides an explicit full-rank
+tangent at the arithmetic boundary, recorded as BX-10. This closes the
+abstract P-functional tangent-separation obligation on paper; it does not
+close numerical independence or positive-t hypertranscendence transfer.
