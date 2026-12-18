@@ -1,0 +1,154 @@
+TARGET: PNT_DAI => OZDI conditional hypothesized closure
+BRANCH: main
+MODE: PRELEAN PREFIX
+STATUS: SOURCE PREPARED; STATIC INSPECTION ONLY
+NO WORKER SUBMISSION
+NO LEAN EXECUTION
+NO KERNEL CLAIM
+
+# PNT-DAI => OZDI — Staged PreLean Prefix
+
+## Purpose
+
+Split the conditional closure into a dependency-ordered prefix so the
+first failing module is isolated. The target remains the hypothesized
+conditional theorem
+  PNT_DAI + exact reconstruction + coefficient summability
+  + PrimeRowsIndependent -> OZDI.Statement.
+
+This prefix does not prove PNT_DAI, reconstruction, summability, or
+prime-row independence. Those remain explicit hypotheses of the
+conditional receiver.
+
+## Prefix stages
+
+01. Moment adapter
+  Module:
+    FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefix01_Base
+  Imports:
+    FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentAdapter
+  Checks:
+    PrincipalAHVRMomentData
+    canonicalPrincipalMomentData
+    pGradientDirichletCoeff
+    pGradientVonMangoldtTransform
+    PGradientMomentReconstruction
+    RelationImpliesMomentAnnihilation
+  Axiom audit:
+    transform_zero_of_relation_moment_admission
+
+02. Structural receiver
+  Module:
+    FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefix02_Structure
+  Imports:
+    Prefix01_Base
+    FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence
+  Checks:
+    minimalRelationBridge_derived
+    ozdi_iff_functionalAnnihilation
+    MinimalRelationBridge
+    FunctionalAnnihilation
+    OZDI.Statement
+  Axiom audit:
+    minimalRelationBridge_derived
+    ozdi_iff_functionalAnnihilation
+
+03. Prime lift
+  Module:
+    FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefix03_PrimeLift
+  Imports:
+    Prefix02_Structure
+    FDSN_OZDI_PRIME_LIFT.PrimeLift
+  Checks:
+    PrimeRowsIndependent
+    exists_prime_nonzero_gradient_row
+    coefficient_at_prime_predecessor
+  Axiom audit:
+    coefficient_at_prime_predecessor
+
+  PrimeLift source correction at commit
+    25f9784be4184fdd9e8b4975e43e11eb8e71b6f2
+  removes the unnecessary Complex.natCast_log conversion and keeps
+  the coefficient and prime-row numerator in the same casted real-log
+  representation. The final goal is reduced to multiplication/
+  division association and closed by ring.
+
+04. Conditional receiver
+  Module:
+    FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefix04_ConditionalReceiver
+  Imports:
+    Prefix03_PrimeLift
+    FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosure
+  Checks:
+    PNT_DAI
+    PNT_DAI_RELATION_MOMENT_ADMISSION
+    dirichletCoeff_zero_of_PNT_DAI
+    coefficient_zero_at_prime_of_PNT_DAI
+    ozdi_of_PNT_DAI
+    PNT_DAI_OZDI_CONDITIONAL_CLOSURE
+    pnt_dai_ozdi_conditional_closure
+  Axiom audit:
+    all four conditional capstones
+
+05. Root
+  Module:
+    FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefixCheck
+  Imports:
+    Prefix04_ConditionalReceiver
+  Checks:
+    public conditional endpoint and theorem.
+
+## Lake registration
+
+Package:
+  BKQRH_OZI
+
+Opt-in library:
+  PNTDAIOZDIPrefix
+
+Root:
+  FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefixCheck
+
+Exact native target, when explicitly admitted:
+  +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefixCheck:leanArts
+
+DefaultTargets are unchanged. Existing PNTDAIOZDIConditionalClosure
+library is also retained. This prefix library is a separate staged
+build target.
+
+## Source inventory
+
+Created:
+  PreLean/DAI/PNTDAIPrefix01_Base.lean
+  PreLean/DAI/PNTDAIPrefix02_Structure.lean
+  PreLean/DAI/PNTDAIPrefix03_PrimeLift.lean
+  PreLean/DAI/PNTDAIPrefix04_ConditionalReceiver.lean
+  PreLean/DAI/PNTDAIPrefixCheck.lean
+
+Updated:
+  FDSN_OZDI_PRIME_LIFT/PrimeLift.lean
+  BKQRH_OZI/lakefile.toml
+
+## Evidence boundary
+
+Static inspection only:
+- source modules exist on main;
+- staged import order is explicit;
+- opt-in Lake library is registered;
+- defaultTargets are unchanged;
+- the prime predecessor proof no longer performs the incorrect
+  Complex.natCast_log rewrite.
+
+Not performed:
+- no Lean or Lake execution;
+- no local kernel audit;
+- no native worker request;
+- no compilation result;
+- no axiom report.
+
+The next operation, if authorized, is to submit the exact prefix
+target to the selected native E worker. Do not submit the full
+conditional closure target until the prefix identifies and clears
+each dependency stage.
+
+Remaining WX endpoints: UNKNOWN
