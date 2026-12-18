@@ -579,3 +579,25 @@ representation.
 It does not prove relation-sensitive vanishing of the even-shift
 tower or PFA square-pole admission. Those remain the terminal open
 obligations.
+
+
+# 16. Sign convention correction for the PFA all-natural transform
+
+For the canonical
+  b_P(N)=sum_(k,m)a_(k,m)(-log(N+1))^m/(N+1)^(2k+3),
+the all-natural transform is
+  F_P(s)=sum_(k,m)a_(k,m)zeta^(m)(s+2k+3),
+with no additional (-1)^m. The derivative of zeta already contributes
+(-log n)^m.
+
+The Mangoldt transform is distinct:
+  M_P(s)=sum_(k,m)a_(k,m)(-1)^m M_m(s+2k+3),
+where M_m uses positive powers of log n.
+
+The SOLOBOLO Gram increment is
+  b_P(N)=sum_(k,m)a_(k,m)
+       partial_s^m[G_s(N)-G_s(N+1)]_(s=2k+3),
+again without an extra sign.
+
+All earlier all-natural formulas in this dossier carrying (-1)^m
+are superseded.
