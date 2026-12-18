@@ -37,7 +37,7 @@ theorem pfa_of_explicit_arithmetic_bridges
     canonicalMomentFamily
     hMomentAdmission
     canonical_moment_annihilation_to_prime_coefficients
-    (prime_coefficient_separation_of_prime_rows)
+    (prime_coefficient_separation_of_prime_rows hPrimeRows)
 
 /-- Conditional numerical OZDI receiver with both remaining CX
 interfaces visible. -/
