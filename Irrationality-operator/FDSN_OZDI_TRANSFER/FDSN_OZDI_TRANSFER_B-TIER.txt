@@ -278,3 +278,23 @@ and ζ derivatives are Bell-polynomial expressions in those moments.
 This is a concrete adapter for analysis, but Dedekind RH gives no
 uniform lower bound for arbitrary signed polynomial combinations at
 s=0. See Spine/EULER_PRODUCT_ADAPTER.md.
+
+PRIME-POWER BELL EXPANSION
+For Re(w)>1 let L_r(w)=(d^r/dw^r)log ζ(w). Then
+L_r(w)=(-1)^r Σ_(n>=2)Λ(n)(log n)^(r-1)n^(-w), supported on prime
+powers. Repeated differentiation gives
+ζ^(m)(w)=ζ(w) B_m(L_1(w),...,L_m(w)), with B_m the complete
+exponential Bell polynomial. Thus each fixed polynomial P in the
+odd-zeta derivatives has an exact finite prime-power moment
+representation. RH can improve estimates for truncated prime-power
+sums and tails, but does not supply the required lower bound against
+arbitrary signed cancellation. See Spine/PRIME_POWER_BELL_RH_BARRIER.md.
+
+STRENGTH TEST
+OZDI includes the singleton (k,m)=(0,0), hence implies
+transcendence of ζ(3). Apéry proves irrationality, not transcendence;
+ζ(3) transcendence remains open. Any proposed Dedekind-RH route must
+explain how it yields this consequence. Standard explicit-formula
+upper bounds do not provide the required Diophantine lower bound.
+This does not prove RH is insufficient; it identifies the missing
+strength. Sole WX remains evaluation faithfulness.
