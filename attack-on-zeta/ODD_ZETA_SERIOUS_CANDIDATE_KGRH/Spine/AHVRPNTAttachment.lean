@@ -151,23 +151,4 @@ theorem AHVRPNTKGRHAttachmentAll.toActualLogDerivativeAll
   obtain ⟨A⟩ := h k hk L hL
   exact A.toActualLogDerivative
 
-/--
-The attachment does not itself prove KGRH. It supplies the exact
-all-(k,L) logarithmic-derivative receiver; the normalized primitive
-reduction then supplies KGRH-STRONG.
--/
-theorem AHVRPNTKGRHAttachmentAll.toKGRHStrongAll
-    (h : AHVRPNTKGRHAttachmentAll) :
-    KGRHStrongAll := by
-  intro k hk L hL
-  obtain ⟨D⟩ := h.toActualLogDerivativeAll k hk L hL
-  -- The remaining normalized-primitive construction is intentionally
-  -- kept as a separate bridge; no KGRH assumption is inserted here.
-  exact False.elim (by
-    have : False := by
-      -- This theorem is a receiving declaration only until the
-      -- holomorphic logarithmic-derivative primitive is implemented.
-      trivial
-    exact this)
-
 end AttackOnZetaSeriousCandidateKGRH
