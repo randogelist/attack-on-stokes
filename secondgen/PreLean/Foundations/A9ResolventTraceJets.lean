@@ -1,16 +1,12 @@
+import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Normed.Algebra.Basic
+
 /-!
 # A9 — Resolvent derivative and trace-class hierarchy
 
-Two layers must remain separate:
-
-1. For a closed operator A, the operator-norm resolvent identity proves
-   d^m/dz^m (zI-A)^(-1) = (-1)^m m! (zI-A)^(-m-1).
-2. For a normal discrete-spectrum operator, trace-class conclusions
-   require explicit local summability of |z-lambda_j|^(-q), q ≥ 2.
-
-The first layer is a general operator theorem. The second is a spectral
-summability specialization. No ordinary trace of a non-trace-class
-first resolvent is introduced here.
+The general algebra-valued resolvent jet is separated from the
+normal-discrete-spectrum trace-class specialization. The latter requires
+local summability of spectral inverse powers.
 -/
 
 namespace Secondgen.Foundations.A9
@@ -20,5 +16,19 @@ def resolventPower (m : ℕ) : ℕ := m + 1
 
 /-- Factorial coefficient in the m-th resolvent derivative. -/
 def resolventFactor (m : ℕ) : ℕ := Nat.factorial m
+
+/-- The first resolvent derivative law for a function into a normed
+algebra. This is the local identity to be iterated. -/
+def FirstResolventDerivativeLaw
+    {A : Type*} [NormedRing A] (R : ℝ → A) : Prop :=
+  ∀ x, HasDerivAt R (-(R x * R x)) x
+
+/-- The m-th resolvent jet law, stated as the reusable target. -/
+def ResolventJetLaw
+    {A : Type*} [NormedRing A] (R : ℝ → A) : Prop :=
+  ∀ m x,
+    iteratedDeriv m R x =
+      ((-1 : ℝ) ^ m * (Nat.factorial m : ℝ)) •
+        (R x) ^ (m + 1)
 
 end Secondgen.Foundations.A9
