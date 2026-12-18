@@ -93,6 +93,7 @@ globs = [
   "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.PhaseCollapse",
   "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.LogDerivative",
   "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.ArithmeticContradiction",
+  "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.StrongAll",
 ]
 
 # Contracted GDMRH intermediate bridge; opt-in work-check only.
