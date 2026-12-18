@@ -382,3 +382,42 @@ Request readback matched the immutable binding. Workflow run 50350752087 is QUEU
 Next gate: inspect fix3 and verify PrimeLiftCanonical is the module compiled; then proceed to Prefix04/05 only after Prefix03 passes.
 
 Remaining WX endpoints: UNKNOWN
+
+
+## Fourth prefix request — Prefix 03 passed; Prefix 04 repaired
+
+Third prefix run:
+  workflow 50350752087
+  request pntdai-prefix-e01-fix3-20261218
+  source cb80920129d44b75068f485c691eaf93a0edc66d
+  PrimeLiftCanonical compiled successfully.
+  Prefix03_PrimeLift declarations resolved, including coefficient_at_prime_predecessor.
+  Its axiom report was [propext, Classical.choice, Quot.sound].
+
+The next module, PNTDAIConditionalClosure.lean, failed due to:
+  - ambiguous Poly between CX01OZDI.Poly and FDSNOZDIPrimeLift.Poly;
+  - missing atTop / eventually_ge_atTop declarations;
+  - resulting elaboration sorry placeholders and sorryAx in downstream reports.
+
+Correction published in source commit:
+  c75fefe35125d89240ebed962b007e04554150b5
+Changes:
+  - import Mathlib.Order.Filter.AtTopBot.Basic;
+  - qualify every receiver polynomial type as CX01OZDI.Poly.
+This is intended to eliminate the namespace and filter errors. The previous sorryAx output is not treated as an independent axiom: it arose after the declarations failed to elaborate and must be re-audited after the correction.
+
+Fourth immutable prefix request:
+  pntdai-prefix-e01-fix4-20261218
+  scheduler publication commit bf15d17b1f7686bfb75ef37b429da531647a4720
+  source repository randogelist/attack-on-stokes
+  source commit c75fefe35125d89240ebed962b007e04554150b5
+  package BKQRH_OZI
+  target +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefixCheck:leanArts
+  worker leaner-e-01
+
+Request readback matched the immutable binding. One-shot workflow lookup returned no run. State: SUBMITTED; QUEUED/RUNNING/FINISHED/exit/axiom audit UNKNOWN.
+No runner restart or cache mutation performed.
+
+Next gate: rebuild prefix 04 and check the four capstone axiom reports. No conditional closure pass is claimed until all five stages succeed.
+
+Remaining WX endpoints: UNKNOWN
