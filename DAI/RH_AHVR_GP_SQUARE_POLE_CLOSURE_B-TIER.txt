@@ -2912,3 +2912,37 @@ All earlier all-natural formulas in this file carrying (-1)^m are
 superseded by this convention.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+26. PFA AS A DIFFERENTIAL SOLOBOLO GRAM-TAIL RESOLVENT
+================================================================================
+
+For Re(s)>1 define
+  psi_s(x)=(-log x)^((s-1)/2)/sqrt(Gamma(s)),
+  G_s(N)=<S^N psi_s,psi_s>_(L2(dx/(1-x)))
+        =sum_(n>=N+1)n^(-s).
+Then G_s(N)-G_s(N+1)=(N+1)^(-s).
+
+Define
+  K_s(z)=sum_(N>=0)
+      [G_s(N)-G_s(N+1)]/[1-z/(N+1)^2].
+For |z|<1,
+  K_s(z)=sum_(n>=1)n^(-s)/(1-z/n^2)
+        =sum_(j>=0)z^j zeta(s+2j).
+
+Termwise differentiation gives
+  partial_s^m K_s(z)=sum_(j>=0)z^j zeta^(m)(s+2j).
+Hence
+  H_P(z)=sum_(k,m)a_(k,m)(P)
+       [partial_s^m K_s(z)]_(s=2k+3).
+
+This is the exact all-natural PFA-to-SOLOBOLO Gram-tail resolvent map.
+It does not use Mangoldt weights. The AHVR prime response remains a
+different transform and cannot be substituted without a further
+explicit-formula identity.
+
+The formula gives representation, not square-pole removability:
+the relation-sensitive admission remains open.
+
+Remaining WX endpoints: 1
