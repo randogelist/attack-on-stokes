@@ -9051,3 +9051,14 @@ without a new independent identity.
 No target change, endpoint closure, Lean execution, worker result,
 or evidence promotion is claimed.
 
+
+
+Additional interface firewall:
+  The ordinary Montgomery capstone assumes/classically uses RH, not
+  GRH for every Dirichlet L-function. It therefore does not by itself
+  supply the fixed-modulus Dirichlet-AP estimates used in the PRT
+  residue-class polarization. A character-graded AM128 attachment
+  would need its own grade-to-character identification and the
+  corresponding uniform hypotheses; this is not currently present.
+
+Remaining WX endpoints: 8
