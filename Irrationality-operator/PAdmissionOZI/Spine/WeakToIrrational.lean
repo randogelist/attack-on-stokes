@@ -10,7 +10,7 @@ theorem weakKings_implies_polynomialIrrationality
   intro f hf hrat
   rcases hrat with ⟨a, q, hq, hvalue⟩
   obtain ⟨J, hJ2, hfactorial⟩ :=
-    hPNT.factorial.eventually_dvd_factorial q hq
+    natFactorialCofinality.eventually_dvd_factorial q hq
   obtain ⟨j, hj, hzero⟩ := hB f hf J hJ2
   have hdiv : q ∣ Nat.factorial j := hfactorial j hj
   have hL : 0 < Nat.factorial j := Nat.factorial_pos j
