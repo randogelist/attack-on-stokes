@@ -21,6 +21,7 @@ noncomputable section
 
 namespace FDSNOZDIFaithfulSpecialization
 
+open NumberTheory.Frontdoor
 open NumberTheory.FrontdoorSpecialisation2.Hyper
 open NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics
 
