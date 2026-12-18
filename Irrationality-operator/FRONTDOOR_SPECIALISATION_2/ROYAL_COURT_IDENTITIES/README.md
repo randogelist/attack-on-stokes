@@ -92,7 +92,9 @@ See [CS08_ANALYTIC_BOTTLENECK_CLOSURE_AUDIT.md](CS08_ANALYTIC_BOTTLENECK_CLOSURE
 
 See [CS08_PRIME_DONOR_REUSE_AUDIT.md](CS08_PRIME_DONOR_REUSE_AUDIT.md). The pinned Family.prime_rows_independent theorem proves independence of all twisted rows on primes. Restricting to its ordinary summand removes dependence on the fixed parent twist and code. For each fixed deformation derivative order q, the CS08 map (χ,k,m) ↦ Ordinary(χ,2k+3,m) is injective, so this is exactly the required prime-row donor after falling-factorial separation. The generic exponential-polynomial uniqueness lemma is now the only new analytic uniqueness formalization.
 
-## Evidence boundary
+## Consolidated analytical conditional closure
+
+See [CS08_ANALYTICAL_FINAL_CONDITIONAL_CLOSURE.md](CS08_ANALYTICAL_FINAL_CONDITIONAL_CLOSURE.md). This is the current consolidated on-paper proof route for the full-carrier CS08 endpoint: exact mixed-jet digit formula, tail rank from exponential-polynomial uniqueness and the ordinary FDSP2 prime rows, uniform continuity, binary unisolvence, multiblock nowhere-density, and reuse of the generic CS04 fusion core. The remaining items are Lean formalization and source-evidence reconciliation, not a newly identified analytical conjecture. The arbitrary analytic-subset and differential-algebraic-independence extensions remain separate.
 
 The KINGS donor root has a native work pass at 3fac855b3e2f7ca139fc0705f389ef75644b4432, run 48181576671, worker leaner-e-02, exit 0. No transitive axiom audit or final certification is promoted by this extension. All CS obligations are new formal work. This publication adds only documentation and index files; no Lean library/default target change, compiler assignment, scheduling, or new axioms.
 
