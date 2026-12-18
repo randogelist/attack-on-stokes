@@ -3,18 +3,20 @@ import Mathlib.Algebra.MvPolynomial.Eval
 import OZDI.Spine.Receiver
 
 /-!
-# FDSN_OZDI_EQUIVALENCE_CLOSURE — faithful point-specialization contract
+# FDSN_OZDI_EQUIVALENCE_CLOSURE — faithful specialization contract
 
-FDSP2 proves algebraic independence of analytic germs at infinity.
-OZDI asks for algebraic independence of their selected values at
-one finite point. The map from germs to that point is not automatic.
+FDSP2 proves faithful realization from arithmetic functions to
+right-half-plane analytic germs. It does NOT automatically prove
+faithful evaluation of those germs at a finite point.
 
-The condition below isolates the exact missing implication:
-a rational polynomial relation at the point must lift to a relation
-of the analytic germs. The reverse implication follows from
-analytic continuation / identity transfer.
+The conditional equivalence has three separate components:
+1. relative-base transfer from the actual FDSN coefficient field to
+   rational algebraic independence of the selected germ family;
+2. polynomial-relation reflection from the selected germs to the
+   numerical values;
+3. exact identification of the numerical family with OZDI.jet.
 
-No whole-germ-field embedding into ℂ is asserted.
+No injective embedding of the whole germ field into ℂ is asserted.
 -/
 
 noncomputable section
@@ -24,56 +26,79 @@ namespace FDSNOZDIFaithfulSpecialization
 universe u
 
 variable {ι : Type u}
-variable (K : Type*) [CommRing K] [Algebra ℚ K]
+variable (K : Type*) [Field K] [Algebra ℚ K]
+variable (B : Type*) [Field B] [Algebra ℚ B] [Algebra B K]
+  [IsScalarTower ℚ B K]
 variable (f : ι → K)
 variable (x : ι → ℂ)
 
-/-- FDSN's rational germ-level endpoint for the selected family. -/
-def FDSNGermEndpoint : Prop :=
+/-- Actual FDSN relative algebraic-independence endpoint. -/
+def FDSNEndpoint : Prop :=
+  AlgebraicIndependent B f
+
+/-- Rational algebraic independence of the selected analytic germs. -/
+def RationalGermEndpoint : Prop :=
   AlgebraicIndependent ℚ f
 
-/-- Numerical algebraic independence of the specialized values. -/
+/-- Numerical algebraic independence of the selected values. -/
 def NumericalEndpoint : Prop :=
   AlgebraicIndependent ℚ x
 
-/-- Analytic identity transfer: a polynomial relation of germs
-continues to the selected finite evaluation point. -/
+/-- Exact relative-to-rational base-change statement required to
+compare the FDSN coefficient-field endpoint with rational germ
+independence. It is not inferred merely from the word "algebraic". -/
+def RelativeBaseChange : Prop :=
+  FDSNEndpoint K B f ↔ RationalGermEndpoint K B f
+
+/-- Every rational polynomial relation among the selected germs
+continues to a relation among the numerical specializations. -/
 def AnalyticRelationDescent : Prop :=
   ∀ P : MvPolynomial ι ℚ, aeval f P = 0 → aeval x P = 0
 
-/-- No exceptional algebraic specialization: a polynomial relation
-at the finite point already holds as a relation of the germs. -/
+/-- Every rational polynomial relation at the numerical point lifts
+to a relation of the selected analytic germs. This is the difficult
+no-exceptional-specialization direction. -/
 def NoExceptionalSpecialization : Prop :=
   ∀ P : MvPolynomial ι ℚ, aeval x P = 0 → aeval f P = 0
 
-/-- Faithful specialization means equality of the rational
-polynomial-relation ideals at the germ and numerical levels. -/
+/-- Equality of the rational polynomial-relation ideals. -/
 def PolynomialRelationReflection : Prop :=
   AnalyticRelationDescent K f x ∧ NoExceptionalSpecialization K f x
 
-/-- Explicit index identification with the canonical OZDI jet tuple. -/
+/-- Exact index identification with the canonical odd-zeta derivative
+family used by OZDI. -/
 def NumericalFamilyIdentification : Prop :=
   ∃ e : ι ≃ (ℕ × ℕ), ∀ i, x i = OZDI.jet (e i)
 
-/-- The exact CX input needed to turn FDSP2 germ independence into
-numerical OZDI independence, and conversely. -/
+/-- Full CX condition for the desired conditional equivalence. -/
 def FDSN_OZDI_FAITHFUL_SPECIALIZATION : Prop :=
-  NumericalRelationReflection K f x ∧ NumericalFamilyIdentification x
+  RelativeBaseChange K B f ∧
+  PolynomialRelationReflection K f x ∧
+  NumericalFamilyIdentification x
 
-/-- Under faithful point-specialization, rational germ independence
-is equivalent to numerical algebraic independence. -/
-theorem germ_iff_numerical
-    (hReflect : NumericalRelationReflection K f x) :
-    FDSNGermEndpoint K f ↔ NumericalEndpoint x := by
-  rw [FDSNGermEndpoint, NumericalEndpoint, algebraicIndependent_iff]
+/-- Relation reflection transfers rational algebraic independence
+between the selected germ family and its numerical specialization. -/
+theorem rationalGerm_iff_numerical :
+    RationalGermEndpoint K B f ↔ NumericalEndpoint x := by
+  rw [RationalGermEndpoint, NumericalEndpoint, algebraicIndependent_iff]
   constructor
   · intro h P hP
-    exact h P (hReflect.1 P hP)
+    exact h P (PolynomialRelationReflection.1 (AnalyticRelationDescent K f x)
+      (NoExceptionalSpecialization K f x) P hP)
   · intro h P hP
-    exact h P (hReflect.2 P hP)
+    exact h P (PolynomialRelationReflection.2 (AnalyticRelationDescent K f x)
+      (NoExceptionalSpecialization K f x) P hP)
 
-/-- The canonical numerical family identification transports
-algebraic independence to OZDI.Statement. -/
+/-- Under the exact base-change and relation-reflection inputs,
+the FDSN relative endpoint is equivalent to numerical independence. -/
+theorem fdsnEndpoint_iff_numerical
+    (hBase : RelativeBaseChange K B f)
+    (hReflect : PolynomialRelationReflection K f x) :
+    FDSNEndpoint K B f ↔ NumericalEndpoint x := by
+  exact hBase.trans (rationalGerm_iff_numerical K B f x hReflect)
+
+/-- Numerical family indexing transports algebraic independence
+to the canonical OZDI jet family. -/
 theorem numericalEndpoint_iff_OZDI
     (hID : NumericalFamilyIdentification ι x) :
     NumericalEndpoint x ↔ OZDI.Statement := by
@@ -94,26 +119,11 @@ theorem numericalEndpoint_iff_OZDI
       exact he i
     exact hEq ▸ hO'
 
-/-- Conditional equivalence for the selected FDSN germ family. -/
-theorem fdsnGerm_iff_OZDI
-    (hCX : FDSN_OZDI_FAITHFUL_SPECIALIZATION K f x) :
-    FDSNGermEndpoint K f ↔ OZDI.Statement :=
-  (germ_iff_numerical K f x hCX.1).trans
-    (numericalEndpoint_iff_OZDI ι x hCX.2)
-
-/-- The already native-work-passed numerical receiver equivalence. -/
-theorem numericalOZDI_iff_PFA :
-    OZDI.Statement ↔ CX01OZDI.FunctionalAnnihilation :=
-  FDSNOZDITransfer.PreLean.ozdi_iff_functionalAnnihilation
-
-/-- Full conditional chain: rational FDSN germ independence iff
-P-functional annihilation iff numerical OZDI. -/
-theorem conditional_FDSN_PFA_OZDI
-    (hCX : FDSN_OZDI_FAITHFUL_SPECIALIZATION K f x) :
-    (FDSNGermEndpoint K f ↔ CX01OZDI.FunctionalAnnihilation) ∧
-    (CX01OZDI.FunctionalAnnihilation ↔ OZDI.Statement) := by
-  constructor
-  · exact (fdsnGerm_iff_OZDI K f x hCX).trans numericalOZDI_iff_PFA
-  · exact numericalOZDI_iff_PFA.symm
+/-- The conditional FDSN-to-OZDI equivalence. -/
+theorem fdsnEndpoint_iff_OZDI
+    (hCX : FDSN_OZDI_FAITHFUL_SPECIALIZATION K B f x) :
+    FDSNEndpoint K B f ↔ OZDI.Statement :=
+  (fdsnEndpoint_iff_numerical K B f x hCX.1 hCX.2.1).trans
+    (numericalEndpoint_iff_OZDI ι x hCX.2.2)
 
 end FDSNOZDIFaithfulSpecialization
