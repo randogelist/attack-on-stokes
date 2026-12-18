@@ -544,3 +544,38 @@ It must also account for the all-natural atoms of mu_P; the Mangoldt
 prime-power moment channel alone omits non-prime-power indices.
 
 No existence claim, PFA conclusion or evidence promotion is made.
+
+
+# 15. Principal AHVR zero-ordinate jet reconstruction of all zeta derivatives
+
+For the principal CharacterWitness, the completion is the entire
+Riemann xi function Xi. Its normalized amplitude is
+  A(a)=|Xi(1/2+a)|^2/|Xi(3/2)|^2.
+The source ODE and diagonal resolvent identity give
+  A'(a)=2a A(a) sum_i 1/(a^2+gamma_i^2).
+For real s=1/2+a>1, Xi(s)>0, hence
+  Xi'(s)/Xi(s)=a sum_i 1/(a^2+gamma_i^2).
+
+Set
+  q_r(a)=d^(r-1)/da^(r-1)
+          [a sum_i 1/(a^2+gamma_i^2)].
+Reference summability permits termwise differentiation on compact
+a-intervals in (0,infinity). If B_r denotes the complete exponential
+Bell polynomial, then
+  Xi^(r)(s)/Xi(s)=B_r(q_1(a),...,q_r(a)).
+
+With
+  g(s)=2*pi^(s/2)/(s(s-1)Gamma(s/2)),
+  zeta(s)=g(s)Xi(s),
+we obtain the exact formula
+  zeta^(m)(s)=Xi(s) sum_(r=0)^m binom(m,r)
+     g^(m-r)(s)B_r(q_1(s-1/2),...,q_r(s-1/2)).
+
+This gives every PFA even-shift moment F_P(2j) as a finite nonlinear
+functional of the actual AHVR zero ordinates. It removes the
+prime-power support obstruction at the level of scalar moment
+representation.
+
+It does not prove relation-sensitive vanishing of the even-shift
+tower or PFA square-pole admission. Those remain the terminal open
+obligations.
