@@ -38,6 +38,10 @@ See [ROYAL_COURT_HVR_RESOLVENT_JET_INDEPENDENCE.md](ROYAL_COURT_HVR_RESOLVENT_JE
 
 See [ROYAL_COURT_FDSP2_FINITE_SPECIALIZATION.md](ROYAL_COURT_FDSP2_FINITE_SPECIALIZATION.md). The Royal Court coordinates are exactly the values of the FDSP₂ analytic transform at t=1 and s=2k+1 (equivalently the Jet label h=2k+1, t=1, m=l=0 evaluated at s=0 on its concrete analytic representative). This is an exact reindexing identity. Royal Court separately supplies special-value algebraic independence; FDSP₂ germ independence alone does not imply independence after numerical specialization. Derivative-enhanced m>0 or l>0 Royal Court coordinates remain a separate extension.
 
+## CS08 derivative-enhanced fibers
+
+See [CS08_FDSP2_DERIVATIVE_ENHANCED_FIBERS_B-TIER.md](CS08_FDSP2_DERIVATIVE_ENHANCED_FIBERS_B-TIER.md). The enhanced FDSP₂ specialization remains affine in the original FRONTDOOR digits. Finite coefficient-row independence follows by exponential separation in the shift index, falling-factorial separation of the t-derivative order, and the FDSP₂ ordinary prime-row independence source. For 0<σ≤1, alphabet growth then gives a finite-grid polynomial nonvanishing argument on every code cylinder, supplying a CS03-style nowhere-dense provider for reuse by CS04. The σ=0 binary-code case remains open. This is a new extension, not part of the frozen Royal Court root.
+
 ## Evidence boundary
 
 The KINGS donor root has a native work pass at 3fac855b3e2f7ca139fc0705f389ef75644b4432, run 48181576671, worker leaner-e-02, exit 0. No transitive axiom audit or final certification is promoted by this extension. All CS obligations are new formal work. This publication adds only documentation and index files; no Lean library/default target change, compiler assignment, scheduling, or new axioms.
