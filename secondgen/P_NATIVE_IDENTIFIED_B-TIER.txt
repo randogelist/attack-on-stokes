@@ -1305,3 +1305,176 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed in this section.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+22. REAL P-GRADIENT AND CONSTRUCTIVE FINITE GP RIESZ REPRESENTATION
+================================================================================
+
+This section resolves an avoidable complication in WX-05. The canonical
+P-polynomial ring is over Q, and the evaluation coordinates are real
+zeta derivatives at real arguments greater than one. Thus the evaluated
+P-gradient is real, even though the Lean evaluation codomain and tangent
+space are complex.
+
+22.1 REALITY OF THE EVALUATED GRADIENT
+
+The canonical source is:
+  secondgen/PreLean/Spine/Admission/PFunctional.lean
+
+It defines:
+  Poly = MvPolynomial (N x N) Q,
+  zetaJet(k,m) = iteratedDeriv m riemannZeta (2*k+3),
+  evalP = aeval zetaJet,
+  gradient(P,i) = evalP(pderiv i P).
+
+For real x>1:
+  zeta^(m)(x)
+    = sum_(n>=1) (-log n)^m n^(-x),
+with absolute convergence for each fixed m.
+
+Every term is real. Therefore:
+  zetaJet(k,m) is real,
+  evalP(pderiv i P) is real,
+because pderiv i P has rational coefficients and is a finite polynomial.
+
+Consequently:
+  a_P(i) := gradient(P,i) belongs to R embedded in C.
+
+This is specific to the present untwisted zeta P-functional. Character
+twists and general automorphic coefficients may be complex and require
+a separate complex Riesz treatment.
+
+22.2 STRICT POSITIVITY OF THE INFINITE GP GRAM MATRIX
+
+For finite I subset N x N define:
+  phi_(k,m)(n) = (-log n)^m / n^(2k),
+  w_n = n^(-3),
+  G_I(i,j) = sum_(n>=1) w_n phi_i(n)phi_j(n).
+
+All entries converge absolutely because I is finite and:
+  sum_n (log n)^M/n^3 < infinity
+for every fixed M.
+
+For c in R^I:
+  c^T G_I c
+    = sum_(n>=1) n^(-3)
+        (sum_(i in I)c_i phi_i(n))^2.
+
+If c is nonzero, Section 21 finite feature independence says the
+inner feature combination is not identically zero on n>=1.
+Thus at least one summand is strictly positive, while every summand
+is nonnegative. Hence:
+  c != 0 -> c^T G_I c > 0.
+
+Therefore G_I is real symmetric positive definite and invertible.
+
+22.3 FINITE CUTOFF FULL-RANK WITNESS
+
+The vectors:
+  Phi(n) = (phi_i(n))_(i in I) in R^I
+span R^I.
+
+Otherwise their span would be a proper subspace and there would exist
+a nonzero c orthogonal to every Phi(n), contradicting Section 21.
+
+Since R^I has dimension d=|I|, there exist n_1,...,n_d such that
+  Phi(n_1),...,Phi(n_d)
+are linearly independent.
+
+Let N_I=max(n_1,...,n_d). The truncated Gram matrix
+  G_(I,N)(i,j)
+    = sum_(1<=n<=N) n^(-3) phi_i(n)phi_j(n)
+is positive definite for every N>=N_I.
+
+Thus:
+  - an exact finite cutoff with full rank exists;
+  - every larger cutoff remains strictly positive;
+  - the infinite Gram is the entrywise limit of these finite Grams.
+
+The argument proves existence of N_I, not a closed numerical bound
+for it.
+
+22.4 CONSTRUCTIVE INVERSE-GRAM RIESZ VECTOR
+
+Let:
+  a_P = (partial_i P(Z))_(i in I) in R^I.
+
+Since G_I is invertible, define:
+  u_P := G_I^(-1) a_P.
+
+Then:
+  G_I u_P = a_P.
+
+Because G_I is symmetric:
+  u_P^T G_I h = a_P^T h
+for every h in C^I, using the complex-bilinear extension of the real
+matrix pairing.
+
+But:
+  a_P^T h = sum_(i in I) gradient(P,i) h_i
+          = PFunctional(I,P,h).
+
+Therefore:
+  PFunctional(I,P,h) = u_P^T G_I h.
+
+This is an actual construction from the evaluated gradient and the
+native GP Gram matrix. It does not assume a Riesz vector as an input.
+
+22.5 FINITE CUTOFF VERSION
+
+For any N>=N_I, define:
+  u_(P,N) := G_(I,N)^(-1) a_P.
+
+Then:
+  PFunctional(I,P,h) = u_(P,N)^T G_(I,N) h.
+
+This yields a finite arithmetic certificate for the P-functional.
+It is cutoff-dependent; it is not automatically equal to the
+infinite-Gram Riesz vector u_P. The two representations agree as
+functionals because each solves its own Gram equation.
+
+22.6 CORRECTION TO THE COMPLEX COMPATIBILITY OBLIGATION
+
+For the present Q-polynomial / untwisted zeta branch, the evaluated
+gradient is real. The correct construction is:
+  real positive-definite Gram
+    -> real inverse-Gram vector
+    -> complex-bilinear extension in the tangent variable.
+
+No Hermitian conjugation is inserted into the PFunctional identity,
+whose source convention is:
+  sum_i gradient(P,i) * h(i).
+
+A Hermitian inner-product representation would require a separately
+specified conjugation convention and is not the native PFunctional
+contract.
+
+The earlier generic concern about arbitrary complex gradient
+coefficients is retained only for twisted/automorphic extensions,
+not for the present scalar zeta branch.
+
+22.7 UPDATED WX-05 SUBSPINE
+
+The following analytical parts are now derived on paper:
+  - realness of the untwisted evaluated gradient;
+  - strict positivity of the infinite finite-coordinate Gram matrix;
+  - existence of a finite full-rank cutoff;
+  - inverse-Gram construction of the real Riesz vector;
+  - complex-bilinear extension matching the source PFunctional.
+
+Remaining integration obligations:
+  - formalize zeta derivative realness in the exact Lean coordinate type;
+  - connect the infinite Gram entries to the existing finite Gram source;
+  - formalize strict positivity and cutoff selection;
+  - formalize matrix inversion and the constructed vector;
+  - prove the native PFunctional equality;
+  - compose with GP moment determinacy and the directional chain rule.
+
+This substantially reduces WX-05 but does not close P_NATIVE_IDENTIFIED
+until the exact source-level composition is completed.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 2
