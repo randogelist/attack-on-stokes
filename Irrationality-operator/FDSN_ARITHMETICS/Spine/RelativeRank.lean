@@ -60,3 +60,6 @@ theorem FDSN_ARITHMETICS_GERMS
     AlgebraicIndependent ℂ (family ω b c.val) :=
   family_independent ω hb c.property
 
+end NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics
+
+end
