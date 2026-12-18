@@ -49,8 +49,18 @@ axiom ax41_qqrh_eleven : QQRHAt 11
 axiom ax42_qqrh_of_sq_lt_122 {m : ℝ}
     (hm : 1 ≤ m) (hcap : m ^ 2 < 122) : QQRHAt m
 
-/-- AX46: zero exclusion at slope 13. -/
-axiom ax46_qqrh_thirteen : QQRHAt 13
+/-- AX46 uses the distinct AngularMaster.QQRH predicate. Its current
+source definition has the same displayed wedge, but we retain a separate
+type until the donor module is imported. -/
+def AngularMasterQQRHAt (m : ℝ) : Prop :=
+  ∀ s : ℂ,
+    0 < s.re →
+    s.re < 1 →
+    |s.im| < m * |s.re - (1 : ℝ) / 2| →
+    riemannZeta s ≠ 0
+
+/-- AX46: AngularMaster zero exclusion at slope 13. -/
+axiom ax46_angularMaster_qqrh_thirteen : AngularMasterQQRHAt 13
 
 /-- Cofinal QQRH is deliberately not postulated: the selected finite
 slope inputs above do not imply it. -/
@@ -75,7 +85,7 @@ structure Inputs where
   qqrhTen : QQRHAt 10
   qqrhEleven : QQRHAt 11
   qqrhBounded : ∀ {m : ℝ}, 1 ≤ m → m ^ 2 < 122 → QQRHAt m
-  qqrhThirteen : QQRHAt 13
+  angularMasterQQRHThirteen : AngularMasterQQRHAt 13
   mangoldtDivisor : ∀ n : ℕ,
     (ArithmeticFunction.vonMangoldt *
       (ArithmeticFunction.zeta : ArithmeticFunction ℝ)) n =
@@ -88,7 +98,7 @@ def selected : Inputs where
   qqrhTen := ax40_qqrh_ten
   qqrhEleven := ax41_qqrh_eleven
   qqrhBounded := @ax42_qqrh_of_sq_lt_122
-  qqrhThirteen := ax46_qqrh_thirteen
+  angularMasterQQRHThirteen := ax46_angularMaster_qqrh_thirteen
   mangoldtDivisor := ax16_mangoldt_mul_zeta_apply
 
 end FDSNOZDITransfer.PreLean.SelectedAX
