@@ -593,3 +593,70 @@ The actual principal AHVRPNT endpoint gives weak convergence of weighted prime-m
 Package integration is blocked by the AHVRPNT cutout's three direct external imports AHVRAssembly, AHVRBuild and AHVRCharacter from ../../ahvr-4330-v1/project; the exact dependency Git revision was not recovered. No guessed Lake require or axiom substitute is permitted.
 
 Remaining WX endpoints: UNKNOWN
+## 17. CORRECTION: canonical RH/cofinal-QQRH PreLean spine (2026-12-18)
+
+The core parent target has been simplified to the existing natural-index P-functional receiver. The speculative FDSP2 twisted-prime-row and principal-moment coefficient-recovery chain is not required for the canonical RH-to-PFA theorem.
+
+### Exact RH/cofinal equivalence
+
+The pinned RemoteQQRH source packet is:
+- upstream: randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS;
+- exact revision: ae2d1401c94fa8d4c3c2d178d8a2965df0010718;
+- toolchain: Lean 4.33.0;
+- Mathlib revision: db584cd6d46c92f209a44c0f1c829460d327499d;
+- packet receipt: LeanCutout/CompilePackets/RemoteQQRH/verification.json;
+- exact equivalence: RHMaster.rh_iff_cofinalSlopeQQRH.
+
+The theorem states:
+  _root_.RiemannHypothesis ↔ RHMaster.CofinalSlopeQQRH.
+
+Therefore classical RH and cofinal QQRH are two representations of the same zero-location content. Cofinality is derived from RH through this theorem; it is not a second independent CX. The finite slope entries A39-A42 and A46 are also imported as proved source theorems, not reintroduced as local axioms. A16 is derived from Mathlib's von-Mangoldt convolution and divisor-sum identities.
+
+### Corrected PreLean source
+
+PreLean/Spine/SelectedAXInputs.lean now:
+- aliases QQRHAt to AngularMaster.QQRH;
+- imports QQRH and RHMaster.QQRHClosure;
+- derives A39-A42 from QQRH.two, QQRH.ten, QQRH.eleven, and QQRH.of_sq_lt_122;
+- derives A46 from RHMaster.QQRH_thirteen;
+- derives cofinal QQRH from classical RH via RHMaster.rh_iff_cofinalSlopeQQRH;
+- derives A16 from Mathlib rather than an axiom;
+- retains only cx_classicalRH as the standing CX in this selection.
+
+BKQRH_OZI/lakefile.toml now registers the exact 110-module RemoteQQRH source packet as a separate opt-in library, RemoteQQRH, using the pinned source directory. Default targets remain unchanged.
+
+### Corrected parent checkpoint
+
+PreLean/Framework/AnalyticalArithmeticClosure.lean now states the actual core obligation:
+  RH + cofinal QQRH -> FunctionalAnnihilation (PFA).
+
+The cofinal witness is derived from the RH field rather than stored as an independent parent input. The conditional receiver applies the existing passed natural-index theorem:
+  FDSNOZDITransfer.PreLean.ozdi_iff_functionalAnnihilation.
+
+The natural-index S02b_Separation theorem is the correct coefficient witness for this receiver. There is no need to force FDSN_ARITHMETICS_FDSP2_PRIME_ROWS to match the OZDI coefficient family, and no prime restriction is needed because the P-functional has a square pole at every positive integer.
+
+### Status of the moment/FDSP2 experiment
+
+The following modules remain as exploratory source candidates but are no longer imported by the core framework root or included in its opt-in Lake glob:
+- Framework/FDSP2PrimeRowSlice.lean;
+- Framework/AHVRMomentAdapter.lean;
+- Framework/AHVRMomentInterchange.lean;
+- Framework/MomentPrimeRecovery.lean.
+
+Their earlier route has a genuine scope issue: von-Mangoldt L-series coefficient recovery directly sees prime powers, whereas the P-functional carries coefficients at every positive integer. The separate prime-row separation route still requires the exact selected-slice common-factor identity. Do not treat those modules as a proof of PFA or as part of the corrected parent closure.
+
+AHVRPNT's principal zero-counting reconstruction remains a possible analytic donor for deriving RH-to-PFA, but weak convergence alone is not the relation-sensitive P-functional boundary estimate.
+
+### Current exact open theorem
+
+The main WX remains:
+  RH -> PFA,
+or equivalently, with the explicit scale interface displayed:
+  RH ∧ CofinalSlopeQQRH -> PFA.
+
+Since RH iff CofinalSlopeQQRH is already proved in the pinned source, these are not two independent assumptions. The missing mathematical step is still the relation-sensitive P-functional annihilation:
+  Relation(P) -> ∀ z, PFunctional(P,z)=0.
+
+The historical structural-equivalence worker receipt is not a receipt for the current expanded source. The corrected target and RemoteQQRH library registration are PREPARED / UNVERIFIED pending an authorized native worker build.
+
+Remaining WX endpoints: 1
