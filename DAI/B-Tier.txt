@@ -9761,3 +9761,32 @@ CORRECTION TO SECTION 88 TAIL-SHELL ARITHMETIC:
   O((j+log a)a 2^(-j)). The sum is O(log a), as stated in the
   conclusion q_1(a)=O(log a). The r>=2 shell estimate in Section 88
   is unchanged.
+
+
+================================================================================
+89. UNIFORM AHVR ZERO-RESOLVENT JET BOUNDS FOR THE PFA SHIFT ORBIT
+================================================================================
+
+The AHVR dyadic zero-count interface gives multiplicity O((j+1)2^j)
+in shells 2^j<|gamma|<=2^(j+1). For
+  R_r(a,gamma)=d^(r-1)/da^(r-1)[a/(a^2+gamma^2)],
+  q_r(a)=sum_gamma R_r(a,gamma),
+the rational kernel bounds imply, for a>=2,
+  q_1(a)=O(log a),
+  q_r(a)=O_r(a^(1-r)log a), r>=2.
+The low block |gamma|<=a contributes O(log a) for r=1 and
+O_r(a^(1-r)log a) for r>=2. The r=1 tail shells contribute
+O((j+log a)2^(-j)); for r>=2 they contribute
+O_r((j+log a)a^(1-r)2^(-j(r-1))). These are summable uniformly.
+
+Thus the PFA shift parameters a=2j+2k+5/2 have controlled zero-jet
+sums uniformly in j. Bell-polynomial reconstruction gives
+Xi^(r)(s)/Xi(s)=O_r((log s)^r) for s>=4.
+This is a concrete quantitative strengthening of the scalar AHVR
+representation and a candidate analytic input for AM128-U.
+
+It does not itself establish membership in the registered AM128 grade
+lattice, the AM128 explicit-formula remainder, or relation-sensitive
+vanishing F_P(2j)=0. No endpoint is closed.
+
+Remaining WX endpoints: 8
