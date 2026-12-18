@@ -306,3 +306,37 @@ with iterated derivatives of riemannZeta and, especially, numerical algebraic
 independence at the boundary are not claimed as proved.
 
 Remaining WX endpoints: 9
+
+MASTER.TXT PRELEAN INTEGRATION
+------------------------------
+
+The uploaded master.txt contains 48 Lean axiom declarations. A-Tier labels
+in that file do not turn those declarations into proof terms. The full
+source-bound classification is in MASTER_TXT_PRELEAN_AUDIT.md.
+
+Direct candidate providers:
+  A02      Apéry–Beukers zeta(3) theorem source
+  A06-A12  FDSP2 function/germ independence source family
+  A16      von Mangoldt divisor identity
+  A25-A27  Fourier/HVR realization and phase estimates
+  A32-A34  moment pencil, derivative-matrix factorization, Carleman
+  A39-A47  finite-slope QQRH and angular-region providers
+
+Source policy:
+  - A02: reuse Zeta3Original theorem source; its package is Lean 4.18 and
+    cannot be assumed compatible with secondgen Lean 4.33.
+  - A06-A12: reuse FDSP2 theorem source, not copied master axioms. Historical
+    R4 evidence is revision-bound and must be reconciled with current source.
+  - A39-A47: use the separate RemoteQQRH theorem package and its exact
+    finite-slope/region scope. Do not infer cofinal QQRH.
+  - A16 and A25-A34: import only after exact theorem sources, signatures,
+    and object-level bridges are identified.
+
+A01/A03/A04 are downstream odd-zeta consequences; A05 is an RH equivalence
+criterion, not RH itself. A13-A15, A17-A24, A28-A31, A35-A38 and A48 have no
+established initial dependency in the secondgen spine.
+
+No master axiom has been copied into secondgen as a proved theorem.
+No evidence promotion has occurred.
+
+Remaining WX endpoints: 9
