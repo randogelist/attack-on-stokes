@@ -10,7 +10,7 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 # A2 — Complete exponential Bell polynomial recurrence
 
 The recurrence is total and structurally indexed by n. The canonical
-sequence should be constructed by recursion and proved unique. The
+sequence uses well-founded recursion with a bounded lookup. The
 analytic jet formula requires a local logarithm chart.
 -/
 
@@ -78,6 +78,31 @@ theorem bellRecurrence_unique : BellRecurrenceUnique := by
       apply Finset.sum_congr rfl
       intro j _
       rw [ih (k - j) (Nat.lt_succ_of_le (Nat.sub_le k j))]
+
+/-- Guard the lookup so that recursion decreases at every input. -/
+def canonicalBell : ℕ → MvPolynomial ℕ ℚ
+  | 0 => 1
+  | n + 1 => bellStep (fun i => if h : i ≤ n then canonicalBell i else 0) n
+termination_by m => m
+decreasing_by exact Nat.lt_succ_of_le h
+
+theorem canonicalBell_recurrence : SatisfiesBellRecurrence canonicalBell := by
+  constructor
+  · rw [canonicalBell]
+  · intro n
+    rw [canonicalBell (n + 1)]
+    unfold bellStep
+    apply Finset.sum_congr rfl
+    intro j _
+    simp only [dif_pos (Nat.sub_le n j)]
+
+def canonicalSequence : BellSequence :=
+  ⟨canonicalBell, canonicalBell_recurrence⟩
+
+theorem bell_existsUnique : ∃! B, SatisfiesBellRecurrence B := by
+  refine ⟨canonicalBell, canonicalBell_recurrence, ?_⟩
+  intro B hB
+  exact funext (bellRecurrence_unique B canonicalBell hB canonicalBell_recurrence)
 
 /-- Supply both the normalized polynomial sequence and local smoothness.
 The original target is still available for compatibility. -/
