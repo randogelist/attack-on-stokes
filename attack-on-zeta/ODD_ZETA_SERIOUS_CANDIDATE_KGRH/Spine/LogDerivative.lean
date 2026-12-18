@@ -41,6 +41,6 @@ theorem strongKGRH_logDerivativeAgreement
   unfold logDerivative kingsPrimeSeries
   rw [hKval, hderivK]
   field_simp [Complex.exp_ne_zero]
-  ring
+  simp [kingsPrimeCoeff]
 
 end AttackOnZetaSeriousCandidateKGRH
