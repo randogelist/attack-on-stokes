@@ -77,6 +77,22 @@ theorem RHQQRHToPFA_iff_RHToPFA :
   · intro h I hRH hCofinal
     exact h I hRH
 
+/-- The corresponding conditional numerical endpoint. -/
+def RHToOZDI : Prop :=
+  ∀ I : Inputs, I.classicalRH → _root_.OZDI.Statement
+
+/-- By the already assembled structural equivalence, RH-to-PFA and
+RH-to-OZDI are exactly equivalent targets. -/
+theorem RHToPFA_iff_RHToOZDI :
+    RHToPFA ↔ RHToOZDI := by
+  constructor
+  · intro h I hRH
+    exact (FDSNOZDITransfer.PreLean.ozdi_iff_functionalAnnihilation).2
+      (h I hRH (cofinalQQRH_of_RH hRH))
+  · intro h I hRH
+    exact (FDSNOZDITransfer.PreLean.ozdi_iff_functionalAnnihilation).1
+      (h I hRH)
+
 /-- Main parent checkpoint. -/
 abbrev OZDI_ANALYTICAL_ARITHMETIC_CLOSURE : Prop := RHQQRHToPFA
 
@@ -113,6 +129,8 @@ theorem finite_arithmetic_inputs_available :
 #check RHQQRHToPFA
 #check RHToPFA
 #check RHQQRHToPFA_iff_RHToPFA
+#check RHToOZDI
+#check RHToPFA_iff_RHToOZDI
 #check OZDI_ANALYTICAL_ARITHMETIC_CLOSURE
 #check ozdi_of_analytical_arithmetic_closure
 #check ozdi_of_RH_and_cofinalQQRH
@@ -120,6 +138,7 @@ theorem finite_arithmetic_inputs_available :
 
 #print axioms cofinalQQRH_from_RH
 #print axioms RHQQRHToPFA_iff_RHToPFA
+#print axioms RHToPFA_iff_RHToOZDI
 #print axioms cofinalQQRHSlope_spec
 #print axioms finite_arithmetic_inputs_available
 #print axioms ozdi_of_analytical_arithmetic_closure
