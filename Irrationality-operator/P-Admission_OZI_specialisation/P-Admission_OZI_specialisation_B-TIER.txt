@@ -252,7 +252,8 @@ worker assignment, CI dispatch, kernel audit or evidence promotion.
 
 # 9. Evidence and operational status
 
-Repository source snapshot: 2cc9e1c6b80ca5970bada13f871bda29104604cb.
+Donor-source audit snapshot: 2cc9e1c6b80ca5970bada13f871bda29104604cb.
+Current PreLean package source head: 703be2c804156f24eab5d4bbfcda91625fabd8ce.
 Consumer CI provider observation: workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78 (not newly adopted).
 No Lean/Lake execution, worker assignment, CI dispatch, kernel audit, source compilation, final certification, database admission, binary publication or provider-pin change occurred.
 
