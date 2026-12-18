@@ -15,7 +15,4 @@ path = "../Irrationality-operator"
 # adapter are roots of the same target, so the dependency is built together.
 [[lean_lib]]
 name = "SecondgenFdspOsculating"
-roots = [
-  "SecondgenFdsp.BoundaryJetCoefficients",
-  "SecondgenFdsp.OsculatingPrelude",
-]
+roots = ["SecondgenFdsp.OsculatingPrelude"]
