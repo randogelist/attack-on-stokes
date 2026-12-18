@@ -85,4 +85,49 @@ theorem exists_pTransform_finite_window (I : Finset Index) (B : ℕ) :
   rw [← map_sub, mul_assoc]
   exact mul_le_mul_of_nonneg_left (hbound _) hL
 
+open AHVR.PrimeReconstruction
+
+/-- Replace the compact zero statistic by AHVRPNT's prime-power moment
+statistic at width X. The spectral support radius R stays fixed. -/
+def ahvrPrimeSamples {I : Finset Index} (q : I → ℕ) (R : ℕ) (p : Poly)
+    (X : ℕ) (r : I) : ℂ :=
+  PFunctional I p (ahvrCorrectionJet (ahvrSampleShift (q r))) -
+    PFunctional I p (fun i => (weightedStatistic (fun t =>
+      (primeMomentResponse (1 : DirichletCharacter ℂ 1) (width X) t).re)
+      (ahvrZeroTest (ahvrSampleShift (q r)) (ahvrSampleShift_nonneg _) R i) : ℂ))
+
+theorem ahvrPrimeSamples_limit {I : Finset Index} (q : I → ℕ) (R : ℕ) (p : Poly) :
+    Tendsto (ahvrPrimeSamples q R p) atTop (𝓝 (ahvrSamples q R p)) := by
+  apply tendsto_pi_nhds.mpr
+  intro r
+  exact tendsto_const_nhds.sub (ahvr_zero_statistic_limit I p
+    (ahvrZeroTest (ahvrSampleShift (q r)) (ahvrSampleShift_nonneg _) R))
+
+/-- At any sufficiently large fixed R, the prime-power moment statistics
+recover the original transform uniformly on closed subdisks as X grows. -/
+theorem exists_pTransform_prime_limit (I : Finset Index) (B : ℕ) :
+    ∃ q : I → ℕ, Function.Injective q ∧ (∀ r, B < q r) ∧
+      ∀ ρ : ℝ, 0 ≤ ρ → ρ < 1 → ∀ᶠ R : ℕ in atTop,
+        ∃ D : (I → ℂ) ≃ₗ[ℂ] (I → ℂ), ∀ p : Poly,
+          D (ahvrSamples q R p) = ahvrGradient I p ∧
+          TendstoUniformlyOn (fun X z => ahvrRecover D z (ahvrPrimeSamples q R p X))
+            (A6.atomicTransform (pAtoms I p)) atTop {z : ℂ | ‖z‖ ≤ ρ} := by
+  obtain ⟨q, hq, hB, h⟩ := exists_pTransform_finite_window I B
+  refine ⟨q, hq, hB, ?_⟩
+  intro ρ hρ hr
+  obtain ⟨C, _, hc⟩ := h ρ hρ hr
+  filter_upwards [hc] with R hR
+  obtain ⟨D, hD⟩ := hR
+  refine ⟨D, fun p => ⟨(hD p).1, ?_⟩⟩
+  have ht : Tendsto (fun X => C * ‖ahvrPrimeSamples q R p X - ahvrSamples q R p‖)
+      atTop (𝓝 0) := by
+    simpa only [sub_self, norm_zero, mul_zero] using
+      (((ahvrPrimeSamples_limit q R p).sub
+        (tendsto_const_nhds (x := ahvrSamples q R p))).norm.const_mul C)
+  refine Metric.tendstoUniformlyOn_iff.mpr fun ε hε => ?_
+  filter_upwards [ht.eventually (gt_mem_nhds hε)] with X hX
+  intro z hz
+  rw [dist_comm, dist_eq_norm]
+  exact lt_of_le_of_lt (((hD p).2 z hz).2 _) hX
+
 end Secondgen.Admission

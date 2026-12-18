@@ -48,7 +48,8 @@ theorem ahvrReferenceTail_tendsto : Tendsto ahvrReferenceTail atTop (𝓝 0) := 
     refine Eventually.of_forall fun R j => ?_
     obtain ⟨h0, h1⟩ := tailWeight_bounds R (AHVR.xiOrdinate j)
     rwa [Real.norm_of_nonneg h0]
-  simpa only [ahvrReferenceTail, tsum_zero] using
+  unfold ahvrReferenceTail
+  simpa only [tsum_zero] using
     tendsto_tsum_of_dominated_convergence
       (f := fun R j => ahvrTailWeight R (AHVR.xiOrdinate j)) (g := fun _ => (0 : ℝ))
       AHVR.principal_character_ahvr.referenceSummable hlim hb
