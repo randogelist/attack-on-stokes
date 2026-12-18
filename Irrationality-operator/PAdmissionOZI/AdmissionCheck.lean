@@ -26,6 +26,7 @@ import PAdmissionOZI.main
 #check PAdmissionOZI.StrongKGRHZeroFreeCofinal
 #check PAdmissionOZI.StrongKGRHAnalyticUpgrade
 #check PAdmissionOZI.strongKGRHAnalyticUpgrade_of_initialIdentity
+#check PAdmissionOZI.initialProductLogDerivativeIdentity
 #check PAdmissionOZI.strongKGRHAnalyticUpgrade_of_cofinal
 #check PAdmissionOZI.analyticAt_neg_deriv_div
 #check PAdmissionOZI.weakAbelianLimit_of_continuousAt
