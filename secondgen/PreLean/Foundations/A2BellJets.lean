@@ -1,6 +1,8 @@
 import Mathlib.Algebra.MvPolynomial.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Complex.Basic
+import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 
 /-!
 # A2 — Complete exponential Bell polynomial recurrence
@@ -29,19 +31,18 @@ structure BellSequence where
   value : ℕ → MvPolynomial ℕ ℚ
   recurrence : SatisfiesBellRecurrence value
 
-/-- Any two sequences satisfying the same recurrence coincide. -/
 def BellRecurrenceUnique : Prop :=
   ∀ B C : ℕ → MvPolynomial ℕ ℚ,
     SatisfiesBellRecurrence B →
     SatisfiesBellRecurrence C →
     ∀ n, B n = C n
 
-/-- The analytic target: the m-th derivative is f times the Bell
-polynomial evaluated at the logarithmic derivative jet. -/
+/-- The jet coordinates are supplied by logarithmic derivatives u_j.
+The evaluation map specializes the universal Bell polynomial. -/
 def AnalyticBellJetTarget
     (f : ℂ → ℂ) (u : ℕ → ℂ) (B : ℕ → MvPolynomial ℕ ℚ) : Prop :=
   ∀ m z,
     iteratedDeriv m f z =
-      f z * MvPolynomial.eval (u 0) (B m)
+      f z * MvPolynomial.eval (fun j => (u j)) (B m)
 
 end Secondgen.Foundations.A2
