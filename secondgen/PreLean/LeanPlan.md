@@ -108,3 +108,16 @@ not assert numerical odd-zeta independence.
 The Apéry zeta(3) source is maintained in a separate Lean 4.18 package; do not
 mix it into the Lean 4.33 secondgen package without a separately verified
 port or a cross-toolchain-neutral arithmetic bridge.
+
+## New on-paper closure candidates
+
+- `GP_STRICT_GRAM_DERIVATION.md`: strict feature-sequence independence,
+  strict limiting Gram positivity, and eventual full rank of finite
+  truncations.
+- `GP_MOMENT_DETERMINACY.md`: factorial moment bound, Carleman
+  determinacy of all t-weighted x-marginals, and Hausdorff recovery of the
+  conditional t-fibres. This yields uniqueness of the full two-variable
+  GP measure from its mixed moments.
+
+Both are complete on-paper candidates; their Lean formalizations remain
+unwritten/unverified.
