@@ -49,6 +49,9 @@ LinearIndependent ℂ (fun i (p : Nat.Primes) => f i p.val)
   `fraction_independent` to the named FDSN germ endpoint.
 - `Spine/FiniteRank.lean`: restricts the full independent family to
   `Fin n` and applies Mathlib's cardinality bound.
+- `Spine/AxiomAudit.lean`: imports the canonical root and prints the axiom
+  dependencies of every public endpoint. It is an audit module, not imported
+  by `main.lean`.
 
 The parent source dependency chain is:
 
@@ -98,7 +101,7 @@ explicit premise in the FDSN theorem signatures.
 
 ## 4. Static source checks
 
-- The exact FDSN root and all five proof-layer files are present.
+- The exact FDSN root, five proof layers, and separate axiom-audit module are present.
 - The old `RelativeRank_uncompiled.lean` duplicate root has been removed.
 - The Lake library `FdsnArithmetics` points to
   `FDSN_ARITHMETICS.main` and includes `FDSN_ARITHMETICS.Spine.+`.
@@ -128,6 +131,9 @@ elaboration, absence of imported axioms, or kernel acceptance.
    `Cardinal.mk (Fin n) = n`.
 7. Confirm Lake root/glob resolution and cached import compatibility for
    the complete transitive dependency closure.
+8. Compile `Spine/AxiomAudit.lean`; inspect every `#print axioms` result,
+   distinguishing approved Lean foundations (e.g. `propext`, `Quot.sound`,
+   `Classical.choice`) from any unexpected project-specific axiom.
 
 ## 6. Parent evidence discrepancy
 
