@@ -1,0 +1,310 @@
+TARGET: DAI_DIAGONAL_ZERO_FREE_WINDOW_ALIGNMENT
+FOLDER: DAI/
+FILE: DAI/DAI_B-TIER.txt
+BRANCH: main
+MODE: B_TIER
+PARENT: OZDI_ANALYTICAL_ARITHMETIC_CLOSURE
+RELATED_CHILD: EMPORER_AHVRPNT_SHIFTED_ARITHMETIC_SPECTRAL_INTERTWINING
+STATUS: BX — complete on-paper derivation; Lean verification pending
+SIGNAL: !! — substantial scale-alignment result
+SCOPE: QQRH cofinal slopes aligned with the existing AHVRPNT shrinking-width sequence
+EXCLUSIONS: no P-admission, no shifted-channel spectral identification, no OZDI closure claim
+
+# 1. Target statement
+
+Construct one diagonal sequence of QQRH slopes, AHVRPNT cutoff indices,
+shrinking widths, and expanding height windows such that:
+
+  (a) the QQRH slope at stage n is valid;
+  (b) the AHVRPNT width is exactly its existing width(X) = 1/sqrt(log X);
+  (c) the width tends to zero;
+  (d) the height window tends to all of R;
+  (e) the QQRH wedge contains the entire horizontal segment at that width;
+  (f) the principal AHVR response is evaluated on a zero-free segment;
+  (g) every fixed-test AHVR zero-counting convergence theorem remains valid
+      after restriction to this subsequence of cutoffs.
+
+Frozen endpoint:
+  DAI_DIAGONAL_ZERO_FREE_WINDOW_ALIGNMENT
+
+# 2. Canonical source definitions
+
+From the pinned RemoteQQRH source:
+
+  QQRH(m) :=
+    ∀ s : ℂ,
+      0 < s.re →
+      s.re < 1 →
+      |s.im| < m * |s.re - 1/2| →
+      riemannZeta(s) ≠ 0.
+
+  CofinalSlopeQQRH :=
+    ∀ M : ℝ, 0 < M →
+      ∃ m : ℝ, M ≤ m ∧ QQRH(m).
+
+The exact equivalence source is:
+  RHMaster.rh_iff_cofinalSlopeQQRH
+
+The AHVRPNT source defines:
+
+  width(X) := (Real.sqrt (Real.log (X : ℝ)))⁻¹
+
+and
+
+  responsePoint(X,t) := (1/2 + width(X)) + i*t.
+
+Relevant AHVR declarations:
+  AHVR.PrimeReconstruction.width_pos
+  AHVR.PrimeReconstruction.width_tendsto_zero
+  AHVR.PrimeReconstruction.responsePoint
+  AHVR.PrimeReconstruction.primeMomentResponse_eq_taylorResponse
+  AHVR.principal_zeroCountingMeasure_from_primePowerMoments
+
+The last theorem states weak convergence against each fixed
+f : C_c(ℝ,ℝ). It is not a moving-test uniformity theorem.
+
+# 3. Diagonal construction
+
+For each n : ℕ, use cofinality at M = n+1 to select m_n with
+
+  n+1 ≤ m_n,
+  QQRH(m_n).
+
+Define the expanding height window:
+
+  T_n := sqrt(m_n).
+
+Define the real exponent:
+
+  x_n := (m_n / (T_n + 2))^2.
+
+Define the natural AHVR cutoff:
+
+  X_n := floor(exp(x_n)).
+
+For sufficiently large n, X_n ≥ 2. Define
+
+  δ_n := width(X_n)
+       = 1 / sqrt(log X_n).
+
+The choice of the additive margin 2 is deliberate. It creates a strict
+zero-free margin without requiring a delicate asymptotic equality.
+
+# 4. Elementary cutoff estimates
+
+For x sufficiently large:
+
+  exp(x)/2 ≤ floor(exp(x)) ≤ exp(x).
+
+Taking logarithms gives:
+
+  x - log 2 ≤ log(floor(exp(x))) ≤ x.
+
+Since m_n ≥ n+1, we have m_n → ∞. Also:
+
+  x_n = m_n^2 / (sqrt(m_n)+2)^2 → ∞.
+
+Thus X_n → ∞ and eventually X_n ≥ 2.
+
+Using log X_n ≤ x_n:
+
+  sqrt(log X_n) ≤ sqrt(x_n) = m_n/(T_n+2).
+
+Therefore:
+
+  m_n δ_n ≥ T_n+2 > T_n.
+
+Using log X_n ≥ x_n-log 2 and x_n→∞:
+
+  0 < δ_n
+    ≤ 1/sqrt(x_n-log 2)
+    → 0.
+
+Also T_n = sqrt(m_n) → ∞.
+
+Hence the exact scale conclusions are:
+
+  X_n → ∞,
+  δ_n → 0,
+  T_n → ∞,
+  T_n < m_n δ_n.
+
+No prime number theorem or additional RH estimate is used in this
+scale construction.
+
+# 5. Zero-free expanding horizontal windows
+
+Fix n sufficiently large that:
+
+  X_n ≥ 2,
+  δ_n < 1/2.
+
+For every t with |t| ≤ T_n, put
+
+  s_(n,t) := 1/2 + δ_n + i*t.
+
+Then:
+
+  0 < Re(s_(n,t)) < 1,
+
+and
+
+  |Im(s_(n,t))|
+    = |t|
+    ≤ T_n
+    < m_n δ_n
+    = m_n |Re(s_(n,t))-1/2|.
+
+By QQRH(m_n):
+
+  riemannZeta(s_(n,t)) ≠ 0.
+
+Equivalently:
+
+  ∀ t ∈ [-T_n,T_n],
+    ζ(1/2 + width(X_n) + i*t) ≠ 0.
+
+Thus the QQRH zero-free wedge contains the full AHVR horizontal
+response segment at cutoff X_n.
+
+The conclusion is uniform over the entire expanding compact interval,
+not merely pointwise at a selected ordinate.
+
+# 6. AHVR response attachment
+
+The existing AHVR Taylor/prime-power reconstruction gives:
+
+  primeMomentResponse(χ, width(X), t)
+    = characterResponse(χ, chart(width(X),t))
+
+for the principal character specialization as well as the stated
+primitive-character version under its own hypotheses.
+
+The existing principal zero-counting result gives, for every fixed
+f ∈ C_c(ℝ,ℝ):
+
+  weightedStatistic(
+    fun t => Re(primeMomentResponse(principal,width(X),t)
+  ) f
+    → zeroStatistic(principal,f).
+
+Since X_n → ∞, the ordinary subsequence theorem for limits gives:
+
+  weightedStatistic(
+    fun t => Re(primeMomentResponse(principal,width(X_n),t)
+  ) f
+    → zeroStatistic(principal,f).
+
+This is only fixed-test weak convergence along the selected subsequence.
+It does not establish uniformity for tests depending on n, P, or T_n.
+
+The QQRH zero-free assertion is an additional pointwise geometric fact
+on the same response segment. It does not change the AHVR convergence
+theorem or its normalization.
+
+# 7. Closed theorem package
+
+The following implications are fully derived on paper:
+
+  CofinalSlopeQQRH
+    -> choose m_n ≥ n+1 with QQRH(m_n)
+    -> define T_n = sqrt(m_n)
+    -> define X_n = floor(exp((m_n/(T_n+2))^2))
+    -> X_n → ∞
+    -> δ_n = width(X_n) → 0
+    -> T_n < m_n δ_n
+    -> ζ(1/2+δ_n+i*t) ≠ 0 for |t|≤T_n
+    -> AHVR principal fixed-test zero-counting convergence
+       persists along X_n.
+
+The derivation uses:
+  - cofinality of QQRH slopes;
+  - elementary logarithm/floor estimates;
+  - the existing AHVR width definition;
+  - the existing QQRH zero-exclusion definition;
+  - subsequence stability of convergence.
+
+# 8. Endpoint/dependency index
+
+| ID | Endpoint | Dependency | Status |
+|---|---|---|---|
+| DAI-01 | Cofinal slope selection | CofinalSlopeQQRH | BX |
+| DAI-02 | Cutoff floor/log bounds | Elementary real analysis | BX |
+| DAI-03 | Shrinking AHVR width | width(X) definition | BX |
+| DAI-04 | Expanding zero-free windows | QQRH(m_n) | BX |
+| DAI-05 | AHVR fixed-test convergence on subsequence | principal_zeroCountingMeasure_from_primePowerMoments | BX |
+| DAI-06 | P-dependent/moving-test uniformity | Not supplied by fixed-test convergence | WX — excluded from this target |
+
+DAI-06 is explicitly outside the frozen endpoint. It belongs to the
+separate EMPORER/AHVR shifted spectral intertwining target.
+
+# 9. Gaps and anti-overclaim boundary
+
+This target does NOT prove:
+
+1. a shifted AHVR prime-power response identity for the P-gradient;
+2. equality between the P-gradient weighted measure and the principal
+   character zero-counting measure;
+3. moving-test or P-dependent uniform convergence;
+4. relation-sensitive annihilation from P(Z)=0;
+5. the GP–AHVR Generalized SOLOBOLO intertwiner;
+6. RH -> PFA;
+7. OZDI.
+
+In particular, QQRH zero-freeness on the diagonal windows does not imply
+that a polynomial relation annihilates the P-gradient spectral response.
+That is a distinct analytic bridge.
+
+# 10. Formalization plan
+
+Suggested Lean module:
+  DAI/DiagonalZeroFreeWindow.lean
+
+Suggested declarations:
+  cofinalSlopeSequence
+  diagonalHeight
+  diagonalExponent
+  diagonalCutoff
+  diagonalWidth
+  diagonalCutoff_tendsto
+  diagonalWidth_tendsto_zero
+  diagonalWindow_lt_slopeWidth
+  diagonal_zeta_ne_zero
+  tendsto_zeroStatistic_diagonal
+
+The last declaration should be a generic subsequence lemma applied to the
+existing principal AHVR convergence theorem. Do not copy or reprove the
+AHVR prime-power reconstruction.
+
+Lean dependencies:
+  - exact pinned RemoteQQRH QQRH/CofinalSlopeQQRH source;
+  - AHVRPNT PrimeArithmetic width definitions;
+  - AHVRPNT PrimeMoments principal fixed-test reconstruction;
+  - Mathlib elementary real logarithm, floor, and filter limit lemmas.
+
+No Lean execution is claimed in this B-Tier record. Source paths and exact
+module import compatibility must be confirmed before A-Tier submission.
+
+# 11. Evidence/status
+
+Mathematical derivation:
+  Complete on paper.
+
+Classification:
+  BX — awaiting native Lean verification.
+
+Conjectural assumptions:
+  CofinalSlopeQQRH is an explicit input, equivalent to classical RH by the
+  pinned RemoteQQRH theorem. It is not counted as an independent assumption.
+
+Open WX:
+  None within the exact DAI_DIAGONAL_ZERO_FREE_WINDOW_ALIGNMENT endpoint.
+
+Separate downstream WX:
+  EMPORER_AHVRPNT_SHIFTED_ARITHMETIC_SPECTRAL_INTERTWINING retains its
+  own unresolved shifted-channel and test-space obligations.
+  Parent OZDI_ANALYTICAL_ARITHMETIC_CLOSURE retains its one relation-sensitive
+  RH-to-PFA obligation.
+
+Remaining WX endpoints: 0
+A-Tierability ready
