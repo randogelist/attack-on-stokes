@@ -9380,3 +9380,18 @@ Sub-obligations:
       arithmetic/spectral hypotheses, without assuming PFA/OZDI.
 
 No endpoint is closed and no evidence is promoted.
+
+
+CORRECTION TO SECTION 83 OPERATOR MODEL:
+  Multiplication by x on C([0,1]) is bounded but is not compact.
+  The compact realization is on L^2(|mu_P|), where |mu_P| is the
+  finite atomic total-variation measure supported at 1/n^2 for those
+  n with b_P(n-1) != 0. Multiplication by x is diagonal there with
+  eigenvalues 1/n^2 tending to zero, hence is compact and positive.
+  Writing dmu_P=h_P d|mu_P| with |h_P|=1 on the support, define
+  L_P(f)=integral f h_P d|mu_P|. Then
+    H_P(z)=L_P((I-zS)^(-1)1),
+    F_P(2j)=L_P(S^j 1).
+  The earlier C([0,1]) model remains valid as a bounded multiplication
+  representation for the moment identities, but compactness belongs
+  to the weighted atomic L^2 realization, not to C([0,1]).
