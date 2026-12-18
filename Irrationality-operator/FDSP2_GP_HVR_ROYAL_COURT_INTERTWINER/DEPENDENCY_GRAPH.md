@@ -55,3 +55,7 @@ These are not equal objects. The bridge uses the fact that their respective mome
 ## No shortcut to differential independence
 
 Algebraic independence over K of numerical mixed-jet values does not imply differential-algebraic independence of analytic germs over C(s,t) without an additional coefficient-field/specialization theorem. That transfer is outside S01–S08.
+
+## External P_ADMISSION strategic anchor (not an S01–S08 dependency)
+
+P_ADMISSION is attached through the separately specified [P_ADMISSION_GP_HVR_COMPATIBILITY.md](P_ADMISSION_GP_HVR_COMPATIBILITY.md). The P-functional's canonical GP Gram K⁰ and the q=0 code-weighted HVR block-Hankel Gram Kᶜ are distinct finite Gram geometries. Since A_c(t)≥1, Kᶜ⪰K⁰; the existing strict-Gram cutoff therefore makes Kᶜ positive definite as well. The same covector g=∇P(Z) has unique representatives r₀=(K⁰)⁻¹g and r_c=(Kᶜ)⁻¹g, related by r_c=(Kᶜ)⁻¹K⁰r₀. This is a sidecar compatibility theorem only: S01–S08 remain independently usable, and no relation-persistence or global P-closure implication is asserted.
