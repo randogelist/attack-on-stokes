@@ -421,3 +421,37 @@ No runner restart or cache mutation performed.
 Next gate: rebuild prefix 04 and check the four capstone axiom reports. No conditional closure pass is claimed until all five stages succeed.
 
 Remaining WX endpoints: UNKNOWN
+
+
+## Fifth prefix request — current-source retest of Prefix 04 corrections
+
+Fourth prefix request result:
+  workflow 50351339543
+  request pntdai-prefix-e01-fix4-20261218
+  pinned source c75fefe35125d89240ebed962b007e04554150b5
+  exit 1 during build.
+
+The worker's diagnostics at the pinned revision showed the previous receiver errors: ambiguous `Poly`, missing `atTop` and `eventually_ge_atTop`, followed by elaboration placeholders. The output included `sorryAx` in downstream declarations because the receiver did not elaborate cleanly. The fix4 request pinned the pre-correction commit, so it did not test the subsequent source repair.
+
+Current receiver source includes:
+  import Mathlib.Order.Filter.AtTopBot.Basic
+  explicit CX01OZDI.Poly annotations
+Current source commit pinned for retest:
+  ac68293b8899d9cac41490301c31c5869b73aa09
+
+Fifth immutable prefix request:
+  pntdai-prefix-e01-fix5-20261218
+  scheduler publication commit a7bcdc863942175525b15023908f93f97125cabe
+  source repository randogelist/attack-on-stokes
+  source commit ac68293b8899d9cac41490301c31c5869b73aa09
+  package BKQRH_OZI
+  target +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefixCheck:leanArts
+  worker leaner-e-01
+
+Request readback matched the immutable binding. One-shot workflow lookup returned no run. State: SUBMITTED; QUEUED/RUNNING/FINISHED/exit/axiom audit UNKNOWN.
+
+Do not count the prior sorryAx report as evidence of a finished proof. It must be re-evaluated from the current source, and any remaining sorryAx must be traced to its exact declaration after elaboration succeeds.
+
+Next gate: current-source build of Prefix04; inspect every diagnostic and `#print axioms` output. Prefix05 remains blocked until this passes.
+
+Remaining WX endpoints: UNKNOWN
