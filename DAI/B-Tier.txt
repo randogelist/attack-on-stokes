@@ -15615,3 +15615,250 @@ Open:
 No endpoint is promoted by this correction.
 
 Remaining WX endpoints: 8
+
+================================================================================
+129. GP PRIME-VALUATION GRAM — EXACT DIAGONAL PLUS RANK-ONE FACTORIZATION
+================================================================================
+
+129.1 SCOPE, NORMALIZATION AND CORRECTIONS
+
+This section follows the existing Section 128 two-carrier correction;
+both Section 127 entries are retained for historical continuity. It supplies explicit bounded Riesz representatives
+on the ORIGINAL GP atomic Hilbert carrier, computes their mutual Gram
+exactly, and gives a prime-space resolvent. It is not a claim that the
+existing KING/AHVR/SOLOBOLO packet has already been identified.
+
+CORRECTION: For an arbitrary sparse jet support I, the triangular
+Leibniz transform invoked in Sections 125/127 is only square on the
+downward-closed derivative blocks. Invertibility for arbitrary I is
+proved directly in 129.6 below; no extra unobserved derivatives are
+assumed. Also, a mere accumulation point of zeros in several complex
+variables is NOT a uniqueness condition. Replace that alternative in
+125.7 by an open parameter set or an explicitly proved uniqueness set.
+For first-order admission it suffices to vanish along d independent
+tangent directions through zero.
+
+Retain the distinction between the value-only odd-zeta irrationality
+objective in the header and the stronger algebraic-independence receiver
+for all odd-zeta derivative coordinates used in the DAI spine.
+
+129.2 GP DILATION DENSITY
+
+Write Z=ζ(3), μ({n})=n^(-3), ν=μ/Z on N_{>=1}.
+Use H=L²(ν) with inner products conjugate-linear in the first
+argument. For p prime define
+  q_p=p^(-3),
+  h_p(n)=H_{v_p(n)}=sum_(r>=1) 1_{p^r|n}/r,
+  H_0=0, H_j=sum_(r=1)^j 1/r.
+The weighted dilation μ_(p,r) of Section 127 is exactly the
+restriction of μ to multiples of p^r:
+  μ_(p,r)({n})=n^(-3) 1_{p^r|n}.
+Consequently its signed dilation measure has the exact density
+  dν_p/dμ=-h_p.
+(The notation ν_p here is the signed dilation measure of Section 127,
+not the probability normalization ν.)
+
+For φ_i(n)=n^(-2k)(-log n)^m, i=(k,m), termwise
+differentiation of the absolutely convergent Euler logarithm gives
+  J_(i,p)= ∂_s^m[ζ(s)log(1-p^(-s))]_(s=2k+3)
+           = -Z <h_p,φ_i>_H.
+In fact ζ(s)log(1-p^(-s))=-sum_n h_p(n)n^(-s) for Re(s)>1.
+To justify differentiation, h_p(n)<=1+log(1+log(n)/log(2)),
+and the differentiated series is absolutely locally uniformly
+convergent in Re(s)>1.
+
+129.3 EXACT PRIME VALUATION MOMENTS
+
+For r>=1,
+  Pr_ν(v_p>=r)=p^(-3r)=q_p^r,
+since sum_(p^r|n)n^(-3)=p^(-3r)Z.
+For distinct p,q and r,t>=1,
+  Pr_ν(v_p>=r,v_q>=t)=q_p^r q_q^t.
+(The same holds for any finite collection by coprimality.)
+Thus v_p has a geometric law Pr(v_p=j)=(1-q_p)q_p^j and
+the valuation variables are mutually independent.
+
+Set
+  ell_p=-log(1-q_p)=sum_(r>=1)q_p^r/r,
+  lambda_p=Li_2(q_p)=sum_(r>=1)q_p^r/r².
+Tonelli gives E h_p=ell_p. For h_p², use the telescoping
+identity
+  H_r²-H_(r-1)² = 2H_(r-1)/r+1/r².
+Then
+  E h_p² = Li_2(q_p) + 2 sum_(r>=1) q_p^r H_(r-1)/r.
+For 0<x<1, the generating series
+  sum_(r>=1) H_(r-1)x^(r-1)=-log(1-x)/(1-x)
+follows by exchanging the two absolutely convergent sums.
+Integrating from 0 to q_p gives
+  2 sum_(r>=1) H_(r-1)q_p^r/r=log²(1-q_p).
+Therefore
+  E h_p²=lambda_p+ell_p²,
+  Var(h_p)=lambda_p.
+In particular h_p belongs to H, and ν_p defines a bounded
+functional on the original GP Hilbert space, with norm
+  |integral f dν_p| <= Z sqrt(lambda_p+ell_p²) ||f||_H.
+
+129.4 EXACT GP PRIME GRAM AND CENTERED ORTHOGONALIZATION
+
+Prime valuation independence gives for every p,q:
+  <h_p,h_q>_H = delta_(p,q) lambda_p + ell_p ell_q.
+For a finite prime packet S, its exact Riesz-row Gram is
+  G_S = diag_(p in S)(lambda_p)+ell_S ell_S^*.
+All lambda_p>0, hence G_S is positive definite.
+The exact normalized determinant is
+  det G_S = (prod_(p in S)lambda_p)
+            (1+sum_(p in S)ell_p²/lambda_p).
+This is the determinant lemma for an invertible diagonal matrix
+and one rank-one perturbation (or follows by extracting the
+diagonal square root and using the single nonzero eigenvalue
+of the rank-one term).
+Let u_p=h_p-ell_p 1. Then
+  <u_p,u_q>_H=delta_(p,q)lambda_p,
+  <1,u_p>_H=0.
+The vectors e_p=u_p/sqrt(lambda_p) are orthonormal.
+
+This prime-indexed Riesz-row Gram is not the finite jet-coordinate
+Gram conjugate(J) J^T (in the jet-coordinate convention). The
+Euler tangent energy is the compression through the separate
+feature map, derived next. It is not permissible to identify
+G_S with a pre-existing KING Gram by positivity alone.
+
+129.5 ALL-PRIME OPERATOR AND EXACT RESOLVENT
+
+Because q_p<=1/8,
+  lambda_p<=q_p/(1-q_p),
+  ell_p<=q_p/(1-q_p).
+As sum_p p^(-3)<infinity,
+  sum_p ||h_p||²_H=sum_p (lambda_p+ell_p²)<infinity.
+Define T:H -> ℓ²(primes) by
+  (Tf)_p=<h_p,f>_H.
+Cauchy-Schwarz proves boundedness; the preceding sum gives its
+Hilbert-Schmidt norm squared. Its adjoint is the convergent
+synthesis operator T* b=sum_p b_p h_p. The infinite prime Gram is
+  G=TT*=D+ell ell*, D=diag(lambda_p).
+Both G and A=T*T are positive trace-class operators on their
+respective spaces. For z outside the reciprocals of nonzero
+spectra of D and G, define R_D(z)=(I-zD)^(-1). Direct rank-one
+inversion gives
+  (I-zG)^(-1)
+     = R_D(z)+ z R_D(z) ell ell* R_D(z)
+                      / (1-z ell* R_D(z) ell).
+The denominator is explicitly
+  1-z sum_p ell_p²/(1-z lambda_p).
+The convergence is locally uniform on the resolvent domain of
+D; the formula holds wherever this denominator is nonzero.
+No assertion is made at excluded reciprocal eigenvalues.
+
+For the centered analysis operator T_0 f=(<u_p,f>)_p one has
+  T_0 T_0*=D,
+  A_0=T_0* T_0=sum_p lambda_p |e_p><e_p|.
+Its positive spectral measure has eigenvalues lambda_p on the
+span of e_p and zero on the orthogonal complement. Thus
+  <f,A_0(I-z A_0)^(-1)f>
+     =sum_p |<u_p,f>|²/(1-z lambda_p)
+on its corresponding resolvent domain. This is a genuine
+HVR-type spectral realization, not a source-level identification
+with the existing HVR/AHVR operator or AHVRPNT.
+
+129.6 CORRECTED FINITE-SPARSE-JET SEPARATION
+
+Fix arbitrary finite I⊂N_0². Let s_k=2k+3 and
+  φ_i(n)=n^(-2k)(-log n)^m.
+For each fixed i=(k,m), Leibniz and the Euler logarithm series give
+  J_(i,p) =
+  -p^(-s_k) sum_(r=0)^m binom(m,r) ζ^(m-r)(s_k)(-log p)^r
+  +O_i(p^(-2s_k)(1+log p)^m).
+Indeed r>=2 in the Euler logarithm expansion contributes terms
+sum_(e>=2) e^(j-1)p^(-e s_k)(log p)^j for j<=m; these are
+O(p^(-2s_k)(1+log p)^m) uniformly for p>=2.
+
+Suppose a nonzero complex vector a annihilates all columns of
+J for p in any unbounded set of primes. Choose the smallest k_0
+with a_(k_0,m)!=0 and the largest m_0 with that property at k_0.
+Divide the annihilation identity by
+  p^(-s_(k_0))(-log p)^(m_0).
+As p tends to infinity along that set, all other terms vanish,
+except the limit -ζ(s_(k_0))a_(k_0,m_0), which is nonzero.
+Contradiction. Thus the columns span C^I, and |I| distinct
+primes can be selected to make the actual square Jacobian
+invertible, even for sparse derivative orders. This proves
+the local Euler-chart assertions without the incorrect sparse
+triangular-block shortcut.
+
+For a finite feature polynomial P put a_i=∂_i P(Z_I) and
+  f_a=sum_(i in I)a_i φ_i.
+Then J^T a=-Z Tf_a (using real entries J_(i,p)).
+For selected S or all primes respectively the exact energies are
+  E_S(a)=Z²||T_S f_a||²,
+  E_all(a)=Z²||T f_a||²=Z²<f_a,A f_a>.
+The feature-space Gram is the compression of A (or A_S) by the
+map a -> f_a; no equality with G on prime-coordinate space is
+claimed. From the separation proof E_all(a)>0 for a!=0.
+The finite selected energy is positive definite as well.
+If a=grad P(Z_I) for a hypothetical minimal nonzero relation then
+a!=0 by the minimal-degree argument, hence E_all(a)>0.
+
+129.7 EXACT RELATION-SENSITIVE GAP AND TOTAL CHAIN
+
+The actual bridge now derived is:
+  GP dilation measures
+    -> bounded Riesz rows h_p on the atomic GP carrier
+    -> exact prime Gram D+ell ell*
+    -> diagonal centered spectral model and rank-one resolvent
+    -> positive Euler jet energy via feature compression.
+
+For homogeneous P of degree d, Euler's polynomial identity yields
+  sum_i a_i Z_i=d P(Z_I).
+Hence a homogeneous numerical relation makes E_ν f_a=0
+since E_ν φ_i=Z_i/Z. In that case Tf_a=T_0 f_a, so its
+Euler energy is represented directly by A_0. This observation
+does NOT force any <u_p,f_a> to vanish. General nonhomogeneous
+relations do not automatically make E_ν f_a zero and are not
+treated by this homogeneous simplification.
+
+The remaining relation-sensitive provider would need to prove
+  Relation(P) -> Tf_(grad P(Z_I))=0
+for minimal relations (or for all relations), independently
+of the desired algebraic independence conclusion.
+The exact positive representation will then yield contradiction.
+Orthogonality of prime rows and zero-location information do not
+supply this implication. In particular, proving the positive Gram
+does not prove an additional irrational zeta value or OZDI.
+
+Given an independently specified KING packet with vectors v_p,
+the first exact matching target on any finite packet S is now
+  <v_p,v_q>_KING = delta_(p,q)lambda_p+ell_p ell_q
+with identical prime indices and explicit normalization,
+or an explicit transformation accounting for the difference.
+This equality would yield an isometry of finite row spans;
+one must still preserve the feature-compression/readout map.
+The existing KING packet is not asserted to satisfy this target.
+Likewise, boundedness on atomic GP does not imply boundedness
+on an unrelated continuous SOLOBOLO carrier until an actual
+intertwiner of the relevant rows is proved.
+
+129.8 STATUS
+
+On-paper local sublemmas complete:
+  - exact density of signed GP prime dilations;
+  - bounded GP Riesz realization;
+  - independent geometric valuation law under ζ(3)-weighted integers;
+  - exact centered orthogonality and diagonal-plus-rank-one Gram;
+  - finite determinant;
+  - trace-class prime Gram and explicit rank-one resolvent;
+  - corrected arbitrary sparse Euler-jet separation;
+  - exact positive feature-compressed Euler energy.
+
+The eight active parent WX endpoints remain open. In particular:
+  WX-01: concrete GP-side Gram now explicit; exact KING packet
+         identification remains open.
+  WX-02 and WX-04: atomic GP boundedness and a concrete HVR-type
+         model do not identify the pre-existing SOLOBOLO/HVR/AHVR
+         carriers or operators.
+  WX-05--WX-07: independent relation-sensitive admission remains open.
+  WX-03 and WX-08: not closed here.
+
+No new Lean verification, worker submission, or evidence promotion.
+No claim of a newly proved classical irrationality theorem.
+Remaining WX endpoints: 8
+
