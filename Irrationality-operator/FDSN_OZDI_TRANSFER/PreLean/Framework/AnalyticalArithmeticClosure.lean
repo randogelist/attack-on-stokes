@@ -3,6 +3,7 @@ import FDSN_OZDI_TRANSFER.PreLean.AX_main
 import FDSN_OZDI_TRANSFER.PreLean.Framework.FDSP2PrimeRowSlice
 import FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentAdapter
 import FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentInterchange
+import FDSN_OZDI_TRANSFER.PreLean.Framework.MomentPrimeRecovery
 
 /-!
 # OZDI analytical-arithmetic closure — PreLean parent checkpoint
@@ -84,6 +85,21 @@ derive the relation-sensitive boundary estimate without assuming PFA.
 def OZDI_ANALYTICAL_ARITHMETIC_CLOSURE : Prop :=
   ∀ I : Inputs, BoundaryBounded
 
+/-- The alternative moment-admission receiver: the derived
+principal moment reconstruction, relation-sensitive moment annihilation,
+and the selected FDSP2/FDSN prime rows imply OZDI by Dirichlet coefficient
+uniqueness. This is the direct downstream P-admission route. -/
+theorem ozdi_of_moment_admission
+    (I : Inputs)
+    (hAdmission :
+      RelationImpliesMomentAnnihilation canonicalPrincipalMomentData) :
+    _root_.OZDI.Statement :=
+  ozdi_of_relation_moment_admission
+    (selected_prime_rows I)
+    canonicalPrincipalMomentData
+    (moment_reconstruction I)
+    hAdmission
+
 /-- Boundary boundedness implies annihilation through the existing
 summability and scaled-boundary recovery theorems. -/
 theorem functionalAnnihilation_of_boundaryBounded
@@ -135,12 +151,14 @@ theorem selected_prime_rows
 #check functionalAnnihilation_of_boundaryBounded
 #check ozdi_of_analytical_arithmetic_closure
 #check selected_prime_rows
+#check ozdi_of_moment_admission
 #check FDSNOZDIPrimeLift.primeDerivation_eq_ozdiCoefficient
 
 #print axioms linearIndependent_of_common_prime_factor
 #print axioms fdsp2_ozdi_deformed_rows_independent
 #print axioms ozdi_prime_rows_independent_of_fdsp2_slice
 #print axioms functionalAnnihilation_of_boundaryBounded
+#print axioms ozdi_of_moment_admission
 #print axioms ozdi_of_analytical_arithmetic_closure
 
 end FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure
