@@ -1,6 +1,7 @@
 import FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS04_PERFECT_ALGEBRAIC_INDEPENDENCE.supplication_06.PerfectFusion
 import Mathlib.Algebra.MvPolynomial.Variables
 import Mathlib.Algebra.MvPolynomial.Equiv
+import FDSP2_HYPERTRANSCENDENCE.Spine.Family
 
 /-!
 # CS08 full-carrier generic fusion adapter
@@ -40,12 +41,34 @@ def cs08BlockEval (K : Type u) [Field K] [Algebra K ℂ]
   MvPolynomial.aeval
     (fun a : Fin n × CS08Index => F (t a.1).val a.2) p
 
-/-- Polynomial-relation zero set on a finite product of the full carrier. -/
 /-- The CS08 family on a parameter subset, indexed by parameter and
 enhanced coordinate. -/
 def cs08Family (F : ℝ → CS08Index → ℂ) (P : Set ℝ)
     (a : P × CS08Index) : ℂ :=
   F a.1.val a.2
+
+/-- FDSP2 jet label for a Royal Court enhanced coordinate. -/
+def cs08JetLabel (i : CS08Index) :
+    NumberTheory.FrontdoorSpecialisation2.Hyper.Jet where
+  h := ((2 * i.1.weight + 1 : ℕ) : ℂ)
+  t := 1
+  ht := by norm_num
+  m := i.2.1
+  l := i.2.2
+
+/-- Actual characterwise FDSP2 specialization on the Royal Court carrier.
+Each primitive character receives its own fixed character twist. -/
+noncomputable def cs08Readout
+    (b : ℕ) (σ : ℝ) (hb : 2 ≤ b) (hs : 0 ≤ σ) (ht : σ ≤ 1)
+    (x : ℝ) (i : CS08Index) : ℂ := by
+  classical
+  exact if hx : x ∈ NumberTheory.Frontdoor.H b σ then
+    NumberTheory.FrontdoorSpecialisation2.Hyper.jetValue
+      (NumberTheory.FrontdoorSpecialisation2.Hyper.characterTwist i.1.primitive)
+      (NumberTheory.FrontdoorSpecialisation2.Hyper.weightFunction b
+        ((rcCodeHomeomorph b σ hb hs ht).symm ⟨x, hx⟩).val)
+      (cs08JetLabel i) 0
+  else 0
 
 def cs08BlockZeroSet (K : Type u) [Field K] [Algebra K ℂ]
     (F : ℝ → CS08Index → ℂ) (b : ℕ) (σ : ℝ) (n : ℕ)
@@ -288,7 +311,77 @@ theorem cs08_full_carrier_perfect_independence
   have hbad := h x hxi
   have heq : (fun a => g (x a)) = t := funext hx
   rw [heq] at hbad
+  change cs08BlockEval K F b σ p t ≠ 0
   exact hbad
+
+
+
+/-- Nonemptiness of the FRONTDOOR carrier, witnessed by the all-ones code. -/
+theorem cs08_full_carrier_nonempty
+    (b : ℕ) (σ : ℝ) (hb : 2 ≤ b) :
+    Nonempty {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ} := by
+  classical
+  let c : ℕ → ℕ := fun _ => 1
+  have hc : NumberTheory.Frontdoor.Admissible b σ c := by
+    intro n
+    constructor
+    · norm_num [c]
+    · have hAlpha :=
+        NumberTheory.Frontdoor.alphabet_ge_two_of_cutoff b σ n
+          (NumberTheory.Frontdoor.cubic_cutoff b hb n)
+      simp only [c]
+      omega
+  refine ⟨⟨NumberTheory.Frontdoor.value b c, ?_⟩⟩
+  exact ⟨c, hc, rfl⟩
+
+/-- Perfectness of H makes every nonempty relative open patch nontrivial.
+The proof uses the existing uncountability theorem for open subsets of
+perfect real sets. -/
+theorem cs08_full_carrier_open_nontrivial
+    (b : ℕ) (σ : ℝ) (hb : 2 ≤ b) :
+    ∀ U : Set {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ},
+      IsOpen U → U.Nonempty → U.Nontrivial := by
+  intro U hU hne
+  have hPerfect : Perfect (NumberTheory.Frontdoor.H b σ) :=
+    NumberTheory.Frontdoor.perfect_H_of_variable_tail b hb σ
+  have hUncountable :=
+    cs03_perfect_open_uncountable (NumberTheory.Frontdoor.H b σ)
+      hPerfect U hU hne
+  by_contra hNontrivial
+  have hsub : ∀ x y, x ∈ U → y ∈ U → x = y := by
+    intro x y hx hy
+    by_contra hxy
+    exact hNontrivial ⟨x, hx, y, hy, hxy⟩
+  let x₀ := hne.some
+  have hEq : U = {x₀} := by
+    ext y
+    constructor
+    · intro hy
+      have hyx := hsub y x₀ hy hne.some_mem
+      simp [hyx]
+    · intro hy
+      have hyx : y = x₀ := by simpa using hy
+      simpa [hyx] using hne.some_mem
+  apply hUncountable
+  rw [hEq]
+  exact Set.countable_singleton x₀
+
+/-- Actual FDSP2 CS08 endpoint, conditional only on the analytical
+closed-nowhere-dense provider. The full carrier topology is discharged
+from the existing FRONTDOOR compactness/perfectness source. -/
+theorem cs08_actual_full_carrier_perfect_independence
+    (K : Type u) [Field K] [Algebra K ℂ] [Countable K]
+    (b : ℕ) (σ : ℝ) (hb : 2 ≤ b) (hs : 0 ≤ σ) (ht : σ ≤ 1)
+    (hND : CS08FullCarrierNowhereDense K
+      (cs08Readout b σ hb hs ht) b σ) :
+    ∃ P : Set ℝ, P ⊆ NumberTheory.Frontdoor.H b σ ∧
+      RCCantorCopy P ∧
+      AlgebraicIndependent K
+        (cs08Family (cs08Readout b σ hb hs ht) P) := by
+  exact cs08_full_carrier_perfect_independence K
+    (cs08Readout b σ hb hs ht) b σ
+    (cs08_full_carrier_nonempty b σ hb)
+    (cs08_full_carrier_open_nontrivial b σ hb) hND
 
 
 end NumberTheory.FrontdoorSpecialisation2.RoyalCourt
