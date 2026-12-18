@@ -6,7 +6,8 @@ namespace PAdmissionOZIConditional
 theorem DUMMY_oddZetaAlgebraicIndependence :
     OddZetaAlgebraicIndependence := by
   have hB : WeakPolynomialKingsAdmission :=
-    AX_C0_TO_B_ANALYTIC CX_STRONG_POLYNOMIAL_KGRH_ZERO_FREE_COFINAL
+    weakPolynomialKingsAdmission_of_C0
+      CX_STRONG_POLYNOMIAL_KGRH_ZERO_FREE_COFINAL
   have hA0 : PolynomialObservableIrrationality :=
     AX_B_TO_A0_PNT_AP hB
   have hA1 : PolynomialObservableTranscendence :=
