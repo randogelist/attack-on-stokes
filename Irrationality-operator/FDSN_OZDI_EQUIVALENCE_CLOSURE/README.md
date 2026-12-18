@@ -167,3 +167,46 @@ with conclusion:
 The first component is not supplied automatically by FDSP2; it is
 an explicit CX/base-change input. The second includes the
 no-exceptional-specialization input.
+
+
+## Stronger conclusion: FDSP2 faithful specialization
+
+FDSP2 does provide faithful arithmetic-function-to-right-half-plane-
+germ realization through series_zero_iff and series_aeval. It also
+provides algebraic independence of the full analytic-germ family.
+
+It does not provide faithful evaluation of those germs at s=0.
+Germ equality at infinity does not make point evaluation injective.
+The reverse implication, numerical relation -> germ relation, is
+equivalent to numerical OZDI once the germ family is independent.
+Condition.lean now proves this logical equivalence explicitly.
+Therefore this missing condition is not an independent weaker CX.
+
+## Exact boundary improvement
+
+A better coefficient match is available at the t=0 boundary:
+fix h=3 and use the inner t-derivative order l=k. Then
+
+  mixedCoeff(A,3,0,m,k,n)
+    = k! * coeff(b,c,k) * (-log n)^m / n^(2k+3).
+
+The scalar is nonzero. This gives the ordinary odd-zeta derivative
+Dirichlet row exactly, without the positive-t A(t/n²) deformation.
+
+The existing Jet requires t>0, so this boundary family still needs
+its own prime-row/germ-independence proof. The new
+PreLean/FDSP2BoundaryJet.lean records the exact coefficient identity
+and the remaining boundary independence interface.
+
+Even this improved boundary construction yields zeta-derivative
+germ independence, not numerical OZDI by itself. The point-value
+no-exceptional-specialization remains the true arithmetic gap.
+
+Current assessment:
+- arithmetic-function -> germ faithfulness: supplied by FDSP2;
+- boundary coefficient matching: exact on paper, PreLean encoded;
+- boundary prime-row/germ independence: open formal obligation;
+- germ relation -> value relation: expected from identity theorem
+  and mixed convergence bounds;
+- value relation -> germ relation: equivalent to numerical OZDI,
+  not supplied by FDSP2.
