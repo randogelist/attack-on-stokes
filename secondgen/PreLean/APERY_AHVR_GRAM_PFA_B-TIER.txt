@@ -206,3 +206,24 @@ BX-05  P_ADMISSION_DIRECTIONAL_DERIVATIVE
   Lean formalization pending.
 
 Remaining WX endpoints: 7
+
+P-ADMISSION CONVERGENCE NODE ADDED
+---------------------------------
+
+Added:
+  Spine/Admission/PAdmissionNode.lean
+
+The node packages, on the same finite coordinate set:
+  - an arithmetic polynomial relation in the exact evaluation kernel;
+  - finite formal-derivative support;
+  - a tangent vector and its P-functional;
+  - a finite GP Gram cutoff and coefficient vector;
+  - the corresponding nonnegative GP Gram energy.
+
+This is the first concrete P_ADMISSION convergence interface. It does not
+assert that the Gram energy equals the P-functional or that either separates
+all arithmetic relations. That compatibility remains in P_COHERENCE.
+
+Registered in the opt-in SecondgenPreLean library. No build was run.
+
+Remaining WX endpoints: 7
