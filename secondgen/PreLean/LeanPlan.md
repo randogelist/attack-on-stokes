@@ -128,3 +128,12 @@ source-inspected. The intended route uses
 `LSeries.logMul`, and `LSeries_smul`. The detailed adapter plan is
 `GP_ZETA_LSERIES_BRIDGE.md`. This is a formalization plan, not an
 elaborated theorem.
+
+## P-functional mathematical identity
+
+`P_ADMISSION_DIRECTIONAL_DERIVATIVE.md` records the exact finite-dimensional
+chain-rule identity
+`PFunctional(P,h) = d/dε P(Z+εh)|_{ε=0}`. The Lean interface now includes
+`SupportedOn I` and `FiniteRelation I P`, so the finite sum is tied to the
+actual polynomial coordinate support. The remaining source theorem should
+formalize this chain rule without adding any independence assumption.
