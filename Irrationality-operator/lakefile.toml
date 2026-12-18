@@ -357,3 +357,13 @@ globs = [
   "FDSP2_CLASSICAL_SCHANUEL_MATCH.SchanuelTransfer",
   "FDSP2_CLASSICAL_SCHANUEL_MATCH.Main",
 ]
+
+
+# DYADIC_GAUSS_POSITIVE_MOMENT_THEOREM: opt-in A-Tier bridge package.
+# Excluded from the existing default target.
+[[lean_lib]]
+name = "DyadicGaussPositiveMoment"
+roots = []
+globs = [
+  "DYADIC_GAUSS_POSITIVE_MOMENT_THEOREM.+",
+]
