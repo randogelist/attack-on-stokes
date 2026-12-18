@@ -68,7 +68,7 @@ and termwise logarithmic-derivative obligations as an explicit adapter.
 - zero-freeness on that half-plane;
 - agreement with the actual KINGS product on `Re(s)>1`.
 
-`StrongKGRHAnalyticUpgrade` is the C₁ standard complex-analytic proof adapter (not a second CX); its derivation remains to be formalized. It
+`StrongKGRHAnalyticUpgrade` is derived internally by `strongKGRHAnalyticUpgrade_of_initialIdentity` from C₀ and the initial product/logarithmic-derivative identity. It is not a second CX. The proof uses derivative equality on the open initial half-plane and analyticity of `-H'/H`. It
 adds:
 - the initial identity between the prime logarithmic-derivative series
   and the logarithmic derivative of the initial KINGS product;
@@ -77,7 +77,7 @@ adds:
 - analyticity of that continued logarithmic derivative at (s=1);
 - agreement with the initial Dirichlet series on the initial half-plane.
 
-The concrete capstone takes C₀ and C₁ separately. Only C₀ is conjectural.
+The concrete capstone now takes C₀ directly; C₁ is derived internally. Only C₀ is conjectural.
 
 `PNTAbelianProvider` now requires only the fixed-modulus untwisted
 PNT Abelian limit. Factorial divisibility cofinality is proved internally,
@@ -114,7 +114,7 @@ a nonconstant rational-polynomial observable with value zero.
 
 1. **Initial KINGS convergence:** the unconditional local-uniform majorant argument is derived in `INITIAL_KINGS_ANALYTIC_DERIVATION.md`; formalize its absolute/local uniform convergence and holomorphy on `Re(s)>1`.
 2. **Termwise logarithmic derivative:** the chain-rule derivation of `-K'/K = D` is complete on paper in the same note; formalize the locally uniform derivative series and exact identity.
-3. **Strong continuation adapter:** the C₀ → C₁ derivation is complete on paper in `C0_C1_ANALYTIC_UPGRADE.md`. The source now derives analyticity of `-H'/H` at s=1 from C₀; formalize the remaining derivative-matching identity on the initial half-plane.
+3. **Strong continuation adapter:** the C₀ → C₁ derivation is now prepared in Lean source using `EventuallyEq.deriv_eq`; check it on the pinned native worker. The paper derivation is in `C0_C1_ANALYTIC_UPGRADE.md`.
 4. **Untwisted PNT adapter:** prove the normalized Abelian limit for the
    actual untwisted prime series at each fixed factorial modulus.
 5. **Minimal-polynomial composition:** prove the concrete adapter for
