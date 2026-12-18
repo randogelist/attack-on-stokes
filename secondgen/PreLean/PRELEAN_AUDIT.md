@@ -207,3 +207,29 @@ PreLean is not admissible for native submission until:
 This document is static mathematical and source preparation only. No Lean,
 Lake, kernel audit, local compilation, worker submission, or proof
 certification was performed. Prepared source is not verified proof.
+
+
+## CORRECTION — FDSP2 boundary evaluation identity
+
+Inspection of the exact parent source `Spine/Mixed.lean` shows that
+`mixed_eval` accepts arbitrary complex (t), not only positive (t).
+Together with `weight_iteratedDeriv_zero` from `Spine/Weight.lean), this
+gives the on-paper boundary coefficient identity
+[
+ \partial_s^m\partial_t^\ell F_{A_c}(3,0)
+ =\ell!\,\operatorname{coeff}(b,c,\ell)\,
+   \zeta^{(m)}(2\ell+3).
+]
+The complete derivation and formalization interface are recorded in
+`FDSP2_BOUNDARY_JET_DERIVATION.md`.
+
+This removes the need for a separate analytic continuation merely to evaluate
+the mixed derivative at (t=0). It does **not** extend the public FDSP2
+hypertranscendence theorem to (t=0): the `Jet` structure in
+`Spine/Labels.lean` still requires (t>0). Functional independence to
+numerical boundary-value independence remains an unresolved specialization
+transfer problem.
+
+Accordingly, WX-01 is now interpreted as the **boundary numerical
+specialization/independence transfer**, not the coefficient evaluation
+identity. No evidence promotion is made.
