@@ -3950,12 +3950,11 @@ define:
   S^a Z(k,m)=zeta^(m)(2k+2a+3),
   D_P(a)=sum_(k,m in I)g_(k,m)zeta^(m)(2k+2a+3).
 
-The canonical Mangoldt moment-test vector at s=2a is exactly S^a Z:
-  (-1)^m D.moment(m,2a+2k+3)
-    =zeta^(m)(2k+2a+3).
-
-Therefore:
-  D_P(a)=PFunctional(P.vars,P,S^a Z).
+CORRECTION: This is the ordinary PFA response D_P(a)=PFunctional(I,P,S^a Z).
+At s=2a the principal Mangoldt vector instead has coordinates
+  (-1)^m D.moment(m,2a+2k+3)=(-zeta'/zeta)^(m)(2k+2a+3).
+Its pairing is M_P(2a). Section 67 derives an exact finite matrix
+conversion between the two response vectors.
 
 52.2 TAIL TOTALITY
 
@@ -3978,28 +3977,27 @@ For each finite P:
     -> [g=0]
 by tail totality.
 
-If g=0, then every complex moment test vanishes:
-  sum_(k,m)g_(k,m)zeta^(m)(s+2k+3)=0
-for every Re(s)>1.
+Conversely g=0 makes every response vanish in either channel.
+For the canonical principal data, full PNT-DAI gives M_P(2a)=0
+by substitution. Section 67 proves that finitely many of these
+weighted equations force g=0, hence D_P(a)=0 for all a.
+This proves the equivalence through the common gradient receiver.
 
-Conversely, the full PNT-DAI condition implies the discrete tests by s=2a.
-
-Hence:
+For all numerical relations P(Z)=0, the following are equivalent:
   PNT_DAI(D)
-  iff for every numerical relation P(Z)=0,
-       D_P(a)=0 for every integer a≥1
-  iff for every numerical relation P(Z)=0,
-       gradient(P)(Z)=0.
+  every ordinary D_P(a) is zero for a≥1
+  every evaluated relation gradient is zero.
 
-This is an exact equivalence for the canonical moment data. It does not weaken the conjectural strength: the discrete annihilation condition is itself equivalent to OZDI after the existing minimal-relation argument.
+Minimal-degree descent then gives OZDI. The equivalent premises
+carry the full relation-sensitive obligation.
 
 52.4 GENERATING FUNCTION
 
   H_P(z)=sum_(a≥0)D_P(a)z^a
         =sum_(n≥1)b_P(n-1)/(1-z/n²), |z|<1.
 
-The positive-tail discrete admission says:
-  H_P(z)=D_P(0), not necessarily H_P≡0.
+Comparing coefficients alone yields H_P(z)=D_P(0) under positive-tail
+admission. Applying tail totality then gives g=0 and H_P identically zero.
 
 For homogeneous positive-degree P with P(Z)=0, Euler's identity gives D_P(0)=0, hence H_P≡0. For nonhomogeneous P, do not infer D_P(0)=0 from P(Z)=0; cancellation between homogeneous components and the constant term remains.
 
@@ -4204,8 +4202,8 @@ Thus P_ADMISSION has a precise algebraic-geometric tangent receiver: admissible 
 For a≥1:
   v_a(k,m)=zeta^(m)(2k+2a+3).
 
-The discrete PNT-DAI response is:
-  D_P(a)=delta_(v_a)(P).
+The ordinary PFA response is D_P(a)=delta_(v_a)(P).
+Section 67 transfers vanishing between the two finite response blocks.
 
 Therefore:
   CX_PNT_DAI
@@ -4308,7 +4306,7 @@ It separates three families:
   archJet(w,r)     -- derivatives of the explicit archimedean factor;
   ordinaryJet(w,m) -- ordinary zeta derivatives.
 
-Its exact Leibniz contract is:
+Its Leibniz contract on Re(w)>1 is:
   ordinaryJet(w,m)
     = sum_(r=0)^m binom(m,r)
         archJet(w,m-r)*xiJet(w,r),
@@ -4329,8 +4327,8 @@ The final receiver composes with the finite support-specific detector:
     -> ordinary PFA shift responses vanish
     -> evaluated gradient vanishes.
 
-Important evidence boundary:
-  PrincipalCompletedZetaJetProvider is an interface, not yet an
+Historical evidence at the adapter-only revision (updated in Section 67):
+  PrincipalCompletedZetaJetProvider was an interface, not yet an
   instantiated CharacterWitness theorem. The actual principal AHVR
   source gives the completed-xi logarithmic derivative / zero-resolvent,
   while this adapter additionally requires the full xi derivative jets
@@ -4387,11 +4385,11 @@ For a finite P relation, the P-functional is the finite covector:
   PFunctional(P,h)=sum_i g_i h_i,
   g_i=(partial_i P)(Z).
 
-Each selected PNT-DAI response is:
-  D_P(a)=sum_i g_i zeta^(m_i)(2k_i+2a+3).
+Each selected PNT-DAI response is
+  M_P(2a)=sum_i g_i (-zeta'/zeta)^(m_i)(2k_i+2a+3).
 
-If the AHVRPNT germ readout is expressed as:
-  D_P(a)=c_(P,a)+sum_j lambda_(P,a,j) a_j,
+If the AHVRPNT germ readout is expressed as
+  M_P(2a)=c_(P,a)+sum_j lambda_(P,a,j) a_j,
 then a finite truncation can be transported to RR coordinates.
 
 For T_N=(T_(n,j))_(0≤n,j≤N), if T is lower triangular and T_(n,n)≠0 for all n≤N:
@@ -4453,7 +4451,7 @@ A positive measure bounds its moments; it does not force a P-dependent linear pa
   P_ADMISSION relation and gradient g
        |
        v
-  PNT-DAI selected shift readout D_P(a)
+  PNT-DAI selected shift readout M_P(2a)
        |
        v
   AHVRPNT germ Taylor functional lambda·a + correction
@@ -4475,7 +4473,7 @@ A positive measure bounds its moments; it does not force a P-dependent linear pa
   actual logarithmic-derivative / KGRH analytic receiver.
 
 The independent relation-sensitive arrow remains:
-  P(Z)=0 -> D_P(a)=0.
+  P(Z)=0 -> M_P(2a)=0.
 The RR chain is a provider/regularity bridge, not the relation-annihilation theorem itself.
 
 55.7 EVIDENCE BOUNDARY
@@ -5738,5 +5736,145 @@ requirements. No worker result is inferred. No Lean compilation or
 source integration is claimed for Sections 63-66. These sections do
 not close any of the three active obligations or change the parent
 register.
+
+Remaining WX endpoints: 3
+
+
+================================================================================
+67. PRINCIPAL CIRCLE MEASURE, XI JETS AND TWO FINITE RESPONSE MATRICES
+================================================================================
+
+Full derivation and source index
+  DAI/AHVR_PRINCIPAL_CIRCLE_AND_FINITE_SHIFT_TRANSFER.md
+
+CORRECTION: The principal CharacterWitness supplies the interval
+probability law (H) of 62.7. No second HVR normalization assumption
+is needed once that witness is given. The circle attached to xi'/xi
+and the symmetric arithmetic RR circle of 62 are different. The
+finite coefficient conversion is given in 67.3 below.
+
+67.1 TWO FINITE RESPONSE MATRICES
+
+Use the completed support J of 58, d=|J| and the two invertible
+matrices V_1 and V_Lambda evaluated at the same d distinct positive
+integer shifts, for example 1,...,d. For g extended by zero to J,
+  D=V_1 g,   M=V_Lambda g,
+  D=V_1 V_Lambda^(-1) M,   M=V_Lambda V_1^(-1) D.
+Here D_j=U_(a_j)(P) and M_j=V_(a_j)(P) in the notation of 63.
+These are whole-block identities. The accompanying proof extends
+the sign-change argument of 60.1 to arbitrary distinct shifts by
+choosing an exponential polynomial in h+1 rows through h sign
+changes. The zero bound of 58.2 forces exactly those simple zeros.
+Neither direction identifies individual ordinary and weighted jets.
+
+67.2 PRINCIPAL SPECTRAL REPRESENTATION
+
+Input W is a principal CharacterWitness. Reference summability gives
+  x_i=(1+gamma_i^2)^(-1),   sum_i x_i<infinity.
+At height zero the source Poisson identity and xi reflection give
+  q(s)=xi'(s)/xi(s)=sum_i u/(u^2+gamma_i^2), u=s-1/2, real s>1.
+For w=(u-1)/(u+1), c_i=1-2x_i, split mass x_i equally at the two
+unit phases with real part c_i, obtaining nu. Count each occurrence once.
+The two half masses contribute exactly
+  x_i(1-w^2)/(1-2c_i w+w^2)=u/(u^2+gamma_i^2)
+to the integral of (1+wz)/(1-wz). Hence, writing r_n=int z^n dnu,
+  F(w)=r_0+2 sum_(n>=1)r_n w^n,  |r_n|<=r_0.
+The series converges locally uniformly on the disk. The identity theorem
+extends xi'=xi F(w(s)) to Re(s)>1/2 under W. For A_j=sum_i x_i^(j+1),
+  r_n=sum_(j<=n)[X^j]T_n(1-2X) A_j,
+where T_n is the Chebyshev polynomial. The diagonal is 1 at n=0 and
+(-1)^n 2^(2n-1) otherwise. Expanding sin^(2j)(theta/2) gives
+  A_j=4^(-j)(binom(2j,j)r_0+
+      2 sum_(n=1)^j(-1)^n binom(2j,j-n)r_n).
+Every inverse row has absolute sum one. These moments are defined
+from W. Their identification with separately named KGRH coefficients
+is not assumed.
+
+67.3 PRINCIPAL WITNESS TO (H) AND TO THE SYMMETRIC RR GERM
+
+Let m_t count the occurrences of gamma_i^2=t. The function
+  Q(u)=sum_t m_t u/(u^2+t)
+is meromorphic on C. For |u|<=R with R>=1 the tail t>2R^2 has
+summable majorant 2R m_t/t. Reference summability gives only finitely
+many other terms. Equality on u>1/2 continues meromorphically to
+  Q(u)=xi'(1/2+u)/xi(1/2+u).
+There is no central occurrence, since eta(1/2)>0 by paired terms of
+the alternating series and zeta(1/2)=eta(1/2)/(1-sqrt(2)) is nonzero.
+For t>0 the residue at i sqrt(t) is m_t/2. It equals the positive
+integer multiplicity n_t of that xi zero. This supplies the factor of
+two even when no pairing of the witness labels was specified.
+
+Set
+  kappa=sum_(t>0) n_t/t=xi''(1/2)/(2 xi(1/2)),
+  sigma=sum_(t>0) n_t/(kappa t) delta_(1/(kappa t)).
+The sum converges by the tail estimate and kappa>0 since xi is
+nonconstant. The derivative formula follows by evaluating Q' at zero.
+Since kappa t>=n_t>=1 this is a probability on [0,1]. Substitution gives
+  Q(u)=integral 2 kappa u/(1+kappa y u^2) d sigma(y),
+precisely (H) of 62.7. All xi zeros lie on the critical line under
+this input. The principal witness is a substantive hypothesis.
+
+For the corrected Cayley coefficients e_l in 62.1 let
+  C_j=[w^j] C(3/2+2w/(1-w))
+where C is the Gamma and pole correction of 51.2. Then
+  e_l=2r_(l+1)-C_(l+1).
+Thus the actual symmetric RR row n at width b is
+  R_n(b)=sum_(l=0)^(2n) V_b[n,l] (2r_(l+1)-C_(l+1)),
+using the rectangular V_b of 62.2, distinct from the evaluation
+matrices in 67.1. The final multiplier of r_(2n+1) is
+  2^(-2n-1)(16b^2/pi^2)^n.
+The mass r_0 cancels. In particular R_0=(2r_1-C_1)/4. This is a
+germ calculation and leaves the wide principal pole of 62.4 intact.
+
+For the example of 66, the same completion acquires the nonzero
+logarithmic derivative increment epsilon log(p) p^(-s) A'(p^(-s)).
+An exact reference-summable trace for both functions would have
+identical squared multiplicities by the common divisor, hence identical
+Q. The increment rules this out. The exact trace detects a perturbation
+that can preserve prescribed finite RR data. This does not imply
+relation-sensitive cancellation.
+
+67.4 TWO READOUTS AND THEIR BOUNDARIES
+
+For s_i=2k_i+2a+3 the signed moment pairing M_P(2a) equals
+  sum_i g_i C^(m_i)(s_i) - r_0 sum_(m_i=0)g_i + sum_(n>=1)eta_n r_n,
+  eta_n=-2 sum_i g_i [d^(m_i)/ds^(m_i) w(s)^n]_(s=s_i).
+Here C is the explicit correction of 51.2. Choose max|w(s_i)|<R<rho<1.
+On disks of radii delta_i about the nodes with |w|<=R, Cauchy gives
+  |eta_n|<=B R^n, B=2 sum_i |g_i| m_i! delta_i^(-m_i).
+Convolve nu with the Poisson probability at rho. Its scaled moments
+are rho^n r_n, so integrating sum_(n>=1) eta_n rho^(-n) z^n against
+this measure gives the series above, with uniform convergence.
+
+For ordinary zeta jets, X_0=xi(s)=(pi/6) exp(int_2^s F(w(v))dv),
+  X_(n+1)=sum_(j=0)^n binom(n,j) X_j q^(n-j)(s).
+This is Leibniz on xi'=xi q. Combine X_j with the derivatives of
+2/(s(s-1)Gamma_R(s)) to recover zeta^(m)(s) on Re(s)>1.
+The seed is necessary for this direct ordinary reconstruction.
+
+67.5 SOURCE AND STATUS
+
+Under Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/
+  AHVRCompletedZetaShiftAdapter.lean restricts Leibniz to Re(w)>1
+  and transports the scalar identity through the gradient multiplier.
+  AHVRPrincipalXiJets.lean defines the concrete provider and Bell table.
+  AHVRPrincipalWitnessJets.lean uses poissonIdentity_of_characterWitness
+  and eulerGerm_iteratedDeriv_eq_primePowerMoment to reach both channels.
+The table takes xi(s) as its order-zero seed. The witness module consumes
+a finite detector and the separate annihilation hypothesis. The circle
+measure, the normalized integral, finite separation and matrix conversion
+above are on paper only. The optional module depends on the AHVRPrimeMoments
+import chain including the separate AHVRBuild and AHVRAssembly sources.
+Native import resolution and proof checking remain unverified.
+
+BX on paper under a principal witness for (H), the circle formula
+and the coefficient conversion. The independent receiver of 65 remains
+the more flexible target. For every nonzero rational relation P, seek
+one h>=1 depending on P with U_h(P)=0 or V_h(P)=0. The formulas give
+both readouts but do not prove this disjunction. An entire finite zero
+block is a stronger per-relation sufficient test.
+
+P_ADMISSION remains a strategic anchor. No automatic S01-S08 dependency.
+No new native submission, kernel verification or promotion of WX-01/02/03.
 
 Remaining WX endpoints: 3

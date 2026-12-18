@@ -152,9 +152,16 @@ Derived on paper:
 - exact matrix identity and finite gradient recovery.
 
 Open:
-- Lean adapter and native verification;
+- native import resolution and verification of the PreLean adapters;
 - actual tangent realization of selected shift vectors;
 - relation persistence or independent analytical response annihilation;
 - upstream derivation of CX_PNT_DAI from the selected classical RH/PNT/AHVR assumptions.
 
 No compilation, worker submission, or evidence promotion is claimed.
+
+
+## 9. Explicit shifts and source attachment
+
+[Principal circle measure and finite shift transfer](AHVR_PRINCIPAL_CIRCLE_AND_FINITE_SHIFT_TRANSFER.md) proves that any d* distinct positive shifts suffice for both the ordinary and weighted matrices, with d*=Σ_k(1+max{m:(k,m)∈I}). Fill gaps in derivative orders by zero coefficients. This gives a concrete first block 1,…,d* and a matrix formula converting its two response vectors. The bound can exceed |I|.
+
+[AHVRPrincipalXiJets.lean](../Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/AHVRPrincipalXiJets.lean) and [AHVRPrincipalWitnessJets.lean](../Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/AHVRPrincipalWitnessJets.lean) are the current source candidates for §7. The witness adapter consumes the detector and vanishing hypotheses. The determinant argument is still on paper.

@@ -63,7 +63,7 @@ theorem gradient_zero_of_finite_pfa_shift_block
   intro a ha
   exact hBlock a ha
 
-/-- The finite shift detector only addresses the ordinary PFA channel.
+/- The finite shift detector only addresses the ordinary PFA channel.
 No equality with the von-Mangoldt-weighted pGradientMomentCombination
 is asserted here. -/
 #check pfaShiftJet

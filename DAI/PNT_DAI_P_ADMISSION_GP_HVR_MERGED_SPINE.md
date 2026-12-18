@@ -274,10 +274,9 @@ No source compilation, worker submission, or evidence promotion is claimed by th
 
 ## Discrete shift receiver refinement
 
-The full half-plane PNT-DAI moment condition can be replaced at the receiver by the countable positive-even-shift family. For finite support I define S^aZ(k,m)=ζ^(m)(2k+2a+3) and D_P(a)=∇P(Z)·S^aZ. Taking s=2a gives PNT-DAI ⇒ D_P(a)=0 for every a≥1. Conversely, the arithmetic shift tail {S^aZ:a≥1} spans the entire finite coordinate space (the tail-totality proof is in secondgen/P_NATIVE_IDENTIFIED_B-TIER.txt §46 and the proof extension is in [PNT_DAI_DISCRETE_SHIFT_ADMISSION.md](PNT_DAI_DISCRETE_SHIFT_ADMISSION.md)). Therefore D_P(a)=0 for all a≥1 forces ∇P(Z)=0, which forces the full complex moment transform to vanish. Thus continuous PNT-DAI is equivalent to discrete positive-shift annihilation for the canonical moment data.
+CORRECTION: At s=2a the signed principal moment is a derivative of −ζ′/ζ. Write M_P(2a) for its gradient pairing and D_P(a) for the ordinary ζ-derivative pairing. Vanishing of one entire finite block implies vanishing of the other through a proved change of coordinates. Pointwise equality of the entries would be false.
 
-This narrows the AHVR receiver interface to the countable family of real shifts s=2a. The principal CharacterWitness already gives real-axis zero-resolvent jets at those arguments, so no first-stage uniformity over all complex s is required. However, the discrete annihilation premise is still equivalent in strength to OZDI: P(Z)=0 alone does not imply D_P(a)=0. The remaining analytical problem is precisely the relation-sensitive shift admission, not merely the AHVR representation or its tail estimates.
-
+For each k in the support fill all orders through M_k=max{m:(k,m)∈I} with zero coefficients in the gaps. Use d*=Σ_k(M_k+1) positive shifts, for example 1,…,d*. The ordinary and Mangoldt response matrices on that padded support are both invertible by the sign-change proof in [Principal circle measure and finite shift transfer](AHVR_PRINCIPAL_CIRCLE_AND_FINITE_SHIFT_TRANSFER.md), §1. Thus D=V₁V_Λ⁻¹M. Either zero block forces the evaluated gradient to vanish. The open implication is P(Z)=0 ⇒ M_P(2a)=0 for the selected shifts.
 
 ### Finite shift-block receiver
 
@@ -350,4 +349,12 @@ The existing AHVRPNT-to-RR structure supplies only a free lower-triangular matri
 
 A second obstruction is the Cayley radius: the AHVRPNT germ moment expansion is initially valid only for |w|<1/3, while the PNT-DAI shifts map to w(s) approaching 1. The full-disk analytic extension is itself downstream of the RR/HVR growth route, so the Taylor coefficient readout cannot be used at those shifts before that extension is proved. In addition, the KGRH RR slice requires modulus L≥2, whereas PNT-DAI uses the principal modulus-one zeta data.
 
-The corrected next step is to locate or construct the actual RR triangular coefficient formula, derive its diagonal, and establish the principal slice. Only then derive the P-dependent dual pairing. Full audit: [AHVRPNT_RR_P_ADMISSION_INTERFACE_AUDIT.md](AHVRPNT_RR_P_ADMISSION_INTERFACE_AUDIT.md).
+Section 62 of the [register](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt) now derives the symmetric RR coefficient formula. Its triangular coordinates are odd moments. On corrected Cayley data row n uses entries through order 2n. Connecting this calculation to the free fields of the progression package still requires a source theorem. Full audit: [AHVRPNT_RR_P_ADMISSION_INTERFACE_AUDIT.md](AHVRPNT_RR_P_ADMISSION_INTERFACE_AUDIT.md).
+
+## Principal character and the two finite readouts
+
+[Principal circle measure and finite shift transfer](AHVR_PRINCIPAL_CIRCLE_AND_FINITE_SHIFT_TRANSFER.md) constructs a separate circle measure from the principal CharacterWitness. Its Chebyshev transform has explicit nonzero diagonal and inverse rows of absolute sum one. For every fixed finite block the circle pairing for M_P has a geometric tail estimate. The ordinary ζ entries can also be recovered from ξ and its logarithmic derivative via the Bell recurrence. Neither construction uses an inverse for the unspecified KGRH matrix.
+
+The new opt-in source candidates are [AHVRPrincipalXiJets.lean](../Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/AHVRPrincipalXiJets.lean) and [AHVRPrincipalWitnessJets.lean](../Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/AHVRPrincipalWitnessJets.lean). The latter consumes a principal witness and the separate vanishing and detector hypotheses. Native verification remains open.
+
+The principal witness also gives the probability law (H) of register §62.7 by grouping equal squared ordinates and reading the residues of ξ′/ξ. The circle-to-RR formula uses through moment 2n+1 for symmetric row n and retains the archimedean correction. See §§2.1 and 3.1 of the principal calculation. The flexible target of register §65 still asks for one vanishing ordinary or weighted response at some positive shift for each nonzero rational relation, with both choices allowed to depend on the relation.

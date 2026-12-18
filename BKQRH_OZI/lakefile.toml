@@ -405,7 +405,7 @@ globs = ["AHVRPrimeMoments"]
 [[lean_lib]]
 name = "PNTDAIOZDIFutureEndpoints"
 srcDir = "../Irrationality-operator"
-roots = ["FDSN_OZDI_TRANSFER.PreLean.DAI.JointConverseCore", "FDSN_OZDI_TRANSFER.PreLean.DAI.JointProjections", "FDSN_OZDI_TRANSFER.PreLean.DAI.JointConsequences", "FDSN_OZDI_TRANSFER.PreLean.DAI.AHVREulerGermIntertwiner", "FDSN_OZDI_TRANSFER.PreLean.DAI.AHVRFiniteShiftBlockReceiver", "FDSN_OZDI_TRANSFER.PreLean.DAI.AHVRCompletedZetaShiftAdapter"]
+roots = ["FDSN_OZDI_TRANSFER.PreLean.DAI.JointConverseCore", "FDSN_OZDI_TRANSFER.PreLean.DAI.JointProjections", "FDSN_OZDI_TRANSFER.PreLean.DAI.JointConsequences", "FDSN_OZDI_TRANSFER.PreLean.DAI.AHVREulerGermIntertwiner", "FDSN_OZDI_TRANSFER.PreLean.DAI.AHVRFiniteShiftBlockReceiver", "FDSN_OZDI_TRANSFER.PreLean.DAI.AHVRCompletedZetaShiftAdapter", "FDSN_OZDI_TRANSFER.PreLean.DAI.AHVRPrincipalXiJets", "FDSN_OZDI_TRANSFER.PreLean.DAI.AHVRPrincipalWitnessJets"]
 globs = [
   "FDSN_OZDI_TRANSFER.PreLean.DAI.JointConverseCore",
   "FDSN_OZDI_TRANSFER.PreLean.DAI.JointProjections",
@@ -414,4 +414,6 @@ globs = [
   "FDSN_OZDI_TRANSFER.PreLean.DAI.AHVREulerGermIntertwiner",
   "FDSN_OZDI_TRANSFER.PreLean.DAI.AHVRFiniteShiftBlockReceiver",
   "FDSN_OZDI_TRANSFER.PreLean.DAI.AHVRCompletedZetaShiftAdapter",
+  "FDSN_OZDI_TRANSFER.PreLean.DAI.AHVRPrincipalXiJets",
+  "FDSN_OZDI_TRANSFER.PreLean.DAI.AHVRPrincipalWitnessJets",
 ]

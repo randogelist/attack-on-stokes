@@ -40,22 +40,22 @@ This equivalence is the standard universal property of Kähler differentials:
 
 Thus a P_ADMISSION tangent is mathematically meaningful as an algebraic tangent precisely when it annihilates every relation gradient.
 
-## 3. PNT-DAI is shift-vector inclusion in the Zariski tangent space
+## 3. Ordinary shifts and the Zariski tangent space
 
 For a≥1 define
   v_a(k,m)=ζ^(m)(2k+2a+3).
 
-The PNT-DAI discrete response is
+The ordinary PFA response is
   D_P(a)=δ_(v_a)(P)
         =Σ_(k,m) (∂_(k,m)P)(Z) ζ^(m)(2k+2a+3).
 
 Therefore:
-  PNT_DAI discrete condition
+  ordinary positive-shift annihilation
     iff v_a∈T_Z(I_Z) for every a≥1.
 
 In words: every positive arithmetic shift vector is required to be a tangent direction to the full algebraic relation scheme at Z.
 
-This is the exact geometric meaning of the PNT-DAI admission condition. It is not a consequence of P(Z)=0 alone.
+CORRECTION: The actual signed Mangoldt vector at s=2a contains derivatives of −ζ′/ζ. The two block vanishing conditions are equivalent by [Principal circle measure and finite shift transfer](AHVR_PRINCIPAL_CIRCLE_AND_FINITE_SHIFT_TRANSFER.md), §1. The equality P(Z)=0 alone supplies neither condition.
 
 ## 4. Tail totality forces the full tangent space
 
@@ -85,7 +85,7 @@ Therefore:
   I_Z={0}.
 
 Equivalently, the entire coordinate family
-  {ζ^(m)(2k+3): k≥1,m≥0}
+  {ζ^(m)(2k+3): k≥0,m≥0}
 is algebraically independent over ℚ.
 
 Conversely, if I_Z=0, then T_Z(I_Z)=ℂ^Index and every shift vector belongs to it. Thus the equivalence is exact.
@@ -98,7 +98,7 @@ Combining Sections 3–5:
     ↔ [I_Z=0]
     ↔ [OZDI].
 
-The first condition is precisely discrete PNT-DAI for canonical moment data. Therefore the source-level equivalence CX_PNT_DAI ↔ OZDI has a transparent algebraic-geometric explanation: the shift vectors form a finite-support-total family of proposed tangent directions, and their annihilation forces the arithmetic relation scheme to have zero ideal.
+The first condition is equivalent to discrete PNT-DAI for canonical moment data by finite separation in both channels. Therefore the source-level equivalence CX_PNT_DAI ↔ OZDI has a transparent algebraic-geometric explanation: the shift vectors form a finite-support-total family of proposed tangent directions, and their annihilation forces the arithmetic relation scheme to have zero ideal.
 
 This does not prove either side. It identifies the exact geometry of the conditional assumption.
 
@@ -123,7 +123,7 @@ This criterion can be formalized without importing AHVR or GP:
 1. Define arithShiftDirection a : Index → ℂ.
 2. Prove pFunctional_eq_shiftDirectionalDerivative.
 3. Define ArithmeticZariskiTangent v := ∀ P, Relation P → PFunctional ... v = 0.
-4. Prove discretePNTDAI_iff_shiftDirections_tangent.
+4. Prove ordinaryShiftAnnihilation_iff_shiftDirections_tangent.
 5. Import the finite-support shift-tail totality theorem.
 6. Prove all shift directions tangent implies every finite relation has zero evaluated gradient.
 7. Use minimal total degree to prove relationIdeal = ⊥.
@@ -135,7 +135,7 @@ This should be a small standalone algebraic bridge in the PNT-DAI package. The A
 
 Derived on paper:
 - exact Zariski tangent / derivation interpretation;
-- discrete PNT-DAI as shift-vector tangent membership;
+- ordinary shift annihilation as shift-vector tangent membership;
 - shift-tail totality implies every relation gradient vanishes;
 - minimal-degree descent implies OZDI;
 - converse from OZDI.

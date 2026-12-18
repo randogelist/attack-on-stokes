@@ -70,7 +70,7 @@ If:
 then the evaluated gradient g=(g_i) annihilates the total family {S^a Z:a≥1}. Tail totality gives:
   g_i=0 for every i∈I.
 
-Conversely, if g=0, then D_P(a)=0 for every a≥0, and the full complex moment transform also vanishes:
+Conversely, if g=0, then D_P(a)=0 for every a≥0, and the complex ordinary shift transform also vanishes:
   Σ_i g_i ζ^(m_i)(s+2k_i+3)=0
 for every s in its domain.
 
@@ -104,7 +104,7 @@ where
 The discrete condition D_P(a)=0 for every a≥1 is equivalent to:
   H_P(z)=D_P(0) on |z|<1.
 
-It is **not** equivalent to H_P≡0 unless D_P(0)=0 as well. This distinction must be preserved for nonhomogeneous P.
+Coefficient comparison alone leaves D_P(0) undetermined. The totality argument below supplies its vanishing even for a nonhomogeneous polynomial.
 
 Nevertheless, tail shift totality proves that a constant shift generating function already forces g=0: all coefficients with a≥1 vanish, and the shift tail separates the finite gradient.
 
@@ -122,7 +122,7 @@ The discrete shift values have the completed-zeta/AHVR representation:
 where
   g(s)=2π^(s/2)/(s(s-1)Γ(s/2)).
 
-Equivalently, D_P(a) is a finite linear combination of principal AHVR zero-resolvent jets plus explicit gamma/pole corrections.
+The ordinary D_P(a) uses ξ(s), the Bell recurrence on the logarithmic jets, and the inverse completion factor. The signed Mangoldt response M_P(2a) is linear in the logarithmic jets and the explicit corrections.
 
 This suggests a sharper target than uniform annihilation over all complex s:
   PNT_DAI_AHVR_DISCRETE_SHIFT_TRANSFER:
@@ -202,7 +202,7 @@ The AHVR provider target can therefore be stated supportwise:
 
 The determinant/nonvanishing is unconditional on paper by shift-tail totality. The relation-sensitive vanishing at those selected shifts remains open and equivalent to the full admission after the detector is applied.
 
-No claim is made that the first d consecutive shifts always give an invertible matrix. Only existence of a support-dependent d-element subset is established.
+For general I the argument above supplies an unspecified subset of size |I|. A stronger explicit construction is now available in [Principal circle measure and finite shift transfer](AHVR_PRINCIPAL_CIRCLE_AND_FINITE_SHIFT_TRANSFER.md), §1. After filling lower derivative orders by zero coefficients, the first Σ_k(1+M_k) positive shifts work for both channels. When all lower orders already occur, this number is |I|.
 
 
 ================================================================================

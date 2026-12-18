@@ -8,9 +8,8 @@ derivative. Ordinary zeta derivatives are obtained only after applying
 the explicit archimedean completion factor. This module keeps those two
 pieces separate and exposes the exact finite Leibniz adapter contract.
 
-The provider record below is an interface, not an asserted instance:
-the actual CharacterWitness-to-ordinary-zeta jet identification remains
-a source-integration and analytic derivation obligation.
+The provider record is a receiver interface on Re w > 1. The concrete
+instantiation and the principal Poisson input are in AHVRPrincipalXiJets.
 -/
 
 noncomputable section
@@ -26,7 +25,7 @@ structure PrincipalCompletedZetaJetProvider where
   xiJet : ℂ → ℕ → ℂ
   archJet : ℂ → ℕ → ℂ
   ordinaryJet : ℂ → ℕ → ℂ
-  leibniz : ∀ (w : ℂ) (m : ℕ),
+  leibniz : ∀ (w : ℂ) (m : ℕ), 1 < w.re →
     ordinaryJet w m =
       ∑ r ∈ Finset.range (m + 1),
         (Nat.choose m r : ℂ) * archJet w (m-r) * xiJet w r
@@ -42,6 +41,17 @@ def completedZetaShiftJet
       J.archJet (2 * (i.1 : ℂ) + 2 * (a : ℂ) + 3) (i.2-r) *
       J.xiJet (2 * (i.1 : ℂ) + 2 * (a : ℂ) + 3) r
 
+theorem pfaShiftJet_eq_completedZetaShiftJet
+    (J : PrincipalCompletedZetaJetProvider) (i : Index) (a : ℕ) :
+    pfaShiftJet i a = completedZetaShiftJet J i a := by
+  unfold pfaShiftJet completedZetaShiftJet
+  rw [← J.ordinary_eq_riemannZeta]
+  apply J.leibniz
+  have hi : 0 ≤ (i.1 : ℝ) := Nat.cast_nonneg _
+  have ha : 0 ≤ (a : ℝ) := Nat.cast_nonneg _
+  norm_num [Complex.add_re, Complex.mul_re]
+  <;> linarith
+
 /-- The P-gradient's ordinary PFA shift response decomposes into the
 finite completed-xi jet contribution supplied by the provider. -/
 theorem pfaShiftResponse_eq_completedZetaJet
@@ -49,11 +59,11 @@ theorem pfaShiftResponse_eq_completedZetaJet
     pfaShiftResponse P a =
       ∑ i ∈ P.vars, gradient P i *
         completedZetaShiftJet J i a := by
-  unfold pfaShiftResponse completedZetaShiftJet pfaShiftJet
+  unfold pfaShiftResponse
   apply Finset.sum_congr rfl
-  intro i hi
-  rw [← J.ordinary_eq_riemannZeta]
-  exact J.leibniz _ _
+  intro i _
+  exact congrArg (fun z : ℂ => gradient P i * z)
+    (pfaShiftJet_eq_completedZetaShiftJet J i a)
 
 /-- The support-restricted PFA shift response is the same completed-xi
 finite jet pairing, on an explicitly selected support block. -/
@@ -68,11 +78,10 @@ theorem pfaShiftBlockResponse_eq_completedZetaShiftBlockResponse
     pfaShiftBlockResponse I P a =
       completedZetaShiftBlockResponse J I P a := by
   unfold pfaShiftBlockResponse completedZetaShiftBlockResponse
-    completedZetaShiftJet pfaShiftJet
   apply Finset.sum_congr rfl
-  intro i hi
-  rw [← J.ordinary_eq_riemannZeta]
-  exact J.leibniz _ _
+  intro i _
+  exact congrArg (fun z : ℂ => gradient P i * z)
+    (pfaShiftJet_eq_completedZetaShiftJet J i a)
 
 /-- The support-specific finite detector now consumes the actual
 completed-zeta shift block once its provider identity is instantiated. -/
@@ -85,7 +94,7 @@ theorem gradient_zero_of_completed_zeta_shift_block
     ∀ i ∈ I, gradient P i = 0 := by
   apply gradient_zero_of_finite_pfa_shift_block P I D
   intro a ha
-  rw [pfaShiftBlockResponse_eq_completedZetaShiftBlockResponse]
+  rw [pfaShiftBlockResponse_eq_completedZetaShiftBlockResponse J I P a]
   exact hBlock a ha
 
 #check PrincipalCompletedZetaJetProvider

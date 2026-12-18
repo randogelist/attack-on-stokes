@@ -40,7 +40,6 @@ The P-functional is
 
 For canonical principal Mangoldt moments:
   v_s(k,m)=(-1)^m D.moment(m,s+2k+3)
-          =ζ^(m)(s+2k+3)
           =(-ζ'/ζ)^(m)(s+2k+3).
 
 The PNT-DAI response is:
@@ -49,12 +48,12 @@ The PNT-DAI response is:
 The finite shift detector uses s=2a and the values
   D_P(a)=Σ_i g_i ζ^(m_i)(2k_i+2a+3).
 
-These are finite linear readouts of the relevant AHVRPNT logarithmic-derivative response.
+CORRECTION: M_P(2a) is linear in the completed logarithmic jets and their explicit corrections. The ordinary D_P(a) uses the ξ normalization and the Bell recurrence. On a padded finite support their full response vectors satisfy D=V₁V_Λ⁻¹M by [Principal circle measure and finite shift transfer](AHVR_PRINCIPAL_CIRCLE_AND_FINITE_SHIFT_TRANSFER.md), §1. This change of coordinates requires the entire block.
 
 ## 3. Required coefficient-level bridge
 
 Suppose, for one fixed AHVRPNT parameter slice, the PNT-DAI test response can be written as a convergent linear functional of the AHVRPNT germ coefficients:
-  D_P(a)=c_(P,a)+Σ_(j≥0) λ_(P,a,j) a_j.
+  M_P(2a)=c_(P,a)+Σ_(j≥0) λ_(P,a,j) a_j.
 
 Here c_(P,a) includes the explicit prime-power, gamma, pole and Cayley-centering corrections from AHVRPNTAttachment.lean. The weights λ are obtained by differentiating/evaluating the germ at the relevant Cayley points; for a Taylor jet at w₀ they contain factors of the form
   (j+1)_r w₀^(j+1-r).
@@ -86,7 +85,7 @@ Lower triangularity alone is insufficient: the current AHVRPNTKGRHRRIntertwiner 
 ## 4. How Herglotz enters the P-functional
 
 If the inverse-dual transform is established, then:
-  D_P(a)=c_(P,a)+lim_(N→∞)Σ_(n≤N)eta_(P,a,N,n)r_n.
+  M_P(2a)=c_(P,a)+lim_(N→∞)Σ_(n≤N)eta_(P,a,N,n)r_n.
 
 At scale rho, the RR Herglotz measure gives:
   rho^n r_n=∫_T z^n d nu_rho(z).
@@ -129,7 +128,7 @@ No L≥2-to-L=1 specialization is assumed.
 
 ## 7. Critical logical boundary: Herglotz does not close relation admission
 
-The RR Herglotz representation yields subexponential growth of the normalized RR coefficients. Combined with the triangular coefficient map and Cauchy-Hadamard, it can establish full-disk analyticity of the AHVRPNT germ and hence the corresponding actual logarithmic-derivative slice.
+The RR Herglotz representation yields subexponential growth of the normalized RR coefficients. To transfer that growth back to the original progression germ requires quantitative inverse control or an independent analytic identity. Triangularity alone gives neither.
 
 This is a strong analytic extension/regularity result. It does not imply:
   P(Z)=0 -> PFunctional(P,v_s)=0.
@@ -181,3 +180,8 @@ Open:
 - relation-sensitive annihilation.
 
 No Lean compilation, worker submission, or evidence promotion is claimed.
+
+
+## 10. Separate principal construction
+
+[Principal circle measure and finite shift transfer](AHVR_PRINCIPAL_CIRCLE_AND_FINITE_SHIFT_TRANSFER.md), §§2–5, derives a conductor-one circle measure, a Chebyshev change of basis and its inverse, the scaled measures, and a convergent weighted pairing. Those results concern the principal witness directly. The progression package obligations in §9 still apply to its own coefficients.
