@@ -29,7 +29,7 @@ structure PAdmissionNode where
   gramPositiveDefinite :
     ∀ c : Index → ℝ,
       (∃ i ∈ coordinates, c i ≠ 0) →
-        0 < Secondgen.GP.gramMatrixQuadratic gramCutoff coordinates c
+        0 < Secondgen.GP.gramQuadratic gramCutoff coordinates c
   rieszCoefficients : Index → ℂ
   gramRepresentation :
     (∑ i ∈ coordinates, gradient polynomial i * tangent i) =
