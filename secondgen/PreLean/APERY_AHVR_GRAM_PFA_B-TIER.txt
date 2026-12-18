@@ -1455,3 +1455,36 @@ No status was polled. No native build or Lean theorem verification is
 claimed. C4 PAdmissionNode remains gated on successful C1 and C3 results.
 
 Remaining WX endpoints: 6
+
+
+CI REPAIR — ADD PACKAGE-LEVEL INTEGRATION SMOKE TARGET
+-----------------------------------------------------
+
+The existing R5 requests are valid immutable source-bound requests. Their
+commit 590ab7309dcccaa18ea5519b8c5cd974d321ff45 remains a legitimate
+historical source snapshot; the fact that main has since advanced does not
+invalidate those exact-commit requests.
+
+Static reinspection found no additional mismatch in:
+  - Lean 4.33.0 pins across secondgen and both local dependencies;
+  - secondgen direct Lake requirements and manifest path entries;
+  - package directory and source-relative target names;
+  - C1-C3 module paths and library globs;
+  - the consumer's exact five-field request schema.
+
+The remaining CI coverage gap is an integration-level build of the declared
+default library. The C1-C3 requests each test one module independently. Add
+C0:
+  package = secondgen
+  target = SecondgenPreLean
+  worker = leaner-e-01
+
+This compiles the full default stable foundation as one Lake library and
+checks the combined dependency graph. It does not include opt-in
+SecondgenAdmissionNode or SecondgenFDSP.
+
+C0 is an additive integration check; it does not cancel, mutate, or replace
+C1-C3. No CI status has been polled. The request will bind to the exact
+source commit produced by this ledger update.
+
+Remaining WX endpoints: 6
