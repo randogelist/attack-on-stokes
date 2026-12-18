@@ -5390,3 +5390,353 @@ Status and dependencies
   implication. No Lean execution, CI submission or evidence promotion.
 
 Remaining WX endpoints: 3
+
+================================================================================
+63. ONE ORDINARY SHIFT ON THE WHOLE RELATION IDEAL
+================================================================================
+
+Endpoint: PFA_FIXED_SHIFT_IDEAL_RIGIDITY. BX on paper.
+Dependencies: Section 57.1, finite-dimensional polarization, compactness
+and absolutely summable exponential series. This is the ordinary channel.
+
+63.1 Statement and quantifiers.
+Write u_k=2k+3, Z_(k,m)=zeta^(m)(u_k), A=Q[X_(k,m)], I_Z=ker(ev_Z).
+For integer h>=1 set
+  U_h(P)=sum_i (partial_i P)(Z) Z_(k_i+h,m_i),
+  V_h(P)=M_P(2h).
+These are the w=1 and w=Lambda readouts of Section 57.1 respectively.
+For each fixed h,
+  (for all P in I_Z, U_h(P)=0)  iff  I_Z=0.
+The test must hold on the entire ideal. One equation for a single
+gradient in dimension >1 is insufficient.
+
+Let delta X_(k,m)=X_(k+h,m), extending by the Leibniz rule.
+This is a derivation, distinct from substituting shifted variables
+into P. The hypothesis gives delta(I_Z) subset I_Z and hence
+(delta^j P)(Z)=0 for P in I_Z and all j>=0. Define
+  x_n=n^(-2h),    v(n)_(k,m)=(-log n)^m n^(-u_k),
+  Y_(k,m)(t)=sum_(n>=1) v(n)_(k,m) exp(t x_n).
+Each series is entire by absolute local uniform convergence. The n=1
+term is included. Since Y'_(k,m)=Y_(k+h,m) and Y(0)=Z, the j-th
+derivative of P(Y(t)) at zero is (delta^j P)(Z). Consequently
+P(Y(t)) vanishes identically. We show this forces P=0.
+
+63.2 Separation of sums of at most d frequencies.
+For a fixed positive x in {x_n} and integer d>=1 there exists eta>0
+such that every sum of at most d frequencies in [x,x+eta) contains a
+subsum exactly equal to x. Otherwise pad counterexamples approaching
+x by zeros to d terms. Extract a coordinatewise convergent subsequence
+in the compact set {0} union {x_n}. The positive limiting coordinates
+sum to x. Each is isolated and hence eventually attained exactly, a
+contradiction. This does not claim uniqueness of all frequency sums.
+
+Choose any prime p_1. Successively choose primes p_j>p_(j-1) so large
+that x_(p_j)<eta(x_(p_i),d)/d for every i<j. At each choice all
+sufficiently large primes are allowed. Put beta=sum_(j=1)^d x_(p_j).
+Every representation of beta by <=d frequencies must contain a subsum
+equal to x_(p_1), since the entire later tail is smaller than its eta.
+Remove that subsum and repeat for p_2,...,p_d. This gives d disjoint
+nonempty groups. Each must be a singleton, exhausting all summands.
+Thus this particular sum has exactly one multiset representation of
+length <=d.
+
+63.3 Highest-degree coefficient.
+For nonconstant P of degree d on finite support I write its top form
+as T(v,...,v) with T symmetric d-linear. In the absolutely summable
+expansion of P(Y(iy)), the coefficient at beta is precisely
+  d! T(v(p_1),...,v(p_d)).
+Indeed lower degrees cannot contribute and all permutations occur.
+To extract it, multiply by exp(-iy beta), average from 0 to L and
+let L tend to infinity. Every other frequency has mean zero and the
+summable majorant permits termwise limits even at accumulation points.
+The coefficient vanishes. For fixed preceding choices the last prime
+ranges over a tail, whose vectors span C^I by Section 57.1. Thus the
+last argument of T can be arbitrary. Repeat backwards through the
+remaining slots to obtain T=0, impossible. A nonzero constant cannot
+vanish either. This proves the claimed rigidity and the converse is
+vacuous.
+
+The proof also works on any index set closed under (k,m)->(k+h,m).
+In particular, for values alone, universal ordinary tangency on the
+value-only relation ideal implies algebraic independence of those
+values. It uses no derivative coordinates outside that family.
+
+================================================================================
+64. ONE MANGOLDT SHIFT ON THE WHOLE RELATION IDEAL
+================================================================================
+
+Endpoint: PNT_DAI_FIXED_SHIFT_IDEAL_RIGIDITY. BX on paper.
+Source: PNT_DAI_One_Shift.md, Sections 1-5. The proof is included
+here to make the dependency of Section 65 explicit. Uses the full
+derivative family, unique factorization and Bertrand's postulate.
+
+64.1 Localization.
+Fix h>=1, q=2h. We prove
+  (for all P in I_Z, V_h(P)=0)  iff  I_Z=0.
+Localize A at the monomials in the value variables X_(k,0), all
+nonzero at Z. Define derivations on this ring by
+  D X_(k,m)=X_(k,m+1),
+  delta X_(k,m)=D^m(X_(k+h,1)/X_(k+h,0)).
+As L=-zeta'/zeta, evaluation gives (delta P)(Z)=-V_h(P).
+Thus the localized evaluation kernel is stable under delta: for P/S
+in the kernel the denominator derivative term vanishes at Z and the
+other term is (delta P)(Z)/S(Z)=0. All iterates of delta applied
+to P in I_Z therefore vanish at Z.
+
+64.2 Realizing delta by an analytic family.
+We construct F(u,0)=zeta(u), F_t(u,t)=partial_u log F(u+q,t).
+Set w_n=(log n)/n^q and F(u,t)=1+sum_(n>=2)c_n(t)n^(-u).
+For n>=2 define recursively
+  c_n(0)=1,   c_n' + w_n c_n = w_n R_n,
+  R_n=sum_(l>=2) ((-1)^l/l) sum_(d_1...d_l=n, d_i>=2) prod_i c_(d_i).
+Factorizations are ordered and all factors are smaller than n.
+In particular c_p(t)=exp(-w_p t) at primes.
+
+Inductively each c_n is a finite sum of exp(-beta t) where beta is
+a sum of w_b over blocks b>=2 with product n. Every forcing block
+is <=n/2, so beta>=2^q w_n>=4 w_n in R_n. A forcing term with
+amplitude a contributes
+  a w_n/(beta-w_n) [exp(-w_n t)-exp(-beta t)]
+to c_n in addition to the initial exp(-w_n t). The sum of the two
+absolute amplitudes is at most 2|a|/3. Also beta<=log(n)/4 for
+all terms. If A_n denotes total absolute amplitude in c_n and
+B_N=sum_(2<=n<=N) A_n n^(-11/4), convolution gives
+  B_N <= sum_(n>=2) n^(-11/4) + (2/3) sum_(l>=2) B_(N-1)^l/l.
+The integral test bounds the first sum by (15/7) 2^(-11/4)<1/3.
+For B_(N-1)<=1/2 the second term is <=1/6 by 1/l<=1/2.
+Induction yields sum A_n n^(-11/4)<=1/2.
+
+For Re t> -1/2 the exponentials have magnitude <=n^(1/8), so for
+Re u>23/8 the series is normally convergent and |F-1|<=1/2.
+Any fixed derivatives converge locally uniformly by the strict
+margin absorbing log powers. The convergent log series gives exactly
+the stated differential equation by the recursion. All value
+coordinates of Y_(k,m)(t)=partial_u^m F(u_k,t) are nonzero, and
+Y'_(k,m)=(delta X_(k,m))(Y). Therefore for P in I_Z all derivatives
+of P(Y) at t=0 vanish. By analyticity P(Y)=0 on Re t> -1/2.
+
+64.3 Extracting a prime frequency with collision control.
+Let e_(k,m)=1 if m=0 and 0 otherwise. Along positive real t, Y->e
+by dominated convergence. If P is nonzero, the lowest nonzero
+homogeneous part of P(e+W) has degree r>=1 and equals T(W,...,W)
+for a nonzero symmetric form T. At t=iy expand with W=Y-e. Each term
+has frequency beta=sum w_b in exp(-iy beta), with product of blocks
+N equal to the product of its Dirichlet indices. Total absolute
+amplitude weighted by N^(1/8) is finite: per coordinate use
+  sum A_n (log n)^m n^(-u_k+1/8)<infinity
+and multiply the bounds over the finitely many factors and monomials.
+Thus all terms with N>=B have total absolute amplitude O(B^(-1/8)).
+
+Choose distinct primes p_1,...,p_r>=R>=2. Average against
+exp(iy sum_i w_(p_i)) as in 63.3. The total coefficient is zero.
+An equal-frequency block list uses only these primes, since logarithms
+of distinct primes are Q-linearly independent and the block weights
+b^(-q) are positive rational numbers. For each p_i it satisfies
+  sum_b ord_(p_i)(b) (p_i/b)^q=1
+with multiplicities. A singleton p_i exhausts this identity. If one
+is missing, each contributing composite block with valuation a>=1
+contributes at most 2 R^(-q): for a=1 there is an extra prime factor,
+and for a>=2 use a R^(-q(a-1))<=2 R^(-q). Hence at least R^q/2
+blocks occur and N>=R^(R^q/2). Their aggregate contribution is
+O(R^(-R^q/16)). This bound avoids assuming unique frequencies.
+
+In all other representations the blocks are precisely the r primes
+once each. Each factor of W needs a block and degrees are >=r, so
+only degree r contributes, one prime per factor. With v from 63.1,
+  r! T(v(p_1),...,v(p_r))=O(R^(-R^q/16)).
+The constant is uniform in the chosen primes for fixed P,q.
+
+64.4 Separation.
+Expanding the left side gives a finite sum over ordered tuples k of
+  Q_k(log p_1,...,log p_r) prod_i p_i^(-u_(k_i)).
+At least one Q_k is nonzero: its log monomials record the separate
+derivative indices of the tensor entries, with nonzero sign factors.
+Choose distinct theta_i in (1,2) making the exponents
+E_k=sum_i theta_i u_(k_i) pairwise distinct for surviving tuples and
+all their leading homogeneous log polynomials nonzero at theta.
+Only finitely many proper polynomial zero sets are excluded.
+By Bertrand choose p_i between R^theta_i and 2R^theta_i for large R.
+The intervals are disjoint and log p_i=theta_i log R+O(1).
+The unique smallest exponent gives a term bounded below in modulus
+by c R^(-E_k) (log R)^deg(Q_k), c>0. All others are smaller order.
+This contradicts 64.3, proving rigidity. The converse is immediate.
+Unlike 63.3 this argument cannot be restricted to values alone
+because delta introduces higher derivative orders.
+
+================================================================================
+65. THE RELATION MAY CHOOSE BOTH CHANNEL AND SHIFT
+================================================================================
+
+Endpoint: PNT_DAI_ADAPTIVE_DUAL_CHANNEL_ADMISSION_IFF_OZDI.
+Status: BX on paper. Depends on Sections 57.1, 59.2, 63 and 64.
+Parent interface: DAI/B-Tier.txt Section 140. This is a new receiver
+for the same target, not a derivation of its admission hypothesis.
+
+65.1 Exact conditional theorem.
+Let R_(1,h)=U_h and R_(Lambda,h)=V_h as in 63.1. Then
+
+  OZDI.Statement
+  iff
+  for every nonzero P in I_Z there exist w in {1,Lambda} and
+  an integer h>=1, BOTH ALLOWED TO DEPEND ON P, with R_(w,h)(P)=0.
+
+Equivalently one may require U_h(P) V_h(P)=0 for some h=h(P)>=1.
+The choice need not be computable or bounded. The two readouts are
+never identified. In particular PFA may be dropped if the provider
+only supplies a relation-dependent Mangoldt shift, and conversely.
+
+65.2 Avoiding all tests at once.
+Suppose I_Z is nonzero and choose P in it of least total degree among
+nonzero relations. A nonzero rational constant cannot vanish, and in
+characteristic zero at least one nonzero formal partial has lower
+degree. It cannot vanish at Z, so the evaluated gradient is nonzero.
+For each w, Sections 57.1 and 59.2 give
+  R_(w,h)(P)=c_w a_w^(-2h)(1+o(1)),   c_w!=0, a_w>=1,
+where a_w is the first nonzero coefficient index in that channel.
+Thus B={(w,h):R_(w,h)(P)=0} is finite. If empty, P already misses
+all tests.
+
+For each b in B, Sections 63 and 64 imply there exists Q_b in I_Z
+with R_b(Q_b)!=0. There is a SINGLE Q in I_Z nonzero under every
+test in B. Indeed enumerate B as b_1,...,b_s and form
+  Q(T)=sum_(j=1)^s T^(j-1) Q_(b_j).
+For each b_i the polynomial R_(b_i)(Q(T)) has a nonzero coefficient
+at T^(i-1). Choose one integer T outside their finite union of root
+sets. Take Q=Q(T). Its evaluated gradient is nonzero too.
+
+For rational t consider P+tQ. A test with R_(w,h)(Q)=0 cannot
+vanish on P+tQ by the construction of Q. All other tests forbid
+only the scalar
+  t_(w,h)=-R_(w,h)(P)/R_(w,h)(Q).
+In each channel, applying 59.2 also to Q shows that the denominator
+is eventually nonzero and these ratios have a limit in the extended
+real line: zero, a nonzero constant, or signed infinity, according
+to the two leading indices and coefficients. All data are real.
+Choose a bounded open interval in (1,2) whose closure misses the
+at most two finite limits. Only finitely many forbidden values can
+lie there. Choose rational t in the interval outside that finite set.
+This step is essential: countability alone cannot exclude all rationals.
+
+Now S=P+tQ is a rational relation and R_(w,h)(S)!=0 for EVERY h>=1
+and BOTH channels. In particular S is nonzero. This contradicts the
+adaptive hypothesis. Conversely OZDI makes that hypothesis vacuous.
+
+65.3 Direct connection to the principal circle pairing.
+By §62.5 of the RR calculation, (62.3), for every h>=1 we may use
+  V_h(P)=sum_(j>=0) eta_j(P,2h) R_j
+with the same fixed principal chart, absolutely convergent. Hence it
+suffices to derive, for each P in I_Z, a single vanishing of this
+pairing at a positive integer h selected after P. If using the dual
+alternative, U_h(P)=0 is also allowed instead. No substitution into
+a divergent wide-chart germ or inverse HVR transport is needed.
+The coefficient weights depend on the evaluated gradient. The
+identity for V_h does not establish that the pairing vanishes.
+
+65.4 Quantitative alternative.
+For this same S and each w, let a_w(S) be the first nonzero
+coefficient index. Then
+  inf_(w in {1,Lambda}, h>=1) a_w(S)^(2h) |R_(w,h)(S)| > 0
+where w ranges over the two channels. For each channel the sequence
+has positive limit in modulus by 59.2 and every finite initial term
+is positive. The minimum over two channels is still positive.
+Section 59.1 permits replacing both indices by p_D for the completed
+support of S. This is a conditional existence bound, not an effective
+uniform constant over all relations.
+
+CORRECTION: A common shift, common channel, full half-plane, or
+unbounded sequence of exact zeros is unnecessary for this universal
+receiver. It does require the hypothesis on ALL rational relations,
+including rational combinations and cleared iterated derivatives.
+It does not infer a zero gradient from a single zero for a specified
+P, and says nothing of this kind for a test restricted to minimal
+relations only. No new conjectural premise has been silently added.
+
+================================================================================
+66. AN EULER-FACTOR CONTROL FOR THE MISSING PROVIDER
+================================================================================
+
+Endpoint: PNT_DAI_FINITE_PRIME_POWER_PERTURBATION. BX on paper.
+Scope: a control family of Dirichlet series, not the canonical zeta.
+This tests what information a proposed proof of 65.1 must use.
+
+66.1 Construction.
+Fix any finite cutoff N, any integer J>=0 and a prime p>N.
+Take c=3/2 as in the principal chart of §62.4. Define
+  A(z)=z^2(1-pz)(1-z)^2 (z-p^(-c))^(2J+4)
+      =sum_(j=2)^L b_j z^j,   L=2J+9,
+  F(s)=zeta(s) exp(-epsilon A(p^(-s))).
+Because A(p^(-3))>0, we may choose a positive rational r just below
+zeta(3) and set epsilon=log(zeta(3)/r)/A(p^(-3)). This is positive
+and arbitrarily small. Require |epsilon j b_j|<1/2 for all j.
+Then F(3)=r exactly.
+
+66.2 What is preserved.
+The multiplier is entire and never zero. All zeros, including
+multiplicities, and the pole at 1 are unchanged. The residue at 1
+is 1 since A(1/p)=0. Also A(1)=A'(1)=0 preserves F(0) and F'(0)
+at the zeta values. For Re s>1 write
+  -F'(s)/F(s)=sum_n Lambda_F(n) n^(-s).
+Differentiating gives
+  Lambda_F(p^j)=(1-epsilon j b_j) log p    (2<=j<=L)
+and all other weights equal Lambda(n). Thus every prime weight is
+exactly the same and all prime-power weights are positive. The
+ordinary Dirichlet coefficients agree through N as the perturbation
+starts at p^2. They are nonnegative everywhere by exponentiating
+the absolutely convergent log series with coefficients
+Lambda_F(n)/log n for n>=2.
+For every real x>=p^L,
+  psi_F(x)-psi(x)=-epsilon log(p) sum_j j b_j
+                 =-epsilon log(p) A'(1)=0.
+This is equality of the eventual counting functions, even stronger
+than matching their asymptotic error estimates.
+
+66.3 Matching a prescribed principal RR prefix.
+Keep the width d fixed in §62.4. Write D_F=-F'/F, D=-zeta'/zeta.
+The analytic perturbation A(p^(-s)) has a zero of order 2J+4 at
+s=c. Therefore D_F-D vanishes to order at least 2J+3 there. For
+the two symmetric germs the difference is
+  [(D_F-D)(c-z)-(D_F-D)(c+z)]/(4z) = O(z^(2J+2)).
+As z=(4d/pi)arctan sqrt(u), this is O(u^(J+1)).
+Thus R_0,...,R_J in the principal chart agree exactly. If desired,
+the first three factors of A alone, omitting (z-p^(-c))^(2J+4),
+already give the elementary control with only four changed prime
+powers and no prescribed RR prefix.
+
+For each fixed J a different F may be required. No single nontrivial
+perturbation is asserted to preserve the entire germ. The exact
+§62.5 pairing at s=2h and g=(1) on (0,0) detects the change through
+the coefficient tail whenever the derivative of A(p^(-s)) at
+s=3+2h is nonzero. This happens for all sufficiently large h because
+A(z) has a nonzero quadratic leading term at zero.
+
+66.4 Failure and boundary of the example.
+For the family of F-jets, the rational relation P=X_(0,0)-r has
+  U_h^F(P)=F(3+2h)>0,
+  V_h^F(P)=(-F'/F)(3+2h)>0
+for every integer h>=1. Hence even adaptive admission fails for F.
+No proof valid uniformly for this class can rest only on the common
+zero divisor, pole and residue, prime weights, any prescribed finite
+prefix, prescribed finite RR coefficients at c and eventual psi data.
+The example changes exact local Euler
+coefficients. It does not satisfy the standard zeta functional equation
+(the multiplier is not invariant under s->1-s), and it need not have
+the required global growth of completed zeta. It is not a counterexample
+to OZDI, to canonical CX_PNT_DAI, or to an argument using stronger
+hypotheses that exclude F. Nor does this preclude a proof using
+relations between the exact evaluation point and finite data: the
+evaluation point itself changes in this example.
+
+66.5 Status and next source test.
+For WX-PNT-DAI-01 the reduced goal is a single vanishing U_h(P) or
+V_h(P) at some positive integer h for each rational relation. A
+candidate provider must explain where it uses arithmetic or analytic
+data sensitive to the perturbation in 66.1. In particular any passage
+from a limiting prime count must retain the finite local terms, or
+supply an independent rigidity argument ruling out such changes.
+WX-PNT-DAI-02 and -03 keep their existing source and native evidence
+requirements. No worker result is inferred. No Lean compilation or
+source integration is claimed for Sections 63-66. These sections do
+not close any of the three active obligations or change the parent
+register.
+
+Remaining WX endpoints: 3
