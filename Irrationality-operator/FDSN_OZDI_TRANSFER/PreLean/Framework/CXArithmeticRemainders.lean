@@ -86,10 +86,8 @@ axiom cx_ozdi_prime_rows_independent :
 #check cx_cofinalQQRH_to_canonical_moment_annihilation
 #check canonical_moment_annihilation_to_prime_coefficients
 #check cx_ozdi_prime_rows_independent
-#check prime_coefficient_separation_of_prime_rows
 
 #print axioms canonicalMomentReconstruction
 #print axioms canonical_moment_annihilation_to_prime_coefficients
-#print axioms prime_coefficient_separation_of_prime_rows
 
 end FDSNOZDITransfer.PreLean.CXArithmeticRemainders
