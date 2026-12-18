@@ -79,3 +79,16 @@ globs = ["PreLean.Foundations.A9ResolventTraceJets"]
 name = "FoundationalA10"
 roots = []
 globs = ["PreLean.Foundations.A10FredholmVariation"]
+
+# Opt-in applications. Keep the ten disjoint foundation builds independent.
+[[lean_lib]]
+name = "SecondgenPLinks"
+roots = []
+globs = [
+  "PreLean.Spine.Admission.PAtoms",
+  "PreLean.Spine.Admission.PArithmetic",
+  "PreLean.Spine.Admission.PRank",
+  "PreLean.Spine.Admission.PGram",
+  "PreLean.Spine.Admission.PMoments",
+  "PreLean.Spine.Admission.PLinks",
+]
