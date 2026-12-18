@@ -270,3 +270,10 @@ If the project wants S08 to contribute to the fixed OZDI receiver, prove a valid
 The correct next target is B-PNT-01/B-PNT-02 as an exact P-functional/Mangoldt-HVR interface, while independently auditing the Joint* direct receiver on the authorized native worker. The substantive analytical goal remains to derive CX_PNT_DAI from explicit upstream assumptions without assuming OZDI or coefficient vanishing.
 
 No source compilation, worker submission, or evidence promotion is claimed by this merged-spine document.
+
+
+## Discrete shift receiver refinement
+
+The full half-plane PNT-DAI moment condition can be replaced at the receiver by the countable positive-even-shift family. For finite support I define S^aZ(k,m)=ζ^(m)(2k+2a+3) and D_P(a)=∇P(Z)·S^aZ. Taking s=2a gives PNT-DAI ⇒ D_P(a)=0 for every a≥1. Conversely, the arithmetic shift tail {S^aZ:a≥1} spans the entire finite coordinate space (the tail-totality proof is in secondgen/P_NATIVE_IDENTIFIED_B-TIER.txt §46 and the proof extension is in [PNT_DAI_DISCRETE_SHIFT_ADMISSION.md](PNT_DAI_DISCRETE_SHIFT_ADMISSION.md)). Therefore D_P(a)=0 for all a≥1 forces ∇P(Z)=0, which forces the full complex moment transform to vanish. Thus continuous PNT-DAI is equivalent to discrete positive-shift annihilation for the canonical moment data.
+
+This narrows the AHVR receiver interface to the countable family of real shifts s=2a. The principal CharacterWitness already gives real-axis zero-resolvent jets at those arguments, so no first-stage uniformity over all complex s is required. However, the discrete annihilation premise is still equivalent in strength to OZDI: P(Z)=0 alone does not imply D_P(a)=0. The remaining analytical problem is precisely the relation-sensitive shift admission, not merely the AHVR representation or its tail estimates.
