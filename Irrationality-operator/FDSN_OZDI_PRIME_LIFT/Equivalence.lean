@@ -155,22 +155,16 @@ theorem fdsnRelationAnnihilation_iff_functionalAnnihilation
         boundary_estimate_derived
         summability_derived
         hBound P hP (p.val - 1)
-    rw [← primeDerivation_eq_ozdiCoefficient]
+    rw [primeDerivation_eq_ozdiCoefficient]
     exact hcoeff
 
-/-- With the exact prime-row condition, all three receiver
-formulations are equivalent. -/
-theorem fdsnRelationAnnihilation_iff_functionalAnnihilation_iff_OZDI
+/-- Under the prime-row condition, the relation-sensitive FDSN
+receiver is equivalent to numerical OZDI, through the P-functional. -/
+theorem fdsnRelationAnnihilation_iff_OZDI
     (hRows : PrimeRowsIndependent) :
-    FDSNRelationAnnihilation ↔
-      FunctionalAnnihilation ∧ OZDI.Statement := by
-  constructor
-  · intro hF
-    have hA :=
-      (fdsnRelationAnnihilation_iff_functionalAnnihilation hRows).1 hF
-    exact ⟨hA, (numericalOZDI_iff_functionalAnnihilation).2 hA⟩
-  · rintro ⟨hA, _hOZDI⟩
-    exact (fdsnRelationAnnihilation_iff_functionalAnnihilation hRows).2 hA
+    FDSNRelationAnnihilation ↔ OZDI.Statement := by
+  rw [fdsnRelationAnnihilation_iff_functionalAnnihilation hRows,
+    FDSNOZDITransfer.PreLean.ozdi_iff_functionalAnnihilation]
 
 /-- The independently compiled numerical receiver equivalence. -/
 theorem numericalOZDI_iff_functionalAnnihilation :
