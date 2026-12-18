@@ -10,8 +10,7 @@ whose L-series converge on the right-half-plane filter, and it
 reflects polynomial relations between arithmetic rows and their
 right-half-plane germs.
 
-This is NOT point specialization at s=0 and does not imply
-relation-reflection for numerical odd-zeta values.
+This is NOT point specialization at s=0.
 -/
 
 noncomputable section
@@ -21,11 +20,7 @@ namespace NumberTheory.FrontdoorSpecialisation2.Hyper
 variable {ι : Type*}
 
 /-- Polynomial relations are preserved and reflected by the
-faithful Dirichlet-series germ realization.
-
-The proof combines series_aeval (compatibility with polynomial
-evaluation) and series_zero_iff (injectivity at zero on the
-convergent arithmetic-function domain). -/
+faithful Dirichlet-series germ realization. -/
 theorem series_polynomial_relation_iff
     (f : ι → ArithmeticFunction ℂ)
     (hf : ∀ i, ConvergesRight (f i))
@@ -35,12 +30,12 @@ theorem series_polynomial_relation_iff
   obtain ⟨hconv, hseries⟩ := series_aeval f hf P
   constructor
   · intro h
-    have hz : series (MvPolynomial.aeval f P) = 0 := by
-      simp [h, series]
+    have hz : series (MvPolynomial.aeval f P) = 0 :=
+      (series_zero_iff hconv).2 h
     rw [hseries] at hz
     exact hz
   · intro h
-    apply (series_zero_iff hconv).mp
+    apply (series_zero_iff hconv).1
     rw [hseries, h]
 
 /-- Faithfulness of the Dirichlet-series map on the subdomain of
@@ -53,9 +48,16 @@ theorem series_injective_on_convergent
     f = g := by
   have hsub : ConvergesRight (f - g) :=
     (hf.and hg).mono fun _ h => h.1.sub h.2
+  have hfg_eventually :
+      ∀ᶠ s in rightHalf, LSeries f s = LSeries g s :=
+    (germ_eq_iff _ _).mp hfg
   have hz : series (f - g) = 0 := by
     change germ (LSeries (f - g)) = 0
-    rw [LSeries_sub, map_sub, hfg, sub_self]
-  exact (series_zero_iff hsub).mp hz
+    apply (germ_eq_iff _ _).mpr
+    filter_upwards [hfg_eventually, hf, hg] with s h
+    rw [LSeries_sub h.2.1 h.2.2, h.1]
+    simp
+  have hzero : f - g = 0 := (series_zero_iff hsub).1 hz
+  exact sub_eq_zero.mp hzero
 
 end NumberTheory.FrontdoorSpecialisation2.Hyper
