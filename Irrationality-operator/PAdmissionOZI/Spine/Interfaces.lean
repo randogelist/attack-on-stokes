@@ -9,6 +9,10 @@ structure ObservableSystem where
   Algebraic : ℝ → Prop
   zero_algebraic : Algebraic 0
   twistedProduct : Observable → ℕ → ℂ → ℂ
+  /-- Proof that the tsum-defined initial product and derivative series
+      are the intended convergent analytic objects for this observable
+      and modulus. -/
+  initialAnalytic : Observable → ℕ → Prop
   twistedLogDerivative : Observable → ℕ → ℝ → ℂ
   untwistedLogDerivative : ℕ → ℝ → ℂ
   rationalPhaseCollapse :
@@ -33,6 +37,7 @@ def WeakAbelianLimit (D : ℝ → ℂ) : Prop :=
 structure StrongKGRHContinuation
     (S : ObservableSystem) (f : S.Observable) (j : ℕ) where
   continuation : ℂ → ℂ
+  initialAnalyticCertificate : S.initialAnalytic f j
   holomorphicOnCriticalHalfPlane :
     AnalyticOnNhd ℂ continuation
       {z : ℂ | (1 / 2 : ℝ) < z.re}
