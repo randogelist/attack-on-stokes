@@ -8,11 +8,10 @@ import FDSN_OZDI_PRIME_LIFT.PrimeLift
 This is the downstream coefficient-recovery leg of the P checkpoint.
 It uses uniqueness of a convergent Dirichlet series, then the
 nonvanishing of the von-Mangoldt weight at primes, and finally the
-FDSN/FDSP2 prime-row independence receiver.
+FDSN/FDSP2 prime-row receiver.
 
-The relation-sensitive input is explicitly named:
-RelationImpliesMomentAnnihilation, with the RH/cofinal-QQRH wrapper
-RHQQRHImpliesMomentAnnihilation. It is not derived or hidden here.
+The local theorem below accepts annihilation for one fixed relation,
+which is the exact interface needed by the minimal-relation contradiction.
 -/ 
 
 noncomputable section
@@ -24,13 +23,14 @@ open FDSNOZDIPrimeLift
 open FDSNOZDITransfer.PreLean
 open FDSNOZDITransfer.PreLean.SelectedAX
 
-/-- A relation-annihilated principal moment transform has zero
-Dirichlet coefficients at every positive integer. -/
-theorem dirichletCoeff_zero_of_relation_moment_admission
+/-- A fixed relation's P-gradient moment transform vanishes on the
+right half-plane, so every positive Dirichlet coefficient vanishes. -/
+theorem dirichletCoeff_zero_of_single_relation_moment_admission
     (D : PrincipalAHVRMomentData)
     (hReconstruction : PGradientMomentReconstruction D)
-    (hAdmission : RelationImpliesMomentAnnihilation D)
     (P : Poly) (hP : Relation P)
+    (hAdmission : ∀ s : ℂ, 1 < s.re →
+      pGradientMomentCombination D P s = 0)
     {n : ℕ} (hn : n ≠ 0) :
     pGradientDirichletCoeff P n = 0 := by
   have hAbscissa :
@@ -51,12 +51,24 @@ theorem dirichletCoeff_zero_of_relation_moment_admission
     filter_upwards [eventually_ge_atTop (2 : ℝ)] with x hx
     have hx' : 1 < (x : ℂ).re := by
       exact_mod_cast (lt_of_lt_of_le (by norm_num : (1 : ℝ) < 2) hx)
-    have hzero :=
-      transform_zero_of_relation_moment_admission
-        D hReconstruction hAdmission P hP (x : ℂ) hx'
+    have hzero := hAdmission (x : ℂ) hx'
+    rw [← hReconstruction P (x : ℂ) hx'] at hzero
     simpa [pGradientVonMangoldtTransform] using hzero
   exact LSeries.eq_of_LSeries_eventually_eq
     hAbscissa hZeroAbscissa hEvent hn
+
+/-- Uniform relation-sensitive moment annihilation gives the fixed
+relation hypothesis required by Dirichlet coefficient recovery. -/
+theorem dirichletCoeff_zero_of_relation_moment_admission
+    (D : PrincipalAHVRMomentData)
+    (hReconstruction : PGradientMomentReconstruction D)
+    (hAdmission : RelationImpliesMomentAnnihilation D)
+    (P : Poly) (hP : Relation P)
+    {n : ℕ} (hn : n ≠ 0) :
+    pGradientDirichletCoeff P n = 0 :=
+  dirichletCoeff_zero_of_single_relation_moment_admission
+    D hReconstruction P hP
+    (fun s hs => hAdmission P hP s hs) hn
 
 /-- At a prime, the von-Mangoldt factor is nonzero, so Dirichlet
 coefficient recovery gives the corresponding P-functional coefficient. -/
@@ -101,8 +113,7 @@ theorem gradient_zero_of_relation_moment_admission
 
 /-- The actual two-input analytical condition: RH and cofinal QQRH
 must force relation-sensitive annihilation of the canonical principal
-moment combination throughout Re(s)>1. This is the open upstream
-P-admission obligation, not a theorem proved by coefficient recovery. -/
+moment combination throughout Re(s)>1. -/
 def RHQQRHImpliesMomentAnnihilation
     (D : PrincipalAHVRMomentData) : Prop :=
   ∀ (hRH : ClassicalRH), CofinalQQRH →
@@ -141,6 +152,7 @@ theorem ozdi_of_RH_cofinal_moment_admission
   ozdi_of_relation_moment_admission hRows D hReconstruction
     (fun P hP s hs => hAdmission hRH hCofinal P hP s hs)
 
+#check dirichletCoeff_zero_of_single_relation_moment_admission
 #check dirichletCoeff_zero_of_relation_moment_admission
 #check coefficient_zero_at_prime_of_relation_moment_admission
 #check gradient_zero_of_relation_moment_admission
@@ -148,6 +160,7 @@ theorem ozdi_of_RH_cofinal_moment_admission
 #check ozdi_of_RH_cofinal_moment_admission
 #check ozdi_of_relation_moment_admission
 
+#print axioms dirichletCoeff_zero_of_single_relation_moment_admission
 #print axioms dirichletCoeff_zero_of_relation_moment_admission
 #print axioms coefficient_zero_at_prime_of_relation_moment_admission
 #print axioms gradient_zero_of_relation_moment_admission
