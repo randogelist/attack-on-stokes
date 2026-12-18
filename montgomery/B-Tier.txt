@@ -4527,3 +4527,37 @@ STATUS:
   AHVR two-vector target: not found in inspected source;
   U, T, vector and functional matching: open;
   no Montgomery or PFA endpoint is closed.
+
+
+======================================================================
+35. SOURCE-LEVEL CORRECTION — AHVR OCCURRENCE RESOLVENT AND EXPLICIT-FORMULA CROSS-PAIRING
+======================================================================
+
+The full AHVR source AHVRBuild.lean defines CharacterWitness on an
+occurrence-indexed ell2 space. It supplies maximalMultiplication gamma,
+its self-adjointness, diagonalResolvent, the positive Gram operator
+resolventGram=R*R, exact diagonal weights resolventWeight(gamma_i,tau,a),
+a summable reference trace, and determinant/ODE identities. The
+principal character uses the actual multiplicity-indexed xi ordinates.
+
+This source does not support a literal similarity between the PFA
+arithmetic compact operator S_P (eigenvalues 1/n^2) and the AHVR
+reference Gram operator (at tau=0,a=1 eigenvalues
+1/(1+gamma_i^2)). No matching spectral identity is registered. A map
+U with U S_P=T U would require matching eigenvalues and is therefore
+not the appropriate default bridge.
+
+The correct candidate is a scalar explicit-formula cross-resolvent:
+  H_P(z)=C_P(z)+<u_P, resolventGram(gamma,tau(z),a(z)) v_P>,
+or an absolutely convergent combination of such pairings, with exact
+Gamma, pole, trivial-zero and normalization corrections. The vectors
+must preserve the complex PFA coefficient functional; a positive
+diagonal vector state alone is not enough.
+
+This requires deriving the P-dependent explicit formula for H_P and
+matching its zero sum to the actual AHVR occurrence-space resolvent.
+Montgomery can then contribute uniform zero-packet and remainder control,
+but cannot replace the explicit-formula identity.
+
+The previous literal operator-conjugacy proposal is withdrawn as the
+default construction. No PFA or OZDI endpoint is closed.
