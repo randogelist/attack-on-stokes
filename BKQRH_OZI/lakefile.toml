@@ -320,3 +320,16 @@ globs = [
   "FDSN_OZDI_TRANSFER.PreLean.Spine.SelectedAXInputs",
   "FDSN_OZDI_TRANSFER.PreLean.main",
 ]
+
+
+# DAI: PNT-DAI conditional closure to the numerical OZDI receiver.
+# Separate opt-in PreLean library; defaultTargets and existing admission
+# dependency closures remain unchanged.
+[[lean_lib]]
+name = "PNTDAIOZDIConditionalClosure"
+srcDir = "../Irrationality-operator"
+roots = ["FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck"]
+globs = [
+  "FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosure",
+  "FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck",
+]
