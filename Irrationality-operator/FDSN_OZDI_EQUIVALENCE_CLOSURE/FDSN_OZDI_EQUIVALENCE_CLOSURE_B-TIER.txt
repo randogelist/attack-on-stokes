@@ -636,4 +636,134 @@ fdsnOddJet_value_eq_weighted_LSeries. Its coefficient contains
 A(t₀/n²), so the remaining specialization is not a literal
 unweighted zeta identity.
 
+
+## 12. Stronger assessment: does FDSP2 provide the desired faithful specialization?
+
+Answer: **not the numerical point-specialization.** It does provide
+faithfulness one level earlier.
+
+### 12.1 What FDSP2 genuinely supplies
+
+The existing Realization.lean proves:
+- series_zero_iff: a convergent arithmetic function is zero iff
+  its right-half-plane L-series germ is zero;
+- series_aeval: the series map commutes with polynomial evaluation;
+- series_independent: algebraic independence of arithmetic rows
+  transfers to their right-half-plane germs.
+
+Therefore arithmetic-function polynomial relations are reflected
+faithfully in right-half-plane germ relations. This is an established
+FDSP2 endpoint, not a conjectural specialization.
+
+### 12.2 What it does not supply
+
+The desired map is evaluation of the selected analytic functions
+at s=0. Germ equality at Re(s)→∞ does not imply that evaluation at
+one finite point is injective on the generated polynomial algebra.
+
+The easy direction is:
+  germ relation -> value relation,
+provided the functions are holomorphic on a connected common
+half-plane containing s=0. The mixed L-series convergence estimates
+give a concrete route to this identity-theorem argument.
+
+The hard direction is:
+  value relation -> germ relation.
+
+A polynomial analytic function may vanish at s=0 without vanishing
+identically. The new theorem in Condition.lean makes the circularity
+explicit:
+
+  FDSP2 germ algebraic independence
+    -> (NoExceptionalSpecialization ↔ numerical OZDI).
+
+Thus NoExceptionalSpecialization is not an independent weaker CX
+once germ independence is known. It is logically equivalent to the
+numerical OZDI endpoint itself. It must not be presented as if
+FDSP2 already proves it.
+
+### 12.3 New exact t=0 boundary-jet route
+
+There is a useful correction to the positive-t deformation route.
+
+The existing Jet requires t>0. But the coefficient formula has a
+natural t=0 boundary specialization. For h=3 and inner derivative
+order l=k,
+
+  mixedCoeff(A,3,0,m,k,n)
+    = (-log n)^m * A^(k)(0) / n^(2k+3).
+
+For the FDSP2 entire weight,
+
+  A^(k)(0) = k! * coeff(b,c,k),
+
+and coeff(b,c,k)>0. Hence
+
+  mixedCoeff(A,3,0,m,k,n)
+    = [k! coeff(b,c,k)]
+      * [(-log n)^m / n^(2k+3)].
+
+This is an exact nonzero scalar multiple of the ordinary
+Dirichlet coefficient for ζ^(m)(2k+3). It removes the
+A(t/n²) upper-shift deformation at coefficient level.
+
+New PreLean module:
+  PreLean/FDSP2BoundaryJet.lean
+
+It defines BoundaryJet, the boundary coefficient, the diagonal
+scalar, and the exact coefficient identity. It also isolates the
+boundary prime-row independence obligation.
+
+This is a cleaner FDSP2-to-zeta germ route than taking t↓0 in the
+positive-t family. It avoids the infinite upper-shift transform.
+
+However, t=0 is outside the current Jet structure and outside the
+existing positive-t prime-row/germ theorem. One must either:
+- extend the prime-row/germ argument to the boundary labels; or
+- prove the explicit prime-row independence of
+  (-log p)^m/p^(2k+3) and apply the generic FDSN criterion directly.
+
+Even after obtaining zeta-derivative germ independence, the
+finite-point no-exceptional-specialization problem remains.
+
+### 12.4 Why the infinite upper-shift inverse is insufficient
+
+At positive t, the weighted value has the form
+
+  Y_(k,m)(t)
+    = Σ_(j≥0) coeff(b,c,j)t^j ζ^(m)(2(k+j)+3),
+
+subject to the absolute convergence/Fubini justification.
+
+The transform has diagonal coefficient 1 and is an upper-shift
+operator. Even if it is invertible on a suitable Banach sequence
+space, its inverse uses infinitely many coordinates. This is not
+a finite polynomial change of generators, so algebraic
+independence of the transformed sequence does not automatically
+reflect algebraic independence of the original sequence.
+
+The t=0 boundary-jet identity is therefore preferable for exact
+coefficient matching.
+
+### 12.5 Correct target and remaining obligations
+
+The honest target is:
+
+  FDSP2 arithmetic-function faithfulness
+    -> FDSP2 germ algebraic independence
+    -> (under the boundary-jet extension) ordinary zeta-derivative
+       germ algebraic independence
+    -> (under no-exceptional point specialization) numerical OZDI
+    <-> PFA.
+
+The last specialization condition is equivalent to OZDI once
+the germ family is independent. It is not supplied by FDSP2.
+
+Active WX:
+- FS-01: formal boundary-jet prime-row/germ independence.
+- FS-02: formal analytic relation descent on the common holomorphic
+  half-plane (expected from the existing convergence bounds).
+- FS-03: numerical no-exceptional-specialization, equivalent to
+  OZDI under germ independence.
+
 Remaining WX endpoints: 3
