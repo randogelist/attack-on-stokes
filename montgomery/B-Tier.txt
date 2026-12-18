@@ -4624,3 +4624,50 @@ full PFA even-shift tower. The remaining theorem is a relation-sensitive
 zero-jet admission or the corresponding square-pole boundary result.
 
 No AM128 root is closed by this identity.
+
+
+======================================================================
+37. UNIFORM ZERO-RESOLVENT JET BOUNDS ALONG THE PFA SHIFT ORBIT
+======================================================================
+
+The AHVR source contains a dyadic zero-count theorem: for the zero
+ordinates in a shell 2^j<|gamma|<=2^(j+1), the multiplicity count is
+O((j+1)2^j). This is the exact input needed for uniform bounds on the
+PFA zero-resolvent jet family.
+
+For a>=2 define
+  R_r(a,gamma)=d^(r-1)/da^(r-1)[a/(a^2+gamma^2)],
+  q_r(a)=sum_gamma R_r(a,gamma).
+For r>=2, homogeneity and compactness of the unit semicircle give
+  |R_r(a,gamma)|<=C_r(a^2+gamma^2)^(-r/2).
+For r=1 use a/(a^2+gamma^2)<=1/a for |gamma|<=a and
+  a/(a^2+gamma^2)<=a/gamma^2 for |gamma|>a.
+
+Split into |gamma|<=a and shells 2^j a<|gamma|<=2^(j+1)a.
+The low block has O(a log a) zeros. Its contribution is
+  O(log a) for r=1 and O_r(a^(1-r)log a) for r>=2.
+The r=1 tail shell contributes O((j+log a)2^(-j)); summing gives
+  O(log a).
+For r>=2 the j-th tail shell contributes
+  O_r((j+log a)a^(1-r)2^(-j(r-1))),
+whose sum is O_r(a^(1-r)log a).
+Therefore
+  q_1(a)=O(log a),
+  q_r(a)=O_r(a^(1-r)log a), r>=2.
+All constants are uniform for a>=2, with dependence on r and the
+AHVR dyadic-count constant only.
+
+For the PFA shift parameters a=2j+2k+5/2, this gives uniform
+control over the entire shift orbit for each fixed derivative order.
+Bell-polynomial reconstruction then yields
+  Xi^(r)(s)/Xi(s)=O_r((log s)^r), s>=4.
+This is a genuine uniform zero-side estimate derived from the AHVR
+dyadic count, and is a concrete input candidate for AM128-U.
+
+It is not the AM128-U theorem itself: the registered AM128 grade
+lattice must contain these kernels, and its uniform explicit-formula
+remainder must be proved for their Bell-polynomial combinations.
+Nor does the estimate imply F_P(2j)=0. It bounds the zero jets but
+does not annihilate the relation-dependent PFA moments.
+
+No AM128 root is closed by this estimate.
