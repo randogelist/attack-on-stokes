@@ -26,3 +26,22 @@ globs = [
 ]
 
 # FDSP2 adapters are maintained in a separate package configuration.
+
+
+# Ten frozen foundational A-Tier-desired identities.
+# This library is opt-in and is intentionally not added to defaultTargets.
+[[lean_lib]]
+name = "FoundationalIdentities"
+roots = []
+globs = [
+  "PreLean.Foundations.A1EulerHomogeneous",
+  "PreLean.Foundations.A2BellJets",
+  "PreLean.Foundations.A3FiniteGramRiesz",
+  "PreLean.Foundations.A4DirichletSeriesJets",
+  "PreLean.Foundations.A5ExponentialLogSeparation",
+  "PreLean.Foundations.A6AtomicStieltjes",
+  "PreLean.Foundations.A7HausdorffMoments",
+  "PreLean.Foundations.A8HeatResolvent",
+  "PreLean.Foundations.A9ResolventTraceJets",
+  "PreLean.Foundations.A10FredholmVariation",
+]
