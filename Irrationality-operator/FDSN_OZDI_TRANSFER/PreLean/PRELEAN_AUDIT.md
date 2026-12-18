@@ -60,8 +60,9 @@ conditional capstone proved.
 
 ## Package integration
 
-The intended opt-in library is added to BKQRH_OZI/lakefile.toml
-with srcDir ../Irrationality-operator, root
+The opt-in library is registered in BKQRH_OZI/lakefile.toml at
+commit 320563459b6e5f50f67bb57823027ed91c003028. It uses
+srcDir ../Irrationality-operator, root
 FDSN_OZDI_TRANSFER.PreLean.main, and explicit module globs.
 The default target BKQRH_OZI is not changed.
 
