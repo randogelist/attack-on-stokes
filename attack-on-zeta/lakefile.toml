@@ -183,8 +183,29 @@ roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.CX_HVR_Interval_Admission"]
 [[lean_lib]]
 name = "KGRHNativeHVRAttachment"
 roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.NativeHVR_Attachment"]
+globs = [
+  "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.Core",
+  "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.Inputs",
+  "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.LogDerivative",
+  "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.StrongAll",
+  "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNTAttachment",
+  "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNT_HVR_Packet",
+  "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNT_KGRH_RR_Herglotz",
+  "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.NativeHVR_Attachment",
+]
 
 # Conditional admission of the native HVR-to-KGRH RR attachment.
 [[lean_lib]]
 name = "KGRHCXNativeHVRAdmission"
 roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.CX_NativeHVR_Admission"]
+globs = [
+  "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.Core",
+  "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.Inputs",
+  "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.LogDerivative",
+  "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.StrongAll",
+  "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNTAttachment",
+  "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNT_HVR_Packet",
+  "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNT_KGRH_RR_Herglotz",
+  "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.NativeHVR_Attachment",
+  "ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.CX_NativeHVR_Admission",
+]
