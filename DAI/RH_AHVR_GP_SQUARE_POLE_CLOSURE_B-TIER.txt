@@ -3614,3 +3614,96 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Sections 59–60.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+61. COMPLETED-XI JET TRANSPORT TO THE AHVR ZERO RESOLVENT
+================================================================================
+
+This section makes the functional-equation bridge in Sections 407–410
+explicit at the level of finite derivative jets.
+
+Define the completed prefactor
+  A(s):=(1/2)*s*(s-1)*pi^(-s/2)*Gamma(s/2),
+so
+  xi(s)=A(s)*zeta(s).
+
+Put
+  R_xi(s):=xi'(s)/xi(s).
+
+The completed functional equation is
+  xi(s)=xi(1-s),
+hence
+  R_xi(s)=-R_xi(1-s).
+
+For q>=0 define the complete exponential Bell polynomials E_q by
+  E_0=1,
+  E_(q+1)=d/ds E_q + R_xi*E_q.
+Then
+  xi^(q)(s)=xi(s)*E_q(R_xi,R_xi',...,R_xi^(q-1)).
+
+Fix a Mellin shift j>=0 and coordinate (k,m), and put
+  w=2*k+2*j+3,
+  u=1-w=-2*k-2*j-2.
+
+The functional equation gives
+  zeta(w)=xi(1-w)/A(w)=xi(u)/A(w).
+
+Differentiating m times with respect to w, while using
+  xi^(q)(w)=(-1)^q xi^(q)(1-w),
+gives the exact finite formula
+  zeta^(m)(w)
+    =sum_(q=0)^m binom(m,q)*(-1)^q
+       xi^(q)(u)*(A^(-1))^(m-q)(w).
+
+Substitute the Bell representation:
+  zeta^(m)(w)
+    =xi(u)*sum_(q=0)^m binom(m,q)*(-1)^q
+       E_q(R_xi(u),R_xi'(u),...,R_xi^(q-1)(u))
+       *(A^(-1))^(m-q)(w).
+
+For q=0 use E_0=1. The factor xi(u) is obtained from the normalized
+Hadamard product / completed functional equation; it is not
+determined by the logarithmic derivative alone without a normalization.
+
+Under RH, the zero-resolvent representation is
+  R_xi(s)
+    =B+sum_rho (1/(s-rho)+1/rho),
+with the canonical paired summation convention. Its derivatives
+for q>=1 are
+  R_xi^(q)(s)
+    =(-1)^q*q!*sum_rho (s-rho)^(-(q+1)),
+again in the canonical convergence sense.
+
+At u=-2*k-2*j-2 these are resolvent evaluations at negative even
+integers. These are regular points of xi; the trivial zeros of zeta
+are canceled by the Gamma factor in A(s).
+
+Therefore every selected shift-matrix entry
+  zeta^(m)(2*k+2*j+3)
+is an explicit finite expression in:
+  - xi(u) from the normalized completed zero product;
+  - AHVR zero-resolvent jets R_xi^(q)(u);
+  - explicit derivatives of A^(-1) at the positive odd integer w.
+
+This supplies an exact finite coordinate adapter from the Mellin
+shift-pole receiver to AHVR zero-resolvent data.
+
+SCOPE:
+  - This is a functional-equation / Hadamard coordinate identity.
+  - RH places the nontrivial zeros on the critical line, allowing
+    the resolvent to be expressed using real ordinates gamma.
+  - The identity does not assert that the resolvent values vanish.
+  - It does not derive relation-sensitive Mellin pole cancellation.
+  - The selected finite receiver still needs those cancellations
+    as an independent analytical input.
+
+The AHVR source identity with xi'/xi is initially established in
+Re(s)>1; the completed functional equation and meromorphic
+continuation provide the extension to the negative even evaluation
+points. Exact source-level formal integration remains separate.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Section 61.
+
+Remaining WX endpoints: 1
