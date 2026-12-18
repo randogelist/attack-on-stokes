@@ -504,3 +504,82 @@ The previous broad PrimeToPFunctionalRigidity label is superseded by PrimeCoeffi
 The new correction source remains PREPARED / UNVERIFIED. No Lean build or native worker receipt covers it.
 
 Remaining WX endpoints: 1
+
+## 13. Analytical-arithmetic parent PreLean: exact source restriction
+
+New module:
+  PreLean/Framework/FDSP2PrimeRowSlice.lean
+
+The former abstract FDSP2PrimeRowDonor was replaced by a restriction of
+the actual source theorem:
+  FDSN_ARITHMETICS_FDSP2_PRIME_ROWS
+  (underlying Hyper.prime_rows_independent).
+
+The selected injective index map is:
+  (k,m) ↦ Jet(h=2*k+3, t=t₀>0, m=m, l=0).
+
+Derived theorem:
+  fdsp2_ozdi_deformed_rows_independent.
+
+This restriction is a theorem composition from the existing FDSP2/FDSN
+source. It is not a new AX/CX.
+
+The exact common-factor adapter remains:
+  SelectedSliceWeightIdentity:
+    twistedRow(selectedJet,p)
+      = weightFunction(t₀/p²) * ozdiArithmeticRow(k,m,p).
+
+Once this identity is proved, the generic common-factor lemma transfers
+the selected FDSP2 row LI to the ordinary OZDI prime rows. The factor
+is independent of (k,m) at fixed p. The complex-log/cpow normalization
+has not yet been Lean-checked; do not mark the ordinary row LI passed.
+
+The parent Inputs structure now carries actual FDSP2 parameters and
+the explicit selected-slice identity rather than an abstract donor.
+
+## 14. Principal AHVRPNT donor: exact scope
+
+Source revision:
+  AHVRPNT@03d04eadf1a3f54943ee2020a54492f552deaab7
+
+Principal theorem:
+  AHVR.principal_zeroCountingMeasure_from_primePowerMoments
+
+Output:
+  weightedStatistic (fun t =>
+    (primeMomentResponse principal (width X) t).re) f
+  → zeroStatistic principal f
+for every compactly supported continuous real test function f.
+
+Relevant companion endpoints:
+- primePowerMoment_summable_norm;
+- eulerGerm_iteratedDeriv_eq_primePowerMoment;
+- hasSum_primeMomentResponse;
+- primeMomentResponse_eq_taylorResponse;
+- principal_zeroCountingMeasure_from_continuedPrimePowers.
+
+Scope correction:
+- the general character theorem zeroCountingMeasure_from_primePowerMoments
+  consumes full AHVR explicitly;
+- the principal theorem has no explicit full-AHVR parameter and uses
+  principal_character_ahvr / the principal xi witness.
+
+This weak-convergence output does not by itself imply the P-dependent
+square-boundary estimate. The missing adapter must identify the
+P-gradient prime-power transform with a test functional of the actual
+weightedStatistic and derive the required boundary control. That
+identity is not currently established.
+
+## 15. Current parent checkpoint status
+
+- FDSP2 selected-slice independence: derived by restriction of source theorem.
+- Selected-slice common-factor identity: open Lean adapter.
+- FDSN prime derivation identity D_p(G_P)(1)=coefficient(P,p-1): source theorem, native execution status UNKNOWN per FDSN audit.
+- Principal AHVRPNT prime-moment reconstruction: exact source donor identified.
+- P-gradient-to-AHVRPNT statistic transform: open.
+- RH/cofinal-QQRH uniform estimate and P-dependent boundary receiver: open.
+- Parent OZDI_ANALYTICAL_ARITHMETIC_CLOSURE: PRELEAN, uncompiled.
+
+No native worker request or Lean execution is claimed for this revision.
+
+Remaining WX endpoints: UNKNOWN
