@@ -3445,3 +3445,38 @@ SUBMITTED is confirmed. QUEUED/RUNNING/FINISHED remain UNKNOWN.
 No native build, status poll, or kernel verification is claimed.
 
 Remaining WX endpoints: 7
+
+
+CI REPAIR — NARROW FDSP OSCULATING TARGET
+-----------------------------------------
+
+The prior Lake library listed BoundaryJetCoefficients and OsculatingPrelude
+as two roots. This was redundant: OsculatingPrelude already imports
+BoundaryJetCoefficients, so the normal Lean import closure compiles the
+adapter as a dependency.
+
+The library now has one root:
+  SecondgenFdsp.OsculatingPrelude
+
+The exact native request targets that module directly:
+  +SecondgenFdsp.OsculatingPrelude:leanArts
+
+Fresh immutable Worker-02 request:
+  request_id = secondgen-fdsp-osculating-e02-r3
+  repository = randogelist/attack-on-stokes
+  source commit = 8d96f3795e58b7ed211114711bd655dcc9b32d02
+  package = secondgen-fdsp
+  target = +SecondgenFdsp.OsculatingPrelude:leanArts
+  worker = leaner-e-02
+
+The Lake file, manifest, toolchain and both Lean source modules were
+read back at the exact source commit. The request file was also read back
+and all five fields verified.
+
+R1 and R2 remain immutable historical requests; R3 is the narrow module
+check against the corrected one-root configuration.
+
+SUBMITTED is confirmed. QUEUED/RUNNING/FINISHED remain UNKNOWN.
+No status polling, native build or kernel verification is claimed.
+
+Remaining WX endpoints: 7
