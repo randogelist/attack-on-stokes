@@ -1,0 +1,169 @@
+# FDSN_OZDI_EQUIVALENCE_CLOSURE — conditional equivalence PreLean
+
+Target: FDSN_OZDI_EQUIVALENCE_CLOSURE
+Parent: FDSN_ARITHMETICS
+Receiver: FDSN_OZDI_TRANSFER / FunctionalAnnihilation / OZDI
+Mode: PreLean
+Status: interface and obligation map prepared; no equivalence theorem claimed
+Active CX candidate: FDSN_OZDI_FAITHFUL_SPECIALIZATION
+Dual Hermite–Biehler: excluded
+
+## 1. User's requested target
+
+The intended result is
+
+  CX_FDSN_OZDI_FAITHFUL_SPECIALIZATION
+    -> (FDSN_ARITHMETICS_OZDI ↔ PFA ↔ OZDI).
+
+The left endpoint must be the exact OZDI specialization of the
+FDSN relative-independence theorem, not an informal identification
+with every theorem in the generic FDSN package.
+
+## 2. Exact existing FDSN endpoint
+
+The current theorem in
+Irrationality-operator/FDSN_ARITHMETICS/Spine/RelativeRank.lean is
+
+  FDSN_ARITHMETICS (ω b σ c hb) :
+    AlgebraicIndependent
+      (coefficientField ω b c.val)
+      (jetInField ω b c.val).
+
+This is algebraic independence of FDSP2 jet germs over a
+nontrivial coefficient field inside a fraction field of a generated
+germ algebra.
+
+It is not, by itself:
+- algebraic independence over ℚ;
+- numerical independence of ζ^(m)(2k+3);
+- the arithmetic-function algebraic independence of the separate
+  FDSN prime criterion.
+
+The endpoint types must not be conflated.
+
+## 3. Why a specialization condition is necessary
+
+A Dirichlet-series transform can turn Dirichlet convolution into
+multiplication of analytic functions. For the proposed OZDI rows,
+
+  Q_(k,m)(n)=(-log n)^m/n^(2k+3), n≥2,
+
+one formally has, in a half-plane of absolute convergence,
+
+  Σ_(n≥2) Q_(k,m)(n)n^(-s)
+    = ζ^(m)(s+2k+3) - δ_(m,0).
+
+But this identity alone does not give an equivalence at s=0:
+1. the FDSN relative coefficient field is not known to be algebraic
+   over ℚ;
+2. the relevant FDSP2 jet family has not been identified with the
+   full OZDI derivative family by an index-preserving map;
+3. evaluation/specialization at s=0 need not be injective on a
+   germ or fraction field;
+4. algebraic independence over a larger coefficient field is not
+   automatically equivalent to algebraic independence over ℚ.
+
+Therefore the reverse implication PFA -> full FDSN_ARITHMETICS
+cannot be inferred from the current prime-derivation identity.
+
+## 4. The explicit CX condition to investigate
+
+Freeze the candidate name:
+
+  CX_FDSN_OZDI_FAITHFUL_SPECIALIZATION.
+
+It has three independently auditable components.
+
+### FS-01: family identification
+
+An explicit index map from the FDSN jet family to the OZDI rows,
+together with an identity identifying the corresponding Dirichlet
+germs with the completed/shifted zeta derivative functions.
+
+### FS-02: coefficient-base compatibility
+
+A theorem describing the FDSN coefficientField under the proposed
+specialization. For equivalence with numerical algebraic
+independence over ℚ, one needs an appropriate algebraic-base
+comparison (for example, proof that the specialized coefficient
+field is algebraic over ℚ, or a stronger exact base-field
+identification). This is not currently established.
+
+### FS-03: faithful specialization
+
+A specialization map from the relevant generated germ fraction
+field to the numerical target must preserve and reflect polynomial
+relations on the selected family. Injectivity on the generated
+field is a sufficient route if the map is actually defined and
+compatible with the coefficient base.
+
+These are explicit conjectural inputs, not AX/BX facts.
+
+## 5. The desired conditional theorem
+
+After FS-01 through FS-03 are proved or explicitly admitted as CX,
+the intended theorem is
+
+  CX_FDSN_OZDI_FAITHFUL_SPECIALIZATION
+    -> (FDSN_ARITHMETICS_OZDI ↔ OZDI).
+
+The already native-work-passed receiver theorem supplies
+
+  OZDI ↔ PFA.
+
+Thus the desired chain is
+
+  CX_FDSN_OZDI_FAITHFUL_SPECIALIZATION
+    -> (FDSN_ARITHMETICS_OZDI ↔ PFA ↔ OZDI).
+
+Here FDSN_ARITHMETICS_OZDI means only the exact specialization of
+the FDSN relative-independence endpoint identified by FS-01/02/03.
+It does not mean every generic FDSN theorem or the unrelated
+FDSP2 relative-rank corollaries.
+
+## 6. What is already available
+
+- FDSN prime derivations and prime coefficient criterion.
+- FDSN_ARITHMETICS relative-independence theorem, with exact
+  statement and coefficient field documented in RelativeRank.lean.
+- OZDI-specific identity D_p(G_P)(1)=b_P(p-1) prepared in
+  FDSN_OZDI_PRIME_LIFT/PrimeLift.lean.
+- Numerical receiver equivalence OZDI ↔ PFA with a native work
+  pass on its exact earlier source revision.
+- Conditional relation-sensitive equivalence under the prime-row
+  hypothesis prepared in FDSN_OZDI_PRIME_LIFT/Equivalence.lean;
+  that newer source revision is not yet compiled.
+
+## 7. PreLean module plan
+
+Proposed target folder:
+  Irrationality-operator/FDSN_OZDI_EQUIVALENCE_CLOSURE/
+
+Modules:
+- Condition.lean — explicit FS-01/02/03 CX interfaces.
+- FamilyIdentification.lean — index map and Dirichlet-series identity.
+- CoefficientBase.lean — algebraic-base compatibility.
+- FaithfulSpecialization.lean — relation-preserving specialization.
+- ConditionalEquivalence.lean — final conditional biconditional.
+- main.lean — opt-in public root.
+- AdmissionCheck.lean — declaration and axiom checks.
+
+Do not insert sorry or unapproved axioms. The condition may
+remain an explicit CX parameter until independently established.
+
+## 8. Evidence and active obligations
+
+| ID | Obligation | Status |
+|---|---|---|
+| FS-01 | Identify exact FDSN jet family with OZDI derivative rows | WX |
+| FS-02 | Compare coefficientField with ℚ/algebraic extension | WX |
+| FS-03 | Prove faithful specialization on generated germ field | WX |
+| FS-04 | Derive conditional algebraic-independence equivalence | Depends on FS-01–03 |
+| FS-05 | Compose with OZDI ↔ PFA | Existing native work pass, exact old revision |
+
+The previous prime-row condition is sufficient for the
+relation-sensitive FDSN receiver equivalence already defined. It
+does not by itself prove the reverse implication to the full
+FDSN_ARITHMETICS relative-field theorem.
+
+Remaining WX endpoints: 3
