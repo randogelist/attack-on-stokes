@@ -70,7 +70,10 @@ theorem dirichletCoeff_zero_of_PNT_DAI
     have hzero : pGradientVonMangoldtTransform P (x : ℂ) = 0 := by
       rw [← hReconstruction P (x : ℂ) hx']
       exact hPNT_DAI P hP (x : ℂ) hx'
-    simpa only [pGradientVonMangoldtTransform, LSeries_zero] using hzero
+    change LSeries (pGradientDirichletCoeff P) (x : ℂ) =
+      LSeries (0 : ℕ → ℂ) (x : ℂ)
+    rw [LSeries_zero]
+    exact hzero
   exact LSeries.eq_of_LSeries_eventually_eq
     hAbscissa hZeroAbscissa hEvent hn
 
