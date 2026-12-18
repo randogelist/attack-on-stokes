@@ -1,3 +1,8 @@
+> SCOPE NOTICE: These identities support the restricted FDSP₂ PARTIAL_SCHANUEL
+> +1 route. The differential Ax chain below is optional for classical
+> SCHANUEL and is not the universal proof spine. See
+> [../SCHANUEL/README.md](../SCHANUEL/README.md).
+
 # PARTIAL_SCHANUEL — base identities
 
 ## 1. FDSP₂ arithmetic deformation
