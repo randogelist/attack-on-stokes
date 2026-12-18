@@ -332,6 +332,10 @@ roots = ["FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck"]
 globs = [
   "FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosure",
   "FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentAdapter",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentInterchange",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.MomentPrimeRecovery",
+  "FDSN_OZDI_PRIME_LIFT.PrimeLift",
 ]
 
 
