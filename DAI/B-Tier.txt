@@ -15282,3 +15282,228 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+127. PRIME-DILATION GP MEASURE — EXACT ARITHMETIC REALIZATION OF THE EULER TANGENT GRAM
+================================================================================
+
+This section gives an exact arithmetic-measure realization of the
+local Euler tangent columns from Sections 118 and 125. It is the
+first explicit bridge from the Euler deformation Jacobian to the
+GP atomic measure. It also identifies precisely what remains
+before this becomes the common GP/SOLOBOLO Hilbert-carrier bridge.
+
+127.1 GP ATOMIC MEASURE AND FEATURES
+
+Use the GP atomic measure:
+  Omega=[0,1] x [0,infinity),
+  mu_GP=sum_(n>=1)n^(-3) delta_(n^(-2),log n).
+
+For finite coordinate i=(k,m), define:
+  phi_(k,m)(x,y)=x^k(-y)^m.
+
+Then:
+  integral phi_(k,m) d mu_GP
+    =sum_(n>=1)n^(-3)n^(-2k)(-log n)^m
+    =zeta^(m)(2k+3).
+
+All moments are absolutely convergent.
+
+127.2 PRIME-POWER DILATION OF THE GP MEASURE
+
+For a prime p and integer r>=1 define:
+  tau_(p,r)(x,y)=(p^(-2r)x,y+r log p).
+
+Define the weighted pushforward measure:
+  mu_(p,r)=p^(-3r)(tau_(p,r))_*mu_GP.
+
+For every finite feature:
+  integral phi_(k,m) d mu_(p,r)
+    =p^(-r(2k+3))
+       sum_(n>=1)n^(-3-2k)
+          (-(log n+r log p))^m
+    =sum_(n>=1)
+       (-(log(p^r n)))^m/(p^r n)^(2k+3).
+
+The last expression is exactly:
+  partial_s^m [p^(-rs)zeta(s)]_(s=2k+3).
+
+Thus multiplicative dilation of the atomic GP measure realizes
+the prime-power Euler shift exactly.
+
+127.3 LOCAL EULER TANGENT AS A SIGNED DILATION MEASURE
+
+For Re(s)>0:
+  g_p(s)=log(1-p^(-s))
+        =-sum_(r>=1)p^(-rs)/r.
+
+Therefore:
+  zeta(s)g_p(s)
+    =-sum_(r>=1)(1/r)p^(-rs)zeta(s).
+
+Differentiating m times at s_k=2k+3 gives:
+  delta_p(k,m)
+    =partial_s^m[zeta(s)g_p(s)]_(s=s_k)
+    =-sum_(r>=1)(1/r)
+       integral phi_(k,m) d mu_(p,r).
+
+Define the signed locally finite measure:
+  nu_p=-sum_(r>=1)(1/r)mu_(p,r).
+
+For every finite set of coordinates, all required moments of nu_p
+converge absolutely because the r-th moment is bounded by:
+  C_(k,m) r^m p^(-r(2k+3)),
+up to a fixed polynomial in log p. Hence:
+  delta_p(k,m)=integral phi_(k,m)d nu_p.
+
+This is an exact GP measure realization of the local Euler
+first-variation column.
+
+127.4 PRIME-INDEXED TANGENT MATRIX
+
+For selected primes p_1,...,p_d and finite support I, the Euler
+Jacobian from Section 125 is:
+  J_(i,j)=integral phi_i d nu_(p_j).
+
+Thus J is the finite pairing matrix between:
+  - the P-native GP feature family {phi_i};
+  - the prime-dilation signed measures {nu_(p_j)}.
+
+Section 118 proves that the selected prime columns can be chosen
+so that det J!=0.
+
+This is stronger than an abstract matrix construction: every
+column has an explicit arithmetic measure and prime-power
+dilation expansion.
+
+127.5 POSITIVE PRIME-DILATION GRAM
+
+Define the tangent Gram matrix:
+  G_E=conjugate(J) J^T.
+
+Then:
+  (G_E)_(i,l)
+    =sum_(j=1)^d conjugate(J_(i,j))J_(l,j).
+
+For any a in C^I:
+  a^*G_E a=||J^T a||^2.
+
+Since J is invertible:
+  G_E is Hermitian positive definite,
+and:
+  a^*G_E a>0 for every a!=0.
+
+For a minimal polynomial relation P(Z_I)=0:
+  a=grad P(Z_I)!=0,
+so the leading normalized Euler deformation energy is:
+  lim_(r downarrow 0)(d+1)E_P(r)/r^2
+    =a^*G_E a>0.
+
+This identifies the Section 126 positive energy with an explicit
+finite prime-dilation Gram.
+
+127.6 CONNECTION TO THE COMMON SOLOBOLO CARRIER
+
+The common SOLOBOLO carrier from GAB v36 has:
+  H=L^2((0,1),dx/(1-x)),
+  S=M_x,
+  D=M_(-log x),
+and vectors:
+  psi_r(x)=(-log x)^(r+1)/sqrt((2r+2)!).
+
+Its mixed moments reproduce the same odd-zeta tails and derivative
+moments. The GP atomic measure and the SOLOBOLO continuous measure
+therefore agree on the specified finite moment family after the
+exact normalization maps are applied.
+
+However, equality of these moments alone does not identify the
+prime-dilation signed measures nu_p as vectors or bounded
+functionals on the common SOLOBOLO Hilbert space. To obtain that
+stronger attachment one must prove:
+  - the pushforward/dilation functional is bounded on the selected
+    polynomial feature span in the SOLOBOLO norm;
+  - its norm is controlled uniformly in p or with an explicit
+    p-dependent bound;
+  - the resulting Riesz representative has the exact moments
+    delta_p(k,m);
+  - the finite prime-dilation Gram agrees with the Euler Jacobian
+    Gram under the common-carrier unitary.
+
+This is the precise GP-to-SOLOBOLO adapter, not an automatic
+consequence of moment equality.
+
+127.7 CONNECTION TO KING / AHVR
+
+The matrix J has two exact descriptions:
+  (i) local Euler-factor derivative of the finite zeta-jet map;
+  (ii) pairing of P-native GP features with prime-dilation measures.
+
+Therefore:
+  G_E=conjugate(J)J^T
+is an arithmetic prime-indexed positive Gram.
+
+A KING realization would need to identify the selected measures
+nu_(p_j) with its arithmetic packet vectors and preserve this Gram.
+An AHVR realization would need to identify their dilation
+correlations with the corresponding prime/zero resolvent pairings.
+
+No such isometry or zero-resolvent identity is asserted yet.
+
+127.8 WHAT THIS ADDS TO THE TOTAL CLOSURE
+
+The local Euler chart is no longer merely a finite-dimensional
+analytic deformation. Its tangent columns have an exact GP
+prime-power dilation realization.
+
+The total finite chain is now:
+  GP atomic measure
+    -> prime-power dilation measures nu_p
+    -> Euler tangent Jacobian J
+    -> positive Gram G_E
+    -> positive deformation energy
+    -> conditional gradient contradiction.
+
+The still-missing provider remains:
+  Relation(P) -> E_P(r)=o(r^2),
+or equivalently the fixed-observable tangency admission.
+
+The positive Gram proves the opposite asymptotic for a hypothetical
+minimal relation. It does not itself produce the zero-energy
+estimate.
+
+127.9 TEN-OBLIGATION SUBSPINE — PRIME-DILATION GRAM ADAPTER
+
+127.9.01 Define the GP atomic measure and feature family.
+127.9.02 Prove the zeta-derivative moment identity.
+127.9.03 Define tau_(p,r) and its weighted pushforward.
+127.9.04 Compute the exact dilated feature moments.
+127.9.05 Sum over r with Möbius/logarithmic Euler weights.
+127.9.06 Prove absolute convergence of the signed dilation moments.
+127.9.07 Identify each Euler Jacobian entry as a GP pairing.
+127.9.08 Prove the selected prime matrix is invertible.
+127.9.09 Compute the positive Gram and deformation-energy coefficient.
+127.9.10 Construct the bounded Riesz/King/AHVR adapter or retain it
+         as an explicit open bridge.
+
+127.10 STATUS
+
+Derived on paper:
+  - exact prime-power dilation formula for GP atomic moments;
+  - signed prime-dilation measure representation of local Euler jets;
+  - identification of the Euler Jacobian with a finite GP pairing matrix;
+  - positive definite prime-dilation Gram;
+  - exact equality of its quadratic form with the leading
+    deformation-energy coefficient.
+
+Open:
+  - bounded realization of nu_p on the common SOLOBOLO Hilbert carrier;
+  - equality of the GP prime-dilation Gram with a KING/AHVR Gram;
+  - relation-sensitive zero-energy/tangency admission;
+  - Lean formalization and verification.
+
+No numerical OZDI conclusion is claimed.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
