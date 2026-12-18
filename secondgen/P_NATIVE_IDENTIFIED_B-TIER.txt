@@ -6,6 +6,25 @@ Target: P_NATIVE_IDENTIFIED
 Parent architecture: P_NATIVE_IDENTIFIED -> P_FUNCTIONAL_MANGOLDT_AHVR_COHERENCE -> EFSC
 Status: active B-Tier; no A-Tier claim
 
+## Principal AHVRPNT finite transfer and late responses, 2026-12-18 UTC
+
+Source 69bc57e6bdf6066442c52b7c03d8c6d0ac205e30 passed
++PreLean.Spine.Admission.PAHVRPNT:leanArts on leaner-e-01.
+https://github.com/randogelist/test/actions/runs/50413272565/job/155544903129
+
+The same shifts support separate finite cutoffs on the prime-power and
+zero sides. A linear isomorphism transfers the truncated moments to the
+corrected compact zero samples. For any nonzero finite gradient the
+first surviving prime power controls the asymptotic response and the
+limit of consecutive ratios. A sufficiently large arithmetic cutoff
+gives one exponential separation threshold per coordinate set.
+
+The theorem algebraicIndependent_iff_ahvr_diagonal in PAHVRPNT.lean
+equates numerical algebraic independence with the following condition.
+For each finite relation, |M_p(2r)| <= (r+1)^(-2r) must hold for infinitely
+many r. The proof establishes the equivalence only. Establishing this
+bound for all finite relations remains open.
+
 ## Principal AHVRPNT finite windows, 2026-12-18 UTC
 
 Source 153cce9e9942ac95e9ad50b5e8b6e5b9b6b61411 passed

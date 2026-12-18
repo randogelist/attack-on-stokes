@@ -221,11 +221,11 @@ uses the pinned [AHVRPNT prime-power moments](../LeanCutout/AHVRPNT/03d04eadf1a3
 for the character of conductor one. The original shifted zeta tangent and the
 new prime-power moment tangent have different weights.
 
-[Source `153cce9e99`](https://github.com/randogelist/attack-on-stokes/commit/153cce9e9942ac95e9ad50b5e8b6e5b9b6b61411)
-passed the native work check on `leaner-e-01` on 2026-12-18 at 23:43 UTC.
-[Request `secondgen-pahvrpnt-153cce9e99-e01`](https://github.com/randogelist/test/blob/f1e768d17a93e5f6dbb06e5ecfb75ab9829da6db/requests/secondgen-pahvrpnt-153cce9e99-e01.json)
+[Source `69bc57e6bd`](https://github.com/randogelist/attack-on-stokes/commit/69bc57e6bdf6066442c52b7c03d8c6d0ac205e30)
+passed the native work check on `leaner-e-01` on 2026-12-18 at 23:50 UTC.
+[Request `secondgen-pahvrpnt-69bc57e6bd-e01`](https://github.com/randogelist/test/blob/be01ec44fc6fdf16f04d30d0b663421723afa323/requests/secondgen-pahvrpnt-69bc57e6bd-e01.json)
 built `secondgen` target `+PreLean.Spine.Admission.PAHVRPNT:leanArts`
-with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50412237119/job/155541448141).
+with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50413272565/job/155544903129).
 The receipt covers this target at that revision.
 
 Write $g_{k,m}=(\partial_{k,m}p)(Z)$ and keep the GP indexing $N=n+1$ from
@@ -368,5 +368,68 @@ subdisk as the provider's width index $X$ tends to infinity.
 The prime moments themselves use infinite series.
 
 The proofs give no numerical shifts, radius threshold or condition number.
-The scalar reconstruction leaves the operator intertwining problem open.
-Deriving vanishing of the samples from $p(Z)=0$ also remains open.
+
+### Finite prime sums and compact zero statistics
+
+For the selected shifts $2q_r$ define the [truncated moments](PreLean/Spine/Admission/PAHVRCutoff.lean)
+
+$$
+y_N(p)_r=\sum_{n=0}^{N-1}\Lambda(n+1)\beta_n x_n^{q_r}.
+$$
+
+Only prime powers up to $N$ contribute. These are direct truncations of
+the arithmetic moments. The index $N$ is independent of AHVRPNT's width
+index $X$ above.
+
+[`exists_ahvr_finite_transfer`](PreLean/Spine/Admission/PAHVRPNT.lean)
+gives thresholds $N_0,R_0$ depending on the selected measurements.
+For all $N\ge N_0$ and $R\ge R_0$, linear isomorphisms $D_N$ and $T_{N,R}$
+work simultaneously for every polynomial on $I$.
+
+$$
+D_N y_N(p)=v,\qquad
+T_{N,R}y_N(p)=W_Rv,\qquad
+P_p(z)=\sum_{i\in I}(D_N y_N(p))_i F_i(z)\quad (|z|<1).
+$$
+
+The inverse norms $\|D_N\|$ are uniformly bounded. This is a finite
+change of coordinates through the gradient $v$. Both sample families
+depend on $v$, and the functions $F_i$ still contain infinite series.
+The proof gives neither a numerical cutoff nor an operator intertwiner
+on the full AHVR space.
+
+### Late shifts and polynomial relations
+
+Set $m_r=M_p(2r)$ and $b_n=\Lambda(n+1)\beta_n$. If the gradient on $I$
+is nonzero, let $k$ be the first index with $b_k\ne0$. Then $k+1$ is a
+prime power and [the leading term and consecutive ratio](PreLean/Spine/Admission/PAHVRAsymptotic.lean) satisfy
+
+$$
+\frac{m_r}{x_k^r}\longrightarrow b_k,\qquad
+\frac{m_{r+1}}{m_r}\longrightarrow x_k=(k+1)^{-2}.
+$$
+
+Every sufficiently late response is nonzero for this polynomial.
+An [invertible arithmetic cutoff](PreLean/Spine/Admission/PAHVRPNT.lean)
+forces $k<N$, so the single threshold $(N+1)^{-2r}$ works for all $p$ on
+$I$. Falling below or meeting that threshold infinitely often is equivalent
+to vanishing of the gradient. The starting index for strict separation can
+depend on $p$.
+
+If the jets are algebraically dependent over $\mathbb Q$, a
+[nonzero relation of least degree](PreLean/Spine/Admission/PAHVRRelation.lean)
+has nonzero evaluated partial derivatives at every variable that occurs
+in it. Applying the results above yields three
+[equivalent criteria for algebraic independence](PreLean/Spine/Admission/PAHVRPNT.lean).
+Each criterion quantifies over every finite set $I$ and every polynomial
+relation $p(Z)=0$ supported on $I$.
+
+* `algebraicIndependent_iff_ahvr_recurrence` requires $m_r=0$ infinitely often.
+* `algebraicIndependent_iff_ahvr_small_subsequences` requires
+  $|m_r|<\varepsilon a^{-2r}$ infinitely often for each prime power $a$
+  and each $\varepsilon>0$. The subsequence may depend on both.
+* `algebraicIndependent_iff_ahvr_diagonal` uses the single explicit test
+  $|m_r|\le (r+1)^{-2r}$ infinitely often.
+
+The equivalences leave the arithmetic smallness condition open.
+Numerical algebraic independence of the evaluated jets remains unproved.
