@@ -121,3 +121,10 @@ port or a cross-toolchain-neutral arithmetic bridge.
 
 Both are complete on-paper candidates; their Lean formalizations remain
 unwritten/unverified.
+
+The Mathlib interface for the final GP-to-zeta identification has now been
+source-inspected. The intended route uses
+`zeta_eq_tsum_one_div_nat_cpow`, `LSeries_iteratedDeriv`,
+`LSeries.logMul`, and `LSeries_smul`. The detailed adapter plan is
+`GP_ZETA_LSERIES_BRIDGE.md`. This is a formalization plan, not an
+elaborated theorem.
