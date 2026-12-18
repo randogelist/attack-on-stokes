@@ -1,9 +1,8 @@
 TARGET: PNT_DAI => OZDI conditional hypothesized closure
 BRANCH: main
 MODE: PRELEAN PREFIX
-STATUS: SOURCE PREPARED; STATIC INSPECTION ONLY
-NO WORKER SUBMISSION
-NO LEAN EXECUTION
+STATUS: PREFIX SUBMITTED TO NATIVE WORKER 01; COMPILATION PENDING
+STATIC INSPECTION COMPLETED
 NO KERNEL CLAIM
 
 # PNT-DAI => OZDI — Staged PreLean Prefix
@@ -150,5 +149,44 @@ The next operation, if authorized, is to submit the exact prefix
 target to the selected native E worker. Do not submit the full
 conditional closure target until the prefix identifies and clears
 each dependency stage.
+
+Remaining WX endpoints: UNKNOWN
+
+
+## Native prefix admission
+
+Immutable request:
+  pntdai-prefix-e01-20261218
+
+Scheduler:
+  randogelist/test / main
+
+Scheduler publication commit:
+  a1771f9d1a4fb50eda40318d2427014d5c38b38d
+
+Exact request binding:
+  source repository: randogelist/attack-on-stokes
+  source commit: 693ba1fb2da48f0aaec539ca656c76aba6398661
+  package: BKQRH_OZI
+  target:
+    +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefixCheck:leanArts
+  worker:
+    leaner-e-01
+
+Request readback matched the immutable five-field binding.
+One-shot workflow lookup returned no run:
+  SUBMITTED: publication acknowledged;
+  QUEUED: not observed;
+  RUNNING: not observed;
+  FINISHED: not observed;
+  exit code: UNKNOWN;
+  axiom audit: UNKNOWN.
+
+No local Lean/Lake/kernel execution was performed. No runner restart,
+cache mutation, or duplicate request was made.
+
+The first native result must identify the earliest failing prefix
+module. Do not treat the complete target as passed unless all five
+prefix modules and their axiom checks complete.
 
 Remaining WX endpoints: UNKNOWN
