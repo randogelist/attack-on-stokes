@@ -105,3 +105,17 @@ FDSN_CHARACTER_ORBIT_RIGIDITY: prove a hypothetical kernel element
 Q(a) with χ₀(Q(a))=0 has χ₀(T_t Q(a))=0 on an interval, or supply
 another independent arithmetic rigidity mechanism. This is only a
 sufficient route; no such orbit propagation is proved.
+
+ORBIT TAYLOR FORMULA
+For A f(n)=-(log n)f(n), A(a_(k,m))=a_(k,m+1). Let δ be the
+polynomial derivation δX_(k,m)=X_(k,m+1). Then
+G_P^(r)(0)=χ₀((δ^r P)(a)) for every finite r, with G_P(t)=χ₀(T_tP(a)).
+This is justified by absolute local uniform convergence on Re(t)>-2.
+
+CORRECTION — ZERO PROPAGATION IS NOT DERIVED
+G_P(0)=0 gives only the zeroth Taylor coefficient. Minimal degree does
+not force higher orbit derivatives to vanish because δ preserves total
+polynomial degree. The implication G_P(0)=0 => G_P≡0 is still an
+unproved special arithmetic rigidity assertion and cannot be inferred
+from the commutator or germ independence. The sole WX remains the
+nonvanishing of χ₀(P(a)) for every nonzero finite rational polynomial P.
