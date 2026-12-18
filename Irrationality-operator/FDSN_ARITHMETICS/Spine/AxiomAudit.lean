@@ -1,0 +1,23 @@
+import FDSN_ARITHMETICS.main
+
+/-!
+# FDSN_ARITHMETICS exact declaration and axiom audit
+
+Compile this module in the same pinned environment as the target. The output
+must be retained against the exact source commit and inspected before any
+evidence promotion.
+-/
+
+#print axioms NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics.FDSN_ARITHMETICS_PRIME_DERIVATION
+#print axioms NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics.primeDerivation
+#print axioms NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics.primeDerivation_leibniz
+#print axioms NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics.primeDerivation_extract
+#print axioms NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics.FDSN_ARITHMETICS_PRIME_CRITERION
+#print axioms NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics.FDSN_ARITHMETICS_FDSP2_PRIME_ROWS
+#print axioms NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics.FDSN_ARITHMETICS_FDSP2_ROW_ALGEBRAIC_INDEPENDENCE
+#print axioms NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics.FDSN_ARITHMETICS_FDSP2_GERMS
+#print axioms NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics.FDSN_ARITHMETICS
+#print axioms NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics.FDSN_ARITHMETICS_ZETA
+#print axioms NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics.FDSN_ARITHMETICS_CHARACTER
+#print axioms NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics.FDSN_ARITHMETICS_GERMS
+#print axioms NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics.FDSN_ARITHMETICS_FINITE_RELATIVE_RANK
