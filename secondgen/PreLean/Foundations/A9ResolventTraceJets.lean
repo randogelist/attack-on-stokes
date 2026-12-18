@@ -18,18 +18,29 @@ def resolventPower (m : ℕ) : ℕ := m + 1
 /-- Factorial coefficient in the m-th resolvent derivative. -/
 def resolventFactor (m : ℕ) : ℕ := Nat.factorial m
 
-/-- The first resolvent derivative law for a function into a normed
-algebra. This is the local identity to be iterated. -/
+/-- The first resolvent derivative law for a function into a complex
+normed algebra. This is the local identity to be iterated. -/
 def FirstResolventDerivativeLaw
-    {A : Type*} [NormedRing A] (R : ℝ → A) : Prop :=
-  ∀ x, HasDerivAt R (-(R x * R x)) x
+    {A : Type*} [NormedAlgebra ℂ A] (R : ℂ → A) : Prop :=
+  ∀ z, HasDerivAt R (-(R z * R z)) z
 
 /-- The m-th resolvent jet law, stated as the reusable target. -/
 def ResolventJetLaw
-    {A : Type*} [NormedRing A] (R : ℝ → A) : Prop :=
-  ∀ m x,
-    iteratedDeriv m R x =
-      ((-1 : ℝ) ^ m * (Nat.factorial m : ℝ)) •
-        (R x) ^ (m + 1)
+    {A : Type*} [NormedAlgebra ℂ A] (R : ℂ → A) : Prop :=
+  ∀ m z,
+    iteratedDeriv m R z =
+      (((-1 : ℂ) ^ m) * (Nat.factorial m : ℂ)) •
+        (R z) ^ (m + 1)
+
+/-- Spectral inverse-power summability required for a normal
+discrete-spectrum resolvent power to be trace-class. -/
+structure SpectralPowerSummability (λ : ℕ → ℂ) (q : ℕ) where
+  q_ge_two : 2 ≤ q
+  summableOnCompact :
+    ∀ K : Set ℂ, IsCompact K →
+      (∀ z ∈ K, ∀ n, z ≠ λ n) →
+      ∃ C : ℝ, 0 ≤ C ∧
+        ∀ z ∈ K,
+          Summable (fun n => ‖z - λ n‖ ^ (-(q : ℤ))) 
 
 end Secondgen.Foundations.A9
