@@ -3,7 +3,7 @@
 Status: PREPARED; not submitted and not compiled.
 Mode: DUMMY conditional closure.
 Source branch: main.
-Observed source head before this plan file: 5b249dbc805b7c9193339e8014957579cff41fa6.
+Current source head before this metadata refresh: d48e21008404a04baea994efce0327b444358b68.
 Package: Irrationality-operator.
 Lake library: PAdmissionOZIConditional.
 Toolchain: leanprover/lean4:v4.33.0.
