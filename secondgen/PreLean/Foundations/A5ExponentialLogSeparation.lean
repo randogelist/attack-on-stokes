@@ -1,6 +1,7 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # A5 — Finite exponential-logarithmic separation
@@ -17,7 +18,8 @@ namespace Secondgen.Foundations.A5
 
 def row {ι : Type*} (s : Finset ι)
     (c α : ι → ℝ) (m : ι → ℕ) (n : ℕ) : ℝ :=
-  ∑ i ∈ s, c i * (n : ℝ) ^ (-α i) * (Real.log (n : ℝ)) ^ (m i)
+  ∑ i ∈ s, c i * Real.rpow (n : ℝ) (-α i) *
+    (Real.log (n : ℝ)) ^ (m i)
 
 def DistinctPair {ι : Type*} (s : Finset ι)
     (α : ι → ℝ) (m : ι → ℕ) : Prop :=
@@ -31,7 +33,8 @@ def VanishesOnUnboundedRows {ι : Type*} (s : Finset ι)
 def LogPowerDecayTarget (δ : ℝ) (r : ℕ) : Prop :=
   0 < δ →
     Filter.Tendsto
-      (fun n : ℕ => (n : ℝ) ^ (-δ) * (Real.log (n : ℝ)) ^ r)
+      (fun n : ℕ => Real.rpow (n : ℝ) (-δ) *
+        (Real.log (n : ℝ)) ^ r)
       Filter.atTop (nhds 0)
 
 end Secondgen.Foundations.A5
