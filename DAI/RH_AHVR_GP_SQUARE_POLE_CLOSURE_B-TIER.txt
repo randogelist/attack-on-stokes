@@ -2438,3 +2438,67 @@ principal parts vanish. The missing relation-sensitive identity is
 unchanged.
 
 Remaining WX endpoints: 1
+
+================================================================================
+21. SOLOBOLO FOURIER–LAPLACE TEST FAMILY — COMPACT AHVR APPROXIMATION BRIDGE
+================================================================================
+
+The SOLOBOLO Gram Fourier transform in Sections 13–15 gives, for
+r,a,n>=0,
+  Fhat_(r,a,n)(gamma)
+    =(r+1)!/[sqrt((2r+2)!)*(a+n/2+i gamma)^(r+2)].
+
+These are explicit rational zero-ordinate kernels. They are not
+compactly supported, whereas the existing AHVR weak zero-counting
+theorem is stated for f in C_c(R,R).
+
+For each fixed (r,a,n), split real and imaginary parts and choose a
+smooth cutoff chi_T(gamma)=chi(gamma/T), with chi=1 on [-1,1]
+and chi=0 outside [-2,2]. Then
+  f_T(gamma)=chi_T(gamma) Re(Fhat_(r,a,n)(gamma))
+(and similarly for the imaginary part) belongs to C_c(R,R).
+
+Since
+  |Fhat_(r,a,n)(gamma)|=O_(r,a,n)(|gamma|^(-r-2)),
+and the zero count is N(T)=O(T log T), partial summation gives
+  sum_(|gamma|>T) multiplicity(gamma)
+       |Fhat_(r,a,n)(gamma)|
+    =O_(r,a,n)(T^(-r-1)log T).
+Thus the zero-side statistics of f_T converge absolutely to the
+full rational-kernel zero sum, with an explicit tail rate.
+
+The SOLOBOLO Fourier–Laplace Gram can therefore be expressed as
+an absolutely convergent sum of such rational-kernel pairings,
+provided the n-sum is retained and its convergence is handled by
+the existing positive diagonal estimate / polarization.
+
+OPEN PRIME-SIDE CUTOFF REMOVAL
+
+The AHVR theorem gives
+  primeStatistic(X,f_T) -> zeroStatistic(f_T)
+for each fixed T and compact test f_T. To pass T->infinity uniformly
+inside the X->infinity limit, one needs
+  lim_(T->infinity) limsup_(X->infinity)
+    |primeStatistic(X,Fhat)-primeStatistic(X,f_T)|=0,
+where primeStatistic is extended to the rational kernel by a
+well-defined improper integral.
+
+The current BoundaryPrimeEstimate only controls the truncation
+difference on each fixed compact set. It gives no uniform control
+on the tails |gamma|>T for this noncompact rational test. The missing
+input is a global-in-height bound for the approximate prime response,
+uniform in X and compatible with the |gamma|^(-r-2) decay.
+
+Therefore the exact finite-family transfer reduces to:
+  (i) compact-test AHVR weak convergence (available);
+  (ii) zero-side rational-kernel tail (derived);
+  (iii) prime-side uniform cutoff removal (open);
+  (iv) exact explicit-formula correction matching the SOLOBOLO Gram
+       and the P-dependent PFA square-pole functional (open).
+
+This is a sharper and more tractable formulation of the
+SOLOBOLO_AHVRPNT_FOURIER_LAPLACE_GRAM_TRANSFER subbridge. It does not
+identify the PFA measure with the SOLOBOLO measure and does not prove
+CX-2/OZDI.
+
+Remaining WX endpoints: 1
