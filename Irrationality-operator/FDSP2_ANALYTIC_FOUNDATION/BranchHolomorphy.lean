@@ -1,5 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import FDSP2_ANALYTIC_FOUNDATION.Core_uncompiled
+import FDSP2_ANALYTIC_FOUNDATION.Core
 import Mathlib.NumberTheory.LSeries.Deriv
 
 noncomputable section
