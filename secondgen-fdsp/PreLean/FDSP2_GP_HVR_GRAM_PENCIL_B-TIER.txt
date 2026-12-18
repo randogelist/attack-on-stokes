@@ -196,6 +196,34 @@ is positive and real.
 
 Repeated roots are allowed. No simplicity claim is made.
 
+
+
+## 6A. Quantitative prime-witness coercivity
+
+A stronger fixed-block result is recorded in
+  FDSP2_GP_HVR_PRIME_WITNESS_COERCIVITY.md.
+
+For finite I, select d primes p₁,...,p_d whose feature evaluation
+matrix R_I is invertible. Let
+  W_G=diag(p_a^(-3)),
+  W_H=diag((log p_a)p_a^(-3)).
+Then for every cutoff N≥max p_a,
+  G_(I,N) ⪰ R_Iᵀ W_G R_I ≻ 0,
+  H_(I,N) ⪰ R_Iᵀ W_H R_I ≻ 0.
+
+This supplies explicit positive lower coercivity constants c_G(I),
+c_H(I), uniform over all larger truncations for the fixed I.
+
+Since the limiting Gram matrices have finite trace and dominate their
+truncations, every generalized eigenvalue is confined to
+  [ c_H(I)/tr(G_(I,∞)),
+    tr(H_(I,∞))/c_G(I) ].
+Thus the fixed-block generalized spectrum cannot escape to zero or
+infinity as N→∞.
+
+This does not give bounds uniform in I, interlacing under coordinate
+enlargement, or a limiting empirical spectral distribution.
+
 ## 7. FDSP₂ boundary normalization
 
 For an admissible FDSP₂ code, write a_k for its positive weight
