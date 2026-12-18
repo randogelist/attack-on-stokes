@@ -147,3 +147,22 @@ Round 5 static review findings:
 Submission decision: A2 and A5–A10 are already resubmitted with immutable request IDs, so no duplicate retry was emitted. A1, A3, and A4 retain their prior successful native build receipts; their sources are unchanged in the corrected source revision.
 
 No CI/GitHub execution state was polled during this round. The existing corrected request set has publication/readback evidence only; native execution results for the corrected source remain UNKNOWN.
+## Pre-Lean round 6 — re-read, repair, and corrected resubmission
+
+Current source head before the final round-6 documentation update: `9bf8a79ba4af94a5c704c07d37f9f06eda01fed9`.
+
+Static audit re-read all ten individual modules, confirmed their closing namespace declarations, found no literal `sorry`, `admit`, or `axiom` commands, confirmed all ten isolated Lake targets, preserved `defaultTargets = [SecondgenPreLean]`, and confirmed Lean 4.33.0.
+
+Round-6 actual source changes:
+
+- A2: uses the explicit `JetEvaluation` ring-hom contract rather than the unresolved `MvPolynomial.eval₂` constant.
+- A5: uses `Real.exp (-α * Real.log n)` rather than the unsupported `HPow ℝ ℝ` expression.
+- A6: uses `tsum (fun n : ℕ => ...)` and imports the complex topology instance.
+- A7: imports `Mathlib.Topology.Constructions` to provide the subtype topology needed for continuous maps on `[0,1]`.
+- A8: changes the scalar Laplace integral to accept an explicit `Measure ℝ` parameter and integrates against its restriction to `(0,∞)`. This avoids requiring a global implicit `MeasureSpace ℝ` merely to elaborate the contract; the intended volume specialization remains a separate theorem.
+- A9: explicitly assumes `[SeminormedRing A] [NormedAlgebra ℂ A]`.
+- A10: uses determinant and trace maps as explicit parameters, leaving concrete Matrix adapters as a separate proof obligation.
+
+All new import paths were checked to exist in the pinned NativeMathlib433 source tree: Topology.Constructions, Topology.Algebra.Ring.Real, Topology.Instances.Complex, MeasureTheory.Measure.Lebesgue.Basic, MeasureTheory.Integral.Bochner.Basic, Analysis.SpecialFunctions.Exp, and Analysis.Normed.Algebra.Basic.
+
+These are static source repairs only. No local Lean execution or kernel audit was performed. Fresh native builds are required.
