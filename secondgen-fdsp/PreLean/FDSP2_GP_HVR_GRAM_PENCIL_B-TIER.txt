@@ -1,0 +1,268 @@
+TARGET: FDSP2_GP_HVR_GRAM_PENCIL
+FOLDER: secondgen-fdsp/
+BRANCH: main
+MODE: B_TIER / PRELEAN
+PARENT: APERY_AHVR_GRAM_PFA
+PACKAGE: secondgen-fdsp
+TOOLCHAIN: Lean 4.33.0
+STATUS: finite theorem spine derived on paper; source candidate prepared; no compilation or kernel verification claimed
+SCOPE: finite GP/HVR Gram geometry on FDSP2 boundary-coordinate blocks
+EXCLUSIONS: P-admission; numerical zeta independence; AHVRPNT zero-measure identification; interlacing and asymptotic spectral distribution
+
+# FDSP2_GP_HVR_GRAM_PENCIL
+
+## 1. Objective
+
+For every finite jet block I ⊂ ℕ₀ × ℕ₀, compare two Gram geometries on
+the same arithmetic feature family:
+
+  φ_(k,m)(n) = n^(-2k) (-log n)^m,  n ≥ 1.
+
+The GP measure uses weight n^(-3). The HVR measure uses
+Λ(n)n^(-3), where Λ is the von-Mangoldt function.
+
+FDSP₂ enters through its exact boundary coefficient identity. Its
+coordinate scaling is diagonal and positive. The target is a finite
+generalized eigenvalue pencil, not P-admission.
+
+## 2. Existing source reused
+
+Secondgen core:
+  PreLean/Spine/Arithmetic/GPFiniteGram.lean
+  namespace Secondgen.GP
+  declarations:
+    weight
+    feature
+    gramFinite
+    gramQuadratic
+    gramQuadratic_nonneg
+    gramFinite_symm
+
+FDSP₂ boundary adapter:
+  SecondgenFdsp.BoundaryJetCoefficients
+  declarations:
+    boundaryCoeff
+    boundaryCoeff_eq
+    boundaryTwistedCoeff_eq
+    boundaryJet_mixed_eval
+
+The new package dependency is one-way:
+  secondgen-fdsp -> secondgen
+  secondgen-fdsp -> IrrationalityOperator
+
+The default secondgen package is not widened to depend on FDSP₂.
+
+## 3. Two limiting Gram kernels
+
+For i=(k,m), j=(l,r), define
+
+  G_I(i,j)
+    = Σ_(n≥1) n^(-3) φ_i(n) φ_j(n),
+
+  H_I(i,j)
+    = Σ_(n≥1) Λ(n)n^(-3) φ_i(n) φ_j(n).
+
+Absolute convergence holds because 2k+2l+3 ≥ 3,
+Λ(n) ≤ log n, and every fixed logarithmic power is dominated
+by any fixed positive power of n.
+
+The exact Dirichlet-series identities are
+
+  G_I((k,m),(l,r))
+    = ζ^((m+r))(2k+2l+3),
+
+  H_I((k,m),(l,r))
+    = L^((m+r))(2k+2l+3),
+
+where L(s) = -ζ'(s)/ζ(s) = Σ_(n≥1) Λ(n)n^(-s).
+
+The derivative sign is fixed by the convention
+  d^q/ds^q n^(-s) = (-log n)^q n^(-s).
+No extra (-1)^(m+r) factor is inserted.
+
+## 4. Finite truncations
+
+Use the repository's n+1 indexing:
+
+  G_(I,N)(i,j)
+    = Σ_(n<N) weight(n) feature_i(n) feature_j(n),
+
+  H_(I,N)(i,j)
+    = Σ_(n<N) weight(n) Λ(n+1)
+        feature_i(n) feature_j(n).
+
+Both are real symmetric and positive semidefinite.
+
+The new source candidate
+  SecondgenFdsp/GramPencil.lean
+defines the HVR finite Gram, its feature quadratic, the finite pencil
+entry, and the coordinate-indexed matrix. It proves finite HVR
+quadratic nonnegativity and symmetry without asserting a strictness
+theorem that has not been Lean-checked.
+
+## 5. Strictness on sufficiently large finite truncations
+
+Fix finite I with d=|I| and distinct coordinates.
+
+Claim: the prime evaluation rows
+  p ↦ (p^(-2k)(-log p)^m)_(k,m∈I)
+span ℝ^d.
+
+Proof:
+Suppose a finite linear combination vanishes at every prime:
+  Σ_(k,m∈I) c_(k,m) p^(-2k)(-log p)^m = 0.
+
+Choose the least k₀ for which some c_(k₀,m) is nonzero, and
+then the greatest m₀ with c_(k₀,m₀) ≠ 0.
+
+Multiply by p^(2k₀)/(-log p)^(m₀) and let p→∞ through primes.
+Terms with k>k₀ vanish by power decay; terms with k=k₀,m<m₀
+vanish by logarithmic decay. The limit is c_(k₀,m₀), a
+contradiction.
+
+Finite-dimensional linear algebra now selects d primes
+p₁,...,p_d for which the evaluation matrix
+
+  R_I(a,j) = p_a^(-2k_j)(-log p_a)^(m_j)
+
+is invertible.
+
+Let N₀ be at least max(p₁,...,p_d). For every N≥N₀,
+if the HVR finite Gram quadratic vanishes, each nonnegative
+summand at these selected primes vanishes. Since Λ(p_a)=log p_a>0,
+the feature combination vanishes at every p_a. Invertibility
+of R_I forces all coefficients to vanish.
+
+The same selected primes prove strict positivity of the GP
+finite Gram, since its weights p^(-3) are also strictly positive.
+
+Therefore, for every finite I, there is N₀(I) such that
+
+  G_(I,N) ≻ 0 and H_(I,N) ≻ 0
+  for every N ≥ N₀(I).
+
+This is eventual finite-truncation strictness. It does not assert
+that every small truncation is nonsingular.
+
+## 6. Generalized Gram pencil
+
+For N≥N₀(I), define
+
+  Δ_(I,N)(λ) = det(H_(I,N) - λ G_(I,N)).
+
+Both matrices are real symmetric positive definite. Set
+
+  A_(I,N) = G_(I,N)^(-1/2) H_(I,N) G_(I,N)^(-1/2).
+
+Then A_(I,N) is real symmetric positive definite and
+
+  Δ_(I,N)(λ)
+    = det(G_(I,N)) det(A_(I,N) - λ Id).
+
+By the finite-dimensional spectral theorem, Δ_(I,N) has exactly
+d positive real roots, counted with algebraic multiplicity.
+Equivalently, every generalized eigenvalue in
+
+  H_(I,N)v = λ G_(I,N)v
+
+is positive and real.
+
+Repeated roots are allowed. No simplicity claim is made.
+
+## 7. FDSP₂ boundary normalization
+
+For an admissible FDSP₂ code, write a_k for its positive weight
+coefficient. The existing boundary adapter gives
+
+  ∂_s^m ∂_t^k F_(A_c)(3,0)
+    = k! a_k ζ^(m)(2k+3).
+
+Thus the FDSP₂ boundary row is the GP row multiplied by
+
+  d_(k,m) = k! a_k > 0.
+
+Let D_I = diag(d_(k,m)). The corresponding boundary Gram
+normalizations are simultaneous congruences:
+
+  G_I^FDSP = D_I G_I D_I,
+  H_I^FDSP = D_I H_I D_I.
+
+The generalized eigenvalues are invariant under this simultaneous
+invertible congruence. This is a coefficient-level boundary
+normalization identity; it does not transfer positive-t
+FDSP₂ hypertranscendence to numerical boundary values.
+
+## 8. Multiplier interpretation
+
+On the natural domain of the multiplication operator
+
+  (Tf)(n) = sqrt(Λ(n)) f(n),
+
+the finite HVR Gram is the GP weighted Gram of the transformed
+features:
+
+  H_(I,N)(i,j)
+    = Σ_(n≤N) n^(-3) (Tφ_i)(n)(Tφ_j)(n).
+
+T is not a bounded operator on the full GP Hilbert space, since
+Λ(n) is unbounded. It is defined on the finite feature span used
+here; the finite-dimensional restriction is injective by the
+prime-row argument.
+
+This is a weighted feature realization, not an identification
+of the GP measure with the AHVRPNT zero-counting measure.
+
+## 9. Evidence classification
+
+BX-01:
+  Finite GP/HVR feature quadratics are positive semidefinite and
+  the kernels are symmetric. GP source exists; HVR source candidate
+  now exists. Lean verification pending.
+
+BX-02:
+  Prime-row independence and eventual strict positive definiteness
+  of both finite truncations. Complete on paper; Lean verification
+  pending.
+
+BX-03:
+  Positive real generalized spectrum and positive-root determinant
+  theorem for the sufficiently large finite pencil. Complete on
+  paper by the finite-dimensional spectral theorem; Lean verification
+  pending.
+
+BX-04:
+  FDSP₂ boundary coefficient scaling and simultaneous congruence.
+  Boundary coefficient identity is present in the parent adapter;
+  the finite Gram congruence is an exact algebraic consequence.
+
+BX-05:
+  Infinite GP/HVR Gram entry identities with ζ and logarithmic
+  derivatives. Absolute convergence and termwise differentiation
+  are source-inspected; a combined Lean adapter remains to be written.
+
+Not part of this target:
+  - AHVRPNT zero-side test-function transform;
+  - GP/AHVR measure equality;
+  - FDSP₂ numerical boundary algebraic independence;
+  - P-admission or OZDI;
+  - eigenvalue interlacing under coordinate enlargement;
+  - uniform eigenvalue bounds or limiting spectral distribution.
+
+## 10. Formalization sequence
+
+1. Add the HVR finite weighted Gram and PSD/symmetry source.
+2. Prove the finite matrix/quadratic expansion for both kernels.
+3. Formalize the prime-row independence lemma on unbounded primes.
+4. Select a finite invertible prime evaluation block.
+5. Derive eventual positive definiteness for GP and HVR truncations.
+6. Apply the real symmetric positive-definite generalized eigenvalue
+   theorem to the finite pencil.
+7. Prove simultaneous FDSP₂ diagonal-congruence invariance.
+8. Add the infinite Dirichlet-series identities as a separate analytic
+   module after checking exact Mathlib LSeries declarations.
+
+No Lean/Lake execution, local compiler, kernel audit, worker submission,
+or native verification is claimed.
+
+Remaining WX endpoints: 0
+A-Tierability ready.
