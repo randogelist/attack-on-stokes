@@ -26,3 +26,11 @@ This directory contains static mathematical preparation and source candidates. I
 - [PFunctional.lean](Spine/Admission/PFunctional.lean): finite-coordinate
   polynomial evaluation, its exact relation ideal, evaluated formal gradient,
   and a finite tangent P-functional. No separation theorem is asserted.
+
+- [FDSP2_BOUNDARY_JET_DERIVATION.md](FDSP2_BOUNDARY_JET_DERIVATION.md):
+  exact on-paper boundary coefficient identity from the parent arbitrary-t
+  mixed-evaluation theorem; the numerical independence transfer remains open.
+
+The separate secondgen Lake package is pinned to Lean 4.33.0 and requires the
+existing IrrationalityOperator package. Its opt-in library target is
+SecondgenPreLean. No build has been run.
