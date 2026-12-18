@@ -64,7 +64,7 @@ Its logarithmic derivative is
 
 Initial absolute/local uniform convergence is elementary.
 
-# 4. CX input
+# 4. Stage C — CX input
 
 CX_KGRH_POLYNOMIAL_STRONG_COFINAL:
 
@@ -85,7 +85,7 @@ because the logarithmic derivative is holomorphic near s=1.
 
 This is an explicit CX, not an established theorem.
 
-# 5. Conditional receiver — on-paper derivation
+# 5. Stage C -> Stage B -> Stage A -> OZI — conditional receiver
 
 Suppose alpha_F = a/q in lowest terms. In the cofinal admission quantifier, choose J >= max(2,q). The selected j >= J then satisfies q | j!, so L=j! is divisible by q. For every p = 1 mod L,
 
@@ -112,10 +112,17 @@ No uniform PNT-AP estimate in L is needed: the selected L is fixed before the Ab
 
 # 6. Endpoint classification
 
-BX-01 | CONDITIONAL RECEIVER
-Strong polynomial KGRH cofinality plus fixed-modulus PNT-AP implies odd-zeta value algebraic independence.
-Derivation: Section 5.
-Status: on-paper conditional implication derived; Lean verification pending.
+BX-01 | C_TO_B
+Strong polynomial KGRH cofinality implies polynomial weak KINGS cofinality by holomorphy of the logarithmic derivative near s=1.
+Status: on-paper derivation.
+
+BX-02 | B_TO_A
+Polynomial weak KINGS cofinality plus fixed-modulus PNT-AP implies every nonconstant rational polynomial observable of the odd-zeta tuple is transcendental. The algebraic-value case is excluded by composing with its minimal polynomial.
+Status: on-paper derivation.
+
+BX-03 | A_TO_OZI
+Universal polynomial-observable transcendence implies algebraic independence; conversely OZI implies this property by composition with a minimal polynomial.
+Status: on-paper derivation; logical equivalence.
 
 CX-01 | KGRH_POLYNOMIAL_STRONG_COFINAL
 Explicit conjectural input, Section 4.
@@ -128,6 +135,29 @@ Sub-obligations:
   (b) prove a zero-free continuation, not merely positivity or an Abelian limit at s=1;
   (c) establish factorial cofinality for each finite polynomial observable, with the selector allowed to depend on F.
 Status: OPEN. These are internal obligations of one principal WX endpoint, not three separate conjectures.
+
+## 6A. Frozen reduced chain
+
+    C = KGRH_POLYNOMIAL_STRONG_COFINAL
+      -> B = POLYNOMIAL_KINGS_WEAK_COFINAL
+      -> A = POLYNOMIAL_OBSERVABLE_TRANSCENDENCE
+      -> OZI = AlgInd_Q {zeta(2k+3) : k >= 0}.
+
+Stage A means: for every finite r and every nonconstant
+F in Q[X_0,...,X_r], F(zeta(3),...,zeta(2r+3)) is transcendental.
+
+The B -> A step must use polynomial composition. If alpha_F is algebraic,
+let G be its minimal polynomial over Q and H=G o F. Then H is a
+nonconstant rational polynomial and H(Z)=0. The B condition applied
+to H supplies a factorial modulus with zero Abelian limit, while the
+phase for H is identically one and PNT-AP gives limit one.
+
+The A -> OZI step is immediate: a nonzero polynomial relation would
+make one nonconstant polynomial observable equal zero, contradicting
+its transcendence.
+
+Do not weaken A to individual irrationality of the odd zeta values.
+Do not omit the polynomial-composition step in B -> A.
 
 # 7. P-admission scope firewall
 
