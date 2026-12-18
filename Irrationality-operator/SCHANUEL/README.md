@@ -4,6 +4,17 @@ Status: CX / open conjecture.
 Canonical target: universal classical Schanuel conjecture.  
 Scope: arbitrary finite complex tuples, not only FDSP₂ specializations.
 
+## Package layout
+
+- [Statement.lean](Statement.lean): exact universal Lean proposition interface.
+- [Spine/PROOF_SPINE.md](Spine/PROOF_SPINE.md): arbitrary-input proof spine.
+- [Bridges/SCH-B0_FINITE_SELECTION.md](Bridges/SCH-B0_FINITE_SELECTION.md): finite-generation equivalence.
+- [Registry/ENDPOINT_REGISTER.md](Registry/ENDPOINT_REGISTER.md): endpoint classifications.
+- [Registry/SOURCE_MAP.md](Registry/SOURCE_MAP.md): supporting-source inventory.
+- [Registry/SCHANUEL_B-TIER.txt](Registry/SCHANUEL_B-TIER.txt): active B-Tier state.
+
+The Lean module remains at the package root so its import name `SCHANUEL.Statement` and Lake registration remain stable.
+
 ## 1. Frozen goal
 
 For every integer n ≥ 1 and every tuple z₁,…,zₙ ∈ ℂ linearly independent over ℚ,
