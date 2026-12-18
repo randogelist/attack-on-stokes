@@ -959,3 +959,69 @@ The intended theorem remains exactly PNT-DAI => OZDI under its
 explicit hypotheses. The RH-to-PFA parent route is not substituted.
 
 Remaining WX endpoints: 3
+
+
+## 24. Third native build diagnosis and fourth corrected request
+
+Third build:
+  request: pntdai-ozdi-conditional-e01-fix3-20261218
+  workflow run: 50341906174
+  job: 155296609190
+  worker: leaner-e-01
+  source: 1c0df4a3214c5691f7a660af987e1d0c00ef7bd6
+  exit: 1
+
+The target and transitive module registration succeeded. Lean reached
+AHVRMomentInterchange and reported:
+- Complex.cpow_add rewrite did not match the denominator expression;
+- Complex.cpow_neg was applied where no negative exponent remained;
+- two real-part nonnegativity side goals were not discharged;
+- Summable.tsum_finsetSum did not match the goal after simplification;
+- the moment identity's principalMomentTerm wrapper was not unfolded;
+- the reconstruction rewrite did not unfold
+  pGradientMomentCombination;
+- transitive axiom output included sorryAx.
+
+Repairs:
+  commit 938d4e95cbd179c8461b44fca7e5966f830f8964
+    made the complex-power factorization an explicit equality;
+    removed the inapplicable cpow_neg rewrite;
+    changed finite Fubini to an explicit row-family goal;
+    removed an extra positivity tactic after norm_num;
+    unfolded principalMomentTerm in the moment identity;
+    exposed pGradientMomentCombination before rewriting.
+
+  commit da76a13cf67d873d169ae656c0244ed875707baf
+    discharged the remaining shifted real-part nonnegativity
+    obligation by casting Nat.zero_le.
+
+These source changes are not compiler-verified until the fresh worker
+request completes.
+
+Fourth immutable request:
+  request:
+    pntdai-ozdi-conditional-e01-fix4-20261218
+  scheduler publication commit:
+    32cb65be45a06ae93e244964c8b384cbd7491603
+  source commit:
+    da76a13cf67d873d169ae656c0244ed875707baf
+  package:
+    BKQRH_OZI
+  target:
+    +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck:leanArts
+  worker:
+    leaner-e-01
+
+Request readback matched the exact immutable binding. One-shot
+workflow lookup returned no run. Thus:
+  SUBMITTED: publication acknowledged;
+  QUEUED: UNKNOWN;
+  RUNNING: UNKNOWN;
+  FINISHED: UNKNOWN;
+  exit code: UNKNOWN;
+  axiom audit: UNKNOWN.
+
+The sorryAx dependency warning is still an open audit issue.
+No claim of a clean kernel result or conditional closure pass is made.
+
+Remaining WX endpoints: 3
