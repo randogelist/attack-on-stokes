@@ -8962,3 +8962,92 @@ be required to give a conflicting asymptotic.
 No WX endpoint is closed and no evidence is promoted.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+77. CROSS-BRANCH MONTGOMERY PAPER-CLOSURE ATTACHMENT TO PNT-DAI
+================================================================================
+
+The current Montgomery package (montgomery/B-Tier.txt, 3,812 lines)
+has a prepared ordinary and graded conditional architecture. This
+section records exactly what can be attached to the DAI branch.
+
+ORDINARY MONTGOMERY
+
+  RH + WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+    -> MONTGOMERY_MAXIMAL_PNT.
+
+WA07 is the single ordinary semantic root. Its current sharp
+prepared internal research content is:
+  upper: exact pair-collision + nonzero-mixing Dini cost;
+  face: canonical diagonal/cofinal face small-divisor law.
+
+These are two distinct internal observables of one root. The ordinary
+capstone is B-Tier conditional, not proved.
+
+GRADED AM128
+
+  AHVRPNT + RH + AM128-G + AM128-U + AM128-R
+    -> UNIVERSAL_GRADED_MONTGOMERY,
+
+where:
+  AM128-G = AX_AHVR_GRADE_LATTICE_IDENTIFICATION;
+  AM128-U = AX_UNIFORM_EXPLICIT_FORMULA_TAIL;
+  AM128-R = AX_BLOCK_EXTREMAL_RECURRENCE.
+
+All three remain open graded roots. The AM128 route is not an
+already-closed consequence of AHVRPNT and RH.
+
+EXACT PNT-DAI CONSUMER IDENTITY
+
+For finite P-gradient coefficients a_(k,m), define
+  K_(P,s)(t)=sum_(k,m) a_(k,m)(-1)^m
+       t^m exp(-(s+2k+3)t).
+
+With R(w)=-zeta'(w)/zeta(w),
+  M_P(s)=sum_(k,m) a_(k,m)R^(m)(s+2k+3).
+
+This is an exact scalar identity, independently of Montgomery.
+
+ORDINARY MONTGOMERY ATTACHMENT
+
+If MONTGOMERY_MAXIMAL_PNT holds, then
+  E(t)=e^(-t/2)(psi(e^t)-e^t)=O((log log t)^2).
+
+Since Re(s)>1 and 2k+3>=3,
+  |e^(t/2)K'_(P,s)(t)|
+    <= C_(P,s)(1+t^M)exp(-(Re(s)+5/2)t).
+
+Therefore the Montgomery error pairing has an exponentially
+convergent tail, with bound
+  C_(P,s) integral_T^infinity
+    (1+t^M)(log log(t+3))^2
+    exp(-(Re(s)+5/2)t)dt.
+
+This supplies a quantitative tail-control / limit-interchange
+adapter for PNT-DAI kernels.
+
+It does NOT imply M_P(s)=0 or relation-sensitive tangency.
+
+GRADED ATTACHMENT
+
+A new PNT_DAI_GRADE_IDENTIFICATION would be needed to place the
+finite P-gradient exponential-polynomial kernels into the registered
+AM128 grade space, preserving multiplier, phase, normalization,
+finite support and s-uniformity.
+
+No such adapter is currently established.
+
+CROSS-BRANCH CONCLUSION
+
+The Montgomery paper closure is a valid quantitative support
+provider for PNT-DAI:
+  Montgomery ordinary -> PNT_DAI_KERNEL_TAIL_CONTROL.
+
+It is not the central relation-sensitive theorem:
+  Montgomery -/-> PNT_DAI_RELATION_MOMENT_ANNIHILATION
+without a new independent identity.
+
+No target change, endpoint closure, Lean execution, worker result,
+or evidence promotion is claimed.
+
