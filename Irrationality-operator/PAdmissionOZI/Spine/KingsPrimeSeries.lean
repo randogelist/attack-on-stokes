@@ -46,7 +46,7 @@ theorem complex_exp_int_div_phase_eq_one
 /-- A rational polynomial-observable phase is one on a progression
     whose modulus absorbs its denominator. -/
 theorem kingsPhase_eq_one_of_rational_on_progression
-    (a : ℤ) (q L p : ℕ) (hq : 0 < q) (hL : 2 ≤ L)
+    (a : ℤ) (q L p : ℕ) (hq : 0 < q) (hL : 0 < L)
     (hqL : q ∣ L) (hclass : (p : ZMod L) = 1) :
     kingsPhase ((a : ℝ) / (q : ℝ)) p = 1 := by
   letI : NeZero L := ⟨by omega⟩
@@ -111,6 +111,53 @@ structure KINGSInitialAnalyticAdapter (α : ℝ) (L : ℕ) : Prop where
       -deriv (fun z : ℂ => kingsProduct α L z) s /
           kingsProduct α L s =
         kingsLogDerivativeSeries α L s
+
+/-- On a rational phase whose denominator divides the progression
+    modulus, the twisted logarithmic-derivative series is exactly the
+    untwisted prime series. -/
+theorem kingsLogDerivativeSeries_eq_untwisted_of_rational
+    (a : ℤ) (q L : ℕ) (hq : 0 < q) (hL : 0 < L)
+    (hqL : q ∣ L) (s : ℂ) :
+    kingsLogDerivativeSeries ((a : ℝ) / (q : ℝ)) L s =
+      kingsLogDerivativeSeries 0 L s := by
+  unfold kingsLogDerivativeSeries
+  apply tsum_congr
+  intro p
+  by_cases hp : inKingsProgression L p
+  · have hphase :=
+      kingsPhase_eq_one_of_rational_on_progression
+        a q L p hq hL hqL hp.2
+    simp [kingsLogDerivativeTerm, hp, hphase, kingsPhase]
+  · simp [kingsLogDerivativeTerm, hp, kingsPhase]
+
+/-- Untwisted fixed-modulus prime logarithmic derivative used by the
+    PNT-AP provider. -/
+def oddZetaKingsUntwistedLogDerivative (j : ℕ) (σ : ℝ) : ℂ :=
+  kingsLogDerivativeSeries 0 (Nat.factorial j) (σ : ℂ)
+
+/-- Concrete rational-phase collapse for the odd-zeta polynomial
+    observable system. -/
+theorem oddZetaKings_rationalPhaseCollapse
+    (f : OddZetaObservable) (j : ℕ) (a : ℤ) (q : ℕ)
+    (hq : 0 < q) (hqdiv : q ∣ Nat.factorial j)
+    (hvalue : oddZetaEval f.1 = (a : ℝ) / (q : ℝ))
+    (σ : ℝ) :
+    oddZetaKingsLogDerivative f j σ =
+      oddZetaKingsUntwistedLogDerivative j σ := by
+  unfold oddZetaKingsLogDerivative oddZetaKingsUntwistedLogDerivative
+  exact kingsLogDerivativeSeries_eq_untwisted_of_rational
+    a q (Nat.factorial j) hq (Nat.factorial_pos j) hqdiv (σ : ℂ)
+
+/-- The concrete value-only observable system, including the exact
+    rational phase-collapse adapter. -/
+def concreteOddZetaObservableSystem : ObservableSystem :=
+  oddZetaObservableSystem
+    (fun f j s => kingsProduct (oddZetaEval f.1) (Nat.factorial j) s)
+    oddZetaKingsLogDerivative
+    oddZetaKingsUntwistedLogDerivative
+    (by
+      intro f j a q hq hqdiv hL hvalue σ
+      exact oddZetaKings_rationalPhaseCollapse f j a q hq hqdiv hvalue σ)
 
 /-- The actual value-only KINGS logarithmic derivative attached to a
     finite odd-zeta polynomial observable and factorial modulus j!. -/
