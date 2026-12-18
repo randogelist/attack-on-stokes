@@ -3883,4 +3883,53 @@ is upgraded to a P-dependent moving-test theorem.
 No Lean compilation, worker submission, or evidence promotion is
 claimed for this section.
 
+================================================================================
+## 53. EXPLICIT PRINCIPAL COMPLETION / GAMMA / POLE CORRECTION
+================================================================================
+
+The AHVR source defines, at conductor one:
+  completionCorrection(chi0,s)
+    = s^(-1) + (log(1/pi))/2 + digamma(s/2)/2,
+  eulerCorrection(chi0,s)
+    = completionCorrection(chi0,s) + (s-1)^(-1).
+
+The Lean source now exposes the exact decomposition through:
+  ahvrPrincipalExplicitCorrection(s)
+    := completionCorrection(chi0,s) + (s-1)^(-1),
+
+and proves:
+  principalEulerCorrection_eq_explicit;
+  ahvrEulerCorrectionCombination_eq_explicit.
+
+The P-gradient correction combination is therefore explicitly the
+finite sum of derivatives of the completion/Gamma term together with
+the principal pole compensator. The pole term is not omitted and is
+not merged into the Mangoldt moment.
+
+A second interface is prepared:
+  RelationImpliesAHVRExplicitCorrectionBalance;
+  PNT_DAI_iff_AHVRExplicitCorrectionBalance.
+
+Its exact statement is:
+  PNT_DAI(ahvrPrincipalMomentData)
+  iff
+  forall P, Relation(P) ->
+    forall s, Re(s)>1 ->
+      ahvrEulerGermCombination(P,s)
+        = ahvrPrincipalExplicitCorrectionCombination(P,s).
+
+This is still an OZDI-strength relation-sensitive admission statement.
+The result is a more explicit analytical interface, not a derivation
+from P(Z)=0, RH, fixed-test convergence, or GP positivity.
+
+Source:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/
+    AHVREulerGermIntertwiner.lean
+
+The module was already included in the opt-in
+PNTDAIOZDIFutureEndpoints Lake target. Default targets remain unchanged.
+
+Evidence status:
+  Source published and read back. No native Lean/Lake/kernel check.
+  No worker result or evidence promotion.
 Remaining WX endpoints: 3
