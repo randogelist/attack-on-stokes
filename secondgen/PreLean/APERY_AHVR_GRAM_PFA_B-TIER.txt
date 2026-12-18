@@ -1418,7 +1418,7 @@ The previous R4 requests bind source commit
 advanced. They remain immutable historical requests and are not reused as
 evidence for the current tree.
 
-No CI request has yet been admitted against the current source commit.
+At the time of this preflight entry, no CI request had yet been admitted against the current source commit; the R5 admission immediately below supersedes that status.
 
 
 PRELEAN CI ADMISSION — R5 REQUESTS PUBLISHED
