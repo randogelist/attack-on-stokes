@@ -2258,3 +2258,154 @@ even-shift tower or the equivalent finite square-pole admission
 remains open. Thus the original CX-2 is not discharged.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+44. DIRECT POLYNOMIAL-VALUE ENTRY VIA EULER HOMOGENEITY
+================================================================================
+
+This section strengthens the gradient-only representation by expressing
+the numerical polynomial value P(Z) itself through the P-functional
+Stieltjes transforms of its homogeneous components.
+
+44.1 HOMOGENEOUS DECOMPOSITION
+
+Every finite polynomial has a unique decomposition
+  P = sum_(d=0)^D P_d,
+where P_d is homogeneous of total degree d and P_0 is constant.
+
+For d>=1, Euler's homogeneous identity gives
+  dP_d(Z)[Z] = d * P_d(Z),
+where dP_d(Z)[h] denotes the differential of P_d at Z applied to h.
+
+44.2 THE ARITHMETIC VECTOR DECOMPOSITION
+
+For n>=1 define
+  v_n(k,m)=(-log n)^m/n^(2*k+3).
+
+The Dirichlet series for each coordinate converges absolutely:
+  Z_(k,m)=zeta^(m)(2*k+3)=sum_(n>=1)v_n(k,m).
+
+Since P has finite support, this gives coordinatewise
+  Z = sum_(n>=1) v_n
+on its finite coordinate support.
+
+By linearity and absolute convergence,
+  dP_d(Z)[Z]
+    = sum_(n>=1) dP_d(Z)[v_n]
+    = sum_(n>=1) b_(P_d)(n-1).
+
+Combining with Euler's identity:
+  P_d(Z)
+    = (1/d) sum_(n>=1)b_(P_d)(n-1).
+
+Summing the homogeneous components gives the exact direct-P formula
+  P(Z)
+    = P_0 + sum_(d=1)^D (1/d)
+        sum_(n>=1)b_(P_d)(n-1).
+
+44.3 STIELTJES-MASS FORM
+
+For each homogeneous component define
+  mu_(P_d)
+    = sum_(n>=1)b_(P_d)(n-1) delta_(1/n^2).
+
+Its total mass is
+  mu_(P_d)([0,1])
+    = sum_(n>=1)b_(P_d)(n-1)
+    = d*P_d(Z).
+
+Since H_(P_d)(0)=mu_(P_d)([0,1]), we obtain
+  P(Z)
+    = P_0 + sum_(d=1)^D H_(P_d)(0)/d.
+
+Thus the numerical value of P itself is recovered from the total
+masses of the homogeneous P-functional measures.
+
+44.4 SCALING HOMOTOPY
+
+Define the scalar polynomial
+  p_P(t):=P(tZ).
+
+Homogeneity gives
+  p_P(t)
+    = P_0 + sum_(d=1)^D t^d P_d(Z)
+    = P_0 + sum_(d=1)^D (t^d/d) H_(P_d)(0).
+
+Therefore
+  p_P'(t)=sum_(d=1)^D t^(d-1)H_(P_d)(0).
+
+At t=1,
+  P(Z)=P_0+sum_d H_(P_d)(0)/d.
+
+If P(Z)=0, the exact consequence is
+  sum_d H_(P_d)(0)/d = -P_0.
+
+This is a scalar mass-balance condition. It does NOT imply that each
+H_(P_d)(0) vanishes, nor that any individual atom of mu_(P_d)
+vanishes. No PFA or OZDI conclusion is drawn from this identity alone.
+
+44.5 ALL SHIFT MOMENTS OF EACH HOMOGENEOUS COMPONENT
+
+For |z|<1,
+  H_(P_d)(z)
+    = sum_(j>=0) z^j d(P_d)_Z(S^j Z).
+
+Termwise differentiation at zero gives
+  H_(P_d)^(j)(0)
+    = j! * d(P_d)_Z(S^j Z).
+
+In particular, the value P_d(Z) is the zeroth shift moment divided
+by d:
+  P_d(Z)=H_(P_d)(0)/d.
+
+Thus the P-functional Stieltjes transform packages:
+  - the polynomial value through its zeroth moment;
+  - all higher arithmetic-shift directional derivatives through
+    its higher Taylor coefficients;
+  - individual boundary defects through its atoms/residues.
+
+This is the direct entry into P, rather than only an encoding of
+grad(P)(Z).
+
+================================================================================
+45. DIRECT-P ADMISSION AUDIT
+================================================================================
+
+The new exact identity is
+  P(Z)=P_0+sum_(d>=1) H_(P_d)(0)/d.
+
+For a numerical relation P(Z)=0, this yields only
+  sum_(d>=1) H_(P_d)(0)/d = -P_0.
+
+It does not yield H_P(z)=0, H_(P_d)(0)=0 separately, or
+b_P(N)=0. Cancellation between homogeneous degrees is possible.
+
+A stronger route would require additional information, for example:
+  (i) a parameterized relation P(tZ)=0 on a set with an accumulation
+      point, which forces the scalar polynomial p_P(t) to vanish
+      identically; or
+  (ii) an independently established analytic deformation preserving
+       the numerical relation ideal; or
+  (iii) a relation-sensitive AHVR/radial boundary identity separating
+        the homogeneous components.
+
+If p_P(t) vanished identically, then each homogeneous value P_d(Z)
+would vanish. This still would not establish full OZDI: nonzero
+homogeneous relations may remain. One would need the same property
+for a sufficiently rich family of polynomial deformations, or the
+full gradient admission.
+
+The scaling homotopy t -> tZ is an algebraic probe, not an asserted
+admissible RH deformation.
+
+Status:
+  Direct polynomial-value/Stieltjes-mass identity: derived on paper.
+  Scaling-homotopy formula: derived on paper.
+  Relation-preserving scaling: not established.
+  Full value-to-gradient admission: open.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for this section.
+
+Remaining WX endpoints: 1
