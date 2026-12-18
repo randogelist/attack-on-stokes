@@ -227,3 +227,42 @@ all arithmetic relations. That compatibility remains in P_COHERENCE.
 Registered in the opt-in SecondgenPreLean library. No build was run.
 
 Remaining WX endpoints: 7
+
+
+BX-06  P_ADMISSION_GP_RIESZ_REPRESENTATION
+  On each finite coordinate block with strictly positive-definite GP Gram
+  matrix K, the P-functional covector g = grad(P)(Z) has the unique
+  representative r = K^(-1)g under the complex-bilinear extension
+  B_K(u,h)=u^T K h. Thus P_P(h)=B_K(r,h). On the real subspace, the
+  corresponding dual norm is g^T K^(-1)g = r^T K r.
+  Derivation: P_ADMISSION_GP_RIESZ_REPRESENTATION.md.
+  This is finite-dimensional and does not identify r with an FDSP tangent
+  or AHVRPNT spectral vector. Lean verification pending.
+
+AHVRPNT SOURCE AUDIT / CORRECTION
+---------------------------------
+
+Inspected:
+  LeanCutout/AHVRPNT/.../project/src/AHVRPNT.lean
+  LeanCutout/AHVRPNT/.../project/src/AHVRPrimeMoments.lean
+  LeanCutout/AHVRPNT/.../project/src/AHVRPrimeSpectral.lean
+
+The actual AHVRPNT endpoint reconstructs a Dirichlet-character zero-counting
+measure from prime-power moments and a positive Poisson-kernel weak limit.
+Its prime-power coefficients are chi(n)*Lambda(n)*(log n)^k, not the
+all-integer GP weights n^(-3). Its spectral measure lives on the zero-ordinate
+line, not on the GP domain [0,1] x [0,infinity).
+
+Therefore the earlier direct proposed equality
+  GP Gram = AHVRPNT Poisson Gram
+is not a source-supported identity and is withdrawn.
+
+A transform/intertwiner from GP polynomial features to the AHVRPNT compactly
+supported test-function space must be constructed and proved. Alternatively,
+keep the GP arithmetic measure and AHVRPNT zero measure distinct until a
+specific bridge is available.
+
+Full source audit:
+  AHVRPNT_INTERFACE_AUDIT.md.
+
+Remaining WX endpoints: 7
