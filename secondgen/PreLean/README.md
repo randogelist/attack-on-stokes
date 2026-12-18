@@ -34,3 +34,7 @@ This directory contains static mathematical preparation and source candidates. I
 The separate secondgen Lake package is pinned to Lean 4.33.0 and requires the
 existing IrrationalityOperator package. Its opt-in library target is
 SecondgenPreLean. No build has been run.
+
+- [BoundaryJetCoefficients.lean](Spine/FDSP/BoundaryJetCoefficients.lean):
+  adapter to the parent arbitrary-parameter mixed-evaluation theorem,
+  specializing the Dirichlet coefficient formula at t=0.
