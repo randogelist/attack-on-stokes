@@ -192,3 +192,16 @@ globs = [
   "FRONTDOOR_SPECIALISATION_2.Endpoint_uncompiled",
   "FDSP2_HYPERTRANSCENDENCE.Spine.+",
 ]
+
+
+# OZDI analytical-arithmetic closure: parent checkpoint above P-admission.
+# Opt-in only; defaultTargets remain unchanged.
+[[lean_lib]]
+name = "OZDIAnalyticalArithmeticClosure"
+srcDir = "../Irrationality-operator"
+roots = ["FDSN_OZDI_TRANSFER.PreLean.Framework.main"]
+globs = [
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.main",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.AnalyticalArithmeticClosure",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.AdmissionCheck",
+]
