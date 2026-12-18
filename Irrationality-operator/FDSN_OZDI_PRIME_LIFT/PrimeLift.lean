@@ -73,9 +73,8 @@ theorem coefficient_at_prime_predecessor (P : Poly) (p : Nat.Primes) :
   rw [hreal, hcomplex]
   push_cast
   unfold ozdiArithmeticRow
-  -- Both sides are the same casted real-log coefficient.  Keep the
-  -- real logarithm in its native field; no Complex.log conversion is
-  -- needed for this predecessor identity.
-  rfl
+  -- Both sides contain the same casted real-log numerator and
+  -- denominator; only multiplication/division association differs.
+  ring
 
 end FDSNOZDIPrimeLift
