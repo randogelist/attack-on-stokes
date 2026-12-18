@@ -88,4 +88,15 @@ theorem fullRelativeFDSN_iff_PFA_OZDI_under_condition
     (CX01OZDI.FunctionalAnnihilation ↔ OZDI.Statement) :=
   fullRelativeFDSN_iff_PFA_OZDI K B f x hFull.1 hFull.2
 
+
+/-- Single-condition form of the user's requested full equivalence:
+the full FDSN_ARITHMETICS relative endpoint iff PFA iff numerical
+OZDI, conditional on both relative-base-change and faithful
+point-specialization. -/
+theorem fullRelativeFDSN_iff_PFA_OZDI_under_condition
+    (hCondition : FullFDSN_OZDI_EQUIVALENCE_CONDITION K B f x) :
+    (FDSNEndpoint K B f ↔ CX01OZDI.FunctionalAnnihilation) ∧
+    (CX01OZDI.FunctionalAnnihilation ↔ OZDI.Statement) :=
+  fullRelativeFDSN_iff_PFA_OZDI K B f x hCondition.1 hCondition.2
+
 end FDSNOZDIFaithfulSpecialization
