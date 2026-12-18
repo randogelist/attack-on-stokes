@@ -12791,3 +12791,173 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+113. PRINCIPAL-CHARACTER POLE FINGERPRINT — RECOVERY OF EACH ACTIVE GRADIENT BLOCK
+================================================================================
+
+The Möbius/L-jet expansion in Section 112 gives a further exact
+spectral feature: under cyclotomic Dedekind RH, the principal
+character P-gradient transform has isolated poles whose orders
+and leading coefficients recover the highest active derivative
+coordinate in each k-block.
+
+113.1 PRINCIPAL CHARACTER PRIME-ONLY SERIES
+
+Let chi_0 be the principal character modulo q. Then:
+  S_(chi0)(w)
+    =sum_(r>=1)mu(r)D_(chi0^r)(rw).
+
+Since chi_0^r=chi_0 for every r:
+  S_(chi0)(w)
+    =D_(chi0)(w)+sum_(r>=2)mu(r)D_(chi0)(rw).
+
+On Re(w)>1/2, the r>=2 tail is holomorphic:
+  - for r>=2, Re(rw)>1;
+  - the Euler series for D_(chi0)(rw) converges normally;
+  - the factor r^m after differentiation is dominated by
+    exponential decay on compact subsets.
+
+The r=1 term:
+  D_(chi0)(w)=-L'(w,chi_0)/L(w,chi_0)
+has a simple pole at w=1 with residue +1, because L(s,chi_0)
+has a simple pole there.
+
+All other poles in Re(w)>1/2 are absent under the corresponding
+Dirichlet GRH, which follows from Dedekind RH for K_q.
+
+113.2 ISOLATED POLE AT EACH ACTIVE k-BLOCK
+
+For each k represented in I define:
+  M_k=max{m:a_(k,m)(P)!=0},
+provided the k-block is active.
+
+The principal P-gradient response is:
+  T_(P,chi0)(s)
+    =sum_(k,m in I)a_(k,m)(P)
+       S_(chi0)^(m)(s+s_k),
+  s_k=2k+3.
+
+At:
+  s=1-s_k,
+the term S_(chi0)^(m)(s+s_k) has principal part:
+  (-1)^m m!/(s-(1-s_k))^(m+1).
+
+The highest-order term in this k-block is therefore:
+  (-1)^(M_k)M_k! a_(k,M_k)(P)
+       /(s-(1-s_k))^(M_k+1).
+
+No other k-block has a principal-character r=1 pole at this point,
+because the s_k are distinct.
+
+No r>=2 Möbius term has a pole there: its principal pole would
+require:
+  r(s+s_k')=1,
+which at s=1-s_k would give:
+  r(1-s_k+s_k')=1.
+Since s_k-s_k' is an even integer, this is impossible for r>=2
+when the argument is positive; if it is nonpositive the point is
+outside the right half-plane of the Euler term. Nontrivial zero
+poles of r>=2 terms lie on Re(s)=1/(2r)-s_k', which is strictly
+to the left of the principal r=1 pole line and cannot coincide
+with the real point 1-s_k under Dedekind RH.
+
+Thus the pole at s=1-s_k is isolated and has exact order M_k+1,
+with leading Laurent coefficient:
+  (-1)^(M_k)M_k! a_(k,M_k)(P).
+
+113.3 SPECTRAL RECOVERY OF THE GRADIENT BLOCK
+
+If the principal-character response is known as a meromorphic
+function in a domain containing the points 1-s_k, its Laurent
+principal parts recover:
+  - which k-blocks are active;
+  - the maximal active derivative order M_k in each block;
+  - the corresponding evaluated gradient coefficient a_(k,M_k).
+
+After subtracting these leading principal parts, lower Laurent
+coefficients recover the remaining a_(k,m) in descending order,
+because the pole of S_(chi0)^(m) has exact order m+1 and known
+coefficient (-1)^m m!.
+
+Therefore the full finite evaluated gradient vector is encoded
+in the finite collection of principal-character pole germs.
+
+This is an exact injective map from finite P-gradient vectors to
+the principal parts of T_(P,chi0) at the translated pole points.
+
+113.4 ROLE OF DEDEKIND RH
+
+Dedekind RH for K_q supplies the zero-location control needed to
+ensure that the nontrivial zeros of the Dirichlet factors do not
+create additional poles in the half-plane Re(w)>1/2.
+
+The principal pole at w=1 remains and is explicitly known.
+The r>=2 prime-power correction is holomorphic there and in
+Re(w)>1/2.
+
+Thus the principal pole fingerprint is cleanly separated from
+the nontrivial zero spectrum.
+
+This is a genuine spectral organization of the P-gradient, but
+not a contradiction to a numerical relation. The relation
+P(Z)=0 does not imply T_(P,chi0) is holomorphic at s=1-s_k.
+
+113.5 THE MISSING RELATION-TO-POLE PRINCIPLE
+
+A sufficient new theorem would be:
+  Relation(P)
+    -> T_(P,chi0) has no principal pole at s=1-s_k
+       for every active k-block.
+
+By 113.2, this forces every highest active coefficient to vanish.
+Descending through the Laurent coefficients forces:
+  a_(k,m)(P)=0 for all (k,m).
+
+Minimality then contradicts the nonzero relation.
+
+However, this relation-to-pole-removal implication is itself
+OZDI-strength. It is not a standard consequence of Dedekind RH:
+the principal pole is the ordinary pole at L(s,chi_0), and its
+coefficient is the evaluated gradient that the prime-row theorem
+detects.
+
+A valid proof must derive the pole removal from a separate
+arithmetic identity, not assume it as a regularity consequence
+of zero locations.
+
+113.6 TEN-OBLIGATION SUBSPINE — PRINCIPAL POLE FINGERPRINT
+
+113.6.01 Define the principal character chi_0 and its L-factor.
+113.6.02 Derive S_chi0=D_chi0+the r>=2 Mobius tail.
+113.6.03 Prove the r>=2 tail holomorphic on Re(w)>1/2.
+113.6.04 Compute the simple pole and residue of D_chi0 at w=1.
+113.6.05 Differentiate to obtain exact order m+1 and coefficient.
+113.6.06 Translate the pole to s=1-(2k+3).
+113.6.07 Prove distinct k-block poles do not collide.
+113.6.08 Recover highest gradient coefficients from Laurent leading terms.
+113.6.09 Recover lower gradient coefficients by descending principal parts.
+113.6.10 State relation-to-pole-removal as the separate open theorem.
+
+113.7 STATUS
+
+Derived on paper:
+  - principal-character pole at w=1;
+  - translated pole at s=1-(2k+3);
+  - exact pole order M_k+1 for each active block;
+  - exact leading Laurent coefficient;
+  - finite Laurent-principal-part recovery of the evaluated gradient;
+  - Dedekind-RH separation of the nontrivial zero spectrum from
+    the principal pole region.
+
+Open:
+  - derive principal-pole removal from a numerical relation P(Z)=0;
+  - any independent arithmetic/spectral identity forcing that removal;
+  - formal integration with the cyclotomic character L-jet adapter.
+
+No Dedekind-RH-to-OZDI implication is claimed.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
