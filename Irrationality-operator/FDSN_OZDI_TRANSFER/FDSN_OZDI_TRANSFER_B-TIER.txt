@@ -236,4 +236,54 @@ P-functional annihilation or an equivalent relation-sensitive
 coefficient identity. Standard RH prime-counting upper bounds do
 not currently provide this.
 
+
+## 6. PreLean assembly record
+
+An opt-in source package has been assembled:
+
+- PreLean/main.lean
+- PreLean/Spine/StructuralEquivalence.lean
+- PreLean/Spine/RHInterface.lean
+- PreLean/README.md
+- PreLean/PRELEAN_AUDIT.md
+
+The structural module composes:
+- S01 minimal polynomial descent;
+- S02b natural-index coefficient separation;
+- S02a coefficient summability;
+- S04c/S04d boundary-kernel recovery;
+- R05 OZDI-to-functional-annihilation.
+
+It exposes the theorem name
+  FDSNOZDITransfer.PreLean.ozdi_iff_functionalAnnihilation.
+
+The RH interface defines ClassicalRH and the explicit provider type
+  RHToPFA := ClassicalRH -> FunctionalAnnihilation,
+and derives OZDI only when a proof of that provider is supplied.
+It does not prove RHToPFA.
+
+Lake registration:
+- Package: BKQRH_OZI
+- File: BKQRH_OZI/lakefile.toml
+- Opt-in library: FDSN_OZDI_TRANSFER_PreLean
+- Source directory: ../Irrationality-operator
+- Root: FDSN_OZDI_TRANSFER.PreLean.main
+- Default target: unchanged
+
+The registration commit is 320563459b6e5f50f67bb57823027ed91c003028.
+The source assembly commits are recorded in repository history.
+
+**Status: PREPARED_UNCOMPILED.** No Lean command, native worker
+submission, or compilation result is claimed. Imported source modules
+remain candidate proof bodies pending a native build and axiom audit.
+
+## 7. Evidence and admission boundary
+
+The next admissible step is static review of the assembled source,
+followed by an authorized native worker build. The structural
+equivalence must be checked against the exact pinned toolchain and
+current imported source revisions. Then inspect its axiom closure.
+The RHToPFA provider remains the sole mathematical WX even if the
+structural module compiles.
+
 Remaining WX endpoints: 1
