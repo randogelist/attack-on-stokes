@@ -44,3 +44,8 @@ The FDSP coefficient adapter is
 It imports the parent mixed-jet source and specializes its coefficient
 representation at the boundary parameter. Its source theorem is not a
 numerical independence transfer.
+
+- [MASTER_TXT_PRELEAN_AUDIT.md](MASTER_TXT_PRELEAN_AUDIT.md): source-bound
+  classification of all 48 declarations in the uploaded master register,
+  with direct secondgen relevance, existing source packages, and evidence
+  boundaries.
