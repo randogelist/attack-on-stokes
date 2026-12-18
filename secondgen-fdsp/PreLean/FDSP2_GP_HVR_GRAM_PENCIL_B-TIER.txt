@@ -7,7 +7,7 @@ PACKAGE: secondgen-fdsp
 TOOLCHAIN: Lean 4.33.0
 STATUS: finite theorem spine derived on paper; source candidate prepared; no compilation or kernel verification claimed
 SCOPE: finite GP/HVR Gram geometry on FDSP2 boundary-coordinate blocks
-EXCLUSIONS: P-admission; numerical zeta independence; AHVRPNT zero-measure identification; interlacing and asymptotic spectral distribution
+EXCLUSIONS: P-admission; numerical zeta independence; AHVRPNT zero-measure identification; asymptotic spectral distribution
 
 # FDSP2_GP_HVR_GRAM_PENCIL
 
@@ -298,6 +298,62 @@ prime-row argument.
 This is a weighted feature realization, not an identification
 of the GP measure with the AHVRPNT zero-counting measure.
 
+
+
+## 8A. Nested-coordinate generalized Cauchy interlacing
+
+The separate child derivation is
+  FDSP2_GP_HVR_INTERLACING.md.
+
+Let I⊂J be finite coordinate sets, |I|=d, |J|=d+q.
+Choose one common truncation N≥N₀(J), so both GP and HVR
+Gram pairs are positive definite. The I matrices are exactly
+the principal restrictions of the J matrices, since all entries
+use the same arithmetic feature sums.
+
+For nonzero x define the generalized Rayleigh quotient
+  R_J(x)=xᵀH_Jx/(xᵀG_Jx).
+
+The quotient on I is its restriction to the coordinate subspace
+E_I⊂ℝ^J. Generalized Courant–Fischer min-max and max-min give,
+for ascending generalized eigenvalues
+  β₁≤...≤β_(d+q) on J,
+  α₁≤...≤α_d on I,
+
+  β_j ≤ α_j ≤ β_(j+q),  1≤j≤d.
+
+For q=1 this is ordinary adjacent interlacing:
+  β_j≤α_j≤β_(j+1).
+
+No commutativity of G_J and H_J is required. In particular, the
+proof does not incorrectly identify the normalized full-pair
+matrix's coordinate principal block with the normalized restricted
+pair.
+
+For the counting functions C_I(x), C_J(x), interlacing yields
+  0≤C_J(x)-C_I(x)≤q.
+For normalized empirical CDFs F_I=C_I/d and F_J=C_J/(d+q),
+  sup_x |F_I(x)-F_J(x)| ≤ q/(d+q).
+
+Hence adding o(|J|) coordinates changes the empirical CDF by o(1).
+This does not prove that the empirical measures converge or are tight.
+
+## 8B. Canonical exhaustion and limit question
+
+A canonical exhaustion can be fixed, for example by enumerating
+ℕ₀² in graded order:
+  I_d = first d pairs ordered by (k+m,k,m).
+
+For each d, choose N_d≥N₀(I_d). Interlacing applies at a common
+truncation N to I_d⊂I_(d+q), provided N≥N₀(I_(d+q)).
+A diagonal choice N_d must therefore be nondecreasing and large
+enough for each current block.
+
+The fixed-block coercivity constants are not uniform in d.
+Consequently tightness and convergence of the empirical spectral
+measures remain separate WX obligations. No full limiting spectral
+law is asserted.
+
 ## 9. Evidence classification
 
 BX-01:
@@ -334,7 +390,6 @@ Not part of this target:
   - GP/AHVR measure equality;
   - FDSP₂ numerical boundary algebraic independence;
   - P-admission or OZDI;
-  - eigenvalue interlacing under coordinate enlargement;
   - uniform eigenvalue bounds or limiting spectral distribution.
 
 ## 10. Formalization sequence
@@ -346,10 +401,14 @@ Not part of this target:
 5. Apply the real symmetric positive-definite generalized eigenvalue
    theorem to the finite pencil.
 6. Prove simultaneous FDSP₂ diagonal-congruence invariance.
-7. Add infinite Dirichlet-series identities as a separate analytic
+7. Formalize generalized Cauchy interlacing for nested coordinate blocks.
+8. Seek dimension-uniform bounds/tightness before claiming a limiting law.
+9. Add infinite Dirichlet-series identities as a separate analytic
    module after checking exact Mathlib LSeries declarations.
 
-The first source layer now also contains hvrGramFinite_diag_nonneg
+The separate interlacing child derivation is indexed in
+FDSP2_GP_HVR_INTERLACING.md. It is complete on paper; Lean formalization
+remains pending. The first source layer now also contains hvrGramFinite_diag_nonneg
 and gramPencilEntry_symm. The first remaining formalization batch is
 therefore the finite matrix/quadratic expansion, not a second derivation
 of entrywise symmetry or diagonal nonnegativity.
