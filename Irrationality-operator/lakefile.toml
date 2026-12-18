@@ -395,4 +395,5 @@ globs = [
   "PAdmissionOZI.Spine.+",
   "PAdmissionOZI.Spine.ConcreteOddZeta",
   "PAdmissionOZI.Spine.KingsPrimeSeries",
+  "PAdmissionOZI.Spine.ConcreteCapstone",
 ]
