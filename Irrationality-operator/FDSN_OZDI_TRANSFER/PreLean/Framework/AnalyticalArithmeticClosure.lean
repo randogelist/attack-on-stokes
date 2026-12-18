@@ -73,16 +73,20 @@ theorem moment_reconstruction (I : Inputs) :
     canonicalPrincipalMomentData (pointwise_moment_reconstruction I)
     (finiteMomentFubini_of_summability principalMomentSummability_derived)
 
-/-- The actual parent checkpoint: derive the canonical P-functional
-boundary receiver from RH, the cofinal angular-scale representation,
-FDSP2 prime-row independence, FDSN extraction, and the principal
-AHVRPNT reconstruction.
+/-- The actual parent checkpoint: RH and cofinal QQRH must yield
+relation-sensitive annihilation of the canonical principal P-gradient
+moment transform. Together with the FDSP2/FDSN prime-row receiver this
+is sufficient for P-admission and OZDI.
 
-This is a theorem goal, not an axiom and not a field of Inputs. Its proof
-must attach and use the AHVRPNT principal moment/zero-counting source and
-derive the relation-sensitive boundary estimate without assuming PFA.
--/
+This is the upstream synthesis goal, not an axiom or a field of Inputs.
+AHVRPNT's principal zero-counting reconstruction is a candidate analytic
+donor for proving this moment-annihilation statement. -/
 def OZDI_ANALYTICAL_ARITHMETIC_CLOSURE : Prop :=
+  ∀ I : Inputs,
+    RHQQRHImpliesMomentAnnihilation canonicalPrincipalMomentData
+
+/-- Stronger optional boundary formulation of the same parent task. -/
+def OZDI_BOUNDARY_CLOSURE : Prop :=
   ∀ I : Inputs, BoundaryBounded
 
 /-- The alternative moment-admission receiver: the derived
@@ -120,6 +124,13 @@ theorem ozdi_of_analytical_arithmetic_closure
     (hClosure : OZDI_ANALYTICAL_ARITHMETIC_CLOSURE)
     (I : Inputs) :
     _root_.OZDI.Statement :=
+  ozdi_of_moment_admission I (hClosure I)
+
+/-- The optional boundary route also feeds the passed PFA/OZDI receiver. -/
+theorem ozdi_of_boundary_closure
+    (hClosure : OZDI_BOUNDARY_CLOSURE)
+    (I : Inputs) :
+    _root_.OZDI.Statement :=
   (FDSNOZDITransfer.PreLean.ozdi_iff_functionalAnnihilation).2
     (functionalAnnihilation_of_boundaryBounded (hClosure I))
 
@@ -148,8 +159,10 @@ theorem selected_prime_rows
 #check ozdi_prime_rows_independent_of_fdsp2_slice
 #check Inputs
 #check OZDI_ANALYTICAL_ARITHMETIC_CLOSURE
+#check OZDI_BOUNDARY_CLOSURE
 #check functionalAnnihilation_of_boundaryBounded
 #check ozdi_of_analytical_arithmetic_closure
+#check ozdi_of_boundary_closure
 #check selected_prime_rows
 #check ozdi_of_moment_admission
 #check FDSNOZDIPrimeLift.primeDerivation_eq_ozdiCoefficient
@@ -160,5 +173,6 @@ theorem selected_prime_rows
 #print axioms functionalAnnihilation_of_boundaryBounded
 #print axioms ozdi_of_moment_admission
 #print axioms ozdi_of_analytical_arithmetic_closure
+#print axioms ozdi_of_boundary_closure
 
 end FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure
