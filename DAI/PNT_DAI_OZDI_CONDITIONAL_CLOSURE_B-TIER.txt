@@ -824,3 +824,72 @@ This child remains source-prepared and unverified. Its local WX count
 is not added to the parent count.
 
 Remaining WX endpoints: 3
+
+
+## 22. Correction — restore the intended conditional PNT-DAI ⇒ OZDI target
+
+The active target is the frozen conditional closure, not the
+RH-to-PFA parent target.
+
+Exact mathematical contract:
+  CX_PNT
+  + (CX_PNT -> RelationImpliesMomentAnnihilation D)
+  + PGradientMomentReconstruction D
+  + PrimeRowsIndependent
+  -> OZDI.Statement
+
+For the canonical moment instance, reconstruction is supplied by
+canonicalPrincipalMomentReconstruction. The substantive analytical
+hypothesis remains hTransfer:
+  PNT_DAI_TRANSFER CX_PNT canonicalPrincipalMomentData
+    := CX_PNT -> PNT_DAI_RELATION_MOMENT_ADMISSION
+         canonicalPrincipalMomentData.
+
+The prime-row independence receiver remains a separate explicit
+hypothesis. It is not silently claimed as a consequence of CX_PNT.
+The conditional theorem does not prove CX_PNT or hTransfer.
+
+Correct Lean audit root:
+  FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck
+
+Correct exact Lake module target:
+  +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck:leanArts
+
+Do not use the Lake library label
+  +PNTDAIOZDIConditionalClosure:leanArts
+as a module target. That was the original target-addressing error.
+
+The separate RH/cofinal-QQRH analytical-arithmetic parent target is
+not the target of this conditional PNT-DAI closure. Its new opt-in
+library registration is retained but is not part of this request.
+
+Fresh immutable worker request:
+  request:
+    pntdai-ozdi-conditional-e01-fix2-20261218
+  scheduler publication commit:
+    3e54a6facf72d013f762fcfc2e7ba446828c0f9d
+  source repository:
+    randogelist/attack-on-stokes
+  source commit:
+    a1e57e4ad00b496105624e1f869ab78cd31a2f1d
+  package:
+    BKQRH_OZI
+  target:
+    +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck:leanArts
+  worker:
+    leaner-e-01
+
+Request readback matched the exact immutable five-field binding.
+One-shot workflow lookup returned no run:
+  SUBMITTED: publication acknowledged;
+  QUEUED: not observed;
+  RUNNING: not observed;
+  FINISHED: not observed;
+  compiler exit: UNKNOWN;
+  axiom audit: UNKNOWN.
+
+No polling, restart, or local Lean/Lake/kernel execution was performed.
+The next result must be bound to this exact request, source commit,
+package, target and worker.
+
+Remaining WX endpoints: 3
