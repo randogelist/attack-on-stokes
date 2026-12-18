@@ -85,6 +85,20 @@ theorem exists_ahvr_spectral_cutoff (I : Finset Index) :
   intro r
   rw [ahvr_spectral_eq_moment _ _ _ (Nat.cast_nonneg _), Complex.ofReal_natCast, ahvrEven]
 
+/-- The first N positive even shifts recover any direction from the full zero sums. -/
+theorem exists_ahvr_spectral_reconstruction (I : Finset Index) :
+    ∃ N : ℕ, ∀ h : Index → ℂ, ∃ a : Fin N → ℂ, ∀ p : Poly,
+      PFunctional I p h = ∑ r : Fin N, a r *
+        ahvrSpectralResponse I p ((2 * (r.val + 1) : ℕ) : ℝ) := by
+  obtain ⟨N, hN⟩ := exists_ahvr_reconstruction I
+  refine ⟨N, fun h => ?_⟩
+  obtain ⟨a, ha⟩ := hN h
+  refine ⟨a, fun p => ?_⟩
+  rw [ha p]
+  refine Finset.sum_congr rfl ?_
+  intro r _
+  rw [ahvr_spectral_eq_moment _ _ _ (Nat.cast_nonneg _), Complex.ofReal_natCast, ahvrEven]
+
 /-- Recover any differential pairing from a fixed finite family of windowed zero
 statistics and the explicit correction. N depends only on I and the coefficients
 depend only on I and the direction, never on the polynomial. -/

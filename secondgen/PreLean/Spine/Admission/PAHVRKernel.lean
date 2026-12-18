@@ -55,10 +55,13 @@ private theorem kernel_deriv (m : ℕ) (t : ℝ) {x : ℝ} (hx : 3 / 2 < x) :
   have he : HasDerivAt (fun z : ℂ => coeff m * (pole t z)⁻¹ ^ (m + 1))
       (coeff (m + 1) * (pole t x)⁻¹ ^ (m + 1 + 1)) (x : ℂ) := by
     have hd := ((h.fun_inv (pole_ne hx t)).fun_pow (m + 1)).const_mul (coeff m)
-    convert hd using 1
-    simp only [coeff, Nat.factorial_succ, Nat.cast_mul, Nat.succ_sub_one, Nat.cast_add,
-      Nat.cast_one, div_eq_mul_inv, ← inv_pow, pow_succ]
-    ring
+    have hcoeff : coeff (m + 1) * (pole t x)⁻¹ ^ (m + 1 + 1) =
+        coeff m * (((m + 1 : ℕ) : ℂ) * (pole t x)⁻¹ ^ m * (-1 / pole t x ^ 2)) := by
+      rw [div_eq_mul_inv, ← inv_pow]
+      simp only [coeff, Nat.factorial_succ, Nat.cast_mul, pow_succ]
+      ring
+    rw [hcoeff]
+    exact hd
   exact he.real_of_complex
 
 private theorem kernel_bound (m : ℕ) {x : ℝ} (hx : 3 / 2 < x) (t : ℝ) :
