@@ -23,7 +23,7 @@ The Lean module namespace is PAdmissionOZI. The human-readable research folder u
 
 The source keeps three inputs visible:
 
-1. StrongKGRHZeroFreeCofinal: the literal polynomial KGRH zero-free cofinal CX (C₀). StrongKGRHAnalyticUpgrade is a separate classical analytic adapter (C₁) that adds the initial product/logarithmic-derivative identity and the continued logarithmic derivative analytic at s=1, matching the initial Dirichlet series.
+1. StrongKGRHZeroFreeCofinal: the literal polynomial KGRH zero-free cofinal CX (C₀). StrongKGRHAnalyticUpgrade is a separate standard complex-analytic proof adapter (C₁), not a second CX. Its derivation from zero-free continuation, the initial KINGS series identity, and analytic quotient facts remains to be formalized.
 2. PNTAbelianProvider: the fixed-modulus untwisted PNT-AP Abelian limit. Factorial divisibility cofinality is proved internally, and rational phase collapse is proved in KingsPrimeSeries.
 3. MinimalPolynomialComposition: the classical algebra adapter that turns an algebraic observable value into a zero-valued nonconstant rational polynomial observable.
 
