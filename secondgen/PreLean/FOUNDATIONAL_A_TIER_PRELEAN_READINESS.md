@@ -116,3 +116,10 @@ Final third-pass source/API review included an explicit Bochner integral import 
 All ten modules remain registered in the opt-in FoundationalIdentities library. The default target and pinned Lean 4.33.0 / NativeMathlib433 foundation remain unchanged.
 
 Round 3 is complete as static source preparation only. No Lean/Lake/kernel execution, worker submission, CI request, compilation, or AX promotion is claimed.
+## Pre-fix round 4 — package integration
+
+Added aggregate source entry `secondgen/FoundationalIdentities.lean`, importing all ten `PreLean.Foundations.*` modules. Registered this aggregate in the opt-in `FoundationalIdentities` Lake library while preserving all ten individual module globs.
+
+Static readback confirms the aggregate module and library registration are present. The default target remains `SecondgenPreLean`; the Lean 4.33.0 pin and NativeMathlib433 dependency are unchanged.
+
+No Lean/Lake/kernel execution, worker submission, or CI request was performed. The aggregate module is an integration seam awaiting native elaboration.
