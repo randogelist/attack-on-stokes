@@ -245,11 +245,12 @@ The finite rational-polynomial odd-zeta carrier, literal KINGS
 prime-progression product/log-derivative series, and rational phase
 collapse on denominator-divisible progressions have been prepared.
 The concrete conditional capstone is assembled over explicit interfaces.
-Still to be supplied: absolute/local uniform convergence of the prime
-series on Re(s)>1; the termwise logarithmic-derivative identity; the
-holomorphic zero-free continuation and its boundary log-derivative
-regularity adapter; the fixed-modulus untwisted PNT-AP Abelian provider;
-and the concrete minimal-polynomial composition adapter. The principal WX endpoint is unchanged.
+Still to be supplied: absolute/local uniform convergence and holomorphy
+of the prime series on Re(s)>1; the termwise logarithmic-derivative
+identity; derivation of the zero-free continuation and boundary
+logarithmic-derivative analyticity adapter; the fixed-modulus untwisted
+PNT-AP Abelian provider; and the concrete minimal-polynomial composition
+adapter. The principal WX endpoint is unchanged.
 
 Status: PREPARED SOURCE; NOT COMPILED; NOT SUBMITTED.
 The Lake default target remains unchanged. No local Lean/Lake execution,
