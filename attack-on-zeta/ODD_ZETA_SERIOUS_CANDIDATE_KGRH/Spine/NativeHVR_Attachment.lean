@@ -44,7 +44,8 @@ theorem nativeHVRKGRHPhaseKernel_norm (n : ℕ) (theta : ℝ) :
     ‖nativeHVRKGRHPhaseKernel n theta‖ = 1 := by
   unfold nativeHVRKGRHPhaseKernel
   rw [Complex.norm_exp]
-  simp [Complex.mul_re]
+  simp only [Complex.mul_re, Complex.I_re, Complex.ofReal_im,
+    mul_zero, zero_mul, sub_zero, Real.exp_zero]
 
 /--
 Probability of the existing HVR measure supplies the Fourier moment
