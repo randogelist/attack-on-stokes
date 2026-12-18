@@ -264,17 +264,21 @@ family and applies the prime-derivation criterion. Realization and
 Field transfer to the specified analytic germ fraction field and
 relative coefficient field.
 
-Recorded parent evidence:
+Historical parent report:
   worker: leaner-e-01
   request: fdsp2-hyper-1bf004de-e01-r3
   source revision: c82cc4f4
-  result: R4 native work pass, exit code 0, 3,744 compiler jobs.
+  reported result: R4 native work pass, exit code 0, 3,744 compiler jobs.
 
-Scope restriction:
-  This is evidence for the eight parent endpoint theorems and their
-  verified dependency closure. It does not certify this new DAI child,
-  arbitrary unbounded progressions, FDSP1, or numerical zeta values.
-  Final certification and the separate axiom audit remain distinct.
+Evidence reconciliation correction:
+  The current FDSN_ARITHMETICS/PRELEAN_AUDIT.md explicitly says its own
+  native execution was NOT PERFORMED and that parent native verification
+  is UNKNOWN until the exact request-bound receipt and source commit are
+  reconciled. Therefore this child does not treat the historical README
+  report as current verified evidence. The parent FDSP2 result remains a
+  historical scoped report; the generic FDSN wrapper package and this DAI
+  child have no new native pass. Final certification and the separate
+  axiom audit remain distinct.
 
 ================================================================================
 8. FDSP1 SPECTRAL ADAPTER
@@ -484,9 +488,15 @@ explicit.
 14. STATUS AND EVIDENCE BOUNDARY
 ================================================================================
 
-Source-grounded:
-  FDSP2 prime derivations, coefficient extraction, mode separation,
-  and the specified parent function-germ application.
+Source-grounded at source level:
+  FDSP2 prime derivation and prime criterion declarations, the
+  specialized coefficient-separation source, and the specified
+  parent function-germ application.
+
+Native evidence caution:
+  The FDSN_ARITHMETICS PRELEAN audit reports native execution NOT
+  PERFORMED and parent verification UNKNOWN pending exact receipt
+  reconciliation. No current DAI/FDSN native pass is claimed.
 
 On-paper candidate:
   generic finite prime-row criterion;
@@ -552,5 +562,535 @@ B-TIER FINAL STATUS
 
 Active WX endpoints in this child target: 8.
 A-Tierability is not ready.
+
+Remaining WX endpoints: 8
+
+
+================================================================================
+16. COMPLETE DERIVATION OF THE PRIME DERIVATION
+================================================================================
+
+This section records the algebraic derivation in a form suitable for
+independent review and later Lean layering.
+
+Let delta_n be the arithmetic point mass at n. For each prime p define
+the Euler operator
+
+  E_p(f)(n) = v_p(n) f(n).
+
+For every n,
+
+  E_p(f*g)(n)
+    = sum_{ab=n} v_p(ab) f(a)g(b)
+    = sum_{ab=n} (v_p(a)+v_p(b)) f(a)g(b)
+    = (f*E_p(g))(n) + (E_p(f)*g)(n).
+
+Thus E_p is a derivation.
+
+Define the shifted operator
+
+  D_p(f)(n) = v_p(pn) f(pn).
+
+Then
+
+  (delta_p * D_p(f))(n) = E_p(f)(n).
+
+Indeed, both sides vanish unless p divides n; for n=pm,
+the left side is D_p(f)(m)=v_p(pm)f(pm)=v_p(n)f(n).
+
+Consequently,
+
+  delta_p * D_p(f*g)
+    = E_p(f*g)
+    = f*E_p(g) + E_p(f)*g
+    = delta_p * (f*D_p(g) + D_p(f)*g).
+
+Convolution by delta_p is injective: if delta_p*h=0, then
+(delta_p*h)(pm)=h(m)=0 for every m. Cancel delta_p to obtain
+
+  D_p(f*g)=f*D_p(g)+D_p(f)*g.
+
+Also,
+
+  D_p(f)(1)=v_p(p)f(p)=f(p).
+
+On point masses,
+
+  D_p(delta_n)=v_p(n)delta_(n/p),
+
+where the expression is zero if p does not divide n.
+
+Under n <-> (v_q(n))_q, delta_n corresponds to the monomial
+product_q X_q^(v_q(n)); hence D_p is partial differentiation in X_p.
+
+This also proves pairwise commutativity:
+
+  D_p D_q = D_q D_p.
+
+The common kernel in the full arithmetic-function algebra is
+
+  intersection_p ker D_p = K delta_1.
+
+If D_p(f)=0 for every p and n>1, choose p|n and evaluate
+D_p(f)(n/p)=v_p(n)f(n); hence f(n)=0. The coefficient f(1) is free.
+
+Caution: this common-kernel statement is for A_K. It does not
+automatically identify the constants of an arbitrary fraction field
+or analytic germ field.
+
+================================================================================
+17. DAI-CORE: MINIMAL-RELATION PROOF WITH ALL INDICES EXPLICIT
+================================================================================
+
+Let f_1,...,f_r in A_K and assume their prime rows are linearly
+independent:
+
+  for c_1,...,c_r in K,
+  [sum_i c_i f_i(p)=0 for all primes p] -> [all c_i=0].
+
+Suppose a nonzero polynomial relation exists. Choose P of minimal
+total degree among nonzero polynomials satisfying P(f)=0.
+
+For each prime p, the derivation chain rule gives
+
+  sum_i (partial_i P)(f) * D_p(f_i)=0.
+
+Put g_i=(partial_i P)(f). We prove g_i(n)=0 for every i,n by
+strong induction on n.
+
+At n, the coefficient of the convolution sum is
+
+  0 = sum_i sum_{d|n} g_i(d) D_p(f_i)(n/d).
+
+For every proper divisor d<n, the induction hypothesis gives
+g_i(d)=0. Only d=n remains:
+
+  0 = sum_i g_i(n)D_p(f_i)(1)
+    = sum_i g_i(n)f_i(p).
+
+This holds for every prime p. The assumed prime-row independence
+forces g_i(n)=0 for every i.
+
+Thus (partial_i P)(f)=0 for each i. If some partial_i P were a
+nonzero polynomial, it would be a nonzero relation of strictly
+smaller total degree, contradicting minimality. Hence every formal
+partial derivative of P is the zero polynomial. Since char(K)=0,
+P is constant. P(f)=0 then makes P the zero polynomial, a
+contradiction.
+
+Therefore f_1,...,f_r are algebraically independent.
+
+For an arbitrary family indexed by I, every polynomial relation
+uses only finitely many indices, so the finite theorem applies.
+
+This is the clean minimal-degree proof. It avoids the imprecise
+phrase "polynomial-degree descent" without specifying the minimal
+relation argument.
+
+================================================================================
+18. FINITE PRIME-MINOR LEMMA
+================================================================================
+
+Let P be the set of primes and let v_1,...,v_r be functions P -> K.
+The following are equivalent:
+
+  (i) v_1,...,v_r are linearly independent in K^P;
+
+  (ii) the evaluation map
+       E : K^r -> K^P,
+       E(c)(p)=sum_i c_i v_i(p),
+       is injective;
+
+  (iii) there exist distinct primes p_1,...,p_r such that
+        det[v_j(p_i)]_(1<=i,j<=r) != 0.
+
+Proof:
+  (i) iff (ii) is the definition of linear independence.
+  If every r-by-r evaluation minor vanished, the row span of the
+  infinite evaluation matrix would have dimension < r. Then its
+  column kernel would contain a nonzero c, contradicting (ii).
+  Conversely a nonzero minor immediately forces injectivity.
+
+Thus prime-row independence always has a finite determinant witness.
+The lemma does not tell us where the primes lie or how to find them.
+An effective bound or a cofinal-prime guarantee is an additional
+arithmetic theorem.
+
+For an infinite family, apply the lemma separately to every finite
+subfamily. There need not be one fixed finite prime set that certifies
+the entire infinite family.
+
+================================================================================
+19. COFINAL PROGRESSION RANK: EXACT DEFINITION
+================================================================================
+
+Let (f_j)_(j>=0) be an indexed arithmetic family. For N>=0 and
+r>=1, define the tail rank
+
+  R(N,r) :=
+    sup { |I| :
+          I is a finite subset of {j : j>=N},
+          rank_K (f_j(p))_(p prime,j in I)=|I| }.
+
+Equivalently, define
+
+  r_N := sup { |I| : I finite, I subset {j>=N},
+                    the prime rows of (f_j)_(j in I)
+                    are linearly independent }.
+
+The cofinal unbounded-rank condition is
+
+  for every r>=1 and every N0,
+    there exists N>=N0 with r_N>=r.
+
+If one wants every tail, rather than arbitrarily late tails, require
+r_N=+infinity for every N.
+
+These conditions are not equivalent:
+  - arbitrarily late independent blocks allow gaps;
+  - every-tail unbounded rank forbids a terminal loss of rank.
+
+For a polynomial progression of labels j -> P_j, the label progression
+being unbounded does not imply either condition. The progression must
+be mapped to coefficient functions f_j and tested by prime-row rank.
+
+If each finite tail block I has full rank, the finite determinant lemma
+produces a prime witness set P_I. The witness set may depend on I.
+A stronger uniform theorem would bound its primes in terms of I and
+the progression parameters.
+
+================================================================================
+20. DIFFERENTIAL JET RANK: A SIMPLE NATIVE SPECIAL CASE
+================================================================================
+
+Let F(s)=sum_n a(n)n^(-s) be absolutely convergent in a right
+half-plane. Suppose a(p) is nonzero for infinitely many primes.
+
+For any M>=0, the prime rows of
+
+  F, F', ..., F^(M)
+
+are linearly independent.
+
+Indeed, a relation among these rows would give constants c_0,...,c_M
+such that for every prime p,
+
+  a(p) sum_{m=0}^M c_m(-log p)^m = 0.
+
+On the infinite set of primes where a(p) != 0, the polynomial
+
+  Q(X)=sum_m c_m X^m
+
+vanishes at infinitely many distinct real values X=-log p.
+Therefore Q=0 and every c_m=0.
+
+This yields, by DAI-CORE, algebraic independence of the corresponding
+arithmetic jet functions in the convolution algebra.
+
+With a faithful Dirichlet realization and a correctly specified
+differential base field, it yields differential algebraic independence
+of F over the constant field.
+
+This result is useful but limited:
+  - it concerns the jets of one generator;
+  - it does not prove independence between different generators;
+  - it does not prove relative independence over K(s);
+  - it requires infinitely many nonzero prime coefficients.
+
+For several generators F_j, the mixed jet rows
+(-log p)^m a_j(p) require a joint rank theorem. Nonzero support of
+each a_j separately is not sufficient.
+
+================================================================================
+21. CORRECTION: PRIME-FREQUENCY EXTRACTION IS NOT A GENERIC ABEL FACT
+================================================================================
+
+The general CPFS/CPFR proposals must not be treated as proved by
+writing down normalized Abel averages over all integers or primes.
+
+The FDSP2 source uses a specific von-Mangoldt/logarithmic prime-power
+Dirichlet series and a fixed unit residue class to extract frequencies.
+Its proof includes the precise analytic continuation/boundary,
+normalization, and remainder estimates required by that source.
+
+A formal expression such as
+
+  delta * sum_n n^(-1-delta) exp(i*tau*log n) F(n)
+
+does not by itself establish prime-frequency extraction. For a
+prime-restricted sum, the boundary behavior depends on the prime
+counting weights and cannot be replaced by the corresponding
+all-integer Dirichlet series.
+
+A general confluent extraction theorem must state:
+  1. the exact summation measure (counting, log p, or Lambda(n));
+  2. the exact Dirichlet series and its domain of convergence;
+  3. the boundary point and order of its pole;
+  4. the residue/main term at the selected frequency;
+  5. regularity or cancellation at every competing frequency;
+  6. uniform remainder bounds after each normalization;
+  7. the character/progression projection and its nonzero residue.
+
+Until these are proved, generic CPFS/CPFR remains WX-02 and cannot be
+used as an unconditional provider for arbitrary progressions.
+
+================================================================================
+22. CORRECTION: EULER PRIME-POWER POSITIVITY AND PRIME LAYER
+================================================================================
+
+For normalized multiplicative F(s)=product_p F_p(p^(-s)), with
+
+  log F_p(X)=sum_(r>=1) b(p^r)X^r,
+
+the identity
+
+  -F'(s)/F(s)
+    = sum_(p,r>=1) r log(p)b(p^r)p^(-rs)
+
+is an absolutely convergent identity only in a right half-plane
+where the Euler product and differentiated logarithmic series
+converge absolutely.
+
+The first coefficient satisfies b(p)=a(p), since the coefficient
+of X in log(1+a(p)X+O(X^2)) is a(p).
+
+The prime atoms log p are disjoint from all higher-power atoms
+r log p (r>=2): if log q=r log p for a prime q, then q=p^r,
+forcing r=1.
+
+However, a complex or signed Euler measure is not a positive
+spectral measure. Positivity requires b(p^r)>=0 for every p,r
+(or another explicit positive-measure construction). Also, positivity
+of the full prime-power Gram does not imply positivity of its
+prime-only component unless the r=1 projection is retained.
+
+The Euler branch is therefore an optional multiplicative receiver,
+not a replacement for the general FDSP2 derivations.
+
+================================================================================
+23. CORRECTION: SOLOBOLO COMMON CARRIER
+================================================================================
+
+Under t=-log x,
+
+  dx/(1-x) = dt/(e^t-1).
+
+The measure dt/(e^t-1) has infinite mass near t=0. Consequently
+the constant function 1 is not an L^2 vector for this measure.
+
+The full SOLOBOLO carrier cannot be treated as a finite measure
+summand in a finite dominating measure. A valid common-carrier
+construction must first select:
+  - finite weighted/restricted measures;
+  - the actual admissible vectors;
+  - absolute continuity of every component with respect to the
+    proposed dominating measure.
+
+Only then does multiplication by sqrt(d nu/d Lambda) define an
+isometric embedding L^2(nu) -> L^2(Lambda).
+
+Even a valid common carrier does not identify the prime Gram with
+the SOLOBOLO Gram. The coefficient-to-spectral map and its
+injectivity remain WX-06.
+
+================================================================================
+24. KING TANGENT ADMISSION: EXACT LIMIT
+================================================================================
+
+For a C^1 deformation F: U -> K^r with F(0)=Z and derivative
+J=DF(0), and a polynomial P with P(Z)=0,
+
+  D(P o F)(0)[h] = grad(P)(Z)^T J h.
+
+If P is a minimal-degree nonzero relation in characteristic zero,
+grad(P)(Z) is nonzero. If J is invertible, there exists h with
+D(P o F)(0)[h] != 0.
+
+This proves that the relation is not identically preserved along
+the full deformation neighborhood. It does not contradict P(Z)=0:
+the zero set of P o F may pass through the base point with nonzero
+normal derivative.
+
+To conclude base-point algebraic independence, one needs an additional
+principle forcing every relation to remain annihilated under the
+admissible deformations, or a relation-sensitive arithmetic receiver
+that contradicts the nonzero derivative. This is WX-07.
+
+================================================================================
+25. A-TIERABLE LOCAL ENDPOINTS
+================================================================================
+
+The following are suitable exact theorem targets once the source
+interfaces and fields are fixed:
+
+  DAI_PRIME_DERIVATION:
+    construction of D_p, Leibniz, coefficient extraction,
+    commutativity, and common kernel in A_K.
+
+  DAI_PRIME_CRITERION:
+    finite prime-row linear independence -> algebraic independence
+    in the Dirichlet-convolution algebra.
+
+  DAI_FINITE_PRIME_MINOR:
+    row independence -> existence of a finite nonzero determinant.
+
+  DAI_SINGLE_GENERATOR_JET_RANK:
+    infinitely many nonzero prime coefficients -> finite
+    independence of every finite ordinary derivative-jet block.
+
+These are local endpoints. Their A-Tierability does not mean that
+the entire DAI program is A-Tierability ready. The generalized
+progression, confluent, relative-field, FDSP1, spectral, KING,
+and Euler compatibility obligations remain open.
+
+================================================================================
+26. UPDATED DEPENDENCY GRAPH
+================================================================================
+
+                     finite arithmetic family
+                              |
+                              v
+                 prime-coordinate row matrix
+                              |
+                    full finite column rank
+                              |
+                              v
+                  finite nonzero prime minor
+                              |
+                              v
+                    D_p prime derivations
+                              |
+                              v
+                 polynomial relation descent
+                              |
+                              v
+              algebraic independence in A_K
+                              |
+                   faithful Dirichlet map
+                              |
+                              v
+                analytic jet independence
+                              |
+             correct differential base-field map
+                              |
+                              v
+              differential algebraic independence
+
+Providers entering the prime-row matrix:
+  FDSP2 specialized Abel/mode/remainder proof;
+  distinct leading asymptotic signatures;
+  exact finite arithmetic determinant;
+  future general confluent extraction;
+  future FDSP1 coefficient adapter;
+  Euler prime layer for multiplicative families.
+
+KING and SOLOBOLO/GP are not direct substitutes for prime-row rank.
+They enter only through a proved coefficient/deformation/spectral
+intertwiner.
+
+================================================================================
+27. WX REGISTER — REFINED ACCEPTANCE CRITERIA
+================================================================================
+
+WX-01 UNBOUNDED_PROGRESSION_PRIME_SEPARATION
+  Deliver:
+    a precise class of polynomial/arithmetic progressions;
+    a nondegeneracy condition on their prime coefficient functions;
+    a proof of full rank for every requested finite tail block;
+    finite prime-minor witnesses;
+    optionally an effective prime bound.
+  Reject:
+    "the progression is unbounded" as a sufficient hypothesis.
+
+WX-02 GENERAL_CONFLUENT_PRIME_EXTRACTION
+  Deliver:
+    exact summation measure and Dirichlet transform;
+    pole/residue normalization;
+    collision grouping;
+    frequency separation;
+    logarithmic multiplicity descent;
+    uniform tail bounds.
+  Must generalize the actual FDSP2 proof, not an informal Abel analogy.
+
+WX-03 RELATIVE_DIFFERENTIAL_FIELD_TRANSFER
+  Deliver:
+    exact differential base field B;
+    exact coefficient/germ map;
+    proof of injectivity and derivation compatibility;
+    a joint independence statement over B;
+    the resulting differential-polynomial exclusion.
+  Constant-field independence is not enough.
+
+WX-04 FDSP1_ARITHMETIC_COEFFICIENT_ADAPTER
+  Deliver:
+    explicit coefficient map from each FDSP1 resolvent/jet;
+    multiplication compatibility;
+    derivative compatibility;
+    prime coefficient extraction;
+    proof that the map is faithful on the generated algebra.
+
+WX-05 FDSP1_ALL_ORDER_PRIME_JET_RANK
+  Deliver:
+    all finite jet covariance blocks;
+    determinant/Gram positivity with exact hypotheses;
+    a map from positive Gram to the prime-row matrix;
+    full finite rank for every requested jet block.
+
+WX-06 SPECTRAL_TO_PRIME_GRAM_RECOVERY
+  Deliver:
+    a finite or countable spectral model with correct measure class;
+    an explicit map from prime rows to spectral vectors;
+    exact Gram equality or an injective recovery operator;
+    convergence and domain checks;
+    proof that positivity implies prime-row rank for the actual family.
+
+WX-07 KING_BASE_POINT_RELATION_TRANSFER
+  Deliver:
+    exact deformation map and derivative;
+    minimal-relation gradient nonvanishing;
+    a relation-transport or P-functional identity;
+    a contradiction at the base specialization.
+  A nonzero tangent response alone does not close this endpoint.
+
+WX-08 EULER_FDSP_COMPATIBILITY
+  Deliver:
+    multiplicative coefficient hypotheses;
+    local logarithmic coefficients;
+    convergence of the logarithmic Euler series;
+    r=1 prime-layer projection;
+    derivative-jet compatibility;
+    transfer to the same FDSP coefficient family.
+  No Euler product is presumed for nonmultiplicative FDSP2 deformations.
+
+================================================================================
+28. CURRENT STATUS
+================================================================================
+
+B-Tier derivations completed in this record:
+  prime derivation algebra;
+  finite prime-coordinate criterion;
+  finite determinant equivalence;
+  single-generator ordinary jet-rank lemma;
+  exact separation of prime and higher-prime-power atoms;
+  precise KING tangent limitation;
+  SOLOBOLO measure correction.
+
+Source-level donor:
+  FDSP2 PrimeLeibniz / PrimeCriterion / Family / Realization / Field.
+  Generic FDSN wrapper source exists, but its own native execution is
+  NOT PERFORMED and parent evidence remains UNKNOWN pending exact
+  request-bound receipt reconciliation.
+
+Local A-Tierable candidates:
+  DAI_PRIME_DERIVATION;
+  DAI_PRIME_CRITERION;
+  DAI_FINITE_PRIME_MINOR;
+  DAI_SINGLE_GENERATOR_JET_RANK.
+
+Not A-Tierability ready:
+  the complete DAI child retains eight active WX endpoints.
+
+No Lean execution, CI submission, worker assignment, kernel audit,
+final certification, or proof-evidence promotion is claimed.
 
 Remaining WX endpoints: 8
