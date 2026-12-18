@@ -1,14 +1,15 @@
 import PreLean.Spine.Admission.PAHVRSeparation
 import Mathlib.RingTheory.Artinian.Module
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.LinearAlgebra.StdBasis
 
 /-!
 # A uniform finite set of AHVR measurements
 
 The kernels of successive moment prefixes stabilize in the finite coordinate
 space. The resulting cutoff depends only on the chosen coordinate set. To
-reconstruct arbitrary pairings, we also separate arbitrary complex vectors,
-without assuming that every such vector is a polynomial gradient.
+reconstruct arbitrary pairings, we separate arbitrary complex vectors on
+every tail and extract a basis of measurements beyond any prescribed bound.
 -/
 
 noncomputable section
@@ -81,21 +82,21 @@ private theorem coordinate_hasSum (i : Index) (r : ℕ) :
     gradient, MvPolynomial.pderiv_X_self, map_one, one_mul, Complex.ofReal_mul,
     mul_assoc] using ahvr_even_hasSum {i} (MvPolynomial.X i) r
 
-private theorem measurement_separation (I : Finset Index) (c : Index → ℂ)
-    (h : ∀ r : ℕ, measurement I r (fun i : I => c i) = 0) :
+private theorem measurement_separation (I : Finset Index) (B : ℕ) (c : Index → ℂ)
+    (h : ∀ r : ℕ, measurement I (r + B) (fun i : I => c i) = 0) :
     ∀ i ∈ I, c i = 0 := by
   let b (n : ℕ) := primeWeight n * (∑ i ∈ I, c i * (GP.feature i.1 i.2 n : ℂ)) *
-    (point n : ℂ)
+    (point n : ℂ) ^ (B + 1)
   have hm (r : ℕ) : HasSum (fun n => b n * (point n : ℂ) ^ r) 0 := by
     rw [← h r]
-    change HasSum _ (∑ i ∈ I.attach, c i * ahvrTangent (ahvrEven (r + 1)) i)
-    rw [I.sum_attach (fun i => c i * ahvrTangent (ahvrEven (r + 1)) i)]
+    change HasSum _ (∑ i ∈ I.attach, c i * ahvrTangent (ahvrEven (r + B + 1)) i)
+    rw [I.sum_attach (fun i => c i * ahvrTangent (ahvrEven (r + B + 1)) i)]
     simp only [b, Finset.mul_sum, Finset.sum_mul]
     apply hasSum_sum
     intro i _
-    refine ((coordinate_hasSum i (r + 1)).mul_left (c i)).congr_fun ?_
+    refine ((coordinate_hasSum i (r + B + 1)).mul_left (c i)).congr_fun ?_
     intro n
-    rw [pow_succ']
+    rw [Nat.add_assoc r B 1, pow_add (point n : ℂ) r (B + 1)]
     ac_rfl
   have hb : Summable (fun n => ‖b n‖) := by
     apply summable_norm_iff.mpr
@@ -107,7 +108,8 @@ private theorem measurement_separation (I : Finset Index) (c : Index → ℂ)
       (Complex.ofReal_ne_zero.mpr (ArithmeticFunction.vonMangoldt_ne_zero_iff.mpr
         hp.prime.isPrimePow)) (Complex.ofReal_ne_zero.mpr (GP.weight_pos n).ne')
     have ht : (point n : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (by unfold point; positivity)
-    exact (mul_eq_zero.mp ((mul_eq_zero.mp (hz n)).resolve_right ht)).resolve_left hw
+    exact (mul_eq_zero.mp ((mul_eq_zero.mp (hz n)).resolve_right
+      (pow_ne_zero (B + 1) ht))).resolve_left hw
   have hr := gp_separation_on I (fun i => (c i).re) {n | Nat.Prime n}
     Nat.infinite_setOfPred_prime (fun n hn => by
       simpa only [Complex.re_sum, Complex.re_mul_ofReal, Complex.zero_re] using
@@ -117,6 +119,54 @@ private theorem measurement_separation (I : Finset Index) (c : Index → ℂ)
       simpa only [Complex.im_sum, Complex.im_mul_ofReal, Complex.zero_im] using
         congrArg Complex.im (hrow n hn))
   exact fun i hmem => Complex.ext (hr i hmem) (hi i hmem)
+
+private theorem measurement_vector_zero (I : Finset Index) (B : ℕ) (x : I → ℂ)
+    (h : ∀ r : ℕ, measurement I (r + B) x = 0) : x = 0 := by
+  let c (i : Index) := if hi : i ∈ I then x ⟨i, hi⟩ else 0
+  have hc : (fun i : I => c i) = x := by
+    funext i
+    simp [c, i.property]
+  have hz := measurement_separation I B c (by rw [hc]; exact h)
+  rw [← hc]
+  funext i
+  exact hz i i.property
+
+/-- Beyond any prescribed bound, one can select exactly one distinct even-shift
+measurement per coordinate so that the resulting sampling map is invertible. -/
+theorem exists_ahvr_sample_equiv (I : Finset Index) (B : ℕ) :
+    ∃ q : I → ℕ, Function.Injective q ∧ (∀ r, B < q r) ∧
+      ∃ E : (I → ℂ) ≃ₗ[ℂ] (I → ℂ), ∀ (v : I → ℂ) (r : I),
+        E v r = ∑ i : I, v i * ahvrTangent (ahvrEven (q r)) i := by
+  classical
+  let L : ℕ → Module.Dual ℂ (I → ℂ) := fun r => measurement I (r + B)
+  have hspan : Submodule.span ℂ (Set.range L) = ⊤ := by
+    apply Submodule.span_eq_top_of_ne_zero
+    intro x hx
+    by_contra hn
+    apply hx
+    apply measurement_vector_zero I B x
+    intro r
+    by_contra hr
+    exact hn ⟨L r, ⟨r, rfl⟩, hr⟩
+  obtain ⟨κ, a, ha, hs, hi⟩ := exists_linearIndependent' ℂ L
+  let b : Module.Basis κ ℂ (Module.Dual ℂ (I → ℂ)) :=
+    Module.Basis.mk hi (hs.trans hspan).ge
+  have hb (k : κ) : b k = L (a k) := Module.Basis.mk_apply hi (hs.trans hspan).ge k
+  let e : κ ≃ ↥I := b.indexEquiv (Pi.basisFun ℂ ↥I).dualBasis
+  let q (r : I) := a (e.symm r) + B + 1
+  refine ⟨q, ?_, ?_, (Module.evalEquiv ℂ (I → ℂ)).trans (b.reindex e).dualBasis.equivFun, ?_⟩
+  · intro r s hrs
+    unfold q at hrs
+    exact e.symm.injective (ha (Nat.add_right_cancel (Nat.add_right_cancel hrs)))
+  · intro r
+    unfold q
+    omega
+  · intro v r
+    calc
+      _ = (b.reindex e) r v :=
+        (b.reindex e).dualBasis_equivFun (Module.evalEquiv ℂ (I → ℂ) v) r
+      _ = L (a (e.symm r)) v := by rw [Module.Basis.reindex_apply, hb]
+      _ = _ := rfl
 
 /-- Every direction has a fixed linear reconstruction from the finite measurements.
 The coefficients may depend on the direction and the chart, but work for all polynomials. -/
@@ -129,16 +179,7 @@ theorem exists_ahvr_reconstruction (I : Finset Index) :
   let L : Fin N → (I → ℂ) →ₗ[ℂ] ℂ := fun r => measurement I r
   have hle : (⨅ r : Fin N, LinearMap.ker (L r)) ≤ LinearMap.ker (pairing I h) := by
     intro x hx
-    let c (i : Index) := if hi : i ∈ I then x ⟨i, hi⟩ else 0
-    have hc : (fun i : I => c i) = x := by
-      funext i
-      simp [c, i.property]
-    have hz := measurement_separation I c (by rw [hc]; exact hN x hx)
-    have hx0 : x = 0 := by
-      rw [← hc]
-      funext i
-      exact hz i i.property
-    rw [hx0]
+    rw [measurement_vector_zero I 0 x (hN x hx)]
     exact Submodule.zero_mem _
   have hs : pairing I h ∈ Submodule.span ℂ (Set.range L) := mem_span_of_iInf_ker_le_ker hle
   obtain ⟨a, ha⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).mp hs

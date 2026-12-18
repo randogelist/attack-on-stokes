@@ -113,5 +113,10 @@ globs = [
   "PreLean.Spine.Admission.PAHVRWindow",
   "PreLean.Spine.Admission.PAHVRFinite",
   "PreLean.Spine.Admission.PAHVRKernel",
+  "PreLean.Spine.Admission.PAHVRDisk",
+  "PreLean.Spine.Admission.PAHVRInverse",
+  "PreLean.Spine.Admission.PAHVRTail",
+  "PreLean.Spine.Admission.PAHVRSpectral",
+  "PreLean.Spine.Admission.PAHVRSampling",
   "PreLean.Spine.Admission.PAHVRPNT",
 ]

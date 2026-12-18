@@ -81,6 +81,10 @@ private theorem kernel_bound (m : ℕ) {x : ℝ} (hx : 3 / 2 < x) (t : ℝ) :
   rw [inv_pow, ← one_div]
   exact one_div_le_one_div_of_le (by positivity) hs
 
+theorem ahvrKernel_succ_bound (m : ℕ) {x : ℝ} (hx : 3 / 2 < x) (t : ℝ) :
+    ‖ahvrKernel (m + 1) x t‖ ≤ ((m + 1).factorial : ℝ) * (1 / (1 + t ^ 2)) := by
+  simpa [coeff, norm_mul, norm_pow] using kernel_bound m hx t
+
 variable {ι : Type} {γ : ι → ℝ}
   (W : AHVR.CharacterWitness (1 : DirichletCharacter ℂ 1) ι γ)
 
