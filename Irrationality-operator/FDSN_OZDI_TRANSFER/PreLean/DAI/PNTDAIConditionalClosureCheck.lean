@@ -8,7 +8,7 @@ PNT-DAI relation-moment transfer.
 
 open FDSNOZDITransfer.PreLean.DAI
 open FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
-open FDSN_OZDI_PRIME_LIFT
+open FDSNOZDIPrimeLift
 
 #check PNT_DAI_RELATION_MOMENT_ADMISSION
 #check PNT_DAI_TRANSFER
