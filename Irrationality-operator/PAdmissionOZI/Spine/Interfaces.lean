@@ -44,8 +44,8 @@ structure StrongKGRHCertificate
     ∀ z : ℂ, (1 / 2 : ℝ) < z.re →
       continuedLogDerivative z =
         -deriv continuation z / continuation z
-  continuedLogDerivativeContinuousAtOne :
-    ContinuousAt continuedLogDerivative 1
+  continuedLogDerivativeAnalyticAtOne :
+    AnalyticAt ℂ continuedLogDerivative 1
   agreesWithInitialLogDerivative :
     ∀ σ : ℝ, 1 < σ →
       S.twistedLogDerivative f j σ =
