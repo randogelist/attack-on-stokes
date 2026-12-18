@@ -1,3 +1,13 @@
+# Research priority — classical universal SCHANUEL
+
+The sole Schanuel acceptance target is [SCHANUEL](SCHANUEL/README.md):
+for every finite Q-linearly independent complex tuple, the generated field
+containing the tuple and its exponentials has transcendence degree at least
+the tuple length. Stronger restricted FDSP2 results are optional supporting
+work, not prerequisites. The repository-wide MMSM goal remains unchanged.
+
+---
+
 # Irrationality-operator
 
 Status: supporting research directory. The lacunary-family intermediate spine
