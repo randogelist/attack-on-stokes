@@ -24,7 +24,9 @@ the default secondgen package does not acquire an FDSP dependency.
 The Gram-pencil B-Tier derivation is in
 PreLean/FDSP2_GP_HVR_GRAM_PENCIL_B-TIER.txt. The stronger fixed-block
 prime-witness lower bounds and uniform-in-cutoff spectral confinement are
-recorded in PreLean/FDSP2_GP_HVR_PRIME_WITNESS_COERCIVITY.md.
+recorded in PreLean/FDSP2_GP_HVR_PRIME_WITNESS_COERCIVITY.md. Generalized
+Cauchy interlacing for nested finite coordinate blocks is derived in
+PreLean/FDSP2_GP_HVR_INTERLACING.md; empirical spectral convergence remains open.
 
 The first source layer proves finite HVR quadratic nonnegativity and
 symmetry. Eventual strict positive definiteness, the generalized positive
