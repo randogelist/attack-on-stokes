@@ -20,6 +20,8 @@ The existing PAdmissionOZI research package is not imported. The DUMMY
 package is isolated so that the admission test does not inherit its current
 uncompiled source defects.
 
+- `PAdmissionOZIConditional/Spine/Endpoints.lean` defines C₀ and B using explicit continuation and Abelian-residue witnesses.
+
 ## 2. Source graph
 
 - PAdmissionOZIConditional/Spine/Statement.lean
@@ -52,7 +54,7 @@ a theorem by compilation.
 
 ## 4. Static checks completed
 
-- All five Lean source modules were read back at the observed source head.
+- All package Lean source modules were read back at the observed source head.
 - The package is registered as an opt-in lean_lib.
 - Its roots include main and AdmissionCheck.
 - Its globs include both roots and the complete Spine namespace.
