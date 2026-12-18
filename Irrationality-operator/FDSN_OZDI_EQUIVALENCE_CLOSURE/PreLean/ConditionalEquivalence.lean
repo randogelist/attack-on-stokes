@@ -2,13 +2,19 @@ import FDSN_OZDI_EQUIVALENCE_CLOSURE.PreLean.Condition
 import FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence
 
 /-!
-# Conditional FDSN ↔ PFA ↔ OZDI target
+# Conditional FDSN ↔ PFA ↔ OZDI theorem
 
-This module joins the generic faithful-specialization contract to
-the already native-work-passed numerical receiver equivalence.
+The specialization condition is explicit:
+- relative-to-rational coefficient-base transfer;
+- polynomial relation reflection;
+- exact numerical family/index identification.
 
-It does not prove the FDSN-to-PFA direction. That implication is
-the remaining specialization-equivalence obligation.
+Under these inputs, the FDSN relative endpoint is equivalent to
+numerical OZDI. The existing native-work-passed OZDI receiver then
+completes the chain to P-functional annihilation.
+
+This file proves only the formal composition of those explicit
+inputs. It does not prove that the CX specialization condition holds.
 -/
 
 noncomputable section
@@ -21,31 +27,40 @@ variable (B : IntermediateField ℚ K)
 variable (f : ι → K)
 variable (x : ι → ℂ)
 
-/-- Existing numerical receiver equivalence, imported from the
-exact OZDI PreLean endpoint. -/
+/-- The existing numerical receiver equivalence, imported from the
+exact previously native-work-passed OZDI source revision. -/
 theorem numericalOZDI_iff_PFA :
     OZDI.Statement ↔ CX01OZDI.FunctionalAnnihilation :=
   FDSNOZDITransfer.PreLean.ozdi_iff_functionalAnnihilation
 
-/-- The missing left-hand biconditional: under the faithful
-specialization condition, FDSN relative independence is equivalent
-to P-functional annihilation. -/
-def FDSN_iff_PFA_under_condition : Prop :=
-  FDSN_OZDI_FAITHFUL_SPECIALIZATION K B f x →
-    (FDSNEndpoint K B f ↔ CX01OZDI.FunctionalAnnihilation)
+/-- Under faithful specialization, the FDSN relative endpoint is
+equivalent to numerical OZDI. -/
+theorem fdsnEndpoint_iff_OZDI_under_CX
+    (hCX : FDSN_OZDI_FAITHFUL_SPECIALIZATION K B f x) :
+    FDSNEndpoint K B f ↔ OZDI.Statement :=
+  fdsnEndpoint_iff_OZDI K B f x hCX
 
-/-- Full requested chain, with the two adjacent equivalences
-displayed explicitly. -/
-def Conditional_FDSN_PFA_OZDI_Equivalence : Prop :=
-  FDSN_iff_PFA_under_condition K B f x ∧
-  (OZDI.Statement ↔ CX01OZDI.FunctionalAnnihilation)
-
-/-- The single remaining theorem required to establish the full
-conditional chain. The right-hand numerical equivalence is already
-available independently; only FDSN ↔ PFA is open. -/
-def FullConditionalEquivalenceObligation : Prop :=
-  FDSN_OZDI_FAITHFUL_SPECIALIZATION K B f x →
+/-- Main requested result: CONDITION implies the adjacent
+biconditionals FDSN ↔ PFA and PFA ↔ OZDI. -/
+theorem conditional_FDSN_PFA_OZDI_equivalence
+    (hCX : FDSN_OZDI_FAITHFUL_SPECIALIZATION K B f x) :
     (FDSNEndpoint K B f ↔ CX01OZDI.FunctionalAnnihilation) ∧
-    (CX01OZDI.FunctionalAnnihilation ↔ OZDI.Statement)
+    (CX01OZDI.FunctionalAnnihilation ↔ OZDI.Statement) := by
+  constructor
+  · exact (fdsnEndpoint_iff_OZDI_under_CX K B f x hCX).trans
+      numericalOZDI_iff_PFA
+  · exact numericalOZDI_iff_PFA.symm
+
+/-- Compact chained form of the same conditional result. -/
+theorem conditional_FDSN_iff_PFA_iff_OZDI
+    (hCX : FDSN_OZDI_FAITHFUL_SPECIALIZATION K B f x) :
+    FDSNEndpoint K B f ↔
+      CX01OZDI.FunctionalAnnihilation ∧ OZDI.Statement := by
+  constructor
+  · intro hF
+    have hPFA := (conditional_FDSN_PFA_OZDI_equivalence K B f x hCX).1.mp hF
+    exact ⟨hPFA, (numericalOZDI_iff_PFA).mp hPFA⟩
+  · rintro ⟨hPFA, _hOZDI⟩
+    exact (conditional_FDSN_PFA_OZDI_equivalence K B f x hCX).1.mpr hPFA
 
 end FDSNOZDIFaithfulSpecialization
