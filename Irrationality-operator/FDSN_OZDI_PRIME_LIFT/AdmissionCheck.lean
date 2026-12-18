@@ -20,3 +20,17 @@ This module is intended for the authorized Leaner worker only.
 #print axioms FDSNOZDIPrimeLift.primeDerivation_gradient_extract
 #print axioms FDSNOZDIPrimeLift.coefficient_at_prime_predecessor
 #print axioms FDSNOZDIPrimeLift.primeDerivation_eq_ozdiCoefficient
+
+#check FDSNOZDIPrimeLift.PrimeWitnessComplete
+#check FDSNOZDIPrimeLift.PrimeWitnessProperty
+#check FDSNOZDIPrimeLift.primeRowsIndependent_iff_witnessComplete
+#check FDSNOZDIPrimeLift.witnessComplete_iff_witnessProperty
+#check FDSNOZDIPrimeLift.primeRowsIndependent_iff_primeWitnessProperty
+#check FDSNOZDIPrimeLift.primeRowsIndependent_implies_gradientDetection
+#check FDSNOZDIPrimeLift.primeDerivation_witness_is_coefficient
+#check FDSNOZDIPrimeLift.numericalOZDI_iff_functionalAnnihilation
+
+#print axioms FDSNOZDIPrimeLift.primeRowsIndependent_iff_witnessComplete
+#print axioms FDSNOZDIPrimeLift.witnessComplete_iff_witnessProperty
+#print axioms FDSNOZDIPrimeLift.primeRowsIndependent_iff_primeWitnessProperty
+#print axioms FDSNOZDIPrimeLift.numericalOZDI_iff_functionalAnnihilation
