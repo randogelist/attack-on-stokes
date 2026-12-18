@@ -103,27 +103,12 @@ theorem pfa_of_cofinal_prime_power_control
     (ozdi_of_cofinal_prime_power_control
       hRH hCofinal M hCofinalMoment hMomentRecovery hRows)
 
-/-- Convenience capstone using the two explicitly registered arithmetic
-CX inputs. -/
-theorem ozdi_of_selected_prime_power_inputs
-    (M : PrincipalMomentFamily)
-    (hCofinalMoment : CofinalQQRHToMomentAnnihilation M)
-    (hRows : PrimeRowsIndependent) :
-    _root_.OZDI.Statement :=
-  ozdi_of_cofinal_prime_power_control
-    cx_classicalRH cx_cofinal_qqrh M hCofinalMoment
-    (by
-      intro p hp hMoment q hq
-      exact hMoment q) hRows
-
 #check prime_coefficients_zero_of_cofinal_moment_control
 #check ozdi_of_cofinal_prime_power_control
 #check pfa_of_cofinal_prime_power_control
-#check ozdi_of_selected_prime_power_inputs
 
 #print axioms prime_coefficients_zero_of_cofinal_moment_control
 #print axioms ozdi_of_cofinal_prime_power_control
 #print axioms pfa_of_cofinal_prime_power_control
-#print axioms ozdi_of_selected_prime_power_inputs
 
 end FDSNOZDITransfer.PreLean.PrimePowerAdmission
