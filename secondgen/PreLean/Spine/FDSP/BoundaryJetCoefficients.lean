@@ -1,4 +1,6 @@
 import FDSP2_HYPERTRANSCENDENCE.Spine.Labels
+import FDSP2_HYPERTRANSCENDENCE.Spine.Weight
+import FDSP2_HYPERTRANSCENDENCE.Spine.Mixed
 
 /-!
 # FDSP2 boundary-jet coefficient adapter
