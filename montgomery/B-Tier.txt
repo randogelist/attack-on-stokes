@@ -4804,3 +4804,22 @@ identity: the latter carries Lambda(n), while K_s carries unit
 coefficients. The explicit-formula transfer between these objects
 remains open, as does relation-sensitive square-pole cancellation.
 
+
+
+======================================================================
+42. CORRECTION — RATIONAL AHVR TESTS DO NOT AUTOMATICALLY TRANSFER THE SOLOBOLO GRAM
+======================================================================
+
+The prime-side Fourier transform of an AHVR rational test contains
+Lambda(n). A SOLOBOLO Gram entry is an unweighted Dirichlet tail.
+Partial fractions only decompose the rational test function; they
+do not remove the Mangoldt coefficient.
+
+Thus the RH-conditional cutoff theorem in Section 39 is an AHVR
+explicit-formula result for the rational test family. The statement
+that it yields the finite SOLOBOLO Gram transfer is withdrawn.
+
+The exact PFA-to-SOLOBOLO Gram-tail resolvent identity is a separate
+arithmetic identity. An additional explicit-formula bridge from its
+unweighted K_s(z) to AHVR zero-side data is still required.
+
