@@ -34,9 +34,12 @@ Take X to be the full compact FRONTDOOR carrier H(b,σ), or equivalently
 the compact admissible code space with the readout transported through
 the code/readout homeomorphism.
 
-The FRONTDOOR full carrier is compact and perfect by its existing
-topological theorem package. Thus it is complete and has no isolated
-points.
+The FRONTDOOR full carrier X=H(b,σ) is compact and perfect by its
+existing topological theorem package. As a subtype of ℝ it is a
+complete metric space. It is nonempty. The existing lemma
+cs03_perfect_open_uncountable shows every nonempty relatively open
+subset of X is uncountable, hence nontrivial. These are exactly the
+carrier hypotheses required by cs04_countable_fusion.
 
 For every finite arity n, finite enhanced-label set J, and nonzero
 polynomial p over the countable field K in variables
