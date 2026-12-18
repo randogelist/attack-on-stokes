@@ -4570,3 +4570,136 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Section 70.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+71. CORRECTION — ORDINARY FINITE-RANK DETERMINANTS CANNOT ENCODE
+    THE HIGHER PNT-DAI POLES; USE A DETERMINANT JET
+================================================================================
+
+The scalar determinant proposal in Section 70 needs a sharper
+distinction.
+
+If Delta(s) is a nonzero meromorphic scalar function, then
+  Delta'(s)/Delta(s)
+has only simple poles, with integer residues equal to zero/pole
+orders. Consequently, no ordinary meromorphic scalar determinant can
+satisfy
+  C_P(s)=Delta'(s)/Delta(s)+holomorphic(s)
+when any coefficient a_(k,m)(P) with m>=1 is nonzero: C_P has a
+nonzero pole of order m+1 at the corresponding translated zero.
+
+This is a rigorous no-go for the ordinary determinant-log-derivative
+ansatz. It is not repaired by choosing a finite-rank perturbation:
+its meromorphic perturbation determinant is still a scalar
+meromorphic function and its logarithmic derivative still has only
+simple poles.
+
+The correct replacement is a determinant JET in an auxiliary
+coupling parameter, not a logarithmic derivative in the spectral
+variable.
+
+71.1 AHVR RESOLVENT POWERS
+
+On the actual principal occurrence space, let Gamma be the
+multiplicity-indexed self-adjoint multiplication operator with
+eigenvalues gamma_i. Its complexified zero operator is
+  A_xi := (1/2)I + i*Gamma,
+with eigenvalues rho_i=1/2+i*gamma_i (using the signed/paired
+occurrence convention of the completed xi zero product).
+
+For each shift s_k=2*k+3 define
+  R_k(s):=(s+s_k-A_xi)^(-1).
+
+Its diagonal eigenvalues are
+  (s+s_k-rho_i)^(-1).
+
+Differentiating a resolvent power produces
+  (d/ds)^m R_k(s)
+    =(-1)^m*m!*R_k(s)^(m+1).
+
+Thus the higher translated zero poles in PNT-DAI are exactly the
+spectral kernels of powers of the AHVR resolvent.
+
+For m>=1, the diagonal trace of R_k(s)^(m+1) is absolutely
+convergent away from the translated zero divisor under the standard
+zero-count bound N(T)=O(T log T), since
+  sum_i |s+s_k-rho_i|^(-m-1)<infinity.
+For m=0, the trace is not absolutely convergent and requires the
+canonical paired/regularized trace together with the Hadamard
+normalization constant. This correction cannot be omitted.
+
+The completed logarithmic derivative identity has the schematic
+source-normalized form
+  xi'(z)/xi(z)
+    = B + Tr_pair (z-A_xi)^(-1),
+where Tr_pair is the canonical paired trace. Its derivatives of
+order m>=1 are
+  (xi'/xi)^(m)(z)
+    =(-1)^m*m!*Tr((z-A_xi)^(-m-1)),
+with absolute convergence for m>=1.
+
+Subtracting the explicit archimedean correction converts these
+completed-xi resolvent jets to L^(m)(z).
+
+71.2 AUXILIARY-PARAMETER DETERMINANT JET
+
+On a common finite-dimensional truncation of the occurrence space,
+or whenever the required regularized determinant is justified, form
+the P-dependent resolvent-jet operator
+  K_P(s)
+    :=sum_(k,m) a_(k,m)(P)*(-1)^m*m!*
+          R_k(s)^(m+1),
+with the m=0 term interpreted by the paired/regularized resolvent
+and its explicit normalization correction.
+
+For a trace-class truncation define
+  Delta_P(s,t):=det(I+t*K_P(s)).
+Then
+  partial_t log Delta_P(s,t)|_(t=0)=Tr K_P(s).
+
+After restoring the paired m=0 term and archimedean corrections,
+this trace is the PNT-DAI response C_P(s).
+
+This is a determinant JET identity:
+  C_P(s) = partial_t log Delta_P(s,t)|_(t=0)
+            + explicit regularization/archimedean correction.
+
+It is NOT the ordinary identity C_P=partial_s log Delta_P(s).
+The auxiliary t-derivative permits higher-order spectral resolvent
+poles because R_k(s)^(m+1) has pole order m+1.
+
+71.3 LIMITS AND OPEN SUBOBLIGATIONS
+
+The finite-dimensional/truncated identity is algebraically exact.
+To obtain the full AHVR identity one must prove:
+  (i) convergence of the m>=1 trace-power sums;
+  (ii) canonical paired convergence and normalization for m=0;
+  (iii) compatibility of the regularized determinant jet with
+       truncation removal;
+  (iv) exact Gamma/pole correction matching to L^(m);
+  (v) preservation of the complex coefficients a_(k,m)(P).
+
+Even after this construction, the determinant jet represents C_P;
+it does not force its local poles to vanish. The admission input must
+still provide a spectral or arithmetic reason for the required
+regularity. The rational-scaling monodromy argument applies only
+after a genuine single-valued meromorphic scalar determinant
+representation with the appropriate P-scaling law has been proved;
+it cannot be applied automatically to the auxiliary-parameter
+derivative of a determinant.
+
+Status:
+  ordinary scalar determinant-log-derivative route for m>=1:
+    impossible by pole-order comparison;
+  AHVR resolvent-power representation of higher jets:
+    exact at the diagonal spectral-kernel level;
+  auxiliary determinant-jet representation:
+    finite-truncation construction; full regularized limit open;
+  relation-sensitive admission:
+    open.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Section 71.
+
+Remaining WX endpoints: 1
