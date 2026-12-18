@@ -172,3 +172,8 @@ roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.CX_HVR_Transport_Admission"]
 [[lean_lib]]
 name = "KGRHAHVRPNTHVRIntervalReadout"
 roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNT_HVR_Interval_Readout"]
+
+# Conditional admission of the actual universal HVR interval readout.
+[[lean_lib]]
+name = "KGRHCXHVRIntervalAdmission"
+roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.CX_HVR_Interval_Admission"]
