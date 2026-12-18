@@ -324,3 +324,18 @@ The parent no longer takes the single-row identity as an input: it uses `singleR
 Finite Fubini has also been reduced. `PrincipalMomentSummability` asks only for absolute summability of each individual logarithmic prime-power moment. `finiteMomentFubini_of_summability` applies `Summable.tsum_finsetSum` and scalar summability to derive `PGradientFiniteMomentFubini`. The parent now carries `principalMomentSummability`, not a pre-proved Fubini identity.
 
 Evidence qualification: these are source proof candidates and have not been run on the authorized native worker. The `#print axioms` audit declarations are prepared but have not been executed. The actual AHVRPNT principal moment family still needs to instantiate `PrincipalAHVRMomentData` and `PrincipalMomentSummability` from the exact pinned donor package.
+## 19. Predecessor coefficient identity reduced to a direct proof candidate
+
+`AHVRMomentInterchange.lean` now includes `predecessorCoefficientIdentity_derived`.
+
+The row function is indexed at the actual prime-power integer n:
+
+\[r_{P,i}(n)=\mathbf 1_{n>0}(-\log n)^m\Lambda(n)\,\partial_iP(X)\,n^{-(2k+3)}.\]
+
+For n>0, the proof rewrites `(n-1)+1=n`, converts `Complex.log(n)` to the real logarithm, and converts the negative complex power to the reciprocal natural power. For n=0, the von-Mangoldt factor makes both sides zero.
+
+The parent `Inputs` no longer carries `PGradientPredecessorCoefficientIdentity`; `pointwise_moment_reconstruction` composes the derived single-row identity and the derived predecessor identity with `LSeries.term_sum_apply`.
+
+Thus the finite pointwise adapter is now source-derived in the PreLean candidate. The remaining analytic moment input is `PrincipalMomentSummability` plus the actual AHVR principal moment identity, which still needs exact package attachment. The parent synthesis/P-admission theorem remains open.
+
+Native verification has not been run; the proof candidates and their `#print axioms` commands are awaiting the authorized worker.
