@@ -1,0 +1,608 @@
+# Foundational A-Tier-Desired Identities — B-Tier Derivation
+
+Version: 1.0
+Date: 2026-12-18
+Repository: randogelist/attack-on-stokes
+Branch: main
+Target: FOUNDATIONAL_A_TIER_DESIRED_IDENTITIES
+Mode: B_TIER
+
+Status vocabulary:
+  A-TIER-DESIRED:
+    Selected as a permanent foundational identity for future native
+    formalization. This label is not AX, BX, or Lean verification.
+
+  B-TIER-CLOSED:
+    The statement, hypotheses, and on-paper derivation are complete
+    in this file. This is not kernel verification.
+
+  A-TIER-VERIFIED:
+    Reserved for successful kernel checking by an authorized native
+    Leaner worker, with the exact source, toolchain and worker result.
+
+Scope:
+  Freeze the ten foundational identities selected in the research
+  discussion. They are deliberately stated in reusable mathematical
+  generality, not as zeta-specific conjectures. Each statement includes
+  the hypotheses needed for a sound formal library.
+
+No RH, OZDI, Schanuel, PNT-DAI admission, or other conjectural input is
+used in Sections 1–10.
+
+================================================================================
+0. FROZEN REGISTER
+================================================================================
+
+ID   FOUNDATIONAL IDENTITY                         STATUS
+A1   Euler homogeneous polynomial identity         A-TIER-DESIRED
+A2   Bell-polynomial analytic jet reconstruction  A-TIER-DESIRED
+A3   Finite Gram/Riesz representation              A-TIER-DESIRED
+A4   Dirichlet-series derivative expansion         A-TIER-DESIRED
+A5   Finite exponential-logarithmic separation     A-TIER-DESIRED
+A6   Finite complex atomic Stieltjes representation A-TIER-DESIRED
+A7   Hausdorff moment determinacy                  A-TIER-DESIRED
+A8   Heat-resolvent Laplace identity                A-TIER-DESIRED
+A9   Resolvent derivative and trace-class hierarchy A-TIER-DESIRED
+A10  Fredholm determinant first-variation identity A-TIER-DESIRED
+
+All ten have complete on-paper derivations below:
+  B-TIER-CLOSED: 10/10.
+
+None is yet A-TIER-VERIFIED. The register does not promote them to AX.
+
+================================================================================
+1. A1 — EULER HOMOGENEOUS POLYNOMIAL IDENTITY
+================================================================================
+
+Statement:
+  Let K be a field of characteristic zero, let I be a finite index
+  set, and let P_d in K[X_i : i in I] be homogeneous of total degree d.
+  For every x=(x_i) in K^I,
+    dP_d(x)[x] = d * P_d(x),
+  where dP_d(x)[h] is the first differential evaluated in direction h.
+
+Derivation:
+  Homogeneity gives
+    P_d(t*x)=t^d P_d(x).
+  Differentiate both sides with respect to t:
+    d/dt P_d(t*x) = d*t^(d-1)P_d(x).
+  By the polynomial chain rule, the left side is
+    dP_d(t*x)[x].
+  Set t=1:
+    dP_d(x)[x]=d*P_d(x).
+
+For a general finite polynomial P=sum_(d=0)^D P_d, this gives
+  dP(x)[x]=sum_(d=1)^D d*P_d(x).
+
+It does not give dP(x)[x]=P(x) unless P is homogeneous of degree one.
+
+Generalization:
+  The same proof works in any commutative K-algebra with a grading,
+  for a homogeneous element under the scalar action, whenever the
+  indicated derivation and evaluation are defined.
+
+Formalization target:
+  A finite-polynomial theorem over a characteristic-zero field,
+  followed by a graded-algebra formulation if useful.
+
+Status: A-TIER-DESIRED; B-TIER-CLOSED.
+
+================================================================================
+2. A2 — BELL-POLYNOMIAL ANALYTIC JET RECONSTRUCTION
+================================================================================
+
+Statement:
+  Let f be holomorphic and nonzero on a neighborhood of z0.
+  Choose a local holomorphic logarithm u=log(f). Define complete
+  exponential Bell polynomials by
+    B_0=1,
+    B_(m+1)(x_1,...,x_(m+1))
+      = x_1*B_m(x_1,...,x_m)
+        + sum_(j=1)^m x_(j+1) *
+            partial_(x_j) B_m(x_1,...,x_m).
+  Equivalently, B_(m+1)=D B_m+x_1 B_m under total derivative
+  D x_j=x_(j+1).
+  Then
+    f^(m)(z)=f(z)*B_m(u'(z),u''(z),...,u^(m)(z))
+  for every m>=0.
+
+Derivation:
+  For m=0 this is f=f*B_0.
+  Assume f^(m)=f B_m(u',...,u^(m)).
+  Differentiate:
+    f^(m+1)
+      = f' B_m + f * d/dz B_m
+      = f * (u' B_m + D B_m)
+      = f * B_(m+1).
+  Induction proves the identity.
+
+The converse triangular relation is also valid locally:
+  u'=f'/f,
+  u''=(f''/f)-(f'/f)^2,
+  and recursively each u^(m) is a rational expression in
+  f'/f,...,f^(m)/f. The forward Bell map is polynomial and the
+  inverse is analytic on the chart f(z0)!=0.
+
+Generalization:
+  This is valid for any nonvanishing holomorphic function, not
+  specifically zeta or a completed L-function. It applies componentwise
+  to finite analytic jet blocks.
+
+Formalization target:
+  First formalize the Bell recurrence and the identity for derivatives
+  in a differential algebra; then instantiate it for holomorphic
+  functions. The local logarithm is a convenient proof device, while
+  the recurrence can be stated without choosing a global logarithm.
+
+Status: A-TIER-DESIRED; B-TIER-CLOSED.
+
+================================================================================
+3. A3 — FINITE GRAM / RIESZ REPRESENTATION
+================================================================================
+
+Statement:
+  Let H be a complex Hilbert space with inner product linear in the
+  second variable. Let phi_1,...,phi_d be linearly independent.
+  Define the Gram matrix
+    G_(i,j)=<phi_i,phi_j>.
+  Then G is Hermitian positive definite and invertible.
+
+  For every h in C^d there is a unique q_h in span{phi_j} such that
+    <phi_i,q_h>=h_i for every i.
+  Explicitly, if c=G^(-1)h, then
+    q_h=sum_j c_j phi_j.
+
+Derivation:
+  For c in C^d,
+    c* G c = ||sum_j c_j phi_j||^2.
+  Linear independence implies this is strictly positive for c!=0.
+  Hence G is Hermitian positive definite and invertible.
+
+  Set c=G^(-1)h and q_h=sum_j c_j phi_j. Then
+    <phi_i,q_h>
+      =sum_j c_j<phi_i,phi_j>
+      =(G c)_i=h_i.
+  If another q in the span has the same pairings, its coefficient
+  vector c' satisfies Gc'=h. Invertibility gives c'=c.
+
+Scope:
+  Linear independence is essential. For a dependent feature family,
+  G is only positive semidefinite; arbitrary h need not be representable
+  and uniqueness in the feature span can fail.
+
+Generalization:
+  This is the finite-dimensional Riesz representation theorem in
+  feature coordinates. It applies to arbitrary finite feature systems
+  in Hilbert spaces, including GP and SOLOBOLO constructions.
+
+Formalization target:
+  Matrix positivity from the norm-square identity; invertibility of a
+  positive-definite Gram matrix; explicit Riesz coefficients.
+
+Status: A-TIER-DESIRED; B-TIER-CLOSED.
+
+================================================================================
+4. A4 — DIRICHLET-SERIES DERIVATIVE EXPANSION
+================================================================================
+
+Statement:
+  Let (a_n) be a complex sequence and let sigma_0 be real. Suppose
+    sum_(n>=1) |a_n| (log n)^m n^(-sigma_0) < infinity
+  for every derivative order m up to M.
+  Then
+    F(s)=sum_(n>=1) a_n n^(-s)
+  is M-times holomorphic on Re(s)>sigma_0, with locally uniform
+  termwise derivatives
+    F^(m)(s)
+      =sum_(n>=1) a_n (-log n)^m n^(-s),
+  for 0<=m<=M, on any smaller closed half-plane where the corresponding
+  weighted absolute convergence holds.
+
+Derivation:
+  On Re(s)>=sigma_1>sigma_0,
+    |a_n (-log n)^m n^(-s)|
+      <= |a_n| (log n)^m n^(-sigma_1).
+  The assumed weighted summability at sigma_1 gives uniform convergence
+  by the Weierstrass M-test. The standard theorem on locally uniform
+  convergence of holomorphic series permits termwise differentiation.
+  Repeating this argument gives the formula through order M.
+
+For the zeta specialization, a_n=1 and sigma_0 may be any number
+strictly greater than 1. The convergence of
+  sum_(n>=2) (log n)^m n^(-sigma_1)
+for sigma_1>1 gives
+  zeta^(m)(s)=sum_(n>=1)(-log n)^m/n^s
+in Re(s)>1.
+
+Generalization:
+  Arbitrary Dirichlet series, including character twists and finite
+  linear combinations, under the explicit weighted summability
+  hypotheses.
+
+Formalization target:
+  Prove the locally uniform derivative theorem once for a general
+  Dirichlet series; obtain zeta and L-function instances by
+  specialization.
+
+Status: A-TIER-DESIRED; B-TIER-CLOSED.
+
+================================================================================
+5. A5 — FINITE EXPONENTIAL-LOGARITHMIC SEPARATION
+================================================================================
+
+Statement:
+  Let (alpha_i,m_i), 1<=i<=d, be distinct pairs with alpha_i real
+  and m_i a nonnegative integer. If
+    sum_(i=1)^d c_i n^(-alpha_i)(log n)^(m_i)=0
+  for every integer n>=2, then c_i=0 for every i.
+
+The same statement holds with (-log n)^(m_i), since this only changes
+each coefficient by a nonzero sign.
+
+Derivation:
+  Group terms by their exponent alpha. Let alpha_0 be the smallest
+  exponent for which some coefficient is nonzero. Within that group,
+  let m_0 be the largest derivative order with nonzero coefficient.
+
+  Multiply the identity by n^(alpha_0)/(log n)^(m_0) and let n tend
+  to infinity through integers.
+
+  Terms with exponent alpha>alpha_0 tend to zero because
+    n^(-(alpha-alpha_0)) (log n)^(m-m_0) -> 0.
+  Terms with exponent alpha_0 and m<m_0 also tend to zero.
+  The unique surviving term is c_(alpha_0,m_0), so it must be zero,
+  contradicting its selection.
+
+  Remove that term and repeat. Since the family is finite, all
+  coefficients vanish.
+
+A useful variant:
+  It is enough that the identity hold on any unbounded subset of
+  positive integers, because the same asymptotic limit can be taken
+  along that subset.
+
+Prime-row variant:
+  It is enough that the identity hold for every prime p, since primes
+  form an unbounded subset. This gives finite prime-row separation
+  for distinct real exponents and logarithmic orders.
+
+Generalization:
+  Finite exponential-polynomial families with real distinct decay
+  exponents. The proof does not cover arbitrary complex exponents
+  without additional treatment of oscillation.
+
+Formalization target:
+  A finite induction on ordered exponent/degree pairs, using the
+  elementary limit n^(-delta)(log n)^r -> 0 for delta>0.
+
+Status: A-TIER-DESIRED; B-TIER-CLOSED.
+
+================================================================================
+6. A6 — FINITE COMPLEX ATOMIC STIELTJES REPRESENTATION
+================================================================================
+
+Statement:
+  Let (beta_n) be a complex sequence with
+    sum_(n>=1)|beta_n|<infinity,
+  and let x_n in [0,1] be distinct, with x_n>0 and x_n->0.
+  Define the finite complex Borel measure
+    mu=sum_(n>=1) beta_n delta_(x_n).
+  Then
+    ||mu||_TV=sum_n |beta_n|
+  when the atoms are distinct, and its Stieltjes-type transform
+    H(z)=integral_[0,1](1-zx)^(-1)dmu(x)
+  is holomorphic for |z|<1, with
+    H(z)=sum_(n>=1) beta_n/(1-z*x_n)
+         =sum_(j>=0) z^j m_j,
+    m_j=sum_n beta_n x_n^j.
+
+Derivation:
+  Absolute summability makes mu a finite complex measure and gives
+  finite total variation. For |z|<=r<1,
+    |(1-z*x_n)^(-1)|<=1/(1-r).
+  Hence the atomic series converges locally uniformly and equals
+  the integral.
+
+  Expand
+    (1-z*x)^(-1)=sum_(j>=0) z^j x^j.
+  On |z|<=r<1 the series is uniformly dominated by (1-r)^(-1).
+  Dominated convergence permits integration term by term, giving the
+  moment expansion.
+
+For x_n=1/n^2:
+  H(z)=sum_n beta_n/(1-z/n^2).
+  Its pole at z=n^2 has residue
+    Res_(z=n^2)H(z)=-n^2 beta_n,
+  provided beta_n!=0; if beta_n=0 the singularity is removable.
+
+Generalization:
+  Any absolutely summable complex atomic measure with compact support.
+  The arithmetic square-pole case is one specialization.
+
+Status: A-TIER-DESIRED; B-TIER-CLOSED.
+
+================================================================================
+7. A7 — HAUSDORFF MOMENT DETERMINACY FOR FINITE COMPLEX MEASURES
+================================================================================
+
+Statement:
+  Let mu be a finite complex Borel measure on [0,1]. If
+    integral x^j dmu(x)=0
+  for every integer j>=0, then mu=0.
+
+Equivalently, the full Hausdorff moment sequence
+  (integral x^j dmu)_(j>=0)
+uniquely determines every finite complex Borel measure on [0,1].
+
+Derivation:
+  The moment hypothesis implies
+    integral p(x)dmu(x)=0
+  for every complex polynomial p.
+
+  By the Weierstrass approximation theorem, complex polynomials are
+  uniformly dense in C([0,1]). For any f in C([0,1]), choose
+  polynomials p_n converging uniformly to f. Since mu has finite
+  total variation,
+    |integral(f-p_n)dmu|
+      <= ||f-p_n||_infinity * ||mu||_TV -> 0.
+  Thus integral f dmu=0 for every continuous f.
+
+  The Riesz representation theorem for finite complex measures then
+  gives mu=0.
+
+No positivity assumption is needed. The theorem applies to signed
+and complex measures.
+
+Generalization:
+  Compact Hausdorff spaces with a subalgebra dense in the continuous
+  functions give the analogous uniqueness statement. On [0,1],
+  ordinary polynomials provide the dense subalgebra.
+
+Formalization target:
+  Combine polynomial density in C([0,1]) with the uniqueness part of
+  the Riesz representation theorem for finite complex measures.
+
+Status: A-TIER-DESIRED; B-TIER-CLOSED.
+
+================================================================================
+8. A8 — HEAT-RESOLVENT LAPLACE IDENTITY
+================================================================================
+
+Statement:
+  Let mu be a finite complex Borel measure on [0,1]. Define
+    R(t)=integral_[0,1] exp(-t*x)dmu(x), t>=0,
+  and
+    H(z)=integral_[0,1](1-z*x)^(-1)dmu(x), |z|<1.
+  Then
+    H(z)=integral_0^infinity exp(-t)R(-z*t)dt.
+
+Derivation:
+  For x in [0,1] and |z|<1,
+    integral_0^infinity exp(-t)exp(z*t*x)dt
+      = integral_0^infinity exp(-(1-z*x)t)dt
+      =1/(1-z*x),
+  because Re(1-z*x)>=1-|z|>0.
+
+  Moreover,
+    |exp(-t)exp(z*t*x)|
+      <= exp(-(1-|z|)t),
+  which is integrable on [0,infinity). Since mu has finite total
+  variation, Fubini's theorem applies:
+    integral_0^infinity exp(-t)R(-z*t)dt
+      =integral_[0,1] [integral_0^infinity
+          exp(-(1-z*x)t)dt] dmu(x)
+      =H(z).
+
+The minus sign in R(-z*t) is essential for the convention
+  R(t)=integral exp(-t*x)dmu(x).
+
+Generalization:
+  Compactly supported finite complex measures; more generally, the
+  same identity holds whenever the exponential integrability
+  condition permits Fubini.
+
+Status: A-TIER-DESIRED; B-TIER-CLOSED.
+
+================================================================================
+9. A9 — RESOLVENT DERIVATIVE AND TRACE-CLASS HIERARCHY
+================================================================================
+
+Statement:
+  Let A be a closed densely defined operator on a complex Banach
+  space and let z lie in its resolvent set. Put
+    R(z)=(zI-A)^(-1).
+  Then R is holomorphic in operator norm and
+    R^(m)(z)=(-1)^m*m!*R(z)^(m+1)
+  for every m>=0.
+
+Derivation:
+  The resolvent identity gives
+    R(z+h)-R(z)=-h*R(z+h)R(z).
+  Divide by h and take h->0 in operator norm:
+    R'(z)=-R(z)^2.
+  Since R(z) commutes with its powers, induction gives
+    R^(m)(z)=(-1)^m*m!*R(z)^(m+1).
+
+Trace-class specialization:
+  Let A be normal on a separable Hilbert space with discrete
+  eigenvalues lambda_j counted with multiplicity. Fix a domain
+  avoiding the spectrum. If, locally uniformly in z,
+    sum_j |z-lambda_j|^(-q)<infinity
+  for an integer q>=2, then R(z)^q is trace class and
+    Tr(R(z)^q)=sum_j(z-lambda_j)^(-q),
+  with locally uniform convergence. Differentiation of this trace
+  is permitted whenever the corresponding next-power summability
+  holds.
+
+For a regularized or canonically paired first-resolvent trace T(z),
+one must state its normalization separately. Where its derivative
+is represented by the trace-class square,
+  T'(z)=-Tr(R(z)^2).
+Higher derivatives then follow from the resolvent identity. No
+ordinary trace of R(z) is asserted if R(z) is not trace class.
+
+Generalization:
+  The operator-norm resolvent identity is general for closed
+  operators. The trace-class hierarchy requires the stated spectral
+  summability and is especially useful for normal discrete-spectrum
+  operators such as the AHVR zero-ordinate operator.
+
+Status: A-TIER-DESIRED; B-TIER-CLOSED.
+
+================================================================================
+10. A10 — FREDHOLM DETERMINANT FIRST VARIATION
+================================================================================
+
+Statement:
+  Let H be a complex Hilbert space and let K(t) be a trace-class
+  operator-valued function differentiable in trace norm. Whenever
+  I+K(t) is invertible, the Fredholm determinant is nonzero and
+    d/dt log det(I+K(t))
+      =Tr((I+K(t))^(-1)K'(t)).
+
+For a fixed trace-class K and auxiliary scalar parameter u,
+  partial_u log det(I+uK)
+    =Tr((I+uK)^(-1)K),
+whenever I+uK is invertible. In particular,
+  partial_u log det(I+uK)|_(u=0)=Tr(K).
+
+Derivation:
+  In finite dimensions,
+    d/dt det M(t)
+      =det M(t)*Tr(M(t)^(-1)M'(t)).
+  Set M(t)=I+K(t) to obtain the formula.
+
+  For trace-class K, finite-rank operators approximate K in trace
+  norm. The Fredholm determinant is continuous in trace norm, and
+  its derivative satisfies the same first-variation identity on
+  the invertible set. Passing to the trace-norm limit gives the
+  stated formula.
+
+Mixed-parameter version:
+  If K(s) is trace-norm holomorphic and I+uK(s) is invertible, then
+    partial_s log det(I+uK(s))
+      =u*Tr((I+uK(s))^(-1)K'(s)).
+  At u=0, differentiating the auxiliary parameter gives
+    partial_s partial_u log det(I+uK(s))|_(u=0)
+      =Tr(K'(s)).
+
+Scope:
+  This theorem requires trace-class, not merely Hilbert-Schmidt,
+  operators for the ordinary Fredholm determinant det(I+K).
+  For Hilbert-Schmidt operators one must instead use the regularized
+  determinant det_2 and its corresponding correction term.
+
+Generalization:
+  Analytic trace-class families, finite-rank perturbations, and
+  P-dependent AHVR trace-class operators.
+
+Formalization target:
+  First establish finite-dimensional Jacobi's formula, then the
+  trace-norm continuity/differentiability of the Fredholm determinant,
+  and finally the operator-family specialization.
+
+Status: A-TIER-DESIRED; B-TIER-CLOSED.
+
+================================================================================
+11. DEPENDENCY GRAPH AND RECOMMENDED FORMALIZATION ORDER
+================================================================================
+
+The ten identities form the following dependency graph.
+
+  A1 Euler homogeneity
+     -> polynomial-value / gradient identities.
+
+  A2 Bell jet reconstruction
+     -> logarithmic-jet coordinates
+     -> completed-zeta derivative reconstruction.
+
+  A3 Gram/Riesz
+     -> finite feature admission
+     -> GP/SOLOBOLO finite Gram adapters.
+
+  A4 Dirichlet derivative expansion
+     -> zeta and L-function derivative moments
+     -> Mangoldt/PNT-DAI series.
+
+  A5 exponential-logarithmic separation
+     -> finite shift-orbit totality
+     -> prime-row independence.
+
+  A6 atomic Stieltjes representation
+     -> P-functional measure
+     -> square-pole residues and moments.
+
+  A7 Hausdorff moment determinacy
+     + A6
+     -> measure recovery from the complete moment tower.
+
+  A8 heat-resolvent identity
+     + A6
+     -> heat/Stieltjes conversion.
+
+  A9 resolvent derivative hierarchy
+     -> AHVR higher spectral jets
+     -> trace-class resolvent powers.
+
+  A10 Fredholm determinant variation
+     + A9
+     -> auxiliary determinant-jet representation.
+
+Recommended Lean library layers:
+  Foundations/PolynomialHomogeneity
+  Foundations/AnalyticBellJets
+  Foundations/FiniteGramRiesz
+  Foundations/DirichletSeriesDerivatives
+  Foundations/ExponentialLogSeparation
+  Spectral/AtomicStieltjes
+  Spectral/HausdorffMoments
+  Spectral/HeatResolvent
+  Spectral/ResolventTraceJets
+  Spectral/FredholmDeterminantVariation
+
+The first five are algebraic/analytic foundations. The next three
+are measure-theoretic foundations. The final two are operator and
+spectral foundations.
+
+The modules should expose theorem statements with explicit
+hypotheses and avoid importing the entire AHVR/OZDI development.
+Application adapters should be separate from the generic libraries.
+
+================================================================================
+12. EVIDENCE AND STATUS REGISTER
+================================================================================
+
+Frozen as A-TIER-DESIRED:
+  A1 through A10.
+
+On-paper derivation:
+  complete for all ten under the hypotheses stated above.
+
+B-Tier status:
+  B-TIER-CLOSED: 10/10 foundational identities.
+
+A-Tier status:
+  none yet kernel-verified by an authorized native Leaner worker.
+
+AX status:
+  no AX promotion is claimed by this document.
+
+Conjectural dependencies:
+  none for A1-A10 as stated.
+
+Separate downstream conjectural targets that remain outside this
+foundational package:
+  AHVR_STIELTJES_JET_RIGIDITY;
+  PNT_DAI_RELATION_ADMISSION;
+  PFA square-pole admission;
+  universal OZDI;
+  Schanuel-relative spectral independence.
+
+These downstream conjectures must not be imported as assumptions into
+the foundational identity modules.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed in this B-Tier file.
+
+Remaining WX endpoints: 0
+A-Tierability ready.
