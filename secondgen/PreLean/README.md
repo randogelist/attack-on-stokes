@@ -78,3 +78,9 @@ the finite sum to the polynomial's coordinate support.
   finite-support differential P-functional, and a GP Gram energy on the
   same finite coordinate set. It proves only the exact relation evaluation
   and Gram nonnegativity; it does not assert an unproved bridge between them.
+
+- [P_ADMISSION_GP_RIESZ_REPRESENTATION.md](P_ADMISSION_GP_RIESZ_REPRESENTATION.md):
+  finite GP-Gram Riesz representation of the P-functional.
+- [AHVRPNT_INTERFACE_AUDIT.md](AHVRPNT_INTERFACE_AUDIT.md): source-level
+  correction distinguishing the GP arithmetic measure from AHVRPNT's
+  prime-power/zero-counting Poisson measure.
