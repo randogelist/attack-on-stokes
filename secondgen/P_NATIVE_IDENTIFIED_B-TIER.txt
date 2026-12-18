@@ -1783,3 +1783,203 @@ Status:
   would force.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+25. NATIVE PFA TWO-VECTOR RESOLVENT AND AHVR SPECTRUM-MATCHING OBSTRUCTION
+================================================================================
+
+This section constructs the original PFA as an exact compact-operator
+two-vector resolvent, independently of AHVR.
+
+Let:
+  beta_P(n)=b_P(n-1),
+  H_P(z)=sum_(n>=1) beta_P(n)/(1-z/n^2).
+
+For finite P-gradient support:
+  beta_P(n)
+    = sum_(k,m in I) a_(k,m)(P)(-log n)^m/n^(2k+3).
+
+Since I is finite and every fixed logarithmic power is dominated by
+the n^(-3) decay:
+  sum_(n>=1) |beta_P(n)| < infinity.
+
+25.1 NATIVE ARITHMETIC OPERATOR
+
+Let:
+  H_P^arith = ell^2(N),
+  A e_n = n^(-2)e_n.
+
+Then A is positive, compact and trace-class:
+  Tr(A)=sum_(n>=1)n^(-2)<infinity.
+
+Define:
+  u_n = sqrt(|beta_P(n)|),
+  v_n = 0 if beta_P(n)=0,
+  v_n = beta_P(n)/|beta_P(n)| * sqrt(|beta_P(n)|) otherwise.
+
+Then:
+  sum_n |u_n|^2 = sum_n |beta_P(n)| < infinity,
+  sum_n |v_n|^2 = sum_n |beta_P(n)| < infinity.
+
+Thus u,v belong to ell^2(N).
+
+Using the standard complex Hilbert inner product, conjugate-linear
+in the first variable:
+  conjugate(u_n)*v_n = beta_P(n).
+
+For z outside the positive-square set:
+  (I-zA)^(-1)e_n = (1-z/n^2)^(-1)e_n.
+
+Therefore:
+  <u,(I-zA)^(-1)v>
+    = sum_(n>=1) beta_P(n)/(1-z/n^2)
+    = H_P(z).
+
+The identity follows by the bounded resolvent and the absolutely
+convergent coefficient series.
+
+This is an exact native PFA two-vector resolvent, not an AHVR
+representation.
+
+25.2 COFINAL SPECTRAL SUPPORT
+
+For a minimal nonzero polynomial relation, Section 24 gives:
+  beta_P(n) != 0 for every n>=N_P.
+
+Hence the scalar PFA resolvent has nonzero residues at every
+sufficiently large n^2, and its arithmetic spectral measure has
+nonzero mass at every sufficiently large eigenvalue:
+  lambda_n=n^(-2).
+
+The arithmetic operator spectrum is:
+  sigma(A)={1/n^2:n>=1} union {0}.
+
+25.3 AHVR REFERENCE OPERATOR
+
+For the principal AHVR occurrence family:
+  T e_i=(1/(1+gamma_i^2))e_i.
+
+The determinant parameterization:
+  I+(a^2-1)T
+has zero factors at a^2+gamma_i^2=0.
+
+Equivalently, the resolvent (I-wT)^(-1) has poles at:
+  w=1+gamma_i^2
+for occurrence indices with nonzero spectral weight.
+
+Thus the native PFA resolvent and the AHVR reference resolvent have
+different spectral pole sets:
+  PFA: n^2;
+  AHVR: 1+gamma_i^2.
+
+25.4 NECESSARY CONDITION FOR A NAIVE SAME-PARAMETER IDENTIFICATION
+
+Suppose one claims:
+  H_P(z)=C_P(z)+<U,(I-zT)^(-1)V>,
+where C_P is holomorphic in a neighborhood of every sufficiently
+large positive square, and U,V are fixed AHVR occurrence-space
+vectors.
+
+If beta_P(n)!=0, H_P has a nonzero pole at z=n^2. Since C_P is
+holomorphic there, the AHVR scalar resolvent must also have a pole
+there. For a diagonal T this requires at least one occurrence i with:
+  1+gamma_i^2=n^2,
+and the corresponding left/right spectral coefficient must be
+nonzero after aggregation over that eigenspace.
+
+For a minimal hypothetical relation, beta_P(n)!=0 for every n>=N_P.
+Thus the naive same-parameter model requires:
+  for every n>=N_P, exists i:
+    gamma_i^2=n^2-1,
+with nonzero cross-spectral weight.
+
+This exact spectral matching is NOT supplied by RH, the principal
+CharacterWitness, the Fredholm determinant identity, or ordinary
+AHVRPNT fixed-test reconstruction.
+
+No claim is made here that such ordinate coincidences are impossible;
+the point is that they are an additional, very strong unproved
+requirement.
+
+25.5 CORRECTED SPECTRAL TARGET
+
+Do not require a literal similarity or same-parameter equality
+between A and T.
+
+The viable target is an explicit spectral transform/intertwining
+kernel:
+  H_P(z)=C_P(z)+IntegralTransform_P[AHVR data](z),
+where:
+  - the transform has a proved domain and convergence;
+  - the complex P-dependent coefficient functional is preserved;
+  - the transformed spectral object reproduces the cofinal square
+    pole divisor and the exact residue asymptotics from Section 24;
+  - correction terms are explicitly computed rather than chosen
+    to absorb arbitrary missing poles.
+
+The transform may involve shifted determinant derivatives,
+Mellin/Laplace superposition, or an explicitly constructed
+operator-valued kernel. It must not be called an ordinary AHVR
+resolvent unless its operator and parameter dependence are specified.
+
+25.6 TEN-OBLIGATION SUBSPINE — ARITHMETIC/SPECTRAL RESOLVENT COMPARISON
+
+25.6.01 BETA ABSOLUTE SUMMABILITY:
+  prove sum_n |beta_P(n)|<infinity.
+
+25.6.02 ARITHMETIC HILBERT SPACE:
+  define ell^2(N) and A e_n=n^(-2)e_n.
+
+25.6.03 TRACE-CLASS:
+  prove A is positive trace-class.
+
+25.6.04 LEFT VECTOR:
+  construct u_n=sqrt(|beta_P(n)|).
+
+25.6.05 RIGHT VECTOR:
+  construct v_n with phase beta_P(n)/|beta_P(n)|.
+
+25.6.06 EXACT PFA RESOLVENT:
+  prove H_P(z)=<u,(I-zA)^(-1)v> off the square spectrum.
+
+25.6.07 COFINAL SUPPORT:
+  apply Section 24 to obtain nonzero arithmetic spectral weights
+  at every sufficiently large n.
+
+25.6.08 AHVR POLE SET:
+  identify the actual resolvent pole set 1+gamma_i^2, preserving
+  occurrence multiplicities and cross-vector weights.
+
+25.6.09 NAIVE MATCHING TEST:
+  derive the necessary condition gamma_i^2=n^2-1 for any direct
+  same-parameter representation with holomorphic correction.
+
+25.6.10 GENERAL TRANSFORM:
+  construct or rule out a nontrivial shifted/determinant/Mellin
+  transform that reproduces the arithmetic divisor and residues.
+
+25.7 STATUS
+
+Derived on paper:
+  - exact native PFA two-vector resolvent on ell^2(N);
+  - positivity, compactness and trace-class property of A;
+  - cofinal nonzero arithmetic spectral support under a minimal
+    hypothetical relation;
+  - necessary pole-set condition for a naive same-parameter AHVR
+    resolvent plus holomorphic correction.
+
+Open:
+  - any general AHVR transform reproducing the PFA cofinal poles;
+  - construction of its P-dependent left/right functionals;
+  - exact correction and residue matching;
+  - relation-sensitive square-boundary admission.
+
+This result does not close WX-10. It makes the spectral matching
+obligation more precise and rules out treating direct operator
+similarity as automatic.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 2
