@@ -55,7 +55,7 @@ The current refined receiver is
 \]
 
 - **C₀:** polynomial KGRH zero-free cofinality (the sole CX).
-- **C₁:** classical analytic upgrade, including the initial product/logarithmic-derivative identity and analyticity of the continued logarithmic derivative at (s=1).
+- **C₁:** analytic upgrade adapter, including the initial product/logarithmic-derivative identity and analyticity of the continued logarithmic derivative at (s=1); standard analytic derivation and formalization remain pending.
 - **B:** polynomial KINGS weak cofinality / zero normalized Abelian residue.
 - **A₀:** every nonconstant rational polynomial observable of the odd-zeta tuple is irrational.
 - **A₁:** every nonconstant rational polynomial observable is transcendental.
