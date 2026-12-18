@@ -194,6 +194,12 @@ WX-04  QQRH faithful-nullspace/reconstruction theorem on the actual admitted
 WX-05  KING/Royal Court rank-transfer theorem for the specific FDSP
        deformation and specialization maps.
 
+WX-06  Native FDSP2 tangent separation. The parent family has one shared
+       dilation parameter, so its finite-coordinate Jacobian has rank at
+       most one. Need either a nonvanishing pairing for every relevant
+       relation gradient or a proved admissible multi-parameter extension.
+       See FDSP_SHARED_PARAMETER_RANK_OBSTRUCTION.md.
+
 WX-07  Exact relation-ideal completeness and GLOBAL_P_CLOSURE.
 
 Remaining WX endpoints: 7
@@ -3262,5 +3268,24 @@ calculation; it does not close native FDSP2 tangent separation.
 
 WX-06 is restored as an active endpoint. No evidence is promoted from this
 correction. The relation-persistence obstruction WX-01 remains separate.
+
+Remaining WX endpoints: 7
+
+
+CORRECTION — NATIVE FDSP SHARED-PARAMETER RANK
+---------------------------------------------
+
+The native FDSP2 transform has one shared dilation parameter. For a finite
+coordinate set I, the simultaneous map t -> (G_i(t)) has derivative rank
+at most one. The earlier coordinatewise product map has an invertible
+diagonal Jacobian, but is not yet shown to be an admissible deformation in
+the parent FDSP2 family.
+
+Added:
+  FDSP_SHARED_PARAMETER_RANK_OBSTRUCTION.md
+
+WX-06 is explicitly restored in the active endpoint list. BX-10 remains
+only the abstract product-map calculation; it does not close native FDSP2
+tangent separation. The B-Tier count remains seven.
 
 Remaining WX endpoints: 7
