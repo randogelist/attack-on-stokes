@@ -18,7 +18,7 @@ The theorem input is an arbitrary finite tuple in C that is linearly independent
 | Source | Existing content | Relevance | Boundary |
 |---|---|---|---|
 | Statement.lean | CLASSICAL_SCHANUEL and CLASSICAL_SCHANUEL_FINITE_SELECTION | Exact universal Lean statement interface | Definitions only; no proof or axiom |
-| FINITE_SELECTION_BRIDGE.md | SCH-B0 | Finite-generation equivalence | BX on paper; Lean verification pending |
+| Bridges/SCH-B0_FINITE_SELECTION.md | SCH-B0 | Finite-generation equivalence | BX on paper; Lean verification pending |
 | ../../FDSP2_HYPERTRANSCENDENCE/main.lean | FDSP2_HYPERTRANSCENDENCE_GERMS, FDSP2_CONTINUUM_DILATIONS | Structured functional independence | Not arbitrary numerical tuples; no surjectivity claim |
 | ../../FDSP2_CLASSICAL_SCHANUEL_MATCH/Main.lean | FDSP2_CLASSICAL_SCHANUEL_MATCH | Restricted exact-strength lower bound for branch-selected tuples | Supporting endpoint only; not arbitrary inputs |
 | ../../FDSP2_ANALYTIC_FOUNDATION/ | Shared analytic specialization support | Polynomial nontriviality and generic specialization | Supporting infrastructure; no universal input adapter |
