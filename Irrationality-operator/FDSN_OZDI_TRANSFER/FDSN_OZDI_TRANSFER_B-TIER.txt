@@ -521,4 +521,29 @@ See the rewritten README, INTEGRATED_P_FUNCTIONAL_FDSN_DEDEKIND.md,
 P_FUNCTIONAL_FDSN_DEDEKIND_ENTRYPOINTS.md, and
 REDUCED_P_FUNCTIONAL_RECEIVER.md for the superseding active architecture.
 
+ARCHITECTURAL DECISION — DUAL HERMITE-BIEHLER REMOVED
+Dual Hermite-Biehler / DualWeakHB is removed from the active proof
+architecture. Earlier B-Tier references to DualWeakHB, weak-HB pairs,
+or a Dedekind-RH-to-dual-HB adapter are historical and superseded.
+The old R06/RR files remain audit-only; they are not active imports,
+dependencies, premises, or proof obligations.
+
+ACTIVE ANALYTIC RECEIVER
+Use FunctionalRigidity directly:
+  Relation(P) -> H_P is constant on the upper half-plane.
+With b_P in ℓ¹, dominated convergence along z=iR gives H_P(iR)->0,
+so the constant is zero and FunctionalAnnihilation follows.
+Alternatively use BoundaryBounded at every square and the S04c/S04d
+scaled boundary limit to force each coefficient b_P(n)=0.
+
+ACTIVE WX
+Derive FunctionalRigidity or BoundaryBounded from Dedekind RH through
+a direct explicit-formula or completed-zeta estimate, or prove it
+unconditionally from FDSN/FDSP2. No Hermite-Biehler route is active.
+
+The README, INTEGRATED_P_FUNCTIONAL_FDSN_DEDEKIND.md,
+P_FUNCTIONAL_FDSN_DEDEKIND_ENTRYPOINTS.md,
+REDUCED_P_FUNCTIONAL_RECEIVER.md, and PULLED_SOURCE_REDUCTION.md
+contain the superseding architecture.
+
 Remaining WX endpoints: 1
