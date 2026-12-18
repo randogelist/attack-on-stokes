@@ -29,7 +29,7 @@ The third item is not a new conjecture. It is an implementation obligation for t
 
 ## Important limitation
 
-The concrete finite-polynomial carrier, KINGS prime-series definitions, and rational phase-collapse identity are now installed. The prime-series absolute convergence, termwise logarithmic-derivative identity, analytic continuation/zero-free adapter, untwisted PNT-AP Abelian limit, and concrete minimal-polynomial composition proof remain unproved.
+The concrete finite-polynomial carrier, KINGS prime-series definitions, and rational phase-collapse identity are now installed. The KINGS initial analytic adapter explicitly isolates absolute summability, holomorphy of the logarithmic series, and the product logarithmic-derivative identity. These analytic facts, the continuation/zero-free adapter, the untwisted PNT-AP Abelian limit, and the concrete minimal-polynomial composition proof remain unproved.
 
 No sorry, axiom, or hidden conjectural declaration is introduced by these modules. The CX and provider obligations are explicit theorem arguments / structures.
 
