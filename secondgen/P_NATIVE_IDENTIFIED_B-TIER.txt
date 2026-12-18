@@ -3407,3 +3407,173 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+35. VERTICAL-SHIFT RIGIDITY — DENSE PRIME-PHASE FLOW AND FOURIER UNIQUENESS
+================================================================================
+
+Section 34 showed that C_P=0 implies every bounded completely
+multiplicative character specialization. This section proves a
+converse using only the one-parameter unitary twist family
+chi_t(n)=n^(-it).
+
+Let P be a finite-coordinate polynomial and let:
+  C_P in ell^1(N)
+be its Dirichlet-convolution coefficient sequence from Section 33.
+
+35.1 PRIME-PHASE COMPACT GROUP
+
+Let:
+  G = product_(p prime) T,
+with the product topology and normalized Haar probability measure.
+
+For t in R define:
+  omega(t)_p = exp(-it log p)=p^(-it).
+
+The orbit {omega(t):t in R} is dense in G.
+
+Proof:
+  A basic open set in G restricts only finitely many prime
+  coordinates p_1,...,p_r. The projected flow is:
+    t |-> (exp(-it log p_1),...,exp(-it log p_r))
+  in T^r.
+
+  By Kronecker's density theorem this flow is dense if
+    h_1 log p_1+...+h_r log p_r !=0
+  for every nonzero integer vector h.
+
+  If such an integer relation held, exponentiation would give:
+    p_1^(h_1)...p_r^(h_r)=1,
+  contradicting unique factorization unless every h_i=0.
+
+  Hence every finite projection is dense, which proves density
+  in the product topology.
+
+35.2 CONTINUOUS PRIME-PHASE FOURIER SERIES
+
+For n>=1 write:
+  n=product_p p^(v_p(n)).
+
+Define:
+  F_P(omega)
+    =sum_(n>=1) C_P(n) product_p omega_p^(v_p(n)).
+
+Since C_P is in ell^1, the series converges absolutely and
+uniformly on G. Therefore F_P is continuous.
+
+Along the dense flow:
+  F_P(omega(t))
+    =sum_(n>=1)C_P(n)n^(-it).
+
+By the multiplicative-transform identity of Section 34:
+  F_P(omega(t))
+    =P((zeta^(m)(2k+3+it))_(k,m in I)).
+
+35.3 VERTICAL-SHIFT IDENTITY IMPLIES COEFFICIENT VANISHING
+
+Suppose:
+  P((zeta^(m)(2k+3+it))_(k,m in I))=0
+for every real t.
+
+Then:
+  F_P(omega(t))=0
+on a dense subset of G.
+
+By continuity:
+  F_P(omega)=0 for every omega in G.
+
+For each N>=1, let its prime exponent vector be:
+  v(N)=(v_p(N))_p,
+which has finite support.
+
+The corresponding Fourier coefficient is:
+  integral_G F_P(omega)
+    product_p conjugate(omega_p)^(v_p(N)) dHaar(omega).
+
+Uniform absolute convergence permits termwise integration.
+Character orthogonality on the compact product torus makes every
+term vanish except the unique integer n=N, by unique factorization.
+Thus this integral equals C_P(N).
+
+Since F_P is identically zero:
+  C_P(N)=0 for every N>=1.
+
+Therefore:
+  vertical-shift identity for every real t -> C_P=0.
+
+The converse follows from Section 34. Hence:
+  C_P=0
+  iff
+  P((zeta^(m)(2k+3+it))_(k,m in I))=0 for every t in R.
+
+35.4 EQUIVALENT CHARACTER-FAMILY FORM
+
+Combining Sections 33–35:
+  C_P=0
+  iff
+  P((L^(m)(2k+3,chi))_(k,m in I))=0
+  for every unitary completely multiplicative chi.
+
+It is enough to test the one-parameter family:
+  chi_t(n)=n^(-it), t in R.
+
+The reason is not analytic continuation alone; it is density of
+the prime-phase flow and uniqueness of the absolutely convergent
+Fourier series on the product torus.
+
+35.5 WHAT THIS DOES NOT PROVE
+
+A single relation:
+  P((zeta^(m)(2k+3))_(k,m in I))=0
+is only the t=0 specialization.
+
+It does not imply the vertical-shift identity for all t, and does
+not imply C_P=0.
+
+The new theorem identifies the exact strength of the missing
+persistence assumption:
+  all real vertical shifts
+  <-> all prime-phase characters
+  <-> convolution coefficient sequence zero.
+
+Thus relation persistence is now a sharply defined family identity,
+not an unspecified deformation.
+
+35.6 TEN-OBLIGATION SUBSPINE — PRIME-PHASE FOURIER SEPARATION
+
+35.6.01 Define the compact product torus G.
+35.6.02 Define the unitary prime-phase flow omega(t).
+35.6.03 Prove Q-linear independence of finite prime logarithms.
+35.6.04 Apply Kronecker to every finite prime-coordinate projection.
+35.6.05 Deduce density of the flow in the product topology.
+35.6.06 Define F_P using C_P in ell^1.
+35.6.07 Prove uniform convergence and continuity of F_P.
+35.6.08 Identify the flow restriction with the vertical-shift zeta identity.
+35.6.09 Recover every C_P(N) by Haar Fourier coefficient extraction.
+35.6.10 Compose the equivalence with the character-family identity.
+
+35.7 STATUS
+
+Derived on paper:
+  - density of t -> (p^(-it))_p in the compact prime-phase product;
+  - continuous absolutely convergent Fourier representation from C_P;
+  - vertical-shift vanishing for all real t iff C_P=0;
+  - equivalence with all unitary completely multiplicative character
+    specializations.
+
+Open:
+  - deriving the all-real-t vertical-shift identity from only the
+    single t=0 relation P(Z)=0;
+  - injectivity of the polynomial convolution map Phi_I;
+  - any independent proof of shift-orbit Zariski density.
+
+No RH, GRC, Montgomery or PNT conclusion follows merely from the
+vertical-shift equivalence. Those theories may provide candidate
+inputs for proving persistence, but the persistence theorem itself
+remains open.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 2
