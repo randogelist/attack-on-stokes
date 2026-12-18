@@ -142,3 +142,28 @@ FDSN endpoint, the additional CX RelativeBaseChange is required.
 The package exposes FullRelativeEquivalenceCondition and the
 corresponding conditional theorem explicitly; FDSP2 does not
 supply this base-change equivalence automatically.
+
+
+## Full relative-endpoint biconditional
+
+The package now distinguishes the rational germ shadow from the
+full relative FDSN_ARITHMETICS endpoint.
+
+The aggregate condition is
+FullFDSN_OZDI_EQUIVALENCE_CONDITION, consisting of:
+1. RelativeBaseChange: full FDSN independence over coefficientField
+   iff rational independence of the selected germ family;
+2. FDSN_OZDI_FAITHFUL_SPECIALIZATION: polynomial relation reflection
+   between the selected germs and the numerical OZDI tuple.
+
+Under this combined condition, ConditionalEquivalence.lean exposes:
+
+  fullRelativeFDSN_iff_PFA_OZDI_under_condition
+
+with conclusion:
+
+  (FDSN_ARITHMETICS_OZDI ↔ PFA) ∧ (PFA ↔ OZDI).
+
+The first component is not supplied automatically by FDSP2; it is
+an explicit CX/base-change input. The second includes the
+no-exceptional-specialization input.
