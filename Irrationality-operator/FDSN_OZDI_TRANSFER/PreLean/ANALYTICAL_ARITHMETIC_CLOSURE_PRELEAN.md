@@ -54,12 +54,13 @@ The factor depends on the prime but not on `(k,m)`. A finite relation among the 
 Correction to the earlier argument: this direction does not require `w(p)≠0`; it only uses that the same scalar multiplies every row at a fixed prime. Positivity of `A_c` is available from the FDSP2 weight construction, but is not needed for this implication.
 
 Lean interface:
-- `FDSP2PrimeRowDonor` records the selected deformed rows, common-factor identity and FDSP2 independence.
-- `linearIndependent_of_common_prime_factor` proves the abstract transfer.
-- `ozdiPrimeRowsIndependent_of_fdsp2` returns the exact `FDSNOZDIPrimeLift.PrimeRowsIndependent` condition.
+- `FDSP2PrimeRowSlice.ozdiJet` and `ozdiJetRow` encode the exact selected jet labels.
+- `fdsp2_ozdi_deformed_rows_independent` restricts the existing `FDSN_ARITHMETICS_FDSP2_PRIME_ROWS` theorem to that injective subfamily.
+- `SelectedSliceWeightIdentity` records the remaining exact coefficient identity.
+- `linearIndependent_of_common_prime_factor` transfers the selected deformed-row LI to the ordinary OZDI rows once that identity is proved.
+- `ozdi_prime_rows_independent_of_fdsp2_slice` is the conditional transfer theorem.
 
-The donor structure is an adapter contract. The exact instantiation from `FDSP2_HYPERTRANSCENDENCE.Spine.Family.prime_rows_independent` to the selected `(h,t,m,l)` slice and its coefficient identity remains a source-integration obligation.
-
+Thus the full FDSP2 theorem restriction is already represented by a source theorem composition. Only the complex-log/cpow common-factor identity remains as the selected-slice adapter proof.
 ## 4. FDSN intertwining is already present as a source endpoint
 
 The prime-lift source supplies
@@ -123,7 +124,7 @@ The theorem `ozdi_of_analytical_arithmetic_closure` is this downstream compositi
 
 | ID | Obligation | Status |
 |---|---|---|
-| AAC-01 | Instantiate `FDSP2PrimeRowDonor` from the exact FDSP2 mixed-row theorem on the selected slice | PreLean adapter open |
+| AAC-01 | Prove `SelectedSliceWeightIdentity` by unfolding the exact FDSP2 mixed coefficient at l=0 and matching the OZDI row | PreLean adapter open |
 | AAC-02 | Reuse FDSN `D_p(G_P)(1)=b_P(p-1)` with the same coefficient/index conventions | Source donor; native status UNKNOWN |
 | AAC-03 | Attach the principal AHVRPNT reconstruction package and its actual definitions | External source integration open |
 | AAC-04 | Identify the P-gradient prime-power transform with the principal AHVRPNT statistic/moments | Mathematical bridge open |
