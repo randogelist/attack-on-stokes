@@ -392,6 +392,8 @@ globs = [
 name = "PAdmissionOZI"
 roots = ["PAdmissionOZI.main", "PAdmissionOZI.AdmissionCheck"]
 globs = [
+  "PAdmissionOZI.main",
+  "PAdmissionOZI.AdmissionCheck",
   "PAdmissionOZI.Spine.+",
   "PAdmissionOZI.Spine.ConcreteOddZeta",
   "PAdmissionOZI.Spine.AperyMomentState",
