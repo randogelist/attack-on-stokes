@@ -551,3 +551,44 @@ post-repair source commit.
 No compilation or CI status observation is claimed.
 
 Remaining WX endpoints: 7
+
+
+CI REPAIR — R4 FIRST-WAVE SUBMISSIONS
+-------------------------------------
+
+The admission integration defect is repaired:
+  GPFiniteGram.lean again defines Secondgen.GP.gramPairing, which is
+  referenced by PAdmissionNode.lean.
+
+The Lake package is isolated into:
+  SecondgenPreLean       default C1-C3 foundation
+  SecondgenAdmissionNode opt-in C4
+  SecondgenFDSP           opt-in C6-C7
+
+The default target no longer includes PAdmissionNode or FDSP2 adapters.
+The package dependency manifest is unchanged and matches the two direct
+path requirements in lakefile.toml.
+
+Fresh immutable R4 requests were published to randogelist/test/main:
+
+  C1 secondgen-p-admission-c1-gpgram-e01-r4
+     +PreLean.Spine.Arithmetic.GPFiniteGram:leanArts
+  C2 secondgen-p-admission-c2-apery-e01-r4
+     +PreLean.Spine.Arithmetic.AperyAnchor:leanArts
+  C3 secondgen-p-admission-c3-pfunctional-e01-r4
+     +PreLean.Spine.Admission.PFunctional:leanArts
+
+Common exact source binding:
+  repository = randogelist/attack-on-stokes
+  commit = 06b405e6f968c9e1525a224fe1fe94a90e39bb01
+  package = secondgen
+  worker = leaner-e-01
+
+All three request files were read back and their exact fields verified.
+The r1-r3 requests remain immutable historical requests and are superseded
+for source testing by r4. No prior request state is inferred or polled.
+
+C4 remains deferred until C1 and C3 have successful FINISHED observations.
+No compilation success or proof verification is claimed.
+
+Remaining WX endpoints: 7
