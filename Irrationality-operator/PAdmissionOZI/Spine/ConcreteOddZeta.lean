@@ -40,6 +40,7 @@ def oddZetaObservableSystem
     (P : OddZetaObservable → ℕ → ℂ → ℂ)
     (D : OddZetaObservable → ℕ → ℝ → ℂ)
     (U : ℕ → ℝ → ℂ)
+    (A : OddZetaObservable → ℕ → Prop)
     (hphase :
       ∀ f j a q, 0 < q →
         q ∣ Nat.factorial j →
@@ -53,6 +54,7 @@ def oddZetaObservableSystem
   Algebraic := IsAlgebraic ℚ
   zero_algebraic := isAlgebraic_zero
   twistedProduct := P
+  initialAnalytic := A
   twistedLogDerivative := D
   untwistedLogDerivative := U
   rationalPhaseCollapse := hphase
@@ -88,6 +90,7 @@ theorem oddZetaValueOZI_iff_systemOZI
     (P : OddZetaObservable → ℕ → ℂ → ℂ)
     (D : OddZetaObservable → ℕ → ℝ → ℂ)
     (U : ℕ → ℝ → ℂ)
+    (A : OddZetaObservable → ℕ → Prop)
     (hphase :
       ∀ f j a q, 0 < q →
         q ∣ Nat.factorial j →
@@ -95,7 +98,7 @@ theorem oddZetaValueOZI_iff_systemOZI
         observableValue f = (a : ℝ) / (q : ℝ) →
         ∀ σ : ℝ, D f j σ = U j σ) :
     OddZetaValueOZI ↔
-      OZI (oddZetaObservableSystem P D U hphase) := by
+      OZI (oddZetaObservableSystem P D U A hphase) := by
   classical
   constructor
   · intro h p _ hp
