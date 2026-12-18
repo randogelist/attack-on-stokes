@@ -140,24 +140,30 @@ Therefore A1 is equivalent to OZI.
 
 The refined chain is
 
-    C  -> B -> A0 -> A1 -> OZI,
+    C0 -> C1 -> B -> A0 -> A1 -> OZI,
 
 where
+    C0 = polynomial KGRH zero-free cofinality (the sole CX),
+    C1 = its classical initial-series/logarithmic-derivative upgrade,
     A0 = universal polynomial-observable irrationality,
     A1 = universal polynomial-observable transcendence.
 
 # 6. Endpoint classification
 
-BX-01 | C_TO_B
-Strong polynomial KGRH cofinality implies polynomial weak KINGS cofinality by holomorphy of the logarithmic derivative near s=1.
+BX-01 | C0_TO_C1
+A cofinal zero-free continuation plus the initial KINGS logarithmic-derivative identity and boundary analyticity adapter yields the full continuation certificate.
+Status: analytic adapter interface prepared; concrete derivation open.
+
+BX-02 | C1_TO_B
+Analyticity of the continued logarithmic derivative at s=1 implies vanishing normalized Abelian residue on the selected factorial subsequence.
 Status: on-paper derivation.
 
-BX-02 | B_TO_A
-Polynomial weak KINGS cofinality plus fixed-modulus PNT-AP implies every nonconstant rational polynomial observable of the odd-zeta tuple is transcendental. The algebraic-value case is excluded by composing with its minimal polynomial.
+BX-03 | B_TO_A0_AND_A1
+Weak KINGS cofinality first excludes rational polynomial-observable values by rational phase collapse and fixed-modulus PNT-AP. Applying that result to the composition with the minimal polynomial excludes all algebraic values, giving transcendence.
 Status: on-paper derivation.
 
-BX-03 | A_TO_OZI
-Universal polynomial-observable transcendence implies algebraic independence; conversely OZI implies this property by composition with a minimal polynomial.
+BX-04 | A1_TO_OZI
+Universal polynomial-observable transcendence is equivalent to algebraic independence; the converse uses minimal-polynomial composition.
 Status: on-paper derivation; logical equivalence.
 
 CX-01 | KGRH_POLYNOMIAL_STRONG_COFINAL
