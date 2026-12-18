@@ -4251,3 +4251,174 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+40. PRIME DERIVATIONS — DISTINGUISH COEFFICIENT EXTRACTION FROM SCALAR-PHASE DIFFERENTIATION
+================================================================================
+
+This section identifies two different evaluations of the FDSP2
+prime derivation. They must not be conflated.
+
+Let ArithmeticFunction C carry Dirichlet convolution and define:
+  D_p(a)(n)=(1+v_p(n))a(pn).
+
+The FDSP2 source proves:
+  D_p(a*b)=a*D_p(b)+D_p(a)*b,
+  (D_p a)(1)=a(p).
+
+Let:
+  L_0(a)=sum_(n>=1)a(n).
+
+40.1 PRIME COEFFICIENT EXTRACTION
+
+The evaluation at the identity integer is:
+  ev_1(D_p a)=(D_p a)(1)=a(p).
+
+For the P-native generators:
+  alpha_(k,m)(n)=(-log n)^m/n^(2k+3),
+
+and:
+  C_P=Phi_I(P),
+
+the derivation chain rule gives:
+  D_p C_P
+    =sum_(k,m in I)Phi_I(partial_(k,m)P)*D_p(alpha_(k,m)).
+
+Evaluating at n=1:
+  (D_p C_P)(1)
+    =sum_(k,m in I)partial_(k,m)P(Z)*alpha_(k,m)(p)
+    =beta_P(p).
+
+Thus:
+  (D_p C_P)(1)=b_P(p-1).
+
+This is exactly the prime-row coefficient used in Sections 29–30.
+It is the prime-coordinate coefficient extractor in the FDSP2
+algebraic-independence criterion.
+
+40.2 SCALAR-CHARACTER DIFFERENTIATION
+
+The prime-phase Fourier transform is:
+  F_a(omega)=sum_n a(n)product_q omega_q^(v_q(n)).
+
+Vary only the p-coordinate:
+  omega_p=exp(i theta), omega_q=1 for q!=p.
+
+For a in ell^1, termwise differentiation is justified by:
+  sum_n v_p(n)|a(n)| <= sum_n log_2(n)|a(n)|,
+which is finite for the weighted ell^1 coefficient sequences
+constructed in Sections 33 and 37.
+
+Therefore:
+  d/dtheta F_a(omega(theta))|_(theta=0)
+    =i sum_n v_p(n)a(n).
+
+On the other hand, reindexing m=pn gives:
+  L_0(D_p a)
+    =sum_n (1+v_p(n))a(pn)
+    =sum_m v_p(m)a(m).
+
+Hence:
+  partial_(theta_p)F_a(1)=i L_0(D_p a).
+
+This is not the same as:
+  (D_p a)(1)=a(p).
+
+40.3 EXPLICIT PRIME-PHASE RESPONSE OF THE GENERATORS
+
+For Re(s)>1:
+  sum_(n>=1)n^(-s)=zeta(s).
+
+The Euler factor at p gives:
+  sum_(n>=1)v_p(n)n^(-s)
+    =zeta(s)/(p^s-1).
+
+Differentiating m times, with locally uniform absolute convergence:
+  sum_(n>=1)v_p(n)(-log n)^m n^(-s)
+    =d^m/ds^m [zeta(s)/(p^s-1)].
+
+At s=2k+3:
+  L_0(D_p alpha_(k,m))
+    = [d^m/ds^m (zeta(s)/(p^s-1))]_(s=2k+3).
+
+For the P-polynomial:
+  partial_(theta_p)F_P(1)
+    =i sum_(k,m in I)partial_(k,m)P(Z)
+       [d^m/ds^m (zeta(s)/(p^s-1))]_(s=2k+3).
+
+This is the scalar prime-phase derivative. It is a weighted sum over
+all integers divisible by p, not the isolated coefficient beta_P(p).
+
+40.4 GEOMETRY OF A HYPOTHETICAL NUMERICAL RELATION
+
+If P(Z)=0:
+  F_P(1)=0.
+
+If P is a minimal nonzero relation, Sections 24 and 29 give:
+  (D_p C_P)(1)=beta_P(p)!=0
+for every sufficiently large prime p.
+
+Thus the prime coefficient extraction detects nonzero first-order
+coefficient data at cofinally many primes, even though the scalar
+value F_P(1) is zero.
+
+The actual phase derivative is instead:
+  partial_(theta_p)F_P(1)=iL_0(D_p C_P),
+and need not equal i beta_P(p).
+
+A zero of a continuous/analytic function at the identity can have
+nonzero first derivatives. This local information does not itself
+contradict P(Z)=0.
+
+40.5 CONSEQUENCE FOR THE SPECIALIZATION PROBLEM
+
+The prime derivation provides:
+  - coefficient extraction at n=1, which proves convolution
+    algebraic independence from prime-row independence;
+  - scalar-character differentiation, which measures total
+    p-adic valuation across all integer coefficients.
+
+The first operation detects the full arithmetic coefficient
+sequence. The second differentiates the single scalar character.
+
+The derivation D_p does not automatically descend to a derivation
+of the scalar value field C under L_0. In particular, one cannot
+infer beta_P(p)=0 from P(Z)=0.
+
+A valid numerical OZDI argument must supply an additional theorem
+connecting the vanishing scalar value to its prime-coordinate
+derivative data. No such implication is asserted.
+
+40.6 TEN-OBLIGATION SUBSPINE — PRIME DERIVATION / CHARACTER BRIDGE
+
+40.6.01 Define D_p on ArithmeticFunction C.
+40.6.02 Verify the Leibniz rule.
+40.6.03 Prove (D_p a)(1)=a(p).
+40.6.04 Apply the polynomial chain rule to C_P.
+40.6.05 Identify (D_p C_P)(1)=beta_P(p).
+40.6.06 Define the prime-phase Fourier transform on the product torus.
+40.6.07 Justify termwise differentiation using weighted ell^1 bounds.
+40.6.08 Prove partial_theta_p F_a(1)=iL_0(D_p a).
+40.6.09 Evaluate L_0(D_p alpha_(k,m)) as the derivative of zeta(s)/(p^s-1).
+40.6.10 State the exact missing scalar-specialization compatibility;
+        do not identify the two prime evaluations.
+
+40.7 STATUS
+
+Derived on paper:
+  - exact distinction between coefficient extraction and phase derivative;
+  - prime-row identity (D_p C_P)(1)=beta_P(p);
+  - scalar phase derivative partial_theta_p F_P(1)=iL_0(D_p C_P);
+  - explicit zeta formula for the scalar phase derivative.
+
+Open:
+  - any principle forcing scalar-character zero to imply vanishing
+    of prime-coordinate coefficient responses;
+  - a derivation-compatible specialization theorem;
+  - numerical OZDI.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 2
