@@ -46,9 +46,9 @@ The proposed conclusion is algebraic independence of this indexed family over th
 
 The code uses `AlgebraicIndependent` on all derivative labels. It does not assert an equality of differential transcendence degrees, simultaneous variation of the twisting character, or algebraic independence of numerical odd zeta values. There is no RH premise.
 
-## Prime-coordinate derivation criterion
+## FDSN_ARITHMETICS
 
-The prime-indexed product-rule construction and its algebraic-independence consequence are documented in [Spine/PRIME_DERIVATION_SYSTEM.md](Spine/PRIME_DERIVATION_SYSTEM.md). It identifies Dirichlet convolution with a prime-coordinate formal power-series algebra, interprets `D_p` as `∂/∂X_p`, and explains how linear independence of prime coefficient vectors forces algebraic independence. This is a source-level algebraic mechanism in the convolution algebra; it is not itself an ordinary Ax-Schanuel theorem or a universal numerical Schanuel result.
+The canonical node `FDSN_ARITHMETICS` is the prime-indexed product-rule construction and its algebraic-independence consequence, documented in [Spine/PRIME_DERIVATION_SYSTEM.md](Spine/PRIME_DERIVATION_SYSTEM.md). It identifies Dirichlet convolution with a prime-coordinate formal power-series algebra, interprets `D_p` as `∂/∂X_p`, and explains how linear independence of prime coefficient vectors forces algebraic independence. This is a source-level algebraic mechanism in the convolution algebra; it is not itself an ordinary Ax-Schanuel theorem or a universal numerical Schanuel result.
 
 ## How the proof is organized
 
