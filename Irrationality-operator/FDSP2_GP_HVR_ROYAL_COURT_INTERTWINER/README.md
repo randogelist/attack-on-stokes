@@ -25,6 +25,10 @@ The freeze fixes the S01–S08 names, scopes, interfaces, dependency order and e
 
 The common foundation S00 is shared infrastructure and is deliberately outside this S01–S08 freeze. The differential-field transfer is a separate extension and is not part of S08.
 
+## Strategic anchor: P_ADMISSION
+
+[P_ADMISSION_STRATEGIC_ANCHOR.md](P_ADMISSION_STRATEGIC_ANCHOR.md) freezes P_ADMISSION as an external strategic identity attached primarily at the S02–S04 GP/HVR interface. It connects the canonical arithmetic relation, differential P-functional, admissible tangent, GP Gram/Riesz representation and HVR response. It is not a theorem and is not required by S08. The canonical undeformed GP measure is not identified with a code-dependent S02 measure without a separate proved map; likewise the fixed P-coordinate vector is not identified with all S08 code-dependent mixed-jet values. The separate bridge endpoint is P_ADMISSION_GP_HVR_COMPATIBILITY.
+
 ## Navigation
 
 - PACKAGE_FREEZE.md — normative frozen scope and endpoint contracts.
