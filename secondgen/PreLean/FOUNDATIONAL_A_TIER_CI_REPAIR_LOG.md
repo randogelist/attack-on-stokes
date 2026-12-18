@@ -186,3 +186,17 @@ Seven fresh immutable disjoint requests were published in one scheduler push and
 | `foundational-a10-20261218-05` | `+PreLean.Foundations.A10FredholmVariation:leanArts` |
 
 All seven requests bind to source commit `1c562b8b32d343e5641def31590740714387b17e`, package `secondgen`, and worker `leaner-e-01`. The exact request payloads were read back successfully. No CI/GitHub execution-state polling was performed; native worker states and compiler outcomes remain UNKNOWN.
+## CI route correction — planner moved onto assigned native E worker
+
+The scheduler workflow's `plan` job previously used `runs-on: ubuntu-latest`. The observed planner failures had no runner assignment and no executed steps. Although the available records did not prove the internal GitHub cause, retaining a hosted-runner dependency was unnecessary for this native-only workflow. The planner performs Python request validation and selection only; it does not execute Lean, Lake, or kernel audits.
+
+Changed `randogelist/test/.github/workflows/unified-leaner.yml` so the planner runs on `[leaner-e, leaner-e-01]`. This removes the hosted Ubuntu runner dependency and puts the planner on the explicitly assigned E-backed worker. The subsequent seven native build jobs also target slot 01 and therefore execute serially on the same assigned worker after the planner releases it. No worker service, cache, toolchain, dependency pin, or fallback was changed.
+
+One atomic scheduler push updated the workflow and added seven fresh immutable requests:
+
+- Scheduler commit: `f8970d069e8a05912ba36b400f3df1e84b6aeeed`.
+- Source commit: `1c562b8b32d343e5641def31590740714387b17e`.
+- Worker: `leaner-e-01`.
+- Requests: `foundational-a2-20261218-06` and `foundational-a5-20261218-06` through `foundational-a10-20261218-06`.
+
+Each request payload and the updated workflow line were read back from the exact scheduler commit. All seven payloads match repository, source commit, package, one-module target, and worker. This establishes publication and source readback only. No CI/GitHub state polling was performed, so no planner start, worker queue, build start, or compiler result is claimed.
