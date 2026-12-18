@@ -1,22 +1,23 @@
 import FDSN_OZDI_TRANSFER.PreLean.AX_main
 
 /-!
-# Cofinal QQRH -> prime-power arithmetic control -> P-functional -> OZDI
+# Cofinal QQRH prime-power admission into the P-functional
 
-This module splits the former opaque RH/cofinal-QQRH-to-PFA provider into
-two mathematically distinct obligations:
+The arithmetic branch is made explicit at prime indices. It is not
+collapsed into an opaque RH/cofinal-QQRH -> PFA hypothesis.
 
-(1) the analytic/arithmetic output of the cofinal angular-scale branch:
-    every numerical relation has zero prime-indexed P-gradient coefficients;
+Two separate obligations remain:
 
-(2) finite-support prime coefficient separation:
-    vanishing of those prime coefficients forces the evaluated polynomial
-    gradient to vanish.
+1. CofinalQQRHPrimePowerControl: derive vanishing of the prime-indexed
+   P-gradient coefficients from RH, the cofinal QQRH scales and finite AX.
+2. PrimeToPFunctionalRigidity: propagate prime-indexed coefficient
+   vanishing to annihilation of the full P-functional.
 
-The second statement is an algebraic separation lemma and should be proved
-independently of RH. Neither obligation is hidden as an axiom here.
+The second is the analytic/arithmetic completion step. It is deliberately
+not asserted as a theorem or axiom here.
 
-The P-functional receiver remains the already passed structural theorem.
+Once both are supplied, PFA follows directly, and the already passed
+PFA <-> OZDI receiver gives the requested capstone.
 -/ 
 
 noncomputable section
@@ -27,12 +28,8 @@ open FDSNOZDITransfer.PreLean
 open FDSNOZDITransfer.PreLean.SelectedAX
 open CX01OZDI
 
-/-- Arithmetic output required from the cofinal QQRH branch.
-
-The index q-1 corresponds to the coefficient whose Dirichlet integer is
-q. The conclusion is deliberately prime-indexed: it is the arithmetic
-support on which the leading-log/leading-exponent separation argument acts.
--/
+/-- Arithmetic output required from the cofinal angular-scale branch.
+The index q-1 corresponds to the Dirichlet integer q. -/
 def CofinalQQRHPrimePowerControl : Prop :=
   ∀ (hRH : ClassicalRH),
     CofinalQQRH →
@@ -41,60 +38,52 @@ def CofinalQQRHPrimePowerControl : Prop :=
     ∀ q : ℕ, q.Prime →
       coefficient p (q - 1) = 0
 
-/-- Algebraic separation obligation: a finite Dirichlet-gradient
-coefficient family cannot vanish at every prime unless the evaluated
-gradient vanishes. This is independent of RH and QQRH. -/
-def PrimeCoefficientSeparation : Prop :=
+/-- Analytic/arithmetic propagation from prime-indexed coefficients to
+the complete P-functional. This is the remaining P-functional bridge. -/
+def PrimeToPFunctionalRigidity : Prop :=
   ∀ p : Poly, Relation p →
     (∀ q : ℕ, q.Prime → coefficient p (q - 1) = 0) →
-    ∀ i : Index, gradient p i = 0
+    ∀ z : ℂ, PFunctional p z = 0
 
-/-- The two arithmetic obligations rule out a nonzero minimal relation. -/
-theorem ozdi_of_prime_power_admission
+/-- The two explicit bridges yield P-functional annihilation. -/
+theorem pfa_of_cofinal_prime_power_control
     (hRH : ClassicalRH)
     (hCofinal : CofinalQQRH)
     (hPrimeControl : CofinalQQRHPrimePowerControl)
-    (hPrimeSeparation : PrimeCoefficientSeparation) :
-    _root_.OZDI.Statement := by
-  by_contra hOZDI
-  obtain ⟨p, hp, hrel, hgrad⟩ := minimalRelationBridge_derived hOZDI
-  have hprimeZero :
-      ∀ q : ℕ, q.Prime → coefficient p (q - 1) = 0 :=
-    hPrimeControl hRH hCofinal finiteArithmeticAX_available p hrel
-  have hgradientZero : ∀ i : Index, gradient p i = 0 :=
-    hPrimeSeparation p hrel hprimeZero
-  obtain ⟨i, hi⟩ := hgrad
-  exact hi (hgradientZero i)
+    (hPrimeRigidity : PrimeToPFunctionalRigidity) :
+    FunctionalAnnihilation := by
+  intro p hp z
+  apply hPrimeRigidity p hp
+  exact hPrimeControl hRH hCofinal finiteArithmeticAX_available p hp
 
-/-- The P-functional annihilation conclusion is obtained through the
-passed OZDI -> PFA direction, after prime-power admission has established
-OZDI. -/
-theorem pfa_of_prime_power_admission
+/-- Requested OZDI result, routed through the existing P-functional
+annihilation equivalence. -/
+theorem ozdi_of_rh_cofinal_qqrh
     (hRH : ClassicalRH)
     (hCofinal : CofinalQQRH)
     (hPrimeControl : CofinalQQRHPrimePowerControl)
-    (hPrimeSeparation : PrimeCoefficientSeparation) :
-    FunctionalAnnihilation :=
-  annihilation_of_ozdi
-    (ozdi_of_prime_power_admission hRH hCofinal hPrimeControl hPrimeSeparation)
-
-/-- Selected-input capstone. The remaining inputs are the arithmetic
-prime-moment control and the finite prime-separation lemma. -/
-theorem ozdi_of_selected_prime_power_admission
-    (hPrimeControl : CofinalQQRHPrimePowerControl)
-    (hPrimeSeparation : PrimeCoefficientSeparation) :
+    (hPrimeRigidity : PrimeToPFunctionalRigidity) :
     _root_.OZDI.Statement :=
-  ozdi_of_prime_power_admission
-    cx_classicalRH cx_cofinal_qqrh hPrimeControl hPrimeSeparation
+  (ozdi_iff_functionalAnnihilation).2
+    (pfa_of_cofinal_prime_power_control
+      hRH hCofinal hPrimeControl hPrimeRigidity)
+
+/-- Convenience capstone using the two explicitly registered CX inputs. -/
+theorem ozdi_of_selected_prime_power_inputs
+    (hPrimeControl : CofinalQQRHPrimePowerControl)
+    (hPrimeRigidity : PrimeToPFunctionalRigidity) :
+    _root_.OZDI.Statement :=
+  ozdi_of_rh_cofinal_qqrh
+    cx_classicalRH cx_cofinal_qqrh hPrimeControl hPrimeRigidity
 
 #check CofinalQQRHPrimePowerControl
-#check PrimeCoefficientSeparation
-#check ozdi_of_prime_power_admission
-#check pfa_of_prime_power_admission
-#check ozdi_of_selected_prime_power_admission
+#check PrimeToPFunctionalRigidity
+#check pfa_of_cofinal_prime_power_control
+#check ozdi_of_rh_cofinal_qqrh
+#check ozdi_of_selected_prime_power_inputs
 
-#print axioms ozdi_of_prime_power_admission
-#print axioms pfa_of_prime_power_admission
-#print axioms ozdi_of_selected_prime_power_admission
+#print axioms pfa_of_cofinal_prime_power_control
+#print axioms ozdi_of_rh_cofinal_qqrh
+#print axioms ozdi_of_selected_prime_power_inputs
 
 end FDSNOZDITransfer.PreLean.PrimePowerAdmission
