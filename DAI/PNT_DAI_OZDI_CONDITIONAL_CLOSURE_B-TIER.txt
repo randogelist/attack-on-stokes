@@ -2830,3 +2830,17 @@ not:
   Montgomery -> PNT_DAI_RELATION_MOMENT_ANNIHILATION.
 
 Remaining WX endpoints: 3
+
+
+### 37.1 Dirichlet-GRH scope firewall
+
+The ordinary Montgomery capstone assumes/classically uses RH for the
+Riemann zeta function. It does not imply GRH for all Dirichlet
+L-functions. Therefore it does not by itself provide the fixed-modulus
+prime-progression estimates used in the PRT residue-class polarization.
+
+A graded AM128 attachment would need an explicit character-grade
+identification and the corresponding uniform hypotheses. The current
+AM128-G/U/R register does not yet provide this identification.
+
+Remaining WX endpoints: 3
