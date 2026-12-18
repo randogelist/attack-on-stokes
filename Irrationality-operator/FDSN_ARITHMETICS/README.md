@@ -18,8 +18,13 @@ D_p f 1 = f p
 ```
 
 The first equation is the Leibniz rule; the second extracts the p-th
-arithmetic coefficient at the identity coefficient. This is the canonical
-prime-coordinate derivation node.
+arithmetic coefficient at the identity coefficient. The package also
+chooses one such derivation for each prime and exposes both laws for that
+chosen family. This is the canonical prime-coordinate derivation node.
+
+The current endpoint does not assert pairwise commutativity of the chosen
+derivations or identify their common kernel. Those are optional extensions,
+not hidden prerequisites for the prime-coefficient criterion.
 
 ## Generic prime-coefficient criterion
 
@@ -71,7 +76,7 @@ not a theorem about arbitrary prescribed numerical complex tuples.
 
 - [main.lean](main.lean): single public entry point.
 - [Spine/PrimeDerivations.lean](Spine/PrimeDerivations.lean): prime derivation
-  and coefficient-extraction interface.
+  existence, chosen prime-indexed family, Leibniz law, and coefficient extraction.
 - [Spine/ArithmeticCriterion.lean](Spine/ArithmeticCriterion.lean): generic
   prime-coefficient algebraic-independence criterion.
 - [Spine/FDSP2Application.lean](Spine/FDSP2Application.lean): concrete FDSP₂
