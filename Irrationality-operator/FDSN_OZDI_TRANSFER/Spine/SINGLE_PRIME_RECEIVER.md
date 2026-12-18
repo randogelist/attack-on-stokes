@@ -194,3 +194,24 @@ according to PRELEAN_AUDIT.md. No cross-package import or Lean
 execution was performed here.
 
 Remaining WX endpoints: 1
+
+## 9. RH suitability reassessment
+
+No RH hypothesis currently has a proved adapter to this receiver.
+Classical RH is the natural first source for untwisted von Mangoldt
+prime-power estimates. All-field Dedekind RH is the broadest existing
+formal CX in the repository and includes the classical Q case; it is
+the best umbrella assumption to retain if an explicit-formula adapter
+is found. Dirichlet GRH would become more relevant only after a
+character or arithmetic-progression decomposition of b_P. Hecke GRH
+requires a Hecke-character/prime-ideal decomposition. Automorphic GRH
+has no current coefficient system to act on.
+
+**Strength correction:** because
+lim_(y↓0)yH_P(p²+iy)=ip²b_P(p-1), local boundedness at p² forces
+b_P(p-1)=0. Since FDSN selected p precisely so this coefficient is
+nonzero, the proposed boundedness is not a routine RH error estimate;
+it already contains the decisive contradiction. Any RH derivation
+must prove a genuinely new implication from the hypothetical relation,
+without assuming the conclusion. Standard RH/GRH upper bounds do not
+supply it.
