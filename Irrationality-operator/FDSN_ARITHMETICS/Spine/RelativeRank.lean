@@ -1,4 +1,5 @@
 import FDSP2_HYPERTRANSCENDENCE.Spine.Field
+import FDSN_ARITHMETICS.Spine.FDSP2Application
 /-!
 # FDSN_ARITHMETICS — full relative-independence endpoint
 
@@ -31,7 +32,7 @@ theorem FDSN_ARITHMETICS
       (jetInField ω b c.val) := by
   letI : IsDomain (Generated ω b c.val) :=
     generated_domain ω hb c.property
-  exact fraction_independent ω (family_independent ω hb c.property)
+  exact fraction_independent ω (FDSN_ARITHMETICS_FDSP2_GERMS ω hb c.property)
 
 /-- Untwisted zeta specialization of the full relative-independence endpoint. -/
 theorem FDSN_ARITHMETICS_ZETA
