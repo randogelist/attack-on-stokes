@@ -194,3 +194,69 @@ The AHVR provider target can therefore be stated supportwise:
 The determinant/nonvanishing is unconditional on paper by shift-tail totality. The relation-sensitive vanishing at those selected shifts remains open and equivalent to the full admission after the detector is applied.
 
 No claim is made that the first d consecutive shifts always give an invertible matrix. Only existence of a support-dependent d-element subset is established.
+
+
+================================================================================
+## 9. CORRECTION — DISCRETE ZETA SHIFTS ARE NOT MANGOLDT MOMENTS
+================================================================================
+
+The earlier wording in Sections 1, 3 and 5 that identifies
+  (-1)^m D.moment(m,w) = zeta^(m)(w)
+for PrincipalAHVRMomentData is incorrect for the actual adapter.
+
+The source definition in
+  FDSN_OZDI_TRANSFER/PreLean/Framework/AHVRMomentAdapter.lean
+is:
+  D.moment(m,w)
+    = sum_n Lambda(n)(log n)^m n^(-w).
+
+Thus D.moment is a logarithmic derivative / von-Mangoldt moment,
+not an ordinary zeta-derivative moment. In particular:
+  (-1)^m D.moment(m,w)
+is not generally zeta^(m)(w).
+
+The two channels must be kept separate:
+
+(A) Ordinary PFA shift channel:
+  S^a Z(k,m)=zeta^(m)(2k+2a+3),
+  D_P^PFA(a)=sum_(k,m) gradient_(k,m)(P) S^a Z(k,m).
+This is the coefficient sequence of the ordinary PFA generating
+function H_P(z)=sum_n b_P(n-1)/(1-z/n^2).
+
+(B) Mangoldt PNT-DAI channel:
+  M_P(s)=sum_n Lambda(n)b_P(n-1)n^(-s),
+which is exactly pGradientMomentCombination(D,P,s) after the
+principal moment reconstruction.
+
+They share the same finite evaluated gradient and coefficient
+b_P, but differ by the Lambda(n) weight. Neither response family
+may be substituted for the other without a separately proved
+arithmetic transform.
+
+The completed-zeta/AHVR representation of ordinary zeta derivatives
+uses the principal xi zero-resolvent together with explicit
+archimedean factors. It is not the same as the prime-power moment
+series alone.
+
+Accordingly the discrete shift receiver is a PFA-side finite
+support detector. It can force the gradient to vanish once its
+ordinary zeta-shift responses vanish. The PNT-DAI moment receiver
+remains a separate provider route.
+
+New source attachment:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/
+    AHVRFiniteShiftBlockReceiver.lean
+
+It defines pfaShiftJet, pfaShiftResponse, pfaShiftBlockResponse,
+and the support-specific PFAFiniteShiftDetector interface. The
+finite detector theorem is conditional on the explicit separation
+field, whose arithmetic provider is the on-paper shift-tail totality
+argument. It does not derive relation-sensitive shift-response
+vanishing.
+
+Source registration:
+  PNTDAIOZDIFutureEndpoints (opt-in only; default targets unchanged).
+
+No Lean/Lake/kernel execution, worker submission, or evidence
+promotion is claimed.
+Remaining WX endpoints: 3
