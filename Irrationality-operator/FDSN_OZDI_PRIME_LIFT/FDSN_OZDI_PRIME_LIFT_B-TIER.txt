@@ -165,8 +165,9 @@ The adapter currently:
 - applies FDSN_ARITHMETICS_PRIME_CRITERION conditionally;
 - derives a prime witness from row independence and a nonzero gradient;
 - packages the finite gradient as an arithmetic function;
-- exposes the derivation extraction theorem;
-- connects a detected prime to the FDSN derivation value.
+- proves the exact extraction identity `primeDerivation_gradient_extract`;
+- proves `coefficient_at_prime_predecessor`;
+- assembles the exact identity `primeDerivation_eq_ozdiCoefficient`, namely D_p(G_P)(1)=b_P(p-1).
 
 Lake registration is in BKQRH_OZI/lakefile.toml as an opt-in
 library FDSN_OZDI_PRIME_LIFT, with source directory
