@@ -54,3 +54,23 @@ No Lean execution was performed. Imported S01/S02a/S02b/S04c/S04d/R05
 files are candidate source and must be checked at the pinned native
 toolchain. The structural theorem is a prelean composition, not a
 kernel-verified theorem. The RH-to-PFA result remains open.
+
+## Conditional P-admission arithmetic closure
+
+The remaining arithmetic remainders are now registered explicitly in
+`Framework/CXArithmeticRemainders.lean` as CX-PFA-01 through CX-PFA-03.
+`Framework/ConditionalArithmeticClosure.lean` composes them with the
+existing classical-RH CX, derives cofinal QQRH from the pinned RH equivalence,
+and routes P-functional annihilation through the existing OZDI receiver.
+
+The named capstone is
+`P_ADMISSION_ARITHMETIC_CLOSURE_of_selected_CX`.
+The native audit root is
+`Framework/ConditionalAdmissionCheck.lean`, registered in the opt-in
+`FDSN_OZDI_TRANSFER_PreLean` library of BKQRH_OZI.
+
+This target checks a conditional theorem with explicit assumptions. It
+does not establish the truth of those assumptions or close the unconditional
+RH-to-PFA theorem. The abstract `PrincipalMomentFamily` parameter must
+still be instantiated with the intended canonical principal moment family
+before interpreting the capstone as a concrete AHVRPNT application.
