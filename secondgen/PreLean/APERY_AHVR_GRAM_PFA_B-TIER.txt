@@ -3338,3 +3338,35 @@ BX-12  FDSP_OSCULATING_P_FUNCTIONAL
   Derivation: FDSP_OSCULATING_P_FUNCTIONAL.md.
   Lean verification pending. This does not choose the branch for the actual
   relation ideal and does not close WX-01 or WX-06.
+
+
+FDSP OSCULATING PRELEAN PACKAGE
+-------------------------------
+
+Created isolated package:
+  secondgen-fdsp/
+
+Pinned toolchain:
+  leanprover/lean4:v4.33.0
+
+Direct local dependencies:
+  NativeMathlib433
+  IrrationalityOperator
+
+Libraries:
+  SecondgenFdspBoundary
+    Source-grounded copy of the existing BoundaryJetCoefficients adapter.
+  SecondgenFdspOsculating
+    Shared-parameter curve composition and iterated-derivative response
+    definitions; imports SecondgenFdspBoundary.
+
+This package is separate from the arithmetic secondgen core, so the latter
+does not inherit the parent FDSP dependency closure.
+
+The osculating module is currently definitions-only. It does not assert
+nonvanishing of an osculating response, choose the finite-contact branch,
+or prove numerical relation lifting.
+
+No build or worker result is claimed.
+
+Remaining WX endpoints: 7
