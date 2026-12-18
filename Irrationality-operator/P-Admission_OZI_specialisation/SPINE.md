@@ -162,86 +162,36 @@ Thus
 \forall F\neq\text{constant},\ \operatorname{PAdm}_{\rm K}(F).
 ]
 
-## 6. Stage B implies Stage A — polynomial-observable transcendence
+## 6. Stage B implies Stage A₀ — universal polynomial-observable irrationality
 
-Suppose (\alpha_F=a/q\in\mathbb Q) in lowest terms, with (q\geq1).
-
-Choose (j\geq J) from (\operatorname{PAdm}_{\rm K}(F)) with (q\mid j!), and put (L=j!). For every prime (p\equiv1\pmod L),
+For a fixed nonconstant (F), suppose (\alpha_F=a/q\in\mathbb Q) in lowest terms. Choose (J\geq\max(2,q)) in the cofinal admission quantifier, and let (j\geq J) be the selected index. Then (q\mid j!). With (L=j!), every prime (p\equiv1\pmod L) satisfies
 [
-q\mid(p-1),\qquad
 e^{2\pi i(a/q)(p-1)}=1.
 ]
-
-Therefore
+Consequently the normalized Abelian limit is (1) by the fixed-modulus PNT-AP, contradicting the selected zero limit from Stage B. Thus
 [
-D_{F,L}(\sigma)
-=
-\phi(L)\sum_{p\equiv1\pmod L}
-\frac{\log p}{p^\sigma}.
+\boxed{\forall F\text{ nonconstant},\quad F(Z_0,\ldots,Z_r)\notin\mathbb Q.}
 ]
+Call this Stage (A_0): universal irrationality of polynomial observables.
 
-The prime number theorem in the fixed progression (1\pmod L), followed by its Abelian partial-summation consequence, gives
+## 7. Stage A₀ implies Stage A₁ — universal polynomial-observable transcendence
+
+Suppose (\alpha_F=F(Z_0,\ldots,Z_r)) is algebraic. Let (G\in\mathbb Q[Y]) be its nonzero minimal polynomial. Since (F) is nonconstant, (H=G\circ F) is nonconstant; and
 [
-\lim_{\sigma\downarrow1}(\sigma-1)D_{F,L}(\sigma)=1.
+H(Z_0,\ldots,Z_r)=G(\alpha_F)=0\in\mathbb Q.
 ]
-
-This contradicts the selected weak admission limit (0). Therefore
+Applying Stage (A_0) to (H) says this value is irrational, a contradiction. Therefore
 [
-\operatorname{PAdm}_{\rm K}(F)
-\Longrightarrow
-\alpha_F\notin\mathbb Q.
+\boxed{\forall F\text{ nonconstant},\quad F(Z_0,\ldots,Z_r)
+\text{ is transcendental}.}
 ]
+Call this Stage (A_1).
 
-To obtain the full Stage A conclusion, suppose instead that (\\alpha_F) is any algebraic number. Let (G\\in\\mathbb Q[Y]) be its nonzero minimal polynomial. Since (F) is nonconstant, (H=G\\circ F) is also a nonconstant rational polynomial and (H(Z_0,\\ldots,Z_r)=0). Apply Stage B to (H): its selected phase is identically one, so fixed-modulus PNT-AP gives normalized limit one, contradicting the selected zero limit. Thus (\\alpha_F) is transcendental, not merely irrational.
+## 7A. Stage A₁ implies OZI — algebraic independence
 
-In particular, if (F(Z_0,\\ldots,Z_r)=0), then (\\alpha_F) is algebraic, which is impossible. Hence
-[
-\boxed{
-\text{CX\_KGRH\_POLYNOMIAL\_STRONG\_COFINAL}
-\Longrightarrow
-\operatorname{AlgInd}_{\mathbb Q}\{Z_k:k\geq0\}.
-}
-]
+If a nonzero polynomial relation (P(Z_0,\ldots,Z_r)=0) existed, (P) could not be a nonzero constant. Stage (A_1) would make (P(Z_0,\ldots,Z_r)) transcendental, contradicting its value zero. Hence OZI follows.
 
-Only the fixed-modulus PNT-in-AP is needed for this forward conditional closure.
-
-## 7. Stage A implies OZI — algebraic independence
-
-For a fixed (F), if (\alpha_F) is irrational, Vinogradov's theorem for the linear phase (\alpha_F p) over primes gives cancellation. After restricting to (p\equiv1\pmod L) by finite additive Fourier inversion and applying partial summation,
-[
-\lim_{\sigma\downarrow1}(\sigma-1)D_{F,L}(\sigma)=0
-]
-for each fixed (L\geq2).
-
-Algebraic independence implies every nonconstant rational polynomial value (F(Z_0,\ldots,Z_r)) is transcendental: if it were algebraic, composing (F) with its nonzero minimal polynomial would produce a polynomial relation among the (Z_k).
-
-Thus, with the classical prime-polynomial equidistribution input, the universal weak admission condition is equivalent to odd-zeta algebraic independence. This converse is a calibration of logical strength; it is not needed to prove the conditional implication from strong CX.
-
-## 7A. Stage A exact statement and proof of A -> OZI
-
-Define
-[
-\operatorname{POT}(F):=
-F(Z_0,\ldots,Z_r)\text{ is transcendental over }\mathbb Q
-]
-for every finite (r) and every nonconstant
-(F\in\mathbb Q[X_0,\ldots,X_r]).
-
-Stage A is the universal assertion (\forall r\,\forall F\text{ nonconstant},\operatorname{POT}(F)).
-
-If a nonzero polynomial relation (P(Z_0,\ldots,Z_r)=0) existed, then (P) could not be a nonzero constant. Stage A would say (P(Z_0,\ldots,Z_r)) is transcendental, whereas it equals zero, a contradiction. Hence Stage A implies OZI.
-
-Conversely, OZI implies Stage A: if a nonconstant (F) evaluated to an algebraic number (alpha), choose a nonzero minimal polynomial (G\in\mathbb Q[Y]) with (G(\alpha)=0). Then (G\circ F) is a nonzero nonconstant rational polynomial and ((G\circ F)(Z_0,\ldots,Z_r)=0), contradicting OZI. Thus Stage A is equivalent to OZI. This converse is a logical calibration, not an additional proof.
-
-## 7B. Why Stage B yields transcendence, not merely irrationality
-
-For a fixed (F), Stage B and the rational-phase PNT argument first exclude rational values. To exclude every algebraic value, suppose (alpha_F=F(Z_0,\ldots,Z_r)) is algebraic. Choose its minimal polynomial (G\in\mathbb Q[Y]). The composite (H=G\circ F) is nonconstant and satisfies (H(Z_0,\ldots,Z_r)=0). Stage B applies to (H). Its phase is identically one, so for every fixed modulus (L),
-[
-\lim_{\sigma\downarrow1}(\sigma-1)D_{H,L}(\sigma)=1
-]
-by PNT in the progression (1\pmod L), contradicting the selected zero limit supplied by Stage B. Therefore (alpha_F) is transcendental.
-
-This composition step is essential. The direct rational-phase argument for (F) alone proves only irrationality of (F(Z)); it is the universal quantification over all nonconstant polynomial observables, applied to (G\circ F), that upgrades the conclusion to transcendence.
+Conversely, OZI implies Stage (A_1): if a nonconstant (F) evaluated to an algebraic number (\alpha), composing with the minimal polynomial (G\) of (\alpha) would produce a nonzero nonconstant rational polynomial (G\circ F) vanishing on the odd-zeta tuple. Thus Stage (A_1\iff\mathrm{OZI}).
 
 ## 8. Critical distinction: two P-functionals
 
