@@ -8889,3 +8889,13 @@ Suggested Lean module:
 No source or worker verification is claimed.
 
 Remaining WX endpoints: 8
+
+
+CORRECTION TO SECTIONS 72 AND 75:
+  For m=0, the zeta Dirichlet series includes n=1. The truncation
+  must be
+    Z_(k,0;r)=sum_(1<=n<=r)n^(-(2k+3)),
+  while for m>=1 it is
+    Z_(k,m;r)=sum_(2<=n<=r)(-log n)^m/n^(2k+3).
+  This ensures Z_r -> Z. For r>=2, the increment u_r and all
+  finite-difference and tail asymptotic formulas are unchanged.
