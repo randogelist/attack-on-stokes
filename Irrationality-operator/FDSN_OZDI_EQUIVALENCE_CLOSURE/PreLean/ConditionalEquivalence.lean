@@ -79,4 +79,13 @@ theorem fullRelativeFDSN_iff_PFA_OZDI
       numericalOZDI_iff_PFA
   · exact numericalOZDI_iff_PFA.symm
 
+/-- Single-condition form of the full relative-endpoint
+biconditional. The first conjunct is the additional relative
+base-change CX; the second is numerical faithful specialization. -/
+theorem fullRelativeFDSN_iff_PFA_OZDI_under_condition
+    (hFull : FullRelativeEquivalenceCondition K B f x) :
+    (FDSNEndpoint K B f ↔ CX01OZDI.FunctionalAnnihilation) ∧
+    (CX01OZDI.FunctionalAnnihilation ↔ OZDI.Statement) :=
+  fullRelativeFDSN_iff_PFA_OZDI K B f x hFull.1 hFull.2
+
 end FDSNOZDIFaithfulSpecialization
