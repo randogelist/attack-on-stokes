@@ -128,7 +128,7 @@ Do not infer surjectivity or evaluation-functional transport from isometry.
 OPEN WX ENDPOINTS
 -----------------
 
-WX-01  FDSP2 t=0 boundary extension with mixed derivatives.
+WX-01  FDSP2 functional-germ to numerical t=0 boundary-independence transfer.
 WX-02  Functional-germ to numerical-specialization transfer.
 WX-03  Strict nondegeneracy of the finite GP Gram matrices, if required.
 WX-04  Exact AHVRPNT polarized Gram intertwiner.
@@ -231,5 +231,29 @@ makes no claim that the relation ideal is zero, that the gradient is nonzero
 for every relation, or that the selected tangent set separates relations.
 
 No Lean execution or native verification has occurred.
+
+Remaining WX endpoints: 9
+
+
+CORRECTION — FDSP2 BOUNDARY EVALUATION
+--------------------------------------
+
+Source inspection of the parent FDSP2 Mixed.lean and Weight.lean identifies
+an exact route for the boundary evaluation identity:
+
+  mixed_eval accepts arbitrary complex t;
+  weight_iteratedDeriv_zero gives A_c^(l)(0) = l! * coeff(b,c,l).
+
+Hence, for the untwisted transform and Re(s)>1:
+
+  partial_s^m partial_t^l F_A(s,0)
+    = l! * coeff(b,c,l) * zeta^(m)(s+2l).
+
+At s=3 this extracts zeta^(m)(2l+3), with a nonzero coefficient by coeff_pos.
+
+This corrects the earlier claim that a new analytic continuation is needed
+just to evaluate the mixed derivative at t=0. The public hypertranscendence
+family still indexes only positive t, so numerical boundary independence
+remains WX-01. See FDSP2_BOUNDARY_JET_DERIVATION.md.
 
 Remaining WX endpoints: 9
