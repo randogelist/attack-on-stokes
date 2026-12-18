@@ -84,13 +84,14 @@ axiom cx_ozdi_prime_rows_independent :
 
 /-- Prime-row independence implies the finite-support prime coefficient
 separation required by the P-admission receiver. -/
-theorem prime_coefficient_separation_of_prime_rows :
+theorem prime_coefficient_separation_of_prime_rows
+    (hRows : FDSNOZDIPrimeLift.PrimeRowsIndependent) :
     PrimeCoefficientSeparation := by
   intro P hP hCoefficients i
   by_contra hi
   obtain ⟨q, hrow⟩ :=
     FDSNOZDIPrimeLift.exists_prime_nonzero_gradient_row
-      cx_ozdi_prime_rows_independent P ⟨i, hi⟩
+      hRows P ⟨i, hi⟩
   have hzero := hCoefficients q.val q.property
   have hrowCoefficient :=
     FDSNOZDIPrimeLift.coefficient_at_prime_predecessor P q
