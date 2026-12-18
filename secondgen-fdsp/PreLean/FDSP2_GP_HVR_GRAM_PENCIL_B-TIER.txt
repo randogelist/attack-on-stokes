@@ -100,6 +100,33 @@ entry, and the coordinate-indexed matrix. It proves finite HVR
 quadratic nonnegativity and symmetry without asserting a strictness
 theorem that has not been Lean-checked.
 
+## 4A. Exact finite matrix/quadratic expansion
+
+For a finite coordinate block I and coefficient vector c, define
+
+  Q_H(N,I,c)
+    = Σ_(n<N) w_n Λ(n+1)
+        (Σ_(i∈I)c_i φ_i(n+1))²,
+
+  H_(I,N)(i,j)
+    = Σ_(n<N) w_n Λ(n+1) φ_i(n+1)φ_j(n+1).
+
+Finite distributivity gives the exact identity
+
+  Q_H(N,I,c)
+    = Σ_(i∈I) Σ_(j∈I) c_i c_j H_(I,N)(i,j).
+
+The same identity with Λ(n+1) replaced by 1 gives the GP
+quadratic expansion. Consequently the two finite matrices are
+positive semidefinite in the real symmetric-matrix sense, not merely
+entrywise nonnegative. Their diagonal entries are nonnegative and
+their kernels are symmetric.
+
+This is a finite-sum identity only; it requires no convergence or
+interchange of infinite sums. Its Lean proof should be isolated as
+the first matrix-level formalization lemma, before the prime-row
+strictness argument.
+
 ## 5. Strictness on sufficiently large finite truncations
 
 Fix finite I with d=|I| and distinct coordinates.
