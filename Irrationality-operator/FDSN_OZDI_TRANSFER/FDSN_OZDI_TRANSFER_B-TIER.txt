@@ -260,3 +260,21 @@ their explicit formulas, plus a lower-bound/sign argument at s=0.
 No such adapter or lower bound is currently available. Keep Dedekind RH
 as an optional analytic provider, not a premise. See
 Spine/DEDEKIND_RH_BRIDGE_AUDIT.md.
+
+EULER-PRODUCT ADAPTER TEST
+For each k,m, ζ^(m)(2k+3+s) is the m-th parameter derivative at
+u=0 of ζ(2k+3+s+u), whose Euler product is absolutely convergent
+near s=u=0. For a finite monomial product, assign an independent
+parameter to each factor; the monomial is a mixed derivative of a
+finite product of ζ Euler products. A polynomial P is a finite sum
+of such differentiated Euler products.
+
+This does not generally produce a Dedekind zeta ζ_K for a number
+field K: the shifted local factors do not encode a single prime-ideal
+splitting law, and the finite sum need not have an Euler product.
+The logarithmic Euler expansion
+log ζ(w)=Σ_pΣ_{r≥1}p^(-rw)/r gives prime-power moment coordinates,
+and ζ derivatives are Bell-polynomial expressions in those moments.
+This is a concrete adapter for analysis, but Dedekind RH gives no
+uniform lower bound for arbitrary signed polynomial combinations at
+s=0. See Spine/EULER_PRODUCT_ADAPTER.md.
