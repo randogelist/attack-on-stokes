@@ -1,3 +1,15 @@
+# NOTICE — optional restricted endpoint
+
+This register tracks only the stronger FDSP₂-restricted PARTIAL_SCHANUEL theorem.
+Its six historical bridges and immutable worker evidence are retained for audit.
+They are not the acceptance checklist for universal classical SCHANUEL.
+
+Canonical universal target and B-Tier register:
+- ../SCHANUEL/README.md
+- ../SCHANUEL/SCHANUEL_B-TIER.txt
+
+No historical status, request binding, or evidence level is changed by this notice.
+
 # PARTIAL_SCHANUEL — frozen bridge register
 
 Branch: main  
