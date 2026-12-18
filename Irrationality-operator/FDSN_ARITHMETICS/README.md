@@ -30,8 +30,7 @@ AlgebraicIndependent
 
 with the domain instance for `Generated` derived from admissibility.
 
-The Lean-facing theorem family is in
-[RelativeRank_uncompiled.lean](RelativeRank_uncompiled.lean):
+The canonical entry point is [main.lean](main.lean), which imports the layered proof in [Spine/RelativeRank.lean](Spine/RelativeRank.lean). The Lean-facing theorem family is:
 
 - `FDSN_ARITHMETICS`: full relative independence for every twist and admissible code.
 - `FDSN_ARITHMETICS_ZETA`: untwisted zeta specialization.
