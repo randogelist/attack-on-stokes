@@ -254,9 +254,10 @@ All donor evidence remains scoped to its exact source revision and theorem targe
 # 8B. DUMMY conditional closure CI target
 
 An isolated opt-in Lake library `PAdmissionOZIConditional` now assembles
-the odd-zeta algebraic-independence receiver with explicitly named
-axioms: C₀ zero-free cofinality, C₀ → B analytic bridge, B → A₀
-PNT-AP/rational-phase step, and minimal-polynomial composition.
+the odd-zeta algebraic-independence receiver with four explicitly named substantive axioms: C₀ zero-free cofinality,
+C₀ → B analytic bridge, B → A₀ PNT-AP/rational-phase step, and
+minimal-polynomial composition. The C₀ and B endpoint propositions are
+now explicit definitions, not opaque proposition axioms.
 The final declaration is tagged `DUMMY_oddZetaAlgebraicIndependence`
 and its complete dependency list is emitted with `#print axioms`.
 
