@@ -185,3 +185,13 @@ For a fixed finite (I):
    P-functional tangent response.
 
 No Lean compilation, kernel verification, or worker submission is claimed.
+
+
+## 8. Scope clarification
+
+The full-rank statement is at the boundary point (t_i=0) in the analytic
+extension of the FDSP transform. It proves that the boundary P-covector is
+detected by an explicit analytic tangent. It does not assert that the public
+positive-(t) Jet-indexed hypertranscendence theorem itself includes the
+boundary. Nor does it assert persistence of a numerical polynomial relation
+along the deformation.
