@@ -3024,3 +3024,24 @@ The remaining admission is still the full relation-sensitive even-shift
 tower or the equivalent square-pole boundary condition.
 
 Remaining WX endpoints: 3
+
+
+## 44. Uniform zero-resolvent jet bounds along the PFA shift orbit
+
+Assume the AHVR dyadic zero count N(2^j<|gamma|<=2^(j+1))
+=O((j+1)2^j). For
+  R_r(a,gamma)=d^(r-1)/da^(r-1)[a/(a^2+gamma^2)],
+  q_r(a)=sum_gamma R_r(a,gamma),
+the kernel estimates and dyadic splitting give, for a>=2,
+  q_1(a)=O(log a),
+  q_r(a)=O_r(a^(1-r)log a), r>=2.
+The constants are uniform along a=2j+2k+5/2 for fixed finite
+support and derivative order. Hence the Bell-polynomial logarithmic
+jets satisfy Xi^(r)(s)/Xi(s)=O_r((log s)^r) for s>=4.
+
+This is quantitative uniform control of the AHVR zero-ordinate
+representation. It is a candidate input to AM128-U, not the AM128-U
+theorem itself. Grade membership, the uniform explicit-formula
+remainder and relation-sensitive PFA vanishing remain open.
+
+Remaining WX endpoints: 3
