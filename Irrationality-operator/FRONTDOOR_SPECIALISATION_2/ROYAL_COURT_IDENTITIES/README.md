@@ -42,6 +42,10 @@ See [ROYAL_COURT_FDSP2_FINITE_SPECIALIZATION.md](ROYAL_COURT_FDSP2_FINITE_SPECIA
 
 See [CS08_FDSP2_DERIVATIVE_ENHANCED_FIBERS_B-TIER.md](CS08_FDSP2_DERIVATIVE_ENHANCED_FIBERS_B-TIER.md). The enhanced FDSP₂ specialization remains affine in the original FRONTDOOR digits. Finite coefficient-row independence follows by exponential separation in the shift index, falling-factorial separation of the t-derivative order, and the FDSP₂ ordinary prime-row independence source. For 0<σ≤1, alphabet growth then gives a finite-grid polynomial nonvanishing argument on every code cylinder, supplying a CS03-style nowhere-dense provider for reuse by CS04. The σ=0 binary-code case remains open. This is a new extension, not part of the frozen Royal Court root.
 
+## CS08 binary unisolvence for the full parameter interval
+
+See [CS08_BINARY_UNISOLVENCE_ALL_SIGMA.md](CS08_BINARY_UNISOLVENCE_ALL_SIGMA.md). The earlier positive-σ alphabet-growth restriction is unnecessary: every admissible code has at least two choices at every digit. Tail-spanning coefficient columns provide successive bases, and a finite-difference induction proves that their binary subset sums are unisolvent for polynomials of degree at most the number of stages. This closes the σ=0 on-paper obstruction and extends the CS08 nowhere-density argument to 0≤σ≤1. Lean formalization and Royal Court root verification remain pending.
+
 ## Evidence boundary
 
 The KINGS donor root has a native work pass at 3fac855b3e2f7ca139fc0705f389ef75644b4432, run 48181576671, worker leaner-e-02, exit 0. No transitive axiom audit or final certification is promoted by this extension. All CS obligations are new formal work. This publication adds only documentation and index files; no Lean library/default target change, compiler assignment, scheduling, or new axioms.
