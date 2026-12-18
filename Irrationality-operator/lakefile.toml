@@ -393,4 +393,5 @@ name = "PAdmissionOZI"
 roots = ["PAdmissionOZI.main", "PAdmissionOZI.AdmissionCheck"]
 globs = [
   "PAdmissionOZI.Spine.+",
+  "PAdmissionOZI.Spine.ConcreteOddZeta",
 ]
