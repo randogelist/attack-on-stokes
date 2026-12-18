@@ -133,19 +133,10 @@ globs = ["BKQRH_DUAL_HB.main", "BKQRH_DUAL_HB.Spine.B01_NativeReceiver", "BKQRH_
 [[lean_lib]]
 name = "FDSN_OZDI_TRANSFER_PreLean"
 srcDir = "../Irrationality-operator"
-roots = ["FDSN_OZDI_TRANSFER.PreLean.main", "FDSN_OZDI_TRANSFER.PreLean.Framework.main", "FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalAdmissionCheck"]
+roots = ["FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalAdmissionCheck"]
 globs = [
-  "FDSN_OZDI_TRANSFER.PreLean.main",
   "FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence",
   "FDSN_OZDI_TRANSFER.PreLean.Spine.RHInterface",
-  "FDSN_OZDI_TRANSFER.PreLean.AdmissionCheck",
-  "FDSN_OZDI_TRANSFER.PreLean.AX_main",
-  "FDSN_OZDI_TRANSFER.PreLean.Spine.SelectedAXInputs",
-  "FDSN_OZDI_TRANSFER.PreLean.Framework.main",
-  "FDSN_OZDI_TRANSFER.PreLean.Framework.AnalyticalArithmeticClosure",
-  "FDSN_OZDI_TRANSFER.PreLean.Framework.AdmissionCheck",
-  "FDSN_OZDI_TRANSFER.PreLean.Spine.PrimePowerMoments",
-  "FDSN_OZDI_TRANSFER.PreLean.Spine.PrimePowerAdmission",
   "FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentAdapter",
   "FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentInterchange",
   "FDSN_OZDI_TRANSFER.PreLean.Framework.MomentPrimeRecovery",
@@ -154,24 +145,15 @@ globs = [
   "FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalAdmissionCheck",
 ]
 
-
 # FDSN_OZDI_PRIME_LIFT: prime-derivation adapter for OZDI.
 # Opt-in only; does not alter defaultTargets.
 [[lean_lib]]
 name = "FDSN_OZDI_PRIME_LIFT"
 srcDir = "../Irrationality-operator"
-roots = ["FDSN_OZDI_PRIME_LIFT.main"]
+roots = ["FDSN_OZDI_PRIME_LIFT.PrimeLift"]
 globs = [
-  "FDSN_OZDI_PRIME_LIFT.main",
   "FDSN_OZDI_PRIME_LIFT.PrimeLift",
-  "FDSN_OZDI_PRIME_LIFT.Equivalence",
-  "FDSN_OZDI_PRIME_LIFT.AdmissionCheck",
-  "FDSP2_HYPERTRANSCENDENCE.Spine.PrimeLeibniz",
-  "FDSP2_HYPERTRANSCENDENCE.Spine.PrimeCriterion",
-  "FDSN_ARITHMETICS.Spine.PrimeDerivations",
-  "FDSN_ARITHMETICS.Spine.ArithmeticCriterion",
 ]
-
 
 # Conditional FDSN-to-numerical-OZDI equivalence contract.
 # Opt-in PreLean interface; default target remains unchanged.
