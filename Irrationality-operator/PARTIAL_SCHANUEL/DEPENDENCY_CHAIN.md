@@ -1,3 +1,8 @@
+> HISTORICAL / RESTRICTED SCOPE: This is the detailed dependency chain for
+> the FDSP₂-generated PARTIAL_SCHANUEL endpoint, including its +1 Ax bound.
+> It is not the universal classical SCHANUEL proof spine. See
+> [../SCHANUEL/README.md](../SCHANUEL/README.md) for the canonical target.
+
 # PARTIAL_SCHANUEL — canonical dependency chain
 
 Branch: main  
