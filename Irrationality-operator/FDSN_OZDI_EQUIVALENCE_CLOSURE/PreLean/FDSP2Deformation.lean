@@ -55,7 +55,7 @@ def FDSP2CoefficientBoundaryLimit
     Filter.Tendsto
       (fun t : ℝ =>
         fdsp2SliceCoefficient b c k m t n)
-      (𝓝[>] (0 : ℝ))
+      (nhdsWithin (0 : ℝ) (Set.Ioi 0))
       (𝓝 (weightFunction b c 0 * zetaRowCoefficient k m n))
 
 /-- The remaining point-specialization obstruction: even if every
@@ -64,7 +64,7 @@ no new rational polynomial relation may appear at the boundary
 point. This is stronger than pointwise coefficient convergence. -/
 def FDSP2NoExceptionalBoundaryRelation
     (f₀ : ℕ × ℕ → RightGerm) (x : ℕ × ℕ → ℂ) : Prop :=
-  ∀ P : MvPolynomial (ℕ × ℕ) ℚ,
+  ∀ P : MvPolynomial (ℕ × ℕ) ℂ,
     MvPolynomial.aeval x P = 0 →
       MvPolynomial.aeval f₀ P = 0
 
@@ -91,7 +91,7 @@ def FDSP2BoundaryFaithfulSpecialization
     (x : ℕ × ℕ → ℂ) : Prop :=
   ZetaRowsConvergeRight ∧
   FDSP2CoefficientBoundaryLimit b c ∧
-  (∀ P : MvPolynomial (ℕ × ℕ) ℚ,
+  (∀ P : MvPolynomial (ℕ × ℕ) ℂ,
     (MvPolynomial.aeval zetaRowGermFamily P = 0) ↔
       (MvPolynomial.aeval x P = 0))
 
