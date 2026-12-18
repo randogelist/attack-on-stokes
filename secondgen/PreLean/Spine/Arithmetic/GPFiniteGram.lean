@@ -1,5 +1,6 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
@@ -64,6 +65,25 @@ quadratic forms. This is the next elementary algebraic lemma to prove. -/
 def GramExpansion (N : ℕ) (I : Finset (ℕ × ℕ))
     (c : ℕ × ℕ → ℝ) : Prop :=
   gramQuadratic N I c = gramMatrixQuadratic N I c
+
+/-- The feature-map quadratic is exactly the quadratic form of the
+finite Gram matrix. -/
+theorem gramQuadratic_eq_matrix (N : ℕ) (I : Finset (ℕ × ℕ))
+    (c : ℕ × ℕ → ℝ) :
+    gramQuadratic N I c = gramMatrixQuadratic N I c := by
+  classical
+  unfold gramQuadratic gramMatrixQuadratic gramFinite
+  simp_rw [pow_two, Finset.sum_mul_sum, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro α hα
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro β hβ
+  rw [← Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro n hn
+  ring
 
 /-- Every finite GP feature-map quadratic form is nonnegative. -/
 theorem gramQuadratic_nonneg (N : ℕ) (I : Finset (ℕ × ℕ))
