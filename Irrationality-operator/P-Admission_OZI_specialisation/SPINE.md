@@ -76,6 +76,40 @@ F(\langle u,u\rangle,
 The algebraic-independence target says every nonzero such (F) has
 (alpha_F\neq0).
 
+## 2A. Tensor lift of polynomial observables and exact KINGS phase
+
+For a finite polynomial (F=\sum_\alpha c_\alpha X^\alpha), group monomials by total degree. On the finite graded space
+[
+\mathfrak H_F=\bigoplus_{d=0}^{D}\mathcal H_A^{\otimes d},
+\qquad
+\Omega_F=\bigoplus_{d=0}^{D}u^{\otimes d},
+]
+let (A_F) be the block-diagonal operator whose degree-(d) block is the sum of tensor monomial operators
+(T^{k_1}\otimes\cdots\otimes T^{k_d}), with coefficients (c_\alpha). For real rational coefficients, (A_F) is bounded self-adjoint, and
+[
+\alpha_F=F(Z_0,\ldots,Z_r)=\langle A_F\Omega_F,\Omega_F\rangle.
+]
+
+The ordinary spectral identity
+[
+e^{it\langle A_F\Omega_F,\Omega_F\rangle}
+=\langle e^{itA_F}\Omega_F,\Omega_F\rangle
+]
+is not valid in general. Instead define the tensor-exponential readout
+[
+\mathfrak E_F(n)=\sum_{\ell=0}^{\infty}
+\frac{(2\pi i n)^\ell}{\ell!}
+\langle A_F^{\otimes\ell}\Omega_F^{\otimes\ell},
+\Omega_F^{\otimes\ell}\rangle.
+]
+The tensor-product identity makes the \\(\ell\\)-th matrix element equal to \\(\alpha_F^\ell\\), so
+[
+\boxed{\mathfrak E_F(n)=e^{2\pi i n\alpha_F}.}
+]
+In particular, \\(\mathfrak E_F(p-1)\\) is exactly the KINGS phase. This is an exact scalar tensor-moment expansion, not an ordinary spectral matrix coefficient.
+
+The exact finite tensor lift and phase identity are recorded in [TENSOR_PHASE_LIFT.md](TENSOR_PHASE_LIFT.md). They do not prove zero-free continuation. The remaining analytic issue is to exploit this expansion inside the prime Dirichlet series without unjustified interchange of the infinite tensor-exponential series and prime summation.
+
 ## 3. Polynomial KINGS prime product
 
 For (L\geq2), initially on (\Re s>1), define
