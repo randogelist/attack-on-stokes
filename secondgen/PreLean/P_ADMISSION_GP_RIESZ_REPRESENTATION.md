@@ -6,72 +6,76 @@
 
 ## 1. Finite coordinate setup
 
-Let (I) be a finite index set and let (K=(K_{ij})_{i,j\in I}) be the
-strictly positive-definite finite GP Gram matrix (K_I^{(M)}), with cutoff (M) chosen beyond the eventual full-rank threshold for (I):
+Let (I) be finite. By GP_STRICT_GRAM, there is a cutoff (M_0(I))
+such that every truncation (M\geq M_0(I)) has a strictly positive-definite
+Gram matrix
 [
- K^{(M)}_{ij}=\sum_{1\leq N\leq M}N^{-3}\phi_i(N)\phi_j(N),
- \qquad
+ K_I^{(M)}=(K_{ij}^{(M)})_{i,j\in I},\qquad
+ K_{ij}^{(M)}
+ =\sum_{1\leq N\leq M}N^{-3}\phi_i(N)\phi_j(N),
+]
+where
+[
  \phi_{(k,m)}(N)=N^{-2k}(-\log N)^m.
 ]
-The matrix (K^{(M)}) is real symmetric positive definite. Since the current
-PFunctional is complex-linear in the tangent vector without conjugating its
-coefficients, extend the real Gram pairing **bilinearly** to complex vectors:
-(B_K(u,v)=u^T K v). This is a complex bilinear pairing, not a Hermitian
-inner product. The positive-definite norm statement is retained on the real
-subspace.
+Fix any (M\geq M_0(I)). Then (K_I^{(M)}) is real symmetric positive
+definite and hence invertible.
 
-Let (P\in\mathbb Q[X_i:i\in I]), and evaluate at
-(Z=(\zeta^{(m)}(2k+3))_{i\in I}). Define the gradient covector
+Let (P\in\mathbb Q[X_i:i\in I]), evaluated at
+(Z=(\zeta^{(m)}(2k+3))_{i\in I}). Define
 [
- g_i=\left(\frac{\partial P}{\partial X_i}\right)(Z).
-]
-The P-functional is
-[
+ g_i=\left(\frac{\partial P}{\partial X_i}\right)(Z),
+ \qquad
  \mathfrak P_P(h)=\sum_{i\in I}g_i h_i.
 ]
 
-## 2. Riesz representative
+## 2. Unique Gram representative
 
-Because (K) is real symmetric positive definite, it is invertible. Define
+Set
 [
- r=(K^{(M)})^{-1}g.
+ r=(K_I^{(M)})^{-1}g.
 ]
-Then (K^{(M)}r=g). Extend the Gram pairing bilinearly to complex vectors:
+Then (K_I^{(M)}r=g). Extend the real Gram pairing bilinearly to complex
+vectors:
 [
- B_{K^{(M)}}(u,v)=u^T K^{(M)}v.
+ B_M(u,v)=u^T K_I^{(M)}v.
 ]
-For every complex tangent vector (h),
+For every (h\in\mathbb C^I),
 [
- B_{K^{(M)}}(r,h)=r^TK^{(M)}h=(K^{(M)}r)^Th=g^Th
- =\sum_{i\in I}g_i h_i.
+ B_M(r,h)
+ =r^TK_I^{(M)}h
+ =(K_I^{(M)}r)^Th
+ =g^Th
+ =\mathfrak P_P(h).
 ]
 Therefore
 [
- \boxed{\mathfrak P_P(h)=B_K(r,h).}
+ \boxed{\mathfrak P_P(h)=B_M(r,h).}
 ]
+
 This is the exact representation matching the current complex-linear
-PFunctional definition. On real vectors, (B_{K^{(M)}}) is the positive-definite
-inner product associated with (K^{(M)}). On complex vectors it is its
+P-functional definition. On real vectors, (B_M) is the positive-definite
+inner product associated with (K_I^{(M)}). On complex vectors it is its
 nondegenerate bilinear extension, not a Hermitian inner product.
 
-The representative is unique: if (B_K(r_1-r_2,h)=0) for every (h),
-nondegeneracy of (K^{(M)}) gives (r_1=r_2).
+The representative is unique: if (B_M(r_1-r_2,h)=0) for every (h),
+nondegeneracy of (K_I^{(M)}) gives (r_1=r_2).
 
 ## 3. Dual norm identity
 
-On the real coordinate space, the dual norm of the P-functional is
+On the real coordinate space,
 [
  \boxed{
- \|\mathfrak P_P\|_{K,*}^2
- =g^T (K^{(M)})^{-1}g
- =r^T K^{(M)} r
- =\|r\|_K^2.
+ \|\mathfrak P_P\|_{K_M,*}^2
+ =g^T(K_I^{(M)})^{-1}g
+ =r^TK_I^{(M)}r
+ =\|r\|_{K_M}^2.
  }
 ]
 For complex tangent vectors, retain the bilinear representation above.
 If a Hermitian norm is required, define the associated conjugate-linear
 functional convention separately rather than silently identifying it with
-the current (g^T h) convention.
+the current (g^Th) convention.
 
 It follows that
 [
@@ -100,42 +104,43 @@ geometry:
  }
 ]
 
-This supplies a canonical bridge at the level of finite-dimensional
-linear-functional representation. It removes the need to invent an
-independent Gram pairing for the P-functional.
-
-It does **not** yet identify the Riesz vector with an FDSP deformation,
-an AHVRPNT spectral vector, or a QQRH eigenmode. Those require additional
-intertwining theorems.
+This supplies a canonical finite-dimensional linear-functional
+representation. It does not identify the Riesz vector with an FDSP
+deformation, an AHVRPNT spectral vector, or a QQRH eigenmode. Those require
+additional intertwining theorems.
 
 ## 5. Infinite-dimensional compatibility
 
-For an increasing exhaustion (I_1\subset I_2\subset\cdots), the
-finite representatives (r_n=(K_{I_n}^{(M_n)})^{-1}g_n) need not be compatible or
-bounded. An infinite-dimensional Riesz representative exists only if the
-P-functional is continuous in the completed GP norm.
+For an increasing exhaustion (I_1\subset I_2\subset\cdots), choose
+cutoffs (M_n\geq M_0(I_n)) and define
+[
+ r_n=(K_{I_n}^{(M_n)})^{-1}g_n.
+]
+These representatives need not be compatible or bounded. An
+infinite-dimensional Riesz representative exists only if the P-functional
+is continuous in the completed GP norm.
 
 A sufficient condition is
 [
- \sup_n g_n^*K_{I_n}^{-1}g_n<\infty
+ \sup_n g_n^T(K_{I_n}^{(M_n)})^{-1}g_n<\infty
 ]
 together with consistency of the finite restrictions. This is a separate
 uniform-bound obligation; finite strict positivity alone does not provide it.
 
 ## 6. Consequence for the secondgen spine
 
-The finite path becomes:
+The finite path becomes
 [
  \text{polynomial relation}
  \to \nabla P(Z)
  \to \mathfrak P_P
- \to r_P=(K^{(M)})^{-1}\nabla P(Z)
+ \to r_P=(K_I^{(M)})^{-1}\nabla P(Z)
  \to \text{GP Gram observable}.
 ]
 
 The next nontrivial bridge is to identify the FDSP deformation tangent
-(D F(c_0)u) with the GP tangent (h), then show that the same Riesz vector
-is transported by the AHVRPNT spectral map.
+(DF(c_0)u) with the GP tangent (h), then show that the same Riesz vector
+is transported by a separately constructed AHVRPNT test-function map.
 
 No algebraic independence conclusion follows from this finite Riesz
 representation alone.
