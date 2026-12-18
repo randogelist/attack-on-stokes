@@ -1,10 +1,14 @@
 import FDSN_OZDI_EQUIVALENCE_CLOSURE.PreLean.main
 
 /-!
-Native-only admission harness. This checks the conditional contract,
-the exact FDSN slice restriction, and the composed FDSN ↔ PFA ↔ OZDI
-theorems. It does not assert that the CX condition holds.
+Native-only admission harness for the exact FDSN/OZDI slice,
+FDSP2 faithful germ realization, and conditional equivalence.
 -/
+
+#check NumberTheory.FrontdoorSpecialisation2.Hyper.series_zero_iff
+#check NumberTheory.FrontdoorSpecialisation2.Hyper.series_aeval
+#check NumberTheory.FrontdoorSpecialisation2.Hyper.series_polynomial_relation_iff
+#check NumberTheory.FrontdoorSpecialisation2.Hyper.series_injective_on_convergent
 
 #check FDSNOZDIFaithfulSpecialization.FDSNEndpoint
 #check FDSNOZDIFaithfulSpecialization.RationalGermEndpoint
@@ -19,20 +23,19 @@ theorems. It does not assert that the CX condition holds.
 #check FDSNOZDIFaithfulSpecialization.conditionalEquivalence_of_CX
 #check FDSNOZDIFaithfulSpecialization.fdsnEndpoint_iff_OZDI
 
+#check FDSNOZDIFaithfulSpecialization.fdsnOddJetSlice
+#check FDSNOZDIFaithfulSpecialization.fdsnOddJetSlice_injective
+#check FDSNOZDIFaithfulSpecialization.fdsnOddJetFamily
+#check FDSNOZDIFaithfulSpecialization.fdsnOddJetFamily_independent
+#check FDSNOZDIFaithfulSpecialization.actualFDSN_OZDI_FAITHFUL_SPECIALIZATION
+#check FDSNOZDIFaithfulSpecialization.actualFDSN_iff_OZDI
+
 #check FDSNOZDIFaithfulSpecialization.numericalOZDI_iff_PFA
 #check FDSNOZDIFaithfulSpecialization.fdsnEndpoint_iff_OZDI_under_CX
 #check FDSNOZDIFaithfulSpecialization.conditional_FDSN_PFA_OZDI_equivalence
 #check FDSNOZDIFaithfulSpecialization.conditional_FDSN_iff_PFA_iff_OZDI
 
-#check FDSNOZDIFaithfulSpecialization.ozdiJetSlice
-#check FDSNOZDIFaithfulSpecialization.ozdiJetSlice_injective
-#check FDSNOZDIFaithfulSpecialization.fdsnOZDIJetSlice
-#check FDSNOZDIFaithfulSpecialization.fdsnOZDIJetSlice_independent
-#check FDSNOZDIFaithfulSpecialization.actualFDSN_OZDI_FAITHFUL_SPECIALIZATION
-#check FDSNOZDIFaithfulSpecialization.actualFDSN_iff_OZDI
-
-#print axioms FDSNOZDIFaithfulSpecialization.rationalGerm_iff_numerical
-#print axioms FDSNOZDIFaithfulSpecialization.fdsnEndpoint_iff_numerical
-#print axioms FDSNOZDIFaithfulSpecialization.fdsnEndpoint_iff_OZDI
+#print axioms NumberTheory.FrontdoorSpecialisation2.Hyper.series_polynomial_relation_iff
+#print axioms FDSNOZDIFaithfulSpecialization.fdsnOddJetFamily_independent
 #print axioms FDSNOZDIFaithfulSpecialization.actualFDSN_iff_OZDI
 #print axioms FDSNOZDIFaithfulSpecialization.conditional_FDSN_PFA_OZDI_equivalence
