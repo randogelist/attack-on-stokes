@@ -244,3 +244,19 @@ but not a recurrence. See Spine/EVALUATED_ORBIT_MOMENTS.md.
 The sole WX is now explicitly a special arithmetic logarithmic
 moment-rigidity statement for coefficient sequences b_P arising from
 the odd-zeta derivative generators.
+
+DEDEKIND RH BRIDGE AUDIT
+Dedekind ζ_K has an Euler product and nonnegative ideal-counting
+coefficients; -ζ'_K/ζ_K has generalized von Mangoldt coefficients.
+The FDSN polynomial Dirichlet coefficients b_P are generally signed
+finite convolution combinations and have no established Euler product.
+All target values ζ^(m)(2k+3) are already in the absolute-convergence
+region. Dedekind RH therefore does not directly imply their polynomial
+nonvanishing.
+
+A genuine indirect route would require an explicit adapter expressing
+F_P or its summatory coefficients through Dedekind zeta functions or
+their explicit formulas, plus a lower-bound/sign argument at s=0.
+No such adapter or lower bound is currently available. Keep Dedekind RH
+as an optional analytic provider, not a premise. See
+Spine/DEDEKIND_RH_BRIDGE_AUDIT.md.
