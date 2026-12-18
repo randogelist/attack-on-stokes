@@ -36,7 +36,7 @@ theorem strongKGRH_implies_weakKings
   let Dext : ℝ → ℂ := fun σ =>
     hcert.continuedLogDerivative (σ : ℂ)
   have hDext : ContinuousAt Dext 1 := by
-    exact hcert.continuedLogDerivativeContinuousAtOne.comp
+    exact hcert.continuedLogDerivativeAnalyticAtOne.continuousAt.comp
       Complex.continuous_ofReal.continuousAt
   have hlim : WeakAbelianLimit Dext :=
     weakAbelianLimit_of_continuousAt hDext
