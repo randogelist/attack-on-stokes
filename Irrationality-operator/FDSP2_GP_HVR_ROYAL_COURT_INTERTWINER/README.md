@@ -42,6 +42,10 @@ P_ADMISSION is frozen as a strategic identity outside S01–S08. Its compatibili
 
 This is an external attachment only: no S01–S08 endpoint, module interface, or dependency order is changed. The bridge does not prove relation persistence, global P-closure, or OZDI.
 
+## External PNT-DAI attachment
+
+The P_ADMISSION anchor also attaches to the relation-sensitive PNT-DAI receiver through [DAI/PNT_DAI_P_ADMISSION_GP_HVR_MERGED_SPINE.md](../../../DAI/PNT_DAI_P_ADMISSION_GP_HVR_MERGED_SPINE.md). The exact common object is the evaluated gradient g_(k,m) of P at Z_(k,m)=ζ^(m)(2k+3): PNT-DAI's moment combination is the P-functional evaluated on the Mangoldt moment tangent h_s(k,m)=(-1)^m D.moment(m,s+2k+3). The corresponding arithmetic measure μ_Λ=ΣΛ(n)n^(-3)δ_(n^(-2),log n) is distinct from both the canonical GP measure and S02's code-dependent measures. Its Mellin/HVR response and the DAI PFA square-pole resolvent use the same coefficient sequence b_P. This is an external bridge; it does not change S01–S08 or make S08 a prerequisite for the conditional OZDI receiver.
+
 ## Mathematical conventions
 
 Let c be an admissible FRONTDOOR code and
