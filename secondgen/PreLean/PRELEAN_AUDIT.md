@@ -219,3 +219,15 @@ series to the target coordinates.
 P-functional with the derivative of polynomial evaluation along
 (Z+\varepsilon h). The source interface now constrains the polynomial to
 its finite coordinate set through `SupportedOn I`.
+
+## CI packaging correction
+
+The Lake package now isolates three build layers:
+- `SecondgenPreLean`: GPFiniteGram, AperyAnchor and PFunctional; default.
+- `SecondgenAdmissionNode`: PAdmissionNode; opt-in after C1/C3.
+- `SecondgenFDSP`: boundary and source adapters; opt-in after parent source
+  reconciliation.
+
+The `gramPairing` definition required by PAdmissionNode has been restored
+to GPFiniteGram. This corrects the missing declaration without reintroducing
+the deferred symmetry proof.
