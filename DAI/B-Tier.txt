@@ -17883,3 +17883,214 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+139. PRINCIPAL AHVR TWIN-CHANNEL FORMULAS — ALL-NATURAL PFA GENERATING SERIES AND MANGOLDT EULER-GERM SERIES
+================================================================================
+
+This section makes the AHVR attachment more concrete. The same
+principal xi completion supplies two distinct exact formulas:
+  (A) an all-natural generating series for the PFA resolvent;
+  (B) a shifted prime-power Euler-germ formula for PNT-DAI.
+
+The two channels share the principal completion and zero-ordinate
+jets, but retain different arithmetic supports.
+
+139.1 ALL-NATURAL PFA COEFFICIENTS
+
+For finite I define:
+  F_P(2j)
+    =sum_(k,m in I)a_(k,m)(P)ζ^(m)(2j+2k+3).
+
+For |z|<1:
+  H_P(z)=sum_(j>=0)z^j F_P(2j).
+
+Proof:
+  H_P(z)=sum_(n>=1)b_P(n-1)/(1-z/n²).
+  Expand the denominator as sum_(j>=0)z^j n^(-2j).
+  Since I is finite and:
+    sum_n |b_P(n-1)|/(1-|z|/n²)<infinity,
+  interchange the sums.
+  The coefficient of z^j is:
+    sum_(n>=1)b_P(n-1)n^(-2j)
+      =sum_(k,m)a_(k,m)ζ^(m)(2j+2k+3).
+
+This proves local normal convergence on |z|<1 directly from
+the GP coefficient majorant. It does not require separate
+termwise bounds on the individual AHVR zero sums.
+
+139.2 INSERT THE PRINCIPAL AHVR ZERO-ORDINATE JETS
+
+Let:
+  Xi(s)=1/2*s*(s-1)*pi^(-s/2)*Gamma(s/2)*ζ(s),
+  g(s)=2*pi^(s/2)/(s(s-1)Gamma(s/2)),
+so:
+  ζ(s)=g(s)Xi(s).
+
+For s>1 put:
+  a_s=s-1/2,
+  q_r(a)=d^(r-1)/da^(r-1)
+         [a sum_i 1/(a²+γ_i²)].
+
+The principal CharacterWitness ODE and reference summability
+give:
+  Xi^(r)(s)/Xi(s)=B_r(q_1(a_s),...,q_r(a_s)),
+where B_r is the complete exponential Bell polynomial and B_0=1.
+
+Therefore:
+  ζ^(m)(s)
+    =Xi(s) sum_(r=0)^m binom(m,r)
+       g^(m-r)(s) B_r(q_1(a_s),...,q_r(a_s)).
+
+Define the explicit zero-ordinate jet expression:
+  ZAHVR_m(s)
+    :=Xi(s) sum_(r=0)^m binom(m,r)
+       g^(m-r)(s) B_r(q_1(a_s),...,q_r(a_s)).
+
+Then:
+  ZAHVR_m(s)=ζ^(m)(s), s>1.
+
+Consequently:
+  F_P(2j)
+    =sum_(k,m)a_(k,m)(P)
+       ZAHVR_m(2j+2k+3).
+
+And the PFA generating series is:
+  H_P(z)
+    =sum_(j>=0)z^j
+       sum_(k,m)a_(k,m)(P)
+          ZAHVR_m(2j+2k+3),
+for |z|<1.
+
+This is an exact AHVR zero-ordinate representation of the
+all-natural PFA resolvent coefficients. The convergence of the
+outer j-series is inherited from the original GP representation.
+One must not split Xi and g into separately estimated large
+factors and discard their cancellation.
+
+139.3 PRIME-POWER PNT-DAI CHANNEL
+
+For the principal character modulo 1, the pinned AHVRPrimeMoments
+source defines:
+  primePowerMoment(χ0,m,w)
+    =sum_(n>=2)Lambda(n)(log n)^m n^(-w).
+
+Since:
+  (-log n)^m=(-1)^m(log n)^m,
+the PNT-DAI transform is exactly:
+  M_P(s)
+    =sum_(k,m)a_(k,m)(P)(-1)^m
+       primePowerMoment(χ0,m,s+2k+3).
+
+The source theorem:
+  eulerGerm_iteratedDeriv_eq_primePowerMoment
+gives:
+  eulerGerm^(m)(χ0,w)
+    =eulerCorrection^(m)(χ0,w)
+       -(-1)^m primePowerMoment(χ0,m,w).
+
+Hence:
+  (-1)^m primePowerMoment(χ0,m,w)
+    =eulerCorrection^(m)(χ0,w)
+       -eulerGerm^(m)(χ0,w).
+
+Substituting:
+  M_P(s)
+    =sum_(k,m)a_(k,m)(P) [
+       eulerCorrection^(m)(χ0,s+2k+3)
+       -eulerGerm^(m)(χ0,s+2k+3)
+      ].
+
+This is an exact finite shifted principal AHVR Euler-germ formula
+on Re(s)>1, with the source's principal pole compensator retained.
+
+139.4 TWO CHANNELS, SHARED PRINCIPAL COMPLETION
+
+The PFA channel:
+  H_P(z)=sum_j z^j F_P(2j)
+uses all natural indices and the shifted ordinary zeta derivatives.
+
+The PNT-DAI channel:
+  M_P(s)=sum_(k,m)a_(k,m)(P)(-1)^m
+              primePowerMoment(χ0,m,s+2k+3)
+uses the von-Mangoldt prime-power support.
+
+Both are represented through the principal xi completion:
+  - PFA uses the zero-ordinate derivative jets q_r(a);
+  - PNT-DAI uses derivatives of the corrected Euler germ, whose
+    prime-power expansion is supplied by AHVRPrimeMoments.
+
+The same finite P-gradient coefficients a_(k,m)(P) contract
+against both channels.
+
+This is the exact common P-admission pairing architecture:
+  fixed gradient coefficients
+    -> all-natural zero-side PFA readout;
+    -> prime-power Euler-germ PNT readout.
+
+139.5 WHAT THIS DOES NOT IDENTIFY
+
+The formulas do not identify:
+  - the GP multiplication operator X with the AHVR zero-ordinate operator;
+  - the all-natural PFA kernel with the prime-power Mangoldt kernel;
+  - fixed-test weak convergence with P-dependent relation annihilation;
+  - P(Z)=0 with vanishing of either channel.
+
+The zero-ordinate jet formula is a representation of each shifted
+zeta derivative. It does not create the translated relation
+P(Z_shift)=0. The Euler-germ identity reconstructs prime-power
+moments but does not show their P-gradient combination vanishes.
+
+139.6 SHARP RELATION-SENSITIVE ADMISSION OPTIONS
+
+Either of the following independent analytical inputs is sufficient:
+
+PFA route:
+  Relation(P) -> H_P is locally bounded at every positive square,
+or equivalently the selected square residues vanish.
+
+PNT-DAI route:
+  Relation(P) -> M_P(s)=0 for all Re(s)>1.
+
+The PFA route uses the full natural-index residue matrix.
+The PNT-DAI route uses Dirichlet uniqueness followed by the
+prime-row separation theorem. The two receivers share the same
+P-gradient but their analytic admission hypotheses remain distinct.
+
+139.7 TEN-OBLIGATION SUBSPINE — PRINCIPAL AHVR TWIN CHANNEL
+
+139.7.01 Define F_P(2j) from the all-natural GP/PFA coefficients.
+139.7.02 Prove H_P(z)=sum_j z^jF_P(2j) for |z|<1.
+139.7.03 Import the principal CharacterWitness zero-ordinate ODE.
+139.7.04 Define q_r and the Bell-polynomial derivative jets.
+139.7.05 Define ZAHVR_m(s) and prove ZAHVR_m(s)=ζ^(m)(s).
+139.7.06 Substitute into every shifted PFA coefficient F_P(2j).
+139.7.07 Prove convergence of the outer generating series from the GP majorant.
+139.7.08 Express M_P through principal primePowerMoment with exact signs.
+139.7.09 Substitute the eulerCorrection/eulerGerm identity, retaining
+         the principal pole compensator.
+139.7.10 Keep relation-sensitive PFA/PNT admission as the open provider.
+
+139.8 STATUS
+
+Derived / source-audited:
+  - all-natural PFA generating series and its |z|<1 convergence;
+  - exact AHVR zero-ordinate jet representation of every PFA coefficient;
+  - exact shifted principal primePowerMoment expression for M_P;
+  - exact eulerCorrection minus eulerGerm formula with sign convention;
+  - common finite P-gradient contraction across both channels;
+  - explicit distinction between natural and prime-power supports.
+
+Open:
+  - package the zero-ordinate generating series as a single useful
+    cross-resolvent with quantitative bounds;
+  - derive relation-sensitive local square-boundary admission;
+  - derive Relation(P)->M_P(s)=0 from an independent CX/provider;
+  - formalize the finite shifted AHVR adapter in Lean.
+
+No relation-sensitive admission or OZDI conclusion is claimed.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
