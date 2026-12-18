@@ -63,3 +63,28 @@ The right equivalence OZDI ↔ FunctionalAnnihilation is imported
 from the previously checked target. The left equivalence
 FDSNEndpoint ↔ FunctionalAnnihilation remains an explicit
 SpecializationEquivalenceObligation; it is not claimed proved.
+
+
+## Exact FDSN source instantiation
+
+PreLean/FDSNInstance.lean now imports the actual FDSN relative
+endpoint and constructs a countable slice of the full FDSP2 Jet
+family by fixing h and t and varying the two natural derivative
+labels. The full Jet type itself is uncountable and is not
+incorrectly identified with the countable OZDI index.
+
+The existing FDSN theorem restricts to this slice using
+AlgebraicIndependent.comp and the proved injectivity of the slice.
+
+The remaining condition compares the selected germ slice with the
+canonical OZDI numerical jet through polynomial-relation reflection
+and exact relative base-change.
+
+Important correction: the full FDSN coefficientField contains the
+argument germ, which is transcendental. Therefore "coefficientField
+is algebraic over ℚ" is not a viable assumption for the actual full
+endpoint. The package uses the explicit RelativeBaseChange property
+instead.
+
+Current mathematical WX: relative base-change and polynomial
+relation reflection. The countable slice/index map is constructed.
