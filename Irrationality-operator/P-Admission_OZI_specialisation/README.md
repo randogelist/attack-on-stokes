@@ -65,6 +65,10 @@ The step B → A₀ uses rational phase collapse and fixed-modulus PNT-AP.
 The step A₀ → A₁ uses composition with the minimal polynomial of an
 algebraic observable. A₁ is equivalent to OZI.
 
+## C₀-to-C₁ analytic upgrade
+
+[C0_C1_ANALYTIC_UPGRADE.md](C0_C1_ANALYTIC_UPGRADE.md) derives the continued logarithmic derivative as \(-H'/H\), using the initial product identity and zero-free continuation. This closes the analytic bridge on paper; its Lean quotient/derivative proof remains pending.
+
 ## Initial KINGS analytic foundation
 
 [INITIAL_KINGS_ANALYTIC_DERIVATION.md](INITIAL_KINGS_ANALYTIC_DERIVATION.md) derives local uniform convergence, holomorphy, termwise differentiation, and the initial product/logarithmic-derivative identity unconditionally on Re(s)>1. Its Lean implementation remains pending.
