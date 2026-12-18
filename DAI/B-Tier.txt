@@ -1923,3 +1923,343 @@ Active WX endpoints remain the eight entries in Section 14:
   8.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+23. FOURTH-PASS PREINDEX — GP-STOKES, FULL OZDI KERNEL, MOMENT ADAPTER, RH SOURCE
+================================================================================
+
+This pass deepens the index at the actual remaining interfaces. It records
+the GP-Stokes paper endpoints separately from Lean declarations, indexes
+the complete square-boundary kernel implementation, and records the
+exact abstract-moment adapter and pinned RH/cofinal-QQRH equivalence.
+
+23.1 GP-STOKES AX21 — IMPORTANT SOURCE-TYPE CORRECTION
+
+Research source:
+  attack-on-zeta-odd/FOURIER_GP_STOKES/B-Tier.txt
+  current inspected blob:
+    266882e72e7d00a8645050ef5d2f22c2f3f6cf3e
+
+Related GAB dossiers:
+  attack-on-zeta/GROSS_ARITHMETIC_BREAKTHROUGH/
+    GROSS_ARITHMETIC_BREAKTHROUGH_B_TIER_v37_GP_FUNCTIONAL_WRONSKIAN_20261211.txt
+  current inspected blob:
+    d503bab513d085065dcafc4ec91bcd55a820dd5f
+  attack-on-zeta/GROSS_ARITHMETIC_BREAKTHROUGH/
+    GROSS_ARITHMETIC_BREAKTHROUGH_B_TIER_v38_GP_PLUCKER_STATE_WRONSKIAN_20261211.txt
+  current inspected blob:
+    697b18b24c8276b4fa884508afcc481b8c54af7c
+
+Paper endpoint:
+  AX21 := INFINITE_POLYNOMIAL_COEFFICIENT_INDEPENDENCE.
+
+The GP-Stokes B-Tier dossier records the coefficient functionals
+Lambda_i and finite rank certificates. GAB v37 cross-infers their
+linear independence on Q[X], with the common operator variable
+  X = (D + 76 I)^2.
+
+GAB v38 records a rational 2x3 GP coefficient-functional row system,
+a selector-independent Plucker state, constant nonzero Delta, and an
+eventually nonzero GAB-form reduced Wronskian for its monomial row family.
+
+Critical exact scope:
+  - AX21 is recorded in the GP-Stokes B-Tier dossier as a paper result.
+  - The GAB v37/v38 files are B-Tier research dossiers.
+  - The v37 dossier's historical native Windows Lean 4.33 statement
+    applies only to its finite GP/BKQR package at its own pinned
+    revision, not to the full v37/v38 GP/SOLOBOLO/Wronskian construction.
+  - No exact Lean source declaration for AX21 or the full Lambda_i
+    independence theorem was located in the GP-Stokes folder. Its
+    inspected directory contains B-Tier.txt and Python certificate
+    scripts, not an AX21 Lean module.
+  - The GAB v37 text explicitly says no Lean verification for the
+    new Wronskian cross-inference; v38 explicitly says no Lean pass.
+
+Therefore:
+  GP AX21 = B-Tier paper endpoint / finite computational certificate
+  where stated; NOT an indexed Lean theorem.
+  GP v37/v38 full Wronskian chain = B-Tier only.
+  GP-to-SOLOBOLO dual-row and arithmetic-Wronskian transport remain
+  open.
+
+Relevant GAB open interfaces:
+  WX-36 GP-COEFFICIENT-TO-SOLOBOLO-DUAL-ROW-ADAPTER
+  WX-37 TARGET-ISOLATING-POLYNOMIAL-SEQUENCE-WITH-CONTRACTION
+  WX-38 GP-TO-GAB-ARITHMETIC-WRONSKIAN-IDENTIFICATION
+
+23.2 FOURIER GP-STOKES NAMED PAPER ENDPOINTS
+
+The closing source index in
+  attack-on-zeta-odd/FOURIER_GP_STOKES/B-Tier.txt
+lists the following named theorem targets in namespace ZetaFourierStokes:
+
+  zeta_stokes_spectral_trace
+  cyclic_odd_zeta_moment
+  prime_fibre_decomposition
+  gcd_power_jordan_factorisation
+  higher_order_filter_coefficients
+  higher_order_filter_zero_multiplicity
+  higher_order_filter_rodrigues
+  gp_beta_derivative_sum
+  prime_local_nonvanishing
+  irrational_of_higher_order_tail
+
+These are names in the dossier's proposed/formalization endpoint list;
+the folder inspection did not locate a corresponding Lean source file
+for these declarations. Do not cite them as existing Lean declarations.
+
+23.3 CANONICAL OZDI — COMPLETE SQUARE-KERNEL MODULE INDEX
+
+S04a_GenericEstimate.lean
+  blob: 10eeb3ea5df9dfbccab3befe932792926d0d0892
+  declaration:
+    isolated_tsum_estimate                    line 7
+  Role:
+    generic distinguished-term isolation in a summable series.
+
+S04b_PointwiseKernel.lean
+  blob: 126ce316876be3b1215e682127274110b83f78ae
+  declaration:
+    square_gap                                line 6
+  Role:
+    natural square separation for distinct indices.
+
+S04c_KernelAssembly.lean
+  blob: 97d3b555bf475f14e4a05810bdf3cf2556e23f41
+  declarations:
+    norm_real_sub_imag_ge                     line 7
+    kernel_offdiag                            line 13
+    square_gap_real                           line 39
+    indexed_kernel_offdiag                    line 54
+    kernel_diagonal                           line 67
+    boundaryKernel                            line 81
+    boundaryKernel_diag                       line 86
+    boundaryKernel_offdiag                    line 92
+    boundaryKernel_tsum_estimate               line 99
+    boundaryKernel_summable                    line 122
+    boundaryKernel_tsum_estimate_of_summable   line 148
+  Role:
+    exact complex kernel, diagonal/off-diagonal decomposition and
+    summable tail estimate.
+
+S04d_BoundaryBridge.lean
+  blob: 172dc248d53fcbd08e88729fc7644d25c01a185f
+  declarations:
+    scaled_functional_term                   line 8
+    scaled_functional_tsum                   line 39
+    boundary_estimate_derived                line 48
+  Role:
+    identifies the scaled PFunctional series with the boundaryKernel
+    series and derives the quantitative BoundaryEstimateBridge from
+    the existing summability input.
+
+Evidence caveat:
+  These are source declarations from the current main branch. The
+  R-series/kernel argument is a candidate source proof chain, but this
+  preindex does not assert that the full CX_01_OZDI package has a
+  matching current native worker result. The R11/R12 B-Tier audit
+  explicitly lists kernel summability, minimal relation, coefficient
+  summability and frozen admission/provider integration as remaining
+  concerns at its historical snapshot.
+
+23.4 CANONICAL OZDI — SUMMABILITY AND NATURAL-INDEX SEPARATION
+
+S02a_Summability.lean
+  blob: fae8dd4fdee87020759c4373c241ec5b89818c0f
+  declarations:
+    log_power_le_factorial_mul                line 8
+    coefficientMass                           line 17
+    QuadraticMajorantBridge                   line 21
+    summability_of_quadratic_majorant         line 25
+    gradient_term_majorant                    line 41
+    quadratic_majorant_derived                line 59
+    shifted_quadratic_summable                line 81
+    summability_derived                       line 88
+
+S02b_Separation.lean
+  blob: 8a4c8c1413875322ce75902d0fa1d2c6a7a1767f
+  declarations:
+    separation_higher_index_bound             line 8
+    separation_lower_degree_bound             line 38
+    finite_tail_bound                         line 57
+    leading_index_exists                      line 74
+    gradient_mem_vars                         line 111
+    normalized_term_norm                      line 125
+    normalized_leading_term                   line 140
+    separation_small_tail                     line 157
+    normalized_witness                        line 191
+    separation_derived                        line 202
+
+Important correction:
+  The canonical separation witness is a natural index n : Nat, not a
+  prime. This is the all-natural-index P-functional route. Do not
+  replace it with FDSN PrimeRowsIndependent unless explicitly using
+  the separate prime-lift branch.
+
+23.5 AHVR MOMENT ADAPTER — EXACT ABSTRACT CONTRACT AND DERIVED RECONSTRUCTION
+
+Lean source:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/Framework/
+  AHVRMomentAdapter.lean
+
+Inspected blob:
+  8a2dae7013db3d2b5aa48259cd7d1b3d7d9ad893
+
+Declarations:
+  PrincipalAHVRMomentData                    line 29
+  canonicalPrincipalMomentData               line 43
+  pGradientDirichletCoeff                    line 56
+  pGradientVonMangoldtTransform              line 62
+  pGradientMomentCombination                 line 68
+  PGradientMomentReconstruction              line 77
+  RelationImpliesMomentAnnihilation           line 87
+  transform_zero_of_relation_moment_admission line 95
+
+Critical source note:
+  PrincipalAHVRMomentData is an abstract structure with the exact
+  Dirichlet-series law needed by the adapter. Its source comment says
+  the intended instance is
+    AHVR.PrimeReconstruction.primePowerMoment
+      (1 : DirichletCharacter ℂ 1),
+  but the external AHVR package has not been imported into this module.
+  This structure does not certify that source identification.
+
+Lean source:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/Framework/
+  AHVRMomentInterchange.lean
+
+Inspected blob:
+  b099af32dabffaf59d55f63f1e9a4158d6d1a691
+
+Declarations:
+  principalMomentTerm                       line 25
+  pGradientRowFunction                      line 32
+  PGradientSingleRowTermIdentity            line 42
+  singleRowTermIdentity_derived             line 60
+  PGradientPredecessorCoefficientIdentity   line 77
+  predecessorCoefficientIdentity_derived   line 85
+  PGradientPointwiseTermIdentity            line 134
+  pointwiseIdentity_of_rowIdentities        line 144
+  PrincipalMomentSummability                line 170
+  vonMangoldt_abscissa_le_one               line 176
+  principalMomentSummability_derived        line 186
+  PGradientFiniteMomentFubini               line 202
+  finiteMomentFubini_of_summability         line 215
+  pGradientDirichletCoeff_summable          line 233
+  finiteMomentInterchange_of_fubini         line 270
+  PGradientFiniteMomentInterchange          line 298
+  pGradientMomentReconstruction_of_finite_interchange line 312
+
+The reconstruction module derives the finite interchange from:
+  - the single-row term identity;
+  - the predecessor-index coefficient identity;
+  - finite linearity;
+  - summability/Fubini.
+
+This is an exact algebraic/Dirichlet-series adapter at the abstract
+moment-data level. The missing integration remains identification of
+the abstract data with the actual external AHVRPrimeMoments source
+instance. It still does not prove Relation(P) -> moment annihilation.
+
+23.6 MOMENT-ANNIHILATION RECEIVER AND EXPLICIT CX REMAINDERS
+
+Lean source:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/Framework/
+  MomentPrimeRecovery.lean
+
+Inspected blob:
+  d7153902c7d016f7a743b87c23c1e973b1c770bc
+
+Declarations:
+  dirichletCoeff_zero_of_single_relation_moment_admission line 23
+  coefficient_zero_at_prime_of_relation_moment_admission line 58
+  ozdi_of_relation_moment_admission line 82
+
+Theorem roles:
+  moment transform zero on Re(s)>1
+    -> Dirichlet-series coefficient uniqueness
+    -> all positive von-Mangoldt Dirichlet coefficients vanish
+    -> prime predecessor coefficients vanish
+    -> prime-row independence receiver
+    -> OZDI.
+
+This is the separate prime-row subroute. It does not replace the
+canonical natural-index P-functional proof unless the prime-row
+independence and all adapters are supplied.
+
+Lean source:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/Framework/
+  CXArithmeticRemainders.lean
+
+Inspected blob:
+  712c0b6b77254ce941e99cbadb6d0dc5355aa4e4
+
+Declarations:
+  canonicalMomentData                         line 25
+  canonicalMomentReconstruction               line 30
+  cx_classicalRH                              line 41
+  cx_rh_to_canonical_moment_annihilation      line 46
+  cx_ozdi_prime_rows_independent              line 50
+
+The two nontrivial bridge assumptions are explicit CX fields:
+  CX-PFA-01 RH -> relation-sensitive moment annihilation;
+  CX-PFA-02 prime-row independence.
+The reconstruction theorem is derived in the module; the two CX
+assumptions are not proofs and are not promoted.
+
+23.7 MINIMAL RH / COFINAL QQRH SOURCE PIN
+
+Source:
+  LeanCutout/CompilePackets/RemoteQQRH/sources/RHMaster/QQRHClosure.lean
+
+Inspected blob:
+  2e0a38c28eeb4e80a9e1a99762539db5e7b8dcf8
+
+Declarations:
+  AllSlopeQQRH                               line 14
+  CofinalSlopeQQRH                           line 17
+  AllSlopePositivity                         line 20
+  qqrh_mono                                  line 24
+  allSlopeQQRH_of_cofinal                    line 30
+  cofinalSlopeQQRH_of_all                    line 35
+  rh_of_allSlopeQQRH                         line 39
+  allSlopeQQRH_of_rh                         line 54
+  rh_iff_allSlopeQQRH                        line 71
+  rh_iff_cofinalSlopeQQRH                    line 74
+  allSlopeQQRH_of_allSlopePositivity         line 78
+  rh_of_allSlopePositivity                   line 82
+  allSlopePositivity_of_rh                   line 85
+  rh_iff_allSlopePositivity                  line 93
+
+Pinned upstream packet:
+  randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS
+  revision:
+    ae2d1401c94fa8d4c3c2d178d8a2965df0010718
+  Lean 4.33.0 source packet as recorded by the DAI PreLean input
+  selection. The equivalence makes cofinal QQRH a derived
+  representation of RH, not an independent conjectural input.
+
+The theorem RH <-> cofinal QQRH is an upstream source theorem.
+It does not prove RH itself or RH -> PFA.
+
+================================================================================
+24. FOURTH-PASS PREINDEX STATUS
+================================================================================
+
+This pass adds:
+  - GP-Stokes AX21 source-type correction (paper/B-Tier, not Lean);
+  - GP v37/v38 Wronskian and exact open-adapter index;
+  - full canonical OZDI kernel/summability/separation source modules;
+  - exact abstract AHVR moment adapter and finite interchange declarations;
+  - moment-prime recovery and explicit CX remainder declarations;
+  - exact pinned RH/cofinal-QQRH source theorem and source revision.
+
+It adds no proof, no AX/CX promotion, no Lean execution, and no
+worker evidence. The active parent target remains
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints remain the eight entries in Section 14:
+  8.
+
+Remaining WX endpoints: 8
