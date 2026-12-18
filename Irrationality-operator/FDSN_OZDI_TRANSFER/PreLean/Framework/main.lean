@@ -4,3 +4,4 @@ import FDSN_OZDI_TRANSFER.PreLean.Framework.AnalyticalArithmeticClosure
 Public root for the OZDI analytical-arithmetic parent checkpoint.
 The checkpoint is opt-in and does not change defaultTargets.
 -/ 
+import FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentAdapter
