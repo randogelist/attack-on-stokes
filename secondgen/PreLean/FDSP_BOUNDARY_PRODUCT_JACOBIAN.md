@@ -195,3 +195,26 @@ detected by an explicit analytic tangent. It does not assert that the public
 positive-(t) Jet-indexed hypertranscendence theorem itself includes the
 boundary. Nor does it assert persistence of a numerical polynomial relation
 along the deformation.
+
+
+## 9. Explicit separating tangent
+
+Let (g=\nabla P(Z_I)\ne0), and choose (i_0=(k_0,m_0)\in I)
+with (g_{i_0}\ne0). Put
+[
+ d_{i_0}=G'_{k_0,m_0}(0)\ne0,
+ \qquad
+ u_{i_0}=d_{i_0}^{-1},\quad u_i=0\ (i\ne i_0).
+]
+Since the Jacobian is diagonal,
+[
+ D\Phi_I(0)u=e_{i_0}.
+]
+Therefore the P-functional response is exactly
+[
+ \boxed{
+ \mathfrak P_P(D\Phi_I(0)u)=g_{i_0}\ne0.
+ }
+]
+This gives a concrete separating tangent, not merely an abstract rank
+statement.
