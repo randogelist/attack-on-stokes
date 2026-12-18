@@ -146,3 +146,14 @@ close numerical independence or positive-t hypertranscendence transfer.
   develops the higher-order shared-parameter P-functional, its analytic
   finite-contact/persistent-relation dichotomy, and the all-order boundary
   jet formula.
+
+## Isolated FDSP osculating package
+
+The parent-dependent FDSP work is separated into [secondgen-fdsp](../../secondgen-fdsp/README.md).
+Its `SecondgenFdspBoundary` library compiles the existing parent boundary
+coefficient adapter; `SecondgenFdspOsculating` adds the shared-parameter
+composition and iterated-derivative response definitions. This avoids
+reintroducing the parent FDSP dependency into the arithmetic P-ADMISSION
+core. The osculating interface is definitions-only at this stage; the
+all-order jet theorem and analytic finite-contact/persistence dichotomy
+remain to be formalized.
