@@ -1,13 +1,24 @@
 import PAdmissionOZIConditional.main
 
+#check PAdmissionOZIConditional.conditional_formal_closure
 #check PAdmissionOZIConditional.DUMMY_oddZetaAlgebraicIndependence
-#check PAdmissionOZIConditional.StrongPolynomialKGRHZeroFreeCofinal
-#check PAdmissionOZIConditional.WeakPolynomialKingsAdmission
-#check PAdmissionOZIConditional.ZeroFreeKINGSContinuationWitness
-#check PAdmissionOZIConditional.HasZeroWeakKINGSResidue
-#check PAdmissionOZIConditional.CX_STRONG_POLYNOMIAL_KGRH_ZERO_FREE_COFINAL
+
+#check PAdmissionOZIConditional.kingsPhase_eq_one_of_rational_on_progression
+#check PAdmissionOZIConditional.kingsLogDerivativeSeries_eq_untwisted_of_rational
 #check PAdmissionOZIConditional.weakKINGSResidue_of_zeroFreeContinuation
 #check PAdmissionOZIConditional.weakPolynomialKingsAdmission_of_C0
+#check PAdmissionOZIConditional.polynomialObservableIrrationality_of_weakAdmission
+#check PAdmissionOZIConditional.irrationality_implies_transcendence
+#check PAdmissionOZIConditional.transcendence_implies_OZI
+#check PAdmissionOZIConditional.oddZetaValueOZI_iff_algebraicIndependence
+
+#check PAdmissionOZIConditional.CX_STRONG_POLYNOMIAL_KGRH_ZERO_FREE_COFINAL
 #check PAdmissionOZIConditional.CX_UNTWISTED_KINGS_PNT_AP
 #check PAdmissionOZIConditional.AX_MINIMAL_POLYNOMIAL_COMPOSITION
+
+/-- This report should contain no project mathematical assumptions. -/
+#print axioms PAdmissionOZIConditional.conditional_formal_closure
+
+/-- This report should expose exactly the three named DUMMY inputs,
+plus Lean's foundational axioms. -/
 #print axioms PAdmissionOZIConditional.DUMMY_oddZetaAlgebraicIndependence
