@@ -14651,3 +14651,233 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+125. MULTIPARAMETER EULER CHART — LOCAL BIHOLOMORPHISM OF THE FINITE P-NATIVE JET SPACE
+================================================================================
+
+This section combines the finite Euler-factor controllability of
+Section 118 with the gauge-transport hierarchy of Section 124.
+It gives a local coordinate chart on the entire finite P-native
+zeta-jet space and identifies the exact deformation contact order
+of a hypothetical polynomial relation.
+
+125.1 FINITE LOCAL EULER FAMILY
+
+Fix finite I subset N x N, d=|I|, and s_k=2k+3.
+By Section 118 choose distinct primes p_1,...,p_d such that the
+matrix:
+  V_I[j,(k,m)]=g_(p_j)^(m)(s_k),
+  g_p(s)=log(1-p^(-s)),
+is invertible.
+
+For t=(t_1,...,t_d) in a sufficiently small complex polydisc
+around zero define:
+  zeta_t(s)=zeta(s) exp(sum_(j=1)^d t_j g_(p_j)(s))
+          =zeta(s) product_(j=1)^d (1-p_j^(-s))^(t_j).
+
+Each g_p is holomorphic on Re(s)>0, so zeta_t is holomorphic
+near every s_k.
+
+Define the finite jet map:
+  Phi_I(t)
+    =(zeta_t^(m)(s_k))_(k,m in I) in C^I.
+
+Then:
+  Phi_I(0)=Z_I.
+
+125.2 JACOBIAN IS INVERTIBLE
+
+For coordinate i=(k,m):
+  partial_(t_j)Phi_I(t)_i at t=0
+    =d^m/ds^m[zeta(s)g_(p_j)(s)]_(s=s_k).
+
+This is obtained from the local Euler jet row:
+  (g_(p_j)^(r)(s_k))_(k,r in I)
+by the blockwise lower-triangular Leibniz transform:
+  J_(k,m),j
+    =sum_(r=0)^m binom(m,r)
+       zeta^(m-r)(s_k)g_(p_j)^(r)(s_k).
+
+For each k-block, the diagonal of this transform is zeta(s_k)>0.
+Therefore the transform is invertible. Since V_I is invertible,
+the full Jacobian:
+  J=D Phi_I(0)
+is invertible.
+
+By the complex inverse function theorem, there are neighborhoods
+U of 0 in C^d and V of Z_I in C^I such that:
+  Phi_I:U -> V
+is biholomorphic.
+
+Thus finite local Euler factors form a genuine local coordinate
+system on every finite P-native zeta-jet space.
+
+125.3 POLYNOMIAL RELATION CONTACT ORDER
+
+Let P in Q[X_i:i in I] be nonzero and suppose:
+  P(Z_I)=0.
+
+Define:
+  F_P(t)=P(Phi_I(t)).
+
+Since Phi_I is a local biholomorphism and P is a nonzero
+polynomial, F_P is a nonzero holomorphic germ. Therefore its
+vanishing order at t=0 is finite:
+  r_P=min{|alpha|:partial_t^alpha F_P(0)!=0}.
+
+If P is chosen as a minimal-total-degree nonzero polynomial
+relation at Z_I, the minimal-gradient lemma gives:
+  grad P(Z_I)!=0.
+
+Since J is invertible:
+  grad_t F_P(0)=J^T grad P(Z_I)!=0.
+
+Hence:
+  r_P=1.
+
+So every hypothetical minimal numerical relation is
+transversely cut by the finite local Euler coordinate chart.
+
+125.4 FIXED-PERSISTENCE NO-GO
+
+If a fixed nonzero polynomial P satisfied:
+  P(Phi_I(t))=0
+for every t in a neighborhood of zero, then F_P would be the
+zero germ. Since Phi_I maps a neighborhood onto an open subset
+of C^I, P would vanish on an open set and hence be the zero
+polynomial, contradiction.
+
+Thus:
+  fixed-polynomial persistence on an open Euler parameter set
+  -> P=0 as a formal polynomial.
+
+For a minimal numerical relation P(Z_I)=0, this is impossible.
+The relation has a zero at t=0 but leaves its zero locus
+transversely at first order.
+
+This is a local-coordinate fact, not a proof that P(Z_I)!=0.
+
+125.5 WHAT THE ZERO-LOCATION INVARIANCE DOES NOT GIVE
+
+For all t near zero:
+  exp(sum_j t_j g_(p_j)(s))
+is holomorphic and nonzero on Re(s)>0. Thus zeta_t and zeta
+have the same zeros in that half-plane, with multiplicities.
+
+However, for nonintegral complex t_j, zeta_t is generally not a
+Dirichlet L-function or Dedekind zeta function. It is an analytic
+local deformation. Preservation of the zero set does not mean
+that zeta_t belongs to a class to which Dedekind RH applies as
+an arithmetic theorem.
+
+For integer t_j, the factors are finite Euler-factor
+modifications, but those modified functions likewise are not
+automatically Dedekind zeta functions of number fields.
+
+Therefore RH/Dedekind RH zero-location invariance along this
+family does not force F_P(t) to vanish, nor does it bound its
+first nonzero deformation derivative.
+
+125.6 TOTAL ARCHITECTURAL CONSEQUENCE
+
+The finite P-native branch now has the following exact structure:
+
+  P-native coordinates Z_I
+    -> finite prime-row separation
+    -> local Euler jet matrix invertible
+    -> multi-parameter Euler chart Phi_I locally biholomorphic
+    -> gauge connection and dual gradient transport
+    -> minimal numerical relation has contact order exactly one.
+
+The existing analytic providers attach as follows:
+
+  FDSP2:
+    supplies prime-mode / Abel separation machinery;
+    a running-prime normalized response estimate is still required.
+
+  PNT-DAI:
+    supplies the conditional moment-to-prime-coefficient receiver;
+    relation-sensitive moment admission remains open.
+
+  AHVR / AHVRPNT:
+    supplies the shifted zero-resolvent representation;
+    relation-sensitive square-pole or moment admission remains open.
+
+  Dedekind RH:
+    supplies cyclotomic L-factor zero locations and explicit-formula
+    estimates; it does not force the fixed polynomial to persist
+    along the local Euler chart.
+
+  GP / KING / SOLOBOLO / HVR:
+    supplies candidate positive Gram, moment and resolvent structures;
+    the exact arithmetic-spectral adapter to fixed-observable
+    relation cancellation remains open.
+
+The local Euler chart is a common finite-dimensional interface
+for these branches. It does not by itself provide their missing
+relation-sensitive analytic input.
+
+125.7 EXACT REMAINING ANALYTICAL CONDITION
+
+The chart identifies the minimal relation's first-order contact:
+  grad_t F_P(0)=J^T grad P(Z_I)!=0.
+
+To obtain a contradiction, an independent arithmetic theorem
+would have to force:
+  grad_t F_P(0)=0,
+or more strongly:
+  F_P(t)=0 on a parameter set with an accumulation point,
+while keeping P fixed.
+
+No such theorem follows from zero-set invariance, moving-polynomial
+transport, character orthogonality, or the finite Euler chart alone.
+
+The required endpoint is now sharply named:
+  P_FIXED_OBSERVABLE_EULER_TANGENCY_ADMISSION.
+
+It must be derived from an independent arithmetic/spectral identity
+and cannot be inserted as a restatement of OZDI.
+
+125.8 TEN-OBLIGATION SUBSPINE — MULTIPARAMETER EULER CHART
+
+125.8.01 Select d primes with invertible local Euler jet matrix.
+125.8.02 Define the d-parameter finite Euler deformation zeta_t.
+125.8.03 Define the finite jet map Phi_I.
+125.8.04 Compute its Jacobian by Leibniz.
+125.8.05 Factor the Jacobian into the Euler jet matrix and invertible
+         zeta-jet triangular blocks.
+125.8.06 Apply the complex inverse function theorem.
+125.8.07 Pull back a nonzero polynomial P to F_P=P o Phi_I.
+125.8.08 Prove finite contact order and first-order contact for a
+         minimal relation.
+125.8.09 Prove fixed-polynomial persistence on an open parameter
+         set forces P=0.
+125.8.10 Separate analytic zero-set invariance from arithmetic
+         Dedekind-zeta membership and retain the independent
+         tangency-admission obligation.
+
+125.9 STATUS
+
+Derived on paper:
+  - invertible finite local Euler jet matrix;
+  - invertible multi-parameter Jacobian;
+  - local biholomorphism onto the finite P-native jet space;
+  - finite contact order for any nonzero polynomial vanishing at Z_I;
+  - contact order exactly one for a minimal-degree relation;
+  - fixed-polynomial open-set persistence impossibility;
+  - exact distinction between zero-set invariance and Dedekind-zeta
+    arithmetic membership.
+
+Open:
+  - independent arithmetic theorem forcing fixed-observable
+    Euler tangency or persistence;
+  - relation-sensitive FDSP2/PNT-DAI/AHVR provider;
+  - exact Lean integration and verification.
+
+No numerical OZDI conclusion is claimed.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
