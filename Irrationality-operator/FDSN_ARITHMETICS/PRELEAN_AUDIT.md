@@ -29,9 +29,6 @@ under the domain instance for the generated germ algebra.
 - Apply `AlgebraicIndependent.cardinalMk_le_trdeg` and normalize
   `Cardinal.mk (Fin n)`.
 
-The finite-subset variant enumerates a finite set of Jet labels and
-reduces to the injective-Fin theorem.
-
 ## Static risks requiring native elaboration
 
 1. The exact implicit arguments and universe inference for
