@@ -9,6 +9,8 @@ import PAdmissionOZI.main
 #check PAdmissionOZI.kingsPhase_eq_one_of_rational_on_progression
 #check PAdmissionOZI.kingsLogDerivativeSeries_eq_untwisted_of_rational
 #check PAdmissionOZI.oddZetaValueOZI_of_strongKGRH
+#check PAdmissionOZI.oddZetaAlgebraicIndependence_of_strongKGRH
+#print axioms PAdmissionOZI.oddZetaAlgebraicIndependence_of_strongKGRH
 #check PAdmissionOZI.oddZeta_im_eq_zero
 #check PAdmissionOZI.oddZetaValueOZI_iff_systemOZI
 #check PAdmissionOZI.kingsProduct
