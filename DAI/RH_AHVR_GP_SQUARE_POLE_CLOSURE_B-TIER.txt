@@ -1025,3 +1025,207 @@ No Lean execution, worker submission, kernel verification, or evidence
 promotion is claimed for Sections 19–21.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+22. FINITE COMPACT-TEST SOLOBOLO -> AHVR TRANSFER
+================================================================================
+
+This section replaces the earlier proposed noncompact rational-test
+extension. The AHVRPNT weak-limit theorem already accepts compactly
+supported continuous real tests. We can build the required finite
+positive sampled Gram using compact cutoffs, so no noncompact-test
+extension is needed for this finite rank result.
+
+22.1 ONE LAPLACE COMPONENT
+
+For a finite family
+  E={(r_i,a_i):1<=i<=d}
+of distinct SOLOBOLO indices, use only n=1 from the exact expansion
+  1/(exp(t)-1)=sum_(n>=1) exp(-n*t).
+
+Define
+  T_i(gamma)
+    := (r_i+1)! /
+       (sqrt((2*r_i+2)!)*(a_i+1/2+i*gamma)^(r_i+2)).
+
+This is precisely the Fourier transform of
+  1_[0,infinity)(t) *
+  t^(r_i+1) exp(-(a_i+1/2)t)/sqrt((2*r_i+2)!).
+
+For distinct pairs (r_i,a_i), the rational functions T_i are
+linearly independent: distinct a give distinct complex poles, and
+for fixed a distinct r give distinct pole orders. Comparing principal
+parts proves that a linear combination vanishing identically has all
+coefficients zero.
+
+22.2 FINITE ZERO-ORDINATE EVALUATION MATRIX
+
+Assume the principal AHVR witness enumerates infinitely many distinct
+zero ordinates. This follows from the classical infinitude of
+nontrivial zeta zeros together with the exact source identification
+of the witness with the principal zero family; that source identity
+must be retained when formalizing this step.
+
+A nonzero rational linear combination
+  R_c(gamma)=sum_i c_i T_i(gamma)
+has only finitely many real zeros. Hence the restrictions of T_i to
+the infinite set of distinct principal zero ordinates remain linearly
+independent.
+
+By finite-dimensional evaluation-span duality, choose d distinct
+ordinates gamma_1,...,gamma_d with
+  det(T_i(gamma_j))_(j,i) != 0.
+
+This is an existence result; no explicit numerical zero selection or
+determinant lower bound is claimed.
+
+22.3 COMPACT CUTOFF AND POSITIVE SAMPLED GRAM
+
+Choose chi in C_c(R,R), chi>=0, with chi(gamma_j)>0 for each
+selected ordinate. For c in C^d define
+  f_c(gamma)=chi(gamma)*|sum_i c_i*T_i(gamma)|^2.
+
+Then f_c is real, continuous and compactly supported, exactly within
+the test class of AHVRPrimeSpectral.poisson_spectrum_weak_limit and
+the AHVR principal prime-power reconstruction theorem.
+
+Define
+  Q_chi(c)
+    := sum_(gamma in Gamma) chi(gamma)
+          * |sum_i c_i*T_i(gamma)|^2.
+
+The sum is finite because the zero family is locally finite (or,
+for the AHVR indexed witness, follows from its reference summability
+on compact ordinate intervals).
+
+If c != 0, invertibility of the selected evaluation matrix implies
+that at least one selected ordinate has R_c(gamma_j) != 0.
+Since chi(gamma_j)>0,
+  Q_chi(c)>0.
+
+Thus Q_chi is a strictly positive Hermitian quadratic form on C^d.
+Its matrix is the finite AHVR zero-sampled Gram
+  G_chi(i,j)
+    = sum_(gamma in Gamma)
+        chi(gamma)*T_i(gamma)*conjugate(T_j(gamma)).
+
+This is a faithful finite-dimensional sampling representation of
+the n=1 SOLOBOLO Fourier–Laplace component. It is NOT the full
+SOLOBOLO Gram and is NOT asserted equal to it.
+
+22.4 PRIME-POWER LIMIT — EXACT SOURCE INTERFACE
+
+The actual AHVRPNT source theorem
+  AHVR.zeroCountingMeasure_from_primePowerMoments
+states, for every f in C_c(R,R),
+  Tendsto_X
+    (weightedStatistic
+      (fun t => (primeMomentResponse chi (width X) t).re) f)
+    (zeroStatistic chi f).
+
+Apply it to f=f_c. We obtain the exact finite sampled Gram identity
+  Q_chi(c)
+    = lim_(X->infinity) (1/pi) *
+        integral_R f_c(t) *
+          (primeMomentResponse chi (width X) t).re dt.
+
+This is the desired compact-test transfer. It does not require
+extending the weak-limit theorem to the noncompact rational function
+R_c itself.
+
+The primeMomentResponse has the exact Taylor/prime-power expansion
+from AHVRPrimeMoments:
+  sum_(k>=0) ((chart(a,t)-taylorCenter(t))^k/k!) *
+    (iteratedDeriv^k(eulerCorrection chi)(taylorCenter(t))
+      - (-1)^k primePowerMoment(chi,k,taylorCenter(t))).
+
+The correction is essential. For the principal character it retains
+the principal pole compensator, and for general primitive characters
+it retains conductor and Gamma/digamma terms. Prime-power coefficients
+are chi(n)*Lambda(n)*(log n)^k, not prime-only coefficients.
+
+22.5 WHAT THIS CLOSES AND WHAT IT DOES NOT
+
+Closed on paper:
+  - n=1 SOLOBOLO Fourier–Laplace test formula;
+  - rational-function linear independence;
+  - finite evaluation selection on infinitely many distinct zero
+    ordinates;
+  - compactly supported positive quadratic test f_c;
+  - strict positive finite AHVR sampled Gram;
+  - exact identification of that Gram as the limit of AHVR
+    primeMomentResponse statistics.
+
+This removes the need for the earlier WX proposal to extend the
+AHVR compact-test theorem to noncompact rational tests for the purpose
+of finite sampled-Gram positivity.
+
+Still not established:
+  - equality of G_chi with the full SOLOBOLO Gram;
+  - equality with the GP all-integer Gram;
+  - a map transporting polynomial evaluation or the P-functional
+    gradient through this sampled Gram;
+  - the arithmetic square-pole residue transfer;
+  - relation-sensitive residue cancellation.
+
+The compact sampled Gram is a provider-side rank/faithfulness result.
+It does not imply CX-2 and does not imply OZDI.
+
+================================================================================
+23. REVISED SUBBRIDGE STATUS
+================================================================================
+
+Refined target:
+  SOLOBOLO_AHVRPNT_COMPACT_SAMPLED_GRAM.
+
+  SL-01  SOLOBOLO Fourier–Laplace basis: derived.
+  SL-02  Rational-function independence: derived.
+  SL-03  Finite zero-ordinate evaluation selection: derived on paper,
+         with the principal witness/zero-enumeration adapter required.
+  SL-04  Compact cutoff positive AHVR sampled Gram: derived.
+  SL-05  Prime-power reconstruction of this compact Gram: exact
+         application of the existing AHVR source theorem.
+  SL-06  Full SOLOBOLO Gram equality: not claimed; open and unnecessary
+         for the finite sampled-Gram result.
+  SL-07  P-functional polynomial-gradient and square-pole transport:
+         open.
+
+The earlier noncompact-test tail requirement is withdrawn for SL-01
+through SL-05. It remains relevant only if a later theorem explicitly
+requires the uncut rational test.
+
+Focused parent:
+  WX-01 RH_TO_AHVR_FINITE_SQUARE_POLE_ADMISSION remains active.
+  SL-07 is a nested provider obligation within its derivation.
+
+================================================================================
+24. SOURCE / EVIDENCE UPDATE
+================================================================================
+
+Inspected exact pinned source files:
+  LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/
+    project/src/AHVRPrimeSpectral.lean
+    project/src/AHVRPrimeMoments.lean
+    project/src/AHVRPrimeResponse.lean
+    project/src/AHVRPrimeArithmetic.lean
+    project/src/AHVRPrimeBoundary.lean
+    project/src/AHVRPrimeTruncatedImport.lean
+    project/src/AHVRPNT.lean
+
+Relevant declarations:
+  AHVR.PrimeReconstruction.poisson_spectrum_weak_limit
+  AHVR.PrimeReconstruction.primePowerMoment_summable_norm
+  AHVR.PrimeReconstruction.eulerGerm_iteratedDeriv_eq_primePowerMoment
+  AHVR.PrimeReconstruction.primeMomentResponse_eq_taylorResponse
+  AHVR.zeroCountingMeasure_from_primePowerMoments
+
+The theorem zeroCountingMeasure_from_primePowerMoments directly
+accepts every compactly supported continuous real test and returns
+the zeroStatistic limit for the actual primeMomentResponse. No
+noncompact extension is used in Section 22.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Sections 22–24.
+
+Remaining WX endpoints: 1
