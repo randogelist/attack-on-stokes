@@ -173,7 +173,7 @@ Status: open; do not promote to theorem.
 WX-01 | APERY_SOLOBOLO_TO_KGRH_POLYNOMIAL_STRONG_COFINAL
 Derive the cofinal zero-free continuation from the Apéry/SOLOBOLO/HVR/GP analytic architecture and the actual polynomial prime phase.
 Sub-obligations:
-  (a) identify an exact spectral/resolvent representation of the twisted prime product or its logarithmic derivative;
+  (a) exploit the exact tensor-exponential phase lift inside the prime Dirichlet series, proving the uniform convergence/interchange estimates needed for analytic control; the ordinary spectral matrix-coefficient identity is not assumed;
   (b) prove a zero-free continuation, not merely positivity or an Abelian limit at s=1;
   (c) establish factorial cofinality for each finite polynomial observable, with the selector allowed to depend on F.
 Status: OPEN. These are internal obligations of one principal WX endpoint, not three separate conjectures.
