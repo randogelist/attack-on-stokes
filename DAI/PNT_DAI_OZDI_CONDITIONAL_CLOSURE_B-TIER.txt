@@ -893,3 +893,69 @@ The next result must be bound to this exact request, source commit,
 package, target and worker.
 
 Remaining WX endpoints: 3
+
+
+## 23. CI correction — register the conditional closure's transitive modules
+
+The PNT-DAI audit root imports:
+  FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosure
+
+That module imports:
+  FDSN_OZDI_TRANSFER.PreLean.Framework.MomentPrimeRecovery
+  FDSN_OZDI_PRIME_LIFT.PrimeLift
+
+MomentPrimeRecovery in turn imports:
+  AHVRMomentInterchange
+  PrimeLift
+and AHVRMomentInterchange imports:
+  AHVRMomentAdapter.
+
+The PNTDAIOZDIConditionalClosure Lake library previously listed only
+the two DAI root modules in its explicit globs. This did not faithfully
+record the source dependency closure required by the imported modules.
+
+Correction published in:
+  BKQRH_OZI/lakefile.toml
+  commit:
+    1c0df4a3214c5691f7a660af987e1d0c00ef7bd6
+
+The opt-in library now explicitly lists:
+  - PNTDAIConditionalClosure
+  - PNTDAIConditionalClosureCheck
+  - AHVRMomentAdapter
+  - AHVRMomentInterchange
+  - MomentPrimeRecovery
+  - FDSN_OZDI_PRIME_LIFT.PrimeLift
+
+DefaultTargets remain unchanged. This is a Lake source-registration
+correction; it does not establish that the Lean modules elaborate or
+that the imported proof chain is free of sorryAx.
+
+Fresh immutable worker request:
+  request:
+    pntdai-ozdi-conditional-e01-fix3-20261218
+  scheduler publication commit:
+    66eb8c3fa72b4acd0493baeafb88faa20c3ab9bc
+  source commit:
+    1c0df4a3214c5691f7a660af987e1d0c00ef7bd6
+  package:
+    BKQRH_OZI
+  target:
+    +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck:leanArts
+  worker:
+    leaner-e-01
+
+Request readback matched all five fields exactly.
+
+No workflow run was read or polled. Current state:
+  SUBMITTED: publication acknowledged;
+  QUEUED: UNKNOWN;
+  RUNNING: UNKNOWN;
+  FINISHED: UNKNOWN;
+  exit code: UNKNOWN;
+  kernel/axiom audit: UNKNOWN.
+
+The intended theorem remains exactly PNT-DAI => OZDI under its
+explicit hypotheses. The RH-to-PFA parent route is not substituted.
+
+Remaining WX endpoints: 3
