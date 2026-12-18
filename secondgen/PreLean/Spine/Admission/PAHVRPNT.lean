@@ -27,8 +27,8 @@ theorem ahvr_even_hasSum (I : Finset Index) (p : Poly) (r : ℕ) :
   intro n
   rw [ahvrEven, Complex.cpow_natCast, pow_mul]
   simp only [point, Complex.ofReal_div, Complex.ofReal_pow, Complex.ofReal_add,
-    Complex.ofReal_one, Complex.ofReal_natCast, Nat.cast_add, Nat.cast_one, one_div,
-    inv_pow, div_eq_mul_inv]
+    Complex.ofReal_one, Complex.ofReal_natCast, Nat.cast_add, Nat.cast_one]
+  rw [one_div, inv_pow, div_eq_mul_inv]
 
 /-- Every GP support point is positive, so discarding the zeroth moment is harmless. -/
 private theorem mangoldtBeta_zero_of_even (I : Finset Index) (p : Poly)
@@ -40,7 +40,10 @@ private theorem mangoldtBeta_zero_of_even (I : Finset Index) (p : Poly)
     simpa only [b, pow_one] using (ahvr_even_hasSum I p 1).summable
   have hm (r : ℕ) : (∑' n, b n * (point n : ℂ) ^ r) = 0 := by
     rw [← h r, ← (ahvr_even_hasSum I p (r + 1)).tsum_eq]
-    exact tsum_congr fun n => by rw [b, mul_assoc, pow_succ']
+    apply tsum_congr
+    intro n
+    unfold b
+    rw [mul_assoc, pow_succ']
   intro n
   have hp : (point n : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (by unfold point; positivity)
   exact (mul_eq_zero.mp (gp_moment_unique b hb hm n)).resolve_right hp
