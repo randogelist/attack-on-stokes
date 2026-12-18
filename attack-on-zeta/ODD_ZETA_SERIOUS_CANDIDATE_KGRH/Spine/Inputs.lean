@@ -85,7 +85,7 @@ structure StrongKGRHSlice (k L : ℕ) where
 
 /-- The logarithmic derivative of the continued KINGS product. -/
 def logDerivative {k L : ℕ} (H : StrongKGRHSlice k L) (s : ℂ) : ℂ :=
-  -(deriv H.K s) / H.K s
+  -(deriv H.K s / H.K s)
 
 /-- CX03: strong KGRH on an unbounded cofinal factorial family. -/
 def KGRHStrongCofinal : Prop :=
