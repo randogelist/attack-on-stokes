@@ -177,3 +177,23 @@ On-paper BX is not Lean verification.
 Historical parent worker evidence is revision-bound.
 No secondgen native worker submission, kernel audit, final certification,
 database admission, or publication certification is claimed.
+
+GP TO ZETA LSERIES FORMALIZATION BRIDGE
+--------------------------------------
+
+Added:
+  GP_ZETA_LSERIES_BRIDGE.md
+
+Source-inspected Mathlib interfaces:
+  zeta_eq_tsum_one_div_nat_cpow
+  LSeries.term / LSeries
+  LSeries.logMul
+  LSeries_iteratedDeriv
+  LSeries_smul
+
+The plan identifies the exact route from zeta's right-half-plane Dirichlet
+series to iterated zeta derivatives, then to the GP coefficient sequence
+and the FDSP2 boundary coefficient. The bridge is on paper; its Lean adapter
+has not been written or compiled.
+
+Remaining WX endpoints: 7
