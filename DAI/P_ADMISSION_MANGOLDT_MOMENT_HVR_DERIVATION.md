@@ -22,10 +22,10 @@ The OZDI receiver uses:
 
 The two index and polynomial types are definitionally the same. The coordinate functions Secondgen.Admission.zetaJet and OZDI.jet are definitionally equal after unfolding. Consequently the two evaluation maps and evaluated gradients are definitionally equal after unfolding their definitions. This must be confirmed by a tiny native bridge module rather than by a broad import of all secondgen sources.
 
-## 2. B-PNT-01: moment tangent is the P-functional
+## 2. B-PNT-01: moment test is the P-functional
 
-Let D be PrincipalAHVRMomentData and s∈ℂ. Define:
-  h_s^D(i)=(-1)^(i.2) D.moment(i.2, s+(2*i.1+3)).
+Let D be PrincipalAHVRMomentData and s∈ℂ. Define the moment-test vector (not yet an admissible FDSP deformation tangent):
+  v_s^D(i)=(-1)^(i.2) D.moment(i.2, s+(2*i.1+3)).
 
 The DAI adapter defines:
   pGradientMomentCombination(D,P,s)
@@ -35,7 +35,7 @@ The DAI adapter defines:
 The exact bridge theorem is:
   pGradientMomentCombination(D,P,s)
     = Secondgen.Admission.PFunctional
-        P.vars P h_s^D.
+        P.vars P v_s^D.
 
 Proof: unfold pGradientMomentCombination, PFunctional, both gradient definitions, both evaluation maps, and both jet definitions. The finite sums then agree term-by-term.
 
@@ -45,9 +45,9 @@ Thus:
   PNT_DAI(D)
   ↔ ∀P, Relation(P) →
        ∀s, Re(s)>1 →
-         PFunctional(P.vars,P,h_s^D)=0.
+         PFunctional(P.vars,P,v_s^D)=0.
 
-This is an exact identification of the DAI admission condition with the P_ADMISSION functional acting on a distinguished moment-tangent family.
+This is an exact identification of the DAI admission condition with the P_ADMISSION functional acting on a distinguished moment-test family.
 
 ## 3. B-PNT-02: canonical Mangoldt measure
 
@@ -185,3 +185,29 @@ Not yet done:
 - proof of unconditional OZDI.
 
 No native compilation, worker request, or evidence promotion is claimed.
+
+
+## 9. The actual analytical obstruction: relation persistence is not automatic
+
+The identity
+  PNT_DAI(D) iff PFunctional(P,v_s^D)=0 for every Re(s)>1
+is an exact reformulation of the admission condition. It is not a consequence of P(Z)=0 alone.
+
+The chain rule only gives:
+  d/dε P(Z+εv)|_(ε=0)=PFunctional(P,v).
+A relation P(Z)=0 at ε=0 does not imply P(Z+εv)=0 for ε near zero, and therefore does not imply that this derivative vanishes.
+
+Accordingly, v_s^D must not be silently called an admissible FDSP tangent. It is presently a distinguished family of test directions. To identify it with the tangent in PAdmissionNode, one must construct an actual admissible deformation Z(ε) with Z'(0)=v_s^D, or prove a separate relation-persistence/annihilation theorem.
+
+The remaining analytical bridge must therefore supply a new mechanism:
+  selected CX_PNT / RH / AHVR hypotheses
+    + the numerical relation P(Z)=0
+    -> PFunctional(P,v_s^D)=0 for all Re(s)>1.
+
+This is the exact relation-sensitive theorem. Ordinary PNT asymptotics, the definition of the Mangoldt measure, and positivity of a GP Gram do not establish it.
+
+A useful diagnostic is to separate two claims:
+(A) geometric realization: v_s^D is an admissible tangent of the P_ADMISSION deformation;
+(B) analytic annihilation: the relation P(Z)=0 forces the P-functional to vanish on v_s^D.
+Either would be sufficient to supply the relevant vanishing only with its additional persistence or stationarity hypotheses. Neither is currently established.
+
