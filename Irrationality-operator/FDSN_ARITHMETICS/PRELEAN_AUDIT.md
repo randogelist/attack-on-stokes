@@ -11,7 +11,7 @@ Native execution: NOT PERFORMED
 
 | Layer | Public endpoint | Mathematical content |
 |---|---|---|
-| Prime derivation | `FDSN_ARITHMETICS_PRIME_DERIVATION` | Leibniz derivation with p-th coefficient extraction |
+| Prime derivation | `FDSN_ARITHMETICS_PRIME_DERIVATION`, `primeDerivation`, `primeDerivation_leibniz`, `primeDerivation_extract` | Chosen prime-indexed derivation family with Leibniz law and p-th coefficient extraction |
 | Generic criterion | `FDSN_ARITHMETICS_PRIME_CRITERION` | Prime-coordinate linear independence implies algebraic independence |
 | FDSP₂ rows | `FDSN_ARITHMETICS_FDSP2_PRIME_ROWS` | Concrete prime-row linear independence |
 | Germ application | `FDSN_ARITHMETICS_FDSP2_GERMS` | Full FDSP₂ germ-family algebraic independence |
