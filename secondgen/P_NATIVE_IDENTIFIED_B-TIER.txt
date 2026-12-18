@@ -6,6 +6,24 @@ Target: P_NATIVE_IDENTIFIED
 Parent architecture: P_NATIVE_IDENTIFIED -> P_FUNCTIONAL_MANGOLDT_AHVR_COHERENCE -> EFSC
 Status: active B-Tier; no A-Tier claim
 
+## Principal AHVRPNT spectral reconstruction, 2026-12-18 UTC
+
+Source d694b3ff27be343675fe022edd452b56f9f5eb53 passed
++PreLean.Spine.Admission.PAHVRPNT:leanArts on leaner-e-01.
+https://github.com/randogelist/test/actions/runs/50411018452/job/155537284148
+
+For real s >= 0, the corrected sum of Poisson kernel derivatives over
+the principal ordinates equals the Mangoldt-weighted response. A finite
+prefix of positive even shifts recovers every pairing on I. One matrix
+depending only on I then reconstructs the original all-natural transform
+on |z| < 1 using the coordinate transforms. Compact zero tests converge
+to this result as their windows expand. See exists_pTransform_ahvr_reconstruction
+in PreLean/Spine/Admission/PAHVRPNT.lean and the receipt in README.md.
+
+This scalar identity uses the pinned principal witness. The sample count
+is existential. Endpoint 10 still requires an operator intertwiner and
+relation-sensitive annihilation remains open.
+
 ## Principal AHVRPNT attachment, 2026-12-18 UTC
 
 The PAHVRPNT native work check at b3d764f895fcaf973425afb169df08e13256e670
@@ -13,8 +31,8 @@ supersedes the pending consumer adapter labels for 07.9 and 07.10 below.
 The pinned conductor-one primePowerMoment pairing equals the shifted
 Mangoldt-weighted GP series for Re(s) > -2 and equals the difference of the
 correction and Euler-germ jet pairings. The positive even shifts alone
-separate finite gradients. See secondgen/README.md for the exact target,
-source and worker receipt.
+separate finite gradients. The original worker receipt is available at
+https://github.com/randogelist/test/actions/runs/50409564867/job/155532365896
 
 The principal zero-statistic limit holds for a finite family of compactly
 supported continuous tests. It does not construct the P-dependent spectral

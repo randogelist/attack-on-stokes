@@ -221,11 +221,11 @@ uses the pinned [AHVRPNT prime-power moments](../LeanCutout/AHVRPNT/03d04eadf1a3
 for the character of conductor one. The original shifted zeta tangent and the
 new prime-power moment tangent have different weights.
 
-[Source `b3d764f895`](https://github.com/randogelist/attack-on-stokes/commit/b3d764f895fcaf973425afb169df08e13256e670)
-passed the native work check on `leaner-e-01` on 2026-12-18 at 23:22 UTC.
-[Request `secondgen-pahvrpnt-b3d764f895-e01`](https://github.com/randogelist/test/blob/6a0faf4acab2b16664287e23247f505b7539d681/requests/secondgen-pahvrpnt-b3d764f895-e01.json)
+[Source `d694b3ff27`](https://github.com/randogelist/attack-on-stokes/commit/d694b3ff27be343675fe022edd452b56f9f5eb53)
+passed the native work check on `leaner-e-01` on 2026-12-18 at 23:33 UTC.
+[Request `secondgen-pahvrpnt-d694b3ff27-e01`](https://github.com/randogelist/test/blob/e1c2e5c5e350fab661c3ead8baf0d62ae1099137/requests/secondgen-pahvrpnt-d694b3ff27-e01.json)
 built `secondgen` target `+PreLean.Spine.Admission.PAHVRPNT:leanArts`
-with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50409564867/job/155532365896).
+with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50411018452/job/155537284148).
 The receipt covers this target at that revision.
 
 Write $g_{k,m}=(\partial_{k,m}p)(Z)$ and keep the GP indexing $N=n+1$ from
@@ -244,7 +244,8 @@ convergence. [`ahvr_euler_pairing`](PreLean/Spine/Admission/PAHVRGerm.lean)
 identifies the same response with the P-pairing of the correction jets
 minus that of the Euler-germ jets. The correction includes the principal pole.
 
-**Positive even shifts suffice.** `ahvr_even_vanishing_iff` proves
+**Positive even shifts suffice.**
+[`ahvr_even_vanishing_iff`](PreLean/Spine/Admission/PAHVRSeparation.lean) proves
 
 $$
 \left(\forall r\in\mathbb N,\ M_p(2r+2)=0\right)
@@ -266,8 +267,54 @@ cannot be recovered from its values on prime powers.
 * `ahvr_zero_statistic_limit` transfers AHVRPNT's principal zero-counting
   limit through the finite P-functional for any coordinate family of
   compactly supported continuous real tests. This uses the provider's
-  critical-line multiplicities. Choosing tests whose zero statistic would
-  evaluate $M_p(s)$ is a separate problem.
+  critical-line multiplicities.
 
-No hypothesis of relation persistence enters the separation argument.
-Deriving $M_p(s)=0$ for every polynomial relation remains open.
+### Recovering the original transform from the principal spectrum
+
+For real $s\ge 0$, put $u_k=s+2k+3$. Let $C$ be the principal Euler
+correction and $\gamma_j$ the ordinates indexed by AHVR with multiplicity.
+The [real trace identity](PreLean/Spine/Admission/PAHVRTrace.lean) and
+[termwise differentiation](PreLean/Spine/Admission/PAHVRKernel.lean) give
+the following form of [`ahvr_spectral_eq_moment`](PreLean/Spine/Admission/PAHVRPNT.lean).
+
+$$
+K_m(u,t)=\operatorname{Re}\frac{(-1)^m m!}{(u-\tfrac12+it)^{m+1}},
+\qquad
+M_p(s)=\sum_{(k,m)\in I} g_{k,m}
+\left(C^{(m)}(u_k)-\sum_j K_m(u_k,\gamma_j)\right).
+$$
+
+The zero sums converge absolutely. The spectral argument uses
+[AHVR's principal witness](../LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRBuild.lean#L46),
+which invokes the pinned package's [`riemannHypothesis` declaration](../LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRPrincipal.lean#L13)
+to locate the zeros on the critical line.
+
+[`exists_ahvr_reconstruction`](PreLean/Spine/Admission/PAHVRFinite.lean)
+gives a finite prefix $2,4,\ldots,2L$ depending only on $I$.
+The common kernels of successive measurements stabilize on $\mathbb C^I$.
+Separation makes the stabilized kernel zero, so the measurements span the
+dual. Every direction has a linear reconstruction valid for all $p$.
+
+In particular, let $F_i(z)$ denote the original atomic transform of the
+coordinate polynomial $X_i$ on $\{i\}$. For $|z|<1$,
+[`exists_pTransform_ahvr_reconstruction`](PreLean/Spine/Admission/PAHVRPNT.lean)
+gives one matrix $A$ depending only on $I$ such that
+
+$$
+P_p(z)=\sum_{n\ge 0}\frac{\beta_n}{1-zx_n}
+=\sum_{r=1}^{L}\left(\sum_{i\in I} F_i(z) A_{ir}\right) M_p(2r).
+$$
+
+This recovers contributions from all positive integers, including those
+outside the prime powers. The coordinate functions carry the dependence
+on $z$. The proof gives existence of $L$ and $A$ without numerical values.
+
+For the compact version, [`ahvrWindow`](PreLean/Spine/Admission/PAHVRWindow.lean)
+multiplies each $K_m$ by $\min(1,\max(0,R+1-|t|))$.
+`ahvr_window_response_limit` and the same matrix formula recover $P_p(z)$
+as $R\to\infty$ from the corrected compact zero statistics. Finitely many
+shifts suffice, while each exact sample still uses the full spectrum.
+There is no truncation error estimate here.
+
+The scalar reconstruction leaves the operator intertwining problem open.
+Deriving vanishing of the samples from $p(Z)=0$ also remains open.
