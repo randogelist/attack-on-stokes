@@ -196,3 +196,17 @@ All ten source modules exist and are registered in the opt-in `FoundationalIdent
 Preparation is not compilation. No Lean/Lake/kernel execution, worker submission, CI request, or AX promotion is included in this report.
 
 Preparation sign criterion: each identity has a source module, explicit mathematical contract, dependency/API route, proof decomposition, and honest open boundary. This report completes that source-preparation specification for 10/10 identities.
+## Pre-fix round 1 — source-contract corrections
+
+Before native compilation, the source interfaces were statically reviewed and corrected:
+
+- A3 now records the exact finite Gram expansion identity and the feature-map injectivity condition needed for strict positivity. This prevents conflating positive semidefiniteness with positive definiteness.
+- A5 indexes distinct exponent-degree pairs `(alpha,m)`, allowing multiple logarithmic orders at a common decay exponent.
+- A6 now states the denominator estimate with separate hypotheses and records the summable uniform-majorant requirement on each closed subdisk. Repeated atom locations must be combined before residue claims.
+- A7 now defines actual monomial test functions in `C([0,1], ℂ)` and their annihilation condition; it no longer uses a tautological conclusion alias.
+- A9 now ties the derivative law to a two-sided inverse-family contract and uses a summable local majorant for the trace-class spectral specialization.
+- A10 removes the unconstrained Fredholm provider placeholder. The only immediate theorem target is the finite-dimensional Jacobi identity at the identity; the trace-class extension remains an explicit library/API gap.
+
+Static source checks also confirmed the relevant pinned import paths for A3 matrix positive-definiteness, A7 FunProp, A9 iterated derivatives, and A6 infinite sums. The exact A4 `LSeries_iteratedDeriv` statement was inspected in the pinned source.
+
+This is a source-level pre-fix pass only. No Lean/Lake execution was performed; all syntax and elaboration remain unverified until the authorized native worker build.
