@@ -1,5 +1,5 @@
 import PAdmissionOZI.Spine.Interfaces
-import Mathlib.NumberTheory.LSeries.Dirichlet
+import PAdmissionOZI.Spine.AperyMomentState
 
 /-!
 Concrete finite-polynomial carrier for the odd-zeta value specialization.
@@ -14,26 +14,6 @@ noncomputable section
 namespace PAdmissionOZI
 
 abbrev OddZetaPoly := MvPolynomial ℕ ℚ
-
-/-- The real odd-zeta value, defined as the real part of the standard
-    complex Riemann zeta value at the real argument 2k+3. -/
-def oddZetaReal (k : ℕ) : ℝ :=
-  (riemannZeta ((2 * (k : ℝ) + 3 : ℝ) : ℂ)).re
-
-/-- The standard zeta value at an odd integer is real. -/
-theorem oddZeta_im_eq_zero (k : ℕ) :
-    (riemannZeta ((2 * (k : ℝ) + 3 : ℝ) : ℂ)).im = 0 := by
-  apply riemannZeta_im_eq_zero_of_one_lt
-  norm_num
-
-/-- The complex zeta value is the cast of the real value used by the
-    polynomial evaluation map. -/
-theorem oddZeta_eq_realCast (k : ℕ) :
-    riemannZeta ((2 * (k : ℝ) + 3 : ℝ) : ℂ) =
-      (oddZetaReal k : ℂ) := by
-  apply Complex.ext
-  · simp [oddZetaReal]
-  · simpa [oddZetaReal] using oddZeta_im_eq_zero k
 
 /-- The finite rational-polynomial evaluation map on all odd-zeta values. -/
 def oddZetaEval : OddZetaPoly →ₐ[ℚ] ℝ :=
