@@ -15,7 +15,7 @@ Its explicit parameters are:
    zero-free continuations of the fixed KINGS product and carry the
    initial analytic certificate;
 2. `UntwistedKINGS_PNT_AP`, the fixed-modulus residue-one provider;
-3. `MinimalPolynomialComposition`, now supplied by an internal theorem.
+3. Minimal-polynomial composition, supplied by `minimalPolynomialComposition_of_isAlgebraic`.
 
 The theorem proves
 `OddZetaAlgebraicIndependence` from these parameters. Its own
@@ -51,7 +51,7 @@ with exactly two named mathematical axioms:
 
 The complete transitive dependency report is emitted by
 `#print axioms`. The conditional theorem itself is separately audited
-and should not depend on these three project assumptions.
+and should not depend on these two project assumptions.
 
 ## Open formalization boundary
 
