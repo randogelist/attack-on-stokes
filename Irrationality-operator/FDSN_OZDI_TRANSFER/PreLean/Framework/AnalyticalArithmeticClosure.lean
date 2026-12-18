@@ -79,9 +79,10 @@ input package. Its Inputs fields include classical RH and cofinal QQRH;
 the synthesis proof must use those conditions to establish this relation
 annihilation statement. -/
 def MomentAdmissionFromFrameworkInputs (I : Inputs) : Prop :=
-  ∀ P : Poly, Relation P →
-    ∀ s : ℂ, 1 < s.re →
-      pGradientMomentCombination canonicalPrincipalMomentData P s = 0
+  I.classicalRH → I.cofinalQQRH →
+    ∀ P : Poly, Relation P →
+      ∀ s : ℂ, 1 < s.re →
+        pGradientMomentCombination canonicalPrincipalMomentData P s = 0
 
 /-- The actual parent checkpoint: each RH/cofinal-QQRH framework input
 package must establish relation-sensitive annihilation of the canonical
@@ -107,7 +108,7 @@ theorem ozdi_of_moment_admission
       I.dilation I.dilation_pos I.selectedSliceIdentity)
     canonicalPrincipalMomentData
     (moment_reconstruction I)
-    (fun P hP s hs => hAdmission P hP s hs)
+    (hAdmission I.classicalRH I.cofinalQQRH)
 
 /-- Boundary boundedness implies annihilation through the existing
 summability and scaled-boundary recovery theorems. -/
