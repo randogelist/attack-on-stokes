@@ -6,6 +6,20 @@ Target: P_NATIVE_IDENTIFIED
 Parent architecture: P_NATIVE_IDENTIFIED -> P_FUNCTIONAL_MANGOLDT_AHVR_COHERENCE -> EFSC
 Status: active B-Tier; no A-Tier claim
 
+## Principal AHVRPNT attachment, 2026-12-18 UTC
+
+The PAHVRPNT native work check at b3d764f895fcaf973425afb169df08e13256e670
+supersedes the pending consumer adapter labels for 07.9 and 07.10 below.
+The pinned conductor-one primePowerMoment pairing equals the shifted
+Mangoldt-weighted GP series for Re(s) > -2 and equals the difference of the
+correction and Euler-germ jet pairings. The positive even shifts alone
+separate finite gradients. See secondgen/README.md for the exact target,
+source and worker receipt.
+
+The principal zero-statistic limit holds for a finite family of compactly
+supported continuous tests. It does not construct the P-dependent spectral
+intertwiner of endpoint 10. Deriving annihilation from p(Z) = 0 remains open.
+
 ## Native work update, 2026-12-18 UTC
 
 The PLinks work check at e504240f176e8152b73a0d31041fca3d7a8a5ae2

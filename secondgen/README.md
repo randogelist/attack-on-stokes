@@ -213,3 +213,61 @@ here concern scalar resolvents and finite matrices.
 The condition $p(Z)=0$ alone gives no proof that all shifted responses
 vanish. A proof of persistence along the chosen directions would be a
 separate arithmetic result. Numerical algebraic independence remains open.
+
+## AHVRPNT and the P-functional
+
+The opt-in module [`PreLean.Spine.Admission.PAHVRPNT`](PreLean/Spine/Admission/PAHVRPNT.lean)
+uses the pinned [AHVRPNT prime-power moments](../LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean)
+for the character of conductor one. The original shifted zeta tangent and the
+new prime-power moment tangent have different weights.
+
+[Source `b3d764f895`](https://github.com/randogelist/attack-on-stokes/commit/b3d764f895fcaf973425afb169df08e13256e670)
+passed the native work check on `leaner-e-01` on 2026-12-18 at 23:22 UTC.
+[Request `secondgen-pahvrpnt-b3d764f895-e01`](https://github.com/randogelist/test/blob/6a0faf4acab2b16664287e23247f505b7539d681/requests/secondgen-pahvrpnt-b3d764f895-e01.json)
+built `secondgen` target `+PreLean.Spine.Admission.PAHVRPNT:leanArts`
+with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50409564867/job/155532365896).
+The receipt covers this target at that revision.
+
+Write $g_{k,m}=(\partial_{k,m}p)(Z)$ and keep the GP indexing $N=n+1$ from
+the previous section. The tangent at $s$ in coordinate $(k,m)$ is
+$(-1)^m\,\mathrm{primePowerMoment}(1,m,s+2k+3)$.
+For $\operatorname{Re}(s)>-2$, [`ahvr_hasSum`](PreLean/Spine/Admission/PAHVRSeries.lean)
+identifies its response with the convergent series
+
+$$
+M_p(s)=\mathfrak P_p(\mathrm{ahvrTangent}(s))
+=\sum_{n\ge0}\frac{\Lambda(n+1)\,\beta_n}{(n+1)^s}.
+$$
+
+The shift puts every provider argument in the half-plane of absolute
+convergence. [`ahvr_euler_pairing`](PreLean/Spine/Admission/PAHVRGerm.lean)
+identifies the same response with the P-pairing of the correction jets
+minus that of the Euler-germ jets. The correction includes the principal pole.
+
+**Positive even shifts suffice.** `ahvr_even_vanishing_iff` proves
+
+$$
+\left(\forall r\in\mathbb N,\ M_p(2r+2)=0\right)
+\quad\Longleftrightarrow\quad
+\left(\forall i\in I,\ g_i=0\right).
+$$
+
+These samples are the moments of $\Lambda(n+1)\beta_n x_n$ on the GP
+support. A7 recovers the weights. Every $x_n$ is positive and the von
+Mangoldt function is nonzero at every prime, so A5 on the infinite set
+of primes recovers the gradient. This argument uses the specific finite
+exponential-logarithmic form of the GP coefficients. An arbitrary sequence
+cannot be recovered from its values on prime powers.
+
+* `ahvr_iff_shifted_vanishing` equates vanishing on the half-plane
+  $\operatorname{Re}(s)>1$ with vanishing on the original shifted zeta family.
+* `exists_ahvr_nonzero_deriv` provides a positive even shift detecting any
+  nonzero supported gradient by a directional derivative.
+* `ahvr_zero_statistic_limit` transfers AHVRPNT's principal zero-counting
+  limit through the finite P-functional for any coordinate family of
+  compactly supported continuous real tests. This uses the provider's
+  critical-line multiplicities. Choosing tests whose zero statistic would
+  evaluate $M_p(s)$ is a separate problem.
+
+No hypothesis of relation persistence enters the separation argument.
+Deriving $M_p(s)=0$ for every polynomial relation remains open.
