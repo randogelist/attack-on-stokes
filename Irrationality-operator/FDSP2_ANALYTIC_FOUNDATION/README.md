@@ -4,6 +4,7 @@ Status: extracted PRELEAN support library.
 Purpose: reusable analytic specialization machinery for FDSP2-generated
 holomorphic branch families.
 Consumer: FDSP2_CLASSICAL_SCHANUEL_MATCH.
+Role: supporting infrastructure only; it does not prove universal classical Schanuel.
 Toolchain: Lean 4.33.0 (inherited from Irrationality-operator).
 
 ## Modules
@@ -12,7 +13,7 @@ Toolchain: Lean 4.33.0 (inherited from Irrationality-operator).
   independence extracted from FDSP2_HYPERTRANSCENDENCE_GERMS.
 - DomainGeometry: common connected open branch half-plane and codiscrete
   filter facts.
-- BranchHolomorphy: analyticity of branch values and their exponentials.
+- BranchHolomorphy: analyticity of the selected branch-value functions.
 - GermTransferPrelude: right-half-plane/codiscrete zero equivalence.
 - PolynomialGermCompatibility: multivariate polynomial evaluation on germs
   and analytic relation transfer.
