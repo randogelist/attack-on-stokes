@@ -2903,3 +2903,28 @@ A numerical relation P(Z)=0 does not imply F_P(2j)=0 for j>=0.
 The even-shift admission remains the central open theorem.
 
 Remaining WX endpoints: 3
+
+
+## 40. AM128 shift-orbit grade contract and homogenization correction
+
+The PFA even-shift sequence is
+  F_P(2j)=sum_(k,m) a_(k,m)(P)(-1)^m zeta^(m)(2j+2k+3).
+A possible AM128 encoding is a shift-orbit grade module with operators
+U_j and exact multiplier identity
+  M0(U_j c_P)=F_P(2j).
+No such shift operator or multiplier identity is present in the current
+AM128 source. The grade carrier must first be constructed by AM128-G;
+then orbit invariance, exact signs/normalization and uniform AM128-U
+control over j must be proved.
+
+Correction: Euler homogenization gives the unsiged pairing
+  sum_i Z_i partial_i P^h(Z,1)+partial_Y P^h(Z,1)=0,
+whereas F_P(0)=sum_(k,m) a_(k,m)(P)(-1)^m Z_(k,m). These are not
+generally equal. Homogenization alone does not produce an AM128 zero
+grade. The multiplier identification is a separate open theorem.
+
+Even a fixed-j zero-amplitude conclusion does not establish the whole
+PFA even-shift tower or local boundedness at every positive square.
+The uniform orbit tail and square-pole transfer remain open.
+
+Remaining WX endpoints: 3
