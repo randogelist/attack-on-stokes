@@ -76,6 +76,13 @@ faithfulness is supplied separately by FDSP2FaithfulGerm.lean. -/
 def FDSN_OZDI_FAITHFUL_SPECIALIZATION : Prop :=
   PolynomialRelationReflection K f x ∧ NumericalFamilyIdentification x
 
+/-- Stronger condition required only if the user wants the
+full relative FDSN endpoint itself, rather than its rational germ
+shadow, to be equivalent to PFA/OZDI. -/
+def FullRelativeEquivalenceCondition : Prop :=
+  RelativeBaseChange K B f ∧
+  FDSN_OZDI_FAITHFUL_SPECIALIZATION K f x
+
 /-- Relation reflection transfers rational algebraic independence
 between the selected germ family and its numerical specialization. -/
 theorem rationalGerm_iff_numerical
