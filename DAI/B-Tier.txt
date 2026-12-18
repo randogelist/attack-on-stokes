@@ -9893,3 +9893,41 @@ relation-gradient residues to vanish.
 No CX-2/OZDI conclusion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+92. CORRECTION — SIGN CONVENTION IN ALL-NATURAL ZETA TRANSFORMS
+================================================================================
+
+The canonical coefficient is
+  b_P(N)=sum_(k,m) a_(k,m)(P)
+       (-log(N+1))^m/(N+1)^(2k+3).
+
+Since
+  zeta^(m)(s)=sum_(n>=1)(-log n)^m/n^s,
+the all-natural transform is
+  F_P(s)=sum_(n>=1)b_P(n-1)n^(-s)
+       =sum_(k,m)a_(k,m)(P) zeta^(m)(s+2k+3),
+with NO additional factor (-1)^m.
+
+The Mangoldt moment convention is
+  M_m(w)=sum_(n>=2)Lambda(n)(log n)^m/n^w.
+Therefore the distinct Mangoldt transform remains
+  M_P(s)=sum_(k,m)a_(k,m)(P)(-1)^m M_m(s+2k+3).
+
+The PFA even-shift sequence is consequently
+  F_P(2j)=sum_(k,m)a_(k,m)(P) zeta^(m)(2j+2k+3).
+
+The principal AHVR zero-ordinate reconstruction in Sections 86-87
+must be substituted into this formula without an extra (-1)^m.
+
+The SOLOBOLO Gram-increment identity in Section 24 is also corrected:
+  b_P(N)=sum_(k,m)a_(k,m)(P)
+       partial_s^m [G_s(N)-G_s(N+1)]_(s=2k+3).
+There is NO prefactor (-1)^m, because
+  partial_s^m (N+1)^(-s)=(-log(N+1))^m(N+1)^(-s).
+
+Any earlier all-natural formula carrying an extra (-1)^m is superseded
+by this section. The Mangoldt formula with (-1)^m is unchanged.
+
+Remaining WX endpoints: 8
