@@ -10045,3 +10045,190 @@ force an arbitrary signed finite combination of its s-derivatives
 to vanish. The missing relation-sensitive cancellation remains open.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+96. EXACT SHIFTED AHVR ZERO-RESOLVENT JET FORMULA FOR THE P-GRADIENT MANGOLDT TRANSFORM
+================================================================================
+
+This section derives the exact spectral expression for the finite
+shifted Mangoldt combination. It identifies the shifted channels at
+the level of the zero resolvent, while keeping the relation-sensitive
+annihilation problem separate.
+
+96.1 CANONICAL LOGARITHMIC-DERIVATIVE IDENTITY
+
+For Re(w)>1:
+  L(w):=-zeta'(w)/zeta(w)
+       =sum_(n>=2)Lambda(n)n^(-w).
+
+Define:
+  M_m(w)=sum_(n>=2)Lambda(n)(log n)^m n^(-w).
+
+Termwise differentiation, justified by local uniform absolute
+convergence, gives:
+  L^(m)(w)=(-1)^m M_m(w).
+
+The P-gradient Mangoldt transform is:
+  M_P(s)=sum_(k,m in I)a_(k,m)(P)(-1)^m M_m(s+2k+3).
+
+Therefore the signs cancel exactly:
+  M_P(s)=sum_(k,m in I)a_(k,m)(P)
+                    L^(m)(s+2k+3).
+
+This identity is useful: the P-gradient transform is a finite
+linear combination of shifted derivatives of the ordinary
+logarithmic derivative -zeta'/zeta.
+
+96.2 COMPLETION CORRECTION
+
+Let:
+  Xi(w)=1/2*w*(w-1)*pi^(-w/2)*Gamma(w/2)*zeta(w)
+be the completed xi function, and put:
+  c(w)=1/w+1/(w-1)-(log pi)/2+(1/2)digamma(w/2).
+
+Logarithmic differentiation gives:
+  L(w)=-Xi'(w)/Xi(w)+c(w).
+
+Hence:
+  M_P(s)=sum_(k,m in I)a_(k,m)(P)
+    [ -partial_w^m(Xi'(w)/Xi(w)) + c^(m)(w) ]
+      at w=s+2k+3.
+
+The correction c(w) explicitly contains:
+  - the simple pole factors 1/w and 1/(w-1);
+  - the pi normalization;
+  - the Gamma/digamma contribution.
+
+No correction term is suppressed.
+
+96.3 RH ZERO-RESOLVENT FORM
+
+Assume RH and use the actual multiplicity-indexed zero ordinates
+gamma_i of Xi, with the principal AHVR resolvent identity:
+  Xi'(1/2+x)/Xi(1/2+x)
+    = x * sum_i 1/(x^2+gamma_i^2),
+for x>0, in the exact normalization of the pinned AHVR witness.
+
+Define:
+  S_r(x)=sum_i (x^2+gamma_i^2)^(-r),
+  q_1(x)=xS_1(x),
+  q_(r+1)(x)=d q_r(x)/dx.
+
+For w=s+2k+3 with Re(s)>1, set:
+  x_k=s+2k+5/2,
+so w=1/2+x_k.
+
+Then:
+  partial_w^m(Xi'/Xi)(w)=q_(m+1)(x_k).
+
+Consequently:
+  M_P(s)=sum_(k,m in I)a_(k,m)(P)
+       [ -q_(m+1)(s+2k+5/2)
+         + c^(m)(s+2k+3) ].
+
+This is the exact finite shifted AHVR zero-resolvent jet expression
+for the P-gradient Mangoldt transform, conditional on RH and the
+principal AHVR zero-resolvent identity.
+
+The trace derivatives q_(m+1) are finite polynomials in the
+resolvent power traces S_1,...,S_(m+1), by the recurrence:
+  S_r'(x)=-2r x S_(r+1)(x).
+
+96.4 WHAT THE SHIFT MEANS SPECTRALLY
+
+Each k-channel evaluates the same zero ordinates at a different
+horizontal resolvent parameter:
+  x_k=s+2k+5/2.
+
+Thus the shift 2k+3 is not a relabelling of the zero ordinates and
+not a common scalar factor. It changes the resolvent parameter in
+each channel.
+
+Equivalently, on the vertical line w=1/2+x_k+it, the real part of
+the logarithmic-derivative zero kernel is a Poisson-type smoothing
+at horizontal scale x_k:
+  x_k / (x_k^2+(t-gamma_i)^2),
+up to the exact multiplicity and normalization convention.
+
+For k>=0 and Re(s)>1, x_k>0 and all channels are away from the
+critical boundary. Their zero-side series is controlled by the
+AHVR resolvent at these shifted parameters.
+
+96.5 LIMITATION OF THE EXISTING AHVRPNT WEAK-LIMIT THEOREM
+
+The theorem:
+  principal_zeroCountingMeasure_from_primePowerMoments
+controls the width-to-zero limit of the unshifted principal response
+against each fixed f in C_c(R,R).
+
+It does not automatically imply a limit theorem for the finite
+P-dependent sum of shifted resolvent jets in 96.3.
+
+In particular:
+  - the shifts x_k differ across the finite support;
+  - derivative orders m vary;
+  - the P coefficients are complex in general;
+  - the resulting tests need not be fixed real compactly supported
+    tests in the existing theorem's class;
+  - no uniformity in k,m or in the P-dependent combination is
+    supplied by pointwise fixed-test weak convergence.
+
+A valid adapter must explicitly construct the weighted/shifted
+test class and prove its convergence, tail bounds and correction
+terms. It cannot cite the unshifted principal weak-limit theorem
+alone.
+
+96.6 RELATION-SENSITIVE GAP REMAINS
+
+The identity in 96.3 represents M_P(s) spectrally. It does not show:
+  Relation(P) -> M_P(s)=0.
+
+A numerical relation P(Z)=0 is a scalar value constraint on zeta
+derivatives at the points 2k+3. It does not automatically annihilate
+the shifted logarithmic-derivative jet combination in 96.1.
+
+The exact open analytical statement remains:
+  Relation(P)
+    -> sum_(k,m)a_(k,m)(P)L^(m)(s+2k+3)=0
+       for every Re(s)>1,
+or the weaker finite-square PFA admission from the focused
+RH_AHVR_GP_SQUARE_POLE_CLOSURE dossier.
+
+The zero-resolvent formula is a representation of the target
+transform, not a proof of this relation-sensitive implication.
+
+96.7 TEN-OBLIGATION SUBSPINE — SHIFTED ZERO-RESOLVENT ADAPTER
+
+96.7.01 Derive L^(m)=(-1)^m M_m in the absolute-convergence half-plane.
+96.7.02 Reconcile the P-gradient sign convention.
+96.7.03 Differentiate the completed xi factor and derive c(w).
+96.7.04 Import the actual principal AHVR Xi logarithmic-derivative identity.
+96.7.05 Define x_k=s+2k+5/2 for each finite support coordinate.
+96.7.06 Identify each shifted derivative with q_(m+1)(x_k).
+96.7.07 Express q_(m+1) by finite AHVR power traces.
+96.7.08 Package the finite P-gradient sum with exact coefficients.
+96.7.09 Prove any required shifted-test/weak-limit adapter with uniform tails.
+96.7.10 Separately derive relation-sensitive annihilation or finite-square admission.
+
+96.8 STATUS
+
+Derived on paper:
+  - P-gradient Mangoldt transform as a finite combination of shifted
+    logarithmic-derivative derivatives;
+  - exact Gamma/pole/pi completion correction;
+  - conditional RH/AHVR zero-resolvent jet representation;
+  - identification of each k-shift with a different horizontal
+    resolvent parameter;
+  - precise limitation of the existing fixed-test zero-counting theorem.
+
+Open:
+  - P-dependent shifted-test uniformity if a limiting theorem is used;
+  - exact transfer to the finite square-pole PFA receiver;
+  - relation-sensitive implication from P(Z)=0 to transform
+    annihilation or selected square-residue cancellation.
+
+No new Lean compilation, worker submission, or evidence promotion
+is claimed.
+
+Remaining WX endpoints: 8
