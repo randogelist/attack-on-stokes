@@ -79,3 +79,28 @@ The next authorized prelean check should compile the opt-in root and run
 `ozdi_of_rh_and_cofinal_qqrh`. The new provider
 `RHAndCofinalQQRHToPFA` must remain explicit until its arithmetic derivation
 is supplied.
+
+## 2026-12-18 correction: cofinal QQRH is derived from RH
+
+The earlier sections describing cx_cofinal_qqrh as a separate user-authorized CX are superseded.
+
+The pinned RemoteQQRH source packet is registered as an opt-in library in BKQRH_OZI/lakefile.toml. Its exact source revision is randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS@ae2d1401c94fa8d4c3c2d178d8a2965df0010718. The theorem RHMaster.rh_iff_cofinalSlopeQQRH proves:
+
+    _root_.RiemannHypothesis ↔ RHMaster.CofinalSlopeQQRH.
+
+SelectedAXInputs.lean now aliases the local wedge to AngularMaster.QQRH, imports the canonical source, and derives cofinalQQRH_of_RH. The sequence cofinalQQRHSlope is chosen from that derived theorem. There is no cx_cofinal_qqrh axiom.
+
+The finite A39-A42 and A46 entries are imported theorem results from QQRH.two, QQRH.ten, QQRH.eleven, QQRH.of_sq_lt_122 and RHMaster.QQRH_thirteen. A16 is derived from Mathlib's von-Mangoldt identities. These are no longer duplicated as local axioms.
+
+Only cx_classicalRH remains as a standing CX in this input selection. The finite AX bundle is theorem-derived.
+
+The parent framework does not store cofinal QQRH as an independent input field. It derives it from its classicalRH field and presents both interfaces to the open PFA transfer.
+
+Updated files:
+- PreLean/Spine/SelectedAXInputs.lean
+- PreLean/Framework/AnalyticalArithmeticClosure.lean
+- PreLean/Framework/main.lean
+- PreLean/Framework/AdmissionCheck.lean
+- BKQRH_OZI/lakefile.toml
+
+Status: source prepared/readback only; current expanded target has not been built by a native worker.
