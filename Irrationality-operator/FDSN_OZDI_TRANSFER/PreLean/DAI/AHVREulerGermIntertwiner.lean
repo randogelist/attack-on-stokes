@@ -205,6 +205,33 @@ theorem PNT_DAI_iff_AHVREulerCorrectionBalance :
             ahvrEulerCorrectionCombination P s := by rw [hEq]
       _ = 0 := sub_self _
 
+
+/-- Relation-sensitive balance stated using the explicit conductor-one
+completion/Gamma and principal-pole correction, with no hidden correction
+abbreviation. -/
+def RelationImpliesAHVRExplicitCorrectionBalance : Prop :=
+  ∀ P : Poly, Relation P →
+    ∀ s : ℂ, 1 < s.re →
+      ahvrEulerGermCombination P s =
+        ahvrPrincipalExplicitCorrectionCombination P s
+
+/-- The explicit-correction formulation is equivalent to PNT-DAI.
+It is still the full relation-sensitive admission obligation. -/
+theorem PNT_DAI_iff_AHVRExplicitCorrectionBalance :
+    PNT_DAI ahvrPrincipalMomentData ↔
+      RelationImpliesAHVRExplicitCorrectionBalance := by
+  have hiff :
+      RelationImpliesAHVREulerCorrectionBalance ↔
+        RelationImpliesAHVRExplicitCorrectionBalance := by
+    constructor
+    · intro h P hP s hs
+      rw [← ahvrEulerCorrectionCombination_eq_explicit P s]
+      exact h P hP s hs
+    · intro h P hP s hs
+      rw [ahvrEulerCorrectionCombination_eq_explicit P s]
+      exact h P hP s hs
+  exact PNT_DAI_iff_AHVREulerCorrectionBalance.trans hiff
+
 #check ahvrEulerGermCombination
 #check ahvrEulerCorrectionCombination
 #check ahvrPrincipalExplicitCorrection
@@ -217,9 +244,12 @@ theorem PNT_DAI_iff_AHVREulerCorrectionBalance :
 #check ahvrEulerGermCombination_eq_correction_sub_PGradientMoment
 #check RelationImpliesAHVREulerCorrectionBalance
 #check PNT_DAI_iff_AHVREulerCorrectionBalance
+#check RelationImpliesAHVRExplicitCorrectionBalance
+#check PNT_DAI_iff_AHVRExplicitCorrectionBalance
 
 #print axioms ahvrEulerCorrectionCombination_eq_explicit
 #print axioms ahvrEulerGermCombination_eq_correction_sub_PGradientMoment
 #print axioms PNT_DAI_iff_AHVREulerCorrectionBalance
+#print axioms PNT_DAI_iff_AHVRExplicitCorrectionBalance
 
 end FDSNOZDITransfer.PreLean.DAI
