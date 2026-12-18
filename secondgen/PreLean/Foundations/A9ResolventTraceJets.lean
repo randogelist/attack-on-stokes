@@ -7,7 +7,7 @@ import Mathlib.Analysis.Normed.Algebra.Basic
 
 The general algebra-valued resolvent jet is separated from the
 normal-discrete-spectrum trace-class specialization. The resolvent
-identity is only asserted on an open set contained in the resolvent set.
+identity is only used on an open subset of the resolvent set.
 -/
 
 namespace Secondgen.Foundations.A9
@@ -18,6 +18,7 @@ def resolventFactor (m : ℕ) : ℕ := Nat.factorial m
 def IsResolventFamily
     {A : Type*} [NormedAlgebra ℂ A]
     (U : Set ℂ) (op : A) (R : ℂ → A) : Prop :=
+  IsOpen U ∧
   ∀ z ∈ U, R z * (z • (1 : A) - op) = 1 ∧
            (z • (1 : A) - op) * R z = 1
 
