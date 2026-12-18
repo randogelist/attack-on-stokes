@@ -4448,3 +4448,534 @@ Active WX endpoints remain the eight entries in Section 14:
   8.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+37. TWELFTH-PASS PREINDEX — P-ADMISSION/OZI KINGS ROUTES AND CONDITIONAL TEST
+================================================================================
+
+This pass indexes the earlier KINGS/P-admission implementation families.
+They are retained as related analytical/arithmetic donors, but are not
+silently identified with the canonical CX_01_OZDI natural-index
+P-functional receiver. In particular, OZI and OZDI labels and their
+observable-system definitions must be compared before substitution.
+
+37.1 PAdmissionOZI — CONCRETE ODD-ZETA OBSERVABLE SYSTEM
+
+Root:
+  Irrationality-operator/PAdmissionOZI/main.lean
+  blob:
+    103fc6611373c1ad923cab857a42ac7ff10a1a0c
+
+Imports:
+  Interfaces
+  ConcreteOddZeta
+  AperyMomentState
+  KingsPrimeSeries
+  StrongToWeak
+  WeakToIrrational
+  TranscendenceReceiver
+  Capstone
+  ConcreteCapstone
+
+AperyMomentState.lean
+  blob:
+    665533fd24584698835ccc0ae6385a9f15e4b77d
+  declarations:
+    oddZetaReal
+    oddZeta_im_eq_zero
+    oddZeta_eq_realCast
+    aperyMomentComplex
+    aperyMomentComplex_eq_riemannZeta
+    aperyMomentReal
+    aperyMomentReal_eq_oddZetaReal
+    aperyBaseMass_eq_zetaThree
+
+ConcreteOddZeta.lean
+  blob:
+    441d9654730f53b8774198e8cb50449da7edb6ac
+  declarations:
+    OddZetaPoly
+    oddZetaEval
+    HasPositiveDegree
+    OddZetaObservable
+    observableValue
+    oddZetaObservableSystem
+    OddZetaValueOZI
+    OddZetaAlgebraicIndependence
+    oddZetaValueOZI_iff_algebraicIndependence
+    oddZetaValueOZI_iff_systemOZI
+
+Interfaces.lean
+  blob:
+    0631bf0146fc46f385b8cfaae07044436890de9c
+  declarations:
+    ObservableSystem
+    IsRationalValue
+    WeakAbelianLimit
+    StrongKGRHContinuation
+    StrongKGRHCertificate
+    StrongKGRHZeroFreeCofinal
+    StrongKGRHAnalyticUpgrade
+    StrongKGRHCofinal
+    strongKGRHAnalyticUpgrade_of_initialIdentity
+    strongKGRHAnalyticUpgrade_of_cofinal
+    WeakKingsCofinal
+    PolynomialObservableIrrationality
+    PolynomialObservableTranscendence
+    OZI
+    FactorialCofinality
+    natFactorialCofinality
+    PNTAbelianProvider
+    MinimalPolynomialComposition
+
+37.2 KINGS PRIME SERIES AND STRONG-TO-WEAK ADMISSION
+
+KingsPrimeSeries.lean
+  blob:
+    9f677a0e25655db245f4ae302e4ff0db4bcf87ef
+  declarations:
+    kingsPhase
+    inKingsProgression
+    complex_exp_int_div_phase_eq_one
+    kingsPhase_eq_one_of_rational_on_progression
+    kingsPrimeTerm
+    kingsLogSeries
+    kingsProduct
+    kingsLogDerivativeTerm
+    kingsLogDerivativeSeries
+    KINGSInitialAnalyticAdapter
+    oddZetaKingsLogDerivative
+    kingsLogDerivativeSeries_eq_untwisted_of_rational
+    oddZetaKingsUntwistedLogDerivative
+    kings_rationalPhaseCollapse
+    concreteOddZetaObservableSystem
+    oddZetaValueOZI_iff_concreteSystem
+
+StrongToWeak.lean
+  blob:
+    cf91b336f0843b57cec0d56d531d700cb8a6f9b2
+  declarations:
+    analyticAt_neg_deriv_div
+    weakAbelianLimit_of_continuousAt
+    strongKGRH_implies_weakKings
+
+WeakToIrrational.lean
+  blob:
+    c6622f52c4f5ff0ede8473df8893b2e6662bf83a
+  declaration:
+    weakKings_implies_polynomialIrrationality
+
+TranscendenceReceiver.lean
+  blob:
+    b1059c052f09a348cecb87e13accaf3db86e39ff
+  declarations:
+    irrationality_implies_transcendence
+    transcendence_implies_OZI
+    OZI_implies_transcendence
+    OZI_iff_polynomialObservableTranscendence
+
+Capstone.lean
+  blob:
+    2dbd00ed128577f4b5d667201cda268f41882871
+  declarations:
+    OZI_of_strongKGRH
+    OZI_of_zeroFreeStrongKGRH
+
+ConcreteCapstone.lean
+  blob:
+    d30c9c2c14f96e5eb68207b188d78fe83c05fbfe
+  declarations:
+    oddZetaValueOZI_of_zeroFreeStrongKGRH
+    oddZetaAlgebraicIndependence_of_zeroFreeStrongKGRH
+
+Scope:
+  This route is a strong-KGRH / KINGS prime-series route to an
+  odd-zeta polynomial-observable OZI endpoint. It includes a concrete
+  rational-phase collapse identity and an analytic strong-to-weak
+  Abelian transfer.
+
+  It is not the same Lean definition as CX_01_OZDI.Statement without
+  an explicit theorem identifying the observable polynomial rings,
+  evaluation maps, and quantified index sets. Keep this as a donor
+  route, not a replacement for the canonical natural-index PFA receiver.
+
+37.3 PAdmissionOZIConditional — EXPLICIT TWO-CX CONDITIONAL TEST
+
+Root:
+  Irrationality-operator/PAdmissionOZIConditional/main.lean
+  blob:
+    5adbc986ab13f4f940482d0488cb8898ffc4028a
+
+Spine modules:
+  Statement.lean
+    blob 8a54b02befed99af41af83cd12401829312dff57
+    declarations:
+      oddZetaReal
+      OddZetaPoly
+      oddZetaEval
+      NonconstantObservable
+      IsRationalValue
+      PolynomialObservableIrrationality
+      PolynomialObservableTranscendence
+      OddZetaValueOZI
+      MinimalPolynomialComposition
+      OddZetaAlgebraicIndependence
+      irrationality_implies_transcendence
+      transcendence_implies_OZI
+      oddZetaValueOZI_iff_algebraicIndependence
+
+  KINGSCore.lean
+    blob 7a4e69f9953042d300228a1633438a971c08f713
+    declarations:
+      kingsPhase
+      inKingsProgression
+      complex_exp_int_div_phase_eq_one
+      kingsPhase_eq_one_of_rational_on_progression
+      kingsPrimeTerm
+      kingsLogSeries
+      kingsProduct
+      kingsLogDerivativeTerm
+      kingsLogDerivativeSeries
+      kingsLogDerivativeSeries_eq_untwisted_of_rational
+      oddZetaKingsProduct
+      oddZetaKingsLogDerivative
+      oddZetaKingsUntwistedLogDerivative
+      kings_rationalPhaseCollapse
+      KINGSInitialAnalyticCertificate
+
+  Endpoints.lean
+    blob fa5a7ca6643e4546e0eeec1a8ffac1fd794aaf0a
+    declarations:
+      ZeroFreeKINGSContinuationWitness
+      StrongPolynomialKGRHZeroFreeCofinal
+      WeakAbelianLimit
+      HasZeroWeakKINGSResidue
+      WeakPolynomialKingsAdmission
+      UntwistedKINGS_PNT_AP
+
+  AnalyticBridges.lean
+    blob 09aa8beb1802726a0054dcac4be01ed9bd993822
+    declarations:
+      analyticAt_neg_deriv_div
+      weakAbelianLimit_of_continuousAt
+      weakKINGSResidue_of_zeroFreeContinuation
+      weakPolynomialKingsAdmission_of_C0
+
+  ArithmeticBridge.lean
+    blob f1e71f79bfa07a273c592b7af72b9e27fda72ab0
+    declaration:
+      polynomialObservableIrrationality_of_weakAdmission
+
+  AlgebraicReceiver.lean
+    blob ab7eb4a0909ab65b2e7a066f8efa9365909d055f
+    declaration:
+      minimalPolynomialComposition_of_isAlgebraic
+
+  Assumptions.lean
+    blob db0f76dcbc21684be533aeabf4a51a8b99f1c0e4
+    explicit axioms:
+      CX_STRONG_POLYNOMIAL_KGRH_ZERO_FREE_COFINAL
+      CX_UNTWISTED_KINGS_PNT_AP
+
+  Closure.lean
+    blob 9645fb50b19e7e28c4796c0bf864df02af1f4d41
+    declarations:
+      conditional_formal_closure
+      DUMMY_oddZetaAlgebraicIndependence
+
+Interpretation:
+  The conditional test has exactly two explicit external CX inputs:
+    (1) cofinal zero-free continuation of the fixed KINGS product;
+    (2) fixed-modulus untwisted KINGS PNT-AP residue-one provider.
+  Its source comments classify the intermediate C0->B analytic bridge,
+  rational phase collapse, B->A0 contradiction, and minimal-polynomial
+  composition as theorem declarations.
+
+  This is a conditional formal-closure test. It is not unconditional
+  OZDI and must not be merged into the parent as a proved provider.
+
+================================================================================
+38. THIRTEENTH-PASS PREINDEX — FDSN/OZDI EQUIVALENCE CLOSURE AND FDSP2 BOUNDARY SPECIALIZATION
+================================================================================
+
+38.1 FDSN_OZDI_EQUIVALENCE_CLOSURE — CORE CONDITION
+
+Root:
+  Irrationality-operator/FDSN_OZDI_EQUIVALENCE_CLOSURE/PreLean/main.lean
+  blob:
+    bd7c8fda449de72560278577471637b12b585cee
+
+Condition.lean
+  blob:
+    e4924529f281846520aa53ce1a377ff07811f2a8
+  declarations:
+    RationalGermEndpoint
+    NumericalEndpoint
+    AnalyticRelationDescent
+    NoExceptionalSpecialization
+    PolynomialRelationReflection
+    NumericalFamilyIdentification
+    FDSN_OZDI_FAITHFUL_SPECIALIZATION
+    rationalGerm_iff_numerical
+    noExceptionalSpecialization_iff_numerical
+    numericalEndpoint_iff_OZDI
+    rationalGerm_iff_OZDI
+
+The key theorem rationalGerm_iff_OZDI is conditional on the explicit
+faithful-specialization contract, including analytic relation descent,
+no exceptional specialization, polynomial relation reflection and
+numerical family identification.
+
+38.2 CONDITIONAL EQUIVALENCE RECEIVER
+
+ConditionalEquivalence.lean
+  blob:
+    d2d49088dac9059bb487666c2336ca89ad623e73
+  declarations:
+    numericalOZDI_iff_PFA
+    rationalFDSN_iff_PFA_under_CX
+    conditional_FDSN_PFA_OZDI_equivalence
+    conditional_FDSN_iff_PFA_iff_OZDI
+
+This maps a rational-germ/FDSN endpoint to the canonical PFA/OZDI
+receiver only under the named CX/faithful-specialization assumptions.
+It is an equivalence/receiver layer, not a proof of the specialization.
+
+38.3 FDSN INSTANCE — FDSP2 ODD-JET SLICE
+
+FDSNInstance.lean
+  blob:
+    6b05bdc8b32055cddde3841aa12bff57d5f2426f
+  declarations:
+    OZDIIndex
+    fdsnOddJetSlice
+    fdsnOddJetSlice_injective
+    fdsnOddJetFamily
+    fdsnOddJetFamily_independent_complex
+    actualFDSN_OZDI_FAITHFUL_SPECIALIZATION
+    actualFDSN_rationalShadow_iff_OZDI
+    fdsnOddJet_value_eq_weighted_LSeries
+
+Imports:
+  FRONTDOOR_SPECIALISATION_2.Endpoint_uncompiled
+  FDSN_ARITHMETICS.Spine.RelativeRank
+  Condition
+
+Scope:
+  Restricts the FDSP2 jet family to the odd-zeta coordinate slice and
+  states the actual faithful-specialization package. The family
+  independence theorem is a source theorem at the germ/family level;
+  the numerical OZDI equivalence still consumes the faithful-
+  specialization assumptions.
+
+38.4 FDSP2 DEFORMATION AND BOUNDARY JET
+
+FDSP2Deformation.lean
+  blob:
+    90d3c634c700b50c2491af0f126d2cb2e3dfe4d2
+  declarations:
+    ozdiOddShift
+    zetaRowCoefficient
+    fdsp2SliceCoefficient
+    fdsp2SliceCoefficient_eq_deformedZetaRow
+    FDSP2CoefficientBoundaryLimit
+    FDSP2NoExceptionalBoundaryRelation
+    zetaRowArithmeticFunction
+    zetaRowGermFamily
+    ZetaRowsConvergeRight
+    FDSP2BoundaryFaithfulSpecialization
+
+FDSP2BoundaryJet.lean
+  blob:
+    14cda75e617cd87fae1df841dda08d5ecc6866ec
+  declarations:
+    BoundaryJet
+    boundaryOddJetCoefficient
+    oddZetaDirichletCoefficient
+    boundaryDiagonalScalar
+    boundaryOddJetCoefficient_eq_scaled_zetaRow
+    boundaryDiagonalScalar_ne_zero
+    BoundaryJetPrimeIndependence
+    BoundaryPointRelationReflection
+
+Interpretation:
+  These modules formulate the boundary specialization needed to turn
+  the deformed FDSP2 germ rows into ordinary odd-zeta Dirichlet rows.
+  The boundary limit, no-exceptional-relation, convergence and
+  faithful-specialization predicates remain explicit inputs/contracts
+  where declared. Do not infer the numerical odd-zeta conclusion from
+  germ independence alone.
+
+38.5 FDSP2 FAITHFUL GERM
+
+FDSP2FaithfulGerm.lean
+  blob:
+    18d1d8c44baeeae55b9e8d4c02616f7acfecf827
+  declarations:
+    series_polynomial_relation_iff
+    series_injective_on_convergent
+
+Role:
+  Relates polynomial relations among right-germ series to coefficient
+  identities and injectivity under the stated convergence hypotheses.
+  This is a germ-level faithful-evaluation tool; the boundary
+  specialization remains a separate step.
+
+Evidence:
+  These files are source-prepared PreLean modules. No current native
+  worker receipt for the combined equivalence-closure root was inspected
+  in this pass. Keep the exact source declarations separate from
+  formal verification status.
+
+================================================================================
+39. FOURTEENTH-PASS PREINDEX — FDSP2 HYPERTRANSCENDENCE CORE (21 MODULES)
+================================================================================
+
+Root:
+  Irrationality-operator/FDSP2_HYPERTRANSCENDENCE/main.lean
+  blob:
+    c19382a2572c7cef28ad73480bea55ad59b1efa3
+
+Spine:
+  Irrationality-operator/FDSP2_HYPERTRANSCENDENCE/Spine/
+
+The 21 source modules below are the FDSP2 family/prime-row construction
+donor. This index records principal declarations, not every local lemma.
+
+39.1 LABELS, TWISTS, ORDINARY AND MIXED SERIES
+
+Labels.lean (blob 5cc5914a3f9d5edbc6fe4bd35cd1873b5b0f7b22):
+  Jet, Row, rowShift, rowOrder, jetValue, rowCoeff, jetFactor,
+  amplitude, exponentAt, mode, CompatibleLevel, atExponent,
+  VanishesAtPrimes, VanishesByMode, scale, frozenCoeff, truncation.
+
+Mixed.lean (blob 959f2a987528c15dec4783b7450587538e1ac9b7):
+  Twist, untwisted, characterTwist, transform, transform_untwisted,
+  transform_character, mixedCoeff, mixedCoeff_of_ne_zero,
+  twistedCoeff, mixed_summable, mixed_abscissa_lt_top, mixed_eval,
+  mixed_eventually.
+
+Ordinary.lean (blob 9f58ccf252b35cd29d4fbb4aa495b855003b35f4):
+  Ordinary, ordinary, ordinaryCoeff, ordinaryCoeff_of_ne_zero,
+  ordinary_summable, ordinary_eval.
+
+Characters.lean (blob b3e5d378e63b424839e3ba5314ec26f7ffc4d955):
+  charValue, PrimitiveAt, charLift, charLift_injective,
+  linearIndependent_changeLevel, linearIndependent_units,
+  character_relation.
+
+39.2 WEIGHTS, DECAY AND DILATIONS
+
+Weight.lean (blob 307732e6ba7d300619b7b932a7be8cce93e72d19):
+  weightFunction, weightSeries, weightFunction_eq_sum, weight_radius,
+  weight_hasFPowerSeriesOnBall, weight_entire, weight_hasSum,
+  weight_iteratedDeriv_zero, weight_iteratedDeriv_hasSum,
+  weight_iteratedDeriv_eq_tsum.
+
+Decay.lean (blob cad12f781e34a8ad63ce0ff471290f9ce1e1dae4):
+  coeff, coeff_pos, coeff_geometric, coeff_gaussian_summable,
+  coeff_superGaussian, coeff_summable, no_forward_recurrence,
+  coeff_no_recurrence, coeff_tail_strict.
+
+Dilations.lean (blob cd40f1609dd4e2546bb391d95a68f28f88a3ceda):
+  dilation_bounds.
+
+39.3 MODES, LAGS, RECURRENCE AND REMAINDERS
+
+Modes.lean (blob 6d2df4a323a3b70aa6873de6ecfdae4159655564):
+  mode_small, mode_exact.
+
+ModeSeparation.lean (blob 4d8992f36e6fc7c9117c39a564080dbbea306ebd):
+  modes_vanish.
+
+Recurrence.lean (blob 802ddb1e8806315fc37a136304d2c7f7be8fc91c):
+  no_shifted_relation.
+
+Lags.lean (blob b9ce21fc1f6b7c53281a5859497241eabd25f9f9):
+  jets_vanish.
+
+Remainder.lean (blob 894631e3b8fd8a51a394700c87607f6b5cc00a4e):
+  amplitude_summable, frozenCoeff_hasSum, row_remainder_bound,
+  row_remainder.
+
+Collection.lean (blob 110bbe7e3c9a68e91f226e1d2400e935f7aa3495):
+  collect_modes_at, collect_modes.
+
+39.4 PRIME BOUNDARY AND PRIME CRITERION
+
+PrimeBoundary.lean (blob 9bd2a2a4305969e83d81e8d7a33f963fdb9c6f01):
+  primePhase, apWeight, apWeight_nonneg, apWeight_summable,
+  apAbel, apAbel_phase_tendsto, apWeight_mass_tendsto,
+  apWeight_exceptional_majorant, apAbel_limit_eq_zero,
+  primeFrequency_eq_zero.
+
+PrimeLeibniz.lean (blob 518065c60f4367de640e7c26d9d64cc1cbb0186a):
+  primeLeibniz.
+
+PrimeCriterion.lean (blob b839644bebef2c5f9928b413de5e8c9fa53fbf05):
+  algebraicIndependent_of_primeCoefficients.
+
+OrdinarySeparation.lean (blob 8810808c65e4cfc47a5df9e5ed67288c5b11f190):
+  commonLevel, ordinary_vanish.
+
+39.5 REALIZATION, UNIQUENESS, FAMILY AND FIELD
+
+Realization.lean (blob 34d686baa03884aca0dfc702191b79d12e7c9a23):
+  rightHalf, RightGerm, germ, germ_eq_iff, germ_zero_real,
+  argument, series, ConvergesRight, series_zero_iff, series_aeval,
+  series_independent, argument_transcendental, series_with_argument.
+
+Uniqueness.lean (blob eacfff6e259d357ef2e92e5e3e399a94dd4bcccf):
+  polynomial_LSeries_unique.
+
+Family.lean (blob e9f71b27a5ba4a1aceca7cc66725190ac29866a9):
+  twistedRow, prime_rows_independent, rows_converge, Generator,
+  baseGerm, jetGerm, family, family_independent.
+
+Field.lean (blob 5eff9ff03394cd85d4c5b83181d3a4544b560b20):
+  Generated, Ambient, generator, generated_domain, generatorInField,
+  jetInField, baseInField, coefficientField, fraction_independent.
+
+Role:
+  The FDSP2 core develops weighted mixed Dirichlet coefficients,
+  prime-boundary Abel limits, coefficient uniqueness, linear
+  independence of prime rows, right-half-plane germ independence,
+  and algebraic independence in the generated fraction field.
+
+OZDI adapter:
+  The exact odd-zeta slice is separately implemented in
+  FDSN_OZDI_TRANSFER/PreLean/Framework/FDSP2PrimeRowSlice.lean and
+  FDSN_OZDI_EQUIVALENCE_CLOSURE/PreLean/FDSNInstance.lean.
+  Both require an additional coefficient/faithful-specialization
+  identity to pass from the FDSP2 deformed/germ family to the numerical
+  odd-zeta rows. Do not conflate general FDSP2 hypertranscendence with
+  numerical OZDI.
+
+Evidence boundary:
+  Source modules exist on main. The DAI PreLean audits record the
+  OZDI-specific selected-slice and faithful-specialization packages as
+  prepared/unverified. This pass did not build the FDSP2 root or query
+  a current worker receipt.
+
+================================================================================
+40. FOURTEENTH-PASS STATUS
+================================================================================
+
+This pass adds exact source navigation for:
+  - PAdmissionOZI KINGS/strong-KGRH route;
+  - PAdmissionOZIConditional two-CX test route;
+  - FDSN_OZDI_EQUIVALENCE_CLOSURE faithful-specialization modules;
+  - FDSP2 hypertranscendence core's 21 Lean source modules.
+
+These are adjacent provider/receiver programs, not additional proved
+arrows in the active parent spine. Their theorem contracts, CX inputs,
+and evidence status are kept distinct.
+
+No WX endpoint is closed and no evidence is promoted.
+Active parent remains DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints remain the eight entries in Section 14:
+  8.
+
+Remaining WX endpoints: 8
