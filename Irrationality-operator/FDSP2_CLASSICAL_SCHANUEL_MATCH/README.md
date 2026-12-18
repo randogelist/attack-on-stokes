@@ -59,10 +59,10 @@ constructed family.
 
 ## Spine layout
 
-- `01_Functional.lean`: stable imports and the extracted FDSP2 branch family.
-- `02_PolynomialNontrivial.lean`: analytic polynomial nontriviality.
-- `03_NumericalSpecialization.lean`: common countable exceptional set.
-- `04_SchanuelTransfer.lean`: finite generated field and exact lower bound.
+- `Functional.lean`: stable imports and the extracted FDSP2 branch family.
+- `PolynomialNontrivial.lean`: analytic polynomial nontriviality.
+- `NumericalSpecialization.lean`: common countable exceptional set.
+- `SchanuelTransfer.lean`: finite generated field and exact lower bound.
 - `Main.lean`: public endpoint assembly.
 
 The supporting modules under `PARTIAL_SCHANUEL` are reused without modifying
