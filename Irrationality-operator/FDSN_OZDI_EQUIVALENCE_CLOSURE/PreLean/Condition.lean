@@ -75,9 +75,9 @@ theorem rationalGerm_iff_numerical
   change AlgebraicIndependent ℚ f ↔ AlgebraicIndependent ℚ x
   constructor
   · intro hGerm P hPoint
-    exact hGerm.eq_zero_of_aeval_eq_zero P (hUp (P := P) hPoint)
+    exact (algebraicIndependent_iff.mp hGerm) P (hUp P hPoint)
   · intro hPoint P hGerm
-    exact hPoint.eq_zero_of_aeval_eq_zero P (hDown (P := P) hGerm)
+    exact (algebraicIndependent_iff.mp hPoint) P (hDown P hGerm)
 
 /-- Once FDSP2 has supplied germ algebraic independence, the
 no-exceptional-specialization condition is equivalent to numerical
@@ -94,10 +94,10 @@ theorem noExceptionalSpecialization_iff_numerical
     change AlgebraicIndependent ℚ x
     rw [algebraicIndependent_iff]
     intro P hPoint
-    exact hGerm.eq_zero_of_aeval_eq_zero P (hNo (P := P) hPoint)
+    exact (algebraicIndependent_iff.mp hGerm) P (hNo P hPoint)
   · intro hPoint P hPointRel
     have hPzero : P = 0 :=
-      hPoint.eq_zero_of_aeval_eq_zero P hPointRel
+      (algebraicIndependent_iff.mp hPoint) P hPointRel
     simp [hPzero]
 
 /-- Numerical family indexing transports algebraic independence
