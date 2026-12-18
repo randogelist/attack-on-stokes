@@ -3809,3 +3809,172 @@ and is strictly weaker than every sign-free pair-complexity donor above.
 
 Evidence status: classical RH mathematics + prepared source/theorem-port.
 No current native Lean work pass and no Montgomery closure are claimed.
+
+
+======================================================================
+26. CROSS-BRANCH ATTACHMENT — PNT-DAI EXPONENTIAL-POLYNOMIAL TESTS
+======================================================================
+
+This section records the external PNT-DAI consumer interface. It does
+not change the frozen Montgomery target or its WA07 research content.
+
+26.1 EXACT PNT-DAI KERNEL
+
+For a finite derivative-coordinate set I, let
+  a_(k,m)=partial_(k,m)P(Z),
+  s_k=2k+3,
+  K_(P,s)(t)=sum_(k,m in I)
+      a_(k,m)(-1)^m t^m exp(-(s+s_k)t).
+
+The Mangoldt transform is
+  M_P(s)=sum_(n>=2)Lambda(n)n^(-s)
+      sum_(k,m in I)a_(k,m)(-log n)^m/n^(s_k)
+       = integral K_(P,s)(log x)dpsi(x).
+
+Let
+  R(w)=-zeta'(w)/zeta(w)
+      =sum_(n>=2)Lambda(n)n^(-w), Re(w)>1.
+Then
+  M_m(w)=sum Lambda(n)(log n)^m n^(-w)
+        =(-1)^m R^(m)(w),
+so the PNT-DAI transform has the exact scalar form
+  M_P(s)=sum_(k,m in I)a_(k,m)R^(m)(s+s_k).
+
+This identity is independent of Montgomery. It is the exact
+logarithmic-derivative coordinate adapter.
+
+26.2 WHAT THE ORDINARY MONTGOMERY CAPSTONE SUPPLIES
+
+The current ordinary Montgomery paper capstone is
+  RH + WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+    -> MONTGOMERY_MAXIMAL_PNT.
+
+WA07 is the single ordinary semantic root. Its current sharp
+prepared internal research content is:
+  - upper: CriticalHighShellExactPairDiniLaw (or equivalent
+    canonical upper Dini-ratio formulation);
+  - face: CanonicalFaceCoreDiagonalCofinalSmallDivisor /
+    canonical diagonal face law.
+
+The prepared capstone also has an equivalent canonical diagonal
+source formulation. The WA07 upper and face components are distinct
+internal observables; the sharp face law does not automatically remove
+the upper exact-collision cost. The exact upper research leaf retains
+both exact-collision and nonzero-frequency mixing Dini contributions,
+unless a stronger Sidon/pair-rigidity donor is supplied.
+
+Conditional consequence:
+  MONTGOMERY_MAXIMAL_PNT gives
+    E(t)=O((log log t)^2),
+  where E(t)=e^(-t/2)(psi(e^t)-e^t).
+
+For the PNT-DAI kernel, Re(s)>1 and s_k>=3, hence
+  |e^(t/2)K'_(P,s)(t)|
+    <= C_(P,s)(1+t^M)e^(-(Re(s)+5/2)t)
+for a finite M. Therefore Montgomery's envelope gives the tail bound
+  integral_T^infinity |e^(t/2)E(t)K'_(P,s)(t)|dt
+    <= C_(P,s) integral_T^infinity
+       (1+t^M)(log log(t+3))^2
+       e^(-(Re(s)+5/2)t)dt.
+
+This is an effective tail-control / uniform-integrability adapter
+for the PNT-DAI Stieltjes representation. It can support truncation,
+limit interchange and quantitative error bounds.
+
+It does NOT imply
+  M_P(s)=0.
+The main integral, boundary term and error pairing need not cancel
+merely because E has the Montgomery maximal envelope.
+
+26.3 GRADED AM128 ROUTE
+
+The graded Montgomery capstone is
+  AHVRPNT + RH + AM128-G + AM128-U + AM128-R
+    -> UNIVERSAL_GRADED_MONTGOMERY,
+
+where:
+  AM128-G = AX_AHVR_GRADE_LATTICE_IDENTIFICATION;
+  AM128-U = AX_UNIFORM_EXPLICIT_FORMULA_TAIL;
+  AM128-R = AX_BLOCK_EXTREMAL_RECURRENCE.
+
+All three remain open graded roots in the current Montgomery
+register. The ordinary grade has a separate WA07 route.
+
+Potential PNT-DAI use:
+  if the P-gradient exponential-polynomial kernels can be embedded
+  into the registered AM128 grade space with exact multiplier M0(c),
+  then AM128 may provide grade-uniform tail and phase information
+  for those kernels.
+
+Required new adapter:
+  PNT_DAI_GRADE_IDENTIFICATION:
+    identify K_(P,s) (or its explicit-formula zero-side transform)
+    with a registered grade c, preserving the real-observable
+    convention, normalization, finite support and s-uniformity.
+
+No such adapter is currently established. The AM128 roots do not
+automatically quantify over arbitrary P-gradient kernels.
+
+26.4 CRITICAL-LINE SPECTRAL MISMATCH
+
+The PNT-DAI Dirichlet variable satisfies Re(s)>1, while every
+logarithmic-derivative argument is
+  w=s+2k+3,
+so Re(w)>4.
+
+Thus the relevant R^(m)(w) values lie well to the right of the
+critical strip. Their Dirichlet series and zero-side resolvent
+representations are absolutely convergent by standard zero counting.
+The sharp critical-line pair-sum/extremal machinery in WA07 is not
+needed for this convergence.
+
+Montgomery can sharpen quantitative bounds on the prime-error
+representation, but it does not create an exact algebraic relation
+among the values R^(m)(s+s_k). In particular it cannot infer
+  P(Z)=0 -> M_P(s)=0
+from the maximal PNT envelope alone.
+
+26.5 VALID CROSS-BRANCH ATTACHMENT CONTRACTS
+
+The justified ordinary attachment is:
+  MONTGOMERY_MAXIMAL_PNT
+    -> PNT_DAI_KERNEL_TAIL_CONTROL.
+
+The possible graded attachment, still open, is:
+  UNIVERSAL_GRADED_MONTGOMERY
+    + PNT_DAI_GRADE_IDENTIFICATION
+    -> GRADE_UNIFORM_PNT_DAI_KERNEL_CONTROL.
+
+Neither attachment is the relation-sensitive PNT-DAI theorem.
+That theorem remains a separate input:
+  Relation(P) -> M_P(s)=0 for Re(s)>1.
+
+The cross-branch conclusion is therefore:
+  Montgomery paper closure can supply quantitative control and
+  explicit-formula tail estimates for PNT-DAI tests. It does not,
+  without a new algebraic/spectral identity, supply the required
+  tangency or annihilation.
+
+Evidence:
+  This is an on-paper consumer-interface derivation from the current
+  Montgomery B-Tier contracts and the PNT-DAI kernel identity.
+  No Lean source, native worker result, or theorem certification
+  is claimed.
+
+======================================================================
+27. CROSS-BRANCH STATUS
+======================================================================
+
+Montgomery ordinary:
+  one open semantic root WA07, conditional capstone prepared.
+
+Montgomery graded:
+  three open roots AM128-G/U/R, conditional capstone prepared.
+
+PNT-DAI attachment:
+  ordinary envelope -> exponential tail control (derived);
+  graded kernel identification -> open;
+  relation-sensitive exact cancellation -> open.
+
+No Montgomery endpoint is closed by this external consumer section.
+No DAI target or Montgomery frozen project goal is changed.
