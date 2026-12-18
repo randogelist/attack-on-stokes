@@ -166,3 +166,9 @@ roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNT_HVR_Transport"]
 [[lean_lib]]
 name = "KGRHCXHVRTransportAdmission"
 roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.CX_HVR_Transport_Admission"]
+
+# Explicit [0,1]-HVR Fourier readout attached to normalized KGRH RR coefficients.
+# Isolated pre-Lean target; universal k,L scope is retained.
+[[lean_lib]]
+name = "KGRHAHVRPNTHVRIntervalReadout"
+roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNT_HVR_Interval_Readout"]
