@@ -679,3 +679,77 @@ No polling or restart was performed. Await a matching native receipt
 or a separately requested one-shot status read.
 
 Remaining WX endpoints: 3
+
+
+## 18. Second native attempt — elaboration failure and source repairs
+
+Request:
+  pntdai-ozdi-conditional-e01-module-20261218
+Run:
+  50338903732
+Worker:
+  leaner-e-01
+Source commit:
+  6e9b830e7857fc2bae57ceec661579d79204cad4
+Exit:
+  1, phase build.
+
+The explicit module target resolved and native Lean elaboration began.
+The conditional closure module itself was not reached successfully
+because two imported dependencies failed:
+
+A. AHVRMomentInterchange.lean
+- invalid natural-number negation in the shifted coefficient exponent;
+- fragile rewrite of pGradientRowFunction under LSeries.term;
+- pointwise finite-sum function/application mismatch;
+- wrong direction for summable_norm_iff;
+- finite Fubini goal did not match the inferred finite-sum interchange;
+- shifted real-part side condition was not discharged;
+- PGradientFiniteMomentInterchange was referenced before its declaration.
+
+B. PrimeLift.lean
+- coefficient-at-prime predecessor identity did not normalize
+  the real logarithm, complex logarithm and denominator factorization
+  to the chosen row representation.
+
+Repairs published on main:
+  eeb9c9a1ed403895d3035ccd127c3c049f6914a1
+    shifted coefficient now uses an ordinary denominator power;
+    finite-sum application identity normalized;
+    moment summability uses LSeriesSummable directly;
+    finite Fubini uses an explicit row family;
+    interchange predicate moved before its theorem;
+    shifted real-part side condition made explicit.
+
+  e5c1cfe3e31279d3bffb0e2f6cba680994e48de4
+    prime row written in the exact factorized form produced by the
+    predecessor coefficient expansion.
+
+  0edd87fe83927725e9e48bc3f04e367e9dd464e0
+    single-row term proof uses simp-driven unfolding before the
+    complex-power split.
+
+These are source-level repairs only. They are not yet compiler-verified.
+
+Axiom audit warning:
+  The failed run printed sorryAx among dependencies of the moment
+  reconstruction declarations. The current source files contain no
+  literal sorry/admit in the repaired proof blocks, but the
+  transitive source of sorryAx has not yet been isolated.
+  This must be treated as an unresolved audit issue, not ignored.
+
+## 19. Fresh native retry request
+
+The repaired source revision is:
+  0edd87fe83927725e9e48bc3f04e367e9dd464e0
+
+A fresh immutable request is to target:
+  +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck:leanArts
+on worker:
+  leaner-e-01
+
+The earlier failed requests remain immutable and are not overwritten.
+The retry must compile the two repaired dependencies, then the
+conditional closure module, and emit the requested axiom reports.
+
+Remaining WX endpoints: 3
