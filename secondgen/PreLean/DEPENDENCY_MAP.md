@@ -152,3 +152,13 @@ Poisson-kernel zero-measure sources. AHVRPNT's spectral measure is distinct
 from the GP arithmetic measure. P_COHERENCE must construct a specific
 test-function transform/intertwiner; no direct equality of the two measures
 is assumed.
+
+
+## P-admission constructor boundary
+
+`P_ADMISSION_NODE_CONSTRUCTION.md` records the exact construction route.
+The current `PAdmissionNode` is a data structure carrying explicit
+strict-positivity and Gram-representation witnesses. It is not yet a
+constructor from an arbitrary arithmetic polynomial relation. The missing
+Lean chain is: finite matrix expansion -> strict positive definiteness ->
+matrix invertibility -> Riesz vector (K^{-1}g) -> representation identity.
