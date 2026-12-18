@@ -2776,3 +2776,57 @@ returned no run:
 No runner restart or cache mutation was performed.
 
 Remaining WX endpoints: 3
+
+
+## 37. Montgomery paper-closure attachment to PNT-DAI
+
+The current Montgomery package has two distinct capstones.
+
+Ordinary:
+  RH + WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+    -> MONTGOMERY_MAXIMAL_PNT.
+
+WA07 is one semantic root. Its sharp prepared upper research content
+is the exact pair-collision plus nonzero-mixing Dini cost; its face
+research content is the canonical diagonal/cofinal face small-divisor
+law. The two components are distinct and neither is proved.
+
+Graded:
+  AHVRPNT + RH + AM128-G + AM128-U + AM128-R
+    -> UNIVERSAL_GRADED_MONTGOMERY,
+where AM128-G/U/R are the grade-lattice, uniform explicit-formula
+tail and block-extremal recurrence roots. All three remain open.
+
+For the PNT-DAI finite gradient kernel
+  K_(P,s)(t)=sum_(k,m) a_(k,m)(-1)^m t^m exp(-(s+2k+3)t),
+the exact transform is
+  M_P(s)=sum_(k,m) a_(k,m)R^(m)(s+2k+3),
+  R(w)=-zeta'(w)/zeta(w).
+
+Under the ordinary Montgomery maximal envelope
+  E(t)=O((log log t)^2),
+the error pairing has an exponentially convergent tail:
+  integral_T^infinity |e^(t/2)E(t)K'_(P,s)(t)|dt
+    <= C_(P,s) integral_T^infinity
+      (1+t^M)(log log(t+3))^2
+      exp(-(Re(s)+5/2)t)dt
+for Re(s)>1.
+
+Thus ordinary Montgomery closure supplies PNT-DAI kernel tail
+control, truncation estimates and limit-interchange support.
+
+It does not imply M_P(s)=0. The PNT-DAI relation-sensitive
+annihilation remains an independent theorem.
+
+The graded route could provide stronger uniform control only after a
+new PNT_DAI_GRADE_IDENTIFICATION embeds these finite
+exponential-polynomial kernels into the registered AM128 grade
+space with exact normalization and s-uniformity. No such adapter
+is currently established.
+
+The valid attachment is therefore:
+  Montgomery ordinary closure -> PNT_DAI_KERNEL_TAIL_CONTROL;
+not:
+  Montgomery -> PNT_DAI_RELATION_MOMENT_ANNIHILATION.
+
+Remaining WX endpoints: 3
