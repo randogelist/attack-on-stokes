@@ -1,5 +1,4 @@
-import FDSN_OZDI_TRANSFER.PreLean.AX_main
-import FDSN_OZDI_PRIME_LIFT.PrimeLift
+import FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence
 
 /-!
 # P-gradient / principal AHVR prime-power moment adapter
