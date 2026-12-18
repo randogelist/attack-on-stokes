@@ -202,6 +202,44 @@ theorem finiteMomentFubini_of_summability
   simpa only [smul_eq_mul] using
     h.const_smul (gradient P i * ((-1 : ℂ) ^ i.2))
 
+/-- The P-gradient Dirichlet coefficient sequence is absolutely
+summable at s=2. This follows by finite summation of the individually
+summable shifted logarithmic moments and the pointwise row identity. -/
+theorem pGradientDirichletCoeff_summable (P : Poly) :
+    LSeriesSummable (pGradientDirichletCoeff P) (2 : ℂ) := by
+  have hrows :
+      ∀ i ∈ P.vars,
+        Summable (fun n : ℕ =>
+          gradient P i * ((-1 : ℂ) ^ i.2) *
+            principalMomentTerm i.2
+              ((2 : ℂ) + (2 * i.1 + 3 : ℕ)) n) := by
+    intro i hi
+    have hs : 1 < (((2 : ℂ) + (2 * i.1 + 3 : ℕ)).re) := by
+      norm_num
+    have h := principalMomentSummability_derived i.2
+      ((2 : ℂ) + (2 * i.1 + 3 : ℕ)) hs
+    simpa only [smul_eq_mul, mul_assoc] using
+      h.const_smul (gradient P i * ((-1 : ℂ) ^ i.2))
+  have hsum :
+      Summable (fun n : ℕ =>
+        ∑ i ∈ P.vars,
+          gradient P i * ((-1 : ℂ) ^ i.2) *
+            principalMomentTerm i.2
+              ((2 : ℂ) + (2 * i.1 + 3 : ℕ)) n) := by
+    exact summable_sum hrows
+  have hpoint := pointwiseIdentity_of_rowIdentities
+    singleRowTermIdentity_derived predecessorCoefficientIdentity_derived
+  have hcoeff :
+      (fun n : ℕ =>
+        ∑ i ∈ P.vars,
+          gradient P i * ((-1 : ℂ) ^ i.2) *
+            principalMomentTerm i.2
+              ((2 : ℂ) + (2 * i.1 + 3 : ℕ)) n) =
+      LSeries.term (pGradientDirichletCoeff P) (2 : ℂ) := by
+    funext n
+    simpa [pGradientDirichletCoeff] using hpoint P (2 : ℂ) n
+  exact hsum.congr hcoeff
+
 /-- The AHVR moment identity plus finite Fubini gives the exact
 finite-moment interchange used by the P-gradient reconstruction. -/
 theorem finiteMomentInterchange_of_fubini
@@ -256,6 +294,7 @@ theorem pGradientMomentReconstruction_of_finite_interchange
 #check vonMangoldt_abscissa_le_one
 #check principalMomentSummability_derived
 #check finiteMomentFubini_of_summability
+#check pGradientDirichletCoeff_summable
 #check PGradientFiniteMomentFubini
 #check finiteMomentInterchange_of_fubini
 #check PGradientFiniteMomentInterchange
@@ -265,6 +304,7 @@ theorem pGradientMomentReconstruction_of_finite_interchange
 #print axioms pointwiseIdentity_of_rowIdentities
 #print axioms principalMomentSummability_derived
 #print axioms finiteMomentFubini_of_summability
+#print axioms pGradientDirichletCoeff_summable
 #print axioms pGradientMomentReconstruction_of_finite_interchange
 
 end FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
