@@ -78,7 +78,10 @@ theorem exists_ahvr_ratio_limit (I : Finset Index) (p : Poly)
   rw [div_self hk, one_mul] at h
   refine ⟨k, hp, hk, h.congr' ?_⟩
   filter_upwards [ahvr_eventually_nonzero I p hg] with r hr
-  simp only [Function.comp_apply, pow_succ]
+  change ((ahvrResponseSeq I p (r + 1) / (point k : ℂ) ^ (r + 1)) /
+    (ahvrResponseSeq I p r / (point k : ℂ) ^ r)) * (point k : ℂ) =
+      ahvrResponseSeq I p (r + 1) / ahvrResponseSeq I p r
+  rw [pow_succ]
   field_simp
 
 /-- Infinitely many exact zeros, even at arbitrarily sparse shifts, suffice. -/

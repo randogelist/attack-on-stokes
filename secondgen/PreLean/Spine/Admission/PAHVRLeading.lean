@@ -41,7 +41,7 @@ theorem gp_leading_limit (b : ℕ → ℂ) (hb : Summable (fun n => ‖b n‖))
       · simp only [hk n h, zero_mul, if_neg h.ne]
         exact tendsto_const_nhds
       · subst n
-        simp only [hq, one_pow, mul_one, if_pos rfl]
+        simp only [hq, one_pow, mul_one]
         exact tendsto_const_nhds
       · simpa only [if_neg h.ne', mul_zero] using
           (tendsto_pow_atTop_nhds_zero_of_norm_lt_one (hlt n h)).const_mul (b n)

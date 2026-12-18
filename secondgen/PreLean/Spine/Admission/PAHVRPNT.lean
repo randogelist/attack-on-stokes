@@ -175,6 +175,49 @@ theorem exists_ahvr_finite_transfer (I : Finset Index) (B : ℕ) :
     apply W.injective
     rw [LinearEquiv.trans_apply, W.apply_symm_apply, hgrad, ahvrSamples_eq, hW]
 
+/-- A single exponential threshold works for every polynomial on I.
+Any arithmetic cutoff admitting a left inverse supplies such a threshold. -/
+theorem ahvr_threshold_of_cutoff {I : Finset Index} (q : I → ℕ) (N : ℕ)
+    (D : (I → ℂ) ≃ₗ[ℂ] (I → ℂ))
+    (hD : ∀ p : Poly, D (ahvrCutoffSamples q N p) = ahvrGradient I p) (p : Poly) :
+    (∃ᶠ r in atTop, ‖ahvrResponseSeq I p r‖ ≤ point N ^ r) ↔
+      ∀ i ∈ I, gradient p i = 0 := by
+  have hpos (n : ℕ) : 0 < point n := by unfold point; positivity
+  constructor
+  · intro h i hi
+    by_contra hne
+    obtain ⟨k, _, hmin, hk, ht⟩ := exists_ahvr_leading_prime_power I p ⟨i, hi, hne⟩
+    have hlt : k < N := by
+      by_contra! hle
+      have hy : ahvrCutoffSamples q N p = 0 := by
+        funext j
+        change (∑ n ∈ Finset.range N, mangoldtBeta I p n * (point n : ℂ) ^ q j) = 0
+        apply Finset.sum_eq_zero
+        intro n hn
+        rw [hmin n ((Finset.mem_range.mp hn).trans_le hle), zero_mul]
+      have hg := hD p
+      rw [hy, map_zero] at hg
+      exact hne (congrFun hg.symm ⟨i, hi⟩)
+    have hratio := tendsto_pow_atTop_nhds_zero_of_lt_one
+      (div_nonneg (hpos N).le (hpos k).le)
+      ((div_lt_one (hpos k)).mpr (point_strictAnti hlt))
+    apply h
+    filter_upwards [hratio.eventually_lt ht.norm (norm_pos_iff.mpr hk)] with r hr
+    rw [div_pow, norm_div, norm_pow, Complex.norm_of_nonneg (hpos k).le] at hr
+    exact not_le.mpr ((div_lt_div_iff_of_pos_right (pow_pos (hpos k) r)).mp hr)
+  · intro hg
+    exact ((ahvr_frequently_zero_iff I p).mpr hg).mono fun r hr => by
+      rw [hr, norm_zero]
+      exact pow_nonneg (hpos N).le r
+
+theorem exists_ahvr_single_threshold (I : Finset Index) :
+    ∃ N : ℕ, ∀ p : Poly,
+      (∃ᶠ r in atTop, ‖ahvrResponseSeq I p r‖ ≤ point N ^ r) ↔
+        ∀ i ∈ I, gradient p i = 0 := by
+  obtain ⟨q, _, _, _, _, N, _, hN⟩ := exists_ahvr_finite_transfer I 0
+  obtain ⟨D, _, hD, _⟩ := hN N le_rfl
+  exact ⟨N, ahvr_threshold_of_cutoff q N D (fun p => (hD p).1)⟩
+
 /-- Exact cancellation on any unbounded set of even shifts for each
 relation is equivalent to algebraic independence of the evaluated jets. -/
 theorem algebraicIndependent_iff_ahvr_recurrence :
@@ -202,5 +245,25 @@ theorem algebraicIndependent_iff_ahvr_small_subsequences :
   rw [algebraicIndependent_iff_ahvr_recurrence]
   exact forall_congr' fun I => forall_congr' fun p => forall_congr' fun _ =>
     (ahvr_frequently_zero_iff I p).trans (ahvr_small_subsequence_iff I p).symm
+
+/-- A single explicit tolerance sequence, independent of I and p.
+The numerical smallness of relation responses remains an open hypothesis. -/
+theorem algebraicIndependent_iff_ahvr_diagonal :
+    AlgebraicIndependent ℚ zetaJet ↔
+      ∀ (I : Finset Index) (p : Poly), FiniteRelation I p →
+        ∃ᶠ r in atTop, ‖ahvrResponseSeq I p r‖ ≤ point r ^ r := by
+  rw [algebraicIndependent_iff_ahvr_recurrence]
+  constructor
+  · intro h I p hp
+    exact (h I p hp).mono fun r hr => by
+      rw [hr, norm_zero]
+      exact pow_nonneg (point_mem r).1 r
+  · intro h I p hp
+    obtain ⟨N, hN⟩ := exists_ahvr_single_threshold I
+    apply (ahvr_frequently_zero_iff I p).mpr
+    apply (hN p).mp
+    refine ((eventually_ge_atTop N).and_frequently (h I p hp)).mono ?_
+    intro r hr
+    exact hr.2.trans (pow_le_pow_left₀ (point_mem r).1 (point_strictAnti.antitone hr.1) r)
 
 end Secondgen.Admission
