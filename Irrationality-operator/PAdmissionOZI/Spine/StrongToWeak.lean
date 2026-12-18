@@ -31,7 +31,7 @@ theorem weakAbelianLimit_of_continuousAt
   have hright :
       Tendsto D (nhdsWithin 1 (Set.Ioi 1)) (𝓝 (D 1)) :=
     hD.tendsto.comp hid
-  change Tendsto
+  change Filter.Tendsto
     (fun σ : ℝ => ((σ - 1 : ℝ) : ℂ) * D σ)
     (nhdsWithin 1 (Set.Ioi 1)) (𝓝 (0 : ℂ))
   simpa using hleft.mul hright
@@ -54,6 +54,7 @@ theorem strongKGRH_implies_weakKings
       (fun z : ℂ =>
         -deriv hcert.continuation z / hcert.continuation z) 1 :=
     analyticAt_neg_deriv_div hHanalytic hHzero
+  obtain ⟨hcert⟩ := hcert
   have hDext : ContinuousAt Dext 1 := by
     exact hDanalytic.continuousAt.comp
       Complex.continuous_ofReal.continuousAt
