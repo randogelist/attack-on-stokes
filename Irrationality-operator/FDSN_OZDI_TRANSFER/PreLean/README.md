@@ -1,0 +1,56 @@
+# FDSN_OZDI_TRANSFER — PreLean package
+
+Status: assembled source candidate; NOT COMPILED.
+Branch: main.
+Target package: BKQRH_OZI, opt-in library.
+Module root: FDSN_OZDI_TRANSFER.PreLean.main.
+Default target unchanged.
+
+## Contents
+
+- main.lean — opt-in PreLean root.
+- Spine/StructuralEquivalence.lean — composes existing OZDI source
+  lemmas into OZDI ↔ FunctionalAnnihilation.
+- Spine/RHInterface.lean — defines the literal classical RH input
+  and the explicit missing RHToPFA provider interface.
+
+## Proof architecture
+
+The structural equivalence uses:
+1. S01 polynomial descent;
+2. S02b natural-index coefficient separation;
+3. S02a coefficient summability;
+4. S04c/S04d scaled boundary recovery;
+5. R05 FunctionalAnnihilation and OZDI -> PFA.
+
+The coefficient witness is a natural index, not necessarily a prime.
+This is sufficient because the P-functional has a pole at every
+positive integer square. The package does not force the FDSP2
+twistedRow theorem to match the OZDI q-family.
+
+The RH interface is intentionally open:
+
+  RHToPFA := ClassicalRH -> FunctionalAnnihilation.
+
+The theorem ozdi_of_rh_transfer consumes an explicit proof of that
+provider. It does not derive the provider from RH.
+
+## Dependencies
+
+The source is intended to compile inside the existing BKQRH_OZI
+Lake package, which already declares the CX_01_OZDI library and
+pins Mathlib. The FDSN_OZDI_TRANSFER_PreLean library is registered
+as opt-in and does not change defaultTargets.
+
+No dependency on the separate FDSN_ARITHMETICS Lake package or
+The_end_of_rh Lake package is added. FDSN_ARITHMETICS remains the
+parent arithmetic context; the current OZDI natural-index separation
+is imported from CX_01_OZDI. Classical RH is referred to directly
+through Mathlib's RiemannHypothesis.
+
+## Evidence
+
+No Lean execution was performed. Imported S01/S02a/S02b/S04c/S04d/R05
+files are candidate source and must be checked at the pinned native
+toolchain. The structural theorem is a prelean composition, not a
+kernel-verified theorem. The RH-to-PFA result remains open.
