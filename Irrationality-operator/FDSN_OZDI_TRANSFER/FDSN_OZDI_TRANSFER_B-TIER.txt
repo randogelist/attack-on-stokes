@@ -1094,3 +1094,45 @@ dependent on classical RH and the two explicit CX assumptions; the
 AHVRPNT spectral identification remains an integration obligation.
 
 Remaining WX endpoints: 1
+
+
+## 34. Repaired conditional P-admission retry admitted to native Worker 01
+
+Fresh immutable request:
+  request_id = p-admission-conditional-e01-r3
+  repository = randogelist/attack-on-stokes
+  source_commit = 20db716dee4261586a4247b88cdfdbc84d6e0a25
+  package = BKQRH_OZI
+  target = +FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalAdmissionCheck:leanArts
+  worker = leaner-e-01
+
+The request was published to randogelist/test/main and read back.
+All five request fields match the intended source/package/target/worker
+binding. The previous failed request r2 is preserved as immutable history.
+
+The retry contains these repairs:
+- PrimeLift reduced to the exact finite prime-row witness and coefficient
+  identity needed by the minimal-relation receiver;
+- malformed row expression and existential proof corrected;
+- unused derivation/algebraic-independence adapters removed from this
+  target closure;
+- broad AX_main/SelectedAXInputs/RemoteQQRH imports removed from the
+  conditional moment target;
+- RH-to-moment annihilation retained as explicit CX-PFA-01;
+- prime-row linear independence retained as explicit CX-PFA-02;
+- Lake roots/globs narrowed to the exact conditional dependency modules;
+- precise L-series import added to the AHVR moment adapter.
+
+Execution:
+  SUBMITTED = confirmed by publication/readback.
+  QUEUED = UNKNOWN.
+  RUNNING = UNKNOWN.
+  FINISHED = UNKNOWN.
+
+No status polling or result inference is made. The source remains
+uncompiled until a matching request-bound native result is observed.
+A successful work check will still require inspection of the actual
+`#print axioms` output. The theorem remains conditional on classical RH
+and CX-PFA-01/CX-PFA-02.
+
+Remaining WX endpoints: 1
