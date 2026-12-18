@@ -238,7 +238,7 @@ theorem pGradientDirichletCoeff_summable (P : Poly) :
       LSeries.term (pGradientDirichletCoeff P) (2 : ℂ) := by
     funext n
     simpa [pGradientDirichletCoeff] using hpoint P (2 : ℂ) n
-  exact hsum.congr hcoeff
+  exact hsum.congr (fun n => congrFun hcoeff n)
 
 /-- The AHVR moment identity plus finite Fubini gives the exact
 finite-moment interchange used by the P-gradient reconstruction. -/
