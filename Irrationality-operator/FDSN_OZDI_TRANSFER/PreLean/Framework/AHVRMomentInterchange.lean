@@ -28,19 +28,46 @@ def principalMomentTerm (r : ℕ) (s : ℂ) (n : ℕ) : ℂ :=
 /-- The ordinary single-coordinate P-gradient Dirichlet coefficient,
 including its von-Mangoldt weight. -/
 def pGradientRowFunction (P : Poly) (i : Index) : ℕ → ℂ :=
-  fun j =>
-    (ArithmeticFunction.vonMangoldt j : ℂ) *
-      (gradient P i *
-        (((-Real.log ((j : ℝ) + 1)) ^ i.2 : ℝ) : ℂ) /
-        (((j : ℂ) + 1) ^ (2 * i.1 + 3)))
+  fun n =>
+    if n = 0 then 0 else
+      (-Complex.log (n : ℂ)) ^ i.2 *
+        ((ArithmeticFunction.vonMangoldt n : ℂ) * gradient P i) *
+        (n : ℂ) ^ (-(2 * i.1 + 3 : ℕ))
 
-/-- Single-row term identity. This is the only place where the complex
-logarithm, real logarithm, sign and cpow shift have to be reconciled. -/
+/-- Single-row term identity. The complex-log sign and the
+shifted complex power are handled directly, following the existing
+ordinary L-series coefficient calculation. -/
 def PGradientSingleRowTermIdentity : Prop :=
   ∀ (P : Poly) (i : Index) (s : ℂ) (n : ℕ),
     gradient P i * ((-1 : ℂ) ^ i.2) *
       principalMomentTerm i.2 (s + (2 * i.1 + 3 : ℕ)) n =
     LSeries.term (pGradientRowFunction P i) s n
+
+private theorem principalMoment_logMul (r : ℕ) (n : ℕ) :
+    (LSeries.logMul^[r]
+      (fun j : ℕ => (ArithmeticFunction.vonMangoldt j : ℂ))) n =
+        Complex.log (n : ℂ) ^ r *
+          (ArithmeticFunction.vonMangoldt n : ℂ) := by
+  induction r with
+  | zero => simp
+  | succ r ih =>
+      rw [Function.iterate_succ_apply', LSeries.logMul, ih, pow_succ', mul_assoc]
+
+/-- The single-row identity is a direct LSeries term calculation; no
+P-admission or AHVRPNT zero-measure input is used here. -/
+theorem singleRowTermIdentity_derived :
+    PGradientSingleRowTermIdentity := by
+  intro P i s n
+  rcases eq_or_ne n 0 with rfl | hn
+  · simp [principalMomentTerm, pGradientRowFunction]
+  · rw [principalMomentTerm, LSeries.term_of_ne_zero hn,
+      pGradientRowFunction, if_neg hn, LSeries.term_of_ne_zero hn]
+    rw [← principalMoment_logMul]
+    rw [Complex.cpow_add s (2 * i.1 + 3 : ℂ)
+      (Nat.cast_ne_zero.mpr hn), Complex.cpow_neg,
+      ← neg_one_mul (Complex.log (n : ℂ)), mul_pow]
+    simp only [div_eq_mul_inv, mul_inv_rev, mul_assoc, mul_comm, mul_left_comm]
+    ring
 
 /-- Predecessor-index coefficient identity. At j>0 it is the definition
 of coefficient after rewriting (j-1)+1=j. At j=0 the von-Mangoldt
@@ -137,6 +164,7 @@ theorem pGradientMomentReconstruction_of_finite_interchange
 #check principalMomentTerm
 #check pGradientRowFunction
 #check PGradientSingleRowTermIdentity
+#check singleRowTermIdentity_derived
 #check PGradientPredecessorCoefficientIdentity
 #check pointwiseIdentity_of_rowIdentities
 #check PGradientFiniteMomentFubini
@@ -144,6 +172,7 @@ theorem pGradientMomentReconstruction_of_finite_interchange
 #check PGradientFiniteMomentInterchange
 #check pGradientMomentReconstruction_of_finite_interchange
 
+#print axioms singleRowTermIdentity_derived
 #print axioms pointwiseIdentity_of_rowIdentities
 #print axioms pGradientMomentReconstruction_of_finite_interchange
 
