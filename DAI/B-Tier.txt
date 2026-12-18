@@ -16575,3 +16575,222 @@ No P-admission source endpoint is promoted to BX or Lean-verified here.
 No relation-sensitive admission or OZDI conclusion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+133. CORRECTIONS AND SOURCE-FAITHFUL CONSTRUCTOR — FINITE-CUTOFF P-ADMISSION
+================================================================================
+
+This section makes two corrections required by the actual
+Secondgen Lean interfaces and gives the direct finite-cutoff
+construction of PAdmissionNode.
+
+133.1 CORRECTION TO SECTION 131.3: CENTERED COVARIANCE AT GENERAL k
+
+Let:
+  Z0=ζ(3),
+  ell_p=-log(1-p^(-3)),
+  g_p(s)=log(1-p^(-s)),
+  h_p(n)=H_(v_p(n)),
+  u_p=h_p-ell_p.
+
+The exact identity is:
+  sum_(n>=1) h_p(n)n^(-s)=ζ(s)g_p(s)
+for Re(s)>1.
+
+For phi_(k,m)(n)=n^(-2k)(-log n)^m and s_k=2k+3:
+  <h_p,phi_(k,m)>_(L²(ν))
+    =1/Z0 * d^m/ds^m[ζ(s)g_p(s)]_(s=s_k).
+
+Also:
+  Eν(phi_(k,m))=ζ^(m)(s_k)/Z0,
+  Eν(h_p)=ell_p.
+
+Therefore the exact centered covariance is:
+  K_p(k,m):=<u_p,phi_(k,m)>
+    =-1/Z0 * (
+       d^m/ds^m[ζ(s)g_p(s)]_(s=s_k)
+       +ell_p ζ^(m)(s_k)
+      ).
+
+Expanding by Leibniz:
+  K_p(k,m)
+    =-1/Z0 * (
+       ζ^(m)(s_k)(g_p(s_k)+ell_p)
+       +sum_(r=1)^m binom(m,r)
+          ζ^(m-r)(s_k)g_p^(r)(s_k)
+      ).
+
+In particular:
+  K_p(k,0)
+    =ζ(s_k)/Z0 * (ell_p-ell_(p,k)),
+where:
+  ell_(p,k)=-log(1-p^(-s_k)).
+
+Thus K_p(k,0)=0 only when k=0 (so s_k=3), not for general k.
+The statement in Section 131.3 that every undifferentiated
+coordinate has zero centered single-prime covariance was false.
+For k>0 the covariance is generally nonzero.
+
+The first-chaos Gram and the orthogonal decomposition remain valid
+when K_p is defined by this corrected covariance. Section 131.6's
+general formula E_all(a)=Z0² sum_p |<u_p,f_a>|² remains valid
+for homogeneous relations, but its coordinate evaluation must use
+the corrected K_p(k,m).
+
+133.2 CORRECTION TO THE INFINITE-GRAM SHORTCUT IN SECTION 132
+
+The existing Lean structure PAdmissionNode does not use the
+infinite Gram:
+  C_I(i,j)=ζ^(m_i+m_j)(3+2k_i+2k_j)/ζ(3).
+
+It uses the actual finite truncation:
+  K_(I,N)(i,j)
+    =sum_(n in range N) weight(n)
+       *feature(i,n)*feature(j,n),
+where:
+  weight(n)=1/(n+1)^3,
+  feature((k,m),n)=(-log(n+1))^m/(n+1)^(2k).
+
+Therefore the constructor must use a finite cutoff N_I and the
+finite matrix K_(I,N_I). The infinite Gram inverse is not a direct
+inhabitant of the current PAdmissionNode fields.
+
+133.3 FINITE-CUTOFF POSITIVITY
+
+Fix finite I with d=|I| and distinct coordinates.
+By prime/natural-row feature independence (Section 21 of
+secondgen/P_NATIVE_IDENTIFIED_B-TIER.txt), the vectors:
+  Phi(n)=(feature(i,n))_(i in I), n>=0,
+span R^I.
+
+Finite-dimensional basis extraction gives n_1,...,n_d such
+that:
+  Phi(n_1),...,Phi(n_d)
+are linearly independent.
+
+Set:
+  N_I=1+max_j n_j.
+
+For every N>=N_I and every real c supported nontrivially on I:
+  gramQuadratic(N,I,c)
+    =sum_(n in range N)weight(n)*(sum_(i in I)c_i feature(i,n))²
+    >0.
+
+Indeed, if the sum were zero, every nonnegative summand would
+vanish. In particular it would vanish at n_1,...,n_d. The
+invertible sample matrix then forces c|_I=0, contradiction.
+
+This proves exactly the strict-positivity field required by
+PAdmissionNode. It is the finite-cutoff statement, not merely
+positivity of the infinite limit.
+
+133.4 SOURCE-FAITHFUL FINITE RIESZ CONSTRUCTOR
+
+Let:
+  K=K_(I,N), N>=N_I,
+  a_i=gradient(P,i).
+
+For the untwisted zeta branch, a_i is real because every
+zeta derivative at s_i>1 is real and P has rational coefficients.
+
+The matrix K is real symmetric positive definite, hence invertible.
+Define the real coefficient vector:
+  u=K^(-1)a.
+
+Then:
+  K u=a.
+
+By symmetry:
+  u^T K=a^T.
+
+For any complex tangent h:
+  gramPairing(N,I,(u as C),h)
+    =sum_(i,j in I)u_i h_j K(i,j)
+    =sum_(j in I)(K u)_j h_j
+    =sum_(j in I)a_j h_j
+    =PFunctional(I,P,h).
+
+This is exactly the complex-bilinear convention of the existing
+PFunctional and GPFiniteGram sources. No conjugation of h or a is
+inserted.
+
+Thus the Riesz coefficients field of PAdmissionNode can be filled
+by the complex cast of the finite real inverse-Gram vector u.
+
+The separate gramCoefficients field may be populated by an explicitly
+chosen real vector (for example u); its positivity theorem is
+the universal finite-cutoff positivity from 133.3. It must not be
+confused with the complex RieszCoefficients field.
+
+133.5 DIRECT CONSTRUCTOR CONTRACT
+
+For finite I, polynomial P, relation proof, support proof, tangent h,
+and N>=N_I, the constructor must produce:
+  - coordinates := I;
+  - polynomial := P;
+  - relation := supplied proof of evalP(P)=0;
+  - support := supplied SupportedOn I P proof;
+  - tangent := h;
+  - gramCutoff := N;
+  - gramCoefficients := chosen real vector;
+  - gramPositiveDefinite := theorem 133.3;
+  - rieszCoefficients := (K_(I,N)^(-1)a_P : I -> C);
+  - gramRepresentation := theorem 133.4.
+
+This replaces the witness-carrying use pattern with a constructor
+whose positivity and Riesz fields are consequences of the finite
+GP feature matrix and the evaluated gradient.
+
+The relation and support proofs remain genuine inputs; the
+constructor does not prove that a relation exists or that the
+P-functional vanishes.
+
+133.6 EXACT LIMIT OF THIS CONSTRUCTION
+
+The constructor establishes native P-admission:
+  PFunctional = finite GP Gram pairing.
+
+It does not establish relation-sensitive arithmetic admission:
+  Relation(P) -> PFunctional(I,P,h)=0
+for a separating family of arithmetic/spectral tangents h.
+
+That second theorem remains the open OZDI-strength bridge.
+The distinction is preserved.
+
+133.7 TEN-OBLIGATION SUBSPINE — FINITE PAdmissionNode CONSTRUCTOR
+
+133.7.01 Fix finite support I and its feature indexing convention.
+133.7.02 Import the natural-row feature independence theorem.
+133.7.03 Extract d independent sample rows.
+133.7.04 Set N_I above every selected sample index.
+133.7.05 Prove strict positivity of gramQuadratic for every N>=N_I.
+133.7.06 Identify the finite Gram matrix with gramFinite.
+133.7.07 Prove real symmetry and invertibility.
+133.7.08 Prove realness of the evaluated zeta gradient.
+133.7.09 Define u=K^(-1)a and prove the complex-bilinear
+         gramPairing representation.
+133.7.10 Instantiate PAdmissionNode and separately retain the
+         relation-sensitive P-functional annihilation obligation.
+
+133.8 STATUS
+
+Derived on paper:
+  - correction of the general-k centered covariance formula;
+  - exact finite-cutoff positivity matching GPFiniteGram;
+  - finite inverse-Gram Riesz vector;
+  - exact complex-bilinear pairing matching the Lean source;
+  - complete field-by-field PAdmissionNode constructor contract.
+
+Open:
+  - formalize finite sample-row extraction and cutoff positivity;
+  - formalize finite matrix inversion and the constructor in Lean;
+  - verify exact finite-support and index coercions;
+  - prove relation-sensitive P-functional annihilation from an
+    independent PNT-DAI/AHVR/GP provider.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+No OZDI conclusion is claimed.
+
+Remaining WX endpoints: 8
