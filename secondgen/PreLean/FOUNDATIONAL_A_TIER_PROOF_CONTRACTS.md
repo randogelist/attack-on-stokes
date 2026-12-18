@@ -280,3 +280,16 @@ Integration checks:
 - No package dependency, Lean toolchain pin, or existing source target was changed.
 
 This adds a single integration seam for a later native build. It does not assert that the imported modules elaborate; only an authorized native worker build can establish that.
+## Pre-Lean correction round 4 — diagnostics-driven API alignment
+
+Corrections are based on the exact Leaner 4.33.0 compiler messages from the prior disjoint batch:
+
+- A2: removed the unresolved `MvPolynomial.eval₂` constant from the theorem contract. Replaced it with an explicit `JetEvaluation` ring-hom interface carrying the required generator values. The actual `eval₂`/`eval₂Hom` adapter remains a separate pinned-API obligation rather than a false assumption about its exported name.
+- A5: replaced real-power application with `Real.exp (-α * Real.log n)`. This is the positive-base identity `n^{-α}` for n>0 and avoids the unsupported `HPow ℝ ℝ` instance path. The row theorem is only used for n≥2.
+- A6: changed the countable sums to `tsum (fun n => ...)`, removing the parser ambiguity from typed `∑'` binders. Added the explicit complex topology instance.
+- A7: added the real topological-ring and topology basics imports so the subtype `[0,1]` receives its induced topology before forming `C([0,1],ℂ)`.
+- A8: added the real topological-ring, measure topology, and interval-integral modules to supply the real Borel/volume `MeasureSpace` context required by the set integral.
+- A9: changed the explicit prerequisite to `[SeminormedRing A]`, which is the actual premise required by `NormedAlgebra ℂ A`; this also supplies the normed additive structure for derivative calculus.
+- A10: removed the unresolved `Matrix.det` and `Matrix.trace` constants from the core module. The finite Jacobi contract now accepts determinant and trace maps as explicit parameters. Their concrete Matrix adapters must be proved in a separate module after the exact pinned declarations are established.
+
+These are interface repairs, not proof completions. A2, A3, A5–A10 still contain theorem obligations represented as definitions/contracts; none is promoted to a proved theorem by this round.
