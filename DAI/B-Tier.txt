@@ -1,0 +1,454 @@
+TARGET: DAI
+FOLDER: DAI/
+MODE: B_TIER
+BRANCH: main
+PARENT PROGRAM: attack-on-stokes
+STATUS: INITIAL B-TIER RESEARCH REGISTER
+SCOPE: generalized differential-arithmetic prime reconstruction and its P-functional/OZDI application
+EVIDENCE: on-paper derivations and inspected source interfaces; no new Lean compilation or worker result claimed
+
+# DAI — Differential Arithmetic Independence
+
+## 0. Target and scope
+
+DAI is the unspecialized differential-arithmetic independence program.
+
+Its purpose is to organize a general analytical route in which:
+  CX_PNT
+    -> generalized differential-arithmetic prime reconstruction
+    -> arithmetic/spectral P-admission
+    -> global P-closure
+    -> differential-arithmetic independence.
+
+The odd-zeta derivative family is an application of this framework, not part of the definition of the generalized PNT.
+
+DAI must keep separate:
+- conditional arithmetic inputs (CX);
+- unconditional coefficient identities and analytic transforms;
+- conjectural or unproved transfer bridges (WX);
+- B-Tier-closed derivations (BX);
+- Lean-verified endpoints (A-Tier evidence).
+
+No endpoint is promoted by naming, source preparation, or a successful compilation of a statement whose key hypotheses remain assumed.
+
+## 1. General differential-arithmetic setting
+
+Let A be a commutative Q-algebra equipped with a derivation ∂, and let
+  χ : A -> C
+be an admissible specialization.
+
+For a finite family f_1,...,f_r in A and a polynomial
+  P in Q[X_1,...,X_r],
+define the specialized phase
+  α_P := χ(P(f_1,...,f_r)).
+
+For a polynomial frequency
+  Q in Z[x], degree(Q) >= 1,
+a modulus L >= 2, and a residue class a with gcd(a,L)=1, define
+  Θ_(α,Q;L,a)(X)
+    := φ(L) * sum_(p <= X, p ≡ a mod L)
+         log(p) exp(2πi α Q(p)).
+
+The general framework must classify arithmetic resonances correctly.
+If the phase is periodic on the selected reduced residue classes, retain
+its exact arithmetic main term κ. If the phase is non-resonant, the
+qualitative prime-equidistribution target has zero main term.
+
+The proposed quantitative generalized PNT is:
+  Θ_(α,Q;L,a)(X)
+    = κ_(α,Q;L,a) X + O_(data,ε)(X^(1/2+ε))
+for every ε>0.
+
+This is a research target, not a theorem currently supplied by the
+classical RH package. Its hypotheses must state the admissible phase
+class and the required uniformity. Rational periodic phases require
+their nonzero main term and cannot be placed in a zero-cancellation
+branch.
+
+## 2. Conditional PNT foundation
+
+Freeze the conditional input package as CX_PNT, with only those
+literature-grounded RH-type assumptions whose coefficient systems
+actually occur in the selected arithmetic reconstruction.
+
+Candidate components:
+- classical RH for the principal rational-prime channel;
+- Dirichlet GRH only after a character/progression coefficient adapter
+  is constructed;
+- Dedekind RH only after an ideal-coefficient / trace-norm adapter exists;
+- Hecke or automorphic RH only after the corresponding Hecke or
+  automorphic coefficient system is introduced;
+- generalized Ramanujan input only where the relevant automorphic
+  normalization requires it.
+
+Do not include every RH-type conjecture merely to make CX_PNT look
+stronger. The active input must be minimized against the actual
+coefficient family.
+
+Required transfer theorem:
+  RH_TYPE_TO_GENERALIZED_DIFFERENTIAL_PNT:
+    CX_PNT -> GENERALIZED_DIFFERENTIAL_ARITHMETIC_PNT.
+
+This is WX. It is not a known automatic consequence of RH, GRH,
+Hecke GRH, Dedekind RH, or their conjunction. The analytic adapter
+must identify the phase sums and prove the required quantitative
+uniformity.
+
+## 3. Spectral arithmetic reconstruction spine
+
+The proposed reconstruction sequence is:
+
+  KING
+    -> AHVR
+    -> AHVRPNT
+    -> HVR
+    -> generalized differential-arithmetic PNT.
+
+Responsibilities:
+- KING: finite arithmetic Gram identities and finite correlation data.
+- AHVR: characterwise Hilbert/spectral realization when the relevant
+  character channels are present.
+- AHVRPNT: prime and prime-power reconstruction, Euler-germ identities,
+  quantitative moment transfer.
+- HVR: positive resolvents, spectral measures, and uniform quadratic
+  form estimates.
+
+The bridge KING_AHVR_GRAM_IDENTIFICATION must prove the finite Gram
+identity before it is used as a common arithmetic/spectral coordinate
+system.
+
+The bridge AHVRPNT_HVR_UNIFORM_PHASE_TRANSFER must derive the
+generalized phase estimate from the actual spectral estimates. Weak
+convergence of a fixed family of test statistics is not by itself a
+square-root PNT or uniform phase-cancellation theorem.
+
+## 4. Generalized differential-arithmetic PNT
+
+Master endpoint:
+  GENERALIZED_DIFFERENTIAL_ARITHMETIC_PNT.
+
+Required form:
+  For every admissible differential algebra and specialization,
+  every finite differential-polynomial phase, every admissible
+  polynomial frequency Q, every allowed progression (L,a), and
+  every ε>0,
+    Θ_(α,Q;L,a)(X)
+      = κ_(α,Q;L,a) X + O_(data,ε)(X^(1/2+ε)).
+
+The statement must distinguish:
+1. rational/periodic resonances, where κ is computed by a finite
+   residue-class average;
+2. non-rational phases, where κ=0 only after the applicable
+   prime-equidistribution theorem is established;
+3. phases outside the proven admissible class, for which no conclusion
+   is asserted.
+
+This PNT is the generalized conditional arithmetic foundation. It is
+not to be specialized to odd zeta in its definition.
+
+## 5. P-functional receiver and arithmetic coefficient identity
+
+For the odd-zeta application, reuse the canonical source definitions;
+do not duplicate them in DAI.
+
+Let
+  Z_(k,m) = ζ^(m)(2k+3),
+and for a finite polynomial P over Q let
+  a_(k,m)(P) = eval_Z(∂P/∂X_(k,m)).
+
+Define the natural-index coefficient
+  b_P(N)
+    = sum_(k,m) a_(k,m)(P)
+        (-log(N+1))^m / (N+1)^(2k+3).
+
+The canonical P-functional is
+  H_P(z) = sum_(N>=0) b_P(N)/(1-z/(N+1)^2).
+
+The finite Dirichlet-gradient identity is
+  G_P(s)
+    := sum_(k,m) a_(k,m)(P) ζ^(m)(s+2k+3)
+     = sum_(n>=1) b_P(n-1) n^(-s),
+initially in an absolute-convergence half-plane.
+
+For logarithmic von-Mangoldt moments
+  M_m(s) := sum_(n>=2) Λ(n)(log n)^m n^(-s),
+the P-gradient prime-power transform is
+  M_P(s)
+    := sum_(n>=2) Λ(n)b_P(n-1)n^(-s)
+     = sum_(k,m) a_(k,m)(P)(-1)^m M_m(s+2k+3).
+
+This identity is unconditional in the common absolute-convergence
+half-plane. It is a finite-sum / absolute-convergence calculation,
+not an RH consequence.
+
+At each positive integer N, the square-pole residue is
+  Res_(z=N^2) H_P(z) = -N^2 b_P(N-1),
+provided the canonical local normal-convergence package is applied.
+
+Thus local boundedness of H_P at every positive-square boundary point
+forces every coefficient b_P(N-1) to vanish. This is the canonical
+P-admission receiver. It must not be inserted as a CX.
+
+## 6. Prime-power arithmetic distribution and exact Fourier transform
+
+For σ in a right half-plane of absolute convergence, define the finite
+complex measure
+  μ_(P,σ)
+    := sum_(n>=2) Λ(n)b_P(n-1)n^(-σ) δ_(log n).
+
+Its total variation is finite by absolute convergence.
+
+With Fourier convention
+  μhat(t) := integral exp(-it u) dμ(u),
+we have the exact identity
+  μhat_(P,σ)(t) = M_P(σ+it).
+
+For f in C_c(R), define
+  fhat(ξ) := integral_R f(t) exp(-it ξ) dt.
+
+Fubini gives
+  integral_R f(t) M_P(σ+it) dt
+    = sum_(n>=2) Λ(n)b_P(n-1)n^(-σ) fhat(log n).
+
+This is an unconditional arithmetic Fourier pairing. It identifies:
+- the natural arithmetic coefficient sequence;
+- a damped measure on logarithmic prime-power coordinates;
+- the continuous Fourier transform of that measure;
+- the Mellin/Dirichlet transform M_P.
+
+Do not call the undamped sum a finite measure without proving finite
+total variation. It is generally only locally finite/distributional.
+
+## 7. Emperor continuous-frequency extension
+
+Existing donor:
+  Emperor.ANALYTICAL_EMPORER_IDENTITY
+in the Modified-NSE library.
+
+Its actual scope is a continuous real-linear Fourier equivalence
+between smooth solenoidal fields on T^3 and a constrained arithmetic
+coefficient space indexed by the Z^3 frequency group encoded using
+2, 3, and 5 valuations. It provides reconstruction, uniqueness, and
+rapid weighted coefficient conditions for that setting.
+
+It does NOT already prove:
+- an equivalence for C_c(R);
+- a prime-indexing of every integer or every logarithmic frequency;
+- an AHVRPNT test-function identity;
+- a shifted-channel spectral theorem.
+
+DAI extension:
+  EMPORER_CONTINUOUS_ARITHMETIC_FOURIER_EXTENSION.
+
+The correct initial functional-analytic route is:
+- use C_c^∞(R) or Schwartz(R) for Fourier inversion and rapid decay;
+- regard C_c(R) with its LF inductive-limit topology over fixed compact
+  supports, not as one Fréchet space;
+- preserve continuous frequency ξ as the spectral coordinate;
+- attach arithmetic frequencies log(n) through μ_(P,σ);
+- prove support-stage compatibility and measure pairing.
+
+Prime labels may be used as coordinate labels only after an explicit
+bijection/encoding is defined. The existing Emperor PrimeIndex is not
+the set of all primes and must not be silently identified with it.
+
+## 8. AHVRPNT shifted spectral intertwining
+
+Child frontier:
+  EMPORER_AHVRPNT_SHIFTED_ARITHMETIC_SPECTRAL_INTERTWINING.
+
+Actual AHVRPNT source donor inspected at:
+  LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/
+
+Relevant modules:
+- AHVRPrimeArithmetic.lean;
+- AHVRPrimeResponse.lean;
+- AHVRPrimeGerm.lean;
+- AHVRPrimeTaylor.lean;
+- AHVRPrimeMoments.lean.
+
+Actual interfaces include:
+  primePowerMoment chi m s
+    = sum'_n LSeries.term(logWeightedCoeff chi m) s n;
+
+  logWeightedCoeff chi m n
+    = Complex.log(n)^m * chi(n) * Λ(n);
+
+  primeMomentResponse chi a t
+    = sum'_m primeMomentTerm chi a t m;
+
+  primeMomentResponse_eq_taylorResponse:
+    primeMomentResponse chi a t
+      = characterResponse chi (chart a t);
+
+  eulerGerm_iteratedDeriv_eq_primePowerMoment:
+    iteratedDeriv m (eulerGermValue chi) (2+it)
+      = iteratedDeriv m (eulerCorrection chi) (2+it)
+        - (-1)^m primePowerMoment chi m (2+it).
+
+The principal zero-counting theorem supplies weak convergence against
+each fixed f in C_c(R):
+  weightedStatistic(primeMomentResponse principal (width X), f)
+    -> zeroStatistic(principal,f).
+
+Crucial mismatch:
+  M_P(s) = sum_(k,m) a_(k,m)(P)(-1)^m M_m(s+2*k+3)
+uses shifted channels s -> s+2*k+3.
+The existing principal AHVRPNT theorem is for the principal response
+and its own unshifted logarithmic derivative moments around 2+it.
+No identity with the existing principal zeroStatistic follows merely
+by substituting b_P into the principal response.
+
+The shifted coefficient sequence Λ(n)b_P(n-1) is generally a signed
+finite combination of logarithmic rows, not known to be multiplicative
+and not automatically the coefficients of an ordinary Dirichlet
+character Euler product.
+
+Required bridge:
+  EMPORER_AHVRPNT_SHIFTED_ARITHMETIC_SPECTRAL_INTERTWINING.
+
+It must:
+1. construct the actual shifted prime-power response from the existing
+   AHVR moment source;
+2. preserve the exact shifts 2k+3 and signs (-1)^m;
+3. prove the exact test-function/Fourier pairing;
+4. determine whether the correct limit is the existing zeroStatistic
+   or a new P-dependent shifted spectral statistic;
+5. prove fixed-test convergence and all Fourier/truncation/tail bounds;
+6. retain the π^(-1) normalization in weightedStatistic;
+7. distinguish real-part projection from the full complex response.
+
+Do not force the output to equal the existing principal zeroStatistic
+unless the shifted-channel identity proves it.
+
+## 9. P-admission and DAI consequence
+
+The parent arithmetic/spectral receiver is:
+  P_RELATION_BOUNDARY_ADMISSION:
+    Relation(P) -> LocalBoundedAtSquare(H_P,N) for every N>=1.
+
+The exact boundary limit is
+  lim_(y↓0) y H_P(N^2+i y) = i N^2 b_P(N-1)
+under the canonical summability and local-isolation hypotheses.
+Thus local boundedness forces b_P(N-1)=0.
+
+A relation-sensitive annihilation theorem must be derived from the
+generalized PNT / shifted AHVRPNT / Emperor framework by a genuine
+quantitative test-function identity. It must not be assumed inside the
+representation theorem.
+
+The logical chain for the odd-zeta application is:
+  CX_PNT
+    -> GENERALIZED_DIFFERENTIAL_ARITHMETIC_PNT
+    -> EMPORER/AHVRPNT shifted spectral intertwining
+    -> relation-sensitive P-boundary admission
+    -> canonical P-functional annihilation
+    -> OZDI receiver.
+
+The generalized DAI theorem must remain unspecialized; the odd-zeta
+family is only one application.
+
+## 10. Critical corrections and safeguards
+
+1. Classical RH/GRH/Hecke RH/Dedekind RH do not automatically imply
+   arbitrary differential-phase square-root cancellation.
+2. Weak convergence against fixed compactly supported tests does not
+   imply uniform moving-test convergence, shifted-channel estimates,
+   or noncompact Fourier-kernel control.
+3. Fourier inversion is injective; annihilation against all tests of
+   the arithmetic measure is already a strong relation-sensitive
+   conclusion. Do not hide it in the representation theorem.
+4. Prime-row linear independence is an elementary finite-support
+   asymptotic fact and does not require PNT/RH. It is a supporting
+   arithmetic lemma, not the main analytical WX.
+5. The existing Emperor T^3 theorem and the proposed C_c(R) extension
+   are distinct endpoints.
+6. The existing principal AHVRPNT zeroStatistic and a new shifted
+   P-dependent statistic are distinct until an intertwining theorem
+   identifies them.
+7. No OZI/OZDI assumption may be used as an input to prove the
+   generalized PNT or the shifted spectral intertwining.
+8. No source preparation, CI submission, or successful compilation
+   alone proves the mathematical truth of CX assumptions.
+
+## 11. Active WX register
+
+WX-01  RH-type to generalized differential-arithmetic PNT:
+        derive the uniform phase estimate from the explicitly matched
+        RH-type coefficient systems.
+
+WX-02  KING/AHVR/AHVRPNT/HVR uniform transfer:
+        establish the finite Gram identity and the quantitative
+        arithmetic-to-spectral reconstruction needed by WX-01.
+
+WX-03  Emperor continuous-frequency extension:
+        construct the C_c^∞/Schwartz Fourier stages, LF compatibility,
+        and exact arithmetic-measure pairing.
+
+WX-04  Shifted AHVRPNT channel:
+        construct the actual P-gradient response for all finite
+        shifts 2k+3 and logarithmic orders m.
+
+WX-05  Spectral/statistical intertwining:
+        identify the shifted P-gradient response with the actual
+        AHVRPNT weighted statistic and determine the correct limiting
+        zero statistic.
+
+WX-06  Uniform convergence/tail control:
+        justify finite gradient interchange, Fourier truncation,
+        support-stage approximation and all scale limits.
+
+WX-07  Relation-sensitive P-boundary admission:
+        derive local boundedness at every positive square from the
+        conditional analytical foundation without assuming PFA/OZDI.
+
+WX-08  Parent closure and formal integration:
+        integrate the exact source donors, verify all dependencies and
+        prove the conditional implication on the authorized Lean
+        workers. This is downstream of the mathematical WX above.
+
+## 12. Derivation order
+
+1. Formalize the exact arithmetic measure and its Fourier transform.
+2. Prove the C_c^∞/Schwartz pairing by absolute convergence.
+3. Build the continuous-frequency Emperor extension independently.
+4. Construct the shifted P-gradient prime-power response from actual
+   AHVR moment definitions.
+5. Prove the exact finite-shift and logarithmic-order identity.
+6. Determine the correct shifted spectral statistic.
+7. Establish fixed-test convergence and uniform tails.
+8. Derive relation-sensitive P-boundary admission from CX_PNT.
+9. Compose the canonical P-functional receiver and the DAI application.
+10. Only then prepare Lean formalization and request native worker
+    verification.
+
+## 13. Evidence boundary
+
+On-paper / exact identities:
+- finite P-gradient coefficient formula;
+- Dirichlet-series coefficient identity;
+- finite shifted von-Mangoldt moment identity;
+- damped logarithmic arithmetic measure;
+- its Fourier transform and test-function pairing;
+- square-pole residue formula under the canonical local convergence
+  hypotheses.
+
+Existing source donors identified:
+- Emperor ANALYTICAL_EMPORER_IDENTITY for its T^3 setting;
+- AHVRPrimeMoments for logarithmic prime-power moments;
+- AHVRPrimeTaylor for ordered Taylor reconstruction;
+- AHVRPrimeGerm for continued prime-power response;
+- AHVRPrimeResponse for weightedStatistic and zeroStatistic.
+
+Not established:
+- generalized differential-arithmetic PNT from CX_PNT;
+- C_c(R) Emperor equivalence;
+- shifted P-gradient AHVR response;
+- equality with the existing principal zeroStatistic;
+- relation-sensitive P-boundary admission;
+- DAI/OZDI conclusion from this chain.
+
+No Lean compilation, worker submission, or A-Tier verification is
+claimed for this initial DAI B-Tier record.
+
+Remaining WX endpoints: 8
