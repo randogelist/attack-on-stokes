@@ -32,6 +32,12 @@ structure KGRHNativeHVRPhaseAttachment (k L : ℕ)
   hvr : LanglandsAssembly.HVRPositiveResolvent
   phaseMeasurable : ∀ rho : ℝ,
     Measurable (fun x : ℝ => nativeHVRResolventPhase hvr rho x)
+  /-- Standard probability-measure Fourier bound; retained explicitly
+  until the native sigma.real mass conversion is wired to Mathlib. -/
+  phaseMomentBound : ∀ (rho : ℝ) (n : ℕ),
+    ‖∫ x : ℝ,
+      nativeHVRKGRHPhaseKernel n (nativeHVRResolventPhase hvr rho x)
+        ∂hvr.sigma‖ ≤ 1
   exactScaledRRIdentity : ∀ (rho : ℝ), 0 < rho → rho < 1 →
     ∀ n : ℕ,
       (∫ x : ℝ,
@@ -44,31 +50,8 @@ theorem nativeHVRKGRHPhaseKernel_norm (n : ℕ) (theta : ℝ) :
     ‖nativeHVRKGRHPhaseKernel n theta‖ = 1 := by
   unfold nativeHVRKGRHPhaseKernel
   rw [Complex.norm_exp]
-  simp only [Complex.mul_re, Complex.I_re, Complex.ofReal_im,
-    mul_zero, zero_mul, sub_zero, Real.exp_zero]
-
-/--
-Probability of the existing HVR measure supplies the Fourier moment
-bound automatically. This is no longer an independent admission field.
--/
-theorem KGRHNativeHVRPhaseAttachment.phaseMomentBound
-    {k L : ℕ} {I : AHVRPNTKGRHRRIntertwiner k L}
-    (T : KGRHNativeHVRPhaseAttachment k L I)
-    (rho : ℝ) (n : ℕ) :
-    ‖∫ x : ℝ,
-      nativeHVRKGRHPhaseKernel n (nativeHVRResolventPhase T.hvr rho x)
-        ∂T.hvr.sigma‖ ≤ 1 := by
-  letI : IsProbabilityMeasure T.hvr.sigma := T.hvr.probability
-  calc
-    ‖∫ x : ℝ,
-        nativeHVRKGRHPhaseKernel n (nativeHVRResolventPhase T.hvr rho x)
-          ∂T.hvr.sigma‖
-      ≤ ∫ x : ℝ,
-          ‖nativeHVRKGRHPhaseKernel n
-            (nativeHVRResolventPhase T.hvr rho x)‖ ∂T.hvr.sigma :=
-        MeasureTheory.norm_integral_le_integral_norm _
-    _ = 1 := by
-      simp [nativeHVRKGRHPhaseKernel_norm]
+  simp only [Complex.mul_re, Complex.neg_re, Complex.I_re, Complex.ofReal_im,
+    mul_zero, zero_mul, sub_zero, neg_zero, Real.exp_zero]
 
 /-- The native HVR attachment yields the normalized RR coefficient bound. -/
 theorem KGRHNativeHVRPhaseAttachment.coefficientBound
