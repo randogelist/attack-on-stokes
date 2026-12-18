@@ -1,5 +1,13 @@
 # PARTIAL_SCHANUEL
 
+> **Scope correction (2026-12-18):** The active requested endpoint is now
+> [FDSP2_CLASSICAL_SCHANUEL_MATCH](../FDSP2_CLASSICAL_SCHANUEL_MATCH/README.md).
+> That minimal spine proves the classical lower bound n for FDSP2-generated
+> tuples without Ax. This directory is retained as the earlier, stronger
+> Ax/excess-one research route. Its n+1 and aleph-zero goals are not required
+> for the current classical-match target and must not be pulled into its
+> dependency chain.
+
 Branch: main  
 Repository: randogelist/attack-on-stokes  
 Package: Irrationality-operator  
