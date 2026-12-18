@@ -1,24 +1,25 @@
 import FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosure
 
 /-!
-Native-worker declaration and axiom audit for the PNT-DAI conditional
-OZDI closure. This file is an audit root, not a proof of the upstream
-PNT-DAI relation-moment transfer.
+Native audit root for the minimal conditional PNT-DAI => OZDI closure.
+This target intentionally excludes the experimental AHVRMomentInterchange
+and MomentPrimeRecovery modules. It audits only the exact conditional
+receiver and its explicit hypotheses.
 -/
 
 open FDSNOZDITransfer.PreLean.DAI
 open FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
 open FDSNOZDIPrimeLift
 
+#check PNT_DAI
 #check PNT_DAI_RELATION_MOMENT_ADMISSION
-#check PNT_DAI_TRANSFER
-#check canonicalPrincipalMomentReconstruction
-#check ozdi_of_PNT_DAI_transfer
-#check ozdi_of_CX_PNT_DAI
+#check dirichletCoeff_zero_of_PNT_DAI
+#check coefficient_zero_at_prime_of_PNT_DAI
+#check ozdi_of_PNT_DAI
 #check PNT_DAI_OZDI_CONDITIONAL_CLOSURE
 #check pnt_dai_ozdi_conditional_closure
 
-#print axioms canonicalPrincipalMomentReconstruction
-#print axioms ozdi_of_PNT_DAI_transfer
-#print axioms ozdi_of_CX_PNT_DAI
+#print axioms dirichletCoeff_zero_of_PNT_DAI
+#print axioms coefficient_zero_at_prime_of_PNT_DAI
+#print axioms ozdi_of_PNT_DAI
 #print axioms pnt_dai_ozdi_conditional_closure
