@@ -11207,3 +11207,38 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+102. CORRECTION — REMOVE DUPLICATED PRIME DECAY FACTOR IN SECTION 101.3
+================================================================================
+
+The displayed intermediate formula in Section 101.3 included an
+extra outer factor p^(-s0). The derivative
+  d^r[p^(-s)Q(s)]_(s=s0)
+already contains the factor p^(-s0).
+
+The correct formula is:
+  delta_p(k0,m)
+    =1/log(p) *
+      sum_(r=0)^m binom(m,r) zeta^(m-r)(s0)
+        * d^r/ds^r[p^(-s)Q_(k0)(s)]_(s=s0),
+
+and:
+  d^r/ds^r[p^(-s)Q(s)]_(s0)
+    =p^(-s0) *
+      sum_(j=0)^r binom(r,j)
+        (-log p)^(r-j)Q^(j)(s0).
+
+Hence the leading term remains exactly:
+  p^(-s0)Q_(k0)(s0)zeta(s0)
+       (-log p)^m/log p.
+
+The leading asymptotic and Taylor-remainder comparison in
+Section 101.3–101.4 use this single factor p^(-s0) and are
+unchanged. This correction removes only the duplicated factor in
+the intermediate displayed expression.
+
+No endpoint status changes.
+
+Remaining WX endpoints: 8
