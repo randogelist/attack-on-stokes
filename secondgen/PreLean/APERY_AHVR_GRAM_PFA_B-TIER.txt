@@ -3370,3 +3370,44 @@ or prove numerical relation lifting.
 No build or worker result is claimed.
 
 Remaining WX endpoints: 7
+
+
+PRELEAN ADMISSION — FDSP OSCULATING TARGET / WORKER 02
+------------------------------------------------------
+
+Created an isolated package:
+  package = secondgen-fdsp
+  toolchain = Lean 4.33.0
+  dependencies = NativeMathlib433 + IrrationalityOperator
+
+The package contains:
+  SecondgenFdsp.BoundaryJetCoefficients
+    Source-grounded copy of the existing boundary coefficient adapter.
+  SecondgenFdsp.OsculatingPrelude
+    Shared-parameter curve composition and iterated-derivative response
+    definitions; imports the boundary adapter.
+
+Submitted immutable request:
+  request_id = secondgen-fdsp-osculating-e02-r1
+  repository = randogelist/attack-on-stokes
+  source commit = ed494004687c13a2b832e65a8b386f8b01789576
+  package = secondgen-fdsp
+  target = SecondgenFdspOsculating
+  worker = leaner-e-02
+
+The request was read back; all five binding fields match the intended
+submission. The target transitively builds the boundary adapter and the
+osculating definitions in one isolated package.
+
+Execution:
+  SUBMITTED = confirmed.
+  QUEUED/RUNNING/FINISHED = UNKNOWN.
+No polling, native build, or kernel verification is claimed.
+
+The osculating Lean module currently provides definitions only. The
+all-order boundary jet theorem, Faà di Bruno response formulas, and analytic
+finite-contact/persistence theorem remain formalization tasks. This CI
+request tests package integration and elaboration of the current source; it
+does not certify BX-12.
+
+Remaining WX endpoints: 7
