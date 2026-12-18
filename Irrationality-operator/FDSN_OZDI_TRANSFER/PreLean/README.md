@@ -92,3 +92,16 @@ postulated.
 The canonical von-Mangoldt moment family is not yet identified with the
 external AHVRPNT principal spectral reconstruction. This distinction is
 preserved in the conditional admission specification.
+
+
+## PreLean admission correction — minimal-relation receiver
+
+The prime-power receiver now proves OZDI by contradiction using
+`minimalRelationBridge_derived`. It does not claim that every polynomial
+relation has nonzero gradient. This is essential because powers of a
+relation are again relations and have zero evaluated gradient.
+
+The selected conditional capstone uses exactly two new CX assumptions:
+canonical moment annihilation and OZDI prime-row linear independence.
+Moment-to-prime coefficient recovery is derived from L-series uniqueness.
+The prime-row theorem is applied only to the nonzero minimal relation.
