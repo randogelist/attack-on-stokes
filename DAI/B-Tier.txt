@@ -1597,3 +1597,329 @@ Active WX endpoints remain the eight entries in Section 14:
   8.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+21. THIRD-PASS PREINDEX — SOLOBOLO ODD-ZETA AX, OZDI SPINE, AND CONDITIONAL CAPSTONES
+================================================================================
+
+This pass indexes the concrete odd-zeta SOLOBOLO Lean proposal and the
+canonical OZDI functional receiver module-by-module. It also distinguishes
+the uncompiled SOLOBOLO AX interface from the compiled/cutout HVR defect
+identities indexed in Sections 18 and 20.
+
+21.1 ODD-ZETA SOLOBOLO — EXACT UNCOMPILED MODEL
+
+Source:
+  attack-on-zeta-odd/OddZetaSOLOBOLOAX_uncompiled.lean
+
+Inspected blob:
+  688c23b3b620522b1876fd86e5868f66aea5ee3a
+
+Module header:
+  TRANS_59 — SOLOBOLO odd-zeta moment equivalence [UNCOMPILED].
+
+Namespace:
+  ZetaOdd.SOLOBO
+
+Exact definitions:
+  oddWeight                         line 21
+  oddZetaValue                      line 23
+  oddHarmonic                       line 26
+  oddZetaMoment                     line 29
+
+Exact structures:
+  ScalarProductGeometry             line 41
+  OddZetaMomentModel                 line 59
+
+Named proposition-valued AX:
+  AX_SOLOBOLO_ODD_ZETA_EQUIVALENCE  line 78
+
+Exact theorem declarations:
+  pearson_entry_eq_inner             line 81
+  pearson_gram_quadratic_nonnegative line 88
+  moment_readout                     line 95
+  base_energy_eq_odd_zeta            line 100
+  orbit_energy_le_base               line 106
+  hopfDefect                         line 116
+  gramDefect                         line 120
+  hopfDefect_nonnegative             line 124
+  gramDefect_nonnegative             line 132
+  moment_defect_eq_two_channel_sum   line 138
+
+Mathematical contract:
+  For each odd weight 2*k+3, the AX supplies a contractive
+  self-adjoint orbit whose Gram entries are
+    zeta(2*k+3) - sum_(r=1)^(i+j) r^(-(2*k+3)).
+  The proposition is passed as a theorem argument; it is not installed
+  as a global Lean axiom. It contains no irrationality conclusion.
+
+Status:
+  UNCOMPILED, explicitly excluded from the package default target.
+  It is a candidate SOLOBOLO odd-zeta moment interface, not a verified
+  proof of the common GP/KING carrier identification.
+
+Package:
+  attack-on-zeta-odd/lakefile.toml
+  opt-in library: OddZetaSOLOBOLOAX_uncompiled
+  default target remains ZetaOddConditional.
+
+Related uncompiled files:
+  attack-on-zeta-odd/PearsonWindowArithmetic_uncompiled.lean
+  attack-on-zeta-odd/PearsonPublishedFunctional_uncompiled.lean
+  attack-on-zeta-odd/OddZetaIrrationalitySpine_uncompiled.lean
+
+Do not treat their presence in the Lake file as compilation or proof
+evidence. The source register explicitly marks them uncompiled.
+
+21.2 HISTORICAL ODD-ZETA HVR / AHVR ENDPOINT CONTRACTS
+
+Source:
+  attack-on-zeta-odd/ZetaOddAxiomInputs.lean
+
+Inspected blob:
+  4de76481a275891aa6371b31ae758ab6dc21a3a5
+
+Namespace:
+  ZetaOdd.HistoricalNative
+
+Exact declarations:
+  TestFunction                       line 33
+  slopeCutoff                        line 36
+  QQRH                               line 40
+  AllSlopeQQRH                       line 48
+  CofinalSlopeQQRH                   line 52
+  AllSlopePositivity                 line 56
+  QQRHIdentification                 line 63
+  HVRBernsteinGrowth                 line 74
+  HVRPositiveResolvent               line 82
+  PrincipalAHVR                      line 98
+  PrincipalAHVRPNT                   line 121
+  NativeEndpointBatch                line 131
+  HVRPacket                          line 142
+  hvrPacketVariation                 line 144
+  HVRPacketSubexponential            line 147
+  MixedCirclePacketInput             line 155
+
+Second namespace:
+  ZetaOdd.ATierableInputs
+
+Exact arithmetic/analytic definitions:
+  twistCoeff                         line 170
+  principalIndicator                 line 173
+  psiSum                             line 175
+  psiError                           line 178
+  mellinIntegrand                    line 181
+  fullMellin                         line 184
+  RawCharacterEstimate               line 187
+  PrimitiveRawCharacterEstimates     line 194
+  HistoricalInputBatch               line 202
+  mixedPrimeSum                      line 207
+  mixedPrimeError                    line 211
+  mixedFullMellin                    line 216
+  MixedPrimeBudget                   line 221
+  ExactMixedMellinReadout            line 228
+  CircleNormBudget                   line 233
+  additiveObstructionRate            line 238
+  RationalityForcesAdditiveBudgetGrowth line 240
+  CofinalSubcriticalBudget           line 249
+  AdditiveBudgetProviders            line 255
+
+Theorems:
+  AHVRPNT_ZETA7_ADDITIVE_PHASE_GROWTH_OBSTRUCTION line 262
+  AHVRPNT_ZETA7_FROM_COFinal_MIXED_PRIME_BUDGET line 276
+
+Interpretation:
+  The HistoricalNative structures are copied/adapted abstract contracts.
+  NativeEndpointBatch bundles them as fields without asserting that
+  those fields have inhabitants. The source header states that the
+  extension has not been compiled or audited.
+
+Important distinction:
+  This file's mixed additive-phase Zeta(7) obstruction is a separate
+  exceptional-phase conditional branch. It is not the selected
+  finite shifted P-gradient/OZDI receiver and does not establish
+  general AHVRPNT-to-P-admission transfer.
+
+21.3 CANONICAL OZDI — MODULE-BY-MODULE RECEIVER INDEX
+
+Root:
+  BKQRH_OZI/CX_01_OZDI/
+
+S00_Native.lean
+  blob: 422c6e3311cfee942ecadc5022fe8ccc6ffa839b
+  imports: OZDI.Spine.Receiver; Mathlib
+  namespace: CX01OZDI
+  declarations:
+    Index := N x N                         line 6
+    Poly := MvPolynomial Index Q           line 7
+    evalP                                  line 8
+    Relation                               line 9
+    gradient                               line 10
+  Role:
+    canonical finite-coordinate polynomial relation and evaluated
+    gradient definitions.
+
+S01_MinimalRelation.lean
+  blob: 5f1be12c774d27b37a6730925b99f004a565ab45
+  imports: S00_Native
+  declarations:
+    MinimalRelationBridge                 line 6
+    minimal_relation_witness              line 12
+    PolynomialDescentBridge               line 32
+    minimal_relation_of_descent           line 37
+    ConstantOfZeroPartials                line 60
+    StrictPartialDegree                   line 64
+    polynomial_descent_of_partial_facts   line 68
+    PartialCoefficientBridge              line 95
+    constant_of_partial_coefficients      line 102
+    partial_coefficient_derived           line 137
+    strict_partial_degree_derived         line 146
+  Role:
+    minimal-degree relation selection and characteristic-zero
+    polynomial partial-derivative descent. Keep any bridge predicates
+    explicit until their exact instances are discharged.
+
+S02_DirichletGradient.lean
+  blob: 23756e27ecacdf89b06ed926189ddf4fbf2a6b08
+  imports: S01_MinimalRelation
+  declarations:
+    coefficient                           line 5
+    SeparationBridge                      line 10
+    SummabilityBridge                     line 12
+  Role:
+    defines the canonical all-natural-index P-gradient coefficient
+    b_P(N); the separation and summability contracts are explicit.
+
+S03_LocalFunctional.lean
+  blob: 5e69fa115992c283bed25f7422372939d7ef7885
+  imports: S02_DirichletGradient
+  declarations:
+    PFunctional                           line 4
+    FunctionalRigidity                    line 6
+    BoundaryBounded                       line 12
+    bounded_of_rigidity                   line 17
+  Role:
+    canonical square-pole generating functional and the weaker
+    local boundary boundedness receiver. The theorem
+    bounded_of_rigidity derives boundedness from the stronger
+    FunctionalRigidity assumption; it does not derive rigidity from RH.
+
+R05_FunctionalAnnihilation.lean
+  blob: de4b342af3301942b05c462e278922226c0df1e5
+  imports: S03_LocalFunctional
+  declarations:
+    FunctionalAnnihilation                line 6
+    relation_zero_of_ozdi                 line 9
+    annihilation_of_ozdi                  line 16
+    rigidity_of_annihilation              line 22
+  Role:
+    defines the PFA receiver and proves the OZDI -> PFA direction,
+    plus PFA -> functional rigidity.
+
+S04_MomentRecovery.lean
+  blob: 3d1c2b4fb6efc0438bbbfa950cc9a8ab5572fe58
+  imports: S03_LocalFunctional
+  declarations:
+    RecoveryBridge                       line 5
+    scalar_recovery                      line 13
+    linear_recovery                      line 31
+    restricted_linear_recovery           line 44
+    BoundaryEstimateBridge               line 58
+    coefficient_zero_of_bounded          line 67
+  Role:
+    quantitative square-boundary coefficient recovery. The analytic
+    BoundaryEstimateBridge remains an explicit premise.
+
+Other canonical source modules already indexed in Section 18:
+  S02a_Summability.lean
+  S02b_Separation.lean
+  S04b_PointwiseKernel.lean
+  S04c_KernelAssembly.lean
+  S04d_BoundaryBridge.lean
+  plus R05_FunctionalAnnihilation.lean above.
+
+Do not infer that the complete root compiles merely because individual
+candidate source files and theorem bodies are present. The historical
+checkpoint/source dossier records uncompiled candidates and exact
+revision boundaries.
+
+21.4 PREPARED CONDITIONAL ARITHMETIC CAPSTONE
+
+Source:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/
+  Framework/ConditionalArithmeticClosure.lean
+
+Inspected blob:
+  f2eab4d05c8c14a35fb8cf58e87f4b93c7eb2bbb
+
+Exact declarations:
+  ozdi_of_explicit_arithmetic_bridges          line 21
+  pfa_of_selected_CX                           line 33
+  P_ADMISSION_ARITHMETIC_CLOSURE               line 41
+  P_ADMISSION_ARITHMETIC_CLOSURE_of_selected_CX line 45
+  ozdi_of_P_ADMISSION_ARITHMETIC_CLOSURE       line 50
+  ozdi_of_selected_CX                          line 56
+
+Its explicit inputs flow through:
+  cx_classicalRH;
+  cx_rh_to_canonical_moment_annihilation;
+  cx_ozdi_prime_rows_independent;
+  canonicalMomentReconstruction;
+  existing ozdi_iff_functionalAnnihilation receiver.
+
+Interpretation:
+  This is a conditional source composition. The RH-to-moment
+  annihilation and prime-row independence remain explicit CX
+  assumptions in the experimental package. The existence of the
+  composition does not prove either assumption.
+
+The newer minimal RH -> PFA source in
+  PreLean/Framework/AnalyticalArithmeticClosure.lean
+is a separate minimal contract. Its sole relation-sensitive theorem
+remains open; cofinal QQRH is derived from RH through the pinned
+equivalence.
+
+21.5 IMPORTANT SCOPE RECONCILIATION
+
+Three SOLOBOLO/HVR representations must not be conflated:
+
+(A) NativeSolobolo BKQR defect Gram:
+    LeanCutout/Hilber-Vector-Resolvent-Theory/.../DefectGramSquare.lean
+    contains concrete orbit defect and nonnegativity declarations.
+
+(B) Odd-zeta SOLOBOLO AX:
+    attack-on-zeta-odd/OddZetaSOLOBOLOAX_uncompiled.lean
+    contains an explicit proposition-valued odd-zeta moment-model
+    contract and candidate theorem bodies; it is marked UNCOMPILED.
+
+(C) GAB common GP/SOLOBOLO carrier:
+    the v36 B-Tier dossier records common-state synchrony and
+    unitary transport, but explicitly leaves integer-normalized
+    dual rows and arithmetic/spectral Wronskian identification open.
+
+No exact theorem presently identified in this preindex proves
+(A) = (B) = (C), or identifies any of them with the actual KING
+prime packet. This triple identification remains part of WX-01/WX-02
+and must not be inferred from similar names or moment formulas.
+
+================================================================================
+22. THIRD-PASS PREINDEX STATUS
+================================================================================
+
+The third pass adds:
+  - exact uncompiled odd-zeta SOLOBOLO AX module and declaration index;
+  - historical HVR/AHVR endpoint structures and exceptional-phase
+    declarations;
+  - module-level canonical OZDI/P-functional receiver map;
+  - prepared conditional arithmetic capstone declarations;
+  - explicit distinction among the three SOLOBOLO/HVR source layers.
+
+It adds no proof, no AX/CX promotion, no Lean execution, and no
+worker evidence. The active parent target remains
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints remain the eight entries in Section 14:
+  8.
+
+Remaining WX endpoints: 8
