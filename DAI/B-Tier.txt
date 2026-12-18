@@ -12623,3 +12623,171 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+112. CYCLOTOMIC L-FUNCTION JET EXPANSION OF THE P-GRADIENT CHARACTER RESPONSE
+================================================================================
+
+This section derives an exact Euler-product expansion of the
+character-resolved P-gradient response. It connects the prime-row
+detector to the logarithmic derivatives of the Dirichlet L-factors
+in a cyclotomic Dedekind zeta.
+
+112.1 PRIME-ONLY CHARACTER RESPONSE
+
+Fix q>=3 and a Dirichlet character chi modulo q. For Re(w)>1 put:
+  S_chi(w)=sum_(p not dividing q) chi(p)log(p)p^(-w),
+  D_chi(w)=-L'(w,chi)/L(w,chi).
+
+The P-gradient prime row is:
+  b_P(p-1)=sum_(k,m in I)
+       a_(k,m)(P)(-log p)^m/p^(2k+3).
+
+Define:
+  T_(P,chi)(s)
+    =sum_(p not dividing q)chi(p)log(p)b_P(p-1)p^(-s).
+
+For Re(s)>1-s_min, where s_min=min_(k,m in I)(2k+3), the
+series converges absolutely. Finite interchange gives:
+  T_(P,chi)(s)
+    =sum_(k,m in I)a_(k,m)(P)
+         S_chi^(m)(s+2k+3).
+
+Indeed:
+  S_chi^(m)(w)
+    =sum_p chi(p)(-log p)^m log(p)p^(-w).
+
+112.2 EXACT PRIME-POWER MOBIUS INVERSION
+
+For Re(w)>1:
+  D_chi(w)
+    =sum_(p not dividing q)sum_(j>=1)
+       chi(p)^j log(p)p^(-jw).
+
+Therefore:
+  sum_(r>=1)mu(r)D_(chi^r)(rw)
+has coefficient on chi(p)^j log(p)p^(-jw):
+  sum_(r|j)mu(r)=1 if j=1, 0 otherwise.
+
+All series are absolutely convergent, so rearrangement is valid.
+Consequently:
+  S_chi(w)=sum_(r>=1)mu(r)D_(chi^r)(rw).
+
+Differentiating m times:
+  S_chi^(m)(w)
+    =sum_(r>=1)mu(r)r^m
+       D_(chi^r)^(m)(rw).
+
+The differentiated series converges locally normally on Re(w)>1:
+the r-th term has exponential decay in r on compact subsets,
+which dominates the factor r^m and the logarithmic weights.
+
+112.3 EXACT P-GRADIENT L-JET EXPANSION
+
+Combining 112.1 and 112.2:
+  T_(P,chi)(s)
+    =sum_(k,m in I)a_(k,m)(P)
+       sum_(r>=1)mu(r)r^m
+          D_(chi^r)^(m)(r(s+2k+3)).
+
+This is an exact identity on Re(s)>1-s_min.
+
+It expresses the P-gradient prime-only response as a convergent
+sum of logarithmic-derivative jets of Dirichlet L-functions,
+including the exact prime-power Möbius correction.
+
+112.4 CYCLOTOMIC DEDEKIND FACTORIZATION
+
+For K_q=Q(zeta_q):
+  zeta_(K_q)(s)=product_(chi mod q)L(s,chi).
+
+Hence:
+  -zeta_(K_q)'/zeta_(K_q)
+    =sum_(chi mod q)D_chi(s).
+
+The P-gradient character responses satisfy:
+  sum_(chi mod q) conjugate(chi(a))T_(P,chi)(s)
+    =phi(q)sum_(p==a mod q)log(p)b_P(p-1)p^(-s),
+for every reduced residue a modulo q.
+
+Thus the exact prime-progression P-gradient transform is a
+finite character projection of the L-jet family in 112.3.
+
+For a=1 this is the completely split prime contribution in K_q.
+
+112.5 WHAT DEDEKIND RH ADDS TO THIS EXPANSION
+
+Dedekind RH for K_q implies GRH for every Dirichlet L-factor
+modulo q. Therefore every D_chi(w) has:
+  - no nontrivial poles in Re(w)>1/2;
+  - a simple pole at w=1 only for the principal character;
+  - its nontrivial zero poles confined to Re(w)=1/2.
+
+For the Möbius terms D_(chi^r)(rw), the zero poles lie on:
+  Re(w)=1/(2r).
+Thus in the half-plane Re(w)>1/2, only the r=1 term can have
+nontrivial zero-boundary singularities; for r>=2 all nontrivial
+zero poles lie at or to the left of Re(w)=1/4.
+
+This gives a controlled meromorphic continuation of the
+prime-only character transform across the initial line Re(w)=1,
+up to the explicitly identified principal-character pole at w=1.
+For the finite shifted P-gradient combination, each k-block has
+its corresponding translated pole location.
+
+The continuation is a genuine Dedekind-RH consequence once the
+normal convergence of the r>=2 Möbius tail on compact subsets is
+included. The large-r tail is normally convergent because
+Re(rw)>r/2 and the Euler series is exponentially small.
+
+112.6 LIMITATION
+
+The L-jet expansion and RH continuation describe the singularities
+of T_(P,chi). They do not imply:
+  T_(P,chi)=0;
+  the selected prime-progression energy tends to zero;
+  a numerical relation P(Z)=0 persists under character twists.
+
+The values Z_(k,m) are ordinary zeta jets. A relation among them
+does not by itself annihilate the nonprincipal character L-jets.
+
+The exact new contribution is a spectral/meromorphic description
+of the P-gradient prime response in the cyclotomic L-function
+family, not relation-sensitive cancellation.
+
+112.7 TEN-OBLIGATION SUBSPINE — CHARACTER L-JET EXPANSION
+
+112.7.01 Define S_chi and D_chi in the absolute-convergence half-plane.
+112.7.02 Prove the Euler expansion of D_chi.
+112.7.03 Apply divisor Möbius inversion to isolate the prime-only term.
+112.7.04 Justify local normal convergence of the Möbius series.
+112.7.05 Differentiate m times and retain the r^m factor.
+112.7.06 Identify T_(P,chi) with the finite P-gradient L-jet sum.
+112.7.07 Apply cyclotomic factorization and character orthogonality.
+112.7.08 Apply Dedekind RH to the zero locations of each L-factor.
+112.7.09 Control the r>=2 Möbius tail on compact subsets.
+112.7.10 Keep relation-sensitive annihilation as a separate open theorem.
+
+112.8 STATUS
+
+Derived on paper:
+  - exact prime-only character transform;
+  - exact Möbius inversion removing prime powers;
+  - exact derivative formula with r^m;
+  - exact cyclotomic character projection;
+  - conditional RH continuation and singularity classification
+    for the character-resolved P-gradient response.
+
+Open:
+  - relation-sensitive vanishing of T_(P,chi) or its selected
+    progression projections;
+  - a Dedekind-RH theorem deriving such vanishing from P(Z)=0;
+  - transfer of nonprincipal L-jet information back to ordinary
+    zeta-jet algebraic independence.
+
+No Dedekind-RH-to-OZDI implication is claimed.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
