@@ -156,8 +156,8 @@ register into secondgen as a proved foundation. In particular:
 | Endpoint | Status |
 |---|---|
 | GP moment identity | Exact on paper |
-| GP finite positive semidefinite form | Source proof candidate |
-| GP strict Gram / eventual truncation rank | BX on paper |
+| GP finite positive semidefinite form | Source proof candidate; finite matrix expansion theorem added, not compiled |
+| GP strict Gram / eventual truncation rank | BX on paper; see GP_STRICT_GRAM_DERIVATION.md |
 | Apéry finite arithmetic definitions | Source candidate |
 | Apéry ζ(3) theorem adapter | WX: Lean 4.18/4.33 bridge |
 | FDSP₂ parent functional theorem | Existing source; revision/evidence reconciliation |
@@ -168,6 +168,7 @@ register into secondgen as a proved foundation. In particular:
 | Polynomial evaluation transport | WX |
 | QQRH faithful-nullspace bridge | WX |
 | KING/Royal Court rank transfer | WX |
+| GP mixed-moment measure determinacy | BX on paper; see GP_MOMENT_DETERMINACY.md |
 | Global P-closure | WX |
 
 ## 9. Next PreLean tasks
