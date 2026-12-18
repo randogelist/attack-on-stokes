@@ -38,11 +38,11 @@ def BellRecurrenceUnique : Prop :=
     ∀ n, B n = C n
 
 /-- The jet coordinates are supplied by logarithmic derivatives u_j.
-The evaluation map specializes the universal Bell polynomial. -/
+The rational coefficients are transported through algebraMap ℚ ℂ. -/
 def AnalyticBellJetTarget
     (f : ℂ → ℂ) (u : ℕ → ℂ) (B : ℕ → MvPolynomial ℕ ℚ) : Prop :=
   ∀ m z,
     iteratedDeriv m f z =
-      f z * MvPolynomial.eval (fun j => (u j)) (B m)
+      f z * MvPolynomial.eval₂ (algebraMap ℚ ℂ) u (B m)
 
 end Secondgen.Foundations.A2
