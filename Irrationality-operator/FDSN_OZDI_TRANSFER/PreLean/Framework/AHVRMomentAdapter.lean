@@ -36,6 +36,21 @@ structure PrincipalAHVRMomentData where
           (fun n => Complex.log (n : ℂ) ^ r *
             (ArithmeticFunction.vonMangoldt n : ℂ)) s n
 
+/-- Canonical principal logarithmic prime-power moments, defined directly
+by their absolutely convergent von-Mangoldt Dirichlet series. This is the
+ordinary arithmetic moment family; the AHVRPNT source theorem later
+identifies its Taylor/zero-measure response with the principal spectral
+reconstruction. -/
+def canonicalPrincipalMomentData : PrincipalAHVRMomentData where
+  moment r s :=
+    ∑' n : ℕ,
+      LSeries.term
+        (fun n => Complex.log (n : ℂ) ^ r *
+          (ArithmeticFunction.vonMangoldt n : ℂ)) s n
+  moment_eq_dirichlet := by
+    intro r s hs
+    rfl
+
 /-- The P-gradient Dirichlet transform, written directly from the
 canonical P-functional coefficients. The n=0 term is harmless because
 von Mangoldt(0)=0. -/
