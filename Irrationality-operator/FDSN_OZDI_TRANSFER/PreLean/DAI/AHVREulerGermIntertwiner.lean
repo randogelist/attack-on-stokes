@@ -37,6 +37,45 @@ def ahvrEulerCorrectionCombination (P : Poly) (s : ℂ) : ℂ :=
       iteratedDeriv i.2 (eulerCorrection principalCharacter)
         (s + (2 * i.1 + 3 : ℕ))
 
+
+/-- The explicit conductor-one correction: completion/Gamma contribution
+plus the principal pole compensator. -/
+def ahvrPrincipalExplicitCorrection (s : ℂ) : ℂ :=
+  completionCorrection principalCharacter s + (s - 1)⁻¹
+
+/-- Finite P-gradient combination of the explicit conductor-one
+completion and principal-pole correction. -/
+def ahvrPrincipalExplicitCorrectionCombination (P : Poly) (s : ℂ) : ℂ :=
+  ∑ i ∈ P.vars,
+    gradient P i *
+      iteratedDeriv i.2 ahvrPrincipalExplicitCorrection
+        (s + (2 * i.1 + 3 : ℕ))
+
+/-- At conductor one the correction is exactly the completion correction
+plus the principal pole term. This is a definitional source identity,
+not an asymptotic approximation. -/
+theorem principalEulerCorrection_eq_explicit (s : ℂ) :
+    eulerCorrection principalCharacter s =
+      ahvrPrincipalExplicitCorrection s := by
+  simp [eulerCorrection, ahvrPrincipalExplicitCorrection,
+    principalCharacter]
+
+/-- The finite correction combination can be read directly as the
+completion/Gamma contribution together with the principal pole
+compensator, before any differentiation or cancellation is attempted. -/
+theorem ahvrEulerCorrectionCombination_eq_explicit
+    (P : Poly) (s : ℂ) :
+    ahvrEulerCorrectionCombination P s =
+      ahvrPrincipalExplicitCorrectionCombination P s := by
+  unfold ahvrEulerCorrectionCombination
+    ahvrPrincipalExplicitCorrectionCombination
+  have hfun :
+      eulerCorrection principalCharacter =
+        ahvrPrincipalExplicitCorrection := by
+    funext z
+    exact principalEulerCorrection_eq_explicit z
+  rw [hfun]
+
 /-- The Mangoldt moment combination in the exact sign convention of PNT-DAI. -/
 def ahvrPrimePowerMomentCombination (P : Poly) (s : ℂ) : ℂ :=
   ∑ i ∈ P.vars,
@@ -168,6 +207,10 @@ theorem PNT_DAI_iff_AHVREulerCorrectionBalance :
 
 #check ahvrEulerGermCombination
 #check ahvrEulerCorrectionCombination
+#check ahvrPrincipalExplicitCorrection
+#check ahvrPrincipalExplicitCorrectionCombination
+#check principalEulerCorrection_eq_explicit
+#check ahvrEulerCorrectionCombination_eq_explicit
 #check ahvrPrimePowerMomentCombination
 #check ahvrPrimePowerMomentCombination_eq_adapter
 #check ahvrEulerGermCombination_eq_correction_sub_moments
@@ -175,6 +218,7 @@ theorem PNT_DAI_iff_AHVREulerCorrectionBalance :
 #check RelationImpliesAHVREulerCorrectionBalance
 #check PNT_DAI_iff_AHVREulerCorrectionBalance
 
+#print axioms ahvrEulerCorrectionCombination_eq_explicit
 #print axioms ahvrEulerGermCombination_eq_correction_sub_PGradientMoment
 #print axioms PNT_DAI_iff_AHVREulerCorrectionBalance
 
