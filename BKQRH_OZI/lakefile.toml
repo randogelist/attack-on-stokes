@@ -151,6 +151,7 @@ roots = ["FDSN_OZDI_PRIME_LIFT.main"]
 globs = [
   "FDSN_OZDI_PRIME_LIFT.main",
   "FDSN_OZDI_PRIME_LIFT.PrimeLift",
+  "FDSN_OZDI_PRIME_LIFT.Equivalence",
   "FDSN_OZDI_PRIME_LIFT.AdmissionCheck",
   "FDSP2_HYPERTRANSCENDENCE.Spine.PrimeLeibniz",
   "FDSP2_HYPERTRANSCENDENCE.Spine.PrimeCriterion",
