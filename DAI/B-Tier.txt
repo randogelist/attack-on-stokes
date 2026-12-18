@@ -8836,3 +8836,56 @@ Bernoulli average is a rationality detector, not a prime-row
 recovery map. No GRH + PRT -> PNT-DAI implication is established.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+75. THIRTY-SECOND-PASS CROSS-INFERENCE — BLOWN-UP PRT DETECTOR FOR THE LEADING P-GRADIENT COEFFICIENT
+================================================================================
+
+The ordinary PRT Bernoulli average is too coarse to recover
+pointwise gradient rows. A weighted blow-up isolates the leading
+nonzero coefficient of a finite relation gradient.
+
+Let P(Z)=0 and
+  e_r=P(Z_r),
+  G_P(r)=sum_(k,m) a_(k,m)(-log r)^m/r^(2k+3),
+  a_(k,m)=partial_(k,m)P(Z).
+
+Choose the least k0 with some a_(k0,m)!=0 and the largest M with
+a_(k0,M)!=0. Put s0=2k0+3 and
+  H(X)=sum_m a_(k0,m)(-X)^m.
+
+Taylor expansion and the Dirichlet-tail integral estimate give
+  e_r=-sum_(n>r)G_P(n)+O(||Z-Z_r||^2),
+and
+  r^(s0-2)e_r
+    =-H(log r)/(s0-1)+O((log r)^(M-1))
+      +lower-order terms.
+
+Since |r e_r|<1/2 eventually,
+  1/6-B_2({r e_r})=|r e_r|-(r e_r)^2.
+
+Assume the PRT prime-root set R0 satisfies
+  sum_(p<=X,p in R0)log p=X+o(X).
+Then weighted partial summation yields
+  lim_(X->infinity)
+    (s0-1)/(X(log X)^M)
+    * sum_(p<=X,p in R0)
+       log(p)*p^(s0-2)*(1/6-B_2({p e_p}))
+    =|a_(k0,M)|.
+
+This is a new on-paper leading-gradient detector. It uses a
+polynomially weighted, baseline-subtracted PRT statistic rather than
+the ordinary PRT normalization.
+
+It does not yet prove OZDI. The ordinary PRT theorem does not
+prescribe the blown-up limit. A contradiction requires an independent
+AHVRPNT/Montgomery/PNT-DAI estimate forcing this same statistic to
+have a different limit or to be little-o of X(log X)^M.
+
+Suggested Lean module:
+  DAI/Spine/PRTBlownUpGradientDetector.lean
+
+No source or worker verification is claimed.
+
+Remaining WX endpoints: 8
