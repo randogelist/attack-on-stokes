@@ -10,6 +10,14 @@ structure ObservableSystem where
   zero_algebraic : Algebraic 0
   twistedProduct : Observable → ℕ → ℂ → ℂ
   twistedLogDerivative : Observable → ℕ → ℝ → ℂ
+  untwistedLogDerivative : ℕ → ℝ → ℂ
+  rationalPhaseCollapse :
+    ∀ f j a q, 0 < q →
+      q ∣ Nat.factorial j →
+      0 < Nat.factorial j →
+      value f = (a : ℝ) / (q : ℝ) →
+      ∀ σ : ℝ,
+        twistedLogDerivative f j σ = untwistedLogDerivative j σ
 
 def IsRationalValue (x : ℝ) : Prop :=
   ∃ a : ℤ, ∃ q : ℕ, 0 < q ∧ x = (a : ℝ) / (q : ℝ)
@@ -69,17 +77,13 @@ structure FactorialCofinality where
 
 structure PNTAbelianProvider (S : ObservableSystem) where
   factorial : FactorialCofinality
-  rationalPhaseLimit :
-    ∀ f, S.Nonconstant f →
-      ∀ j : ℕ, ∀ a : ℤ, ∀ q : ℕ,
-        0 < q →
-        q ∣ Nat.factorial j →
-        S.value f = (a : ℝ) / (q : ℝ) →
-        Tendsto
-          (fun σ : ℝ =>
-            ((σ - 1 : ℝ) : ℂ) * S.twistedLogDerivative f j σ)
-          (nhdsWithin 1 (Set.Ioi 1))
-          (𝓝 (1 : ℂ))
+  untwistedAbelianLimit :
+    ∀ j : ℕ,
+      Tendsto
+        (fun σ : ℝ =>
+          ((σ - 1 : ℝ) : ℂ) * S.untwistedLogDerivative j σ)
+        (nhdsWithin 1 (Set.Ioi 1))
+        (𝓝 (1 : ℂ))
 
 def MinimalPolynomialComposition (S : ObservableSystem) : Prop :=
   ∀ f, S.Nonconstant f →
