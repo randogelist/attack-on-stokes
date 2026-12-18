@@ -186,4 +186,66 @@ All other claims are either existing source endpoints or finite
 algebraic transport targets in PrimeLift.lean. They remain subject
 to native compilation.
 
+
+## 10. Exact equivalence refinement
+
+Do not claim OZDI iff PrimeRowsIndependent or OZDI iff
+gradientDetection. Gradient detection alone is compatible with a
+nonzero numerical polynomial relation: it merely produces a nonzero
+P-functional coefficient, not its vanishing.
+
+The correct equivalence layer now formalized in
+FDSN_OZDI_PRIME_LIFT/Equivalence.lean is:
+
+Define PrimeWitnessComplete to mean that every finite coefficient
+vector annihilating all prime rows is zero. Define
+PrimeWitnessProperty to mean that every nonzero finite coefficient
+vector is detected at some prime. Then
+
+  PrimeRowsIndependent
+    ↔ PrimeWitnessComplete
+    ↔ PrimeWitnessProperty.
+
+This is the exact finite-dimensional linear-algebra equivalence
+behind the FDSN prime criterion.
+
+Separately, reuse the native work-pass theorem
+
+  OZDI ↔ FunctionalAnnihilation.
+
+The bridge between these equivalence layers is one-way:
+
+  PrimeRowsIndependent -> gradientDetection.
+
+For every nonzero evaluated gradient, the FDSN prime-row condition
+provides a prime p with b_P(p-1)≠0, equivalently
+D_p(G_P)(1)≠0. The residue then detects nonvanishing of H_P.
+
+No converse from gradientDetection to PrimeRowsIndependent, and no
+equivalence between PrimeRowsIndependent and numerical OZDI, is
+claimed. Such a converse would require showing that the restricted
+coefficient vectors arising as evaluated polynomial gradients
+detect every arbitrary finite complex coefficient vector, which is
+not established.
+
+The combined target therefore exports two genuine equivalences
+and a connecting implication, rather than a false single
+biconditional between objects of different types.
+
+New module:
+  FDSN_OZDI_PRIME_LIFT/Equivalence.lean
+
+New declarations:
+- PrimeWitnessComplete
+- PrimeWitnessProperty
+- primeRowsIndependent_iff_witnessComplete
+- witnessComplete_iff_witnessProperty
+- primeRowsIndependent_iff_primeWitnessProperty
+- primeRowsIndependent_implies_gradientDetection
+- primeDerivation_witness_is_coefficient
+- numericalOZDI_iff_functionalAnnihilation
+
+The public main.lean imports Equivalence. AdmissionCheck now checks
+the new equivalence declarations and their axiom closures.
+
 Remaining WX endpoints: 1
