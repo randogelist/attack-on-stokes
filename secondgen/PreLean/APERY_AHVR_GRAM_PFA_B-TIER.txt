@@ -592,3 +592,21 @@ C4 remains deferred until C1 and C3 have successful FINISHED observations.
 No compilation success or proof verification is claimed.
 
 Remaining WX endpoints: 7
+
+
+BX-08  P_MINIMAL_RELATION_GRADIENT
+  If the finite arithmetic relation ideal is nonzero, choose a nonzero
+  polynomial P of minimal total degree. In characteristic zero, P has at
+  least one nonzero formal partial derivative. If every evaluated partial
+  derivative vanished, each nonzero partial derivative would be a
+  lower-degree nonzero element of the same evaluation kernel, contradiction.
+  Hence grad(P)(Z) is nonzero, and the full finite tangent P-functional is
+  nonzero. Any invertible finite GP Gram block therefore has a nonzero
+  Riesz representative for this covector.
+  Derivation: P_MINIMAL_RELATION_GRADIENT.md.
+  Lean verification pending.
+
+This does not prove that the admissible FDSP tangent subspace is detected.
+The transversality condition remains WX-06.
+
+Remaining WX endpoints: 7
