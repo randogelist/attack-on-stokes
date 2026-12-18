@@ -1,3 +1,19 @@
+# PARTIAL_SCHANUEL — optional restricted dependency layout
+
+This file is retained for the FDSP₂-specific +1 theorem only. It is not the
+canonical proof spine for universal classical SCHANUEL.
+
+Canonical universal target: [../SCHANUEL/README.md](../SCHANUEL/README.md).
+
+The lanes below remain optional supporting work:
+- Lane V: value-only generic specialization for the designated FDSP₂ family.
+- Lane C: exact aleph-zero transcendence degree of its countably generated observation field.
+- Lane M: differential Ax route for the restricted finite |I|+1 mixed-rank clause.
+- Lane PP: full paired independence, with PP-B1b open.
+
+None of these lanes may be imported into the universal theorem without a
+proved adapter covering every finite Q-linearly independent tuple in C.
+
 # SCHANUEL — endpoint-calibrated dependency spine
 
 Branch: main  
