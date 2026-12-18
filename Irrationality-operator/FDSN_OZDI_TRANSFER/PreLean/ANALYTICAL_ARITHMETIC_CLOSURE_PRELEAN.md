@@ -149,3 +149,94 @@ AAC-06 is not to be relabelled as a CX. It is the theorem being pursued.
 - No worker submission or Lean execution is claimed.
 
 Remaining WX endpoints: UNKNOWN
+
+## 11. Exact FDSP2 source restriction (2026-12-18)
+
+The previous abstract FDSP2PrimeRowDonor contract has been replaced by
+a restriction of the existing source theorem.
+
+Source declarations:
+- FDSP2_HYPERTRANSCENDENCE.Spine.Family.twistedRow
+- NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics.FDSN_ARITHMETICS_FDSP2_PRIME_ROWS
+- underlying Hyper.prime_rows_independent
+
+The source theorem proves linear independence of the full twistedRow
+family on Nat.Primes. The new module restricts it through the injective
+index map:
+  (k,m) ↦ Jet(h=2*k+3, t=t₀, m=m, l=0), with t₀>0.
+
+New module:
+  PreLean/Framework/FDSP2PrimeRowSlice.lean
+
+Derived source theorem:
+  fdsp2_ozdi_deformed_rows_independent
+
+This is a genuine theorem composition from the existing FDSP2/FDSN
+source endpoint; it does not introduce a new prime-row CX.
+
+The transfer to the ordinary OZDI row
+  (-log p)^m / p^(2*k+3)
+still requires SelectedSliceWeightIdentity:
+  twistedRow(selectedJet,p)
+    = weightFunction(t₀/p²) * ozdiArithmeticRow(k,m,p).
+
+The factor is common to every (k,m) coordinate at a fixed prime.
+The generic common-factor lemma then transfers LI to the ordinary rows.
+The exact identity is expected by unfolding mixedCoeff at l=0, untwisted
+twist, and the OZDI row definition, but its complex-log and complex-power
+casts have not been checked by Lean. It remains a concrete adapter proof,
+not a conjectural arithmetic input.
+
+The parent Inputs structure now records the actual FDSP2 parameters
+(base, admissible code, positive dilation) and this exact slice identity.
+It no longer asks for an abstract donor theorem unrelated to the repository
+source.
+
+## 12. Exact AHVRPNT principal donor and limitation
+
+The identified AHVRPNT source revision is
+03d04eadf1a3f54943ee2020a54492f552deaab7.
+
+Principal theorem:
+  AHVR.principal_zeroCountingMeasure_from_primePowerMoments
+
+Its exact output is weak convergence of the principal weighted prime-moment
+response against every compactly supported continuous real test function:
+  weightedStatistic (fun t =>
+    (primeMomentResponse principal (width X) t).re) f
+  → zeroStatistic principal f.
+
+The same source contains:
+- primePowerMoment_summable_norm;
+- eulerGerm_iteratedDeriv_eq_primePowerMoment;
+- hasSum_primeMomentResponse;
+- primeMomentResponse_eq_taylorResponse;
+- principal_zeroCountingMeasure_from_continuedPrimePowers.
+
+Important scope distinction:
+- the general character theorem zeroCountingMeasure_from_primePowerMoments
+  takes hAHVR : ArithmeticHilbertVectorResolvent;
+- the principal theorem has no explicit full-AHVR parameter and uses
+  principal_character_ahvr / the principal xi witness.
+
+This principal weak-convergence theorem is the correct donor to investigate
+first. It does not, by its signature alone, yield a P-dependent estimate
+for H_P near p². A new transform must identify the P-gradient prime-power
+combination with a test functional of the actual weightedStatistic and
+show that the limiting zero statistic controls the square-boundary
+receiver. No such adapter is claimed yet.
+
+## 13. Corrected checkpoint status
+
+- Derived from existing source theorem: FDSP2 full prime-row LI restricted
+  to the selected OZDI jet slice.
+- Concrete adapter open: selected-slice common-factor identity.
+- Existing FDSN source identity: D_p(G_P)(1)=coefficient(P,p-1), source
+  declaration in FDSN_OZDI_PRIME_LIFT; native execution remains UNKNOWN
+  according to the FDSN PRELEAN_AUDIT.
+- Principal AHVRPNT source donor identified exactly; package integration
+  and P-gradient test-function adapter open.
+- Parent synthesis remains open: derive BoundaryBounded for each numerical
+  relation from the combined inputs without assuming PFA/OZDI.
+
+No native Lean build or worker result covers these new files.
