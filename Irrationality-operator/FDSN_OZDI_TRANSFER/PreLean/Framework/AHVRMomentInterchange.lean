@@ -27,11 +27,23 @@ def principalMomentTerm (r : ℕ) (s : ℂ) (n : ℕ) : ℂ :=
     (fun j => Complex.log (j : ℂ) ^ r *
       (ArithmeticFunction.vonMangoldt j : ℂ)) s n
 
-/-- Pointwise finite-sum identity. This is the exact algebraic adapter
-between the shifted moment summands and the coefficient definition.
-The n=0 case is discharged by the zero-term convention; for n>0 the proof
-uses Real.log_natCast / Complex.log_ofReal, (n-1)+1=n, and cpow_add
-on positive natural bases. -/
+/-- Single-coordinate arithmetic identity. It isolates every
+conversion needed before summing over the finite support of P:
+  (-1)^m * (Complex.log p)^m = (-Real.log p)^m,
+  p^(s+2k+3) = p^s * p^(2k+3),
+  and (p-1)+1=p.
+The zero-index case is handled separately by the L-series zero term. -/
+def PGradientSingleRowTermIdentity : Prop :=
+  ∀ (i : Index) (s : ℂ) (n : ℕ),
+    ((-1 : ℂ) ^ i.2) *
+      principalMomentTerm i.2 (s + (2 * i.1 + 3 : ℕ)) n =
+    LSeries.term
+      (fun j =>
+        ((-Real.log ((j : ℝ) + 1)) ^ i.2 : ℝ) /
+          (((j : ℂ) + 1) ^ (2 * i.1 + 3))) s n
+
+/-- Finite polynomial-gradient summand identity, obtained by distributing
+the single-coordinate identity over the finite support P.vars. -/
 def PGradientPointwiseTermIdentity : Prop :=
   ∀ P : Poly, ∀ s : ℂ, ∀ n : ℕ,
     (∑ i ∈ P.vars,
@@ -40,6 +52,40 @@ def PGradientPointwiseTermIdentity : Prop :=
     LSeries.term
       (fun j => (ArithmeticFunction.vonMangoldt j : ℂ) *
         coefficient P (j - 1)) s n
+
+/-- The finite polynomial identity is a formal consequence of the
+single-coordinate log/power/index identity and the definition of the
+P-gradient coefficient. -/
+theorem pointwiseIdentity_of_singleRowIdentity
+    (hSingle : PGradientSingleRowTermIdentity) :
+    PGradientPointwiseTermIdentity := by
+  intro P s n
+  by_cases hn : n = 0
+  · subst n
+    simp [principalMomentTerm]
+  · have hpred : n - 1 + 1 = n := Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hn)
+    have hterm :
+        (∑ i ∈ P.vars,
+          gradient P i * ((-1 : ℂ) ^ i.2) *
+            principalMomentTerm i.2 (s + (2 * i.1 + 3 : ℕ)) n) =
+        ∑ i ∈ P.vars,
+          LSeries.term
+            (fun j => gradient P i *
+              (((-Real.log ((j : ℝ) + 1)) ^ i.2 : ℝ) /
+                (((j : ℂ) + 1) ^ (2 * i.1 + 3)))) s n := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [← LSeries.term_const_mul]
+      congr 1
+      funext j
+      exact hSingle i s j
+    rw [hterm]
+    rw [← LSeries.term_sum]
+    congr 1
+    funext j
+    simp only [CX01OZDI.coefficient]
+    rw [Finset.mul_sum]
+    simp [mul_comm, mul_left_comm, mul_assoc]
 
 /-- The only Fubini obligation: move a finite sum over P.vars through
 the principal moment series. This is the standard finite-family tsum
