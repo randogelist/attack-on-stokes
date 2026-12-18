@@ -631,4 +631,34 @@ single-prime receiver. The missing item is not selecting a stronger
 RH; it is discovering a genuine identity connecting the numerical
 relation to the P-functional boundary behavior.
 
+
+FINAL RH SUITABILITY DECISION
+The current coefficient rows are rational-prime rows and their Euler
+expansions use the ordinary von Mangoldt function for ζ_Q. There are no
+number-field ideal coefficients, Dirichlet twists, Hecke characters,
+or automorphic coefficients in the current P-functional.
+
+Classical RH is the best-matched hypothesis for a first explicit-formula
+experiment because it controls the ordinary von Mangoldt sums.
+All-field Dedekind RH is a broader already-formalized CX, but its extra
+number-field scope has no current object to act on; it adds no identified
+estimate beyond the K=Q classical-RH consequence. Dirichlet GRH needs
+a character/progression decomposition; Hecke GRH needs a Hecke/ideal
+decomposition; automorphic GRH has no current automorphic object;
+function-field RH is only an analogue.
+
+CRITICAL EQUIVALENCE:
+At the detecting prime p, the off-diagonal part of H_P is locally
+bounded near p² by ℓ¹ summability and the square gap. Therefore
+H_P(p²+i y)=O(1) iff b_P(p-1)=0. FDSN selected p so this coefficient
+is nonzero. Thus the boundary estimate is exactly the forbidden
+coefficient cancellation, not a routine RH error estimate. Any RH
+implication from Relation(P) to this boundedness already proves OZDI.
+
+No standard consequence of classical RH, Dedekind RH, Dirichlet GRH,
+or Hecke GRH is known to supply that noncancellation theorem.
+Decision: classical RH is the best-matched test input; Dedekind RH
+remains optional umbrella CX, not the preferred mathematical route.
+No RH is currently established as suitable to close the receiver.
+
 Remaining WX endpoints: 1
