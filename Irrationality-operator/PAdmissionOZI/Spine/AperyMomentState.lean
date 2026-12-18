@@ -23,7 +23,9 @@ def oddZetaReal (k : ℕ) : ℝ :=
 theorem oddZeta_im_eq_zero (k : ℕ) :
     (riemannZeta ((2 * (k : ℝ) + 3 : ℝ) : ℂ)).im = 0 := by
   apply riemannZeta_im_eq_zero_of_one_lt
-  norm_num
+  change 1 < 2 * (k : ℝ) + 3
+  have hk : 0 ≤ (k : ℝ) := Nat.cast_nonneg _
+  linarith
 
 theorem oddZeta_eq_realCast (k : ℕ) :
     riemannZeta ((2 * (k : ℝ) + 3 : ℝ) : ℂ) =
@@ -42,7 +44,9 @@ theorem aperyMomentComplex_eq_riemannZeta (k : ℕ) :
       riemannZeta ((2 * (k : ℝ) + 3 : ℝ) : ℂ) := by
   unfold aperyMomentComplex
   apply LSeries_one_eq_riemannZeta
-  norm_num
+  change 1 < 2 * (k : ℝ) + 3
+  have hk : 0 ≤ (k : ℝ) := Nat.cast_nonneg _
+  linarith
 
 /-- The real Apéry moment agrees with the real odd-zeta evaluation
     used by the finite-polynomial carrier. -/
