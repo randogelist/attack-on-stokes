@@ -2080,3 +2080,75 @@ These are proposed names only. No Lean source or verification is
 claimed.
 
 Remaining WX endpoints: 3
+
+
+## 33. Ninth attempt preparation — PrimeLift source normalization and snapshot reconciliation
+
+Fix8 native result:
+  workflow: 50345443975
+  job: 155308886484
+  request: pntdai-ozdi-conditional-e01-fix8-20261218
+  source commit: 79b39b9a011a966cc9688de64cea33dc073640e1
+  worker: leaner-e-01
+  exit: 1.
+
+The native log compiled PrimeLift with the factorized row
+  Complex.log(p)^m * (p⁻¹)^3 * (p⁻¹)^(2k) * (-1)^m
+and failed because ring did not reconcile Complex.log(p) with
+the cast of Real.log(p).
+
+However, an exact raw-source read at the requested commit 79b39b9
+shows that its PrimeLift.lean already defines the row as
+  cast((-Real.log p)^m) / p^(2k+3),
+which is not the source expression shown in the native diagnostic.
+
+The discrepancy is now treated as a source-staging/snapshot
+reconciliation issue. It must not be hidden as an ordinary proof
+failure or attributed to the mathematical theorem without resolving
+which exact file bytes were compiled.
+
+A source-level robustness edit was published:
+  commit:
+    1a8190856a3de4182798c4f7a505ee37fbd0bffd
+  file:
+    Irrationality-operator/FDSN_OZDI_PRIME_LIFT/PrimeLift.lean
+  change:
+    replace the final ring with ring_nf after the predecessor
+    index casts and unfolding the canonical real-log row.
+
+This edit is intentionally minimal. It normalizes the canonical
+real-log denominator identity and should also make any residual
+commutative polynomial normalization explicit.
+
+Ninth immutable request:
+  request:
+    pntdai-ozdi-conditional-e01-fix9-20261218
+  scheduler publication commit:
+    e25e522db534cb08b410bb9da5d7c643743784f0
+  source repository:
+    randogelist/attack-on-stokes
+  source commit:
+    1a8190856a3de4182798c4f7a505ee37fbd0bffd
+  package:
+    BKQRH_OZI
+  target:
+    +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck:leanArts
+  worker:
+    leaner-e-01
+
+Request readback matched the immutable five-field binding.
+One-shot workflow lookup returned no run:
+  SUBMITTED: publication acknowledged;
+  QUEUED: not observed;
+  RUNNING: not observed;
+  FINISHED: not observed;
+  exit code: UNKNOWN;
+  axiom audit: UNKNOWN.
+
+Do not restart the runner or disturb caches. The next native result
+must be checked against the exact source commit and the actual
+PrimeLift source content recorded above. If the compiler still emits
+the old Complex.log row, stop and diagnose the source staging path
+before making another mathematical edit.
+
+Remaining WX endpoints: 3
