@@ -394,6 +394,14 @@ globs = [
 
 
 # Opt-in independent converse, projections and post-closure compositions.
+# Exact AHVRPNT source root for the conductor-one prime-power moment adapter.
+# Opt-in only; this does not change defaultTargets or execute Lean.
+[[lean_lib]]
+name = "AHVRPNTSource"
+srcDir = "../LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src"
+roots = ["AHVRPrimeMoments"]
+globs = ["AHVRPrimeMoments"]
+
 [[lean_lib]]
 name = "PNTDAIOZDIFutureEndpoints"
 srcDir = "../Irrationality-operator"
@@ -402,4 +410,5 @@ globs = [
   "FDSN_OZDI_TRANSFER.PreLean.DAI.JointConverseCore",
   "FDSN_OZDI_TRANSFER.PreLean.DAI.JointProjections",
   "FDSN_OZDI_TRANSFER.PreLean.DAI.JointConsequences",
+  "FDSN_OZDI_TRANSFER.PreLean.DAI.AHVRPrincipalMomentAdapter",
 ]
