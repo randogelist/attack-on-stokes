@@ -244,3 +244,22 @@ and can be certified by one nonzero maximal minor.
 This is BX as a conditional criterion. It does not show that the actual
 FDSP2 parameterization has such a finite slice or minor. That explicit
 source-dependent rank certificate remains WX.
+
+
+## 14. Explicit FDSP2 boundary tangent separation
+
+`FDSP_BOUNDARY_PRODUCT_JACOBIAN.md` constructs, for every finite coordinate
+set (I), a product deformation with one independent dilation variable per
+coordinate. Its boundary value is the GP arithmetic coordinate vector, and
+its Jacobian is diagonal with entries
+[
+ (k+1)\frac{a_{k+1}}{a_k}\zeta^{(m)}(2k+5)\ne0.
+]
+Thus the boundary Jacobian has full rank. Combining with
+`P_MINIMAL_RELATION_GRADIENT` gives an explicit tangent direction on which
+every minimal nonzero relation's P-functional is nonzero.
+
+This closes the abstract finite tangent-separation/rank obligation on paper
+(BX-10). It does not transfer positive-dilation function-germ
+hypertranscendence to numerical boundary values, and does not prove that a
+numerical relation persists along the deformation. WX-01 remains open.
