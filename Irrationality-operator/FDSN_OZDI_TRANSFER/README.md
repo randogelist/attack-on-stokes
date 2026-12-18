@@ -50,6 +50,10 @@ The on-paper structural equivalence is OZDI iff P-functional annihilation. The s
 Only classical Riemann Hypothesis is retained as the active RH-type CX candidate, because the current analytic adapter is the completed Riemann zeta function. The coefficient-separation witness is natural-indexed, not prime-indexed. Dirichlet GRH, nontrivial Dedekind extensions, Hecke GRH, automorphic GRH, zero-density, pair-correlation and function-field RH are dormant until an explicit coefficient adapter uses them. See [Spine/RH_INPUT_MINIMIZATION.md](Spine/RH_INPUT_MINIMIZATION.md). The existing all-field Dedekind RH library remains available as an optional provenance route to classical RH, but is not a required dependency of this target.
 
 
+## FDSN prime-derivation bridge
+
+The new opt-in [FDSN_OZDI_PRIME_LIFT](../FDSN_OZDI_PRIME_LIFT/README.md) package identifies the OZDI coefficient with the FDSN derivation value: D_p(G_P)(1)=b_P(p-1). Its B-Tier record maps the exact FDSN and OZDI source endpoints. The prime-row independence proof remains WX; the existing native-compiled OZDI structural equivalence is unchanged.
+
 ## PreLean package
 
 An opt-in PreLean source package is assembled under [PreLean](PreLean/README.md). It composes the existing S01/S02a/S02b/S04c/S04d/R05 candidates into the structural equivalence and exposes the explicit RHToPFA provider interface. The package is registered as an opt-in library in BKQRH_OZI/lakefile.toml; defaultTargets is unchanged. Status: PREPARED_UNCOMPILED. See [PRELEAN_AUDIT.md](PreLean/PRELEAN_AUDIT.md).
