@@ -228,3 +228,29 @@ Fresh request a4:
 
 Request a4 is published. Workflow execution result was not yet
 visible when this audit update was written.
+
+
+## 12. CI repair record — request a4
+
+Request a4 compiled FDSP2BoundaryJet successfully and FDSP2FaithfulGerm
+successfully. It exposed only:
+- FDSP2Deformation: unavailable `𝓝` notation in this import context;
+- Condition: wrong argument order when applying polynomial-relation
+  reflection to AlgebraicIndependent.eq_zero_of_aeval_eq_zero.
+
+Repairs:
+- replaced `𝓝` with the topology constant `nhds` in the boundary-limit target;
+- used `algebraicIndependent_iff.mp` directly, applying the polynomial
+  and relation proof in the correct order.
+
+BoundaryJet itself compiled in a4; only an unused-variable warning
+was emitted.
+
+Fresh request a5:
+- request ID: fdsn-ozdi-equiv-prelean-e01-20261218-a5
+- worker: leaner-e-01
+- source commit: abf4284638b617e79d48827db263b70886943cdf
+- scheduler commit: 21c1baef4f5f4e53a80f9ec1d528680d53008d53
+- target: +FDSN_OZDI_EQUIVALENCE_CLOSURE.PreLean.AdmissionCheck:leanArts
+
+Request a5 is published. Its native result is not yet observed.
