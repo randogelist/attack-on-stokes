@@ -318,4 +318,5 @@ globs = [
   "FDSN_OZDI_TRANSFER.PreLean.Spine.RHInterface",
   "FDSN_OZDI_TRANSFER.PreLean.AX_main",
   "FDSN_OZDI_TRANSFER.PreLean.Spine.SelectedAXInputs",
+  "FDSN_OZDI_TRANSFER.PreLean.main",
 ]
