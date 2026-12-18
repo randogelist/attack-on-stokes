@@ -1,0 +1,166 @@
+TARGET: P-Admission_OZI_specialisation
+BRANCH: main
+MODE: B_TIER
+PARENT: Irrationality-operator (transcendence research)
+TERMINAL: ALGEBRAIC INDEPENDENCE OF ODD ZETA VALUES
+VALUES: Z_k = zeta(2k+3), k >= 0
+SCOPE: VALUE-ONLY OZI SPECIALISATION; NOT FULL DERIVATIVE OZDI
+STATUS: CONDITIONAL RECEIVER DERIVED ON PAPER; STRONG KGRH CX OPEN
+NO LEAN EXECUTION; NO EVIDENCE PROMOTION
+
+# 1. Exact target
+
+For every finite r >= 0 and every nonzero
+F in Q[X_0,...,X_r],
+
+    F(zeta(3), zeta(5), ..., zeta(2r+3)) != 0.
+
+Equivalently,
+
+    AlgInd_Q { zeta(2k+3) : k >= 0 }.
+
+The finite polynomial formulation is the exact target. Individual irrationality of every odd zeta value is weaker.
+
+# 2. Canonical Apéry state
+
+On H_A = l2(N), define
+
+    u(n) = n^(-3/2)
+    (T f)(n) = n^(-2) f(n).
+
+Then T is positive, self-adjoint, compact and trace class, and
+
+    <T^k u,u> = zeta(2k+3).
+
+The spectral measure is
+
+    mu_A = sum_(n>=1) n^(-3) delta_(1/n^2).
+
+The finite Hankel Gram matrices
+
+    G_d(i,j) = zeta(2i+2j+3)
+
+are strictly positive definite. These identities provide the common Apéry spectral representation, not algebraic independence.
+
+# 3. Polynomial observable and KINGS product
+
+For finite r and nonconstant F in Q[X_0,...,X_r], put
+
+    alpha_F = F(zeta(3),...,zeta(2r+3)).
+
+For L >= 2 and Re(s)>1 define
+
+    K_(F,L)(s)
+      = exp( phi(L) *
+          sum_(p prime, p = 1 mod L)
+            exp(2*pi*i*alpha_F*(p-1)) * p^(-s) ).
+
+Its logarithmic derivative is
+
+    D_(F,L)(s)
+      = phi(L) *
+        sum_(p prime, p = 1 mod L)
+          log(p) exp(2*pi*i*alpha_F*(p-1)) p^(-s).
+
+Initial absolute/local uniform convergence is elementary.
+
+# 4. CX input
+
+CX_KGRH_POLYNOMIAL_STRONG_COFINAL:
+
+    for every finite r,
+    every nonconstant F in Q[X_0,...,X_r],
+    every J >= 2,
+    there exists j >= J such that K_(F,j!) has
+    a holomorphic zero-free continuation to Re(s)>1/2.
+
+The selector j may depend on F and J. No common factorial sequence is assumed.
+
+Strong continuation implies
+
+    lim_(sigma downarrow 1)
+      (sigma-1) D_(F,j!)(sigma) = 0,
+
+because the logarithmic derivative is holomorphic near s=1.
+
+This is an explicit CX, not an established theorem.
+
+# 5. Conditional receiver — on-paper derivation
+
+Suppose alpha_F = a/q in lowest terms. Choose a selected factorial L=j! divisible by q. For every p = 1 mod L,
+
+    exp(2*pi*i*(a/q)*(p-1)) = 1.
+
+Therefore
+
+    D_(F,L)(sigma)
+      = phi(L) sum_(p = 1 mod L) log(p) p^(-sigma).
+
+The fixed-modulus PNT in arithmetic progressions and Abelian partial summation give
+
+    lim_(sigma downarrow 1)
+      (sigma-1) D_(F,L)(sigma) = 1.
+
+This contradicts the weak limit zero supplied by strong KGRH.
+
+Hence alpha_F is irrational for every nonconstant rational polynomial F. In particular no nonzero F can satisfy F(Z_0,...,Z_r)=0. Thus
+
+    CX_KGRH_POLYNOMIAL_STRONG_COFINAL
+      -> AlgInd_Q {zeta(3), zeta(5), ...}.
+
+No uniform PNT-AP estimate in L is needed: the selected L is fixed before the Abelian limit.
+
+# 6. Endpoint classification
+
+BX-01 | CONDITIONAL RECEIVER
+Strong polynomial KGRH cofinality plus fixed-modulus PNT-AP implies odd-zeta value algebraic independence.
+Derivation: Section 5.
+Status: on-paper conditional implication derived; Lean verification pending.
+
+CX-01 | KGRH_POLYNOMIAL_STRONG_COFINAL
+Explicit conjectural input, Section 4.
+Status: open; do not promote to theorem.
+
+WX-01 | APERY_SOLOBOLO_TO_KGRH_POLYNOMIAL_STRONG_COFINAL
+Derive the cofinal zero-free continuation from the Apéry/SOLOBOLO/HVR/GP analytic architecture and the actual polynomial prime phase.
+Sub-obligations:
+  (a) identify an exact spectral/resolvent representation of the twisted prime product or its logarithmic derivative;
+  (b) prove a zero-free continuation, not merely positivity or an Abelian limit at s=1;
+  (c) establish factorial cofinality for each finite polynomial observable, with the selector allowed to depend on F.
+Status: OPEN. These are internal obligations of one principal WX endpoint, not three separate conjectures.
+
+# 7. P-admission scope firewall
+
+This specialization's value-only admission is
+
+    PAdm_K(F) :=
+      forall J >= 2, exists j >= J,
+        lim_(sigma downarrow 1)
+          (sigma-1) D_(F,j!)(sigma) = 0.
+
+It is distinct from the existing derivative-index OZDI P-functional
+
+    H_P(z) = sum_(N>=0) b_P(N)/(1-z/(N+1)^2).
+
+No exact adapter between the two is established. The KINGS admission is sufficient for the present value-only conditional receiver without importing the derivative-index functional.
+
+# 8. Dependencies and source reuse
+
+- Apéry spectral state: derived directly from the Dirichlet series for zeta(s).
+- SOLOBOLO positive Gram geometry: source donor
+  attack-on-zeta-odd/OddZetaSOLOBOLOAX_uncompiled.lean.
+- Pearson weighted progression determinant: source donor
+  attack-on-zeta-odd/PearsonPublishedFunctional_uncompiled.lean; no equality with SOLOBOLO Gram is assumed.
+- Canonical derivative P-functional: BKQRH_OZI/CX_01_OZDI/Spine/S03_LocalFunctional.lean.
+- Existing derivative OZDI receiver: Irrationality-operator/FDSN_OZDI_TRANSFER/README.md and PreLean/PASSED_SPINE.md.
+- Existing individual KINGS weak-cofinal criterion: attack-on-zeta-odd/ODD_ZETA_SERIOUS_CANDIDATE/B-Tier.txt and attack-on-zeta-odd/KGRH/KGRH_WEAK_COFINAL_B-TIER.txt.
+
+All donor evidence remains scoped to its exact source revision and theorem target. No donor is automatically promoted to this specialization.
+
+# 9. Evidence and operational status
+
+Repository source snapshot: 2cc9e1c6b80ca5970bada13f871bda29104604cb.
+Consumer CI provider observation: workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78 (not newly adopted).
+No Lean/Lake execution, worker assignment, CI dispatch, kernel audit, source compilation, final certification, database admission, binary publication or provider-pin change occurred.
+
+Remaining WX endpoints: 1
