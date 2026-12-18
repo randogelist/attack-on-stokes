@@ -15,4 +15,5 @@ globs = [
   "PreLean.Spine.Arithmetic.AperyAnchor",
   "PreLean.Spine.Admission.PFunctional",
   "PreLean.Spine.FDSP.BoundaryJetCoefficients",
+  "PreLean.Spine.FDSP.SourceAdapter",
 ]
