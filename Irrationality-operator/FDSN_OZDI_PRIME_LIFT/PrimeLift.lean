@@ -17,6 +17,7 @@ noncomputable section
 
 namespace FDSNOZDIPrimeLift
 
+open scoped BigOperators
 open CX01OZDI
 open NumberTheory.FrontdoorSpecialisation2.Hyper
 open NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics
