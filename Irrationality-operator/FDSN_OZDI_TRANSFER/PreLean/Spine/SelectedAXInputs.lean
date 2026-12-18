@@ -72,6 +72,18 @@ slopes. This is stronger than the finite A39-A42/A46 entries and is
 kept as a separate named assumption rather than derived from them. -/
 axiom ax_cofinal_qqrh : CofinalQQRH
 
+/-- A chosen cofinal slope sequence, with its QQRH certificate at every
+index. This is derived from the explicit cofinal input by classical choice. -/
+noncomputable def cofinalQQRHSlope (n : ℕ) : ℝ :=
+  Classical.choose
+    (ax_cofinal_qqrh ((n : ℝ) + 1) (by positivity))
+
+theorem cofinalQQRHSlope_spec (n : ℕ) :
+    (n : ℝ) + 1 ≤ cofinalQQRHSlope n ∧
+      QQRHAt (cofinalQQRHSlope n) :=
+  Classical.choose_spec
+    (ax_cofinal_qqrh ((n : ℝ) + 1) (by positivity))
+
 /-- Separate standing CX input requested for the analytical branch.
 This is not AX05: AX05 is an RH/theta-zero equivalence, not RH itself. -/
 axiom cx_classicalRH : _root_.RiemannHypothesis
