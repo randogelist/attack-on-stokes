@@ -22,7 +22,7 @@ The Lean module namespace is PAdmissionOZI. The human-readable research folder u
 
 The source keeps the conjectural input and its classical adapters explicit:
 
-1. StrongKGRHZeroFreeCofinal: the literal polynomial KGRH zero-free cofinal CX (C₀). StrongKGRHAnalyticUpgrade is a separate standard complex-analytic proof adapter (C₁), not a second CX. Its derivation from zero-free continuation, the initial KINGS series identity, and analytic quotient facts remains to be formalized.
+1. StrongKGRHZeroFreeCofinal: the literal polynomial KGRH zero-free cofinal CX (C₀). Each continuation witness now also carries an `initialAnalytic` certificate for the actual KINGS prime series, preventing an unproved `tsum` fallback from serving as the initial function. StrongKGRHAnalyticUpgrade is a separate standard complex-analytic proof adapter (C₁), not a second CX. Its derivation from zero-free continuation, the initial KINGS series identity, and analytic quotient facts remains to be formalized.
 2. PNTAbelianProvider: the fixed-modulus untwisted PNT-AP Abelian limit. Factorial divisibility cofinality is proved internally, and rational phase collapse is proved in KingsPrimeSeries.
 3. KINGSInitialAnalyticAdapter: absolute convergence, holomorphy of the initial logarithmic series, and the termwise product/logarithmic-derivative identity.
 4. MinimalPolynomialComposition: the classical algebra adapter that turns an algebraic observable value into a zero-valued nonconstant rational polynomial observable.
@@ -31,7 +31,7 @@ The analytic-upgrade, initial-series, PNT-AP, and minimal-polynomial items are s
 
 ## Important limitation
 
-The concrete finite-polynomial carrier, KINGS prime-series definitions, and rational phase-collapse identity are now installed. The KINGS initial analytic adapter explicitly isolates absolute summability, holomorphy of the logarithmic series, and the product logarithmic-derivative identity. These analytic facts, the continuation/zero-free adapter, the untwisted PNT-AP Abelian limit, and the concrete minimal-polynomial composition proof remain unproved.
+The concrete finite-polynomial carrier, KINGS prime-series definitions, rational phase-collapse identity, and C₀ requirement for an initial KINGS analytic certificate are now installed. The KINGS initial analytic adapter explicitly isolates absolute summability, holomorphy of the logarithmic series, and the product logarithmic-derivative identity. These analytic facts, the continuation/zero-free adapter, the untwisted PNT-AP Abelian limit, and the concrete minimal-polynomial composition proof remain unproved.
 
 No sorry, axiom, or hidden conjectural declaration is introduced by these modules. The CX and provider obligations are explicit theorem arguments / structures.
 
