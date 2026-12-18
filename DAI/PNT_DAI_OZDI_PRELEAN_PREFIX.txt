@@ -527,3 +527,64 @@ No runner restart or cache mutation performed.
 Next gate: current-source Prefix04 compile, then trace any remaining sorryAx from the earliest imported declaration before proceeding to Prefix05.
 
 Remaining WX endpoints: UNKNOWN
+
+
+## Seventh prefix result — complete native build and clean capstone axiom audit
+
+Request:
+  pntdai-prefix-e01-fix7-20261218
+Scheduler commit:
+  1abd6e7701b24d3bb77bfa1b9da5fee1f077d381
+Workflow:
+  50353027411 (completed; overall workflow may retain a queued cache-inventory post-job)
+Native job:
+  155335169656 (completed, success)
+Worker:
+  leaner-e-01
+Exact source commit:
+  2561c482e61528fff3741a454b0472ad74e9b5e2
+Target:
+  +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefixCheck:leanArts
+Build result:
+  Built FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefixCheck
+  Build completed successfully (8773 jobs).
+  native compiler exit code: 0
+
+All five prefix layers were built in the target dependency closure:
+  01 Moment adapter
+  02 Structural receiver
+  03 PrimeLiftCanonical
+  04 Conditional receiver
+  05 Final prefix check root
+
+Four conditional capstone declarations were audited:
+  dirichletCoeff_zero_of_PNT_DAI
+  coefficient_zero_at_prime_of_PNT_DAI
+  ozdi_of_PNT_DAI
+  pnt_dai_ozdi_conditional_closure
+
+Each reported only standard Lean/Mathlib axioms:
+  propext, Classical.choice, Quot.sound
+The complete native job log contains zero occurrences of `sorryAx`.
+Thus the previous `sorryAx` warning is cleared for this exact compiled dependency closure and source snapshot. This does not certify unrelated modules outside the requested target closure.
+
+Evidence classification:
+  PREFIX BUILD: PASS
+  CONDITIONAL RECEIVER: kernel-checked under its explicit hypotheses
+  AXIOM AUDIT: no sorryAx in the audited closure
+  ANALYTICAL PNT-DAI INPUT: still an explicit assumption
+  MOMENT RECONSTRUCTION: still an explicit assumption
+  COEFFICIENT SUMMABILITY: still an explicit assumption
+  PRIME-ROW INDEPENDENCE: still an explicit assumption
+  UNCONDITIONAL OZDI: NOT ESTABLISHED
+
+The exact formal result is the conditional implication:
+  RelationImpliesMomentAnnihilation(D)
+  + PGradientMomentReconstruction(D)
+  + (forall P, LSeriesSummable(pGradientDirichletCoeff(P), 2))
+  + PrimeRowsIndependent
+  -> OZDI.Statement.
+
+Next work should strengthen the analytical PNT-DAI input and prove or derive the explicit reconstruction, summability, and prime-row-independence obligations. Do not relabel this conditional receiver as an unconditional OZDI proof.
+
+Remaining WX endpoints: UNKNOWN
