@@ -1601,3 +1601,227 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for this section.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+31. QUADRATIC HEAT CARRIER — COMMON MELLIN OBJECT FOR 4D AND COMPLETED ZETA
+================================================================================
+
+The 4D radial denominator 4*n^2+a and the completed zeta Gamma
+factor both select the quadratic integer spectrum n^2. Introduce the
+positive sigma-finite heat carrier
+  d nu_lambda(t)
+    := sum_(n>=1) n^(-lambda) exp(-n^2*t) dt,
+  t>0, lambda real.
+
+For Re(s+lambda)>1, Tonelli for real parameters and absolute
+convergence for complex parameters give
+  integral_0^infinity t^(s/2-1) d nu_lambda(t)
+    = sum_(n>=1)n^(-lambda)
+        integral_0^infinity t^(s/2-1)exp(-n^2*t)dt
+    = Gamma(s/2)*zeta(s+lambda).
+
+Define
+  M_lambda(s)
+    := pi^(-s/2) integral_0^infinity t^(s/2-1)d nu_lambda(t).
+
+Then
+  M_lambda(s)
+    = pi^(-s/2)Gamma(s/2)zeta(s+lambda).
+
+For real lambda the underlying heat carrier is positive. Its
+lambda-derivatives are signed/logarithmically weighted functionals,
+not positive measures.
+
+At lambda=0,
+  X_0(s):=s(s-1)M_0(s)=2*xi(s),
+where xi is the completed Riemann xi-function.
+
+For every m>=0, in the absolute-convergence region,
+  partial_lambda^m M_lambda(s)|_(lambda=0)
+    = pi^(-s/2)Gamma(s/2)zeta^(m)(s).
+
+This gives a second Mellin realization of the complete derivative-zeta
+jet family, now on the quadratic heat carrier.
+
+================================================================================
+32. EXACT 4D RADIAL / QUADRATIC-HEAT MATCH
+================================================================================
+
+Recall
+  U_lambda(a)
+    = sum_(n>=2) n^(-lambda)/(2*n*(4*n^2+a)),
+  L_4=-4*a*d^2/da^2-8*d/da.
+
+For s=2*k+3, the exact radial calculation gives
+  8/(k!*(k+1)!)*(L_4^k U_lambda)(0)
+    = zeta(lambda+s)-1.
+
+Combining this with the quadratic heat Mellin identity:
+  8/(k!*(k+1)!)*(L_4^k U_lambda)(0)
+    = pi^(s/2)/Gamma(s/2) * M_lambda(s) - 1.
+
+Differentiating m times in lambda at zero:
+  8/(k!*(k+1)!)*(partial_lambda^m L_4^k U_lambda)(0)|_(0)
+    = zeta^(m)(s)
+    = pi^(s/2)/Gamma(s/2) *
+        partial_lambda^m M_lambda(s)|_(0).
+
+Thus the same derivative-zeta coordinate has:
+  (i) an individual-integer radial coefficient realization;
+  (ii) a positive quadratic heat-carrier Mellin realization for
+       lambda real before differentiation;
+  (iii) a completed-zeta Mellin realization.
+
+The radial sum starts at n=2, hence the explicit subtraction of 1.
+The quadratic heat carrier starts at n=1. The n=1 atom is exactly
+the correction term and must not be dropped.
+
+================================================================================
+33. AHVR PRINCIPAL RESPONSE IS THE LOG DERIVATIVE OF THE SAME
+    COMPLETED MELLIN OBJECT
+================================================================================
+
+For the principal character q=1, the inspected AHVR source gives
+  completionCorrection(1,s)
+    = 1/s - (log pi)/2 + digamma(s/2)/2,
+and
+  eulerCorrection(1,s)
+    = 1/s + 1/(s-1) - (log pi)/2 + digamma(s/2)/2.
+
+On Re(s)>1,
+  LSeries(twistCoeff_1)(s) = -zeta'(s)/zeta(s).
+
+The source identity
+  characterResponse(1,s)
+    = eulerCorrection(1,s) - LSeries(twistCoeff_1)(s)
+therefore gives
+  characterResponse(1,s)
+    = 1/s + 1/(s-1) - (log pi)/2
+      + digamma(s/2)/2 + zeta'(s)/zeta(s).
+
+But
+  X_0(s)=s(s-1)pi^(-s/2)Gamma(s/2)zeta(s)=2*xi(s).
+
+Taking the logarithmic derivative:
+  X_0'(s)/X_0(s)
+    = 1/s + 1/(s-1) - (log pi)/2
+      + digamma(s/2)/2 + zeta'(s)/zeta(s).
+
+Hence the exact principal-channel identity is
+  characterResponse(1,s)=d/ds log X_0(s)
+                         = xi'(s)/xi(s)
+on the initial half-plane Re(s)>1.
+
+This is the precise analytic merger:
+  quadratic heat carrier -> completed Mellin transform -> completed
+  zeta logarithmic derivative -> AHVR principal response.
+
+The AHVR zero-counting reconstruction is a separate continuation /
+weak-limit statement. The identity above is initially an Euler
+half-plane identity; it does not by itself prove a boundary theorem.
+
+================================================================================
+34. RECONSTRUCT ALL ZETA JETS FROM THE RADIAL VALUE AND AHVR RESPONSE JETS
+================================================================================
+
+Fix s0=2*k+3>1.
+
+The radial identity gives the base value
+  zeta(s0)
+    = 1 + 8/(k!*(k+1)!)*(L_4^k U_0)(0).
+
+The principal AHVR response R(s)=characterResponse(1,s) gives
+  L(s):=zeta'(s)/zeta(s)
+    = R(s)-C(s),
+where
+  C(s)=1/s+1/(s-1)-(log pi)/2+digamma(s/2)/2
+is explicit.
+
+Define Bell-recursion functions
+  B_0(s)=1,
+  B_(m+1)(s)=d/ds B_m(s)+L(s)*B_m(s).
+
+Induction using zeta'=L*zeta proves
+  zeta^(m)(s)=zeta(s)*B_m(s).
+
+The first terms are
+  B_1=L,
+  B_2=L^2+L',
+  B_3=L^3+3*L*L'+L'',
+  B_4=L^4+6*L^2*L'+3*(L')^2+4*L*L''+L'''.
+
+The AHVR prime-power moment theorem supplies the derivatives of the
+Euler germ:
+  iteratedDeriv^j(eulerGermValue)(s)
+    = iteratedDeriv^j(eulerCorrection)(s)
+       - (-1)^j*primePowerMoment(1,j,s).
+
+Since the principal Euler germ is the principal character response,
+these data supply R and its s-derivatives; subtracting the explicit
+C-derivatives supplies L,L',... .
+
+Consequently, the finite derivative-zeta jet
+  (zeta(s0),zeta'(s0),...,zeta^(M)(s0))
+is an explicit triangular polynomial function of
+  (zeta(s0), L(s0),L'(s0),...,L^(M-1)(s0)).
+
+The Jacobian determinant of this coordinate change is
+  zeta(s0)^M,
+which is nonzero because zeta(s0)>0 for s0>1.
+
+Thus this is a finite-jet coordinate isomorphism at every target
+odd integer s0>=3.
+
+This is an exact coordinate reconstruction, not an algebraic
+independence result. It transports polynomial relations faithfully
+between the zeta-jet coordinates and the radial-value/AHVR-response
+jet coordinates.
+
+================================================================================
+35. THE NEW COMMON GENERATOR AND THE REMAINING ADMISSION GAP
+================================================================================
+
+The common analytic generator is
+  X_lambda(s)
+    := s(s-1)pi^(-s/2)Gamma(s/2)zeta(s+lambda).
+
+Its roles are:
+  - quadratic heat carrier Mellin transform;
+  - completed zeta at lambda=0;
+  - 4D radial coefficient generator at s=2k+3;
+  - AHVR principal response through d/ds log X_0;
+  - derivative-zeta coordinates through lambda-jets of X_lambda.
+
+The exact merger is therefore stronger than a collection of
+independent Gram comparisons: the radial and AHVR constructions are
+the value and logarithmic-derivative sides of one completed Mellin
+object.
+
+The SOLOBOLO ordinary carrier remains a separate positive Hilbert
+realization. Its diagonal/cross-Hankel moments agree with the
+corresponding Dirichlet tails through Sections 281–283, but no global
+unitary identification with the quadratic heat carrier is asserted.
+A theta/Poisson transform between these carriers would be an
+additional bridge, not an assumption.
+
+Crucial limitation:
+  The finite-jet coordinate isomorphism transports relation data;
+  it does not show that a relation forces the AHVR response jet or
+  the P-functional boundary defect to vanish.
+
+The unresolved theorem is still a relation-sensitive admission law.
+It must derive the relevant vanishing from an independent analytic
+property of X_lambda / its AHVR spectral realization, without
+assuming PFA, OZDI, or an equivalent statement.
+
+Updated parent target:
+  RH_AHVR_GP_SQUARE_POLE_CLOSURE.
+
+Active terminal WX:
+  WX-01 RH_TO_AHVR_FINITE_SQUARE_POLE_ADMISSION.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Sections 31–35.
+
+Remaining WX endpoints: 1
