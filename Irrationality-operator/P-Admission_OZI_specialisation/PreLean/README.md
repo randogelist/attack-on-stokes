@@ -11,8 +11,7 @@ The Lean module namespace is PAdmissionOZI. The human-readable research folder u
 - PAdmissionOZI/Spine/ConcreteOddZeta.lean — finite `MvPolynomial ℕ ℚ` carrier evaluated at the real parts of `riemannZeta (2k+3)`, with the real-axis identity recorded.
 - PAdmissionOZI/Spine/AperyMomentState.lean — exact L-series moment identity and the ζ(3) base-mass anchor.
 - PAdmissionOZI/Spine/KingsPrimeSeries.lean — literal factorial-progression KINGS product, logarithmic-derivative series, exact rational phase collapse, and explicit initial convergence adapter.
-- PAdmissionOZI/Spine/ConcreteCapstone.lean — concrete conditional OZI theorem for the odd-zeta polynomial carrier.
-- PAdmissionOZI/Spine/StrongToWeak.lean — continuity-to-Abelian-limit lemma and C → B.
+- PAdmissionOZI/Spine/StrongToWeak.lean — analyticity-to-Abelian-limit lemma and C₁ → B.
 - PAdmissionOZI/Spine/WeakToIrrational.lean — B → A₀ via rational phase collapse and PNT provider.
 - PAdmissionOZI/Spine/TranscendenceReceiver.lean — A₀ → A₁ → OZI.
 - PAdmissionOZI/Spine/Capstone.lean — abstract conditional C₀ → C₁ → B → A₀ → A₁ → OZI receiver.
@@ -21,13 +20,14 @@ The Lean module namespace is PAdmissionOZI. The human-readable research folder u
 
 ## Explicit external interfaces
 
-The source keeps three inputs visible:
+The source keeps the conjectural input and its classical adapters explicit:
 
 1. StrongKGRHZeroFreeCofinal: the literal polynomial KGRH zero-free cofinal CX (C₀). StrongKGRHAnalyticUpgrade is a separate standard complex-analytic proof adapter (C₁), not a second CX. Its derivation from zero-free continuation, the initial KINGS series identity, and analytic quotient facts remains to be formalized.
 2. PNTAbelianProvider: the fixed-modulus untwisted PNT-AP Abelian limit. Factorial divisibility cofinality is proved internally, and rational phase collapse is proved in KingsPrimeSeries.
-3. MinimalPolynomialComposition: the classical algebra adapter that turns an algebraic observable value into a zero-valued nonconstant rational polynomial observable.
+3. KINGSInitialAnalyticAdapter: absolute convergence, holomorphy of the initial logarithmic series, and the termwise product/logarithmic-derivative identity.
+4. MinimalPolynomialComposition: the classical algebra adapter that turns an algebraic observable value into a zero-valued nonconstant rational polynomial observable.
 
-The third item is not a new conjecture. It is an implementation obligation for the concrete finite-polynomial carrier. The second is a classical analytic provider interface, but the actual prime-series/PNT adapter has not yet been implemented.
+The analytic-upgrade, initial-series, PNT-AP, and minimal-polynomial items are standard proof adapters, not additional CX inputs. Their concrete proofs remain to be formalized.
 
 ## Important limitation
 
