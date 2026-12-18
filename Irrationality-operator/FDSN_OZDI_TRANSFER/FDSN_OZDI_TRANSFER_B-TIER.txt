@@ -341,3 +341,50 @@ to satisfy the weak reflection inequalities; together these force
 inequalities are not consequences of the standard theorem and remain
 to be derived from an independent CX or coefficient structure.
 See Spine/HERMITe_BIEHLER_HERGlOTZ_TEST.md.
+
+P-FUNCTIONAL / FDSN / DEDEKIND ENTRYPOINT RECONCILIATION
+The P-functional is the existing OZDI receiver in
+BKQRH_OZI/CX_01_OZDI/Spine/S03_LocalFunctional.lean:
+H_P(z)=Σ_(n≥0) coefficient(P,n)/(1-z/(n+1)^2).
+Its strong zero condition is FunctionalAnnihilation:
+Relation(P) -> ∀ z, H_P(z)=0. The historical R48 candidate records
+FunctionalAnnihilation ↔ OZDI.Statement; it remains uncompiled and
+must not be treated as verified.
+
+FDSN entrypoint:
+  import FDSN_ARITHMETICS.main
+  package Irrationality-operator / library FdsnArithmetics.
+Use FDSN_ARITHMETICS_PRIME_DERIVATION and
+FDSN_ARITHMETICS_PRIME_CRITERION as the abstract arithmetic tools.
+For the OZDI gradient define q_(k,m)(r)=(-log r)^m/r^(2k+3).
+Since coefficient(P,n)=Σ_i gradient(P,i)q_i(n+1), the prime
+asymptotic separation yields a prime r with coefficient(P,r-1)≠0.
+Do not identify q_(k,m) with FDSP2's twistedRow family without a
+proved specialization map. The direct finite prime-independence lemma
+is sufficient for the coefficient witness; the generic FDSN criterion
+is an additional algebraic strengthening.
+
+Dedekind RH entrypoint:
+  import DedekindRHResearch
+  package The_end_of_rh / library DedekindRHResearch.
+The explicit premise is
+  TheEndOfRH.ResearchAxioms.RE_DEDEKIND_RH :
+    TheEndOfRH.ALL_FIELD_DEDEKIND_RH.
+This is an admitted opt-in CX, not a theorem proved by the native pass.
+The historical source-bound native work pass confirms compilation of
+the axiom-relative root only. It also descends to classical RH with
+the separate RHAX06 cyclotomic factorization provider.
+
+Dedekind RH may supply prime-power estimates or real-zero geometry of
+a completed Dedekind zeta after a proved adapter. No such adapter to
+P-dependent DualWeakHB or BoundaryBounded currently exists. The
+P-dependent DualWeakHB condition is not a literature CX and must not
+be assumed as one. The existing sine factor rrSine is a separate
+real-entire factor; replacing it by a completed Dedekind xi function
+would require re-proving the square-pole cancellation and receiver.
+
+No cross-package Lake dependency or import was added. The two
+entrypoints currently live in separate Lake packages; a combined
+native target needs an explicit package dependency/module-glob plan.
+
+See Spine/P_FUNCTIONAL_FDSN_DEDEKIND_ENTRYPOINTS.md.
