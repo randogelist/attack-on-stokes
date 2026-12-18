@@ -1,4 +1,9 @@
-# Prime-coordinate derivations and the algebraic-independence criterion
+# FDSN_ARITHMETICS — prime-coordinate derivation system
+
+Canonical node name: `FDSN_ARITHMETICS`.
+Parent package: `FDSP2_HYPERTRANSCENDENCE`.
+Role: prime-coordinate arithmetic derivations and the algebraic-independence criterion.
+
 
 Status: mathematical derivation documented; Lean source exists in
 `PrimeLeibniz.lean` and `PrimeCriterion.lean`; native verification is not
