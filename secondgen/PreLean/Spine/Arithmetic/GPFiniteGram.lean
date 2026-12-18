@@ -53,7 +53,7 @@ theorem gramFinite_self_nonneg (N : ℕ) (α : ℕ × ℕ) :
   unfold gramFinite
   apply Finset.sum_nonneg
   intro n hn
-  exact mul_self_nonneg _
+  nlinarith [sq_nonneg (feature α.1 α.2 n)]
 
 /-- The finite Gram kernel is symmetric. -/
 theorem gramFinite_symm (N : ℕ) (α β : ℕ × ℕ) :
