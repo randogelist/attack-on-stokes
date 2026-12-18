@@ -1,6 +1,6 @@
 # P-Admission OZI — conditional formal closure admission plan
 
-Status: revised two-input conditional closure prepared for native Lean submission; compilation result not observed.
+Status: revised two-input conditional closure submitted to native CI; compilation result not observed.
 Mode: parameterized conditional theorem plus separately axiomatized DUMMY instance.
 Source branch: main.
 Source head at preparation: c7a72c307248c5c1a1ca77c594b6d7da3e9d4fe2.
