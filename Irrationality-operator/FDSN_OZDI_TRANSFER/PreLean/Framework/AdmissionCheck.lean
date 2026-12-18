@@ -46,3 +46,7 @@ import FDSN_OZDI_TRANSFER.PreLean.Framework.main
 
 #print axioms FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment.pGradientMomentReconstruction_of_finite_interchange
 #print axioms FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.moment_reconstruction
+
+#check FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment.PGradientFiniteMomentFubini
+#check FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment.finiteMomentInterchange_of_fubini
+#print axioms FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment.finiteMomentInterchange_of_fubini
