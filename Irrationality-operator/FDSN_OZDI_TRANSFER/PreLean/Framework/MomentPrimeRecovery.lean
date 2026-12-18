@@ -21,6 +21,7 @@ namespace FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
 open CX01OZDI
 open FDSNOZDIPrimeLift
 open FDSNOZDITransfer.PreLean
+open FDSNOZDITransfer.PreLean.SelectedAX
 
 /-- A relation-annihilated principal moment transform has zero
 Dirichlet coefficients at every positive integer. -/
