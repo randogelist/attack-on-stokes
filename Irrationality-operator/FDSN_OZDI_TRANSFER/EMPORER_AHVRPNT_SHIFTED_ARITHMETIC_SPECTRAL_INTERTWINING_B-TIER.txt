@@ -509,3 +509,38 @@ The correct spectral intertwiner must therefore do one of:
 
 The fixed-test principal AHVR zero-counting theorem does neither by
 itself. The shifted-channel spectral intertwining remains open.
+
+
+# 14. Exact PFA cross-resolvent transfer contract
+
+The PFA measure mu_P is generally complex. Write
+  rho_P=|mu_P|, dmu_P=h_P d rho_P, |h_P|=1.
+On H_P=L2(rho_P), let S_P be multiplication by x, v_P=1 and
+u_P=conj(h_P). Then
+  H_P(z)=<u_P,(I-zS_P)^(-1)v_P>,
+  F_P(2j)=<u_P,S_P^j v_P>.
+This is a two-vector cross-resolvent, not a positive diagonal
+vector-state resolvent.
+
+A candidate AHVR spectral pair (K,T) and bounded map U must satisfy:
+  U S_P=T U;
+  U v_P=v_A;
+  U* u_A=u_P.
+These three identities imply exact preservation of the PFA resolvent:
+  H_P(z)=<u_A,(I-zT)^(-1)v_A>.
+The adjoint/left-functional condition is essential for complex mu_P.
+
+The inspected AHVR source does not currently expose the required
+P-dependent pair (K,T,u_A,v_A): the principal weak zero-counting theorem
+is fixed-test; ArithmeticHilbertVectorResolvent is an explicit input;
+the abstract PrincipalAHVR contract has opaque operator/vector fields
+without an operator action or two-vector cross-resolvent. The scalar
+HVRPositiveResolvent contract is a positive probability-measure
+resolvent and is not automatically the complex PFA cross-resolvent.
+
+The exact missing endpoint is
+  P_DEPENDENT_TWO_VECTOR_AHVR_RESOLVENT_INTERTWINER.
+It must also account for the all-natural atoms of mu_P; the Mangoldt
+prime-power moment channel alone omits non-prime-power indices.
+
+No existence claim, PFA conclusion or evidence promotion is made.
