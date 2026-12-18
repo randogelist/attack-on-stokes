@@ -452,3 +452,55 @@ No Lean compilation, worker submission, or A-Tier verification is
 claimed for this initial DAI B-Tier record.
 
 Remaining WX endpoints: 8
+## 14. BX CHILD — QQRH/AHVR diagonal zero-free window
+
+Related endpoint:
+  DAI_DIAGONAL_ZERO_FREE_WINDOW_ALIGNMENT
+
+Dedicated child record:
+  DAI/DAI_B-TIER.txt
+
+This child is a completed on-paper scale-alignment result. It is not a
+claim that the eight generalized DAI research obligations in §11 have
+been closed.
+
+Given cofinal QQRH slopes, choose m_n with
+  n+1 ≤ m_n,
+  QQRH(m_n).
+
+Set
+  T_n := sqrt(m_n),
+  x_n := (m_n/(T_n+2))^2,
+  X_n := floor(exp(x_n)),
+  δ_n := width(X_n) = 1/sqrt(log X_n).
+
+For sufficiently large n, X_n ≥ 2. Since
+  x_n - log 2 ≤ log X_n ≤ x_n,
+we obtain
+  m_n δ_n ≥ T_n+2 > T_n,
+  δ_n → 0,
+  X_n → ∞,
+  T_n → ∞.
+
+For every |t|≤T_n, the point
+  s_(n,t) := 1/2 + δ_n + i t
+lies in the QQRH(m_n) wedge. Hence
+  ζ(s_(n,t)) ≠ 0.
+
+The existing principal AHVR fixed-test zero-counting convergence
+persists along X_n by subsequence stability. No moving-test uniformity,
+P-dependent test convergence, or shifted-channel identity is claimed.
+
+Child evidence classification:
+  DAI_DIAGONAL_ZERO_FREE_WINDOW_ALIGNMENT: BX on paper.
+  Lean verification: pending.
+  Child Remaining WX endpoints: 0.
+  Child A-Tierability ready.
+
+Dependency boundary:
+  This result aligns the zero-free geometry with the existing AHVR
+  shrinking width. It does not identify the shifted P-gradient response
+  with the principal AHVR response and does not discharge WX-04 through
+  WX-07. The eight generalized DAI WX entries in §11 remain active.
+
+Remaining WX endpoints: 8
