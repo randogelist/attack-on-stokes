@@ -6695,3 +6695,239 @@ No Lean source was added or executed. No source endpoint is promoted.
 Active parent target and eight-item WX register remain unchanged.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+52. TWENTY-FIRST-PASS CROSS-INFERENCE — INVERTIBLE LOGARITHMIC-JET COORDINATES AND AHVR PRIME MOMENTS
+================================================================================
+
+This pass strengthens Section 50. The zeta-jet/logarithmic-jet map is
+not merely a formula for individual derivatives: on every finite
+derivative block it is a triangular polynomial coordinate change with
+nonzero determinant. Consequently finite algebraic relation ideals and
+their gradient covectors can be transported exactly.
+
+52.1 FINITE BLOCK COORDINATES
+
+Fix a real s>1 and write
+  z = zeta(s) > 0,
+  ell_j = (d^j/ds^j) log zeta(s), j>=1.
+
+Let B_m be the complete exponential Bell polynomial, with B_0=1.
+Then
+  x_0 = zeta(s) = z,
+  x_m = zeta^(m)(s) = z B_m(ell_1,...,ell_m), m>=1.
+
+The Bell polynomial has the triangular form
+  B_m(ell_1,...,ell_m)
+    = ell_m + R_m(ell_1,...,ell_(m-1)),
+where R_m is a polynomial over the integers.
+
+Therefore:
+  x_0=z;
+  x_1=z ell_1;
+  x_2=z(ell_1^2+ell_2);
+  x_3=z(ell_1^3+3 ell_1 ell_2+ell_3);
+  and recursively
+  ell_m = x_m/z - R_m(ell_1,...,ell_(m-1)).
+
+On the localization where z is invertible, this is a polynomial
+coordinate isomorphism:
+  Q[z,z^(-1),x_1,...,x_M]
+    ≅ Q[z,z^(-1),ell_1,...,ell_M].
+
+The Jacobian matrix of (x_0,...,x_M) with respect to
+(z,ell_1,...,ell_M) is triangular, with diagonal
+  1,z,z,...,z.
+Hence
+  det J_M = z^M ≠ 0.
+
+For real s>1, zeta(s)>0, so every finite block map is nonsingular.
+
+52.2 AHVR PRIME-MOMENT COORDINATES
+
+Using
+  M_r(s)=sum_(n>=2) Lambda(n)(log n)^r n^(-s),
+
+the exact logarithmic-derivative identities are
+  ell_j = (-1)^j M_(j-1)(s), j>=1.
+
+Thus the finite coordinate map is explicitly
+  Phi_M(z,M_0,...,M_(M-1))
+    = (z,
+       z B_1(-M_0),
+       z B_2(-M_0,M_1),
+       ...,
+       z B_M(-M_0,M_1,...,(-1)^M M_(M-1))).
+
+The Jacobian determinant with respect to
+  (z,M_0,...,M_(M-1))
+is
+  (-1)^(1+2+...+M) z^M,
+which is nonzero for s>1.
+
+This gives an exact finite algebraic coordinate equivalence:
+  zeta-derivative block
+    <-> (zeta value, principal AHVR logarithmic-derivative moments).
+
+For the OZDI base points s_k=2k+3, apply this blockwise for each
+finite set of k. Since every zeta(s_k)>0, the finite block maps are
+invertible.
+
+52.3 RELATION-IDEAL AND GRADIENT TRANSPORT
+
+Let P be a polynomial in finitely many coordinates
+  x_(k,m)=zeta^(m)(s_k).
+
+For each involved k, substitute the corresponding Bell-polynomial
+map Phi_k and define the transformed relation
+  Q = P o Phi.
+
+Because Phi is invertible after adjoining zeta(s_k)^(-1), the
+localized polynomial relation ideals correspond exactly:
+  P(x)=0
+    iff
+  Q(z_k,M_0(s_k),...,M_(M_k-1)(s_k))=0,
+provided the relation is interpreted in the finite localized
+coordinate algebra and the selected z_k are nonzero.
+
+The gradient covectors satisfy the chain rule
+  grad_y Q = (D Phi)^T grad_x P,
+where y collects z_k and the finite M_r(s_k) coordinates.
+
+Since det(D Phi) is a product of nonzero powers of z_k, this
+transformation preserves whether the full finite gradient covector
+vanishes.
+
+Consequently:
+  - a nonzero minimal-relation gradient in zeta-jet coordinates
+    gives a nonzero logarithmic-jet/AHVR-moment gradient;
+  - no coordinate direction is lost under this finite change of
+    variables;
+  - the transformed relation is an actual algebraic relation among
+    the numerical tuple (zeta(s_k), M_r(s_k)), not a relation among
+    arbitrary functions of a common variable.
+
+This is the exact relation-sensitive interface needed before pairing
+the gradient with a prime-power response.
+
+52.4 ADJACENT-STRIP DECOMPOSITION OF THE ZETA VALUE
+
+Since
+  log zeta(s) = integral_s^infinity M_0(u) du,
+
+for s_k=2k+3 define
+  A_k = integral_(s_k)^(s_(k+1)) M_0(u) du,
+where s_(k+1)=s_k+2.
+
+Then
+  zeta(s_k)/zeta(s_(k+1)) = exp(A_k).
+
+Because zeta(s_k)->1 as k->infinity,
+  zeta(s_k) = product_(j>=k) exp(A_j)
+            = exp(sum_(j>=k) A_j).
+
+The tail sum converges and equals log zeta(s_k).
+
+This separates the zeta-value coordinate into adjacent width-two
+principal prime-moment bands, while the derivative coordinates are
+the pointwise moment values M_r(s_k).
+
+Potential use:
+  - A_k is a localized prime-moment integral over [2k+3,2k+5];
+  - M_r(s_k) is the r-th logarithmic prime-power moment at the left
+    endpoint;
+  - the pair (A_k, M_r(s_k)) is a natural block of AHVRPNT arithmetic
+    data for the transformed OZDI relation.
+
+This is a candidate localization of the scalar adapter. It does not
+by itself prove algebraic independence of the band integrals or their
+endpoint moments.
+
+52.5 CONSEQUENCE FOR THE P-COHERENCE DESIGN
+
+The previous broad P_COHERENCE_SCALAR interface can now be made more
+precise:
+
+  P_COHERENCE_COORDINATE:
+    prove the finite triangular Bell-polynomial isomorphism and its
+    Jacobian determinant.
+
+  P_COHERENCE_ARITHMETIC:
+    instantiate M_r(s_k) from the actual principal AHVRPNT
+    primePowerMoment definitions and prove the width-two tail identity
+    for zeta(s_k).
+
+  P_COHERENCE_RESPONSE:
+    pair the transported nonzero relation covector with an actual
+    AHVRPNT prime-power response and derive the required
+    relation-sensitive boundary estimate.
+
+The first item is finite algebra/differential calculus.
+The second is a scalar analytic/Dirichlet-series adapter.
+The third remains the central open spectral-arithmetic step.
+
+52.6 IMPORTANT LIMITATION — NONZERO GRADIENT IS NOT ANNIHILATION
+
+The invertible coordinate map preserves a nonzero gradient; it does
+not force its pairing with a chosen response to vanish.
+
+A numerical relation Q(y)=0 at one tuple y does not imply
+  Q(y(s))=0
+for a variable s, nor does it imply that any derivative of Q(y(s))
+vanishes. Such a persistence identity must be separately proved.
+
+Thus this coordinate transformation removes a possible degeneracy
+in the change of variables, but does not close
+  Relation(P) -> BoundaryBounded(P).
+
+52.7 PROPOSED LEAN ENDPOINTS
+
+Suggested module:
+  DAI/Spine/AHVRLogarithmicJet.lean
+
+Proposed declarations:
+  bellCoordinateMap
+  bellCoordinateMap_jacobian
+  bellCoordinateMap_localEquiv
+  zetaJet_eq_bell_logJet
+  logJet_eq_principalPrimeMoments
+  transformedRelation_iff_relation
+  gradient_covector_transport
+  adjacentPrimeMomentBand
+  zeta_value_eq_exp_sum_adjacent_bands
+
+These names are proposals only; no such module or declarations were
+created in this pass.
+
+================================================================================
+53. TWENTY-FIRST-PASS STATUS
+================================================================================
+
+New cross-inference:
+  The zeta-derivative coordinates and the principal AHVR logarithmic-
+  derivative moment coordinates are related by a finite triangular
+  polynomial isomorphism after localizing at the nonzero zeta values.
+
+New consequence:
+  Every finite numerical OZDI relation and its nonzero gradient can
+  be transported exactly into the AHVR moment coordinates.
+
+New localization:
+  zeta(2k+3) is the exponential of the sum of adjacent width-two
+  principal prime-moment bands.
+
+Open:
+  actual AHVRPNT instance integration;
+  relation-sensitive response pairing;
+  numerical relation persistence / boundary admission.
+
+No WX endpoint is closed. No Lean execution, worker result, kernel
+audit, or evidence promotion is claimed.
+
+Active parent:
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints in this parent: 8.
+
+Remaining WX endpoints: 8
