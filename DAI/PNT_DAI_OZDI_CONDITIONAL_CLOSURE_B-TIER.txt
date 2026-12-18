@@ -3149,3 +3149,20 @@ by itself identify K_s with an AHVR zero-side resolvent.
 The relation-sensitive square-pole admission remains open.
 
 Remaining WX endpoints: 3
+
+
+## 47. Square-pole residues are SOLOBOLO Gram increments
+
+Let
+  G_s(N)=<S^N psi_s,psi_s>=sum_(n>=N+1)n^(-s),
+  D_s(N)=G_s(N)-G_s(N+1)=(N+1)^(-s).
+Then
+  b_P(N)=sum_(k,m)a_(k,m)(P)
+       [partial_s^m D_s(N)]_(s=2k+3).
+Consequently
+  Res_(z=(N+1)^2)H_P(z)=-(N+1)^2 b_P(N).
+The finite square-pole detector is exactly the finite evaluation
+matrix of derivative SOLOBOLO Gram increments. The relation-sensitive
+vanishing of these signed combinations remains open.
+
+Remaining WX endpoints: 3
