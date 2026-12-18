@@ -2359,3 +2359,182 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+28. SUCCESSIVE ASYMPTOTIC EXTRACTION — PFA MOMENTS TO ALL-NATURAL COEFFICIENTS
+================================================================================
+
+This section derives an exact inverse transform for the PFA even-shift
+moment sequence. It reconstructs the coefficient beta_P(N) one
+natural index at a time.
+
+Let:
+  F_P(2j)=sum_(n>=1) beta_P(n)n^(-2j),
+  sum_(n>=1)|beta_P(n)|<infinity.
+
+The absolute summability follows from finite P-gradient support:
+  beta_P(n)
+    = sum_(k,m in I) a_(k,m)(P)(-log n)^m/n^(2k+3),
+and convergence of every fixed logarithmic power against n^(-3).
+
+28.1 FIRST COEFFICIENT
+
+For j>=0:
+  F_P(2j)=beta_P(1)+sum_(n>=2)beta_P(n)n^(-2j).
+
+For each n>=2, n^(-2j)->0, and:
+  |beta_P(n)n^(-2j)|<=|beta_P(n)|.
+
+Dominated convergence for series gives:
+  beta_P(1)=lim_(j->infinity) F_P(2j).
+
+28.2 SUCCESSIVE COEFFICIENT EXTRACTION
+
+Assume beta_P(1),...,beta_P(N-1) have already been recovered.
+Define:
+  R_(N,j)=F_P(2j)-sum_(n<N)beta_P(n)n^(-2j).
+
+Then:
+  N^(2j)R_(N,j)
+    = beta_P(N)
+      + sum_(n>N) beta_P(n)(N/n)^(2j).
+
+For every n>N:
+  (N/n)^(2j)->0,
+and:
+  |beta_P(n)(N/n)^(2j)|<=|beta_P(n)|.
+
+Since the coefficient sequence is absolutely summable, dominated
+convergence gives:
+  beta_P(N)
+    = lim_(j->infinity) N^(2j)
+        [F_P(2j)-sum_(n<N)beta_P(n)n^(-2j)].
+
+This holds for every N>=1.
+
+28.3 RESIDUE RECONSTRUCTION
+
+The scalar PFA is:
+  H_P(z)=sum_(n>=1)beta_P(n)/(1-z/n^2).
+
+Its residue is:
+  Res_(z=N^2)H_P(z)=-N^2 beta_P(N).
+
+Therefore:
+  Res_(z=N^2)H_P(z)
+    = -lim_(j->infinity) N^(2j+2)
+        [F_P(2j)-sum_(n<N)beta_P(n)n^(-2j)].
+
+Thus the full PFA even-shift moment tower determines:
+  - every all-natural coefficient beta_P(N);
+  - every positive-square pole residue;
+  - the entire meromorphic PFA function.
+
+28.4 TRIANGULAR INVERSE TRANSFORM
+
+The forward transform is:
+  beta -> F_j=sum_n beta(n)n^(-2j).
+
+The inverse is recursive:
+  beta(1)=lim_j F_j;
+  beta(N)=lim_j N^(2j)
+    [F_j-sum_(n<N)beta(n)n^(-2j)].
+
+This is a triangular asymptotic inversion, not a finite matrix
+inverse. It is valid for every absolutely summable complex
+coefficient sequence, not only P-gradient sequences.
+
+28.5 COMPOSITION WITH SHIFTED-JET TOTALITY
+
+For the finite P-gradient sequence:
+  beta_P(n)=sum_(k,m in I)
+      a_(k,m)(P)(-log n)^m/n^(2k+3).
+
+Section 21 gives:
+  beta_P(n)=0 for all n -> a_P=0.
+
+Section 28 reconstructs every beta_P(n) from the full moment tower.
+Therefore:
+  full PFA moment tower
+    -> all beta_P(n)
+    -> evaluated P-gradient a_P.
+
+This provides a sequential reconstruction route alongside the
+finite shifted-jet determinant witness of Section 21.
+
+28.6 SPECTRAL RECEIVER CONTRACT
+
+Suppose an AHVR construction produces a sequence:
+  F_P^AHVR(2j)
+which is proved equal to the native PFA moments for every j>=0.
+
+Then the recursive extraction must give:
+  beta_P^AHVR(N)=beta_P(N)
+for every N.
+
+Equivalently, the AHVR construction must reproduce:
+  Res_(z=N^2)H_P(z)=-N^2 beta_P(N)
+at every positive square.
+
+This is a precise moment-to-residue comparison contract. It does
+not require direct equality of the arithmetic and AHVR operator
+spectra.
+
+28.7 TEN-OBLIGATION SUBSPINE — MOMENT-TO-RESIDUE RECONSTRUCTION
+
+28.7.01 ABSOLUTE COEFFICIENT SUM:
+  establish sum_n |beta_P(n)|<infinity.
+
+28.7.02 MOMENT EXPANSION:
+  identify F_P(2j)=sum_n beta_P(n)n^(-2j).
+
+28.7.03 FIRST ATOM:
+  recover beta_P(1) by the j->infinity limit.
+
+28.7.04 FINITE SUBTRACTION:
+  define the residual after removing the first N-1 recovered atoms.
+
+28.7.05 RESCALING:
+  multiply the residual by N^(2j).
+
+28.7.06 OFF-DIAGONAL DOMINATION:
+  dominate the n>N tail by |beta_P(n)|.
+
+28.7.07 LIMIT:
+  recover beta_P(N) by dominated convergence.
+
+28.7.08 RESIDUE:
+  convert beta_P(N) to the positive-square PFA residue.
+
+28.7.09 GRADIENT:
+  compose with Section 21 finite feature independence.
+
+28.7.10 AHVR COMPARISON:
+  require the AHVR moment sequence to reproduce every recursively
+  recovered arithmetic coefficient.
+
+28.8 STATUS
+
+Complete on paper:
+  - recursive coefficient extraction for every N;
+  - exact square-pole residue reconstruction;
+  - applicability to arbitrary absolutely summable complex
+    coefficient sequences;
+  - composition with the Section 21 finite-coordinate gradient
+    receiver.
+
+Open:
+  - source-level/Lean formalization of the dominated-convergence
+    recursion;
+  - proof that the AHVR determinant-weighted sequence matches the
+    native moments in the required common domain;
+  - relation-sensitive P-admission.
+
+This does not infer PFA moment vanishing from P(Z)=0 and does not
+prove OZDI by itself.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 2
