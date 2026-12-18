@@ -56,7 +56,7 @@ def FDSP2CoefficientBoundaryLimit
       (fun t : ℝ =>
         fdsp2SliceCoefficient b c k m t n)
       (nhdsWithin (0 : ℝ) (Set.Ioi 0))
-      (𝓝 (weightFunction b c 0 * zetaRowCoefficient k m n))
+      (nhds (weightFunction b c 0 * zetaRowCoefficient k m n))
 
 /-- The remaining point-specialization obstruction: even if every
 coefficient converges to the zeta coefficient as t tends to zero,
