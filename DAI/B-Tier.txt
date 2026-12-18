@@ -6931,3 +6931,186 @@ Active parent:
 Active WX endpoints in this parent: 8.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+54. TWENTY-SECOND-PASS CROSS-INFERENCE — PRIME-LOCAL EULER TANGENT AND EXPLICIT P-GRADIENT RESPONSE
+================================================================================
+
+This pass computes the exact differential of the finite zeta-jet
+coordinate map under a local perturbation of one von-Mangoldt
+prime-power coefficient. It provides an explicit prime-local response
+kernel for the transported relation gradient.
+
+54.1 LOCAL EULER-LOGARITHM PERTURBATION
+
+Fix q>=2 and introduce the analytic local deformation
+  L_epsilon(s)
+    = log zeta(s) + epsilon * q^(-s)/log(q),
+on a right half-plane where the original logarithm is defined.
+
+Set
+  zeta_epsilon(s) = exp(L_epsilon(s))
+                  = zeta(s) * exp(epsilon*q^(-s)/log(q)).
+
+This is a legitimate analytic deformation of the logarithmic Euler
+coordinate. It is not asserted to be another Riemann zeta function or
+to preserve the arithmetic constraints among von-Mangoldt coefficients.
+
+Define the associated logarithmic-derivative moment coordinates by
+  M_(r,epsilon)(s)
+    = (-1)^r d^r/ds^r (-L_epsilon'(s)).
+
+Then the first variation at epsilon=0 is exactly
+  delta M_r(s)
+    := d/d epsilon M_(r,epsilon)(s)|_(0)
+     = (log q)^r q^(-s).
+
+In particular:
+  delta M_0(s)=q^(-s),
+  delta L(s)=q^(-s)/log q.
+
+This is the local coordinate direction corresponding to a unit
+perturbation of the coefficient at q in the von-Mangoldt moment
+transform.
+
+54.2 EXACT VARIATION OF EACH ZETA-JET COORDINATE
+
+For m>=0,
+  delta zeta^(m)(s)
+    = d^m/ds^m [zeta(s) q^(-s)/log q]
+    = q^(-s)/log q
+        * sum_(j=0)^m binom(m,j)
+            zeta^(m-j)(s) * (-log q)^j.
+
+At the OZDI base point s_k=2k+3:
+  delta Z_(k,m)
+    = q^(-(2k+3))/log q
+        * sum_(j=0)^m binom(m,j)
+            zeta^(m-j)(2k+3) * (-log q)^j.
+
+This formula is exact and finite. It includes the lower zeta-jet
+coordinates because perturbing log zeta multiplies zeta before
+differentiation.
+
+54.3 PRIME-LOCAL P-GRADIENT RESPONSE
+
+Let P be a finite polynomial relation candidate and put
+  a_(k,m)=partial_(k,m)P(Z).
+
+The directional derivative of P under the local Euler perturbation is
+  d/d epsilon P((zeta_epsilon^(m)(2k+3))_(k,m))|_(0)
+    = sum_(k,m) a_(k,m) delta Z_(k,m).
+
+Therefore define the explicit local response
+  R_P(q) :=
+    sum_(k,m) a_(k,m) q^(-(2k+3))/log q
+      * sum_(j=0)^m binom(m,j)
+          zeta^(m-j)(2k+3) * (-log q)^j.
+
+Then
+  delta P = R_P(q).
+
+This is a concrete prime-local pairing of the transported P-gradient
+with the AHVR logarithmic-moment coordinate direction.
+
+The response is not the earlier coefficient
+  b_P(q-1)=sum_(k,m) a_(k,m)(-log q)^m/q^(2k+3).
+The two have different weights and derivative mixing. Any identification
+requires a separately proved triangular operator between these response
+families; do not equate them.
+
+54.4 RELATION TO THE BELL-POLYNOMIAL JACOBIAN
+
+Section 52 gives the finite invertible map
+  zeta-jet block <-> (zeta, M_0,...,M_(M-1)).
+
+The local perturbation vector
+  (delta zeta, delta M_0,...,delta M_(M-1))
+is explicit:
+  delta M_r(s)=(log q)^r q^(-s),
+  delta zeta(s)=zeta(s)q^(-s)/log q.
+
+The chain rule gives the same delta Z_(k,m) as Section 54.2.
+Thus the prime-local response R_P(q) can be computed either:
+  (a) directly by differentiating zeta(s)q^(-s)/log q; or
+  (b) by applying the Bell-coordinate Jacobian to the AHVR moment
+      direction.
+
+This is a consistency identity for the scalar coordinate adapter.
+
+54.5 WHAT THIS DOES AND DOES NOT PROVIDE
+
+It provides:
+  - an explicit prime-local tangent vector in every finite
+    logarithmic-jet block;
+  - a closed formula for the P-gradient pairing with that vector;
+  - a new response sequence q -> R_P(q);
+  - a direct comparison target for the AHVRPNT prime-power response.
+
+It does not provide:
+  - R_P(q)=0 from the numerical relation P(Z)=0;
+  - persistence of P(zeta_epsilon-jets)=0;
+  - linear independence of the response sequences R_P;
+  - a P-dependent moving-test estimate;
+  - canonical BoundaryBounded or PFA;
+  - RH -> PFA or OZDI.
+
+A numerical relation at epsilon=0 places the point on its algebraic
+hypersurface. Its derivative under an arbitrary transverse deformation
+is generally nonzero; this is not a contradiction. To use this response
+for OZDI, one still needs a theorem that links the numerical relation
+to a vanishing/annihilation law for this entire prime-local response
+family, or another independent arithmetic rigidity argument.
+
+54.6 NEXT FINITE ALGEBRAIC TEST
+
+For a fixed finite coordinate set I, define the response matrix
+  T_I(q;(k,m))
+    = q^(-(2k+3))/log q
+       * sum_(j=0)^m binom(m,j)
+           zeta^(m-j)(2k+3)(-log q)^j.
+
+Then
+  R_P(q)=sum_(k,m in I) a_(k,m) T_I(q;(k,m)).
+
+The next exact finite problem is to determine whether the functions
+  q -> T_I(q;(k,m))
+are linearly independent on prime powers, and whether their span
+can be transformed into the canonical GP predecessor features
+  q -> q^(-(2k+3))(-log q)^m.
+
+This is a finite triangular/log-polynomial question after grouping by
+the exponent 2k+3, but the coefficients contain the fixed zeta-jet
+values at each base point. Independence must be proved; it is not
+automatic from the Bell Jacobian.
+
+A positive result would give a prime-local detector for every nonzero
+transported gradient. It would still need a separate relation-to-response
+annihilation implication before it can contradict a hypothetical
+numerical relation.
+
+================================================================================
+55. TWENTY-SECOND-PASS STATUS
+================================================================================
+
+New exact result:
+  The local Euler perturbation at q has
+    delta M_r(s)=(log q)^r q^(-s),
+  and induces the explicit zeta-jet variation in Section 54.2.
+  The P-gradient pairing is the prime-local response R_P(q).
+
+New distinction:
+  R_P(q) is not the canonical GP predecessor coefficient b_P(q-1).
+  A triangular response comparison and a relation-sensitive
+  annihilation theorem remain separate obligations.
+
+No Lean source was added or executed. No WX endpoint is closed and no
+evidence is promoted.
+
+Active parent:
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints in this parent: 8.
+
+Remaining WX endpoints: 8
