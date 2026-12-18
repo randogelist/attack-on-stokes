@@ -1,0 +1,17 @@
+name = "Secondgen"
+version = "0.1.0"
+defaultTargets = ["SecondgenPreLean"]
+fixedToolchain = true
+
+[[require]]
+name = "IrrationalityOperator"
+path = "../Irrationality-operator"
+
+[[lean_lib]]
+name = "SecondgenPreLean"
+roots = []
+globs = [
+  "PreLean.Spine.Arithmetic.GPFiniteGram",
+  "PreLean.Spine.Arithmetic.AperyAnchor",
+  "PreLean.Spine.Admission.PFunctional",
+]
