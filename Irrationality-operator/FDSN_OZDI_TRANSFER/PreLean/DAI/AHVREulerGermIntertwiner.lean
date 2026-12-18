@@ -90,6 +90,17 @@ theorem ahvrEulerGermCombination_eq_correction_sub_moments
             principalCharacter DirichletCharacter.isPrimitive_one_level_one
             i.2 (hshift i))
     _ =
+    ∑ i ∈ P.vars,
+      (gradient P i *
+        iteratedDeriv i.2 (eulerCorrection principalCharacter)
+          (s + (2 * i.1 + 3 : ℕ)) -
+       gradient P i * ((-1 : ℂ) ^ i.2) *
+        primePowerMoment principalCharacter i.2
+          (s + (2 * i.1 + 3 : ℕ))) := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        ring
+    _ =
     (∑ i ∈ P.vars,
       gradient P i *
         iteratedDeriv i.2 (eulerCorrection principalCharacter)
@@ -99,13 +110,6 @@ theorem ahvrEulerGermCombination_eq_correction_sub_moments
         primePowerMoment principalCharacter i.2
           (s + (2 * i.1 + 3 : ℕ))) := by
         rw [Finset.sum_sub_distrib]
-        apply congrArg₂ (· - ·)
-        · apply Finset.sum_congr rfl
-          intro i hi
-          ring
-        · apply Finset.sum_congr rfl
-          intro i hi
-          ring
 
 /-- Main attachment: the finite AHVR Euler-germ combination is exactly
 its explicit correction minus the existing PNT-DAI P-gradient moment. -/
