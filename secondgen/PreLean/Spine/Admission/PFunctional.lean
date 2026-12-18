@@ -45,17 +45,16 @@ def PFunctional (I : Finset Index) (p : Poly) (h : Index → ℂ) : ℂ :=
     Relation p ↔ evalP p = 0 := by
   rfl
 
-theorem pFunctional_add (I : Finset Index) (p q : Poly)
-    (h : Index → ℂ) :
-    PFunctional I (p + q) h =
-      PFunctional I p h + PFunctional I q h := by
-  simp [PFunctional, gradient, map_add, Finset.sum_add_distrib]
+theorem pFunctional_add_tangent (I : Finset Index) (p : Poly)
+    (h₁ h₂ : Index → ℂ) :
+    PFunctional I p (fun i => h₁ i + h₂ i) =
+      PFunctional I p h₁ + PFunctional I p h₂ := by
+  simp [PFunctional, add_mul, Finset.sum_add_distrib]
 
-theorem pFunctional_smul (I : Finset Index) (a : ℚ) (p : Poly)
-    (h : Index → ℂ) :
-    PFunctional I (a • p) h =
-      (a : ℂ) * PFunctional I p h := by
-  simp [PFunctional, gradient, map_smul, Finset.mul_sum]
-  ring
+theorem pFunctional_smul_tangent (I : Finset Index) (p : Poly)
+    (a : ℂ) (h : Index → ℂ) :
+    PFunctional I p (fun i => a * h i) =
+      a * PFunctional I p h := by
+  simp [PFunctional, mul_assoc, Finset.mul_sum]
 
 end Secondgen.Admission
