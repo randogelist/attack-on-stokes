@@ -14,6 +14,7 @@ Native execution: NOT PERFORMED
 | Prime derivation | `FDSN_ARITHMETICS_PRIME_DERIVATION`, `primeDerivation`, `primeDerivation_leibniz`, `primeDerivation_extract` | Chosen prime-indexed derivation family with Leibniz law and p-th coefficient extraction |
 | Generic criterion | `FDSN_ARITHMETICS_PRIME_CRITERION` | Prime-coordinate linear independence implies algebraic independence |
 | FDSP₂ rows | `FDSN_ARITHMETICS_FDSP2_PRIME_ROWS` | Concrete prime-row linear independence |
+| Arithmetic algebra | `FDSN_ARITHMETICS_FDSP2_ROW_ALGEBRAIC_INDEPENDENCE` | Algebraic independence of the FDSP₂ rows in the convolution algebra |
 | Germ application | `FDSN_ARITHMETICS_FDSP2_GERMS` | Full FDSP₂ germ-family algebraic independence |
 | Relative field | `FDSN_ARITHMETICS` | Full jet-family independence over the FDSP₂ coefficient field |
 | Zeta specialization | `FDSN_ARITHMETICS_ZETA` | Untwisted specialization |
@@ -42,7 +43,8 @@ LinearIndependent ℂ (fun i (p : Nat.Primes) => f i p.val)
 - `Spine/ArithmeticCriterion.lean`: exposes
   `algebraicIndependent_of_primeCoefficients`.
 - `Spine/FDSP2Application.lean`: exposes
-  `prime_rows_independent` and `family_independent`.
+  `prime_rows_independent`, the row-level criterion application, and
+  `family_independent`.
 - `Spine/RelativeRank.lean`: applies the parent fraction-field theorem
   `fraction_independent` to the named FDSN germ endpoint.
 - `Spine/FiniteRank.lean`: restricts the full independent family to
