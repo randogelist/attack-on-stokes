@@ -34,3 +34,10 @@ This module is intended for the authorized Leaner worker only.
 #print axioms FDSNOZDIPrimeLift.witnessComplete_iff_witnessProperty
 #print axioms FDSNOZDIPrimeLift.primeRowsIndependent_iff_primeWitnessProperty
 #print axioms FDSNOZDIPrimeLift.numericalOZDI_iff_functionalAnnihilation
+
+#check FDSNOZDIPrimeLift.FDSNRelationAnnihilation
+#check FDSNOZDIPrimeLift.fdsnRelationAnnihilation_iff_functionalAnnihilation
+#check FDSNOZDIPrimeLift.fdsnRelationAnnihilation_iff_OZDI
+
+#print axioms FDSNOZDIPrimeLift.fdsnRelationAnnihilation_iff_functionalAnnihilation
+#print axioms FDSNOZDIPrimeLift.fdsnRelationAnnihilation_iff_OZDI
