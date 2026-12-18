@@ -73,6 +73,7 @@ theorem coefficient_at_prime_predecessor (P : Poly) (p : Nat.Primes) :
   rw [hreal, hcomplex]
   push_cast
   unfold ozdiArithmeticRow
+  simp only [Complex.natCast_log]
   ring_nf
 
 end FDSNOZDIPrimeLift
