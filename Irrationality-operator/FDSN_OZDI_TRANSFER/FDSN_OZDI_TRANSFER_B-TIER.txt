@@ -1291,4 +1291,32 @@ AHVR-to-GP intertwiner is actually derived.
 
 No native worker result is inferred from this correction.
 
-Remaining WX endpoints: 1
+## CHILD FRONTIER — EMPORER / AHVRPNT SHIFTED SPECTRAL INTERTWINING
+
+Added child B-Tier target:
+  EMPORER_AHVRPNT_SHIFTED_ARITHMETIC_SPECTRAL_INTERTWINING
+
+Record:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/
+    EMPORER_AHVRPNT_SHIFTED_ARITHMETIC_SPECTRAL_INTERTWINING_B-TIER.txt
+
+Purpose:
+  Develop the exact arithmetic Fourier representation of the P-gradient
+  prime-power distribution and determine the missing shifted-channel
+  identification with the actual AHVRPNT zero-counting response.
+
+Key correction:
+  The P-gradient Dirichlet series is an exact finite combination of
+  shifted logarithmic von-Mangoldt moments. The existing principal
+  AHVRPNT zero-counting theorem is for the unshifted principal
+  character response. No equality between these objects is assumed.
+  The child record explicitly separates the unconditional Fourier
+  pairing from the open shifted spectral intertwiner and the parent
+  relation-sensitive annihilation theorem.
+
+The child target has five active WX obligations. They are tracked in
+its own B-Tier file and are not added to the parent count, whose single
+relation-sensitive RH-to-PFA synthesis obligation remains unchanged.
+
+Parent status remains:
+  Remaining WX endpoints: 1
