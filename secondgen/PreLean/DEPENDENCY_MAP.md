@@ -162,3 +162,15 @@ strict-positivity and Gram-representation witnesses. It is not yet a
 constructor from an arbitrary arithmetic polynomial relation. The missing
 Lean chain is: finite matrix expansion -> strict positive definiteness ->
 matrix invertibility -> Riesz vector (K^{-1}g) -> representation identity.
+
+
+## FDSP2 boundary tangent rank
+
+`FDSP_BOUNDARY_PRODUCT_JACOBIAN.md` gives a finite product deformation
+whose coordinate functions are independently dilated mixed jets of the same
+parent FDSP2 transform. The boundary Jacobian is diagonal and every entry is
+nonzero by coefficient positivity and the real zeta derivative Dirichlet
+series. This supplies a concrete separating tangent for any nonzero
+minimal-relation gradient. It closes the abstract tangent-rank obligation on
+paper, but not numerical algebraic independence or positive-t
+hypertranscendence specialization.
