@@ -521,3 +521,33 @@ UNKNOWN because no status operation was performed. No CI success or Lean
 verification is claimed.
 
 Remaining WX endpoints: 7
+
+
+CI REPAIR — ADMISSION DEPENDENCY AND PACKAGE ISOLATION
+-----------------------------------------------------
+
+A source-level integration defect was identified:
+PAdmissionNode.lean referenced Secondgen.GP.gramPairing, but the
+gramPairing definition had been removed from GPFiniteGram.lean during the
+first-wave simplification.
+
+Correction:
+  - restored the complex-bilinear gramPairing definition;
+  - retained the low-risk C1 positivity/symmetry core;
+  - separated Lake libraries into:
+      SecondgenPreLean       default stable foundation (C1-C3)
+      SecondgenAdmissionNode opt-in dependent node (C4)
+      SecondgenFDSP          opt-in FDSP2 adapters (C6-C7)
+  - kept only SecondgenPreLean as the package default target.
+
+This prevents an ordinary default build from pulling in the unverified
+PAdmissionNode and FDSP2 adapters. Those modules remain explicitly
+addressable by their own module-level CI targets.
+
+The previous r3 requests are immutable and bind the prior source commit.
+They do not contain this repair. New r4 requests must bind the exact
+post-repair source commit.
+
+No compilation or CI status observation is claimed.
+
+Remaining WX endpoints: 7
