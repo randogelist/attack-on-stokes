@@ -1350,3 +1350,24 @@ Accordingly:
   WX-07 remains open; no numerical algebraic independence conclusion follows.
 
 Remaining WX endpoints: 6
+
+
+BX-11  P_ADMISSION_FINITE_GRAM_CONSTRUCTOR
+  Given a finite coordinate set I, an arithmetic relation P(Z)=0, and a
+  cutoff M beyond the strict finite-Gram rank threshold M0(I), define the
+  finite Gram matrix K_I^(M). Its quadratic form equals the finite
+  sum-of-squares feature quadratic by finite distributivity. Strict
+  positivity makes K invertible. The unique Riesz vector
+  r=(K_I^(M))^(-1) grad(P)(Z) then satisfies
+      P_P(h) = r^T K_I^(M) h
+  for every finite tangent h.
+  Derivation: P_ADMISSION_FINITE_GRAM_CONSTRUCTOR.md.
+  Lean implementation pending. The current PAdmissionNode still stores
+  positivity and representation witnesses explicitly; the constructor
+  refactor is not yet implemented.
+
+This finite constructor does not prove that the arithmetic relation ideal is
+zero. BX-10 supplies a transverse boundary tangent, not relation persistence.
+WX-01 and WX-07 remain open.
+
+Remaining WX endpoints: 6
