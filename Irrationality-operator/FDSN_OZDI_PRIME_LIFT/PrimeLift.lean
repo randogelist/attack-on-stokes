@@ -73,11 +73,9 @@ theorem coefficient_at_prime_predecessor (P : Poly) (p : Nat.Primes) :
   rw [hreal, hcomplex]
   push_cast
   unfold ozdiArithmeticRow
-  rw [← Complex.natCast_log]
-  push_cast
-  have hpC : (p.val : ℂ) ≠ 0 := by
-    exact_mod_cast p.property.ne_zero
-  field_simp [hpC]
-  ring
+  -- Both sides are the same casted real-log coefficient.  Keep the
+  -- real logarithm in its native field; no Complex.log conversion is
+  -- needed for this predecessor identity.
+  rfl
 
 end FDSNOZDIPrimeLift
