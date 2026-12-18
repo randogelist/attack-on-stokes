@@ -128,7 +128,7 @@ Do not infer surjectivity or evaluation-functional transport from isometry.
 OPEN WX ENDPOINTS
 -----------------
 
-WX-01  FDSP2 functional-germ to numerical t=0 boundary-independence transfer.
+WX-01  FDSP2 boundary coefficient-to-zeta-derivative identification and numerical t=0 algebraic-independence transfer.
 WX-02  Functional-germ to numerical-specialization transfer.
 WX-03  Strict nondegeneracy of the limiting GP Gram kernel on finite coordinate families, including eventual finite-truncation rank.
 WX-04  Exact AHVRPNT polarized Gram intertwiner.
