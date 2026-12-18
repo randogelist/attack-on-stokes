@@ -86,6 +86,11 @@ def kingsLogDerivativeTerm
   else
     0
 
+/-- The fixed prime Dirichlet series; convergence is a separate theorem. -/
+def kingsLogDerivativeSeries
+    (α : ℝ) (L : ℕ) (s : ℂ) : ℂ :=
+  ∑' p : ℕ, kingsLogDerivativeTerm α L s p
+
 /-- Rational phases collapse termwise on a progression whose modulus
 absorbs the denominator. -/
 theorem kingsLogDerivativeSeries_eq_untwisted_of_rational
@@ -103,10 +108,6 @@ theorem kingsLogDerivativeSeries_eq_untwisted_of_rational
     simp [kingsLogDerivativeTerm, hp, hphase, kingsPhase]
   · simp [kingsLogDerivativeTerm, hp, kingsPhase]
 
-/-- The fixed prime Dirichlet series; convergence is a separate theorem. -/
-def kingsLogDerivativeSeries
-    (α : ℝ) (L : ℕ) (s : ℂ) : ℂ :=
-  ∑' p : ℕ, kingsLogDerivativeTerm α L s p
 
 /-- Specialization to the odd-zeta polynomial and factorial modulus. -/
 def oddZetaKingsProduct
