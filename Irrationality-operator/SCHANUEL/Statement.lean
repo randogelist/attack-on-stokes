@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+import Mathlib.LinearAlgebra.LinearIndependent.Defs
 import Mathlib.RingTheory.AlgebraicIndependent.Basic
 
 /-!
