@@ -120,6 +120,24 @@ def oddZetaKingsLogDerivative
   kingsLogDerivativeSeries
     (oddZetaEval P) (Nat.factorial j) (σ : ℂ)
 
+/-- Untwisted fixed-modulus KINGS logarithmic derivative. -/
+def oddZetaKingsUntwistedLogDerivative (j : ℕ) (σ : ℝ) : ℂ :=
+  kingsLogDerivativeSeries 0 (Nat.factorial j) (σ : ℂ)
+
+/-- Rational phase collapse for the actual odd-zeta polynomial
+observable and factorial progression modulus. -/
+theorem oddZetaKings_rationalPhaseCollapse
+    (P : OddZetaPoly) (j : ℕ) (a : ℤ) (q : ℕ)
+    (hq : 0 < q) (hqdiv : q ∣ Nat.factorial j)
+    (hvalue : oddZetaEval P = (a : ℝ) / (q : ℝ))
+    (σ : ℝ) :
+    oddZetaKingsLogDerivative P j σ =
+      oddZetaKingsUntwistedLogDerivative j σ := by
+  unfold oddZetaKingsLogDerivative oddZetaKingsUntwistedLogDerivative
+  rw [hvalue]
+  exact kingsLogDerivativeSeries_eq_untwisted_of_rational
+    a q (Nat.factorial j) hq (Nat.factorial_pos j) hqdiv (σ : ℂ)
+
 /-- Initial analytic facts required for the literal KINGS product.
 These are standard analytic obligations, not free choices of a Dirichlet
 series. The product and derivative series are fixed above. -/
