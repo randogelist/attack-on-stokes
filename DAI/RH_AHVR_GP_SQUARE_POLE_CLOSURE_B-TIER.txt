@@ -3274,3 +3274,157 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Section 52.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+53. EXACT PFA–PNT-DAI TRANSFORM ON THE SAME P-FUNCTIONAL ATOMS
+================================================================================
+
+Let
+  beta_P(n):=b_P(n-1),
+  mu_P:=sum_(n>=1) beta_P(n) delta_(1/n^2),
+  H_P(z):=integral_(0,1) (1-z*x)^(-1) d mu_P(x).
+
+The exact local residue is
+  r_P(n):=Res_(z=n^2)H_P(z)=-n^2*beta_P(n).
+
+Define the Mangoldt-weighted logarithmic pushforward
+  nu_P:=sum_(n>=2)Lambda(n)*beta_P(n)delta_(log n).
+
+Then
+  M_P(s):=integral exp(-s*t)d nu_P(t)
+         =sum_(n>=2)Lambda(n)*beta_P(n)n^(-s).
+
+The map between the two measures is explicit:
+  x_n=1/n^2,
+  T(x)=-1/2 log x,
+  nu_P=T_*(Lambda*mu_P),
+where the notation Lambda*mu_P means the atomic measure obtained
+by multiplying the atom at x_n by Lambda(n), with the n=1 atom
+discarded. This is atomic weighting, not Dirichlet convolution.
+
+Using beta_P(n)=-r_P(n)/n^2, we obtain the exact intertwining
+  M_P(s)
+    =-sum_(n>=2)Lambda(n)n^(-s-2)r_P(n).
+
+Equivalently,
+  M_P(s)
+    =-sum_(n>=2)
+       Lambda(n)n^(-s-2)Res_(z=n^2)H_P(z).
+
+The series converges absolutely for Re(s)>1 under the established
+coefficient bounds. This identity is the direct PFA/PNT-DAI bridge:
+PNT-DAI is the Mangoldt-weighted Dirichlet transform of the
+square-pole residues of the same P-functional.
+
+================================================================================
+54. FINITE PRIME-POLE COMPRESSION AND EXPLICIT RECONSTRUCTION
+================================================================================
+
+Fix finite support I={(k_i,m_i):1<=i<=d}. Define the prime-row matrix
+for distinct primes p_1,...,p_d:
+  R_I(j,i):=(-log p_j)^(m_i)/p_j^(2*k_i+3).
+
+The prime rows are linearly independent on the infinite prime set.
+Indeed, a finite linear combination vanishing at every prime is
+separated by taking p->infinity through primes, first selecting the
+least k and then the largest m at that k. Thus some d primes can
+be selected with det(R_I)!=0.
+
+Let g_P=(partial_i P(Z))_i and let
+  r_j:=Res_(z=p_j^2)H_P(z).
+
+Then
+  r_j=-p_j^2 sum_i R_I(j,i)g_P(i).
+
+The PNT-DAI Dirichlet coefficient at p_j is
+  c_j:=Lambda(p_j)beta_P(p_j)
+      =log(p_j)*sum_i R_I(j,i)g_P(i).
+
+Therefore
+  c_j=-(log p_j)/p_j^2 * r_j.
+
+In matrix form, with
+  D_p:=diag(log(p_j)/p_j^2),
+  r:=(r_j)_j,
+  c:=(c_j)_j,
+we have
+  c=-D_p*r,
+  c=D_p*R_I*g_P,
+  r=-diag(p_j^2)*R_I*g_P.
+
+Since D_p and R_I are invertible,
+  g_P=R_I^(-1)D_p^(-1)c
+     =-R_I^(-1)r.
+
+Thus a finite selected set of prime-pole residues and the matching
+PNT-DAI prime Dirichlet coefficients reconstruct exactly the same
+finite gradient. This is a concrete finite intertwining, not merely
+an abstract equivalence of kernels.
+
+The full PNT-DAI transform M_P(s) determines all its Dirichlet
+coefficients by uniqueness in its absolute-convergence half-plane.
+In particular it determines the selected c_j. Conversely the
+selected finite prime coefficients already determine g_P.
+
+================================================================================
+55. EQUIVALENCE OF THE TWO FINITE-GRADIENT RECEIVERS
+================================================================================
+
+For each finite support I and its evaluated gradient g_P:
+
+  H_P identically zero
+    <-> all natural-index residues vanish
+    <-> g_P=0,
+
+using the natural-index evaluation matrix from Section 5.
+
+Also:
+  M_P(s)=0 for every real s>1
+    -> all Dirichlet coefficients Lambda(n)beta_P(n) vanish
+       by uniqueness of absolutely convergent Dirichlet series;
+    -> beta_P(p)=0 for every prime p because Lambda(p)=log p !=0;
+    -> prime-row independence gives g_P=0.
+
+Conversely g_P=0 makes M_P and H_P identically zero.
+
+Hence, on the finite evaluated-gradient family,
+  H_P identically zero
+    <-> M_P identically zero on Re(s)>1
+    <-> g_P=0.
+
+The two transforms are not equivalent on arbitrary coefficient
+sequences: Mangoldt weighting discards non-prime-power atoms. Their
+kernels agree here only because the admissible coefficient vectors
+come from the finite exponential-logarithmic row family, whose prime
+restriction is separating.
+
+This is the precise sense in which PFA and PNT-DAI are two receivers
+of one finite P-gradient.
+
+================================================================================
+56. ADMISSION REMAINS THE COMMON OPEN INPUT
+================================================================================
+
+The exact transform in Section 53 and finite reconstruction in
+Sections 54–55 do not prove
+  P(Z)=0 -> H_P=0
+or
+  P(Z)=0 -> M_P=0.
+
+They prove that either vanishing conclusion is sufficient to recover
+the same evaluated gradient and hence the same minimal-relation
+contradiction.
+
+The common unresolved statement is relation-sensitive admission:
+  Relation(P) -> vanishing of the P-dependent transform.
+
+The AHVR square-pole route and AHVRPNT prime-power route may now be
+treated as alternative analytic realizations of this one admission
+problem. Their provider constructions can differ, but the terminal
+finite-gradient receiver is identical.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Sections 53–56.
+
+Remaining WX endpoints: 1
