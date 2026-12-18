@@ -3718,3 +3718,437 @@ Active WX endpoints remain the eight entries in Section 14:
   8.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+32. NINTH-PASS PREINDEX — GENERALIZED SOLOBOLOLO CONDITIONAL CAPSTONE AND FDSP2 PRIME-ROW SLICE
+================================================================================
+
+This pass indexes the concrete Generalized SOLOBOLO Lean-facing interface
+and its conditional OZDI capstone, plus the FDSP2-to-OZDI prime-row slice.
+These are especially relevant to the active parent because they state the
+missing analytical input in a much more explicit form.
+
+32.1 GENERALIZED SOLOBOLO — EXACT LEAN INTERFACE
+
+Source:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/Framework/
+  GSOConditionalClosure.lean
+
+Blob:
+  f02044cc362a9b4c71d6595f6795e5e2b9468a57
+
+Namespace:
+  FDSNOZDITransfer.PreLean.GSOConditionalClosure
+
+Exact declarations:
+  GeneralizedSOLOBOLO
+  RHGSO_SpectralAnnihilation
+  functionalAnnihilation_of_GSO_spectralAnnihilation
+  ozdi_of_GSO_RH_cofinalQQRH
+  ozdi_of_GSO_and_RH
+
+GeneralizedSOLOBOLO fields:
+  Coordinate : Type
+  gpMoment : ℕ → Coordinate → Coordinate → ℂ
+  ahvrMoment : ℕ → Coordinate → Coordinate → ℂ
+  moment_intertwining :
+    ∀ r i j, gpMoment r i j = ahvrMoment r i j
+  spectralResponse : Poly → ℂ → ℂ
+  spectralResponse_eq_PFunctional :
+    ∀ P z, spectralResponse P z = PFunctional P z
+
+Interpretation:
+  The Lean-facing GSO contract correctly separates two interfaces:
+    (i) equality of every polarized GP/AHVR moment-kernel entry;
+    (ii) the additional P-coherence pairing identity transporting the
+         spectral response to the canonical PFunctional.
+
+  The module comment explicitly says that a positive-contraction /
+  cyclic-Hilbert realization is still a construction task for an
+  inhabitant of GeneralizedSOLOBOLO. The structure does not construct
+  that realization by itself.
+
+32.2 THE EXACT MISSING GSO SPECTRAL INPUT
+
+Definition:
+  RHGSO_SpectralAnnihilation G :=
+
+    ∀ I : Inputs,
+      I.classicalRH →
+      CofinalQQRH →
+      I.finiteArithmetic →
+      ∀ P : Poly, Relation P →
+        ∀ z : ℂ, G.spectralResponse P z = 0
+
+Theorem:
+  functionalAnnihilation_of_GSO_spectralAnnihilation
+
+This theorem transports the displayed spectral annihilation to
+FunctionalAnnihilation using only the explicit
+spectralResponse_eq_PFunctional field.
+
+Conditional capstones:
+  ozdi_of_GSO_RH_cofinalQQRH
+  ozdi_of_GSO_and_RH
+
+The second theorem supplies CofinalQQRH using cofinalQQRH_from_RH.
+Therefore the actual additional hypotheses are:
+  - an inhabitant G : GeneralizedSOLOBOLO;
+  - RH for the selected Inputs;
+  - finiteArithmetic for those Inputs;
+  - RHGSO_SpectralAnnihilation G.
+
+Crucial assessment:
+  This is the cleanest exact Lean-facing expression so far of the
+  desired architecture. It does NOT prove RHGSO_SpectralAnnihilation.
+  In particular, moment_intertwining alone does not imply the
+  relation-sensitive spectral annihilation. The file's module comment
+  explicitly keeps them separate.
+
+  The provider route GP -> KING -> SOLOBOLO -> HVR -> AHVRPNT is
+  intended to construct G and derive RHGSO_SpectralAnnihilation.
+  The latter remains the central missing analytical obligation.
+
+32.3 FDSP2 PRIME-ROW SLICE — EXACT O ZETA COORDINATE RESTRICTION
+
+Source:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/Framework/
+  FDSP2PrimeRowSlice.lean
+
+Blob:
+  8ced477aa32503ff50ce30c9145fb2e279c9f925
+
+Namespace:
+  FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.FDSP2PrimeRowSlice
+
+Declarations:
+  linearIndependent_of_common_prime_factor
+  ozdiJet
+  ozdiJetRow
+  ozdiJetRow_injective
+  fdsp2_ozdi_deformed_rows_independent
+  SelectedSliceWeightIdentity
+  ozdi_prime_rows_independent_of_fdsp2_slice
+
+Exact selected jet:
+  ozdiJet(t₀, i) has:
+    h = 2*i.1 + 3
+    t = t₀
+    m = i.2
+    l = 0
+
+The theorem fdsp2_ozdi_deformed_rows_independent is derived by
+restricting the existing FDSN_ARITHMETICS_FDSP2_PRIME_ROWS theorem
+to the injectively embedded OZDI jet slice.
+
+The transfer to ordinary OZDI prime rows requires the explicit
+SelectedSliceWeightIdentity:
+  twistedRow(untwisted,b,c,ozdiJetRow(t₀,i),p)
+    = weightFunction(b,c,t₀/p²) * ozdiArithmeticRow(i,p).
+
+Then linearIndependent_of_common_prime_factor removes the common
+prime-dependent factor and derives PrimeRowsIndependent.
+
+Status:
+  The deformed FDSP2 row independence theorem is a source-level
+  restriction of the existing FDSN theorem.
+  The exact selected-slice coefficient identity remains an explicit
+  proposition/hypothesis. Therefore ordinary OZDI prime-row
+  independence is conditional on SelectedSliceWeightIdentity.
+  Source audit previously records native execution as NOT PERFORMED /
+  UNKNOWN for the prepared PreLean package.
+
+32.4 FDSN OZDI PRIME-LIFT EQUIVALENCE — RECEIVER MAP
+
+Source:
+  Irrationality-operator/FDSN_OZDI_PRIME_LIFT/Equivalence.lean
+
+Blob:
+  e9ec1f76d79cf61679eacb3b2f52dac19fad3c24
+
+Declarations:
+  PrimeWitnessComplete
+  PrimeWitnessProperty
+  primeRowsIndependent_iff_witnessComplete
+  witnessComplete_iff_witnessProperty
+  primeRowsIndependent_iff_primeWitnessProperty
+  primeRowsIndependent_implies_gradientDetection
+  primeDerivation_witness_is_coefficient
+  FDSNRelationAnnihilation
+  fdsnRelationAnnihilation_iff_functionalAnnihilation
+  fdsnRelationAnnihilation_iff_OZDI
+  numericalOZDI_iff_functionalAnnihilation
+
+Role:
+  Relates prime-row independence, prime-witness completeness,
+  prime-derivation coefficient detection, relation annihilation,
+  canonical functional annihilation and OZDI.
+
+Scope:
+  These are equivalence/receiver maps. They do not prove the
+  prime-row independence or relation-annihilation inputs. Keep
+  their directions and hypotheses explicit.
+
+32.5 FDSN ARITHMETICS — EXACT SOURCE SPINE
+
+PrimeDerivations.lean
+  blob: b1ad4e6f7c799b0647b700303bf3250f5f96b991
+  declarations:
+    FDSN_ARITHMETICS_PRIME_DERIVATION
+    primeDerivation
+    primeDerivation_leibniz
+    primeDerivation_extract
+
+ArithmeticCriterion.lean
+  blob: 18b5c9a8ac01039c9c3a87023c73f2ae3e1a4ce1
+  declaration:
+    FDSN_ARITHMETICS_PRIME_CRITERION
+
+FDSP2Application.lean
+  blob: 5d1b7be0d404e01583be53657857b1225e6b8a1b
+  declarations:
+    FDSN_ARITHMETICS_FDSP2_PRIME_ROWS
+    FDSN_ARITHMETICS_FDSP2_ROW_ALGEBRAIC_INDEPENDENCE
+    FDSN_ARITHMETICS_FDSP2_GERMS
+
+RelativeRank.lean
+  blob: fef7a70b78fa674e9ea14bd30ea01e6b7bf4d0ea
+  declarations:
+    FDSN_ARITHMETICS
+    FDSN_ARITHMETICS_ZETA
+    FDSN_ARITHMETICS_CHARACTER
+    FDSN_ARITHMETICS_GERMS
+
+FiniteRank.lean
+  blob: e1b815d0ae0839f85763f863b8cce0dd0fabcefc
+  declaration:
+    FDSN_ARITHMETICS_FINITE_RELATIVE_RANK
+
+AxiomAudit.lean
+  blob: df97ad0094bd6520d91ca5b29001bb0230c9f725
+  Role:
+    imports the FDSN_ARITHMETICS root for axiom inspection; this
+    preindex did not execute it.
+
+Evidence boundary:
+  The generic FDSN/FDSP2 sources are exact Lean files, but the
+  prepared OZDI PreLean audit records native execution NOT PERFORMED /
+  UNKNOWN for the OZDI-specific selected slice and transfer. Do not
+  promote PrimeRowsIndependent based solely on the generic FDSP2
+  theorem plus an unproved SelectedSliceWeightIdentity.
+
+================================================================================
+33. TENTH-PASS PREINDEX — HVR POSITIVE-MOMENT TO ACTUAL HERGLOTZ/RH ROUTE
+================================================================================
+
+This pass indexes the second HVR construction route in more depth.
+It is an upstream HVR/RH provider route, not a direct OZDI proof.
+Its relevance is that it shows how a positive moment functional can
+produce a measure/resolvent sign, then a RH conclusion, under explicit
+moment and analytic-germ hypotheses.
+
+33.1 POSITIVE MOMENT BRIDGE
+
+Source:
+  LeanCutout/Hilber-Vector-Resolvent-Theory/
+  29249c8ff158e97b20475320323206a29626e3b5/
+  RH_HilbertLimit/TwoRoutes/PositiveMomentBridge.lean
+
+Blob:
+  fd12d19e42855bdbc52e32d1a8a578420525c65c
+
+Declarations:
+  BernsteinPositive
+  bernsteinAverage
+  bernsteinGrid_mem_Icc
+  bernsteinAverage_const
+  bernsteinAverage_add
+  bernsteinAverage_smul
+  bernsteinAverage_nonneg
+  bernsteinAverage_mono
+  bernsteinAverage_bounds
+  bernsteinAverage_abs_le
+  momentFunctional_nonneg_bernstein_combination
+  kernelMultiplier
+  kernelMultiplier_nonneg
+  kernelMultiplier_le_one
+  kernelWeight
+  kernelWeight_nonneg
+  kernelMultiplier_pow_bounds
+  bernsteinAverage_kernel_bounds
+
+Role:
+  Finite Bernstein averages preserve positivity, monotonicity and
+  uniform bounds. This is the finite positive-functional precursor to
+  the Hausdorff measure construction.
+
+33.2 ACTUAL POSITIVE PREFIX
+
+Source:
+  .../RH_HilbertLimit/TwoRoutes/ActualPositivePrefix.lean
+
+Blob:
+  e74eb16531b254d6ee678be775bcbf673037d781
+
+Declarations:
+  actual_bernsteinPositive_of_H00
+  H00_iff_actual_bernsteinPositive
+  actualBernsteinAverage
+  actualBernsteinAverage_const
+  actualBernsteinAverage_nonneg
+  actualBernsteinAverage_mono
+  actualBernsteinAverage_abs_le
+  actualKernelApproximation
+  actualKernelApproximation_bounds
+  actualKernelApproximation_abs_le_zero
+  actual_kernelWeight_le
+  actualKernelApproximation_zero_le
+  actualKernelApproximation_uniform_abs_bound
+
+Role:
+  Specializes the abstract Bernstein-positive mechanism to the actual
+  H00 sequence and constructs finite actual kernel approximants.
+
+33.3 ACTUAL HERGLOTZ CLOSURE
+
+Source:
+  .../RH_HilbertLimit/TwoRoutes/ActualHerglotzClosure.lean
+
+Blob:
+  5b88f41419c564d394218bdbee4108300c307572
+
+Declarations:
+  positiveResolventKernel
+  positiveResolventKernel_im_nonpos
+  actualResolventApproximation
+  actualResolventApproximation_im_nonpos
+  actual_theta_no_upper_zeros_of_logDerivative_im_nonpos
+  actual_theta_zero_real_of_logDerivative_im_nonpos
+  nativeRH_of_actual_logDerivative_im_nonpos
+  actual_logDerivative_im_nonpos_of_resolvent_limit
+
+Role:
+  Establishes the anti-Herglotz sign for finite positive resolvents and
+  derives RH from the limiting actual logarithmic-derivative sign.
+  The limit identifying the resolvent approximation with the actual
+  logarithmic derivative is an explicit hypothesis of the final
+  sign-transfer theorem.
+
+33.4 ANALYTIC RESOLVENT CONTINUATION
+
+Source:
+  .../RH_HilbertLimit/TwoRoutes/ActualResolventContinuation.lean
+
+Blob:
+  01f98277c7444cbdd90a879ce115cd740e58c7ce
+
+Declarations:
+  resolventUpperHalfPlane
+  resolventUpperHalfPlane_convex
+  resolventUpperHalfPlane_preconnected
+  entire_ode_on_upperHalfPlane_of_origin_germ
+  actual_logDerivative_eq_of_analytic_resolvent_germ
+  nativeRH_of_analytic_positive_resolvent_germ
+
+Role:
+  Continues an analytic resolvent ODE from an origin germ across the
+  upper half-plane and derives native RH from an analytic positive
+  resolvent with sign and matching germ.
+
+Exact final inputs:
+  hS : AnalyticOnNhd ℂ S upperHalfPlane
+  hSign : ∀ z in upperHalfPlane, (S z).im ≤ 0
+  hgerm : actualLogDerivative =ᶠ[𝓝 0] S
+
+This is a conditional HVR-to-RH capstone. It does not derive the
+required resolvent germ or identify S with the GP/KING/SOLOBOLO
+common carrier by itself.
+
+33.5 BERNSTEIN MOMENT LIMIT AND RESOLVENT ANALYTICITY
+
+BernsteinMomentLimit.lean
+  blob: 858aa432128fed71a7f28f7655b046c7751f05b3
+  declarations:
+    shiftedMoments
+    bernsteinWeight_shift
+    bernsteinAverage_monomial_succ
+    bernsteinMomentTransition
+    bernsteinGrid_affine_pow
+    bernsteinAverage_monomial_recursion
+    bernsteinMomentTransition_tendsto
+    bernsteinAverage_monomial_tendsto
+
+ResolventAnalytic.lean
+  blob: 31a15dac00f6682112702208b33bed9e9df102d1
+  declarations:
+    UnitInterval
+    denominator
+    kernel
+    transform
+    domain
+    norm_coe_le_one
+    continuous_denominator
+    continuous_kernel
+    exists_local_lower_bound
+    isOpen_domain
+    kernel_norm_le
+    hasDerivAt_kernel
+    integrable_kernel
+    hasDerivAt_transform
+    deriv_transform
+    analyticAt_transform
+    analyticOnNhd_transform
+    zero_mem_domain
+    upperHalfPlane_subset_domain
+
+Role:
+  Supplies convergence of finite Bernstein averages on monomials and
+  analytic differentiation/holomorphy of the measure transform.
+
+33.6 HVR ROUTE DEPENDENCY AND EVIDENCE BOUNDARY
+
+The indexed second route now has the shape:
+
+  H00 / Bernstein positivity
+    -> finite positive Bernstein averages
+    -> Hausdorff measure and moments
+    -> Stieltjes resolvent
+    -> anti-Herglotz sign
+    -> analytic germ continuation
+    -> RH.
+
+Each arrow has a separate source theorem or explicit hypothesis.
+In particular:
+  - Bernstein positivity is an input to the measure construction;
+  - the actual measure's moment identification is a construction result;
+  - the analytic resolvent/log-derivative germ is a separate bridge;
+  - the final RH theorem is conditional on the germ and sign.
+
+For DAI-OZDI, this route can potentially provide the RH input and
+positive spectral realization. It does not supply the GSO relation-
+sensitive spectral annihilation, and RH alone is not being asserted
+to imply PFA in this dossier.
+
+================================================================================
+34. TENTH-PASS STATUS
+================================================================================
+
+This pass adds:
+  - exact GSO conditional interface and OZDI capstone;
+  - exact RHGSO_SpectralAnnihilation hypothesis;
+  - FDSP2 selected OZDI jet/prime-row slice and its missing weight identity;
+  - FDSN prime-row equivalence receiver;
+  - FDSN arithmetic source endpoints;
+  - HVR positive moment, actual Herglotz, analytic continuation and RH route.
+
+No mathematical WX endpoint is closed. No A-Tier evidence is promoted.
+No worker execution or kernel audit is claimed.
+
+Active parent:
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints remain the eight entries in Section 14:
+  8.
+
+Remaining WX endpoints: 8
