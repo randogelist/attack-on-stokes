@@ -1,5 +1,8 @@
 import PreLean.Spine.Admission.PAHVRSampling
 import PreLean.Spine.Admission.PAHVRInverse
+import PreLean.Spine.Admission.PAHVRAsymptotic
+import PreLean.Spine.Admission.PAHVRRelation
+import PreLean.Spine.Admission.PAHVRCutoff
 
 /-!
 # Exact recovery of the original transform with compact AHVR tests
@@ -129,5 +132,75 @@ theorem exists_pTransform_prime_limit (I : Finset Index) (B : ℕ) :
   intro z hz
   rw [dist_comm, dist_eq_norm]
   exact lt_of_le_of_lt (((hD p).2 z hz).2 _) hX
+
+/-- The same shifts work on both finite sides. D inverts the arithmetic
+cutoff and T sends its samples to the actual corrected compact zero tests.
+The two thresholds work independently of the polynomial. -/
+theorem exists_ahvr_finite_transfer (I : Finset Index) (B : ℕ) :
+    ∃ q : I → ℕ, Function.Injective q ∧ (∀ r, B < q r) ∧
+      ∃ K : ℝ, 0 < K ∧ ∃ N₀ R₀ : ℕ, ∀ N ≥ N₀,
+        ∃ D : (I → ℂ) ≃ₗ[ℂ] (I → ℂ),
+          (∀ y, ‖D y‖ ≤ 2 * K * ‖y‖) ∧
+          (∀ p : Poly, D (ahvrCutoffSamples q N p) = ahvrGradient I p ∧
+            ∀ z : ℂ, ‖z‖ < 1 → ahvrRecover D z (ahvrCutoffSamples q N p) =
+              A6.atomicTransform (pAtoms I p) z) ∧
+          ∀ R ≥ R₀, ∃ T : (I → ℂ) ≃ₗ[ℂ] (I → ℂ),
+            ∀ p : Poly, T (ahvrCutoffSamples q N p) = ahvrSamples q R p := by
+  obtain ⟨q, hq, hB, E, hE⟩ := exists_ahvr_full_basis I B
+  obtain ⟨K, hK, _, hpert⟩ := exists_stable_inverse E
+  obtain ⟨N₀, hN⟩ := eventually_atTop.1 (ahvrCutoff_close q K hK)
+  have ht : Tendsto (fun R => K * (ahvrSamplingBound q * ahvrReferenceTail R))
+      atTop (𝓝 0) := by
+    simpa only [mul_zero] using
+      (ahvrReferenceTail_tendsto.const_mul (ahvrSamplingBound q)).const_mul K
+  obtain ⟨R₀, hR⟩ := eventually_atTop.1
+    (ht.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2)))
+  refine ⟨q, hq, hB, K, hK, N₀, R₀, ?_⟩
+  intro N hN'
+  obtain ⟨D, hD, hb⟩ := hpert (ahvrCutoffMap q N) (fun v => by rw [hE]; exact hN N hN' v)
+  have hgrad (p : Poly) : D (ahvrCutoffSamples q N p) = ahvrGradient I p := by
+    rw [ahvrCutoffSamples_eq, hD]
+  refine ⟨D, hb, fun p => ⟨hgrad p, ?_⟩, ?_⟩
+  · intro z hz
+    rw [ahvrRecover, hgrad, pTransform_eq_pairing I p z hz]
+    exact I.sum_attach (fun i => gradient p i * pTransformJet z i)
+  · intro R hR'
+    have hsmall (v : I → ℂ) : K * ‖ahvrWindowMap q R v - E v‖ ≤ 1 / 2 * ‖v‖ := by
+      rw [hE]
+      refine (mul_le_mul_of_nonneg_left (ahvr_sampling_error q R v) hK.le).trans ?_
+      rw [← mul_assoc K]
+      exact mul_le_mul_of_nonneg_right (le_of_lt (hR R hR')) (norm_nonneg v)
+    obtain ⟨W, hW, _⟩ := hpert (ahvrWindowMap q R) hsmall
+    refine ⟨D.trans W.symm, fun p => ?_⟩
+    apply W.injective
+    rw [LinearEquiv.trans_apply, W.apply_symm_apply, hgrad, ahvrSamples_eq, hW]
+
+/-- Exact cancellation on any unbounded set of even shifts for each
+relation is equivalent to algebraic independence of the evaluated jets. -/
+theorem algebraicIndependent_iff_ahvr_recurrence :
+    AlgebraicIndependent ℚ zetaJet ↔
+      ∀ (I : Finset Index) (p : Poly), FiniteRelation I p →
+        ∃ᶠ r in atTop, ahvrResponseSeq I p r = 0 := by
+  constructor
+  · intro h I p hp
+    apply (ahvr_frequently_zero_iff I p).mpr
+    rw [relation_zero_of_independent h hp.1]
+    intro i _
+    simp [gradient]
+  · intro h
+    by_contra hn
+    obtain ⟨I, p, hp, i, hi, hne⟩ := exists_transverse_relation hn
+    exact hne ((ahvr_frequently_zero_iff I p).mp (h I p hp) i hi)
+
+/-- An equivalent criterion tolerating scale-dependent errors and subsequences.
+This reduction supplies no smallness assumption for numerical relations. -/
+theorem algebraicIndependent_iff_ahvr_small_subsequences :
+    AlgebraicIndependent ℚ zetaJet ↔
+      ∀ (I : Finset Index) (p : Poly), FiniteRelation I p →
+        ∀ k : ℕ, IsPrimePow (k + 1) → ∀ ε : ℝ, 0 < ε →
+          ∃ᶠ r in atTop, ‖ahvrResponseSeq I p r / (point k : ℂ) ^ r‖ < ε := by
+  rw [algebraicIndependent_iff_ahvr_recurrence]
+  exact forall_congr' fun I => forall_congr' fun p => forall_congr' fun _ =>
+    (ahvr_frequently_zero_iff I p).trans (ahvr_small_subsequence_iff I p).symm
 
 end Secondgen.Admission

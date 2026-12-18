@@ -118,5 +118,9 @@ globs = [
   "PreLean.Spine.Admission.PAHVRTail",
   "PreLean.Spine.Admission.PAHVRSpectral",
   "PreLean.Spine.Admission.PAHVRSampling",
+  "PreLean.Spine.Admission.PAHVRLeading",
+  "PreLean.Spine.Admission.PAHVRAsymptotic",
+  "PreLean.Spine.Admission.PAHVRRelation",
+  "PreLean.Spine.Admission.PAHVRCutoff",
   "PreLean.Spine.Admission.PAHVRPNT",
 ]
