@@ -109,7 +109,7 @@ Consequently:
 If PNT_DAI(D) holds for a relation P, then M_P(s)=0 for every Re(s)>1, hence every coefficient M_P(2r) vanishes and:
   R_(P,Λ)(w)=0 for |w|<1.
 
-This is a valid scalar Stieltjes/Herglotz-type encoding of the even positive-integer samples of the Mangoldt Mellin transform. It is not the S03 matrix HVR resolvent and is not the external AHVR zero-counting resolvent until an explicit measure/intertwiner theorem identifies them.
+This is a scalar Stieltjes transform of a generally complex finite measure (the density G_P against μ_Λ), encoding the even positive-integer samples of the Mangoldt Mellin transform. It is not automatically a Herglotz function: G_P need not be nonnegative or real-valued. It is not the S03 matrix HVR resolvent and is not the external AHVR zero-counting resolvent until an explicit measure/intertwiner theorem identifies them.
 
 ## 5. Common coefficient sequence and the DAI PFA poles
 
