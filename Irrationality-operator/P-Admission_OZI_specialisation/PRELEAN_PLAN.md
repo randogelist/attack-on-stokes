@@ -63,6 +63,7 @@ divides the progression modulus. It also exposes the initial convergence
 and termwise logarithmic-derivative obligations as an explicit adapter.
 
 `StrongKGRHContinuation` records the literal C₀ CX:
+- an `initialAnalyticCertificate` for the actual KINGS product and logarithmic-derivative series at the selected modulus;
 - a holomorphic continuation to `Re(s)>1/2`;
 - zero-freeness on that half-plane;
 - agreement with the actual KINGS product on `Re(s)>1`.
