@@ -1,4 +1,6 @@
 import Mathlib.Data.Matrix.Basic
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Analysis.Calculus.Deriv.Basic
 
 /-!
@@ -22,7 +24,7 @@ def JacobiAtIdentity {n : ℕ}
     (K : Matrix (Fin n) (Fin n) ℝ) : Prop :=
   HasDerivAt (determinantCurve K) (Matrix.trace K) 0
 
-/-- The trace-class Fredholm extension is intentionally not encoded
+/- The trace-class Fredholm extension is intentionally not encoded
 as an unconstrained placeholder. Its exact theorem requires a verified
 trace-class determinant implementation and trace-norm calculus. -/
 
