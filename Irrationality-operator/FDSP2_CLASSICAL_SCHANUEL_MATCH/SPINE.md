@@ -1,4 +1,7 @@
-# FDSP2_CLASSICAL_SCHANUEL_MATCH — canonical spine
+# FDSP2_CLASSICAL_SCHANUEL_MATCH — supporting restricted-family spine
+
+Role: supporting endpoint for CLASSICAL_SCHANUEL; not the universal root.
+Its quantifiers range over one FDSP2-generated family and do not cover arbitrary complex tuples.
 
 ## Frozen endpoint
 
