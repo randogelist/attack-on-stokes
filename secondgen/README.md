@@ -134,3 +134,22 @@ No Lean, Lake, kernel audit, or assistant-local compilation is performed in
 this research scaffold. Native verification requires a separately authorized,
 exact target and assigned E-backed worker under the repository's operational
 contract.
+
+
+## PreLean workspace
+
+The current static preparation is in [PreLean/README.md](PreLean/README.md).
+The separate Lean 4.33.0 package is configured by [lakefile.toml](lakefile.toml)
+with opt-in library target `SecondgenPreLean`.
+
+Initial source:
+- `PreLean/Spine/Arithmetic/GPFiniteGram.lean`
+- `PreLean/Spine/Arithmetic/AperyAnchor.lean`
+- `PreLean/Spine/Admission/PFunctional.lean`
+
+The FDSP2 boundary coefficient derivation is documented in
+`PreLean/FDSP2_BOUNDARY_JET_DERIVATION.md`.
+
+No local or remote Lean build has been run for this package. The package and
+source remain PRELEAN until static review and an explicitly authorized native
+worker check.
