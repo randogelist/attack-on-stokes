@@ -76,3 +76,22 @@ Gradient detection alone is not equivalent to P-functional
 annihilation: a nonzero coefficient is compatible with a numerical
 relation unless the relation also forces the functional to vanish.
 This distinction prevents a false biconditional.
+
+
+## Conditional equivalence with the numerical endpoint
+
+The relation-sensitive FDSN receiver is defined by the condition
+that every numerical polynomial relation P annihilates all prime
+derivation evaluations D_p(G_P)(1).
+
+Under PrimeRowsIndependent, the new Equivalence.lean proves:
+
+  FDSNRelationAnnihilation
+    ↔ FunctionalAnnihilation
+    ↔ OZDI.
+
+This is the desired conditional equivalence. The FDSN proposition
+is the OZDI-specific relation receiver, not generic
+FDSN_ARITHMETICS. The condition PrimeRowsIndependent is the exact
+finite prime-row completeness property. Its asymptotic proof is
+still WX and the new equivalence source is not yet compiled.
