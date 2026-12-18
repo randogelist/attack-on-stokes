@@ -1,0 +1,312 @@
+TARGET: FDSP2_ORDINARY_P_ADMISSION_TO_OZDI
+BRANCH: main
+MODE: B_TIER
+PARENT: FDSN_OZDI_TRANSFER
+TERMINAL: OZDI
+CLASSIFICATION: CONDITIONAL BRIDGE; CX_P_ADMISSION EXPLICIT
+STATUS: ON-PAPER DERIVATION CLOSED; A-TIER FORMALIZATION READY
+NO UNCONDITIONAL OZDI CLAIM
+NO LEAN EXECUTION IN THIS B-TIER UPDATE
+
+# 1. Exact target statement
+
+Let
+  J := ℕ × ℕ,
+  Z(k,m) := iteratedDeriv m riemannZeta (2*k+3),
+and let Poly be the finite-support polynomial algebra over ℚ in variables
+X_(k,m), indexed by J. Write
+  evalZ(P) := P(Z),
+  Relation(P) := evalZ(P)=0.
+
+For P : Poly define the evaluated gradient
+  a_P(k,m) := evalZ(pderiv_(k,m) P).
+
+Define the canonical OZDI coefficient sequence
+  b_P(N) :=
+    Σ_(k,m)∈support(P)
+      a_P(k,m) * (-log(N+1))^m / (N+1)^(2*k+3),
+
+and the canonical P-functional
+  H_P(z) :=
+    Σ_(N≥0) b_P(N) / (1 - z/(N+1)^2).
+
+Define the explicit conjectural/admitted input:
+  CX_P_ADMISSION :=
+    ∀ P, Relation(P) → ∀ z : ℂ, H_P(z)=0.
+
+This is a relation-sensitive assumption. It is not derived from FDSP₂,
+and it must not be hidden inside a theorem declaration or relabelled as
+an unconditional theorem.
+
+Let FDSP2_ORDINARY denote the existing FDSP₂ ordinary-germ theorem:
+the family
+  O(u) := germ (iteratedDeriv u.m
+      (LSeries (fun n => u.χ.character n)) (s + u.h))
+over all PrimitiveDirichletCharacter χ, shifts h : ℂ, and m : ℕ
+is algebraically independent over ℂ, together with the distinguished
+argument-coordinate generator. The target uses only the trivial-character
+subfamily with h=2*k+3.
+
+The exact conditional bridge is:
+  FDSP2_ORDINARY + CX_P_ADMISSION
+    → AlgebraicIndependent ℚ Z.
+
+No RH premise is needed in this bridge once CX_P_ADMISSION is supplied.
+
+# 2. Exact ordinary-row embedding
+
+Choose the primitive trivial character χ₀ of conductor one, with
+χ₀(n)=1 for every positive n. Define
+  ι(k,m) := some { χ := χ₀, h := (2*k+3 : ℂ), m := m }
+as an embedding of J into Option Ordinary.
+
+Injectivity:
+  ι(k,m)=ι(k',m') → k=k' ∧ m=m',
+because equality of Ordinary records gives equality of derivative orders
+and shifts, and the map k ↦ 2*k+3 is injective.
+
+The corresponding ordinary analytic function is
+  O_(k,m)(s) =
+    iteratedDeriv m (LSeries χ₀) (s + (2*k+3)).
+
+Using the standard trivial-character identity
+  LSeries χ₀ = riemannZeta
+on the common right half-plane, its germ is
+  germ (s ↦ ζ^(m)(s+2*k+3)).
+
+This adapter must be stated explicitly in Lean. Do not identify the
+functions merely by matching their informal names: prove the trivial
+character identity and the derivative/shift compatibility at the
+actual Mathlib API.
+
+By algebraic independence of the full FDSP₂ ordinary family and
+injective reindexing, the restricted family
+  (k,m) ↦ germ (s ↦ ζ^(m)(s+2*k+3))
+is algebraically independent over ℂ. In particular it is linearly
+independent over ℂ.
+
+# 3. Exact coefficient/Dirichlet-series identity
+
+For a fixed finite-support P define
+  G_P(s) := Σ_(k,m) a_P(k,m) ζ^(m)(s+2*k+3).
+
+For Re(s) sufficiently large, each derivative has its absolutely
+convergent Dirichlet expansion
+  ζ^(m)(s+2*k+3)
+    = Σ_(n≥1) (-log n)^m / n^(s+2*k+3).
+
+The outer sum is finite. Therefore finite-sum interchange is valid:
+  G_P(s)
+    = Σ_(n≥1) n^(-s)
+        Σ_(k,m) a_P(k,m) (-log n)^m/n^(2*k+3)
+    = Σ_(n≥1) b_P(n-1) n^(-s).
+
+Thus the exact coefficient identity is
+  DirichletCoeff_n(G_P) = b_P(n-1), n≥1.
+
+The index shift is essential: the P-functional indexes its coefficient
+by N≥0, while the ordinary Dirichlet series indexes n≥1, with n=N+1.
+
+The formal proof obligations are:
+  (a) finite support of the evaluated gradient;
+  (b) a common right half-plane for the finite collection of shifts;
+  (c) derivative Dirichlet expansion with the sign (-log n)^m;
+  (d) equality of the coefficient functions after n=N+1.
+
+No prime restriction is involved.
+
+# 4. P-admission forces the ordinary-germ combination to vanish
+
+Assume Relation(P). By CX_P_ADMISSION,
+  H_P(z)=0 for every z in the P-functional domain.
+
+The existing OZDI boundary-recovery package supplies:
+  Summable (fun N => ‖b_P(N)‖),
+and the scaled square-boundary estimate
+  coefficient_zero_of_bounded.
+
+There are two equivalent ways to apply the existing receiver:
+
+A. Direct scaled boundary limit, when exposed by the exact source API:
+  lim_(y↓0) y*H_P((N+1)^2 + y*I)
+    = I*(N+1)^2*b_P(N).
+The left side is zero, so b_P(N)=0.
+
+B. Existing source composition:
+  - obtain BoundaryBounded with bound C=0 directly from
+    CX_P_ADMISSION;
+  - apply boundary_estimate_derived and
+    coefficient_zero_of_bounded;
+  - conclude b_P(N)=0.
+
+Use route B in the first Lean integration because it follows the
+existing source-level receiver and avoids duplicating the boundary-limit
+proof. Route A may be exposed later as a cleaner theorem.
+
+Therefore
+  ∀ N, b_P(N)=0.
+
+By the coefficient/Dirichlet-series identity,
+  G_P(s)=0
+on a sufficiently far right half-plane, hence its right-half-plane
+germ is zero.
+
+# 5. FDSP₂ independence forces every evaluated gradient coordinate to vanish
+
+The germ identity is the finite linear relation
+  Σ_(k,m) a_P(k,m) *
+    germ(s ↦ ζ^(m)(s+2*k+3)) = 0.
+
+The embedded family is linearly independent over ℂ. Hence
+  ∀ (k,m), a_P(k,m)=0.
+
+This is the only use of FDSP₂ in the conditional transfer. It is the
+ordinary subfamily theorem, not the deformed Jet rows, not continuum
+dilations, and not the generic FDSN arithmetic-function endpoint.
+
+# 6. Minimal-degree contradiction
+
+Suppose OZDI fails. Choose a nonzero polynomial P with Relation(P)
+and minimal total degree.
+
+In characteristic zero, a nonzero nonconstant polynomial has at least
+one nonzero formal partial derivative. If all evaluated partial
+derivatives vanished, a nonzero formal partial derivative would give
+a nonzero relation of strictly smaller total degree. This contradicts
+minimality. A nonzero constant cannot evaluate to zero.
+
+Therefore
+  ∃(k,m), a_P(k,m)≠0.
+
+But Sections 4–5 imply all a_P(k,m)=0. Contradiction.
+
+Thus:
+  FDSP2_ORDINARY + CX_P_ADMISSION → OZDI.
+
+# 7. CORRECTION: the FDSP₂ route is valid but redundant for the core theorem
+
+The existing OZDI PreLean structural receiver already has a shorter
+P-admission-to-OZDI argument:
+  CX_P_ADMISSION
+    → BoundaryBounded (with C=0)
+    → coefficient_zero_of_bounded
+    → contradiction with separation_derived
+    → OZDI.
+
+That route uses the target-specific natural-index coefficient-separation
+theorem S02b and does not require FDSP₂.
+
+Consequently, FDSP₂ ordinary independence gives an alternative,
+independently structured proof of the gradient-vanishing step, but it
+does not currently strengthen the logical conclusion or reduce the
+assumption CX_P_ADMISSION. Do not replace the shorter existing receiver
+unless the FDSP₂ adapter is independently useful for a downstream
+unification or audit.
+
+The prime-indexed witness proposal is also unnecessary here. The
+P-functional has a pole at every positive integer square, so the
+natural-index witness is sufficient. Do not force the FDSP₂ twistedRow
+prime theorem to match the OZDI coefficient family.
+
+# 8. Exact source map and dependencies
+
+FDSP₂ parent:
+  Irrationality-operator/FDSP2_HYPERTRANSCENDENCE/main.lean
+  FDSP2_ORDINARY_DERIVATIVES_WITH_ARGUMENT
+  ordinary_with_argument
+  Spine/Ordinary.lean: Ordinary, ordinary, ordinaryCoeff,
+                      ordinary_summable, ordinary_eval
+  Spine/Family.lean: baseGerm, family_independent
+  Source inspected on current main at repository head
+  0092125caf6cdf1ca2547ef60a2fe9507c773676.
+  README reports an earlier R4 native work pass at source c82cc4f4;
+  that receipt does not automatically certify every later source revision.
+
+OZDI/P-functional:
+  BKQRH_OZI/CX_01_OZDI/Spine/S00_Native.lean
+  BKQRH_OZI/CX_01_OZDI/Spine/S01_MinimalRelation.lean
+  BKQRH_OZI/CX_01_OZDI/Spine/S02_DirichletGradient.lean
+  BKQRH_OZI/CX_01_OZDI/Spine/S02a_Summability.lean
+  BKQRH_OZI/CX_01_OZDI/Spine/S02b_Separation.lean
+  BKQRH_OZI/CX_01_OZDI/Spine/S03_LocalFunctional.lean
+  BKQRH_OZI/CX_01_OZDI/Spine/S04_MomentRecovery.lean
+  BKQRH_OZI/CX_01_OZDI/Spine/S04c_KernelAssembly.lean
+  BKQRH_OZI/CX_01_OZDI/Spine/S04d_BoundaryBridge.lean
+  BKQRH_OZI/CX_01_OZDI/Spine/R05_FunctionalAnnihilation.lean
+
+Combined PreLean:
+  FDSN_OZDI_TRANSFER/PreLean/Spine/StructuralEquivalence.lean
+  FDSN_OZDI_TRANSFER/PreLean/Spine/RHInterface.lean
+  FDSN_OZDI_TRANSFER/PreLean/AdmissionCheck.lean
+  Exact historical native work pass:
+    request ozdi-prelean-e01-20261218-a3
+    source 82b99157e1c716a4b22440a952f9e3853cae524c
+    worker leaner-e-01; Lean 4.33.0
+    run 50206105782; job 154838983672
+    FINISHED, phase=build, exit_code=0
+    axiom reports: [propext, Classical.choice, Quot.sound]
+  This receipt is bound to that source revision and target only.
+  Current source changes require their own request-bound result.
+
+# 9. Proposed formal bridge modules
+
+New modules, not yet present:
+  PreLean/Spine/FDSP2OrdinaryEmbedding.lean
+    - trivialPrimitiveCharacter
+    - trivialCharacter_LSeries_eq_riemannZeta
+    - ozdiIndex_to_ordinary_injective
+    - ordinaryGerm_eq_oddZetaDerivativeGerm
+
+  PreLean/Spine/FDSP2PDirichletIdentity.lean
+    - ozdiGradient_finiteSupport
+    - pFunctionalCoeff_eq_ordinaryDirichletCoeff
+    - pGradientCombination_eq_ordinaryGermCombination
+
+  PreLean/Spine/FDSP2PAdmissionTransfer.lean
+    - pAdmission_implies_all_pCoefficients_zero
+    - pAdmission_implies_ordinaryGermCombination_zero
+    - fdsp2_ordinary_and_pAdmission_implies_ozdi
+
+  PreLean/AdmissionCheck.lean
+    - #check all three bridge declarations
+    - #print axioms for the conditional capstone
+    - explicitly report CX_P_ADMISSION as an input, not a theorem.
+
+Preferred import direction:
+  FDSP2OrdinaryEmbedding
+    → FDSP2PDirichletIdentity
+    → FDSP2PAdmissionTransfer
+    → AdmissionCheck.
+
+Reuse existing OZDI and FDSP₂ declarations. Do not duplicate PFunctional,
+the polynomial type, the derivative-index type, or the FDSP₂ Ordinary
+structure. Keep this bridge opt-in; do not change defaultTargets.
+
+# 10. Open obligations and status
+
+Mathematical derivation:
+  CLOSED for the conditional implication, assuming CX_P_ADMISSION and
+  the stated FDSP₂ ordinary-germ endpoint.
+
+Source/API obligations:
+  1. Construct the exact primitive trivial character in the current API.
+  2. Prove its LSeries equals riemannZeta on the common half-plane.
+  3. Prove derivative and shift compatibility with iteratedDeriv.
+  4. Reconcile the current FDSP₂ theorem's exact family/index types.
+  5. Prove the finite Dirichlet coefficient identity at the exact
+     P-functional index convention.
+  6. Import the current P-admission and boundary-recovery declarations
+     from the exact package boundary without cycles.
+  7. Compile the combined opt-in target and inspect its axiom closure.
+
+These are formal integration obligations, not missing on-paper
+mathematical implications. No WX mathematical endpoint remains for this
+conditional bridge. The input CX_P_ADMISSION remains explicitly
+conjectural/admitted. FDSP₂ evidence must be matched to the exact source
+revision used by the combined target.
+
+No Lean execution, kernel verification, worker submission, or evidence
+promotion is performed by this B-Tier record.
+
+Remaining WX endpoints: 0
+A-Tierability ready
