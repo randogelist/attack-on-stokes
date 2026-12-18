@@ -683,4 +683,38 @@ RH_BUNDLE_TO_GRADIENT_IDENTITY, derived through explicit formulas,
 functional equations, character orthogonality or zero statistics,
 without assuming coefficientwise vanishing.
 
+
+COMBINED RH TRANSFORM ROUTE
+For fixed gradient a_(k,m), define
+G_P(s)=Σ_(k,m) a_(k,m)ζ^(m)(2k+3+s)=Σ_(n≥1)b_P(n)n^(-s).
+For |z|<1, absolute convergence gives the exact identity
+H_P(z)=Σ_(r≥0)G_P(2r)z^r.
+This supplies a new bridge to the completed zeta function.
+
+Classical RH route: use ξ(s)=1/2 s(s-1)π^(-s/2)Γ(s/2)ζ(s),
+ξ(s)=ξ(1-s). Each positive odd argument w=2k+3+2r reflects to
+1-w, a negative even integer. Differentiating the functional
+equation expresses ζ^(m)(w) through ξ derivatives and explicit
+gamma/polynomial factors at 1-w. Under RH, the Hadamard zero sum
+has all nontrivial zero ordinates on the critical line. This may
+yield estimates or moment identities for G_P(2r), but does not by
+itself force a coefficient to vanish.
+
+Dirichlet GRH route: character orthogonality decomposes prime sums
+into residue classes. GRH estimates those twisted sums, but the
+decomposition is an average and does not imply pointwise vanishing
+of b_P(p-1). A useful route needs relation-induced compatible
+identities across moduli/classes.
+
+Dedekind/Hecke route: requires lifting the q_(k,m) rows to prime ideals
+and proving a trace/norm or Euler-factor identity returning to the
+rational-prime P-functional. No such lift currently exists.
+
+The combined RH package must therefore produce a new
+relation-to-moment identity:
+CX_RH_BUNDLE ∧ P(ζ-jet)=0 -> identities among G_P(2r)
+-> coefficient identity -> b_P(p-1)=0 at the FDSN-detecting prime.
+No such identity is currently established. See
+Spine/SINGLE_PRIME_RECEIVER.md.
+
 Remaining WX endpoints: 1
