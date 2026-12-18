@@ -1987,3 +1987,293 @@ Active WX endpoints in this target: 8.
 A-Tierability ready: NO.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+49. FINITE-LAYER WITNESS THEOREM FOR A FIXED JET BLOCK
+================================================================================
+
+The all-layer signature condition in Section 41 appears infinite.
+For any fixed finite jet block, however, its injectivity has a
+finite-layer witness. This is a consequence of finite-dimensional
+linear algebra and is useful for B-Tier certificates.
+
+Fix:
+  - a finite generator set J;
+  - a derivative cutoff M;
+  - a finite-dimensional coefficient space
+      V_M = C^(J x {0,...,M});
+  - an ordered locally finite sequence of asymptotic layers
+      lambda_0 < lambda_1 < ... .
+
+For each layer lambda_q, let P_(j,q)(X) be the polynomial amplitude
+of generator j at that layer and fixed frequency block. Define
+
+  T_q : V_M -> C[X],
+
+  T_q(c)(X)
+    = sum_(j in J, 0<=m<=M)
+        c_(j,m)(-X)^m P_(j,q)(X).
+
+For L>=0 define the truncated signature map
+
+  T_[0,L] : V_M -> C[X]^(L+1),
+  c |-> (T_0(c),...,T_L(c)),
+
+and its kernel
+
+  K_L = ker(T_[0,L]).
+
+Then
+
+  K_0 >= K_1 >= K_2 >= ...,
+
+a descending sequence of subspaces of the finite-dimensional space
+V_M.
+
+THEOREM DAI-FINITE-LAYER-WITNESS.
+
+If the full layered map
+
+  T_infinity(c)=(T_0(c),T_1(c),...)
+
+is injective on V_M, then there exists a finite L such that
+T_[0,L] is already injective.
+
+PROOF:
+
+The dimensions dim K_L form a nonincreasing sequence of integers
+between 0 and dim V_M. Hence they eventually attain a minimum d.
+Choose L0 after which the dimension is constantly d.
+
+For L>=L0, K_L is a subspace of K_L0 with the same finite dimension,
+so K_L=K_L0. Therefore
+
+  intersection_(L>=0) K_L = K_L0.
+
+If the full layered map is injective, this intersection is {0}.
+Thus K_L0={0}, so T_[0,L0] is injective.
+
+This proves that for a fixed finite jet block, all-layer
+injectivity can be certified by finitely many asymptotic layers.
+
+IMPORTANT LIMIT:
+  L0 may depend on the finite generator set and derivative cutoff M.
+  This theorem supplies no uniform layer cutoff for all M or for
+  an infinite family. A uniform cutoff is a stronger arithmetic
+  statement and is not assumed.
+
+When combined with controlled asymptotic remainders through layer
+L0 and the valid frequency extraction hypotheses, this finite
+signature injectivity gives a finite prime-row independence proof
+and hence a finite prime determinant.
+
+CLASSIFICATION:
+  DAI_FINITE_LAYER_WITNESS is a BX candidate on paper.
+
+================================================================================
+50. EXPLICIT TWO-GENERATOR EXAMPLE: THE SECOND LAYER RECOVERS THE JETS
+================================================================================
+
+This example shows that coincident leading exponents need not be
+fatal when the next layer differs.
+
+Fix real lambda and delta>0. Define prime coefficients
+
+  a_1(p) = p^(-lambda)(1 + p^(-delta)),
+  a_2(p) = p^(-lambda)(1 + 2p^(-delta)).
+
+Set a_j(n)=0 for composite n and a_j(1)=0. Their Dirichlet series
+
+  F_j(s)=sum_p a_j(p)p^(-s)
+
+converge absolutely in a sufficiently far-right half-plane, as do
+all finite derivative series.
+
+The first two asymptotic layers are:
+
+  lambda:
+    P_(1,0)(X)=1,
+    P_(2,0)(X)=1;
+
+  lambda+delta:
+    P_(1,1)(X)=1,
+    P_(2,1)(X)=2.
+
+Fix any finite derivative cutoff M. A putative relation among the
+prime rows of F_1^(m),F_2^(m), 0<=m<=M, has coefficient polynomials
+
+  A(X)=sum_(m=0)^M c_(1,m)(-X)^m,
+  B(X)=sum_(m=0)^M c_(2,m)(-X)^m.
+
+Vanishing of the first layered signature gives
+
+  A+B=0.
+
+Vanishing of the second layer gives
+
+  A+2B=0.
+
+Subtracting yields B=0, and then A=0. Since the monomials
+1,(-X),...,(-X)^M are linearly independent, all c_(j,m)=0.
+
+Thus the full finite jet block has independent prime-coordinate rows.
+Since M was arbitrary, every finite collection of derivative orders
+from these two generators is separated.
+
+DAI-CORE then gives algebraic independence of the complete
+arithmetic jet family in the convolution algebra. The faithful
+Dirichlet realization transfers this to analytic jets over C.
+
+This is a concrete two-generator example with:
+  - identical leading decay exponent;
+  - identical leading polynomial amplitude;
+  - no separation at the first layer;
+  - exact separation at the second layer.
+
+It demonstrates that the layered criterion is strictly stronger
+than distinct-leading-exponent separation.
+
+================================================================================
+51. GENERAL TWO-LAYER RECOVERY MATRIX
+================================================================================
+
+For r generators sharing one leading exponent and frequency, suppose
+their first two polynomial layers are
+
+  P_(j,0)(X), P_(j,1)(X).
+
+For a finite jet cutoff M, define
+
+  T_0(A_1,...,A_r)
+    = sum_j A_j(X)P_(j,0)(X),
+
+  T_1(A_1,...,A_r)
+    = sum_j A_j(X)P_(j,1)(X),
+
+where each A_j has degree at most M.
+
+The two-layer recovery map is
+
+  T_(0,1)=(T_0,T_1).
+
+A sufficient condition for all finite jet blocks is
+
+  ker(T_0) intersect ker(T_1) = {0}
+
+on C[X]^r, or, for a fixed M, on the finite-dimensional bounded-degree
+subspace.
+
+For the bounded-degree version, DAI-FINITE-LAYER-WITNESS says that
+injectivity of the full layered map implies injectivity of some
+finite truncation. In favorable families, two layers already suffice.
+
+For more than two layers, use the stacked map
+
+  (A_j)_j |-> (sum_j A_j P_(j,q))_(q=0,...,L).
+
+This is a polynomial-matrix problem. Its kernel is the module of
+polynomial syzygies of the layer matrix. The relevant condition is
+that the stacked layer matrix have trivial polynomial kernel on the
+chosen degree range.
+
+This gives a concrete algebraic method:
+  1. form the layer-amplitude matrix;
+  2. compute its polynomial syzygies;
+  3. increase the number of layers until the bounded-degree kernel
+     vanishes;
+  4. combine with the analytic remainder and frequency estimates;
+  5. obtain finite prime-row rank.
+
+A polynomial matrix with a nontrivial syzygy over C[X] cannot
+separate all derivative orders in that frequency block, regardless
+of how many monomial derivative shifts are included.
+
+================================================================================
+52. QUANTIFIER DISCIPLINE FOR THE ALL-ORDER RESULT
+================================================================================
+
+The correct all-order statement is:
+
+  for every finite generator set J0;
+  for every finite derivative cutoff M;
+  there exists a finite layer cutoff L(J0,M);
+  such that the truncated signature map is injective;
+  and the corresponding asymptotic remainder/extraction theorem
+  applies through that layer.
+
+The layer cutoff may depend on J0 and M.
+
+This is enough for differential algebraic independence because a
+hypothetical differential polynomial relation uses only finitely
+many generators and finitely many derivative orders.
+
+It is NOT necessary to find one layer cutoff that works
+simultaneously for all generators and all derivative orders.
+
+This is a useful reduction: the proof target is a family of finite
+certificates, not one infinite determinant.
+
+For a countably infinite generator family, the theorem must hold
+for every finite generator subset. For a finite differential
+polynomial, only that finite subset is ever used.
+
+================================================================================
+53. UPDATED WX AND ENDPOINT REGISTER
+================================================================================
+
+WX-01  UNBOUNDED_PROGRESSION_PRIME_SEPARATION
+  Sufficient subclasses:
+    - distinct eventual polynomial exponents (Sections 29-32);
+    - coincident leading exponents separated by finitely many
+      lower layers, as in Sections 49-51.
+  Still open:
+    - general unbounded progressions without controlled
+      polyhomogeneous prime asymptotics;
+    - a classification of exactly which progressions admit
+      full finite jet rank.
+
+WX-02  GENERAL_CONFLUENT_PRIME_EXTRACTION
+  Finite-layer algebraic rank is now isolated from analytic
+  extraction. Still required for a general provider:
+    - exact prime/von-Mangoldt summation measure;
+    - residue-class boundary pole and residue;
+    - competing-frequency cancellation;
+    - uniform remainder estimates through L(J0,M).
+
+NEW BX CANDIDATES:
+  DAI_FINITE_LAYER_WITNESS;
+  DAI_TWO_LAYER_JET_RECOVERY;
+  DAI_BOUNDED_DEGREE_LAYER_MATRIX_CRITERION.
+
+These are on-paper algebraic/asymptotic results under their stated
+hypotheses. They are not yet Lean-verified.
+
+The finite-layer theorem does not close WX-01 or WX-02 universally.
+It makes the required arithmetic certificate finite for each
+specified finite jet block.
+
+================================================================================
+54. B-TIER FINAL STATUS
+================================================================================
+
+New structural result:
+  for a fixed finite jet block, injectivity of the complete layered
+  signature map is equivalent to injectivity of some finite
+  truncation of that map. The proof uses stabilization of dimensions
+  in a descending chain of subspaces of a finite-dimensional space.
+
+New explicit example:
+  two generators with identical leading exponent and leading
+  amplitude are separated by their second asymptotic layer, giving
+  all finite derivative-jet ranks.
+
+No universal unbounded-progression theorem is claimed.
+No generic Abel extraction theorem is claimed.
+No FDSP1, SOLOBOLO, KING, or zeta transfer is promoted.
+No Lean execution or worker result is claimed.
+
+Active WX endpoints in this target: 8.
+A-Tierability ready: NO.
+
+Remaining WX endpoints: 8
