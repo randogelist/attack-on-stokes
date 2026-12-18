@@ -19,6 +19,7 @@ namespace FDSNOZDIFaithfulSpecialization
 
 open NumberTheory.Frontdoor
 open NumberTheory.FrontdoorSpecialisation2.Hyper
+open scoped NumberTheory.FrontdoorSpecialisation2.Hyper
 
 def ozdiOddShift (k : ℕ) : ℂ :=
   ((2 * k + 3 : ℕ) : ℂ)
@@ -42,15 +43,15 @@ theorem fdsp2SliceCoefficient_eq_deformedZetaRow
         zetaRowCoefficient k m n := by
   rw [fdsp2SliceCoefficient, mixedCoeff_of_ne_zero
     (weightFunction b c) (ozdiOddShift k) t m 0 hn]
-  simp [zetaRowCoefficient, ozdiOddShift]
-  ring
+  simp [zetaRowCoefficient, ozdiOddShift, hn]
+  ring_nf
 
 /-- Boundary specialization needed to remove the FDSP2 deformation
 at t=0. This coefficient-level limit is distinct from faithful
 specialization of polynomial relations. -/
 def FDSP2CoefficientBoundaryLimit
     (b : ℕ) (c : ℕ → ℕ) : Prop :=
-  ∀ k m n, n ≠ 0 →
+  ∀ (k m n : ℕ), n ≠ 0 →
     Filter.Tendsto
       (fun t : ℝ =>
         fdsp2SliceCoefficient b c k m t n)
