@@ -661,4 +661,26 @@ Decision: classical RH is the best-matched test input; Dedekind RH
 remains optional umbrella CX, not the preferred mathematical route.
 No RH is currently established as suitable to close the receiver.
 
+
+MULTIPLE RH-TYPE INPUTS PERMITTED
+The input may be a conjunction CX_RH_BUNDLE of classical RH,
+Dirichlet GRH, Dedekind RH, Hecke GRH, automorphic GRH, zero-density
+hypotheses and pair-correlation hypotheses, each stated precisely
+and admitted separately. Overlaps/redundancies must be recorded.
+Current b_P uses only rational-prime/log-power rows; classical RH is
+the first natural explicit-formula adapter. Dirichlet/Hecke/Dedekind/
+automorphic inputs become directly relevant only after an exact
+character, ideal, or automorphic decomposition of b_P is proved.
+Zero-density and pair-correlation inputs may refine averaged zero
+control but do not automatically give pointwise coefficient
+noncancellation.
+
+The combined bundle must yield a new identity from Relation(P) that
+forces the FDSN-detecting coefficient b_P(p-1) to vanish. Since
+H_P(p²+iy)=O(1) iff b_P(p-1)=0, directly assuming the boundary
+estimate is already OZDI-strength. The remaining research target is
+RH_BUNDLE_TO_GRADIENT_IDENTITY, derived through explicit formulas,
+functional equations, character orthogonality or zero statistics,
+without assuming coefficientwise vanishing.
+
 Remaining WX endpoints: 1
