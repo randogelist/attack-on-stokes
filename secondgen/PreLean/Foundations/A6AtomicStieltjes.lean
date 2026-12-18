@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.Topology.Instances.Complex
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
 
@@ -31,12 +32,11 @@ structure AtomicData where
   weight_summable : Summable (fun n => ‖weight n‖)
 
 def atomicMoment (μ : AtomicData) (j : ℕ) : ℂ :=
-  ∑' n : ℕ, μ.weight n * (μ.location n : ℂ) ^ j
+  tsum (fun n => μ.weight n * (μ.location n : ℂ) ^ j)
 
 def atomicTransform (μ : AtomicData) (z : ℂ) : ℂ :=
-  ∑' n : ℕ, μ.weight n / (1 - z * (μ.location n : ℂ))
+  tsum (fun n => μ.weight n / (1 - z * (μ.location n : ℂ)))
 
-/-- Denominator estimate on a closed subdisk. -/
 def DenominatorBound (r : ℝ) (z : ℂ) (x : ℝ) : Prop :=
   0 ≤ r →
   r < 1 →
@@ -45,7 +45,6 @@ def DenominatorBound (r : ℝ) (z : ℂ) (x : ℝ) : Prop :=
   x ≤ 1 →
   1 - r ≤ ‖(1 : ℂ) - z * (x : ℂ)‖
 
-/-- The uniform term majorant implied by the denominator estimate. -/
 def AtomicTermMajorant (μ : AtomicData) (r : ℝ) (z : ℂ) : Prop :=
   0 ≤ r →
   r < 1 →
@@ -54,7 +53,6 @@ def AtomicTermMajorant (μ : AtomicData) (r : ℝ) (z : ℂ) : Prop :=
     ‖μ.weight n / (1 - z * (μ.location n : ℂ))‖
       ≤ ‖μ.weight n‖ / (1 - r)
 
-/-- The absolute moment series is summable because locations lie in [0,1]. -/
 def MomentSummability (μ : AtomicData) (j : ℕ) : Prop :=
   Summable (fun n =>
     ‖μ.weight n * (μ.location n : ℂ) ^ j‖)
