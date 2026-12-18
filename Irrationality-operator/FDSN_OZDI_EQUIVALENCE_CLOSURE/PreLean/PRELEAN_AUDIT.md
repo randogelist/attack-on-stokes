@@ -10,243 +10,117 @@ Mathlib pin: db584cd6d46c92f209a44c0f1c829460d327499d.
 Default targets unchanged.
 Native request for this exact revision: not submitted.
 
-## 1. Corrected endpoint type
+## 1. FDSP2 capability assessment
 
-The useful equivalence is between rational algebraic independence
-of the selected FDSP2 analytic germs (FDSN_OZDI_GERM) and numerical
-algebraic independence of the OZDI tuple.
+FDSP2 does supply faithful arithmetic-function-to-right-half-plane-
+germ realization. In Realization.lean:
+- series_zero_iff proves injectivity on convergent arithmetic rows;
+- series_aeval proves compatibility with multivariate polynomial
+  evaluation;
+- series_independent transfers arithmetic-row independence to
+  right-half-plane germs.
 
-Do not claim equivalence of numerical OZDI with the full
-FDSN_ARITHMETICS relative-rank theorem over coefficientField without
-an additional base-field equivalence. The coefficientField includes
-the argument germ and is not algebraic over ℚ.
+This is a genuine existing theorem chain.
 
-## 2. What FDSP2 already proves
+FDSP2 does NOT supply faithful specialization of those germs at
+s=0. RightGerm is a germ at Re(s)→+∞, and point evaluation is a
+different map.
 
-Source: FDSP2_HYPERTRANSCENDENCE/Spine/Realization.lean.
+## 2. Correct FDSN germ slice
 
-- series_zero_iff: Dirichlet-series realization is injective on
-  arithmetic functions whose L-series converge on the right-half
-  filter.
-- series_aeval: realization commutes with polynomial evaluation.
-- series_independent: algebraic independence of arithmetic rows
-  transfers to right-half germs.
-- series_with_argument: the argument germ can be adjoined while
-  retaining independence.
+The actual countable slice is
+  (k,m) ↦ Jet(h=2k+3, t=t₀>0, m=m, l=0).
 
-Source: PreLean/FDSP2FaithfulGerm.lean.
+PreLean/FDSNInstance.lean now uses RightGerm explicitly and
+restricts FDSN_ARITHMETICS_GERMS to this slice. It separately
+retains the fraction-field RelativeRank family as a distinct
+endpoint. Do not conflate RightGerm with Ambient.
 
-- series_polynomial_relation_iff: polynomial relations among
-  convergent arithmetic rows are equivalent to polynomial
-  relations among their right-half Dirichlet-series germs.
-- series_injective_on_convergent: explicit injectivity statement.
+The positive-t coefficient is
+  (-log n)^m A(t₀/n²)n^(-(2k+3)).
+It is a deformed zeta row.
 
-This is genuine faithful arithmetic-function-to-germ realization.
+## 3. Exact t=0 boundary improvement
 
-## 3. Actual FDSP2 family slice
+PreLean/FDSP2BoundaryJet.lean introduces BoundaryJet, which allows
+the parameter t=0, outside the existing positive-t Jet structure.
 
-Source: FDSP2_HYPERTRANSCENDENCE/Spine/Labels.lean.
+Fix h=3, logarithmic derivative order m, and inner t-derivative
+order l=k. Then:
+  A^(k)(0)=k! coeff(b,c,k),
+and the boundary coefficient is exactly
+  k! coeff(b,c,k) * (-log n)^m / n^(2k+3).
 
-Jet fields are h : ℂ, t : ℝ with t>0, m : ℕ, l : ℕ.
-The natural OZDI-shaped slice is:
-  h = 2*k+3, m = derivative order, l = 0, t = fixed positive t₀.
+The diagonal scalar is nonzero by positivity of the FDSP2
+coefficients. This is an exact coefficient-level match with the
+ordinary odd-zeta derivative Dirichlet row and removes the
+positive-t A(t/n²) deformation.
 
-PreLean/FDSNInstance.lean constructs this slice, proves its index
-map injective, restricts FDSN_ARITHMETICS_GERMS to it, and
-restricts scalars from ℂ to ℚ.
+The existing positive-t prime-row/germ theorem does not cover
+BoundaryJet. The boundary prime-row/germ independence must be
+proved separately or by the generic FDSN prime criterion plus
+prime-row linear independence.
 
-This is a genuine FDSN germ-level endpoint, not numerical OZDI.
+## 4. The decisive point-specialization obstruction
 
-## 4. Exact deformation obstruction
+The germ-to-point direction (analytic identity on a common
+connected half-plane implies equality at s=0) should follow from
+the existing mixed convergence estimates and the identity theorem.
 
-Source: FDSP2_HYPERTRANSCENDENCE/Spine/Mixed.lean.
+The reverse direction, numerical relation -> germ relation, is
+not supplied by FDSP2.
 
-For l=0, the selected row coefficient is
+More strongly, Condition.lean now proves:
+  germ algebraic independence
+    -> (NoExceptionalSpecialization ↔ numerical OZDI).
 
-  (-log n)^m * A(t₀/n²) * n^(-(2*k+3)),
+Thus, after FDSP2's germ independence is available,
+NoExceptionalSpecialization is logically equivalent to the target
+numerical algebraic independence. It is not a weaker independent
+CX assumption. Do not claim FDSP2 proves it.
 
-where A is the FDSP2 entire weight function.
+## 5. Conditional chain
 
-The ordinary zeta derivative coefficient is
+The honest target remains:
+  CONDITION_NUMERICAL
+    -> (RationalGermEndpoint ↔ PFA ↔ OZDI).
 
-  (-log n)^m * n^(-(2*k+3)).
+The PFA ↔ OZDI receiver is the separately native-work-passed
+structural theorem. The germ-to-point relation reflection is not
+provided by FDSP2; its difficult direction is equivalent to OZDI.
 
-The factor A(t₀/n²) remains for t₀>0. Thus the current FDSP2
-family is a deformed zeta-Dirichlet family, not literally the
-ordinary zeta derivative family.
-
-PreLean/FDSP2Deformation.lean records the exact coefficient
-identity and the coefficient-level t↓0 boundary-limit obligation.
-Pointwise coefficient convergence does not by itself preserve
-algebraic independence.
-
-## 5. Germ at infinity versus point value
-
-FDSP2 RightGerm is based on rightHalf, the filter as Re(s)→+∞.
-The selected odd-zeta values correspond to s=0 after the odd shift.
-
-A germ relation gives an analytic identity on a tail. With
-holomorphic continuation to a common connected half-plane containing
-s=0, the identity theorem should give relation descent to s=0.
-This analytic continuation/descent must be formally supplied.
-
-The converse is not automatic: a polynomial can vanish at s=0
-without being the zero analytic function. The missing property is
-NoExceptionalSpecialization:
-
-  P(values at s=0)=0 -> P(selected germs)=0.
-
-This is injectivity of point evaluation on the rational polynomial
-algebra generated by the selected analytic family. It is the
-substantive faithful-specialization gap.
-
-## 6. Exact condition and conditional equivalence
-
-Condition.lean separates:
-- AnalyticRelationDescent;
-- NoExceptionalSpecialization;
-- PolynomialRelationReflection;
-- NumericalFamilyIdentification.
-
-Under the combined faithful-specialization condition:
-
-  FDSN_OZDI_GERM ↔ numerical OZDI.
-
-ConditionalEquivalence.lean composes this with the separately
-native-work-passed numerical receiver:
-
-  OZDI ↔ FunctionalAnnihilation.
-
-The intended chain is:
-
-  CONDITION -> (FDSN_OZDI_GERM ↔ PFA ↔ OZDI).
-
-The condition is an explicit CX input, not a theorem proved by
-FDSP2 as it currently stands.
-
-## 7. Files
+## 6. Source inventory
 
 - PreLean/Condition.lean
 - PreLean/ConditionalEquivalence.lean
 - PreLean/FDSNInstance.lean
 - PreLean/FDSP2Deformation.lean
+- PreLean/FDSP2BoundaryJet.lean
 - PreLean/FDSP2FaithfulGerm.lean
 - PreLean/main.lean
 - PreLean/AdmissionCheck.lean
-- README.md
 
-Lake registration is opt-in. The default target is unchanged.
+Lake registration is opt-in. Default targets are unchanged.
 
-## 8. Static review and outstanding native risks
+## 7. Native risks
 
-No Lean parser, elaborator, Lake build, kernel check, or axiom
-audit has been run on this strengthened revision.
+No parser, elaborator, Lake build, kernel check, or axiom audit
+has been run on this strengthened revision.
 
 Native diagnostics must check:
-1. countable odd-shift Jet slice injection;
-2. restriction of FDSN_ARITHMETICS_GERMS to the slice;
-3. restrictScalars from ℂ to ℚ for RightGerm;
-4. deformation coefficient identity;
-5. positive-neighborhood coefficient-boundary condition type;
-6. namespace/import resolution for FDSP2FaithfulGerm;
-7. conditional chain and exact axiom reports.
+1. scoped Algebra ℚ RightGerm instance activation;
+2. restriction of FDSN_ARITHMETICS_GERMS to the odd-jet slice;
+3. the boundary coefficient identity and complex-power simplification;
+4. nonzero diagonal scalar;
+5. exact receiver theorem imports;
+6. axiom reports for all new declarations.
 
-## 9. Remaining mathematical obligations
+## 8. Active WX inventory
 
-FS-01: formal analytic relation descent from the right-half germ
-identity to evaluation at s=0, using the common holomorphic domain.
+FS-01: boundary-jet prime-row/germ independence.
+FS-02: formal analytic relation descent on the common holomorphic
+       half-plane.
+FS-03: no-exceptional point specialization. Under germ independence
+       this is equivalent to numerical OZDI itself.
 
-FS-02: no-exceptional-specialization: a rational polynomial relation
-at the numerical point must lift to a germ relation.
-
-FS-03: if using the t↓0 route instead of fixed positive t, establish
-a uniform/analytic boundary transfer strong enough to preserve
-polynomial relation ideals. Pointwise coefficient limits alone
-do not suffice.
-
-FDSP2 already supplies arithmetic-function-to-germ faithfulness
-and germ algebraic independence. It does not discharge FS-02.
-
-
-## FDSP2 faithful germ assessment and strengthened source
-
-Added PreLean/FDSP2FaithfulGerm.lean:
-- series_polynomial_relation_iff
-- series_injective_on_convergent
-
-These package the existing FDSP2 Realization.lean theorems
-series_zero_iff and series_aeval. They establish faithful
-arithmetic-function to right-half-plane-germ realization.
-
-This is NOT faithful finite-point specialization at s=0. The
-rightHalf germ only records eventual equality as Re(s) tends to
-infinity. The numerical no-exceptional-specialization implication
-remains explicit in Condition.lean.
-
-The actual FDSN theorem is relative over coefficientField. It
-implies rational germ independence by AlgebraicIndependent.restrictScalars.
-The converse is not automatic. The natural equivalence is for the
-rational germ shadow. A full relative-endpoint biconditional needs
-the additional RelativeBaseChange CX, bundled as
-FullRelativeEquivalenceCondition.
-
-## Corrected FDSN odd-jet slice
-
-FDSNInstance.lean now uses:
-
-  (k,m) ↦ Jet(h=2k+3, t=t₀>0, m=m, l=0).
-
-This is the countable slice relevant to odd-zeta derivative orders.
-The full Jet type is not misidentified with ℕ×ℕ.
-
-The exact finite-point value theorem
-fdsnOddJet_value_eq_weighted_LSeries records the weighted L-series
-specialization. Its coefficient is
-(-log n)^m A(t₀/n²)/n^(2k+3), not the classical unweighted
-zeta derivative. Since A has constant coefficient 1 and positive
-higher coefficients, the deformation is nontrivial.
-
-AdmissionCheck now checks the faithful germ theorem, exact slice,
-weighted L-series value, rational shadow equivalence, and optional
-full relative equivalence.
-
-The new modules and changes remain PRELEAN_UNCOMPILED. No native
-work pass is claimed for this revision.
-
-
-## 10. Full relative endpoint condition
-
-The current Condition.lean also retains the stronger FDSN relative
-endpoint over coefficientField and the optional RelativeBaseChange
-biconditional between that endpoint and its rational germ shadow.
-
-The aggregate condition FullFDSN_OZDI_EQUIVALENCE_CONDITION is:
-
-  RelativeBaseChange ∧ FDSN_OZDI_FAITHFUL_SPECIALIZATION.
-
-Under it, ConditionalEquivalence.lean exports
-fullRelativeFDSN_iff_PFA_OZDI_under_condition, whose conclusion is
-
-  (FDSNEndpoint ↔ FunctionalAnnihilation)
-    ∧ (FunctionalAnnihilation ↔ OZDI.Statement).
-
-This is the exact full conditional biconditional. Neither component
-of the aggregate condition is claimed to follow automatically from
-FDSP2. The first is relative-base-change; the second includes
-no-exceptional-point-specialization.
-
-## 11. Exact finite-point deformation
-
-FDSNInstance.lean now exposes
-fdsnOddJet_value_eq_weighted_LSeries. For the corrected slice
-h=2k+3, m=m, l=0, the finite-point value is the L-series with
-coefficient
-
-  (-log n)^m A(t₀/n²)n^(-(2k+3)).
-
-This makes the deformation explicit at s=0, not just at the
-right-half germ level. The ordinary zeta coefficient is recovered
-only after a separate t↓0 boundary argument. That limit alone does
-not prove relation-ideal faithfulness.
-
-The new theorem and all new modules remain uncompiled.
+Remaining WX endpoints: 3
