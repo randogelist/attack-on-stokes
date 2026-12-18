@@ -3144,3 +3144,34 @@ State:
 No status was polled. No native build or kernel verification is claimed.
 
 Remaining WX endpoints: 6
+
+
+WORKER-02 ISOLATED PRELEAN CHECKS — SUBMITTED
+--------------------------------------------
+
+In addition to the package-level request
+  secondgen-prelean-c0-foundation-e02-r1
+three isolated module checks were admitted to worker leaner-e-02, all against
+the same immutable source commit 58998e661bf08b49bf4710dc591ccfce4d6f273b:
+
+  C1 secondgen-prelean-c1-gpgram-e02-r1
+     +PreLean.Spine.Arithmetic.GPFiniteGram:leanArts
+
+  C2 secondgen-prelean-c2-apery-e02-r1
+     +PreLean.Spine.Arithmetic.AperyAnchor:leanArts
+
+  C3 secondgen-prelean-c3-pfunctional-e02-r1
+     +PreLean.Spine.Admission.PFunctional:leanArts
+
+All three request files were read back. Their repository, commit, package,
+target and worker fields match the intended bindings.
+
+These are isolated diagnostic builds, not retries based on a failure
+observation. They supplement the package-level C0 request and allow module
+failures to be localized.
+
+SUBMITTED is confirmed by publication/readback. QUEUED, RUNNING and FINISHED
+remain UNKNOWN. No polling, native execution, or proof verification is
+claimed.
+
+Remaining WX endpoints: 6
