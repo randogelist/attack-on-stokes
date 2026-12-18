@@ -980,3 +980,34 @@ No fake request-file submission or GitHub-hosted Lean fallback was used.
 No proof evidence is promoted.
 
 Remaining WX endpoints: 1
+
+
+## 32. Native PreLean admission — conditional P-admission audit
+
+Immutable scheduler request published to the private Test main branch:
+  request_id = p-admission-conditional-e01-r2
+  repository = randogelist/attack-on-stokes
+  source_commit = 29f93f6604d85e442d15a725c9b0803ff5dc652a
+  package = BKQRH_OZI
+  target = +FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalAdmissionCheck:leanArts
+  worker = leaner-e-01
+
+The request was read back from Test main; all five fields match the
+intended source/package/target/worker binding.
+
+An initial request creation attempt conflicted with a concurrent Test main
+advance. Its request file was checked and found absent. A fresh request ID
+(r2) was then published against the refreshed source main commit. The
+failed r1 attempt is not treated as a submission.
+
+State:
+  SUBMITTED = confirmed (immutable request publication acknowledgement)
+  QUEUED = UNKNOWN
+  RUNNING = UNKNOWN
+  FINISHED = UNKNOWN
+
+No GitHub/CI status polling was performed. No native compiler result or
+kernel verification is claimed. The exact conditional theorem remains
+conditional on classical RH and the two explicit CX remainders.
+
+Remaining WX endpoints: 1
