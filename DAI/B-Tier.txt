@@ -9062,3 +9062,52 @@ Additional interface firewall:
   corresponding uniform hypotheses; this is not currently present.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+79. CROSS-BRANCH REFINEMENT — EXACT AHVR SHIFTED CHANNELS AND MONTGOMERY SCOPE
+================================================================================
+
+The pinned AHVRPNT source gives an exact arithmetic adapter for the
+PNT-DAI transform. In AHVRPrimeMoments.lean:
+  primePowerMoment_summable_norm
+  hasSum_primePowerMoment
+  eulerGerm_iteratedDeriv_eq_primePowerMoment
+are valid for every complex s with Re(s)>1. In particular, the iterated
+derivative identity is not restricted to the Taylor center 2+it.
+
+For finite OZDI gradient support and Re(s)>1, the P-gradient transform
+  M_P(s)=sum_(k,m) a_(k,m)(-1)^m M_m(s+2k+3)
+is therefore exactly the finite combination of principal AHVR
+primePowerMoment channels at shifts s+2k+3. Expanding the absolutely
+convergent sums gives
+  M_P(s)=sum_(n>=2)Lambda(n)b_P(n-1)n^(-s).
+
+This closes the arithmetic coefficient realization. It does not close
+the spectral transfer: the existing principal zeroCountingMeasure theorem
+is only weak convergence against each fixed compactly supported continuous
+real test on the 2+it response line. It does not automatically identify the
+shifted P-dependent channel combination with one admissible zero-side test,
+a noncompact Fourier kernel, or the PFA square-pole boundary functional.
+
+The actual remaining bridge is:
+  SHIFTED_P_GRADIENT_AHVR_INTERTWINER
+    -> exact P-dependent shifted test / zero-side transform
+    -> local boundedness of H_P at every positive square.
+
+Montgomery ordinary closure gives a sharper prime-error envelope, but for
+fixed finite P in Re(s)>1, absolute convergence and elementary
+psi(x)=O(x log x) already suffice for tail convergence and fixed-P limit
+interchange. The ordinary Montgomery attachment is therefore optional
+quantitative refinement, not the missing relation-sensitive admission.
+
+AM128 graded closure could help with uniformity across P-dependent tests,
+but only after a new grade/shift/test identification. Its three roots
+AM128-G/U/R remain open. The homogenized relation-gradient zero pairing
+is an algebraic identity, not yet an identification with the actual
+AM128 multiplier M0(c).
+
+No PFA/OZDI theorem is derived here. No endpoint is closed and no evidence
+is promoted.
+
+Remaining WX endpoints: 8
