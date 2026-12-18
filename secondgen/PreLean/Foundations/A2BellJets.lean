@@ -5,6 +5,9 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+import Mathlib.Algebra.MvPolynomial.Eval
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
 /-!
 # A2 — Complete exponential Bell polynomial recurrence
@@ -118,5 +121,53 @@ theorem normalized_constant (B : BellSequence) {u : ℕ → ℂ}
     (J : JetEvaluation u) (w : ℂ) :
     w * J.evaluate (B.value 0) = w := by
   rw [B.recurrence.1, map_one, mul_one]
+
+/-- The variable X (j + 1) records the (j + 1)-st derivative of g. -/
+def canonicalEvaluation (u : ℕ → ℂ) : JetEvaluation u where
+  evaluate := MvPolynomial.eval₂Hom (algebraMap ℚ ℂ)
+    (fun i : ℕ => if i = 0 then 0 else u (i - 1))
+  evaluate_X i := MvPolynomial.eval₂Hom_X' (algebraMap ℚ ℂ)
+    (fun k : ℕ => if k = 0 then 0 else u (k - 1)) i
+
+open Filter Topology in
+/-- Write the derivative as g' * f so that the Leibniz sum is indexed
+in the same order as the Bell recurrence. -/
+theorem smoothBellJet (f g : ℂ → ℂ) (u : ℕ → ℂ) (B : BellSequence) :
+    SmoothBellJetTarget f g u B := by
+  intro J z hchart hg hu m
+  obtain ⟨U, hU, hz, he⟩ := hchart
+  have heq : f =ᶠ[𝓝 z] (fun w => Complex.exp (g w)) := by
+    filter_upwards [hU.mem_nhds hz] with w hw
+    exact he w hw
+  have h1 : ContDiffAt ℂ 1 g z := by simpa using hg 1
+  have hdf : deriv f =ᶠ[𝓝 z] (deriv g * f) := by
+    filter_upwards [heq.deriv, heq, h1.eventually (by simp)] with w hd hw hc
+    rw [hd, deriv_cexp hc.differentiableAt_one, Pi.mul_apply, hw, mul_comm]
+  induction m using Nat.strong_induction_on with
+  | h m ih =>
+    cases m with
+    | zero => rw [iteratedDeriv_zero, normalized_constant]
+    | succ n =>
+      have hdg : ContDiffAt ℂ n (deriv g) z :=
+        (hg (n + 1)).derivWithin (by simp)
+      have hf : ContDiffAt ℂ n f z := (hg n).cexp.congr_of_eventuallyEq heq
+      rw [iteratedDeriv_succ', hdf.iteratedDeriv_eq n, iteratedDeriv_mul hdg hf,
+        B.recurrence.2 n, bellStep, map_sum, Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro j _
+      have hx : J.evaluate (MvPolynomial.X (j + 1)) = u j := by
+        simp [J.evaluate_X]
+      rw [← iteratedDeriv_succ' (n := j), hu j,
+        ih (n - j) (Nat.lt_succ_of_le (Nat.sub_le n j))]
+      simp only [map_mul, map_natCast, hx]
+      ac_rfl
+
+/-- No external Bell sequence or jet evaluation is needed. -/
+theorem canonical_bell_jet {f g : ℂ → ℂ} {z : ℂ} (hchart : LocalLogChart f g z)
+    (hg : ∀ n : ℕ, ContDiffAt ℂ n g z) (m : ℕ) :
+    iteratedDeriv m f z = f z *
+      (canonicalEvaluation (fun j => iteratedDeriv (j + 1) g z)).evaluate (canonicalBell m) :=
+  smoothBellJet f g (fun j => iteratedDeriv (j + 1) g z) canonicalSequence
+    (canonicalEvaluation _) z hchart hg (fun _ => rfl) m
 
 end Secondgen.Foundations.A2
