@@ -17654,3 +17654,232 @@ promotion is claimed.
 No unconditional OZDI conclusion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+138. AHVR INTERFACE CORRECTION — EXPLICIT-FORMULA CROSS-RESOLVENT, NOT GP/AHVR OPERATOR SIMILARITY
+================================================================================
+
+This section source-audits the proposed common GP/AHVR readout.
+The actual AHVRPNT sources do not support a unitary conjugacy
+between the GP multiplication operator and the zero-ordinate
+operator. The correct bridge is a P-dependent explicit-formula
+cross-resolvent or test-function transform.
+
+138.1 TWO DIFFERENT SPECTRAL CARRIERS
+
+The GP PFA carrier is:
+  H_GP=L²(μ_GP),
+  μ_GP=sum_(n>=1)n^(-3)δ_(n^(-2),log n),
+  X=M_(n^(-2)).
+
+Its multiplication spectrum is:
+  spec(X)={1/n²:n>=1} with the GP atomic weights.
+
+The AHVR principal CharacterWitness carrier is an occurrence-indexed
+ell² space over the xi zero ordinates:
+  H_AHVR=ell²(ι),
+  Γ=M_γ,
+with the source-defined maximal self-adjoint multiplication domain.
+Its diagonal resolvent and positive Poisson Gram have eigenvalues:
+  1/((γ_i-τ)²+a²).
+
+These spectra and carriers are different. No source establishes
+a unitary U with:
+  U X U^(-1)=Γ
+or a similarity between the GP multiplication operator and the
+AHVR zero-ordinate operator.
+
+Therefore the phrase "AHVR intertwines X" must not mean literal
+operator conjugacy. Such a claim is withdrawn.
+
+138.2 ACTUAL AHVR SOURCE CAPABILITIES
+
+Pinned source:
+  LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/
+  project/src/AHVRPrimeMoments.lean
+  blob: 90e1127b468318fc4cc0460917ec68b356e1747e.
+
+The source defines:
+  eulerCorrection(χ,s)
+    =completionCorrection(χ,s)
+       + (if q=1 then 1/(s-1) else 0);
+
+  primePowerMoment(χ,k,s)
+    =sum_n LSeries.term
+       (logWeightedCoeff(χ,k)) s n,
+
+with:
+  logWeightedCoeff(χ,k,n)
+    =Complex.log(n)^k * twistCoeff(χ,n).
+
+It proves:
+  primePowerMoment_summable_norm
+  hasSum_primePowerMoment
+  eulerGerm_iteratedDeriv_eq_primePowerMoment
+  primeMomentResponse_eq_taylorResponse
+  principal_zeroCountingMeasure_from_primePowerMoments.
+
+The last theorem concludes weak convergence against each fixed
+f in C_c(R,R). It does not expose a P-dependent moving-test
+estimate or an identity with the GP all-natural measure.
+
+The CharacterWitness source additionally supplies:
+  - occurrence-indexed zero ordinates;
+  - maximal self-adjoint multiplication by those ordinates;
+  - a diagonal resolvent;
+  - the Poisson identity and multiplicity recovery;
+  - reference summability and the zero-ordinate derivative ODE.
+
+These are genuine AHVR capabilities, but they are not a GP
+operator-similarity theorem.
+
+138.3 EXACT GP PFA SIDE
+
+From Section 136:
+  H_P(z)
+    =<f_P,(I-zX)^(-1)1>_(L²(μ_GP)),
+where:
+  f_P(n)=sum_(k,m in I)a_(k,m)(P)
+                    (-log n)^m/n^(2k),
+  X(n)=n^(-2).
+
+For |z|<1:
+  H_P(z)=sum_(j>=0) z^j F_P(2j),
+where:
+  F_P(2j)=sum_(k,m in I)a_(k,m)(P)
+                       ζ^(m)(2j+2k+3).
+
+This follows by:
+  1/(1-z/n²)=sum_(j>=0)z^j n^(-2j),
+and absolute/local uniform convergence for |z|<1.
+
+Thus the GP resolvent is equivalently the generating function of
+the all-natural shifted zeta-derivative moments.
+
+138.4 EXISTING AHVR ZERO-ORDINATE JET REPRESENTATION
+
+The source-audited derivation in:
+  DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt, Section 43,
+expresses every zeta derivative at s>1 in terms of:
+  - Xi(s);
+  - explicit Gamma and elementary completion factors;
+  - finite Bell polynomials in the zero-ordinate resolvent jets
+      q_r(a)=d^(r-1)/da^(r-1)
+             [a sum_i 1/(a²+γ_i²)],
+    with a=s-1/2.
+
+Therefore each fixed shifted moment:
+  F_P(2j)=sum_(k,m)a_(k,m)(P)ζ^(m)(2j+2k+3)
+has an exact finite nonlinear AHVR zero-ordinate-jet expression.
+
+Consequently, on |z|<1:
+  H_P(z)=sum_(j>=0) z^j
+       [AHVR-zero-ordinate expression for F_P(2j)].
+
+This is an explicit-formula / zero-ordinate representation of the
+GP PFA resolvent as a convergent generating series of AHVR jet
+expressions. It is not a unitary equivalence of the two carriers.
+
+The convergence is inherited from the original GP series; when
+rearranging the AHVR expressions, retain the exact finite support
+in (k,m), the j-series convergence, and the source's reference
+summability for each zero-ordinate jet.
+
+138.5 PNT-DAI SIDE AND AHVR PRIME-POWER MOMENTS
+
+The common GP Mangoldt readout is:
+  M_P(s)=<f_P,q_s>_(L²(μ_GP)),
+  q_s(n)=Lambda(n)n^(-s).
+
+Equivalently:
+  M_P(s)=sum_(k,m)a_(k,m)(P)
+       sum_(n>=2)Lambda(n)(-log n)^m
+             n^(-(s+2k+3)).
+
+The AHVRPrimeMoments source provides the corresponding
+logarithmically weighted prime-power moments for Dirichlet
+characters, together with the explicit completion/pole correction.
+
+For the principal character, the source's eulerGerm derivative
+identity expresses the prime-power moments as derivatives of the
+completed Euler response minus the explicit correction derivatives.
+
+This gives a source-backed spectral representation of the
+Mangoldt readout after the exact finite shifts and sign conventions
+are matched.
+
+It does not prove:
+  Relation(P)->M_P(s)=0.
+
+Nor does fixed-test weak convergence of the AHVR zero-counting
+measure imply this P-dependent identity.
+
+138.6 CORRECT COMMON-CARRIER TARGET
+
+The correct target is not:
+  U X U^(-1)=Γ.
+
+It is a two-channel explicit-formula compatibility diagram:
+
+  GP all-natural PFA:
+    H_P(z)=<f_P,(I-zX)^(-1)1>
+          =sum_j z^j F_P(2j)
+          =sum_j z^j [AHVR zero-ordinate jet expression];
+
+  GP Mangoldt PNT-DAI:
+    M_P(s)=<f_P,q_s>
+          =finite shifted combination of primePowerMoment terms
+             plus the exact AHVR completion/pole corrections.
+
+The common object is the P-dependent arithmetic coefficient
+functional / gradient state, not a common spectral operator.
+
+A valid AHVR adapter must preserve:
+  - all-natural shifted zeta moments on the PFA side;
+  - prime-power Mangoldt moments on the PNT side;
+  - the finite P-gradient coefficients;
+  - Gamma/conductor/trivial-zero/principal-pole corrections;
+  - the exact domain and convergence hypotheses.
+
+138.7 WHAT THIS ACHIEVES AND WHAT REMAINS
+
+Achieved on paper / source-audited:
+  - exact GP two-vector resolvent for PFA;
+  - exact generating series of all-natural shifted zeta moments;
+  - source-backed AHVR zero-ordinate jet expression for every fixed
+    shifted zeta derivative;
+  - source-backed AHVR prime-power moment expansion with corrections;
+  - precise rejection of literal GP/AHVR operator similarity.
+
+Still open:
+  - package the zero-ordinate jet generating series as a single
+    P-dependent AHVR cross-resolvent with explicit convergence bounds;
+  - match the PNT-DAI shifted Mangoldt combination to the exact
+    AHVR principal eulerGerm correction convention;
+  - derive the relation-sensitive PFA square-boundary admission
+    or PNT moment admission from an independent CX/provider;
+  - do not infer moving-test estimates from fixed-test weak convergence.
+
+138.8 TEN-OBLIGATION SUBSPINE — AHVR EXPLICIT-FORMULA ADAPTER
+
+138.8.01 Fix the GP PFA multiplication carrier and its two-vector readout.
+138.8.02 Expand H_P(z) into the all-natural shifted moment series.
+138.8.03 Insert the source-derived AHVR zero-ordinate jet formula
+         for each zeta derivative.
+138.8.04 Prove convergence of the resulting generating series on |z|<1.
+138.8.05 Preserve the exact finite P-gradient coefficients.
+138.8.06 Express the Mangoldt vector readout through shifted
+         primePowerMoment terms.
+138.8.07 Match the principal eulerCorrection and pole compensator.
+138.8.08 Separate all-natural PFA support from prime-power Mangoldt support.
+138.8.09 State a common explicit-formula cross-resolvent, not an
+         operator conjugacy.
+138.8.10 Keep relation-sensitive P-admission as the independent open input.
+
+No literal GP/AHVR operator similarity is claimed.
+No relation-sensitive admission or OZDI conclusion is claimed.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
