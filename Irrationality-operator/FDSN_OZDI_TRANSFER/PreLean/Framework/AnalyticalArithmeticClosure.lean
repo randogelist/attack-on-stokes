@@ -102,7 +102,9 @@ theorem ozdi_of_moment_admission
     (hAdmission : MomentAdmissionFromFrameworkInputs I) :
     _root_.OZDI.Statement :=
   ozdi_of_relation_moment_admission
-    (selected_prime_rows I)
+    (ozdi_prime_rows_independent_of_fdsp2_slice
+      I.base I.parameter I.code I.base_ge_two I.code_admissible
+      I.dilation I.dilation_pos I.selectedSliceIdentity)
     canonicalPrincipalMomentData
     (moment_reconstruction I)
     (fun P hP s hs => hAdmission P hP s hs)
