@@ -48,7 +48,7 @@ Therefore:
     iff for every numerical relation P(Z)=0,
        𝔓_P(h_s^D)=0 for every Re(s)>1.
 
-This is the exact attachment of PNT-DAI to the frozen P_ADMISSION identity. It uses the same evaluated gradient; no new gradient definition or coordinate renaming is needed.
+This is the exact attachment of PNT-DAI to the frozen P_ADMISSION identity. It uses the same evaluated gradient; no new gradient definition or coordinate renaming is needed. Geometrically, CX_PNT_DAI says that the P-functional annihilates the entire Mangoldt moment-tangent curve s↦h_s^D. The receiver proves that this curve is separating on every finite coordinate support: a nonzero gradient would produce a nonzero prime predecessor coefficient after Dirichlet uniqueness. Thus the only covector annihilating the full curve is zero. This is a finite-dimensional totality/separation statement, not an assertion that the curve is dense in an infinite-dimensional Hilbert completion.
 
 ## 3. The Mangoldt-weighted GP measure
 
