@@ -1,49 +1,77 @@
-TARGET: SCHANUEL
+TARGET: CLASSICAL_SCHANUEL
 BRANCH: main
 MODE: B_TIER
 CLASSIFICATION: CX (universal conjecture)
-ACCEPTANCE: classical Schanuel only; lower bound n
+ACCEPTANCE: universal classical Schanuel only; lower bound n
 
-FROZEN ENDPOINT
+FROZEN ROOT ENDPOINT
 For every n >= 1 and every z_1,...,z_n in C linearly independent over Q:
   trdeg_Q Q(z_1,...,z_n, exp(z_1),...,exp(z_n)) >= n.
 
-EQUIVALENT FINITE ENDPOINT
-There exists J subset {1,...,n} x {value, exponential}, |J|=n,
-such that the selected n observations are algebraically independent over Q.
+LEAN ROOT INTERFACE
+SCHANUEL/Statement.lean defines:
+- CLASSICAL_SCHANUEL: the universal transcendence-degree statement.
+- CLASSICAL_SCHANUEL_FINITE_SELECTION: select n algebraically independent
+  observations from the 2n values/exponentials.
+These are definitions/propositions only. No axiom or proof is introduced.
 
-DEFINITIONS
-- value observation: z_i.
-- exponential observation: exp(z_i).
-- generated field: Q(z_i, exp(z_i) : 1 <= i <= n).
-- SCH-00: universal conjectural endpoint.
-- SCH-01: finite-selection formulation equivalent to SCH-00.
-- SUP-01..SUP-05: existing FDSP2 / partial Schanuel supporting endpoints.
+ENDPOINT REGISTER
+- SCH-00: universal classical Schanuel conjecture; CX.
+- SCH-B0: finite-generation / finite-selection equivalence; BX.
+- SCH-01: universal finite-selection theorem for arbitrary Q-linearly
+  independent input tuples; WX.
+- SUP-01..SUP-06: FDSP2 and partial-Schanuel supporting endpoints only.
+
+BX BRIDGE — SCH-B0
+For a finite observation family X : I -> C, let S = range X and
+K = Q(S). Choose a maximal algebraically independent subset T of S.
+Every element of S outside T is algebraic over Q(T), by maximality.
+Therefore K is algebraic over Q(T), so |T| = trdeg_Q K.
+Hence trdeg_Q K >= n iff S contains an algebraically independent
+n-element subfamily. Choosing one index for each selected observation gives
+the equivalent indexed finite-selection statement.
+Full on-paper derivation: SCHANUEL/FINITE_SELECTION_BRIDGE.md.
+Status: BX; Lean verification pending.
+
+OPEN WX ENDPOINT
+SCH-01: for every n >= 1 and every arbitrary tuple z : Fin n -> C with
+LinearIndependent Q z, prove that among
+  z_i, exp(z_i) (i : Fin n)
+there are n algebraically independent observations over Q.
+This is exactly classical Schanuel by SCH-B0.
 
 DEPENDENCIES
-SCH-00 <-> SCH-01 by finite generation and the definition of transcendence degree.
-No SUP endpoint is a dependency of SCH-01 until a universal adapter is proved.
-FDSP2 germ independence, continuum dilations, generic specialization, pairwise
-independence, and restricted Ax rank remain family-specific.
+SCH-00 <-> SCH-01 by SCH-B0.
+No SUP endpoint is a dependency unless a universal adapter with matching
+hypotheses is actually proved.
+FDSP2 germ independence, continuum dilations, generic specialization,
+pairwise independence, and restricted Ax rank remain family-specific.
 
-DERIVATION
-For a finite generating family S of size 2n, trdeg_Q Q(S) >= n iff S
-contains an algebraically independent subset of cardinality n. This gives
-the Lean-facing finite-selection formulation without strengthening the goal.
+SUPPORTING ENDPOINTS
+- SUP-01 FDSP2_HYPERTRANSCENDENCE_GERMS: structured functional independence.
+- SUP-02 FDSP2_CONTINUUM_DILATIONS: continuum-indexed independence over the
+  coefficient field; no surjectivity conclusion.
+- SUP-03 PARTIAL_SCHANUEL: restricted FDSP2 finite +1 route; explicit Ax and
+  specialization obligations remain.
+- SUP-04 PAIRWISE_PARTIAL_SCHANUEL: restricted pairwise route; no joint
+  arbitrary-tuple result.
+- SUP-05 PARTIAL_PARTIAL_SCHANUEL: restricted paired route; PP-B1b remains.
+- SUP-06 FDSP2_CLASSICAL_SCHANUEL_MATCH: exact lower bound n for finite
+  tuples selected from one FDSP2 family; does not cover arbitrary inputs.
 
-OPEN GAP
-WX-01: Prove SCH-01 for every Q-linearly independent finite tuple in C.
-Do not infer realization/surjectivity from continuum cardinality.
-Do not infer arbitrary-point coverage from a generic exceptional-set theorem.
-
-OPTIONAL STRATEGY
-Audit whether an existing endpoint admits a genuine universal adapter.
-This is not a separate acceptance endpoint; if no adapter is established,
-work directly on WX-01.
+EXPLICIT NON-IMPLICATIONS
+- Structured analytic-family independence does not imply the universal
+  arbitrary-tuple statement.
+- A generic specialization theorem does not cover every prescribed point.
+- Continuum cardinality does not prove evaluation-map surjectivity.
+- Pairwise independence does not imply joint finite-family independence.
+- Restricted n+1 results do not remove the universal input quantifier.
 
 STATUS
-SCH-00 remains CX. SCH-01 remains WX. Existing supporting endpoints retain
-their separate evidence status. No Lean compilation, worker submission,
-bridge closure, or final certification is claimed.
+SCH-00 remains CX.
+SCH-B0 is BX (on-paper derivation complete; Lean verification pending).
+SCH-01 remains the sole active WX.
+No Lean compilation, worker submission, bridge closure, or final
+certification is claimed by this B-Tier update.
 
 Remaining WX endpoints: 1
