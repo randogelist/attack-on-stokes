@@ -11970,3 +11970,229 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+108. DEDEKIND-RH ATTACHMENT — PRIME-IDEAL ENERGY LIFT AND ITS LIMIT
+================================================================================
+
+This section answers whether the positive prime energy of Section 107
+attaches to Dedekind RH. There are two distinct levels:
+  (A) the original rational-prime detector, for which K=Q and
+      Dedekind RH specializes to classical RH;
+  (B) a genuine prime-ideal detector for a number field K, which
+      is a new arithmetic family and requires its own relation target.
+
+108.1 DIRECT K=Q ATTACHMENT
+
+For K=Q:
+  zeta_K(s)=zeta(s),
+  prime ideals are rational primes,
+  N(p)=p,
+  Lambda_K=Lambda.
+
+Thus Section 107 is exactly the K=Q instance of a Dedekind-style
+prime-ideal energy construction.
+
+Universal Dedekind RH includes K=Q, so:
+  Dedekind RH -> classical RH
+and any classical-RH consequence for the ordinary zeta prime
+response is available under the universal Dedekind-RH assumption.
+
+However, the energy limit in Section 107 is derived from the
+leading prime-row asymptotic and fixed-modulus PNT-AP. It does not
+use RH. Dedekind RH does not force the energy to vanish and does
+not supply the missing relation-sensitive annihilation.
+
+108.2 NUMBER-FIELD GENERATORS
+
+Fix a number field K of degree d_K and let:
+  zeta_K(s)=sum_(n>=1) A_K(n)n^(-s),
+where A_K(n) is the number of integral ideals of norm n.
+
+For finite I subset N x N define:
+  Z_(K,k,m)=zeta_K^(m)(2k+3).
+
+The coefficient generator is:
+  alpha_(K,k,m)(n)
+    =A_K(n)(-log n)^m/n^(2k+3).
+
+For a finite rational polynomial P_K in these coordinates, define
+its Dirichlet-convolution image:
+  B_(P,K)=Phi_(K,I)(P_K).
+
+The coefficient at a rational prime p is:
+  B_(P,K)(p)
+    =A_K(p) *
+       sum_(k,m in I) a_(K,k,m)(P)
+          (-log p)^m/p^(2k+3),
+where:
+  a_(K,k,m)(P)=partial_(k,m)P_K(Z_K).
+
+This follows because the coefficient at p of a finite Dirichlet
+convolution is the sum over the factor in which p occurs, while
+all other factors contribute their value at 1; A_K(1)=1.
+
+108.3 DEGREE-ONE PRIME-IDEAL SUBFAMILY
+
+Let L be the normal closure of K. For every rational prime p
+splitting completely in L and unramified in K:
+  p O_K=product_(j=1)^(d_K) p_j,
+  N(p_j)=p,
+and:
+  A_K(p)=d_K.
+
+Define the normalized prime response:
+  G_(P,K)(p)
+    =p^(2k0+3)B_(P,K)(p)/
+       (d_K(-log p)^M0),
+
+where k0 is the least active k-block of the evaluated gradient
+and M0 is the greatest active derivative order in that block.
+
+Then:
+  G_(P,K)(p)
+    =sum_(k,m) a_(K,k,m)(P)
+       p^(2k0+3-(2k+3))
+       (-log p)^m/(-log p)^M0.
+
+Under a hypothetical nonzero minimal relation, the leading-row
+asymptotic gives:
+  G_(P,K)(p)->a_(K,k0,M0)(P)!=0
+along rational primes splitting completely in L.
+
+The Chebotarev theorem gives infinitely many such primes, with
+positive density 1/[L:Q]. Hence this is an unbounded prime family.
+
+108.4 PRIME-IDEAL POSITIVE ENERGY
+
+Equivalently sum over all degree-one prime ideals of K lying over
+rational primes splitting completely in L. Each such p contributes
+d_K prime ideals of norm p and the same normalized response.
+
+Define:
+  E_(P,K)(X)
+    = [sum_(p<=X, p splits completely in L)
+          d_K log(p)|G_(P,K)(p)|^2]
+      /[sum_(p<=X, p splits completely in L)d_K log(p)].
+
+By Chebotarev and partial summation, the denominator is asymptotic
+to a positive constant times X. Since G_(P,K)(p) tends to the
+nonzero leading gradient coefficient:
+  E_(P,K)(X)->|a_(K,k0,M0)(P)|^2>0.
+
+This is the number-field prime-ideal analogue of Section 107.
+The derivation uses Chebotarev/PNT for the fixed splitting class,
+not Dedekind RH.
+
+108.5 DEDekind LOGARITHMIC DERIVATIVE
+
+The field logarithmic derivative is:
+  -zeta_K'(s)/zeta_K(s)
+    =sum_(n>=2) Lambda_K(n)n^(-s),
+
+where:
+  Lambda_K(n)=sum_(p ideal, r>=1, (N p)^r=n} log N p.
+
+The coefficients are nonnegative and supported on prime-power
+ideal norms. Dedekind RH supplies zero-location information for
+zeta_K and hence the corresponding explicit-formula error
+estimates for ideal-counting / Lambda_K sums, with the usual
+conductor/discriminant dependence.
+
+This is the correct spectral provider for the prime-ideal energy
+family. But the P_K coefficient sequence B_(P,K) is a signed
+finite Dirichlet-convolution combination of zeta_K derivative
+coefficients; it is generally not multiplicative and is not
+itself Lambda_K.
+
+A field-specific PNT-DAI transform must therefore be constructed:
+  M_(P,K)(s)=sum_(n>=2)Lambda_K(n)b_(P,K)(n)n^(-s),
+with an exact coefficient interpretation and a relation-sensitive
+admission. Dedekind RH alone supplies neither the admission nor
+the vanishing of this transform.
+
+108.6 TRANSFER BACK TO THE ORIGINAL RIEMANN-ZETA OZDI
+
+The number-field construction proves a different target:
+  algebraic independence of finite families
+  {zeta_K^(m)(2k+3)} over Q.
+
+It does not automatically prove independence of:
+  {zeta^(m)(2k+3)}.
+
+To transfer back, one needs an explicit identity relating the
+original zeta-jet polynomial to the selected number-field family.
+For an abelian extension, the factorization:
+  zeta_K(s)=product_(chi in Gal(K/Q)^hat) L(s,chi)
+is available, but its logarithmic derivatives give sums over
+characters; recovering the trivial-character zeta contribution
+requires an exact character-orthogonality / twisting construction.
+No such adapter for the present finite derivative-polynomial
+observable is asserted here.
+
+The K=Q specialization remains the only immediate attachment to
+the original P-functional.
+
+108.7 WHAT DEDekind RH CAN AND CANNOT DO HERE
+
+Can do:
+  - supply classical RH at K=Q;
+  - supply zero-location input for a genuine Dedekind zeta_K
+    prime-ideal explicit formula;
+  - support effective prime-ideal / Chebotarev error estimates
+    when the required field and uniformity hypotheses are specified;
+  - provide a family of number-field spectral resolvents for
+    field-specific P_K observables.
+
+Cannot do by itself:
+  - force E_(P,K)(X) to vanish;
+  - make a numerical relation P_K(Z_K)=0 persist under shifts;
+  - convert a signed convolution coefficient into a nonnegative
+    ideal-counting coefficient;
+  - transfer field-specific zeta_K derivative independence to
+    ordinary zeta derivative independence;
+  - supply the relation-sensitive PNT-DAI admission.
+
+108.8 TEN-OBLIGATION SUBSPINE — DEDEKIND PRIME-IDEAL ATTACHMENT
+
+108.8.01 Specialize the construction to K=Q and recover Section 107.
+108.8.02 Define A_K(n) and the finite derivative generator coefficients.
+108.8.03 Prove the prime coefficient formula B_(P,K)(p)=A_K(p) times the gradient row.
+108.8.04 Restrict to primes splitting completely in the normal closure L.
+108.8.05 Use Chebotarev to obtain positive-density degree-one prime ideals.
+108.8.06 Prove the normalized leading prime-ideal response limit.
+108.8.07 Define and evaluate the positive prime-ideal energy.
+108.8.08 Derive the exact Lambda_K logarithmic-derivative representation.
+108.8.09 Formulate the field-specific relation-sensitive PNT-DAI admission.
+108.8.10 Prove an explicit transfer from the field-specific family back to the original zeta family, if desired.
+
+108.9 STATUS
+
+Derived on paper:
+  - exact K=Q identification;
+  - field-specific coefficient and prime-ideal row formulas;
+  - positive-density split-prime family via Chebotarev;
+  - positive prime-ideal energy limit under a hypothetical minimal
+    relation;
+  - exact distinction between Lambda_K and the signed polynomial
+    convolution coefficients;
+  - explicit requirements for transfer back to ordinary zeta.
+
+Open:
+  - field-specific relation-sensitive PNT-DAI admission;
+  - any Dedekind-RH-derived vanishing of the positive prime-ideal energy;
+  - transfer from zeta_K derivative relations to ordinary zeta
+    derivative relations;
+  - uniformity in K if a family of fields is used.
+
+Conclusion:
+  The energy detector has a genuine Dedekind prime-ideal extension,
+  but Dedekind RH is currently a spectral/quantitative provider,
+  not a closure theorem. The extra number-field scope does not
+  automatically strengthen the original Q-case OZDI receiver.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
