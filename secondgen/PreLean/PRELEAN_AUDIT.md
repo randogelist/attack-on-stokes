@@ -230,8 +230,8 @@ hypertranscendence theorem to (t=0): the `Jet` structure in
 numerical boundary-value independence remains an unresolved specialization
 transfer problem.
 
-Accordingly, WX-01 is now interpreted as the **boundary numerical
-specialization/independence transfer**, not the coefficient evaluation
+Accordingly, WX-01 is now interpreted as the **boundary coefficient-to-zeta-derivative
+identification and numerical specialization/independence transfer**, not the coefficient evaluation
 identity. No evidence promotion is made.
 
 
