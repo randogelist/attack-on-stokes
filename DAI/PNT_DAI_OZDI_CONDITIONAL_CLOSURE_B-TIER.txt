@@ -4120,4 +4120,51 @@ The selected shift set depends on I. The determinant existence is unconditional 
 This is the preferred finite interface for:
   PNT_DAI_AHVR_DISCRETE_SHIFT_TRANSFER.
 
+================================================================================
+## 55. CORRECTION — ORDINARY ZETA SHIFT AND MANGOLDT MOMENT ARE DISTINCT
+================================================================================
+
+The principal moment adapter is explicitly von-Mangoldt weighted:
+  D.moment(m,s)=sum_n Lambda(n)(log n)^m n^(-s).
+
+It is not the ordinary zeta-derivative series:
+  (-1)^m zeta^(m)(s)=sum_n (log n)^m n^(-s).
+
+Therefore the earlier discrete-shift dossier's claimed identity
+  (-1)^mD.moment(m,s)=zeta^(m)(s)
+does not hold for the actual PrincipalAHVRMomentData. The discrete
+shift vectors S^a Z belong to the ordinary PFA coefficient channel;
+the PNT-DAI moment vectors belong to the Mangoldt-weighted channel.
+
+The correct two-channel split is:
+  PFA:
+    D_P^PFA(a)=sum_i gradient(P,i) zeta^(i.2)(2*i.1+2*a+3)
+    = coefficient of z^a in H_P(z).
+
+  PNT-DAI:
+    M_P(s)=sum_n Lambda(n)b_P(n-1)n^(-s)
+    = pGradientMomentCombination(D,P,s).
+
+Both use the same gradient and b_P, but the second inserts Lambda(n).
+The principal AHVR completed-zeta representation may connect ordinary
+zeta shifts to zero-resolvent jets plus archimedean factors; it must
+not be replaced by the prime-power moment identity.
+
+New Lean interface:
+  AHVRFiniteShiftBlockReceiver.lean
+  PFAFiniteShiftDetector
+  gradient_zero_of_finite_pfa_shift_block
+
+The theorem consumes a support-specific finite separation certificate
+and proves that vanishing of the selected ordinary PFA shift responses
+forces the evaluated gradient to vanish. The existence of such a
+certificate is supplied on paper by shift-tail totality; it is not
+proved by the Mangoldt moment adapter.
+
+This correction narrows the next analytical target: establish the
+selected ordinary PFA shift responses from the AHVR principal
+zero-resolvent representation, or independently establish the
+relation-sensitive Mangoldt moment admission. Do not conflate them.
+
+No native Lean/Lake/kernel check, worker result, or evidence promotion.
 Remaining WX endpoints: 3
