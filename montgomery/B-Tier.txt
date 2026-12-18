@@ -4671,3 +4671,34 @@ Nor does the estimate imply F_P(2j)=0. It bounds the zero jets but
 does not annihilate the relation-dependent PFA moments.
 
 No AM128 root is closed by this estimate.
+
+======================================================================
+38. CROSS-BRANCH FINITE TEST TRANSFER — SOLOBOLO RATIONAL KERNELS
+======================================================================
+
+The SOLOBOLO Fourier–Laplace Gram has explicit zero-frequency kernels
+  Fhat_(r,a,n)(gamma)
+    =(r+1)!/[sqrt((2r+2)!)*(a+n/2+i gamma)^(r+2)].
+For fixed r,a,n these decay as |gamma|^(-r-2). Under the AHVR zero
+count N(T)=O(T log T), the zero-side tail is
+  sum_(|gamma|>T) multiplicity(gamma)|Fhat_(r,a,n)(gamma)|
+    =O(T^(-r-1)log T).
+
+Smooth compact cutoffs therefore approximate the zero-side statistic
+with an explicit rate. AHVR's fixed compact-test weak convergence
+applies before cutoff removal.
+
+The missing estimate is uniform control of the prime-response tail:
+  lim_(T->infinity) limsup_(X->infinity)
+    |primeStatistic(X,Fhat)-primeStatistic(X,chi_T Fhat)|=0.
+The existing compact-local BoundaryPrimeEstimate does not imply this.
+A global-in-height estimate is required.
+
+Montgomery/AM128 could contribute this uniform prime-response control
+if its registered grade kernels include the rational family and its
+uniform explicit-formula tail applies to the cutoff limit. The current
+AM128 grade lattice has not yet been shown to contain these kernels.
+Even after cutoff removal, an exact correction identity to the PFA
+square-pole functional remains necessary.
+
+No Montgomery endpoint is closed by this transfer.
