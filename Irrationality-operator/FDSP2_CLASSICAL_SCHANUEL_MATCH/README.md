@@ -30,7 +30,7 @@ The canonical dependency diagram and module ownership are in [SPINE.md](SPINE.md
 
 1. **FDSP2 functional independence.** Reuse
    `FDSP2_HYPERTRANSCENDENCE_GERMS` through
-   `PARTIAL_SCHANUEL.branchGerms_independent`. The branch labels are
+   `AnalyticFoundation.branchGerms_independent`. The branch labels are
    injective because rho > 0.
 2. **Analytic branch domain.** Reuse the common connected open half-plane
    `branchDomain rho` and `branchFunction_analytic`.
@@ -69,7 +69,7 @@ constructed family.
 - `Main.lean`: public endpoint assembly.
 
 The analytic support layer is extracted into the separate opt-in
-`FDSP2_ANALYTIC_FOUNDATION` library. The active target no longer imports any
+`FDSP2_ANALYTIC_FOUNDATION` library. The supporting target no longer imports any
 `PARTIAL_SCHANUEL.*` module or opens its legacy namespace. The extracted
 foundation preserves the same analytic arguments under the namespace
 `NumberTheory.FrontdoorSpecialisation2.AnalyticFoundation`; the older
