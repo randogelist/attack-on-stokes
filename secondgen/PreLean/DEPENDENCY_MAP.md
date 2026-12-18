@@ -121,3 +121,18 @@ arithmetic coordinate vector, and its tangent action is the directional
 derivative of polynomial evaluation. This is a finite algebraic identity;
 the arithmetic deformation-rank and relation-persistence hypotheses remain
 separate WX obligations.
+
+## P_ADMISSION convergence node
+
+`Spine/Admission/PAdmissionNode.lean` is the first concrete convergence
+interface. A finite node carries:
+- a finite coordinate set;
+- a polynomial and its exact relation-to-zero condition;
+- finite support of the formal partial derivatives;
+- an admissible tangent vector;
+- a finite GP Gram cutoff and coefficient family.
+
+It exposes both the differential P-functional and the GP Gram energy at the
+same node. The Gram energy is nonnegative by the finite GP sum-of-squares
+theorem. No equality between these two observables is asserted yet; deriving
+the deformation/Gram compatibility is a P_COHERENCE obligation.
