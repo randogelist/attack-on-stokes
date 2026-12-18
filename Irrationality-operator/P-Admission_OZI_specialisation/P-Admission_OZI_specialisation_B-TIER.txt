@@ -180,17 +180,15 @@ Status: OPEN. These are internal obligations of one principal WX endpoint, not t
 
 ## 6A. Current coarse chain (stage letters are schematic)
 
-The labels C, B and A are representational layer markers, not a constraint
-that the derivation contain exactly three intermediate stages. Add, split,
-or merge named stages to match the actual proof dependencies. For example,
-C -> B may be refined into zero-free continuation -> logarithmic-derivative
-holomorphy -> Abelian residue vanishing, while B -> A may be refined into
-rational-phase exclusion -> algebraic-value exclusion by minimal-polynomial
-composition -> polynomial-observable transcendence.
+The labels are representational layer markers, not a constraint on the
+number of intermediate stages. Add, split, or merge named stages to match
+the actual proof dependencies. The current refinement is:
 
-    C = KGRH_POLYNOMIAL_STRONG_COFINAL
-      -> B = POLYNOMIAL_KINGS_WEAK_COFINAL
-      -> A = POLYNOMIAL_OBSERVABLE_TRANSCENDENCE
+    C0 = KGRH_POLYNOMIAL_ZERO_FREE_COFINAL
+      -> C1 = KGRH_ANALYTIC_UPGRADE
+      -> B  = POLYNOMIAL_KINGS_WEAK_COFINAL
+      -> A0 = POLYNOMIAL_OBSERVABLE_IRRATIONALITY
+      -> A1 = POLYNOMIAL_OBSERVABLE_TRANSCENDENCE
       -> OZI = AlgInd_Q {zeta(2k+3) : k >= 0}.
 
 Stage A means: for every finite r and every nonconstant
