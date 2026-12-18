@@ -7114,3 +7114,178 @@ Active parent:
 Active WX endpoints in this parent: 8.
 
 Remaining WX endpoints: 8
+
+================================================================================
+56. TWENTY-THIRD-PASS DERIVATION — PRIME-LOCAL RESPONSE INDEPENDENCE
+================================================================================
+
+This section resolves the finite prime-local detector question for the
+response family defined in Section 54. The result is an on-paper
+linear-independence theorem for any finite coordinate set. It does not
+supply relation-sensitive response annihilation.
+
+56.1 RESPONSE FUNCTIONS
+
+For s_k=2k+3 and a finite coefficient family a_(k,m), define
+  T_(k,m)(q)
+    = q^(-s_k)/log(q)
+        * sum_(j=0)^m binom(m,j)
+            zeta^(m-j)(s_k) * (-log q)^j,
+  R_a(q) = sum_(k,m) a_(k,m) T_(k,m)(q).
+
+Assume R_a(q)=0 for every prime q.
+
+Let k_0 be the least k for which some a_(k,m) is nonzero.
+Let M be the largest m with a_(k_0,m) nonzero.
+
+Multiply the identity by q^(s_(k_0))*log(q):
+  0 = F_(k_0)(log q)
+      + sum_(k>k_0) q^(-2(k-k_0)) F_k(log q),
+
+where
+  F_k(X) = sum_m a_(k,m)
+             sum_(j=0)^m binom(m,j) zeta^(m-j)(s_k)(-X)^j.
+
+Each F_k is a polynomial of degree at most max{m:a_(k,m) != 0}.
+
+As q tends to infinity through primes, every term with k>k_0
+tends to zero, since an exponential power q^(-2(k-k_0)) dominates
+every fixed polynomial in log(q). Therefore
+  F_(k_0)(log q) -> 0
+along the unbounded primes.
+
+A nonzero polynomial cannot tend to zero along an unbounded positive
+real sequence. Hence F_(k_0) is the zero polynomial.
+
+56.2 TRIANGULAR COEFFICIENT RECOVERY WITHIN ONE EXPONENT BLOCK
+
+For fixed k, the coefficient of X^m in F_k is
+  (-1)^m * sum_(r>=m) a_(k,r) binom(r,m) zeta^(r-m)(s_k).
+
+Order the finite coefficients by descending r. The transformation
+  (a_(k,0),...,a_(k,M))
+    -> coefficients of F_k
+is triangular, with diagonal entries
+  (-1)^m*zeta(s_k), m=0,...,M.
+
+Since s_k>1 and zeta(s_k)>0, every diagonal entry is nonzero.
+Thus F_k=0 implies a_(k,m)=0 for every m in that block.
+
+This contradicts the choice of k_0. Repeating the argument after
+removing the first block gives the same conclusion for all k.
+
+Therefore:
+
+  PRIME_LOCAL_RESPONSE_INDEPENDENCE:
+    If a finite family a_(k,m) satisfies
+      R_a(q)=0 for every prime q,
+    then a_(k,m)=0 for every (k,m).
+
+The result also holds if vanishing is assumed on all prime powers,
+since that includes the primes.
+
+56.3 FINITE MATRIX FORM
+
+For a finite coordinate set I, choose distinct primes q_1,...,q_d
+where d=|I|. Define
+  T_I[j,(k,m)] = T_(k,m)(q_j).
+
+The theorem above implies that the infinite row family indexed by
+primes separates every nonzero coefficient vector. Consequently its
+rows span the full finite-dimensional dual coordinate space. Hence
+there exist d primes q_1,...,q_d for which the square evaluation
+matrix T_I is invertible.
+
+This is an existence theorem for a finite prime detector matrix.
+It does not give an effective bound for the largest selected prime,
+nor a uniform determinant lower bound as I varies.
+
+56.4 CONNECTION TO FDSP2 / FDSN PRIME-ROW INDEPENDENCE
+
+The prime-local response functions are not identical to the existing
+FDSP2 twisted rows or the canonical OZDI predecessor rows. However,
+the new theorem has the same useful structural output:
+  finite coordinate coefficient vector != 0
+    -> some prime row has nonzero pairing.
+
+This can be used as a separate detector lemma in the OZDI provider
+architecture. To identify it with
+  FDSNOZDIPrimeLift.PrimeRowsIndependent
+or
+  FDSN_ARITHMETICS_FDSP2_PRIME_ROWS,
+one must prove an explicit row transformation preserving rank.
+No such Lean adapter is currently indexed.
+
+The new response detector is directly tied to the AHVR logarithmic
+moment perturbation and therefore may be easier to connect to
+AHVRPrimeMoments than the deformed FDSP2 rows.
+
+56.5 WHAT REMAINS MISSING
+
+The theorem proves:
+  R_P(q)=0 for every prime q
+    -> evaluated gradient a_(k,m)(P)=0 for every coordinate.
+
+The OZDI contradiction would follow if a nonzero minimal relation
+forced the premise R_P(q)=0 for every prime q.
+
+But the premise is not implied by P(Z)=0. A single numerical relation
+does not persist under the independent local Euler perturbations.
+The missing bridge remains:
+
+  RELATION_TO_PRIME_RESPONSE_ANNIHILATION:
+    Relation(P) -> (forall prime q, R_P(q)=0),
+
+or a weaker quantitative boundary condition sufficient for the
+canonical P-functional receiver.
+
+This is now isolated as the only logical gap in this particular
+prime-local detector subroute. It is not a proof of RH -> PFA.
+
+56.6 LEAN FORMALIZATION PLAN
+
+Proposed module:
+  DAI/Spine/PrimeLocalResponse.lean
+
+Proposed declarations:
+  responsePolynomial
+  responsePolynomial_coeff
+  responsePolynomial_eq_zero_of_prime_response
+  prime_local_response_independent
+  exists_finset_primes_response_matrix_invertible
+  relation_to_prime_response_annihilation
+
+The first five declarations formalize the detector result. The final
+declaration is the separate open admission theorem and must not be
+implemented as an axiom disguised as a theorem.
+
+No such module was created in this pass.
+
+================================================================================
+57. TWENTY-THIRD-PASS STATUS
+================================================================================
+
+On-paper derivation:
+  The finite AHVR prime-local response family is linearly independent
+  on the primes. Equivalently, every finite nonzero transported
+  gradient is detected by at least one prime.
+
+Status:
+  BX candidate for PRIME_LOCAL_RESPONSE_INDEPENDENCE, pending a
+  fully written B-Tier proof audit and Lean verification.
+  No current source declaration or native receipt is claimed.
+
+Still open:
+  numerical relation -> prime-local response annihilation;
+  rank-preserving adapter to FDSP2/FDSN prime rows, if needed;
+  P-dependent spectral boundary transfer.
+
+No existing WX endpoint is closed by this detector lemma. The parent
+eight-item register remains unchanged.
+
+Active parent:
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints in this parent: 8.
+
+Remaining WX endpoints: 8
