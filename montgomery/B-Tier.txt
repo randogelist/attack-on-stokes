@@ -4337,3 +4337,70 @@ PFA is now:
 or directly local boundedness of H_P at every positive square.
 
 No such theorem is established. No Montgomery root is closed.
+
+
+======================================================================
+32. CROSS-BRANCH REFINEMENT — AM128 SHIFT-ORBIT GRADE MODULE FOR THE PFA EVEN-SHIFT TOWER
+======================================================================
+
+The PFA generating identity gives the all-natural shift sequence
+  F_P(2j)=sum_(k,m) a_(k,m)(P)(-1)^m zeta^(m)(2j+2k+3), j>=0.
+A possible AM128 attachment is not a single grade with one zero
+multiplier, but a shift-orbit family of grades whose leading multipliers
+encode this entire sequence.
+
+FORMAL CANDIDATE CONSTRUCTION
+
+Let c_P be a finite coefficient vector indexed by the support of P,
+with coordinates a_(k,m)(P). Let U_j be a proposed shift action on the
+grade carrier. The required intertwining identity is
+  M0(U_j c_P)=F_P(2j)
+for every j>=0.
+The orbit {U_j c_P : j>=0} would then encode the complete PFA
+coefficient-generating sequence in one invariant graded module.
+
+This is only a contract. The current AM128 source defines M0(c) as the
+leading rank-one multiplier of a registered grade, but does not define
+an operator U_j implementing shifts of the zeta-derivative arguments.
+AM128-G must first provide an actual grade carrier and common zero lattice;
+then one must construct U_j, prove closure of the carrier under U_j,
+and prove the multiplier identity above with exact signs and normalization.
+
+CORRECTION TO THE HOMOGENIZED ZERO-MODE PROPOSAL
+
+For P^h the Euler identity gives
+  sum_i Z_i * partial_i P^h(Z,1) + partial_Y P^h(Z,1)=0.
+This is the unsiged Euler pairing. The PFA zeroth shift is instead
+  F_P(0)=sum_(k,m) a_(k,m)(P)(-1)^m Z_(k,m).
+These are not generally equal because of the factor (-1)^m and the
+extra homogenizing coordinate. Therefore homogenization alone does NOT
+show M0(c_P)=F_P(0), and does not place the relation gradient in the
+AM128 zero-amplitude branch. The previous candidate identity must be
+treated as an additional open adapter, not an algebraic consequence.
+
+ZERO-AMPLITUDE LIMITATION
+
+Even if one proves M0(U_j c_P)=F_P(2j), AM128-0 would yield
+  E_(U_j c_P)(t)=o((log log t)^2)
+only for each fixed j after AM128-G/U. PFA requires F_P(2j)=0
+for every j, or equivalently the all-natural square-pole boundary
+condition. A family of separate fixed-j estimates is not automatically
+uniform in j and does not imply all the multipliers vanish. A uniform
+orbit estimate and a relation-sensitive receiver are still required.
+
+REQUIRED NEW ROOTS
+  SHIFT_ORBIT_GRADE_CARRIER:
+    construct the actual AM128 grade module and shift operators U_j;
+  PFA_SHIFT_MULTIPLIER_INTERTWINING:
+    prove M0(U_j c_P)=F_P(2j) for all j, uniformly on finite P support;
+  ZERO_ORBIT_UNIFORM_TAIL:
+    obtain AM128-U uniformly over the entire shift orbit, with the
+    scale needed by the PFA square-pole receiver.
+
+ASSESSMENT
+  This is a more accurate AM128/PFA interface than the single-grade
+  homogenization proposal. It is an A-Tierable-potential research bridge,
+  not a closed conditional OZDI route. AM128-G/U/R status is unchanged;
+  AM128-R is unnecessary only for an individually identified zero grade.
+
+No theorem or endpoint is promoted by this proposal.
