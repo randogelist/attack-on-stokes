@@ -32,9 +32,9 @@ including its von-Mangoldt weight. -/
 def pGradientRowFunction (P : Poly) (i : Index) : ℕ → ℂ :=
   fun n =>
     if n = 0 then 0 else
-      (-Complex.log (n : ℂ)) ^ i.2 *
-        ((ArithmeticFunction.vonMangoldt n : ℂ) * gradient P i) *
-        (n : ℂ) ^ (-(2 * i.1 + 3 : ℕ))
+      ((-Complex.log (n : ℂ)) ^ i.2 *
+        ((ArithmeticFunction.vonMangoldt n : ℂ) * gradient P i)) /
+        (n : ℂ) ^ (2 * i.1 + 3)
 
 /-- Single-row term identity. The complex-log sign and the
 shifted complex power are handled directly, following the existing
@@ -63,11 +63,11 @@ theorem singleRowTermIdentity_derived :
   rcases eq_or_ne n 0 with rfl | hn
   · simp [principalMomentTerm, pGradientRowFunction]
   · rw [principalMomentTerm, LSeries.term_of_ne_zero hn,
-      pGradientRowFunction, if_neg hn, LSeries.term_of_ne_zero hn]
-    rw [principalMoment_logMul]
+      principalMoment_logMul, pGradientRowFunction, if_neg hn,
+      LSeries.term_of_ne_zero hn]
     rw [Complex.cpow_add s (2 * i.1 + 3 : ℂ)
-      (Nat.cast_ne_zero.mpr hn), Complex.cpow_neg,
-      ← neg_one_mul (Complex.log (n : ℂ)), mul_pow]
+      (Nat.cast_ne_zero.mpr hn)]
+    rw [← neg_one_mul (Complex.log (n : ℂ)), mul_pow]
     simp only [div_eq_mul_inv, mul_inv_rev, mul_assoc, mul_comm, mul_left_comm]
     ring
 
@@ -162,7 +162,7 @@ theorem pointwiseIdentity_of_rowIdentities
             coefficient P (j - 1)) s n := by
         congr 1
         funext j
-        exact hPred P j
+        simpa only [Finset.sum_apply] using hPred P j
 
 /-- Absolute summability of each principal logarithmic moment on
 its right half-plane. This is derived below from Mathlib's von-Mangoldt
@@ -186,7 +186,6 @@ Re(s)>1, without an extra CX or AHVR input. -/
 theorem principalMomentSummability_derived :
     PrincipalMomentSummability := by
   intro r s hs
-  apply summable_norm_iff.mpr
   change LSeriesSummable
     (LSeries.logMul^[r]
       (fun n : ℕ => (ArithmeticFunction.vonMangoldt n : ℂ))) s
@@ -217,15 +216,20 @@ theorem finiteMomentFubini_of_summability
     PGradientFiniteMomentFubini := by
   intro P s hs
   symm
-  apply Summable.tsum_finsetSum
-  intro i hi
-  have hshift : 1 < (s + (2 * i.1 + 3 : ℕ)).re := by
-    rw [Complex.add_re]
-    have hnonneg : 0 ≤ ((2 * i.1 + 3 : ℕ) : ℂ).re := by positivity
-    linarith
-  have h := hMomentSummable i.2 (s + (2 * i.1 + 3 : ℕ)) hshift
-  simpa only [smul_eq_mul] using
-    h.const_smul (gradient P i * ((-1 : ℂ) ^ i.2))
+  let row : Index → ℕ → ℂ := fun i n =>
+    gradient P i * ((-1 : ℂ) ^ i.2) *
+      principalMomentTerm i.2 (s + (2 * i.1 + 3 : ℕ)) n
+  have hrows : ∀ i ∈ P.vars, Summable (row i) := by
+    intro i hi
+    have hshift : 1 < (s + (2 * i.1 + 3 : ℕ)).re := by
+      rw [Complex.add_re]
+      have hnonneg : 0 ≤ ((2 * i.1 + 3 : ℕ) : ℂ).re := by positivity
+      linarith
+    have h := hMomentSummable i.2 (s + (2 * i.1 + 3 : ℕ)) hshift
+    simpa [row, smul_eq_mul, mul_assoc] using
+      h.const_smul (gradient P i * ((-1 : ℂ) ^ i.2))
+  simpa [row] using
+    (Summable.tsum_finsetSum (s := P.vars) (f := row) hrows)
 
 /-- The P-gradient Dirichlet coefficient sequence is absolutely
 summable at s=2. This follows by finite summation of the individually
@@ -240,7 +244,9 @@ theorem pGradientDirichletCoeff_summable (P : Poly) :
               ((2 : ℂ) + (2 * i.1 + 3 : ℕ)) n) := by
     intro i hi
     have hs : 1 < (((2 : ℂ) + (2 * i.1 + 3 : ℕ)).re) := by
+      rw [Complex.add_re]
       norm_num
+      positivity
     have h := principalMomentSummability_derived i.2
       ((2 : ℂ) + (2 * i.1 + 3 : ℕ)) hs
     simpa only [smul_eq_mul, mul_assoc] using
@@ -264,6 +270,19 @@ theorem pGradientDirichletCoeff_summable (P : Poly) :
     funext n
     simpa [pGradientDirichletCoeff] using hpoint P (2 : ℂ) n
   exact hsum.congr (fun n => congrFun hcoeff n)
+
+/-- Exact finite-moment interchange between the abstract moment data
+and the pointwise L-series summands. -/
+def PGradientFiniteMomentInterchange
+    (D : PrincipalAHVRMomentData) : Prop :=
+  ∀ (P : Poly) (s : ℂ), 1 < s.re →
+    (∑ i ∈ P.vars,
+      gradient P i * ((-1 : ℂ) ^ i.2) *
+        D.moment i.2 (s + (2 * i.1 + 3 : ℕ))) =
+    (∑' n : ℕ,
+      ∑ i ∈ P.vars,
+        gradient P i * ((-1 : ℂ) ^ i.2) *
+          principalMomentTerm i.2 (s + (2 * i.1 + 3 : ℕ)) n)
 
 /-- The AHVR moment identity plus finite Fubini gives the exact
 finite-moment interchange used by the P-gradient reconstruction. -/
@@ -292,19 +311,6 @@ theorem finiteMomentInterchange_of_fubini
   rw [hmoment]
   exact hFubini P s hs
 
-
-/-- Exact finite-moment interchange between the abstract moment data
-and the pointwise L-series summands. -/
-def PGradientFiniteMomentInterchange
-    (D : PrincipalAHVRMomentData) : Prop :=
-  ∀ (P : Poly) (s : ℂ), 1 < s.re →
-    (∑ i ∈ P.vars,
-      gradient P i * ((-1 : ℂ) ^ i.2) *
-        D.moment i.2 (s + (2 * i.1 + 3 : ℕ))) =
-    (∑' n : ℕ,
-      ∑ i ∈ P.vars,
-        gradient P i * ((-1 : ℂ) ^ i.2) *
-          principalMomentTerm i.2 (s + (2 * i.1 + 3 : ℕ)) n)
 
 /-- Once the pointwise term identity, the AHVR moment identity and
 finite Fubini are supplied, the finite moment combination is exactly
