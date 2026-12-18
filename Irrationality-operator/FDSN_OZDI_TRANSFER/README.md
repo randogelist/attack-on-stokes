@@ -20,7 +20,7 @@ OZDI P-functional receiver. The index k starts at zero, giving
 
 ## Active proof spine
 
-The analytic receiver is localized to one FDSN-detecting prime; see [Spine/SINGLE_PRIME_RECEIVER.md](Spine/SINGLE_PRIME_RECEIVER.md). Global FunctionalRigidity and all-square boundary boundedness are stronger than necessary.
+The structural receiver is now prepared as OZDI iff P-functional annihilation. The coefficient witness is a natural index from S02b, not necessarily a prime; every positive integer square is a P-functional pole. See [Spine/ON_PAPER_EQUIVALENCE_DERIVATION.md](Spine/ON_PAPER_EQUIVALENCE_DERIVATION.md).
 
 1. **Minimal relation and gradient.** Assume a nonzero polynomial
    relation P of least total degree. Characteristic zero gives a
@@ -33,17 +33,10 @@ The analytic receiver is localized to one FDSN-detecting prime; see [Spine/SINGL
    BKQRH_OZI/CX_01_OZDI/Spine/S03_LocalFunctional.lean:
    H_P(z)=Σ_(n≥0)b_P(n)/(1-z/(n+1)^2).
    Its residue at z=(N+1)^2 is -(N+1)^2 b_P(N).
-4. **Direct analytic receiver.** Prove FunctionalRigidity or the weaker
-   BoundaryBounded property for every hypothetical numerical relation.
-   With coefficient summability, FunctionalRigidity implies
-   FunctionalAnnihilation by dominated convergence along z=iR.
-   BoundaryBounded also forces every coefficient to vanish by the
-   S04c/S04d residue-recovery estimate.
-5. **Dedekind RH adapter.** The opt-in premise
-   TheEndOfRH.ResearchAxioms.RE_DEDEKIND_RH may supply prime-power
-   estimates or completed-zeta zero information, but a separate
-   theorem must connect those consequences to the P-functional
-   receiver. No such adapter is currently proved.
+4. **P-functional annihilation.** The natural-index boundary limit
+   and coefficient recovery give OZDI iff FunctionalAnnihilation.
+5. **Classical RH transfer.** Prove CLASSICAL_RH -> FunctionalAnnihilation.
+   This relation-sensitive analytic theorem remains open.
 
 ## On-paper equivalence derivation
 
@@ -56,6 +49,11 @@ The on-paper structural equivalence is OZDI iff P-functional annihilation. The s
 ## Minimal RH input policy
 
 Only classical Riemann Hypothesis is retained as the active RH-type CX candidate, because the current coefficients use only rational-prime rows and derivatives of ζ_Q. Dirichlet GRH, nontrivial Dedekind extensions, Hecke GRH, automorphic GRH, zero-density, pair-correlation and function-field RH are dormant until an explicit coefficient adapter uses them. See [Spine/RH_INPUT_MINIMIZATION.md](Spine/RH_INPUT_MINIMIZATION.md). The existing all-field Dedekind RH library remains available as an optional provenance route to classical RH, but is not a required dependency of this target.
+
+
+## PreLean package
+
+An opt-in PreLean source package is assembled under [PreLean](PreLean/README.md). It composes the existing S01/S02a/S02b/S04c/S04d/R05 candidates into the structural equivalence and exposes the explicit RHToPFA provider interface. The package is registered as an opt-in library in BKQRH_OZI/lakefile.toml; defaultTargets is unchanged. Status: PREPARED_UNCOMPILED. See [PRELEAN_AUDIT.md](PreLean/PRELEAN_AUDIT.md).
 
 ## Canonical source files
 
@@ -94,8 +92,7 @@ a proof of the conjecture. The current formal DedekindContinuation
 interface does not itself include the completed functional equation,
 gamma/conductor factors, growth, or Hadamard product.
 
-No cross-package Lake imports or Lean execution were performed in this
-B-Tier work. The two package roots remain separate.
+The PreLean source is registered in the BKQRH_OZI package and reuses its existing CX_01_OZDI library. No FDSN_ARITHMETICS or The_end_of_rh package dependency was added. No Lean execution was performed.
 
 ## Retired route
 
