@@ -345,8 +345,8 @@ globs = [
   "FDSP2_ANALYTIC_FOUNDATION.PolynomialExclusionComplete",
 ]
 
-# Exact-strength classical Schanuel match for FDSP2-generated finite tuples.
-# Minimal opt-in spine; Ax and excess-one packages are intentionally excluded.
+# Restricted exact-strength Schanuel bound for FDSP2-generated finite tuples.
+# Supporting opt-in package only; not the universal CLASSICAL_SCHANUEL root.
 [[lean_lib]]
 name = "Fdsp2ClassicalSchanuelMatch"
 roots = []
