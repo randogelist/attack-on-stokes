@@ -23,6 +23,7 @@ theorem euler_homogeneous
 def GradedEulerTarget {R σ : Type*} [CommSemiring R] [Fintype σ]
     (p : MvPolynomial σ R) : Prop :=
   ∃ components : ℕ → MvPolynomial σ R,
+    (∀ d, (components d).IsHomogeneous d) ∧
     (∀ d, p.totalDegree < d → components d = 0) ∧
     p = ∑ d ∈ Finset.range (p.totalDegree + 1), components d
 
