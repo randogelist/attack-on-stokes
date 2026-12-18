@@ -452,4 +452,55 @@ The PreLean package now explicitly records both arrows separately.
 FDSP2FaithfulGerm.lean formalizes the first; Condition.lean keeps
 the second as the numerical specialization condition.
 
-Remaining WX endpoints: 2
+
+## 11. Correction and strengthened FDSP2 assessment
+
+CORRECTION: the earlier proposed condition that the full FDSN
+coefficientField be algebraic over ℚ is not appropriate. The actual
+coefficientField includes the argument germ, which is transcendental.
+The equivalence target is therefore refined to the rational germ
+endpoint on the selected FDSP2 jet slice, not the full relative-rank
+endpoint over coefficientField.
+
+FDSP2 already supplies faithful arithmetic-function-to-germ
+realization:
+- Realization.series_zero_iff proves injectivity on convergent
+  arithmetic functions;
+- Realization.series_aeval proves compatibility with polynomial
+  evaluation;
+- PreLean/FDSP2FaithfulGerm.lean packages the resulting equivalence
+  of polynomial relation ideals between arithmetic rows and
+  right-half-plane germs.
+
+The actual odd-zeta-shaped slice is now corrected to:
+  h=2*k+3, m=derivative order, l=0, t=t₀>0 fixed.
+The prior fixed-h / varying-l slice did not match the odd-zeta
+argument indexing and has been replaced.
+
+The selected FDSP2 coefficient is exactly
+  (-log n)^m A(t₀/n²)n^(-(2*k+3)).
+The ordinary zeta coefficient lacks A(t₀/n²). The deformation
+therefore remains at positive t.
+
+FDSP2 germs are germs at Re(s)→+∞. OZDI is evaluation at s=0.
+The identity theorem can provide relation descent from germ identity
+to point identity once the common holomorphic domain is formalized.
+The converse is the missing no-exceptional-specialization input:
+  P(values at s=0)=0 -> P(germs)=0.
+This is not proved by FDSP2 germ independence or by prime-row
+independence.
+
+The target chain is now:
+  CX_NoExceptionalSpecialization
+    -> (FDSN_OZDI_GERM ↔ PFA ↔ OZDI),
+with analytic relation descent as a separate formal analytic lemma.
+FDSN_OZDI_GERM is the rational algebraic-independence endpoint
+of the selected FDSP2 germ slice. The full relative FDSN endpoint
+over coefficientField remains distinct.
+
+The new PreLean files FDSP2Deformation.lean and FDSNInstance.lean
+record the exact coefficient deformation and corrected slice.
+FDSP2FaithfulGerm.lean records the already-available germ-level
+faithfulness. The strengthened source has not been compiled.
+
+Remaining WX endpoints: 3
