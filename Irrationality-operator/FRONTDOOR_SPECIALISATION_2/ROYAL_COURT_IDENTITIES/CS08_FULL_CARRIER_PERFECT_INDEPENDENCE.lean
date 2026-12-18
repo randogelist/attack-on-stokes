@@ -157,6 +157,7 @@ polynomial relation on every tuple of distinct branches. -/
 theorem cs08_full_carrier_fusion
     (K : Type u) [Field K] [Algebra K ℂ] [Countable K]
     (F : ℝ → CS08Index → ℂ) (b : ℕ) (σ : ℝ)
+    (hb : 2 ≤ b)
     (hX : Nonempty {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ})
     (htwo : ∀ U : Set {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ},
       IsOpen U → U.Nonempty → U.Nontrivial)
@@ -169,10 +170,16 @@ theorem cs08_full_carrier_fusion
           (fun a => g (x a)) ∉
             (cs08ClosedRelation K F b σ hND (cs08Schedule K k)).bad) := by
   classical
+  letI : CompactSpace {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ} :=
+    isCompact_iff_compactSpace.mp
+      (NumberTheory.Frontdoor.compact_H_of_variable_tail b hb σ)
   letI : Nonempty {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ} := hX
   let R (k : ℕ) : RCClosedRelation
       {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ} :=
     cs08ClosedRelation K F b σ hND (cs08Schedule K k)
+  letI : CompactSpace {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ} :=
+    isCompact_iff_compactSpace.mp
+      (NumberTheory.Frontdoor.compact_H_of_variable_tail b hb σ)
   obtain ⟨g, hg, hi, ha⟩ := cs04_countable_fusion htwo R
   refine ⟨g, hg, hi, ?_⟩
   intro k x hx
@@ -246,6 +253,7 @@ with cardinality continuum. -/
 theorem cs08_full_carrier_perfect_copy
     (K : Type u) [Field K] [Algebra K ℂ] [Countable K]
     (F : ℝ → CS08Index → ℂ) (b : ℕ) (σ : ℝ)
+    (hb : 2 ≤ b)
     (hX : Nonempty {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ})
     (htwo : ∀ U : Set {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ},
       IsOpen U → U.Nonempty → U.Nontrivial)
@@ -254,7 +262,7 @@ theorem cs08_full_carrier_perfect_copy
       RCCantorCopy P := by
   classical
   letI : Nonempty {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ} := hX
-  obtain ⟨g, hg, hi, _⟩ := cs08_full_carrier_fusion K F b σ hX htwo hND
+  obtain ⟨g, hg, hi, _⟩ := cs08_full_carrier_fusion K F b σ hb hX htwo hND
   let f : (ℕ → Bool) → ℝ := fun x => (g x).val
   have hf : Continuous f := continuous_subtype_val.comp hg
   have hfi : Function.Injective f := Subtype.val_injective.comp hi
@@ -269,6 +277,7 @@ whose entire enhanced family is algebraically independent. -/
 theorem cs08_full_carrier_perfect_independence
     (K : Type u) [Field K] [Algebra K ℂ] [Countable K]
     (F : ℝ → CS08Index → ℂ) (b : ℕ) (σ : ℝ)
+    (hb : 2 ≤ b)
     (hX : Nonempty {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ})
     (htwo : ∀ U : Set {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ},
       IsOpen U → U.Nonempty → U.Nontrivial)
@@ -383,7 +392,7 @@ theorem cs08_actual_full_carrier_perfect_independence
         (cs08Family (cs08Readout b σ hb hs ht) P) := by
   exact cs08_full_carrier_perfect_independence K
     (cs08Readout b σ hb hs ht) b σ
-    (cs08_full_carrier_nonempty b σ hb)
+    hb (cs08_full_carrier_nonempty b σ hb)
     (cs08_full_carrier_open_nontrivial b σ hb) hND
 
 
