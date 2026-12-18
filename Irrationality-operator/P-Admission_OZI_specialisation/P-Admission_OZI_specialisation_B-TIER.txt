@@ -64,6 +64,35 @@ Its logarithmic derivative is
 
 Initial absolute/local uniform convergence is elementary.
 
+# 3A. Intermediate tensor-spectral phase lift
+
+For a finite polynomial F, group monomials by total degree and use the
+finite graded Hilbert space direct sum of tensor powers of the Apéry
+space. The associated bounded self-adjoint block operator A_F and
+finite direct-sum vector Omega_F satisfy
+
+    F(Z_0,...,Z_r) = <A_F Omega_F, Omega_F>.
+
+The ordinary spectral identity
+    exp(i t <A_F Omega_F,Omega_F>)
+      = <exp(i t A_F)Omega_F,Omega_F>
+is false in general and is not assumed.
+
+Instead the exact tensor-exponential series
+
+    E_F(n) = sum_(ell>=0) (2*pi*i*n)^ell/ell! *
+      <A_F^⊗ell Omega_F^⊗ell, Omega_F^⊗ell>
+
+has ell-th matrix element alpha_F^ell, and therefore equals
+    exp(2*pi*i*n*alpha_F).
+
+At n=p-1 this is exactly the KINGS phase. This is an exact
+representation-level bridge, not a zero-free or prime-cancellation
+theorem. The infinite tensor-exponential series must not be interchanged
+with the prime sum without a uniform convergence proof.
+
+Source note: TENSOR_PHASE_LIFT.md.
+
 # 4. Stage C — CX input
 
 CX_KGRH_POLYNOMIAL_STRONG_COFINAL:
