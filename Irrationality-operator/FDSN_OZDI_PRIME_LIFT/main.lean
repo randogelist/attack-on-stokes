@@ -1,4 +1,5 @@
 import FDSN_OZDI_PRIME_LIFT.PrimeLift
+import FDSN_OZDI_PRIME_LIFT.Equivalence
 
 /-!
 # FDSN_OZDI_PRIME_LIFT
