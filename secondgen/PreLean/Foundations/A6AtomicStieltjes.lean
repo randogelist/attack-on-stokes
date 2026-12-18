@@ -32,10 +32,10 @@ structure AtomicData where
   weight_summable : Summable (fun n => ‖weight n‖)
 
 def atomicMoment (μ : AtomicData) (j : ℕ) : ℂ :=
-  tsum (fun n => μ.weight n * (μ.location n : ℂ) ^ j)
+  tsum (fun n : ℕ => μ.weight n * (μ.location n : ℂ) ^ j)
 
 def atomicTransform (μ : AtomicData) (z : ℂ) : ℂ :=
-  tsum (fun n => μ.weight n / (1 - z * (μ.location n : ℂ)))
+  tsum (fun n : ℕ => μ.weight n / (1 - z * (μ.location n : ℂ)))
 
 def DenominatorBound (r : ℝ) (z : ℂ) (x : ℝ) : Prop :=
   0 ≤ r →
