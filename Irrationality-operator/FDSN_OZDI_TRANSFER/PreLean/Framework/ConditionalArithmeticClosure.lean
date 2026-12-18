@@ -21,12 +21,12 @@ open CX01OZDI
 theorem ozdi_of_explicit_arithmetic_bridges
     (hRH : ClassicalRH)
     (hMomentAdmission :
-      RelationImpliesMomentAnnihilation canonicalMomentData)
+      ClassicalRH → RelationImpliesMomentAnnihilation canonicalMomentData)
     (hPrimeRows : PrimeRowsIndependent) :
     _root_.OZDI.Statement :=
   ozdi_of_relation_moment_admission
     hPrimeRows canonicalMomentData canonicalMomentReconstruction
-    hMomentAdmission
+    (hMomentAdmission hRH)
 
 /-- Conditional P-functional annihilation from the two explicit
 arithmetic bridges and the selected classical-RH CX. -/
