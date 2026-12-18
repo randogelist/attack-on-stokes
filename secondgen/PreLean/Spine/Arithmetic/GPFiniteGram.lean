@@ -66,4 +66,11 @@ theorem gramFinite_symm (N : ℕ) (α β : ℕ × ℕ) :
   intro n hn
   ring
 
+/-- Complex-bilinear finite GP Gram pairing. It matches the
+complex-linear tangent convention used by the P-functional. -/
+def gramPairing (N : ℕ) (I : Finset (ℕ × ℕ))
+    (a b : ℕ × ℕ → ℂ) : ℂ :=
+  ∑ α ∈ I, ∑ β ∈ I,
+    a α * b β * (gramFinite N α β : ℂ)
+
 end Secondgen.GP
