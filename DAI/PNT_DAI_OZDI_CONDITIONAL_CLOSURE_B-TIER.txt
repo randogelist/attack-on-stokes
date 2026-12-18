@@ -1025,3 +1025,301 @@ The sorryAx dependency warning is still an open audit issue.
 No claim of a clean kernel result or conditional closure pass is made.
 
 Remaining WX endpoints: 3
+
+
+## 25. Cross-branch theorem attachments — Montgomery, AHVRPNT, Mangoldt, PRT
+
+Purpose:
+  Identify four candidate theorem providers that may be attached to the
+  relation-sensitive PNT-DAI admission theorem. They have distinct
+  mathematical roles and must not be conflated into a single assumed PNT.
+
+The exact PNT-DAI analytical target remains:
+  CX_PNT -> RelationImpliesMomentAnnihilation(D),
+
+where for every finite polynomial relation P,
+  pGradientMomentCombination(D,P,s)=0
+for every s with Re(s)>1.
+
+This is the required hTransfer. The four providers below are candidates
+for deriving it, not already-proved inputs to it.
+
+### 25.1 von Mangoldt — exact arithmetic coefficient provider
+
+Canonical coefficient:
+  Lambda(n).
+
+Principal logarithmic moments:
+  M_r(s)=sum_(n>=2) Lambda(n)(log n)^r n^(-s).
+
+Relevant registered endpoint:
+  A16:
+    Conjecturized.HVRNativeArithmeticZeta.mangoldt_mul_zeta_apply.
+
+Relevant source identity:
+  Mathlib von-Mangoldt divisor-sum / Euler-product coefficient identity.
+
+PNT-DAI attachment contract:
+  MANGOLDT_PGRADIENT_COEFFICIENT_RECONSTRUCTION:
+    pGradientMomentCombination(D,P,s)
+      = LSeries(pGradientDirichletCoeff(P),s),
+  with
+    pGradientDirichletCoeff(P,n)
+      = Lambda(n)*coefficient(P,n-1).
+
+The current AHVRMomentInterchange PreLean derives the finite-row
+identity, predecessor-index identity, finite linearity and Fubini
+reconstruction at the abstract principal moment-data level.
+
+Classification:
+  Exact arithmetic theorem / adapter, not a prime-distribution
+  asymptotic and not the relation-sensitive admission itself.
+
+Remaining integration:
+  Instantiate the abstract PrincipalAHVRMomentData with the actual
+  pinned AHVRPrimeMoments principal-character source. Reconcile A16's
+  registered declaration with the exact Mathlib/source theorem rather
+  than introducing a duplicate axiom.
+
+What it supplies:
+  Correct coefficient normalization and the Dirichlet-series
+  representation needed after PNT-DAI has produced moment annihilation.
+
+What it does not supply:
+  Relation(P) -> moment-transform vanishing.
+
+### 25.2 AHVRPNT — principal prime-power / zero reconstruction
+
+Pinned source:
+  AHVRPNT@03d04eadf1a3f54943ee2020a54492f552deaab7.
+
+Relevant declarations:
+  AHVR.PrimeReconstruction.hasSum_primePowerMoment
+  AHVR.PrimeReconstruction.primePowerMoment_summable_norm
+  AHVR.PrimeReconstruction.eulerGerm_iteratedDeriv_eq_primePowerMoment
+  AHVR.PrimeReconstruction.hasSum_primeMomentResponse
+  AHVR.PrimeReconstruction.primeMomentResponse_eq_taylorResponse
+  AHVR.principal_zeroCountingMeasure_from_primePowerMoments
+  AHVR.principal_zeroCountingMeasure_from_continuedPrimePowers
+  AHVR.PrimeReconstruction.boundaryPrimeEstimate_of_characterPNT
+
+PNT-DAI attachment contract:
+  AHVR_PRINCIPAL_PGRADIENT_RESPONSE:
+    identify the actual principal AHVR prime-power response with the
+    finite shifted P-gradient moment combination, with exact
+    normalization, derivative order, shift and summability.
+
+The current principal zero-counting theorem is a fixed-test weak
+reconstruction. The relation-sensitive P-gradient test depends on P
+and its finite derivative support. Therefore a separate moving-test /
+P-dependent estimate is required.
+
+Classification:
+  Existing pinned source theorem family; potential analytic provider.
+  Its principal fixed-test theorem is not itself PNT-DAI admission.
+
+What it supplies:
+  Actual prime-power moments, Euler-germ derivatives, Taylor response
+  and principal zero-counting reconstruction.
+
+What remains open:
+  - concrete import of the actual principal moment instance;
+  - P-gradient test-function adapter;
+  - uniformity in the finite relation/test parameters;
+  - implication from the numerical relation to response annihilation.
+
+### 25.3 Montgomery — quantitative prime-error provider
+
+Canonical package:
+  montgomery/B-Tier.txt
+  montgomery/README.md
+  AM128 universal graded Montgomery architecture.
+
+Ordinary target:
+  MONTGOMERY_MAXIMAL_PNT:
+    limsup (psi(x)-x)/(sqrt(x)(log log log x)^2)=1/(2*pi),
+    liminf (psi(x)-x)/(sqrt(x)(log log log x)^2)=-1/(2*pi).
+
+Ordinary conditional receiver:
+  RH + WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+    -> MONTGOMERY_MAXIMAL_PNT.
+
+Graded AM128 receiver:
+  AHVRPNT + RH
+    + AM128-G AX_AHVR_GRADE_LATTICE_IDENTIFICATION
+    + AM128-U AX_UNIFORM_EXPLICIT_FORMULA_TAIL
+    + AM128-R AX_BLOCK_EXTREMAL_RECURRENCE
+    -> UNIVERSAL_GRADED_MONTGOMERY.
+
+The three AM128 roots are open:
+  AM128-G: common zero block and exact grade multiplier/phase;
+  AM128-U: grade-wise uniform explicit-formula tail;
+  AM128-R: phase-covariant extremal recurrence.
+
+PNT-DAI attachment contract:
+  MONTGOMERY_TO_PNT_DAI_UNIFORMITY:
+    identify each P-gradient response/test family with a registered
+    Montgomery grade and prove that the AM128 uniform remainder bound
+    is strong enough for the P-dependent PNT-DAI test.
+
+Classification:
+  Conditional quantitative prime-error theorem / candidate uniformity
+  provider. The ordinary Montgomery theorem is not a general
+  polynomial-phase PNT and does not by itself imply relation-sensitive
+  moment annihilation.
+
+What it could supply:
+  Sharp or near-sharp quantitative control of the ordinary/graded
+  prime-error component when the PNT-DAI test lies in the registered
+  observable class.
+
+What remains open:
+  - actual grade-lattice identification;
+  - uniform explicit-formula tail;
+  - recurrence at all required grade phases;
+  - transport from the P-gradient test family into that grade system.
+
+Do not insert MONTGOMERY_MAXIMAL_PNT as an unconditional theorem or
+identify it with arbitrary irrational polynomial-phase cancellation.
+
+### 25.4 PRT — Prime Root Theorem and sparse prime-root restriction
+
+Source convention cited by the GGDMRH dossier:
+  Prime_Roots.tex.
+Related sparse-exception proof:
+  prime_root_fixed_depth_proof.md.
+These two source files were not present in the inspected current
+GGDMRH directory; the mathematical content below is the part recorded
+in GGDMRH_URH_JUNCTION_B-TIER.txt. Treat the full PRT source theorem
+as a donor whose exact source artifact still needs reconciliation.
+
+Prime-root map recorded in the dossier:
+  F(p) = least prime divisor of 2^p - 1,
+  for odd primes p.
+
+The associated prime-root set is the odd primes outside the image
+of F (with the stated convention in the GGDMRH construction).
+
+If q=F(p), then:
+  ord_q(2)=p,
+  q=2kp+1 for an integer k>=1.
+
+For fixed k, the upper-bound sieve for the two nonproportional
+admissible linear forms n and 2kn+1 gives O_k(X/log^2 X) pairs.
+For k>K, a selected predecessor p is <=X/(2K), and contributes at
+most one output. Ordinary PNT bounds the normalized omitted log mass
+by <=1/(2K) in limsup. Letting K increase proves that the excluded
+prime-root image has logarithmic mass o(X), as recorded in the
+GGDMRH proof.
+
+The GGDMRH dossier also records the weaker sparse-exception estimate
+needed for its prime-root application and cites PRT12 (Ford,
+Konyagin and Luca, Prime chains and Pratt trees, Lemma 5.1) for the
+fixed two-form upper-bound sieve step.
+
+Related exact paper endpoint in that dossier:
+  PRIME_ROOT_BERNOULLI_ANNIHILATOR_PNT.
+
+For b(t)=B_2({t}) and
+  W_Z(X)=sum_(r<=X, r in R_0) (log r)b(r Z_r),
+under r|Z_r-alpha| -> 0, the dossier derives
+  W_Z(X)/X -> c(alpha),
+where c(alpha)=0 for irrational alpha and
+  c(alpha)=(-1)^omega(d) rad(d)/(6d^2)
+for alpha=a/d in lowest terms.
+
+This is a prime-root Bernoulli detector. It is not the ordinary
+prime number theorem and is not the canonical P-gradient coefficient
+identity.
+
+PNT-DAI attachment contract:
+  PRT_SPARSE_RESTRICTION:
+    prove that the PNT-DAI prime-response sum is unchanged at its
+    required normalized scale when restricted to the PRT prime-root
+    set, or quantify the omitted image contribution as o(X).
+
+This contract is only needed if the selected PNT-DAI test actually
+uses the prime-root subset / Bernoulli localizer. The current
+PNT-DAI Dirichlet-series receiver is indexed over all n and prime
+specialization over all primes; PRT is therefore an optional
+sparsification/localization provider, not a mandatory dependency.
+
+What it could supply:
+  Removal of a thin exceptional prime image while preserving a
+  normalized prime sum, and a rational-versus-irrational Bernoulli
+  detector for a specified phase sequence.
+
+What it does not supply:
+  - AHVR prime-power moment reconstruction;
+  - arbitrary P-gradient coefficient recovery;
+  - PrimeRowsIndependent for the canonical OZDI rows;
+  - relation-sensitive PNT-DAI admission.
+
+### 25.5 Four-provider interface join
+
+The intended candidate architecture is:
+
+  Mangoldt:
+    exact coefficient normalization
+      -> P-gradient Dirichlet series;
+
+  AHVRPNT:
+    actual principal prime-power moments and spectral response
+      -> prime-power representation of that series;
+
+  Montgomery:
+    quantitative uniform prime-error / grade estimates
+      -> candidate control of P-dependent tests;
+
+  PRT:
+    optional sparse prime-root restriction
+      -> negligible exceptional-set correction / phase detector.
+
+The desired final theorem remains:
+  CX_PNT
+    -> RelationImpliesMomentAnnihilation(D).
+
+A possible sufficient provider package may be stated as:
+
+  PNT_DAI_PROVIDER_PACKAGE :=
+    MangoldtCoefficientIdentity
+    + ActualPrincipalAHVRInstance
+    + PGradientResponseCompatibility
+    + (when the test requires it) MontgomeryUniformity
+    + (when the root-restricted test is used) PRTSparseRestriction
+    + RelationSensitiveResponseAnnihilation.
+
+The last item is the decisive theorem, not a consequence of merely
+listing the four providers. It must be derived from the combined
+arithmetic/spectral estimates with explicit test class, normalization,
+error exponent, and uniformity.
+
+### 25.6 Non-conflation rules
+
+1. Mangoldt is coefficient arithmetic; it is not the PNT error theorem.
+2. AHVRPNT is prime-power/spectral reconstruction; its fixed-test
+   theorem is not a moving P-gradient estimate.
+3. Montgomery is a quantitative prime-error theorem under its stated
+   roots; it is not a universal polynomial-phase estimate.
+4. PRT is a prime-root sparse-set theorem/detector; it is not a
+   theorem about every prime or every prime power.
+5. The four providers do not by themselves imply
+   Relation(P) -> moment annihilation.
+6. The existing conditional receiver still requires the explicit
+   PrimeRowsIndependent hypothesis unless a new proof replaces it.
+7. No source name or conditional capstone is evidence of a current
+   native worker pass.
+
+### 25.7 Current attachment status
+
+| Candidate | What is already available | Missing attachment |
+|---|---|---|
+| Mangoldt | Exact Mathlib/source coefficient identities; abstract finite reconstruction | Concrete principal AHVR instance in consumer |
+| AHVRPNT | Pinned prime-power moments and principal fixed-test reconstruction | P-gradient moving-test / relation-sensitive adapter |
+| Montgomery | B-Tier ordinary and graded conditional architectures | AM128 roots and P-gradient grade identification |
+| PRT | GGDMRH on-paper sparse-root and Bernoulli detector derivation | Exact PRT source artifact and PNT-DAI response restriction |
+
+No theorem is promoted by this section. The four providers are
+candidate attachments to the PNT-DAI analytical transfer.
+
+Remaining WX endpoints: 3
