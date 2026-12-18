@@ -64,8 +64,12 @@ theorem singleRowTermIdentity_derived :
   · simp [principalMomentTerm, pGradientRowFunction]
   · simp only [principalMomentTerm, LSeries.term_of_ne_zero hn,
       principalMoment_logMul, pGradientRowFunction, if_neg hn]
-    rw [Complex.cpow_add s (2 * i.1 + 3 : ℂ)
-      (Nat.cast_ne_zero.mpr hn)]
+    have hpow :
+        (n : ℂ) ^ (s + (2 * i.1 + 3 : ℂ)) =
+          (n : ℂ) ^ s * (n : ℂ) ^ (2 * i.1 + 3 : ℂ) :=
+      Complex.cpow_add s (2 * i.1 + 3 : ℂ)
+        (Nat.cast_ne_zero.mpr hn)
+    rw [hpow]
     rw [← neg_one_mul (Complex.log (n : ℂ)), mul_pow]
     simp only [div_eq_mul_inv, mul_inv_rev, mul_assoc, mul_comm, mul_left_comm]
     ring
@@ -103,7 +107,7 @@ theorem predecessorCoefficientIdentity_derived :
       have hlog :
           Complex.log (j : ℂ) = (Real.log (j : ℝ) : ℂ) := by
         rw [← Complex.ofReal_natCast, Complex.ofReal_log (by positivity)]
-      rw [hlog, Complex.cpow_neg]
+      rw [hlog]
       simp only [Complex.cpow_natCast, div_eq_mul_inv]
       push_cast
       ring
@@ -222,13 +226,15 @@ theorem finiteMomentFubini_of_summability
     intro i hi
     have hshift : 1 < (s + (2 * i.1 + 3 : ℕ)).re := by
       rw [Complex.add_re]
-      have hnonneg : 0 ≤ ((2 * i.1 + 3 : ℕ) : ℂ).re := by positivity
+      have hnonneg : 0 ≤ ((2 * i.1 + 3 : ℕ) : ℂ).re := by
+        exact_mod_cast (Nat.zero_le (2 * i.1 + 3))
       linarith
     have h := hMomentSummable i.2 (s + (2 * i.1 + 3 : ℕ)) hshift
     simpa [row, smul_eq_mul, mul_assoc] using
       h.const_smul (gradient P i * ((-1 : ℂ) ^ i.2))
-  simpa [row] using
-    (Summable.tsum_finsetSum (s := P.vars) (f := row) hrows)
+  change (∑' n : ℕ, ∑ i ∈ P.vars, row i n) =
+    ∑ i ∈ P.vars, ∑' n : ℕ, row i n
+  exact Summable.tsum_finsetSum (s := P.vars) (f := row) hrows
 
 /-- The P-gradient Dirichlet coefficient sequence is absolutely
 summable at s=2. This follows by finite summation of the individually
@@ -245,7 +251,6 @@ theorem pGradientDirichletCoeff_summable (P : Poly) :
     have hs : 1 < (((2 : ℂ) + (2 * i.1 + 3 : ℕ)).re) := by
       rw [Complex.add_re]
       norm_num
-      positivity
     have h := principalMomentSummability_derived i.2
       ((2 : ℂ) + (2 * i.1 + 3 : ℕ)) hs
     simpa only [smul_eq_mul, mul_assoc] using
@@ -306,7 +311,7 @@ theorem finiteMomentInterchange_of_fubini
     apply Finset.sum_congr rfl
     intro i hi
     rw [D.moment_eq_dirichlet i.2 (s + (2 * i.1 + 3 : ℕ)) (hshift i)]
-    rfl
+    simpa [principalMomentTerm]
   rw [hmoment]
   exact hFubini P s hs
 
@@ -322,6 +327,9 @@ theorem pGradientMomentReconstruction_of_finite_interchange
   intro P s hs
   have hInterchange :=
     finiteMomentInterchange_of_fubini D hFubini
+  change pGradientMomentCombination D P s =
+    pGradientVonMangoldtTransform P s
+  unfold pGradientMomentCombination
   rw [hInterchange P s hs]
   rw [pGradientVonMangoldtTransform]
   apply tsum_congr
