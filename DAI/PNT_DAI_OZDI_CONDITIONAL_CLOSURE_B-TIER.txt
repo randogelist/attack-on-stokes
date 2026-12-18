@@ -4029,4 +4029,60 @@ We do not need to prove a uniform-in-s P-dependent moving-test theorem as the fi
 This is a proof-engineering reduction, not a reduction in logical strength:
   full half-plane annihilation <-> positive integer shift-tail annihilation.
 
+================================================================================
+## 54. AHVR MOMENT-TEST VECTOR AS THE P-ADMISSION FUNCTIONAL DIRECTION
+================================================================================
+
+The existing P-admission source defines:
+  PFunctional(I,P,h) = sum_(i in I) gradient(P,i)*h(i).
+
+The DAI adapter now explicitly defines the distinguished AHVR test vector:
+  ahvrMomentTangent(D,s,i)
+    := (-1)^i.2 * D.moment(i.2,s+2*i.1+3).
+
+Its finite pairing is:
+  ahvrMomentTangentPairing(D,P,s)
+    := sum_(i in P.vars) gradient(P,i)*ahvrMomentTangent(D,s,i).
+
+The new Lean identities are:
+  ahvrMomentTangentPairing_eq_momentCombination;
+  PNT_DAI_iff_AHVRMomentTangentAnnihilation.
+
+Thus:
+  pGradientMomentCombination(D,P,s)
+    = ahvrMomentTangentPairing(D,P,s),
+
+and PNT-DAI is exactly annihilation of this distinguished test
+direction by the finite P-functional.
+
+This matches the defining finite-sum shape of
+  Secondgen.Admission.PFunctional
+under the already documented coordinate identification:
+  Index = ℕ×ℕ;
+  Poly = MvPolynomial Index ℚ;
+  zetaJet = OZDI.jet after unfolding;
+  evaluated gradients agree after unfolding.
+
+Package-boundary qualification:
+  The new DAI module does not import the separate Secondgen Lake
+  package. It proves the exact pairing identity on the FDSN/OZDI
+  coordinate types. A cross-package theorem importing
+  Secondgen.Admission.PFunctional remains a separate integration
+  step; do not silently merge the two Lake dependency closures.
+
+Crucial geometric qualification:
+  ahvrMomentTangent is presently a distinguished test vector.
+  It is not yet proved to be the tangent of an admissible FDSP/GP
+  deformation through the numerical zeta point. Therefore the
+  identity does not derive annihilation from P(Z)=0. Relation
+  persistence, or a separate analytic rigidity theorem, remains
+  necessary.
+
+Source:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/
+    AHVREulerGermIntertwiner.lean
+
+Evidence:
+  Source published and read back; no native Lean/Lake/kernel check.
+  No worker result or evidence promotion.
 Remaining WX endpoints: 3
