@@ -3120,3 +3120,32 @@ are superseded. The AHVR zero-ordinate formula for F_P(2j) must use
 sum a_(k,m) zeta^(m)(2j+2k+3), with no extra sign.
 
 Remaining WX endpoints: 3
+
+
+## 46. Exact SOLOBOLO Gram-tail resolvent representation of PFA
+
+For Re(s)>1 define
+  psi_s(x)=(-log x)^((s-1)/2)/sqrt(Gamma(s)),
+  G_s(N)=<S^N psi_s,psi_s>_(L2(dx/(1-x)))
+        =sum_(n>=N+1)n^(-s).
+Then G_s(N)-G_s(N+1)=(N+1)^(-s).
+
+Set
+  K_s(z)=sum_(N>=0)
+      [G_s(N)-G_s(N+1)]/[1-z/(N+1)^2].
+For |z|<1,
+  K_s(z)=sum_(n>=1)n^(-s)/(1-z/n^2)
+        =sum_(j>=0)z^j zeta(s+2j).
+
+Therefore, with the canonical coefficient convention,
+  H_P(z)=sum_(k,m)a_(k,m)(P)
+       [partial_s^m K_s(z)]_(s=2k+3).
+
+This is an exact all-natural PFA/ SOLOBOLO Gram-tail resolvent identity.
+It is separate from the AHVR Mangoldt transform, which inserts
+Lambda(n). The RH-conditional rational-test cutoff theorem does not
+by itself identify K_s with an AHVR zero-side resolvent.
+
+The relation-sensitive square-pole admission remains open.
+
+Remaining WX endpoints: 3
