@@ -7289,3 +7289,250 @@ Active parent:
 Active WX endpoints in this parent: 8.
 
 Remaining WX endpoints: 8
+
+================================================================================
+58. TWENTY-FOURTH-PASS CROSS-INFERENCE — LIFT KINGS RATIONAL-PHASE ADMISSION TO DERIVATIVE OZDI
+================================================================================
+
+This pass identifies a potentially shorter route to the parent OZDI
+goal. It uses the existing KINGS rational-phase contradiction directly,
+rather than trying to infer that an arbitrary Euler perturbation
+preserves a numerical relation.
+
+58.1 KEY OBSERVATION
+
+Let the full derivative coordinate family be
+  Z_(k,m)=zeta^(m)(2k+3),  k,m>=0.
+
+Suppose OZDI fails. Then there is a nonzero finite polynomial
+  P in Q[X_(k,m)]
+such that
+  P(Z)=0.
+
+The observable value
+  alpha=P(Z)
+is therefore rational (indeed zero).
+
+The KINGS rational-phase mechanism uses
+  exp(2*pi*i*alpha*(p-1)).
+For alpha=0 this phase is identically one for every prime p.
+More generally, if alpha=a/q is rational, it equals one whenever
+  p == 1 mod q.
+
+This is exactly the arithmetic collapse used in
+  kingsPhase_eq_one_of_rational_on_progression
+and
+  kings_rationalPhaseCollapse.
+
+Therefore a KINGS admission theorem for every nonconstant polynomial
+observable of the full derivative family would immediately contradict
+any nonzero polynomial relation.
+
+58.2 DERIVATIVE-KINGS OBSERVABLE SYSTEM
+
+Define the countable coordinate type
+  DerivIndex := N x N,
+with coordinate evaluation
+  derivJet(k,m)=zeta^(m)(2*k+3).
+
+For a finite-support polynomial F over Q[DerivIndex], define
+  alpha_F = eval(F, derivJet).
+
+Define the derivative KINGS prime phase
+  phase_F(p)=exp(2*pi*i*alpha_F*(p-1)).
+
+Define the corresponding progression-restricted logarithmic
+prime series/product using the same normalization as the existing
+PAdmissionOZI/KingsPrimeSeries implementation:
+  D_F,j(s) = sum_(p prime, p == 1 mod j!)
+                 phase_F(p) * w_F(p,s),
+where w_F is the exact existing KINGS prime weight and normalization.
+Do not invent a new weight: the derivative lift must reuse the
+source's KINGS normalization and initial Euler/log-derivative adapter.
+
+The derivative KINGS admission is:
+  DerivativePAdm_K(F):
+    forall J>=2, exists j>=J,
+      lim_(sigma downarrow 1)
+        (sigma-1) D_F,j(sigma)=0.
+
+The required strong provider is:
+  CX_DERIVATIVE_KINGS_ZERO_FREE_COFINAL:
+    for every nonconstant finite derivative polynomial F,
+    cofinally many factorial-modulus KINGS products admit the
+    specified zero-free continuation to Re(s)>1/2, with compatible
+    initial product and logarithmic-derivative identity.
+
+This is a new proposed CX interface, not an existing theorem or
+registered axiom.
+
+58.3 CONDITIONAL DERIVATIVE-KINGS OZDI THEOREM
+
+Assume:
+  (i) CX_DERIVATIVE_KINGS_ZERO_FREE_COFINAL;
+  (ii) the fixed-modulus untwisted KINGS PNT-AP Abelian provider;
+  (iii) the initial KINGS analytic adapter for the derivative
+       observable family;
+  (iv) the minimal-polynomial composition/observable receiver.
+
+Then for every nonconstant finite polynomial F in the derivative
+coordinates, alpha_F is irrational.
+
+Proof:
+  Assume alpha_F=a/q in Q.
+  Choose j in the cofinal KINGS admission sequence with q | j!.
+  On primes p == 1 mod j!,
+    exp(2*pi*i*alpha_F*(p-1))=1.
+  Hence the twisted KINGS logarithmic-derivative series collapses
+  exactly to the untwisted progression series.
+  The untwisted PNT-AP Abelian provider gives normalized residue 1.
+  The cofinal zero-free/strong-KGRH admission gives normalized residue
+  0 along the selected cofinal sequence.
+  Contradiction.
+
+Thus:
+  CX_DERIVATIVE_KINGS_ZERO_FREE_COFINAL
+    + KINGS_INITIAL_ANALYTIC_ADAPTER
+    + KINGS_PNT_AP_ABELIAN
+    -> OZDI.
+
+This is a conditional route to the actual derivative-family target.
+It does not require the canonical PFunctional or the prime-local
+response annihilation theorem as intermediate endpoints.
+
+58.4 RELATION TO THE EXISTING VALUE-ONLY KINGS PACKAGE
+
+Existing package:
+  Irrationality-operator/PAdmissionOZI/
+
+Its concrete observable system is the value-only family
+  {zeta(2k+3): k>=0}.
+
+Its exact rational-phase collapse and strong-to-weak Abelian receiver
+are indexed in Sections 37 and 43.
+
+The derivative lift changes:
+  - the coordinate type from N to N x N;
+  - the polynomial carrier to finite-support polynomials on N x N;
+  - the evaluation map to iterated zeta derivatives;
+  - the initial analytic adapter to the derivative-coordinate
+    observable system.
+
+The prime progression argument itself is unchanged.
+
+Consequently:
+  value-only KINGS OZI is a specialization of the proposed
+  derivative-KINGS theorem, but the reverse direction is not available.
+
+58.5 HOW AHVRPNT / GP COULD PROVIDE THE STRONG INPUT
+
+The derivative-KINGS theorem moves the difficult obligation to
+  CX_DERIVATIVE_KINGS_ZERO_FREE_COFINAL.
+
+Potential provider chain:
+  GP mixed moments
+    -> exact derivative-jet arithmetic coordinates
+    -> AHVR logarithmic-moment representation
+    -> HVR positive resolvent / analytic continuation
+    -> zero-free continuation for derivative-KINGS products.
+
+This is only a provider hypothesis. The AHVRPNT zero-counting
+reconstruction for Dirichlet L-functions does not automatically imply
+zero-free continuation of the new KINGS products. An explicit
+Euler-product/analytic-continuation identification and zero-free
+argument is required.
+
+The fixed-modulus PNT-AP Abelian provider also remains explicit.
+It is not supplied by the KINGS zero-free continuation alone.
+
+58.6 COMPARISON WITH THE PRIME-LOCAL RESPONSE ROUTE
+
+Route A — local response:
+  numerical relation
+    -> [OPEN relation-to-response annihilation]
+    -> R_P(q)=0 on primes
+    -> prime-local response independence
+    -> contradiction.
+
+Route B — derivative KINGS:
+  numerical relation P(Z)=0
+    -> rational polynomial observable alpha_P=0
+    -> [conditional derivative-KINGS cofinal admission]
+    -> rational phase collapse on factorial progressions
+    -> conflict with untwisted PNT-AP Abelian residue
+    -> contradiction.
+
+Route B has a cleaner relation-sensitive step: P(Z)=0 itself supplies
+the rational phase. It does not need to assert that an arbitrary
+deformation preserves the relation.
+
+However, Route B requires a strong zero-free continuation theorem
+for every finite derivative-polynomial KINGS observable. This may
+be a stronger provider than the relation-sensitive PFA bridge.
+Compare the exact assumptions before selecting it as the primary
+route.
+
+58.7 PROPOSED LEAN INTERFACE
+
+Suggested module:
+  DAI/Spine/DerivativeKINGS.lean
+
+Proposed declarations:
+  DerivativeObservable
+  derivativeJetEval
+  derivativeKINGSPhase
+  DerivativeKINGSProduct
+  DerivativeKINGSInitialAdapter
+  DerivativeStrongKGRHZeroFreeCofinal
+  DerivativeWeakKINGSAdmission
+  derivative_kings_rationalPhaseCollapse
+  derivative_weakKings_implies_OZDI
+  ozdi_of_derivativeStrongKGRH_and_PNT_AP
+
+These names are proposed. No such module or declarations were located
+or created in this pass.
+
+58.8 SCOPE AND EVIDENCE STATUS
+
+The conditional proof composition is mathematically straightforward
+once the derivative-KINGS providers are supplied. The central
+unproved content is the universal finite-derivative-polynomial
+zero-free continuation input and its analytic adapter.
+
+This is not an unconditional proof, not an A-Tier theorem, and not
+evidence that the required zero-free continuation follows from RH,
+AHVRPNT, or GP moment positivity.
+
+No existing WX endpoint is closed. The route is recorded as a
+candidate alternative derivation of the OZDI terminal objective.
+
+================================================================================
+59. TWENTY-FOURTH-PASS STATUS
+================================================================================
+
+New cross-inference:
+  A numerical derivative-family polynomial relation gives a rational
+  KINGS phase parameter immediately. The existing rational-phase
+  collapse argument can therefore be lifted to the derivative family
+  if its strong zero-free continuation provider is generalized.
+
+Potential simplification:
+  This route avoids the invalid implication
+    numerical relation -> arbitrary Euler perturbation response zero.
+  It instead uses rationality of the polynomial observable itself.
+
+Open:
+  derivative-family KINGS initial analytic adapter;
+  cofinal zero-free continuation for every finite derivative polynomial;
+  fixed-modulus PNT-AP Abelian provider;
+  exact source/worker verification of any resulting implementation.
+
+No Lean execution, worker result, kernel audit, or evidence promotion
+is claimed. The active parent target remains unchanged.
+
+Active parent:
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints in this parent: 8.
+
+Remaining WX endpoints: 8
