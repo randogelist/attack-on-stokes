@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.AlgebraicIndependent.Basic
 import Mathlib.RingTheory.Algebraic.Basic
 import Mathlib.FieldTheory.IntermediateField.Basic
+import Mathlib.Algebra.Algebra.Tower
 import Mathlib.Algebra.MvPolynomial.Eval
 import OZDI.Spine.Receiver
 
@@ -30,7 +31,8 @@ universe u
 
 variable {ι : Type u}
 variable (K : Type*) [Field K] [Algebra ℚ K]
-variable (B : IntermediateField ℚ K)
+variable (B : Type*) [Field B] [Algebra ℚ B] [Algebra B K]
+  [IsScalarTower ℚ B K]
 variable (f : ι → K)
 variable (x : ι → ℂ)
 
