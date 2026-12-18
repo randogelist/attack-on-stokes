@@ -4703,3 +4703,150 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Section 71.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+72. CORRECTED SIGN AND TWO-CHANNEL AHVR DETERMINANT-JET FACTORIZATION
+================================================================================
+
+This section corrects the sign convention in the completed-zeta
+decomposition and gives a convergent split of the PNT-DAI response.
+
+Let
+  R_xi(s):=xi'(s)/xi(s),
+  C_arch(s):=1/s+1/(s-1)-(log pi)/2+digamma(s/2)/2.
+
+The completion identity is
+  R_xi(s)=C_arch(s)+zeta'(s)/zeta(s).
+
+Since
+  L(s):=-zeta'(s)/zeta(s),
+the correct formula is
+  L(s)=C_arch(s)-R_xi(s).
+
+Any earlier formula in this focused dossier stating
+  L=R_xi-C_arch
+is sign-reversed and is superseded by this section. The Mangoldt
+Dirichlet series remains
+  L^(m)(s)=sum_(n>=2)Lambda(n)(-log n)^m/n^s
+in Re(s)>1.
+
+Let A_xi=(1/2)I+i*Gamma on the principal occurrence space and
+  R_k(s):=(s+s_k-A_xi)^(-1),
+  s_k=2*k+3.
+
+The normalized Hadamard logarithmic derivative has the canonical
+paired form
+  R_xi(s+s_k)=B+Tr_pair R_k(s),
+where B and the pairing convention are fixed by the completed-xi
+normalization.
+
+For m>=1, differentiation removes the constant and the paired
+regularization:
+  R_xi^(m)(s+s_k)
+    =(-1)^m*m!*Tr(R_k(s)^(m+1)).
+The trace is absolutely convergent because
+  sum_gamma |s+s_k-1/2-i*gamma|^(-m-1)<infinity
+for m>=1, by the zero-count estimate N(T)=O(T log T).
+The operator R_k(s)^(m+1) is trace class for m>=1.
+
+72.1 EXACT PNT-DAI SPLIT
+
+Recall
+  C_P(s)=sum_(k,m) a_(k,m)(P)L^(m)(s+s_k).
+
+Using L=C_arch-R_xi:
+  C_P(s)
+    =A_P^arch(s)
+      -sum_k a_(k,0)(P)R_xi(s+s_k)
+      -sum_(k,m>=1)a_(k,m)(P)R_xi^(m)(s+s_k),
+where
+  A_P^arch(s):=sum_(k,m)a_(k,m)(P)C_arch^(m)(s+s_k).
+
+Define the trace-class higher-jet operator
+  K_P^hi(s)
+    :=-sum_(k,m>=1)
+         a_(k,m)(P)*(-1)^m*m!*R_k(s)^(m+1).
+
+The sum is finite over the support of P, and every summand is
+trace class away from the translated zero divisor. Hence K_P^hi(s)
+is trace class and depends meromorphically on s in trace norm on
+compact subsets avoiding its poles.
+
+Then
+  C_P(s)
+    =A_P^arch(s)
+      -sum_k a_(k,0)(P)R_xi(s+s_k)
+      +Tr K_P^hi(s).
+
+This is the exact two-channel AHVR representation:
+  value channel (m=0): canonical paired resolvent / completed-xi
+                       logarithmic derivative;
+  higher-jet channel (m>=1): absolutely convergent trace-class
+                             resolvent powers.
+
+72.2 FREDHOLM DETERMINANT FOR THE HIGHER-JET CHANNEL
+
+Because K_P^hi(s) is trace class, define
+  Delta_P^hi(s,t):=det(I+t*K_P^hi(s)).
+
+For fixed s away from the translated zero divisor, this is entire
+in t and
+  partial_t log Delta_P^hi(s,t)|_(t=0)
+    =Tr K_P^hi(s).
+
+Therefore
+  C_P(s)
+    =A_P^arch(s)
+      -sum_k a_(k,0)(P)R_xi(s+s_k)
+      +partial_t log Delta_P^hi(s,t)|_(t=0).
+
+This is a genuine full-space Fredholm determinant for the higher
+derivative coordinates. It does not require taking a divergent
+ordinary trace of the first resolvent.
+
+The m=0 channel remains the canonically normalized paired trace.
+On a zero-free simply connected domain it is also the logarithmic
+derivative of the local product
+  product_k xi(s+s_k)^(-a_(k,0)(P)),
+but this product is generally branch-valued for noninteger complex
+coefficients. Its logarithmic derivative is single-valued.
+
+72.3 LOCAL POLE CONTENT
+
+The trace-class determinant jet represents the higher-order
+resolvent poles exactly. It does not make them disappear.
+At a translated zero, the order-m derivative coordinate still has
+pole order m+1 in C_P.
+
+The determinant identity is therefore a representation of the
+PNT-DAI response, not a local-pole admission theorem.
+
+A scalar meromorphic determinant in s with
+  C_P=partial_s log Delta + holomorphic
+would still be impossible when higher-order poles are present.
+The valid construction is the auxiliary t-derivative above, with
+the separate m=0 paired-resolvent channel.
+
+72.4 STATUS AND CORRECTIONS
+
+Derived on paper:
+  - corrected sign L=C_arch-R_xi;
+  - trace-class property of all higher resolvent powers m>=1;
+  - exact two-channel PNT-DAI decomposition;
+  - full-space Fredholm determinant for the higher-jet channel;
+  - local completed-xi product representation for the m=0 channel
+    on a chosen zero-free branch.
+
+Still open:
+  - a P-dependent AHVR identity deriving local removability from
+    P(Z)=0;
+  - rational-scaling compatibility of the complete two-channel
+    object as a meromorphic AHVR realization;
+  - any implication from the determinant representation itself
+    to vanishing of the P-gradient.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Section 72.
+
+Remaining WX endpoints: 1
