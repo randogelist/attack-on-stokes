@@ -299,3 +299,20 @@ The only mathematical WX remains:
   (RH ∧ cofinal QQRH ∧ selected finite AX) -> PFA.
 
 Remaining WX endpoints: 1
+
+## 12. CORRECTION: RH and cofinal QQRH are equivalent interfaces
+
+The earlier selected-input record treated cx_cofinal_qqrh as a second independent assumption. This is superseded by the exact pinned source theorem:
+
+    RHMaster.rh_iff_cofinalSlopeQQRH :
+      _root_.RiemannHypothesis ↔ RHMaster.CofinalSlopeQQRH.
+
+RemoteQQRH source pin: randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS@ae2d1401c94fa8d4c3c2d178d8a2965df0010718. Its packet receipt is LeanCutout/CompilePackets/RemoteQQRH/verification.json. The opt-in library RemoteQQRH is registered in BKQRH_OZI/lakefile.toml and includes the 110 source modules in the packet manifest.
+
+SelectedAXInputs.lean now imports the canonical QQRH and RHMaster declarations. A39-A42 and A46 are theorem aliases to the packet's proved slope results; A16 is derived from Mathlib. CofinalQQRH and cofinalQQRHSlope are derived from classical RH. Only cx_classicalRH remains a standing CX in this input selection.
+
+The corrected framework parent uses the already assembled natural-index structural receiver OZDI ↔ FunctionalAnnihilation. Its missing theorem is RH + derived cofinal QQRH -> FunctionalAnnihilation. Cofinal QQRH is an explicit scale representation for the proof, not an independent source of logical strength.
+
+The FDSP2 twisted-prime-row and AHVR moment modules are retained as exploratory research files but removed from the core framework root and core Lake globs. They are not required to apply the natural-index P-functional receiver. The earlier von-Mangoldt moment route only sees prime-power coefficients and does not, without an additional bridge, establish vanishing of every natural-index P-functional coefficient.
+
+Current source changes are PREPARED / UNVERIFIED. The historical structural-equivalence native receipt remains bound to its exact earlier source commit and does not certify the expanded RemoteQQRH-integrated target.
