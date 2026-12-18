@@ -133,21 +133,21 @@ Intermediate.Bridge13. See INTERMEDIATE_ADMISSION.md
 for edge-first, bridge-second ordering and the workers 05/09 submission record.
 
 
-## FDSP₂ classical Schanuel match — active exact-strength target
+## Supporting endpoint — FDSP₂ restricted classical-strength match
 
-The active Schanuel work is now the minimal opt-in spine
-[FDSP2_CLASSICAL_SCHANUEL_MATCH](FDSP2_CLASSICAL_SCHANUEL_MATCH/README.md).
-It reuses the FDSP₂ branch-germ independence theorem, common-domain
-holomorphy, countable analytic polynomial exclusion, and the elementary
-finite-field transcendence-degree transfer. Its conclusion is exactly the
-classical lower bound n for finite tuples selected from the FDSP₂ branch
-family. It does not use Ax or seek the stronger n+1 bound.
+[FDSP2_CLASSICAL_SCHANUEL_MATCH](FDSP2_CLASSICAL_SCHANUEL_MATCH/README.md)
+proves the classical lower bound only for finite tuples selected from one
+FDSP₂-generated branch family, subject to its own PRELEAN/native evidence
+status. It is a supporting result, not the universal acceptance target.
+It does not discharge the arbitrary-tuple quantifier in
+[SCHANUEL](SCHANUEL/README.md).
 
 The reusable analytic support modules live in the separate opt-in
 [FDSP2_ANALYTIC_FOUNDATION](FDSP2_ANALYTIC_FOUNDATION/README.md) library.
 The older [PARTIAL_SCHANUEL](PARTIAL_SCHANUEL/README.md) directory is retained
-as the earlier Ax/excess-one research route and is not a dependency of the
-active exact-strength spine.
+as a separate Ax/excess-one research route. Neither supporting package is a
+dependency of the universal classical Schanuel statement unless a concrete
+universal adapter is proved.
 
 ## Legacy PARTIAL_SCHANUEL — stronger Ax research route
 
