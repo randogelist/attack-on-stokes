@@ -354,6 +354,50 @@ Consequently tightness and convergence of the empirical spectral
 measures remain separate WX obligations. No full limiting spectral
 law is asserted.
 
+
+
+## 8C. Exact leverage-score trace identity
+
+The child derivation is
+  FDSP2_GP_HVR_LEVERAGE_TRACE.md.
+
+For fixed finite I and truncation N, define the feature operator
+  (A_N x)_n = sqrt(n^(-3)) ⟨v_n,x⟩,
+so G_(I,N)=A_NᵀA_N and H_(I,N)=A_NᵀD_ΛA_N.
+
+When G_(I,N) is positive definite,
+  P_N=A_N G_(I,N)^(-1) A_Nᵀ
+is the orthogonal projection onto range(A_N). Its diagonal entries
+are the leverage scores
+  ℓ_(I,N)(n)=n^(-3)v_nᵀG_(I,N)^(-1)v_n.
+
+They satisfy
+  0≤ℓ_(I,N)(n)≤1,
+  Σ_(n≤N)ℓ_(I,N)(n)=d.
+
+Cyclicity of trace gives the exact identity
+  tr(G_(I,N)^(-1)H_(I,N))
+    =Σ_(n≤N)Λ(n)ℓ_(I,N)(n).
+
+Thus the empirical spectral first moment is the Λ-expectation
+under the normalized leverage distribution ℓ/d.
+
+For fixed I, the N→∞ Gram matrices converge and remain positive
+definite. The corresponding infinite feature operator is
+Hilbert-Schmidt, its range projection has diagonal ℓ_I(n), and
+  Σ_n ℓ_I(n)=d,
+  tr(G_I^(-1)H_I)=Σ_n Λ(n)ℓ_I(n).
+
+The remaining dimension-growth WX is exactly:
+  sup_d (1/d)Σ_n Λ(n)ℓ_(I_d)(n) < ∞ ?
+A uniform bound would imply tightness of the limiting empirical
+spectral measures. The elementary facts 0≤ℓ≤1 and Σℓ=d do not
+settle this because Λ is unbounded.
+
+PNT-based comparison of the Mangoldt and counting measures after
+logarithmic smoothing is a candidate route, but uniformity over
+growing polynomial feature spaces is not yet derived.
+
 ## 9. Evidence classification
 
 BX-01:
