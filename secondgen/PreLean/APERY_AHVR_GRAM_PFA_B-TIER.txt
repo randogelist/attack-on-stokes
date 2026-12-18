@@ -1,0 +1,163 @@
+APERY_AHVR_GRAM_PFA — B-TIER / PRELEAN LEDGER
+================================================
+
+Target: APERY_AHVR_GRAM_PFA
+Branch: main
+Research workspace: secondgen/
+Current mode: PRELEAN / static preparation
+Evidence: no secondgen native compilation or kernel verification
+
+CHECKPOINTS
+-----------
+
+P_ADMISSION
+  One common interface for arithmetic polynomial relations and the
+  functional/spectral data used to investigate them.
+
+P_COHERENCE
+  Compatibility of evaluation, Gram pairing, FDSP deformation, prime-local
+  resolvents, AHVRPNT representation, and admissible rank specializations.
+
+UNIVERSAL_P_REALIZATION
+  Faithful forward realization plus reconstruction on explicitly specified
+  arithmetic and spectral domains.
+
+GLOBAL_P_CLOSURE
+  Exact recovery of the specified arithmetic relation ideal.
+
+FOUNDATION 01 — APERY / GP MOMENTS
+----------------------------------
+
+For k,m >= 0:
+  Z[k,m] := zeta^(m)(2k+3).
+
+Define:
+  mu_GP := sum_{n>=1} n^(-3) delta_(n^(-2), log n).
+
+Then:
+  integral t^k x^m d mu_GP
+    = sum_{n>=1} (log n)^m / n^(2k+3)
+    = (-1)^m zeta^(m)(2k+3).
+
+Also:
+  mass(mu_GP) = zeta(3).
+
+The normalized measure mu_GP / zeta(3) is a probability measure.
+
+For v[k,m](t,x)=t^k x^m:
+  K[(k,m),(l,r)]
+    = (-1)^(m+r) zeta^(m+r)(2k+2l+6).
+
+For every finite coefficient family c:
+  c* K c = ||sum c[k,m] v[k,m]||^2_(L2(mu_GP)) >= 0.
+
+STATUS:
+  Moment identity: exact.
+  Gram positive semidefiniteness: exact.
+  Strict positive definiteness: WX; do not assume.
+  Apéry recurrence-to-mass approximation interface: classical value known,
+  but any quantitative use must specify its error bounds.
+
+FOUNDATION 02 — FDSP2 BOUNDARY JETS
+-----------------------------------
+
+Parent family:
+  F_A(s,t) = sum_{n>=1} A(t/n^2) n^(-s).
+
+For A(u)=1+sum_{j>=1} a_j u^j, under justified termwise differentiation:
+  partial_t^l F_A(s,0) = l! a_l zeta(s+2l).
+
+Therefore:
+  partial_s^m partial_t^l F_A(3,0)
+    = l! a_l zeta^(m)(2l+3).
+
+This is a candidate arithmetic coordinate extraction identity.
+
+CRITICAL SCOPE:
+  Parent FDSP2 Jet uses positive evaluation parameter lambda > 0.
+  t=0 is not a direct instance of the parent theorem.
+  Boundary extension and numerical specialization transfer remain WX.
+  Functional algebraic independence does not automatically imply algebraic
+  independence of the boundary values.
+
+FOUNDATION 03 — P-ADMISSION
+---------------------------
+
+For finite I and P in Q[X_alpha : alpha in I]:
+  ev_Z(P) := P((Z_alpha)_(alpha in I)).
+
+Relation ideal:
+  I_I := ker(ev_Z).
+
+For P in I_I:
+  grad_Z(P) := ((partial P / partial X_alpha)(Z))_(alpha in I).
+
+P-functional:
+  Pcal_P(h) := sum_alpha
+    (partial P / partial X_alpha)(Z) h_alpha.
+
+A minimal-total-degree nonzero relation in characteristic zero has at least
+one nonzero evaluated partial derivative. This does not show that the
+P-functional separates all admissible tangent directions.
+
+Polynomial products require a graded symmetric tensor or equivalent
+multiplicative evaluation construction.
+
+STATUS:
+  Definitions: ready for formal interface design.
+  P_ADMISSION theorem: not yet proved as a coverage or universal admission
+  result. Specify exactly what is admitted and by which map.
+
+FOUNDATION 04 — AHVRPNT / QQRH
+------------------------------
+
+AHVRPNT:
+  Need exact source theorem, coefficient domain, averaging functional,
+  normalization, convergence hypotheses, and polarization.
+
+Required bridge:
+  GP Gram pairing = transported AHVRPNT pairing.
+
+QQRH:
+  Must be an explicit assumption or separately proved provider.
+  Its required consequence is faithful nullspace/reconstruction on the
+  designated admitted subspace.
+
+Do not infer surjectivity or evaluation-functional transport from isometry.
+
+OPEN WX ENDPOINTS
+-----------------
+
+WX-01  FDSP2 t=0 boundary extension with mixed derivatives.
+WX-02  Functional-germ to numerical-specialization transfer.
+WX-03  Strict nondegeneracy of the finite GP Gram matrices, if required.
+WX-04  Exact AHVRPNT polarized Gram intertwiner.
+WX-05  Transport of polynomial evaluation through the spectral map.
+WX-06  QQRH faithful-nullspace theorem on the actual target domain.
+WX-07  KING/Royal Court rank-transfer theorem for the FDSP deformation map.
+WX-08  Full tangent separation / rank theorem needed by P-functional closure.
+WX-09  Exact relation-ideal completeness and global P-closure.
+
+No WX endpoint is promoted by naming, diagrams, or source preparation.
+
+NEXT PRELEAN TASKS
+------------------
+
+1. Verify parent FDSP2 coefficient indexing against its actual definitions.
+2. Inspect exact imports and public theorem signatures at a pinned source
+   revision.
+3. Define GP moment and finite Gram structures with the correct PSD claim.
+4. Define the finite polynomial relation ideal and P-functional.
+5. State AHVRPNT and QQRH adapters as explicit interfaces with assumptions.
+6. Produce an import-acyclic module plan.
+7. Only then author the Lean source candidate and admission harness.
+
+EVIDENCE
+--------
+
+Prepared source is not a proof.
+PRELEAN static review is not compilation.
+A native worker work pass is not final certification.
+No secondgen Lean target has been submitted or verified.
+
+Remaining WX endpoints: 9
