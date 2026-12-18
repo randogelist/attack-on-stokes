@@ -1650,3 +1650,340 @@ classification remains open.
 A-Tierability ready: NO.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+40. NEW OBSTRUCTION: COINCIDENT LEADING EXPONENTS AND COMPLETE JET FAMILIES
+================================================================================
+
+The finite polynomial-signature criterion in Section 29 is correct
+for a specified finite jet set I. It must not be silently upgraded
+to all derivative orders when two generators share the same leading
+decay exponent and frequency.
+
+Fix one common leading mode (lambda,tau). Suppose two generators have
+leading polynomial amplitudes P_1(X), P_2(X) in C[X], both nonzero.
+
+Their m-th derivative leading signatures are
+
+  X^m P_1(X),  X^m P_2(X),  m>=0,
+
+up to the harmless sign (-1)^m.
+
+Because C[X] is a principal ideal domain, let d=gcd(P_1,P_2) and
+write
+
+  P_1=d U,  P_2=d V.
+
+Then the nonzero polynomial identity
+
+  V(X)P_1(X)-U(X)P_2(X)=0
+
+is a finite linear combination of monomial shifts X^m P_1 and
+X^m P_2. Indeed, expand U and V into their finitely many monomials.
+
+Therefore the complete leading-signature jet family for these two
+generators is linearly dependent.
+
+CONSEQUENCE:
+  The full all-order polynomial Newton-rank condition cannot hold
+  inside a common (lambda,tau) block containing two nonzero polynomial
+  amplitudes.
+
+This is an obstruction to the leading-layer proof method, not a proof
+that the actual functions or their full arithmetic jet rows are
+dependent. Lower asymptotic layers may separate the generators after
+the leading cancellation.
+
+For a fixed finite jet set I, the polynomial-rank hypothesis in
+Section 29 remains meaningful and may hold. The obstruction concerns
+the complete collection of all derivative orders.
+
+================================================================================
+41. LAYERED QUOTIENT SEPARATION
+================================================================================
+
+We now define the correct all-order extension.
+
+Suppose each prime coefficient has a controlled polyhomogeneous
+expansion
+
+  a_j(p) ~ sum_(lambda in L_j)
+              p^(-lambda) P_(j,lambda)(log p),
+
+where:
+  - the union of exponent sets is locally finite below every
+    finite cutoff;
+  - the real exponents are ordered increasingly;
+  - each finite truncation has a remainder smaller than its last
+    retained layer by a stated positive power-saving;
+  - all coefficients at coincident exponents and frequencies
+    are grouped before taking ranks.
+
+For a finite jet relation with coefficients c_(j,m), define the
+layer polynomial
+
+  Q_lambda(X)
+    = sum_(j,m) c_(j,m)(-X)^m P_(j,lambda)(X).
+
+Let lambda_0 be the first exponent for which Q_lambda is nonzero.
+Dominant-term normalization shows that a prime-row relation can hold
+only if Q_lambda_0=0. Repeating at successive exponents gives
+
+  Q_lambda=0 for every asymptotic layer lambda.
+
+Thus the exact all-layer sufficient condition is:
+
+  if
+    [for every lambda, Q_lambda=0]
+      implies
+    [all c_(j,m)=0],
+
+  then the selected prime-coordinate jet rows are linearly independent.
+
+This condition is called LAYERED-NEWTON-JET-INJECTIVITY.
+
+It is a condition on the kernel of the full signature map, not merely
+on the first coefficient matrix.
+
+PROOF:
+  Assume a finite prime-row relation. Choose the first layer whose
+  grouped polynomial is nonzero. Normalize by its decay exponent
+  and logarithmic degree. The controlled remainder and every later
+  exponent layer vanish. The nonzero leading polynomial coefficient
+  survives, a contradiction. Hence every layer polynomial vanishes.
+  Layered-Newton-Jet-Injectivity then forces every relation coefficient
+  to vanish.
+
+For an infinite asymptotic expansion, this proof requires the stated
+finite-truncation remainder control at the first nonzero layer. It
+does not require summing the entire formal expansion without
+justification.
+
+================================================================================
+42. FREQUENCY-RESOLVED LAYERED SIGNATURES
+================================================================================
+
+When exponents are complex, write each mode as
+
+  p^(-sigma) exp(-i*tau*log p) P_(sigma,tau)(log p),
+
+where sigma is the real decay exponent and tau is the imaginary
+frequency.
+
+The layer order is:
+  1. smallest real decay exponent sigma;
+  2. greatest logarithmic degree at that sigma;
+  3. finite frequency packet at the surviving (sigma,degree).
+
+The FDSP2 source realizes this ordering through:
+  - Modes.mode_small and Modes.mode_exact;
+  - ModeSeparation.mode_slice_error;
+  - PrimeBoundary.primeFrequency_eq_zero;
+  - Remainder.row_remainder;
+  - Collection.collect_modes_at.
+
+For a general DAI family, frequency extraction is available only if
+the exact residue-class von-Mangoldt Abel hypotheses are established:
+the boundary pole/residue, vanishing of competing frequencies,
+boundedness on prime terms, and a summable majorant for the
+nonprime terms.
+
+A generic formal exponential sum is not enough.
+
+Define the full frequency-resolved signature map
+
+  Sig_I : C^I -> product_(sigma,tau) C[X]
+
+by
+
+  Sig_I(c)_(sigma,tau)
+    = sum_(j,m in I) c_(j,m)(-X)^m P_(j,sigma,tau)(X).
+
+If Sig_I is injective and the extraction/remainder hypotheses hold,
+then the prime-coordinate rows indexed by I are linearly independent.
+
+This is the general interface that the specialized FDSP2 proof
+suggests, but the arbitrary-family theorem remains WX-02.
+
+================================================================================
+43. ALL-ORDER MULTIGENERATOR CRITERION
+================================================================================
+
+THEOREM DAI-ALL-ORDER-LAYERED-CRITERION (on paper).
+
+Let (F_j)_(j in J) be Dirichlet-series functions with coefficient
+sequences a_j(n). Suppose:
+
+  (A) For every finite jet-label set I subset J x N_0, the prime
+      coefficients (-log p)^m a_j(p) have a controlled
+      frequency-resolved polyhomogeneous expansion.
+
+  (B) The finite-truncation remainder is smaller than the first
+      nonzero layer selected in any hypothetical finite relation.
+
+  (C) The full layered signature map Sig_I is injective for every
+      finite I.
+
+  (D) All finite jet expressions have a common absolute-convergence
+      half-plane, and the Dirichlet coefficient realization is
+      injective and derivation-preserving.
+
+Then every finite family of distinct analytic jets
+
+  {F_j^(m) : (j,m) in I}
+
+is algebraically independent over the constant field C. Consequently,
+the family (F_j) is differentially algebraically independent over C.
+
+PROOF:
+  (A)-(C) and successive dominant-layer/frequency extraction imply
+  prime-coordinate linear independence for every finite I.
+  DAI-CORE gives algebraic independence in the convolution algebra.
+  (D) transfers this to analytic jets. Every differential polynomial
+  uses only finitely many jets, so the complete family is
+  differentially algebraically independent.
+
+This theorem is a conditional all-order criterion. It is not a
+claim that every unbounded progression satisfies (A)-(D).
+
+================================================================================
+44. DISTINCT-EXPONENT BLOCKS VERSUS COINCIDENT-EXPONENT BLOCKS
+================================================================================
+
+The source of the rank condition can now be separated cleanly.
+
+CASE A — DISTINCT LEADING EXPONENTS:
+  Each generator has its own first exponent. For one generator,
+  the monomial shifts X^m P_j(X) are linearly independent. Dominant
+  exponent separation prevents cancellation between different
+  generators. This is the unconditional sufficient-condition
+  calculation of Sections 30-31 under their asymptotic hypotheses.
+
+CASE B — COINCIDENT EXPONENT, DISTINCT FREQUENCIES:
+  The frequency-resolved Abel receiver can separate distinct
+  frequencies, provided its exact boundary hypotheses hold.
+  Within each frequency block, logarithmic multiplicities still
+  require the appropriate rank condition.
+
+CASE C — COINCIDENT EXPONENT AND FREQUENCY:
+  Leading polynomial amplitudes of multiple generators have
+  dependent complete monomial-shift modules. The first layer alone
+  cannot establish all-order independence.
+  One must use lower asymptotic layers and prove injectivity of the
+  complete layered signature map.
+
+CASE D — EXACTLY COINCIDENT FULL SIGNATURES:
+  If the full coefficient signatures of two generators agree up to
+  a scalar, this signature method cannot distinguish them. A
+  different arithmetic receiver is required; no independence
+  conclusion follows from the signature data.
+
+This classification prevents the finite-jet theorem from being
+overstated as a universal all-order theorem.
+
+================================================================================
+45. NEW FINITE-JET / ALL-ORDER DISTINCTION
+================================================================================
+
+For each finite order cutoff M define
+
+  J_M = {(j,m): j in J, 0<=m<=M}.
+
+A finite-order result requires injectivity of Sig_I for each
+specified finite I subset J_M.
+
+An all-order differential-independence result requires this for
+every finite I subset J x N_0.
+
+These quantifiers are not interchangeable with a single leading
+matrix rank statement.
+
+For a common leading (lambda,tau) block containing two polynomial
+amplitudes, the complete leading-layer jet map has a nontrivial
+kernel by Section 40. It may still be possible for the full layered
+map to be injective because the lower layers distinguish the
+generators.
+
+Therefore the proper research target is not:
+  "all leading polynomial signatures are independent";
+
+it is:
+  "the complete asymptotic signature map, across all layers and
+   frequencies, is injective on every finite jet-label space."
+
+================================================================================
+46. UPDATED WX REGISTER
+================================================================================
+
+WX-01  UNBOUNDED_PROGRESSION_PRIME_SEPARATION
+  Partial sufficient class closed on paper in Sections 29-32:
+  eventually distinct real polynomial exponents with nonzero
+  leading prime polynomials and power-saving remainders.
+  Remaining: broader unbounded progressions and coincident-exponent
+  families.
+
+WX-02  GENERAL_CONFLUENT_PRIME_EXTRACTION
+  Now includes the frequency-resolved, all-layer extraction interface
+  of Sections 41-43. The specialized FDSP2 proof is a donor, not a
+  proof for arbitrary coefficient families.
+
+WX-03  RELATIVE_DIFFERENTIAL_FIELD_TRANSFER
+  Unchanged: prove the exact relative base-field/germ embedding and
+  derivation compatibility.
+
+WX-04  FDSP1_ARITHMETIC_COEFFICIENT_ADAPTER
+  Unchanged.
+
+WX-05  FDSP1_ALL_ORDER_PRIME_JET_RANK
+  Unchanged.
+
+WX-06  SPECTRAL_TO_PRIME_GRAM_RECOVERY
+  Unchanged.
+
+WX-07  KING_BASE_POINT_RELATION_TRANSFER
+  Unchanged.
+
+WX-08  EULER_FDSP_COMPATIBILITY
+  Unchanged.
+
+No WX endpoint is closed by the new obstruction analysis. WX-01 has
+a proved sufficient subclass; WX-02 now has a sharper acceptance
+criterion.
+
+================================================================================
+47. UPDATED LOCAL ENDPOINT INDEX
+================================================================================
+
+BX candidates on paper:
+  DAI_PRIME_DERIVATION;
+  DAI_PRIME_CRITERION;
+  DAI_FINITE_PRIME_MINOR;
+  DAI_SINGLE_GENERATOR_JET_RANK;
+  DAI_POLYHOMOGENEOUS_JET_SEPARATION;
+  DAI_DISTINCT_EXPONENT_JET_INDEPENDENCE;
+  DAI_EVENTUALLY_POLYNOMIAL_EXPONENT_PROGRESSION;
+  DAI_PRIME_SUPPORTED_MODEL;
+  DAI_LAYERED_NEWTON_JET_INJECTIVITY (conditional theorem);
+  DAI_ALL_ORDER_LAYERED_CRITERION (conditional theorem).
+
+The last two are complete conditional implications on paper, but
+their hypotheses are not established for a new general arithmetic
+family. Lean verification remains pending for all new DAI endpoints.
+
+================================================================================
+48. B-TIER FINAL STATUS
+================================================================================
+
+The new result is a precise obstruction to using only the first
+Newton layer for all derivative orders of multiple generators.
+The full layered signature map is the correct all-order condition.
+
+The distinct-exponent polynomial progression theorem remains a
+nontrivial sufficient class. Coincident-exponent cases now have an
+explicit next-layer recovery obligation.
+
+Active WX endpoints in this target: 8.
+A-Tierability ready: NO.
+
+Remaining WX endpoints: 8
