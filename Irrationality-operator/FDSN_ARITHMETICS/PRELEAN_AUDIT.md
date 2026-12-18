@@ -27,6 +27,13 @@ AlgebraicIndependent
 
 This is the full indexed jet family, not only a finite subfamily.
 
+## Layered source map
+
+- `main.lean` imports the two proof layers and is the Lake root.
+- `Spine/RelativeRank.lean` contains the full-family theorem and the zeta,
+  fixed-character, and germ-level specializations.
+- `Spine/FiniteRank.lean` contains only the finite rank corollary.
+
 ## Proof construction
 
 - Install the `IsDomain` instance using `generated_domain`.
@@ -50,9 +57,13 @@ The finite relative-rank corollary:
 2. The coercion from the `IsDomain` let-instance into the dependent
    `coefficientField` and `Ambient` expressions.
 3. The cardinal simplification from `Cardinal.mk (Fin n)` to
-   `(n : Cardinal)`.
+   `(n : Cardinal)`. The pinned Mathlib source declares
+   `AlgebraicIndependent.cardinalMk_le_trdeg` with a
+   `[Nontrivial R]` instance; confirm this instance is inferred for the
+   coefficient `IntermediateField` over `ℂ`.
 4. Lake registration and import resolution against the pinned Mathlib
-   4.33 dependency.
+   4.33 dependency, including the `FDSN_ARITHMETICS.main` root and both
+   `Spine` modules.
 
 No placeholder axiom, `sorry`, or `admit` is intentionally introduced.
 The source is not compiled, so this is not a verified absence-of-axioms
@@ -62,3 +73,11 @@ audit.
 
 PRELEAN only. No BX promotion, native worker submission, kernel
 verification, conditional-formal-closure signal, or final certification.
+
+The parent FDSP2 README records a historical R4 native pass, while the
+current `FDSP2_HYPERTRANSCENDENCE/main.lean` header still says it has not
+been submitted to a worker. Resolve that evidence-description discrepancy
+against the exact request-bound worker receipt before treating the parent
+build/cache as currently verified for this submission. The FDSN target's
+own result must be bound to its exact source commit, package, target, and
+explicitly assigned worker.
