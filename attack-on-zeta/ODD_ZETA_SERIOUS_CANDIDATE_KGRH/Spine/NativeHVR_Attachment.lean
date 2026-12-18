@@ -11,7 +11,7 @@ namespace AttackOnZetaSeriousCandidateKGRH
 
 /-- Unit-modulus Fourier kernel applied to a real spectral phase. -/
 def nativeHVRKGRHPhaseKernel (n : ℕ) (theta : ℝ) : ℂ :=
-  Complex.exp (-((((2 * Real.pi * (n : ℝ) * theta : ℝ) : ℂ) * Complex.I))
+  Complex.exp (-(((2 * Real.pi * (n : ℝ) * theta : ℝ) : ℂ) * Complex.I))
 
 /--
 The phase is now explicitly read from the existing HVR resolvent:
