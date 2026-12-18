@@ -31,4 +31,4 @@ Audit whether any existing endpoint or parameter map supplies a genuine universa
 
 - SCH-01: prove the finite-selection statement for every arbitrary Q-linearly independent finite tuple in C.
 
-SCH-B0 is B-Tier closed by [FINITE_SELECTION_BRIDGE.md](FINITE_SELECTION_BRIDGE.md); its Lean proof remains pending. SCH-00 remains CX. SCH-01 remains WX until a complete on-paper derivation of the universal theorem exists. No supporting endpoint is promoted by this register.
+SCH-B0 is B-Tier closed by [SCH-B0_FINITE_SELECTION.md](../Bridges/SCH-B0_FINITE_SELECTION.md); its Lean proof remains pending. SCH-00 remains CX. SCH-01 remains WX until a complete on-paper derivation of the universal theorem exists. No supporting endpoint is promoted by this register.
