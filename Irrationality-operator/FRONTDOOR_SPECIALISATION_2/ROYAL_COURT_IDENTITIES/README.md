@@ -74,6 +74,10 @@ See [CS08_CHARACTERWISE_TWIST_AND_FULL_CARRIER_INTERFACE.md](CS08_CHARACTERWISE_
 
 See [CS08_GENERIC_FINITE_BLOCK_AVOIDANCE_LEMMA.md](CS08_GENERIC_FINITE_BLOCK_AVOIDANCE_LEMMA.md). This supplies the generic finite-support and polynomial-renaming argument needed to turn the CS04 branch-avoidance output into algebraic independence over P×EnhancedIndex. It avoids incorrectly applying the DirichletLIndex-specialized recovery theorem.
 
+## CS08 analytical provider reduction
+
+See [CS08_ANALYTIC_PROVIDER_REDUCTION.md](CS08_ANALYTIC_PROVIDER_REDUCTION.md). It derives the exact mixed-jet digit formula from FDSP2's Mixed.mixed_eval and Weight.weight_iteratedDeriv_hasSum, identifies the ordinary prime-row donor, gives a uniform continuity majorant, and spells out the finite-product binary unisolvence argument. The new [CS08_ORDINARY_ROW_DONOR.lean](CS08_ORDINARY_ROW_DONOR.lean) isolates the restriction of FDSP2 prime_rows_independent to the ordinary rows with shift 2k+3. Both Lean files are prepared source only.
+
 ## CS08 native-facing full-carrier source
 
 The opt-in Lean adapter is [CS08_FULL_CARRIER_PERFECT_INDEPENDENCE.lean](CS08_FULL_CARRIER_PERFECT_INDEPENDENCE.lean). It defines the enhanced index, characterwise FDSP₂ readout, finite polynomial relation scheduler, and a conditional theorem applying the existing `cs04_countable_fusion` engine. The final theorem is conditional only on the explicit `CS08FullCarrierNowhereDense` provider plus the FRONTDOOR full-carrier topology facts, which are discharged in the source from existing compactness/perfectness declarations. The generic finite-support argument recovers algebraic independence on the resulting Cantor image.
