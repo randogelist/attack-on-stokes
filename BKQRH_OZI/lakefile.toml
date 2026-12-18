@@ -133,7 +133,7 @@ globs = ["BKQRH_DUAL_HB.main", "BKQRH_DUAL_HB.Spine.B01_NativeReceiver", "BKQRH_
 [[lean_lib]]
 name = "FDSN_OZDI_TRANSFER_PreLean"
 srcDir = "../Irrationality-operator"
-roots = ["FDSN_OZDI_TRANSFER.PreLean.main", "FDSN_OZDI_TRANSFER.PreLean.Framework.main"]
+roots = ["FDSN_OZDI_TRANSFER.PreLean.main", "FDSN_OZDI_TRANSFER.PreLean.Framework.main", "FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalAdmissionCheck"]
 globs = [
   "FDSN_OZDI_TRANSFER.PreLean.main",
   "FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence",
@@ -144,6 +144,11 @@ globs = [
   "FDSN_OZDI_TRANSFER.PreLean.Framework.main",
   "FDSN_OZDI_TRANSFER.PreLean.Framework.AnalyticalArithmeticClosure",
   "FDSN_OZDI_TRANSFER.PreLean.Framework.AdmissionCheck",
+  "FDSN_OZDI_TRANSFER.PreLean.Spine.PrimePowerMoments",
+  "FDSN_OZDI_TRANSFER.PreLean.Spine.PrimePowerAdmission",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.CXArithmeticRemainders",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalArithmeticClosure",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalAdmissionCheck",
 ]
 
 
