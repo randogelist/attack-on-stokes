@@ -4759,3 +4759,106 @@ alternative proof uses no imported PrimeRowsIndependent theorem.
 No change to the formal evidence register.
 
 Remaining WX endpoints: 3
+
+
+================================================================================
+59. SHARP ONE-SEQUENCE ADMISSION THRESHOLD (B-TIER DERIVATION)
+================================================================================
+
+Endpoint candidate: PNT_DAI_SHARP_SCALAR_DECAY_DETECTOR.
+Scope: finite nonempty support I; canonical arithmetic moment data;
+the corresponding PFA version with weight 1 is separate.
+Status: BX on paper; no new native check. Refines Sections 57–58.
+
+59.1 Support-dependent threshold.
+Use the coefficient rows r_n and x_n=n^(-2) of Section 57, with
+w(n)=Lambda(n) for PNT and w(n)=1 for PFA. Set d=|I|.
+The rows span C^d as proved in 57.1. Define N_I(w) as the least
+positive integer N for which r_1,...,r_N span C^d.
+Thus N_I(w)=n_d in the pivot flag of 57.2. It depends only on I and
+the specified channel, never on a hypothetical relation P.
+By the complete derivative-block zero count in Section 58, the first
+D=|J| distinct prime rows already span C^I: the full J square
+matrix on those primes is invertible, and restricting columns to I
+preserves column rank. Thus N_I(w)<=p_D for either channel.
+The explicit, not necessarily sharp, scale p_D^(2A) also suffices.
+
+For arbitrary g in C^d define
+  D_g(A)=sum_(n>=1) (r_n g) n^(-2A),  A>=1.
+For the Mangoldt channel and g=grad P(Z),
+  D_g(A)=pGradientMomentCombination(D,P,2A).
+In the ordinary channel this instead reads the ordinary zeta shifts.
+Both sums converge absolutely; in particular
+  K_g=sum_(n>=1)|r_n g| n^(-2) < infinity.
+
+59.2 Exact leading-coefficient limit with geometric error.
+If g!=0, choose the least q>=1 with r_q g!=0.
+The rank condition gives q<=N_I(w). Writing c_q=r_q g,
+  q^(2A) D_g(A)
+    = c_q + sum_(n>q) (r_n g)(q/n)^(2A).
+For A>=1,
+  |q^(2A)D_g(A)-c_q|
+    <= C(q,g) (q/(q+1))^(2(A-1)),
+  C(q,g)=sum_(n>q)|r_n g|(q/n)^2 < infinity.
+Hence q^(2A)D_g(A) -> c_q!=0 as A->infinity, and for all
+sufficiently large A,
+  |D_g(A)| >= (|c_q|/2) q^(-2A).
+
+59.3 One-sequence criterion.
+For any unbounded sequence A_j>=1 tending to infinity,
+  g=0
+    iff liminf_j N_I(w)^(2A_j) |D_g(A_j)| = 0.
+Proof: if g=0 the readout is zero. Otherwise the leading limit gives
+a positive limit |c_q| if q=N_I(w), or divergence to +infinity
+if q<N_I(w). This establishes the converse.
+In particular o(N_I(w)^(-2A_j)) on any such sequence suffices.
+No continuum of exact vanishing tests, no consecutive block,
+no RH and no prime-number asymptotic are required by this receiver.
+
+59.4 Sharpness.
+The rows strictly before N=N_I(w) span dimension d-1: the addition
+of one row increases rank by at most one, and N is minimal.
+Choose a nonzero vector g annihilating the first N-1 rows.
+Then r_N g!=0 by full rank at N. The first nonzero coefficient is
+q=N, so N^(2A)D_g(A)->r_N g.
+Consequently any slower exponential threshold B^(2A) with
+0<B<N would have B^(2A)|D_g(A)|->0 for this nonzero vector.
+The proposed scale is sharp among exponential scales for arbitrary
+finite-support gradients; no assertion that this extremal vector is
+an evaluated polynomial-relation gradient is needed or made.
+
+59.5 Relation-sensitive scalar-decay admission.
+For each finite nonempty I and nonzero P supported on I, require
+  P(Z_I)=0 -> liminf_j N_I(Lambda)^(2A_j) |M_P(2A_j)|=0
+for some sequence A_j->infinity (which may depend on P).
+Then grad P(Z_I)=0 by 59.3. A minimal-total-degree nonzero relation
+has a nonzero evaluated gradient in characteristic zero, contradiction.
+Thus this admission implies OZDI.Statement. Conversely OZDI makes
+its nonzero-relation premise vacuous. It is an exact equivalent
+receiver contract, not an easier theorem already furnished by AHVR.
+
+CORRECTION: Section 57's block detector is unnecessary if a provider
+delivers this sharp scalar decay. Exact zeros on an unbounded
+sequence are more than sufficient. Ordinary unscaled decay of M_P
+is automatic for arbitrary g and cannot establish admission.
+A bound O(N_I^(-2A)) alone is also insufficient by 59.4.
+
+59.6 Connection to the current source.
+- JointMomentBackend.lean: finite moment reconstruction and summability.
+- JointPrimeDetector.lean: cofinal-prime row separation.
+- JointClosure.lean: existing direct coefficient-recovery receiver.
+- AHVREulerGermIntertwiner.lean: M_P equals explicit correction minus
+  Euler-germ combination in the principal half-plane.
+Thus the open provider can be asked for a sharp cancellation bound
+between those last two quantities along a single real shift sequence.
+No bound of this strength is obtained merely from fixed-test AHVRPNT,
+positivity, or the Euler-germ identity.
+
+PreLean next: generic first-nonzero row-series coefficient limit;
+finite-rank minimal prefix; sharp scalar receiver; conditional minimal
+relation capstone. No source Lean module, compiler request or native
+receipt is claimed for this new result. No new CX added. No existing
+WX is discharged; the external AHVR provider and relation-sensitive
+admission remain open. The parent DAI register is unchanged.
+
+Remaining WX endpoints: 3
