@@ -90,3 +90,12 @@ Static source review has been completed for all ten modules. Corrections made:
 Static inspection confirmed the pinned import paths for the new A3, A6, A7 and A9 interfaces, and inspected the exact A4 `LSeries_iteratedDeriv` statement. This does not substitute for elaboration.
 
 Pre-fix result: all ten source modules reviewed; identified contract defects corrected. No Lean/Lake/kernel execution or worker submission was performed. Status remains PRE-LEAN-PREPARED, not compiled or A-Tier-verified.
+## Pre-fix round 2 — completed
+
+Second-pass review strengthened the source contracts for A1, A2, A3, A5, A6, A7, A9 and clarified the proof staging for A4, A8 and A10.
+
+Key corrections: general Euler decomposition components must themselves be homogeneous; Bell evaluation transports rational coefficients to complex values; Gram strict positivity requires feature injectivity; exponential-log separation is indexed by distinct exponent-degree pairs; repeated Stieltjes atoms must have their weights aggregated for residue statements; Hausdorff moment vanishing is stated on actual continuous monomial test functions; the resolvent family is restricted to an open resolvent domain; and the Fredholm module contains no tautological provider placeholder.
+
+All ten modules and their opt-in Lake roots remain present. The default target and Lean 4.33.0 package pin are unchanged.
+
+Round 2 evidence: static source and API inspection only. No Lean/Lake/kernel execution, worker submission, or CI request. No compilation or AX status is claimed.
