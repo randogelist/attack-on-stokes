@@ -37,14 +37,14 @@ def boundaryOddJetCoefficient
     (b : ℕ) (c : ℕ → ℕ) (j : BoundaryJet) (n : ℕ) : ℂ :=
   if n = 0 then 0 else
     (-Complex.log (n : ℂ)) ^ j.m *
-      iteratedDeriv j.l (weightFunction b c) 0 /
-        (n : ℂ) ^ (2 * j.l + 3)
+      iteratedDeriv j.l (weightFunction b c) 0 *
+        ((n : ℂ) ^ (2 * j.l + 3))⁻¹
 
 /-- The ordinary Dirichlet coefficient of ζ^(m)(2k+3). -/
 def oddZetaDirichletCoefficient (k m n : ℕ) : ℂ :=
   if n = 0 then 0 else
-    (-Complex.log (n : ℂ)) ^ m /
-      (n : ℂ) ^ (2*k+3)
+    (-Complex.log (n : ℂ)) ^ m *
+      ((n : ℂ) ^ (2*k+3))⁻¹
 
 /-- The nonzero diagonal scalar contributed by the l-th derivative
 of the FDSP2 entire weight at the origin. -/
@@ -60,10 +60,8 @@ theorem boundaryOddJetCoefficient_eq_scaled_zetaRow
     boundaryOddJetCoefficient b c ⟨m,k⟩ n =
       boundaryDiagonalScalar b c k *
         oddZetaDirichletCoefficient k m n := by
-  rw [boundaryOddJetCoefficient, oddZetaDirichletCoefficient,
-    boundaryDiagonalScalar, if_neg hn,
-    weight_iteratedDeriv_zero hb hc k]
-  simp only [if_neg hn]
+  simp [boundaryOddJetCoefficient, oddZetaDirichletCoefficient,
+    boundaryDiagonalScalar, hn, weight_iteratedDeriv_zero hb hc k]
   ring
 
 /-- The diagonal scalar is nonzero for every admissible FDSP2 code. -/
