@@ -700,3 +700,70 @@ The AdmissionCheck imports the framework root, which transitively imports the se
 Evidence boundary: this is a source candidate. The historical structural work-pass receipt does not cover this source revision or the RemoteQQRH-integrated target. A fresh request-bound native result is required. The RH-to-PFA relation-sensitive provider remains the sole mathematical WX.
 
 Remaining WX endpoints: 1
+
+
+## 27. Conditional P-ADMISSION arithmetic closure with explicit CX remainders
+
+A separate conditional formalization branch has been prepared.
+
+### Exact remainder assumptions
+
+- CX-PFA-01:
+  `CofinalQQRHToMomentAnnihilation M` — RH, cofinal QQRH and finite
+  arithmetic inputs force every numerical relation's principal
+  P-gradient moment transform to vanish.
+- CX-PFA-02:
+  `MomentAnnihilationToPrimeCoefficients M` — vanishing of the complete
+  moment transform recovers every prime-indexed P-gradient coefficient.
+- CX-PFA-03:
+  `PrimeCoefficientSeparation` — vanishing of all prime coefficients
+  forces the evaluated finite relation gradient to vanish.
+
+These are explicit axioms in
+`PreLean/Framework/CXArithmeticRemainders.lean`. They are CX inputs,
+not proofs and not promoted to BX/AX.
+
+The existing `cx_classicalRH` remains the sole RH input. Cofinal QQRH is
+derived from RH through the pinned
+`RHMaster.rh_iff_cofinalSlopeQQRH`; it is not duplicated as an independent
+axiom.
+
+### Conditional capstone
+
+`PreLean/Framework/ConditionalArithmeticClosure.lean` defines
+`P_ADMISSION_ARITHMETIC_CLOSURE` as the P-functional annihilation output
+and proves the conditional composition
+`P_ADMISSION_ARITHMETIC_CLOSURE_of_selected_CX`.
+The existing structural equivalence then yields `OZDI.Statement`.
+
+The selected capstone depends on the three named CX remainders plus
+`cx_classicalRH), and standard Lean axioms. The admission-check module
+contains `#print axioms` audits for each capstone.
+
+### CI registration
+
+The opt-in `FDSN_OZDI_TRANSFER_PreLean` library in `BKQRH_OZI/lakefile.toml`
+now includes:
+- `Spine.PrimePowerMoments`;
+- `Spine.PrimePowerAdmission`;
+- `Framework.CXArithmeticRemainders`;
+- `Framework.ConditionalArithmeticClosure`;
+- `Framework.ConditionalAdmissionCheck`.
+
+Exact module target:
+  +FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalAdmissionCheck:leanArts
+
+This is a prepared native CI target, not a reported build pass. The
+conditional theorem is expected to kernel-check if its source imports and
+proof composition elaborate. The CX assumptions remain unproved.
+
+Important scope limitation: the current `PrincipalMomentFamily` is an
+abstract parameter. The CI target checks the conditional PFA/OZDI
+composition for any family supplied with the three CX interfaces. It does
+not yet instantiate that family with the canonical principal AHVR moment
+data. That source-identification bridge remains explicit future work.
+
+The original unconditional theorem RH -> PFA remains the single active WX.
+The conditional target does not close it.
+
+Remaining WX endpoints: 1
