@@ -50,6 +50,10 @@ See [CS08_BINARY_UNISOLVENCE_ALL_SIGMA.md](CS08_BINARY_UNISOLVENCE_ALL_SIGMA.md)
 
 See [CS08_TAIL_RANK_EXPLICIT_SEPARATION.md](CS08_TAIL_RANK_EXPLICIT_SEPARATION.md). The coefficient relation is expanded as a Dirichlet series with polynomial-in-shift coefficients. A least-index argument gives an explicit exponentially decaying remainder, forcing each coefficient polynomial to vanish. Falling-factorial independence separates the t-derivative orders, and the existing FDSP2 prime-row theorem separates the remaining character/shift/log-derivative rows. This proves tail spanning and supplies arbitrarily late invertible digit blocks on paper; Lean formalization remains pending.
 
+## CS08 generic relation scheduler
+
+See [CS08_GENERIC_RELATION_SCHEDULER.md](CS08_GENERIC_RELATION_SCHEDULER.md). It specifies the direct full-carrier implementation: enumerate finite polynomials over the countable enhanced index, form their closed nowhere-dense relations on H(b,σ), and feed them to the existing generic cs04_countable_fusion. The resulting Cantor image is a compact perfect set carrying the jointly algebraically independent enhanced family. This avoids the arbitrary-perfect-subcarrier hypothesis of the higher-level CS04 wrapper.
+
 ## Reuse of the generic CS04 fusion core
 
 See [CS08_EXISTING_CS04_FUSION_REUSE.md](CS08_EXISTING_CS04_FUSION_REUSE.md) and [CS08_FULL_CARRIER_FUSION_CORRECTION.md](CS08_FULL_CARRIER_FUSION_CORRECTION.md). The lower-level cs04_countable_fusion is generic in the carrier and relation family and can be reused directly on the full compact perfect H(b,σ) carrier. The higher-level cs04_perfectFusion_native wrapper cannot yet be used, because it requires nowhere-density on every arbitrary perfect subcarrier. The enhanced index can be scheduled directly as a countable type; recoding into DirichletLIndex is optional. The frozen cardinal-spectrum root remains unchanged.
