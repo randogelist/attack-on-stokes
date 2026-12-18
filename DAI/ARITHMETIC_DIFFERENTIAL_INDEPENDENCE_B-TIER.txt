@@ -1639,3 +1639,14 @@ B-Tier conclusion:
   progressions now has a complete on-paper differential-jet
   independence derivation. The universal unbounded-progression
   classification and the spectral/KING transfers remain open.
+
+================================================================================
+B-TIER FINAL STATUS
+================================================================================
+
+Active WX endpoints in this target: 8.
+WX-01 has a derived sufficient-condition subclass; its universal
+classification remains open.
+A-Tierability ready: NO.
+
+Remaining WX endpoints: 8
