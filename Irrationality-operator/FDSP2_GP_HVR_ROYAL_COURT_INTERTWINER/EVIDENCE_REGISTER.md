@@ -15,6 +15,10 @@
 | S07 Royal Court | Binary unisolvence and full-carrier fusion route derived | Existing CS08 adapter source is prepared but not compiled; provider not implemented in Lean | None claimed |
 | S08 Closure | Exact public theorem statement and assembly graph frozen | Not compiled | None claimed |
 
+## P_ADMISSION strategic anchor
+
+P_ADMISSION is frozen as an external strategic identity, not as a proved theorem or S08 prerequisite. Existing source includes PAdmissionNode, PFunctional and GPFiniteGram. The current PAdmissionNode is witness-carrying: strict Gram positivity, Riesz coefficients and the Gram representation are supplied as fields; a general constructor from relation data is not established. The finite Gram constructor remains conditional on a strict-Gram cutoff, and relation persistence is a separate obstruction. The new compatibility endpoint P_ADMISSION_GP_HVR_COMPATIBILITY is not yet proved. In particular, canonical undeformed μ_GP and code-dependent S02 μ_(c,q) are not identified without a separate common-moment map.
+
 ## Parent evidence references
 
 - FDSP₂ source donor: FDSP2_HYPERTRANSCENDENCE/Spine/Family.lean, historical source ref c82cc4f4.
