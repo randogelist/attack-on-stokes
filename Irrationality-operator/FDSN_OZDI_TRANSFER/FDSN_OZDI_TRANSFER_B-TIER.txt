@@ -436,3 +436,51 @@ Open WX:
   (RH ∧ cofinal QQRH ∧ selected finite AX) -> PFA.
 
 Remaining WX endpoints: 1
+
+
+## 12. Prime-power arithmetic PreLean refinement (2026-12-18)
+
+Added:
+- PreLean/Spine/PrimePowerAdmission.lean
+- PreLean/PRIME_POWER_ADMISSION_PRELEAN.md
+
+Updated:
+- PreLean/RH_CofinalQQRH_To_OZDI.lean
+- BKQRH_OZI/lakefile.toml (opt-in module glob only; default target unchanged)
+
+The former opaque provider RHAndCofinalQQRHToPFA is removed from the
+capstone. It is split into two explicit interfaces:
+
+(1) CofinalQQRHPrimePowerControl:
+    RH + cofinal QQRH + finite arithmetic AX
+    -> for every numerical relation P and every prime q,
+       coefficient(P, q-1) = 0.
+
+This is the intended arithmetic output of the cofinal angular-scale branch.
+Its analytic route is the principal prime-power moment transform
+G_P(s) = sum_(k,r) a_(k,r)(P) (-1)^r M_r(s+2k+3),
+with M_r(s) = sum_(n>=2) Lambda(n)(log n)^r/n^s.
+Uniform contour bounds, explicit-formula truncation and Dirichlet
+coefficient recovery remain open.
+
+(2) PrimeToPFunctionalRigidity:
+    prime-indexed coefficient vanishing
+    -> PFunctional(P,z)=0 for every complex z.
+
+This is the separate arithmetic/analytic propagation into full P-functional
+annihilation.
+
+The new theorem pfa_of_cofinal_prime_power_control composes these two
+explicit bridges to produce FunctionalAnnihilation. The capstone then
+applies the historical passed OZDI ↔ PFA theorem.
+
+No new axiom, sorry, or hidden PFA/OZDI provider is introduced. The two
+bridges remain explicit theorem parameters. This is a more informative
+PreLean decomposition, not a proof of either bridge.
+
+Evidence:
+- old structural receiver: PASSED only at its exact historical source commit;
+- new prime-power module/capstone/Lake glob: PREPARED / UNVERIFIED;
+- no native worker request or Lean execution for this new revision.
+
+Remaining WX endpoints: 1
