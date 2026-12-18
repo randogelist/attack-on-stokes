@@ -38,7 +38,6 @@ theorem complex_exp_int_div_phase_eq_one
     rw [ht]
     push_cast
     field_simp [hqC]
-    ring
   rw [harg, Complex.exp_int_mul_two_pi_mul_I]
 
 /-- A rational polynomial-observable phase is one on a progression
@@ -48,8 +47,10 @@ theorem kingsPhase_eq_one_of_rational_on_progression
     (hqL : q ∣ L) (hclass : (p : ZMod L) = 1) :
     kingsPhase ((a : ℝ) / (q : ℝ)) p = 1 := by
   letI : NeZero L := ⟨by omega⟩
+  have hclass' : (p : ZMod L) = (1 : ZMod L) := by
+    simpa using hclass
   have hLdiv : L ∣ p - 1 :=
-    ((ZMod.natCast_eq_natCast_iff p 1 L).mp hclass).symm.dvd'
+    ((ZMod.natCast_eq_natCast_iff p 1 L).mp hclass').symm.dvd'
   have hqdiv : q ∣ p - 1 := Nat.dvd_trans hqL hLdiv
   unfold kingsPhase
   have hcast : (((a : ℝ) / (q : ℝ) : ℝ) : ℂ) =
@@ -57,7 +58,7 @@ theorem kingsPhase_eq_one_of_rational_on_progression
     simp
   rw [hcast]
   convert complex_exp_int_div_phase_eq_one a q (p - 1) hq hqdiv using 1
-  ring
+  ring_nf
 
 /-- The actual prime term in the KINGS logarithmic Euler series. -/
 def kingsPrimeTerm (α : ℝ) (L : ℕ) (s : ℂ) (p : ℕ) : ℂ :=
@@ -98,6 +99,7 @@ theorem kingsLogDerivativeSeries_eq_untwisted_of_rational
     (hqL : q ∣ L) (s : ℂ) :
     kingsLogDerivativeSeries ((a : ℝ) / (q : ℝ)) L s =
       kingsLogDerivativeSeries 0 L s := by
+  classical
   unfold kingsLogDerivativeSeries
   apply tsum_congr
   intro p
