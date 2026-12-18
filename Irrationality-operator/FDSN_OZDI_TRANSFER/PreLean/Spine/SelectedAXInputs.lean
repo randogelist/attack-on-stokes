@@ -67,6 +67,11 @@ slope inputs above do not imply it. -/
 def CofinalQQRH : Prop :=
   ∀ M : ℝ, 0 < M → ∃ m : ℝ, M ≤ m ∧ QQRHAt m
 
+/-- Additional user-authorized CX/AX input: cofinal existence of QQRH
+slopes. This is stronger than the finite A39-A42/A46 entries and is
+kept as a separate named assumption rather than derived from them. -/
+axiom ax_cofinal_qqrh : CofinalQQRH
+
 /-- Separate standing CX input requested for the analytical branch.
 This is not AX05: AX05 is an RH/theta-zero equivalence, not RH itself. -/
 axiom cx_classicalRH : _root_.RiemannHypothesis
@@ -85,6 +90,7 @@ structure Inputs where
   qqrhTen : QQRHAt 10
   qqrhEleven : QQRHAt 11
   qqrhBounded : ∀ {m : ℝ}, 1 ≤ m → m ^ 2 < 122 → QQRHAt m
+  cofinalQQRH : CofinalQQRH
   angularMasterQQRHThirteen : AngularMasterQQRHAt 13
   mangoldtDivisor : ∀ n : ℕ,
     (ArithmeticFunction.vonMangoldt *
@@ -98,6 +104,7 @@ def selected : Inputs where
   qqrhTen := ax40_qqrh_ten
   qqrhEleven := ax41_qqrh_eleven
   qqrhBounded := @ax42_qqrh_of_sq_lt_122
+  cofinalQQRH := ax_cofinal_qqrh
   angularMasterQQRHThirteen := ax46_angularMaster_qqrh_thirteen
   mangoldtDivisor := ax16_mangoldt_mul_zeta_apply
 
