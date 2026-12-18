@@ -3,6 +3,7 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # A10 — Fredholm determinant first variation
@@ -83,6 +84,19 @@ theorem jacobi_matrix {n : ℕ} (K : Matrix (Fin n) (Fin n) ℝ) :
   exact HasDerivAt.fun_sum (u := Finset.univ)
     (A := fun σ t => w σ * ∏ i, a σ i t) (A' := fun σ => w σ * d σ)
     (fun σ _ => (hp σ).const_mul (w σ))
+
+/-- Translate the identity formula by factoring out the fixed invertible matrix. -/
+theorem jacobiAtUnit {n : ℕ} (A K : Matrix (Fin n) (Fin n) ℝ) (hA : IsUnit A.det) :
+    HasDerivAt (fun t : ℝ => (A + t • K).det) (A.det * (A⁻¹ * K).trace) 0 := by
+  have h := jacobi_matrix (A⁻¹ * K)
+  unfold JacobiAtIdentity determinantCurve at h
+  have heq : (fun t : ℝ => (A + t • K).det) =
+      (fun t : ℝ => A.det * (1 + t • (A⁻¹ * K)).det) := by
+    funext t
+    rw [← Matrix.det_mul, mul_add, mul_one, mul_smul_comm,
+      Matrix.mul_nonsing_inv_cancel_left A K hA]
+  rw [heq]
+  exact h.const_mul A.det
 
 end Secondgen.Foundations.A10
 
