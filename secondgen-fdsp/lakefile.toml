@@ -1,0 +1,22 @@
+name = "SecondgenFdsp"
+version = "0.1.0"
+defaultTargets = ["SecondgenFdspBoundary"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../LeanCutout/NativeMathlib/Mathlib433"
+
+[[require]]
+name = "IrrationalityOperator"
+path = "../Irrationality-operator"
+
+# First compile the source-grounded parent boundary adapter.
+[[lean_lib]]
+name = "SecondgenFdspBoundary"
+roots = ["SecondgenFdsp.BoundaryJetCoefficients"]
+
+# The osculating composition interface is a separate opt-in source target.
+[[lean_lib]]
+name = "SecondgenFdspOsculating"
+roots = ["SecondgenFdsp.OsculatingPrelude"]
