@@ -159,7 +159,7 @@ The current source additionally contains:
 - JointConverseCore.lean: proves PNT_DAI from OZDI and moment-data invariance;
 - JointConsequences.lean: states CX_PNT_DAI_iff_OZDI.
 
-This is a source-level simplification. These Joint* modules are not included in the historical five-prefix worker pass cited above. Their native compilation and axiom audit remain UNKNOWN until an exact request-bound worker result is recorded.
+This is a source-level simplification. The current BKQRH_OZI/lakefile.toml registers opt-in libraries PNTDAIOZDIJointClosure (including JointMomentBackend, JointPrimeRows, JointPrimeDetector and JointClosure) and PNTDAIOZDIFutureEndpoints (including JointConverseCore, JointProjections and JointConsequences). The exact native targets are +PNTDAIOZDIJointClosure:leanArts and +PNTDAIOZDIFutureEndpoints:leanArts. These Joint* modules are not included in the historical five-prefix worker pass cited above. Their native compilation and axiom audit remain UNKNOWN until exact request-bound worker results are recorded.
 
 The direct prime detector avoids making PrimeRowsIndependent a separate hypothesis in the new joint route. In addition, JointPrimeRows.lean derives the generic PrimeRowsIndependent property from a finite leading-index argument and Euclid's cofinal-prime theorem; this is a source-level alternative to treating prime-row independence as an external CX. The older generic receiver retains it as an explicit input, but it can potentially be supplied by this derived theorem after native verification.
 
