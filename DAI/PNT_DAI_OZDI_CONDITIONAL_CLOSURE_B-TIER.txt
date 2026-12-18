@@ -2648,3 +2648,65 @@ Proposed Lean endpoints:
 No source module or worker verification is claimed.
 
 Remaining WX endpoints: 3
+
+
+## 36. Eleventh native attempt — logarithm rewrite direction and twelfth request
+
+Fix11 native result:
+  workflow: 50347214500
+  job: 155315057441
+  request: pntdai-ozdi-conditional-e01-fix11-20261218
+  source: 467a896c77aa35cec998a688130bf7cfade5f18c
+  worker: leaner-e-01
+  exit: 1.
+
+The native diagnostic established:
+- Complex.natCast_log is an equality with an implicit natural
+  argument; it is not a function to which p.val should be applied.
+- The target after push_cast and unfolding the row is:
+    (-Complex.log (p.val:C))^m / p^(2k+3)
+      = cast((-Real.log (p.val:R))^m) / p^(2k+3).
+- The required rewrite direction is from Complex.log to the cast
+  of Real.log, i.e. the reverse of the lemma's displayed direction.
+
+Correction published:
+  commit:
+    a33eb1f48b4d13bf9b13eaa6f251f363bf3df221
+  file:
+    Irrationality-operator/FDSN_OZDI_PRIME_LIFT/PrimeLift.lean
+  replacement:
+    rw [← Complex.natCast_log]
+    ring_nf
+
+This uses the implicit natural argument inferred from the goal and
+rewrites the complex logarithm into the real-log cast used by the
+canonical arithmetic row.
+
+Twelfth immutable request:
+  request:
+    pntdai-ozdi-conditional-e01-fix12-20261218
+  scheduler publication commit:
+    6eb66a281214396acc51c9a2ef383c1eb06e413f
+  source repository:
+    randogelist/attack-on-stokes
+  source commit:
+    a33eb1f48b4d13bf9b13eaa6f251f363bf3df221
+  package:
+    BKQRH_OZI
+  target:
+    +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck:leanArts
+  worker:
+    leaner-e-01
+
+Request readback matched the immutable binding. One-shot workflow lookup
+returned no run:
+  SUBMITTED: publication acknowledged;
+  QUEUED: not observed;
+  RUNNING: not observed;
+  FINISHED: not observed;
+  exit code: UNKNOWN;
+  kernel/axiom audit: UNKNOWN.
+
+No runner restart or cache mutation was performed.
+
+Remaining WX endpoints: 3
