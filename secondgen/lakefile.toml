@@ -27,22 +27,55 @@ globs = [
 
 # FDSP2 adapters are maintained in a separate package configuration.
 
-
-# Ten frozen foundational A-Tier-desired identities.
-# This library is opt-in and is intentionally not added to defaultTargets.
+# Ten disjoint A-Tier admission targets.
+# Each library globs exactly one identity module. Do not build the
+# aggregate FoundationalIdentities module for isolated admission.
 [[lean_lib]]
-name = "FoundationalIdentities"
+name = "FoundationalA1"
 roots = []
-globs = [
-  "PreLean.Foundations.A1EulerHomogeneous",
-  "PreLean.Foundations.A2BellJets",
-  "PreLean.Foundations.A3FiniteGramRiesz",
-  "PreLean.Foundations.A4DirichletSeriesJets",
-  "PreLean.Foundations.A5ExponentialLogSeparation",
-  "PreLean.Foundations.A6AtomicStieltjes",
-  "PreLean.Foundations.A7HausdorffMoments",
-  "PreLean.Foundations.A8HeatResolvent",
-  "PreLean.Foundations.A9ResolventTraceJets",
-  "PreLean.Foundations.A10FredholmVariation",
-  "FoundationalIdentities",
-]
+globs = ["PreLean.Foundations.A1EulerHomogeneous"]
+
+[[lean_lib]]
+name = "FoundationalA2"
+roots = []
+globs = ["PreLean.Foundations.A2BellJets"]
+
+[[lean_lib]]
+name = "FoundationalA3"
+roots = []
+globs = ["PreLean.Foundations.A3FiniteGramRiesz"]
+
+[[lean_lib]]
+name = "FoundationalA4"
+roots = []
+globs = ["PreLean.Foundations.A4DirichletSeriesJets"]
+
+[[lean_lib]]
+name = "FoundationalA5"
+roots = []
+globs = ["PreLean.Foundations.A5ExponentialLogSeparation"]
+
+[[lean_lib]]
+name = "FoundationalA6"
+roots = []
+globs = ["PreLean.Foundations.A6AtomicStieltjes"]
+
+[[lean_lib]]
+name = "FoundationalA7"
+roots = []
+globs = ["PreLean.Foundations.A7HausdorffMoments"]
+
+[[lean_lib]]
+name = "FoundationalA8"
+roots = []
+globs = ["PreLean.Foundations.A8HeatResolvent"]
+
+[[lean_lib]]
+name = "FoundationalA9"
+roots = []
+globs = ["PreLean.Foundations.A9ResolventTraceJets"]
+
+[[lean_lib]]
+name = "FoundationalA10"
+roots = []
+globs = ["PreLean.Foundations.A10FredholmVariation"]
