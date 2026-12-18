@@ -1,7 +1,7 @@
 import Mathlib.Data.Complex.Basic
 import Mathlib.Topology.Algebra.Ring.Real
+import Mathlib.Topology.Constructions
 import Mathlib.Topology.Instances.Complex
-import Mathlib.Topology.Basic
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Tactic.FunProp
