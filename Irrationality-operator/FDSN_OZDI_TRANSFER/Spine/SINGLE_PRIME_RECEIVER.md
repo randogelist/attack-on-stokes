@@ -215,3 +215,56 @@ it already contains the decisive contradiction. Any RH derivation
 must prove a genuinely new implication from the hypothetical relation,
 without assuming the conclusion. Standard RH/GRH upper bounds do not
 supply it.
+
+## 10. Final RH suitability reassessment
+
+The current coefficient family is built only from rational-prime rows
+(-log p)^m/p^(2k+3), and its Euler expansion uses the ordinary
+von Mangoldt function for ζ_Q. No number-field ideal coefficients,
+Dirichlet-character twists, Hecke characters, or automorphic
+coefficients occur in the present P-functional.
+
+Accordingly:
+
+1. **Classical RH** is the most directly matched RH hypothesis for an
+   initial explicit-formula experiment, because it controls the
+   ordinary von Mangoldt sums attached to ζ_Q.
+2. **All-field Dedekind RH** is a broader formal CX already present in
+   the project, but its extra number-field scope currently has no
+   object to act on. It adds no identified estimate for this P-functional
+   beyond its K=Q classical-RH consequence.
+3. **Dirichlet GRH** becomes relevant only after a genuine decomposition
+   of b_P into character twists or arithmetic-progression sums.
+4. **Hecke GRH** requires a number-field/Hecke-character decomposition.
+5. **Automorphic GRH** has no current automorphic L-function or
+   coefficient system in this construction.
+6. **Function-field RH** is an analogue, not a direct input for these
+   characteristic-zero zeta constants.
+
+**Critical equivalence:** for the fixed detecting prime p, the
+off-diagonal part of H_P is locally bounded near p² by ℓ¹
+summability and the positive-square gap. Isolating the diagonal term
+therefore shows
+
+  H_P(p²+i y)=O(1) as y↓0
+    iff b_P(p-1)=0.
+
+But FDSN has selected p precisely so b_P(p-1)≠0. Thus the requested
+boundary boundedness is not a routine consequence or auxiliary
+estimate: it is exactly the vanishing of the coefficient that the
+arithmetic witness says is nonzero. Any implication from an RH
+hypothesis plus Relation(P) to this boundedness already proves that
+no such P exists, i.e. it is an OZDI-strength theorem.
+
+No standard consequence of classical RH, Dedekind RH, Dirichlet GRH,
+or Hecke GRH is known to provide this implication. Their usual
+explicit-formula estimates control averaged prime sums or error terms;
+they do not imply algebraic noncancellation of arbitrary finite
+rational combinations of the values ζ^(m)(2k+3).
+
+**Decision:** do not freeze Dedekind RH as the preferred mathematical
+input. Use classical RH only as the best-matched test hypothesis for
+the ordinary prime-power expansion. Retain all-field Dedekind RH as
+an optional broader CX if a genuine number-field adapter is later
+constructed. At present no RH is established as suitable to close
+the analytic receiver.
