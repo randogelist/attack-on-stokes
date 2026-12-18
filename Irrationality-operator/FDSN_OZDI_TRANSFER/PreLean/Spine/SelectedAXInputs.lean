@@ -1,0 +1,100 @@
+import FDSN_OZDI_TRANSFER.PreLean.main
+import Mathlib
+
+/-!
+# Selected arithmetic AX inputs for the OZDI PreLean target
+
+Prepared from the user's uploaded master.txt register.
+
+Selection policy:
+* A39-A42 and A46 are copied as finite-slope QQRH inputs.
+* A16 is copied as the von-Mangoldt divisor identity.
+* Classical RH is a separate explicit CX input; A05 is an equivalence
+  criterion and is not, by itself, an inhabitant of RH.
+* A06/A10/A11 are to be consumed from the FDSP2 source theorem package,
+  not duplicated as axioms here.
+* Principal AHVR is an existing theorem (AHVR.principal_character_ahvr),
+  not a new axiom. Its source import is kept separate until the AHVR
+  library package is attached to this Lake target.
+
+These declarations are opt-in. They are not imported by PreLean/main.lean,
+and they do not prove RH, cofinal QQRH, P-admission, or OZDI.
+-/ 
+
+set_option autoImplicit false
+noncomputable section
+
+namespace FDSNOZDITransfer.PreLean.SelectedAX
+
+open Set
+
+/-- Literal zero-free wedge used by the master AX register's QQRH entries. -/
+def QQRHAt (m : ℝ) : Prop :=
+  ∀ s : ℂ,
+    0 < s.re →
+    s.re < 1 →
+    |s.im| < m * |s.re - (1 : ℝ) / 2| →
+    riemannZeta s ≠ 0
+
+/-- AX39: zero exclusion at slope 2. -/
+axiom ax39_qqrh_two : QQRHAt 2
+
+/-- AX40: zero exclusion at slope 10. -/
+axiom ax40_qqrh_ten : QQRHAt 10
+
+/-- AX41: zero exclusion at slope 11. -/
+axiom ax41_qqrh_eleven : QQRHAt 11
+
+/-- AX42: bounded slope coverage from the master register. -/
+axiom ax42_qqrh_of_sq_lt_122 {m : ℝ}
+    (hm : 1 ≤ m) (hcap : m ^ 2 < 122) : QQRHAt m
+
+/-- AX46: zero exclusion at slope 13. -/
+axiom ax46_qqrh_thirteen : QQRHAt 13
+
+/-- Cofinal QQRH is deliberately not postulated: the selected finite
+slope inputs above do not imply it. -/
+def CofinalQQRH : Prop :=
+  ∀ M : ℝ, 0 < M → ∃ m : ℝ, M ≤ m ∧ QQRHAt m
+
+/-- Separate standing CX input requested for the analytical branch.
+This is not AX05: AX05 is an RH/theta-zero equivalence, not RH itself. -/
+axiom cx_classicalRH : _root_.RiemannHypothesis
+
+/-- AX16: von-Mangoldt divisor identity from the master register. -/
+axiom ax16_mangoldt_mul_zeta_apply (n : ℕ) :
+    (ArithmeticFunction.vonMangoldt *
+      (ArithmeticFunction.zeta : ArithmeticFunction ℝ)) n =
+        ∑ d ∈ n.divisors, ArithmeticFunction.vonMangoldt d
+
+/-- Explicit bundle of the selected inputs. The fields remain separately
+named so #print axioms can expose their exact dependency. -/
+structure Inputs where
+  classicalRH : _root_.RiemannHypothesis
+  qqrhTwo : QQRHAt 2
+  qqrhTen : QQRHAt 10
+  qqrhEleven : QQRHAt 11
+  qqrhBounded : ∀ {m : ℝ}, 1 ≤ m → m ^ 2 < 122 → QQRHAt m
+  qqrhThirteen : QQRHAt 13
+  mangoldtDivisor : ∀ n : ℕ,
+    (ArithmeticFunction.vonMangoldt *
+      (ArithmeticFunction.zeta : ArithmeticFunction ℝ)) n =
+        ∑ d ∈ n.divisors, ArithmeticFunction.vonMangoldt d
+
+/-- The selected AX/CX package, with no cofinality or P-admission hidden. -/
+def selected : Inputs where
+  classicalRH := cx_classicalRH
+  qqrhTwo := ax39_qqrh_two
+  qqrhTen := ax40_qqrh_ten
+  qqrhEleven := ax41_qqrh_eleven
+  qqrhBounded := @ax42_qqrh_of_sq_lt_122
+  qqrhThirteen := ax46_qqrh_thirteen
+  mangoldtDivisor := ax16_mangoldt_mul_zeta_apply
+
+/-- The unresolved arithmetic cofinality remains a separate proposition. -/
+theorem finiteSlopeInputs_do_not_claim_cofinality :
+    CofinalQQRH := by
+  -- No proof is supplied: the finite list of slopes is not cofinal.
+  sorry
+
+end FDSNOZDITransfer.PreLean.SelectedAX
