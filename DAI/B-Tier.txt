@@ -16133,3 +16133,248 @@ No new Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 No OZDI or additional odd-zeta irrationality theorem is claimed.
 Remaining WX endpoints: 8
+
+
+================================================================================
+131. EXACT GP / P-NATIVE GRAM INTERTWINER — CONSTANT, FIRST-CHAOS AND HIGHER-PRIME DECOMPOSITION
+================================================================================
+
+This section makes the connection between the GP feature Gram and
+the prime-valuation tensor Gram exact. It computes the covariance
+of every P-native feature with each centered prime valuation and
+gives the positive-semidefinite higher-chaos remainder.
+
+131.1 SAME ATOMIC CARRIER, TWO COORDINATE PRESENTATIONS
+
+Let:
+  Z0=ζ(3),
+  μ({n})=n^(-3),
+  ν=μ/Z0,
+  x_n=n^(-2), y_n=log n.
+
+The GP measure in secondgen/P_NATIVE_IDENTIFIED_B-TIER.txt is:
+  μ_GP=sum_(n>=1)n^(-3) delta_(n^(-2),log n).
+
+Its feature:
+  phi_(k,m)(x,y)=x^k(-y)^m
+has atomic value:
+  phi_(k,m)(n)=n^(-2k)(-log n)^m.
+
+Thus the DAI GP carrier and the P-native mixed-moment carrier
+are the same atomic measure, with only the normalization difference
+μ_GP=Z0 ν.
+
+For i=(k,m), j=(k',m'):
+  <phi_i,phi_j>_(L²(μ_GP))
+    =ζ^(m+m')(3+2k+2k'),
+and:
+  <phi_i,phi_j>_(L²(ν))
+    =ζ^(m+m')(3+2k+2k')/Z0.
+
+This is exactly the P-native GP moment Gram. It is not merely
+isomorphic by an unspecified positive map: it is the same atomic
+feature system with a scalar normalization.
+
+131.2 CONSTANT PROJECTION
+
+For i=(k,m):
+  μ_i:=Eν(phi_i)=ζ^(m)(s_k)/Z0,
+  s_k=2k+3.
+
+The constant projection of phi_i is μ_i*1. Therefore the
+centered feature Gram is:
+  C^c_(i,j)
+    =<phi_i-μ_i,phi_j-μ_j>
+    =ζ^(m+m')(s_k+s_(k')-3)/Z0
+       -conjugate(ζ^(m)(s_k))ζ^(m')(s_(k'))/Z0².
+
+For the untwisted real zeta coordinates all entries are real,
+but the Hermitian formula is retained for consistency.
+
+131.3 EXACT SINGLE-PRIME COVARIANCE
+
+For a prime p put:
+  h_p(n)=H_(v_p(n)),
+  ell_p=-log(1-p^(-3)),
+  lambda_p=Li_2(p^(-3)),
+  u_p=h_p-ell_p.
+
+Section 129 gives:
+  Eν(h_p)=ell_p,
+  J_(i,p)=partial_s^m[ζ(s)log(1-p^(-s))]_(s=s_k)
+         =-Z0 <h_p,phi_i>_(L²(ν)).
+
+Therefore:
+  K_p(i):=<u_p,phi_i>
+    =-J_(i,p)/Z0
+       -ell_p ζ^(m)(s_k)/Z0.
+
+Since:
+  log(1-p^(-s_k))=-ell_p,
+the undifferentiated product term cancels. Leibniz gives the
+exact covariance formula:
+  K_p(k,m)
+    =-(1/Z0) sum_(r=1)^m binom(m,r)
+       ζ^(m-r)(s_k)
+       [d^r/ds^r log(1-p^(-s))]_(s=s_k).
+
+For m=0 the sum is empty, hence:
+  K_p(k,0)=0.
+
+This is a useful structural distinction: the undifferentiated
+zeta-value features have no centered single-prime valuation
+component. Derivative features m>=1 carry the nontrivial
+single-prime covariance.
+
+131.4 FIRST-CHAOS GRAM
+
+The normalized first local mode is:
+  e_p=u_p/sqrt(lambda_p).
+
+The first-chaos projection of a feature is:
+  Pi_1 phi_i=sum_p <e_p,phi_i>e_p.
+
+Its Gram is:
+  C^(1)_(i,j)
+    =sum_p conjugate(K_p(i))K_p(j)/lambda_p.
+
+The series converges absolutely by Bessel's inequality:
+  sum_p |K_p(i)|²/lambda_p
+    =||Pi_1 phi_i||²
+    <=||phi_i-Eν(phi_i)||².
+
+For a finite support I, C^(1)_I is a positive-semidefinite
+matrix.
+
+131.5 EXACT HIGHER-CHAOS REMAINDER
+
+The complete tensor basis from Section 130 decomposes:
+  L²(ν)=C*1 ⊕ H_1 ⊕ H_(>=2),
+where:
+  H_1=closure(span{e_p:p prime}),
+and H_(>=2) is the closed span of:
+  - higher local modes e_(p,r), r>=2;
+  - mixed-prime tensor modes supported on at least two primes.
+
+Let:
+  C_I(i,j)=<phi_i,phi_j>,
+  C^0_I(i,j)=conjugate(μ_i)μ_j.
+
+Orthogonal projection gives the exact matrix identity:
+  C_I-C^0_I=C^(1)_I+C^(>=2)_I,
+where:
+  C^(>=2)_I(i,j)
+    =<Pi_(>=2)phi_i,Pi_(>=2)phi_j>.
+
+Hence:
+  C^(>=2)_I is positive semidefinite.
+
+This is the exact constant / first-prime / higher-prime
+decomposition of the P-native feature Gram.
+
+131.6 RELATION TO THE EULER TANGENT ENERGY
+
+For a finite coefficient vector a define:
+  f_a=sum_(i in I)a_i phi_i.
+
+The GP Riesz identity from Section 129 is:
+  J^T a=-Z0 T f_a,
+  (T f)_p=<h_p,f>.
+
+Since:
+  h_p=ell_p+u_p,
+we have:
+  (T f_a)_p
+    =ell_p Eν(f_a)+<u_p,f_a>.
+
+For a homogeneous polynomial relation P(Z)=0, Euler's identity
+gives:
+  Eν(f_a)=sum_i a_i Z_i/Z0=0.
+
+Therefore:
+  (T f_a)_p=<u_p,f_a>,
+and:
+  E_all(a)=Z0² sum_p |<u_p,f_a>|².
+
+If c_p(f_a)=<e_p,f_a>, then:
+  E_all(a)=Z0² sum_p lambda_p |c_p(f_a)|².
+
+This is a lambda-weighted first-chaos energy. It is not the
+unweighted first-chaos norm:
+  ||Pi_1 f_a||²=sum_p |c_p(f_a)|².
+
+The distinction matters. Since lambda_p<=lambda_2<1:
+  E_all(a)<=Z0² lambda_2 ||Pi_1 f_a||²
+           <=Z0² lambda_2 ||f_a||².
+
+By Section 129.6, E_all(a)>0 for every nonzero finite a.
+For a minimal nonzero homogeneous relation, a!=0, so its
+first-chaos energy is strictly positive.
+
+For nonhomogeneous P, Eν(f_a) need not vanish. The exact
+decomposition remains:
+  (T f_a)_p=ell_p Eν(f_a)+<u_p,f_a>,
+and the constant component must be retained.
+
+131.7 EXACT CONNECTION TO SECONDGEN P-NATIVE IDENTIFICATION
+
+The following source-level connection is now exact on paper:
+  secondgen GP feature map:
+    n -> (n^(-2),log n), weight n^(-3);
+
+  DAI valuation map:
+    n -> (v_p(n))_p, probability weight n^(-3)/ζ(3).
+
+Both are coordinate descriptions of the same integer probability
+space. The mixed-moment feature Gram is exactly the P-native Gram;
+the independent valuation coordinates give its orthogonal
+constant/first/higher-chaos decomposition.
+
+This closes the carrier-identification part between the two GP
+descriptions. It does NOT identify the separate KING Gross/Brandt
+packet Gram, nor the pre-existing continuous SOLOBOLO/HVR/AHVR
+operators. Those require explicit maps preserving the actual
+vectors, readouts, and operator actions.
+
+131.8 TEN-OBLIGATION SUBSPINE — GP / P-NATIVE GRAM INTERTWINER
+
+131.8.01 Identify μ_GP with the weighted integer atomic measure.
+131.8.02 Identify each P-native feature with x^k(-y)^m.
+131.8.03 Compute the exact mixed-derivative Gram entries.
+131.8.04 Compute the constant projection and centered Gram.
+131.8.05 Derive the exact centered prime-valuation covariance K_p(i).
+131.8.06 Prove the m=0 covariance vanishes.
+131.8.07 Form the first-chaos Gram and prove convergence by Bessel.
+131.8.08 Define the higher-chaos residual by orthogonal projection.
+131.8.09 Prove the exact PSD Gram decomposition and Euler-energy weighting.
+131.8.10 Separate the completed GP carrier identification from the
+         still-open KING/SOLOBOLO/HVR/AHVR intertwiners.
+
+131.9 STATUS
+
+Derived on paper:
+  - exact equality of the GP and P-native atomic carriers;
+  - exact unnormalized and normalized feature Gram;
+  - exact constant projection;
+  - exact centered prime-valuation covariance for every derivative order;
+  - vanishing of the centered single-prime covariance for m=0;
+  - convergent first-chaos Gram;
+  - positive-semidefinite higher-chaos remainder;
+  - exact lambda-weighted first-chaos expression for homogeneous
+    relation Euler energy.
+
+Closed at the on-paper carrier level:
+  - GP atomic carrier <-> P-native mixed-moment carrier.
+
+Still open:
+  - exact KING Gross/Brandt packet Gram identification;
+  - common integer-normalized SOLOBOLO dual rows and Wronskian identity;
+  - operator intertwining with the existing HVR/AHVR/AHVRPNT sources;
+  - relation-sensitive zero-energy / P-admission theorem;
+  - Lean formalization and verification.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+No OZDI conclusion is claimed.
+
+Remaining WX endpoints: 8
