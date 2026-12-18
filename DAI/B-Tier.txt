@@ -11419,3 +11419,179 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+104. FDSP2 PRIME-BOUNDARY ADAPTER FOR THE BLOCK-LOCALIZED RESPONSE
+================================================================================
+
+This section checks the actual FDSP2 mode-separation interface against
+the P-native localized prime response. It identifies an exact
+conditional receiver and the additional estimate a Montgomery/AHVR
+provider would have to establish.
+
+104.1 FDSP2 MODE CONTRACT
+
+The existing source:
+  Irrationality-operator/FDSP2_HYPERTRANSCENDENCE/Spine/ModeSeparation.lean
+
+contains:
+  modes_vanish
+
+Its relevant contract is a finite sum of modes:
+  sum_(z,m in S) v_(z,m)(-log n)^m n^(-z).
+
+If, on primes in a fixed unit residue class modulo q, every
+normalization:
+  n^R/(-log n)^ell
+of the finite mode sum tends to zero for all cutoffs R up to a
+specified bound and all ell, then every mode coefficient with
+real exponent at or below that bound vanishes.
+
+The theorem uses:
+  - least active real exponent;
+  - greatest logarithmic order at that exponent;
+  - asymptotic mode slicing;
+  - prime-phase Abel extraction on the fixed unit residue class.
+
+It does not require an interval PNT for the phase extraction.
+
+104.2 PUT THE P-NATIVE LOCAL RESPONSE INTO FDSP2 MODE FORM
+
+From Sections 54 and 63, for each finite support:
+  R_P(p)=1/log(p) *
+    sum_k p^(-s_k) F_k(log p),
+where:
+  s_k=2k+3,
+  F_k(X)=sum_j c_(k,j)(-X)^j,
+and:
+  c_(k,j)=sum_(m>=j) binom(m,j)
+             zeta^(m-j)(s_k)a_(k,m)(P).
+
+Set:
+  G_P(p)=log(p)R_P(p)
+        =sum_k sum_j c_(k,j)(-log p)^j p^(-s_k).
+
+This is exactly a finite real-exponent/logarithmic mode sum of the
+form used by FDSP2 ModeSeparation:
+  mode (s_k,j) p = (-log p)^j p^(-s_k).
+
+The coefficient transform within each k-block is triangular:
+  c_k=U_k a_k,
+  U_k[j,m]=binom(m,j)zeta^(m-j)(s_k),
+  det U_k=zeta(s_k)^(M_k+1)>0.
+
+Thus:
+  all c_(k,j)=0 iff all a_(k,m)(P)=0.
+
+104.3 CONDITIONAL FDSP2 PRIME-BOUNDARY RECEIVER
+
+Fix q>=3 and a unit residue a modulo q, for example q=3,a=1.
+Let:
+  R=max{s_k : k occurs in I}.
+
+Suppose a provider establishes:
+  for every real r<=R, every ell>=0, and every epsilon>0,
+  eventually for primes p with p==a mod q:
+    | p^r/(-log p)^ell * G_P(p) | <= epsilon.
+
+This is precisely the scale-vanishing premise needed by
+FDSP2's modes_vanish after identifying:
+  S={(s_k,j): c_(k,j) is retained},
+  v_(s_k,j)=c_(k,j).
+
+The FDSP2 theorem then gives:
+  c_(k,j)=0 for every mode in S.
+
+By invertibility of each U_k:
+  a_(k,m)(P)=0 for every coordinate.
+
+For a minimal nonzero relation this is impossible.
+
+Therefore the conditional receiver is:
+  FDSP2_PRIME_BOUNDARY_SCALE_VANISHING(P)
+    -> gradient(P,Z)=0
+    -> contradiction.
+
+104.4 WHY THIS IS NOT YET AN ANALYTICAL PROVIDER
+
+For a hypothetical minimal relation, Sections 56 and 63 show
+that G_P(p) has a nonzero leading mode:
+  G_P(p)
+    ~ c_(k0,M)(-log p)^M p^(-s0),
+where:
+  s0 is the least active exponent and c_(k0,M)!=0.
+
+Consequently, at the matching normalization:
+  p^s0/(-log p)^M * G_P(p)
+    -> c_(k0,M) != 0
+along all primes, hence along primes in the selected unit class.
+
+Thus the FDSP2 scale-vanishing premise is false for a hypothetical
+minimal relation. This is exactly the expected transverse signature.
+
+To obtain a contradiction, an independent provider must force
+the same normalized response to tend to zero (or satisfy the full
+modes_vanish family of estimates).
+
+Neither:
+  - P(Z)=0 alone;
+  - the FDSP2 functional germ-independence theorem;
+  - the AHVR fixed-test zero-counting theorem;
+  - ordinary Montgomery large-time upper bounds;
+currently supplies this exact prime-boundary scale-vanishing premise.
+
+A new Montgomery/AM128 grade-to-mode identity plus a signed
+prime-boundary cancellation estimate would be one possible provider.
+It must be proved with the exact finite P-dependent coefficients.
+
+104.5 COMPARISON WITH THE EXISTING PRIME-ROW RECEIVER
+
+The canonical prime-row theorem proves directly:
+  G_P(p)=0 for every prime p -> gradient(P,Z)=0.
+
+The FDSP2 mode theorem strengthens the interface by allowing
+asymptotic normalized vanishing on primes in a fixed arithmetic
+progression, with phase separation and all leading scales handled
+inside the generic theorem.
+
+It does not reduce the logical strength of the required
+relation-sensitive provider: the leading normalized mode of a
+nonzero gradient is explicitly nonzero.
+
+104.6 TEN-OBLIGATION SUBSPINE — FDSP2 PRIME-BOUNDARY ADAPTER
+
+104.6.01 Import the exact FDSP2 modes_vanish theorem and its hypotheses.
+104.6.02 Define the P-native triangular coefficients c_(k,j).
+104.6.03 Prove the block matrix U_k is upper triangular.
+104.6.04 Prove det U_k=zeta(s_k)^(M_k+1).
+104.6.05 Rewrite log(p)R_P(p) as the finite FDSP2 mode sum.
+104.6.06 Choose a fixed unit residue class, e.g. p==1 mod 3.
+104.6.07 State the all-cutoff/all-log-order normalized prime-boundary estimate.
+104.6.08 Apply modes_vanish to force every c_(k,j)=0.
+104.6.09 Invert U_k to force every evaluated gradient coordinate to vanish.
+104.6.10 Contradict minimality, while keeping the provider estimate open.
+
+104.7 STATUS
+
+Derived / source-matched on paper:
+  - exact P-native mode representation of the localized prime response;
+  - exact triangular coefficient transformation;
+  - conditional application of the FDSP2 modes_vanish receiver;
+  - explicit nonzero leading-mode signature under a hypothetical
+    minimal relation.
+
+Open:
+  - prove the required normalized prime-boundary scale-vanishing
+    estimate from an independent AHVR/Montgomery/GP mechanism;
+  - formalize the finite adapter in Lean and align its index types;
+  - no relation-sensitive prime-boundary cancellation is currently
+    available.
+
+This is a receiver adapter, not an OZDI proof and not an FDSP2
+boundary-specialization theorem.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
