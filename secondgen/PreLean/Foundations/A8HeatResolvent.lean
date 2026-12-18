@@ -88,8 +88,8 @@ theorem lebesgue_laplace (z : ℂ) (x : ℝ) : LebesgueLaplaceTarget z x := by
   intro hx hx1 hz
   have ha : (-(1 - z * (x : ℂ))).re < 0 :=
     (exponent_re_bound z hx hx1).trans_lt (neg_neg_of_pos (sub_pos.mpr hz))
-  rw [integral_exp_mul_complex_Ioi ha]
-  simp [div_eq_mul_inv]
+  rw [integral_exp_mul_complex_Ioi ha, Complex.ofReal_zero, mul_zero,
+    Complex.exp_zero, neg_div_neg_eq, one_div]
 
 /-- Finite atomic Laplace representation. Only the atoms in s need support bounds. -/
 theorem finite_heat_resolvent {ι : Type*} (s : Finset ι)
