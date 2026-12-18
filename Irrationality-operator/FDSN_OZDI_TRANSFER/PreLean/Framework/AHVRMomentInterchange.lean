@@ -41,30 +41,47 @@ def PGradientPointwiseTermIdentity : Prop :=
       (fun j => (ArithmeticFunction.vonMangoldt j : ℂ) *
         coefficient P (j - 1)) s n
 
-/-- Finite Fubini identity for the finite index set P.vars and the
-principal moment series. It follows from finite support and summability
-of every individual principal moment. Kept separate from the pointwise
-algebraic identity so its convergence proof is independently visible. -/
-def PGradientFiniteMomentInterchange
-    (D : PrincipalAHVRMomentData) : Prop :=
+/-- The only Fubini obligation: move a finite sum over P.vars through
+the principal moment series. This is the standard finite-family tsum
+interchange, whose proof uses the individual absolute summability
+provided by the AHVR moment theorem. -/
+def PGradientFiniteMomentFubini : Prop :=
   ∀ P : Poly, ∀ s : ℂ, 1 < s.re →
     (∑ i ∈ P.vars,
       gradient P i * ((-1 : ℂ) ^ i.2) *
-        D.moment i.2 (s + (2 * i.1 + 3 : ℕ))) =
+        (∑' n : ℕ, principalMomentTerm i.2
+          (s + (2 * i.1 + 3 : ℕ)) n)) =
     ∑' n : ℕ,
       (∑ i ∈ P.vars,
         gradient P i * ((-1 : ℂ) ^ i.2) *
           principalMomentTerm i.2 (s + (2 * i.1 + 3 : ℕ)) n)
 
-/-- Once the pointwise term identity and finite interchange are proved,
-the finite principal-moment combination is exactly the P-gradient
-von-Mangoldt Dirichlet transform. -/
+/-- The AHVR moment identity plus finite Fubini gives the exact
+finite-moment interchange used by the P-gradient reconstruction. -/
+theorem finiteMomentInterchange_of_fubini
+    (D : PrincipalAHVRMomentData)
+    (hFubini : PGradientFiniteMomentFubini) :
+    PGradientFiniteMomentInterchange D := by
+  intro P s hs
+  have hshift (i : Index) :
+      1 < (s + (2 * i.1 + 3 : ℕ)).re := by
+    rw [Complex.add_re, Complex.natCast_re]
+    have hnonneg : 0 ≤ (2 * i.1 + 3 : ℕ) := Nat.cast_nonneg
+    linarith
+  simp_rw [D.moment_eq_dirichlet]
+  simpa only [principalMomentTerm] using hFubini P s hs
+
+/-- Once the pointwise term identity, the AHVR moment identity and
+finite Fubini are supplied, the finite moment combination is exactly
+the P-gradient von-Mangoldt Dirichlet transform. -/
 theorem pGradientMomentReconstruction_of_finite_interchange
     (D : PrincipalAHVRMomentData)
     (hPointwise : PGradientPointwiseTermIdentity)
-    (hInterchange : PGradientFiniteMomentInterchange D) :
+    (hFubini : PGradientFiniteMomentFubini) :
     PGradientMomentReconstruction D := by
   intro P s hs
+  have hInterchange :=
+    finiteMomentInterchange_of_fubini D hFubini
   rw [hInterchange P s hs]
   rw [pGradientVonMangoldtTransform]
   apply tsum_congr
@@ -73,6 +90,8 @@ theorem pGradientMomentReconstruction_of_finite_interchange
 
 #check principalMomentTerm
 #check PGradientPointwiseTermIdentity
+#check PGradientFiniteMomentFubini
+#check finiteMomentInterchange_of_fubini
 #check PGradientFiniteMomentInterchange
 #check pGradientMomentReconstruction_of_finite_interchange
 
