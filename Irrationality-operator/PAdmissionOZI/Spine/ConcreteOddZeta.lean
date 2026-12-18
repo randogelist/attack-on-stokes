@@ -58,7 +58,14 @@ def observableValue (p : OddZetaObservable) : ℝ :=
     KINGS product and logarithmic-derivative series. -/
 def oddZetaObservableSystem
     (P : OddZetaObservable → ℕ → ℂ → ℂ)
-    (D : OddZetaObservable → ℕ → ℝ → ℂ) :
+    (D : OddZetaObservable → ℕ → ℝ → ℂ)
+    (U : ℕ → ℝ → ℂ)
+    (hphase :
+      ∀ f j a q, 0 < q →
+        q ∣ Nat.factorial j →
+        0 < Nat.factorial j →
+        observableValue f = (a : ℝ) / (q : ℝ) →
+        ∀ σ : ℝ, D f j σ = U j σ) :
     ObservableSystem where
   Observable := OddZetaObservable
   value := observableValue
@@ -67,6 +74,8 @@ def oddZetaObservableSystem
   zero_algebraic := isAlgebraic_zero
   twistedProduct := P
   twistedLogDerivative := D
+  untwistedLogDerivative := U
+  rationalPhaseCollapse := hphase
 
 /-- Kernel-triviality formulation of algebraic independence for the
     finite rational-polynomial evaluation map. Nonzero constants are
