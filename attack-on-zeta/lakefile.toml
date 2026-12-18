@@ -136,3 +136,9 @@ roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.StrongAll"]
 [[lean_lib]]
 name = "KGRHActualRRPrimitive"
 roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.ActualRRPrimitive"]
+
+# Pre-Lean AHVRPNT analytic-germ attachment to the actual KGRH receiver.
+# Isolated opt-in target; it does not alter defaultTargets.
+[[lean_lib]]
+name = "KGRHAHVRPNTAttachment"
+roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNTAttachment"]
