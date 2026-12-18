@@ -1651,3 +1651,135 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+24. COFINAL SQUARE-POLE THEOREM — ASYMPTOTIC LEADING-COEFFICIENT RIGIDITY
+================================================================================
+
+Section 23 showed that a minimal nonzero relation forces at least
+one nonzero PFA square-pole residue. The finite-support structure
+gives a stronger result: all sufficiently large positive squares
+are poles.
+
+Fix a nonzero finite coefficient vector c=(c_(k,m)) supported on I,
+and define:
+  q_c(n)=sum_(k,m in I)c_(k,m)(-log n)^m/n^(2k+3).
+
+Choose:
+  k0 = min { k : exists m, c_(k,m) != 0 },
+  m0 = max { m : c_(k0,m) != 0 }.
+
+Then:
+  n^(2*k0+3) q_c(n)/(log n)^m0
+    -> (-1)^m0 c_(k0,m0) != 0.
+
+Proof:
+  - Terms with k=k0 and m<m0 are O((log n)^(m-m0)) and tend to zero.
+  - Terms with k>k0 are
+      O(n^(-2(k-k0)) (log n)^(m-m0)),
+    and tend to zero.
+  - The unique leading term (k0,m0) is
+      (-1)^m0 c_(k0,m0).
+
+Therefore there exists N_c such that:
+  q_c(n) != 0 for every n>=N_c.
+
+24.1 APPLICATION TO A MINIMAL POLYNOMIAL RELATION
+
+Let P be a nonzero rational polynomial relation of minimal total
+degree:
+  P(Z)=0.
+
+Its evaluated gradient a_(k,m)=partial_(k,m)P(Z) is nonzero.
+Apply the leading-coefficient result to:
+  b_P(n-1)
+    = sum_(k,m) a_(k,m)(-log n)^m/n^(2k+3).
+
+There exist:
+  k_P = least k with a nonzero gradient coefficient,
+  m_P = greatest m at that k,
+  N_P >= 2,
+such that:
+  b_P(n-1) != 0 for every n>=N_P.
+
+Thus:
+  Res_(z=n^2) H_P(z) = -n^2 b_P(n-1) != 0
+for every n>=N_P.
+
+Conclusion:
+  Every hypothetical minimal nonzero relation produces a PFA with
+  a cofinite sequence of positive-square poles.
+
+24.2 RESIDUE ASYMPTOTIC
+
+The leading coefficient gives:
+  b_P(n-1)
+    ~ (-1)^mP a_(kP,mP)
+        (log n)^mP / n^(2kP+3).
+
+Hence:
+  Res_(z=n^2) H_P(z)
+    ~ (-1)^(mP+1) a_(kP,mP)
+        (log n)^mP / n^(2kP+1).
+
+The residue magnitudes tend to zero, but they are nonzero for
+every sufficiently large n. Decay of residues does not remove
+the corresponding simple poles.
+
+24.3 CONSEQUENCE FOR THE SPECTRAL INTERTWINER
+
+Any P-dependent AHVR cross-resolvent claimed to equal H_P must
+reproduce this cofinite square-pole divisor for a hypothetical
+minimal relation.
+
+In particular, a spectral correction C_P cannot be assumed
+holomorphic at all positive squares. If the total spectral
+representation is holomorphic there, it contradicts the arithmetic
+residue asymptotic and excludes the relation.
+
+This is a sharper matching requirement than merely reproducing
+one isolated pole.
+
+24.4 TEN-OBLIGATION SUBSPINE — COFINAL POLE RIGIDITY
+
+24.4.01 FINITE SUPPORT ORDER:
+  order the nonzero coordinates by least k, then greatest m.
+
+24.4.02 LEADING TERM:
+  isolate c_(k0,m0)(-log n)^m0 n^(-2k0-3).
+
+24.4.03 SAME-k LOWER DEGREES:
+  show their normalized contributions tend to zero.
+
+24.4.04 HIGHER-k TERMS:
+  show inverse powers of n dominate every fixed logarithmic power.
+
+24.4.05 NORMALIZED LIMIT:
+  prove the limit equals (-1)^m0 c_(k0,m0).
+
+24.4.06 EVENTUAL NONVANISHING:
+  obtain an N_c beyond which q_c(n) is never zero.
+
+24.4.07 MINIMAL-RELATION GRADIENT:
+  apply the result to the nonzero evaluated gradient of P.
+
+24.4.08 COFINAL SQUARE POLES:
+  infer nonzero residues at every n^2 for n>=N_P.
+
+24.4.09 RESIDUE ASYMPTOTIC:
+  derive the exact leading order and sign of the residues.
+
+24.4.10 SPECTRAL DIVISOR MATCH:
+  require any AHVR representation of H_P to reproduce this
+  cofinite positive-square pole set.
+
+Status:
+  Complete on-paper asymptotic derivation.
+  N_P is existential; no uniform bound over P is established.
+  Lean formalization pending.
+  The result does not establish that a relation exists; it
+  characterizes the PFA singularity that any minimal relation
+  would force.
+
+Remaining WX endpoints: 2
