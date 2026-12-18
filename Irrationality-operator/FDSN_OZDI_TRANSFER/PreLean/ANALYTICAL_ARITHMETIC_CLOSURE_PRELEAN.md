@@ -431,3 +431,15 @@ The former global `BoundaryBounded` formulation is retained separately as `OZDI_
       -> OZDI.
 
 The main open theorem is still the first arrow. The coefficient recovery and prime-row receiver are the downstream PreLean composition.
+## 25. Scope correction: admission is relative to each selected input package
+
+The parent no longer asks for `RHQQRHImpliesMomentAnnihilation` uniformly over every possible RH and cofinal-QQRH witness. That would be unnecessarily strong.
+
+It now defines `MomentAdmissionFromFrameworkInputs I`, where `I` already contains its selected classical RH and cofinal QQRH witnesses:
+
+    ∀ P, Relation(P) -> ∀ s, Re(s)>1 ->
+      pGradientMomentCombination canonicalPrincipalMomentData P s = 0.
+
+`OZDI_ANALYTICAL_ARITHMETIC_CLOSURE` is exactly `∀ I, MomentAdmissionFromFrameworkInputs I`. The parent receiver supplies the corresponding `selected_prime_rows I` and uses the generic relation-moment coefficient-recovery theorem.
+
+The separate `RHQQRHImpliesMomentAnnihilation` remains available as a stronger reusable interface, but is no longer imposed by the parent target.
