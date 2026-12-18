@@ -6514,3 +6514,184 @@ Active parent:
 Active WX endpoints in this parent: 8.
 
 Remaining WX endpoints: 8
+
+================================================================================
+50. TWENTIETH-PASS CROSS-INFERENCE — AHVRPNT LOGARITHMIC-JET COORDINATE ADAPTER
+================================================================================
+
+This pass records an exact scalar-coordinate bridge from the principal
+AHVRPNT von-Mangoldt moments to the zeta derivative coordinates. It
+replaces the incorrect idea that the GP arithmetic measure should equal
+the AHVRPNT zero-ordinate measure. The two measures remain distinct.
+
+50.1 PRINCIPAL PRIME-POWER MOMENTS
+
+For real s>1 and r>=0 define
+  M_r(s) = sum_(n>=2) Lambda(n)(log n)^r n^(-s).
+
+The pinned AHVRPNT source identifies
+  M_r(s) = (-1)^r d^r/ds^r (-zeta'(s)/zeta(s)).
+
+Let L(s)=log(zeta(s)) on the real interval s>1, where zeta(s)>0.
+Then
+  -L'(s) = M_0(s),
+  L^(r+1)(s) = (-1)^(r+1) M_r(s).
+
+Since L(s)->0 as s->infinity, integration gives
+  L(s) = integral_s^infinity M_0(u) du,
+  zeta(s) = exp(integral_s^infinity M_0(u) du).
+
+For m>=0, the exponential Bell-polynomial identity gives
+  zeta^(m)(s)
+    = zeta(s) * B_m(L'(s),...,L^(m)(s))
+    = exp(integral_s^infinity M_0(u)du)
+        * B_m(-M_0(s), M_1(s), -M_2(s), ..., (-1)^m M_(m-1)(s)),
+with B_0=1 and the m=0 case interpreted separately.
+
+More uniformly, define J_1=-M_0 and
+  J_j=(-1)^j M_(j-1), j>=1.
+Then
+  zeta^(m)(s) = exp(integral_s^infinity M_0(u)du)
+                * B_m(J_1(s),...,J_m(s)).
+
+This is an exact identity for every finite derivative order at every
+real s>1. The series/integral convergence follows from the absolutely
+convergent Dirichlet series in the AHVRPNT source and the decay at
+infinity; the formal Lean adapter should state the precise local
+differentiability and integral convergence hypotheses.
+
+50.2 FINITE OZDI JET TRANSFER
+
+For the OZDI coordinates
+  Z_(k,m)=zeta^(m)(2k+3),
+the previous formula gives an explicit finite map
+  JetToPrimeMoments:
+    (M_0,...,M_(m-1) evaluated at 2k+3,
+     integral_(2k+3)^infinity M_0(u)du)
+      -> Z_(k,m).
+
+Thus every finite polynomial relation
+  P((Z_(k,m))_(k,m) in I)=0
+can be rewritten exactly as a finite relation among the corresponding
+principal prime-power moments and their M_0 tail integrals.
+
+This is a coordinate transformation, not an independence theorem.
+It does not imply that the transformed relation vanishes as a function
+of s, nor that its derivative/prime-power response is zero.
+
+50.3 WHY THIS IS BETTER THAN DIRECT GP/AHVR MEASURE IDENTIFICATION
+
+The GP measure is
+  mu_GP = sum_(N>=1) N^(-3) delta_(N^(-2),log N),
+a positive arithmetic measure on [0,1] x [0,infinity).
+
+The AHVRPNT zero measure is a measure on the zero-ordinate line,
+obtained from a Poisson-kernel limit. Its prime-power moment inputs
+are weighted by Lambda(n) and the principal character.
+
+No equality between these measures is required for the scalar jet
+adapter. The chain is instead:
+  GP mixed moments
+    -> zeta derivative coordinates
+    <- Bell-polynomial / logarithmic-derivative map
+    <- principal AHVRPNT moments.
+
+This is a common scalar-value interface. It does not identify their
+underlying measures, Hilbert spaces, or Gram matrices.
+
+50.4 NEW PRECISE P_COHERENCE CANDIDATE
+
+Replace the overly broad first P_COHERENCE task by two separate
+interfaces:
+
+  P_COHERENCE_SCALAR:
+    prove the exact finite Bell-polynomial and M_0-tail-integral
+    identities for every finite zeta-jet coordinate set.
+
+  P_COHERENCE_RESPONSE:
+    prove that the scalar relation, after this coordinate change,
+    induces the P-dependent prime-power response/boundary estimate
+    required by the canonical P-functional.
+
+P_COHERENCE_SCALAR is an exact analytic identity and appears
+derivable from standard calculus plus the pinned AHVRPrimeMoments
+Dirichlet-series identities.
+
+P_COHERENCE_RESPONSE remains the substantive open theorem. It must
+not be inferred from P_COHERENCE_SCALAR.
+
+50.5 LEAN SOURCE TARGETS
+
+Existing donor:
+  LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/
+  project/src/AHVRPrimeMoments.lean
+
+Relevant declarations:
+  primePowerMoment_summable_norm
+  hasSum_primePowerMoment
+  eulerGerm_iteratedDeriv_eq_primePowerMoment
+  hasSum_primeMomentResponse
+  primeMomentResponse_eq_taylorResponse
+  principal_zeroCountingMeasure_from_primePowerMoments
+
+Existing abstract adapter:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/Framework/
+  AHVRMomentAdapter.lean
+
+Relevant declarations:
+  PrincipalAHVRMomentData
+  canonicalPrincipalMomentData
+  pGradientVonMangoldtTransform
+  PGradientMomentReconstruction
+
+Important integration gap:
+  canonicalPrincipalMomentData is abstract and the source comment
+  says the actual AHVRPrimeMoments principal-character instance has
+  not yet been imported. The proposed scalar adapter should instantiate
+  this structure directly from the pinned AHVRPNT principal moment
+  definitions, rather than introducing a second abstract moment family.
+
+Suggested new module:
+  DAI/Spine/AHVRLogarithmicJet.lean
+
+Suggested declarations (proposed, not existing):
+  principalLogZeta_eq_integral_M0
+  zetaJet_eq_expBell_Moments
+  finiteJetToPrimeMomentRelation
+  pGradientMoment_adapter_of_AHVRPNT
+
+50.6 LIMITATIONS AND PROOF-DIRECTION FIREWALL
+
+The scalar adapter proves only that the same numerical zeta-jet
+coordinates can be represented in two ways:
+  (a) GP arithmetic moments;
+  (b) principal von-Mangoldt logarithmic moments plus an integral.
+
+It does not prove:
+  - relation-sensitive annihilation;
+  - a P-dependent moving-test estimate;
+  - prime-power coefficient recovery at every natural index;
+  - the canonical square-pole BoundaryBounded property;
+  - RH -> PFA;
+  - OZDI.
+
+In particular, P(Z)=0 is a single scalar equality at the selected
+coordinate tuple. Differentiating the transformed expression with
+respect to s is not justified as differentiating P(Z)=0: the
+coordinates Z_(k,m) occur at different base points 2k+3, and a
+numerical relation does not persist under a common s-shift without
+a separate persistence theorem.
+
+================================================================================
+51. TWENTIETH-PASS CROSS-INFERENCE STATUS
+================================================================================
+
+This pass identifies an exact AHVRPNT-to-zeta-jet scalar adapter and
+splits P_COHERENCE into:
+  - scalar coordinate identity (candidate AX/BX derivation);
+  - relation-sensitive response transfer (still WX).
+
+No Lean source was added or executed. No source endpoint is promoted.
+Active parent target and eight-item WX register remain unchanged.
+
+Remaining WX endpoints: 8
