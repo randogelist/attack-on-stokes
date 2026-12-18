@@ -297,3 +297,15 @@ Evidence qualification: `PrincipalAHVRMomentData` is currently an abstract data 
 The relation-sensitive `RelationImpliesMomentAnnihilation` remains entirely separate and open. The pointwise identity plus finite interchange only identify the P-gradient transform; they do not prove that a numerical relation annihilates it.
 
 No native Lean build or worker result covers these new modules.
+## 17. Fubini refinement
+
+The finite interchange is now factored more precisely:
+
+- `PrincipalAHVRMomentData.moment_eq_dirichlet` identifies each abstract principal moment with its logarithmically weighted von-Mangoldt Dirichlet series.
+- `PGradientFiniteMomentFubini` is only the finite-index/infinite-series interchange.
+- `finiteMomentInterchange_of_fubini` combines the source moment identity with the Fubini obligation to derive `PGradientFiniteMomentInterchange`.
+- `pGradientMomentReconstruction_of_finite_interchange` then combines this with `PGradientPointwiseTermIdentity` to derive `PGradientMomentReconstruction`.
+
+The parent `Inputs` now carries `finiteMomentFubini`, not the already-combined interchange statement. Its `moment_reconstruction` theorem derives the combined identity from the moment source law and finite Fubini.
+
+Remaining caveat: `PGradientPointwiseTermIdentity` is still an explicit algebraic adapter obligation. It must be proved with the exact real/complex logarithm, cpow and predecessor-index conversions. `PGradientFiniteMomentFubini` is the standard finite-sum/tsum theorem once individual absolute summability is attached. Neither is the relation-sensitive P-admission theorem.
