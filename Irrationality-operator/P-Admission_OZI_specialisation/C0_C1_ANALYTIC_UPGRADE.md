@@ -80,6 +80,6 @@ No prime number theorem or new arithmetic conjecture is used in C₀ → C₁.
 
 ## 5. Evidence boundary
 
-The implication is complete on paper. The Lean source now contains analyticAt_neg_deriv_div and StrongToWeak derives boundary analyticity directly from the C₀ continuation. StrongKGRHAnalyticUpgrade remains an explicit adapter for matching the initial logarithmic-derivative series to -H'/H; its derivation from equality of the initial product and continuation still needs formalization and kernel checking.
+The implication is complete on paper. The Lean source now contains `analyticAt_neg_deriv_div` and `strongKGRHAnalyticUpgrade_of_initialIdentity`. The latter transfers the initial derivative identity using `Filter.EventuallyEq.deriv_eq` on the open half-plane where the continuation agrees with the initial product. StrongToWeak then derives the Abelian limit directly. Compilation and kernel checking remain pending.
 
 No Lean compilation or kernel verification is claimed.
