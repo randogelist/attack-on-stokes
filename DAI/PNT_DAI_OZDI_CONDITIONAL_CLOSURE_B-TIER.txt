@@ -2957,3 +2957,31 @@ intertwined with the AHVR/Montgomery zero-side carrier. The required
 operator map and relation-sensitive vanishing remain open.
 
 Remaining WX endpoints: 3
+
+
+## 42. AHVR source correction — explicit-formula cross-resolvent, not operator conjugacy
+
+The full AHVR CharacterWitness source supplies an occurrence-indexed ell2
+space, self-adjoint maximal multiplication by zero ordinates, a diagonal
+resolvent and its positive Gram operator with eigenvalues
+1/((gamma_i-tau)^2+a^2), plus the reference trace and determinant/ODE.
+The principal witness uses the actual multiplicity-indexed xi ordinates.
+
+The PFA arithmetic operator has eigenvalues 1/n^2. The AHVR reference
+Gram operator at tau=0,a=1 has eigenvalues 1/(1+gamma_i^2). No source
+matches these spectra. Therefore a literal U S_P=T U similarity is not
+the correct default construction and is withdrawn.
+
+The correct target is an explicit-formula cross-resolvent identity:
+  H_P(z)=C_P(z)+<u_P, resolventGram(gamma,tau(z),a(z)) v_P>,
+possibly as an absolutely convergent combination of such terms. The
+correction C_P must account for Gamma factors, poles, trivial zeros and
+normalization. The two vectors must preserve the generally complex PFA
+coefficient functional.
+
+The open work is to derive this exact P-dependent explicit formula and
+identify its zero-side kernel with the actual AHVR occurrence resolvent.
+Montgomery then supplies uniform packet/remainder control. The fixed-test
+zero-counting theorem alone does not give the identity.
+
+Remaining WX endpoints: 3
