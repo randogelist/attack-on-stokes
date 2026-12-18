@@ -124,6 +124,8 @@ finite-field transcendence-degree transfer. Its conclusion is exactly the
 classical lower bound n for finite tuples selected from the FDSP₂ branch
 family. It does not use Ax or seek the stronger n+1 bound.
 
+The reusable analytic support modules live in the separate opt-in
+[FDSP2_ANALYTIC_FOUNDATION](FDSP2_ANALYTIC_FOUNDATION/README.md) library.
 The older [PARTIAL_SCHANUEL](PARTIAL_SCHANUEL/README.md) directory is retained
 as the earlier Ax/excess-one research route and is not a dependency of the
 active exact-strength spine.
