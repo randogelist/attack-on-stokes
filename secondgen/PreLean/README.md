@@ -49,3 +49,7 @@ numerical independence transfer.
   classification of all 48 declarations in the uploaded master register,
   with direct secondgen relevance, existing source packages, and evidence
   boundaries.
+
+- [SourceAdapter.lean](Spine/FDSP/SourceAdapter.lean): narrow re-export of
+  the parent FDSP2 hypertranscendence and continuum-dilation theorem source;
+  it does not redeclare either result as an axiom.
