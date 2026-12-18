@@ -11,8 +11,8 @@ has been proved.
 
 - [FDSN_ARITHMETICS/README.md](FDSN_ARITHMETICS/README.md) — full relative
   algebraic-independence endpoint over the FDSP₂ coefficient field.
-- [FDSN_ARITHMETICS/RelativeRank_uncompiled.lean](FDSN_ARITHMETICS/RelativeRank_uncompiled.lean)
-  — primary full-family theorem and finite relative-rank corollary.
+- [FDSN_ARITHMETICS/main.lean](FDSN_ARITHMETICS/main.lean)
+  — canonical entry point; layered proofs in `FDSN_ARITHMETICS/Spine/`.
 - [FDSN_ARITHMETICS/PRELEAN_AUDIT.md](FDSN_ARITHMETICS/PRELEAN_AUDIT.md)
   — static elaboration audit.
 - Lake target: `FdsnArithmetics`, opt-in and excluded from defaults.
