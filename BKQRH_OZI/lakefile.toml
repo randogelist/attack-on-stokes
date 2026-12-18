@@ -356,3 +356,24 @@ globs = [
   "FDSN_OZDI_TRANSFER.PreLean.Framework.main",
   "FDSN_OZDI_TRANSFER.PreLean.Framework.AdmissionCheck",
 ]
+
+
+# Staged PreLean prefix for the conditional PNT-DAI => OZDI closure.
+# Prefix modules isolate the moment adapter, structural receiver,
+# prime lift, and final conditional composition in dependency order.
+# Opt-in only; defaultTargets remain unchanged.
+[[lean_lib]]
+name = "PNTDAIOZDIPrefix"
+srcDir = "../Irrationality-operator"
+roots = ["FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefixCheck"]
+globs = [
+  "FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefix01_Base",
+  "FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefix02_Structure",
+  "FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefix03_PrimeLift",
+  "FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefix04_ConditionalReceiver",
+  "FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefixCheck",
+  "FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosure",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentAdapter",
+  "FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence",
+  "FDSN_OZDI_PRIME_LIFT.PrimeLift",
+]
