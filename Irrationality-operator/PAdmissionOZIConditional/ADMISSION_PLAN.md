@@ -1,0 +1,89 @@
+# P-Admission OZI — PreLean admission plan
+
+Status: PREPARED; not submitted and not compiled.
+Mode: DUMMY conditional closure.
+Source branch: main.
+Observed source head before this plan file: 5b249dbc805b7c9193339e8014957579cff41fa6.
+Package: Irrationality-operator.
+Lake library: PAdmissionOZIConditional.
+Toolchain: leanprover/lean4:v4.33.0.
+Exact target: +PAdmissionOZIConditional.AdmissionCheck:leanArts.
+Worker preference from the prior P-Admission submission: leaner-e-02 (must be re-confirmed for a new immutable request if required).
+
+## 1. Scope
+
+This target checks only the conditional receiver. It does not claim
+unconditional odd-zeta algebraic independence and does not close the
+Apéry/SOLOBOLO/HVR-to-C₀ mathematical frontier.
+
+The existing PAdmissionOZI research package is not imported. The DUMMY
+package is isolated so that the admission test does not inherit its current
+uncompiled source defects.
+
+## 2. Source graph
+
+- PAdmissionOZIConditional/Spine/Statement.lean
+  Defines the odd-zeta value sequence, rational polynomial observables,
+  A₀ irrationality, A₁ transcendence, OZI kernel criterion, and the
+  algebraic-independence receiver equivalence.
+- PAdmissionOZIConditional/Spine/Assumptions.lean
+  Contains the explicitly declared DUMMY assumption ledger.
+- PAdmissionOZIConditional/Spine/Closure.lean
+  Assembles the conditional conclusion from the named assumptions.
+- PAdmissionOZIConditional/main.lean
+  Imports the complete spine.
+- PAdmissionOZIConditional/AdmissionCheck.lean
+  Checks the theorem and each named assumption, then invokes #print axioms.
+
+## 3. Axiom audit
+
+There are six axiom declarations in the current source:
+- two abstract proposition-name declarations (StrongPolynomialKGRHZeroFreeCofinal and WeakPolynomialKingsAdmission);
+- four substantive named assumptions:
+  CX_STRONG_POLYNOMIAL_KGRH_ZERO_FREE_COFINAL,
+  AX_C0_TO_B_ANALYTIC,
+  AX_B_TO_A0_PNT_AP,
+  AX_MINIMAL_POLYNOMIAL_COMPOSITION.
+
+The #print axioms output, not this source count, is authoritative for
+the final transitive dependency list. The four substantive assumptions
+are intentionally admitted in DUMMY mode. No assumption is promoted to
+a theorem by compilation.
+
+## 4. Static checks completed
+
+- All five Lean source modules were read back at the observed source head.
+- The package is registered as an opt-in lean_lib.
+- Its roots include main and AdmissionCheck.
+- Its globs include both roots and the complete Spine namespace.
+- The project default remains FamilyCertificate; DUMMY is not a default.
+- No explicit sorry or sorryAx was found in the five package modules.
+- The package uses the project's pinned Lean 4.33.0 toolchain.
+
+## 5. Execution boundary
+
+The project contract requires an explicit user-authorized immutable request
+to randogelist/test/main, with exact repository, full commit, package,
+target and worker fields. A publication acknowledgement is only SUBMITTED.
+This plan does not create that request.
+
+The adopted provider observation says production admission is disabled and
+the production coordinator is unimplemented/unverified. Therefore this
+candidate remains PREPARED until an authorized native E-worker route is
+independently verified. No local Lean/Lake/kernel execution, GitHub-hosted
+Lean fallback, CI polling, or evidence promotion is permitted.
+
+## 6. Acceptance criteria
+
+A future native run must:
+1. bind the exact source commit, package, target and worker;
+2. compile the exact target with the pinned toolchain and compatible native
+   dependency foundation;
+3. finish with exit code zero;
+4. emit the complete #print axioms output;
+5. show only the explicitly intended DUMMY assumptions and foundational
+   Lean axioms;
+6. retain the request-bound native diagnostics.
+
+A pass establishes conditional compilation only. It does not establish
+C₀, C₀→B, B→A₀, minimal-polynomial composition, or OZI unconditionally.
