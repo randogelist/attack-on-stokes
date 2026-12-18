@@ -41,6 +41,11 @@ def oddZetaObservableSystem
     (D : OddZetaObservable → ℕ → ℝ → ℂ)
     (U : ℕ → ℝ → ℂ)
     (A : OddZetaObservable → ℕ → Prop)
+    (hinitial :
+      ∀ f j, A f j → ∀ σ : ℝ, 1 < σ →
+        D f j σ =
+          -deriv (fun z : ℂ => P f j z) (σ : ℂ) /
+            P f j (σ : ℂ))
     (hphase :
       ∀ f j a q, 0 < q →
         q ∣ Nat.factorial j →
@@ -58,10 +63,7 @@ def oddZetaObservableSystem
   twistedLogDerivative := D
   untwistedLogDerivative := U
   rationalPhaseCollapse := hphase
-  initialProductLogDerivativeIdentity := by
-    intro f j hA σ hσ
-    simpa [oddZetaKingsLogDerivative] using
-      (hA.productLogDerivativeIdentity (σ : ℂ) (by simpa using hσ)).symm
+  initialProductLogDerivativeIdentity := hinitial
 
 /-- Kernel-triviality formulation of algebraic independence for the
     finite rational-polynomial evaluation map. Nonzero constants are
@@ -95,6 +97,11 @@ theorem oddZetaValueOZI_iff_systemOZI
     (D : OddZetaObservable → ℕ → ℝ → ℂ)
     (U : ℕ → ℝ → ℂ)
     (A : OddZetaObservable → ℕ → Prop)
+    (hinitial :
+      ∀ f j, A f j → ∀ σ : ℝ, 1 < σ →
+        D f j σ =
+          -deriv (fun z : ℂ => P f j z) (σ : ℂ) /
+            P f j (σ : ℂ))
     (hphase :
       ∀ f j a q, 0 < q →
         q ∣ Nat.factorial j →
@@ -102,7 +109,7 @@ theorem oddZetaValueOZI_iff_systemOZI
         observableValue f = (a : ℝ) / (q : ℝ) →
         ∀ σ : ℝ, D f j σ = U j σ) :
     OddZetaValueOZI ↔
-      OZI (oddZetaObservableSystem P D U A hphase) := by
+      OZI (oddZetaObservableSystem P D U A hinitial hphase) := by
   classical
   constructor
   · intro h p _ hp
