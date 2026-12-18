@@ -183,3 +183,33 @@ Keep the theorem scope at the analytic boundary. Do not import the
 positive-(t) hypertranscendence theorem as if it directly asserted
 numerical boundary algebraic independence. No module in this plan has been
 compiled.
+
+## Frozen foundational A-Tier identity batch — pre-Lean source layer
+
+The ten A-TIER-DESIRED base identities now have a separate opt-in source layer under PreLean/Foundations/:
+
+- A1EulerHomogeneous.lean
+- A2BellJets.lean
+- A3FiniteGramRiesz.lean
+- A4DirichletSeriesJets.lean
+- A5ExponentialLogSeparation.lean
+- A6AtomicStieltjes.lean
+- A7HausdorffMoments.lean
+- A8HeatResolvent.lean
+- A9ResolventTraceJets.lean
+- A10FredholmVariation.lean
+
+The new Lake library is FoundationalIdentities. It is opt-in and does not alter defaultTargets = [SecondgenPreLean].
+
+Pre-Lean distinctions:
+- A1 is a direct adapter to the pinned Mathlib EulerIdentity theorem.
+- A2 records the complete Bell recurrence as a total sequence contract; the analytic derivative-composition theorem remains to be proved.
+- A3 records generic finite weighted Gram and Riesz coordinate data; the sum-of-squares matrix identity and strict positivity proof remain.
+- A4 records the log coefficient and summability interface. GP_ZETA_LSERIES_BRIDGE.md is source-inspected but not compiled.
+- A5 records the finite exponential-polynomial row and separation hypotheses; asymptotic leading-term descent remains.
+- A6 and A8 contain finite atomic transform kernels; countable-measure convergence and Fubini extensions remain.
+- A7 records the finite complex-measure moment uniqueness boundary; the exact complex Riesz uniqueness API remains to be selected.
+- A9 separates the general operator resolvent theorem from its trace-class spectral specialization.
+- A10 is a contract boundary only until a trace-class Fredholm determinant API is source-identified. The finite-dimensional Jacobi layer is the safe first formalization target.
+
+All modules are source-prepared, not compiled. No Lean/Lake/kernel execution or CI submission has been performed. No AX promotion is claimed. See FOUNDATIONAL_A_TIER_IDENTITIES_PRELEAN.md for the detailed register.
