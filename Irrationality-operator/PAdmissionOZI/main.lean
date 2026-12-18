@@ -5,3 +5,4 @@ import PAdmissionOZI.Spine.StrongToWeak
 import PAdmissionOZI.Spine.WeakToIrrational
 import PAdmissionOZI.Spine.TranscendenceReceiver
 import PAdmissionOZI.Spine.Capstone
+import PAdmissionOZI.Spine.ConcreteCapstone
