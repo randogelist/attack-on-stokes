@@ -23,6 +23,57 @@ open scoped BigOperators
 private abbrev principalCharacter : DirichletCharacter ℂ 1 :=
   (1 : DirichletCharacter ℂ 1)
 
+
+/-- The distinguished AHVR moment-test direction at parameter s.
+It is a vector in the same coordinate space as the P-admission tangent;
+admissibility as an actual deformation tangent is a separate obligation. -/
+def ahvrMomentTangent
+    (D : PrincipalAHVRMomentData) (s : ℂ) (i : Index) : ℂ :=
+  ((-1 : ℂ) ^ i.2) *
+    D.moment i.2 (s + (2 * i.1 + 3 : ℕ))
+
+/-- The finite P-functional pairing with the AHVR moment-test direction.
+Its definition matches the finite sum defining Secondgen.Admission.PFunctional
+once the two packages' identical Index, Poly and evaluated-gradient
+definitions are unfolded. -/
+def ahvrMomentTangentPairing
+    (D : PrincipalAHVRMomentData) (P : Poly) (s : ℂ) : ℂ :=
+  ∑ i ∈ P.vars, gradient P i * ahvrMomentTangent D s i
+
+/-- Exact finite-coordinate identification of the AHVR moment transform
+with the P-functional evaluated on its distinguished moment-test vector. -/
+theorem ahvrMomentTangentPairing_eq_momentCombination
+    (D : PrincipalAHVRMomentData) (P : Poly) (s : ℂ) :
+    ahvrMomentTangentPairing D P s =
+      pGradientMomentCombination D P s := by
+  unfold ahvrMomentTangentPairing ahvrMomentTangent
+    pGradientMomentCombination
+  apply Finset.sum_congr rfl
+  intro i hi
+  ring
+
+/-- Relation-sensitive annihilation expressed directly as P-functional
+annihilation on the distinguished AHVR moment-test directions. -/
+def RelationImpliesAHVRMomentTangentAnnihilation
+    (D : PrincipalAHVRMomentData) : Prop :=
+  ∀ P : Poly, Relation P →
+    ∀ s : ℂ, 1 < s.re →
+      ahvrMomentTangentPairing D P s = 0
+
+/-- PNT-DAI is exactly P-functional annihilation on the AHVR
+moment-test family. This does not say the test directions are
+admissible FDSP tangents. -/
+theorem PNT_DAI_iff_AHVRMomentTangentAnnihilation
+    (D : PrincipalAHVRMomentData) :
+    PNT_DAI D ↔ RelationImpliesAHVRMomentTangentAnnihilation D := by
+  constructor
+  · intro h P hP s hs
+    rw [ahvrMomentTangentPairing_eq_momentCombination]
+    exact h P hP s hs
+  · intro h P hP s hs
+    rw [← ahvrMomentTangentPairing_eq_momentCombination]
+    exact h P hP s hs
+
 /-- The finite P-gradient combination of principal Euler-germ derivatives. -/
 def ahvrEulerGermCombination (P : Poly) (s : ℂ) : ℂ :=
   ∑ i ∈ P.vars,
@@ -232,6 +283,11 @@ theorem PNT_DAI_iff_AHVRExplicitCorrectionBalance :
       exact h P hP s hs
   exact PNT_DAI_iff_AHVREulerCorrectionBalance.trans hiff
 
+#check ahvrMomentTangent
+#check ahvrMomentTangentPairing
+#check ahvrMomentTangentPairing_eq_momentCombination
+#check RelationImpliesAHVRMomentTangentAnnihilation
+#check PNT_DAI_iff_AHVRMomentTangentAnnihilation
 #check ahvrEulerGermCombination
 #check ahvrEulerCorrectionCombination
 #check ahvrPrincipalExplicitCorrection
@@ -247,6 +303,8 @@ theorem PNT_DAI_iff_AHVRExplicitCorrectionBalance :
 #check RelationImpliesAHVRExplicitCorrectionBalance
 #check PNT_DAI_iff_AHVRExplicitCorrectionBalance
 
+#print axioms ahvrMomentTangentPairing_eq_momentCombination
+#print axioms PNT_DAI_iff_AHVRMomentTangentAnnihilation
 #print axioms ahvrEulerCorrectionCombination_eq_explicit
 #print axioms ahvrEulerGermCombination_eq_correction_sub_PGradientMoment
 #print axioms PNT_DAI_iff_AHVREulerCorrectionBalance
