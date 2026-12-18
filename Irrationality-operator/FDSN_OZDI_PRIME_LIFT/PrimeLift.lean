@@ -73,8 +73,8 @@ theorem coefficient_at_prime_predecessor (P : Poly) (p : Nat.Primes) :
   rw [hreal, hcomplex]
   push_cast
   unfold ozdiArithmeticRow
-  -- Both sides contain the same casted real-log numerator and
-  -- denominator; only multiplication/division association differs.
-  ring
+  -- Normalize the casted real-log power and the denominator
+  -- factors before closing the commutative polynomial identity.
+  ring_nf
 
 end FDSNOZDIPrimeLift
