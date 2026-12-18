@@ -928,3 +928,55 @@ Status: PRELEAN SOURCE PREPARED; STATIC READBACK COMPLETE;
 NATIVE ADMISSION BLOCKED; CONDITIONAL CXs NOT PROOF EVIDENCE.
 
 Remaining WX endpoints: 1
+
+
+## 31. CI source repair — minimal-relation equality orientation
+
+Static proof review of the exact ConditionalAdmissionCheck dependency
+closure found a Lean equality-orientation error in
+`PreLean/Spine/PrimePowerAdmission.lean`.
+
+The prime-row witness theorem gives:
+  hrow : rowPairing != 0
+
+The coefficient identity is:
+  hrowCoefficient : coefficient(P,p-1) = rowPairing
+
+Moment recovery gives:
+  hzero : coefficient(P,p-1) = 0
+
+To contradict hrow, the required equality is
+  rowPairing = coefficient(P,p-1) = 0
+
+The source previously composed the equalities in the wrong direction:
+  hrowCoefficient.trans hzero
+
+Corrected source:
+  hrowCoefficient.symm.trans hzero
+
+The fix is committed and read back:
+  source commit = 6cefd6ef98a7ca9186b0463a7b4ef076444867eb
+
+Static readback confirms:
+- the erroneous composition is absent;
+- the corrected composition is present;
+- all direct conditional target source modules exist;
+- BKQRH_OZI remains pinned to Lean 4.33.0;
+- the opt-in target and module globs remain registered;
+- the pinned Mathlib manifest is unchanged.
+
+This is a source-level proof repair only. No Lean compilation or kernel
+audit has been performed.
+
+Native CI remains blocked by the adopted provider state:
+  implementation = PENDING_WSL_IMPLEMENTATION
+  deployment = NOT_VERIFIED
+  admission_enabled = false
+  actual_registered_workers = null
+  lean_host = WSL_LEANER_PENDING_AUTHORIZATION
+  github_ci_lean = false
+
+No fake request-file submission or GitHub-hosted Lean fallback was used.
+No proof evidence is promoted.
+
+Remaining WX endpoints: 1
