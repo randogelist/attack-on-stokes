@@ -112,9 +112,6 @@ structure KINGSInitialAnalyticAdapter (α : ℝ) (L : ℕ) : Prop where
           kingsProduct α L s =
         kingsLogDerivativeSeries α L s
 
-/-- On a rational phase whose denominator divides the progression
-    modulus, the twisted logarithmic-derivative series is exactly the
-    untwisted prime series. -/
 /-- The actual value-only KINGS logarithmic derivative attached to a
     finite odd-zeta polynomial observable and factorial modulus j!. -/
 def oddZetaKingsLogDerivative
