@@ -2775,3 +2775,48 @@ its residue compatibility. No OZDI conclusion follows from this
 test-family identity alone.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+23. RH-CONDITIONAL SOLOBOLO–AHVR FINITE GRAM TRANSFER — PROVIDER RESULT
+================================================================================
+
+The SOLOBOLO Fourier kernels
+  f_(r,a,l)(t)=Re(C_r/(A+i t)^(r+2)),
+  C_r=(r+1)!/sqrt((2r+2)!),
+  A=a+l/2,
+have exact cosine transform
+  integral_R f_(r,a,l)(t)cos(t log n)dt
+    =pi*(log n)^(r+1)n^(-A)/sqrt((2r+2)!).
+
+Against the principal AHVR finite prime response at
+sigma_X=1/2+width(X), the prime term and principal pole subtraction
+combine to
+  1/sqrt((2r+2)!) *
+  [ integral_1^X (log u)^(r+1)u^(-(sigma_X+A))du
+    -sum_(2<=n<=X)Lambda(n)(log n)^(r+1)n^(-(sigma_X+A)) ].
+
+If A>1/2 this converges absolutely. If A=1/2 (only a=0,l=1),
+classical RH and psi(x)-x=O(x^(1/2)log^2 x) give uniform convergence
+of the centered difference by Stieltjes partial summation. The
+completion correction is integrable against the rational kernel and
+converges by dominated convergence. The zero-side tail is
+O(T^(-r-1)log T).
+
+Finite Gram products reduce by partial fractions to the same rational
+test family; the l-sum is controlled by the existing positive
+diagonal Gram majorant. Thus the finite SOLOBOLO Gram has an
+RH-conditional AHVR zero-side representation with explicit
+arithmetic and archimedean corrections.
+
+This is a provider result, not CX-2. The remaining terminal gap is
+the exact finite map from the PFA square-pole evaluation matrix to
+the SOLOBOLO Gram/residue data, with matching normalization and
+relation-sensitive cancellation. Positive Gram alone does not force
+the PFA residues to vanish.
+
+The full Montgomery maximal PNT is not needed for this fixed finite
+test family; RH plus the principal density subtraction suffices.
+AM128 remains a possible source of uniformity for growing families.
+
+Remaining WX endpoints: 1
