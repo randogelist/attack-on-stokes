@@ -87,7 +87,7 @@ This is an explicit CX, not an established theorem.
 
 # 5. Conditional receiver — on-paper derivation
 
-Suppose alpha_F = a/q in lowest terms. Choose a selected factorial L=j! divisible by q. For every p = 1 mod L,
+Suppose alpha_F = a/q in lowest terms. In the cofinal admission quantifier, choose J >= max(2,q). The selected j >= J then satisfies q | j!, so L=j! is divisible by q. For every p = 1 mod L,
 
     exp(2*pi*i*(a/q)*(p-1)) = 1.
 
