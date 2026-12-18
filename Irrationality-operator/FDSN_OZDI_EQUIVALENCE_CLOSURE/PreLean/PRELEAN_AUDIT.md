@@ -212,3 +212,41 @@ full relative equivalence.
 
 The new modules and changes remain PRELEAN_UNCOMPILED. No native
 work pass is claimed for this revision.
+
+
+## 10. Full relative endpoint condition
+
+The current Condition.lean also retains the stronger FDSN relative
+endpoint over coefficientField and the optional RelativeBaseChange
+biconditional between that endpoint and its rational germ shadow.
+
+The aggregate condition FullFDSN_OZDI_EQUIVALENCE_CONDITION is:
+
+  RelativeBaseChange ∧ FDSN_OZDI_FAITHFUL_SPECIALIZATION.
+
+Under it, ConditionalEquivalence.lean exports
+fullRelativeFDSN_iff_PFA_OZDI_under_condition, whose conclusion is
+
+  (FDSNEndpoint ↔ FunctionalAnnihilation)
+    ∧ (FunctionalAnnihilation ↔ OZDI.Statement).
+
+This is the exact full conditional biconditional. Neither component
+of the aggregate condition is claimed to follow automatically from
+FDSP2. The first is relative-base-change; the second includes
+no-exceptional-point-specialization.
+
+## 11. Exact finite-point deformation
+
+FDSNInstance.lean now exposes
+fdsnOddJet_value_eq_weighted_LSeries. For the corrected slice
+h=2k+3, m=m, l=0, the finite-point value is the L-series with
+coefficient
+
+  (-log n)^m A(t₀/n²)n^(-(2k+3)).
+
+This makes the deformation explicit at s=0, not just at the
+right-half germ level. The ordinary zeta coefficient is recovered
+only after a separate t↓0 boundary argument. That limit alone does
+not prove relation-ideal faithfulness.
+
+The new theorem and all new modules remain uncompiled.
