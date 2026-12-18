@@ -33,8 +33,8 @@ Dirichlet L-series, directly from the pinned Mathlib theorem. -/
 theorem lseries_iteratedDeriv
     (a : ℕ → ℂ) (m : ℕ) {s : ℂ}
     (h : LSeries.abscissaOfAbsConv a < s.re) :
-    iteratedDeriv m (LSeries.LSeries a) s =
-      (-1 : ℂ) ^ m * LSeries.LSeries (LSeries.logMul^[m] a) s :=
-  LSeries.LSeries_iteratedDeriv m h
+    iteratedDeriv m (LSeries a) s =
+      (-1 : ℂ) ^ m * LSeries (LSeries.logMul^[m] a) s :=
+  LSeries_iteratedDeriv m h
 
 end Secondgen.Foundations.A4
