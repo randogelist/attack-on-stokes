@@ -1,6 +1,6 @@
 # P-Admission OZI — conditional formal closure admission plan
 
-Status: R1 compiler defects repaired; corrected source prepared for fresh native submission.
+Status: R2 corrected source submitted to native CI; compilation result not observed.
 Mode: parameterized conditional theorem plus separately axiomatized DUMMY instance.
 Source branch: main.
 Source head at preparation: 36be57ec09dbffd48b719a421267439d252c6bdf.
@@ -53,7 +53,9 @@ identity remain explicit fields inside each C₀ witness. They are not
 proved by zero-freeness alone. The three DUMMY inputs remain conjectural
 or unresolved assumptions.
 
-R1 native diagnostics for run 50331419832 identified KINGSCore elaboration defects: redundant tactic after field_simp, ZMod numeral coercion mismatch, complex normalization, and missing classical decidability. These have been corrected in the new source. No assistant-local Lean/Lake/kernel execution was performed. A fresh native compilation, both actual axiom outputs, and kernel verification are pending.
+R1 native diagnostics for run 50331419832 identified KINGSCore elaboration defects: redundant tactic after field_simp, ZMod numeral coercion mismatch, complex normalization, and missing classical decidability. These have been corrected in the new source. No assistant-local Lean/Lake/kernel execution was performed. Fresh request: p-admission-ozi-conditional-closure-e02-5897de4-r2.
+Request publication commit in randogelist/test: 048c358abb6555cbab4222c94f4c34060094d5ff.
+The request publication acknowledgement is SUBMITTED only. A matching native result, both actual axiom outputs, and kernel verification remain pending.
 
 ## 4. Acceptance criteria
 
