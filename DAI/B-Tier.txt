@@ -1643,3 +1643,171 @@ These are refinements of the existing ten WX work packages, not
 additional endpoints.
 
 Remaining WX endpoints: 10
+
+
+## 45. CORRECTION — one zero per shift is enough for pole separation
+
+The global statement in §41 can be reduced to a finite local receiver.
+
+Let
+  K_P := { k : exists m, a_(k,m)(P) != 0 }.
+Since P has finite support, K_P is finite.
+
+Choose one nontrivial zero rho_* = 1/2+i*gamma_* of zeta. Such zeros
+exist; under RH this zero lies on the critical line. For each k∈K_P
+put
+  s_k := rho_* - lambda_k,
+  lambda_k=2*k+3.
+
+The points s_k are pairwise distinct because the lambda_k differ by
+nonzero even integers.
+
+At s_k, the k-channel has Laurent principal part
+  Σ_m a_(k,m)(P)(-1)^(m+1)m! mu_*
+       /(s-s_k)^(m+1),
+where mu_* is the positive multiplicity of rho_*.
+
+For j≠k, a singularity of the j-channel at s_k would require a
+nontrivial zero at
+  rho_* + lambda_j-lambda_k
+whose real part is 1/2+2(j-k), not 1/2. Under RH this is impossible.
+The trivial zeros and the pole at 1 also do not occur at s_k.
+
+Therefore, near s_k,
+  F_P(s)
+    = Σ_m a_(k,m)(P)(-1)^(m+1)m! mu_*
+         /(s-s_k)^(m+1)
+      + holomorphic_k(s).
+
+If F_P is holomorphic at s_k, uniqueness of Laurent coefficients
+forces
+  a_(k,m)(P)=0 for every m.
+
+Doing this for each k∈K_P gives
+  a_(k,m)(P)=0 for all (k,m).
+
+Thus the pole-separation argument does not require regularity at every
+translated zero of every channel. It is enough to prove removability
+at the finite set
+  {rho_*-(2*k+3) : k∈K_P}
+for one fixed nontrivial zero rho_*.
+
+This is a strict reduction of the local receiver. It does not reduce
+the difficulty of deriving that removability from P(Z)=0.
+
+## 46. The minimal relation-sensitive analytical receiver
+
+Freeze the reduced target:
+
+  P_RELATION_TO_FINITE_LOCAL_REMOVABILITY.
+
+For a nonzero polynomial P of minimal total degree among the
+hypothetical relations P(Z)=0, define
+  F_P(s) := Σ_(k,m) a_(k,m)(P) L^(m)(s+lambda_k),
+  L(s):=-zeta'(s)/zeta(s).
+
+The sufficient analytical statement is:
+
+  P(Z)=0
+    -> F_P extends holomorphically across
+       s_k=rho_*-(2*k+3)
+       for every k in K_P,
+
+where rho_* is one fixed nontrivial zeta zero and the extension agrees
+with the meromorphic function F_P off its poles.
+
+Under RH, §45 then forces every evaluated gradient coefficient to
+vanish. Minimality of P contradicts this: in characteristic zero a
+nonconstant minimal-degree relation has at least one nonzero evaluated
+partial derivative, since any nonzero partial derivative is a
+lower-degree polynomial relation if its evaluation vanishes.
+
+The receiver can equivalently be stated as local boundedness on a
+punctured neighborhood of each s_k, because a meromorphic function
+with a pole is unbounded in every punctured neighborhood. Holomorphic
+removability is the cleaner formal statement.
+
+This finite local receiver is weaker than:
+- global vanishing F_P≡0;
+- equality with the full principal zero-counting measure;
+- local boundedness at every point of every shifted zero line;
+- the original all-square P-functional boundary receiver.
+
+It is nevertheless enough for the OZDI-shaped finite-gradient
+contradiction, provided the actual F_P and its meromorphic
+continuation are the ones in §40.
+
+## 47. Emperor/AHVR test-space consequence of the finite receiver
+
+The reduced receiver changes the test-space architecture.
+
+For a fixed finite support K_P, use the finite direct sum
+  Test_P := ⊕_(k∈K_P) C_c^∞(R),
+with one test coordinate for each shifted channel. Do not collapse
+these into one scalar C_c(R) test before the horizontal translations
+are applied.
+
+For each k, the selected zero rho_* has ordinate gamma_*.
+Choose a small interval I_* around gamma_* containing no other
+nontrivial zero ordinate. This is possible because zeros of a
+nonzero entire completion are locally finite.
+
+A channel test phi_k∈C_c^∞(I_*) probes the boundary distribution
+of the k-channel at
+  Re(s)=1/2-lambda_k.
+
+The finite direct-sum pairing is
+  <B_P, (phi_k)_k>
+    := Σ_(k∈K_P) Σ_m a_(k,m)(P)
+         <B_(k,m), phi_k>.
+
+Because the horizontal lines are distinct, the tests are channel
+labelled. A test on the k-th translated line does not automatically
+test the j-th channel at the same complex point.
+
+The proposed Emperor extension should therefore first realize each
+fixed-support test coordinate and its Fourier data, then take the
+finite direct sum over K_P. This is simpler than constructing one
+global LF isomorphism for all shifts at the outset.
+
+The analytical obligation becomes:
+  P(Z)=0 -> every local channel distribution vanishes on I_*
+for the corresponding finite set of channel tests.
+
+By the local distribution formula and the isolated principal part,
+this implies holomorphic removability at s_k.
+
+The current AHVRPNT principal weak-convergence theorem does not
+supply this relation-sensitive vanishing. It only supplies its
+specific fixed-test zero-counting limit. The shifted P-gradient
+pairing and the implication from P(Z)=0 remain to be derived.
+
+## 48. Updated frontier interpretation
+
+The DAI analytical frontier is now split into:
+
+A. Arithmetic/spectral preparation (mostly exact):
+   - finite P-gradient moment identity;
+   - shifted logarithmic-derivative operator;
+   - translated zero geometry;
+   - local distributional principal parts;
+   - finite channel assembly.
+
+B. The one remaining relation-sensitive theorem:
+   - a hypothetical differential-polynomial relation forces local
+     removability of F_P at one translated zero per active shift.
+
+C. Formal closure:
+   - prove the exact local receiver and its hypotheses in Lean;
+   - integrate the already identified AHVR/Emperor source donors;
+   - audit all assumptions and worker evidence.
+
+The strongest current next mathematical task is therefore not to prove
+global P-dependent weak convergence first. It is to derive
+P_RELATION_TO_FINITE_LOCAL_REMOVABILITY from the RH/PNT and
+AHVR/Emperor analytical structure.
+
+This is the smallest receiver currently identified that still
+suffices for the minimal-relation contradiction.
+
+Remaining WX endpoints: 10
