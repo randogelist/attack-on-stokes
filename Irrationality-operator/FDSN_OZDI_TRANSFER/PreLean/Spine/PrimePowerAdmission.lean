@@ -72,10 +72,10 @@ theorem pfa_of_cofinal_prime_power_control
     (hPrimeSeparation : PrimeCoefficientSeparation) :
     FunctionalAnnihilation := by
   intro p hp z
-  apply pfunctional_zero_of_gradient_zero p
-  exact hPrimeSeparation p hp
-    (hPrimeControl hRH hCofinal finiteArithmeticAX_available p hp)
-  exact z
+  exact pfunctional_zero_of_gradient_zero p
+    (hPrimeSeparation p hp
+      (hPrimeControl hRH hCofinal finiteArithmeticAX_available p hp))
+    z
 
 /-- Requested OZDI result, routed through the existing P-functional
 annihilation equivalence. -/
