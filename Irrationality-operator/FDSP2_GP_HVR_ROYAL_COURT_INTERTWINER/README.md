@@ -36,6 +36,12 @@ The common foundation S00 is shared infrastructure and is deliberately outside t
 - EVIDENCE_REGISTER.md — current derivation and verification status.
 - Spine/ — reserved location for future native source modules; no source modules are asserted present by this freeze.
 
+## External strategic anchor: P_ADMISSION
+
+P_ADMISSION is frozen as a strategic identity outside S01–S08. Its compatibility bridge to this package is [P_ADMISSION_GP_HVR_COMPATIBILITY.md](P_ADMISSION_GP_HVR_COMPATIBILITY.md). The bridge identifies the secondgen P-admission Gram as a finite block-Hankel lift of the q=0 S03 HVR moment matrices. The code-weighted Gram dominates the canonical GP Gram because A_c(t)≥1, so the existing finite strict-Gram cutoff is inherited. The same P-functional therefore has two finite Riesz representatives, related by an explicit Gram transport map.
+
+This is an external attachment only: no S01–S08 endpoint, module interface, or dependency order is changed. The bridge does not prove relation persistence, global P-closure, or OZDI.
+
 ## Mathematical conventions
 
 Let c be an admissible FRONTDOOR code and
