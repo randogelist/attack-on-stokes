@@ -5733,3 +5733,400 @@ Active WX endpoints remain the eight entries in Section 14:
   8.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+46. EIGHTEENTH-PASS PREINDEX — CURRENT SECONDGEN STATUS, KINGS PNT PROVIDER, AND CROSS-FRAMEWORK INFERENCES
+================================================================================
+
+This pass adds a source-level reconciliation against the current secondgen
+APERY_AHVR_GRAM_PFA register and the value-only KINGS P-admission package.
+It also records exact cross-framework identities and prevents conflation
+of the value-only OZI target with the derivative-family OZDI target.
+
+46.1 CURRENT SECONDGEN PACKAGE STATUS — SOURCE AUDIT
+
+Sources:
+  secondgen/PreLean/APERY_AHVR_GRAM_PFA_B-TIER.txt
+    blob 5856c3d25dd647ad8226b5299ab2a8bb6dbf66f5
+  secondgen/PreLean/DEPENDENCY_MAP.md
+    blob 8da820dcf0d38e188e8142f815d1549f523ddb47
+  secondgen/PreLean/PRELEAN_AUDIT.md
+    current source is explicitly static-preparation / no local build.
+
+Current package layers recorded:
+  SecondgenPreLean:
+    GPFiniteGram, AperyAnchor, PFunctional.
+  SecondgenAdmissionNode:
+    PAdmissionNode, opt-in.
+  SecondgenFDSP:
+    FDSP2 boundary/source adapters, opt-in and separate.
+
+The secondgen B-Tier dossier records historical request publication and
+source readback for selected narrow targets, but in the inspected excerpt
+the latest requests have status SUBMITTED with QUEUED/RUNNING/FINISHED
+UNKNOWN. A submission acknowledgement is not a worker result. Do not
+infer a build or kernel pass from these request records.
+
+Current implementation boundaries:
+  - GPFiniteGram.gramQuadratic_nonneg is positive semidefinite only.
+  - the matrix double-sum expansion is not in the first-wave target;
+  - GP strict-Gram and joint moment determinacy are paper derivations,
+    not Lean declarations;
+  - PAdmissionNode is still a witness-carrying structure;
+  - its Riesz coefficients and representation are inputs, not computed
+    outputs;
+  - the constructive K^{-1}g constructor remains unimplemented;
+  - the GP/AHVRPNT transform P_COHERENCE is still open.
+
+46.2 VALUE-ONLY KINGS P-ADMISSION — EXACT TARGET AND RECEIVER
+
+Research root:
+  Irrationality-operator/P-Admission_OZI_specialisation/
+
+Actual Lean package:
+  Irrationality-operator/PAdmissionOZI/
+  (hyphenated research folder contains PreLean documentation, not
+   the Lean namespace).
+
+Exact target:
+  Z_k = zeta(2*k+3), k >= 0,
+  AlgInd_Q {Z_k : k >= 0}.
+
+The package README and SPINE explicitly distinguish this value-only
+target from the derivative-family target:
+  OZDI source:
+    BKQRH_OZI/CX_01_OZDI/Spine/S03_LocalFunctional.lean
+    coordinates zeta^(m)(2*k+3), k,m >= 0.
+  Value-only KINGS admission:
+    PAdm_K(F), a factorial-cofinal Abelian condition for the polynomial
+    phase F(Z_0,...,Z_r).
+
+No identity between the canonical square-pole PFunctional H_P and
+the KINGS prime-progression admission PAdm_K(F) is asserted.
+
+Exact KINGS receiver:
+  PAdm_K(F) :=
+    forall J >= 2, exists j >= J,
+      lim_(sigma downarrow 1)
+        (sigma-1) D_(F,j!)(sigma) = 0.
+
+If alpha_F=F(Z_0,...,Z_r)=a/q is rational, choose j in the cofinal
+admission sequence with q | j!. For p == 1 mod j!, the phase
+exp(2*pi*i*alpha_F*(p-1)) equals one. The fixed-modulus PNT-AP
+Abelian limit then equals one, contradicting the selected zero limit.
+Thus PAdm_K(F) implies alpha_F is irrational.
+
+Applying this to every nonconstant rational polynomial F yields
+value-only OZI algebraic independence.
+
+46.3 KINGS ROUTE — EXACT PROVIDERS AND CURRENT OPEN INPUTS
+
+Concrete Lean modules indexed in Section 43:
+  Interfaces.lean
+  KingsPrimeSeries.lean
+  StrongToWeak.lean
+  WeakToIrrational.lean
+  TranscendenceReceiver.lean
+  Capstone.lean
+  ConcreteCapstone.lean
+
+Exact providers:
+  C0:
+    StrongKGRHZeroFreeCofinal
+    cofinally many actual KINGS products have zero-free holomorphic
+    continuations to Re(s)>1/2, agreeing with the initial product and
+    carrying the initial analytic certificate.
+
+  C1:
+    StrongKGRHAnalyticUpgrade
+    derived internally from C0 and the initial product/log-derivative
+    identity by strongKGRHAnalyticUpgrade_of_initialIdentity.
+
+  B:
+    WeakKingsCofinal
+    normalized Abelian residue zero on a cofinal factorial-modulus
+    selection.
+
+  A0:
+    PolynomialObservableIrrationality.
+
+  A1:
+    PolynomialObservableTranscendence.
+
+  Terminal:
+    OZI (value-only odd-zeta algebraic independence).
+
+Independent PNT provider:
+  PNTAbelianProvider:
+    fixed-modulus untwisted prime-progression Abelian limit equals one.
+
+Initial analytic adapter:
+  KINGSInitialAnalyticAdapter:
+    absolute/local uniform convergence, holomorphy and
+    -K'/K = D on Re(s)>1.
+
+On-paper derivation:
+  INITIAL_KINGS_ANALYTIC_DERIVATION.md
+  proves the initial adapter using comparison with
+    sum n^(-sigma0)
+  and
+    sum (log n)n^(-sigma0),
+  for sigma0>1.
+
+Open/evidence boundary:
+  - the strong polynomial KGRH zero-free cofinality C0 remains the
+    principal CX;
+  - fixed-modulus PNT-AP Abelian provider remains explicit;
+  - the initial analytic adapter is proved on paper but its Lean proof
+    remains pending;
+  - source package is prepared, not a current verified native build;
+  - PAdmissionOZIConditional is a separate two-CX architecture test,
+    not an unconditional theorem.
+
+46.4 CROSS-INFERENCE I — APÉRY MEASURE IS THE FIRST-COORDINATE MARGINAL OF GP
+
+Define the GP positive arithmetic measure:
+  mu_GP = sum_(N>=1) N^(-3) delta_(N^(-2), log N)
+on [0,1] x [0,infinity).
+
+Its first-coordinate pushforward under pi_t(t,x)=t is
+  (pi_t)_* mu_GP
+    = sum_(N>=1) N^(-3) delta_(N^(-2))
+    = mu_A.
+
+The Apéry Hilbert-space model uses:
+  H_A = ell2(N),
+  u(N)=N^(-3/2),
+  (T f)(N)=N^(-2)f(N).
+
+Its spectral measure at u is exactly:
+  mu_A = sum_(N>=1) N^(-3) delta_(N^(-2)).
+
+Consequently, for every k>=0:
+  integral t^k d(mu_GP)
+    = integral t^k d(mu_A)
+    = sum_(N>=1) N^(-2k-3)
+    = zeta(2k+3)
+    = <T^k u,u>.
+
+This is an exact measure/moment identity, not merely an analogy:
+  APÉRY VALUE MOMENTS = m=0 MARGINAL OF GP MIXED MOMENTS.
+
+The full GP mixed moments additionally retain the log coordinate:
+  integral t^k x^m d(mu_GP)
+    = sum_(N>=1) (log N)^m/N^(2k+3)
+    = (-1)^m zeta^(m)(2k+3).
+
+Thus GP is a two-coordinate refinement of the Apéry value-only spectral
+measure. The Apéry model forgets the x=log N coordinate; the GP model
+retains it and thereby encodes all derivative orders.
+
+Cross-inference:
+  The value-only KINGS route can use the Apéry marginal as its natural
+  positive spectral state. The derivative-family OZDI route needs the
+  full two-variable GP measure. This provides a common arithmetic
+  foundation without identifying their distinct terminal relation
+  ideals.
+
+46.5 CROSS-INFERENCE II — VALUE-ONLY OZI IS A SUBTARGET OF DERIVATIVE-FAMILY OZDI
+
+The canonical derivative coordinate family is:
+  Z_(k,m)=zeta^(m)(2*k+3), k,m>=0.
+
+Its m=0 slice is:
+  Z_(k,0)=zeta(2*k+3).
+
+Therefore:
+  algebraic independence of the full derivative family
+    -> algebraic independence of the value-only odd-zeta family
+    -> irrationality of every zeta(2*k+3).
+
+The reverse implications do not follow:
+  value-only algebraic independence does not establish algebraic
+  independence after adjoining all derivative coordinates.
+
+Hence the KINGS value-only conditional receiver is a genuine
+specialization/partial receiver for the parent derivative-family
+objective. It cannot close the full OZDI target without a new theorem
+controlling m>0 coordinates.
+
+46.6 CROSS-INFERENCE III — KINGS AND AHVRPNT HAVE DIFFERENT PRIME OBSERVABLES
+
+KINGS:
+  primes p == 1 mod L;
+  phase exp(2*pi*i*F(Z)*(p-1));
+  fixed-modulus PNT-AP Abelian limit.
+
+AHVRPNT:
+  character-twisted von-Mangoldt prime-power coefficients;
+  Euler-germ derivatives and prime-power moments;
+  Poisson-kernel weak convergence to character zero-counting measures.
+
+These are not the same prime statistic:
+  - KINGS is a prime progression with a polynomial-observable phase;
+  - AHVRPNT is a character-weighted prime-power reconstruction.
+
+A valid bridge must explicitly construct:
+  (i) a character/progression transform or orthogonality decomposition;
+  (ii) compatible test functions and normalization;
+  (iii) a limit theorem allowing the KINGS phase/progression test;
+  (iv) the P-dependent uniformity needed by the relation receiver.
+
+The existing AHVRPNT fixed-test weak convergence does not supply these
+moving P-dependent estimates. No direct KINGS-PNT = AHVRPNT identity is
+claimed.
+
+46.7 CROSS-INFERENCE IV — TENSOR PHASE LIFT CONNECTS APÉRY TO KINGS, NOT TO ZERO-FREENESS
+
+For a finite polynomial observable F, the Apéry spectral construction
+gives a finite tensor representation of its value:
+  alpha_F = <A_F Omega_F, Omega_F>.
+
+The tensor-product moment identity yields:
+  sum_(ell>=0) (2*pi*i*n)^ell/ell! *
+    <A_F^tensor ell Omega_F^tensor ell,
+     Omega_F^tensor ell>
+  = exp(2*pi*i*n*alpha_F).
+
+At n=p-1 this is exactly the KINGS phase.
+
+This is an exact algebraic/spectral encoding of the phase. It does not
+imply:
+  - zero-free continuation of the KINGS prime Dirichlet exponential;
+  - cancellation in the prime progression;
+  - factorial cofinality of zero-free moduli;
+  - interchange of the tensor series with the prime sum absent uniform
+    absolute convergence.
+
+Thus the Apéry/Tensor route gives a concrete phase representation for
+the KINGS CX, but does not prove C0.
+
+46.8 CROSS-INFERENCE V — FINITE GP RIESZ REPRESENTATION IS THE RIGHT FIRST P-ADMISSION CONSTRUCTOR
+
+For finite coordinates I, GP strict Gram positivity (once its finite
+cutoff certificate is formalized) gives an invertible matrix K_I^(M).
+For a minimal relation P, with evaluated gradient g=grad P(Z), define:
+  r_P = (K_I^(M))^(-1) g.
+
+Then:
+  r_P^T K_I^(M) h = g^T h = PFunctional_P(h).
+
+This is a finite-dimensional exact representation of the canonical
+derivative P-functional in GP Gram geometry.
+
+It provides a candidate input object for a future P_COHERENCE adapter.
+It does not itself establish:
+  - the finite strict-cutoff theorem in Lean;
+  - uniform boundedness as I grows;
+  - identification with an AHVRPNT spectral vector;
+  - relation-sensitive annihilation;
+  - global OZDI.
+
+This is the cleanest bridge from the GP arithmetic measure to the
+canonical P-functional, and should be constructed before attempting a
+large AHVRPNT transport.
+
+46.9 CROSS-INFERENCE VI — THE TWO P-ADMISSION SYSTEMS REMAIN DISTINCT
+
+Value-only KINGS admission:
+  PAdm_K(F): factorial-cofinal vanishing of a twisted prime-progression
+  Abelian residue.
+
+Derivative-family canonical P-admission:
+  PFA / FunctionalAnnihilation: annihilation of the square-pole
+  derivative-gradient functional H_P for every finite derivative
+  polynomial relation.
+
+The first is naturally attached to the Apéry value marginal and
+polynomial phases. The second is attached to the full GP mixed moments
+and all derivative coordinates.
+
+A common proof architecture may be possible through a new transform,
+but no identity is currently established. Keep both definitions and
+receivers separate.
+
+46.10 CORRECTION — FDSP BOUNDARY PRODUCT JACOBIAN STATUS
+
+The source dossier
+  secondgen/PreLean/FDSP_BOUNDARY_PRODUCT_JACOBIAN.md
+contains a diagonal full-rank Jacobian for a product map with
+independent coordinatewise dilation variables.
+
+The same dossier's Section 10 explicitly corrects the interpretation:
+  - the native FDSP2 transform has one shared parameter t;
+  - its finite-coordinate tangent map has rank at most one;
+  - the independent product map is not yet shown to be an admissible
+    member of the native FDSP2 family;
+  - no numerical relation-persistence theorem follows.
+
+Therefore the earlier broad BX-10 phrasing in Section 41 must be read
+only as an abstract product-map calculation. Native FDSP2 full-rank
+tangent separation for arbitrary finite coordinate blocks remains open.
+The numerical relation-persistence obstruction remains open as well.
+
+46.11 PRIORITIZED CROSS-FRAMEWORK CONSTRUCTION ORDER
+
+The source comparison suggests the following efficient order:
+
+1. Finish the finite GP Gram constructor:
+     matrix expansion -> strict finite cutoff -> inverse -> Riesz vector.
+   This is independent of AHVRPNT and supplies the canonical finite
+   P-functional representation.
+
+2. Formalize GP moment determinacy:
+     factorial bound -> Carleman for weighted x-marginals
+     -> Hausdorff fibre determinacy -> unique joint GP measure.
+   This establishes uniqueness of the arithmetic carrier, not AHVR
+   identification by itself.
+
+3. Connect the Apéry value marginal:
+     pushforward of mu_GP -> Apéry spectral measure.
+   This supplies a common value-only state for the KINGS branch.
+
+4. Derive the KINGS initial analytic adapter and retain the fixed-modulus
+   PNT-AP Abelian provider explicitly.
+
+5. Treat the KINGS strong-KGRH C0 as a separate conditional route for
+   value-only OZI; do not identify it with derivative-family PFA.
+
+6. For full OZDI, construct the actual P_COHERENCE transform from the
+   GP two-variable feature/Riesz system into the AHVRPNT test-function
+   space, preserving the pairing and P-dependent estimates.
+
+7. Only after that, attempt the relation-sensitive spectral annihilation
+   theorem needed by GeneralizedSOLOBOLO and the canonical PFA receiver.
+
+The 4D radial Laplacian remains optional until it supplies a concrete
+positive moment/operator realization not already available from the
+explicit GP discrete measure.
+
+================================================================================
+47. EIGHTEENTH-PASS STATUS
+================================================================================
+
+This pass adds:
+  - current secondgen package/source status reconciliation;
+  - exact value-only KINGS P-admission target and receiver;
+  - exact KINGS C0/C1/B/A0/A1/OZI providers and open inputs;
+  - Apéry measure as the first-coordinate marginal of the GP measure;
+  - value-only OZI as the m=0 subtarget of derivative-family OZDI;
+  - KINGS versus AHVRPNT prime-observable distinction;
+  - tensor phase lift as an exact phase representation, not a zero-free
+    theorem;
+  - finite GP Riesz construction as the first P-admission constructor;
+  - explicit distinction between KINGS PAdm_K and canonical derivative
+    PFA;
+  - correction of FDSP boundary product-Jacobian evidence scope;
+  - prioritized construction order.
+
+No WX endpoint is closed by this preindex/cross-inference. No Lean
+execution, worker result, kernel audit, or evidence promotion is claimed.
+
+Active parent:
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints remain the eight entries in Section 14:
+  8.
+
+Remaining WX endpoints: 8
