@@ -1,6 +1,8 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Topology.Algebra.Ring.Real
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Topology
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
@@ -25,7 +27,6 @@ def resolvent {ι : Type*} (s : Finset ι)
     (weight : ι → ℂ) (location : ι → ℝ) (z : ℂ) : ℂ :=
   ∑ i ∈ s, weight i / (1 - z * (location i : ℂ))
 
-/-- Scalar Laplace kernel target. -/
 def ScalarLaplaceKernelTarget (z : ℂ) (x : ℝ) : Prop :=
   0 ≤ x →
   x ≤ 1 →
@@ -34,7 +35,6 @@ def ScalarLaplaceKernelTarget (z : ℂ) (x : ℝ) : Prop :=
       Complex.exp (-(1 - z * (x : ℂ)) * (t : ℂ))) =
         (1 - z * (x : ℂ))⁻¹
 
-/-- Absolute integrand majorant on t≥0, x∈[0,1], ‖z‖<1. -/
 def LaplaceMajorantTarget (z : ℂ) (x t : ℝ) : Prop :=
   0 ≤ x →
   x ≤ 1 →
