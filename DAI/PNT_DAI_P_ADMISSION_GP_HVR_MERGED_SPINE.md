@@ -154,13 +154,14 @@ This native result verifies the generic conditional receiver under its explicit 
 The current source additionally contains:
 - JointMomentBackend.lean: derives canonical moment reconstruction and coefficient summability from the exact von-Mangoldt Dirichlet-series law by finite HasSum interchange;
 - JointPrimeDetector.lean: proves separation_at_prime, detecting a nonzero finite gradient directly at a prime;
+- JointPrimeRows.lean: independently derives PrimeRowsIndependent by a leading-index dominance argument and cofinality of primes, without a prime-distribution estimate;
 - JointClosure.lean: ozdi_of_PNT_DAI_direct, reducing the canonical closure to CX_PNT_DAI alone;
 - JointConverseCore.lean: proves PNT_DAI from OZDI and moment-data invariance;
 - JointConsequences.lean: states CX_PNT_DAI_iff_OZDI.
 
 This is a source-level simplification. These Joint* modules are not included in the historical five-prefix worker pass cited above. Their native compilation and axiom audit remain UNKNOWN until an exact request-bound worker result is recorded.
 
-The direct prime detector avoids making PrimeRowsIndependent a separate hypothesis in the new joint route. The older generic receiver retains that hypothesis.
+The direct prime detector avoids making PrimeRowsIndependent a separate hypothesis in the new joint route. In addition, JointPrimeRows.lean derives the generic PrimeRowsIndependent property from a finite leading-index argument and Euclid's cofinal-prime theorem; this is a source-level alternative to treating prime-row independence as an external CX. The older generic receiver retains it as an explicit input, but it can potentially be supplied by this derived theorem after native verification.
 
 ## 7. Revised merged architecture
 
@@ -246,6 +247,7 @@ If the project wants S08 to contribute to the fixed OZDI receiver, prove a valid
 | PNT-DAI -> Dirichlet coefficient zero | Present in generic receiver; historical prefix pass |
 | Prime predecessor -> minimal gradient contradiction | Present in generic receiver; historical prefix pass |
 | Direct JointClosure using one CX | Source present; native verification UNKNOWN |
+| JointPrimeRows.lean derivation of PrimeRowsIndependent | Source present; native verification UNKNOWN |
 | CX_PNT_DAI_iff_OZDI | Source theorem present; native verification UNKNOWN for Joint* closure |
 | CX_PNT -> CX_PNT_DAI | OPEN analytical frontier |
 | External AHVR zero-counting realization of μ_Λ | OPEN integration bridge |
