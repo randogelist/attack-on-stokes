@@ -169,6 +169,7 @@ register into secondgen as a proved foundation. In particular:
 | QQRH faithful-nullspace bridge | WX |
 | KING/Royal Court rank transfer | WX |
 | GP mixed-moment measure determinacy | BX on paper; see GP_MOMENT_DETERMINACY.md |
+| FDSP boundary product tangent separation | BX-10 on paper; Lean formalization pending |
 | Global P-closure | WX |
 
 ## 9. Next PreLean tasks
