@@ -9448,3 +9448,71 @@ all-natural support transfer and PFA square-pole boundary compatibility.
 
 This is an exact contract and source audit, not a theorem that the
 intertwiner exists. No endpoint is closed and no evidence is promoted.
+
+
+================================================================================
+85. CORRECTION — AHVR CROSS-RESOLVENT, NOT OPERATOR SIMILARITY
+================================================================================
+
+The full AHVR source is more concrete than the abstract upstream
+PrincipalAHVR contract. In AHVRBuild.lean, CharacterWitness supplies:
+  - OccurrenceSpace ι, an occurrence-indexed complex ell2 space;
+  - self-adjoint maximalMultiplication gamma;
+  - diagonalResolvent gamma tau a;
+  - positive resolventGram = diagonalResolvent* diagonalResolvent;
+  - resolventGram eigenvalue resolventWeight(gamma_i,tau,a);
+  - a summable reference trace and determinant/ODE identities.
+The principal witness uses the actual multiplicity-indexed xi ordinates.
+
+This does NOT justify a literal operator similarity from the PFA operator
+S_P, whose eigenvalues are 1/n^2, to the AHVR reference Gram operator,
+whose eigenvalues at tau=0,a=1 are 1/(1+gamma_i^2). An intertwiner
+U S_P = T U can map an arithmetic eigenvector only into the matching
+spectral subspace of T. There is no source identity matching these two
+spectra, and the actual zero ordinates are not the required arithmetic
+sequence sqrt(n^2-1). The previously proposed operator-conjugacy route
+is therefore too strong and is withdrawn as the default construction.
+
+REVISED TARGET: EXPLICIT-FORMULA CROSS-RESOLVENT IDENTITY
+
+Use the actual AHVR occurrence space and its diagonal resolvent Gram
+operator. Seek P-dependent vectors u_P,v_P in that space and a parameter
+map (z) -> (tau(z),a(z)) such that
+  H_P(z) = C_P(z)
+          + <u_P, resolventGram(gamma,tau(z),a(z)) v_P>,
+with exact correction C_P accounting for the pole/trivial-zero/Gamma
+terms and the chosen normalization.
+More generally, a finite or absolutely convergent combination of such
+cross-resolvent pairings is allowed if the explicit formula requires it.
+
+This is not an operator similarity. It is a scalar explicit-formula
+identity matching the arithmetic PFA resolvent to an AHVR zero-side
+cross-resolvent. It must preserve the complex coefficient functional;
+a diagonal positive vector state is insufficient for general complex mu_P.
+
+WHY THIS IS THE RIGHT INTERFACE
+
+The PFA arithmetic side is
+  H_P(z)=sum_n b_P(n-1)/(1-z/n^2).
+The AHVR side is built from zero ordinates gamma_i through kernels
+  1/((gamma_i-tau)^2+a^2),
+with multiplicities encoded by the occurrence index and the reference
+weight summable. The classical explicit formula is the natural bridge
+between prime/arithmetic sums and zero sums. The exact P-dependent
+coefficient sequence must be inserted into that formula; this is the
+missing theorem, not an abstract spectral conjugacy.
+
+SUB-OBLIGATIONS
+  (1) derive the correct explicit formula for H_P(z), including all
+      gamma, pole, trivial-zero and convergence corrections;
+  (2) identify its zero-side kernel as a resolventGram cross-pairing;
+  (3) construct u_P,v_P with the exact complex coefficients b_P;
+  (4) prove local boundedness at every positive square from the zero-side
+      representation, or derive the all-natural coefficient tower;
+  (5) keep the identity uniform over finite P supports where needed.
+
+STATUS
+  actual AHVR occurrence-space/resolvent objects: source-identified;
+  literal arithmetic-AHVR operator similarity: unsupported and withdrawn;
+  explicit-formula cross-resolvent identity: open;
+  PFA/OZDI conclusion: not established.
