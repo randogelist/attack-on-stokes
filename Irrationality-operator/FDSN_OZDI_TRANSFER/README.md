@@ -161,7 +161,7 @@ derivations of the scalar field C after applying χ_0. No descent of D_p
 through the evaluation character is asserted.
 
 
-Further structural audit: [Spine/EVALUATION_CHARACTER_OBSTRUCTION.md](Spine/EVALUATION_CHARACTER_OBSTRUCTION.md). A second route is developed in [Spine/CHARACTER_ORBIT_RIGIDITY.md](Spine/CHARACTER_ORBIT_RIGIDITY.md): the Dirichlet-twist semigroup, its infinitesimal derivation, the commutator with prime derivations, and a positive-cone nonvanishing result. It proves that χ₀ is a character on the ℓ¹ Dirichlet-convolution algebra and shows explicitly that the existing prime derivations do not descend through χ₀ in general.
+Further structural audit: [Spine/EVALUATION_CHARACTER_OBSTRUCTION.md](Spine/EVALUATION_CHARACTER_OBSTRUCTION.md). The orbit's exact Taylor formula and the limitation of zero propagation are recorded in [Spine/CHARACTER_ORBIT_RIGIDITY.md](Spine/CHARACTER_ORBIT_RIGIDITY.md). A second route is developed in [Spine/CHARACTER_ORBIT_RIGIDITY.md](Spine/CHARACTER_ORBIT_RIGIDITY.md): the Dirichlet-twist semigroup, its infinitesimal derivation, the commutator with prime derivations, and a positive-cone nonvanishing result. It proves that χ₀ is a character on the ℓ¹ Dirichlet-convolution algebra and shows explicitly that the existing prime derivations do not descend through χ₀ in general.
 
 ## 6. Proposed dependency spine
 
