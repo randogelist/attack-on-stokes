@@ -118,3 +118,8 @@ on worker `leaner-e-01`.
 - [FDSP_TANGENT_SEPARATION_CRITERION.md](FDSP_TANGENT_SEPARATION_CRITERION.md):
   reduces P-functional detection on FDSP deformations to a finite Jacobian
   rank condition or an explicit nonzero determinant minor.
+
+- [FDSP_BOUNDARY_PRODUCT_JACOBIAN.md](FDSP_BOUNDARY_PRODUCT_JACOBIAN.md):
+  constructs an independent-dilation product map whose finite Jacobian is
+  diagonal with explicitly nonzero entries, giving full tangent rank at the
+  arithmetic boundary coordinates.
