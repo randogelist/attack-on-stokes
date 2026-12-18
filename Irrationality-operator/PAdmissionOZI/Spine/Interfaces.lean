@@ -91,7 +91,7 @@ def natFactorialCofinality : FactorialCofinality where
 
 structure PNTAbelianProvider (S : ObservableSystem) where
   untwistedAbelianLimit :
-    ∀ j : ℕ,
+    ∀ j : ℕ, 2 ≤ j →
       Tendsto
         (fun σ : ℝ =>
           ((σ - 1 : ℝ) : ℂ) * S.untwistedLogDerivative j σ)
