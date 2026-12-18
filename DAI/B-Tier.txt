@@ -8662,3 +8662,13 @@ Active parent:
 Active WX endpoints in this parent: 8.
 
 Remaining WX endpoints: 8
+
+
+CORRECTION TO SECTION 70:
+  PRIME_ONLY_TANGENCY is not strictly weaker in logical strength
+  under PrimeRowsIndependent: it also implies OZDI and hence is
+  equivalent to full PNT-DAI tangency under the same receiver
+  hypotheses. It is weaker only as a direct analytic proof obligation,
+  since it asks for prime-indexed annihilation rather than the full
+  half-plane Dirichlet transform.
+
