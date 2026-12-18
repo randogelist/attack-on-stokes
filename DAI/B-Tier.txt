@@ -7536,3 +7536,165 @@ Active parent:
 Active WX endpoints in this parent: 8.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+60. CROSS-BRANCH ATTACHMENT REGISTER — MONTGOMERY / AHVRPNT / MANGOLDT / PRT TO PNT-DAI
+================================================================================
+
+The active cross-branch task is to establish these four mathematical
+providers as candidate attachments to the separate
+PNT_DAI_OZDI_CONDITIONAL_CLOSURE child. This does not change the
+parent target DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Canonical child receiver:
+  DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt
+  PNT_DAI_TRANSFER CX_PNT D
+    := CX_PNT -> RelationImpliesMomentAnnihilation D.
+
+The child closure then composes:
+  relation-sensitive moment annihilation
+    -> Dirichlet coefficient uniqueness
+    -> prime predecessor coefficient vanishing
+    -> PrimeRowsIndependent
+    -> OZDI.Statement.
+
+The four candidate attachments have distinct roles:
+
+60.1 MANGOLDT — EXACT COEFFICIENT PROVIDER
+
+Relevant registered endpoint:
+  A16: HVRNativeArithmeticZeta.mangoldt_mul_zeta_apply.
+
+Relevant source identity:
+  Mathlib von-Mangoldt divisor-sum / Euler coefficient identity.
+
+Existing DAI sources:
+  AHVRMomentAdapter.lean
+  AHVRMomentInterchange.lean
+  AHVRPrimeMoments.lean
+
+Attachment:
+  exact pGradient moment combination = Dirichlet series with
+  coefficients Lambda(n)*b_P(n-1).
+
+Status:
+  The abstract finite-row / Fubini reconstruction is derived in
+  PreLean. Actual principal AHVR source instantiation remains an
+  integration gate. Mangoldt supplies coefficient normalization,
+  not relation-sensitive vanishing.
+
+60.2 AHVRPNT — PRIME-POWER / SPECTRAL RECONSTRUCTION
+
+Pinned source:
+  AHVRPNT@03d04eadf1a3f54943ee2020a54492f552deaab7.
+
+Key declarations:
+  hasSum_primePowerMoment
+  eulerGerm_iteratedDeriv_eq_primePowerMoment
+  primeMomentResponse_eq_taylorResponse
+  principal_zeroCountingMeasure_from_primePowerMoments
+  principal_zeroCountingMeasure_from_continuedPrimePowers.
+
+Attachment:
+  actual principal prime-power moment instance plus a P-gradient
+  response adapter.
+
+Status:
+  Existing fixed-test reconstruction is a donor. P-dependent
+  moving-test and relation-sensitive annihilation remain open.
+
+60.3 MONTGOMERY — QUANTITATIVE PRIME-ERROR PROVIDER
+
+Canonical package:
+  montgomery/B-Tier.txt
+  montgomery/README.md.
+
+Ordinary conditional receiver:
+  RH + WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+    -> MONTGOMERY_MAXIMAL_PNT.
+
+Graded AM128 receiver:
+  AHVRPNT + RH + AM128-G + AM128-U + AM128-R
+    -> UNIVERSAL_GRADED_MONTGOMERY.
+
+The three AM128 roots are:
+  AX_AHVR_GRADE_LATTICE_IDENTIFICATION;
+  AX_UNIFORM_EXPLICIT_FORMULA_TAIL;
+  AX_BLOCK_EXTREMAL_RECURRENCE.
+
+Attachment:
+  identify the PNT-DAI finite P-gradient test family with a registered
+  Montgomery grade and prove the required uniform tail/phase control.
+
+Status:
+  Candidate quantitative provider. Neither ordinary Montgomery nor
+  AM128 as currently registered implies arbitrary relation-sensitive
+  moment annihilation without the grade/test adapter.
+
+60.4 PRT — PRIME ROOT THEOREM / SPARSE EXCEPTION PROVIDER
+
+Canonical mathematical donor:
+  attack-on-zeta-odd/GGDMRH/GGDMRH_URH_JUNCTION_B-TIER.txt,
+  Section 17, BX-37--38.
+
+The prime-root convention is cited there as Prime_Roots.tex.
+The cited Prime_Roots.tex and prime_root_fixed_depth_proof.md were not
+present in the inspected current GGDMRH directory; the relevant
+sparse-exception derivation is reproduced in the B-Tier dossier.
+
+Recorded map:
+  F(p) = least prime divisor of 2^p-1;
+  if q=F(p), then ord_q(2)=p and q=2kp+1.
+
+The fixed-k two-linear-form upper-bound sieve and the k>K tail
+argument give negligible omitted logarithmic prime mass. The same
+section derives the PRIME_ROOT_BERNOULLI_ANNIHILATOR_PNT:
+  W_Z(X)/X -> c(alpha),
+with c(alpha)=0 for irrational alpha and the explicit nonzero
+rational-denominator value otherwise.
+
+Attachment:
+  optional sparse restriction/localizer theorem proving that the
+  PNT-DAI response is unchanged at its required normalized scale
+  after restricting to the prime-root set.
+
+Status:
+  B-Tier paper donor; exact PRT source artifact still to reconcile.
+  Optional unless the selected PNT-DAI test explicitly uses the
+  prime-root subset. It does not replace all-prime coefficient
+  uniqueness or PrimeRowsIndependent.
+
+60.5 JOINT PNT-DAI PROVIDER CONTRACT
+
+The candidate join is:
+
+  Mangoldt coefficient identity
+    + actual principal AHVRPNT moment instance
+    + P-gradient response compatibility
+    + Montgomery quantitative uniformity (if needed by the test class)
+    + PRT sparse restriction (if the prime-root localizer is used)
+    + relation-sensitive response annihilation
+    -> PNT_DAI_TRANSFER
+    -> existing conditional OZDI receiver.
+
+The final relation-sensitive response-annihilation theorem remains
+the substantive admission obligation. The four named providers are
+not sufficient merely by being present: their maps, domains,
+normalizations and uniformity must be proved compatible with the
+specific PNT-DAI test family.
+
+60.6 EVIDENCE AND SCOPE FIREWALL
+
+- PNT-DAI remains a separate conditional child; it is not the active
+  parent target.
+- The PNT-DAI child record currently reports three local WX items.
+- The parent DAI record retains its separate eight-item aggregate
+  provider/evidence register.
+- No local count is added to the parent count.
+- No worker request, compiler result, kernel audit or theorem
+  certification is inferred from source indexing.
+- The PRT source artifacts absent from the current GGDMRH directory
+  must be located or restored before claiming an exact source endpoint.
+
+Remaining WX endpoints: 8
