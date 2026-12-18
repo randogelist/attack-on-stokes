@@ -1,7 +1,7 @@
 # Generalized SOLOBOLO — conditional analytical closure
 
 **Target:** GSO_CONDITIONAL_ANALYTICAL_CLOSURE  
-**Package:** BKQRH_OZI / opt-in library FDSN_OZDI_TRANSFER_PreLean  
+**Package:** BKQRH_OZI / separate opt-in library GSOConditionalAnalyticalClosure  
 **Toolchain:** Lean 4.33.0  
 **Status:** source prepared; native Lean work check not yet observed.  
 **Mode:** soft conditional closure. No unconditional OZDI claim.
@@ -31,6 +31,8 @@ two deliberately separate interfaces:
 
 The second identity is not inferred from moment equality by notation or
 analogy. It is an explicit P-coherence obligation.
+
+The module is isolated from the canonical FDSN_OZDI_TRANSFER_PreLean admission target. It is an optional adapter and does not expand that target's dependency closure.
 
 The module defines RHGSO_SpectralAnnihilation G as the remaining
 RH/cofinal-QQRH implication that every numerical polynomial relation has
