@@ -2,7 +2,53 @@
 
 Canonical node name: `FDSN_ARITHMETICS`.
 Parent package: `FDSP2_HYPERTRANSCENDENCE`.
-Role: prime-coordinate arithmetic derivations and the algebraic-independence criterion.
+
+## A-Tier status — verified core
+
+The core endpoint is A-Tier by inclusion in the native-verified
+`FDSP2_HYPERTRANSCENDENCE` dependency closure.
+
+Evidence:
+- Native worker: `leaner-e-01`.
+- Parent request: `fdsp2-hyper-1bf004de-e01-r3`.
+- Verified source revision: `c82cc4f4`.
+- Native result: R4 PASS, exit code 0; 3,744 compiler jobs.
+- Parent `main.lean` and `Spine/Field.lean` passed.
+- The exact source files for `PrimeLeibniz.lean`, `PrimeCriterion.lean`,
+  `Family.lean`, `Field.lean`, and `main.lean` were compared against
+  the verified revision and are unchanged on current `main`.
+
+The import chain is:
+
+```
+main.lean
+  -> Spine.Field
+      -> Spine.Family
+          -> Spine.PrimeCriterion
+              -> Spine.PrimeLeibniz
+```
+
+Thus the verified scope includes the prime derivation construction,
+Leibniz identity, coefficient extraction, polynomial chain rule,
+prime-coefficient relation elimination, and the algebraic-independence
+criterion as used by the FDSP2 family theorem.
+
+**Scope restriction:** the A-Tier designation applies to this verified
+core and its use in the FDSP2 theorem. It does not automatically certify
+every additional explanatory statement in this document. In particular,
+the standalone formal-series isomorphism, commutation theorem for all
+`D_p`, and common-kernel characterization are not separately claimed as
+Lean-verified endpoints here unless their own formal declarations and
+evidence are identified.
+
+The parent R4 pass is a native work pass, not by itself final certification,
+database admission, or publication certification. The separate axiom audit
+and final certification remained outstanding in the parent record.
+
+## Role
+
+Prime-coordinate arithmetic derivations and the algebraic-independence
+criterion.
 
 
 Status: mathematical derivation documented; Lean source exists in
