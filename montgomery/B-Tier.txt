@@ -4168,3 +4168,93 @@ remain open; the zero-amplitude branch removes AM128-R only after
 the grade adapter and AM128-G/U are established.
 
 No Montgomery endpoint is closed and no evidence is promoted.
+
+
+======================================================================
+29. CROSS-BRANCH EXACT SHIFTED AHVR MOMENT ADAPTER FOR PNT-DAI
+======================================================================
+
+The pinned AHVRPNT source provides a stronger exact arithmetic adapter
+than the speculative AM128 zero-grade identification.
+
+SOURCE:
+  LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean
+
+Relevant declarations:
+  primePowerMoment_summable_norm
+  hasSum_primePowerMoment
+  eulerGerm_iteratedDeriv_eq_primePowerMoment
+
+The key theorem eulerGerm_iteratedDeriv_eq_primePowerMoment is valid at
+EVERY complex s with Re(s)>1, not only at the Taylor center 2+it:
+  iteratedDeriv m (eulerGermValue chi) s
+    = iteratedDeriv m (eulerCorrection chi) s
+      - (-1)^m primePowerMoment chi m s.
+
+For the principal character, primePowerMoment is the absolutely convergent
+Dirichlet series with coefficients Lambda(n)(log n)^m. Hence for a finite
+OZDI gradient a_(k,m) and s with Re(s)>1, define
+  A_P(s)=sum_(k,m) a_(k,m)(-1)^m
+             primePowerMoment(principal,m,s+2k+3).
+Then finite-sum interchange gives the exact identity
+  A_P(s)=sum_(n>=2)Lambda(n)b_P(n-1)n^(-s)
+       =sum_(n>=2)Lambda(n)n^(-s)
+          sum_(k,m)a_(k,m)(-log n)^m/n^(2k+3).
+
+Thus the PNT-DAI shifted channels are not hypothetical: they are finite
+linear combinations of actual principal AHVR prime-power moments at shifted
+arguments. No AM128 grade assumption is needed for this arithmetic identity.
+
+IMPORTANT SCOPE:
+  The AHVR theorem principal_zeroCountingMeasure_from_primePowerMoments
+  reconstructs the principal zero-counting measure only against each fixed
+  f in C_c(R,R), through the response centered at 2+it and a width tending
+  to zero. It does not automatically identify the shifted finite combination
+  A_P(s) with a single zero-side test, a moving test, a noncompact Fourier
+  kernel, or the PFA square-pole functional.
+
+The actual missing spectral adapter is therefore:
+  SHIFTED_P_GRADIENT_AHVR_INTERTWINER:
+    represent the finite shifted channel family
+      {primePowerMoment(principal,m,s+2k+3)}_(k,m in supp P)
+    as one admissible AHVR spectral test, with exact shifts, signs,
+    correction terms, and uniformity in the P-dependent finite support;
+    then transport its zero-side limit to the canonical PFA boundary
+    functional H_P near every positive square.
+
+The existing EMPORER_AHVRPNT_SHIFTED_ARITHMETIC_SPECTRAL_INTERTWINING dossier
+already identifies this as the central mismatch: b_P(n-1) is generally not
+multiplicative and does not define an ordinary Dirichlet-character Euler
+product. The finite shifted-channel representation is exact, but the
+spectral intertwiner remains open.
+
+CORRECTION TO THE ORDINARY MONTGOMERY ATTACHMENT:
+  For each fixed finite P and Re(s)>1, the shifted prime-power series is
+  already absolutely convergent, and the PNT-DAI kernel has exponential decay.
+  The elementary bound psi(x)=O(x log x) suffices for its tail convergence.
+  The ordinary Montgomery maximal envelope can sharpen a tail estimate, but
+  it is not needed to establish convergence or the fixed-P limit interchange.
+  It therefore does not close or materially reduce the relation-sensitive
+  PFA boundary obligation.
+
+POTENTIAL ROLE OF GRADED AM128:
+  AM128 could still be useful if one proves a grade identification for the
+  whole finite shifted-channel family and a grade-uniform zero-side estimate.
+  But the existing AM128-G/U/R roots concern the registered AHVR grade carrier;
+  they do not automatically include arbitrary shifts s+2k+3 or P-dependent
+  test functions. The homogenized relation-gradient zero mode is only a
+  candidate algebraic compatibility condition, not the required grade map.
+
+REVISED CROSS-BRANCH RESULT:
+  Exact arithmetic attachment:
+    principal AHVR primePowerMoment family -> PNT-DAI shifted transform.
+  Open spectral attachment:
+    shifted AHVR channels -> one P-dependent zero-side test -> PFA square poles.
+  Montgomery ordinary closure:
+    optional quantitative tail refinement, not the missing admission theorem.
+  AM128 graded closure:
+    potentially stronger uniform spectral provider, conditional on a new
+    grade/shift/test identification and AM128-G/U/R.
+
+No Montgomery endpoint is closed. No PFA/OZDI conclusion is claimed.
+No Lean execution, worker result, or evidence promotion is claimed.
