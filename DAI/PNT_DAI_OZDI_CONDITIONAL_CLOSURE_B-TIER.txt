@@ -4168,3 +4168,125 @@ relation-sensitive Mangoldt moment admission. Do not conflate them.
 
 No native Lean/Lake/kernel check, worker result, or evidence promotion.
 Remaining WX endpoints: 3
+
+
+================================================================================
+54. P_ADMISSION AS THE ZARISKI-TANGENT RECEIVER — EXACT GEOMETRIC MEANING OF CX_PNT_DAI
+================================================================================
+
+Detailed derivation:
+  DAI/P_ADMISSION_ZARISKI_TANGENT_SHIFT_CRITERION.md
+  DAI/PNT_DAI_AHVR_FINITE_SHIFT_DETECTOR.md
+
+54.1 ARITHMETIC RELATION SCHEME
+
+Let:
+  R=Q[X_(k,m) : k,m∈N];
+  ev_Z(X_(k,m))=zeta^(m)(2k+3);
+  I_Z=ker(ev_Z);
+  A_Z=R/I_Z.
+
+For a direction v=(v_(k,m)), define:
+  delta_v(P)=sum_(k,m in supp(P))
+       (partial_(k,m)P)(Z)*v_(k,m).
+
+The Zariski tangent space at the arithmetic point is:
+  T_Z(I_Z)={v : delta_v(P)=0 for every P∈I_Z}.
+
+Equivalently:
+  T_Z(I_Z) ≅ Der_Q(A_Z,C)
+           ≅ Hom_C(Ω_(A_Z/Q) tensor_(A_Z) C,C).
+
+Thus P_ADMISSION has a precise algebraic-geometric tangent receiver: admissible arithmetic directions must annihilate the entire relation ideal.
+
+54.2 SHIFT VECTORS ARE THE PNT-DAI TANGENT CANDIDATES
+
+For a≥1:
+  v_a(k,m)=zeta^(m)(2k+2a+3).
+
+The discrete PNT-DAI response is:
+  D_P(a)=delta_(v_a)(P).
+
+Therefore:
+  CX_PNT_DAI
+  iff every positive shift vector v_a belongs to T_Z(I_Z).
+
+This is a reformulation of the relation-sensitive annihilation condition, not a consequence of P(Z)=0.
+
+54.3 SHIFT TOTALITY MAKES THE TANGENT SPACE FULL
+
+For every finite coordinate set I:
+  span_C{v_a|_I:a≥1}=C^I.
+
+This is the tail shift-orbit totality result from secondgen/P_NATIVE_IDENTIFIED_B-TIER.txt §46, extended to every positive tail.
+
+If every v_a lies in T_Z(I_Z), then for every finite relation P supported on I:
+  delta_(v_a)(P)=0 for all a≥1.
+Since the shift vectors span C^I, the evaluated gradient of P is zero.
+
+54.4 FULL TANGENT SPACE IS EQUIVALENT TO OZDI
+
+If I_Z contains a nonzero polynomial, choose a nonzero relation P of minimal total degree. In characteristic zero, some formal partial derivative ∂_iP is nonzero and has smaller degree. Since every relation gradient vanishes:
+  ev_Z(∂_iP)=0.
+This is a smaller nonzero relation, contradiction.
+
+Thus:
+  T_Z(I_Z)=C^Index
+    iff I_Z=0
+    iff the arithmetic coordinate family is algebraically independent
+    iff OZDI (in the current project convention).
+
+Conversely, if I_Z=0, the tangent condition is vacuous and every shift vector belongs to it.
+
+Therefore the exact geometric identity is:
+  CX_PNT_DAI
+    <-> all arithmetic shift vectors lie in the Zariski tangent space
+    <-> the arithmetic relation scheme has full tangent space
+    <-> OZDI.
+
+This explains the source-level CX_PNT_DAI ↔ OZDI equivalence. It does not prove either side.
+
+54.5 CONNECTION TO THE FINITE AHVR SHIFT DETECTOR
+
+For each finite support I of size d, Section 52 selects d shifts a_1,...,a_d≥1 with invertible matrix:
+  A_I[j,i]=zeta^(m_i)(2k_i+2a_j+3).
+
+The new provider document PNT_DAI_AHVR_FINITE_SHIFT_DETECTOR.md expresses every entry of A_I through the principal CharacterWitness:
+  Xi'/Xi and its logarithmic derivatives;
+  Bell-polynomial reconstruction of Xi^(r)/Xi;
+  exact Gamma/pole completion corrections.
+
+Thus the provider side is finite and explicit:
+  principal AHVR zero jets -> A_I -> finite directional responses.
+
+The receiver side is:
+  all selected directional responses vanish -> A_I*g=0 -> g=0.
+
+The missing arrow remains:
+  P(Z)=0 + independently proved analytical hypotheses
+    -> selected directional responses vanish.
+
+54.6 CRITICAL NON-CIRCULARITY AUDIT
+
+The following do NOT imply the missing arrow:
+- P(Z)=0 at one point;
+- positivity of the GP or HVR Gram;
+- invertibility of A_I;
+- the principal AHVR representation of each entry;
+- the chain rule without a relation-preserving deformation.
+
+An actual relation-preserving deformation with tangent v_a would imply delta_(v_a)(P)=0, but its existence is not established. The existing PAdmissionNode stores a tangent, Gram positivity and a Riesz representation as witness fields and does not prove that the arithmetic shifts are admissible tangents.
+
+The discrete condition is equivalent in strength to OZDI for all relations. It is not a weaker consequence of RH/AHVR.
+
+54.7 UPDATED BRIDGE CLASSIFICATION
+
+- Arithmetic shift-tail totality: on-paper derivation; native proof not audited here.
+- Zariski tangent characterization: exact algebraic reformulation.
+- Finite AHVR entry representation: source-backed provider identity; finite matrix adapter not formalized.
+- Relation-sensitive shift membership: open terminal WX.
+- S08-to-canonical relation transfer: separate open boundary bridge.
+
+No Lean compilation, worker submission, or evidence promotion is claimed.
+
+Remaining WX endpoints: 3
