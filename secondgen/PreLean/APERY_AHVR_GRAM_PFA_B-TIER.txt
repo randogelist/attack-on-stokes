@@ -212,3 +212,24 @@ preparation, not closure of the infinite moment, boundary, intertwining,
 rank-transfer, or global relation obligations.
 
 Remaining WX endpoints: 9
+
+PRELEAN SOURCE ADDED — FINITE P-ADMISSION INTERFACE
+--------------------------------------------------
+
+Added:
+  Spine/Admission/PFunctional.lean
+
+It follows the existing repository pattern:
+  Poly := MvPolynomial (Nat x Nat) Rat
+  evalP := MvPolynomial.aeval zetaJet
+  relationIdeal := RingHom.ker evalP.toRingHom
+  gradient(P,i) := evalP (MvPolynomial.pderiv i P)
+  PFunctional(I,P,h) := finite sum over the declared tangent index set I.
+
+This is an exact definition of the finite-coordinate relation interface. It
+makes no claim that the relation ideal is zero, that the gradient is nonzero
+for every relation, or that the selected tangent set separates relations.
+
+No Lean execution or native verification has occurred.
+
+Remaining WX endpoints: 9
