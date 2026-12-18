@@ -1,4 +1,5 @@
 import FDSN_OZDI_EQUIVALENCE_CLOSURE.PreLean.Condition
+import FDSN_OZDI_EQUIVALENCE_CLOSURE.PreLean.ConditionalEquivalence
 
 /-!
 # FDSN_OZDI_EQUIVALENCE_CLOSURE — PreLean root
