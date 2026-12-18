@@ -3,52 +3,56 @@
 Target:
 \[(\mathrm{RH}\land\mathrm{CofinalQQRH})\Longrightarrow\mathrm{PFA}\Longrightarrow\mathrm{OZDI}.\]
 
-## 1. New Lean spine
+## 1. Module spine
 
-- `Spine/PrimePowerAdmission.lean`: splits the previous opaque RH/cofinal-QQRH-to-PFA provider into two explicit interfaces.
-- `RH_CofinalQQRH_To_OZDI.lean`: consumes those interfaces and applies the passed PFA/OZDI receiver.
-- `BKQRH_OZI/lakefile.toml`: registers the new module in the opt-in PreLean library; default target remains unchanged.
+- `Spine/PrimePowerMoments.lean`: defines the finite P-gradient transform of a principal logarithmic prime-power moment family and separates cofinal moment annihilation from coefficient recovery.
+- `Spine/PrimePowerAdmission.lean`: separates prime coefficient recovery from finite-support prime separation, then proves gradient-zero implies P-functional annihilation.
+- `RH_CofinalQQRH_To_OZDI.lean`: applies the passed PFA/OZDI receiver.
+- `BKQRH_OZI/lakefile.toml`: registers both new modules in the opt-in PreLean library; default target unchanged.
 
-## 2. Arithmetic output of cofinal QQRH
+## 2. Principal prime-power moment transform
 
-For the P-gradient coefficient
-\[b_P(n)=\sum_{(k,r)\in\operatorname{vars}(P)}a_{k,r}(P)\frac{(-\log(n+1))^r}{(n+1)^{2k+3}},\]
-the new interface asks the cofinal angular-scale branch to establish
-\[P(X)=0\Longrightarrow b_P(q-1)=0\quad\text{for every prime }q.\]
-
-Lean name: `CofinalQQRHPrimePowerControl`.
-
-This is the arithmetic endpoint, not a restatement of RH. Its intended analytical derivation is through the principal prime-power moments
+An abstract moment family is represented by `PrincipalMomentFamily := ℕ → ℂ → ℂ`. The intended canonical instance is
 \[M_r(s)=\sum_{n\ge2}\frac{\Lambda(n)(\log n)^r}{n^s}=(-1)^r\partial_s^r\left(-\frac{\zeta'}{\zeta}(s)\right),\]
-and the finite combination
+initially in its absolute-convergence region and continued through the principal completed-zeta/AHVR response.
+
+For a finite polynomial P, Lean defines
 \[G_P(s)=\sum_{(k,r)\in\operatorname{vars}(P)}a_{k,r}(P)(-1)^rM_r(s+2k+3).\]
 
-The required chain is
-\[\text{cofinal QQRH scales}\to\text{uniform explicit-formula control}\to G_P\equiv0\to\text{prime Dirichlet-coefficient recovery}\to b_P(q-1)=0.\]
+The first open interface is `CofinalQQRHToMomentAnnihilation`: RH, cofinal QQRH and finite arithmetic AX imply G_P(s)=0 for every s whenever P(X)=0.
 
-The middle estimates and recovery theorem are not yet proved. A zero-free wedge alone does not give a uniform bound for 1/\zeta on the contours; growth and truncation estimates must be supplied.
+The second open interface is `MomentAnnihilationToPrimeCoefficients`: the exact principal Euler/prime-power identity and Dirichlet coefficient uniqueness recover b_P(q-1)=0 for every prime q.
 
-## 3. P-functional propagation
+These are explicit propositions, not axioms and not proved theorems. In particular, the abstract family is not yet instantiated by the actual AHVR prime-power moments; that donor attachment and the uniform scale-dependent contour/truncation estimates remain necessary.
 
-The second explicit interface is `PrimeCoefficientSeparation`:
-\[\left(\forall q\text{ prime},\ b_P(q-1)=0\right)\Longrightarrow\left(\forall z\in\mathbb C,\ H_P(z)=0\right).\]
+## 3. Prime coefficient separation and P-functional
 
-This is the finite-support arithmetic separation lemma. Its intended proof selects the least exponent k and, within that fiber, the greatest logarithmic degree r; after normalization, all other terms tend to zero along unbounded primes. Once the evaluated gradient vanishes, every natural-index coefficient vanishes, and the P-functional is identically zero. The separation lemma remains open in Lean and is not postulated as an axiom.
+`PrimeCoefficientSeparation` states that for a finite-support polynomial gradient,
+\[b_P(q-1)=0\quad\forall q\text{ prime}\Longrightarrow\nabla P(X)=0.\]
 
-Given both interfaces, Lean derives `FunctionalAnnihilation` and then applies the existing passed theorem \(\mathrm{OZDI}\iff\mathrm{PFA}\).
+The intended proof chooses the least exponent k with a nonzero gradient coordinate and, within that fiber, the greatest logarithmic degree r. After normalization at an unbounded sequence of primes, the leading term is constant while all other terms tend to zero.
 
-## 4. What is actually proved in the new module
+Once the gradient vanishes, two reductions are proved in source:
+- `coefficient_zero_of_gradient_zero`: every natural-index coefficient is zero;
+- `pfunctional_zero_of_gradient_zero`: the full P-functional series is zero.
 
-The composition theorem `pfa_of_cofinal_prime_power_control` is proved from its two explicit bridge arguments. The OZDI capstone is likewise a composition through the passed P-functional receiver.
+`pfa_of_cofinal_prime_power_control` composes the explicit moment interfaces, prime separation and these reductions to obtain P-functional annihilation. `ozdi_of_rh_cofinal_qqrh` then uses the existing structural theorem OZDI ↔ PFA.
 
-The two bridge arguments are not proofs and are not installed as axioms. They remain explicit parameters, visible to `#print axioms`.
+## 4. Exact remaining mathematical obligations
 
-## 5. Evidence status
+1. Instantiate `PrincipalMomentFamily` with the actual principal von-Mangoldt logarithmic moments and prove their AHVR/Euler identities.
+2. Prove `CofinalQQRHToMomentAnnihilation` with estimates uniform along the selected unbounded slopes. Zero-freeness alone does not bound 1/ζ on the required contours.
+3. Prove `MomentAnnihilationToPrimeCoefficients` from the exact Euler/Dirichlet series and uniqueness.
+4. Prove `PrimeCoefficientSeparation` from finite support and unbounded primes.
 
-- Historical passed: structural `OZDI ↔ PFA`, on its exact prior source revision and native work-pass receipt.
-- Prepared: new prime-power admission module and updated capstone.
-- Unverified: new module compilation and axiom audit.
-- Open WX-1: cofinal QQRH to prime-power coefficient control and finite-support prime coefficient separation.
-- Not established: `(RH ∧ CofinalQQRH) → OZDI` without those two bridges.
+Only after these are discharged does the requested implication follow without extra bridge assumptions.
 
-Remaining WX endpoints: 1
+## 5. Evidence boundary
+
+- Historical native pass: structural OZDI ↔ PFA only, at its exact prior source commit.
+- Prepared: PrimePowerMoments, PrimePowerAdmission, updated capstone and Lake globs.
+- Unverified: new Lean modules and axiom reports.
+- Open WX: the four obligations in Section 4 (some are sublemmas of the single arithmetic-admission bridge).
+- Not established: (RH ∧ cofinal QQRH) → OZDI unconditionally under only those two inputs.
+
+Remaining WX endpoints: UNKNOWN
