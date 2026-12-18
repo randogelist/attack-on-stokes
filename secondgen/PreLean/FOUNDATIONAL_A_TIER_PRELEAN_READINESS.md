@@ -1,0 +1,59 @@
+# Foundational A-Tier identities — Pre-Lean readiness report
+
+**Branch:** main
+**Target:** FOUNDATIONAL_A_TIER_DESIRED_IDENTITIES
+**Package:** secondgen
+**Lean pin:** leanprover/lean4:v4.33.0
+**Mathlib foundation:** NativeMathlib433 (existing local path dependency)
+**Classification:** PREPARED_SOURCE_INTERFACES; NOT COMPILED
+
+## Completion criterion
+
+An identity is marked PRE-LEAN-PREPARED when its source module exists, its mathematical scope and hypotheses are explicit, its intended Lean interface is recorded, the pinned source/API route is identified where available, and unresolved proof obligations are stated without `sorry`, `admit`, `axiom`, or a theorem-shaped false proof. This status is preparation only; it is not compilation or A-Tier verification.
+
+## Ten-identity readiness
+
+| ID | Source module | Prepared interface | Proof route / remaining obligation |
+|---|---|---|---|
+| A1 | `Foundations/A1EulerHomogeneous.lean` | `euler_homogeneous` adapter | Reuses pinned `Mathlib.RingTheory.MvPolynomial.EulerIdentity`, theorem `MvPolynomial.IsHomogeneous.sum_X_mul_pderiv`. Only native static/build confirmation remains. |
+| A2 | `Foundations/A2BellJets.lean` | Bell recurrence predicate and `BellSequence` carrier | Construct canonical recurrence sequence (well-founded/finite combinatorial construction), prove uniqueness, then prove analytic jet identity by induction using `f'=fu'`. |
+| A3 | `Foundations/A3FiniteGramRiesz.lean` | Generic weighted Gram matrix, feature quadratic, matrix quadratic, positive-definite Riesz data | Prove double-sum = sum-of-squares identity; strict positivity from positive weights and feature independence; solve finite Gram system via positive-definite invertibility. Existing GPFiniteGram is reused as application adapter. |
+| A4 | `Foundations/A4DirichletSeriesJets.lean` | `logCoefficient`, weighted summability record, exact `lseries_iteratedDeriv` adapter | Pinned `Mathlib.NumberTheory.LSeries.Deriv` source inspected; `LSeries_iteratedDeriv` has exact derivative identity. Finish constant-one zeta specialization and coefficient simplification using `logMul`. |
+| A5 | `Foundations/A5ExponentialLogSeparation.lean` | Finite row, distinct `(alpha,m)` pair condition, nontrivial coefficient and unbounded-row predicates | Prove `n^{-δ}(log n)^r→0`; group equal alpha and descend from largest m; apply along any unbounded row set, including primes. |
+| A6 | `Foundations/A6AtomicStieltjes.lean` | Finite transform/moments and countable `AtomicData` with absolute summability | Prove denominator bound on each closed subdisk; Weierstrass M-test; geometric expansion and termwise moment series; residues at isolated square poles. |
+| A7 | `Foundations/A7HausdorffMoments.lean` | Continuous test-function space and dense-subspace annihilator interface | Identify pinned complex Riesz representation/measure uniqueness interface; polynomial density in `C([0,1],ℂ)`; continuity extends annihilation from polynomials to all tests. |
+| A8 | `Foundations/A8HeatResolvent.lean` | Finite atomic heat and resolvent kernels | Prove scalar Laplace kernel `∫₀∞ exp(-(1-zx)t)dt=(1-zx)⁻¹`; finite-sum interchange; extend to finite complex measures by Fubini using `exp(-(1-|z|)t)`. |
+| A9 | `Foundations/A9ResolventTraceJets.lean` | Complex normed-algebra first-resolvent and iterated-jet law; spectral inverse-power summability interface | Derive `R'=-R²` from resolvent identity; induct on derivative order; trace-class specialization from local summability of `|z-λ_j|^{-q}`, q≥2. |
+| A10 | `Foundations/A10FredholmVariation.lean` | Exact finite-dimensional Jacobi-at-identity endpoint `JacobiAtIdentity`; separated Fredholm variation contract | First prove finite matrix derivative of `det(I+tK)` at zero equals `trace K`; only then investigate trace-class determinant API/extension. Ordinary determinant requires trace-class; Hilbert-Schmidt requires `det₂`. |
+
+## Verified source-level API observations
+
+1. A1: the exact pinned EulerIdentity source exists in NativeMathlib433 and exports `MvPolynomial.IsHomogeneous.sum_X_mul_pderiv`.
+2. A4: the pinned `Mathlib/NumberTheory/LSeries/Deriv.lean` source was inspected. `LSeries_iteratedDeriv` states `iteratedDeriv m (LSeries f) s = (-1)^m * LSeries (logMul^[m] f) s` under the abscissa condition.
+3. The A3 positive-definite matrix import exists at `Mathlib.LinearAlgebra.Matrix.PosDef` in NativeMathlib433.
+4. The A7 continuous-map and topology module paths exist in NativeMathlib433.
+5. No usable trace-class Fredholm determinant implementation has yet been source-identified; A10 is therefore deliberately staged through finite-dimensional Jacobi.
+
+## Package registration
+
+`secondgen/lakefile.toml` registers `FoundationalIdentities` as an opt-in library with all ten module roots. `defaultTargets = [SecondgenPreLean]` is unchanged. The existing NativeMathlib433 path dependency and Lean 4.33.0 pin are unchanged.
+
+## Reuse and isolation
+
+- Reuse `secondgen/PreLean/Spine/Arithmetic/GPFiniteGram.lean`; do not duplicate the GP-specific feature/Gram implementation.
+- Reuse `secondgen/PreLean/GP_ZETA_LSERIES_BRIDGE.md` for the zeta specialization of A4.
+- Keep generic A1–A10 independent of RH, OZDI, Schanuel, AHVR admission, and all other conjectural providers.
+- Keep the Apéry Lean 4.18 package out of this Lean 4.33 package unless a separately reviewed port is prepared.
+
+## Evidence boundary
+
+- Source modules: 10/10 present and read back.
+- Opt-in Lake registration: present and read back.
+- Preparation/readiness report: present and read back.
+- No Lean or Lake execution was performed.
+- No kernel audit was performed.
+- No native worker request was submitted.
+- No CI/GitHub polling or status check was performed.
+- No AX promotion or A-Tier proof claim is made.
+
+**Preparation sign:** PRE-LEAN-PREPARED — 10/10 source interfaces and proof plans are present. This sign does not mean compiled or kernel-verified.
