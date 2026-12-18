@@ -266,3 +266,39 @@ Full source audit:
   AHVRPNT_INTERFACE_AUDIT.md.
 
 Remaining WX endpoints: 7
+
+
+BX-07  P_ADMISSION_GP_RIESZ_REPRESENTATION
+  For each finite coordinate block whose GP Gram matrix K is strictly
+  positive definite, every finite P-functional covector g has the unique
+  GP-Gram representative r=K^(-1)g. With the complex-bilinear extension
+  B_K(u,h)=u^T K h, the exact identity is
+      P_P(h)=B_K(r,h).
+  On the real subspace, the dual norm is g^T K^(-1)g = r^T K r.
+  Derivation: P_ADMISSION_GP_RIESZ_REPRESENTATION.md.
+  Lean verification pending. This does not identify r with an FDSP tangent
+  or AHVRPNT spectral vector.
+
+AHVRPNT SOURCE-SCOPE CORRECTION
+-------------------------------
+
+AHVRPNT.lean, AHVRPrimeMoments.lean and AHVRPrimeSpectral.lean have been
+inspected. Their actual result reconstructs a Dirichlet-character zero-counting
+measure from von-Mangoldt prime-power moments and a positive Poisson-kernel
+weak limit. This is not the GP arithmetic measure on [0,1] x [0,infinity).
+
+The direct proposed equality GP Gram = AHVRPNT Poisson Gram is withdrawn.
+The bridge now requires an explicit test-function transform/intertwiner.
+See AHVRPNT_INTERFACE_AUDIT.md.
+
+The PAdmissionNode source now carries:
+  - a finite polynomial relation and support;
+  - a tangent vector;
+  - a finite GP Gram test vector and cutoff;
+  - a complex Riesz coefficient vector;
+  - an explicit gramRepresentation equality witness.
+
+The final witness is a proof obligation for constructing a node, not an
+automatic theorem for every relation.
+
+Remaining WX endpoints: 7
