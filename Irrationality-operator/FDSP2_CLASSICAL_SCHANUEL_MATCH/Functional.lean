@@ -1,6 +1,4 @@
 import FDSP2_ANALYTIC_FOUNDATION.Core
-import FDSP2_ANALYTIC_FOUNDATION.DomainGeometry
-import FDSP2_ANALYTIC_FOUNDATION.BranchHolomorphy
 
 /-!
 The minimal FDSP2 analytic foundation used by the exact-strength classical
