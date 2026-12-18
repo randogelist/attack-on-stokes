@@ -86,3 +86,17 @@ on GLOBAL_P_CLOSURE or on the target algebraic-independence conclusion.
 
 A source file existing, a parent package having a historical work pass, or a
 diagram being commutative by intention does not change these labels.
+
+## Uploaded master.txt integration
+
+The 48-entry register is audited in
+`MASTER_TXT_PRELEAN_AUDIT.md`. Direct candidate providers are A02
+(Apéry ζ(3)), A06-A12 (FDSP2), A16 (von Mangoldt), A25-A27 (Fourier/HVR),
+A32-A34 (moment / derivative / Carleman), and A39-A47 (finite QQRH/angular
+region). A01/A03/A04 are downstream odd-zeta consequences; A05 is an RH
+equivalence criterion rather than RH; the PDE, phase, Ising and numerical
+branches are not initial secondgen dependencies.
+
+All declarations in master.txt are Lean axioms in that register. Reuse an
+existing theorem source where available. Do not copy the full register into
+secondgen as an assumption file.
