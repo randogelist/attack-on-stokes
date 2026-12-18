@@ -160,3 +160,9 @@ roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNT_HVR_Herglotz"]
 [[lean_lib]]
 name = "KGRHAHVRPNTHVRTransport"
 roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNT_HVR_Transport"]
+
+# Explicit conditional admission bundle for universal AHVRPNT/HVR KGRH transport.
+# Pre-Lean only; it records CX inputs without introducing global axioms.
+[[lean_lib]]
+name = "KGRHCXHVRTransportAdmission"
+roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.CX_HVR_Transport_Admission"]
