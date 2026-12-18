@@ -80,7 +80,7 @@ not a theorem about arbitrary prescribed numerical complex tuples.
 - [Spine/ArithmeticCriterion.lean](Spine/ArithmeticCriterion.lean): generic
   prime-coefficient algebraic-independence criterion.
 - [Spine/FDSP2Application.lean](Spine/FDSP2Application.lean): concrete FDSP₂
-  prime-row and germ application.
+  prime-row linear independence, row algebraic independence, and germ application.
 - [Spine/RelativeRank.lean](Spine/RelativeRank.lean): full relative jet-family
   independence, zeta and fixed-character specializations.
 - [Spine/FiniteRank.lean](Spine/FiniteRank.lean): finite relative-rank
