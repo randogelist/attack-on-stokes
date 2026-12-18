@@ -103,6 +103,9 @@ structure KINGSInitialAnalyticAdapter (α : ℝ) (L : ℕ) : Prop where
   logSeriesSummable :
     ∀ s : ℂ, 1 < s.re →
       Summable (fun p : ℕ => kingsPrimeTerm α L s p)
+  logSeriesAnalyticOnRightHalfPlane :
+    AnalyticOnNhd ℂ (fun s : ℂ => kingsLogSeries α L s)
+      {s : ℂ | 1 < s.re}
   logDerivativeSeriesSummable :
     ∀ s : ℂ, 1 < s.re →
       Summable (fun p : ℕ => kingsLogDerivativeTerm α L s p)
