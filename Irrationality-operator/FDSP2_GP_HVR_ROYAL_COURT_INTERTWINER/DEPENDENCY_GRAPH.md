@@ -59,3 +59,19 @@ Algebraic independence over K of numerical mixed-jet values does not imply diffe
 ## External P_ADMISSION strategic anchor (not an S01–S08 dependency)
 
 P_ADMISSION is attached through the separately specified [P_ADMISSION_GP_HVR_COMPATIBILITY.md](P_ADMISSION_GP_HVR_COMPATIBILITY.md). The P-functional's canonical GP Gram K⁰ and the q=0 code-weighted HVR block-Hankel Gram Kᶜ are distinct finite Gram geometries. Since A_c(t)≥1, Kᶜ⪰K⁰; the existing strict-Gram cutoff therefore makes Kᶜ positive definite as well. The same covector g=∇P(Z) has unique representatives r₀=(K⁰)⁻¹g and r_c=(Kᶜ)⁻¹g, related by r_c=(Kᶜ)⁻¹K⁰r₀. This is a sidecar compatibility theorem only: S01–S08 remain independently usable, and no relation-persistence or global P-closure implication is asserted.
+
+
+## External PNT-DAI receiver attachment
+
+The P_ADMISSION anchor has a separate relation-sensitive PNT-DAI branch, documented in [DAI/PNT_DAI_P_ADMISSION_GP_HVR_MERGED_SPINE.md](../../DAI/PNT_DAI_P_ADMISSION_GP_HVR_MERGED_SPINE.md):
+
+P_ADMISSION relation P(Z)=0 + gradient g
+  -> P-functional 𝔓_P(h_s^D)
+  -> CX_PNT_DAI moment annihilation
+  -> Mangoldt Mellin/HVR transform M_P(s)=0
+  -> Dirichlet coefficient recovery Λ(n)b_P(n−1)=0
+  -> prime-square residues of the DAI PFA resolvent vanish
+  -> direct prime detector / prime-row receiver
+  -> OZDI.Statement.
+
+This is an external receiver branch, not an S01–S08 dependency. The Mangoldt measure μ_Λ, canonical GP measure μ_GP, and code-dependent S02 measures μ_(c,q) are distinct. The PNT-DAI receiver's old generic prefix has a historical native pass under explicit assumptions; the newer Joint* direct receiver remains source-only pending its own native check. CX_PNT_DAI itself is the relation-sensitive annihilation condition and is source-claimed equivalent to OZDI for canonical moment data. The upstream derivation from classical RH/PNT assumptions remains open.
