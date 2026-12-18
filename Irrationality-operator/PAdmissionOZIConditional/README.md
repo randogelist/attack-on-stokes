@@ -5,11 +5,12 @@ odd-zeta algebraic-independence receiver.
 
 ## Explicit assumptions
 
-- `Endpoints.lean` defines C₀ as cofinal zero-free continuation witnesses and B as cofinal zero Abelian-residue witnesses.
-- `CX_STRONG_POLYNOMIAL_KGRH_ZERO_FREE_COFINAL`: C₀, the principal CX.
-- `AX_C0_TO_B_ANALYTIC`: the remaining C₀-to-B analytic bridge.
-- `AX_B_TO_A0_PNT_AP`: the rational-phase/PNT-AP exclusion step.
-- `AX_MINIMAL_POLYNOMIAL_COMPOSITION`: the classical algebraic receiver.
+- `KINGSCore.lean` fixes the actual prime-progression product and logarithmic-derivative series for each odd-zeta polynomial and factorial modulus.
+- `Endpoints.lean` ties C₀ to a zero-free continuation of that fixed product and defines B using that fixed prime series; B is not existential over an arbitrary function.
+- `AnalyticBridges.lean` proves C₀ → B by deriving analyticity of `-H'/H`, the zero normalized Abelian limit, and agreement with the initial KINGS series.
+- `CX_STRONG_POLYNOMIAL_KGRH_ZERO_FREE_COFINAL`: C₀, including the explicit initial analytic certificate required to identify the initial product derivative.
+- `AX_B_TO_A0_PNT_AP`: the remaining arithmetic PNT-AP/rational-phase exclusion step.
+- `AX_MINIMAL_POLYNOMIAL_COMPOSITION`: the remaining algebraic receiver.
 
 The final declaration is
 `PAdmissionOZIConditional.DUMMY_oddZetaAlgebraicIndependence`.
