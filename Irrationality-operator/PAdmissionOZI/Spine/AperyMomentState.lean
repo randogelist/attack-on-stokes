@@ -1,4 +1,3 @@
-import PAdmissionOZI.Spine.ConcreteOddZeta
 import Mathlib.NumberTheory.LSeries.Dirichlet
 
 /-!
@@ -15,6 +14,23 @@ noncomputable section
 open ArithmeticFunction
 
 namespace PAdmissionOZI
+
+/-- The real odd-zeta value used by the Apéry-anchored polynomial
+    evaluation map. -/
+def oddZetaReal (k : ℕ) : ℝ :=
+  (riemannZeta ((2 * (k : ℝ) + 3 : ℝ) : ℂ)).re
+
+theorem oddZeta_im_eq_zero (k : ℕ) :
+    (riemannZeta ((2 * (k : ℝ) + 3 : ℝ) : ℂ)).im = 0 := by
+  apply riemannZeta_im_eq_zero_of_one_lt
+  norm_num
+
+theorem oddZeta_eq_realCast (k : ℕ) :
+    riemannZeta ((2 * (k : ℝ) + 3 : ℝ) : ℂ) =
+      (oddZetaReal k : ℂ) := by
+  apply Complex.ext
+  · simp [oddZetaReal]
+  · simpa [oddZetaReal] using oddZeta_im_eq_zero k
 
 /-- The L-series moment at odd weight 2k+3. -/
 def aperyMomentComplex (k : ℕ) : ℂ :=
