@@ -1439,3 +1439,165 @@ The compact sampled-Gram construction and Laplace adapter do not
 close WX-01. No evidence status is promoted.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+29. EXACT 4D RADIAL-LAPLACIAN GENERATOR FOR EVERY P-FUNCTIONAL COEFFICIENT
+================================================================================
+
+This section strengthens the earlier proposed parameter-dependent 4D
+identity. The radial operator generates not only the zeta moments after
+summing over integers, but each individual natural-index coefficient
+b_P(N) before summation. This gives an exact operator realization of
+the canonical P-functional square-pole residues.
+
+29.1 RADIAL OPERATOR AND SINGLE-INTEGER POTENTIAL
+
+Put
+  L_4 := -Delta_4 = -4*a*d^2/da^2 - 8*d/da.
+
+For n>=2 and complex lambda define
+  u_(lambda,n)(a)
+    := n^(-lambda) / (2*n*(4*n^2+a)).
+
+For a finite P-coordinate support I, write
+  a_(k,m)(P) := (partial_(k,m) P)(Z).
+
+29.2 EXACT MONOMIAL ACTION
+
+For j>=0,
+  L_4(a^j) = -4*j*(j+1)*a^(j-1).
+
+The expansion
+  (4*n^2+a)^(-1)
+    = sum_(j>=0) (-1)^j a^j/(4*n^2)^(j+1)
+is valid for |a|<4*n^2.
+
+After k applications of L_4, evaluation at a=0 selects only the
+coefficient of a^k. Therefore
+  (L_4^k (4*n^2+a)^(-1))|_(a=0)
+    = 4^k*k!*(k+1)!/(4*n^2)^(k+1)
+    = k!*(k+1)!/(4*n^(2*k+2)).
+
+Including the prefactor n^(-lambda)/(2*n) gives
+  8/(k!*(k+1)!) *
+    (L_4^k u_(lambda,n))(0)
+      = n^(-(lambda+2*k+3)).
+
+This recovers the earlier unweighted 4D identity at lambda=0.
+
+29.3 LOGARITHMIC JETS
+
+Since
+  partial_lambda^m n^(-lambda)
+    = (-log n)^m n^(-lambda),
+and lambda differentiation commutes with the finite-order a
+differential operator, we obtain
+  8/(k!*(k+1)!) *
+    (partial_lambda^m L_4^k u_(lambda,n))(0)|_(lambda=0)
+      = (-log n)^m/n^(2*k+3).
+
+Thus every derivative-zeta coordinate has the exact individual
+integer summand realization
+  zeta^(m)(2*k+3)
+    = 8/(k!*(k+1)!) *
+      sum_(n>=2)
+        (partial_lambda^m L_4^k u_(lambda,n))(0)|_(lambda=0).
+
+For the parameterized summed potential
+  U_lambda(a)=sum_(n>=2)u_(lambda,n)(a),
+this gives
+  8/(k!*(k+1)!) *
+    (partial_lambda^m L_4^k U_lambda)(0)|_(lambda=0)
+      = zeta^(m)(2*k+3).
+
+For lambda in a neighborhood of zero and a in a sufficiently small
+fixed neighborhood of zero, the defining series and the finitely
+many required derivatives converge locally uniformly: the n-th
+terms are bounded by constants times
+  (log n)^m*n^(-3+epsilon)
+for any fixed small epsilon>0. This justifies termwise operations.
+
+29.4 EXACT P-FUNCTIONAL COEFFICIENT RECONSTRUCTION
+
+Recall
+  b_P(N)
+    = sum_(k,m in I) a_(k,m)(P)
+       * (-log(N+1))^m/(N+1)^(2*k+3).
+
+Set n=N+1. By the single-integer identity in 29.3,
+  b_P(n-1)
+    = 8*sum_(k,m in I)
+       a_(k,m)(P)/(k!*(k+1)!) *
+       (partial_lambda^m L_4^k u_(lambda,n))(0)|_(lambda=0).
+
+This is coefficient-by-coefficient, before summing over n.
+
+The canonical P-functional residue therefore has the exact radial
+operator representation
+  Res_(z=n^2) H_P(z)
+    = -8*n^2*sum_(k,m in I)
+       a_(k,m)(P)/(k!*(k+1)!) *
+       (partial_lambda^m L_4^k u_(lambda,n))(0)|_(lambda=0).
+
+This is the direct 4D radial realization of every square-pole
+boundary defect.
+
+29.5 LOGICAL SCOPE
+
+The identity establishes an exact radial coefficient generator:
+  4D radial differential operator
+    -> logarithmic parameter derivatives
+    -> b_P(n-1)
+    -> canonical P-functional residue.
+
+It does not establish
+  P(Z)=0 -> b_P(n-1)=0.
+
+A numerical polynomial relation constrains the value P(Z), not
+automatically its evaluated gradient. The radial representation
+repackages the gradient pairing; it does not annihilate it.
+
+A new radial positivity, boundary-flux, or operator-domain theorem
+would be needed to derive relation-sensitive cancellation without
+assuming CX-2/OZDI. No such theorem is claimed here.
+
+The full summed identity recovers all derivative-zeta coordinates.
+The individual-n identity is stronger for the square-pole receiver
+because it retains the exact natural-index coefficient.
+
+================================================================================
+30. 4D / SOLOBOLO / AHVR ATTACHMENT STATUS
+================================================================================
+
+The 4D radial operator and SOLOBOLO common carrier now have
+complementary roles:
+
+  4D radial L_4:
+    exact coefficient-by-coefficient generator of b_P(N);
+
+  SOLOBOLO:
+    positive common Hilbert carrier and cross-Hankel Gram;
+
+  AHVR:
+    compact zero-ordinate sampling and prime-power weak-limit
+    reconstruction;
+
+  Montgomery:
+    possible quantitative control of explicit-formula and boundary
+    approximations.
+
+The radial-to-P-functional arrow is exact on paper by Section 29.
+The SOLOBOLO-to-AHVR compact sampled-Gram construction is recorded
+in Sections 22–24.
+The map identifying the radial coefficient functional with an
+AHVR sampled spectral response remains open. Positivity of the
+sampled Gram does not force the radial coefficient to vanish.
+
+The focused parent terminal WX remains:
+  WX-01 RH_TO_AHVR_FINITE_SQUARE_POLE_ADMISSION.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for this section.
+
+Remaining WX endpoints: 1
