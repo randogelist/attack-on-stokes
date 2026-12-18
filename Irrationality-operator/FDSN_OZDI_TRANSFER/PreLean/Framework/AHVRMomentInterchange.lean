@@ -128,6 +128,16 @@ theorem predecessorCoefficientIdentity_derived :
             coefficient P (j - 1) := by
               rw [CX01OZDI.coefficient, hreal, hcomplex]
 
+
+/-- Exact pointwise finite-moment identity: the finite shifted logarithmic
+moment summand equals the corresponding von-Mangoldt Dirichlet term. -/
+def PGradientPointwiseTermIdentity : Prop :=
+  ∀ (P : Poly) (s : ℂ) (n : ℕ),
+    (∑ i ∈ P.vars,
+      gradient P i * ((-1 : ℂ) ^ i.2) *
+        principalMomentTerm i.2 (s + (2 * i.1 + 3 : ℕ)) n) =
+      LSeries.term (pGradientDirichletCoeff P) s n
+
 /-- The finite polynomial pointwise identity follows from the single-row
 term identity, the predecessor-index identity and finite linearity of
 LSeries.term. -/
@@ -186,6 +196,19 @@ theorem principalMomentSummability_derived :
     rw [LSeries.absicssaOfAbsConv_logPowMul]
     exact vonMangoldt_abscissa_le_one.trans_lt (by exact_mod_cast hs)
   exact LSeriesSummable_of_abscissaOfAbsConv_lt_re hab
+
+
+/-- Finite Fubini identity for the P-gradient moment family. -/
+def PGradientFiniteMomentFubini : Prop :=
+  ∀ (P : Poly) (s : ℂ), 1 < s.re →
+    (∑ i ∈ P.vars,
+      gradient P i * ((-1 : ℂ) ^ i.2) *
+        (∑' n : ℕ, principalMomentTerm i.2
+          (s + (2 * i.1 + 3 : ℕ)) n)) =
+    (∑' n : ℕ,
+      ∑ i ∈ P.vars,
+        gradient P i * ((-1 : ℂ) ^ i.2) *
+          principalMomentTerm i.2 (s + (2 * i.1 + 3 : ℕ)) n)
 
 /-- Finite Fubini is now derived from individual moment summability.
 No independent interchange assumption is required. -/
@@ -268,6 +291,20 @@ theorem finiteMomentInterchange_of_fubini
     rfl
   rw [hmoment]
   exact hFubini P s hs
+
+
+/-- Exact finite-moment interchange between the abstract moment data
+and the pointwise L-series summands. -/
+def PGradientFiniteMomentInterchange
+    (D : PrincipalAHVRMomentData) : Prop :=
+  ∀ (P : Poly) (s : ℂ), 1 < s.re →
+    (∑ i ∈ P.vars,
+      gradient P i * ((-1 : ℂ) ^ i.2) *
+        D.moment i.2 (s + (2 * i.1 + 3 : ℕ))) =
+    (∑' n : ℕ,
+      ∑ i ∈ P.vars,
+        gradient P i * ((-1 : ℂ) ^ i.2) *
+          principalMomentTerm i.2 (s + (2 * i.1 + 3 : ℕ)) n)
 
 /-- Once the pointwise term identity, the AHVR moment identity and
 finite Fubini are supplied, the finite moment combination is exactly
