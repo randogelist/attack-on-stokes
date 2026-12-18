@@ -4086,3 +4086,38 @@ Evidence:
   Source published and read back; no native Lean/Lake/kernel check.
   No worker result or evidence promotion.
 Remaining WX endpoints: 3
+
+
+================================================================================
+53. FINITE SUPPORT-DEPENDENT AHVR SHIFT DETECTOR
+================================================================================
+
+The discrete shift-tail totality gives a sharper finite receiver.
+
+For a polynomial support I of size d:
+  span_C{S^a Z|_I:a≥1}=C^I.
+
+Finite-dimensional linear algebra therefore selects d shifts:
+  1≤a_1<...<a_d
+such that:
+  A_I[j,i]=zeta^(m_i)(2*k_i+2*a_j+3)
+is invertible.
+
+The P-gradient responses satisfy:
+  (D_P(a_j))_(j=1)^d=A_I*g_P.
+
+Hence only d P-dependent real AHVR shift evaluations are needed:
+  D_P(a_j)=0 for j=1,...,d
+  -> g_P=0.
+
+This removes any need for:
+- all positive shifts at once in the actual receiver;
+- a uniform shift bound over all finite supports;
+- the first d consecutive shifts being invertible.
+
+The selected shift set depends on I. The determinant existence is unconditional on paper by Section 52 tail totality. The relation-sensitive vanishing at these selected shifts remains open and equivalent in strength to the full admission.
+
+This is the preferred finite interface for:
+  PNT_DAI_AHVR_DISCRETE_SHIFT_TRANSFER.
+
+Remaining WX endpoints: 3
