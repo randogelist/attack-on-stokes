@@ -23,9 +23,9 @@ theorem weakKings_implies_polynomialIrrationality
     ((σ - 1 : ℝ) : ℂ) * S.untwistedLogDerivative j σ
   let T : ℝ → ℂ := fun σ =>
     ((σ - 1 : ℝ) : ℂ) * S.twistedLogDerivative f j σ
-  have heq : U =ᶠ[nhdsWithin 1 (Set.Ioi 1)] T := by
-    filter_upwards [] with σ
-    simp [U, T, hphase σ]
+  have heq : U =ᶠ[nhdsWithin 1 (Set.Ioi 1)] T :=
+    Filter.Eventually.of_forall fun σ => by
+      simp [U, T, hphase σ]
   have hj2 : 2 ≤ j := le_trans hJ2 hj
   have hone0 := hPNT.untwistedAbelianLimit j hj2
   have hone : Tendsto T (nhdsWithin 1 (Set.Ioi 1)) (𝓝 (1 : ℂ)) :=
