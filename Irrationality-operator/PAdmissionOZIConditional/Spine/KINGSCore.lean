@@ -84,7 +84,8 @@ structure KINGSInitialAnalyticCertificate
           (oddZetaEval P) (Nat.factorial j) s p)
   productLogDerivativeIdentity :
     ∀ s : ℂ, 1 < s.re →
-      oddZetaKingsLogDerivative P j s.re =
+      kingsLogDerivativeSeries
+        (oddZetaEval P) (Nat.factorial j) s =
         -deriv (fun z : ℂ => oddZetaKingsProduct P j z) s /
           oddZetaKingsProduct P j s
 
