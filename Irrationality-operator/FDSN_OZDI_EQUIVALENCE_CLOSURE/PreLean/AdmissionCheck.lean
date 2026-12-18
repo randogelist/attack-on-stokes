@@ -63,3 +63,7 @@ and conditional point-specialization interface.
 #check FDSNOZDIFaithfulSpecialization.fullRelativeFDSN_iff_PFA_OZDI_under_condition
 
 #check FDSNOZDIFaithfulSpecialization.FDSP2BoundaryFaithfulSpecialization
+
+#check FDSNOZDIFaithfulSpecialization.zetaRowArithmeticFunction
+#check FDSNOZDIFaithfulSpecialization.zetaRowGermFamily
+#check FDSNOZDIFaithfulSpecialization.ZetaRowsConvergeRight
