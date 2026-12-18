@@ -1,4 +1,8 @@
-# PARTIAL_SCHANUEL — canonical dependency chain
+# PARTIAL_SCHANUEL — legacy stronger dependency chain
+
+> Current exact-strength target: [FDSP2_CLASSICAL_SCHANUEL_MATCH](../FDSP2_CLASSICAL_SCHANUEL_MATCH/README.md).
+> This document records the older Ax-based n+1 route only. It is not a
+> dependency of the classical-match spine.
 
 Branch: main  
 Target: PARTIAL_SCHANUEL  
