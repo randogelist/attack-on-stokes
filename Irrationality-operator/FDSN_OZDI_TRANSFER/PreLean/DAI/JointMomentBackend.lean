@@ -44,7 +44,9 @@ private theorem jointMomentCoeff_eq_iterate (r : ℕ) :
 
 private theorem jointLambda_abscissa :
     LSeries.abscissaOfAbsConv jointLambda ≤ 1 := by
-  apply LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable
+  -- The Mathlib lemma quantifies over a real abscissa, not an EReal metavariable.
+  change LSeries.abscissaOfAbsConv jointLambda ≤ ((1 : ℝ) : EReal)
+  refine LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable (x := (1 : ℝ)) ?_
   intro y hy
   exact ArithmeticFunction.LSeriesSummable_vonMangoldt
     (show 1 < (y : ℂ).re by simpa only [Complex.ofReal_re] using hy)
@@ -73,12 +75,13 @@ private theorem jointRowHasSum (D : PrincipalAHVRMomentData)
         D.moment i.2 (s + (((2 * i.1 + 3 : ℕ) : ℂ)))) := by
   let w : ℂ := s + (((2 * i.1 + 3 : ℕ) : ℂ))
   have hw : 1 < w.re := jointShift_gt_one s hs i.1
-  have hsum : HasSum (LSeries.term (jointMomentCoeff i.2) w)
+  have hsum : LSeriesHasSum (jointMomentCoeff i.2) w
       (D.moment i.2 w) := by
     rw [D.moment_eq_dirichlet i.2 w hw]
-    change HasSum (LSeries.term (jointMomentCoeff i.2) w)
-      (∑' n : ℕ, LSeries.term (jointMomentCoeff i.2) w n)
-    exact (jointLogMomentSummable i.2 w hw).hasSum
+    change LSeriesHasSum (jointMomentCoeff i.2) w
+      (LSeries (jointMomentCoeff i.2) w)
+    exact (jointLogMomentSummable i.2 w hw).LSeriesHasSum
+  change HasSum (LSeries.term (jointMomentCoeff i.2) w) (D.moment i.2 w) at hsum
   exact hsum.mul_left (gradient P i * ((-1 : ℂ) ^ i.2))
 
 /-- The nonzero-index pointwise row identity, with the complex cast of the
@@ -107,11 +110,10 @@ private theorem jointMomentRow_term_ne_zero
     rw [show -(Complex.log (n : ℂ)) =
         (-1 : ℂ) * Complex.log (n : ℂ) by ring, mul_pow]
   rw [hlog]
-  first
-  | simp only [div_eq_mul_inv, mul_inv_rev] <;> ring
-  | have hxs : (n : ℂ) ^ s ≠ 0 :=
-      Complex.cpow_ne_zero_iff.mpr (Or.inl hx)
-    field_simp [hx, hxs] <;> ring
+  -- After the two exact power/log identities, both sides differ only
+  -- by the order and bracketing of their multiplicative factors.
+  simp only [div_eq_mul_inv, mul_inv_rev]
+  ac_rfl
 
 /-- Exact pointwise finite-row sum. The zero index vanishes by the
 L-series term convention, and at nonzero indices the predecessor is
@@ -152,9 +154,7 @@ theorem jointMomentHasSum (D : PrincipalAHVRMomentData) (P : Poly)
   have hfinite : HasSum (fun n : ℕ => ∑ i ∈ P.vars, jointMomentRow P i s n)
       (pGradientMomentCombination D P s) := by
     unfold pGradientMomentCombination
-    first
-    | exact hasSum_sum hrows
-    | simpa only [Finset.sum_apply] using (hasSum_sum hrows)
+    exact hasSum_sum hrows
   have hpoint : (fun n : ℕ => ∑ i ∈ P.vars, jointMomentRow P i s n) =
       LSeries.term (pGradientDirichletCoeff P) s := funext (jointPointwise P s)
   change HasSum (LSeries.term (pGradientDirichletCoeff P) s)

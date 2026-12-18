@@ -384,10 +384,11 @@ globs = [
 [[lean_lib]]
 name = "PNTDAIOZDIJointClosure"
 srcDir = "../Irrationality-operator"
-roots = ["FDSN_OZDI_TRANSFER.PreLean.DAI.JointMomentBackend", "FDSN_OZDI_TRANSFER.PreLean.DAI.JointPrimeRows", "FDSN_OZDI_TRANSFER.PreLean.DAI.JointClosure"]
+roots = ["FDSN_OZDI_TRANSFER.PreLean.DAI.JointMomentBackend", "FDSN_OZDI_TRANSFER.PreLean.DAI.JointPrimeRows", "FDSN_OZDI_TRANSFER.PreLean.DAI.JointPrimeDetector", "FDSN_OZDI_TRANSFER.PreLean.DAI.JointClosure"]
 globs = [
   "FDSN_OZDI_TRANSFER.PreLean.DAI.JointMomentBackend",
   "FDSN_OZDI_TRANSFER.PreLean.DAI.JointPrimeRows",
+  "FDSN_OZDI_TRANSFER.PreLean.DAI.JointPrimeDetector",
   "FDSN_OZDI_TRANSFER.PreLean.DAI.JointClosure",
 ]
 
