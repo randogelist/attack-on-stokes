@@ -44,7 +44,7 @@ Also:
 
 The normalized measure mu_GP / zeta(3) is a probability measure.
 
-For v[k,m](t,x)=t^k x^m:
+For v[k,m](t,x)=t^k (-x)^m:
   K[(k,m),(l,r)]
     = zeta^(m+r)(2k+2l+3).
 
