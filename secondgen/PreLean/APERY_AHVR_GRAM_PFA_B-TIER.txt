@@ -1488,3 +1488,26 @@ C1-C3. No CI status has been polled. The request will bind to the exact
 source commit produced by this ledger update.
 
 Remaining WX endpoints: 6
+
+
+CI ADMISSION — C0 DEFAULT-LIBRARY INTEGRATION
+---------------------------------------------
+
+Published additive immutable request:
+  request_id = secondgen-prelean-c0-foundation-e01-r1
+  repository = randogelist/attack-on-stokes
+  source commit = 58e891ab0a1721ee748a95a6364c9be783885245
+  package = secondgen
+  target = SecondgenPreLean
+  worker = leaner-e-01
+
+The request file was read back and all five fields verified.
+C0 builds the complete default stable library, integrating C1-C3 under one
+Lake target. It excludes the opt-in PAdmissionNode and FDSP adapter libraries.
+
+C0 is additive. The R5 C1-C3 requests remain immutable and valid against
+their own exact source commit 590ab7309dcccaa18ea5519b8c5cd974d321ff45.
+Neither set has been polled. Publication confirms SUBMITTED only;
+QUEUED/RUNNING/FINISHED remain UNKNOWN.
+
+Remaining WX endpoints: 6
