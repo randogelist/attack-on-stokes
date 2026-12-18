@@ -149,6 +149,11 @@ where
 
 # 6. Endpoint classification
 
+BX-05 | INITIAL_KINGS_ANALYTICITY
+For every real phase and fixed L >= 2, the prime logarithmic series and its logarithmically weighted derivative converge locally uniformly on Re(s)>1 by comparison with sum n^(-sigma0) and sum (log n)n^(-sigma0). The KINGS exponential product is holomorphic and nonzero, and -K'/K equals the intended logarithmic-derivative prime series by termwise differentiation.
+Derivation: INITIAL_KINGS_ANALYTIC_DERIVATION.md.
+Status: complete on paper; Lean formalization pending.
+
 BX-01 | C1_TO_B
 Once the continued logarithmic derivative is analytic at s=1 and agrees
 with the initial KINGS logarithmic-derivative series, its normalized
@@ -179,9 +184,9 @@ WX-01 | APERY_SOLOBOLO_TO_KGRH_POLYNOMIAL_STRONG_COFINAL
 Derive the cofinal zero-free continuation from the Apéry/SOLOBOLO/HVR/GP analytic architecture and the actual polynomial prime phase.
 Sub-obligations:
   (a) exploit the exact tensor-exponential phase lift inside the prime Dirichlet series, proving the uniform convergence/interchange estimates needed for analytic control; the ordinary spectral matrix-coefficient identity is not assumed;
-  (b) prove absolute/local uniform convergence of the initial KINGS prime series and the termwise logarithmic-derivative identity;
-  (c) derive the cofinal zero-free continuation C0 for each finite polynomial observable, with the factorial selector allowed to depend on F;
-  (d) derive the classical C1 analytic upgrade from the zero-free continuation, including analyticity of the continued logarithmic derivative at s=1.
+  (b) derive the cofinal zero-free continuation C0 for each finite polynomial observable, with the factorial selector allowed to depend on F;
+  (c) derive the classical C1 analytic upgrade from the zero-free continuation, including analyticity of the continued logarithmic derivative at s=1.
+The unconditional initial KINGS convergence, holomorphy and logarithmic-derivative identity are no longer part of this WX: their on-paper derivation is recorded in INITIAL_KINGS_ANALYTIC_DERIVATION.md; only the Lean formalization remains.
 Factorial divisibility cofinality itself is proved internally and is not part of this WX.
 Status: OPEN. These are internal obligations of one principal WX endpoint, not separate conjectures.
 
@@ -260,12 +265,11 @@ odd-zeta carrier, literal KINGS prime-progression product/log-derivative
 series, and rational phase collapse on denominator-divisible progressions
 have been prepared.
 The concrete conditional capstone is assembled over explicit interfaces.
-Still to be supplied: absolute/local uniform convergence and holomorphy
-of the prime series on Re(s)>1; the termwise logarithmic-derivative
-identity; derivation of the zero-free continuation and boundary
-logarithmic-derivative analyticity adapter; the fixed-modulus untwisted
-PNT-AP Abelian provider; and the concrete minimal-polynomial composition
-adapter. The principal WX endpoint is unchanged.
+Still to be supplied: derivation of the cofinal zero-free continuation
+C0 and the C1 boundary logarithmic-derivative analyticity adapter; the
+fixed-modulus untwisted PNT-AP Abelian provider; and the concrete
+minimal-polynomial composition adapter. The initial KINGS analytic
+foundation is B-Tier-closed on paper; its Lean formalization is pending. The principal WX endpoint is unchanged.
 
 Status: PREPARED SOURCE; NOT COMPILED; NOT SUBMITTED.
 The Lake default target remains unchanged. No local Lean/Lake execution,
