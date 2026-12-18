@@ -44,4 +44,5 @@ globs = [
   "PreLean.Foundations.A8HeatResolvent",
   "PreLean.Foundations.A9ResolventTraceJets",
   "PreLean.Foundations.A10FredholmVariation",
+  "FoundationalIdentities",
 ]
