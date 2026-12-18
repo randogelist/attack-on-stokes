@@ -3045,3 +3045,50 @@ theorem itself. Grade membership, the uniform explicit-formula
 remainder and relation-sensitive PFA vanishing remain open.
 
 Remaining WX endpoints: 3
+
+
+## 38. Native PreLean prefix — conditional receiver verified
+
+Successful native request:
+  pntdai-prefix-e01-fix7-20261218
+  scheduler commit: 1abd6e7701b24d3bb77bfa1b9da5fee1f077d381
+  source commit: 2561c482e61528fff3741a454b0472ad74e9b5e2
+  workflow: 50353027411
+  native job: 155335169656
+  worker: leaner-e-01
+  target: +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefixCheck:leanArts
+
+Result:
+  completed successfully;
+  compiler exit code 0;
+  Build completed successfully (8773 jobs).
+
+The target closure compiled all five prefix layers:
+  Prefix01_Base
+  Prefix02_Structure
+  Prefix03_PrimeLift
+  Prefix04_ConditionalReceiver
+  PrefixCheck
+
+Axiom audit for the four conditional capstones:
+  dirichletCoeff_zero_of_PNT_DAI
+  coefficient_zero_at_prime_of_PNT_DAI
+  ozdi_of_PNT_DAI
+  pnt_dai_ozdi_conditional_closure
+
+Each reports only:
+  propext, Classical.choice, Quot.sound.
+
+The complete native job log has zero sorryAx occurrences. This clears the previous sorryAx warning for the exact compiled dependency closure at source commit 2561c482e61528fff3741a454b0472ad74e9b5e2. It is not a blanket audit of unrelated repository modules.
+
+Formal evidence status:
+  BX conditional receiver: Lean-verified for its stated hypotheses.
+  PNT_DAI input: explicit hypothesis, not analytically proved here.
+  PGradientMomentReconstruction: explicit hypothesis.
+  coefficient summability: explicit hypothesis.
+  PrimeRowsIndependent: explicit hypothesis.
+  unconditional OZDI: not established.
+
+The conditional theorem is therefore a verified conditional composition, not an unconditional odd-zeta algebraic-independence proof.
+
+Remaining WX endpoints: UNKNOWN
