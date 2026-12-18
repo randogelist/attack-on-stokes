@@ -8,6 +8,7 @@ structure ObservableSystem where
   Nonconstant : Observable → Prop
   Algebraic : ℝ → Prop
   zero_algebraic : Algebraic 0
+  twistedProduct : Observable → ℕ → ℂ → ℂ
   twistedLogDerivative : Observable → ℕ → ℝ → ℂ
 
 def IsRationalValue (x : ℝ) : Prop :=
@@ -23,17 +24,17 @@ structure StrongKGRHCertificate
     (S : ObservableSystem) (f : S.Observable) (j : ℕ) where
   continuation : ℂ → ℂ
   holomorphicOnCriticalHalfPlane :
-    ∀ z : ℂ, (1 / 2 : ℝ) < z.re →
-      DifferentiableAt ℂ continuation z
+    AnalyticOnNhd ℂ continuation
+      {z : ℂ | (1 / 2 : ℝ) < z.re}
   zeroFreeOnCriticalHalfPlane :
     ∀ z : ℂ, (1 / 2 : ℝ) < z.re → continuation z ≠ 0
-  continuedLogDerivative : ℂ → ℂ
-  continuedLogDerivativeContinuousAtOne :
-    ContinuousAt continuedLogDerivative 1
+  agreesWithInitialProduct :
+    ∀ z : ℂ, 1 < z.re →
+      S.twistedProduct f j z = continuation z
   agreesWithInitialLogDerivative :
     ∀ σ : ℝ, 1 < σ →
       S.twistedLogDerivative f j σ =
-        continuedLogDerivative (σ : ℂ)
+        -deriv continuation (σ : ℂ) / continuation (σ : ℂ)
 
 def StrongKGRHCofinal (S : ObservableSystem) : Prop :=
   ∀ f, S.Nonconstant f → ∀ J : ℕ, 2 ≤ J →
