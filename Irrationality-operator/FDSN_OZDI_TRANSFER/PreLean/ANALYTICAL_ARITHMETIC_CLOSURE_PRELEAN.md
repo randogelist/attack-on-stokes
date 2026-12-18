@@ -357,3 +357,34 @@ The parent `Inputs` no longer includes moment data or moment summability. `momen
 Scope: this removes the convergence assumption from the PreLean parent. It does not replace AHVRPNT's separate principal zero-counting-measure reconstruction. That spectral theorem remains a donor for the later boundary synthesis, and its external package dependency still needs to be pinned and attached.
 
 Native verification remains pending; these source derivations have not been run on the authorized E worker.
+## 21. Dirichlet coefficient recovery downstream of P-admission
+
+New module: `PreLean/Framework/MomentPrimeRecovery.lean`.
+
+The P-gradient transform is now explicitly the L-series of
+
+    pGradientDirichletCoeff P n = Λ(n) * coefficient(P,n-1).
+
+Using the derived summability of the P-gradient coefficient sequence at s=2 and Mathlib's `LSeries.eq_of_LSeries_eventually_eq`, the new theorem
+
+`dirichletCoeff_zero_of_relation_moment_admission`
+
+proves that relation-sensitive moment annihilation on Re(s)>1 forces every positive Dirichlet coefficient to vanish.
+
+At primes, `vonMangoldt_apply_prime` and positivity of `Real.log p` remove the von-Mangoldt factor, giving `coefficient_zero_at_prime_of_relation_moment_admission`.
+
+Then `PrimeRowsIndependent` and the existing `coefficient_at_prime_predecessor` identity force the entire evaluated polynomial gradient to vanish. The minimal-relation receiver gives
+
+`ozdi_of_relation_moment_admission`.
+
+The parent framework now exposes `ozdi_of_moment_admission`: it supplies the derived canonical moment reconstruction and selected FDSP2/FDSN prime-row receiver, leaving only the relation-sensitive `RelationImpliesMomentAnnihilation` premise.
+
+This is a cleaner downstream P-admission route than first proving global square-boundary boundedness: the analytic/arithmetic synthesis can target the open-half-plane moment annihilation directly. It does not reduce the difficulty of proving that relation-sensitive premise; it makes the exact required output explicit.
+
+## 22. Correction to moment source responsibilities
+
+Principal logarithmic moment summability is now derived from Mathlib's unconditional von-Mangoldt L-series convergence and invariance of the abscissa under `LSeries.logMul`. It is no longer an AHVRPNT input.
+
+AHVRPNT's distinct contribution remains the principal spectral/zero-counting reconstruction and the Taylor-response identification. That source must be attached only where it is used to prove relation-sensitive moment annihilation or the boundary receiver; it is not needed to establish basic absolute convergence of the moments.
+
+Native Lean verification remains pending for all newly added modules.
