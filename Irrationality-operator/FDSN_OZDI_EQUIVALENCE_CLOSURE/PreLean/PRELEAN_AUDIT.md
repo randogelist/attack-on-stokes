@@ -88,3 +88,29 @@ The three independent mathematical inputs FS-01–FS-03 remain WX.
 FS-04 is a downstream proof obligation.
 
 Remaining WX endpoints: 3
+
+
+## Full chain interface added
+
+ConditionalEquivalence.lean now imports the previously checked
+OZDI structural receiver and defines:
+- numericalOZDI_iff_PFA;
+- FDSN_iff_PFA_under_condition;
+- Conditional_FDSN_PFA_OZDI_Equivalence;
+- FullConditionalEquivalenceObligation.
+
+The full target is explicitly:
+
+  CX_FDSN_OZDI_FAITHFUL_SPECIALIZATION
+    -> (FDSNEndpoint ↔ FunctionalAnnihilation ↔ OZDI.Statement).
+
+Only the right-hand numerical receiver equivalence is already
+available from the earlier exact native work pass. The FDSNEndpoint
+↔ FunctionalAnnihilation direction is not proved in this package.
+It depends on FS-01/02/03 and remains open.
+
+The specialization condition is polynomial relation reflection,
+not injectivity of an impossible whole-germ-field embedding into ℂ.
+
+ConditionalEquivalence.lean is newly added and uncompiled.
+The package remains PRELEAN_INTERFACE_PREPARED_UNCOMPILED.
