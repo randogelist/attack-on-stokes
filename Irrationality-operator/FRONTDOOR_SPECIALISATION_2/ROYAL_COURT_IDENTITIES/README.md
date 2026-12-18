@@ -34,6 +34,10 @@ See [ROYAL_COURT_KING_GP_HVR_EXACT_CARRIER.md](ROYAL_COURT_KING_GP_HVR_EXACT_CAR
 
 See [ROYAL_COURT_HVR_RESOLVENT_JET_INDEPENDENCE.md](ROYAL_COURT_HVR_RESOLVENT_JET_INDEPENDENCE.md). The Royal Court coordinates are exactly the principal-column Taylor coefficients of the code-dependent matrix-Herglotz resolvent after the reciprocal-variable normalization. Thus, conditional on the frozen Royal Court theorem, these resolvent jet entries are jointly algebraically independent over the original countable field K. This is not differential-algebraic independence over C(w), and it does not transfer FDSP2 hypertranscendence.
 
+## Exact FDSP₂ finite specialization
+
+See [ROYAL_COURT_FDSP2_FINITE_SPECIALIZATION.md](ROYAL_COURT_FDSP2_FINITE_SPECIALIZATION.md). The Royal Court coordinates are exactly the values of the FDSP₂ analytic transform at t=1 and s=2k+1 (equivalently the Jet label h=2k+1, t=1, m=l=0 evaluated at s=0 on its concrete analytic representative). This is an exact reindexing identity. Royal Court separately supplies special-value algebraic independence; FDSP₂ germ independence alone does not imply independence after numerical specialization. Derivative-enhanced m>0 or l>0 Royal Court coordinates remain a separate extension.
+
 ## Evidence boundary
 
 The KINGS donor root has a native work pass at 3fac855b3e2f7ca139fc0705f389ef75644b4432, run 48181576671, worker leaner-e-02, exit 0. No transitive axiom audit or final certification is promoted by this extension. All CS obligations are new formal work. This publication adds only documentation and index files; no Lean library/default target change, compiler assignment, scheduling, or new axioms.
