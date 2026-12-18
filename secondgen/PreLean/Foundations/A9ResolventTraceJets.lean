@@ -16,19 +16,19 @@ def resolventPower (m : ℕ) : ℕ := m + 1
 def resolventFactor (m : ℕ) : ℕ := Nat.factorial m
 
 def IsResolventFamily
-    {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
+    {A : Type*} [SeminormedRing A] [NormedAlgebra ℂ A]
     (U : Set ℂ) (op : A) (R : ℂ → A) : Prop :=
   IsOpen U ∧
   ∀ z ∈ U, R z * (z • (1 : A) - op) = 1 ∧
            (z • (1 : A) - op) * R z = 1
 
 def FirstResolventDerivativeLaw
-    {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
+    {A : Type*} [SeminormedRing A] [NormedAlgebra ℂ A]
     (U : Set ℂ) (R : ℂ → A) : Prop :=
   ∀ z ∈ U, HasDerivAt R (-(R z * R z)) z
 
 def ResolventJetLaw
-    {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
+    {A : Type*} [SeminormedRing A] [NormedAlgebra ℂ A]
     (U : Set ℂ) (R : ℂ → A) : Prop :=
   ∀ m z, z ∈ U →
     iteratedDeriv m R z =
