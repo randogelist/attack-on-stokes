@@ -204,6 +204,7 @@ globs = [
   "FDSN_OZDI_TRANSFER.PreLean.Framework.main",
   "FDSN_OZDI_TRANSFER.PreLean.Framework.AnalyticalArithmeticClosure",
   "FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentAdapter",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentInterchange",
   "FDSN_OZDI_TRANSFER.PreLean.Framework.FDSP2PrimeRowSlice",
   "FDSN_OZDI_TRANSFER.PreLean.Framework.AdmissionCheck",
 ]
