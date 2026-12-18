@@ -161,6 +161,8 @@ derivations of the scalar field C after applying χ_0. No descent of D_p
 through the evaluation character is asserted.
 
 
+Integrated reduction: [Spine/INTEGRATED_P_FUNCTIONAL_FDSN_DEDEKIND.md](Spine/INTEGRATED_P_FUNCTIONAL_FDSN_DEDEKIND.md). This combines the canonical P-functional, its rigidity-to-annihilation reduction, the FDSN prime witness, and the exact Dedekind-RH entrypoints.
+
 Pulled-source reduction: [Spine/PULLED_SOURCE_REDUCTION.md](Spine/PULLED_SOURCE_REDUCTION.md). This reconciles the actual OZDI S00–S04d/R05–RR16 sources with the FDSN and Dedekind RH packages, and corrects the FDSN native-evidence status to UNKNOWN for the current source revision.
 
 Reduced receiver: [Spine/REDUCED_P_FUNCTIONAL_RECEIVER.md](Spine/REDUCED_P_FUNCTIONAL_RECEIVER.md). This is the current compact spine: FDSN supplies a nonzero square-pole residue; Dedekind RH may enter only through a proved analytic adapter yielding P-functional boundary boundedness.
