@@ -102,3 +102,46 @@ Remaining status:
 - PL-01 prime-row linear independence proof: WX.
 - PreLean source assembly: complete.
 - Native work pass: pending.
+
+
+## Equivalence-oriented PreLean extension
+
+Added Equivalence.lean and imported it from the public main.lean.
+The opt-in Lake glob includes the new module. AdmissionCheck.lean
+now checks and audits the equivalence declarations.
+
+Two genuine equivalences are assembled:
+
+  PrimeRowsIndependent
+    ↔ PrimeWitnessComplete
+    ↔ PrimeWitnessProperty
+
+and
+
+  OZDI.Statement ↔ FunctionalAnnihilation.
+
+The bridge between the two is the one-way implication
+PrimeRowsIndependent -> gradientDetection, with exact coefficient
+transport D_p(G_P)(1)=b_P(p-1).
+
+Logical boundary: do not claim PrimeRowsIndependent ↔ numerical OZDI
+or gradientDetection ↔ FunctionalAnnihilation. Gradient detection
+alone is compatible with a numerical relation; the separate
+P-functional annihilation receiver supplies the contradiction.
+
+The equivalence extension is PREPARED_UNCOMPILED. The previous
+native work pass for the original prime-lift source does not cover
+this new revision or these new declarations.
+
+Static review required before submission:
+- inspect the exact linearIndependent_iff' binder shape;
+- verify function extensionality and Pi scalar simplification;
+- inspect the classical contradiction conversions;
+- verify namespace qualification and root imports;
+- then submit the exact current commit to leaner-e-01 and inspect
+  all declaration-level axiom reports.
+
+Native target:
+  +FDSN_OZDI_PRIME_LIFT.AdmissionCheck:leanArts
+
+Remaining WX endpoints: 1
