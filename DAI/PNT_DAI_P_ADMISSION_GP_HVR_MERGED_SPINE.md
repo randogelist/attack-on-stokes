@@ -48,7 +48,9 @@ Therefore:
     iff for every numerical relation P(Z)=0,
        𝔓_P(h_s^D)=0 for every Re(s)>1.
 
-This is the exact attachment of PNT-DAI to the frozen P_ADMISSION identity. It uses the same evaluated gradient; no new gradient definition or coordinate renaming is needed. Geometrically, CX_PNT_DAI says that the P-functional annihilates the entire Mangoldt moment-tangent curve s↦h_s^D. The receiver proves that this curve is separating on every finite coordinate support: a nonzero gradient would produce a nonzero prime predecessor coefficient after Dirichlet uniqueness. Thus the only covector annihilating the full curve is zero. This is a finite-dimensional totality/separation statement, not an assertion that the curve is dense in an infinite-dimensional Hilbert completion.
+This is the exact algebraic attachment of PNT-DAI to the frozen P_ADMISSION identity. It uses the same evaluated gradient; no new gradient definition or coordinate renaming is needed. Geometrically, CX_PNT_DAI says that the P-functional annihilates the entire Mangoldt moment-test family s↦v_s^D. The receiver proves that this family is separating on every finite coordinate support: a nonzero gradient would produce a nonzero prime predecessor coefficient after Dirichlet uniqueness. Thus the only covector annihilating the full family is zero. This is a finite-dimensional totality/separation statement, not an assertion that the family is dense in an infinite-dimensional Hilbert completion. Crucially, v_s^D is not yet an admissible deformation tangent; the chain rule does not turn a relation at one point into its annihilation.
+
+**Detailed derivation:** [P_ADMISSION_MANGOLDT_MOMENT_HVR_DERIVATION.md](P_ADMISSION_MANGOLDT_MOMENT_HVR_DERIVATION.md). The moment family h_s^D is a test vector, not an actual admissible FDSP tangent until a separate realization theorem is proved.
 
 ## 3. The Mangoldt-weighted GP measure
 
