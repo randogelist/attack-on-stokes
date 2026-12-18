@@ -2985,3 +2985,42 @@ Montgomery then supplies uniform packet/remainder control. The fixed-test
 zero-counting theorem alone does not give the identity.
 
 Remaining WX endpoints: 3
+
+
+## 43. AHVR zero-ordinate jet representation of every PFA even shift
+
+For the principal AHVR witness, let Xi be the completed Riemann xi
+function and gamma_i its multiplicity-indexed zero ordinates. The
+actual CharacterWitness amplitude and ODE give, for s>1 and a=s-1/2,
+  A(a)=Xi(s)^2/Xi(3/2)^2,
+  A'(a)=2a A(a) sum_i 1/(a^2+gamma_i^2).
+Thus
+  Xi'(s)/Xi(s)=a sum_i 1/(a^2+gamma_i^2).
+
+Define
+  q_r(a)=d^(r-1)/da^(r-1)
+          [a sum_i 1/(a^2+gamma_i^2)].
+The AHVR referenceSummable field justifies termwise differentiation
+on compact a-intervals in (0,infinity). Complete Bell polynomials
+give
+  Xi^(r)(s)/Xi(s)=B_r(q_1(a),...,q_r(a)).
+
+With
+  g(s)=2*pi^(s/2)/(s(s-1)Gamma(s/2)),
+  zeta(s)=g(s)Xi(s),
+Leibniz yields
+  zeta^(m)(s)=Xi(s) sum_(r=0)^m binom(m,r)
+     g^(m-r)(s)B_r(q_1(s-1/2),...,q_r(s-1/2)).
+
+Hence every all-natural PFA shift
+  F_P(2j)=sum_(k,m) a_(k,m)(P)(-1)^m zeta^(m)(2j+2k+3)
+is exactly a finite nonlinear functional of AHVR zero-ordinate
+resolvent jets at a=2j+2k+5/2.
+
+This closes the zero-side representation of the scalar PFA moments,
+without relying on Mangoldt support. It does not show F_P(2j)=0:
+the relation P(Z)=0 does not imply the translated shift identities.
+The remaining admission is still the full relation-sensitive even-shift
+tower or the equivalent square-pole boundary condition.
+
+Remaining WX endpoints: 3
