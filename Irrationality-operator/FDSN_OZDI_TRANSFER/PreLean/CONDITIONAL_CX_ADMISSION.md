@@ -8,125 +8,163 @@
 
 ## 1. Purpose
 
-The remaining RH/cofinal-QQRH-to-PFA theorem is not represented as a
-proved theorem. Its exact unresolved mathematical content is divided into
-three separately named CX assumptions. A conditional theorem composes
-those assumptions with the already prepared prime-power admission and
-OZDI/PFA receiver.
+The remaining RH-to-PFA theorem is represented by explicit CX inputs.
+The downstream coefficient-recovery and finite prime-separation steps
+are derived from existing Lean source theorems rather than postulated.
 
-This makes the Lean target suitable for checking the formal interfaces,
-the composition, and the exact axiom dependency list. It does not prove
-the CX assumptions.
+The conditional theorem is a kernel-checkable composition if the exact
+source imports elaborate. It does not prove the CX inputs.
 
-## 2. Existing inputs reused
+## 2. Concrete moment family
 
-- \`cx_classicalRH\`: the existing explicit classical RH CX.
-- \`cofinalQQRH_of_RH\`: cofinal QQRH derived from the pinned
-  \`RHMaster.rh_iff_cofinalSlopeQQRH\` equivalence.
-- \`finiteArithmeticAX_available\`: finite slope and von-Mangoldt
-  inputs derived from the pinned RemoteQQRH source and Mathlib.
-- \`ozdi_iff_functionalAnnihilation\`: the existing structural receiver.
+The target no longer quantifies over an arbitrary \`PrincipalMomentFamily\`.
+It fixes the canonical logarithmic von-Mangoldt moment family:
+\[
+M_r(s)=\sum_{n\ge0}
+  \operatorname{LSeries.term}
+  \bigl(n\mapsto(\log n)^r\Lambda(n)\bigr)(s,n).
+\]
 
-RH and cofinal QQRH are not counted as independent assumptions.
+The corresponding \`canonicalPrincipalMomentData\` is defined in
+\`AHVRMomentAdapter.lean\`. Its finite P-gradient transform is
+reconstructed as the von-Mangoldt Dirichlet transform using:
+- the derived single-row L-series term identity;
+- the predecessor coefficient identity;
+- finite Fubini from the derived logarithmic moment summability.
 
-## 3. Three explicit remainder CXs
+The current canonical object is the ordinary von-Mangoldt Dirichlet
+moment family. Its identification with the external AHVRPNT principal
+spectral moment/zero-counting reconstruction remains a separate source
+integration obligation; this CI target does not claim that identification.
 
-### CX-PFA-01 — relation-sensitive moment annihilation
+## 3. Remaining explicit CX inputs
 
-\`cx_cofinalQQRH_to_moment_annihilation M\` supplies:
+### CX-PFA-01 — relation-sensitive canonical moment annihilation
+
+\`cx_cofinalQQRH_to_canonical_moment_annihilation\` supplies:
 \[
 \forall h_{\rm RH},\ \mathrm{CofinalQQRH},\
-\mathrm{FiniteArithmeticAX},\ P,\ P(Z)=0,\ \Re s>1:
+\mathrm{FiniteArithmeticAX},\ P,\ P(Z)=0,\ s:
 \quad \mathcal M_P(s)=0.
 \]
 
-This is the principal unresolved analytic/arithmetic P-admission implication.
+This is the principal unresolved RH/cofinal-scale-to-P-admission
+implication. It is the central mathematical remainder.
 
-### CX-PFA-02 — moment-to-prime coefficient recovery
+### CX-PFA-02 — OZDI prime-row linear independence
 
-\`cx_moment_annihilation_to_prime_coefficients M\` supplies:
+\`cx_ozdi_prime_rows_independent\` supplies:
 \[
-\mathcal M_P(s)\equiv0
+\operatorname{LI}_{\mathbb C}
+\left\{
+p\mapsto
+\frac{(-\log p)^m}{p^{2k+3}}
+\right\}_{(k,m)\in\mathbb N^2}
+\quad (p\text{ prime}).
+\]
+
+This is the exact FDSN prime-row receiver interface. The source theorem
+\`exists_prime_nonzero_gradient_row\` converts a nonzero evaluated
+gradient into a prime with nonzero row pairing.
+
+The broad \`PrimeCoefficientSeparation\` proposition is now derived from
+this row-independence input; it is no longer a separate axiom.
+
+## 4. Derived coefficient recovery
+
+The previous CX-PFA-02 moment-to-prime coefficient recovery has been
+removed. For the canonical moment family it follows from:
+1. \`canonicalMomentReconstruction\`, derived from the finite moment
+   interchange and exact L-series term identities;
+2. \`dirichletCoeff_zero_of_relation_moment_admission\`, using Mathlib's
+   uniqueness theorem for convergent L-series;
+3. nonvanishing of \`vonMangoldt(p)=log(p)\` at primes.
+
+Thus:
+\[
+\mathcal M_P(s)\equiv0\quad(\Re s>1)
 \Longrightarrow
-\forall q\in\mathbb P,\quad
-\operatorname{coefficient}(P,q-1)=0.
+\operatorname{coefficient}(P,p-1)=0
+\quad\text{for every prime }p.
 \]
 
-This is the Dirichlet uniqueness / prime-power recovery interface.
+No separate recovery axiom is needed.
 
-### CX-PFA-03 — finite-support prime coefficient separation
+## 5. Derived finite prime separation
 
-\`cx_prime_coefficient_separation\` supplies:
+Given CX-PFA-02 and prime coefficient vanishing, the existing
+\`exists_prime_nonzero_gradient_row\` theorem gives a contradiction
+whenever any evaluated gradient coordinate is nonzero. Therefore
 \[
-\left(\forall q\in\mathbb P,\
-\operatorname{coefficient}(P,q-1)=0\right)
+\left(\forall p\text{ prime},\
+\operatorname{coefficient}(P,p-1)=0\right)
 \Longrightarrow
-\forall i,\ \operatorname{gradient}(P,i)=0.
+\nabla P(Z)=0.
 \]
 
-This is the finite-support arithmetic row-separation interface.
+This is a derived theorem
+\`prime_coefficient_separation_of_prime_rows\`, not an axiom.
 
-All three are declared as axioms in the isolated module
-\`Framework/CXArithmeticRemainders.lean\`. They are explicitly conjectural.
+## 6. Conditional composition
 
-## 4. Derived conditional chain
+The selected inputs are:
+- existing \`cx_classicalRH\`;
+- derived cofinal QQRH through the pinned
+  \`RHMaster.rh_iff_cofinalSlopeQQRH\`;
+- derived \`finiteArithmeticAX_available\`;
+- CX-PFA-01;
+- CX-PFA-02.
 
-The source theorem \`pfa_of_cofinal_prime_power_control\` composes the
-three interfaces to obtain:
+The conditional chain is:
 \[
-\mathrm{RH}\land\mathrm{CofinalQQRH}
-\land\mathrm{FiniteArithmeticAX}
-\Longrightarrow\mathrm{PFA}.
+\mathrm{RH}
+\to\mathrm{CofinalQQRH}
+\to\mathcal M_P\equiv0
+\to\text{prime coefficient vanishing}
+\to\nabla P(Z)=0
+\to\mathrm{PFA}
+\to\mathrm{OZDI}.
 \]
 
-The named capstone is:
-\[
-\boxed{
-\texttt{P\_ADMISSION\_ARITHMETIC\_CLOSURE\_of\_selected\_CX}
-}
-\]
-and its output is \`FunctionalAnnihilation\`. The existing structural
-equivalence then yields \`OZDI.Statement\`.
+The named capstone is
+\`P_ADMISSION_ARITHMETIC_CLOSURE_of_selected_CX\`, with output
+\`FunctionalAnnihilation\`. The existing structural equivalence supplies
+the numerical OZDI receiver.
 
-The selected theorem consumes the existing \`cx_classicalRH\` plus the
-three remainder CXs. Cofinal QQRH is derived from RH; it is not a fourth
-remainder axiom.
-
-## 5. CI target and audit
+## 7. CI target and axiom audit
 
 Native target:
 \`\`\`
 +FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalAdmissionCheck:leanArts
 \`\`\`
 
-The check module runs \`#check\` and \`#print axioms\` on:
-- the three CX declarations;
-- the explicit-parameter PFA and OZDI theorems;
-- the selected-CX PFA and OZDI theorems;
-- the named \`P_ADMISSION_ARITHMETIC_CLOSURE\` capstone.
+The check module audits:
+- canonical moment reconstruction;
+- canonical moment-to-prime recovery;
+- prime separation from the row-independence hypothesis;
+- selected PFA and OZDI capstones.
 
-Expected project-specific assumptions in the selected capstone are:
+Expected project-specific assumptions in the selected capstone:
 1. \`cx_classicalRH\`;
-2. \`cx_cofinalQQRH_to_moment_annihilation\`;
-3. \`cx_moment_annihilation_to_prime_coefficients\`;
-4. \`cx_prime_coefficient_separation\`.
+2. \`cx_cofinalQQRH_to_canonical_moment_annihilation\`;
+3. \`cx_ozdi_prime_rows_independent\`.
 
-Standard Lean axioms may also appear. The native output must be inspected
-to confirm that no unapproved axiom, \`sorryAx\`, or hidden admission occurs.
+Standard Lean axioms may also appear. The native \`#print axioms\` output
+must confirm that there is no \`sorryAx\`, hidden admission, or unexpected
+project-specific axiom.
 
-A successful CI build establishes that the conditional theorem and its
-explicit assumptions elaborate and kernel-check. It does not establish
-the truth of any CX or unconditional OZDI.
+A successful native build verifies the conditional composition and
+assumption boundary. It does not establish the truth of either CX or
+unconditional OZDI.
 
-## 6. Unconditional remainder remains open
+## 8. Remaining mathematical obligations
 
-The original theorem
-\[
-\mathrm{RH}\Longrightarrow\mathrm{PFA}
-\]
-remains open without CX-PFA-01 through CX-PFA-03. The three CX assumptions
-are not promoted to BX or AX. This branch is a conditional formal closure
-only.
+- CX-PFA-01 remains the relation-sensitive RH-to-moment-annihilation
+  conjecture.
+- CX-PFA-02 remains the FDSN prime-row linear-independence input.
+- The canonical von-Mangoldt moment family has not yet been identified
+  with the external AHVRPNT principal spectral reconstruction.
+- The actual native CI result is pending.
 
-No native worker result is claimed until a request-bound FINISHED result
-and the actual compiler diagnostics are available.
+The unconditional implication RH -> PFA remains open. No CX is promoted
+to BX or AX by this conditional formalization.
