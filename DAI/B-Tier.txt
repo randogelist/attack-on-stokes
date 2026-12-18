@@ -9650,3 +9650,42 @@ Open:
 No WX endpoint is closed and no evidence is promoted.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+87. CROSS-BRANCH AM128 TARGET REFINED — SHIFTED ZERO-RESOLVENT JET FAMILY
+================================================================================
+
+The exact principal AHVR formula identifies the zero-side kernels
+relevant to the PFA shift orbit. For a>0 define
+  R_(r,a)(gamma)=d^(r-1)/da^(r-1)[a/(a^2+gamma^2)].
+Then
+  q_r(a)=sum_i R_(r,a)(gamma_i).
+
+For each finite P support, F_P(2j) is a finite Bell-polynomial
+combination of q_r(2j+2k+5/2), Xi(2j+2k+3), and known Gamma/pole
+derivatives. Thus the AM128 test family is explicitly the translated
+resolvent-jet family
+  {R_(r, 2j+2k+5/2): j>=0, (k,m) in supp(P), 1<=r<=m}.
+
+This gives a concrete grade candidate:
+  SHIFTED_ZERO_RESOLVENT_JET_GRADE(P,j).
+The shift action is parameter translation a -> a+2j, not an
+operator similarity between the arithmetic spectrum 1/n^2 and the
+zero spectrum gamma_i.
+
+AM128-G would need to register these rational resolvent-jet kernels
+in its common grade lattice, with exact multiplicity and normalization.
+AM128-U would need a uniform estimate over j and the finite derivative
+orders that controls the resulting Bell-polynomial combinations.
+AM128-R is relevant only if a nonzero-amplitude phase extremum is used;
+it is not needed merely to identify the zero-ordinate jets.
+
+This is a sharper source-compatible target than the earlier abstract
+shift-orbit operator. It still supplies representation, not
+relation-sensitive vanishing. The PFA tower F_P(2j)=0 remains the
+terminal admission obligation.
+
+No AM128 root is closed by this identification.
+
+Remaining WX endpoints: 8
