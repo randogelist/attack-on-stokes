@@ -1,3 +1,6 @@
+import Mathlib.NumberTheory.LSeries.Dirichlet
+import Mathlib.NumberTheory.LSeries.Deriv
+import Mathlib.NumberTheory.LSeries.Linearity
 import FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentAdapter
 
 /-!
