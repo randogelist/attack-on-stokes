@@ -8,7 +8,7 @@ Worker intended: leaner-e-01.
 Toolchain: Lean 4.33.0.
 Mathlib pin: db584cd6d46c92f209a44c0f1c829460d327499d.
 Default targets unchanged.
-Native request for this exact revision: not submitted.
+Previous native request a1 failed at source commit 0092125caf6cdf1ca2547ef60a2fe9507c773676. Its diagnostics were retrieved from CI run 50211697245/job 154857695620. This revision includes repairs for those diagnostics; fresh native request required.
 
 ## 1. FDSP2 capability assessment
 
@@ -124,3 +124,34 @@ FS-03: no-exceptional point specialization. Under germ independence
        this is equivalent to numerical OZDI itself.
 
 Remaining WX endpoints: 3
+
+
+## 9. CI repair record — request a1
+
+Observed failures:
+1. FDSP2 Spine.Decay, Characters, Ordinary failed because the
+   opt-in library omitted their source dependencies:
+   Frontdoor.VariableTailEdge and
+   FRONTDOOR_SPECIALISATION_2.Endpoint_uncompiled, with their
+   Frontdoor dependency chain.
+2. FDSP2FaithfulGerm.lean had an invalid zero-series proof and
+   incorrect LSeries subtraction rewrite.
+3. Condition.lean used unqualified MvPolynomial.aeval, and its
+   section-variable parameterization was inconsistent.
+
+Repairs published:
+- registered Frontdoor.Definitions, DenominatorEdge, CubicGrowthEdge,
+  AlphabetEdge, PrefixEdge, GeometricGrowthEdge, WeightAdmissionEdge,
+  VariableTailEdge, and FRONTDOOR_SPECIALISATION_2.Endpoint_uncompiled
+  in the opt-in Lake library;
+- rewrote the polynomial relation proof using series_zero_iff and
+  series_aeval;
+- rewrote arithmetic-function subtraction injectivity using
+  germ_eq_iff and the pointwise LSeries_sub lemma;
+- fully qualified MvPolynomial.aeval and made condition parameters
+  explicit;
+- refreshed AdmissionCheck to match the currently exported names.
+
+The prior request a1 is immutable and remains failed. The current
+source revision must be submitted as a new request and its diagnostics
+checked independently.
