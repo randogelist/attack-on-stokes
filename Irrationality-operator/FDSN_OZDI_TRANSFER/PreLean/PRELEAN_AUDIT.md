@@ -77,3 +77,33 @@ The default target BKQRH_OZI is not changed.
 - [ ] Only after native worker evidence, update status from PREPARED_UNCOMPILED.
 
 No compilation assignment is implied by this preparation.
+
+
+## Static PreLean review (2026-12-18)
+
+Reviewed against the current source files on main:
+
+- S00_Native.lean confirms Poly, evalP, Relation and gradient.
+- S01_MinimalRelation.lean contains the polynomial descent composition used by minimalRelationBridge_derived.
+- S02_DirichletGradient.lean defines the natural-index coefficient and SeparationBridge.
+- S02a_Summability.lean provides summability_derived.
+- S02b_Separation.lean provides separation_derived; its witness is n : ℕ, not a prime.
+- S03_LocalFunctional.lean defines PFunctional and BoundaryBounded.
+- S04_MomentRecovery.lean provides coefficient_zero_of_bounded.
+- S04c_KernelAssembly.lean provides boundaryKernel_tsum_estimate_of_summable.
+- S04d_BoundaryBridge.lean provides boundary_estimate_derived.
+- R05_FunctionalAnnihilation.lean provides FunctionalAnnihilation and annihilation_of_ozdi.
+- The_end_of_rh/RiemannHypothesis/Statement.lean confirms that the library's classical RH alias is exactly _root_.RiemannHypothesis; the PreLean interface imports the Mathlib statement directly to avoid importing the larger Dedekind research package.
+
+Static dependency result:
+- The StructuralEquivalence import chain is consistent with the declarations it references.
+- The RH interface is intentionally a provider boundary; it does not prove RHToPFA.
+- The opt-in Lake stanza has the correct package-relative source directory and root path by static path inspection. defaultTargets remains unchanged.
+- The target-specific proof uses the natural-index separation theorem; no prime restriction or FDSP2 twistedRow import is required.
+
+Limitations:
+- This was source-level inspection only. No Lean parser, elaborator, Lake TOML parser, build, kernel check, or axiom audit was run.
+- In particular, the assembled theorem's elaboration and exact Mathlib API compatibility remain UNKNOWN until the authorized native worker checks it.
+- Do not submit a compilation assignment based solely on this static review; first resolve any diagnostics from the authorized worker, then inspect the axiom closure.
+
+Updated status: PRELEAN_STATIC_REVIEWED_UNCOMPILED.
