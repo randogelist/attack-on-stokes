@@ -241,7 +241,7 @@ theorem cs08_independent_of_finite_block_avoidance
     (fun i => (x i).property)) hqt
 
 /-- The fusion output gives a compact perfect subset of the full carrier
-with cardinality continuum. Relation avoidance is retained as a witness. -/
+with cardinality continuum. -/
 theorem cs08_full_carrier_perfect_copy
     (K : Type u) [Field K] [Algebra K ℂ] [Countable K]
     (F : ℝ → CS08Index → ℂ) (b : ℕ) (σ : ℝ)
