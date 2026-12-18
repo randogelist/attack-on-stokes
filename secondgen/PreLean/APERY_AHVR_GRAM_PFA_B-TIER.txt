@@ -487,3 +487,37 @@ No workflow status was polled. No compiler execution or evidence promotion
 is claimed.
 
 Remaining WX endpoints: 7
+
+
+CI REPAIR — FRESH R3 REQUESTS PUBLISHED
+---------------------------------------
+
+After the second-pass source/configuration repairs, three new immutable
+requests were added to randogelist/test/main:
+
+  C1: secondgen-p-admission-c1-gpgram-e01-r3
+      +PreLean.Spine.Arithmetic.GPFiniteGram:leanArts
+
+  C2: secondgen-p-admission-c2-apery-e01-r3
+      +PreLean.Spine.Arithmetic.AperyAnchor:leanArts
+
+  C3: secondgen-p-admission-c3-pfunctional-e01-r3
+      +PreLean.Spine.Admission.PFunctional:leanArts
+
+Common exact binding:
+  repository = randogelist/attack-on-stokes
+  source commit = 703be2c804156f24eab5d4bbfcda91625fabd8ce
+  package = secondgen
+  worker = leaner-e-01
+
+All three request files were read back. Their exact five fields and source
+commit match the intended bindings.
+
+The r1 and r2 requests are immutable historical requests and are superseded
+by r3. No request was edited or deleted.
+
+The request publication is confirmed. QUEUED, RUNNING and FINISHED are
+UNKNOWN because no status operation was performed. No CI success or Lean
+verification is claimed.
+
+Remaining WX endpoints: 7
