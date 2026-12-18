@@ -78,16 +78,16 @@ def FDSN_OZDI_FAITHFUL_SPECIALIZATION : Prop :=
 
 /-- Relation reflection transfers rational algebraic independence
 between the selected germ family and its numerical specialization. -/
-theorem rationalGerm_iff_numerical :
+theorem rationalGerm_iff_numerical
+    (hReflect : PolynomialRelationReflection K f x) :
     RationalGermEndpoint K B f ↔ NumericalEndpoint x := by
+  rcases hReflect with ⟨hDown, hUp⟩
   rw [RationalGermEndpoint, NumericalEndpoint, algebraicIndependent_iff]
   constructor
   · intro h P hP
-    exact h P (PolynomialRelationReflection.1 (AnalyticRelationDescent K f x)
-      (NoExceptionalSpecialization K f x) P hP)
+    exact h P (hUp P hP)
   · intro h P hP
-    exact h P (PolynomialRelationReflection.2 (AnalyticRelationDescent K f x)
-      (NoExceptionalSpecialization K f x) P hP)
+    exact h P (hDown P hP)
 
 /-- Under the exact base-change and relation-reflection inputs,
 the FDSN relative endpoint is equivalent to numerical independence. -/
