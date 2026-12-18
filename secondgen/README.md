@@ -140,11 +140,8 @@ specialization independence. An isometry does not imply surjectivity or
 transport of polynomial evaluation. Every such bridge must be proved with
 its domains and hypotheses explicit.
 
-No Lean, Lake, kernel audit, or assistant-local compilation is performed in
-this research scaffold. Native verification requires a separately authorized,
-exact target and assigned E-backed worker under the repository's operational
-contract.
-
+Native verification requires a separately authorized exact target and
+assigned E-backed worker under the repository's operational contract.
 
 ## PreLean workspace
 
@@ -160,6 +157,59 @@ Initial source:
 The FDSP2 boundary coefficient derivation is documented in
 `PreLean/FDSP2_BOUNDARY_JET_DERIVATION.md`.
 
-No local or remote Lean build has been run for this package. The package and
-source remain PRELEAN until static review and an explicitly authorized native
-worker check.
+## P-functional identities
+
+Import [`PreLean.Spine.Admission.PLinks`](PreLean/Spine/Admission/PLinks.lean)
+to use the following results in `Secondgen.Admission`. The library is opt-in.
+Each original foundation still has its own independent build target.
+
+The native work check for [source `e504240f17`](https://github.com/randogelist/attack-on-stokes/commit/e504240f176e8152b73a0d31041fca3d7a8a5ae2)
+passed on `leaner-e-01` on 2026-12-18 at 23:04 UTC.
+[Request `secondgen-plinks-e504240f17-e01`](https://github.com/randogelist/test/blob/d3e63013ad77fdfca80891f8a8c6f40f809ee61a/requests/secondgen-plinks-e504240f17-e01.json)
+built `secondgen` target `+PreLean.Spine.Admission.PLinks:leanArts`
+with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50406939855/job/155523561656).
+The receipt covers this target at that revision.
+
+For a finite set $I$ of pairs $(k,m)$, let $Z_{k,m}=\zeta^{(m)}(2k+3)$,
+$g_i=(\partial_i p)(Z)$, and $h^{(r)}_{k,m}=Z_{k+r,m}$.
+For nonnegative integer shifts, `shifted_vanishing_iff` gives
+
+$$
+\left(\forall r\ge 0,\ \mathfrak P_p(h^{(r)})=0\right)
+\quad\Longleftrightarrow\quad
+\left(\forall i\in I,\ g_i=0\right).
+$$
+
+In particular, `exists_shift_with_nonzero_deriv` supplies a shifted line
+with nonzero first derivative whenever the supported gradient is nonzero.
+
+The proof expands each response as a moment. At the positive integer
+$N=n+1$, the point is $x_n=N^{-2}$ and the coefficient is
+$\beta_n=\sum_{(k,m)\in I} g_{k,m}(-\log N)^m/N^{2k+3}$.
+Absolute summability makes $f\mapsto\sum_n\beta_n f(x_n)$ continuous on
+$C([0,1],\mathbb C)$. Polynomial density determines this functional from
+its moments. A continuous test isolates each atom, then feature separation
+recovers the gradient, one real component at a time.
+
+| Foundation | Application in Lean |
+|---|---|
+| A1 | [`radial_homogeneous`](PreLean/Spine/Admission/PLinks.lean) evaluates the Euler identity in a finite coordinate chart. |
+| A2 | [`iteratedDeriv_PFunctional_bell`](PreLean/Spine/Admission/PBell.lean) evaluates jets for smooth local exponential charts with the gradient held fixed. |
+| A3 | [`exists_gp_riesz`](PreLean/Spine/Admission/PGram.lean) constructs a single complex coefficient vector that works for all tangents. `pAdmissionNode_of_relation` supplies the Gram witnesses from a finite relation and a tangent. |
+| A4 | [`shifted_moment`](PreLean/Spine/Admission/PArithmetic.lean) identifies the shifted response with $\sum_n\beta_n x_n^r$. |
+| A5 | [`gp_separation` and `exists_gp_cutoff`](PreLean/Spine/Admission/PRank.lean) give feature independence and a finite positive-definite cutoff depending only on $I$. |
+| A6 | [`pTransform_series`](PreLean/Spine/Admission/PLinks.lean) generates the shifted responses on the open unit disk. |
+| A7 | [`gp_moment_unique`](PreLean/Spine/Admission/PMoments.lean) recovers the GP atomic weights from the moments. |
+| A8 | [`pTransform_heat`](PreLean/Spine/Admission/PLinks.lean) realizes the same transform as a heat integral. |
+| A9 | [`resolvent_jet_hasSum`](PreLean/Spine/Admission/PResolvent.lean) sums individually evaluated scalar resolvent jets at zero. |
+| A10 | [`pFunctional_re_variation` and `pFunctional_im_variation`](PreLean/Spine/Admission/PVariation.lean) express the two real components as finite matrix determinant derivatives. |
+
+[`pFunctional_hasDerivAt`](PreLean/Spine/Admission/PDerivative.lean)
+identifies the response with the derivative of $p(Z+t h)$ at zero for
+polynomials supported on $I$. The Gram pairing is complex bilinear.
+The cutoff is existential and need not be minimal. The spectral statements
+here concern scalar resolvents and finite matrices.
+
+The condition $p(Z)=0$ alone gives no proof that all shifted responses
+vanish. A proof of persistence along the chosen directions would be a
+separate arithmetic result. Numerical algebraic independence remains open.

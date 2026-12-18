@@ -6,6 +6,17 @@ Target: P_NATIVE_IDENTIFIED
 Parent architecture: P_NATIVE_IDENTIFIED -> P_FUNCTIONAL_MANGOLDT_AHVR_COHERENCE -> EFSC
 Status: active B-Tier; no A-Tier claim
 
+## Native work update, 2026-12-18 UTC
+
+The PLinks work check at e504240f176e8152b73a0d31041fca3d7a8a5ae2
+supersedes the historical pending labels below for the polynomial directional
+derivative, shifted Dirichlet series, finite GP cutoff, Gram constructor and
+shifted response separation. See secondgen/README.md for the theorem map
+and exact receipt. The original node still accepts witnesses. The new
+pAdmissionNode_of_relation constructs them from a finite relation and tangent.
+Full mixed-measure determinacy, relation persistence and AHVR spectral
+coherence remain separate obligations.
+
 ## 0. Scope and evidence rules
 
 This file consolidates the on-paper derivations and open analytical obligations for the two-root architecture:

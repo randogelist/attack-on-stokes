@@ -1,8 +1,10 @@
 # Constructive finite P-ADMISSION theorem
 
 **Endpoint:** P_ADMISSION_FINITE_GRAM_CONSTRUCTOR  
-**Status:** complete finite-dimensional construction on paper, conditional only on a cutoff strict-Gram certificate; Lean implementation pending.  
-**Purpose:** replace the current arbitrary Riesz/positivity fields by a constructor from finite relation data and an explicit Gram cutoff certificate.
+The [Lean constructor](Spine/Admission/PGram.lean) now derives the Gram
+witnesses using [existence of a strict cutoff](Spine/Admission/PRank.lean).
+See the [native work check](../README.md#p-functional-identities).
+The design below records the original construction plan.
 
 ## 1. Finite arithmetic relation
 

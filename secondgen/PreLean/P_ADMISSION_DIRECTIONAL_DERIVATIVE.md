@@ -1,7 +1,8 @@
 # P-admission as the directional derivative of polynomial evaluation
 
 **Endpoint:** `P_ADMISSION_DIRECTIONAL_DERIVATIVE`  
-**Status:** exact finite-dimensional on-paper identity; Lean formalization pending.
+The [Lean proof](Spine/Admission/PDerivative.lean) covers every supported
+polynomial and arbitrary complex tangent. See the [native work check](../README.md#p-functional-identities).
 
 ## 1. Finite relation data
 
