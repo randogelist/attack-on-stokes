@@ -69,6 +69,10 @@ algebraic observable. A₁ is equivalent to OZI.
 
 [C0_C1_ANALYTIC_UPGRADE.md](C0_C1_ANALYTIC_UPGRADE.md) derives the continued logarithmic derivative as \(-H'/H\), using the initial product identity and zero-free continuation. This closes the analytic bridge on paper; its Lean quotient/derivative proof remains pending.
 
+## DUMMY conditional closure target
+
+The isolated Lake library `PAdmissionOZIConditional` packages the remaining receiver obligations as explicitly named axioms and assembles a conditional odd-zeta algebraic-independence theorem. It is a CI architecture test only; see [PAdmissionOZIConditional/README.md](../PAdmissionOZIConditional/README.md). The existing research spine and active WX endpoint are unchanged.
+
 ## Initial KINGS analytic foundation
 
 [INITIAL_KINGS_ANALYTIC_DERIVATION.md](INITIAL_KINGS_ANALYTIC_DERIVATION.md) derives local uniform convergence, holomorphy, termwise differentiation, and the initial product/logarithmic-derivative identity unconditionally on Re(s)>1. Its Lean implementation remains pending.
