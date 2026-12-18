@@ -388,3 +388,18 @@ entrypoints currently live in separate Lake packages; a combined
 native target needs an explicit package dependency/module-glob plan.
 
 See Spine/P_FUNCTIONAL_FDSN_DEDEKIND_ENTRYPOINTS.md.
+
+CURRENT ACTIVE WX REGISTER
+WX01 — P-functional analytic admission / evaluation faithfulness:
+derive a literature-CX or unconditional FDSN/FDP2-backed theorem that
+forces the required P-functional zeroness (equivalently a sufficient
+boundary or dual-HB receiver) for every hypothetical numerical relation.
+FDSN prime-coordinate separation supplies the nonzero pole witness.
+Dedekind RH is an admissible explicit CX input, but its adapter to the
+P-dependent receiver is not established. The exact R48 equivalence and
+current Lean candidate are not native-verified.
+
+No cross-package Lake imports have been changed. No Lean compilation or
+evidence promotion was performed in this update.
+
+Remaining WX endpoints: 1
