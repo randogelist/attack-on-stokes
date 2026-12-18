@@ -55,7 +55,7 @@ theorem resolvent_difference
         (R z * (z • (1 : A) - op)) * R w := by
           rw [(h.2 w hw).2, (h.2 z hz).1, mul_one, one_mul]
     _ = R z * ((w • (1 : A) - op) - (z • (1 : A) - op)) * R w := by
-          rw [mul_sub, sub_mul, mul_assoc (R z) (w • (1 : A) - op)]
+          rw [← mul_assoc (R z) (w • (1 : A) - op), ← sub_mul, ← mul_sub]
     _ = _ := by
           rw [sub_sub_sub_cancel_right, ← sub_smul, mul_smul_comm, mul_one, smul_mul_assoc]
 
