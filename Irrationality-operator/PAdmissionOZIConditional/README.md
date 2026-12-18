@@ -14,7 +14,7 @@ bridges and admits only the remaining mathematical inputs.
   `kingsLogDerivativeSeries_eq_untwisted_of_rational`.
 - `AnalyticBridges.lean` proves C₀ → B. A zero-free holomorphic
   continuation of the fixed KINGS product gives an analytic logarithmic
-  derivative `-H'/H), whose normalized Abelian residue is zero; equality
+  derivative `-H'/H`, whose normalized Abelian residue is zero; equality
   with the initial product transfers that limit to the fixed KINGS series.
 - `ArithmeticBridge.lean` proves B → A₀ from the fixed-modulus
   untwisted PNT-AP residue-one provider, using factorial cofinality,
