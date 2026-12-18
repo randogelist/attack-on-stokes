@@ -1478,3 +1478,176 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+23. MINIMAL-RELATION SQUARE-POLE OBSTRUCTION AND LOCAL ADMISSION CRITERION
+================================================================================
+
+This section sharpens the downstream OZDI receiver. Full vanishing
+H_P(z)=0 is not necessary. It suffices to derive local holomorphy at
+every positive-square pole from a hypothetical polynomial relation.
+
+Let P be a nonzero rational polynomial with finite support I and:
+  P(Z)=0,
+where Z_(k,m)=zeta^(m)(2k+3).
+
+Choose P of minimal total degree among nonzero relations. In
+characteristic zero:
+  gradient(P,Z) != 0.
+Indeed, if every evaluated partial derivative vanished, every
+nonzero formal partial derivative would be a lower-degree relation.
+
+Define:
+  b_P(n-1)
+    = sum_(k,m in I) partial_(k,m)P(Z)
+        (-log n)^m/n^(2k+3).
+
+By Section 21 finite feature independence:
+  gradient(P,Z) != 0
+    -> exists n>=1, b_P(n-1) != 0.
+
+By Section 20:
+  Res_(z=n^2) H_P(z) = -n^2 b_P(n-1).
+
+Therefore:
+  P(Z)=0 and P minimal
+    -> exists n>=1:
+         Res_(z=n^2) H_P(z) != 0.
+
+So every hypothetical minimal nonzero relation produces at least
+one genuine nonremovable positive-square pole of its PFA.
+
+23.1 LOCAL SQUARE-BOUNDARY ADMISSION
+
+Define the candidate admission property:
+  SquareBoundaryAdmission(P):
+    for every n>=1, H_P has a holomorphic extension to a
+    neighborhood of z=n^2.
+
+If SquareBoundaryAdmission(P), then every residue vanishes:
+  b_P(n-1)=0 for all n>=1.
+
+Finite feature independence then gives:
+  partial_(k,m)P(Z)=0 for every (k,m) in I.
+
+For a minimal nonzero relation this is impossible.
+
+Hence the conditional receiver is:
+  [for every finite-support nonzero relation P,
+   SquareBoundaryAdmission(P)]
+    -> OZDI.
+
+It is enough to assume the property only for minimal-degree
+nonzero relations, since every nonzero relation ideal has a
+minimal-degree nonzero element.
+
+23.2 EQUIVALENCE FOR A FIXED P
+
+For any finite-support P, the following are equivalent:
+  (i) H_P is holomorphic at every positive square;
+  (ii) b_P(n-1)=0 for every n>=1;
+  (iii) gradient(P,Z)=0;
+  (iv) H_P is identically zero.
+
+Proof:
+  (i) -> (ii) by the exact simple-pole residue formula;
+  (ii) -> (iii) by finite feature independence;
+  (iii) -> (iv) by the coefficient definition;
+  (iv) -> (i) trivially.
+The reverse implication (iii)->(iv) uses the finite coefficient
+formula for H_P.
+
+Thus the local admission is exactly as strong as gradient
+annihilation for a fixed P, but it asks a spectral provider for
+local analytic regularity rather than global function vanishing.
+
+23.3 FINITE WITNESS
+
+For a minimal relation P, define:
+  n_P := min { n>=1 : b_P(n-1) != 0 }.
+
+The set is nonempty by finite feature independence, so n_P exists
+by well-ordering.
+
+Then:
+  z=n_P^2
+is a positive-square pole of H_P, with exact residue:
+  -n_P^2 b_P(n_P-1).
+
+This is a finite mathematical witness once the coefficient sequence
+is specified. No effective numerical bound for n_P is currently
+available.
+
+23.4 REVISED SPECTRAL INTERFACE
+
+The required AHVR provider need not initially reconstruct all of H_P
+globally. A potentially smaller contract is:
+
+  Given a relation P(Z)=0 of minimal degree, construct a
+  P-dependent spectral representation that extends holomorphically
+  across every z=n^2.
+
+If such a representation agrees with H_P away from the squares,
+the identity theorem identifies the meromorphic functions. Its
+holomorphy at the squares then contradicts the nonzero arithmetic
+residue.
+
+The spectral construction must include all correction terms and
+cannot assume the desired removability as an input.
+
+23.5 TEN-OBLIGATION SUBSPINE — SQUARE-BOUNDARY ADMISSION
+
+23.5.01 MINIMAL RELATION SELECTION:
+  choose a nonzero relation of minimal total degree.
+
+23.5.02 GRADIENT NONVANISHING:
+  prove at least one evaluated partial derivative is nonzero.
+
+23.5.03 COEFFICIENT SEQUENCE:
+  define b_P(n-1) with the canonical sign convention.
+
+23.5.04 FEATURE SEPARATION:
+  prove the coefficient sequence is not identically zero.
+
+23.5.05 FIRST POLE INDEX:
+  define n_P as the least index with nonzero coefficient.
+
+23.5.06 ARITHMETIC RESIDUE:
+  calculate Res_(z=n_P^2)H_P=-n_P^2 b_P(n_P-1).
+
+23.5.07 SPECTRAL LOCAL MODEL:
+  construct the AHVR P-dependent representation near each positive square.
+
+23.5.08 CORRECTION MATCHING:
+  prove Gamma, pole, trivial-zero and contour terms do not conceal
+  or alter the arithmetic residue.
+
+23.5.09 HOLomorphic ADMISSION:
+  derive holomorphic extension at every positive square from the
+  relation hypothesis, without assuming residue cancellation.
+
+23.5.10 CONTRADICTION:
+  combine spectral removability with the nonzero arithmetic residue.
+
+23.6 STATUS AND LOGICAL FIREWALL
+
+Derived on paper:
+  - a minimal nonzero relation has nonzero evaluated gradient;
+  - its PFA coefficient sequence is not identically zero;
+  - its PFA has at least one genuine positive-square pole;
+  - holomorphy at all positive squares forces gradient zero;
+  - local square-boundary admission is a sufficient OZDI receiver.
+
+Open:
+  - deriving square-boundary admission from P(Z)=0;
+  - constructing the P-dependent AHVR local model;
+  - proving exact correction matching and common-domain equality.
+
+This is not an unconditional OZDI proof. The relation-to-removability
+implication is the central missing analytical theorem.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 2
