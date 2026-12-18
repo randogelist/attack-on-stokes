@@ -30,20 +30,19 @@ This is a named conditional input bundle, not a global axiom and not
 a proof of the transport. The all-k/all-L quantifiers are retained.
 -/
 structure CX_KGRH_AHVRPNT_HVR_TRANSPORT where
-  receiver : ∀ k : ℕ, 1 ≤ k →
-    ∀ L : ℕ, 2 ≤ L → KGRHActualRRGrowthReceiver k L
+  receiver : ∀ (k : ℕ) (hk : 1 ≤ k) (L : ℕ) (hL : 2 ≤ L),
+    KGRHActualRRGrowthReceiver k L
 
-  intertwiner : ∀ k : ℕ, 1 ≤ k →
-    ∀ L : ℕ, 2 ≤ L → AHVRPNTKGRHRRIntertwiner k L
+  intertwiner : ∀ (k : ℕ) (hk : 1 ≤ k) (L : ℕ) (hL : 2 ≤ L),
+    AHVRPNTKGRHRRIntertwiner k L
 
-  hvrHerglotz : ∀ k : ℕ, 1 ≤ k →
-    ∀ L : ℕ, 2 ≤ L →
-      KGRHAllScaleRRHerglotz k L (intertwiner k (by assumption) L (by assumption))
+  hvrHerglotz : ∀ (k : ℕ) (hk : 1 ≤ k) (L : ℕ) (hL : 2 ≤ L),
+    KGRHAllScaleRRHerglotz k L (intertwiner k hk L hL)
 
-  actualCoefficientIdentification : ∀ k : ℕ, 1 ≤ k →
-    ∀ L : ℕ, 2 ≤ L →
-      (intertwiner k (by assumption) L (by assumption)).rrCoeff =
-        (receiver k (by assumption) L (by assumption)).actualNormalizedRRCoeff
+  actualCoefficientIdentification :
+    ∀ (k : ℕ) (hk : 1 ≤ k) (L : ℕ) (hL : 2 ≤ L),
+      (intertwiner k hk L hL).rrCoeff =
+        (receiver k hk L hL).actualNormalizedRRCoeff
 
 /--
 Conditional closure: the admitted HVR measures give the normalized RR
