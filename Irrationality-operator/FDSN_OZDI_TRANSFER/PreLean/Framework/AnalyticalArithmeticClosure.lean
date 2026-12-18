@@ -29,6 +29,7 @@ namespace FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure
 
 open CX01OZDI
 open FDSNOZDIPrimeLift
+open NumberTheory.FrontdoorSpecialisation2.Hyper
 open FDSNOZDITransfer.PreLean
 open FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.FDSP2PrimeRowSlice
 
