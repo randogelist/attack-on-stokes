@@ -64,3 +64,7 @@ numerical independence transfer.
 - [GP_ZETA_LSERIES_BRIDGE.md](GP_ZETA_LSERIES_BRIDGE.md): source-inspected
   route from Mathlib's LSeries derivative theorem to the GP zeta-derivative
   moments and the FDSP₂ boundary coefficient identity.
+
+- [P_ADMISSION_DIRECTIONAL_DERIVATIVE.md](P_ADMISSION_DIRECTIONAL_DERIVATIVE.md):
+  identifies the finite P-functional exactly with the directional derivative
+  of polynomial evaluation along an admissible tangent.
