@@ -1,6 +1,6 @@
 # P-Admission OZI — conditional formal closure admission plan
 
-Status: SOURCE PREPARED; not yet submitted at this revision.
+Status: SUBMITTED to native work CI; compilation result not observed.
 Mode: parameterized conditional theorem plus separately axiomatized DUMMY instance.
 Source branch: main.
 Source head at preparation: 7e9caa018e854f6791f563b7bd38c6aaafcc48da.
@@ -8,7 +8,9 @@ Package: Irrationality-operator.
 Lake library: PAdmissionOZIConditional.
 Toolchain: leanprover/lean4:v4.33.0.
 Exact target: +PAdmissionOZIConditional.AdmissionCheck:leanArts.
-Previously assigned worker: leaner-e-02.
+Assigned worker: leaner-e-02.
+Request: p-admission-ozi-conditional-closure-e02-1b2d860-r1.
+Request publication commit in randogelist/test: cf3250d44f8e18c88869263eb0556c013b44d1d9.
 
 ## 1. Conditional theorem
 
@@ -56,9 +58,10 @@ the actual axiom output, and kernel verification are pending.
 
 ## 4. Acceptance criteria
 
-A native run must bind the exact source commit, package, target and
-worker; compile the full AdmissionCheck target; finish with exit code
-zero; and retain both `#print axioms` outputs.
+The immutable request above binds the exact source commit, package, target
+and worker. Its publication acknowledgement is SUBMITTED only. A matching
+native result must compile the full AdmissionCheck target, finish with exit
+code zero, and retain both `#print axioms` outputs.
 
 A pass establishes conditional compilation only. It does not prove
 the three assumptions or unconditional odd-zeta algebraic independence.
