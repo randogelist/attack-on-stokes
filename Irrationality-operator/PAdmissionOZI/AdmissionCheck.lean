@@ -19,7 +19,11 @@ import PAdmissionOZI.main
 #check PAdmissionOZI.kingsProduct
 #check PAdmissionOZI.kingsLogDerivativeSeries
 #check PAdmissionOZI.concreteOddZetaObservableSystem
+#print PAdmissionOZI.StrongKGRHContinuation
 #print PAdmissionOZI.StrongKGRHCertificate
+#check PAdmissionOZI.StrongKGRHZeroFreeCofinal
+#check PAdmissionOZI.StrongKGRHAnalyticUpgrade
+#check PAdmissionOZI.strongKGRHAnalyticUpgrade_of_cofinal
 #check PAdmissionOZI.weakAbelianLimit_of_continuousAt
 #check PAdmissionOZI.strongKGRH_implies_weakKings
 #check PAdmissionOZI.weakKings_implies_polynomialIrrationality
