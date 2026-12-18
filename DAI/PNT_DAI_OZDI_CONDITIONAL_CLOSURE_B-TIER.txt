@@ -1767,3 +1767,39 @@ was performed. The next valid evidence must be bound to fix7 and the
 exact source commit above.
 
 Remaining WX endpoints: 3
+
+
+## 29. Geometric interpretation — PNT-DAI is arithmetic tangency
+
+Let I_Z be the ideal of finite rational polynomial relations among
+Z_(k,m)=zeta^(m)(2k+3). Define the cylinderwise Zariski tangent space
+at Z by
+  T_Z={v : <grad_Z(P),v>=0 for every P in I_Z}.
+
+For Re(s)>1 define
+  V_s(k,m)=(-1)^m M_m(s+2k+3),
+  M_m(w)=sum_(n>=2)Lambda(n)(log n)^m n^(-w).
+
+Then the exact PNT-DAI output is equivalent to
+  V_s in T_Z for every Re(s)>1.
+
+Moreover,
+  V_s=sum_(n>=2)Lambda(n)n^(-s)v_n,
+  v_n(k,m)=(-log n)^m/n^(2k+3).
+
+Thus PNT-DAI tangency plus uniqueness of Dirichlet series yields
+  <grad_Z(P),v_(p^a)>=0
+for every prime power p^a. Prime-row independence then forces the
+evaluated gradient to vanish, contradicting a nonzero minimal
+relation.
+
+This makes the actual theorem obligation explicit:
+  prove that the principal Mangoldt moment vector is tangent to the
+  algebraic relation locus of the numerical derivative-zeta family.
+
+A numerical relation P(Z)=0 alone does not imply this tangency.
+Montgomery estimates may control pairings quantitatively but do not
+establish exact tangency. PRT is an optional rationality detector
+after a suitable zero-limit has been derived.
+
+Remaining WX endpoints: 3
