@@ -1419,3 +1419,74 @@ not represented as repaired or verified. The new target is intended
 to avoid them, not to certify them.
 
 Remaining WX endpoints: 3
+
+
+## 27. CORRECTION — remove the failed experimental import closure
+
+The native run 50342789800 confirmed that the previous conditional
+receiver could not build because AHVRMomentInterchange still failed
+at its single-row complex-power identity, finite Fubini, shifted
+real-part side conditions and final reconstruction rewrite. Its
+transitive axiom report also included sorryAx.
+
+The requested theorem is a conditional composition. It does not need
+to import the experimental proof attempt for reconstruction and
+summability. Those are now explicit theorem hypotheses.
+
+The new closure module imports:
+  AHVRMomentAdapter
+  StructuralEquivalence
+  PrimeLift
+  Mathlib LSeries Injectivity.
+
+It does not import:
+  AHVRMomentInterchange
+  MomentPrimeRecovery.
+
+The public contract is:
+  PNT_DAI(D) := RelationImpliesMomentAnnihilation(D)
+
+and
+  PGradientMomentReconstruction(D)
+  + (∀ P, LSeriesSummable(pGradientDirichletCoeff(P),2))
+  + PrimeRowsIndependent
+  + PNT_DAI(D)
+  -> OZDI.Statement.
+
+The proof derives Dirichlet coefficient vanishing by the standard
+LSeries uniqueness theorem, then specializes at primes and applies
+the minimal-relation/prime-row contradiction. This is a more faithful
+conditional closure: it exposes the analytical PNT-DAI hypothesis
+and keeps the independent reconstruction, summability and row
+independence obligations explicit.
+
+The PrimeLift row was also simplified back to the exact coefficient
+shape:
+  ((-Real.log p)^m : ℝ) cast to ℂ / p^(2k+3).
+This avoids introducing a separate Complex.log / inverse-power
+normalization into the prime-row receiver. The predecessor identity
+is now definitionally aligned with the canonical coefficient formula.
+
+New source commit:
+  2d62eeff1efa3b108bf78591174ca72f73242032
+
+Sixth immutable worker request:
+  request:
+    pntdai-ozdi-conditional-e01-fix6-20261218
+  scheduler publication commit:
+    c413405c12b2afba06c5a043fa110dc4af94f68c
+  package:
+    BKQRH_OZI
+  target:
+    +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck:leanArts
+  worker:
+    leaner-e-01
+
+Request readback matched the immutable binding. One-shot workflow
+lookup returned no run. Thus publication is acknowledged but queue,
+execution, exit code and kernel audit are UNKNOWN.
+
+The failed AHVRMomentInterchange file remains an unresolved separate
+experimental target. It is not claimed repaired by this isolation.
+
+Remaining WX endpoints: 3
