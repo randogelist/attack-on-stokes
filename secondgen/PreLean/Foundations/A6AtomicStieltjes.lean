@@ -1,4 +1,4 @@
-import Mathlib.Data.Complex.Basic
+import Mathlib.Analysis.Complex.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
 
@@ -31,10 +31,10 @@ structure AtomicData where
   weight_summable : Summable (fun n => ‖weight n‖)
 
 def atomicMoment (μ : AtomicData) (j : ℕ) : ℂ :=
-  ∑' n, μ.weight n * (μ.location n : ℂ) ^ j
+  ∑' n : ℕ, μ.weight n * (μ.location n : ℂ) ^ j
 
 def atomicTransform (μ : AtomicData) (z : ℂ) : ℂ :=
-  ∑' n, μ.weight n / (1 - z * (μ.location n : ℂ))
+  ∑' n : ℕ, μ.weight n / (1 - z * (μ.location n : ℂ))
 
 /-- Denominator estimate on a closed subdisk. -/
 def DenominatorBound (r : ℝ) (z : ℂ) (x : ℝ) : Prop :=
