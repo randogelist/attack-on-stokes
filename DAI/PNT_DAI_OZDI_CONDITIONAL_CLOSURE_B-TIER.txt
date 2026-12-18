@@ -753,3 +753,36 @@ The retry must compile the two repaired dependencies, then the
 conditional closure module, and emit the requested axiom reports.
 
 Remaining WX endpoints: 3
+
+
+## 20. Repaired source request published
+
+A new immutable worker request has been published:
+  requests/pntdai-ozdi-conditional-e01-fix1-20261218.json
+
+Scheduler publication commit:
+  7b2e5e1901ff57d921525c8ea07b9439c5311aba
+
+Exact binding:
+  source repository: randogelist/attack-on-stokes
+  source commit: 0edd87fe83927725e9e48bc3f04e367e9dd464e0
+  package: BKQRH_OZI
+  target:
+    +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck:leanArts
+  worker: leaner-e-01
+
+Request readback matched the immutable five-field binding.
+
+The one-shot commit workflow lookup returned no run at the time of
+inspection. Therefore:
+  SUBMITTED: publication acknowledged;
+  QUEUED: not observed;
+  RUNNING: not observed;
+  FINISHED: not observed;
+  compiler exit: UNKNOWN;
+  kernel/axiom audit: UNKNOWN.
+
+No polling, restart, or duplicate retry was performed after publication.
+The next evidence must be a request-bound native scheduler receipt.
+
+Remaining WX endpoints: 3
