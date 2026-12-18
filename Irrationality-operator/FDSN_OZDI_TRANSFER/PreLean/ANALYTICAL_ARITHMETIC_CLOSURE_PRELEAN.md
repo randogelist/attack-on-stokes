@@ -388,3 +388,25 @@ Principal logarithmic moment summability is now derived from Mathlib's unconditi
 AHVRPNT's distinct contribution remains the principal spectral/zero-counting reconstruction and the Taylor-response identification. That source must be attached only where it is used to prove relation-sensitive moment annihilation or the boundary receiver; it is not needed to establish basic absolute convergence of the moments.
 
 Native Lean verification remains pending for all newly added modules.
+## 23. RH + cofinal QQRH moment-admission interface
+
+`MomentPrimeRecovery.lean` now distinguishes the generic receiver from the actual two-input research obligation.
+
+`RHQQRHImpliesMomentAnnihilation D` is the explicit open statement:
+
+    RH ∧ CofinalQQRH ->
+      for every numerical relation P,
+      the canonical principal P-gradient moment combination
+      vanishes for every s with Re(s)>1.
+
+`ozdi_of_RH_cofinal_moment_admission` composes that obligation with:
+1. the derived principal moment reconstruction;
+2. the derived absolute convergence of the P-gradient Dirichlet series;
+3. uniqueness of convergent L-series coefficients;
+4. nonvanishing of Λ(p) at primes;
+5. the FDSN/FDSP2 prime-row independence receiver;
+6. the existing minimal-relation argument.
+
+The parent theorem `ozdi_of_moment_admission` now supplies its own `Inputs.classicalRH` and `Inputs.cofinalQQRH` to this receiver. Thus the remaining condition is visibly the RH/cofinal-QQRH-to-moment-annihilation bridge, not an unconditional opaque `RelationImpliesMomentAnnihilation` premise.
+
+Important: this is a conditional composition. `RHQQRHImpliesMomentAnnihilation` remains open and is the upstream P-admission target. The coefficient-recovery leg is not being presented as a proof of that input.
