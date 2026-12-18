@@ -2946,3 +2946,21 @@ The formula gives representation, not square-pole removability:
 the relation-sensitive admission remains open.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+27. CORRECTION — SCOPE OF THE RH-CONDITIONAL RATIONAL-TEST TRANSFER
+================================================================================
+
+The prime-side transform of an AHVR rational test is Mangoldt-weighted.
+The SOLOBOLO Gram is an unweighted Dirichlet tail. Partial fractions
+do not remove Lambda(n). Accordingly, Section 22 establishes
+RH-conditional cutoff removal for the AHVR rational-test statistic,
+not equality of the SOLOBOLO Gram with the AHVR zero Gram.
+
+The exact PFA-to-SOLOBOLO coefficient map and differential
+Gram-tail resolvent are established separately in Sections 24–26.
+The explicit-formula identification of that unweighted resolvent
+with AHVR zero-side data remains open.
+
+Remaining WX endpoints: 1
