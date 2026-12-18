@@ -340,3 +340,98 @@ annihilation as a premise.
 Thus multiple RH inputs are allowed and may be more useful than one,
 but no combination currently has a demonstrated adapter to this
 gradient identity. This is the single remaining WX.
+
+## 13. Combined RH route: completed-zeta transform and character resolution
+
+For the fixed gradient coefficients a_(k,m), define
+
+  G_P(s)=Σ_(k,m) a_(k,m) ζ^(m)(2k+3+s)
+       =Σ_(n≥1)b_P(n)n^(-s).
+
+For |z|<1, absolute convergence and the geometric expansion give
+
+  H_P(z)=Σ_(r≥0)G_P(2r)z^r.
+
+Indeed,
+  1/(1-z/n²)=Σ_(r≥0)z^r n^(-2r),
+and the double sum is absolutely convergent since b_P∈ℓ¹ and
+|z|<1. This is an exact bridge from the P-functional to the even
+shift sequence of the Dirichlet transform.
+
+### 13A. Completed Riemann xi route
+
+Let
+  ξ(s)=1/2 s(s-1)π^(-s/2)Γ(s/2)ζ(s),
+so ξ is entire and ξ(s)=ξ(1-s). For each generator argument
+w=2k+3+2r, the functional equation reflects w to 1-w, a negative
+even integer. Differentiating the identity expresses ζ^(m)(w) as a
+finite linear combination of derivatives of ξ and the known gamma/
+elementary prefactors at 1-w.
+
+Under classical RH, the nontrivial zeros of ξ have real part 1/2.
+The Hadamard product therefore gives explicit zero-sum expressions
+for logarithmic derivatives of ξ at the reflected negative-even
+points. These expressions can be used to seek estimates or positivity
+relations for the sequence G_P(2r).
+
+Important: the functional equation and Hadamard product are
+unconditional; RH supplies the zero-line location. The zero-sum
+representation alone does not force G_P(2r)=0 or b_P(p-1)=0.
+A new relation-specific identity is still required.
+
+### 13B. Dirichlet-character resolution
+
+For a modulus q and (a,q)=1, character orthogonality gives
+
+  1_(n≡a mod q)
+    =1/φ(q) Σ_(χ mod q) conjugate(χ(a))χ(n).
+
+Thus prime sums built from q_(k,m)(p) can be decomposed into
+Dirichlet-character sums. GRH for Dirichlet L-functions can then
+control the corresponding progression sums and their truncation
+errors.
+
+But this decomposition is an averaging identity. It does not by
+itself turn a nonzero individual coefficient b_P(p-1) into zero.
+To obtain a useful new constraint, the hypothetical polynomial
+relation must yield a family of compatible identities across moduli
+and residue classes, not merely the original single scalar equation.
+
+### 13C. Dedekind and Hecke extension
+
+If the coefficient construction is extended from rational primes to
+prime ideals of a number field K, the corresponding logarithmic
+derivatives of ζ_K and Hecke L-functions become natural inputs.
+Dedekind RH and Hecke GRH can then control those prime-ideal sums.
+
+This requires an explicit number-field lift of the q_(k,m) rows and
+a trace/norm or Euler-factor identity connecting the lifted functional
+back to the original rational-prime coefficient b_P. No such lift
+has yet been established. Without it, the extra RH assumptions are
+unused hypotheses.
+
+### 13D. What the combined package must deliver
+
+The viable combined target is not a direct pointwise RH estimate.
+It is a relation-to-moment identity:
+
+  CX_RH_BUNDLE ∧ P(ζ-jet)=0
+    -> a proved identity among {G_P(2r)}_(r≥0)
+    -> a coefficient identity for b_P
+    -> b_P(p-1)=0 at the FDSN-detecting prime.
+
+The last conclusion contradicts the prime-witness lemma.
+
+A valid derivation must specify:
+1. the exact completed zeta/L-functions used;
+2. the functional-equation transformations and differentiated
+   gamma factors;
+3. the zero sums or explicit formulas and convergence/regularization;
+4. the character or prime-ideal orthogonality step, if used;
+5. the precise identity linking the hypothetical relation to the
+   P-dependent sequence G_P(2r);
+6. why that identity forces the selected coefficient to vanish.
+
+No such relation-to-moment identity is currently known from the
+available sources. Multiple RH inputs are permitted, but their
+combination does not automatically provide it.
