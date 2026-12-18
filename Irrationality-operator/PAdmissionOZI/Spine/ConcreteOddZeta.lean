@@ -114,7 +114,8 @@ theorem oddZetaValueOZI_iff_systemOZI
         subst c
         apply hp
         simp
-      simpa [oddZetaEval] using
-        (map_ne_zero (algebraMap ℚ ℝ) hc)
+      have hcR : (c : ℝ) ≠ 0 := by
+        exact_mod_cast hc
+      simpa [oddZetaEval] using hcR
 
 end PAdmissionOZI
