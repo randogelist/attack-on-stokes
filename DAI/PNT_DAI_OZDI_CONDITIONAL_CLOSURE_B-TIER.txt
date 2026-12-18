@@ -4589,3 +4589,97 @@ P(Z)=0 -> D_P(a)=0 remains independent and open.
 No compilation, worker submission, or evidence promotion is claimed.
 
 Remaining WX endpoints: 3
+
+
+================================================================================
+57. CONSECUTIVE-SHIFT VANDERMONDE DETECTOR (B-TIER DERIVATION)
+================================================================================
+
+Endpoint candidate: PNT_DAI_CONSECUTIVE_SHIFT_DETECTOR.
+Scope: canonical finite support I={(k_i,m_i):1≤i≤d}, d≥1.
+Status: BX on paper; no new native check. Replaces arbitrary support-dependent
+shift selection by sufficiently late consecutive positive integer shifts.
+The ordinary PFA and Mangoldt PNT channels remain distinct.
+
+57.1 Common coefficient-row lemma.
+For n≥1 set r_n[i]=w(n)(-log n)^m_i n^(-(2k_i+3)),
+where w(n)=1 for PFA, and w(n)=Lambda(n) for canonical PNT.
+(Use 0^0=1.) Let x_n=n^(-2), and
+  F_w(a)[i] = sum_n r_n[i] x_n^a.
+All rows are absolutely summable for a≥1; the finite support and bound
+Lambda(n)≤log n give this directly. In the PFA case F_w(a)[i]
+is zeta^(m_i)(2k_i+2a+3). In the PNT case F_w(a)[i] is
+(-1)^m_i D.moment(m_i,2k_i+2a+3) for the canonical Mangoldt D.
+
+The coefficient rows span C^d in BOTH channels. Indeed if r_n c=0
+for all n, restrict to unbounded primes p, where w(p) is nonzero.
+For nonzero c, let k_* be the smallest k with nonzero coefficient,
+and m_* the largest m at that k. Multiply the unweighted combination
+by p^(2k_*+3)(log p)^(-m_*). As p→∞ through primes it tends to
+(-1)^m_* c_(k_*,m_*) ≠0, contradiction. No PNT or RH required.
+
+57.2 Pivot flag.
+Choose n_1<...<n_d greedily: n_j is the first index at which the
+span of rows r_1,...,r_n has dimension j. This exists by 57.1.
+Put R[j,i]=r_(n_j)[i]; R is invertible. Let B=R^(-1), and b_j be
+its j-th column. Every row before index n_j belongs to the span of
+the earlier pivot rows, hence
+  r_n b_j=0 (n<n_j),     r_(n_j)b_j=1.
+This is a finite-dimensional choice, independent of the polynomial P.
+
+57.3 Consecutive shifted matrix and limit.
+For integer A≥1 put
+  K_w(A)[ell,i]=F_w(A+ell)[i],   ell=0,...,d-1.
+Right-multiply by B and rescale column j by x_(n_j)^(-A):
+  L(A)=K_w(A) B diag(x_(n_j)^(-A)).
+Then
+  L(A)[ell,j]=x_(n_j)^ell
+     + sum_(n>n_j)(r_n b_j) x_n^ell (n_j/n)^(2A).
+For A≥1 and each ell, the tail is dominated by
+sum_(n>n_j)|r_n b_j|(n_j/n)^2 <∞ and tends to zero by
+dominated convergence. More quantitatively it is bounded by
+  C_j (n_j/(n_j+1))^(2(A-1)),
+where C_j=sum_(n>n_j)|r_n b_j|(n_j/n)^2.
+Thus L(A) tends entrywise to V[ell,j]=x_(n_j)^ell. This Vandermonde
+matrix is invertible since the x_(n_j) are distinct.
+
+Consequently there is A_0(I,w) such that det K_w(A)≠0 for every
+integer A≥A_0. In fact
+  lim_(A→∞) det K_w(A) / prod_j x_(n_j)^A
+      = det R * prod_(i<j)(x_(n_j)-x_(n_i)) ≠0.
+No assertion is made for A=1 or for one uniform A_0 over all supports.
+
+57.4 Finite admission receiver.
+For g_i=(partial_i P)(Z), choose A≥A_0(I,w). The d consecutive
+equations
+  sum_i g_i F_w(A+ell)[i]=0, ell=0,...,d-1
+force g=0. For the canonical Mangoldt w, these are exactly
+pGradientMomentCombination(D,P,2(A+ell))=0; for w=1, they
+are the separate ordinary zeta PFA shifts.
+The converse is immediate, so on this finite support the block
+conditions are equivalent to gradient zero. Universal relation-sensitive
+block admission therefore implies OZDI via minimal degree descent; the
+converse is vacuous. Under CX_PNT_DAI, the canonical Mangoldt equations
+are already supplied by restriction to Re(s)>1.
+
+57.5 Implication for the merged spine.
+  finite prime-row span -> pivot flag -> normalized Vandermonde limit
+     -> eventual consecutive-block invertibility
+     -> gradient recovery from d consecutive Mangoldt shift equations
+     -> minimal-degree contradiction.
+
+CORRECTION: this is a direct arithmetic receiver alternative; it requires
+neither infinite Dirichlet coefficient recovery nor RR/Herglotz inversion
+as a separate receiver when exact canonical moment reconstruction and
+the finite block vanishing are supplied. It does NOT derive block
+vanishing from P(Z)=0, identify ordinary zeta shifts with Mangoldt
+moments, or establish any new implication from RH to OZDI.
+
+PreLean boundary: a general absolutely convergent row-series lemma,
+greedy finite pivot flag, rescaled Vandermonde limit, and finite
+linear receiver. No source module, native receipt or axiom audit is
+claimed for the new lemma. Existing generic conditional receiver and
+Joint* evidence remain unchanged. No new CX used for the detector.
+The three already registered active WX obligations are not discharged.
+
+Remaining WX endpoints: 3
