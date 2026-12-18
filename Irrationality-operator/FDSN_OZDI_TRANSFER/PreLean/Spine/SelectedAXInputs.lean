@@ -91,10 +91,4 @@ def selected : Inputs where
   qqrhThirteen := ax46_qqrh_thirteen
   mangoldtDivisor := ax16_mangoldt_mul_zeta_apply
 
-/-- The unresolved arithmetic cofinality remains a separate proposition. -/
-theorem finiteSlopeInputs_do_not_claim_cofinality :
-    CofinalQQRH := by
-  -- No proof is supplied: the finite list of slopes is not cofinal.
-  sorry
-
 end FDSNOZDITransfer.PreLean.SelectedAX
