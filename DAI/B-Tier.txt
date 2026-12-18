@@ -13503,3 +13503,201 @@ value.
 No endpoint status changes.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+118. FINITE EULER-FACTOR JET CONTROLLABILITY — ARBITRARY FINITE P-NATIVE DIRECTIONS
+================================================================================
+
+This section develops a new, exact bridge between the prime-row
+detector and cyclotomic/local Euler-factor deformations.
+
+The result is stronger than the block-localized construction in
+Section 101: finite products of local Euler factors can realize
+an arbitrary prescribed first-order perturbation of any finite
+zeta-jet coordinate set.
+
+118.1 LOCAL EULER-LOG JET ROWS
+
+For each prime p define the holomorphic local Euler logarithm:
+  g_p(s)=log(1-p^(-s))
+       =-sum_(r>=1)p^(-rs)/r,
+on Re(s)>0, using the canonical power-series branch.
+
+For a finite coordinate set:
+  I subset N x N,
+  s_k=2k+3,
+define its local Euler jet row:
+  v_p(k,m)=g_p^(m)(s_k).
+
+The differentiated series is locally normally convergent and:
+  v_p(k,m)
+    =sum_(r>=1)(-1)^(m+1)r^(m-1)
+       (log p)^m p^(-r s_k).
+For m=0 this is:
+  v_p(k,0)=-sum_(r>=1)p^(-r s_k)/r.
+
+118.2 LOCAL EULER JET ROW SEPARATION
+
+Claim:
+  span_C{v_p : p prime, p outside any fixed finite set}=C^I.
+
+Proof by annihilator. Suppose c=(c_(k,m)) satisfies:
+  sum_(k,m in I)c_(k,m)g_p^(m)(s_k)=0
+for every sufficiently large prime p.
+
+Choose the least k0 for which some c_(k0,m) is nonzero, and let
+M0 be the largest such m.
+
+Using:
+  g_p^(m)(s_k)
+    =(-1)^(m+1)(log p)^m p^(-s_k)
+      +O_(I,m)((log p)^m p^(-2s_k))
+for fixed k,m, the contribution of the first active block is:
+  p^(-s_k0) Q(log p),
+where Q is a nonzero polynomial of degree M0. All later k-blocks
+are O(p^(-s_k0-2)(log p)^M), and the local r>=2 terms in the
+first block are O(p^(-2s_k0)(log p)^M).
+
+Multiplying by p^s_k0 gives:
+  Q(log p)=O(p^(-delta)(log p)^M)
+for some delta>0 along the unbounded primes. The right side tends
+to zero, while a nonzero polynomial in log p cannot tend to zero.
+Contradiction.
+
+Thus the annihilator is zero and the rows span C^I. Finite
+dimensionality gives distinct primes p_1,...,p_d, d=|I|, for
+which the matrix:
+  V_I[j,(k,m)]=g_(p_j)^(m)(s_k)
+is invertible.
+
+118.3 FINITE LOCAL EULER PERTURBATION
+
+Choose arbitrary complex coefficients c_1,...,c_d and define:
+  H(s)=sum_(j=1)^d c_j g_(p_j)(s).
+
+For epsilon near zero put:
+  zeta_epsilon(s)=zeta(s)exp(epsilon H(s))
+    =zeta(s) product_(j=1)^d
+       (1-p_j^(-s))^(epsilon c_j).
+
+This is a finite local Euler-factor deformation. The branches are
+well-defined and holomorphic on Re(s)>0 because each factor
+1-p_j^(-s) is nonzero there and has the canonical logarithm g_p.
+
+Its first variation is:
+  partial_epsilon zeta_epsilon^(m)(s_k)|_(epsilon=0)
+    =d^m/ds^m [zeta(s)H(s)]_(s=s_k)
+    =sum_(r=0)^m binom(m,r)
+        zeta^(m-r)(s_k)H^(r)(s_k).
+
+For each fixed k, this is a lower-triangular transform from the
+H-jet coordinates H^(r)(s_k) to the zeta-jet variations, with
+diagonal zeta(s_k)>0. It is invertible.
+
+Combining this with the invertible local Euler jet matrix V_I:
+  (c_j)_(j=1)^d
+    -> (H^(m)(s_k))_(k,m in I)
+    -> (partial_epsilon zeta_epsilon^(m)(s_k)|_0)_(k,m in I)
+is an isomorphism C^d -> C^I.
+
+Therefore finite local Euler-factor perturbations realize every
+first-order direction in the finite P-native zeta-jet space.
+
+118.4 TRANSVERSE DETECTION OF A HYPOTHETICAL RELATION
+
+Suppose P(Z)=0 is a nonzero minimal relation. Its evaluated
+gradient a=grad P(Z) is nonzero.
+
+By 118.3 choose a finite local Euler perturbation whose first
+jet variation is any prescribed vector v in C^I. In particular,
+choose v so that:
+  DP(Z)[v]=sum_(k,m)a_(k,m)v_(k,m)!=0.
+
+Then:
+  partial_epsilon P(
+      (zeta_epsilon^(m)(s_k))_(k,m in I)
+    )|_(epsilon=0)
+  =DP(Z)[v]!=0.
+
+Hence the relation is transverse to some finite local
+Euler-factor deformation. In particular, P(Z)=0 does not imply
+that P remains zero under local Euler perturbations.
+
+This is an exact finite-dimensional controllability theorem.
+It identifies why relation persistence cannot be assumed from
+Euler-product structure alone.
+
+118.5 DEDekIND / CYCLOTOMIC INTERPRETATION
+
+For a single prime p, the factor:
+  (1-p^(-s))zeta(s)
+is the principal Dirichlet L-function modulo p.
+
+For a finite set S={p_1,...,p_d}, the deformation:
+  zeta(s)product_(p in S)(1-p^(-s))^(epsilon c_p)
+is a fractional-power deformation of finitely many principal
+Euler factors. For integer exponents it is a finite Euler-factor
+modification; for general complex epsilon c_p it is a holomorphic
+local deformation, not itself necessarily a Dirichlet or Dedekind
+zeta function.
+
+Because the modifying factors are holomorphic and nonzero on
+Re(s)>0, the nontrivial zero set of zeta in that half-plane is
+unchanged by this deformation. Thus any RH zero-location property
+of the base zeta is preserved as a zero-location statement.
+
+However, Dedekind RH does not force P to vanish along this
+deformation. The nonzero derivative in 118.4 is fully compatible
+with RH.
+
+118.6 CONSEQUENCE FOR FDSP2
+
+The finite local Euler perturbation gives an explicit d-parameter
+family whose first-order jet map is invertible. This can be used
+as a finite-dimensional input to FDSP2 mode separation if one
+proves that the exact finite Euler modes satisfy the admissible
+coefficient, recurrence, and prime-boundary hypotheses of the
+relevant FDSP2 theorem.
+
+The present lemma establishes jet controllability only. It does
+not establish those FDSP2 hypotheses, nor a boundary-contact
+exclusion for the base numerical tuple.
+
+118.7 TEN-OBLIGATION SUBSPINE — LOCAL EULER JET CONTROLLABILITY
+
+118.7.01 Define g_p(s)=log(1-p^(-s)) on Re(s)>0.
+118.7.02 Differentiate its absolutely convergent prime-power series.
+118.7.03 Prove the leading prime-row asymptotic for each finite jet.
+118.7.04 Apply least-k / greatest-m separation to prove row totality.
+118.7.05 Extract d distinct primes with an invertible jet matrix.
+118.7.06 Form a finite linear combination H(s) of local Euler logs.
+118.7.07 Define zeta_epsilon=zeta*exp(epsilon H).
+118.7.08 Prove the zeta-jet first-variation map is triangular with
+         diagonal zeta(s_k).
+118.7.09 Deduce surjectivity onto the finite P-native jet space.
+118.7.10 Apply a nonzero minimal gradient to obtain a transverse
+         local Euler deformation and keep relation preservation open.
+
+118.8 STATUS
+
+Derived on paper:
+  - local Euler logarithm jet row asymptotic;
+  - finite row separation and invertible prime selection;
+  - finite local Euler-factor jet controllability;
+  - surjectivity onto arbitrary finite first-order zeta-jet directions;
+  - transverse deformation of every hypothetical minimal relation;
+  - exact scope of the cyclotomic/Dedekind interpretation.
+
+Open:
+  - an independent relation-sensitive theorem forcing persistence
+    or a specified vanishing under these deformations;
+  - verification of the FDSP2 mode hypotheses for this finite
+    local Euler family;
+  - any RH/Dedekind-RH consequence beyond preservation of zero locations.
+
+No OZDI conclusion is claimed.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
