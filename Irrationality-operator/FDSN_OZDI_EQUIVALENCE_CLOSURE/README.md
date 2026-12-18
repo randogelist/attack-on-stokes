@@ -37,6 +37,8 @@ rigidity input. It is not proved in this package.
   numerical endpoint, coefficient-base condition, relation-reflection
   condition, and conditional-equivalence target.
 - PreLean/main.lean — opt-in root.
+- PreLean/AdmissionCheck.lean — declaration checks.
+- PreLean/PRELEAN_AUDIT.md — static and evidence audit.
 - FDSN_OZDI_EQUIVALENCE_CLOSURE_B-TIER.txt — derivation and endpoint map.
 
 ## Current evidence
