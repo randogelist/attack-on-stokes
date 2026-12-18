@@ -10977,3 +10977,233 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+101. CORRECTION AND REPAIR — BLOCK-LOCALIZED PRIME EULER DEFORMATION
+================================================================================
+
+CORRECTION TO SECTION 100.3:
+  The unmodified Euler-factor deletion perturbs every derivative
+  block. If the first nonzero evaluated gradient block is k0>=2,
+  second-order Taylor terms from lower k blocks can be of order
+  p^(-6) and may dominate the claimed first-order p^(-(2k0+3))
+  signature. Therefore the general asymptotic nonvanishing conclusion
+  in Section 100.3 is not justified for arbitrary support.
+
+This section repairs that issue by constructing a block-localized
+prime deformation. The construction is an analytic deformation of
+log zeta, not deletion of an actual Euler factor.
+
+101.1 FINITE SUPPORT AND FIRST NONZERO GRADIENT BLOCK
+
+Fix finite support I. For each k represented in I, let:
+  M_k=max{m:(k,m) in I}.
+
+Suppose the evaluated gradient has first nonzero block k0:
+  a_(k,m)=0 for every k<k0,
+and:
+  a_(k0,m0)!=0 for some m0,
+where m0 is the largest m with a_(k0,m)!=0.
+
+Put:
+  s_k=2k+3.
+
+Define the finite localization polynomial:
+  Q_(k0)(s)=product_(k<k0, k represented in I)
+                  (s-s_k)^(M_k+1).
+
+If there are no represented lower blocks, set Q_(k0)=1.
+
+Then:
+  Q_(k0)^(r)(s_k)=0
+for every represented k<k0 and every 0<=r<=M_k,
+while:
+  Q_(k0)(s_k0)!=0.
+
+101.2 LOCALIZED PRIME-PHASE DEFORMATION
+
+For a prime p and complex epsilon near zero define:
+  L_(p,epsilon)(s)
+    =log zeta(s)+epsilon*p^(-s)Q_(k0)(s)/log p,
+and:
+  zeta_(p,epsilon)(s)=exp(L_(p,epsilon)(s)).
+
+This is holomorphic on a right half-plane containing all s_k.
+It is an explicitly defined analytic deformation of log zeta.
+It is not asserted to be an Euler product or another zeta function.
+
+At epsilon=0:
+  zeta_(p,0)(s)=zeta(s).
+
+For each coordinate define:
+  Z_(p,epsilon)_(k,m)
+    =d^m/ds^m zeta_(p,epsilon)(s)|_(s=s_k).
+
+The first variation is:
+  delta_p(k,m)
+    =partial_epsilon Z_(p,epsilon)_(k,m)|_(epsilon=0)
+    =d^m/ds^m[
+        zeta(s)p^(-s)Q_(k0)(s)/log p
+      ]_(s=s_k).
+
+For every represented k<k0, the zero of Q_(k0) of order M_k+1
+implies:
+  delta_p(k,m)=0 for all 0<=m<=M_k.
+
+Thus the entire lower-coordinate block is frozen to first order.
+
+101.3 LEADING RESPONSE IN THE FIRST NONZERO BLOCK
+
+At k=k0, write:
+  s0=s_k0,
+  Q0=Q_(k0)(s0)!=0.
+
+For m<=M_k0:
+  delta_p(k0,m)
+    =p^(-s0)/log p *
+      sum_(r=0)^m binom(m,r)
+        zeta^(m-r)(s0)
+        * d^r/ds^r[p^(-s)Q_(k0)(s)]_(s=s0).
+
+The r-th derivative is:
+  d^r[p^(-s)Q(s)]_(s0)
+    =p^(-s0) *
+      sum_(j=0)^r binom(r,j)
+        (-log p)^(r-j) Q^(j)(s0).
+
+Therefore the highest logarithmic power in delta_p(k0,m) is:
+  p^(-s0) Q0 zeta(s0)(-log p)^m/log p.
+
+For m=m0 this coefficient is nonzero because:
+  Q0!=0,
+  zeta(s0)>0,
+  a_(k0,m0)!=0.
+
+Terms with m<m0 have lower logarithmic degree after the same
+normalization. Terms with k>k0 have an additional factor
+p^(-2(k-k0)).
+
+Hence the first variation of P has the asymptotic:
+  partial_epsilon P(Z_(p,epsilon))|_(epsilon=0)
+    =a_(k0,m0) Q0 zeta(s0)
+       p^(-s0)(-log p)^m0/log p
+      +O(p^(-s0)(log p)^(m0-2))
+      +O(p^(-(s0+2))(log p)^M),
+with the lower-log remainder interpreted as zero when m0=0
+and with constants depending on the finite support and P.
+
+In particular, the first variation is nonzero for every
+sufficiently large prime p.
+
+101.4 TAYLOR REMAINDER IS NOW LOWER ORDER
+
+The first variation vanishes in every represented block k<k0.
+The deformation itself also has zero jets through order M_k
+at each such s_k for every epsilon, because:
+  zeta_(p,epsilon)(s)
+    =zeta(s) exp(epsilon*p^(-s)Q_(k0)(s)/log p),
+and the exponential factor differs from 1 by a function with a
+zero of order M_k+1 at s_k.
+
+Thus:
+  Z_(p,epsilon)_(k,m)=Z_(k,m)
+for every represented k<k0 and m<=M_k.
+
+For k>=k0, all coordinate displacements are:
+  O(p^(-s0)(log p)^(M-1))
+uniformly for epsilon in a fixed sufficiently small disk, where
+M=max derivative order in I.
+
+Finite-dimensional Taylor's theorem therefore gives:
+  P(Z_(p,epsilon))
+    =epsilon*partial_epsilon P(Z_(p,epsilon))|_(0)
+       +O_P(epsilon^2 p^(-2s0)(log p)^(2M-2)).
+
+For fixed nonzero sufficiently small epsilon, the quadratic
+remainder is lower order than the nonzero first variation.
+Consequently:
+  P(Z_(p,epsilon))!=0
+for all sufficiently large primes p.
+
+This is a valid localized asymptotic detector for the first
+nonzero gradient block.
+
+101.5 RELATION TO THE CANONICAL PRIME ROWS
+
+The first variation is a finite polynomial in log p times
+p^(-s_k)/log p. Its blockwise coefficient map is triangular,
+with diagonal:
+  Q_(k0)(s_k0) zeta(s_k0),
+which is nonzero on the first nonzero block.
+
+For higher blocks, the localization polynomial is nonzero at
+s_k for k>k0 because its roots are confined to lower s_k.
+The full finite response matrix is block triangular with nonzero
+diagonal factors Q_(k0)(s_k)zeta(s_k) on every represented block
+k>=k0.
+
+Thus the localized prime response remains a finite-rank detector
+of the gradient blocks at and above k0. The lower blocks are
+deliberately suppressed; they are already zero by the definition
+of k0.
+
+101.6 WHAT THIS DOES NOT PROVE
+
+The deformation is constructed from:
+  log zeta(s)+epsilon*p^(-s)Q_(k0)(s)/log p.
+
+It is not a deformation preserving the arithmetic zeta relation.
+A hypothetical relation P(Z)=0 does not imply:
+  P(Z_(p,epsilon))=0.
+
+Indeed, Section 101 proves that for a minimal nonzero relation
+the localized deformation generically moves off the relation
+hypersurface.
+
+The result is a detector of the gradient, not a relation-to-zero
+transfer. It may be useful for:
+  - testing prime-local response nondegeneracy;
+  - building a blockwise FDSP2 deformation adapter;
+  - identifying the exact transverse direction of a hypothetical
+    numerical relation;
+  - comparing local response coefficients with the finite
+    prime-selected square matrix.
+
+It does not close the relation-sensitive admission.
+
+101.7 TEN-OBLIGATION SUBSPINE — BLOCK-LOCALIZED PRIME DEFORMATION
+
+101.7.01 Fix finite support and identify the first nonzero gradient block k0.
+101.7.02 Define the finite localization polynomial Q_(k0).
+101.7.03 Prove its prescribed lower-block vanishing orders.
+101.7.04 Define the analytic log-zeta deformation.
+101.7.05 Differentiate the deformed zeta jets in epsilon.
+101.7.06 Compute the exact finite Leibniz coefficient formula.
+101.7.07 Isolate the leading nonzero logarithmic coefficient.
+101.7.08 Prove all lower blocks remain fixed for every epsilon.
+101.7.09 Bound the finite-dimensional Taylor remainder below the leading term.
+101.7.10 State the transverse detector conclusion and retain the
+         separate relation-preservation obligation.
+
+101.8 STATUS
+
+Derived on paper:
+  - correction of the unrestricted Section 100 remainder claim;
+  - construction of a lower-block-annihilating prime deformation;
+  - exact first-variation formula;
+  - nonzero leading asymptotic from the first nonzero gradient block;
+  - lower-order Taylor remainder after block localization;
+  - asymptotic transverse detection of a hypothetical relation.
+
+Open:
+  - any independent arithmetic theorem forcing this deformation
+    to preserve or annihilate the relation;
+  - connection to a proved FDSP2 coefficient-field specialization;
+  - actual Lean formalization.
+
+No relation-preserving deformation or OZDI conclusion is claimed.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
