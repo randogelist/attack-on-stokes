@@ -40,14 +40,16 @@ flowchart TD
 | SchanuelTransfer.lean | Embed finite values in the finite observation field and apply the transcendence-degree cardinality theorem |
 | Main.lean | Assemble the public endpoint |
 
-## Reused shared modules
+## Reused analytic foundation
 
-Only the following old PARTIAL_SCHANUEL source modules are imported:
+The supporting target imports the extracted `FDSP2_ANALYTIC_FOUNDATION`
+library:
 
-- Core_uncompiled
+- Core
 - DomainGeometry
 - BranchHolomorphy
-- GermTransferPrelude and PolynomialGermCompatibility
+- GermTransferPrelude
+- PolynomialGermCompatibility
 - AnalyticZeroSets
 - PolynomialCountability
 - CountableExclusion
@@ -55,7 +57,10 @@ Only the following old PARTIAL_SCHANUEL source modules are imported:
 - PolynomialHolomorphy
 - PolynomialExclusionComplete
 
-The Ax/differential-field modules are not in this dependency closure.
+These modules use the namespace
+`NumberTheory.FrontdoorSpecialisation2.AnalyticFoundation`. No module from
+`PARTIAL_SCHANUEL` is imported by this supporting target. The historical
+Ax/differential-field route remains separate.
 
 ## Why the transfer is sufficient
 
