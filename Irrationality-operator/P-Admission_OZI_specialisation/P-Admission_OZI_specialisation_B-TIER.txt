@@ -253,18 +253,21 @@ All donor evidence remains scoped to its exact source revision and theorem targe
 
 # 8B. DUMMY conditional closure CI target
 
-An isolated opt-in Lake library `PAdmissionOZIConditional` now assembles
-the odd-zeta algebraic-independence receiver with four explicitly named substantive axioms: C₀ zero-free cofinality,
-C₀ → B analytic bridge, B → A₀ PNT-AP/rational-phase step, and
-minimal-polynomial composition. The C₀ and B endpoint propositions are
-now explicit definitions, not opaque proposition axioms.
+An isolated opt-in Lake library `PAdmissionOZIConditional` assembles
+the odd-zeta algebraic-independence receiver. The source now contains
+actual KINGS prime-progression definitions, exact rational phase collapse,
+a C₀ → B analytic theorem, and a B → A₀ theorem using the fixed-modulus
+untwisted PNT-AP residue-one provider. Only three substantive axioms
+remain: C₀ cofinal zero-free continuation (whose witness explicitly
+carries the initial KINGS analytic certificate), the untwisted PNT-AP
+provider, and minimal-polynomial composition.
 The final declaration is tagged `DUMMY_oddZetaAlgebraicIndependence`
 and its complete dependency list is emitted with `#print axioms`.
 
-This is a conditional architecture/CI test only. It does not discharge
-any WX endpoint, prove an axiom, or promote theorem evidence. The
-existing `PAdmissionOZI` source package and default Lake target remain
-unchanged.
+This is a conditional architecture/CI candidate only. It does not
+discharge the C₀ or initial analytic obligations, prove the PNT-AP or
+minimal-polynomial inputs, or promote theorem evidence. The existing
+`PAdmissionOZI` source package and default Lake target remain unchanged.
 
 # 8A. PreLean preparation
 
