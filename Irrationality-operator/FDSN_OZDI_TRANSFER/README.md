@@ -161,6 +161,8 @@ derivations of the scalar field C after applying χ_0. No descent of D_p
 through the evaluation character is asserted.
 
 
+Pulled-source reduction: [Spine/PULLED_SOURCE_REDUCTION.md](Spine/PULLED_SOURCE_REDUCTION.md). This reconciles the actual OZDI S00–S04d/R05–RR16 sources with the FDSN and Dedekind RH packages, and corrects the FDSN native-evidence status to UNKNOWN for the current source revision.
+
 Reduced receiver: [Spine/REDUCED_P_FUNCTIONAL_RECEIVER.md](Spine/REDUCED_P_FUNCTIONAL_RECEIVER.md). This is the current compact spine: FDSN supplies a nonzero square-pole residue; Dedekind RH may enter only through a proved analytic adapter yielding P-functional boundary boundedness.
 
 Exact entrypoint reconciliation: [Spine/P_FUNCTIONAL_FDSN_DEDEKIND_ENTRYPOINTS.md](Spine/P_FUNCTIONAL_FDSN_DEDEKIND_ENTRYPOINTS.md). This records the actual P-functional zero criterion, the FDSN arithmetic-family specialization required for prime witnesses, and the opt-in Dedekind RH research axiom and its limits.
