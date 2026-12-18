@@ -27,6 +27,21 @@ open scoped BigOperators
 
 namespace Secondgen.FDSPGram
 
+open NumberTheory.Frontdoor
+
+/-- Re-expose the parent FDSP₂ boundary coefficient identity at the
+finite Gram-pencil integration layer. This is a coefficient formula,
+not a numerical-independence transfer. -/
+theorem fdspBoundaryCoeff_formula
+    (b : ℕ) (σ : ℝ) (c : ℕ → ℕ)
+    (hb : 2 ≤ b) (hc : Admissible b σ c) (m l n : ℕ) :
+    Secondgen.FDSP.boundaryCoeff b c m l n =
+      if n = 0 then 0 else
+        (-Complex.log (n : ℂ)) ^ m *
+          (((l.factorial : ℂ) * (NumberTheory.Frontdoor.coeff b c l : ℂ)) /
+            (((n : ℂ) ^ 2) ^ l)) :=
+  Secondgen.FDSP.boundaryCoeff_eq b σ c hb hc m l n
+
 /-- The von-Mangoldt weight at the GP support point indexed by n+1. -/
 def mangoldtWeight (n : ℕ) : ℝ :=
   ArithmeticFunction.vonMangoldt (n + 1)
