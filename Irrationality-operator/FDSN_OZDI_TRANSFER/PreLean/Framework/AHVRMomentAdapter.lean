@@ -8,10 +8,11 @@ This module makes the exact common arithmetic object explicit:
 the von-Mangoldt Dirichlet transform of the P-functional coefficient
 sequence.
 
-The AHVR moment family is an external source donor. Its defining
-Dirichlet-series identity is recorded as data, not tautologically
-defined to be the same series. Weak convergence of the zero-counting
-measure is not identified with P-admission.
+The AHVR moment family is an external source donor. This module records
+the abstract Dirichlet-series law required of its instance; actual
+identification with the imported AHVR declaration remains an integration
+obligation. Weak convergence of the zero-counting measure is not identified
+with P-admission.
 -/
 
 noncomputable section
@@ -21,9 +22,11 @@ namespace FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
 open CX01OZDI
 open FDSNOZDIPrimeLift
 
-/-- The actual principal AHVR logarithmic prime-power moment family.
-The intended donor is
-AHVR.PrimeReconstruction.primePowerMoment (1 : DirichletCharacter ℂ 1). -/
+/-- Abstract principal logarithmic moment data with the exact Dirichlet
+series law needed by the adapter. The intended source instance is
+AHVR.PrimeReconstruction.primePowerMoment (1 : DirichletCharacter ℂ 1),
+but the external AHVR package has not yet been imported here. This
+structure alone does not certify that source identification. -/
 structure PrincipalAHVRMomentData where
   moment : ℕ → ℂ → ℂ
   moment_eq_dirichlet : ∀ r : ℕ, ∀ s : ℂ, 1 < s.re →
