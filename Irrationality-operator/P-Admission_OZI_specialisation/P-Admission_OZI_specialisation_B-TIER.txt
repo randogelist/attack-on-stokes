@@ -114,30 +114,37 @@ because the logarithmic derivative is holomorphic near s=1.
 
 This is an explicit CX, not an established theorem.
 
-# 5. Stage C -> Stage B -> Stage A -> OZI — conditional receiver
+# 5. Stage C -> Stage B -> A0 -> A1 -> OZI — conditional receiver
 
-Suppose alpha_F = a/q in lowest terms. In the cofinal admission quantifier, choose J >= max(2,q). The selected j >= J then satisfies q | j!, so L=j! is divisible by q. For every p = 1 mod L,
+If the selected strong KGRH continuation is holomorphic and zero-free
+on Re(s)>1/2, its logarithmic derivative is holomorphic near s=1.
+Therefore its normalized Abelian residue is zero. This proves C -> B.
 
-    exp(2*pi*i*(a/q)*(p-1)) = 1.
+For Stage B -> A0, suppose alpha_F=a/q is rational in lowest terms.
+Choose J >= max(2,q) in the cofinal quantifier. The selected j >= J
+has q | j!, so for L=j! and p = 1 mod L the phase is identically one.
+The fixed-modulus PNT-AP Abelian limit is then one, contradicting the
+selected zero limit. Thus every nonconstant polynomial observable is
+irrational. This is Stage A0.
 
-Therefore
+For Stage A0 -> A1, suppose alpha_F is algebraic, with minimal
+polynomial G in Q[Y]. The composition H=G o F is nonconstant and
+H(Z_0,...,Z_r)=0 is rational. Applying A0 to H contradicts its
+irrationality. Thus every nonconstant polynomial observable is
+transcendental. This is Stage A1.
 
-    D_(F,L)(sigma)
-      = phi(L) sum_(p = 1 mod L) log(p) p^(-sigma).
+A1 -> OZI: a nonzero polynomial relation would be a nonconstant
+polynomial observable equal to zero, contradicting transcendence.
+Conversely OZI -> A1 by the same minimal-polynomial composition.
+Therefore A1 is equivalent to OZI.
 
-The fixed-modulus PNT in arithmetic progressions and Abelian partial summation give
+The refined chain is
 
-    lim_(sigma downarrow 1)
-      (sigma-1) D_(F,L)(sigma) = 1.
+    C  -> B -> A0 -> A1 -> OZI,
 
-This contradicts the weak limit zero supplied by strong KGRH.
-
-Hence alpha_F is irrational for every nonconstant rational polynomial F. In particular no nonzero F can satisfy F(Z_0,...,Z_r)=0. Thus
-
-    CX_KGRH_POLYNOMIAL_STRONG_COFINAL
-      -> AlgInd_Q {zeta(3), zeta(5), ...}.
-
-No uniform PNT-AP estimate in L is needed: the selected L is fixed before the Abelian limit.
+where
+    A0 = universal polynomial-observable irrationality,
+    A1 = universal polynomial-observable transcendence.
 
 # 6. Endpoint classification
 
