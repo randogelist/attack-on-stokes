@@ -10628,3 +10628,169 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+99. PRIME-SELECTED FINITE SQUARE-POLE RECEIVER — COMMON MATRIX FOR PFA AND PNT-DAI
+================================================================================
+
+This section aligns the finite prime-row detector with the canonical
+PFA square-pole receiver. It reduces the selected square set to
+prime squares, allowing the same finite matrix to serve both branches.
+
+99.1 FINITE PRIME DETERMINING SET
+
+Fix finite support:
+  I subset N x N,
+  d=|I|.
+
+For each prime p define the row:
+  A_p(k,m)=(-log p)^m/p^(2k+3).
+
+Section 29 proves prime-row separation:
+  [sum_(k,m in I)c_(k,m)A_p(k,m)=0 for every prime p]
+    -> c=0.
+
+Therefore:
+  span_C{A_p:p prime}=C^I.
+
+Finite-dimensional basis extraction gives distinct primes:
+  p_1,...,p_d
+such that:
+  A_I[j,(k,m)]=(-log p_j)^m/p_j^(2k+3)
+has:
+  det(A_I)!=0.
+
+The selected primes depend only on I, not on P or its evaluated
+gradient.
+
+99.2 PRIME ROWS ARE CANONICAL PFA SQUARE-POLE COEFFICIENTS
+
+For a finite polynomial P with support I:
+  a_(k,m)(P)=partial_(k,m)P(Z).
+
+The canonical PFA coefficient at natural index N is:
+  b_P(N)=sum_(k,m in I)
+    a_(k,m)(P)(-log(N+1))^m/(N+1)^(2k+3).
+
+At a prime p:
+  b_P(p-1)=sum_(k,m in I)a_(k,m)(P)A_p(k,m).
+
+The PFA has exact local residue:
+  Res_(z=p^2)H_P(z)=-p^2 b_P(p-1).
+
+Thus for the selected primes:
+  r_P[j]:=Res_(z=p_j^2)H_P(z)
+         =-p_j^2 sum_(k,m)A_I[j,(k,m)]a_(k,m)(P).
+
+In vector notation:
+  r_P=-D_I A_I a_P,
+where:
+  D_I=diag(p_1^2,...,p_d^2),
+  a_P=gradient(P,Z).
+
+Both D_I and A_I are invertible.
+
+99.3 FINITE PRIME-SQUARE ADMISSION IMPLIES OZDI
+
+Define the restricted relation-sensitive admission:
+  PRIME_SELECTED_SQUARE_ADMISSION:
+
+  For every finite-support rational polynomial P with P(Z)=0,
+  there exists an AHVR spectral function Hcal_P such that:
+    (i) Hcal_P=H_P on a common nonempty open domain;
+    (ii) Hcal_P extends holomorphically to a neighborhood of
+         each selected prime square p_j^2;
+    (iii) equivalently, its residue at each selected p_j^2 is zero.
+
+By uniqueness of meromorphic continuation, the local residues
+of Hcal_P and H_P agree. Thus:
+  r_P=0.
+
+From 99.2:
+  D_I A_I a_P=0.
+Invertibility gives:
+  a_P=0.
+
+For a nonzero relation of minimal total degree over Q, the
+evaluated gradient cannot vanish in every coordinate. Contradiction.
+
+Therefore:
+  PRIME_SELECTED_SQUARE_ADMISSION -> OZDI.
+
+This receiver uses only d prime squares, where d is the finite
+number of coordinates in the relation support.
+
+99.4 COMPARISON WITH THE TWO EXISTING RECEIVERS
+
+Canonical natural-square receiver:
+  select d natural indices N_j with an invertible natural-row matrix;
+  require local removability at (N_j+1)^2.
+
+Prime-selected receiver:
+  select d prime indices p_j with an invertible prime-row matrix;
+  require local removability at p_j^2.
+
+PNT-DAI receiver:
+  prove M_P(s)=0 on Re(s)>1;
+  Dirichlet uniqueness gives Lambda(p)b_P(p-1)=0;
+  use the same prime-row matrix.
+
+The prime-selected square receiver and the PNT-DAI receiver now
+share the same finite arithmetic detector A_I. Their analytical
+providers remain different:
+  - PFA route asks for local square-pole removability;
+  - PNT-DAI route asks for relation-sensitive Mangoldt transform
+    annihilation or another direct extraction of the selected
+    prime coefficients.
+
+99.5 IMPORTANT LIMITATION
+
+Prime-selected square admission is not a consequence of the
+ordinary principal AHVRPNT fixed-test theorem. The latter does not
+provide a P-dependent local continuation across p_j^2.
+
+Nor does a finite list of scalar values M_P(s_r)=0 imply
+b_P(p_j-1)=0. To recover Dirichlet coefficients from M_P one needs
+an identity on an open half-plane (or a separate coefficient
+extraction theorem).
+
+The finite prime-square condition is a smaller spectral interface,
+but because A_I is invertible it is already OZDI-strength as a
+relation-indexed admission principle.
+
+99.6 TEN-OBLIGATION SUBSPINE — PRIME-SELECTED SQUARE-POLE CLOSURE
+
+99.6.01 Fix finite support I and d=|I|.
+99.6.02 Define the canonical prime-row matrix A_I.
+99.6.03 Import prime-row asymptotic separation.
+99.6.04 Extract d distinct determining primes p_1,...,p_d.
+99.6.05 Prove det(A_I)!=0.
+99.6.06 Identify b_P(p_j-1) with row j applied to gradient(P,Z).
+99.6.07 Identify the PFA residue at p_j^2 as -p_j^2 b_P(p_j-1).
+99.6.08 Transfer zero residue from the AHVR local continuation to H_P.
+99.6.09 Invert D_I A_I to obtain gradient(P,Z)=0.
+99.6.10 Contradict minimality of a nonzero relation and conclude OZDI.
+
+99.7 STATUS
+
+Derived on paper:
+  - existence of a finite prime determining set for each support;
+  - exact identification of those prime rows with PFA residues at
+    prime squares;
+  - finite prime-selected square-pole receiver;
+  - equivalence of its downstream algebraic strength to OZDI.
+
+Open:
+  - construction of the P-dependent AHVR spectral function;
+  - local continuation / residue cancellation at the selected prime
+    squares from RH and independent spectral inputs;
+  - exact source/Lean integration.
+
+This is a receiver simplification, not a proof of its analytical
+admission. It does not close the relation-sensitive WX.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
