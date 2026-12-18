@@ -428,3 +428,40 @@ or dual weak-HB. The missing theorem is the explicit
 Dedekind-RH-to-P-functional adapter, not the residue calculation.
 
 See Spine/REDUCED_P_FUNCTIONAL_RECEIVER.md.
+
+PULLED-SOURCE REDUCTION
+Canonical P-functional is CX_01_OZDI.Spine.S03_LocalFunctional.PFunctional,
+with Poly/Relation/gradient from S00_Native and coefficient from
+S02_DirichletGradient. Preserve and reuse these definitions; do not
+duplicate them in FDSN_OZDI_TRANSFER.
+Exact residue:
+Res_(z=(N+1)^2) PFunctional(p,z)=-(N+1)^2*coefficient(p,N).
+Thus PFunctional≡0 iff every coefficient is zero, assuming the
+candidate local-normal-convergence/summability results.
+
+FDSN_ARITHMETICS source scope:
+FDSN_ARITHMETICS_PRIME_CRITERION is generic. The concrete
+FDSP2_PRIME_ROWS theorem is about twistedRow, not the OZDI q_(k,m)
+family. The direct finite prime-separation lemma is the exact current
+bridge; a q-family specialization theorem is still needed before
+claiming direct reuse of the FDSP2 theorem.
+
+EVIDENCE CORRECTION:
+FDSN_ARITHMETICS/PRELEAN_AUDIT.md states Native execution: NOT PERFORMED
+and says parent receipt/source reconciliation is UNKNOWN. This
+specific audit overrides the broader historical README statement
+until the exact request-bound source receipt is reconciled. Treat
+current FDSN native verification as UNKNOWN, not as a work pass.
+
+Dedekind RH source scope:
+DedekindRHResearch imports the admitted
+TheEndOfRH.ResearchAxioms.RE_DEDEKIND_RH :
+TheEndOfRH.ALL_FIELD_DEDEKIND_RH.
+DedekindContinuation supplies differentiability off 1, agreement with
+the Dedekind zeta on Re(s)>1, and the critical-strip zero law. It does
+not itself package the completed xi function, functional equation,
+gamma/conductor factors, growth, or Hadamard product. Those require
+separate classical adapters before de Branges/Hermite-Biehler use.
+
+The reduced combined architecture and exact limitations are in
+Spine/PULLED_SOURCE_REDUCTION.md.
