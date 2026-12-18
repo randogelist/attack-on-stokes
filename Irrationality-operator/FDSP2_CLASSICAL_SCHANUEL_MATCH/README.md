@@ -1,10 +1,11 @@
 # FDSP2_CLASSICAL_SCHANUEL_MATCH
 
-Status: PRELEAN source spine; no native verification claimed.
+Status: supporting PRELEAN source spine; no native verification claimed.
+Role: structured-family support only; not the universal SCHANUEL acceptance target.
 Parent: FDSP2_HYPERTRANSCENDENCE_GERMS.
 Scope: finite tuples selected from one FDSP2 logarithmic branch family.
 
-## Frozen theorem
+## Restricted supporting theorem
 
 Fix admissible FDSP2 data b >= 2, sigma, c, and rho, lambda > 0. Put
 
@@ -19,9 +20,9 @@ every n >= 1 and every injective k : Fin n -> Nat,
   trdeg_Q Q(z_{k(0)},...,z_{k(n-1)},
             exp(z_{k(0)}),...,exp(z_{k(n-1)})) >= n.
 
-This is exactly the classical Schanuel lower bound, restricted to tuples
-selected from the FDSP2 family. It is not universal classical Schanuel for
-arbitrary Q-linearly independent complex tuples.
+This is the classical lower bound for tuples selected from the FDSP2 family.
+It is not the universal classical Schanuel theorem for arbitrary
+Q-linearly independent complex tuples and does not discharge SCH-01.
 
 ## Minimal proof spine
 
@@ -67,7 +68,7 @@ constructed family.
 - `SchanuelTransfer.lean`: finite generated field and exact lower bound.
 - `Main.lean`: public endpoint assembly.
 
-The analytic support layer is now extracted into the separate opt-in
+The analytic support layer is extracted into the separate opt-in
 `FDSP2_ANALYTIC_FOUNDATION` library. The active target no longer imports any
 `PARTIAL_SCHANUEL.*` module or opens its legacy namespace. The extracted
 foundation preserves the same analytic arguments under the namespace
