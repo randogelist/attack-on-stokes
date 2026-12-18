@@ -1,4 +1,6 @@
 import Mathlib.Data.Complex.Basic
+import Mathlib.Topology.Instances.Real
+import Mathlib.Topology.Instances.Complex
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Tactic.FunProp
