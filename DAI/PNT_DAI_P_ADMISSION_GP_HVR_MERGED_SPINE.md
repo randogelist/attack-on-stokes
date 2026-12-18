@@ -20,6 +20,8 @@ This is **not the definition of a conventional prime number theorem**, nor does 
 
 The theorem CX_PNT_DAI_iff_OZDI in JointConsequences.lean claims equivalence with OZDI.Statement, using the direct joint closure and converse. Thus CX_PNT_DAI is a relation-sensitive admission principle essentially equivalent to the target, once the canonical arithmetic backend and direct prime detector are accepted. It must not be presented as an independently established consequence of RH.
 
+The Mangoldt moments are also exactly the derivatives of -ζ'/ζ. Using the completed-zeta factorization, the PNT-DAI transform becomes a finite P-dependent combination of derivatives of ξ'/ξ plus explicit gamma/pole corrections. The principal AHVR CharacterWitness supplies the zero-resolvent representation of ξ'/ξ on its initial domain. The missing transfer is now sharply localized to a P-dependent moving-resolvent test, with uniform shift and zero-tail control; fixed compact-test weak convergence is insufficient.
+
 The intended upstream research obligation remains:
   CX_PNT (selected explicit RH/PNT/spectral hypotheses)
     -> RelationImpliesMomentAnnihilation(canonicalPrincipalMomentData).
@@ -50,7 +52,7 @@ Therefore:
 
 This is the exact algebraic attachment of PNT-DAI to the frozen P_ADMISSION identity. It uses the same evaluated gradient; no new gradient definition or coordinate renaming is needed. Geometrically, CX_PNT_DAI says that the P-functional annihilates the entire Mangoldt moment-test family s↦v_s^D. The receiver proves that this family is separating on every finite coordinate support: a nonzero gradient would produce a nonzero prime predecessor coefficient after Dirichlet uniqueness. Thus the only covector annihilating the full family is zero. This is a finite-dimensional totality/separation statement, not an assertion that the family is dense in an infinite-dimensional Hilbert completion. Crucially, v_s^D is not yet an admissible deformation tangent; the chain rule does not turn a relation at one point into its annihilation.
 
-**Detailed derivation:** [P_ADMISSION_MANGOLDT_MOMENT_HVR_DERIVATION.md](P_ADMISSION_MANGOLDT_MOMENT_HVR_DERIVATION.md). The moment family h_s^D is a test vector, not an actual admissible FDSP tangent until a separate realization theorem is proved.
+**Detailed derivations:** [P_ADMISSION_MANGOLDT_MOMENT_HVR_DERIVATION.md](P_ADMISSION_MANGOLDT_MOMENT_HVR_DERIVATION.md) and [PNT_DAI_COMPLETED_ZETA_LOGDERIVATIVE_AHVR_BRIDGE.md](PNT_DAI_COMPLETED_ZETA_LOGDERIVATIVE_AHVR_BRIDGE.md). The moment family h_s^D is a test vector, not an actual admissible FDSP tangent until a separate realization theorem is proved.
 
 ## 3. The Mangoldt-weighted GP measure
 
