@@ -114,9 +114,7 @@ a nonconstant rational-polynomial observable with value zero.
 
 1. **Initial KINGS convergence:** the unconditional local-uniform majorant argument is derived in `INITIAL_KINGS_ANALYTIC_DERIVATION.md`; formalize its absolute/local uniform convergence and holomorphy on `Re(s)>1`.
 2. **Termwise logarithmic derivative:** the chain-rule derivation of `-K'/K = D` is complete on paper in the same note; formalize the locally uniform derivative series and exact identity.
-3. **Strong continuation adapter:** construct the zero-free holomorphic
-   continuation and derive analyticity of its logarithmic derivative at
-   (s=1), with agreement to the initial product and series.
+3. **Strong continuation adapter:** the C₀ → C₁ derivation is complete on paper in `C0_C1_ANALYTIC_UPGRADE.md`; formalize derivative equality on the initial half-plane and analyticity of the quotient `-H'/H` at s=1.
 4. **Untwisted PNT adapter:** prove the normalized Abelian limit for the
    actual untwisted prime series at each fixed factorial modulus.
 5. **Minimal-polynomial composition:** prove the concrete adapter for
