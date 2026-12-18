@@ -9191,3 +9191,68 @@ remain separate.
 No endpoint is closed and no evidence is promoted.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+81. THIRTIETH-PASS CROSS-INFERENCE — P-FUNCTIONAL AS THE GENERATING FUNCTION OF EVEN SHIFTS
+================================================================================
+
+The all-natural channel has an exact generating-function identity that
+is more directly aligned with the canonical PFA receiver than the
+Mangoldt/AHVR transform.
+
+Define
+  F_P(s)=sum_(n>=1)b_P(n-1)n^(-s)
+       =sum_(k,m) a_(k,m)(-1)^m zeta^(m)(s+2k+3).
+
+For |z|<1, expand
+  1/(1-z/n^2)=sum_(j>=0) z^j/n^(2j).
+Absolute convergence and the finite support of P justify exchanging
+the sums. Hence
+  H_P(z)
+    =sum_(n>=1)b_P(n-1)/(1-z/n^2)
+    =sum_(j>=0) z^j F_P(2j).
+
+Therefore:
+  PFA (H_P identically zero)
+    iff F_P(2j)=0 for every j>=0,
+subject to the analytic continuation / coefficient uniqueness
+already in the canonical P-functional source.
+
+The square-pole boundary receiver gives the stronger pointwise
+coefficient interpretation:
+  local boundedness of H_P at every positive square
+    -> b_P(N)=0 for every N,
+which is equivalent to F_P(s)=0 as an all-natural Dirichlet series.
+
+This is an exact all-natural shift tower:
+  F_P(2j)
+    =sum_(k,m) a_(k,m)(-1)^m zeta^(m)(2j+2k+3).
+
+A hypothetical relation P(Z)=0 only constrains P at the original
+finite coordinate point. It does not imply the infinite family
+F_P(2j)=0. Homogenization gives the Euler pairing at j=0 only after
+adding the extra Y-gradient coordinate; the canonical F_P(0) omits
+that extra coordinate and therefore is not automatically zero either.
+
+CROSS-BRANCH CONSEQUENCE
+
+The most direct Montgomery/AHVR attachment to canonical PFA is now:
+  derive the all-natural shifted tower F_P(2j)=0, or prove the
+  square-pole local boundedness of H_P directly, from the RH/QQRH
+  and arithmetic-spectral inputs.
+
+The existing AHVR primePowerMoment channels give the different
+Mangoldt-weighted transform M_P(s). They do not alone establish
+the all-natural even-shift tower.
+
+AM128 could potentially control a family of shifted tests if a
+uniform grade/shift identification is established. The current
+ordinary Montgomery envelope is only a tail estimate for fixed
+kernels, and does not imply the shift tower.
+
+No new relation-sensitive implication is proved here. The exact
+generating identity is established on paper; the shift-uniform
+admission remains open.
+
+Remaining WX endpoints: 8
