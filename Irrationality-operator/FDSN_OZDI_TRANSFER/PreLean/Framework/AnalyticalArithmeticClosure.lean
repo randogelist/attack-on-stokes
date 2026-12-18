@@ -63,6 +63,20 @@ def RHQQRHToPFA : Prop :=
     CofinalQQRH →
     FunctionalAnnihilation
 
+/-- The equivalent one-interface provider. Since cofinal QQRH is
+equivalent to RH, explicitly passing it does not strengthen the
+relation-sensitive RH-to-PFA obligation. -/
+def RHToPFA : Prop :=
+  ∀ I : Inputs, I.classicalRH → FunctionalAnnihilation
+
+theorem RHQQRHToPFA_iff_RHToPFA :
+    RHQQRHToPFA ↔ RHToPFA := by
+  constructor
+  · intro h I hRH
+    exact h I hRH (cofinalQQRH_of_RH hRH)
+  · intro h I hRH hCofinal
+    exact h I hRH
+
 /-- Main parent checkpoint. -/
 abbrev OZDI_ANALYTICAL_ARITHMETIC_CLOSURE : Prop := RHQQRHToPFA
 
@@ -97,12 +111,15 @@ theorem finite_arithmetic_inputs_available :
 #check cofinalQQRH_from_RH
 #check cofinalQQRHSlope_spec
 #check RHQQRHToPFA
+#check RHToPFA
+#check RHQQRHToPFA_iff_RHToPFA
 #check OZDI_ANALYTICAL_ARITHMETIC_CLOSURE
 #check ozdi_of_analytical_arithmetic_closure
 #check ozdi_of_RH_and_cofinalQQRH
 #check finite_arithmetic_inputs_available
 
 #print axioms cofinalQQRH_from_RH
+#print axioms RHQQRHToPFA_iff_RHToPFA
 #print axioms cofinalQQRHSlope_spec
 #print axioms finite_arithmetic_inputs_available
 #print axioms ozdi_of_analytical_arithmetic_closure
