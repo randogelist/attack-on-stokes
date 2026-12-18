@@ -24,6 +24,7 @@ namespace FDSNOZDIFaithfulSpecialization
 
 open NumberTheory.Frontdoor
 open NumberTheory.FrontdoorSpecialisation2.Hyper
+open scoped NumberTheory.FrontdoorSpecialisation2.Hyper
 
 /-- Boundary version of a mixed FDSP2 jet label. Unlike the
 positive-t Jet, it allows the deformation parameter to equal zero. -/
@@ -36,9 +37,8 @@ def boundaryOddJetCoefficient
     (b : ℕ) (c : ℕ → ℕ) (j : BoundaryJet) (n : ℕ) : ℂ :=
   if n = 0 then 0 else
     (-Complex.log (n : ℂ)) ^ j.m *
-      (iteratedDeriv j.l (weightFunction b c) 0 /
-        ((n : ℂ) ^ 2) ^ j.l) *
-      (n : ℂ) ^ (-3)
+      iteratedDeriv j.l (weightFunction b c) 0 /
+        (n : ℂ) ^ (2 * j.l + 3)
 
 /-- The ordinary Dirichlet coefficient of ζ^(m)(2k+3). -/
 def oddZetaDirichletCoefficient (k m n : ℕ) : ℂ :=
@@ -63,8 +63,7 @@ theorem boundaryOddJetCoefficient_eq_scaled_zetaRow
   rw [boundaryOddJetCoefficient, oddZetaDirichletCoefficient,
     boundaryDiagonalScalar, if_neg hn,
     weight_iteratedDeriv_zero hb hc k]
-  have hnC : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hn
-  field_simp
+  simp only [if_neg hn]
   ring
 
 /-- The diagonal scalar is nonzero for every admissible FDSP2 code. -/
