@@ -339,3 +339,21 @@ The parent `Inputs` no longer carries `PGradientPredecessorCoefficientIdentity`;
 Thus the finite pointwise adapter is now source-derived in the PreLean candidate. The remaining analytic moment input is `PrincipalMomentSummability` plus the actual AHVR principal moment identity, which still needs exact package attachment. The parent synthesis/P-admission theorem remains open.
 
 Native verification has not been run; the proof candidates and their `#print axioms` commands are awaiting the authorized worker.
+## 20. Canonical principal moments and derived summability
+
+The parent no longer carries `PrincipalAHVRMomentData` or `PrincipalMomentSummability` as arbitrary input fields.
+
+`canonicalPrincipalMomentData` defines the ordinary principal logarithmic prime-power moments directly by their von-Mangoldt Dirichlet series. This is the canonical arithmetic moment family; it does not yet assert the AHVRPNT spectral zero-measure reconstruction.
+
+`principalMomentTerm` is now defined through `LSeries.logMul^[r]` applied to the von-Mangoldt coefficient sequence. The identity with `Complex.log(n)^r * Λ(n)` is proved by `principalMoment_logMul`.
+
+Summability is derived without an extra hypothesis:
+- `vonMangoldt_abscissa_le_one` follows from Mathlib's `ArithmeticFunction.LSeriesSummable_vonMangoldt` for every real argument above one and the abscissa characterization;
+- `principalMomentSummability_derived` uses `LSeries.absicssaOfAbsConv_logPowMul` to preserve the abscissa under logarithmic multiplication, then `LSeriesSummable_of_abscissaOfAbsConv_lt_re` and `summable_norm_iff`;
+- `finiteMomentFubini_of_summability` now discharges the finite/infinite interchange.
+
+The parent `Inputs` no longer includes moment data or moment summability. `moment_reconstruction` is derived using `canonicalPrincipalMomentData` and `principalMomentSummability_derived`.
+
+Scope: this removes the convergence assumption from the PreLean parent. It does not replace AHVRPNT's separate principal zero-counting-measure reconstruction. That spectral theorem remains a donor for the later boundary synthesis, and its external package dependency still needs to be pinned and attached.
+
+Native verification remains pending; these source derivations have not been run on the authorized E worker.
