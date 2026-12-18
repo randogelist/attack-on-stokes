@@ -9752,3 +9752,12 @@ New exact sub-obligation status:
   relation-sensitive even-shift vanishing: open.
 
 Remaining WX endpoints: 8
+
+
+CORRECTION TO SECTION 88 TAIL-SHELL ARITHMETIC:
+  For r=1 and shell 2^j a < |gamma| <= 2^(j+1)a, the count is
+  O(2^j a (j+log a)) and a/(a^2+gamma^2) <= 1/(a 2^(2j)).
+  Their product is O((j+log a)2^(-j)), not
+  O((j+log a)a 2^(-j)). The sum is O(log a), as stated in the
+  conclusion q_1(a)=O(log a). The r>=2 shell estimate in Section 88
+  is unchanged.
