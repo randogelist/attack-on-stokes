@@ -53,9 +53,15 @@ theorem cs08OrdinaryRow_injective :
             (2 * ib.weight + 3 : ℕ) := by
           exact_mod_cast hh
         omega
-      subst ib
-      subst mb
-      simp
+      have hIndex : ia = ib := by
+        cases ia with
+        | mk χa ka hka =>
+          cases ib with
+          | mk χb kb hkb =>
+            simp_all
+      have hPair : (ia, ma) = (ib, mb) := by
+        simp [hIndex, hm]
+      exact hPair
 
 /-- The all-ones FRONTDOOR code is admissible for every 0≤σ≤1.
 Only the lower alphabet bound is needed. -/
