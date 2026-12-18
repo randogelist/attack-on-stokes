@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Algebra.MvPolynomial.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
@@ -62,5 +63,35 @@ def AnalyticBellJetTarget
     LogJetCompatibility g u z →
     ∀ m,
       iteratedDeriv m f z = f z * J.evaluate (B m)
+
+
+
+theorem bellRecurrence_unique : BellRecurrenceUnique := by
+  intro B C hB hC n
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    cases n with
+    | zero => exact hB.1.trans hC.1.symm
+    | succ k =>
+      rw [hB.2 k, hC.2 k]
+      unfold bellStep
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [ih (k - j) (Nat.lt_succ_of_le (Nat.sub_le k j))]
+
+/-- Supply both the normalized polynomial sequence and local smoothness.
+The original target is still available for compatibility. -/
+def SmoothBellJetTarget
+    (f g : ℂ → ℂ) (u : ℕ → ℂ) (B : BellSequence) : Prop :=
+  ∀ (J : JetEvaluation u) (z : ℂ),
+    LocalLogChart f g z →
+    (∀ n : ℕ, ContDiffAt ℂ n g z) →
+    LogJetCompatibility g u z →
+    ∀ m : ℕ, iteratedDeriv m f z = f z * J.evaluate (B.value m)
+
+theorem normalized_constant (B : BellSequence) {u : ℕ → ℂ}
+    (J : JetEvaluation u) (w : ℂ) :
+    w * J.evaluate (B.value 0) = w := by
+  rw [B.recurrence.1, map_one, mul_one]
 
 end Secondgen.Foundations.A2
