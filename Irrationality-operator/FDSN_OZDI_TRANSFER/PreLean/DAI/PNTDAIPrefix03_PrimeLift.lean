@@ -1,5 +1,5 @@
 import FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefix02_Structure
-import FDSN_OZDI_PRIME_LIFT.PrimeLift
+import FDSN_OZDI_PRIME_LIFT.PrimeLiftCanonical
 
 /-! Prefix 03: finite prime-row receiver and predecessor identity. -/
 
