@@ -3916,3 +3916,129 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Section 63.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+64. VALUE-SIDE TRANSLATION VS COORDINATE-TRANSFORMED PNT-DAI:
+    EXACT TANGENT / CURVATURE IDENTITY
+================================================================================
+
+This section makes the logarithmic-jet coordinate attachment more
+precise and distinguishes the canonical PNT-DAI transform from its
+coordinate-transformed tangent version.
+
+Fix a finite coordinate block I, with s_k=2*k+3. On a simply
+connected neighborhood of u=0, zeta(s_k+u) is nonzero and admits
+the analytic logarithm normalized by its real value at u=0.
+
+Put lambda(s)=zeta'(s)/zeta(s). Define logarithmic-jet coordinates
+  x_(k,0)(u)=log zeta(s_k+u),
+  x_(k,m)(u)=lambda^(m-1)(s_k+u), m>=1.
+
+Define the triangular Bell map F by
+  F_(k,0)(x)=exp(x_(k,0)),
+  F_(k,m)(x)=exp(x_(k,0))*B_m(x_(k,1),...,x_(k,m)),
+where B_m are the complete exponential Bell polynomials.
+
+Then
+  F(x(u))_(k,m)=zeta^(m)(s_k+u).
+
+Let
+  P_tilde(x):=P(F(x)),
+  x_0:=x(0),
+  J:=DF(x_0).
+The finite jet Jacobian is invertible, with determinant
+  det J=product_k zeta(s_k)^(M_k) != 0
+for the chosen block truncations.
+
+The logarithmic-jet curve satisfies
+  x'_(k,m)(u)=lambda^(m)(s_k+u)
+for every m>=0.
+
+64.1 COORDINATE-TRANSFORMED PNT RESPONSE
+
+Let a=grad_Z P(Z) be the canonical zeta-coordinate gradient and
+  a_tilde:=grad_x P_tilde(x_0)=J^T a.
+
+Define the transformed response
+  M_tilde_P(u):=a_tilde^T x'(u)
+    =sum_(k,m) a_tilde_(k,m)*lambda^(m)(s_k+u).
+
+Since
+  lambda^(m)(s)=sum_(n>=2)Lambda(n)(-log n)^m/n^s
+for Re(s)>1, M_tilde_P is itself a finite Mangoldt/Dirichlet
+response, with coefficient vector a_tilde. It is the
+coordinate-transformed PNT-DAI observable.
+
+It must be distinguished from the canonical response
+  M_P(u)=a^T W_u,
+where W_u(k,m)=lambda^(m)(s_k+u).
+The exact chain rule gives
+  M_P(u)=a_tilde^T J^(-1)W_u,
+whereas
+  M_tilde_P(u)=a_tilde^T W_u.
+They coincide only under an additional identity such as J=I or a
+specific invariant direction condition; no such identity is assumed.
+
+64.2 EXACT TANGENT IDENTITY
+
+Define the value-side translated polynomial
+  Q_P(u):=P((zeta^(m)(s_k+u))_(k,m))
+         =P_tilde(x(u)).
+
+Then
+  Q_P'(u)=grad P_tilde(x(u))^T x'(u).
+
+The transformed PNT response freezes the gradient at u=0:
+  M_tilde_P(u)=grad P_tilde(x_0)^T x'(u).
+
+Therefore
+  Q_P'(0)=M_tilde_P(0).
+
+Integrating the frozen-gradient response:
+  integral_0^u M_tilde_P(v)dv
+    =grad P_tilde(x_0)^T (x(u)-x_0).
+
+Taylor's theorem gives the exact identity
+  Q_P(u)
+    =P(Z)+integral_0^u M_tilde_P(v)dv+Rem_P(u),
+where
+  Rem_P(u)
+    =integral_0^1 (1-t) *
+       D^2 P_tilde(x_0+t*(x(u)-x_0))
+         [x(u)-x_0,x(u)-x_0] dt.
+
+Since P_tilde is a finite polynomial in the finite jet coordinates
+after composition with the Bell map (and is analytic in the chosen
+coordinate chart), this is an exact finite-dimensional curvature
+remainder identity.
+
+In particular:
+  Q_P(0)=P(Z);
+  Q_P'(0)=M_tilde_P(0);
+  Q_P''(0)=M_tilde_P'(0)
+       +D^2P_tilde(x_0)[x'(0),x'(0)].
+
+Higher derivatives are given by the corresponding finite
+Faà-di-Bruno / higher-curvature terms.
+
+64.3 LOGICAL CONSEQUENCE AND LIMIT
+
+A numerical relation P(Z)=0 gives Q_P(0)=0. It does not force
+Q_P'(0)=0 or M_tilde_P(0)=0. The tangent identity identifies the
+first PNT response as the slope of the translated value function;
+it does not make that slope vanish.
+
+If Q_P has a zero of order r at u=0, then its derivatives of orders
+0,...,r-1 vanish, and the corresponding PNT/curvature combinations
+vanish. A simple zero gives no vanishing of the first derivative.
+
+This is a precise value-to-PNT comparison, but not relation-sensitive
+PNT-DAI admission. It may be useful for the local-pole route because
+it translates multiplicity of the value-side zero into explicit
+tangent and curvature constraints.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Section 64.
+
+Remaining WX endpoints: 1
