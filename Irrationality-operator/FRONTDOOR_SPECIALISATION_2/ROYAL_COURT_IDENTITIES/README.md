@@ -40,7 +40,7 @@ See [ROYAL_COURT_FDSP2_FINITE_SPECIALIZATION.md](ROYAL_COURT_FDSP2_FINITE_SPECIA
 
 ## CS08 derivative-enhanced fibers
 
-See [CS08_FDSP2_DERIVATIVE_ENHANCED_FIBERS_B-TIER.md](CS08_FDSP2_DERIVATIVE_ENHANCED_FIBERS_B-TIER.md). The enhanced FDSP₂ specialization remains affine in the original FRONTDOOR digits. Finite coefficient-row independence follows by exponential separation in the shift index, falling-factorial separation of the t-derivative order, and the FDSP₂ ordinary prime-row independence source. For 0<σ≤1, alphabet growth then gives a finite-grid polynomial nonvanishing argument on every code cylinder, supplying a CS03-style nowhere-dense provider for reuse by CS04. The σ=0 binary-code case remains open. This is a new extension, not part of the frozen Royal Court root.
+See [CS08_FDSP2_DERIVATIVE_ENHANCED_FIBERS_B-TIER.md](CS08_FDSP2_DERIVATIVE_ENHANCED_FIBERS_B-TIER.md) and [CS08_FULL_CARRIER_FUSION_CORRECTION.md](CS08_FULL_CARRIER_FUSION_CORRECTION.md). The enhanced FDSP₂ specialization remains affine in the original FRONTDOOR digits. Finite coefficient-row independence, binary unisolvence, continuity, and finite-product nowhere-density on the full carrier are derived on paper for 0≤σ≤1. This supports a perfect independent family inside the full H(b,σ) carrier using the generic CS04 fusion core. It does not yet prove the stronger arbitrary uncountable analytic-subset version, because ambient nowhere-density need not persist on an arbitrary perfect subset. This is a new extension, not part of the frozen Royal Court root.
 
 ## CS08 binary unisolvence for the full parameter interval
 
@@ -50,9 +50,9 @@ See [CS08_BINARY_UNISOLVENCE_ALL_SIGMA.md](CS08_BINARY_UNISOLVENCE_ALL_SIGMA.md)
 
 See [CS08_TAIL_RANK_EXPLICIT_SEPARATION.md](CS08_TAIL_RANK_EXPLICIT_SEPARATION.md). The coefficient relation is expanded as a Dirichlet series with polynomial-in-shift coefficients. A least-index argument gives an explicit exponentially decaying remainder, forcing each coefficient polynomial to vanish. Falling-factorial independence separates the t-derivative orders, and the existing FDSP2 prime-row theorem separates the remaining character/shift/log-derivative rows. This proves tail spanning and supplies arbitrarily late invertible digit blocks on paper; Lean formalization remains pending.
 
-## Reuse of the existing CS04 fusion engine
+## Reuse of the generic CS04 fusion core
 
-See [CS08_EXISTING_CS04_FUSION_REUSE.md](CS08_EXISTING_CS04_FUSION_REUSE.md). The enhanced index (primitive character, odd weight, s-derivative order, t-derivative order) is explicitly recodable as the existing DirichletLIndex by encoding the triple of natural indices into its positive weight coordinate. After this bijective reindexing, the existing generic CS04PerfectFusion and RCBlockNowhereDense interfaces can be reused unchanged. The only new CS03 obligation is the enhanced nowhere-dense provider; no second Cantor/Mycielski engine is needed. The frozen cardinal-spectrum root remains unchanged.
+See [CS08_EXISTING_CS04_FUSION_REUSE.md](CS08_EXISTING_CS04_FUSION_REUSE.md) and [CS08_FULL_CARRIER_FUSION_CORRECTION.md](CS08_FULL_CARRIER_FUSION_CORRECTION.md). The lower-level cs04_countable_fusion is generic in the carrier and relation family and can be reused directly on the full compact perfect H(b,σ) carrier. The higher-level cs04_perfectFusion_native wrapper cannot yet be used, because it requires nowhere-density on every arbitrary perfect subcarrier. The enhanced index can be scheduled directly as a countable type; recoding into DirichletLIndex is optional. The frozen cardinal-spectrum root remains unchanged.
 
 ## Evidence boundary
 
