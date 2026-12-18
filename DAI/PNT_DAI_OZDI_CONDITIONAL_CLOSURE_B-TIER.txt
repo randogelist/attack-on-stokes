@@ -5976,3 +5976,95 @@ WX-PNT-DAI-02 and -03 retain their source and native requirements.
 No new CX, Lean check, CI submission or evidence promotion.
 
 Remaining WX endpoints: 3
+
+
+================================================================================
+68. FUNCTIONAL-EQUATION RIGIDITY AGAINST THE FINITE EULER PERTURBATION
+================================================================================
+
+Endpoint: PNT_DAI_FINITE_EULER_PERTURBATION_FE_OBSTRUCTION.
+Status: BX on paper; no native check.
+Dependencies: Section 66 perturbation and the classical completed-zeta
+functional equation. This is an obstruction theorem, not OZDI admission.
+
+68.1 Exact no-go statement
+
+Let p be prime, epsilon be a nonzero real number, and A(z) a
+polynomial with A(0)=0. Put
+  H(s)=exp(-epsilon A(p^(-s))),
+  Xi_F(s)=Xi(s) H(s),
+where Xi(s) is the completed Riemann xi function, satisfying
+  Xi(s)=Xi(1-s).
+
+If Xi_F also satisfies the same functional equation
+  Xi_F(s)=Xi_F(1-s),
+then A is the zero polynomial.
+
+Proof. On the open set where Xi(s) is nonzero, cancel Xi(s)=Xi(1-s):
+  exp(-epsilon[A(p^(-s))-A(p^(s-1))])=1.
+The bracket is an analytic function of s taking values in the
+discrete set (2*pi*i/epsilon)Z. Since the plane is connected, it is
+constant. Write A(z)=sum_(j=1)^L a_j z^j. With z=p^(-s), the bracket
+is the Laurent polynomial
+  sum_(j=1)^L a_j z^j - sum_(j=1)^L a_j p^(-j) z^(-j).
+The map s -> p^(-s) covers C minus {0}. A Laurent polynomial that
+is constant on C minus {0} has every nonconstant coefficient zero.
+Its positive-power coefficients are exactly a_j, so every a_j=0.
+This proves A=0.
+
+68.2 Application to Section 66
+
+The Section 66 polynomial
+  A(z)=z^2(1-pz)(1-z)^2(z-p^(-c))^(2J+4)
+is nonzero and has A(0)=0. Therefore its perturbation
+  F(s)=zeta(s) exp(-epsilon A(p^(-s)))
+cannot preserve the completed functional equation unless epsilon=0.
+It can preserve the common zero divisor, pole/residue data, selected
+finite principal-germ coefficients, prime weights and eventual
+von-Mangoldt counting function, but it necessarily leaves the
+functional-equation class.
+
+This identifies a concrete discriminator missing from any argument
+that uses only those preserved data.
+
+68.3 Connection to the principal circle witness
+
+Section 67 constructs the principal circle law from the exact
+identity for Xi'/Xi and its multiplicity-indexed zero ordinates.
+The Section 66 perturbation has the same zeros but changes the
+logarithmic derivative by
+  (log H)'(s)=epsilon log(p) p^(-s) A'(p^(-s)).
+Thus its zero divisor alone cannot justify reusing the same
+principal Xi'/Xi trace. The exact completed functional equation
+and canonical-product normalization are part of the source
+identification, not optional consequences of RH zero-location data.
+
+Consequently, a valid use of the principal circle pairing in a
+PNT-DAI admission argument must retain the exact completed-zeta
+identity, including the archimedean and pole correction. Replacing
+it by a statement only about the zero set loses information that
+the Section 66 perturbation changes.
+
+68.4 Scope firewall
+
+This result does NOT show that the functional equation implies
+  P(Z)=0 -> U_h(P)=0 or V_h(P)=0.
+It only excludes the specific finite Euler-polynomial perturbation
+family of Section 66 from the exact completed functional-equation
+class. More general symmetric zero-free multipliers require separate
+growth and Dirichlet-series rigidity hypotheses.
+
+The remaining relation-sensitive admission is still:
+  for every nonzero P in I_Z, find h>=1 with
+       U_h(P)=0 or V_h(P)=0.
+The Section 67 circle representation computes V_h(P) but does not
+force its vanishing. No new CX is added and no WX endpoint is closed.
+
+CORRECTION: The Section 66 example is an obstruction to arguments
+using only its preserved finite/local data; it is not a counterexample
+to the classical zeta functional equation, RH, or OZDI.
+
+No Lean source, worker request, CI run, native receipt, or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 3
