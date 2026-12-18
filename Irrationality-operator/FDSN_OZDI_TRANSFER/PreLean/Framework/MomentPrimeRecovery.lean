@@ -10,8 +10,9 @@ It uses uniqueness of a convergent Dirichlet series, then the
 nonvanishing of the von-Mangoldt weight at primes, and finally the
 FDSN/FDSP2 prime-row independence receiver.
 
-The only relation-sensitive input is explicitly named:
-RelationImpliesMomentAnnihilation. It is not derived or hidden here.
+The relation-sensitive input is explicitly named:
+RelationImpliesMomentAnnihilation, with the RH/cofinal-QQRH wrapper
+RHQQRHImpliesMomentAnnihilation. It is not derived or hidden here.
 -/ 
 
 noncomputable section
