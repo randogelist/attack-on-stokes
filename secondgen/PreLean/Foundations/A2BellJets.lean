@@ -82,19 +82,19 @@ theorem bellRecurrence_unique : BellRecurrenceUnique := by
 /-- Guard the lookup so that recursion decreases at every input. -/
 def canonicalBell : ℕ → MvPolynomial ℕ ℚ
   | 0 => 1
-  | n + 1 => bellStep (fun i => if h : i ≤ n then canonicalBell i else 0) n
+  | n + 1 => bellStep (fun i => if _h : i ≤ n then canonicalBell i else 0) n
 termination_by m => m
-decreasing_by exact Nat.lt_succ_of_le h
+decreasing_by exact Nat.lt_succ_of_le _h
 
 theorem canonicalBell_recurrence : SatisfiesBellRecurrence canonicalBell := by
   constructor
   · rw [canonicalBell]
   · intro n
-    rw [canonicalBell (n + 1)]
+    rw [canonicalBell]
     unfold bellStep
     apply Finset.sum_congr rfl
     intro j _
-    simp only [dif_pos (Nat.sub_le n j)]
+    simp [Nat.sub_le n j]
 
 def canonicalSequence : BellSequence :=
   ⟨canonicalBell, canonicalBell_recurrence⟩
