@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Algebra.MvPolynomial.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Nat.Choose.Basic
