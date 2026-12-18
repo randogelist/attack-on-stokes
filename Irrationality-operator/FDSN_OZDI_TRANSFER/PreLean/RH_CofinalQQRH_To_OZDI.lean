@@ -55,7 +55,7 @@ theorem ozdi_of_selected_inputs
     _root_.OZDI.Statement :=
   ozdi_of_rh_and_cofinal_qqrh
     cx_classicalRH
-    ax_cofinal_qqrh
+    cx_cofinal_qqrh
     hTransfer
 
 /-- Explicit cofinal sequence used by the arithmetic-scale branch. -/
