@@ -1,4 +1,9 @@
-# PARTIAL_SCHANUEL — proof spine
+# PARTIAL_SCHANUEL — legacy Ax proof spine
+
+> The active target is [FDSP2_CLASSICAL_SCHANUEL_MATCH](../FDSP2_CLASSICAL_SCHANUEL_MATCH/README.md),
+> which matches the classical lower bound n without Ax. This file preserves
+> the earlier n+1 proof architecture for separate research; it is not required
+> by the current target.
 
 ## Frozen endpoint
 
