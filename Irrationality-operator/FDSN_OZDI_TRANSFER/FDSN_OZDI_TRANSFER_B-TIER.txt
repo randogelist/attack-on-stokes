@@ -205,3 +205,26 @@ ev₀(P)=0 while ev₀(δP)≠0. Thus the proposed blanket zero-propagation
 rule is precisely the missing arithmetic assertion, not a formal
 consequence of the initial relation. The active singular WX remains
 evaluation faithfulness; propagation is one proposed route.
+
+NO FINITE SHIFT CLOSURE IN THE FREE POLYNOMIAL ALGEBRA
+Let R=Q[X_(k,m)] and δX_(k,m)=X_(k,m+1). For any nonconstant
+P∈R, let M be its largest derivative index and choose k₀ with
+∂P/∂X_(k₀,M)≠0. For every r,
+∂(δ^rP)/∂X_(k₀,M+r)=∂P/∂X_(k₀,M)≠0.
+Thus δ^rP has a new top-index variable absent from all δ^jP, j<r.
+Consequently {δ^rP:r≥0} is Q-linearly independent and no finite-
+dimensional δ-invariant Q-subspace of R contains a nonconstant P.
+On-paper proof: Spine/NO_FINITE_SHIFT_CLOSURE.md.
+
+This rules out finite-dimensional shift closure before numerical
+evaluation. It does not rule out an arithmetic recurrence among the
+numbers c_r(P)=ev₀(δ^rP), which would be a separate and substantial
+theorem. A quotient by ker(ev₀) cannot be used unless its δ-stability
+is independently proved, since that is the propagation target itself.
+
+CORRECTION TO THE FINITE-MODULE SEARCH
+Do not seek a finite-dimensional δ-stable subspace inside the free
+polynomial algebra. Any viable recurrence must arise after evaluation,
+from an independently established quotient/module, or from a direct
+character nonvanishing estimate. The sole WX remains evaluation
+faithfulness.
