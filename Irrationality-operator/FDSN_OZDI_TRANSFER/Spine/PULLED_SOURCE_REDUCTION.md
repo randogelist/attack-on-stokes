@@ -59,9 +59,9 @@ is termwise zero. This is the exact zeroness receiver.
 
 The historical R48 checkpoint records the intended equivalence
 FunctionalAnnihilation ↔ OZDI.Statement. It is an uncompiled candidate,
-not a verified theorem. The current R05/R06/RR layers likewise remain
-source candidates until an exact worker-bound native result is tied to
-their current source commit.
+not a verified theorem. The current R05 layer remains a source candidate until an exact
+worker-bound native result is tied to its current source commit. The
+R06/RR dual-HB branch is retired from active use.
 
 ## 3. FDSN arithmetic entrypoint — exact scope
 
@@ -178,25 +178,23 @@ A generic RH error estimate for ψ_K(x) is insufficient by itself:
 it is an upper bound on a prime-counting error, not a lower bound or
 noncancellation theorem for arbitrary signed polynomial gradients.
 
-### 6B. Completed-zeta / Hermite–Biehler adapter
+### 6B. Completed-zeta direct-estimate adapter
 
-One could form the completed Dedekind xi function from the analytic
+One could form the completed Dedekind zeta function from the analytic
 continuation, functional equation, gamma factor and conductor
 normalization. Under Dedekind RH its nontrivial zeros lie on the
-critical line; after a critical-line change of variables, the
-corresponding entire function has real zeros.
+critical line. The objective is to use the resulting Hadamard or
+explicit zero representation to derive a direct estimate for
+PFunctional near z=(N+1)^2, uniformly in the required boundary limit.
 
-To use Hermite–Biehler/de Branges theory, one still needs the exact
-real-entire function pair, its growth class, zero interlacing or
-upper-half-plane modulus inequality, and a theorem connecting it to
-the P-dependent pair
+The estimate must preserve the artificial square-pole residue
+identity. A completed Dedekind xi function does not share the zeros
+of S(z)=sin(π√z)/(π√z), so it cannot replace the sine factor without
+a new residue identity. No direct estimate of the required strength
+has yet been derived.
 
-  S(z)*(1 ± i*PFunctional(p,z)).
-
-No such connection is currently in the source. The sine factor S
-cancels the artificial square poles; a completed Dedekind xi factor
-does not have those zeros and cannot replace S without a new residue
-identity.
+Dual Hermite–Biehler is removed from this project route. No
+P-dependent pair of weak reflection inequalities is required.
 
 ## 7. Minimal dependency spine
 
@@ -232,7 +230,7 @@ obligations, not a second conceptual endpoint.
 
 ## 8. Immediate actions
 
-1. Preserve S00–S04d and R05–RR16 as the canonical P-functional source.
+1. Preserve S00–S04d and R05 as the canonical P-functional source; R06/RR dual-HB files are audit-only.
 2. Keep FDSN's q-family matching as an explicit specialization lemma;
    do not overstate the current FDSP2 twisted-row theorem.
 3. Pull the full completed Dedekind zeta package only if it includes
