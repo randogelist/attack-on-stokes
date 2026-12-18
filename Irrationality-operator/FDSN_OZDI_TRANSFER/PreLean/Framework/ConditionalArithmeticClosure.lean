@@ -15,6 +15,7 @@ noncomputable section
 namespace FDSNOZDITransfer.PreLean.ConditionalArithmeticClosure
 
 open FDSNOZDITransfer.PreLean
+open CX01OZDI
 open FDSNOZDITransfer.PreLean.SelectedAX
 open FDSNOZDITransfer.PreLean.PrimePowerMoments
 open FDSNOZDITransfer.PreLean.PrimePowerAdmission
