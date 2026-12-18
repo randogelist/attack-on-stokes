@@ -30,8 +30,8 @@ theorem strongKGRH_implies_weakKings
     (S : ObservableSystem)
     (hC : StrongKGRHCofinal S) :
     WeakKingsCofinal S := by
-  intro f hf J
-  obtain ⟨j, hJ, hcert⟩ := hC f hf J
+  intro f hf J hJ2
+  obtain ⟨j, hJ, hcert⟩ := hC f hf J hJ2
   refine ⟨j, hJ, ?_⟩
   let Dext : ℝ → ℂ := fun σ =>
     hcert.continuedLogDerivative (σ : ℂ)
