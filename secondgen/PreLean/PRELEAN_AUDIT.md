@@ -545,3 +545,17 @@ WX-01 specifically requires a lift of every numerical boundary relation to
 a nonzero polynomial relation among the parent FDSP function/germ generators,
 or an independently proved persistence identity. Neither follows from
 function-germ independence or the Jacobian calculation alone.
+
+
+## 17. Correction — native FDSP parameter count
+
+The parent FDSP2 family currently has one shared dilation variable. For a
+finite coordinate tuple, the simultaneous map therefore has a Jacobian with
+one column and rank at most one. The diagonal full-rank map in
+`FDSP_BOUNDARY_PRODUCT_JACOBIAN.md` is a product of independent
+coordinatewise copies; it is not yet a native FDSP deformation.
+
+The abstract product-map calculation remains valid, but native
+FDSP tangent separation is WX-06 until a multi-parameter closure theorem
+or another admissible full-rank family is proved. See
+`FDSP_SHARED_PARAMETER_RANK_OBSTRUCTION.md`.
