@@ -156,3 +156,30 @@ is not the GP measure. See `AHVRPNT_INTERFACE_AUDIT.md`. The next bridge
 must be a proved transform between the GP monomial feature space and the
 AHVRPNT compactly-supported test-function space, or else keep the two
 representations separate until such a transform exists.
+
+
+## BX-10 formalization plan — FDSP2 boundary product Jacobian
+
+The on-paper endpoint is in `FDSP_BOUNDARY_PRODUCT_JACOBIAN.md`. The
+formalization should be split into small modules:
+
+1. `BoundaryCoordinate.lean`: define
+   (G_{k,m}(t)=(k!a_k)^{-1}
+   \partial_s^m\partial_t^kF(3,t)) using the parent transform.
+2. `BoundaryValue.lean`: prove (G_{k,m}(0)=\zeta^{(m)}(2k+3))
+   from `mixed_eval` and `weight_iteratedDeriv_zero`.
+3. `BoundaryDerivative.lean`: prove
+   (G'_{k,m}(0)=(k+1)(a_{k+1}/a_k)\zeta^{(m)}(2k+5))
+   using the parent mixed derivative identity at order (k+1).
+4. `ZetaDerivativeNonzero.lean`: establish strict sign of
+   `iteratedDeriv m riemannZeta s` for real (s>1) from the differentiated
+   Dirichlet series.
+5. `ProductJacobian.lean`: define the finite product map on (I), prove
+   its derivative matrix is diagonal, and prove its determinant nonzero.
+6. `PFunctionalDetection.lean`: combine with the minimal-relation gradient
+   theorem and construct a coordinate tangent with nonzero P-response.
+
+Keep the theorem scope at the analytic boundary. Do not import the
+positive-(t) hypertranscendence theorem as if it directly asserted
+numerical boundary algebraic independence. No module in this plan has been
+compiled.
