@@ -3707,3 +3707,109 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Section 61.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+62. SOURCE-ANCHORED AHVR ZERO-ORDINATE RECONSTRUCTION OF THE
+    COMPLETE PFA EVEN-SHIFT TOWER
+================================================================================
+
+This section imports the stronger source result already recorded in
+DAI/B-Tier.txt, Sections 86–91, into the focused RH/AHVR closure.
+
+For the principal CharacterWitness, let gamma_i be the
+multiplicity-indexed nontrivial xi-zero ordinates and define
+  Q_1(a)=sum_i 1/(a^2+gamma_i^2).
+
+The actual principal amplitude ODE gives
+  A'(a)=2*a*Q_1(a)*A(a),
+where
+  A(a)=|xi(1/2+a)|^2/|xi(3/2)|^2.
+
+On the real interval s>1, xi(s)>0, hence
+  xi'(s)/xi(s)=(s-1/2)Q_1(s-1/2).
+
+For r>=1 put
+  q_r(a)=d^(r-1)/da^(r-1)[a*Q_1(a)].
+Reference summability and local uniform kernel derivative bounds
+justify termwise differentiation on compact a-intervals in a>0.
+Then
+  q_r(s-1/2)=d^r/ds^r log xi(s).
+
+Let B_r be the complete exponential Bell polynomials:
+  B_0=1,
+  B_(r+1)=d/ds B_r + (xi'/xi)B_r.
+Then
+  xi^(r)(s)/xi(s)=B_r(q_1,...,q_r).
+
+With
+  g(s)=2*pi^(s/2)/(s*(s-1)*Gamma(s/2)),
+  zeta(s)=g(s)xi(s),
+Leibniz gives, for every m>=0 and real s>1,
+  zeta^(m)(s)
+    =xi(s)*sum_(r=0)^m binom(m,r)
+       g^(m-r)(s)*B_r(q_1,...,q_r).
+
+This reconstructs every ordinary zeta derivative, not only
+logarithmic derivatives or Mangoldt-weighted prime-power moments.
+
+62.1 PFA EVEN-SHIFT TOWER
+
+For finite P-gradient coefficients a_(k,m)(P), define
+  F_P(2j)
+    :=sum_(k,m) a_(k,m)(P)
+       zeta^(m)(2*k+2*j+3).
+
+Substitution of the preceding formula expresses each F_P(2j)
+as a finite explicit functional of the principal zero-ordinate
+resolvent jets at
+  a_(j,k)=2*j+2*k+5/2,
+together with xi(s), g(s), and the explicit Gamma/pole derivatives.
+
+Thus the full PFA Taylor tower
+  H_P(z)=sum_(j>=0) z^j F_P(2j), |z|<1,
+has an AHVR zero-ordinate representation at every natural shift.
+This avoids the prime-power support mismatch of the Mangoldt channel.
+
+62.2 FINITE AHVR DETECTOR
+
+For finite support I, Section 46 gives shifts j_1,...,j_d such that
+  A_I(ell,i)=zeta^(m_i)(2*k_i+2*j_ell+3)
+is invertible.
+
+Every entry of A_I is now given by the AHVR zero-resolvent formula
+in this section. Hence the finite gradient is reconstructed from
+d selected AHVR zero-jet measurements:
+  (F_P(2*j_ell))_ell=A_I*g_P,
+  g_P=A_I^(-1)*(F_P(2*j_ell))_ell.
+
+This is an exact finite coordinate reconstruction using the actual
+principal zero-ordinate carrier.
+
+62.3 LIMITATION
+
+The reconstruction computes F_P(2j); it does not prove that these
+quantities vanish when P(Z)=0. A single numerical relation gives
+only its corresponding value/tangent constraint, not all shifted
+constraints.
+
+The zero-ordinate representation is therefore a complete
+all-natural spectral provider for the PFA receiver, but relation-
+sensitive even-shift admission remains open.
+
+The source donor is DAI/B-Tier.txt, Sections 86–91:
+  principal amplitude ODE;
+  higher zero-resolvent jets;
+  Bell-polynomial xi derivative reconstruction;
+  Gamma-corrected zeta derivative reconstruction;
+  PFA even-shift tower;
+  dyadic bounds along the shift orbit.
+
+The quantitative bounds recorded there control growth and
+termwise differentiation. They do not imply relation-sensitive
+vanishing.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Section 62.
+
+Remaining WX endpoints: 1
