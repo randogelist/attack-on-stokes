@@ -4257,3 +4257,113 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Section 67.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+68. INTEGRATED PNT-DAI RESPONSE — CANONICAL MULTIPLICATIVE GENERATOR
+================================================================================
+
+Recall
+  C_P(s)=sum_(k,m) a_(k,m)(P)L^(m)(s+s_k),
+  s_k=2*k+3,
+  L(s)=-zeta'(s)/zeta(s).
+
+On a simply connected zero-free domain define a branch of log zeta
+and the primitive
+  A_P(s)
+    := -sum_k a_(k,0)(P)*log(zeta(s+s_k))
+       +sum_(k,m>=1) a_(k,m)(P)*L^(m-1)(s+s_k).
+
+Differentiating:
+  d/ds[-log zeta(s+s_k)]=L(s+s_k),
+and
+  d/ds L^(m-1)(s+s_k)=L^m(s+s_k).
+
+Therefore the exact identity is
+  A_P'(s)=C_P(s)=M_P(s)
+on the initial half-plane and by meromorphic continuation wherever
+the branches are defined.
+
+Define the multiplicative generator
+  E_P(s):=exp(A_P(s)).
+Then
+  E_P'(s)/E_P(s)=C_P(s).
+
+This packages the complete PNT-DAI response into one multiplicative
+object. It is local on zero-free simply connected domains; branch
+monodromy of log zeta must be retained globally.
+
+68.1 LOCAL FORM AT A TRANSLATED NONTRIVIAL ZERO
+
+Fix active k, a nontrivial zero rho of multiplicity r_rho, and
+  w=s-(rho-s_k).
+
+Locally,
+  zeta(s+s_k)=w^(r_rho)*h(w),
+where h is holomorphic and nonzero. Hence
+  L(s+s_k)=-r_rho/w + holomorphic.
+
+For m>=1,
+  L^(m-1)(s+s_k)
+    =(-1)^m*r_rho*(m-1)!*w^(-m)
+       + holomorphic.
+
+The primitive therefore has the local form
+  A_P(s)
+    =-a_(k,0)*r_rho*log(w)
+      +sum_(m>=1) a_(k,m)*(-1)^m*r_rho*(m-1)!*w^(-m)
+      +holomorphic(w).
+
+Consequently
+  E_P(s)
+    =w^(-a_(k,0)*r_rho)
+       * exp(sum_(m>=1) a_(k,m)*(-1)^m*r_rho
+                    *(m-1)!*w^(-m) + holomorphic(w)).
+
+If any m>=1 coefficient is nonzero, the exponent has a pole and
+E_P has an essential singularity. If only a_(k,0) is nonzero,
+E_P has algebraic/branch behavior w^(-a_(k,0)r_rho).
+
+A single-valued holomorphic nonvanishing extension of E_P is
+equivalent to removability of C_P. It forces all a_(k,m)=0 in the
+block. The equivalence follows from E'/E=C_P and the local
+Laurent expansion.
+
+68.2 AHVR INTERPRETATION
+
+The completed-xi representation writes
+  L(s)=xi'(s)/xi(s)-C_arch(s),
+where C_arch is the explicit Gamma/pole correction.
+
+Therefore A_P is locally expressible through:
+  - logarithms of completed xi factors for m=0;
+  - derivatives of xi'/xi for m>=1;
+  - explicit integrated archimedean corrections.
+
+The principal AHVR zero-resolvent supplies xi'/xi and its higher
+derivatives on the real zero-free axis. Meromorphic continuation
+supplies the local Laurent data at translated zeros.
+
+This identifies the AHVR data needed to evaluate E_P. It does not
+supply the nonvanishing holomorphic extension: that remains exactly
+the relation-sensitive admission problem.
+
+68.3 LOGICAL STATUS
+
+Derived:
+  - exact primitive A_P of the PNT-DAI response;
+  - multiplicative generator E_P=exp(A_P);
+  - exact local algebraic/essential singularity classification;
+  - equivalence of nonvanishing holomorphic extension and local
+    removability of C_P.
+
+Open:
+  - derive the required extension from P(Z)=0 and RH/AHVR;
+  - control global branch monodromy if a global product is used;
+  - integrate the P-dependent primitive into the actual AHVR
+    occurrence-space two-vector resolvent.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Section 68.
+
+Remaining WX endpoints: 1
