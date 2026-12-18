@@ -1,0 +1,69 @@
+# Foundational A-Tier CI repair log
+
+Branch: main
+Package: secondgen
+Toolchain: Lean 4.33.0 / NativeMathlib433
+Worker route: Leaner E workers through randogelist/test
+
+## Native evidence from the first disjoint test round
+
+| Request | Native target | Native build result | Overall workflow |
+|---|---|---:|---|
+| foundational-a1-20261218-02 | PreLean.Foundations.A1EulerHomogeneous | exit 0 | success |
+| foundational-a2-20261218-02 | PreLean.Foundations.A2BellJets | exit 1 | failure |
+| foundational-a3-20261218-02 | PreLean.Foundations.A3FiniteGramRiesz | exit 0 | cache-inventory follow-up failed |
+| foundational-a4-20261218-02 | PreLean.Foundations.A4DirichletSeriesJets | exit 0 | cache-inventory follow-up failed |
+| foundational-a5-20261218-02 | PreLean.Foundations.A5ExponentialLogSeparation | exit 1 | failure |
+| foundational-a6-20261218-02 | PreLean.Foundations.A6AtomicStieltjes | exit 1 | failure |
+| foundational-a7-20261218-02 | PreLean.Foundations.A7HausdorffMoments | exit 1 | failure |
+| foundational-a8-20261218-02 | PreLean.Foundations.A8HeatResolvent | exit 1 | failure |
+| foundational-a9-20261218-02 | PreLean.Foundations.A9ResolventTraceJets | exit 1 | failure |
+| foundational-a10-20261218-02 | PreLean.Foundations.A10FredholmVariation | exit 1 | failure |
+
+Native build results are taken from request-bound `LEANER_TEST finished` events and job conclusions. A successful build is distinct from the overall workflow result; cache inventory notification is post-build and does not invalidate a zero compiler exit.
+
+## Source repairs made
+
+- A2: imported the pinned MvPolynomial evaluation API needed for `eval₂`.
+- A5: replaced unsupported real exponent notation `x ^ y` with `Real.rpow` and imported `Mathlib.Analysis.SpecialFunctions.Pow.Real`.
+- A6: changed the `tsum` binder to explicit `∑' n : ℕ, ...`; imported `Mathlib.Analysis.Complex.Basic` for the complex topology/normed structure used by the countable kernel.
+- A7: added the real and complex topology instances. Static source inspection then found that `Mathlib.Topology.Instances.Real` is not a module in the pinned foundation; corrected it to `Mathlib.Topology.Instances.RealVectorSpace`.
+- A8: imported `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` to provide the Lebesgue measure-space instance on ℝ; retained the Bochner integral import.
+- A9: added `[NormedRing A]` to supply the seminormed-ring structure required by the normed algebra API, and renamed the binder `λ` to `eigenvalue` because `λ` is reserved syntax.
+- A10: imported `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` and `Mathlib.LinearAlgebra.Matrix.Trace`; replaced the malformed trailing doc-comment with a normal block comment.
+- Aggregate `FoundationalIdentities.lean`: imports were moved to the file header before the module documentation command.
+
+## Queue / scheduler recovery
+
+Corrected-source retry requests were published with new immutable IDs. The scheduler planning jobs for these retry pushes failed before any build job was dispatched: the GitHub job records had no runner name and no step records, and the job-log endpoint returned BlobNotFound. This is not sufficient evidence to classify the failure as a request-schema error or a Lean compiler error.
+
+GitHub's rerun-failed-jobs action was successfully requested for the affected failed planning runs. A rerun acknowledgement does not establish that the planner or native worker started. No post-rerun execution state is asserted in this file.
+
+## Closed Lean-verified sub-endpoints
+
+1. `Secondgen.Foundations.A1.euler_homogeneous`: native Leaner build exit 0 on request `foundational-a1-20261218-02`, source commit `9cdc8e2d473ccf6e26b83f6dd3610ca21eee8faf`. This is the homogeneous Euler adapter only. The general graded decomposition target remains open.
+2. `Secondgen.Foundations.A4.lseries_iteratedDeriv`: native Leaner build exit 0 on request `foundational-a4-20261218-02`, same source commit. This is the generic L-series derivative adapter only. The constant-one zeta coefficient specialization remains open.
+
+These two narrow sub-endpoints have kernel-checked compiled declarations via successful Lean builds. They do not close the full A1/A4 identity programs.
+
+## Still open
+
+- A2 Bell recurrence construction, uniqueness and analytic jet theorem.
+- A3 Gram expansion, strict positivity and finite Riesz solve. The source module builds, but these proof obligations are not yet proved.
+- A4 constant-one coefficient identity and zeta specialization.
+- A5 finite exponential-log separation proof.
+- A6 denominator estimate, local-uniform convergence and moment expansion.
+- A7 polynomial density and finite-complex-measure uniqueness adapter.
+- A8 scalar Laplace integral and Fubini extension.
+- A9 resolvent derivative hierarchy and trace-class specialization.
+- A10 finite-dimensional Jacobi proof; trace-class Fredholm extension remains a separate library gap.
+
+## Evidence limits
+
+- Source repairs are published on main.
+- A1/A3/A4 successful native builds are supported by exact request-bound logs.
+- A3/A4 cache inventory follow-up failures are not compiler failures.
+- Retry publication and rerun acknowledgements do not establish QUEUED, RUNNING or FINISHED states.
+- No further CI polling was performed after requesting the failed-job reruns.
+- No A-Tier promotion is claimed for any full identity.
+- `!=!` applies only to the two narrow compiled adapter endpoints listed above, not to the full A1/A4 packages.
