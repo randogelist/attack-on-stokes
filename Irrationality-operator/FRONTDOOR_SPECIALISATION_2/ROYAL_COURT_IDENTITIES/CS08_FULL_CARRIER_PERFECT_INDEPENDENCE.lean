@@ -2,6 +2,8 @@ import FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS04_PERFECT_ALGEBRAIC_
 import Mathlib.Algebra.MvPolynomial.Variables
 import Mathlib.Algebra.MvPolynomial.Equiv
 import FDSP2_HYPERTRANSCENDENCE.Spine.Family
+import Frontdoor.NativeTopology
+import FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS03_MULTIBLOCK_POLYNOMIAL_NOWHERE_DENSE.supplication_03.PerfectOpenUncountable
 
 /-!
 # CS08 full-carrier generic fusion adapter
