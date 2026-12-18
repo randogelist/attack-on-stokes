@@ -443,3 +443,8 @@ It now defines `MomentAdmissionFromFrameworkInputs I`, where `I` already contain
 `OZDI_ANALYTICAL_ARITHMETIC_CLOSURE` is exactly `∀ I, MomentAdmissionFromFrameworkInputs I`. The parent receiver supplies the corresponding `selected_prime_rows I` and uses the generic relation-moment coefficient-recovery theorem.
 
 The separate `RHQQRHImpliesMomentAnnihilation` remains available as a stronger reusable interface, but is no longer imposed by the parent target.
+## 26. Explicit consumption of the two CX fields
+
+`MomentAdmissionFromFrameworkInputs I` is now typed as an implication from `I.classicalRH` and `I.cofinalQQRH` to relation-sensitive moment annihilation. The parent receiver applies the provider to those exact fields.
+
+This avoids a merely indexed proposition whose conclusion did not formally consume the two hypotheses. The checkpoint's missing arrow is now represented as a genuine two-input implication.
