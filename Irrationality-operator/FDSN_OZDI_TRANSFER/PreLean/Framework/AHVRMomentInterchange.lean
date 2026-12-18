@@ -3,15 +3,13 @@ import FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentAdapter
 /-!
 # Finite moment-to-P-gradient interchange
 
-The P-gradient reconstruction is split into two independently auditable
-obligations:
-1. a pointwise summand identity, carrying the Real.log/Complex.log,
-   integer-shift and predecessor-index conversions;
-2. finite-sum / tsum interchange, justified by the finite support P.vars
-   and absolute convergence of the principal moments.
+The pointwise reconstruction is split into:
+1. a single-row L-series term identity (logarithm and complex-power laws);
+2. a predecessor-index coefficient identity ((n-1)+1=n and the
+   von-Mangoldt zero at n=0).
 
-Neither obligation is identified with relation-sensitive moment
-annihilation. This module only reconstructs the arithmetic transform.
+The finite sum is then handled by the actual Mathlib theorem
+LSeries.term_sum_apply. The infinite-series interchange is kept separate.
 -/
 
 noncomputable section
@@ -27,70 +25,60 @@ def principalMomentTerm (r : ℕ) (s : ℂ) (n : ℕ) : ℂ :=
     (fun j => Complex.log (j : ℂ) ^ r *
       (ArithmeticFunction.vonMangoldt j : ℂ)) s n
 
-/-- Single-coordinate arithmetic identity. It isolates every
-conversion needed before summing over the finite support of P:
-  (-1)^m * (Complex.log p)^m = (-Real.log p)^m,
-  p^(s+2k+3) = p^s * p^(2k+3),
-  and (p-1)+1=p.
-The zero-index case is handled separately by the L-series zero term. -/
+/-- The ordinary single-coordinate P-gradient Dirichlet coefficient,
+including its von-Mangoldt weight. -/
+def pGradientRowFunction (P : Poly) (i : Index) : ℕ → ℂ :=
+  fun j =>
+    (ArithmeticFunction.vonMangoldt j : ℂ) *
+      (gradient P i *
+        (((-Real.log ((j : ℝ) + 1)) ^ i.2 : ℝ) : ℂ) /
+        (((j : ℂ) + 1) ^ (2 * i.1 + 3)))
+
+/-- Single-row term identity. This is the only place where the complex
+logarithm, real logarithm, sign and cpow shift have to be reconciled. -/
 def PGradientSingleRowTermIdentity : Prop :=
-  ∀ (i : Index) (s : ℂ) (n : ℕ),
-    ((-1 : ℂ) ^ i.2) *
+  ∀ (P : Poly) (i : Index) (s : ℂ) (n : ℕ),
+    gradient P i * ((-1 : ℂ) ^ i.2) *
       principalMomentTerm i.2 (s + (2 * i.1 + 3 : ℕ)) n =
-    LSeries.term
-      (fun j =>
-        ((-Real.log ((j : ℝ) + 1)) ^ i.2 : ℝ) /
-          (((j : ℂ) + 1) ^ (2 * i.1 + 3))) s n
+    LSeries.term (pGradientRowFunction P i) s n
 
-/-- Finite polynomial-gradient summand identity, obtained by distributing
-the single-coordinate identity over the finite support P.vars. -/
-def PGradientPointwiseTermIdentity : Prop :=
-  ∀ P : Poly, ∀ s : ℂ, ∀ n : ℕ,
-    (∑ i ∈ P.vars,
-      gradient P i * ((-1 : ℂ) ^ i.2) *
-        principalMomentTerm i.2 (s + (2 * i.1 + 3 : ℕ)) n) =
-    LSeries.term
-      (fun j => (ArithmeticFunction.vonMangoldt j : ℂ) *
-        coefficient P (j - 1)) s n
+/-- Predecessor-index coefficient identity. At j>0 it is the definition
+of coefficient after rewriting (j-1)+1=j. At j=0 the von-Mangoldt
+factor vanishes. -/
+def PGradientPredecessorCoefficientIdentity : Prop :=
+  ∀ (P : Poly) (j : ℕ),
+    (∑ i ∈ P.vars, pGradientRowFunction P i j) =
+      (ArithmeticFunction.vonMangoldt j : ℂ) * coefficient P (j - 1)
 
-/-- The finite polynomial identity is a formal consequence of the
-single-coordinate log/power/index identity and the definition of the
-P-gradient coefficient. -/
-theorem pointwiseIdentity_of_singleRowIdentity
-    (hSingle : PGradientSingleRowTermIdentity) :
+/-- The finite polynomial pointwise identity follows from the single-row
+term identity, the predecessor-index identity and finite linearity of
+LSeries.term. -/
+theorem pointwiseIdentity_of_rowIdentities
+    (hSingle : PGradientSingleRowTermIdentity)
+    (hPred : PGradientPredecessorCoefficientIdentity) :
     PGradientPointwiseTermIdentity := by
   intro P s n
-  by_cases hn : n = 0
-  · subst n
-    simp [principalMomentTerm]
-  · have hpred : n - 1 + 1 = n := Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hn)
-    have hterm :
-        (∑ i ∈ P.vars,
-          gradient P i * ((-1 : ℂ) ^ i.2) *
-            principalMomentTerm i.2 (s + (2 * i.1 + 3 : ℕ)) n) =
-        ∑ i ∈ P.vars,
-          LSeries.term
-            (fun j => gradient P i *
-              (((-Real.log ((j : ℝ) + 1)) ^ i.2 : ℝ) /
-                (((j : ℂ) + 1) ^ (2 * i.1 + 3)))) s n := by
-      apply Finset.sum_congr rfl
-      intro i hi
-      rw [← LSeries.term_const_mul]
-      congr 1
-      funext j
-      exact hSingle i s j
-    rw [hterm]
-    rw [← LSeries.term_sum]
-    congr 1
-    funext j
-    simp only [CX01OZDI.coefficient]
-    rw [Finset.mul_sum]
-    simp [mul_comm, mul_left_comm, mul_assoc]
+  calc
+    (∑ i ∈ P.vars,
+      gradient P i * ((-1 : ℂ) ^ i.2) *
+        principalMomentTerm i.2 (s + (2 * i.1 + 3 : ℕ)) n)
+        =
+      ∑ i ∈ P.vars, LSeries.term (pGradientRowFunction P i) s n := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        exact hSingle P i s n
+    _ = LSeries.term (∑ i ∈ P.vars, pGradientRowFunction P i) s n := by
+        rw [LSeries.term_sum_apply]
+    _ = LSeries.term
+          (fun j => (ArithmeticFunction.vonMangoldt j : ℂ) *
+            coefficient P (j - 1)) s n := by
+        congr 1
+        funext j
+        exact hPred P j
 
 /-- The only Fubini obligation: move a finite sum over P.vars through
-the principal moment series. This is the standard finite-family tsum
-interchange, whose proof uses the individual absolute summability
-provided by the AHVR moment theorem. -/
+the principal moment series. It is justified from finite support and
+absolute summability of the individual AHVR moments. -/
 def PGradientFiniteMomentFubini : Prop :=
   ∀ P : Poly, ∀ s : ℂ, 1 < s.re →
     (∑ i ∈ P.vars,
@@ -147,12 +135,16 @@ theorem pGradientMomentReconstruction_of_finite_interchange
   exact hPointwise P s n
 
 #check principalMomentTerm
-#check PGradientPointwiseTermIdentity
+#check pGradientRowFunction
+#check PGradientSingleRowTermIdentity
+#check PGradientPredecessorCoefficientIdentity
+#check pointwiseIdentity_of_rowIdentities
 #check PGradientFiniteMomentFubini
 #check finiteMomentInterchange_of_fubini
 #check PGradientFiniteMomentInterchange
 #check pGradientMomentReconstruction_of_finite_interchange
 
+#print axioms pointwiseIdentity_of_rowIdentities
 #print axioms pGradientMomentReconstruction_of_finite_interchange
 
 end FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
