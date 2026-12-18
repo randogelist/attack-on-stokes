@@ -32,8 +32,18 @@ theorem strongKGRH_implies_weakKings
     WeakKingsCofinal S := by
   intro f hf J
   obtain ⟨j, hJ, hcert⟩ := hC f hf J
-  exact ⟨j, hJ,
-    weakAbelianLimit_of_continuousAt
-      hcert.logDerivativeContinuousAtOne⟩
+  refine ⟨j, hJ, ?_⟩
+  let Dext : ℝ → ℂ := fun σ =>
+    hcert.continuedLogDerivative (σ : ℂ)
+  have hDext : ContinuousAt Dext 1 := by
+    exact hcert.continuedLogDerivativeContinuousAtOne.comp
+      Complex.continuous_ofReal.continuousAt
+  have hlim : WeakAbelianLimit Dext :=
+    weakAbelianLimit_of_continuousAt hDext
+  have heq : Dext =ᶠ[nhdsWithin 1 (Set.Ioi 1)]
+      S.twistedLogDerivative f j := by
+    filter_upwards [self_mem_nhdsWithin] with σ hσ
+    exact (hcert.agreesWithInitialLogDerivative σ hσ).symm
+  exact hlim.congr' heq
 
 end PAdmissionOZI
