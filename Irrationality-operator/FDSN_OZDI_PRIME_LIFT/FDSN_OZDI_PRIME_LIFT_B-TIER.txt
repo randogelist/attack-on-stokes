@@ -289,4 +289,82 @@ No native request has been submitted for this revision.
 The earlier native work pass applies only to the exact earlier
 FDSN_OZDI_TRANSFER source commit and does not cover Equivalence.lean.
 
+
+## 11. Relation-sensitive FDSN receiver equivalence
+
+This is the precise conditional biconditional sought for the
+combined arithmetic/functional/numerical endpoint.
+
+Assume the prime-row condition
+
+  PL := PrimeRowsIndependent.
+
+Define the relation-sensitive FDSN receiver:
+
+  FDSNRelationAnnihilation :=
+    ∀ P, Relation(P) ->
+      ∀ p : Prime,
+        D_p(G_P)(1)=0.
+
+This is not the generic FDSN_ARITHMETICS theorem. It is the
+OZDI-specific assertion that every numerical polynomial relation
+annihilates every prime-derivation evaluation of its gradient
+arithmetic function.
+
+Under PL, derive:
+
+  FDSNRelationAnnihilation ↔ FunctionalAnnihilation.
+
+Forward direction:
+- Suppose P is a numerical relation.
+- If its evaluated gradient had a nonzero coordinate, PL would
+  produce a prime p with the finite prime-row combination nonzero.
+- The exact identity D_p(G_P)(1)=b_P(p-1) identifies this with a
+  nonzero derivation evaluation.
+- This contradicts FDSNRelationAnnihilation.
+- Therefore every evaluated gradient coordinate is zero.
+- Hence every coefficient b_P(n) is zero and H_P is identically zero.
+
+Reverse direction:
+- FunctionalAnnihilation gives FunctionalRigidity by the existing
+  rigidity_of_annihilation theorem.
+- bounded_of_rigidity gives BoundaryBounded.
+- coefficient_zero_of_bounded, with the existing
+  boundary_estimate_derived and summability_derived, gives
+  b_P(n)=0 for every n.
+- In particular b_P(p-1)=0 for every prime p.
+- The exact transport identity gives D_p(G_P)(1)=0.
+
+Combining this with the already native-work-passed receiver theorem
+
+  FunctionalAnnihilation ↔ OZDI
+
+gives the exact conditional endpoint:
+
+  PrimeRowsIndependent ->
+    (FDSNRelationAnnihilation ↔ OZDI).
+
+Equivalently, with the intermediate proposition displayed:
+
+  PrimeRowsIndependent ->
+    (FDSNRelationAnnihilation
+      ↔ FunctionalAnnihilation
+      ↔ OZDI).
+
+The chained biconditional means the two adjacent equivalences,
+not an assertion that the generic FDSN_ARITHMETICS endpoint is
+equivalent to numerical OZDI.
+
+This is the desired logical architecture:
+- FDSN_ARITHMETICS supplies D_p and the extraction law;
+- PL supplies prime-row completeness;
+- the derived transport identity connects D_p(G_P)(1) to b_P(p-1);
+- the P-functional boundary receiver connects those coefficients
+  to numerical OZDI.
+
+The prime-row condition PL is unconditional on paper, but its
+formal Lean proof remains WX. The relation-sensitive equivalence
+has been added to Equivalence.lean and AdmissionCheck.lean, but
+this source revision has not been natively compiled.
+
 Remaining WX endpoints: 1
