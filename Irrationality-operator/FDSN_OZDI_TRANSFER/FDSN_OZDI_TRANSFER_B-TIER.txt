@@ -286,4 +286,36 @@ current imported source revisions. Then inspect its axiom closure.
 The RHToPFA provider remains the sole mathematical WX even if the
 structural module compiles.
 
+
+## 8. Native PreLean work-pass evidence
+
+The exact PreLean target has now completed a request-bound native build:
+
+- Request: ozdi-prelean-e01-20261218-a3
+- Worker: leaner-e-01
+- Source: 82b99157e1c716a4b22440a952f9e3853cae524c
+- Package: BKQRH_OZI
+- Target: +FDSN_OZDI_TRANSFER.PreLean.AdmissionCheck:leanArts
+- Toolchain: Lean 4.33.0
+- Mathlib: db584cd6d46c92f209a44c0f1c829460d327499d
+- Workflow run: 50206105782
+- Job: 154838983672
+- Terminal native event: FINISHED, phase=build, exit_code=0
+- Build: 8768 jobs, AdmissionCheck built successfully.
+
+The check elaborated the minimal relation bridge, OZDI iff
+FunctionalAnnihilation, ClassicalRH, RHToPFA, and the conditional
+ozdi_of_rh_transfer theorem.
+
+Axiom reports for the structural equivalence and conditional theorem
+were exactly [propext, Classical.choice, Quot.sound]. No sorryAx or
+project-specific admitted axiom was reported. RHToPFA remains an
+explicit provider parameter, not a proved implication.
+
+Evidence promotion: the PreLean structural endpoint has a native
+work pass for the exact source/toolchain/package/target binding.
+This is not final theorem certification, database admission,
+published binary, or proof of the remaining RH-to-PFA WX.
+See PreLean/PRELEAN_AUDIT.md for the request-bound receipt details.
+
 Remaining WX endpoints: 1
