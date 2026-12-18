@@ -1,6 +1,5 @@
 import FDSN_OZDI_TRANSFER.PreLean.main
 import FDSN_OZDI_TRANSFER.PreLean.Spine.SelectedAXInputs
-import FDSN_OZDI_TRANSFER.PreLean.Spine.FDSP2Inputs
 
 /-!
 # Opt-in AX-augmented PreLean root for OZDI
@@ -11,8 +10,10 @@ It collects:
 * the selected finite-slope QQRH and von-Mangoldt inputs mirrored from
   the uploaded master AX register;
 * the separate explicit classical-RH CX input;
-* the FDSP2 A06/A10/A11 theorem donors;
 * the existing OZDI <-> P-functional-annihilation structural receiver.
+
+FDSP2 A06/A10/A11 remain optional source donors and are not imported
+by this minimal two-input capstone, because they do not discharge PFA.
 
 The principal AHVR theorem remains an external donor:
 AHVR.principal_character_ahvr at the inspected AHVR-4330 source.
@@ -29,7 +30,6 @@ namespace FDSNOZDITransfer.PreLean.AXAugmented
 
 open FDSNOZDITransfer.PreLean
 open FDSNOZDITransfer.PreLean.SelectedAX
-open FDSNOZDITransfer.PreLean.FDSP2Inputs
 
 /-- The selected AX/CX bundle is available as explicit, individually
 auditable assumptions. -/
@@ -43,9 +43,6 @@ theorem ozdi_of_selected_RH_and_RHToPFA
     _root_.OZDI.Statement :=
   ozdi_of_rh_transfer hTransfer selected.classicalRH
 
-#check ax06_fdsp2_hypertranscendence
-#check ax10_fdsp2_hypertranscendence_germs
-#check ax11_ordinary_with_argument
 #check selected_inputs_available
 #check cofinalQQRHSlope
 #check cofinalQQRHSlope_spec
