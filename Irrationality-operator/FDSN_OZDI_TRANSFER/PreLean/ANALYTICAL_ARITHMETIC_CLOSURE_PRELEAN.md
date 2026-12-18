@@ -309,3 +309,18 @@ The finite interchange is now factored more precisely:
 The parent `Inputs` now carries `finiteMomentFubini`, not the already-combined interchange statement. Its `moment_reconstruction` theorem derives the combined identity from the moment source law and finite Fubini.
 
 Remaining caveat: `PGradientPointwiseTermIdentity` is still an explicit algebraic adapter obligation. It must be proved with the exact real/complex logarithm, cpow and predecessor-index conversions. `PGradientFiniteMomentFubini` is the standard finite-sum/tsum theorem once individual absolute summability is attached. Neither is the relation-sensitive P-admission theorem.
+## 18. Pointwise and finite-Fubini refinement
+
+`AHVRMomentInterchange.lean` now defines the exact unshifted prime-power row function `pGradientRowFunction`. Its index is the L-series index n itself; the P-functional coefficient is recovered at predecessor n-1. This avoids the earlier off-by-one presentation in which the row function was written using n+1 while the moment series was indexed by n.
+
+Derived theorem `singleRowTermIdentity_derived` proves the single-row L-series term identity by the same calculation used in the existing FDSP2 ordinary coefficient theorem: `LSeries.logMul`, `Complex.cpow_add`, `Complex.cpow_neg`, and the sign identity `(-1)^m (log n)^m = (-log n)^m`.
+
+The finite polynomial pointwise identity is reduced to two parts:
+- `PGradientPredecessorCoefficientIdentity`: match the unshifted row function with `vonMangoldt(n) * coefficient(P,n-1)`, using `(n-1)+1=n` for n>0 and the zero von-Mangoldt factor at n=0;
+- finite linearity `LSeries.term_sum_apply`, which is used in `pointwiseIdentity_of_rowIdentities`.
+
+The parent no longer takes the single-row identity as an input: it uses `singleRowTermIdentity_derived`. The predecessor coefficient identity remains the explicit pointwise arithmetic adapter.
+
+Finite Fubini has also been reduced. `PrincipalMomentSummability` asks only for absolute summability of each individual logarithmic prime-power moment. `finiteMomentFubini_of_summability` applies `Summable.tsum_finsetSum` and scalar summability to derive `PGradientFiniteMomentFubini`. The parent now carries `principalMomentSummability`, not a pre-proved Fubini identity.
+
+Evidence qualification: these are source proof candidates and have not been run on the authorized native worker. The `#print axioms` audit declarations are prepared but have not been executed. The actual AHVRPNT principal moment family still needs to instantiate `PrincipalAHVRMomentData` and `PrincipalMomentSummability` from the exact pinned donor package.
