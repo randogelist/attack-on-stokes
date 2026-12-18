@@ -90,7 +90,9 @@ theorem exists_ahvr_dyadic_atom (I : Finset Index) (p : Poly)
       congrFun hzero ⟨i, subset_jetClosure I hi⟩
   obtain ⟨j, hj⟩ := Function.ne_iff.mp hn
   refine ⟨j, ?_, hj⟩
-  have hstep : 0 + j.val + 1 ≤ (jetClosure I).card := by simpa only [zero_add] using j.isLt
+  have hstep : 0 + j.val + 1 ≤ (jetClosure I).card := by
+    rw [zero_add]
+    exact Nat.succ_le_of_lt j.isLt
   have hpow := pow_le_pow_right₀ (by decide : 1 ≤ (2 : ℕ)) hstep
   have he := powerAtomIndex_succ (by decide : 1 < (2 : ℕ)) 0 j.val
   omega
