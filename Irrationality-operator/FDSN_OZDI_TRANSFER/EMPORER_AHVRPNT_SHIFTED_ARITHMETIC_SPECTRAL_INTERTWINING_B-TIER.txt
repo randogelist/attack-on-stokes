@@ -406,3 +406,35 @@ The parent B-Tier active count remains as recorded in its own file.
 This child has its own five active WX obligations listed in Section 11.
 
 Remaining WX endpoints: 5
+
+
+# 11. Cross-branch Montgomery correction and exact AHVR shifted-channel adapter
+
+The pinned AHVRPrimeMoments source proves the primePowerMoment series is
+absolutely convergent for every Re(s)>1 and gives
+  eulerGerm_iteratedDeriv_eq_primePowerMoment
+at every such complex argument. Therefore the P-gradient transform
+  M_P(s)=sum_(k,m) a_(k,m)(-1)^m M_m(s+2k+3)
+is an exact finite linear combination of the actual principal AHVR
+primePowerMoment channels. This closes the arithmetic coefficient adapter,
+not the spectral intertwiner.
+
+The principal weak zero-counting theorem is only against each fixed
+f in C_c(R,R), via the width-to-zero response at 2+it. It does not
+currently supply the shifted P-dependent test, its noncompact transform,
+or the local square-pole boundary estimate for H_P. The central open
+endpoint remains the shifted-channel spectral intertwiner into the PFA
+receiver at every positive square.
+
+Montgomery ordinary closure gives a sharper prime-error envelope, but for
+fixed finite P and Re(s)>1 the relevant shifted Dirichlet series and kernel
+tails already converge absolutely; elementary psi(x)=O(x log x) suffices.
+Thus ordinary Montgomery is not needed for this fixed-P convergence step.
+Its possible value is uniformity across a family of P-dependent tests, which
+would require a new uniform-in-support theorem. AM128 could potentially
+supply that only after an exact grade/shift/test identification; its current
+three graded roots remain open.
+
+The homogenized relation-gradient identity <grad(P^h)(Z,1),(Z,1)>=0
+is an algebraic zero mode, but no source identifies it with AM128's M0(c).
+Do not treat the candidate as an actual grade until that map is constructed.
