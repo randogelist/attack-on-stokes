@@ -20,7 +20,6 @@ noncomputable section
 namespace FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
 
 open CX01OZDI
-open FDSNOZDIPrimeLift
 
 /-- The nth L-series summand of the principal logarithmic moment. -/
 def principalMomentTerm (r : ℕ) (s : ℂ) (n : ℕ) : ℂ :=
