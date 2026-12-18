@@ -137,3 +137,7 @@ close numerical independence or positive-t hypertranscendence transfer.
   records the exact counterexample showing why function-germ algebraic
   independence and a full-rank boundary Jacobian do not eliminate numerical
   boundary relations.
+
+- [C4_ADMISSION_NODE_PRELEAN.md](C4_ADMISSION_NODE_PRELEAN.md):
+  records the exact PAdmissionNode import closure, current witness-carrying
+  semantics, constructive inverse-Gram refactor, and CI admission gate.
