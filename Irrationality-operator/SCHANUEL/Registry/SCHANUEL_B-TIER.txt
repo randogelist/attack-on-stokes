@@ -1,5 +1,5 @@
 TARGET: CLASSICAL_SCHANUEL
-BRANCH: reorg/classical-schanuel-fdsp2-spine
+BRANCH: main
 MODE: B_TIER
 CLASSIFICATION: CX (universal conjecture)
 ACCEPTANCE: universal classical Schanuel only; lower bound n
