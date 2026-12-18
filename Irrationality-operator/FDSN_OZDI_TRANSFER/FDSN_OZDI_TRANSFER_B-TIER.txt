@@ -298,3 +298,26 @@ explain how it yields this consequence. Standard explicit-formula
 upper bounds do not provide the required Diophantine lower bound.
 This does not prove RH is insufficient; it identifies the missing
 strength. Sole WX remains evaluation faithfulness.
+
+P-FUNCTIONAL RECEIVER
+Use the existing OZDI P-functional
+H_P(z)=Σ_(n>=0) b_P(n)/(1-z/(n+1)^2).
+It has a simple pole at z=N² with residue -N² b_P(N-1).
+If H_P is locally bounded along z=N²+iy as y↓0, then
+yH_P(N²+iy)->0, while pole isolation gives
+yH_P(N²+iy)->iN²b_P(N-1). Hence every coefficient vanishes.
+Together with minimal relation, nonzero gradient, summability and
+prime-coordinate separation, this contradicts the hypothetical relation.
+Global functional rigidity is stronger than needed; pointwise local
+boundedness at each square is sufficient.
+
+LITERATURE-CX INTERFACE
+The unconditional Herglotz–Nevanlinna representation theorem and
+Hermite–Biehler theorem may be used if their hypotheses are independently
+proved for the actual P-functional or its specified entire-function pair.
+No Herglotz property is currently established for general P because
+b_P may be signed/complex. Classical RH or Dedekind RH alone does not
+imply local boundedness at the explicit square poles. A custom CX asserting
+that boundedness for every relation would be OZDI-strength and cannot be
+smuggled in as a standard literature input.
+See Spine/P_FUNCTIONAL_RECEIVER.md.
