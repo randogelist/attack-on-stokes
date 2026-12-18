@@ -115,6 +115,16 @@ structure KINGSInitialAnalyticAdapter (α : ℝ) (L : ℕ) : Prop where
 /-- On a rational phase whose denominator divides the progression
     modulus, the twisted logarithmic-derivative series is exactly the
     untwisted prime series. -/
+/-- The actual value-only KINGS logarithmic derivative attached to a
+    finite odd-zeta polynomial observable and factorial modulus j!. -/
+def oddZetaKingsLogDerivative
+    (f : OddZetaObservable) (j : ℕ) (σ : ℝ) : ℂ :=
+  kingsLogDerivativeSeries
+    (oddZetaEval f.1) (Nat.factorial j) (σ : ℂ)
+
+/-- On a rational phase whose denominator divides the progression
+    modulus, the twisted logarithmic-derivative series is exactly the
+    untwisted prime series. -/
 theorem kingsLogDerivativeSeries_eq_untwisted_of_rational
     (a : ℤ) (q L : ℕ) (hq : 0 < q) (hL : 0 < L)
     (hqL : q ∣ L) (s : ℂ) :
@@ -158,19 +168,5 @@ def concreteOddZetaObservableSystem : ObservableSystem :=
     (by
       intro f j a q hq hqdiv hL hvalue σ
       exact oddZetaKings_rationalPhaseCollapse f j a q hq hqdiv hvalue σ)
-
-/-- The actual value-only KINGS logarithmic derivative attached to a
-    finite odd-zeta polynomial observable and factorial modulus j!. -/
-def oddZetaKingsLogDerivative
-    (f : OddZetaObservable) (j : ℕ) (σ : ℝ) : ℂ :=
-  kingsLogDerivativeSeries
-    (oddZetaEval f.1) (Nat.factorial j) (σ : ℂ)
-
-/-- The concrete value-only observable system, now using the literal
-    factorial-progression prime Dirichlet series. -/
-def concreteOddZetaObservableSystem : ObservableSystem :=
-  oddZetaObservableSystem
-    (fun f j s => kingsProduct (oddZetaEval f.1) (Nat.factorial j) s)
-    oddZetaKingsLogDerivative
 
 end PAdmissionOZI
