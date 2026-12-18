@@ -1,0 +1,403 @@
+TARGET: PNT_DAI_OZDI_CONDITIONAL_CLOSURE
+FOLDER: DAI/
+BRANCH: main
+MODE: B_TIER
+PARENT: DAI / GENERALIZED_DIFFERENTIAL_ARITHMETIC_PNT
+RECEIVER: OZDI.Statement
+STATUS: CONDITIONAL CLOSURE DERIVED AS A THEOREM SCHEMA; analytical admission remains an explicit CX/WX
+EVIDENCE: exact downstream composition inspected in PreLean source; no new Lean compilation or worker result claimed
+NO UNCONDITIONAL OZDI CLAIM
+
+# PNT-DAI → OZDI — Conditional Closure
+
+## 0. Purpose
+
+This record closes the logical downstream implication from the
+PNT-DAI relation-sensitive moment-transfer endpoint to the existing
+numerical odd-zeta algebraic-independence receiver.
+
+It does not claim that a generalized prime number theorem by itself
+proves OZDI. The critical input is the relation-sensitive evaluation
+transfer: a hypothetical numerical polynomial relation must force the
+associated finite P-gradient prime-power moment transform to vanish
+throughout an open half-plane.
+
+The closure is deliberately arranged so that:
+- the generalized PNT hypotheses are explicit;
+- the relation-sensitive PNT-DAI output is explicit;
+- the principal moment reconstruction is a separate exact adapter;
+- Dirichlet coefficient recovery is a separate theorem;
+- the existing prime-row receiver is a separate arithmetic input;
+- the final OZDI theorem is a transparent conditional composition.
+
+Frozen endpoint:
+  PNT_DAI_OZDI_CONDITIONAL_CLOSURE
+
+## 1. Numerical target
+
+The canonical numerical family is
+  Z_(k,m) := iteratedDeriv m riemannZeta (2*k+3),
+  k,m in N.
+
+The target is the existing
+  OZDI.Statement
+from BKQRH_OZI/OZDI/Spine/Receiver.lean.
+
+Its statement is algebraic independence over Q of the full family
+  (Z_(k,m))_(k,m in N×N).
+
+Every polynomial relation involves only finitely many coordinates.
+Thus it is enough to rule out a nonzero relation P supported on a
+finite subset of N×N.
+
+Write:
+  a_(k,m)(P) := (∂P/∂X_(k,m))(Z),
+and
+  b_P(N) :=
+    sum_(k,m in supp(P))
+      a_(k,m)(P) * (-log(N+1))^m/(N+1)^(2*k+3).
+
+The canonical prime-power P-gradient transform is
+  M_P(s) :=
+    sum_(n>=2) Lambda(n)*b_P(n-1)*n^(-s).
+
+## 2. Conditional PNT foundation
+
+Let CX_PNT denote the selected conditional prime-reconstruction
+package actually required by the PNT-DAI derivation.
+
+It may contain:
+- classical RH for the principal zero geometry;
+- the corresponding principal von-Mangoldt prime-counting estimate;
+- Dirichlet GRH only for coefficient channels genuinely represented
+  by characters/progressions;
+- any separately stated generalized prime-phase estimate required
+  by the chosen differential-arithmetic phase class.
+
+Do not count RH and cofinal QQRH as independent conjectural strength
+when the pinned source identifies them as equivalent zero-location
+interfaces.
+
+Do not claim that classical RH or Dirichlet GRH alone implies
+arbitrary irrational polynomial-phase square-root cancellation.
+If the PNT-DAI derivation uses such an estimate, it must appear as an
+explicit additional CX with its Diophantine class, exponent and
+uniformity stated.
+
+The ordinary AHVRPNT principal fixed-test theorem is a source donor:
+  RawCharacterEstimate
+    -> boundaryPrimeEstimate_of_characterPNT
+    -> zeroCountingMeasure_from_primePowers_of_characterPNT.
+
+That theorem controls the ordinary principal response against each
+fixed compactly supported real test. It is not by itself the
+relation-sensitive P-gradient transfer defined below.
+
+## 3. Exact relation-sensitive PNT-DAI output
+
+For the principal logarithmic moment data D, define
+  pGradientMomentCombination(D,P,s)
+    :=
+      sum_(k,m) a_(k,m)(P)*(-1)^m
+        * D.moment(m,s+2*k+3).
+
+The required PNT-DAI admission statement is:
+
+  PNT_DAI_RELATION_MOMENT_ADMISSION(D):
+    for every finite polynomial P,
+    Relation(P) ->
+    for every s with Re(s)>1,
+      pGradientMomentCombination(D,P,s)=0.
+
+Here Relation(P) means that P vanishes when evaluated on the
+canonical numerical family Z_(k,m).
+
+The conditional derivation target is:
+
+  CX_PNT
+    -> PNT_DAI_RELATION_MOMENT_ADMISSION(D).
+
+This implication is the substantive analytical theorem. It must
+derive the relation-sensitive annihilation from the PNT-DAI
+arithmetic/spectral framework. It is not supplied by:
+- the definition of the moment combination;
+- finite Fubini;
+- AHVRPNT weak convergence for a fixed principal test;
+- RH alone without the required test-function/intertwining estimate;
+- the desired OZDI conclusion itself.
+
+The relation-sensitive moment admission is a stronger and more
+precise statement than a generic prime asymptotic. It is the exact
+interface needed by the already prepared coefficient-recovery
+receiver.
+
+## 4. Exact moment reconstruction adapter
+
+The inspected PreLean source defines:
+  PrincipalAHVRMomentData;
+  pGradientMomentCombination;
+  pGradientDirichletCoeff;
+  pGradientVonMangoldtTransform;
+  PGradientMomentReconstruction;
+  RelationImpliesMomentAnnihilation.
+
+The required exact reconstruction identity is:
+  pGradientMomentCombination(D,P,s)
+    =
+  pGradientVonMangoldtTransform(P,s)
+for Re(s)>1, where
+  pGradientDirichletCoeff(P,n)
+    = Lambda(n)*coefficient(P,n-1).
+
+The source file
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/Framework/
+    AHVRMomentInterchange.lean
+already decomposes the identity into:
+1. the single-row L-series term identity;
+2. the predecessor-index coefficient identity;
+3. finite linearity of LSeries.term;
+4. finite Fubini/interchange;
+5. the combined moment reconstruction.
+
+The canonical moment summability is derived from the unconditional
+von-Mangoldt L-series convergence and logarithmic multiplication.
+It is not a new AHVR or RH assumption.
+
+Evidence boundary:
+- the abstract moment adapter and on-paper pointwise/Fubini
+  derivations are present;
+- the intended identification with the actual AHVRPrimeMoments
+  source instance is still an external package-integration gate;
+- no new worker result is claimed for this record.
+
+## 5. Dirichlet coefficient recovery
+
+Assume:
+  M_P(s)=0 for every s with Re(s)>1,
+and the exact reconstruction
+  M_P(s)=LSeries(pGradientDirichletCoeff(P),s).
+
+The coefficient sequence is absolutely summable at s=2 by the
+finite shifted logarithmic-moment estimates.
+
+Uniqueness of convergent Dirichlet series then gives
+  pGradientDirichletCoeff(P,n)=0
+for every positive n.
+
+Since
+  pGradientDirichletCoeff(P,n)
+    = Lambda(n)*coefficient(P,n-1),
+we obtain, at every prime p,
+  Lambda(p)*coefficient(P,p-1)=0.
+
+But
+  Lambda(p)=log(p) != 0.
+Therefore
+  coefficient(P,p-1)=0
+for every prime p.
+
+This is the exact arithmetic output of relation-sensitive moment
+annihilation.
+
+## 6. Prime-row receiver
+
+The existing prime-coordinate identity identifies
+  coefficient(P,p-1)
+with the finite linear combination of prime rows
+  sum_(k,m in supp(P))
+    a_(k,m)(P)*(-log p)^m/p^(2*k+3).
+
+The required arithmetic receiver is:
+  PrimeRowsIndependent:
+    the finite family of rows
+      p |-> (-log p)^m/p^(2*k+3)
+    is linearly independent over C on the prime set.
+
+Under this input, vanishing of every prime coefficient forces
+  a_(k,m)(P)=0
+for every coordinate in the finite support.
+
+For a nonzero polynomial relation of minimal total degree over a
+characteristic-zero field, at least one evaluated partial derivative
+is nonzero. This is the standard minimal-relation gradient lemma.
+
+Hence the all-zero gradient contradicts minimality.
+
+The repository already has the corresponding receiver composition in
+  MomentPrimeRecovery.ozdi_of_relation_moment_admission.
+
+The exact prime-row source is a separate dependency. Its current
+native verification status must be reconciled against the exact
+source revision and worker receipt; source presence alone is not
+kernel evidence.
+
+## 7. Main conditional closure theorem
+
+The desired theorem has the following exact contract.
+
+Let D be the canonical principal moment data. Assume:
+
+  (A1) hRows : PrimeRowsIndependent;
+
+  (A2) hRecon : PGradientMomentReconstruction(D);
+
+  (A3) hPNT_DAI :
+       CX_PNT -> RelationImpliesMomentAnnihilation(D);
+
+  (A4) hCX : CX_PNT.
+
+Then:
+  OZDI.Statement.
+
+Proof composition:
+  hCX + hPNT_DAI
+    -> RelationImpliesMomentAnnihilation(D);
+
+  hRecon + moment annihilation
+    -> M_P(s)=0 for Re(s)>1;
+
+  L-series uniqueness
+    -> Lambda(n)*coefficient(P,n-1)=0;
+
+  prime specialization
+    -> coefficient(P,p-1)=0;
+
+  PrimeRowsIndependent
+    -> evaluated gradient(P)=0;
+
+  minimal-relation gradient
+    -> contradiction;
+
+  therefore OZDI.Statement.
+
+This is a genuine conditional closure: all downstream steps are
+explicit and the only PNT-DAI analytical admission is exposed as
+hPNT_DAI. It does not claim that hPNT_DAI has already been proved.
+
+## 8. Lean-facing theorem interface
+
+The existing source namespace is:
+  FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment.
+
+The exact downstream theorem already present is:
+  ozdi_of_relation_moment_admission
+    (hRows : PrimeRowsIndependent)
+    (D : PrincipalAHVRMomentData)
+    (hReconstruction : PGradientMomentReconstruction D)
+    (hAdmission : RelationImpliesMomentAnnihilation D) :
+    OZDI.Statement.
+
+The new closure wrapper should have the shape:
+
+  theorem ozdi_of_CX_PNT_DAI
+      (hRows : PrimeRowsIndependent)
+      (D : PrincipalAHVRMomentData)
+      (hReconstruction : PGradientMomentReconstruction D)
+      (hPNT_DAI : CX_PNT -> RelationImpliesMomentAnnihilation D)
+      (hCX : CX_PNT) :
+      OZDI.Statement :=
+    ozdi_of_relation_moment_admission
+      hRows D hReconstruction (hPNT_DAI hCX).
+
+The wrapper adds no axiom and no new proof principle. It simply
+binds the selected CX_PNT input to the relation-sensitive PNT-DAI
+transfer and feeds the result to the existing receiver.
+
+The actual implementation must use the exact current module paths
+and namespaces, then be checked on the authorized native Leaner
+worker. No local Lean execution is authorized.
+
+## 9. Alternative local-pole closure route
+
+The DAI B-Tier also develops a second receiver:
+  logarithmic-jet birational coordinates;
+  shifted logarithmic-derivative response;
+  RH separation of translated zero divisors;
+  local holomorphic-removability contradiction.
+
+That route has a different open analytical input:
+  P(Z)=0 -> local holomorphic removability of C_P(s)
+  at one translated nontrivial zero per active shift.
+
+It is not needed for the moment-to-prime coefficient closure in
+Sections 4–8. The two routes must not be silently identified:
+- moment route: relation -> open-half-plane transform annihilation;
+- pole route: relation -> local holomorphic removability.
+
+Either may eventually derive the other, but that equivalence requires
+a separate theorem.
+
+## 10. What is and is not closed
+
+Closed as a conditional composition:
+- moment annihilation implies Dirichlet coefficient vanishing;
+- prime specialization removes Lambda(p);
+- prime-row independence detects the nonzero minimal gradient;
+- the minimal-relation contradiction;
+- the final implication to OZDI.
+
+Still open:
+- derive PNT_DAI_RELATION_MOMENT_ADMISSION from CX_PNT;
+- identify the abstract principal moment data with the actual
+  AHVRPrimeMoments source in the consumer package;
+- reconcile and verify the exact PrimeRowsIndependent source;
+- prove the PNT-DAI evaluation-transfer theorem with the stated
+  normalization and test-function hypotheses.
+
+No claim is made that ordinary RH, the generalized PNT estimate,
+or principal AHVR weak convergence alone supplies the relation
+annihilation premise.
+
+## 11. CX / WX register
+
+CX-PNT-01:
+  selected classical RH / equivalent cofinal QQRH zero-location input.
+
+CX-PNT-02:
+  matched fixed-character prime-counting error estimate when used
+  by the AHVR principal reconstruction.
+
+CX-PNT-03:
+  any genuinely additional generalized irrational-phase estimate,
+  with explicit Diophantine class, exponent and uniformity.
+  It is not silently inferred from RH.
+
+WX-PNT-DAI-01:
+  derive relation-sensitive moment annihilation from CX_PNT and
+  the generalized PNT-DAI spectral/arithmetic machinery.
+
+WX-PNT-DAI-02:
+  attach the actual AHVRPrimeMoments source instance and prove the
+  consumer adapter at the pinned toolchain.
+
+WX-PNT-DAI-03:
+  reconcile PrimeRowsIndependent with its exact FDSP2/FDSN source
+  revision and obtain native worker evidence.
+
+These are child obligations of the existing DAI parent work packages.
+Do not add them as independent parent WX endpoints without updating
+the parent register.
+
+## 12. Evidence and status
+
+Mathematical status:
+  The downstream implication from relation-sensitive moment
+  annihilation to OZDI is derived on paper and has a matching
+  PreLean source composition.
+
+Conditional status:
+  CX_PNT + PNT_DAI_RELATION_MOMENT_ADMISSION
+  + exact moment reconstruction + prime-row independence
+  -> OZDI.
+
+Unproved analytical content:
+  CX_PNT -> PNT_DAI_RELATION_MOMENT_ADMISSION.
+
+Formal status:
+  existing downstream source inspected;
+  new wrapper not yet written or compiled;
+  no authorized worker request or result claimed.
+
+No unconditional OZDI conclusion.
+
+Remaining WX endpoints: 3
