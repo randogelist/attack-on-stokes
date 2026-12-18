@@ -77,6 +77,10 @@ evaluation character, since that would already be OZDI.
 Classical Schanuel is not part of the current FDSN_OZDI_TRANSFER acceptance
 criterion. Its existing source and dependency architecture are retained.
 
+## Frozen supporting bridge package
+
+[FDSP2_GP_HVR_ROYAL_COURT_INTERTWINER](FDSP2_GP_HVR_ROYAL_COURT_INTERTWINER/README.md) is frozen at the S01–S08 architecture level. It specifies the FDSP₂ → GP derived-measure → matrix HVR → pole-filtration/tail-rank → Royal Court full-carrier independence chain. Its classification is A-Tierable-potential; no S01–S08 endpoint is promoted to AX/BX or native-verified by the freeze. Differential-field transfer remains outside the package. The package does not change the active FDSN_OZDI_TRANSFER target or the repository-wide MMSM project goal.
+
 ## Other supporting programs
 
 | Directory | Role |
