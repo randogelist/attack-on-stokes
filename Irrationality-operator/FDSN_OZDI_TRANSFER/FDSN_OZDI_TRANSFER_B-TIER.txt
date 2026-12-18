@@ -1,785 +1,356 @@
+# FDSN_OZDI_TRANSFER — formal on-paper derivation and indexed Lean map
+
 TARGET: FDSN_OZDI_TRANSFER
 BRANCH: main
 MODE: B_TIER
-CLASSIFICATION: intermediate theorem program; no conjectural premise
-PARENT: FDSP2_HYPERTRANSCENDENCE -> FDSN_ARITHMETICS
-TERMINAL CONSUMER: OZDI.Statement
-CX_01: excluded
+PARENT: FDSP2_HYPERTRANSCENDENCE / FDSN_ARITHMETICS
+NUMERICAL TARGET: OZDI
+ACTIVE RH INPUT CANDIDATE: CLASSICAL_RH only
+DUAL HERMITE-BIEHLER: retired
+STATUS: structural equivalence derived on paper; RH transfer remains WX
+NO LEAN EXECUTION OR EVIDENCE PROMOTION IN THIS UPDATE
 
-FROZEN OBJECTIVE
-Derive AlgebraicIndependent Q (fun (k,m) => ζ^(m)(2*k+3)) for k,m>=0,
-equivalently all ζ^(m)(2k+1) for k>=1,m>=0.
+## 0. Logical typing — essential correction
 
-T0 — ODD_ZETA_DIRICHLET_ENCODING
-a_(k,m)(n)=(-log n)^m/n^(2k+3).
-D(a_(k,m))(s)=ζ^(m)(2k+3+s). For all k,m>=0 the series converges
-absolutely on Re(s)>-2, so s=0 is inside the common convergence domain;
-no analytic continuation is required for the target values.
-Status: exact encoding.
+There are three different objects:
 
-T1 — PRIME_VECTOR_INDEPENDENCE
-Finite family p -> (-log p)^m/p^(2k+3) is C-linearly independent.
-Proof: choose minimal k with nonzero coefficient and maximal m at that k;
-multiply by p^(2k+3); the leading nonzero polynomial in log p cannot be
-cancelled by higher-k terms O((log p)^M/p^2) along unbounded primes.
-Status: complete on paper.
+1. Full FDSN_ARITHMETICS: algebraic independence of selected
+   arithmetic functions in the Dirichlet-convolution algebra.
+2. FDSN_OZDI_ROWS: the target-specific linear-independence property
+   of the coefficient rows used by the OZDI gradient.
+3. OZDI: algebraic independence of the numerical complex values
+   ζ^(m)(2k+3).
 
-T2 — FDSN_GERM_INDEPENDENCE
-Apply the FDSN prime-coefficient criterion to the arithmetic functions.
-Use multiplicativity and uniqueness of Dirichlet-series coefficients to
-transfer algebraic independence to Dirichlet-series germs.
-Status: conditional on exact common domain/transform injectivity details;
-not a numerical-value theorem.
+The full generic FDSN endpoint is not definitionally or logically
+equivalent to numerical OZDI. Numerical evaluation is a character
+on the generated convolution algebra, and germ/algebraic independence
+does not imply injectivity of that evaluation character at s=0.
 
-T3 — EVALUATION_CHARACTER_ANALYSIS
-On the ℓ¹ Dirichlet-convolution algebra, χ₀(f)=Σ f(n) is a character.
-More generally χ_s is multiplicative on the common half-plane Re(s)>-2
-for the generated finite expressions. Absolute convergence and finite
-Cauchy products justify the identities; s=0 requires no continuation.
-Status: structurally established on paper; detailed formalization is
-supporting work, not the singular obstruction.
+The meaningful structural equivalence is:
 
-T4 — FDSN_OZDI_EVALUATION_FAITHFULNESS
-A polynomial relation among χ_0(a_(k,m)) must force its evaluated
-Dirichlet-gradient coefficient sequence to vanish coefficientwise.
-This cannot be inferred from germ independence: a nonzero analytic
-function may vanish at s=0. The evaluation character's kernel on the
-generated algebra is exactly the issue.
-Status: sole singular mathematical WX; no proof yet.
+  OZDI ↔ P-FUNCTIONAL ANNIHILATION.
 
-T5 — OZDI
-Conclude the numerical odd-zeta derivative family is algebraically
-independent over Q.
-Status: downstream of T4.
+The meaningful RH-conditional theorem is:
 
-NON-CIRCULARITY GUARD
-Do not assume χ_0 is injective on the generated algebra; that is equivalent
-to the desired finite OZDI assertion. Do not claim prime derivations descend
-to C under χ_0. Do not count generic specialization or nonzero germ as
-nonvanishing at s=0. CX_01 is not an allowed premise.
+  CLASSICAL_RH -> P-FUNCTIONAL ANNIHILATION
+  hence CLASSICAL_RH -> OZDI.
 
-EVIDENCE
-FDSN_ARITHMETICS: native work pass on its exact submitted revision, not a
-proof of evaluation faithfulness.
-OZDI R48 archive: historical candidate derivation, not current verified
-Lean source closure.
-No compilation or kernel verification of FDSN_OZDI_TRANSFER is claimed.
+Do not state CLASSICAL_RH -> (full FDSN_ARITHMETICS ↔ OZDI).
+If the name FDSN_OZDI_TRANSFER is used for a biconditional, it must
+be defined as the target-specific receiver package, in which case
+the biconditional is structural and the substantive RH obligation
+is still RH -> PFA. Avoid a circular definition that packages OZDI
+inside the name of the transfer endpoint.
 
-Remaining WX endpoints: 1
+## 1. Canonical numerical setup
 
-STRUCTURAL RESULT — EVALUATION CHARACTER
-For each generator a_(k,m), sum_n |a_(k,m)(n)| < infinity. The ℓ¹
-arithmetic functions form a Banach algebra under Dirichlet convolution,
-and χ₀(f)=sum_n f(n) is a unital algebra character:
-χ₀(f*g)=χ₀(f)χ₀(g). Also χ₀(a_(k,m))=ζ^(m)(2k+3).
-Thus OZDI is exactly triviality of ker(χ₀) on the Q-subalgebra generated
-by all a_(k,m).
+Let
 
-PRIME DERIVATION DESCENT OBSTRUCTION
-For E_p(f)(n)=v_p(n)f(n) and
-D_p(f)(n)=(1+v_p(n))f(pn), absolute convergence gives
-χ₀(D_p f)=χ₀(E_p f).
-But D_p does not preserve ker χ₀ in general: f=δ_p-δ_1 has χ₀(f)=0
-while χ₀(D_p f)=1. Therefore the prime derivations do not automatically
-induce derivations after numerical evaluation. This blocks the naive
-descent argument; it is not a counterexample to OZDI.
+  J = ℕ × ℕ,
+  x_(k,m) = ζ^(m)(2k+3),
+  Poly = MvPolynomial J ℚ,
+  ev(P) = P((x_(k,m))_(k,m)),
+  Relation(P) := ev(P)=0,
+  gradient(P,(k,m)) := ev(∂P/∂X_(k,m)).
 
-Detailed proof: Spine/EVALUATION_CHARACTER_OBSTRUCTION.md.
+All polynomials have finite support.
 
-CHARACTER-ORBIT DEVELOPMENT
-Define T_t f(n)=n^(-t)f(n). Then T_t is a convolution algebra endomorphism,
-T_s T_t=T_(s+t), and χ₀(T_t f)=χ_t(f). On a weighted domain its generator
-A f(n)=-(log n)f(n) is a derivation. The exact commutator is
-[A,D_p]=(log p)D_p, and χ_t(D_p f)=p^t χ_t(E_p f).
-This covariance is a new structural identity but does not imply orbit
-rigidity from a single zero at t=0.
+OZDI is injectivity of ev, equivalently:
 
-POSITIVE-CONE PARTIAL RESULT
-The sign-normalized values (-1)^m ζ^(m)(2k+3) are strictly positive.
-Thus every nonzero rational polynomial in these variables with all
-coefficients nonnegative (or all nonpositive) has nonzero value.
-Mixed-sign polynomial relations remain unresolved.
+  ∀ P : Poly, Relation(P) -> P=0.
 
-REFINED SINGULAR ROUTE
-FDSN_CHARACTER_ORBIT_RIGIDITY: prove a hypothetical kernel element
-Q(a) with χ₀(Q(a))=0 has χ₀(T_t Q(a))=0 on an interval, or supply
-another independent arithmetic rigidity mechanism. This is only a
-sufficient route; no such orbit propagation is proved.
+## 2. Minimal-relation gradient lemma
 
-ORBIT TAYLOR FORMULA
-For A f(n)=-(log n)f(n), A(a_(k,m))=a_(k,m+1). Let δ be the
-polynomial derivation δX_(k,m)=X_(k,m+1). Then
-G_P^(r)(0)=χ₀((δ^r P)(a)) for every finite r, with G_P(t)=χ₀(T_tP(a)).
-This is justified by absolute local uniform convergence on Re(t)>-2.
+Assume OZDI fails. Choose a nonzero relation P of minimal total
+degree. Then
 
-CORRECTION — ZERO PROPAGATION IS NOT DERIVED
-G_P(0)=0 gives only the zeroth Taylor coefficient. Minimal degree does
-not force higher orbit derivatives to vanish because δ preserves total
-polynomial degree. The implication G_P(0)=0 => G_P≡0 is still an
-unproved special arithmetic rigidity assertion and cannot be inferred
-from the commutator or germ independence. The sole WX remains the
-nonvanishing of χ₀(P(a)) for every nonzero finite rational polynomial P.
+  ∃(k,m), gradient(P,(k,m)) ≠ 0.
 
-CHARACTER-SPACE TANGENCY
-Let R=Q[X_(k,m)] and ev₀(X_(k,m))=ζ^(m)(2k+3). FDSN gives
-injectivity of the abstract substitution X_(k,m)↦a_(k,m) into the
-Dirichlet-convolution algebra. OZDI is injectivity of ev₀ itself.
-For δX_(k,m)=X_(k,m+1), the orbit satisfies
-G'_P(t)=ev_t(δP), and λ=ev₀∘δ is a tangent derivation at ev₀.
-If I=ker(ev₀) were δ-stable, every orbit Taylor coefficient of P∈I
-would vanish, giving G_P≡0 and contradicting germ independence.
-But δ-stability is not established and is a strong arithmetic assertion.
+Proof: if all evaluated partial derivatives were zero, choose a
+nonzero formal partial derivative of P. Characteristic zero ensures
+one exists for a nonconstant polynomial. It has strictly smaller
+total degree and evaluates to zero, contradicting minimality.
+A nonzero constant cannot evaluate to zero.
 
-FINITE-ORDER CONTACT DICHOTOMY
-A hypothetical nonzero P with ev₀(P)=0 either has a transverse zero
-(ev₀(δP)≠0), or has higher-order contact. If the first nonzero
-ev₀(δ^r P) occurs at finite r, the orbit has a finite-order zero,
-which is compatible with germ independence. Only infinite-order
-contact is ruled out by germ independence. The orbit route therefore
-requires exclusion of every finite-order algebraic contact.
+This is the polynomial-descent step. It is independent of RH.
 
-SINGULAR TARGET REFINED
-FDSN_ORBIT_TRANSVERSALITY_EXCLUSION is a descriptive name for the
-required OZDI conclusion, not a closed sublemma. A useful next subproblem
-is a quantitative arithmetic restriction on the first nonzero orbit
-derivative at a hypothetical relation. No such restriction is currently
-proved. Sole WX remains numerical evaluation faithfulness.
+## 3. Exact coefficient sequence
 
-TWO-PART PROOF ARCHITECTURE: INITIAL CONDITION + INDUCTION LAW
+For n≥0 define
 
-For a finite polynomial P in the abstract generators X_(k,m), define
-δX_(k,m)=X_(k,m+1), P_r=δ^r P, and
-c_r=ev₀(P_r)=G_P^(r)(0).
+  b_P(n) =
+    Σ_(k,m)∈P.vars gradient(P,(k,m))
+       (-log(n+1))^m/(n+1)^(2k+3).
 
-Initial condition:
-  P != 0 and c_0=ev₀(P)=0,
-where P is a hypothetical numerical relation. Minimal-degree choice
-provides a nonzero evaluated polynomial gradient in characteristic zero.
-The FDSN prime-vector lemma detects that gradient at some prime.
+The sum is finite. Since every denominator exponent is at least 3,
+each term is absolutely summable in n, hence
 
-Induction condition:
-Find an independently proved relation among the c_r (or among the
-corresponding prime-coordinate witnesses) such that
+  Σ_(n≥0) |b_P(n)| < ∞.
 
-  c_0=...=c_r=0 => c_(r+1)=0.
+The canonical Lean source defines coefficient P n with this formula.
 
-If this holds for every r, induction gives c_r=0 for all r. Analyticity
-then gives G_P=0 identically, contradicting germ algebraic independence.
+## 4. Nonzero coefficient witness — use the existing natural-index result
 
-CRITICAL LIMITATION:
-The induction law is not currently established. The identity
-c_(r+1)=ev₀(δ^(r+1)P) is only a definition, not a recurrence. The
-commutator [A,D_p]=(log p)D_p does not by itself imply the induction law.
-Nor does minimal polynomial degree: δ preserves total polynomial degree.
-The prime derivations do not descend through χ₀ in general.
+The current canonical OZDI source has:
 
-Thus the proof has been split conceptually into:
-  I0: the initial relation and nonzero gradient/witness;
-  I1: the missing zero-propagation induction law.
-I0 is available under the hypothetical relation. I1 remains the sole
-singular WX and must be derived without assuming OZDI or CX_01.
+  SeparationBridge :=
+    ∀ P, (∃ i, gradient P i ≠ 0)
+      -> ∃ n, coefficient P n ≠ 0.
 
-A useful refinement is to seek a finite-order recurrence
-  c_(r+d) = sum_(j<d) q_(r,j)c_(r+j)
-with coefficients q_(r,j) determined independently of the unknown
-relation P. Such a recurrence would propagate d consecutive zero
-initial values. It must be proved for the specific FDSN character orbit;
-it cannot be postulated from analyticity alone.
+The source file S02b_Separation.lean contains a detailed candidate
+proof separation_derived. It chooses the least first index k with
+a nonzero gradient coordinate and the greatest second index m at
+that k. It then chooses a sufficiently large integer x=n+1 so that
+the normalized leading term dominates all remaining finitely many
+terms. The proof uses:
+- leading_index_exists;
+- gradient_mem_vars;
+- separation_higher_index_bound;
+- separation_lower_degree_bound;
+- separation_small_tail;
+- normalized_leading_term;
+- finite_tail_bound.
 
-PROPAGATION REDUCTION
-Let R=Q[X_(k,m)], δX_(k,m)=X_(k,m+1), ev₀(X_(k,m))=ζ^(m)(2k+3),
-and I=ker(ev₀). The rule ev₀(P)=0 => ev₀(δP)=0 for all P is
-equivalent to δ(I)⊆I. Equivalently, δ descends to a derivation on R/I,
-the numerical algebra generated by the odd-zeta derivatives. This is
-the exact differential-ideal formulation, not a proof of propagation.
+This gives an integer N=n+1≥1 with
 
-Every individual P has finite support, so the first step P -> δP is
-finite-variable. Repeated shifts generally expand the variable set
-indefinitely. A finite recurrence or finite-dimensional δ-stable module
-would be needed to close the induction; none is currently known.
+  b_P(N-1) ≠ 0.
 
-CORRECTION
-Minimal polynomial degree does not imply δP is another relation.
-The orbit may meet a rational algebraic hypersurface transversely:
-ev₀(P)=0 while ev₀(δP)≠0. Thus the proposed blanket zero-propagation
-rule is precisely the missing arithmetic assertion, not a formal
-consequence of the initial relation. The active singular WX remains
-evaluation faithfulness; propagation is one proposed route.
+CORRECTION: the existing separation_derived theorem produces an
+arbitrary natural index n, not necessarily a prime. The P-functional
+only requires a positive integer square pole. Therefore the exact
+OZDI receiver does not need a prime-restricted q-row theorem. The
+prime-row formulation can remain a separate FDSN specialization,
+but it is not needed for this P-functional contradiction.
 
-NO FINITE SHIFT CLOSURE IN THE FREE POLYNOMIAL ALGEBRA
-Let R=Q[X_(k,m)] and δX_(k,m)=X_(k,m+1). For any nonconstant
-P∈R, let M be its largest derivative index and choose k₀ with
-∂P/∂X_(k₀,M)≠0. For every r,
-∂(δ^rP)/∂X_(k₀,M+r)=∂P/∂X_(k₀,M)≠0.
-Thus δ^rP has a new top-index variable absent from all δ^jP, j<r.
-Consequently {δ^rP:r≥0} is Q-linearly independent and no finite-
-dimensional δ-invariant Q-subspace of R contains a nonconstant P.
-On-paper proof: Spine/NO_FINITE_SHIFT_CLOSURE.md.
+This is simpler than forcing the FDSP2 twistedRow theorem to match
+q_(k,m). Keep the direct natural-index separation as the primary
+OZDI witness unless the prime-index FDSN specialization is needed
+for a separate result.
 
-This rules out finite-dimensional shift closure before numerical
-evaluation. It does not rule out an arithmetic recurrence among the
-numbers c_r(P)=ev₀(δ^rP), which would be a separate and substantial
-theorem. A quotient by ker(ev₀) cannot be used unless its δ-stability
-is independently proved, since that is the propagation target itself.
+## 5. P-functional and exact residue
 
-CORRECTION TO THE FINITE-MODULE SEARCH
-Do not seek a finite-dimensional δ-stable subspace inside the free
-polynomial algebra. Any viable recurrence must arise after evaluation,
-from an independently established quotient/module, or from a direct
-character nonvanishing estimate. The sole WX remains evaluation
-faithfulness.
+Define
 
-EVALUATED ORBIT MOMENT REDUCTION
-For a finite polynomial P, let b_P be its Dirichlet-convolution
-coefficient sequence. Then G_P(t)=Σ_n b_P(n)n^(-t) is holomorphic
-on Re(t)>-2 and
-c_r(P)=G_P^(r)(0)=Σ_n b_P(n)(-log n)^r.
-Thus propagation is a special logarithmic moment problem:
-Σ_n b_P(n)=0 must force all higher logarithmic moments to vanish.
-All-moment vanishing does imply b_P=0 by analyticity and uniqueness of
-Dirichlet coefficients, hence P=0 by FDSN independence. Zeroth-moment
-vanishing alone does not do so for general complex measures.
-For 0<ρ<2, Cauchy gives |c_r(P)|≤r! M_ρ(P)ρ^(-r), an upper bound
-but not a recurrence. See Spine/EVALUATED_ORBIT_MOMENTS.md.
-The sole WX is now explicitly a special arithmetic logarithmic
-moment-rigidity statement for coefficient sequences b_P arising from
-the odd-zeta derivative generators.
+  H_P(z) =
+    Σ_(n≥0) b_P(n)/(1-z/(n+1)^2).
 
-DEDEKIND RH BRIDGE AUDIT
-Dedekind ζ_K has an Euler product and nonnegative ideal-counting
-coefficients; -ζ'_K/ζ_K has generalized von Mangoldt coefficients.
-The FDSN polynomial Dirichlet coefficients b_P are generally signed
-finite convolution combinations and have no established Euler product.
-All target values ζ^(m)(2k+3) are already in the absolute-convergence
-region. Dedekind RH therefore does not directly imply their polynomial
-nonvanishing.
+The canonical source defines this as PFunctional.
 
-A genuine indirect route would require an explicit adapter expressing
-F_P or its summatory coefficients through Dedekind zeta functions or
-their explicit formulas, plus a lower-bound/sign argument at s=0.
-No such adapter or lower bound is currently available. Keep Dedekind RH
-as an optional analytic provider, not a premise. See
-Spine/DEDEKIND_RH_BRIDGE_AUDIT.md.
+At z=(N+1)^2, isolate the n=N term. Its residue is
 
-EULER-PRODUCT ADAPTER TEST
-For each k,m, ζ^(m)(2k+3+s) is the m-th parameter derivative at
-u=0 of ζ(2k+3+s+u), whose Euler product is absolutely convergent
-near s=u=0. For a finite monomial product, assign an independent
-parameter to each factor; the monomial is a mixed derivative of a
-finite product of ζ Euler products. A polynomial P is a finite sum
-of such differentiated Euler products.
+  Res_(z=(N+1)^2) H_P(z)
+    = -(N+1)^2 b_P(N).
 
-This does not generally produce a Dedekind zeta ζ_K for a number
-field K: the shifted local factors do not encode a single prime-ideal
-splitting law, and the finite sum need not have an Euler product.
-The logarithmic Euler expansion
-log ζ(w)=Σ_pΣ_{r≥1}p^(-rw)/r gives prime-power moment coordinates,
-and ζ derivatives are Bell-polynomial expressions in those moments.
-This is a concrete adapter for analysis, but Dedekind RH gives no
-uniform lower bound for arbitrary signed polynomial combinations at
-s=0. See Spine/EULER_PRODUCT_ADAPTER.md.
+The off-diagonal terms are holomorphic locally near that square,
+using the square-gap estimates and coefficient summability.
 
-PRIME-POWER BELL EXPANSION
-For Re(w)>1 let L_r(w)=(d^r/dw^r)log ζ(w). Then
-L_r(w)=(-1)^r Σ_(n>=2)Λ(n)(log n)^(r-1)n^(-w), supported on prime
-powers. Repeated differentiation gives
-ζ^(m)(w)=ζ(w) B_m(L_1(w),...,L_m(w)), with B_m the complete
-exponential Bell polynomial. Thus each fixed polynomial P in the
-odd-zeta derivatives has an exact finite prime-power moment
-representation. RH can improve estimates for truncated prime-power
-sums and tails, but does not supply the required lower bound against
-arbitrary signed cancellation. See Spine/PRIME_POWER_BELL_RH_BARRIER.md.
+Therefore:
 
-STRENGTH TEST
-OZDI includes the singleton (k,m)=(0,0), hence implies
-transcendence of ζ(3). Apéry proves irrationality, not transcendence;
-ζ(3) transcendence remains open. Any proposed Dedekind-RH route must
-explain how it yields this consequence. Standard explicit-formula
-upper bounds do not provide the required Diophantine lower bound.
-This does not prove RH is insufficient; it identifies the missing
-strength. Sole WX remains evaluation faithfulness.
+  H_P ≡ 0 -> ∀N, b_P(N)=0.
 
-P-FUNCTIONAL RECEIVER
-Use the existing OZDI P-functional
-H_P(z)=Σ_(n>=0) b_P(n)/(1-z/(n+1)^2).
-It has a simple pole at z=N² with residue -N² b_P(N-1).
-If H_P is locally bounded along z=N²+iy as y↓0, then
-yH_P(N²+iy)->0, while pole isolation gives
-yH_P(N²+iy)->iN²b_P(N-1). Hence every coefficient vanishes.
-Together with minimal relation, nonzero gradient, summability and
-prime-coordinate separation, this contradicts the hypothetical relation.
-Global functional rigidity is stronger than needed; pointwise local
-boundedness at each square is sufficient.
+The reverse implication is immediate by termwise zero.
 
-LITERATURE-CX INTERFACE
-The unconditional Herglotz–Nevanlinna representation theorem and
-Hermite–Biehler theorem may be used if their hypotheses are independently
-proved for the actual P-functional or its specified entire-function pair.
-No Herglotz property is currently established for general P because
-b_P may be signed/complex. Classical RH or Dedekind RH alone does not
-imply local boundedness at the explicit square poles. A custom CX asserting
-that boundedness for every relation would be OZDI-strength and cannot be
-smuggled in as a standard literature input.
-See Spine/P_FUNCTIONAL_RECEIVER.md.
+## 6. Exact scaled boundary limit
 
-HERGLOTZ / HERMITE-BIEHLER TEST
-Let S(z)=sin(π√z)/(π√z)=Π_(N≥1)(1-z/N²) and T_P=S H_P.
-Then T_P is real entire when b_P is real and ℓ¹. The quotient H_P=T_P/S
-has residue -N²b_P(N-1) at N².
-For real coefficients, H_P is Herglotz iff every b_P(n)≥0; it is
-anti-Herglotz iff every b_P(n)≤0. This follows both from the sign of
-Im(1/(1-z/N²)) in the upper half-plane and the fixed sign of atoms in
-the Herglotz representation. The general gradient sequence can have
-mixed signs, so this does not cover arbitrary relations. Moreover,
-Herglotz functions are allowed to have real poles; the property alone
-does not give the boundary boundedness needed for residue recovery.
-The Hermite-Biehler theorem applies to E_P=S+iT_P only after proving
-its zero-location/interlacing or equivalent upper-half-plane inequality.
-The old dual weak-HB route requires both S(1+iH_P) and S(1-iH_P)
-to satisfy the weak reflection inequalities; together these force
-|1+iH_P|=|1-iH_P|, hence Im H_P=0 and H_P constant. Those two
-inequalities are not consequences of the standard theorem and remain
-to be derived from an independent CX or coefficient structure.
-See Spine/HERMITe_BIEHLER_HERGlOTZ_TEST.md.
+For any ℓ¹ sequence b:ℕ₀→ℂ define
 
-P-FUNCTIONAL / FDSN / DEDEKIND ENTRYPOINT RECONCILIATION
-The P-functional is the existing OZDI receiver in
-BKQRH_OZI/CX_01_OZDI/Spine/S03_LocalFunctional.lean:
-H_P(z)=Σ_(n≥0) coefficient(P,n)/(1-z/(n+1)^2).
-Its strong zero condition is FunctionalAnnihilation:
-Relation(P) -> ∀ z, H_P(z)=0. The historical R48 candidate records
-FunctionalAnnihilation ↔ OZDI.Statement; it remains uncompiled and
-must not be treated as verified.
+  H(z)=Σ_(n≥0)b(n)/(1-z/(n+1)^2).
 
-FDSN entrypoint:
-  import FDSN_ARITHMETICS.main
-  package Irrationality-operator / library FdsnArithmetics.
-Use FDSN_ARITHMETICS_PRIME_DERIVATION and
-FDSN_ARITHMETICS_PRIME_CRITERION as the abstract arithmetic tools.
-For the OZDI gradient define q_(k,m)(r)=(-log r)^m/r^(2k+3).
-Since coefficient(P,n)=Σ_i gradient(P,i)q_i(n+1), the prime
-asymptotic separation yields a prime r with coefficient(P,r-1)≠0.
-Do not identify q_(k,m) with FDSP2's twistedRow family without a
-proved specialization map. The direct finite prime-independence lemma
-is sufficient for the coefficient witness; the generic FDSN criterion
-is an additional algebraic strengthening.
+For every N≥0,
 
-Dedekind RH entrypoint:
-  import DedekindRHResearch
-  package The_end_of_rh / library DedekindRHResearch.
-The explicit premise is
-  TheEndOfRH.ResearchAxioms.RE_DEDEKIND_RH :
-    TheEndOfRH.ALL_FIELD_DEDEKIND_RH.
-This is an admitted opt-in CX, not a theorem proved by the native pass.
-The historical source-bound native work pass confirms compilation of
-the axiom-relative root only. It also descends to classical RH with
-the separate RHAX06 cyclotomic factorization provider.
+  lim_(y↓0) y H((N+1)^2+i y)
+    = i (N+1)^2 b(N).
 
-Dedekind RH may supply prime-power estimates or real-zero geometry of
-a completed Dedekind zeta after a proved adapter. No such adapter to
-P-dependent DualWeakHB or BoundaryBounded currently exists. The
-P-dependent DualWeakHB condition is not a literature CX and must not
-be assumed as one. The existing sine factor rrSine is a separate
-real-entire factor; replacing it by a completed Dedekind xi function
-would require re-proving the square-pole cancellation and receiver.
+Proof: the diagonal term is exactly i(N+1)^2 b(N). For n≠N,
+the square-gap estimate gives
 
-No cross-package Lake dependency or import was added. The two
-entrypoints currently live in separate Lake packages; a combined
-native target needs an explicit package dependency/module-glob plan.
+  | y (n+1)^2 b(n) /
+      ((n+1)^2-(N+1)^2-i y) |
+    ≤ y (N+2)|b(n)|.
 
-See Spine/P_FUNCTIONAL_FDSN_DEDEKIND_ENTRYPOINTS.md.
+Summing the off-diagonal terms bounds their total by
+y(N+2)Σ_n|b(n)|, which tends to zero.
 
-CURRENT ACTIVE WX REGISTER
-WX01 — P-functional analytic admission / evaluation faithfulness:
-derive a literature-CX or unconditional FDSN/FDP2-backed theorem that
-forces the required P-functional zeroness (equivalently a sufficient
-boundary or dual-HB receiver) for every hypothetical numerical relation.
-FDSN prime-coordinate separation supplies the nonzero pole witness.
-Dedekind RH is an admissible explicit CX input, but its adapter to the
-P-dependent receiver is not established. The exact R48 equivalence and
-current Lean candidate are not native-verified.
+Consequently, local boundedness at a square forces the
+corresponding coefficient to vanish. The quantitative source
+interface is BoundaryEstimateBridge; it is derived from
+boundaryKernel_tsum_estimate_of_summable.
 
-No cross-package Lake imports have been changed. No Lean compilation or
-evidence promotion was performed in this update.
+## 7. Structural equivalence: OZDI iff FunctionalAnnihilation
+
+Define
+
+  PFA :=
+    ∀ P : Poly, Relation(P) ->
+      ∀ z : ℂ, PFunctional(P,z)=0.
+
+### OZDI -> PFA
+
+Assume OZDI. Then evalP is injective. For any relation P,
+evalP P=0=evalP 0, so P=0. Its gradient and all coefficients
+are zero; hence PFunctional(P,z)=0 for every z.
+
+This direction already appears as annihilation_of_ozdi in
+R05_FunctionalAnnihilation.lean.
+
+### PFA -> OZDI
+
+Assume PFA and suppose OZDI fails. By minimality, choose a
+nonzero relation P with a nonzero evaluated gradient. The
+separation result gives N with coefficient(P,N)≠0. The residue
+at (N+1)^2 is therefore nonzero, so PFunctional(P,·) cannot
+vanish identically. This contradicts PFA.
+
+Alternatively, use the exact scaled boundary limit: PFA gives
+boundary boundedness with C=0, and the limit forces coefficient(P,N)=0.
+
+Therefore
+
+  OZDI ↔ PFA.
+
+This is the central on-paper equivalence. It uses no RH assumption.
+
+## 8. RH-conditional theorem — what is actually open
+
+The minimal RH input matching the current construction is
+
+  CLASSICAL_RH := _root_.RiemannHypothesis.
+
+The completed-zeta functional equation and Hadamard product are
+unconditional. RH supplies the critical-line location of nontrivial
+zeros. The missing theorem is a relation-sensitive analytic transfer:
+
+  RH_TO_PFA:
+    CLASSICAL_RH -> PFA.
+
+Together with Section 7 this gives
+
+  CLASSICAL_RH -> OZDI.
+
+The single-prime/single-square boundary estimate is not an independent
+routine RH error bound. Given the exact scaled limit, it forces the
+coefficient to vanish. Since Section 4 supplies a nonzero coefficient
+under a hypothetical relation, deriving that boundedness from RH
+would already prove the desired contradiction. The actual work is
+therefore to derive a new relation-sensitive identity from the
+completed-zeta zero representation, not merely sharpen prime-counting
+errors.
+
+## 9. Anchored indexed endpoint map for later Lean work
+
+The following IDs are stable source anchors. Proposed BR modules are
+new targets, not existing declarations.
+
+### RH anchors
+
+| ID | Source anchor | Declaration / role | Status |
+|---|---|---|---|
+| RH-01 | The_end_of_rh/RiemannHypothesis/Statement.lean | TheEndOfRH.CLASSICAL_RH := _root_.RiemannHypothesis | Literal classical RH |
+| RH-02 | The_end_of_rh/DedekindRH/ResearchAxiom.lean | RE_DEDEKIND_RH | Optional admitted broader CX |
+| RH-03 | The_end_of_rh/DedekindRH/ResearchDownwards.lean | RE_DEDEKIND_RH_TO_CLASSICAL_RH | Conditional extraction using RHAX06 |
+| RH-04 | The_end_of_rh/DedekindRH/ResearchLiteral.lean | RE_DEDEKIND_LITERAL_CLOSURE | Optional literal downstream package |
+| RH-05 | The_end_of_rh/DEDEKIND_RESEARCH_NATIVE_WORK_PASS.md | Source-bound work pass at 58ec124... | Axiom-relative compilation only |
+
+Lean minimization: use RH-01 directly. Do not import the full
+Dedekind research root merely to obtain classical RH. If using RH-03,
+the admitted Dedekind premise and RHAX06 are additional assumptions.
+
+### FDSN anchors
+
+| ID | Source anchor | Declaration / role | Status |
+|---|---|---|---|
+| FD-01 | Irrationality-operator/FDSN_ARITHMETICS/main.lean | Canonical FDSN root | Source |
+| FD-02 | Irrationality-operator/FDSN_ARITHMETICS/Spine/PrimeDerivations.lean | FDSN_ARITHMETICS_PRIME_DERIVATION, primeDerivation_leibniz, primeDerivation_extract | Source |
+| FD-03 | Irrationality-operator/FDSN_ARITHMETICS/Spine/ArithmeticCriterion.lean | FDSN_ARITHMETICS_PRIME_CRITERION | Generic arithmetic-function criterion |
+| FD-04 | Irrationality-operator/FDSN_ARITHMETICS/Spine/FDSP2Application.lean | FDSN_ARITHMETICS_FDSP2_PRIME_ROWS, row algebraic independence, germ application | Applies to twistedRow, not directly q_(k,m) |
+| FD-05 | Irrationality-operator/FDSN_ARITHMETICS/Spine/RelativeRank.lean | Relative field and rank endpoints | Source |
+| FD-06 | Irrationality-operator/FDSN_ARITHMETICS/PRELEAN_AUDIT.md | Native/evidence audit | Native execution NOT PERFORMED; status UNKNOWN |
+| FD-07 | Irrationality-operator/FDSN_ARITHMETICS/README.md | Scope and dependency boundary | No RH premise |
+
+The generic FDSN package is a parent arithmetic foundation, not a
+direct replacement for the OZDI natural-index separation theorem.
+The q-family specialization can be added later if useful; it is not
+a prerequisite for the P-functional proof as currently formulated.
+
+### Canonical OZDI anchors
+
+| ID | Source anchor | Declaration / role | Status |
+|---|---|---|---|
+| OZ-01 | BKQRH_OZI/CX_01_OZDI/Spine/S00_Native.lean | Index, Poly, evalP, Relation, gradient | Canonical setup |
+| OZ-02 | BKQRH_OZI/CX_01_OZDI/Spine/S01_MinimalRelation.lean | MinimalRelationBridge, PolynomialDescentBridge, minimal_relation_of_descent | Candidate; polynomial API facts included |
+| OZ-03 | BKQRH_OZI/CX_01_OZDI/Spine/S02_DirichletGradient.lean | coefficient, SeparationBridge, SummabilityBridge | Definitions/interfaces |
+| OZ-04 | BKQRH_OZI/CX_01_OZDI/Spine/S02a_Summability.lean | quadratic_majorant_derived, summability_derived | Candidate proof body |
+| OZ-05 | BKQRH_OZI/CX_01_OZDI/Spine/S02b_Separation.lean | separation_derived : SeparationBridge | Candidate proof body; witness is natural n, not necessarily prime |
+| OZ-06 | BKQRH_OZI/CX_01_OZDI/Spine/S03_LocalFunctional.lean | PFunctional, FunctionalRigidity, BoundaryBounded, bounded_of_rigidity | Definitions and one derived implication |
+| OZ-07 | BKQRH_OZI/CX_01_OZDI/Spine/S04b_PointwiseKernel.lean | square_gap | Candidate kernel lemma |
+| OZ-08 | BKQRH_OZI/CX_01_OZDI/Spine/S04c_KernelAssembly.lean | boundaryKernel_offdiag, boundaryKernel_tsum_estimate_of_summable | Candidate kernel estimates |
+| OZ-09 | BKQRH_OZI/CX_01_OZDI/Spine/S04d_BoundaryBridge.lean | scaled_functional_tsum, boundary_estimate_derived | Candidate boundary bridge |
+| OZ-10 | BKQRH_OZI/CX_01_OZDI/Spine/R05_FunctionalAnnihilation.lean | FunctionalAnnihilation, annihilation_of_ozdi, rigidity_of_annihilation | Candidate receiver |
+| OZ-11 | BKQRH_OZI/CX_01_OZDI/Spine/S04_MomentRecovery.lean | BoundaryEstimateBridge, coefficient_zero_of_bounded | Candidate coefficient recovery |
+| OZ-12 | BKQRH_OZI/CX_01_OZDI/CHECKPOINT_R48.md | Historical OZDI iff FunctionalAnnihilation claim | Explicitly uncompiled; rederive/check |
+| OZ-13 | Irrationality-operator/FDSN_OZDI_TRANSFER/Spine/SINGLE_PRIME_RECEIVER.md | General single-square scaled limit | On-paper derivation |
+| OZ-14 | Irrationality-operator/FDSN_OZDI_TRANSFER/Spine/COMPLETED_ZETA_MULTI_GRH_REDUCTION.md | Completed-zeta identities | On-paper analytic exploration |
+
+R06/RR Dual Hermite–Biehler files are retired and excluded.
+
+### New bridge modules proposed
+
+| ID | Proposed module | Proposed theorem | Anchors | Obligation |
+|---|---|---|---|---|
+| BR-01 | Spine/MinimalGradient.lean | minimalRelation_has_nonzero_gradient | OZ-01/OZ-02 | Complete polynomial descent composition |
+| BR-02 | Spine/Separation.lean | exists_nonzero_coefficient | OZ-03/OZ-05 | Reuse separation_derived |
+| BR-03 | Spine/Summability.lean | coefficient_summable | OZ-03/OZ-04 | Reuse summability_derived |
+| BR-04 | Spine/FunctionalResidue.lean | pFunctional_residue_eq | OZ-03/OZ-06/OZ-07 | Isolate one square pole |
+| BR-05 | Spine/BoundaryLimit.lean | pFunctional_scaled_boundary_limit | OZ-04/OZ-08/OZ-09/OZ-11 | Package exact limit |
+| BR-06 | Spine/FunctionalAnnihilationIff.lean | ozdi_iff_functionalAnnihilation | OZ-01–OZ-11 | Prove structural equivalence |
+| BR-07 | Spine/CompletedZeta.lean | zetaDerivative_reflection_formula | RH-01 plus Mathlib API | Unconditional functional-equation identity |
+| BR-08 | Spine/RHGradientTransfer.lean | classicalRH_to_functionalAnnihilation | RH-01, BR-06, BR-07 | Sole open mathematical theorem |
+| BR-09 | main.lean | CLASSICAL_RH_CONDITIONAL_OZDI | BR-01–BR-08 | Conditional capstone |
+
+These names are proposed stable anchors only. Before Leaning,
+inspect exact Mathlib completed-zeta names, module roots, imports,
+universe/instance requirements and axiom dependencies. No sorry
+or admit stubs.
+
+## 10. Evidence and proof status
+
+On paper:
+- minimal relation gives nonzero evaluated gradient;
+- finite q-row separation, and the existing OZDI natural-index
+  separation route;
+- coefficient ℓ¹ summability;
+- P-functional square-pole residue;
+- exact scaled boundary limit;
+- OZDI iff P-functional annihilation, conditional on the
+  listed source lemmas.
+
+Source-level candidates:
+- S01 polynomial descent;
+- S02a summability;
+- S02b natural-index separation;
+- S04c/S04d boundary estimates;
+- R05 forward implication.
+
+Evidence corrections:
+- FDSN_ARITHMETICS/PRELEAN_AUDIT.md explicitly says native
+  execution NOT PERFORMED. Treat current FDSN native status as
+  UNKNOWN; do not describe the current package revision as A-Tier
+  or as having a verified native pass.
+- CHECKPOINT_R48.md says the OZDI/P-functional equivalence is an
+  uncompiled candidate.
+- The Dedekind research root has a source-bound axiom-relative
+  native work pass, but it does not prove RH.
+- No combined FDSN_OZDI_TRANSFER Lean target has been compiled.
+
+## 11. Single remaining WX
+
+  BR-08: CLASSICAL_RH -> PFA.
+
+The functional equation and Hadamard representation are
+unconditional. Classical RH supplies the critical-line zero location.
+What remains is a new relation-sensitive theorem converting
+P(ζ-jet)=0 into P-functional annihilation (or an equivalent
+coefficient identity). No standard RH prime-counting upper bound
+currently supplies this.
 
 Remaining WX endpoints: 1
-
-REDUCED P-FUNCTIONAL RECEIVER
-For the existing H_P(z)=Σ_(n≥0)b_P(n)/(1-z/(n+1)²), the exact
-residue at z=N² is -N² b_P(N-1). Hence H_P≡0 iff every b_P(n)=0.
-A minimal nonzero polynomial relation has a nonzero evaluated gradient;
-finite prime-coordinate separation gives a prime p with
-b_P(p-1)≠0. Thus H_P is not identically zero.
-
-The only analytic input needed is weaker than full functional
-annihilation: for every relation P and every N, H_P((N+1)²+i y)
-must be locally bounded as y↓0. The scaled boundary limit is
-i(N+1)² b_P(N), so boundedness forces all coefficients to vanish.
-This contradicts the FDSN prime witness.
-
-Dedekind RH entrypoint is the opt-in The_end_of_rh library
-DedekindRHResearch, import DedekindRHResearch, premise
-TheEndOfRH.ResearchAxioms.RE_DEDEKIND_RH :
-TheEndOfRH.ALL_FIELD_DEDEKIND_RH. It is an admitted research CX,
-not a proved conjecture. It may enter through (A) K=Q explicit-formula
-prime-power estimates or (B) completed-zeta real-zero/Hermite-Biehler
-geometry. Neither route currently yields P-dependent local boundedness
-or dual weak-HB. The missing theorem is the explicit
-Dedekind-RH-to-P-functional adapter, not the residue calculation.
-
-See Spine/REDUCED_P_FUNCTIONAL_RECEIVER.md.
-
-PULLED-SOURCE REDUCTION
-Canonical P-functional is CX_01_OZDI.Spine.S03_LocalFunctional.PFunctional,
-with Poly/Relation/gradient from S00_Native and coefficient from
-S02_DirichletGradient. Preserve and reuse these definitions; do not
-duplicate them in FDSN_OZDI_TRANSFER.
-Exact residue:
-Res_(z=(N+1)^2) PFunctional(p,z)=-(N+1)^2*coefficient(p,N).
-Thus PFunctional≡0 iff every coefficient is zero, assuming the
-candidate local-normal-convergence/summability results.
-
-FDSN_ARITHMETICS source scope:
-FDSN_ARITHMETICS_PRIME_CRITERION is generic. The concrete
-FDSP2_PRIME_ROWS theorem is about twistedRow, not the OZDI q_(k,m)
-family. The direct finite prime-separation lemma is the exact current
-bridge; a q-family specialization theorem is still needed before
-claiming direct reuse of the FDSP2 theorem.
-
-EVIDENCE CORRECTION:
-FDSN_ARITHMETICS/PRELEAN_AUDIT.md states Native execution: NOT PERFORMED
-and says parent receipt/source reconciliation is UNKNOWN. This
-specific audit overrides the broader historical README statement
-until the exact request-bound source receipt is reconciled. Treat
-current FDSN native verification as UNKNOWN, not as a work pass.
-
-Dedekind RH source scope:
-DedekindRHResearch imports the admitted
-TheEndOfRH.ResearchAxioms.RE_DEDEKIND_RH :
-TheEndOfRH.ALL_FIELD_DEDEKIND_RH.
-DedekindContinuation supplies differentiability off 1, agreement with
-the Dedekind zeta on Re(s)>1, and the critical-strip zero law. It does
-not itself package the completed xi function, functional equation,
-gamma/conductor factors, growth, or Hadamard product. Those require
-separate classical adapters before de Branges/Hermite-Biehler use.
-
-The reduced combined architecture and exact limitations are in
-Spine/PULLED_SOURCE_REDUCTION.md.
-
-Remaining WX endpoints: 1
-
-INTEGRATED REDUCTION — ALL THREE PIECES
-Canonical P-functional is reused from CX_01_OZDI/S03; do not duplicate.
-For ℓ¹ coefficients, FunctionalRigidity (H_P constant in upper
-half-plane) implies FunctionalAnnihilation: along z=iR, dominated
-convergence gives H_P(iR)→0, so the constant is zero. DualWeakHB plus
-reflection-real H_P and a nonvanishing reflection-real S gives equality
-of |1+iH_P| and |1-iH_P|, hence Im H_P=0; holomorphicity gives
-constancy, then annihilation. This reduces the analytic receiver to
-the dual weak-HB hypotheses.
-
-FDSN role: a minimal relation has a nonzero evaluated gradient.
-The q_(k,m) prime vectors are finitely linearly independent by the
-least-k/largest-m asymptotic argument. Therefore some prime coefficient
-b_P(p-1) is nonzero, giving a genuine P-functional square pole. The
-generic FDSN prime criterion can be instantiated after explicitly
-defining q_(k,m) as arithmetic functions and proving the prime-vector
-hypothesis; the existing twistedRow theorem is not the same family.
-
-Dedekind RH role: the admitted all-field research premise is
-RE_DEDEKIND_RH. It can supply classical RH prime-power estimates or
-completed-zeta zero geometry only after the missing classical
-completion/functional-equation package is imported. Neither currently
-implies the P-dependent dual weak-HB property. The sole WX is the
-Dedekind-RH-to-dual-HB (or direct rigidity) analytic adapter.
-
-See Spine/INTEGRATED_P_FUNCTIONAL_FDSN_DEDEKIND.md.
-
-
-ARCHITECTURAL CORRECTION — DUAL HERMITE-BIEHLER REMOVED
-The user has removed Dual Hermite-Biehler / DualWeakHB from the active
-proof route. All earlier sections describing it as a candidate closure
-mechanism are superseded by this decision. The R06/RR source files and
-historical analysis may remain for audit only; they are not active
-dependencies, proof obligations, or CX inputs.
-
-ACTIVE RECEIVER:
-  FunctionalRigidity:
-    Relation(P) -> H_P is constant on the upper half-plane.
-With b_P in ℓ¹, dominated convergence along z=iR gives H_P(iR)->0,
-so the constant is zero and FunctionalAnnihilation follows.
-Alternatively use BoundaryBounded at every square and the S04c/S04d
-scaled boundary limit to force each b_P(n)=0.
-
-ACTIVE WX:
-  Dedekind-RH-to-direct-P-functional-admission:
-  derive FunctionalRigidity or BoundaryBounded from the explicit
-  formula or completed Dedekind zeta theory. Do not route through
-  DualWeakHB or any Hermite-Biehler pair.
-
-See the rewritten README, INTEGRATED_P_FUNCTIONAL_FDSN_DEDEKIND.md,
-P_FUNCTIONAL_FDSN_DEDEKIND_ENTRYPOINTS.md, and
-REDUCED_P_FUNCTIONAL_RECEIVER.md for the superseding active architecture.
-
-ARCHITECTURAL DECISION — DUAL HERMITE-BIEHLER REMOVED
-Dual Hermite-Biehler / DualWeakHB is removed from the active proof
-architecture. Earlier B-Tier references to DualWeakHB, weak-HB pairs,
-or a Dedekind-RH-to-dual-HB adapter are historical and superseded.
-The old R06/RR files remain audit-only; they are not active imports,
-dependencies, premises, or proof obligations.
-
-ACTIVE ANALYTIC RECEIVER
-Use FunctionalRigidity directly:
-  Relation(P) -> H_P is constant on the upper half-plane.
-With b_P in ℓ¹, dominated convergence along z=iR gives H_P(iR)->0,
-so the constant is zero and FunctionalAnnihilation follows.
-Alternatively use BoundaryBounded at every square and the S04c/S04d
-scaled boundary limit to force each coefficient b_P(n)=0.
-
-ACTIVE WX
-Derive FunctionalRigidity or BoundaryBounded from Dedekind RH through
-a direct explicit-formula or completed-zeta estimate, or prove it
-unconditionally from FDSN/FDSP2. No Hermite-Biehler route is active.
-
-The README, INTEGRATED_P_FUNCTIONAL_FDSN_DEDEKIND.md,
-P_FUNCTIONAL_FDSN_DEDEKIND_ENTRYPOINTS.md,
-REDUCED_P_FUNCTIONAL_RECEIVER.md, and PULLED_SOURCE_REDUCTION.md
-contain the superseding architecture.
-
-
-SINGLE-PRIME RECEIVER REDUCTION
-A minimal nonzero relation has a nonzero evaluated gradient. Prime
-separation supplies one prime p with b_P(p-1)≠0. The P-functional
-therefore has one genuine pole at z=p² with residue -p²b_P(p-1).
-Only the single estimate H_P(p²+i y)=O_(P,p)(1) as y↓0 is needed:
-the scaled boundary limit is i p²b_P(p-1)≠0, contradicting boundedness.
-Thus global FunctionalRigidity, all-z FunctionalAnnihilation, and
-boundedness at every square are unnecessary for the contradiction.
-The single-prime estimate remains the sole analytic WX; it is a
-P-dependent statement and is not supplied automatically by RH.
-See Spine/SINGLE_PRIME_RECEIVER.md.
-
-ARCHITECTURAL CORRECTION — DUAL HERMITE-BIEHLER REMOVED
-Dual Hermite-Biehler / DualWeakHB is retired. All earlier references
-to it are historical only and are superseded by the direct receiver
-architecture. R06/RR source files remain audit-only.
-
-
-FORMAL SINGLE-PRIME RECEIVER REDUCTION
-For a minimal nonzero relation P, characteristic zero gives a nonzero
-evaluated gradient a_(k,m). The finite prime family
-q_(k,m)(r)=(-log r)^m/r^(2k+3) is linearly independent: choose least k
-with nonzero coefficient, then largest m at that k; after scaling by
-r^(2k+3), a nonzero polynomial in log r remains, while higher-k terms
-are O((log r)^M/r²). Thus there is a detecting prime p with
-b_P(p-1)≠0.
-
-For any ℓ¹ sequence b and
-H(z)=Σ_(n≥0)b(n)/(1-z/(n+1)²), exact pole isolation gives
-lim_(y↓0)yH(p²+iy)=i p²b(p-1). The off-diagonal terms are bounded by
-y(p+1)Σ_n|b(n)| and vanish. Hence local boundedness
-H_P(p²+iy)=O(1) contradicts the nonzero prime coefficient.
-
-The only analytic receiver needed is therefore:
-for each minimal relation P, at one FDSN-detecting prime p,
-H_P(p²+iy) remains bounded as y↓0.
-No global rigidity, all-square boundedness, or Dual Hermite-Biehler
-is required. The Dedekind RH adapter must prove this P-dependent
-single-prime estimate; it is not supplied by RH's standard prime
-counting estimates alone.
-Full derivation: Spine/SINGLE_PRIME_RECEIVER.md.
-
-
-RH SUITABILITY REASSESSMENT
-No RH hypothesis currently has a proved adapter to the single-prime
-P-functional receiver. The previous suggestion to prioritize Hecke GRH
-was premature: the current q_(k,m) and b_P coefficients contain no
-Hecke-character twist, no arithmetic-progression selector, and no
-automorphic coefficient system. Hecke/automorphic GRH therefore has
-no direct object to estimate until such a decomposition is constructed.
-
-Relative suitability:
-1. ALL-FIELD DEDEKIND RH is the broadest already-formalized CX entrypoint
-   in this repository. It includes the classical Q case and, via
-   abelian Dedekind factorization, relevant Dirichlet L-function GRH
-   cases. It is the best existing umbrella assumption to retain if an
-   explicit-formula adapter is found.
-2. Classical RH is the most economical specialization for the
-   untwisted von Mangoldt sums appearing in log ζ derivatives.
-3. Dirichlet GRH becomes more suitable only if b_P is decomposed into
-   residue-class or character-twisted sums.
-4. Hecke GRH becomes suitable only if the coefficient construction is
-   rewritten using Hecke characters or prime ideals in a number field.
-5. Automorphic GRH is currently least matched: no automorphic L-function
-   or automorphic coefficient sequence appears in the P-functional.
-
-CRITICAL CORRECTION:
-For the detecting prime p, the exact identity is
-lim_(y↓0) y H_P(p²+i y)=i p² b_P(p-1).
-Consequently H_P(p²+i y)=O(1) is equivalent, in this setting, to
-b_P(p-1)=0. It is not a routine analytic estimate that RH can add
-after the FDSN witness; it directly contradicts that witness and
-therefore already carries the decisive OZDI-strength conclusion.
-Any RH implication to this boundedness must use the hypothetical
-relation in a non-circular way and is essentially a proof of OZDI.
-Standard RH/GRH explicit-formula upper bounds do not supply it.
-
-Hence the honest status is: Dedekind RH is the best existing umbrella
-CX to investigate, classical RH is the natural first explicit-formula
-specialization, but no RH is presently shown suitable to close the
-single-prime receiver. The missing item is not selecting a stronger
-RH; it is discovering a genuine identity connecting the numerical
-relation to the P-functional boundary behavior.
-
-
-FINAL RH SUITABILITY DECISION
-The current coefficient rows are rational-prime rows and their Euler
-expansions use the ordinary von Mangoldt function for ζ_Q. There are no
-number-field ideal coefficients, Dirichlet twists, Hecke characters,
-or automorphic coefficients in the current P-functional.
-
-Classical RH is the best-matched hypothesis for a first explicit-formula
-experiment because it controls the ordinary von Mangoldt sums.
-All-field Dedekind RH is a broader already-formalized CX, but its extra
-number-field scope has no current object to act on; it adds no identified
-estimate beyond the K=Q classical-RH consequence. Dirichlet GRH needs
-a character/progression decomposition; Hecke GRH needs a Hecke/ideal
-decomposition; automorphic GRH has no current automorphic object;
-function-field RH is only an analogue.
-
-CRITICAL EQUIVALENCE:
-At the detecting prime p, the off-diagonal part of H_P is locally
-bounded near p² by ℓ¹ summability and the square gap. Therefore
-H_P(p²+i y)=O(1) iff b_P(p-1)=0. FDSN selected p so this coefficient
-is nonzero. Thus the boundary estimate is exactly the forbidden
-coefficient cancellation, not a routine RH error estimate. Any RH
-implication from Relation(P) to this boundedness already proves OZDI.
-
-No standard consequence of classical RH, Dedekind RH, Dirichlet GRH,
-or Hecke GRH is known to supply that noncancellation theorem.
-Decision: classical RH is the best-matched test input; Dedekind RH
-remains optional umbrella CX, not the preferred mathematical route.
-No RH is currently established as suitable to close the receiver.
-
-
-MULTIPLE RH-TYPE INPUTS PERMITTED
-The input may be a conjunction CX_RH_BUNDLE of classical RH,
-Dirichlet GRH, Dedekind RH, Hecke GRH, automorphic GRH, zero-density
-hypotheses and pair-correlation hypotheses, each stated precisely
-and admitted separately. Overlaps/redundancies must be recorded.
-Current b_P uses only rational-prime/log-power rows; classical RH is
-the first natural explicit-formula adapter. Dirichlet/Hecke/Dedekind/
-automorphic inputs become directly relevant only after an exact
-character, ideal, or automorphic decomposition of b_P is proved.
-Zero-density and pair-correlation inputs may refine averaged zero
-control but do not automatically give pointwise coefficient
-noncancellation.
-
-The combined bundle must yield a new identity from Relation(P) that
-forces the FDSN-detecting coefficient b_P(p-1) to vanish. Since
-H_P(p²+iy)=O(1) iff b_P(p-1)=0, directly assuming the boundary
-estimate is already OZDI-strength. The remaining research target is
-RH_BUNDLE_TO_GRADIENT_IDENTITY, derived through explicit formulas,
-functional equations, character orthogonality or zero statistics,
-without assuming coefficientwise vanishing.
-
-
-COMBINED RH TRANSFORM ROUTE
-For fixed gradient a_(k,m), define
-G_P(s)=Σ_(k,m) a_(k,m)ζ^(m)(2k+3+s)=Σ_(n≥1)b_P(n)n^(-s).
-For |z|<1, absolute convergence gives the exact identity
-H_P(z)=Σ_(r≥0)G_P(2r)z^r.
-This supplies a new bridge to the completed zeta function.
-
-Classical RH route: use ξ(s)=1/2 s(s-1)π^(-s/2)Γ(s/2)ζ(s),
-ξ(s)=ξ(1-s). Each positive odd argument w=2k+3+2r reflects to
-1-w, a negative even integer. Differentiating the functional
-equation expresses ζ^(m)(w) through ξ derivatives and explicit
-gamma/polynomial factors at 1-w. Under RH, the Hadamard zero sum
-has all nontrivial zero ordinates on the critical line. This may
-yield estimates or moment identities for G_P(2r), but does not by
-itself force a coefficient to vanish.
-
-Dirichlet GRH route: character orthogonality decomposes prime sums
-into residue classes. GRH estimates those twisted sums, but the
-decomposition is an average and does not imply pointwise vanishing
-of b_P(p-1). A useful route needs relation-induced compatible
-identities across moduli/classes.
-
-Dedekind/Hecke route: requires lifting the q_(k,m) rows to prime ideals
-and proving a trace/norm or Euler-factor identity returning to the
-rational-prime P-functional. No such lift currently exists.
-
-The combined RH package must therefore produce a new
-relation-to-moment identity:
-CX_RH_BUNDLE ∧ P(ζ-jet)=0 -> identities among G_P(2r)
--> coefficient identity -> b_P(p-1)=0 at the FDSN-detecting prime.
-No such identity is currently established. See
-Spine/SINGLE_PRIME_RECEIVER.md.
-
-
-COMPLETED-ZETA / MULTI-GRH REDUCTION
-For fixed gradient a_(k,m), define
-G_P(s)=Σ_(k,m)a_(k,m)ζ^(m)(2k+3+s)=Σ_(n≥1)b_P(n)n^(-s).
-For |z|<1, H_P(z)=Σ_(r≥0)G_P(2r)z^r by absolute geometric
-expansion.
-
-With A(s)=½s(s-1)π^(-s/2)Γ(s/2) and ξ(s)=A(s)ζ(s),
-Leibniz and ξ(s)=ξ(1-s) give
-G_P(2r)=Σ_(k,m)a_(k,m)Σ_(j≤m)binom(m,j)(-1)^j
-(A^-1)^(m-j)(2k+3+2r) ξ^(j)(-2k-2-2r).
-This is unconditional. ξ derivatives at negative even integers can
-be expressed using Bell polynomials in logarithmic derivatives, whose
-Hadamard representation is a symmetrized sum over nontrivial zeros.
-Under RH those zeros have real part 1/2.
-
-Dirichlet GRH can estimate character-twisted prime sums after
-orthogonality decomposes residue classes, but P(ζ-jet)=0 does not
-imply the corresponding twisted relations vanish. Dedekind/Hecke GRH
-requires a number-field prime-ideal lift and a trace/norm or
-Euler-factor identity returning to b_P. Automorphic GRH has no
-current coefficient system to act on.
-
-The precise missing implication is
-CX_RH_BUNDLE ∧ P(ζ-jet)=0 -> b_P(p-1)=0
-for the FDSN-detecting prime p. The functional equation, zero
-locations and standard upper estimates do not alone give this
-relation-sensitive coefficient identity. See
-Spine/COMPLETED_ZETA_MULTI_GRH_REDUCTION.md.
-
-
-RH INPUT MINIMIZATION
-The active P-functional uses only ζ_Q, its derivatives, rational-prime
-rows and ordinary von Mangoldt prime powers. Therefore retain classical
-Riemann Hypothesis as the sole active RH-type CX candidate.
-Dirichlet GRH, Dedekind RH beyond K=Q, Hecke GRH, automorphic GRH,
-zero-density, pair-correlation and function-field RH are dormant until
-a concrete character/ideal/automorphic/family-statistics adapter is
-constructed.
-
-The existing RH library can derive CLASSICAL_RH from
-RE_DEDEKIND_RH plus RHAX06_CYCLOTOMIC_FACTORIZATION through the
-abelian-Dedekind -> Dirichlet -> Riemann chain. This is a conditional
-library provenance route, not an unconditional RH proof. For the
-minimal assumption set, use CLASSICAL_RH directly; the stronger
-all-field Dedekind premise and RHAX06 are unnecessary.
-
-No Lake imports changed. This is a research dependency reduction only.
-See Spine/RH_INPUT_MINIMIZATION.md.
-
-Remaining WX endpoints: 1
-
-function content(value) {
-    const iterate =
-      typeof value === "string" ? undefined : value?.[iteratorKey];
-    if (typeof iterate !== "function") {
-      return emitBlock(value);
-    }
-
-    // Reuse the method from a potentially stateful getter, with its original
-    // receiver. The for-of loop closes the iterator if the host rejects a block.
-    const blocks = { [iteratorKey]: () => apply(iterate, value, []) };
-    for (const block of blocks) {
-      emitBlock(block);
-    }
-  }
