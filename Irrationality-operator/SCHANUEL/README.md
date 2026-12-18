@@ -58,6 +58,7 @@ Such results may be used if they genuinely imply the finite-selection endpoint f
 - PARTIAL_SCHANUEL: restricted FDSP₂ numerical theorem with the stronger finite |I|+1 bound, conditional on explicit Ax and specialization providers.
 - PAIRWISE_PARTIAL_SCHANUEL: restricted pairwise value/exponential result. Pairwise independence does not give the required n-dimensional statement for arbitrary tuples.
 - PARTIAL_PARTIAL_SCHANUEL: restricted full paired independence. This is stronger than needed on its own family, but does not cover arbitrary tuples.
+- FDSP2_CLASSICAL_SCHANUEL_MATCH: the exact lower bound n for finite tuples selected from one FDSP₂ branch family. It remains a supporting result and does not cover arbitrary inputs.
 
 All of these remain supporting subprograms. None currently discharges the universal quantifier in SCHANUEL.
 
@@ -80,7 +81,11 @@ The universal obligation is the conjecture itself until a genuine reduction is e
 5. Formalize only the actual lemmas used by that argument.
 6. Accept the project only when the universal finite-selection theorem is proved.
 
-## 7. Evidence
+## 7. Navigation and evidence
+
+The endpoint register, source map and B-Tier state are maintained in the `Registry/` subfolder; the proof spine and SCH-B0 derivation are separated into `Spine/` and `Bridges/` respectively.
+
+
 
 This directory defines the research target and dependency boundary. It does not claim a proof, Lean compilation, native work pass, final certification, or A-Tier status.
 
