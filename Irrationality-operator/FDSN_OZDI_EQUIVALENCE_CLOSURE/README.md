@@ -88,3 +88,32 @@ instead.
 
 Current mathematical WX: relative base-change and polynomial
 relation reflection. The countable slice/index map is constructed.
+
+
+## Assessment of FDSP2 faithful specialization
+
+FDSP2 DOES provide faithful arithmetic-to-germ realization:
+series_zero_iff proves that a convergent arithmetic function whose
+right-half-plane L-series germ vanishes is itself zero;
+series_aeval proves compatibility with polynomial evaluation.
+The new PreLean module FDSP2FaithfulGerm.lean packages the resulting
+polynomial relation reflection.
+
+FDSP2 does NOT by itself provide faithful specialization from a
+right-half-plane germ to its value at s=0. A relation at one point
+does not generally imply a germ relation.
+
+The corrected countable odd-jet slice is
+(k,m) ↦ Jet(h=2k+3, t=t₀>0, m=m, l=0).
+Its value at s=0 is a weighted/deformed odd-zeta derivative moment:
+
+  Y_(k,m)(t₀) = Σ_n (-log n)^m A(t₀/n²)/n^(2k+3),
+
+not the ordinary ζ^(m)(2k+3). The weight has A(0)=1 and positive
+higher coefficients, so it is a genuine upper-shift deformation.
+
+The remaining research target is whether this moment transform
+preserves and reflects finite polynomial relation ideals on the
+specific odd-zeta derivative family. Its formal invertibility as
+an infinite sequence operator would not alone preserve algebraic
+independence.
