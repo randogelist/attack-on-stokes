@@ -3175,3 +3175,32 @@ remain UNKNOWN. No polling, native execution, or proof verification is
 claimed.
 
 Remaining WX endpoints: 6
+
+
+CI REPAIR — CORE / FDSP PACKAGE DECOUPLING
+------------------------------------------
+
+The first-wave modules C1-C3 and the PAdmissionNode C4 import only
+NativeMathlib433. None imports IrrationalityOperator. The direct Lake
+requirement on IrrationalityOperator therefore expanded the core package's
+configuration and transitive dependency closure without serving the current
+core build.
+
+Removed IrrationalityOperator from:
+  secondgen/lakefile.toml
+  secondgen/lake-manifest.json
+
+The core package now requires only NativeMathlib433. FDSP2 source adapters
+remain in the repository as prepared source but are not part of this core
+Lake package. They will receive a separate package configuration when the
+FDSP adapter batch is ready.
+
+This change leaves the SecondgenPreLean and SecondgenAdmissionNode library
+definitions unchanged. It reduces C0-C4 package resolution to the one
+pinned NativeMathlib433 path dependency.
+
+The previous C0/C1-C3 Worker-02 requests remain immutable and bind the
+pre-decoupling source snapshot. Fresh requests must bind the post-repair
+source commit. No CI status was polled and no build outcome is inferred.
+
+Remaining WX endpoints: 6
