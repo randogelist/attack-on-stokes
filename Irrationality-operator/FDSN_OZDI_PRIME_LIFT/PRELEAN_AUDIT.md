@@ -145,3 +145,40 @@ Native target:
   +FDSN_OZDI_PRIME_LIFT.AdmissionCheck:leanArts
 
 Remaining WX endpoints: 1
+
+
+## Relation-sensitive receiver equivalence added
+
+Equivalence.lean now defines FDSNRelationAnnihilation:
+
+  ∀ P, Relation(P) ->
+    ∀ p : Prime, D_p(G_P)(1)=0.
+
+Under PrimeRowsIndependent it proves:
+
+  FDSNRelationAnnihilation
+    ↔ FunctionalAnnihilation
+    ↔ OZDI.
+
+More precisely, the adjacent theorem declarations are:
+- fdsnRelationAnnihilation_iff_functionalAnnihilation
+- fdsnRelationAnnihilation_iff_OZDI
+
+The first equivalence uses:
+- prime-row independence and the finite prime-witness theorem;
+- exact transport D_p(G_P)(1)=b_P(p-1);
+- coefficient-zero recovery from FunctionalAnnihilation.
+
+The second composes the first with the previously native-work-passed
+OZDI iff FunctionalAnnihilation theorem.
+
+Logical scope: FDSNRelationAnnihilation is the relation-sensitive
+OZDI specialization of the FDSN prime derivations. It is not the
+generic FDSN_ARITHMETICS theorem. The equivalence is conditional on
+PrimeRowsIndependent, whose analytic proof remains WX.
+
+AdmissionCheck.lean now checks and prints axioms for both new
+equivalence declarations. This revision remains uncompiled and must
+receive a fresh request-bound native work check. The previous
+FDSN_OZDI_TRANSFER native work pass does not cover these changes.
+
