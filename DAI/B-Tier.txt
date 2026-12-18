@@ -5418,3 +5418,318 @@ Active WX endpoints remain the eight entries in Section 14:
   8.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+43. SIXTEENTH-PASS PREINDEX — KINGS / STRONG-KGRH / PNT-ABELIAN SPECIALIZATION
+================================================================================
+
+This pass indexes the concrete KINGS Lean route under PAdmissionOZI and
+reconciles it with the separate research folder
+P-Admission_OZI_specialisation. The research folder contains documentation;
+the actual Lean modules live in the sibling PAdmissionOZI package.
+
+43.1 SOURCE LOCATION AND PACKAGE SPLIT
+
+Research folder:
+  Irrationality-operator/P-Admission_OZI_specialisation/
+
+Its PreLean subfolder contains README.md only. It explicitly points to
+the sibling Lean package:
+  Irrationality-operator/PAdmissionOZI/
+
+Therefore do not search for or cite nonexistent Lean modules under the
+hyphenated research-folder name.
+
+Actual Lean package:
+  Irrationality-operator/PAdmissionOZI/
+
+Root:
+  main.lean
+  AdmissionCheck.lean
+  Spine/
+
+This is the package indexed in Section 37. The current pass adds the
+exact KINGS source signatures and the paper-to-source correspondence.
+
+43.2 OBSERVABLE AND KGRH INPUT INTERFACES
+
+Source:
+  PAdmissionOZI/Spine/Interfaces.lean
+Blob:
+  0631bf0146fc46f385b8cfaae07044436890de9c
+
+Exact declarations:
+  ObservableSystem
+  IsRationalValue
+  WeakAbelianLimit
+  StrongKGRHContinuation
+  StrongKGRHCertificate
+  StrongKGRHZeroFreeCofinal
+  StrongKGRHAnalyticUpgrade
+  StrongKGRHCofinal
+  strongKGRHAnalyticUpgrade_of_initialIdentity
+  strongKGRHAnalyticUpgrade_of_cofinal
+  WeakKingsCofinal
+  PolynomialObservableIrrationality
+  PolynomialObservableTranscendence
+  OZI
+  FactorialCofinality
+  natFactorialCofinality
+  PNTAbelianProvider
+  MinimalPolynomialComposition
+
+Important exact design:
+  - C0 = StrongKGRHZeroFreeCofinal: cofinally many literal KINGS
+    products have a holomorphic zero-free continuation to Re(s)>1/2,
+    agreeing with the initial product on Re(s)>1 and carrying the
+    initial analytic certificate.
+  - C1 = StrongKGRHAnalyticUpgrade: a compatible continued logarithmic
+    derivative. This is derived internally by
+    strongKGRHAnalyticUpgrade_of_initialIdentity; it is not a second CX.
+  - B = WeakKingsCofinal: normalized Abelian residue tends to zero
+    cofinally.
+  - PNTAbelianProvider: fixed-modulus untwisted prime-progression
+    Abelian limit equals one.
+  - OZI: every nonconstant polynomial observable has irrational value.
+
+43.3 KINGS PRIME SERIES
+
+Source:
+  PAdmissionOZI/Spine/KingsPrimeSeries.lean
+Blob:
+  9f677a0e25655db245f4ae302e4ff0db4bcf87ef
+
+Exact declarations:
+  kingsPhase
+  inKingsProgression
+  complex_exp_int_div_phase_eq_one
+  kingsPhase_eq_one_of_rational_on_progression
+  kingsPrimeTerm
+  kingsLogSeries
+  kingsProduct
+  kingsLogDerivativeTerm
+  kingsLogDerivativeSeries
+  KINGSInitialAnalyticAdapter
+  oddZetaKingsLogDerivative
+  kingsLogDerivativeSeries_eq_untwisted_of_rational
+  oddZetaKingsUntwistedLogDerivative
+  kings_rationalPhaseCollapse
+  concreteOddZetaObservableSystem
+  oddZetaValueOZI_iff_concreteSystem
+
+Exact arithmetic mechanism:
+  If the observable value is rational a/q and q divides j!, then
+  the phase exp(2*pi*i*(a/q)*(p-1)) equals one on p == 1 mod j!.
+  Thus the twisted KINGS logarithmic-derivative series collapses
+  exactly to the untwisted progression series.
+
+Initial analytic adapter:
+  KINGSInitialAnalyticAdapter is an explicit structure requiring
+  summability/analyticity and the initial product-logarithmic-derivative
+  identity. The separate on-paper derivation in
+  P-Admission_OZI_specialisation/INITIAL_KINGS_ANALYTIC_DERIVATION.md
+  proves local uniform convergence and termwise differentiation on
+  Re(s)>1, but the Lean proof remains pending according to the
+  PreLean plan.
+
+43.4 STRONG-TO-WEAK / WEAK-TO-IRRATIONAL
+
+StrongToWeak.lean
+  blob cf91b336f0843b57cec0d56d531d700cb8a6f9b2
+  declarations:
+    analyticAt_neg_deriv_div
+    weakAbelianLimit_of_continuousAt
+    strongKGRH_implies_weakKings
+
+WeakToIrrational.lean
+  blob c6622f52c4f5ff0ede8473df8893b2e6662bf83a
+  declaration:
+    weakKings_implies_polynomialIrrationality
+
+TranscendenceReceiver.lean
+  blob b1059c052f09a348cecb87e13accaf3db86e39ff
+  declarations:
+    irrationality_implies_transcendence
+    transcendence_implies_OZI
+    OZI_implies_transcendence
+    OZI_iff_polynomialObservableTranscendence
+
+Capstone.lean
+  blob 2dbd00ed128577f4b5d667201cda268f41882871
+  declarations:
+    OZI_of_strongKGRH
+    OZI_of_zeroFreeStrongKGRH
+
+ConcreteCapstone.lean
+  blob d30c9c2c14f96e5eb68207b188d78fe83c05fbfe
+  declarations:
+    oddZetaValueOZI_of_zeroFreeStrongKGRH
+    oddZetaAlgebraicIndependence_of_zeroFreeStrongKGRH
+
+Route:
+  C0 -> [derived C1] -> weak Abelian limit -> polynomial-observable
+  irrationality -> transcendence/OZI.
+
+The actual concrete odd-zeta theorem is conditional on:
+  - the strong KGRH zero-free continuation provider;
+  - the fixed-modulus untwisted PNT-AP Abelian provider;
+  - the initial KINGS analytic adapter;
+  - the classical minimal-polynomial composition adapter.
+
+The PreLean plan states C0 is the only conjectural continuation input;
+C1 is derived from C0 plus the initial product/log-derivative identity.
+The PNT-AP Abelian limit remains an explicit provider, not a consequence
+of C0 in the current package.
+
+43.5 P-ADMISSION SPECIALIZATION PRELEAN STATUS
+
+Source:
+  Irrationality-operator/P-Admission_OZI_specialisation/PRELEAN_PLAN.md
+Blob:
+  de81bfcf34b159138a06abbf77c51237c15ae5dd
+
+Status:
+  PREPARED SOURCE; NOT COMPILED; NOT SUBMITTED (as stated by this plan).
+
+Exact research target:
+  AlgInd_Q { zeta(2k+3) : k >= 0 }.
+
+The plan identifies:
+  - finite polynomial carrier over the real odd-zeta values;
+  - literal factorial-progression KINGS product and logarithmic derivative;
+  - explicit C0 zero-free continuation CX;
+  - internally derived C1 analytic upgrade;
+  - fixed-modulus untwisted PNT-AP Abelian provider;
+  - minimal-polynomial composition receiver.
+
+On-paper initial analytic derivation:
+  INITIAL_KINGS_ANALYTIC_DERIVATION.md
+  blob b674d93d883a4c18ae9f8b758803dd1325d40817
+
+It proves local uniform convergence, holomorphy and
+  -K'(s)/K(s) = D(s)
+on Re(s)>1. The Lean implementation remains pending.
+
+Important scope:
+  This route targets algebraic independence of the odd values
+  zeta(3), zeta(5), ... as an OZI observable system. It is not the
+  same source definition as CX_01_OZDI.Statement without an explicit
+  equivalence of polynomial carriers, evaluation maps and quantifiers.
+
+================================================================================
+44. SEVENTEENTH-PASS PREINDEX — ORIGINAL APÉRY ζ(3) NATIVE ENDPOINT
+================================================================================
+
+This pass records the independently maintained original Apéry–Beukers
+ζ(3) theorem source. It is a genuine unconditional single-value
+irrationality endpoint, not a universal odd-zeta result and not an
+AHVRPNT-derived theorem.
+
+44.1 ORIGINAL ENDPOINT WRAPPER
+
+Source:
+  attack-on-zeta/zeta3-original/Zeta3Original/Endpoint.lean
+Blob:
+  bfc88ff6f314c72b7e2ff7b388bc8ef7a9b61267
+
+Namespace:
+  Zeta3Original
+
+Exact declarations:
+  ORIGINAL_ZETA3_IRRATIONAL
+  ORIGINAL_ZETA3_RIEMANN_NO_RATIONAL
+
+They re-export:
+  Zeta3Anchor.ZETA3_IRRATIONAL
+  Zeta3Anchor.ZETA3_RIEMANN_NO_RATIONAL
+
+The wrapper adds no new irrationality axiom.
+
+44.2 CERTIFIED ANCHOR AND PROOF CHAIN
+
+Zeta3Anchor/Certified.lean
+  blob d78d324a7e659df2b5f966e5cb9ca1aeefe55547
+  imports:
+    Zeta3Anchor.RiemannBridge
+    Zeta3Irrational.Basic
+  declarations:
+    ZETA3_RIEMANN_NO_RATIONAL
+    ZETA3_REAL_NO_RATIONAL
+    ZETA3_IRRATIONAL
+    ZETA3_LOG_KERNEL_IDENTIFIED
+    elementaryIntegral
+    ZETA3_ELEMENTARY_IDENTIFIED
+    ZETA3_ELEMENTARY_IRRATIONAL
+
+Zeta3Anchor/Elementary.lean
+  blob 18968a0870f16bb01c5b116c4a6994222f97bbee
+  imports:
+    Mathlib.NumberTheory.LSeries.RiemannZeta
+    Mathlib.NumberTheory.Real.Irrational
+  declarations:
+    zetaThree
+    ZETA3_SERIES_IDENTIFIED
+
+Zeta3Anchor/RiemannBridge.lean
+  blob 32f2544bfcc5952abc13740da120a6da0e55a267
+  imports:
+    Zeta3Anchor.Elementary
+    Mathlib.Tactic
+  declaration:
+    ZETA3_RIEMANN_IDENTIFIED
+
+WorkCheck:
+  Zeta3Original/WorkCheck.lean imports Endpoint and Lean.
+  It is an inspection/check target, not a second proof theorem.
+
+The Certified wrapper imports the upstream theorem
+  zeta_3_irratoinal
+from Zeta3Irrational.Basic and transfers it to the canonical real
+zetaThree value using the Riemann-bridge identity. It also identifies
+the upstream double-logarithmic integral J(0,0)/2 with zeta(3).
+
+44.3 SCOPE AND TOOLCHAIN FIREWALL
+
+This endpoint proves only:
+  Irrational(zeta(3)).
+
+It does not prove:
+  - irrationality of every zeta(2k+1), k >= 2;
+  - algebraic independence of odd zeta values;
+  - the canonical OZDI/PFA relation-annihilation theorem;
+  - any GP/KING/AHVRPNT common-carrier identity.
+
+The secondgen LeanPlan records the original Apéry zeta(3) source as
+a separate Lean 4.18 package. Do not import its compiled artifacts
+into the Lean 4.33 secondgen package without a separately verified
+port or cross-toolchain-neutral interface.
+
+Evidence:
+  Exact source declarations and source chain indexed. This pass did
+  not query a matching current native worker receipt or perform a
+  kernel/axiom audit of the package. Preserve the source's provenance
+  and do not infer fresh verification from the wrapper.
+
+================================================================================
+45. SEVENTEENTH-PASS STATUS
+================================================================================
+
+This pass adds:
+  - concrete KINGS/strong-KGRH/PNT-Abelian Lean endpoint chain;
+  - exact distinction between research folder and sibling Lean package;
+  - explicit C0/C1/PNT provider requirements;
+  - initial KINGS analytic derivation status;
+  - original Apéry ζ(3) native endpoint and imported proof chain.
+
+No WX endpoint is closed. No A-Tier evidence is promoted. The KINGS
+route remains conditional; the original ζ(3) endpoint remains
+single-value scope. No Lean execution or worker status query is claimed.
+
+Active parent:
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints remain the eight entries in Section 14:
+  8.
+
+Remaining WX endpoints: 8
