@@ -1,5 +1,5 @@
 import FDSP2_CLASSICAL_SCHANUEL_MATCH.PolynomialNontrivial
-import PARTIAL_SCHANUEL.PolynomialExclusionComplete
+import FDSP2_ANALYTIC_FOUNDATION.PolynomialExclusionComplete
 
 /-!
 One countable exceptional set excludes every nonzero rational polynomial
@@ -12,7 +12,7 @@ namespace NumberTheory.FrontdoorSpecialisation2.ClassicalSchanuelMatch
 
 open NumberTheory.Frontdoor
 open NumberTheory.FrontdoorSpecialisation2.Hyper
-open NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
+open NumberTheory.FrontdoorSpecialisation2.AnalyticFoundation
 open scoped NumberTheory.FrontdoorSpecialisation2.Hyper
 
 theorem branchValues_numerically_algebraicallyIndependent
