@@ -1,3 +1,4 @@
+import FDSP2_HYPERTRANSCENDENCE.Spine.Realization
 import FDSP2_HYPERTRANSCENDENCE.Spine.Mixed
 import FDSP2_HYPERTRANSCENDENCE.Spine.Weight
 
@@ -66,16 +67,31 @@ def FDSP2NoExceptionalBoundaryRelation
     MvPolynomial.aeval x P = 0 →
       MvPolynomial.aeval f₀ P = 0
 
+/-- Arithmetic coefficient row whose Dirichlet series is the
+ordinary odd-zeta derivative row. The n=1 term is retained; for
+m=0 it contributes the usual leading 1. -/
+def zetaRowArithmeticFunction (k m : ℕ) : ArithmeticFunction ℂ :=
+  ⟨zetaRowCoefficient k m, by simp [zetaRowCoefficient]⟩
+
+/-- Right-half-plane germ of the classical odd-zeta derivative row. -/
+def zetaRowGermFamily (i : ℕ × ℕ) : RightGerm :=
+  series (zetaRowArithmeticFunction i.1 i.2)
+
+/-- Convergence domain required to invoke FDSP2's polynomial
+relation-reflection theorem for the classical zeta rows. -/
+def ZetaRowsConvergeRight : Prop :=
+  ∀ i : ℕ × ℕ, ConvergesRight (zetaRowArithmeticFunction i.1 i.2)
+
 /-- Full boundary-faithfulness condition for removing the
 positive FDSP2 deformation and identifying the limiting germ family
 with the numerical odd-zeta derivative family. -/
 def FDSP2BoundaryFaithfulSpecialization
     (b : ℕ) (c : ℕ → ℕ)
-    (f₀ : ℕ × ℕ → RightGerm)
     (x : ℕ × ℕ → ℂ) : Prop :=
+  ZetaRowsConvergeRight ∧
   FDSP2CoefficientBoundaryLimit b c ∧
   (∀ P : MvPolynomial (ℕ × ℕ) ℚ,
-    (MvPolynomial.aeval f₀ P = 0) ↔
+    (MvPolynomial.aeval zetaRowGermFamily P = 0) ↔
       (MvPolynomial.aeval x P = 0))
 
 end FDSNOZDIFaithfulSpecialization
