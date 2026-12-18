@@ -172,12 +172,16 @@ Repeated roots are allowed. No simplicity claim is made.
 ## 7. FDSP₂ boundary normalization
 
 For an admissible FDSP₂ code, write a_k for its positive weight
-coefficient. The existing boundary adapter gives
+coefficient. The source adapter proves the boundary coefficient formula
+and the mixed-evaluation-to-LSeries identity. Combining those declarations
+with the separately documented GP_ZETA_LSERIES_BRIDGE yields on paper
 
   ∂_s^m ∂_t^k F_(A_c)(3,0)
     = k! a_k ζ^(m)(2k+3).
 
-Thus the FDSP₂ boundary row is the GP row multiplied by
+The final ζ-derivative identification is not yet a compiled theorem in
+secondgen-fdsp. Thus the FDSP₂ boundary row is on paper the GP row
+multiplied by
 
   d_(k,m) = k! a_k > 0.
 
@@ -232,13 +236,16 @@ BX-03:
 
 BX-04:
   FDSP₂ boundary coefficient scaling and simultaneous congruence.
-  Boundary coefficient identity is present in the parent adapter;
-  the finite Gram congruence is an exact algebraic consequence.
+  The coefficient identity and mixed LSeries adapter are in source;
+  the final zeta-coordinate identity uses GP_ZETA_LSERIES_BRIDGE.
+  The finite Gram congruence is an exact algebraic consequence.
 
 BX-05:
   Infinite GP/HVR Gram entry identities with ζ and logarithmic
   derivatives. Absolute convergence and termwise differentiation
-  are source-inspected; a combined Lean adapter remains to be written.
+  have complete on-paper derivations; combined Lean adapters remain
+  to be written. The HVR identity additionally uses the Euler-product
+  logarithmic-derivative Dirichlet series.
 
 Not part of this target:
   - AHVRPNT zero-side test-function transform;
