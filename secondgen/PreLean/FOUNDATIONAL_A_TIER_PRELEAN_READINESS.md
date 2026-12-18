@@ -156,3 +156,8 @@ Round 6 re-read all ten source modules and re-applied the seven diagnostics-driv
 All ten isolated Lake targets remain registered; default target and Lean 4.33.0 pin remain unchanged. No literal proof placeholders were found in the ten modules.
 
 Round-6 source commit before this readiness note: `9bf8a79ba4af94a5c704c07d37f9f06eda01fed9`. The seven corrected modules require fresh native builds. Their prior round-4 request payloads point to an older source commit and are superseded by the new round-6 admissions.
+## Round 6 — corrected resubmission
+
+Seven modules A2 and A5–A10 were resubmitted independently to `leaner-e-01` against corrected source commit `1c562b8b32d343e5641def31590740714387b17e`. Their immutable request files were published in scheduler commit `cf65bd36c1d9f32a3df41909cfe3e0b8b9129444` and individually read back with exact repository/package/source/target/worker bindings.
+
+Native worker state and compilation outcome are UNKNOWN because no execution-state polling was performed. Prior A1/A3/A4 build evidence remains attached to its original source commit; it is not silently transferred to this new source revision.
