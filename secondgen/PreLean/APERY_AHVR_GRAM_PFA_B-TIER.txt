@@ -46,7 +46,7 @@ The normalized measure mu_GP / zeta(3) is a probability measure.
 
 For v[k,m](t,x)=t^k x^m:
   K[(k,m),(l,r)]
-    = (-1)^(m+r) zeta^(m+r)(2k+2l+6).
+    = (-1)^(m+r) zeta^(m+r)(2k+2l+3).
 
 For every finite coefficient family c:
   c* K c = ||sum c[k,m] v[k,m]||^2_(L2(mu_GP)) >= 0.
@@ -255,5 +255,34 @@ This corrects the earlier claim that a new analytic continuation is needed
 just to evaluate the mixed derivative at t=0. The public hypertranscendence
 family still indexes only positive t, so numerical boundary independence
 remains WX-01. See FDSP2_BOUNDARY_JET_DERIVATION.md.
+
+Remaining WX endpoints: 9
+
+
+CORRECTION — CANONICAL GP GRAM NORMALIZATION
+--------------------------------------------
+
+The finite GP Gram source has been aligned with the Apéry-normalized measure
+rather than the earlier unweighted l2 feature convention.
+
+Atomic weight:
+  w_n = (n+1)^(-3).
+
+Feature:
+  phi_(k,m)(n) = (-log(n+1))^m / (n+1)^(2k).
+
+Moment:
+  sum_n w_n phi_(k,m)(n)
+    = sum_n (-log(n+1))^m / (n+1)^(2k+3)
+    = zeta^(m)(2k+3).
+
+Gram entry:
+  sum_n w_n phi_(k,m)(n) phi_(l,r)(n)
+    = (-1)^(m+r) zeta^(m+r)(2k+2l+3).
+
+This replaces the previous +6 Gram exponent, which belonged to a different
+unweighted l2 feature embedding and was inconsistent with the canonical
+Apéry-normalized GP measure. The finite code now uses the weighted measure
+directly. The infinite moment and zeta-derivative passage remains unformalized.
 
 Remaining WX endpoints: 9
