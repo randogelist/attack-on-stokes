@@ -9,6 +9,9 @@ open scoped BigOperators
 
 namespace AttackOnZetaSeriousCandidateKGRH
 
+/-- Complex unit circle, used as the Herglotz spectral space. -/
+abbrev UnitCircle := {z : ℂ // ‖z‖ = 1}
+
 /-- Correct parameterized AHVRPNT-to-RR triangular intertwiner. -/
 structure AHVRPNTKGRHRRIntertwiner (k L : ℕ) where
   ahvrpnt : AHVRPNTKGRHAttachmentSlice k L
@@ -29,7 +32,7 @@ structure KGRHRRScaleHerglotz (k L : ℕ)
   rho_pos : 0 < rho
   rho_lt_one : rho < 1
   measure : MeasureTheory.Measure UnitCircle
-  measure_finite : measure Set.univ < ∞
+  measure_finite : IsFiniteMeasure measure
   mass : ℝ
   mass_nonneg : 0 ≤ mass
   momentIdentity : ∀ n : ℕ,
