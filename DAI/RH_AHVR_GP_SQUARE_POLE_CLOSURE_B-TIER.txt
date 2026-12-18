@@ -3099,3 +3099,34 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Sections 50–51.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+28. FINITE SQUARE-POLE MATRIX IS THE SOLOBOLO GRAM-INCREMENT MATRIX
+================================================================================
+
+Let
+  G_s(N)=<S^N psi_s,psi_s>=sum_(n>=N+1)n^(-s),
+  D_s(N)=G_s(N)-G_s(N+1)=(N+1)^(-s).
+Then
+  b_P(N)=sum_(k,m)a_(k,m)(P)
+       [partial_s^m D_s(N)]_(s=2k+3).
+
+The canonical PFA residue is
+  Res_(z=(N+1)^2) H_P(z)=-(N+1)^2 b_P(N),
+and its scaled boundary value is
+  lim_(y downarrow 0)y H_P((N+1)^2+i y)
+    =i(N+1)^2 b_P(N).
+
+Therefore the finite square-pole evaluation matrix B_N(i) is
+exactly the evaluation matrix of the derivative Gram increments
+partial_s^m[G_s(N)-G_s(N+1)] at s=2k+3. This identifies the
+finite-dimensional square-pole detector with the SOLOBOLO
+Gram-increment family.
+
+This is an exact arithmetic/spectral-carrier interface. It does not
+make the signed relation-gradient combination vanish. Positive
+diagonal Gram increments alone do not force arbitrary finite
+derivative combinations to be zero.
+
+Remaining WX endpoints: 1
