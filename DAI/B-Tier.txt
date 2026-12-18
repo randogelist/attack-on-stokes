@@ -8253,3 +8253,195 @@ Active parent:
 Active WX endpoints in this parent: 8.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+67. TWENTY-EIGHTH-PASS CROSS-INFERENCE — PNT-DAI AS A ZARISKI TANGENCY / DIRICHLET SUPERPOSITION THEOREM
+================================================================================
+
+This pass isolates the exact geometric content of the PNT-DAI
+relation-sensitive moment admission. It is not a generic PNT estimate:
+it asserts that a specific arithmetic vector lies in the Zariski
+tangent space of the algebraic relation locus of the numerical
+derivative-zeta family, for every s in Re(s)>1.
+
+67.1 THE RELATION LOCUS AND ITS TANGENT SPACE
+
+Let
+  Z_(k,m)=zeta^(m)(2k+3),  (k,m) in N x N,
+and let I_Z be the ideal of finite rational polynomial relations:
+  I_Z={P in Q[X_(k,m)]_fin : P(Z)=0}.
+
+For each finite support polynomial P, its evaluated gradient is
+  grad_Z(P)=(partial_(k,m)P(Z))_(k,m).
+
+The algebraic tangent space at the numerical point Z is the
+annihilator of all relation gradients:
+  T_Z := {v : sum_(k,m) partial_(k,m)P(Z)*v_(k,m)=0
+               for every P in I_Z}.
+
+This definition is finite-support / cylinderwise: every pairing uses
+only the finite support of P.
+
+67.2 THE PNT-DAI ARITHMETIC VECTOR
+
+For Re(s)>1 define
+  V_s(k,m)=(-1)^m M_m(s+2k+3),
+where
+  M_m(w)=sum_(n>=2)Lambda(n)(log n)^m n^(-w).
+
+Then the exact PNT-DAI moment combination is
+  pGradientMomentCombination(D,P,s)
+    = <grad_Z(P), V_s>
+    = sum_(k,m) partial_(k,m)P(Z)*(-1)^m
+        M_m(s+2k+3).
+
+Therefore:
+  PNT_DAI_RELATION_MOMENT_ADMISSION
+    iff V_s belongs to T_Z for every Re(s)>1.
+
+This is the precise geometric meaning of the target:
+  the principal Mangoldt moment vector is tangent to the full
+  algebraic relation locus at the odd-zeta derivative point.
+
+It is a strong arithmetic tangency theorem, not a consequence of
+P(Z)=0 by ordinary differentiation.
+
+67.3 DIRICHLET SUPERPOSITION OF CANONICAL PRIME ROWS
+
+Expand each moment:
+  V_s(k,m)
+    =sum_(n>=2)Lambda(n)n^(-s)
+       * (-log n)^m/n^(2k+3).
+
+Define the canonical row at an integer n:
+  v_n(k,m)=(-log n)^m/n^(2k+3).
+
+Then exactly:
+  V_s = sum_(n>=2)Lambda(n)n^(-s) v_n,
+with convergence coordinatewise and in every finite coordinate
+projection for Re(s)>1.
+
+Thus PNT-DAI tangency is equivalent, for each relation P, to
+  sum_(n>=2)Lambda(n)n^(-s) <grad_Z(P),v_n>=0
+for every Re(s)>1.
+
+The scalar coefficients are
+  c_P(n)=Lambda(n) *
+    sum_(k,m in supp(P)) partial_(k,m)P(Z)
+      (-log n)^m/n^(2k+3).
+
+This is exactly the PNT-DAI Dirichlet coefficient sequence already
+indexed in AHVRMomentAdapter / PrimeLift.
+
+67.4 UNIQUENESS EXTRACTS PRIME-POWER TANGENCY
+
+Under the established absolute summability / finite shifted
+log-moment estimates, uniqueness of Dirichlet series gives:
+  <grad_Z(P),v_n>=0 whenever Lambda(n) != 0.
+
+Since Lambda(n) != 0 exactly at prime powers n=p^a, this yields
+  <grad_Z(P),v_(p^a)>=0
+for every prime p and a>=1.
+
+In particular, at a prime p:
+  sum_(k,m) partial_(k,m)P(Z)
+       (-log p)^m/p^(2k+3)=0.
+
+This is the canonical prime-row vanishing used by the OZDI
+PrimeLift receiver.
+
+If PrimeRowsIndependent is established (or replaced by the
+triangular response-rank adapter in Section 63), then
+  grad_Z(P)=0.
+For a nonzero minimal-degree relation in characteristic zero this
+contradicts the minimal-relation gradient lemma. Hence OZDI follows.
+
+This shows exactly why the PNT-DAI analytic admission is sufficient:
+it asserts tangency for every s, and Dirichlet uniqueness resolves
+the superposition into individual prime-power directions.
+
+67.5 FOUR-PROVIDER ROLES REINTERPRETED GEOMETRICALLY
+
+Mangoldt:
+  supplies the coefficients Lambda(n) in the Dirichlet
+  superposition V_s=sum Lambda(n)n^(-s)v_n.
+
+AHVRPNT:
+  supplies the actual principal moment coordinates M_m(w), their
+  Euler-germ derivatives and the spectral reconstruction of V_s.
+
+Montgomery:
+  supplies quantitative control of weighted pairings of prime-error
+  measures against finite exponential-polynomial tests. It may help
+  prove tangency estimates or a boundary/continuation identity, but
+  quantitative bounds alone do not prove exact tangency.
+
+PRT:
+  supplies a separate rationality detector for polynomial observables
+  once the required normalized prime-root statistic is shown to vanish.
+  It is an optional terminal detector, not needed in the direct
+  PrimeLift contradiction after PNT-DAI tangency has been proved.
+
+67.6 CRITICAL NON-IMPLICATION
+
+A single relation P(Z)=0 does not imply
+  <grad_Z(P),v_n>=0
+for any prescribed vector v_n. Tangency is an additional property of
+the arithmetic family and its relation ideal.
+
+Likewise, the local Euler perturbation response from Section 54 is
+not the same vector as v_n: it contains Bell-polynomial mixing
+because it perturbs log zeta and then exponentiates. Section 63
+establishes a finite rank relation between those response rows and
+the canonical rows, but it does not identify their individual
+pairings without applying the explicit triangular coefficient map.
+
+The PNT-DAI theorem must therefore establish V_s in T_Z directly,
+or provide another exact mechanism that implies it.
+
+67.7 REVISED SHORTEST PROOF ARCHITECTURE
+
+The conditional closure is now geometrically transparent:
+
+  (1) Establish the actual principal AHVR moment instance.
+  (2) Prove PNT-DAI tangency:
+        V_s in T_Z for all Re(s)>1.
+  (3) Expand V_s into its Mangoldt Dirichlet superposition.
+  (4) Apply Dirichlet uniqueness:
+        every prime-power row annihilates every relation gradient.
+  (5) Use prime-row independence / triangular adapter.
+  (6) Contradict the nonzero gradient of a minimal relation.
+  (7) Conclude OZDI.
+
+Montgomery and PRT are candidate provider/detector branches for
+steps (2) and (optional) terminal cross-checks, respectively. Neither
+is a substitute for step (2).
+
+================================================================================
+68. TWENTY-EIGHTH-PASS STATUS
+================================================================================
+
+New exact reformulation:
+  PNT-DAI is the statement that the principal Mangoldt moment vector
+  V_s lies in the Zariski tangent space of the algebraic relation
+  locus I_Z at Z, for every Re(s)>1.
+
+New exact decomposition:
+  V_s=sum_(n>=2)Lambda(n)n^(-s)v_n, where v_n are the canonical
+  integer-index logarithmic rows.
+
+Derived consequence:
+  PNT-DAI tangency plus Dirichlet uniqueness gives annihilation of
+  every prime-power row, then the existing prime-row receiver yields
+  OZDI.
+
+No WX endpoint is closed by this reformulation. No Lean execution,
+worker result, kernel audit, or evidence promotion is claimed.
+
+Active parent:
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints in this parent: 8.
+
+Remaining WX endpoints: 8
