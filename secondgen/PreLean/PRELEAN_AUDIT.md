@@ -559,3 +559,32 @@ The abstract product-map calculation remains valid, but native
 FDSP tangent separation is WX-06 until a multi-parameter closure theorem
 or another admissible full-rank family is proved. See
 `FDSP_SHARED_PARAMETER_RANK_OBSTRUCTION.md`.
+
+
+## 18. Shared-parameter osculating P-functional
+
+`FDSP_OSCULATING_P_FUNCTIONAL.md` derives the analytic scalar composition
+(Q_P(t)=P(\Psi_I(t))) for the native one-parameter FDSP curve. It gives
+the first and second responses, the all-order boundary coordinate jet
+formula
+[
+G_{k,m}^{(q)}(0)=
+\frac{(k+q)!}{k!}\frac{a_{k+q}}{a_k}
+\zeta^{(m)}(2k+2q+3),
+]
+and the exact dichotomy: either a first nonzero finite-order osculating
+response exists, or the relation persists identically along the analytic
+curve near zero.
+
+This is BX-12 on paper as an analytic composition/dichotomy theorem with
+source-grounded jet coefficients. It does not decide which branch occurs
+for the actual arithmetic relation ideal. In particular it does not close
+WX-01 (numerical relation lift) or WX-06 (first-order native tangent
+separation for every relation gradient).
+
+Formalization plan:
+1. prove the all-order normalized boundary jet from parent mixed_eval and
+   weight_iteratedDeriv_zero;
+2. define the finite polynomial composition Q_P;
+3. prove the first and second derivative formulas;
+4. formalize the analytic zero-order dichotomy via Taylor coefficients.
