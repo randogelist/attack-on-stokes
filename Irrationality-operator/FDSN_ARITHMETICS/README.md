@@ -30,7 +30,7 @@ AlgebraicIndependent
 
 with the domain instance for `Generated` derived from admissibility.
 
-The canonical entry point is [main.lean](main.lean), which imports the layered proof in [Spine/RelativeRank.lean](Spine/RelativeRank.lean). The Lean-facing theorem family is:
+The canonical entry point is [main.lean](main.lean). The proof is separated into [Spine/RelativeRank.lean](Spine/RelativeRank.lean) for the full-family endpoint and [Spine/FiniteRank.lean](Spine/FiniteRank.lean) for its finite corollary. The Lean-facing theorem family is:
 
 - `FDSN_ARITHMETICS`: full relative independence for every twist and admissible code.
 - `FDSN_ARITHMETICS_ZETA`: untwisted zeta specialization.
@@ -69,10 +69,10 @@ The Lean-facing corollary is
    into its fraction field, and separates the jet family from the coefficient
    rows. The theorem `fraction_independent` is exactly the relative
    algebraic-independence result used by FDSN_ARITHMETICS.
-5. `FDSN_ARITHMETICS` exposes that full-family result as the named
-   intermediate endpoint. The finite-rank theorem is derived from it by
-   restriction to an injective finite family and the algebraic-independence
-   cardinality bound.
+5. `Spine/RelativeRank.lean` exposes the full-family endpoint and its zeta,
+   fixed-character, and germ-level interfaces.
+6. `Spine/FiniteRank.lean` derives the finite rank theorem by restriction to
+   an injective finite family and the algebraic-independence cardinality bound.
 
 ## Exact scope and limitations
 
