@@ -11,7 +11,7 @@ Status: CX / open.
 | SUP-02 | FDSP2_CONTINUUM_DILATIONS | Structured parameter-space input | Existing source candidate; not native-verified |
 | SUP-03 | PARTIAL_SCHANUEL | Restricted stronger +1 endpoint | Conditional; providers open |
 | SUP-04 | PAIRWISE_PARTIAL_SCHANUEL | Restricted pairwise endpoint | PRELEAN; analytic pair proof not natively verified |
-| SUP-05 | PARTIAL_PARTIAL_SCHANUEL | Restricted full paired endpoint | A-Tierable-potential; PP-B1b open |
+| SUP-05 | PARTIAL_PARTIAL_SCHANUEL | Restricted full paired endpoint | A-Tierable-potential; PP-B1b open |\n| SUP-06 | FDSP2_CLASSICAL_SCHANUEL_MATCH | Exact classical lower bound for FDSP₂-generated finite tuples | Supporting PRELEAN candidate; does not cover arbitrary inputs |
 
 ## Dependency rules
 
