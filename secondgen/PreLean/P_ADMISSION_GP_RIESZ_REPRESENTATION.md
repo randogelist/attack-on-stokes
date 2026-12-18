@@ -13,9 +13,12 @@ strictly positive-definite GP Gram matrix:
  \qquad
  \phi_{(k,m)}(N)=N^{-2k}(-\log N)^m.
 ]
-For a real coordinate formulation, (K) is symmetric positive definite.
-The complex version uses the Hermitian Gram matrix and conjugation in the
-second slot.
+The matrix (K) is real symmetric positive definite. Since the current
+PFunctional is complex-linear in the tangent vector without conjugating its
+coefficients, extend the real Gram pairing **bilinearly** to complex vectors:
+(B_K(u,v)=u^T K v). This is a complex bilinear pairing, not a Hermitian
+inner product. The positive-definite norm statement is retained on the real
+subspace.
 
 Let (P\in\mathbb Q[X_i:i\in I]), and evaluate at
 (Z=(\zeta^{(m)}(2k+3))_{i\in I}). Define the gradient covector
@@ -61,16 +64,19 @@ on every finite coordinate block it has a unique GP-Riesz representative.
 
 ## 3. Dual norm identity
 
-The dual norm of the P-functional is
+In the real formulation, the dual norm of the P-functional is
 [
  \boxed{
  \|\mathfrak P_P\|_{K,*}^2
  =g^T K^{-1}g
  =r^T K r
- =\|r\|_K^2
+ =\|r\|_K^2.
  }
 ]
-in the real formulation.
+For complex coefficients, use the Hermitian dual norm
+(g^*K^{-1}g); the representing vector for the bilinear functional remains
+(r=K^{-1}g), with the corresponding conjugation convention recorded
+separately.
 
 It follows that
 [
