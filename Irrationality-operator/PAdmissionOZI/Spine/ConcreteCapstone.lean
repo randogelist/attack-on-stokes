@@ -22,4 +22,15 @@ theorem oddZetaValueOZI_of_strongKGRH
   exact OZI_of_strongKGRH
     concreteOddZetaObservableSystem hC hPNT hComp
 
+/-- Standard Mathlib algebraic-independence endpoint for the odd-zeta
+    value family, obtained from the concrete polynomial-kernel receiver. -/
+theorem oddZetaAlgebraicIndependence_of_strongKGRH
+    (hC : StrongKGRHCofinal concreteOddZetaObservableSystem)
+    (hPNT : PNTAbelianProvider concreteOddZetaObservableSystem)
+    (hComp :
+      MinimalPolynomialComposition concreteOddZetaObservableSystem) :
+    OddZetaAlgebraicIndependence :=
+  oddZetaValueOZI_iff_algebraicIndependence.mp
+    (oddZetaValueOZI_of_strongKGRH hC hPNT hComp)
+
 end PAdmissionOZI
