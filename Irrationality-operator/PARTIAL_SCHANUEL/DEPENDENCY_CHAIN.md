@@ -1,9 +1,15 @@
+> SCOPE NOTICE: This is a historical derivation for the optional FDSP₂-restricted
+> PARTIAL_SCHANUEL endpoint and its finite +1 Ax bound. It is not the active
+> universal classical SCHANUEL proof spine. The canonical target is
+> [../SCHANUEL/README.md](../SCHANUEL/README.md), and its finite-selection
+> formulation is in [../SCHANUEL/PROOF_SPINE.md](../SCHANUEL/PROOF_SPINE.md).
+
 > HISTORICAL / RESTRICTED SCOPE: This is the detailed dependency chain for
 > the FDSP₂-generated PARTIAL_SCHANUEL endpoint, including its +1 Ax bound.
 > It is not the universal classical SCHANUEL proof spine. See
 > [../SCHANUEL/README.md](../SCHANUEL/README.md) for the canonical target.
 
-# PARTIAL_SCHANUEL — canonical dependency chain
+# PARTIAL_SCHANUEL — historical restricted dependency chain
 
 Branch: main  
 Target: PARTIAL_SCHANUEL  
