@@ -71,12 +71,12 @@ def PolynomialRelationReflection : Prop :=
   ∀ P : MvPolynomial ι ℚ,
     (aeval f P = 0) ↔ (aeval x P = 0)
 
-/-- Faithful specialization condition: base compatibility and
-relation reflection. CoefficientBaseAlgebraic is retained as a
-structural subcondition, while RelativeBaseChange records the exact
-algebraic-independence transfer that must be proved. -/
+/-- Faithful specialization condition: exact coefficient-base
+transfer, polynomial relation reflection, and numerical family
+identification. The weaker-looking claim that B is algebraic over ℚ
+is deliberately NOT required: the actual FDSN coefficientField
+contains the argument germ, which is transcendental. -/
 def FDSN_OZDI_FAITHFUL_SPECIALIZATION : Prop :=
-  CoefficientBaseAlgebraic K B ∧
   RelativeBaseChange K B f ∧
   PolynomialRelationReflection K f x ∧
   NumericalFamilyIdentification x
@@ -110,7 +110,7 @@ condition. -/
 theorem conditionalEquivalence_of_CX
     (hCX : FDSN_OZDI_FAITHFUL_SPECIALIZATION K B f x) :
     ConditionalEquivalenceTarget K B f x := by
-  exact fdsnEndpoint_iff_numerical K B f x hCX.2.1 hCX.2.2.1
+  exact fdsnEndpoint_iff_numerical K B f x hCX.1 hCX.2.1
 
 
 /-- The explicit numerical family identification transports
@@ -143,6 +143,6 @@ theorem fdsnEndpoint_iff_OZDI
     (hCX : FDSN_OZDI_FAITHFUL_SPECIALIZATION K B f x) :
     FDSNEndpoint K B f ↔ OZDI.Statement :=
   (conditionalEquivalence_of_CX K B f x hCX).trans
-    (numericalEndpoint_iff_OZDI ι x hCX.2.2.2)
+    (numericalEndpoint_iff_OZDI ι x hCX.2.2)
 
 end FDSNOZDIFaithfulSpecialization
