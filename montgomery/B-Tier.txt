@@ -4404,3 +4404,36 @@ ASSESSMENT
   AM128-R is unnecessary only for an individually identified zero grade.
 
 No theorem or endpoint is promoted by this proposal.
+
+
+======================================================================
+33. PFA COMPACT ATOMIC RESOLVENT — REVISED AM128 INTERTWINER TARGET
+======================================================================
+
+The canonical P-functional has an exact finite-measure realization.
+Let
+  mu_P=sum_(n>=1)b_P(n-1)delta_(1/n^2).
+Since b_P(n-1)=O((log n)^M/n^3), mu_P is a finite complex measure
+on [0,1]. Its moments and resolvent are
+  F_P(2j)=integral x^j dmu_P(x),
+  H_P(z)=integral (1-zx)^(-1)dmu_P(x).
+Thus the PFA even-shift tower is the moment sequence of one compactly
+supported atomic measure.
+
+For an operator realization, use L^2(|mu_P|), not C([0,1]), for
+compactness. If dmu_P=h_P d|mu_P|, multiplication S by x is diagonal
+on the atomic support with eigenvalues 1/n^2 -> 0, so S is compact,
+positive and self-adjoint. The coefficient functional
+  L_P(f)=integral f h_P d|mu_P|
+then satisfies
+  H_P(z)=L_P((I-zS)^(-1)1),
+  F_P(2j)=L_P(S^j 1).
+Multiplication by x on C([0,1]) is bounded but not compact; it may
+still be used for the elementary moment identity only.
+
+The cross-branch AM128 target is now an operator intertwiner from this
+compact arithmetic multiplication model to the AHVR/Montgomery zero-side
+carrier, preserving the resolvent pairing and all moments. The current
+AM128 grade carrier is built from a common low-zero lattice and has no
+identified operator equivalent to S. The required map and its
+P-dependent boundary compatibility remain open.
