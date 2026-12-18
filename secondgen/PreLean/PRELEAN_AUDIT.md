@@ -205,3 +205,17 @@ positive measures on ([0,1]\times[0,\infty)). This is a BX-level
 on-paper reconstruction result. It does not yet identify an AHVRPNT measure;
 the latter must first be shown to exist on the same domain and have the same
 mixed moments.
+
+## 12. GP-to-zeta and P-functional formalization interfaces
+
+`GP_ZETA_LSERIES_BRIDGE.md` records the source-inspected Mathlib route:
+`riemannZeta` agrees with the constant-coefficient L-series on
+`Re(s)>1), and `LSeries_iteratedDeriv` identifies its derivatives with
+the negative-log coefficient rows. This supplies the precise formal bridge
+from GP moments to zeta derivatives and from the FDSP2 boundary coefficient
+series to the target coordinates.
+
+`P_ADMISSION_DIRECTIONAL_DERIVATIVE.md` identifies the finite
+P-functional with the derivative of polynomial evaluation along
+(Z+\varepsilon h). The source interface now constrains the polynomial to
+its finite coordinate set through `SupportedOn I`.
