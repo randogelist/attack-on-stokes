@@ -9982,3 +9982,30 @@ unweighted Gram-tail identity.
 No relation-sensitive cancellation is inferred from this formula.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+94. CORRECTION — AHVR RATIONAL-TEST IDENTITY IS MANGOLDT-WEIGHTED, NOT THE SOLOBOLO GRAM
+================================================================================
+
+The RH-conditional cutoff calculation for f_(r,a,l) integrates the
+AHVR prime response, whose arithmetic coefficients are Lambda(n).
+Its output is a centered Mangoldt sum, not the unweighted SOLOBOLO
+Gram tail. Partial fractions of products of rational kernels preserve
+the rational test class but do not remove Lambda(n).
+
+Therefore the earlier statement in Section 91 that the finite
+SOLOBOLO Gram transfer follows from partial fractions is withdrawn.
+What is established is:
+  (i) RH-conditional noncompact AHVR explicit-formula identity for
+      the fixed rational test family;
+  (ii) exact PFA coefficient representation as derivatives of
+       SOLOBOLO Gram-tail increments;
+  (iii) exact PFA as a differential SOLOBOLO Gram-tail resolvent.
+
+The missing bridge remains an explicit formula that identifies the
+unweighted K_s(z) resolvent, or its derivative combination, with
+AHVR zero-side data plus exact correction terms. No equality of the
+SOLOBOLO Gram and AHVR zero Gram is claimed.
+
+Remaining WX endpoints: 8
