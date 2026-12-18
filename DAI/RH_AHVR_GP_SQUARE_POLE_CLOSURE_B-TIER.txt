@@ -5217,3 +5217,85 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Section 75.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+76. CORRECTION TO SECTION 500 — RESOLVENT-JET COEFFICIENT
+    NORMALIZATION; NO JORDAN EXTENSION IS REQUIRED
+================================================================================
+
+The resolvent derivative identity is
+  d^q/ds^q R_k(s)
+    =(-1)^q*q!*R_k(s)^(q+1).
+
+Let
+  T_k(s):=R_xi(s+s_k)
+be the canonically normalized paired trace of R_k(s). For q>=1,
+  T_k^(q)(s)
+    =(-1)^q*q!*Tr(R_k(s)^(q+1)),
+with absolutely convergent trace on the right.
+
+The exact completed-zeta identity is
+  L(s+s_k)=C_arch(s+s_k)-T_k(s).
+
+Therefore, for the finite P-gradient,
+  C_P(s)
+    =A_P^arch(s)-sum_(k,m)a_(k,m)(P)*T_k^(m)(s),
+where
+  A_P^arch(s)=sum_(k,m)a_(k,m)(P)*C_arch^(m)(s+s_k).
+
+Differentiating:
+  C_P'(s)
+    =A_P^arch'(s)-sum_(k,m)a_(k,m)(P)*T_k^(m+1)(s).
+
+This is the corrected compact resolvent-jet formula. In particular,
+the coefficient of T_k^(m+1) is exactly -a_(k,m)(P), with no
+additional factorial.
+
+Equivalently, substituting the trace powers:
+  C_P'(s)
+    =A_P^arch'(s)
+      +sum_(k,m)a_(k,m)(P)*(-1)^(m+2)*(m+1)!
+         Tr(R_k(s)^(m+2)).
+
+This agrees with Section 73. The formula displayed in Section 500
+with coefficient (-1)^(m+2)/(m+1) multiplying T_k^(m+1) is
+incorrect and is withdrawn.
+
+76.1 DIFFERENTIAL-OPERATOR PACKAGING
+
+For each active k define the finite constant-coefficient
+differential polynomial
+  p_(P,k)(D):=sum_m a_(k,m)(P)D^m.
+
+Then
+  C_P(s)
+    =A_P^arch(s)-sum_k p_(P,k)(D)T_k(s),
+and
+  C_P'(s)
+    =A_P^arch'(s)-sum_k D*p_(P,k)(D)T_k(s).
+
+Thus the entire PNT-DAI response is one finite P-dependent
+differential operator applied to the shifted principal AHVR
+logarithmic-resolvent functions.
+
+This is simpler than the auxiliary Jordan extension:
+  - it stays on the original normal AHVR operator;
+  - derivative order is encoded by holomorphic parameter jets;
+  - all derivatives of order at least one are trace-class;
+  - the undifferentiated term retains the canonical paired
+    normalization.
+
+The Jordan lift of Section 75 remains a valid algebraic compression
+model, but it is unnecessary for the primary analytic route and
+must not be treated as an AHVR self-adjoint extension.
+
+No relation-sensitive admission follows from this packaging.
+The unresolved implication remains that P(Z)=0 must force the
+appropriate local regularity / vanishing of this P-dependent
+differential resolvent functional.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Section 76.
+
+Remaining WX endpoints: 1
