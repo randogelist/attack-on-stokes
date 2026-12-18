@@ -8,8 +8,9 @@ scale representation derived from RH, and the two remaining explicit
 arithmetic CX inputs into P-functional annihilation and the OZDI receiver.
 
 The moment family is the concrete canonical von-Mangoldt family.
-Moment-to-prime recovery and finite prime separation are proved in
-CXArithmeticRemainders from existing source theorems.
+Moment-to-prime recovery is derived from Dirichlet-series uniqueness.
+The final contradiction is restricted to a nonzero minimal relation and
+uses the existing FDSN prime-row witness theorem.
 -/
 
 noncomputable section
