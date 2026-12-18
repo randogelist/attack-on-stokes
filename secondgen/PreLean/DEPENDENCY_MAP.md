@@ -136,3 +136,19 @@ It exposes both the differential P-functional and the GP Gram energy at the
 same node. The Gram energy is nonnegative by the finite GP sum-of-squares
 theorem. No equality between these two observables is asserted yet; deriving
 the deformation/Gram compatibility is a P_COHERENCE obligation.
+
+## P-functional Riesz representation
+
+`P_ADMISSION_GP_RIESZ_REPRESENTATION.md` derives the unique finite-block
+GP-Gram representative of the P-functional. The finite node now carries an
+explicit `rieszCoefficients` vector and a `gramRepresentation` witness.
+This makes the P-functional/Gram compatibility a visible field obligation,
+not an inferred equality.
+
+## AHVRPNT correction
+
+`AHVRPNT_INTERFACE_AUDIT.md` inspects the actual prime-power moment and
+Poisson-kernel zero-measure sources. AHVRPNT's spectral measure is distinct
+from the GP arithmetic measure. P_COHERENCE must construct a specific
+test-function transform/intertwiner; no direct equality of the two measures
+is assumed.
