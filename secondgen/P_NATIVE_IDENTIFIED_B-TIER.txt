@@ -992,3 +992,119 @@ No endpoint is promoted by this correction. No Lean compilation,
 worker submission, kernel audit or publication certification is claimed.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+20. MEROMORPHIC CONTINUATION OF THE DETERMINANT-GENERATING PFA KERNEL
+================================================================================
+
+This section records a simplification of sub-obligations 10.05.06 and
+10.05.10. The scalar PFA generating kernel has a direct Dirichlet-series
+continuation; a new AHVR boundary theorem is not needed merely to recover
+its square-pole residues.
+
+For Re(s)>1 and |z|<1:
+  K_s(z) = sum_(j>=0) z^j zeta(s+2j).
+
+Expand zeta:
+  K_s(z)
+    = sum_(j>=0) z^j sum_(n>=1)n^(-s-2j)
+    = sum_(n>=1)n^(-s) sum_(j>=0)(z/n^2)^j
+    = sum_(n>=1) n^(-s)/(1-z/n^2).
+
+The interchange is justified by absolute convergence:
+  sum_(n>=1) n^(-Re(s)) sum_(j>=0)(|z|/n^2)^j
+  <= (1-|z|)^(-1) sum_(n>=1)n^(-Re(s)) < infinity.
+
+For fixed Re(s)>1, the series
+  K_s(z)=sum_(n>=1)n^(2-s)/(n^2-z)
+converges locally uniformly on
+  Omega = C \ {n^2 : n>=1}.
+Indeed, on a compact K subset Omega, for sufficiently large n:
+  |n^2-z| >= n^2/2,
+so the nth summand is bounded uniformly by 2 n^(-Re(s)).
+The finitely many remaining denominators are bounded away from zero
+on K. Thus K_s is holomorphic on Omega and meromorphic on C with
+simple poles at the positive squares.
+
+At z=n^2, the nth summand is:
+  n^(-s)/(1-z/n^2) = -n^(2-s)/(z-n^2).
+All other summands are holomorphic there. Therefore:
+  Res_(z=n^2) K_s(z) = -n^(2-s).
+
+The same local-uniform estimates, with fixed powers of log n, justify
+s-derivatives on compact subsets of Re(s)>1. Hence:
+  Res_(z=n^2) partial_s^m K_s(z)
+    = -(-log n)^m n^(2-s).
+
+For the canonical P-gradient coefficients
+  beta_P(n)=b_P(n-1)
+    = sum_(k,m) a_(k,m)(P)(-log n)^m n^(-(2k+3)),
+the PFA is:
+  H_P(z)=sum_(n>=1) beta_P(n)/(1-z/n^2).
+
+Equivalently, for finite P support:
+  H_P(z)
+    = sum_(k,m) a_(k,m)(P)
+        [partial_s^m K_s(z)]_(s=2k+3),
+first on |z|<1 and then throughout Omega by equality of the
+meromorphic continuations.
+
+The residue is therefore:
+  Res_(z=n^2) H_P(z) = -n^2 beta_P(n)
+                     = -n^2 b_P(n-1).
+
+This is the exact all-natural square-pole recovery, including n=1.
+
+20.1 CONSEQUENCE FOR THE DETERMINANT REPRESENTATION
+
+Under the principal RH-conditional AHVR determinant identity, zeta(s)
+is reconstructed for Re(s)>1 by:
+  zeta(s)=g(s)Xi(3/2)
+    det(I+(((s-1/2)^2)-1)T)^(1/2),
+with the holomorphic branch fixed on Re(s)>1.
+
+Thus every coefficient zeta(s+2j) in K_s has an AHVR determinant
+representation. The series in j is used only in |z|<1. Its meromorphic
+continuation to Omega is supplied by the Dirichlet representation
+above, not by an unjustified interchange of the determinant series
+outside the unit disk.
+
+By the identity theorem, the determinant-derived K_s and the
+Dirichlet-derived K_s agree on their common initial domain and the
+latter gives the unique meromorphic continuation.
+
+20.2 CORRECTION TO THE OPEN-OBLIGATION REGISTER
+
+The following distinction is now mandatory:
+
+  CLOSED ON PAPER AS SCALAR PFA IDENTITIES:
+    - meromorphic continuation of K_s to C minus positive squares;
+    - simple-pole formula at every positive square;
+    - s-derivative residue formula;
+    - P-gradient residue formula for H_P.
+
+  STILL OPEN:
+    - continuation of the P-dependent AHVR cross-resolvent itself
+      to neighborhoods of positive squares;
+    - proof that its correction term C_P has the exact compensating
+      singularity;
+    - local boundedness/removability when relation-sensitive
+      admission is invoked;
+    - relation(P) -> H_P vanishing.
+
+Thus 10.05.10 is split conceptually:
+  (i) scalar PFA square-pole continuation: BX derivation, no longer WX;
+  (ii) AHVR cross-resolvent boundary transfer: remains WX under 10.09.
+
+This does not close either active parent WX endpoint. It removes one
+child obligation from the spectral parent's scalar side.
+
+20.3 EVIDENCE STATUS
+
+The argument is an on-paper derivation from the absolutely convergent
+Dirichlet series and local uniform convergence. It has not been
+compiled in Lean in this update. No worker submission or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 2
