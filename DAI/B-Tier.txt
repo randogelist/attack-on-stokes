@@ -4979,3 +4979,442 @@ Active WX endpoints remain the eight entries in Section 14:
   8.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+41. FIFTEENTH-PASS PREINDEX — SECONDGEN GP / APERY / P-FUNCTIONAL / FDSP SOURCE
+================================================================================
+
+This pass indexes the concrete Lean source now present in secondgen/PreLean.
+It is the closest implementation scaffold for the unified finite
+arithmetic-Gram/P-admission node. The package is explicitly source-prepared;
+its own audit says no secondgen build or kernel check has been performed.
+
+41.1 SECONDGEN PACKAGE AND BUILD TARGETS
+
+Package:
+  secondgen/lakefile.toml
+  blob:
+    3d38fcaa6bc6c944a309dce76b2cab486f0eac64
+
+Toolchain:
+  secondgen/lean-toolchain
+  Lean 4.33.0 (as recorded by package plan).
+
+Lake configuration:
+  defaultTargets = ["SecondgenPreLean"]
+
+Default opt-in library:
+  SecondgenPreLean
+  roots = []
+  globs:
+    PreLean.Spine.Arithmetic.GPFiniteGram
+    PreLean.Spine.Arithmetic.AperyAnchor
+    PreLean.Spine.Admission.PFunctional
+
+Separate opt-in library:
+  SecondgenAdmissionNode
+  globs:
+    PreLean.Spine.Admission.PAdmissionNode
+
+The FDSP adapters are explicitly maintained in a separate package
+configuration. The default target does not import AHVRPNT, KING, or the
+full FDSP2 package.
+
+Evidence:
+  Lake target registration is source metadata only. The package plan
+  records dependency resolution and compilation as untested. No native
+  worker receipt was inspected for these secondgen targets.
+
+41.2 SECONDGEN — GP FINITE GRAM
+
+Source:
+  secondgen/PreLean/Spine/Arithmetic/GPFiniteGram.lean
+Blob:
+  1ba93aa9584f97a049f522e5e96a639f51914c8f
+
+Namespace:
+  Secondgen.GP
+
+Exact declarations:
+  weight
+  feature
+  weight_nonneg
+  weight_pos
+  momentFinite
+  gramFinite
+  gramQuadratic
+  gramQuadratic_nonneg
+  gramFinite_symm
+  gramPairing
+
+Definitions:
+  weight n = (n+1)^(-3)
+  feature(k,m,n) = (-log(n+1))^m / (n+1)^(2k)
+
+The module uses a finite truncation and proves:
+  - atomic weights are nonnegative and strictly positive;
+  - the feature-map Gram quadratic is nonnegative;
+  - the finite Gram kernel is symmetric;
+  - a complex-bilinear pairing is defined.
+
+Critical scope:
+  gramQuadratic_nonneg proves positive semidefiniteness only.
+  It does NOT prove strict positive definiteness or invertibility.
+  The source module comment explicitly leaves infinite moment convergence
+  and zeta-derivative identification as separate analytic endpoints.
+
+Related on-paper donors:
+  secondgen/PreLean/GP_STRICT_GRAM_DERIVATION.md
+  secondgen/PreLean/GP_MOMENT_DETERMINACY.md
+
+These dossiers claim complete on-paper arguments for strict limiting
+Gram positivity/eventual finite-cutoff positivity and joint moment
+determinacy, but explicitly say Lean formalization is pending.
+
+Required Lean follow-up:
+  - matrix expansion of gramQuadratic into cᵀKc;
+  - feature linear-independence proof;
+  - eventual strict positivity for a finite coordinate set;
+  - exact infinite moment convergence and zeta-derivative identity;
+  - no strictness claim from gramQuadratic_nonneg alone.
+
+41.3 SECONDGEN — APÉRY ARITHMETIC ANCHOR
+
+Source:
+  secondgen/PreLean/Spine/Arithmetic/AperyAnchor.lean
+Blob:
+  506be14dfbc139661a059f73a228ae8316e7e7e4
+
+Namespace:
+  Secondgen.Apery
+
+Declarations:
+  aperyA
+  harmonicCube
+  aperyB
+  aperyA_zero
+  aperyA_one
+  harmonicCube_zero
+  aperyB_zero
+
+The module defines the finite Apéry integer sequence and its
+harmonic-cube companion using exact ℕ/ℚ arithmetic. It proves only
+initial values in this file. The classical limiting theorem
+  aperyB(n)/aperyA(n) -> zeta(3)
+is explicitly not asserted by the definition module.
+
+Package/toolchain warning:
+  The secondgen LeanPlan records the Apéry zeta(3) source as maintained
+  in a separate Lean 4.18 package. Do not mix it into the Lean 4.33
+  secondgen package without a separately verified port or
+  toolchain-neutral arithmetic bridge.
+
+41.4 SECONDGEN — FINITE P-FUNCTIONAL AND RELATION IDEAL
+
+Source:
+  secondgen/PreLean/Spine/Admission/PFunctional.lean
+Blob:
+  1ecda1ce071e8932344830359a1a01f4e6a07475
+
+Namespace:
+  Secondgen.Admission
+
+Exact declarations:
+  Index
+  Poly
+  zetaJet
+  evalP
+  relationIdeal
+  Relation
+  SupportedOn
+  FiniteRelation
+  gradient
+  PFunctional
+  relation_iff_eval_eq_zero
+  PFunctional_add_tangent
+  PFunctional_smul_tangent
+
+Definitions:
+  Index := ℕ × ℕ
+  Poly := MvPolynomial Index ℚ
+  zetaJet(k,m) := iteratedDeriv m riemannZeta (2*k+3)
+  evalP := MvPolynomial.aeval zetaJet
+  relationIdeal := ker(evalP)
+  gradient(p,i) := evalP(pderiv_i p)
+  PFunctional(I,p,h) := sum_{i in I} gradient(p,i)*h(i)
+
+This is the actual finite-coordinate P-functional definition layer.
+It proves additivity and homogeneity in the tangent. It does not prove
+that relationIdeal is zero, nor that every nonzero relation gradient
+is detected by an admissible tangent.
+
+41.5 SECONDGEN — P-ADMISSION NODE INTERFACE
+
+Source:
+  secondgen/PreLean/Spine/Admission/PAdmissionNode.lean
+Blob:
+  f86bda6f647519a154716e1dcfefb4ed7d11be63
+
+Namespace:
+  Secondgen.Admission
+
+Exact declarations:
+  PAdmissionNode
+  admittedPFunctional
+  admitted_relation_vanishes
+  admittedPFunctional_eq
+  admittedPFunctional_eq_gramPairing
+  admittedGramEnergy
+  admittedGramEnergy_nonneg
+  admittedPFunctional_eq_zero_iff
+
+The structure stores:
+  - finite coordinate set and polynomial relation;
+  - finite support;
+  - a tangent;
+  - Gram cutoff and coefficients;
+  - a strict Gram positivity witness;
+  - Riesz coefficients;
+  - an explicit Gram representation equality.
+
+Critical correction:
+  PAdmissionNode is currently a witness-carrying data structure, not
+  a constructor. Its gramPositiveDefinite, rieszCoefficients and
+  gramRepresentation fields are inputs. The theorem
+  admittedPFunctional_eq_gramPairing merely returns the supplied
+  equality field. It does not construct the inverse-Gram Riesz vector.
+
+The separate C4 audit
+  secondgen/PreLean/C4_ADMISSION_NODE_PRELEAN.md
+specifies the correct next constructor sequence:
+  GPGramMatrix
+    -> GPGramMatrixExpansion
+    -> GPGramMatrixInvertible
+    -> PFunctionalRiesz
+    -> PAdmissionConstructor.
+
+C4 is explicitly dependency-gated and not admitted. It requires the
+first-wave C0/C1/C3 native worker results before submission. No such
+new receipt is claimed here.
+
+41.6 SECONDGEN — FDSP2 SOURCE ADAPTER AND BOUNDARY COEFFICIENTS
+
+Source:
+  secondgen/PreLean/Spine/FDSP/SourceAdapter.lean
+Blob:
+  7a33f3882ff0296f4b6aca94d4df886adb9627e
+
+Declarations:
+  hypertranscendence
+  continuum_dilations
+
+It imports:
+  FDSP2_HYPERTRANSCENDENCE.main
+
+These are direct re-exports of the parent FDSP2 function/germ
+hypertranscendence and continuum-dilation theorem. The module comment
+explicitly states:
+  - this is a function/germ statement over the parent coefficient field;
+  - it is not numerical odd-zeta independence;
+  - the adapter has not been compiled.
+
+Boundary source:
+  secondgen/PreLean/Spine/FDSP/BoundaryJetCoefficients.lean
+Blob:
+  99120ba78ab252f01e955715a4354c30c5fcd15e
+
+Declarations:
+  boundaryCoeff
+  boundaryCoeff_eq
+  boundaryTwistedCoeff_eq
+  boundaryJet_mixed_eval
+
+This proves the t=0 coefficient formula and specializes the parent
+mixed-evaluation identity at the boundary. The module comment
+explicitly says it does not transfer positive-t algebraic independence
+to t=0.
+
+Related on-paper analyses:
+  FDSP2_BOUNDARY_JET_DERIVATION.md
+  FDSP_BOUNDARY_PRODUCT_JACOBIAN.md
+  FDSP_OSCULATING_P_FUNCTIONAL.md
+  FDSP_TANGENT_SEPARATION_CRITERION.md
+  FDSP_SHARED_PARAMETER_RANK_OBSTRUCTION.md
+  P_RELATION_PERSISTENCE_OBSTRUCTION.md
+
+Key distinctions recorded by these documents:
+  - independent coordinatewise product parameters give a diagonal
+    full-rank Jacobian, but are not the native single shared FDSP
+    parameter;
+  - the native shared-parameter map has rank at most one for a
+    multi-coordinate block;
+  - a nonzero boundary derivative or full-rank artificial product
+    Jacobian does not imply numerical relation persistence;
+  - germ algebraic independence does not rule out a polynomial
+    relation at one boundary evaluation point;
+  - a numerical-relation-to-function-germ relation lift remains open.
+
+41.7 SECONDGEN — AHVRPNT INTERFACE AUDIT
+
+Source:
+  secondgen/PreLean/AHVRPNT_INTERFACE_AUDIT.md
+Blob:
+  3e5b1e0e9dd927ff5ab0ebe5bc9b0de22a21594b
+
+This source audit explicitly corrects the proposed direct identity:
+  GP Gram = AHVRPNT Poisson Gram.
+
+It states the two objects have different spaces and coefficient
+measures:
+  GP arithmetic measure:
+    mu_GP = sum_(N>=1) N^(-3) delta_(N^(-2), log N)
+    on [0,1] x [0,infinity];
+
+  AHVRPNT character zero measure:
+    nu_AHVR,chi on the ordinate line, obtained from a Poisson-kernel
+    weak limit.
+
+The AHVRPNT prime-power moments are weighted by chi(n)Lambda(n)
+and supported on prime powers. They are not the all-integer GP
+weights N^(-3).
+
+The audit requires an explicit test-function transform/intertwiner
+from GP polynomial features into an appropriate AHVRPNT test space,
+with equality of the pairings after applying that map. No such map
+was identified in the inspected source.
+
+Safe architecture:
+  retain mu_GP as a separate arithmetic moment representation;
+  retain nu_AHVR,chi as a separate spectral zero measure;
+  make P_COHERENCE the explicit transform/intertwiner theorem.
+Do not identify the measures by notation or analogy.
+
+41.8 SECONDGEN — GP MOMENT DETERMINACY AND STRICT GRAM PAPER ENDPOINTS
+
+GP_MOMENT_DETERMINACY.md
+  blob:
+    95e0b931c5e1b44adb7f520cbb0a0eddc7cd95db
+  paper result:
+    canonical mixed moments determine the full two-variable positive
+    measure on [0,1] x [0,infinity), using a Carleman argument for
+    weighted x-marginals and Hausdorff determinacy on [0,1].
+  status:
+    on-paper; standard moment-determinacy adapters and Lean formalization
+    remain pending.
+
+GP_STRICT_GRAM_DERIVATION.md
+  blob:
+    e117460c00fb652408cd78f9e81350730015ddbc
+  paper result:
+    strict linear independence of finite feature families
+      N^(-2k)(-log N)^m;
+    strict positive definiteness of the infinite GP Gram kernel;
+    eventual strict positive definiteness of finite truncations
+    after a coordinate-set-dependent cutoff M0(I).
+  status:
+    on-paper; Lean formalization pending.
+
+GP_ZETA_LSERIES_BRIDGE.md
+  blob:
+    ae491064e34b35e86351794a1a736b23356a90bc
+  paper result:
+    zeta^(m)(2k+3) equals the corresponding LSeries coefficient
+    evaluation at s=3, with exact (-log n)^m sign convention.
+  status:
+    analytic identity on paper; Lean adapter plan inspected, not compiled.
+
+41.9 SECONDGEN — DIRECTIONAL DERIVATIVE AND RELATION PERSISTENCE
+
+P_ADMISSION_DIRECTIONAL_DERIVATIVE.md
+  blob:
+    3a9d6ca291976b69dc44687ee5740282a75fc5f8
+  paper identity:
+    PFunctional_P(h) = d/dε P(Z+εh)|_(ε=0).
+  status:
+    exact finite-dimensional chain-rule identity; Lean theorem pending.
+
+P_RELATION_PERSISTENCE_OBSTRUCTION.md
+  blob:
+    62552e7346ef4b18097bf32ba757d4d6409ac681
+  counterexample:
+    f(t)=t is an algebraically independent germ, but f(0)=0 satisfies
+    the nonzero polynomial relation X=0, despite f'(0)=1.
+  consequence:
+    boundary Jacobian/tangent detection alone does not transfer
+    functional algebraic independence to numerical OZDI.
+  remaining theorem:
+    numerical relation P(Z)=0 -> nonzero relation among FDSP function
+    germs, or another independent arithmetic persistence/annihilation
+    identity.
+
+41.10 CURRENT SECONDGEN INTERFACE GRAPH
+
+  Apéry finite arithmetic anchor
+       |
+       v
+  GP discrete measure / finite feature Gram
+       |
+       +--> GP strict Gram and moment determinacy (paper; Lean pending)
+       |
+       v
+  finite zeta-jet relation ideal
+       |
+       v
+  PFunctional = directional derivative
+       |
+       v
+  finite GP Gram Riesz representative
+       |
+       v
+  PAdmissionNode (currently witness-carrying, not constructed)
+       |
+       +--> FDSP2 boundary coefficient adapter
+       |       |
+       |       v
+       |   boundary tangent / osculating response
+       |
+       +--> AHVRPNT independent spectral measure
+               |
+               v
+          P_COHERENCE transform/intertwiner (open)
+               |
+               v
+          relation-sensitive P-admission / OZDI receiver
+
+The graph is a dependency proposal, not a proof composition. The
+boundary relation-persistence obstruction and the GP/AHVRPNT
+measure-space mismatch are explicit.
+
+================================================================================
+42. FIFTEENTH-PASS STATUS
+================================================================================
+
+This pass adds the secondgen source-level Lean preindex:
+  - package and Lake target registration;
+  - GP finite Gram and Apéry arithmetic anchor;
+  - finite zeta-jet relation ideal and P-functional;
+  - witness-carrying PAdmissionNode;
+  - FDSP2 parent theorem adapter and t=0 boundary coefficient adapter;
+  - GP moment determinacy / strict Gram paper endpoints;
+  - GP-to-LSeries paper identity;
+  - AHVRPNT measure-space mismatch and required P_COHERENCE transform;
+  - numerical relation-persistence obstruction.
+
+Critical new corrections:
+  1. GPFiniteGram.gramQuadratic_nonneg is PSD, not strict PD.
+  2. PAdmissionNode stores positivity and Riesz representation as fields;
+     no constructor or inverse-Gram derivation is present yet.
+  3. AHVRPNT Poisson zero measure is not the GP two-variable arithmetic
+     measure; an explicit test-function intertwiner is required.
+  4. FDSP boundary Jacobian/germ independence does not imply numerical
+     OZDI because relation persistence is a separate open theorem.
+
+No WX endpoint is closed by source indexing. No Lean execution, native
+worker receipt, kernel audit, or evidence promotion is claimed.
+Active parent remains DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints remain the eight entries in Section 14:
+  8.
+
+Remaining WX endpoints: 8
