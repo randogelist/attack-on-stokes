@@ -44,6 +44,10 @@ The analytic receiver is localized to one FDSN-detecting prime; see [Spine/SINGL
    theorem must connect those consequences to the P-functional
    receiver. No such adapter is currently proved.
 
+## Conditional equivalence and Lean endpoint map
+
+The on-paper structural equivalence is OZDI iff P-functional annihilation. The safe conditional target is classical RH implies OZDI. The proposed biconditional with FDSN_OZDI_TRANSFER is valid only when that name denotes the target-specific transfer package, not the full generic FDSN_ARITHMETICS endpoint. The anchored source/module map and proof obligations are recorded in [FDSN_OZDI_TRANSFER_B-TIER.txt](FDSN_OZDI_TRANSFER_B-TIER.txt).
+
 ## Minimal RH input policy
 
 Only classical Riemann Hypothesis is retained as the active RH-type CX candidate, because the current coefficients use only rational-prime rows and derivatives of ζ_Q. Dirichlet GRH, nontrivial Dedekind extensions, Hecke GRH, automorphic GRH, zero-density, pair-correlation and function-field RH are dormant until an explicit coefficient adapter uses them. See [Spine/RH_INPUT_MINIMIZATION.md](Spine/RH_INPUT_MINIMIZATION.md). The existing all-field Dedekind RH library remains available as an optional provenance route to classical RH, but is not a required dependency of this target.
