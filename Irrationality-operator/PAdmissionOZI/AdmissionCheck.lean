@@ -5,6 +5,9 @@ import PAdmissionOZI.main
 #check PAdmissionOZI.oddZetaEval
 #check PAdmissionOZI.oddZeta_im_eq_zero
 #check PAdmissionOZI.oddZetaValueOZI_iff_systemOZI
+#check PAdmissionOZI.kingsProduct
+#check PAdmissionOZI.kingsLogDerivativeSeries
+#check PAdmissionOZI.concreteOddZetaObservableSystem
 #print PAdmissionOZI.StrongKGRHCertificate
 #check PAdmissionOZI.weakAbelianLimit_of_continuousAt
 #check PAdmissionOZI.strongKGRH_implies_weakKings
