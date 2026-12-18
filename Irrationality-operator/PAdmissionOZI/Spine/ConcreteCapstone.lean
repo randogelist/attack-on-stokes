@@ -6,8 +6,9 @@ namespace PAdmissionOZI
 /-- Concrete conditional odd-zeta algebraic-independence receiver.
 
     The conjectural input is only cofinal zero-free continuation.
-    The analytic upgrade, fixed-modulus PNT Abelian provider, and
-    minimal-polynomial composition are explicit classical adapters. -/
+    The analytic upgrade is derived internally; the fixed-modulus PNT
+    Abelian provider and minimal-polynomial composition remain explicit
+    classical adapters. -/
 theorem oddZetaValueOZI_of_zeroFreeStrongKGRH
     (hC0 : StrongKGRHZeroFreeCofinal concreteOddZetaObservableSystem)
     (hPNT : PNTAbelianProvider concreteOddZetaObservableSystem)
