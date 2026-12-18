@@ -133,11 +133,7 @@ globs = ["BKQRH_DUAL_HB.main", "BKQRH_DUAL_HB.Spine.B01_NativeReceiver", "BKQRH_
 [[lean_lib]]
 name = "FDSN_OZDI_TRANSFER_PreLean"
 srcDir = "../Irrationality-operator"
-roots = [
-  "FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalAdmissionCheck",
-  "FDSN_OZDI_TRANSFER.PreLean.Framework.GSOConditionalClosure",
-  "FDSN_OZDI_TRANSFER.PreLean.Framework.main",
-]
+roots = ["FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalAdmissionCheck"]
 globs = [
   "FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence",
   "FDSN_OZDI_TRANSFER.PreLean.Spine.RHInterface",
@@ -147,9 +143,6 @@ globs = [
   "FDSN_OZDI_TRANSFER.PreLean.Framework.CXArithmeticRemainders",
   "FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalArithmeticClosure",
   "FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalAdmissionCheck",
-  "FDSN_OZDI_TRANSFER.PreLean.Framework.AnalyticalArithmeticClosure",
-  "FDSN_OZDI_TRANSFER.PreLean.Framework.GSOConditionalClosure",
-  "FDSN_OZDI_TRANSFER.PreLean.Framework.main",
 ]
 
 # FDSN_OZDI_PRIME_LIFT: prime-derivation adapter for OZDI.
@@ -308,4 +301,21 @@ globs = [
   "RHMaster.AngularBridge",
   "RHMaster.AngularCoverage",
   "RHMaster.QQRHClosure",
+]
+
+
+# Generalized SOLOBOLO conditional analytical closure.
+# Separate opt-in library: it must not expand the canonical parent
+# P-admission admission-check dependency closure or alter defaultTargets.
+[[lean_lib]]
+name = "GSOConditionalAnalyticalClosure"
+srcDir = "../Irrationality-operator"
+roots = ["FDSN_OZDI_TRANSFER.PreLean.Framework.GSOConditionalClosure"]
+globs = [
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.GSOConditionalClosure",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.AnalyticalArithmeticClosure",
+  "FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence",
+  "FDSN_OZDI_TRANSFER.PreLean.Spine.RHInterface",
+  "FDSN_OZDI_TRANSFER.PreLean.AX_main",
+  "FDSN_OZDI_TRANSFER.PreLean.Spine.SelectedAXInputs",
 ]
