@@ -65,6 +65,10 @@ The step B → A₀ uses rational phase collapse and fixed-modulus PNT-AP.
 The step A₀ → A₁ uses composition with the minimal polynomial of an
 algebraic observable. A₁ is equivalent to OZI.
 
+## Initial KINGS analytic foundation
+
+[INITIAL_KINGS_ANALYTIC_DERIVATION.md](INITIAL_KINGS_ANALYTIC_DERIVATION.md) derives local uniform convergence, holomorphy, termwise differentiation, and the initial product/logarithmic-derivative identity unconditionally on Re(s)>1. Its Lean implementation remains pending.
+
 ## New intermediate construction
 
 [TENSOR_PHASE_LIFT.md](TENSOR_PHASE_LIFT.md) constructs a finite tensor representation of each polynomial observable and an exact tensor-exponential series for the KINGS phase. It corrects the invalid general identification between the exponential of an expectation and the expectation of an exponential. The prime zero-free continuation remains open.
