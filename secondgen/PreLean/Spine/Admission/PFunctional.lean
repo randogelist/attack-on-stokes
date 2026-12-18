@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Algebra.MvPolynomial.Basic
+import Mathlib.Algebra.MvPolynomial.Eval
+import Mathlib.Algebra.MvPolynomial.PDeriv
+import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+import Mathlib.NumberTheory.LSeries.RiemannZeta
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # P-admission: finite polynomial relations and the differential P-functional
