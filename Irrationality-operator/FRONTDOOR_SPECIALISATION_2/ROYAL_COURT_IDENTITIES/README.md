@@ -74,6 +74,12 @@ See [CS08_CHARACTERWISE_TWIST_AND_FULL_CARRIER_INTERFACE.md](CS08_CHARACTERWISE_
 
 See [CS08_GENERIC_FINITE_BLOCK_AVOIDANCE_LEMMA.md](CS08_GENERIC_FINITE_BLOCK_AVOIDANCE_LEMMA.md). This supplies the generic finite-support and polynomial-renaming argument needed to turn the CS04 branch-avoidance output into algebraic independence over P×EnhancedIndex. It avoids incorrectly applying the DirichletLIndex-specialized recovery theorem.
 
+## CS08 native-facing full-carrier source
+
+The opt-in Lean adapter is [CS08_FULL_CARRIER_PERFECT_INDEPENDENCE.lean](CS08_FULL_CARRIER_PERFECT_INDEPENDENCE.lean). It defines the enhanced index, characterwise FDSP₂ readout, finite polynomial relation scheduler, and a conditional theorem applying the existing `cs04_countable_fusion` engine. The final theorem is conditional only on the explicit `CS08FullCarrierNowhereDense` provider plus the FRONTDOOR full-carrier topology facts, which are discharged in the source from existing compactness/perfectness declarations. The generic finite-support argument recovers algebraic independence on the resulting Cantor image.
+
+The source is registered as an opt-in module in `Irrationality-operator/lakefile.toml` under `RoyalCourtIdentities`; no default target was changed. It has not been compiled or submitted to a native worker. The FDSP₂ prime-row dependency pin and historical receipt remain subject to the separate evidence audit.
+
 ## Evidence boundary
 
 The KINGS donor root has a native work pass at 3fac855b3e2f7ca139fc0705f389ef75644b4432, run 48181576671, worker leaner-e-02, exit 0. No transitive axiom audit or final certification is promoted by this extension. All CS obligations are new formal work. This publication adds only documentation and index files; no Lean library/default target change, compiler assignment, scheduling, or new axioms.
