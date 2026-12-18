@@ -3082,3 +3082,32 @@ Execution state:
 No status polling or local Lean execution was performed.
 
 Remaining WX endpoints: 6
+
+
+C4 PRELEAN — P-ADMISSION NODE BUILD GATE
+---------------------------------------
+
+Added C4_ADMISSION_NODE_PRELEAN.md.
+
+The current PAdmissionNode module imports only PFunctional and GPFiniteGram,
+both included in SecondgenPreLean. Its opt-in Lake library is
+SecondgenAdmissionNode, and the isolated target is:
+  +PreLean.Spine.Admission.PAdmissionNode:leanArts
+
+Static review confirms this is the correct dependency-gated module target.
+The existing structure is witness-carrying: strict positivity, Riesz
+coefficients and P-functional/Gram representation are supplied fields.
+The projection theorem returns the supplied equality; it does not construct
+the inverse-Gram vector. The constructive matrix-inverse implementation is
+specified as a separate follow-on module sequence.
+
+C4 is not submitted. Admission requires successful FINISHED exit-zero
+observations for C0 plus C1 and C3, then a fresh request bound to the exact
+source commit containing the tested dependencies. No CI status was polled.
+
+Current source commit after this PreLean documentation update:
+  b0635efd5802ec5d25bc06a4eba4285b0e5870ff
+
+This documentation-only commit does not alter the source tree bound by C0-E03.
+
+Remaining WX endpoints: 6
