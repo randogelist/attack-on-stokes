@@ -3,6 +3,9 @@ import PAdmissionOZI.main
 #print PAdmissionOZI.ObservableSystem
 #print PAdmissionOZI.OddZetaObservable
 #check PAdmissionOZI.oddZetaEval
+#check PAdmissionOZI.aperyMomentComplex_eq_riemannZeta
+#check PAdmissionOZI.aperyMomentReal_eq_oddZetaReal
+#check PAdmissionOZI.aperyBaseMass_eq_zetaThree
 #check PAdmissionOZI.OddZetaAlgebraicIndependence
 #check PAdmissionOZI.oddZetaValueOZI_iff_algebraicIndependence
 #check PAdmissionOZI.natFactorialCofinality
