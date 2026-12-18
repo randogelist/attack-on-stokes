@@ -669,3 +669,6 @@ The corrected PreLean also derives an explicit sequence m_n from each input RH w
 Thus the user-facing two-interface formulation is preserved, while the actual mathematical WX is exactly the classical RH-to-PFA transfer. The unbounded sequence is a concrete scale representation of the same RH information, not an additional independent assumption.
 
 Remaining WX endpoints: 1
+The PreLean also derives RHToPFA ↔ RHToOZDI directly from the passed structural equivalence OZDI ↔ PFA. Thus the sole WX can be named either RH -> PFA or RH -> OZDI; these are the same conditional target. This is a logical calibration, not evidence that the conditional implication is proved.
+
+Remaining WX endpoints: 1
