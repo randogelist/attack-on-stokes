@@ -102,7 +102,8 @@ a nonconstant rational-polynomial observable with value zero.
 ## 5. Remaining concrete adapters
 
 1. **Initial KINGS convergence:** prove absolute/local uniform convergence
-   of both prime Dirichlet series on `Re(s)>1`.
+   of both prime Dirichlet series on `Re(s)>1` and holomorphy of the
+   logarithmic series on that half-plane.
 2. **Termwise logarithmic derivative:** prove
    `-K'/K = D` for the actual KINGS product on the initial half-plane.
 3. **Strong continuation adapter:** construct the zero-free holomorphic
