@@ -157,3 +157,6 @@ reintroducing the parent FDSP dependency into the arithmetic P-ADMISSION
 core. The osculating interface is definitions-only at this stage; the
 all-order jet theorem and analytic finite-contact/persistence dichotomy
 remain to be formalized.
+
+
+- [P_ADMISSION_GP_HVR_COMPATIBILITY.md](../../Irrationality-operator/FDSP2_GP_HVR_ROYAL_COURT_INTERTWINER/P_ADMISSION_GP_HVR_COMPATIBILITY.md): finite q=0 HVR block-Hankel realization of the code-weighted P Gram, Loewner domination over the canonical GP Gram, and transport of the same P-functional between the two Riesz representatives. This is on-paper only; it does not identify the two measures or close relation persistence.
