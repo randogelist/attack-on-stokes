@@ -177,9 +177,6 @@ theorem cs08_full_carrier_fusion
   let R (k : ℕ) : RCClosedRelation
       {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ} :=
     cs08ClosedRelation K F b σ hND (cs08Schedule K k)
-  letI : CompactSpace {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ} :=
-    isCompact_iff_compactSpace.mp
-      (NumberTheory.Frontdoor.compact_H_of_variable_tail b hb σ)
   obtain ⟨g, hg, hi, ha⟩ := cs04_countable_fusion htwo R
   refine ⟨g, hg, hi, ?_⟩
   intro k x hx
@@ -286,18 +283,13 @@ theorem cs08_full_carrier_perfect_independence
       RCCantorCopy P ∧
       AlgebraicIndependent K (cs08Family F P) := by
   classical
-  letI : Nonempty {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ} := hX
-  obtain ⟨r, hr⟩ := cs08_polynomial_schedule K
-  let Q : Set ℝ := NumberTheory.Frontdoor.H b σ
-  let R (k : ℕ) : RCClosedRelation
-      {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ} :=
-    cs08ClosedRelation K F b σ hND (r k)
-  obtain ⟨g, hg, hi, ha⟩ := cs04_countable_fusion htwo R
+  obtain ⟨g, hg, hi, ha⟩ :=
+    cs08_full_carrier_fusion K F b σ hb hX htwo hND
   let f : (ℕ → Bool) → ℝ := fun x => (g x).val
   have hf : Continuous f := continuous_subtype_val.comp hg
   have hfi : Function.Injective f := Subtype.val_injective.comp hi
   let P : Set ℝ := Set.range f
-  have hPQ : P ⊆ Q := by
+  have hPQ : P ⊆ NumberTheory.Frontdoor.H b σ := by
     rintro y ⟨x, rfl⟩
     exact (g x).property
   have hP : RCCantorCopy P := cs04_cantorCopy_range f hf hfi
@@ -306,9 +298,10 @@ theorem cs08_full_carrier_perfect_independence
     (cs04_cantor_nonempty hP)
   intro n hn p hp t ht htP
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hn)
-  obtain ⟨k, hk⟩ := hr ⟨m, ⟨p, hp⟩⟩
-  have hrel : R k = cs08ClosedRelation K F b σ hND ⟨m, ⟨p, hp⟩⟩ := by
-    dsimp [R]
+  obtain ⟨k, hk⟩ := cs08Schedule_surjective K ⟨m, ⟨p, hp⟩⟩
+  have hrel : cs08ClosedRelation K F b σ hND
+      (cs08Schedule K k) =
+      cs08ClosedRelation K F b σ hND ⟨m, ⟨p, hp⟩⟩ := by
     rw [hk]
   have hpre (i : Fin (m + 1)) : ∃ x : ℕ → Bool, g x = t i := by
     obtain ⟨x, hx⟩ := htP i
@@ -325,8 +318,6 @@ theorem cs08_full_carrier_perfect_independence
   rw [heq] at hbad
   change cs08BlockEval K F b σ p t ≠ 0
   exact hbad
-
-
 
 /-- Nonemptiness of the FRONTDOOR carrier, witnessed by the all-ones code. -/
 theorem cs08_full_carrier_nonempty
