@@ -2211,3 +2211,50 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Sections 40–43.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+19. NEW PRINCIPAL AHVR ZERO-JET REPRESENTATION — ALL-NATURAL PFA CHANNEL
+================================================================================
+
+The principal AHVR CharacterWitness gives a direct representation of
+the all-natural zeta-derivative shifts needed by the P-functional.
+
+For the principal character, completion is the entire Riemann xi
+function Xi(s), and the normalized amplitude is
+  A(a)=|Xi(1/2+a)|^2/|Xi(3/2)|^2.
+The actual witness ODE gives
+  A'(a)=2a A(a) sum_i 1/(a^2+gamma_i^2),
+where gamma_i are the multiplicity-indexed xi ordinates.
+
+For real s=1/2+a>1, Xi(s) is positive, so
+  Xi'(s)/Xi(s)=a sum_i 1/(a^2+gamma_i^2).
+
+Define higher logarithmic jets
+  q_r(a)=d^(r-1)/da^(r-1)
+          [a sum_i 1/(a^2+gamma_i^2)].
+The AHVR referenceSummable condition justifies termwise
+differentiation on compact subintervals of a>0. Bell polynomials
+then yield Xi^(r)/Xi=B_r(q_1,...,q_r).
+
+Using
+  zeta(s)=g(s)Xi(s),
+  g(s)=2*pi^(s/2)/(s(s-1)Gamma(s/2)),
+Leibniz reconstructs every zeta^(m)(s) for real s>1 from the
+actual zero ordinates and explicit archimedean factors.
+
+Consequently every PFA even-shift moment
+  F_P(2j)=sum_(k,m) a_(k,m)(P)(-1)^m zeta^(m)(2j+2k+3)
+is a finite nonlinear functional of AHVR zero-resolvent jets at
+a=2j+2k+5/2.
+
+This gives a direct all-natural scalar spectral representation,
+without using the Mangoldt prime-power support. It is a stronger
+provider identity than the fixed-test weak zero-counting limit for
+this specific moment family.
+
+It does not prove F_P(2j)=0 from P(Z)=0. The full relation-sensitive
+even-shift tower or the equivalent finite square-pole admission
+remains open. Thus the original CX-2 is not discharged.
+
+Remaining WX endpoints: 1
