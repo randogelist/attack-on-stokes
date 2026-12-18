@@ -208,6 +208,18 @@ P-functional has a pole at every positive integer square, so the
 natural-index witness is sufficient. Do not force the FDSP₂ twistedRow
 prime theorem to match the OZDI coefficient family.
 
+Important logical-strength note:
+  The existing structural receiver also proves OZDI -> P-admission
+  through annihilation_of_ozdi. Together with its P-admission -> OZDI
+  direction, the recorded structural result is
+    OZDI ↔ P-admission.
+  Therefore CX_P_ADMISSION is not a weaker consequence extracted from
+  FDSP₂; under the existing structural equivalence it has the same
+  logical strength as OZDI. The present theorem is a conditional
+  reformulation/cross-derivation, not an independent unconditional
+  proof of OZDI. Any claim of progress must retain CX_P_ADMISSION
+  explicitly.
+
 # 8. Exact source map and dependencies
 
 FDSP₂ parent:
