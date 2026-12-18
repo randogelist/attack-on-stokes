@@ -4756,3 +4756,25 @@ subtraction suffices. AM128 may still be useful for uniformity over
 growing grade families, but that is a separate open extension.
 
 No AM128 root is closed by this derivation.
+
+
+======================================================================
+40. SIGN CONVENTION CORRECTION — PFA ZETA JETS
+======================================================================
+
+For b_P(N)=sum a_(k,m)(-log(N+1))^m/(N+1)^(2k+3),
+the all-natural transform is
+  F_P(s)=sum_(k,m)a_(k,m)zeta^(m)(s+2k+3),
+without an additional (-1)^m. The derivative of zeta already
+contains (-log n)^m.
+
+The Mangoldt transform retains
+  M_P(s)=sum_(k,m)a_(k,m)(-1)^m M_m(s+2k+3),
+because M_m uses positive (log n)^m.
+
+The SOLOBOLO Gram-increment formula likewise has no sign:
+  b_P(N)=sum_(k,m)a_(k,m)
+       partial_s^m[G_s(N)-G_s(N+1)]_(s=2k+3).
+
+All earlier all-natural formulas with an extra (-1)^m are superseded.
+
