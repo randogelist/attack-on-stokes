@@ -27,4 +27,32 @@ def GradedEulerTarget {R σ : Type*} [CommSemiring R] [Fintype σ]
     (∀ d, p.totalDegree < d → components d = 0) ∧
     p = ∑ d ∈ Finset.range (p.totalDegree + 1), components d
 
+/-- The actual homogeneous components witness the finite decomposition. -/
+theorem gradedEulerTarget {R σ : Type*} [CommSemiring R] [Fintype σ]
+    (p : MvPolynomial σ R) : GradedEulerTarget p := by
+  refine ⟨fun d => homogeneousComponent d p, ?_, ?_, (sum_homogeneousComponent p).symm⟩
+  · intro d
+    exact homogeneousComponent_isHomogeneous d p
+  · intro d hd
+    exact homogeneousComponent_eq_zero d p hd
+
+/-- The Euler operator acts by the degree on each component of an arbitrary p. -/
+theorem euler_graded {R σ : Type*} [CommSemiring R] [Fintype σ]
+    (p : MvPolynomial σ R) :
+    (∑ i : σ, X i * pderiv i p) =
+      ∑ d ∈ Finset.range (p.totalDegree + 1), d • homogeneousComponent d p := by
+  calc
+    (∑ i : σ, X i * pderiv i p) =
+        ∑ i : σ, X i * pderiv i
+          (∑ d ∈ Finset.range (p.totalDegree + 1), homogeneousComponent d p) := by
+            simp only [sum_homogeneousComponent]
+    _ = ∑ d ∈ Finset.range (p.totalDegree + 1),
+          ∑ i : σ, X i * pderiv i (homogeneousComponent d p) := by
+            simp only [map_sum, Finset.mul_sum]
+            exact Finset.sum_comm
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro d _
+      exact euler_homogeneous _ d (homogeneousComponent_isHomogeneous d p)
+
 end Secondgen.Foundations.A1
