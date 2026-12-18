@@ -33,6 +33,15 @@ def relationIdeal : Ideal Poly :=
 def Relation (p : Poly) : Prop :=
   p ∈ relationIdeal
 
+/-- The finite coordinate set supporting a relation: all formal partial
+derivatives outside I vanish. -/
+def SupportedOn (I : Finset Index) (p : Poly) : Prop :=
+  ∀ i : Index, i ∉ I → MvPolynomial.pderiv i p = 0
+
+/-- A relation restricted to the declared finite coordinate set. -/
+def FiniteRelation (I : Finset Index) (p : Poly) : Prop :=
+  Relation p ∧ SupportedOn I p
+
 /-- The evaluated formal partial derivative in coordinate i. -/
 def gradient (p : Poly) (i : Index) : ℂ :=
   evalP (MvPolynomial.pderiv i p)
