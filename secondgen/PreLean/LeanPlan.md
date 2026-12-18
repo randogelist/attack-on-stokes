@@ -95,3 +95,16 @@ The FDSP boundary adapter source is now present at
 boundary Dirichlet coefficients. The final identification with zeta
 derivatives and the transfer of algebraic independence to the boundary
 specialization remain separate obligations.
+
+## Master-register source adapters
+
+The uploaded 48-axiom master register is mapped in
+`MASTER_TXT_PRELEAN_AUDIT.md`. The first direct source adapter,
+`Spine/FDSP/SourceAdapter.lean`, imports the existing parent
+`FDSP2_HYPERTRANSCENDENCE.main` theorem source and re-exports the functional
+hypertranscendence and continuum-dilation declarations. It deliberately does
+not assert numerical odd-zeta independence.
+
+The Apéry zeta(3) source is maintained in a separate Lean 4.18 package; do not
+mix it into the Lean 4.33 secondgen package without a separately verified
+port or a cross-toolchain-neutral arithmetic bridge.
