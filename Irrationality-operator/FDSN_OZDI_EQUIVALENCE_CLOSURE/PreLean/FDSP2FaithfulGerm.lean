@@ -36,8 +36,7 @@ theorem series_polynomial_relation_iff
   constructor
   · intro h
     have hz : series (MvPolynomial.aeval f P) = 0 := by
-      rw [h]
-      exact map_zero germ
+      simp [h, series]
     rw [hseries] at hz
     exact hz
   · intro h
