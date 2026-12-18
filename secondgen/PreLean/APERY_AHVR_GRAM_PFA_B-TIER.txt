@@ -224,3 +224,114 @@ On-paper BX is not Lean verification.
 Historical parent worker evidence is revision-bound.
 No secondgen native worker submission, kernel audit, final certification,
 database admission, or publication certification is claimed.
+
+
+CI BATCH READINESS — SOURCE-LEVEL CORRECTIONS
+---------------------------------------------
+
+Before defining CI requests, two source issues were corrected:
+
+1. GPFiniteGram.lean: moved gramPairing_symm below gramFinite_symm, so the
+   supporting declaration precedes its use.
+2. AperyAnchor.lean: corrected aperyB to the classical symmetric companion
+   with H_(n+j)^(3) + H_(n-j)^(3), rather than H_j^(3) alone.
+
+These are static source corrections, not Lean-checked.
+
+CURRENT CI CANDIDATES
+---------------------
+
+The CI controller accepts module-level Lake targets of the form
+  +Module.Name:leanArts
+and invokes the target in the requested package directory.
+
+Candidate sequence at one exact attack-on-stokes source commit:
+
+C1  package=secondgen
+    target=+PreLean.Spine.Arithmetic.GPFiniteGram:leanArts
+    purpose=finite weighted Gram definitions, matrix expansion, PSD,
+            symmetry and complex-bilinear pairing.
+
+C2  package=secondgen
+    target=+PreLean.Spine.Arithmetic.AperyAnchor:leanArts
+    purpose=exact Apéry integer/rational sequence definitions and initial
+            values. Does not verify the Apéry ratio limit.
+
+C3  package=secondgen
+    target=+PreLean.Spine.Admission.PFunctional:leanArts
+    purpose=finite polynomial evaluation, relation ideal, formal gradient,
+            finite tangent P-functional.
+
+C4  package=secondgen
+    target=+PreLean.Spine.Admission.PAdmissionNode:leanArts
+    purpose=integrated finite admission node, explicit Gram positivity and
+            P-functional/Gram witness fields. Depends on C1 and C3.
+
+C5  package=Irrationality-operator
+    target=Fdsp2Hypertranscendence
+    purpose=independent build of the exact current parent FDSP2 package.
+            Historical R4 receipt is for source revision c82cc4f4 and must
+            not be reused as evidence for current main without revision match.
+
+C6  package=secondgen
+    target=+PreLean.Spine.FDSP.SourceAdapter:leanArts
+    purpose=compile secondgen re-export of FDSP2 parent declarations.
+    Depends on C5 and current parent package source.
+
+C7  package=secondgen
+    target=+PreLean.Spine.FDSP.BoundaryJetCoefficients:leanArts
+    purpose=compile t=0 mixed-coefficient adapter using parent Mixed/Weight.
+    Does not prove numerical algebraic independence.
+
+C8  package=secondgen
+    target=SecondgenPreLean
+    purpose=full library integration after all individual module targets pass.
+
+C1-C3 are independent source-level candidates and may be submitted as
+separate requests in parallel on separately assigned workers. C4 follows
+successful C1 and C3. C5 may run independently on a separately assigned
+worker; C6 and C7 follow C5. C8 is last.
+
+No request is submitted or authorized by this plan. Every request needs one
+immutable five-field binding:
+  repository=randogelist/attack-on-stokes
+  commit=<exact source commit>
+  package=<package directory>
+  target=<one target above>
+  worker=<explicit leaner-e-NN assignment>
+
+The exact current source commit observed for this planning pass is
+7a63120176a3ad83ff846f4d84c9a91ca763a103. Any subsequent source edit
+requires a new commit binding and fresh request IDs.
+
+NOT READY FOR CI SOURCE
+-----------------------
+
+The following on-paper endpoints do not yet have dedicated Lean source
+modules and therefore have no CI batch candidate:
+  - GP_STRICT_GRAM full asymptotic proof;
+  - GP_MOMENT_DETERMINACY / Carleman-Hausdorff reconstruction;
+  - GP_ZETA_LSERIES_BRIDGE;
+  - P_ADMISSION_DIRECTIONAL_DERIVATIVE;
+  - P_ADMISSION_GP_RIESZ_REPRESENTATION.
+
+The current PAdmissionNode carries explicit proof-obligation fields; it does
+not yet construct the inverse-Gram Riesz vector from the polynomial gradient.
+
+OPERATIONAL BOUNDARY
+--------------------
+
+The consumer CI contract names randogelist/test/main as the sole scheduler,
+requires explicit worker assignment, and forbids GitHub-hosted Lean,
+assistant-local Lean/Lake/kernel execution, Netcup, polling, and fallback.
+Each request is immutable and source-commit-bound. SUBMITTED is only a
+publication acknowledgement; missing or stale observations are UNKNOWN.
+A native work pass is not final certification, database admission, or
+publication.
+
+The observed provider pin remains
+  randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
+with active NOTE-0051. No provider pin adoption or project-goal change is
+made here.
+
+Remaining WX endpoints: 7
