@@ -102,21 +102,9 @@ D_{F,L}(s)
 
 Absolute and locally uniform convergence on (\Re s>1) justifies the initial definition and differentiation.
 
-## 4. Stage C — strong polynomial KGRH cofinality
+## 4. Outer stage C — strong polynomial KGRH cofinality
 
-The explicit conjectural input is
-[
-\boxed{\texttt{CX\_KGRH\_POLYNOMIAL\_STRONG\_COFINAL}.}
-]
-
-For every finite (r\), every nonconstant
-(F\in\mathbb Q[X_0,\ldots,X_r]), and every (J\geq2), there exists
-(j\geq J) such that (\mathscr K_{F,j!}) admits a holomorphic,
-zero-free continuation to (\Re s>1/2).
-
-The selector (j) may depend on (F). No common factorial subsequence for all polynomials is required.
-
-This is an explicit CX, not a theorem and not a classical RH consequence.
+The letters C, B and A are schematic labels for successive layers, not a fixed count of intermediate lemmas. The actual spine may insert additional named stages wherever a separate analytic or arithmetic implication deserves its own endpoint. In particular, the current C-to-B transition can be split into continuation, logarithmic-derivative regularity, and Abelian-limit lemmas.
 
 ## 5. Stage C implies Stage B — weak polynomial KINGS cofinality
 
