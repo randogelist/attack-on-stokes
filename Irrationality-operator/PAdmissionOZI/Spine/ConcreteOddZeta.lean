@@ -43,7 +43,7 @@ def oddZetaEval : OddZetaPoly →ₐ[ℚ] ℝ :=
     exponent vector. This is the exact finite-support notion needed by
     the polynomial KINGS quantifier. -/
 def HasPositiveDegree (p : OddZetaPoly) : Prop :=
-  ∃ m ∈ p.support, m ≠ 0
+  ¬ ∃ c : ℚ, p = MvPolynomial.C c
 
 /-- The carrier of finite nonconstant rational-polynomial observables. -/
 abbrev OddZetaObservable :=
@@ -54,9 +54,8 @@ abbrev OddZetaObservable :=
 def observableValue (p : OddZetaObservable) : ℝ :=
   oddZetaEval p.1
 
-/-- Concrete value-only observable system, parameterized only by the
-    twisted logarithmic derivative. The remaining analytic task is to
-    instantiate this parameter with the actual KINGS prime series. -/
+/-- Concrete value-only observable system, parameterized by the actual
+    KINGS product and logarithmic-derivative series. -/
 def oddZetaObservableSystem
     (P : OddZetaObservable → ℕ → ℂ → ℂ)
     (D : OddZetaObservable → ℕ → ℝ → ℂ) :
@@ -69,15 +68,34 @@ def oddZetaObservableSystem
   twistedProduct := P
   twistedLogDerivative := D
 
-/-- The concrete value-only OZI target: no nonconstant finite rational
-    polynomial vanishes on the odd-zeta value sequence. -/
+/-- Kernel-triviality formulation of algebraic independence for the
+    finite rational-polynomial evaluation map. Nonzero constants are
+    included; their evaluations are automatically nonzero. -/
 def OddZetaValueOZI : Prop :=
-  ∀ p : OddZetaPoly, HasPositiveDegree p →
-    oddZetaEval p ≠ 0
+  ∀ p : OddZetaPoly, p ≠ 0 → oddZetaEval p ≠ 0
 
 theorem oddZetaValueOZI_iff_systemOZI
+    (P : OddZetaObservable → ℕ → ℂ → ℂ)
     (D : OddZetaObservable → ℕ → ℝ → ℂ) :
-    OddZetaValueOZI ↔ OZI (oddZetaObservableSystem D) := by
-  rfl
+    OddZetaValueOZI ↔
+      OZI (oddZetaObservableSystem P D) := by
+  classical
+  constructor
+  · intro h p _ hp
+    apply h p
+    intro hp0
+    exact hp (Subtype.ext hp0)
+  · intro h p hp
+    by_cases hnonconstant : HasPositiveDegree p
+    · exact h ⟨p, hnonconstant⟩ trivial hp
+    · obtain ⟨c, rfl⟩ : ∃ c : ℚ, p = MvPolynomial.C c := by
+        simpa [HasPositiveDegree] using hnonconstant
+      have hc : c ≠ 0 := by
+        intro hc
+        subst c
+        apply hp
+        simp
+      simpa [oddZetaEval] using
+        (map_ne_zero (algebraMap ℚ ℝ) hc)
 
 end PAdmissionOZI
