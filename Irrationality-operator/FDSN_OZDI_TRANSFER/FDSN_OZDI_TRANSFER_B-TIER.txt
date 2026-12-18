@@ -319,3 +319,49 @@ published binary, or proof of the remaining RH-to-PFA WX.
 See PreLean/PRELEAN_AUDIT.md for the request-bound receipt details.
 
 Remaining WX endpoints: 1
+
+
+## 9. FDSP₂ ordinary + P-admission conditional bridge
+
+A separate exact conditional subtarget is maintained in
+[FDSP2_ORDINARY_P_ADMISSION_TO_OZDI_B-TIER.txt](FDSP2_ORDINARY_P_ADMISSION_TO_OZDI_B-TIER.txt).
+
+Its statement is
+  FDSP2_ORDINARY + CX_P_ADMISSION -> OZDI,
+where CX_P_ADMISSION is the explicit relation-sensitive provider
+  Relation(P) -> ∀z, PFunctional(P,z)=0.
+
+The derivation uses the trivial-character ordinary FDSP₂ subfamily
+  germ(s ↦ ζ^(m)(s+2k+3)).
+For a finite evaluated gradient a_(k,m)(P), form
+  G_P(s)=Σ_(k,m) a_(k,m)(P) ζ^(m)(s+2k+3).
+Its Dirichlet coefficient at n≥1 is exactly b_P(n-1), where b_P is
+the canonical P-functional coefficient. P-admission plus the existing
+square-boundary coefficient recovery gives b_P(N)=0 for all N. Thus
+G_P is the zero right-half-plane germ. FDSP₂ ordinary-germ linear
+independence forces every evaluated gradient coordinate to vanish.
+A minimal-degree polynomial relation then gives a contradiction.
+
+CORRECTION: This FDSP₂ route is valid but redundant for the core
+conditional implication. The existing PreLean structural receiver already
+uses S02b natural-index coefficient separation and the P-functional
+boundary recovery to derive PFA -> OZDI. No prime witness is needed:
+every positive integer square is a P-functional pole. Do not force the
+FDSP₂ twistedRow prime theorem to match the OZDI coefficient family.
+
+The FDSP₂ route remains useful as an independent cross-derivation and
+for unifying the ordinary-germ and P-functional source interfaces. It
+does not weaken CX_P_ADMISSION or prove it. It also does not turn
+FDSP₂ germ independence alone into numerical OZDI.
+
+Evidence boundary:
+- The PreLean native work pass is bound to source
+  82b99157e1c716a4b22440a952f9e3853cae524c, request
+  ozdi-prelean-e01-20261218-a3, worker leaner-e-01, run 50206105782,
+  target +FDSN_OZDI_TRANSFER.PreLean.AdmissionCheck:leanArts.
+- The FDSP₂ README reports its earlier R4 work pass at source c82cc4f4.
+- The newly proposed combined bridge has not been compiled. Current
+  branch source changes are not covered by those historical receipts.
+- CX_P_ADMISSION remains an explicit conjectural/admitted premise.
+- The separate broader target's RH_TO_PFA endpoint remains open and is
+  not a dependency of this conditional bridge.
