@@ -267,3 +267,16 @@ Third-pass source state:
 - A10 has no theorem-shaped placeholder for the Fredholm extension.
 
 Remaining caveat: this is static source preparation, not elaboration. The exact syntax and API compatibility of all modules still require the authorized native build.
+## Pre-fix round 4 — package integration seam
+
+Added `secondgen/FoundationalIdentities.lean` as an aggregate import of the ten modules under their actual Lake module paths `PreLean.Foundations.*`. The opt-in `FoundationalIdentities` library now includes this aggregate module in its globs, in addition to the ten individual modules.
+
+Integration checks:
+
+- Aggregate import names match the package's existing `PreLean.*` module namespace convention.
+- All ten individual module globs remain registered.
+- The aggregate import is included only in the opt-in `FoundationalIdentities` library.
+- `defaultTargets = [SecondgenPreLean]` remains unchanged.
+- No package dependency, Lean toolchain pin, or existing source target was changed.
+
+This adds a single integration seam for a later native build. It does not assert that the imported modules elaborate; only an authorized native worker build can establish that.
