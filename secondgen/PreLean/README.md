@@ -141,3 +141,8 @@ close numerical independence or positive-t hypertranscendence transfer.
 - [C4_ADMISSION_NODE_PRELEAN.md](C4_ADMISSION_NODE_PRELEAN.md):
   records the exact PAdmissionNode import closure, current witness-carrying
   semantics, constructive inverse-Gram refactor, and CI admission gate.
+
+- [FDSP_OSCULATING_P_FUNCTIONAL.md](FDSP_OSCULATING_P_FUNCTIONAL.md):
+  develops the higher-order shared-parameter P-functional, its analytic
+  finite-contact/persistent-relation dichotomy, and the all-order boundary
+  jet formula.
