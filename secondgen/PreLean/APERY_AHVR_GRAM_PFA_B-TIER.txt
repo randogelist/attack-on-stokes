@@ -47,9 +47,9 @@ The Gram entries are:
     = sum_N N^(-3) phi_(k,m)(N) phi_(l,r)(N)
     = zeta^(m+r)(2k+2l+3).
 
-The finite Gram feature quadratic is a weighted sum of squares. Its finite
-matrix expansion and symmetry are present as Lean source candidates, not
-compiled.
+The finite Gram feature quadratic is a weighted sum of squares. Symmetry
+is present as a Lean source theorem. The double-sum matrix expansion was
+deliberately removed from the first CI target and remains to be formalized.
 
 BX ENDPOINTS — COMPLETE ON PAPER
 --------------------------------
@@ -94,7 +94,7 @@ CURRENT SOURCE MODULES
 
   Spine/Arithmetic/GPFiniteGram.lean
     finite Apéry-normalized weights, features, moments, Gram entries,
-    sum-of-squares PSD, matrix expansion candidate, complex-bilinear pairing.
+    sum-of-squares PSD, symmetry, complex-bilinear pairing; matrix expansion deferred.
 
   Spine/Arithmetic/AperyAnchor.lean
     exact integer Apéry sequence, rational cubic-harmonic companion,
