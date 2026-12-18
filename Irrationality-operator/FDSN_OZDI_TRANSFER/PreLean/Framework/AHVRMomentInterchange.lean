@@ -298,7 +298,8 @@ theorem finiteMomentInterchange_of_fubini
   have hshift (i : Index) :
       1 < (s + (2 * i.1 + 3 : ℕ)).re := by
     rw [Complex.add_re]
-    have hnonneg : 0 ≤ ((2 * i.1 + 3 : ℕ) : ℂ).re := by positivity
+    have hnonneg : 0 ≤ ((2 * i.1 + 3 : ℕ) : ℂ).re := by
+      exact_mod_cast (Nat.zero_le (2 * i.1 + 3))
     linarith
   have hmoment :
       (∑ i ∈ P.vars,
