@@ -1,6 +1,6 @@
-import PARTIAL_SCHANUEL.Core_uncompiled
-import PARTIAL_SCHANUEL.DomainGeometry
-import PARTIAL_SCHANUEL.BranchHolomorphy
+import FDSP2_ANALYTIC_FOUNDATION.Core
+import FDSP2_ANALYTIC_FOUNDATION.DomainGeometry
+import FDSP2_ANALYTIC_FOUNDATION.BranchHolomorphy
 
 /-!
 The minimal FDSP2 analytic foundation used by the exact-strength classical
@@ -14,7 +14,7 @@ namespace NumberTheory.FrontdoorSpecialisation2.ClassicalSchanuelMatch
 
 open NumberTheory.Frontdoor
 open NumberTheory.FrontdoorSpecialisation2.Hyper
-open NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
+open NumberTheory.FrontdoorSpecialisation2.AnalyticFoundation
 
 /-- The selected branch family is algebraically independent as right-half
 plane germs. The logarithmic shifts are pairwise distinct for rho > 0. -/
