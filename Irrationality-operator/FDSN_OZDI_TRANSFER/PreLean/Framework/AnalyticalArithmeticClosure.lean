@@ -35,7 +35,6 @@ open NumberTheory.FrontdoorSpecialisation2.Hyper
 open FDSNOZDITransfer.PreLean
 open FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.FDSP2PrimeRowSlice
 open FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
-open FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
 
 /-- All named framework inputs for the parent closure.
 
