@@ -62,8 +62,8 @@ def AngularMasterQQRHAt (m : ℝ) : Prop :=
 /-- AX46: AngularMaster zero exclusion at slope 13. -/
 axiom ax46_angularMaster_qqrh_thirteen : AngularMasterQQRHAt 13
 
-/-- Cofinal QQRH is deliberately not postulated: the selected finite
-slope inputs above do not imply it. -/
+/-- Cofinal QQRH is a separate, explicitly authorized input; it is not
+inferred from the finite slope entries below. -/
 def CofinalQQRH : Prop :=
   ∀ M : ℝ, 0 < M → ∃ m : ℝ, M ≤ m ∧ QQRHAt m
 
@@ -93,6 +93,29 @@ axiom ax16_mangoldt_mul_zeta_apply (n : ℕ) :
     (ArithmeticFunction.vonMangoldt *
       (ArithmeticFunction.zeta : ArithmeticFunction ℝ)) n =
         ∑ d ∈ n.divisors, ArithmeticFunction.vonMangoldt d
+
+
+/-- The finite AX support used alongside the two principal inputs:
+A39-A42, A46 and A16 from the uploaded master register. -/
+def FiniteArithmeticAX : Prop :=
+  QQRHAt 2 ∧
+  QQRHAt 10 ∧
+  QQRHAt 11 ∧
+  (∀ {m : ℝ}, 1 ≤ m → m ^ 2 < 122 → QQRHAt m) ∧
+  AngularMasterQQRHAt 13 ∧
+  (∀ n : ℕ,
+    (ArithmeticFunction.vonMangoldt *
+      (ArithmeticFunction.zeta : ArithmeticFunction ℝ)) n =
+        ∑ d ∈ n.divisors, ArithmeticFunction.vonMangoldt d)
+
+/-- The selected finite AX inputs, kept separate from RH and cofinality. -/
+theorem finiteArithmeticAX_available : FiniteArithmeticAX :=
+  ⟨ax39_qqrh_two,
+    ax40_qqrh_ten,
+    ax41_qqrh_eleven,
+    @ax42_qqrh_of_sq_lt_122,
+    ax46_angularMaster_qqrh_thirteen,
+    ax16_mangoldt_mul_zeta_apply⟩
 
 /-- Explicit bundle of the selected inputs. The fields remain separately
 named so #print axioms can expose their exact dependency. -/
