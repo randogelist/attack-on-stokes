@@ -57,3 +57,22 @@ An identity is marked PRE-LEAN-PREPARED when its source module exists, its mathe
 - No AX promotion or A-Tier proof claim is made.
 
 **Preparation sign:** PRE-LEAN-PREPARED — 10/10 source interfaces and proof plans are present. This sign does not mean compiled or kernel-verified.
+## Preparation-completion addendum
+
+Detailed proof contracts for all ten modules have now been published in:
+`secondgen/PreLean/FOUNDATIONAL_A_TIER_PROOF_CONTRACTS.md`.
+
+The contracts specify the exact mathematical theorem target, proof decomposition, reusable pinned API where identified, and the remaining formalization boundary for A1–A10. In particular:
+
+- A2 separates the canonical Bell sequence construction from its analytic jet theorem.
+- A3 separates the finite Gram sum-of-squares identity, strict positivity, and Riesz solve.
+- A5 corrects the indexing to distinct exponent-degree pairs `(alpha,m)`.
+- A6 records the countable absolute-summability bound and local-uniform geometric expansion route.
+- A7 records the continuous-functional density argument and leaves the exact complex Riesz API open.
+- A8 records the Fubini majorant `exp(-(1-‖z‖)t)`.
+- A9 separates the general operator-norm resolvent derivative from trace-class spectral summability.
+- A10 stages finite-dimensional Jacobi before the trace-class Fredholm extension.
+
+Source readback confirms all ten modules, the opt-in Lake registration, the preparation register, and the detailed proof-contract file are present. No placeholder proof command (`sorry`, `admit`, or `axiom`) is present in the ten Lean source modules.
+
+**Final preparation sign:** PRE-LEAN-PREPARED — 10/10. This means all ten source interfaces and proof contracts are prepared. It does not mean compiled, kernel-verified, AX, or A-Tier-verified.
