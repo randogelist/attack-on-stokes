@@ -9,9 +9,9 @@ theorem weakKings_implies_polynomialIrrationality
     PolynomialObservableIrrationality S := by
   intro f hf hrat
   rcases hrat with ⟨a, q, hq, hvalue⟩
-  obtain ⟨J, hfactorial⟩ :=
+  obtain ⟨J, hJ2, hfactorial⟩ :=
     hPNT.factorial.eventually_dvd_factorial q hq
-  obtain ⟨j, hj, hzero⟩ := hB f hf J
+  obtain ⟨j, hj, hzero⟩ := hB f hf J hJ2
   have hdiv : q ∣ Nat.factorial j := hfactorial j hj
   have hone :=
     hPNT.rationalPhaseLimit f hf j a q hq hdiv hvalue
