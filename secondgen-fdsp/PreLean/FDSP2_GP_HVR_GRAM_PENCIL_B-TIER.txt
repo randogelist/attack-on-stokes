@@ -251,6 +251,33 @@ invertible congruence. This is a coefficient-level boundary
 normalization identity; it does not transfer positive-t
 FDSP₂ hypertranscendence to numerical boundary values.
 
+
+
+## 7A. Exact invariance of the finite generalized spectrum
+
+Let D_I=diag(k!a_k) be the FDSP₂ boundary normalization on I.
+Every diagonal entry is positive, hence D_I is invertible.
+
+The normalized pair is
+  G_F=D_I G_I D_I,
+  H_F=D_I H_I D_I.
+
+For every scalar λ,
+  H_F-λG_F = D_I(H_I-λG_I)D_I.
+
+Taking determinants,
+  det(H_F-λG_F)
+    = det(D_I)^2 det(H_I-λG_I).
+
+Since det(D_I)≠0, the two determinant polynomials have exactly
+the same roots, including algebraic multiplicities. Equivalently,
+the generalized eigenvalues are invariant under the simultaneous
+FDSP₂ boundary congruence.
+
+This conclusion is purely finite-dimensional algebra. It does not
+require the GP or HVR matrices to commute, and it does not identify
+the two Gram matrices with one another.
+
 ## 8. Multiplier interpretation
 
 On the natural domain of the multiplication operator
