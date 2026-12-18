@@ -39,6 +39,11 @@ structure StrongKGRHCertificate
   agreesWithInitialProduct :
     ∀ z : ℂ, 1 < z.re →
       S.twistedProduct f j z = continuation z
+  initialProductLogDerivativeIdentity :
+    ∀ σ : ℝ, 1 < σ →
+      S.twistedLogDerivative f j σ =
+        -deriv (fun z : ℂ => S.twistedProduct f j z) (σ : ℂ) /
+          S.twistedProduct f j (σ : ℂ)
   continuedLogDerivative : ℂ → ℂ
   continuedLogDerivative_eq_logderiv :
     ∀ z : ℂ, (1 / 2 : ℝ) < z.re →
