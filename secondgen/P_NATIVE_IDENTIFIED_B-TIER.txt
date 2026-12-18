@@ -616,3 +616,211 @@ RH, GRC, Montgomery and PNT are separate receiving branches.
 The downstream relation-sensitive OZDI admission remains separate.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+18. CP-3 REFINEMENT — AHVR TRACE-CLASS DETERMINANT AND PFA GENERATING KERNEL
+================================================================================
+
+Source anchor:
+  DAI/B-Tier.txt, Section 86 (principal AHVR zero-ordinate jet reconstruction)
+  DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt, Sections 42–44
+  Existing principal CharacterWitness amplitude and referenceSummable fields.
+
+Fix the actual occurrence-indexed principal zero-ordinate family gamma_i,
+with multiplicities exactly as used by the CharacterWitness source. Do not
+replace it by a positive-only list or a distinct-ordinate list unless the
+source indexing is explicitly transformed with the corresponding weights.
+
+Define on the AHVR occurrence space:
+  T e_i := (1/(1+gamma_i^2)) e_i.
+
+The source referenceSummable condition supplies:
+  sum_i 1/(1+gamma_i^2) < infinity.
+
+Hence T is positive trace-class and:
+  Tr(T) = sum_i 1/(1+gamma_i^2).
+
+For a>0, define:
+  Q(a) := sum_i 1/(a^2+gamma_i^2).
+
+The principal CharacterWitness amplitude is:
+  A(a) := Xi(1/2+a)^2 / Xi(3/2)^2
+on the real range a>0, and the source ODE gives:
+  A'(a) = 2a Q(a) A(a),
+  A(1)=1.
+
+Now:
+  I+(a^2-1)T
+has eigenvalues:
+  1+(a^2-1)/(1+gamma_i^2)
+  = (a^2+gamma_i^2)/(1+gamma_i^2).
+
+The Fredholm determinant derivative identity gives:
+  d/da log det(I+(a^2-1)T)
+    = 2a Tr(T(I+(a^2-1)T)^(-1))
+    = 2a Q(a).
+
+The determinant equals 1 at a=1. Uniqueness for the scalar ODE therefore gives:
+  A(a) = det(I+(a^2-1)T).
+
+Since Xi(1/2+a)/Xi(3/2) is positive for real a>0 under the
+principal-witness sign convention, we obtain:
+  Xi(1/2+a)/Xi(3/2)
+    = det(I+(a^2-1)T)^(1/2).
+
+This is a determinant-level reconstruction of the completed zeta
+function from the actual AHVR occurrence-space operator. It is not yet
+a P-dependent two-vector AHVR resolvent.
+
+18.1 EXTERIOR-POWER EXPANSION
+
+For trace-class T:
+  det(I+uT)
+    = sum_(r>=0) u^r Tr(wedge^r T).
+
+With u=a^2-1:
+  A(a)
+    = sum_(r>=0) (a^2-1)^r Tr(wedge^r T).
+
+The terms are elementary symmetric functions of the occurrence-space
+eigenvalues. They encode higher products of individual ordinate weights.
+They do NOT, by themselves, encode Montgomery pair correlation in
+differences gamma_i-gamma_j. A separate pair-correlation kernel and
+test-function identification are required for that branch.
+
+18.2 PFA DETERMINANT GENERATING KERNEL
+
+Let:
+  g(s) = 2*pi^(s/2)/(s(s-1)Gamma(s/2)),
+  Xi_T(s) = Xi(3/2) det(I+((s-1/2)^2-1)T)^(1/2)
+for real s>1, with the positive root.
+
+Then:
+  zeta(s) = g(s) Xi_T(s),  s>1 real.
+
+For |z|<1 and real s>1 define:
+  K_s(z;T) := sum_(j>=0) z^j zeta(s+2j).
+
+The ordinary Dirichlet series gives:
+  K_s(z;T)
+    = sum_(n>=1) n^(-s)/(1-z/n^2)
+on |z|<1.
+
+For finite P-gradient coefficients a_(k,m)(P), with the canonical
+all-natural coefficient convention:
+  beta_P(n)
+    = sum_(k,m) a_(k,m)(P)(-log n)^m/n^(2k+3),
+
+the original PFA is:
+  H_P(z) = sum_(n>=1) beta_P(n)/(1-z/n^2).
+
+Therefore:
+  H_P(z)
+    = sum_(k,m) a_(k,m)(P)
+        [partial_s^m K_s(z;T)]_(s=2k+3).
+
+There is NO additional (-1)^m outside zeta^(m) in this all-natural
+formula. The Mangoldt transform remains a distinct weighted transform
+and retains its own sign convention.
+
+The identity is on |z|<1, with the s-derivatives taken at real s>1.
+Uniform convergence on compact subsets follows from the original
+absolutely convergent Dirichlet/geometric series and finite P support.
+This gives a scalar determinant-jet representation of H_P, not yet
+the cross-resolvent representation or square-boundary continuation.
+
+18.3 REFINED SUBSPINE FOR 10.05 — DETERMINANT / RESUMMATION ROUTE
+
+10.05.01 AHVR_OCCURRENCE_TRACE_CLASS:
+  identify the exact occurrence indexing, multiplicity convention and
+  referenceSummable bound; prove T is positive trace-class.
+
+10.05.02 AHVR_FREDHOLM_DETERMINANT:
+  prove the derivative identity for det(I+(a^2-1)T), match the
+  principal amplitude ODE and initial value, and obtain A(a)=det(...).
+
+10.05.03 AHVR_POSITIVE_SQUARE_ROOT:
+  establish the sign/nonvanishing of Xi(1/2+a) for a>0 and derive
+  the normalized square-root determinant formula.
+
+10.05.04 AHVR_EXTERIOR_POWER_EXPANSION:
+  justify the trace-class exterior-power series and its convergence
+  locally uniformly in a on compact subsets of the positive real axis.
+
+10.05.05 AHVR_BELL_JET_FROM_DETERMINANT:
+  derive every logarithmic jet q_r and Xi derivative from the
+  determinant, with locally uniform termwise differentiation.
+
+10.05.06 PFA_DETERMINANT_GENERATING_KERNEL:
+  construct K_s(z;T) and prove the all-natural geometric-series
+  identity on |z|<1.
+
+10.05.07 PFA_COMPLEX_COVECTOR_PRESERVATION:
+  insert the generally complex coefficients a_(k,m)(P), preserve
+  the exact linear convention and distinguish positive Gram forms
+  from complex-bilinear PFA pairings.
+
+10.05.08 PFA_GAMMA_POLE_CORRECTIONS:
+  keep g(s), its derivatives, the s=0 and s=1 factors, and all
+  completion normalizations explicit; determine which corrections
+  enter any continuation beyond the initial real s>1 domain.
+
+10.05.09 PFA_SPECTRAL_KERNEL_RESUMMATION:
+  determine whether the determinant-derivative series can be
+  represented as a bounded two-vector resolvent or an absolutely
+  convergent exterior-power/cross-resolvent expansion.
+
+10.05.10 PFA_SQUARE_BOUNDARY_TRANSFER:
+  prove continuation and local boundedness at every positive square,
+  or establish the equivalent all-natural coefficient/moment tower.
+
+18.4 SCOPE CORRECTIONS
+
+(a) The determinant identity is a scalar reconstruction of Xi on the
+positive real axis. It does not by itself construct P-dependent AHVR
+vectors u_P and v_P.
+
+(b) The determinant generating kernel gives H_P on |z|<1. It does
+not automatically continue H_P through its positive-square poles.
+
+(c) Exterior powers encode elementary symmetric products of the
+individual zero-resolvent eigenvalues. They do not automatically
+supply Montgomery pair correlation.
+
+(d) The scalar AHVR reconstruction does not imply relation-sensitive
+vanishing:
+  P(Z)=0 -> H_P(z)=0.
+That admission remains a separate downstream WX obligation.
+
+(e) The Mangoldt transform and all-natural PFA transform remain
+distinct. Prime-power coefficient recovery cannot silently replace
+all-natural square-pole recovery.
+
+18.5 STATUS
+
+On-paper derivation:
+  - trace-class diagonal operator from referenceSummable;
+  - Fredholm determinant ODE identity;
+  - normalized determinant reconstruction of Xi on real s>1;
+  - exterior-power expansion;
+  - PFA determinant-jet generating kernel on |z|<1.
+
+Open:
+  - formal integration against the exact AHVR CharacterWitness source;
+  - determinant-to-two-vector resolvent resummation;
+  - complex P-gradient left/right vector construction;
+  - continuation to positive-square boundaries;
+  - relation-sensitive P-admission;
+  - any Montgomery pair-correlation transfer.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed for this section.
+
+Provider/workflow observation:
+  consumer ci/workflow.json records observed provider revision
+  286f544daf68c3dbb0aba5f3493f105d92157d78 and adopted_pin_changed=false.
+  The current provider main was not adopted. This B-Tier source update
+  does not change the provider pin or initiate Lean execution.
+
+Remaining WX endpoints: 2
