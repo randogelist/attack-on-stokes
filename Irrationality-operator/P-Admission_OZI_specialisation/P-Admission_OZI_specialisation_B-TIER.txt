@@ -231,6 +231,25 @@ No exact adapter between the two is established. The KINGS admission is sufficie
 
 All donor evidence remains scoped to its exact source revision and theorem target. No donor is automatically promoted to this specialization.
 
+# 8A. PreLean preparation
+
+Prepared abstract Lean source is registered as the opt-in library
+`PAdmissionOZI` under `Irrationality-operator/PAdmissionOZI/`.
+The source modules formalize:
+  C -> B via continuity of the continued logarithmic derivative;
+  B -> A0 via rational phase collapse and an explicit PNT-Abelian provider;
+  A0 -> A1 via minimal-polynomial composition;
+  A1 -> OZI.
+
+The interfaces are explicit. The concrete finite-polynomial odd-zeta
+instance, actual KINGS prime-series definition, zero-free continuation
+adapter, PNT-AP Abelian provider and minimal-polynomial composition
+adapter remain to be supplied. The principal WX endpoint is unchanged.
+
+Status: PREPARED SOURCE; NOT COMPILED; NOT SUBMITTED.
+The Lake default target remains unchanged. No local Lean/Lake execution,
+worker assignment, CI dispatch, kernel audit or evidence promotion.
+
 # 9. Evidence and operational status
 
 Repository source snapshot: 2cc9e1c6b80ca5970bada13f871bda29104604cb.
