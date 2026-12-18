@@ -19,6 +19,8 @@ independence conclusion is required.
 - [Spine/PROOF_SPINE.md](Spine/PROOF_SPINE.md): arbitrary-input proof spine.
 - [Spine/FDSP2_TO_SCHANUEL_DEPENDENCY.md](Spine/FDSP2_TO_SCHANUEL_DEPENDENCY.md):
   parent-to-target dependency audit.
+- [Spine/PROPOSAL_RATIONAL_RANK_FILTRATION.md](Spine/PROPOSAL_RATIONAL_RANK_FILTRATION.md):
+  exploratory spine separating algebraic, nonalgebraic, and mixed input directions.
 - [Adapters/FDSP2/README.md](Adapters/FDSP2/README.md): FDSP₂ route and
   missing arbitrary-tuple adapter.
 - [Bridges/SCH-B0_FINITE_SELECTION.md](Bridges/SCH-B0_FINITE_SELECTION.md):
