@@ -66,6 +66,14 @@ See [CS08_EXISTING_CS04_FUSION_REUSE.md](CS08_EXISTING_CS04_FUSION_REUSE.md) and
 
 See [CS08_CHARACTERWISE_TWIST_AND_FULL_CARRIER_INTERFACE.md](CS08_CHARACTERWISE_TWIST_AND_FULL_CARRIER_INTERFACE.md). Because the enhanced index varies the primitive character, each coordinate must use its own characterTwist χ; it is not one fixed-twist FDSP₂ family. The coefficient-rank donor remains the ordinary-row restriction of prime_rows_independent for one fixed parent twist, which contains all primitive characters as ordinary labels. The same file gives the direct CS08Index and full-carrier generic-fusion interface.
 
+## Characterwise FDSP₂ specialization and full-carrier interface
+
+See [CS08_CHARACTERWISE_TWIST_AND_FULL_CARRIER_INTERFACE.md](CS08_CHARACTERWISE_TWIST_AND_FULL_CARRIER_INTERFACE.md). Each enhanced coordinate uses its own characterTwist χ; the coefficient-rank donor is the ordinary-row restriction of prime_rows_independent for one fixed parent twist. The document specifies the countable enhanced index and the exact full-carrier topology/fusion inputs.
+
+## Generic finite-block avoidance recovery
+
+See [CS08_GENERIC_FINITE_BLOCK_AVOIDANCE_LEMMA.md](CS08_GENERIC_FINITE_BLOCK_AVOIDANCE_LEMMA.md). This supplies the generic finite-support and polynomial-renaming argument needed to turn the CS04 branch-avoidance output into algebraic independence over P×EnhancedIndex. It avoids incorrectly applying the DirichletLIndex-specialized recovery theorem.
+
 ## Evidence boundary
 
 The KINGS donor root has a native work pass at 3fac855b3e2f7ca139fc0705f389ef75644b4432, run 48181576671, worker leaner-e-02, exit 0. No transitive axiom audit or final certification is promoted by this extension. All CS obligations are new formal work. This publication adds only documentation and index files; no Lean library/default target change, compiler assignment, scheduling, or new axioms.
