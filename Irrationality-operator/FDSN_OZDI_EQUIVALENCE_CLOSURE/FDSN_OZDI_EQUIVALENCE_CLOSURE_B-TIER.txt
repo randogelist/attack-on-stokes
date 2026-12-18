@@ -91,11 +91,13 @@ identification). This is not currently established.
 
 ### FS-03: faithful specialization
 
-A specialization map from the relevant generated germ fraction
-field to the numerical target must preserve and reflect polynomial
-relations on the selected family. Injectivity on the generated
-field is a sufficient route if the map is actually defined and
-compatible with the coefficient base.
+A specialization at the level of the selected polynomial family
+must preserve and reflect polynomial relations. Do NOT demand an
+injective field hom from the whole germ fraction field into ℂ:
+point evaluation is not injective on germs, and an extension field
+properly containing ℂ cannot generally embed back into ℂ while
+fixing constants. The exact relation-ideal reflection property is
+the required CX input.
 
 These are explicit conjectural inputs, not AX/BX facts.
 
