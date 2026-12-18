@@ -8,6 +8,8 @@ The Lean module namespace is PAdmissionOZI. The human-readable research folder u
 
 - PAdmissionOZI/main.lean — opt-in root.
 - PAdmissionOZI/Spine/Interfaces.lean — observable system, strong/weak admission, and explicit PNT/algebra interfaces.
+- PAdmissionOZI/Spine/ConcreteOddZeta.lean — finite `MvPolynomial ℕ ℚ` carrier evaluated at the real parts of `riemannZeta (2k+3)`, with the real-axis identity recorded.
+- PAdmissionOZI/Spine/KingsPrimeSeries.lean — literal factorial-progression KINGS product and logarithmic-derivative Dirichlet-series definitions.
 - PAdmissionOZI/Spine/StrongToWeak.lean — continuity-to-Abelian-limit lemma and C → B.
 - PAdmissionOZI/Spine/WeakToIrrational.lean — B → A₀ via rational phase collapse and PNT provider.
 - PAdmissionOZI/Spine/TranscendenceReceiver.lean — A₀ → A₁ → OZI.
@@ -18,7 +20,7 @@ The Lean module namespace is PAdmissionOZI. The human-readable research folder u
 
 The source keeps three inputs visible:
 
-1. StrongKGRHCofinal: the polynomial KGRH cofinal CX. Each certificate now explicitly carries a continuation function, differentiability on Re(s)>1/2, nonvanishing there, agreement of its logarithmic derivative with the initial Dirichlet-series logarithmic derivative on Re(s)>1, and continuity at s=1.
+1. StrongKGRHCofinal: the polynomial KGRH cofinal CX. Each certificate explicitly carries an analytic continuation on Re(s)>1/2, zero-freeness, agreement with the actual KINGS product, a continued logarithmic derivative, agreement with the initial Dirichlet series, and continuity at s=1.
 2. PNTAbelianProvider: the exact fixed-modulus PNT-AP Abelian limit for rational phases, plus factorial divisibility cofinality.
 3. MinimalPolynomialComposition: the classical algebra adapter that turns an algebraic observable value into a zero-valued nonconstant rational polynomial observable.
 
@@ -26,7 +28,7 @@ The third item is not a new conjecture. It is an implementation obligation for t
 
 ## Important limitation
 
-ObservableSystem.twistedLogDerivative is an abstract interface. This source proves the conditional receiver once supplied with the exact analytic provider; it does not yet define the prime sum in Lean or prove the PNT-AP Abelian limit for that sum. Likewise, the concrete MvPolynomial instance evaluating at riemannZeta (2k+3) is not yet installed.
+The concrete finite-polynomial carrier and KINGS prime-series definitions are now installed. The prime-series absolute convergence, termwise logarithmic-derivative identity, analytic continuation/zero-free adapter, PNT-AP Abelian limit, and concrete minimal-polynomial composition proof remain unproved.
 
 No sorry, axiom, or hidden conjectural declaration is introduced by these modules. The CX and provider obligations are explicit theorem arguments / structures.
 
