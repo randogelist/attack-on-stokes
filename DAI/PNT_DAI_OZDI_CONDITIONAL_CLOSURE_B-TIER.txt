@@ -1323,3 +1323,99 @@ No theorem is promoted by this section. The four providers are
 candidate attachments to the PNT-DAI analytical transfer.
 
 Remaining WX endpoints: 3
+
+
+## 25. CORRECTION — isolate the intended conditional receiver from the failed experimental adapter
+
+The previous target imported MomentPrimeRecovery, which imports
+AHVRMomentInterchange. Native attempts 3 and 4 established that this
+module still has unresolved elaboration failures and a transitive
+sorryAx warning. The attempted source edits did not clear those
+diagnostics.
+
+For the conditional theorem requested here, importing that failed
+experimental adapter is unnecessary. The exact conditional interface
+can be formalized with the moment reconstruction and coefficient
+summability kept as explicit hypotheses.
+
+The closure source has therefore been refactored to import only:
+  Mathlib.NumberTheory.LSeries.Injectivity
+  FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentAdapter
+  FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence
+  FDSN_OZDI_PRIME_LIFT.PrimeLift
+
+It no longer imports:
+  AHVRMomentInterchange
+  MomentPrimeRecovery.
+
+New conditional contract:
+  PNT_DAI(D) := RelationImpliesMomentAnnihilation(D).
+
+The theorem
+  ozdi_of_PNT_DAI
+takes the explicit hypotheses:
+  hReconstruction :
+    PGradientMomentReconstruction(D);
+  hSummable :
+    ∀ P, LSeriesSummable(pGradientDirichletCoeff(P), 2);
+  hRows : PrimeRowsIndependent;
+  hPNT_DAI : PNT_DAI(D).
+
+It derives:
+1. vanishing of the P-gradient Dirichlet transform on Re(s)>1;
+2. coefficient vanishing by Mathlib Dirichlet-series uniqueness;
+3. prime predecessor coefficient vanishing by Lambda(p) != 0;
+4. contradiction with the minimal-relation gradient and
+   PrimeRowsIndependent.
+
+Thus the desired conditional theorem is not weakened by hiding
+reconstruction or summability. They remain explicit assumptions,
+while the failed experimental proof of those inputs is excluded from
+this receiver build.
+
+The new public endpoint is:
+  PNT_DAI_OZDI_CONDITIONAL_CLOSURE
+with theorem:
+  pnt_dai_ozdi_conditional_closure.
+
+Updated files:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/
+    PNTDAIConditionalClosure.lean
+    PNTDAIConditionalClosureCheck.lean
+  BKQRH_OZI/lakefile.toml
+
+The opt-in Lake library PNTDAIOZDIConditionalClosure now includes
+AHVRMomentAdapter, StructuralEquivalence and PrimeLift, but excludes
+AHVRMomentInterchange and MomentPrimeRecovery. DefaultTargets remain
+unchanged.
+
+## 26. Fifth native request — isolated conditional receiver
+
+Immutable request:
+  pntdai-ozdi-conditional-e01-fix5-20261218
+
+Scheduler publication commit:
+  8a74501fc6bb148350b7c3b68a28e9ca829897bc
+
+Exact binding:
+  source repository: randogelist/attack-on-stokes
+  source commit: 466e8b7a1c25242987eb6295b194783dbe33d113
+  package: BKQRH_OZI
+  target:
+    +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck:leanArts
+  worker: leaner-e-01
+
+Request readback matched the immutable five-field binding.
+One-shot workflow lookup returned no run. Therefore:
+  SUBMITTED: publication acknowledged;
+  QUEUED: UNKNOWN;
+  RUNNING: UNKNOWN;
+  FINISHED: UNKNOWN;
+  exit code: UNKNOWN;
+  kernel/axiom audit: UNKNOWN.
+
+The failed AHVRMomentInterchange attempts remain recorded and are
+not represented as repaired or verified. The new target is intended
+to avoid them, not to certify them.
+
+Remaining WX endpoints: 3
