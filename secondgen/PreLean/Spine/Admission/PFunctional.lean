@@ -66,6 +66,15 @@ theorem PFunctional_smul_tangent (I : Finset Index) (p : Poly)
     (a : ℂ) (h : Index → ℂ) :
     PFunctional I p (fun i => a * h i) =
       a * PFunctional I p h := by
-  simp [PFunctional, mul_assoc, Finset.mul_sum]
+  classical
+  simp only [PFunctional]
+  calc
+    (∑ i ∈ I, gradient p i * (a * h i)) =
+        ∑ i ∈ I, a * (gradient p i * h i) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+    _ = a * ∑ i ∈ I, gradient p i * h i := by
+          rw [Finset.mul_sum]
 
 end Secondgen.Admission
