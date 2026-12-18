@@ -10794,3 +10794,186 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+100. EULER-FACTOR DELETION ASYMPTOTIC — LOCAL PRIME RESPONSE OF A HYPOTHETICAL RELATION
+================================================================================
+
+This section cross-connects the prime-selected square residues (Section 99)
+with the exact local Euler perturbation response (Sections 54 and 63).
+
+It gives a precise asymptotic signature for a hypothetical relation
+under deletion of one Euler factor. It does not assume the relation
+persists under that deletion.
+
+100.1 DELETE ONE PRIME EULER FACTOR
+
+For a prime p define:
+  zeta^[p](s)=(1-p^(-s))zeta(s).
+
+This is the Euler product with the p-factor removed. For each
+coordinate s_k=2k+3 define:
+  Z^[p]_(k,m)
+    = d^m/ds^m zeta^[p](s) |_(s=s_k).
+
+By Leibniz:
+  Z^[p]_(k,m)
+    = Z_(k,m)
+      - p^(-s_k) sum_(j=0)^m
+          binom(m,j)(-log p)^j Z_(k,m-j).
+
+Define the displacement:
+  delta_p(k,m)=Z^[p]_(k,m)-Z_(k,m).
+
+Thus:
+  delta_p(k,m)
+    =-p^(-s_k) sum_(j=0)^m
+       binom(m,j)(-log p)^j Z_(k,m-j).
+
+For fixed finite support I, let M=max{m:(k,m) in I}. Then:
+  ||delta_p||=O_I(p^(-s_min)(log p)^M),
+where s_min=min_(k,m in I)(2k+3)>=3.
+
+100.2 FIRST-ORDER POLYNOMIAL RESPONSE
+
+Let P be a finite polynomial with:
+  P(Z)=0,
+  a_(k,m)=partial_(k,m)P(Z).
+
+Taylor's theorem in the finite-dimensional coordinate space gives:
+  P(Z^[p])-P(Z)
+    =sum_(k,m in I)a_(k,m)delta_p(k,m)
+       +O_P(||delta_p||^2).
+
+Since P(Z)=0:
+  P(Z^[p])
+    =-sum_(k,m in I)a_(k,m)p^(-s_k)
+        sum_(j=0)^m binom(m,j)(-log p)^j Z_(k,m-j)
+      +O_P(p^(-2s_min)(log p)^(2M)).
+
+The first-order term is exactly the local Euler response R_P(p)
+from Section 54, with the corresponding sign convention:
+  P(Z^[p])=-R_P(p)+O_P(||delta_p||^2).
+
+100.3 LEADING ASYMPTOTIC SIGNATURE
+
+Let k0 be the least k for which the gradient block a_(k,m) is
+nonzero, and let M0 be the largest m with a_(k0,m)!=0.
+
+Section 63's triangular transform gives the leading response
+coefficient:
+  c_(k0,M0)=zeta(2k0+3)*a_(k0,M0).
+
+All lower m terms have smaller powers of log p. All higher k blocks
+have an extra factor p^(-2(k-k0)). Therefore:
+  R_P(p)
+    =p^(-(2k0+3))/log p *
+       [zeta(2k0+3)a_(k0,M0)(-log p)^M0
+          +O_P((log p)^(M0-1))
+          +O_P(p^(-2)(log p)^M)]
+with the exact common 1/log p normalization of Sections 54 and 63.
+
+Since zeta(2k0+3)>0 and a_(k0,M0)!=0:
+  R_P(p) is nonzero for every sufficiently large prime p.
+
+The quadratic Taylor remainder is smaller than the leading
+first-order term because s_min>=3. Hence:
+  P(Z^[p])
+    =-R_P(p)(1+o(1))
+in the corresponding leading-term sense, and is likewise nonzero
+for all sufficiently large primes under the hypothetical
+minimal relation.
+
+This is consistent with, not contradictory to, P(Z)=0:
+deleting an Euler factor is a transverse perturbation in general.
+
+100.4 FINITE PRIME-SQUARE CONNECTION
+
+The canonical prime-row coefficient is:
+  b_P(p-1)=sum_(k,m)a_(k,m)(-log p)^m/p^(2k+3).
+
+The Euler deletion response R_P(p) is related to these rows by
+the blockwise invertible triangular transformation U_k from
+Section 63, together with the common nonzero factor 1/log p.
+
+Thus for each finite support I:
+  {R_P(p)=0 for every prime p}
+    iff
+  {b_P(p-1)=0 for every prime p}
+    iff
+  {a_(k,m)=0 for every (k,m) in I}.
+
+In particular, the same finite determining prime set from Section 99
+can be used to detect either:
+  - canonical PFA residues at p_j^2; or
+  - local Euler-deletion derivatives R_P(p_j).
+
+The two are different numerical responses but have the same finite
+rank after the explicit triangular coefficient change.
+
+100.5 WHAT WOULD BE SUFFICIENT TO CLOSE
+
+A theorem of the form:
+  P(Z)=0 -> P(Z^[p])=0
+for the selected determining primes would imply:
+  R_P(p_j)=0
+only if the higher-order Euler-deletion terms were also controlled
+or the full deformation identity held in a parameter neighborhood.
+
+More generally, any independently proved estimate:
+  P(Z^[p_j])=o(|R_P(p_j)|)
+at the selected determining primes would force R_P(p_j)=0
+asymptotically only along an appropriate family; a finite set alone
+requires exact values or a quantitative lower/upper comparison.
+
+No such estimate follows from RH, the fixed-test AHVRPNT theorem,
+Montgomery bounds, or the numerical relation P(Z)=0 alone.
+
+The exact open condition can be stated as a local Euler-deletion
+specialization theorem:
+  RELATION(P) -> prescribed vanishing/strong smallness of
+                 P(Z^[p]) on a determining prime set.
+
+Because the finite response matrix is invertible, a universal
+relation-indexed version of this condition is OZDI-strength. It is
+a candidate analytical provider only if derived from a genuinely
+independent arithmetic identity.
+
+100.6 TEN-OBLIGATION SUBSPINE — EULER-DELETION DETECTOR
+
+100.6.01 Define zeta^[p](s)=(1-p^(-s))zeta(s).
+100.6.02 Derive every derivative coordinate by Leibniz.
+100.6.03 Bound the finite displacement delta_p.
+100.6.04 Apply the finite-dimensional Taylor formula to P.
+100.6.05 Identify the first-order term with R_P(p).
+100.6.06 Import the triangular block transform of Section 63.
+100.6.07 Isolate the leading nonzero gradient coefficient.
+100.6.08 Show the quadratic remainder is lower order.
+100.6.09 Identify the common finite determining prime set with Section 99.
+100.6.10 State the exact extra relation-to-deletion estimate needed;
+         do not assume Euler-factor persistence.
+
+100.7 STATUS
+
+Derived on paper:
+  - exact Euler-factor deletion formula for every zeta-jet coordinate;
+  - first-order P-gradient response and quadratic remainder;
+  - leading asymptotic signature of a minimal nonzero gradient;
+  - finite-rank equivalence with the canonical prime-row detector;
+  - asymptotic nonvanishing of the deleted-factor relation value
+    for sufficiently large primes, conditional on a hypothetical
+    minimal relation.
+
+Open:
+  - any independent relation-to-Euler-deletion vanishing or
+    smallness theorem;
+  - deriving such a theorem from RH/AHVR/GP/Montgomery;
+  - actual Lean integration of Sections 54/63/99/100.
+
+No relation persistence under Euler deletion is claimed.
+No OZDI conclusion is claimed.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
