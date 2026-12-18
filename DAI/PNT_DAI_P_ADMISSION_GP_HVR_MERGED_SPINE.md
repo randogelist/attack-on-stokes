@@ -292,3 +292,44 @@ Two new focused derivations sharpen the terminal bridge:
 - [PNT_DAI_AHVR_FINITE_SHIFT_DETECTOR.md](PNT_DAI_AHVR_FINITE_SHIFT_DETECTOR.md) expresses the support-dependent invertible shift matrix entrywise through principal AHVR zero-resolvent logarithmic jets, Bell-polynomial reconstruction of completed-zeta derivatives, and explicit gamma/pole corrections. Only finitely many real AHVR evaluations are required per finite polynomial support.
 
 The exact remaining problem is now geometrically isolated: prove that the selected shift directions lie in the arithmetic Zariski tangent space, either by constructing them as actual relation-preserving P_ADMISSION tangents or by a separate relation-sensitive AHVR theorem. Positivity, invertibility and the principal zero-resolvent representation do not establish this annihilation.
+
+
+## 11. Channel correction: ordinary zeta shifts versus Mangoldt moments
+
+The ordinary shift family
+  S^a Z(k,m)=zeta^(m)(2k+2a+3)
+belongs to the PFA coefficient generating function:
+  D_P^PFA(a)=sum_(k,m)g_(k,m)S^a Z(k,m),
+  H_P(z)=sum_(a>=0)D_P^PFA(a)z^a
+        =sum_(n>=1)b_P(n-1)/(1-z/n^2).
+
+The PNT-DAI moment family is different:
+  D.moment(m,s)=sum_n Lambda(n)(log n)^m n^(-s),
+so
+  (-1)^mD.moment(m,s)=L^(m)(s),
+  L=-zeta'/zeta,
+not zeta^(m)(s).
+
+Accordingly the PNT-DAI test vector is
+  v_s^D(k,m)=L^(m)(s+2k+3),
+and its response is the Mangoldt-weighted transform
+  M_P(s)=sum_n Lambda(n)b_P(n-1)n^(-s).
+
+The two channels share the same evaluated gradient and b_P, but
+ordinary PFA shifts have no Lambda weight, while PNT-DAI moments do.
+The completed-zeta/AHVR logarithmic-derivative bridge applies to
+the PNT-DAI family; the ordinary zeta-shift receiver requires the
+corresponding completed-zeta derivative jets and explicit
+archimedean factors. Do not identify these providers termwise.
+
+The finite ordinary shift-block source interface is:
+  FDSN_OZDI_TRANSFER.PreLean.DAI.AHVRFiniteShiftBlockReceiver.
+It consumes a support-specific shift-separation certificate and
+proves gradient recovery from finitely many ordinary PFA shift
+responses. The arithmetic existence of the certificate is supplied
+by the on-paper shift-tail totality argument; relation-sensitive
+vanishing of the selected responses remains open.
+
+This correction supersedes any reading of the discrete-shift
+dossier that equates von-Mangoldt moments directly with ordinary
+zeta derivatives.
