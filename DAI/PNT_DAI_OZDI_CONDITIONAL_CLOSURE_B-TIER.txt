@@ -1490,3 +1490,145 @@ The failed AHVRMomentInterchange file remains an unresolved separate
 experimental target. It is not claimed repaired by this isolation.
 
 Remaining WX endpoints: 3
+
+
+## 26. PRT extension — derivative-polynomial prime-root detector
+
+The GGDMRH Section 17 PRT Bernoulli detector is not limited to
+value-only odd-zeta observables. It extends to every finite polynomial
+in the full derivative coordinate family by using ordinary truncated
+Dirichlet series.
+
+Let I be a finite subset of N x N and
+  Z_(k,m)=zeta^(m)(2k+3).
+
+For integer R>=2 define
+  Z_(k,m;R)
+    = sum_(2<=n<=R) (-log n)^m / n^(2k+3).
+
+Then
+  Z_(k,m;R) -> Z_(k,m),
+and the integral-test / repeated integration-by-parts tail estimate is
+  |Z_(k,m)-Z_(k,m;R)|
+    <= C_(k,m) (log R)^m / R^(2k+2)
+for R sufficiently large.
+
+Let P in Q[X_i : i in I] be any fixed finite polynomial and put
+  alpha=P((Z_i)_(i in I)),
+  alpha_R=P((Z_(i;R))_(i in I)).
+
+The coordinate vectors remain in a fixed compact box. Since P is
+Lipschitz on that box,
+  |alpha_R-alpha|
+    <= C_P,I * max_(i in I)|Z_i-Z_(i;R)|
+    = O_P,I((log R)^M/R^2),
+where M=max{m:(k,m) in I}. (The weaker R^-2 bound is uniform over
+the finite set because k>=0.)
+
+Therefore
+  R*|alpha_R-alpha| -> 0.
+
+This is exactly the approximation hypothesis required by the
+GGDMRH prime-root Bernoulli detector.
+
+Define b(t)=B_2({t}) and, with R_0 equal to the all-prime set or
+the specified odd-prime-root set,
+  W_P(X)=sum_(r<=X, r in R_0) (log r)b(r*alpha_r).
+
+The PRT/GGDMRH theorem then gives
+  W_P(X)/X -> c(alpha),
+where
+  c(alpha)=0                         if alpha is irrational,
+  c(alpha)=(-1)^omega(d)rad(d)/(6d^2)
+                                      if alpha=a/d in lowest terms.
+
+In particular, if P(Z)=0, then alpha=0 and
+  W_P(X)/X -> 1/6.
+Thus a vanishing normalized PRT statistic would imply that P(Z)
+is irrational, which contradicts a rational relation and yields
+the stronger polynomial-observable irrationality conclusion.
+
+This extension is an on-paper deduction from the PRT approximation
+criterion and the standard derivative Dirichlet-tail estimate.
+It is not a Lean theorem and the original Prime_Roots.tex source
+artifact remains to be reconciled.
+
+### 26.1 Exact PNT-DAI attachment still required
+
+The PRT detector gives a receiver:
+  PRT_ZERO_LIMIT(P) := W_P(X)/X -> 0
+    -> Irrational(P(Z)).
+
+The required new bridge is:
+  PNT_DAI_RELATION_RESPONSE(P)
+    -> PRT_ZERO_LIMIT(P).
+
+No such implication is currently established. The canonical
+PNT-DAI transfer instead gives annihilation of the von-Mangoldt
+P-gradient Dirichlet transform. A transform from that response to
+the PRT Bernoulli staircase must be proved with its exact
+prime-root restriction and normalization.
+
+Do not infer PRT_ZERO_LIMIT from
+  PNT_DAI_RELATION_MOMENT_ADMISSION
+without this additional transform theorem.
+
+### 26.2 Montgomery local-wavelet compatibility audit
+
+The Montgomery local-prime-moment dossier
+  Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/
+  MONTGOMERY_LOCAL_PRIME_MOMENTS.md
+contains exact compact prime wavelets P_h and an exact telescoping
+decomposition of the smoothed prime error.
+
+Li_92 states two OPEN sufficient moment hypotheses:
+  NEAR:
+    (1/Y) integral_(I_Y) |P_h(t)|^(2k_h) dt
+      <= [C_eta k_h log^2(2h)/h]^(k_h);
+  FAR:
+    (1/Y) integral_(I_Y) |P_h(t)|^4 dt
+      <= C_eta log^4(2h)/h^(3/2).
+
+These are not consequences established from RH, ELI, AHVRPNT or
+King's theorem in that dossier. Under RH plus NEAR/FAR, the dossier
+derives the sharp ordinary Montgomery upper envelope. The lower
+extremum is separate.
+
+Potential PNT-DAI use:
+  the finite P-gradient kernel in logarithmic coordinates is a
+  finite exponential-polynomial test
+    K_(P,s)(t)=sum_(k,m in I)
+      a_(k,m)(-1)^m t^m exp(-(s+2k+3)t).
+
+Its pairing with d(psi(e^t)-e^t) is an exact weighted prime-error
+functional. A compact-window partition could represent this pairing
+through the local wavelets P_h, provided one proves a synthesis /
+remainder identity uniform in the finite support I and in s on the
+required compact subsets of Re(s)>1.
+
+That synthesis theorem is not present in Li_89--Li_94. Even if
+established, the NEAR/FAR estimates give quantitative bounds on the
+prime-error pairing; PNT-DAI requires exact relation-sensitive
+annihilation of the full analytic moment transform. A separate
+identity/rigidity step is still required.
+
+Thus:
+  Montgomery local moments -> candidate quantitative control;
+  PRT -> rationality detector;
+  AHVRPNT + Mangoldt -> exact prime-power moment representation;
+  PNT-DAI relation transfer -> still the missing common theorem.
+
+### 26.3 Corrected attachment classification
+
+- PRT derivative-observable detector: on-paper derivation from the
+  recorded PRT theorem; source artifact and Lean verification pending.
+- Montgomery local wavelets: exact source identities plus OPEN NEAR/FAR
+  moment providers; not a proved PNT-DAI estimate.
+- AHVRPNT: pinned fixed-test prime-power reconstruction; P-gradient
+  moving-test adapter open.
+- Mangoldt: exact coefficient reconstruction; no independent
+  distributional hypothesis.
+
+No WX endpoint is closed by this extension.
+
+Remaining WX endpoints: 3
