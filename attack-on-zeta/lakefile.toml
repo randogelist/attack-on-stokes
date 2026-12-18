@@ -154,3 +154,9 @@ roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNT_HVR_Packet"]
 [[lean_lib]]
 name = "KGRHAHVRPNTHVRHerglotz"
 roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNT_HVR_Herglotz"]
+
+# Pre-Lean HVR [0,1]-measure to KGRH circle-Herglotz spectral transport.
+# Isolated opt-in target; universal k,L scope is retained.
+[[lean_lib]]
+name = "KGRHAHVRPNTHVRTransport"
+roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNT_HVR_Transport"]
