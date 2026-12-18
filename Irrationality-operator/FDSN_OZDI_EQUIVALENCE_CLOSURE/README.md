@@ -49,3 +49,17 @@ explicit remaining obligation. The previously compiled
 OZDI ↔ FunctionalAnnihilation theorem is a separate result and does
 not discharge the FDSN specialization condition.
 
+
+## Full chain interface
+
+ConditionalEquivalence.lean now imports the existing OZDI receiver
+work-pass module and defines the exact requested target:
+
+  FDSNEndpoint ↔ FunctionalAnnihilation ↔ OZDI.Statement
+
+under FDSN_OZDI_FAITHFUL_SPECIALIZATION.
+
+The right equivalence OZDI ↔ FunctionalAnnihilation is imported
+from the previously checked target. The left equivalence
+FDSNEndpoint ↔ FunctionalAnnihilation remains an explicit
+SpecializationEquivalenceObligation; it is not claimed proved.
