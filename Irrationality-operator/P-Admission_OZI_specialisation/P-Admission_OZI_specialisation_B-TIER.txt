@@ -237,10 +237,13 @@ All donor evidence remains scoped to its exact source revision and theorem targe
 
 # 8A. PreLean preparation
 
-Prepared abstract Lean source is registered as the opt-in library
-`PAdmissionOZI` under `Irrationality-operator/PAdmissionOZI/`.
+Prepared Lean source is registered as the opt-in library
+`PAdmissionOZI` under `Irrationality-operator/PAdmissionOZI/`. The sole
+conjectural input is C0 zero-free cofinality; C1 is a separate classical
+analytic adapter.
 The source modules formalize:
-  C -> B via continuity of the continued logarithmic derivative;
+  C0 -> C1 via an explicit classical analytic-upgrade interface;
+  C1 -> B via analyticity of the continued logarithmic derivative at s=1;
   B -> A0 via rational phase collapse and an explicit PNT-Abelian provider;
   A0 -> A1 via minimal-polynomial composition;
   A1 -> OZI.
