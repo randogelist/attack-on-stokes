@@ -2502,3 +2502,174 @@ identify the PFA measure with the SOLOBOLO measure and does not prove
 CX-2/OZDI.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+46. ARITHMETIC SHIFT-ORBIT TOTALITY ON EVERY FINITE COORDINATE BLOCK
+================================================================================
+
+This section proves an unconditional finite-dimensional separation
+theorem for the arithmetic shift orbit.
+
+Let
+  I={(k_i,m_i):1<=i<=d}
+be a finite set of distinct coordinate pairs, and define
+  (S^a Z)_i := zeta^(m_i)(2*k_i+2*a+3), a>=0.
+
+Claim:
+  span_C{S^a Z : a>=0}=C^I.
+
+Proof:
+  Suppose c=(c_i) is orthogonal (bilinear annihilator) to every
+  shift vector:
+    sum_i c_i*zeta^(m_i)(2*k_i+2*a+3)=0 for every integer a>=0.
+
+  Expand the absolutely convergent Dirichlet series:
+    sum_(n>=1) C_n*n^(-2*a)=0,
+  where
+    C_n := sum_i c_i*(-log n)^(m_i)/n^(2*k_i+3).
+
+  The sequence C_n satisfies
+    sum_n |C_n|/n^2 < infinity,
+  since I is finite and each summand is O((log n)^M/n^3).
+
+  We recover C_n successively.
+
+  First let a tend to infinity. Dominated convergence gives
+    C_1=0,
+  because n^(-2a) tends to zero for n>=2 and is bounded by n^(-2)
+  for a>=1.
+
+  Suppose C_1=...=C_(q-1)=0. Multiply the identity by q^(2a):
+    C_q + sum_(n>q) C_n*(q/n)^(2a)=0.
+
+  For a>=1, the tail is dominated by
+    sum_(n>q)|C_n|*(q/n)^2 < infinity,
+  and every tail term tends to zero as a tends to infinity.
+  Dominated convergence gives C_q=0.
+
+  Hence C_n=0 for every n>=1.
+
+  But
+    C_n=sum_i c_i*(-log n)^(m_i)*n^(-(2*k_i+3)).
+  The finite exponential-polynomial separation theorem of Section 5
+  says these functions are linearly independent on the positive
+  integer sequence. Therefore every c_i=0.
+
+  Thus the annihilator of the shift orbit is zero, proving the claim.
+
+Consequences:
+  For every finite I of size d, there exist a_1,...,a_d>=0 such that
+    det( zeta^(m_i)(2*k_i+2*a_j+3) )_(j,i) != 0.
+
+  For every nonzero finite vector g in C^I, at least one shift a
+  satisfies
+    sum_i g_i*zeta^(m_i)(2*k_i+2*a+3) != 0.
+
+This is unconditional on-paper arithmetic shift-orbit totality.
+It uses only absolute convergence of the odd-integer derivative
+Dirichlet series and finite exponential-polynomial separation.
+
+================================================================================
+47. P-FUNCTIONAL CONSEQUENCE: NONZERO GRADIENTS ARE DETECTED
+================================================================================
+
+Recall
+  H_P(z)=sum_(j>=0) z^j*dP_Z(S^j Z), |z|<1.
+
+Termwise differentiation gives
+  H_P^(j)(0)=j!*dP_Z(S^j Z).
+
+By Section 46, if the evaluated gradient g_P is nonzero, at least
+one of these coefficients is nonzero. Therefore
+  g_P != 0 -> H_P is not identically zero.
+
+Equivalently, the P-functional Stieltjes transform is injective on
+finite evaluated gradient vectors.
+
+This is stronger than merely knowing that the square-pole evaluation
+matrix is invertible: it gives a second finite detector built from
+the arithmetic shift orbit itself.
+
+For each finite support I, select a_1,...,a_d as in Section 46.
+The shift-moment matrix
+  A_I(j,i)=zeta^(m_i)(2*k_i+2*a_j+3)
+is invertible and reconstructs g_P from the selected Taylor
+coefficients of H_P:
+  (dP_Z(S^(a_j)Z))_j = A_I*g_P.
+
+================================================================================
+48. RADIAL REALIZATION OF THE SHIFT DETECTOR — N=1 CORRECTION
+================================================================================
+
+For a>=0 define
+  U_(lambda,a)(x)
+    := sum_(n>=2) n^(-lambda-2*a)/(2*n*(4*n^2+x)).
+
+The exact radial identity gives
+  8/(k!*(k+1)!)*(L_4^k U_(lambda,a))(0)
+    = zeta(lambda+2*k+2*a+3)-1.
+
+After m lambda-derivatives at lambda=0:
+  8/(k!*(k+1)!)*(partial_lambda^m L_4^k
+      U_(lambda,a))(0)|_(lambda=0)
+    = zeta^(m)(2*k+2*a+3)-delta_(m,0).
+
+The delta term is essential: the radial potential begins at n=2,
+whereas the zeta Dirichlet series begins at n=1. For m>=1 the
+n=1 logarithmic contribution is zero; for m=0 it contributes 1.
+
+This is the corrected radial realization of every shift-vector
+coordinate. Any shorthand formula omitting delta_(m,0) is withdrawn.
+
+================================================================================
+49. RELATION-TO-SHIFT ADMISSION — PRECISE REMAINING IMPLICATION
+================================================================================
+
+For a homogeneous polynomial P_d of degree d, Euler's identity gives
+  d(P_d)_Z(Z)=d*P_d(Z).
+
+Thus P_d(Z)=0 implies only
+  d(P_d)_Z(Z)=0,
+the zeroth shift coefficient of H_(P_d).
+
+Section 46 proves that the complete shift orbit is total. Therefore
+  [d(P_d)_Z(S^a Z)=0 for every a>=0]
+    -> grad(P_d)(Z)=0.
+
+The missing implication is:
+  P_d(Z)=0
+    -> d(P_d)_Z(S^a Z)=0 for every a>=0.
+
+It is not a consequence of Euler's identity, shift-orbit totality,
+or the Dirichlet-series expansion alone.
+
+For a nonhomogeneous P, P(Z)=0 gives only
+  P_0+sum_d P_d(Z)=0;
+it does not separate the homogeneous components. A proof must
+address this additional cancellation.
+
+Freeze the central open receiver:
+  P_SHIFT_RELATION_ADMISSION.
+
+Its exact role is to derive all shift-directional derivative
+annihilations from the numerical polynomial relation by an
+independent analytical argument. Once supplied for each homogeneous
+component (and the nonhomogeneous decomposition handled), Section 46
+recovers the full evaluated gradient and minimal-degree descent
+gives OZDI.
+
+This receiver is equivalent in strength to OZDI when imposed for
+all polynomial relations. It is not a weaker conjectural shortcut.
+
+Updated focused-parent register:
+  WX-01 RH_TO_AHVR_FINITE_SQUARE_POLE_ADMISSION remains the terminal
+        analytical WX in the anchored conditional closure.
+  P_SHIFT_RELATION_ADMISSION is the sharpened provider-side form of
+        the same relation-sensitive obstruction, not an additional
+        independent assumption.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Sections 46–49.
+
+Remaining WX endpoints: 1
