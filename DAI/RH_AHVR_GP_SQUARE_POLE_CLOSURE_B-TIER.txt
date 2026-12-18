@@ -1825,3 +1825,206 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Sections 31–35.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+36. POSITIVE SUBORDINATION: SOLOBOLOLO CARRIER TO QUADRATIC HEAT CARRIER
+================================================================================
+
+Define, for real lambda in a region of convergence,
+  K_lambda(t) := sum_(n>=1) n^(-lambda) exp(-n*t),
+  Theta_lambda(u) := sum_(n>=1) n^(-lambda) exp(-n^2*u).
+
+The SOLOBOLO parameterized carrier is K_lambda(t)dt. The quadratic
+heat carrier is Theta_lambda(u)du.
+
+For t,u>0 define the positive subordination kernel
+  S(t,u) := t/(2*sqrt(pi)*u^(3/2))*exp(-t^2/(4*u)).
+
+The classical Gaussian subordination identity is
+  exp(-n*t)
+    = integral_0^infinity S(t,u) exp(-n^2*u) du.
+
+For real lambda, Tonelli gives
+  K_lambda(t)
+    = integral_0^infinity S(t,u) Theta_lambda(u) du.
+
+For complex lambda in a common absolute-convergence region, the
+identity follows by absolute convergence and Fubini.
+
+Thus the ordinary SOLOBOLO carrier and the quadratic heat carrier
+are connected by an explicit positive integral operator. This is
+stronger than equality of their Mellin moments.
+
+36.1 MELLIN TRANSFORM OF THE SUBORDINATION KERNEL
+
+For Re(s)>0,
+  integral_0^infinity t^(s-1) S(t,u) dt
+    = 2^(s-1)/sqrt(pi) * Gamma((s+1)/2) * u^(s/2-1).
+
+Using Gamma duplication,
+  2^(s-1)/sqrt(pi) *
+    Gamma((s+1)/2)*Gamma(s/2) = Gamma(s).
+
+Therefore
+  integral_0^infinity t^(s-1)K_lambda(t)dt
+    = Gamma(s)zeta(s+lambda),
+
+and
+  integral_0^infinity u^(s/2-1)Theta_lambda(u)du
+    = Gamma(s/2)zeta(s+lambda),
+
+initially for Re(s)>0 and Re(s+lambda)>1 (with absolute
+convergence; for real lambda the positive Tonelli argument applies).
+
+The Mellin transforms are exactly compatible under the subordination
+operator.
+
+36.2 PARAMETER JETS
+
+For lambda in a compact subinterval of Re(s+lambda)>1,
+differentiation under the sums/integrals is justified by logarithmic
+majorants. Hence
+  partial_lambda^m K_lambda(t)|_(lambda=0)
+    = sum_n (-log n)^m exp(-n*t),
+and
+  partial_lambda^m Theta_lambda(u)|_(lambda=0)
+    = sum_n (-log n)^m exp(-n^2*u).
+
+Their Mellin transforms give
+  Gamma(s)zeta^(m)(s)
+and
+  Gamma(s/2)zeta^(m)(s), respectively.
+
+The parameter jets are signed moment functionals; positivity belongs
+to the underlying real-lambda carriers, not to their derivatives.
+
+================================================================================
+37. 4D RADIAL POTENTIAL AS A LAPLACE RESOLVENT OF THE SAME
+    QUADRATIC HEAT FAMILY
+================================================================================
+
+Recall
+  U_lambda(a)
+    = sum_(n>=2) n^(-lambda)/(2*n*(4*n^2+a)),
+and
+  Theta_mu(u)=sum_(n>=1)n^(-mu)exp(-n^2*u).
+
+For Re(lambda)>-2 and a in a neighborhood of the nonnegative
+real axis where the integral converges, termwise integration gives
+  U_lambda(a)
+    = (1/8) integral_0^infinity
+         exp(-a*u/4) *
+         (Theta_(lambda+1)(u)-exp(-u)) du.
+
+Indeed,
+  (1/8) integral_0^infinity
+      exp(-a*u/4) n^(-(lambda+1)) exp(-n^2*u) du
+    = n^(-lambda)/(2*n*(4*n^2+a)).
+
+The subtracted exp(-u) is exactly the n=1 atom, because U starts
+at n=2. It must remain explicit.
+
+Let L_4=-4a*d^2/da^2-8*d/da. Since
+  L_4^k exp(-a*u/4)|_(a=0)
+    = k!*(k+1)!*u^k,
+we obtain
+  8/(k!*(k+1)!)*L_4^k U_lambda(0)
+    = (1/k!) integral_0^infinity
+        u^k*(Theta_(lambda+1)(u)-exp(-u)) du
+    = zeta(lambda+2*k+3)-1.
+
+Differentiating m times in lambda at zero:
+  8/(k!*(k+1)!)*(partial_lambda^m L_4^k U_lambda)(0)|_(lambda=0)
+    = zeta^(m)(2*k+3).
+
+This identifies the 4D radial coefficient generator as a moment
+functional of the same quadratic heat family that is subordinated
+to the SOLOBOLO carrier.
+
+The n=1 correction differentiates to zero for m>=1, but for m=0
+it contributes exactly the subtracted constant 1.
+
+================================================================================
+38. THE THREE-WAY EXACT OPERATOR DIAGRAM
+================================================================================
+
+The constructions now fit into one explicit transform diagram:
+
+  SOLOBOLO linear heat:
+    K_lambda(t)=sum_n n^(-lambda)e^(-n*t)
+
+       -- positive Gaussian subordination S(t,u) -->
+
+  Quadratic heat:
+    Theta_lambda(u)=sum_n n^(-lambda)e^(-n^2*u)
+
+       -- Laplace resolvent, lambda shifted by 1 -->
+
+  4D radial potential:
+    U_lambda(a)
+      =(1/8) integral_0^infinity e^(-a*u/4)
+        (Theta_(lambda+1)(u)-e^(-u))du
+
+       -- radial differential operator L_4^k and lambda jets -->
+
+  Individual P-functional coefficients:
+    (-log n)^m/n^(2*k+3)
+
+The first arrow is a positive subordination operator.
+The second is an exact Laplace-resolvent representation with an
+explicit n=1 correction.
+The third is the exact coefficient identity from Section 29.
+
+Consequently, the SOLOBOLO carrier, quadratic heat carrier and 4D
+radial coefficient generator are not merely moment-compatible:
+they are connected by explicit integral/differential operators.
+
+AHVR's principal response is independently the logarithmic
+derivative of the completed Mellin transform of Theta_0:
+  characterResponse(1,s)=xi'(s)/xi(s)
+on Re(s)>1.
+Thus the completed-zeta zero spectrum is attached to the same
+quadratic heat family by Mellin transformation and logarithmic
+differentiation.
+
+This does NOT yet construct an isometry between the SOLOBOLO Hilbert
+space and the AHVR zero-counting Hilbert space. Nor does it imply
+P-functional residue cancellation.
+
+================================================================================
+39. CONSEQUENCE FOR THE COMMON GENERATOR CHECKPOINT
+================================================================================
+
+The common generator is now represented by a concrete commuting
+diagram rather than a proposed abstract equivalence:
+
+  SOLOBOLO positive carrier
+    -> Gaussian subordination
+    -> quadratic heat carrier
+    -> Mellin / completed zeta
+    -> AHVR principal logarithmic derivative;
+
+and in parallel:
+  quadratic heat carrier
+    -> Laplace resolvent
+    -> 4D radial L_4
+    -> exact P-functional coefficient sequence
+    -> square-pole residues.
+
+The remaining missing arrow is not between SOLOBOLO and 4D:
+that arrow is now explicit.
+
+The remaining missing arrow is:
+  AHVR zero-spectral response
+    -> relation-dependent natural-index square-pole boundary
+       defects,
+with exact P-gradient transport and a non-circular vanishing
+mechanism.
+
+This is the refined UASC/CASG closure problem.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Sections 36–39.
+
+Remaining WX endpoints: 1
