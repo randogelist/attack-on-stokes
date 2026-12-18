@@ -605,4 +605,35 @@ specialization problem.
 - The arithmetic-to-right-germ reflection is supplied by FDSP2
   and now has an explicit PreLean theorem, pending native compile.
 
-Remaining WX endpoints: 1
+
+## 13. Full requested equivalence packaged as one condition
+
+The PreLean source now defines the aggregate condition
+FullFDSN_OZDI_EQUIVALENCE_CONDITION:
+
+  RelativeBaseChange
+    ∧ FDSN_OZDI_FAITHFUL_SPECIALIZATION.
+
+The first component compares the full relative FDSN endpoint over
+coefficientField with its rational germ shadow. The second compares
+the rational germ relation ideal with the numerical OZDI relation
+ideal.
+
+Under this single condition, the source exports
+fullRelativeFDSN_iff_PFA_OZDI_under_condition, whose conclusion is
+
+  (FDSN_ARITHMETICS_OZDI ↔ PFA)
+    ∧ (PFA ↔ OZDI).
+
+This is the exact requested conditional biconditional. The
+condition is explicit and is not asserted to hold. FDSP2 supplies
+the arithmetic-function-to-germ faithfulness and the germ
+independence; it does not supply RelativeBaseChange or
+NoExceptionalSpecialization.
+
+The exact finite-point FDSP2 value is now also exposed by
+fdsnOddJet_value_eq_weighted_LSeries. Its coefficient contains
+A(t₀/n²), so the remaining specialization is not a literal
+unweighted zeta identity.
+
+Remaining WX endpoints: 3
