@@ -66,4 +66,16 @@ def FDSP2NoExceptionalBoundaryRelation
     MvPolynomial.aeval x P = 0 →
       MvPolynomial.aeval f₀ P = 0
 
+/-- Full boundary-faithfulness condition for removing the
+positive FDSP2 deformation and identifying the limiting germ family
+with the numerical odd-zeta derivative family. -/
+def FDSP2BoundaryFaithfulSpecialization
+    (b : ℕ) (c : ℕ → ℕ)
+    (f₀ : ℕ × ℕ → RightGerm)
+    (x : ℕ × ℕ → ℂ) : Prop :=
+  FDSP2CoefficientBoundaryLimit b c ∧
+  (∀ P : MvPolynomial (ℕ × ℕ) ℚ,
+    (MvPolynomial.aeval f₀ P = 0) ↔
+      (MvPolynomial.aeval x P = 0))
+
 end FDSNOZDIFaithfulSpecialization
