@@ -2028,3 +2028,186 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Sections 36–39.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+40. CANONICAL P-FUNCTIONAL AS A FINITE COMPLEX STIELTJES MEASURE
+================================================================================
+
+Put
+  beta_P(n):=b_P(n-1), n>=1.
+
+By the canonical coefficient summability,
+  sum_(n>=1)|beta_P(n)|<infinity.
+
+Define the finite complex Borel measure on [0,1]
+  mu_P := sum_(n>=1) beta_P(n) delta_(1/n^2).
+
+Its total variation is finite:
+  |mu_P|([0,1]) <= sum_n |beta_P(n)|.
+
+For z outside the pole set {n^2:n>=1},
+  H_P(z)
+    = integral_[0,1] (1-z*x)^(-1) d mu_P(x)
+    = sum_(n>=1) beta_P(n)/(1-z/n^2).
+
+Thus the canonical P-functional is exactly the Stieltjes transform
+of a finite complex atomic measure on the compact interval [0,1].
+
+At z=n^2, the atom x=1/n^2 gives
+  Res_(z=n^2) H_P(z) = -n^2 beta_P(n).
+
+The support points accumulate only at x=0. The poles n^2 therefore
+encode the individual atoms of mu_P.
+
+The 4D radial identity in Section 29 gives every atom weight
+beta_P(n) coefficient-by-coefficient. This is an exact merger of
+the radial generator and the canonical P-functional measure.
+
+================================================================================
+41. MOMENTS OF THE P-FUNCTIONAL MEASURE ARE SHIFTED ZETA-JET
+    DIRECTIONAL DERIVATIVES
+================================================================================
+
+For j>=0, the j-th moment of mu_P is
+  m_j(P):=integral x^j d mu_P(x)
+         =sum_(n>=1) beta_P(n)n^(-2*j).
+
+Using the definition of beta_P and absolute convergence,
+  m_j(P)
+    =sum_(k,m in I) a_(k,m)(P)
+       *sum_(n>=1)(-log n)^m/n^(2*k+2*j+3)
+    =sum_(k,m in I) a_(k,m)(P) zeta^(m)(2*k+2*j+3).
+
+Let S be the arithmetic shift on coordinate sequences:
+  (S Z)_(k,m):=Z_(k+1,m).
+
+Then
+  m_j(P)=dP_Z(S^j Z).
+
+For |z|<1, the Stieltjes transform has the absolutely convergent
+moment expansion
+  H_P(z)=sum_(j>=0) z^j m_j(P)
+        =sum_(j>=0) z^j dP_Z(S^j Z).
+
+This is a second exact interpretation of H_P:
+  - atomic Stieltjes transform of mu_P;
+  - generating function of directional derivatives of P along
+    the successive arithmetic shift vectors S^j Z.
+
+The expansion follows from |beta_P| in l^1 and |z|<1:
+  sum_j |z|^j * sum_n |beta_P(n)|n^(-2j)
+    <= (1-|z|)^(-1)sum_n|beta_P(n)|.
+
+No bounded-operator claim about S on an unspecified sequence space
+is required; the identity is a scalar absolutely convergent series.
+
+================================================================================
+42. SHIFT-STABILITY AUDIT — A CONDITIONAL ROUTE, NOT AN AUTOMATIC
+    CONSEQUENCE OF A SINGLE NUMERICAL RELATION
+================================================================================
+
+Let I_Z be the numerical polynomial relation ideal:
+  I_Z={P in Q[X_(k,m)]_fin : P(Z)=0}.
+
+Define the algebraic shift pullback
+  (sigma P)(X):=P((X_(k+1,m))_(k,m)).
+
+A possible additional structural property is
+  sigma(I_Z) subseteq I_Z.
+
+This would imply
+  P(S^j Z)=0 for every j>=0 whenever P(Z)=0.
+
+However, this does NOT imply
+  dP_Z(S^j Z)=0.
+The value P(S^j Z) and the derivative of P at Z in direction S^j Z
+are different quantities. Shift-invariance of the relation ideal
+alone is not the P-functional annihilation law.
+
+There is nevertheless a useful analytic consequence of shift
+persistence. For a fixed finite polynomial P define
+  G_P(w)
+    :=P((zeta^(m)(2*k+3+2*w))_(k,m in supp(P))),
+  on Re(w)>0.
+
+Each coordinate is bounded and holomorphic on the right half-plane:
+its Dirichlet series and all fixed logarithmic derivatives converge
+absolutely and uniformly on Re(2*k+3+2*w)>1. Since P has finite
+support, G_P is a bounded holomorphic function on Re(w)>0.
+
+If shift persistence holds, then
+  G_P(j)=P(S^j Z)=0 for every positive integer j.
+
+A bounded holomorphic function on the right half-plane whose zeros
+include every positive integer must vanish identically: the
+half-plane Blaschke condition would require
+  sum_j Re(j)/(1+|j|^2)<infinity,
+but this sum diverges.
+
+Hence shift persistence implies
+  G_P(w)=0 for all Re(w)>0.
+
+This is a genuine analytic continuation of the relation along the
+common spectral shift. It gives a continuous family of value
+relations, not yet vanishing of the full evaluated gradient.
+
+Differentiating at w=0 (after continuation to a neighborhood where
+the coordinates are analytic) gives the tangent constraint
+  sum_(k,m) a_(k,m)(P)*2*zeta^(m+1)(2*k+3)=0.
+Higher derivatives give further Faà-di-Bruno constraints involving
+higher derivatives of P and higher zeta derivatives.
+
+These constraints do not alone force grad(P)(Z)=0: a one-dimensional
+analytic curve can lie inside a nontrivial algebraic hypersurface.
+To obtain OZDI, one would need a sufficiently rich family of
+independent admissible deformations whose tangent vectors span the
+finite coordinate block, or another independent relation-sensitive
+receiver.
+
+Status:
+  - finite Stieltjes measure and shift-moment identity: derived on paper;
+  - shift-stability of I_Z: unproved, not assumed in the parent CX;
+  - bounded-holomorphic uniqueness under shift persistence: derived;
+  - shift persistence -> OZDI: NOT claimed.
+
+================================================================================
+43. REVISED UNIVERSAL MERGER
+================================================================================
+
+The central object is now the finite complex measure mu_P, equivalently
+its Stieltjes transform H_P.
+
+Exact incoming realizations:
+  P-gradient
+    -> exponential-polynomial F_P
+    -> individual coefficients beta_P(n)
+    -> 4D radial coefficient generator
+    -> atomic measure mu_P.
+
+Exact moment/readout identities:
+  moments(mu_P)
+    -> shifted zeta-jet directional derivatives dP_Z(S^j Z);
+
+  SOLOBOLO carrier
+    -> positive Gaussian subordination
+    -> quadratic heat carrier
+    -> completed Mellin transform;
+
+  completed Mellin transform
+    -> principal AHVR logarithmic derivative on Re(s)>1
+    -> AHVR compact zero-statistic reconstruction.
+
+The unresolved bridge is now stated more accurately:
+  construct an independent relation-sensitive operator identity
+  linking the AHVR zero-statistic response to the atomic measure
+  mu_P (or its Stieltjes transform H_P), and derive the vanishing
+  of the atoms without assuming PFA/OZDI.
+
+The shift-stability experiment in Section 42 is a separate possible
+route. It is not silently inserted into CX-RH or CX-2.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Sections 40–43.
+
+Remaining WX endpoints: 1
