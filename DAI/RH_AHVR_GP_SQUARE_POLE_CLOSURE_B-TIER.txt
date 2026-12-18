@@ -3813,3 +3813,106 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Section 62.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+63. ONE COMPACT TWO-VECTOR OPERATOR FOR PFA, PNT-DAI AND THE
+    AHVR MOMENT TOWER
+================================================================================
+
+This section imports and specializes the two-vector compact-resolvent
+model audited in DAI/B-Tier.txt, Sections 83–85.
+
+63.1 POLAR DECOMPOSITION OF THE P-DEPENDENT MEASURE
+
+Let
+  mu_P=sum_(n>=1) beta_P(n)delta_(1/n^2),
+  rho_P:=|mu_P|,
+and write
+  d mu_P=h_P d rho_P,
+where |h_P|=1 rho_P-a.e. on the support.
+
+Let
+  H_P:=L^2([0,1],rho_P),
+  (S_P f)(x):=x f(x),
+  v_P:=1,
+  u_P:=conj(h_P).
+
+Use the conjugate-linear-first inner product convention. Then
+  <u_P,f> = integral f d mu_P.
+
+The operator S_P is positive and self-adjoint. It is compact:
+on the atomic support its eigenvalues are 1/n^2, with only finitely
+many above any positive threshold, and they tend to zero. If the
+support is finite, compactness is immediate.
+
+63.2 PFA AS A TWO-VECTOR RESOLVENT
+
+The spectral theorem / direct atomic calculation gives
+  H_P(z)
+    =<u_P,(I-z*S_P)^(-1)v_P>
+for z away from the positive-square pole set.
+
+The power moments are
+  <u_P,S_P^j v_P>
+    =integral x^j d mu_P(x)
+    =sum_n beta_P(n)n^(-2*j)
+    =dP_Z(S^j Z).
+
+Thus the full AHVR-reconstructed PFA even-shift tower is exactly
+the two-vector moment sequence of S_P.
+
+63.3 PNT-DAI AS A BOUNDED FUNCTIONAL-CALCULUS READOUT
+
+For Re(s)>0 define on the support x_n=1/n^2
+  g_s(x_n):=Lambda(n)n^(-s),
+and set g_s(0):=0.
+
+Since
+  sup_(n>=2) Lambda(n)n^(-Re(s))<infinity,
+g_s is bounded on the support and defines a bounded Borel
+functional-calculus multiplier g_s(S_P).
+
+The n=1 atom contributes zero because Lambda(1)=0. Therefore
+  <u_P,g_s(S_P)v_P>
+    =sum_(n>=2)beta_P(n)Lambda(n)n^(-s)
+    =M_P(s).
+
+Hence the same compact operator and same two vectors give:
+  PFA:     H_P(z)=<u_P,(I-z*S_P)^(-1)v_P>;
+  AHVR:    F_P(2*j)=<u_P,S_P^j v_P>;
+  PNT-DAI: M_P(s)=<u_P,g_s(S_P)v_P>.
+
+This is an exact common operator calculus. It does not identify S_P
+with the AHVR zero-ordinate multiplication operator. AHVR supplies
+the scalar moments through the completed-xi jet reconstruction;
+an operator similarity is neither asserted nor required.
+
+63.4 WHAT THE COMMON OPERATOR DOES NOT PROVE
+
+The operator, vectors and polar decomposition depend on P through
+the evaluated gradient coefficients beta_P(n). The scalar relation
+P(Z)=0 does not imply
+  <u_P,(I-z*S_P)^(-1)v_P>=0,
+  <u_P,S_P^j v_P>=0,
+or
+  <u_P,g_s(S_P)v_P>=0.
+
+For homogeneous P_d, it supplies only the total-mass constraint
+  <u_(P_d),v_(P_d)>=d*P_d(Z)=0.
+A single cross-functional pairing being zero does not force the
+two-vector spectral measure to vanish.
+
+The common-operator formulation consolidates the receivers and
+makes their exact relation transparent. It does not close the
+relation-sensitive admission gap.
+
+The remaining analytical task is to derive, from RH/AHVR and the
+independently established arithmetic structure, vanishing of one
+complete determining family of these two-vector readouts without
+assuming PFA, PNT-DAI admission, or OZDI.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Section 63.
+
+Remaining WX endpoints: 1
