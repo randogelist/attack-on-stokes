@@ -89,3 +89,56 @@ no-exceptional-point-specialization theorem. This is the remaining
 mathematical gap; it is not discharged by prime-row independence.
 
 Status: PRELEAN_STRENGTHENED_UNCOMPILED.
+
+
+## Assessment: does FDSP2 supply the desired faithful specialization?
+
+**Partially, and in an important exact sense.**
+
+FDSP2 proves faithful arithmetic-to-germ realization:
+- series_zero_iff: a convergent arithmetic function has zero
+  right-half-plane L-series germ iff the arithmetic function is zero;
+- series_aeval: polynomial evaluation commutes with the series map.
+
+The new FDSP2FaithfulGerm.lean packages the consequence:
+polynomial relations among convergent arithmetic rows are equivalent
+to polynomial relations among their right-half-plane germs.
+
+It does NOT prove that a polynomial relation at the finite point
+s=0 lifts back to a germ relation. This is the no-exceptional-
+specialization condition and remains the main numerical WX.
+
+## Exact FDSN slice
+
+The corrected countable slice is
+(k,m) ↦ Jet(h=2k+3, t=t₀>0, m=m, l=0).
+
+Its finite-point value is a weighted moment with coefficient
+A(t₀/n²), not the ordinary odd-zeta derivative. The new
+fdsnOddJet_value_eq_weighted_LSeries theorem records this exact
+deformation. A(t)=weightFunction has constant coefficient 1 and
+strictly positive higher coefficients, so it is nonconstant.
+
+The resulting moment sequence is an infinite upper-shift
+deformation of ζ^(m)(2k+3). Invertibility on a sequence space
+does not by itself preserve finite polynomial relation ideals.
+
+## Endpoint distinction
+
+The actual FDSN theorem is relative algebraic independence over
+coefficientField. It implies rational germ independence by
+restrictScalars. The converse is not automatic.
+
+Therefore the natural conditional biconditional is:
+
+  CONDITION_NUMERICAL
+    -> (RationalGermEndpoint ↔ PFA ↔ OZDI),
+
+and the full FDSN theorem is a sufficient provider of
+RationalGermEndpoint.
+
+For a literal biconditional using the stronger full relative
+FDSN endpoint, the additional CX RelativeBaseChange is required.
+The package exposes FullRelativeEquivalenceCondition and the
+corresponding conditional theorem explicitly; FDSP2 does not
+supply this base-change equivalence automatically.
