@@ -58,12 +58,12 @@ def NumericalFamilyIdentification : Prop :=
 /-- The exact CX input needed to turn FDSP2 germ independence into
 numerical OZDI independence, and conversely. -/
 def FDSN_OZDI_FAITHFUL_SPECIALIZATION : Prop :=
-  PolynomialRelationReflection K f x ∧ NumericalFamilyIdentification x
+  NumericalRelationReflection K f x ∧ NumericalFamilyIdentification x
 
 /-- Under faithful point-specialization, rational germ independence
 is equivalent to numerical algebraic independence. -/
 theorem germ_iff_numerical
-    (hReflect : PolynomialRelationReflection K f x) :
+    (hReflect : NumericalRelationReflection K f x) :
     FDSNGermEndpoint K f ↔ NumericalEndpoint x := by
   rw [FDSNGermEndpoint, NumericalEndpoint, algebraicIndependent_iff]
   constructor
