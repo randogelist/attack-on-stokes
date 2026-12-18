@@ -3691,4 +3691,47 @@ the Mangoldt measure or the PFA resolvent.
 
 Source status: prepared and published; no Lean/Lake/kernel execution.
 No evidence promotion.
+
+================================================================================
+## 52. EULER-CORRECTION BALANCE AS THE EXACT PNT-DAI ADMISSION INTERFACE
+================================================================================
+
+The AHVR Euler-germ intertwiner is extended by:
+  RelationImpliesAHVREulerCorrectionBalance
+  PNT_DAI_iff_AHVREulerCorrectionBalance
+
+For the actual conductor-one AHVR moment provider, define:
+  E_P(s) = ahvrEulerGermCombination(P,s)
+  C_P(s) = ahvrEulerCorrectionCombination(P,s)
+  M_P(s) = pGradientMomentCombination(ahvrPrincipalMomentData,P,s).
+
+Section 51 proves:
+  E_P(s)=C_P(s)-M_P(s), Re(s)>1.
+
+Consequently, by elementary subtraction:
+  PNT_DAI(ahvrPrincipalMomentData)
+  iff
+  forall P, Relation(P) ->
+    forall s, Re(s)>1 -> E_P(s)=C_P(s).
+
+This is an exact equivalence of analytical interfaces, not an
+independent proof of admission. It identifies the remaining provider
+obligation in AHVR language: for every numerical relation, the
+finite Euler-germ derivative combination must equal its explicit
+completion/Gamma/principal-pole correction combination throughout
+the half-plane.
+
+The correction term is not discarded. No claim is made that P(Z)=0
+alone forces this balance. The selected RH/PNT/AHVR hypotheses must
+still establish it by a genuine relation-sensitive argument.
+
+Source status:
+  The equivalence is prepared in
+  DAI/AHVREulerGermIntertwiner.lean.
+  Lake root/glob registration is present in
+  PNTDAIOZDIFutureEndpoints.
+  The source has not been compiled or kernel-audited.
+
+No proof of CX_PNT_DAI, RH -> PNT_DAI, or unconditional OZDI.
+No evidence promotion.
 Remaining WX endpoints: 3
