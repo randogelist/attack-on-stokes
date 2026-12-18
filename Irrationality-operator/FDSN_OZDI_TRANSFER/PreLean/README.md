@@ -1,6 +1,6 @@
 # FDSN_OZDI_TRANSFER — PreLean package
 
-Status: assembled source candidate; NOT COMPILED.
+Status: PRELEAN_STATIC_REVIEWED_UNCOMPILED; NOT COMPILED.
 Branch: main.
 Target package: BKQRH_OZI, opt-in library.
 Module root: FDSN_OZDI_TRANSFER.PreLean.main.
