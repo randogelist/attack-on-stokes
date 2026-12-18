@@ -4367,3 +4367,106 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Section 68.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+69. RATIONAL-SCALING MONODROMY TEST — MEROMORPHIC AHVR ADMISSION
+================================================================================
+
+Section 68 defines, locally on a punctured zero-free domain,
+  E_P(s)=exp(A_P(s)),
+  A_P'(s)=C_P(s).
+
+Fix an active k, a nontrivial zero rho of multiplicity r>=1, and
+  w=s-(rho-(2*k+3)).
+The local form is
+  E_P(w)
+    =w^(-r*a_(k,0)(P))
+       *exp(sum_(m>=1)c_m(P)w^(-m)+h(w)),
+where
+  c_m(P)=(-1)^m*r*(m-1)!*a_(k,m)(P)
+and h is holomorphic.
+
+Consider the following weaker-looking provider condition:
+
+  MEROMORPHIC_AHVR_RATIONAL_DILATION:
+  For every rational numerical relation P(Z)=0 and every q in Q,
+  the canonical local branch E_(qP) on the punctured neighborhood
+  agrees with a single-valued meromorphic AHVR cross-resolvent
+  realization on a full neighborhood of the selected translated
+  zero, for each active k.
+
+Since A_(qP)=q*A_P up to an additive branch constant,
+  E_(qP)=constant*E_P^q
+on the chosen punctured branch. The nonzero constant does not affect
+local meromorphicity or monodromy.
+
+69.1 ELIMINATION OF HIGHER DERIVATIVE COORDINATES
+
+If any a_(k,m)(P) != 0 for m>=1, let m0 be the largest such order.
+Then the exponent of E_(qP) has a nonzero leading pole
+  q*c_(m0)(P)w^(-m0).
+Its exponential has an essential singularity for every q!=0.
+Multiplication by the algebraic factor w^(-q*r*a_(k,0)) cannot
+remove that essential singularity.
+
+A meromorphic function has only a finite Laurent principal part.
+Therefore meromorphicity of E_(qP) forces
+  a_(k,m)(P)=0 for all m>=1.
+
+69.2 ELIMINATION OF THE VALUE COORDINATE BY RATIONAL SCALING
+
+After the higher coefficients vanish,
+  E_(qP)(w)=constant*w^(-q*r*a_(k,0)(P))*exp(h_q(w)),
+where exp(h_q) is holomorphic and nonzero.
+
+A single-valued meromorphic function on a punctured disk has an
+integer order at the center. Its monodromy must be trivial:
+  exp(-2*pi*i*q*r*a_(k,0)(P))=1,
+hence
+  q*r*a_(k,0)(P) is an integer.
+
+The hypothesis applies to every rational q, in particular q=1/N
+for every positive integer N. Thus
+  r*a_(k,0)(P)/N is an integer for every N.
+The only complex number with this property is zero, so
+  a_(k,0)(P)=0.
+
+Combining 69.1 and 69.2:
+  MEROMORPHIC_AHVR_RATIONAL_DILATION
+    -> a_(k,m)(P)=0 for every m in the selected k-block.
+
+RH separates the translated zero divisors for distinct k. Applying
+the argument at one selected nontrivial zero for each active k gives
+  grad(P)(Z)=0,
+and minimal-degree descent gives OZDI.
+
+69.3 WHY THIS IS A BETTER PROVIDER CONTRACT
+
+The earlier CX-LOCAL-POLE required E_P itself to extend
+holomorphically and nonvanishingly. The new condition only requires
+meromorphic realization, but for all rational dilations qP.
+
+It allows E_P to have a zero or pole for a single fixed P. Rational
+dilation removes that residual integer-order ambiguity.
+
+The condition is still universal over rational multiples of every
+relation. Therefore it is not claimed to be a weak consequence of RH;
+as a universal admission principle it is sufficient for OZDI and
+is equivalent in strength to the terminal objective.
+
+The actual missing provider theorem is now:
+  construct the AHVR cross-resolvent realization of E_(qP),
+  with equality to its canonical local branch, single-valued
+  meromorphic continuation at each selected translated zero,
+  and uniform compatibility under q in Q.
+
+The existing AHVR occurrence-space resolvent is meromorphic in its
+spectral parameters, but no source identity currently identifies it
+with E_(qP). Meromorphicity of the AHVR resolvent alone is not enough;
+the P-dependent matching identity is essential.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Section 69.
+
+Remaining WX endpoints: 1
