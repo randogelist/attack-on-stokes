@@ -54,8 +54,8 @@ theorem series_injective_on_convergent
   have hz : series (f - g) = 0 := by
     change germ (LSeries (f - g)) = 0
     apply (germ_eq_iff _ _).mpr
-    filter_upwards [hfg_eventually, hf, hg] with s h
-    rw [LSeries_sub h.2.1 h.2.2, h.1]
+    filter_upwards [hfg_eventually, hf, hg] with s hfgs hfs hgs
+    rw [LSeries_sub hfs hgs, hfgs]
     simp
   have hzero : f - g = 0 := (series_zero_iff hsub).1 hz
   exact sub_eq_zero.mp hzero
