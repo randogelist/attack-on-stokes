@@ -25,6 +25,8 @@ arbitrary Q-linearly independent complex tuples.
 
 ## Minimal proof spine
 
+The canonical dependency diagram and module ownership are in [SPINE.md](SPINE.md).
+
 1. **FDSP2 functional independence.** Reuse
    `FDSP2_HYPERTRANSCENDENCE_GERMS` through
    `PARTIAL_SCHANUEL.branchGerms_independent`. The branch labels are
