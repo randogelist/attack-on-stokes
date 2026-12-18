@@ -26,6 +26,7 @@ open FDSNOZDITransfer.PreLean
 open FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
 open FDSNOZDIPrimeLift
 open CX01OZDI
+open Filter
 
 /-- Relation-sensitive output required from PNT-DAI. -/
 abbrev PNT_DAI_RELATION_MOMENT_ADMISSION
@@ -69,7 +70,7 @@ theorem dirichletCoeff_zero_of_PNT_DAI
     have hzero : pGradientVonMangoldtTransform P (x : ℂ) = 0 := by
       rw [← hReconstruction P (x : ℂ) hx']
       exact hPNT_DAI P hP (x : ℂ) hx'
-    simpa [pGradientVonMangoldtTransform] using hzero
+    simpa only [pGradientVonMangoldtTransform, LSeries_zero] using hzero
   exact LSeries.eq_of_LSeries_eventually_eq
     hAbscissa hZeroAbscissa hEvent hn
 
