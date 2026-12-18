@@ -9,7 +9,7 @@ This module makes the framework convergence node explicit.
 
 Inputs:
 * classical RH and cofinal QQRH, retained as analytical/scale interfaces;
-* an FDSP2 prime-row donor, reduced to the exact common-factor form;
+* the exact FDSP2 mixed-jet prime-row theorem, restricted to the OZDI index slice;
 * FDSN prime derivation and extraction, imported through FDSN_OZDI_PRIME_LIFT;
 * principal AHVRPNT reconstruction, whose exact source theorem is recorded
   in the companion specification and still needs package attachment.
@@ -34,9 +34,11 @@ open FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.FDSP2PrimeRowSlice
 
 /-- All named framework inputs for the parent closure.
 
-The FDSP2 donor is only the selected prime-row output, not the stronger
-full FDSP2 hypertranscendence endpoint. FDSN's prime derivation and its
-identity with the P-functional coefficient are imported theorems.
+The selected FDSP2 rows are obtained by restricting the existing theorem
+FDSN_ARITHMETICS_FDSP2_PRIME_ROWS to h=2k+3, fixed t₀>0, m=m and l=0.
+The common-factor identity to the ordinary OZDI rows remains explicit.
+FDSN's prime derivation and its identity with the P-functional coefficient
+are imported source theorems.
 AHVRPNT principal reconstruction is a source theorem to be consumed in
 the proof of the synthesis target, not a conjectural premise here.
 -/
