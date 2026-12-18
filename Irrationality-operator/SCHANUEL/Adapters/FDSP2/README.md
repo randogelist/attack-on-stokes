@@ -15,14 +15,14 @@ No stronger conclusion is required.
 
 The candidate parent is
 `FDSP2_HYPERTRANSCENDENCE_GERMS` in
-`../../../../FDSP2_HYPERTRANSCENDENCE/main.lean`. Its source states algebraic
+`../../../FDSP2_HYPERTRANSCENDENCE/main.lean`. Its source states algebraic
 independence over ℂ of a structured indexed family of FDSP₂ germs, including
 the deformation jets, the coordinate, and ordinary shifted Dirichlet
 L-derivative rows.
 
 The downstream restricted endpoint is
 `FDSP2_CLASSICAL_SCHANUEL_MATCH` in
-`../../../../FDSP2_CLASSICAL_SCHANUEL_MATCH/Main.lean`. Its source derives
+`../../../FDSP2_CLASSICAL_SCHANUEL_MATCH/Main.lean`. Its source derives
 the exact lower bound n for finite tuples selected from one FDSP₂ branch
 family, outside one countable exceptional set.
 
@@ -72,7 +72,7 @@ currently asserted here.
    independent complex tuples to the restricted endpoint, with exact
    hypotheses and no omitted exceptional-point condition.
 5. **SCH-01:** prove the universal finite-selection theorem in
-   `../Statement.lean`.
+   `../../Statement.lean`.
 
 Steps 1–3 are supporting source work, not a proof of steps 4–5. Step 4 is the
 central open research obligation.
