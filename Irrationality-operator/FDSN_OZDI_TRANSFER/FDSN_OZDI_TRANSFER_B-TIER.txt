@@ -717,4 +717,34 @@ CX_RH_BUNDLE ∧ P(ζ-jet)=0 -> identities among G_P(2r)
 No such identity is currently established. See
 Spine/SINGLE_PRIME_RECEIVER.md.
 
+
+COMPLETED-ZETA / MULTI-GRH REDUCTION
+For fixed gradient a_(k,m), define
+G_P(s)=Σ_(k,m)a_(k,m)ζ^(m)(2k+3+s)=Σ_(n≥1)b_P(n)n^(-s).
+For |z|<1, H_P(z)=Σ_(r≥0)G_P(2r)z^r by absolute geometric
+expansion.
+
+With A(s)=½s(s-1)π^(-s/2)Γ(s/2) and ξ(s)=A(s)ζ(s),
+Leibniz and ξ(s)=ξ(1-s) give
+G_P(2r)=Σ_(k,m)a_(k,m)Σ_(j≤m)binom(m,j)(-1)^j
+(A^-1)^(m-j)(2k+3+2r) ξ^(j)(-2k-2-2r).
+This is unconditional. ξ derivatives at negative even integers can
+be expressed using Bell polynomials in logarithmic derivatives, whose
+Hadamard representation is a symmetrized sum over nontrivial zeros.
+Under RH those zeros have real part 1/2.
+
+Dirichlet GRH can estimate character-twisted prime sums after
+orthogonality decomposes residue classes, but P(ζ-jet)=0 does not
+imply the corresponding twisted relations vanish. Dedekind/Hecke GRH
+requires a number-field prime-ideal lift and a trace/norm or
+Euler-factor identity returning to b_P. Automorphic GRH has no
+current coefficient system to act on.
+
+The precise missing implication is
+CX_RH_BUNDLE ∧ P(ζ-jet)=0 -> b_P(p-1)=0
+for the FDSN-detecting prime p. The functional equation, zero
+locations and standard upper estimates do not alone give this
+relation-sensitive coefficient identity. See
+Spine/COMPLETED_ZETA_MULTI_GRH_REDUCTION.md.
+
 Remaining WX endpoints: 1
