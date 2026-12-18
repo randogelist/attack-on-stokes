@@ -63,7 +63,7 @@ These are not needed for the requested lower bound n.
 - Main imports the Schanuel transfer root and explicitly imports the
   branch-domain module used in its public statement.
 - The finite observation field contains both values and ordinary complex exponentials.
-- Unused exponential-germ and exponential-holomorphy scaffolding was removed from the shared foundation; exponentials occur only in the final generated field.
+- The shared foundation currently retains legacy exponential-germ and exponential-holomorphy helper declarations for compatibility; the minimal classical-match dependency spine does not rely on their algebraic independence or on a paired-independence claim.
 - The independent values are embedded into that field through its injective
   intermediate-field value map.
 - Lean theorem source contains no sorry, admit, or new global axiom declaration.
