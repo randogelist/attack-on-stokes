@@ -20,7 +20,46 @@ def kingsPhase (α : ℝ) (p : ℕ) : ℂ :=
 
 /-- Prime-progression selector for p ≡ 1 (mod L). -/
 def inKingsProgression (L p : ℕ) : Prop :=
-  Nat.Prime p ∧ p % L = 1 % L
+  Nat.Prime p ∧ (p : ZMod L) = 1
+
+/-- An integer multiple of a rational phase denominator has trivial
+    exponential phase. -/
+theorem complex_exp_int_div_phase_eq_one
+    (a : ℤ) (q m : ℕ) (hq : 0 < q) (hm : q ∣ m) :
+    Complex.exp
+      (2 * (Real.pi : ℂ) * Complex.I *
+        (a : ℂ) / (q : ℂ) * (m : ℂ)) = 1 := by
+  obtain ⟨t, ht⟩ := hm
+  have hqC : (q : ℂ) ≠ 0 := by
+    exact_mod_cast hq.ne'
+  have harg :
+      2 * (Real.pi : ℂ) * Complex.I *
+          (a : ℂ) / (q : ℂ) * (m : ℂ) =
+        ((a * (t : ℤ) : ℤ) : ℂ) *
+          (2 * (Real.pi : ℂ) * Complex.I) := by
+    rw [ht]
+    push_cast
+    field_simp [hqC]
+    ring
+  rw [harg, Complex.exp_int_mul_two_pi_mul_I]
+
+/-- A rational polynomial-observable phase is one on a progression
+    whose modulus absorbs its denominator. -/
+theorem kingsPhase_eq_one_of_rational_on_progression
+    (a : ℤ) (q L p : ℕ) (hq : 0 < q) (hL : 2 ≤ L)
+    (hqL : q ∣ L) (hclass : (p : ZMod L) = 1) :
+    kingsPhase ((a : ℝ) / (q : ℝ)) p = 1 := by
+  letI : NeZero L := ⟨by omega⟩
+  have hLdiv : L ∣ p - 1 :=
+    ((ZMod.natCast_eq_natCast_iff p 1 L).mp hclass).symm.dvd'
+  have hqdiv : q ∣ p - 1 := Nat.dvd_trans hqL hLdiv
+  unfold kingsPhase
+  have hcast : (((a : ℝ) / (q : ℝ) : ℝ) : ℂ) =
+      (a : ℂ) / (q : ℂ) := by
+    simp
+  rw [hcast]
+  convert complex_exp_int_div_phase_eq_one a q (p - 1) hq hqdiv using 1
+  ring
 
 /-- The unweighted prime Dirichlet term. -/
 def kingsPrimeTerm (α : ℝ) (L : ℕ) (s : ℂ) (p : ℕ) : ℂ :=
