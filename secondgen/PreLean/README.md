@@ -68,3 +68,7 @@ numerical independence transfer.
 - [P_ADMISSION_DIRECTIONAL_DERIVATIVE.md](P_ADMISSION_DIRECTIONAL_DERIVATIVE.md):
   identifies the finite P-functional exactly with the directional derivative
   of polynomial evaluation along an admissible tangent.
+
+The finite P-functional source now also includes additivity and homogeneity
+in its tangent argument, plus an explicit `SupportedOn I` condition tying
+the finite sum to the polynomial's coordinate support.
