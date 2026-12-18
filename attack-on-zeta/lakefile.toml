@@ -125,3 +125,10 @@ globs = [
   "ZETA7_GDMRH_CONDITIONAL.Spine.FullDiskComparison",
   "ZETA7_GDMRH_CONDITIONAL.GDMRHCP",
 ]
+
+# Isolated full KGRH-STRONG endpoint check.
+# This root intentionally avoids the older rational-phase contradiction branch,
+# so failures in that independent route do not block checking the endpoint.
+[[lean_lib]]
+name = "KGRHStrongEndpoint"
+roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.StrongAll"]
