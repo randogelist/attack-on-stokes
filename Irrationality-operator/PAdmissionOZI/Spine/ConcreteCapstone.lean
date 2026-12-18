@@ -10,15 +10,13 @@ namespace PAdmissionOZI
     minimal-polynomial composition are explicit classical adapters. -/
 theorem oddZetaValueOZI_of_zeroFreeStrongKGRH
     (hC0 : StrongKGRHZeroFreeCofinal concreteOddZetaObservableSystem)
-    (hUpgrade :
-      StrongKGRHAnalyticUpgrade concreteOddZetaObservableSystem)
     (hPNT : PNTAbelianProvider concreteOddZetaObservableSystem)
     (hComp :
       MinimalPolynomialComposition concreteOddZetaObservableSystem) :
     OddZetaValueOZI := by
   apply oddZetaValueOZI_iff_concreteSystem.mpr
   exact OZI_of_zeroFreeStrongKGRH
-    concreteOddZetaObservableSystem hC0 hUpgrade hPNT hComp
+    concreteOddZetaObservableSystem hC0 hPNT hComp
 
 /-- Standard Mathlib algebraic-independence endpoint for the odd-zeta
     value family, obtained from the concrete polynomial-kernel receiver. -/
@@ -32,6 +30,6 @@ theorem oddZetaAlgebraicIndependence_of_zeroFreeStrongKGRH
     OddZetaAlgebraicIndependence :=
   oddZetaValueOZI_iff_algebraicIndependence.mp
     (oddZetaValueOZI_of_zeroFreeStrongKGRH
-      hC0 hUpgrade hPNT hComp)
+      hC0 hPNT hComp)
 
 end PAdmissionOZI
