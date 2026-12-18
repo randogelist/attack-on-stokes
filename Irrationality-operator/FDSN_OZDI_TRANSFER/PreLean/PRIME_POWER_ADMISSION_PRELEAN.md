@@ -30,10 +30,10 @@ The middle estimates and recovery theorem are not yet proved. A zero-free wedge 
 
 ## 3. P-functional propagation
 
-The second explicit interface is `PrimeToPFunctionalRigidity`:
+The second explicit interface is `PrimeCoefficientSeparation`:
 \[\left(\forall q\text{ prime},\ b_P(q-1)=0\right)\Longrightarrow\left(\forall z\in\mathbb C,\ H_P(z)=0\right).\]
 
-This is the analytic/arithmetic propagation from prime-indexed coefficients to the complete P-functional. It remains open and is not postulated as an axiom.
+This is the finite-support arithmetic separation lemma. Its intended proof selects the least exponent k and, within that fiber, the greatest logarithmic degree r; after normalization, all other terms tend to zero along unbounded primes. Once the evaluated gradient vanishes, every natural-index coefficient vanishes, and the P-functional is identically zero. The separation lemma remains open in Lean and is not postulated as an axiom.
 
 Given both interfaces, Lean derives `FunctionalAnnihilation` and then applies the existing passed theorem \(\mathrm{OZDI}\iff\mathrm{PFA}\).
 
@@ -48,7 +48,7 @@ The two bridge arguments are not proofs and are not installed as axioms. They re
 - Historical passed: structural `OZDI ↔ PFA`, on its exact prior source revision and native work-pass receipt.
 - Prepared: new prime-power admission module and updated capstone.
 - Unverified: new module compilation and axiom audit.
-- Open WX-1: cofinal QQRH to prime-power coefficient control and prime-indexed coefficient vanishing to full P-functional annihilation.
+- Open WX-1: cofinal QQRH to prime-power coefficient control and finite-support prime coefficient separation.
 - Not established: `(RH ∧ CofinalQQRH) → OZDI` without those two bridges.
 
 Remaining WX endpoints: 1
