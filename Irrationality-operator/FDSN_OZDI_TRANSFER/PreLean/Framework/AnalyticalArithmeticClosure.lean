@@ -40,6 +40,20 @@ def selected : Inputs where
 theorem cofinalQQRH_from_RH (I : Inputs) : CofinalQQRH :=
   cofinalQQRH_of_RH I.classicalRH
 
+/-- Concrete unbounded slope sequence selected from the RH field
+of the current framework input. -/
+noncomputable def cofinalQQRHSlope (I : Inputs) (n : ℕ) : ℝ :=
+  Classical.choose
+    (cofinalQQRH_from_RH I ((n : ℝ) + 1) (by positivity))
+
+/-- Each selected slope is at least n+1 and carries its exact QQRH
+zero-exclusion certificate. -/
+theorem cofinalQQRHSlope_spec (I : Inputs) (n : ℕ) :
+    (n : ℝ) + 1 ≤ cofinalQQRHSlope I n ∧
+      QQRHAt (cofinalQQRHSlope I n) :=
+  Classical.choose_spec
+    (cofinalQQRH_from_RH I ((n : ℝ) + 1) (by positivity))
+
 /-- The sole parent analytical-arithmetic obligation:
 classical RH, together with its cofinal-QQRH representation, implies
 annihilation by the canonical P-functional for every numerical relation. -/
@@ -81,6 +95,7 @@ theorem finite_arithmetic_inputs_available :
 #check Inputs
 #check selected
 #check cofinalQQRH_from_RH
+#check cofinalQQRHSlope_spec
 #check RHQQRHToPFA
 #check OZDI_ANALYTICAL_ARITHMETIC_CLOSURE
 #check ozdi_of_analytical_arithmetic_closure
@@ -88,6 +103,7 @@ theorem finite_arithmetic_inputs_available :
 #check finite_arithmetic_inputs_available
 
 #print axioms cofinalQQRH_from_RH
+#print axioms cofinalQQRHSlope_spec
 #print axioms finite_arithmetic_inputs_available
 #print axioms ozdi_of_analytical_arithmetic_closure
 #print axioms ozdi_of_RH_and_cofinalQQRH
