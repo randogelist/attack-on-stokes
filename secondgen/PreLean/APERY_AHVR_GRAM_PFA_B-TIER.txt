@@ -196,7 +196,7 @@ WX-05  KING/Royal Court rank-transfer theorem for the specific FDSP
 
 WX-07  Exact relation-ideal completeness and GLOBAL_P_CLOSURE.
 
-Remaining WX endpoints: 6
+Remaining WX endpoints: 7
 
 NEXT PRELEAN BATCH
 ------------------
@@ -3249,3 +3249,18 @@ No status was polled. No native build, Lean elaboration, or kernel
 verification is claimed.
 
 Remaining WX endpoints: 6
+
+
+CORRECTION — BX-10 SCOPE RESTRICTED
+-----------------------------------
+
+The product-map determinant calculation is valid, but the inspected parent
+FDSP2 transform has one shared dilation parameter t. Its source does not
+currently establish independent t_(k,m) parameters in one FDSP2 object.
+Therefore BX-10 is retained only as an abstract product-analytic rank
+calculation; it does not close native FDSP2 tangent separation.
+
+WX-06 is restored as an active endpoint. No evidence is promoted from this
+correction. The relation-persistence obstruction WX-01 remains separate.
+
+Remaining WX endpoints: 7
