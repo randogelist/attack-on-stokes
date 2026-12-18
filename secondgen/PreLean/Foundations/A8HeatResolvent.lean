@@ -1,21 +1,20 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Topology.Algebra.Ring.Real
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Topology
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
 # A8 — Heat-resolvent Laplace identity
 
-The support variable is real and lies in [0,1]. For R(w)=∫exp(-w*x)dμ,
-the resolvent kernel uses R(-z*t). The scalar Laplace identity is
-proved first, then finite sums, then finite complex measures by Fubini.
+The support variable is real and lies in [0,1]. The scalar Laplace
+kernel is stated against an explicit measure parameter. The volume
+specialization and Fubini interchange are separate obligations.
 -/
 
 noncomputable section
 open scoped BigOperators
+open MeasureTheory
 
 namespace Secondgen.Foundations.A8
 
@@ -27,12 +26,12 @@ def resolvent {ι : Type*} (s : Finset ι)
     (weight : ι → ℂ) (location : ι → ℝ) (z : ℂ) : ℂ :=
   ∑ i ∈ s, weight i / (1 - z * (location i : ℂ))
 
-def ScalarLaplaceKernelTarget (z : ℂ) (x : ℝ) : Prop :=
+def ScalarLaplaceKernelTarget (μ : Measure ℝ) (z : ℂ) (x : ℝ) : Prop :=
   0 ≤ x →
   x ≤ 1 →
   ‖z‖ < 1 →
-    (∫ t in Set.Ioi (0 : ℝ),
-      Complex.exp (-(1 - z * (x : ℂ)) * (t : ℂ))) =
+    (∫ t : ℝ, Complex.exp (-(1 - z * (x : ℂ)) * (t : ℂ))
+      ∂(μ.restrict (Set.Ioi (0 : ℝ)))) =
         (1 - z * (x : ℂ))⁻¹
 
 def LaplaceMajorantTarget (z : ℂ) (x t : ℝ) : Prop :=
