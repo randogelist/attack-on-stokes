@@ -58,6 +58,10 @@ but the maintained spine should use as many named stages as the actual derivatio
 
 Stage A is equivalent to OZI. The proof from weak cofinal admission to A uses polynomial composition with a minimal polynomial; it is not merely an individual irrationality argument.
 
+## New intermediate construction
+
+[TENSOR_PHASE_LIFT.md](TENSOR_PHASE_LIFT.md) constructs a finite tensor representation of each polynomial observable and an exact tensor-exponential series for the KINGS phase. It corrects the invalid general identification between the exponential of an expectation and the expectation of an exponential. The prime zero-free continuation remains open.
+
 ## Navigation
 
 - [SPINE.md](SPINE.md): exact mathematical chain and proof dependencies.
