@@ -2710,3 +2710,69 @@ returned no run:
 No runner restart or cache mutation was performed.
 
 Remaining WX endpoints: 3
+
+
+## 37. Twelfth native attempt — exact cast/power residual and thirteenth correction
+
+Fix12 native result:
+  workflow: 50347698131
+  job: 155316796561
+  request: pntdai-ozdi-conditional-e01-fix12-20261218
+  source: a33eb1f48b4d13bf9b13eaa6f251f363bf3df221
+  worker: leaner-e-01
+  exit: 1.
+
+The reverse Complex.natCast_log rewrite was accepted. The remaining
+goal was purely algebraic:
+  gradient * cast(log p)^m * p^(-3) * p^(-2k) * (-1)^m
+    =
+  gradient * cast((log p)^m * (-1)^m) / p^(2k+3).
+
+Thus the logarithm rewrite itself is now correct. The residual was
+the cast of the product/power and the denominator normalization.
+
+Correction published:
+  commit:
+    98f5d1289da0966efd2bd6b76c23d9a2e8355278
+  file:
+    Irrationality-operator/FDSN_OZDI_PRIME_LIFT/PrimeLift.lean
+  proof tail:
+    rw [← Complex.natCast_log]
+    push_cast
+    have hpC : (p.val : C) != 0 := by
+      exact_mod_cast p.property.ne_zero
+    field_simp [hpC]
+    ring
+
+This explicitly distributes the real-to-complex cast over powers
+and products, proves the prime denominator nonzero, clears all
+denominators, and closes the remaining polynomial identity.
+
+Thirteenth immutable request:
+  request:
+    pntdai-ozdi-conditional-e01-fix13-20261218
+  scheduler publication commit:
+    0545d3d013979ab45aa0112b956be726245d856d
+  source repository:
+    randogelist/attack-on-stokes
+  source commit:
+    98f5d1289da0966efd2bd6b76c23d9a2e8355278
+  package:
+    BKQRH_OZI
+  target:
+    +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck:leanArts
+  worker:
+    leaner-e-01
+
+Request readback matched the immutable binding. One-shot workflow lookup
+returned no run:
+  SUBMITTED: publication acknowledged;
+  QUEUED: not observed;
+  RUNNING: not observed;
+  FINISHED: not observed;
+  exit code: UNKNOWN;
+  kernel/axiom audit: UNKNOWN.
+
+No runner restart or cache mutation was performed.
+
+Remaining WX endpoints: 3
