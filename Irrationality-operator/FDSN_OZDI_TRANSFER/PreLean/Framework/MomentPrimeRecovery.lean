@@ -108,19 +108,6 @@ def RHQQRHImpliesMomentAnnihilation
       ∀ s : ℂ, 1 < s.re →
         pGradientMomentCombination D P s = 0
 
-/-- Conditional OZDI receiver with the requested RH and cofinal-QQRH
-inputs made explicit. -/
-theorem ozdi_of_RH_cofinal_moment_admission
-    (hRows : PrimeRowsIndependent)
-    (D : PrincipalAHVRMomentData)
-    (hReconstruction : PGradientMomentReconstruction D)
-    (hRH : ClassicalRH)
-    (hCofinal : CofinalQQRH)
-    (hAdmission : RHQQRHImpliesMomentAnnihilation D) :
-    _root_.OZDI.Statement :=
-  ozdi_of_relation_moment_admission hRows D hReconstruction
-    (fun P hP s hs => hAdmission hRH hCofinal P hP s hs)
-
 /-- Downstream P-admission theorem: relation-sensitive moment
 annihilation plus the FDSP2/FDSN prime-row receiver excludes every
 nonzero minimal polynomial relation and yields OZDI. -/
@@ -138,6 +125,19 @@ theorem ozdi_of_relation_moment_admission
       hRows D hReconstruction hAdmission P hRelation
   obtain ⟨i, hi⟩ := hGradient
   exact hi (hzero i)
+
+/-- Conditional OZDI receiver with the requested RH and cofinal-QQRH
+inputs made explicit. -/
+theorem ozdi_of_RH_cofinal_moment_admission
+    (hRows : PrimeRowsIndependent)
+    (D : PrincipalAHVRMomentData)
+    (hReconstruction : PGradientMomentReconstruction D)
+    (hRH : ClassicalRH)
+    (hCofinal : CofinalQQRH)
+    (hAdmission : RHQQRHImpliesMomentAnnihilation D) :
+    _root_.OZDI.Statement :=
+  ozdi_of_relation_moment_admission hRows D hReconstruction
+    (fun P hP s hs => hAdmission hRH hCofinal P hP s hs)
 
 #check dirichletCoeff_zero_of_relation_moment_admission
 #check coefficient_zero_at_prime_of_relation_moment_admission
