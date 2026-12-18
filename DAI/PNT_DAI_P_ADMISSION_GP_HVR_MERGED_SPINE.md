@@ -342,3 +342,12 @@ The KGRH branch contains a second spectral route worth connecting: the AHVRPNT g
 For P_ADMISSION, the proposed attachment is the inverse-transpose dual: express a selected PNT-DAI response as c+λ·a, then, if each finite triangular truncation T_N has nonzero diagonal, rewrite it as c+(T_N^{-T}λ)·r. The RR Herglotz measure then represents finite truncations as circle pairings. This is a genuine potential bridge from the P-functional to the RR spectral space.
 
 Critical gaps: the current RR structure states lower triangularity but not nonzero diagonal or inverse bounds; the KGRH attachment requires modulus L≥2 whereas canonical PNT-DAI is the principal modulus-one slice; the infinite P-dependent circle pairing needs uniform tail control. Most importantly, Herglotz positivity/growth does not imply relation-sensitive annihilation P(Z)=0 ⇒ PFunctional(P,v_s)=0. The RR branch can supply analytic regularity and a spectral pairing, but a separate relation-persistence/annihilation theorem remains necessary. Detailed audit: [P_ADMISSION_AHVRPNT_RR_HERGLOTZ_INTERTWINER.md](P_ADMISSION_AHVRPNT_RR_HERGLOTZ_INTERTWINER.md).
+
+
+## RR source audit and corrected next step
+
+The existing AHVRPNT-to-RR structure supplies only a free lower-triangular matrix T and the identity r=Ta. It does not supply a nonzero diagonal, finite inverse, explicit construction, or inverse bounds; T=0 and r=0 satisfy the current fields. The RR Herglotz measure and HVR phase transport are also supplied as explicit existence/identity fields. Therefore the inverse-transpose dual formula remains conditional, not a consequence of the present source.
+
+A second obstruction is the Cayley radius: the AHVRPNT germ moment expansion is initially valid only for |w|<1/3, while the PNT-DAI shifts map to w(s) approaching 1. The full-disk analytic extension is itself downstream of the RR/HVR growth route, so the Taylor coefficient readout cannot be used at those shifts before that extension is proved. In addition, the KGRH RR slice requires modulus L≥2, whereas PNT-DAI uses the principal modulus-one zeta data.
+
+The corrected next step is to locate or construct the actual RR triangular coefficient formula, derive its diagonal, and establish the principal slice. Only then derive the P-dependent dual pairing. Full audit: [AHVRPNT_RR_P_ADMISSION_INTERFACE_AUDIT.md](AHVRPNT_RR_P_ADMISSION_INTERFACE_AUDIT.md).
