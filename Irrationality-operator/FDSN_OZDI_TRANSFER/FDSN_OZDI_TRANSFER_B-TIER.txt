@@ -583,3 +583,13 @@ identity is not currently established.
 No native worker request or Lean execution is claimed for this revision.
 
 Remaining WX endpoints: UNKNOWN
+
+## 16. Correction: AHVRPNT is a spectral-measure donor, not yet P-admission
+
+The earlier abstract CofinalQQRHToMomentAnnihilation interface asks Relation(P) -> G_P(s)=0 for all s. Combined with moment coefficient recovery and prime separation, this is already an OZDI-strength relation-admission statement. It is not a routine consequence of principal AHVRPNT weak convergence and is not supplied merely by RH/QQRH.
+
+The actual principal AHVRPNT endpoint gives weak convergence of weighted prime-moment responses against compactly supported test functions. Its Euler-germ identity identifies log-weighted von-Mangoldt moments in Re(s)>1. A separate P-gradient-specific test-function/transform adapter is required to connect that reconstruction to the P-functional square-boundary receiver.
+
+Package integration is blocked by the AHVRPNT cutout's three direct external imports AHVRAssembly, AHVRBuild and AHVRCharacter from ../../ahvr-4330-v1/project; the exact dependency Git revision was not recovered. No guessed Lake require or axiom substitute is permitted.
+
+Remaining WX endpoints: UNKNOWN
