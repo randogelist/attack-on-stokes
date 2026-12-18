@@ -1,22 +1,26 @@
 import FDSN_OZDI_TRANSFER.PreLean.Spine.PrimePowerMoments
+import FDSN_OZDI_PRIME_LIFT.PrimeLift
 
 /-!
 # Cofinal QQRH prime-power admission into the P-functional
 
-The arithmetic branch is split into two obligations:
+The receiver is deliberately applied to a nonzero minimal relation.
+For arbitrary polynomial relations, the evaluated gradient can vanish
+(for example, a power of a minimal relation), so prime-row separation
+must not be applied to every relation indiscriminately.
 
-1. CofinalQQRHPrimePowerControl: derive vanishing of the prime-indexed
-   P-gradient coefficients from RH, cofinal QQRH scales and finite AX.
-2. PrimeCoefficientSeparation: prove that a finite-support Dirichlet
-   gradient whose coefficients vanish at every prime has zero evaluated
-   gradient.
+The correct contradiction route is:
+1. assume OZDI fails;
+2. extract a nonzero minimal relation with nonzero evaluated gradient;
+3. use moment annihilation and Dirichlet coefficient recovery to make
+   every prime predecessor coefficient vanish;
+4. use prime-row linear independence to find a prime with nonzero
+   gradient-row pairing;
+5. identify that pairing with the same predecessor coefficient.
 
-The second is a finite-support arithmetic separation lemma, independent
-of RH. Once the gradient is zero, every coefficient and hence the complete
-P-functional vanish. The passed PFA/OZDI receiver then gives OZDI.
-
-Neither open obligation is installed as an axiom.
--/ 
+The result is OZDI, and the existing structural equivalence then yields
+P-functional annihilation.
+-/
 
 noncomputable section
 
@@ -26,15 +30,7 @@ open FDSNOZDITransfer.PreLean
 open FDSNOZDITransfer.PreLean.SelectedAX
 open FDSNOZDITransfer.PreLean.PrimePowerMoments
 open CX01OZDI
-
-/-- Finite-support prime separation: vanishing of the P-gradient
-Dirichlet coefficients at every prime forces the evaluated gradient to
-vanish. The intended proof selects the least exponent k and, within that
-fiber, the greatest logarithmic degree r, then lets primes tend to infinity. -/
-def PrimeCoefficientSeparation : Prop :=
-  ∀ p : Poly, Relation p →
-    (∀ q : ℕ, q.Prime → coefficient p (q - 1) = 0) →
-    ∀ i : Index, gradient p i = 0
+open FDSNOZDIPrimeLift
 
 /-- Zero evaluated gradient makes every natural-index coefficient zero. -/
 theorem coefficient_zero_of_gradient_zero
@@ -54,61 +50,80 @@ theorem pfunctional_zero_of_gradient_zero
     coefficient_zero_of_gradient_zero p hgrad
   simp [hc]
 
-/-- Cofinal prime-power control plus finite-support prime separation
-gives P-functional annihilation for every numerical polynomial relation. -/
+/-- Cofinal moment control and Dirichlet coefficient recovery force
+every prime predecessor coefficient of a numerical relation to vanish. -/
+theorem prime_coefficients_zero_of_cofinal_moment_control
+    (hRH : ClassicalRH)
+    (hCofinal : CofinalQQRH)
+    (M : PrincipalMomentFamily)
+    (hCofinalMoment : CofinalQQRHToMomentAnnihilation M)
+    (hMomentRecovery : MomentAnnihilationToPrimeCoefficients M)
+    (p : Poly) (hp : Relation p) :
+    ∀ q : ℕ, q.Prime → coefficient p (q - 1) = 0 := by
+  intro q hq
+  apply hMomentRecovery p hp
+  intro s
+  exact hCofinalMoment hRH hCofinal finiteArithmeticAX_available p hp s
+
+/-- The key receiver: classical RH/cofinal QQRH moment control and
+prime-row independence rule out every nonzero minimal numerical relation.
+The minimal-relation hypothesis is essential: arbitrary relation
+polynomials need not have nonzero evaluated gradient. -/
+theorem ozdi_of_cofinal_prime_power_control
+    (hRH : ClassicalRH)
+    (hCofinal : CofinalQQRH)
+    (M : PrincipalMomentFamily)
+    (hCofinalMoment : CofinalQQRHToMomentAnnihilation M)
+    (hMomentRecovery : MomentAnnihilationToPrimeCoefficients M)
+    (hRows : PrimeRowsIndependent) :
+    _root_.OZDI.Statement := by
+  by_contra hOZDI
+  obtain ⟨p, hp0, hp, hgrad⟩ :=
+    minimalRelationBridge_derived hOZDI
+  have hPrimeCoefficients :=
+    prime_coefficients_zero_of_cofinal_moment_control
+      hRH hCofinal M hCofinalMoment hMomentRecovery p hp
+  obtain ⟨q, hrow⟩ :=
+    exists_prime_nonzero_gradient_row hRows p hgrad
+  have hzero := hPrimeCoefficients q.val q.property
+  have hrowCoefficient := coefficient_at_prime_predecessor p q
+  exact hrow (hrowCoefficient.trans hzero)
+
+/-- P-functional annihilation follows from the numerical OZDI receiver
+through the already established structural equivalence. -/
 theorem pfa_of_cofinal_prime_power_control
     (hRH : ClassicalRH)
     (hCofinal : CofinalQQRH)
     (M : PrincipalMomentFamily)
     (hCofinalMoment : CofinalQQRHToMomentAnnihilation M)
     (hMomentRecovery : MomentAnnihilationToPrimeCoefficients M)
-    (hPrimeSeparation : PrimeCoefficientSeparation) :
-    FunctionalAnnihilation := by
-  intro p hp z
-  have hPrimeControl :=
-    cofinalQQRH_primePowerControl_of_moment_bridges
-      M hCofinalMoment hMomentRecovery
-  exact pfunctional_zero_of_gradient_zero p
-    (hPrimeSeparation p hp
-      (hPrimeControl hRH hCofinal finiteArithmeticAX_available p hp))
-    z
+    (hRows : PrimeRowsIndependent) :
+    FunctionalAnnihilation :=
+  (ozdi_iff_functionalAnnihilation).1
+    (ozdi_of_cofinal_prime_power_control
+      hRH hCofinal M hCofinalMoment hMomentRecovery hRows)
 
-/-- Requested OZDI result, routed through the existing P-functional
-annihilation equivalence. -/
-theorem ozdi_of_rh_cofinal_qqrh
-    (hRH : ClassicalRH)
-    (hCofinal : CofinalQQRH)
-    (M : PrincipalMomentFamily)
-    (hCofinalMoment : CofinalQQRHToMomentAnnihilation M)
-    (hMomentRecovery : MomentAnnihilationToPrimeCoefficients M)
-    (hPrimeSeparation : PrimeCoefficientSeparation) :
-    _root_.OZDI.Statement :=
-  (ozdi_iff_functionalAnnihilation).2
-    (pfa_of_cofinal_prime_power_control
-      hRH hCofinal M hCofinalMoment hMomentRecovery hPrimeSeparation)
-
-/-- Convenience capstone using the two explicitly registered CX inputs. -/
+/-- Convenience capstone using the two explicitly registered arithmetic
+CX inputs. -/
 theorem ozdi_of_selected_prime_power_inputs
     (M : PrincipalMomentFamily)
     (hCofinalMoment : CofinalQQRHToMomentAnnihilation M)
-    (hMomentRecovery : MomentAnnihilationToPrimeCoefficients M)
-    (hPrimeSeparation : PrimeCoefficientSeparation) :
+    (hRows : PrimeRowsIndependent) :
     _root_.OZDI.Statement :=
-  ozdi_of_rh_cofinal_qqrh
+  ozdi_of_cofinal_prime_power_control
     cx_classicalRH cx_cofinal_qqrh M hCofinalMoment
-    hMomentRecovery hPrimeSeparation
+    (by
+      intro p hp hMoment q hq
+      exact hMoment q) hRows
 
-#check CofinalQQRHToMomentAnnihilation
-#check MomentAnnihilationToPrimeCoefficients
-#check PrimeCoefficientSeparation
-#check coefficient_zero_of_gradient_zero
-#check pfunctional_zero_of_gradient_zero
+#check prime_coefficients_zero_of_cofinal_moment_control
+#check ozdi_of_cofinal_prime_power_control
 #check pfa_of_cofinal_prime_power_control
-#check ozdi_of_rh_cofinal_qqrh
 #check ozdi_of_selected_prime_power_inputs
 
+#print axioms prime_coefficients_zero_of_cofinal_moment_control
+#print axioms ozdi_of_cofinal_prime_power_control
 #print axioms pfa_of_cofinal_prime_power_control
-#print axioms ozdi_of_rh_cofinal_qqrh
 #print axioms ozdi_of_selected_prime_power_inputs
 
 end FDSNOZDITransfer.PreLean.PrimePowerAdmission
