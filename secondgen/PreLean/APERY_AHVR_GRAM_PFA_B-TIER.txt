@@ -610,3 +610,22 @@ This does not prove that the admissible FDSP tangent subspace is detected.
 The transversality condition remains WX-06.
 
 Remaining WX endpoints: 7
+
+
+BX-09  FDSP_TANGENT_SEPARATION_CRITERION
+  Let J=DF(c0): K^d -> K^I be a finite-dimensional FDSP tangent map
+  and g=grad(P)(Z). The following are equivalent:
+    exists u, g^T J u != 0;
+    J^T g != 0;
+    g is not orthogonal to im(J).
+  Full row rank rank(J)=|I| is sufficient for every nonzero g to be
+  detected. Equivalently, one nonzero |I| x |I| Jacobian minor supplies
+  a finite determinant certificate. This is a complete conditional
+  linear-algebra criterion.
+  Derivation: FDSP_TANGENT_SEPARATION_CRITERION.md.
+
+  Important: the actual FDSP2 finite parameter map and its nonzero minor
+  have not been identified. The application-specific KING/Royal Court
+  rank-transfer obligation remains WX-05/WX-06.
+
+Remaining WX endpoints: 7
