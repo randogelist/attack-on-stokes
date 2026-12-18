@@ -1,4 +1,6 @@
 import FDSP2_CLASSICAL_SCHANUEL_MATCH.PolynomialNontrivial
+import FDSP2_ANALYTIC_FOUNDATION.DomainGeometry
+import FDSP2_ANALYTIC_FOUNDATION.BranchHolomorphy
 import FDSP2_ANALYTIC_FOUNDATION.PolynomialExclusionComplete
 
 /-!
