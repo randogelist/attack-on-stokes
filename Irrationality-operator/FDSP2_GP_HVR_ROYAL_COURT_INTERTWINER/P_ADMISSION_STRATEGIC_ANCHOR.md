@@ -157,3 +157,10 @@ The PNT-DAI Mangoldt moment-test vector has the exact identity v_s^D(k,m)=(-1)^m
 The PNT-DAI branch gives P_ADMISSION a precise algebraic tangent interpretation. For the relation ideal I_Z=ker(ev_Z), define T_Z(I_Z) as the directions v satisfying ∇P(Z)·v=0 for every P∈I_Z. The positive arithmetic shift vectors v_a(k,m)=ζ^(m)(2k+2a+3) are the proposed tangent directions. Their finite-support tails span every coordinate block, so if all v_a belong to T_Z(I_Z), the tangent space is full and the relation ideal is zero (OZDI). See [P_ADMISSION_ZARISKI_TANGENT_SHIFT_CRITERION.md](../../DAI/P_ADMISSION_ZARISKI_TANGENT_SHIFT_CRITERION.md).
 
 The existing PAdmissionNode's arbitrary tangent witness is not enough: it must be connected to these arithmetic shift directions, or an independent AHVR theorem must prove their annihilation. This is the exact relation-sensitive gap. The finite AHVR entry detector is documented in [PNT_DAI_AHVR_FINITE_SHIFT_DETECTOR.md](../../DAI/PNT_DAI_AHVR_FINITE_SHIFT_DETECTOR.md).
+
+
+## RR-Herglotz spectral realization candidate
+
+The PNT-DAI branch now records a proposed dual transport from the AHVRPNT germ coefficients to the normalized RR coefficient sequence and its unit-circle Herglotz measure. For a finite P-gradient readout c+λ·a, a genuinely invertible lower-triangular AHVRPNT-to-RR map T would give c+(T_N^{-T}λ)·r at finite truncation. The RR Herglotz measure then realizes the finite RR pairing as a circle integral. This could provide the spectral representation of the P-functional that the current finite GP Riesz witness lacks.
+
+This remains a separate candidate bridge. The existing RR source has not yet supplied diagonal nonvanishing/inverse bounds, and its KGRH parameter L≥2 does not directly cover the principal modulus-one PNT-DAI slice. Positivity supplies norm bounds, not relation annihilation. See [P_ADMISSION_AHVRPNT_RR_HERGL0TZ_INTERTWINER.md](../../DAI/P_ADMISSION_AHVRPNT_RR_HERGL0TZ_INTERTWINER.md).
