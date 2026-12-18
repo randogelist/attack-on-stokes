@@ -64,7 +64,7 @@ by prescribed complex numbers.
 This module is PRELEAN. It has not been submitted to a native E worker,
 compiled, or kernel-checked. Its proof term reuses the existing
 `family_independent` and `fraction_independent` interfaces; the finite
-cardinality conversion and finite-subset enumeration require native
+cardinality conversion and the cardinal conversion require native
 elaboration.
 
 The parent FDSP2 source's evidence must be tracked separately. Source
