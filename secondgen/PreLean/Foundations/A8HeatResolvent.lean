@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Ring
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
@@ -9,8 +10,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 # A8 — Heat-resolvent Laplace identity
 
 The support variable is real and lies in [0,1]. The scalar Laplace
-kernel is stated against an explicit measure parameter. The volume
-specialization and Fubini interchange are separate obligations.
+kernel is stated against an explicit measure parameter. We prove the volume
+specialization and the finite heat identity. Countable interchange is separate.
 -/
 
 noncomputable section
@@ -85,5 +86,38 @@ theorem lebesgue_laplace (z : ℂ) (x : ℝ) : LebesgueLaplaceTarget z x := by
     (exponent_re_bound z hx hx1).trans_lt (neg_neg_of_pos (sub_pos.mpr hz))
   rw [integral_exp_mul_complex_Ioi ha]
   simp [div_eq_mul_inv]
+
+/-- Finite atomic Laplace representation. Only the atoms in s need support bounds. -/
+theorem finite_heat_resolvent {ι : Type*} (s : Finset ι)
+    (weight : ι → ℂ) (location : ι → ℝ) (z : ℂ) (hz : ‖z‖ < 1)
+    (hs : ∀ i ∈ s, location i ∈ Set.Icc (0 : ℝ) 1) :
+    (∫ t : ℝ in Set.Ioi (0 : ℝ),
+      Complex.exp (-(t : ℂ)) * heat s weight location (-z * (t : ℂ))) =
+      resolvent s weight location z := by
+  let f : ι → ℝ → ℂ := fun i t =>
+    weight i * Complex.exp (-(1 - z * (location i : ℂ)) * (t : ℂ))
+  have hf : ∀ i ∈ s, Integrable (f i) (volume.restrict (Set.Ioi (0 : ℝ))) := by
+    intro i hi
+    have ha : (-(1 - z * (location i : ℂ))).re < 0 :=
+      (exponent_re_bound z (hs i hi).1 (hs i hi).2).trans_lt
+        (neg_neg_of_pos (sub_pos.mpr hz))
+    exact Integrable.const_mul (integrableOn_exp_mul_complex_Ioi ha 0) (weight i)
+  have he (t : ℝ) : Complex.exp (-(t : ℂ)) *
+      heat s weight location (-z * (t : ℂ)) = ∑ i ∈ s, f i t := by
+    unfold heat
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl ?_
+    intro i _
+    dsimp only [f]
+    rw [mul_left_comm, ← Complex.exp_add]
+    exact congrArg (fun u : ℂ => weight i * Complex.exp u) (by ring)
+  simp_rw [he]
+  rw [integral_finsetSum s hf]
+  unfold resolvent
+  refine Finset.sum_congr rfl ?_
+  intro i hi
+  have h := lebesgue_laplace z (location i) (hs i hi).1 (hs i hi).2 hz
+  dsimp only [f]
+  rw [integral_const_mul, h, div_eq_mul_inv]
 
 end Secondgen.Foundations.A8
