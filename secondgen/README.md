@@ -37,6 +37,10 @@ That record preserves P_ADMISSION as an external anchor, not an S08 prerequisite
 and keeps the canonical undeformed GP measure distinct from the code-dependent
 S02 derived measures until an explicit common-moment map is proved.
 
+## PNT-DAI receiver attachment
+
+The relation-sensitive PNT-DAI receiver is attached to P_ADMISSION through [DAI/PNT_DAI_P_ADMISSION_GP_HVR_MERGED_SPINE.md](../DAI/PNT_DAI_P_ADMISSION_GP_HVR_MERGED_SPINE.md). Both use the same canonical odd-zeta derivative coordinates and evaluated polynomial gradient. The PNT-DAI moment combination is the P-functional evaluated on the Mangoldt moment tangent. Its canonical measure μ_Λ is distinct from the ordinary GP measure and the code-dependent S02 measures. The historical generic conditional receiver has a native pass under explicit assumptions; the newer Joint* direct receiver remains unverified. CX_PNT_DAI is the relation-sensitive annihilation condition, not classical RH/PNT, and is source-claimed equivalent to OZDI for canonical moment data. Deriving it from upstream RH/PNT/spectral assumptions remains the main analytical frontier.
+
 ## Foundational research engines
 
 - **Apéry arithmetic:** recurrence data and the classical Apéry limit for
