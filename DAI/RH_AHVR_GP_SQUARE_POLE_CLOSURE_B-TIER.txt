@@ -5299,3 +5299,118 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Section 76.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+77. COMMON POSITIVE ZERO-SQUARE STIELTJES GENERATOR FOR AHVR,
+    PNT-DAI AND THE P-VALUE FUNCTIONAL
+================================================================================
+
+This section consolidates the principal zero-ordinate formulas into
+one positive Stieltjes transform.
+
+Let gamma_i be the multiplicity-indexed ordinates of the nontrivial
+zeros of xi, with the signed/paired occurrence convention. Define
+the positive zero-square measure
+  nu_xi:=sum_i delta_(gamma_i^2).
+
+The standard zero-count bound N(T)=O(T log T) implies
+  sum_i (1+gamma_i^2)^(-1)<infinity.
+Hence the weighted measure
+  d sigma_xi(u):=(1+u)^(-1)d nu_xi(u)
+is finite and positive on [0,infinity).
+
+Define
+  Q(a):=sum_i 1/(a^2+gamma_i^2)
+      =integral_(0,infinity) (1+u)/(a^2+u) d sigma_xi(u),
+  a>0,
+and
+  T(a):=a*Q(a).
+
+The principal AHVR amplitude identity gives
+  xi'(s)/xi(s)=T(s-1/2), s>1.
+
+For every m>=0,
+  (xi'/xi)^(m)(s)=T^(m)(s-1/2).
+All derivatives are justified by local uniform convergence on
+compact subsets of a>0, using the weighted zero-count bound.
+
+77.1 THE COMPLETE PNT-DAI RESPONSE AS ONE SPECTRAL FUNCTIONAL
+
+Recall
+  L(s):=-zeta'(s)/zeta(s),
+  C_arch(s):=1/s+1/(s-1)-(log pi)/2+digamma(s/2)/2.
+
+The exact completion identity is
+  L(s)=C_arch(s)-xi'(s)/xi(s).
+
+For s_k=2*k+3 and finite gradient coefficients a_(k,m)(P),
+  C_P(s)
+    =A_P^arch(s)
+      -sum_(k,m)a_(k,m)(P)*T^(m)(s+s_k-1/2),
+where
+  A_P^arch(s):=sum_(k,m)a_(k,m)(P)C_arch^(m)(s+s_k).
+
+Equivalently, with a_k=s+2*k+5/2,
+  C_P(s)=A_P^arch(s)-sum_(k,m)a_(k,m)(P)T^(m)(a_k).
+
+Thus every PNT-DAI derivative coordinate is a derivative of one
+common positive zero-square Stieltjes transform. No separate
+spectral measure is needed for each (k,m).
+
+77.2 ZETA JETS AND THE VALUE-SIDE POLYNOMIAL
+
+The completed-xi normalization is recovered from
+  d/da log xi(1/2+a)=T(a),
+with its fixed value xi(3/2). Therefore
+  xi(1/2+a)=xi(3/2)*exp(integral_(1)^a T(v)dv)
+for a>0.
+
+With
+  g(s)=2*pi^(s/2)/(s*(s-1)*Gamma(s/2)),
+  zeta(s)=g(s)xi(s),
+the complete derivative jets are
+  zeta^(m)(s)
+    =xi(s)*sum_(r=0)^m binom(m,r)
+       g^(m-r)(s)*B_r(T,T',...,T^(r-1))(s-1/2),
+where B_r are complete exponential Bell polynomials and B_0=1.
+
+Consequently, for every finite polynomial P,
+  P(Z)=mathfrak P_P[sigma_xi],
+where mathfrak P_P is the explicitly defined finite nonlinear
+functional obtained by substituting the preceding Stieltjes
+integral, its derivatives, and the normalized integral for xi
+into P.
+
+By contrast, the PNT-DAI response is the linear differential
+functional
+  M_P(s)=mathfrak L_P[sigma_xi](s)
+given in 77.1.
+
+The same positive measure therefore supplies:
+  - nonlinear polynomial-value data;
+  - the evaluated polynomial gradient through first variation;
+  - the linear PNT-DAI response;
+  - the AHVR zero-resolvent jets.
+
+77.3 IMPORTANT LIMITATION
+
+The positivity of sigma_xi is a property of the underlying zero-square
+measure. The P-dependent coefficient functional is generally signed
+or complex. Therefore positivity of sigma_xi does not imply
+  P(Z)=0 -> M_P(s)=0,
+nor does it imply local removability of C_P.
+
+A polynomial relation is one nonlinear scalar constraint on the
+Stieltjes data. The PNT-DAI response is a different linear functional
+of those data. Their implication requires a relation-sensitive
+rigidity theorem for this specific Stieltjes class.
+
+The common-measure representation is exact and source-compatible
+with the principal AHVR amplitude identity. It does not by itself
+supply that rigidity theorem.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Section 77.
+
+Remaining WX endpoints: 1
