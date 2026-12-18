@@ -4298,3 +4298,42 @@ This is a correction to the scope of the earlier PNT-DAI attachment:
 the exact AHVR shifted-moment identity closes the arithmetic
 prime-power adapter, not the PFA square-pole receiver.
 
+
+
+======================================================================
+31. CANONICAL PFA CONSUMER — EVEN-SHIFT GENERATING IDENTITY
+======================================================================
+
+The all-natural P-gradient transform is
+  F_P(s)=sum_(n>=1)b_P(n-1)n^(-s)
+       =sum_(k,m)a_(k,m)(-1)^m zeta^(m)(s+2k+3).
+
+The canonical P-functional satisfies, for |z|<1,
+  H_P(z)=sum_(n>=1)b_P(n-1)/(1-z/n^2)
+       =sum_(j>=0)z^j F_P(2j).
+
+This follows by the geometric expansion and absolute convergence.
+Thus the canonical PFA receiver is equivalent to the vanishing of
+the entire even-shift tower F_P(2j), subject to its established
+analytic continuation and square-pole boundary package.
+
+A hypothetical finite relation P(Z)=0 does not imply these shifted
+linear identities. It supplies one nonlinear relation at the base
+point, not all its translates by 2j.
+
+The ordinary Montgomery capstone controls fixed P-gradient kernels
+through an exponentially decaying tail, but it does not prove
+F_P(2j)=0 uniformly in j. AM128 could potentially address a
+shift-uniform family only after an exact grade/shift identification
+and the open uniform explicit-formula tail.
+
+The AHVR primePowerMoment transform remains a distinct Mangoldt-
+weighted channel and cannot replace the all-natural even-shift tower.
+
+Therefore the actual Montgomery cross-branch target for canonical
+PFA is now:
+  UNIFORM_EVEN_SHIFT_PFA_ADMISSION:
+    Relation(P) -> F_P(2j)=0 for every j>=0,
+or directly local boundedness of H_P at every positive square.
+
+No such theorem is established. No Montgomery root is closed.
