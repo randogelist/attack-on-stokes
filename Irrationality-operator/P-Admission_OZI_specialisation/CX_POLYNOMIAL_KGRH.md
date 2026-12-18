@@ -1,4 +1,4 @@
-# CX_KGRH_POLYNOMIAL_STRONG_COFINAL
+# Stage C₀ — CX_KGRH_POLYNOMIAL_STRONG_COFINAL
 
 Classification: CX — explicit conjectural input.  
 Role: sole conjectural input to the value-only conditional receiver.
