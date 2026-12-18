@@ -76,3 +76,17 @@ The contracts specify the exact mathematical theorem target, proof decomposition
 Source readback confirms all ten modules, the opt-in Lake registration, the preparation register, and the detailed proof-contract file are present. No placeholder proof command (`sorry`, `admit`, or `axiom`) is present in the ten Lean source modules.
 
 **Final preparation sign:** PRE-LEAN-PREPARED — 10/10. This means all ten source interfaces and proof contracts are prepared. It does not mean compiled, kernel-verified, AX, or A-Tier-verified.
+## Pre-fix round 1
+
+Static source review has been completed for all ten modules. Corrections made:
+
+1. A3: explicit Gram expansion and feature-injectivity contracts added.
+2. A5: corrected separation indexing to distinct `(exponent, logarithmic degree)` pairs.
+3. A6: denominator bound hypotheses separated; countable transform uniform-majorant requirement made explicit.
+4. A7: replaced tautological annihilator aliases with actual continuous monomial test functions and moment-vanishing interface.
+5. A9: tied the derivative target to a two-sided inverse-family and made trace-class majorants locally uniform.
+6. A10: removed an unconstrained placeholder provider; retained the finite Jacobi theorem target and explicit Fredholm API gap.
+
+Static inspection confirmed the pinned import paths for the new A3, A6, A7 and A9 interfaces, and inspected the exact A4 `LSeries_iteratedDeriv` statement. This does not substitute for elaboration.
+
+Pre-fix result: all ten source modules reviewed; identified contract defects corrected. No Lean/Lake/kernel execution or worker submission was performed. Status remains PRE-LEAN-PREPARED, not compiled or A-Tier-verified.
