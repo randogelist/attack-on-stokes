@@ -253,3 +253,49 @@ Before compiling the expanded AX root:
 No Lean execution is claimed by this document.
 
 Remaining WX endpoints: 1
+
+
+## 11. New requested PreLean capstone: RH + cofinal QQRH -> OZDI
+
+Prepared module:
+  PreLean/RH_CofinalQQRH_To_OZDI.lean
+
+Target:
+  (ClassicalRH ∧ CofinalQQRH) -> OZDI.Statement,
+  routed through the passed equivalence OZDI.Statement ↔ FunctionalAnnihilation.
+
+The explicit open provider is:
+  RHAndCofinalQQRHToPFA :=
+    ∀ hRH, CofinalQQRH -> FiniteArithmeticAX -> FunctionalAnnihilation.
+
+The capstone theorem consumes that provider and applies the passed
+P-functional receiver. No PFA axiom or sorry is introduced.
+
+Inputs:
+- cx_classicalRH: explicit classical RH CX;
+- cx_cofinal_qqrh: separately authorized cofinal QQRH CX;
+- finiteArithmeticAX_available: A39-A42, A46 and A16 mirror inputs;
+- cofinalQQRHSlope n: selected sequence with n+1 ≤ m_n and QQRH(m_n).
+
+The selected finite AX bundle and cofinal CX are new assumptions and are
+not part of the historical native work-pass source commit.
+
+The repository's RemoteQQRH interface records RH ↔ cofinal-slope QQRH.
+Therefore the two assumptions are two interfaces to the same zero-location
+content. The cofinal branch must yield an explicit scale-dependent
+arithmetic estimate; it cannot be counted as logically independent RH
+information.
+
+Lake opt-in globs were extended for:
+- AX_main;
+- SelectedAXInputs;
+- FDSP2Inputs and their declared donor modules;
+- RH_CofinalQQRH_To_OZDI.
+
+New source and Lake changes are PREPARED / UNVERIFIED. No native build
+or worker request has been made for this exact source revision.
+
+The only mathematical WX remains:
+  (RH ∧ cofinal QQRH ∧ selected finite AX) -> PFA.
+
+Remaining WX endpoints: 1
