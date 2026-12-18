@@ -155,3 +155,39 @@ Repairs published:
 The prior request a1 is immutable and remains failed. The current
 source revision must be submitted as a new request and its diagnostics
 checked independently.
+
+
+## 10. CI repair record — request a2
+
+Request a2 ran on native worker 01 and exposed the next source errors.
+
+Repairs published:
+- FDSP2FaithfulGerm.lean: fixed eventual-filter destructuring in the
+  subtraction proof; the equality and two convergence hypotheses
+  are now destructured separately.
+- Condition.lean: replaced fragile algebraicIndependent_iff
+  tactic sequencing with AlgebraicIndependent.eq_zero_of_aeval_eq_zero;
+  corrected the equivalence directions and rewrote the family
+  reindexing by explicit function equality.
+- FDSP2BoundaryJet.lean: rewrote the boundary coefficient denominator
+  as n^(2*l+3), avoiding a natural-number negative exponent; opened
+  the scoped RightGerm algebra instance.
+- FDSP2Deformation.lean: normalized the coefficient identity,
+  made the natural-number binders explicit, and opened the scoped
+  RightGerm algebra instance.
+- AdmissionCheck.lean: synchronized checks to actual declarations.
+
+Dependency registration succeeded in a2: Frontdoor and
+FRONTDOOR_SPECIALISATION_2 dependencies compiled, as did
+FDSP2 Spine.Decay, Characters, Ordinary, Mixed, Weight, and the
+FDSN RelativeRank source.
+
+Fresh request a3:
+- request ID: fdsn-ozdi-equiv-prelean-e01-20261218-a3
+- worker: leaner-e-01
+- source commit: 6dcbef7016bd91ab51c2532f4afff6997bd2b287
+- scheduler commit: 5c7131ddaf04b41abbfc0b11b825255d7ac990f8
+- target: +FDSN_OZDI_EQUIVALENCE_CLOSURE.PreLean.AdmissionCheck:leanArts
+
+Request a3 has been published. Its native compiler result has not
+yet been observed. No local Lean execution was performed.
