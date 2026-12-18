@@ -152,7 +152,7 @@ where
 BX-06 | C0_TO_C1_ANALYTIC_UPGRADE
 Given the C₀ zero-free holomorphic continuation and the initial KINGS analytic certificate, define the continued logarithmic derivative by -H'/H. Equality of H and K on Re(s)>1 gives agreement with the initial Dirichlet series; holomorphy and zero-freeness of H give analyticity at s=1.
 Derivation: C0_C1_ANALYTIC_UPGRADE.md.
-Status: complete on paper; quotient analyticity lemma prepared in Lean source; initial derivative-matching bridge remains uncompiled.
+Status: complete on paper; C₀ → C₁ construction prepared in Lean source using `EventuallyEq.deriv_eq`; compilation and kernel checking pending.
 
 BX-05 | INITIAL_KINGS_ANALYTICITY
 For every real phase and fixed L >= 2, the prime logarithmic series and its logarithmically weighted derivative converge locally uniformly on Re(s)>1 by comparison with sum n^(-sigma0) and sum (log n)n^(-sigma0). The KINGS exponential product is holomorphic and nonzero, and -K'/K equals the intended logarithmic-derivative prime series by termwise differentiation.
@@ -258,7 +258,7 @@ Prepared Lean source is registered as the opt-in library
 conjectural input is C0 zero-free cofinality; C1 is a separate classical
 analytic adapter.
 The source modules formalize:
-  C0 -> C1 via an explicit classical analytic-upgrade interface;
+  C0 -> C1 via an internally derived analytic-upgrade theorem using the initial product identity and derivative equality;
   C1 -> B via analyticity of the continued logarithmic derivative at s=1;
   B -> A0 via rational phase collapse and an explicit PNT-Abelian provider;
   A0 -> A1 via minimal-polynomial composition;
