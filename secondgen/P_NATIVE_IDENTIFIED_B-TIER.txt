@@ -2538,3 +2538,170 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+29. PRIME-ROW ASYMPTOTIC SEPARATION — SIMPLIFIED PNT-DAI TO OZDI RECEIVER
+================================================================================
+
+This section gives a short finite-coordinate separation theorem on
+the prime subsequence. It shows that the Mangoldt transform does not
+need all-natural coefficient recovery to force the finite P-gradient
+to vanish.
+
+Fix finite I subset N x N and c=(c_(k,m))_(k,m in I) over C.
+Define:
+  q_c(x)=sum_(k,m in I)c_(k,m)(-log x)^m/x^(2k+3), x>1.
+
+29.1 PRIME-ROW SEPARATION THEOREM
+
+Assume:
+  q_c(p)=0 for every prime p.
+
+If c is nonzero, choose:
+  k0=min{k: exists m, c_(k,m)!=0},
+  m0=max{m: c_(k0,m)!=0}.
+
+Then:
+  p^(2k0+3)q_c(p)/(log p)^m0
+    -> (-1)^m0 c_(k0,m0)
+as p tends to infinity through primes.
+
+Proof:
+  - The (k0,m0) term is exactly (-1)^m0 c_(k0,m0).
+  - Terms with k=k0 and m<m0 are O((log p)^(m-m0))->0.
+  - Terms with k>k0 are
+      O(p^(-2(k-k0))(log p)^(m-m0))->0.
+  - There are finitely many terms.
+  - Primes are unbounded by Euclid's theorem.
+
+The limit is nonzero, contradicting q_c(p)=0 for every prime.
+Therefore c=0.
+
+Conclusion:
+  [q_c(p)=0 for every prime p] -> [c=0].
+
+This is a finite-support asymptotic separation theorem. It does
+not require FDSP2 deformations, a prime number theorem, or estimates
+for prime gaps. Unboundedness of the primes is sufficient.
+
+29.2 APPLY TO THE P-GRADIENT
+
+For finite-support P define:
+  a_(k,m)(P)=partial_(k,m)P(Z),
+  beta_P(n)=sum_(k,m in I)
+      a_(k,m)(P)(-log n)^m/n^(2k+3).
+
+Then:
+  beta_P(p)=q_(a_P)(p).
+
+If:
+  beta_P(p)=0 for every prime p,
+prime-row separation gives:
+  a_(k,m)(P)=0 for every (k,m) in I.
+
+Thus:
+  PRIME_ROW_ANNIHILATION(P)
+    -> EVALUATED_GRADIENT_ZERO(P).
+
+For a minimal nonzero polynomial relation this is impossible.
+
+29.3 MANGOLDT DIRICHLET RECEIVER
+
+Define:
+  M_P(s)=sum_(n>=2)Lambda(n)beta_P(n)n^(-s).
+
+For finite P support this Dirichlet series is absolutely convergent
+on Re(s)>1 (indeed the beta_P coefficients have n^(-3) decay up
+to fixed logarithmic powers).
+
+If:
+  M_P(s)=0 for every Re(s)>1,
+uniqueness of absolutely convergent Dirichlet series gives:
+  Lambda(n)beta_P(n)=0 for every n>=2.
+
+At every prime p:
+  Lambda(p)=log p>0.
+Therefore:
+  beta_P(p)=0 for every prime p.
+
+By 29.1:
+  gradient(P,Z)=0.
+
+For a nonzero relation of minimal total degree, this contradicts
+minimality.
+
+Hence the conditional receiver is:
+  M_P identically zero on Re(s)>1
+    -> OZDI contradiction.
+
+29.4 LOGICAL FIREWALL
+
+This section proves the downstream receiver only.
+
+It does NOT prove:
+  P(Z)=0 -> M_P(s) identically zero.
+
+That relation-sensitive Mangoldt admission remains the missing
+analytical theorem.
+
+It also does not require a PNT asymptotic. The prime number theorem
+is not needed for this finite-support separation step; Euclid's
+unbounded-primes theorem suffices.
+
+29.5 TEN-OBLIGATION SUBSPINE — PRIME-ROW RECEIVER
+
+29.5.01 FINITE SUPPORT:
+  fix the finite set I and coefficient vector c.
+
+29.5.02 LEADING K:
+  choose the least k with a nonzero coefficient.
+
+29.5.03 LEADING LOG DEGREE:
+  choose the greatest m at that k.
+
+29.5.04 NORMALIZATION:
+  multiply q_c(p) by p^(2k0+3)/(log p)^m0.
+
+29.5.05 LOWER LOG TERMS:
+  show same-k lower powers tend to zero.
+
+29.5.06 HIGHER K TERMS:
+  show inverse powers of p dominate fixed logarithmic powers.
+
+29.5.07 PRIME UNBOUNDEDNESS:
+  use Euclid to take p->infinity.
+
+29.5.08 PRIME ROW CONCLUSION:
+  infer q_c(p)=0 for every prime implies c=0.
+
+29.5.09 MANGOLDT UNIQUENESS:
+  infer M_P=0 implies Lambda(n)beta_P(n)=0 for all n.
+
+29.5.10 OZDI RECEIVER:
+  use Lambda(p)>0, prime-row separation and the minimal-relation
+  gradient lemma.
+
+29.6 STATUS
+
+Complete on paper:
+  - prime-row asymptotic separation for every finite coordinate set;
+  - no FDSP2 deformation required for this receiver;
+  - Mangoldt Dirichlet uniqueness implies prime-row annihilation;
+  - prime-row annihilation forces the evaluated P-gradient to vanish;
+  - minimal-relation contradiction.
+
+Open:
+  - derive relation-sensitive Mangoldt admission
+      P(Z)=0 -> M_P identically zero;
+  - integrate the receiver with the exact PNT-DAI Lean source;
+  - establish any proposed RH/AHVR/GP provider for that admission.
+
+The existing PNT-DAI conditional Lean receiver is consistent with
+this architecture, but this section is a new on-paper simplification
+and has not itself been compiled.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 2
