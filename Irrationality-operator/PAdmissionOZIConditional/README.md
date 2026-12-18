@@ -15,7 +15,7 @@ Its explicit parameters are:
    zero-free continuations of the fixed KINGS product and carry the
    initial analytic certificate;
 2. `UntwistedKINGS_PNT_AP`, the fixed-modulus residue-one provider;
-3. `MinimalPolynomialComposition`, the algebraic receiver.
+3. `MinimalPolynomialComposition`, now supplied by an internal theorem.
 
 The theorem proves
 `OddZetaAlgebraicIndependence` from these parameters. Its own
@@ -34,18 +34,20 @@ The theorem proves
 - `ArithmeticBridge.lean` proves B → A₀ using factorial cofinality,
   rational phase collapse and uniqueness of the zero and one limits,
   conditional on the explicit untwisted PNT-AP provider.
-- `Statement.lean` proves A₀ → A₁ from the minimal-polynomial
-  composition parameter, then A₁ → OZI and the polynomial-kernel
-  equivalence with algebraic independence.
+- `AlgebraicReceiver.lean` proves minimal-polynomial composition by
+  detecting a variable of positive degree and reducing to univariate
+  polynomial composition over the remaining-variable polynomial ring.
+- `Statement.lean` uses that theorem for A₀ → A₁, then proves A₁ → OZI
+  and the polynomial-kernel equivalence with algebraic independence.
 
 ## DUMMY instance
 
 `DUMMY_oddZetaAlgebraicIndependence` instantiates the conditional theorem
-with exactly three named mathematical axioms:
+with exactly two named mathematical axioms:
 
 - `CX_STRONG_POLYNOMIAL_KGRH_ZERO_FREE_COFINAL`;
 - `CX_UNTWISTED_KINGS_PNT_AP`;
-- `AX_MINIMAL_POLYNOMIAL_COMPOSITION`.
+- `minimalPolynomialComposition_of_isAlgebraic` (proved internally).
 
 The complete transitive dependency report is emitted by
 `#print axioms`. The conditional theorem itself is separately audited
@@ -57,5 +59,4 @@ The initial KINGS convergence and termwise logarithmic-derivative
 identity are explicit fields of `KINGSInitialAnalyticCertificate`,
 required by every C₀ witness. Their independent construction remains
 open. A CI pass proves compilation of this conditional architecture,
-not the truth of C₀, PNT-AP, minimal-polynomial composition, or
-unconditional odd-zeta algebraic independence.
+not the truth of C₀, PNT-AP, or unconditional odd-zeta algebraic independence.
