@@ -589,4 +589,46 @@ single-prime estimate; it is not supplied by RH's standard prime
 counting estimates alone.
 Full derivation: Spine/SINGLE_PRIME_RECEIVER.md.
 
+
+RH SUITABILITY REASSESSMENT
+No RH hypothesis currently has a proved adapter to the single-prime
+P-functional receiver. The previous suggestion to prioritize Hecke GRH
+was premature: the current q_(k,m) and b_P coefficients contain no
+Hecke-character twist, no arithmetic-progression selector, and no
+automorphic coefficient system. Hecke/automorphic GRH therefore has
+no direct object to estimate until such a decomposition is constructed.
+
+Relative suitability:
+1. ALL-FIELD DEDEKIND RH is the broadest already-formalized CX entrypoint
+   in this repository. It includes the classical Q case and, via
+   abelian Dedekind factorization, relevant Dirichlet L-function GRH
+   cases. It is the best existing umbrella assumption to retain if an
+   explicit-formula adapter is found.
+2. Classical RH is the most economical specialization for the
+   untwisted von Mangoldt sums appearing in log ζ derivatives.
+3. Dirichlet GRH becomes more suitable only if b_P is decomposed into
+   residue-class or character-twisted sums.
+4. Hecke GRH becomes suitable only if the coefficient construction is
+   rewritten using Hecke characters or prime ideals in a number field.
+5. Automorphic GRH is currently least matched: no automorphic L-function
+   or automorphic coefficient sequence appears in the P-functional.
+
+CRITICAL CORRECTION:
+For the detecting prime p, the exact identity is
+lim_(y↓0) y H_P(p²+i y)=i p² b_P(p-1).
+Consequently H_P(p²+i y)=O(1) is equivalent, in this setting, to
+b_P(p-1)=0. It is not a routine analytic estimate that RH can add
+after the FDSN witness; it directly contradicts that witness and
+therefore already carries the decisive OZDI-strength conclusion.
+Any RH implication to this boundedness must use the hypothetical
+relation in a non-circular way and is essentially a proof of OZDI.
+Standard RH/GRH explicit-formula upper bounds do not supply it.
+
+Hence the honest status is: Dedekind RH is the best existing umbrella
+CX to investigate, classical RH is the natural first explicit-formula
+specialization, but no RH is presently shown suitable to close the
+single-prime receiver. The missing item is not selecting a stronger
+RH; it is discovering a genuine identity connecting the numerical
+relation to the P-functional boundary behavior.
+
 Remaining WX endpoints: 1
