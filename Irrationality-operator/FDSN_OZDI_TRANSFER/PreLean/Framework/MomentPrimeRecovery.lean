@@ -3,16 +3,12 @@ import FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentInterchange
 import FDSN_OZDI_PRIME_LIFT.PrimeLift
 
 /-!
-# P-admission: moment annihilation -> prime coefficients -> OZDI
+# P-admission: relation-sensitive moment annihilation and prime recovery
 
-This is the downstream coefficient-recovery leg of the P checkpoint.
-It uses uniqueness of a convergent Dirichlet series, then the
-nonvanishing of the von-Mangoldt weight at primes, and finally the
-FDSN/FDSP2 prime-row receiver.
-
-The local theorem below accepts annihilation for one fixed relation,
-which is the exact interface needed by the minimal-relation contradiction.
--/ 
+This module contains only the downstream analytic bridge. It does not
+import the broad RemoteQQRH source packet. The RH-to-moment implication
+is kept as an explicit CX in the next layer.
+-/
 
 noncomputable section
 
@@ -21,7 +17,6 @@ namespace FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
 open CX01OZDI
 open FDSNOZDIPrimeLift
 open FDSNOZDITransfer.PreLean
-open FDSNOZDITransfer.PreLean.SelectedAX
 
 /-- A fixed relation's P-gradient moment transform vanishes on the
 right half-plane, so every positive Dirichlet coefficient vanishes. -/
@@ -58,21 +53,8 @@ theorem dirichletCoeff_zero_of_single_relation_moment_admission
   exact LSeries.eq_of_LSeries_eventually_eq
     hAbscissa hZeroAbscissa hEvent hn
 
-/-- Uniform relation-sensitive moment annihilation gives the fixed
-relation hypothesis required by Dirichlet coefficient recovery. -/
-theorem dirichletCoeff_zero_of_relation_moment_admission
-    (D : PrincipalAHVRMomentData)
-    (hReconstruction : PGradientMomentReconstruction D)
-    (hAdmission : RelationImpliesMomentAnnihilation D)
-    (P : Poly) (hP : Relation P)
-    {n : ℕ} (hn : n ≠ 0) :
-    pGradientDirichletCoeff P n = 0 :=
-  dirichletCoeff_zero_of_single_relation_moment_admission
-    D hReconstruction P hP
-    (fun s hs => hAdmission P hP s hs) hn
-
-/-- At a prime, the von-Mangoldt factor is nonzero, so Dirichlet
-coefficient recovery gives the corresponding P-functional coefficient. -/
+/-- Moment annihilation recovers the prime predecessor coefficient for
+a fixed numerical relation. -/
 theorem coefficient_zero_at_prime_of_relation_moment_admission
     (D : PrincipalAHVRMomentData)
     (hReconstruction : PGradientMomentReconstruction D)
@@ -80,8 +62,9 @@ theorem coefficient_zero_at_prime_of_relation_moment_admission
     (P : Poly) (hP : Relation P) (p : Nat.Primes) :
     coefficient P (p.val - 1) = 0 := by
   have hDirichlet :=
-    dirichletCoeff_zero_of_relation_moment_admission
-      D hReconstruction hAdmission P hP p.property.ne_zero
+    dirichletCoeff_zero_of_single_relation_moment_admission
+      D hReconstruction P hP
+      (fun s hs => hAdmission P hP s hs) p.property.ne_zero
   have hLambda :
       (ArithmeticFunction.vonMangoldt p.val : ℂ) ≠ 0 := by
     rw [ArithmeticFunction.vonMangoldt_apply_prime p.property]
@@ -93,38 +76,9 @@ theorem coefficient_zero_at_prime_of_relation_moment_admission
     simpa [pGradientDirichletCoeff] using hDirichlet
   exact (mul_eq_zero.mp hmul).resolve_left hLambda
 
-/-- Prime-row independence converts vanishing of every prime P-row
-into vanishing of the complete evaluated polynomial gradient. -/
-theorem gradient_zero_of_relation_moment_admission
-    (hRows : PrimeRowsIndependent)
-    (D : PrincipalAHVRMomentData)
-    (hReconstruction : PGradientMomentReconstruction D)
-    (hAdmission : RelationImpliesMomentAnnihilation D)
-    (P : Poly) (hP : Relation P) :
-    ∀ i : Index, gradient P i = 0 := by
-  intro i
-  by_contra hi
-  obtain ⟨p, hrow⟩ :=
-    exists_prime_nonzero_gradient_row hRows P ⟨i, hi⟩
-  have hcoeff :=
-    coefficient_zero_at_prime_of_relation_moment_admission
-      D hReconstruction hAdmission P hP p
-  have hrowCoeff := coefficient_at_prime_predecessor P p
-  exact hrow (hrowCoeff.symm.trans hcoeff)
-
-/-- The actual two-input analytical condition: RH and cofinal QQRH
-must force relation-sensitive annihilation of the canonical principal
-moment combination throughout Re(s)>1. -/
-def RHQQRHImpliesMomentAnnihilation
-    (D : PrincipalAHVRMomentData) : Prop :=
-  ∀ (hRH : ClassicalRH), CofinalQQRH →
-    ∀ P : Poly, Relation P →
-      ∀ s : ℂ, 1 < s.re →
-        pGradientMomentCombination D P s = 0
-
-/-- Downstream P-admission theorem: relation-sensitive moment
-annihilation plus the FDSP2/FDSN prime-row receiver excludes every
-nonzero minimal polynomial relation and yields OZDI. -/
+/-- The nonzero minimal-relation receiver: moment annihilation forces
+all prime coefficients to vanish, while prime-row independence supplies
+a prime detecting the nonzero evaluated gradient. -/
 theorem ozdi_of_relation_moment_admission
     (hRows : PrimeRowsIndependent)
     (D : PrincipalAHVRMomentData)
@@ -134,38 +88,21 @@ theorem ozdi_of_relation_moment_admission
   by_contra hOZDI
   obtain ⟨P, hminimal, hRelation, hGradient⟩ :=
     minimalRelationBridge_derived hOZDI
-  have hzero :=
-    gradient_zero_of_relation_moment_admission
-      hRows D hReconstruction hAdmission P hRelation
   obtain ⟨i, hi⟩ := hGradient
-  exact hi (hzero i)
-
-/-- Conditional OZDI receiver with the requested RH and cofinal-QQRH
-inputs made explicit. -/
-theorem ozdi_of_RH_cofinal_moment_admission
-    (hRows : PrimeRowsIndependent)
-    (D : PrincipalAHVRMomentData)
-    (hReconstruction : PGradientMomentReconstruction D)
-    (hRH : ClassicalRH)
-    (hCofinal : CofinalQQRH)
-    (hAdmission : RHQQRHImpliesMomentAnnihilation D) :
-    _root_.OZDI.Statement :=
-  ozdi_of_relation_moment_admission hRows D hReconstruction
-    (fun P hP s hs => hAdmission hRH hCofinal P hP s hs)
+  obtain ⟨p, hrow⟩ :=
+    exists_prime_nonzero_gradient_row hRows P ⟨i, hi⟩
+  have hcoeff :=
+    coefficient_zero_at_prime_of_relation_moment_admission
+      D hReconstruction hAdmission P hRelation p
+  have hrowCoeff := coefficient_at_prime_predecessor P p
+  exact hrow (hrowCoeff.symm.trans hcoeff)
 
 #check dirichletCoeff_zero_of_single_relation_moment_admission
-#check dirichletCoeff_zero_of_relation_moment_admission
 #check coefficient_zero_at_prime_of_relation_moment_admission
-#check gradient_zero_of_relation_moment_admission
-#check RHQQRHImpliesMomentAnnihilation
-#check ozdi_of_RH_cofinal_moment_admission
 #check ozdi_of_relation_moment_admission
 
 #print axioms dirichletCoeff_zero_of_single_relation_moment_admission
-#print axioms dirichletCoeff_zero_of_relation_moment_admission
 #print axioms coefficient_zero_at_prime_of_relation_moment_admission
-#print axioms gradient_zero_of_relation_moment_admission
-#print axioms ozdi_of_RH_cofinal_moment_admission
 #print axioms ozdi_of_relation_moment_admission
 
 end FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
