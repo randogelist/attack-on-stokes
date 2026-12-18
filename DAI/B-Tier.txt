@@ -12961,3 +12961,141 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+114. CORRECTION — ONLY THE FIRST ACTIVE BLOCK POLE IS ISOLATED IN THE COMMON CONTINUATION DOMAIN
+================================================================================
+
+CORRECTION TO SECTION 113:
+
+The continuation in Section 112 for S_chi(w) is established in
+Re(w)>1/2 (under the corresponding Dirichlet GRH). It cannot be
+evaluated at arbitrary negative translated points. Therefore the
+claim in Section 113 that every active k-block pole is isolated
+from all other shifted channels is too strong.
+
+The common continuation domain for the finite shifted response is:
+  Re(s)>1/2-s_min,
+where s_min is the least active shift s_k=2k+3.
+
+Only the pole corresponding to the least active block lies in
+this common domain. The later translated principal poles lie to
+the left of the common domain and are not justified by Section 112.
+
+114.1 FIRST ACTIVE BLOCK
+
+Let:
+  k0=min{k: exists m, a_(k,m)(P)!=0},
+  s0=2k0+3,
+  M0=max{m:a_(k0,m)(P)!=0}.
+
+For the principal character:
+  S_chi0(w)=D_chi0(w)+R_chi0(w),
+where:
+  R_chi0(w)=sum_(r>=2)mu(r)D_chi0(rw).
+
+On Re(w)>1/2:
+  - R_chi0 is holomorphic near w=1, since rw has real part >1
+    for every r>=2;
+  - D_chi0 has a simple pole at w=1 with residue +1;
+  - under GRH, D_chi0 has no nontrivial zero poles in Re(w)>1/2.
+
+Hence:
+  S_chi0^(m)(w)
+    =(-1)^m m!/(w-1)^(m+1)+holomorphic near w=1.
+
+114.2 ISOLATION AT s0=1-s_k0
+
+The finite P-gradient response is:
+  T_(P,chi0)(s)
+    =sum_(k,m) a_(k,m)(P) S_chi0^(m)(s+s_k).
+
+It is holomorphic in the common half-plane:
+  Re(s)>1/2-s0
+except for the translated principal pole at:
+  s=s0_boundary:=1-s0.
+
+At this point:
+  - all blocks k<k0 are absent by definition of k0;
+  - the k0 block has its principal pole at w=1;
+  - for k>k0, the shifted argument is
+      1+(s_k-s0)>1,
+    so every later block is holomorphic there;
+  - the r>=2 Möbius correction in the first block is holomorphic
+    because its argument is r>1.
+
+Therefore the Laurent principal part at s=1-s0 is:
+  sum_(m=0)^M0
+    a_(k0,m)(P)(-1)^m m!/(s-(1-s0))^(m+1).
+
+Its highest-order coefficient is:
+  (-1)^M0 M0! a_(k0,M0)(P).
+
+Since a_(k0,M0)(P)!=0, the pole has exact order M0+1.
+
+This proves an isolated first-active-block pole fingerprint.
+
+114.3 WHAT IS NOT PROVED
+
+No pole isolation is claimed at s=1-s_k for k>k0, because those
+points are generally outside the common continuation half-plane
+of the full finite shifted response.
+
+To recover later blocks one would need a further analytic
+continuation after subtracting the first block, or a different
+family of character tests whose continuation domains reach the
+later translated points. Neither is supplied here.
+
+The first-block result alone detects a nonzero evaluated gradient
+coordinate, but it does not imply the pole is removed from a
+hypothetical numerical relation.
+
+114.4 RELATION TO THE OZDI RECEIVER
+
+A sufficient relation-sensitive theorem would be:
+  Relation(P)
+    -> T_(P,chi0) holomorphic at s=1-s0.
+
+The pole fingerprint then forces:
+  a_(k0,m)(P)=0 for all m in the first active block,
+contradicting the definition of k0.
+
+This is still an OZDI-strength pole-removal admission. Dedekind RH
+locates the nontrivial zeros and controls the Möbius tail; it does
+not remove the principal pole whose coefficient is the evaluated
+gradient.
+
+114.5 TEN-OBLIGATION SUBSPINE — FIRST-BLOCK POLE FINGERPRINT
+
+114.5.01 Fix the least active k0 and finite derivative order M0.
+114.5.02 State the common continuation half-plane Re(s)>1/2-s_k0.
+114.5.03 Split S_chi0 into D_chi0 plus the r>=2 Möbius tail.
+114.5.04 Prove the tail is holomorphic near w=1.
+114.5.05 Compute the principal pole of D_chi0 at w=1.
+114.5.06 Differentiate to obtain exact Laurent coefficients.
+114.5.07 Show all later k-blocks are holomorphic at s=1-s_k0.
+114.5.08 Identify the exact pole order M0+1.
+114.5.09 Formulate relation-sensitive removal at this first pole.
+114.5.10 Keep later-block pole recovery open pending further continuation.
+
+114.6 STATUS
+
+Derived on paper:
+  - corrected common continuation domain;
+  - isolated principal pole for the first active k-block;
+  - exact Laurent principal part and highest coefficient;
+  - later shifted blocks analytic at that first pole.
+
+Open:
+  - relation-sensitive removal of the first active pole;
+  - any justified continuation reaching later translated poles;
+  - full finite-gradient recovery by this pole method.
+
+This correction narrows Section 113; it does not alter the
+independent prime-row and finite-sample receivers.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
