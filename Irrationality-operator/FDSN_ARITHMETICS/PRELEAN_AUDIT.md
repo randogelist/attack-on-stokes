@@ -7,7 +7,14 @@ Mode: static source preparation
 Toolchain inherited: Lean 4.33.0  
 Native execution: not performed
 
-## Primary theorem
+## Primary theorem family
+
+The principal theorem `FDSN_ARITHMETICS` gives full relative algebraic
+independence for every admissible FDSP2 code and twist. The public source
+also includes the zeta specialization, fixed-character specialization,
+and germ-level endpoint. All are wrappers around the corresponding
+already-defined parent results; they do not introduce new mathematical
+assumptions.
 
 For every admissible FDSP2 code and twist, under the domain instance for
 the generated germ algebra:
