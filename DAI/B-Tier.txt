@@ -3262,3 +3262,459 @@ Active WX endpoints remain the eight entries in Section 14:
   8.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+30. EIGHTH-PASS PREINDEX — COMPLETE ZETA7 MOMENT / POLYNOMIAL RECOVERY SUBSPINE
+================================================================================
+
+This pass enumerates the Lean files and principal declarations in
+attack-on-zeta-odd/Zeta7Spine. This is a specialized Zeta(7) moment and
+irrationality subspine. It is indexed as a possible testbed for the
+AHVRPNT/SOLOBOLO interfaces, not as the universal OZDI proof.
+
+Root:
+  attack-on-zeta-odd/Zeta7Spine/Zeta7Spine.lean
+  imports the following module family:
+    PolynomialLattice
+    QuadraticDecay
+    FactorBudget
+    SquareBudget
+    PolynomialBridge
+    SquareBudgetBridge
+    ZetaSevenBridge
+    DenominatorBridge
+    CanonicalNormalization
+    AffineMomentDeterminant
+    NormalizedFiniteBridge
+    NormalizedCofinalBridge
+    LagrangeRemainder
+    WeightedVandermonde
+    PartialFractionBridge
+    LeadingCoefficientBridge
+    PositivePolynomialIntegral
+    PolynomialMomentFunctional
+    RationalSeedBridge
+    ActualMomentCertificate
+    CofinalLogMargin
+    RecoveryRateBudget
+    RecoveryClosureBridge
+
+All files below are present as Lean source on main. This preindex does
+not establish that the root or every imported module currently builds.
+No matching worker receipt was inspected in this pass.
+
+30.1 POLYNOMIAL LATTICE AND DECAY
+
+PolynomialLattice.lean
+  blob: 134e86690c592845b0a74a19f16ba5b6edee32ce
+  declarations:
+    realEval
+    scaled_eval_is_integer
+    rational_polynomial_floor
+    ne_fraction_of_small_polynomial
+    irrational_of_small_polynomials
+  role:
+    Converts sufficiently small integer-polynomial values into
+    irrationality by ruling out rational evaluation.
+
+QuadraticDecay.lean
+  blob: 42899295c788ee975a552f9472590f122f755b3c
+  declarations:
+    pow_mul_exp_neg_sq_lt_one
+    quadratic_decay_threshold
+  role:
+    Establishes the exponential/quadratic decay threshold used by the
+    polynomial approximation route.
+
+PolynomialBridge.lean
+  blob: 970d7cdc7aec7ce4578c468fb9d2562ea4cd1731
+  declarations:
+    ne_fraction_of_quadratic_decay
+    irrational_of_cofinal_quadratic_decay
+  role:
+    Combines polynomial lattice and decay into a cofinal irrationality
+    criterion.
+
+30.2 FACTOR AND SQUARE BUDGETS
+
+FactorBudget.lean
+  blob: 03c03564bf6dc897b180f13f553a9ad8388fc21f
+  declaration:
+    contraction_of_log_bounds
+  role:
+    Turns logarithmic growth bounds into a contraction estimate.
+
+SquareBudget.lean
+  blob: 4b315f017f5e489e0b7b282957f2763bacaa0013
+  declarations:
+    log_two_le_budget
+    log_le_of_square_budget
+    budget_margin
+    half_margin_balance
+    half_margin_pos
+  role:
+    Supplies explicit numerical logarithmic-budget margins.
+
+SquareBudgetBridge.lean
+  blob: e6ed38494edbc036733ade4be277fafc57e051df
+  declarations:
+    contraction_at_square_budget
+    cofinal_decay_of_square_budgets
+  role:
+    Connects square-budget estimates to cofinal decay.
+
+CofinalLogMargin.lean
+  blob: 061616c045500e2f3c0102de114fe33eff7f84e7
+  declarations:
+    cofinal_decay_of_strict_log_budgets
+    cofinal_decay_of_exists_strict_log_margin
+  role:
+    Converts strict logarithmic budget margins into cofinal decay.
+
+30.3 AFFINE MOMENTS AND HANKEL DETERMINANTS
+
+AffineMomentDeterminant.lean
+  blob: 94c2881eadd8ad3da64a70c68243ded4ee3f8a39
+  declarations:
+    PoleHypotheses
+    weightPolynomial
+    harmonicSeven
+    monomialMoment
+    polynomialMoment
+    polePolynomial
+    quotientMoment
+    residueDenominator
+    residue
+    momentIntercept
+    momentSlope
+    interceptMatrix
+    slopeMatrix
+    momentPolynomialMatrix
+    momentDeterminant
+    momentPolynomialMatrix_apply
+    momentDeterminant_natDegree_le
+    momentDeterminant_coeff_zero
+    momentDeterminant_coeff_card
+    momentDeterminant_ne_zero
+    momentDeterminant_natDegree_eq
+    momentDeterminant_leadingCoeff
+    momentDeterminant_eval₂_map
+    momentDeterminant_eval₂
+  role:
+    Constructs affine moment and residue-weighted Hankel matrices,
+    forms their polynomial determinant, and proves degree/nonzero/
+    leading-coefficient identities under pole hypotheses.
+
+WeightedVandermonde.lean
+  blob: 0e634dcc76376b6d62fa3e78bfc250934fec46e0
+  declarations:
+    weightedHankel
+    nodeDenominator
+    residueWeights
+    weightedHankel_eq_vandermonde
+    det_weightedHankel
+    det_weightedHankel_ne_zero
+    nodeDenominator_ne_zero
+    prod_nodeDenominator
+    det_residueWeightedHankel
+    det_residueWeightedHankel_ne_zero
+  role:
+    Identifies weighted Hankel determinants with Vandermonde products
+    and proves nonvanishing under distinct-node / nonzero-weight
+    hypotheses.
+
+LeadingCoefficientBridge.lean
+  blob: 09f76b9a021796dff841f8afdea3ef7d9606f7eb
+  declarations:
+    poleNodes
+    poleNumerators
+    poleNodes_injective
+    nodeDenominator_poleNodes
+    slopeMatrix_eq_residueWeightedHankel
+    slopeMatrix_det
+    momentDeterminant_coeff_card_product
+    slopeMatrix_det_ne_zero
+    momentDeterminant_ne_zero
+    momentDeterminant_natDegree_eq
+    momentDeterminant_leadingCoeff_product
+    momentDeterminant_abs_leadingCoeff_product
+    weightPolynomial_eval_poleNodes
+    weightPolynomial_eval_poleNodes_ne_zero
+    weightPolynomial_momentDeterminant_natDegree_eq
+    weightPolynomial_abs_leadingCoeff_product
+  role:
+    Transfers the weighted Vandermonde determinant into the leading
+    coefficient and degree of the affine moment determinant.
+
+30.4 PARTIAL FRACTIONS AND LAGRANGE INTERPOLATION
+
+LagrangeRemainder.lean
+  blob: 97f8656f4e0c17bc9085d91093e229439b85f910
+  declarations:
+    nodePolynomial
+    nodeCofactor
+    nodeDenominator
+    nodePolynomial_monic
+    nodePolynomial_degree
+    nodePolynomial_eval
+    nodePolynomial_eq_factor_mul_cofactor
+    nodeCofactor_eval
+    nodeDenominator_ne_zero
+    modByMonic_eq_sum
+    eq_divByMonic_mul_add_sum
+  role:
+    Gives exact Lagrange interpolation / polynomial remainder
+    decomposition over distinct rational nodes.
+
+PartialFractionBridge.lean
+  blob: 8a3b4123f62ab5ff11e21a95887ecc630c447624
+  declarations:
+    negativeSquareNodes
+    poleCofactor
+    negativeSquareNodes_injective
+    nodePolynomial_negativeSquareNodes
+    nodeCofactor_negativeSquareNodes
+    nodeDenominator_negativeSquareNodes
+    residueDenominator_ne_zero
+    polePolynomial_eq_factor_mul_cofactor
+    cleared_partial_fraction_identity
+    polePolynomial_eval_ne_zero
+    partial_fraction_eval
+  role:
+    Converts the finite pole/residue system into an exact partial-fraction
+    identity on negative square nodes.
+
+30.5 POLYNOMIAL MOMENT FUNCTIONAL AND POSITIVITY
+
+PolynomialMomentFunctional.lean
+  blob: fc5b9c289597bd3e6407462ecc8246c9364b4043
+  declarations:
+    quadraticValue
+    quadraticNumerator
+    integerQuadraticValue
+    integerQuadraticNumerator
+    momentFunctional
+    momentFunctional_apply
+    momentFunctional_zero
+    momentFunctional_add
+    momentFunctional_smul
+    momentFunctional_monomial
+    momentFunctional_C_mul_X_pow
+    momentFunctional_X_pow
+    coefficientPolynomial
+    integerCoefficientPolynomial
+    coefficientPolynomial_coeff
+    coefficientPolynomial_ne_zero
+    momentFunctional_shifted_product
+    momentFunctional_shifted_square
+    momentFunctional_integer_shifted_square
+    quadraticNumerator_nonpos_iff_moment
+    quadraticNumerator_neg_iff_moment
+    integerQuadraticNumerator_nonpos_iff_moment
+    integerQuadraticNumerator_neg_iff_moment
+  role:
+    Defines a linear polynomial moment functional and expresses shifted
+    square evaluations as rational/integer quadratic forms.
+
+PositivePolynomialIntegral.lean
+  blob: 032f3f6b91a760894091094c1c1e204ebbf7ec66
+  declarations:
+    PositiveIntervalMass
+    exists_positive_interval_eval_ne_zero
+    restrict_positive_interval_mass
+    integral_pow_mul_sq_pos
+    integral_sq_pos
+    integral_mul_sq_pos
+  role:
+    Supplies positivity of polynomial-square integrals under a
+    positive-interval-mass hypothesis.
+
+RationalSeedBridge.lean
+  blob: 940c8f159ce12e0f117ec7ec3a77b4be4b077aaa
+  declarations:
+    affineMoments
+    realCoefficientPolynomial
+    realCoefficientPolynomial_ne_zero
+    realCoefficientPolynomial_eval
+    shifted_square_eval
+    shifted_square_integrable
+    integral_shifted_square
+    integral_shifted_square_eq_quadraticValue
+    ne_of_quadraticNumerator_nonpos
+    moment_seed_ne_of_numerator_nonpos
+    zeta7_seed_ne_of_numerator_nonpos
+  role:
+    Converts rational coefficient vectors and shifted-square moment
+    functionals into nonvanishing seed statements, including a
+    Zeta(7)-specific seed result.
+
+ActualMomentCertificate.lean
+  blob: fb7f7b5f866bd4ad983e5366088c1df91079a897
+  declarations:
+    actualMoment
+    actualMomentFunctional
+    certificateValue
+    certificateNumerator
+    integerCertificateValue
+    integerCertificateNumerator
+    actualMomentFunctional_apply
+    actualMomentFunctional_X_pow
+    actualMomentFunctional_shifted_square
+    actualMomentFunctional_integer_shifted_square
+    certificateNumerator_nonpos_iff
+    certificateNumerator_neg_iff
+    certificateNumerator_nonpos_iff_moment
+    certificateNumerator_neg_iff_moment
+    integerCertificateNumerator_nonpos_iff_moment
+    integerCertificateNumerator_neg_iff_moment
+    singlePole
+    singlePole_hypotheses
+    polePolynomial_singlePole
+    residueDenominator_singlePole
+    residue_singlePole
+    quotientMoment_singlePole_zero
+    quotientMoment_singlePole_one
+    singlePole_moment
+    singlePole_moment_zero
+    singlePole_moment_one
+    poleTwo_moment_zero
+    unitCoefficients
+    unitCoefficients_nonzero
+    coefficientPolynomial_unitCoefficients
+  role:
+    Specializes the abstract affine moment model to the actual harmonic
+    zeta(7) moments and produces finite certificate values and
+    single-pole examples.
+
+30.6 NORMALIZATION AND DENOMINATOR TRANSFER
+
+CanonicalNormalization.lean
+  blob: 4149270dd10243f89be950fa6141b2658b44cb07
+  declarations:
+    denominator
+    integerPolynomial
+    denominator_pos
+    denominator_dvd_iff_coeff
+    coefficient_den_dvd
+    coeff_integerPolynomial
+    map_integerPolynomial
+    natDegree_integerPolynomial_le
+    eval₂_integerPolynomial
+    denominator_dvd_of_map_eq
+    denominator_le_of_map_eq
+    positiveNormalize
+    natDegree_positiveNormalize_le
+    eval₂_positiveNormalize
+    eval₂_positiveNormalize_pos
+  role:
+    Clears rational polynomial denominators, normalizes sign, and
+    transports positivity and degree bounds to integer polynomials.
+
+DenominatorBridge.lean
+  blob: 38ffbfa7913fd33cbb0d7de919d4ea44f468e35d
+  declarations:
+    denominator_lower_bound_of_square_budget
+  role:
+    Transfers square-budget growth into a denominator lower bound.
+
+NormalizedFiniteBridge.lean
+  blob: 3706d7a6d0f87f43c29498d4386ae3dec6fb6ca9
+  declarations:
+    normalizedMoment
+    clearedMoment
+    largeFactorValue
+    clearedMoment_natDegree_le
+    clearedMoment_realEval
+    clearedMoment_value_of_split
+    normalizedMoment_eval_pos
+    denominator_lower_bound_of_constructed_moment
+  role:
+    Establishes finite normalized-moment positivity and a constructed
+    denominator lower bound.
+
+NormalizedCofinalBridge.lean
+  blob: 8b24ccccb4a6addbb32d771e6dca76a5ce0471cf
+  declarations:
+    normalizedMoment
+    clearedMoment
+    zeta7_irrational_of_constructed_moment_budgets
+  role:
+    Packages normalized moment budgets into a Zeta(7) irrationality
+    conditional receiver.
+
+30.7 RECOVERY-RATE CLOSURE
+
+RecoveryRateBudget.lean
+  blob: d6d8e64f7fd95cbc1b3bbada7d5068a4b3b32d0d
+  declarations:
+    cost_le_of_recovery_bounds
+    cofinal_cost_margin
+    recoveryDefect
+    zeta7_recovery_threshold
+    cofinal_zeta7_cost_margin_of_recovery
+  role:
+    Converts quantitative recovery estimates into a cofinal logarithmic
+    cost margin.
+
+RecoveryClosureBridge.lean
+  blob: cf60f88cddfb6f77228dd248446f08c878cf6cb5
+  declarations:
+    cofinal_log_budget_of_normalized_recovery
+    irrational_of_recovery_rate
+    zeta7_irrational_of_constructed_moment_recovery
+  role:
+    Combines normalized recovery, polynomial decay and budget estimates
+    into the Zeta(7) irrationality receiver.
+
+30.8 DEPENDENCY AND SCOPE AUDIT
+
+The Zeta7Spine root imports all 23 modules listed above. The main
+mathematical subchain is:
+
+  PolynomialMomentFunctional
+    -> PositivePolynomialIntegral / RationalSeedBridge
+    -> AffineMomentDeterminant / WeightedVandermonde
+    -> LeadingCoefficientBridge / PartialFractionBridge
+    -> ActualMomentCertificate
+    -> CanonicalNormalization / DenominatorBridge
+    -> NormalizedFiniteBridge / NormalizedCofinalBridge
+    -> RecoveryRateBudget / RecoveryClosureBridge
+    -> Zeta(7) irrationality receiver.
+
+The actual root imports additional polynomial lattice, Lagrange and
+budget modules as listed at the start of this section.
+
+Important scope:
+  - This is a single-weight Zeta(7) construction.
+  - Its actualMoment uses harmonicSeven / affine rational moment data.
+  - Its irrationality receiver is for zeta(7), not every zeta(2k+1).
+  - The source family is useful as a finite moment/Hankel/denominator
+    testbed for the common SOLOBOLO/HVR design.
+  - It does not by itself provide the relation-sensitive all-k
+    P-functional admission theorem.
+  - It does not identify its moment carrier with GP/KING or the
+    AHVRPNT principal prime-power family.
+
+Evidence boundary:
+  Source files are present on main and exact blob identifiers are
+  recorded above. This pass did not build the Zeta7Spine root, query a
+  matching current worker result, or perform a kernel/axiom audit.
+  Do not promote these declarations to BX or claim a native pass.
+
+================================================================================
+31. EIGHTH-PASS STATUS
+================================================================================
+
+This pass adds the full 23-module Zeta7Spine Lean source index, including
+moment/Hankel determinants, weighted Vandermonde, partial fractions,
+polynomial positivity, actual moment certificates, denominator
+normalization, and recovery-rate closure.
+
+No mathematical WX endpoint is closed. No A-Tier evidence is promoted.
+The active parent remains DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints remain the eight entries in Section 14:
+  8.
+
+Remaining WX endpoints: 8
