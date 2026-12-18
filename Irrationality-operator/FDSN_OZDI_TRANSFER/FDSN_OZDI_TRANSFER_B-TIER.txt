@@ -495,4 +495,30 @@ Dedekind-RH-to-dual-HB (or direct rigidity) analytic adapter.
 
 See Spine/INTEGRATED_P_FUNCTIONAL_FDSN_DEDEKIND.md.
 
+
+ARCHITECTURAL CORRECTION — DUAL HERMITE-BIEHLER REMOVED
+The user has removed Dual Hermite-Biehler / DualWeakHB from the active
+proof route. All earlier sections describing it as a candidate closure
+mechanism are superseded by this decision. The R06/RR source files and
+historical analysis may remain for audit only; they are not active
+dependencies, proof obligations, or CX inputs.
+
+ACTIVE RECEIVER:
+  FunctionalRigidity:
+    Relation(P) -> H_P is constant on the upper half-plane.
+With b_P in ℓ¹, dominated convergence along z=iR gives H_P(iR)->0,
+so the constant is zero and FunctionalAnnihilation follows.
+Alternatively use BoundaryBounded at every square and the S04c/S04d
+scaled boundary limit to force each b_P(n)=0.
+
+ACTIVE WX:
+  Dedekind-RH-to-direct-P-functional-admission:
+  derive FunctionalRigidity or BoundaryBounded from the explicit
+  formula or completed Dedekind zeta theory. Do not route through
+  DualWeakHB or any Hermite-Biehler pair.
+
+See the rewritten README, INTEGRATED_P_FUNCTIONAL_FDSN_DEDEKIND.md,
+P_FUNCTIONAL_FDSN_DEDEKIND_ENTRYPOINTS.md, and
+REDUCED_P_FUNCTIONAL_RECEIVER.md for the superseding active architecture.
+
 Remaining WX endpoints: 1
