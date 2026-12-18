@@ -72,3 +72,9 @@ numerical independence transfer.
 The finite P-functional source now also includes additivity and homogeneity
 in its tangent argument, plus an explicit `SupportedOn I` condition tying
 the finite sum to the polynomial's coordinate support.
+
+- [PAdmissionNode.lean](Spine/Admission/PAdmissionNode.lean): finite
+  convergence node bundling one arithmetic polynomial relation, its
+  finite-support differential P-functional, and a GP Gram energy on the
+  same finite coordinate set. It proves only the exact relation evaluation
+  and Gram nonnegativity; it does not assert an unproved bridge between them.
