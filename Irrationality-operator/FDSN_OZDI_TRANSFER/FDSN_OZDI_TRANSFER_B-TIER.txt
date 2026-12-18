@@ -1247,4 +1247,48 @@ close the parent WX.
 - RH -> PFA: remains the sole active parent WX.
 
 Remaining WX endpoints: 1
+## 37. CORRECTION — prime-row lift is not on the parent OZDI spine
 
+The elementary prime-row independence derivation in §36 is valid as
+a separate finite prime-lift result, but it is not a dependency of the
+canonical parent target.
+
+The canonical parent source already has the natural-index equivalence
+
+  OZDI.Statement ↔ FunctionalAnnihilation
+
+in \`PreLean/Spine/StructuralEquivalence.lean\`. Its reverse direction
+uses the natural-index coefficient witness from
+\`CX_01_OZDI.Spine.S02b_Separation\` and the P-functional square-pole
+boundary receiver. It does not use prime rows.
+
+Therefore:
+- do not add \`FDSN_OZDI_PRIME_LIFT.PrimeLift\` to the parent
+  \`OZDI_ANALYTICAL_ARITHMETIC_CLOSURE\` dependency closure;
+- do not make \`PrimeRowsIndependent\` a parent CX or parent AX;
+- retain §36 only as a separate optional prime-lift theorem, useful
+  for the FDSP₂/prime-power cross-route;
+- keep the parent RH-to-PFA theorem as the sole active WX.
+
+The parent spine remains:
+
+  CLASSICAL_RH
+    ↔ COFINAL_SLOPE_QQRH
+    → RH_TO_PFA
+    → OZDI
+
+The exact source equivalence
+\`RHMaster.rh_iff_cofinalSlopeQQRH\` supplies the cofinal representation.
+The unresolved content is relation-sensitive P-functional annihilation,
+not prime-row independence.
+
+The Generalized SOLOBOLO module is an optional analytical adapter. Its
+moment-kernel equality does not by itself prove the P-functional pairing
+identity or RH-dependent spectral annihilation. Those remain explicit
+construction/analytical obligations. It must not be inserted as a
+mandatory dependency of the canonical parent unless a concrete
+AHVR-to-GP intertwiner is actually derived.
+
+No native worker result is inferred from this correction.
+
+Remaining WX endpoints: 1
