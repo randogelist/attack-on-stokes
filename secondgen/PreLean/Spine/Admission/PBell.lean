@@ -24,7 +24,8 @@ theorem PFunctional_bell_jet (I : Finset Index) (p : Poly)
   unfold PFunctional
   apply Finset.sum_congr rfl
   intro i hi
-  rw [A2.canonical_bell_jet (hchart i hi) (hg i hi) m]
+  exact congrArg (fun w : ℂ => gradient p i * w)
+    (A2.canonical_bell_jet (hchart i hi) (hg i hi) m)
 
 /-- Differentiation commutes with the fixed finite linear pairing. -/
 theorem iteratedDeriv_PFunctional (I : Finset Index) (p : Poly)

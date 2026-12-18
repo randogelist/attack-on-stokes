@@ -2,6 +2,7 @@ import PreLean.Spine.Admission.PArithmetic
 import PreLean.Spine.Admission.PMoments
 import PreLean.Spine.Admission.PGram
 import PreLean.Spine.Admission.PBell
+import PreLean.Spine.Admission.PDerivative
 import PreLean.Spine.Admission.PResolvent
 import PreLean.Spine.Admission.PVariation
 import PreLean.Foundations.A1EulerHomogeneous
@@ -43,13 +44,15 @@ theorem radial_homogeneous (I : Finset Index) (q : MvPolynomial (↥I) ℚ)
 theorem gradient_of_beta_zero (I : Finset Index) (p : Poly) (h : ∀ n, beta I p n = 0) :
     ∀ i ∈ I, gradient p i = 0 := by
   have hrow (n : ℕ) : (∑ i ∈ I, gradient p i * (GP.feature i.1 i.2 n : ℂ)) = 0 := by
-    apply (mul_eq_zero.mp (show (GP.weight n : ℂ) *
-        (∑ i ∈ I, gradient p i * (GP.feature i.1 i.2 n : ℂ)) = 0 from ?_)).resolve_left
+    have he : (GP.weight n : ℂ) *
+        (∑ i ∈ I, gradient p i * (GP.feature i.1 i.2 n : ℂ)) = beta I p n := by
+      unfold beta
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl ?_
+      intro i _
+      rw [Complex.ofReal_mul, mul_left_comm]
+    exact (mul_eq_zero.mp (he.trans (h n))).resolve_left
       (Complex.ofReal_ne_zero.mpr (GP.weight_pos n).ne')
-    rw [← h n, Finset.mul_sum]
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    rw [Complex.ofReal_mul, mul_left_comm]
   have hr := gp_separation I (fun i => (gradient p i).re) (fun n => by
     simpa only [Complex.re_sum, Complex.re_mul_ofReal, Complex.zero_re] using
       congrArg Complex.re (hrow n))
@@ -68,6 +71,7 @@ theorem shifted_vanishing_iff (I : Finset Index) (p : Poly) :
     intro r
     rw [← shifted_moment, h]
   · intro h r
+    unfold PFunctional
     exact Finset.sum_eq_zero fun i hi => by rw [h i hi, zero_mul]
 
 theorem exists_detecting_shift (I : Finset Index) (p : Poly)
@@ -80,6 +84,14 @@ theorem exists_detecting_shift (I : Finset Index) (p : Poly)
   intro r
   by_contra hne'
   exact h ⟨r, hne'⟩
+
+/-- A nonzero supported gradient yields a shifted line with nonzero first derivative. -/
+theorem exists_shift_with_nonzero_deriv {I : Finset Index} {p : Poly}
+    (hp : SupportedOn I p) (hg : ∃ i ∈ I, gradient p i ≠ 0) :
+    ∃ r : ℕ, deriv (fun t : ℂ =>
+      MvPolynomial.aeval (fun i => zetaJet i + t * shiftedJet r i) p) 0 ≠ 0 := by
+  obtain ⟨r, hr⟩ := exists_detecting_shift I p hg
+  exact ⟨r, ((pFunctional_hasDerivAt hp (shiftedJet r)).deriv).trans_ne hr⟩
 
 /-- A6 packages the response sequence as an absolutely summable atomic transform. -/
 def pAtoms (I : Finset Index) (p : Poly) : A6.AtomicData where
@@ -95,8 +107,7 @@ theorem pTransform_series (I : Finset Index) (p : Poly) (z : ℂ) (hz : ‖z‖ 
   rw [A6.atomicTransform_eq_tsum _ _ hz]
   apply tsum_congr
   intro r
-  rw [shifted_moment]
-  rfl
+  exact congrArg (fun a : ℂ => a * z ^ r) (shifted_moment I p r).symm
 
 /-- A8 realizes the same transform by a heat integral, with the negative ray convention. -/
 theorem pTransform_heat (I : Finset Index) (p : Poly) (z : ℂ) (hz : ‖z‖ < 1) :
