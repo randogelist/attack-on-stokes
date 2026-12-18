@@ -26,6 +26,10 @@ P_ADMISSION is frozen as an external strategic identity, not as a proved theorem
 - Existing Royal Court/KINGS donor evidence is scoped to its exact historical source and does not verify CS08.
 - The FDSP₂ R4 pass is reported in later documentation, but its request-bound receipt and exact transitive source closure have not been reconciled here. Parent native evidence for this integration remains UNKNOWN.
 
+## External P_ADMISSION bridge
+
+[P_ADMISSION_GP_HVR_COMPATIBILITY.md](P_ADMISSION_GP_HVR_COMPATIBILITY.md) derives a finite-dimensional attachment: the q=0 S03 HVR moment sequence yields a block-Hankel Gram Kᶜ on the secondgen P coordinates; A_c(t)≥1 gives Kᶜ⪰K⁰, so the existing canonical GP strict-Gram cutoff implies strict positivity of Kᶜ. The same P-functional has canonical and HVR-weighted Riesz representatives related by an explicit Gram transport. This remains an on-paper bridge; it does not prove that the P-functional is an FDSP deformation derivative, that relations persist, or that the relation ideal is zero. No source module or native verification is claimed.
+
 ## Non-promotions
 
 This freeze does not:
