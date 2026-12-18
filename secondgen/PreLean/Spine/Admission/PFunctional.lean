@@ -59,7 +59,17 @@ theorem PFunctional_add_tangent (I : Finset Index) (p : Poly)
     (h₁ h₂ : Index → ℂ) :
     PFunctional I p (fun i => h₁ i + h₂ i) =
       PFunctional I p h₁ + PFunctional I p h₂ := by
-  simp [PFunctional, add_mul, Finset.sum_add_distrib]
+  classical
+  simp only [PFunctional]
+  calc
+    (∑ i ∈ I, gradient p i * (h₁ i + h₂ i)) =
+        ∑ i ∈ I, (gradient p i * h₁ i + gradient p i * h₂ i) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [mul_add]
+    _ = (∑ i ∈ I, gradient p i * h₁ i) +
+        (∑ i ∈ I, gradient p i * h₂ i) := by
+          rw [Finset.sum_add_distrib]
 
 /-- The P-functional is homogeneous in the tangent direction. -/
 theorem PFunctional_smul_tangent (I : Finset Index) (p : Poly)
