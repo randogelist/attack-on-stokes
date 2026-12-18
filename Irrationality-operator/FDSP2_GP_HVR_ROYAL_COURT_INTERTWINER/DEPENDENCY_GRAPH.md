@@ -1,0 +1,49 @@
+# S01–S08 dependency graph
+
+## Directed dependency graph
+
+S01 FDSP₂ mixed jets
+  ├──> S02 GP q-derived measures
+  │       └──> S03 positive matrix HVR resolvents
+  │                 └──> S04 exact common moment/resolvent intertwiner
+  │
+  └──> S05 auxiliary coefficient-resolvent pole filtration
+            └──> S06 tail coefficient rank
+
+S01 + S04 + S06
+  └──> S07 Royal Court enhanced independence
+            └──> S08 public conditional closure
+
+## Bridge contracts
+
+| Bridge | Exact implication | Evidence boundary |
+|---|---|---|
+| B01 | S01 mixed specialization = S02 derived GP moment | Exact series identity; convergence and normalization proof required |
+| B02 | S02 moment = S03 HVR Taylor coefficient | Exact matrix-moment identity; positivity and analytic expansion required |
+| B03 | S05 pole filtration = enhanced coefficient hierarchy | Local principal-part identity; analytic continuation required |
+| B04 | S05 + FDSP₂ ordinary prime rows ⇒ S06 tail rank | Conditional on exact parent prime-row theorem |
+| B05 | S06 tail rank + binary unisolvence ⇒ S07 nowhere-density | Full-carrier finite-product statement only |
+| B06 | S07 nowhere-density + generic CS04 fusion ⇒ perfect independent family | Reuse existing generic fusion source; native verification separate |
+| B07 | S01–S07 ⇒ S08 root theorem | Numerical specialization independence only |
+
+## Two resolvents — non-identification rule
+
+1. **Code-dependent GP/HVR resolvent**
+   \[
+   G_{c,q,\Lambda}(z)=\int (t-z)^{-1}\,dM_{c,q,\Lambda}(t),
+   \quad \operatorname{supp}M\subseteq[0,1].
+   \]
+   Its moments recover the code-dependent FDSP₂ specializations.
+
+2. **Auxiliary coefficient-generating resolvent**
+   \[
+   H_{\chi,k,m}(z)=\sum_{j\geq0}L^{(m)}(2k+2j+3,\chi)z^j
+   =\sum_{n\geq1}\frac{\chi(n)(-\log n)^m n^{-(2k+3)}}{1-z/n^2}.
+   \]
+   Its poles at z=n² separate the digit-response coefficient rows.
+
+These are not equal objects. The bridge uses the fact that their respective moments/coefficients encode the same S01 coordinate through different transforms.
+
+## No shortcut to differential independence
+
+Algebraic independence over K of numerical mixed-jet values does not imply differential-algebraic independence of analytic germs over C(s,t) without an additional coefficient-field/specialization theorem. That transfer is outside S01–S08.
