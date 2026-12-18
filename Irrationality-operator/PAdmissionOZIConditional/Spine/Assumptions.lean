@@ -1,4 +1,5 @@
 import PAdmissionOZIConditional.Spine.ArithmeticBridge
+import PAdmissionOZIConditional.Spine.AlgebraicReceiver
 
 namespace PAdmissionOZIConditional
 
@@ -6,8 +7,9 @@ namespace PAdmissionOZIConditional
 DUMMY assumption ledger.
 
 The C₀ → B analytic bridge, the rational phase-collapse identity,
-and B → A₀ contradiction are actual Lean theorems. Only the following
-three external mathematical inputs are supplied for the DUMMY instance.
+B → A₀ contradiction, and minimal-polynomial composition are theorem
+declarations. Only the two external analytic/arithmetic inputs remain
+axiomatic in this conditional test.
 -/
 
 /-- CX: cofinal zero-free continuation of the fixed KINGS product.
@@ -18,9 +20,5 @@ axiom CX_STRONG_POLYNOMIAL_KGRH_ZERO_FREE_COFINAL :
 /-- CX: fixed-modulus untwisted KINGS PNT-AP residue-one provider. -/
 axiom CX_UNTWISTED_KINGS_PNT_AP :
   UntwistedKINGS_PNT_AP
-
-/-- AX: minimal-polynomial composition for the odd-zeta polynomial carrier. -/
-axiom AX_MINIMAL_POLYNOMIAL_COMPOSITION :
-  MinimalPolynomialComposition
 
 end PAdmissionOZIConditional
