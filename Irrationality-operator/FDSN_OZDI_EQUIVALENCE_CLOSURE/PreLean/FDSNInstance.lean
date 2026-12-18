@@ -143,4 +143,22 @@ theorem actualFDSN_implies_OZDI
   exact (actualFDSN_rationalShadow_iff_OZDI
     ω b σ c hb t₀ ht₀ hCX).mp hQ
 
+
+/-- Exact finite-point value of the selected untwisted FDSP2 jet
+as a weighted Dirichlet series. The weight A(t/n²) is retained. -/
+theorem fdsnOddJet_value_eq_weighted_LSeries
+    (b : ℕ) (σ : ℝ) (c : FrontdoorCode b σ)
+    (hb : 2 ≤ b) (k m : ℕ) (t₀ : ℝ) (ht₀ : 0 < t₀) :
+    jetValue untwisted (weightFunction b c.val)
+      (fdsnOddJetSlice t₀ ht₀ (k,m)) 0 =
+    LSeries
+      (twistedCoeff untwisted (weightFunction b c.val)
+        (((2*k+3 : ℕ) : ℂ)) (t₀ : ℂ) m 0) 0 := by
+  have hA := weight_entire hb c.property
+  have hs : 1 < ((0 : ℂ) + ((2*k+3 : ℕ) : ℂ)).re := by
+    norm_num
+  simpa [jetValue, fdsnOddJetSlice, iteratedDeriv_zero] using
+    mixed_eval untwisted hA
+      (((2*k+3 : ℕ) : ℂ)) (t₀ : ℂ) m 0 (s := 0) hs
+
 end FDSNOZDIFaithfulSpecialization
