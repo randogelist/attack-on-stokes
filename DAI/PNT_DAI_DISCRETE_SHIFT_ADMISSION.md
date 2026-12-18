@@ -160,3 +160,37 @@ Then:
 The shift indices may depend on the finite support I. No uniform fixed list of shifts for all polynomial supports is claimed.
 
 No Lean compilation, worker submission, or evidence promotion is claimed.
+
+
+## 8. Finite support-dependent detector — only finitely many AHVR shifts are needed
+
+Let d=|I|. Tail totality says:
+  span_C{S^a Z|_I:a≥1}=C^I.
+
+By finite-dimensional linear algebra, there exist d indices
+  1≤a_1<...<a_d
+such that the d×d matrix
+  A_I[j,i]=ζ^(m_i)(2k_i+2a_j+3)
+is invertible.
+
+For the relation gradient vector g:
+  (D_P(a_j))_(j=1)^d=A_I g.
+
+Therefore the finite system
+  D_P(a_j)=0, j=1,...,d
+already implies g=0.
+
+This is a useful proof-engineering refinement:
+- the receiver does not need every positive shift;
+- it does not need a uniform shift bound over all polynomial supports;
+- for each fixed relation P, it needs only d real AHVR evaluations;
+- the selected shifts may depend on the finite support I.
+
+The AHVR provider target can therefore be stated supportwise:
+  for each finite I, choose an invertible shift block A_I;
+  for every relation P supported on I, prove the d selected AHVR
+  responses D_P(a_j) vanish.
+
+The determinant/nonvanishing is unconditional on paper by shift-tail totality. The relation-sensitive vanishing at those selected shifts remains open and equivalent to the full admission after the detector is applied.
+
+No claim is made that the first d consecutive shifts always give an invertible matrix. Only existence of a support-dependent d-element subset is established.
