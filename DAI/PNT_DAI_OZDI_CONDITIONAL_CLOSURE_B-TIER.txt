@@ -3496,3 +3496,134 @@ The existing conditional receiver remains unchanged:
 
 No endpoint is promoted from WX to BX by this source preparation.
 Remaining WX endpoints: 3
+
+
+================================================================================
+50. P_ADMISSION MANGOLDT MOMENT-TEST AND SCALAR STIELTJES BRIDGE
+================================================================================
+
+Detailed derivation:
+  DAI/P_ADMISSION_MANGOLDT_MOMENT_HVR_DERIVATION.md
+
+50.1 EXACT FINITE P-FUNCTIONAL IDENTITY
+
+Secondgen.Admission and CX01OZDI use the same:
+  Index = ℕ×ℕ;
+  Poly = MvPolynomial Index ℚ;
+  zeta coordinate Z_(k,m)=iteratedDeriv m riemannZeta (2*k+3).
+
+After unfolding their coordinate and evaluation definitions, their
+evaluated gradients agree.
+
+For canonical principal moment data D define the moment-test vector:
+  v_s^D(k,m)=(-1)^m D.moment(m,s+2k+3).
+
+Then the exact finite identity is:
+  pGradientMomentCombination(D,P,s)
+    = Secondgen.Admission.PFunctional(P.vars,P,v_s^D).
+
+This identity is independent of the relation hypothesis and uses
+the same evaluated gradient. It is an exact algebraic attachment
+of the PNT-DAI receiver to frozen P_ADMISSION.
+
+Terminology correction:
+  v_s^D is a distinguished moment-test vector.
+It is NOT yet an admissible FDSP deformation tangent. The chain
+rule does not imply PFunctional(P,v_s^D)=0 from P(Z)=0 at one point.
+That would require actual relation persistence along a deformation
+with derivative v_s^D, or a separate analytical annihilation theorem.
+
+50.2 MANGOLDT-WEIGHTED MEASURE
+
+Define:
+  μ_Λ=Σ_(n≥1)Λ(n)n^(-3)δ_(n^(-2),log n).
+
+It is a finite positive atomic measure. For each fixed m, its
+logarithmic moment is finite by absolute convergence of the
+von-Mangoldt Dirichlet series after logarithmic multiplication.
+
+For Re(w)>1:
+  D.moment(m,w)=Σ_(n≥1)Λ(n)(log n)^m n^(-w).
+
+Thus:
+  (-1)^m D.moment(m,s+2k+3)
+    =∫t^(k+s/2)(-x)^m dμ_Λ.
+
+For:
+  G_P(t,x)=Σ_(k,m)g_(k,m)t^k(-x)^m,
+we obtain:
+  pGradientMomentCombination(D,P,s)
+    =∫t^(s/2)G_P(t,x)dμ_Λ.
+
+This is the Mangoldt Mellin representation of the P-functional
+on the moment-test vector.
+
+50.3 SCALAR STIELTJES TRANSFORM
+
+Define:
+  R_(P,Λ)(w)=∫[t/(1-wt)]G_P(t,x)dμ_Λ, |w|<1.
+
+Uniform geometric expansion on compact subdisks and finite
+logarithmic moments justify termwise integration:
+  R_(P,Λ)(w)=Σ_(r≥1)w^(r-1)M_P(2r).
+
+This is a scalar Stieltjes transform of a generally complex finite
+measure. It is not automatically a Herglotz function because G_P
+need not be nonnegative or real-valued. It is also not identified
+with the S03 matrix HVR or external AHVR zero-counting resolvent.
+
+50.4 PRIME COEFFICIENT / PFA RESIDUE CONNECTION
+
+The DAI PFA coefficient and Mangoldt coefficient are:
+  b_P(n-1)=Σ_(k,m)g_(k,m)(-log n)^m n^(-(2k+3));
+  pGradientDirichletCoeff(P,n)=Λ(n)b_P(n-1).
+
+The separate DAI PFA resolvent:
+  H_P(z)=Σ_(n≥1)b_P(n-1)/(1-z/n²)
+has residue:
+  Res_(z=n²)H_P(z)=-n²b_P(n-1).
+
+PNT-DAI annihilation plus exact Dirichlet uniqueness gives
+  Λ(n)b_P(n-1)=0.
+At primes p, Λ(p)=log p≠0, so the prime-index residues vanish.
+
+50.5 STRICT RESOLVENT NON-IDENTIFICATION CORRECTION
+
+The prime-square residues just identified belong to the DAI PFA
+resolvent H_P(z). They are not automatically residues of the
+FDSP₂ frozen S05 auxiliary coefficient resolvent. Likewise
+R_(P,Λ) is not automatically the S03 matrix HVR.
+
+The exact common data are the evaluated P-gradient and b_P
+coefficient family. A separately proved coefficient/measure
+intertwiner is required before identifying these distinct
+resolvents. The prime coefficient conclusion can feed the DAI
+prime receiver without claiming an S05 theorem.
+
+50.6 REMAINING ANALYTICAL FRONTIER
+
+The exact open implication remains:
+  CX_PNT (explicit selected hypotheses)
+    -> for every P with P(Z)=0,
+       pGradientMomentCombination(D,P,s)=0
+       for every Re(s)>1.
+
+The measure identity, scalar Stieltjes representation, canonical
+moment reconstruction, and coefficient recovery do not prove
+this relation-sensitive annihilation. Nor does the chain rule
+turn a one-point relation into persistence along v_s^D.
+
+The two possible routes remain distinct:
+  (A) construct v_s^D as an actual admissible tangent and prove
+      relation persistence/stationarity;
+  (B) derive direct analytical annihilation from the selected
+      RH/PNT/AHVR assumptions and P(Z)=0.
+
+Neither route is closed.
+
+No new Lean module, Lake registration, worker submission, or
+native verification is claimed. The historical generic receiver
+pass remains pinned to its earlier exact source revision; the
+Joint* direct route remains source-only pending its own worker audit.
+
+Remaining WX endpoints: 3
