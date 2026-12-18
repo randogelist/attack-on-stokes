@@ -5,9 +5,9 @@ import Mathlib.Topology.Algebra.InfiniteSum.Basic
 /-!
 # A6 — Complex atomic Stieltjes transforms
 
-The finite kernel is accompanied by a countable absolutely summable
-atomic-data interface. On each closed subdisk |z|≤r<1, the denominator
-bound gives a summable uniform majorant.
+Countable absolutely summable atomic data gives a locally uniformly
+convergent transform on the unit disk. Repeated locations are permitted;
+pole residues use the aggregate mass at each distinct location.
 -/
 
 noncomputable section
@@ -16,16 +16,13 @@ open scoped BigOperators
 namespace Secondgen.Foundations.A6
 
 def transform {ι : Type*} (s : Finset ι)
-    (weight location : ι → ℂ) (z : ℂ) : ℂ :=
-  ∑ i ∈ s, weight i / (1 - z * location i)
+    (weight : ι → ℂ) (location : ι → ℝ) (z : ℂ) : ℂ :=
+  ∑ i ∈ s, weight i / (1 - z * (location i : ℂ))
 
 def moment {ι : Type*} (s : Finset ι)
-    (weight location : ι → ℂ) (j : ℕ) : ℂ :=
-  ∑ i ∈ s, weight i * location i ^ j
+    (weight : ι → ℂ) (location : ι → ℝ) (j : ℕ) : ℂ :=
+  ∑ i ∈ s, weight i * (location i : ℂ) ^ j
 
-/-- Countable complex atomic data with locations in [0,1] and
-absolutely summable weights. Repeated locations are permitted; residues
-must use the combined weight of each distinct atom. -/
 structure AtomicData where
   weight : ℕ → ℂ
   location : ℕ → ℝ
@@ -39,7 +36,7 @@ def atomicMoment (μ : AtomicData) (j : ℕ) : ℂ :=
 def atomicTransform (μ : AtomicData) (z : ℂ) : ℂ :=
   ∑' n, μ.weight n / (1 - z * (μ.location n : ℂ))
 
-/-- The elementary denominator estimate on a closed subdisk. -/
+/-- Denominator estimate on a closed subdisk. -/
 def DenominatorBound (r : ℝ) (z : ℂ) (x : ℝ) : Prop :=
   0 ≤ r →
   r < 1 →
@@ -48,11 +45,18 @@ def DenominatorBound (r : ℝ) (z : ℂ) (x : ℝ) : Prop :=
   x ≤ 1 →
   1 - r ≤ ‖(1 : ℂ) - z * (x : ℂ)‖
 
-/-- The corresponding uniform majorant for the atomic transform. -/
-def TransformMajorant (μ : AtomicData) (r : ℝ) (z : ℂ) : Prop :=
+/-- The uniform term majorant implied by the denominator estimate. -/
+def AtomicTermMajorant (μ : AtomicData) (r : ℝ) (z : ℂ) : Prop :=
   0 ≤ r →
   r < 1 →
   ‖z‖ ≤ r →
-  Summable (fun n => ‖μ.weight n‖ / (1 - r))
+  ∀ n,
+    ‖μ.weight n / (1 - z * (μ.location n : ℂ))‖
+      ≤ ‖μ.weight n‖ / (1 - r)
+
+/-- The absolute moment series is summable because locations lie in [0,1]. -/
+def MomentSummability (μ : AtomicData) (j : ℕ) : Prop :=
+  Summable (fun n =>
+    ‖μ.weight n * (μ.location n : ℂ) ^ j‖)
 
 end Secondgen.Foundations.A6
