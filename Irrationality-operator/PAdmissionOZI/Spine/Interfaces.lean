@@ -75,8 +75,16 @@ structure FactorialCofinality where
       ∃ J : ℕ, 2 ≤ J ∧
         ∀ j : ℕ, J ≤ j → q ∣ Nat.factorial j
 
+/-- Every positive denominator divides all sufficiently large
+    factorials; the lower bound two also keeps the KINGS modulus valid. -/
+def natFactorialCofinality : FactorialCofinality where
+  eventually_dvd_factorial := by
+    intro q hq
+    refine ⟨max 2 q, le_max_left _ _, ?_⟩
+    intro j hj
+    exact Nat.dvd_factorial hq (by omega)
+
 structure PNTAbelianProvider (S : ObservableSystem) where
-  factorial : FactorialCofinality
   untwistedAbelianLimit :
     ∀ j : ℕ,
       Tendsto
