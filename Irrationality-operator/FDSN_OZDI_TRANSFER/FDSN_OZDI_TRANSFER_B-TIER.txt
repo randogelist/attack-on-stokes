@@ -228,3 +228,19 @@ polynomial algebra. Any viable recurrence must arise after evaluation,
 from an independently established quotient/module, or from a direct
 character nonvanishing estimate. The sole WX remains evaluation
 faithfulness.
+
+EVALUATED ORBIT MOMENT REDUCTION
+For a finite polynomial P, let b_P be its Dirichlet-convolution
+coefficient sequence. Then G_P(t)=Σ_n b_P(n)n^(-t) is holomorphic
+on Re(t)>-2 and
+c_r(P)=G_P^(r)(0)=Σ_n b_P(n)(-log n)^r.
+Thus propagation is a special logarithmic moment problem:
+Σ_n b_P(n)=0 must force all higher logarithmic moments to vanish.
+All-moment vanishing does imply b_P=0 by analyticity and uniqueness of
+Dirichlet coefficients, hence P=0 by FDSN independence. Zeroth-moment
+vanishing alone does not do so for general complex measures.
+For 0<ρ<2, Cauchy gives |c_r(P)|≤r! M_ρ(P)ρ^(-r), an upper bound
+but not a recurrence. See Spine/EVALUATED_ORBIT_MOMENTS.md.
+The sole WX is now explicitly a special arithmetic logarithmic
+moment-rigidity statement for coefficient sequences b_P arising from
+the odd-zeta derivative generators.
