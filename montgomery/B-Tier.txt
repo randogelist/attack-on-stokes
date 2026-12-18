@@ -4702,3 +4702,57 @@ Even after cutoff removal, an exact correction identity to the PFA
 square-pole functional remains necessary.
 
 No Montgomery endpoint is closed by this transfer.
+
+
+======================================================================
+39. RH-CONDITIONAL PRIME-SIDE CUTOFF REMOVAL FOR SOLOBOLO RATIONAL GRADES
+======================================================================
+
+For the SOLOBOLO Fourier test
+  f_(r,a,l)(t)=Re(C_r/(A+i t)^(r+2)),
+  A=a+l/2, l>=1,
+the Fourier transform against cos(t log n) is
+  integral_R f_(r,a,l)(t)cos(t log n)dt
+    =pi*(log n)^(r+1)n^(-A)/sqrt((2r+2)!).
+
+Thus the principal AHVR finite prime response pairs to
+  -1/sqrt((2r+2)!) sum_(2<=n<=X)
+     Lambda(n)(log n)^(r+1)n^(-(sigma_X+A))
+plus the continuous principal subtraction
+  +1/sqrt((2r+2)!) integral_1^X
+     (log u)^(r+1)u^(-(sigma_X+A))du,
+where sigma_X=1/2+width(X).
+
+For A>1/2, the two terms converge absolutely and uniformly.
+
+The only borderline case A=1/2 is a=0,l=1. Here
+sigma_X+A=1+delta_X, delta_X->0. RH gives
+  psi(x)-x=O(x^(1/2)log^2 x).
+Stieltjes partial summation against
+  x^(-1-delta_X)(log x)^(r+1)
+shows the centered prime-minus-integral tail is
+  O(integral_X^infinity x^(-3/2)(log x)^(r+3)dx
+    +X^(-1/2)(log X)^(r+3)),
+uniformly for delta_X>=0. Hence the cutoff is removable even in
+the borderline case after the principal pole subtraction.
+
+The digamma/Gamma completion correction is integrable against the
+rational test and converges by dominated convergence. The zero-side
+tail is O(T^(-r-1)log T) from the AHVR zero count.
+
+Therefore classical RH suffices for the noncompact AHVR test transfer
+on every fixed SOLOBOLO rational kernel. Finite Gram products reduce
+by partial fractions to the same rational family, with the l-sum
+controlled by the existing positive diagonal Gram majorant.
+
+This supplies a concrete RH-conditional finite SOLOBOLO/AHVR Gram
+identity. It does not by itself identify that Gram with the PFA
+square-pole matrix or force relation-sensitive residues to vanish.
+The remaining bridge is the exact finite PFA-to-SOLOBOLO Gram map.
+
+The full Montgomery maximal PNT is not needed for this fixed finite
+test-family cutoff result; RH plus the explicit prime-density
+subtraction suffices. AM128 may still be useful for uniformity over
+growing grade families, but that is a separate open extension.
+
+No AM128 root is closed by this derivation.
