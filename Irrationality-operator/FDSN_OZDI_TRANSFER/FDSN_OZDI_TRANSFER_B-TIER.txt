@@ -484,3 +484,23 @@ Evidence:
 - no native worker request or Lean execution for this new revision.
 
 Remaining WX endpoints: 1
+
+### 12a. Prime-to-PFA decomposition correction
+
+The prime-indexed coefficient-to-P-functional obligation is now split more accurately in PreLean/Spine/PrimePowerAdmission.lean:
+
+- CofinalQQRHPrimePowerControl: RH + cofinal QQRH + finite AX imply coefficient p (q-1)=0 for every numerical relation p and every prime q.
+- PrimeCoefficientSeparation: finite-support arithmetic statement that vanishing at all primes forces every evaluated gradient coordinate to vanish.
+- coefficient_zero_of_gradient_zero: proved directly from the finite coefficient sum.
+- pfunctional_zero_of_gradient_zero: proved by reducing every term of the P-functional series to zero.
+- pfa_of_cofinal_prime_power_control: composes the two open arithmetic inputs with the two proved coefficient/P-functional reductions.
+
+Thus the nontrivial WX sub-obligations are now separated into:
+(1) deriving prime coefficient vanishing from cofinal QQRH via the principal prime-power moment/explicit-formula route;
+(2) proving finite-support prime coefficient separation by the least-exponent / highest-log-degree asymptotic along unbounded primes.
+
+The previous broad PrimeToPFunctionalRigidity label is superseded by PrimeCoefficientSeparation; it no longer hides the elementary gradient-to-P-functional reduction.
+
+The new correction source remains PREPARED / UNVERIFIED. No Lean build or native worker receipt covers it.
+
+Remaining WX endpoints: 1
