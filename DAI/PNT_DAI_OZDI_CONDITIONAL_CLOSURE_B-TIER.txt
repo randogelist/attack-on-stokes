@@ -3408,11 +3408,19 @@ Historical verified scope:
   worker leaner-e-01, compiler exit 0, no sorryAx in exact dependency closure.
 This pass covers the generic conditional receiver under explicit reconstruction, summability, prime-row and PNT_DAI assumptions. It does not prove PNT_DAI.
 
-Newer source-only route:
+Newer source-only route (Lake opt-in targets):
   JointMomentBackend.lean;
   JointPrimeDetector.lean;
   JointPrimeRows.lean;
   JointClosure.lean;
+  JointConverseCore.lean;
+  JointProjections.lean;
+  JointConsequences.lean.
+  BKQRH_OZI/lakefile.toml registers:
+    PNTDAIOZDIJointClosure
+      target +PNTDAIOZDIJointClosure:leanArts
+    PNTDAIOZDIFutureEndpoints
+      target +PNTDAIOZDIFutureEndpoints:leanArts
   JointConverseCore.lean;
   JointConsequences.lean.
 It derives canonical reconstruction/summability and uses direct prime detection, reducing the canonical closure to CX_PNT_DAI alone. JointPrimeRows.lean separately derives PrimeRowsIndependent by leading-index dominance and cofinal primes, so the generic receiver's prime-row input also has a source-level non-CX provider. Native build and axiom audit for these Joint* modules remain UNKNOWN.
