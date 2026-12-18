@@ -10,14 +10,14 @@ It collects:
 * finite-slope QQRH theorem instances A39-A42 and A46 from the pinned
   RemoteQQRH source packet;
 * the von-Mangoldt divisor identity A16 from Mathlib;
-* the separate explicit classical-RH CX input;
+* the explicit classical-RH CX input;
 * cofinal QQRH derived from RH through
   RHMaster.rh_iff_cofinalSlopeQQRH;
-* the existing OZDI <-> P-functional-annihilation structural receiver.
+* the existing natural-index OZDI ↔ P-functional-annihilation receiver.
 
 Cofinal QQRH is not a second independent CX. The finite slope entries
-are theorem donors, not local axioms. FDSP2 and AHVR remain optional
-research sources and are not needed by this minimal PFA capstone.
+are theorem donors, not local axioms. FDSP2 and AHVR are optional
+research routes and are not required by this minimal PFA capstone.
 
 The remaining relation-sensitive transfer is RH/cofinal-QQRH -> PFA.
 No PFA or OZDI statement is assumed.
