@@ -132,3 +132,7 @@ globs = [
 [[lean_lib]]
 name = "KGRHStrongEndpoint"
 roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.StrongAll"]
+# Actual arithmetic RR primitive receiver and its reduction to KGRH-STRONG.
+[[lean_lib]]
+name = "KGRHActualRRPrimitive"
+roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.ActualRRPrimitive"]
