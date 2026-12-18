@@ -321,3 +321,23 @@ imply local boundedness at the explicit square poles. A custom CX asserting
 that boundedness for every relation would be OZDI-strength and cannot be
 smuggled in as a standard literature input.
 See Spine/P_FUNCTIONAL_RECEIVER.md.
+
+HERGLOTZ / HERMITE-BIEHLER TEST
+Let S(z)=sin(π√z)/(π√z)=Π_(N≥1)(1-z/N²) and T_P=S H_P.
+Then T_P is real entire when b_P is real and ℓ¹. The quotient H_P=T_P/S
+has residue -N²b_P(N-1) at N².
+For real coefficients, H_P is Herglotz iff every b_P(n)≥0; it is
+anti-Herglotz iff every b_P(n)≤0. This follows both from the sign of
+Im(1/(1-z/N²)) in the upper half-plane and the fixed sign of atoms in
+the Herglotz representation. The general gradient sequence can have
+mixed signs, so this does not cover arbitrary relations. Moreover,
+Herglotz functions are allowed to have real poles; the property alone
+does not give the boundary boundedness needed for residue recovery.
+The Hermite-Biehler theorem applies to E_P=S+iT_P only after proving
+its zero-location/interlacing or equivalent upper-half-plane inequality.
+The old dual weak-HB route requires both S(1+iH_P) and S(1-iH_P)
+to satisfy the weak reflection inequalities; together these force
+|1+iH_P|=|1-iH_P|, hence Im H_P=0 and H_P constant. Those two
+inequalities are not consequences of the standard theorem and remain
+to be derived from an independent CX or coefficient structure.
+See Spine/HERMITe_BIEHLER_HERGlOTZ_TEST.md.
