@@ -9300,3 +9300,83 @@ New candidate obligations:
   PFA_SQUARE_POLE_TRANSFER.
 
 No endpoint is closed and no evidence is promoted.
+
+
+================================================================================
+83. THIRTY-FIRST-PASS CROSS-INFERENCE — PFA AS A COMPACT ARITHMETIC MOMENT PROBLEM
+================================================================================
+
+Define the finite complex atomic measure on [0,1]
+  mu_P = sum_(n>=1) b_P(n-1) delta_(1/n^2).
+The coefficient sequence is absolutely summable because P has finite
+support and b_P(n-1)=O((log n)^M/n^3). Hence mu_P is a finite complex
+Borel measure.
+
+Its moments are exactly
+  integral x^j dmu_P(x)
+    = sum_(n>=1)b_P(n-1)n^(-2j)
+    = F_P(2j).
+Its Stieltjes/resolvent transform is
+  integral (1-z*x)^(-1) dmu_P(x)
+    = H_P(z), for z outside the reciprocal-square pole set.
+Thus the even-shift generating identity is the compact moment expansion
+of the canonical P-functional.
+
+By the determinacy of finite complex measures on [0,1],
+  F_P(2j)=0 for every j>=0
+  iff mu_P=0
+  iff b_P(N)=0 for every N
+  iff H_P is identically zero off its poles.
+One route to determinacy: vanishing of all moments gives zero pairing
+with every polynomial; polynomials are uniformly dense in C([0,1]);
+therefore the measure pairs to zero with every continuous function.
+Because the atoms 1/n^2 are distinct and isolated away from the sole
+accumulation point 0, mu_P=0 forces each atomic mass b_P(n-1)=0.
+
+OPERATOR FORM
+
+On C([0,1]), let S be multiplication by x. Then ||S||<=1 and
+  F_P(2j)=int S^j 1 dmu_P,
+  H_P(z)=int (I-zS)^(-1)1 dmu_P.
+Thus the PFA receiver is a resolvent matrix element for a compact
+arithmetic spectrum {1/n^2} union {0}. The shift orbit is generated
+by the powers S^j.
+
+CROSS-BRANCH AM128/AHVR TARGET
+
+The exact new task is an arithmetic-to-zero-side spectral intertwiner
+for this compact multiplication model:
+  U S = T U,
+where T is the appropriate operator on the AHVR/Montgomery spectral
+carrier, and U maps the arithmetic coefficient functional mu_P to
+the registered zero-side grade/test. It must preserve the resolvent
+matrix element, not merely one fixed moment:
+  int (I-zS)^(-1)1 dmu_P
+    = corresponding AHVR zero-side resolvent pairing.
+
+The current AM128 carrier is built from the common low-zero lattice
+Z_H(t)=sum w_H(gamma)e^(i gamma t), while S has real compact spectrum
+1/n^2. No direct operator equivalence is presently established. A
+candidate U may require a Mellin/Laplace transform and the AHVR
+prime-power response as an intermediate representation. The exact
+prime-power transform M_P is not itself mu_P; the Mangoldt multiplier
+must be accounted for in U.
+
+This reframes the cross-branch task from matching an infinite list of
+scalar shifts to constructing one resolvent-preserving operator
+intertwiner. It is a sharper target, not a proof of PFA from RH or
+Montgomery. The relation P(Z)=0 still does not imply mu_P=0.
+
+Proposed endpoint:
+  ARITHMETIC_COMPACT_RESOLVENT_TO_AHVR_INTERTWINER.
+
+Sub-obligations:
+  (1) exact finite measure and moment/resolvent identities;
+  (2) identify the AHVR spectral carrier and its operator T;
+  (3) construct U with US=TU on a dense core;
+  (4) preserve the P-dependent resolvent pairing and square-pole
+      boundary behavior;
+  (5) derive the relation-sensitive vanishing from the actual
+      arithmetic/spectral hypotheses, without assuming PFA/OZDI.
+
+No endpoint is closed and no evidence is promoted.
