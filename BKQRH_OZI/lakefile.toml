@@ -133,17 +133,17 @@ globs = ["BKQRH_DUAL_HB.main", "BKQRH_DUAL_HB.Spine.B01_NativeReceiver", "BKQRH_
 [[lean_lib]]
 name = "FDSN_OZDI_TRANSFER_PreLean"
 srcDir = "../Irrationality-operator"
-roots = ["FDSN_OZDI_TRANSFER.PreLean.main"]
+roots = ["FDSN_OZDI_TRANSFER.PreLean.main", "FDSN_OZDI_TRANSFER.PreLean.Framework.main"]
 globs = [
   "FDSN_OZDI_TRANSFER.PreLean.main",
   "FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence",
   "FDSN_OZDI_TRANSFER.PreLean.Spine.RHInterface",
   "FDSN_OZDI_TRANSFER.PreLean.AdmissionCheck",
   "FDSN_OZDI_TRANSFER.PreLean.AX_main",
-  "FDSN_OZDI_TRANSFER.PreLean.RH_CofinalQQRH_To_OZDI",
   "FDSN_OZDI_TRANSFER.PreLean.Spine.SelectedAXInputs",
-  "FDSN_OZDI_TRANSFER.PreLean.Spine.PrimePowerMoments",
-  "FDSN_OZDI_TRANSFER.PreLean.Spine.PrimePowerAdmission",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.main",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.AnalyticalArithmeticClosure",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.AdmissionCheck",
 ]
 
 
@@ -193,18 +193,6 @@ globs = [
   "FDSP2_HYPERTRANSCENDENCE.Spine.+",
 ]
 
-
-# OZDI analytical-arithmetic closure: parent checkpoint above P-admission.
-# Opt-in only; defaultTargets remain unchanged.
-[[lean_lib]]
-name = "OZDIAnalyticalArithmeticClosure"
-srcDir = "../Irrationality-operator"
-roots = ["FDSN_OZDI_TRANSFER.PreLean.Framework.main"]
-globs = [
-  "FDSN_OZDI_TRANSFER.PreLean.Framework.main",
-  "FDSN_OZDI_TRANSFER.PreLean.Framework.AnalyticalArithmeticClosure",
-  "FDSN_OZDI_TRANSFER.PreLean.Framework.AdmissionCheck",
-]
 
 # Pinned QQRH/RH equivalence source packet. Opt-in dependency library;
 # the existing verification receipt is for this exact upstream revision.
