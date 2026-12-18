@@ -1,6 +1,9 @@
 import PreLean.Spine.Admission.PArithmetic
 import PreLean.Spine.Admission.PMoments
 import PreLean.Spine.Admission.PGram
+import PreLean.Spine.Admission.PBell
+import PreLean.Spine.Admission.PResolvent
+import PreLean.Spine.Admission.PVariation
 import PreLean.Foundations.A1EulerHomogeneous
 import PreLean.Foundations.A6AtomicStieltjes
 import PreLean.Foundations.A8HeatResolvent

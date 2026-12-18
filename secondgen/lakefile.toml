@@ -90,5 +90,8 @@ globs = [
   "PreLean.Spine.Admission.PRank",
   "PreLean.Spine.Admission.PGram",
   "PreLean.Spine.Admission.PMoments",
+  "PreLean.Spine.Admission.PBell",
+  "PreLean.Spine.Admission.PResolvent",
+  "PreLean.Spine.Admission.PVariation",
   "PreLean.Spine.Admission.PLinks",
 ]

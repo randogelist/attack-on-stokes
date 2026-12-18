@@ -1,6 +1,6 @@
 import PreLean.Spine.Admission.PAtoms
 import PreLean.Foundations.A7HausdorffMoments
-import Mathlib.Analysis.Normed.Operator.Bilinear
+import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Topology.Algebra.InfiniteSum.Module
 import Mathlib.Topology.ContinuousMap.Compact
@@ -44,18 +44,24 @@ private theorem isolation (n : ℕ) :
 theorem gp_moment_unique (b : ℕ → ℂ) (hb : Summable (fun n => ‖b n‖))
     (hm : ∀ r : ℕ, (∑' n : ℕ, b n * (point n : ℂ) ^ r) = 0) :
     ∀ n : ℕ, b n = 0 := by
-  let E : ℕ → TestFunctional := fun n => b n • ContinuousMap.evalCLM ℂ (gpPoint n)
-  have he : Summable E := by
-    refine Summable.of_norm_bounded hb ?_
-    intro n
-    apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
-    intro f
-    change ‖b n * f (gpPoint n)‖ ≤ ‖b n‖ * ‖f‖
+  have bound (f : TestSpace) (n : ℕ) : ‖b n * f (gpPoint n)‖ ≤ ‖b n‖ * ‖f‖ := by
     rw [norm_mul]
     exact mul_le_mul_of_nonneg_left (f.norm_coe_le_norm _) (norm_nonneg _)
-  let L : TestFunctional := ∑' n, E n
-  have happ (f : TestSpace) : L f = ∑' n, b n * f (gpPoint n) :=
-    (ContinuousLinearMap.apply ℂ ℂ f).map_tsum he
+  have hs (f : TestSpace) : Summable (fun n => b n * f (gpPoint n)) :=
+    Summable.of_norm_bounded (hb.mul_right ‖f‖) (bound f)
+  let T : TestSpace →ₗ[ℂ] ℂ :=
+    { toFun := fun f => ∑' n, b n * f (gpPoint n)
+      map_add' := by
+        intro f g
+        simp only [ContinuousMap.add_apply, mul_add, (hs f).tsum_add (hs g)]
+      map_smul' := by
+        intro a f
+        simp only [RingHom.id_apply, ContinuousMap.smul_apply, smul_eq_mul]
+        rw [← tsum_mul_left]
+        exact tsum_congr fun n => mul_left_comm _ _ _ }
+  let L : TestFunctional := T.mkContinuous (∑' n, ‖b n‖) fun f =>
+    tsum_of_norm_bounded (hb.hasSum.mul_right ‖f‖) (bound f)
+  have happ (f : TestSpace) : L f = ∑' n, b n * f (gpPoint n) := rfl
   have hL : VanishesOnMonomials L := by
     intro r
     rw [happ]

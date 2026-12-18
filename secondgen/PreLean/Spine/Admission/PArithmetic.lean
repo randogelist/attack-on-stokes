@@ -20,7 +20,7 @@ private theorem shifted_term (k m r n : ℕ) :
   have hn : 0 ≤ (n : ℝ) + 1 := by positivity
   simp only [GP.weight, GP.feature, point, Complex.ofReal_mul, Complex.ofReal_div,
     Complex.ofReal_pow, Complex.ofReal_neg, Complex.ofReal_log hn, Complex.ofReal_add,
-    Complex.ofReal_natCast, Complex.ofReal_one, Nat.cast_add, Nat.cast_one]
+    Complex.ofReal_natCast, Complex.ofReal_one, Nat.cast_succ]
   rw [div_pow, one_pow, div_mul_div_comm, div_mul_div_comm, one_mul, mul_one,
     ← pow_mul, ← pow_add, ← pow_add, show 3 + 2 * k + 2 * r = 2 * (k + r) + 3 by ring,
     neg_eq_neg_one_mul, mul_pow, mul_div_assoc]

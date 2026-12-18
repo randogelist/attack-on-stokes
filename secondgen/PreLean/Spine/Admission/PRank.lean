@@ -28,7 +28,7 @@ theorem gp_separation (I : Finset Index) (c : Index → ℝ)
     · have he : ((2 * i.1 : ℕ) : ℝ) = ((2 * j.1 : ℕ) : ℝ) := congrArg Prod.fst h
       have he' : 2 * i.1 = 2 * j.1 := by exact_mod_cast he
       omega
-    · exact congrArg Prod.snd h
+    · exact congrArg (fun x : ℝ × ℕ => x.2) h
   have hv : A5.VanishesOnUnboundedRows I d α Prod.snd Set.univ := by
     refine ⟨Set.infinite_univ, ?_⟩
     intro n _ hn
