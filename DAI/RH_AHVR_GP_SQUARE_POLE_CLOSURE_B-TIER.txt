@@ -3428,3 +3428,94 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Sections 53–56.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+57. VALUE MASS VS MANGOLDT MOMENTS — THE PRECISE TRANSFER GAP
+================================================================================
+
+For a homogeneous polynomial P_d of degree d, Section 44 gives
+  mu_(P_d)([0,1])=d*P_d(Z).
+
+Section 53 gives the prime-power PNT response
+  M_(P_d)(s)
+    =sum_(n>=2)Lambda(n)*beta_(P_d)(n)*n^(-s)
+    =-sum_(n>=2)Lambda(n)*n^(-s-2)
+       Res_(z=n^2)H_(P_d)(z).
+
+Thus:
+  polynomial value = (1/d) * total mass of mu_(P_d);
+  PNT-DAI response = Mangoldt-weighted Mellin readout of the atoms.
+
+Define the linear readout
+  T_s(mu)
+    := integral_(0,1) x^(s/2)*Lambda(n(x)) d mu(x),
+where mu is supported on x_n=1/n^2 and the n=1 atom is omitted.
+Then
+  M_(P_d)(s)=T_s(mu_(P_d)).
+
+The relation P_d(Z)=0 supplies only
+  integral 1 d mu_(P_d)=0.
+
+It does not, for a general finite complex measure, imply T_s(mu)=0.
+For example, delta_(1/4)-delta_(1/9) has total mass zero but its
+Mangoldt-weighted Mellin transform is not identically zero. This is
+a generic measure-theoretic example, not a counterexample arising
+from an actual rational polynomial relation.
+
+Therefore the remaining analytical task is a restricted moment
+transfer theorem exploiting the special coefficient form
+  beta_(P_d)(n)
+    =sum_(k,m) partial_(k,m)P_d(Z)
+       *(-log n)^m/n^(2*k+3).
+
+The required theorem would be:
+  for this restricted arithmetic family only,
+  integral 1 d mu_(P_d)=0
+    -> T_s(mu_(P_d))=0 for all Re(s)>1.
+
+No such implication follows from finite total variation, the
+Stieltjes representation, positivity of an unrelated GP Gram, or
+ordinary PNT alone. The measure is generally complex/signed.
+
+If this restricted transfer were proved for every homogeneous
+component, the existing PNT-DAI receiver would recover the gradient
+and imply OZDI. For a nonhomogeneous P, the scalar relation
+P(Z)=sum_d P_d(Z)=0 does not imply each homogeneous value is zero;
+the decomposition issue must also be resolved.
+
+================================================================================
+58. UNIFIED ADMISSION AS A TWO-READOUT PROBLEM
+================================================================================
+
+The same homogeneous P-functional measure has two exact readouts:
+
+  VALUE:
+    V(mu):=integral 1 d mu=d*P_d(Z);
+
+  PRIME:
+    T_s(mu):=integral x^(s/2)Lambda(n(x)) d mu=M_(P_d)(s).
+
+The square-pole readout observes the individual atoms:
+  Atom_n(mu)=beta_(P_d)(n).
+
+The three conditions are:
+  (i) total mass zero;
+  (ii) all Mangoldt Mellin readouts zero;
+  (iii) every atom zero.
+
+On the restricted finite exponential-logarithmic coefficient family:
+  (ii) <-> (iii) <-> evaluated gradient zero,
+by Dirichlet uniqueness and prime-row separation.
+Condition (iii) also gives the full square-pole PFA receiver.
+
+Condition (i) alone is weaker. The missing theorem is exactly the
+restricted implication (i)->(ii), together with a homogeneous-
+component separation mechanism for nonhomogeneous relations.
+
+This is the sharpest formulation of the value-to-PNT-DAI gap.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Sections 57–58.
+
+Remaining WX endpoints: 1
