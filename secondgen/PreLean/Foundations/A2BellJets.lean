@@ -1,6 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Algebra.MvPolynomial.Basic
-import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Complex.Basic
@@ -11,8 +10,7 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 
 The recurrence is total and structurally indexed by n. The canonical
 sequence should be constructed by recursion and proved unique. The
-analytic jet formula requires a local logarithm (or a supplied analytic
-logarithm g with f = exp ∘ g on the neighborhood).
+analytic jet formula requires a local logarithm chart.
 -/
 
 noncomputable section
@@ -39,25 +37,30 @@ def BellRecurrenceUnique : Prop :=
     SatisfiesBellRecurrence C →
     ∀ n, B n = C n
 
-/-- Compatibility of supplied coordinates with an analytic logarithm g:
-u j is the (j+1)-st derivative of g. -/
 def LogJetCompatibility
     (g : ℂ → ℂ) (u : ℕ → ℂ) (z : ℂ) : Prop :=
   ∀ j, iteratedDeriv (j + 1) g z = u j
 
-/-- Local logarithm chart: f = exp(g) on an open neighborhood of z. -/
 def LocalLogChart (f g : ℂ → ℂ) (z : ℂ) : Prop :=
   ∃ U : Set ℂ, IsOpen U ∧ z ∈ U ∧
     ∀ w ∈ U, f w = Complex.exp (g w)
 
-/-- Analytic Bell jet target with the variable convention X_(j+1) ↦ u j. -/
+/-- Evaluation of the universal Bell polynomial at the supplied jet. -/
+structure JetEvaluation (u : ℕ → ℂ) where
+  evaluate : MvPolynomial ℕ ℚ →+* ℂ
+  evaluate_X : ∀ i,
+    evaluate (MvPolynomial.X i) =
+      if i = 0 then 0 else u (i - 1)
+
+/-- The analytic identity, conditional on a compatible local logarithm
+and a ring-hom evaluation agreeing with its derivative coordinates. -/
 def AnalyticBellJetTarget
-    (f g : ℂ → ℂ) (u : ℕ → ℂ) (B : ℕ → MvPolynomial ℕ ℚ) : Prop :=
-  ∀ z, LocalLogChart f g z →
+    (f g : ℂ → ℂ) (u : ℕ → ℂ)
+    (B : ℕ → MvPolynomial ℕ ℚ) : Prop :=
+  ∀ (J : JetEvaluation u) z,
+    LocalLogChart f g z →
     LogJetCompatibility g u z →
     ∀ m,
-      iteratedDeriv m f z =
-        f z * MvPolynomial.eval₂ (algebraMap ℚ ℂ)
-          (fun i => if i = 0 then 0 else u (i - 1)) (B m)
+      iteratedDeriv m f z = f z * J.evaluate (B m)
 
 end Secondgen.Foundations.A2
