@@ -69,7 +69,7 @@ theorem boundaryOddJetCoefficient_eq_scaled_zetaRow
 
 /-- The diagonal scalar is nonzero for every admissible FDSP2 code. -/
 theorem boundaryDiagonalScalar_ne_zero
-    (b : ℕ) (c : ℕ → ℕ) (hb : 2 ≤ b) (hc : Admissible b σ c)
+    (b : ℕ) (σ : ℝ) (c : ℕ → ℕ) (hb : 2 ≤ b) (hc : Admissible b σ c)
     (k : ℕ) :
     boundaryDiagonalScalar b c k ≠ 0 := by
   unfold boundaryDiagonalScalar
