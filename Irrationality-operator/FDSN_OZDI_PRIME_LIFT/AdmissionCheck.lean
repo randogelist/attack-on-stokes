@@ -1,0 +1,22 @@
+import FDSN_OZDI_PRIME_LIFT.main
+
+/-!
+Native admission check for FDSN_OZDI_PRIME_LIFT.
+This module is intended for the authorized Leaner worker only.
+-/
+
+#check FDSNOZDIPrimeLift.ozdiArithmeticRow
+#check FDSNOZDIPrimeLift.PrimeRowsIndependent
+#check FDSNOZDIPrimeLift.arithmeticRows_algebraicIndependent
+#check FDSNOZDIPrimeLift.exists_prime_nonzero_gradient_row
+#check FDSNOZDIPrimeLift.gradientArithmeticFunction
+#check FDSNOZDIPrimeLift.primeDerivation_gradient_extract
+#check FDSNOZDIPrimeLift.ozdiArithmeticRow_at_prime
+#check FDSNOZDIPrimeLift.coefficient_at_prime_predecessor
+#check FDSNOZDIPrimeLift.primeDerivation_eq_ozdiCoefficient
+#check FDSNOZDIPrimeLift.exists_prime_derivation_detects_gradient
+
+#print axioms FDSNOZDIPrimeLift.arithmeticRows_algebraicIndependent
+#print axioms FDSNOZDIPrimeLift.primeDerivation_gradient_extract
+#print axioms FDSNOZDIPrimeLift.coefficient_at_prime_predecessor
+#print axioms FDSNOZDIPrimeLift.primeDerivation_eq_ozdiCoefficient
