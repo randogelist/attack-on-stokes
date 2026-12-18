@@ -2,8 +2,8 @@
 
 **Parent:** CS08_FDSP2_DERIVATIVE_ENHANCED_FIBERS
 **Integration target:** existing CS04PerfectFusion and CS03 RCBlockNowhereDense interfaces
-**Status:** exact index-recoding design derived; Lean adapter pending.
-**Purpose:** avoid duplicating the Royal Court fusion engine.
+**Status:** superseded in scope by CS08_FULL_CARRIER_FUSION_CORRECTION.md.
+**Purpose:** inspect the existing CS04 fusion interface; do not infer arbitrary-perfect-carrier nowhere-density from full-code nowhere-density.
 
 ## 1. Enhanced index type
 
@@ -58,7 +58,15 @@ Likewise, every finite polynomial relation in the existing
 MvPolynomial (Fin n × DirichletLIndex) variables corresponds bijectively
 to one in the enhanced variables.
 
-## 3. Reuse the exact existing CS04 fusion interface
+## 3. Index recoding is optional, not the main integration route
+
+The proposed explicit index equivalence remains available, but it is not required for the full-carrier theorem. The enhanced index is itself countable, so its finite polynomial relations can be scheduled directly.
+
+## 4. Why the existing CS04 wrapper cannot yet be used
+
+The existing CS04PerfectFusion wrapper requires RCBlockNowhereDense on every supplied perfect carrier Q. The CS08 binary argument only proves nowhere-density on the full code space and its finite products. An arbitrary perfect Q can lie inside an ambient nowhere-dense relation set. Therefore this wrapper cannot be invoked from the current CS08 result.
+
+## 5. Correct reuse: generic fusion core
 
 The existing declaration is:
 
@@ -102,48 +110,14 @@ these enhanced coordinates.
 Once this typeclass-free proposition is proved, pass it directly to
   cs04_perfectFusion_native K.
 
-## 5. Resulting root theorem
+## 6. Correct CS08 full-carrier route
 
-The existing cs04_of_providers is specialized with:
-  hInterior := cs08_enhanced_emptyInterior
-  hAnalytic  := existing CS04AnalyticCantor
-  hFusion    := cs04_perfectFusion_native K
-  F          := F_CS08.
+Use cs04_countable_fusion directly with X=H(b,σ), which is compact, complete and perfect. Schedule the closed nowhere-dense relations on finite products of the full carrier, indexed by finite polynomials over the countable enhanced index. The resulting perfect set lies in H(b,σ). This does not give the arbitrary analytic-subset version.
 
-This yields a compact perfect P⊂S such that the enhanced family
-  {V_(χ,k,m,q)(x): x∈P, χ,k,m,q}
-is algebraically independent over K.
+See CS08_FULL_CARRIER_FUSION_CORRECTION.md for the precise scope and remaining obligations.
 
-The analytic Cantor extraction remains the existing CS04 provider.
-The generic perfect fusion remains the existing CS04 provider.
-Only the CS03 nowhere-dense provider is replaced.
+## 7. Evidence boundary
 
-## 6. Important logical boundary
-
-This establishes a route to a new derivative-enhanced Royal Court
-theorem. It does not automatically strengthen the frozen
-KINGS_CARDINAL_SPECTRUM_THEOREM, whose exact spectrum conclusions are
-defined using the original rcReadout family.
-
-To obtain the enhanced theorem, state a separate public endpoint whose
-family is F_CS08. If desired, cardinal-spectrum consequences can then
-be developed separately for the reindexed enhanced family.
-
-The current CS04 fusion source is prepared and not natively verified.
-Reusing it in a new endpoint does not promote its evidence status.
-
-## 7. Formalization tasks
-
-1. Define EnhancedIndex and prove the explicit Nat-pairing equivalence.
-2. Define F_CS08 by reindexing the enhanced value family.
-3. Prove reindexing equivalence for finite-block polynomial evaluations.
-4. Prove continuity of F_CS08 coordinates on the code/readout carrier.
-5. Prove the enhanced RCBlockNowhereDense provider from binary
-   unisolvence.
-6. Apply the existing cs04_perfectFusion_native.
-7. State a separate CS08 public theorem; do not overwrite the frozen
-   Royal Court root.
-8. Native-compile and kernel-check the new opt-in target on the
-   authorized E worker.
+The current CS04 fusion source is prepared and not natively verified. Reusing its generic core does not promote its evidence status.
 
 No Lean compilation, worker submission, or kernel verification is claimed.
