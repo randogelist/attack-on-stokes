@@ -14,11 +14,12 @@ import PAdmissionOZIConditional.main
 
 #check PAdmissionOZIConditional.CX_STRONG_POLYNOMIAL_KGRH_ZERO_FREE_COFINAL
 #check PAdmissionOZIConditional.CX_UNTWISTED_KINGS_PNT_AP
-#check PAdmissionOZIConditional.AX_MINIMAL_POLYNOMIAL_COMPOSITION
+#check PAdmissionOZIConditional.MinimalPolynomialComposition
+#check PAdmissionOZIConditional.minimalPolynomialComposition_of_isAlgebraic
 
 /-- This report should contain no project mathematical assumptions. -/
 #print axioms PAdmissionOZIConditional.conditional_formal_closure
 
-/-- This report should expose exactly the three named DUMMY inputs,
+/-- This report should expose exactly the two named DUMMY inputs,
 plus Lean's foundational axioms. -/
 #print axioms PAdmissionOZIConditional.DUMMY_oddZetaAlgebraicIndependence
