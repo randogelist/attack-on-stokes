@@ -22,8 +22,6 @@ theorem oddZetaValueOZI_of_zeroFreeStrongKGRH
     value family, obtained from the concrete polynomial-kernel receiver. -/
 theorem oddZetaAlgebraicIndependence_of_zeroFreeStrongKGRH
     (hC0 : StrongKGRHZeroFreeCofinal concreteOddZetaObservableSystem)
-    (hUpgrade :
-      StrongKGRHAnalyticUpgrade concreteOddZetaObservableSystem)
     (hPNT : PNTAbelianProvider concreteOddZetaObservableSystem)
     (hComp :
       MinimalPolynomialComposition concreteOddZetaObservableSystem) :
