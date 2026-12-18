@@ -136,11 +136,20 @@ D_{F,L}(s)
 
 Absolute and locally uniform convergence on (\Re s>1) justifies the initial definition and differentiation.
 
-## 4. Outer stage C — strong polynomial KGRH cofinality
+## 4. Stage C₀ — strong polynomial KGRH zero-free cofinality
 
-The letters C, B and A are schematic labels for successive layers, not a fixed count of intermediate lemmas. The actual spine may insert additional named stages wherever a separate analytic or arithmetic implication deserves its own endpoint. In particular, the current C-to-B transition can be split into continuation, logarithmic-derivative regularity, and Abelian-limit lemmas.
+The literal CX is cofinal existence of a holomorphic, zero-free continuation of the actual KINGS product to Re(s)>1/2. Its Lean interface is `StrongKGRHZeroFreeCofinal`.
 
-## 5. Stage C implies Stage B — weak polynomial KINGS cofinality
+The letters are schematic, not a fixed number of stages. We split the former C-stage because zero-free continuation and the analytic boundary adapter are distinct obligations.
+
+## 4A. Stage C₁ — analytic upgrade
+
+`StrongKGRHAnalyticUpgrade` upgrades each zero-free continuation to a certificate carrying the initial product/logarithmic-derivative identity, the continued logarithmic derivative, its analyticity at s=1, and agreement with the initial Dirichlet series. This is the classical analytic adapter, not a second conjectural input.
+
+The theorem `strongKGRHAnalyticUpgrade_of_cofinal` gives C₀ → C₁.
+
+
+## 5. Stage C₁ implies Stage B — weak polynomial KINGS cofinality
 
 If (\mathscr K_{F,L}) is holomorphic and zero-free on (\Re s>1/2), then its logarithmic derivative (D_{F,L}) is holomorphic near (s=1). Hence
 [
