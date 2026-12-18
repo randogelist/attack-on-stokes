@@ -161,3 +161,54 @@ A native worker work pass is not final certification.
 No secondgen Lean target has been submitted or verified.
 
 Remaining WX endpoints: 9
+
+
+PRELEAN SOURCE ADDED — FINITE ARITHMETIC LAYER
+----------------------------------------------
+
+Added:
+  Spine/Arithmetic/GPFiniteGram.lean
+  Spine/Arithmetic/AperyAnchor.lean
+
+GPFiniteGram.lean defines:
+  feature(k,m,n) = (-log(n+1))^m / (n+1)^(2k+3);
+  momentFinite(N,k,m);
+  gramFinite(N,alpha,beta);
+  gramQuadratic(N,I,c).
+
+It proves directly:
+  gramQuadratic(N,I,c) >= 0;
+  gramFinite(N,alpha,alpha) >= 0;
+  gramFinite(N,alpha,beta) = gramFinite(N,beta,alpha).
+
+Scope: finite truncations only. The finite feature-map quadratic is a sum of
+squares. The double-sum matrix expansion has not yet been proved in Lean.
+No infinite-series/zeta-derivative identity or strict positive definiteness
+is claimed.
+
+AperyAnchor.lean defines:
+  aperyA(n) in Nat;
+  harmonicCube(j) in Rat;
+  aperyB(n) in Rat.
+
+It includes elementary initial-value declarations:
+  aperyA(0)=1;
+  aperyA(1)=5;
+  harmonicCube(0)=0;
+  aperyB(0)=0.
+
+The classical limit aperyB(n)/aperyA(n) -> zeta(3) is not proved in this
+module. The recurrence and limit must be imported from a verified source or
+developed as a separate endpoint.
+
+PRELEAN SOURCE STATUS:
+  Static source authored and published.
+  No Lean parser/elaborator/Lake/kernel execution.
+  No native worker submission.
+  No evidence promotion.
+
+The current WX ledger is unchanged: the finite foundations are source
+preparation, not closure of the infinite moment, boundary, intertwining,
+rank-transfer, or global relation obligations.
+
+Remaining WX endpoints: 9
