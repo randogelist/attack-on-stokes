@@ -4437,3 +4437,93 @@ carrier, preserving the resolvent pairing and all moments. The current
 AM128 grade carrier is built from a common low-zero lattice and has no
 identified operator equivalent to S. The required map and its
 P-dependent boundary compatibility remain open.
+
+
+======================================================================
+34. EXACT CROSS-RESOLVENT INTERTWINER CONTRACT — TWO-VECTOR SPECTRAL DATA
+======================================================================
+
+The arithmetic PFA measure is generally complex, not positive:
+  mu_P=sum_n b_P(n-1)delta_(1/n^2).
+Let rho_P=|mu_P| and write dmu_P=h_P d rho_P, |h_P|=1 rho_P-a.e.
+On H_P=L2(rho_P), define the bounded positive self-adjoint operator
+  (S_P f)(x)=x f(x).
+Its spectrum is contained in [0,1], and because the support is
+discrete with eigenvalues tending to zero, S_P is compact.
+Let
+  v_P=1, u_P=conj(h_P).
+With inner product conjugate-linear in the first variable,
+  <u_P,(I-z S_P)^(-1)v_P>
+    = integral (1-zx)^(-1) dmu_P(x)
+    = H_P(z).
+Likewise
+  <u_P,S_P^j v_P>=F_P(2j).
+
+The two-vector form is essential. The diagonal positive matrix element
+<v,(I-zS)^(-1)v> represents a positive measure and cannot in general
+equal the complex signed PFA measure.
+
+MINIMAL INTERTWINER CONTRACT
+
+Let (K,T) be a candidate AHVR zero-side Hilbert/operator realization.
+A bounded map U:H_P -> K is sufficient to transfer the PFA resolvent
+if the following are proved on a dense invariant core and extended by
+continuity:
+
+  (I) INTERTWINING:
+      U S_P = T U;
+
+  (II) RIGHT VECTOR:
+      U v_P = v_A;
+
+  (III) LEFT FUNCTIONAL:
+      there exists u_A in K with U* u_A = u_P,
+      equivalently <u_P,f>=<u_A,U f> for all f in H_P.
+
+Then, wherever the resolvents exist,
+  H_P(z)
+    =<u_A,(I-zT)^(-1)v_A>.
+
+Condition (III) cannot be omitted: operator intertwining plus one
+cyclic vector alone does not preserve a general complex cross-spectral
+measure.
+
+SOURCE AUDIT — WHAT AHVR CURRENTLY PROVIDES
+
+The pinned AHVRPrimeMoments source proves actual arithmetic
+primePowerMoment summability and Euler-germ derivative identities.
+Its principal zero-counting theorem is a weak limit against each fixed
+real compactly supported test.
+
+The historical type ArithmeticHilbertVectorResolvent is an explicit
+hypothesis consumed by the characterwise zero-counting theorem.
+The separate abstract PrincipalAHVR contract in
+attack-on-zeta/axioms/upstream/A-Tierable-Axioms.txt has fields named
+Hilbert, Operator, operator and vector, but it does not expose the
+operator action, resolvent, cyclicity, or a two-vector cross-spectral
+measure. The abstract HVRPositiveResolvent contract exposes a
+probability measure and scalar resolvent identity, but not a map from
+the P-dependent complex measure mu_P.
+
+Therefore no current AHVR source supplies (I)-(III) for mu_P.
+The exact missing object is not just an operator T: it is a
+P-dependent two-vector spectral representation with a support and
+resolvent-preserving map.
+
+MANGOLDT SUPPORT OBSTRUCTION
+
+The AHVR primePowerMoment channel weights b_P(n-1) by Lambda(n).
+The PFA measure contains b_P(n-1) at every n. A map from the
+prime-power channel to H_P must explain the non-prime-power atoms;
+it cannot be inferred from equality of the Mangoldt Dirichlet series.
+
+A possible route is to construct the PFA two-vector model first and
+then prove that its scalar resolvent is a shifted combination of
+actual AHVR zero-side resolvents. This is stronger and more precise
+than trying to identify the two measures directly.
+
+STATUS:
+  arithmetic two-vector model: exact on paper;
+  AHVR two-vector target: not found in inspected source;
+  U, T, vector and functional matching: open;
+  no Montgomery or PFA endpoint is closed.
