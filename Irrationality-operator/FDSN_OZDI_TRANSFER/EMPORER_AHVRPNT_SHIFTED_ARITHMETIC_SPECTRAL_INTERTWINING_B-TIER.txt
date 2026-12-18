@@ -438,3 +438,46 @@ three graded roots remain open.
 The homogenized relation-gradient identity <grad(P^h)(Z,1),(Z,1)>=0
 is an algebraic zero mode, but no source identifies it with AM128's M0(c).
 Do not treat the candidate as an actual grade until that map is constructed.
+
+
+# 12. Correction: two distinct transforms of the P-gradient
+
+For
+  b_P(N)=sum_(k,m) a_(k,m)(-log(N+1))^m/(N+1)^(2k+3),
+there are two different Dirichlet transforms.
+
+ALL-NATURAL ZETA TRANSFORM:
+  F_P(s)=sum_(n>=1)b_P(n-1)n^(-s)
+        =sum_(k,m)a_(k,m)(-1)^m zeta^(m)(s+2k+3).
+
+This includes every natural index and is directly associated with the
+canonical PFA square-pole functional
+  H_P(z)=sum_(n>=1)b_P(n-1)/(1-z/n^2).
+
+MANGOLDT / AHVR TRANSFORM:
+  M_P(s)=sum_(n>=2)Lambda(n)b_P(n-1)n^(-s)
+        =sum_(k,m)a_(k,m)(-1)^m primePowerMoment(principal,m,s+2k+3).
+
+This is exactly the finite shifted AHVR prime-power moment combination,
+but its coefficients are supported only on prime powers.
+
+Hence AHVR primePowerMoment does not directly recover b_P(N) for
+arbitrary natural N. Dirichlet uniqueness applied to M_P recovers
+Lambda(n)b_P(n-1), which is automatically zero off prime powers.
+
+The spectral intertwining target must be sharpened into one of two
+separate routes:
+
+(A) PFA route:
+    transfer the AHVR zero-side information to the all-natural
+    resolvent H_P and prove local boundedness at every positive square;
+
+(B) prime-row route:
+    use M_P(s)=0 to recover b_P(p-1)=0 at primes, then prove the
+    separate canonical PrimeRowsIndependent theorem.
+
+Do not claim route (A) from the current prime-power identity alone.
+Do not claim that route (B) proves all-natural coefficient recovery.
+
+The exact shifted AHVR arithmetic identity is established on paper.
+The cross-channel spectral transfer remains open.
