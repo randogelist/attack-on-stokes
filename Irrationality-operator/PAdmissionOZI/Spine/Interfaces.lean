@@ -66,7 +66,8 @@ structure PNTAbelianProvider (S : ObservableSystem) where
         q ∣ Nat.factorial j →
         S.value f = (a : ℝ) / (q : ℝ) →
         Tendsto
-          (S.twistedLogDerivative f j)
+          (fun σ : ℝ =>
+            ((σ - 1 : ℝ) : ℂ) * S.twistedLogDerivative f j σ)
           (nhdsWithin 1 (Set.Ioi 1))
           (𝓝 (1 : ℂ))
 
