@@ -2928,3 +2928,32 @@ PFA even-shift tower or local boundedness at every positive square.
 The uniform orbit tail and square-pole transfer remain open.
 
 Remaining WX endpoints: 3
+
+
+## 41. Compact atomic resolvent model for the PFA receiver
+
+Define the finite complex measure
+  mu_P=sum_(n>=1)b_P(n-1)delta_(1/n^2)
+on [0,1]. Its finiteness follows from b_P(n-1)=O((log n)^M/n^3).
+Then
+  F_P(2j)=integral x^j dmu_P(x),
+  H_P(z)=integral (1-zx)^(-1)dmu_P(x).
+Thus the PFA even-shift sequence is the complete moment sequence of
+one compactly supported atomic measure. Vanishing of all moments implies
+mu_P=0 by polynomial density in C([0,1]); since the atoms 1/n^2 are
+distinct, this is equivalent to b_P(N)=0 for every N.
+
+For a compact operator model, take L^2(|mu_P|), where S is multiplication
+by x. It is diagonal on the atomic support with eigenvalues 1/n^2 tending
+to zero, hence compact and positive. Writing dmu_P=h_P d|mu_P|,
+L_P(f)=integral f h_P d|mu_P| gives
+  H_P(z)=L_P((I-zS)^(-1)1),
+  F_P(2j)=L_P(S^j 1).
+Multiplication by x on C([0,1]) is bounded but not compact; compactness
+belongs to the weighted atomic L2 realization.
+
+This gives the exact arithmetic operator whose resolvent must be
+intertwined with the AHVR/Montgomery zero-side carrier. The required
+operator map and relation-sensitive vanishing remain open.
+
+Remaining WX endpoints: 3
