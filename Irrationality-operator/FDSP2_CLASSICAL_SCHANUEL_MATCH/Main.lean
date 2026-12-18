@@ -14,7 +14,7 @@ namespace NumberTheory.FrontdoorSpecialisation2.ClassicalSchanuelMatch
 
 open NumberTheory.Frontdoor
 open NumberTheory.FrontdoorSpecialisation2.Hyper
-open NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
+open NumberTheory.FrontdoorSpecialisation2.AnalyticFoundation
 
 theorem FDSP2_CLASSICAL_SCHANUEL_MATCH
     (b : ℕ) (sigma : ℝ) (c : FrontdoorCode b sigma) (hb : 2 ≤ b)
