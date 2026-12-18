@@ -662,3 +662,691 @@ WX-06 is closed on paper. WX-01 still includes the separate
 function-germ-to-numerical-independence transfer.
 
 Remaining WX endpoints: 6
+APERY_AHVR_GRAM_PFA — B-TIER / PRELEAN LEDGER
+================================================
+
+Target: APERY_AHVR_GRAM_PFA
+Branch: main
+Research workspace: secondgen/
+Current mode: PRELEAN / static preparation
+Lean toolchain candidate: 4.33.0
+No secondgen Lean/Lake/kernel execution has been performed.
+
+MAJOR CHECKPOINTS
+-----------------
+
+P_ADMISSION
+  Common finite-coordinate relation/evaluation/P-functional interface.
+
+P_COHERENCE
+  Compatibility of arithmetic moments, FDSP deformation, Gram pairing,
+  prime-local resolvents, AHVRPNT representation, and rank specialization.
+
+UNIVERSAL_P_REALIZATION
+  Faithful forward realization and reconstruction on specified domains.
+
+GLOBAL_P_CLOSURE
+  Exact recovery and separation of the target arithmetic relation ideal.
+
+EXACT GP FOUNDATION
+-------------------
+
+For N >= 1:
+  t_N = N^(-2), x_N = log N, w_N = N^(-3).
+
+  mu_GP = sum_{N>=1} w_N delta_(t_N,x_N).
+
+For k,m >= 0:
+  phi_(k,m)(N) = N^(-2k) (-log N)^m.
+
+Then:
+  integral t^k (-x)^m d mu_GP
+    = sum_N (-log N)^m / N^(2k+3)
+    = zeta^(m)(2k+3).
+
+  mass(mu_GP) = zeta(3).
+
+The Gram entries are:
+  K[(k,m),(l,r)]
+    = sum_N N^(-3) phi_(k,m)(N) phi_(l,r)(N)
+    = zeta^(m+r)(2k+2l+3).
+
+The finite Gram feature quadratic is a weighted sum of squares. Symmetry
+is present as a Lean source theorem. The double-sum matrix expansion was
+deliberately removed from the first CI target and remains to be formalized.
+
+BX ENDPOINTS — COMPLETE ON PAPER
+--------------------------------
+
+BX-03  GP_STRICT_GRAM
+  Every finite family N ↦ N^(-2k)(-log N)^m is linearly independent.
+  The limiting GP Gram kernel is strictly positive definite on every finite
+  coordinate set. For each fixed finite set, finite truncation Gram matrices
+  have full rank for all sufficiently large cutoffs.
+  Derivation: GP_STRICT_GRAM_DERIVATION.md.
+
+BX-04  GP_MOMENT_DETERMINACY
+  The even moments of the log-coordinate marginal satisfy
+  M_(2r) <= (2r)!. Hence the x-marginal and every t^k-weighted x-marginal
+  satisfy Carleman. Hausdorff determinacy on t in [0,1] recovers each
+  conditional fibre. The full two-variable GP measure is uniquely determined
+  by its mixed moments among finite positive measures on [0,1] x [0,infinity).
+  Derivation: GP_MOMENT_DETERMINACY.md.
+
+BX-05  P_ADMISSION_DIRECTIONAL_DERIVATIVE
+  For a finite polynomial P and tangent h, the P-functional is exactly
+  d/dε P(Z+εh)|_(ε=0), by the multivariate chain rule. Finite support is
+  encoded in PFunctional.lean via SupportedOn I.
+  Derivation: P_ADMISSION_DIRECTIONAL_DERIVATIVE.md.
+
+BX-06  P_ADMISSION_GP_RIESZ_REPRESENTATION
+  For every finite coordinate set I, choose M beyond the eventual full-rank
+  cutoff M0(I) from BX-03. The finite GP Gram matrix K_I^(M) is then strictly
+  positive definite. For the P-functional covector g=grad(P)(Z), the unique
+  representative r=(K_I^(M))^(-1)g satisfies
+      P_P(h) = r^T K_I^(M) h
+  under the complex-bilinear extension of the real Gram pairing.
+  On the real subspace, the dual norm is
+      g^T (K_I^(M))^(-1) g = r^T K_I^(M) r.
+  Derivation: P_ADMISSION_GP_RIESZ_REPRESENTATION.md.
+
+BX means complete on-paper derivation awaiting Lean verification. None of
+these endpoints has been kernel-verified.
+
+CURRENT SOURCE MODULES
+----------------------
+
+  Spine/Arithmetic/GPFiniteGram.lean
+    finite Apéry-normalized weights, features, moments, Gram entries,
+    sum-of-squares PSD, symmetry, complex-bilinear pairing; matrix expansion deferred.
+
+  Spine/Arithmetic/AperyAnchor.lean
+    exact integer Apéry sequence, rational cubic-harmonic companion,
+    elementary initial values. Classical ratio limit not proved here.
+
+  Spine/Admission/PFunctional.lean
+    finite polynomial evaluation, relation ideal as evaluation kernel,
+    evaluated formal gradient, finite tangent P-functional.
+
+  Spine/Admission/PAdmissionNode.lean
+    finite convergence node bundling relation, support, tangent, Gram cutoff,
+    positive-definite cutoff obligation, Riesz vector, and explicit
+    P-functional/Gram representation witness.
+
+  Spine/FDSP/SourceAdapter.lean
+    narrow adapter to parent FDSP2 functional hypertranscendence and
+    continuum-dilation theorem source.
+
+  Spine/FDSP/BoundaryJetCoefficients.lean
+    parent mixed_eval specialized at t=0; boundary Dirichlet coefficient
+    representation. Numerical specialization independence is not asserted.
+
+  lakefile.toml / lean-toolchain
+    separate opt-in secondgen package, Lean 4.33.0, parent
+    IrrationalityOperator dependency. Package resolution/build untested.
+
+MASTER.TXT INTEGRATION
+---------------------
+
+Uploaded master.txt has 48 declarations written as Lean axioms. A-Tier labels
+in that register do not turn those declarations into proof terms.
+
+Direct candidate providers:
+  A02      Apéry–Beukers zeta(3)
+  A06-A12  FDSP2 functional/germ independence and extensions
+  A16      von Mangoldt divisor identity
+  A25-A27  Fourier/HVR realization and phase bounds
+  A32-A34  moment pencil, derivative-matrix factorization, Carleman
+  A39-A47  finite-slope QQRH and angular-region results
+
+Full classification and source evidence:
+  MASTER_TXT_PRELEAN_AUDIT.md.
+
+Source-specific cautions:
+  - A02's original package is Lean 4.18 and is not directly imported into
+    secondgen Lean 4.33.
+  - FDSP2 README records an R4 pass at source revision c82cc4f4, while the
+    current main.lean header says the source candidate has not been submitted.
+    Reconcile the exact revision and dependency closure before evidence reuse.
+  - A39-A47 are finite-slope/region results, not cofinal QQRH or the
+    secondgen faithful Gram-nullspace theorem.
+  - A05 is an RH/theta-zero equivalence criterion, not RH itself.
+
+AHVRPNT SOURCE-SCOPE CORRECTION
+-------------------------------
+
+Inspected:
+  LeanCutout/AHVRPNT/.../project/src/AHVRPNT.lean
+  LeanCutout/AHVRPNT/.../project/src/AHVRPrimeMoments.lean
+  LeanCutout/AHVRPNT/.../project/src/AHVRPrimeSpectral.lean
+
+The actual AHVRPNT endpoint reconstructs a Dirichlet-character zero-counting
+measure from von-Mangoldt prime-power moments and a positive Poisson-kernel
+weak limit. Its prime-power coefficients are chi(n)*Lambda(n)*(log n)^k,
+not the all-integer GP weights n^(-3). Its spectral measure lives on the
+zero-ordinate line, not on the GP domain [0,1] x [0,infinity).
+
+The earlier direct proposed equality
+  GP Gram = AHVRPNT Poisson Gram
+is not source-supported and is withdrawn. A transform/intertwiner from GP
+polynomial features to the AHVRPNT compactly supported test-function space
+must be constructed and proved. Alternatively, keep the GP arithmetic
+measure and AHVRPNT zero measure distinct until a specific bridge is
+available.
+
+Full source audit:
+  AHVRPNT_INTERFACE_AUDIT.md.
+
+OPEN WX ENDPOINTS
+-----------------
+
+WX-01  FDSP2 functional-germ to numerical-specialization transfer, including
+       the t=0 boundary specialization needed for numerical odd-zeta
+       derivative independence. The coefficient identity has an on-paper
+       derivation and a source adapter; independence transfer remains open.
+
+WX-02  Exact AHVRPNT/GP test-function transform or polarized Gram
+       intertwiner, with actual coefficient spaces, domains, normalization,
+       convergence and mixed-moment compatibility.
+
+WX-03  Transport of polynomial evaluation through the arithmetic-to-spectral
+       map; an isometry alone is insufficient.
+
+WX-04  QQRH faithful-nullspace/reconstruction theorem on the actual admitted
+       domain. Finite-slope QQRH inputs do not supply this automatically.
+
+WX-05  KING/Royal Court rank-transfer theorem for the specific FDSP
+       deformation and specialization maps.
+
+WX-07  Exact relation-ideal completeness and GLOBAL_P_CLOSURE.
+
+Remaining WX endpoints: 6
+
+NEXT PRELEAN BATCH
+------------------
+
+1. Formalize the GP strictness proof, including the logarithmic-polynomial
+   decay lemma and eventual full-rank cutoff.
+2. Formalize GP moment determinacy through Carleman and Hausdorff uniqueness.
+3. Prove the finite Gram matrix expansion and complex-bilinear pairing
+   lemmas in GPFiniteGram.lean.
+4. Formalize the GP-to-zeta L-series bridge and FDSP2 boundary coefficient
+   adapter.
+5. Derive a concrete test-function transform between GP and AHVRPNT, or
+   explicitly retain them as separate realizations until one is found.
+6. Formalize the finite P-functional Riesz representation using a cutoff
+   M >= M0(I), then connect its Riesz vector to an FDSP tangent.
+
+EVIDENCE BOUNDARY
+-----------------
+
+Prepared source is not compiled proof.
+On-paper BX is not Lean verification.
+Historical parent worker evidence is revision-bound.
+No secondgen native worker submission, kernel audit, final certification,
+database admission, or publication certification is claimed.
+
+
+CI BATCH READINESS — SOURCE-LEVEL CORRECTIONS
+---------------------------------------------
+
+Before defining CI requests, two source issues were corrected:
+
+1. GPFiniteGram.lean: moved gramPairing_symm below gramFinite_symm, so the
+   supporting declaration precedes its use.
+2. AperyAnchor.lean: corrected aperyB to the classical symmetric companion
+   with H_(n+j)^(3) + H_(n-j)^(3), rather than H_j^(3) alone.
+
+These are static source corrections, not Lean-checked.
+
+CURRENT CI CANDIDATES
+---------------------
+
+The CI controller accepts module-level Lake targets of the form
+  +Module.Name:leanArts
+and invokes the target in the requested package directory.
+
+Candidate sequence at one exact attack-on-stokes source commit:
+
+C1  package=secondgen
+    target=+PreLean.Spine.Arithmetic.GPFiniteGram:leanArts
+    purpose=finite weighted Gram definitions, matrix expansion, PSD,
+            symmetry and complex-bilinear pairing.
+
+C2  package=secondgen
+    target=+PreLean.Spine.Arithmetic.AperyAnchor:leanArts
+    purpose=exact Apéry integer/rational sequence definitions and initial
+            values. Does not verify the Apéry ratio limit.
+
+C3  package=secondgen
+    target=+PreLean.Spine.Admission.PFunctional:leanArts
+    purpose=finite polynomial evaluation, relation ideal, formal gradient,
+            finite tangent P-functional.
+
+C4  package=secondgen
+    target=+PreLean.Spine.Admission.PAdmissionNode:leanArts
+    purpose=integrated finite admission node, explicit Gram positivity and
+            P-functional/Gram witness fields. Depends on C1 and C3.
+
+C5  package=Irrationality-operator
+    target=Fdsp2Hypertranscendence
+    purpose=independent build of the exact current parent FDSP2 package.
+            Historical R4 receipt is for source revision c82cc4f4 and must
+            not be reused as evidence for current main without revision match.
+
+C6  package=secondgen
+    target=+PreLean.Spine.FDSP.SourceAdapter:leanArts
+    purpose=compile secondgen re-export of FDSP2 parent declarations.
+    Depends on C5 and current parent package source.
+
+C7  package=secondgen
+    target=+PreLean.Spine.FDSP.BoundaryJetCoefficients:leanArts
+    purpose=compile t=0 mixed-coefficient adapter using parent Mixed/Weight.
+    Does not prove numerical algebraic independence.
+
+C8  package=secondgen
+    target=SecondgenPreLean
+    purpose=full library integration after all individual module targets pass.
+
+C1-C3 are independent source-level candidates and may be submitted as
+separate requests in parallel on separately assigned workers. C4 follows
+successful C1 and C3. C5 may run independently on a separately assigned
+worker; C6 and C7 follow C5. C8 is last.
+
+No request is submitted or authorized by this plan. Every request needs one
+immutable five-field binding:
+  repository=randogelist/attack-on-stokes
+  commit=<exact source commit>
+  package=<package directory>
+  target=<one target above>
+  worker=<explicit leaner-e-NN assignment>
+
+The earlier planning snapshot was 7a63120176a3ad83ff846f4d84c9a91ca763a103.
+The secondgen Lake manifest was added afterward. Resolve the exact current main
+commit immediately before any immutable request; never reuse this earlier
+snapshot for a later source tree. Any subsequent source edit requires a fresh
+commit binding and new request IDs.
+
+NOT READY FOR CI SOURCE
+-----------------------
+
+The following on-paper endpoints do not yet have dedicated Lean source
+modules and therefore have no CI batch candidate:
+  - GP_STRICT_GRAM full asymptotic proof;
+  - GP_MOMENT_DETERMINACY / Carleman-Hausdorff reconstruction;
+  - GP_ZETA_LSERIES_BRIDGE;
+  - P_ADMISSION_DIRECTIONAL_DERIVATIVE;
+  - P_ADMISSION_GP_RIESZ_REPRESENTATION.
+
+The current PAdmissionNode carries explicit proof-obligation fields; it does
+not yet construct the inverse-Gram Riesz vector from the polynomial gradient.
+
+OPERATIONAL BOUNDARY
+--------------------
+
+The consumer CI contract names randogelist/test/main as the sole scheduler,
+requires explicit worker assignment, and forbids GitHub-hosted Lean,
+assistant-local Lean/Lake/kernel execution, Netcup, polling, and fallback.
+Each request is immutable and source-commit-bound. SUBMITTED is only a
+publication acknowledgement; missing or stale observations are UNKNOWN.
+A native work pass is not final certification, database admission, or
+publication.
+
+The observed provider pin remains
+  randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
+with active NOTE-0051. No provider pin adoption or project-goal change is
+made here.
+
+Remaining WX endpoints: 6
+
+
+CI PACKAGE PREFLIGHT CORRECTION
+-------------------------------
+
+The native CI controller's foundation() rejects a dependency-bearing Lake
+package if lake-manifest.json is absent. secondgen originally had a lakefile
+with a path dependency but no manifest, so none of C1-C8 was yet admissible.
+
+Added:
+  secondgen/lake-manifest.json
+
+The manifest pins the two local path dependencies using the same structure as
+the existing attack-on-zeta package:
+  NativeMathlib433 -> ../LeanCutout/NativeMathlib/Mathlib433
+  IrrationalityOperator -> ../Irrationality-operator
+
+This is static lockfile preparation based on the existing package manifests.
+It has not been checked by Lake. C0 remains a source/configuration review
+obligation; the first native module build will be the first actual Lake
+validation. If Lake reports manifest inconsistency, stop and repair the
+manifest before running further batches.
+
+Remaining WX endpoints: 6
+
+
+CI REPAIR — LAKE CONFIGURATION AND FIRST-WAVE SCOPE
+---------------------------------------------------
+
+Corrected secondgen/lakefile.toml to declare both direct path dependencies:
+  NativeMathlib433
+  IrrationalityOperator
+
+This now matches the two entries in secondgen/lake-manifest.json. The
+manifest uses the same local path-package representation as the existing
+attack-on-zeta package.
+
+Simplified GPFiniteGram.lean for the first native batch:
+  - use the package's standard Mathlib umbrella import;
+  - retain finite weights, features, moments, Gram entries;
+  - retain the direct sum-of-squares nonnegativity proof;
+  - retain diagonal nonnegativity, symmetry and complex-bilinear pairing;
+  - defer the double-sum matrix expansion to a later isolated target.
+
+PAdmissionNode.lean now states its finite positivity obligation using the
+same gramQuadratic object, rather than depending on the deferred
+gramMatrixQuadratic expansion.
+
+The previous C1-C3 requests were bound to source commit
+b4602b208fe85558996715368690104efc0ce1f9 and are stale relative to these
+repairs. They are not modified. Fresh request IDs must bind the repaired
+source commit. No old request state has been polled or inferred.
+
+This is static repair only. Lake manifest consistency and all Lean proofs
+remain unverified until the authorized native worker runs.
+
+
+REPAIRED FIRST-WAVE REQUESTS — SUBMITTED
+----------------------------------------
+
+After correcting the Lake dependency declarations and reducing the C1 target
+to the elementary finite sum-of-squares core, fresh immutable requests were
+published to randogelist/test/main:
+
+  C1 request_id:
+    secondgen-p-admission-c1-gpgram-e01-r2
+    target +PreLean.Spine.Arithmetic.GPFiniteGram:leanArts
+
+  C2 request_id:
+    secondgen-p-admission-c2-apery-e01-r2
+    target +PreLean.Spine.Arithmetic.AperyAnchor:leanArts
+
+  C3 request_id:
+    secondgen-p-admission-c3-pfunctional-e01-r2
+    target +PreLean.Spine.Admission.PFunctional:leanArts
+
+All three bind:
+  repository randogelist/attack-on-stokes
+  source commit a3035b337165e7bd4bcc6c0f10f4c41e2d4cd4bb
+  package secondgen
+  worker leaner-e-01
+
+The request files were read back and their five fields match exactly.
+The earlier r1 requests remain immutable and are superseded by these
+source-corrected r2 requests. Their execution state is not inferred.
+
+No CI status was polled. Submission is not queue acknowledgement, execution,
+or a successful Lean work pass.
+
+Remaining WX endpoints: 6
+
+
+PRELEAN STATIC REVIEW — P-FUNCTIONAL LINEARITY
+----------------------------------------------
+
+A source-level proof-risk was found in the tangent homogeneity lemma:
+the previous simp proof did not explicitly commute the scalar through the
+gradient factor. It has been replaced by a two-step finite-sum calculation:
+  g_i * (a * h_i) = a * (g_i * h_i)
+  sum_i a * (g_i * h_i) = a * sum_i (g_i * h_i).
+
+This is a static source repair, not a Lean-checked result. It changes the
+current PFunctional source relative to the already-submitted C3 r2 immutable
+commit. The r2 request is not edited or cancelled. A new C3 request would
+need a fresh source commit and request ID; none is submitted in this PreLean
+step.
+
+Remaining WX endpoints: 6
+
+
+CI REPAIR — SECOND PASS
+-----------------------
+
+A further static review of the actual consumer controller and source modules
+identified these corrections:
+
+1. secondgen/lakefile.toml and lake-manifest.json now declare the same two
+   direct path dependencies: NativeMathlib433 and IrrationalityOperator.
+   This matches the established attack-on-zeta package pattern.
+2. GPFiniteGram.lean has been reduced for C1 to the low-risk core:
+   positive atomic weights, finite moments, finite Gram entries, the
+   sum-of-squares nonnegativity theorem, and Gram symmetry. The redundant
+   diagonal theorem and complex-bilinear pairing symmetry proof were removed
+   from this first compile target; they can be reintroduced after the base
+   module is checked.
+3. BoundaryJetCoefficients.lean now explicitly imports the parent Mixed and
+   Weight modules in addition to Labels, because its declarations reference
+   mixed_eval and weight_iteratedDeriv_zero.
+4. The current PFunctional tangent homogeneity proof is an explicit
+   finite-sum calculation rather than a simp-only scalar rearrangement.
+5. The current PAdmissionNode remains outside the first wave; its module
+   target is C4 after GPFiniteGram and PFunctional pass.
+
+The previous r2 requests are immutable and bind the older source commit
+a3035b337165e7bd4bcc6c0f10f4c41e2d4cd4bb. They do not test these second-pass
+repairs. Fresh r3 requests must bind the new exact main commit after this
+ledger update.
+
+Static review of the consumer controller confirms:
+  - request JSON must contain exactly repository, commit, package, target,
+    worker;
+  - request files must be newly added under requests/<id>.json;
+  - the push to randogelist/test/main is the scheduler trigger;
+  - target syntax +Module.Name:leanArts is accepted;
+  - request IDs are immutable and source-commit-bound.
+
+No workflow status was polled. No compiler execution or evidence promotion
+is claimed.
+
+Remaining WX endpoints: 6
+
+
+CI REPAIR — FRESH R3 REQUESTS PUBLISHED
+---------------------------------------
+
+After the second-pass source/configuration repairs, three new immutable
+requests were added to randogelist/test/main:
+
+  C1: secondgen-p-admission-c1-gpgram-e01-r3
+      +PreLean.Spine.Arithmetic.GPFiniteGram:leanArts
+
+  C2: secondgen-p-admission-c2-apery-e01-r3
+      +PreLean.Spine.Arithmetic.AperyAnchor:leanArts
+
+  C3: secondgen-p-admission-c3-pfunctional-e01-r3
+      +PreLean.Spine.Admission.PFunctional:leanArts
+
+Common exact binding:
+  repository = randogelist/attack-on-stokes
+  source commit = 703be2c804156f24eab5d4bbfcda91625fabd8ce
+  package = secondgen
+  worker = leaner-e-01
+
+All three request files were read back. Their exact five fields and source
+commit match the intended bindings.
+
+The r1 and r2 requests are immutable historical requests and are superseded
+by r3. No request was edited or deleted.
+
+The request publication is confirmed. QUEUED, RUNNING and FINISHED are
+UNKNOWN because no status operation was performed. No CI success or Lean
+verification is claimed.
+
+Remaining WX endpoints: 6
+
+
+CI REPAIR — ADMISSION DEPENDENCY AND PACKAGE ISOLATION
+-----------------------------------------------------
+
+A source-level integration defect was identified:
+PAdmissionNode.lean referenced Secondgen.GP.gramPairing, but the
+gramPairing definition had been removed from GPFiniteGram.lean during the
+first-wave simplification.
+
+Correction:
+  - restored the complex-bilinear gramPairing definition;
+  - retained the low-risk C1 positivity/symmetry core;
+  - separated Lake libraries into:
+      SecondgenPreLean       default stable foundation (C1-C3)
+      SecondgenAdmissionNode opt-in dependent node (C4)
+      SecondgenFDSP          opt-in FDSP2 adapters (C6-C7)
+  - kept only SecondgenPreLean as the package default target.
+
+This prevents an ordinary default build from pulling in the unverified
+PAdmissionNode and FDSP2 adapters. Those modules remain explicitly
+addressable by their own module-level CI targets.
+
+The previous r3 requests are immutable and bind the prior source commit.
+They do not contain this repair. New r4 requests must bind the exact
+post-repair source commit.
+
+No compilation or CI status observation is claimed.
+
+Remaining WX endpoints: 6
+
+
+CI REPAIR — R4 FIRST-WAVE SUBMISSIONS
+-------------------------------------
+
+The admission integration defect is repaired:
+  GPFiniteGram.lean again defines Secondgen.GP.gramPairing, which is
+  referenced by PAdmissionNode.lean.
+
+The Lake package is isolated into:
+  SecondgenPreLean       default C1-C3 foundation
+  SecondgenAdmissionNode opt-in C4
+  SecondgenFDSP           opt-in C6-C7
+
+The default target no longer includes PAdmissionNode or FDSP2 adapters.
+The package dependency manifest is unchanged and matches the two direct
+path requirements in lakefile.toml.
+
+Fresh immutable R4 requests were published to randogelist/test/main:
+
+  C1 secondgen-p-admission-c1-gpgram-e01-r4
+     +PreLean.Spine.Arithmetic.GPFiniteGram:leanArts
+  C2 secondgen-p-admission-c2-apery-e01-r4
+     +PreLean.Spine.Arithmetic.AperyAnchor:leanArts
+  C3 secondgen-p-admission-c3-pfunctional-e01-r4
+     +PreLean.Spine.Admission.PFunctional:leanArts
+
+Common exact source binding:
+  repository = randogelist/attack-on-stokes
+  commit = 06b405e6f968c9e1525a224fe1fe94a90e39bb01
+  package = secondgen
+  worker = leaner-e-01
+
+All three request files were read back and their exact fields verified.
+The r1-r3 requests remain immutable historical requests and are superseded
+for source testing by r4. No prior request state is inferred or polled.
+
+C4 remains deferred until C1 and C3 have successful FINISHED observations.
+No compilation success or proof verification is claimed.
+
+Remaining WX endpoints: 6
+
+
+BX-08  P_MINIMAL_RELATION_GRADIENT
+  If the finite arithmetic relation ideal is nonzero, choose a nonzero
+  polynomial P of minimal total degree. In characteristic zero, P has at
+  least one nonzero formal partial derivative. If every evaluated partial
+  derivative vanished, each nonzero partial derivative would be a
+  lower-degree nonzero element of the same evaluation kernel, contradiction.
+  Hence grad(P)(Z) is nonzero, and the full finite tangent P-functional is
+  nonzero. Any invertible finite GP Gram block therefore has a nonzero
+  Riesz representative for this covector.
+  Derivation: P_MINIMAL_RELATION_GRADIENT.md.
+  Lean verification pending.
+
+This does not prove that the admissible FDSP tangent subspace is detected.
+The transversality condition remains WX-06.
+
+Remaining WX endpoints: 6
+
+
+BX-09  FDSP_TANGENT_SEPARATION_CRITERION
+  Let J=DF(c0): K^d -> K^I be a finite-dimensional FDSP tangent map
+  and g=grad(P)(Z). The following are equivalent:
+    exists u, g^T J u != 0;
+    J^T g != 0;
+    g is not orthogonal to im(J).
+  Full row rank rank(J)=|I| is sufficient for every nonzero g to be
+  detected. Equivalently, one nonzero |I| x |I| Jacobian minor supplies
+  a finite determinant certificate. This is a complete conditional
+  linear-algebra criterion.
+  Derivation: FDSP_TANGENT_SEPARATION_CRITERION.md.
+
+  This abstract criterion is instantiated by BX-10 below. The separate
+  KING/Royal Court rank-transfer obligation for other specializations
+  remains WX-05.
+
+Remaining WX endpoints: 6
+
+
+CORRECTION — EXPLICIT FDSP2 BOUNDARY JACOBIAN
+---------------------------------------------
+
+The generic finite-Jacobian criterion BX-09 is now instantiated by the
+actual FDSP2 analytic transform. The discrete code c is held fixed; no
+derivative with respect to its Nat-valued entries is taken. For each
+coordinate (k,m), use an independent continuous dilation variable t_(k,m)
+and normalize its mixed jet by k!*coeff(b,c,k).
+
+The parent arbitrary-t mixed_eval identity and weight_iteratedDeriv_zero
+give:
+  G_(k,m)(0) = zeta^(m)(2k+3),
+  G'_(k,m)(0)
+    = (k+1) * coeff(b,c,k+1)/coeff(b,c,k)
+      * zeta^(m)(2k+5).
+
+Coefficient positivity and the differentiated zeta Dirichlet series imply
+every diagonal derivative is nonzero. The finite product map therefore has
+a diagonal invertible Jacobian at the boundary. This closes the abstract
+tangent-separation requirement for the analytic boundary deformation.
+
+Added:
+  FDSP_BOUNDARY_PRODUCT_JACOBIAN.md
+
+BX-10  FDSP2_BOUNDARY_PRODUCT_JACOBIAN
+  Complete on-paper derivation of the diagonal Jacobian and full finite
+  tangent rank at the arithmetic boundary coordinates. Lean verification
+  pending. Does not prove numerical algebraic independence or persistence
+  of a polynomial relation along the deformation.
+
+WX-06 is closed on paper. WX-01 still includes the separate
+function-germ-to-numerical-independence transfer.
+
+Remaining WX endpoints: 6
+
+
+CORRECTION — INTERPRETATION OF BX-10 AND WX-01
+---------------------------------------------
+
+Added P_RELATION_PERSISTENCE_OBSTRUCTION.md.
+
+The boundary product Jacobian proves transversality: for a hypothetical
+minimal relation P(Z)=0, there is an analytic deformation direction along
+which the derivative of P(Phi(t)) at zero is nonzero. Therefore the
+composite has a simple zero at the boundary and is not identically zero.
+
+This is not a contradiction to P(Z)=0. The elementary counterexample is
+f(t)=t: the germ is algebraically independent over C, while f(0)=0 is
+algebraic and f'(0)=1.
+
+Accordingly:
+  BX-10 remains a valid on-paper tangent-rank/transversality result.
+  WX-01 must explicitly include a relation-lifting or persistence theorem
+  connecting a numerical boundary relation to a polynomial relation among
+  the parent FDSP function/germ generators.
+  WX-07 remains open; no numerical algebraic independence conclusion follows.
+
+Remaining WX endpoints: 6
