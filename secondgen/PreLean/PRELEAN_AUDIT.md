@@ -231,3 +231,16 @@ The Lake package now isolates three build layers:
 The `gramPairing` definition required by PAdmissionNode has been restored
 to GPFiniteGram. This corrects the missing declaration without reintroducing
 the deferred symmetry proof.
+
+
+## 13. FDSP tangent-separation reduction
+
+`FDSP_TANGENT_SEPARATION_CRITERION.md` closes the abstract finite
+linear-algebra step. For a finite parameter slice with Jacobian
+(J:K^d\to K^I) and a nonzero minimal-relation gradient (g), a detected
+P-response exists exactly when (J^Tg\ne0). Full row rank is sufficient,
+and can be certified by one nonzero maximal minor.
+
+This is BX as a conditional criterion. It does not show that the actual
+FDSP2 parameterization has such a finite slice or minor. That explicit
+source-dependent rank certificate remains WX.
