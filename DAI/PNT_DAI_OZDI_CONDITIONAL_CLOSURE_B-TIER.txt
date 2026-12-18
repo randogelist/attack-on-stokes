@@ -4862,3 +4862,79 @@ WX is discharged; the external AHVR provider and relation-sensitive
 admission remain open. The parent DAI register is unchanged.
 
 Remaining WX endpoints: 3
+
+
+================================================================================
+60. SIGN-CHANGE RECEIVER AND QUANTITATIVE GRADIENT RECOVERY
+================================================================================
+
+Endpoint: PNT_DAI_INITIAL_SHIFT_SIGN_CERTIFICATE | BX on paper.
+Depends on 58.2 (real exponential-polynomial zero bound).
+Section 58 already gives the stronger arbitrary-distinct-real-shifts
+determinant theorem. This section adds a different, consecutive-shift
+proof useful for Lean and an explicit stability estimate.
+
+60.1 No-determinant proof for the initial consecutive shifts.
+Use completed support J and D from 58.1. For a real nonzero c on J let
+  f(t)=sum_(k,m in J)c_(k,m)exp(-2kt)(-t)^m.
+By 58.2, f has at most D-1 real zeros. For w=1 or w=Lambda, consider
+the increasing sequence of nodes t_n=log n at which w(n)>0 and
+f(t_n)!=0. There are infinitely many such nodes (cofinal primes and
+the finite zero bound suffice). Their signs can change at most D-1
+times: every sign change yields a distinct real zero in the disjoint
+open interval between consecutive such nodes.
+
+Set x_n=n^(-2). Between each pair of successive nodes witnessing a
+sign change, choose a real number strictly between their x_n values.
+Multiply the corresponding linear factors to obtain a real polynomial
+q(x), choosing its overall sign so q(x_n)f(t_n)>0 at every retained
+node. At nodes with f(t_n)=0 the product is zero. Then deg q<=D-1.
+For any integer A>=0,
+  sum_(ell=0)^(D-1) q_ell sum_(i in J)c_i F_w(A+ell)[i]
+  =sum_(n>=1) w(n)n^(-3)x_n^A q(x_n)f(log n)>0.
+The exchange is finite in ell; the absolute majorant is a constant
+times n^(-3)(1+log n)^(1+max m), since q is bounded on [0,1] and
+0<x_n<=1. Hence the block of D consecutive moments cannot all vanish.
+If a complex nonzero c were in the real matrix kernel, its real or
+imaginary part would be a nonzero real kernel vector, contradiction.
+For PNT_DAI itself choose A=1 to keep s=2(A+ell)>1.
+
+This avoids Cauchy-Binet, determinant limits and Vandermonde asymptotics
+as proof dependencies for the initial consecutive-block receiver.
+It does not avoid the elementary zero-count theorem or the finite
+sign-change certificate.
+
+60.2 Quantitative stability using the existing determinant route.
+Fix A>=1 and K=K_w(A) on the completed J. Let B>0 bound the absolute
+values of all entries of K. Let delta be the positive lower bound
+for |det K| from the single D-prime term in 58.3. For D=1 use the
+empty-minor convention (0!=1, B^0=1). Each cofactor of K has magnitude
+at most (D-1)! B^(D-1) by Leibniz's expansion. The adjugate formula gives
+  ||g||_infty <= D! B^(D-1)/delta * ||K g||_infty.
+Thus the finite receiver is stable at fixed support and fixed shifts:
+  max_(1<=a<=D) |sum_i g_i F_w(a)[i]|
+       >= delta/(D! B^(D-1)) * ||g||_infty   (A=1).
+The same lower bound applies to sparse I by zero extension to J.
+All constants depend on the chosen finite support and weight, not P.
+For example one may take B=1+sum_(n>=1) n^(-3)(1+log n)^(M+1)
+where M=max m, because w(n)<=1+log n, a>=1, k>=0.
+The positive delta is exact, not here evaluated numerically.
+
+This converts a nonzero-gradient norm into a detected finite response
+size. It does NOT turn small numerical residuals into exact vanishing:
+an independent lower bound on the nonzero gradient norm or an exact
+admission identity is still required.
+
+60.3 PreLean endpoint order.
+  exponentialPolynomial_zero_bound (58.2)
+  signChangePolynomial_on_orderedNodes
+  completedJetMomentMatrix_initialBlock_injective
+  completedJet_initialBlock_stability
+  gradient_zero_of_relation_sensitive_initialBlock
+The last receiver consumes the relation-sensitive block hypotheses;
+it does not derive them.
+
+The three active WX-PNT-DAI obligations retain their exact prior status.
+No Lean execution, CI submission or evidence promotion.
+
+Remaining WX endpoints: 3
