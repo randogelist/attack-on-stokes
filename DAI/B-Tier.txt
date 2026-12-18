@@ -788,3 +788,245 @@ Dependency boundary:
   WX-07. The eight generalized DAI WX entries in §11 remain active.
 
 Remaining WX endpoints: 8
+## 23. CORRECTION — canonical differential-algebraic endpoint
+
+The initial definition in §1 uses an ordinary polynomial in finitely many
+elements of A. That is insufficient to define differential-algebraic
+independence: it does not explicitly include derivatives of the generators.
+
+The canonical unspecialized object is the differential polynomial ring
+
+  Q{Y_1,...,Y_r}
+    := Q[Y_i^(j) : 1≤i≤r, j∈N],
+
+with derivation D determined by
+  D(Y_i^(j)) = Y_i^(j+1).
+
+For a differential Q-algebra (A,D_A), elements
+  g_1,...,g_r ∈ A,
+and a differential-algebra homomorphism / specialization χ into a
+characteristic-zero differential field (K,D_K), define evaluation by
+
+  ev(g_i^(j)) := D_K^j(χ(g_i)),
+
+provided χ commutes with the derivations on the generated differential
+subalgebra.
+
+The finite family g_1,...,g_r is differentially algebraically independent
+over Q if and only if
+
+  ∀ 0≠P ∈ Q{Y_1,...,Y_r},
+    P(χ(g_1),Dχ(g_1),...,D^jχ(g_r),...) ≠ 0.
+
+For an infinite family (g_i)_{i∈I}, differential algebraic independence
+means this condition for every finite subfamily.
+
+This is the DAI endpoint. The prime-sum theorem is an analytic input
+intended to establish it through a relation-sensitive arithmetic receiver;
+it is not itself the definition of DAI.
+
+The phase used in the exponential prime sum must be real modulo one.
+Accordingly, the specialization of a differential polynomial phase must
+land in R/Z (or in R with e(x)=exp(2πix)). A general complex value is
+not an admissible unit-modulus phase without an additional convention;
+complex phases can have exponential growth and do not satisfy the same
+equidistribution formulation.
+
+This correction supersedes the ordinary-polynomial-only description in
+§1 for the generalized DAI target. The odd-zeta numerical P-functional
+remains an ordinary polynomial-relation receiver on its chosen indexed
+family; the unspecialized differential-algebraic target is broader.
+
+## 24. BX — exact rational-phase resonance main term
+
+This section closes the rational/periodic branch of the generalized
+prime-sum formulation, conditional only on the appropriate fixed-modulus
+prime number theorem in arithmetic progressions.
+
+Let
+  alpha = u/q ∈ Q,
+  q≥1,
+  gcd(u,q)=1,
+and let Q∈Z[x]. Let L≥2 and gcd(a,L)=1. Put
+  M := lcm(L,q),
+  e_q(v) := exp(2πi v/q).
+
+For p not dividing M, the value e_q(u Q(p)) depends only on p mod M.
+Partitioning the prime sum by reduced residue classes b mod M satisfying
+  b ≡ a (mod L),
+gcd(b,M)=1,
+gives
+
+  φ(L) Σ_(p≤X, p≡a mod L) log(p)e_q(uQ(p))
+   = κ_(u/q,Q;L,a) X + error,
+
+where
+
+  κ_(u/q,Q;L,a)
+    := φ(L)/φ(M)
+       Σ_{
+         b mod M :
+         b≡a (mod L),
+         gcd(b,M)=1
+       }
+       e_q(u Q(b)).
+
+The finitely many primes dividing M contribute only a bounded
+initial correction and do not change κ.
+
+Under GRH for Dirichlet L-functions of modulus M, the fixed-modulus
+PNT in arithmetic progressions gives, for every ε>0,
+
+  error = O_(L,q,Q,ε)(X^(1/2+ε)).
+
+For fixed M this follows from the standard GRH error
+O_M(X^(1/2) log^2 X), with log^2 X absorbed into X^ε.
+
+If gcd(a,L)>1, every prime in the progression p≡a mod L divides
+gcd(a,L), so only finitely many primes occur; the normalized sum is
+O_(L,a,Q)(1) and κ=0.
+
+Consequences:
+1. Rational phases are resonant periodic phases.
+2. Their main term is the explicit finite residue-class average κ.
+3. κ need not be nonzero: cancellation among the reduced classes can
+   make the average vanish.
+4. A zero value of κ is not by itself evidence that alpha is irrational.
+5. The rational branch is therefore completely classified by a finite
+   computation once (u,q,Q,L,a) are fixed.
+
+Evidence classification:
+  Rational-phase main-term formula: BX on paper.
+  Quantitative error: conditional on fixed-modulus Dirichlet GRH.
+  Lean formalization: pending.
+  This result does not address irrational phases.
+
+## 25. CORRECTION — irrational phase cancellation is a separate CX
+
+For irrational alpha, the phase p ↦ exp(2πi alpha Q(p)) is not periodic
+modulo any fixed integer in general. The rational residue-class
+calculation in §24 does not apply.
+
+Neither classical RH nor Dirichlet GRH alone supplies, for arbitrary
+irrational alpha and arbitrary polynomial Q, the proposed estimate
+
+  Σ_(p≤X, p≡a mod L) log(p)e(alpha Q(p))
+    = O(X^(1/2+ε)).
+
+Such a bound requires a separate exponential-sum theorem with explicit
+Diophantine hypotheses on alpha (for example, quantitative rational
+approximation conditions), degree-dependent estimates, and uniformity
+in L and a if those parameters vary.
+
+Therefore split CX_PNT into two non-interchangeable branches:
+
+  CX_PNT_RATIONAL:
+    fixed-modulus Dirichlet GRH / PNT-AP input;
+    exact main term κ computed in §24.
+
+  CX_PNT_IRRATIONAL:
+    an explicit prime exponential-sum estimate for the stated
+    Diophantine class of alpha and polynomial Q.
+
+The irrational branch must state:
+- the admissible irrationality/Diophantine condition on alpha;
+- the degree and coefficient dependence on Q;
+- the permitted modulus and progression uniformity;
+- the error exponent and logarithmic losses;
+- whether the estimate is pointwise in alpha or uniform on a class.
+
+No claim is made that every irrational alpha satisfies square-root
+cancellation. In particular, a Liouville-type alpha cannot be silently
+placed in the same uniform class as a badly approximable alpha.
+
+## 26. Relation-sensitive independence: the missing logical direction
+
+The prime-sum estimates are useful only when connected to a hypothetical
+differential-polynomial relation.
+
+A valid DAI proof needs a receiver of the following shape:
+
+  P(g_1,Dg_1,...,g_r^(j),...) = 0
+    -> arithmetic coefficient/resonance constraint
+    -> spectral or prime-sum identity
+    -> contradiction with the exact nonzero relation invariant.
+
+The direction
+  alpha irrational -> twisted prime sum has cancellation
+does not establish alpha irrational. Nor does an asymptotic formula
+with κ=0 exclude a rational relation unless the rational branch's
+explicit κ is shown to be incompatible with the relation's independently
+derived coefficient identity.
+
+The rational and irrational branches must therefore be used in a
+two-case contradiction:
+- if the relation phase is rational, compare its explicit resonance
+  coefficient with the P-functional/shifted spectral invariant;
+- if it is irrational, apply only the proven Diophantine phase estimate
+  and compare it with the lower bound forced by the relation.
+
+The lower bound or invariant in this comparison is itself a named
+proof obligation. It is not supplied by the generalized PNT statement.
+
+## 27. Finite arithmetic/Fourier theorem — precise closed subendpoint
+
+For fixed P and sigma in an absolute-convergence half-plane, put
+  c_P(n)=Λ(n)b_P(n-1),
+  C_sigma=Σ_(n≥2)|c_P(n)|n^(-sigma)<∞.
+
+Then
+  μ_(P,sigma)=Σ_(n≥2)c_P(n)n^(-sigma)δ_(log n)
+is a finite complex Borel measure with total variation at most C_sigma.
+
+For f∈L¹(R), define
+  fhat(ξ)=∫ f(t)e^(-itξ)dt.
+
+The function
+  (t,n) ↦ f(t)c_P(n)n^(-sigma)e^(-it log n)
+is absolutely integrable on R×{2,3,...} with product of Lebesgue
+measure and counting measure, since its absolute integral is
+  ||f||_1 C_sigma.
+
+Tonelli/Fubini therefore gives the exact identity
+
+  ∫_R f(t) M_P(sigma+it)dt
+    = Σ_(n≥2)c_P(n)n^(-sigma)fhat(log n)
+    = ∫_R fhat(u)dμ_(P,sigma)(u).
+
+The Fourier transform convention is fixed throughout this record as
+  fhat(ξ)=∫ f(t)e^(-itξ)dt,
+  μhat(t)=∫ e^(-itu)dμ(u).
+
+This closes the damped arithmetic-measure pairing as a standalone
+Fourier lemma. It does not require the Emperor T³ coefficient model.
+The remaining Emperor question is only whether this exact continuous
+frequency module can be embedded into the existing Emperor architecture
+with a proved topology-preserving map.
+
+Classification:
+  Damped Fourier pairing: BX on paper.
+  Embedding into existing Emperor T³ arithmetic index: WX.
+  Removal of sigma damping / boundary passage: WX.
+
+## 28. Register reconciliation and supersession
+
+This development supersedes the stale count and section references in
+the earlier draft:
+- §11's original eight-item register is superseded by the ten-item
+  register in §20.
+- The later QQRH/AHVR child note is a BX child and does not close any
+  of the ten generalized DAI WX endpoints.
+- The rational-phase branch is BX conditional on the stated
+  fixed-modulus Dirichlet GRH input.
+- The damped Fourier pairing is BX.
+- The irrational exponential-sum branch remains CX_PNT_IRRATIONAL.
+- The shifted AHVR derivative-channel and P-admission obligations
+  remain open.
+
+The child DAI diagonal alignment remains:
+  DAI_DIAGONAL_ZERO_FREE_WINDOW_ALIGNMENT: BX on paper,
+  Lean verification pending,
+  child Remaining WX endpoints: 0.
+
+The generalized DAI parent remains:
+  Remaining WX endpoints: 10
