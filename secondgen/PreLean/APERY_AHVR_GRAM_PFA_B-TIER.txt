@@ -194,12 +194,14 @@ WX-04  QQRH faithful-nullspace/reconstruction theorem on the actual admitted
 WX-05  KING/Royal Court rank-transfer theorem for the specific FDSP
        deformation and specialization maps.
 
-WX-06  Full tangent separation / rank theorem needed for P-functional
-       relation detection.
+WX-06  CLOSED ON PAPER by BX-10: explicit FDSP2 boundary product Jacobian
+       gives full finite tangent rank at the arithmetic boundary. Lean
+       formalization pending; positive-t hypertranscendence transfer remains
+       part of WX-01, not included in this closure.
 
 WX-07  Exact relation-ideal completeness and GLOBAL_P_CLOSURE.
 
-Remaining WX endpoints: 7
+Remaining WX endpoints: 6
 
 NEXT PRELEAN BATCH
 ------------------
@@ -336,7 +338,7 @@ The observed provider pin remains
 with active NOTE-0051. No provider pin adoption or project-goal change is
 made here.
 
-Remaining WX endpoints: 7
+Remaining WX endpoints: 6
 
 
 CI PACKAGE PREFLIGHT CORRECTION
@@ -360,7 +362,7 @@ obligation; the first native module build will be the first actual Lake
 validation. If Lake reports manifest inconsistency, stop and repair the
 manifest before running further batches.
 
-Remaining WX endpoints: 7
+Remaining WX endpoints: 6
 
 
 CI REPAIR — LAKE CONFIGURATION AND FIRST-WAVE SCOPE
@@ -426,7 +428,7 @@ source-corrected r2 requests. Their execution state is not inferred.
 No CI status was polled. Submission is not queue acknowledgement, execution,
 or a successful Lean work pass.
 
-Remaining WX endpoints: 7
+Remaining WX endpoints: 6
 
 
 PRELEAN STATIC REVIEW — P-FUNCTIONAL LINEARITY
@@ -444,7 +446,7 @@ commit. The r2 request is not edited or cancelled. A new C3 request would
 need a fresh source commit and request ID; none is submitted in this PreLean
 step.
 
-Remaining WX endpoints: 7
+Remaining WX endpoints: 6
 
 
 CI REPAIR — SECOND PASS
@@ -486,7 +488,7 @@ Static review of the consumer controller confirms:
 No workflow status was polled. No compiler execution or evidence promotion
 is claimed.
 
-Remaining WX endpoints: 7
+Remaining WX endpoints: 6
 
 
 CI REPAIR — FRESH R3 REQUESTS PUBLISHED
@@ -520,7 +522,7 @@ The request publication is confirmed. QUEUED, RUNNING and FINISHED are
 UNKNOWN because no status operation was performed. No CI success or Lean
 verification is claimed.
 
-Remaining WX endpoints: 7
+Remaining WX endpoints: 6
 
 
 CI REPAIR — ADMISSION DEPENDENCY AND PACKAGE ISOLATION
@@ -550,7 +552,7 @@ post-repair source commit.
 
 No compilation or CI status observation is claimed.
 
-Remaining WX endpoints: 7
+Remaining WX endpoints: 6
 
 
 CI REPAIR — R4 FIRST-WAVE SUBMISSIONS
@@ -591,7 +593,7 @@ for source testing by r4. No prior request state is inferred or polled.
 C4 remains deferred until C1 and C3 have successful FINISHED observations.
 No compilation success or proof verification is claimed.
 
-Remaining WX endpoints: 7
+Remaining WX endpoints: 6
 
 
 BX-08  P_MINIMAL_RELATION_GRADIENT
@@ -609,7 +611,7 @@ BX-08  P_MINIMAL_RELATION_GRADIENT
 This does not prove that the admissible FDSP tangent subspace is detected.
 The transversality condition remains WX-06.
 
-Remaining WX endpoints: 7
+Remaining WX endpoints: 6
 
 
 BX-09  FDSP_TANGENT_SEPARATION_CRITERION
@@ -628,4 +630,40 @@ BX-09  FDSP_TANGENT_SEPARATION_CRITERION
   have not been identified. The application-specific KING/Royal Court
   rank-transfer obligation remains WX-05/WX-06.
 
-Remaining WX endpoints: 7
+Remaining WX endpoints: 6
+
+
+CORRECTION — EXPLICIT FDSP2 BOUNDARY JACOBIAN
+---------------------------------------------
+
+The generic finite-Jacobian criterion BX-09 is now instantiated by the
+actual FDSP2 analytic transform. The discrete code c is held fixed; no
+derivative with respect to its Nat-valued entries is taken. For each
+coordinate (k,m), use an independent continuous dilation variable t_(k,m)
+and normalize its mixed jet by k!*coeff(b,c,k).
+
+The parent arbitrary-t mixed_eval identity and weight_iteratedDeriv_zero
+give:
+  G_(k,m)(0) = zeta^(m)(2k+3),
+  G'_(k,m)(0)
+    = (k+1) * coeff(b,c,k+1)/coeff(b,c,k)
+      * zeta^(m)(2k+5).
+
+Coefficient positivity and the differentiated zeta Dirichlet series imply
+every diagonal derivative is nonzero. The finite product map therefore has
+a diagonal invertible Jacobian at the boundary. This closes the abstract
+tangent-separation requirement for the analytic boundary deformation.
+
+Added:
+  FDSP_BOUNDARY_PRODUCT_JACOBIAN.md
+
+BX-10  FDSP2_BOUNDARY_PRODUCT_JACOBIAN
+  Complete on-paper derivation of the diagonal Jacobian and full finite
+  tangent rank at the arithmetic boundary coordinates. Lean verification
+  pending. Does not prove numerical algebraic independence or persistence
+  of a polynomial relation along the deformation.
+
+WX-06 is closed on paper. WX-01 still includes the separate
+function-germ-to-numerical-independence transfer.
+
+Remaining WX endpoints: 6
