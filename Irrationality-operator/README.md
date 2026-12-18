@@ -128,6 +128,10 @@ The older [PARTIAL_SCHANUEL](PARTIAL_SCHANUEL/README.md) directory is retained
 as the earlier Ax/excess-one research route and is not a dependency of the
 active exact-strength spine.
 
-## PARTIAL_SCHANUEL — FDSP₂ exponential-transcendence extension
+## Legacy PARTIAL_SCHANUEL — stronger Ax research route
 
-The opt-in package [PARTIAL_SCHANUEL](PARTIAL_SCHANUEL/README.md) develops a restricted numerical Schanuel-type theorem from the FDSP₂ branch-shift family. Its canonical proof chain is [DEPENDENCY_CHAIN.md](PARTIAL_SCHANUEL/DEPENDENCY_CHAIN.md). The prelean Lean source is registered as the non-default `PartialSchanuel` library. Its Ax and generic-specialization providers remain explicit and unproved; no native verification or certification is claimed.
+The opt-in [PARTIAL_SCHANUEL](PARTIAL_SCHANUEL/README.md) package is retained
+for the separate excess-one research target. It is not imported by the active
+classical-match spine. Its Ax and differential-field obligations remain
+separate and must not be added to the exact-strength target unless the goal is
+explicitly changed.
