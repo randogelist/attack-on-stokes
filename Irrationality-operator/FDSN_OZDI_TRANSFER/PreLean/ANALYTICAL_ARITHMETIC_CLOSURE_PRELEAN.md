@@ -410,3 +410,24 @@ Native Lean verification remains pending for all newly added modules.
 The parent theorem `ozdi_of_moment_admission` now supplies its own `Inputs.classicalRH` and `Inputs.cofinalQQRH` to this receiver. Thus the remaining condition is visibly the RH/cofinal-QQRH-to-moment-annihilation bridge, not an unconditional opaque `RelationImpliesMomentAnnihilation` premise.
 
 Important: this is a conditional composition. `RHQQRHImpliesMomentAnnihilation` remains open and is the upstream P-admission target. The coefficient-recovery leg is not being presented as a proof of that input.
+## 24. Parent checkpoint target recalibrated
+
+`OZDI_ANALYTICAL_ARITHMETIC_CLOSURE` now targets the direct P-admission output:
+
+    ∀ I : Inputs, RHQQRHImpliesMomentAnnihilation canonicalPrincipalMomentData
+
+That is: for each framework input package, RH and cofinal QQRH must establish that every numerical relation annihilates the canonical principal P-gradient moment combination on Re(s)>1.
+
+The former global `BoundaryBounded` formulation is retained separately as `OZDI_BOUNDARY_CLOSURE`. It remains an alternative, stronger receiver route, not the definition of the main parent checkpoint.
+
+`ozdi_of_analytical_arithmetic_closure` now uses the direct moment-to-prime coefficient recovery theorem. The downstream chain is therefore:
+
+    RH + cofinal QQRH
+      -> relation-sensitive principal moment annihilation
+      -> vanishing Dirichlet coefficients
+      -> vanishing prime P-coefficients
+      -> zero evaluated gradient by FDSP2/FDSN prime-row independence
+      -> contradiction with a nonzero minimal relation
+      -> OZDI.
+
+The main open theorem is still the first arrow. The coefficient recovery and prime-row receiver are the downstream PreLean composition.
