@@ -58,6 +58,10 @@ The new opt-in [FDSN_OZDI_PRIME_LIFT](../FDSN_OZDI_PRIME_LIFT/README.md) package
 
 An opt-in PreLean source package is assembled under [PreLean](PreLean/README.md). It composes the existing S01/S02a/S02b/S04c/S04d/R05 candidates into the structural equivalence and exposes the explicit RHToPFA provider interface. The package is registered as an opt-in library in BKQRH_OZI/lakefile.toml; defaultTargets is unchanged. Status: PREPARED_UNCOMPILED. See [PRELEAN_AUDIT.md](PreLean/PRELEAN_AUDIT.md).
 
+## PNT-DAI conditional side route
+
+The relation-sensitive PNT-DAI receiver is maintained as a separate conditional route in [DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt](../../DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt). Its common P-functional / Mangoldt-HVR / S05 pole-residue attachment is documented in [DAI/PNT_DAI_P_ADMISSION_GP_HVR_MERGED_SPINE.md](../../DAI/PNT_DAI_P_ADMISSION_GP_HVR_MERGED_SPINE.md). Do not merge this with the active classical-RH-to-PFA route: CX_PNT_DAI is the relation-sensitive annihilation condition itself, source-claimed equivalent to OZDI for canonical moment data. The historical generic conditional receiver has a native pass under explicit assumptions; the newer Joint* single-CX route is source-present but not natively verified. Deriving CX_PNT_DAI from classical RH/PNT or identifying the canonical Mangoldt moments with the external AHVR zero-counting source remains open.
+
 ## Canonical source files
 
 - Spine/PULLED_SOURCE_REDUCTION.md — source reconciliation.
