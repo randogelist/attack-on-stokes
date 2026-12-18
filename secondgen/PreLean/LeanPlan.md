@@ -71,3 +71,20 @@ tangent directions.
    indexing and the zero-parameter domain are explicitly reconciled.
 3. Add a finite-coordinate P-admission data structure; do not claim universal
    coverage merely from defining an evaluation map.
+
+## Package scaffold
+
+A separate package now exists at secondgen/lakefile.toml with Lean 4.33.0
+pinned in secondgen/lean-toolchain. It requires the existing
+IrrationalityOperator package and registers the three initial source modules
+under the opt-in library target SecondgenPreLean. This is configuration
+preparation only; dependency resolution and compilation have not been tested.
+
+## FDSP2 boundary correction
+
+The parent Mixed.lean theorem mixed_eval accepts arbitrary complex t, while
+the public Jet label restricts t to positive reals. Together with
+weight_iteratedDeriv_zero, the former supports the exact coefficient
+evaluation at t=0. The remaining issue is not analytic evaluation but transfer
+of functional algebraic independence to the numerical boundary specialization.
+See FDSP2_BOUNDARY_JET_DERIVATION.md.
