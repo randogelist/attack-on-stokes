@@ -1,0 +1,65 @@
+TARGET: FDSN_OZDI_TRANSFER
+BRANCH: main
+MODE: B_TIER
+CLASSIFICATION: intermediate theorem program; no conjectural premise
+PARENT: FDSP2_HYPERTRANSCENDENCE -> FDSN_ARITHMETICS
+TERMINAL CONSUMER: OZDI.Statement
+CX_01: excluded
+
+FROZEN OBJECTIVE
+Derive AlgebraicIndependent Q (fun (k,m) => ζ^(m)(2*k+3)) for k,m>=0,
+equivalently all ζ^(m)(2k+1) for k>=1,m>=0.
+
+T0 — ODD_ZETA_DIRICHLET_ENCODING
+a_(k,m)(n)=(-log n)^m/n^(2k+3).
+D(a_(k,m))(s)=ζ^(m)(2k+3+s) on the absolute-convergence half-plane.
+At s=0 this is the desired odd-zeta derivative.
+Status: exact encoding; details of formal analytic continuation remain to be stated.
+
+T1 — PRIME_VECTOR_INDEPENDENCE
+Finite family p -> (-log p)^m/p^(2k+3) is C-linearly independent.
+Proof: choose minimal k with nonzero coefficient and maximal m at that k;
+multiply by p^(2k+3); the leading nonzero polynomial in log p cannot be
+cancelled by higher-k terms O((log p)^M/p^2) along unbounded primes.
+Status: complete on paper.
+
+T2 — FDSN_GERM_INDEPENDENCE
+Apply the FDSN prime-coefficient criterion to the arithmetic functions.
+Use multiplicativity and uniqueness of Dirichlet-series coefficients to
+transfer algebraic independence to Dirichlet-series germs.
+Status: conditional on exact common domain/transform injectivity details;
+not a numerical-value theorem.
+
+T3 — EVALUATION_CHARACTER_ANALYSIS
+χ_s(f)=Σ f(n)n^(-s), with χ_s(f*g)=χ_s(f)χ_s(g) in its convergence region.
+Continue the finite family to s=0 and identify the value character.
+Status: WX subwork; analytic continuation and all sum interchanges require
+explicit hypotheses.
+
+T4 — FDSN_OZDI_EVALUATION_FAITHFULNESS
+A polynomial relation among χ_0(a_(k,m)) must force its evaluated
+Dirichlet-gradient coefficient sequence to vanish coefficientwise.
+This cannot be inferred from germ independence: a nonzero analytic
+function may vanish at s=0. The evaluation character's kernel on the
+generated algebra is exactly the issue.
+Status: sole singular mathematical WX; no proof yet.
+
+T5 — OZDI
+Conclude the numerical odd-zeta derivative family is algebraically
+independent over Q.
+Status: downstream of T4.
+
+NON-CIRCULARITY GUARD
+Do not assume χ_0 is injective on the generated algebra; that is equivalent
+to the desired finite OZDI assertion. Do not claim prime derivations descend
+to C under χ_0. Do not count generic specialization or nonzero germ as
+nonvanishing at s=0. CX_01 is not an allowed premise.
+
+EVIDENCE
+FDSN_ARITHMETICS: native work pass on its exact submitted revision, not a
+proof of evaluation faithfulness.
+OZDI R48 archive: historical candidate derivation, not current verified
+Lean source closure.
+No compilation or kernel verification of FDSN_OZDI_TRANSFER is claimed.
+
+Remaining WX endpoints: 1
