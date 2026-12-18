@@ -12251,3 +12251,217 @@ energy construction and removes the invalid coefficient identity
 in 108.2. No endpoint status changes.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+110. CYCLOTOMIC CHARACTER RESOLUTION — EXACT DEDekIND PRIME-PROGRESSION INTERFACE
+================================================================================
+
+This section makes the cyclotomic attachment precise and identifies
+exactly what the Dedekind logarithmic derivative sees, what it does
+not see, and which weighted transform would have to be added.
+
+110.1 CYCLOTOMIC FACTORIZATION
+
+Let q>=3 and K_q=Q(zeta_q). Then:
+  Gal(K_q/Q) ~= (Z/qZ)^×,
+  [K_q:Q]=phi(q),
+and:
+  zeta_(K_q)(s)=product_(chi mod q)L(s,chi),
+with the usual imprimitive Euler factors included in L(s,chi).
+
+Logarithmic differentiation gives, initially for Re(s)>1:
+  -zeta_(K_q)'(s)/zeta_(K_q)(s)
+    =sum_(chi mod q) -L'(s,chi)/L(s,chi).
+
+For a rational prime p not dividing q, the coefficient at p is:
+  log(p) sum_(chi mod q)chi(p)
+    =phi(q)log(p) if p==1 mod q,
+    =0 otherwise.
+
+More generally, the coefficient at p^r is:
+  log(p) sum_(chi mod q)chi(p)^r
+    =phi(q)log(p) if p^r==1 mod q,
+    =0 otherwise.
+
+This is the exact character-orthogonality explanation for the
+prime-splitting selector. It also shows that the Dedekind
+logarithmic derivative includes higher prime-power order conditions,
+not only completely split rational primes.
+
+110.2 PRIME-IDEAL INTERPRETATION
+
+For p not dividing q:
+  p splits completely in K_q iff p==1 mod q.
+
+In that case there are phi(q) prime ideals of norm p, so:
+  Lambda_(K_q)(p)=phi(q)log(p).
+
+If p is unramified but does not split completely, there is no
+prime ideal of norm p, hence:
+  Lambda_(K_q)(p)=0.
+
+For p dividing q, ramification must be handled separately; all
+progression formulas below restrict to p not dividing q.
+
+Thus the prime-ideal energy of Section 108, restricted to degree-one
+prime ideals above completely split p, is exactly the rational-prime
+progression energy of Section 107. The factor phi(q) cancels from
+the normalized numerator and denominator.
+
+110.3 CHARACTER-RESOLVED P-GRADIENT RESPONSES
+
+For the original rational-prime P-gradient row:
+  b_P(p-1)=sum_(k,m in I)a_(k,m)(P)
+                (-log(p))^m/p^(2k+3),
+
+define for each character chi modulo q:
+  T_(P,chi)(s)
+    =sum_(p not dividing q) log(p)chi(p)b_P(p-1)p^(-s).
+
+For Re(s)>1 this converges absolutely.
+
+Character orthogonality gives the exact identity:
+  sum_(chi mod q) conjugate(chi(a)) T_(P,chi)(s)
+    =phi(q) sum_(p==a mod q)log(p)b_P(p-1)p^(-s),
+for every reduced residue a modulo q.
+
+In particular, for a=1 this is the prime part selected by K_q.
+
+This is the correct character-resolved interface for the P-gradient.
+It is not itself the Dedekind logarithmic derivative: it is a
+coefficient-weighted prime sum, with the extra factor b_P(p-1).
+
+110.4 THE REQUIRED WEIGHTED DEDEKIND TRANSFORM
+
+Define the prime-ideal-weighted transform:
+  M_(P,K_q)^(prime)(s)
+    =sum_(p not dividing q)Lambda_(K_q)(p)
+         b_P(p-1)p^(-s).
+
+By 110.2:
+  M_(P,K_q)^(prime)(s)
+    =phi(q)sum_(p==1 mod q)
+         log(p)b_P(p-1)p^(-s)
+    =sum_(chi mod q)T_(P,chi)(s).
+
+This is an exact identity.
+
+However, M_(P,K_q)^(prime) is not the ordinary logarithmic
+derivative -zeta_(K_q)'/zeta_(K_q). It is a coefficient-weighted
+prime-only transform. The full Dedekind von Mangoldt transform
+also contains prime powers and has no b_P multiplier.
+
+A valid Dedekind-RH provider must therefore establish an explicit
+formula or contour representation for this weighted transform,
+with b_P retained. One cannot replace it by the unweighted
+Dedekind logarithmic derivative.
+
+110.5 POSITIVE ENERGY AND CHARACTER PARSEVAL
+
+For a finite cutoff X define:
+  S_(P,chi)(X)
+    =sum_(p<=X,p not dividing q)log(p)chi(p)G_P(p).
+
+Finite character orthogonality gives:
+  sum_(a in (Z/qZ)^×}
+      |sum_(p<=X,p==a mod q)log(p)G_P(p)|^2
+    =1/phi(q) sum_(chi mod q)|S_(P,chi)(X)|^2,
+up to the equivalent choice of conjugation convention.
+
+This is an exact nonnegative character-energy identity.
+
+It is distinct from the pointwise prime energy:
+  sum_(p<=X,p==1 mod q)log(p)|G_P(p)|^2.
+
+The former squares character sums after aggregation by residue
+class; the latter sums individual squared amplitudes. They are not
+interchangeable. Parseval does not convert a bound on the
+Dedekind logarithmic derivative into vanishing of the pointwise
+energy without an additional second-moment/diagonal analysis.
+
+110.6 WHAT DEDekIND RH ACTUALLY CONTRIBUTES
+
+Dedekind RH for K_q implies GRH for every Dirichlet character
+modulo q through the cyclotomic factorization. It consequently
+provides the usual zero-location input for:
+  - unweighted prime sums in residue classes;
+  - unweighted character sums;
+  - prime-ideal counting in K_q;
+  - explicit-formula error estimates with q-dependent constants.
+
+It does not by itself give:
+  - vanishing of T_(P,chi)(s);
+  - vanishing of M_(P,K_q)^(prime)(s);
+  - a zero limit for the P-gradient positive energy;
+  - an algebraic relation among the nonprincipal L-derivative values;
+  - transfer of a relation among zeta derivatives to a relation
+    among all Dirichlet L-derivative families.
+
+The obstruction is the arbitrary signed coefficient b_P(p-1).
+Standard GRH error estimates do not imply its weighted prime sum
+vanishes.
+
+110.7 A POSSIBLE CHARACTER-PROJECTOR RECEIVER
+
+The exact next theorem to investigate is a finite character
+projector identity:
+  Relation(P)
+    -> sum_(chi mod q)T_(P,chi)(s)=0
+for a chosen q and an open half-plane of s.
+
+If proved, coefficient uniqueness for the prime-only Dirichlet
+series would give:
+  b_P(p-1)=0 for every p==1 mod q.
+
+To recover the full finite gradient, one needs enough moduli q
+(or enough reduced residue classes a) so that the resulting
+progression rows span C^I. A single fixed q generally supplies
+only a subset of primes and need not determine all gradient
+coordinates.
+
+An alternative is to prove the character-resolved identities for
+all reduced classes a modulo a selected finite set of moduli.
+Character orthogonality then recovers the individual prime rows.
+
+The implication from Relation(P) to these character identities
+is still the analytical admission. It is not a consequence of
+cyclotomic factorization alone.
+
+110.8 TEN-OBLIGATION SUBSPINE — CYCLOTOMIC CHARACTER ATTACHMENT
+
+110.8.01 Fix q and define K_q=Q(zeta_q).
+110.8.02 Prove the Dedekind zeta factorization over all characters mod q.
+110.8.03 Derive the prime and prime-power coefficient orthogonality formulas.
+110.8.04 Identify complete splitting with p==1 mod q.
+110.8.05 Identify Lambda_(K_q)(p)=phi(q)log(p) on split primes.
+110.8.06 Define the b_P-weighted character transforms T_(P,chi).
+110.8.07 Derive the exact character projector for every reduced residue class.
+110.8.08 Separate the weighted prime transform from the unweighted
+         Dedekind logarithmic derivative.
+110.8.09 Prove any required character-energy/second-moment estimate
+         without confusing aggregate and pointwise energies.
+110.8.10 Derive relation-sensitive character-projector vanishing and
+         choose enough moduli/classes to recover the full gradient.
+
+110.9 STATUS
+
+Derived on paper:
+  - exact cyclotomic factorization and character orthogonality;
+  - exact split-prime coefficient Lambda_(K_q)(p);
+  - exact b_P-weighted character-projector identity;
+  - exact distinction between character aggregate energy and
+    pointwise prime energy;
+  - precise role and limitation of Dedekind RH.
+
+Open:
+  - relation-sensitive vanishing of the b_P-weighted character sums;
+  - a Dedekind-RH explicit-formula adapter for the weighted transform;
+  - finite modulus/class selection sufficient to recover all
+    gradient coordinates from such identities.
+
+No Dedekind-RH-to-OZDI implication is claimed.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
