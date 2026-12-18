@@ -120,7 +120,7 @@ theorem strongKGRHAnalyticUpgrade_of_initialIdentity
         (fun z : ℂ => hcont.continuation z) =ᶠ[𝓝 (σ : ℂ)]
           (fun z => S.twistedProduct f j z) := by
       filter_upwards [hopen.mem_nhds hmem] with z hz
-      exact hcont.agreesWithInitialProduct z hz
+      exact (hcont.agreesWithInitialProduct z hz).symm
     have hderivEq :
         deriv hcont.continuation (σ : ℂ) =
           deriv (fun z : ℂ => S.twistedProduct f j z) (σ : ℂ) :=
@@ -128,7 +128,7 @@ theorem strongKGRHAnalyticUpgrade_of_initialIdentity
     have hvalueEq :
         hcont.continuation (σ : ℂ) =
           S.twistedProduct f j (σ : ℂ) :=
-      hcont.agreesWithInitialProduct (σ : ℂ) hσ
+      (hcont.agreesWithInitialProduct (σ : ℂ) hσ).symm
     calc
       S.twistedLogDerivative f j σ =
           -deriv (fun z : ℂ => S.twistedProduct f j z) (σ : ℂ) /
