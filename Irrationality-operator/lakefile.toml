@@ -367,3 +367,10 @@ roots = []
 globs = [
   "DYADIC_GAUSS_POSITIVE_MOMENT_THEOREM.+",
 ]
+
+
+# Universal classical Schanuel statement interface.
+# Definitions only; this does not assert or prove the conjecture.
+[[lean_lib]]
+name = "ClassicalSchanuelStatement"
+roots = ["SCHANUEL.Statement"]
