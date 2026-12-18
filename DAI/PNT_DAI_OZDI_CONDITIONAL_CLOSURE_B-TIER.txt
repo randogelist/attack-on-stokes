@@ -4347,3 +4347,159 @@ Lake:
 
 No Lean/Lake/kernel execution, worker submission, or evidence promotion.
 Remaining WX endpoints: 3
+
+
+================================================================================
+55. AHVRPNT → RR TRIANGULAR INTERTWINER → HERGLOTZ — P-ADMISSION DUAL ATTACHMENT
+================================================================================
+
+Detailed source audit:
+  attack-on-zeta/ODD_ZETA_SERIOUS_CANDIDATE_KGRH/Spine/
+    AHVRPNTAttachment.lean
+    AHVRPNT_HVR_Packet.lean
+    AHVRPNT_KGRH_RR_Herglotz.lean
+    AHVRPNT_HVR_Transport.lean
+    AHVRPNT_HVR_Interval_Readout.lean
+    NativeHVR_Attachment.lean
+    CX_HVR_Transport_Admission.lean
+
+P_ADMISSION adapter:
+  DAI/P_ADMISSION_AHVRPNT_RR_HERGL0TZ_INTERTWINER.md
+
+55.1 EXISTING RR CHAIN
+
+The AHVRPNT KGRH branch defines a germ moment sequence a_j and normalized RR coefficients r_n with:
+  r_n = sum_(j≤n) T_(n,j) a_j,
+where T is lower triangular.
+
+At each scale 0<rho<1, the RR Herglotz structure asks for a positive measure nu_rho on the unit circle satisfying:
+  integral z^n d nu_rho(z) = rho^n r_n,
+with every moment bounded by the finite mass.
+
+The source proves:
+  all-scale RR Herglotz -> subexponential growth of r_n.
+
+The HVR transport source attempts to realize nu_rho as a pushforward/phase readout of an existing positive HVR measure on [0,1]. Its exact scaled-moment identity remains an explicit structure field. The native HVR version similarly stores the exact RR readout as an attachment field.
+
+55.2 DUAL TRANSPORT OF THE P-FUNCTIONAL
+
+For a finite P relation, the P-functional is the finite covector:
+  PFunctional(P,h)=sum_i g_i h_i,
+  g_i=(partial_i P)(Z).
+
+Each selected PNT-DAI response is:
+  D_P(a)=sum_i g_i zeta^(m_i)(2k_i+2a+3).
+
+If the AHVRPNT germ readout is expressed as:
+  D_P(a)=c_(P,a)+sum_j lambda_(P,a,j) a_j,
+then a finite truncation can be transported to RR coordinates.
+
+For T_N=(T_(n,j))_(0≤n,j≤N), if T is lower triangular and T_(n,n)≠0 for all n≤N:
+  a_[0,N]=T_N^(-1)r_[0,N].
+
+Therefore:
+  c+lambda_[0,N]^T a_[0,N]
+    =c+(T_N^(-T)lambda_[0,N])^T r_[0,N].
+
+The transformed finite P-functional weights are:
+  eta_(P,a,N)=T_N^(-T)lambda_(P,a,[0,N]).
+
+Using the RR Herglotz moment identity:
+  rho^n r_n=integral z^n d nu_rho,
+the finite readout becomes:
+  sum_(n≤N)eta_n r_n
+    =integral sum_(n≤N)eta_n rho^(-n)z^n d nu_rho(z).
+
+This is the exact finite dual intertwiner. Infinite passage requires uniform bounds on the inverse-triangular weights and the resulting circle polynomials.
+
+55.3 MISSING STRUCTURE IN THE CURRENT RR SOURCE
+
+The current AHVRPNTKGRHRRIntertwiner structure supplies only:
+- lower triangularity;
+- the coefficient identity r=T a.
+
+It does NOT supply:
+- nonzero diagonal entries;
+- invertibility of each finite truncation;
+- quantitative inverse bounds;
+- compatibility of finite inverses;
+- the P-dependent Taylor evaluation coefficients lambda;
+- uniform convergence of the transformed circle polynomials.
+
+Therefore the inverse-transpose formula is a conditional finite-dimensional derivation, not yet a theorem from the existing Lean structure.
+
+55.4 PARAMETER FIREWALL: KGRH MODULUS L≥2 VS PRINCIPAL PNT-DAI
+
+The current AHVRPNTKGRHAttachmentSlice has L.modulus_ge_two : 2≤L. The PNT-DAI canonical moment data in this branch is the principal zeta/Mangoldt slice (modulus one).
+
+Thus the current KGRH RR structure is not definitionally the PNT-DAI principal slice. A valid connection requires one of:
+- a principal modulus-one RR attachment;
+- an exact finite progression/character combination recovering the principal response with all local-factor corrections;
+- a separate RR transform built directly from the general principal AHVR CharacterWitness.
+
+No L≥2-to-L=1 specialization is assumed.
+
+55.5 WHAT RR Herglotz DOES AND DOES NOT PROVIDE
+
+If the all-scale Herglotz representation and exact RR coefficient identity are supplied, then the normalized RR coefficients are subexponential. Combined with a proved triangular analytic transfer and Cauchy-Hadamard, this yields full-disk analyticity of the AHVRPNT germ and the corresponding actual logarithmic-derivative slice.
+
+It does NOT imply:
+  P(Z)=0 -> PFunctional(P,v_s)=0.
+
+A positive measure bounds its moments; it does not force a P-dependent linear pairing to vanish. Relation-sensitive annihilation still requires an actual relation-preserving tangent realization or a separate analytical identity.
+
+55.6 REVISED MERGED ROUTE
+
+  P_ADMISSION relation and gradient g
+       |
+       v
+  PNT-DAI selected shift readout D_P(a)
+       |
+       v
+  AHVRPNT germ Taylor functional lambda·a + correction
+       |
+       v
+  finite inverse-transpose triangular transport
+       |
+       v
+  P-dependent RR coefficient functional eta·r
+       |
+       v
+  RR Herglotz circle pairing against nu_rho
+       |
+       +--> coefficient norm/growth control
+       |
+       +--> analytic extension of AHVRPNT germ (after Cauchy-Hadamard)
+       |
+       v
+  actual logarithmic-derivative / KGRH analytic receiver.
+
+The independent relation-sensitive arrow remains:
+  P(Z)=0 -> D_P(a)=0.
+The RR chain is a provider/regularity bridge, not the relation-annihilation theorem itself.
+
+55.7 EVIDENCE BOUNDARY
+
+Source-inspected:
+- AHVRPNT germ/moment structure;
+- lower-triangular AHVRPNT-to-RR coefficient identity;
+- scale-wise unit-circle Herglotz representation;
+- HVR [0,1] to circle phase-transport contract;
+- subexponential RR coefficient theorem;
+- KGRH receiver consuming actual normalized RR coefficients.
+
+Derived on paper:
+- finite inverse-transpose dual transport, conditional on diagonal nonvanishing;
+- finite Herglotz pairing of transformed P-functional readouts.
+
+Open:
+- RR diagonal nonvanishing and inverse bounds;
+- exact P-dependent germ evaluation weights and convergence;
+- uniform infinite RR pairing;
+- modulus-one principal attachment;
+- GP Riesz to RR Herglotz pairing;
+- relation-sensitive annihilation.
+
+No Lean compilation, worker submission, or evidence promotion is claimed.
+
+Remaining WX endpoints: 3
