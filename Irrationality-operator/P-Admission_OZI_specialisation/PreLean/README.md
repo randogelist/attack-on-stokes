@@ -9,7 +9,8 @@ The Lean module namespace is PAdmissionOZI. The human-readable research folder u
 - PAdmissionOZI/main.lean — opt-in root.
 - PAdmissionOZI/Spine/Interfaces.lean — observable system, strong/weak admission, and explicit PNT/algebra interfaces.
 - PAdmissionOZI/Spine/ConcreteOddZeta.lean — finite `MvPolynomial ℕ ℚ` carrier evaluated at the real parts of `riemannZeta (2k+3)`, with the real-axis identity recorded.
-- PAdmissionOZI/Spine/KingsPrimeSeries.lean — literal factorial-progression KINGS product and logarithmic-derivative Dirichlet-series definitions.
+- PAdmissionOZI/Spine/KingsPrimeSeries.lean — literal factorial-progression KINGS product, logarithmic-derivative series, exact rational phase collapse, and explicit initial convergence adapter.
+- PAdmissionOZI/Spine/ConcreteCapstone.lean — concrete conditional OZI theorem for the odd-zeta polynomial carrier.
 - PAdmissionOZI/Spine/StrongToWeak.lean — continuity-to-Abelian-limit lemma and C → B.
 - PAdmissionOZI/Spine/WeakToIrrational.lean — B → A₀ via rational phase collapse and PNT provider.
 - PAdmissionOZI/Spine/TranscendenceReceiver.lean — A₀ → A₁ → OZI.
@@ -28,7 +29,7 @@ The third item is not a new conjecture. It is an implementation obligation for t
 
 ## Important limitation
 
-The concrete finite-polynomial carrier and KINGS prime-series definitions are now installed. The prime-series absolute convergence, termwise logarithmic-derivative identity, analytic continuation/zero-free adapter, PNT-AP Abelian limit, and concrete minimal-polynomial composition proof remain unproved.
+The concrete finite-polynomial carrier, KINGS prime-series definitions, and rational phase-collapse identity are now installed. The prime-series absolute convergence, termwise logarithmic-derivative identity, analytic continuation/zero-free adapter, untwisted PNT-AP Abelian limit, and concrete minimal-polynomial composition proof remain unproved.
 
 No sorry, axiom, or hidden conjectural declaration is introduced by these modules. The CX and provider obligations are explicit theorem arguments / structures.
 
