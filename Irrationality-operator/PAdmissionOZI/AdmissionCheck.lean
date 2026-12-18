@@ -15,4 +15,6 @@ import PAdmissionOZI.main
 #check PAdmissionOZI.irrationality_implies_transcendence
 #check PAdmissionOZI.OZI_iff_polynomialObservableTranscendence
 #check PAdmissionOZI.OZI_of_strongKGRH
+#check PAdmissionOZI.oddZetaValueOZI_of_strongKGRH
+#print axioms PAdmissionOZI.oddZetaValueOZI_of_strongKGRH
 #print axioms PAdmissionOZI.OZI_of_strongKGRH
