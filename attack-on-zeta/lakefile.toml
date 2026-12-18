@@ -148,3 +148,9 @@ roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNTAttachment"]
 [[lean_lib]]
 name = "KGRHAHVRPNTHVRPacket"
 roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNT_HVR_Packet"]
+
+# Direct scale-wise HVR Herglotz admission for AHVRPNT KGRH moments.
+# Isolated pre-Lean target; universal k,L quantifiers are retained.
+[[lean_lib]]
+name = "KGRHAHVRPNTHVRHerglotz"
+roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNT_HVR_Herglotz"]
