@@ -54,11 +54,14 @@ def canonicalPrincipalMomentData : PrincipalAHVRMomentData where
 /-- The P-gradient Dirichlet transform, written directly from the
 canonical P-functional coefficients. The n=0 term is harmless because
 von Mangoldt(0)=0. -/
+def pGradientDirichletCoeff (P : Poly) : ℕ → ℂ :=
+  fun n => (ArithmeticFunction.vonMangoldt n : ℂ) *
+    coefficient P (n - 1)
+
+/-- The P-gradient Dirichlet transform, written as the L-series of its
+canonical von-Mangoldt coefficient sequence. -/
 def pGradientVonMangoldtTransform (P : Poly) (s : ℂ) : ℂ :=
-  ∑' n : ℕ,
-    LSeries.term
-      (fun n => (ArithmeticFunction.vonMangoldt n : ℂ) *
-        coefficient P (n - 1)) s n
+  LSeries (pGradientDirichletCoeff P) s
 
 /-- Finite linear combination of principal logarithmic moments. The
 sign converts log^r into (-log)^r; the shift 2*k+3 is the OZDI
@@ -102,6 +105,7 @@ theorem transform_zero_of_relation_moment_admission
   exact hAdmission P hP s hs
 
 #check PrincipalAHVRMomentData
+#check pGradientDirichletCoeff
 #check pGradientVonMangoldtTransform
 #check pGradientMomentCombination
 #check PGradientMomentReconstruction
