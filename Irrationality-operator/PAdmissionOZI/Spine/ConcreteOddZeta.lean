@@ -85,9 +85,16 @@ def OddZetaValueOZI : Prop :=
 
 theorem oddZetaValueOZI_iff_systemOZI
     (P : OddZetaObservable → ℕ → ℂ → ℂ)
-    (D : OddZetaObservable → ℕ → ℝ → ℂ) :
+    (D : OddZetaObservable → ℕ → ℝ → ℂ)
+    (U : ℕ → ℝ → ℂ)
+    (hphase :
+      ∀ f j a q, 0 < q →
+        q ∣ Nat.factorial j →
+        0 < Nat.factorial j →
+        observableValue f = (a : ℝ) / (q : ℝ) →
+        ∀ σ : ℝ, D f j σ = U j σ) :
     OddZetaValueOZI ↔
-      OZI (oddZetaObservableSystem P D) := by
+      OZI (oddZetaObservableSystem P D U hphase) := by
   classical
   constructor
   · intro h p _ hp
