@@ -26,3 +26,9 @@ import FDSN_OZDI_TRANSFER.PreLean.Framework.main
 #check FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.RHToOZDI
 #check FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.RHToPFA_iff_RHToOZDI
 #print axioms FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.RHToPFA_iff_RHToOZDI
+
+#check FDSNOZDITransfer.PreLean.SelectedAX.cofinalQQRHSlope_spec
+#check FDSNOZDITransfer.PreLean.AXAugmented.selected_inputs_available
+#print axioms FDSNOZDITransfer.PreLean.SelectedAX.cofinalQQRHSlope_spec
+#print axioms FDSNOZDITransfer.PreLean.AXAugmented.selected_inputs_available
+#print axioms FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.selected
