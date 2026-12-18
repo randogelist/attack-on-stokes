@@ -30,6 +30,13 @@ kernel explicitly on the existing HVR interval [0,1]. The remaining
 substantive bridge is the exact scaled-moment identity with the canonical
 KGRH RR coefficients.
 -/
+/-- Every HVR Fourier phase has unit modulus. -/
+theorem kgrhHVRPhaseKernel_norm (n : ℕ) (x : KGRHHVRInterval) :
+    ‖kgrhHVRPhaseKernel n x‖ = 1 := by
+  unfold kgrhHVRPhaseKernel
+  rw [Complex.norm_exp]
+  simp [Complex.mul_re]
+
 structure KGRHHVRIntervalReadout (k L : ℕ)
     (I : AHVRPNTKGRHRRIntertwiner k L) (rho : ℝ) where
   rho_pos : 0 < rho
