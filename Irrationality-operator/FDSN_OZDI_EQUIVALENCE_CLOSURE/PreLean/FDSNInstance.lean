@@ -49,7 +49,7 @@ def fdsnOddJetFamily
     (ω : Twist) (b : ℕ) (c : ℕ → ℕ)
     (t₀ : ℝ) (ht₀ : 0 < t₀) :
     OZDIIndex → RightGerm :=
-  fun i => jetGerm ω b c (fdsnOddJetSlice t₀ ht₀ i)
+  fun i => family ω b c (Sum.inl (fdsnOddJetSlice t₀ ht₀ i))
 
 /-- The existing FDSP2 germ-independence theorem restricts to the
 countable odd-shift slice. -/
@@ -66,9 +66,7 @@ theorem fdsnOddJetFamily_independent_complex
     intro i j hij
     exact fdsnOddJetSlice_injective t₀ ht₀ (Sum.inl.inj hij)
   have hs := hfull.comp e he
-  change AlgebraicIndependent ℂ
-    (fun i => family ω b c.val (Sum.inl (fdsnOddJetSlice t₀ ht₀ i))) at hs
-  simpa [e, family, fdsnOddJetFamily] using hs
+  exact hs
 
 /-- Numerical specialization condition for this exact deformed
 right-half germ family. -/
