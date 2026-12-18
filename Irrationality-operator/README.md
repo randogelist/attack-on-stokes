@@ -117,3 +117,38 @@ for edge-first, bridge-second ordering and the workers 05/09 submission record.
 ## PARTIAL_SCHANUEL — FDSP₂ exponential-transcendence extension
 
 The opt-in package [PARTIAL_SCHANUEL](PARTIAL_SCHANUEL/README.md) develops a restricted numerical Schanuel-type theorem from the FDSP₂ branch-shift family. Its canonical proof chain is [DEPENDENCY_CHAIN.md](PARTIAL_SCHANUEL/DEPENDENCY_CHAIN.md). The prelean Lean source is registered as the non-default `PartialSchanuel` library. Its Ax and generic-specialization providers remain explicit and unproved; no native verification or certification is claimed.
+
+
+## Classical SCHANUEL — universal research target
+
+The Schanuel research program is now organized around the classical universal
+conjecture, with acceptance criterion
+
+    trdeg_Q Q(z_1,...,z_n, exp(z_1),...,exp(z_n)) >= n
+
+for every finite Q-linearly independent tuple in C.
+
+The canonical target, finite-selection formulation, proof spine, endpoint
+register and B-Tier file are in [SCHANUEL/README.md](SCHANUEL/README.md).
+The equivalent finite-selection theorem is the preferred formal endpoint:
+select n algebraically independent observations from the 2n values and
+exponentials.
+
+The following directories are supporting subprograms, not acceptance gates:
+
+- [FDSP2_HYPERTRANSCENDENCE](FDSP2_HYPERTRANSCENDENCE/README.md): structured
+  functional/germ independence and continuum dilations.
+- [PARTIAL_SCHANUEL](PARTIAL_SCHANUEL/README.md): restricted FDSP2 finite
+  mixed-rank result, with its stronger +1 target and explicit providers.
+- [PARTIAL_PARTIAL_SCHANUEL](PARTIAL_PARTIAL_SCHANUEL/README.md): restricted
+  full paired-independence target.
+- PAIRWISE_PARTIAL_SCHANUEL: pairwise branch specialization work recorded
+  under PARTIAL_PARTIAL_SCHANUEL.
+
+Do not require the +1 bound, full 2n independence, pairwise results, an
+infinite family, or a generic exceptional-set theorem to solve classical
+SCHANUEL. Import a supporting endpoint only through a proved adapter whose
+hypotheses cover an arbitrary finite Q-linearly independent tuple.
+
+This research directory does not change the repository-wide MMSM goal in
+../PROJECT_GOAL.txt or the native execution contract.
