@@ -169,4 +169,17 @@ def concreteOddZetaObservableSystem : ObservableSystem :=
       intro f j a q hq hqdiv hL hvalue σ
       exact oddZetaKings_rationalPhaseCollapse f j a q hq hqdiv hvalue σ)
 
+/-- Concrete kernel/OZI equivalence for the actual odd-zeta KINGS
+    observable system. -/
+theorem oddZetaValueOZI_iff_concreteSystem :
+    OddZetaValueOZI ↔ OZI concreteOddZetaObservableSystem := by
+  simpa [concreteOddZetaObservableSystem] using
+    oddZetaValueOZI_iff_systemOZI
+      (fun f j s => kingsProduct (oddZetaEval f.1) (Nat.factorial j) s)
+      oddZetaKingsLogDerivative
+      oddZetaKingsUntwistedLogDerivative
+      (by
+        intro f j a q hq hqdiv hL hvalue σ
+        exact oddZetaKings_rationalPhaseCollapse f j a q hq hqdiv hvalue σ)
+
 end PAdmissionOZI
