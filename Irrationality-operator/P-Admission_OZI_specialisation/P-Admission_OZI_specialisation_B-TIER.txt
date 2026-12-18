@@ -251,6 +251,20 @@ No exact adapter between the two is established. The KINGS admission is sufficie
 
 All donor evidence remains scoped to its exact source revision and theorem target. No donor is automatically promoted to this specialization.
 
+# 8B. DUMMY conditional closure CI target
+
+An isolated opt-in Lake library `PAdmissionOZIConditional` now assembles
+the odd-zeta algebraic-independence receiver with explicitly named
+axioms: C₀ zero-free cofinality, C₀ → B analytic bridge, B → A₀
+PNT-AP/rational-phase step, and minimal-polynomial composition.
+The final declaration is tagged `DUMMY_oddZetaAlgebraicIndependence`
+and its complete dependency list is emitted with `#print axioms`.
+
+This is a conditional architecture/CI test only. It does not discharge
+any WX endpoint, prove an axiom, or promote theorem evidence. The
+existing `PAdmissionOZI` source package and default Lake target remain
+unchanged.
+
 # 8A. PreLean preparation
 
 Prepared Lean source is registered as the opt-in library
