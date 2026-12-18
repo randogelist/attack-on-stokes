@@ -1,0 +1,21 @@
+import FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalArithmeticClosure
+
+/-!
+Native CI admission check for the conditional arithmetic closure.
+The expected project-specific axioms are the four explicit CX inputs:
+classical RH and the three P-admission remainder bridges.
+-/
+
+#check FDSNOZDITransfer.PreLean.CXArithmeticRemainders.cx_cofinalQQRH_to_moment_annihilation
+#check FDSNOZDITransfer.PreLean.CXArithmeticRemainders.cx_moment_annihilation_to_prime_coefficients
+#check FDSNOZDITransfer.PreLean.CXArithmeticRemainders.cx_prime_coefficient_separation
+
+#check FDSNOZDITransfer.PreLean.ConditionalArithmeticClosure.pfa_of_explicit_arithmetic_bridges
+#check FDSNOZDITransfer.PreLean.ConditionalArithmeticClosure.ozdi_of_explicit_arithmetic_bridges
+#check FDSNOZDITransfer.PreLean.ConditionalArithmeticClosure.pfa_of_selected_CX
+#check FDSNOZDITransfer.PreLean.ConditionalArithmeticClosure.ozdi_of_selected_CX
+
+#print axioms FDSNOZDITransfer.PreLean.ConditionalArithmeticClosure.pfa_of_explicit_arithmetic_bridges
+#print axioms FDSNOZDITransfer.PreLean.ConditionalArithmeticClosure.ozdi_of_explicit_arithmetic_bridges
+#print axioms FDSNOZDITransfer.PreLean.ConditionalArithmeticClosure.pfa_of_selected_CX
+#print axioms FDSNOZDITransfer.PreLean.ConditionalArithmeticClosure.ozdi_of_selected_CX
