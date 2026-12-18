@@ -767,3 +767,45 @@ The original unconditional theorem RH -> PFA remains the single active WX.
 The conditional target does not close it.
 
 Remaining WX endpoints: 1
+
+
+## 28. Conditional CI source freeze and execution obstruction
+
+The conditional CX target is registered in the opt-in
+`FDSN_OZDI_TRANSFER_PreLean` Lake library. Its admission module is
+`Framework.ConditionalAdmissionCheck`, with target:
+  +FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalAdmissionCheck:leanArts
+
+Source revision inspected and read back:
+  randogelist/attack-on-stokes@8c1cf6ee2ba0ec5f8c511ac8b63307a114351dbe
+
+Pinned package toolchain:
+  leanprover/lean4:v4.33.0
+
+Static checks completed:
+- all five source modules in the new dependency chain exist;
+- Lake globs and roots include the two prime-power modules, CX register,
+  conditional capstone and admission audit;
+- the existing Mathlib dependency remains pinned;
+- defaultTargets remains BKQRH_OZI; the conditional target is opt-in.
+
+CI execution was not admitted. At provider pin
+workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78,
+CURRENT_STATE.json records:
+  runtime.implementation = PENDING_WSL_IMPLEMENTATION
+  runtime.deployment = NOT_VERIFIED
+  runtime.admission_enabled = false
+  runtime.actual_registered_workers = null
+  execution.lean_host = WSL_LEANER_PENDING_AUTHORIZATION
+  execution.github_ci_lean = false
+
+The provider's production API is specified but not deployed. No authorized
+native registration/lease or compiler endpoint is available in this
+conversation. Accordingly no GitHub request-file surrogate or hosted Lean
+run is used. No SUBMITTED/QUEUED/RUNNING/FINISHED state is claimed.
+
+The source is PREPARED / STATICALLY READ BACK / UNCOMPILED. The conditional
+capstone's truth assumptions remain exactly the named CXs; no evidence is
+promoted. The unconditional RH -> PFA endpoint remains the sole WX.
+
+Remaining WX endpoints: 1
