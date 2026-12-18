@@ -3,7 +3,7 @@ FOLDER: DAI/
 MODE: B_TIER
 BRANCH: main
 PARENT PROGRAM: attack-on-stokes
-STATUS: INITIAL B-TIER RESEARCH REGISTER
+STATUS: DEVELOPED B-TIER FRONTIER; analytical source map and local receiver reduced
 SCOPE: generalized differential-arithmetic prime reconstruction and its P-functional/OZDI application
 EVIDENCE: on-paper derivations and inspected source interfaces; no new Lean compilation or worker result claimed
 
@@ -371,7 +371,10 @@ family is only one application.
 8. No source preparation, CI submission, or successful compilation
    alone proves the mathematical truth of CX assumptions.
 
-## 11. Active WX register
+## 11. Historical initial WX register (superseded by §20)
+
+This eight-item list is retained as the initial planning snapshot. The
+current authoritative parent register is §20, with ten active WX items.
 
 WX-01  RH-type to generalized differential-arithmetic PNT:
         derive the uniform phase estimate from the explicitly matched
@@ -2526,5 +2529,89 @@ WX:
 - establish global boundary convergence and tails.
 
 No relation annihilation is inferred from P_tilde(q)=0 alone.
+
+Remaining WX endpoints: 10
+
+
+## 62. BX/source map — RH prime error to principal AHVR fixed-test convergence
+
+The inspected AHVRPNT source contains a precise conditional route from
+a square-root/log-squared prime-counting error to fixed-test
+zero-counting convergence.
+
+Its arithmetic input is RawCharacterEstimate(chi):
+  exists L,C >= 0 such that for every t>1,
+    ||psiError(chi,t)||
+      <= C (L+log t)^2 t^(1/2).
+
+The source theorem
+  boundaryPrimeEstimate_of_characterPNT
+converts this raw bound into a compact-height estimate for the
+difference between the finite-prime corrected response and the
+continued logarithmic-derivative response on
+  Re(s)=1/2+width(X).
+
+The proof uses:
+- finite Abel/partial summation;
+- the Mellin endpoint estimate;
+- an explicit Mellin-tail bound;
+- the source's moving width width(X);
+- the exact completion and principal-pole correction.
+
+The source theorem
+  zeroCountingMeasure_from_primePowers_of_characterPNT
+then combines the boundary estimate with a CharacterWitness and
+the Poisson/spectral identity to obtain, for every fixed
+  f : C_c(R,R),
+  primeStatistic(chi,X,f) -> zeroStatistic(chi,f).
+
+The statistic has the fixed normalization
+  weightedStatistic(r,f) = pi^(-1) integral_R f(t)r(t)dt.
+
+For the principal character, the existing principal witness supplies
+the corresponding specialization.
+
+This is a genuine RH/PNT-to-AHVR fixed-test bridge for the ordinary
+character response. It does not prove:
+- the generalized irrational polynomial-phase PNT;
+- a shifted P-gradient response for all lambda_k;
+- moving-test uniformity;
+- relation-sensitive local removability;
+- P-admission or DAI.
+
+RawCharacterEstimate is an untwisted von-Mangoldt PNT error bound.
+It must not be relabelled as CX_PNT_IRRATIONAL.
+
+Exact inspected declarations:
+  AHVR.PrimeReconstruction.RawCharacterEstimate
+  AHVR.PrimeReconstruction.boundaryPrimeEstimate_of_characterPNT
+  AHVR.zeroCountingMeasure_from_primePowers_of_characterPNT
+  AHVR.PrimeReconstruction.weighted_prime_error_tendsto_zero
+  AHVR.PrimeReconstruction.mellin_tail_le_of_sqrtLogSquared.
+
+This narrows source integration: the principal fixed-test
+reconstruction is already an identified donor. The missing work is
+the channel-labelled shifted adapter and the relation-sensitive
+finite local receiver.
+
+## 63. Current parent register reconciliation
+
+Authoritative active parent register:
+  §20, WX-01 through WX-10.
+
+The initial eight-item register in §11 is historical and is not
+counted separately. The later sections 33, 38, 49–58 and 62 refine
+the existing ten work packages; they do not add top-level endpoints.
+
+Separate child:
+  DAI_DIAGONAL_ZERO_FREE_WINDOW_ALIGNMENT
+  DAI/DAI_B-TIER.txt
+  BX on paper; Lean verification pending; child WX count 0.
+
+Parent evidence:
+- arithmetic and local distribution identities are B-Tier derivations;
+- RH/GRH inputs remain explicit CX;
+- the relation-to-logjet-response regularity theorem remains WX;
+- no DAI/OZDI closure or Lean verification is claimed.
 
 Remaining WX endpoints: 10
