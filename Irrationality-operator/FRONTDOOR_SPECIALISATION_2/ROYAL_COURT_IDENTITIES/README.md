@@ -84,6 +84,10 @@ The opt-in Lean adapter is [CS08_FULL_CARRIER_PERFECT_INDEPENDENCE.lean](CS08_FU
 
 The source is registered as an opt-in module in `Irrationality-operator/lakefile.toml` under `RoyalCourtIdentities`; no default target was changed. It has not been compiled or submitted to a native worker. The FDSP₂ prime-row dependency pin and historical receipt remain subject to the separate evidence audit.
 
+## CS08 analytical bottleneck closure audit
+
+See [CS08_ANALYTIC_BOTTLENECK_CLOSURE_AUDIT.md](CS08_ANALYTIC_BOTTLENECK_CLOSURE_AUDIT.md). It consolidates the exact mixed-jet formula, uniform continuity majorant, least-index exponential separation, falling-factorial separation, binary unisolvence, finite-product nowhere-density, and generic fusion consequence. For the full-carrier theorem, no additional analytical conjecture is identified; the remaining work is formalization and source-evidence reconciliation. The stronger arbitrary-uncountable-analytic-subset theorem still needs relative nondegeneracy or countable fibers.
+
 ## Evidence boundary
 
 The KINGS donor root has a native work pass at 3fac855b3e2f7ca139fc0705f389ef75644b4432, run 48181576671, worker leaner-e-02, exit 0. No transitive axiom audit or final certification is promoted by this extension. All CS obligations are new formal work. This publication adds only documentation and index files; no Lean library/default target change, compiler assignment, scheduling, or new axioms.
