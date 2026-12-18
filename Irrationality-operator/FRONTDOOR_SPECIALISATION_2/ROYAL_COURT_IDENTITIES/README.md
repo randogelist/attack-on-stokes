@@ -26,6 +26,10 @@ The root is intended to be provable in ordinary classical mathematics without as
 | [CS06](CS06_MODIFIED_CH_EQUIVALENCES/B-Tier.txt) | Restricted MCH and classical CH equivalences | CS02, CS04, CS05 |
 | [CS07](CS07_UNIVERSAL_ROOT_ASSEMBLY/B-Tier.txt) | Universal root assembly | CS01, CS02, CS03, CS04, CS05, CS06 |
 
+## Exact KING / GP / HVR carrier transport
+
+See [ROYAL_COURT_KING_GP_HVR_EXACT_CARRIER.md](ROYAL_COURT_KING_GP_HVR_EXACT_CARRIER.md). The Royal Court readout and the FDSP2 deformed Dirichlet coordinate agree exactly after the documented one-index shift. The same coordinates are character-weighted moments of the code-dependent GP measure and principal-column moments of the positive matrix-valued HVR measure. This transports the Royal Court independence conclusion conditionally to a continuum family of distinct GP/HVR measures. It does not establish native verification of CS01–CS07, FDSP2 hypertranscendence, or equality with the separate continuous SOLOBOLO carrier.
+
 ## Evidence boundary
 
 The KINGS donor root has a native work pass at 3fac855b3e2f7ca139fc0705f389ef75644b4432, run 48181576671, worker leaner-e-02, exit 0. No transitive axiom audit or final certification is promoted by this extension. All CS obligations are new formal work. This publication adds only documentation and index files; no Lean library/default target change, compiler assignment, scheduling, or new axioms.
