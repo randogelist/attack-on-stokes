@@ -1,197 +1,88 @@
-# Reduced P-functional receiver: FDSN obstruction and Dedekind-RH analytic entrypoint
+# Reduced P-functional receiver — direct rigidity route
 
 Target: FDSN_OZDI_TRANSFER.  
-Mode: B-Tier.  
-Status: reduced dependency architecture; no OZDI closure claimed.  
-Permitted CX: established literature conjectures, including literal
-Dedekind RH. No P-dependent admission may be assumed as an independent CX.
+Status: active B-Tier receiver specification.  
+Dual Hermite–Biehler: removed from active architecture.
 
-## 1. Exact functional and coefficient equivalence
+## 1. Canonical functional
 
-For a finite polynomial P over Q in variables X_(k,m), let
-
-  a_(k,m) = (∂P/∂X_(k,m))(ζ-jet),
-
-and define
-
-  b_P(n)=Σ_(k,m)∈vars(P)
-          a_(k,m)(-log(n+1))^m/(n+1)^(2k+3).
-
-The sequence is in ℓ¹(N₀), by comparison of each finite summand
-with a log-power times (n+1)^(-3).
-
-Define
+Reuse the existing definition in
+BKQRH_OZI/CX_01_OZDI/Spine/S03_LocalFunctional.lean:
 
   H_P(z)=Σ_(n≥0) b_P(n)/(1-z/(n+1)^2).
 
-The series converges normally on compact subsets of
-C \ {1²,2²,3²,...}. At z=N², the n=N-1 summand has residue
+The coefficient sequence is defined in S02_DirichletGradient.lean.
+Do not duplicate either definition in FDSN_OZDI_TRANSFER.
 
-  Res_(z=N²) H_P(z) = -N² b_P(N-1).
+At z=(N+1)^2,
 
-The remaining summands are holomorphic near N². Consequently,
+  Res H_P = -(N+1)^2 b_P(N).
 
-  H_P is identically zero on the pole complement
-    iff b_P(n)=0 for every n.
+Therefore H_P≡0 iff every b_P(N)=0, assuming the established
+normal convergence away from the square poles.
 
-The forward direction follows by vanishing of every residue. The
-reverse direction is immediate. Thus H_P is a faithful meromorphic
-encoding of the gradient coefficient sequence.
+## 2. Arithmetic contradiction supplied by FDSN
 
-## 2. FDSN arithmetic obstruction
+A minimal nonzero numerical relation has a nonzero evaluated gradient.
+For the finite family
 
-Assume P is a minimal nonzero polynomial relation at the odd-zeta jet.
-In characteristic zero, at least one evaluated partial derivative is
-nonzero. Thus the finite vector (a_(k,m)) is nonzero.
+  q_(k,m)(r)=(-log r)^m/r^(2k+3),
 
-For the family
+the least-k/largest-m argument proves prime-coordinate linear
+independence. Hence some prime p satisfies
 
-  q_(k,m)(r)=(-log r)^m/r^(2k+3), r≥1,
+  b_P(p-1) != 0.
 
-finite prime-coordinate separation gives
+Thus H_P has a genuine pole at z=p² and cannot be identically zero.
 
-  Σ_(k,m) a_(k,m) q_(k,m)(p) != 0
+The generic FDSN prime criterion may be used after an explicit
+specialization to q_(k,m). The existing FDSP2 twistedRow theorem is
+not silently identified with this family.
 
-for some prime p. Since
+## 3. Minimal analytic receiver
 
-  b_P(p-1)=Σ_(k,m) a_(k,m)q_(k,m)(p),
+The active receiver is FunctionalRigidity:
 
-we obtain b_P(p-1) != 0 and hence H_P is not identically zero.
+  Relation(P) -> H_P is constant on the upper half-plane.
 
-The separation proof is elementary: choose the smallest k with a
-nonzero coefficient, and then the largest m at that k. Multiply by
-p^(2k+3); the leading nonzero polynomial in log p cannot be cancelled
-by the higher-k tail O((log p)^M/p²) along unbounded primes.
+If b_P is ℓ¹, then along z=iR dominated convergence gives
 
-FDSN entrypoints:
-- package: Irrationality-operator;
-- Lake library: FdsnArithmetics;
-- import: FDSN_ARITHMETICS.main;
-- generic declarations: FDSN_ARITHMETICS_PRIME_DERIVATION,
-  FDSN_ARITHMETICS_PRIME_CRITERION.
+  H_P(iR) -> 0 as R -> infinity,
 
-The concrete q-family must be explicitly specialized to the generic
-criterion if that theorem is invoked. The existing FDSP2 theorem for
-twistedRow is not silently identified with q_(k,m). Direct finite
-prime separation already proves the coefficient-witness statement.
+because each kernel tends to zero and has modulus at most one.
+Consequently the constant is zero, so FunctionalAnnihilation follows.
 
-## 3. The exact analytic receiver
+An alternative weaker receiver is pointwise boundary boundedness:
 
-The minimal analytic statement sufficient for OZDI is
+  H_P((N+1)^2+i y)=O_(P,N)(1), y↓0,
 
-  P_RELATION_FUNCTIONAL_ZERO:
-    ∀ P, Relation(P) -> H_P ≡ 0.
+for every N. The quantitative S04c/S04d boundary estimate gives
 
-A weaker sufficient statement is
+  lim_(y↓0) y H_P((N+1)^2+i y)
+    = i (N+1)^2 b_P(N).
 
-  P_RELATION_BOUNDARY_BOUNDED:
-    ∀ P, Relation(P), ∀ N≥1,
-      H_P(N²+i y)=O_(P,N)(1) as y↓0.
+Boundedness forces b_P(N)=0 for all N. This contradicts the FDSN
+prime witness.
 
-Indeed,
+## 4. Dedekind RH adapter
 
-  lim_(y↓0) y H_P(N²+i y)=i N² b_P(N-1).
+The formal CX input is
+TheEndOfRH.ResearchAxioms.RE_DEDEKIND_RH :
+TheEndOfRH.ALL_FIELD_DEDEKIND_RH.
 
-Local boundedness makes the left side zero, so all b_P(n)=0.
-This contradicts the FDSN nonzero-prime witness.
+Two possible adapters remain:
+- K=Q explicit-formula prime-power estimates, converted into a
+  P-dependent boundary bound;
+- completed Dedekind zeta functional equation and Hadamard data,
+  converted into a direct bound for H_P.
 
-The functional-zero condition is equivalent in strength to OZDI when
-combined with the minimal-relation and coefficient-separation lemmas.
-It is a receiver theorem to be derived, not a permitted custom CX.
+Neither implication has been proved. Dedekind RH alone is not being
+identified with FunctionalRigidity or BoundaryBounded.
 
-## 4. Dedekind RH entrypoint and the precise point of contact
+## 5. Explicitly retired
 
-The opt-in literature-CX formal entrypoint is:
+The Dual Hermite–Biehler / DualWeakHB route is removed. The historical
+R06/RR source files may remain for audit, but must not be imported,
+extended, or treated as active dependencies of FDSN_OZDI_TRANSFER.
 
-  package: The_end_of_rh
-  library: DedekindRHResearch
-  import: DedekindRHResearch
-  declaration:
-    TheEndOfRH.ResearchAxioms.RE_DEDEKIND_RH :
-      TheEndOfRH.ALL_FIELD_DEDEKIND_RH.
-
-This is an admitted research axiom for literal all-number-field
-Dedekind RH. Its source-bound native work pass establishes compilation
-of the axiom-relative root only; it does not prove the conjecture.
-The research downward branch supplies classical RH after the existing
-cyclotomic factorization provider RHAX06.
-
-There are two possible entrypoints from this CX:
-
-A. K=Q / prime-power explicit formula:
-   use classical RH consequences to estimate von Mangoldt sums and
-   tails in the prime-power expansion of the zeta derivatives.
-
-B. Completed Dedekind zeta / real-zero geometry:
-   use the critical-line zero statement to obtain a real-zero entire
-   function after completion and reparameterization, then investigate
-   whether a Hermite-Biehler or de Branges theorem applies.
-
-Neither currently implies P_RELATION_FUNCTIONAL_ZERO or
-P_RELATION_BOUNDARY_BOUNDED. In particular, RH zero locations do not
-remove the artificial poles at N² whose residues are b_P(N-1).
-
-## 5. The correct combined target
-
-Do not ask Dedekind RH to imply OZDI directly. The required new
-intermediate theorem is an explicit analytic adapter:
-
-  RE_DEDEKIND_RH
-    -> DEDekind_RH_P_FUNCTIONAL_ADAPTER
-    -> P_RELATION_BOUNDARY_BOUNDED
-    -> coefficient annihilation
-    -> contradiction with FDSN prime witness
-    -> OZDI.
-
-The adapter must be a proved theorem, not an axiom. It must state
-which completed Dedekind zeta or prime-power estimate controls H_P,
-and it must retain dependence on P, its finite support, and its
-gradient coefficients.
-
-## 6. Dual Hermite-Biehler route: exact limitation
-
-The historical candidate defines
-
-  S(z)=sin(π√z)/(π√z),
-  T_P(z)=S(z)H_P(z),
-  E_±(z)=S(z)±iT_P(z).
-
-If both E_+ and E_- satisfy the appropriate weak reflection modulus
-inequalities, and S and H_P are reflection-real with S nonzero in
-the upper half-plane, the inequalities imply
-
-  |1+iH_P(z)|=|1-iH_P(z)|,
-  Im H_P(z)=0.
-
-Holomorphicity then forces H_P constant; its square-pole residues
-force b_P=0.
-
-However, the pair of weak-HB inequalities is itself P-dependent and
-ranges over every numerical relation. It is not a standard
-Dedekind-RH conclusion. It can only be used after deriving it from
-the completed-zeta theory through an explicit adapter.
-
-Also, the Herglotz property of H_P is equivalent (for real ℓ¹
-coefficients) to a one-sign condition on b_P. General polynomial
-gradients need not have one-sign coefficients.
-
-## 7. Immediate reduced work plan
-
-1. Keep the existing P-functional as the sole receiver; do not create
-   a second functional in FDSN_OZDI_TRANSFER.
-2. Finish the explicit FDSN q-family specialization or retain the
-   direct prime-asymptotic separation proof.
-3. For Dedekind RH, test the completed-zeta/Hermite-Biehler adapter
-   only after writing the exact entire function and checking its
-   zeros, real symmetry, and interlacing conditions.
-4. In parallel, test whether the K=Q explicit formula yields a
-   P-dependent estimate strong enough to control the resolvent
-   boundary. An upper bound for a prime-counting error alone is not
-   enough; it must imply the required boundedness at every N².
-5. Keep the conditional theorem explicit:
-   Dedekind RH + proved adapter -> OZDI.
-   No such adapter is currently established.
-
-No cross-package Lake dependency or Lean import is added here.
-The two source packages retain their separate toolchains/dependency
-roots until a concrete shared-target plan is approved.
+Remaining WX endpoints: 1
