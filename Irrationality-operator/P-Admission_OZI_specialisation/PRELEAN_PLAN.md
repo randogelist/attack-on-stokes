@@ -1,73 +1,107 @@
 # PreLean plan — P-Admission_OZI_specialisation
 
-Status: documentation only; no Lean source prepared or compiled.
+Status: PREPARED SOURCE; NOT COMPILED; NOT SUBMITTED.  
+Lake library: opt-in `PAdmissionOZI`; existing default target unchanged.
 
-## 1. Formal target
+## 1. Locked target
 
-Define a finite-index value family
+The concrete target remains
 [
-Z(k)=\operatorname{riemannZeta}(2k+3)
+\operatorname{AlgInd}_{\mathbb Q}
+\{\zeta(2k+3):k\geq0\}.
 ]
-with the real/complex coercions made explicit in the actual Mathlib API.
 
-Target declaration (proposed name):
-`oddZetaValues_algebraicallyIndependent_of_polynomialKGRH`.
+The current source formalizes the conditional receiver over an abstract
+`ObservableSystem`. The concrete instance using finite rational
+multivariate polynomials evaluated at the odd zeta values is a separate
+adapter obligation.
 
-Its theorem type must expose the strong polynomial KGRH condition as an explicit proposition-valued argument. Do not install it as a global axiom.
+## 2. Prepared module layout
 
-## 2. Proposed module spine
+Lean module namespace: `PAdmissionOZI`.
 
 ```text
-P-Admission_OZI_specialisation/
-  README.md
-  SPINE.md
-  CX_POLYNOMIAL_KGRH.md
-  P_ADMISSION_SPECIALISATION.md
-  P-Admission_OZI_specialisation_B-TIER.txt
-  PRELEAN_PLAN.md
-  PreLean/
-    main.lean                         (not yet created)
+Irrationality-operator/
+  PAdmissionOZI/
+    main.lean
+    AdmissionCheck.lean
     Spine/
-      AperyMomentState.lean           (candidate)
-      PolynomialObservable.lean       (candidate)
-      KingsPrimeProduct.lean          (candidate)
-      StrongToWeakAdmission.lean      (candidate)
-      PNT_RationalPhaseCollapse.lean  (candidate)
-      AlgebraicIndependence.lean      (candidate)
-    AdmissionCheck.lean               (candidate)
+      Interfaces.lean
+      StrongToWeak.lean
+      WeakToIrrational.lean
+      TranscendenceReceiver.lean
+      Capstone.lean
 ```
 
-These are proposed module names, not existing declarations or verified imports. Do not create placeholder theorem declarations with `sorry`.
+The human-readable research folder has hyphens and is not used as a Lean
+module namespace. Its PreLean subfolder contains this documentation and
+links to the sibling Lean source directory.
 
-## 3. Reuse order
+## 3. Formalized interfaces
 
-1. Reuse the exact Mathlib Riemann-zeta definitions and established fixed-modulus PNT-in-AP theorem available at the adopted toolchain.
-2. Reuse the existing Apéry/HVR/GP source only after exact declaration and dependency inspection.
-3. Reuse the existing KINGS product machinery only if its phase, progression and continuation definitions match this value-only specialization.
-4. Keep the existing derivative-index OZDI P-functional imports separate until an exact adapter is proved.
+`ObservableSystem` exposes:
+- an observable carrier;
+- real-valued evaluation;
+- a nonconstant predicate;
+- an explicit algebraicity predicate and zero-algebraic fact;
+- the twisted logarithmic-derivative function.
 
-## 4. Formal obligations
+`StrongKGRHCertificate` records a zero-free holomorphic-continuation
+certificate and the resulting continuity of the continued logarithmic
+derivative at (s=1).
 
-- Define the finite polynomial index type and evaluation map without duplicating an existing compatible project type.
-- Define (D_{F,L}(s)) on (\Re s>1) and prove absolute/local uniform convergence there.
-- Define strong continuation as an explicit structure/proposition carrying a holomorphic continuation and a nonvanishing proof on (\Re s>1/2), together with agreement with the initial function.
-- Derive holomorphy of the logarithmic derivative near (s=1).
-- Prove the strong-to-weak Abelian limit.
-- Prove the rational phase-collapse lemma for (q\mid L).
-- Apply fixed-(L) PNT-AP and its Abelian partial-summation corollary.
-- Derive the contradiction (0=1).
-- Package the result for all finite (r) and all nonconstant rational polynomials.
-- Audit the explicit CX assumptions at the capstone.
+`PNTAbelianProvider` exposes:
+- eventual divisibility of factorials by each positive denominator;
+- the fixed-modulus rational-phase Abelian limit (1).
 
-## 5. Critical formalization safeguards
+`MinimalPolynomialComposition` exposes the classical algebra adapter:
+an algebraic value of a nonconstant polynomial observable yields a
+nonconstant rational-polynomial observable with value zero.
 
-- The phase is (e^{2\pi i\alpha_F(p-1)}); do not silently substitute the older higher-degree KINGS phase (p^{3k-1}(p-1)).
-- The modulus is selected after (F) and (J) are fixed; no uniform-in-(F) or common-subsequence assertion is available.
-- PNT-AP is used at one fixed selected modulus. No uniform PNT estimate as (L\to\infty) is needed.
-- The weak criterion alone proves the forward algebraic-independence implication; the converse/equivalence additionally uses prime equidistribution for irrational linear phases.
-- The derivative-index OZDI functional is not the same as the value-only KINGS admission series.
-- No theorem should conclude the strong CX from classical RH or from positivity of the Apéry Gram matrix without a new proved analytic bridge.
+These are explicit interfaces. They are not hidden axioms and are not
+yet instantiated by the concrete odd-zeta arithmetic objects.
 
-## 6. Execution boundary
+## 4. Prepared proof modules
 
-PreLean preparation is not compiler authorization. No local Lean/Lake execution or kernel audit is allowed. A future native work request requires separate explicit user authorization of the exact source revision, package, target and native E worker under the adopted workflow.
+- `Interfaces.lean`: definitions of C, B, A0, A1 and OZI.
+- `StrongToWeak.lean`: proves continuity at (1) implies
+  ((\sigma-1)D(\sigma)\to0), then proves C → B.
+- `WeakToIrrational.lean`: proves B → A0 using factorial
+  divisibility and the PNT Abelian provider.
+- `TranscendenceReceiver.lean`: proves A0 → A1 by minimal-polynomial
+  composition and A1 ↔ OZI.
+- `Capstone.lean`: assembles C → B → A0 → A1 → OZI.
+- `AdmissionCheck.lean`: checks declarations and prints the capstone
+  axiom list.
+
+## 5. Remaining concrete adapters
+
+1. **Concrete polynomial carrier:** instantiate `ObservableSystem`
+   with finite `MvPolynomial` objects over (mathbb Q), evaluation
+   at (zeta(3),zeta(5),ldots), and the correct nonconstant predicate.
+2. **Minimal-polynomial composition:** prove the concrete
+   `MinimalPolynomialComposition` theorem from the algebraic
+   minimal-polynomial API.
+3. **KINGS Dirichlet series:** define the actual prime sum and identify
+   its logarithmic derivative with `twistedLogDerivative`.
+4. **Strong continuation adapter:** construct
+   `StrongKGRHCertificate` from the actual holomorphic zero-free
+   continuation and prove continuity of its logarithmic derivative.
+5. **PNT-AP adapter:** prove the rational-phase Abelian limit for the
+   actual fixed-modulus prime sum and factorial cofinality.
+6. **CX binding:** instantiate `StrongKGRHCofinal` with the exact
+   polynomial KGRH cofinal conjecture as an explicit theorem argument.
+
+The abstract receiver does not close these adapters. In particular,
+the strong KGRH CX remains the principal mathematical frontier.
+
+## 6. Build registration and execution boundary
+
+The `PAdmissionOZI` library is registered in the existing
+`Irrationality-operator/lakefile.toml` as an opt-in library. The
+existing `defaultTargets = ["FamilyCertificate"]` is unchanged.
+
+Source was prepared and read back from GitHub. No Lean/Lake execution,
+local compilation, kernel audit, worker assignment, CI dispatch, or
+evidence promotion was performed. A later compile requires explicit
+authorization of the exact source revision, target and native E worker.
