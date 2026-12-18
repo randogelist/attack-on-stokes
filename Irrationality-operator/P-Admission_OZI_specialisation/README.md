@@ -43,16 +43,20 @@ The second is the admission criterion used by the new conditional receiver. An e
 
 ## Reduced downstream chain
 
-[
-\boxed{\mathbf C\to\mathbf B\to\mathbf A\to\mathrm{OZI}}
-]
+The letter labels are **representational stage markers**, not a requirement that the proof contain exactly three intermediate stages. Split, merge, or insert stages whenever the mathematics benefits from a more precise dependency boundary. The current coarse outline is
 
-- **C:** polynomial KGRH strong cofinality (the sole principal CX).
-- **B:** polynomial KINGS weak cofinality (vanishing normalized Abelian residue).
-- **A:** transcendence of every nonconstant rational polynomial observable of the odd-zeta tuple.
-- **OZI:** algebraic independence of (\zeta(3),\zeta(5),\ldots).
+\[
+\boxed{\mathbf C\to\mathbf B\to\mathbf A\to\mathrm{OZI}},
+\]
 
-Stage A is equivalent to OZI. The proof of B → A uses polynomial composition with a minimal polynomial; it is not merely an individual irrationality argument.
+but the maintained spine should use as many named stages as the actual derivation requires.
+
+- **C (current outer input):** polynomial KGRH strong cofinality.
+- **B (current analytic receiver):** polynomial KINGS weak cofinality / vanishing normalized Abelian residue. This may be split into continuation, logarithmic-derivative regularity, and Abelian-limit stages.
+- **A (current arithmetic-algebraic receiver):** transcendence of every nonconstant rational polynomial observable of the odd-zeta tuple. This may be split into rational-phase exclusion, algebraic-value exclusion by minimal-polynomial composition, and universal transcendence.
+- **OZI:** algebraic independence of `ζ(3), ζ(5), …`.
+
+Stage A is equivalent to OZI. The proof from weak cofinal admission to A uses polynomial composition with a minimal polynomial; it is not merely an individual irrationality argument.
 
 ## Navigation
 
