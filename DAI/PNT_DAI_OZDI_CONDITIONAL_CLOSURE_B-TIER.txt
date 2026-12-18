@@ -5878,3 +5878,101 @@ P_ADMISSION remains a strategic anchor. No automatic S01-S08 dependency.
 No new native submission, kernel verification or promotion of WX-01/02/03.
 
 Remaining WX endpoints: 3
+
+
+================================================================================
+68. BOTH CHANNELS FROM THE NARROW RR TAIL, UNIFORMLY IN THE SHIFT
+================================================================================
+
+Endpoint PNT_DAI_RR_UNIFORM_LOG_JET_RECOVERY. BX on paper.
+Dependencies are the principal arithmetic series and §§62.4-62.5.
+Here R_j are the narrow symmetric coefficients, not the xi moments r_j.
+Fix 0<d<1/2, c=3/2 and any finite set of jet indices (k,m).
+
+CORRECTION: When the exact principal arithmetic R_j for j>=1 are
+already given, neither a separate xi seed nor a principal witness is
+needed to recover the ordinary channel. The normalization comes from
+the Euler logarithm tending to zero at +infinity. This does not remove
+the witness from the different task of constructing R from §67.
+
+68.1 A common family of tests.
+Put s=2k+3+2h for integers h>=0, a=s-c, l=log 2. Choose a smooth
+bump b supported in (0,log 3) with b(l)=1, and a smooth cutoff chi
+zero up to (log 2+log 3)/2 and one from log 3 onwards. For e=0,1 put
+  H(x)=(-x)^m/x^e,
+  f(x)=H(l)b(x)+chi(x) H(x) exp(-a(x-l))   (x>0).
+Extend oddly, setting f(0)=0. On every log n, n>=2, this equals
+H(log n) exp(-a(log n-l)). Splitting off 2 before taking derivatives
+is important. On the cutoff support x-l>=delta>0, so for each j
+  a^j exp(-a(x-l)) <= C_(j,delta) exp(-3(x-l)/4)
+by a>=3/2 and boundedness of a^j exp(-a delta/2). Leibniz gives
+uniform bounds on every Schwartz seminorm, also for m=0,e=1.
+The sine transforms and hence the estimates of §62.5 are uniform.
+
+Let L_N(f)=sum_(j=1)^N eta_j(f) R_j with eta defined in (62.3).
+The omitted constant has zero weight. For every p>0, N>=2,
+  |L_N(f)-2^(s-c) J_(e,m)(s)| <= C_p (log N)^(-p),
+  J_(0,m)=D^(m),    J_(1,m)=(log zeta)^(m).
+Indeed §62.5 evaluates the full sum. For e=1 use the absolutely
+convergent Euler logarithm sum Lambda(n)n^(-s)/log n with its real
+branch at s>1. To see uniformity explicitly, the integrals of
+2t times the absolute sine transform times |v_t|^j are bounded by
+C_A (log j)^(-A) for j>=2 by the same split at (d/pi)log j.
+Multiply by O(log(2j)/j) and sum with A=p+2. No limit in h is
+interchanged with an uncontrolled series.
+
+68.2 Recovering the ordinary jets and the relation itself.
+Set ell_m=J_(1,m)(s). Take Z_0=exp(ell_0) and
+  Z_(m+1)=sum_(j=0)^m binom(m,j) Z_j ell_(m+1-j).
+Then Z_m=zeta^(m)(s) by Leibniz. Use the same recurrence with
+ell_m replaced by 2^(c-s)L_N(f) at e=1 to define Z_(m,N).
+The true and approximate log jets stay in a fixed bounded box by
+68.1 and absolute convergence. The finite recurrence is smooth with
+bounded first derivatives on that box. Thus
+  sup_(h>=0) 2^(s-c) |Z_(m,N)-Z_m| <= C'_p (log N)^(-p).
+The unit Dirichlet term for m=0 is included by exponentiation.
+In particular h=0 supplies all coordinates needed for P and grad P.
+
+For fixed P form g_N by evaluating its gradient at those h=0
+approximants. Form V_(h,N) by replacing g and D jets in V_h with
+g_N and the rescaled e=0 approximants. In U use the centered jets
+Z_(m,N)-1_(m=0) and call the result U°_(h,N). Write
+  U°_h=U_h-sum_(i:m_i=0) g_i.
+Polynomial Lipschitz bounds on the bounded data give
+  sup_(h>=1) 2^(2h)(|V_(h,N)-V_h|+|U°_(h,N)-U°_h|)
+       <= C_(P,p) (log N)^(-p).
+Indeed the exact centered jets and D jets are O(2^(-2h)) by their
+series starting at 2. This also controls the gradient error term.
+Restore the ordinary constant separately with sum_(i:m_i=0) g_(N,i).
+The uncentered gradient error need not decay with h.
+
+68.3 A test at the correct scale even after leading cancellation.
+Fix P and an integer B>=2. In 68.1 replace l by log B, support b
+strictly between log(B-1) and log(B+1), and start chi halfway
+between log B and log(B+1), reaching one at log(B+1). The identical
+proof recovers B^(s-c) times the tail n>=B of either J with uniform
+error O_(B,p)((log N)^(-p)). For V, multiply each e=0 result by
+g_(N,i) B^(c-u_i), u_i=2k_i+3, and sum. Denote the result by T_N(h).
+It approximates uniformly in h>=1 the quantity
+  B^(2h) sum_(n>=B) Lambda(n) n^(-2h) sum_i g_i v_i(n)
+where v_i(n)=(-log n)^m_i n^(-u_i),
+with error O_(B,P,p)((log N)^(-p)), since scaled tails are bounded.
+If all coefficients below B vanish exactly, this quantity is
+B^(2h)V_h(P). If the coefficient at B is nonzero as well, then
+  (exists h>=1 with V_h(P)=0)
+    iff lim_(N->infinity) inf_(h>=1) |T_N(h)|=0.
+Uniform convergence controls the difference of infima. The exact
+scaled sequence tends to its nonzero first coefficient by dominated
+convergence, so zero infimum requires an actual finite zero. Without
+the nonzero leading coefficient the infimum could vanish at infinity.
+This is a fixed-relation criterion with exact leading-index hypotheses.
+It gives no automatic certificate from a finite RR prefix.
+
+68.4 Status.
+This recovers both numerical channels from the same arithmetic data
+and separates approximation error from the exact zero required in §65.
+It does not derive that zero from P(Z)=0. WX-PNT-DAI-01 remains open.
+WX-PNT-DAI-02 and -03 retain their source and native requirements.
+No new CX, Lean check, CI submission or evidence promotion.
+
+Remaining WX endpoints: 3
