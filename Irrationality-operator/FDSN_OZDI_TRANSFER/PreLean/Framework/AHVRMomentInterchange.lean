@@ -65,11 +65,23 @@ theorem finiteMomentInterchange_of_fubini
   intro P s hs
   have hshift (i : Index) :
       1 < (s + (2 * i.1 + 3 : ℕ)).re := by
-    rw [Complex.add_re, Complex.natCast_re]
-    have hnonneg : 0 ≤ (2 * i.1 + 3 : ℕ) := Nat.cast_nonneg
+    rw [Complex.add_re]
+    have hnonneg : 0 ≤ ((2 * i.1 + 3 : ℕ) : ℂ).re := by positivity
     linarith
-  simp_rw [D.moment_eq_dirichlet]
-  simpa only [principalMomentTerm] using hFubini P s hs
+  have hmoment :
+      (∑ i ∈ P.vars,
+        gradient P i * ((-1 : ℂ) ^ i.2) *
+          D.moment i.2 (s + (2 * i.1 + 3 : ℕ))) =
+      ∑ i ∈ P.vars,
+        gradient P i * ((-1 : ℂ) ^ i.2) *
+          (∑' n : ℕ,
+            principalMomentTerm i.2 (s + (2 * i.1 + 3 : ℕ)) n) := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [D.moment_eq_dirichlet i.2 (s + (2 * i.1 + 3 : ℕ)) (hshift i)]
+    rfl
+  rw [hmoment]
+  exact hFubini P s hs
 
 /-- Once the pointwise term identity, the AHVR moment identity and
 finite Fubini are supplied, the finite moment combination is exactly
