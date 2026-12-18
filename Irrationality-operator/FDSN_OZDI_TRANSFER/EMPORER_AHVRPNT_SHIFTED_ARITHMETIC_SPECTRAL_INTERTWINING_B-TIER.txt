@@ -481,3 +481,31 @@ Do not claim that route (B) proves all-natural coefficient recovery.
 
 The exact shifted AHVR arithmetic identity is established on paper.
 The cross-channel spectral transfer remains open.
+
+
+# 13. Canonical PFA even-shift generating function
+
+The all-natural transform
+  F_P(s)=sum_(n>=1)b_P(n-1)n^(-s)
+       =sum_(k,m)a_(k,m)(-1)^m zeta^(m)(s+2k+3)
+satisfies, for |z|<1,
+  H_P(z)=sum_(n>=1)b_P(n-1)/(1-z/n^2)
+       =sum_(j>=0)z^j F_P(2j).
+
+The exchange is justified by absolute convergence of the coefficient
+series and the geometric expansion. Thus PFA is the vanishing of the
+full even-shift tower F_P(2j), equivalently the canonical square-pole
+local boundedness receiver.
+
+The hypothetical relation P(Z)=0 does not imply the translated
+identities F_P(2j)=0. The shifted AHVR primePowerMoment transform is
+Mangoldt-weighted and has prime-power support, so it is not the same
+all-natural generating function.
+
+The correct spectral intertwiner must therefore do one of:
+  (A) transfer AHVR/AM128 data to the all-natural P-functional H_P;
+  (B) prove the full even-shift tower from a relation-sensitive
+      uniform spectral identity.
+
+The fixed-test principal AHVR zero-counting theorem does neither by
+itself. The shifted-channel spectral intertwining remains open.
