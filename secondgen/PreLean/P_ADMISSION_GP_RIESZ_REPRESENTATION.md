@@ -32,39 +32,34 @@ The P-functional is
 
 ## 2. Riesz representative
 
-Because (K) is positive definite, it is invertible. Define
+Because (K) is real symmetric positive definite, it is invertible. Define
 [
  r=K^{-1}g.
 ]
-Then (Kr=g), and for every tangent vector (h\in\mathbb C^I),
+Then (Kr=g). Extend the Gram pairing bilinearly to complex vectors:
 [
- \begin{aligned}
- \langle r,h\rangle_K
- &=r^*Kh
- = (K^{-1}g)^*Kh\\
- &=g^*K^{-1}Kh
- =g^*h.
- \end{aligned}
+ B_K(u,v)=u^T K v.
 ]
-Here the complex convention takes the P-functional to be conjugate-linear
-in the gradient slot; equivalently, choose the standard Hermitian convention
-and define (r=K^{-1}\overline g) if the P-functional is written
-(g^T h). In the real-valued coordinate setting the formula is simply
-(r=K^{-1}g) and
+For every complex tangent vector (h),
 [
- \boxed{\mathfrak P_P(h)=\langle r,h\rangle_K.}
+ B_K(r,h)=r^TKh=(Kr)^Th=g^Th
+ =\sum_{i\in I}g_i h_i.
 ]
+Therefore
+[
+ \boxed{\mathfrak P_P(h)=B_K(r,h).}
+]
+This is the exact representation matching the current complex-linear
+PFunctional definition. On real vectors, (B_K) is the positive-definite
+inner product associated with (K). On complex vectors it is its
+nondegenerate bilinear extension, not a Hermitian inner product.
 
-The representative is unique: if
-(langle r_1-r_2,h\rangle_K=0) for every (h), choose
-(h=r_1-r_2). Positive definiteness gives (r_1=r_2).
-
-Thus the P-functional is not merely compatible with the GP Gram structure:
-on every finite coordinate block it has a unique GP-Riesz representative.
+The representative is unique: if (B_K(r_1-r_2,h)=0) for every (h),
+nondegeneracy of (K) gives (r_1=r_2).
 
 ## 3. Dual norm identity
 
-In the real formulation, the dual norm of the P-functional is
+On the real coordinate space, the dual norm of the P-functional is
 [
  \boxed{
  \|\mathfrak P_P\|_{K,*}^2
@@ -73,10 +68,10 @@ In the real formulation, the dual norm of the P-functional is
  =\|r\|_K^2.
  }
 ]
-For complex coefficients, use the Hermitian dual norm
-(g^*K^{-1}g); the representing vector for the bilinear functional remains
-(r=K^{-1}g), with the corresponding conjugation convention recorded
-separately.
+For complex tangent vectors, retain the bilinear representation above.
+If a Hermitian norm is required, define the associated conjugate-linear
+functional convention separately rather than silently identifying it with
+the current (g^T h) convention.
 
 It follows that
 [
