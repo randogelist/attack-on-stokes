@@ -1,9 +1,3 @@
-import for the ten generic foundational identity modules.
-This file is a source integration seam only; it is not evidence that the
-modules elaborate or compile. Each module retains its own hypotheses and
-open proof obligations.
--/
-
 import PreLean.Foundations.A1EulerHomogeneous
 import PreLean.Foundations.A2BellJets
 import PreLean.Foundations.A3FiniteGramRiesz
@@ -18,4 +12,8 @@ import PreLean.Foundations.A10FredholmVariation
 /-!
 # Foundational A-Tier desired identities
 
-Opt-in aggregate
+Opt-in aggregate import for the ten generic foundational identity modules.
+This file is a source integration seam only; it is not evidence that the
+modules elaborate or compile. Each module retains its own hypotheses and
+open proof obligations.
+-/
