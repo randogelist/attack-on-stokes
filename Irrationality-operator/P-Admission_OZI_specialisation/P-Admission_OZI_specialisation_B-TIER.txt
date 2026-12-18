@@ -241,13 +241,15 @@ The source modules formalize:
   A0 -> A1 via minimal-polynomial composition;
   A1 -> OZI.
 
-The finite rational-polynomial odd-zeta carrier and literal KINGS
-prime-progression product/log-derivative series have now been prepared.
+The finite rational-polynomial odd-zeta carrier, literal KINGS
+prime-progression product/log-derivative series, and rational phase
+collapse on denominator-divisible progressions have been prepared.
+The concrete conditional capstone is assembled over explicit interfaces.
 Still to be supplied: absolute/local uniform convergence of the prime
 series on Re(s)>1; the termwise logarithmic-derivative identity; the
 holomorphic zero-free continuation and its boundary log-derivative
-regularity adapter; the fixed-modulus PNT-AP Abelian provider; and the
-concrete minimal-polynomial composition adapter. The principal WX endpoint is unchanged.
+regularity adapter; the fixed-modulus untwisted PNT-AP Abelian provider;
+and the concrete minimal-polynomial composition adapter. The principal WX endpoint is unchanged.
 
 Status: PREPARED SOURCE; NOT COMPILED; NOT SUBMITTED.
 The Lake default target remains unchanged. No local Lean/Lake execution,
