@@ -190,3 +190,10 @@ matrix inverse constructor is implemented in Lean.
 algebraic independence and a nonzero boundary derivative do not rule out a
 numerical boundary relation. WX-01 therefore needs an actual relation lift
 or persistence theorem. BX-10 is a transversality result only.
+
+
+## External FDSP₂ / GP / HVR attachment
+
+The strategic P_ADMISSION identity is frozen as an external convergence anchor. Its finite compatibility with the S01–S04 branch is specified in [P_ADMISSION_GP_HVR_COMPATIBILITY.md](../../Irrationality-operator/FDSP2_GP_HVR_ROYAL_COURT_INTERTWINER/P_ADMISSION_GP_HVR_COMPATIBILITY.md). The q=0 code-dependent S03 HVR moment matrices produce a block-Hankel Gram Kᶜ on the secondgen (k,m) coordinates. Since A_c(t)≥1, Kᶜ dominates the canonical GP Gram K⁰, so the existing strict-Gram cutoff transfers to Kᶜ. The same finite P-functional has Riesz representatives in both geometries, related by r_c=(Kᶜ)⁻¹K⁰r₀.
+
+This is a finite-dimensional on-paper compatibility bridge, not an identification of the canonical GP measure with the code-dependent measure. It does not prove relation persistence, numerical relation elimination, AHVRPNT test-function compatibility, or GLOBAL_P_CLOSURE. P_ADMISSION remains an anchor; the S01–S08 route does not depend on it.
