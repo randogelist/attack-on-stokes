@@ -467,3 +467,32 @@ The reduced combined architecture and exact limitations are in
 Spine/PULLED_SOURCE_REDUCTION.md.
 
 Remaining WX endpoints: 1
+
+INTEGRATED REDUCTION — ALL THREE PIECES
+Canonical P-functional is reused from CX_01_OZDI/S03; do not duplicate.
+For ℓ¹ coefficients, FunctionalRigidity (H_P constant in upper
+half-plane) implies FunctionalAnnihilation: along z=iR, dominated
+convergence gives H_P(iR)→0, so the constant is zero. DualWeakHB plus
+reflection-real H_P and a nonvanishing reflection-real S gives equality
+of |1+iH_P| and |1-iH_P|, hence Im H_P=0; holomorphicity gives
+constancy, then annihilation. This reduces the analytic receiver to
+the dual weak-HB hypotheses.
+
+FDSN role: a minimal relation has a nonzero evaluated gradient.
+The q_(k,m) prime vectors are finitely linearly independent by the
+least-k/largest-m asymptotic argument. Therefore some prime coefficient
+b_P(p-1) is nonzero, giving a genuine P-functional square pole. The
+generic FDSN prime criterion can be instantiated after explicitly
+defining q_(k,m) as arithmetic functions and proving the prime-vector
+hypothesis; the existing twistedRow theorem is not the same family.
+
+Dedekind RH role: the admitted all-field research premise is
+RE_DEDEKIND_RH. It can supply classical RH prime-power estimates or
+completed-zeta zero geometry only after the missing classical
+completion/functional-equation package is imported. Neither currently
+implies the P-dependent dual weak-HB property. The sole WX is the
+Dedekind-RH-to-dual-HB (or direct rigidity) analytic adapter.
+
+See Spine/INTEGRATED_P_FUNCTIONAL_FDSN_DEDEKIND.md.
+
+Remaining WX endpoints: 1
