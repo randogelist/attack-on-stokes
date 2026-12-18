@@ -62,7 +62,7 @@ Its logarithmic derivative is
         sum_(p prime, p = 1 mod L)
           log(p) exp(2*pi*i*alpha_F*(p-1)) p^(-s).
 
-Initial absolute/local uniform convergence is elementary.
+Absolute/local uniform convergence is expected from comparison with the prime Dirichlet series for Re(s)>1, but the concrete Lean proof and derivative interchange remain open.
 
 # 3A. Intermediate tensor-spectral phase lift
 
@@ -105,20 +105,18 @@ CX_KGRH_POLYNOMIAL_STRONG_COFINAL:
 
 The selector j may depend on F and J. No common factorial sequence is assumed.
 
-Strong continuation implies
+After the C1 analytic upgrade establishes that the continued logarithmic derivative agrees with the initial KINGS series and is analytic at s=1, one obtains
 
     lim_(sigma downarrow 1)
-      (sigma-1) D_(F,j!)(sigma) = 0,
+      (sigma-1) D_(F,j!)(sigma) = 0.
 
-because the logarithmic derivative is holomorphic near s=1.
+Zero-free continuation alone is not being used as a substitute for the initial product/logarithmic-derivative identity or its analytic continuation.
 
 This is an explicit CX, not an established theorem.
 
 # 5. Stage C -> Stage B -> A0 -> A1 -> OZI — conditional receiver
 
-If the selected strong KGRH continuation is holomorphic and zero-free
-on Re(s)>1/2, its logarithmic derivative is holomorphic near s=1.
-Therefore its normalized Abelian residue is zero. This proves C -> B.
+Given C0 and the C1 analytic upgrade, the continued logarithmic derivative agrees with the initial KINGS series and is analytic at s=1. Therefore its normalized Abelian residue is zero. This proves C1 -> B; C0 -> C1 remains a separate analytic-adapter obligation.
 
 For Stage B -> A0, suppose alpha_F=a/q is rational in lowest terms.
 Choose J >= max(2,q) in the cofinal quantifier. The selected j >= J
