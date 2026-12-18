@@ -1632,3 +1632,45 @@ Thus:
 No WX endpoint is closed by this extension.
 
 Remaining WX endpoints: 3
+
+
+## 27. Derived prime-row independence candidate — triangular AHVR response adapter
+
+For each fixed k and finite derivative order M, the AHVR local
+response polynomial has coefficients
+  c_(k,j)=sum_(m=j)^M binom(m,j) zeta^(m-j)(2k+3) a_(k,m).
+
+The coefficient matrix is upper triangular with diagonal
+  zeta(2k+3)>0.
+Its determinant is zeta(2k+3)^(M+1), hence it is invertible.
+
+Consequently the finite AHVR response rows
+  q^(-(2k+3))/log(q) *
+    sum_(j<=m) binom(m,j)zeta^(m-j)(2k+3)(-log q)^j
+have the same finite rank as the canonical PrimeLift rows
+  (-log q)^j/q^(2k+3).
+
+The common factor 1/log(q) is nonzero on primes. Therefore the
+AHVR response family and canonical PrimeRowsIndependent are
+equivalent under an explicit blockwise triangular coefficient map.
+
+This is an on-paper finite algebraic bridge. It gives a route to
+derive the PrimeRowsIndependent premise in the conditional closure
+from the prime-local response detector, rather than assuming it
+independently.
+
+Proposed Lean module:
+  DAI/Spine/AHVRResponseTriangular.lean
+
+Proposed declarations:
+  responseBlockMatrix
+  responseBlockMatrix_det
+  responseCoefficientTransform
+  responseRow_eq_canonicalRowCombination
+  responseRows_linearIndependent_iff_primeRowsIndependent
+
+This does not derive PNT-DAI relation-sensitive moment annihilation.
+It only closes the finite rank/detector side of the conditional
+receiver. No source or worker verification is claimed.
+
+Remaining WX endpoints: 3
