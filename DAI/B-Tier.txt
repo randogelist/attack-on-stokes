@@ -8738,3 +8738,58 @@ No WX endpoint is closed. No Lean execution, worker result, kernel
 audit, or evidence promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+73. CORRECTION — PRT BERNOULLI AVERAGE IS NOT A PRIME-GRADIENT RECOVERY MAP
+================================================================================
+
+The finite-difference identity in Section 72 is valid:
+  alpha_r-alpha_(r-1)
+    =G_P(r)+O((log r)^(2M)/r^5).
+
+But for a numerical relation P(Z)=0, the finite truncation tail
+already gives
+  alpha_r=O((log r)^M/r^2),
+  r*alpha_r=O((log r)^M/r)->0.
+
+Therefore
+  B_2({r alpha_r})
+    =1/6-|r alpha_r|+(r alpha_r)^2
+for all sufficiently large r.
+
+After weighting by log r and summing over any prime-root subset,
+  W_P(X)
+    =(1/6)sum_(r<=X,r in R_0)log r
+      +O((log X)^(M+2)).
+
+The normalized PRT limit at alpha=0 is thus governed by the
+weighted mass of the prime-root set. It does not resolve the
+individual increments or prime-gradient rows.
+
+Also,
+  D_P(X)=sum_(p<=X)log(p)(alpha_p-alpha_(p-1))
+converges to a finite constant, because
+  G_P(p)=O((log p)^M/p^3)
+and the Taylor error is absolutely summable. There is no reason
+for this constant to vanish.
+
+Accordingly, the earlier proposal
+  Dirichlet GRH + PRT -> D_P(X)=0
+is unsupported and is withdrawn.
+
+The finite-difference formula remains a useful exact identification
+of the PNT-DAI row as the discrete derivative of the truncated
+observable. To recover the row from PRT data, one would need
+pointwise alpha_r information or a new linear/local statistic.
+The single normalized Bernoulli average is insufficient.
+
+Updated status:
+  PRT remains a rationality detector for finite derivative
+  polynomial observables.
+  It is not currently an attachment proving PNT-DAI tangency.
+  No GRH + PRT -> OZDI implication is established.
+
+No WX endpoint is closed and no evidence is promoted.
+
+Remaining WX endpoints: 8
