@@ -138,4 +138,5 @@ globs = [
   "FDSN_OZDI_TRANSFER.PreLean.main",
   "FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence",
   "FDSN_OZDI_TRANSFER.PreLean.Spine.RHInterface",
+  "FDSN_OZDI_TRANSFER.PreLean.AdmissionCheck",
 ]
