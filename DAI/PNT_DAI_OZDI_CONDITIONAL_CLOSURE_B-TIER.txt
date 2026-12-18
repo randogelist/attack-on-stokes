@@ -2216,3 +2216,60 @@ principle strong enough to recover the increments. The existing
 Bernoulli average alone is insufficient.
 
 Remaining WX endpoints: 3
+
+
+## 33. Rational-shift polarization of the PRT detector — and why its current scale is insufficient
+
+A natural attempt to recover signed information from the Bernoulli
+detector is to shift the observable by a rational number.
+
+Fix a/d in lowest terms and suppose P(Z)=0. Put
+  e_r=P(Z_r), so e_r=O((log r)^M/r^2).
+
+Compare the two PRT sequences:
+  alpha_r^(0)=a/d,
+  alpha_r^(P)=a/d+e_r.
+
+Both converge to the same rational a/d and satisfy the PRT
+approximation condition. Thus their normalized Bernoulli sums have
+the same limit c(a/d).
+
+For r in the prime-root set R_0 with d not dividing r, put
+  x_r={ra/d}.
+Since x_r is one of finitely many nonzero residues, for all
+sufficiently large r the perturbation r e_r does not cross an
+integer boundary. The exact quadratic expansion is
+  B_2({r(a/d+e_r)})-B_2({ra/d})
+    =(2x_r-1)r e_r+(r e_r)^2.
+
+Only finitely many primes divide d, so they do not affect the
+normalized limit. Subtracting the two PRT limits gives
+  (1/X)sum_(r<=X,r in R_0,d∤r)
+    log(r)(2{ra/d}-1)r e_r -> 0,
+because the quadratic contribution is absolutely summable.
+
+However, this is not new information at the PRT normalization:
+  r e_r=O((log r)^M/r),
+so the absolute value of the displayed numerator is already
+  O((log X)^(M+2))
+by comparison with the sum over all integers. Dividing by X gives
+zero without using PRT, GRH, Montgomery or any prime distribution
+theorem.
+
+Thus rational-shift polarization produces a formally linearized
+tail statistic, but the available PRT theorem is too coarse to
+recover prime-gradient coefficients from it.
+
+A useful strengthened PRT input would need a second-order asymptotic
+or a renormalized limit at the natural polylogarithmic scale, with
+uniformity in the rational shift a/d and the finite polynomial P.
+No such strengthened theorem is currently in the inspected sources.
+
+Current conclusion:
+  - PRT remains a valid rationality detector;
+  - its first-order normalized average does not recover G_P(p);
+  - rational shifts do not improve the scale without a second-order
+    remainder theorem;
+  - GRH + the existing PRT limit still does not imply PNT-DAI.
+
+Remaining WX endpoints: 3
