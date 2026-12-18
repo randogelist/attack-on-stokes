@@ -2964,3 +2964,138 @@ The explicit-formula identification of that unweighted resolvent
 with AHVR zero-side data remains open.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+50. DIRECT-P DIRICHLET-CONVOLUTION / MANGlOLDT LIFT — SIGN AND
+    ANALYTIC-CONTINUATION AUDIT
+================================================================================
+
+This section records the value-side polynomial Dirichlet series and
+distinguishes it from the gradient-side PNT-DAI transform.
+
+50.1 COORDINATE DIRICHLET SERIES
+
+For i=(k,m), define
+  a_i(n):=(-log n)^m/n^(2*k+3), n>=1.
+
+Then, for Re(u)>-2 (and in particular for Re(u)>=0),
+  A_i(u):=sum_(n>=1) a_i(n)n^(-u)
+        =zeta^(m)(2*k+3+u).
+
+For a monomial X_(i1)...X_(id), define
+  c_P := a_(i1)*...*a_(id)
+using Dirichlet convolution. Extend linearly over P and represent
+the constant polynomial 1 by the convolution unit delta_1.
+
+In a common right half-plane,
+  Q_P(u):=sum_(n>=1)c_P(n)n^(-u)
+         =P((zeta^(m)(2*k+3+u))_(k,m))
+         =P(Z(u)).
+
+Since P has finite support and each coordinate is analytic near u=0,
+Q_P has an analytic continuation to a neighborhood of zero and
+  Q_P(0)=P(Z).
+
+50.2 MANGOLDT CONVOLUTION LIFT
+
+Define
+  d_P := Lambda*c_P.
+
+For Re(u)>1, absolute convergence and the Dirichlet convolution
+product identity give
+  D_P(u):=sum_(n>=1)d_P(n)n^(-u)
+         =(-zeta'(u)/zeta(u))*Q_P(u)
+         =L(u)Q_P(u).
+
+At u=0, zeta(0)=-1/2 and zeta'(0)=-(1/2)log(2*pi), so
+  L(0)=-zeta'(0)/zeta(0)=-log(2*pi).
+
+Therefore the analytic continuation satisfies the corrected identity
+  D_P(0)=-log(2*pi)*P(Z).
+
+The sign is negative. Any earlier positive-sign statement is
+withdrawn.
+
+Since log(2*pi) is nonzero,
+  P(Z)=0 iff D_P(0)=0,
+where D_P(0) means the value of the analytic continuation L(u)Q_P(u).
+It is NOT asserted to be the ordinary series sum sum_n d_P(n),
+which need not converge at u=0.
+
+50.3 GENERAL DIVISOR COEFFICIENTS
+
+For every N>=1,
+  d_P(N)=sum_(d|N) Lambda(d)c_P(N/d).
+
+This is an exact Dirichlet-convolution identity. It makes the
+value-side PNT lift multiplicative and distinct from the original
+gradient-side coefficient
+  b_P(n-1)=sum_(k,m) partial_(k,m)P(Z)
+             *(-log n)^m/n^(2*k+3).
+
+50.4 VALUE-SIDE VS GRADIENT-SIDE PNT
+
+Value-side:
+  Q_P(u)=P(Z(u)),
+  D_P(u)=L(u)Q_P(u),
+  D_P(0)=-log(2*pi)P(Z).
+
+Gradient-side PNT-DAI:
+  M_P(s)=sum_(n>=2)Lambda(n)b_P(n-1)n^(-s)
+        =sum_(k,m) partial_(k,m)P(Z)
+             *(-1)^m D_m(s+2*k+3)
+        =dP_Z(W_s).
+
+These are different Dirichlet series with different coefficients.
+The value-side convolution is not a replacement for PNT-DAI.
+
+50.5 WHAT THE VALUE-SIDE IDENTITY DOES NOT GIVE
+
+A numerical relation P(Z)=0 gives Q_P(0)=0 and hence D_P(0)=0.
+This is one zero of the analytic continuation at u=0.
+
+The ordinary prime-counting asymptotic for
+  Psi_P(x)=sum_(n<=x)d_P(n)
+is governed by singularities of D_P(u), especially its behavior near
+u=1, not merely by its value at u=0. Since L(u) has a pole at u=1,
+the leading pole coefficient is Q_P(1), which is generally not
+forced to vanish by Q_P(0)=0.
+
+Moreover d_P is generally signed/complex, so a Tauberian conclusion
+requires its own hypotheses.
+
+Thus the value-side identity is a direct analytic encoding of P(Z),
+but it does not by itself yield the relation-sensitive PNT-DAI
+annihilation or OZDI.
+
+================================================================================
+51. THREE P-DEPENDENT OBSERVABLES — FINAL DISTINCTION
+================================================================================
+
+For one finite polynomial P, retain three distinct analytic objects:
+
+  (A) Value-side:
+      Q_P(u)=P(Z(u)).
+      Its Mangoldt lift D_P(u)=L(u)Q_P(u) records P(Z) at u=0.
+
+  (B) Differential/shift side:
+      H_P(z)=sum_(j>=0) z^j dP_Z(S^j Z)
+      in its initial disk, and its Stieltjes atomic measure records
+      all natural-index directional coefficients.
+
+  (C) Prime-power gradient side:
+      M_P(s)=dP_Z(W_s), the PNT-DAI transform.
+
+Exact identities connect each object to P, but no identity yet
+deduces (B) or (C) from the single scalar equation Q_P(0)=0.
+
+The remaining relation-sensitive theorem must supply that passage
+through an independently justified deformation, boundary identity,
+or spectral admission property. Do not infer it from the value-side
+Mangoldt convolution alone.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Sections 50–51.
+
+Remaining WX endpoints: 1
