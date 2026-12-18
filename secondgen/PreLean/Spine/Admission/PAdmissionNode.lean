@@ -24,6 +24,8 @@ structure PAdmissionNode where
   relation : Relation polynomial
   support : SupportedOn coordinates polynomial
   tangent : Index → ℂ
+  gramCutoff : ℕ
+  gramCoefficients : Index → ℝ
 
 /-- The admitted differential observable at the node. -/
 def admittedPFunctional (A : PAdmissionNode) : ℂ :=
@@ -40,6 +42,16 @@ theorem admittedPFunctional_eq (A : PAdmissionNode) :
     admittedPFunctional A =
       ∑ i ∈ A.coordinates, gradient A.polynomial i * A.tangent i := by
   rfl
+
+/-- The finite GP Gram energy admitted at the same coordinate set. -/
+def admittedGramEnergy (A : PAdmissionNode) : ℝ :=
+  Secondgen.GP.gramQuadratic A.gramCutoff A.coordinates A.gramCoefficients
+
+/-- The GP Gram energy at an admitted node is nonnegative. -/
+theorem admittedGramEnergy_nonneg (A : PAdmissionNode) :
+    0 ≤ admittedGramEnergy A :=
+  Secondgen.GP.gramQuadratic_nonneg
+    A.gramCutoff A.coordinates A.gramCoefficients
 
 /-- The admitted P-functional is zero exactly when its finite directional
 response vanishes. This is definitional and makes no separation claim. -/
