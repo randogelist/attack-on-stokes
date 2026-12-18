@@ -403,3 +403,28 @@ No cross-package Lake imports have been changed. No Lean compilation or
 evidence promotion was performed in this update.
 
 Remaining WX endpoints: 1
+
+REDUCED P-FUNCTIONAL RECEIVER
+For the existing H_P(z)=Σ_(n≥0)b_P(n)/(1-z/(n+1)²), the exact
+residue at z=N² is -N² b_P(N-1). Hence H_P≡0 iff every b_P(n)=0.
+A minimal nonzero polynomial relation has a nonzero evaluated gradient;
+finite prime-coordinate separation gives a prime p with
+b_P(p-1)≠0. Thus H_P is not identically zero.
+
+The only analytic input needed is weaker than full functional
+annihilation: for every relation P and every N, H_P((N+1)²+i y)
+must be locally bounded as y↓0. The scaled boundary limit is
+i(N+1)² b_P(N), so boundedness forces all coefficients to vanish.
+This contradicts the FDSN prime witness.
+
+Dedekind RH entrypoint is the opt-in The_end_of_rh library
+DedekindRHResearch, import DedekindRHResearch, premise
+TheEndOfRH.ResearchAxioms.RE_DEDEKIND_RH :
+TheEndOfRH.ALL_FIELD_DEDEKIND_RH. It is an admitted research CX,
+not a proved conjecture. It may enter through (A) K=Q explicit-formula
+prime-power estimates or (B) completed-zeta real-zero/Hermite-Biehler
+geometry. Neither route currently yields P-dependent local boundedness
+or dual weak-HB. The missing theorem is the explicit
+Dedekind-RH-to-P-functional adapter, not the residue calculation.
+
+See Spine/REDUCED_P_FUNCTIONAL_RECEIVER.md.
