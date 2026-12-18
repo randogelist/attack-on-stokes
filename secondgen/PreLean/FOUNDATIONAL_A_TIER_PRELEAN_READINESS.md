@@ -109,3 +109,10 @@ Third-pass audit aligned the analytic domains and representation layers:
 - A9 and A10 retain the strict separation between general resolvent identities / finite-dimensional Jacobi and their harder trace-class extensions.
 
 Static source readback is recorded in this pass. No Lean/Lake/kernel execution, worker submission, or CI request was performed. No compilation or AX status is claimed.
+## Pre-fix round 3 — final
+
+Final third-pass source/API review included an explicit Bochner integral import for A8. A2, A6, A7 and A8 were refined to make analytic domains, variable indexing, support conventions, and measure/functional proof layers explicit.
+
+All ten modules remain registered in the opt-in FoundationalIdentities library. The default target and pinned Lean 4.33.0 / NativeMathlib433 foundation remain unchanged.
+
+Round 3 is complete as static source preparation only. No Lean/Lake/kernel execution, worker submission, CI request, compilation, or AX promotion is claimed.
