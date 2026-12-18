@@ -1,3 +1,8 @@
+> HISTORICAL / RESTRICTED SCOPE: This proof spine concerns only the
+> FDSP₂-generated PARTIAL_SCHANUEL endpoint. Its +1 bound and Ax dependency
+> are not requirements of classical SCHANUEL. See
+> [../SCHANUEL/PROOF_SPINE.md](../SCHANUEL/PROOF_SPINE.md).
+
 # PARTIAL_SCHANUEL — proof spine
 
 ## Frozen endpoint
