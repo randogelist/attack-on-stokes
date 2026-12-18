@@ -136,7 +136,15 @@ Sub-obligations:
   (c) establish factorial cofinality for each finite polynomial observable, with the selector allowed to depend on F.
 Status: OPEN. These are internal obligations of one principal WX endpoint, not three separate conjectures.
 
-## 6A. Frozen reduced chain
+## 6A. Current coarse chain (stage letters are schematic)
+
+The labels C, B and A are representational layer markers, not a constraint
+that the derivation contain exactly three intermediate stages. Add, split,
+or merge named stages to match the actual proof dependencies. For example,
+C -> B may be refined into zero-free continuation -> logarithmic-derivative
+holomorphy -> Abelian residue vanishing, while B -> A may be refined into
+rational-phase exclusion -> algebraic-value exclusion by minimal-polynomial
+composition -> polynomial-observable transcendence.
 
     C = KGRH_POLYNOMIAL_STRONG_COFINAL
       -> B = POLYNOMIAL_KINGS_WEAK_COFINAL
