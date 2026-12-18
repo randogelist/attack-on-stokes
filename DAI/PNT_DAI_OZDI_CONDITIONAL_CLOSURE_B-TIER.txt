@@ -2468,3 +2468,69 @@ Dirichlet term (-log n)^m with the n=1 term interpreted as 1 for
 m=0 and 0 for m>0.
 
 Remaining WX endpoints: 3
+
+
+## 35. Tenth native attempt — exact failure and eleventh correction
+
+Fix10 native result:
+  workflow: 50346715512
+  job: 155313315707
+  request: pntdai-ozdi-conditional-e01-fix10-20261218
+  source: 9a8f134a4db4f29f7c53cfdd92deee5904c6f905
+  worker: leaner-e-01
+  exit: 1.
+
+The native build reached PrimeLift.lean and reported:
+  line 76: simp made no progress.
+
+The full elaboration diagnostic showed that the rewrite was trying to
+apply the natural-number logarithm identity to p : Nat.Primes,
+whereas the theorem's natural argument is the underlying value
+p.val : Nat.
+
+The exact row mismatch remains:
+  Complex.log (p.val : C)
+versus
+  (Real.log (p.val : R) : C).
+
+Correction published:
+  commit:
+    467a896c77aa35cec998a688130bf7cfade5f18c
+  file:
+    Irrationality-operator/FDSN_OZDI_PRIME_LIFT/PrimeLift.lean
+  replacement:
+    rw [Complex.natCast_log p.val]
+    ring_nf
+
+This makes the subtype-to-natural coercion explicit and applies the
+logarithm identity at the correct argument. It is a source-level
+repair pending native confirmation.
+
+Eleventh immutable request:
+  request:
+    pntdai-ozdi-conditional-e01-fix11-20261218
+  scheduler publication commit:
+    1cc456589301f0a33baee83d6562c918c1a3902f
+  source repository:
+    randogelist/attack-on-stokes
+  source commit:
+    467a896c77aa35cec998a688130bf7cfade5f18c
+  package:
+    BKQRH_OZI
+  target:
+    +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck:leanArts
+  worker:
+    leaner-e-01
+
+Request readback matched the immutable binding. One-shot workflow lookup
+returned no run:
+  SUBMITTED: publication acknowledged;
+  QUEUED: not observed;
+  RUNNING: not observed;
+  FINISHED: not observed;
+  exit code: UNKNOWN;
+  kernel/axiom audit: UNKNOWN.
+
+No runner restart or cache mutation was performed.
+
+Remaining WX endpoints: 3
