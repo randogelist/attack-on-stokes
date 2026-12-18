@@ -84,3 +84,7 @@ the finite sum to the polynomial's coordinate support.
 - [AHVRPNT_INTERFACE_AUDIT.md](AHVRPNT_INTERFACE_AUDIT.md): source-level
   correction distinguishing the GP arithmetic measure from AHVRPNT's
   prime-power/zero-counting Poisson measure.
+
+- [P_ADMISSION_NODE_CONSTRUCTION.md](P_ADMISSION_NODE_CONSTRUCTION.md):
+  separates the current PAdmissionNode's explicit proof-obligation fields
+  from the future constructor theorem that computes the Riesz vector.
