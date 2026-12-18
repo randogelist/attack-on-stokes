@@ -1,0 +1,128 @@
+import AHVRPrimeMoments
+import FDSN_OZDI_TRANSFER.PreLean.DAI.AHVRPrincipalMomentAdapter
+
+/-!
+# AHVR Euler-germ / P-gradient intertwiner
+
+This module packages the existing AHVR derivative identity into the
+finite P-gradient combination used by PNT-DAI. It derives the exact
+correction-minus-Mangoldt-moment decomposition. It does not derive
+relation-sensitive annihilation.
+-/
+
+noncomputable section
+
+namespace FDSNOZDITransfer.PreLean.DAI
+
+open FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
+open CX01OZDI
+open AHVR.PrimeReconstruction
+open scoped BigOperators
+
+private abbrev principalCharacter : DirichletCharacter ℂ 1 :=
+  (1 : DirichletCharacter ℂ 1)
+
+/-- The finite P-gradient combination of principal Euler-germ derivatives. -/
+def ahvrEulerGermCombination (P : Poly) (s : ℂ) : ℂ :=
+  ∑ i ∈ P.vars,
+    gradient P i *
+      iteratedDeriv i.2 (eulerGermValue principalCharacter)
+        (s + (2 * i.1 + 3 : ℕ))
+
+/-- The matching explicit Euler, Gamma and pole-correction combination. -/
+def ahvrEulerCorrectionCombination (P : Poly) (s : ℂ) : ℂ :=
+  ∑ i ∈ P.vars,
+    gradient P i *
+      iteratedDeriv i.2 (eulerCorrection principalCharacter)
+        (s + (2 * i.1 + 3 : ℕ))
+
+/-- The Mangoldt moment combination in the exact sign convention of PNT-DAI. -/
+def ahvrPrimePowerMomentCombination (P : Poly) (s : ℂ) : ℂ :=
+  ∑ i ∈ P.vars,
+    gradient P i * ((-1 : ℂ) ^ i.2) *
+      primePowerMoment principalCharacter i.2
+        (s + (2 * i.1 + 3 : ℕ))
+
+/-- The actual AHVR moment instance is definitionally the same finite
+prime-power moment combination. -/
+theorem ahvrPrimePowerMomentCombination_eq_adapter
+    (P : Poly) (s : ℂ) :
+    ahvrPrimePowerMomentCombination P s =
+      pGradientMomentCombination ahvrPrincipalMomentData P s := by
+  unfold ahvrPrimePowerMomentCombination pGradientMomentCombination
+    ahvrPrincipalMomentData
+  rfl
+
+/-- Each shifted Euler-germ derivative is its explicit correction minus
+the signed prime-power moment, on the absolute-convergence half-plane. -/
+theorem ahvrEulerGermCombination_eq_correction_sub_moments
+    (P : Poly) (s : ℂ) (hs : 1 < s.re) :
+    ahvrEulerGermCombination P s =
+      ahvrEulerCorrectionCombination P s -
+        ahvrPrimePowerMomentCombination P s := by
+  classical
+  unfold ahvrEulerGermCombination ahvrEulerCorrectionCombination
+    ahvrPrimePowerMomentCombination
+  have hshift (i : Index) :
+      1 < (s + (2 * i.1 + 3 : ℕ)).re := by
+    rw [Complex.add_re]
+    have hn : 0 ≤ ((2 * i.1 + 3 : ℕ) : ℂ).re := by
+      exact_mod_cast (Nat.zero_le (2 * i.1 + 3))
+    linarith
+  calc
+    (∑ i ∈ P.vars,
+      gradient P i *
+        iteratedDeriv i.2 (eulerGermValue principalCharacter)
+          (s + (2 * i.1 + 3 : ℕ)))
+      =
+    ∑ i ∈ P.vars,
+      gradient P i *
+        (iteratedDeriv i.2 (eulerCorrection principalCharacter)
+          (s + (2 * i.1 + 3 : ℕ)) -
+         (-1 : ℂ) ^ i.2 *
+          primePowerMoment principalCharacter i.2
+            (s + (2 * i.1 + 3 : ℕ))) := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        exact congrArg (fun z : ℂ => gradient P i * z)
+          (eulerGerm_iteratedDeriv_eq_primePowerMoment
+            principalCharacter DirichletCharacter.isPrimitive_one_level_one
+            i.2 (hshift i))
+    _ =
+    (∑ i ∈ P.vars,
+      gradient P i *
+        iteratedDeriv i.2 (eulerCorrection principalCharacter)
+          (s + (2 * i.1 + 3 : ℕ))) -
+    (∑ i ∈ P.vars,
+      gradient P i * ((-1 : ℂ) ^ i.2) *
+        primePowerMoment principalCharacter i.2
+          (s + (2 * i.1 + 3 : ℕ))) := by
+        rw [Finset.sum_sub_distrib]
+        apply congrArg₂ (· - ·)
+        · apply Finset.sum_congr rfl
+          intro i hi
+          ring
+        · apply Finset.sum_congr rfl
+          intro i hi
+          ring
+
+/-- Main attachment: the finite AHVR Euler-germ combination is exactly
+its explicit correction minus the existing PNT-DAI P-gradient moment. -/
+theorem ahvrEulerGermCombination_eq_correction_sub_PGradientMoment
+    (P : Poly) (s : ℂ) (hs : 1 < s.re) :
+    ahvrEulerGermCombination P s =
+      ahvrEulerCorrectionCombination P s -
+        pGradientMomentCombination ahvrPrincipalMomentData P s := by
+  rw [ahvrEulerGermCombination_eq_correction_sub_moments P s hs,
+    ahvrPrimePowerMomentCombination_eq_adapter]
+
+#check ahvrEulerGermCombination
+#check ahvrEulerCorrectionCombination
+#check ahvrPrimePowerMomentCombination
+#check ahvrPrimePowerMomentCombination_eq_adapter
+#check ahvrEulerGermCombination_eq_correction_sub_moments
+#check ahvrEulerGermCombination_eq_correction_sub_PGradientMoment
+
+#print axioms ahvrEulerGermCombination_eq_correction_sub_PGradientMoment
+
+end FDSNOZDITransfer.PreLean.DAI
