@@ -233,3 +233,19 @@ transfer problem.
 Accordingly, WX-01 is now interpreted as the **boundary numerical
 specialization/independence transfer**, not the coefficient evaluation
 identity. No evidence promotion is made.
+
+
+## Parent FDSP2 evidence reconciliation
+
+A source-level evidence discrepancy was observed during inspection:
+- the parent FDSP2 README records an R4 native work pass for verified source
+  revision `c82cc4f4`;
+- the current parent `main.lean` header still says that the source candidate
+  has not been submitted to a worker.
+
+These statements may refer to different revisions. Before secondgen imports
+or relies on the parent endpoint as an AX, bind the exact current source commit
+to the historical request and verify that the theorem declarations and full
+dependency closure match. Until reconciled, secondgen treats the parent
+functional endpoint as an imported source candidate with separately recorded
+historical work evidence, not as an unqualified current-revision certification.
