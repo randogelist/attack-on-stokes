@@ -59,7 +59,6 @@ structure Inputs where
   selectedSliceIdentity :
     SelectedSliceWeightIdentity base code dilation
   principalMoments : PrincipalAHVRMomentData
-  predecessorCoefficientIdentity : PGradientPredecessorCoefficientIdentity
   principalMomentSummability : PrincipalMomentSummability
 
 /-- The AHVR moment reconstruction is obtained from the two
@@ -67,7 +66,7 @@ separate finite-sum obligations carried by the framework input. -/
 theorem pointwise_moment_reconstruction (I : Inputs) :
     PGradientPointwiseTermIdentity :=
   pointwiseIdentity_of_rowIdentities
-    singleRowTermIdentity_derived I.predecessorCoefficientIdentity
+    singleRowTermIdentity_derived predecessorCoefficientIdentity_derived
 
 theorem moment_reconstruction (I : Inputs) :
     PGradientMomentReconstruction I.principalMoments :=
