@@ -1,0 +1,104 @@
+# FDSN_OZDI_PRIME_LIFT — PreLean package
+
+Status: PRELEAN_STATIC_REVIEWED_UNCOMPILED.
+Package: BKQRH_OZI.
+Lake library: FDSN_OZDI_PRIME_LIFT (opt-in).
+Root: FDSN_OZDI_PRIME_LIFT.main.
+Admission module: FDSN_OZDI_PRIME_LIFT.AdmissionCheck.
+Toolchain: Lean 4.33.0.
+Mathlib pin: db584cd6d46c92f209a44c0f1c829460d327499d.
+Default targets unchanged.
+
+## Files
+
+- main.lean — public root.
+- PrimeLift.lean — arithmetic-row and FDSN derivation adapter.
+- AdmissionCheck.lean — worker-side #check and #print axioms harness.
+- README.md — package overview.
+- FDSN_OZDI_PRIME_LIFT_B-TIER.txt — derivation and endpoint map.
+
+## Dependency chain
+
+- CX_01_OZDI.Spine.S02b_Separation supplies Index, Poly, gradient,
+  coefficient, and gradient_mem_vars through its imports.
+- FDSN_ARITHMETICS.Spine.PrimeDerivations supplies the selected
+  primeDerivation and primeDerivation_extract.
+- FDSN_ARITHMETICS.Spine.ArithmeticCriterion supplies the generic
+  prime-coordinate algebraic-independence criterion.
+- FDSP2_HYPERTRANSCENDENCE.Spine.PrimeLeibniz and PrimeCriterion
+  supply the parent construction imported transitively.
+
+The BKQRH_OZI Lake opt-in library explicitly registers the new
+PrimeLift and AdmissionCheck modules and the four FDSN parent source
+modules. It does not import the FDSN relative-rank layer.
+
+## Exported declarations
+
+- ozdiArithmeticRow
+- PrimeRowsIndependent
+- arithmeticRows_algebraicIndependent
+- exists_prime_nonzero_gradient_row
+- gradientArithmeticFunction
+- primeDerivation_gradient_extract
+- ozdiArithmeticRow_at_prime
+- coefficient_at_prime_predecessor
+- primeDerivation_eq_ozdiCoefficient
+- exists_prime_derivation_detects_gradient
+
+The exact transport identity is
+
+  primeDerivation p (gradientArithmeticFunction P) 1
+    = coefficient P (p.val - 1).
+
+Prime-row independence remains an explicit provider. The
+least-first-index / greatest-log-degree asymptotic proof is not
+encoded in this PreLean module yet.
+
+## Static review
+
+- Added explicit open scoped BigOperators.
+- Verified that the four imported FDSN source modules exist at the
+  current main revision and their declared namespaces match the
+  imports and opened namespaces.
+- Verified that the FDSN criterion has the expected type:
+  prime-row LinearIndependent -> AlgebraicIndependent over
+  ArithmeticFunction ℂ.
+- Verified that the derivation extraction declaration has type
+  primeDerivation p f 1 = f p.val.
+- Verified that the OZDI coefficient uses the shifted argument
+  n+1, so at n=p-1 the row argument is exactly p.
+- Verified that the worker admission module checks each public
+  declaration and requests axiom reports for the main transport
+  theorems.
+- Verified that the Lake library is opt-in and defaultTargets remains
+  ["BKQRH_OZI"].
+
+## Static risks still requiring native diagnostics
+
+1. Lean elaboration of the ArithmeticFunction constructor and its
+   zero-value proof.
+2. linearIndependent_iff' finite-support coercion in the witness
+   theorem.
+3. LinearMap map_sum/map_smul simplification in the derivation
+   extraction proof.
+4. Prime subtype property lemma names and casts in
+   coefficient_at_prime_predecessor.
+5. Lake resolution of all transitive FDSP2 imports in the consuming
+   BKQRH_OZI package.
+
+No Lean parser, elaborator, Lake build, kernel check, or axiom
+inspection was run during this static review.
+
+## Admission command target
+
+  +FDSN_OZDI_PRIME_LIFT.AdmissionCheck:leanArts
+
+Worker intended: leaner-e-01.
+A request must bind the exact current attack-on-stokes commit,
+package BKQRH_OZI, target above, and worker leaner-e-01.
+Do not infer compilation success from source publication.
+
+Remaining status:
+- PL-01 prime-row linear independence proof: WX.
+- PreLean source assembly: complete.
+- Native work pass: pending.
