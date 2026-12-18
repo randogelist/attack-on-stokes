@@ -7,7 +7,6 @@ Status: CX / open.
 |---|---|---|---|
 | SCH-00 | Universal statement for arbitrary finite Q-linearly independent complex tuples | Acceptance target | CX |
 | SCH-01 | Equivalent finite-selection theorem: select n algebraically independent observations from z_i and exp(z_i) | Exact Lean-facing root | WX |
-| SCH-02 | Universal reduction from arbitrary tuples to an existing proved endpoint, if one is found | Optional strategy, not an assumed lemma | WX / route unidentified |
 | SUP-01 | FDSP2_HYPERTRANSCENDENCE_GERMS | Structured functional input | Existing source candidate; not native-verified |
 | SUP-02 | FDSP2_CONTINUUM_DILATIONS | Structured parameter-space input | Existing source candidate; not native-verified |
 | SUP-03 | PARTIAL_SCHANUEL | Restricted stronger +1 endpoint | Conditional; providers open |
@@ -22,9 +21,12 @@ Status: CX / open.
 4. The universal input is arbitrary. No fixed FDSP₂ code, branch index, generic point, or exceptional-set avoidance assumption may enter the root theorem.
 5. A universal reduction is not established merely by matching cardinalities of parameter sets.
 
+## Optional strategy question
+
+Audit whether any existing endpoint or parameter map supplies a genuine universal adapter. This is exploratory work, not a separate theorem requirement. If no adapter is found, pursue SCH-01 directly.
+
 ## Active WX accounting
 
-- SCH-01: prove the universal finite-selection theorem.
-- SCH-02: determine whether an existing endpoint admits a genuine universal adapter; if no adapter exists, retire this strategy and work directly on SCH-01.
+- SCH-01: prove the universal finite-selection theorem for every Q-linearly independent finite tuple in C.
 
-These are two open work obligations, not two proven lemmas. They must not be relabelled BX without complete on-paper derivations.
+SCH-00 remains CX. SCH-01 remains WX until a complete on-paper derivation exists. No supporting endpoint is promoted by this register.
