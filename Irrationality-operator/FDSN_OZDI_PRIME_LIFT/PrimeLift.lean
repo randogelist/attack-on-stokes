@@ -71,6 +71,7 @@ theorem coefficient_at_prime_predecessor (P : Poly) (p : Nat.Primes) :
   apply Finset.sum_congr rfl
   intro i hi
   rw [hreal, hcomplex]
-  rfl
+  push_cast
+  ring
 
 end FDSNOZDIPrimeLift
