@@ -61,7 +61,9 @@ theorem hausdorff_core (L : TestFunctional) : HausdorffMomentCore L := by
   have hc : IsClosed {g : TestSpace | L g = 0} :=
     isClosed_eq L.continuous continuous_const
   have hs : (PolynomialSubspace : Set TestSpace) ⊆ {g | L g = 0} :=
-    fun g hg => vanishes_span L h g hg
+    by
+      intro g hg
+      exact vanishes_span L h g hg
   exact closure_minimal hs hc (hd f)
 
 end Secondgen.Foundations.A7
