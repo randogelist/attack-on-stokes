@@ -1,0 +1,151 @@
+# OZDI analytical-arithmetic closure — PreLean specification
+
+Branch: main  
+Target: `OZDI_ANALYTICAL_ARITHMETIC_CLOSURE`  
+Mode: PreLean  
+Status: source prepared; native verification pending  
+Default targets: unchanged
+
+## 1. Checkpoint meaning
+
+This is the parent checkpoint above P-admission. It is not a new numerical theorem and does not replace the canonical P-functional.
+
+- P-admission is the convergence node: relation-sensitive analytic and arithmetic information must force the P-functional boundary receiver.
+- `OZDI_ANALYTICAL_ARITHMETIC_CLOSURE` is the larger synthesis task: derive that receiver from the combined FDSP2, FDSN, principal AHVRPNT and RH/cofinal-QQRH framework.
+- OZDI remains the downstream numerical endpoint.
+
+The PreLean module exposes the exact composition into the existing receiver, while keeping the parent synthesis proposition open. It does not assume PFA, BoundaryBounded, FunctionalAnnihilation or OZDI as an input.
+
+## 2. Revised minimal framework responsibilities
+
+| Framework | Minimal output needed here | Not required as an extra assumption |
+|---|---|---|
+| FDSP2 | Prime-row independence for one selected positive-dilation slice | Full continuum-dilation theorem or full differential hypertranscendence as a separate CX |
+| FDSN | Prime derivations, Leibniz and coefficient extraction | A second arithmetic-independence axiom |
+| AHVRPNT | Principal prime-power moment / zero-counting reconstruction | Full characterwise AHVR if only the principal channel is used |
+| RH / cofinal QQRH | Principal zero geometry and unbounded angular-scale representation | Treating RH and cofinal QQRH as independent logical strength |
+
+## 3. FDSP2 common-factor transfer
+
+Fix an admissible weight `A_c` and `t₀>0`. On the selected Jet slice
+
+    h = 2k+3,  t=t₀,  m=m,  l=0,  χ=1,
+
+the FDSP2 prime coefficient has the form
+
+\[
+R_{k,m}^{(t_0)}(p)=A_c(t_0/p^2)\frac{(-\log p)^m}{p^{2k+3}}.
+\]
+
+Thus
+
+\[R_{k,m}^{(t_0)}(p)=w(p)q_{k,m}(p),\qquad
+w(p)=A_c(t_0/p^2),\quad
+q_{k,m}(p)=\frac{(-\log p)^m}{p^{2k+3}}.\]
+
+The factor depends on the prime but not on `(k,m)`. A finite relation among the `q` rows, multiplied pointwise by `w(p)`, is a relation among the FDSP2 rows. Therefore
+
+\[
+\operatorname{LI}_{\mathbb C}\{R_{k,m}^{(t_0)}|_{\mathbb P}\}
+\Longrightarrow
+\operatorname{LI}_{\mathbb C}\{q_{k,m}|_{\mathbb P}\}.
+\]
+
+Correction to the earlier argument: this direction does not require `w(p)≠0`; it only uses that the same scalar multiplies every row at a fixed prime. Positivity of `A_c` is available from the FDSP2 weight construction, but is not needed for this implication.
+
+Lean interface:
+- `FDSP2PrimeRowDonor` records the selected deformed rows, common-factor identity and FDSP2 independence.
+- `linearIndependent_of_common_prime_factor` proves the abstract transfer.
+- `ozdiPrimeRowsIndependent_of_fdsp2` returns the exact `FDSNOZDIPrimeLift.PrimeRowsIndependent` condition.
+
+The donor structure is an adapter contract. The exact instantiation from `FDSP2_HYPERTRANSCENDENCE.Spine.Family.prime_rows_independent` to the selected `(h,t,m,l)` slice and its coefficient identity remains a source-integration obligation.
+
+## 4. FDSN intertwining is already present as a source endpoint
+
+The prime-lift source supplies
+
+\[
+D_p(G_P)(1)=b_P(p-1),
+\]
+
+through `primeDerivation_eq_ozdiCoefficient`. This is the exact FDSN-to-P-functional coefficient identity. It is reused rather than reconstructed in the new checkpoint.
+
+Evidence correction: `FDSN_ARITHMETICS/PRELEAN_AUDIT.md` records native execution as NOT PERFORMED. Treat these declarations as source donors until their exact current source revision has a matching worker receipt.
+
+## 5. Principal AHVRPNT donor — exact scope
+
+The identified principal endpoint is
+
+    AHVR.principal_zeroCountingMeasure_from_primePowerMoments
+
+with the source signature
+
+    ∀ f : C_c(ℝ,ℝ),
+      Tendsto (fun X => weightedStatistic
+        (fun t => (primeMomentResponse principal (width X) t).re) f)
+        atTop (𝓝 (zeroStatistic principal f)).
+
+This principal theorem is distinct from the full characterwise theorem
+
+    zeroCountingMeasure_from_primePowerMoments (hAHVR : ArithmeticHilbertVectorResolvent) ...
+
+which takes full AHVR as an explicit input. The principal theorem uses the separately constructed principal witness. Do not silently replace the principal result by the stronger full-AHVR hypothesis.
+
+The principal reconstruction is a source donor to be attached in the proof of the synthesis checkpoint. It is not currently imported into the OZDI PreLean Lake target. Its measure convergence alone does not yet imply the required P-dependent square-boundary estimate; an exact transform/measure adapter is still needed.
+
+## 6. RH and cofinal QQRH
+
+The inputs remain
+
+\[\mathrm{RH},\qquad
+\mathrm{CofinalQQRH}:=\forall M>0\;\exists m\ge M:\mathrm{QQRH}(m).\]
+
+The repository identifies RH with cofinal-slope QQRH. They are two interfaces to the same zero-location content. In the synthesis, RH is the classical analytic input and the selected cofinal sequence is the scale-indexed representation used to organize estimates. They must not be counted as independent conjectural strength.
+
+## 7. Parent synthesis target and receiver
+
+The Lean parent target is:
+
+    OZDI_ANALYTICAL_ARITHMETIC_CLOSURE : Prop
+
+whose current formal contract is that each framework input package yields the canonical `CX01OZDI.BoundaryBounded` receiver.
+
+The downstream reduction is already assembled:
+
+1. `BoundaryBounded` plus the existing scaled-boundary estimate and coefficient summability gives every `coefficient P n = 0` for each numerical relation `P`.
+2. Hence `PFunctional P z = 0` for every `z`.
+3. This gives `FunctionalAnnihilation`.
+4. The existing `ozdi_iff_functionalAnnihilation` receiver gives `OZDI.Statement`.
+
+The theorem `ozdi_of_analytical_arithmetic_closure` is this downstream composition. It does not prove the parent synthesis proposition.
+
+## 8. Exact open sub-obligations
+
+| ID | Obligation | Status |
+|---|---|---|
+| AAC-01 | Instantiate `FDSP2PrimeRowDonor` from the exact FDSP2 mixed-row theorem on the selected slice | PreLean adapter open |
+| AAC-02 | Reuse FDSN `D_p(G_P)(1)=b_P(p-1)` with the same coefficient/index conventions | Source donor; native status UNKNOWN |
+| AAC-03 | Attach the principal AHVRPNT reconstruction package and its actual definitions | External source integration open |
+| AAC-04 | Identify the P-gradient prime-power transform with the principal AHVRPNT statistic/moments | Mathematical bridge open |
+| AAC-05 | Use RH/cofinal angular scales to obtain the uniform contour/truncation control needed by that transform | Mathematical bridge open |
+| AAC-06 | Derive `BoundaryBounded` for every numerical relation without assuming PFA/OZDI | Main parent synthesis WX |
+
+AAC-06 is not to be relabelled as a CX. It is the theorem being pursued.
+
+## 9. Files
+
+- `PreLean/Framework/AnalyticalArithmeticClosure.lean` — common-factor transfer, framework inputs, parent target and PFA/OZDI composition.
+- `PreLean/Framework/main.lean` — opt-in root.
+- `PreLean/Framework/AdmissionCheck.lean` — `#check` and `#print axioms` audit.
+- `BKQRH_OZI/lakefile.toml` — new opt-in library `OZDIAnalyticalArithmeticClosure`; default target unchanged.
+
+## 10. Evidence boundary
+
+- Historical native work-pass evidence for the structural OZDI/PFA receiver applies only to its exact recorded source commit and target.
+- FDSP2 README reports an earlier R4 work pass, but its current `main.lean` says it has not been submitted; current revision status is UNKNOWN until the receipt is reconciled.
+- FDSN audit says native execution NOT PERFORMED.
+- AHVRPNT principal theorem has an identified source signature and endpoint audit record, but is not imported into this target.
+- New common-factor adapter and checkpoint root are PREPARED / UNVERIFIED.
+- No worker submission or Lean execution is claimed.
+
+Remaining WX endpoints: UNKNOWN
