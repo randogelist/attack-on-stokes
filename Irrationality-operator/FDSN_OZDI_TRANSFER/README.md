@@ -67,6 +67,9 @@ Consequently, the FDSN prime-coefficient criterion applies to every finite
 subfamily and yields algebraic independence of the arithmetic functions
 a_(k,m) as elements of the Dirichlet-convolution algebra.
 
+
+Detailed derivation: [Spine/PRIME_TO_DIRICHLET_GERMS.md](Spine/PRIME_TO_DIRICHLET_GERMS.md). This proves the finite prime-vector independence and the germ-level Dirichlet-series transfer, while explicitly preserving the point-evaluation gap.
+
 ## 3. What transfers immediately, and what does not
 
 The Dirichlet-series transform
