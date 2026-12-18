@@ -118,4 +118,61 @@ theorem exists_ahvr_window_reconstruction (I : Finset Index) :
   simpa only [Complex.ofReal_natCast, ahvrEven] using
     (ahvr_window_response_limit I p ((2 * (r.val + 1) : ℕ) : ℝ) (Nat.cast_nonneg _))
 
+open Secondgen.Foundations
+
+/-- The original, unweighted-by-Mangoldt transform of a single coordinate. -/
+def pTransformJet (z : ℂ) (i : Index) : ℂ :=
+  A6.atomicTransform (pAtoms {i} (MvPolynomial.X i)) z
+
+theorem pTransform_eq_pairing (I : Finset Index) (p : Poly) (z : ℂ) (hz : ‖z‖ < 1) :
+    A6.atomicTransform (pAtoms I p) z = PFunctional I p (pTransformJet z) := by
+  have hs : HasSum (fun n => beta I p n / (1 - z * (point n : ℂ)))
+      (PFunctional I p (pTransformJet z)) := by
+    simp only [beta, Finset.sum_div, PFunctional]
+    apply hasSum_sum
+    intro i _
+    have hi := (summable_norm_iff.mp
+      (A6.transform_norm_summable (pAtoms {i} (MvPolynomial.X i)) z hz)).hasSum
+    refine (hi.mul_left (gradient p i)).congr_fun ?_
+    intro n
+    simp only [pAtoms, beta, Finset.sum_singleton, gradient, MvPolynomial.pderiv_X_self,
+      map_one, one_mul, mul_div_assoc]
+  exact hs.tsum_eq
+
+/-- One matrix, fixed on I, works for every polynomial and every point of the
+open disk. Only the single-coordinate transforms vary with z. Both formulas
+recover the original transform, including all atoms away from prime powers. -/
+theorem exists_pTransform_ahvr_reconstruction (I : Finset Index) :
+    ∃ N : ℕ, ∃ a : Index → Fin N → ℂ, ∀ z : ℂ, ‖z‖ < 1 → ∀ p : Poly,
+      A6.atomicTransform (pAtoms I p) z = ∑ r : Fin N,
+        (∑ i ∈ I, pTransformJet z i * a i r) *
+          ahvrSpectralResponse I p ((2 * (r.val + 1) : ℕ) : ℝ) ∧
+      Tendsto (fun R : ℕ => ∑ r : Fin N, (∑ i ∈ I, pTransformJet z i * a i r) *
+        ahvrWindowResponse I p ((2 * (r.val + 1) : ℕ) : ℝ) (Nat.cast_nonneg _) R)
+        atTop (𝓝 (A6.atomicTransform (pAtoms I p) z)) := by
+  obtain ⟨N, hN⟩ := exists_ahvr_spectral_reconstruction I
+  let e (i j : Index) : ℂ := if j = i then 1 else 0
+  choose a ha using (fun i : Index => hN (e i))
+  refine ⟨N, a, fun z hz p => ?_⟩
+  have he : A6.atomicTransform (pAtoms I p) z = ∑ r : Fin N,
+      (∑ i ∈ I, pTransformJet z i * a i r) *
+        ahvrSpectralResponse I p ((2 * (r.val + 1) : ℕ) : ℝ) := by
+    rw [pTransform_eq_pairing I p z hz]
+    simp only [PFunctional, Finset.sum_mul]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl ?_
+    intro i hi
+    have hg : gradient p i = ∑ r : Fin N, a i r *
+        ahvrSpectralResponse I p ((2 * (r.val + 1) : ℕ) : ℝ) := by
+      simpa [PFunctional, e, hi] using ha i p
+    rw [hg, mul_comm, Finset.mul_sum]
+    simp only [mul_assoc]
+  refine ⟨he, ?_⟩
+  rw [he]
+  refine tendsto_finsetSum _ ?_
+  intro r _
+  apply tendsto_const_nhds.mul
+  rw [ahvr_spectral_eq_moment _ _ _ (Nat.cast_nonneg _)]
+  exact ahvr_window_response_limit I p _ _
+
 end Secondgen.Admission
