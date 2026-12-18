@@ -9,6 +9,7 @@ alongside standard Lean axioms.
 
 #check FDSNOZDITransfer.PreLean.CXArithmeticRemainders.canonicalMomentReconstruction
 #check FDSNOZDITransfer.PreLean.CXArithmeticRemainders.cx_classicalRH
+#check FDSNOZDITransfer.PreLean.Spine.RHInterface.ClassicalRH
 #check FDSNOZDITransfer.PreLean.CXArithmeticRemainders.cx_rh_to_canonical_moment_annihilation
 #check FDSNOZDITransfer.PreLean.CXArithmeticRemainders.cx_ozdi_prime_rows_independent
 
