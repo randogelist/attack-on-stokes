@@ -13903,3 +13903,164 @@ declared local Euler logarithm g_p(s)=-sum_r p^(-rs)/r.
 No endpoint status changes.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+121. LOCAL EULER RESPONSE / PNT-DAI GRADIENT MAP — TRIANGULAR EQUIVALENCE OF PRIME MODES
+================================================================================
+
+This section identifies the exact relation between the running-prime
+local Euler response W_P(p) of Section 119 and the canonical
+PNT-DAI prime-row response b_P(p-1).
+
+121.1 BLOCKWISE COEFFICIENT TRANSFORM
+
+Fix a k-block with s_k=2k+3 and maximal derivative order M_k.
+Write:
+  a_m=a_(k,m)(P),
+  delta_p(k,m)=d^m/ds^m[zeta(s)g_p(s)]_(s=s_k).
+
+The r=1 term of g_p is -p^(-s). Therefore the r=1 part of
+delta_p(k,m) is:
+  -p^(-s_k) sum_(j=0)^m binom(m,j)
+       zeta^(m-j)(s_k)(-log p)^j.
+
+After pairing with a_m:
+  W_(P,k)^(r=1)(p)
+    =p^(-s_k) sum_(j=0)^M_k c_(k,j)(-log p)^j,
+where:
+  c_(k,j)
+    =-sum_(m=j)^M_k binom(m,j)
+         zeta^(m-j)(s_k)a_(k,m)(P).
+
+This is exactly the triangular block transform of Sections 63/104,
+up to the displayed global minus sign fixed by g_p=-p^-s+....
+
+The matrix U_k has entries:
+  U_k[j,m]=binom(m,j)zeta^(m-j)(s_k), j<=m,
+and diagonal zeta(s_k)>0. Hence:
+  c_k= -U_k a_k,
+  det(U_k)=zeta(s_k)^(M_k+1)!=0.
+
+121.2 FULL PRIME-POWER REMAINDER
+
+The terms r>=2 in g_p contribute:
+  R_(P,k)(p)
+   =sum_(m=0)^M_k a_(k,m)
+       sum_(j=0)^m binom(m,j)zeta^(m-j)(s_k)
+          sum_(r>=2)(-1)^(j+1)r^(j-1)
+             (log p)^j p^(-r s_k),
+with the j=0 coefficient -1/r.
+
+For fixed finite support:
+  R_P(p)=sum_k R_(P,k)(p)
+    =O_P(p^(-2s_min)(log p)^M),
+where s_min=min active s_k and M=max derivative order.
+
+Thus:
+  W_P(p)
+    =sum_k p^(-s_k)sum_j c_(k,j)(-log p)^j
+      +R_P(p).
+
+The exact FDSP2 finite-mode object is the first sum. The prime-power
+remainder is strictly higher exponent and is controlled explicitly.
+
+121.3 EQUIVALENCE OF THE FINITE BLOCK COEFFICIENT SYSTEMS
+
+For each k:
+  c_k=-U_k a_k,
+with U_k invertible.
+
+Therefore:
+  all r=1 local Euler mode coefficients vanish
+  iff
+  all evaluated P-gradient coordinates vanish.
+
+Likewise the PNT-DAI prime row:
+  b_P(p-1)=sum_(k,m)a_(k,m)(P)
+                  (-log p)^m/p^(2k+3)
+has coefficient vector a_k directly.
+
+The two prime responses are related by a known invertible
+blockwise triangular transform, not by equality:
+  local Euler r=1 modes <-> PNT-DAI gradient rows.
+
+This allows either response to serve as a finite-dimensional
+gradient detector.
+
+121.4 CONDITIONAL RECEIVER
+
+Suppose an independent analytical provider proves, for a
+hypothetical relation P(Z)=0, that the running-prime local Euler
+response satisfies the FDSP2 normalized boundary vanishing
+conditions sufficient to force every coefficient c_(k,j)=0.
+
+Then:
+  c_k=0 -> U_k a_k=0 -> a_k=0
+for every k.
+
+For a minimal nonzero relation this contradicts the minimal-gradient
+lemma. Hence:
+  FDSP2_LOCAL_EULER_MODE_ADMISSION -> OZDI.
+
+A weaker provider that only forces the leading normalized mode to
+zero gives:
+  a_(k0,M0)=0,
+which contradicts the definition of the first active block and
+highest derivative order. Thus the leading-scale receiver alone
+is sufficient for contradiction if its premise is independently
+established.
+
+121.5 NO AUTOMATIC PNT-DAI TRANSFER
+
+PNT-DAI relation admission gives:
+  M_P(s)=0 on Re(s)>1,
+and hence:
+  Lambda(n)b_P(n-1)=0 coefficientwise.
+
+This forces the direct prime-row vector a_P=0.
+
+The local Euler response W_P(p) is a different first-variation
+observable with r>=2 prime-power corrections. Its r=1 coefficient
+matrix is the invertible -U_k transform.
+
+Therefore PNT-DAI admission is sufficient to force the r=1 local
+Euler mode coefficients to vanish, but only after applying the
+known blockwise coefficient map to the recovered gradient.
+The reverse implication from one local Euler leading-mode
+condition to the full PNT-DAI transform is not asserted.
+
+121.6 TEN-OBLIGATION SUBSPINE — EULER / PNT-DAI MODE MAP
+
+121.6.01 Expand the r=1 local Euler logarithm term.
+121.6.02 Differentiate the product zeta(s)g_p(s) by Leibniz.
+121.6.03 Define the triangular coefficients c_(k,j).
+121.6.04 Identify c_k=-U_k a_k with exact sign convention.
+121.6.05 Prove det U_k=zeta(s_k)^(M_k+1)>0.
+121.6.06 Expand and bound the r>=2 prime-power remainder.
+121.6.07 Separate the exact finite FDSP2 mode sum from that remainder.
+121.6.08 Prove all r=1 modes vanish iff the evaluated gradient vanishes.
+121.6.09 Compose the conditional FDSP2 admission with minimality.
+121.6.10 Keep the analytical provider for normalized local Euler
+         response vanishing explicit and open.
+
+121.7 STATUS
+
+Derived on paper:
+  - exact r=1 local Euler mode coefficients;
+  - exact triangular map c_k=-U_k a_k;
+  - invertibility of each block map;
+  - explicit higher-prime-power remainder;
+  - conditional FDSP2-to-gradient receiver;
+  - precise relation to the PNT-DAI prime-row detector.
+
+Open:
+  - relation-sensitive normalized local Euler response vanishing;
+  - derivation of this estimate from RH/Dedekind RH/AHVR/GP;
+  - formal source adapter.
+
+No unconditional OZDI conclusion is claimed.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
