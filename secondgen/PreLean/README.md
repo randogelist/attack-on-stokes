@@ -60,3 +60,7 @@ numerical independence transfer.
 - [GP_MOMENT_DETERMINACY.md](GP_MOMENT_DETERMINACY.md): Carleman/Hausdorff
   proof that the full GP mixed-moment family uniquely determines its
   two-variable positive measure.
+
+- [GP_ZETA_LSERIES_BRIDGE.md](GP_ZETA_LSERIES_BRIDGE.md): source-inspected
+  route from Mathlib's LSeries derivative theorem to the GP zeta-derivative
+  moments and the FDSP₂ boundary coefficient identity.
