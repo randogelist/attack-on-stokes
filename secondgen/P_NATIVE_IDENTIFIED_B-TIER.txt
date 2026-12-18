@@ -3902,3 +3902,182 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+38. FDSP2 PRIME-COEFFICIENT CRITERION CLOSES CONVOLUTION-ALGEBRA INDEPENDENCE
+================================================================================
+
+This section cross-infers Sections 29 and 33 with the existing
+FDSP2 theorem:
+  algebraicIndependent_of_primeCoefficients
+in:
+  Irrationality-operator/FDSP2_HYPERTRANSCENDENCE/Spine/PrimeCriterion.lean
+
+The theorem's exact generic contract is:
+
+  For f : ι -> ArithmeticFunction C,
+  if the prime coefficient functions
+    fun i (p : Nat.Primes) => f i p.val
+  are linearly independent over C,
+  then f is algebraically independent over C in the
+  Dirichlet-convolution algebra ArithmeticFunction C.
+
+The theorem is proved by:
+  - prime-indexed derivations D_p satisfying Leibniz;
+  - evaluation D_p(f)(1)=f(p);
+  - induction on the arithmetic coefficient index;
+  - linear independence of prime coefficient vectors;
+  - descent on polynomial degree.
+
+38.1 IDENTIFY THE P-NATIVE GENERATORS
+
+For finite I subset N x N define:
+  alpha_(k,m)(n)=(-log n)^m/n^(2k+3).
+
+Regard alpha_(k,m) as an element of ArithmeticFunction C.
+
+Section 29 proves:
+  sum_(k,m in I)c_(k,m)alpha_(k,m)(p)=0
+  for every prime p
+  -> c_(k,m)=0 for all (k,m).
+
+Equivalently:
+  LinearIndependent C
+    (fun (k,m) (p : Nat.Primes) => alpha_(k,m)(p.val)).
+
+This is exactly the prime-coefficient hypothesis required by
+FDSP2's generic theorem.
+
+38.2 APPLY THE FDSP2 CRITERION
+
+By algebraicIndependent_of_primeCoefficients:
+  AlgebraicIndependent C
+    (fun (k,m) => alpha_(k,m))
+as elements of ArithmeticFunction C under Dirichlet convolution.
+
+Thus the finite family of P-native Dirichlet generators is
+algebraically independent in the convolution algebra.
+
+This is not an inference from continuum cardinality, germ
+independence, or a numerical specialization. It is a direct
+application of the generic prime-coefficient criterion to the
+explicit P-native coefficient functions.
+
+38.3 CONSEQUENCE — INJECTIVITY OF THE POLYNOMIAL CONVOLUTION MAP
+
+Let:
+  Phi_I : MvPolynomial I C -> ArithmeticFunction C
+be the algebra homomorphism sending:
+  X_(k,m) |-> alpha_(k,m).
+
+For finite I, algebraic independence of the generator family
+is equivalent to injectivity of Phi_I.
+
+The coefficient sequence C_P from Section 33 is precisely:
+  C_P = Phi_I(P).
+
+Therefore:
+  C_P=0 -> P=0.
+
+Combining with Section 33:
+  P(Z^[j])=0 for every j>=0
+    iff C_P=0
+    iff P=0.
+
+Hence the finite shift orbit:
+  {Z^[j] : j>=0}
+is Zariski dense in C^I.
+
+This closes the convolution-algebraic-independence subproblem
+that was left open in Section 33.
+
+38.4 CONSEQUENCE FOR DIFFERENTIAL-JET PERSISTENCE
+
+Section 36 established:
+  all differential jets eval_Z(D^r P)=0
+  iff
+  P((zeta^(m)(2k+3+s))_(k,m in I)) is identically zero
+  on Re(s)>-2.
+
+Section 35 identifies this with:
+  P(Z^[j])=0 for every integer j>=0
+only after the full vertical-shift identity is known.
+
+By Sections 33 and 38:
+  all vertical shifts vanish -> P=0.
+
+Thus no nonzero polynomial can persist along the complete
+vertical-shift family.
+
+However, a single relation P(Z)=0 is only the value at s=0.
+It does not imply the higher differential jets vanish.
+The finite-contact alternative from Section 37 remains possible.
+This theorem does not prove D-stability of the arithmetic relation
+ideal or numerical OZDI.
+
+38.5 EXACT FDSP2 SOURCE INTERFACE
+
+Source:
+  Irrationality-operator/FDSP2_HYPERTRANSCENDENCE/Spine/PrimeCriterion.lean
+
+Declaration:
+  NumberTheory.FrontdoorSpecialisation2.Hyper
+    .algebraicIndependent_of_primeCoefficients
+
+Generic theorem:
+  LinearIndependent C (fun i (p : Nat.Primes) => f i p.val)
+  -> AlgebraicIndependent C f.
+
+P-native adapter:
+  ι := I, the finite coordinate subtype;
+  f (k,m) := alpha_(k,m);
+  prime-row premise := Section 29.
+
+The theorem is generic in the index type and coefficient arithmetic
+functions. The finite support I supplies the required Fintype
+instance.
+
+The FDSP2 parent package also records the prime-coordinate
+derivation mechanism and its scoped native work receipt. This
+application is a new adapter; it has not itself been compiled or
+submitted to a worker.
+
+38.6 TEN-OBLIGATION SUBSPINE — FDSP2/P-NATIVE ALGEBRAIC INDEPENDENCE
+
+38.6.01 Define alpha_(k,m) as ArithmeticFunction C.
+38.6.02 Restrict the finite coordinate set I to a finite index type.
+38.6.03 State the prime coefficient map.
+38.6.04 Import Section 29 prime-row asymptotic separation.
+38.6.05 Package it as LinearIndependent over C.
+38.6.06 Instantiate algebraicIndependent_of_primeCoefficients.
+38.6.07 Obtain algebraic independence under Dirichlet convolution.
+38.6.08 Identify the resulting algebra homomorphism Phi_I.
+38.6.09 Prove Phi_I injective and identify Phi_I(P)=C_P.
+38.6.10 Compose with Sections 33 and 35 to obtain shift-orbit
+       Zariski density and the no-persistent-nonzero-polynomial result.
+
+38.7 STATUS
+
+Derived on paper by exact generic-theorem application:
+  - algebraic independence of every finite P-native generator family
+    alpha_(k,m) in the Dirichlet-convolution algebra;
+  - injectivity of Phi_I;
+  - C_P=0 iff P=0;
+  - Zariski density of the finite-coordinate vertical-shift orbit;
+  - no nonzero polynomial vanishes on every vertical shift.
+
+Still open:
+  - derive the all-shift identity from only P(Z)=0;
+  - exclude finite vertical contact order for a hypothetical
+    minimal numerical relation;
+  - establish D-stability of the actual arithmetic relation ideal;
+  - any numerical odd-zeta algebraic-independence conclusion.
+
+This closes the Section 33 convolution-algebraic-independence
+obligation, not the relation-persistence WX.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed for this adapter.
+
+Remaining WX endpoints: 2
