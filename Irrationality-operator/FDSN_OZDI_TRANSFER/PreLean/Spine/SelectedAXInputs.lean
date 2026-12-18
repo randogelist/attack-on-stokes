@@ -67,22 +67,22 @@ inferred from the finite slope entries below. -/
 def CofinalQQRH : Prop :=
   ∀ M : ℝ, 0 < M → ∃ m : ℝ, M ≤ m ∧ QQRHAt m
 
-/-- Additional user-authorized CX/AX input: cofinal existence of QQRH
+/-- Additional user-authorized CX input: cofinal existence of QQRH
 slopes. This is stronger than the finite A39-A42/A46 entries and is
 kept as a separate named assumption rather than derived from them. -/
-axiom ax_cofinal_qqrh : CofinalQQRH
+axiom cx_cofinal_qqrh : CofinalQQRH
 
 /-- A chosen cofinal slope sequence, with its QQRH certificate at every
 index. This is derived from the explicit cofinal input by classical choice. -/
 noncomputable def cofinalQQRHSlope (n : ℕ) : ℝ :=
   Classical.choose
-    (ax_cofinal_qqrh ((n : ℝ) + 1) (by positivity))
+    (cx_cofinal_qqrh ((n : ℝ) + 1) (by positivity))
 
 theorem cofinalQQRHSlope_spec (n : ℕ) :
     (n : ℝ) + 1 ≤ cofinalQQRHSlope n ∧
       QQRHAt (cofinalQQRHSlope n) :=
   Classical.choose_spec
-    (ax_cofinal_qqrh ((n : ℝ) + 1) (by positivity))
+    (cx_cofinal_qqrh ((n : ℝ) + 1) (by positivity))
 
 /-- Separate standing CX input requested for the analytical branch.
 This is not AX05: AX05 is an RH/theta-zero equivalence, not RH itself. -/
@@ -139,7 +139,7 @@ def selected : Inputs where
   qqrhTen := ax40_qqrh_ten
   qqrhEleven := ax41_qqrh_eleven
   qqrhBounded := @ax42_qqrh_of_sq_lt_122
-  cofinalQQRH := ax_cofinal_qqrh
+  cofinalQQRH := cx_cofinal_qqrh
   angularMasterQQRHThirteen := ax46_angularMaster_qqrh_thirteen
   mangoldtDivisor := ax16_mangoldt_mul_zeta_apply
 
