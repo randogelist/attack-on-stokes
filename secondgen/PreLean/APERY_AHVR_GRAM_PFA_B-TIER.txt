@@ -392,3 +392,38 @@ source commit. No old request state has been polled or inferred.
 
 This is static repair only. Lake manifest consistency and all Lean proofs
 remain unverified until the authorized native worker runs.
+
+
+REPAIRED FIRST-WAVE REQUESTS — SUBMITTED
+----------------------------------------
+
+After correcting the Lake dependency declarations and reducing the C1 target
+to the elementary finite sum-of-squares core, fresh immutable requests were
+published to randogelist/test/main:
+
+  C1 request_id:
+    secondgen-p-admission-c1-gpgram-e01-r2
+    target +PreLean.Spine.Arithmetic.GPFiniteGram:leanArts
+
+  C2 request_id:
+    secondgen-p-admission-c2-apery-e01-r2
+    target +PreLean.Spine.Arithmetic.AperyAnchor:leanArts
+
+  C3 request_id:
+    secondgen-p-admission-c3-pfunctional-e01-r2
+    target +PreLean.Spine.Admission.PFunctional:leanArts
+
+All three bind:
+  repository randogelist/attack-on-stokes
+  source commit a3035b337165e7bd4bcc6c0f10f4c41e2d4cd4bb
+  package secondgen
+  worker leaner-e-01
+
+The request files were read back and their five fields match exactly.
+The earlier r1 requests remain immutable and are superseded by these
+source-corrected r2 requests. Their execution state is not inferred.
+
+No CI status was polled. Submission is not queue acknowledgement, execution,
+or a successful Lean work pass.
+
+Remaining WX endpoints: 7
