@@ -1447,3 +1447,199 @@ No Lean compilation, worker submission, or A-Tier verification is
 claimed for these sections.
 
 Remaining WX endpoints: 10
+## 40. BX — shifted logarithmic-derivative operator identity
+
+Let
+  L(w) := -ζ'(w)/ζ(w),
+and for m≥0 let
+  M_m(w) := Σ_(n≥2) Λ(n)(log n)^m n^(-w),
+initially for Re(w)>1.
+
+Termwise differentiation is justified by locally uniform absolute
+convergence in Re(w)>1. Since
+  L^(m)(w)
+    = Σ_n Λ(n)(-log n)^m n^(-w),
+we have
+  L^(m)(w)=(-1)^m M_m(w).
+
+Consequently the finite P-gradient transform satisfies the exact
+identity
+  M_P(s)
+    = Σ_(k,m) a_(k,m)(P)(-1)^m M_m(s+lambda_k)
+    = Σ_(k,m) a_(k,m)(P) L^(m)(s+lambda_k),
+where lambda_k=2k+3.
+
+This identifies the P-gradient transform as a finite shifted
+differential operator applied to the single logarithmic derivative
+L. It is an exact identity in the common absolute-convergence
+half-plane and then an identity of meromorphic continuations wherever
+the right-hand side is continued.
+
+Define the finite differential-shift operator
+  D_P := Σ_(k,m) a_(k,m)(P) τ_(lambda_k) D^m,
+where (τ_lambda L)(s)=L(s+lambda).
+Then
+  M_P = D_P L.
+
+This is the canonical operator form for the shifted spectral analysis.
+It keeps the arithmetic coefficient vector a_(k,m)(P) visible and
+does not identify the shifted response with one unshifted
+zero-counting statistic.
+
+## 41. BX — RH pole separation for distinct shifted channels
+
+Assume the classical RH and let
+  L(s)=-ζ'(s)/ζ(s).
+
+Let ρ=1/2+iγ be a nontrivial zero of ζ of multiplicity μ_ρ≥1.
+Near ρ,
+  L(w) = -μ_ρ/(w-ρ) + h_ρ(w),
+where h_ρ is holomorphic near ρ.
+
+Therefore
+  L^(m)(w)
+    = (-1)^(m+1) m! μ_ρ/(w-ρ)^(m+1)
+      + h_(ρ,m)(w).
+
+For a finite coefficient family a_(k,m), define
+  F_a(s) := Σ_(k,m) a_(k,m) L^(m)(s+lambda_k),
+  lambda_k=2k+3.
+
+Fix an index k₀ for which at least one a_(k₀,m) is nonzero, and let
+  m₀ := max{m : a_(k₀,m)≠0}.
+
+At
+  s₀ := ρ-lambda_(k₀),
+the k₀-channel has principal part
+  Σ_m a_(k₀,m)(-1)^(m+1)m! μ_ρ
+       /(s-s₀)^(m+1).
+
+Its highest-order coefficient is
+  a_(k₀,m₀)(-1)^(m₀+1)m₀! μ_ρ,
+which is nonzero.
+
+For k≠k₀, a singularity of the k-channel at s₀ would require
+  ρ' = s₀+lambda_k
+      = ρ + 2(k-k₀)
+to be another nontrivial zero. Under RH every nontrivial zero has
+real part 1/2, whereas the displayed point has real part
+1/2+2(k-k₀)≠1/2. Hence no other nontrivial-zero channel has a pole
+at s₀.
+
+The trivial zeros of ζ lie at negative even integers and do not
+coincide with this half-integer real-part point. The pole at s=1
+also does not coincide with s₀.
+
+Thus the highest-order pole at s₀ cannot be cancelled by any other
+shifted channel or lower derivative order. Therefore F_a has a
+nonremovable pole.
+
+Conclusion:
+  Under RH, if F_a is holomorphic at every point
+  rho-lambda_k arising from nontrivial zeros rho, then
+  a_(k,m)=0 for every (k,m).
+
+Equivalently, the finite family of shifted logarithmic-derivative
+channels is linearly independent modulo holomorphic functions at
+their translated nontrivial-zero divisors.
+
+Evidence:
+  Local principal-part calculation: BX.
+  Cross-shift noncollision under RH: BX.
+  Full Lean formalization: pending.
+
+This theorem is about arbitrary finite complex coefficients. It does
+not assume that the coefficients come from a polynomial gradient.
+The P-gradient specialization is obtained by setting
+  a_(k,m)=eval_Z(∂_(k,m)P).
+
+## 42. CORRECTION — sharpen the remaining relation-sensitive bridge
+
+The exact operator identity in §40 and the pole-separation theorem
+in §41 give a more precise receiver than the earlier request for
+global vanishing of every AHVR test pairing.
+
+It is enough to establish the following relation-sensitive
+regularity statement:
+
+  P(Z)=0
+    -> F_P(s) is holomorphic at every translated nontrivial zero
+       rho-(2k+3) corresponding to the finite gradient support.
+
+Under RH, §41 then gives
+  a_(k,m)(P)=0 for every (k,m).
+
+If P is a nonzero minimal polynomial relation over Q, at least one
+evaluated partial derivative is nonzero. This contradicts the
+gradient conclusion.
+
+The missing theorem is therefore not merely
+  P(Z)=0 -> M_P(s)=0
+as a formal identity. A sufficient, weaker local target is
+  P(Z)=0 -> cancellation/removability of all translated
+             logarithmic-derivative principal parts.
+
+This local formulation may be easier to obtain from a spectral
+pairing or a generalized PNT than a global entire-function identity.
+
+However, no implication from a numerical relation P(Z)=0 to this
+holomorphicity is currently established. It remains a WX. The pole
+separation receiver is conditional on RH and on the stated
+meromorphic continuation.
+
+The parent DAI/OZDI conclusion is not promoted.
+
+## 43. Revised proof-obligation map
+
+The shifted-channel branch now has the following exact order:
+
+1. SHIFTED_LOG_DERIVATIVE_IDENTITY
+   BX: M_P(s)=Σ a_(k,m)L^(m)(s+2k+3) in Re(s)>1.
+
+2. SHIFTED_ZERO_DIVISOR_TRANSLATION
+   BX: each nontrivial zero rho is translated to rho-(2k+3).
+
+3. RH_SHIFTED_POLE_SEPARATION
+   BX: distinct k-channels have noncolliding nontrivial-zero
+   divisors under RH; highest derivative order prevents
+   cancellation within a fixed channel.
+
+4. RELATION_TO_SHIFTED_RESPONSE_REGULARITY
+   WX: derive local holomorphic removability from P(Z)=0 using
+   the actual AHVR/Emperor/DAI analytical framework.
+
+5. MINIMAL_RELATION_GRADIENT_CONTRADICTION
+   BX: once every evaluated partial derivative vanishes, minimality
+   of a nonzero characteristic-zero polynomial relation is
+   contradicted.
+
+This isolates one concrete analytic question: why should a
+hypothetical numerical differential-polynomial relation force
+regularity of the shifted logarithmic-derivative combination at
+all its translated zero divisors?
+
+The earlier global resolvent-annihilation proposal is one possible
+route to this regularity, but is not logically necessary if a
+direct local principal-part cancellation theorem can be proved.
+
+## 44. Evidence boundary and WX count
+
+New BX on-paper results:
+- P-gradient transform as a finite shifted differential operator;
+- exact local principal parts of its shifted logarithmic-derivative
+  channels;
+- noncollision of distinct translated nontrivial-zero divisors
+  under RH;
+- noncancellation by the highest derivative order;
+- local holomorphic-removability receiver for the gradient.
+
+Still open:
+- derivation of local removability from a numerical relation;
+- actual shifted AHVR global test-function boundary convergence;
+- Emperor/AHVR object identification and uniform tails;
+- generalized irrational-phase PNT from explicit Diophantine inputs.
+
+These are refinements of the existing ten WX work packages, not
+additional endpoints.
+
+Remaining WX endpoints: 10
