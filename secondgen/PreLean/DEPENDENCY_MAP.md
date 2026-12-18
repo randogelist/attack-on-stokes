@@ -112,3 +112,12 @@ the compact t-fibres to identify the full two-variable measure from all
 mixed moments. This supplies a precise candidate measure-uniqueness bridge
 for P_COHERENCE. AHVRPNT must still be shown to produce a positive measure
 on the same domain with the same mixed moments.
+
+## P-admission differential meaning
+
+`P_ADMISSION_DIRECTIONAL_DERIVATIVE.md` supplies the exact chain-rule
+interpretation of the P-functional. The finite relation is evaluated at the
+arithmetic coordinate vector, and its tangent action is the directional
+derivative of polynomial evaluation. This is a finite algebraic identity;
+the arithmetic deformation-rank and relation-persistence hypotheses remain
+separate WX obligations.
