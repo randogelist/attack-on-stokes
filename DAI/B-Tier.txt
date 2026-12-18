@@ -9395,3 +9395,56 @@ CORRECTION TO SECTION 83 OPERATOR MODEL:
   The earlier C([0,1]) model remains valid as a bounded multiplication
   representation for the moment identities, but compactness belongs
   to the weighted atomic L^2 realization, not to C([0,1]).
+
+
+================================================================================
+84. THIRTY-SECOND-PASS CROSS-INFERENCE — TWO-VECTOR COMPACT RESOLVENT INTERTWINER
+================================================================================
+
+The PFA atomic measure
+  mu_P=sum_(n>=1)b_P(n-1)delta_(1/n^2)
+is generally complex. Let rho_P=|mu_P| and dmu_P=h_P d rho_P,
+with |h_P|=1 rho_P-a.e. On H_P=L2(rho_P), define
+  S_P f(x)=x f(x), v_P=1, u_P=conj(h_P).
+Then S_P is compact, positive and self-adjoint, and
+  H_P(z)=<u_P,(I-zS_P)^(-1)v_P>,
+  F_P(2j)=<u_P,S_P^j v_P>,
+using the conjugate-linear-first inner product convention.
+
+This is a two-vector cross-resolvent, not generally a diagonal
+positive vector resolvent. The distinction matters because mu_P
+need not be a positive measure.
+
+For a candidate AHVR zero-side pair (K,T), the exact transfer requires
+a bounded map U:H_P -> K satisfying:
+  (I) U S_P = T U on a dense invariant core;
+  (II) U v_P = v_A;
+  (III) U* u_A = u_P.
+Then
+  H_P(z)=<u_A,(I-zT)^(-1)v_A>.
+Condition (III) is essential to preserve the complex coefficient
+functional; operator intertwining and one vector alone are insufficient.
+
+Source audit:
+  - actual AHVRPrimeMoments supplies prime-power moments and fixed-test
+    zero-counting convergence;
+  - ArithmeticHilbertVectorResolvent is an explicit hypothesis for
+    characterwise reconstruction;
+  - the abstract PrincipalAHVR structure in the upstream axiom registry
+    exposes opaque Hilbert/operator/vector fields but no operator action,
+    resolvent, cyclicity or two-vector cross-spectral measure;
+  - HVRPositiveResolvent supplies a probability measure and scalar
+    resolvent identity, not a P-dependent complex cross measure.
+
+Therefore the actual AHVR source does not yet supply the target pair
+(K,T,u_A,v_A) or the map U. The Mangoldt prime-power channel also
+does not account for the all-natural atoms of mu_P off prime powers.
+
+The more precise research target is:
+  P_DEPENDENT_TWO_VECTOR_AHVR_RESOLVENT_INTERTWINER.
+
+It must construct the AHVR pair and prove (I)-(III), including the
+all-natural support transfer and PFA square-pole boundary compatibility.
+
+This is an exact contract and source audit, not a theorem that the
+intertwiner exists. No endpoint is closed and no evidence is promoted.
