@@ -94,3 +94,12 @@ contains only the finite weighted Gram/PSD/symmetry core; the FDSP2 boundary
 adapter explicitly imports Mixed and Weight; and the PFunctional tangent
 homogeneity proof is explicit. The earlier C1-C3 r2 requests bind an older
 commit and do not test these repairs.
+
+## CI package isolation correction
+
+The package now separates the stable first-wave foundation
+(`SecondgenPreLean`) from the dependent P-admission node
+(`SecondgenAdmissionNode`) and FDSP2 adapters (`SecondgenFDSP`).
+Only the stable foundation remains a default target. The missing
+`Secondgen.GP.gramPairing` declaration referenced by PAdmissionNode has
+also been restored in GPFiniteGram.
