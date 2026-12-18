@@ -824,3 +824,171 @@ Provider/workflow observation:
   does not change the provider pin or initiate Lean execution.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+19. CRITICAL DEPENDENCY AUDIT — THE PRINCIPAL DETERMINANT ROUTE IS RH-CONDITIONAL
+================================================================================
+
+This section corrects and sharpens Section 18. The determinant identities
+are valid under the actual principal CharacterWitness input, but the
+principal CharacterWitness source is not an independent unconditional
+construction from xi.
+
+Exact source audit:
+  LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRPrincipal.lean
+  LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRAssembly.lean
+  LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRBuild.lean
+  attack-on-zeta/axioms/upstream/A-Tierable-Axioms.txt
+
+Exact dependency chain:
+  xi_poisson_allOccurrences
+    uses xiZeroLoc_im;
+  xiZeroLoc_im
+    invokes riemannHypothesis_iff_entireXiPullback_zeros_real.mp
+      _root_.riemannHypothesis;
+  principal_poisson_identity
+    is proved from xi_poisson_allOccurrences;
+  principal_character_ahvr
+    is constructed from principal_poisson_identity;
+  principal CharacterWitness
+    supplies referenceSummable, determinant and ODE fields;
+  Section 18 determinant reconstruction
+    consumes those fields.
+
+Therefore the actual principal zero-ordinate determinant route has
+CX_RH as an explicit upstream dependency. It is not an unconditional
+proof of RH and cannot be used as an independent RH receiver.
+
+19.1 CORRECTED CONDITIONAL THEOREM
+
+Under the principal CharacterWitness for the actual xi occurrence family:
+  T e_i = (1/(1+gamma_i^2)) e_i
+is positive trace-class by referenceSummable.
+
+For a>0:
+  R(a)=T(I+(a^2-1)T)^(-1)
+has eigenvalues 1/(a^2+gamma_i^2), so:
+  Tr(R(a))=Q(a).
+
+The CharacterWitness amplitude ODE and normalized initial value give:
+  det(I+(a^2-1)T)=A(a)
+  =Xi(1/2+a)^2 / Xi(3/2)^2.
+
+The equality follows by matching logarithmic derivatives and the
+value at a=1. The positive square-root normalization on the positive
+real axis gives:
+  Xi(1/2+a)/Xi(3/2)
+    = det(I+(a^2-1)T)^(1/2).
+
+All of these statements are conditional on the principal CharacterWitness
+as supplied by the source; for the actual xi occurrence construction,
+that witness currently depends on CX_RH.
+
+19.2 HOLOMORPHIC BRANCH — EXACT DOMAIN
+
+Because gamma_i are real, the determinant factors have zeros only at
+a=+/- i gamma_i, on the imaginary axis. Thus the Fredholm determinant
+has no zeros in Re(a)>0.
+
+The simply connected right half-plane admits a unique holomorphic
+square-root branch fixed by its positive value at a=1.
+
+Consequently, conditional on CX_RH / the actual principal witness,
+the determinant formula extends from positive real a to Re(a)>0
+by the identity theorem.
+
+For the zeta generating kernel below, use Re(s)>1 (hence Re(a)>1/2),
+which also avoids the pole at s=1 and ensures absolute convergence
+of the Dirichlet series.
+
+19.3 EXTERIOR-POWER EXPANSION AND UNIFORM CONVERGENCE
+
+Let c_r=Tr(wedge^r T). Since T is positive trace-class:
+  0 <= c_r <= (Tr T)^r/r!.
+
+Hence:
+  det(I+uT)=sum_(r>=0) u^r c_r
+converges absolutely and locally uniformly for all complex u, and:
+  |det(I+uT)| <= exp(|u| Tr T).
+
+This justifies the exterior-power expansion as an entire determinant
+identity. It does not identify c_r with Montgomery pair-correlation
+statistics: c_r are elementary symmetric sums of the individual
+eigenvalues. Difference-correlations of ordinates require separate
+two-point test kernels.
+
+19.4 HOLOMORPHIC PFA GENERATING KERNEL
+
+For Re(s)>1 and |z|<1 define:
+  K_s(z;T)=sum_(j>=0) z^j zeta(s+2j).
+
+Conditional on CX_RH / the principal CharacterWitness, the determinant
+formula reconstructs each zeta(s+2j) through:
+  zeta(w)=g(w) Xi(3/2)
+    det(I+(((w-1/2)^2)-1)T)^(1/2),
+  g(w)=2*pi^(w/2)/(w(w-1)Gamma(w/2)).
+
+The series for K_s and all fixed s-derivatives converge locally
+uniformly on compact subsets of:
+  {(s,z): Re(s)>1, |z|<1}.
+Indeed the original Dirichlet expansion is:
+  K_s(z;T)=sum_(n>=1) n^(-s)/(1-z/n^2).
+
+For finite P-gradient support:
+  H_P(z)
+    =sum_(k,m) a_(k,m)(P)
+       [partial_s^m K_s(z;T)]_(s=2k+3),
+  |z|<1.
+
+No extra (-1)^m is inserted outside zeta^(m) in this all-natural
+coefficient convention.
+
+19.5 DEPENDENCY CLASSIFICATION
+
+  AX conditional identities:
+    trace-class determinant calculus from referenceSummable;
+    determinant derivative / amplitude ODE matching;
+    exterior-power expansion;
+    PFA Dirichlet-geometric generating identity.
+
+  CX dependency:
+    actual principal CharacterWitness / xi Poisson identity;
+    the source proof of xi_poisson_allOccurrences explicitly uses RH.
+
+  WX:
+    independent derivation of the principal zero-ordinate witness
+      without assuming RH, if an unconditional RH-facing route is sought;
+    P-dependent two-vector AHVR resolvent resummation;
+    complex P-gradient vector preservation;
+    square-boundary continuation;
+    relation-sensitive P-admission;
+    Montgomery pair-correlation transfer.
+
+  Consequence:
+    This determinant route is a valid RH-conditional spectral receiver.
+    It cannot be counted as an independent proof of RH. It can still
+    support RH-conditional P-functional and OZDI investigations, provided
+    the separate relation-sensitive admission is proved.
+
+19.6 ROOT-EDGE ARCHITECTURE CORRECTION
+
+The principal determinant sub-branch is now:
+  CX_RH
+    -> principal AHVR CharacterWitness
+    -> trace-class zero-resolvent T
+    -> Fredholm determinant for Xi
+    -> zeta derivative jets
+    -> PFA determinant generating kernel.
+
+The P-native arithmetic root remains independent of CX_RH:
+  GP measure -> mixed moments -> determinacy -> P-native functional.
+
+The full EFSC root must keep these two routes distinct. A general
+unconditional or GRC/Montgomery receiver requires its own spectral
+inputs and cannot inherit the principal RH-conditioned witness silently.
+
+No endpoint is promoted by this correction. No Lean compilation,
+worker submission, kernel audit or publication certification is claimed.
+
+Remaining WX endpoints: 2
