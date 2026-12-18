@@ -1,21 +1,24 @@
 # FDSN_ARITHMETICS — PRELEAN audit
 
-Target: `FDSN_ARITHMETICS_FINITE_RELATIVE_RANK`  
+Primary target: `FDSN_ARITHMETICS`  
+Derived target: `FDSN_ARITHMETICS_FINITE_RELATIVE_RANK`  
 Parent: `FDSP2_HYPERTRANSCENDENCE`  
 Mode: static source preparation  
 Toolchain inherited: Lean 4.33.0  
 Native execution: not performed
 
-## Candidate theorem
+## Primary theorem
 
-For an admissible code and every injective `k : Fin n → Jet`,
+For every admissible FDSP2 code and twist, under the domain instance for
+the generated germ algebra:
 
 ```
-(n : Cardinal) ≤
-  Algebra.trdeg (coefficientField ω b c.val) (Ambient ω b c.val)
+AlgebraicIndependent
+  (coefficientField ω b c.val)
+  (jetInField ω b c.val)
 ```
 
-under the domain instance for the generated germ algebra.
+This is the full indexed jet family, not only a finite subfamily.
 
 ## Proof construction
 
@@ -24,10 +27,14 @@ under the domain instance for the generated germ algebra.
   `family_independent ω hb c.property`.
 - Transfer to the fraction field and relative coefficient field using
   `fraction_independent ω`.
-- Restrict to the finite injective jet selection using
-  `AlgebraicIndependent.comp k hk`.
-- Apply `AlgebraicIndependent.cardinalMk_le_trdeg` and normalize
-  `Cardinal.mk (Fin n)`.
+- Expose the resulting full-family statement as `FDSN_ARITHMETICS`.
+
+The finite relative-rank corollary:
+
+- Restricts the full independent family along an injective
+  `k : Fin n → Jet`.
+- Applies `AlgebraicIndependent.cardinalMk_le_trdeg`.
+- Normalizes `Cardinal.mk (Fin n)` to `(n : Cardinal)`.
 
 ## Static risks requiring native elaboration
 
@@ -41,8 +48,8 @@ under the domain instance for the generated germ algebra.
    4.33 dependency.
 
 No placeholder axiom, `sorry`, or `admit` is intentionally introduced.
-The source is not compiled, so this statement is a static design claim,
-not a verified absence-of-axioms audit.
+The source is not compiled, so this is not a verified absence-of-axioms
+audit.
 
 ## Evidence classification
 
