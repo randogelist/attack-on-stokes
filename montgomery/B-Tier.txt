@@ -4823,3 +4823,26 @@ The exact PFA-to-SOLOBOLO Gram-tail resolvent identity is a separate
 arithmetic identity. An additional explicit-formula bridge from its
 unweighted K_s(z) to AHVR zero-side data is still required.
 
+
+
+======================================================================
+43. SQUARE-POLE RECEIVER AS A FINITE SOLOBOLO GRAM-INCREMENT TEST
+======================================================================
+
+For the common SOLOBOLO carrier define
+  G_s(N)=<S^N psi_s,psi_s>=sum_(n>=N+1)n^(-s),
+  D_s(N)=G_s(N)-G_s(N+1)=(N+1)^(-s).
+Then each PFA coefficient is
+  b_P(N)=sum_(k,m)a_(k,m)(P)
+       [partial_s^m D_s(N)]_(s=2k+3).
+
+The square-pole residue is
+  Res_(z=(N+1)^2)H_P(z)=-(N+1)^2 b_P(N).
+Thus the finite square-pole evaluation matrix is exactly the
+SOLOBOLO Gram-increment matrix. The AHVR/Montgomery provider need
+only transfer these finite derivative-increment functionals, not
+identify the full Hilbert carriers.
+
+The remaining relation-sensitive theorem must force these signed
+finite combinations to vanish. Positivity of the underlying diagonal
+Gram increments does not do this by itself.
