@@ -4503,3 +4503,89 @@ Open:
 No Lean compilation, worker submission, or evidence promotion is claimed.
 
 Remaining WX endpoints: 3
+
+
+================================================================================
+56. RR INTERFACE AUDIT — TRIANGULARITY IS NOT INVERTIBILITY
+================================================================================
+
+Detailed audit:
+  DAI/AHVRPNT_RR_P_ADMISSION_INTERFACE_AUDIT.md
+
+56.1 EXACT CURRENT SOURCE CONTRACT
+
+The current AHVRPNTKGRHRRIntertwiner contains:
+  r_n = sum_(j≤n) T_(n,j) a_j;
+  T_(n,j)=0 for j>n.
+
+It contains no diagonal nonvanishing, finite-section inverse,
+explicit T formula, inverse norm bound, or canonical RR coefficient
+constructor. The structure admits T=0 and r=0. Thus no injective
+AHVRPNT-to-RR transform follows from the present fields.
+
+The KGRH Herglotz structure separately supplies a measure with
+moments rho^n r_n. The HVR transport separately supplies a phase
+map and exact scaled-moment identity as fields. The final
+Herglotz-to-subexponential implication is proved; the preceding
+constructions remain admitted data.
+
+56.2 FINITE INVERSE CRITERION
+
+For T_N lower triangular:
+  det(T_N)=product_(n≤N)T_(n,n).
+
+Hence T_N is invertible exactly when every diagonal entry through N
+is nonzero. Only after proving this may one write:
+  a_[0,N]=T_N^(-1)r_[0,N],
+  lambda^T a=(T_N^(-T)lambda)^T r.
+
+For an infinite limit, add uniform weighted inverse bounds and
+tail control. Lower triangularity alone is insufficient.
+
+56.3 DIRECT DUAL ROUTE
+
+A potentially cheaper approach is to construct eta directly:
+  T_N^T eta=lambda_(P,s,N).
+Then:
+  lambda^T a=eta^T r.
+This avoids a general inverse theorem if the particular P-dependent
+right-hand side has a direct triangular solution. It still requires
+the actual T formula and proof of solvability.
+
+56.4 CAYLEY RADIUS OBSTRUCTION
+
+The KGRH attachment's moment expansion is initially only on
+  |w|<1/3,
+where:
+  w(s)=(s-3/2)/(s+1/2).
+
+The PNT-DAI shifts s=2k+2a+3 approach the boundary w=1 and are
+not uniformly in this original disk. The full-disk analyticity
+field C_analytic is itself the downstream HVR/RR extension
+obligation. Thus no coefficient-functional expansion at all
+PNT-DAI shifts may be used before proving that extension and
+justifying convergence.
+
+56.5 PRINCIPAL PARAMETER FIREWALL
+
+The KGRH attachment requires L≥2; canonical PNT-DAI uses the
+principal modulus-one zeta/Mangoldt response. No direct import or
+L=1 specialization is available without a separate theorem.
+
+56.6 UPDATED PRIORITY
+
+1. Locate/derive the actual RR triangular coefficient formula T.
+2. Determine its diagonal and construct finite dual solves.
+3. Derive the P-dependent AHVR germ functional only on a domain
+   where its Taylor representation is valid.
+4. Resolve the principal modulus-one slice.
+5. Construct the exact HVR-to-circle moment transport.
+6. Only then identify the P-functional with the RR Herglotz pairing.
+
+Even a completed RR/Herglotz pairing supplies spectral representation
+and analytic bounds, not relation-sensitive vanishing. The implication
+P(Z)=0 -> D_P(a)=0 remains independent and open.
+
+No compilation, worker submission, or evidence promotion is claimed.
+
+Remaining WX endpoints: 3
