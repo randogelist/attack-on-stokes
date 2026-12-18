@@ -86,12 +86,13 @@ def OddZetaValueOZI : Prop :=
 /-- Standard polynomial-evaluation characterization of algebraic
     independence for the odd-zeta value family. -/
 def OddZetaAlgebraicIndependence : Prop :=
-  Function.Injective oddZetaEval
+  AlgebraicIndependent ℚ oddZetaReal
 
 /-- Kernel-triviality of the polynomial evaluation map is equivalent to
     injectivity, hence to algebraic independence of the indexed values. -/
 theorem oddZetaValueOZI_iff_algebraicIndependence :
     OddZetaValueOZI ↔ OddZetaAlgebraicIndependence := by
+  change OddZetaValueOZI ↔ Function.Injective oddZetaEval
   constructor
   · intro h p q hpq
     by_contra hpq'
