@@ -1045,7 +1045,8 @@ their unrelated sorry warnings.
 `PrimeLift.lean` was reduced to the exact P-admission interface:
 - logarithmic prime row;
 - `PrimeRowsIndependent`;
-- prime witness theorem from finite linear independence;- predecessor coefficient identity.
+- prime witness theorem from finite linear independence;
+- predecessor coefficient identity.
 
 The unused FDSN derivation and algebraic-independence adapter layer was
 removed from this target. The existential contradiction is now explicitly
@@ -1246,3 +1247,4 @@ close the parent WX.
 - RH -> PFA: remains the sole active parent WX.
 
 Remaining WX endpoints: 1
+
