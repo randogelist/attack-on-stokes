@@ -19,7 +19,7 @@ with terminal target
 \operatorname{AlgInd}_{\mathbb Q}\{Z_k:k\geq0\}.
 ]
 
-The package uses the Apéry spectral representation, the SOLOBOLO positive moment geometry, and a polynomially twisted KINGS prime product. The intended conjectural input is cofinal zero-free continuation for every finite polynomial observable.
+The package uses the Apéry spectral representation, the SOLOBOLO positive moment geometry, and a polynomially twisted KINGS prime product. The intended conjectural input is Stage C: cofinal zero-free continuation for every finite polynomial observable. The downstream receiver is organized as C → B → A → OZI.
 
 ## Scope boundary
 
@@ -40,6 +40,19 @@ It is a specialization under `Irrationality-operator/`; it does not replace or r
 2. **This folder's OZI-value specialization** defines a polynomial KINGS weak-cofinal admission condition for (F(Z_0,\ldots,Z_r)).
 
 The second is the admission criterion used by the new conditional receiver. An exact identity transporting the existing derivative-index P-functional into this polynomial phase admission has not been proved and is not assumed. See [SPINE.md](SPINE.md).
+
+## Reduced downstream chain
+
+[
+\boxed{\mathbf C\to\mathbf B\to\mathbf A\to\mathrm{OZI}}
+]
+
+- **C:** polynomial KGRH strong cofinality (the sole principal CX).
+- **B:** polynomial KINGS weak cofinality (vanishing normalized Abelian residue).
+- **A:** transcendence of every nonconstant rational polynomial observable of the odd-zeta tuple.
+- **OZI:** algebraic independence of (\zeta(3),\zeta(5),\ldots).
+
+Stage A is equivalent to OZI. The proof of B → A uses polynomial composition with a minimal polynomial; it is not merely an individual irrationality argument.
 
 ## Navigation
 
