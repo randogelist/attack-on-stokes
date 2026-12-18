@@ -114,6 +114,20 @@ Intermediate.Bridge13. See INTERMEDIATE_ADMISSION.md
 for edge-first, bridge-second ordering and the workers 05/09 submission record.
 
 
+## FDSP₂ classical Schanuel match — active exact-strength target
+
+The active Schanuel work is now the minimal opt-in spine
+[FDSP2_CLASSICAL_SCHANUEL_MATCH](FDSP2_CLASSICAL_SCHANUEL_MATCH/README.md).
+It reuses the FDSP₂ branch-germ independence theorem, common-domain
+holomorphy, countable analytic polynomial exclusion, and the elementary
+finite-field transcendence-degree transfer. Its conclusion is exactly the
+classical lower bound n for finite tuples selected from the FDSP₂ branch
+family. It does not use Ax or seek the stronger n+1 bound.
+
+The older [PARTIAL_SCHANUEL](PARTIAL_SCHANUEL/README.md) directory is retained
+as the earlier Ax/excess-one research route and is not a dependency of the
+active exact-strength spine.
+
 ## PARTIAL_SCHANUEL — FDSP₂ exponential-transcendence extension
 
 The opt-in package [PARTIAL_SCHANUEL](PARTIAL_SCHANUEL/README.md) develops a restricted numerical Schanuel-type theorem from the FDSP₂ branch-shift family. Its canonical proof chain is [DEPENDENCY_CHAIN.md](PARTIAL_SCHANUEL/DEPENDENCY_CHAIN.md). The prelean Lean source is registered as the non-default `PartialSchanuel` library. Its Ax and generic-specialization providers remain explicit and unproved; no native verification or certification is claimed.
