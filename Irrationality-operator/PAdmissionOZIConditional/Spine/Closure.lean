@@ -9,7 +9,8 @@ theorem DUMMY_oddZetaAlgebraicIndependence :
     weakPolynomialKingsAdmission_of_C0
       CX_STRONG_POLYNOMIAL_KGRH_ZERO_FREE_COFINAL
   have hA0 : PolynomialObservableIrrationality :=
-    AX_B_TO_A0_PNT_AP hB
+    polynomialObservableIrrationality_of_weakAdmission
+      hB CX_UNTWISTED_KINGS_PNT_AP
   have hA1 : PolynomialObservableTranscendence :=
     irrationality_implies_transcendence hA0
       AX_MINIMAL_POLYNOMIAL_COMPOSITION
