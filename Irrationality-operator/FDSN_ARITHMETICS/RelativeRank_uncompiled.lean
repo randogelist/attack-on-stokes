@@ -43,28 +43,6 @@ theorem FDSN_ARITHMETICS_FINITE_RELATIVE_RANK
   have hcard := AlgebraicIndependent.cardinalMk_le_trdeg hAI
   simpa [Cardinal.mk_fin] using hcard
 
-/-- The finite-rank theorem is available for every finite subset of the
-jet-label type, by choosing an enumeration of that subset. -/
-theorem FDSN_ARITHMETICS_FINITE_SUBSET_RELATIVE_RANK
-    (ω : Twist)
-    (b : ℕ) (σ : ℝ) (c : FrontdoorCode b σ) (hb : 2 ≤ b)
-    (s : Finset Jet) :
-    letI : IsDomain (Generated ω b c.val) :=
-      generated_domain ω hb c.property
-    (s.card : Cardinal) ≤
-      Algebra.trdeg (coefficientField ω b c.val) (Ambient ω b c.val) := by
-  classical
-  letI : IsDomain (Generated ω b c.val) :=
-    generated_domain ω hb c.property
-  let e : Fin s.card → Jet := fun i =>
-    (s.equivFin.symm i).1
-  have he : Function.Injective e := by
-    intro i j hij
-    apply Fin.ext
-    exact congrArg (fun x : Jet => s.equivFin x) (Subtype.ext_iff.mp hij)
-  have h := FDSN_ARITHMETICS_FINITE_RELATIVE_RANK
-    ω b σ c hb s.card e he
-  simpa using h
 
 end NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics
 
