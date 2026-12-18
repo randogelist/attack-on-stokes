@@ -89,6 +89,17 @@ theorem cs08_polynomial_schedule
     ⟨⟨0, ⟨1, one_ne_zero⟩⟩⟩
   exact exists_surjective_nat (CS08PolynomialRelation K)
 
+/-- A fixed countable enumeration of all enhanced polynomial relations. -/
+noncomputable def cs08Schedule
+    (K : Type u) [Field K] [Countable K] :
+    ℕ → CS08PolynomialRelation K :=
+  Classical.choose (cs08_polynomial_schedule K)
+
+theorem cs08Schedule_surjective
+    (K : Type u) [Field K] [Countable K] :
+    Function.Surjective (cs08Schedule K) :=
+  Classical.choose_spec (cs08_polynomial_schedule K)
+
 /-- Convert one enhanced polynomial relation into the relation record
 consumed by the existing CS04 generic fusion engine. -/
 def cs08ClosedRelation
@@ -113,23 +124,20 @@ polynomial relation on every tuple of distinct branches. -/
 theorem cs08_full_carrier_fusion
     (K : Type u) [Field K] [Algebra K ℂ] [Countable K]
     (F : ℝ → CS08Index → ℂ) (b : ℕ) (σ : ℝ)
-    (hX : Nonempty {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ})
     (htwo : ∀ U : Set {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ},
       IsOpen U → U.Nonempty → U.Nontrivial)
     (hND : CS08FullCarrierNowhereDense K F b σ) :
     ∃ g : (ℕ → Bool) → {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ},
       Continuous g ∧ Function.Injective g ∧
-      (∀ k : ℕ, ∀ x : Fin (cs08ClosedRelation K F b σ hND
-          (Classical.choose (cs08_polynomial_schedule K) k)).arity →
+      (∀ k : ℕ, ∀ x : Fin
+          (cs08ClosedRelation K F b σ hND (cs08Schedule K k)).arity →
           (ℕ → Bool), Function.Injective x →
           (fun a => g (x a)) ∉
-            (cs08ClosedRelation K F b σ hND
-              (Classical.choose (cs08_polynomial_schedule K) k)).bad) := by
+            (cs08ClosedRelation K F b σ hND (cs08Schedule K k)).bad) := by
   classical
-  obtain ⟨r, hr⟩ := cs08_polynomial_schedule K
   let R (k : ℕ) : RCClosedRelation
       {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ} :=
-    cs08ClosedRelation K F b σ hND (r k)
+    cs08ClosedRelation K F b σ hND (cs08Schedule K k)
   obtain ⟨g, hg, hi, ha⟩ := cs04_countable_fusion htwo R
   refine ⟨g, hg, hi, ?_⟩
   intro k x hx
@@ -147,7 +155,8 @@ theorem cs08_full_carrier_perfect_copy
     ∃ P : Set ℝ, P ⊆ NumberTheory.Frontdoor.H b σ ∧
       RCCantorCopy P := by
   classical
-  obtain ⟨g, hg, hi, _⟩ := cs08_full_carrier_fusion K F b σ hX htwo hND
+  letI : Nonempty {x : ℝ // x ∈ NumberTheory.Frontdoor.H b σ} := hX
+  obtain ⟨g, hg, hi, _⟩ := cs08_full_carrier_fusion K F b σ htwo hND
   let f : (ℕ → Bool) → ℝ := fun x => (g x).val
   have hf : Continuous f := continuous_subtype_val.comp hg
   have hfi : Function.Injective f := Subtype.val_injective.comp hi
