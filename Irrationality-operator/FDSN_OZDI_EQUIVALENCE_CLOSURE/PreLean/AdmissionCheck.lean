@@ -56,3 +56,5 @@ and conditional point-specialization interface.
 #check FDSNOZDIFaithfulSpecialization.FullRelativeEquivalenceCondition
 #check FDSNOZDIFaithfulSpecialization.fullRelativeFDSN_iff_PFA_OZDI
 #check FDSNOZDIFaithfulSpecialization.fullRelativeFDSN_iff_PFA_OZDI_under_condition
+
+#check FDSNOZDIFaithfulSpecialization.fdsnOddJet_value_eq_weighted_LSeries
