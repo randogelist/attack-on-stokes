@@ -38,3 +38,9 @@ SecondgenPreLean. No build has been run.
 - [BoundaryJetCoefficients.lean](Spine/FDSP/BoundaryJetCoefficients.lean):
   adapter to the parent arbitrary-parameter mixed-evaluation theorem,
   specializing the Dirichlet coefficient formula at t=0.
+
+The FDSP coefficient adapter is
+[BoundaryJetCoefficients.lean](Spine/FDSP/BoundaryJetCoefficients.lean).
+It imports the parent mixed-jet source and specializes its coefficient
+representation at the boundary parameter. Its source theorem is not a
+numerical independence transfer.
