@@ -4683,3 +4683,79 @@ Joint* evidence remain unchanged. No new CX used for the detector.
 The three already registered active WX obligations are not discharged.
 
 Remaining WX endpoints: 3
+
+================================================================================
+58. FIXED INITIAL SHIFTS BY COMPLETING DERIVATIVE BLOCKS
+================================================================================
+
+PNT_DAI_INITIAL_SHIFT_DETECTOR | BX on paper | depends on 57.1 definitions
+and the elementary arguments below. No new CX. No native verification.
+
+CORRECTION: For complete derivative blocks the unknown starting threshold
+in 57 is unnecessary. For sparse supports one can trade more equations
+for an explicit starting shift. This strengthens the receiver only.
+
+58.1 Statement.
+For nonempty finite I as in 57 let M_k=max{m:(k,m) in I} for each
+represented k. Put J={(k,m): k represented, 0<=m<=M_k} and
+D=|J|=sum_k(M_k+1). For either weight of 57.1, and ANY real
+1<=a_1<...<a_D, the matrix K[l,i]=F_w(a_l)[i], i in J, is invertible.
+In particular its restriction to I has full column rank. The two
+channels are evaluated separately.
+
+58.2 Zero count.
+For distinct real exponents beta_j and positive integers h_j, a real
+combination sum_j exp(beta_j t) P_j(t), deg P_j<h_j, with some
+nonzero polynomial, has at most sum_j h_j - 1 distinct real zeros.
+Induct on the number of blocks. One block is the polynomial bound.
+If only the first block occurs the same bound suffices. Otherwise
+divide by exp(beta_1 t) and differentiate h_1 times. Each later
+polynomial becomes (d/dt+beta_j-beta_1)^h_1 P_j, preserving the
+degree and nonvanishing of every nonzero later polynomial by its
+leading term. The first block disappears. If the original had at
+least sum_j h_j distinct zeros, repeated Rolle would give at least
+sum_(j>1) h_j zeros after differentiation, contradicting induction.
+
+58.3 Determinant with no cancellation.
+Fix column order on J. Write t_n=log n and q_n=w(n)n^(-3).
+On ordered nodes t_1'<...<t_D' define
+  U[l,j]=exp(-2a_l t_j'),
+  V[j,(k,m)]=(-t_j')^m exp(-2k t_j').
+Both real determinants are nonzero by 58.2 applied to the rows of U
+and columns of V respectively. Each has constant sign on this convex
+domain by continuity. In particular the product sign is independent
+of the ordered tuple, including tuples starting at zero.
+
+For the sum truncated at N, finite Cauchy-Binet gives
+  det K_N = sum_(1<=n_1<...<n_D<=N)
+    det U det V prod_j q_(n_j),
+evaluating at t_j'=log n_j. All nonzero terms have the same sign.
+Choose any D primes p_1<...<p_D. For N>=p_D the corresponding term
+gives the fixed lower bound
+  |det K_N| >= |det U(log p) det V(log p)| prod_j q_(p_j) > 0.
+Entrywise absolute convergence from 57.1 and continuity of det give
+the same bound for K. Thus K is invertible also over C. This argument
+requires no interchange of an infinite determinant expansion with a limit.
+
+58.4 Admission and scope.
+Extend g=grad P(Z_I) by zeros to J. Then
+  g=0 iff sum_(i in I) g_i F_w(l)[i]=0 for every l=1,...,D.
+For Mangoldt data these are the canonical moment combinations at
+s=2,4,...,2D with the sign convention of 57.1. Thus a nonzero
+gradient has a witness among those shifts. For minimal total degree
+nonzero rational relations the gradient cannot vanish, since some
+formal partial is nonzero in characteristic zero and would be a
+relation of smaller degree. This yields the conditional contradiction.
+
+When J=I only d=|I| shifts are needed, including for all m=0.
+For sparse I some d of the first D rows suffice by column rank.
+No claim that the first d always work. Section 57 still supplies
+eventual consecutive d-row blocks without completion.
+
+WX-PNT-DAI-01 remains the derivation of annihilation from the weaker
+input. The determinant supplies no such implication. WX-PNT-DAI-02
+and -03 retain their original source and worker requirements. This
+alternative proof uses no imported PrimeRowsIndependent theorem.
+No change to the formal evidence register.
+
+Remaining WX endpoints: 3
