@@ -53,7 +53,7 @@ theorem conditional_FDSN_iff_PFA_iff_OZDI
   · intro hF
     have hPFA :=
       (conditional_FDSN_PFA_OZDI_equivalence K f x hCX).1.mp hF
-    exact ⟨hPFA, (numericalOZDI_iff_PFA).mp hPFA⟩
+    exact ⟨hPFA, (numericalOZDI_iff_PFA).mpr hPFA⟩
   · rintro ⟨hPFA, _hOZDI⟩
     exact (conditional_FDSN_PFA_OZDI_equivalence K f x hCX).1.mpr hPFA
 
