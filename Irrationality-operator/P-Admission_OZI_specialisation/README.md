@@ -43,20 +43,21 @@ The second is the admission criterion used by the new conditional receiver. An e
 
 ## Reduced downstream chain
 
-The letter labels are **representational stage markers**, not a requirement that the proof contain exactly three intermediate stages. Split, merge, or insert stages whenever the mathematics benefits from a more precise dependency boundary. The current coarse outline is
+The letter labels are **representational stage markers**, not a requirement that the proof contain a fixed number of intermediate stages. Split, merge, or insert stages whenever the mathematics benefits from a precise dependency boundary.
 
-\[
-\boxed{\mathbf C\to\mathbf B\to\mathbf A\to\mathrm{OZI}},
-\]
+The current refined receiver is
 
-but the maintained spine should use as many named stages as the actual derivation requires.
+[
+\boxed{C\to B\to A_0\to A_1\to\mathrm{OZI}}.
+]
 
-- **C (current outer input):** polynomial KGRH strong cofinality.
-- **B (current analytic receiver):** polynomial KINGS weak cofinality / vanishing normalized Abelian residue. This may be split into continuation, logarithmic-derivative regularity, and Abelian-limit stages.
-- **A (current arithmetic-algebraic receiver):** transcendence of every nonconstant rational polynomial observable of the odd-zeta tuple. This may be split into rational-phase exclusion, algebraic-value exclusion by minimal-polynomial composition, and universal transcendence.
+- **C:** polynomial KGRH strong cofinality.
+- **B:** polynomial KINGS weak cofinality / zero normalized Abelian residue.
+- **A₀:** every nonconstant rational polynomial observable of the odd-zeta tuple is irrational.
+- **A₁:** every nonconstant rational polynomial observable is transcendental.
 - **OZI:** algebraic independence of `ζ(3), ζ(5), …`.
 
-Stage A is equivalent to OZI. The proof from weak cofinal admission to A uses polynomial composition with a minimal polynomial; it is not merely an individual irrationality argument.
+The step B → A₀ uses rational phase collapse and fixed-modulus PNT-AP. The step A₀ → A₁ uses composition with the minimal polynomial of an algebraic observable. A₁ is equivalent to OZI.
 
 ## New intermediate construction
 
