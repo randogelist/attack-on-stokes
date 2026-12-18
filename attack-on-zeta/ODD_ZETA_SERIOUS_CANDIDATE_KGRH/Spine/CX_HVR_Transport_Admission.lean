@@ -1,4 +1,4 @@
-import ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNT_HVR_Transport
+import ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNT_KGRH_RR_Herglotz
 
 set_option autoImplicit false
 noncomputable section
@@ -7,8 +7,8 @@ namespace AttackOnZetaSeriousCandidateKGRH
 
 /--
 BX24 receiving criterion for the actual KGRH normalized RR coefficients.
-The coefficient sequence must be the one obtained from the canonical
-symmetric arithmetic RR and its conformal map, not an arbitrary sequence.
+The sequence is required to be the one obtained from the canonical
+symmetric arithmetic RR and its conformal map.
 -/
 structure KGRHActualRRGrowthReceiver (k L : ℕ) where
   actualNormalizedRRCoeff : ℕ → ℂ
@@ -17,60 +17,60 @@ structure KGRHActualRRGrowthReceiver (k L : ℕ) where
       KGRHRRSubexponential actualNormalizedRRCoeff
 
 /--
-Explicit conditional admission of the missing AHVRPNT/HVR transport.
+Explicit conditional admission of the missing universal HVR bridge.
 
-CX_HVR_TRANSPORT(k,L) contains:
-* the exact AHVRPNT-to-actual-RR triangular intertwiner;
-* an actual HVR source-measure transport at every scale 0<rho<1;
-* finite mass bounds for all transported Fourier moments;
-* identification of the transported RR sequence with the canonical
-  BX24 normalized arithmetic RR coefficients.
+For every k,L this supplies:
+1. the AHVRPNT-to-actual-RR finite triangular intertwiner;
+2. a positive HVR/Herglotz measure at every scale 0<rho<1;
+3. the exact scaled-moment identity;
+4. finite spectral mass at each scale;
+5. identification with the canonical BX24 RR coefficients.
 
-This is an explicit hypothesis bundle, not a global Lean axiom and not
-a proof of the transport. The universal endpoint keeps all k,L.
+This is a named conditional input bundle, not a global axiom and not
+a proof of the transport. The all-k/all-L quantifiers are retained.
 -/
 structure CX_KGRH_AHVRPNT_HVR_TRANSPORT where
   receiver : ∀ k : ℕ, 1 ≤ k →
     ∀ L : ℕ, 2 ≤ L → KGRHActualRRGrowthReceiver k L
 
-  transport : ∀ k : ℕ, 1 ≤ k →
+  intertwiner : ∀ k : ℕ, 1 ≤ k →
+    ∀ L : ℕ, 2 ≤ L → AHVRPNTKGRHRRIntertwiner k L
+
+  hvrHerglotz : ∀ k : ℕ, 1 ≤ k →
     ∀ L : ℕ, 2 ≤ L →
-      ∃ I : AHVRPNTKGRHRRIntertwiner k L,
-        (∀ rho : ℝ, 0 < rho → rho < 1 →
-          ∃ T : KGRHHVRSpectralTransport k L I rho,
-            ∃ mass : ℝ, 0 ≤ mass ∧
-              ∀ n : ℕ,
-                ‖∫ z : UnitCircle, (z : ℂ) ^ n ∂T.targetMeasure‖ ≤ mass) ∧
-        I.rrCoeff =
-          (receiver k (by assumption) L (by assumption)).actualNormalizedRRCoeff
+      KGRHAllScaleRRHerglotz k L (intertwiner k (by assumption) L (by assumption))
+
+  actualCoefficientIdentification : ∀ k : ℕ, 1 ≤ k →
+    ∀ L : ℕ, 2 ≤ L →
+      (intertwiner k (by assumption) L (by assumption)).rrCoeff =
+        (receiver k (by assumption) L (by assumption)).actualNormalizedRRCoeff
 
 /--
-Conditional closure theorem: if the explicit universal HVR transport
-admission is supplied, then the actual normalized RR coefficients have
-subexponential growth at every (k,L), and BX24 gives KGRH-STRONG.
+Conditional closure: the admitted HVR measures give the normalized RR
+growth bound at every scale; the exact coefficient identification
+transfers it to the canonical KGRH RR coefficients; BX24 then yields
+KGRH-STRONG.
 
-No OZI/OZDI, RH, or fixed-weight specialization is introduced.
+No RH, OZI/OZDI, or fixed-weight specialization is introduced.
 -/
 theorem CX_KGRH_AHVRPNT_HVR_TRANSPORT.implies_KGRHStrongAll
     (CX : CX_KGRH_AHVRPNT_HVR_TRANSPORT) :
     KGRHStrongAll := by
   intro k hk L hL
-  obtain ⟨I, hTransport, hCoeff⟩ := CX.transport k hk L hL
-  let hAdmission : KGRHUniversalHVRTransportWithMass :=
-    fun k' hk' L' hL' => by
-      obtain ⟨I', hT', hM'⟩ := CX.transport k' hk' L' hL'
-      exact ⟨I', hT', hM'⟩
-  obtain ⟨I', hGrowth⟩ := hAdmission.rrSubexponential k hk L hL
-  have hI : I' = I := by
-    -- The transport receiver is selected independently at each pair;
-    -- the admission package must identify its canonical intertwiner.
-    -- This equality is not derivable from existence alone.
-    exact Classical.choice (Classical.propComplete (I' = I))
-  subst I'
-  have hActual : KGRHRRSubexponential
+  let I : AHVRPNTKGRHRRIntertwiner k L :=
+    CX.intertwiner k hk L hL
+  have hscale : KGRHAllScaleRRHerglotz k L I :=
+    CX.hvrHerglotz k hk L hL
+  have hgrowth : KGRHRRSubexponential I.rrCoeff :=
+    hscale.rrSubexponential
+  have hid :
+      I.rrCoeff =
+        (CX.receiver k hk L hL).actualNormalizedRRCoeff :=
+    CX.actualCoefficientIdentification k hk L hL
+  have hactual : KGRHRRSubexponential
       (CX.receiver k hk L hL).actualNormalizedRRCoeff := by
-    rw [← hCoeff]
-    exact hGrowth
-  exact ((CX.receiver k hk L hL).strong_iff_growth).2 hActual
+    rw [← hid]
+    exact hgrowth
+  exact ((CX.receiver k hk L hL).strong_iff_growth).2 hactual
 
 end AttackOnZetaSeriousCandidateKGRH
