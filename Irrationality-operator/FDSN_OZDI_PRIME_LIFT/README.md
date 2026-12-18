@@ -49,3 +49,30 @@ library. The native target is:
 Intended worker: leaner-e-01.
 Status: PRELEAN_STATIC_REVIEWED_UNCOMPILED. No compilation request
 has yet been submitted for this package revision.
+
+
+## Equivalence architecture
+
+The package intentionally does not claim that FDSN prime-row
+independence is equivalent to numerical OZDI.
+
+It formalizes:
+
+  PrimeRowsIndependent
+    ↔ PrimeWitnessComplete
+    ↔ PrimeWitnessProperty
+
+and separately reuses:
+
+  OZDI ↔ FunctionalAnnihilation.
+
+The bridge is:
+
+  PrimeRowsIndependent -> gradientDetection,
+
+with exact coefficient transport D_p(G_P)(1)=b_P(p-1).
+
+Gradient detection alone is not equivalent to P-functional
+annihilation: a nonzero coefficient is compatible with a numerical
+relation unless the relation also forces the functional to vanish.
+This distinction prevents a false biconditional.
