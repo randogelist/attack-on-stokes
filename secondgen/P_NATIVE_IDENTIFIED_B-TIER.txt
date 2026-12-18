@@ -1108,3 +1108,200 @@ compiled in Lean in this update. No worker submission or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+21. SHIFTED ODD-ZETA JET TOTALITY — FINITE-COORDINATE SEPARATION THEOREM
+================================================================================
+
+This section derives a stronger arithmetic fact about the PFA even-shift
+tower. It is independent of RH and independent of the AHVR determinant
+branch.
+
+Fix a finite coordinate set I subset N x N. Define:
+  Z_(k,m)      = zeta^(m)(2k+3),
+  Z^[j]_(k,m) = zeta^(m)(2k+3+2j), j>=0.
+
+For c=(c_(k,m))_(k,m in I), define:
+  q_c(n) = sum_(k,m in I)
+             c_(k,m) (-log n)^m / n^(2k+3).
+
+The shifted pairing is:
+  S_c(j) = sum_(k,m in I) c_(k,m) Z^[j]_(k,m)
+         = sum_(n>=1) q_c(n) n^(-2j).
+
+All rearrangements are justified because I is finite and
+  sum_n |q_c(n)| < infinity,
+using the convergence of sum_n (log n)^M/n^3 for each fixed M.
+
+21.1 THEOREM — SHIFTED JET TOTALITY
+
+If:
+  S_c(j)=0 for every integer j>=0,
+then:
+  c_(k,m)=0 for every (k,m) in I.
+
+Proof:
+
+Define the finite complex Borel measure on [0,1]:
+  nu_c = sum_(n>=1) q_c(n) delta_(1/n^2).
+
+It is finite because sum_n |q_c(n)|<infinity.
+
+For every j>=0:
+  integral_[0,1] x^j d nu_c(x)
+    = sum_n q_c(n)n^(-2j)
+    = S_c(j)
+    = 0.
+
+By linearity, nu_c integrates every polynomial to zero.
+By Weierstrass polynomial density in C([0,1]), it integrates every
+continuous function to zero. Uniqueness of finite complex Borel
+measures therefore gives nu_c=0.
+
+The points 1/n^2 are distinct isolated atoms of this countable
+support in [0,1]. Hence q_c(n)=0 for every n>=1.
+
+It remains to show finite feature independence:
+  sum_(k,m in I) c_(k,m)(-log n)^m/n^(2k+3)=0
+  for every n>=1
+implies c=0.
+
+Group by k and let k0 be the least k with at least one nonzero
+coefficient. Multiply the identity by n^(2k0+3):
+  R(log n) + E(n)=0,
+where
+  R(y)=sum_m c_(k0,m)(-y)^m
+and E(n) is a finite sum of terms
+  c_(k,m)(-log n)^m n^(-2(k-k0)), k>k0.
+Thus E(n)->0 as n->infinity, so R(log n)->0.
+A nonzero polynomial cannot tend to zero along log n->infinity.
+Therefore all coefficients at k0 vanish, contradiction.
+Iterate over the finitely many k values. Thus c=0.
+
+21.2 GEOMETRIC CONSEQUENCE
+
+The shifted vectors are total in the finite coordinate space:
+  span_C { Z^[j] : j>=0 } = C^I.
+
+Equivalently, the only finite-coordinate covector annihilating
+every shifted jet is zero.
+
+Since C^I is finite-dimensional, there exists a finite set
+  J_I={j_1,...,j_d}, d=|I|,
+such that the square matrix
+  A_I[r,(k,m)] = zeta^(m)(2k+3+2j_r)
+is invertible.
+
+This is an existence result for a finite determinant witness.
+It does not provide an effective numerical bound for max J_I.
+
+21.3 APPLICATION TO THE P-FUNCTIONAL
+
+For a polynomial P with finite support I, write:
+  a_(k,m)(P) = partial_(k,m)P(Z).
+
+The PFA even-shift moments are:
+  F_P(2j)
+    = sum_(k,m in I) a_(k,m)(P) Z^[j]_(k,m)
+    = DP(Z)[Z^[j]].
+
+By shifted jet totality:
+  [F_P(2j)=0 for every j>=0]
+    iff
+  [partial_(k,m)P(Z)=0 for every (k,m) in I].
+
+Thus:
+  PFA_TOWER_IDENTICALLY_ZERO
+    iff
+  EVALUATED_GRADIENT_ZERO.
+
+For a nonzero polynomial relation P(Z)=0 of minimal total degree,
+the evaluated gradient cannot be zero: if every partial derivative
+evaluated to zero, each nonzero partial derivative (of lower degree)
+would itself be a polynomial relation. In characteristic zero at
+least one formal partial derivative of a nonconstant nonzero
+polynomial is nonzero.
+
+Therefore every minimal nonzero relation with nonzero evaluated
+gradient has at least one nonvanishing PFA moment:
+  exists j>=0, F_P(2j) != 0.
+
+This is an obstruction to an identically vanishing PFA tower for a
+minimal relation. It is NOT a proof that no such polynomial relation
+exists. In particular, P(Z)=0 does not by itself imply F_P(2j)=0.
+
+21.4 FINITE CERTIFICATE FORM
+
+For each finite support I of size d, there exist j_1,...,j_d such that:
+  det [ zeta^(m)(2k+3+2j_r) ]_(r,(k,m)) != 0.
+
+For any coefficient vector a:
+  (F(2j_1),...,F(2j_d))^T = A_I a.
+
+Hence:
+  a = A_I^(-1) (F(2j_1),...,F(2j_d))^T.
+
+This supplies a finite exact recovery interface once a suitable
+index set J_I and determinant witness are specified. The proof gives
+existence, not an effective selection algorithm or a numerical
+conditioning estimate.
+
+21.5 SUBSPINE — SHIFTED-JET TOTALITY
+
+21.5.01 FINITE DIRICHLET COEFFICIENT:
+  define q_c(n) for each finite coordinate covector.
+
+21.5.02 ABSOLUTE SUMMABILITY:
+  prove sum_n |q_c(n)|<infinity.
+
+21.5.03 MOMENT MEASURE:
+  construct nu_c=sum_n q_c(n)delta_(1/n^2) as a finite complex measure.
+
+21.5.04 MOMENT IDENTIFICATION:
+  identify S_c(j) with integral x^j d nu_c.
+
+21.5.05 COMPACT MOMENT UNIQUENESS:
+  use polynomial density in C([0,1]) and uniqueness of finite complex
+  measures to infer nu_c=0.
+
+21.5.06 ATOM RECOVERY:
+  infer q_c(n)=0 for each n.
+
+21.5.07 ASYMPTOTIC FEATURE SEPARATION:
+  isolate the least k and highest logarithmic degree.
+
+21.5.08 TOTALITY:
+  prove span_C{Z^[j]:j>=0}=C^I.
+
+21.5.09 FINITE DETERMINANT WITNESS:
+  extract a finite set of shifts with invertible evaluation matrix.
+
+21.5.10 PFA GRADIENT RECOVERY:
+  prove identically zero PFA tower iff evaluated gradient is zero,
+  and record the minimal-relation nonvanishing consequence.
+
+Status:
+  Complete on-paper derivation of 21.1–21.3.
+  21.4 is a finite-dimensional consequence; no effective shift bound.
+  Lean formalization and source integration pending.
+  This result does not discharge relation-sensitive P-admission.
+
+21.6 ARCHITECTURAL CONSEQUENCE
+
+The scalar PFA branch now has:
+  - meromorphic continuation and exact positive-square residues;
+  - a finite-coordinate totality theorem for the even-shift jet family;
+  - finite determinant witness existence;
+  - exact recovery of the evaluated P-gradient from the full PFA tower.
+
+The remaining relation-sensitive problem is sharply isolated:
+  Relation(P) -> PFA_TOWER_IDENTICALLY_ZERO
+or an alternative square-boundary/removability statement.
+
+No implication from P(Z)=0 to tower vanishing is asserted.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed in this section.
+
+Remaining WX endpoints: 2
