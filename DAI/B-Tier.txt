@@ -8445,3 +8445,220 @@ Active parent:
 Active WX endpoints in this parent: 8.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+69. TWENTY-NINTH-PASS CROSS-INFERENCE — PNT-DAI TANGENCY IS EQUIVALENT TO OZDI
+================================================================================
+
+This pass audits the logical strength of the Zariski-tangency
+formulation. Given the already indexed prime-row independence and
+Dirichlet reconstruction, the full PNT-DAI tangency statement is not
+a weaker intermediate theorem: it is equivalent to OZDI.
+
+69.1 FORWARD DIRECTION: OZDI IMPLIES PNT-DAI
+
+OZDI.Statement says that the numerical family
+  Z_(k,m)=zeta^(m)(2k+3)
+is algebraically independent over Q.
+
+Therefore its finite rational polynomial relation ideal is trivial:
+  I_Z={0}.
+
+The PNT-DAI tangency condition quantifies over P in I_Z:
+  for every P with P(Z)=0,
+    <grad_Z(P),V_s>=0.
+
+If I_Z={0}, the only relation polynomial is the zero polynomial,
+whose gradient is identically zero. Hence the tangency condition
+holds trivially for every s with Re(s)>1.
+
+Thus:
+  OZDI -> PNT_DAI_RELATION_MOMENT_ADMISSION.
+
+This direction uses no AHVRPNT or Montgomery theorem.
+
+69.2 REVERSE DIRECTION: PNT-DAI IMPLIES OZDI
+
+Assume:
+  (i) actual principal moment reconstruction;
+  (ii) absolute convergence / Dirichlet coefficient uniqueness;
+  (iii) PrimeRowsIndependent, or the formally proved equivalent
+       triangular AHVR response-rank adapter.
+
+If PNT-DAI tangency holds, then for every finite relation P:
+  sum_(n>=2) Lambda(n)n^(-s)
+    <grad_Z(P),v_n>=0
+for all Re(s)>1.
+
+Uniqueness of Dirichlet series yields
+  Lambda(n)<grad_Z(P),v_n>=0
+for every n>=1.
+
+For every prime p, Lambda(p)=log p != 0, so
+  <grad_Z(P),v_p>=0.
+
+PrimeRowsIndependent then forces
+  grad_Z(P)=0.
+
+Choose a nonzero relation of minimal total degree. In characteristic
+zero, its evaluated gradient cannot vanish in every coordinate:
+otherwise every nonzero partial derivative would be a lower-degree
+relation, contradicting minimality (with the constant case excluded
+because a nonzero constant cannot vanish).
+
+Contradiction. Hence there are no nonzero polynomial relations:
+  PNT_DAI + reconstruction + coefficient uniqueness
+    + PrimeRowsIndependent -> OZDI.
+
+69.3 EQUIVALENCE STATEMENT AND STATUS
+
+Under the exact reconstruction, summability and prime-row
+independence hypotheses:
+  PNT_DAI_RELATION_MOMENT_ADMISSION <-> OZDI.Statement.
+
+The implication OZDI -> PNT-DAI is vacuous tangency because the
+relation ideal is zero. The reverse implication is the substantive
+PrimeLift receiver.
+
+Therefore PNT-DAI tangency is a characterization of OZDI, not yet
+an independent weaker PNT theorem. Calling it a provider theorem
+without identifying a separate weaker hypothesis would conceal
+the central difficulty.
+
+69.4 DERIVATION FIREWALL
+
+AHVRPNT, Mangoldt and Montgomery cannot establish this tangency merely
+by providing:
+  - the prime-power moment formula;
+  - a fixed-test weak limit;
+  - finite Fubini;
+  - quantitative upper bounds for prime-error pairings.
+
+Those ingredients describe V_s and estimate its pairings. They do
+not prove that V_s annihilates every relation gradient. That universal
+annihilation is exactly the no-relations conclusion under the
+detector hypotheses.
+
+A proof from the four branches would therefore need a genuinely
+independent mechanism, such as a structural identity forcing
+tangency without assuming the relation ideal is trivial. No such
+mechanism has been identified in the inspected sources.
+
+================================================================================
+70. THIRTIETH-PASS CROSS-INFERENCE — REPLACE THE EQUIVALENT TARGET BY A WEAKER PROVIDER
+================================================================================
+
+The useful next task is not to prove full tangency directly. It is
+to identify a weaker theorem that the four providers can establish
+and that still feeds the PNT-DAI receiver.
+
+70.1 PRIME-POWER COEFFICIENT FORM
+
+For a fixed relation P, define
+  c_P(n)=Lambda(n)<grad_Z(P),v_n>.
+
+Then
+  M_P(s)=sum_(n>=2)c_P(n)n^(-s).
+
+The full PNT-DAI statement is M_P(s)=0 on Re(s)>1, which by
+Dirichlet uniqueness is equivalent to c_P(n)=0 for every n.
+
+The OZDI receiver only uses the prime coefficients:
+  c_P(p)=0 for every prime p.
+
+Thus a strictly weaker sufficient input is:
+  PRIME_ONLY_TANGENCY:
+    for every relation P and every prime p,
+      <grad_Z(P),v_p>=0.
+
+This is already enough, together with PrimeRowsIndependent, to
+contradict a minimal relation. It does not require annihilation at
+higher prime powers.
+
+70.2 CAN AHVRPNT / MANGOLDT ISOLATE PRIME TERMS?
+
+The Mangoldt series contains all prime powers:
+  M_P(s)=sum_p sum_(a>=1)
+    c_P(p^a) p^(-as).
+
+The prime-only part is
+  M_P^(1)(s)=sum_p c_P(p)p^(-s).
+
+The higher-power remainder is
+  R_P^(>=2)(s)=sum_p sum_(a>=2)c_P(p^a)p^(-as).
+
+For Re(s)>1, the remainder is absolutely convergent and has
+strictly better abscissa in many finite-weight settings. But knowing
+M_P(s)=0 does not allow one to discard R_P^(>=2); one needs either
+coefficient uniqueness (which recovers all powers) or an independent
+prime-only asymptotic/transform.
+
+Potential weaker route:
+  derive PRIME_ONLY_TANGENCY directly from a prime-weighted AHVR /
+  Montgomery response, avoiding full prime-power annihilation.
+
+This still contains the central relation-sensitive assertion, but
+it may require less analytic uniformity than full prime-power
+moment annihilation.
+
+70.3 MONTGOMERY AND PRT AS OPTIONAL REDUCTIONS
+
+Montgomery could supply a prime-only smoothed estimate for the
+weighted prime component, if the P-gradient exponential-polynomial
+test is synthesized from the Li wavelets and the NEAR/FAR moment
+bounds are established.
+
+PRT could restrict that prime-only statistic to the prime-root set
+after proving the omitted image contribution is negligible for this
+specific P-gradient weight.
+
+Neither estimate alone proves exact prime-only tangency. A separate
+relation-sensitive identity or sign/positivity rigidity theorem is
+still required.
+
+70.4 NEW PRIORITY
+
+The next cross-branch target is:
+  RELATION_TO_PRIME_ONLY_TANGENCY:
+    Relation(P) -> for every prime p,
+      <grad_Z(P),v_p>=0.
+
+Compare the analytic cost of proving this directly against the
+stronger full moment identity. If it can be obtained from a
+prime-only KINGS/PRT phase mechanism, the higher prime-power
+AHVR reconstruction may become a validation route rather than a
+mandatory first step.
+
+This is a proposed reduction in analytic scope, not a closed
+endpoint. It does not change the active target or WX register.
+
+================================================================================
+71. THIRTIETH-PASS STATUS
+================================================================================
+
+New logical result:
+  Under the existing reconstruction, Dirichlet uniqueness and
+  prime-row independence hypotheses, PNT-DAI tangency is equivalent
+  to OZDI itself.
+
+New candidate weakening:
+  PRIME_ONLY_TANGENCY is sufficient for the minimal-relation
+  contradiction and avoids requiring higher prime-power
+  coefficient annihilation as a separate provider.
+
+Open:
+  relation -> prime-only tangency;
+  independent arithmetic/spectral mechanism deriving it;
+  Montgomery/PRT estimates and their exact relation-sensitive
+  compatibility.
+
+No WX endpoint is closed. No Lean execution, worker result, kernel
+audit, or evidence promotion is claimed.
+
+Active parent:
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints in this parent: 8.
+
+Remaining WX endpoints: 8
