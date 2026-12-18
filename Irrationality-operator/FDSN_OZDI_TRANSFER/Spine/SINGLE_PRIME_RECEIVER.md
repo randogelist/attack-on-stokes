@@ -1,125 +1,196 @@
-# Single-prime P-functional receiver: minimal analytic obligation
+# Single-prime P-functional receiver: formal statement and reduction
 
 Target: FDSN_OZDI_TRANSFER.  
+Branch: main.  
 Mode: B-Tier.  
-Status: sharpened reduction; no closure claimed.  
+Status: on-paper conditional reduction; analytic receiver open.  
 Dual Hermite–Biehler: retired.
 
-## 1. Arithmetic input
+## 1. Algebraic setup
 
-Assume a minimal nonzero polynomial relation P at the odd-zeta jet.
-Its evaluated gradient vector is nonzero. For the finite family
+Let
 
-  q_(k,m)(r)=(-log r)^m/r^(2*k+3),
+  J = {(k,m) : k,m∈ℕ},
+  x_(k,m) = ζ^(m)(2k+3),
 
-the least-k/largest-m asymptotic argument gives a prime p such that
+and let P∈ℚ[X_j : j∈J] be a nonzero polynomial. Every P has
+finite variable support. Write
 
-  b_P(p-1)=Σ_(k,m) gradient(P,(k,m)) q_(k,m)(p) != 0.
+  ev(P)=P((x_j)_j),
+  a_(k,m)=ev(∂P/∂X_(k,m)).
 
-This is the sole arithmetic witness needed.
+Assume P is a minimal-degree nonzero relation:
 
-## 2. One pole only
+  ev(P)=0,
+  P≠0,
+  and no nonzero polynomial of smaller total degree vanishes at x.
 
-The canonical functional is
+Then the evaluated gradient is nonzero:
 
-  H_P(z)=Σ_(n≥0) b_P(n)/(1-z/(n+1)^2).
+  ∃(k,m), a_(k,m)≠0.
 
-At z=p² its residue is
+Proof: if all evaluated partial derivatives vanished, choose a
+nonzero partial derivative ∂P/∂X_(k,m). It has smaller total degree
+than P and evaluates to zero, contradicting minimality. A nonzero
+constant cannot be a relation, so P is nonconstant and such a
+partial derivative exists.
 
-  Res_(z=p²) H_P(z) = -p² b_P(p-1) != 0.
+## 2. Prime-coordinate witness lemma
 
-There is no need to study every square. The single detecting prime
-already supplies a genuine pole.
+For r≥2 prime, define
 
-## 3. Minimal receiver
+  q_(k,m)(r)=(-log r)^m/r^(2k+3).
 
-The weakest direct contradiction interface is the P-dependent
-single-prime boundary boundedness statement:
+**Lemma.** For every finite set F⊂J, the functions
+{q_(k,m)|_primes : (k,m)∈F} are linearly independent over ℂ.
+
+**Proof.** Suppose a finite combination vanishes at every prime:
+
+  Σ_(k,m)∈F a_(k,m) q_(k,m)(r)=0.
+
+Choose the least k₀ for which some a_(k₀,m) is nonzero, and let
+m₀ be the largest m with a_(k₀,m)≠0. Multiply by r^(2k₀+3).
+The terms with k=k₀ form a nonzero polynomial Q(log r) of degree
+m₀. All terms with k>k₀ have total magnitude
+O((log r)^M/r²) for some finite M. Hence
+
+  Q(log r)=O((log r)^M/r²)
+
+along the unbounded primes. The right side tends to zero, whereas a
+nonzero polynomial evaluated at log r cannot tend to zero. Contradiction.
+
+Apply the lemma to the nonzero evaluated gradient. There exists a
+prime p such that
+
+  B_P(p):=Σ_(k,m) a_(k,m)q_(k,m)(p) ≠ 0.
+
+## 3. P-functional coefficient and pole
+
+For n≥0 define
+
+  b_P(n)=Σ_(k,m) a_(k,m)
+            (-log(n+1))^m/(n+1)^(2k+3).
+
+Then B_P(p)=b_P(p-1), so the detecting prime satisfies
+
+  b_P(p-1)≠0.
+
+Because P has finite support and every exponent 2k+3≥3,
+
+  Σ_(n≥0)|b_P(n)|<∞.
+
+Define the canonical P-functional
+
+  H_P(z)=Σ_(n≥0) b_P(n)/(1-z/(n+1)²),
+
+on ℂ away from the positive-square poles. Its residue at z=p² is
+
+  Res_(z=p²) H_P(z) = -p² b_P(p-1) ≠ 0.
+
+The residue follows by isolating the n=p-1 summand; the remaining
+series is holomorphic near p² by normal convergence on a small
+neighborhood avoiding all other squares.
+
+## 4. Exact single-prime boundary limit
+
+For any ℓ¹ sequence b:ℕ₀→ℂ and any p≥1, set
+
+  H(z)=Σ_(n≥0)b(n)/(1-z/(n+1)²).
+
+Then
+
+  lim_(y↓0) y H(p²+i y)= i p² b(p-1).
+
+**Proof.** Isolate n=p-1:
+
+  yH(p²+iy)
+    = y b(p-1)/(1-(p²+iy)/p²)
+      + y Σ_(n≠p-1) b(n)/(1-(p²+iy)/(n+1)²).
+
+The first term is exactly i p²b(p-1). For n≠p-1, the square-gap
+inequality gives
+
+  | y (n+1)² b(n) /
+      ((n+1)²-p²-i y) |
+    ≤ y (p+1)|b(n)|.
+
+Summing,
+
+  | y Σ_(n≠p-1) b(n)/(1-(p²+iy)/(n+1)²) |
+    ≤ y(p+1) Σ_n |b(n)| -> 0.
+
+Therefore the stated limit holds.
+
+## 5. Formal conditional contradiction theorem
+
+For a minimal nonzero relation P, let p be any prime supplied by
+Section 2. The following implication is rigorous:
+
+  [H_P(p²+i y)=O_(P,p)(1) as y↓0]
+      -> b_P(p-1)=0
+      -> contradiction.
+
+Indeed, boundedness implies yH_P(p²+iy)→0, while Section 4
+identifies the limit as i p²b_P(p-1)≠0.
+
+Equivalently, the single-prime analytic receiver
 
   SINGLE_PRIME_BOUNDARY(P,p):
-    H_P(p²+i y)=O_(P,p)(1) as y↓0,
+    ∃ C<∞, ε>0, ∀ y∈(0,ε),
+      |H_P(p²+i y)|≤C
 
-where p is any prime selected by the nonzero-gradient witness.
+is incompatible with the minimal relation plus the FDSN witness.
 
-The exact scaled limit is
+The quantifier needed for a proof is:
 
-  lim_(y↓0) y H_P(p²+i y) = i p² b_P(p-1).
+  for every minimal nonzero relation P,
+  there exists a detecting prime p,
+  and SINGLE_PRIME_BOUNDARY(P,p) holds.
 
-The boundedness assumption makes the left side zero, contradicting
-b_P(p-1) != 0.
+It is not necessary to establish boundedness at every square or
+constancy of H_P throughout the upper half-plane.
 
-Thus the active proof needs only one boundary estimate at one
-gradient-detecting prime, not:
-- global constancy of H_P;
-- functional annihilation at every z;
-- boundedness at every positive square;
-- any Hermite–Biehler or dual-HB property.
+## 6. Dedekind RH interface
 
-## 4. Important logical status
-
-SINGLE_PRIME_BOUNDARY is still a P-dependent analytic admission. It
-cannot be treated as an ordinary consequence of RH merely because RH
-controls zeta zeros. The P-functional has an artificial pole whose
-residue is exactly the coefficient FDSN proves nonzero.
-
-Any theorem deriving SINGLE_PRIME_BOUNDARY from Dedekind RH plus the
-relation P would immediately prove OZDI by the preceding two lines.
-That is the precise conditional theorem we would need; the hard
-content has not disappeared.
-
-The gain is localization: a proposed analytic adapter no longer has
-to control the entire P-functional or all its poles. It must control
-only the single square selected by the finite prime witness.
-
-## 5. Relation to the stronger receivers
-
-Under coefficient summability, global FunctionalRigidity implies
-FunctionalAnnihilation by dominated convergence along z=iR.
-FunctionalAnnihilation implies boundary boundedness at every square.
-All-square BoundaryBounded also implies SINGLE_PRIME_BOUNDARY.
-
-These are stronger interfaces. The single-prime receiver is the
-minimal one for the FDSN contradiction.
-
-## 6. Dedekind RH entrypoint
-
-The permitted CX is the existing opt-in premise
+The available literature-CX premise is
 
   TheEndOfRH.ResearchAxioms.RE_DEDEKIND_RH :
     TheEndOfRH.ALL_FIELD_DEDEKIND_RH.
 
-Possible use:
-1. specialize to K=Q and use the classical RH consequence in an
-   explicit-formula estimate for the prime-power expansion of b_P;
-2. alternatively, recover completed Dedekind zeta theory and seek a
-   direct estimate for the P-functional boundary kernel.
+The remaining conditional theorem would have to be:
 
-The exact target of either route is now only
-SINGLE_PRIME_BOUNDARY(P,p), with p supplied by FDSN.
+  RE_DEDEKIND_RH
+    -> for every minimal relation P and a detecting prime p,
+       SINGLE_PRIME_BOUNDARY(P,p).
 
-No current literature theorem is known from the pulled sources that
-gives this P-dependent estimate. Standard RH prime-counting upper
-bounds do not by themselves remove a nonzero artificial residue.
+This is a P-dependent analytic estimate. It is not a standard
+formal consequence of the Dedekind RH statement alone. A proof must
+identify an explicit-formula or completed-zeta identity for H_P and
+derive the displayed uniform bound as y↓0. Standard prime-counting
+error estimates do not automatically provide such a bound.
 
-## 7. Active dependency spine
+No such adapter is currently established. The receiver is therefore
+a precise open obligation, not a proved implication from RH.
 
-minimal relation P
-  -> nonzero evaluated gradient
-  -> FDSN prime separation
-  -> choose detecting prime p with b_P(p-1) != 0
-  -> nonzero residue at p²
-  -> [Dedekind RH + explicit single-prime analytic adapter]
-  -> SINGLE_PRIME_BOUNDARY(P,p)
-  -> contradiction
-  -> OZDI.
+## 7. Active dependency chain
 
-## 8. Evidence
+  minimal relation P
+    -> nonzero evaluated gradient
+    -> prime-coordinate separation
+    -> detecting prime p with b_P(p-1)≠0
+    -> nonzero residue at p²
+    -> [Dedekind RH + proved P-dependent boundary adapter]
+    -> boundedness at p²
+    -> contradiction
+    -> OZDI.
 
-The finite prime-separation argument is established on paper.
-The canonical P-functional and its residue/boundary-kernel estimates
-are existing candidate source in S00–S04d. Current FDSN native
-verification remains UNKNOWN according to PRELEAN_AUDIT.md.
-No cross-package Lake import, compilation, or worker submission was
-performed.
+## 8. Evidence and status
+
+The minimal-gradient argument, finite prime separation, ℓ¹
+summability, residue formula, and single-prime boundary limit are
+derived on paper. The P-functional S00–S04d source is still a
+candidate Lean development; FDSN native verification is UNKNOWN
+according to PRELEAN_AUDIT.md. No cross-package import or Lean
+execution was performed here.
 
 Remaining WX endpoints: 1
