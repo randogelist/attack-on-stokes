@@ -23,11 +23,20 @@ It does not change `PreLean/main.lean` or the default target.
 | A10 | Imported through the FDSP2 theorem adapter | Joint germ independence is available as a theorem source. |
 | A11 | Imported through the FDSP2 theorem adapter | Ordinary shifted derivative subfamily is available as a theorem source. |
 | A16 | Included as an explicit arithmetic AX input | von-Mangoldt divisor identity. |
-| A39-A42 | Included as explicit finite-slope QQRH inputs | These do not imply cofinal QQRH. |
+| A39-A42 | Included as explicit finite-slope QQRH inputs | Retained separately from the additional cofinal input. |
 | A46 | Included with its separate AngularMaster.QQRH-shaped predicate | Do not silently identify its source type with the root QQRH predicate. |
 | A43-A45, A47-A48 | Not imported into this target | Angular-profile/factorial endpoints are not currently used by the OZDI principal-channel spine. |
 
-### Separate RH input
+### Additional cofinal QQRH input
+
+The user has explicitly authorized cofinal slope existence as an additional
+input. It is registered separately as `ax_cofinal_qqrh : CofinalQQRH` in
+`SelectedAXInputs.lean`, and the file derives a selected sequence
+`cofinalQQRHSlope n` with slope at least `n+1` and a QQRH certificate at
+every index. This is a new explicit assumption, not one of A39-A42 or A46,
+and not a theorem derived from their finite slope statements.
+
+## Separate RH input
 
 `cx_classicalRH` is an explicit CX assumption in
 `SelectedAXInputs.lean`. It is not mislabeled as A05.
@@ -43,7 +52,7 @@ with a duplicate axiom.
 
 ## Deliberately not assumed
 
-1. Cofinal QQRH. The selected finite slope inputs are not cofinal.
+1. Cofinal QQRH is now included as a separately named user-authorized input; it is not derived from A39-A42 or A46.
 2. P-admission / FunctionalAnnihilation. The existing source records
    `OZDI ↔ PFA`; assuming PFA would assume an equivalent-strength endpoint.
 3. RH-to-PFA. This remains the explicit open provider `RHToPFA`.
