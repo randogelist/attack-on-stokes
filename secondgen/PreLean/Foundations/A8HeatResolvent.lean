@@ -5,13 +5,17 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.Topology.Algebra.InfiniteSum.Ring
+import Mathlib.Topology.Algebra.InfiniteSum.Real
 
 /-!
 # A8 — Heat-resolvent Laplace identity
 
 The support variable is real and lies in [0,1]. The scalar Laplace
 kernel is stated against an explicit measure parameter. We prove the volume
-specialization and the finite heat identity. Countable interchange is separate.
+specialization, the finite heat identity, and countable interchange for
+absolutely summable weights.
 -/
 
 noncomputable section
@@ -119,5 +123,53 @@ theorem finite_heat_resolvent {ι : Type*} (s : Finset ι)
   have h := lebesgue_laplace z (location i) (hs i hi).1 (hs i hi).2 hz
   dsimp only [f]
   rw [integral_const_mul, h, div_eq_mul_inv]
+
+/-- Countable atomic heat formula. Absolute summability of the weights
+controls the sum of the integral norms on the positive ray. -/
+theorem countable_heat_resolvent (weight : ℕ → ℂ) (location : ℕ → ℝ)
+    (hw : Summable (fun n => ‖weight n‖))
+    (hs : ∀ n, location n ∈ Set.Icc (0 : ℝ) 1) (z : ℂ) (hz : ‖z‖ < 1) :
+    HasSum (fun n => weight n / (1 - z * (location n : ℂ)))
+      (∫ t : ℝ in Set.Ioi (0 : ℝ), Complex.exp (-(t : ℂ)) *
+        ∑' n, weight n * Complex.exp (-(-z * (t : ℂ)) * (location n : ℂ))) := by
+  let F : ℕ → ℝ → ℂ := fun n t =>
+    weight n * Complex.exp (-(1 - z * (location n : ℂ)) * (t : ℂ))
+  let g : ℝ → ℝ := fun t => Real.exp (-(1 - ‖z‖) * t)
+  have hg : Integrable g (volume.restrict (Set.Ioi (0 : ℝ))) :=
+    integrableOn_exp_mul_Ioi (neg_neg_of_pos (sub_pos.mpr hz)) 0
+  have hf : ∀ n, Integrable (F n) (volume.restrict (Set.Ioi (0 : ℝ))) := by
+    intro n
+    have ha : (-(1 - z * (location n : ℂ))).re < 0 :=
+      (exponent_re_bound z (hs n).1 (hs n).2).trans_lt (neg_neg_of_pos (sub_pos.mpr hz))
+    exact Integrable.const_mul (integrableOn_exp_mul_complex_Ioi ha 0) (weight n)
+  have hnorm : Summable (fun n => ∫ t : ℝ in Set.Ioi (0 : ℝ), ‖F n t‖) := by
+    refine Summable.of_nonneg_of_le (fun n => integral_nonneg (fun _ => norm_nonneg _))
+      ?_ (hw.mul_right (∫ t : ℝ in Set.Ioi (0 : ℝ), g t))
+    intro n
+    rw [← integral_const_mul]
+    apply integral_mono_ae (hf n).norm (hg.const_mul ‖weight n‖)
+    filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
+    dsimp only [F]
+    rw [norm_mul]
+    exact mul_le_mul_of_nonneg_left
+      (laplace_majorant z _ t (hs n).1 (hs n).2 (Set.mem_Ioi.mp ht).le hz) (norm_nonneg _)
+  have he (t : ℝ) : Complex.exp (-(t : ℂ)) *
+      (∑' n, weight n * Complex.exp (-(-z * (t : ℂ)) * (location n : ℂ))) =
+      ∑' n, F n t := by
+    rw [← tsum_mul_left]
+    apply tsum_congr
+    intro n
+    dsimp only [F]
+    rw [mul_left_comm, ← Complex.exp_add]
+    exact congrArg (fun u : ℂ => weight n * Complex.exp u) (by ring)
+  have hi : (fun n => ∫ t : ℝ in Set.Ioi (0 : ℝ), F n t) =
+      (fun n => weight n / (1 - z * (location n : ℂ))) := by
+    funext n
+    have h := lebesgue_laplace z (location n) (hs n).1 (hs n).2 hz
+    dsimp only [F]
+    rw [integral_const_mul, h, div_eq_mul_inv]
+  simp_rw [he]
+  rw [← hi]
+  exact hasSum_integral_of_summable_integral_norm hf hnorm
 
 end Secondgen.Foundations.A8
