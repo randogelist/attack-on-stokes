@@ -241,9 +241,10 @@ The source modules formalize:
   A0 -> A1 via minimal-polynomial composition;
   A1 -> OZI.
 
-The finite rational-polynomial odd-zeta carrier, literal KINGS
-prime-progression product/log-derivative series, and rational phase
-collapse on denominator-divisible progressions have been prepared.
+The Apéry L-series moment identity, finite rational-polynomial
+odd-zeta carrier, literal KINGS prime-progression product/log-derivative
+series, and rational phase collapse on denominator-divisible progressions
+have been prepared.
 The concrete conditional capstone is assembled over explicit interfaces.
 Still to be supplied: absolute/local uniform convergence and holomorphy
 of the prime series on Re(s)>1; the termwise logarithmic-derivative
