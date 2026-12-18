@@ -52,6 +52,7 @@ theorem ozdi_of_selected_RH_and_RHToPFA
 #check ozdi_of_selected_RH_and_RHToPFA
 
 #print axioms selected_inputs_available
+#print axioms cofinalQQRHSlope_spec
 #print axioms ozdi_of_selected_RH_and_RHToPFA
 
 end FDSNOZDITransfer.PreLean.AXAugmented
