@@ -16794,3 +16794,215 @@ promotion is claimed.
 No OZDI conclusion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+134. P-PAIRING / MANGOLDT VECTOR INTERTWINER — THE FINITE RIESZ VECTOR IS THE PNT-DAI DUAL STATE
+================================================================================
+
+This section identifies the central role of the P-admission pairing.
+It expresses every PNT-DAI prime coefficient and the full
+Mangoldt transform as a fixed finite Gram pairing against an
+arithmetic vector-valued Dirichlet series.
+
+134.1 CANONICAL PRIME-ROW TANGENTS
+
+Fix finite support I and write:
+  s_(k,m)=2k+3,
+  phi_(k,m)(n)=(-log n)^m/n^(2k).
+
+The GP feature used by Secondgen is:
+  phi_i(n)=(-log n)^m/n^(2k).
+
+The PNT-DAI prime coefficient is:
+  b_P(n-1)
+    =sum_(i=(k,m) in I)a_i(P)
+       (-log n)^m/n^(2k+3).
+
+Define the arithmetic tangent vector:
+  h_n(i)=phi_i(n)/n^3
+        =(-log n)^m/n^(2k+3).
+
+Then the native P-functional satisfies the exact pointwise identity:
+  PFunctional(I,P,h_n)
+    =sum_i a_i(P)h_n(i)
+    =b_P(n-1).
+
+This is the first essential pairing: the P-functional evaluated
+on the natural-index feature row is exactly the PNT-DAI coefficient.
+
+134.2 FINITE GP RIESZ PAIRING
+
+Choose N>=N_I as in Section 133 and let:
+  K=K_(I,N),
+  a=a_P,
+  u=K^(-1)a.
+
+The finite Gram representation gives, for every complex tangent h:
+  PFunctional(I,P,h)=u^T K h.
+
+In particular, for every n>=2:
+  b_P(n-1)=u^T K h_n.
+
+The Riesz vector u is independent of n. Thus the entire sequence
+of PNT-DAI coefficients is obtained by evaluating one fixed
+finite-dimensional dual state against the arithmetic feature rows.
+
+This is why the pairing is central: it turns the P-functional
+from an abstract gradient sum into a fixed Gram-dual readout.
+
+134.3 VECTOR-VALUED MANGOLDT DIRICHLET SERIES
+
+For Re(s)>1 define the finite-dimensional vector:
+  V_I(s)=sum_(n>=2)Lambda(n)n^(-s)h_n
+in C^I.
+
+The series converges absolutely coordinatewise. Indeed each
+coordinate is:
+  V_(k,m)(s)
+    =sum_(n>=2)Lambda(n)(-log n)^m
+       n^(-(s+2k+3)),
+which is absolutely convergent for Re(s)>1.
+
+By finite-dimensional linearity:
+  u^T K V_I(s)
+    =sum_(n>=2)Lambda(n)n^(-s)u^T K h_n
+    =sum_(n>=2)Lambda(n)b_P(n-1)n^(-s).
+
+Therefore:
+  M_P(s)=u^T K V_I(s).
+
+Equivalently:
+  M_P(s)=PFunctional(I,P,V_I(s)).
+
+This is the exact P-admission / PNT-DAI intertwiner.
+
+134.4 DUAL-STATE INTERPRETATION
+
+The finite Gram K identifies:
+  - primal arithmetic tangent rows h_n;
+  - dual P-gradient state u=K^(-1)a;
+  - scalar arithmetic readout b_P(n-1)=u^T K h_n.
+
+The Mangoldt transform is the Laplace/Dirichlet aggregation of
+these scalar readouts:
+  M_P(s)=u^T K V_I(s).
+
+Thus the PNT-DAI transform is not an unrelated scalar Dirichlet
+series. It is the fixed P-admission covector applied to a
+vector-valued Mangoldt state.
+
+This gives a common language for the GP, P-admission, PFA and
+AHVR interfaces.
+
+134.5 CONDITIONAL RELATION-SENSITIVE RECEIVER
+
+Suppose the analytical provider establishes:
+  Relation(P) -> M_P(s)=0 for every Re(s)>1.
+
+Absolute Dirichlet-series uniqueness then gives:
+  Lambda(n)b_P(n-1)=0 for every n>=2.
+
+In particular, for every prime p:
+  b_P(p-1)=0,
+since Lambda(p)=log p>0.
+
+The prime-row asymptotic separation theorem for finite support
+then gives:
+  a_i(P)=0 for every i in I.
+
+For a minimal-degree nonzero relation this contradicts the
+minimal-gradient lemma.
+
+Therefore:
+  PNT_DAI_RELATION_MOMENT_ADMISSION
+    -> P-functional annihilation on every prime-row tangent
+    -> zero evaluated gradient
+    -> OZDI.
+
+This composition retains the exact limitation of the Mangoldt
+support: coefficient uniqueness first gives vanishing on all
+prime powers, and the final gradient recovery uses the separate
+prime-row separation theorem. It does not infer arbitrary
+natural-index coefficient vanishing from Mangoldt support.
+
+134.6 THE ROLE OF THE PAIRING IN THE FULL GP TENSOR MODEL
+
+The finite Gram K is a truncated Gram on the feature coordinates.
+The infinite GP tensor decomposition supplies another realization
+of the same arithmetic feature family.
+
+The pairing:
+  u^T K h_n
+is the finite-cutoff dual-state readout. As N increases beyond
+N_I, each K_(I,N) is invertible and gives a corresponding
+cutoff-dependent Riesz vector u_N.
+
+For every such cutoff:
+  u_N^T K_(I,N)h_n=b_P(n-1).
+
+The scalar readout is cutoff-independent even though the
+coordinate vector u_N changes with N. This is a useful
+compatibility law for comparing:
+  - finite GP Gram certificates;
+  - the infinite GP feature Hilbert space;
+  - prime-valuation tensor readouts;
+  - the Mangoldt-weighted AHVR response.
+
+The infinite Gram Riesz vector is not required for this exact
+finite identity.
+
+134.7 WHAT THIS DOES NOT SUPPLY
+
+The identity:
+  M_P(s)=u^T K V_I(s)
+is algebraic/analytic reconstruction from the definitions and
+finite Gram pairing.
+
+It does not prove:
+  Relation(P) -> M_P(s)=0.
+
+That implication remains the relation-sensitive PNT-DAI
+admission. Neither the existence of u, positivity of K, the
+vector-valued Dirichlet series, nor ordinary AHVRPNT fixed-test
+weak convergence supplies it automatically.
+
+The pairing makes the missing theorem more precise: the
+arithmetic provider must show that a relation forces the fixed
+dual state u_P to annihilate the Mangoldt vector state V_I(s)
+throughout Re(s)>1.
+
+134.8 TEN-OBLIGATION SUBSPINE — P-PAIRING / MANGOLDT INTERTWINER
+
+134.8.01 Define the natural-index tangent row h_n(i)=(-log n)^m/n^(2k+3).
+134.8.02 Prove PFunctional(I,P,h_n)=b_P(n-1).
+134.8.03 Fix a finite cutoff N>=N_I and construct K_(I,N).
+134.8.04 Construct u_N=K_(I,N)^(-1)a_P.
+134.8.05 Prove b_P(n-1)=u_N^T K_(I,N)h_n for every n.
+134.8.06 Define the vector-valued Mangoldt Dirichlet series V_I(s).
+134.8.07 Prove absolute convergence coordinatewise on Re(s)>1.
+134.8.08 Prove M_P(s)=u_N^T K_(I,N)V_I(s).
+134.8.09 Compose relation-sensitive moment admission with coefficient
+         uniqueness and prime-row separation.
+134.8.10 Keep Relation(P)->M_P=0 as the independent open provider.
+
+134.9 STATUS
+
+Derived on paper:
+  - exact identification of prime-row tangents with PNT-DAI coefficients;
+  - exact finite Gram dual-state representation of every coefficient;
+  - vector-valued Mangoldt Dirichlet series;
+  - exact identity M_P(s)=u_N^T K_(I,N)V_I(s);
+  - conditional composition to OZDI with the prime-support caveat explicit;
+  - cutoff-independent scalar readout for every sufficiently large finite cutoff.
+
+Open:
+  - relation-sensitive annihilation of the vector-valued Mangoldt state;
+  - derivation from GP/KING/SOLOBOLO/HVR/AHVRPNT or an explicit CX;
+  - source-faithful Lean formalization of the finite pairing and vector series.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+No unconditional OZDI conclusion is claimed.
+
+Remaining WX endpoints: 8
