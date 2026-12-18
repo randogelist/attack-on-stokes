@@ -4938,3 +4938,106 @@ The three active WX-PNT-DAI obligations retain their exact prior status.
 No Lean execution, CI submission or evidence promotion.
 
 Remaining WX endpoints: 3
+
+
+================================================================================
+61. EXPLICIT SHIFT COERCIVITY AND SINGLE GRAM-TANGENT ADMISSION
+================================================================================
+
+Endpoint candidate: PNT_DAI_QUANTITATIVE_SHIFT_COERCIVITY.
+Dependent candidate: PNT_DAI_GRAM_TANGENT_ADMISSION_RECEIVER.
+Status: BX on paper for both finite receiver statements; not native checked.
+Dependencies: Section 58 completed blocks and determinant lower bound;
+Section 60 already supplies an adjugate-based infinity-norm estimate.
+The additions here are explicit factorial/finite-tail constants, a Euclidean
+relative-contraction criterion, and a single adaptive Gram direction.
+No new CX in the receiver. No change of the repository-wide project goal.
+
+61.1 Explicit finite stability constant.
+Use J, D, w and F_w from 58. Choose the fixed shifts a_l=l for
+1<=l<=D. Write K[l,i]=F_w(l)[i], i in J, and select any D distinct
+ordered primes p_1<...<p_D. Section 58 proves
+  |det K| >= delta :=
+    |det U(log p) det V(log p)| prod_j (w(p_j)p_j^(-3)) >0.
+Here U[l,j]=exp(-2l log p_j), V[j,(k,m)]=(-log p_j)^m p_j^(-2k).
+For m_max=max_{(k,m) in J} m set
+  B=(4/3)*D*(m_max+1)!.
+Indeed t^r <= r! exp(t) for t>=0 and integer r>=0 by the
+exponential series. For w=1 use r=m; for w=Lambda use
+Lambda(n)<=log n and r=m+1. Since 2k+3+2l>=5, the absolute
+entry bound is (m_max+1)! sum_{n>=1} n^(-4) <=(4/3)(m_max+1)!,
+using the integral bound on the decreasing tail. The convention
+at n=1 is as in 57. Thus ||K||_2 <= ||K||_F <= B.
+All singular values are at most B; their product is |det K|.
+Hence
+  sigma_min(K) >= c := delta/B^(D-1) >0.
+This remains valid for D=1. It is an explicit real-expression lower
+bound, not a computed numerical interval certificate.
+
+61.2 Uniform relative detection.
+For arbitrary complex g indexed by I, extend by zeros into J.
+Then with D_P(l)=(K g)_l when g=grad P(Z),
+  sum_{l=1}^D |D_P(l)|^2 >= c^2 ||g||_2^2,
+  max_l |D_P(l)| >= (c/sqrt(D)) ||g||_2.
+The constants depend on I and channel, NOT on the relation P.
+It suffices for relation-sensitive admission to provide the strictly
+weaker-looking quantitative interface
+  P(Z)=0 -> ||K grad P(Z)||_2 <= eta_I ||grad P(Z)||_2,
+  0<=eta_I<c.
+Then every relation has zero gradient. Minimal degree descent yields
+OZDI. Universally quantified over all relations, this interface is
+equivalent to OZDI (the reverse is vacuous for nonzero relations).
+No available PNT estimate is asserted to supply this bound.
+
+61.3 One adaptive tangent rather than D tangent admissions.
+Let row vector v_l=(K[l,i])_{i in J}, extended gradient g as above,
+and use the complex bilinear algebraic differential dP_Z(v)=g^T v
+on supported coordinates (project J to I when necessary).
+Define
+  Q=K^*K,   v_P=K^T conjugate(Kg).
+K is real, so v_P=Q conjugate(g).
+Then
+  dP_Z(v_P)=sum_l conjugate((Kg)_l) (Kg)_l
+           =||Kg||_2^2 >= c^2||g||_2^2.
+Thus the single relation-sensitive condition
+  P(Z)=0 -> dP_Z(v_P)=0
+suffices for the minimal-degree contradiction. A relation-preserving
+curve with initial velocity equal to the projection of v_P onto I
+would supply this identity; such a curve has NOT been constructed.
+Positivity of the Gram alone does not provide relation preservation.
+The adaptive vector depends on P; it is not one fixed shift or an
+independent improvement in logical strength over OZDI.
+The PFA and Mangoldt matrices are separate channel objects.
+
+61.4 Finite truncation robustness.
+Let K_N be the matrix truncated at n=N, N>=1. The entry bound gives
+  ||K-K_N||_2 <= D*(m_max+1)!/(3 N^3) = e_N
+by sum_{n>N} n^(-4) <= 1/(3N^3).
+Therefore ||K_N g||_2 >= (c-e_N)||g||_2.
+More generally, any reconstructed Khat with
+||Khat-K||_2<=e<c is injective and has minimum singular value at
+least c-e, by the reverse triangle inequality.
+A relative admission estimate ||Khat g||_2<=eta||g||_2 for a
+hypothetical relation is sufficient if eta+e<c.
+This is meaningful only with a proved relative error bound; small
+absolute responses or floating-point observations alone do not rule
+out a small nonzero gradient. No numerical experiment claimed.
+
+61.5 Revised micro-spine and evidence.
+  Section 58 -> explicit determinant lower bound
+    -> uniform singular-value lower bound
+    -> finite Gram coercivity
+    -> one gradient-dependent pairing / robust relative receiver
+    -> minimal-degree contradiction IF relation admission is supplied.
+CORRECTION: an exact zero in every shift is not required as an input
+to the quantitative receiver; a gradient-relative contraction below
+the certified lower bound suffices. This is a receiver simplification,
+not a new upstream implication from ordinary RH or PNT.
+WX-PNT-DAI-01 remains the derivation of relation-sensitive admission
+from the chosen weaker CX_PNT machinery.
+WX-PNT-DAI-02 remains the actual AHVR source attachment obligation.
+WX-PNT-DAI-03 retains its existing source/native evidence requirements.
+No local Lean, native submission, CI polling or evidence promotion.
+No provider-pin adoption.
+
+Remaining WX endpoints: 3
