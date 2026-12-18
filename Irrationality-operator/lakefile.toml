@@ -385,3 +385,12 @@ globs = [
   "FDSN_ARITHMETICS.main",
   "FDSN_ARITHMETICS.Spine.+",
 ]
+
+# P-Admission OZI value specialization: opt-in conditional receiver.
+# This package is excluded from defaultTargets and has not been compiled.
+[[lean_lib]]
+name = "PAdmissionOZI"
+roots = ["PAdmissionOZI.main", "PAdmissionOZI.AdmissionCheck"]
+globs = [
+  "PAdmissionOZI.Spine.+",
+]
