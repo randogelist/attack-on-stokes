@@ -18,7 +18,6 @@ DEFINITIONS
 - generated field: Q(z_i, exp(z_i) : 1 <= i <= n).
 - SCH-00: universal conjectural endpoint.
 - SCH-01: finite-selection formulation equivalent to SCH-00.
-- SCH-02: optional universal adapter from an existing endpoint; not established.
 - SUP-01..SUP-05: existing FDSP2 / partial Schanuel supporting endpoints.
 
 DEPENDENCIES
@@ -32,14 +31,19 @@ For a finite generating family S of size 2n, trdeg_Q Q(S) >= n iff S
 contains an algebraically independent subset of cardinality n. This gives
 the Lean-facing finite-selection formulation without strengthening the goal.
 
-OPEN GAPS
+OPEN GAP
 WX-01: Prove SCH-01 for every Q-linearly independent finite tuple in C.
-WX-02: Establish a genuine universal adapter from an existing repository
-endpoint, or conclude that no such adapter is available and pursue WX-01
-directly. Do not infer realization/surjectivity from continuum cardinality.
+Do not infer realization/surjectivity from continuum cardinality.
 Do not infer arbitrary-point coverage from a generic exceptional-set theorem.
 
+OPTIONAL STRATEGY
+Audit whether an existing endpoint admits a genuine universal adapter.
+This is not a separate acceptance endpoint; if no adapter is established,
+work directly on WX-01.
+
 STATUS
-SCH-00 remains CX. SCH-01 and WX-01 are not proved. Existing supporting
-endpoints retain their separate evidence status. No Lean compilation,
-worker submission, bridge closure, or final certification is claimed.
+SCH-00 remains CX. SCH-01 remains WX. Existing supporting endpoints retain
+their separate evidence status. No Lean compilation, worker submission,
+bridge closure, or final certification is claimed.
+
+Remaining WX endpoints: 1
