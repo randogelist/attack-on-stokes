@@ -325,3 +325,36 @@ globs = [
 name = "CxOzdOzdi"
 roots = ["CX_OZD_OZDI.main"]
 globs = ["CX_OZD_OZDI.main", "CX_OZD_OZDI.Spine.+"]
+
+# Shared FDSP2 analytic specialization foundation. Extracted from the old
+# PARTIAL_SCHANUEL tree so the exact-strength classical target has no legacy
+# package dependency. This library is opt-in and not a default target.
+[[lean_lib]]
+name = "Fdsp2AnalyticFoundation"
+roots = []
+globs = [
+  "FDSP2_ANALYTIC_FOUNDATION.Core",
+  "FDSP2_ANALYTIC_FOUNDATION.DomainGeometry",
+  "FDSP2_ANALYTIC_FOUNDATION.BranchHolomorphy",
+  "FDSP2_ANALYTIC_FOUNDATION.GermTransferPrelude",
+  "FDSP2_ANALYTIC_FOUNDATION.PolynomialGermCompatibility",
+  "FDSP2_ANALYTIC_FOUNDATION.AnalyticZeroSets",
+  "FDSP2_ANALYTIC_FOUNDATION.PolynomialCountability",
+  "FDSP2_ANALYTIC_FOUNDATION.CountableExclusion",
+  "FDSP2_ANALYTIC_FOUNDATION.PolynomialExclusion",
+  "FDSP2_ANALYTIC_FOUNDATION.PolynomialHolomorphy",
+  "FDSP2_ANALYTIC_FOUNDATION.PolynomialExclusionComplete",
+]
+
+# Exact-strength classical Schanuel match for FDSP2-generated finite tuples.
+# Minimal opt-in spine; Ax and excess-one packages are intentionally excluded.
+[[lean_lib]]
+name = "Fdsp2ClassicalSchanuelMatch"
+roots = []
+globs = [
+  "FDSP2_CLASSICAL_SCHANUEL_MATCH.Functional",
+  "FDSP2_CLASSICAL_SCHANUEL_MATCH.PolynomialNontrivial",
+  "FDSP2_CLASSICAL_SCHANUEL_MATCH.NumericalSpecialization",
+  "FDSP2_CLASSICAL_SCHANUEL_MATCH.SchanuelTransfer",
+  "FDSP2_CLASSICAL_SCHANUEL_MATCH.Main",
+]
