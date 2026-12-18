@@ -5041,3 +5041,352 @@ No local Lean, native submission, CI polling or evidence promotion.
 No provider-pin adoption.
 
 Remaining WX endpoints: 3
+
+
+================================================================================
+62. ACTUAL AHVRPNT TO RR FORMULA AND THE PRINCIPAL P-GRADIENT PAIRING
+================================================================================
+
+Question from §§55–56. Which moments actually enter row n of RR, and
+can one read the canonical Mangoldt response without a full-disk
+continuation of the original Cayley series?
+
+Source snapshot for the definitions
+  randogelist/attack-on-stokes @ ac58aebd8f38a5048788707b25115b7dd0a0d21a
+  langlands-assembly/KGRH_B-TIER.txt, D01–04, BX24–27, BX47 and BX52
+  attack-on-zeta/ODD_ZETA_SERIOUS_CANDIDATE_KGRH/Spine/
+    Inputs.lean, AHVRPNTAttachment.lean, AHVRPNT_KGRH_RR_Herglotz.lean,
+    NativeHVR_Attachment.lean and CX_NativeHVR_Admission.lean
+  langlands-assembly/LanglandsAssembly/
+    NativeEndpoints.lean and GrandRHHVRGermContinuation.lean
+  LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/
+    RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/
+    AHVRPrincipalMomentAdapter.lean and AHVREulerGermIntertwiner.lean
+
+Endpoint index
+  62.1–2 AHVRPNT_RR_ACTUAL_TRIANGULAR_FORMULA and finite dual
+  62.3   BX25 mass convention and obstruction to the native phase map
+  62.4–6 Principal RR and exact circle pairing for every finite gradient
+  62.7   Conditional positive transport from the squared completion
+  62.8   A finite RR energy test and the unchanged admission problem
+All new mathematical derivations below are on paper. In 62.7 the
+squared-completion identity is an explicit hypothesis. The other
+principal calculations use only absolutely convergent Dirichlet data.
+The RR here is the symmetric arithmetic germ of BX24. The square-pole
+coefficients of CX_01_OZDI are different objects.
+
+62.1 Restoring the arithmetic input to BX24
+
+Let c=3/2, z=s-c, w=z/(2+z), s(w)=c+2w/(1-w).
+In the KGRH slice D(s)=phi(L)*kingsPrimeSeries(k,L,s)=-F'(s),
+where F is the prime series of D02 with the prescribed twist.
+Write C(w)=sum_(l>=0) a_l w^(l+1). The source reconstruction gives
+
+  E(w)=C(w)-[G(s(w))-G(c)]+[H(s(w))-H(c)]
+      =D(c)-D(s(w))=sum_(l>=0) e_l w^(l+1).
+
+The raw moments are a_l. The corrected e_l retain the completion
+and local terms. This calculation only needs the germ near zero.
+For an independent principal slice use D=-zeta'/zeta and the same
+definition E=D(c)-D(s(w)). Equivalently, §51 gives E as the centered
+xi'/xi response minus the centered archimedean and pole correction.
+The principal D includes all prime powers. Setting L=1 in the
+twisted prime-only structure would not supply this D.
+
+Put
+  S(z^2)=[D(c-z)-D(c+z)]/(4z)=sum_(j>=0) m_j z^(2j).
+The value at zero is by removal. Since D=-F', this has the sign and
+factor 1/4 of BX24. Taking odd Taylor coefficients gives
+
+  m_j = -D^(2j+1)(c)/(2(2j+1)!)
+      = 2^(-2j-2) sum_(l=0)^(2j) (-1)^l binom(2j,l) e_l.       (62.1)
+
+Indeed [z^p](z/(2+z))^(l+1)=2^(-p)(-1)^(p-l-1)binom(p-1,l)
+for p>=l+1. Apply this at p=2j+1 to E(w(z)), then divide by two.
+For the principal data m_j is the positive-log AHVR moment of
+order 2j+1 at c divided by 2(2j+1)!.
+
+62.2 Exactly which transform is triangular
+
+For strip half-width b>0 define the inverse pair of analytic germs
+  psi_b(u)=(16b^2/pi^2) arctan^2(sqrt(u)),
+  Phi_b(v)=tan^2(pi sqrt(v)/(4b)).
+Both are unambiguous by parity. BX24 uses b=c-1/2=1. Write
+  B_b(u)=S(psi_b(u))=sum_(n>=0) r_n(b) u^n.
+Define
+  T_b[n,j]=[u^n] psi_b(u)^j,     U_b[j,n]=[v^j] Phi_b(v)^n.
+Then for every N the leading (N+1)-square sections satisfy
+
+  r=T_b m,    m=U_b r,    U_b T_b=T_b U_b=Id,
+  T_b[n,n]=(16b^2/pi^2)^n,
+  det(T_b[0..N])=(16b^2/pi^2)^(N(N+1)/2).                      (62.2)
+
+Proof. Both substitution series start in degree one, so truncation
+commutes with substitution modulo degree N+1. The two compositions
+are the identity and the diagonal is the nth power of the linear
+coefficient. The finite bilinear dual is eta=U_b^T lambda, so
+lambda^T m=eta^T r with no infinite inverse estimate.
+
+CORRECTION: Triangularity holds in the m_j coordinates. In corrected
+Cayley coordinates the actual row is instead
+
+  r_n(b)=sum_(l=0)^(2n) V_b[n,l] e_l,
+  V_b[n,l]=(-1)^l sum_(ceil(l/2)<=j<=n)
+                 T_b[n,j] 2^(-2j-2) binom(2j,l).
+
+The last entry is (16b^2/pi^2)^n/2^(2n+2), always nonzero.
+In particular r_0=e_0/4 and r_1=(b^2/pi^2)(e_0-2e_1+e_2).
+Changing E by w^3 fixes e_0,e_1 and changes r_1. This rules out
+a universal same-index lower triangular substitution on unrestricted
+germs. It does not exclude identities peculiar to a fixed sequence.
+The original Lean fields allow a free matrix. They do not express
+this canonical change of coordinates.
+
+For a functional ell on e_0,...,e_(2N), let A_N be (62.1).
+Then V_N=T_N A_N and V_N^T eta=ell is solvable exactly when
+ell annihilates ker A_N. Indeed A_N has full row rank by its
+nonzero pivots in columns 0,2,...,2N. Its kernel has dimension N,
+and consists of jets for which E(w(z)) is even through order 2N+1.
+This is the precise limitation of a finite dual solve. Below we
+use the arithmetic series to recover shifts from the infinite odd
+jet, with a convergent expansion.
+
+62.3 Two checks before using Herglotz transport
+
+(a) BX25 prescribes the nonconstant moments for n>=1. Its diagonal
+mass M_rho is free. The n=0 equation in KGRHRRScaleHerglotz would
+tie that mass to r_0 for a finite measure. The native probability
+version even forces r_0=1. Neither condition follows from BX25.
+For instance the analytic function B(u)=u has r_0=0 and r_1=1.
+A positive measure of mass zero cannot represent its scaled first
+moment. Keeping r_0 separate repairs this normalization problem.
+
+(b) For the concrete positive Hausdorff resolvent
+  R(y)=kappa integral_[0,1] (1+kappa q y)^(-1) d sigma(q),
+  kappa>0, sigma a probability,
+one has R(y)>0 for every real y>=0. Thus the argument readout in
+NativeHVR_Attachment.lean at y=rho*x has phase zero for x in [0,1].
+All its Fourier moments are 1. Already at n=1 the required identity
+would say 1=rho*r_1 at two different positive scales, impossible.
+Even equality with this resolvent on a neighborhood of zero suffices
+by taking two small scales. The obstruction applies to the actual
+Stieltjes realization. The abstract HVRPositiveResolvent record does
+not itself assert the integral formula for its free resolvent field.
+
+62.4 A principal chart inside the Dirichlet region
+
+Take D=-zeta'/zeta, c=3/2. In the original b=1 chart the pole of
+D at 1 gives S(v)=1/[2((c-1)^2-v)]+O(1) near v=(c-1)^2.
+Indeed its contribution is the difference of the two reciprocal
+linear factors divided by 4z. The normalized pole occurs at
+u=tan^2(pi/8)=3-2 sqrt(2). Thus uncorrected all-scale BX25 for
+this principal series in the original chart is impossible.
+
+Keep the same S and choose 0<d<c-1, for instance d=1/4. Set B=B_d.
+For |u|<1 let z=(4d/pi)arctan sqrt(u). The strip map gives
+|Re z|<d. Either sign of z gives the same answer. The Dirichlet
+series at both c+z and c-z now converges absolutely. Explicitly,
+
+  B(u)=(1/2) sum_(n>=2) Lambda(n) n^(-c) log n
+                      integral_0^1 cosh(v z log n) dv,
+  |B(u)| <= K=(1/2) sum_(n>=2) Lambda(n) log n n^(-c+d)<infinity.
+
+This proves bounded analyticity on the disk by normal convergence
+and parity. It also gives real Taylor coefficients R_j=r_j(d).
+The conversion from any other width b is exact as germs:
+  B_d=B_b o Phi_b o psi_d.
+Each coefficient uses only a finite prefix. No evaluation of the
+wide-chart series beyond its convergence radius is involved.
+
+62.5 Direct dual for the P-functional
+
+Let u_i=2k_i+3, g_i=(partial_i P)(Z) and Re s>1. Choose a smooth
+real cutoff chi on [0,infinity) equal to zero near 0 and to one from
+log 2 onwards. For x>=0 put
+  f(x)=chi(x) sum_i g_i (-x)^m_i exp(-(s+u_i-c)x),
+  h(t)=(2/pi) integral_0^infinity f(x) sin(tx) dx,
+  v_t=-tanh^2(pi t/(4d)).
+The odd extension of f is Schwartz, so h is rapidly decreasing and
+sine inversion gives f(x)=integral_0^infinity h(t)sin(tx)dt.
+Taking z=it in S gives the exact negative-axis identity
+
+  2t B(v_t)=sum_(n>=2) Lambda(n)n^(-c)sin(t log n).
+
+Multiply by h and integrate. Absolute summability of the weights
+and integrability of h give Fubini. Since chi(log n)=1 for n>=2,
+
+  M_P(s)=sum_i g_i D^(m_i)(s+u_i)
+        =integral_0^infinity 2t h(t) B(v_t) dt
+        =sum_(j>=0) eta_j R_j,                                   (62.3)
+  eta_j=integral_0^infinity 2t h(t) v_t^j dt.
+
+This recovers even and odd derivatives from the symmetric germ at
+one center. No substitution of large s into the initial Cayley
+series occurs. The dual weights can depend on chi but the answer
+does not. In particular eta_0=2 f'(0)=0 by differentiated inversion.
+The formula also holds with any f on the positive half-line whose
+odd extension is Schwartz and which vanishes near 0, with left side
+sum_(n>=2) Lambda(n)n^(-c) f(log n).
+
+Absolute convergence of the last equality in (62.3).
+Differentiating the cosh formula with respect to z bounds the
+derivative uniformly by (1/4) sum Lambda(n)(log n)^2 n^(-c+d).
+For |u|>=1/2 use dz/du=2d/(pi sqrt(u)(1+u)), and on the inner
+compact disk use analyticity. Thus |B'(u)|<=C/|1+u| on the disk.
+For j>=2 apply Cauchy's formula to B' at radius r=1-1/j.
+The angular mean of |1+r exp(i theta)|^(-1) is O(log(2j)):
+near pi the denominator is comparable to 1/j+|theta-pi|.
+This yields |R_j|<=C' log(2j)/j.
+
+On 0<=t<=(d/pi)log j we have
+  1-|v_t|=sech^2(pi t/(4d))>=j^(-1/2),
+so |v_t|^j<=exp(-sqrt(j)). On the complement use rapid decay.
+Hence integral 2t |h(t)| |v_t|^j dt = O_A((log j)^(-A))
+for every A>0. Taking A>2 proves absolute interchange. In fact
+for each p>0 the tail after N>=2 is O_p((log N)^(-p)), by taking
+A=p+2 and summing. The constants depend on the test and d.
+The bound need not be uniform in unbounded shifts or growing
+supports.
+
+62.6 A single positive circle measure, with the correct mass
+
+Write dm for normalized Haar measure on the circle. The bounded
+analytic B has radial boundary values B* almost everywhere. Set
+  M=2(K+|R_0|),
+  dnu(z)=[M+2 Re(B*(conj z)-R_0)] dm(z).
+This density lies between 0 and 2M. Fourier integration, first
+at radius r<1 and then by bounded convergence, gives
+  nu(circle)=M,     integral z^j dnu(z)=R_j for j>=1.
+For the scaled moments rho^j R_j replace B*(conj z) by B(rho conj z).
+This construction uses the narrow chart. It gives no wide-chart
+growth theorem.
+
+For -1<v<=0 write P_v(z)=(1-v^2)/|z-v|^2. The Poisson formula
+and reality of B(v) give integral P_v dnu=M+2(B(v)-R_0).
+Consequently for the h of 62.5,
+
+  W_f(z)=integral_0^infinity t h(t) P_(v_t)(z) dt,
+  M_P(s)=integral W_f(z) dnu(z).                                 (62.4)
+
+Indeed the constant term integrates to zero because eta_0=0.
+The double integral is absolutely convergent since P_v is positive
+of Haar mass one, the density is bounded and integral t|h(t)|dt
+is finite. The test W_f is defined almost everywhere in L^1.
+This one measure works for every finite support, polynomial and
+shift in the stated half-plane. It is not the fixed-phase
+pushforward ruled out in 62.3.
+
+62.7 Conditional positive transport from a genuine HVR identity
+
+Assume in addition that a probability sigma on [0,1] and kappa>0
+represent the squared principal completion in the normalization
+
+  xi'(s)/xi(s)=integral X_q(s-1/2) d sigma(q),
+  X_q(x)=2 kappa x/(1+kappa q x^2),       Re s>1.                (H)
+
+For example, (H) follows by the chain rule from xi(s)=Theta((s-1/2)^2)
+and Theta'/Theta=R on the required domain with R as in 62.3.
+This identification is extra data. A generic positive measure on
+[0,1] does not supply it. The direct calculation in 62.4–6 is
+independent of (H).
+
+Use A(s)=1/s+1/(s-1)-log(pi)/2+digamma(s/2)/2, so D=A-xi'/xi.
+With z as in 62.4, b0=c-1/2 and tau=kappa q, put
+
+  J_q(u)=[A(c-z)-A(c+z)]/(4z)
+         +kappa [1-tau(b0^2-z^2)]/
+             [(1+tau(b0-z)^2)(1+tau(b0+z)^2)].
+
+The rational term is [X_q(b0+z)-X_q(b0-z)]/(4z) after expansion.
+The removable value at zero is understood. The real parts of
+b0+z and b0-z are positive, so neither denominator vanishes.
+It follows from (H) and the probability normalization that
+
+  B(u)=integral J_q(u) d sigma(q).
+
+Here is a positive integral kernel replacing the failed argument map.
+Fix 0<rho<1. The J_q are jointly continuous on [0,1] times the
+closed rho-disk, with the removable singularity resolved by parity.
+Choose M_rho=1+2 max_(q,|w|<=rho)|J_q(w)-J_q(0)|. For each q the
+following is a positive circle measure of mass M_rho:
+
+  d nu_(rho,q)(z)=[M_rho+2 Re(J_q(rho conj z)-J_q(0))] dm(z).
+
+Averaging against sigma gives a measure with jth moment rho^j R_j
+for j>=1 by Fourier orthogonality and Fubini. The density after
+averaging is exactly the one in 62.6 at radius rho with a changed
+constant. The difference in mass has no effect on W_f because
+integral W_f dm=0. Taking rho up to one in the averaged pairing
+gives (62.4) by bounded convergence after removing the constant.
+No bound on M_rho as rho approaches one is required. The
+kernel depends on both q and rho.
+It does not instantiate the old native phase field.
+
+62.8 A finite positive quadratic test for relation admission
+
+Fix a nonempty finite support I. Set
+  beta_g(n)=sum_(i in I) g_i (-log n)^m_i n^(-u_i),
+  f_g(x)=chi(x) exp(c x) |sum_i g_i (-x)^m_i exp(-u_i x)|^2.
+The odd extension again satisfies 62.5 since 2 min u_i>c.
+Use the same nu and define eta_j(f_g) by 62.5. For M_g the
+linear response in (62.3), termwise differentiation gives
+
+  E(g)=sum_i conj(g_i) M_g^(m_i)(u_i)
+      =sum_(n>=2) Lambda(n)|beta_g(n)|^2
+      =integral W_(f_g) dnu
+      =sum_(j>=1) eta_j(f_g) R_j.                                 (62.5)
+
+Unlike the finite shift Gram of §61 this is the diagonal Mangoldt
+energy. It uses the same relative lower-bound principle.
+The energy is positive definite. To see the quantitative margin,
+let D_I=sum_k(1+max{m:(k,m) in I}), counting only represented k.
+Take the D_I by |I| matrix V[l,i]=(-l log 2)^m_i 2^(-l u_i),
+1<=l<=D_I. The zero-count lemma of §58.2 on the completed blocks
+gives full column rank. Keeping just n=2^l and using Lambda(2^l)=log 2,
+
+  E(g)>=delta_I ||g||_2^2,  delta_I=(log 2) sigma_min(V)^2>0.
+
+The RR truncation E_N(g)=sum_(j=1)^N eta_j(f_g) R_j is a real
+Hermitian quadratic form for real chi. Expand f_g into its finitely
+many coordinate products. The tail bound of 62.5 for each product
+and (sum_i |g_i|)^2<=|I| ||g||_2^2 give, for each fixed p>0,
+
+  |E(g)-E_N(g)|<=C_(I,d,chi,p) (log N)^(-p) ||g||_2^2.
+
+Therefore for all sufficiently large N depending only on I and the
+chosen chart and cutoff, E_N(g)>=(delta_I/2)||g||_2^2. Its RR data
+require only m_0,...,m_N, hence corrected Cayley data e_0,...,e_(2N).
+This is an existence statement for the truncation threshold. No
+numerical threshold or finite proof of OZDI is asserted. For a fixed
+support the test weights can be computed independently of P by
+expanding the coordinate products. The evaluated gradient is still
+needed to apply the test.
+
+Implication for the conditional spine
+  CX_PNT_DAI gives M_g=0 on Re s>1 for each relation and g=grad P(Z).
+  By (62.5) this forces E(g)=0, hence g=0. A nonzero rational
+  relation of least total degree has some nonzero formal partial.
+  Vanishing of that partial at Z contradicts minimality. Thus the
+  canonical conditional receiver still yields OZDI with exactly
+  the original CX. No HVR hypothesis is needed for this implication.
+
+The arithmetic task is to deduce cancellation for a numerical
+relation independently of CX_PNT_DAI. Equivalently, on each support
+it would suffice to derive E_N(grad P(Z))<=0 at one index in the
+positive range above, directly from P(Z)=0 and independently justified
+upstream information. Positivity supplies the opposite lower bound.
+It cannot prove this upper bound. Even the test P=X_(1,0)-a with
+a rational would require excluding zeta(5)=a.
+
+Status and dependencies
+  BX on paper for the corrected coefficient map, finite dual on odd
+  moments, principal circle pairing and finite positive detector.
+  The positive transport in 62.7 is conditional on (H) only.
+  The wide KGRH admission, GP isometry and relation-persistence
+  theorem are not consequences of the principal chart.
+  WX-PNT-DAI-01 remains open. The source and native requirements of
+  WX-PNT-DAI-02 and -03 are unchanged. No new CX added to the main
+  implication. No Lean execution, CI submission or evidence promotion.
+
+Remaining WX endpoints: 3
