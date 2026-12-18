@@ -249,3 +249,32 @@ to the historical request and verify that the theorem declarations and full
 dependency closure match. Until reconciled, secondgen treats the parent
 functional endpoint as an imported source candidate with separately recorded
 historical work evidence, not as an unqualified current-revision certification.
+
+
+CORRECTION — CANONICAL GP GRAM NORMALIZATION
+--------------------------------------------
+
+The finite GP Gram source has been aligned with the Apéry-normalized measure
+rather than the earlier unweighted l2 feature convention.
+
+Atomic weight:
+  w_n = (n+1)^(-3).
+
+Feature:
+  phi_(k,m)(n) = (-log(n+1))^m / (n+1)^(2k).
+
+Moment:
+  sum_n w_n phi_(k,m)(n)
+    = sum_n (-log(n+1))^m / (n+1)^(2k+3)
+    = zeta^(m)(2k+3).
+
+Gram entry:
+  sum_n w_n phi_(k,m)(n) phi_(l,r)(n)
+    = (-1)^(m+r) zeta^(m+r)(2k+2l+3).
+
+This replaces the previous +6 Gram exponent, which belonged to a different
+unweighted l2 feature embedding and was inconsistent with the canonical
+Apéry-normalized GP measure. The finite code now uses the weighted measure
+directly. The infinite moment and zeta-derivative passage remains unformalized.
+
+Remaining WX endpoints: 9
