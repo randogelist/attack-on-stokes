@@ -2873,3 +2873,33 @@ and closure of AM128-G/U/R. The homogenized relation-gradient zero pairing
 is not yet identified with the actual AM128 multiplier M0(c).
 
 Remaining WX endpoints: 3
+
+
+## 39. Canonical PFA route — all-natural even-shift tower
+
+Define
+  F_P(s)=sum_(n>=1)b_P(n-1)n^(-s)
+       =sum_(k,m)a_(k,m)(-1)^m zeta^(m)(s+2k+3).
+
+For |z|<1, absolute convergence and the geometric expansion give
+  H_P(z)=sum_(n>=1)b_P(n-1)/(1-z/n^2)
+       =sum_(j>=0)z^j F_P(2j).
+
+Hence the canonical PFA receiver is equivalent to the vanishing
+of the full all-natural even-shift tower F_P(2j), j>=0, or to
+local boundedness at every positive square.
+
+The principal AHVR primePowerMoment transform is instead
+  M_P(s)=sum_(n>=2)Lambda(n)b_P(n-1)n^(-s).
+It is a different transform with prime-power support. It cannot
+recover arbitrary b_P(N) off prime powers.
+
+Thus the exact shifted AHVR arithmetic identity is not yet the
+canonical PFA spectral intertwiner. The missing theorem must transfer
+the AHVR/AM128 spectral data to H_P itself, or establish the entire
+even-shift tower from a relation-sensitive uniform spectral identity.
+
+A numerical relation P(Z)=0 does not imply F_P(2j)=0 for j>=0.
+The even-shift admission remains the central open theorem.
+
+Remaining WX endpoints: 3
