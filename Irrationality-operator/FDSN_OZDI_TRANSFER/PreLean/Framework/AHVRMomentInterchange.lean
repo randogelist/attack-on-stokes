@@ -77,6 +77,55 @@ def PGradientPredecessorCoefficientIdentity : Prop :=
     (∑ i ∈ P.vars, pGradientRowFunction P i j) =
       (ArithmeticFunction.vonMangoldt j : ℂ) * coefficient P (j - 1)
 
+/-- The predecessor identity is elementary: for j>0, the
+P-coefficient at j-1 uses exactly the base j; at j=0 the Mangoldt
+factor vanishes. -/
+theorem predecessorCoefficientIdentity_derived :
+    PGradientPredecessorCoefficientIdentity := by
+  intro P j
+  by_cases hj : j = 0
+  · subst j
+    simp [pGradientRowFunction, CX01OZDI.coefficient]
+  · have hj1 : 1 ≤ j := Nat.one_le_iff_ne_zero.mpr hj
+    have hpred := Nat.sub_add_cancel hj1
+    have hreal : ((j - 1 : ℕ) : ℝ) + 1 = (j : ℝ) := by
+      exact_mod_cast hpred
+    have hcomplex : ((j - 1 : ℕ) : ℂ) + 1 = (j : ℂ) := by
+      exact_mod_cast hpred
+    have hrow (i : Index) :
+        pGradientRowFunction P i j =
+          (ArithmeticFunction.vonMangoldt j : ℂ) *
+            (gradient P i *
+              (((-Real.log (j : ℝ)) ^ i.2 : ℝ) : ℂ) /
+              (j : ℂ) ^ (2 * i.1 + 3)) := by
+      rw [pGradientRowFunction, if_neg hj]
+      have hlog :
+          Complex.log (j : ℂ) = (Real.log (j : ℝ) : ℂ) := by
+        rw [← Complex.ofReal_natCast, Complex.ofReal_log (by positivity)]
+      rw [hlog, Complex.cpow_neg]
+      simp only [Complex.cpow_natCast, div_eq_mul_inv]
+      push_cast
+      ring
+    calc
+      (∑ i ∈ P.vars, pGradientRowFunction P i j)
+          = ∑ i ∈ P.vars,
+              (ArithmeticFunction.vonMangoldt j : ℂ) *
+                (gradient P i *
+                  (((-Real.log (j : ℝ)) ^ i.2 : ℝ) : ℂ) /
+                  (j : ℂ) ^ (2 * i.1 + 3)) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              exact hrow i
+      _ = (ArithmeticFunction.vonMangoldt j : ℂ) *
+            (∑ i ∈ P.vars,
+              gradient P i *
+                (((-Real.log (j : ℝ)) ^ i.2 : ℝ) : ℂ) /
+                (j : ℂ) ^ (2 * i.1 + 3)) := by
+              rw [Finset.mul_sum]
+      _ = (ArithmeticFunction.vonMangoldt j : ℂ) *
+            coefficient P (j - 1) := by
+              rw [CX01OZDI.coefficient, hreal, hcomplex]
+
 /-- The finite polynomial pointwise identity follows from the single-row
 term identity, the predecessor-index identity and finite linearity of
 LSeries.term. -/
