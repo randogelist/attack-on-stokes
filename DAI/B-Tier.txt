@@ -7900,3 +7900,174 @@ Active parent:
 Active WX endpoints in this parent: 8.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+63. TWENTY-SIXTH-PASS CROSS-INFERENCE — EXPLICIT TRIANGULAR ADAPTER FROM AHVR RESPONSE TO CANONICAL PRIME ROWS
+================================================================================
+
+This pass closes the finite algebraic comparison left open in Section
+56. The AHVR prime-local response functions and the canonical OZDI
+prime rows are related by an explicit invertible triangular matrix
+on each fixed exponent block.
+
+63.1 EXACT BLOCK EXPANSION
+
+Fix k and write s_k=2k+3. For a finite coefficient vector
+a_(k,0),...,a_(k,M), define
+  F_k(X)=sum_(m=0)^M a_(k,m)
+    sum_(j=0)^m binom(m,j) zeta^(m-j)(s_k)(-X)^j.
+
+Collect powers of (-X):
+  F_k(X)=sum_(j=0)^M c_(k,j)(-X)^j,
+where
+  c_(k,j)=sum_(m=j)^M
+    binom(m,j) zeta^(m-j)(s_k) a_(k,m).
+
+Thus the coefficient vector c_k is obtained from a_k by an
+upper-triangular matrix U_k with entries
+  U_k[j,m]=binom(m,j) zeta^(m-j)(s_k),  j<=m,
+and zero otherwise.
+
+Its diagonal is
+  U_k[m,m]=zeta(s_k)>0.
+
+Therefore
+  det U_k=zeta(s_k)^(M+1) != 0.
+
+If the response polynomial in Section 54 is written with powers
+(-log q)^j, the corresponding coefficient is exactly c_(k,j).
+The full response is
+  R_P(q)=1/log(q) *
+    sum_k q^(-s_k) sum_j c_(k,j)(-log q)^j.
+
+The factor 1/log(q) is common and nonzero for every prime q.
+
+63.2 EXACT IDENTIFICATION OF FINITE ROW SPANS
+
+The canonical OZDI prime row is
+  v_(k,j)(q)=(-log q)^j/q^(2k+3).
+
+The AHVR response row before coefficient collection is
+  T_(k,m)(q)=q^(-s_k)/log(q) *
+    sum_(j=0)^m binom(m,j)zeta^(m-j)(s_k)(-log q)^j.
+
+After the blockwise transformation U_k:
+  R_P(q)=1/log(q) * sum_(k,j)c_(k,j)v_(k,j)(q).
+
+Since every U_k is invertible and multiplication by 1/log(q) is a
+common nonzero pointwise scalar, the finite AHVR response family and
+the canonical OZDI prime-row family have exactly the same finite
+linear-independence and rank properties.
+
+In particular:
+  PRIME_LOCAL_RESPONSE_INDEPENDENCE
+    iff canonical PrimeRowsIndependent,
+provided both are interpreted over the same finite coordinate
+support and prime index set.
+
+This supplies the previously missing finite rank-preserving adapter.
+It is stronger than merely noting that both families are individually
+independent.
+
+63.3 CONNECTION TO THE EXISTING LEAN PRIME-LIFT RECEIVER
+
+Existing source:
+  Irrationality-operator/FDSN_OZDI_PRIME_LIFT/PrimeLift.lean
+
+Exact declarations:
+  ozdiArithmeticRow
+  PrimeRowsIndependent
+  exists_prime_nonzero_gradient_row
+  coefficient_at_prime_predecessor
+
+The canonical row definition is
+  ozdiArithmeticRow(i,p)=(-log p)^m/p^(2k+3).
+
+The adapter above identifies the AHVR response row span with this
+existing row family after the explicit triangular coefficient change.
+
+Proposed Lean addition:
+  AHVRResponseTriangular.lean
+
+Proposed declarations:
+  responseBlockMatrix
+  responseBlockMatrix_upperTriangular
+  responseBlockMatrix_det
+  responseCoefficientTransform
+  responseRow_eq_canonicalRowCombination
+  responseRows_linearIndependent_iff_primeRowsIndependent
+  responseDetector_iff_primeLiftDetector
+
+These are proposed declarations, not existing Lean source.
+
+63.4 WHAT THIS CLOSES AND WHAT IT DOES NOT
+
+Closed on paper:
+  - exact finite response-row coefficient matrix;
+  - triangularity;
+  - determinant zeta(s_k)^(M+1);
+  - preservation of finite rank;
+  - direct interface to the existing OZDI PrimeLift row receiver.
+
+Still open:
+  - relation-sensitive PNT-DAI moment annihilation;
+  - actual principal AHVR moment instance integration;
+  - uniform P-dependent Montgomery estimates if used;
+  - PRT Bernoulli-statistic transfer if used.
+
+The triangular adapter does not prove that a numerical relation
+annihilates the response. It only proves that the response detector
+has exactly the same finite rank as the canonical prime rows.
+
+Therefore it can remove the need for a separate PrimeRowsIndependent
+conjectural input if its finite algebraic proof is formalized and
+connected to the existing PrimeLift definition. It does not remove
+the PNT-DAI analytical input itself.
+
+63.5 REVISED PNT-DAI CLOSURE CONTRACT
+
+The existing conditional receiver asks for:
+  PNT_DAI
+  + PGradientMomentReconstruction
+  + LSeriesSummable
+  + PrimeRowsIndependent
+  -> OZDI.
+
+After formalizing the triangular adapter, the last premise can be
+replaced by the finite response-rank theorem derived from the
+AHVR response coordinates, with no independent prime-row
+independence assumption.
+
+This is a genuine reduction in the conditional input list, but only
+after the adapter is proved and its exact finite-support indexing is
+matched to PrimeLift.
+
+No change is made to the PNT_DAI definition:
+  Relation(P) -> M_P(s)=0 for Re(s)>1.
+
+================================================================================
+64. TWENTY-SIXTH-PASS STATUS
+================================================================================
+
+New on-paper bridge:
+  AHVR prime-local response rows and canonical OZDI prime rows are
+  related by an invertible blockwise triangular matrix.
+
+Exact determinant:
+  det U_k=zeta(2k+3)^(M_k+1), nonzero.
+
+Potential formal consequence:
+  the existing PrimeRowsIndependent premise can be replaced by a
+  derived finite triangular-rank adapter, subject to Lean
+  formalization and source integration.
+
+No relation-sensitive annihilation is derived. No WX endpoint is
+closed and no evidence is promoted.
+
+Active parent:
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints in this parent: 8.
+
+Remaining WX endpoints: 8
