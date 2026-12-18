@@ -248,4 +248,45 @@ New declarations:
 The public main.lean imports Equivalence. AdmissionCheck now checks
 the new equivalence declarations and their axiom closures.
 
+
+## 10. Equivalence-oriented PreLean extension
+
+The new opt-in source module Equivalence.lean is prepared and
+imported by main.lean. Lake registers it in the FDSN_OZDI_PRIME_LIFT
+library, and AdmissionCheck.lean checks its declarations.
+
+The exact equivalences targeted are:
+
+  PrimeRowsIndependent ↔ PrimeWitnessComplete
+  PrimeWitnessComplete ↔ PrimeWitnessProperty
+
+where:
+- PrimeWitnessComplete: every finite coefficient vector annihilating
+  every prime row is zero;
+- PrimeWitnessProperty: every nonzero finite coefficient vector has
+  a prime at which its linear combination is nonzero.
+
+Thus prime-row linear independence is exactly finite prime-witness
+completeness. This is the correct equivalence on the FDSN side.
+
+Separately, the previously native-work-passed numerical receiver is:
+
+  OZDI ↔ FunctionalAnnihilation.
+
+The bridge is one-way:
+
+  PrimeRowsIndependent -> gradientDetection,
+
+with D_p(G_P)(1)=b_P(p-1).
+
+Do not claim a direct equivalence between FDSN prime-row independence
+and numerical OZDI. Gradient detection alone does not contradict a
+polynomial relation; P-functional annihilation is the separate
+receiver premise.
+
+Current extension status: PRELEAN_PREPARED_UNCOMPILED.
+No native request has been submitted for this revision.
+The earlier native work pass applies only to the exact earlier
+FDSN_OZDI_TRANSFER source commit and does not cover Equivalence.lean.
+
 Remaining WX endpoints: 1
