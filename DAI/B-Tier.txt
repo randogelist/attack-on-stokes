@@ -1303,3 +1303,147 @@ Still open:
 No Lean compilation, worker request, or A-Tier verification is claimed.
 
 Remaining WX endpoints: 10
+## 36. BX — explicit test-function action of each local channel
+
+The distributional formula in §29 can be written as an explicit
+functional on a test function, which is the form needed for the
+Emperor/AHVR pairing.
+
+Let φ∈C_c^∞(R), and let
+  B_(m,γ) := -μ i^(-m) D^m[πδ_γ - i PV(1/(t-γ))].
+
+By the definition of distributional derivative,
+  <D^m S,φ> = (-1)^m <S,φ^(m)>.
+
+Therefore
+  <B_(m,γ),φ>
+    = -μ i^(-m)(-1)^m
+       [π φ^(m)(γ)
+        - i PV ∫_R φ^(m)(t)/(t-γ) dt].
+
+The principal value is well-defined for φ∈C_c^∞. More explicitly,
+  PV ∫ φ^(m)(t)/(t-γ) dt
+  := lim_(ε↓0)
+      [∫_{t<γ-ε} φ^(m)(t)/(t-γ)dt
+       + ∫_{t>γ+ε} φ^(m)(t)/(t-γ)dt].
+
+The existence follows by writing
+  φ^(m)(t)=φ^(m)(γ)+[φ^(m)(t)-φ^(m)(γ)]
+near γ. The constant term has symmetric cancellation and the
+difference quotient is locally bounded by a bound for φ^(m+1).
+
+Thus every local derivative channel has an explicit test-functional
+formula. This is a BX distribution identity, not yet the AHVR global
+limit theorem.
+
+For a finite set I and zero ordinates γ in a compact interval, the
+P-gradient local action is the finite sum
+  <B_P,φ>
+    = Σ_(k,m)∈I a_(k,m)(P)
+       Σ_(γ in supp(φ)) <B_(k,m,γ),φ>,
+with the actual residue/multiplicity and completion correction for
+the chosen AHVR response inserted before summation.
+
+The formula makes clear why the m>0 channels are not positive
+measures: they act on derivatives of φ and on principal-value
+integrals of φ^(m).
+
+## 37. BX — local finiteness of zero ordinates under an entire completion
+
+Let Xi be a nonzero entire function and define
+  Z_Xi := {ρ∈C : Xi(ρ)=0}.
+
+For every compact K⊂C, the set Z_Xi∩K is finite.
+
+Proof: zeros of a nonzero holomorphic function are isolated. If
+Z_Xi∩K were infinite, compactness would give an accumulation point
+ρ_*∈K. The identity theorem would force Xi≡0, contradiction.
+
+Under the classical RH location input for the nontrivial zeros of
+the completed zeta function, every nontrivial zero is
+  ρ=1/2+iγ.
+For a compact ordinate interval J, the set
+  {γ : 1/2+iγ ∈ Z_Xi, γ∈J}
+is finite by applying the preceding result to the compact segment
+{1/2+it:t∈J}.
+
+Consequently, for a fixed compactly supported test φ, only finitely
+many critical-line zero ordinates meet supp(φ). The sum of their
+local principal-part distributions is therefore a finite sum.
+
+This proves local finiteness of the atomic/principal-value zero
+contribution. It does not by itself control:
+- the holomorphic remainder of the logarithmic derivative on the
+  full support of φ;
+- the limit of finite-prime approximants to that remainder;
+- tails from zeros outside the compact support after a noncompact
+  transform is applied;
+- uniformity as the support of φ expands.
+
+Those are separate convergence obligations.
+
+## 38. CORRECTION — exact moment adapter versus spectral boundary bridge
+
+The source inspection in §8 and §17 permits a sharper separation.
+
+For each fixed finite shift lambda_k=2k+3 and logarithmic order m,
+the right-half-plane arithmetic identity is already present in the
+AHVRPrimeMoments source:
+
+  iteratedDeriv m (eulerGermValue χ) w
+    = iteratedDeriv m (eulerCorrection χ) w
+      - (-1)^m primePowerMoment χ m w,
+
+for Re(w)>1, with the stated primitive-character hypotheses.
+
+Also,
+  primePowerMoment χ m w
+is the absolutely convergent Dirichlet series with coefficient
+  Complex.log(n)^m * χ(n) * Λ(n).
+
+Thus substituting w=s+lambda_k and taking a finite sum over the
+finite support of grad(P) is an exact source-level adapter in the
+common half-plane Re(s+lambda_k)>1. It is not a new analytic
+conjecture and does not require a zero-counting theorem.
+
+The genuinely open content begins after this identity:
+1. continue/translate the response to the appropriate critical
+   boundary for each shifted channel;
+2. identify its local zero principal parts with the distribution
+   in §§29–36, including completion and pole terms;
+3. prove convergence of the actual finite-prime/Taylor approximants
+   against the chosen test space;
+4. combine the finite channels and determine the resulting
+   P-dependent distribution.
+
+Therefore WX-04a (right-half-plane moment adapter) is BX/source-derived
+and should not be counted as an independent mathematical WX.
+The shifted boundary and test-functional convergence remain open under
+WX-05, WX-06 and WX-08.
+
+This correction does not change the generalized parent WX count,
+because the right-half-plane adapter was a sub-obligation inside the
+existing shifted-channel work package.
+
+## 39. Revised evidence boundary
+
+Additional BX on-paper results:
+- explicit higher-order test-function action of each local
+  logarithmic-derivative channel;
+- local finiteness of critical-line zero ordinates for a nonzero
+  entire completion;
+- exact right-half-plane shifted moment adapter inherited from
+  AHVRPrimeMoments by finite substitution.
+
+Still not established:
+- global distributional boundary convergence of the AHVR approximants;
+- completion/pole correction transport in every required channel;
+- equality of the P-gradient distribution with any positive
+  zero-counting measure;
+- relation-sensitive P-boundary admission;
+- generalized differential-arithmetic PNT for irrational phases.
+
+No Lean compilation, worker submission, or A-Tier verification is
+claimed for these sections.
+
+Remaining WX endpoints: 10
