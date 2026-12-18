@@ -19,7 +19,7 @@ No source file contains sorry, admit, axiom, or an unapproved conjectural provid
 | ID | Module | Prepared content | Remaining source obligation |
 |---|---|---|---|
 | A1 | A1EulerHomogeneous.lean | Direct adapter to pinned Mathlib MvPolynomial.IsHomogeneous.sum_X_mul_pderiv | Static import/build check |
-| A2 | A2BellJets.lean | Complete exponential Bell polynomial recurrence; first two values | Prove recurrence gives analytic derivative-composition identity |
+| A2 | A2BellJets.lean | Total Bell-sequence recurrence contract; canonical sequence and first values remain to be constructed | Prove recurrence gives analytic derivative-composition identity |
 | A3 | A3FiniteGramRiesz.lean | Weighted finite Gram matrix, feature quadratic, matrix quadratic, Riesz coordinate data | Prove sum-of-squares expansion; derive positive definiteness from feature independence; solve G c = h |
 | A4 | A4DirichletSeriesJets.lean | Logarithmic coefficient sequence and weighted summability interface | Complete LSeries_iteratedDeriv adapter and termwise derivative theorem |
 | A5 | A5ExponentialLogSeparation.lean | Finite exponential-polynomial row and distinct-exponent predicate | Prove decay limit and finite leading-term descent |
