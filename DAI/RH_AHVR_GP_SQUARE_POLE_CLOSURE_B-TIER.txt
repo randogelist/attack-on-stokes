@@ -757,3 +757,271 @@ Updated focused-parent register:
   WX-02 open nested provider subbridge.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+19. CORRECTED SOLOBOLO–AHVR ZERO-SAMPLED FOURIER–LAPLACE GRAM
+================================================================================
+
+This section replaces the unsupported direct Gram equality proposed
+earlier. It constructs a genuine Hilbert-space sampling map from the
+SOLOBOLO Fourier–Laplace basis to the AHVR principal zero-ordinate
+family. It does NOT identify the SOLOBOLO Gram with the AHVR zero Gram.
+
+19.1 SOLOBOLO BASIS AND FOURIER–LAPLACE TRANSFORM
+
+In logarithmic coordinates,
+  H_S = L^2((0,infinity), dt/(exp(t)-1)),
+  f_(r,a)(t)=t^(r+1) exp(-a*t)/sqrt((2r+2)!),
+  r,a>=0.
+
+Since
+  1/(exp(t)-1)=sum_(n>=1) exp(-n*t),
+the SOLOBOLO inner product is
+  G_S((r,a),(q,b))
+    =sum_(n>=1) integral_0^infinity
+       f_(r,a)(t) f_(q,b)(t) exp(-n*t) dt.
+
+For each n>=1 define
+  F_(r,a,n)(t)
+    = 1_[0,infinity)(t) f_(r,a)(t) exp(-n*t/2).
+
+With Fourier convention
+  Fhat(gamma)=integral_R F(t) exp(-i*gamma*t) dt,
+the Gamma integral gives
+  Fhat_(r,a,n)(gamma)
+    = (r+1)! /
+      (sqrt((2r+2)!)*(a+n/2+i*gamma)^(r+2)).
+
+Plancherel therefore yields
+  G_S((r,a),(q,b))
+    =(1/(2*pi))*sum_(n>=1) integral_R
+       Fhat_(r,a,n)(gamma)
+       conjugate(Fhat_(q,b,n)(gamma)) d gamma.
+
+This is the continuous Lebesgue-frequency representation of the
+SOLOBOLO Gram. Its spectral measure is Lebesgue measure, not the
+AHVR zero-counting measure.
+
+19.2 ACTUAL AHVR ZERO-ORDINATE FAMILY
+
+For the principal character, the inspected AHVRPNT source supplies
+a character witness with an indexed ordinate family
+  gamma : ι -> R
+and reference summability
+  sum_i 1/(1+gamma(i)^2) < infinity.
+
+The actual AHVRPNT endpoint is
+  zeroCountingMeasure_from_primePowers
+under ArithmeticHilbertVectorResolvent. Its spectral statistic is
+the zero-ordinate sum
+  zeroStatistic(chi,f)=sum_i f(gamma(i))
+for compactly supported continuous tests f.
+
+Define the rational test
+  Phi_(r,a;q,b)(gamma)
+    := sum_(n>=1)
+       Fhat_(r,a,n)(gamma)
+       conjugate(Fhat_(q,b,n)(gamma)).
+
+For fixed r,a,q,b this series converges absolutely and locally
+uniformly. Indeed, writing A=a+n/2 and B=b+n/2, each term is bounded
+by a constant times
+  (A^2+gamma^2)^(-(r+2)/2)
+  (B^2+gamma^2)^(-(q+2)/2).
+
+The elementary inequality, for n>=1 and gamma real,
+  n*sqrt(1+gamma^2) <= 6*(n^2/4+gamma^2)
+gives a summable majorant. In particular there is C_(r,a,q,b)
+such that
+  |Phi_(r,a;q,b)(gamma)|
+    <= C_(r,a,q,b)/(1+gamma^2).
+
+Hence the AHVR reference summability gives absolute convergence of
+  Q_AHVR((r,a),(q,b))
+    := sum_i Phi_(r,a;q,b)(gamma(i))
+    = sum_i sum_(n>=1)
+       Fhat_(r,a,n)(gamma(i))
+       conjugate(Fhat_(q,b,n)(gamma(i))).
+
+This defines a positive semidefinite Hermitian Gram:
+  sum_(u,v) c_u conjugate(c_v) Q_AHVR(u,v)
+    = sum_i sum_(n>=1)
+       |sum_u c_u Fhat_(u,n)(gamma(i))|^2 >= 0.
+
+19.3 STRICT POSITIVITY ON FINITE DISTINCT SOLOBOLO INDICES
+
+Take a finite set E of distinct pairs (r,a). Suppose c_(r,a)
+is not identically zero. Fix n=1 and consider the rational function
+  R(z)=sum_((r,a) in E)
+       c_(r,a)*(r+1)!/
+       (sqrt((2r+2)!)*(a+1/2+i*z)^(r+2)).
+
+For different a the poles are distinct. For fixed a, different r
+give different pole orders. Principal-part comparison therefore
+shows that these rational functions are linearly independent:
+  R is not identically zero.
+
+A nonzero rational function has only finitely many real zeros.
+The principal Riemann-zeta zero family has infinitely many distinct
+ordinates. Therefore there exists an AHVR ordinate gamma(i) with
+R(gamma(i)) != 0.
+
+The corresponding n=1 summand in the quadratic form is positive.
+Thus
+  Q_AHVR|_E is strictly positive definite.
+
+This proves that the finite SOLOBOLO rational Fourier–Laplace test
+family has a faithful sampled realization on the principal AHVR
+zero-ordinate set, subject to the source witness enumerating the
+nontrivial zero ordinates and the standard infinitude of distinct
+zeta-zero ordinates.
+
+This is a genuine injective finite-family sampling map. It is not an
+isometry from H_S and does not imply equality of the two Grams.
+
+19.4 RELATION TO THE AHVR POISSON WEAK-LIMIT THEOREM
+
+The source theorem
+  AHVR.PrimeReconstruction.poisson_spectrum_weak_limit
+proves weak convergence for continuous compactly supported tests.
+
+The rational tests Phi_(r,a;q,b) are not compactly supported, although
+they satisfy the decay estimate O((1+gamma^2)^(-1)). The zero-side
+sum is absolutely convergent by reference summability.
+
+To pass the AHVR prime-statistic weak limit from compact cutoffs
+Phi*chi_R to Phi itself, one additionally needs a uniform-in-cutoff
+tail estimate for the finite-X weighted prime statistics. The
+existing compact-test theorem alone does not supply this estimate.
+
+Thus the following is OPEN:
+  AHVR_RATIONAL_TEST_EXTENSION:
+    extend the AHVR prime-to-zero weak limit to the finite rational
+    test family Phi_(r,a;q,b), proving uniform tail control and
+    interchanging the X->infinity and R->infinity limits.
+
+19.5 EXACT CORRECTION TERMS THAT MUST BE RETAINED
+
+The inspected AHVRPrimeMoments source defines
+  completionCorrection(chi,s)
+    = (if q=1 then s^(-1) else 0)
+      + log(q/pi)/2
+      + digamma((s+parity)/2)/2,
+
+and
+  eulerCorrection(chi,s)
+    = completionCorrection(chi,s)
+      + (if q=1 then 1/(s-1) else 0).
+
+For the principal character, correctedPrimeSum also subtracts the
+finite interval integral
+  integral_(1 to X) u^(-s) du,
+whose limit on Re(s)>1 is 1/(s-1).
+
+The exact derivative identity is
+  iteratedDeriv(k,eulerGermValue chi,s)
+    = iteratedDeriv(k,eulerCorrection chi,s)
+      - (-1)^k primePowerMoment(chi,k,s).
+
+Therefore any explicit-formula comparison for the rational tests
+must retain:
+  (i) conductor term log(q/pi)/2;
+  (ii) digamma / Gamma-factor derivatives;
+  (iii) principal-character s^(-1) completion term;
+  (iv) principal pole compensator 1/(s-1);
+  (v) the finite prime cutoff integral and its limiting correction;
+  (vi) prime-power rather than prime-only coefficients.
+
+No correction term is declared zero without a separate calculation.
+
+19.6 WHAT THIS TRANSFER DOES AND DOES NOT ACHIEVE
+
+Achieved on paper:
+  - exact SOLOBOLO Fourier–Laplace basis;
+  - exact continuous Plancherel representation of the SOLOBOLO Gram;
+  - actual AHVR zero-sampled rational Gram definition;
+  - absolute convergence from the AHVR reference summability;
+  - finite strict positivity / injective sampling on distinct (r,a)
+    indices, using infinitely many distinct principal zero ordinates.
+
+Not achieved:
+  - equality of the SOLOBOLO Gram and the AHVR zero-sampled Gram;
+  - extension of the AHVR prime-statistic weak limit to the noncompact
+    rational tests;
+  - exact explicit-formula identity with all corrections evaluated;
+  - transport of the polynomial evaluation ideal or P-functional
+    gradient through the sampling map;
+  - any square-pole residue cancellation.
+
+The zero-sampled Gram is a new positive spectral carrier, not a
+replacement for the SOLOBOLO Gram. Its value is that it provides a
+faithful finite-dimensional AHVR zero-space realization of the
+rational Fourier–Laplace test family, without asserting a false
+measure identification.
+
+================================================================================
+20. UPDATED SOLOBOLO / AHVR SUBBRIDGE REGISTER
+================================================================================
+
+SOLOBOLO_AHVRPNT_FOURIER_LAPLACE_GRAM_TRANSFER is refined into:
+
+  SL-01  SOLOBOLO Fourier–Laplace transform.
+         Derived on paper.
+
+  SL-02  AHVR zero-sampled rational Gram convergence.
+         Derived on paper from reference summability.
+
+  SL-03  Strict finite sampled Gram / injectivity.
+         Derived on paper, using infinitely many distinct principal
+         zeta-zero ordinates.
+
+  SL-04  Extension of AHVR compact-test weak convergence to the
+         rational noncompact test family, with uniform tail control.
+         WX sub-obligation.
+
+  SL-05  Exact explicit-formula correction identity for the sampled
+         Gram, retaining conductor, Gamma, principal-pole and
+         prime-power terms.
+         WX sub-obligation.
+
+  SL-06  Transport of the P-functional polynomial evaluation and
+         square-pole residues through the sampled representation.
+         WX sub-obligation; not implied by Gram positivity.
+
+The focused parent terminal WX remains:
+  WX-01 RH_TO_AHVR_FINITE_SQUARE_POLE_ADMISSION.
+
+The SL-04 through SL-06 items are nested provider obligations, not
+additional independent CX assumptions in the conditional theorem.
+
+================================================================================
+21. SOURCE AUDIT / EVIDENCE BOUNDARY
+================================================================================
+
+Actual source audit:
+  secondgen/PreLean/AHVRPNT_INTERFACE_AUDIT.md.
+
+Pinned AHVRPNT source root:
+  LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/
+    project/src/AHVRPrimeArithmetic.lean
+    project/src/AHVRPrimeMoments.lean
+    project/src/AHVRPrimeResponse.lean
+    project/src/AHVRPrimeSpectral.lean
+    project/src/AHVRPNT.lean
+
+Relevant declarations:
+  AHVR.PrimeReconstruction.poisson_spectrum_weak_limit
+  AHVR.PrimeReconstruction.primePowerMoment_summable_norm
+  AHVR.PrimeReconstruction.eulerGerm_iteratedDeriv_eq_primePowerMoment
+  AHVR.PrimeReconstruction.primeMomentResponse_eq_taylorResponse
+  AHVR.zeroCountingMeasure_from_primePowerMoments
+
+The actual capstone requires ArithmeticHilbertVectorResolvent.
+The Poisson weak-limit theorem is for C_c(R,R) tests. The rational
+test extension in Section 19.4 is not an existing source theorem.
+
+No Lean execution, worker submission, kernel verification, or evidence
+promotion is claimed for Sections 19–21.
+
+Remaining WX endpoints: 1
