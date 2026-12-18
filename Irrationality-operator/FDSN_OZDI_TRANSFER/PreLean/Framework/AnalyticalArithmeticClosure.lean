@@ -74,9 +74,9 @@ theorem RHQQRHToPFA_iff_RHToPFA :
     RHQQRHToPFA ↔ RHToPFA := by
   constructor
   · intro h I hRH
-    exact h I hRH I.finiteArithmetic (cofinalQQRH_of_RH hRH) I.finiteArithmetic
+    exact h I hRH (cofinalQQRH_of_RH hRH) I.finiteArithmetic
   · intro h I hRH hCofinal
-    exact h I hRH
+    exact h I hRH I.finiteArithmetic
 
 /-- The corresponding conditional numerical endpoint. -/
 def RHToOZDI : Prop :=
@@ -89,7 +89,7 @@ theorem RHToPFA_iff_RHToOZDI :
   constructor
   · intro h I hRH
     exact (FDSNOZDITransfer.PreLean.ozdi_iff_functionalAnnihilation).2
-      (h I hRH (cofinalQQRH_of_RH hRH) I.finiteArithmetic)
+      (h I hRH I.finiteArithmetic)
   · intro h I hRH
     exact (FDSNOZDITransfer.PreLean.ozdi_iff_functionalAnnihilation).1
       (h I hRH I.finiteArithmetic)
