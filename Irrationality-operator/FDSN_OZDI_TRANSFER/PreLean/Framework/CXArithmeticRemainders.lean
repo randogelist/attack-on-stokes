@@ -1,94 +1,60 @@
-import FDSN_OZDI_TRANSFER.PreLean.Spine.PrimePowerAdmission
+import FDSN_OZDI_TRANSFER.PreLean.Spine.RHInterface
 import FDSN_OZDI_TRANSFER.PreLean.Framework.MomentPrimeRecovery
 
 /-!
-# Minimal explicit CX register for P-admission arithmetic closure
+# Explicit CX register for conditional P-admission arithmetic closure
 
-The canonical principal von-Mangoldt moment family is used here, rather
-than an arbitrary moment family. Moment-to-prime coefficient recovery is
-derived from the existing Dirichlet-series uniqueness source theorem.
-The nonzero-minimal-relation contradiction uses the exact FDSN prime-row
-independence interface; no arbitrary-relation gradient-separation claim
-is made.
+Only the two unresolved arithmetic bridges are postulated:
+1. classical RH implies relation-sensitive canonical moment annihilation;
+2. the OZDI prime rows are linearly independent.
 
-Only the relation-sensitive moment-annihilation bridge and the prime-row
-linear-independence input remain conjectural in this branch.
+Moment reconstruction, Dirichlet coefficient recovery and the
+minimal-relation contradiction are derived in the imported modules.
 -/
 
 noncomputable section
 
 namespace FDSNOZDITransfer.PreLean.CXArithmeticRemainders
 
-open FDSNOZDITransfer.PreLean.SelectedAX
-open FDSNOZDITransfer.PreLean.PrimePowerMoments
-open FDSNOZDITransfer.PreLean.PrimePowerAdmission
+open FDSNOZDITransfer.PreLean
 open FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
 open FDSNOZDIPrimeLift
 open CX01OZDI
 
-/-- The concrete canonical logarithmic von-Mangoldt moment family. -/
-def canonicalMomentFamily : PrincipalMomentFamily :=
-  canonicalPrincipalMomentData.moment
+/-- The concrete logarithmic von-Mangoldt moment family. -/
+abbrev canonicalMomentData : PrincipalAHVRMomentData :=
+  canonicalPrincipalMomentData
 
-/-- The finite-moment reconstruction is derived from the pointwise
-L-series term identity and finite Fubini, both already established in
-AHVRMomentInterchange. -/
+/-- Finite-moment reconstruction follows from the pointwise L-series
+term identity and finite interchange. -/
 theorem canonicalMomentReconstruction :
-    PGradientMomentReconstruction canonicalPrincipalMomentData := by
+    PGradientMomentReconstruction canonicalMomentData := by
   apply pGradientMomentReconstruction_of_finite_interchange
-    canonicalPrincipalMomentData
+    canonicalMomentData
   · exact pointwiseIdentity_of_rowIdentities
       singleRowTermIdentity_derived
       predecessorCoefficientIdentity_derived
   · exact finiteMomentFubini_of_summability
       principalMomentSummability_derived
 
-/-- CX-PFA-01: classical RH, its derived cofinal QQRH scales, and the
-finite arithmetic inputs annihilate every numerical relation's canonical
-P-gradient logarithmic prime-power moment transform. -/
-axiom cx_cofinalQQRH_to_canonical_moment_annihilation :
-  CofinalQQRHToMomentAnnihilation canonicalMomentFamily
+/-- Existing selected classical RH input. -/
+axiom cx_classicalRH : ClassicalRH
 
-/-- Moment annihilation recovers the prime coefficients for the
-canonical moment family. This is derived from the existing L-series
-injectivity theorem, the proved finite-moment reconstruction, and
-nonvanishing of von Mangoldt at primes. -/
-theorem canonical_moment_annihilation_to_prime_coefficients :
-    MomentAnnihilationToPrimeCoefficients canonicalMomentFamily := by
-  intro P hP hMoment q hq
-  have hAdmission : ∀ s : ℂ, 1 < s.re →
-      pGradientMomentCombination canonicalPrincipalMomentData P s = 0 := by
-    intro s hs
-    have h := hMoment s
-    simpa [gradientMomentTransform, canonicalMomentFamily,
-      pGradientMomentCombination] using h
-  have hDirichlet :=
-    dirichletCoeff_zero_of_single_relation_moment_admission
-      canonicalPrincipalMomentData canonicalMomentReconstruction
-      P hP hAdmission hq.ne_zero
-  have hLambda :
-      (ArithmeticFunction.vonMangoldt q.val : ℂ) ≠ 0 := by
-    rw [ArithmeticFunction.vonMangoldt_apply_prime hq]
-    exact_mod_cast
-      (ne_of_gt (Real.log_pos (by exact_mod_cast hq.one_lt)))
-  have hmul :
-      (ArithmeticFunction.vonMangoldt q.val : ℂ) *
-        coefficient P (q.val - 1) = 0 := by
-    simpa [pGradientDirichletCoeff] using hDirichlet
-  exact (mul_eq_zero.mp hmul).resolve_left hLambda
+/-- CX-PFA-01: classical RH forces every numerical relation's
+canonical P-gradient von-Mangoldt moment transform to vanish on
+the absolute-convergence half-plane. -/
+axiom cx_rh_to_canonical_moment_annihilation :
+  ClassicalRH → RelationImpliesMomentAnnihilation canonicalMomentData
 
-/-- CX-PFA-02: prime-row linear independence for the concrete OZDI
-arithmetic rows. The minimal-relation receiver uses this directly. -/
-axiom cx_ozdi_prime_rows_independent :
-  FDSNOZDIPrimeLift.PrimeRowsIndependent
+/-- CX-PFA-02: linear independence of the OZDI prime-coordinate rows. -/
+axiom cx_ozdi_prime_rows_independent : PrimeRowsIndependent
 
-#check canonicalMomentFamily
+#check canonicalMomentData
 #check canonicalMomentReconstruction
-#check cx_cofinalQQRH_to_canonical_moment_annihilation
-#check canonical_moment_annihilation_to_prime_coefficients
+#check cx_classicalRH
+#check cx_rh_to_canonical_moment_annihilation
 #check cx_ozdi_prime_rows_independent
 
 #print axioms canonicalMomentReconstruction
-#print axioms canonical_moment_annihilation_to_prime_coefficients
 
 end FDSNOZDITransfer.PreLean.CXArithmeticRemainders
