@@ -4591,3 +4591,201 @@ result is claimed. No Lean compilation, worker submission, kernel
 audit or evidence promotion is claimed.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+42. CROSS-INFERENCE — CANONICAL PNT-DAI CONDITIONAL RECEIVER AND THE SCALAR-CHARACTER FIREWALL
+================================================================================
+
+This section reconciles the P-native scalar-character investigation
+with the existing canonical target:
+  DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt
+and its Lean receiver:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/
+    PNTDAIConditionalClosure.lean
+
+42.1 EXACT DOWNSTREAM CONDITIONAL CHAIN
+
+The canonical PNT-DAI receiver has the following structure.
+
+For a finite polynomial relation P:
+  a_(k,m)(P)=partial_(k,m)P(Z),
+  b_P(n-1)=sum_(k,m) a_(k,m)(P)
+       (-log n)^m/n^(2k+3),
+
+and:
+  M_P(s)=sum_(n>=2)Lambda(n)b_P(n-1)n^(-s).
+
+The receiver accepts relation-sensitive moment annihilation:
+  Relation(P)
+    -> pGradientMomentCombination(D,P,s)=0
+       for every Re(s)>1.
+
+With the exact principal moment reconstruction:
+  pGradientMomentCombination(D,P,s)=M_P(s),
+
+we obtain:
+  M_P(s)=0 for Re(s)>1.
+
+The exact Dirichlet-series coefficient recovery then gives:
+  Lambda(n)b_P(n-1)=0 for every n>=2.
+
+At primes:
+  Lambda(p)=log p !=0,
+so:
+  b_P(p-1)=0 for every prime p.
+
+The finite prime-row independence theorem then gives:
+  a_(k,m)(P)=0 for every coordinate in the finite support.
+
+For a minimal nonzero polynomial relation, this contradicts the
+minimal-degree gradient lemma.
+
+Thus the exact conditional receiver is:
+  Relation-sensitive PNT-DAI moment admission
+  + exact moment reconstruction
+  + coefficient summability
+  + prime-row independence
+  -> OZDI.
+
+42.2 WHAT THE EXISTING LEAN MODULE ACTUALLY ASSUMES
+
+Source:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/
+    PNTDAIConditionalClosure.lean
+
+Its definition is:
+  PNT_DAI(D) := PNT_DAI_RELATION_MOMENT_ADMISSION(D).
+
+The theorem:
+  ozdi_of_PNT_DAI
+takes as explicit arguments:
+  - hReconstruction;
+  - hSummable;
+  - hRows;
+  - hPNT_DAI.
+
+It derives OZDI from these arguments. It does not derive hPNT_DAI
+from classical RH, generalized PNT, AHVRPNT, or a zero-correlation
+hypothesis.
+
+The wrapper is a valid conditional composition. The substantive
+analytical admission remains external.
+
+42.3 CORRECTION — DO NOT MAKE SCALAR-CHARACTER INJECTIVITY THE
+MANDATORY PNT-DAI SUBGOAL
+
+The unrestricted scalar condition:
+  C_P!=0 -> L_0(C_P)!=0
+is itself the full numerical algebraic-independence target. It is
+therefore not a useful intermediate lemma for the PNT-DAI route.
+
+The PNT-DAI route has a different and more structured analytical
+target:
+  Relation(P) -> M_P(s)=0 on Re(s)>1.
+
+This is still a very strong relation-sensitive statement, but it
+is the exact output needed by the prime-power coefficient receiver.
+It should be pursued through the PNT-DAI moment/spectral construction,
+not by attempting to prove arbitrary injectivity of the scalar
+character on the whole convolution algebra.
+
+The scalar-character analysis remains useful as a diagnostic:
+it explains why generic FDSP2 convolution algebraic independence
+cannot by itself prove numerical OZDI. It is not a mandatory
+intermediate theorem in the PNT-DAI conditional chain.
+
+42.4 REQUIRED ANALYTICAL PROVIDER
+
+The central theorem to develop is:
+
+  CX_PNT -> RelationImpliesMomentAnnihilation(D).
+
+The proof must:
+  - start with an arbitrary finite numerical polynomial relation P(Z)=0;
+  - retain its evaluated gradient coefficients a_(k,m)(P);
+  - identify the exact P-dependent prime-power/moment test;
+  - use the selected PNT/zero/spectral assumptions with explicit
+    uniformity and convergence hypotheses;
+  - prove the resulting transform vanishes on an open half-plane;
+  - avoid assuming coefficient vanishing, OZDI, or scalar-character
+    injectivity at the outset.
+
+A generic estimate for sum Lambda(n) or a fixed-test AHVR weak
+convergence theorem is not enough. The estimate must retain the
+P-dependent linear combination and its relation constraint.
+
+42.5 RELATION TO THE PFA / AHVR ROOT EDGES
+
+There are now two possible providers for the same numerical receiver:
+
+  PFA route:
+    Relation(P) -> H_P has the required annihilation/removability.
+
+  PNT-DAI route:
+    Relation(P) -> M_P(s) identically zero on Re(s)>1.
+
+The exact all-natural PFA and Mangoldt transforms are related by
+their coefficient definitions, but a theorem transferring one
+relation-sensitive admission to the other still requires its
+specified convergence and analytic continuation hypotheses.
+
+The determinant-weighted AHVR representation is an optional
+spectral donor. It is RH-conditional and does not by itself provide
+the relation-sensitive PNT-DAI admission.
+
+42.6 TEN-OBLIGATION SUBSPINE — PNT-DAI RELATION-SENSITIVE ADMISSION
+
+42.6.01 FIX FINITE RELATION:
+  take arbitrary P with P(Z)=0 and finite support.
+
+42.6.02 MINIMAL GRADIENT:
+  retain a_P and the nonzero-gradient consequence when P is minimal.
+
+42.6.03 DEFINE PRINCIPAL MOMENT DATA:
+  specify D and every normalization/sign convention.
+
+42.6.04 IDENTIFY THE P-GRADIENT MOMENT:
+  express pGradientMomentCombination(D,P,s) exactly.
+
+42.6.05 RECONSTRUCT MANGOLDT TRANSFORM:
+  prove equality with M_P(s), including finite Fubini and summability.
+
+42.6.06 STATE THE PNT INPUT:
+  list CX_PNT components and exact test-function/phase uniformity.
+
+42.6.07 DERIVE RELATION-SENSITIVE VANISHING:
+  prove P(Z)=0 forces the P-dependent moment combination to vanish
+  for every s in an open half-plane.
+
+42.6.08 APPLY DIRICHLET UNIQUENESS:
+  recover Lambda(n)b_P(n-1)=0 coefficientwise.
+
+42.6.09 APPLY PRIME-ROW RECEIVER:
+  infer a_P=0 from the prime coefficients.
+
+42.6.10 CONTRADICT MINIMALITY:
+  conclude OZDI through the existing conditional receiver.
+
+42.7 EVIDENCE AND STATUS FIREWALL
+
+On-paper / source-present downstream:
+  - moment annihilation -> Dirichlet coefficient vanishing;
+  - prime specialization removes Lambda(p);
+  - prime-row independence detects a nonzero minimal gradient;
+  - minimality contradiction;
+  - conditional OZDI receiver source exists.
+
+Not established by this section:
+  - CX_PNT -> relation-sensitive moment annihilation;
+  - actual external AHVRPrimeMoments source-instance integration;
+  - new native verification of the current PNT-DAI source revision.
+
+The existing PNT-DAI worker submission and the historical
+FDSN_OZDI_TRANSFER structural work-pass have separate immutable
+source/target bindings. Neither is evidence for the missing
+analytical admission.
+
+No unconditional OZDI conclusion is claimed.
+
+Remaining WX endpoints: 2
