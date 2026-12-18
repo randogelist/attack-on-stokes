@@ -2,6 +2,7 @@ import FDSN_OZDI_PRIME_LIFT.Equivalence
 import FDSN_OZDI_TRANSFER.PreLean.AX_main
 import FDSN_OZDI_TRANSFER.PreLean.Framework.FDSP2PrimeRowSlice
 import FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentAdapter
+import FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentInterchange
 
 /-!
 # OZDI analytical-arithmetic closure — PreLean parent checkpoint
@@ -34,6 +35,7 @@ open NumberTheory.FrontdoorSpecialisation2.Hyper
 open FDSNOZDITransfer.PreLean
 open FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.FDSP2PrimeRowSlice
 open FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
+open FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
 
 /-- All named framework inputs for the parent closure.
 
@@ -58,8 +60,16 @@ structure Inputs where
   selectedSliceIdentity :
     SelectedSliceWeightIdentity base code dilation
   principalMoments : PrincipalAHVRMomentData
-  momentReconstruction :
-    PGradientMomentReconstruction principalMoments
+  pointwiseMomentIdentity : PGradientPointwiseTermIdentity
+  finiteMomentInterchange :
+    PGradientFiniteMomentInterchange principalMoments
+
+/-- The AHVR moment reconstruction is obtained from the two
+separate finite-sum obligations carried by the framework input. -/
+theorem moment_reconstruction (I : Inputs) :
+    PGradientMomentReconstruction I.principalMoments :=
+  pGradientMomentReconstruction_of_finite_interchange
+    I.principalMoments I.pointwiseMomentIdentity I.finiteMomentInterchange
 
 /-- The actual parent checkpoint: derive the canonical P-functional
 boundary receiver from RH, the cofinal angular-scale representation,
