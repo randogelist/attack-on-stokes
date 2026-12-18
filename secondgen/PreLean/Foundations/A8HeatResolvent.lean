@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -62,5 +63,27 @@ theorem transfer_positive_ray (μ : Measure ℝ)
   unfold ScalarLaplaceKernelTarget
   rw [hμ]
   exact h
+
+private theorem exponent_re_bound (z : ℂ) {x : ℝ} (hx : 0 ≤ x) (hx1 : x ≤ 1) :
+    (-(1 - z * (x : ℂ))).re ≤ -(1 - ‖z‖) := by
+  rw [Complex.neg_re, Complex.sub_re, Complex.one_re]
+  apply neg_le_neg
+  apply sub_le_sub_left
+  apply (Complex.re_le_norm _).trans
+  rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hx]
+  exact mul_le_of_le_one_right (norm_nonneg _) hx1
+
+theorem laplace_majorant (z : ℂ) (x t : ℝ) : LaplaceMajorantTarget z x t := by
+  intro hx hx1 ht _
+  rw [Complex.norm_exp, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+    mul_zero, sub_zero]
+  exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (exponent_re_bound z hx hx1) ht)
+
+theorem lebesgue_laplace (z : ℂ) (x : ℝ) : LebesgueLaplaceTarget z x := by
+  intro hx hx1 hz
+  have ha : (-(1 - z * (x : ℂ))).re < 0 :=
+    (exponent_re_bound z hx hx1).trans_lt (neg_neg_of_pos (sub_pos.mpr hz))
+  rw [integral_exp_mul_complex_Ioi ha]
+  simp [div_eq_mul_inv]
 
 end Secondgen.Foundations.A8
