@@ -40,9 +40,7 @@ reduces to the injective-Fin theorem.
    `coefficientField` and `Ambient` expressions.
 3. The cardinal simplification from `Cardinal.mk (Fin n)` to
    `(n : Cardinal)`.
-4. The finite-set equivalence API and injectivity proof in the
-   finite-subset corollary.
-5. Lake registration and import resolution against the pinned Mathlib
+4. Lake registration and import resolution against the pinned Mathlib
    4.33 dependency.
 
 No placeholder axiom, `sorry`, or `admit` is intentionally introduced.
