@@ -1,6 +1,7 @@
 import Mathlib.Data.Rat.Cast.Defs
 import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.NormNum
 
 /-!
 # Apéry arithmetic anchor
