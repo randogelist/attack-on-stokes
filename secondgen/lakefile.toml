@@ -108,5 +108,10 @@ roots = []
 globs = [
   "PreLean.Spine.Admission.PAHVRGerm",
   "PreLean.Spine.Admission.PAHVRSeries",
+  "PreLean.Spine.Admission.PAHVRSeparation",
+  "PreLean.Spine.Admission.PAHVRTrace",
+  "PreLean.Spine.Admission.PAHVRWindow",
+  "PreLean.Spine.Admission.PAHVRFinite",
+  "PreLean.Spine.Admission.PAHVRKernel",
   "PreLean.Spine.Admission.PAHVRPNT",
 ]
