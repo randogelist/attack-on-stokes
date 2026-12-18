@@ -151,7 +151,7 @@ The theorem `strongKGRHAnalyticUpgrade_of_cofinal` gives C₀ → C₁.
 
 ## 5. Stage C₁ implies Stage B — weak polynomial KINGS cofinality
 
-If (\mathscr K_{F,L}) is holomorphic and zero-free on (\Re s>1/2), then its logarithmic derivative (D_{F,L}) is holomorphic near (s=1). Hence
+For each selected modulus, the C₁ certificate supplies a continued logarithmic derivative analytic at (s=1) and equal to the initial KINGS Dirichlet series for real (s>1). Restricting that analytic function to the real axis and multiplying by ((\sigma-1)) gives
 [
 \lim_{\sigma\downarrow1}(\sigma-1)D_{F,L}(\sigma)=0.
 ]
