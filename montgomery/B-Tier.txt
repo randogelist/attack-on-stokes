@@ -4778,3 +4778,29 @@ The SOLOBOLO Gram-increment formula likewise has no sign:
 
 All earlier all-natural formulas with an extra (-1)^m are superseded.
 
+
+
+======================================================================
+41. PFA / SOLOBOLOLO DIFFERENTIAL GRAM-TAIL RESOLVENT
+======================================================================
+
+For Re(s)>1 the common SOLOBOLO carrier gives
+  G_s(N)=<S^N psi_s,psi_s>=sum_(n>=N+1)n^(-s),
+where psi_s(x)=(-log x)^((s-1)/2)/sqrt(Gamma(s)).
+Its first difference is (N+1)^(-s).
+
+The associated resolvent
+  K_s(z)=sum_(N>=0)[G_s(N)-G_s(N+1)]/[1-z/(N+1)^2]
+satisfies
+  K_s(z)=sum_(n>=1)n^(-s)/(1-z/n^2)
+        =sum_(j>=0)z^j zeta(s+2j), |z|<1.
+Thus
+  H_P(z)=sum_(k,m)a_(k,m)(P)
+       [partial_s^m K_s(z)]_(s=2k+3).
+
+This is an exact all-natural representation of PFA through the
+SOLOBOLO Gram-tail resolvent. It is not the AHVR prime-response
+identity: the latter carries Lambda(n), while K_s carries unit
+coefficients. The explicit-formula transfer between these objects
+remains open, as does relation-sensitive square-pole cancellation.
+
