@@ -1,0 +1,408 @@
+TARGET: EMPORER_AHVRPNT_SHIFTED_ARITHMETIC_SPECTRAL_INTERTWINING
+BRANCH: main
+MODE: B_TIER
+PARENT: FDSN_OZDI_TRANSFER / OZDI_ANALYTICAL_ARITHMETIC_CLOSURE
+ROLE: analytical test-function attachment between P-gradient arithmetic and AHVRPNT
+STATUS: FRONTIER REDUCTION; exact arithmetic transform derived; spectral intertwining open
+EVIDENCE: source inspection and on-paper derivation only; no Lean execution or worker result
+NO P-ADMISSION CLAIM
+NO OZDI CLOSURE CLAIM
+
+# 1. Exact target
+
+Construct an explicit test-function / Fourier-coordinate representation for the
+P-gradient prime-power distribution, then identify that representation with an
+actual shifted AHVRPNT response and its zero-counting statistic.
+
+The target is not merely to encode C_c(R) by Fourier series. It must connect
+the actual P-gradient coefficients to the actual AHVRPNT prime-power response,
+with exact shifts, signs, normalizations, and limiting operations.
+
+Frozen endpoint:
+  EMPORER_AHVRPNT_SHIFTED_ARITHMETIC_SPECTRAL_INTERTWINING
+
+Proposed source layers:
+  A. P-gradient logarithmic arithmetic distribution.
+  B. Continuous Fourier/Laplace representation.
+  C. Emperor arithmetic-coordinate realization.
+  D. Shifted AHVRPNT prime-power response.
+  E. Test-function / zero-counting-measure intertwining.
+  F. Relation-sensitive annihilation (separate parent theorem; not assumed here).
+
+# 2. Canonical P-gradient data
+
+Use the canonical OZDI definitions; do not duplicate them in a consumer package.
+
+Index:
+  I := N x N.
+
+Arithmetic values:
+  Z_(k,m) := iteratedDeriv m riemannZeta (2*k+3).
+
+For a finite-support polynomial P over Q:
+  a_(k,m)(P) := evalZ (pderiv_(k,m) P).
+
+Natural-index coefficient:
+  b_P(N) :=
+    sum_(k,m) a_(k,m)(P)
+      * (-log(N+1))^m / (N+1)^(2*k+3).
+
+P-functional:
+  H_P(z) := sum_(N>=0) b_P(N)/(1-z/(N+1)^2).
+
+For n>=2, define the P-gradient prime-power coefficient:
+  c_P(n) := Lambda(n) * b_P(n-1).
+
+Equivalently:
+  c_P(n) =
+    Lambda(n) *
+    sum_(k,m) a_(k,m)(P) * (-log n)^m/n^(2*k+3).
+
+The support of P and its evaluated gradient is finite.
+
+# 3. Exact unconditional arithmetic transform
+
+Define, for Re(s)>1,
+  M_P(s) := sum_(n>=2) c_P(n) n^(-s).
+
+For m>=0, define the ordinary logarithmic von-Mangoldt moment
+  M_m(s) := sum_(n>=2) Lambda(n)(log n)^m n^(-s).
+
+Then, by finite support and absolute convergence,
+  M_P(s)
+    = sum_(k,m) a_(k,m)(P) (-1)^m M_m(s+2*k+3).
+
+This is an exact identity, not a conjectural PNT consequence.
+
+Reason:
+  (-1)^m (log n)^m = (-log n)^m,
+  and b_P(n-1) has denominator n^(2*k+3).
+
+Also:
+  M_m(s) = (-1)^m d^m/ds^m (-zeta'(s)/zeta(s))
+in the absolute-convergence half-plane, with the displayed sign convention.
+
+Absolute convergence:
+  Since P has finite support, each term in c_P(n) is bounded by
+  a fixed finite sum of Lambda(n) (log n)^M / n^(2*k+3).
+  Thus M_P(s) is absolutely convergent for Re(s)>1 (indeed the
+  denominator gives a larger initial convergence region). The proof should
+  use the weakest convenient half-plane and retain the actual bound.
+
+# 4. Logarithmic arithmetic distribution
+
+For sigma>1 define the finite complex measure
+  mu_(P,sigma) :=
+    sum_(n>=2) c_P(n) n^(-sigma) delta_(log n).
+
+It is finite because
+  sum_(n>=2) |c_P(n)| n^(-sigma) < infinity.
+
+Its Fourier transform, with convention
+  Fourier(mu)(t) := integral exp(-i*t*u) dmu(u),
+is exactly
+  Fourier(mu_(P,sigma))(t) = M_P(sigma+i*t).
+
+For f in C_c(R), set
+  fhat(xi) := integral_R f(t) exp(-i*t*xi) dt.
+
+Then Fubini is justified by
+  ||f||_L1 * sum_n |c_P(n)| n^(-sigma) < infinity,
+and gives the exact pairing
+  integral_R f(t) M_P(sigma+i*t) dt
+    = sum_(n>=2) c_P(n)n^(-sigma) fhat(log n).
+
+This identity is unconditional. It is the exact Fourier/Laplace bridge
+between the logarithmic prime-power coordinate log(n) and the continuous
+frequency variable t.
+
+Important: the identity uses a finite complex measure and an L1 test.
+No claim is made that the unweighted measure sum c_P(n) delta_(log n)
+is finite; it is generally only locally finite / distributional.
+
+# 5. P-functional square-pole receiver
+
+The P-functional can be written
+  H_P(z) = sum_(n>=1) b_P(n-1) n^2/(n^2-z).
+
+At z=N^2, its n=N summand has residue
+  Res_(z=N^2) H_P(z) = -N^2 b_P(N-1).
+
+The remaining terms are holomorphic locally after isolating this summand,
+under the established absolute-summability / normal-convergence package.
+
+Thus local boundedness of H_P near every positive square forces every
+b_P(N-1)=0. This is the existing boundary receiver mechanism.
+
+This receiver is not an input to the present child target. Proving it
+relation-sensitively for every P is the larger P-admission/OZDI-strength
+obligation and must not be hidden inside this file as a CX.
+
+# 6. What the existing AHVRPNT source actually supplies
+
+Pinned source donor inspected:
+  LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/
+
+Relevant modules:
+  AHVRPrimeArithmetic.lean
+  AHVRPrimeResponse.lean
+  AHVRPrimeGerm.lean
+  AHVRPrimeTaylor.lean
+  AHVRPrimeMoments.lean
+
+Relevant definitions and theorems:
+
+  responsePoint X t = (1/2 + width X) + i*t
+
+  weightedStatistic r f = pi^(-1) * integral_t f(t) r(t)
+
+  primePowerMoment chi m s
+    = sum'_n LSeries.term(logWeightedCoeff chi m) s n
+
+  logWeightedCoeff chi m n
+    = Complex.log(n)^m * chi(n) * Lambda(n)
+
+  primeMomentResponse chi a t
+    = sum'_m primeMomentTerm chi a t m
+
+  primeMomentResponse_eq_taylorResponse:
+    primeMomentResponse chi a t
+      = characterResponse chi (chart a t)
+
+  eulerGerm_iteratedDeriv_eq_primePowerMoment:
+    iteratedDeriv m (eulerGermValue chi) (2+i*t)
+      = iteratedDeriv m (eulerCorrection chi) (2+i*t)
+        - (-1)^m primePowerMoment chi m (2+i*t)
+
+  principal_zeroCountingMeasure_from_primePowerMoments:
+    weightedStatistic
+      (fun t => (primeMomentResponse principal (width X) t).re) f
+      -> zeroStatistic principal f
+    for every fixed f : C_c(R,R).
+
+The principal response uses the existing principal character / xi witness.
+The general characterwise theorem has an explicit ArithmeticHilbertVectorResolvent
+input. These scopes must not be conflated.
+
+The zero-counting theorem is a weak-convergence statement against each fixed
+compactly supported continuous real test function. It is not, by itself,
+a theorem about arbitrary P-dependent complex-valued test functions, moving
+tests, shifted logarithmic derivatives, or noncompact Fourier kernels.
+
+# 7. Exact mismatch that the new bridge must solve
+
+The P-gradient transform is
+  M_P(s) = sum_(k,m) a_(k,m)(P)(-1)^m M_m(s+2*k+3).
+
+The existing principal AHVRPNT moment is the unshifted moment
+  M_m(s) = sum_n Lambda(n)(log n)^m n^(-s),
+appearing in the Taylor expansion of the principal logarithmic-derivative
+response around 2+i*t.
+
+The P-gradient therefore requires a finite family of shifted channels
+  M_m(s+2*k+3),
+or, equivalently, a single weighted arithmetic coefficient sequence
+  Lambda(n)b_P(n-1).
+
+This weighted coefficient sequence is generally not the von-Mangoldt
+coefficient sequence of a Dirichlet character / ordinary Euler product:
+b_P(n-1) is a signed finite sum of logarithmic Dirichlet rows and is not
+known to be multiplicative.
+
+Consequently, no direct identification with the existing principal
+characterResponse or zeroStatistic follows merely by substituting the
+P-gradient coefficients into the principal AHVRPNT theorem.
+
+The central missing theorem is a genuine shifted-channel spectral
+intertwiner, not a relabelling of the existing principal response.
+
+# 8. Emperor: exact existing scope and proposed extension
+
+Existing source:
+  LeanCutout/Library/Modified-NSE-4330-v2/
+    file_000000005dd881f4a0f1e42ed9fb77e0-v1/src/
+
+Key source:
+  Emperor/Index.lean
+  Emperor/EuclideanMoments.lean
+  Emperor/Series.lean
+  Emperor/Frechet.lean
+  AnalyticalEmporerIdentity.lean
+
+The existing Emperor construction has:
+  Freq := SingularClosure.Frequency (a Z^3 frequency group);
+  encode(k) = 2^(k_0) 3^(k_1) 5^(k_2) in Q;
+  PrimeIndex := the subgroup generated by the encoded 2,3,5 valuation data;
+  ArithmeticCoeff := PrimeIndex -> (Fin 3 -> C);
+  rapid weighted coefficient conditions;
+  a continuous real-linear Fourier equivalence between the constrained
+  smooth solenoidal T^3 field space and the arithmetic coefficient space;
+  pointwise Fourier reconstruction and uniqueness of admissible
+  arithmetic representatives.
+
+ANALYTICAL_EMPORER_IDENTITY is a theorem in that source, but the present
+B-Tier task does not claim that it already represents C_c(R), the
+logarithmic prime-power measure, or the AHVRPNT spectral test space.
+
+Required modification:
+  EMPORER_CONTINUOUS_ARITHMETIC_FOURIER_EXTENSION
+
+Target space:
+  C_c(R) as an LF space, with fixed-support stages;
+  optionally C_c^\infty(R) / Schwartz space for rapid Fourier decay.
+
+Canonical one-dimensional Fourier transform:
+  fhat(xi) = integral f(t) exp(-i*t*xi) dt.
+
+For fixed support and a chosen period T, periodic extension / Fourier
+series is a valid auxiliary representation for smooth compactly supported
+tests. For C_c(R), use an exhaustion by fixed-support stages and ensure
+compatibility as support expands. Do not claim C_c(R) is a single
+Fréchet space.
+
+Arithmetic frequency labels:
+  The existing Emperor prime-index set encodes valuations at 2,3,5.
+  It is not the set of all primes and is not automatically equivalent to
+  the log(n) frequencies. Any map from log(n) or all integer frequencies
+  into the existing PrimeIndex must be constructed and proved injective/
+  compatible; do not assume a prime relabelling.
+
+The clean first extension may keep the continuous frequency xi as the
+spectral coordinate and attach arithmetic coefficients through the
+measure mu_(P,sigma). This is an Emperor-style continuous arithmetic
+Fourier module, not yet the original T^3 theorem applied unchanged.
+
+# 9. Proposed exact bridge theorem
+
+Name:
+  EMPORER_AHVRPNT_SHIFTED_ARITHMETIC_SPECTRAL_INTERTWINING
+
+Inputs:
+  - finite-support P-gradient data a_(k,m)(P);
+  - canonical coefficients b_P(n-1);
+  - finite arithmetic measure mu_(P,sigma);
+  - the actual principal AHVRPNT response and its source witness;
+  - a separately constructed shifted-channel response family, if needed.
+
+Desired output:
+  For every admissible fixed test f in the specified test space, an exact
+  identity between the P-gradient Fourier pairing
+    sum_n Lambda(n)b_P(n-1)n^(-sigma) fhat(log n)
+  and the corresponding AHVRPNT shifted spectral test functional.
+
+The theorem must state:
+  (i) exact normalization (including pi^(-1));
+  (ii) exact Fourier sign convention;
+  (iii) exact shift s -> s+2*k+3;
+  (iv) real/complex projection convention;
+  (v) the fixed-test convergence mode;
+  (vi) all tail bounds needed for passage from finite Fourier sums;
+  (vii) whether the limit is the existing zeroStatistic or a new
+       P-dependent shifted zero statistic.
+
+Do not force the output to be the existing principal zeroStatistic unless
+the shifted-channel identity actually proves that identification.
+
+# 10. Relation-sensitive annihilation is a separate theorem
+
+The further desired statement
+  P(Z)=0 -> T_P(f)=0 for all f
+is not part of the Fourier representation theorem.
+
+Indeed, because the Fourier pairing is injective for the finite arithmetic
+measure, annihilation for all tests can force the underlying weighted
+measure to vanish. That is already a strong relation-sensitive conclusion.
+
+Therefore separate:
+  A. Fourier/Emperor representation (this target);
+  B. shifted AHVRPNT spectral identification (the main open bridge);
+  C. relation-sensitive annihilation (parent P-admission theorem).
+
+Never insert C as an assumption into A or B.
+
+# 11. Active WX register
+
+WX-01  Emperor continuous-frequency extension:
+        construct the fixed-support C_c^infty(R)/Schwartz stages,
+        Fourier inversion, LF compatibility, and arithmetic measure pairing.
+
+WX-02  Shifted AHVRPNT channel:
+        construct the actual prime-power response for
+        sum_(k,m) a_(k,m)(P)(-1)^m M_m(s+2*k+3);
+        show it is an analytic response with a valid source identity.
+
+WX-03  Spectral/statistical intertwining:
+        identify the shifted P-gradient response with an actual
+        AHVRPNT weightedStatistic / zero-counting functional, or define
+        and justify the correct new shifted spectral statistic.
+
+WX-04  Uniform convergence and tail control:
+        justify finite gradient interchange, Fourier truncation, test
+        approximation, and any limiting operation uniformly in the
+        fixed finite P-support and the required scale parameter.
+
+WX-05  Relation-sensitive annihilation:
+        deliberately excluded from this child target's proof; remains
+        the parent analytical P-admission WX and cannot be discharged
+        by Fourier inversion or weak convergence alone.
+
+# 12. Derivation order
+
+1. Formalize the exact arithmetic measure and its Fourier transform.
+2. Prove the C_c / Schwartz pairing identity by absolute convergence.
+3. Build the continuous-frequency Emperor extension independently of
+   AHVRPNT.
+4. Define the shifted prime-power response from the actual AHVR moment
+   source, not an abstract unrelated function.
+5. Prove the exact shifted-channel identity.
+6. Determine whether the correct limit is the existing principal
+   zeroStatistic or a new shifted zero statistic.
+7. Prove uniform tail bounds and fixed-test convergence.
+8. Only then attempt the relation-sensitive P-admission receiver.
+
+# 13. Evidence and status
+
+Unconditional on-paper identities:
+  - b_P(n-1) exact finite gradient formula;
+  - M_P(s) exact finite combination of shifted logarithmic von-Mangoldt
+    moments in the absolute-convergence half-plane;
+  - finite complex measure mu_(P,sigma);
+  - Fourier(mu_(P,sigma))(t) = M_P(sigma+i*t);
+  - exact test pairing against f in C_c(R) by Fubini;
+  - P-functional square-pole residue formula, subject to the existing
+    summability/local-normal-convergence source package.
+
+Existing source donors (not evidence of integration into this target):
+  - AHVRPrimeMoments prime-power moment identities;
+  - AHVRPrimeTaylor ordered Taylor reconstruction;
+  - AHVRPrimeGerm continuation / principal witness;
+  - AHVRPrimeResponse weightedStatistic and zeroStatistic;
+  - Emperor ANALYTICAL_EMPORER_IDENTITY for the existing T^3 arithmetic
+    Fourier representation.
+
+Not established:
+  - C_c(R) Emperor equivalence;
+  - all-prime or log-frequency identification with Emperor PrimeIndex;
+  - shifted P-gradient AHVR response;
+  - identification with the existing principal zeroStatistic;
+  - relation-sensitive annihilation;
+  - P-admission or OZDI from this target.
+
+No Lean source, Lake registration, worker submission, or compilation
+is claimed in this B-Tier file.
+
+# 14. Parent dependency and scope
+
+Parent:
+  FDSN_OZDI_TRANSFER / OZDI_ANALYTICAL_ARITHMETIC_CLOSURE.
+
+This child target provides an analytical representation layer only.
+It does not replace:
+  - the canonical P-functional source;
+  - the existing OZDI <-> PFA structural receiver;
+  - the parent RH-to-PFA / relation-sensitive boundary WX.
+
+The parent B-Tier active count remains as recorded in its own file.
+This child has its own five active WX obligations listed in Section 11.
+
+Remaining WX endpoints: 5
