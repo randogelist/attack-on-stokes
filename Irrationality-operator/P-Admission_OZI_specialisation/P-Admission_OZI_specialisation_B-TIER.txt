@@ -117,7 +117,7 @@ This is an explicit CX, not an established theorem.
 
 # 5. Stage C -> Stage B -> A0 -> A1 -> OZI — conditional receiver
 
-Given C0 and the C1 analytic upgrade, the continued logarithmic derivative agrees with the initial KINGS series and is analytic at s=1. Therefore its normalized Abelian residue is zero. This proves C1 -> B; C0 -> C1 remains a separate analytic-adapter obligation.
+Given C0 and the initial KINGS analytic certificate, define the continued logarithmic derivative by -H'/H. Equality of H and K on Re(s)>1 transfers the derivative identity, while holomorphy and zero-freeness of H give analyticity at s=1. Thus C0 -> C1 -> B; the Lean construction is prepared but not yet compiled.
 
 For Stage B -> A0, suppose alpha_F=a/q is rational in lowest terms.
 Choose J >= max(2,q) in the cofinal quantifier. The selected j >= J
@@ -190,7 +190,7 @@ Derive the cofinal zero-free continuation from the Apéry/SOLOBOLO/HVR/GP analyt
 Sub-obligations:
   (a) exploit the exact tensor-exponential phase lift inside the prime Dirichlet series, proving the uniform convergence/interchange estimates needed for analytic control; the ordinary spectral matrix-coefficient identity is not assumed;
   (b) derive the cofinal zero-free continuation C0 for each finite polynomial observable, with the factorial selector allowed to depend on F.
-The unconditional initial KINGS convergence and C0 -> C1 analytic upgrade are B-Tier-closed on paper; their Lean formalizations remain pending.
+The unconditional initial KINGS convergence and C0 -> C1 analytic upgrade are B-Tier-closed on paper. Their Lean source derivations are prepared; compilation and kernel checking remain pending.
 Factorial divisibility cofinality itself is proved internally and is not part of this WX.
 Status: OPEN. These are internal obligations of one principal WX endpoint, not separate conjectures.
 
