@@ -24,12 +24,12 @@ theorem OZI_of_strongKGRH
 theorem OZI_of_zeroFreeStrongKGRH
     (S : ObservableSystem)
     (hC0 : StrongKGRHZeroFreeCofinal S)
-    (hUpgrade : StrongKGRHAnalyticUpgrade S)
     (hPNT : PNTAbelianProvider S)
     (hComp : MinimalPolynomialComposition S) :
     OZI S := by
   have hC1 : StrongKGRHCofinal S :=
-    strongKGRHAnalyticUpgrade_of_cofinal S hC0 hUpgrade
+    strongKGRHAnalyticUpgrade_of_cofinal S hC0
+      (strongKGRHAnalyticUpgrade_of_initialIdentity S)
   exact OZI_of_strongKGRH S hC1 hPNT hComp
 
 end PAdmissionOZI
