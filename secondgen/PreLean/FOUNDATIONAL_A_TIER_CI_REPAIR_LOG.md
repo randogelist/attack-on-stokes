@@ -83,3 +83,26 @@ Current distinction:
 - Aggregate import syntax corrected in source; aggregate build not verified.
 
 Queue recovery is blocked until the private Test planner job can be assigned a runner and emit diagnostics. Do not equate its GitHub run failure with a Lean compiler failure.
+## Pre-Lean correction round 4 — exact native diagnostics addressed
+
+Compiler diagnostics were retrieved for the original failed disjoint builds:
+
+- A2: `Unknown constant MvPolynomial.eval₂`.
+- A5: failed synthesis of `HPow ℝ ℝ` at the real decay power.
+- A6: parser failure at the typed `∑'` binder, cascading invalid field notation, and missing `TopologicalSpace ℂ`.
+- A7: missing `TopologicalSpace (↑(Set.Icc 0 1))`.
+- A8: missing `MeasureTheory.MeasureSpace ℝ`.
+- A9: missing `SeminormedRing A` and the reserved token `λ`.
+- A10: unresolved `Matrix.det` and `Matrix.trace` in the imported pinned environment, followed by a parser cascade at the end of the module.
+
+Current source corrections:
+
+- A2 now uses a `JetEvaluation` structure carrying a ring hom and its generator-value contract; no unresolved `eval₂` constant is referenced.
+- A5 now defines the positive-base decay as `Real.exp (-α * Real.log n)`.
+- A6 uses `tsum (fun n => ...)` and imports `Mathlib.Topology.Instances.Complex`.
+- A7 imports `Mathlib.Topology.Algebra.Ring.Real` and `Mathlib.Topology.Basic` in addition to the continuous-map API.
+- A8 imports `Mathlib.Topology.Algebra.Ring.Real`, `Mathlib.MeasureTheory.Topology`, and `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic` to establish the measure/topology context.
+- A9 now explicitly assumes `[SeminormedRing A] [NormedAlgebra ℂ A]` and uses the already corrected `eigenvalue` identifier.
+- A10's core contract now accepts determinant and trace maps as parameters; concrete Matrix adapters are explicitly separated rather than referring to unresolved constants.
+
+All seven corrected modules are source-published. Their fresh native builds have not yet been run. A1, A3, and A4 retain their earlier exact native exit-0 evidence at the older source revision; no full theorem promotion is inferred from those builds.
