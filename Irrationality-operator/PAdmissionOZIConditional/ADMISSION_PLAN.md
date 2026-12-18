@@ -22,7 +22,9 @@ The existing PAdmissionOZI research package is not imported. The DUMMY
 package is isolated so that the admission test does not inherit its current
 uncompiled source defects.
 
-- `PAdmissionOZIConditional/Spine/Endpoints.lean` defines C₀ and B using explicit continuation and Abelian-residue witnesses.
+- `PAdmissionOZIConditional/Spine/KINGSCore.lean` defines the fixed prime progression, Euler product and logarithmic-derivative series.
+- `PAdmissionOZIConditional/Spine/Endpoints.lean` defines C₀ as zero-free continuation of that fixed product and B as zero residue for that fixed prime series.
+- `PAdmissionOZIConditional/Spine/AnalyticBridges.lean` proves C₀ → B.
 
 ## 2. Source graph
 
@@ -45,12 +47,11 @@ There are six axiom declarations in the current source:
 - two abstract proposition-name declarations (StrongPolynomialKGRHZeroFreeCofinal and WeakPolynomialKingsAdmission);
 - four substantive named assumptions:
   CX_STRONG_POLYNOMIAL_KGRH_ZERO_FREE_COFINAL,
-  AX_C0_TO_B_ANALYTIC,
   AX_B_TO_A0_PNT_AP,
   AX_MINIMAL_POLYNOMIAL_COMPOSITION.
 
 The #print axioms output, not this source count, is authoritative for
-the final transitive dependency list. The four substantive assumptions
+the final transitive dependency list. The three substantive assumptions
 are intentionally admitted in DUMMY mode. No assumption is promoted to
 a theorem by compilation.
 
@@ -88,4 +89,4 @@ A future native run must:
 6. retain the request-bound native diagnostics.
 
 A pass establishes conditional compilation only. It does not establish
-C₀, C₀→B, B→A₀, minimal-polynomial composition, or OZI unconditionally.
+C₀, B→A₀, minimal-polynomial composition, or OZI unconditionally.
