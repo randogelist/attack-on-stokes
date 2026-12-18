@@ -1,7 +1,7 @@
 TARGET: PNT_DAI => OZDI conditional hypothesized closure
 BRANCH: main
 MODE: PRELEAN PREFIX
-STATUS: PREFIX SUBMITTED TO NATIVE WORKER 01; COMPILATION PENDING
+STATUS: FIRST PREFIX RUN FAILED AT STAGE 03; CORRECTED PREFIX RESUBMITTED
 STATIC INSPECTION COMPLETED
 NO KERNEL CLAIM
 
@@ -188,5 +188,75 @@ cache mutation, or duplicate request was made.
 The first native result must identify the earliest failing prefix
 module. Do not treat the complete target as passed unless all five
 prefix modules and their axiom checks complete.
+
+Remaining WX endpoints: UNKNOWN
+
+
+## First native prefix result and correction
+
+First prefix request:
+  pntdai-prefix-e01-20261218
+Workflow:
+  50348920165
+Native job:
+  155320911792
+Source:
+  693ba1fb2da48f0aaec539ca656c76aba6398661
+Exit:
+  1
+
+Observed successful prefix stages:
+  Prefix01_Base — built.
+  Prefix02_Structure — built.
+
+Observed first failure:
+  FDSN_OZDI_PRIME_LIFT.PrimeLift
+The predecessor identity reached its final algebraic normalization.
+The worker diagnostic explicitly suggested ring_nf; the source used
+ring. This is a local tactic-strength mismatch, not a failure of the
+conditional PNT-DAI argument.
+
+Correction:
+  file:
+    Irrationality-operator/FDSN_OZDI_PRIME_LIFT/PrimeLift.lean
+  changed final tactic:
+    ring -> ring_nf
+  source commit:
+    fdd3c2ac65885e9402153db787e08e4cc14bde6e
+
+Axiom output from Prefix02:
+  minimalRelationBridge_derived:
+    [propext, Classical.choice, Quot.sound]
+  ozdi_iff_functionalAnnihilation:
+    [propext, Classical.choice, Quot.sound]
+No sorryAx was reported for these two declarations in this prefix run.
+Prefix01 built successfully; its axiom report was included in the job log.
+
+Fresh immutable request:
+  pntdai-prefix-e01-fix1-20261218
+Scheduler publication commit:
+  c2cf69c733e962a4bfbfee8d9c0b0d63de073331
+Exact binding:
+  source repository: randogelist/attack-on-stokes
+  source commit: fdd3c2ac65885e9402153db787e08e4cc14bde6e
+  package: BKQRH_OZI
+  target:
+    +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefixCheck:leanArts
+  worker:
+    leaner-e-01
+
+Request readback matched the immutable five-field binding.
+One-shot workflow lookup returned no run:
+  SUBMITTED: publication acknowledged;
+  QUEUED: not observed;
+  RUNNING: not observed;
+  FINISHED: not observed;
+  exit code: UNKNOWN;
+  axiom audit: pending for Prefix03-05.
+
+Next gate:
+  rebuild the same prefix; expect Prefix01/02 reuse or quick rebuild,
+  then test corrected PrimeLift (Prefix03). Do not alter Prefix04/05
+  until Prefix03 is successful.
 
 Remaining WX endpoints: UNKNOWN
