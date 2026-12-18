@@ -1,6 +1,7 @@
 import Mathlib.Data.Complex.Basic
-import Mathlib.Topology.Instances.RealVectorSpace
+import Mathlib.Topology.Algebra.Ring.Real
 import Mathlib.Topology.Instances.Complex
+import Mathlib.Topology.Basic
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Tactic.FunProp
@@ -33,12 +34,9 @@ def VanishesOnPolynomials (L : TestFunctional) : Prop :=
 def AnnihilatesAllTests (L : TestFunctional) : Prop :=
   ∀ f : TestSpace, L f = 0
 
-/-- Density is the exact Stone-Weierstrass input. -/
 def PolynomialDensity : Prop :=
   Dense (PolynomialSubspace : Set TestSpace)
 
-/-- Core continuous-functional implication, conditional on the
-polynomial-density theorem. -/
 def HausdorffMomentCore (L : TestFunctional) : Prop :=
   PolynomialDensity →
   VanishesOnMonomials L →
