@@ -56,3 +56,15 @@ Only after these are discharged does the requested implication follow without ex
 - Not established: (RH ∧ cofinal QQRH) → OZDI unconditionally under only those two inputs.
 
 Remaining WX endpoints: UNKNOWN
+## Correction: the moment-annihilation implication is not a free AHVRPNT consequence
+
+The abstract interface CofinalQQRHToMomentAnnihilation in the earlier PreLean moment experiment asks for Relation(P) -> gradientMomentTransform(P,s)=0 for every s.
+
+That is already a relation-sensitive, OZDI-strength admission statement once combined with moment coefficient recovery and prime separation. It is not supplied merely by the AHVRPNT zero-counting-measure convergence, and it must not be presented as a routine consequence of RH/QQRH.
+
+The correct use of AHVRPNT at this stage is narrower:
+- its principal theorem gives weak convergence of the actual weighted prime-moment response against compactly supported test functions;
+- its Euler-germ identity identifies logarithm-weighted von-Mangoldt moments with derivatives of the corrected Euler response in Re(s)>1;
+- an additional P-gradient-specific test-function/transform identity is required before these statements can control the P-functional near p².
+
+No implication Relation(P) -> G_P≡0 is assumed in the new OZDI_ANALYTICAL_ARITHMETIC_CLOSURE parent. The parent target remains the P-dependent boundary receiver, and its derivation is the open synthesis problem.
