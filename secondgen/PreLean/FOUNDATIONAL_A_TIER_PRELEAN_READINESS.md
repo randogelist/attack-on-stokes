@@ -149,3 +149,10 @@ All ten foundational source modules were statically read back at current branch 
 Seven corrected immutable resubmissions (A2, A5–A10) were individually read back from scheduler commit `ef414c8da65ff060d81e1b4275fa5ab9d73b653f`. Every payload binds the same extant source commit, package, exact one-module target, and `leaner-e-01`. They were not duplicated.
 
 A1, A3, A4 retain earlier native exit-zero build evidence, but only the narrow A1 and A4 adapter declarations are treated as closed. A3's mathematical proof obligations remain open. No new native execution result was inspected in this round; corrected resubmissions remain awaiting request-bound worker diagnostics.
+## Pre-Lean round 6 — complete
+
+Round 6 re-read all ten source modules and re-applied the seven diagnostics-driven corrections directly to the source files. A2, A5, A6, A7, A8, A9 and A10 are updated. The corrected A7 subtype-topology import and A8 explicit-measure integral interface are now present in source. All relevant imports were checked against the pinned NativeMathlib433 source tree.
+
+All ten isolated Lake targets remain registered; default target and Lean 4.33.0 pin remain unchanged. No literal proof placeholders were found in the ten modules.
+
+Round-6 source commit before this readiness note: `9bf8a79ba4af94a5c704c07d37f9f06eda01fed9`. The seven corrected modules require fresh native builds. Their prior round-4 request payloads point to an older source commit and are superseded by the new round-6 admissions.
