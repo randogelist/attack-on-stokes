@@ -31,10 +31,17 @@ structure StrongKGRHCertificate
   agreesWithInitialProduct :
     ∀ z : ℂ, 1 < z.re →
       S.twistedProduct f j z = continuation z
+  continuedLogDerivative : ℂ → ℂ
+  continuedLogDerivative_eq_logderiv :
+    ∀ z : ℂ, (1 / 2 : ℝ) < z.re →
+      continuedLogDerivative z =
+        -deriv continuation z / continuation z
+  continuedLogDerivativeContinuousAtOne :
+    ContinuousAt continuedLogDerivative 1
   agreesWithInitialLogDerivative :
     ∀ σ : ℝ, 1 < σ →
       S.twistedLogDerivative f j σ =
-        -deriv continuation (σ : ℂ) / continuation (σ : ℂ)
+        continuedLogDerivative (σ : ℂ)
 
 def StrongKGRHCofinal (S : ObservableSystem) : Prop :=
   ∀ f, S.Nonconstant f → ∀ J : ℕ, 2 ≤ J →
