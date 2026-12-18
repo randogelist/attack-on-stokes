@@ -400,3 +400,39 @@ content.
 No RH-to-PFA derivation is supplied by the passed work pass.
 
 Remaining WX endpoints: 1
+
+
+## 11. RH + cofinal QQRH -> OZDI PreLean target (2026-12-18)
+
+Prepared the requested capstone:
+  PreLean/RH_CofinalQQRH_To_OZDI.lean
+
+The target is routed through the exact native-work-passed receiver:
+  OZDI ↔ PFA.
+
+Explicit assumptions:
+- classical RH CX;
+- cofinal QQRH CX, with selected sequence m_n ≥ n+1 and QQRH(m_n);
+- finite AX support A39-A42, A46 and A16.
+
+The only open provider is named:
+  RHAndCofinalQQRHToPFA.
+
+Its type consumes RH, cofinal QQRH, and finite arithmetic AX support,
+and returns FunctionalAnnihilation. The capstone then applies the passed
+OZDI ↔ PFA theorem. No PFA/OZDI-equivalent axiom and no sorry is added.
+
+Logical calibration: repository RemoteQQRH records RH iff cofinal-slope
+QQRH. The two inputs are distinct interfaces, not independent logical
+strength. The cofinal sequence must deliver a scale-dependent arithmetic
+estimate to close the relation-sensitive PFA obligation.
+
+Evidence:
+- old structural core: native work-pass at source 82b99157e1c716a4b22440a952f9e3853cae524c;
+- new AX and capstone source: PREPARED / UNVERIFIED;
+- no new worker submission or native execution has occurred.
+
+Open WX:
+  (RH ∧ cofinal QQRH ∧ selected finite AX) -> PFA.
+
+Remaining WX endpoints: 1
