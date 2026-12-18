@@ -32,7 +32,6 @@ structure KGRHRRScaleHerglotz (k L : ℕ)
   rho_pos : 0 < rho
   rho_lt_one : rho < 1
   measure : MeasureTheory.Measure UnitCircle
-  measure_finite : IsFiniteMeasure measure
   mass : ℝ
   mass_nonneg : 0 ≤ mass
   momentIdentity : ∀ n : ℕ,
@@ -78,10 +77,16 @@ theorem KGRRAllScaleRRHerglotz.rrSubexponential
     linarith [H.mass_nonneg]
   refine ⟨C, hCpos, ?_⟩
   intro n
-  have hnorm := H.momentBound n
-  rw [H.momentIdentity n, norm_mul, Complex.norm_real, abs_of_pos hrho] at hnorm
+  have hnorm : ‖(rho : ℂ) ^ n * I.rrCoeff n‖ ≤ H.mass := by
+    calc
+      ‖(rho : ℂ) ^ n * I.rrCoeff n‖ =
+          ‖∫ z : UnitCircle, (z : ℂ) ^ n ∂H.measure‖ := by
+            rw [H.momentIdentity n]
+      _ ≤ H.mass := H.momentBound n
+  have hscaled : rho ^ n * ‖I.rrCoeff n‖ ≤ H.mass := by
+    simpa [norm_mul, Complex.norm_real, abs_of_pos hrho] using hnorm
   have hpow : 0 < rho ^ n := pow_pos hrho _
-  have hdiv := (le_div_iff₀ hpow).2 hnorm
+  have hdiv := (le_div_iff₀ hpow).2 hscaled
   have hrpow : rho ^ n = (b ^ n)⁻¹ := by
     simp [rho, inv_pow]
   rw [hrpow] at hdiv
