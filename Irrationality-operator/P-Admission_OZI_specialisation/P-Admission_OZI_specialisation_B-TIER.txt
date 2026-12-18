@@ -93,7 +93,7 @@ with the prime sum without a uniform convergence proof.
 
 Source note: TENSOR_PHASE_LIFT.md.
 
-# 4. Stage C — CX input
+# 4. Stage C₀ — CX input
 
 CX_KGRH_POLYNOMIAL_STRONG_COFINAL:
 
@@ -101,8 +101,8 @@ CX_KGRH_POLYNOMIAL_STRONG_COFINAL:
     every nonconstant F in Q[X_0,...,X_r],
     every J >= 2,
     there exists j >= J such that the actual initial KINGS prime series
-    at L=j! has its analytic/summability certificate and K_(F,j!) has
-    a holomorphic zero-free continuation to Re(s)>1/2.
+    at L=j! has its analytic/summability certificate (`initialAnalytic`)
+    and K_(F,j!) has a holomorphic zero-free continuation to Re(s)>1/2.
 
 The selector j may depend on F and J. No common factorial sequence is assumed.
 
@@ -274,7 +274,7 @@ worker assignment, CI dispatch, kernel audit or evidence promotion.
 # 9. Evidence and operational status
 
 Donor-source audit snapshot: 2cc9e1c6b80ca5970bada13f871bda29104604cb.
-Current PreLean package source head: 5039ba255cb3f092e677708e30067e4e21e2d320.
+Current PreLean package source head: 9e8d6f73d3f41827304437ee6d26827e7d391986.
 Consumer CI provider observation: workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78 (not newly adopted).
 No Lean/Lake execution, worker assignment, CI dispatch, kernel audit, source compilation, final certification, database admission, binary publication or provider-pin change occurred.
 
