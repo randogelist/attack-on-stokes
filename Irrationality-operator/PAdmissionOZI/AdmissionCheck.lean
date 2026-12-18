@@ -17,6 +17,8 @@ import PAdmissionOZI.main
 #check PAdmissionOZI.oddZeta_im_eq_zero
 #check PAdmissionOZI.oddZetaValueOZI_iff_systemOZI
 #check PAdmissionOZI.kingsProduct
+#print PAdmissionOZI.KINGSInitialAnalyticAdapter
+#check PAdmissionOZI.concreteOddZetaObservableSystem
 #check PAdmissionOZI.kingsLogDerivativeSeries
 #check PAdmissionOZI.concreteOddZetaObservableSystem
 #print PAdmissionOZI.StrongKGRHContinuation
