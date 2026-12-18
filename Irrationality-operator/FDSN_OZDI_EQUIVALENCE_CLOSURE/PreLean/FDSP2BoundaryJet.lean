@@ -90,7 +90,7 @@ def BoundaryJetPrimeIndependence
 of the coefficient-level boundary identity. -/
 def BoundaryPointRelationReflection
     (f : ℕ × ℕ → RightGerm) (x : ℕ × ℕ → ℂ) : Prop :=
-  ∀ P : MvPolynomial (ℕ × ℕ) ℚ,
+  ∀ P : MvPolynomial (ℕ × ℕ) ℂ,
     MvPolynomial.aeval x P = 0 →
       MvPolynomial.aeval f P = 0
 
