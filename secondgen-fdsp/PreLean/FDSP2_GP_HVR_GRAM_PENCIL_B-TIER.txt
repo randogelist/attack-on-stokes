@@ -257,16 +257,20 @@ Not part of this target:
 
 ## 10. Formalization sequence
 
-1. Add the HVR finite weighted Gram and PSD/symmetry source.
-2. Prove the finite matrix/quadratic expansion for both kernels.
-3. Formalize the prime-row independence lemma on unbounded primes.
-4. Select a finite invertible prime evaluation block.
-5. Derive eventual positive definiteness for GP and HVR truncations.
-6. Apply the real symmetric positive-definite generalized eigenvalue
+1. Prove the finite matrix/quadratic expansion for both kernels.
+2. Formalize prime-row independence on the unbounded prime set.
+3. Select a finite invertible prime evaluation block.
+4. Derive eventual positive definiteness for GP and HVR truncations.
+5. Apply the real symmetric positive-definite generalized eigenvalue
    theorem to the finite pencil.
-7. Prove simultaneous FDSP₂ diagonal-congruence invariance.
-8. Add the infinite Dirichlet-series identities as a separate analytic
+6. Prove simultaneous FDSP₂ diagonal-congruence invariance.
+7. Add infinite Dirichlet-series identities as a separate analytic
    module after checking exact Mathlib LSeries declarations.
+
+The first source layer now also contains hvrGramFinite_diag_nonneg
+and gramPencilEntry_symm. The first remaining formalization batch is
+therefore the finite matrix/quadratic expansion, not a second derivation
+of entrywise symmetry or diagonal nonnegativity.
 
 No Lean/Lake execution, local compiler, kernel audit, worker submission,
 or native verification is claimed.
