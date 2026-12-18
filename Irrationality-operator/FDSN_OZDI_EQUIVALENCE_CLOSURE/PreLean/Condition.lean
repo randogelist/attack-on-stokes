@@ -2,6 +2,7 @@ import Mathlib.RingTheory.AlgebraicIndependent.Basic
 import Mathlib.RingTheory.Algebraic.Basic
 import Mathlib.FieldTheory.IntermediateField.Basic
 import Mathlib.Algebra.MvPolynomial.Eval
+import OZDI.Spine.Receiver
 
 /-!
 # FDSN_OZDI_EQUIVALENCE_CLOSURE — conditional specialization contract
@@ -83,7 +84,7 @@ def FDSN_OZDI_FAITHFUL_SPECIALIZATION : Prop :=
 /-- Relation reflection transfers rational algebraic independence
 between the selected germ family and its numerical specialization. -/
 theorem rationalGerm_iff_numerical :
-    RationalGermEndpoint K B f ↔ NumericalEndpoint ι x := by
+    RationalGermEndpoint K B f ↔ NumericalEndpoint x := by
   rw [RationalGermEndpoint, NumericalEndpoint, algebraicIndependent_iff]
   constructor
   · intro h P hP
@@ -97,19 +98,19 @@ equivalence obligation. -/
 theorem fdsnEndpoint_iff_numerical
     (hBase : RelativeBaseChange K B f)
     (hReflect : PolynomialRelationReflection K f x) :
-    FDSNEndpoint K B f ↔ NumericalEndpoint ι x := by
+    FDSNEndpoint K B f ↔ NumericalEndpoint x := by
   exact hBase.trans (rationalGerm_iff_numerical K B f x hReflect)
 
 /-- The exact biconditional sought from the CX condition. -/
 def ConditionalEquivalenceTarget : Prop :=
-  FDSNEndpoint K B f ↔ NumericalEndpoint ι x
+  FDSNEndpoint K B f ↔ NumericalEndpoint x
 
 /-- The conditional equivalence follows from the faithful-specialization
 condition. -/
 theorem conditionalEquivalence_of_CX
     (hCX : FDSN_OZDI_FAITHFUL_SPECIALIZATION K B f x) :
     ConditionalEquivalenceTarget K B f x := by
-  exact fdsnEndpoint_iff_numerical K B f x hCX.2.1 hCX.2.2
+  exact fdsnEndpoint_iff_numerical K B f x hCX.2.1 hCX.2.2.1
 
 
 /-- The explicit numerical family identification transports
