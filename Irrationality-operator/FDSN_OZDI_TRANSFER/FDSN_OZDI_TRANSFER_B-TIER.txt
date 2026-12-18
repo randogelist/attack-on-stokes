@@ -1171,3 +1171,78 @@ The canonical AHVRPNT spectral identification remains an integration
 obligation. Conditional CX assumptions remain explicit.
 
 Remaining WX endpoints: 1
+## 36. CORRECTION — elementary proof of prime-row independence
+
+The conditional P-admission register previously treated
+\`PrimeRowsIndependent\` as CX-PFA-02. This is stronger than necessary:
+the prime rows are linearly independent by an elementary large-prime
+asymptotic argument. No PNT, RH, QQRH, FDSP2 or AHVR spectral theorem
+is needed.
+
+For a finite set F ⊂ ℕ×ℕ and coefficients c_(k,m) ∈ ℂ, suppose
+
+  Σ_(k,m)∈F c_(k,m) (-log p)^m / p^(2k+3) = 0
+
+for every prime p.
+
+Assume some coefficient is nonzero. Let k₀ be the least first
+coordinate for which c_(k₀,m) ≠ 0, and let m₀ be the greatest
+second coordinate with c_(k₀,m₀) ≠ 0. Multiply the identity by
+
+  p^(2k₀+3) / (log p)^m₀.
+
+The (k₀,m₀) term is exactly (-1)^m₀ c_(k₀,m₀). Terms with k=k₀
+and m<m₀ tend to zero as negative powers of log p. Every term with
+k>k₀ is bounded by a constant times
+
+  (log p)^M / p²
+
+for some fixed M, and therefore tends to zero. There are only finitely
+many terms. Since the primes are unbounded, taking p→∞ through primes
+forces
+
+  (-1)^m₀ c_(k₀,m₀) = 0,
+
+a contradiction. Hence all c_(k,m)=0 and the family of prime rows is
+linearly independent.
+
+This proves the exact source interface
+
+  PrimeRowsIndependent :=
+    LinearIndependent ℂ (fun i p => ozdiArithmeticRow i p).
+
+The proof uses only:
+- finiteness of the polynomial support;
+- the strict two-unit gap between denominator exponents 2k+3;
+- log(x)^M / x² → 0;
+- unboundedness of the primes.
+
+### Dependency correction
+
+Replace the DUMMY/CX declaration
+\`cx_ozdi_prime_rows_independent\` with an ordinary theorem
+\`primeRowsIndependent_derived\` implementing the asymptotic argument.
+The receiver in \`MomentPrimeRecovery.lean\` and
+\`PrimePowerAdmission.lean\` remains unchanged apart from receiving
+this theorem instead of a CX.
+
+Consequently, the conditional P-admission closure has only one
+unresolved arithmetic CX beyond the explicit classical-RH input:
+
+  CX-PFA-01:
+    RH -> RelationImpliesMomentAnnihilation(canonicalMomentData).
+
+The remaining relation-sensitive moment-annihilation implication is
+still open. This correction does not prove RH -> PFA and does not
+close the parent WX.
+
+### Evidence classification
+
+- PrimeRowsIndependent: B-Tier derivation complete; AX candidate.
+- Lean source implementation: not yet prepared or kernel-checked.
+- CX-PFA-02: mathematically redundant; remove only after the derived
+  Lean replacement is integrated and its axiom report is inspected.
+- CX-PFA-01: remains explicit and conjectural.
+- RH -> PFA: remains the sole active parent WX.
+
+Remaining WX endpoints: 1
