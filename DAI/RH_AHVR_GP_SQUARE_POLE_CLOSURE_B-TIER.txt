@@ -4982,3 +4982,119 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Section 73.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+74. FINITE-RANK AHVR DETERMINANT FACTORIZATION AT A TRANSLATED ZERO
+================================================================================
+
+This section refines the differentiated trace-class construction of
+Section 73 by isolating the finite-dimensional eigenspace of one
+translated nontrivial zero before taking the Fredholm determinant.
+
+Fix an active k, a nontrivial zero rho of multiplicity r_rho, and
+  s_0:=rho-s_k,
+  w:=s-s_0,
+  s_k=2*k+3.
+
+Let Pi_rho be the spectral projection of A_xi onto the eigenspace
+for rho. On the principal occurrence space its rank is r_rho,
+counting multiplicity.
+
+The shifted resolvent decomposes as
+  R_k(s)=(s+s_k-A_xi)^(-1)
+        =Pi_rho/w + R_k^reg(s),
+where R_k^reg is holomorphic near s_0 on the complementary
+spectral subspace.
+
+Since Pi_rho commutes with the resolvent,
+  R_k(s)^q=Pi_rho/w^q +(R_k^reg(s))^q.
+
+For q>=2 the regular part is trace class and holomorphic in trace
+norm locally after the selected finite-rank pole is removed.
+
+The differentiated PNT-DAI operator is
+  K_P^(1)(s)
+    =sum_(k',m) a_(k',m)(P)*(-1)^(m+2)*(m+1)!
+       R_(k')(s)^(m+2).
+
+Under RH, translated zero divisors for k'!=k lie on different
+vertical lines. Their contributions are holomorphic near s_0.
+Therefore
+  K_P^(1)(s)
+    =h_(P,k,rho)(w)*Pi_rho + K_P^reg(s),
+where K_P^reg is trace-class and holomorphic in trace norm, and
+  h_(P,k,rho)(w)
+    =sum_m a_(k,m)(P)*(-1)^(m+2)*(m+1)!*w^(-m-2).
+
+Define
+  Delta_P(s,t):=det(I+t*K_P^(1)(s)).
+
+For sufficiently small t and s near s_0 away from w=0,
+  A(s,t):=I+t*K_P^reg(s)
+is invertible. The finite-rank determinant lemma gives
+  Delta_P(s,t)
+    =det(A(s,t)) *
+       det_(Ran Pi_rho)(
+          I + t*h_(P,k,rho)(w)
+              *Pi_rho*A(s,t)^(-1)*Pi_rho ).
+
+The compressed matrix
+  B(s,t):=Pi_rho*A(s,t)^(-1)*Pi_rho
+on Ran Pi_rho is holomorphic and
+  B(s_0,0)=I_(Ran Pi_rho).
+Hence det B(s,t) is nonzero for (s,t) sufficiently close to
+(s_0,0).
+
+Suppose m_0 is the largest derivative order with
+  a_(k,m_0)(P)!=0.
+Then
+  h_(P,k,rho)(w)
+    =c*w^(-m_0-2)+lower pole orders,
+with c!=0.
+
+For any sufficiently small fixed t!=0 for which det B(s_0,t)!=0,
+the finite-dimensional determinant has leading behavior
+  det(I+t*h(w)B(s,t))
+    =(t*h(w))^(r_rho)*det(B(s_0,t))
+       + lower powers of h(w),
+so it has a pole of exact order
+  r_rho*(m_0+2).
+
+Consequently:
+  if Delta_P(s,t) has a holomorphic extension through s=s_0
+  for one sufficiently small generic nonzero t,
+then h_(P,k,rho) has no pole, and therefore
+  a_(k,m)(P)=0 for every m in the active k-block.
+
+Repeating at one selected nontrivial zero for each active k gives
+  grad(P)(Z)=0.
+
+This is a finite-rank determinant receiver for the complete
+P-gradient. It packages the Laurent descent into one determinant
+and records the highest active derivative order in its pole order.
+
+74.1 PROVIDER LIMITATION
+
+The determinant Delta_P(s,t) constructed above is naturally
+meromorphic in s because K_P^(1)(s) is meromorphic. Its generic pole
+at s_0 is precisely the obstruction just calculated.
+
+The receiver requires an independent AHVR identity proving that
+the relevant P-dependent determinant has a holomorphic extension
+through s_0. The ordinary AHVR resolvent determinant does not
+automatically have this property, and the relation P(Z)=0 has not
+been shown to imply it.
+
+Thus:
+  finite-rank factorization and pole-order formula: derived;
+  holomorphic extension -> gradient block zero: derived;
+  relation -> AHVR determinant holomorphic extension: open.
+
+This is a reformulation of the relation-sensitive admission problem,
+not its solution.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Section 74.
+
+Remaining WX endpoints: 1
