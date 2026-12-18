@@ -14409,3 +14409,245 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+124. EULER-FACTOR GAUGE TRANSPORT — POLYNOMIAL, GRADIENT, HESSIAN AND HIGHER JETS
+================================================================================
+
+This section develops the differentiated moving-polynomial identity
+from Section 123 into a full finite-dimensional gauge-transport law.
+
+Fix finite support I. Let:
+  s_k=2k+3,
+  E_x(s)=1-x^(-s), x>1,
+and let T_x be the block-lower-triangular finite jet matrix:
+  Y_x=T_x Z,
+where:
+  Y_(x,k,m)=d^m/ds^m [E_x(s)zeta(s)]_(s=s_k).
+
+The diagonal entries of T_x are E_x(s_k)>0, so T_x is invertible.
+
+Let:
+  Q_x(Y)=P(T_x^(-1)Y),
+for a fixed polynomial P in the original coordinates.
+
+124.1 GAUGE GENERATOR
+
+Define:
+  A_x=T_x' T_x^(-1).
+
+Then:
+  Y_x'=T_x'Z=A_xY_x.
+
+For a differentiable scalar polynomial section F_x(Y), define:
+  nabla_x^A F
+    :=partial_x F+(A_xY) dot grad_Y F.
+
+This is the derivative along the Euler-factor flow Y'=A_xY.
+
+Since:
+  Q_x(Y_x)=P(Z),
+the chain rule gives:
+  partial_x Q_x(Y_x)
+    +grad_Y Q_x(Y_x) dot Y_x'=0.
+
+Equivalently:
+  nabla_x^A Q_x(Y_x)=0.
+
+This is covariant constancy of the moving polynomial section.
+
+124.2 GRADIENT TRANSPORT
+
+Write:
+  a=grad P(Z),
+  g_x=grad_Y Q_x(Y_x).
+
+By the chain rule for Q_x=P o T_x^(-1):
+  g_x=T_x^(-T)a.
+
+Differentiate:
+  g_x'
+    =-(T_x^(-T))' with the product rule
+    =-T_x^(-T) T_x'^T T_x^(-T) a
+    =-A_x^T g_x.
+
+Thus:
+  g_x'+A_x^T g_x=0.
+
+Equivalently:
+  nabla_x^{A,*}g_x:=g_x'+A_x^Tg_x=0.
+
+The evaluated gradient is not lost under Euler-factor transport.
+It is transported by the dual (inverse-transpose) representation.
+
+124.3 HESSIAN TRANSPORT
+
+Let:
+  H=Hess P(Z),
+  H_x=Hess_Y Q_x(Y_x).
+
+Since T_x is linear in the finite jet coordinates:
+  H_x=T_x^(-T) H T_x^(-1).
+
+Differentiate both inverse factors:
+  H_x'=-A_x^T H_x-H_x A_x.
+
+Therefore:
+  H_x'+A_x^T H_x+H_xA_x=0.
+
+This is the induced connection on covariant rank-two tensors.
+
+124.4 HIGHER DERIVATIVE TENSOR TRANSPORT
+
+For r>=1 let:
+  J_x^(r)=D_Y^r Q_x(Y_x),
+a covariant r-tensor.
+
+The affine linear coordinate change gives:
+  J_x^(r)
+    =J_0^(r) composed with T_x^(-1)
+       in each of its r slots.
+
+Differentiating each slot:
+  (J_x^(r))'
+    +sum_(j=1)^r J_x^(r) with A_x^T
+       inserted in slot j
+    =0.
+
+For r=1 this is the gradient equation.
+For r=2 this is the Hessian equation.
+Thus the entire finite polynomial jet is transported by the
+natural tensor representations of the Euler gauge.
+
+124.5 GAUGE INVARIANTS
+
+From:
+  g_x=T_x^(-T)a,
+we obtain the exact invariant:
+  T_x^T g_x=a.
+
+Equivalently:
+  T_x^T g_x is independent of x.
+
+The determinant-weighted version is:
+  det(T_x) T_x^T g_x=det(T_x)a,
+which is not constant; its scale is exactly the jet-volume factor.
+
+The determinant is:
+  det(T_x)=product_k E_x(s_k)^(M_k+1).
+
+Since:
+  partial_x E_x(s)=s x^(-s-1),
+we have:
+  tr(A_x)=d/dx log det(T_x)
+    =sum_k (M_k+1)s_k x^(-s_k-1)/(1-x^(-s_k))>0.
+
+Thus the Euler chart has positive logarithmic volume expansion,
+while the transported gradient has the inverse-transpose law.
+
+124.6 CONNECTION TO FIXED-POLYNOMIAL TANGENCY
+
+For the moving polynomial Q_x:
+  nabla_x^A Q_x(Y_x)=0
+is automatic because Q_x is defined by coordinate transport.
+
+For a fixed polynomial R(Y), independent of x, suppose instead:
+  R(Y_x)=0
+for every x in an interval.
+
+Then:
+  grad R(Y_x) dot Y_x'=0,
+or:
+  grad R(Y_x) dot A_xY_x=0.
+
+If the set of velocities {Y_x'} spans the full finite coordinate
+space at a fixed point (for example, in a multi-parameter Euler
+deformation with a full-rank parameter Jacobian), then:
+  grad R(Y_x)=0.
+
+For a minimal nonzero relation this contradicts the minimal-gradient
+lemma.
+
+A single one-dimensional x-curve does not generally span C^I.
+The full-rank controllability established in Section 118 uses
+multiple independent local Euler parameters; it must not be
+silently replaced by a single scalar parameter.
+
+124.7 MULTIPARAMETER GAUGE FORM
+
+For parameters t=(t_1,...,t_d) and an invertible jet chart T_t,
+define:
+  A_j=(partial_(t_j)T_t)T_t^(-1).
+
+The coordinate flow is:
+  partial_(t_j)Y=A_jY.
+
+For a transported polynomial Q_t=P o T_t^(-1):
+  [partial_(t_j)+(A_jY) dot grad_Y]Q_t=0
+along Y=T_tZ.
+
+The gauge curvature is:
+  F_ij=partial_i A_j-partial_j A_i-[A_i,A_j]
+under the convention A_j=(partial_j T)T^(-1).
+
+Direct differentiation of T gives:
+  F_ij=0.
+
+Thus the Euler-factor coordinate connection is flat. Its
+covariant constancy is path-independent on the parameter domain.
+
+This flatness is a coordinate identity, not an arithmetic
+nonvanishing theorem.
+
+124.8 WHAT THIS CONTRIBUTES TO THE DEDEKIND / FDSP2 BRIDGE
+
+The exact new structure is:
+  - a flat finite-dimensional Euler-factor gauge;
+  - a covariantly constant moving polynomial;
+  - dual transport of the evaluated gradient;
+  - covariant transport of every higher polynomial jet;
+  - a clear criterion for when a fixed observable would force
+    gradient vanishing: full-rank tangent directions.
+
+A Dedekind or FDSP2 provider would have to constrain a fixed
+observable under a sufficiently rich multi-parameter family.
+The moving polynomial Q_t itself cannot supply that constraint,
+because its coefficient drift is exactly the compensating gauge term.
+
+124.9 TEN-OBLIGATION SUBSPINE — EULER GAUGE JET HIERARCHY
+
+124.9.01 Define T_x and prove invertibility.
+124.9.02 Define A_x=T_x'T_x^(-1).
+124.9.03 Prove Y_x'=A_xY_x.
+124.9.04 Prove covariant constancy of Q_x.
+124.9.05 Derive g_x=T_x^(-T)a and its dual transport equation.
+124.9.06 Derive Hessian transport.
+124.9.07 Generalize to all finite higher derivative tensors.
+124.9.08 Compute T_x^Tg_x=a and the determinant expansion.
+124.9.09 Derive the multi-parameter flatness identity.
+124.9.10 Distinguish moving-section transport from fixed-observable
+         full-rank tangency and state the remaining arithmetic input.
+
+124.10 STATUS
+
+Derived on paper:
+  - polynomial gauge-transport equation;
+  - gradient inverse-transpose transport;
+  - Hessian and higher tensor transport;
+  - invariant T_x^T g_x;
+  - positive determinant expansion;
+  - multi-parameter flatness of the Euler-factor connection;
+  - exact full-rank condition for fixed-polynomial tangency.
+
+Open:
+  - any independent arithmetic theorem imposing fixed-observable
+    persistence/tangency;
+  - a Dedekind-RH or nonprincipal-character provider for that theorem;
+  - formal integration and Lean verification.
+
+No relation-sensitive admission or OZDI conclusion is claimed.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
