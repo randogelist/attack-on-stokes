@@ -19,12 +19,16 @@ Define the arithmetic shift vector:
 Define the finite P-functional shift response:
   D_P(a)=Σ_(k,m)∈I g_(k,m) ζ^(m)(2k+2a+3).
 
-The canonical Mangoldt moment-test vector at s=2a is exactly S^a Z:
-  v_(2a)^D(k,m)=(-1)^mD.moment(m,2a+2k+3)
-                =ζ^(m)(2k+2a+3).
+The ordinary PFA shift vector is S^a Z. Its response is:
+  D_P^PFA(a)=sum_(k,m in I) g_(k,m) zeta^(m)(2k+2a+3)
+            =PFunctional(P.vars,P,S^a Z).
 
-Hence:
-  D_P(a)=PFunctional(P.vars,P,S^a Z).
+Separately, the Mangoldt PNT-DAI test vector is:
+  v_(2a)^D(k,m)=(-1)^mD.moment(m,2a+2k+3),
+where D.moment(m,w)=sum_n Lambda(n)(log n)^m n^(-w).
+It is not equal to S^a Z in general. The two test families share the
+same P-gradient but differ by the von-Mangoldt weight in their arithmetic
+Dirichlet representations.
 
 ## 2. Tail shift-orbit totality
 
@@ -70,16 +74,21 @@ Conversely, if g=0, then D_P(a)=0 for every a≥0, and the full complex moment t
   Σ_i g_i ζ^(m_i)(s+2k_i+3)=0
 for every s in its domain.
 
-Therefore, for each finite polynomial P:
-  [D_P(a)=0 for all integers a≥1]
-    ↔ [∇P(Z)=0]
-    ↔ [PNT_DAI moment transform vanishes for every Re(s)>1].
+The ordinary PFA shift-tail condition:
+  D_P^PFA(a)=0 for every integer a≥1
+is equivalent, by tail shift totality, to ∇P(Z)=0.
 
-The last equivalence uses the exact moment identity
-  (-1)^mD.moment(m,w)=ζ^(m)(w)
-for the canonical von-Mangoldt moment family.
+Separately, the PNT-DAI moment condition:
+  pGradientMomentCombination(D,P,s)=0 for every Re(s)>1
+also forces ∇P(Z)=0 through the Mangoldt Dirichlet coefficient identity,
+Dirichlet uniqueness and the finite prime-row receiver. Conversely,
+∇P(Z)=0 makes both response families vanish.
 
-Thus the full half-plane PNT-DAI condition is equivalent to its discrete positive-even-shift restriction.
+Thus the two universal admission conditions are equivalent after
+the common finite-gradient receiver, but their individual test vectors
+and analytic providers are not identical. In particular, do not use
+(-1)^mD.moment(m,w)=ζ^(m)(w): the left side is a von-Mangoldt
+logarithmic moment.
 
 ## 4. Generating-function formulation
 
