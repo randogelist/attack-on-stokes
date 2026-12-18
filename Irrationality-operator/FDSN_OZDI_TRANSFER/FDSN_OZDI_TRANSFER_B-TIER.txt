@@ -465,3 +465,5 @@ separate classical adapters before de Branges/Hermite-Biehler use.
 
 The reduced combined architecture and exact limitations are in
 Spine/PULLED_SOURCE_REDUCTION.md.
+
+Remaining WX endpoints: 1
