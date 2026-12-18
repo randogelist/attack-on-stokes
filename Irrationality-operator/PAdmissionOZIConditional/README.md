@@ -5,6 +5,7 @@ odd-zeta algebraic-independence receiver.
 
 ## Explicit assumptions
 
+- `Endpoints.lean` defines C₀ as cofinal zero-free continuation witnesses and B as cofinal zero Abelian-residue witnesses.
 - `CX_STRONG_POLYNOMIAL_KGRH_ZERO_FREE_COFINAL`: C₀, the principal CX.
 - `AX_C0_TO_B_ANALYTIC`: the remaining C₀-to-B analytic bridge.
 - `AX_B_TO_A0_PNT_AP`: the rational-phase/PNT-AP exclusion step.
@@ -15,6 +16,8 @@ The final declaration is
 
 Its complete assumption list is exposed by `#print axioms` in
 `AdmissionCheck.lean`.
+
+The source contains four substantive mathematical axioms. The endpoint propositions themselves are now definitions, not additional axioms.
 
 ## Evidence boundary
 
