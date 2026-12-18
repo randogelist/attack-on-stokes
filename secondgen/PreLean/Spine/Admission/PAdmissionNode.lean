@@ -26,6 +26,11 @@ structure PAdmissionNode where
   tangent : Index → ℂ
   gramCutoff : ℕ
   gramCoefficients : Index → ℝ
+  rieszCoefficients : Index → ℂ
+  gramRepresentation :
+    (∑ i ∈ coordinates, gradient polynomial i * tangent i) =
+      Secondgen.GP.gramPairing gramCutoff coordinates
+        rieszCoefficients tangent
 
 /-- The admitted differential observable at the node. -/
 def admittedPFunctional (A : PAdmissionNode) : ℂ :=
@@ -42,6 +47,15 @@ theorem admittedPFunctional_eq (A : PAdmissionNode) :
     admittedPFunctional A =
       ∑ i ∈ A.coordinates, gradient A.polynomial i * A.tangent i := by
   rfl
+
+/-- The P-functional is represented by the admitted GP Gram Riesz vector.
+This field is an explicit compatibility obligation, not an automatic
+consequence of merely constructing the node. -/
+theorem admittedPFunctional_eq_gramPairing (A : PAdmissionNode) :
+    admittedPFunctional A =
+      Secondgen.GP.gramPairing A.gramCutoff A.coordinates
+        A.rieszCoefficients A.tangent := by
+  exact A.gramRepresentation
 
 /-- The finite GP Gram energy admitted at the same coordinate set. -/
 def admittedGramEnergy (A : PAdmissionNode) : ℝ :=
