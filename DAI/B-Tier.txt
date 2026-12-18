@@ -13099,3 +13099,170 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+115. PRINCIPAL / NONPRINCIPAL CHARACTER SEPARATION — EXACT POLE-CANCELLATION DICHOTOMY
+================================================================================
+
+This section determines exactly what character combinations can
+do to the first-active-block pole of Section 114.
+
+Fix q>=3, the least active block k0, s0=2k0+3, and:
+  M0=max{m:a_(k0,m)(P)!=0}.
+
+For each character chi modulo q let:
+  T_(P,chi)(s)
+    =sum_(k,m) a_(k,m)(P) S_chi^(m)(s+s_k),
+where:
+  S_chi(w)=sum_(r>=1)mu(r)D_(chi^r)(rw),
+  D_chi(w)=-L'(w,chi)/L(w,chi).
+
+115.1 PRINCIPAL CHARACTER POLE
+
+For chi_0 principal:
+  L(w,chi_0)=zeta(w) product_(p|q)(1-p^(-w)).
+The finite Euler factor is nonzero at w=1. Hence D_chi0 has a
+simple pole at w=1 with residue +1.
+
+For nonprincipal chi:
+  L(1,chi)!=0,
+so D_chi is holomorphic at w=1.
+
+For every chi and r>=2:
+  rw=r at w=1, hence Re(rw)>1 and D_(chi^r)(rw) is holomorphic.
+The r>=2 Mobius tail is therefore holomorphic near w=1.
+
+Thus S_chi has a pole at w=1 if and only if chi=chi_0, and
+that pole has residue +1.
+
+115.2 GENERAL CHARACTER COMBINATION
+
+For arbitrary complex coefficients c_chi define:
+  T_(P,c)(s)=sum_(chi mod q)c_chi T_(P,chi)(s).
+
+At:
+  s=1-s_k0,
+the later k-blocks are evaluated at real arguments >1 and are
+holomorphic. The first active block contributes only through the
+principal character.
+
+Its Laurent principal part is:
+  c_chi0 * sum_(m=0)^M0
+    a_(k0,m)(P)(-1)^m m!/(s-(1-s_k0))^(m+1).
+
+In particular, the highest Laurent coefficient is:
+  c_chi0 (-1)^M0 M0! a_(k0,M0)(P).
+
+Therefore:
+  - if c_chi0!=0, the pole survives with exact order M0+1;
+  - if c_chi0=0, the entire principal-character pole at this
+    first block is absent.
+
+Nonprincipal characters cannot cancel the principal pole because
+they are holomorphic at the relevant point.
+
+115.3 CONSEQUENCE FOR THE CYCLOTOMIC PROGRESSION PROJECTOR
+
+The progression projector for a reduced residue a modulo q uses:
+  c_chi=conjugate(chi(a)).
+
+For the principal character:
+  c_chi0=1.
+
+Therefore every individual reduced-residue progression projector
+retains the same first-block principal pole. The completely split
+progression a=1 is not special in this respect.
+
+To cancel the principal pole, take a difference of two progression
+projectors:
+  c_chi=conjugate(chi(a))-conjugate(chi(b)).
+
+Then:
+  c_chi0=1-1=0.
+
+This difference removes the principal character contribution
+exactly. It measures the difference between two residue-class
+prime responses, but it no longer contains the principal pole
+fingerprint of the ordinary zeta-gradient.
+
+115.4 CHARACTER VARIANCE DECOMPOSITION
+
+For residue-class responses:
+  T_a(s)=sum_(p==a mod q)log(p)b_P(p-1)p^(-s),
+
+finite Fourier inversion gives:
+  T_a(s)=1/phi(q) sum_chi conjugate(chi(a))T_(P,chi)(s).
+
+The average over reduced residue classes is:
+  (1/phi(q))sum_a T_a(s)=T_(P,chi0)(s)/phi(q)
+under the chosen normalization.
+
+The centered response:
+  T_a(s)-average_b T_b(s)
+contains only nonprincipal characters.
+
+Parseval gives the exact finite identity:
+  sum_a |T_a(s)-average_b T_b(s)|^2
+    =1/phi(q) sum_(chi!=chi0)|T_(P,chi)(s)|^2,
+with the standard character normalization.
+
+This separates:
+  - the principal mode, carrying the first-block gradient pole;
+  - the nonprincipal variance, carrying progression fluctuations.
+
+Dedekind RH controls the nontrivial zero locations of both sectors,
+but does not make the nonprincipal variance vanish.
+
+115.5 STRUCTURAL LIMITATION OF POLE REMOVAL
+
+The proposed route:
+  relation P(Z)=0
+    -> combine characters
+    -> cancel the principal pole
+does not work by character algebra alone.
+
+If the combination has nonzero principal coefficient, the pole
+survives and records the nonzero gradient coefficient.
+
+If the principal coefficient is zero, the pole is absent for every
+P, independently of whether P(Z)=0. Its absence is then not
+information about the numerical relation.
+
+To obtain a contradiction, one would need a further identity
+connecting the numerical relation to a nonprincipal character
+response or to the centered progression variance. No such identity
+is presently established.
+
+115.6 TEN-OBLIGATION SUBSPINE — CHARACTER POLE SEPARATION
+
+115.6.01 Define the principal and nonprincipal Dirichlet L-factors.
+115.6.02 Prove D_chi has residue 1 at w=1 exactly for chi_0.
+115.6.03 Prove the r>=2 Mobius tail is holomorphic near w=1.
+115.6.04 Derive the first-block principal part of each T_(P,chi).
+115.6.05 Sum with arbitrary character coefficients c_chi.
+115.6.06 Identify c_chi0 as the exact pole-survival coefficient.
+115.6.07 Evaluate the residue-class projector coefficient c_chi0=1.
+115.6.08 Show differences of residue projectors cancel the principal mode.
+115.6.09 Derive the centered character-variance Parseval identity.
+115.6.10 State the missing relation-to-nonprincipal-response identity.
+
+115.7 STATUS
+
+Derived on paper:
+  - principal pole occurs only in the principal character;
+  - exact Laurent coefficient for arbitrary character combinations;
+  - progression projectors retain the principal pole;
+  - centered progression differences remove it identically;
+  - exact principal/variance decomposition.
+
+Open:
+  - any implication from P(Z)=0 to a nonprincipal character identity;
+  - any relation-sensitive vanishing of the centered character variance;
+  - any Dedekind-RH argument turning zero locations into that identity.
+
+No pole-removal theorem or OZDI conclusion is claimed.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
