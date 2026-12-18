@@ -369,8 +369,9 @@ Status: A-TIER-DESIRED; B-TIER-CLOSED.
 ================================================================================
 
 Statement:
-  Let mu be a finite complex Borel measure on [0,1]. Define
-    R(t)=integral_[0,1] exp(-t*x)dmu(x), t>=0,
+  Let mu be a finite complex Borel measure on [0,1]. Define the
+  entire function
+    R(w)=integral_[0,1] exp(-w*x)dmu(x), w in C,
   and
     H(z)=integral_[0,1](1-z*x)^(-1)dmu(x), |z|<1.
   Then
