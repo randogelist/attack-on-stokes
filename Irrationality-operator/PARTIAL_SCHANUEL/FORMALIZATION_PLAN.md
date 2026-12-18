@@ -1,3 +1,8 @@
+> SCOPE NOTICE: This formalization plan is only for the optional, stronger
+> FDSP₂-restricted PARTIAL_SCHANUEL theorem (finite +1 bound). It is not the
+> formalization plan for universal classical SCHANUEL. The canonical target
+> and finite-selection endpoint are in [../SCHANUEL/PROOF_SPINE.md](../SCHANUEL/PROOF_SPINE.md).
+
 # PARTIAL_SCHANUEL — formalization plan
 
 ## Intended public declarations
