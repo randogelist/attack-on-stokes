@@ -2534,3 +2534,117 @@ returned no run:
 No runner restart or cache mutation was performed.
 
 Remaining WX endpoints: 3
+
+
+## 36. Dirichlet-GRH residue-class polarization — signed leading-gradient signature
+
+This section strengthens the blown-up PRT detector by resolving the
+rational shift into a fixed reduced residue class. The result is a
+signed asymptotic that identifies the leading gradient coefficient.
+It does not force that coefficient to vanish.
+
+Assume P(Z)=0. Let k0 be the least k with a nonzero evaluated
+gradient block, M the largest m in that block, s0=2k0+3, and
+  H(X)=sum_m a_(k0,m)(-X)^m,
+  h_M=(-1)^M a_(k0,M) != 0.
+
+For the corrected Dirichlet truncations Z_r, put e_r=P(Z_r).
+The tail expansion is
+  e_r= -r^(1-s0)H(log r)/(s0-1)
+       +O(r^(1-s0)(log r)^(M-1))
+       +O(r^(-s0)(log r)^M)
+       +O((log r)^(2M)/r^4).
+The last term is the quadratic Taylor remainder. Higher k-blocks
+are included in the lower-order terms.
+
+Fix d>=3 and a,b with (a,d)=(b,d)=1 and
+  x={ab/d} not equal to 0 or 1/2.
+For primes p congruent to b mod d, the rational phase {pa/d}
+equals x. For sufficiently large p, |p e_p| is small enough that
+there is no wrap across an integer boundary. Therefore
+  B_2({p(a/d+e_p)})-B_2({pa/d})
+    =(2x-1)p e_p+(p e_p)^2.
+
+Let R0 be the PRT prime-root set. The GGDMRH sparse-complement
+theorem gives
+  sum_(p<=X,p in R0)log p = X+o(X).
+Hence its complement has logarithmic mass o(X). Under Dirichlet
+GRH, the prime number theorem in the fixed class b mod d gives
+  sum_(p<=X,p==b mod d)log p = X/phi(d)+o(X).
+Subtracting the sparse complement shows
+  sum_(p<=X,p in R0,p==b mod d)log p
+    =X/phi(d)+o(X).
+
+Weighted partial summation now gives the following signed
+polarization asymptotics.
+
+Case A: s0=3 (k0=0).
+Define
+  S_(a/d,b)(X)=sum_(p<=X,p in R0,p==b mod d)
+    log p [B_2({p(a/d+e_p)})-B_2({pa/d})].
+Then
+  S_(a/d,b)(X)
+    = -(2x-1)h_M/[2*phi(d)*(M+1)]
+        *(log X)^(M+1)
+      +O((log X)^M)
+      +o((log X)^(M+1)).
+
+Case B: s0>3 (k0>=1).
+The series S_(a/d,b)(infinity) converges. Its tail satisfies
+  S(infinity)-S(X)
+    = -(2x-1)h_M/[(s0-1)*phi(d)*(s0-3)]
+        *X^(3-s0)*(log X)^M
+      +O(X^(3-s0)(log X)^(M-1))
+      +o(X^(3-s0)(log X)^M).
+
+The quadratic term (p e_p)^2 and all lower gradient blocks are
+lower order in both cases.
+
+For example, choose d=3, a=b=1. Then x=1/3 and 2x-1=-1/3,
+so the leading coefficient is explicitly nonzero whenever
+a_(k0,M) is nonzero.
+
+36.1 WHAT DIRICHLET GRH CONTRIBUTES
+
+Dirichlet GRH is used only for the fixed-modulus progression
+asymptotic X/phi(d). The PRT sparse-complement estimate then
+transfers this full logarithmic mass to the prime-root set within
+that residue class.
+
+This gives a rigorous residue-class polarization of the leading
+gradient coefficient. It is stronger than the unshifted PRT
+average, which loses the signed first variation by averaging over
+all residue classes.
+
+36.2 WHY THIS STILL DOES NOT PROVE OZDI
+
+The signed asymptotic is proportional to h_M, not zero. It is the
+expected arithmetic signature of a hypothetical nonzero minimal
+relation.
+
+Dirichlet GRH therefore confirms the predicted nonzero signature;
+it does not contradict it. Montgomery estimates likewise cannot be
+used to set this quantity to zero without an additional theorem
+whose hypotheses independently imply such cancellation.
+
+The strengthened detector can serve as:
+  - a quantitative extraction of the first nonzero relation-gradient
+    coefficient;
+  - a consistency test for any proposed PNT-DAI response theorem;
+  - a residue-class-localized observable for Montgomery/AHVRPNT
+    comparisons.
+
+To obtain a contradiction, one still needs an independent
+relation-sensitive theorem forcing this signed statistic to have
+zero (or a different) leading coefficient. No such theorem is
+currently established.
+
+Proposed Lean endpoints:
+  primeRootAPFullMass_of_DirichletGRH
+  bernoulliShift_firstVariation_on_AP
+  derivativePolynomial_AP_polarization
+  leadingGradientCoefficient_from_AP_asymptotic
+
+No source module or worker verification is claimed.
+
+Remaining WX endpoints: 3
