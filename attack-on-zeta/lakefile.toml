@@ -142,3 +142,9 @@ roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.ActualRRPrimitive"]
 [[lean_lib]]
 name = "KGRHAHVRPNTAttachment"
 roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNTAttachment"]
+
+# Pre-Lean HVR packet/readout attachment to AHVRPNT moments.
+# Isolated opt-in target; universal k,L binders are preserved.
+[[lean_lib]]
+name = "KGRHAHVRPNTHVRPacket"
+roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNT_HVR_Packet"]
