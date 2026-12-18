@@ -22,7 +22,8 @@ theorem point_mem (n : ℕ) : point n ∈ Set.Icc (0 : ℝ) 1 := by
   constructor
   · unfold point
     positivity
-  · simpa only [one_div_one] using one_div_le_one_div_of_le zero_lt_one (one_le_pow₀ (n := 2) h)
+  · unfold point
+    simpa only [one_div_one] using one_div_le_one_div_of_le zero_lt_one (one_le_pow₀ (n := 2) h)
 
 theorem point_strictAnti : StrictAnti point := by
   intro i j hij
