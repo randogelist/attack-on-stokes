@@ -2263,3 +2263,310 @@ Active WX endpoints remain the eight entries in Section 14:
   8.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+25. FIFTH-PASS PREINDEX — COMPLETE AHVRPNT CHAIN AND HVR MEASURE CONSTRUCTION
+================================================================================
+
+This pass indexes the underlying AHVRPNT source chain beyond PrimeMoments,
+the actual HVR Hausdorff/measure-resolvent construction, and the precise
+limits of the odd-zeta historical endpoint packet.
+
+25.1 AHVRPNT — PRIME ARITHMETIC AND RESPONSE
+
+Pinned project:
+  LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/
+
+AHVRPrimeArithmetic.lean
+  inspected blob:
+    42eb707f26d286ecfa0c10bd8912e85f88224f88
+
+  declarations:
+    width                                      line 24
+    width_pos                                 line 26
+    width_eventually_pos                      line 30
+    width_tendsto_zero                       line 33
+    responsePoint                             line 37
+    twistCoeff                                line 39
+    twistCoeff_zero                           line 42
+    twistCoeff_eq_zero_of_not_isPrimePow      line 45
+    primeSum                                  line 49
+    correctedPrimeSum                         line 54
+    completionCorrection                      line 57
+    approxResponse                            line 64
+    approxResponse_aestronglyMeasurable       line 116
+    primeSum_by_parts                         line 127
+    primeSum_tendsto_neg_logDerivative        line 143
+    primeIntegral_tendsto                     line 156
+    correctedPrimeSum_tendsto_right           line 169
+
+  role:
+    Defines the shrinking width and response point approaching
+    Re(s)=1/2; constructs the character-twisted prime-power statistic,
+    correction term and measurable response; derives the right-half-plane
+    convergence toward the negative logarithmic derivative.
+
+AHVRPrimeGerm.lean
+  inspected blob:
+    160d6fdd18360115a393f4e215f2364201a87468
+
+  declarations:
+    responseHalfPlane                          line 16
+    EulerNormalizedPrimeLimit                  line 20
+    eulerNormalizedPrimeLimit_unique           line 26
+    ContinuedPrimeReconstruction               line 42
+    zeroCountingMeasure_from_continuedPrimePowers_of_witness line 56
+    zeroCountingMeasure_from_continuedPrimePowers line 71
+    principal_zeroCountingMeasure_from_continuedPrimePowers line 78
+
+  role:
+    Defines the normalized prime-limit and continued reconstruction
+    contract; transfers a supplied continued prime reconstruction to
+    the zero-counting measure.
+
+AHVRPrimeTaylor.lean
+  inspected blob:
+    310eaa6e9de1d14e118faba378f6f1c08862e01e
+
+  declarations:
+    taylorCenter                               line 16
+    eulerGermValue                             line 19
+    eulerGermValue_eq_response                 line 22
+    eulerGerm_iteratedDeriv                    line 27
+    taylorPrimeTerm                            line 40
+    taylorPrimeResponse                        line 44
+    hasSum_taylorPrimeResponse                 line 48
+    taylorPrimeResponse_eq                     line 71
+    zeroCountingMeasure_from_taylorPrimePowers_of_witness line 86
+    zeroCountingMeasure_from_taylorPrimePowers line 99
+    principal_zeroCountingMeasure_from_taylorPrimePowers line 106
+
+  role:
+    Taylor expansion of the Euler germ and the prime-power response;
+    separate zero-counting reconstruction from a Taylor prime-power
+    witness.
+
+AHVRPrimeBoundary.lean
+  inspected blob:
+    30885649ca9ce9d86ff21b08b93ea3aeccbc52c3
+
+  declarations:
+    RawCharacterEstimate                      line 19
+    boundaryPrimeEstimate_of_characterPNT     line 23
+    zeroCountingMeasure_from_primePowers_of_characterPNT line 89
+
+  role:
+    Converts the stated raw character PNT estimate into a compact-height
+    boundary estimate and zero-counting reconstruction.
+
+25.2 AHVRPNT — COMPLETE DEPENDENCY CHAIN AND SCOPE
+
+Source chain:
+  AHVRPrimeArithmetic
+    -> AHVRPrimeResponse / AHVRPrimeEuler
+    -> AHVRPrimeGerm
+    -> AHVRPrimeTaylor
+    -> AHVRPrimeMoments
+    -> AHVRPrimeBoundary.
+
+The exact import graph is governed by each module's imports; this
+sequence is a conceptual source map, not a claim that every module
+imports every preceding module directly.
+
+The principal fixed-test theorem remains:
+  AHVR.principal_zeroCountingMeasure_from_primePowerMoments.
+
+The characterwise conditional theorem remains:
+  AHVR.zeroCountingMeasure_from_primePowers_of_characterPNT.
+
+For the DAI-OZDI branch the useful exported ingredients are:
+  - exact von-Mangoldt prime-power support;
+  - prime-power moment summability and Euler-germ derivatives;
+  - finite Taylor/prime-moment response identities;
+  - principal fixed-test weak convergence;
+  - characterwise boundary estimate under RawCharacterEstimate.
+
+Not exported by these signatures:
+  - P-dependent moving-test uniformity;
+  - a relation-sensitive P-gradient annihilation theorem;
+  - the canonical all-natural-index PFunctional boundary bound;
+  - a prime-power-to-all-natural-index coefficient propagation theorem.
+
+The principal moment adapter in
+  FDSN_OZDI_TRANSFER/PreLean/Framework/AHVRMomentAdapter.lean
+is still an abstract structure. Its own comment explicitly says that
+the actual external AHVR source instance has not yet been imported.
+The source identities in AHVRPNT do not silently instantiate that
+abstract structure; a concrete import/definition/equality proof is needed.
+
+25.3 HVR — HAUSDORFF POSITIVE MEASURE CONSTRUCTION
+
+Pinned source:
+  LeanCutout/Hilber-Vector-Resolvent-Theory/
+  29249c8ff158e97b20475320323206a29626e3b5/
+
+RH_HilbertLimit/TwoRoutes/HausdorffMeasure.lean
+  inspected blob:
+    7a09895bcced5104ab3e6552b645a6f9a5c7ead3
+
+  declarations:
+    HausdorffInterval                          line 30
+    intervalExtension                          line 34
+    bernsteinAverage_congr_on_interval         line 41
+    continuousBernsteinAverage                 line 51
+    continuousBernsteinAverage_add             line 55
+    continuousBernsteinAverage_smul            line 65
+    continuousBernsteinAverage_const           line 75
+    continuousBernsteinAverage_mono            line 87
+    continuousBernsteinAverage_abs_le          line 95
+    continuousBernsteinAverage_exists_ultralimit line 105
+    hausdorffValue                              line 122
+    tendsto_hausdorffValue                      line 126
+    hausdorffValue_add                          line 132
+    hausdorffValue_smul                         line 141
+    hausdorffValue_const                        line 148
+    hausdorffValue_mono                         line 156
+    hausdorffValue_abs_le                       line 164
+    hausdorffPositiveFunctional                 line 170
+    hausdorffMeasure                            line 187
+    hausdorffMeasure_integral                   line 191
+    hausdorffMeasure_univ                       line 206
+    intervalMonomial                            line 233
+    continuousBernsteinAverage_monomial         line 237
+    hausdorffValue_monomial                     line 244
+    hausdorffMeasure_moment                     line 252
+    exists_probabilityMeasure_of_bernsteinPositive line 259
+    actualHausdorffMeasure                      line 268
+    actualHausdorffMeasure_moment               line 276
+    actual_positive_measure_of_H00              line 280
+
+  role:
+    Builds a positive functional from Bernstein-positive moment data,
+    constructs its Hausdorff measure on [0,1], and identifies its moments.
+    This is a genuine measure-construction donor, but the DAI branch must
+    still prove that its particular SOLOBOLO moment sequence satisfies
+    the exact hypotheses and matches the intended common carrier.
+
+25.4 HVR — MEASURE RESOLVENT AND ANALYTIC REALIZATION
+
+RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean
+  inspected blob:
+    142c457ba38eb262d728933448d0f53410c4f912
+
+  namespace:
+    RH_HilbertLimit.TwoRoutes.MeasureResolvent
+
+  declarations:
+    resolvent                                  line 34
+    transform_zero                             line 37
+    iteratedDeriv_resolvent                    line 44
+    analyticAt_resolvent                       line 68
+    resolvent_eq_integral_positiveKernel       line 74
+    resolvent_im_nonpos                        line 88
+
+  further declarations in RH_HilbertLimit.TwoRoutes:
+    actual_iteratedDeriv_logDerivative_zero    line 119
+    analytic_eventuallyEq_of_iteratedDeriv_eq  line 155
+    actual_logDerivative_resolvent_germ        line 176
+    nativeRH_of_actual_hausdorff_moments       line 201
+    nativeRH_of_H00_via_measure_resolvent      line 217
+
+  role:
+    Constructs the Cauchy/Stieltjes-type resolvent of the Hausdorff
+    measure, derives iterated derivatives, analytic properties,
+    positive-kernel integral representation and sign of the imaginary
+    part. The later actual-log-derivative germ theorem is a separate
+    identification step.
+
+RH_HilbertLimit/TwoRoutes/RouteTwoContractive.lean
+  inspected blob:
+    f352058c3d4e43de1a0387fd7845c5c99ba24906
+
+  declarations:
+    contractiveOrbit_base_nonnegative            line 27
+    contractiveOrbit_abs_le_base                 line 33
+    contractiveOrbit_absolute_summability        line 43
+    normalizedWeight                             line 56
+    normalizedMultiplier                         line 60
+    normalizedMultiplier_eq_mul_weight           line 63
+    normalizedWeight_pos                         line 68
+    normalizedMultiplier_nonnegative             line 74
+    normalizedMultiplier_le_one                  line 80
+    normalizedKernel_between_zero_and_base       line 90
+    normalizedWeight_zero                       line 108
+    normalizedKernel_zero_succ                   line 113
+
+  role:
+    Provides contractive-orbit positivity, domination and summability
+    needed by the HVR moment/measure construction.
+
+25.5 HVR -> SOLOBOLO IDENTIFICATION GAP
+
+The HVR sources establish general theorems:
+  Bernstein-positive sequence -> positive measure;
+  positive measure -> resolvent;
+  moments -> resolvent derivatives.
+
+The odd-zeta SOLOBOLO AX source establishes a per-weight abstract
+self-adjoint contractive orbit model, but is marked UNCOMPILED.
+
+The NativeSolobolo BKQR source establishes concrete defect-Gram
+nonnegativity for its own contractive orbit input.
+
+The GAB v36/v37 dossier records a common GP/SOLOBOLO carrier and
+operator transport at the research-derivation level.
+
+These are three different levels of construction. The remaining
+identification is a specific diagram:
+
+  OddZetaMomentModel(k)
+    -> exact moment sequence u_k(n)
+    -> BernsteinPositive(u_k)
+    -> actualHausdorffMeasure(u_k)
+    -> HVRPositiveResolvent
+    -> common GP/KING/SOLOBOLO cyclic state.
+
+The final arrow is not supplied by the generic Hausdorff construction.
+It requires the explicit common-carrier unitary/intertwining and the
+correct cyclic vector. The positive measure construction alone is not
+the GP/KING arithmetic identification.
+
+25.6 CURRENT 4D LAPLACIAN SEARCH RESULT
+
+A further exact-string and repository search was made for:
+  radialPotential;
+  radialLaplacian4;
+  Delta_4 = 4*a*d_a^2 + 8*d_a;
+  the claimed zeta(2k+3) radial moment identity.
+
+No exact Lean declaration or source module was located in the inspected
+repository results. Keep this as a B-Tier analytical identity only.
+Do not list a proposed module name as an existing Lean endpoint.
+
+================================================================================
+26. FIFTH-PASS STATUS
+================================================================================
+
+This pass adds:
+  - AHVRPrimeArithmetic exact source declarations;
+  - AHVRPrimeGerm continuation contracts;
+  - AHVRPrimeTaylor Euler-germ/Taylor reconstruction;
+  - AHVRPrimeBoundary character-PNT boundary theorem;
+  - HVR Hausdorff measure and moment realization declarations;
+  - HVR measure-resolvent and analytic-germ declarations;
+  - contractive-orbit positivity/summability declarations;
+  - explicit HVR/SOLOBOLO common-carrier identification gap.
+
+No proof evidence is promoted. The 4D radial Laplacian still has no
+identified Lean declaration. The actual external AHVR moment instance
+for the DAI abstract adapter remains open. No new Lean execution or
+worker receipt is claimed.
+
+Active parent target:
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints remain the eight entries in Section 14:
+  8.
+
+Remaining WX endpoints: 8
