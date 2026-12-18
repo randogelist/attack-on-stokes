@@ -74,6 +74,21 @@ theorem rationalGerm_iff_numerical
   · intro h P hP
     exact h P (hDown P hP)
 
+/-- Once FDSP2 has supplied germ algebraic independence, the
+no-exceptional-specialization condition is logically equivalent to
+numerical algebraic independence itself. Thus it is not an
+independent weaker analytic input: assuming it already assumes OZDI. -/
+theorem noExceptionalSpecialization_iff_numerical
+    (hGerm : RationalGermEndpoint K f) :
+    NoExceptionalSpecialization K f x ↔ NumericalEndpoint x := by
+  rw [NoExceptionalSpecialization, NumericalEndpoint, algebraicIndependent_iff]
+  constructor
+  · intro h P hP
+    exact hGerm P (h P hP)
+  · intro h P hP
+    have hPzero := h P hP
+    simp [hPzero]
+
 /-- Numerical family indexing transports algebraic independence
 to the canonical OZDI jet family. -/
 theorem numericalEndpoint_iff_OZDI
