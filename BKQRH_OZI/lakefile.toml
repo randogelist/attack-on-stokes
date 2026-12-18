@@ -168,6 +168,7 @@ srcDir = "../Irrationality-operator"
 roots = ["FDSN_OZDI_EQUIVALENCE_CLOSURE.PreLean.main"]
 globs = [
   "FDSN_OZDI_EQUIVALENCE_CLOSURE.PreLean.Condition",
+  "FDSN_OZDI_EQUIVALENCE_CLOSURE.PreLean.ConditionalEquivalence",
   "FDSN_OZDI_EQUIVALENCE_CLOSURE.PreLean.main",
   "FDSN_OZDI_EQUIVALENCE_CLOSURE.PreLean.AdmissionCheck",
 ]
