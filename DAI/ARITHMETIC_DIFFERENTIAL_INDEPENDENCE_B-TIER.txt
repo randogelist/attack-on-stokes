@@ -7,6 +7,7 @@ MODE: B_TIER
 SCOPE: ZETA-INDEPENDENT PRIME-COORDINATE CRITERION AND DIFFERENTIAL FUNCTION-SPACE TRANSFER
 PARENT PROGRAM GOAL: UNCHANGED
 STATUS: B-TIER OPEN; FDSP2 PRIME-DERIVATION CORE SOURCE-GROUNDED
+SIGNAL: !! — explicit multigenerator polynomial-exponent jet-separation theorem derived
 EVIDENCE: NO NEW LEAN EXECUTION, KERNEL AUDIT, OR CERTIFICATION
 
 ================================================================================
@@ -413,9 +414,12 @@ families.
 ================================================================================
 
 WX-01  UNBOUNDED_PROGRESSION_PRIME_SEPARATION
-  Characterize arithmetic nondegeneracy conditions under which every
-  prescribed finite tail supplies full-rank prime-coordinate rows.
-  Unboundedness alone is insufficient.
+  GENERAL STATUS: OPEN. A sufficient subclass is now derived in
+  Sections 29-32: distinct eventual polynomial decay exponents,
+  nonzero leading prime polynomials, and power-saving remainders.
+  Remaining task: classify broader progressions, including coincident
+  exponents and progressions whose prime coefficients have no such
+  asymptotic expansion. Unboundedness alone is insufficient.
 
 WX-02  GENERAL_CONFLUENT_PRIME_EXTRACTION
   Generalize the FDSP2 specialized exponent/frequency/logarithmic
@@ -993,6 +997,8 @@ intertwiner.
 ================================================================================
 
 WX-01 UNBOUNDED_PROGRESSION_PRIME_SEPARATION
+  PARTIAL BX SUBCASE: Sections 29-32 derive the distinct-eventual-
+  polynomial-exponent class. The parent WX remains open.
   Deliver:
     a precise class of polynomial/arithmetic progressions;
     a nondegeneracy condition on their prime coefficient functions;
@@ -1361,3 +1367,275 @@ DAI_PRIME_SUPPORTED_MODEL                     BX candidate
 All listed BX candidates await exact Lean source integration,
 native worker verification, and the relevant axiom/dependency audit.
 No A-Tier proof evidence is asserted by this B-Tier derivation.
+
+
+================================================================================
+35. SOURCE-LEVEL FDSP2 SEPARATION ADAPTER: EXACT ANALYTIC MECHANISM
+================================================================================
+
+The FDSP2 source does not use a generic "Abel average over primes".
+Its PrimeBoundary construction uses a specific residue-class
+von-Mangoldt Dirichlet series, with an explicit summable majorant for
+the nonprime terms.
+
+The source-level objects are:
+
+  primePhase(tau,n)
+    = exp(-i*tau*log(n));
+
+  apWeight(a,delta,n)
+    = residueClass(a,n) / n^(1+delta);
+
+  apAbel(a,F,delta)
+    = delta * sum_n apWeight(a,delta,n) F(n).
+
+Here residueClass is the exact residue-class arithmetic weight from
+Mathlib.NumberTheory.LSeries.PrimesInAP. The source establishes:
+
+  apAbel_phase_tendsto:
+    apAbel(a, primePhase(tau), delta)
+      -> if tau=0 then 1/phi(q) else 0,
+
+for a unit residue class a.
+
+It also establishes:
+  apWeight_exceptional_majorant:
+    finite prefixes and nonprime terms have a common summable
+    majorant independent of delta;
+
+  apAbel_limit_eq_zero:
+    a bounded sequence whose values tend to zero along primes
+    in the selected unit class has zero normalized Abel limit;
+
+  primeFrequency_eq_zero:
+    for a finite set of distinct frequencies tau_j, if
+    sum_j c_j primePhase(tau_j,p) tends to zero along primes
+    in the selected unit class, then every c_j=0.
+
+The finite-frequency theorem is obtained by multiplying by the
+inverse phase of one selected frequency. The selected frequency
+becomes zero; all other frequencies remain nonzero. The Abel
+boundary limit isolates exactly the selected coefficient.
+
+The FDSP2 mode hierarchy then uses:
+
+  Modes:
+    mode_small:
+      scale(R,l,n)*mode(z,m,n) -> 0
+      if R < Re(z), or if R=Re(z) and m<l;
+
+    mode_exact:
+      scale(Re(z),m,n)*mode(z,m,n)
+        = primePhase(Im(z),n) eventually;
+
+  ModeSeparation:
+    choose the least real exponent among nonzero modes;
+    among modes at that exponent choose the greatest logarithmic order;
+    show every lower mode vanishes after normalization;
+    use primeFrequency_eq_zero on the surviving frequency packet;
+
+  Remainder:
+    frozenCoeff_hasSum gives the exact Taylor-mode expansion;
+    amplitude_summable controls the coefficients;
+    row_remainder_bound bounds the omitted tail by the first
+    omitted mode times the summable amplitude tail;
+    row_remainder proves the normalized tail tends to zero;
+
+  Collection:
+    common_cutoff chooses one finite Taylor truncation for all rows;
+    bucket groups coincident (complex exponent, logarithmic order);
+    collect_modes_at proves every grouped coefficient vanishes;
+    collect_modes packages the result for all compatible unit classes.
+
+This source architecture is more specific than the generic asymptotic
+criterion in Sections 29-31. It supplies complex-frequency separation
+and an infinite Taylor-tail argument for the FDSP2 family.
+
+Exact source owners:
+  FDSP2_HYPERTRANSCENDENCE/Spine/PrimeBoundary.lean
+  FDSP2_HYPERTRANSCENDENCE/Spine/Modes.lean
+  FDSP2_HYPERTRANSCENDENCE/Spine/ModeSeparation.lean
+  FDSP2_HYPERTRANSCENDENCE/Spine/Remainder.lean
+  FDSP2_HYPERTRANSCENDENCE/Spine/Collection.lean
+
+The general DAI task is to extract the common hypotheses and conclusion
+without weakening any of these analytic conditions. In particular,
+the finite-frequency Abel lemma cannot be applied to arbitrary
+prime-restricted sums unless the exact von-Mangoldt/residue-class
+weight and nonprime majorant are supplied.
+
+================================================================================
+36. FINITE CERTIFICATE VERSUS EFFECTIVE CERTIFICATE
+================================================================================
+
+The finite prime-minor lemma is existential:
+
+  row independence
+    -> there exist p_1,...,p_r with det(M[p_i,j]) != 0.
+
+It does not provide:
+  - an upper bound for max(p_i);
+  - a deterministic search cutoff;
+  - a lower bound for |det(M[p_i,j])|;
+  - numerical stability under approximate coefficient evaluation.
+
+For an effective arithmetic certificate, one needs quantitative
+asymptotic data.
+
+For example, suppose
+
+  a_j(p)=p^(-lambda_j)
+          (c_j + epsilon_j(p)),
+  |epsilon_j(p)| <= C_j p^(-delta_j),
+
+with distinct lambda_j and c_j != 0.
+
+For a finite jet block, the normalized leading matrix is a
+polynomial-logarithmic Vandermonde-type matrix. To produce an
+effective prime cutoff, one must:
+  1. bound the smallest nonzero singular value of the leading
+     finite signature matrix;
+  2. bound the normalized remainder matrix uniformly for p>=P0;
+  3. choose P0 so the operator norm of the remainder is smaller
+     than that singular-value bound;
+  4. conclude every sufficiently large prime evaluation block
+     has the required rank, or select a concrete finite subset.
+
+The last step depends on the exact row/column sampling geometry.
+Full asymptotic signature rank alone does not guarantee that any
+arbitrary chosen r primes give a nonzero minor.
+
+This produces two distinct outputs:
+
+  ABSTRACT CERTIFICATE:
+    existence of some finite nonzero prime minor;
+
+  EFFECTIVE CERTIFICATE:
+    an explicit finite prime set, determinant lower bound,
+    and error budget.
+
+The current BX results establish the abstract certificate only.
+An effective bound is not included in the eight WX count unless
+made a separate target by explicit scope change.
+
+================================================================================
+37. RECOMMENDED FORMALIZATION ORDER
+================================================================================
+
+The shortest formal route should reuse the existing parent source
+rather than duplicate its derivations.
+
+STAGE A — exact arithmetic receiver:
+  1. Import the existing PrimeLeibniz and PrimeCriterion declarations.
+  2. Expose a DAI wrapper with the exact finite-family signature.
+  3. Prove the finite prime-minor equivalence using linear algebra.
+  4. Prove the single-generator jet-rank lemma.
+
+STAGE B — new elementary asymptotic provider:
+  5. Formalize the distinct-exponent leading-term lemma.
+  6. Formalize the same-exponent polynomial signature rank condition.
+  7. Derive DAI_POLYHOMOGENEOUS_JET_SEPARATION.
+  8. Derive the eventual polynomial-exponent progression corollary.
+
+STAGE C — existing FDSP2 adapter:
+  9. Reuse PrimeBoundary, Modes, ModeSeparation, Remainder,
+     and Collection; do not rewrite their analytic proofs.
+  10. Add only a thin DAI interface theorem identifying their output
+      with the generic finite prime-row hypothesis.
+
+STAGE D — analytic transfer:
+  11. Reuse the exact FDSP2 Realization and Field layers for the
+      parent FDSP2 family.
+  12. Keep general K(s) relative transfer as WX-03 until the base
+      field and derivation-preserving embedding are proved.
+
+Do not combine all four stages into one Lean root. Keep the arithmetic
+criterion, asymptotic provider, FDSP2 adapter, and analytic transfer
+as separate modules with exact imports.
+
+Suggested future DAI package:
+
+  DAI/
+    main.lean
+    Spine/
+      PrimeDerivation.lean
+      PrimeCriterion.lean
+      FinitePrimeMinor.lean
+      SingleGeneratorJets.lean
+      PolyhomogeneousSeparation.lean
+      PolynomialExponentProgression.lean
+      FDSP2Adapter.lean
+      AnalyticRealization.lean
+
+This is a source-preparation plan only. No Lean files are created
+or compiled by this B-Tier text update.
+
+================================================================================
+38. UPDATED B-TIER CLOSURE MAP
+================================================================================
+
+BX ON PAPER — exact local derivations:
+  BX-DAI-01  prime-coordinate derivation construction and laws;
+  BX-DAI-02  prime-coordinate linear independence -> algebraic
+             independence in the convolution algebra;
+  BX-DAI-03  row independence <-> existence of a finite nonzero
+             prime minor;
+  BX-DAI-04  one-generator all-finite-order jet rank from infinitely
+             many nonzero prime coefficients;
+  BX-DAI-05  polyhomogeneous multi-generator jet separation under
+             POLY-NEWTON-RANK;
+  BX-DAI-06  distinct-exponent multi-generator jet independence;
+  BX-DAI-07  eventually strictly increasing polynomial exponent
+             progression corollary;
+  BX-DAI-08  prime-supported Dirichlet-series model.
+
+These are BX candidates in the on-paper sense and await exact Lean
+integration and native verification. The existing FDSP2 source donor
+is separately scoped and its current native evidence must be
+reconciled before assigning a verified status.
+
+WX remains open:
+  WX-01  only partially addressed by BX-DAI-05/06/07;
+  WX-02  general confluent extraction beyond FDSP2's specialized
+         source hypotheses;
+  WX-03  relative differential-field transfer;
+  WX-04  FDSP1 arithmetic coefficient adapter;
+  WX-05  FDSP1 all-order prime jet rank;
+  WX-06  spectral-to-prime Gram recovery;
+  WX-07  KING base-point relation transfer;
+  WX-08  Euler/FDSP compatibility for multiplicative subfamilies.
+
+No WX is silently converted to BX merely because a sufficient
+subclass has been proved. A-Tierability ready remains false.
+
+================================================================================
+39. FINAL EVIDENCE AND SCOPE RECONCILIATION
+================================================================================
+
+This update adds on-paper theorems and a source-level map. It does not:
+  - modify the repository project goal;
+  - change the adopted CI provider pin;
+  - create Lean source modules;
+  - assign a native E worker;
+  - submit a CI request;
+  - inspect a new native compiler result;
+  - run Lean, Lake, or a kernel audit;
+  - certify the new BX candidates;
+  - prove numerical odd-zeta independence.
+
+The DAI theorem remains independent of zeta and RH. The prime-supported
+model is an existence example for the hypotheses, not a zeta theorem.
+
+The FDSN_ARITHMETICS PRELEAN audit still reports native execution
+NOT PERFORMED and parent verification UNKNOWN pending exact
+request-bound receipt reconciliation.
+
+The parent FDSP2 source contains the specialized receiver and analytic
+proof layers, but the exact historical R4 report must not be conflated
+with a current DAI/FDSN work pass.
+
+B-Tier conclusion:
+  A concrete, nontrivial class of unbounded polynomial exponent
+  progressions now has a complete on-paper differential-jet
+  independence derivation. The universal unbounded-progression
+  classification and the spectral/KING transfers remain open.
