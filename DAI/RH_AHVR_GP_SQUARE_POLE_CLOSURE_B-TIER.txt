@@ -4159,3 +4159,101 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Sections 65–66.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+67. LOCAL PRINCIPAL-PART POLYNOMIAL AND NONVANISHING-EXTENSION
+    FORMULATION
+================================================================================
+
+This section sharpens the local-pole receiver and corrects the
+multiplicative packaging proposal.
+
+Fix an active k and a nontrivial zeta zero rho of multiplicity r_rho.
+Put
+  w=s-(rho-(2*k+3)).
+
+The local expansion is
+  L(s+2*k+3)
+    =-r_rho/w + h_0(w),
+with h_0 holomorphic. Hence
+  L^(m)(s+2*k+3)
+    =(-1)^(m+1)*r_rho*m!*w^(-m-1)
+      + h_m(w),
+where h_m is holomorphic.
+
+For the finite k-block define
+  c_m(P):=(-1)^(m+1)*r_rho*m!*a_(k,m)(P),
+and the principal-part polynomial
+  Pi_(P,k)(X):=sum_(m=0)^M c_m(P)X^(m+1).
+
+Then
+  C_P(s)=Pi_(P,k)(1/w)+holomorphic(w)
+near the selected translated zero, because all other k-blocks are
+holomorphic there under RH's separation of the translated vertical
+zero lines.
+
+Therefore
+  C_P removable at rho-(2*k+3)
+    iff Pi_(P,k) is identically zero
+    iff a_(k,m)(P)=0 for every m in the block.
+
+This gives a finite algebraic encoding of the local admission
+condition.
+
+67.1 NONVANISHING EXPONENTIAL PACKAGING
+
+On a punctured disk define
+  E_(P,k)(w):=exp(C_P(rho-(2*k+3)+w)).
+
+Then the following are equivalent:
+  (i) C_P has a holomorphic extension to w=0;
+  (ii) E_(P,k) has a holomorphic extension to w=0 which is
+       nonvanishing there.
+
+Proof:
+  (i)->(ii) follows by exponentiation.
+  For (ii), E'/E is holomorphic near zero because E is holomorphic
+  and nonzero there. On the punctured disk E'/E=C_P', so C_P'
+  is holomorphic. A meromorphic C_P with holomorphic derivative
+  has no negative Laurent terms and is removable.
+
+The nonvanishing qualification is essential. A holomorphic extension
+with a zero may have a logarithmic derivative pole.
+
+67.2 CORRECTION TO THE FRACTIONAL-PRODUCT PROPOSAL
+
+The expression
+  product_(k,m) Xi_k(s+epsilon_(k,m))^(a_(k,m)(P))
+is not automatically a globally single-valued meromorphic function:
+the evaluated coefficients a_(k,m)(P) are arbitrary complex numbers,
+not integer exponents. It may be used only as a local branch on a
+zero-free simply connected domain, with monodromy tracked explicitly.
+Moreover higher m terms are derivatives of logarithms, not ordinary
+integer powers of Xi.
+
+Accordingly the canonical object is E_(P,k)=exp(C_P), not an
+unqualified fractional-power product. Its extension criterion is
+exactly local removability of C_P, not a new proof of it.
+
+67.3 EXACT OPEN BRIDGE
+
+The finite local-pole receiver now has the following form:
+  RH + [E_(P,k) extends holomorphically and nonvanishingly at one
+        selected translated nontrivial zero for every active k]
+    -> grad(P)(Z)=0.
+
+The open analytical question is whether the numerical relation
+  P(Z)=0
+forces these nonvanishing extensions through an independent
+AHVR/completed-xi identity.
+
+Neither the functional equation, the Hadamard product, nor the
+existence of the AHVR resolvent alone supplies this implication.
+An explicit P-dependent identity or deformation preserving the
+relation is still required.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Section 67.
+
+Remaining WX endpoints: 1
