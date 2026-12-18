@@ -4561,3 +4561,66 @@ but cannot replace the explicit-formula identity.
 
 The previous literal operator-conjugacy proposal is withdrawn as the
 default construction. No PFA or OZDI endpoint is closed.
+
+
+======================================================================
+36. CROSS-BRANCH AM128 INTERFACE — ZERO-ORDINATE RESOLVENT JETS FOR PFA SHIFTS
+======================================================================
+
+The principal AHVR CharacterWitness ODE gives an exact zero-ordinate
+formula for the completed Riemann xi logarithmic derivative. For
+a=s-1/2>0,
+  Xi'(s)/Xi(s)=a sum_i 1/(a^2+gamma_i^2),
+where gamma_i are the multiplicity-indexed principal xi ordinates.
+This follows from the actual amplitude
+  A(a)=|Xi(1/2+a)|^2/|Xi(3/2)|^2
+and its ODE
+  A'(a)=2a A(a) sum_i 1/(a^2+gamma_i^2),
+together with positivity of Xi on the real interval s>1.
+
+Define higher zero-resolvent jets
+  q_r(a)=d^(r-1)/da^(r-1)
+          [a sum_i 1/(a^2+gamma_i^2)].
+ReferenceSummable justifies termwise differentiation on compact
+subintervals of a>0. Then
+  Xi^(r)(s)/Xi(s)=B_r(q_1(a),...,q_r(a)),
+where B_r is the complete exponential Bell polynomial.
+
+Using
+  zeta(s)=g(s)Xi(s),
+  g(s)=2*pi^(s/2)/(s(s-1)Gamma(s/2)),
+we obtain every real zeta derivative:
+  zeta^(m)(s)
+    =Xi(s) sum_(r=0)^m binom(m,r)g^(m-r)(s)
+       B_r(q_1(s-1/2),...,q_r(s-1/2)).
+
+Consequently every canonical PFA shift
+  F_P(2j)=sum_(k,m) a_(k,m)(P)(-1)^m
+             zeta^(m)(2j+2k+3)
+is an exact finite nonlinear functional of the principal AHVR
+zero-ordinate resolvent jets at
+  a=2j+2k+5/2.
+
+This is the correct all-natural spectral interface: it reconstructs
+zeta itself through the completed xi product and archimedean factor,
+rather than trying to recover non-prime powers from Mangoldt data.
+
+AM128 candidate use:
+  The required zero-side observables are the finite family of kernels
+    r_(r,a)(gamma)=d^(r-1)/da^(r-1) [a/(a^2+gamma^2)].
+  A P-gradient test is a finite Bell-polynomial combination of their
+  sums, multiplied by Xi(s) and known archimedean derivatives.
+  AM128-G would need to identify these resolvent-jet kernels in its
+  registered grade lattice; AM128-U would need uniform control as
+  a=2j+2k+5/2 ranges over the full shift orbit.
+
+The current AM128 source does not yet register this P-dependent
+resolvent-jet family or prove its uniform shift estimate. The ordinary
+Montgomery maximal envelope is not a substitute for this identity.
+
+The zero-ordinate representation supplies values of F_P(2j); it does
+not force them to vanish. A relation P(Z)=0 still does not imply the
+full PFA even-shift tower. The remaining theorem is a relation-sensitive
+zero-jet admission or the corresponding square-pole boundary result.
+
+No AM128 root is closed by this identity.
