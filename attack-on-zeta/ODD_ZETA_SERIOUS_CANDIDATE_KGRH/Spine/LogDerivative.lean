@@ -15,6 +15,7 @@ theorem strongKGRH_logDerivativeAgreement
     {s : ℂ} (hs : 1 < s.re) :
     logDerivative H s =
       (L.totient : ℂ) * kingsPrimeSeries k L s := by
+  have hL : L ≠ 0 := by omega
   have habsc := kingsEulerCoeff_abscissa_le_one k L
   have hstrict :
       LSeries.abscissaOfAbsConv (kingsEulerCoeff k L) < s.re :=
@@ -41,6 +42,6 @@ theorem strongKGRH_logDerivativeAgreement
   unfold logDerivative kingsPrimeSeries
   rw [hKval, hderivK]
   field_simp [Complex.exp_ne_zero]
-  simp [kingsPrimeCoeff]
+  simp [kingsPrimeCoeff, hL]
 
 end AttackOnZetaSeriousCandidateKGRH
