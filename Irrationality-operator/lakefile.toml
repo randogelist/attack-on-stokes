@@ -376,8 +376,12 @@ name = "ClassicalSchanuelStatement"
 roots = ["SCHANUEL.Statement"]
 
 
-# FDSN_ARITHMETICS: finite relative-rank intermediate target.
+# FDSN_ARITHMETICS: full relative-independence intermediate target.
 # PRELEAN only; opt-in and excluded from all existing default targets.
 [[lean_lib]]
 name = "FdsnArithmetics"
-roots = ["FDSN_ARITHMETICS.RelativeRank_uncompiled"]
+roots = ["FDSN_ARITHMETICS.main"]
+globs = [
+  "FDSN_ARITHMETICS.main",
+  "FDSN_ARITHMETICS.Spine.+",
+]
