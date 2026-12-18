@@ -20,6 +20,8 @@ OZDI P-functional receiver. The index k starts at zero, giving
 
 ## Active proof spine
 
+The analytic receiver is localized to one FDSN-detecting prime; see [Spine/SINGLE_PRIME_RECEIVER.md](Spine/SINGLE_PRIME_RECEIVER.md). Global FunctionalRigidity and all-square boundary boundedness are stronger than necessary.
+
 1. **Minimal relation and gradient.** Assume a nonzero polynomial
    relation P of least total degree. Characteristic zero gives a
    nonzero evaluated partial derivative.
