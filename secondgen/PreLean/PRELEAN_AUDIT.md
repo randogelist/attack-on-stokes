@@ -190,3 +190,17 @@ register into secondgen as a proved foundation. In particular:
 PreLean is static source preparation. No secondgen Lean/Lake build, kernel
 audit, worker submission, or final certification has been performed.
 Prepared code is not verified proof.
+
+## 11. New GP reconstruction derivation
+
+`GP_MOMENT_DETERMINACY.md` establishes a stronger result than Gram
+positivity. It proves a factorial upper bound for the even moments of the
+log-coordinate marginal, obtains Carleman determinacy for every
+t-weighted marginal using (0\leq t\leq1), and then uses Hausdorff
+determinacy on each compact fibre to recover the full joint measure.
+
+Thus the mixed GP moments uniquely determine (mu_{GP}) among finite
+positive measures on ([0,1]\times[0,\infty)). This is a BX-level
+on-paper reconstruction result. It does not yet identify an AHVRPNT measure;
+the latter must first be shown to exist on the same domain and have the same
+mixed moments.
