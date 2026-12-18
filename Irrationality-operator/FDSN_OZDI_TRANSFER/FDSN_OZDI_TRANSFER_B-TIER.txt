@@ -85,3 +85,23 @@ induce derivations after numerical evaluation. This blocks the naive
 descent argument; it is not a counterexample to OZDI.
 
 Detailed proof: Spine/EVALUATION_CHARACTER_OBSTRUCTION.md.
+
+CHARACTER-ORBIT DEVELOPMENT
+Define T_t f(n)=n^(-t)f(n). Then T_t is a convolution algebra endomorphism,
+T_s T_t=T_(s+t), and χ₀(T_t f)=χ_t(f). On a weighted domain its generator
+A f(n)=-(log n)f(n) is a derivation. The exact commutator is
+[A,D_p]=(log p)D_p, and χ_t(D_p f)=p^t χ_t(E_p f).
+This covariance is a new structural identity but does not imply orbit
+rigidity from a single zero at t=0.
+
+POSITIVE-CONE PARTIAL RESULT
+The sign-normalized values (-1)^m ζ^(m)(2k+3) are strictly positive.
+Thus every nonzero rational polynomial in these variables with all
+coefficients nonnegative (or all nonpositive) has nonzero value.
+Mixed-sign polynomial relations remain unresolved.
+
+REFINED SINGULAR ROUTE
+FDSN_CHARACTER_ORBIT_RIGIDITY: prove a hypothetical kernel element
+Q(a) with χ₀(Q(a))=0 has χ₀(T_t Q(a))=0 on an interval, or supply
+another independent arithmetic rigidity mechanism. This is only a
+sufficient route; no such orbit propagation is proved.
