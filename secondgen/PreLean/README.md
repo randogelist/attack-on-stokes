@@ -128,3 +128,7 @@ The FDSP boundary product Jacobian now provides an explicit full-rank
 tangent at the arithmetic boundary, recorded as BX-10. This closes the
 abstract P-functional tangent-separation obligation on paper; it does not
 close numerical independence or positive-t hypertranscendence transfer.
+
+- [P_ADMISSION_FINITE_GRAM_CONSTRUCTOR.md](P_ADMISSION_FINITE_GRAM_CONSTRUCTOR.md):
+  derives the finite Gram expansion and a constructive inverse-Gram
+  admission theorem, replacing arbitrary Riesz witness fields by outputs.
