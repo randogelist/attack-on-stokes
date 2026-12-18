@@ -2835,3 +2835,217 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+31. SHIFT-STABLE RELATION IDEALS AND RELATION-PRESERVING DEFORMATIONS
+================================================================================
+
+This section cross-connects the P-functional to differential algebra.
+It identifies a candidate relation-persistence mechanism, but does
+not assume that the arithmetic relation ideal is shift-stable.
+
+Let:
+  X_(k,m), (k,m) in N x N
+be the polynomial variables and:
+  Z_(k,m)=zeta^(m)(2k+3)
+the evaluation point.
+
+31.1 DERIVATIVE SHIFT DERIVATION
+
+Define the polynomial derivation:
+  D(X_(k,m))=X_(k,m+1).
+
+For finite-support P:
+  D(P)=sum_(k,m)(partial P/partial X_(k,m))X_(k,m+1).
+
+Evaluating:
+  eval_Z(DP)
+    =sum_(k,m)partial_(k,m)P(Z) zeta^(m+1)(2k+3).
+
+Thus if the arithmetic relation ideal I_Z were D-stable:
+  P in I_Z -> D(P) in I_Z,
+then every relation would satisfy:
+  DP(Z)[Z_derivative]=0,
+where:
+  (Z_derivative)_(k,m)=Z_(k,m+1).
+
+This is a differential-algebraic tangency identity. D-stability
+of I_Z is not established.
+
+31.2 EVEN-ARGUMENT SHIFT ENDOMORPHISM
+
+Define the polynomial-ring endomorphism:
+  S(X_(k,m))=X_(k+1,m).
+
+Then:
+  eval_Z(SP)=P(Z^[1]),
+where:
+  Z^[j]_(k,m)=zeta^(m)(2k+3+2j).
+
+If I_Z were S-stable:
+  P in I_Z -> S(P) in I_Z,
+then:
+  P(Z^[j])=0 for every j>=0.
+
+Again, S-stability is an additional arithmetic assertion and is
+not implied by P(Z)=0.
+
+31.3 DISCRETE SHIFT IS NOT DIFFERENTIAL TANGENCY
+
+The implication:
+  P(Z^[j])=0
+does not by itself imply:
+  DP(Z)[Z^[j]]=0.
+
+The former evaluates P at a shifted point. The latter is a
+directional derivative at the original point.
+
+To obtain the latter, one needs an analytic relation-preserving
+curve:
+  Z_P(t), Z_P(0)=Z,
+  P(Z_P(t))=0
+for t in a neighborhood of zero.
+
+Then:
+  DP(Z)[Z_P'(0)]=0.
+
+This distinction is essential; shift stability cannot be silently
+substituted for deformation persistence.
+
+31.4 RELATION-PRESERVING DEFORMATION CRITERION
+
+Let P be a nonzero finite-support polynomial relation of minimal
+degree, so:
+  P(Z)=0 and gradient(P,Z)!=0.
+
+Suppose there are analytic curves Z_r(t) in the same finite
+coordinate space such that:
+  Z_r(0)=Z,
+  P(Z_r(t))=0 for all sufficiently small t,
+and their velocity vectors:
+  v_r=Z_r'(0)
+span the finite coordinate space.
+
+Differentiation gives:
+  gradient(P,Z) dot v_r=0 for every r.
+
+Since the v_r span:
+  gradient(P,Z)=0,
+contradicting minimality.
+
+Therefore no minimal relation can admit a full spanning family
+of analytic relation-preserving deformations.
+
+This is a conditional geometric OZDI criterion. Its difficult
+hypothesis is the existence of the curves, not the tangent-space
+argument.
+
+31.5 HOMOGENEOUS BASE CASE
+
+If P is homogeneous of degree d:
+  P(e^t Z)=e^(dt)P(Z).
+
+Thus P(Z)=0 implies:
+  P(e^t Z)=0 for all real t.
+
+Differentiating at t=0:
+  DP(Z)[Z]=dP(Z)=0.
+
+This supplies the radial tangent direction Z for homogeneous
+relations. It does not supply the shifted directions Z^[j] and
+does not establish a spanning deformation family.
+
+For a nonhomogeneous P, homogenization introduces an auxiliary
+variable. Its derivative must be retained; the auxiliary
+component cannot be discarded without an additional argument.
+
+31.6 CONNECTION TO THE PFA TOWER
+
+The PFA moments are:
+  F_P(2j)=DP(Z)[Z^[j]].
+
+If one could construct relation-preserving analytic curves with
+velocities Z^[j], then:
+  P(Z)=0 -> F_P(2j)=0 for every j.
+
+Section 21 then gives:
+  F_P(2j)=0 for all j -> gradient(P,Z)=0.
+
+But the existence of such curves is not established. The PFA
+tower is a candidate tangent family, not automatically a family
+of relation-preserving velocities.
+
+31.7 CONNECTION TO PNT-DAI
+
+Likewise:
+  M_P(s)=sum_(n>=2)Lambda(n)beta_P(n)n^(-s).
+
+If relation persistence supplied M_P(s)=0 on Re(s)>1, then
+Section 29's prime-row receiver would force gradient(P,Z)=0.
+
+The missing step remains:
+  P(Z)=0 -> M_P identically zero.
+
+Differential-ideal or deformation stability could be investigated
+as a possible provider, but no such implication is currently
+derived.
+
+31.8 TEN-OBLIGATION SUBSPINE — SHIFT-STABLE RELATION PERSISTENCE
+
+31.8.01 POLYNOMIAL DERIVATION:
+  define D(X_(k,m))=X_(k,m+1) and prove its Leibniz rule.
+
+31.8.02 DERIVATIVE EVALUATION:
+  identify eval_Z(DP) with the derivative-shift P-functional.
+
+31.8.03 SHIFT ENDOMORPHISM:
+  define S(X_(k,m))=X_(k+1,m) and identify eval_Z(SP).
+
+31.8.04 RELATION IDEAL STABILITY:
+  determine whether I_Z is stable under D, S, or a specified
+  combination; do not assume stability from one relation.
+
+31.8.05 HOMOGENEOUS RADIAL TANGENCY:
+  formalize P(e^tZ)=e^(dt)P(Z) and Euler tangency.
+
+31.8.06 NONHOMOGENEOUS HOMOGENIZATION:
+  introduce the auxiliary variable and retain its tangent component.
+
+31.8.07 ANALYTIC DEFORMATION:
+  construct actual curves Z_r(t) preserving P=0.
+
+31.8.08 VELOCITY IDENTIFICATION:
+  prove that the curve velocities match PFA shifted jets or
+  Mangoldt test directions.
+
+31.8.09 TANGENT SPANNING:
+  prove the finite-coordinate velocity vectors span the support.
+
+31.8.10 MINIMAL-RELATION CONTRADICTION:
+  combine relation persistence, tangent spanning and the
+  minimal-degree gradient lemma.
+
+31.9 STATUS
+
+Derived:
+  - exact derivative-shift and even-shift polynomial operations;
+  - conditional tangency identities if the relation ideal is stable;
+  - homogeneous radial deformation and Euler tangency;
+  - a general spanning-deformation criterion implying contradiction;
+  - exact interfaces to PFA and PNT-DAI receivers.
+
+Open:
+  - D-stability or S-stability of the actual arithmetic relation ideal;
+  - any analytic relation-preserving deformation beyond radial
+    scaling in the homogeneous case;
+  - identification of PFA/Mangoldt directions as velocities;
+  - construction of a spanning family of such velocities.
+
+This is a candidate route to relation-sensitive admission, not
+a proof of relation persistence.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 2
