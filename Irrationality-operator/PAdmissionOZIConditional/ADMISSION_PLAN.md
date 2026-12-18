@@ -18,22 +18,21 @@ The primary endpoint is
 `PAdmissionOZIConditional.conditional_formal_closure`.
 It takes three explicit hypotheses: C₀ cofinal zero-free continuation
 of the fixed KINGS product (including the initial analytic certificate),
-the fixed-modulus untwisted PNT-AP residue-one provider, and
-minimal-polynomial composition. It returns algebraic independence of
+the fixed-modulus untwisted PNT-AP residue-one provider, It returns algebraic independence of
 the sequence `oddZetaReal`.
 
 The separate
 `DUMMY_oddZetaAlgebraicIndependence` declaration instantiates this
-theorem using three named axioms. The two audit commands are separate:
+theorem using two named axioms. The two audit commands are separate:
 the parameterized theorem should have no project mathematical axioms;
-the DUMMY instance should expose exactly the three named inputs plus
+the DUMMY instance should expose exactly the two named inputs plus
 Lean foundational axioms.
 
 ## 2. Source spine
 
 - `Spine/Statement.lean`: odd-zeta sequence, rational polynomial
-  observables, A₀/A₁/OZI, minimal-polynomial composition predicate,
-  and polynomial-kernel/algebraic-independence equivalence.
+  observables, A₀/A₁/OZI and polynomial-kernel/algebraic-independence equivalence.
+- `Spine/AlgebraicReceiver.lean`: minimal-polynomial composition theorem.
 - `Spine/KINGSCore.lean`: fixed KINGS phase, prime progression,
   product, logarithmic-derivative series, rational phase collapse,
   and initial analytic certificate.
@@ -50,7 +49,7 @@ Lean foundational axioms.
 
 The initial KINGS convergence, analyticity and logarithmic-derivative
 identity remain explicit fields inside each C₀ witness. They are not
-proved by zero-freeness alone. The three DUMMY inputs remain conjectural
+proved by zero-freeness alone. The two DUMMY inputs remain conjectural
 or unresolved assumptions.
 
 R1 native diagnostics for run 50331419832 identified KINGSCore elaboration defects: redundant tactic after field_simp, ZMod numeral coercion mismatch, complex normalization, and missing classical decidability. These have been corrected in the new source. No assistant-local Lean/Lake/kernel execution was performed. Fresh request: p-admission-ozi-conditional-closure-e02-5897de4-r2.
@@ -65,4 +64,4 @@ native result must compile the full AdmissionCheck target, finish with exit
 code zero, and retain both `#print axioms` outputs.
 
 A pass establishes conditional compilation only. It does not prove
-the three assumptions or unconditional odd-zeta algebraic independence.
+the two assumptions or unconditional odd-zeta algebraic independence.
