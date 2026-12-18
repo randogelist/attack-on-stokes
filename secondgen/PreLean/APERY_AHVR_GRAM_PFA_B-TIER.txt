@@ -3289,3 +3289,37 @@ only the abstract product-map calculation; it does not close native FDSP2
 tangent separation. The B-Tier count remains seven.
 
 Remaining WX endpoints: 7
+
+
+PRELEAN — SHARED-PARAMETER OSCULATING P-FUNCTIONAL
+--------------------------------------------------
+
+Added FDSP_OSCULATING_P_FUNCTIONAL.md.
+
+For the native one-parameter curve Psi_I(t), define Q_P(t)=P(Psi_I(t)).
+Then Q_P is analytic and Q_P(0)=0. Its first response is the existing
+P-functional paired with the shared tangent. If this vanishes, the second
+response is
+  Q_P''(0) = grad(P)(Z) dot Psi_I''(0)
+             + Psi_I'(0)^T Hess(P)(Z) Psi_I'(0).
+
+More generally, either a least finite r has Q_P^(r)(0) != 0, giving finite
+order contact and showing Q_P is not identically zero, or every derivative
+vanishes and analyticity forces Q_P == 0 near zero, so the relation persists
+along the native curve.
+
+The parent weight Taylor identity and mixed-evaluation theorem give the
+all-order boundary jet:
+  G_(k,m)^(q)(0)
+    = ((k+q)!/k!) * (a_(k+q)/a_k) * zeta^(m)(2k+2q+3).
+
+This makes each finite-order osculating response an explicit finite
+polynomial in the arithmetic polynomial derivatives and FDSP boundary
+coefficient jets.
+
+Status: on-paper analytic dichotomy and jet formula. Lean formalization
+pending. This does not decide which branch holds for the actual relation
+ideal and does not close numerical relation lifting WX-01 or native
+tangent-separation WX-06.
+
+Remaining WX endpoints: 7
