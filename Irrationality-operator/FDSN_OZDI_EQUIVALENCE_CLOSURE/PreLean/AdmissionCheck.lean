@@ -1,23 +1,28 @@
 import FDSN_OZDI_EQUIVALENCE_CLOSURE.PreLean.main
 
 /-!
-Native-only admission harness. This checks the conditional contract;
-it does not assert that the CX condition holds or that the
-specialization-equivalence obligation has been proved.
+Native-only admission harness. This checks the conditional contract,
+the exact FDSN slice restriction, and the composed FDSN ↔ PFA ↔ OZDI
+theorems. It does not assert that the CX condition holds.
 -/
 
 #check FDSNOZDIFaithfulSpecialization.FDSNEndpoint
+#check FDSNOZDIFaithfulSpecialization.RationalGermEndpoint
 #check FDSNOZDIFaithfulSpecialization.NumericalEndpoint
-#check FDSNOZDIFaithfulSpecialization.CoefficientBaseAlgebraic
+#check FDSNOZDIFaithfulSpecialization.RelativeBaseChange
 #check FDSNOZDIFaithfulSpecialization.PolynomialRelationReflection
+#check FDSNOZDIFaithfulSpecialization.NumericalFamilyIdentification
 #check FDSNOZDIFaithfulSpecialization.FDSN_OZDI_FAITHFUL_SPECIALIZATION
-#check FDSNOZDIFaithfulSpecialization.ConditionalEquivalenceTarget
-#check FDSNOZDIFaithfulSpecialization.SpecializationEquivalenceObligation
+#check FDSNOZDIFaithfulSpecialization.rationalGerm_iff_numerical
+#check FDSNOZDIFaithfulSpecialization.fdsnEndpoint_iff_numerical
+#check FDSNOZDIFaithfulSpecialization.numericalEndpoint_iff_OZDI
+#check FDSNOZDIFaithfulSpecialization.conditionalEquivalence_of_CX
+#check FDSNOZDIFaithfulSpecialization.fdsnEndpoint_iff_OZDI
 
 #check FDSNOZDIFaithfulSpecialization.numericalOZDI_iff_PFA
-#check FDSNOZDIFaithfulSpecialization.FDSN_iff_PFA_under_condition
-#check FDSNOZDIFaithfulSpecialization.Conditional_FDSN_PFA_OZDI_Equivalence
-#check FDSNOZDIFaithfulSpecialization.FullConditionalEquivalenceObligation
+#check FDSNOZDIFaithfulSpecialization.fdsnEndpoint_iff_OZDI_under_CX
+#check FDSNOZDIFaithfulSpecialization.conditional_FDSN_PFA_OZDI_equivalence
+#check FDSNOZDIFaithfulSpecialization.conditional_FDSN_iff_PFA_iff_OZDI
 
 #check FDSNOZDIFaithfulSpecialization.ozdiJetSlice
 #check FDSNOZDIFaithfulSpecialization.ozdiJetSlice_injective
@@ -25,3 +30,9 @@ specialization-equivalence obligation has been proved.
 #check FDSNOZDIFaithfulSpecialization.fdsnOZDIJetSlice_independent
 #check FDSNOZDIFaithfulSpecialization.actualFDSN_OZDI_FAITHFUL_SPECIALIZATION
 #check FDSNOZDIFaithfulSpecialization.actualFDSN_iff_OZDI
+
+#print axioms FDSNOZDIFaithfulSpecialization.rationalGerm_iff_numerical
+#print axioms FDSNOZDIFaithfulSpecialization.fdsnEndpoint_iff_numerical
+#print axioms FDSNOZDIFaithfulSpecialization.fdsnEndpoint_iff_OZDI
+#print axioms FDSNOZDIFaithfulSpecialization.actualFDSN_iff_OZDI
+#print axioms FDSNOZDIFaithfulSpecialization.conditional_FDSN_PFA_OZDI_equivalence
