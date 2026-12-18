@@ -7,13 +7,13 @@
 ## 1. Finite coordinate setup
 
 Let (I) be a finite index set and let (K=(K_{ij})_{i,j\in I}) be the
-strictly positive-definite GP Gram matrix:
+strictly positive-definite finite GP Gram matrix (K_I^{(M)}), with cutoff (M) chosen beyond the eventual full-rank threshold for (I):
 [
- K_{ij}=\sum_{N\geq1}N^{-3}\phi_i(N)\phi_j(N),
+ K^{(M)}_{ij}=\sum_{1\leq N\leq M}N^{-3}\phi_i(N)\phi_j(N),
  \qquad
  \phi_{(k,m)}(N)=N^{-2k}(-\log N)^m.
 ]
-The matrix (K) is real symmetric positive definite. Since the current
+The matrix (K^{(M)}) is real symmetric positive definite. Since the current
 PFunctional is complex-linear in the tangent vector without conjugating its
 coefficients, extend the real Gram pairing **bilinearly** to complex vectors:
 (B_K(u,v)=u^T K v). This is a complex bilinear pairing, not a Hermitian
@@ -34,15 +34,15 @@ The P-functional is
 
 Because (K) is real symmetric positive definite, it is invertible. Define
 [
- r=K^{-1}g.
+ r=(K^{(M)})^{-1}g.
 ]
-Then (Kr=g). Extend the Gram pairing bilinearly to complex vectors:
+Then (K^{(M)}r=g). Extend the Gram pairing bilinearly to complex vectors:
 [
- B_K(u,v)=u^T K v.
+ B_{K^{(M)}}(u,v)=u^T K^{(M)}v.
 ]
 For every complex tangent vector (h),
 [
- B_K(r,h)=r^TKh=(Kr)^Th=g^Th
+ B_{K^{(M)}}(r,h)=r^TK^{(M)}h=(K^{(M)}r)^Th=g^Th
  =\sum_{i\in I}g_i h_i.
 ]
 Therefore
@@ -50,12 +50,12 @@ Therefore
  \boxed{\mathfrak P_P(h)=B_K(r,h).}
 ]
 This is the exact representation matching the current complex-linear
-PFunctional definition. On real vectors, (B_K) is the positive-definite
-inner product associated with (K). On complex vectors it is its
+PFunctional definition. On real vectors, (B_{K^{(M)}}) is the positive-definite
+inner product associated with (K^{(M)}). On complex vectors it is its
 nondegenerate bilinear extension, not a Hermitian inner product.
 
 The representative is unique: if (B_K(r_1-r_2,h)=0) for every (h),
-nondegeneracy of (K) gives (r_1=r_2).
+nondegeneracy of (K^{(M)}) gives (r_1=r_2).
 
 ## 3. Dual norm identity
 
@@ -63,8 +63,8 @@ On the real coordinate space, the dual norm of the P-functional is
 [
  \boxed{
  \|\mathfrak P_P\|_{K,*}^2
- =g^T K^{-1}g
- =r^T K r
+ =g^T (K^{(M)})^{-1}g
+ =r^T K^{(M)} r
  =\|r\|_K^2.
  }
 ]
@@ -111,7 +111,7 @@ intertwining theorems.
 ## 5. Infinite-dimensional compatibility
 
 For an increasing exhaustion (I_1\subset I_2\subset\cdots), the
-finite representatives (r_n=K_{I_n}^{-1}g_n) need not be compatible or
+finite representatives (r_n=(K_{I_n}^{(M_n)})^{-1}g_n) need not be compatible or
 bounded. An infinite-dimensional Riesz representative exists only if the
 P-functional is continuous in the completed GP norm.
 
@@ -129,7 +129,7 @@ The finite path becomes:
  \text{polynomial relation}
  \to \nabla P(Z)
  \to \mathfrak P_P
- \to r_P=K^{-1}\nabla P(Z)
+ \to r_P=(K^{(M)})^{-1}\nabla P(Z)
  \to \text{GP Gram observable}.
 ]
 
