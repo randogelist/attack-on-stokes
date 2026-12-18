@@ -50,6 +50,6 @@ theorem boundaryJet_mixed_eval (b : ℕ) (σ : ℝ) (c : ℕ → ℕ)
       (fun w => iteratedDeriv l
         (transform untwisted (weightFunction b c) (w + 0)) 0) s =
       LSeries (twistedCoeff untwisted (weightFunction b c) 0 0 m l) s := by
-  exact mixed_eval untwisted (weight_entire hb hc) 0 0 m l hs
+  exact mixed_eval untwisted (weight_entire hb hc) 0 0 m l (by simpa using hs)
 
 end Secondgen.FDSP
