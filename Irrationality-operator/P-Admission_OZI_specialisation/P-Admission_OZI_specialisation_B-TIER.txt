@@ -180,9 +180,11 @@ WX-01 | APERY_SOLOBOLO_TO_KGRH_POLYNOMIAL_STRONG_COFINAL
 Derive the cofinal zero-free continuation from the Apéry/SOLOBOLO/HVR/GP analytic architecture and the actual polynomial prime phase.
 Sub-obligations:
   (a) exploit the exact tensor-exponential phase lift inside the prime Dirichlet series, proving the uniform convergence/interchange estimates needed for analytic control; the ordinary spectral matrix-coefficient identity is not assumed;
-  (b) prove a zero-free continuation, not merely positivity or an Abelian limit at s=1;
-  (c) establish factorial cofinality for each finite polynomial observable, with the selector allowed to depend on F.
-Status: OPEN. These are internal obligations of one principal WX endpoint, not three separate conjectures.
+  (b) prove absolute/local uniform convergence of the initial KINGS prime series and the termwise logarithmic-derivative identity;
+  (c) derive the cofinal zero-free continuation C0 for each finite polynomial observable, with the factorial selector allowed to depend on F;
+  (d) derive the classical C1 analytic upgrade from the zero-free continuation, including analyticity of the continued logarithmic derivative at s=1.
+Factorial divisibility cofinality itself is proved internally and is not part of this WX.
+Status: OPEN. These are internal obligations of one principal WX endpoint, not separate conjectures.
 
 ## 6A. Current coarse chain (stage letters are schematic)
 
