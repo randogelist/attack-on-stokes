@@ -30,9 +30,14 @@ AlgebraicIndependent
 
 with the domain instance for `Generated` derived from admissibility.
 
-The Lean-facing theorem is
-`FDSN_ARITHMETICS` in
-[RelativeRank_uncompiled.lean](RelativeRank_uncompiled.lean).
+The Lean-facing theorem family is in
+[RelativeRank_uncompiled.lean](RelativeRank_uncompiled.lean):
+
+- `FDSN_ARITHMETICS`: full relative independence for every twist and admissible code.
+- `FDSN_ARITHMETICS_ZETA`: untwisted zeta specialization.
+- `FDSN_ARITHMETICS_CHARACTER`: fixed primitive-character specialization.
+- `FDSN_ARITHMETICS_GERMS`: germ-level independence before fraction-field transfer.
+- `FDSN_ARITHMETICS_FINITE_RELATIVE_RANK`: finite rank corollary.
 
 This is comparable in mathematical scope to the parent FDSP2 endpoint:
 it concerns the complete infinite indexed jet family, not merely one finite
