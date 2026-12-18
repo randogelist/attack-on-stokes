@@ -7,8 +7,9 @@ import FDSN_OZDI_TRANSFER.PreLean.Framework.MomentPrimeRecovery
 The canonical principal von-Mangoldt moment family is used here, rather
 than an arbitrary moment family. Moment-to-prime coefficient recovery is
 derived from the existing Dirichlet-series uniqueness source theorem.
-Prime coefficient separation is derived from the exact FDSN prime-row
-independence interface.
+The nonzero-minimal-relation contradiction uses the exact FDSN prime-row
+independence interface; no arbitrary-relation gradient-separation claim
+is made.
 
 Only the relation-sensitive moment-annihilation bridge and the prime-row
 linear-independence input remain conjectural in this branch.
