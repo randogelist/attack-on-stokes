@@ -8899,3 +8899,66 @@ CORRECTION TO SECTIONS 72 AND 75:
     Z_(k,m;r)=sum_(2<=n<=r)(-log n)^m/n^(2k+3).
   This ensures Z_r -> Z. For r>=2, the increment u_r and all
   finite-difference and tail asymptotic formulas are unchanged.
+
+
+================================================================================
+76. THIRTY-THIRD-PASS CROSS-INFERENCE — DIRICHLET-GRH RESIDUE-CLASS POLARIZATION
+================================================================================
+
+The blown-up PRT detector can be sharpened by retaining a fixed
+reduced residue class rather than averaging over all prime-root
+indices. Under Dirichlet GRH, this yields a signed asymptotic
+proportional to the leading nonzero derivative-gradient coefficient.
+
+Assume P(Z)=0 and choose the least k0 with nonzero gradient block,
+the largest M in that block, s0=2k0+3, and
+  H(X)=sum_m a_(k0,m)(-X)^m,
+  h_M=(-1)^M a_(k0,M).
+
+The corrected truncation tail is
+  e_r=P(Z_r)
+    =-r^(1-s0)H(log r)/(s0-1)
+      +O(r^(1-s0)(log r)^(M-1))
+      +lower-order terms.
+
+Fix d>=3 and reduced residues a,b modulo d with
+  x={ab/d} not in {0,1/2}.
+On primes p==b mod d, the Bernoulli shift has the exact expansion
+  B_2({p(a/d+e_p)})-B_2({pa/d})
+    =(2x-1)p e_p+(p e_p)^2
+for all sufficiently large p.
+
+The PRT prime-root set R0 has sparse complement in logarithmic
+prime mass. Dirichlet GRH gives the fixed-class prime number theorem
+  theta_b(X)=sum_(p<=X,p==b mod d)log p
+            =X/phi(d)+o(X).
+Removing the sparse complement yields
+  theta_(R0,b)(X)=X/phi(d)+o(X).
+
+Weighted partial summation gives:
+
+If k0=0 (s0=3),
+  S_(a/d,b)(X)
+    =-(2x-1)h_M/[2*phi(d)*(M+1)]
+       *(log X)^(M+1)
+      +o((log X)^(M+1)).
+
+If k0>=1 (s0>3), S(infinity) converges and
+  S(infinity)-S(X)
+    =-(2x-1)h_M/[(s0-1)*phi(d)*(s0-3)]
+       *X^(3-s0)*(log X)^M
+      +o(X^(3-s0)*(log X)^M).
+
+Thus a fixed progression isolates the signed leading gradient
+coefficient. The d=3, a=b=1 choice has x=1/3 and nonzero slope.
+
+This is a stronger PRT detector, not a contradiction: the leading
+coefficient is proportional to h_M and is nonzero under the
+hypothetical minimal relation. Dirichlet GRH supplies the AP mass
+needed to calculate the signature; it does not force the signature
+to vanish. A separate independent Montgomery/AHVRPNT theorem would
+be required to give a conflicting asymptotic.
+
+No WX endpoint is closed and no evidence is promoted.
+
+Remaining WX endpoints: 8
