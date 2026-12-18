@@ -14,6 +14,14 @@ S01 + S04 + S06
   └──> S07 Royal Court enhanced independence
             └──> S08 public conditional closure
 
+## External strategic anchor — P_ADMISSION
+
+P_ADMISSION is attached cross-cuttingly at the S02–S04 interface:
+
+P_ADMISSION --[P_ADMISSION_GP_HVR_COMPATIBILITY, proposed]--> S02 / S03 / S04.
+
+It is not a dependency of S08. It uses the canonical undeformed GP measure and finite Gram blocks; S02's measures are code-dependent q-derived measures. A common-moment map or distinguished specialization must be proved before identifying them. P-functional/Riesz compatibility and its HVR two-vector representation are also proof obligations. The anchor remains separate from the S01–S08 root until this bridge is established.
+
 ## Bridge contracts
 
 | Bridge | Exact implication | Evidence boundary |
