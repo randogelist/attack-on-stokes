@@ -1,13 +1,18 @@
-# PARTIAL_PARTIAL_SCHANUEL
+# PARTIAL_PARTIAL_SCHANUEL — optional stronger FDSP₂ endpoint
 
-Status: A-Tierable-potential; PRELEAN not yet admissible.
-Parent anchor: FDSP2_HYPERTRANSCENDENCE_GERMS.
-Target source: Statement_uncompiled.lean.
-Canonical hierarchy: ../PARTIAL_SCHANUEL/SCHANUEL_HIERARCHY.md.
+Status: A-Tierable-potential; PRELEAN not yet admissible.  
+Role: optional stronger restricted result; not required for classical SCHANUEL.  
+Canonical universal target: [../SCHANUEL/README.md](../SCHANUEL/README.md).
 
 ## Exact target
 
-For fixed admissible FDSP2 data and positive rho, lambda, find a countable exceptional set E contained in D_rho such that every finite paired family {f_k(s), exp(f_k(s)) : k in I} is algebraically independent over Q for every s outside E. Equivalently, its transcendence degree is exactly 2|I|.
+For fixed admissible FDSP₂ data and positive rho, lambda, find a countable exceptional set E⊂D_rho such that every finite paired family
+
+  {f_k(s), exp(f_k(s)) : k∈I}
+
+is algebraically independent over Q for every s outside E. Equivalently, its transcendence degree is exactly 2|I|.
+
+This is strictly stronger than the classical lower bound on this one structured family. It is not the universal Schanuel conjecture and is not an acceptance requirement for it.
 
 ## Current conditional source
 
@@ -17,12 +22,22 @@ The providers are explicit Prop-valued arguments. This is not an unconditional p
 
 ## Critical missing theorem
 
-The existing FDSP2_HYPERTRANSCENDENCE_GERMS anchor establishes independence of the FDSP2 jet/ordinary germ family. It gives the selected branch-value germs, but does not state independence of their exponentials jointly with those branch values.
+The existing FDSP2_HYPERTRANSCENDENCE_GERMS anchor establishes independence of the FDSP₂ jet/ordinary germ family. It gives the selected branch-value germs, but does not state independence of their exponentials jointly with those branch values.
 
-Thus PP-B1 is genuinely additional. The existing numerical specialization provider in PARTIAL_SCHANUEL assumes paired germ independence and does not prove it.
+Thus PP-B1b is genuinely additional. The existing numerical specialization provider assumes paired germ independence and does not prove it.
 
-## Admission gate
+## Relation to classical SCHANUEL
 
-PRELEAN ADMISSIBLE requires a complete derivation of paired functional independence (or a rigorously weaker paired family target), a proved transfer to D_rho, a countable family of rational polynomial tests and one countable exceptional set, a fully explicit finite numerical specialization theorem, and exact pinned Mathlib API inspection.
+Full paired independence on the FDSP₂ family would imply the restricted PARTIAL_SCHANUEL endpoint by selecting |I|+1 observations. It still would not imply the universal conjecture for arbitrary complex tuples.
 
-Until these are met, retain A-Tierable-potential only. Do not issue !=!.
+Pairwise independence is a weaker optional endpoint and does not imply full paired independence across distinct branch indices.
+
+## Evidence and scope
+
+Retain the existing PP-B1_PRELEAN.md, PairwiseSpecialization.lean,
+PairExponential.lean, ExpPolynomialAlgebra.lean and related work-check
+history. Do not delete these modules or make them dependencies of the
+classical SCHANUEL target.
+
+No global axiom, sorry, or admit is introduced. No native verification,
+bridge closure, or final certification is claimed.
