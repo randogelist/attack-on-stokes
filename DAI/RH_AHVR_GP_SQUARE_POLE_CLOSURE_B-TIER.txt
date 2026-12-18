@@ -2890,3 +2890,25 @@ increments to the AHVR zero-side statistic. No such identity is
 claimed here.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+25. SIGN CONVENTION CORRECTION — PFA ALL-NATURAL JET
+================================================================================
+
+The canonical coefficient b_P(N) uses (-log(N+1))^m. Therefore
+  F_P(s)=sum_(n>=1)b_P(n-1)n^(-s)
+       =sum_(k,m)a_(k,m)(P)zeta^(m)(s+2k+3),
+with no extra (-1)^m. The SOLOBOLO Gram-tail derivative identity is
+  b_P(N)=sum_(k,m)a_(k,m)(P)
+       partial_s^m[G_s(N)-G_s(N+1)]_(s=2k+3).
+The derivative itself supplies (-log(N+1))^m.
+
+Only the Mangoldt moment transform uses the additional sign:
+  M_P(s)=sum_(k,m)a_(k,m)(P)(-1)^m M_m(s+2k+3),
+where M_m uses positive powers (log n)^m.
+
+All earlier all-natural formulas in this file carrying (-1)^m are
+superseded by this convention.
+
+Remaining WX endpoints: 1
