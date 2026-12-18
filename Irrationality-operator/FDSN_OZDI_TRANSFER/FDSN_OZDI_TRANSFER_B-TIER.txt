@@ -809,3 +809,59 @@ capstone's truth assumptions remain exactly the named CXs; no evidence is
 promoted. The unconditional RH -> PFA endpoint remains the sole WX.
 
 Remaining WX endpoints: 1
+
+
+## 29. CORRECTION — reduce conditional closure from three CXs to two
+
+The previous CX-PFA-02 (moment annihilation -> prime coefficient recovery)
+and CX-PFA-03 (prime coefficient separation) were unnecessarily
+postulated at a broad interface.
+
+For the concrete canonical von-Mangoldt moment family:
+- canonical moment reconstruction is derived from the pointwise L-series
+  term identity, predecessor coefficient identity and finite Fubini;
+- moment annihilation -> prime coefficient vanishing is derived using
+  `dirichletCoeff_zero_of_relation_moment_admission`, L-series uniqueness,
+  and nonvanishing of von Mangoldt at primes;
+- finite prime coefficient separation is derived from the existing
+  FDSN `exists_prime_nonzero_gradient_row` theorem, assuming the exact
+  `PrimeRowsIndependent` interface.
+
+The revised explicit CX register contains only:
+
+  CX-PFA-01:
+    cx_cofinalQQRH_to_canonical_moment_annihilation
+
+  CX-PFA-02:
+    cx_ozdi_prime_rows_independent
+
+The selected conditional capstone now uses the canonical moment family
+rather than an arbitrary `PrincipalMomentFamily`. It depends on these
+two CXs and the existing classical RH CX. Cofinal QQRH remains derived
+from RH.
+
+New derived declarations:
+- canonicalMomentReconstruction;
+- canonical_moment_annihilation_to_prime_coefficients;
+- prime_coefficient_separation_of_prime_rows.
+
+The opt-in Lake library now registers AHVRMomentAdapter,
+AHVRMomentInterchange and MomentPrimeRecovery in addition to the prime
+power and conditional CX modules.
+
+Important scope distinction: canonicalPrincipalMomentData is the
+ordinary von-Mangoldt logarithmic Dirichlet moment family. Its identification
+with the external AHVRPNT principal spectral moment/zero-counting theorem
+is still an integration obligation. The current conditional theorem must
+not be advertised as an AHVRPNT spectral consequence until that identity
+is established.
+
+The exact native target remains:
+  +FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalAdmissionCheck:leanArts
+
+This is source preparation only. No native build or kernel audit is
+claimed. The expected project-specific axiom set is classical RH plus
+CX-PFA-01 and CX-PFA-02; verify by the request-bound native #print axioms
+output.
+
+Remaining WX endpoints: 1
