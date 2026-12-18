@@ -16,22 +16,14 @@ def determinantCurve {n : ℕ}
     (K : Matrix (Fin n) (Fin n) ℝ) (t : ℝ) : ℝ :=
   Matrix.det (1 + t • K)
 
-/-- Finite-dimensional Jacobi first-variation target at t=0. -/
+/-- Finite-dimensional Jacobi first-variation target at t=0:
+the derivative of det(I+tK) is trace(K). -/
 def JacobiAtIdentity {n : ℕ}
     (K : Matrix (Fin n) (Fin n) ℝ) : Prop :=
   HasDerivAt (determinantCurve K) (Matrix.trace K) 0
 
-/-- Exact finite-dimensional coefficient statement equivalent to
-Jacobi at the identity: the linear coefficient of det(I+tK) is trace K. -/
-def LinearCoefficientIsTrace {n : ℕ}
-    (K : Matrix (Fin n) (Fin n) ℝ) : Prop :=
-  (HasDerivAt (determinantCurve K) (Matrix.trace K) 0)
-
-/-- Trace-class Fredholm extension target, stated without inventing
-an unsupported determinant API or theorem. -/
-def FredholmFirstVariationTarget : Prop :=
-  ∀ (detLogDerivative traceResolvent : ℂ → ℂ),
-    (∀ z, detLogDerivative z = traceResolvent z) →
-      ∀ z, detLogDerivative z = traceResolvent z
+/-- The trace-class Fredholm extension is intentionally not encoded
+as an unconstrained placeholder. Its exact theorem requires a verified
+trace-class determinant implementation and trace-norm calculus. -/
 
 end Secondgen.Foundations.A10
