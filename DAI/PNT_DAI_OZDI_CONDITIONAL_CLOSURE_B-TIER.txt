@@ -3433,4 +3433,66 @@ Still open:
 
 No unconditional OZDI conclusion.
 
+================================================================================
+## 50. ACTUAL AHVR PRINCIPAL-MOMENT SOURCE ATTACHMENT — PRELEAN CANDIDATE
+================================================================================
+
+Source basis: current main after the AHVR adapter source publication.
+Observed provider: workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78.
+Provider pin adoption: NONE. Native execution authorization: NONE.
+
+New module:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/
+    AHVRPrincipalMomentAdapter.lean
+
+New opt-in source library:
+  AHVRPNTSource
+  source root:
+    LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src
+  selected root:
+    AHVRPrimeMoments
+
+The module attaches:
+  AHVR.PrimeReconstruction.primePowerMoment
+    (1 : DirichletCharacter ℂ 1)
+to the existing:
+  PrincipalAHVRMomentData
+  canonicalPrincipalMomentData
+  PGradientMomentReconstruction
+
+Prepared declarations:
+  ahvrPrincipalMomentData
+  ahvrPrincipalMoment_eq_canonical
+  ahvrPrincipalMomentReconstruction
+
+The candidate reuses:
+  AHVR.PrimeReconstruction.primePowerMoment
+  AHVR.PrimeReconstruction.logWeightedCoeff
+  AHVR.PrimeReconstruction.twistCoeff
+  jointMomentReconstruction
+
+The Lake registration is opt-in and leaves defaultTargets unchanged.
+The new adapter is included in PNTDAIOZDIFutureEndpoints. The external
+AHVR source root is separately registered as AHVRPNTSource.
+
+Evidence boundary:
+  Source publication and static dependency preparation only.
+  No Lean/Lake execution or kernel audit was performed. The conductor-one
+  simp proof, cross-library import resolution, and complete transitive
+  AHVR source closure remain to be checked by the explicitly assigned
+  native E worker.
+
+This attachment proves no relation-sensitive annihilation. It does not
+derive PNT_DAI, RH -> PNT_DAI, or OZDI. It supplies the actual moment
+provider and its reconstruction interface if the candidate compiles.
+
+The next separate mathematical obligation remains:
+  Relation(P) ->
+    pGradientMomentCombination(ahvrPrincipalMomentData,P,s)=0
+  for every Re(s)>1.
+
+The existing conditional receiver remains unchanged:
+  PNT_DAI -> OZDI.
+
+No endpoint is promoted from WX to BX by this source preparation.
 Remaining WX endpoints: 3
