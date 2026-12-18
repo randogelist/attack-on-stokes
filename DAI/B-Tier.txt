@@ -11791,3 +11791,182 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+107. POSITIVE PRIME-ENERGY DETECTOR — PRT / FDSP2 / PNT-DAI COMMON RECEIVER
+================================================================================
+
+This section constructs a positive prime statistic from the
+canonical P-gradient prime rows. It avoids cancellation in signed
+prime averages and gives an exact asymptotic under a hypothetical
+minimal relation.
+
+107.1 LEADING PRIME-ROW ASYMPTOTIC
+
+Fix finite support I and a finite polynomial P. Put:
+  a_(k,m)=partial_(k,m)P(Z),
+  b_P(p-1)=sum_(k,m in I)
+       a_(k,m)(-log p)^m/p^(2k+3).
+
+Assume P is a hypothetical nonzero relation and choose:
+  k0=min{k: exists m, a_(k,m)!=0},
+  M0=max{m:a_(k0,m)!=0}.
+
+Then:
+  G_P(p):=p^(2k0+3)b_P(p-1)/(-log p)^M0
+    -> a_(k0,M0) !=0
+as p tends to infinity through primes.
+
+Proof:
+  - The (k0,M0) term is exactly a_(k0,M0).
+  - Terms with k=k0 and m<M0 are O((log p)^(-1)) or smaller.
+  - Terms with k>k0 carry p^(-2(k-k0)) times a fixed logarithmic
+    power, hence tend to zero.
+  - The support is finite.
+
+The same limit holds along any fixed reduced residue class
+p==a mod q by unboundedness of its primes.
+
+107.2 POSITIVE PRIME ENERGY
+
+Fix q>=2 and a with gcd(a,q)=1. Define:
+  Theta_(q,a)(X)
+    =sum_(p<=X, p prime, p==a mod q) log p.
+
+For X with nonempty progression prime set define:
+  E_P^(q,a)(X)
+    = [sum_(p<=X, p prime, p==a mod q)
+          log p |G_P(p)|^2] / Theta_(q,a)(X).
+
+Since G_P(p)->a_(k0,M0), for every epsilon>0 all sufficiently
+large primes in the progression satisfy:
+  ||G_P(p)|^2-|a_(k0,M0)|^2|<epsilon.
+
+The finite initial segment has bounded total log weight, while:
+  Theta_(q,a)(X)~X/phi(q)
+by the fixed-modulus PNT-AP.
+
+Therefore:
+  E_P^(q,a)(X)->|a_(k0,M0)|^2>0.
+
+This is a positive, cancellation-free asymptotic detector.
+
+107.3 PNT-DAI CONSEQUENCE
+
+If the PNT-DAI relation-sensitive admission holds, then:
+  M_P(s)=sum_(n>=2)Lambda(n)b_P(n-1)n^(-s)=0
+for every Re(s)>1.
+
+Absolute Dirichlet-series uniqueness gives:
+  Lambda(n)b_P(n-1)=0 for every n>=2.
+
+At primes:
+  b_P(p-1)=0 for every prime p.
+
+Consequently:
+  G_P(p)=0
+for every prime p, and:
+  E_P^(q,a)(X)=0
+whenever the denominator is nonzero.
+
+This contradicts the positive limit in 107.2 under a hypothetical
+minimal nonzero relation.
+
+Thus the positive-energy receiver gives another exact form of:
+  PNT_DAI relation admission -> OZDI.
+
+It does not weaken the required admission: prime coefficient
+annihilation is already enough for the finite prime-row receiver.
+
+107.4 FDSP2 MODE-SEPARATION INTERFACE
+
+The unnormalized response:
+  log(p)R_P(p)
+is a finite sum of real-exponent/logarithmic modes by Sections
+63 and 104.
+
+The normalized leading block G_P(p) isolates its first nonzero
+mode. Therefore:
+  - a minimal relation forces a nonzero limiting mode amplitude;
+  - a PNT-DAI admission forces every prime response to vanish;
+  - an FDSP2 modes_vanish estimate would force all mode
+    coefficients to vanish if its exact all-scale hypotheses held.
+
+The energy is a useful scalar packaging of the leading mode, but
+it does not replace the full FDSP2 mode-separation hypothesis.
+In particular, an energy limit of zero for one normalization
+only detects the selected leading block.
+
+107.5 MONTGOMERY INTERFACE
+
+The statistic:
+  sum_(p<=X, p==a mod q) log(p)|G_P(p)|^2
+is a weighted prime mean square of a finite exponential-polynomial
+response.
+
+A Montgomery-type second-moment estimate could potentially bound
+this statistic if the normalized P-dependent coefficients and
+prime progression are admitted by the relevant wavelet theorem.
+
+However, ordinary Montgomery upper bounds do not force the limit
+to be zero. A relation-sensitive cancellation or a quantitative
+estimate tending to zero is still required.
+
+107.6 RELATION TO THE PRT BERNOULLI RECEIVER
+
+The PRT statistic of Section 106 is driven by the scalar:
+  alpha=P(Z),
+through the phase r alpha_r.
+
+The prime-energy statistic is driven by:
+  gradient(P,Z)
+through the prime rows b_P(p-1).
+
+These are different observables:
+  PRT sees the polynomial value;
+  prime energy sees its evaluated gradient.
+
+Under P(Z)=0, PRT gives the nonzero limit 1/6.
+Under a hypothetical minimal relation, prime energy gives the
+nonzero limit |a_(k0,M0)|^2.
+
+A PNT-DAI admission would force the latter to zero. It does not
+automatically force the former to zero. No PNT-DAI -> PRT transform
+is asserted.
+
+107.7 TEN-OBLIGATION SUBSPINE — POSITIVE PRIME ENERGY
+
+107.7.01 Fix finite support I and define the evaluated gradient.
+107.7.02 Select the least active k0 and greatest active M0.
+107.7.03 Define the normalized prime response G_P(p).
+107.7.04 Prove the leading-coordinate limit along all primes.
+107.7.05 Restrict to a fixed reduced residue class.
+107.7.06 Define the log-weighted positive prime energy.
+107.7.07 Apply fixed-modulus PNT-AP to its denominator.
+107.7.08 Use convergence of G_P(p) to compute the positive limit.
+107.7.09 Derive zero energy from PNT-DAI coefficient annihilation.
+107.7.10 Contradict the positive limit under a hypothetical minimal relation.
+
+107.8 STATUS
+
+Derived on paper:
+  - normalized leading prime-row limit;
+  - positive prime-energy limit under a hypothetical minimal relation;
+  - exact zero-energy consequence of PNT-DAI admission;
+  - finite contradiction receiver;
+  - precise distinction from the scalar PRT Bernoulli statistic.
+
+Open:
+  - relation-sensitive PNT-DAI admission;
+  - any independent Montgomery estimate for this exact P-dependent
+    normalized prime mean square;
+  - formal integration with PrimeLift and the PNT-DAI receiver.
+
+This is a new positive receiver representation, not a new
+relation-sensitive analytical provider. No WX endpoint is closed.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
