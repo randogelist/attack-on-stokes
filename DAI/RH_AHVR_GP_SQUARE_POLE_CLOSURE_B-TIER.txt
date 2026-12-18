@@ -3130,3 +3130,147 @@ diagonal Gram increments alone do not force arbitrary finite
 derivative combinations to be zero.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+52. LOGARITHMIC-DERIVATIVE JET COORDINATES — DIRECT PNT-DAI CHAIN RULE
+================================================================================
+
+This section gives an exact finite-dimensional coordinate adapter
+between the zeta derivative jet used by P and the logarithmic-
+derivative jet used by the Mangoldt/AHVR response.
+
+52.1 COORDINATE MAP
+
+Fix a finite block for each k with derivative orders 0,...,M_k.
+Put s_k=2*k+3 and
+  lambda(s):=zeta'(s)/zeta(s).
+
+Define local coordinates
+  x_(k,0):=zeta(s_k),
+  x_(k,j+1):=lambda^(j)(s_k), 0<=j<M_k.
+
+Define Bell polynomials recursively:
+  B_0=1,
+  B_(m+1)=d/ds B_m + lambda*B_m.
+
+Then
+  zeta^(m)(s_k)
+    = zeta(s_k)*B_m(lambda(s_k),...,lambda^(m-1)(s_k)).
+
+Thus the finite coordinate map
+  F_k:(x_(k,0),...,x_(k,M_k))
+       -> (Z_(k,0),...,Z_(k,M_k))
+is triangular:
+  F_(k,0)=x_(k,0),
+  F_(k,m)=x_(k,0)B_m(x_(k,1),...,x_(k,m)).
+
+Its Jacobian determinant is
+  det J_k = zeta(s_k)^(M_k).
+
+Since s_k>1 and zeta(s_k)>0, this determinant is nonzero.
+The map is a local analytic coordinate change near the actual jet.
+The inverse uses division by x_(k,0), so it is generally rational/
+analytic rather than polynomial. The forward map F_k is polynomial.
+
+For the full finite support, take the block-diagonal Jacobian
+  J=DF(x_0), with determinant the product of the nonzero block
+  determinants.
+
+52.2 PNT-DAI RESPONSE VECTOR
+
+Let
+  D_m(t):=sum_(n>=2)Lambda(n)(log n)^m/n^t.
+
+In Re(t)>1,
+  lambda^(m)(t)
+    =sum_(n>=2)Lambda(n)(-log n)^m/n^t
+    =(-1)^m D_m(t).
+
+For each finite coordinate i=(k,m), define
+  W_s(k,m):=lambda^(m)(s+s_k).
+
+Then the exact gradient PNT-DAI observable is
+  M_P(s)=grad_Z P(Z)^T W_s.
+
+This is the same as
+  sum_(k,m) partial_(k,m)P(Z)*(-1)^m D_m(s+s_k).
+
+52.3 TRANSFORMED POLYNOMIAL AND CHAIN RULE
+
+Define the transformed polynomial
+  P_tilde(x):=P(F(x)).
+
+At the base logarithmic jet x_0,
+  grad_x P_tilde(x_0)=J^T grad_Z P(Z).
+
+Therefore
+  grad_Z P(Z)=J^(-T)grad_x P_tilde(x_0).
+
+Substitute into the PNT response:
+  M_P(s)
+    =grad_x P_tilde(x_0)^T J^(-1) W_s.
+
+Define the transformed PNT direction
+  V_s:=J^(-1)W_s.
+
+Then
+  M_P(s)=d(P_tilde)_(x_0)(V_s).
+
+This is an exact finite-dimensional chain-rule identity. It makes
+PNT-DAI a directional derivative of the transformed polynomial in
+logarithmic-derivative jet coordinates.
+
+52.4 COMPARE WITH THE VALUE-SIDE TRANSLATION
+
+Recall
+  Q_P(u)=P(Z(u)),
+  Z_(k,m)(u)=zeta^(m)(s_k+u).
+
+Then
+  Q_P'(0)=grad_Z P(Z)^T
+             (zeta^(m+1)(s_k))_(k,m).
+
+In logarithmic-derivative coordinates, the corresponding base
+deformation direction is
+  xdot_0 =
+    (zeta'(s_k), lambda'(s_k),...,lambda^(M_k)(s_k))_k,
+with the required one-higher derivative available for the final
+coordinate.
+
+Thus
+  Q_P'(0)=grad_x P_tilde(x_0)^T xdot_0.
+
+We have two distinct directions acting on the same transformed
+polynomial:
+  value-side translation: xdot_0;
+  PNT-DAI: V_s=J^(-1)W_s.
+
+They are not identified, but both are now explicit in one coordinate
+chart. This is the direct analytical attachment of the value-side
+polynomial P to PNT-DAI.
+
+52.5 LOGICAL LIMIT
+
+P(Z)=0 is equivalent to P_tilde(x_0)=0. A zero of a function at one
+point does not force its directional derivatives there to vanish.
+Therefore this coordinate change does not establish PNT-DAI
+relation-sensitive admission.
+
+It does provide:
+  - an exact change of coordinates;
+  - an explicit transformed polynomial;
+  - an exact formula for every PNT-DAI response direction;
+  - a common tangent-space framework in which the value-side and
+    prime-response directions can be compared.
+
+The remaining theorem is still to derive, from independent analytic
+structure, that a numerical relation forces the transformed
+polynomial's derivative to vanish along the full PNT direction
+family V_s. By the finite PNT-response totality theorem, that
+universal tangency is equivalent in strength to OZDI.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Section 52.
+
+Remaining WX endpoints: 1
