@@ -1,5 +1,6 @@
 import FDSN_OZDI_PRIME_LIFT.Equivalence
 import FDSN_OZDI_TRANSFER.PreLean.AX_main
+import FDSN_OZDI_TRANSFER.PreLean.Framework.FDSP2PrimeRowSlice
 
 /-!
 # OZDI analytical-arithmetic closure — PreLean parent checkpoint
@@ -29,65 +30,7 @@ namespace FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure
 open CX01OZDI
 open FDSNOZDIPrimeLift
 open FDSNOZDITransfer.PreLean
-
-/-- Generic common-factor principle.
-
-If a fixed nonzero-or-zero scalar factor depending only on the prime
-coordinate multiplies every row, linear independence of the deformed rows
-implies linear independence of the undeformed rows. The implication needs
-no nonvanishing hypothesis on the factor. -/
-theorem linearIndependent_of_common_prime_factor
-    {ι : Type*} {P : Type*}
-    (w : P → ℂ) (f : ι → P → ℂ)
-    (h : LinearIndependent ℂ (fun i p => w p * f i p)) :
-    LinearIndependent ℂ (fun i p => f i p) := by
-  classical
-  apply linearIndependent_iff'.mpr
-  intro s c hc i hi
-  apply (linearIndependent_iff'.mp h s c ?_) i hi
-  funext p
-  have hp := congrFun hc p
-  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at hp ⊢
-  calc
-    (∑ j ∈ s, c j * (w p * f j p))
-        = ∑ j ∈ s, w p * (c j * f j p) := by
-          apply Finset.sum_congr rfl
-          intro j hj
-          ring
-    _ = w p * ∑ j ∈ s, c j * f j p := by rw [Finset.mul_sum]
-    _ = 0 := by rw [hp]; simp
-
-/-- Interface to the FDSP2 selected positive-dilation prime rows.
-
-For the intended instantiation:
-  factor p = A_c(t₀ / p²),
-  row i p = factor p * ozdiArithmeticRow i p.
-
-The independent field is obtained by restricting the FDSP2 mixed-row
-independence theorem to h=2k+3, fixed t₀>0, m=m and l=0.
--/
-structure FDSP2PrimeRowDonor where
-  factor : Nat.Primes → ℂ
-  row : Index → Nat.Primes → ℂ
-  common_factor : ∀ i p, row i p = factor p * ozdiArithmeticRow i p.val
-  independent : LinearIndependent ℂ (fun i p => row i p)
-
-/-- FDSP2 deformed-row independence transfers to the ordinary OZDI
-prime rows because the deformation factor is common to every (k,m)
-coordinate at a fixed prime. -/
-theorem ozdiPrimeRowsIndependent_of_fdsp2
-    (D : FDSP2PrimeRowDonor) :
-    PrimeRowsIndependent := by
-  unfold PrimeRowsIndependent
-  apply linearIndependent_of_common_prime_factor D.factor
-    (fun i p => ozdiArithmeticRow i p.val)
-  have heq :
-      (fun i p => D.row i p) =
-        (fun i p => D.factor p * ozdiArithmeticRow i p.val) := by
-    funext i p
-    exact D.common_factor i p
-  rw [← heq]
-  exact D.independent
+open FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.FDSP2PrimeRowSlice
 
 /-- All named framework inputs for the parent closure.
 
@@ -100,7 +43,15 @@ the proof of the synthesis target, not a conjectural premise here.
 structure Inputs where
   classicalRH : ClassicalRH
   cofinalQQRH : CofinalQQRH
-  fdsp2PrimeRows : FDSP2PrimeRowDonor
+  base : ℕ
+  parameter : ℝ
+  code : ℕ → ℕ
+  base_ge_two : 2 ≤ base
+  code_admissible : Admissible base parameter code
+  dilation : ℝ
+  dilation_pos : 0 < dilation
+  selectedSliceIdentity :
+    SelectedSliceWeightIdentity base code dilation
 
 /-- The actual parent checkpoint: derive the canonical P-functional
 boundary receiver from RH, the cofinal angular-scale representation,
@@ -139,14 +90,27 @@ theorem ozdi_of_analytical_arithmetic_closure
 
 /-- The FDSP2/FDSN arithmetic witness is exposed separately from the
 spectral synthesis obligation. -/
+theorem selected_deformed_prime_rows
+    (I : Inputs) :
+    LinearIndependent ℂ
+      (fun i (p : Nat.Primes) =>
+        twistedRow untwisted I.base I.code
+          (ozdiJetRow I.dilation I.dilation_pos i) p.val) :=
+  fdsp2_ozdi_deformed_rows_independent
+    I.base I.parameter I.code I.base_ge_two I.code_admissible
+    I.dilation I.dilation_pos
+
+/-- The selected FDSP2 slice transfers to the ordinary OZDI prime rows
+once the exact common-factor coefficient identity is discharged. -/
 theorem selected_prime_rows
     (I : Inputs) :
     PrimeRowsIndependent :=
-  ozdiPrimeRowsIndependent_of_fdsp2 I.fdsp2PrimeRows
+  ozdi_prime_rows_independent_of_fdsp2_slice
+    I.base I.parameter I.code I.base_ge_two I.code_admissible
+    I.dilation I.dilation_pos I.selectedSliceIdentity
 
-#check linearIndependent_of_common_prime_factor
-#check FDSP2PrimeRowDonor
-#check ozdiPrimeRowsIndependent_of_fdsp2
+#check fdsp2_ozdi_deformed_rows_independent
+#check ozdi_prime_rows_independent_of_fdsp2_slice
 #check Inputs
 #check OZDI_ANALYTICAL_ARITHMETIC_CLOSURE
 #check functionalAnnihilation_of_boundaryBounded
@@ -155,7 +119,8 @@ theorem selected_prime_rows
 #check FDSNOZDIPrimeLift.primeDerivation_eq_ozdiCoefficient
 
 #print axioms linearIndependent_of_common_prime_factor
-#print axioms ozdiPrimeRowsIndependent_of_fdsp2
+#print axioms fdsp2_ozdi_deformed_rows_independent
+#print axioms ozdi_prime_rows_independent_of_fdsp2_slice
 #print axioms functionalAnnihilation_of_boundaryBounded
 #print axioms ozdi_of_analytical_arithmetic_closure
 
