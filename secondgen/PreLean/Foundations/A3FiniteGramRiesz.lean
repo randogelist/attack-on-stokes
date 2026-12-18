@@ -5,9 +5,9 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 /-!
 # A3 — Finite Gram and Riesz coordinate interface
 
-The Gram kernel and its quadratic form are represented explicitly.
-Positive definiteness and the inverse-matrix Riesz reconstruction are
-the next theorem layer; linear independence is an essential hypothesis.
+The generic finite weighted Gram kernel is separated from its
+application to the GP feature system. Positive definiteness requires
+positive weights and injectivity of the finite feature map.
 -/
 
 noncomputable section
@@ -15,26 +15,33 @@ open scoped BigOperators
 
 namespace Secondgen.Foundations.A3
 
-/-- Finite weighted Gram matrix of a feature family. -/
 def gramMatrix {ι κ : Type*} [Fintype κ]
     (w : κ → ℝ) (v : ι → κ → ℝ) (s : Finset κ) :
     Matrix ι ι ℝ :=
   fun i j => ∑ k ∈ s, w k * v i k * v j k
 
-/-- Sum-of-squares feature quadratic associated with the Gram matrix. -/
 def featureQuadratic {ι κ : Type*} [Fintype ι] [Fintype κ]
     (w : κ → ℝ) (v : ι → κ → ℝ) (s : Finset κ)
     (c : ι → ℝ) : ℝ :=
   ∑ k ∈ s, w k * (∑ i, c i * v i k) ^ 2
 
-/-- Matrix quadratic form of the Gram matrix. -/
 def gramQuadratic {ι κ : Type*} [Fintype ι] [Fintype κ]
     (w : κ → ℝ) (v : ι → κ → ℝ) (s : Finset κ)
     (c : ι → ℝ) : ℝ :=
-  ∑ i, ∑ j, c i * (gramMatrix w v s i j) * c j
+  ∑ i, ∑ j, c i * gramMatrix w v s i j * c j
 
-/-- The nonnegativity theorem is to be discharged from the feature
-quadratic identity and nonnegative weights. -/
+/-- The finite matrix quadratic equals the feature-map sum of squares. -/
+def GramExpansionIdentity {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (w : κ → ℝ) (v : ι → κ → ℝ) (s : Finset κ) : Prop :=
+  ∀ c : ι → ℝ, gramQuadratic w v s c = featureQuadratic w v s c
+
+/-- Injectivity of the weighted feature map on the finite support. -/
+def FeatureInjectiveOnSupport {ι κ : Type*} [Fintype ι]
+    (v : ι → κ → ℝ) (s : Finset κ) : Prop :=
+  ∀ c : ι → ℝ,
+    (∀ k ∈ s, (∑ i, c i * v i k) = 0) → ∀ i, c i = 0
+
+/-- Nonnegative weights imply nonnegativity of the feature quadratic. -/
 structure GramPositivityData {ι κ : Type*}
     [Fintype ι] [Fintype κ] where
   weight : κ → ℝ
@@ -42,8 +49,7 @@ structure GramPositivityData {ι κ : Type*}
   support : Finset κ
   weight_nonneg : ∀ k ∈ support, 0 ≤ weight k
 
-/-- Coordinate form of the finite Riesz problem. The invertibility proof
-is supplied by strict positive definiteness of the Gram matrix. -/
+/-- Finite Riesz coordinate problem with a positive-definite Gram matrix. -/
 structure RieszCoordinateData (d : ℕ) where
   gram : Matrix (Fin d) (Fin d) ℝ
   positiveDefinite : gram.PosDef
