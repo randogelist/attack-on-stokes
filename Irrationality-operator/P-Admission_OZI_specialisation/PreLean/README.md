@@ -15,14 +15,15 @@ The Lean module namespace is PAdmissionOZI. The human-readable research folder u
 - PAdmissionOZI/Spine/StrongToWeak.lean — continuity-to-Abelian-limit lemma and C → B.
 - PAdmissionOZI/Spine/WeakToIrrational.lean — B → A₀ via rational phase collapse and PNT provider.
 - PAdmissionOZI/Spine/TranscendenceReceiver.lean — A₀ → A₁ → OZI.
-- PAdmissionOZI/Spine/Capstone.lean — conditional C → B → A₀ → A₁ → OZI receiver.
+- PAdmissionOZI/Spine/Capstone.lean — abstract conditional C₀ → C₁ → B → A₀ → A₁ → OZI receiver.
+- PAdmissionOZI/Spine/ConcreteCapstone.lean — concrete odd-zeta conditional receiver.
 - PAdmissionOZI/AdmissionCheck.lean — signatures and axiom audit.
 
 ## Explicit external interfaces
 
 The source keeps three inputs visible:
 
-1. StrongKGRHCofinal: the polynomial KGRH cofinal CX. Each certificate explicitly carries an analytic continuation on Re(s)>1/2, zero-freeness, agreement with the actual KINGS product, the initial product/logarithmic-derivative identity, a continued logarithmic derivative equal to the continuation's logarithmic derivative and analytic at s=1, and agreement with the initial Dirichlet series.
+1. StrongKGRHZeroFreeCofinal: the literal polynomial KGRH zero-free cofinal CX (C₀). StrongKGRHAnalyticUpgrade is a separate classical analytic adapter (C₁) that adds the initial product/logarithmic-derivative identity and the continued logarithmic derivative analytic at s=1, matching the initial Dirichlet series.
 2. PNTAbelianProvider: the fixed-modulus untwisted PNT-AP Abelian limit. Factorial divisibility cofinality is proved internally, and rational phase collapse is proved in KingsPrimeSeries.
 3. MinimalPolynomialComposition: the classical algebra adapter that turns an algebraic observable value into a zero-valued nonconstant rational polynomial observable.
 
