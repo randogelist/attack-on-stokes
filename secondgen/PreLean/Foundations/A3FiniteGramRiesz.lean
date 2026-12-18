@@ -3,11 +3,11 @@ import Mathlib.Data.Matrix.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
-# A3 — Finite Gram and Riesz coordinate interface
+# A3 — Finite Gram and Riesz representation
 
-The generic finite weighted Gram kernel is separated from its
-application to the GP feature system. Positive definiteness requires
-positive weights and injectivity of the finite feature map.
+The quadratic identity is the core. Positive weights alone give only
+positive semidefiniteness. Strict positive definiteness additionally
+requires injectivity of the feature map on the coefficient space.
 -/
 
 noncomputable section
@@ -30,29 +30,26 @@ def gramQuadratic {ι κ : Type*} [Fintype ι] [Fintype κ]
     (c : ι → ℝ) : ℝ :=
   ∑ i, ∑ j, c i * gramMatrix w v s i j * c j
 
-/-- The finite matrix quadratic equals the feature-map sum of squares. -/
 def GramExpansionIdentity {ι κ : Type*} [Fintype ι] [Fintype κ]
     (w : κ → ℝ) (v : ι → κ → ℝ) (s : Finset κ) : Prop :=
   ∀ c : ι → ℝ, gramQuadratic w v s c = featureQuadratic w v s c
 
-/-- Injectivity of the weighted feature map on the finite support. -/
 def FeatureInjectiveOnSupport {ι κ : Type*} [Fintype ι]
     (v : ι → κ → ℝ) (s : Finset κ) : Prop :=
   ∀ c : ι → ℝ,
     (∀ k ∈ s, (∑ i, c i * v i k) = 0) → ∀ i, c i = 0
 
-/-- Nonnegative weights imply nonnegativity of the feature quadratic. -/
-structure GramPositivityData {ι κ : Type*}
-    [Fintype ι] [Fintype κ] where
-  weight : κ → ℝ
-  feature : ι → κ → ℝ
-  support : Finset κ
-  weight_nonneg : ∀ k ∈ support, 0 ≤ weight k
+def StrictWeightOnSupport {κ : Type*} (w : κ → ℝ) (s : Finset κ) : Prop :=
+  ∀ k ∈ s, 0 < w k
 
-/-- Finite Riesz coordinate problem with a positive-definite Gram matrix. -/
 structure RieszCoordinateData (d : ℕ) where
   gram : Matrix (Fin d) (Fin d) ℝ
   positiveDefinite : gram.PosDef
   target : Fin d → ℝ
+
+/-- The unique coefficient vector solving the finite Gram system. -/
+def rieszCoefficients {d : ℕ} (D : RieszCoordinateData d) :
+    Fin d → ℝ :=
+  D.gram⁻¹.mulVec D.target
 
 end Secondgen.Foundations.A3
