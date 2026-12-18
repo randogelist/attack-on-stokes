@@ -10232,3 +10232,242 @@ No new Lean compilation, worker submission, or evidence promotion
 is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+97. FIXED-LINE POISSON TEST ADAPTER — EXACT SHIFTED AHVR MOMENT IDENTITY
+================================================================================
+
+This section derives an exact test-function identity that combines
+the arithmetic shifted Mangoldt channels with the principal AHVR
+zero-resolvent on the fixed line Re(w)=2.
+
+It avoids the unsupported inference from fixed-test weak convergence
+to arbitrary moving tests. No width-to-zero limit is needed.
+
+97.1 FIXED-LINE RESPONSE
+
+For the principal character and Re(w)>1, the pinned AHVRPNT source
+gives:
+  characterResponse(w)
+    = eulerCorrection(w) - sum_(n>=2)Lambda(n)n^(-w).
+
+Write:
+  c(w)=eulerCorrection(principal,w)
+      =1/w+1/(w-1)-(log pi)/2+(1/2)digamma(w/2).
+
+The identity is exact in Re(w)>1.
+
+On the fixed line w=2+it:
+  R_2(t):=characterResponse(2+it)
+        =c(2+it)-sum_(n>=2)Lambda(n)n^(-2-it).
+
+The principal AHVR CharacterWitness also gives the zero-side
+Poisson representation:
+  R_2(t)=sum_i P_(3/2)(t-gamma_i),
+where:
+  P_a(t)=a/(a^2+t^2),
+and gamma_i are the actual multiplicity-indexed principal xi
+zero ordinates. The sum converges in the AHVR reference sense.
+
+97.2 RATIONAL TEST FAMILY
+
+For x>0 and m>=0 define:
+  phi_(x,m)(t)=partial_x^m P_x(t)
+              =partial_x^m [x/(x^2+t^2)].
+
+For each fixed x,m:
+  - phi_(x,m) is continuous and real-valued;
+  - phi_(x,m) is integrable on R;
+  - phi_(x,m)(t)=O_(x,m)((1+t^2)^(-1));
+  - sup_t (1+t^2)|phi_(x,m)(t)|<infinity.
+
+The Fourier transform convention is:
+  Fhat(u)=integral_R F(t)e^(-itu)dt.
+
+The standard Poisson-kernel transform gives:
+  integral_R P_x(t)e^(-itu)dt=pi*e^(-x|u|).
+
+Differentiating under the integral, justified by the uniform
+O((1+t^2)^(-1)) derivative bounds on compact x-intervals:
+  integral_R phi_(x,m)(t)e^(-itu)dt
+    =pi*(-|u|)^m e^(-x|u|).
+
+For u=log n>=0 this becomes:
+  integral_R phi_(x,m)(t)e^(-it log n)dt
+    =pi*(-1)^m(log n)^m n^(-x).
+
+97.3 ARITHMETIC PAIRING
+
+Fix x>0 and m>=0. Since:
+  sum_(n>=2)Lambda(n)(log n)^m n^(-(2+x))<infinity,
+Fubini is justified in:
+  (1/pi)integral_R phi_(x,m)(t)
+      sum_(n>=2)Lambda(n)n^(-2-it)dt.
+
+The Fourier identity gives:
+  (1/pi)integral_R phi_(x,m)(t)
+      sum_(n>=2)Lambda(n)n^(-2-it)dt
+    =(-1)^m M_m(2+x),
+
+where:
+  M_m(w)=sum_(n>=2)Lambda(n)(log n)^m n^(-w).
+
+Thus:
+  (1/pi)integral_R phi_(x,m)(t)R_2(t)dt
+    = E_(x,m)-(-1)^m M_m(2+x),
+where:
+  E_(x,m)=(1/pi)integral_R phi_(x,m)(t)c(2+it)dt.
+
+97.4 COMPLETION-CORRECTION POISSON FORMULA
+
+The function c(w) is holomorphic on Re(w)>0 and has at most
+logarithmic growth on vertical lines in closed right half-planes
+away from its poles. In particular:
+  c(2+it)=O(log(2+|t|)).
+
+The half-plane Poisson formula, with boundary line Re(w)=2,
+therefore applies:
+  (1/pi)integral_R P_x(t)c(2+it)dt=c(2+x).
+
+The integral is absolutely convergent because:
+  P_x(t)c(2+it)=O(log|t|/t^2).
+
+Differentiate m times in x. Local uniform domination follows
+from:
+  partial_x^m P_x(t)=O((1+t^2)^(-1))
+uniformly when x ranges over a compact subset of (0,infinity).
+Hence:
+  E_(x,m)=c^(m)(2+x).
+
+Therefore the exact arithmetic identity is:
+  (1/pi)integral_R phi_(x,m)(t)R_2(t)dt
+    =c^(m)(2+x)-(-1)^m M_m(2+x).
+
+97.5 ZERO-SIDE POISSON SEMIGROUP COMPOSITION
+
+Use the AHVR representation:
+  R_2(t)=sum_i P_(3/2)(t-gamma_i).
+
+For each fixed x,m, the integral may be interchanged with the
+zero sum. The required absolute bound is:
+  integral_R |phi_(x,m)(t)|P_(3/2)(t-gamma)dt
+    <= C_(x,m)/(1+gamma^2).
+
+To prove it, use:
+  1+gamma^2 <= 2(1+t^2)+2(t-gamma)^2,
+  sup_t (1+t^2)|phi_(x,m)(t)|<infinity,
+  integral P_(3/2)(t-gamma)dt=pi,
+  (t-gamma)^2 P_(3/2)(t-gamma)<=3/2,
+  phi_(x,m) in L1(R).
+
+The AHVR reference summability:
+  sum_i (1+gamma_i^2)^(-1)<infinity
+then gives absolute summability of the integrated zero terms.
+
+The Poisson semigroup identity is:
+  (1/pi)integral_R
+    phi_(x,m)(t)P_a(t-gamma)dt
+    =partial_x^m P_(x+a)(gamma).
+
+It follows either by Fourier transform multiplication:
+  Fhat(P_x)=pi e^(-x|u|),
+  Fhat(P_a)=pi e^(-a|u|),
+or by the elementary Poisson semigroup law.
+
+Taking a=3/2 and summing over the actual zero occurrences:
+  (1/pi)integral_R phi_(x,m)(t)R_2(t)dt
+    =sum_i partial_x^m P_(x+3/2)(gamma_i)
+    =q_(m+1)(x+3/2),
+
+where:
+  q_1(y)=sum_i y/(y^2+gamma_i^2),
+  q_(m+1)(y)=d^m q_1(y)/dy^m.
+
+97.6 EXACT SHIFTED MOMENT IDENTITY
+
+Comparing 97.4 and 97.5:
+  q_(m+1)(x+3/2)
+    =c^(m)(2+x)-(-1)^m M_m(2+x).
+
+Equivalently:
+  (-1)^m M_m(2+x)
+    =c^(m)(2+x)-q_(m+1)(x+3/2).
+
+Now set:
+  x=s+2k+1, with real s>1.
+
+Then:
+  2+x=s+2k+3,
+  x+3/2=s+2k+5/2.
+
+Therefore:
+  (-1)^m M_m(s+2k+3)
+    =c^(m)(s+2k+3)
+      -q_(m+1)(s+2k+5/2).
+
+For a finite P-gradient:
+  M_P(s)=sum_(k,m) a_(k,m)(P)(-1)^m M_m(s+2k+3),
+
+we obtain:
+  M_P(s)
+    =sum_(k,m) a_(k,m)(P)
+       [c^(m)(s+2k+3)-q_(m+1)(s+2k+5/2)].
+
+This independently verifies the shifted AHVR formula of Section 96
+through a fixed-line test-function calculation.
+
+97.7 WHAT THIS CLOSES AND WHAT IT DOES NOT
+
+Derived on paper:
+  - an explicit rational test phi_(x,m) for every shifted logarithmic
+    Mangoldt moment;
+  - absolute convergence of the arithmetic pairing;
+  - exact Poisson evaluation of the completion correction;
+  - exact Poisson semigroup composition on the AHVR zero side;
+  - summability of the zero-side interchange from the actual
+    CharacterWitness reference summability;
+  - the finite P-gradient shifted zero-resolvent formula.
+
+This closes the scalar test-function representation part of the
+shifted AHVR adapter. It does NOT prove:
+  Relation(P) -> M_P(s)=0;
+  Relation(P) -> selected square-pole residue cancellation;
+  P-dependent spectral boundary removability;
+  any uniform relation-sensitive cancellation across P.
+
+The identity is an exact representation of M_P(s), not its
+annihilation. A numerical relation P(Z)=0 remains a scalar
+constraint at the base zeta-jet point and does not by itself imply
+the finite zero-resolvent sum above vanishes.
+
+97.8 TEN-OBLIGATION SUBSPINE — FIXED-LINE POISSON TEST ADAPTER
+
+97.8.01 Define phi_(x,m)=partial_x^m P_x.
+97.8.02 Prove its rationality, continuity, L1 integrability and weighted bound.
+97.8.03 Prove the Fourier transform pi*(-|u|)^m exp(-x|u|).
+97.8.04 Apply absolute convergence to the prime-power Dirichlet series on Re(w)=2.
+97.8.05 Evaluate the arithmetic pairing as (-1)^m M_m(2+x).
+97.8.06 Prove the half-plane Poisson formula for the explicit correction c.
+97.8.07 Differentiate the correction identity m times under the integral.
+97.8.08 Prove the zero-sum interchange using the AHVR referenceSummable bound.
+97.8.09 Apply Poisson semigroup composition to obtain q_(m+1)(x+3/2).
+97.8.10 Sum over the finite P-gradient and preserve the separate
+        relation-sensitive annihilation obligation.
+
+97.9 STATUS
+
+Complete on paper:
+  exact fixed-line arithmetic/zero-side test identity and its finite
+  shifted P-gradient combination.
+
+Open:
+  formal integration with the pinned AHVRPrimeMoments and
+  CharacterWitness source types;
+  Lean proof of the rational-test Fourier and Poisson adapters;
+  relation-sensitive annihilation / finite square-pole admission.
+
+No new Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
