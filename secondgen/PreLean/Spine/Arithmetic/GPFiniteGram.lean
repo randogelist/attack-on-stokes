@@ -54,6 +54,17 @@ def gramQuadratic (N : ℕ) (I : Finset (ℕ × ℕ))
   ∑ n ∈ Finset.range N,
     weight n * (∑ α ∈ I, c α * feature α.1 α.2 n) ^ 2
 
+/-- The matrix quadratic form built directly from the finite Gram entries. -/
+def gramMatrixQuadratic (N : ℕ) (I : Finset (ℕ × ℕ))
+    (c : ℕ × ℕ → ℝ) : ℝ :=
+  ∑ α ∈ I, ∑ β ∈ I, c α * c β * gramFinite N α β
+
+/-- The finite distributive identity connecting the feature-map and matrix
+quadratic forms. This is the next elementary algebraic lemma to prove. -/
+def GramExpansion (N : ℕ) (I : Finset (ℕ × ℕ))
+    (c : ℕ × ℕ → ℝ) : Prop :=
+  gramQuadratic N I c = gramMatrixQuadratic N I c
+
 /-- Every finite GP feature-map quadratic form is nonnegative. -/
 theorem gramQuadratic_nonneg (N : ℕ) (I : Finset (ℕ × ℕ))
     (c : ℕ × ℕ → ℝ) :
