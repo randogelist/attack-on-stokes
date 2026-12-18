@@ -109,3 +109,8 @@ GPFiniteGram, and the Lake package isolates the stable C1-C3 foundation from
 the opt-in PAdmissionNode and FDSP2 libraries. Fresh r4 first-wave requests
 are bound to source commit `06b405e6f968c9e1525a224fe1fe94a90e39bb01`
 on worker `leaner-e-01`.
+
+- [P_MINIMAL_RELATION_GRADIENT.md](P_MINIMAL_RELATION_GRADIENT.md):
+  proves that a nonzero minimal-degree arithmetic polynomial relation has
+  a nonzero evaluated gradient, while keeping FDSP tangent separation as a
+  separate transversality obligation.
