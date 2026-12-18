@@ -3735,3 +3735,152 @@ Source status:
 No proof of CX_PNT_DAI, RH -> PNT_DAI, or unconditional OZDI.
 No evidence promotion.
 Remaining WX endpoints: 3
+
+
+================================================================================
+51. COMPLETED-ZETA LOG-DERIVATIVE / AHVR RESOLVENT ATTACHMENT
+================================================================================
+
+Detailed derivation:
+  DAI/PNT_DAI_COMPLETED_ZETA_LOGDERIVATIVE_AHVR_BRIDGE.md
+
+Cross-source:
+  DAI/RH_AHVR_GP_SQUARE_POLE_CLOSURE_B-TIER.txt, Sections 19–21;
+  AHVRPNT principal CharacterWitness / characterResponse;
+  FDSN_OZDI_TRANSFER/PreLean/Framework/AHVRMomentAdapter.lean.
+
+51.1 MANGOLDT MOMENTS ARE LOG-DERIVATIVE JETS
+
+Let:
+  L(w)=-zeta'(w)/zeta(w), Re(w)>1.
+
+The Euler-product identity gives:
+  L(w)=sum_(n>=1)Lambda(n)n^(-w).
+
+After m derivatives:
+  L^(m)(w)=sum_(n>=1)Lambda(n)(-log n)^m n^(-w)
+          =(-1)^m D.moment(m,w).
+
+Therefore:
+  M_P(s)
+    =pGradientMomentCombination(D,P,s)
+    =sum_(k,m)g_(k,m)L^(m)(s+2k+3).
+
+This is exact on Re(s)>1 and makes the PNT-DAI transform a finite
+P-gradient combination of shifted logarithmic-derivative jets.
+
+51.2 COMPLETED-ZETA CORRECTION FORMULA
+
+Use:
+  xi(s)=1/2*s*(s-1)*pi^(-s/2)*Gamma(s/2)*zeta(s).
+
+Then:
+  L(s)
+    =-xi'(s)/xi(s)
+      +1/s+1/(s-1)-(1/2)log(pi)+(1/2)psi(s/2).
+
+For m>=0:
+  C_m(w)
+    =(-1)^m*m!*(w^(-(m+1))+(w-1)^(-(m+1)))
+      +2^(-(m+1))*psi^(m)(w/2)
+      -(1/2)log(pi)*1_(m=0).
+
+Hence:
+  L^(m)(w)=-partial_w^m(xi'/xi)(w)+C_m(w).
+
+Consequently:
+  M_P(s)
+    =sum_(k,m)g_(k,m)*
+      [-partial_w^m(xi'/xi)(w)+C_m(w)]_(w=s+2k+3).
+
+The gamma, pole and normalization corrections are explicit. They
+must be retained in every AHVR transfer.
+
+51.3 PRINCIPAL AHVR RESPONSE
+
+The existing principal AHVR source identifies the principal
+characterResponse with xi'/xi on its initial half-plane, with its
+actual CharacterWitness normalization and paired-ordinate convention.
+
+Thus M_P(s) is a finite P-dependent linear combination of derivatives
+of the principal AHVR logarithmic response plus explicit archimedean
+corrections.
+
+Under RH, the formal unpaired derivative kernel for a zero
+rho=1/2+i*gamma is:
+  (-1)^m*m!*(s+2k+3-rho)^(-(m+1)).
+The actual source expansion must retain paired zeros, multiplicities
+and canonical-product subtraction terms; this formula is only the
+unpaired summand.
+
+51.4 NEW ANALYTICAL BRIDGE
+
+Name:
+  PNT_DAI_AHVR_P_DEPENDENT_RESOLVENT_TRANSFER.
+
+Required output:
+  Relation(P)
+    -> sum_(k,m)g_(k,m)LambdaMomentDerivative(m,s+2k+3)=0
+       for every Re(s)>1,
+where the notation means the exact L^(m) combination above.
+
+The source AHVR theorem:
+  principal_zeroCountingMeasure_from_primePowerMoments
+is only fixed-test weak convergence for each compactly supported
+continuous real test. It does not automatically give:
+  - P-dependent finite combinations of shifted resolvent derivatives;
+  - noncompact zero-resolvent test functions;
+  - uniformity in the shift s;
+  - uniform tails in the zero ordinate;
+  - the exact gamma/pole corrections after differentiation.
+
+The new bridge must prove compact approximation or a resolvent-domain
+extension, uniform zero-tail control, and exact correction matching.
+It must derive the relation-sensitive identity from the selected
+RH/cofinal-QQRH/AHVR inputs and P(Z)=0, without assuming coefficient
+vanishing or OZDI.
+
+51.5 CONNECTION TO THE PREVIOUS P-ADMISSION / MANGOLDT-HVR BRIDGE
+
+The moment-test vector is:
+  v_s^D(k,m)=(-1)^mD.moment(m,s+2k+3)=L^(m)(s+2k+3).
+
+Thus:
+  M_P(s)=PFunctional(P.vars,P,v_s^D).
+
+The previous scalar Stieltjes transform R_(P,Lambda) encodes
+M_P(2r) for r>=1. The completed-zeta formula now identifies each
+coefficient M_P(s) with the P-dependent AHVR logarithmic response.
+This closes the representation side of the P_ADMISSION → Mangoldt
+test → AHVR response diagram on paper, conditional on the principal
+response identity.
+
+It does NOT prove that the P-functional annihilates v_s^D. The
+relation-sensitive annihilation remains the exact open admission.
+Also, v_s^D is a test vector, not an actual admissible deformation
+tangent unless a separate realization theorem is proved.
+
+51.6 RELATION TO THE ALL-NATURAL AHVR ROUTE
+
+DAI/RH_AHVR_GP_SQUARE_POLE_CLOSURE_B-TIER.txt Section 19 already
+represents the all-natural PFA even-shift moments through the
+principal AHVR zero-ordinate jets. The present section is the
+Mangoldt-weighted logarithmic-derivative counterpart.
+
+Keep the transforms distinct:
+  F_P(s)=sum_n b_P(n-1)n^(-s)
+is the all-natural zeta-derivative transform;
+  M_P(s)=sum_n Lambda(n)b_P(n-1)n^(-s)
+is the Mangoldt-weighted transform.
+
+The first is the DAI PFA shift orbit; the second is PNT-DAI.
+Their AHVR representations share the same completed-zeta source,
+but their coefficient measures and receiver obligations differ.
+
+No equality of F_P and M_P is asserted. No fixed-test AHVR theorem
+is upgraded to a P-dependent moving-test theorem.
+
+No Lean compilation, worker submission, or evidence promotion is
+claimed for this section.
+
+Remaining WX endpoints: 3
