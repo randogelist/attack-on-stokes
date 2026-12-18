@@ -153,8 +153,8 @@ theorem pointwiseIdentity_of_rowIdentities
         exact hPred P j
 
 /-- Absolute summability of each principal logarithmic moment on
-its right half-plane. This is the analytic output supplied by the
-AHVR primePowerMoment_summable_norm endpoint after the source adapter. -/
+its right half-plane. This is derived below from Mathlib's von-Mangoldt
+L-series convergence and invariance of the abscissa under logMul. -/
 def PrincipalMomentSummability : Prop :=
   ∀ r : ℕ, ∀ s : ℂ, 1 < s.re →
     Summable (fun n : ℕ => principalMomentTerm r s n)
