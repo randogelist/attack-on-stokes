@@ -50,6 +50,10 @@ See [CS08_BINARY_UNISOLVENCE_ALL_SIGMA.md](CS08_BINARY_UNISOLVENCE_ALL_SIGMA.md)
 
 See [CS08_TAIL_RANK_EXPLICIT_SEPARATION.md](CS08_TAIL_RANK_EXPLICIT_SEPARATION.md). The coefficient relation is expanded as a Dirichlet series with polynomial-in-shift coefficients. A least-index argument gives an explicit exponentially decaying remainder, forcing each coefficient polynomial to vanish. Falling-factorial independence separates the t-derivative orders, and the existing FDSP2 prime-row theorem separates the remaining character/shift/log-derivative rows. This proves tail spanning and supplies arbitrarily late invertible digit blocks on paper; Lean formalization remains pending.
 
+## CS08 parent dependency evidence audit
+
+See [CS08_FDSP2_PARENT_EVIDENCE_PIN_AUDIT.md](CS08_FDSP2_PARENT_EVIDENCE_PIN_AUDIT.md). CS08's tail-rank proof uses the exact lower-level FDSP2 theorem prime_rows_independent. Later README documentation reports an R4 pass at c82cc4f4, but the pinned main.lean comment and earlier pinned README conflict with that history. Until the request-bound receipt and transitive source closure are reconciled, parent native evidence is UNKNOWN for this integration. This is an evidence issue, not an additional analytic hypothesis.
+
 ## CS08 generic relation scheduler
 
 See [CS08_GENERIC_RELATION_SCHEDULER.md](CS08_GENERIC_RELATION_SCHEDULER.md). It specifies the direct full-carrier implementation: enumerate finite polynomials over the countable enhanced index, form their closed nowhere-dense relations on H(b,σ), and feed them to the existing generic cs04_countable_fusion. The resulting Cantor image is a compact perfect set carrying the jointly algebraically independent enhanced family. This avoids the arbitrary-perfect-subcarrier hypothesis of the higher-level CS04 wrapper.
