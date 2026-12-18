@@ -41,8 +41,9 @@ theorem strongKGRH_implies_weakKings
     (hC : StrongKGRHCofinal S) :
     WeakKingsCofinal S := by
   intro f hf J hJ2
-  obtain ⟨j, hJ, hcert⟩ := hC f hf J hJ2
+  obtain ⟨j, hJ, hcertNE⟩ := hC f hf J hJ2
   refine ⟨j, hJ, ?_⟩
+  obtain ⟨hcert⟩ := hcertNE
   let Dext : ℝ → ℂ := fun σ =>
     -deriv hcert.continuation (σ : ℂ) /
       hcert.continuation (σ : ℂ)
@@ -54,7 +55,6 @@ theorem strongKGRH_implies_weakKings
       (fun z : ℂ =>
         -deriv hcert.continuation z / hcert.continuation z) 1 :=
     analyticAt_neg_deriv_div hHanalytic hHzero
-  obtain ⟨hcert⟩ := hcert
   have hDext : ContinuousAt Dext 1 := by
     exact hDanalytic.continuousAt.comp
       Complex.continuous_ofReal.continuousAt
