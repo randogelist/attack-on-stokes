@@ -65,7 +65,7 @@ yet instantiated by the concrete odd-zeta arithmetic objects.
 
 - `Interfaces.lean`: definitions of C, B, A0, A1 and OZI, plus explicit continuation/product/log-derivative matching fields.
 - `ConcreteOddZeta.lean`: finite rational-polynomial carrier and evaluation at the real odd-zeta values; constants are separated from nonconstant observables.
-- `KingsPrimeSeries.lean`: literal prime-progression exponential product and logarithmic-derivative series.
+- `KingsPrimeSeries.lean`: literal prime-progression exponential product and logarithmic-derivative series, plus the exact rational phase-collapse identity and untwisted series.
 - `StrongToWeak.lean`: proves continuity at (1) implies
   ((\sigma-1)D(\sigma)\to0), then proves C → B.
 - `WeakToIrrational.lean`: proves B → A0 using factorial
