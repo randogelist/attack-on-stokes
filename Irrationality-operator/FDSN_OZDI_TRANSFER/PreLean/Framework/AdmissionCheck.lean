@@ -22,3 +22,7 @@ import FDSN_OZDI_TRANSFER.PreLean.Framework.main
 #check FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.RHToPFA
 #check FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.RHQQRHToPFA_iff_RHToPFA
 #print axioms FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.RHQQRHToPFA_iff_RHToPFA
+
+#check FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.RHToOZDI
+#check FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.RHToPFA_iff_RHToOZDI
+#print axioms FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.RHToPFA_iff_RHToOZDI
