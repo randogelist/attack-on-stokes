@@ -17006,3 +17006,199 @@ promotion is claimed.
 No unconditional OZDI conclusion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+135. P-PAIRING / PFA VECTOR RESOLVENT — THE SAME DUAL STATE READS EVERY SQUARE-POLE COEFFICIENT
+================================================================================
+
+Section 134 identifies the PNT-DAI Mangoldt transform as a
+finite Gram pairing. This section gives the parallel, and more
+direct, PFA representation. It retains every natural index rather
+than only the von-Mangoldt-supported prime powers.
+
+135.1 ALL-NATURAL TANGENT ROWS
+
+For finite I and n>=1 define:
+  h_n(i)=(-log n)^m/n^(2k+3), i=(k,m).
+
+Then:
+  PFunctional(I,P,h_n)=b_P(n-1).
+
+The PFA function is:
+  H_P(z)=sum_(n>=1)b_P(n-1)/(1-z/n²).
+
+Fix a finite cutoff N>=N_I, with:
+  K=K_(I,N),
+  a=a_P,
+  u_N=K^(-1)a.
+
+The finite Gram pairing gives:
+  b_P(n-1)=u_N^T K h_n
+for every n>=1.
+
+135.2 VECTOR-VALUED SQUARE-POLE RESOLVENT
+
+Define the finite-dimensional vector-valued meromorphic function:
+  R_I(z)=sum_(n>=1) h_n/(1-z/n²).
+
+Each coordinate converges locally normally away from the positive
+square set {n²:n>=1}. Indeed:
+  h_n(i)=O_I(n^(-3)(log n)^M),
+and on a compact set avoiding the squares the denominator is
+uniformly bounded for the finite initial segment and tends uniformly
+to 1 for the tail.
+
+Thus R_I is meromorphic with at most simple poles at z=n² and:
+  Res_(z=n²) R_I(z)=-n² h_n.
+
+135.3 EXACT PFA PAIRING IDENTITY
+
+By local normal convergence and finite-dimensional linearity:
+  H_P(z)
+    =sum_n (u_N^T K h_n)/(1-z/n²)
+    =u_N^T K [sum_n h_n/(1-z/n²)].
+
+Therefore:
+  BOX:
+    H_P(z)=u_N^T K R_I(z).
+
+This is the PFA scalar function as a fixed finite Gram-dual
+matrix coefficient of the all-natural-index vector resolvent.
+
+The same u_N and K also give the Mangoldt representation:
+  M_P(s)=u_N^T K V_I(s),
+where V_I(s)=sum_(n>=2)Lambda(n)n^(-s)h_n.
+
+Hence PFA and PNT-DAI are two transforms of the same P-admission
+dual state:
+  square-pole resolvent: R_I(z);
+  Mangoldt Dirichlet state: V_I(s).
+
+135.4 RESIDUE RECOVERY THROUGH THE PAIRING
+
+Taking the residue of the vector identity:
+  Res_(z=n²)H_P(z)
+    =u_N^T K Res_(z=n²)R_I(z)
+    =-n² u_N^T K h_n
+    =-n² b_P(n-1).
+
+Thus the exact PFA square-pole residue is recovered directly
+from the finite Gram pairing.
+
+If H_P is holomorphic at every positive square, then:
+  u_N^T K h_n=0 for every n>=1.
+
+Equivalently:
+  PFunctional(I,P,h_n)=0 for every natural-index tangent row.
+
+Since the feature rows h_n span C^I for finite distinct support:
+  a_P=0,
+contradicting minimality of a nonzero relation.
+
+This is the all-natural-index PFA receiver. Unlike the Mangoldt
+transform, it does not first restrict to prime powers and then
+require prime-row separation.
+
+135.5 TWO RECEIVERS, ONE DUAL STATE
+
+The finite P-admission state u_N satisfies both identities:
+  H_P(z)=u_N^T K R_I(z),
+  M_P(s)=u_N^T K V_I(s).
+
+The first sees every natural n through the square-pole family.
+The second weights the same rows by Lambda(n) and aggregates them
+as a Dirichlet series.
+
+Consequently:
+  - PFA local square-boundary admission is the direct all-natural
+    receiver;
+  - PNT-DAI moment admission is a weighted spectral receiver;
+  - the two are linked by the same P-functional and finite Gram
+    pairing, but their analytic hypotheses are not interchangeable.
+
+In particular, M_P(s)=0 only yields coefficient vanishing where
+Lambda(n)!=0. It does not by itself imply H_P(z)=0 without the
+separate prime-row propagation argument.
+
+135.6 AHVR INTERFACE MADE PRECISE
+
+A candidate AHVR construction should represent the vector
+resolvent R_I(z) in a common arithmetic-spectral carrier and
+preserve the finite coordinate readout:
+  u_N^T K R_I(z).
+
+It is not enough to represent each scalar H_P separately with a
+P-dependent spectral measure. The useful common object is R_I(z),
+which is independent of P; P enters only through the dual state
+u_N.
+
+This gives a strong separation of roles:
+  carrier / operator: R_I;
+  finite arithmetic metric: K;
+  relation-dependent dual state: u_N;
+  scalar observable: u_N^T K R_I(z).
+
+An exact AHVR intertwiner should preserve this matrix coefficient
+for every finite support I and every coefficient vector a_P.
+That is a finite-dimensional universal interface, not a
+P-specific guessed representation.
+
+135.7 RELATION-SENSITIVE ADMISSION CONTRACT
+
+The canonical sufficient admission is:
+  Relation(P) -> H_P is locally bounded near every z=n².
+
+Using the exact residue identity, this implies:
+  u_N^T K h_n=0 for all n.
+
+The finite feature-row separation then gives:
+  a_P=0.
+
+Equivalently, one may state:
+  Relation(P) -> u_N^T K R_I(z)=0
+on a nonempty open subset of the common meromorphic domain.
+The identity theorem then gives H_P identically zero and all
+square residues vanish.
+
+This is the direct PFA relation-sensitive admission. It is
+precisely the missing theorem, not a consequence of the
+finite Gram representation itself.
+
+135.8 TEN-OBLIGATION SUBSPINE — COMMON PFA / PNT DUAL STATE
+
+135.8.01 Define h_n as the all-natural P-functional tangent row.
+135.8.02 Prove PFunctional(I,P,h_n)=b_P(n-1).
+135.8.03 Construct the finite Gram inverse state u_N.
+135.8.04 Define the vector-valued square-pole resolvent R_I(z).
+135.8.05 Prove local normal convergence away from positive squares.
+135.8.06 Compute its vector residues -n²h_n.
+135.8.07 Prove H_P(z)=u_N^T K R_I(z).
+135.8.08 Prove M_P(s)=u_N^T K V_I(s) with the Mangoldt vector state.
+135.8.09 Compare all-natural PFA residue recovery with prime-power
+         PNT coefficient recovery.
+135.8.10 Formulate the common-carrier AHVR intertwiner and keep
+         relation-sensitive admission as the open provider.
+
+135.9 STATUS
+
+Derived on paper:
+  - exact PFA all-natural tangent rows;
+  - vector-valued meromorphic square-pole resolvent;
+  - exact finite Gram pairing H_P(z)=u_N^T K R_I(z);
+  - exact residue recovery from the same pairing;
+  - common finite dual state for PFA and PNT-DAI;
+  - precise distinction between all-natural PFA and Mangoldt support;
+  - P-independent vector resolvent suitable as a common AHVR target.
+
+Open:
+  - source-faithful Lean construction of R_I and its local normal convergence;
+  - common AHVR operator realization preserving the matrix coefficient;
+  - relation-sensitive local boundedness / annihilation under P(Z)=0;
+  - composition with the exact canonical OZDI receiver.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+No unconditional OZDI conclusion is claimed.
+
+Remaining WX endpoints: 8
