@@ -44,6 +44,10 @@ The analytic receiver is localized to one FDSN-detecting prime; see [Spine/SINGL
    theorem must connect those consequences to the P-functional
    receiver. No such adapter is currently proved.
 
+## Minimal RH input policy
+
+Only classical Riemann Hypothesis is retained as the active RH-type CX candidate, because the current coefficients use only rational-prime rows and derivatives of ζ_Q. Dirichlet GRH, nontrivial Dedekind extensions, Hecke GRH, automorphic GRH, zero-density, pair-correlation and function-field RH are dormant until an explicit coefficient adapter uses them. See [Spine/RH_INPUT_MINIMIZATION.md](Spine/RH_INPUT_MINIMIZATION.md). The existing all-field Dedekind RH library remains available as an optional provenance route to classical RH, but is not a required dependency of this target.
+
 ## Canonical source files
 
 - Spine/PULLED_SOURCE_REDUCTION.md — source reconciliation.
