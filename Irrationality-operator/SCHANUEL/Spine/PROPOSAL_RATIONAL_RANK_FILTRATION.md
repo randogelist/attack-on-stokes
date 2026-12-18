@@ -199,9 +199,10 @@ rank for exponentials of a Q-linearly independent algebraic tuple.
 Lindemann–Weierstrass supplies linear independence, but not the needed
 algebraic independence when n >= 2.
 
-S3. **FDSP2_RELATIVE_RANK** — determine whether the prime-derivation
-mechanism can be transported to a differential-algebraic setting with
-the correct constant field and a relative-rank conclusion over K_0.
+S3. **FDSN_ARITHMETICS / FDSP2_RELATIVE_RANK** — determine whether the
+prime-derivation mechanism of the canonical node `FDSN_ARITHMETICS` can be
+transported to a differential-algebraic setting with the correct constant
+field and a relative-rank conclusion over K_0.
 
 S4. **NUMERICAL_TRANSFER** — prove a specialization/rigidity result that
 transfers the functional relative-rank estimate to the prescribed tuple.
