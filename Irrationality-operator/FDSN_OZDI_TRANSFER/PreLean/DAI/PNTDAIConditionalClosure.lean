@@ -1,3 +1,4 @@
+import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.NumberTheory.LSeries.Injectivity
 import FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentAdapter
 import FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence
@@ -42,10 +43,10 @@ supplied. -/
 theorem dirichletCoeff_zero_of_PNT_DAI
     (D : PrincipalAHVRMomentData)
     (hReconstruction : PGradientMomentReconstruction D)
-    (hSummable : ∀ P : Poly,
+    (hSummable : ∀ P : CX01OZDI.Poly,
       LSeriesSummable (pGradientDirichletCoeff P) (2 : ℂ))
     (hPNT_DAI : PNT_DAI D)
-    (P : Poly) (hP : Relation P)
+    (P : CX01OZDI.Poly) (hP : Relation P)
     {n : ℕ} (hn : n ≠ 0) :
     pGradientDirichletCoeff P n = 0 := by
   have hAbscissa :
@@ -77,10 +78,10 @@ vanishing gives vanishing of the P-functional predecessor coefficient. -/
 theorem coefficient_zero_at_prime_of_PNT_DAI
     (D : PrincipalAHVRMomentData)
     (hReconstruction : PGradientMomentReconstruction D)
-    (hSummable : ∀ P : Poly,
+    (hSummable : ∀ P : CX01OZDI.Poly,
       LSeriesSummable (pGradientDirichletCoeff P) (2 : ℂ))
     (hPNT_DAI : PNT_DAI D)
-    (P : Poly) (hP : Relation P) (p : Nat.Primes) :
+    (P : CX01OZDI.Poly) (hP : Relation P) (p : Nat.Primes) :
     coefficient P (p.val - 1) = 0 := by
   have hDirichlet :=
     dirichletCoeff_zero_of_PNT_DAI
@@ -102,7 +103,7 @@ then finds a prime contradicting the coefficient vanishing. -/
 theorem ozdi_of_PNT_DAI
     (D : PrincipalAHVRMomentData)
     (hReconstruction : PGradientMomentReconstruction D)
-    (hSummable : ∀ P : Poly,
+    (hSummable : ∀ P : CX01OZDI.Poly,
       LSeriesSummable (pGradientDirichletCoeff P) (2 : ℂ))
     (hRows : PrimeRowsIndependent)
     (hPNT_DAI : PNT_DAI D) :
@@ -125,7 +126,7 @@ imply numerical odd-zeta algebraic independence. -/
 def PNT_DAI_OZDI_CONDITIONAL_CLOSURE : Prop :=
   ∀ (D : PrincipalAHVRMomentData),
     PGradientMomentReconstruction D →
-    (∀ P : Poly, LSeriesSummable (pGradientDirichletCoeff P) (2 : ℂ)) →
+    (∀ P : CX01OZDI.Poly, LSeriesSummable (pGradientDirichletCoeff P) (2 : ℂ)) →
     PrimeRowsIndependent →
     PNT_DAI D →
     _root_.OZDI.Statement
