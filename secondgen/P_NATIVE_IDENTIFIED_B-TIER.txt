@@ -2705,3 +2705,133 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+30. FINITE PRIME-ROW DETERMINANT CERTIFICATE
+================================================================================
+
+Section 29 proves that the prime-row vectors separate every nonzero
+finite coefficient vector. In a finite-dimensional coordinate space,
+this is equivalent to the existence of a finite invertible prime-row
+matrix.
+
+Fix finite I subset N x N, d=|I|. Define:
+  V_p = ( (-log p)^m/p^(2k+3) )_(k,m in I) in C^I.
+
+By Section 29:
+  [for all primes p, sum_(i in I)c_i V_p(i)=0] -> c=0.
+
+Therefore the annihilator of span{V_p : p prime} is {0}.
+Since C^I is finite-dimensional:
+  span_C{V_p : p prime}=C^I.
+
+Consequently there exist distinct primes p_1,...,p_d such that
+the d row vectors V_(p_r) form a basis. Equivalently:
+  det A_I != 0,
+where:
+  A_I[r,(k,m)] = (-log p_r)^m/p_r^(2k+3).
+
+This is a finite determinant certificate for each finite support I.
+
+30.1 GRADIENT RECOVERY
+
+For:
+  a_P=(partial_(k,m)P(Z))_(k,m in I),
+
+the prime coefficient values satisfy:
+  beta_P(p_r-1)=sum_(k,m in I)A_I[r,(k,m)]a_P(k,m).
+
+Thus:
+  b_P^prime = A_I a_P,
+and:
+  a_P=A_I^(-1)b_P^prime.
+
+The finite prime set depends only on I, not on P or its evaluated
+gradient. Once chosen, it recovers every gradient supported on I.
+
+30.2 MANGOLDT RECEIVER REDUCTION
+
+If M_P(s) is identically zero on Re(s)>1, Dirichlet uniqueness
+gives:
+  Lambda(n)beta_P(n)=0 for every n>=2.
+
+In particular:
+  beta_P(p_r)=0 for the selected finite primes p_r.
+
+Hence:
+  A_I a_P=0.
+Since det A_I !=0:
+  a_P=0.
+
+Thus the PNT-DAI -> OZDI conditional receiver can be organized
+around a finite prime-row determinant after the analytic
+Mangoldt-Dirichlet uniqueness step.
+
+30.3 EFFECTIVITY DISTINCTION
+
+The argument proves existence of a finite prime set for every
+finite coordinate support I. It does not provide:
+  - an explicit upper bound for max p_r;
+  - a condition-number bound for A_I;
+  - a uniform prime set across all supports I.
+
+An effective search can enumerate prime subsets and test exact
+nonvanishing only if the relevant entries are represented in a
+decidable exact field with an available equality procedure. The
+current zeta-gradient coefficients are not assumed to have such
+an effective representation.
+
+30.4 TEN-OBLIGATION SUBSPINE — FINITE PRIME CERTIFICATE
+
+30.4.01 PRIME ROW DEFINITION:
+  define V_p on the fixed finite support I.
+
+30.4.02 PRIME SEPARATION:
+  import Section 29's asymptotic theorem.
+
+30.4.03 TRIVIAL ANNIHILATOR:
+  prove the orthogonal complement of the prime-row span is zero.
+
+30.4.04 FULL SPAN:
+  conclude span_C{V_p}=C^I.
+
+30.4.05 BASIS EXTRACTION:
+  select d linearly independent prime rows.
+
+30.4.06 DETERMINANT:
+  express their independence as det A_I != 0.
+
+30.4.07 FINITE COEFFICIENT MAP:
+  identify b_P^prime=A_I a_P.
+
+30.4.08 INVERSE RECOVERY:
+  recover a_P=A_I^(-1)b_P^prime.
+
+30.4.09 MANGOLDT APPLICATION:
+  derive b_P(p_r)=0 from M_P=0.
+
+30.4.10 OZDI RECEIVER:
+  infer a_P=0 and contradict minimality of a nonzero relation.
+
+30.5 STATUS
+
+Complete on paper:
+  - finite prime-row spanning theorem;
+  - existence of a d-by-d invertible prime-row matrix;
+  - exact finite gradient recovery;
+  - reduction of the conditional PNT-DAI receiver to finitely many
+    prime rows after Dirichlet uniqueness.
+
+Open:
+  - Lean integration with the existing PrimeRowsIndependent contract;
+  - effective prime selection or determinant bounds, if required;
+  - relation-sensitive Mangoldt admission P(Z)=0 -> M_P=0.
+
+This does not prove the admission hypothesis and does not by itself
+prove OZDI unconditionally.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 2
