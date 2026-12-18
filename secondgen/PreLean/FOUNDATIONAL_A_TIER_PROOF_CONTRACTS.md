@@ -210,3 +210,29 @@ Before native compilation, the source interfaces were statically reviewed and co
 Static source checks also confirmed the relevant pinned import paths for A3 matrix positive-definiteness, A7 FunProp, A9 iterated derivatives, and A6 infinite sums. The exact A4 `LSeries_iteratedDeriv` statement was inspected in the pinned source.
 
 This is a source-level pre-fix pass only. No Lean/Lake execution was performed; all syntax and elaboration remain unverified until the authorized native worker build.
+## Pre-fix round 2 — theorem-boundary and edge-case audit
+
+Second-pass corrections and clarifications:
+
+- A1: the general graded Euler target now requires each component to be homogeneous of its own degree, vanishes above total degree, and sums back to the original polynomial. The homogeneous theorem remains a direct Mathlib adapter.
+- A2: the analytic evaluation target now explicitly transports rational Bell coefficients through `algebraMap ℚ ℂ`. The recurrence, uniqueness theorem, and analytic jet theorem are separate obligations.
+- A3: the source now exposes the Gram expansion identity, feature injectivity, and strict positivity of weights as separate hypotheses. The Riesz coefficient vector is specified by the inverse Gram matrix.
+- A4: the exact pinned L-series derivative formula is retained with the sign `(-1)^m`; the constant-one zeta specialization remains separate.
+- A5: the unbounded-row condition is explicit, and the asymptotic decay lemma is isolated. The indexing is by distinct pairs `(α,m)`.
+- A6: repeated atom locations are explicitly allowed in the data, but residue statements must aggregate all weights at the same location. The disk majorant is uniform on `‖z‖≤r<1`.
+- A7: monomial test functions are actual continuous maps on `[0,1]`; moment annihilation and all-test annihilation are distinct propositions. The Stone–Weierstrass and Riesz measure adapter remain open.
+- A8: the sign convention remains `R(-z*t)` for the heat transform `R(w)=∫exp(-w*x)dμ(x)`. The scalar Laplace integral, finite atomic interchange, and measure-valued Fubini proof are separate layers.
+- A9: the resolvent family is now restricted to an open set and records both left and right inverse identities. The spectral majorant is uniform on compact subsets avoiding the spectrum.
+- A10: the tautological provider structure was removed. The module now contains only the finite-dimensional Jacobi-at-identity target; the trace-class Fredholm extension remains an explicit external API gap.
+
+Static source/API review:
+
+- A1 pinned EulerIdentity theorem signature was inspected.
+- A4 pinned `LSeries_iteratedDeriv` signature and `logMul` definition were inspected.
+- A3 matrix positive-definiteness import path exists in NativeMathlib433.
+- A6 infinite-sum import path exists in NativeMathlib433.
+- A7 continuous-map and FunProp import paths exist in NativeMathlib433.
+- A9 iterated-derivative and normed-algebra import paths exist in NativeMathlib433.
+- No trace-class Fredholm determinant API was identified; A10 is staged honestly at finite dimension.
+
+Round 2 is static preparation only. No Lean/Lake/kernel execution was performed, so no claim of elaboration or compilation is made.
