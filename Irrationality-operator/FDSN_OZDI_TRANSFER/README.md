@@ -44,6 +44,10 @@ The analytic receiver is localized to one FDSN-detecting prime; see [Spine/SINGL
    theorem must connect those consequences to the P-functional
    receiver. No such adapter is currently proved.
 
+## On-paper equivalence derivation
+
+The structural theorem is OZDI iff P-functional annihilation. Its proof uses minimal-degree gradient nonvanishing, the existing natural-index coefficient separation, ℓ¹ summability, and the exact square-boundary limit. The RH-dependent theorem remains CLASSICAL_RH -> PFA. Full FDSN_ARITHMETICS is not identified with numerical OZDI. See [Spine/ON_PAPER_EQUIVALENCE_DERIVATION.md](Spine/ON_PAPER_EQUIVALENCE_DERIVATION.md).
+
 ## Conditional equivalence and Lean endpoint map
 
 The on-paper structural equivalence is OZDI iff P-functional annihilation. The safe conditional target is classical RH implies OZDI. The proposed biconditional with FDSN_OZDI_TRANSFER is valid only when that name denotes the target-specific transfer package, not the full generic FDSN_ARITHMETICS endpoint. The anchored source/module map and proof obligations are recorded in [FDSN_OZDI_TRANSFER_B-TIER.txt](FDSN_OZDI_TRANSFER_B-TIER.txt).
