@@ -333,3 +333,23 @@ globs = [
   "FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosure",
   "FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck",
 ]
+
+
+# Corrected parent OZDI analytical-arithmetic closure.
+# This root uses RH <-> cofinal QQRH and the natural-index PFA receiver.
+# It deliberately excludes the experimental AHVR moment/prime-row adapters.
+# Opt-in only; defaultTargets remain unchanged.
+[[lean_lib]]
+name = "OZDIAnalyticalArithmeticClosure"
+srcDir = "../Irrationality-operator"
+roots = ["FDSN_OZDI_TRANSFER.PreLean.Framework.AdmissionCheck"]
+globs = [
+  "FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence",
+  "FDSN_OZDI_TRANSFER.PreLean.Spine.RHInterface",
+  "FDSN_OZDI_TRANSFER.PreLean.Spine.SelectedAXInputs",
+  "FDSN_OZDI_TRANSFER.PreLean.main",
+  "FDSN_OZDI_TRANSFER.PreLean.AX_main",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.AnalyticalArithmeticClosure",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.main",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.AdmissionCheck",
+]
