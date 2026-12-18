@@ -390,3 +390,15 @@ globs = [
   "FDSN_OZDI_TRANSFER.PreLean.DAI.JointPrimeRows",
   "FDSN_OZDI_TRANSFER.PreLean.DAI.JointClosure",
 ]
+
+
+# Opt-in independent converse, projections and post-closure compositions.
+[[lean_lib]]
+name = "PNTDAIOZDIFutureEndpoints"
+srcDir = "../Irrationality-operator"
+roots = ["FDSN_OZDI_TRANSFER.PreLean.DAI.JointConverseCore", "FDSN_OZDI_TRANSFER.PreLean.DAI.JointProjections", "FDSN_OZDI_TRANSFER.PreLean.DAI.JointConsequences"]
+globs = [
+  "FDSN_OZDI_TRANSFER.PreLean.DAI.JointConverseCore",
+  "FDSN_OZDI_TRANSFER.PreLean.DAI.JointProjections",
+  "FDSN_OZDI_TRANSFER.PreLean.DAI.JointConsequences",
+]
