@@ -58,44 +58,12 @@ theorem gramQuadratic_nonneg (N : ℕ) (I : Finset (ℕ × ℕ))
   intro n hn
   exact mul_nonneg (weight_nonneg n) (sq_nonneg _)
 
-/-- The diagonal entries of the finite GP Gram kernel are nonnegative. -/
-theorem gramFinite_self_nonneg (N : ℕ) (α : ℕ × ℕ) :
-    0 ≤ gramFinite N α α := by
-  unfold gramFinite
-  apply Finset.sum_nonneg
-  intro n hn
-  have hs := sq_nonneg (feature α.1 α.2 n)
-  simpa only [pow_two, mul_assoc] using
-    (mul_nonneg (weight_nonneg n) hs)
-
 /-- The finite GP Gram kernel is symmetric. -/
 theorem gramFinite_symm (N : ℕ) (α β : ℕ × ℕ) :
     gramFinite N α β = gramFinite N β α := by
   unfold gramFinite
   apply Finset.sum_congr rfl
   intro n hn
-  ring
-
-/-- Complex-bilinear finite GP Gram pairing. The coefficients are not
-conjugated, matching the complex-linear tangent convention of PFunctional. -/
-def gramPairing (N : ℕ) (I : Finset (ℕ × ℕ))
-    (a b : ℕ × ℕ → ℂ) : ℂ :=
-  ∑ α ∈ I, ∑ β ∈ I,
-    a α * b β * (gramFinite N α β : ℂ)
-
-/-- The finite GP Gram pairing is symmetric in its two arguments. -/
-theorem gramPairing_symm (N : ℕ) (I : Finset (ℕ × ℕ))
-    (a b : ℕ × ℕ → ℂ) :
-    gramPairing N I a b = gramPairing N I b a := by
-  classical
-  unfold gramPairing
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro α hα
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro β hβ
-  rw [gramFinite_symm]
   ring
 
 end Secondgen.GP
