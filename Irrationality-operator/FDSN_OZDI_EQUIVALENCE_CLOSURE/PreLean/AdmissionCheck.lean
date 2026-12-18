@@ -61,3 +61,5 @@ and conditional point-specialization interface.
 
 #check FDSNOZDIFaithfulSpecialization.FullFDSN_OZDI_EQUIVALENCE_CONDITION
 #check FDSNOZDIFaithfulSpecialization.fullRelativeFDSN_iff_PFA_OZDI_under_condition
+
+#check FDSNOZDIFaithfulSpecialization.FDSP2BoundaryFaithfulSpecialization
