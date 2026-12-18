@@ -228,3 +228,65 @@ the T_t orbit of a polynomial relation. In particular:
 
 No endpoint is promoted. The sole WX remains numerical evaluation
 faithfulness, now with character-orbit rigidity as a candidate route.
+
+## 8. Orbit Taylor coefficients: exact formula and limitation
+
+Let A f(n)=-(log n)f(n). For the generators
+
+  a_(k,m)(n)=(-log n)^m/n^(2*k+3),
+
+we have exactly
+
+  A(a_(k,m)) = a_(k,m+1).
+
+Define the polynomial derivation δ on the abstract polynomial algebra by
+
+  δ(X_(k,m)) = X_(k,m+1),
+
+extended by the Leibniz rule and rational linearity. For a finite polynomial
+P and its character orbit G_P(t)=χ₀(T_t P(a)), differentiation under the
+absolutely convergent sums gives
+
+  G_P^(r)(0) = χ₀((δ^r P)(a))
+
+for every fixed finite r. More generally, G_P is holomorphic on a
+neighborhood of t=0, and its Taylor series is
+
+  G_P(t)=sum_(r>=0) χ₀((δ^r P)(a)) t^r/r!.
+
+The local convergence follows because the finitely many generators in P
+have Dirichlet series absolutely convergent on Re(t)>-2, and finite
+products preserve this property.
+
+**Important limitation:** a relation G_P(0)=0 gives only the r=0 Taylor
+coefficient. It does not imply G_P^(r)(0)=0 for r>=1. Minimal total degree
+of P does not repair this: δ preserves total polynomial degree, so δP is
+not a lower-degree relation to which minimality can be applied.
+
+For example, the general analytic implication G(0)=0 => G≡0 is false
+(the function G(t)=t is a counterexample). The same logical gap remains
+for the special orbit G_P until a further arithmetic theorem is proved.
+
+Therefore the exact derivative formula is a structural reduction, not a
+proof of orbit rigidity. To use it, one must independently show that a
+hypothetical numerical relation forces all the values
+χ₀((δ^r P)(a)) to vanish, or find a different argument proving
+G_P(0) != 0. Neither conclusion follows from FDSN germ independence
+alone.
+
+## 9. Corrected singular obligation
+
+The proposed implication
+
+  G_P(0)=0 => G_P≡0
+
+must not be treated as an established consequence of the prime Euler
+commutator. It is precisely a special arithmetic rigidity assertion and
+may be as strong as OZDI. The valid reduced formulation is:
+
+  For every nonzero finite polynomial P over Q in the generators,
+  χ₀(P(a)) != 0.
+
+The orbit Taylor formula identifies the missing information as the
+nonvanishing of the constant coefficient of this particular holomorphic
+orbit. It does not propagate that coefficient to higher orders.
