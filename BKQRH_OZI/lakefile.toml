@@ -133,7 +133,11 @@ globs = ["BKQRH_DUAL_HB.main", "BKQRH_DUAL_HB.Spine.B01_NativeReceiver", "BKQRH_
 [[lean_lib]]
 name = "FDSN_OZDI_TRANSFER_PreLean"
 srcDir = "../Irrationality-operator"
-roots = ["FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalAdmissionCheck"]
+roots = [
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalAdmissionCheck",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.GSOConditionalClosure",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.main",
+]
 globs = [
   "FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence",
   "FDSN_OZDI_TRANSFER.PreLean.Spine.RHInterface",
@@ -143,6 +147,9 @@ globs = [
   "FDSN_OZDI_TRANSFER.PreLean.Framework.CXArithmeticRemainders",
   "FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalArithmeticClosure",
   "FDSN_OZDI_TRANSFER.PreLean.Framework.ConditionalAdmissionCheck",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.AnalyticalArithmeticClosure",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.GSOConditionalClosure",
+  "FDSN_OZDI_TRANSFER.PreLean.Framework.main",
 ]
 
 # FDSN_OZDI_PRIME_LIFT: prime-derivation adapter for OZDI.
