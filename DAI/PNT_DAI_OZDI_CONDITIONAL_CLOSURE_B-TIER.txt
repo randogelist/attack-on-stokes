@@ -2844,3 +2844,32 @@ identification and the corresponding uniform hypotheses. The current
 AM128-G/U/R register does not yet provide this identification.
 
 Remaining WX endpoints: 3
+
+
+## 38. Exact AHVR shifted-channel adapter and Montgomery scope correction
+
+The pinned AHVRPrimeMoments source proves primePowerMoment absolute
+summability and its iterated Euler-germ derivative identity for every
+complex s with Re(s)>1. Therefore the PNT-DAI transform is exactly
+  M_P(s)=sum_(k,m) a_(k,m)(-1)^m
+       primePowerMoment(principal,m,s+2k+3)
+  =sum_(n>=2)Lambda(n)b_P(n-1)n^(-s).
+This is an exact finite shifted-channel arithmetic identity. It does not
+require AM128 or the Montgomery maximal PNT.
+
+The principal AHVR zero-counting theorem remains a fixed-test weak limit
+against f in C_c(R,R), centered on 2+it. The missing bridge is to identify
+the shifted P-dependent channel combination with an admissible zero-side
+test and then prove the PFA local boundedness at every positive square.
+The current prime-power transform alone does not provide that square-pole
+boundary estimate.
+
+Correction: ordinary Montgomery's maximal envelope is not needed for
+absolute convergence or fixed-P tail control in Re(s)>1; elementary
+Mangoldt bounds suffice. Its useful possible role is uniformity over a
+family of P-dependent tests. The graded AM128 route could potentially
+provide such uniformity, but only after an exact grade/shift/test adapter
+and closure of AM128-G/U/R. The homogenized relation-gradient zero pairing
+is not yet identified with the actual AM128 multiplier M0(c).
+
+Remaining WX endpoints: 3
