@@ -9790,3 +9790,43 @@ lattice, the AM128 explicit-formula remainder, or relation-sensitive
 vanishing F_P(2j)=0. No endpoint is closed.
 
 Remaining WX endpoints: 8
+
+================================================================================
+90. SOLOBOLO–AHVRPNT FINITE TEST TRANSFER — EXPLICIT RATIONAL KERNELS
+================================================================================
+
+The SOLOBOLO Fourier–Laplace Gram has explicit kernels
+  Fhat_(r,a,n)(gamma)
+    =(r+1)!/[sqrt((2r+2)!)*(a+n/2+i gamma)^(r+2)].
+For fixed r,a,n, their real and imaginary parts decay as
+O(|gamma|^(-r-2)). The AHVR zero-count estimate N(T)=O(T log T)
+therefore gives the absolutely convergent zero-side tail
+  sum_(|gamma|>T) multiplicity(gamma)|Fhat_(r,a,n)(gamma)|
+    =O_(r,a,n)(T^(-r-1)log T).
+
+Smooth compact cutoffs chi_T(gamma)=chi(gamma/T) produce real tests
+in C_c(R,R). The existing AHVR weak limit applies to each fixed cutoff,
+and the zero-side limit T->infinity is justified by the displayed
+tail estimate.
+
+The missing uniformity is on the prime side:
+  lim_(T->infinity) limsup_(X->infinity)
+    |primeStatistic(X,Fhat)-primeStatistic(X,chi_T Fhat)|=0.
+The existing BoundaryPrimeEstimate is compact-local and does not
+control this noncompact tail. A global-in-height bound on the
+approximate prime response is required.
+
+Even after cutoff removal, one must still prove the exact
+explicit-formula correction identity matching the resulting
+SOLOBOLO Gram to the P-dependent PFA square-pole functional.
+The two measures are not identified by the Fourier formula alone.
+
+This sharpens the nested provider obligation:
+  compact-test AHVR limit: available;
+  zero-side cutoff removal: derived;
+  prime-side uniform cutoff removal: open;
+  PFA square-pole identification: open.
+
+No endpoint is closed and no evidence is promoted.
+
+Remaining WX endpoints: 8
