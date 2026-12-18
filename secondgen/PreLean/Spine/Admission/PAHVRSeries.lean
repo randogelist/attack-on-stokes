@@ -28,13 +28,13 @@ theorem ahvr_hasSum (I : Finset Index) (p : Poly) (s : ℂ) (hs : -2 < s.re) :
   intro n
   have hn : ((n + 1 : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.succ_ne_zero n)
   have hw := shifted_term i.1 i.2 0 n
-  rw [pow_zero, mul_one, Nat.add_zero, LSeries.term_of_ne_zero (Nat.succ_ne_zero n)] at hw
+  rw [pow_zero, mul_one, LSeries.term_of_ne_zero (Nat.succ_ne_zero n)] at hw
   have ht : twistCoeff (1 : DirichletCharacter ℂ 1) (n + 1) =
       (ArithmeticFunction.vonMangoldt (n + 1) : ℂ) := by
     rw [twistCoeff, MulChar.one_apply (isUnit_of_subsingleton _), one_mul]
   rw [hw, LSeries.term_of_ne_zero (Nat.succ_ne_zero n), logWeightedCoeff, ht,
     Complex.cpow_add _ _ hn]
-  simp only [div_eq_mul_inv, mul_inv_rev]
+  simp only [Nat.succ_eq_add_one, Nat.add_zero, div_eq_mul_inv, mul_inv_rev]
   ac_rfl
 
 end Secondgen.Admission

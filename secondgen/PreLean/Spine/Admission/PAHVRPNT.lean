@@ -106,4 +106,22 @@ theorem exists_ahvr_nonzero_deriv {I : Finset Index} {p : Poly} (hp : SupportedO
   by_contra hr
   exact h ⟨r, (pFunctional_hasDerivAt hp _).deriv.trans_ne hr⟩
 
+open AHVR.PrimeReconstruction Filter
+open scoped Topology CompactlySupported
+
+/-- AHVR's principal prime-moment reconstruction on a finite family of test functions.
+The tests are chosen separately from the half-plane shifts above. -/
+theorem ahvr_zero_statistic_limit (I : Finset Index) (p : Poly)
+    (f : Index → C_c(ℝ, ℝ)) :
+    Tendsto (fun X : ℕ => PFunctional I p (fun i =>
+      (weightedStatistic (fun t =>
+        (primeMomentResponse (1 : DirichletCharacter ℂ 1) (width X) t).re) (f i) : ℂ)))
+      atTop (𝓝 (PFunctional I p (fun i =>
+        (zeroStatistic (1 : DirichletCharacter ℂ 1) (f i) : ℂ)))) := by
+  unfold PFunctional
+  refine tendsto_finsetSum I ?_
+  intro i _
+  exact tendsto_const_nhds.mul
+    (AHVR.principal_zeroCountingMeasure_from_primePowerMoments (f i)).ofReal
+
 end Secondgen.Admission
