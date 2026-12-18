@@ -114,3 +114,7 @@ on worker `leaner-e-01`.
   proves that a nonzero minimal-degree arithmetic polynomial relation has
   a nonzero evaluated gradient, while keeping FDSP tangent separation as a
   separate transversality obligation.
+
+- [FDSP_TANGENT_SEPARATION_CRITERION.md](FDSP_TANGENT_SEPARATION_CRITERION.md):
+  reduces P-functional detection on FDSP deformations to a finite Jacobian
+  rank condition or an explicit nonzero determinant minor.
