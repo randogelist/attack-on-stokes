@@ -67,8 +67,12 @@ constructed family.
 - `SchanuelTransfer.lean`: finite generated field and exact lower bound.
 - `Main.lean`: public endpoint assembly.
 
-The supporting modules under `PARTIAL_SCHANUEL` are reused without modifying
-their historical Ax-oriented endpoint. This package is opt-in and does not
+The analytic support layer is now extracted into the separate opt-in
+`FDSP2_ANALYTIC_FOUNDATION` library. The active target no longer imports any
+`PARTIAL_SCHANUEL.*` module or opens its legacy namespace. The extracted
+foundation preserves the same analytic arguments under the namespace
+`NumberTheory.FrontdoorSpecialisation2.AnalyticFoundation`; the older
+Ax-oriented package remains untouched. Both libraries are opt-in and do not
 change default Lake targets.
 
 ## Evidence boundary
