@@ -426,7 +426,7 @@ WX-08  Parent closure and formal integration:
 
 On-paper / exact identities:
 - finite P-gradient coefficient formula;
-- Dirichlet-series coefficient identity;
+- ordinary Dirichlet-series coefficient identity;
 - finite shifted von-Mangoldt moment identity;
 - damped logarithmic arithmetic measure;
 - its Fourier transform and test-function pairing;
@@ -451,7 +451,291 @@ Not established:
 No Lean compilation, worker submission, or A-Tier verification is
 claimed for this initial DAI B-Tier record.
 
-Remaining WX endpoints: 8
+## 14. CORRECTION — the shifted P-gradient is a vector of channels
+
+The finite P-gradient transform is
+  M_P(s) = sum_(k,m) a_(k,m)(P)(-1)^m M_m(s+lambda_k),
+  lambda_k := 2*k+3.
+
+This is a finite linear combination of shifted logarithmic
+von-Mangoldt moment channels. It is not one unshifted principal
+channel, and it must not be identified with the existing principal
+zeroStatistic by formal substitution.
+
+For each fixed k define the channel vector
+  V_(P,k)(s) :=
+    sum_m a_(k,m)(P)(-1)^m M_m(s+lambda_k).
+
+Then
+  M_P(s) = sum_k V_(P,k)(s).
+
+The correct spectral construction is therefore channelwise:
+- preserve the shift lambda_k;
+- preserve the derivative order m;
+- construct the analytic response for each (k,m);
+- only then apply the finite P-gradient coefficients a_(k,m)(P).
+
+A useful common coordinate is w=s+lambda_k. In this coordinate,
+the k-channel is evaluated at w, while its original s-coordinate is
+w-lambda_k. Consequently, the critical boundary for the k-channel
+occurs at Re(s)=1/2-lambda_k, not at Re(s)=1/2.
+
+For different k these are different horizontal lines in the common
+s-plane. They cannot all be placed on one critical line by a single
+choice of s. The spectral construction must retain this translation
+data.
+
+## 15. Derivative orders produce distributional spectral channels
+
+The AHVRPNT prime-power moments are logarithmic derivatives of the
+Euler response. At derivative order m, the corresponding analytic
+channel involves an m-th derivative of a logarithmic derivative.
+
+At a zero rho of the underlying completed function:
+- order m=0 has the usual simple-pole contribution of the logarithmic
+  derivative, hence an atomic zero-counting contribution after the
+  appropriate boundary limiting procedure;
+- order m>0 has a pole of order m+1 and generally produces a
+  distributional boundary contribution involving derivatives of
+  principal-value kernels and delta distributions.
+
+Therefore the P-gradient spectral limit need not be a positive
+measure. The natural target is a finite vector of distributions
+  (Z_(k,m))_(k,m in supp(grad P)),
+followed by
+  Z_P := sum_(k,m) a_(k,m)(P) Z_(k,m).
+
+The exact distributional boundary convention, signs, multiplicities,
+and normalization must be derived from the actual AHVRPrimeMoments
+and AHVRPrimeTaylor source. Do not infer them from the m=0 formula.
+
+This is a major reason not to force the P-gradient limit to equal the
+existing positive principal zero-counting measure.
+
+## 16. Exact arithmetic/Fourier pairing: hypotheses and convention
+
+Let
+  c_P(n) := Lambda(n) b_P(n-1), n>=2.
+Choose sigma in a half-plane where
+  sum_(n>=2) |c_P(n)| n^(-sigma) < infinity.
+
+Define the finite complex measure
+  mu_(P,sigma) := sum_(n>=2) c_P(n)n^(-sigma) delta_(log n).
+
+With
+  M_P(sigma+it) = sum_(n>=2)c_P(n)n^(-sigma) exp(-it log n),
+and
+  fhat(xi) = integral_R f(t) exp(-it xi) dt,
+Fubini gives, for f in L1(R) (hence for f in C_c(R)),
+  integral_R f(t) M_P(sigma+it) dt
+    = sum_(n>=2)c_P(n)n^(-sigma) fhat(log n).
+
+The proof is the absolute estimate
+  integral_R |f(t)| dt * sum_(n>=2)|c_P(n)|n^(-sigma) < infinity.
+
+This is the clean first Emperor-style continuous-frequency module:
+the continuous Fourier frequency is t and the arithmetic support is
+the discrete logarithmic set {log n}. It does not require relabelling
+log n by the existing T^3 PrimeIndex.
+
+For f in C_c(R), the Fourier transform fhat need not decay rapidly
+enough for arbitrary distributional limits. The finite-measure
+identity above is safe because of the sigma damping. Removing damping,
+or passing to the AHVR boundary, requires additional growth and tail
+estimates. Prefer Schwartz tests for the first distributional
+extension, then prove density/continuity in the precise test topology.
+
+## 17. AHVRPNT channel adapter: exact source-level plan
+
+The inspected AHVRPNT source defines:
+  primePowerMoment chi m w
+    = sum'_n LSeries.term(logWeightedCoeff chi m) w n,
+where
+  logWeightedCoeff chi m n
+    = Complex.log(n)^m * chi(n) * Lambda(n).
+
+It proves absolute convergence for Re(w)>1 and identifies the
+iterated derivative of the Euler germ with the corresponding
+primePowerMoment plus the explicit completion/pole correction.
+
+For each k, put lambda_k=2*k+3. The P-gradient channel at a common
+s is
+  V_(P,k)(s)
+    = sum_m a_(k,m)(P)(-1)^m M_m(s+lambda_k).
+
+The source adapter must use the actual argument
+  w = s+lambda_k
+in primePowerMoment and its Euler-germ identity. The finite sum over
+m is harmless once each moment is absolutely convergent. The finite
+sum over k is also harmless because the polynomial gradient has
+finite support.
+
+However, this only proves the arithmetic identity in the common
+right half-plane. It does not prove a zero-counting limit for the
+shifted channel. To obtain such a limit, one must:
+1. translate the response variable consistently by lambda_k;
+2. identify the corresponding translated zero set;
+3. apply the derivative-order distributional boundary formula;
+4. combine the finite channels only after their individual limits are
+   justified.
+
+The output may be a new P-dependent distribution Z_P. It equals the
+existing principal zeroStatistic only if a separate theorem proves
+that equality.
+
+## 18. Why the current weak-convergence theorem is not yet enough
+
+The principal AHVRPNT theorem gives, for each fixed
+  f in C_c(R),
+convergence of a particular real weighted statistic:
+  weightedStatistic(primeMomentResponse principal (width X), f)
+    -> zeroStatistic(principal,f).
+
+This theorem does not automatically give:
+- convergence for a P-dependent family of shifted responses;
+- convergence for complex-valued tests;
+- convergence for derivatives of the response;
+- convergence when the test depends on X;
+- convergence for noncompact Fourier kernels;
+- uniformity over the finite shifts as their support varies.
+
+The finite P-gradient support means only finitely many channels occur
+for a fixed P. It permits finite interchange after each channel's
+convergence is proved, but it does not supply those channel limits.
+
+A valid proof should first establish fixed-test convergence for every
+individual shifted derivative channel, then take the finite linear
+combination. If the eventual DAI theorem requires uniformity over P,
+a separate support-dependent or uniform finite-family estimate is
+needed.
+
+## 19. Resonance and logical-strength audit
+
+The generalized PNT must distinguish a phase's arithmetic mean from
+its irrationality.
+
+For a rational polynomial phase modulo one, the prime sum generally
+has a nonzero main term computed by a finite reduced-residue-class
+average. For an irrational polynomial phase, a qualitative
+equidistribution theorem may give zero mean under its stated
+hypotheses. A quantitative square-root error is a substantially
+stronger assertion and must be an explicit CX_PNT consequence or a
+separately proved estimate.
+
+Crucially, a theorem of the form
+  alpha notin Q -> twisted prime sum = o(X)
+does not prove alpha notin Q. It cannot alone rule out a polynomial
+relation P(Z)=0, because that relation makes the corresponding
+specialized phase rational (often zero). To obtain DAI, the framework
+needs a relation-sensitive contradiction: the P-dependent shifted
+spectral/boundary receiver must conflict with the nonzero arithmetic
+coefficient or resonance main term forced by the relation.
+
+Thus keep three results separate:
+  (i) phase PNT for already non-resonant phases;
+  (ii) exact resonance main-term formula for rational phases;
+  (iii) relation-sensitive P-admission that rules out the relevant
+       rational resonance in the target specialization.
+
+The third is the central DAI/OZDI-strength analytical obligation.
+It must not be silently included in (i) or assumed as a CX.
+
+## 20. Revised active WX register
+
+WX-01  RH-type to generalized differential-arithmetic PNT:
+        derive the uniform phase estimate from explicitly matched
+        RH-type coefficient systems.
+
+WX-02  KING/AHVR/AHVRPNT/HVR uniform transfer:
+        prove finite Gram identification and quantitative
+        arithmetic-to-spectral reconstruction.
+
+WX-03  Emperor continuous-frequency extension:
+        construct Schwartz/C_c^infty Fourier stages, the C_c LF
+        compatibility, and the exact damped arithmetic-measure pairing.
+
+WX-04  Shifted AHVRPNT channel construction:
+        construct the actual response for every finite shift
+        lambda_k=2*k+3 and logarithmic derivative order m.
+
+WX-05  Shifted zero-set translation:
+        identify the zero ordinates and translated horizontal
+        boundaries for each k-channel, with correct completion factors.
+
+WX-06  Distributional derivative-channel boundary:
+        derive the m-th order boundary distributions, including
+        principal-value terms, delta derivatives, signs and residues.
+
+WX-07  Spectral/statistical intertwining:
+        identify the finite P-gradient combination with the correct
+        P-dependent shifted spectral distribution.
+
+WX-08  Uniform convergence and tail control:
+        justify finite interchanges, Fourier truncation, support-stage
+        approximation, damping removal and all scale limits.
+
+WX-09  Relation-sensitive P-boundary admission:
+        derive local boundedness/annihilation at the canonical
+        P-functional squares from the conditional analytical framework
+        without assuming PFA/OZDI.
+
+WX-10  DAI parent closure and formal integration:
+        integrate the exact source donors, audit assumptions and prove
+        the resulting conditional theorem on authorized native workers.
+
+## 21. Revised derivation order
+
+1. Keep the canonical P-functional and coefficient definitions.
+2. Prove the finite shifted von-Mangoldt moment identity in the
+   absolute-convergence half-plane.
+3. Prove the damped logarithmic-measure Fourier pairing.
+4. Build the continuous-frequency Emperor module independently.
+5. Construct each shifted AHVRPNT response channel from its actual
+   primePowerMoment source.
+6. Translate the zero sets and determine the correct boundary line
+   for each channel.
+7. Derive the distributional limits for all derivative orders.
+8. Form the finite P-gradient spectral distribution.
+9. Prove the exact test-function intertwining and tail estimates.
+10. Derive relation-sensitive P-boundary admission.
+11. Compose the canonical P-functional receiver and the DAI
+    application.
+12. Prepare Lean formalization only after the on-paper obligations
+    have been discharged.
+
+## 22. Revised evidence boundary
+
+On-paper identities:
+- finite P-gradient coefficient formula;
+- ordinary Dirichlet-series coefficient identity;
+- finite shifted von-Mangoldt moment identity;
+- damped logarithmic arithmetic measure and its Fourier transform;
+- exact test-function pairing by Fubini in the absolute-convergence
+  half-plane;
+- P-functional square-pole residue formula under the canonical
+  normal-convergence hypotheses.
+
+Inspected source interfaces:
+- Emperor ANALYTICAL_EMPORER_IDENTITY in its existing T^3 scope;
+- AHVRPrimeMoments prime-power moment and Euler-germ derivative
+  identities;
+- AHVRPrimeTaylor ordered Taylor reconstruction;
+- AHVRPrimeGerm continuation;
+- AHVRPrimeResponse weightedStatistic and zeroStatistic.
+
+Not established:
+- generalized differential-arithmetic PNT from CX_PNT;
+- the C_c(R)/Schwartz Emperor extension;
+- the shifted P-gradient spectral channels;
+- their distributional boundary limits;
+- equality with the existing principal zeroStatistic;
+- relation-sensitive P-boundary admission;
+- DAI or OZDI from this chain.
+
+No Lean compilation, worker submission, or A-Tier verification is
+claimed for the present B-Tier development.
+
+Remaining WX endpoints: 10
 ## 14. BX CHILD — QQRH/AHVR diagonal zero-free window
 
 Related endpoint:
