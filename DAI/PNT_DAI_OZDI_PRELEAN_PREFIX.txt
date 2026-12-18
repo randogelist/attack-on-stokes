@@ -455,3 +455,39 @@ Do not count the prior sorryAx report as evidence of a finished proof. It must b
 Next gate: current-source build of Prefix04; inspect every diagnostic and `#print axioms` output. Prefix05 remains blocked until this passes.
 
 Remaining WX endpoints: UNKNOWN
+
+
+## Sixth prefix request — Prefix 04 filter and LSeries normalization repair
+
+Fifth prefix run:
+  workflow 50351887647
+  request pntdai-prefix-e01-fix5-20261218
+  source ac68293b8899d9cac41490301c31c5869b73aa09
+  exit 1 during Prefix04 conditional receiver.
+
+Exact remaining diagnostics:
+  `atTop` unknown;
+  `eventually_ge_atTop` unknown;
+  hzero had type LSeries f s = 0, while the event-level goal required LSeries f s = LSeries (fun _ => 0) s.
+
+Correction published in:
+  source commit cbd734f5b6f84d7b0759f9946ec03ffef342c106
+  file FDSN_OZDI_TRANSFER/PreLean/DAI/PNTDAIConditionalClosure.lean
+  changes:
+    - `open Filter` to resolve `atTop` and `eventually_ge_atTop`;
+    - `simpa only [pGradientVonMangoldtTransform, LSeries_zero] using hzero` to identify the zero Dirichlet series with zero.
+
+Sixth immutable request:
+  pntdai-prefix-e01-fix6-20261218
+  scheduler publication commit 2a73450d9fda2abefc58ecc1519b82acc7ad3a9c
+  source repository randogelist/attack-on-stokes
+  source commit cbd734f5b6f84d7b0759f9946ec03ffef342c106
+  package BKQRH_OZI
+  target +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefixCheck:leanArts
+  worker leaner-e-01
+
+Request readback matched the immutable binding. One-shot workflow lookup returned no run. State: SUBMITTED; QUEUED/RUNNING/FINISHED/exit/axiom audit UNKNOWN.
+
+The prior `sorryAx` diagnostics are retained as a warning until the corrected receiver compiles and a clean declaration-level axiom report is obtained. No promotion or proof claim is made.
+
+Remaining WX endpoints: UNKNOWN
