@@ -59,6 +59,11 @@ as a separate provider so no unproved field-extension lemma is hidden. -/
 def RelativeBaseChange : Prop :=
   FDSNEndpoint K B f ↔ RationalGermEndpoint K B f
 
+/-- Exact index identification of the numerical family with the
+canonical OZDI jet tuple. -/
+def NumericalFamilyIdentification : Prop :=
+  ∃ e : ι ≃ (ℕ × ℕ), ∀ i, x i = OZDI.jet (e i)
+
 /-- The selected germ family and numerical family have exactly the
 same rational polynomial relation ideal. -/
 def PolynomialRelationReflection : Prop :=
@@ -72,7 +77,8 @@ algebraic-independence transfer that must be proved. -/
 def FDSN_OZDI_FAITHFUL_SPECIALIZATION : Prop :=
   CoefficientBaseAlgebraic K B ∧
   RelativeBaseChange K B f ∧
-  PolynomialRelationReflection K f x
+  PolynomialRelationReflection K f x ∧
+  NumericalFamilyIdentification x
 
 /-- Relation reflection transfers rational algebraic independence
 between the selected germ family and its numerical specialization. -/
@@ -104,5 +110,38 @@ theorem conditionalEquivalence_of_CX
     (hCX : FDSN_OZDI_FAITHFUL_SPECIALIZATION K B f x) :
     ConditionalEquivalenceTarget K B f x := by
   exact fdsnEndpoint_iff_numerical K B f x hCX.2.1 hCX.2.2
+
+
+/-- The explicit numerical family identification transports
+algebraic independence between the selected index type and the
+canonical OZDI jet index. -/
+theorem numericalEndpoint_iff_OZDI
+    (hID : NumericalFamilyIdentification ι x) :
+    NumericalEndpoint x ↔ OZDI.Statement := by
+  obtain ⟨e, he⟩ := hID
+  constructor
+  · intro hx
+    have hx' : AlgebraicIndependent ℚ (fun j : ℕ × ℕ => x (e.symm j)) :=
+      hx.comp e.symm e.symm.injective
+    have hEq : (fun j : ℕ × ℕ => x (e.symm j)) = OZDI.jet := by
+      funext j
+      rw [he, e.apply_symm_apply]
+    exact hEq ▸ hx'
+  · intro hO
+    have hO' : AlgebraicIndependent ℚ (fun i : ι => OZDI.jet (e i)) :=
+      hO.comp e e.injective
+    have hEq : x = fun i : ι => OZDI.jet (e i) := by
+      funext i
+      exact he i
+    exact hEq ▸ hO'
+
+/-- The full specialization condition yields the exact FDSN-to-OZDI
+biconditional after the coefficient-base and relation-reflection
+transfers have been discharged. -/
+theorem fdsnEndpoint_iff_OZDI
+    (hCX : FDSN_OZDI_FAITHFUL_SPECIALIZATION K B f x) :
+    FDSNEndpoint K B f ↔ OZDI.Statement :=
+  (conditionalEquivalence_of_CX K B f x hCX).trans
+    (numericalEndpoint_iff_OZDI ι x hCX.2.2.2)
 
 end FDSNOZDIFaithfulSpecialization
