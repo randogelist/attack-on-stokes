@@ -1,0 +1,618 @@
+# P_NATIVE_IDENTIFIED — B-Tier Research Register
+Version: 1.0
+Repository: randogelist/attack-on-stokes
+Branch: main
+Target: P_NATIVE_IDENTIFIED
+Parent architecture: P_NATIVE_IDENTIFIED -> P_FUNCTIONAL_MANGOLDT_AHVR_COHERENCE -> EFSC
+Status: active B-Tier; no A-Tier claim
+
+## 0. Scope and evidence rules
+
+This file consolidates the on-paper derivations and open analytical obligations for the two-root architecture:
+
+  ROOT EDGE I:  P_NATIVE_IDENTIFIED
+  ROOT EDGE II: EXPLICIT_FORMULA_SPECTRAL_COHERENCE (EFSC)
+
+The ten numbered endpoints below form the proposed dependency spine. Each endpoint has a bounded subspine of at most ten obligations. Open obligations are explicitly enumerated rather than hidden inside broad endpoint names.
+
+Status vocabulary:
+  AX: exact identity / established mathematical anchor usable from this work.
+  CX: explicitly conjectural or conditional input.
+  WX: open on-paper obligation.
+  BX: complete on-paper derivation awaiting Lean verification.
+  Source-present: Lean source exists, but this register does not infer compilation.
+  Native-verified: only when an exact worker receipt is cited.
+
+Prepared source is not proof. A paper derivation is not a Lean kernel result. A conditional receiver does not prove its analytical hypotheses.
+
+No claim is made here that RH, GRC, Montgomery, or ordinary PNT alone implies relation-sensitive P-admission.
+
+## 1. Ten-endpoint spine
+
+  01 P_CANONICAL_RELATION_INTERFACE
+      |
+      v
+  02 GP_NATIVE_MEASURE_REALIZATION
+      |
+      v
+  03 GP_ZETA_MIXED_MOMENT_IDENTITY
+      |
+      v
+  04 GP_MOMENT_DETERMINACY
+      |
+      v
+  05 P_NATIVE_IDENTIFIED
+      |
+      v
+  06 PFA_SQUARE_POLE_RESIDUE_REALIZATION
+      |
+      v
+  07 P_MANGOLDT_WEIGHTED_PUSHFORWARD
+      |
+      v
+  08 P_BOHR_DIAGONAL_EXTRACTION
+      |
+      v
+  09 P_AHVR_ZERO_ORDINATE_JET_RECONSTRUCTION
+      |
+      v
+  10 P_DEPENDENT_TWO_VECTOR_AHVR_RESOLVENT_INTERTWINER
+
+Root edge I comprises 01–05. Root edge II comprises 06–10.
+The four theory families attach downstream of 10 through separate receiving adapters:
+  RH / QQRH; GRC; Montgomery; PNT.
+
+## 2. Endpoint 01 — P_CANONICAL_RELATION_INTERFACE
+
+Canonical coordinates:
+  Z_(k,m) = zeta^(m)(2k+3),  (k,m) in N x N.
+
+Finite polynomial ring:
+  Poly = MvPolynomial (N x N) Q.
+
+Evaluation:
+  evalP(P) = P(Z).
+
+Relation ideal:
+  I_Z = ker(evalP).
+
+Evaluated gradient:
+  a_(k,m)(P) = evalP(partial_(k,m) P).
+
+Finite P-functional:
+  PFunctional(I,P,h)
+    = sum_(i in I) a_i(P) h_i.
+
+Existing source:
+  secondgen/PreLean/Spine/Admission/PFunctional.lean
+  blob: 1ecda1ce071e8932344830359a1a01f4e6a07475
+
+Derived/source facts:
+  - relationIdeal is exactly the kernel of arithmetic evaluation;
+  - finite support is explicit through SupportedOn / FiniteRelation;
+  - PFunctional is additive and homogeneous in its tangent argument.
+
+Subspine:
+  01.1 Fix the canonical index and complex evaluation conventions.
+  01.2 Preserve finite polynomial support.
+  01.3 Define the evaluation homomorphism.
+  01.4 Define the relation ideal as its kernel.
+  01.5 Define evaluated formal partial derivatives.
+  01.6 Define the finite tangent pairing.
+  01.7 Prove additivity in the tangent.
+  01.8 Prove scalar homogeneity.
+  01.9 Prove the polynomial-path chain rule.
+  01.10 Audit compatibility with the OZDI canonical Poly / gradient types.
+
+Status:
+  Source-present for 01.1–01.8.
+  01.9 is an on-paper finite-dimensional chain-rule identity; Lean theorem pending.
+  01.10 is an adapter obligation, not assumed by namespace similarity.
+
+Classification: source-present / BX candidate for the elementary definitions and identities; no native verification claimed for the Secondgen package.
+
+## 3. Endpoint 02 — GP_NATIVE_MEASURE_REALIZATION
+
+Canonical measure:
+  Omega = [0,1] x [0,infinity)
+  mu_GP = sum_(N>=1) N^(-3) delta_(N^(-2), log N).
+
+Feature:
+  phi_(k,m)(N) = N^(-2k) (-log N)^m.
+
+Atomic weight:
+  w_N = N^(-3).
+
+Existing source:
+  secondgen/PreLean/Spine/Arithmetic/GPFiniteGram.lean
+  blob: 1ba93aa9584f97a049f522e5e96a639f51914c8f
+
+Derived facts:
+  - finite truncations of moments and Gram forms are defined;
+  - weights are nonnegative and strictly positive;
+  - finite Gram quadratic forms are nonnegative;
+  - finite Gram entries are symmetric.
+
+Subspine:
+  02.1 Define Omega and its Borel structure.
+  02.2 Define the atomic measure mu_GP.
+  02.3 Establish finiteness of total mass sum N^(-3).
+  02.4 Define the monomial feature family.
+  02.5 Establish measurability of every finite feature.
+  02.6 Establish integrability of each mixed feature.
+  02.7 Identify the atomic integral with the corresponding series.
+  02.8 Define finite Gram truncations.
+  02.9 Prove symmetry and positive semidefiniteness.
+  02.10 Establish the infinite Gram limit and strictness for finite feature families.
+
+Status:
+  Finite source covers weights, features, finite moments, finite Gram, PSD and symmetry.
+  Infinite moment convergence and strict Gram positivity are separate analytical obligations.
+  The paper dossier derives finite feature independence and eventual strict positivity, but the exact Lean adapter is pending.
+
+Classification: source-present finite layer; strict infinite endpoint is BX candidate / Lean pending.
+
+## 4. Endpoint 03 — GP_ZETA_MIXED_MOMENT_IDENTITY
+
+Exact identity:
+  integral t^k (-x)^m d mu_GP
+    = sum_(N>=1) (-log N)^m / N^(2k+3)
+    = zeta^(m)(2k+3).
+
+The total mass is zeta(3).
+
+Existing source document:
+  secondgen/PreLean/GP_ZETA_LSERIES_BRIDGE.md
+  blob: ae491064e34b35e86351794a1a736b23356a90bc
+
+Relevant Mathlib route recorded there:
+  riemannZeta_eq_tsum / zeta_eq_tsum_one_div_nat_cpow;
+  LSeries_iteratedDeriv;
+  LSeries.logMul;
+  LSeries_smul.
+
+Sign convention:
+  zeta^(m)(s) has Dirichlet coefficients (-log n)^m.
+  Therefore the GP mixed moment uses (-log N)^m directly.
+  Do not add a second (-1)^m factor outside zeta^(m).
+
+Subspine:
+  03.1 Prove convergence of sum N^(-3)(log N)^m.
+  03.2 Identify the atomic integral with the series.
+  03.3 Identify zeta with the constant-coefficient L-series on Re(s)>1.
+  03.4 Apply the iterated L-series derivative theorem.
+  03.5 Prove the iterated logMul coefficient formula.
+  03.6 Shift the exponent by 2k.
+  03.7 Specialize at s=3.
+  03.8 Reconcile real GP moments with complex zeta derivatives.
+  03.9 Verify all derivative sign conventions.
+  03.10 Package the mixed-moment identity for every finite coordinate set.
+
+Status:
+  Exact on-paper identity; source-inspected Mathlib route.
+  Lean adapter not yet compiled in Secondgen.
+
+Classification: BX candidate; Lean verification pending.
+
+## 5. Endpoint 04 — GP_MOMENT_DETERMINACY
+
+Paper source:
+  secondgen/PreLean/GP_MOMENT_DETERMINACY.md
+  blob: 95e0b931c5e1b44adb7f520cbb0a0eddc7cd95db
+
+On-paper result:
+  The full mixed moments determine mu_GP among finite positive Borel measures
+  on [0,1] x [0,infinity).
+
+Proof architecture:
+  - factorial upper bound for even log-coordinate moments;
+  - Hamburger Carleman determinacy for the log marginal;
+  - Carleman determinacy for every t-weighted log marginal;
+  - concentration on the countable log fibres;
+  - Hausdorff determinacy on [0,1] on each fibre;
+  - reconstruction of the unique joint measure.
+
+Subspine:
+  04.1 Establish the unimodal sum-versus-integral estimate.
+  04.2 Prove the factorial even-moment upper bound.
+  04.3 Prove divergence of the Carleman series.
+  04.4 Apply Hamburger Carleman to the x marginal.
+  04.5 Apply Carleman to each t-weighted x marginal.
+  04.6 Recover the x-marginal of a competing measure.
+  04.7 Prove concentration on x=log N fibres.
+  04.8 Recover each conditional t-fibre moment sequence.
+  04.9 Apply Hausdorff determinacy on [0,1].
+  04.10 Assemble joint-measure equality.
+
+Status:
+  Complete on-paper derivation subject to standard moment-determinacy theorem interfaces.
+  Lean formalization pending.
+  This does not identify an AHVR measure until a positive AHVR measure on the same domain with matching moments is constructed.
+
+Classification: BX; awaiting Lean verification.
+
+## 6. Endpoint 05 — P_NATIVE_IDENTIFIED
+
+Intended result:
+  Identify the native P-functional with the differential of polynomial evaluation
+  on the canonical GP moment coordinate vector, and construct its finite Gram/Riesz
+  representation from actual finite Gram data.
+
+Directional derivative identity:
+  PFunctional(P,h)
+    = d/d epsilon [P(Z + epsilon h)] at epsilon=0.
+
+Existing source document:
+  secondgen/PreLean/P_ADMISSION_DIRECTIONAL_DERIVATIVE.md
+  blob: 3a9d6ca291976b69dc44687ee5740282a75fc5f8
+
+Existing structure:
+  secondgen/PreLean/Spine/Admission/PAdmissionNode.lean
+  blob: f86bda6f647519a154716e1dcfefb4ed7d11be63
+
+Critical limitation:
+  PAdmissionNode is witness-carrying. Positivity, Riesz coefficients and Gram
+  representation are fields supplied to the structure. Its accessor theorem
+  returns the supplied equality; it does not construct an inverse-Gram vector.
+
+Subspine:
+  05.1 Prove the finite polynomial-path chain rule in Lean.
+  05.2 Restrict the gradient sum exactly to SupportedOn I.
+  05.3 Expand gramQuadratic as c^T K c.
+  05.4 Establish strict positivity of the selected finite Gram matrix.
+  05.5 Prove matrix invertibility from strict positivity.
+  05.6 Construct the inverse-Gram Riesz coefficient vector.
+  05.7 Prove the Gram representation equality from the construction.
+  05.8 Replace arbitrary witness fields with constructor outputs.
+  05.9 Reconcile the complex-linear P-functional with the real positive Gram pairing.
+  05.10 Compose the native identification theorem.
+
+Status:
+  WX. The current structure is not a constructive admission theorem.
+  The finite product-Jacobian argument is not the native FDSP2 one-parameter family.
+  Numerical relation persistence remains a separate obstruction.
+
+Classification: active WX endpoint.
+
+## 7. Endpoint 06 — PFA_SQUARE_POLE_RESIDUE_REALIZATION
+
+Definitions:
+  beta_P(n) = b_P(n-1)
+  H_P(z) = sum_(n>=1) beta_P(n)/(1-z/n^2).
+
+Exact residue:
+  Res_(z=n^2) H_P(z) = -n^2 beta_P(n).
+
+The P-gradient coefficient is
+  beta_P(n)
+    = sum_(k,m) a_(k,m)(P) (-log n)^m / n^(2k+3).
+
+The corresponding SOLOBOLO Gram-tail increment is
+  beta_P(N+1)
+    = sum_(k,m) a_(k,m)
+        [partial_s^m (G_s(N)-G_s(N+1))]_(s=2k+3),
+  G_s(N)=sum_(n>=N+1)n^(-s).
+
+Subspine:
+  06.1 Establish absolute convergence of H_P for |z|<1.
+  06.2 Expand its geometric kernel.
+  06.3 Identify its even-shift generating coefficients.
+  06.4 Compute the residue at each positive square.
+  06.5 Prove the residue equals -n^2 beta_P(n).
+  06.6 Identify beta_P with the derivative Gram-tail increment.
+  06.7 Preserve the all-natural support, including non-prime powers.
+  06.8 Derive the two-vector arithmetic resolvent representation.
+  06.9 Verify complex coefficient conventions.
+  06.10 Separate PFA vanishing from the relation-sensitive admission premise.
+
+Status:
+  Exact on-paper identities recorded in DAI/RH_AHVR_GP_SQUARE_POLE_CLOSURE_B-TIER.txt.
+  No Lean verification claimed for this endpoint.
+
+Classification: BX candidate; Lean verification pending.
+
+## 8. Endpoint 07 — P_MANGOLDT_WEIGHTED_PUSHFORWARD
+
+Define the atomic all-natural PFA measure:
+  mu_P = sum_(n>=1) beta_P(n) delta_(1/n^2).
+
+Define T(x)=-1/2 log x and the Mangoldt-weighted pushforward:
+  nu_P = sum_(n>=2) Lambda(n) beta_P(n) delta_(log n).
+
+This is atomic weighting followed by pushforward, not Dirichlet convolution.
+
+Then:
+  M_P(s) = integral exp(-s t) d nu_P(t)
+         = sum_(n>=2) Lambda(n) beta_P(n)n^(-s).
+
+Using beta_P(n)=-Res_(z=n^2)H_P(z)/n^2:
+  M_P(s)
+    = -sum_(n>=2) Lambda(n)n^(-s-2)
+        Res_(z=n^2) H_P(z).
+
+Subspine:
+  07.1 Define the signed/complex atomic measure mu_P.
+  07.2 Define the atomwise Mangoldt weighting.
+  07.3 Define the logarithmic pushforward T.
+  07.4 Prove the Laplace-transform formula.
+  07.5 Derive the square-pole residue formula.
+  07.6 Derive the residue-to-Mangoldt identity.
+  07.7 Establish absolute convergence on Re(s)>1 under the finite P coefficient bounds.
+  07.8 Keep all-natural support distinct from prime-power support.
+  07.9 Record the exact shifted AHVR primePowerMoment identity.
+  07.10 Prove the consumer adapter against the pinned AHVRPrimeMoments source.
+
+Status:
+  Arithmetic pushforward and residue identities are derived on paper.
+  The pinned AHVR source gives the shifted primePowerMoment series identity.
+  Consumer integration and spectral transfer remain separate.
+
+Classification: BX candidate for the arithmetic identities; AHVR consumer adapter pending.
+
+## 9. Endpoint 08 — P_BOHR_DIAGONAL_EXTRACTION
+
+Let:
+  B_P(w)=sum_(n>=1) beta_P(n)n^(-w),
+  D_Lambda(w)=sum_(n>=2) Lambda(n)n^(-w).
+
+For Re(s)>2:
+  M_P(s)
+    = lim_(T->infinity) (1/(2T))
+        integral_(-T)^T
+          B_P(s/2+it) D_Lambda(s/2-it) dt.
+
+Reason:
+  Expand both absolutely convergent Dirichlet series.
+  The mean of exp(it log(m/n)) tends to zero unless m=n.
+  The diagonal m=n is exactly Lambda(n) beta_P(n)n^(-s).
+
+Subspine:
+  08.1 Prove absolute convergence of B_P(s/2+it).
+  08.2 Prove absolute convergence of D_Lambda(s/2-it).
+  08.3 Establish absolute convergence of the double coefficient series.
+  08.4 Evaluate the finite-T oscillatory mean.
+  08.5 Prove the off-diagonal mean tends to zero.
+  08.6 Dominate the double sum uniformly in T.
+  08.7 Pass the limit through the double sum.
+  08.8 Identify the diagonal coefficient.
+  08.9 State the exact half-plane Re(s)>2.
+  08.10 Derive character-twisted and Hecke-coefficient variants only with their own convergence hypotheses.
+
+Status:
+  Derived on paper for Re(s)>2.
+  Lean proof and any twisted generalization pending.
+
+Classification: BX candidate; Lean verification pending.
+
+## 10. Endpoint 09 — P_AHVR_ZERO_ORDINATE_JET_RECONSTRUCTION
+
+For the principal AHVR CharacterWitness, the xi completion has a zero-ordinate
+resolvent representation.
+
+Let:
+  A(a)=Xi(1/2+a)^2 / Xi(3/2)^2,
+  Q_1(a)=sum_i 1/(a^2+gamma_i^2).
+
+The source ODE gives:
+  A'(a)=2a Q_1(a) A(a),
+  Xi'(s)/Xi(s)=(s-1/2)Q_1(s-1/2), for real s>1.
+
+Define:
+  q_r(a)=d^(r-1)/da^(r-1) [a Q_1(a)].
+
+Then:
+  Xi^(r)(s)/Xi(s)=B_r(q_1,...,q_r),
+where B_r is the complete exponential Bell polynomial.
+
+Using:
+  Xi(s)=1/2*s*(s-1)*pi^(-s/2)*Gamma(s/2)*zeta(s),
+every zeta derivative on s>1 is a finite expression in Xi, Gamma factors
+and the AHVR zero-ordinate jets.
+
+Consequently every scalar PFA even-shift moment F_P(2j) has an AHVR
+zero-ordinate jet representation.
+
+Subspine:
+  09.1 Establish the principal CharacterWitness amplitude identity.
+  09.2 Establish the zero-ordinate ODE.
+  09.3 Justify termwise differentiation by reference summability.
+  09.4 Derive q_r for every finite derivative order.
+  09.5 Prove the Bell-polynomial derivative formula.
+  09.6 Apply the exact xi completion identity.
+  09.7 Derive the zeta derivative reconstruction.
+  09.8 Insert the finite P-gradient coefficients.
+  09.9 Establish uniform bounds along the fixed finite P shift orbit.
+  09.10 Preserve the distinction between scalar moment representation and relation-sensitive vanishing.
+
+Status:
+  On-paper zero-ordinate representation derived from the principal CharacterWitness source.
+  This does not imply F_P(2j)=0 or square-pole admission.
+
+Classification: BX candidate; Lean/source integration audit pending.
+
+## 11. Endpoint 10 — P_DEPENDENT_TWO_VECTOR_AHVR_RESOLVENT_INTERTWINER
+
+Target:
+  H_P(z)=C_P(z)+<u_P, R_AHVR(z) v_P>,
+or an absolutely convergent finite/continuous combination of such cross-resolvents.
+
+The two-vector form is necessary because PFA coefficients are generally complex.
+A positive diagonal vector-state representation is not automatically sufficient.
+
+The arithmetic PFA operator has eigenvalues 1/n^2.
+The AHVR reference Gram operator has eigenvalues
+  1/((gamma_i-tau)^2+a^2).
+No literal operator similarity is established or assumed.
+
+The correction C_P must account for:
+  Gamma factors; poles; trivial zeros; normalization; contour/boundary terms.
+
+Subspine:
+  10.1 Specify the PFA two-vector Hilbert-space realization.
+  10.2 Specify the actual AHVR occurrence space and resolvent.
+  10.3 Construct the P-dependent right vector v_P.
+  10.4 Construct the P-dependent left functional/vector u_P.
+  10.5 Derive the exact spectral kernel from the explicit formula.
+  10.6 Compute Gamma-factor corrections.
+  10.7 Compute pole and trivial-zero corrections.
+  10.8 Prove absolute convergence of the cross-resolvent expansion.
+  10.9 Prove equality with H_P(z) on a common open domain.
+  10.10 Extend by analytic continuation and identify boundary behavior at positive squares.
+
+Status:
+  WX. This is the principal open EFSC endpoint.
+  The fixed-test AHVR zero-counting theorem does not establish arbitrary P-dependent complex tests, moving tests, noncompact kernels or this cross-resolvent identity.
+
+Classification: active WX endpoint.
+
+## 12. Four theory-family receiving branches
+
+These are separate adapters downstream of endpoint 10. They are not included as assumptions in endpoints 01–10.
+
+### 12A. RH / QQRH receiving branch
+  R1. Identify the exact completed zeta zero divisor.
+  R2. State the selected RH/QQRH input explicitly as CX when assumed.
+  R3. Transfer zero locations to the AHVR resolvent parameter.
+  R4. Prove translated divisor separation.
+  R5. Control poles and residues.
+  R6. Establish resolvent continuation in the required domain.
+  R7. Preserve multiplicities.
+  R8. Establish uniformity on the P-dependent test family.
+  R9. Compare with the square-pole PFA boundary.
+  R10. State the resulting RH-conditional receiver.
+
+### 12B. GRC receiving branch
+  G1. Specify the automorphic representation and coefficient field.
+  G2. Specify local Euler factors.
+  G3. Define the prime-power coefficient measure.
+  G4. Identify Satake parameters and normalization.
+  G5. Establish the automorphic logarithmic-derivative moment identity.
+  G6. Construct the corresponding spectral measure.
+  G7. Prove the test-function intertwiner.
+  G8. Preserve character/conductor data.
+  G9. State the exact GRC input as CX if conjectural.
+  G10. Derive the GRC-conditional EFSC receiver.
+
+### 12C. Montgomery receiving branch
+  M1. Specify the pair-correlation test class.
+  M2. Identify the zero-packet measure.
+  M3. Derive the finite spectral Gram pairing.
+  M4. Establish the exact P-gradient test identification.
+  M5. Prove uniformity over finite P supports.
+  M6. Bound packet truncation errors.
+  M7. Bound explicit-formula tails.
+  M8. Preserve complex coefficients and shifts.
+  M9. Separate ordinary Montgomery from any stronger graded input.
+  M10. Derive the Montgomery-conditional EFSC receiver.
+
+### 12D. PNT receiving branch
+  N1. Specify the von-Mangoldt summatory function.
+  N2. Establish the exact Mellin/Laplace transform.
+  N3. Identify the pole at s=1 and its residue.
+  N4. Compute Gamma and trivial-zero corrections.
+  N5. Establish the contour shift.
+  N6. Bound the zero sum.
+  N7. Bound the remaining contour.
+  N8. Derive the prime-counting main term.
+  N9. State the error term and its hypotheses.
+  N10. Derive the PNT-conditional EFSC receiver.
+
+These branches may reuse endpoints 06–10 but must not identify different coefficient measures without a proved intertwiner.
+
+## 13. Separate downstream OZDI admission
+
+The ten-endpoint native/spectral spine does not itself prove OZDI.
+
+The common downstream admission remains:
+
+  Relation(P) -> H_P vanishing
+or
+  Relation(P) -> M_P vanishing.
+
+Either vanishing, together with the corresponding coefficient reconstruction and finite prime/natural-row separation, gives the evaluated gradient zero. A minimal-degree relation then yields the contradiction.
+
+Open subspine:
+  A1. Specify the exact relation class.
+  A2. Specify the PFA or Mangoldt transform to be annihilated.
+  A3. Derive relation-sensitive vanishing independently.
+  A4. Establish uniformity over the finite P support.
+  A5. Preserve the correct all-natural / prime-power support.
+  A6. Apply the relevant coefficient uniqueness theorem.
+  A7. Apply finite row separation.
+  A8. Invoke the minimal-relation gradient lemma.
+  A9. Compose the OZDI receiver.
+  A10. Audit all explicit CX assumptions and formal dependencies.
+
+This is not silently folded into EFSC endpoint 10.
+
+## 14. Sign and normalization firewall
+
+Canonical all-natural coefficient:
+  beta_P(n) = sum_(k,m) a_(k,m)(P)(-log n)^m/n^(2k+3).
+
+All-natural Dirichlet transform:
+  F_P(s) = sum_n beta_P(n)n^(-s)
+         = sum_(k,m) a_(k,m)(P) zeta^(m)(s+2k+3).
+
+Mangoldt transform:
+  M_P(s) = sum_(n>=2) Lambda(n) beta_P(n)n^(-s)
+         = sum_(k,m) a_(k,m)(P)(-1)^m M_m(s+2k+3),
+  where M_m(w)=sum_n Lambda(n)(log n)^m n^(-w).
+
+Do not conflate:
+  - all-natural support with prime-power support;
+  - GP positive measure with AHVR zero-counting measure;
+  - positive diagonal resolvent with complex two-vector cross-resolvent;
+  - fixed-test weak convergence with P-dependent moving-test convergence;
+  - ordinary Montgomery with a graded uniform theorem;
+  - numerical relation at one point with relation persistence along a deformation.
+
+## 15. Current open-obligation register
+
+Active top-level WX endpoints in this target:
+  WX-05: P_NATIVE_IDENTIFIED constructive Gram/Riesz composition.
+  WX-10: P_DEPENDENT_TWO_VECTOR_AHVR_RESOLVENT_INTERTWINER.
+
+The numbered subspines under these endpoints remain child obligations and are not double-counted as independent parent WX endpoints.
+
+Important child frontiers:
+  - strict infinite Gram / finite cutoff integration;
+  - constructive inverse-Gram Riesz vector;
+  - AHVR shifted-channel spectral kernel;
+  - P-dependent two-vector construction;
+  - Gamma/pole/trivial-zero corrections;
+  - uniform convergence and analytic continuation;
+  - relation-sensitive P-admission, tracked separately downstream.
+
+The GP measure determinacy, PFA residue identities, Mangoldt pushforward, Bohr diagonal extraction and principal AHVR scalar zero-ordinate jet representation are on-paper derivations, not native Lean verification.
+
+## 16. Evidence and status
+
+Inspected source anchors:
+  secondgen/PreLean/Spine/Admission/PFunctional.lean
+  secondgen/PreLean/Spine/Arithmetic/GPFiniteGram.lean
+  secondgen/PreLean/Spine/Admission/PAdmissionNode.lean
+  secondgen/PreLean/GP_MOMENT_DETERMINACY.md
+  secondgen/PreLean/GP_ZETA_LSERIES_BRIDGE.md
+  secondgen/PreLean/P_ADMISSION_DIRECTIONAL_DERIVATIVE.md
+  secondgen/PreLean/FDSP_TANGENT_SEPARATION_CRITERION.md
+  secondgen/PreLean/P_RELATION_PERSISTENCE_OBSTRUCTION.md
+  DAI/RH_AHVR_GP_SQUARE_POLE_CLOSURE_B-TIER.txt
+  DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt
+  Irrationality-operator/FDSN_OZDI_TRANSFER/EMPORER_AHVRPNT_SHIFTED_ARITHMETIC_SPECTRAL_INTERTWINING_B-TIER.txt
+
+Formal evidence:
+  - PNT-DAI conditional receiver has a reported native pass at its exact historical source commit.
+  - That pass leaves PNT-DAI relation-moment admission, moment reconstruction and PrimeRowsIndependent as explicit hypotheses.
+  - It does not verify the Secondgen package or the new ten-endpoint composition.
+  - No new worker request, compilation, kernel audit or publication is claimed by this register.
+
+## 17. B-Tier summary
+
+The ten-endpoint spine is indexed.
+The arithmetic identities and zero-ordinate scalar representation are derived on paper as stated.
+The constructive P-admission and P-dependent AHVR cross-resolvent remain open.
+RH, GRC, Montgomery and PNT are separate receiving branches.
+The downstream relation-sensitive OZDI admission remains separate.
+
+Remaining WX endpoints: 2
