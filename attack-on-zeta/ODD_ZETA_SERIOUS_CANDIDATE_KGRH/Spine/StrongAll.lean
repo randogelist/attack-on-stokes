@@ -55,7 +55,7 @@ theorem StrongKGRHSlice.toActualLogDerivative
   · intro s hs
     have hK : AnalyticAt ℂ H.K s := H.analytic s hs
     have hK0 : H.K s ≠ 0 := H.zeroFree s hs
-    simpa [logDerivative, neg_div] using (hK.deriv.div hK hK0).neg
+    simpa [logDerivative] using (hK.deriv.div hK hK0).neg
   · intro s hs
     exact strongKGRH_logDerivativeAgreement (H := H) hs
 
