@@ -1,4 +1,5 @@
 import FDSP2_HYPERTRANSCENDENCE.Spine.Family
+import FDSN_ARITHMETICS.Spine.ArithmeticCriterion
 
 /-!
 # FDSN_ARITHMETICS — application to the FDSP2 row family
@@ -21,6 +22,16 @@ theorem FDSN_ARITHMETICS_FDSP2_PRIME_ROWS
     LinearIndependent ℂ
       (fun i (p : Nat.Primes) => twistedRow ω b c i p.val) :=
   prime_rows_independent ω hb hc
+
+/-- The FDSP2 prime-coordinate rows are algebraically independent in the
+Dirichlet-convolution algebra. This is the direct application of the
+generic prime-coefficient criterion. -/
+theorem FDSN_ARITHMETICS_FDSP2_ROW_ALGEBRAIC_INDEPENDENCE
+    (ω : Twist) {b : ℕ} {σ : ℝ} {c : ℕ → ℕ}
+    (hb : 2 ≤ b) (hc : Admissible b σ c) :
+    AlgebraicIndependent ℂ (twistedRow ω b c) :=
+  FDSN_ARITHMETICS_PRIME_CRITERION (twistedRow ω b c)
+    (FDSN_ARITHMETICS_FDSP2_PRIME_ROWS ω hb hc)
 
 /-- The FDSP2 row family is algebraically independent as a family of
 right-half-plane analytic germs. -/
