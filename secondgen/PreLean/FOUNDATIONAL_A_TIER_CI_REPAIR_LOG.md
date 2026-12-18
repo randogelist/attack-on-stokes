@@ -67,3 +67,19 @@ These two narrow sub-endpoints have kernel-checked compiled declarations via suc
 - No further CI polling was performed after requesting the failed-job reruns.
 - No A-Tier promotion is claimed for any full identity.
 - `!=!` applies only to the two narrow compiled adapter endpoints listed above, not to the full A1/A4 packages.
+## Follow-up after the repair-log publication
+
+Current source branch was re-read at commit `61b6c484444b55206b75f9398ee84162f28e5d68`. The repaired A2 import, A5 `Real.rpow`, A6 explicit `tsum` binder/complex import, A7 `RealVectorSpace` topology import, A8 Lebesgue measure import, A9 `NormedRing` assumptions, and A10 determinant/trace imports are present in the current source tree.
+
+A2's first native failure was specifically `Unknown constant MvPolynomial.eval₂`; the correction added `Mathlib.Algebra.MvPolynomial.Eval`. The retry that contains this correction has not reached native compilation because its scheduler planning job failed before dispatch.
+
+The failed planning job for run `50393240711` was retried through the GitHub failed-job rerun action. Attempt 3 again ended in failure with no runner assignment and no recorded steps; its job log endpoint returned `BlobNotFound`. This establishes a scheduler/hosted-planner obstruction, but does not identify its internal cause. No further reruns were issued.
+
+Current distinction:
+
+- Native build pass: A1, A3, A4 at source commit `9cdc8e2d473ccf6e26b83f6dd3610ca21eee8faf`.
+- Full theorem closure: only the direct A1 homogeneous adapter and direct A4 generic L-series derivative adapter are closed at the narrow declaration level; A3's source build contains interfaces/definitions, not the Gram proof.
+- Corrected source present but native retest blocked: A2, A5, A6, A7, A8, A9, A10.
+- Aggregate import syntax corrected in source; aggregate build not verified.
+
+Queue recovery is blocked until the private Test planner job can be assigned a runner and emit diagnostics. Do not equate its GitHub run failure with a Lean compiler failure.
