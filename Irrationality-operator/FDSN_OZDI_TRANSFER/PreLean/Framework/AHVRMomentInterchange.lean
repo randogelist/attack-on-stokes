@@ -62,9 +62,8 @@ theorem singleRowTermIdentity_derived :
   intro P i s n
   rcases eq_or_ne n 0 with rfl | hn
   · simp [principalMomentTerm, pGradientRowFunction]
-  · rw [principalMomentTerm, LSeries.term_of_ne_zero hn,
-      principalMoment_logMul, pGradientRowFunction, if_neg hn,
-      LSeries.term_of_ne_zero hn]
+  · simp only [principalMomentTerm, LSeries.term_of_ne_zero hn,
+      principalMoment_logMul, pGradientRowFunction, if_neg hn]
     rw [Complex.cpow_add s (2 * i.1 + 3 : ℂ)
       (Nat.cast_ne_zero.mpr hn)]
     rw [← neg_one_mul (Complex.log (n : ℂ)), mul_pow]
