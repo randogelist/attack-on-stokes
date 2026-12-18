@@ -1811,3 +1811,255 @@ This is the smallest receiver currently identified that still
 suffices for the minimal-relation contradiction.
 
 Remaining WX endpoints: 10
+## 45. BX — minimal-relation gradient witness
+
+This section records the exact algebraic fact needed by every
+relation-sensitive DAI receiver.
+
+Let K be a field of characteristic zero, let I be finite, and let
+  z=(z_i)_(i∈I) ∈ K^I.
+
+Suppose there is a nonzero polynomial relation
+  P∈Q[X_i : i∈I],
+  P(z)=0.
+
+Choose P among all nonzero rational polynomial relations at z with
+minimal total degree. Then at least one evaluated partial derivative
+is nonzero:
+  ∃i∈I, (∂P/∂X_i)(z) ≠ 0.
+
+Proof. If every evaluated partial derivative vanished, then for every
+i the polynomial ∂P/∂X_i would also vanish at z. In characteristic
+zero, if P depends on X_i then ∂P/∂X_i is a nonzero polynomial of
+strictly smaller total degree. This contradicts the minimality of P.
+Since P is nonconstant (a nonzero constant cannot vanish in a field),
+it depends on at least one variable. QED.
+
+Define the evaluated gradient
+  a(P,z) := ((∂P/∂X_i)(z))_(i∈I).
+
+Then
+  P minimal relation -> a(P,z) ≠ 0.
+
+This is the correct algebraic input to the P-functional. It does not
+say the gradient vanishes. It says the opposite: a minimal relation
+has a nonzero normal covector.
+
+For the odd-zeta specialization:
+  z_(k,m)=ζ^(m)(2k+3),
+and the finite support I is the set of variables on which P depends.
+
+Evidence:
+  BX on paper; elementary characteristic-zero algebra.
+  Lean verification: pending.
+
+## 46. BX — positive Gram geometry detects the nonzero gradient
+
+Let G∈M_n(C) be Hermitian positive definite and let a∈C^n be the
+evaluated gradient vector from §45.
+
+The Riesz representative of the linear functional
+  ℓ_a(h)=a* h
+with respect to the inner product
+  <x,y>_G := x* G y
+is
+  r=G^(-1)a,
+because
+  <r,h>_G = r*G h = a* h.
+
+Its squared dual norm is
+  ||ℓ_a||_(G,*)² = a*G^(-1)a.
+
+Since G is positive definite, G^(-1) is positive definite. Hence
+  a≠0 -> a*G^(-1)a>0 -> r≠0.
+
+Equivalently, taking h=r gives
+  ℓ_a(r)=a*G^(-1)a>0.
+
+For the complex-bilinear P-functional convention, one must first
+specify the conjugation map identifying the algebraic coefficient
+covector with the Hilbert-space Riesz covector. The positivity
+statement is for the Hermitian pairing; it must not be silently
+transferred to a complex-bilinear form without that identification.
+
+This gives the exact finite-dimensional receiver:
+
+  minimal polynomial relation
+    -> evaluated gradient a≠0
+    -> positive GP Gram matrix G
+    -> nonzero Riesz representative r_P
+    -> strictly positive witness a*G^(-1)a.
+
+Consequently, a theorem asserting r_P=0 for a minimal relation
+contradicts the algebraic relation immediately.
+
+This is a finite-dimensional fact. Infinite-dimensional completion
+requires a bounded functional and a closed/coercive Gram form on the
+chosen finite support, but the finite-support Riesz calculation itself
+has no closure issue.
+
+Evidence:
+  BX on paper, assuming the stated positive-definite Gram matrix.
+  Lean verification: pending.
+
+## 47. CORRECTION — the spectral receiver must prove annihilation, not assume it
+
+The pole-separation theorem in §41 proves:
+
+  RH + HolomorphicRemovability(F_P at all translated zero divisors)
+    -> a_(k,m)(P)=0 for all (k,m).
+
+Sections §45–46 prove independently:
+
+  MinimalRelation(P)
+    -> a(P,Z)≠0
+    -> r_P≠0.
+
+Together these give a valid contradiction, but only after the
+relation-to-holomorphicity implication is established.
+
+The exact open bridge is:
+
+  RELATION_TO_SHIFTED_RESPONSE_REGULARITY:
+    P(Z)=0
+      -> F_P(s) is holomorphic at every
+         rho-(2k+3) belonging to the relevant shifted channels.
+
+This implication is not a consequence of the scalar equation P(Z)=0
+by algebra alone. A numerical relation at the single point Z does not
+ordinarily force a linear combination of logarithmic derivatives to
+be holomorphic at a prescribed infinite set of points.
+
+The bridge must therefore identify an actual mechanism connecting:
+- the numerical evaluation P(Z);
+- the evaluated gradient a(P,Z);
+- the shifted Euler/logarithmic-derivative response F_P;
+- the local principal parts at translated zeros.
+
+Acceptable proof routes would need to construct one of the following,
+with exact hypotheses and normalization:
+
+(A) a genuine analytic family Z(t) through Z for which the relation
+    persists, P(Z(t))=0, and whose tangent is the shifted response
+    data;
+
+(B) a spectral pairing identity showing that the relation functional
+    annihilates the relevant zero-principal-part test distributions;
+
+(C) a residue theorem identifying the coefficient of each translated
+    principal part with a quantity forced to vanish by P(Z)=0.
+
+None of (A), (B), or (C) is currently established. In particular,
+the formal derivative of P(Z(t)) at one point is not zero merely
+because P(Z(0))=0; persistence of the relation along t must be proved.
+
+This correction prevents the pole-separation receiver from being
+mistaken for a proof of the missing bridge.
+
+## 48. BX — finite-dimensional conditional GSO contradiction package
+
+Let I be finite. Assume:
+1. Z∈C^I satisfies a nonzero minimal polynomial relation P(Z)=0;
+2. G is a Hermitian positive-definite GP Gram matrix on I;
+3. the GSO transport U is an isometry on the finite cyclic subspace;
+4. a relation-sensitive spectral theorem gives U r_P=0.
+
+By §45, a(P,Z)≠0. By §46,
+  ||r_P||_G² = a(P,Z)* G^(-1) a(P,Z) > 0.
+
+But U is an isometry, so
+  ||U r_P||_A = ||r_P||_G > 0.
+
+This contradicts U r_P=0.
+
+Therefore no such minimal relation exists, conditional on the
+relation-sensitive spectral theorem in item 4.
+
+This packages the algebraic and Gram-theoretic end of the argument
+without concealing the analytical input. The open theorem is still
+the derivation of U r_P=0 (or an equivalent spectral annihilation)
+from P(Z)=0 and the stated arithmetic/spectral hypotheses.
+
+Evidence:
+  Conditional finite-dimensional receiver: BX on paper.
+  GSO existence and relation-sensitive spectral theorem: WX/CX as
+  separately registered.
+
+## 49. WX decomposition — separate the missing implication into testable parts
+
+The single broad relation-sensitive bridge is now split into four
+proof obligations, without increasing the parent WX count. These
+are child obligations under the existing relation-sensitive DAI
+work package.
+
+WX-R1  Relation-preserving deformation:
+        construct an analytic deformation of the arithmetic data
+        along which P(Z(t)) remains zero, or prove that no such
+        deformation is needed by an alternative residue argument.
+
+WX-R2  Tangent/P-gradient identification:
+        identify the derivative of the relation along that deformation
+        with the evaluated gradient pairing and the exact shifted
+        logarithmic-derivative channels.
+
+WX-R3  Zero-principal-part pairing:
+        prove that the transported P-functional pairs with each
+        translated zero-principal-part distribution with the
+        coefficient prescribed by the AHVR normalization.
+
+WX-R4  Global assembly:
+        pass from local zero pairings to the required global
+        holomorphicity or resolvent annihilation, controlling the
+        completion correction, tails and test-function topology.
+
+A successful derivation of any one route may discharge several
+sub-obligations, but no one is assumed by the others.
+
+## 50. Current mathematical spine after this development
+
+  GENERAL DIFFERENTIAL ALGEBRA
+    -> finite differential-polynomial relation P(Z)=0
+    -> minimal relation gradient a(P,Z)≠0                    [BX]
+    -> positive GP Gram detects r_P≠0                         [BX]
+    -> Generalized SOLOBOLO transports r_P                    [CX/WX]
+    -> relation-sensitive AHVR spectral annihilation         [WX]
+    -> contradiction with nonzero transported norm           [BX]
+    -> differential-arithmetic independence                  [conditional target]
+
+The separate shifted-pole route is:
+
+  M_P(s)=Σ a_(k,m)(P)L^(m)(s+2k+3)                            [BX]
+    -> translated zero divisors                               [BX]
+    -> RH noncollision and highest-pole separation            [BX]
+    -> relation forces local removability                     [WX]
+    -> a(P,Z)=0                                                [BX receiver]
+    -> contradiction with §45                                 [BX]
+
+The two routes meet at the relation-sensitive spectral theorem.
+The GSO route uses a positive Gram/Riesz witness; the pole route
+uses local meromorphic principal parts. They should remain separate
+until an exact theorem identifies their responses.
+
+## 51. Evidence boundary and status
+
+New BX on-paper results:
+- nonzero gradient of a minimal polynomial relation in characteristic
+  zero;
+- positive Gram/Riesz detection of that gradient;
+- finite-dimensional conditional GSO contradiction receiver;
+- precise decomposition of the missing relation-sensitive bridge;
+- corrected distinction between a pointwise relation and a
+  relation-preserving analytic deformation.
+
+Still open:
+- construction of the actual GP–AHVR intertwiner;
+- derivation of relation-sensitive spectral annihilation from P(Z)=0;
+- relation-preserving deformation or residue identity;
+- global shifted AHVR boundary convergence and tail control;
+- generalized irrational-phase PNT under explicit Diophantine inputs;
+- final DAI/OZDI conditional synthesis.
+
+No Lean compilation, worker submission, or A-Tier verification is
+claimed for these sections.
+
+Remaining WX endpoints: 10
