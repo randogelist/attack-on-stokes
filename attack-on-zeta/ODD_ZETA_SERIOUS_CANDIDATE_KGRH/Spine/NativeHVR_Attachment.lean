@@ -9,32 +9,67 @@ open scoped BigOperators
 
 namespace AttackOnZetaSeriousCandidateKGRH
 
-/-- Unit-modulus Fourier kernel applied to the HVR spectral phase. -/
+/-- Unit-modulus Fourier kernel applied to a real spectral phase. -/
 def nativeHVRKGRHPhaseKernel (n : ℕ) (theta : ℝ) : ℂ :=
   Complex.exp (2 * (Real.pi : ℂ) * Complex.I * ((n : ℝ) * theta))
 
 /--
-Direct attachment to the existing native HVRPositiveResolvent endpoint.
+The phase is now explicitly read from the existing HVR resolvent:
+the argument of the resolvent at the scaled real spectral point rho*x.
+This avoids introducing an unrelated free phase function.
+-/
+def nativeHVRResolventPhase
+    (H : LanglandsAssembly.HVRPositiveResolvent)
+    (rho x : ℝ) : ℝ :=
+  Complex.arg (H.resolvent ((rho * x : ℝ) : ℂ)) / (2 * Real.pi)
 
-This reuses exactly the registered HVR probability law, its [0,1]
-support, and its normalized moment sequence. The new arithmetic datum
-is the scale-dependent phase readout and its exact KGRH RR identity.
+/--
+The HVR phase map must be measurable. This is a regularity obligation
+on the existing resolvent readout, not a free choice of a new phase.
 -/
 structure KGRHNativeHVRPhaseAttachment (k L : ℕ)
     (I : AHVRPNTKGRHRRIntertwiner k L) where
   hvr : LanglandsAssembly.HVRPositiveResolvent
-  phaseMap : ℝ → ℝ → ℝ
-  phaseMap_measurable : ∀ rho : ℝ, Measurable (phaseMap rho)
-  phaseMomentBound : ∀ (rho : ℝ) (n : ℕ),
-    ‖∫ x : ℝ,
-      nativeHVRKGRHPhaseKernel n (phaseMap rho x) ∂hvr.sigma‖ ≤ 1
+  phaseMeasurable : ∀ rho : ℝ,
+    Measurable (fun x : ℝ => nativeHVRResolventPhase hvr rho x)
   exactScaledRRIdentity : ∀ (rho : ℝ), 0 < rho → rho < 1 →
     ∀ n : ℕ,
       (∫ x : ℝ,
-        nativeHVRKGRHPhaseKernel n (phaseMap rho x) ∂hvr.sigma) =
+        nativeHVRKGRHPhaseKernel n (nativeHVRResolventPhase hvr rho x)
+          ∂hvr.sigma) =
           (rho : ℂ) ^ n * I.rrCoeff n
 
-/-- The actual native HVR phase attachment yields the RR coefficient bound. -/
+/-- The resolvent-derived Fourier phase has unit modulus. -/
+theorem nativeHVRKGRHPhaseKernel_norm (n : ℕ) (theta : ℝ) :
+    ‖nativeHVRKGRHPhaseKernel n theta‖ = 1 := by
+  unfold nativeHVRKGRHPhaseKernel
+  rw [Complex.norm_exp]
+  simp [Complex.mul_re]
+
+/--
+Probability of the existing HVR measure supplies the Fourier moment
+bound automatically. This is no longer an independent admission field.
+-/
+theorem KGRHNativeHVRPhaseAttachment.phaseMomentBound
+    {k L : ℕ} {I : AHVRPNTKGRHRRIntertwiner k L}
+    (T : KGRHNativeHVRPhaseAttachment k L I)
+    (rho : ℝ) (n : ℕ) :
+    ‖∫ x : ℝ,
+      nativeHVRKGRHPhaseKernel n (nativeHVRResolventPhase T.hvr rho x)
+        ∂T.hvr.sigma‖ ≤ 1 := by
+  letI : IsProbabilityMeasure T.hvr.sigma := T.hvr.probability
+  calc
+    ‖∫ x : ℝ,
+        nativeHVRKGRHPhaseKernel n (nativeHVRResolventPhase T.hvr rho x)
+          ∂T.hvr.sigma‖
+      ≤ ∫ x : ℝ,
+          ‖nativeHVRKGRHPhaseKernel n
+            (nativeHVRResolventPhase T.hvr rho x)‖ ∂T.hvr.sigma :=
+        MeasureTheory.norm_integral_le_integral_norm _
+    _ = 1 := by
+      simp [nativeHVRKGRHPhaseKernel_norm]
+
+/-- The native HVR attachment yields the normalized RR coefficient bound. -/
 theorem KGRHNativeHVRPhaseAttachment.coefficientBound
     {k L : ℕ} {I : AHVRPNTKGRHRRIntertwiner k L}
     (T : KGRHNativeHVRPhaseAttachment k L I)
@@ -48,7 +83,8 @@ theorem KGRHNativeHVRPhaseAttachment.coefficientBound
           ‖(rho : ℂ) ^ n * I.rrCoeff n‖ := by
             simp [norm_mul, Complex.norm_real, abs_of_pos hrho]
       _ = ‖∫ x : ℝ,
-          nativeHVRKGRHPhaseKernel n (T.phaseMap rho x) ∂T.hvr.sigma‖ := by
+          nativeHVRKGRHPhaseKernel n
+            (nativeHVRResolventPhase T.hvr rho x) ∂T.hvr.sigma‖ := by
             rw [← T.exactScaledRRIdentity rho hrho hrho_lt n]
       _ ≤ 1 := T.phaseMomentBound rho n
   have hdiv : ‖I.rrCoeff n‖ ≤ 1 / rho ^ n :=
@@ -57,8 +93,8 @@ theorem KGRHNativeHVRPhaseAttachment.coefficientBound
     ‖I.rrCoeff n‖ ≤ 1 / rho ^ n := hdiv
     _ = rho⁻¹ ^ n := by rw [one_div, inv_pow]
 
-/-- The fixed native HVR probability measure, with its exact phase
-readout at every scale, implies subexponential RR coefficient growth. -/
+/-- The fixed native HVR probability measure, with its resolvent-derived
+phase readout at every scale, implies subexponential RR coefficient growth. -/
 theorem KGRHNativeHVRPhaseAttachment.rrSubexponential
     {k L : ℕ} {I : AHVRPNTKGRHRRIntertwiner k L}
     (T : KGRHNativeHVRPhaseAttachment k L I) :
@@ -82,11 +118,7 @@ theorem KGRHNativeHVRPhaseAttachment.rrSubexponential
     ‖I.rrCoeff n‖ ≤ b ^ n := hcoeff
     _ ≤ 2 * b ^ n := by nlinarith
 
-/--
-Universal native-HVR admission, keeping the complete all-weight,
-all-modulus scope. The HVR source is the existing registered positive
-resolvent, not a newly invented measure.
--/
+/-- Universal native-HVR admission, preserving every k and L. -/
 def KGRHUniversalNativeHVRAdmission : Prop :=
   ∀ k : ℕ, 1 ≤ k →
     ∀ L : ℕ, 2 ≤ L →
