@@ -9,6 +9,7 @@ The Lean module namespace is PAdmissionOZI. The human-readable research folder u
 - PAdmissionOZI/main.lean — opt-in root.
 - PAdmissionOZI/Spine/Interfaces.lean — observable system, strong/weak admission, and explicit PNT/algebra interfaces.
 - PAdmissionOZI/Spine/ConcreteOddZeta.lean — finite `MvPolynomial ℕ ℚ` carrier evaluated at the real parts of `riemannZeta (2k+3)`, with the real-axis identity recorded.
+- PAdmissionOZI/Spine/AperyMomentState.lean — exact L-series moment identity and the ζ(3) base-mass anchor.
 - PAdmissionOZI/Spine/KingsPrimeSeries.lean — literal factorial-progression KINGS product, logarithmic-derivative series, exact rational phase collapse, and explicit initial convergence adapter.
 - PAdmissionOZI/Spine/ConcreteCapstone.lean — concrete conditional OZI theorem for the odd-zeta polynomial carrier.
 - PAdmissionOZI/Spine/StrongToWeak.lean — continuity-to-Abelian-limit lemma and C → B.
