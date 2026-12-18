@@ -21,8 +21,8 @@ The Lean module namespace is PAdmissionOZI. The human-readable research folder u
 
 The source keeps three inputs visible:
 
-1. StrongKGRHCofinal: the polynomial KGRH cofinal CX. Each certificate explicitly carries an analytic continuation on Re(s)>1/2, zero-freeness, agreement with the actual KINGS product, a continued logarithmic derivative, agreement with the initial Dirichlet series, and continuity at s=1.
-2. PNTAbelianProvider: the exact fixed-modulus PNT-AP Abelian limit for rational phases, plus factorial divisibility cofinality.
+1. StrongKGRHCofinal: the polynomial KGRH cofinal CX. Each certificate explicitly carries an analytic continuation on Re(s)>1/2, zero-freeness, agreement with the actual KINGS product, a continued logarithmic derivative analytic at s=1, and agreement with the initial Dirichlet series.
+2. PNTAbelianProvider: the fixed-modulus untwisted PNT-AP Abelian limit. Factorial divisibility cofinality is proved internally, and rational phase collapse is proved in KingsPrimeSeries.
 3. MinimalPolynomialComposition: the classical algebra adapter that turns an algebraic observable value into a zero-valued nonconstant rational polynomial observable.
 
 The third item is not a new conjecture. It is an implementation obligation for the concrete finite-polynomial carrier. The second is a classical analytic provider interface, but the actual prime-series/PNT adapter has not yet been implemented.
