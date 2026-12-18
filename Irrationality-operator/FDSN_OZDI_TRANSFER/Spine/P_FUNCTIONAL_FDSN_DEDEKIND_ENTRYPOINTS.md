@@ -140,67 +140,56 @@ research downward module also exposes
 RE_DEDEKIND_RH_TO_CLASSICAL_RH, subject to the existing cyclotomic
 factorization provider RHAX06.
 
-## 4. What Dedekind RH can enter through
+## 4. Direct analytic receiver — no Dual Hermite–Biehler
 
-There are two legitimate analytic entrypoints:
+The active receiver is FunctionalRigidity:
 
-A. **Prime-power estimates.** Use the K=ℚ specialization / classical
-RH consequence to obtain explicit-formula estimates for the von
-Mangoldt sums. These can estimate truncation tails in the logarithmic
-Euler-coordinate representation of ζ derivatives.
+  Relation(p) -> ∀ z with Im(z)>0,
+    PFunctional(p,z)=PFunctional(p,i).
 
-B. **Completed-zeta zero geometry.** Under Dedekind RH, the completed
-Dedekind zeta zeros lie on the critical line. After the usual
-critical-line reparameterization, this gives a real-zero entire
-function. This may provide a Hermite–Biehler/de Branges input only
-after the exact entire function, its order, real symmetry, and
-interlacing/positivity hypotheses are established.
+Under coefficient summability, this already implies FunctionalAnnihilation.
+For z=iR, every kernel is bounded in modulus by 1 and tends to zero
+as R→∞. Dominated convergence gives PFunctional(p,iR)→0. Constancy
+therefore forces the constant to be zero.
 
-Neither route currently yields the P-dependent dual weak-HB condition
-or local boundedness at the artificial square poles of PFunctional.
-The P-functional coefficients are generally signed finite
-combinations; their square-pole residues are exactly the gradient
-coefficients. RH zero-location estimates do not remove a nonzero
-residue at a prescribed square.
+A weaker sufficient receiver is BoundaryBounded:
 
-## 5. The correct P-dependent HB interface
+  for every relation p and every N,
+  PFunctional(p,(N+1)^2+i y)=O(1) as y↓0.
 
-The existing candidate definitions use
+The existing S04c/S04d kernel estimate gives
 
-  reflect(E,z)=star(E(star z)),
-  WeakHB(E): ∀ Im z>0, ‖reflect(E,z)‖≤‖E(z)‖,
+  lim_(y↓0) y PFunctional(p,(N+1)^2+i y)
+      = i (N+1)^2 coefficient(p,N).
 
-and
+Thus BoundaryBounded forces every coefficient to vanish. The
+minimal-relation/FDSN prime witness then gives a contradiction.
 
-  DualWeakHB(S) :=
-    ∀ p, Relation(p) ->
-      WeakHB(S*(1+i*PFunctional(p)))
-      ∧ WeakHB(S*(1-i*PFunctional(p))).
+## 5. Dedekind-RH analytic entrypoints
 
-If S is reflection-real and nonzero in the upper half-plane, and
-PFunctional is reflection-real, the two inequalities imply equality
-of the two moduli. Complex cancellation then gives
+The admitted literature-CX premise is
 
-  Im(PFunctional(p,z))=0  for Im z>0.
+  TheEndOfRH.ResearchAxioms.RE_DEDEKIND_RH :
+    TheEndOfRH.ALL_FIELD_DEDEKIND_RH.
 
-Holomorphicity forces PFunctional to be constant; its square-pole
-residues then vanish. This is the intended dual-HB receiver.
+It can enter through two routes:
 
-But DualWeakHB S is P-dependent and ranges over every numerical
-relation p. It is not a standard RH statement and cannot itself be
-introduced as a literature CX. It is equivalent in strength to the
-missing receiver unless an independent theorem derives it.
+A. **Explicit formula:** specialize to K=Q, derive prime-power
+estimates, and seek an exact transform identity for the P-dependent
+coefficient sequence that yields BoundaryBounded or FunctionalRigidity.
 
-The natural sine factor already present in the candidate source is
+B. **Completed-zeta analysis:** recover the completed Dedekind zeta
+function, functional equation, gamma/conductor factors, growth and
+Hadamard representation. Under Dedekind RH, investigate whether the
+zero representation yields a direct bound for PFunctional.
 
-  rrSine(z)=sin(π√z)/(π√z),
+Neither adapter is currently proved. Standard RH estimates for
+prime-counting errors do not automatically control the artificial
+square poles of PFunctional. The adapter must preserve the exact
+residue identity and eliminate every nonzero gradient residue.
 
-with the removable value 1 at z=0. The candidate RR09–RR12 layers
-establish branch-independent reflection and nonvanishing in the upper
-half-plane using the native sine-zero theorem. This S is not a
-Dedekind zeta function. Replacing it by a completed Dedekind xi
-function would require rebuilding the square-pole cancellation and
-residue identity; it is not a drop-in substitution.
+The dual Hermite–Biehler construction is retired. It is not part of
+the active dependency spine, and no DualWeakHB condition is required.
 
 ## 6. Combined dependency spine
 
