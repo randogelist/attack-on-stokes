@@ -311,3 +311,41 @@ No implication from a conventional PNT or from RH to RelationImpliesMomentAnnihi
 No new worker request is submitted by this PreLean update.
 
 Remaining WX endpoints: UNKNOWN
+
+
+## PrimeLift source isolation and fresh prefix request
+
+First prefix run:
+  workflow 50348920165
+  request pntdai-prefix-e01-20261218
+  source 693ba1fb2da48f0aaec539ca656c76aba6398661
+  Prefix01_Base and Prefix02_Structure built.
+  PrimeLift failed. The native diagnostic showed the older Complex.log/inverse-power row, although the fetched source at that revision exposed the real-log row with ring_nf. This is a persistent source-staging ambiguity and is not being treated as a proved mathematical error in the canonical row.
+
+Correction: create a uniquely named module
+  FDSN_OZDI_PRIME_LIFT.PrimeLiftCanonical
+from the canonical real-log source, then redirect both
+  PNTDAIConditionalClosure.lean
+  PNTDAIPrefix03_PrimeLift.lean
+to import PrimeLiftCanonical. The PNTDAIOZDIConditionalClosure and PNTDAIOZDIPrefix Lake globs now reference PrimeLiftCanonical; the FDSN_OZDI_PRIME_LIFT library registers both module names. DefaultTargets remain unchanged.
+
+Relevant source commit:
+  d6f5e61ea015c7415751cd130110cebbeeafadb7
+
+Fresh immutable request:
+  pntdai-prefix-e01-fix2-20261218
+  scheduler publication commit: a5568a6ec5b2ddefb1d706fbc9f2de058434b18e
+  source repository: randogelist/attack-on-stokes
+  source commit: d6f5e61ea015c7415751cd130110cebbeeafadb7
+  package: BKQRH_OZI
+  target: +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefixCheck:leanArts
+  worker: leaner-e-01
+
+Request readback matched the immutable five-field binding.
+Workflow run 50350176583 was observed as QUEUED.
+Compilation, terminal exit, and axiom audit remain UNKNOWN.
+No runner restart or cache mutation was performed.
+
+Next gate: inspect the native result for fix2 and verify that the build actually invokes PrimeLiftCanonical. If any diagnostic still names the old PrimeLift source, stop and inspect source staging rather than changing the mathematical proof again.
+
+Remaining WX endpoints: UNKNOWN
