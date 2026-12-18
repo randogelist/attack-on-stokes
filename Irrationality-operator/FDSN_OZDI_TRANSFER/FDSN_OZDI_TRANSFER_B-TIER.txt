@@ -564,4 +564,29 @@ Dual Hermite-Biehler / DualWeakHB is retired. All earlier references
 to it are historical only and are superseded by the direct receiver
 architecture. R06/RR source files remain audit-only.
 
+
+FORMAL SINGLE-PRIME RECEIVER REDUCTION
+For a minimal nonzero relation P, characteristic zero gives a nonzero
+evaluated gradient a_(k,m). The finite prime family
+q_(k,m)(r)=(-log r)^m/r^(2k+3) is linearly independent: choose least k
+with nonzero coefficient, then largest m at that k; after scaling by
+r^(2k+3), a nonzero polynomial in log r remains, while higher-k terms
+are O((log r)^M/r²). Thus there is a detecting prime p with
+b_P(p-1)≠0.
+
+For any ℓ¹ sequence b and
+H(z)=Σ_(n≥0)b(n)/(1-z/(n+1)²), exact pole isolation gives
+lim_(y↓0)yH(p²+iy)=i p²b(p-1). The off-diagonal terms are bounded by
+y(p+1)Σ_n|b(n)| and vanish. Hence local boundedness
+H_P(p²+iy)=O(1) contradicts the nonzero prime coefficient.
+
+The only analytic receiver needed is therefore:
+for each minimal relation P, at one FDSN-detecting prime p,
+H_P(p²+iy) remains bounded as y↓0.
+No global rigidity, all-square boundedness, or Dual Hermite-Biehler
+is required. The Dedekind RH adapter must prove this P-dependent
+single-prime estimate; it is not supplied by RH's standard prime
+counting estimates alone.
+Full derivation: Spine/SINGLE_PRIME_RECEIVER.md.
+
 Remaining WX endpoints: 1
