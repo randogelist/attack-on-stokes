@@ -1,6 +1,10 @@
 import PAdmissionOZIConditional.main
 
 #check PAdmissionOZIConditional.DUMMY_oddZetaAlgebraicIndependence
+#check PAdmissionOZIConditional.StrongPolynomialKGRHZeroFreeCofinal
+#check PAdmissionOZIConditional.WeakPolynomialKingsAdmission
+#check PAdmissionOZIConditional.ZeroFreeKINGSContinuationWitness
+#check PAdmissionOZIConditional.HasZeroWeakKINGSResidue
 #check PAdmissionOZIConditional.CX_STRONG_POLYNOMIAL_KGRH_ZERO_FREE_COFINAL
 #check PAdmissionOZIConditional.AX_C0_TO_B_ANALYTIC
 #check PAdmissionOZIConditional.AX_B_TO_A0_PNT_AP
