@@ -1,0 +1,394 @@
+TARGET: DAI_FDSP1_FDSP2_ADMISSIBLE_DIFFERENTIAL_INDEPENDENCE
+FOLDER: DAI/
+FILE: DAI/DAI_FDSP_B-TIER.txt
+BRANCH: main
+MODE: B_TIER
+PARENT: FDSP2_HYPERTRANSCENDENCE + FRONTDOOR_SPECIALISATION_1
+RELATED: FDSN_ARITHMETICS; secondgen P_ADMISSION; FDSP2_BOUNDARY_JET_IDENTITY
+STATUS: B-TIER research spine; parent FDSP2 endpoint is an established scoped input; cross-family DAI closure remains open
+SCOPE: differential-algebraic independence of admissible FDSP function families
+EXCLUSIONS: not ordinary numerical algebraic independence of zeta values; not an unconditional FDSP1 T3 theorem; not classical Schanuel; not an automatic t=0 boundary-specialization theorem
+EVIDENCE: source inspection and on-paper organization only; no new Lean execution or evidence promotion
+
+# 1. Exact target and terminology
+
+DAI means DIFFERENTIAL-ALGEBRAIC INDEPENDENCE in the FDSP program.
+
+It does not mean merely
+  AlgInd_Q { zeta^(m)(2k+1) : k,m >= 0 },
+nor does it mean the ordinary algebraic independence of the numerical
+odd-zeta values. Those are separate specialization targets.
+
+For a differential field (K, Delta), where Delta is the specified
+commuting family of derivations, a family F is differentially
+algebraically independent over K when its full differential-jet family
+is algebraically independent over K:
+
+  AlgInd_K { delta^alpha f : f in F, alpha in N^(Delta) }.
+
+For the analytic FDSP2 family the derivations are the ordinary analytic
+derivations in s and t. The prime-indexed derivations D_p below are a
+separate coefficient-algebra proof mechanism; they are not silently
+identified with d/ds or d/dt.
+
+The DAI research target is to extend the FDSP2 mixed-jet independence
+mechanism to the broader admissible FDSP family by incorporating the
+weaker FDSP1 admissible-function/resolvent layer through a common
+arithmetic realization and prime-signature separation.
+
+The target is therefore a family-level differential-algebraic statement.
+Any numerical specialization, including odd-zeta derivative values at
+t=0, requires a separate boundary/specialization theorem.
+
+# 2. FDSP2 core: canonical mixed-jet family
+
+Fix:
+  - an integer base b >= 2;
+  - a real parameter sigma;
+  - one admissible FrontdoorCode c : FrontdoorCode b sigma;
+  - one fixed multiplier omega (the zeta case is omega=1; the
+    character case fixes one primitive Dirichlet character).
+
+With the zero-based coefficient convention:
+  a_0 = 1,
+  a_(j+1) = c(j) / (b^(3^(j+2)) + 1),
+  A_c(x) = sum_(j>=0) a_j x^j.
+
+Define the deformed Dirichlet family:
+  F_(A_c,omega)(s,t)
+    = sum_(n>=1) omega(n) A_c(t/n^2) n^(-s).
+
+For a jet label (h,lambda,m,l), where
+  h in C, lambda > 0, m,l in N,
+define
+  J_(h,lambda,m,l)(s)
+    = (partial_s^m partial_t^l
+       F_(A_c,omega)(s+h,t)) evaluated at t=lambda.
+
+The coefficient field is generated over C by:
+  s and all L^(d)(s+u,psi),
+where psi ranges over primitive Dirichlet characters, u in C,
+and d >= 0. Denote it by K_FDSP2.
+
+The parent FDSP2 endpoint asserts algebraic independence of the full
+indexed mixed-jet family over K_FDSP2 for every fixed admissible code
+and the stated twist. The source also exposes:
+  - fixed-character and fixed-twist specializations;
+  - right-half-plane germ independence;
+  - the ordinary shifted L-derivative subfamily with the argument
+    coordinate;
+  - continuum many unshifted positive dilations with argument
+    derivatives.
+
+This is the analytic differential-independence engine of DAI.
+
+# 3. FDSP2 proof mechanism: prime-coordinate derivations
+
+The arithmetic-function algebra uses Dirichlet convolution:
+  (f*g)(n) = sum_(ab=n) f(a)g(b).
+
+For each prime p define:
+  D_p(f)(n) = (1 + v_p(n)) f(pn).
+
+The source derives:
+  D_p(f*g) = f*D_p(g) + D_p(f)*g,
+and
+  D_p(f)(1) = f(p).
+
+The proof factors the Euler derivation
+  E_p(f)(n) = v_p(n) f(n)
+through convolution by the point mass delta_p, then cancels delta_p.
+This realizes D_p as the prime-coordinate partial derivative in the
+Dirichlet-convolution algebra.
+
+The prime-coefficient criterion is:
+
+  if the vectors
+    p |-> f_i(p)
+  are linearly independent over C, then the arithmetic functions f_i
+  are algebraically independent in the Dirichlet-convolution algebra.
+
+The proof applies D_p to a proposed polynomial relation, uses the
+Leibniz/chain rule, and inducts on n. At n, all proper-divisor terms
+vanish by induction; the remaining coefficient is
+  sum_i g_i(n) f_i(p) = 0.
+Prime-coordinate linear independence forces every g_i(n)=0.
+Characteristic-zero polynomial-degree descent then rules out a
+nonzero relation.
+
+The FDSP2 parent realizes the criterion through:
+  PrimeLeibniz.lean
+  PrimeCriterion.lean
+  PrimeBoundary.lean
+  Family.lean
+  Field.lean
+
+Prime-frequency separation gives linear independence of the actual
+FDSP2 row coefficient vectors. The criterion gives independence in
+the convolution algebra; Dirichlet-series/germ realization and the
+generated-domain/fraction-field step transfer it to the FDSP2
+coefficient field.
+
+Evidence boundary:
+  The parent README records a historical R4 native work pass on
+  leaner-e-01 for a specific source revision. The current main.lean
+  header still contains an older "not submitted" note. Treat the
+  historical receipt as scoped to its exact source and target; do not
+  infer final certification or certify unrelated later edits from it.
+  The prime-coordinate mechanism is an established parent input for
+  this B-Tier architecture, with its source/evidence scope retained.
+
+# 4. FDSP1 weaker admissible-function layer
+
+FDSP1 is the prime-local resolvent specialization over the same
+Frontdoor admissible code space. For b >= 2 and 0 < sigma < 1, an
+admissible code c determines
+  A_c(t) = 1 + sum_(j>=0) a_j(c) t^(j+1),
+with
+  0 < a_j(c) <= 1 / ((j+3)^2 q_j).
+
+Thus A_c is positive on [0,1], has a uniform positive lower bound,
+and the coefficient estimates give an entire deformation.
+
+The intended FDSP1 prime-local data are:
+  - a fixed infinite prime set P_0;
+  - prime-local probability measures nu_p on [0,1];
+  - C_(p,c) = integral A_c d nu_p;
+  - d nu_(p,c) = A_c/C_(p,c) d nu_p;
+  - R_(p,c)(z) = integral (z-t)^(-1) d nu_(p,c)(t).
+
+The FDSP1 target FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE
+asks for a full-dimension subset G_(b,sigma) of the FRONTDOOR set on
+which the family {R_(p,c): p in P_0} is algebraically independent
+over Q(z).
+
+For this DAI project, FDSP1 is used at the weaker admissible-function
+interface: it supplies candidate prime-local functions, admissible
+codes, deformation bounds and finite-prime resolvent data. The full
+FDSP1 T3 theorem is not assumed proved. Its prime-local spectral
+construction and Hausdorff transfer obligations remain explicit.
+
+In particular:
+  - positivity/entireness of A_c does not construct nu_p;
+  - an abstract measure record does not identify the actual Beukers/
+    HVR/AHVR family;
+  - finite-prime resolvent independence does not imply a uniform
+    unbounded-prime statement;
+  - function independence does not imply numerical independence of
+    values at a chosen z.
+
+# 5. Proposed DAI synthesis theorem
+
+The target synthesis is a common-realization theorem.
+
+Let F_2 be the FDSP2 mixed-jet coefficient family and F_1 be a finite
+or countable FDSP1 admissible prime-local family. The intended theorem
+has the following form:
+
+  (A) the FDSP2 jet rows retain their parent prime-coordinate
+      independence over K_FDSP2;
+
+  (B) each FDSP1 admissible row has a well-defined image in the same
+      arithmetic coefficient algebra, with a finite leading-prime
+      signature;
+
+  (C) for every finite collection of distinct FDSP1/FDSP2 rows,
+      the leading signatures are separated on a cofinal set of
+      admissible primes/progressions;
+
+  (D) the common realization preserves the row-to-prime coefficient
+      map and the relevant derivation/Leibniz identities.
+
+Then Newton leading-term separation gives linear independence of the
+combined prime-coordinate vectors. The prime-coordinate criterion
+then gives algebraic independence of the combined arithmetic rows.
+The Dirichlet-series/germ realization transfers the result to the
+analytic function family. Since the family contains the complete
+FDSP2 mixed-jet rows, this is the desired DAI extension.
+
+This is a conditional theorem schema until (B)-(D) are proved. The
+FDSP2 parent theorem alone does not establish independence after
+adjoining arbitrary FDSP1 functions.
+
+# 6. Newton separation and cofinal prime signatures
+
+For a finite relation candidate, collect the finitely many FDSP1 and
+FDSP2 rows appearing in it. Associate to each row its leading prime
+signature: the first nonzero coefficient/valuation datum in the
+chosen admissible prime progression after normalization.
+
+The intended Newton argument is:
+  1. order the finite set of signatures;
+  2. choose an admissible prime/progression where the least signature
+     is uniquely dominant;
+  3. bound the sum of all higher-signature contributions by a strict
+     fraction of the leading contribution;
+  4. conclude the prime coefficient of the proposed relation is
+     nonzero;
+  5. contradict the prime-coordinate vanishing forced by a relation.
+
+The argument must be uniform over the finite relation support, not
+merely pointwise for one row. The cofinal selector may depend on the
+finite relation, but it must remain within the admissible FDSP1
+progression system.
+
+The exact unbounded-progression classification is not yet closed.
+In particular, one must prove that every finite collection of distinct
+admissible leading signatures admits a cofinal progression on which
+the required strict dominance holds. A sparse sequence result cannot
+be substituted for cofinality without an explicit theorem.
+
+# 7. P-functional and numerical-specialization firewall
+
+The P-functional is a separate relation-sensitive endpoint. For a
+finite polynomial relation P in numerical derivative coordinates,
+the evaluated gradient defines coefficients
+  a_P(k,m) = eval(pderiv_(k,m) P),
+and the canonical resolvent-type functional is
+  H_P(z) = sum_(N>=0) b_P(N)/(1-z/(N+1)^2),
+with
+  b_P(N) = sum_(k,m) a_P(k,m)
+      (-log(N+1))^m/(N+1)^(2k+3).
+
+The P-admission implication
+  Relation(P) -> H_P identically zero
+is not supplied by FDSP2 germ independence. Nor does a t=0 boundary
+jet identity turn positive-t analytic independence into numerical
+independence. The boundary specialization obstruction is documented
+in secondgen/PreLean/FDSP2_BOUNDARY_JET_DERIVATION.md and
+P_RELATION_PERSISTENCE_OBSTRUCTION.md.
+
+Accordingly:
+  - DAI functional/germ independence is the primary target here;
+  - P-admission is a distinct numerical specialization bridge;
+  - OZDI, ordinary odd-zeta algebraic independence and even-zeta
+    derivative independence are not asserted by this DAI target;
+  - any future DAI -> P -> OZDI connection needs its own explicit
+    relation-persistence/specialization theorem.
+
+# 8. Endpoint index and evidence classes
+
+| ID | Endpoint | Dependencies | Status |
+|---|---|---|---|
+| DAI-AX01 | FDSP2 mixed-jet hypertranscendence | FDSP2 admissible code, fixed twist, coefficient field | AX — parent endpoint; retain historical evidence scope |
+| DAI-AX02 | Prime-coordinate Leibniz and coefficient criterion | Dirichlet convolution, D_p, finite divisor induction | AX — parent FDSP2 dependency core |
+| DAI-BX01 | FDSP2 arithmetic-row to germ/fraction-field transfer | prime-row independence, convergence, generated-domain witness | BX — source derivation and parent evidence scope |
+| DAI-BX02 | FDSP1 deformation positivity/entireness from admissible digit bounds | FRONTDOOR code bounds | BX — on-paper/source derivation |
+| DAI-WX01 | Cofinal unbounded progression classification for admissible leading signatures | FDSP1 admissible prime system | WX |
+| DAI-WX02 | Uniform Newton leading-signature separation for every finite mixed row set | WX01 plus coefficient asymptotics | WX |
+| DAI-WX03 | Common FDSP1/FDSP2 arithmetic realization preserving coefficients and derivations | FDSP1 row construction, FDSP2 prime criterion | WX |
+| DAI-WX04 | Combined family/germ transfer and DAI capstone | WX01-WX03 plus parent FDSP2 germ theorem | WX |
+
+The four WX endpoints are the active mathematical work of this
+B-Tier target. Formal import compatibility, Lake registration and
+native compiler diagnostics are A-Tier preparation tasks, not extra
+mathematical WX endpoints.
+
+# 9. Dependency map
+
+  FRONTDOOR admissible code space
+       |
+       +--> FDSP1 deformation A_c and prime-local resolvent candidates
+       |        |
+       |        +--> leading prime signatures (WX)
+       |                  |
+       |                  +--> unbounded progression classification (WX01)
+       |                  +--> uniform Newton separation (WX02)
+       |
+       +--> FDSP2 deformed Dirichlet family
+                |
+                +--> mixed analytic jets
+                +--> prime-boundary frequency separation
+                +--> prime-coordinate derivations D_p
+                +--> prime-coefficient algebraic-independence criterion
+                +--> germ/fraction-field hypertranscendence (AX parent)
+
+  FDSP1 signatures + FDSP2 coefficient rows
+       |
+       +--> common arithmetic realization (WX03)
+       +--> combined coefficient/germ transfer (WX04)
+       |
+       v
+  DAI_FDSP1_FDSP2_ADMISSIBLE_DIFFERENTIAL_INDEPENDENCE
+
+Separate downstream branch:
+  DAI function/germ result
+       - - -> boundary/specialization persistence
+       - - -> P-admission
+       - - -> numerical OZDI
+All dashed edges remain separate WX/CX work; none is part of the
+current DAI capstone.
+
+# 10. Formalization plan
+
+Proposed folder-local modules, only after the mathematical interfaces
+are fixed:
+
+  DAI/Spine/Definitions.lean
+    DAI derivation family, FDSP1 admissible row index, FDSP2 jet index,
+    common coefficient carrier and finite-support relation.
+
+  DAI/Spine/FDSP2Parent.lean
+    Narrow import adapter to the exact FDSP2 mixed-jet theorem and
+    prime-coordinate criterion. Do not duplicate the parent proof.
+
+  DAI/Spine/FDSP1Admissible.lean
+    Exact admissible code and prime-local function interface, retaining
+    the unresolved measure/spectral providers as explicit parameters.
+
+  DAI/Spine/PrimeSignatures.lean
+    Leading coefficient/valuation signatures and their finite
+    separation statement.
+
+  DAI/Spine/NewtonSeparation.lean
+    Finite-support dominance proof, with all growth and cofinality
+    hypotheses explicit.
+
+  DAI/Spine/CommonRealization.lean
+    Coefficient-preserving map into the FDSP2 arithmetic convolution
+    algebra; prove compatibility with D_p and analytic row realization.
+
+  DAI/Spine/Closure.lean
+    Conditional DAI theorem from the exact WX provider interfaces.
+
+  DAI/AdmissionCheck.lean
+    Separate #print axioms audits for the parameterized closure and
+    any explicitly DUMMY instance.
+
+Do not create a default target or import the unfinished numerical
+P-functional/OZDI receiver into the analytic DAI root.
+
+# 11. Prioritized work order
+
+1. Freeze the exact finite leading-prime signature for each FDSP1
+   admissible function. This determines what Newton must separate.
+2. Prove the unbounded progression selector for every finite signature
+   set. Keep the selector's dependence on the finite relation explicit.
+3. Prove strict leading-term dominance with a summable/uniform tail.
+4. Construct the coefficient-preserving common realization.
+5. Apply the existing FDSP2 prime-coordinate criterion.
+6. Transfer from the arithmetic convolution algebra to the analytic
+   germ field and close the combined DAI family.
+7. Only afterward study P-functional boundary specialization as a
+   separate downstream target.
+
+# 12. Evidence and exclusions
+
+- The FDSP2 source states the full mixed-jet independence theorem and
+  its prime-coordinate proof chain. The README records a historical
+  native work pass for a particular source revision; final certification
+  and the current source-revision reconciliation remain separate.
+- FDSP1's mandatory prime-local resolvent target has eight WX inputs;
+  its optional WX09 exact-family identification remains outside the
+  mandatory target. It is not treated as an established unconditional
+  independence theorem.
+- The FDSP1/FDSP2 common realization, unbounded progression selector,
+  and uniform Newton separation are not proved by the parent FDSP2
+  endpoint.
+- No numerical zeta-value independence, P-admission, OZDI, or Schanuel
+  theorem is claimed.
+- No Lean execution, worker submission, kernel verification, final
+  certification, database admission, or publication certification is
+  claimed by this B-Tier record.
+
+Remaining WX endpoints: 4
