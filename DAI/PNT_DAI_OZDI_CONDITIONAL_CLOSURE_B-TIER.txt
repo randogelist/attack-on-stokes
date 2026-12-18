@@ -3626,4 +3626,69 @@ native verification is claimed. The historical generic receiver
 pass remains pinned to its earlier exact source revision; the
 Joint* direct route remains source-only pending its own worker audit.
 
+================================================================================
+## 51. AHVR EULER-GERM / P-GRADIENT INTERTWINER — PRELEAN CANDIDATE
+================================================================================
+
+New module:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/
+    AHVREulerGermIntertwiner.lean
+
+Exact source inputs:
+  AHVRPrimeMoments
+  DAI/AHVRPrincipalMomentAdapter.lean
+  DAI/JointMomentBackend.lean
+
+Prepared finite combinations:
+  ahvrEulerGermCombination(P,s)
+    = sum_(i in P.vars) gradient(P,i)
+        iteratedDeriv(i.2,eulerGermValue(chi0),s+2*i.1+3)
+
+  ahvrEulerCorrectionCombination(P,s)
+    = sum_(i in P.vars) gradient(P,i)
+        iteratedDeriv(i.2,eulerCorrection(chi0),s+2*i.1+3)
+
+  ahvrPrimePowerMomentCombination(P,s)
+    = sum_(i in P.vars) gradient(P,i)(-1)^i.2
+        primePowerMoment(chi0,i.2,s+2*i.1+3)
+
+Prepared identities:
+  ahvrPrimePowerMomentCombination_eq_adapter
+  ahvrEulerGermCombination_eq_correction_sub_moments
+  ahvrEulerGermCombination_eq_correction_sub_PGradientMoment
+
+The central exact identity is:
+  EulerGermCombination(P,s)
+    = EulerCorrectionCombination(P,s)
+      - pGradientMomentCombination(ahvrPrincipalMomentData,P,s)
+  for Re(s)>1.
+
+This is a finite-sum transport of the existing theorem
+  eulerGerm_iteratedDeriv_eq_primePowerMoment
+and uses the canonical Mangoldt sign convention. The factor (-1)^m
+occurs in the moment term, not as an additional sign on the Euler-germ
+or correction derivative.
+
+Lake:
+  PNTDAIOZDIFutureEndpoints now includes the new module as an opt-in
+  root and glob. Default targets remain unchanged.
+
+Mathematical significance:
+  This removes the derivative-to-moment assembly gap. The Euler-germ
+  side and the PNT-DAI P-gradient side are now expressed in one exact
+  finite identity. The explicit correction remains present and cannot
+  be discarded without a separate cancellation theorem.
+
+Still open:
+  - prove the relation-sensitive vanishing of the Euler-germ/correction
+    combination, or prove a matching correction cancellation;
+  - derive the required vanishing from the selected RH/PNT/AHVR inputs;
+  - native-check the actual principal adapter and this new intertwiner.
+
+This module does NOT prove PNT_DAI, does NOT infer relation persistence
+from P(Z)=0, and does NOT identify the AHVR zero-counting measure with
+the Mangoldt measure or the PFA resolvent.
+
+Source status: prepared and published; no Lean/Lake/kernel execution.
+No evidence promotion.
 Remaining WX endpoints: 3
