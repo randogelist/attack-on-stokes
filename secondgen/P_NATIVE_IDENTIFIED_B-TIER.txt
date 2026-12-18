@@ -2174,3 +2174,188 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+27. CORRECTION — GP MOMENT DETERMINACY IS NOT A PREREQUISITE FOR FINITE P-NATIVE IDENTIFICATION
+================================================================================
+
+This section reduces the WX-05 dependency graph.
+
+There are two distinct questions:
+
+  (A) Identify the given P-functional with the differential of the
+      explicitly constructed GP moment system.
+
+  (B) Prove that the GP positive measure is uniquely determined among
+      all finite positive measures by its full mixed-moment sequence.
+
+(A) does not require (B). Full Carleman/Hausdorff moment determinacy
+is therefore not a blocking dependency for the finite P-native
+Gram/Riesz construction.
+
+27.1 DIRECT FINITE GRAM ROUTE
+
+Fix finite I subset N x N and:
+  phi_(k,m)(n)=(-log n)^m/n^(2k),
+  w_n=n^(-3).
+
+Define:
+  G_I(i,j)=sum_(n>=1)w_n phi_i(n)phi_j(n).
+
+The entries converge absolutely because I is finite and every fixed
+logarithmic power is summable against n^(-3).
+
+For c in R^I:
+  c^T G_I c
+    = sum_(n>=1)w_n (sum_(i in I)c_i phi_i(n))^2.
+
+Section 21 proves finite feature independence:
+  sum_(i in I)c_i phi_i(n)=0 for all n -> c=0.
+
+If c!=0, at least one feature value is nonzero. Since every w_n>0:
+  c^T G_I c>0.
+
+Therefore G_I is symmetric positive definite and invertible.
+
+This proof uses only:
+  - convergence of the finite Gram entries;
+  - strict positivity of the weights;
+  - finite feature independence.
+
+It does not use uniqueness of the GP measure among arbitrary
+competitor measures.
+
+27.2 CONSTRUCTIVE RIESZ IDENTITY
+
+For the untwisted zeta P-functional, Section 22 establishes:
+  a_P(i)=partial_i P(Z) is real.
+
+Set:
+  u_P=G_I^(-1)a_P.
+
+Then:
+  G_I u_P=a_P.
+
+For every h in C^I:
+  u_P^T G_I h
+    = (G_I u_P)^T h
+    = a_P^T h
+    = sum_(i in I) partial_i P(Z) h_i
+    = PFunctional(I,P,h).
+
+Thus:
+  PFunctional(I,P,h)=u_P^T G_I h.
+
+This is the actual finite-dimensional constructive Riesz
+representation in the native bilinear convention. No conjugation
+is inserted into the PFunctional pairing.
+
+27.3 DIRECTIONAL DIFFERENTIAL
+
+For the finite polynomial P and finite tangent h:
+  d/d epsilon P(Z+epsilon h)|_(epsilon=0)
+    = sum_(i in I) partial_i P(Z)h_i
+    = PFunctional(I,P,h).
+
+The first equality is the ordinary finite-dimensional polynomial
+chain rule. Combined with 27.2, it identifies the polynomial
+differential with the GP Gram pairing.
+
+27.4 REDUCED WX-05 DEPENDENCY GRAPH
+
+  GP mixed-moment series identity
+       |
+       v
+  finite feature independence (Section 21)
+       |
+       v
+  strict finite-coordinate Gram positivity
+       |
+       v
+  inverse Gram and explicit Riesz vector
+       |
+       v
+  polynomial directional chain rule
+       |
+       v
+  P_NATIVE_IDENTIFIED
+
+GP_MOMENT_DETERMINACY is retained as a separate uniqueness extension.
+It is not a prerequisite for the above finite-dimensional chain.
+
+27.5 ROLE OF FULL MOMENT DETERMINACY
+
+The Carleman/Hausdorff endpoint remains useful for:
+  - uniqueness of the GP measure among all finite positive measures
+    on the specified product domain;
+  - comparing an independently constructed measure against mu_GP;
+  - any future measure-level equivalence requiring equality of
+    all mixed moments.
+
+It is not needed merely to evaluate the known atomic GP measure,
+compute its moments, form a finite Gram matrix, or invert that matrix.
+
+27.6 UPDATED ANALYTICAL SUBSPINE FOR WX-05
+
+The actual blocking tasks are now:
+
+  27.6.01 REAL ZETA JETS:
+    prove all zeta derivatives at real arguments >1 are real in the
+    exact canonical coordinate convention.
+
+  27.6.02 MIXED-MOMENT ENTRY:
+    identify each infinite Gram entry with the corresponding
+    convergent mixed-moment series.
+
+  27.6.03 FEATURE INDEPENDENCE:
+    integrate Section 21's asymptotic separation into the GP feature
+    type used by the source.
+
+  27.6.04 STRICT GRAM:
+    prove the infinite finite-coordinate Gram matrix is positive
+    definite.
+
+  27.6.05 FINITE CUTOFF:
+    extract a finite full-rank cutoff if a finite certificate is
+    required; distinguish this from the infinite Gram inverse.
+
+  27.6.06 INVERSE:
+    construct G_I^(-1) and prove G_I u_P=a_P.
+
+  27.6.07 COMPLEX EXTENSION:
+    extend the real Gram matrix complex-bilinearly in the tangent
+    variable, preserving the source's multiplication order.
+
+  27.6.08 DIRECTIONAL CHAIN RULE:
+    identify the finite polynomial derivative with PFunctional.
+
+  27.6.09 RIESZ IDENTITY:
+    prove PFunctional(I,P,h)=u_P^T G_I h.
+
+  27.6.10 NATIVE COMPOSITION:
+    package the exact P-native identification theorem.
+
+27.7 STATUS
+
+On paper:
+  - the finite Gram is strictly positive definite;
+  - the inverse-Gram vector is explicitly defined;
+  - the complex-bilinear PFunctional identity follows;
+  - the polynomial directional derivative is the same functional.
+
+Open for source-level integration / Lean:
+  - exact realness and mixed-moment adapters;
+  - strict Gram theorem in the repository's Lean types;
+  - matrix inverse construction and equality;
+  - polynomial chain-rule theorem;
+  - composition into the public P_NATIVE_IDENTIFIED endpoint.
+
+The full GP moment-determinacy theorem is no longer counted as a
+blocking dependency for WX-05.
+
+No parent WX endpoint is closed by this paper correction alone.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 2
