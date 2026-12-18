@@ -1229,3 +1229,213 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Sections 22–24.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+25. P-FUNCTIONAL EXPONENTIAL-POLYNOMIAL AND LAPLACE ADAPTER
+================================================================================
+
+This section makes the P-functional coefficient sequence a sampled
+finite exponential-polynomial. It also corrects the integration-by-parts
+formula from the preceding discussion.
+
+25.1 EXPONENTIAL-POLYNOMIAL
+
+For finite support I and evaluated gradient g_P, define
+  F_P(t)
+    := sum_((k,m) in I)
+         a_(k,m)(P) * (-t)^m * exp(-(2*k+3)*t).
+
+Then for every N>=0,
+  b_P(N)=F_P(log(N+1)).
+
+This is exact by substitution.
+
+25.2 CONTINUOUS LAPLACE TRANSFORM
+
+For Re(s)>-3 (and in particular for Re(s)>1), termwise integration
+of the finite sum gives
+  L_P(s)
+    := integral_0^infinity F_P(t) exp(-s*t) dt
+     = sum_((k,m) in I)
+         a_(k,m)(P)*(-1)^m*m!/(s+2*k+3)^(m+1).
+
+The rational functions
+  (-1)^m*m!/(s+2*k+3)^(m+1)
+have distinct poles and pole orders for distinct pairs (k,m).
+Comparison of principal parts shows that
+  g_P != 0  =>  L_P is not identically zero.
+
+Thus L_P is an injective rational encoding of the finite evaluated
+gradient.
+
+25.3 MANGOLDT STIELTJES REPRESENTATION
+
+Let
+  psi(x)=sum_(n<=x) Lambda(n),
+  E(t)=psi(exp(t))-exp(t), t>=0.
+
+Use the right-continuous Stieltjes convention. Then
+  d psi(exp(t)) = sum_(n>=2) Lambda(n) delta_(log n),
+and
+  d psi(exp(t)) = exp(t) dt + dE(t).
+
+The prime-power P-gradient Dirichlet transform is
+  M_P(s)
+    := sum_(n>=2) Lambda(n)*b_P(n-1)*n^(-s)
+     = integral_[0,infinity) F_P(t) exp(-s*t) d psi(exp(t)).
+
+Hence, for Re(s)>1,
+  M_P(s)
+    = L_P(s-1)
+      + integral_[0,infinity) F_P(t) exp(-s*t) dE(t).
+
+The first term is explicitly
+  L_P(s-1)
+    = sum_((k,m) in I)
+        a_(k,m)(P)*(-1)^m*m!/(s+2*k+2)^(m+1).
+
+25.4 CORRECT INTEGRATION BY PARTS
+
+Put g_s(t)=F_P(t)exp(-s*t). Since E(0)=-1 (psi(1)=0)
+and g_s(t)E(t)->0 as t->infinity for Re(s)>1 under the
+standard PNT-size bound E(t)=O(exp(t)), Stieltjes integration
+by parts gives
+  integral_[0,infinity) g_s(t) dE(t)
+    = F_P(0) - integral_0^infinity E(t) g_s'(t) dt
+    = F_P(0)
+      - integral_0^infinity E(t) exp(-s*t)
+          (F_P'(t)-s*F_P(t)) dt.
+
+Therefore the correct formula is
+  M_P(s)
+    = sum_((k,m) in I)
+        a_(k,m)(P)*(-1)^m*m!/(s+2*k+2)^(m+1)
+      + sum_(k:(k,0) in I) a_(k,0)(P)
+      - integral_0^infinity E(t)exp(-s*t)
+          (F_P'(t)-s*F_P(t)) dt.
+
+The endpoint term is F_P(0)=sum_k a_(k,0)(P).
+The term -s F_P(t) inside the derivative is essential.
+
+CORRECTION:
+  Any earlier formula omitting the -s*F_P term from the integration-
+  by-parts integrand is withdrawn. The displayed formula in 25.4 is
+  the corrected identity. Convergence and the vanishing upper
+  boundary are to be stated with the exact growth hypothesis on E;
+  Re(s)>1 is a safe initial half-plane under E(t)=O(exp(t)).
+
+================================================================================
+26. EXACT SOLOBOLO PARAMETER MATCH — INDEX AND NORMALIZATION CORRECTION
+================================================================================
+
+The SOLOBOLO n=1 Fourier–Laplace feature is
+  T_(r,a)(gamma)
+    = (r+1)! /
+      (sqrt((2*r+2)!)*(a+1/2+i*gamma)^(r+2)).
+
+For a P-functional coordinate (k,m) with m>=1, put
+  r=m-1,
+  a=2*k+5/2+sigma,
+where sigma>0 is a chosen real shift. Then
+  a+1/2+i*gamma = sigma+2*k+3+i*gamma,
+and
+  T_(m-1,2*k+5/2+sigma)(gamma)
+    = m! /
+      (sqrt((2*m)!)*(sigma+2*k+3+i*gamma)^(m+1)).
+
+Thus the exact P-Laplace basis term at s=sigma+i*gamma is
+  (-1)^m*m!/(sigma+2*k+3+i*gamma)^(m+1)
+  = (-1)^m*sqrt((2*m)!) *
+      T_(m-1,2*k+5/2+sigma)(gamma).
+
+The earlier shorthand a=2k+3 was incorrect by a half-unit and
+omitted the normalization factor sqrt((2m)!). The corrected matching
+is the formula above.
+
+The m=0 coordinate is not in the original SOLOBOLO family r>=0.
+It requires a separate base test
+  T_(-1,a)(gamma):=1/(a+1/2+i*gamma),
+or an explicitly enlarged basis with r=-1. This extension is
+elementary as a Laplace transform but is not part of the existing
+SOLOBOLO BX-83 source and must be recorded as an added base channel.
+
+This gives an exact finite test-function dictionary for the
+P-gradient Laplace transform on a vertical line Re(s)=sigma>0,
+after adding the m=0 base channel. It does not yet identify the
+corresponding AHVR sampled Gram with the P-functional square-pole
+matrix.
+
+================================================================================
+27. POSITIVE SAMPLED GRAM DOES NOT GIVE RELATION ANNIHILATION
+================================================================================
+
+Let I be a finite P-coordinate block and let T_i be its matched
+rational Fourier–Laplace tests. The compact AHVR construction gives
+a positive definite sampled Gram
+  Q_chi(i,j)
+    = sum_(gamma in Gamma) chi(gamma)
+       T_i(gamma) conjugate(T_j(gamma)),
+for a suitable compact cutoff chi positive at a finite determining
+set of zero ordinates.
+
+For a coefficient vector c, this gives
+  c^* Q_chi c > 0 whenever c != 0.
+
+The P-gradient vector g_P can be inserted as c (up to the explicit
+diagonal normalization/sign matrix from Section 26), yielding a
+faithful positive norm of the transformed gradient.
+
+But the numerical relation P(Z)=0 does NOT imply g_P=0, nor does
+it imply g_P^* Q_chi g_P=0. Positivity supplies a detector, not an
+annihilation identity.
+
+To use this Gram for closure, one would still need an independent
+theorem deriving
+  P(Z)=0 -> g_P^* Q_chi g_P=0
+or an equivalent relation-sensitive spectral identity. Since Q_chi
+is positive definite, that assertion forces g_P=0 and hence OZDI
+by minimal-degree descent. It is therefore equivalent in strength
+to the desired numerical algebraic independence.
+
+Consequently the finite sampled Gram is a genuine provider-side
+nondegeneracy theorem, but it does not weaken CX-2 and does not
+close the relation-transfer gap.
+
+================================================================================
+28. UPDATED CROSS-INFERENCE AND STATUS
+================================================================================
+
+The exact finite chain now reads:
+
+  g_P
+    -> F_P(t)                       [exact]
+    -> L_P(s)                       [exact rational transform]
+    -> M_P(s)                       [Mangoldt Stieltjes identity]
+    -> AHVR primePowerMoment data   [source adapter still required]
+    -> compact AHVR zero sampling   [existing fixed-test theorem]
+    -> positive sampled Gram        [finite construction]
+
+The square-pole route remains a distinct receiver:
+  b_P(N)=F_P(log(N+1))
+    -> Res_(z=(N+1)^2) H_P(z)=-(N+1)^2 b_P(N).
+
+No identity yet maps the AHVR zero-sampled Gram to these individual
+natural-index residues.
+
+The corrected SOLOBOLO parameter dictionary gives a finite family
+of rational tests on a vertical line, but the following remain open:
+  (i) exact matching of the all-coordinate P-gradient to the AHVR
+      character/Taylor response, including the m=0 base channel;
+  (ii) exact conductor/Gamma/principal-pole correction accounting;
+  (iii) transport from the zero-sampled Gram to the P-functional
+       square-pole boundary coefficients;
+  (iv) relation-sensitive annihilation.
+
+Parent WX-01 remains:
+  RH_TO_AHVR_FINITE_SQUARE_POLE_ADMISSION.
+
+The compact sampled-Gram construction and Laplace adapter do not
+close WX-01. No evidence status is promoted.
+
+Remaining WX endpoints: 1
