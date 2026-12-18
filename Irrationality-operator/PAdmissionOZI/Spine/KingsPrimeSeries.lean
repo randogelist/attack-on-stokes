@@ -66,6 +66,8 @@ def oddZetaKingsLogDerivative
 /-- The concrete value-only observable system, now using the literal
     factorial-progression prime Dirichlet series. -/
 def concreteOddZetaObservableSystem : ObservableSystem :=
-  oddZetaObservableSystem oddZetaKingsLogDerivative
+  oddZetaObservableSystem
+    (fun f j s => kingsProduct (oddZetaEval f.1) (Nat.factorial j) s)
+    oddZetaKingsLogDerivative
 
 end PAdmissionOZI
