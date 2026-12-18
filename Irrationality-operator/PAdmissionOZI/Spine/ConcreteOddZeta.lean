@@ -32,7 +32,7 @@ theorem oddZeta_eq_realCast (k : ℕ) :
     riemannZeta ((2 * (k : ℝ) + 3 : ℝ) : ℂ) =
       (oddZetaReal k : ℂ) := by
   apply Complex.ext
-  · rfl
+  · simp [oddZetaReal]
   · simpa [oddZetaReal] using oddZeta_im_eq_zero k
 
 /-- The finite rational-polynomial evaluation map on all odd-zeta values. -/
@@ -82,9 +82,11 @@ theorem oddZetaValueOZI_iff_systemOZI
   classical
   constructor
   · intro h p _ hp
-    apply h p
-    intro hp0
-    exact hp (Subtype.ext hp0)
+    have hpne : p.1 ≠ 0 := by
+      intro hp0
+      apply p.2
+      exact ⟨0, by simpa [hp0]⟩
+    exact h p.1 hpne hp
   · intro h p hp
     by_cases hnonconstant : HasPositiveDegree p
     · exact h ⟨p, hnonconstant⟩ trivial hp
