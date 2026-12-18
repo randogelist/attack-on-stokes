@@ -132,3 +132,8 @@ close numerical independence or positive-t hypertranscendence transfer.
 - [P_ADMISSION_FINITE_GRAM_CONSTRUCTOR.md](P_ADMISSION_FINITE_GRAM_CONSTRUCTOR.md):
   derives the finite Gram expansion and a constructive inverse-Gram
   admission theorem, replacing arbitrary Riesz witness fields by outputs.
+
+- [P_RELATION_PERSISTENCE_OBSTRUCTION.md](P_RELATION_PERSISTENCE_OBSTRUCTION.md):
+  records the exact counterexample showing why function-germ algebraic
+  independence and a full-rank boundary Jacobian do not eliminate numerical
+  boundary relations.
