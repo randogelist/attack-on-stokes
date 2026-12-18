@@ -46,6 +46,10 @@ See [CS08_FDSP2_DERIVATIVE_ENHANCED_FIBERS_B-TIER.md](CS08_FDSP2_DERIVATIVE_ENHA
 
 See [CS08_BINARY_UNISOLVENCE_ALL_SIGMA.md](CS08_BINARY_UNISOLVENCE_ALL_SIGMA.md). The earlier positive-σ alphabet-growth restriction is unnecessary: every admissible code has at least two choices at every digit. Tail-spanning coefficient columns provide successive bases, and a finite-difference induction proves that their binary subset sums are unisolvent for polynomials of degree at most the number of stages. This closes the σ=0 on-paper obstruction and extends the CS08 nowhere-density argument to 0≤σ≤1. Lean formalization and Royal Court root verification remain pending.
 
+## Explicit CS08 tail-rank separation
+
+See [CS08_TAIL_RANK_EXPLICIT_SEPARATION.md](CS08_TAIL_RANK_EXPLICIT_SEPARATION.md). The coefficient relation is expanded as a Dirichlet series with polynomial-in-shift coefficients. A least-index argument gives an explicit exponentially decaying remainder, forcing each coefficient polynomial to vanish. Falling-factorial independence separates the t-derivative orders, and the existing FDSP2 prime-row theorem separates the remaining character/shift/log-derivative rows. This proves tail spanning and supplies arbitrarily late invertible digit blocks on paper; Lean formalization remains pending.
+
 ## Evidence boundary
 
 The KINGS donor root has a native work pass at 3fac855b3e2f7ca139fc0705f389ef75644b4432, run 48181576671, worker leaner-e-02, exit 0. No transitive axiom audit or final certification is promoted by this extension. All CS obligations are new formal work. This publication adds only documentation and index files; no Lean library/default target change, compiler assignment, scheduling, or new axioms.
