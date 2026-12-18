@@ -144,7 +144,7 @@ The letters are schematic, not a fixed number of stages. We split the former C-s
 
 ## 4A. Stage C₁ — analytic upgrade
 
-`StrongKGRHAnalyticUpgrade` upgrades each zero-free continuation to a certificate carrying the initial product/logarithmic-derivative identity, the continued logarithmic derivative, its analyticity at s=1, and agreement with the initial Dirichlet series. This is the classical analytic adapter, not a second conjectural input.
+`StrongKGRHAnalyticUpgrade` upgrades each zero-free continuation to a certificate carrying the initial product/logarithmic-derivative identity, the continued logarithmic derivative, its analyticity at s=1, and agreement with the initial Dirichlet series. This is a standard complex-analytic adapter, not a second conjectural input; its concrete derivation and formalization remain an obligation.
 
 The theorem `strongKGRHAnalyticUpgrade_of_cofinal` gives C₀ → C₁.
 
