@@ -76,3 +76,5 @@ and conditional point-specialization interface.
 #check FDSNOZDIFaithfulSpecialization.boundaryDiagonalScalar_ne_zero
 #check FDSNOZDIFaithfulSpecialization.BoundaryJetPrimeIndependence
 #check FDSNOZDIFaithfulSpecialization.BoundaryPointRelationReflection
+
+#check FDSNOZDIFaithfulSpecialization.noExceptionalSpecialization_iff_numerical
