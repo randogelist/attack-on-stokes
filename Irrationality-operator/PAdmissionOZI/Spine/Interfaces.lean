@@ -28,7 +28,9 @@ def WeakAbelianLimit (D : ℝ → ℂ) : Prop :=
     (nhdsWithin 1 (Set.Ioi 1))
     (𝓝 (0 : ℂ))
 
-structure StrongKGRHCertificate
+/-- The literal strong KGRH CX: a holomorphic, zero-free continuation
+    of the actual KINGS product to the critical half-plane. -/
+structure StrongKGRHContinuation
     (S : ObservableSystem) (f : S.Observable) (j : ℕ) where
   continuation : ℂ → ℂ
   holomorphicOnCriticalHalfPlane :
@@ -39,6 +41,14 @@ structure StrongKGRHCertificate
   agreesWithInitialProduct :
     ∀ z : ℂ, 1 < z.re →
       S.twistedProduct f j z = continuation z
+
+/-- Analytic upgrade of a zero-free continuation. The additional fields
+    are standard analytic compatibility obligations: the initial
+    logarithmic-derivative identity and the analytic continuation of
+    that logarithmic derivative to s=1. -/
+structure StrongKGRHCertificate
+    (S : ObservableSystem) (f : S.Observable) (j : ℕ)
+    extends StrongKGRHContinuation S f j where
   initialProductLogDerivativeIdentity :
     ∀ σ : ℝ, 1 < σ →
       S.twistedLogDerivative f j σ =
@@ -56,9 +66,32 @@ structure StrongKGRHCertificate
       S.twistedLogDerivative f j σ =
         continuedLogDerivative (σ : ℂ)
 
+/-- Stage C0: cofinal strong zero-free continuation, the explicit CX. -/
+def StrongKGRHZeroFreeCofinal (S : ObservableSystem) : Prop :=
+  ∀ f, S.Nonconstant f → ∀ J : ℕ, 2 ≤ J →
+    ∃ j : ℕ, J ≤ j ∧ StrongKGRHContinuation S f j
+
+/-- The classical analytic upgrade from the zero-free continuation to
+    the boundary-regular logarithmic-derivative certificate. -/
+def StrongKGRHAnalyticUpgrade (S : ObservableSystem) : Prop :=
+  ∀ f j, StrongKGRHContinuation S f j →
+    StrongKGRHCertificate S f j
+
+/-- Stage C1: cofinal continuation certificates carrying the analytic
+    logarithmic-derivative upgrade required by the receiver. -/
 def StrongKGRHCofinal (S : ObservableSystem) : Prop :=
   ∀ f, S.Nonconstant f → ∀ J : ℕ, 2 ≤ J →
     ∃ j : ℕ, J ≤ j ∧ StrongKGRHCertificate S f j
+
+/-- C0 plus the analytic upgrade gives the packaged C1 certificates. -/
+theorem strongKGRHAnalyticUpgrade_of_cofinal
+    (S : ObservableSystem)
+    (hC0 : StrongKGRHZeroFreeCofinal S)
+    (hUpgrade : StrongKGRHAnalyticUpgrade S) :
+    StrongKGRHCofinal S := by
+  intro f hf J hJ2
+  obtain ⟨j, hJ, hcont⟩ := hC0 f hf J hJ2
+  exact ⟨j, hJ, hUpgrade f j hcont⟩
 
 def WeakKingsCofinal (S : ObservableSystem) : Prop :=
   ∀ f, S.Nonconstant f → ∀ J : ℕ, 2 ≤ J →
