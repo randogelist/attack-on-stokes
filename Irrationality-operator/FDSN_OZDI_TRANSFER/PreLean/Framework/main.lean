@@ -6,3 +6,4 @@ The checkpoint is opt-in and does not change defaultTargets.
 -/ 
 import FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentAdapter
 import FDSN_OZDI_TRANSFER.PreLean.Framework.AHVRMomentInterchange
+import FDSN_OZDI_TRANSFER.PreLean.Framework.MomentPrimeRecovery
