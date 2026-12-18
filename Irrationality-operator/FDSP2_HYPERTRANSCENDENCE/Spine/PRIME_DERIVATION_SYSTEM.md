@@ -51,9 +51,7 @@ Prime-coordinate arithmetic derivations and the algebraic-independence
 criterion.
 
 
-Status: mathematical derivation documented; Lean source exists in
-`PrimeLeibniz.lean` and `PrimeCriterion.lean`; native verification is not
-claimed by this document.
+Status: A-Tier verified core within the FDSP2_HYPERTRANSCENDENCE R4 native dependency closure. The additional explanatory extensions below are not all separately Lean-verified; see the scoped evidence record in §0.
 
 ## 1. Dirichlet convolution as a prime-coordinate power-series algebra
 
