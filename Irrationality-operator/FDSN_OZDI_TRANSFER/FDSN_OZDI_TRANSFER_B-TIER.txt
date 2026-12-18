@@ -1320,3 +1320,39 @@ relation-sensitive RH-to-PFA synthesis obligation remains unchanged.
 
 Parent status remains:
   Remaining WX endpoints: 1
+## CHILD FRONTIER — DAI DIAGONAL QQRH/AHVR ALIGNMENT
+
+Added child B-Tier target:
+  DAI_DIAGONAL_ZERO_FREE_WINDOW_ALIGNMENT
+
+Record:
+  DAI/DAI_B-TIER.txt
+
+The child derives a diagonal sequence from cofinal QQRH slopes m_n:
+  T_n := sqrt(m_n)
+  X_n := floor(exp((m_n/(T_n+2))^2))
+  δ_n := width(X_n) = 1/sqrt(log X_n).
+
+Elementary floor/log bounds give:
+  X_n → ∞,
+  δ_n → 0,
+  T_n → ∞,
+  T_n < m_n δ_n.
+
+Consequently QQRH(m_n) gives:
+  ζ(1/2 + δ_n + i t) ≠ 0
+  for every |t| ≤ T_n.
+
+The existing principal AHVR fixed-test zero-counting convergence persists
+along X_n by subsequence stability. No moving-test uniformity is claimed.
+
+DAI endpoint status:
+  BX — complete on-paper derivation; Lean verification pending.
+  Remaining WX endpoints: 0
+  A-Tierability ready.
+
+This child does not close the EMPORER shifted-channel spectral intertwiner
+or the parent RH-to-PFA relation-sensitive annihilation theorem.
+
+Parent status remains:
+  Remaining WX endpoints: 1
