@@ -1,2661 +1,804 @@
-TARGET: DAI
+TARGET: DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE
+PARENT: DAI
 FOLDER: DAI/
-MODE: B_TIER
+FILE: DAI/B-Tier.txt
 BRANCH: main
-PARENT PROGRAM: attack-on-stokes
-STATUS: DEVELOPED B-TIER FRONTIER; analytical source map and local receiver reduced
-SCOPE: generalized differential-arithmetic prime reconstruction and its P-functional/OZDI application
-EVIDENCE: on-paper derivations and inspected source interfaces; no new Lean compilation or worker result claimed
+MODE: B_TIER
+TERMINAL: OZDI
+SCOPE: JOINT GP / KING / GENERALIZED SOLOBOLO / 4D LAPLACIAN / HVR / AHVR / AHVRPNT / P-ADMISSION INTERFACE
+STATUS: DEVELOPED B-TIER SYNTHESIS; CENTRAL RELATION-SENSITIVE ADMISSION OPEN
+EVIDENCE: REPOSITORY SOURCE INSPECTION + ON-PAPER IDENTITIES; NO NEW LEAN EXECUTION OR EVIDENCE PROMOTION
 
-# DAI — Differential Arithmetic Independence
+================================================================================
+0. AUTHORITATIVE SCOPE AND CORRECTION
+================================================================================
 
-## 0. Target and scope
+This file is the joint B-Tier synthesis record for the DAI/OZDI branch.
 
-DAI is the unspecialized differential-arithmetic independence program.
+The terminal objective is universal odd-zeta irrationality:
 
-Its purpose is to organize a general analytical route in which:
-  CX_PNT
-    -> generalized differential-arithmetic prime reconstruction
-    -> arithmetic/spectral P-admission
-    -> global P-closure
-    -> differential-arithmetic independence.
+  OZDI:
+    forall k >= 1, Irrational(zeta(2*k+1)).
 
-The odd-zeta derivative family is an application of this framework, not part of the definition of the generalized PNT.
+The active target is:
 
-DAI must keep separate:
-- conditional arithmetic inputs (CX);
-- unconditional coefficient identities and analytic transforms;
-- conjectural or unproved transfer bridges (WX);
-- B-Tier-closed derivations (BX);
-- Lean-verified endpoints (A-Tier evidence).
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
 
-No endpoint is promoted by naming, source preparation, or a successful compilation of a statement whose key hypotheses remain assumed.
+This branch does NOT target or freeze a universal generalized
+differential-arithmetic prime number theorem (universal DAI-PNT).
+No theorem for arbitrary differential-polynomial phases is required
+unless a later proof explicitly demonstrates that it is needed for the
+OZDI receiver.
 
-## 1. General differential-arithmetic setting
+The intended provider architecture is:
 
-Let A be a commutative Q-algebra equipped with a derivation ∂, and let
-  χ : A -> C
-be an admissible specialization.
-
-For a finite family f_1,...,f_r in A and a polynomial
-  P in Q[X_1,...,X_r],
-define the specialized phase
-  α_P := χ(P(f_1,...,f_r)).
-
-For a polynomial frequency
-  Q in Z[x], degree(Q) >= 1,
-a modulus L >= 2, and a residue class a with gcd(a,L)=1, define
-  Θ_(α,Q;L,a)(X)
-    := φ(L) * sum_(p <= X, p ≡ a mod L)
-         log(p) exp(2πi α Q(p)).
-
-The general framework must classify arithmetic resonances correctly.
-If the phase is periodic on the selected reduced residue classes, retain
-its exact arithmetic main term κ. If the phase is non-resonant, the
-qualitative prime-equidistribution target has zero main term.
-
-The proposed quantitative generalized PNT is:
-  Θ_(α,Q;L,a)(X)
-    = κ_(α,Q;L,a) X + O_(data,ε)(X^(1/2+ε))
-for every ε>0.
-
-This is a research target, not a theorem currently supplied by the
-classical RH package. Its hypotheses must state the admissible phase
-class and the required uniformity. Rational periodic phases require
-their nonzero main term and cannot be placed in a zero-cancellation
-branch.
-
-## 2. Conditional PNT foundation
-
-Freeze the conditional input package as CX_PNT, with only those
-literature-grounded RH-type assumptions whose coefficient systems
-actually occur in the selected arithmetic reconstruction.
-
-Candidate components:
-- classical RH for the principal rational-prime channel;
-- Dirichlet GRH only after a character/progression coefficient adapter
-  is constructed;
-- Dedekind RH only after an ideal-coefficient / trace-norm adapter exists;
-- Hecke or automorphic RH only after the corresponding Hecke or
-  automorphic coefficient system is introduced;
-- generalized Ramanujan input only where the relevant automorphic
-  normalization requires it.
-
-Do not include every RH-type conjecture merely to make CX_PNT look
-stronger. The active input must be minimized against the actual
-coefficient family.
-
-Required transfer theorem:
-  RH_TYPE_TO_GENERALIZED_DIFFERENTIAL_PNT:
-    CX_PNT -> GENERALIZED_DIFFERENTIAL_ARITHMETIC_PNT.
-
-This is WX. It is not a known automatic consequence of RH, GRH,
-Hecke GRH, Dedekind RH, or their conjunction. The analytic adapter
-must identify the phase sums and prove the required quantitative
-uniformity.
-
-## 3. Spectral arithmetic reconstruction spine
-
-The proposed reconstruction sequence is:
-
-  KING
+  GP
+    -> KING
+    -> Generalized SOLOBOLO
+    -> 4D radial-Laplacian moment interface
+    -> HVR
     -> AHVR
     -> AHVRPNT
-    -> HVR
-    -> generalized differential-arithmetic PNT.
+    -> OZDI-specific relation-sensitive admission
+    -> canonical P-functional admission
+    -> OZDI.
 
-Responsibilities:
-- KING: finite arithmetic Gram identities and finite correlation data.
-- AHVR: characterwise Hilbert/spectral realization when the relevant
-  character channels are present.
-- AHVRPNT: prime and prime-power reconstruction, Euler-germ identities,
-  quantitative moment transfer.
-- HVR: positive resolvents, spectral measures, and uniform quadratic
-  form estimates.
+This diagram is an interface map, not a claim that every arrow is already
+proved or that every provider is logically indispensable. The minimal
+conditional OZDI receiver already has a separate RH -> PFA formulation.
+The GP/KING/SOLOBOLO/HVR/AHVRPNT chain is the proposed arithmetic-spectral
+provider route for deriving the missing relation-sensitive input rather
+than assuming it.
 
-The bridge KING_AHVR_GRAM_IDENTIFICATION must prove the finite Gram
-identity before it is used as a common arithmetic/spectral coordinate
-system.
+Critical correction:
+  AHVRPNT's existing principal weak-convergence theorem is not itself
+  P-admission. Its prime-power support and fixed-test convergence do not
+  automatically yield the P-functional's all-natural-index square-pole
+  boundary boundedness. Any AHVRPNT-to-P-admission adapter must prove
+  the missing transform and support transfer explicitly.
 
-The bridge AHVRPNT_HVR_UNIFORM_PHASE_TRANSFER must derive the
-generalized phase estimate from the actual spectral estimates. Weak
-convergence of a fixed family of test statistics is not by itself a
-square-root PNT or uniform phase-cancellation theorem.
+No endpoint is promoted by naming, diagramming, source preparation, or
+conditional composition.
 
-## 4. Generalized differential-arithmetic PNT
+================================================================================
+1. TERMINAL MATHEMATICAL RECEIVER: OZDI AND P-FUNCTIONAL
+================================================================================
 
-Master endpoint:
-  GENERALIZED_DIFFERENTIAL_ARITHMETIC_PNT.
+Use the canonical odd-zeta derivative coordinates
 
-Required form:
-  For every admissible differential algebra and specialization,
-  every finite differential-polynomial phase, every admissible
-  polynomial frequency Q, every allowed progression (L,a), and
-  every ε>0,
-    Θ_(α,Q;L,a)(X)
-      = κ_(α,Q;L,a) X + O_(data,ε)(X^(1/2+ε)).
+  Z_(k,m) := zeta^(m)(2*k+3),
+  k,m >= 0,
 
-The statement must distinguish:
-1. rational/periodic resonances, where κ is computed by a finite
-   residue-class average;
-2. non-rational phases, where κ=0 only after the applicable
-   prime-equidistribution theorem is established;
-3. phases outside the proven admissible class, for which no conclusion
-   is asserted.
+with the exact indexing convention of the canonical OZDI source.
 
-This PNT is the generalized conditional arithmetic foundation. It is
-not to be specialized to odd zeta in its definition.
+For a finite polynomial P over Q in these coordinates, put
 
-## 5. P-functional receiver and arithmetic coefficient identity
+  a_(k,m)(P) := eval_Z(partial P / partial X_(k,m)),
 
-For the odd-zeta application, reuse the canonical source definitions;
-do not duplicate them in DAI.
+and
 
-Let
-  Z_(k,m) = ζ^(m)(2k+3),
-and for a finite polynomial P over Q let
-  a_(k,m)(P) = eval_Z(∂P/∂X_(k,m)).
-
-Define the natural-index coefficient
-  b_P(N)
-    = sum_(k,m) a_(k,m)(P)
-        (-log(N+1))^m / (N+1)^(2k+3).
+  b_P(N) :=
+    sum_(k,m in supp(P))
+      a_(k,m)(P) * (-log(N+1))^m / (N+1)^(2*k+3).
 
 The canonical P-functional is
-  H_P(z) = sum_(N>=0) b_P(N)/(1-z/(N+1)^2).
 
-The finite Dirichlet-gradient identity is
+  H_P(z) :=
+    sum_(N >= 0) b_P(N) / (1 - z/(N+1)^2).
+
+Define P-functional annihilation (PFA):
+
+  PFA :=
+    forall P, Relation(P) -> forall z, H_P(z)=0.
+
+The structural receiver recorded by the OZDI/FDSN source is:
+
+  OZDI <-> PFA,
+
+subject to the exact imported structural lemmas and their source/evidence
+scope. The direction PFA -> OZDI uses:
+  (i) a minimal nonzero polynomial relation;
+  (ii) a nonzero evaluated gradient;
+  (iii) finite coefficient separation, giving some N with b_P(N) != 0;
+  (iv) coefficient summability;
+  (v) the scaled square-pole boundary limit.
+
+For each N >= 0, under the canonical summability/local-isolation
+hypotheses,
+
+  lim_(y downarrow 0)
+    y * H_P((N+1)^2 + i*y)
+      = i*(N+1)^2*b_P(N).
+
+Thus local boundedness at every positive square forces b_P(N)=0.
+The exact natural-index receiver sees every N, not only primes or prime
+powers.
+
+The relation-sensitive target is therefore:
+
+  RELATION(P) -> H_P is locally bounded at every positive square,
+
+or the stronger equivalent PFA output after coefficient recovery.
+
+Do not replace this receiver by prime-power coefficient vanishing without
+proving the required propagation from the prime-power support to all
+natural-index coefficients.
+
+================================================================================
+2. GP INTERFACE: GENERALIZED PRIME GEOMETRY
+================================================================================
+
+Role:
+  Supply the arithmetic prime-indexed data from which finite arithmetic
+  vectors, correlations, weights, and phase/selector packets are built.
+
+Required interface objects:
+  - a declared prime index set and exact prime-coordinate convention;
+  - finite prime packets with their arithmetic weights;
+  - a coefficient/correlation kernel K_GP(p,q) or an equivalent
+    finite arithmetic bilinear form;
+  - normalization and conjugation conventions;
+  - explicit maps from the packet coordinates into KING's vectors.
+
+Required compatibility:
+  The same arithmetic packet must be used on both sides of every Gram
+  identity. A Hilbert-space carrier alone does not identify its vectors
+  with primes.
+
+Status:
+  The repository contains GP/SOLOBOLO and Gross/Brandt packet
+  constructions, but this joint file does not establish a general
+  GP-to-KING prime-coordinate isometry.
+
+Open interface:
+  GP_KING_EXACT_PRIME_PACKET_AND_GRAM_MAP.
+
+================================================================================
+3. KING INTERFACE: FINITE ARITHMETIC GRAM GEOMETRY
+================================================================================
+
+For each finite packet v_1,...,v_r define
+
+  G_K(i,j) := <v_i,v_j>_K.
+
+KING must export:
+  - exact finite Gram entries;
+  - positivity/rank statements with their actual hypotheses;
+  - arithmetic correlation identities;
+  - packet maps independent of the unknown rationality of the target;
+  - compatible finite selector/dual-row data where required.
+
+The first bridge is:
+
+  G_KING = G_GP
+
+for the same indexed finite packet and exact normalization.
+
+The next bridge is a Gram-preserving map into the SOLOBOLO carrier:
+
+  <v_i,v_j>_KING
+    = <T_K v_i,T_K v_j>_SOLOBOLO.
+
+Equality of Gram matrices yields an isometry on the finite spans after
+quotienting null vectors and completing as appropriate. It does not by
+itself provide a prime-indexed coefficient recovery map or a
+relation-sensitive P-functional theorem.
+
+Repository donor:
+  GROSS_ARITHMETIC_BREAKTHROUGH v36 common GP/SOLOBOLO carrier.
+
+The v36 notice records:
+  - one universal Hilbert space and common multiplication operators for
+    the odd-weight SOLOBOLO moment models;
+  - unitary transport of the GP positive-measure representation;
+  - a common cyclic state and synchronized derivative/gamma readouts;
+  - a strictly positive joint Gram and a nonzero spectral Wronskian.
+
+Its explicit remaining obligations include:
+  - common integer-normalized SOLOBOLO dual rows;
+  - identification of the arithmetic reduced Wronskian with the
+    spectral Wronskian or a suitable positive Gram minor;
+  - denominator/height control for the dual-row realization.
+
+Source:
+  attack-on-zeta/GROSS_ARITHMETIC_BREAKTHROUGH/
+  GROSS_ARITHMETIC_BREAKTHROUGH_B_TIER_v36_COMMON_GP_SOLOBOLO_CARRIER_20261211.txt
+
+Evidence boundary:
+  v36 is B-Tier research material. It does not establish OZDI,
+  P-admission, the universal DAI-PNT, or a Lean-verified common
+  arithmetic/spectral theorem.
+
+================================================================================
+4. GENERALIZED SOLOBOLO INTERFACE
+================================================================================
+
+The SOLOBOLO moment model uses a positive Hilbert-space representation.
+A representative model recorded in the DAI sources is
+
+  H_S = L^2((0,1), dx/(1-x)),
+  S = M_x,
+  D = M_(-log x),
+
+with admissible moment vectors (not the constant function, which is not
+in this infinite-mass space).
+
+Moment identities include shifted-Hurwitz expressions of the form
+
+  <S^a psi_r,S^b psi_r>
+    = zeta(2*r+3) - H_(a+b)^(2*r+3),
+
+with exact normalization depending on the selected vector convention.
+
+Generalized SOLOBOLO must export:
+  - one common positive carrier measure or Hilbert space;
+  - a common shift/multiplication operator;
+  - the target and seed vectors;
+  - exact moment identities;
+  - finite joint-Gram positivity;
+  - the GP unitary transport;
+  - arithmetic dual-row/readout interfaces, if used by KING;
+  - domains and boundedness/self-adjointness conditions for operators.
+
+Important separation:
+  Positive moment geometry and Gram equality provide linear/isometric
+  structure. They do not alone imply prime equidistribution,
+  additive-phase cancellation, or P-functional boundary boundedness.
+
+Repository donor:
+  GAB v36 common GP/SOLOBOLO carrier.
+
+Status:
+  Common-state synchrony is recorded in that dossier, while integer
+  dual-row realization and arithmetic/spectral Wronskian identification
+  remain open. No broader prime-response theorem is inferred from
+  common-state synchrony.
+
+================================================================================
+5. 4D LAPLACIAN INTERFACE
+================================================================================
+
+The radial 4D Laplacian, for a=|x|^2, is
+
+  Delta_4 = 4*a*d_a^2 + 8*d_a.
+
+The radial potential previously used is
+
+  U(a) = sum_(n>=2) 1 / (2*n*(4*n^2+a)).
+
+The recorded moment identity is
+
+  zeta(2*k+3)-1
+    = 8 * (-Delta_4)^k U(0) / (k!*(k+1)!).
+
+This is a candidate geometric generator for the odd-zeta moment
+hierarchy and a possible bridge into the SOLOBOLO moment functional.
+
+Required proof obligations before using it as an operator realization:
+  1. establish the exact domain and regularity of U under repeated
+     applications of Delta_4;
+  2. verify the normalization and convergence/interchange for every k;
+  3. construct a positive self-adjoint operator or positive moment
+     functional realizing the resulting sequence;
+  4. identify its spectral measure and moments with the actual
+     SOLOBOLO carrier;
+  5. prove compatibility with the KING/GP Gram maps.
+
+The formal identity for derivatives at the origin does not by itself
+prove that the sequence is a Stieltjes moment sequence or that
+-Delta_4 has the required positive self-adjoint realization on the
+chosen radial space.
+
+The toroidal 4D Laplacian is a separate optional phase-dynamics branch:
+
+  A_4 = -Delta_(T^4)/(4*pi^2),
+  A_4 e_v = |v|^2 e_v.
+
+It may provide a spectral encoding of arithmetic phase evolution.
+No prime-phase cancellation or P-admission follows from this spectral
+identity alone. Keep the toroidal phase branch separate until its exact
+prime observable and quantitative estimate are constructed.
+
+Status:
+  Candidate bridge; positive operator/moment identification open.
+
+================================================================================
+6. HVR INTERFACE
+================================================================================
+
+HVR must turn the common positive moment geometry into a resolvent
+representation.
+
+For a positive self-adjoint operator L and a vector psi, the target
+resolvent is
+
+  R(z) = <psi,(z-L)^(-1)psi>
+       = integral (z-x)^(-1) d mu_psi(x),
+
+on the appropriate resolvent set.
+
+Required HVR exports:
+  - positivity and existence of the spectral measure mu_psi;
+  - exact moment/resolvent identities;
+  - resolvent analyticity and boundary limits;
+  - quantitative norm and tail bounds;
+  - uniqueness/faithfulness of the spectral representation;
+  - compatibility with the SOLOBOLO shift and multiplication
+    operators.
+
+A common Gram carrier can produce an isometry of cyclic subspaces.
+To obtain the required HVR equivalence, the isometry must also
+intertwine the relevant operators and preserve the cyclic vector.
+
+Status:
+  HVR resolvent/Bernstein source endpoints exist as abstract donors in
+  the repository's endpoint register. Their exact family-level
+  identification with the GP/SOLOBOLO prime-indexed objects is not
+  automatic and remains an interface obligation.
+
+================================================================================
+7. AHVR INTERFACE
+================================================================================
+
+AHVR is the arithmetic Hilbert-vector realization layer.
+
+Required interface:
+  - identify the HVR spectral vectors/measures with the actual
+    arithmetic/character-indexed coefficient system;
+  - preserve the exact character, normalization, prime-power weights,
+    and logarithmic derivative conventions;
+  - provide the arithmetic coefficient-to-spectral-response identity;
+  - retain the analytic domains and convergence hypotheses.
+
+Do not silently identify:
+  - a generic HVR measure with a prime-indexed family of measures;
+  - a common Hilbert-space carrier with the arithmetic prime labels;
+  - a fixed-test weak limit with moving-test or P-dependent uniformity.
+
+Status:
+  The principal AHVR/AHVRPNT donor has a source-specific construction.
+  The broader common-carrier-to-arithmetic-family identification remains
+  an explicit bridge unless the exact source theorem supplies it.
+
+================================================================================
+8. AHVRPNT INTERFACE: EXISTING PRIME-POWER RECONSTRUCTION
+================================================================================
+
+Exact source revision identified:
+  AHVRPNT@03d04eadf1a3f54943ee2020a54492f552deaab7.
+
+Relevant source modules:
+  AHVRPrimeArithmetic.lean
+  AHVRPrimeBoundary.lean
+  AHVRPrimeMoments.lean
+  AHVRPrimeResponse.lean
+  AHVRPrimeTaylor.lean
+  AHVRPrimeGerm.lean
+
+Relevant declarations include:
+  AHVR.PrimeReconstruction.hasSum_primePowerMoment
+  AHVR.PrimeReconstruction.primePowerMoment_summable_norm
+  AHVR.PrimeReconstruction.eulerGerm_iteratedDeriv_eq_primePowerMoment
+  AHVR.PrimeReconstruction.hasSum_primeMomentResponse
+  AHVR.PrimeReconstruction.primeMomentResponse_eq_taylorResponse
+  AHVR.principal_zeroCountingMeasure_from_primePowerMoments
+  AHVR.principal_zeroCountingMeasure_from_continuedPrimePowers
+  AHVR.PrimeReconstruction.boundaryPrimeEstimate_of_characterPNT
+
+The principal theorem's output is weak convergence against each fixed
+f in C_c(R,R):
+
+  weightedStatistic(
+    fun t => (primeMomentResponse principal (width X) t).re
+  ) f
+    -> zeroStatistic principal f.
+
+The general characterwise theorem
+  zeroCountingMeasure_from_primePowerMoments
+has a full AHVR hypothesis. The principal theorem is a separate
+principal-channel result and must not be silently strengthened or
+replaced by the characterwise theorem.
+
+Existing AHVRPNT content provides:
+  - logarithmically weighted von-Mangoldt prime-power moments;
+  - Euler-germ derivative identities;
+  - prime-moment response reconstruction;
+  - fixed-test principal zero-counting convergence;
+  - characterwise boundary estimates under the stated character-PNT
+    input.
+
+It does NOT by its principal weak-convergence signature alone provide:
+  - a P-dependent moving-test estimate;
+  - the finite shifted P-gradient test-function identity;
+  - a square-boundary estimate for H_P;
+  - relation-sensitive annihilation from P(Z)=0;
+  - recovery of coefficients at all natural indices from prime-power
+    support.
+
+This last support issue is decisive. The P-functional has coefficients
+b_P(N) at every natural index, whereas the von-Mangoldt transform
+directly weights only prime powers. A prime-power route must prove an
+additional support/analytic uniqueness transfer. Do not equate these
+two coefficient systems.
+
+================================================================================
+9. THE OZDI-SPECIFIC LOGARITHMIC-JET / MOMENT INTERFACE
+================================================================================
+
+For Re(s)>1,
+
+  M_m(s) :=
+    sum_(n>=2) Lambda(n)*(log n)^m*n^(-s)
+    = (-1)^m * d^m/ds^m (-zeta'(s)/zeta(s)).
+
+For a finite polynomial relation P in the canonical zeta-jet
+coordinates, let a_(k,m)(P) be its evaluated partial derivatives.
+
+The finite shifted P-gradient von-Mangoldt transform is
+
+  G_P(s) :=
+    sum_(k,m) a_(k,m)(P)*(-1)^m*M_m(s+2*k+3).
+
+In its common absolute-convergence half-plane, finite interchange gives
+
   G_P(s)
-    := sum_(k,m) a_(k,m)(P) ζ^(m)(s+2k+3)
-     = sum_(n>=1) b_P(n-1) n^(-s),
-initially in an absolute-convergence half-plane.
-
-For logarithmic von-Mangoldt moments
-  M_m(s) := sum_(n>=2) Λ(n)(log n)^m n^(-s),
-the P-gradient prime-power transform is
-  M_P(s)
-    := sum_(n>=2) Λ(n)b_P(n-1)n^(-s)
-     = sum_(k,m) a_(k,m)(P)(-1)^m M_m(s+2k+3).
-
-This identity is unconditional in the common absolute-convergence
-half-plane. It is a finite-sum / absolute-convergence calculation,
-not an RH consequence.
-
-At each positive integer N, the square-pole residue is
-  Res_(z=N^2) H_P(z) = -N^2 b_P(N-1),
-provided the canonical local normal-convergence package is applied.
-
-Thus local boundedness of H_P at every positive-square boundary point
-forces every coefficient b_P(N-1) to vanish. This is the canonical
-P-admission receiver. It must not be inserted as a CX.
-
-## 6. Prime-power arithmetic distribution and exact Fourier transform
-
-For σ in a right half-plane of absolute convergence, define the finite
-complex measure
-  μ_(P,σ)
-    := sum_(n>=2) Λ(n)b_P(n-1)n^(-σ) δ_(log n).
-
-Its total variation is finite by absolute convergence.
-
-With Fourier convention
-  μhat(t) := integral exp(-it u) dμ(u),
-we have the exact identity
-  μhat_(P,σ)(t) = M_P(σ+it).
-
-For f in C_c(R), define
-  fhat(ξ) := integral_R f(t) exp(-it ξ) dt.
-
-Fubini gives
-  integral_R f(t) M_P(σ+it) dt
-    = sum_(n>=2) Λ(n)b_P(n-1)n^(-σ) fhat(log n).
-
-This is an unconditional arithmetic Fourier pairing. It identifies:
-- the natural arithmetic coefficient sequence;
-- a damped measure on logarithmic prime-power coordinates;
-- the continuous Fourier transform of that measure;
-- the Mellin/Dirichlet transform M_P.
-
-Do not call the undamped sum a finite measure without proving finite
-total variation. It is generally only locally finite/distributional.
-
-## 7. Emperor continuous-frequency extension
-
-Existing donor:
-  Emperor.ANALYTICAL_EMPORER_IDENTITY
-in the Modified-NSE library.
-
-Its actual scope is a continuous real-linear Fourier equivalence
-between smooth solenoidal fields on T^3 and a constrained arithmetic
-coefficient space indexed by the Z^3 frequency group encoded using
-2, 3, and 5 valuations. It provides reconstruction, uniqueness, and
-rapid weighted coefficient conditions for that setting.
-
-It does NOT already prove:
-- an equivalence for C_c(R);
-- a prime-indexing of every integer or every logarithmic frequency;
-- an AHVRPNT test-function identity;
-- a shifted-channel spectral theorem.
-
-DAI extension:
-  EMPORER_CONTINUOUS_ARITHMETIC_FOURIER_EXTENSION.
-
-The correct initial functional-analytic route is:
-- use C_c^∞(R) or Schwartz(R) for Fourier inversion and rapid decay;
-- regard C_c(R) with its LF inductive-limit topology over fixed compact
-  supports, not as one Fréchet space;
-- preserve continuous frequency ξ as the spectral coordinate;
-- attach arithmetic frequencies log(n) through μ_(P,σ);
-- prove support-stage compatibility and measure pairing.
-
-Prime labels may be used as coordinate labels only after an explicit
-bijection/encoding is defined. The existing Emperor PrimeIndex is not
-the set of all primes and must not be silently identified with it.
-
-## 8. AHVRPNT shifted spectral intertwining
-
-Child frontier:
-  EMPORER_AHVRPNT_SHIFTED_ARITHMETIC_SPECTRAL_INTERTWINING.
-
-Actual AHVRPNT source donor inspected at:
-  LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/
-
-Relevant modules:
-- AHVRPrimeArithmetic.lean;
-- AHVRPrimeResponse.lean;
-- AHVRPrimeGerm.lean;
-- AHVRPrimeTaylor.lean;
-- AHVRPrimeMoments.lean.
-
-Actual interfaces include:
-  primePowerMoment chi m s
-    = sum'_n LSeries.term(logWeightedCoeff chi m) s n;
-
-  logWeightedCoeff chi m n
-    = Complex.log(n)^m * chi(n) * Λ(n);
-
-  primeMomentResponse chi a t
-    = sum'_m primeMomentTerm chi a t m;
-
-  primeMomentResponse_eq_taylorResponse:
-    primeMomentResponse chi a t
-      = characterResponse chi (chart a t);
-
-  eulerGerm_iteratedDeriv_eq_primePowerMoment:
-    iteratedDeriv m (eulerGermValue chi) (2+it)
-      = iteratedDeriv m (eulerCorrection chi) (2+it)
-        - (-1)^m primePowerMoment chi m (2+it).
-
-The principal zero-counting theorem supplies weak convergence against
-each fixed f in C_c(R):
-  weightedStatistic(primeMomentResponse principal (width X), f)
-    -> zeroStatistic(principal,f).
-
-Crucial mismatch:
-  M_P(s) = sum_(k,m) a_(k,m)(P)(-1)^m M_m(s+2*k+3)
-uses shifted channels s -> s+2*k+3.
-The existing principal AHVRPNT theorem is for the principal response
-and its own unshifted logarithmic derivative moments around 2+it.
-No identity with the existing principal zeroStatistic follows merely
-by substituting b_P into the principal response.
-
-The shifted coefficient sequence Λ(n)b_P(n-1) is generally a signed
-finite combination of logarithmic rows, not known to be multiplicative
-and not automatically the coefficients of an ordinary Dirichlet
-character Euler product.
-
-Required bridge:
-  EMPORER_AHVRPNT_SHIFTED_ARITHMETIC_SPECTRAL_INTERTWINING.
-
-It must:
-1. construct the actual shifted prime-power response from the existing
-   AHVR moment source;
-2. preserve the exact shifts 2k+3 and signs (-1)^m;
-3. prove the exact test-function/Fourier pairing;
-4. determine whether the correct limit is the existing zeroStatistic
-   or a new P-dependent shifted spectral statistic;
-5. prove fixed-test convergence and all Fourier/truncation/tail bounds;
-6. retain the π^(-1) normalization in weightedStatistic;
-7. distinguish real-part projection from the full complex response.
-
-Do not force the output to equal the existing principal zeroStatistic
-unless the shifted-channel identity proves it.
-
-## 9. P-admission and DAI consequence
-
-The parent arithmetic/spectral receiver is:
-  P_RELATION_BOUNDARY_ADMISSION:
-    Relation(P) -> LocalBoundedAtSquare(H_P,N) for every N>=1.
-
-The exact boundary limit is
-  lim_(y↓0) y H_P(N^2+i y) = i N^2 b_P(N-1)
-under the canonical summability and local-isolation hypotheses.
-Thus local boundedness forces b_P(N-1)=0.
-
-A relation-sensitive annihilation theorem must be derived from the
-generalized PNT / shifted AHVRPNT / Emperor framework by a genuine
-quantitative test-function identity. It must not be assumed inside the
-representation theorem.
-
-The logical chain for the odd-zeta application is:
-  CX_PNT
-    -> GENERALIZED_DIFFERENTIAL_ARITHMETIC_PNT
-    -> EMPORER/AHVRPNT shifted spectral intertwining
-    -> relation-sensitive P-boundary admission
-    -> canonical P-functional annihilation
-    -> OZDI receiver.
-
-The generalized DAI theorem must remain unspecialized; the odd-zeta
-family is only one application.
-
-## 10. Critical corrections and safeguards
-
-1. Classical RH/GRH/Hecke RH/Dedekind RH do not automatically imply
-   arbitrary differential-phase square-root cancellation.
-2. Weak convergence against fixed compactly supported tests does not
-   imply uniform moving-test convergence, shifted-channel estimates,
-   or noncompact Fourier-kernel control.
-3. Fourier inversion is injective; annihilation against all tests of
-   the arithmetic measure is already a strong relation-sensitive
-   conclusion. Do not hide it in the representation theorem.
-4. Prime-row linear independence is an elementary finite-support
-   asymptotic fact and does not require PNT/RH. It is a supporting
-   arithmetic lemma, not the main analytical WX.
-5. The existing Emperor T^3 theorem and the proposed C_c(R) extension
-   are distinct endpoints.
-6. The existing principal AHVRPNT zeroStatistic and a new shifted
-   P-dependent statistic are distinct until an intertwining theorem
-   identifies them.
-7. No OZI/OZDI assumption may be used as an input to prove the
-   generalized PNT or the shifted spectral intertwining.
-8. No source preparation, CI submission, or successful compilation
-   alone proves the mathematical truth of CX assumptions.
-
-## 11. Historical initial WX register (superseded by §20)
-
-This eight-item list is retained as the initial planning snapshot. The
-current authoritative parent register is §20, with ten active WX items.
-
-WX-01  RH-type to generalized differential-arithmetic PNT:
-        derive the uniform phase estimate from the explicitly matched
-        RH-type coefficient systems.
-
-WX-02  KING/AHVR/AHVRPNT/HVR uniform transfer:
-        establish the finite Gram identity and the quantitative
-        arithmetic-to-spectral reconstruction needed by WX-01.
-
-WX-03  Emperor continuous-frequency extension:
-        construct the C_c^∞/Schwartz Fourier stages, LF compatibility,
-        and exact arithmetic-measure pairing.
-
-WX-04  Shifted AHVRPNT channel:
-        construct the actual P-gradient response for all finite
-        shifts 2k+3 and logarithmic orders m.
-
-WX-05  Spectral/statistical intertwining:
-        identify the shifted P-gradient response with the actual
-        AHVRPNT weighted statistic and determine the correct limiting
-        zero statistic.
-
-WX-06  Uniform convergence/tail control:
-        justify finite gradient interchange, Fourier truncation,
-        support-stage approximation and all scale limits.
-
-WX-07  Relation-sensitive P-boundary admission:
-        derive local boundedness at every positive square from the
-        conditional analytical foundation without assuming PFA/OZDI.
-
-WX-08  Parent closure and formal integration:
-        integrate the exact source donors, verify all dependencies and
-        prove the conditional implication on the authorized Lean
-        workers. This is downstream of the mathematical WX above.
-
-## 12. Derivation order
-
-1. Formalize the exact arithmetic measure and its Fourier transform.
-2. Prove the C_c^∞/Schwartz pairing by absolute convergence.
-3. Build the continuous-frequency Emperor extension independently.
-4. Construct the shifted P-gradient prime-power response from actual
-   AHVR moment definitions.
-5. Prove the exact finite-shift and logarithmic-order identity.
-6. Determine the correct shifted spectral statistic.
-7. Establish fixed-test convergence and uniform tails.
-8. Derive relation-sensitive P-boundary admission from CX_PNT.
-9. Compose the canonical P-functional receiver and the DAI application.
-10. Only then prepare Lean formalization and request native worker
-    verification.
-
-## 13. Evidence boundary
-
-On-paper / exact identities:
-- finite P-gradient coefficient formula;
-- ordinary Dirichlet-series coefficient identity;
-- finite shifted von-Mangoldt moment identity;
-- damped logarithmic arithmetic measure;
-- its Fourier transform and test-function pairing;
-- square-pole residue formula under the canonical local convergence
-  hypotheses.
-
-Existing source donors identified:
-- Emperor ANALYTICAL_EMPORER_IDENTITY for its T^3 setting;
-- AHVRPrimeMoments for logarithmic prime-power moments;
-- AHVRPrimeTaylor for ordered Taylor reconstruction;
-- AHVRPrimeGerm for continued prime-power response;
-- AHVRPrimeResponse for weightedStatistic and zeroStatistic.
-
-Not established:
-- generalized differential-arithmetic PNT from CX_PNT;
-- C_c(R) Emperor equivalence;
-- shifted P-gradient AHVR response;
-- equality with the existing principal zeroStatistic;
-- relation-sensitive P-boundary admission;
-- DAI/OZDI conclusion from this chain.
-
-No Lean compilation, worker submission, or A-Tier verification is
-claimed for this initial DAI B-Tier record.
-
-## 14. CORRECTION — the shifted P-gradient is a vector of channels
-
-The finite P-gradient transform is
-  M_P(s) = sum_(k,m) a_(k,m)(P)(-1)^m M_m(s+lambda_k),
-  lambda_k := 2*k+3.
-
-This is a finite linear combination of shifted logarithmic
-von-Mangoldt moment channels. It is not one unshifted principal
-channel, and it must not be identified with the existing principal
-zeroStatistic by formal substitution.
-
-For each fixed k define the channel vector
-  V_(P,k)(s) :=
-    sum_m a_(k,m)(P)(-1)^m M_m(s+lambda_k).
-
-Then
-  M_P(s) = sum_k V_(P,k)(s).
-
-The correct spectral construction is therefore channelwise:
-- preserve the shift lambda_k;
-- preserve the derivative order m;
-- construct the analytic response for each (k,m);
-- only then apply the finite P-gradient coefficients a_(k,m)(P).
-
-A useful common coordinate is w=s+lambda_k. In this coordinate,
-the k-channel is evaluated at w, while its original s-coordinate is
-w-lambda_k. Consequently, the critical boundary for the k-channel
-occurs at Re(s)=1/2-lambda_k, not at Re(s)=1/2.
-
-For different k these are different horizontal lines in the common
-s-plane. They cannot all be placed on one critical line by a single
-choice of s. The spectral construction must retain this translation
-data.
-
-## 15. Derivative orders produce distributional spectral channels
-
-The AHVRPNT prime-power moments are logarithmic derivatives of the
-Euler response. At derivative order m, the corresponding analytic
-channel involves an m-th derivative of a logarithmic derivative.
-
-At a zero rho of the underlying completed function:
-- order m=0 has the usual simple-pole contribution of the logarithmic
-  derivative, hence an atomic zero-counting contribution after the
-  appropriate boundary limiting procedure;
-- order m>0 has a pole of order m+1 and generally produces a
-  distributional boundary contribution involving derivatives of
-  principal-value kernels and delta distributions.
-
-Therefore the P-gradient spectral limit need not be a positive
-measure. The natural target is a finite vector of distributions
-  (Z_(k,m))_(k,m in supp(grad P)),
-followed by
-  Z_P := sum_(k,m) a_(k,m)(P) Z_(k,m).
-
-The exact distributional boundary convention, signs, multiplicities,
-and normalization must be derived from the actual AHVRPrimeMoments
-and AHVRPrimeTaylor source. Do not infer them from the m=0 formula.
-
-This is a major reason not to force the P-gradient limit to equal the
-existing positive principal zero-counting measure.
-
-## 16. Exact arithmetic/Fourier pairing: hypotheses and convention
-
-Let
-  c_P(n) := Lambda(n) b_P(n-1), n>=2.
-Choose sigma in a half-plane where
-  sum_(n>=2) |c_P(n)| n^(-sigma) < infinity.
-
-Define the finite complex measure
-  mu_(P,sigma) := sum_(n>=2) c_P(n)n^(-sigma) delta_(log n).
-
-With
-  M_P(sigma+it) = sum_(n>=2)c_P(n)n^(-sigma) exp(-it log n),
-and
-  fhat(xi) = integral_R f(t) exp(-it xi) dt,
-Fubini gives, for f in L1(R) (hence for f in C_c(R)),
-  integral_R f(t) M_P(sigma+it) dt
-    = sum_(n>=2)c_P(n)n^(-sigma) fhat(log n).
-
-The proof is the absolute estimate
-  integral_R |f(t)| dt * sum_(n>=2)|c_P(n)|n^(-sigma) < infinity.
-
-This is the clean first Emperor-style continuous-frequency module:
-the continuous Fourier frequency is t and the arithmetic support is
-the discrete logarithmic set {log n}. It does not require relabelling
-log n by the existing T^3 PrimeIndex.
-
-For f in C_c(R), the Fourier transform fhat need not decay rapidly
-enough for arbitrary distributional limits. The finite-measure
-identity above is safe because of the sigma damping. Removing damping,
-or passing to the AHVR boundary, requires additional growth and tail
-estimates. Prefer Schwartz tests for the first distributional
-extension, then prove density/continuity in the precise test topology.
-
-## 17. AHVRPNT channel adapter: exact source-level plan
-
-The inspected AHVRPNT source defines:
-  primePowerMoment chi m w
-    = sum'_n LSeries.term(logWeightedCoeff chi m) w n,
-where
-  logWeightedCoeff chi m n
-    = Complex.log(n)^m * chi(n) * Lambda(n).
-
-It proves absolute convergence for Re(w)>1 and identifies the
-iterated derivative of the Euler germ with the corresponding
-primePowerMoment plus the explicit completion/pole correction.
-
-For each k, put lambda_k=2*k+3. The P-gradient channel at a common
-s is
-  V_(P,k)(s)
-    = sum_m a_(k,m)(P)(-1)^m M_m(s+lambda_k).
-
-The source adapter must use the actual argument
-  w = s+lambda_k
-in primePowerMoment and its Euler-germ identity. The finite sum over
-m is harmless once each moment is absolutely convergent. The finite
-sum over k is also harmless because the polynomial gradient has
-finite support.
-
-However, this only proves the arithmetic identity in the common
-right half-plane. It does not prove a zero-counting limit for the
-shifted channel. To obtain such a limit, one must:
-1. translate the response variable consistently by lambda_k;
-2. identify the corresponding translated zero set;
-3. apply the derivative-order distributional boundary formula;
-4. combine the finite channels only after their individual limits are
-   justified.
-
-The output may be a new P-dependent distribution Z_P. It equals the
-existing principal zeroStatistic only if a separate theorem proves
-that equality.
-
-## 18. Why the current weak-convergence theorem is not yet enough
-
-The principal AHVRPNT theorem gives, for each fixed
-  f in C_c(R),
-convergence of a particular real weighted statistic:
-  weightedStatistic(primeMomentResponse principal (width X), f)
-    -> zeroStatistic(principal,f).
-
-This theorem does not automatically give:
-- convergence for a P-dependent family of shifted responses;
-- convergence for complex-valued tests;
-- convergence for derivatives of the response;
-- convergence when the test depends on X;
-- convergence for noncompact Fourier kernels;
-- uniformity over the finite shifts as their support varies.
-
-The finite P-gradient support means only finitely many channels occur
-for a fixed P. It permits finite interchange after each channel's
-convergence is proved, but it does not supply those channel limits.
-
-A valid proof should first establish fixed-test convergence for every
-individual shifted derivative channel, then take the finite linear
-combination. If the eventual DAI theorem requires uniformity over P,
-a separate support-dependent or uniform finite-family estimate is
-needed.
-
-## 19. Resonance and logical-strength audit
-
-The generalized PNT must distinguish a phase's arithmetic mean from
-its irrationality.
-
-For a rational polynomial phase modulo one, the prime sum generally
-has a nonzero main term computed by a finite reduced-residue-class
-average. For an irrational polynomial phase, a qualitative
-equidistribution theorem may give zero mean under its stated
-hypotheses. A quantitative square-root error is a substantially
-stronger assertion and must be an explicit CX_PNT consequence or a
-separately proved estimate.
-
-Crucially, a theorem of the form
-  alpha notin Q -> twisted prime sum = o(X)
-does not prove alpha notin Q. It cannot alone rule out a polynomial
-relation P(Z)=0, because that relation makes the corresponding
-specialized phase rational (often zero). To obtain DAI, the framework
-needs a relation-sensitive contradiction: the P-dependent shifted
-spectral/boundary receiver must conflict with the nonzero arithmetic
-coefficient or resonance main term forced by the relation.
-
-Thus keep three results separate:
-  (i) phase PNT for already non-resonant phases;
-  (ii) exact resonance main-term formula for rational phases;
-  (iii) relation-sensitive P-admission that rules out the relevant
-       rational resonance in the target specialization.
-
-The third is the central DAI/OZDI-strength analytical obligation.
-It must not be silently included in (i) or assumed as a CX.
-
-## 20. Revised active WX register
-
-WX-01  RH-type to generalized differential-arithmetic PNT:
-        derive the uniform phase estimate from explicitly matched
-        RH-type coefficient systems.
-
-WX-02  KING/AHVR/AHVRPNT/HVR uniform transfer:
-        prove finite Gram identification and quantitative
-        arithmetic-to-spectral reconstruction.
-
-WX-03  Emperor continuous-frequency extension:
-        construct Schwartz/C_c^infty Fourier stages, the C_c LF
-        compatibility, and the exact damped arithmetic-measure pairing.
-
-WX-04  Shifted AHVRPNT channel construction:
-        construct the actual response for every finite shift
-        lambda_k=2*k+3 and logarithmic derivative order m.
-
-WX-05  Shifted zero-set translation:
-        identify the zero ordinates and translated horizontal
-        boundaries for each k-channel, with correct completion factors.
-
-WX-06  Distributional derivative-channel boundary:
-        derive the m-th order boundary distributions, including
-        principal-value terms, delta derivatives, signs and residues.
-
-WX-07  Spectral/statistical intertwining:
-        identify the finite P-gradient combination with the correct
-        P-dependent shifted spectral distribution.
-
-WX-08  Uniform convergence and tail control:
-        justify finite interchanges, Fourier truncation, support-stage
-        approximation, damping removal and all scale limits.
-
-WX-09  Relation-sensitive P-boundary admission:
-        derive local boundedness/annihilation at the canonical
-        P-functional squares from the conditional analytical framework
-        without assuming PFA/OZDI.
-
-WX-10  DAI parent closure and formal integration:
-        integrate the exact source donors, audit assumptions and prove
-        the resulting conditional theorem on authorized native workers.
-
-## 21. Revised derivation order
-
-1. Keep the canonical P-functional and coefficient definitions.
-2. Prove the finite shifted von-Mangoldt moment identity in the
-   absolute-convergence half-plane.
-3. Prove the damped logarithmic-measure Fourier pairing.
-4. Build the continuous-frequency Emperor module independently.
-5. Construct each shifted AHVRPNT response channel from its actual
-   primePowerMoment source.
-6. Translate the zero sets and determine the correct boundary line
-   for each channel.
-7. Derive the distributional limits for all derivative orders.
-8. Form the finite P-gradient spectral distribution.
-9. Prove the exact test-function intertwining and tail estimates.
-10. Derive relation-sensitive P-boundary admission.
-11. Compose the canonical P-functional receiver and the DAI
-    application.
-12. Prepare Lean formalization only after the on-paper obligations
-    have been discharged.
-
-## 22. Revised evidence boundary
-
-On-paper identities:
-- finite P-gradient coefficient formula;
-- ordinary Dirichlet-series coefficient identity;
-- finite shifted von-Mangoldt moment identity;
-- damped logarithmic arithmetic measure and its Fourier transform;
-- exact test-function pairing by Fubini in the absolute-convergence
-  half-plane;
-- P-functional square-pole residue formula under the canonical
-  normal-convergence hypotheses.
-
-Inspected source interfaces:
-- Emperor ANALYTICAL_EMPORER_IDENTITY in its existing T^3 scope;
-- AHVRPrimeMoments prime-power moment and Euler-germ derivative
-  identities;
-- AHVRPrimeTaylor ordered Taylor reconstruction;
-- AHVRPrimeGerm continuation;
-- AHVRPrimeResponse weightedStatistic and zeroStatistic.
-
-Not established:
-- generalized differential-arithmetic PNT from CX_PNT;
-- the C_c(R)/Schwartz Emperor extension;
-- the shifted P-gradient spectral channels;
-- their distributional boundary limits;
-- equality with the existing principal zeroStatistic;
-- relation-sensitive P-boundary admission;
-- DAI or OZDI from this chain.
-
-No Lean compilation, worker submission, or A-Tier verification is
-claimed for the present B-Tier development.
-
-Remaining WX endpoints: 10
-## 14. BX CHILD — QQRH/AHVR diagonal zero-free window
-
-Related endpoint:
-  DAI_DIAGONAL_ZERO_FREE_WINDOW_ALIGNMENT
-
-Dedicated child record:
-  DAI/DAI_B-TIER.txt
-
-This child is a completed on-paper scale-alignment result. It is not a
-claim that the eight generalized DAI research obligations in §11 have
-been closed.
-
-Given cofinal QQRH slopes, choose m_n with
-  n+1 ≤ m_n,
-  QQRH(m_n).
-
-Set
-  T_n := sqrt(m_n),
-  x_n := (m_n/(T_n+2))^2,
-  X_n := floor(exp(x_n)),
-  δ_n := width(X_n) = 1/sqrt(log X_n).
-
-For sufficiently large n, X_n ≥ 2. Since
-  x_n - log 2 ≤ log X_n ≤ x_n,
-we obtain
-  m_n δ_n ≥ T_n+2 > T_n,
-  δ_n → 0,
-  X_n → ∞,
-  T_n → ∞.
-
-For every |t|≤T_n, the point
-  s_(n,t) := 1/2 + δ_n + i t
-lies in the QQRH(m_n) wedge. Hence
-  ζ(s_(n,t)) ≠ 0.
-
-The existing principal AHVR fixed-test zero-counting convergence
-persists along X_n by subsequence stability. No moving-test uniformity,
-P-dependent test convergence, or shifted-channel identity is claimed.
-
-Child evidence classification:
-  DAI_DIAGONAL_ZERO_FREE_WINDOW_ALIGNMENT: BX on paper.
-  Lean verification: pending.
-  Child Remaining WX endpoints: 0.
-  Child A-Tierability ready.
-
-Dependency boundary:
-  This result aligns the zero-free geometry with the existing AHVR
-  shrinking width. It does not identify the shifted P-gradient response
-  with the principal AHVR response and does not discharge WX-04 through
-  WX-07. The eight generalized DAI WX entries in §11 remain active.
+    = sum_(n>=2) Lambda(n)*b_P(n-1)*n^(-s).
+
+This is an exact arithmetic identity. It is not a relation-annihilation
+theorem: P(Z)=0 does not by itself imply G_P(s)=0.
+
+The logarithmic-jet coordinate transformation is exact:
+  zeta^(m)(s)
+    = zeta(s) * B_m(L'(s),...,L^(m)(s)),
+  L(s)=log zeta(s),
+  L'=-M_0,
+  L^(j+1)=-M_j,
+in a domain with a chosen logarithm and then by meromorphic continuation
+where justified.
+
+This transformation changes coordinates; it does not turn a numerical
+relation at selected points into an identity in s. A separate
+relation-persistence/analytic continuation argument is required.
+Also, a minimal relation may be singular at the evaluated point, so
+a first-gradient argument requires a nonzero-gradient theorem or a
+higher-order relation-jet detector.
+
+The exploratory moment route is therefore:
+
+  Relation(P)
+    -> [OPEN: relation-sensitive moment annihilation]
+       G_P(s)=0 on a right half-plane
+    -> Dirichlet-series uniqueness
+    -> Lambda(n)*b_P(n-1)=0 for all n>=2
+    -> b_P(p-1)=0 for primes p
+    -> [OPEN unless separately proved: prime-row coefficient separation]
+       evaluated gradient = 0
+    -> contradiction with minimal relation.
+
+This route has an additional prime-power/natural-index support and
+coefficient-separation obligation. It is not interchangeable with the
+canonical P-functional square-pole route.
+
+================================================================================
+10. THE CANONICAL P-ADMISSION ROUTE AND ITS MINIMAL CONDITIONAL FORM
+================================================================================
+
+The current OZDI PreLean source has a more direct logical architecture.
+
+Canonical structural receiver:
+  OZDI <-> PFA,
+where PFA is the P-functional annihilation statement defined in §1.
+
+Minimal conditional theorem:
+  ClassicalRH -> PFA -> OZDI.
+
+The pinned RemoteQQRH source gives:
+  ClassicalRH <-> CofinalSlopeQQRH.
+
+Thus cofinal QQRH is a scale-indexed representation of the same RH
+zero-location content, not an independent conjectural assumption.
+
+The current corrected PreLean target is:
+  RHQQRHToPFA:
+    forall I : Inputs,
+      I.classicalRH -> CofinalQQRH -> I.finiteArithmetic
+        -> FunctionalAnnihilation.
+
+The finite arithmetic package is intended to be derived from its
+pinned source theorems; cofinality is derived from RH through
+RHMaster.rh_iff_cofinalSlopeQQRH.
+
+The sole central mathematical obligation in this minimal direct route is:
+
+  RH_TO_PFA:
+    ClassicalRH -> FunctionalAnnihilation,
+
+equivalently:
+  for every numerical polynomial relation P,
+  Relation(P) -> PFunctional(P,z)=0 for every z.
+
+This is the relation-sensitive admission theorem. It is not supplied
+by standard RH prime-counting error bounds, by the P-functional residue
+formula alone, or by principal AHVRPNT fixed-test weak convergence.
+
+A separate conditional branch has also exposed explicit CX remainders:
+  CX-PFA-01: RH/cofinal QQRH -> relation-sensitive moment annihilation;
+  CX-PFA-02: moment annihilation -> prime coefficient recovery;
+  CX-PFA-03: prime coefficient separation.
+
+These are deliberately explicit assumptions in that experimental
+conditional package, not proofs and not promoted to BX. The corrected
+minimal RH-to-PFA source no longer treats the speculative moment route
+as the mandatory core.
+
+================================================================================
+11. HOW THE FULL PROVIDER CHAIN CAN SUPPORT THE MINIMAL RECEIVER
+================================================================================
+
+The GP/KING/SOLOBOLO/HVR/AHVR/AHVRPNT chain is the intended analytical
+provider architecture for deriving the missing relation-sensitive
+admission. It must not be inserted as a list of unrelated assumptions.
+
+A valid provider composition must establish:
+
+  (A) exact arithmetic packet and Gram correspondence;
+  (B) common positive moment realization;
+  (C) operator-intertwining and faithful resolvent transport;
+  (D) exact arithmetic prime-power response identity;
+  (E) a relation-sensitive test functional or boundary estimate;
+  (F) transfer from that estimate to the canonical P-functional
+      receiver at every positive square.
+
+The key missing object is not another abstract positive measure. It is
+a relation-sensitive functional on the actual AHVRPNT response whose
+vanishing/boundary control is forced by Relation(P) and is strong enough
+to imply PFA.
+
+The full chain is a provider route. The minimal RH -> PFA theorem is
+the terminal conditional contract. The two formulations should remain
+connected but not conflated.
+
+================================================================================
+12. SOURCE-INSPECTED OZDI / FDSN RECEIVER
+================================================================================
+
+Repository donor:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/
+
+Relevant PreLean files:
+  PreLean/ANALYTICAL_ARITHMETIC_CLOSURE_PRELEAN.md
+  PreLean/Framework/MomentPrimeRecovery.lean
+  PreLean/Framework/CXArithmeticRemainders.lean
+  PreLean/Framework/ConditionalArithmeticClosure.lean
+  PreLean/Framework/ConditionalAdmissionCheck.lean
+  PreLean/Spine/RHInterface.lean
+
+Relevant declarations:
+  PGradientMomentReconstruction
+  RelationImpliesMomentAnnihilation
+  PrimeRowsIndependent
+  ozdi_of_relation_moment_admission
+  canonicalMomentReconstruction
+  cx_rh_to_canonical_moment_annihilation
+  cx_ozdi_prime_rows_independent
+
+Important source boundary:
+  - canonicalMomentReconstruction is derived from finite interchange,
+    pointwise term identities and summability in the prepared source;
+  - the RH-to-relation-moment implication is an explicit CX in the
+    experimental conditional remainder package;
+  - PrimeRowsIndependent is also an explicit CX in that experimental
+    package;
+  - the downstream contradiction theorem is a source theorem
+    composition conditional on those inputs;
+  - the prepared modules are not a fresh native verification result.
+
+The newer corrected minimal RH-to-PFA branch instead uses the natural
+index P-functional receiver and does not require the prime-row
+assumption as a mandatory premise. Keep the two branches separate.
+
+The source-level theorem
+  ozdi_of_relation_moment_admission
+is useful as a conditional receiver, but it does not prove its
+relation-moment admission premise.
+
+================================================================================
+13. EVIDENCE AND SOURCE INTEGRATION BOUNDARY
+================================================================================
+
+AHVRPNT:
+  Exact source revision identified:
+    03d04eadf1a3f54943ee2020a54492f552deaab7.
+  Principal fixed-test reconstruction theorem identified.
+  It is not yet a P-dependent boundary theorem.
+
+GP/SOLOBOLO:
+  GAB v36 common-carrier dossier identified.
+  Common-state synchrony is recorded.
+  Integer dual-row and arithmetic/spectral Wronskian interfaces remain
+  open.
+
+HVR/AHVR:
+  Abstract endpoint donors and source modules are identified.
+  Family-level identification with the exact prime-indexed arithmetic
+  objects must be demonstrated.
+
+4D Laplacian:
+  Radial moment identity is recorded.
+  Positive self-adjoint SOLOBOLO/HVR realization remains open.
+  Toroidal phase branch is optional and not a proven PNT provider.
+
+FDSN / FDSP2:
+  Existing prime-derivation and prime-row sources are useful providers.
+  Their exact current source receipts must be reconciled before evidence
+  promotion. A historical work pass is not a current-source certificate.
+
+OZDI/PFA structural receiver:
+  A historical passed structural-equivalence receipt exists for its
+  exact source revision. It does not certify later expanded or modified
+  source packages. Current target requires a matching native build and
+  axiom audit before any new A-Tier evidence claim.
+
+No source preparation, PreLean assembly, CI registration, or conditional
+theorem composition is a proof of the open relation-sensitive bridge.
+
+================================================================================
+14. ACTIVE WX REGISTER
+================================================================================
+
+WX-01 GP_KING_EXACT_PRIME_PACKET_AND_GRAM_MAP
+  Construct and verify the exact finite prime packet, coefficient
+  normalization and equality of the GP and KING Gram forms.
+
+WX-02 KING_SOLOBOLO_COMMON_CARRIER_AND_DUAL_ROWS
+  Transport the actual KING packets into the common SOLOBOLO carrier;
+  construct the integer/rational dual rows and required height control.
+  A common Hilbert carrier without the arithmetic dual-row map is
+  insufficient.
+
+WX-03 FOUR_D_LAPLACIAN_POSITIVE_MOMENT_REALIZATION
+  Prove the radial Laplacian moment identity with domains and
+  convergence, then construct the positive moment/self-adjoint
+  realization and identify it with the SOLOBOLO measure.
+  The toroidal branch is optional and not part of this mandatory item.
+
+WX-04 SOLOBOLO_HVR_AHVR_OPERATOR_INTERTWINING
+  Establish operator and cyclic-vector intertwining, faithful
+  resolvent transport, and the actual prime-indexed arithmetic family.
+
+WX-05 AHVRPNT_RELATION_SENSITIVE_RESPONSE_ADAPTER
+  Identify the finite shifted P-gradient response with an exact
+  functional of the principal AHVRPNT prime-moment response, including
+  normalization, shift labels, derivative orders, support and
+  distributional boundary conventions. Fixed-test weak convergence
+  alone is insufficient.
+
+WX-06 AHVRPNT_TO_CANONICAL_P_BOUNDARY_TRANSFER
+  Derive the P-dependent square-boundary boundedness/annihilation
+  required by the canonical P-functional from the actual response.
+  Resolve the prime-power versus all-natural-index support mismatch.
+  Do not assume PFA, FunctionalAnnihilation or OZDI.
+
+WX-07 DIRECT_RELATION_SENSITIVE_RH_TO_PFA
+  Independently formulate and derive the minimal direct conditional
+  theorem ClassicalRH -> PFA using the corrected RH/cofinal-QQRH
+  interface. This is the sole central WX in the minimal direct route.
+  The full provider chain in WX-01 through WX-06 is a candidate
+  derivation route for this theorem, not an additional CX.
+
+WX-08 CURRENT_SOURCE_INTEGRATION_AND_EVIDENCE_RECONCILIATION
+  Reconcile exact source revisions, package imports, proof declarations
+  and current worker receipts for the selected OZDI/PFA receiver.
+  Native verification is separate from the mathematical WX-01--WX-07.
+  Do not count an old receipt as verification of changed source.
+
+No WX is closed by this register. WX-07 is the minimal theorem target;
+WX-01--WX-06 specify the proposed full provider route. WX-08 is the
+separate integration/evidence gate.
+
+================================================================================
+15. DEPENDENCY AND ROUTE DISCIPLINE
+================================================================================
+
+Two connected routes are retained:
+
+ROUTE A — FULL ARITHMETIC/SPECTRAL PROVIDER:
+  GP -> KING -> Generalized SOLOBOLO -> 4D radial moment interface
+     -> HVR -> AHVR -> AHVRPNT
+     -> relation-sensitive response adapter
+     -> canonical P-boundary admission
+     -> PFA -> OZDI.
+
+ROUTE B — MINIMAL CONDITIONAL RECEIVER:
+  ClassicalRH
+     -> (derived) CofinalSlopeQQRH
+     -> finite arithmetic source inputs
+     -> PFA
+     -> OZDI.
+
+Route A is the constructive provider program intended to derive the
+missing theorem in Route B. Route B states the smallest terminal
+conditional contract. Do not claim Route B is proved merely because
+its receiver composition exists.
+
+The exploratory moment/prime-row route is a third conditional
+subroute:
+  Relation(P) -> G_P(s)=0
+     -> Dirichlet coefficient recovery
+     -> prime predecessor coefficient vanishing
+     -> prime-row independence
+     -> contradiction.
+Its moment-annihilation and prime-row assumptions remain explicit
+open/CX interfaces in the experimental package. It is not silently
+identified with the canonical all-natural-index P-functional route.
+
+================================================================================
+16. FORMALIZATION PLAN — AFTER MATHEMATICAL INTERFACES
+================================================================================
+
+Do not start a universal DAI-PNT formalization.
+
+The OZDI target root should expose only:
+  - canonical OZDI/PFA definitions and structural receiver;
+  - exact selected arithmetic/spectral provider interfaces;
+  - explicit classical RH input and derived cofinal QQRH witness;
+  - the relation-sensitive admission theorem as the central open
+    mathematical obligation;
+  - an axiom audit separating actual CX inputs from proved source
+    declarations.
+
+Suggested layered modules:
+  DAI/Spine/Definitions.lean
+  DAI/Spine/GP_KING.lean
+  DAI/Spine/SOLOBOLO.lean
+  DAI/Spine/Laplacian4D.lean
+  DAI/Spine/HVR_AHVR.lean
+  DAI/Spine/AHVRPNT.lean
+  DAI/Spine/RelationAdmission.lean
+  DAI/Spine/OZDIClosure.lean
+  DAI/AdmissionCheck.lean
+
+These are proposed names, not existing compiled modules. Exact donor
+imports, source revisions, namespaces, and signatures must be inspected
+before preparation. No assistant-local Lean/Lake/kernel execution.
+
+================================================================================
+17. B-TIER FINAL STATUS
+================================================================================
+
+Target:
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE
+
+Terminal:
+  OZDI.
+
+Universal DAI-PNT:
+  EXCLUDED FROM THIS BRANCH.
+
+Existing on-paper/source-grounded components:
+  - exact finite P-gradient / von-Mangoldt transform identity;
+  - canonical P-functional square-pole boundary limit under its
+    summability hypotheses;
+  - finite natural-index coefficient separation and summability
+    as recorded by the OZDI/FDSN source dossier;
+  - principal AHVRPNT fixed-test prime-power reconstruction source;
+  - GP/SOLOBOLO common-carrier construction recorded in GAB v36;
+  - RH iff cofinal-slope QQRH in the pinned RemoteQQRH source;
+  - conditional downstream OZDI/PFA receiver composition.
+
+Open:
+  - all actual GP/KING/SOLOBOLO/HVR/AHVR family identifications;
+  - positive 4D radial-Laplacian operator realization;
+  - AHVRPNT P-gradient transform and P-dependent boundary adapter;
+  - relation-sensitive admission from RH or the full provider chain;
+  - current source integration and native evidence reconciliation.
+
+No claim of unconditional OZDI, PFA, or RH -> OZDI is made.
+No new Lean execution, worker submission, kernel audit, final
+certification, database admission, or publication certification is
+claimed.
+
+Active WX endpoints in this joint target: 8.
+A-Tierability ready: NO.
 
 Remaining WX endpoints: 8
-## 23. CORRECTION — canonical differential-algebraic endpoint
-
-The initial definition in §1 uses an ordinary polynomial in finitely many
-elements of A. That is insufficient to define differential-algebraic
-independence: it does not explicitly include derivatives of the generators.
-
-The canonical unspecialized object is the differential polynomial ring
-
-  Q{Y_1,...,Y_r}
-    := Q[Y_i^(j) : 1≤i≤r, j∈N],
-
-with derivation D determined by
-  D(Y_i^(j)) = Y_i^(j+1).
-
-For a differential Q-algebra (A,D_A), elements
-  g_1,...,g_r ∈ A,
-and a differential-algebra homomorphism / specialization χ into a
-characteristic-zero differential field (K,D_K), define evaluation by
-
-  ev(g_i^(j)) := D_K^j(χ(g_i)),
-
-provided χ commutes with the derivations on the generated differential
-subalgebra.
-
-The finite family g_1,...,g_r is differentially algebraically independent
-over Q if and only if
-
-  ∀ 0≠P ∈ Q{Y_1,...,Y_r},
-    P(χ(g_1),Dχ(g_1),...,D^jχ(g_r),...) ≠ 0.
-
-For an infinite family (g_i)_{i∈I}, differential algebraic independence
-means this condition for every finite subfamily.
-
-This is the DAI endpoint. The prime-sum theorem is an analytic input
-intended to establish it through a relation-sensitive arithmetic receiver;
-it is not itself the definition of DAI.
-
-The phase used in the exponential prime sum must be real modulo one.
-Accordingly, the specialization of a differential polynomial phase must
-land in R/Z (or in R with e(x)=exp(2πix)). A general complex value is
-not an admissible unit-modulus phase without an additional convention;
-complex phases can have exponential growth and do not satisfy the same
-equidistribution formulation.
-
-This correction supersedes the ordinary-polynomial-only description in
-§1 for the generalized DAI target. The odd-zeta numerical P-functional
-remains an ordinary polynomial-relation receiver on its chosen indexed
-family; the unspecialized differential-algebraic target is broader.
-
-## 24. BX — exact rational-phase resonance main term
-
-This section closes the rational/periodic branch of the generalized
-prime-sum formulation, conditional only on the appropriate fixed-modulus
-prime number theorem in arithmetic progressions.
-
-Let
-  alpha = u/q ∈ Q,
-  q≥1,
-  gcd(u,q)=1,
-and let Q∈Z[x]. Let L≥2 and gcd(a,L)=1. Put
-  M := lcm(L,q),
-  e_q(v) := exp(2πi v/q).
-
-For p not dividing M, the value e_q(u Q(p)) depends only on p mod M.
-Partitioning the prime sum by reduced residue classes b mod M satisfying
-  b ≡ a (mod L),
-gcd(b,M)=1,
-gives
-
-  φ(L) Σ_(p≤X, p≡a mod L) log(p)e_q(uQ(p))
-   = κ_(u/q,Q;L,a) X + error,
-
-where
-
-  κ_(u/q,Q;L,a)
-    := φ(L)/φ(M)
-       Σ_{
-         b mod M :
-         b≡a (mod L),
-         gcd(b,M)=1
-       }
-       e_q(u Q(b)).
-
-The finitely many primes dividing M contribute only a bounded
-initial correction and do not change κ.
-
-Under GRH for Dirichlet L-functions of modulus M, the fixed-modulus
-PNT in arithmetic progressions gives, for every ε>0,
-
-  error = O_(L,q,Q,ε)(X^(1/2+ε)).
-
-For fixed M this follows from the standard GRH error
-O_M(X^(1/2) log^2 X), with log^2 X absorbed into X^ε.
-
-If gcd(a,L)>1, every prime in the progression p≡a mod L divides
-gcd(a,L), so only finitely many primes occur; the normalized sum is
-O_(L,a,Q)(1) and κ=0.
-
-Consequences:
-1. Rational phases are resonant periodic phases.
-2. Their main term is the explicit finite residue-class average κ.
-3. κ need not be nonzero: cancellation among the reduced classes can
-   make the average vanish.
-4. A zero value of κ is not by itself evidence that alpha is irrational.
-5. The rational branch is therefore completely classified by a finite
-   computation once (u,q,Q,L,a) are fixed.
-
-Evidence classification:
-  Rational-phase main-term formula: BX on paper.
-  Quantitative error: conditional on fixed-modulus Dirichlet GRH.
-  Lean formalization: pending.
-  This result does not address irrational phases.
-
-## 25. CORRECTION — irrational phase cancellation is a separate CX
-
-For irrational alpha, the phase p ↦ exp(2πi alpha Q(p)) is not periodic
-modulo any fixed integer in general. The rational residue-class
-calculation in §24 does not apply.
-
-Neither classical RH nor Dirichlet GRH alone supplies, for arbitrary
-irrational alpha and arbitrary polynomial Q, the proposed estimate
-
-  Σ_(p≤X, p≡a mod L) log(p)e(alpha Q(p))
-    = O(X^(1/2+ε)).
-
-Such a bound requires a separate exponential-sum theorem with explicit
-Diophantine hypotheses on alpha (for example, quantitative rational
-approximation conditions), degree-dependent estimates, and uniformity
-in L and a if those parameters vary.
-
-Therefore split CX_PNT into two non-interchangeable branches:
-
-  CX_PNT_RATIONAL:
-    fixed-modulus Dirichlet GRH / PNT-AP input;
-    exact main term κ computed in §24.
-
-  CX_PNT_IRRATIONAL:
-    an explicit prime exponential-sum estimate for the stated
-    Diophantine class of alpha and polynomial Q.
-
-The irrational branch must state:
-- the admissible irrationality/Diophantine condition on alpha;
-- the degree and coefficient dependence on Q;
-- the permitted modulus and progression uniformity;
-- the error exponent and logarithmic losses;
-- whether the estimate is pointwise in alpha or uniform on a class.
-
-No claim is made that every irrational alpha satisfies square-root
-cancellation. In particular, a Liouville-type alpha cannot be silently
-placed in the same uniform class as a badly approximable alpha.
-
-## 26. Relation-sensitive independence: the missing logical direction
-
-The prime-sum estimates are useful only when connected to a hypothetical
-differential-polynomial relation.
-
-A valid DAI proof needs a receiver of the following shape:
-
-  P(g_1,Dg_1,...,g_r^(j),...) = 0
-    -> arithmetic coefficient/resonance constraint
-    -> spectral or prime-sum identity
-    -> contradiction with the exact nonzero relation invariant.
-
-The direction
-  alpha irrational -> twisted prime sum has cancellation
-does not establish alpha irrational. Nor does an asymptotic formula
-with κ=0 exclude a rational relation unless the rational branch's
-explicit κ is shown to be incompatible with the relation's independently
-derived coefficient identity.
-
-The rational and irrational branches must therefore be used in a
-two-case contradiction:
-- if the relation phase is rational, compare its explicit resonance
-  coefficient with the P-functional/shifted spectral invariant;
-- if it is irrational, apply only the proven Diophantine phase estimate
-  and compare it with the lower bound forced by the relation.
-
-The lower bound or invariant in this comparison is itself a named
-proof obligation. It is not supplied by the generalized PNT statement.
-
-## 27. Finite arithmetic/Fourier theorem — precise closed subendpoint
-
-For fixed P and sigma in an absolute-convergence half-plane, put
-  c_P(n)=Λ(n)b_P(n-1),
-  C_sigma=Σ_(n≥2)|c_P(n)|n^(-sigma)<∞.
-
-Then
-  μ_(P,sigma)=Σ_(n≥2)c_P(n)n^(-sigma)δ_(log n)
-is a finite complex Borel measure with total variation at most C_sigma.
-
-For f∈L¹(R), define
-  fhat(ξ)=∫ f(t)e^(-itξ)dt.
-
-The function
-  (t,n) ↦ f(t)c_P(n)n^(-sigma)e^(-it log n)
-is absolutely integrable on R×{2,3,...} with product of Lebesgue
-measure and counting measure, since its absolute integral is
-  ||f||_1 C_sigma.
-
-Tonelli/Fubini therefore gives the exact identity
-
-  ∫_R f(t) M_P(sigma+it)dt
-    = Σ_(n≥2)c_P(n)n^(-sigma)fhat(log n)
-    = ∫_R fhat(u)dμ_(P,sigma)(u).
-
-The Fourier transform convention is fixed throughout this record as
-  fhat(ξ)=∫ f(t)e^(-itξ)dt,
-  μhat(t)=∫ e^(-itu)dμ(u).
-
-This closes the damped arithmetic-measure pairing as a standalone
-Fourier lemma. It does not require the Emperor T³ coefficient model.
-The remaining Emperor question is only whether this exact continuous
-frequency module can be embedded into the existing Emperor architecture
-with a proved topology-preserving map.
-
-Classification:
-  Damped Fourier pairing: BX on paper.
-  Embedding into existing Emperor T³ arithmetic index: WX.
-  Removal of sigma damping / boundary passage: WX.
-
-## 28. Register reconciliation and supersession
-
-This development supersedes the stale count and section references in
-the earlier draft:
-- §11's original eight-item register is superseded by the ten-item
-  register in §20.
-- The later QQRH/AHVR child note is a BX child and does not close any
-  of the ten generalized DAI WX endpoints.
-- The rational-phase branch is BX conditional on the stated
-  fixed-modulus Dirichlet GRH input.
-- The damped Fourier pairing is BX.
-- The irrational exponential-sum branch remains CX_PNT_IRRATIONAL.
-- The shifted AHVR derivative-channel and P-admission obligations
-  remain open.
-
-The child DAI diagonal alignment remains:
-  DAI_DIAGONAL_ZERO_FREE_WINDOW_ALIGNMENT: BX on paper,
-  Lean verification pending,
-  child Remaining WX endpoints: 0.
-
-The generalized DAI parent remains:
-  Remaining WX endpoints: 10
-## 29. BX — distributional boundary kernel for logarithmic derivatives
-
-This section derives the universal local boundary kernel needed by every
-shifted AHVR derivative channel. The derivation is distributional and
-does not identify the global shifted AHVR statistic.
-
-Let x∈R and δ>0. Define
-  K_(m,δ)(x) := (δ+i x)^(-(m+1)),  m∈N.
-
-For m=0, the Sokhotski–Plemelj boundary formula in this normalization is
-
-  lim_(δ↓0) (δ+i x)^(-1)
-    = π δ_0 - i PV(1/x)
-
-in the space of tempered distributions S'(R).
-
-For m≥0, differentiation gives
-  D_x^m (δ+i x)^(-1)
-    = (-1)^m m! i^m (δ+i x)^(-(m+1)).
-
-Consequently
-  K_(m,δ)
-    = (-1)^m/(m! i^m) * D_x^m K_(0,δ).
-
-Differentiation is continuous on S'(R), so
-
-  lim_(δ↓0) K_(m,δ)
-    = (-1)^m/(m! i^m)
-       D^m[πδ_0 - i PV(1/x)].
-
-This formula fixes the signs and normalization for every derivative
-order. It must be used instead of guessing that higher logarithmic
-moments converge to positive measures. For m≥1 the boundary is a
-distribution involving derivatives of a delta mass and derivatives
-of the principal-value distribution.
-
-### Local meromorphic application
-
-Let F be meromorphic near ρ=1/2+iγ, with a zero of multiplicity μ≥1
-and no other zero or pole in a sufficiently small punctured
-neighborhood. Then
-
-  F'(w)/F(w) = μ/(w-ρ) + h(w),
-
-where h is holomorphic near ρ.
-
-For the negative logarithmic derivative
-  R(w):= -F'(w)/F(w),
-we have
-  R^(m)(w)
-    = (-1)^(m+1) m! μ/(w-ρ)^(m+1) + h_m(w),
-
-where h_m is holomorphic.
-
-On the horizontal approach
-  w=1/2+δ+i t,
-put x=t-γ. The singular part is
-  (-1)^(m+1)m! μ K_(m,δ)(x).
-
-Its distributional boundary is therefore
-
-  - μ i^(-m) D^m[πδ_γ - i PV(1/(t-γ))].
-
-The formula is local around one zero. For a compactly supported test
-whose support meets finitely many zero ordinates, the contributions
-may be summed after isolating the finitely many local neighborhoods
-and treating the holomorphic remainder separately.
-
-Evidence:
-  Distributional kernel identity: BX on paper.
-  Local meromorphic derivative formula: BX on paper.
-  Global AHVR test-function convergence: not claimed here.
-
-## 30. BX — translated channel geometry
-
-For the DAI/OZDI P-gradient, the shifts are
-  lambda_k := 2*k+3.
-
-The k-th arithmetic channel is evaluated at
-  w=s+lambda_k.
-
-If the base completed function has a zero
-  rho=1/2+i*gamma,
-then the shifted function F(s+lambda_k) has the corresponding zero at
-  s=rho-lambda_k
-    = (1/2-lambda_k)+i*gamma.
-
-Thus the k-th channel's critical boundary in the original s-coordinate
-is
-  Re(s)=1/2-lambda_k,
-not Re(s)=1/2.
-
-This is an exact translation, not an asymptotic approximation.
-
-For a common boundary coordinate w, each channel is pulled back by
-  s=w-lambda_k.
-The imaginary ordinate gamma is unchanged by the real translation.
-Hence all finite channels can be compared in the common w/t
-coordinates only after their individual shifts have been recorded.
-
-A single common s-line cannot simultaneously be the critical line for
-all k, because lambda_k varies with k. Any derivation that places every
-shifted channel on Re(s)=1/2 without changing variables is invalid.
-
-For a finite polynomial support I, define the channel boundary
-distribution formally by
-  B_(k,m) := boundary_t [R^(m)(1/2+δ+i t)]
-as δ↓0, where R is the exact base logarithmic response with its
-completion convention fixed.
-
-The finite P-gradient boundary vector is
-  B_P := Σ_(k,m) a_(k,m)(P) B_(k,m),
-with the understanding that each term is first pulled back from
-w=s+lambda_k to its own shifted s-coordinate and only then expressed
-in the common ordinate variable t.
-
-The finite sum itself introduces no convergence problem. The existence
-and identification of each B_(k,m) remains an analytic source
-obligation.
-
-## 31. BX — finite-support distributional assembly
-
-Let I be a finite subset of N×N and let c_(k,m)∈C. Suppose for each
-(k,m)∈I a family of distributions U_(k,m,δ) converges in D'(R):
-  U_(k,m,δ) -> U_(k,m).
-
-Then the finite linear combination converges:
-  Σ_(k,m) c_(k,m) U_(k,m,δ)
-    -> Σ_(k,m) c_(k,m) U_(k,m).
-
-Proof: for every test φ∈C_c^∞(R),
-  <Σ c U_δ,φ> = Σ c <U_δ,φ>.
-Each scalar term converges by hypothesis, and the sum is finite,
-so limits commute with the sum.
-
-Applied to the P-gradient, once each shifted derivative channel has
-a distributional boundary limit, its finite P-gradient combination
-has the boundary
-  B_P = Σ_(k,m) a_(k,m)(P) B_(k,m).
-
-No uniformity over all polynomials P is needed for this fixed-P
-statement. If the theorem is to be uniform over a family of P with
-unbounded support or degree, a separate uniform finite-family
-estimate is required.
-
-This closes the finite-combination step only. It does not prove that
-the individual AHVR channel limits exist globally, nor that B_P
-equals the principal positive zero-counting measure.
-
-## 32. CORRECTION — distinguish zero distributions from positive measures
-
-The m=0 logarithmic-derivative boundary has a delta contribution
-together with a principal-value contribution. For m>0, distributional
-derivatives of both terms occur.
-
-Therefore the P-gradient boundary object should initially be treated
-as a complex distribution, not as a positive measure.
-
-The positive AHVR zero-counting measure is recovered only for the
-specific response, real-part projection, normalization and limiting
-procedure for which the source theorem proves positivity and weak
-convergence.
-
-The correct hierarchy is:
-
-  arithmetic prime-power channel
-    -> analytic logarithmic-derivative response
-    -> local meromorphic principal parts
-    -> distributional boundary channel
-    -> finite P-gradient distribution.
-
-A separate theorem is required to identify the resulting distribution
-with a positive measure or with an existing AHVR zeroStatistic.
-
-In particular, the presence of the same zero ordinates across
-translated channels does not imply equality of their weighted
-statistics: derivative orders, completion terms, real-part
-projections and shift-dependent test functions all matter.
-
-## 33. WX refinement — the exact shifted-channel proof obligations
-
-The previous WX-04 through WX-08 descriptions are refined as follows.
-
-WX-04a  Source-level shifted moment adapter:
-         for every finite k,m, identify the actual AHVR
-         primePowerMoment at w=s+2k+3 with the corresponding
-         shifted logarithmic von-Mangoldt moment. The right
-         half-plane identity is already supplied by
-         AHVRPrimeMoments; the consumer import and normalization
-         adapter remain to be constructed.
-
-WX-04b  Completion/pole correction transport:
-         transport iterated derivatives of eulerCorrection and
-         distinguish the principal-character pole compensator
-         from the nonprincipal character case.
-
-WX-05   Shifted zero-set geometry:
-         translate every zero rho to rho-(2k+3) in the s-plane,
-         retaining the common imaginary ordinate and the distinct
-         real boundary.
-
-WX-06a  Local distributional boundary:
-         apply §29 to each zero and derivative order, with
-         multiplicities and exact residue conventions.
-
-WX-06b  Global local-finiteness and test pairing:
-         prove that on each compact ordinate interval only finitely
-         many zero ordinates contribute, and control the holomorphic
-         remainder and any tails.
-
-WX-07   Finite P-gradient distribution:
-         assemble the finite family using §31 and prove the exact
-         test-function normalization, including the AHVR pi^(-1)
-         factor and real/complex projection.
-
-WX-08   Limit/measure identification:
-         determine whether the output is a new P-dependent
-         distribution, a signed measure, or the existing principal
-         zeroStatistic. Equality with the latter requires a separate
-         theorem and is not presumed.
-
-These refinements do not increase the parent WX count: they subdivide
-the existing shifted-channel and spectral-intertwining work packages.
-The finite local kernel and finite-sum assembly results are BX.
-
-## 34. Derivation order update
-
-The next source-independent derivation sequence is:
-
-1. Fix the exact AHVR response convention R(w), including completion
-   and pole corrections.
-2. Extract its local residue at each nontrivial zero from the
-   meromorphic logarithmic derivative.
-3. Apply the distributional kernel formula in §29.
-4. Translate each channel by lambda_k=2k+3 as in §30.
-5. Establish local finiteness on compact ordinate intervals.
-6. Apply finite-support assembly from §31.
-7. Only then compare the resulting complex distribution with the
-   AHVR weightedStatistic real-part projection.
-8. Derive fixed-test convergence for the P-dependent distribution.
-9. Keep relation-sensitive P-boundary admission as the separate
-   parent theorem.
-
-This order avoids the invalid shortcut of treating every derivative
-moment as another positive zero-counting measure.
-
-## 35. Evidence and active endpoint status
-
-New BX on-paper results:
-- universal higher-order boundary kernel formula;
-- local meromorphic derivative principal-part formula;
-- exact real translation of every shifted zero;
-- finite-support distributional assembly.
-
-Existing source support:
-- AHVRPrimeMoments supplies the exact right-half-plane prime-power
-  moment and Euler-germ derivative identity;
-- AHVRPrimeTaylor supplies ordered Taylor reconstruction;
-- AHVRPrimeBoundary supplies a separate quantitative boundary estimate
-  under RawCharacterEstimate;
-- AHVRPrimeGrowth/Tail supply Mellin endpoint and tail estimates under
-  the stated square-root/log-squared prime-counting bound.
-
-Still open:
-- consumer import and exact shifted-channel adapter;
-- global test-function boundary convergence for all derivative orders;
-- shifted P-gradient spectral identification;
-- relation-sensitive P-admission;
-- generalized DAI theorem from its conditional PNT foundation.
-
-No Lean compilation, worker request, or A-Tier verification is claimed.
-
-Remaining WX endpoints: 10
-## 36. BX — explicit test-function action of each local channel
-
-The distributional formula in §29 can be written as an explicit
-functional on a test function, which is the form needed for the
-Emperor/AHVR pairing.
-
-Let φ∈C_c^∞(R), and let
-  B_(m,γ) := -μ i^(-m) D^m[πδ_γ - i PV(1/(t-γ))].
-
-By the definition of distributional derivative,
-  <D^m S,φ> = (-1)^m <S,φ^(m)>.
-
-Therefore
-  <B_(m,γ),φ>
-    = -μ i^(-m)(-1)^m
-       [π φ^(m)(γ)
-        - i PV ∫_R φ^(m)(t)/(t-γ) dt].
-
-The principal value is well-defined for φ∈C_c^∞. More explicitly,
-  PV ∫ φ^(m)(t)/(t-γ) dt
-  := lim_(ε↓0)
-      [∫_{t<γ-ε} φ^(m)(t)/(t-γ)dt
-       + ∫_{t>γ+ε} φ^(m)(t)/(t-γ)dt].
-
-The existence follows by writing
-  φ^(m)(t)=φ^(m)(γ)+[φ^(m)(t)-φ^(m)(γ)]
-near γ. The constant term has symmetric cancellation and the
-difference quotient is locally bounded by a bound for φ^(m+1).
-
-Thus every local derivative channel has an explicit test-functional
-formula. This is a BX distribution identity, not yet the AHVR global
-limit theorem.
-
-For a finite set I and zero ordinates γ in a compact interval, the
-P-gradient local action is the finite sum
-  <B_P,φ>
-    = Σ_(k,m)∈I a_(k,m)(P)
-       Σ_(γ in supp(φ)) <B_(k,m,γ),φ>,
-with the actual residue/multiplicity and completion correction for
-the chosen AHVR response inserted before summation.
-
-The formula makes clear why the m>0 channels are not positive
-measures: they act on derivatives of φ and on principal-value
-integrals of φ^(m).
-
-## 37. BX — local finiteness of zero ordinates under an entire completion
-
-Let Xi be a nonzero entire function and define
-  Z_Xi := {ρ∈C : Xi(ρ)=0}.
-
-For every compact K⊂C, the set Z_Xi∩K is finite.
-
-Proof: zeros of a nonzero holomorphic function are isolated. If
-Z_Xi∩K were infinite, compactness would give an accumulation point
-ρ_*∈K. The identity theorem would force Xi≡0, contradiction.
-
-Under the classical RH location input for the nontrivial zeros of
-the completed zeta function, every nontrivial zero is
-  ρ=1/2+iγ.
-For a compact ordinate interval J, the set
-  {γ : 1/2+iγ ∈ Z_Xi, γ∈J}
-is finite by applying the preceding result to the compact segment
-{1/2+it:t∈J}.
-
-Consequently, for a fixed compactly supported test φ, only finitely
-many critical-line zero ordinates meet supp(φ). The sum of their
-local principal-part distributions is therefore a finite sum.
-
-This proves local finiteness of the atomic/principal-value zero
-contribution. It does not by itself control:
-- the holomorphic remainder of the logarithmic derivative on the
-  full support of φ;
-- the limit of finite-prime approximants to that remainder;
-- tails from zeros outside the compact support after a noncompact
-  transform is applied;
-- uniformity as the support of φ expands.
-
-Those are separate convergence obligations.
-
-## 38. CORRECTION — exact moment adapter versus spectral boundary bridge
-
-The source inspection in §8 and §17 permits a sharper separation.
-
-For each fixed finite shift lambda_k=2k+3 and logarithmic order m,
-the right-half-plane arithmetic identity is already present in the
-AHVRPrimeMoments source:
-
-  iteratedDeriv m (eulerGermValue χ) w
-    = iteratedDeriv m (eulerCorrection χ) w
-      - (-1)^m primePowerMoment χ m w,
-
-for Re(w)>1, with the stated primitive-character hypotheses.
-
-Also,
-  primePowerMoment χ m w
-is the absolutely convergent Dirichlet series with coefficient
-  Complex.log(n)^m * χ(n) * Λ(n).
-
-Thus substituting w=s+lambda_k and taking a finite sum over the
-finite support of grad(P) is an exact source-level adapter in the
-common half-plane Re(s+lambda_k)>1. It is not a new analytic
-conjecture and does not require a zero-counting theorem.
-
-The genuinely open content begins after this identity:
-1. continue/translate the response to the appropriate critical
-   boundary for each shifted channel;
-2. identify its local zero principal parts with the distribution
-   in §§29–36, including completion and pole terms;
-3. prove convergence of the actual finite-prime/Taylor approximants
-   against the chosen test space;
-4. combine the finite channels and determine the resulting
-   P-dependent distribution.
-
-Therefore WX-04a (right-half-plane moment adapter) is BX/source-derived
-and should not be counted as an independent mathematical WX.
-The shifted boundary and test-functional convergence remain open under
-WX-05, WX-06 and WX-08.
-
-This correction does not change the generalized parent WX count,
-because the right-half-plane adapter was a sub-obligation inside the
-existing shifted-channel work package.
-
-## 39. Revised evidence boundary
-
-Additional BX on-paper results:
-- explicit higher-order test-function action of each local
-  logarithmic-derivative channel;
-- local finiteness of critical-line zero ordinates for a nonzero
-  entire completion;
-- exact right-half-plane shifted moment adapter inherited from
-  AHVRPrimeMoments by finite substitution.
-
-Still not established:
-- global distributional boundary convergence of the AHVR approximants;
-- completion/pole correction transport in every required channel;
-- equality of the P-gradient distribution with any positive
-  zero-counting measure;
-- relation-sensitive P-boundary admission;
-- generalized differential-arithmetic PNT for irrational phases.
-
-No Lean compilation, worker submission, or A-Tier verification is
-claimed for these sections.
-
-Remaining WX endpoints: 10
-## 40. BX — shifted logarithmic-derivative operator identity
-
-Let
-  L(w) := -ζ'(w)/ζ(w),
-and for m≥0 let
-  M_m(w) := Σ_(n≥2) Λ(n)(log n)^m n^(-w),
-initially for Re(w)>1.
-
-Termwise differentiation is justified by locally uniform absolute
-convergence in Re(w)>1. Since
-  L^(m)(w)
-    = Σ_n Λ(n)(-log n)^m n^(-w),
-we have
-  L^(m)(w)=(-1)^m M_m(w).
-
-Consequently the finite P-gradient transform satisfies the exact
-identity
-  M_P(s)
-    = Σ_(k,m) a_(k,m)(P)(-1)^m M_m(s+lambda_k)
-    = Σ_(k,m) a_(k,m)(P) L^(m)(s+lambda_k),
-where lambda_k=2k+3.
-
-This identifies the P-gradient transform as a finite shifted
-differential operator applied to the single logarithmic derivative
-L. It is an exact identity in the common absolute-convergence
-half-plane and then an identity of meromorphic continuations wherever
-the right-hand side is continued.
-
-Define the finite differential-shift operator
-  D_P := Σ_(k,m) a_(k,m)(P) τ_(lambda_k) D^m,
-where (τ_lambda L)(s)=L(s+lambda).
-Then
-  M_P = D_P L.
-
-This is the canonical operator form for the shifted spectral analysis.
-It keeps the arithmetic coefficient vector a_(k,m)(P) visible and
-does not identify the shifted response with one unshifted
-zero-counting statistic.
-
-## 41. BX — RH pole separation for distinct shifted channels
-
-Assume the classical RH and let
-  L(s)=-ζ'(s)/ζ(s).
-
-Let ρ=1/2+iγ be a nontrivial zero of ζ of multiplicity μ_ρ≥1.
-Near ρ,
-  L(w) = -μ_ρ/(w-ρ) + h_ρ(w),
-where h_ρ is holomorphic near ρ.
-
-Therefore
-  L^(m)(w)
-    = (-1)^(m+1) m! μ_ρ/(w-ρ)^(m+1)
-      + h_(ρ,m)(w).
-
-For a finite coefficient family a_(k,m), define
-  F_a(s) := Σ_(k,m) a_(k,m) L^(m)(s+lambda_k),
-  lambda_k=2k+3.
-
-Fix an index k₀ for which at least one a_(k₀,m) is nonzero, and let
-  m₀ := max{m : a_(k₀,m)≠0}.
-
-At
-  s₀ := ρ-lambda_(k₀),
-the k₀-channel has principal part
-  Σ_m a_(k₀,m)(-1)^(m+1)m! μ_ρ
-       /(s-s₀)^(m+1).
-
-Its highest-order coefficient is
-  a_(k₀,m₀)(-1)^(m₀+1)m₀! μ_ρ,
-which is nonzero.
-
-For k≠k₀, a singularity of the k-channel at s₀ would require
-  ρ' = s₀+lambda_k
-      = ρ + 2(k-k₀)
-to be another nontrivial zero. Under RH every nontrivial zero has
-real part 1/2, whereas the displayed point has real part
-1/2+2(k-k₀)≠1/2. Hence no other nontrivial-zero channel has a pole
-at s₀.
-
-The trivial zeros of ζ lie at negative even integers and do not
-coincide with this half-integer real-part point. The pole at s=1
-also does not coincide with s₀.
-
-Thus the highest-order pole at s₀ cannot be cancelled by any other
-shifted channel or lower derivative order. Therefore F_a has a
-nonremovable pole.
-
-Conclusion:
-  Under RH, if F_a is holomorphic at every point
-  rho-lambda_k arising from nontrivial zeros rho, then
-  a_(k,m)=0 for every (k,m).
-
-Equivalently, the finite family of shifted logarithmic-derivative
-channels is linearly independent modulo holomorphic functions at
-their translated nontrivial-zero divisors.
-
-Evidence:
-  Local principal-part calculation: BX.
-  Cross-shift noncollision under RH: BX.
-  Full Lean formalization: pending.
-
-This theorem is about arbitrary finite complex coefficients. It does
-not assume that the coefficients come from a polynomial gradient.
-The P-gradient specialization is obtained by setting
-  a_(k,m)=eval_Z(∂_(k,m)P).
-
-## 42. CORRECTION — sharpen the remaining relation-sensitive bridge
-
-The exact operator identity in §40 and the pole-separation theorem
-in §41 give a more precise receiver than the earlier request for
-global vanishing of every AHVR test pairing.
-
-It is enough to establish the following relation-sensitive
-regularity statement:
-
-  P(Z)=0
-    -> F_P(s) is holomorphic at every translated nontrivial zero
-       rho-(2k+3) corresponding to the finite gradient support.
-
-Under RH, §41 then gives
-  a_(k,m)(P)=0 for every (k,m).
-
-If P is a nonzero minimal polynomial relation over Q, at least one
-evaluated partial derivative is nonzero. This contradicts the
-gradient conclusion.
-
-The missing theorem is therefore not merely
-  P(Z)=0 -> M_P(s)=0
-as a formal identity. A sufficient, weaker local target is
-  P(Z)=0 -> cancellation/removability of all translated
-             logarithmic-derivative principal parts.
-
-This local formulation may be easier to obtain from a spectral
-pairing or a generalized PNT than a global entire-function identity.
-
-However, no implication from a numerical relation P(Z)=0 to this
-holomorphicity is currently established. It remains a WX. The pole
-separation receiver is conditional on RH and on the stated
-meromorphic continuation.
-
-The parent DAI/OZDI conclusion is not promoted.
-
-## 43. Revised proof-obligation map
-
-The shifted-channel branch now has the following exact order:
-
-1. SHIFTED_LOG_DERIVATIVE_IDENTITY
-   BX: M_P(s)=Σ a_(k,m)L^(m)(s+2k+3) in Re(s)>1.
-
-2. SHIFTED_ZERO_DIVISOR_TRANSLATION
-   BX: each nontrivial zero rho is translated to rho-(2k+3).
-
-3. RH_SHIFTED_POLE_SEPARATION
-   BX: distinct k-channels have noncolliding nontrivial-zero
-   divisors under RH; highest derivative order prevents
-   cancellation within a fixed channel.
-
-4. RELATION_TO_SHIFTED_RESPONSE_REGULARITY
-   WX: derive local holomorphic removability from P(Z)=0 using
-   the actual AHVR/Emperor/DAI analytical framework.
-
-5. MINIMAL_RELATION_GRADIENT_CONTRADICTION
-   BX: once every evaluated partial derivative vanishes, minimality
-   of a nonzero characteristic-zero polynomial relation is
-   contradicted.
-
-This isolates one concrete analytic question: why should a
-hypothetical numerical differential-polynomial relation force
-regularity of the shifted logarithmic-derivative combination at
-all its translated zero divisors?
-
-The earlier global resolvent-annihilation proposal is one possible
-route to this regularity, but is not logically necessary if a
-direct local principal-part cancellation theorem can be proved.
-
-## 44. Evidence boundary and WX count
-
-New BX on-paper results:
-- P-gradient transform as a finite shifted differential operator;
-- exact local principal parts of its shifted logarithmic-derivative
-  channels;
-- noncollision of distinct translated nontrivial-zero divisors
-  under RH;
-- noncancellation by the highest derivative order;
-- local holomorphic-removability receiver for the gradient.
-
-Still open:
-- derivation of local removability from a numerical relation;
-- actual shifted AHVR global test-function boundary convergence;
-- Emperor/AHVR object identification and uniform tails;
-- generalized irrational-phase PNT from explicit Diophantine inputs.
-
-These are refinements of the existing ten WX work packages, not
-additional endpoints.
-
-Remaining WX endpoints: 10
-
-
-## 45. CORRECTION — one zero per shift is enough for pole separation
-
-The global statement in §41 can be reduced to a finite local receiver.
-
-Let
-  K_P := { k : exists m, a_(k,m)(P) != 0 }.
-Since P has finite support, K_P is finite.
-
-Choose one nontrivial zero rho_* = 1/2+i*gamma_* of zeta. Such zeros
-exist; under RH this zero lies on the critical line. For each k∈K_P
-put
-  s_k := rho_* - lambda_k,
-  lambda_k=2*k+3.
-
-The points s_k are pairwise distinct because the lambda_k differ by
-nonzero even integers.
-
-At s_k, the k-channel has Laurent principal part
-  Σ_m a_(k,m)(P)(-1)^(m+1)m! mu_*
-       /(s-s_k)^(m+1),
-where mu_* is the positive multiplicity of rho_*.
-
-For j≠k, a singularity of the j-channel at s_k would require a
-nontrivial zero at
-  rho_* + lambda_j-lambda_k
-whose real part is 1/2+2(j-k), not 1/2. Under RH this is impossible.
-The trivial zeros and the pole at 1 also do not occur at s_k.
-
-Therefore, near s_k,
-  F_P(s)
-    = Σ_m a_(k,m)(P)(-1)^(m+1)m! mu_*
-         /(s-s_k)^(m+1)
-      + holomorphic_k(s).
-
-If F_P is holomorphic at s_k, uniqueness of Laurent coefficients
-forces
-  a_(k,m)(P)=0 for every m.
-
-Doing this for each k∈K_P gives
-  a_(k,m)(P)=0 for all (k,m).
-
-Thus the pole-separation argument does not require regularity at every
-translated zero of every channel. It is enough to prove removability
-at the finite set
-  {rho_*-(2*k+3) : k∈K_P}
-for one fixed nontrivial zero rho_*.
-
-This is a strict reduction of the local receiver. It does not reduce
-the difficulty of deriving that removability from P(Z)=0.
-
-## 46. The minimal relation-sensitive analytical receiver
-
-Freeze the reduced target:
-
-  P_RELATION_TO_FINITE_LOCAL_REMOVABILITY.
-
-For a nonzero polynomial P of minimal total degree among the
-hypothetical relations P(Z)=0, define
-  F_P(s) := Σ_(k,m) a_(k,m)(P) L^(m)(s+lambda_k),
-  L(s):=-zeta'(s)/zeta(s).
-
-The sufficient analytical statement is:
-
-  P(Z)=0
-    -> F_P extends holomorphically across
-       s_k=rho_*-(2*k+3)
-       for every k in K_P,
-
-where rho_* is one fixed nontrivial zeta zero and the extension agrees
-with the meromorphic function F_P off its poles.
-
-Under RH, §45 then forces every evaluated gradient coefficient to
-vanish. Minimality of P contradicts this: in characteristic zero a
-nonconstant minimal-degree relation has at least one nonzero evaluated
-partial derivative, since any nonzero partial derivative is a
-lower-degree polynomial relation if its evaluation vanishes.
-
-The receiver can equivalently be stated as local boundedness on a
-punctured neighborhood of each s_k, because a meromorphic function
-with a pole is unbounded in every punctured neighborhood. Holomorphic
-removability is the cleaner formal statement.
-
-This finite local receiver is weaker than:
-- global vanishing F_P≡0;
-- equality with the full principal zero-counting measure;
-- local boundedness at every point of every shifted zero line;
-- the original all-square P-functional boundary receiver.
-
-It is nevertheless enough for the OZDI-shaped finite-gradient
-contradiction, provided the actual F_P and its meromorphic
-continuation are the ones in §40.
-
-## 47. Emperor/AHVR test-space consequence of the finite receiver
-
-The reduced receiver changes the test-space architecture.
-
-For a fixed finite support K_P, use the finite direct sum
-  Test_P := ⊕_(k∈K_P) C_c^∞(R),
-with one test coordinate for each shifted channel. Do not collapse
-these into one scalar C_c(R) test before the horizontal translations
-are applied.
-
-For each k, the selected zero rho_* has ordinate gamma_*.
-Choose a small interval I_* around gamma_* containing no other
-nontrivial zero ordinate. This is possible because zeros of a
-nonzero entire completion are locally finite.
-
-A channel test phi_k∈C_c^∞(I_*) probes the boundary distribution
-of the k-channel at
-  Re(s)=1/2-lambda_k.
-
-The finite direct-sum pairing is
-  <B_P, (phi_k)_k>
-    := Σ_(k∈K_P) Σ_m a_(k,m)(P)
-         <B_(k,m), phi_k>.
-
-Because the horizontal lines are distinct, the tests are channel
-labelled. A test on the k-th translated line does not automatically
-test the j-th channel at the same complex point.
-
-The proposed Emperor extension should therefore first realize each
-fixed-support test coordinate and its Fourier data, then take the
-finite direct sum over K_P. This is simpler than constructing one
-global LF isomorphism for all shifts at the outset.
-
-The analytical obligation becomes:
-  P(Z)=0 -> every local channel distribution vanishes on I_*
-for the corresponding finite set of channel tests.
-
-By the local distribution formula and the isolated principal part,
-this implies holomorphic removability at s_k.
-
-The current AHVRPNT principal weak-convergence theorem does not
-supply this relation-sensitive vanishing. It only supplies its
-specific fixed-test zero-counting limit. The shifted P-gradient
-pairing and the implication from P(Z)=0 remain to be derived.
-
-## 48. Updated frontier interpretation
-
-The DAI analytical frontier is now split into:
-
-A. Arithmetic/spectral preparation (mostly exact):
-   - finite P-gradient moment identity;
-   - shifted logarithmic-derivative operator;
-   - translated zero geometry;
-   - local distributional principal parts;
-   - finite channel assembly.
-
-B. The one remaining relation-sensitive theorem:
-   - a hypothetical differential-polynomial relation forces local
-     removability of F_P at one translated zero per active shift.
-
-C. Formal closure:
-   - prove the exact local receiver and its hypotheses in Lean;
-   - integrate the already identified AHVR/Emperor source donors;
-   - audit all assumptions and worker evidence.
-
-The strongest current next mathematical task is therefore not to prove
-global P-dependent weak convergence first. It is to derive
-P_RELATION_TO_FINITE_LOCAL_REMOVABILITY from the RH/PNT and
-AHVR/Emperor analytical structure.
-
-This is the smallest receiver currently identified that still
-suffices for the minimal-relation contradiction.
-
-Remaining WX endpoints: 10
-## 45. BX — minimal-relation gradient witness
-
-This section records the exact algebraic fact needed by every
-relation-sensitive DAI receiver.
-
-Let K be a field of characteristic zero, let I be finite, and let
-  z=(z_i)_(i∈I) ∈ K^I.
-
-Suppose there is a nonzero polynomial relation
-  P∈Q[X_i : i∈I],
-  P(z)=0.
-
-Choose P among all nonzero rational polynomial relations at z with
-minimal total degree. Then at least one evaluated partial derivative
-is nonzero:
-  ∃i∈I, (∂P/∂X_i)(z) ≠ 0.
-
-Proof. If every evaluated partial derivative vanished, then for every
-i the polynomial ∂P/∂X_i would also vanish at z. In characteristic
-zero, if P depends on X_i then ∂P/∂X_i is a nonzero polynomial of
-strictly smaller total degree. This contradicts the minimality of P.
-Since P is nonconstant (a nonzero constant cannot vanish in a field),
-it depends on at least one variable. QED.
-
-Define the evaluated gradient
-  a(P,z) := ((∂P/∂X_i)(z))_(i∈I).
-
-Then
-  P minimal relation -> a(P,z) ≠ 0.
-
-This is the correct algebraic input to the P-functional. It does not
-say the gradient vanishes. It says the opposite: a minimal relation
-has a nonzero normal covector.
-
-For the odd-zeta specialization:
-  z_(k,m)=ζ^(m)(2k+3),
-and the finite support I is the set of variables on which P depends.
-
-Evidence:
-  BX on paper; elementary characteristic-zero algebra.
-  Lean verification: pending.
-
-## 46. BX — positive Gram geometry detects the nonzero gradient
-
-Let G∈M_n(C) be Hermitian positive definite and let a∈C^n be the
-evaluated gradient vector from §45.
-
-The Riesz representative of the linear functional
-  ℓ_a(h)=a* h
-with respect to the inner product
-  <x,y>_G := x* G y
-is
-  r=G^(-1)a,
-because
-  <r,h>_G = r*G h = a* h.
-
-Its squared dual norm is
-  ||ℓ_a||_(G,*)² = a*G^(-1)a.
-
-Since G is positive definite, G^(-1) is positive definite. Hence
-  a≠0 -> a*G^(-1)a>0 -> r≠0.
-
-Equivalently, taking h=r gives
-  ℓ_a(r)=a*G^(-1)a>0.
-
-For the complex-bilinear P-functional convention, one must first
-specify the conjugation map identifying the algebraic coefficient
-covector with the Hilbert-space Riesz covector. The positivity
-statement is for the Hermitian pairing; it must not be silently
-transferred to a complex-bilinear form without that identification.
-
-This gives the exact finite-dimensional receiver:
-
-  minimal polynomial relation
-    -> evaluated gradient a≠0
-    -> positive GP Gram matrix G
-    -> nonzero Riesz representative r_P
-    -> strictly positive witness a*G^(-1)a.
-
-Consequently, a theorem asserting r_P=0 for a minimal relation
-contradicts the algebraic relation immediately.
-
-This is a finite-dimensional fact. Infinite-dimensional completion
-requires a bounded functional and a closed/coercive Gram form on the
-chosen finite support, but the finite-support Riesz calculation itself
-has no closure issue.
-
-Evidence:
-  BX on paper, assuming the stated positive-definite Gram matrix.
-  Lean verification: pending.
-
-## 47. CORRECTION — the spectral receiver must prove annihilation, not assume it
-
-The pole-separation theorem in §41 proves:
-
-  RH + HolomorphicRemovability(F_P at all translated zero divisors)
-    -> a_(k,m)(P)=0 for all (k,m).
-
-Sections §45–46 prove independently:
-
-  MinimalRelation(P)
-    -> a(P,Z)≠0
-    -> r_P≠0.
-
-Together these give a valid contradiction, but only after the
-relation-to-holomorphicity implication is established.
-
-The exact open bridge is:
-
-  RELATION_TO_SHIFTED_RESPONSE_REGULARITY:
-    P(Z)=0
-      -> F_P(s) is holomorphic at every
-         rho-(2k+3) belonging to the relevant shifted channels.
-
-This implication is not a consequence of the scalar equation P(Z)=0
-by algebra alone. A numerical relation at the single point Z does not
-ordinarily force a linear combination of logarithmic derivatives to
-be holomorphic at a prescribed infinite set of points.
-
-The bridge must therefore identify an actual mechanism connecting:
-- the numerical evaluation P(Z);
-- the evaluated gradient a(P,Z);
-- the shifted Euler/logarithmic-derivative response F_P;
-- the local principal parts at translated zeros.
-
-Acceptable proof routes would need to construct one of the following,
-with exact hypotheses and normalization:
-
-(A) a genuine analytic family Z(t) through Z for which the relation
-    persists, P(Z(t))=0, and whose tangent is the shifted response
-    data;
-
-(B) a spectral pairing identity showing that the relation functional
-    annihilates the relevant zero-principal-part test distributions;
-
-(C) a residue theorem identifying the coefficient of each translated
-    principal part with a quantity forced to vanish by P(Z)=0.
-
-None of (A), (B), or (C) is currently established. In particular,
-the formal derivative of P(Z(t)) at one point is not zero merely
-because P(Z(0))=0; persistence of the relation along t must be proved.
-
-This correction prevents the pole-separation receiver from being
-mistaken for a proof of the missing bridge.
-
-## 48. BX — finite-dimensional conditional GSO contradiction package
-
-Let I be finite. Assume:
-1. Z∈C^I satisfies a nonzero minimal polynomial relation P(Z)=0;
-2. G is a Hermitian positive-definite GP Gram matrix on I;
-3. the GSO transport U is an isometry on the finite cyclic subspace;
-4. a relation-sensitive spectral theorem gives U r_P=0.
-
-By §45, a(P,Z)≠0. By §46,
-  ||r_P||_G² = a(P,Z)* G^(-1) a(P,Z) > 0.
-
-But U is an isometry, so
-  ||U r_P||_A = ||r_P||_G > 0.
-
-This contradicts U r_P=0.
-
-Therefore no such minimal relation exists, conditional on the
-relation-sensitive spectral theorem in item 4.
-
-This packages the algebraic and Gram-theoretic end of the argument
-without concealing the analytical input. The open theorem is still
-the derivation of U r_P=0 (or an equivalent spectral annihilation)
-from P(Z)=0 and the stated arithmetic/spectral hypotheses.
-
-Evidence:
-  Conditional finite-dimensional receiver: BX on paper.
-  GSO existence and relation-sensitive spectral theorem: WX/CX as
-  separately registered.
-
-## 49. WX decomposition — separate the missing implication into testable parts
-
-The single broad relation-sensitive bridge is now split into four
-proof obligations, without increasing the parent WX count. These
-are child obligations under the existing relation-sensitive DAI
-work package.
-
-WX-R1  Relation-preserving deformation:
-        construct an analytic deformation of the arithmetic data
-        along which P(Z(t)) remains zero, or prove that no such
-        deformation is needed by an alternative residue argument.
-
-WX-R2  Tangent/P-gradient identification:
-        identify the derivative of the relation along that deformation
-        with the evaluated gradient pairing and the exact shifted
-        logarithmic-derivative channels.
-
-WX-R3  Zero-principal-part pairing:
-        prove that the transported P-functional pairs with each
-        translated zero-principal-part distribution with the
-        coefficient prescribed by the AHVR normalization.
-
-WX-R4  Global assembly:
-        pass from local zero pairings to the required global
-        holomorphicity or resolvent annihilation, controlling the
-        completion correction, tails and test-function topology.
-
-A successful derivation of any one route may discharge several
-sub-obligations, but no one is assumed by the others.
-
-## 50. Current mathematical spine after this development
-
-  GENERAL DIFFERENTIAL ALGEBRA
-    -> finite differential-polynomial relation P(Z)=0
-    -> minimal relation gradient a(P,Z)≠0                    [BX]
-    -> positive GP Gram detects r_P≠0                         [BX]
-    -> Generalized SOLOBOLO transports r_P                    [CX/WX]
-    -> relation-sensitive AHVR spectral annihilation         [WX]
-    -> contradiction with nonzero transported norm           [BX]
-    -> differential-arithmetic independence                  [conditional target]
-
-The separate shifted-pole route is:
-
-  M_P(s)=Σ a_(k,m)(P)L^(m)(s+2k+3)                            [BX]
-    -> translated zero divisors                               [BX]
-    -> RH noncollision and highest-pole separation            [BX]
-    -> relation forces local removability                     [WX]
-    -> a(P,Z)=0                                                [BX receiver]
-    -> contradiction with §45                                 [BX]
-
-The two routes meet at the relation-sensitive spectral theorem.
-The GSO route uses a positive Gram/Riesz witness; the pole route
-uses local meromorphic principal parts. They should remain separate
-until an exact theorem identifies their responses.
-
-## 51. Evidence boundary and status
-
-New BX on-paper results:
-- nonzero gradient of a minimal polynomial relation in characteristic
-  zero;
-- positive Gram/Riesz detection of that gradient;
-- finite-dimensional conditional GSO contradiction receiver;
-- precise decomposition of the missing relation-sensitive bridge;
-- corrected distinction between a pointwise relation and a
-  relation-preserving analytic deformation.
-
-Still open:
-- construction of the actual GP–AHVR intertwiner;
-- derivation of relation-sensitive spectral annihilation from P(Z)=0;
-- relation-preserving deformation or residue identity;
-- global shifted AHVR boundary convergence and tail control;
-- generalized irrational-phase PNT under explicit Diophantine inputs;
-- final DAI/OZDI conditional synthesis.
-
-No Lean compilation, worker submission, or A-Tier verification is
-claimed for these sections.
-
-Remaining WX endpoints: 10
-## 52. BX — birational logarithmic-jet coordinates
-
-A critical coordinate correction is available for the odd-zeta derivative
-application.
-
-The arithmetic variables are
-  z_(k,m) := ζ^(m)(lambda_k),
-  lambda_k := 2*k+3.
-
-The shifted logarithmic-derivative channels use
-  L(s) := -ζ'(s)/ζ(s),
-  L^(j)(lambda_k).
-
-These are not the same coordinates. The exact conversion is a
-triangular birational jet transformation.
-
-For each fixed k, introduce
-  u_k := ζ(lambda_k),
-  ell_(k,j) := L^(j)(lambda_k), j≥0.
-
-Since lambda_k>1, the Euler product gives u_k≠0.
-
-Define formal polynomials R_m by
-  R_0 := 1,
-  R_(m+1) := D R_m - ell_0 R_m,
-where D is the derivation on Q[ell_0,ell_1,...] determined by
-  D(ell_j)=ell_(j+1).
-
-Then
-  ζ^(m)(lambda_k) = u_k R_m(ell_(k,0),...,ell_(k,m-1)).
-
-Proof by induction:
-  ζ' = -L ζ = -ell_0 ζ,
-and if ζ^(m)=u R_m, then
-  ζ^(m+1)
-    = D(u R_m)
-    = -ell_0 u R_m + u D R_m
-    = u(DR_m-ell_0R_m).
-
-The first terms are
-  R_0 = 1,
-  R_1 = -ell_0,
-  R_2 = ell_0^2-ell_1,
-  R_3 = -ell_0^3+3ell_0 ell_1-ell_2.
-
-The map
-  (u,ell_0,...,ell_(M-1))
-    -> (ζ,ζ',...,ζ^(M))
-is triangular:
-  z_0=u,
-  z_m=u R_m(ell_0,...,ell_(m-1)).
-Its diagonal Jacobian entries are
-  1, -u, -u, ..., -u,
-so its Jacobian determinant is (-u)^M≠0.
-
-It is therefore birational over the localization Q[u,u^(-1)].
-In particular, for every finite jet order, algebraic independence
-of the z-jet coordinates is equivalent to algebraic independence
-of the corresponding (u,ell)-coordinates.
-
-This is the correct bridge between the numerical odd-zeta derivative
-coordinates and the shifted logarithmic-derivative channels.
-
-Evidence:
-  BX on paper; exact finite algebraic jet transformation.
-  Lean verification: pending.
-
-## 53. BX — transformed relation and its logarithmic-coordinate gradient
-
-Let I be a finite set of k-indices and let M_k be the largest
-derivative order occurring at k.
-
-Use the birational transformation of §52 to write a polynomial
-relation in the z-coordinates as a polynomial relation in
-  u_k, ell_(k,0),...,ell_(k,M_k-1).
-
-More precisely, for P in the original z-variables define
-  P_tilde(u,ell)
-    := P( (u_k R_m(ell_k))_(k,m) ).
-
-This is a polynomial in the u and ell variables. The substitution
-is injective after localizing at the nonzero u_k, so a nonzero P
-does not become the zero polynomial.
-
-For a minimal algebraic relation in the transformed coordinates,
-define
-  alpha_k := (u_k ∂_(u_k) P_tilde)(u,ell),
-  beta_(k,j) := (∂_(ell_(k,j)) P_tilde)(u,ell).
-
-The logarithmic-coordinate differential is
-  dP_tilde
-    = Σ_k alpha_k d(log u_k)
-      + Σ_(k,j) beta_(k,j) d ell_(k,j).
-
-The evaluated vector (alpha,beta) is nonzero for a minimal
-nonzero relation, by the characteristic-zero minimal-gradient
-argument of §45.
-
-The factor u_k in alpha_k is essential:
-  d(log u_k)=du_k/u_k.
-Thus alpha_k is the coefficient of the logarithmic variation,
-not the ordinary u_k-partial derivative.
-
-A relation P(Z)=0 in the original z-coordinates is equivalent
-to P_tilde(u,ell)=0. However, the gradient coefficients
-a_(k,m)(P) in the original coordinates are not, in general,
-the coefficients alpha_k,beta_(k,j). They are related by the
-Jacobian transpose of the birational jet map.
-
-This correction is mandatory before identifying a P-gradient
-with a logarithmic-derivative spectral response.
-
-## 54. BX — exact prime-power Dirichlet series for the transformed gradient
-
-For Re(w)>1, the Euler product gives
-  log ζ(w)
-    = Σ_(n≥2) Λ(n)/(log n) n^(-w),
-
-and
-  L^(j)(w)
-    = Σ_(n≥2) Λ(n)(-log n)^j n^(-w),
-where L=-ζ'/ζ.
-
-Therefore the logarithmic-coordinate gradient of §53 has the
-exact response
-  C_P(s)
-    := Σ_k [
-         alpha_k log ζ(s+lambda_k)
-         + Σ_j beta_(k,j) L^(j)(s+lambda_k)
-       ].
-
-In the common half-plane Re(s+lambda_k)>1 this is the absolutely
-convergent Dirichlet series
-  C_P(s)
-    = Σ_(n≥2) Λ(n)n^(-s)
-        Σ_k n^(-lambda_k)
-          [ alpha_k/(log n)
-            + Σ_j beta_(k,j)(-log n)^j ].
-
-All sums over k and j are finite. The n-series is absolutely
-convergent in the stated half-plane; the extra factor n^(-lambda_k)
-only improves convergence.
-
-At s=0,
-  C_P(0)
-    = Σ_k [
-        alpha_k log ζ(lambda_k)
-        + Σ_j beta_(k,j)L^(j)(lambda_k)
-      ],
-which is precisely the logarithmic-coordinate differential of
-P_tilde evaluated on the corresponding logarithmic jet values.
-
-This is the correct prime-power transform for the transformed
-relation gradient. It includes the log-zeta channel
-Λ(n)/(log n), which was absent from the earlier derivative-only
-formula.
-
-The earlier transform
-  Σ_(k,m) a_(k,m)(P)L^(m)(s+lambda_k)
-remains a valid arithmetic transform for the original coefficient
-vector a_(k,m), but it is not automatically the differential of
-P in logarithmic-jet coordinates. The chain-rule conversion in
-§53 must be applied before using a pole-separation argument as a
-receiver for the numerical relation P(Z)=0.
-
-Evidence:
-  BX on paper in the absolute-convergence half-plane.
-  Lean verification: pending.
-
-## 55. BX — pole/monodromy separation for the full logarithmic-jet response
-
-Assume RH. Let rho=1/2+i gamma be a nontrivial zero of ζ of
-multiplicity mu_rho≥1.
-
-Locally,
-  ζ(w)=(w-rho)^mu_rho g(w),
-where g is holomorphic and nonzero near rho. Hence
-  log ζ(w)
-    = mu_rho Log(w-rho)+log g(w)
-on a simply connected punctured neighborhood, and
-  L(w)=-ζ'(w)/ζ(w)
-    = -mu_rho/(w-rho) - g'(w)/g(w).
-
-For a finite logarithmic-coordinate coefficient family, define
-  C(s) := Σ_k [
-      alpha_k log ζ(s+lambda_k)
-      + Σ_j beta_(k,j)L^(j)(s+lambda_k)
-    ].
-
-Fix k₀ with at least one nonzero coefficient at that k and put
-  s₀=rho-lambda_(k₀).
-
-For k≠k₀, the argument s₀+lambda_k has real part
-  1/2 + 2(k-k₀),
-which is not 1/2. Under RH it is not a nontrivial zero. It is also
-not a trivial zero (the real part is a half-integer, not a negative
-even integer) and not the pole at 1. Thus every other k-channel
-is holomorphic in a neighborhood of s₀, after choosing a local
-branch for its logarithm.
-
-Within the k₀-channel:
-- if some beta_(k₀,j) is nonzero, choose the largest such j.
-  Its L^(j) term has a pole of order j+1 with nonzero leading
-  coefficient. Lower j terms have smaller pole order. The
-  logarithmic term alpha_(k₀) log ζ has only logarithmic
-  monodromy and cannot cancel a meromorphic pole.
-- after all beta_(k₀,j) vanish, if alpha_(k₀)≠0 then
-  alpha_(k₀)log ζ has nonzero monodromy
-  2πi mu_rho alpha_(k₀) around rho and cannot extend as a
-  single-valued holomorphic function.
-
-Therefore, if C is single-valued and holomorphic at every
-translated nontrivial zero rho-lambda_k, then
-  alpha_k=0 and beta_(k,j)=0 for every k,j.
-
-This is the full logarithmic-jet analogue of §41. It detects both
-the log-zeta coordinate and every logarithmic-derivative coordinate.
-
-Evidence:
-  BX local meromorphic/monodromy derivation under RH.
-  Lean verification: pending.
-
-## 56. CORRECTION — the relation-to-regularity bridge now has the right coordinates
-
-The previous pole receiver used the original z-gradient coefficients
-a_(k,m) directly against L^(m) channels. That pairing is a valid
-Dirichlet-series construction, but it does not by itself implement
-the differential of the original polynomial relation in logarithmic
-coordinates.
-
-The corrected chain is:
-
-  z_(k,m)=ζ^(m)(lambda_k)
-    <-> (u_k,ell_(k,j))
-       by the birational jet map of §52;
-
-  P(z)=0
-    <-> P_tilde(u,ell)=0;
-
-  minimal transformed relation
-    -> (alpha,beta)≠0;
-
-  logarithmic-coordinate differential
-    -> C_P(s) of §54;
-
-  RH translated zero divisors
-    -> pole/monodromy separation of §55.
-
-The remaining WX is now precisely:
-
-  RELATION_TO_LOGJET_RESPONSE_REGULARITY:
-    P_tilde(u,ell)=0
-      -> C_P(s) has single-valued holomorphic continuation
-         through every translated nontrivial zero divisor.
-
-If this is established, §55 forces alpha=beta=0, contradicting
-the nonzero minimal-relation gradient.
-
-The implication is still not automatic from the scalar equation
-P_tilde(u,ell)=0. It must come from the generalized PNT,
-Emperor/AHVR spectral pairing, or a separately proved analytic
-deformation that preserves the relation.
-
-This correction supersedes any reading of §42 that treats the
-untransformed coefficients a_(k,m) as already being the
-logarithmic-coordinate covector.
-
-## 57. Revised DAI/OZDI application spine
-
-The corrected finite-jet application is:
-
-1. Original arithmetic jet:
-     z_(k,m)=ζ^(m)(2k+3).
-
-2. Birational logarithmic jet:
-     u_k=ζ(2k+3),
-     ell_(k,j)=(-ζ'/ζ)^(j)(2k+3).
-
-3. Algebraic relation transfer:
-     P(z)=0 iff P_tilde(u,ell)=0.
-
-4. Minimal relation:
-     choose a minimal relation in the transformed finite
-     coordinates; its logarithmic-coordinate gradient
-     (alpha,beta) is nonzero.
-
-5. Arithmetic response:
-     C_P(s)=Σ_k[alpha_k logζ(s+2k+3)
-                  +Σ_j beta_(k,j)L^(j)(s+2k+3)].
-
-6. Prime-power representation:
-     C_P(s)=Σ_n Λ(n)n^(-s)Σ_k n^(-(2k+3))
-        [alpha_k/log n+Σ_j beta_(k,j)(-log n)^j].
-
-7. Spectral/analytic bridge:
-     derive single-valued holomorphic removability at all
-     translated nontrivial zero divisors from the relation.
-
-8. RH pole/monodromy separation:
-     holomorphic removability forces alpha=beta=0.
-
-9. Contradiction:
-     this violates minimality of the transformed relation.
-
-10. Conclusion:
-     finite algebraic independence of the corresponding zeta
-     derivative jets, conditional on the relation-to-response
-     regularity theorem.
-
-The generalized DAI target remains broader than this odd-zeta
-application. This spine is one finite arithmetic specialization,
-not the definition of the generalized differential-arithmetic PNT.
-
-## 58. WX refinement and evidence boundary
-
-The corrected logarithmic-jet construction closes the coordinate
-conversion and prime-power response identities on paper. It does
-not close the spectral regularity bridge.
-
-BX:
-- birational triangular conversion from ζ-derivative jets to
-  ζ-values and logarithmic-derivative jets;
-- preservation of finite algebraic dependence under that
-  birational coordinate change;
-- transformed logarithmic-coordinate gradient;
-- exact log ζ and L-derivative prime-power Dirichlet series;
-- RH pole/monodromy separation for the complete transformed
-  response.
-
-WX:
-- relation-to-logjet-response regularity;
-- actual shifted AHVR/Emperor identification of C_P(s);
-- global test-function convergence and tail control;
-- generalized irrational-phase PNT under explicit Diophantine
-  hypotheses;
-- final DAI/OZDI conditional synthesis.
-
-These are refinements of the existing ten WX packages, not
-additional top-level WX endpoints.
-
-No Lean compilation, worker request, or A-Tier verification is
-claimed for these sections.
-
-Remaining WX endpoints: 10
-## 59. CORRECTION — radial Euler response is not relation annihilation
-
-The value C_P(0) in §54 is
-  C_P(0)
-    = Σ_k [alpha_k log ζ(lambda_k)
-            + Σ_j beta_(k,j)L^(j)(lambda_k)].
-
-Writing q for the finite vector of logarithmic coordinates
-  q=(log u_k, ell_(k,j)),
-this is the radial Euler derivative
-  E(P_tilde)(q)
-    := Σ_l q_l (∂P_tilde/∂q_l)(q).
-
-It is not the value P_tilde(q), and a relation
-  P_tilde(q)=0
-does not in general imply E(P_tilde)(q)=0.
-
-If P_tilde is homogeneous of total degree d, Euler's identity gives
-  E(P_tilde)=d P_tilde,
-so in that special case C_P(0)=0. For a general polynomial,
-decompose
-  P_tilde=Σ_d P_d
-into homogeneous components. Then
-  E(P_tilde)(q)=Σ_d d P_d(q),
-whereas the relation supplies only
-  Σ_d P_d(q)=0.
-There is no general implication that the weighted sum vanishes.
-
-Thus C_P(s) is a well-defined prime-power response associated with
-the logarithmic-coordinate gradient, but its value at s=0 is not
-automatically zero under the numerical relation. Nor does a zero at
-s=0 imply local removability at the translated zero divisors.
-
-The correct use of §54 is:
-- it supplies an exact arithmetic Dirichlet-series realization
-  of the logarithmic-coordinate gradient covector;
-- it provides a candidate analytic response to which an additional
-  relation-preserving tangent or spectral pairing theorem may apply;
-- it does not itself prove that the response vanishes or is
-  holomorphic at any prescribed point.
-
-A relation-preserving analytic path q(t) with
-  P_tilde(q(t))=0 for all t
-would imply
-  dP_tilde(q(0))[q'(0)]=0.
-To identify this with C_P(0), one must additionally prove
-  q'(0)=q(0)
-or the corresponding weighted radial tangent identity. Such a path
-is not supplied by the pointwise relation and remains an open
-construction.
-
-This correction is essential to prevent the logarithmic-coordinate
-transform from being mistaken for the missing relation-sensitive
-annihilation theorem.
-
-## 60. BX — weighted Euler identity and the homogeneous subcase
-
-For a polynomial
-  Q(q_1,...,q_N)=Σ_α c_α q^α,
-define its radial Euler operator
-  E Q := Σ_i q_i ∂_i Q.
-
-Then
-  E Q = Σ_α |α| c_α q^α.
-
-If Q is homogeneous of degree d, this reduces to
-  E Q=dQ.
-
-More generally, if Q is weighted homogeneous with positive integer
-weights w_i and weighted degree d, then
-  E_w Q := Σ_i w_i q_i ∂_i Q = dQ.
-
-Consequently, for a weighted-homogeneous transformed relation
-  Q(q)=0,
-the corresponding weighted gradient pairing vanishes:
-  Σ_i w_i q_i ∂_i Q(q)=0.
-
-This is an exact algebraic identity and a legitimate special-case
-annihilation statement. It does not imply that the unweighted
-response C_P(0) vanishes unless all weights are one, nor does it
-give holomorphic removability at the translated zero divisors.
-
-Potential research use:
-- identify whether the birationally transformed minimal relation
-  can be chosen weighted homogeneous after clearing powers of u_k;
-- if so, compute the exact weights induced by the triangular jet map;
-- compare the resulting weighted Euler functional with a weighted
-  prime-power response whose coefficients include those weights.
-
-No such weighted-homogeneity property is currently established for
-the odd-zeta derivative values. It remains a testable structural
-question, not an assumption.
-
-Evidence:
-  BX weighted Euler identity.
-  Weighted homogeneity of an actual minimal relation: unknown.
-
-## 61. Revised logarithmic-jet response status
-
-The corrected status is:
-
-BX:
-- birational logarithmic-jet coordinate transformation;
-- chain-rule gradient conversion;
-- exact log-zeta and logarithmic-derivative Dirichlet series;
-- RH pole/monodromy separation for a nonzero transformed
-  logarithmic-coordinate covector;
-- radial Euler identity and homogeneous special case.
-
-WX:
-- construct a relation-preserving tangent or an equivalent
-  residue/spectral pairing;
-- prove that the actual transformed relation forces the required
-  response regularity;
-- identify the response with the shifted AHVR/Emperor spectral
-  functional;
-- establish global boundary convergence and tails.
-
-No relation annihilation is inferred from P_tilde(q)=0 alone.
-
-Remaining WX endpoints: 10
-
-
-## 62. BX/source map — RH prime error to principal AHVR fixed-test convergence
-
-The inspected AHVRPNT source contains a precise conditional route from
-a square-root/log-squared prime-counting error to fixed-test
-zero-counting convergence.
-
-Its arithmetic input is RawCharacterEstimate(chi):
-  exists L,C >= 0 such that for every t>1,
-    ||psiError(chi,t)||
-      <= C (L+log t)^2 t^(1/2).
-
-The source theorem
-  boundaryPrimeEstimate_of_characterPNT
-converts this raw bound into a compact-height estimate for the
-difference between the finite-prime corrected response and the
-continued logarithmic-derivative response on
-  Re(s)=1/2+width(X).
-
-The proof uses:
-- finite Abel/partial summation;
-- the Mellin endpoint estimate;
-- an explicit Mellin-tail bound;
-- the source's moving width width(X);
-- the exact completion and principal-pole correction.
-
-The source theorem
-  zeroCountingMeasure_from_primePowers_of_characterPNT
-then combines the boundary estimate with a CharacterWitness and
-the Poisson/spectral identity to obtain, for every fixed
-  f : C_c(R,R),
-  primeStatistic(chi,X,f) -> zeroStatistic(chi,f).
-
-The statistic has the fixed normalization
-  weightedStatistic(r,f) = pi^(-1) integral_R f(t)r(t)dt.
-
-For the principal character, the existing principal witness supplies
-the corresponding specialization.
-
-This is a genuine RH/PNT-to-AHVR fixed-test bridge for the ordinary
-character response. It does not prove:
-- the generalized irrational polynomial-phase PNT;
-- a shifted P-gradient response for all lambda_k;
-- moving-test uniformity;
-- relation-sensitive local removability;
-- P-admission or DAI.
-
-RawCharacterEstimate is an untwisted von-Mangoldt PNT error bound.
-It must not be relabelled as CX_PNT_IRRATIONAL.
-
-Exact inspected declarations:
-  AHVR.PrimeReconstruction.RawCharacterEstimate
-  AHVR.PrimeReconstruction.boundaryPrimeEstimate_of_characterPNT
-  AHVR.zeroCountingMeasure_from_primePowers_of_characterPNT
-  AHVR.PrimeReconstruction.weighted_prime_error_tendsto_zero
-  AHVR.PrimeReconstruction.mellin_tail_le_of_sqrtLogSquared.
-
-This narrows source integration: the principal fixed-test
-reconstruction is already an identified donor. The missing work is
-the channel-labelled shifted adapter and the relation-sensitive
-finite local receiver.
-
-## 63. Current parent register reconciliation
-
-Authoritative active parent register:
-  §20, WX-01 through WX-10.
-
-The initial eight-item register in §11 is historical and is not
-counted separately. The later sections 33, 38, 49–58 and 62 refine
-the existing ten work packages; they do not add top-level endpoints.
-
-Separate child:
-  DAI_DIAGONAL_ZERO_FREE_WINDOW_ALIGNMENT
-  DAI/DAI_B-TIER.txt
-  BX on paper; Lean verification pending; child WX count 0.
-
-Parent evidence:
-- arithmetic and local distribution identities are B-Tier derivations;
-- RH/GRH inputs remain explicit CX;
-- the relation-to-logjet-response regularity theorem remains WX;
-- no DAI/OZDI closure or Lean verification is claimed.
-
-
-
-## 64. CHILD — PNT-DAI to OZDI conditional closure
-
-Dedicated conditional closure record:
-  DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt
-
-Frozen child endpoint:
-  PNT_DAI_OZDI_CONDITIONAL_CLOSURE
-
-The child records the exact downstream theorem:
-  CX_PNT
-    + PNT_DAI_RELATION_MOMENT_ADMISSION
-    + PGradientMomentReconstruction
-    + PrimeRowsIndependent
-    -> OZDI.Statement.
-
-The relation-sensitive moment admission is:
-  Relation(P)
-    -> pGradientMomentCombination(D,P,s)=0
-       for every s with Re(s)>1.
-
-The existing PreLean receiver inspected for this composition is:
-  FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
-    .ozdi_of_relation_moment_admission.
-
-The closure wrapper is a theorem composition, not a new axiom.
-Its central premise remains open:
-  CX_PNT -> PNT_DAI_RELATION_MOMENT_ADMISSION.
-
-This child uses the moment-to-prime coefficient recovery route.
-The separate logarithmic-jet pole/monodromy route remains an
-alternative and is not silently identified with the moment route.
-
-Child evidence:
-  downstream conditional composition: BX on paper / source inspected;
-  CX_PNT-to-moment-admission: WX;
-  actual AHVR source integration: WX;
-  prime-row source receipt reconciliation: WX;
-  new wrapper Lean compilation: pending.
-
-The child has three local WX obligations. They refine the existing
-parent DAI work packages and do not increase the parent count.
-
-Remaining WX endpoints: 10
