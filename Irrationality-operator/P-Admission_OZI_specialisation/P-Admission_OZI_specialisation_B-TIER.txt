@@ -241,10 +241,13 @@ The source modules formalize:
   A0 -> A1 via minimal-polynomial composition;
   A1 -> OZI.
 
-The interfaces are explicit. The concrete finite-polynomial odd-zeta
-instance, actual KINGS prime-series definition, zero-free continuation
-adapter, PNT-AP Abelian provider and minimal-polynomial composition
-adapter remain to be supplied. The principal WX endpoint is unchanged.
+The finite rational-polynomial odd-zeta carrier and literal KINGS
+prime-progression product/log-derivative series have now been prepared.
+Still to be supplied: absolute/local uniform convergence of the prime
+series on Re(s)>1; the termwise logarithmic-derivative identity; the
+holomorphic zero-free continuation and its boundary log-derivative
+regularity adapter; the fixed-modulus PNT-AP Abelian provider; and the
+concrete minimal-polynomial composition adapter. The principal WX endpoint is unchanged.
 
 Status: PREPARED SOURCE; NOT COMPILED; NOT SUBMITTED.
 The Lake default target remains unchanged. No local Lean/Lake execution,
