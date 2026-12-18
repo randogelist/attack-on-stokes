@@ -1846,3 +1846,81 @@ remains the core open theorem.
 No WX endpoint is closed and no evidence is promoted.
 
 Remaining WX endpoints: 3
+
+
+## 31. Seventh native attempt — stale source revision exposed the old PrimeLift row
+
+Run:
+  50344762032
+Request:
+  pntdai-ozdi-conditional-e01-fix7-20261218
+Worker:
+  leaner-e-01
+Source commit:
+  5813afe5f6abd8e186ec74c7c875df488e7dce02
+Native job:
+  155306693916
+Exit:
+  1, phase build.
+
+The cache probes returned exit code 3 for the stale
+FDSN_OZDI_PRIME_LIFT.PrimeLift artifact. The workflow correctly
+proceeded to a fresh build; this was not itself a failure.
+
+The actual Lean failure was in the old PrimeLift source at the
+requested commit. That revision used a factorized row containing
+Complex.log and inverse powers. The predecessor coefficient identity
+produced a real-log coefficient cast to Complex, so the final ring
+goal did not match. The worker suggested ring_nf; the unsolved goal
+explicitly compared Complex.log p with the cast of Real.log p.
+
+Correction already present in the later source revision:
+  ozdiArithmeticRow(i,p)
+    := (((-Real.log (p.val : R))^i.2 : R) : C)
+       / (p.val : C)^(2*i.1+3).
+
+This is the canonical row definition matching CX_01_OZDI's
+coefficient formula. It removes the unnecessary Complex.log /
+inverse-power factorization. The current predecessor proof is aligned
+with the same real-log expression.
+
+The fix7 request used an older source commit and therefore did not
+test this corrected definition. The build failure is a genuine source
+error in the old snapshot, not evidence that the current row repair
+failed.
+
+## 32. Eighth immutable request — current canonical PNT-DAI source
+
+Fresh request:
+  pntdai-ozdi-conditional-e01-fix8-20261218
+
+Scheduler publication commit:
+  af1ec8d680a97749113f6fa72ee94f6d7362810d
+
+Exact binding:
+  source repository: randogelist/attack-on-stokes
+  source commit: 79b39b9a011a966cc9688de64cea33dc073640e1
+  package: BKQRH_OZI
+  target:
+    +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck:leanArts
+  worker:
+    leaner-e-01
+
+Request readback matched the immutable five-field binding.
+One-shot workflow lookup returned no run:
+  SUBMITTED: publication acknowledged;
+  QUEUED: not observed;
+  RUNNING: not observed;
+  FINISHED: not observed;
+  exit code: UNKNOWN;
+  kernel/axiom audit: UNKNOWN.
+
+The runner was not restarted. Caches and services were preserved.
+No local Lean/Lake/kernel execution was performed.
+
+The current source revision includes the canonical real-log
+PrimeLift row. The next worker result must determine whether the
+remaining conditional receiver modules elaborate and whether the
+axiom audit is clean.
+
+Remaining WX endpoints: 3
