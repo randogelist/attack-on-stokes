@@ -100,3 +100,15 @@ branches are not initial secondgen dependencies.
 All declarations in master.txt are Lean axioms in that register. Reuse an
 existing theorem source where available. Do not copy the full register into
 secondgen as an assumption file.
+
+## GP moment reconstruction
+
+`GP_STRICT_GRAM_DERIVATION.md` proves strict positive definiteness of every
+finite limiting GP Gram block and eventual full rank of finite truncations.
+
+`GP_MOMENT_DETERMINACY.md` proves that the GP x-marginal and all
+t-weighted x-marginals satisfy Carleman, then uses Hausdorff determinacy on
+the compact t-fibres to identify the full two-variable measure from all
+mixed moments. This supplies a precise candidate measure-uniqueness bridge
+for P_COHERENCE. AHVRPNT must still be shown to produce a positive measure
+on the same domain with the same mixed moments.
