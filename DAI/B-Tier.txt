@@ -4152,3 +4152,299 @@ Active WX endpoints remain the eight entries in Section 14:
   8.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+35. ELEVENTH-PASS PREINDEX — CURRENT OZDI PRELEAN SPINE AND PRIME-POWER ADMISSION ROUTE
+================================================================================
+
+This pass indexes the six-module PreLean spine and the opt-in AX root.
+It records the newer explicit prime-power route separately from the
+minimal RH -> PFA interface and from the Generalized SOLOBOLO spectral
+route. The three are connected receivers/providers, not interchangeable
+proofs.
+
+35.1 PRELEAN ROOTS AND BUILD SCOPE
+
+Default root:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/main.lean
+  blob:
+    e9d7ad8702f94587e753a3a175107eef4c6e9d7c
+
+Imports:
+  FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence
+  FDSN_OZDI_TRANSFER.PreLean.Spine.RHInterface
+
+The default root exports:
+  - OZDI ↔ FunctionalAnnihilation structural receiver;
+  - explicit RHToPFA proposition;
+  - conditional ozdi_of_rh_transfer.
+
+It does not supply RHToPFA.
+
+Opt-in AX root:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/AX_main.lean
+  blob:
+    14802d996aaaf9f1083b9c6f8a975806f18e9e3f
+
+Imports:
+  PreLean.main
+  PreLean.Spine.SelectedAXInputs
+
+Declarations:
+  selected_inputs_available
+  ozdi_of_selected_RH_and_RHToPFA
+
+This root does not alter the default target. Its own module comment
+states that FDSP2 and AHVR are optional research routes, not mandatory
+inputs to the minimal PFA capstone.
+
+35.2 STRUCTURAL EQUIVALENCE AND RH INTERFACE
+
+StructuralEquivalence.lean
+  blob:
+    a04134a6aa4eb6b4e38cf39d83a10eba2bf3e956
+
+Declarations:
+  minimalRelationBridge_derived
+  ozdi_iff_functionalAnnihilation
+
+Imports:
+  CX_01_OZDI.Spine.S01_MinimalRelation
+  CX_01_OZDI.Spine.S02a_Summability
+  CX_01_OZDI.Spine.S02b_Separation
+  CX_01_OZDI.Spine.S04d_BoundaryBridge
+  CX_01_OZDI.Spine.R05_FunctionalAnnihilation
+
+The source comment states the equivalence uses natural-index
+coefficient separation; no prime restriction is needed because every
+positive integer square is a P-functional pole.
+
+RHInterface.lean
+  blob:
+    8325d52fb9ba35e26b476e99af4ffaebcabda35f
+
+Declarations:
+  ClassicalRH
+  RHToPFA
+  ozdi_of_rh_transfer
+
+Exact contract:
+  RHToPFA := ClassicalRH -> FunctionalAnnihilation.
+
+The module comment explicitly says the RH-to-annihilation provider is
+an explicit parameter and no theorem deriving it from classical RH
+is currently available.
+
+35.3 SELECTED AX INPUTS AND COFINAL QQRH
+
+SelectedAXInputs.lean
+  blob:
+    c7f09a2b69af873b3b24a76d056d494abd43a4e6
+
+Declarations:
+  QQRHAt
+  ax39_qqrh_two
+  ax40_qqrh_ten
+  ax41_qqrh_eleven
+  ax42_qqrh_of_sq_lt_122
+  ax46_angularMaster_qqrh_thirteen
+  CofinalQQRH
+  classicalRH_iff_cofinalQQRH
+  cofinalQQRH_of_RH
+  cx_classicalRH
+  cofinalQQRHSlope
+  cofinalQQRHSlope_spec
+  ax16_mangoldt_mul_zeta_apply
+  FiniteArithmeticAX
+  finiteArithmeticAX_available
+  Inputs
+  selected
+
+Source imports:
+  QQRH
+  RHMaster.QQRHClosure
+  RHMaster.AngularCoverage
+  Mathlib
+
+Exact evidence/status distinction:
+  - A39-A42 and A46 are imported theorem instances from the pinned
+    RemoteQQRH source, not local axioms.
+  - A16 is derived from Mathlib von-Mangoldt convolution identities.
+  - classicalRH_iff_cofinalQQRH is the pinned RHMaster theorem.
+  - cofinalQQRHSlope_spec derives an unbounded sequence of QQRH slopes
+    from the standing RH input.
+  - cx_classicalRH is explicitly an axiom in this prepared selection.
+    Thus the selected package has classical RH as its only standing
+    CX; it is not unconditional.
+  - finiteArithmeticAX_available packages only the finite theorem
+    inputs and does not prove RH or PFA.
+
+35.4 ABSTRACT PRIME-POWER MOMENT ROUTE
+
+PrimePowerMoments.lean
+  blob:
+    d2d57a366bdaf21f28c5cc7ccbbfe618585af40a
+
+Declarations:
+  PrincipalMomentFamily
+  gradientMomentTransform
+  CofinalQQRHToMomentAnnihilation
+  MomentAnnihilationToPrimeCoefficients
+  cofinalQQRH_primePowerControl_of_moment_bridges
+
+The module explicitly says the canonical instance is intended to be
+the principal von-Mangoldt logarithmic moments
+  M_r(s) = sum_(n>=2) Lambda(n)(log n)^r/n^s,
+with continuation through the principal completed-zeta/AHVR response.
+
+However, the source does not identify an arbitrary
+PrincipalMomentFamily with the actual AHVRPNT principal moment family.
+It requires the exact prime-power/Euler identity and coefficient
+uniqueness to be supplied.
+
+The two bridge predicates are explicit:
+  CofinalQQRHToMomentAnnihilation:
+    RH + CofinalQQRH + FiniteArithmeticAX + Relation(P)
+      -> gradientMomentTransform(M,P,s)=0.
+
+  MomentAnnihilationToPrimeCoefficients:
+    Relation(P) + transform identically zero
+      -> coefficient(P,q-1)=0 for every prime q.
+
+The theorem cofinalQQRH_primePowerControl_of_moment_bridges merely
+composes these two explicit bridges. It does not prove either bridge.
+
+35.5 PRIME-POWER ADMISSION RECEIVER
+
+PrimePowerAdmission.lean
+  blob:
+    c3dfacfdb277027e6163f0e68bc2da8177d42960
+
+Imports:
+  PreLean.Spine.PrimePowerMoments
+  FDSN_OZDI_PRIME_LIFT.PrimeLift
+
+Declarations:
+  coefficient_zero_of_gradient_zero
+  pfunctional_zero_of_gradient_zero
+  prime_coefficients_zero_of_cofinal_moment_control
+  ozdi_of_cofinal_prime_power_control
+  pfa_of_cofinal_prime_power_control
+
+Proof architecture recorded in the source:
+  1. Assume OZDI fails.
+  2. Extract a nonzero minimal numerical relation with nonzero
+     evaluated gradient.
+  3. Use cofinal moment annihilation and Dirichlet coefficient recovery
+     to force every prime predecessor coefficient to vanish.
+  4. Use PrimeRowsIndependent to find a prime with nonzero gradient-row
+     pairing.
+  5. Identify that pairing with the same predecessor coefficient.
+  6. Contradiction; derive OZDI, then PFA by structural equivalence.
+
+The source explicitly warns that arbitrary relation polynomials may
+have zero evaluated gradient; the receiver must use a nonzero minimal
+relation.
+
+The theorem ozdi_of_cofinal_prime_power_control consumes all three:
+  - CofinalQQRHToMomentAnnihilation M;
+  - MomentAnnihilationToPrimeCoefficients M;
+  - PrimeRowsIndependent.
+
+It is a conditional receiver, not an unconditional proof.
+
+35.6 FDSP2 INPUT DONOR
+
+FDSP2Inputs.lean
+  blob:
+    bf3e7c8f4dfa1d4459cf9ada6ceccc3b0ad8613c
+
+Imports:
+  FDSP2_HYPERTRANSCENDENCE.main
+
+Declarations:
+  ax06_fdsp2_hypertranscendence
+  ax10_fdsp2_hypertranscendence_germs
+  ax11_ordinary_with_argument
+
+The module imports the FDSP2 theorem source and re-exports A06, A10
+and A11 as theorem declarations. It supplies germ-level inputs only;
+its comment explicitly says it does not assert numerical algebraic
+independence at the Apéry point.
+
+35.7 PRIME-POWER CAPSTONE
+
+RH_CofinalQQRH_To_OZDI.lean
+  blob:
+    48663126b6916380cc995bb37d96a1cdec91addf
+
+Declaration:
+  ozdi_of_selected_inputs
+
+It consumes:
+  CofinalQQRHPrimePowerControl
+  PrimeToPFunctionalRigidity
+
+The file comment describes these as two separately named open bridges:
+  - cofinal angular-scale branch -> prime-indexed P-gradient
+    coefficient vanishing;
+  - prime-indexed vanishing -> full P-functional rigidity.
+
+Neither is postulated as a hidden axiom inside the theorem. Both are
+explicit arguments. The theorem is a conditional capstone.
+
+35.8 THREE ROUTES — DO NOT CONFLATE
+
+A. Minimal natural-index route:
+  ClassicalRH -> [OPEN RHToPFA] -> FunctionalAnnihilation -> OZDI.
+  Structural equivalence and natural-index separation are the receiver.
+
+B. Generalized SOLOBOLO route:
+  GP/AHVR moment intertwining + P-functional spectral coherence
+  + [OPEN RHGSO_SpectralAnnihilation] -> PFA -> OZDI.
+  Moment equality does not imply relation-sensitive annihilation.
+
+C. Prime-power / FDSP2 route:
+  RH + cofinal QQRH + finite arithmetic
+  + [OPEN CofinalQQRHToMomentAnnihilation]
+  + [OPEN MomentAnnihilationToPrimeCoefficients]
+  + [OPEN PrimeRowsIndependent]
+  -> OZDI -> PFA.
+  FDSP2 may supply PrimeRowsIndependent only after the selected-slice
+  weight identity is proved.
+
+These routes share the same OZDI/PFA receiver but have different
+open provider obligations. Do not silently substitute one route's
+hypotheses for another's.
+
+================================================================================
+36. ELEVENTH-PASS STATUS
+================================================================================
+
+This pass adds exact source indexing for:
+  - PreLean default and AX-augmented roots;
+  - structural equivalence and RH interface;
+  - selected AX/CX inputs and cofinal QQRH sequence;
+  - abstract principal prime-power moment family;
+  - prime-power coefficient recovery and OZDI receiver;
+  - FDSP2 input adapter;
+  - RH/cofinal-QQRH OZDI capstone.
+
+Critical newly explicit open interfaces:
+  CofinalQQRHToMomentAnnihilation;
+  MomentAnnihilationToPrimeCoefficients;
+  PrimeRowsIndependent;
+  RHGSO_SpectralAnnihilation;
+  RHToPFA.
+
+The selected AX package includes the explicit CX axiom
+cx_classicalRH. No unconditional OZDI theorem is supplied.
+
+No WX endpoint is closed and no worker evidence is promoted.
+Active parent remains DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+Active WX endpoints remain the eight entries in Section 14:
+  8.
+
+Remaining WX endpoints: 8
