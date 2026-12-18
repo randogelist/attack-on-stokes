@@ -63,6 +63,13 @@ The step B → A₀ uses rational phase collapse and fixed-modulus PNT-AP. The s
 
 [TENSOR_PHASE_LIFT.md](TENSOR_PHASE_LIFT.md) constructs a finite tensor representation of each polynomial observable and an exact tensor-exponential series for the KINGS phase. It corrects the invalid general identification between the exponential of an expectation and the expectation of an exponential. The prime zero-free continuation remains open.
 
+## PreLean preparation
+
+The abstract conditional receiver is prepared under the opt-in Lean library
+`PAdmissionOZI`. See [PreLean/README.md](PreLean/README.md) and
+[PRELEAN_PLAN.md](PRELEAN_PLAN.md). Source is not compiled; the concrete
+odd-zeta polynomial, KINGS-series and PNT adapters remain open.
+
 ## Navigation
 
 - [SPINE.md](SPINE.md): exact mathematical chain and proof dependencies.
