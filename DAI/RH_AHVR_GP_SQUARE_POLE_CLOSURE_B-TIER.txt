@@ -452,3 +452,308 @@ Evidence boundary:
   Native worker evidence: not obtained for this target.
 
 Remaining WX endpoints: 1
+
+================================================================================
+12. SOLOBOLO COMMON-CARRIER TRANSFER — SOURCE-ANCHORED RECONSTRUCTION
+================================================================================
+
+This section cross-infers the existing GAB v36 common GP/SOLOBOLO
+carrier into the focused RH/AHVR square-pole target. It records exact
+carrier identities separately from the still-open AHVRPNT transfer.
+
+Source:
+  attack-on-zeta/GROSS_ARITHMETIC_BREAKTHROUGH/
+  GROSS_ARITHMETIC_BREAKTHROUGH_B_TIER_v36_COMMON_GP_SOLOBOLO_CARRIER_20261211.txt
+  Part XXII.
+
+12.1 SOLOBOLO CARRIER
+
+Let
+  H_S = L^2((0,1), dx/(1-x)),
+  S = M_x,
+  D = M_(-log x).
+
+For r>=0 define
+  psi_r(x) = (-log x)^(r+1)/sqrt((2r+2)!).
+
+For a,b>=0,
+  <S^a psi_r,S^b psi_r>
+    = 1/(2r+2)! *
+      integral_0^1 x^(a+b)(-log x)^(2r+2)/(1-x) dx
+    = sum_(n=a+b+1)^infinity n^(-(2r+3))
+    = zeta(2r+3)-H_(a+b)^(2r+3).
+
+The carrier measure dx/(1-x) has infinite total mass near x=1.
+The constant function 1 is not an element of this H_S. All statements
+must use the actual admissible vectors psi_r or other specified
+domain vectors. Do not treat dx/(1-x) as a finite measure.
+
+12.2 GP UNITARY CHANGE OF CARRIER
+
+The GP source uses
+  H_GP = L^2((0,infinity), 2 sech(t) dt),
+  A=M_t,
+  v_u(t)=exp(-u t/2).
+
+Under x=exp(-t), the GP measure becomes
+  d nu_0(x)=4/(1+x^2) dx.
+
+The multiplier
+  (Uf)(x)=2 sqrt((1-x)/(1+x^2)) f(-log x)
+is unitary from H_GP to H_S and satisfies
+  U A U^(-1)=D,
+  U exp(-A) U^(-1)=S.
+
+In particular, the GP state v_1(t)=exp(-t/2) maps to
+  gamma_1(x)=2 sqrt(x(1-x)/(1+x^2)).
+This resolves the apparent extra sqrt(x): the state being transported
+is v_1, not the constant vector v_0=1.
+
+The SOLOBOLO states have the exact Gram realization above. The source
+also gives a qualitative cyclic approximation of psi_r by rational
+polynomials in S applied to gamma_1. It supplies no denominator/height
+rate for those approximants.
+
+12.3 CROSS-HANKEL GRAM
+
+For r,q,a,b>=0,
+  <S^a psi_r,S^b psi_q>
+    = (r+q+2)! / sqrt((2r+2)!(2q+2)!)
+      * [zeta(r+q+3)-H_(a+b)^(r+q+3)].
+
+For distinct weights r != q, the corresponding combined finite orbit
+families have strictly positive joint Gram, by the logarithmic-growth
+linear-independence argument in the GAB v36 source.
+
+The common-carrier spectral Wronskian is strictly nonzero for the
+two selected odd-weight channels. It is not identified with the
+GAB arithmetic reduced Wronskian, the AHVRPNT zero Gram, or the
+P-functional square-pole matrix. These remain separate objects.
+
+================================================================================
+13. FOURIER–LAPLACE REALIZATION OF THE SOLOBOLO GRAM
+================================================================================
+
+This is an additional exact derivation from the carrier, useful for
+testing a SOLOBOLO-to-AHVRPNT transfer.
+
+Pass to t=-log x. Then
+  H_S = L^2((0,infinity), dt/(exp(t)-1)),
+  S = multiplication by exp(-t),
+  D = multiplication by t.
+
+Define
+  f_(r,a)(t)
+    = t^(r+1) exp(-a t)/sqrt((2r+2)!),
+  for r,a>=0.
+
+Then f_(r,a) is the logarithmic-coordinate form of S^a psi_r.
+
+Since
+  1/(exp(t)-1) = sum_(n>=1) exp(-n t),  t>0,
+
+Tonelli (or absolute convergence for the polarized pairing) gives
+  <f_(r,a),f_(q,b)>_H_S
+    = sum_(n>=1) integral_0^infinity
+       t^(r+q+2) exp(-(a+b+n)t) dt
+       /sqrt((2r+2)!(2q+2)!).
+
+Evaluating the Gamma integral:
+  = (r+q+2)! / sqrt((2r+2)!(2q+2)!)
+      * sum_(n>=1)(n+a+b)^(-(r+q+3))
+  = (r+q+2)! / sqrt((2r+2)!(2q+2)!)
+      * [zeta(r+q+3)-H_(a+b)^(r+q+3)].
+
+Thus the SOLOBOLO cross-Hankel Gram has an exact positive
+Laplace-mixture representation.
+
+13.1 CONTINUOUS FOURIER REPRESENTATION
+
+For each n>=1, put
+  F_(r,a,n)(t)=1_(t>=0) f_(r,a)(t) exp(-n t/2).
+
+Use the Fourier convention
+  Fhat(gamma)=integral_R F(t) exp(-i gamma t) dt.
+
+Then
+  Fhat_(r,a,n)(gamma)
+    = (r+1)! /
+      (sqrt((2r+2)!)*(a+n/2+i gamma)^(r+2)).
+
+By Plancherel,
+  integral_0^infinity f_(r,a)(t) conjugate(f_(q,b)(t))
+      exp(-n t) dt
+    = (1/(2 pi)) integral_R
+        Fhat_(r,a,n)(gamma)
+        conjugate(Fhat_(q,b,n)(gamma)) d gamma.
+
+Summing over n>=1 yields the exact continuous spectral formula
+  <f_(r,a),f_(q,b)>_H_S
+    = (1/(2 pi)) sum_(n>=1) integral_R
+        Fhat_(r,a,n)(gamma)
+        conjugate(Fhat_(q,b,n)(gamma)) d gamma.
+
+The interchange is justified by the nonnegative diagonal case and
+polarization / absolute convergence for the fixed finite cross-pairings.
+
+This is a continuous Lebesgue-frequency representation of the
+SOLOBOLO Gram. It is NOT yet an AHVRPNT zero-counting representation.
+
+================================================================================
+14. THE ACTUAL AHVRPNT SPECTRAL OBJECT — SCOPE FIREWALL
+================================================================================
+
+The inspected AHVRPNT source reconstructs a Dirichlet-character
+zero-counting measure from von-Mangoldt prime-power moments and a
+positive Poisson-kernel weak limit. Its arithmetic coefficients are
+of the form
+  chi(n) Lambda(n) (log n)^j,
+and its spectral variable is the zero ordinate.
+
+This differs from:
+  (a) the GP all-integer measure
+        sum_N N^(-3) delta_(N^(-2),log N);
+  (b) the SOLOBOLO carrier measure
+        dx/(1-x);
+  (c) the continuous Lebesgue-frequency Gram in Section 13;
+  (d) the P-functional square-pole measure supported at (N+1)^2.
+
+Accordingly, the proposed identity
+  SOLOBOLO Gram = AHVRPNT zero Gram
+is NOT source-established and is NOT asserted here.
+
+Likewise, a formula of the form
+  integral Fhat_f(gamma) conjugate(Fhat_g(gamma))
+       d mu_AHVRPNT(gamma)
+  equals the SOLOBOLO Gram
+is only a candidate transfer equation. It requires the exact AHVRPNT
+normalization, admissible test-function class, convergence, and all
+archimedean/trivial-zero/prime-power correction terms. A bare
+identification of measures or inner products is invalid.
+
+================================================================================
+15. SOLOBOLO–AHVRPNT TRANSFER TARGET
+================================================================================
+
+Freeze the subbridge:
+
+  SOLOBOLO_AHVRPNT_FOURIER_LAPLACE_GRAM_TRANSFER.
+
+The appropriate theorem is not initially a unitary equivalence.
+It is an explicit-formula comparison on the finite test family
+  {f_(r,a): r,a in finite sets}.
+
+Required data:
+  (i) the actual AHVRPNT zero-counting measure and normalization;
+  (ii) a test transform T mapping f_(r,a) into the AHVRPNT
+       compactly supported / admissible test-function domain, or a
+       justified approximation by such tests;
+  (iii) an exact explicit-formula identity relating the continuous
+       SOLOBOLO Gram to the AHVR zero sum plus the explicitly stated
+       arithmetic, gamma-factor, conductor and endpoint corrections;
+  (iv) convergence and uniformity for the finite family;
+  (v) a faithfulness/rank statement on the selected finite
+       relation-dependent subspace.
+
+The desired finite identity has the schematic form
+  Gram_SOLOBOLO(f_i,f_j)
+    = ZeroGram_AHVR(T f_i,T f_j)
+      + Correction_arithmetic(i,j)
+      + Correction_archimedean(i,j).
+
+This is a target specification, not a derived equality. The correction
+terms cannot be omitted or presumed zero.
+
+A possible first test is r=q=0, a=b=0:
+  Gram_SOLOBOLO(psi_0,psi_0)=zeta(3).
+The AHVR side must reproduce this value with its actual normalization
+and all correction terms. The next mixed test r=0,q=1,a=b=0 is
+  3/sqrt(24) * [zeta(4)-H_0^(4)]
+  = 3 zeta(4)/sqrt(24).
+These are diagnostic test cases, not evidence that the transfer holds.
+
+================================================================================
+16. RELATION TO THE SQUARE-POLE CLOSURE
+================================================================================
+
+Even a faithful SOLOBOLO–AHVRPNT Gram transfer would not by itself
+prove CX-2.
+
+It would establish a finite spectral representation / rank-preserving
+adapter. To reach the canonical P-functional, one still needs:
+  (a) transport of polynomial evaluation and its gradient;
+  (b) an explicit map from the AHVR zero-resolvent response to the
+      natural-index square-pole transform H_P;
+  (c) exact residue compatibility at the selected squares;
+  (d) the relation-sensitive vanishing of those residues.
+
+An isometry, positive Gram, or nonzero Wronskian alone does not imply
+(c) or (d). The square-pole admission remains logically as strong as
+OZDI under the finite invertible detector from Sections 4–7.
+
+Therefore this subbridge is a genuine provider target but does not
+weaken the central CX-2 obligation by itself.
+
+================================================================================
+17. UPDATED DEPENDENCY AND OPEN-ENDPOINT INDEX
+================================================================================
+
+Parent target:
+  RH_AHVR_GP_SQUARE_POLE_CLOSURE.
+
+Anchors:
+  CX-RH = classical RH.
+  CX-2  = AHVR finite square-pole admission.
+
+Derived on paper:
+  - P-functional coefficient summability, subject to the canonical
+    S02a source hypotheses;
+  - exact square-pole residue formula;
+  - finite natural-index evaluation matrix invertibility;
+  - CX-2 -> OZDI minimal-relation receiver;
+  - SOLOBOLO common-carrier Gram identities;
+  - GP-to-SOLOBOLO unitary carrier map as recorded in GAB v36;
+  - Fourier–Laplace formula for the SOLOBOLO cross-Hankel Gram.
+
+Still open:
+  WX-01  RH_TO_AHVR_FINITE_SQUARE_POLE_ADMISSION:
+    derive CX-2 from RH without assuming PFA/OZDI or an equivalent
+    relation-sensitive annihilation statement.
+
+  WX-02  SOLOBOLO_AHVRPNT_FOURIER_LAPLACE_GRAM_TRANSFER:
+    construct the actual test transform and explicit-formula identity,
+    including exact zero measure normalization and all correction terms.
+
+  WX-02 is a subbridge of WX-01/provider construction, not a second
+  independent assumption in the conditional theorem. The focused
+  parent still has one active terminal WX, WX-01; WX-02 is separately
+  indexed as an open provider sub-obligation.
+
+No WX is closed by the candidate formula in Section 15.
+
+================================================================================
+18. EVIDENCE AND STATUS UPDATE
+================================================================================
+
+GAB v36 Part XXII is an on-paper source donor for the common
+GP/SOLOBOLO carrier, unitary map, cyclicity, cross-Hankel Gram and
+spectral Wronskian. These are B-Tier source results; no new Lean
+verification is claimed here.
+
+The Fourier–Laplace decomposition in Section 13 is a fresh on-paper
+derivation from the explicit SOLOBOLO measure and Plancherel.
+
+The AHVRPNT transfer in Section 15 remains WX. The actual AHVRPNT
+source scope has been audited and is not interchangeable with the
+GP/SOLOBOLO carrier.
+
+No local Lean/Lake/kernel execution was performed. No authenticated
+native E-worker request was submitted for this update. No worker result,
+kernel audit, final certification, database admission or A-Tier
+promotion is claimed.
+
+Updated focused-parent register:
+  WX-01 active parent endpoint.
+  WX-02 open nested provider subbridge.
+
+Remaining WX endpoints: 1
