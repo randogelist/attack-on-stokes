@@ -140,3 +140,19 @@ globs = [
   "FDSN_OZDI_TRANSFER.PreLean.Spine.RHInterface",
   "FDSN_OZDI_TRANSFER.PreLean.AdmissionCheck",
 ]
+
+
+# FDSN_OZDI_PRIME_LIFT: prime-derivation adapter for OZDI.
+# Opt-in only; does not alter defaultTargets.
+[[lean_lib]]
+name = "FDSN_OZDI_PRIME_LIFT"
+srcDir = "../Irrationality-operator"
+roots = ["FDSN_OZDI_PRIME_LIFT.main"]
+globs = [
+  "FDSN_OZDI_PRIME_LIFT.main",
+  "FDSN_OZDI_PRIME_LIFT.PrimeLift",
+  "FDSP2_HYPERTRANSCENDENCE.Spine.PrimeLeibniz",
+  "FDSP2_HYPERTRANSCENDENCE.Spine.PrimeCriterion",
+  "FDSN_ARITHMETICS.Spine.PrimeDerivations",
+  "FDSN_ARITHMETICS.Spine.ArithmeticCriterion",
+]
