@@ -107,3 +107,28 @@ Limitations:
 - Do not submit a compilation assignment based solely on this static review; first resolve any diagnostics from the authorized worker, then inspect the axiom closure.
 
 Updated status: PRELEAN_STATIC_REVIEWED_UNCOMPILED.
+
+
+## Native admission harness
+
+Added AdmissionCheck.lean and registered it in the opt-in library.
+It imports the assembled root, checks all exported declarations, and
+requests axiom reports for the structural theorem and conditional
+interface. This is a worker-side harness only; no local Lean execution
+has been performed.
+
+Exact opt-in target:
+  FDSN_OZDI_TRANSFER_PreLean
+
+Admission check module:
+  FDSN_OZDI_TRANSFER.PreLean.AdmissionCheck
+
+Lake registration update:
+  8e28c162bc54291238f16f3d898a2983aef2b53d
+
+Before submission, the worker must use the package's pinned Lean
+toolchain and existing compatible build cache. A successful build
+must be followed by review of all printed axiom reports. In
+particular, the structural equivalence must not depend on an
+unapproved axiom, and RHToPFA must remain a provider parameter rather
+than an assumed theorem hidden in the proof.
