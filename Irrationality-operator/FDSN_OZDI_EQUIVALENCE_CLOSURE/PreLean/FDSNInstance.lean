@@ -60,7 +60,7 @@ theorem fdsnOddJetFamily_independent_complex
     AlgebraicIndependent ℂ (fdsnOddJetFamily ω b c.val t₀ ht₀) := by
   have hfull : AlgebraicIndependent ℂ (family ω b c.val) :=
     FDSN_ARITHMETICS_GERMS ω b σ c hb
-  let e : OZDIIndex → Generator ω b c.val :=
+  let e : OZDIIndex → Generator :=
     fun i => Sum.inl (fdsnOddJetSlice t₀ ht₀ i)
   have he : Function.Injective e := by
     intro i j hij
