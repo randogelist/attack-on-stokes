@@ -4104,3 +4104,67 @@ or DAI root.
 Evidence status: algebraic homogenization identity on paper;
 AM128 grade adapter and PRT-scale transfer open.
 
+
+
+======================================================================
+28. CROSS-BRANCH CANDIDATE — HOMOGENIZED OZDI RELATION AS A ZERO-AMPlITUDE GRADE
+======================================================================
+
+A finite polynomial relation among derivative-zeta coordinates produces
+an exact algebraic zero mode after homogenization. This may provide a
+candidate input to the AM128 zero-amplitude branch.
+
+Let P(X_1,...,X_n) be nonzero of total degree d and suppose P(Z)=0.
+Write
+  P(X)=sum_alpha c_alpha X^alpha,
+  P^h(X,Y)=sum_alpha c_alpha X^alpha Y^(d-|alpha|).
+
+Then P^h(Z,1)=0. Euler's identity gives
+  sum_i Z_i partial_i P^h(Z,1)
+    + partial_Y P^h(Z,1)=0.
+
+Set
+  c_P=grad P^h(Z,1),  Zhat=(Z,1).
+Then
+  <c_P,Zhat>=0.
+
+This is exact algebra, independent of RH, AHVRPNT and Montgomery.
+
+CANDIDATE AM128 ADAPTER
+
+AM128 grades c have a leading zero-mode multiplier M0(c).
+The proposed grade identification is:
+  (i) c_P belongs to the actual finite AHVR grade carrier;
+  (ii) M0(c_P)=<c_P,Zhat>;
+  (iii) its real prime-error observable is the normalized P-gradient
+       observable relevant to the PNT-DAI/PRT detector.
+
+If these hold, a hypothetical relation gives M0(c_P)=0.
+AM128-G and AM128-U then imply the zero-amplitude conclusion
+  E_(c_P)(t)=o((log log t)^2);
+AM128-R is not needed for this zero-amplitude grade.
+
+OPEN TRANSFERS
+
+1. Actual grade-carrier membership and complex/real convention.
+2. Proof that the actual multiplier M0 is the Euler pairing above.
+3. Identification of the grade prime-error observable with the
+   PNT-DAI/PRT statistic.
+4. A magnified remainder estimate: AM128-U is only at the ordinary
+   (log log t)^2 scale, while the PRT leading-gradient detector has
+   polynomial magnification p^(s0-2)/(log X)^M.
+5. Compatibility with the canonical DAI PFA receiver, whose square-pole
+   condition requires all natural-index coefficients, not merely
+   prime powers.
+
+The generic Bessel localizer expansion is theoremic, but it does not
+establish the actual grade identification.
+
+ASSESSMENT
+
+The homogenized zero-mode construction is an A-Tierable-potential
+bridge candidate. It is not a conditional OZDI proof. AM128-G/U/R
+remain open; the zero-amplitude branch removes AM128-R only after
+the grade adapter and AM128-G/U are established.
+
+No Montgomery endpoint is closed and no evidence is promoted.
