@@ -1,4 +1,4 @@
-import PAdmissionOZIConditional.Spine.Statement
+import PAdmissionOZIConditional.Spine.Endpoints
 
 namespace PAdmissionOZIConditional
 
@@ -10,13 +10,7 @@ They are not theorem proofs, not unconditional evidence, and not candidates
 for promotion to AX/BX merely because the Lean target compiles.
 -/
 
-/-- C₀: cofinal polynomial KGRH zero-free continuation. Sole principal CX. -/
-axiom StrongPolynomialKGRHZeroFreeCofinal : Prop
-
-/-- B: cofinal weak polynomial KINGS admission / zero Abelian residue. -/
-axiom WeakPolynomialKingsAdmission : Prop
-
-/-- Explicit CX instance: C₀ is assumed for this DUMMY closure test. -/
+/-- Explicit CX instance: C₀ zero-free cofinality is assumed in this DUMMY test. -/
 axiom CX_STRONG_POLYNOMIAL_KGRH_ZERO_FREE_COFINAL :
   StrongPolynomialKGRHZeroFreeCofinal
 
