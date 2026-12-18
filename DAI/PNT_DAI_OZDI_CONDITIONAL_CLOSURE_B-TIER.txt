@@ -3092,3 +3092,31 @@ Formal evidence status:
 The conditional theorem is therefore a verified conditional composition, not an unconditional odd-zeta algebraic-independence proof.
 
 Remaining WX endpoints: UNKNOWN
+
+
+## 45. SIGN CONVENTION CORRECTION — ALL-NATURAL VERSUS MANGOLDT TRANSFORMS
+
+With
+  b_P(N)=sum_(k,m)a_(k,m)(P)(-log(N+1))^m/(N+1)^(2k+3),
+the all-natural transform is
+  F_P(s)=sum_(n>=1)b_P(n-1)n^(-s)
+       =sum_(k,m)a_(k,m)(P)zeta^(m)(s+2k+3).
+There is no extra (-1)^m, since zeta^(m)(s) already has coefficients
+(-log n)^m/n^s.
+
+By contrast, for
+  M_m(w)=sum_(n>=2)Lambda(n)(log n)^m/n^w,
+the Mangoldt transform is
+  M_P(s)=sum_(k,m)a_(k,m)(P)(-1)^m M_m(s+2k+3).
+This sign remains correct.
+
+Likewise the SOLOBOLO Gram-tail identity is
+  b_P(N)=sum_(k,m)a_(k,m)(P)
+       partial_s^m[G_s(N)-G_s(N+1)]_(s=2k+3),
+without (-1)^m.
+
+All earlier all-natural formulas in this file with an extra (-1)^m
+are superseded. The AHVR zero-ordinate formula for F_P(2j) must use
+sum a_(k,m) zeta^(m)(2j+2k+3), with no extra sign.
+
+Remaining WX endpoints: 3
