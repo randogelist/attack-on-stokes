@@ -135,3 +135,10 @@ No CI/GitHub polling, Lean/Lake execution, cancellation, or resubmission has bee
 Native compiler failures were read at exact source lines and corrected at the API boundary. A2, A5, A6, A7, A8, A9 and A10 have new source interfaces addressing the reported errors. A10's determinant and trace maps are now explicit parameters; concrete Matrix adapters remain open.
 
 Static source readback and pinned import-path inspection are complete. No Lean execution was performed by the assistant. The corrected modules require fresh native-worker builds before their source status can be upgraded to build-passed.
+## Corrected disjoint resubmission — Round 4
+
+Seven previously failed modules have been resubmitted independently to `leaner-e-01`, all bound to corrected source commit `35b3a72ea9ec99c27d2d38013673e346075756db`. The seven immutable requests were published in one scheduler push (`ef414c8da65ff060d81e1b4275fa5ab9d73b653f`) and individually read back.
+
+At the one post-publication workflow read, GitHub Actions run `50395456317` was queued. Native planner/worker state remains UNKNOWN; no compilation result is claimed.
+
+Round 4 pre-Lean source check is complete. Native revalidation remains pending.
