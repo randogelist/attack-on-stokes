@@ -1,5 +1,6 @@
 import AHVRPrimeMoments
 import FDSN_OZDI_TRANSFER.PreLean.DAI.AHVRPrincipalMomentAdapter
+import FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosure
 
 /-!
 # AHVR Euler-germ / P-gradient intertwiner
@@ -116,13 +117,61 @@ theorem ahvrEulerGermCombination_eq_correction_sub_PGradientMoment
   rw [ahvrEulerGermCombination_eq_correction_sub_moments P s hs,
     ahvrPrimePowerMomentCombination_eq_adapter]
 
+
+/-- Relation-sensitive Euler/correction balance. This is the exact
+AHVR-side form of PNT-DAI admission after the prime-power moments have
+been eliminated using the derivative identity. -/
+def RelationImpliesAHVREulerCorrectionBalance : Prop :=
+  ∀ P : Poly, Relation P →
+    ∀ s : ℂ, 1 < s.re →
+      ahvrEulerGermCombination P s =
+        ahvrEulerCorrectionCombination P s
+
+/-- PNT-DAI admission is equivalent to the corresponding relation-
+sensitive Euler-germ/correction balance for the actual AHVR principal
+moment provider. This is a change of analytical interface, not a proof
+of either universal admission statement. -/
+theorem PNT_DAI_iff_AHVREulerCorrectionBalance :
+    PNT_DAI ahvrPrincipalMomentData ↔
+      RelationImpliesAHVREulerCorrectionBalance := by
+  constructor
+  · intro hPNT P hP s hs
+    have hMoment :
+        pGradientMomentCombination ahvrPrincipalMomentData P s = 0 :=
+      hPNT P hP s hs
+    rw [ahvrEulerGermCombination_eq_correction_sub_PGradientMoment P s hs,
+      hMoment]
+    simp
+  · intro hBalance P hP s hs
+    have hId :=
+      ahvrEulerGermCombination_eq_correction_sub_PGradientMoment P s hs
+    have hBal := hBalance P hP s hs
+    have hEq :
+        ahvrEulerCorrectionCombination P s -
+          pGradientMomentCombination ahvrPrincipalMomentData P s =
+        ahvrEulerCorrectionCombination P s := by
+      calc
+        _ = ahvrEulerGermCombination P s := hId.symm
+        _ = ahvrEulerCorrectionCombination P s := hBal
+    exact sub_eq_zero.mp (by
+      calc
+        ahvrEulerCorrectionCombination P s -
+            ahvrEulerCorrectionCombination P s =
+          (ahvrEulerCorrectionCombination P s -
+            pGradientMomentCombination ahvrPrincipalMomentData P s) -
+            ahvrEulerCorrectionCombination P s := by rw [hEq]
+        _ = 0 := sub_self _)
+
 #check ahvrEulerGermCombination
 #check ahvrEulerCorrectionCombination
 #check ahvrPrimePowerMomentCombination
 #check ahvrPrimePowerMomentCombination_eq_adapter
 #check ahvrEulerGermCombination_eq_correction_sub_moments
 #check ahvrEulerGermCombination_eq_correction_sub_PGradientMoment
+#check RelationImpliesAHVREulerCorrectionBalance
+#check PNT_DAI_iff_AHVREulerCorrectionBalance
 
 #print axioms ahvrEulerGermCombination_eq_correction_sub_PGradientMoment
+#print axioms PNT_DAI_iff_AHVREulerCorrectionBalance
 
 end FDSNOZDITransfer.PreLean.DAI
