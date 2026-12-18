@@ -46,7 +46,20 @@ theorem primeRowsIndependent_iff_witnessComplete :
     PrimeRowsIndependent ↔ PrimeWitnessComplete := by
   classical
   rw [PrimeRowsIndependent, linearIndependent_iff']
-  rfl
+  constructor
+  · intro h s c hsum i hi
+    have hfun :
+        (∑ i ∈ s, c i •
+          (fun p : Nat.Primes => ozdiArithmeticRow i p.val)) = 0 := by
+      funext p
+      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+      exact hsum p
+    exact h s c hfun i hi
+  · intro h s c hsum i hi
+    apply h s c ?_ i hi
+    intro p
+    have hp := congrFun hsum p
+    simpa [Pi.smul_apply, smul_eq_mul] using hp
 
 /-- The no-annihilator formulation is equivalent to the existential
 prime-witness formulation. -/
