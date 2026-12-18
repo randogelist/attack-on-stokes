@@ -36,11 +36,11 @@ structure StrongKGRHCertificate
         continuedLogDerivative (σ : ℂ)
 
 def StrongKGRHCofinal (S : ObservableSystem) : Prop :=
-  ∀ f, S.Nonconstant f → ∀ J : ℕ,
+  ∀ f, S.Nonconstant f → ∀ J : ℕ, 2 ≤ J →
     ∃ j : ℕ, J ≤ j ∧ StrongKGRHCertificate S f j
 
 def WeakKingsCofinal (S : ObservableSystem) : Prop :=
-  ∀ f, S.Nonconstant f → ∀ J : ℕ,
+  ∀ f, S.Nonconstant f → ∀ J : ℕ, 2 ≤ J →
     ∃ j : ℕ, J ≤ j ∧
       WeakAbelianLimit (S.twistedLogDerivative f j)
 
@@ -56,7 +56,8 @@ def OZI (S : ObservableSystem) : Prop :=
 structure FactorialCofinality where
   eventually_dvd_factorial :
     ∀ q : ℕ, 0 < q →
-      ∃ J : ℕ, ∀ j : ℕ, J ≤ j → q ∣ Nat.factorial j
+      ∃ J : ℕ, 2 ≤ J ∧
+        ∀ j : ℕ, J ≤ j → q ∣ Nat.factorial j
 
 structure PNTAbelianProvider (S : ObservableSystem) where
   factorial : FactorialCofinality
