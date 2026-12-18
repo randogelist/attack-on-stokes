@@ -158,3 +158,16 @@ globs = [
   "FDSN_ARITHMETICS.Spine.PrimeDerivations",
   "FDSN_ARITHMETICS.Spine.ArithmeticCriterion",
 ]
+
+
+# Conditional FDSN-to-numerical-OZDI equivalence contract.
+# Opt-in PreLean interface; default target remains unchanged.
+[[lean_lib]]
+name = "FDSN_OZDI_EQUIVALENCE_CLOSURE_PreLean"
+srcDir = "../Irrationality-operator"
+roots = ["FDSN_OZDI_EQUIVALENCE_CLOSURE.PreLean.main"]
+globs = [
+  "FDSN_OZDI_EQUIVALENCE_CLOSURE.PreLean.Condition",
+  "FDSN_OZDI_EQUIVALENCE_CLOSURE.PreLean.main",
+  "FDSN_OZDI_EQUIVALENCE_CLOSURE.PreLean.AdmissionCheck",
+]
