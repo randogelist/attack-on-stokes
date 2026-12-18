@@ -17450,3 +17450,207 @@ promotion is claimed.
 No unconditional OZDI conclusion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+137. ONE GP CARRIER, TWO ARITHMETIC READOUT FAMILIES — PFA RESOLVENT AND PNT-DAI MANGOLDT VECTORS
+================================================================================
+
+This section puts the PFA and PNT-DAI transforms on the same
+positive GP Hilbert carrier. Both are linear readouts of the same
+P-dependent gradient feature vector. Their difference is the
+test-vector family, not the underlying arithmetic state.
+
+137.1 COMMON GP STATE
+
+Use the unnormalized GP measure:
+  μ_GP({n})=n^(-3), n>=1.
+
+For finite support I define:
+  phi_i(n)=(-log n)^m/n^(2k), i=(k,m),
+  f_P(n)=sum_(i in I)a_i(P)phi_i(n).
+
+Then:
+  μ_GP({n}) f_P(n)
+    =sum_i a_i(P)(-log n)^m/n^(2k+3)
+    =b_P(n-1).
+
+The vector f_P belongs to L²(μ_GP), since I is finite and
+each mixed logarithmic moment converges.
+
+137.2 PFA TEST-VECTOR FAMILY
+
+Let:
+  X=M_x, x_n=n^(-2),
+  1(n)=1,
+  g_z=(I-zX)^(-1)1,
+for z outside the positive-square pole set.
+
+Then:
+  g_z(n)=1/(1-z/n²).
+
+The PFA function is:
+  H_P(z)
+    =sum_n b_P(n-1)/(1-z/n²)
+    =<f_P,g_z>_(L²(μ_GP)).
+
+Thus the PFA family is the resolvent test family:
+  G_PFA={g_z:z in resolvent set of X}.
+
+Its span is dense because 1 is cyclic for X:
+  span{X^j1:j>=0} is dense in L²(μ_GP),
+and the resolvent power series generates these powers.
+
+Therefore:
+  H_P(z)=0 on a nonempty open set
+    iff f_P=0.
+
+137.3 PNT-DAI MANGOLDT TEST-VECTOR FAMILY
+
+For Re(s)>1 define:
+  q_s(n)=Lambda(n)n^(-s).
+
+This belongs to L²(μ_GP), since:
+  ||q_s||²
+    =sum_n n^(-3)Lambda(n)^2 n^(-2Re(s))
+is finite.
+
+Then:
+  <f_P,q_s>_(L²(μ_GP))
+    =sum_n n^(-3)f_P(n)Lambda(n)n^(-s)
+    =sum_n Lambda(n)b_P(n-1)n^(-s)
+    =M_P(s).
+
+Thus:
+  M_P(s)=<f_P,q_s>_(L²(μ_GP)).
+
+The PNT-DAI transform is the Mangoldt test-vector readout of
+the same GP gradient state.
+
+137.4 THE TWO READOUTS ARE NOT THE SAME TEST FAMILY
+
+The PFA resolvent vector:
+  g_z(n)=1/(1-z/n²)
+is nonzero at every natural index n.
+
+The PNT-DAI vector:
+  q_s(n)=Lambda(n)n^(-s)
+is supported only on prime powers.
+
+Hence:
+  - the PFA family sees all natural-index coefficients;
+  - the PNT-DAI family directly sees only prime-power coefficients.
+
+If M_P(s)=0 for all Re(s)>1, Dirichlet uniqueness gives:
+  Lambda(n)b_P(n-1)=0 for every n.
+
+This recovers b_P(n-1)=0 at prime powers, including all primes.
+The separate prime-row separation theorem then recovers the
+finite gradient a_P=0.
+
+No conclusion is drawn for arbitrary non-prime-power coefficients
+from Lambda(n)=0 alone.
+
+137.5 COMMON DUAL-STATE / P-ADMISSION INTERPRETATION
+
+For any tangent h:
+  PFunctional(I,P,h)=sum_i a_i(P)h_i.
+
+The GP feature state f_P is the Riesz representative of this
+functional against the feature readout:
+  PFunctional(I,P,h)
+    =integral f_P(n) H_h(n) dμ_GP(n)
+when h_i are the GP moments of a common test function H_h.
+
+For the PFA kernel:
+  H_P(z)=<f_P,g_z>.
+
+For the Mangoldt test:
+  M_P(s)=<f_P,q_s>.
+
+The finite-cutoff inverse-Gram vector u_N from Section 134 is
+the coordinate representation of the same functional:
+  PFunctional(I,P,h)=u_N^T K_(I,N)h.
+
+Thus there are two equivalent descriptions of the P-admission
+state:
+  - coefficient-space dual vector u_N;
+  - GP Hilbert-space feature vector f_P.
+
+The first depends on the finite Gram cutoff; the second is the
+canonical infinite-carrier representative. Their readouts agree
+on every tangent represented through the GP feature map.
+
+137.6 CONSEQUENCE FOR THE AHVR INTERTWINER
+
+The common-carrier target is now precise. An AHVR/HVR realization
+should intertwine:
+  (A) the GP multiplication operator X and the fixed cyclic vector 1,
+      for the PFA resolvent family;
+  (B) the Mangoldt test vectors q_s, for the PNT-DAI family;
+  (C) the P-dependent feature vectors f_P, or at minimum preserve
+      their pairings with both test families.
+
+It is not enough to match only the scalar transforms for one P.
+The same isometry must preserve the common carrier and both
+readout families.
+
+The PFA side is cyclic and therefore determines the full GP state.
+The PNT side is prime-power supported and requires the separate
+prime-row separation receiver.
+
+137.7 RELATION-SENSITIVE ADMISSION IN COMMON-HILBERT FORM
+
+The two candidate admissions become:
+
+  PFA admission:
+    Relation(P) -> <f_P,g_z>=0
+    on a nonempty open set of z.
+
+  PNT-DAI admission:
+    Relation(P) -> <f_P,q_s>=0
+    for every Re(s)>1.
+
+Either is sufficient when composed with its corresponding
+injectivity/separation theorem:
+  PFA: cyclicity of {g_z};
+  PNT: Dirichlet coefficient uniqueness plus prime-row separation.
+
+Neither follows from f_P's existence or the positivity of μ_GP.
+They are relation-sensitive arithmetic theorems.
+
+137.8 TEN-OBLIGATION SUBSPINE — COMMON GP READOUTS
+
+137.8.01 Define the common GP feature state f_P.
+137.8.02 Prove f_P belongs to L²(μ_GP).
+137.8.03 Define the multiplication operator X and resolvent vectors g_z.
+137.8.04 Prove H_P(z)=<f_P,g_z>.
+137.8.05 Prove cyclicity and injectivity of the PFA readout.
+137.8.06 Define q_s(n)=Lambda(n)n^(-s).
+137.8.07 Prove q_s belongs to L²(μ_GP) for Re(s)>1.
+137.8.08 Prove M_P(s)=<f_P,q_s>.
+137.8.09 Compare full natural support with prime-power support and
+         compose the respective coefficient/prime-row receivers.
+137.8.10 State the common AHVR isometry preserving X, 1, q_s and f_P.
+
+137.9 STATUS
+
+Derived on paper:
+  - one common GP feature state f_P for PFA and PNT-DAI;
+  - PFA as a cyclic-resolvent matrix coefficient;
+  - PNT-DAI as a Mangoldt test-vector matrix coefficient;
+  - exact distinction between all-natural and prime-power support;
+  - common finite/infinite P-admission pairing interpretation;
+  - precise common-carrier AHVR intertwining contract.
+
+Open:
+  - relation-sensitive annihilation of either readout from P(Z)=0;
+  - AHVR realization intertwining both test-vector families;
+  - source-faithful Lean formalization of the common GP state;
+  - final conditional composition to OZDI.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+No unconditional OZDI conclusion is claimed.
+
+Remaining WX endpoints: 8
