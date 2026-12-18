@@ -1,0 +1,24 @@
+# secondgen PreLean workspace
+
+This directory contains static mathematical preparation and source candidates. It is not a Lean-verified package.
+
+## First implemented source layer
+
+- [GPFiniteGram.lean](Spine/Arithmetic/GPFiniteGram.lean): finite arithmetic features, truncated moments, finite Gram entries, and direct positive semidefiniteness of the associated finite feature-map quadratic form.
+- [AperyAnchor.lean](Spine/Arithmetic/AperyAnchor.lean): exact integer Apéry numbers and rational cubic-harmonic companion, with elementary initial values.
+
+## Immediate limitations
+
+1. The finite Gram module does not yet prove the double-sum matrix identity between the quadratic feature-map expression and the entries gramFinite.
+2. The infinite limit identifying the GP moments with zeta derivatives is not yet formalized.
+3. Strict positive definiteness is not claimed.
+4. The Apéry ratio limit is not reproved here; it remains a classical theorem to be imported with an exact statement or developed separately.
+5. The FDSP2 positive-parameter jet theorem does not directly cover the zero-parameter boundary used by the simplest coefficient extraction.
+
+## Next source work
+
+1. Prove the finite matrix/quadratic-form expansion.
+2. Establish summability and the infinite GP moment identities.
+3. Audit the Apéry companion against the exact classical normalization.
+4. Define the finite polynomial relation ideal and differential P-functional.
+5. Only then add AHVRPNT and QQRH adapters.
