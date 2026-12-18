@@ -4470,3 +4470,103 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Section 69.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+70. JET-DETERMINANT CORRECTION — HIGHER PARAMETER POLES ARE ALLOWED
+================================================================================
+
+The ordinary determinant argument must be distinguished from its
+parameter-jet version.
+
+For a finite active set K define the multivariate completed-zeta
+product
+  D(t,s):=product_(k in K) xi(s+s_k+t_k),
+  s_k=2*k+3.
+
+On zero-free parameter domains, log D is well-defined locally.
+For m>=0,
+  partial_(t_k)^(m+1) log D(t,s)|_(t=0)
+    =(xi'/xi)^(m)(s+s_k).
+
+Since
+  L(s)=xi'(s)/xi(s)-C_arch(s),
+the PNT-DAI response is the finite differential functional
+  C_P(s)
+    =sum_(k,m) a_(k,m)(P)
+       partial_(t_k)^(m+1)log D(t,s)|_(t=0)
+       -A_P^arch(s),
+where
+  A_P^arch(s)=sum_(k,m)a_(k,m)(P)C_arch^(m)(s+s_k).
+
+This is an exact multivariate determinant-jet representation of
+PNT-DAI, using the completed xi factors. It is not yet a P-dependent
+Fredholm determinant identity.
+
+At a translated zero s=rho-s_k of multiplicity r_rho,
+  partial_(t_k)^(m+1)log D|_(t=0)
+has principal term
+  (-1)^(m+1)*r_rho*m!*(s-(rho-s_k))^(-m-1).
+
+Thus parameter derivatives of log determinants DO produce higher
+order poles. The simple-pole rigidity of an ordinary logarithmic
+derivative does not apply directly to an arbitrary parameter-jet
+functional. Any earlier inference that determinant structure alone
+forbids these higher poles is withdrawn.
+
+70.1 THE CORRECT DETERMINANT ADMISSION CONDITION
+
+The desired provider is a scalar meromorphic determinant Delta_P(s)
+(or an analytic Fredholm determinant with the corresponding
+meromorphic continuation) satisfying
+  C_P(s)=Delta_P'(s)/Delta_P(s)+B_P(s),
+where B_P is holomorphic at each selected translated zero.
+
+This is a stronger structural identity than merely expressing C_P
+as a parameter derivative of log D. If Delta_P is meromorphic, its
+logarithmic derivative has only simple poles, with integer residues.
+Comparing with the local principal part of C_P then forces:
+  a_(k,m)(P)=0 for m>=1;
+  r_rho*a_(k,0)(P) is an integer.
+
+For every rational q, compatibility Delta_(qP) with the q-scaled
+response forces q*r_rho*a_(k,0)(P) to be an integer for all q,
+hence a_(k,0)(P)=0.
+
+This recovers the Section 69 receiver.
+
+70.2 WHAT MUST ACTUALLY BE CONSTRUCTED
+
+The multivariate product D(t,s) is already a canonical completed-xi
+jet carrier. The missing step is to construct from the AHVR
+occurrence-space determinant data a P-dependent scalar determinant
+Delta_P(s) such that:
+  (i) its logarithmic derivative matches the PNT-DAI jet functional
+      modulo an explicitly holomorphic archimedean correction;
+  (ii) it preserves the complex evaluated coefficients a_(k,m)(P);
+  (iii) its divisor and normalization are compatible with rational
+        scaling qP;
+  (iv) the identity holds on a nonempty zero-free domain and extends
+       meromorphically to the selected translated zeros.
+
+Simply setting Delta_P=exp(integral C_P) is not a construction:
+that is the canonical local exponential E_P and is meromorphic
+precisely when the desired local-pole condition already holds.
+Likewise, the finite product D(t,s) alone does not produce Delta_P;
+its parameter jets retain the higher poles.
+
+The actual AHVR source provides a principal occurrence-space
+resolvent Gram and determinant/ODE identities, but no current
+P-dependent determinant with properties (i)-(iv) has been identified.
+
+Status:
+  multivariate completed-xi jet identity: derived;
+  local higher-pole coefficients: derived;
+  ordinary determinant logarithmic-derivative rigidity: derived;
+  P-dependent AHVR determinant construction: open;
+  relation-to-determinant admission: open.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Section 70.
+
+Remaining WX endpoints: 1
