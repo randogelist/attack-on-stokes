@@ -74,6 +74,10 @@ theorem coefficient_at_prime_predecessor (P : Poly) (p : Nat.Primes) :
   push_cast
   unfold ozdiArithmeticRow
   rw [← Complex.natCast_log]
-  ring_nf
+  push_cast
+  have hpC : (p.val : ℂ) ≠ 0 := by
+    exact_mod_cast p.property.ne_zero
+  field_simp [hpC]
+  ring
 
 end FDSNOZDIPrimeLift
