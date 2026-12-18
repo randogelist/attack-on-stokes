@@ -287,3 +287,22 @@ Apéry-normalized GP measure. The finite code now uses the weighted measure
 directly. The infinite moment and zeta-derivative passage remains unformalized.
 
 Remaining WX endpoints: 9
+
+PRELEAN SOURCE ADDED — FDSP2 BOUNDARY COEFFICIENT ADAPTER
+---------------------------------------------------------
+
+Added:
+  Spine/FDSP/BoundaryJetCoefficients.lean
+
+The adapter imports the parent FDSP2 Labels spine and:
+  - defines the untwisted mixed coefficient at t=0;
+  - rewrites the weight derivative using weight_iteratedDeriv_zero;
+  - identifies the untwisted coefficient row;
+  - specializes mixed_eval at h=0 and t=0 on Re(s)>1.
+
+This establishes the boundary Dirichlet coefficient representation at source
+level, conditional on the parent theorem imports. The further identification
+with iterated derivatives of riemannZeta and, especially, numerical algebraic
+independence at the boundary are not claimed as proved.
+
+Remaining WX endpoints: 9
