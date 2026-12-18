@@ -177,3 +177,9 @@ roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.AHVRPNT_HVR_Interval_Readout"]
 [[lean_lib]]
 name = "KGRHCXHVRIntervalAdmission"
 roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.CX_HVR_Interval_Admission"]
+
+# Direct reuse of LanglandsAssembly.HVRPositiveResolvent for KGRH.
+# Isolated pre-Lean target; no default target change.
+[[lean_lib]]
+name = "KGRHNativeHVRAttachment"
+roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.NativeHVR_Attachment"]
