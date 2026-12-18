@@ -10,8 +10,13 @@ the original gradient by zero preserves the scalar response at every GP atom.
 
 namespace Secondgen.Admission
 
+section Closure
+
+local instance indexDecEq : DecidableEq Index := fun x y =>
+  decidable_of_iff (x.1 = y.1 ∧ x.2 = y.2) Prod.ext_iff.symm
+
 def jetClosure (I : Finset Index) : Finset Index :=
-  I.biUnion fun i => (Finset.range (i.2 + 1)).image fun m => (i.1, m)
+  I.biUnion fun i => (Finset.range (i.2 + 1)).image fun m => ((i.1, m) : Index)
 
 theorem jetClosure_closed (I : Finset Index) : JetClosed (jetClosure I) := by
   intro i hi m hm
@@ -34,6 +39,8 @@ theorem jetClosure_eq {I : Finset Index} (h : JetClosed I) : jetClosure I = I :=
   obtain ⟨j, hj, hij⟩ := Finset.mem_biUnion.mp hi
   obtain ⟨m, hm, rfl⟩ := Finset.mem_image.mp hij
   exact h j hj m (Nat.lt_succ_iff.mp (Finset.mem_range.mp hm))
+
+end Closure
 
 /-- Only the original coordinates contribute to the weighted response on a larger set. -/
 theorem mangoldtBeta_pad {I J : Finset Index} (h : I ⊆ J) (p : Poly) (n : ℕ) :
