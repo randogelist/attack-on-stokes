@@ -240,3 +240,16 @@ receiver. No such adapter is claimed yet.
   relation from the combined inputs without assuming PFA/OZDI.
 
 No native Lean build or worker result covers these new files.
+
+## 14. AHVRPNT package-integration gate
+
+The repository's LeanCutout/README.md records that the 16-module AHVRPNT source closure is present, but three direct imports AHVRAssembly, AHVRBuild and AHVRCharacter come from the separate path dependency ../../ahvr-4330-v1/project. The exact Git revision of that dependency was not recovered. The AHVRPNT source files have not yet been integrated into the BKQRH_OZI Lake package.
+
+Therefore do not add a guessed Lake require or copy the principal theorem as an axiom. Before a Lean import is added:
+1. recover the exact AHVR donor source revision and path dependency identity;
+2. reconcile its Lean 4.33.0 and Mathlib pins with the OZDI package;
+3. compile the principal witness and AHVRPNT source closure on the authorized E worker;
+4. import the actual principal_zeroCountingMeasure_from_primePowerMoments declaration;
+5. only then build the P-gradient test-function adapter.
+
+The current PreLean checkpoint records the donor signature and its exact limitation; it does not pretend the theorem is already imported.
