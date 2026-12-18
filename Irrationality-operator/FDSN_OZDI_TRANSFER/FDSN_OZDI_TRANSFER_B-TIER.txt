@@ -660,3 +660,10 @@ Since RH iff CofinalSlopeQQRH is already proved in the pinned source, these are 
 The historical structural-equivalence worker receipt is not a receipt for the current expanded source. The corrected target and RemoteQQRH library registration are PREPARED / UNVERIFIED pending an authorized native worker build.
 
 Remaining WX endpoints: 1
+### Exact provider calibration
+
+The corrected PreLean also derives an explicit sequence m_n from each input RH witness, with n+1 ≤ m_n and QQRH(m_n). It proves the provider equivalence:
+
+  RHQQRHToPFA ↔ RHToPFA.
+
+Thus the user-facing two-interface formulation is preserved, while the actual mathematical WX is exactly the classical RH-to-PFA transfer. The unbounded sequence is a concrete scale representation of the same RH information, not an additional independent assumption.
