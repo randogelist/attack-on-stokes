@@ -10471,3 +10471,160 @@ No new Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+98. FINITE-DIMENSIONAL TOTALITY OF THE SHIFTED AHVR TANGENT FAMILY
+================================================================================
+
+This section proves that the shifted AHVR response vectors separate
+every nonzero finite P-gradient. It closes the finite-dimensional
+totality question, but does not derive relation-sensitive annihilation.
+
+98.1 IDENTIFY THE RESPONSE VECTOR
+
+For k,m>=0 and real s>1 define:
+  V_(k,m)(s)
+    :=c^(m)(s+2k+3)-q_(m+1)(s+2k+5/2).
+
+By Section 97:
+  V_(k,m)(s)
+    =(-1)^m M_m(s+2k+3)
+    =d^m/dw^m[-zeta'(w)/zeta(w)]_(w=s+2k+3).
+
+The last equality is the logarithmic-derivative Dirichlet series
+identity in Re(w)>1.
+
+Thus:
+  V_(k,m)(s)
+    =sum_(n>=2)Lambda(n)(-log n)^m
+       n^(-s-2k-3).
+
+All signs agree with the canonical P-gradient convention.
+
+98.2 TOTALITY THEOREM
+
+Fix finite I subset N x N. Suppose a=(a_(k,m))_(k,m in I) in C^I
+satisfies:
+  sum_(k,m in I)a_(k,m)V_(k,m)(s)=0
+for every real s>1.
+
+Since I is finite and every shifted Mangoldt Dirichlet series is
+absolutely convergent on this half-plane, finite interchange gives:
+  sum_(n>=2) Lambda(n) B_a(n)n^(-s)=0,
+where:
+  B_a(n)=sum_(k,m in I)
+       a_(k,m)(-log n)^m/n^(2k+3).
+
+By uniqueness of absolutely convergent Dirichlet series:
+  Lambda(n)B_a(n)=0 for every n>=2.
+
+At each prime p:
+  Lambda(p)=log p>0,
+so:
+  B_a(p)=0 for every prime p.
+
+Section 29's prime-row asymptotic separation applies to the finite
+coefficient family a_(k,m). Hence:
+  a_(k,m)=0 for every (k,m) in I.
+
+Therefore the annihilator of:
+  {V(s):s>1}
+is zero. Since C^I is finite-dimensional:
+  span_C{V(s):s>1}=C^I.
+
+This proves finite-dimensional totality.
+
+98.3 FINITE SAMPLE DETERMINANT
+
+Let d=|I|. From 98.2 there exist real parameters:
+  s_1,...,s_d > 1
+such that the vectors V(s_1),...,V(s_d) form a basis of C^I.
+
+Equivalently, the matrix:
+  A_I[r,(k,m)]=V_(k,m)(s_r)
+has:
+  det(A_I)!=0.
+
+The parameters depend on I and on the chosen finite basis
+extraction. No effective bound or canonical selection is claimed.
+
+For any a in C^I:
+  [sum_i a_i V_i(s_r)=0 for r=1,...,d]
+    -> a=0.
+
+This gives a finite set of AHVR shifted-resolvent samples that
+determines any finite P-gradient.
+
+98.4 APPLICATION TO THE P-GRADIENT
+
+For a polynomial P with finite support I:
+  M_P(s)=sum_(k,m in I)a_(k,m)(P)V_(k,m)(s).
+
+If:
+  M_P(s)=0 for every real s>1,
+then 98.2 gives:
+  gradient(P,Z)=0.
+
+It is enough to know:
+  M_P(s_r)=0, r=1,...,d,
+for the selected finite determining parameters s_r.
+
+This is a finite-sample receiver. The existing conditional PNT-DAI
+receiver uses the stronger open-half-plane identity to obtain
+coefficientwise Mangoldt vanishing. Section 98 shows that the
+final gradient conclusion itself requires only d scalar samples,
+once those samples are known to vanish.
+
+98.5 WHAT THIS DOES NOT ESTABLISH
+
+A numerical relation:
+  P(Z)=0
+does not by itself imply:
+  M_P(s_r)=0
+at the selected parameters.
+
+Nor does the exact representation:
+  M_P(s)=sum_i a_i(P)V_i(s)
+force that sum to vanish from P(Z)=0.
+
+The missing theorem remains a relation-sensitive admission:
+  Relation(P) -> M_P(s_r)=0 for r=1,...,d,
+or the stronger identity on Re(s)>1.
+
+This is still an OZDI-strength analytical input unless a genuinely
+independent RH/AHVR mechanism is found to establish it.
+
+98.6 TEN-OBLIGATION SUBSPINE — SHIFTED AHVR TOTALITY
+
+98.6.01 Define V_(k,m)(s) using the exact completion correction.
+98.6.02 Identify V_(k,m)(s) with the m-th derivative of -zeta'/zeta.
+98.6.03 Expand each V_(k,m) into its absolutely convergent Mangoldt series.
+98.6.04 Interchange the finite coordinate sum.
+98.6.05 Apply uniqueness of absolutely convergent Dirichlet series.
+98.6.06 Specialize coefficient vanishing to prime indices.
+98.6.07 Apply prime-row asymptotic separation.
+98.6.08 Deduce zero annihilator and full finite-dimensional span.
+98.6.09 Extract a finite determining sample s_1,...,s_d and nonzero determinant.
+98.6.10 Compose with the P-gradient to obtain the finite-sample receiver.
+
+98.7 STATUS
+
+Derived on paper:
+  - exact identification of the shifted AHVR response vector with
+    logarithmic-derivative jets;
+  - finite-dimensional totality over all real s>1;
+  - existence of a finite invertible sample matrix;
+  - finite-sample gradient recovery from M_P(s_r)=0.
+
+Open:
+  - prove the relation-sensitive vanishing at the finite sample points;
+  - derive that vanishing from RH/AHVR/GP/Montgomery without assuming
+    OZDI or an equivalent admission;
+  - formal integration with the pinned AHVR source.
+
+No relation-sensitive admission or OZDI conclusion is claimed.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
