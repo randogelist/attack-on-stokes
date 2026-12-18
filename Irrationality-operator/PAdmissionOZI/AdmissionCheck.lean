@@ -1,0 +1,11 @@
+import PAdmissionOZI.main
+
+#print PAdmissionOZI.ObservableSystem
+#print PAdmissionOZI.StrongKGRHCertificate
+#check PAdmissionOZI.weakAbelianLimit_of_continuousAt
+#check PAdmissionOZI.strongKGRH_implies_weakKings
+#check PAdmissionOZI.weakKings_implies_polynomialIrrationality
+#check PAdmissionOZI.irrationality_implies_transcendence
+#check PAdmissionOZI.OZI_iff_polynomialObservableTranscendence
+#check PAdmissionOZI.OZI_of_strongKGRH
+#print axioms PAdmissionOZI.OZI_of_strongKGRH
