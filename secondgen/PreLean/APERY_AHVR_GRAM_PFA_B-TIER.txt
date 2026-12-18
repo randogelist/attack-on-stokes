@@ -130,7 +130,7 @@ OPEN WX ENDPOINTS
 
 WX-01  FDSP2 boundary coefficient-to-zeta-derivative identification and numerical t=0 algebraic-independence transfer.
 WX-02  Functional-germ to numerical-specialization transfer.
-WX-03  Strict nondegeneracy of the limiting GP Gram kernel on finite coordinate families, including eventual finite-truncation rank.
+BX-03  Strict positive definiteness of the limiting GP Gram kernel and eventual full rank of finite truncations; complete on-paper proof in GP_STRICT_GRAM_DERIVATION.md, Lean verification pending.
 WX-04  Exact AHVRPNT polarized Gram intertwiner.
 WX-05  Transport of polynomial evaluation through the spectral map.
 WX-06  QQRH faithful-nullspace theorem on the actual target domain.
@@ -360,3 +360,32 @@ source-candidate header; reconcile before treating the current source revision
 as verified.
 
 Remaining WX endpoints: 9
+
+
+B-TIER DERIVATION — GP STRICT GRAM
+----------------------------------
+
+The canonical GP feature sequences
+  N ↦ N^(-2k) (-log N)^m
+are linearly independent on N≥1. Proof: group a finite relation by k,
+choose the least k with a nonzero polynomial P_k(log N), multiply by
+N^(2k), and let N→∞. Every higher-k term tends to zero, forcing the
+nonzero polynomial P_k(log N) to tend to zero along an unbounded sequence,
+which is impossible.
+
+Since every atomic weight N^(-3) is strictly positive, a zero Gram quadratic
+forces the feature combination to vanish at every N. The sequence
+independence then forces every coefficient to vanish. Thus every finite
+principal submatrix of the limiting GP Gram kernel is positive definite.
+
+For a fixed finite coordinate set I, the evaluation rows span the full
+finite-dimensional coefficient space. Otherwise a nonzero vector orthogonal
+to all rows would give a forbidden sequence relation. A finite subset of
+rows therefore already spans; all truncations beyond its largest index have
+full rank.
+
+This closes the on-paper strictness obligation. The formal Lean proof of the
+log-polynomial decay lemma, row-span argument, and Gram strictness theorem
+remains to be written and checked. Status BX, not AX.
+
+Remaining WX endpoints: 8
