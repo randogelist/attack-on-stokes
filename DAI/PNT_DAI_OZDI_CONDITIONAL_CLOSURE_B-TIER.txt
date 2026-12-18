@@ -3411,10 +3411,11 @@ This pass covers the generic conditional receiver under explicit reconstruction,
 Newer source-only route:
   JointMomentBackend.lean;
   JointPrimeDetector.lean;
+  JointPrimeRows.lean;
   JointClosure.lean;
   JointConverseCore.lean;
   JointConsequences.lean.
-It derives canonical reconstruction/summability and uses direct prime detection, reducing the canonical closure to CX_PNT_DAI alone. Native build and axiom audit for these Joint* modules remain UNKNOWN.
+It derives canonical reconstruction/summability and uses direct prime detection, reducing the canonical closure to CX_PNT_DAI alone. JointPrimeRows.lean separately derives PrimeRowsIndependent by leading-index dominance and cofinal primes, so the generic receiver's prime-row input also has a source-level non-CX provider. Native build and axiom audit for these Joint* modules remain UNKNOWN.
 
 Still open:
   - derive CX_PNT_DAI from the selected upstream RH/PNT/spectral assumptions;
