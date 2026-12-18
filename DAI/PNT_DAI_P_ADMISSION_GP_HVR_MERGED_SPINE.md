@@ -1,0 +1,266 @@
+# PNT-DAI / P-ADMISSION / GP-HVR merged spine
+
+**Purpose:** attach the existing CX_PNT_DAI conditional OZDI receiver to the frozen P_ADMISSION strategic identity and the frozen FDSP2_GP_HVR_ROYAL_COURT_INTERTWINER S01–S08 package.
+**Status:** source-inspected integration architecture; exact finite identities derived on paper; no new native verification.
+**Classification:** A-Tierable-potential integration. The relation-sensitive CX_PNT_DAI input remains conjectural and is not proved by this document.
+
+## 1. Critical source finding: what CX_PNT_DAI actually means
+
+In the current Lean source:
+
+- PNT_DAI(D) := RelationImpliesMomentAnnihilation(D).
+- CX_PNT_DAI := PNT_DAI canonicalPrincipalMomentData.
+
+Here RelationImpliesMomentAnnihilation(D) means:
+  for every finite polynomial P with P(Z)=0,
+  for every s with Re(s)>1,
+  pGradientMomentCombination(D,P,s)=0.
+
+This is **not the definition of a conventional prime number theorem**, nor does the receiver prove that RH or ordinary PNT implies it.
+
+The theorem CX_PNT_DAI_iff_OZDI in JointConsequences.lean claims equivalence with OZDI.Statement, using the direct joint closure and converse. Thus CX_PNT_DAI is a relation-sensitive admission principle essentially equivalent to the target, once the canonical arithmetic backend and direct prime detector are accepted. It must not be presented as an independently established consequence of RH.
+
+The intended upstream research obligation remains:
+  CX_PNT (selected explicit RH/PNT/spectral hypotheses)
+    -> RelationImpliesMomentAnnihilation(canonicalPrincipalMomentData).
+
+That is the genuine analytical frontier.
+
+## 2. Exact P-ADMISSION identification
+
+Both secondgen/PreLean/Spine/Admission/PFunctional.lean and the PNT-DAI receiver use:
+  Index = ℕ×ℕ,
+  Z_(k,m)=ζ^(m)(2k+3),
+  g_(k,m)=(∂_(k,m)P)(Z).
+
+The P-functional is:
+  𝔓_P(h)=Σ_(k,m) g_(k,m) h_(k,m).
+
+For principal moment data D define the moment tangent:
+  h_s^D(k,m)=(-1)^m D.moment(m,s+2k+3).
+
+Then, by unfolding the two existing definitions:
+  pGradientMomentCombination(D,P,s)
+    = 𝔓_P(h_s^D).
+
+Therefore:
+  PNT_DAI(D)
+    iff for every numerical relation P(Z)=0,
+       𝔓_P(h_s^D)=0 for every Re(s)>1.
+
+This is the exact attachment of PNT-DAI to the frozen P_ADMISSION identity. It uses the same evaluated gradient; no new gradient definition or coordinate renaming is needed.
+
+## 3. The Mangoldt-weighted GP measure
+
+The canonical GP measure used by P_ADMISSION is:
+  μ_GP = Σ_(n≥1) n^(-3) δ_(n^(-2), log n).
+
+PNT-DAI's canonical moment data is built from von-Mangoldt Dirichlet coefficients. Its corresponding arithmetic measure is:
+  μ_Λ = Σ_(n≥1) Λ(n)n^(-3) δ_(n^(-2), log n).
+
+These are distinct measures. μ_Λ is positive because Λ(n)≥0, but it is not equal to μ_GP and does not dominate μ_GP pointwise: Λ(1)=0 and Λ(n)=0 away from prime powers.
+
+For Re(s)>1:
+  (-1)^m D.moment(m,s+2k+3)
+    = ∫ t^(k+s/2)(-x)^m dμ_Λ(t,x).
+
+Define the finite gradient symbol:
+  G_P(t,x)=Σ_(k,m in supp(P)) g_(k,m)t^k(-x)^m.
+
+Then:
+  pGradientMomentCombination(D,P,s)
+    = ∫ t^(s/2) G_P(t,x) dμ_Λ(t,x).
+
+Equivalently, it is the Mellin transform of the P-gradient symbol against the Mangoldt-weighted arithmetic measure.
+
+This gives a natural HVR/Mellin interpretation of the PNT-DAI moment tangent. It does not identify μ_Λ with the S02 code-dependent GP measure or with the external AHVR zero-counting measure.
+
+## 4. HVR realization of the PNT-DAI tangent
+
+For the arithmetic measure μ_Λ, define its finite-channel moment matrices using channels x^m:
+  H_r[m,j]
+    = ∫ t^r x^(m+j) dμ_Λ(t,x).
+
+Its Stieltjes/HVR transform is:
+  J_Λ(w)[m,j]
+    = ∫ (1-wt)^(-1) x^(m+j) dμ_Λ(t,x)
+    = Σ_(r≥0) H_r[m,j]w^r,
+for |w|<1, with convergence justified by the finite logarithmic moments.
+
+The PNT-DAI moment tangent is the corresponding Mellin family:
+  h_s^D(k,m)=(-1)^m ∫ t^(k+s/2)x^m dμ_Λ.
+
+For even s=2r, this is exactly an integer-indexed HVR moment slice. Since PNT_DAI asserts vanishing for every Re(s)>1, it annihilates every such slice with r≥1.
+
+A useful scalar P-gradient HVR is:
+  R_(P,Λ)(w)
+    = ∫ [t/(1-wt)] G_P(t,x) dμ_Λ(t,x)
+    = Σ_(r≥1) w^(r-1) M_P(2r).
+
+Thus PNT_DAI implies R_(P,Λ)(w)=0 for |w|<1. This is the HVR encoding of the relation-sensitive moment admission. The analytic extension to complex s is the Mellin form; the power-series resolvent is its even-integer moment restriction.
+
+The finite P-admission GP Riesz vector can represent the same covector g in the canonical GP Gram. The Mangoldt HVR supplies the test/moment family against which that covector is evaluated. No equality of the two Gram operators is asserted.
+
+## 5. Exact common coefficient sequence with the DAI pole resolvent
+
+The existing DAI source defines:
+  b_P(n-1)
+    = Σ_(k,m in supp(P)) g_(k,m)(-log n)^m n^(-(2k+3)),
+
+  pGradientDirichletCoeff(P,n)
+    = Λ(n)b_P(n-1).
+
+The PFA square-pole resolvent is:
+  H_P(z)=Σ_(n≥1)b_P(n-1)/(1-z/n²).
+
+At z=n² its residue is:
+  Res_(z=n²) H_P(z) = -n² b_P(n-1).
+
+The PNT-DAI transform is:
+  M_P(s)=Σ_(n≥1)Λ(n)b_P(n-1)n^(-s).
+
+So PNT-DAI and the DAI square-pole route use the same b_P sequence:
+- PFA/HVR square-pole route sees b_P(n-1);
+- PNT-DAI Mellin route sees Λ(n)b_P(n-1).
+
+If M_P vanishes on Re(s)>1, exact Dirichlet-series uniqueness gives:
+  Λ(n)b_P(n-1)=0 for every n≥1.
+
+In particular, at every prime p:
+  b_P(p-1)=0, since Λ(p)=log(p)≠0.
+
+Equivalently, every prime-square pole residue of H_P vanishes:
+  Res_(z=p²) H_P(z)=0.
+
+This is the precise bridge from PNT-DAI to the prime slice of the S05 auxiliary pole filtration. PNT-DAI does not automatically eliminate residues at all composite non-prime-power squares; the prime subset is enough for the minimal-gradient receiver.
+
+## 6. The conditional OZDI receiver: old and new source routes
+
+### 6.1 Prefix-verified generic receiver
+
+PNTDAIConditionalClosure.lean exposes:
+  PNT_DAI(D) + PGradientMomentReconstruction(D)
+  + coefficient summability + PrimeRowsIndependent
+  -> OZDI.Statement.
+
+The staged prefix build is recorded as successful at source commit:
+  2561c482e61528fff3741a454b0472ad74e9b5e2
+with compiler exit zero and no sorryAx in that exact audited dependency closure.
+
+This native result verifies the generic conditional receiver under its explicit hypotheses. It does not verify the analytical PNT-DAI admission itself.
+
+### 6.2 New direct joint receiver
+
+The current source additionally contains:
+- JointMomentBackend.lean: derives canonical moment reconstruction and coefficient summability from the exact von-Mangoldt Dirichlet-series law by finite HasSum interchange;
+- JointPrimeDetector.lean: proves separation_at_prime, detecting a nonzero finite gradient directly at a prime;
+- JointClosure.lean: ozdi_of_PNT_DAI_direct, reducing the canonical closure to CX_PNT_DAI alone;
+- JointConverseCore.lean: proves PNT_DAI from OZDI and moment-data invariance;
+- JointConsequences.lean: states CX_PNT_DAI_iff_OZDI.
+
+This is a source-level simplification. These Joint* modules are not included in the historical five-prefix worker pass cited above. Their native compilation and axiom audit remain UNKNOWN until an exact request-bound worker result is recorded.
+
+The direct prime detector avoids making PrimeRowsIndependent a separate hypothesis in the new joint route. The older generic receiver retains that hypothesis.
+
+## 7. Revised merged architecture
+
+Keep S01–S08 frozen. Add this DAI/P-admission attachment as a separate branch:
+
+  P_ADMISSION
+    |
+    +-- canonical relation P(Z)=0, gradient g, P-functional
+    |
+    +-- GP canonical Gram / finite Riesz representative
+    |
+    +-- Mangoldt moment tangent h_s^D
+           |
+           v
+       CX_PNT_DAI: 𝔓_P(h_s^D)=0 for every relation P and Re(s)>1
+           |
+           +--> Mangoldt HVR/Mellin resolvent R_(P,Λ)=0
+           |
+           +--> Dirichlet uniqueness
+                    |
+                    v
+              Λ(n)b_P(n-1)=0
+                    |
+                    v
+              prime predecessor coefficients vanish
+                    |
+                    +--> DAI PFA prime-square residues vanish
+                    |
+                    +--> direct prime detector / prime-row receiver
+                              |
+                              v
+                         minimal-gradient contradiction
+                              |
+                              v
+                         OZDI.Statement
+
+In parallel, retain the frozen spectral family:
+  S01 FDSP₂ mixed jets
+    -> S02 code-dependent GP-derived measures
+    -> S03 code-dependent matrix HVR
+    -> S04 common moment intertwiner
+    -> S05 auxiliary coefficient pole filtration
+    -> S06 tail rank
+    -> S07 Royal Court
+    -> S08 full-carrier numerical mixed-jet independence.
+
+The common contact between these branches is:
+1. the same canonical P-gradient coefficients g_(k,m);
+2. the same ordinary logarithmic Dirichlet rows;
+3. the same prime predecessor coefficient b_P(p-1);
+4. the same square-pole coefficient at z=p².
+
+S08 does not by itself imply OZDI. The S01–S08 carrier uses admissible code-dependent points, while the PNT-DAI relation is evaluated at the canonical undeformed zeta-jet vector. The all-zero code A_c≡1 is not assumed to be an admissible FRONTDOOR point. A boundary/affine specialization or relation-persistence bridge is still required to transfer an S08 result to the canonical P_ADMISSION relation.
+
+## 8. Required additional bridge packages
+
+### B-PNT-01: P_ADMISSION_PNT_DAI_MOMENT_INTERTWINER
+Prove the exact Lean identity:
+  pGradientMomentCombination(D,P,s)
+    = PFunctional(P,h_s^D).
+
+### B-PNT-02: P_ADMISSION_MANGOLDT_HVR_RESOLVENT
+Construct the μ_Λ moment/HVR interface and prove:
+  PNT_DAI -> R_(P,Λ)(w)=0 on |w|<1.
+
+### B-PNT-03: PNT_DAI_S05_PRIME_POLE_INTERTWINER
+Prove the common b_P coefficient identity and the prime-pole residue transfer.
+
+### B-PNT-04: FDSP2_TO_OZDI_PRIME_ROW_TRANSFER
+Optionally derive the OZDI PrimeRowsIndependent interface from the FDSP₂ prime-row theorem using FDSP2PrimeRowSlice.SelectedSliceWeightIdentity. That selected-slice coefficient identity remains an explicit obligation; do not treat the donor theorem alone as a completed transfer.
+
+### B-PNT-05: S08_TO_CANONICAL_P_ADMISSION_SPECIALIZATION
+If the project wants S08 to contribute to the fixed OZDI receiver, prove a valid affine/boundary specialization and relation-persistence theorem. The fact that Z_(k,m) is the constant term of a code expansion does not imply it is attained at an admissible carrier point.
+
+## 9. Corrected status ledger
+
+| Item | Status |
+|---|---|
+| P_ADMISSION/PNT-DAI gradient identity | Exact by unfolding; source bridge not yet added |
+| Mangoldt-weighted measure formula | Derived on paper |
+| P-gradient Mellin/HVR representation | Derived on paper; Lean adapter pending |
+| Common b_P coefficient sequence | Exact source-level identity |
+| PNT-DAI -> Dirichlet coefficient zero | Present in generic receiver; historical prefix pass |
+| Prime predecessor -> minimal gradient contradiction | Present in generic receiver; historical prefix pass |
+| Direct JointClosure using one CX | Source present; native verification UNKNOWN |
+| CX_PNT_DAI_iff_OZDI | Source theorem present; native verification UNKNOWN for Joint* closure |
+| CX_PNT -> CX_PNT_DAI | OPEN analytical frontier |
+| External AHVR zero-counting realization of μ_Λ | OPEN integration bridge |
+| S08 -> canonical numerical OZDI relation transfer | OPEN; not implied by perfect-family independence |
+
+## 10. Critical evidence and logic boundaries
+
+1. CX_PNT_DAI is not classical RH/PNT. It is the relation-sensitive annihilation condition and is source-claimed equivalent to OZDI by JointConsequences.
+2. The generic conditional receiver's historical native pass does not prove CX_PNT_DAI.
+3. The newer Joint* direct route is not covered by that old prefix pass.
+4. canonicalPrincipalMomentData is defined directly by the von-Mangoldt Dirichlet series. It is not yet identified with the external AHVRPrimeMoments/zero-counting source instance.
+5. The canonical GP measure, code-dependent S02 measures, and Mangoldt-weighted μ_Λ are three distinct objects.
+6. Finite GP/HVR Riesz compatibility does not prove relation persistence or relation elimination.
+7. No unconditional OZDI conclusion is claimed.
+
+The correct next target is B-PNT-01/B-PNT-02 as an exact P-functional/Mangoldt-HVR interface, while independently auditing the Joint* direct receiver on the authorized native worker. The substantive analytical goal remains to derive CX_PNT_DAI from explicit upstream assumptions without assuming OZDI or coefficient vanishing.
+
+No source compilation, worker submission, or evidence promotion is claimed by this merged-spine document.
