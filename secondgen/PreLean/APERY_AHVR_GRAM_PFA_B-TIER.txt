@@ -445,3 +445,45 @@ need a fresh source commit and request ID; none is submitted in this PreLean
 step.
 
 Remaining WX endpoints: 7
+
+
+CI REPAIR — SECOND PASS
+-----------------------
+
+A further static review of the actual consumer controller and source modules
+identified these corrections:
+
+1. secondgen/lakefile.toml and lake-manifest.json now declare the same two
+   direct path dependencies: NativeMathlib433 and IrrationalityOperator.
+   This matches the established attack-on-zeta package pattern.
+2. GPFiniteGram.lean has been reduced for C1 to the low-risk core:
+   positive atomic weights, finite moments, finite Gram entries, the
+   sum-of-squares nonnegativity theorem, and Gram symmetry. The redundant
+   diagonal theorem and complex-bilinear pairing symmetry proof were removed
+   from this first compile target; they can be reintroduced after the base
+   module is checked.
+3. BoundaryJetCoefficients.lean now explicitly imports the parent Mixed and
+   Weight modules in addition to Labels, because its declarations reference
+   mixed_eval and weight_iteratedDeriv_zero.
+4. The current PFunctional tangent homogeneity proof is an explicit
+   finite-sum calculation rather than a simp-only scalar rearrangement.
+5. The current PAdmissionNode remains outside the first wave; its module
+   target is C4 after GPFiniteGram and PFunctional pass.
+
+The previous r2 requests are immutable and bind the older source commit
+a3035b337165e7bd4bcc6c0f10f4c41e2d4cd4bb. They do not test these second-pass
+repairs. Fresh r3 requests must bind the new exact main commit after this
+ledger update.
+
+Static review of the consumer controller confirms:
+  - request JSON must contain exactly repository, commit, package, target,
+    worker;
+  - request files must be newly added under requests/<id>.json;
+  - the push to randogelist/test/main is the scheduler trigger;
+  - target syntax +Module.Name:leanArts is accepted;
+  - request IDs are immutable and source-commit-bound.
+
+No workflow status was polled. No compiler execution or evidence promotion
+is claimed.
+
+Remaining WX endpoints: 7
