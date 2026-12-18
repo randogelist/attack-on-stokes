@@ -12,9 +12,10 @@ equivalently all ζ^(m)(2k+1) for k>=1,m>=0.
 
 T0 — ODD_ZETA_DIRICHLET_ENCODING
 a_(k,m)(n)=(-log n)^m/n^(2k+3).
-D(a_(k,m))(s)=ζ^(m)(2k+3+s) on the absolute-convergence half-plane.
-At s=0 this is the desired odd-zeta derivative.
-Status: exact encoding; details of formal analytic continuation remain to be stated.
+D(a_(k,m))(s)=ζ^(m)(2k+3+s). For all k,m>=0 the series converges
+absolutely on Re(s)>-2, so s=0 is inside the common convergence domain;
+no analytic continuation is required for the target values.
+Status: exact encoding.
 
 T1 — PRIME_VECTOR_INDEPENDENCE
 Finite family p -> (-log p)^m/p^(2k+3) is C-linearly independent.
@@ -31,10 +32,12 @@ Status: conditional on exact common domain/transform injectivity details;
 not a numerical-value theorem.
 
 T3 — EVALUATION_CHARACTER_ANALYSIS
-χ_s(f)=Σ f(n)n^(-s), with χ_s(f*g)=χ_s(f)χ_s(g) in its convergence region.
-Continue the finite family to s=0 and identify the value character.
-Status: WX subwork; analytic continuation and all sum interchanges require
-explicit hypotheses.
+On the ℓ¹ Dirichlet-convolution algebra, χ₀(f)=Σ f(n) is a character.
+More generally χ_s is multiplicative on the common half-plane Re(s)>-2
+for the generated finite expressions. Absolute convergence and finite
+Cauchy products justify the identities; s=0 requires no continuation.
+Status: structurally established on paper; detailed formalization is
+supporting work, not the singular obstruction.
 
 T4 — FDSN_OZDI_EVALUATION_FAITHFULNESS
 A polynomial relation among χ_0(a_(k,m)) must force its evaluated
@@ -63,3 +66,22 @@ Lean source closure.
 No compilation or kernel verification of FDSN_OZDI_TRANSFER is claimed.
 
 Remaining WX endpoints: 1
+
+STRUCTURAL RESULT — EVALUATION CHARACTER
+For each generator a_(k,m), sum_n |a_(k,m)(n)| < infinity. The ℓ¹
+arithmetic functions form a Banach algebra under Dirichlet convolution,
+and χ₀(f)=sum_n f(n) is a unital algebra character:
+χ₀(f*g)=χ₀(f)χ₀(g). Also χ₀(a_(k,m))=ζ^(m)(2k+3).
+Thus OZDI is exactly triviality of ker(χ₀) on the Q-subalgebra generated
+by all a_(k,m).
+
+PRIME DERIVATION DESCENT OBSTRUCTION
+For E_p(f)(n)=v_p(n)f(n) and
+D_p(f)(n)=(1+v_p(n))f(pn), absolute convergence gives
+χ₀(D_p f)=χ₀(E_p f).
+But D_p does not preserve ker χ₀ in general: f=δ_p-δ_1 has χ₀(f)=0
+while χ₀(D_p f)=1. Therefore the prime derivations do not automatically
+induce derivations after numerical evaluation. This blocks the naive
+descent argument; it is not a counterexample to OZDI.
+
+Detailed proof: Spine/EVALUATION_CHARACTER_OBSTRUCTION.md.
