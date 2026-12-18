@@ -802,3 +802,473 @@ Active WX endpoints in this joint target: 8.
 A-Tierability ready: NO.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+18. PREINDEXED FRAMEWORK LEAN ENDPOINTS — SOURCE / DECLARATION / EVIDENCE
+================================================================================
+
+Purpose:
+  Index the concrete Lean source endpoints that can feed the OZDI branch.
+  This is a source-navigation and dependency preindex, not a formalization
+  claim. Exact theorem declarations are distinguished from abstract
+  endpoint contracts, B-Tier research dossiers, and proposed adapters.
+
+Evidence vocabulary:
+  SOURCE_DECLARATION:
+    A named declaration was located in the repository source.
+    This does not by itself establish current compilation or kernel audit.
+
+  HISTORICAL_NATIVE_PASS:
+    A worker receipt exists for the exact stated source revision/target.
+    It does not certify later revisions or downstream compositions.
+
+  PREPARED_UNVERIFIED:
+    Lean source/interface exists but no matching current native result
+    was established by this inspection.
+
+  B-TIER_ONLY:
+    Research derivation or dossier exists, but no exact Lean theorem
+    endpoint was located for the required interface.
+
+  OPEN_ADAPTER:
+    A concrete map/identity/transport is still required between
+    source frameworks. Do not replace it with an abstract axiom silently.
+
+18.1 GP — GENERALIZED PRIME GEOMETRY
+
+Research donor:
+  attack-on-zeta/GROSS_ARITHMETIC_BREAKTHROUGH/
+  GROSS_ARITHMETIC_BREAKTHROUGH_B_TIER_v36_COMMON_GP_SOLOBOLO_CARRIER_20261211.txt
+
+Relevant mathematical content recorded:
+  - common GP/SOLOBOLO Hilbert carrier;
+  - unitary transport of the GP positive-measure representation;
+  - common cyclic state and synchronized derivative/gamma readouts;
+  - joint Gram and spectral Wronskian results;
+  - outstanding integer-normalized dual rows and arithmetic/spectral
+    reduced-Wronskian identification.
+
+Lean endpoint index:
+  No exact Lean declaration for the full GP prime-packet -> KING Gram
+  interface was identified in this inspection.
+
+Required OZDI interface:
+  GPPrimePacket
+  GPArithmeticGram
+  gp_packet_to_king_vector
+  gp_king_gram_eq
+
+These are proposed interface names only, not existing declarations.
+
+Status:
+  B-TIER_ONLY for the common-carrier dossier;
+  OPEN_ADAPTER for exact prime-indexed packet/Gram transport.
+
+18.2 KING — FINITE ARITHMETIC / FRONTDOOR KING THEOREM
+
+Source:
+  Irrationality-operator/FRONTDOOR_SPECIALISATION_2/
+  KINGS_THEOREM/KX_FULL_FRONTDOOR_TRANSFER/
+  UNCONDITIONAL_SUB_PACKAGE_MAIN.lean
+
+Exact declaration:
+  NumberTheory.FrontdoorSpecialisation2.Kings
+    .KINGS_THEOREM_unconditional_candidate
+
+Statement shape:
+  KINGS_THEOREM_TARGET K
+
+Historical native evidence recorded by the KING README:
+  source: 3fac855b3e2f7ca139fc0705f389ef75644b4432
+  worker: leaner-e-02
+  run: 48181576671
+  attempt: 1
+  exit: 0
+  build: 3807 jobs
+  exact target: KINGS_THEOREM_unconditional_candidate
+
+Receipt:
+  KX_FULL_FRONTDOOR_TRANSFER/UNCONDITIONAL_WORK_PASS_3fac855b.json
+
+Scope boundary:
+  This is the KING theorem's recorded historical native work pass.
+  It is not a proof of the new GP/KING/SOLOBOLO Gram identification.
+  It does not certify the current DAI joint file or its adapters.
+
+Additional KING/GP/HVR research donor:
+  Irrationality-operator/FRONTDOOR_SPECIALISATION_2/
+  KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/
+  SPECTRAL_ARITHMETIC_DUALITY.md
+
+This is a research/source document; do not treat it as the exact
+unconditional KING theorem module or as an AHVR Gram theorem.
+
+Status:
+  HISTORICAL_NATIVE_PASS for the exact KING target/source above;
+  OPEN_ADAPTER for GP packet/Gram and SOLOBOLO transport.
+
+18.3 GENERALIZED SOLOBOLO — MOMENT / GRAM CARRIER
+
+Concrete Lean donor:
+  LeanCutout/Hilber-Vector-Resolvent-Theory/
+  29249c8ff158e97b20475320323206a29626e3b5/
+  Derivations/BKQR/DefectGramSquare.lean
+
+Exact declarations:
+  NativeSolobolo.Derivations.BKQR.GRAM_DEFECT_NONNEGATIVE
+  NativeSolobolo.Derivations.BKQR.MOMENT_DEFECT_NONNEGATIVE
+
+Additional source-indexed spectral declarations:
+  RH_HilbertLimit.TwoRoutes.MeasureResolvent.iteratedDeriv_resolvent
+  RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent
+  RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent_im_nonpos
+
+Source:
+  LeanCutout/Hilber-Vector-Resolvent-Theory/
+  29249c8ff158e97b20475320323206a29626e3b5/
+  RH_HilbertLimit/TwoRoutes/MeasureResolvent.lean
+
+Source-index status:
+  The PENDING_ENDPOINTS / BRIDGE_SOURCE_INDEX records mark the cited
+  cutout declarations with the source's compiled/cutout status.
+  This preindex does not independently rerun or certify them.
+
+Research donor:
+  GAB v36 common GP/SOLOBOLO carrier (Section 18.1).
+
+Missing OZDI adapters:
+  - exact identification of the GAB common carrier with the
+    NativeSolobolo declarations above;
+  - exact target/seed vector and common shift correspondence;
+  - integer/rational dual-row realization and height bounds;
+  - arithmetic reduced-Wronskian identification.
+
+Status:
+  SOURCE_DECLARATION for the listed moment-defect and resolvent names;
+  OPEN_ADAPTER for the actual GP/KING common-carrier realization.
+
+18.4 FOUR-DIMENSIONAL LAPLACIAN
+
+Mathematical donor recorded in this DAI dossier:
+  Delta_4 = 4*a*d_a^2 + 8*d_a,
+  U(a) = sum_(n>=2) 1/(2*n*(4*n^2+a)),
+  zeta(2*k+3)-1
+    = 8*(-Delta_4)^k U(0)/(k!*(k+1)!).
+
+Lean endpoint preindex:
+  No exact Lean source declaration implementing this radial identity
+  or its positive self-adjoint SOLOBOLO realization was identified
+  in this inspection.
+
+Required future modules/interfaces:
+  DAI/Spine/Laplacian4D.lean
+  radialPotential
+  radialLaplacian4
+  radialLaplacian_zeta_moment
+  positiveMomentRealization4D
+  soloboloMeasure_identification
+
+All names above are proposed, not existing declarations.
+
+Required proof boundaries:
+  - radial domain and regularity under repeated Delta_4;
+  - termwise differentiation and convergence;
+  - exact factorial/constant normalization;
+  - positivity / Stieltjes moment realization;
+  - identification with the actual SOLOBOLO measure.
+
+Toroidal branch:
+  A_4 = -Delta_(T^4)/(4*pi^2), A_4 e_v=|v|^2 e_v.
+  No exact OZDI prime-phase Lean adapter was identified.
+  It remains optional and is not required by the current mandatory
+  radial-moment interface.
+
+Status:
+  B-TIER_ONLY for the recorded radial identity;
+  OPEN_ADAPTER for Lean endpoint and positive operator realization.
+
+18.5 HVR — HILBERT VECTOR RESOLVENT
+
+Abstract endpoint source:
+  langlands-assembly/LanglandsAssembly/NativeEndpoints.lean
+
+Exact endpoint types:
+  HVRPositiveResolvent
+  HVRBernsteinGrowth
+
+Bundled fields in:
+  NativeEndpointBatch:
+    hvrBernstein : HVRBernsteinGrowth
+    hvrResolvent : HVRPositiveResolvent
+
+Additional source declarations:
+  NativeSolobolo.Derivations.BKQR.GRAM_DEFECT_NONNEGATIVE
+  NativeSolobolo.Derivations.BKQR.MOMENT_DEFECT_NONNEGATIVE
+  RH_HilbertLimit.TwoRoutes.MeasureResolvent.resolvent
+  RH_HilbertLimit.TwoRoutes.MeasureResolvent.iteratedDeriv_resolvent
+
+Important limitation:
+  HVRPositiveResolvent is an abstract endpoint contract. It does not
+  automatically identify the actual GP/KING prime-indexed vectors or
+  the principal AHVR character response. A family-level intertwiner
+  and faithful cyclic-vector identification are required.
+
+Status:
+  SOURCE_DECLARATION for abstract HVR contracts and cited resolvent
+  declarations;
+  OPEN_ADAPTER for the OZDI-specific common-carrier transport.
+
+18.6 AHVR — ARITHMETIC HILBERT VECTOR RESOLVENT
+
+Abstract endpoint source:
+  langlands-assembly/LanglandsAssembly/NativeEndpoints.lean
+
+Exact endpoint type:
+  PrincipalAHVR
+
+Bundled field:
+  NativeEndpointBatch.principalAHVR : PrincipalAHVR
+
+Related source declaration:
+  principal_character_ahvr
+
+Source donor:
+  attack-on-zeta/axioms/upstream/A-Tierable-Axioms.txt
+  and the corresponding langlands-assembly endpoint source.
+
+Scope boundary:
+  PrincipalAHVR is a principal-channel abstract spectral/determinant
+  contract. It is not by itself a proof that every GP/SOLOBOLO prime
+  packet is represented by that channel.
+
+Required OZDI adapter:
+  common SOLOBOLO cyclic state
+    -> actual principal arithmetic/character vector
+    -> exact principal AHVR response and normalization.
+
+Status:
+  SOURCE_DECLARATION for the abstract endpoint and principal witness;
+  OPEN_ADAPTER for common-carrier / arithmetic-family identification.
+
+18.7 AHVRPNT — PRIME-POWER RECONSTRUCTION
+
+Exact source revision:
+  AHVRPNT@03d04eadf1a3f54943ee2020a54492f552deaab7
+
+Source root:
+  LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/
+
+Relevant modules and exact declarations:
+
+  AHVRPrimeArithmetic.lean:
+    AHVR.PrimeReconstruction.primeSum_measurable
+    AHVR.PrimeReconstruction.twistCoeff_eq_zero_of_not_isPrimePow
+    AHVR.PrimeReconstruction.width_tendsto_zero
+
+  AHVRPrimeBoundary.lean:
+    AHVR.PrimeReconstruction.boundaryPrimeEstimate_of_characterPNT
+    AHVR.zeroCountingMeasure_from_primePowers_of_characterPNT
+
+  AHVRPrimeMoments.lean:
+    AHVR.PrimeReconstruction.hasSum_primePowerMoment
+    AHVR.PrimeReconstruction.primePowerMoment_summable_norm
+    AHVR.PrimeReconstruction.eulerGerm_iteratedDeriv_eq_primePowerMoment
+    AHVR.PrimeReconstruction.hasSum_primeMomentResponse
+    AHVR.PrimeReconstruction.primeMomentResponse_eq_taylorResponse
+    AHVR.principal_zeroCountingMeasure_from_primePowerMoments
+    AHVR.principal_zeroCountingMeasure_from_continuedPrimePowers
+
+Principal theorem scope:
+  For every fixed f in C_c(R,R), the principal weighted prime-moment
+  statistic converges to the principal zero statistic.
+
+General character theorem scope:
+  zeroCountingMeasure_from_primePowerMoments consumes an explicit
+  ArithmeticHilbertVectorResolvent hypothesis.
+
+Evidence:
+  The repository's AHVRPNT endpoint packet and endpoint-axioms index
+  record the named declarations and their axiom summaries. The exact
+  source pin is preserved above. This is not a new DAI/OZDI build.
+
+Critical limitations:
+  - fixed-test weak convergence is not P-dependent moving-test control;
+  - von-Mangoldt support is prime powers, whereas H_P has all-natural
+    square-pole coefficients;
+  - no P-gradient-specific test-functional identity is supplied by
+    the principal weak-convergence theorem alone;
+  - no relation-sensitive P-boundary boundedness follows automatically.
+
+Status:
+  SOURCE_DECLARATION for the pinned AHVRPNT results;
+  OPEN_ADAPTER for shifted P-gradient response and canonical
+  P-functional boundary transfer.
+
+18.8 FDSN / PRIME-DERIVATION / PRIME-ROW RECEIVERS
+
+Generic arithmetic source:
+  Irrationality-operator/FDSN_ARITHMETICS/
+
+Relevant source files:
+  Spine/PrimeDerivations.lean
+  Spine/ArithmeticCriterion.lean
+  Spine/FDSP2Application.lean
+  PRELEAN_AUDIT.md
+
+Relevant declarations recorded by the FDSN source index:
+  FDSN_ARITHMETICS_PRIME_DERIVATION
+  primeDerivation_leibniz
+  primeDerivation_extract
+  FDSN_ARITHMETICS_PRIME_CRITERION
+  FDSN_ARITHMETICS_FDSP2_PRIME_ROWS
+
+OZDI-specific prime lift:
+  Irrationality-operator/FDSN_OZDI_PRIME_LIFT/
+
+Exact declarations:
+  FDSNOZDIPrimeLift.primeDerivation_gradient_extract
+  FDSNOZDIPrimeLift.ozdiArithmeticRow_at_prime
+  FDSNOZDIPrimeLift.coefficient_at_prime_predecessor
+  FDSNOZDIPrimeLift.primeDerivation_eq_ozdiCoefficient
+  FDSNOZDIPrimeLift.exists_prime_derivation_detects_gradient
+
+Key identity:
+  D_p(G_P)(1) = b_P(p-1).
+
+Evidence boundary:
+  FDSN_ARITHMETICS/PRELEAN_AUDIT.md and
+  FDSN_OZDI_PRIME_LIFT/PRELEAN_AUDIT.md record native execution
+  as NOT PERFORMED / UNKNOWN for the inspected prepared source.
+  Treat the declarations as source candidates until matching worker
+  receipts and exact source revisions are reconciled.
+
+The OZDI prime-row route is not required by the canonical natural-index
+P-functional equivalence if the latter is used directly. Keep it as a
+separate arithmetic receiver/provider and do not silently substitute
+prime-only recovery for all-natural-index P-functional recovery.
+
+18.9 CANONICAL OZDI / P-ADMISSION RECEIVER
+
+Canonical source:
+  BKQRH_OZI/CX_01_OZDI/
+
+Relevant modules:
+  Spine/S00_Native.lean
+  Spine/S01_MinimalRelation.lean
+  Spine/S02_DirichletGradient.lean
+  Spine/S02a_Summability.lean
+  Spine/S02b_Separation.lean
+  Spine/S03_LocalFunctional.lean
+  Spine/S04b_PointwiseKernel.lean
+  Spine/S04c_KernelAssembly.lean
+  Spine/S04d_BoundaryBridge.lean
+  Spine/S04_MomentRecovery.lean
+  Spine/R05_FunctionalAnnihilation.lean
+
+Relevant declarations indexed by the FDSN_OZDI_TRANSFER source dossier:
+  OZDI.Statement
+  Relation
+  coefficient
+  PFunctional
+  FunctionalAnnihilation
+  BoundaryBounded
+  annihilation_of_ozdi
+  rigidity_of_annihilation
+  bounded_of_rigidity
+  coefficient_zero_of_bounded
+  separation_derived
+  summability_derived
+  boundary_estimate_derived
+
+Structural receiver:
+  FunctionalAnnihilation <-> OZDI.Statement,
+  subject to the exact source theorem and evidence scope.
+
+FDSN prime-lift receiver:
+  FDSNOZDIPrimeLift.primeDerivation_eq_ozdiCoefficient
+  and the conditional equivalence source in
+  Irrationality-operator/FDSN_OZDI_PRIME_LIFT/Equivalence.lean.
+
+PreLean analytical-arithmetic receiver:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/
+  Framework/MomentPrimeRecovery.lean:
+    dirichletCoeff_zero_of_single_relation_moment_admission
+    coefficient_zero_at_prime_of_relation_moment_admission
+    ozdi_of_relation_moment_admission
+
+  Framework/CXArithmeticRemainders.lean:
+    canonicalMomentReconstruction
+    cx_classicalRH
+    cx_rh_to_canonical_moment_annihilation
+    cx_ozdi_prime_rows_independent
+
+  Framework/AnalyticalArithmeticClosure.lean:
+    RHQQRHToPFA / RHToPFA interface (prepared source; inspect exact
+    current declaration before formal integration).
+
+Important status distinction:
+  - the historical OZDI/PFA structural work-pass receipt applies only
+    to its exact recorded source commit;
+  - later expanded or corrected PreLean modules are PREPARED /
+    UNVERIFIED unless a matching current receipt exists;
+  - explicit CX remainders remain assumptions, not proofs;
+  - the central RH -> PFA / relation-sensitive admission theorem
+    remains open.
+
+18.10 PREINDEX SUMMARY — EXACT ENDPOINTS VERSUS OPEN ADAPTERS
+
+| Framework | Exact Lean/source endpoint located | OZDI interface status |
+|---|---|---|
+| GP | No exact common prime-packet Gram declaration located; GAB v36 B-Tier donor | B-Tier only / adapter open |
+| KING | KINGS_THEOREM_unconditional_candidate | Historical native pass for exact pinned source; GP/SOLOBOLO adapter open |
+| SOLOBOLO | GRAM_DEFECT_NONNEGATIVE; MOMENT_DEFECT_NONNEGATIVE | Source declarations; common-carrier adapter open |
+| 4D Laplacian | No exact radial Laplacian Lean declaration located | B-Tier only / positive realization open |
+| HVR | HVRPositiveResolvent; HVRBernsteinGrowth; MeasureResolvent.resolvent | Abstract/source declarations; family adapter open |
+| AHVR | PrincipalAHVR; principal_character_ahvr | Abstract principal endpoint; arithmetic-family adapter open |
+| AHVRPNT | principal_zeroCountingMeasure_from_primePowerMoments; prime-power moment identities | Pinned source donor; P-gradient/P-boundary adapter open |
+| FDSN | prime derivation, criterion and selected prime-row declarations | Source candidates; native status requires receipt reconciliation |
+| P-admission/OZDI | PFunctional, FunctionalAnnihilation, BoundaryBounded and structural receiver | Historical receiver evidence is source-specific; current composition pending reconciliation |
+
+No endpoint is marked AX/BX solely because it appears in this table.
+This table is a navigation index and must be read with the source and
+evidence boundaries in each subsection.
+
+================================================================================
+19. NEXT SOURCE-INSPECTION ORDER
+================================================================================
+
+Before any A-Tier preparation, inspect in this order:
+
+1. KING exact source and its matching historical receipt.
+2. GAB v36 common carrier and the actual SOLOBOLO Lean cutout declarations.
+3. HVR abstract endpoint definitions and resolvent source.
+4. PrincipalAHVR and principal_character_ahvr exact definitions.
+5. Pinned AHVRPNT source closure, including its external dependency
+   revision and package-import requirements.
+6. Canonical OZDI/PFA source declarations and current receipt.
+7. FDSN prime-lift and selected FDSP2 row adapter only if the chosen
+   OZDI route actually needs them.
+8. 4D radial Laplacian: first locate/prepare the exact source theorem,
+   then prove the positive moment realization; do not assume it.
+
+The minimal logical terminal remains:
+  Relation(P) -> PFunctional(P,z)=0
+  -> FunctionalAnnihilation
+  -> OZDI.
+
+The full GP/KING/SOLOBOLO/4D/HVR/AHVR/AHVRPNT chain is the proposed
+constructive provider route for the missing relation-sensitive input.
+It is not an extra list of axioms and it is not yet a proved chain.
+
+================================================================================
+19A. B-TIER STATUS AFTER PREINDEX
+================================================================================
+
+The preindex adds source navigation and declaration names only.
+It closes no mathematical WX endpoint and creates no Lean verification.
+
+Active WX endpoints remain the eight entries in Section 14:
+  8.
+
+Remaining WX endpoints: 8
