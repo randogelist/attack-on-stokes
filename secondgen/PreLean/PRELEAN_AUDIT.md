@@ -278,3 +278,9 @@ Apéry-normalized GP measure. The finite code now uses the weighted measure
 directly. The infinite moment and zeta-derivative passage remains unformalized.
 
 Remaining WX endpoints: 9
+
+
+The canonical finite source uses the negative-log feature
+`(-log(n+1))^m/(n+1)^(2k)` with atomic weight `(n+1)^(-3)`.
+This convention makes the moment and Gram identities equal to the
+corresponding zeta derivatives without an extra sign.
