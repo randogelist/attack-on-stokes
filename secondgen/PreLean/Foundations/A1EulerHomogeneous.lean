@@ -12,7 +12,6 @@ namespace Secondgen.Foundations.A1
 
 open MvPolynomial
 
-/-- Euler's identity for a homogeneous multivariate polynomial. -/
 theorem euler_homogeneous
     {R σ : Type*} [CommSemiring R] [Fintype σ]
     (p : MvPolynomial σ R) (d : ℕ)
@@ -20,13 +19,11 @@ theorem euler_homogeneous
     (∑ i : σ, X i * pderiv i p) = d • p :=
   hp.sum_X_mul_pderiv
 
-/-- The correct general-polynomial target: each homogeneous component
-is weighted by its own degree. The component decomposition API is to
-be selected in the implementation pass. -/
+/-- General-polynomial graded Euler decomposition target. -/
 def GradedEulerTarget {R σ : Type*} [CommSemiring R] [Fintype σ]
     (p : MvPolynomial σ R) : Prop :=
   ∃ components : ℕ → MvPolynomial σ R,
-    (∀ d, components d = 0 for d > p.totalDegree) ∧
+    (∀ d, p.totalDegree < d → components d = 0) ∧
     p = ∑ d ∈ Finset.range (p.totalDegree + 1), components d
 
 end Secondgen.Foundations.A1
