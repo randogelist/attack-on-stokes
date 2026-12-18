@@ -15,7 +15,7 @@ jet labels.
 
 This is an intermediate target. It is not the universal classical
 Schanuel statement and makes no numerical specialization claim.
--/ 
+-/
 
 noncomputable section
 
@@ -42,7 +42,6 @@ theorem FDSN_ARITHMETICS_FINITE_RELATIVE_RANK
     (fraction_independent ω (family_independent ω hb c.property)).comp k hk
   have hcard := AlgebraicIndependent.cardinalMk_le_trdeg hAI
   simpa [Cardinal.mk_fin] using hcard
-
 
 end NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics
 
