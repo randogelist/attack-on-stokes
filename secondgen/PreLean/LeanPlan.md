@@ -50,3 +50,24 @@ Author only after static import inspection:
 The first batch should establish definitions and elementary GP identities.
 Do not include AHVRPNT, QQRH, KING/Royal Court, or global closure in the
 initial compile target.
+
+## Source now present
+
+- `Spine/Arithmetic/GPFiniteGram.lean`
+- `Spine/Arithmetic/AperyAnchor.lean`
+- `Spine/Admission/PFunctional.lean`
+
+The P-functional module follows the repository's existing
+`MvPolynomial.aeval` / `MvPolynomial.pderiv` pattern. It defines the relation
+ideal as the kernel of evaluation and the finite tangent functional. It does
+not prove that the relation ideal is zero or that the functional separates
+tangent directions.
+
+## Next derivation batch
+
+1. Prove the finite Gram matrix expansion and relate it to the sum-of-squares
+   feature-map quadratic.
+2. Define the FDSP2 boundary adapter only after the parent coefficient
+   indexing and the zero-parameter domain are explicitly reconciled.
+3. Add a finite-coordinate P-admission data structure; do not claim universal
+   coverage merely from defining an evaluation map.
