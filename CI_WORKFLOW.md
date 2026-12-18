@@ -8,6 +8,11 @@ machine-readable operational authority is [`ci/workflow.json`](ci/workflow.json)
 The private `randogelist/test/main` repository is the sole scheduler-facing
 route for new Lean work; this research repository publishes source only.
 
+For the foundational A-Tier batch, the lightweight request-planning job on the
+private scheduler is routed to `leaner-e-01`. It performs Python request
+validation and selection only; each immutable request still binds its own
+native build to the explicitly assigned worker and exact source commit.
+
 ## Exact MMSM target
 
 The consolidated B-Tier source package is:
