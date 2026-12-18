@@ -32,3 +32,20 @@ requires native compilation and axiom inspection.
 
 The library is opt-in in BKQRH_OZI/lakefile.toml. The default
 target is unchanged. No RH premise is used.
+
+
+## PreLean assembly
+
+The package now includes:
+- AdmissionCheck.lean for declaration and axiom checks;
+- PRELEAN_AUDIT.md for source/dependency review and the native admission target;
+- an explicit BigOperators scope in PrimeLift.lean.
+
+Lake registers AdmissionCheck in the opt-in FDSN_OZDI_PRIME_LIFT
+library. The native target is:
+
+  +FDSN_OZDI_PRIME_LIFT.AdmissionCheck:leanArts
+
+Intended worker: leaner-e-01.
+Status: PRELEAN_STATIC_REVIEWED_UNCOMPILED. No compilation request
+has yet been submitted for this package revision.
