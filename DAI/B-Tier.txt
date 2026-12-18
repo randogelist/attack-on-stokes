@@ -13701,3 +13701,167 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+119. CORRECTION AND EXACT FDSP2 ADAPTER — PRIME-INDEXED LOCAL EULER RESPONSE
+================================================================================
+
+This section corrects the scope of Section 118. A finite set of
+fixed local Euler factors gives a finite-dimensional jet-control
+matrix, but it is not itself a prime-indexed sequence of FDSP2
+modes. To use FDSP2's prime-boundary theorem, the local prime must
+be the running index n.
+
+119.1 RUNNING-PRIME LOCAL EULER VARIATION
+
+For each prime p define:
+  g_p(s)=log(1-p^(-s)),
+  delta_p(k,m)=d^m/ds^m [zeta(s)g_p(s)]_(s=s_k),
+  s_k=2k+3.
+
+This is the first variation of:
+  zeta_(p,epsilon)(s)=zeta(s)(1-p^(-s))^epsilon
+at epsilon=0.
+
+For fixed k,m, expand:
+  g_p(s)=-sum_(r>=1)p^(-rs)/r.
+
+Then:
+  delta_p(k,m)
+    =sum_(j=0)^m binom(m,j)zeta^(m-j)(s_k)
+       * sum_(r>=1)(-1)^(j+1)r^(j-1)
+          (-log p)^j p^(-r s_k),
+with the m=0 inner coefficient interpreted as -1/r.
+
+Equivalently, after collecting:
+  delta_p(k,m)
+    =sum_(r>=1)p^(-r s_k)
+       * polynomial_(k,m,r)(log p),
+where the polynomial degree is at most m.
+
+For the evaluated P-gradient define:
+  W_P(p)=sum_(k,m in I)a_(k,m)(P)delta_p(k,m).
+
+This is a prime-indexed sequence.
+
+119.2 LEADING FINITE MODE SLICE
+
+Let:
+  k0=min{k: some a_(k,m)(P)!=0},
+  M0=max{m:a_(k0,m)(P)!=0}.
+
+The r=1 term in the k0 block is:
+  p^(-s_k0) Q_(P,k0)(log p),
+where Q is a polynomial of degree M0 and its leading coefficient
+is:
+  (-1)^(M0+1) zeta(s_k0)a_(k0,M0)(P),
+which is nonzero for a hypothetical minimal relation.
+
+All remaining contributions have strictly larger real exponent:
+  - r>=2 in the k0 block have exponent r*s_k0>=2s_k0;
+  - r=1 in later k-blocks have exponent s_k>s_k0;
+  - r>=2 in later blocks have still larger exponents.
+
+Since I is finite and s_k>=3, there is a positive gap:
+  delta=min(s_k0, min_(k>k0)(s_k-s_k0))>0
+over the nonempty set of later blocks, with the second minimum
+omitted if no later block occurs.
+
+Thus:
+  W_P(p)
+    =p^(-s_k0)Q_(P,k0)(log p)
+      +O_P(p^(-(s_k0+delta))(log p)^M)
+along primes p->infinity.
+
+This is a finite leading FDSP2 mode slice plus a controlled
+higher-exponent remainder. The prime-power tail is not silently
+discarded; it is included in the stated error.
+
+119.3 FDSP2 MODE-SEPARATION ADAPTER
+
+The finite leading mode set is:
+  S0={(s_k0,j):0<=j<=M0},
+with coefficients the coefficients of Q_(P,k0).
+
+Its real exponent is s_k0 and its logarithmic order is at most M0.
+The Section 119.2 remainder, after scaling by:
+  p^s_k0/(-log p)^M0,
+tends to zero.
+
+Therefore the exact FDSP2 mode-slicing lemma applies to the
+leading finite mode set, with the prime-power and later-block
+contributions absorbed into the vanishing remainder.
+
+If an independent provider establishes:
+  p^s_k0/(-log p)^M0 * W_P(p) -> 0
+along primes in one fixed unit residue class modulo q,
+then the leading normalized polynomial coefficient must vanish.
+In particular:
+  zeta(s_k0)a_(k0,M0)(P)=0,
+hence:
+  a_(k0,M0)(P)=0.
+
+This contradicts the definition of M0.
+
+For the full FDSP2 modes_vanish theorem, which concludes every
+coefficient in a finite mode set, one must provide its stated
+all-cutoff/all-log-order normalized vanishing hypotheses. The
+single leading-scale estimate above only extracts the top
+coefficient. To remove the entire first block, repeat the argument
+after subtracting the top mode, or supply all required scales.
+
+119.4 WHAT THE LOCAL EULER DEFORMATION CONTRIBUTES
+
+The exact finite-prime controllability of Section 118 and the
+running-prime asymptotic of this section are complementary:
+
+  Section 118:
+    finitely many fixed primes -> arbitrary finite jet direction.
+
+  Section 119:
+    one running prime p -> an asymptotic FDSP2 mode family.
+
+The first gives finite-dimensional surjectivity.
+The second gives a prime-indexed sequence compatible with the
+FDSP2 mode-slicing framework.
+
+Neither says that P(Z)=0 forces W_P(p) to vanish. The deformation
+is transverse, and the required prime-boundary vanishing remains
+an independent analytical admission.
+
+119.5 TEN-OBLIGATION SUBSPINE — RUNNING-PRIME FDSP2 ADAPTER
+
+119.5.01 Define g_p(s) for the running prime p.
+119.5.02 Differentiate the local Euler logarithm series.
+119.5.03 Define the zeta-jet first variation delta_p(k,m).
+119.5.04 Form W_P(p) by pairing with the evaluated gradient.
+119.5.05 Expand all local prime-power terms r>=1.
+119.5.06 Isolate the r=1, least-k block as a finite logarithmic mode sum.
+119.5.07 Prove a positive exponent gap for every remaining term.
+119.5.08 Show the scaled remainder tends to zero.
+119.5.09 Apply FDSP2 mode slicing / prime-frequency extraction to a
+         supplied normalized prime-boundary vanishing estimate.
+119.5.10 Keep the relation-to-W_P-vanishing provider open.
+
+119.6 STATUS
+
+Derived on paper:
+  - correction of the fixed-prime versus running-prime distinction;
+  - exact running-prime first-variation sequence;
+  - finite leading mode slice and higher-exponent remainder;
+  - conditional FDSP2 leading-coefficient extraction;
+  - exact separation of controllability from relation-sensitive admission.
+
+Open:
+  - prove normalized W_P(p) vanishing from P(Z)=0 and an independent
+    RH/Dedekind/AHVR/GP input;
+  - full all-mode FDSP2 vanishing if the complete gradient block is
+    to be recovered in one application;
+  - Lean adapter and source-level verification.
+
+No relation-preserving deformation or OZDI conclusion is claimed.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
