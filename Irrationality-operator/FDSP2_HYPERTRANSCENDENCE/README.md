@@ -57,8 +57,19 @@ The code uses `AlgebraicIndependent` on all derivative labels. It does not asser
 The second static review traced the local import graph and the nine existing project modules used by the package. It checked the direct Mathlib source paths and looked for proof placeholders in the proposed source. The review made finite-sum arguments and coefficient bounds explicit. It also replaced a comparison with the zero series by Mathlib's direct eventual-zero criterion in [Realization.lean](Spine/Realization.lean). Only a future authorized Lean check can establish whether the proof terms elaborate.
 
 
-## Downstream bridge: PARTIAL_SCHANUEL
+## Role in the classical SCHANUEL program
 
-The separate package [PARTIAL_SCHANUEL](../PARTIAL_SCHANUEL/README.md) uses the zero-order, fixed-dilation subfamily of the FDSP₂ jet labels along a logarithmic branch-shift orbit. Its base identities, Ax differential-Schanuel step, common-domain argument, generic numerical specialization, and formalization obligations are recorded in that package.
+This package is a structured functional-independence source that may support
+the universal classical SCHANUEL research program through a separately proved
+adapter. It does not itself establish the numerical Schanuel inequality for
+arbitrary complex tuples.
 
-The proposed numerical conclusion is restricted to the FDSP₂-generated values. It does not assert classical Schanuel for arbitrary complex tuples. This downstream package does not alter the FDSP₂ theorem or promote this source candidate's evidence status.
+The restricted zero-order branch-shift application is maintained separately
+in [PARTIAL_SCHANUEL](../PARTIAL_SCHANUEL/README.md). That application has its
+own Ax and specialization obligations and is not a prerequisite for the
+universal theorem. The continuum-dilation declaration supplies a continuum
+indexed family over the coefficient field; it is not a surjectivity or
+arbitrary-tuple realization theorem.
+
+Source and proof-candidate status remain as recorded above. No evidence is
+promoted by this downstream use.
