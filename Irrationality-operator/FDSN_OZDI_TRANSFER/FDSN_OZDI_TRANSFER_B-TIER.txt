@@ -1356,3 +1356,107 @@ or the parent RH-to-PFA relation-sensitive annihilation theorem.
 
 Parent status remains:
   Remaining WX endpoints: 1
+
+
+================================================================================
+NATIVE PRELEAN / CI CORRECTION — CANONICAL PARENT ROUTE
+================================================================================
+
+Correction:
+  The experimental PNT-DAI moment/prime-row child is not the active
+  parent CI target. Its earlier failed dependency chain
+  (AHVRMomentInterchange / PrimeLift, including the transitive sorryAx
+  warning) is retained as an isolated research branch and is not
+  pulled into the canonical parent build.
+
+Canonical parent target:
+  OZDI_ANALYTICAL_ARITHMETIC_CLOSURE
+
+Corrected source spine:
+  Classical RH
+    <-> CofinalSlopeQQRH
+    -> RHQQRHToPFA
+    <-> RHToPFA
+    <-> RHToOZDI via the existing structural receiver.
+
+The exact pinned RemoteQQRH source theorem is:
+  RHMaster.rh_iff_cofinalSlopeQQRH
+
+The existing natural-index structural receiver is:
+  FDSNOZDITransfer.PreLean.ozdi_iff_functionalAnnihilation
+
+The one remaining parent WX is the relation-sensitive analytical
+transfer:
+  RH + its derived cofinal-QQRH representation
+    -> FunctionalAnnihilation.
+
+Source-level conditional capstones do not prove this transfer and do
+not assume OZDI.
+
+Lake registration published:
+  BKQRH_OZI/lakefile.toml
+  opt-in library: OZDIAnalyticalArithmeticClosure
+  root:
+    FDSN_OZDI_TRANSFER.PreLean.Framework.AdmissionCheck
+
+The new opt-in library explicitly includes only:
+  StructuralEquivalence
+  RHInterface
+  SelectedAXInputs
+  PreLean.main
+  AX_main
+  AnalyticalArithmeticClosure
+  Framework.main
+  Framework.AdmissionCheck
+
+It deliberately excludes:
+  AHVRMomentInterchange
+  PrimeLift
+  PNTDAIConditionalClosure
+  FDSP2 prime-row adapters.
+
+DefaultTargets remain unchanged.
+
+Native worker request:
+  request id:
+    ozdi-analytical-arithmetic-e01-20261218
+  scheduler:
+    randogelist/test/main
+  request path:
+    requests/ozdi-analytical-arithmetic-e01-20261218.json
+  scheduler publication commit:
+    4ff1ca7b4786ee9c21519feb0e973e9a115f58f6
+  source repository:
+    randogelist/attack-on-stokes
+  source commit:
+    a1e57e4ad00b496105624e1f869ab78cd31a2f1d
+  package:
+    BKQRH_OZI
+  target:
+    +FDSN_OZDI_TRANSFER.PreLean.Framework.AdmissionCheck:leanArts
+  assigned worker:
+    leaner-e-01
+
+Request readback matched the exact five-field immutable binding.
+
+One-shot workflow lookup after publication returned no run:
+  SUBMITTED: publication acknowledged;
+  QUEUED: not observed;
+  RUNNING: not observed;
+  FINISHED: not observed;
+  compiler exit: UNKNOWN;
+  axiom audit: UNKNOWN.
+
+No CI polling, local Lean/Lake/kernel execution, retry, or restart
+was performed. The next valid evidence is a request-bound native
+worker observation or matching workflow result.
+
+Evidence boundary:
+  The historical structural work-pass receipt remains tied to its
+  exact earlier commit and target. The current expanded parent target
+  has not yet been compiled. The new request is a native work-check,
+  not final certification, database admission, theorem-binary
+  publication, or proof of the RH-to-PFA implication.
+
+Parent WX register is unchanged:
+  Remaining WX endpoints: 1
