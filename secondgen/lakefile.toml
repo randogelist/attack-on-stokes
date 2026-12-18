@@ -11,6 +11,7 @@ path = "../LeanCutout/NativeMathlib/Mathlib433"
 name = "IrrationalityOperator"
 path = "../Irrationality-operator"
 
+# Stable first-wave foundation only.
 [[lean_lib]]
 name = "SecondgenPreLean"
 roots = []
@@ -18,7 +19,21 @@ globs = [
   "PreLean.Spine.Arithmetic.GPFiniteGram",
   "PreLean.Spine.Arithmetic.AperyAnchor",
   "PreLean.Spine.Admission.PFunctional",
+]
+
+# Dependent admission node is opt-in and built only after C1 and C3.
+[[lean_lib]]
+name = "SecondgenAdmissionNode"
+roots = []
+globs = [
   "PreLean.Spine.Admission.PAdmissionNode",
+]
+
+# FDSP2 adapters are isolated from the default foundation build.
+[[lean_lib]]
+name = "SecondgenFDSP"
+roots = []
+globs = [
   "PreLean.Spine.FDSP.BoundaryJetCoefficients",
   "PreLean.Spine.FDSP.SourceAdapter",
 ]
