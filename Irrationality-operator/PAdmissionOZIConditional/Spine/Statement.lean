@@ -72,7 +72,9 @@ theorem transcendence_implies_OZI
       simp
     have hcR : (c : ℝ) ≠ 0 := by
       exact_mod_cast hc
-    simpa [oddZetaEval] using hcR
+    have hceval : (c : ℝ) = 0 := by
+      simpa [oddZetaEval] using heval
+    exact hcR hceval
 
 /-- The polynomial-kernel criterion is the standard algebraic-independence criterion. -/
 theorem oddZetaValueOZI_iff_algebraicIndependence :
