@@ -1,4 +1,4 @@
-import FDSP2_HYPERTRANSCENDENCE
+import FDSP2_HYPERTRANSCENDENCE.main
 
 /-!
 # FDSP2 ordinary AX donor for OZDI PreLean
