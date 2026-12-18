@@ -95,8 +95,9 @@ theorem fdsnOddJet_value_eq_weighted_LSeries
       LSeries
         (twistedCoeff untwisted (weightFunction b c.val)
           ((2*k+3 : ℕ) : ℂ) (t₀ : ℂ) m 0) 0 := by
+  have hnat : 1 < 2*k+3 := by omega
   have hs : 1 < ((0 : ℂ) + ((2*k+3 : ℕ) : ℂ)).re := by
-    norm_num
+    simpa using_mod_cast hnat
   simpa [jetValue, fdsnOddJetSlice] using
     (mixed_eval untwisted (weight_entire hb c.property)
       ((2*k+3 : ℕ) : ℂ) (t₀ : ℂ) m 0 (s := 0) hs)
