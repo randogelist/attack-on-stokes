@@ -14064,3 +14064,163 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+122. MOVING-POLYNOMIAL CYCLOTOMIC TRANSPORT — WHY PRINCIPAL-FACTOR RELATIONS DO NOT IMPLY FIXED-P RELATION PERSISTENCE
+================================================================================
+
+This section resolves a subtle point in the proposed cyclotomic
+Euler-factor attachment.
+
+The principal-character jet transformation preserves the numerical
+relation only because the polynomial itself is transported with
+the Euler factor. It does not imply that the original fixed
+polynomial remains zero under a local Euler deformation.
+
+122.1 CONTINUOUS EULER-FACTOR CHART
+
+For real x>1 define:
+  E_x(s)=1-x^(-s),
+  Y_(x,k,m)=d^m/ds^m [E_x(s)zeta(s)]_(s=s_k),
+  s_k=2k+3.
+
+Since E_x(s_k)>0, the finite jet map:
+  T_x: Z_(k,m) -> Y_(x,k,m)
+is lower triangular in each k-block, with diagonal E_x(s_k).
+Hence T_x is invertible and depends smoothly/real-analytically on x.
+
+For a fixed finite polynomial P in the Z-coordinates define the
+moving polynomial:
+  Q_x(Y)=P(T_x^(-1)Y).
+
+Then, identically in x:
+  Q_x(Y_x)=P(Z).
+
+In particular, if P(Z)=0:
+  Q_x(Y_x)=0 for every x>1.
+
+This is an exact family of principal-factor relations.
+
+122.2 DIFFERENTIATING THE MOVING RELATION
+
+Differentiate:
+  Q_x(Y_x)=P(Z).
+
+The chain rule gives:
+  (partial_x Q_x)(Y_x)
+    +sum_(k,m)(partial_(k,m)Q_x)(Y_x)
+          * partial_x Y_(x,k,m)
+  =0.
+
+The second term is the gradient pairing with the local Euler
+deformation direction. It is not zero in general.
+
+The first term is the derivative of the polynomial coefficients
+under the changing coordinate chart. It cancels the second term
+exactly.
+
+Thus:
+  Q_x(Y_x)=0 for every x
+does NOT imply:
+  grad(Q_x)(Y_x) dot Y_x'=0
+when Q_x itself depends on x.
+
+The fixed-polynomial transversality theorem of Sections 118–121
+is fully compatible with the moving-polynomial cyclotomic relation.
+
+122.3 FIXED POLYNOMIAL VERSUS MOVING POLYNOMIAL
+
+There are two distinct assertions:
+
+(A) Fixed-polynomial persistence:
+  P(Y_x)=0 for all x in an interval.
+
+Differentiating gives:
+  grad(P)(Y_x) dot Y_x'=0.
+
+If the Euler jet directions span the finite coordinate space,
+this forces grad(P)(Y_x)=0 and contradicts minimality.
+
+(B) Moving-polynomial transport:
+  Q_x(Y_x)=0, where Q_x=P o T_x^(-1).
+
+This is true by coordinate change for every P, including relations
+of any degree. It gives no fixed-polynomial tangency condition.
+
+The principal character identity L(s,chi_0 mod q)=E_q(s)zeta(s)
+provides (B), not (A).
+
+Therefore cyclotomic Dedekind factorization alone cannot be used
+to infer that the original P persists under Euler-factor deletion.
+
+122.4 WHAT A VALID DEDekIND BRIDGE MUST ADD
+
+A useful new theorem would have to freeze a polynomial or a
+coefficient functional independently of x. For example:
+  - prove that one fixed polynomial P vanishes on Y_x for an
+    infinite set of x with an accumulation point;
+  - prove an independent arithmetic identity identifying Q_x
+    with a single x-independent polynomial;
+  - prove a fixed linear functional on the character jet family
+    whose value is forced to vanish by a relation P(Z)=0.
+
+The ordinary principal-character transport does none of these:
+Q_x changes with x, and its coefficient field also changes through
+the derivatives of E_x at s_k.
+
+A finite collection of isolated integer moduli x=p likewise
+does not supply an accumulation point for a fixed polynomial.
+
+122.5 CONSEQUENCE FOR THE DEDekIND RH PROGRAM
+
+Dedekind RH controls the zero locations of:
+  zeta_K(s)=product_chi L(s,chi).
+
+The principal factor relation is a moving-coordinate identity.
+The nonprincipal factors provide additional spectral data, but
+there is no proved fixed-polynomial identity coupling them to P(Z).
+
+Thus the remaining bridge is not simply:
+  Dedekind RH -> Euler-factor relation persistence.
+
+It is:
+  Dedekind RH + a new fixed-observable arithmetic identity
+    -> relation-sensitive cancellation in the P-gradient response.
+
+Without that extra identity, the RH zero locations do not constrain
+the moving polynomial derivative term in 122.2.
+
+122.6 TEN-OBLIGATION SUBSPINE — MOVING-POLYNOMIAL DIFFERENTIATION
+
+122.6.01 Define E_x(s)=1-x^(-s) for x>1.
+122.6.02 Define the finite jet chart T_x and prove invertibility.
+122.6.03 Define Q_x=P o T_x^(-1).
+122.6.04 Verify Q_x(Y_x)=P(Z) identically.
+122.6.05 Differentiate the identity in x.
+122.6.06 Separate the polynomial-coefficient derivative from the jet variation.
+122.6.07 Show exact cancellation in the moving relation.
+122.6.08 Contrast with fixed-polynomial tangency.
+122.6.09 Apply finite Euler jet controllability to the fixed-polynomial case.
+122.6.10 State the missing fixed-observable bridge for Dedekind RH.
+
+122.7 STATUS
+
+Derived on paper:
+  - continuous principal Euler-factor jet chart;
+  - exact moving-polynomial transport;
+  - differentiated chain-rule cancellation;
+  - proof that principal-character coordinate transport is not
+    fixed-polynomial persistence;
+  - precise additional identity required for a Dedekind-RH bridge.
+
+Open:
+  - any fixed-polynomial relation persistence under local Euler changes;
+  - any mixed principal/nonprincipal identity that freezes the observable;
+  - any Dedekind-RH consequence yielding the required fixed-observable cancellation.
+
+No relation-persistence or OZDI conclusion is claimed.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
