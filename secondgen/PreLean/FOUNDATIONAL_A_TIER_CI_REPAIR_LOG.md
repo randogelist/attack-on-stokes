@@ -166,3 +166,23 @@ Round-6 actual source changes:
 All new import paths were checked to exist in the pinned NativeMathlib433 source tree: Topology.Constructions, Topology.Algebra.Ring.Real, Topology.Instances.Complex, MeasureTheory.Measure.Lebesgue.Basic, MeasureTheory.Integral.Bochner.Basic, Analysis.SpecialFunctions.Exp, and Analysis.Normed.Algebra.Basic.
 
 These are static source repairs only. No local Lean execution or kernel audit was performed. Fresh native builds are required.
+## Round 6 disjoint resubmission receipt
+
+Corrected source commit: `1c562b8b32d343e5641def31590740714387b17e`.
+Scheduler repository: `randogelist/test`, branch `main`.
+Admission commit: `cf65bd36c1d9f32a3df41909cfe3e0b8b9129444`.
+Worker: `leaner-e-01`.
+
+Seven fresh immutable disjoint requests were published in one scheduler push and individually read back with exact bindings:
+
+| Request ID | Target |
+|---|---|
+| `foundational-a2-20261218-05` | `+PreLean.Foundations.A2BellJets:leanArts` |
+| `foundational-a5-20261218-05` | `+PreLean.Foundations.A5ExponentialLogSeparation:leanArts` |
+| `foundational-a6-20261218-05` | `+PreLean.Foundations.A6AtomicStieltjes:leanArts` |
+| `foundational-a7-20261218-05` | `+PreLean.Foundations.A7HausdorffMoments:leanArts` |
+| `foundational-a8-20261218-05` | `+PreLean.Foundations.A8HeatResolvent:leanArts` |
+| `foundational-a9-20261218-05` | `+PreLean.Foundations.A9ResolventTraceJets:leanArts` |
+| `foundational-a10-20261218-05` | `+PreLean.Foundations.A10FredholmVariation:leanArts` |
+
+All seven requests bind to source commit `1c562b8b32d343e5641def31590740714387b17e`, package `secondgen`, and worker `leaner-e-01`. The exact request payloads were read back successfully. No CI/GitHub execution-state polling was performed; native worker states and compiler outcomes remain UNKNOWN.
