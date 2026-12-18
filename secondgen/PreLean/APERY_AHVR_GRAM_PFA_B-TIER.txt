@@ -3111,3 +3111,36 @@ Current source commit after this PreLean documentation update:
 This documentation-only commit does not alter the source tree bound by C0-E03.
 
 Remaining WX endpoints: 6
+
+
+PRELEAN NATIVE ADMISSION — WORKER 02
+------------------------------------
+
+User-authorized native worker assignment: leaner-e-02.
+
+Published immutable request:
+  request_id = secondgen-prelean-c0-foundation-e02-r1
+  repository = randogelist/attack-on-stokes
+  source commit = 58998e661bf08b49bf4710dc591ccfce4d6f273b
+  package = secondgen
+  target = SecondgenPreLean
+  worker = leaner-e-02
+
+The request JSON was read back and all five fields verified.
+
+This is the package-level foundation build, covering the three default
+modules GPFiniteGram, AperyAnchor and PFunctional in one Lake target.
+It does not include the opt-in PAdmissionNode or FDSP adapter libraries.
+
+The earlier worker-01 requests are unchanged and remain separately
+source-bound. This worker-02 request is additive, not a status-based retry.
+
+State:
+  SUBMITTED = confirmed by publication/readback.
+  QUEUED = UNKNOWN.
+  RUNNING = UNKNOWN.
+  FINISHED = UNKNOWN.
+
+No status was polled. No native build or kernel verification is claimed.
+
+Remaining WX endpoints: 6
