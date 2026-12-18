@@ -28,7 +28,7 @@ def FirstResolventDerivativeLaw
   ∀ z ∈ U, HasDerivAt R (-(R z * R z)) z
 
 def ResolventJetLaw
-    {A : Type*} [SeminormedRing A] [NormedAlgebra ℂ A]
+    {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
     (U : Set ℂ) (R : ℂ → A) : Prop :=
   ∀ m z, z ∈ U →
     iteratedDeriv m R z =
@@ -43,5 +43,20 @@ structure SpectralPowerSummability (eigenvalue : ℕ → ℂ) (q : ℕ) where
       Summable b ∧
       ∀ z ∈ K, ∀ n,
         ‖(z - eigenvalue n)⁻¹‖ ^ q ≤ b n
+
+theorem resolvent_difference
+    {A : Type*} [SeminormedRing A] [NormedAlgebra ℂ A]
+    {U : Set ℂ} {op : A} {R : ℂ → A}
+    (h : IsResolventFamily U op R) {z w : ℂ} (hz : z ∈ U) (hw : w ∈ U) :
+    R z - R w = (w - z) • (R z * R w) := by
+  calc
+    R z - R w =
+        R z * ((w • (1 : A) - op) * R w) -
+        (R z * (z • (1 : A) - op)) * R w := by
+          rw [(h.2 w hw).2, (h.2 z hz).1, mul_one, one_mul]
+    _ = R z * ((w • (1 : A) - op) - (z • (1 : A) - op)) * R w := by
+          rw [mul_sub, sub_mul, mul_assoc (R z) (w • (1 : A) - op)]
+    _ = _ := by
+          rw [sub_sub_sub_cancel_right, ← sub_smul, mul_smul_comm, mul_one, smul_mul_assoc]
 
 end Secondgen.Foundations.A9
