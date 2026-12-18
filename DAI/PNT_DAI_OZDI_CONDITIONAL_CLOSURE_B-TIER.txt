@@ -3166,3 +3166,119 @@ matrix of derivative SOLOBOLO Gram increments. The relation-sensitive
 vanishing of these signed combinations remains open.
 
 Remaining WX endpoints: 3
+
+
+================================================================================
+## 48. SECONDGEN CROSS-INFERENCE — PNT-DAI ADMISSION IS THE ACTIVE ANALYTICAL ROOT
+================================================================================
+
+Cross-source:
+  secondgen/P_NATIVE_IDENTIFIED_B-TIER.txt, Sections 39–42.
+
+The scalar-character investigation confirms that generic
+Dirichlet-convolution algebraic independence does not descend
+automatically through the trivial character:
+  L_0(a)=sum_(n>=1)a(n).
+
+The unrestricted assertion:
+  C_P!=0 -> L_0(C_P)!=0
+is itself numerical algebraic independence, already containing
+transcendence of zeta(3) in the one-coordinate case. It is not a
+reasonable intermediate lemma to demand from FDSN_ARITHMETICS.
+
+CORRECTION:
+  The canonical PNT-DAI route does not need this unrestricted
+  scalar-character injectivity theorem.
+
+Its exact analytical target remains the relation-sensitive
+prime-power moment admission:
+  Relation(P)
+    -> pGradientMomentCombination(D,P,s)=0
+       for every Re(s)>1.
+
+With the exact reconstruction:
+  pGradientMomentCombination(D,P,s)=M_P(s),
+this gives:
+  M_P(s)=0 on an open half-plane.
+
+Then the already prepared and natively work-passed conditional
+receiver prefix gives:
+  M_P=0
+    -> Lambda(n)b_P(n-1)=0 for all n
+    -> b_P(p-1)=0 for every prime p
+    -> evaluated gradient(P)=0
+       by PrimeRowsIndependent
+    -> contradiction to minimality.
+
+The exact prefix native receipt is the one recorded in Section 38:
+  request: pntdai-prefix-e01-fix7-20261218
+  source: 2561c482e61528fff3741a454b0472ad74e9b5e2
+  worker: leaner-e-01
+  target: +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIPrefixCheck:leanArts
+  Lean: 4.33.0
+  terminal: FINISHED, exit_code=0
+  axiom closure: [propext, Classical.choice, Quot.sound]
+  no sorryAx in the exact compiled dependency closure.
+
+This native work-pass certifies only the conditional receiver under
+its explicit inputs. It does not prove the relation-sensitive
+moment admission from RH/PNT.
+
+48.1 EXACT OPEN THEOREM
+
+The sole mathematical content of the intended PNT-DAI admission is:
+
+  CX_PNT
+    -> (forall P, Relation(P) ->
+         forall s, Re(s)>1 ->
+           pGradientMomentCombination(D,P,s)=0).
+
+The proof must retain the actual evaluated gradient of P and the
+principal prime-power moment test. It cannot replace this by:
+  - ordinary PNT estimates for an unweighted prime sum;
+  - fixed-test weak convergence of the principal AHVR measure;
+  - generic FDSN convolution-algebraic independence;
+  - the desired OZDI conclusion;
+  - an unproved assertion that a scalar character is injective.
+
+48.2 PRIME DERIVATION ROLE
+
+The FDSN prime derivation remains a valid optional arithmetic
+receiver:
+  D_p(G_P)(1)=b_P(p-1).
+
+The distinction from scalar phase differentiation is retained:
+  (D_p C_P)(1)=C_P(p)
+is coefficient extraction, whereas:
+  L_0(D_p C_P)=sum_n v_p(n)C_P(n)
+is the derivative of the scalar prime-phase Fourier transform.
+
+These are not interchangeable. No derivation is applied after
+scalar evaluation without a proved compatibility theorem.
+
+48.3 ALL-NATURAL / MANGOLDT SIGN FIREWALL
+
+Use the canonical conventions from Section 45:
+  F_P(s)=sum_(n>=1)b_P(n-1)n^(-s)
+       =sum_(k,m)a_(k,m)(P)zeta^(m)(s+2k+3),
+with NO additional (-1)^m.
+
+The Mangoldt transform is:
+  M_P(s)=sum_(k,m)a_(k,m)(P)(-1)^m
+             sum_(n>=2)Lambda(n)(log n)^m/n^(s+2k+3).
+
+Do not transfer the Mangoldt (-1)^m factor to the all-natural PFA
+or AHVR zeta-derivative formula.
+
+48.4 STATUS
+
+The conditional PNT-DAI receiver is natively work-passed for its
+exact source binding and explicit assumptions. The relation-sensitive
+moment admission remains open. The scalar-character investigation
+clarifies why the generic convolution theorem does not supply it;
+it does not add a new assumption or close the admission.
+
+No new Lean execution, worker submission, or evidence promotion is
+claimed for this section.
+
+Remaining WX endpoints: 3
