@@ -1136,3 +1136,41 @@ A successful work check will still require inspection of the actual
 and CX-PFA-01/CX-PFA-02.
 
 Remaining WX endpoints: 1
+
+
+## 35. CORRECTION — restore missing moment-interchange proposition declarations
+
+A further static inspection of the reduced dependency closure found that
+`AHVRMomentInterchange.lean` referenced three proposition names without
+declaring them in any imported source:
+- `PGradientPointwiseTermIdentity`;
+- `PGradientFiniteMomentFubini`;
+- `PGradientFiniteMomentInterchange`.
+
+This was introduced when the earlier dependency reduction removed the
+broad AX root, which had previously obscured the missing local interface.
+The three propositions are now explicitly defined in
+`AHVRMomentInterchange.lean` with signatures matching their actual
+proofs:
+1. finite shifted-moment summands equal the P-gradient von-Mangoldt
+   L-series term;
+2. finite summation over polynomial variables commutes with the
+   prime-power Dirichlet series under the stated summability hypotheses;
+3. the abstract moment data equals the pointwise finite L-series
+   interchange.
+
+The existing proofs remain theorem derivations; no new axioms were added.
+The change is committed and read back:
+  source commit = c4d7c32fe0bc45414e512102c00b93e7978909ca
+
+This commit is newer than the already-submitted immutable R3 request
+(source 20db716dee4261586a4247b88cdfdbc84d6e0a25). R3 must not be
+misreported as testing this correction. A new request may be submitted
+only after the existing slot-01 request has a matching terminal native
+diagnostic; no CI/GitHub polling or duplicate slot submission is made.
+
+Status: source correction committed; native validation pending.
+The canonical AHVRPNT spectral identification remains an integration
+obligation. Conditional CX assumptions remain explicit.
+
+Remaining WX endpoints: 1
