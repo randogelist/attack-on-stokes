@@ -1,6 +1,6 @@
 # FDSP₂ hypertranscendence
 
-This is a Lean source candidate for a native work check. This revision makes no verification or certification claim.
+The FDSP2_HYPERTRANSCENDENCE endpoint has an R4 native work pass on leaner-e-01 (request `fdsp2-hyper-1bf004de-e01-r3`, verified source revision `c82cc4f4`, exit code 0; 3,744 compiler jobs). The theorem/source scope and the remaining final-certification boundary are recorded below.
 
 ## Project and entry point
 
@@ -75,5 +75,4 @@ universal theorem. The continuum-dilation declaration supplies a continuum
 indexed family over the coefficient field; it is not a surjectivity or
 arbitrary-tuple realization theorem.
 
-Source and proof-candidate status remain as recorded above. No evidence is
-promoted by this downstream use.
+The A-Tier designation is scoped to the eight parent endpoint theorems and their verified dependency closure. The R4 native work pass does not itself constitute final certification, database admission, or publication certification; the separate axiom audit and final certification remained outstanding.
