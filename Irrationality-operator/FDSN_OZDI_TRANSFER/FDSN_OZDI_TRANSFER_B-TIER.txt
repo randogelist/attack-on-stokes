@@ -365,3 +365,38 @@ Evidence boundary:
 - CX_P_ADMISSION remains an explicit conjectural/admitted premise.
 - The separate broader target's RH_TO_PFA endpoint remains open and is
   not a dependency of this conditional bridge.
+
+
+## 10. Passed-spine consolidation (2026-12-18)
+
+The evidence-bounded spine is recorded in
+Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/PASSED_SPINE.md.
+
+The exact native work-pass receipt remains:
+- request ozdi-prelean-e01-20261218-a3;
+- source 82b99157e1c716a4b22440a952f9e3853cae524c;
+- worker leaner-e-01;
+- run 50206105782 / job 154838983672;
+- target +FDSN_OZDI_TRANSFER.PreLean.AdmissionCheck:leanArts;
+- Lean 4.33.0; exit_code=0;
+- axiom reports [propext, Classical.choice, Quot.sound].
+
+The passed spine is exactly OZDI ↔ PFA plus the conditional receiver
+(RHToPFA) → (ClassicalRH → OZDI). RHToPFA remains open and explicit.
+
+The later AX augmentation files and the explicit cofinal QQRH input were
+added after the passed source commit. They are PREPARED / UNVERIFIED and
+must not be merged into the passed-evidence claim until a new authorized
+worker request finishes for their exact source revision and target.
+
+The combined target remains:
+ClassicalRH ∧ CofinalQQRH ∧ selected AX inputs → PFA → OZDI.
+Because the repository identifies RH ↔ CofinalSlopeQQRH, these are
+two interfaces for the same zero-location content, not independent
+logical assumptions. The cofinal interface must yield a concrete
+scale-dependent arithmetic estimate to contribute additional proof
+content.
+
+No RH-to-PFA derivation is supplied by the passed work pass.
+
+Remaining WX endpoints: 1
