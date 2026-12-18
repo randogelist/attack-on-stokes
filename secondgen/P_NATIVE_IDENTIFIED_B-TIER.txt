@@ -3577,3 +3577,167 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+36. DIFFERENTIAL-JET PERSISTENCE — COUNTABLE CHARACTERIZATION OF VERTICAL SHIFT
+================================================================================
+
+This section replaces the continuum of vertical-shift identities by
+a countable family of exact differential-ideal evaluations.
+
+Fix finite I subset N x N and:
+  Z_(k,m)=zeta^(m)(2k+3).
+
+For a finite polynomial P define the holomorphic function:
+  f_P(s)=P((zeta^(m)(2k+3+s))_(k,m in I)).
+
+For every coordinate, 2k+3+Re(s)>1 whenever Re(s)>-2.
+Thus f_P is holomorphic on the connected half-plane Re(s)>-2.
+
+Define the polynomial derivation:
+  D(X_(k,m))=X_(k,m+1),
+extended by linearity and Leibniz to the finite polynomial ring
+with countable variable set.
+
+36.1 DIFFERENTIAL-JET IDENTITY
+
+For every r>=0:
+  f_P^(r)(0)=eval_Z(D^r P).
+
+Proof:
+  For r=1, apply the polynomial chain rule:
+    f_P'(s)
+      =sum_(k,m) partial_(k,m)P(Z(s))
+           zeta^(m+1)(2k+3+s),
+  which is eval_(Z(s))(DP).
+  Iterate the same identity r times.
+
+Therefore:
+  f_P^(r)(0)=eval_Z(D^rP).
+
+36.2 VERTICAL PERSISTENCE EQUIVALENCE
+
+Since f_P is holomorphic on a connected neighborhood of zero,
+the identity theorem gives:
+  f_P identically zero
+  iff
+  f_P^(r)(0)=0 for every r>=0.
+
+Using 36.1:
+  P((zeta^(m)(2k+3+s))_(k,m in I))=0 for all Re(s)>-2
+  iff
+  eval_Z(D^rP)=0 for every r>=0.
+
+In particular, this is equivalent to the all-real-t vertical-shift
+identity from Section 35.
+
+Thus the continuum relation-persistence hypothesis is exactly
+equivalent to countably many differential-ideal evaluations.
+
+36.3 FIRST-NONZERO-JET DICHOTOMY
+
+Assume P(Z)=0, so f_P(0)=0.
+
+Either:
+  (A) eval_Z(D^rP)=0 for every r>=0,
+      in which case f_P is identically zero; or
+
+  (B) there is a least r0>=1 with:
+      eval_Z(D^r0 P)!=0.
+
+In case (B), the Taylor expansion is:
+  f_P(s)
+    = s^r0/r0! * eval_Z(D^r0 P)
+      + O(s^(r0+1)).
+
+Thus the original relation is a zero of finite order r0 along
+the vertical-shift deformation, not a persistent relation.
+
+36.4 MINIMAL-DEGREE CONSEQUENCE
+
+The derivation D preserves total polynomial degree on each
+homogeneous component and is injective on nonconstant finite
+polynomials.
+
+For injectivity, let m be the largest derivative index appearing
+in P. The coefficient of the new variable X_(k,m+1) in D(P)
+is the corresponding partial derivative with respect to X_(k,m);
+variables at lower m cannot create that new variable. Descending
+through the finite maximal indices shows D(P)=0 only for constants.
+
+Therefore, if P is a minimal-degree nonzero relation of total
+degree d and:
+  eval_Z(D^rP)=0 for r<r0,
+then every D^rP for r<r0 is a nonzero polynomial relation of
+the same total degree d. The supports move to higher derivative
+indices.
+
+This gives a finite chain of distinct same-degree relations up
+to the first nonzero vertical jet. It is not itself a contradiction:
+the polynomial ring has infinitely many derivative variables.
+
+36.5 DIFFERENTIAL IDEAL STABILITY
+
+Let:
+  I_Z=ker(eval_Z).
+
+The ideal is D-stable precisely when:
+  P in I_Z -> D(P) in I_Z.
+
+If I_Z is D-stable, then by iteration:
+  eval_Z(D^rP)=0 for every P in I_Z and every r>=0.
+
+Hence every arithmetic relation persists along the entire
+vertical-shift family.
+
+Conversely, if every P in I_Z has all differential jets zero,
+then I_Z is D-stable.
+
+Thus:
+  D-stability of I_Z
+  iff
+  every relation has vertical-shift persistence.
+
+Combined with Section 35:
+  D-stability of I_Z
+  -> every relation P has C_P=0.
+
+This does not prove I_Z=0. It only embeds every relation into
+the kernel of the convolution polynomial map Phi_I. Injectivity
+of Phi_I remains a separate algebraic-independence problem.
+
+36.6 TEN-OBLIGATION SUBSPINE — DIFFERENTIAL-JET PERSISTENCE
+
+36.6.01 Define f_P(s) on Re(s)>-2.
+36.6.02 Define D on the countable polynomial ring.
+36.6.03 Prove the first derivative chain rule.
+36.6.04 Iterate to f_P^(r)(0)=eval_Z(D^rP).
+36.6.05 Apply the holomorphic identity theorem.
+36.6.06 Establish the all-jets iff vertical-persistence equivalence.
+36.6.07 Establish the first-nonzero-jet dichotomy.
+36.6.08 Prove D preserves degree and is injective on nonconstants.
+36.6.09 Identify D-stability of I_Z with persistence of every relation.
+36.6.10 Compose with the Section 35 prime-phase/Fourier receiver.
+
+36.7 STATUS
+
+Derived on paper:
+  - exact differential-jet identity;
+  - countable characterization of vertical-shift persistence;
+  - first-nonzero-jet dichotomy;
+  - same-degree relation chain under a minimal relation;
+  - equivalence between D-stability of I_Z and persistence of all
+    relations under vertical shifts.
+
+Open:
+  - D-stability of the actual arithmetic relation ideal;
+  - exclusion of finite vertical contact order for a nonzero relation;
+  - injectivity of the convolution polynomial map Phi_I;
+  - any route deriving all differential jets from only P(Z)=0.
+
+No differential-ideal stability or OZDI conclusion is asserted.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 2
