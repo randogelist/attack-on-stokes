@@ -5,10 +5,9 @@ import Mathlib.Topology.Algebra.Module.Basic
 /-!
 # A7 — Hausdorff moment determinacy
 
-For finite complex measures, use the equivalent bounded-linear-functional
-form of the Riesz representation theorem on C([0,1], ℂ). The source
-endpoint is polynomial density plus continuity; the measure adapter is
-a separate representation theorem.
+This module isolates the continuous-functional core. A finite complex
+measure is mapped to this functional by integration; that representation
+and its uniqueness are separate Riesz-measure adapter obligations.
 -/
 
 namespace Secondgen.Foundations.A7
@@ -16,22 +15,23 @@ namespace Secondgen.Foundations.A7
 /-- Continuous complex-valued test functions on the compact unit interval. -/
 abbrev TestSpace := C(Set.Icc (0 : ℝ) 1, ℂ)
 
-/-- A bounded functional vanishing on a designated dense test subspace. -/
-structure DenseTestAnnihilator where
-  functional : TestSpace →L[ℂ] ℂ
-  polynomialSubspace : Submodule ℂ TestSpace
-  dense_polynomials : Dense (polynomialSubspace : Set TestSpace)
-  vanish_polynomials :
-    ∀ f, f ∈ polynomialSubspace → functional f = 0
+/-- The continuous functional associated with integration against a
+finite complex measure, after the measure adapter is supplied. -/
+abbrev TestFunctional := TestSpace →L[ℂ] ℂ
 
-/-- The conclusion required from density and continuity. This proposition
-is the exact core lemma to be proved against the pinned topology API. -/
-def AnnihilatorConclusion (D : DenseTestAnnihilator) : Prop :=
-  D.functional = 0
+/-- The moment-vanishing condition on a continuous test functional:
+it annihilates every monomial restricted to [0,1]. -/
+def VanishesOnMonomials (L : TestFunctional) : Prop :=
+  ∀ n : ℕ, L (⟨fun x => (x : ℂ) ^ n, continuousOn_id.pow n⟩) = 0
 
-/-- Moment determinacy is reduced to showing that the polynomial test
-subspace is dense and that the representing functional annihilates it. -/
-def HausdorffMomentRigidity (D : DenseTestAnnihilator) : Prop :=
-  AnnihilatorConclusion D
+/-- The exact density consequence required for Hausdorff determinacy. -/
+def AnnihilatesAllTests (L : TestFunctional) : Prop :=
+  ∀ f : TestSpace, L f = 0
+
+/-- Polynomial density plus continuity is the core rigidity implication.
+The proof is intentionally left as a named source obligation until the
+pinned continuous-map density API is checked. -/
+def HausdorffMomentCore (L : TestFunctional) : Prop :=
+  VanishesOnMonomials L → AnnihilatesAllTests L
 
 end Secondgen.Foundations.A7
