@@ -1,4 +1,5 @@
 import Mathlib
+import Mathlib.Topology.Basic
 
 namespace PAdmissionOZI
 
@@ -33,7 +34,7 @@ def IsRationalValue (x : ℝ) : Prop :=
   ∃ a : ℤ, ∃ q : ℕ, 0 < q ∧ x = (a : ℝ) / (q : ℝ)
 
 def WeakAbelianLimit (D : ℝ → ℂ) : Prop :=
-  Tendsto
+  Filter.Tendsto
     (fun σ : ℝ => ((σ - 1 : ℝ) : ℂ) * D σ)
     (nhdsWithin 1 (Set.Ioi 1))
     (𝓝 (0 : ℂ))
@@ -78,19 +79,19 @@ structure StrongKGRHCertificate
 /-- Stage C0: cofinal strong zero-free continuation, the explicit CX. -/
 def StrongKGRHZeroFreeCofinal (S : ObservableSystem) : Prop :=
   ∀ f, S.Nonconstant f → ∀ J : ℕ, 2 ≤ J →
-    ∃ j : ℕ, J ≤ j ∧ StrongKGRHContinuation S f j
+    ∃ j : ℕ, J ≤ j ∧ Nonempty (StrongKGRHContinuation S f j)
 
 /-- The classical analytic upgrade from the zero-free continuation to
     the boundary-regular logarithmic-derivative certificate. -/
 def StrongKGRHAnalyticUpgrade (S : ObservableSystem) : Prop :=
   ∀ f j, StrongKGRHContinuation S f j →
-    StrongKGRHCertificate S f j
+    Nonempty (StrongKGRHCertificate S f j)
 
 /-- Stage C1: cofinal continuation certificates carrying the analytic
     logarithmic-derivative upgrade required by the receiver. -/
 def StrongKGRHCofinal (S : ObservableSystem) : Prop :=
   ∀ f, S.Nonconstant f → ∀ J : ℕ, 2 ≤ J →
-    ∃ j : ℕ, J ≤ j ∧ StrongKGRHCertificate S f j
+    ∃ j : ℕ, J ≤ j ∧ Nonempty (StrongKGRHCertificate S f j)
 
 /-- Derive the full C₁ certificate from C₀ and the initial-series
     logarithmic-derivative identity. Equality of the continuation and
@@ -99,15 +100,15 @@ theorem strongKGRHAnalyticUpgrade_of_initialIdentity
     (S : ObservableSystem) :
     StrongKGRHAnalyticUpgrade S := by
   intro f j hcont
-  refine
-    { toStrongKGRHContinuation := hcont
+  refine ⟨{
+      toStrongKGRHContinuation := hcont
       initialProductLogDerivativeIdentity := ?_
       continuedLogDerivative :=
         fun z => -deriv hcont.continuation z / hcont.continuation z
       continuedLogDerivative_eq_logderiv := by
         intro z hz
         rfl
-      agreesWithInitialLogDerivative := ?_ }
+      agreesWithInitialLogDerivative := ?_ }⟩
   · intro σ hσ
     exact S.initialProductLogDerivativeIdentity
       f j hcont.initialAnalyticCertificate σ hσ
@@ -146,7 +147,7 @@ theorem strongKGRHAnalyticUpgrade_of_cofinal
     (hUpgrade : StrongKGRHAnalyticUpgrade S) :
     StrongKGRHCofinal S := by
   intro f hf J hJ2
-  obtain ⟨j, hJ, hcont⟩ := hC0 f hf J hJ2
+  obtain ⟨j, hJ, ⟨hcont⟩⟩ := hC0 f hf J hJ2
   exact ⟨j, hJ, hUpgrade f j hcont⟩
 
 def WeakKingsCofinal (S : ObservableSystem) : Prop :=
@@ -181,7 +182,7 @@ def natFactorialCofinality : FactorialCofinality where
 structure PNTAbelianProvider (S : ObservableSystem) where
   untwistedAbelianLimit :
     ∀ j : ℕ, 2 ≤ j →
-      Tendsto
+      Filter.Tendsto
         (fun σ : ℝ =>
           ((σ - 1 : ℝ) : ℂ) * S.untwistedLogDerivative j σ)
         (nhdsWithin 1 (Set.Ioi 1))
