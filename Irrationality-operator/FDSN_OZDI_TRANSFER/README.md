@@ -1,11 +1,10 @@
-# FDSN_OZDI_TRANSFER — prime-witness transfer to numerical odd-zeta independence
+# FDSN_OZDI_TRANSFER — P-functional transfer to numerical odd-zeta independence
 
 Status: B-Tier research target; open.  
 Branch: main.  
 Parent foundations: FDSP2_HYPERTRANSCENDENCE and FDSN_ARITHMETICS.  
 Terminal consumer: OZDI.Statement.  
-CX policy: established literature conjectures, including Dedekind RH, may
-be explicit inputs. The former custom CX_01 admission is not required.
+Active RH input candidate: classical RH only. Broader RH-family inputs remain dormant unless a coefficient adapter uses them. The former custom CX_01 admission is not required.
 
 ## Objective
 
@@ -48,7 +47,7 @@ The on-paper structural equivalence is OZDI iff P-functional annihilation. The s
 
 ## Minimal RH input policy
 
-Only classical Riemann Hypothesis is retained as the active RH-type CX candidate, because the current coefficients use only rational-prime rows and derivatives of ζ_Q. Dirichlet GRH, nontrivial Dedekind extensions, Hecke GRH, automorphic GRH, zero-density, pair-correlation and function-field RH are dormant until an explicit coefficient adapter uses them. See [Spine/RH_INPUT_MINIMIZATION.md](Spine/RH_INPUT_MINIMIZATION.md). The existing all-field Dedekind RH library remains available as an optional provenance route to classical RH, but is not a required dependency of this target.
+Only classical Riemann Hypothesis is retained as the active RH-type CX candidate, because the current analytic adapter is the completed Riemann zeta function. The coefficient-separation witness is natural-indexed, not prime-indexed. Dirichlet GRH, nontrivial Dedekind extensions, Hecke GRH, automorphic GRH, zero-density, pair-correlation and function-field RH are dormant until an explicit coefficient adapter uses them. See [Spine/RH_INPUT_MINIMIZATION.md](Spine/RH_INPUT_MINIMIZATION.md). The existing all-field Dedekind RH library remains available as an optional provenance route to classical RH, but is not a required dependency of this target.
 
 
 ## PreLean package
