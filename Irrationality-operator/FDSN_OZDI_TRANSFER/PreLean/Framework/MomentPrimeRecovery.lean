@@ -97,6 +97,30 @@ theorem gradient_zero_of_relation_moment_admission
   have hrowCoeff := coefficient_at_prime_predecessor P p
   exact hrow (hrowCoeff.symm.trans hcoeff)
 
+/-- The actual two-input analytical condition: RH and cofinal QQRH
+must force relation-sensitive annihilation of the canonical principal
+moment combination throughout Re(s)>1. This is the open upstream
+P-admission obligation, not a theorem proved by coefficient recovery. -/
+def RHQQRHImpliesMomentAnnihilation
+    (D : PrincipalAHVRMomentData) : Prop :=
+  ∀ (hRH : ClassicalRH), CofinalQQRH →
+    ∀ P : Poly, Relation P →
+      ∀ s : ℂ, 1 < s.re →
+        pGradientMomentCombination D P s = 0
+
+/-- Conditional OZDI receiver with the requested RH and cofinal-QQRH
+inputs made explicit. -/
+theorem ozdi_of_RH_cofinal_moment_admission
+    (hRows : PrimeRowsIndependent)
+    (D : PrincipalAHVRMomentData)
+    (hReconstruction : PGradientMomentReconstruction D)
+    (hRH : ClassicalRH)
+    (hCofinal : CofinalQQRH)
+    (hAdmission : RHQQRHImpliesMomentAnnihilation D) :
+    _root_.OZDI.Statement :=
+  ozdi_of_relation_moment_admission hRows D hReconstruction
+    (fun P hP s hs => hAdmission hRH hCofinal P hP s hs)
+
 /-- Downstream P-admission theorem: relation-sensitive moment
 annihilation plus the FDSP2/FDSN prime-row receiver excludes every
 nonzero minimal polynomial relation and yields OZDI. -/
@@ -118,11 +142,14 @@ theorem ozdi_of_relation_moment_admission
 #check dirichletCoeff_zero_of_relation_moment_admission
 #check coefficient_zero_at_prime_of_relation_moment_admission
 #check gradient_zero_of_relation_moment_admission
+#check RHQQRHImpliesMomentAnnihilation
+#check ozdi_of_RH_cofinal_moment_admission
 #check ozdi_of_relation_moment_admission
 
 #print axioms dirichletCoeff_zero_of_relation_moment_admission
 #print axioms coefficient_zero_at_prime_of_relation_moment_admission
 #print axioms gradient_zero_of_relation_moment_admission
+#print axioms ozdi_of_RH_cofinal_moment_admission
 #print axioms ozdi_of_relation_moment_admission
 
 end FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
