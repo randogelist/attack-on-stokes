@@ -103,19 +103,29 @@ theorem pointwiseIdentity_of_rowIdentities
         funext j
         exact hPred P j
 
-/-- The only Fubini obligation: move a finite sum over P.vars through
-the principal moment series. It is justified from finite support and
-absolute summability of the individual AHVR moments. -/
-def PGradientFiniteMomentFubini : Prop :=
-  ∀ P : Poly, ∀ s : ℂ, 1 < s.re →
-    (∑ i ∈ P.vars,
-      gradient P i * ((-1 : ℂ) ^ i.2) *
-        (∑' n : ℕ, principalMomentTerm i.2
-          (s + (2 * i.1 + 3 : ℕ)) n)) =
-    ∑' n : ℕ,
-      (∑ i ∈ P.vars,
-        gradient P i * ((-1 : ℂ) ^ i.2) *
-          principalMomentTerm i.2 (s + (2 * i.1 + 3 : ℕ)) n)
+/-- Absolute summability of each principal logarithmic moment on
+its right half-plane. This is the analytic output supplied by the
+AHVR primePowerMoment_summable_norm endpoint after the source adapter. -/
+def PrincipalMomentSummability : Prop :=
+  ∀ r : ℕ, ∀ s : ℂ, 1 < s.re →
+    Summable (fun n : ℕ => principalMomentTerm r s n)
+
+/-- Finite Fubini is now derived from individual moment summability.
+No independent interchange assumption is required. -/
+theorem finiteMomentFubini_of_summability
+    (hMomentSummable : PrincipalMomentSummability) :
+    PGradientFiniteMomentFubini := by
+  intro P s hs
+  symm
+  apply Summable.tsum_finsetSum
+  intro i hi
+  have hshift : 1 < (s + (2 * i.1 + 3 : ℕ)).re := by
+    rw [Complex.add_re]
+    have hnonneg : 0 ≤ ((2 * i.1 + 3 : ℕ) : ℂ).re := by positivity
+    linarith
+  have h := hMomentSummable i.2 (s + (2 * i.1 + 3 : ℕ)) hshift
+  simpa only [smul_eq_mul] using
+    h.const_smul (gradient P i * ((-1 : ℂ) ^ i.2))
 
 /-- The AHVR moment identity plus finite Fubini gives the exact
 finite-moment interchange used by the P-gradient reconstruction. -/
@@ -167,6 +177,8 @@ theorem pGradientMomentReconstruction_of_finite_interchange
 #check singleRowTermIdentity_derived
 #check PGradientPredecessorCoefficientIdentity
 #check pointwiseIdentity_of_rowIdentities
+#check PrincipalMomentSummability
+#check finiteMomentFubini_of_summability
 #check PGradientFiniteMomentFubini
 #check finiteMomentInterchange_of_fubini
 #check PGradientFiniteMomentInterchange
@@ -174,6 +186,7 @@ theorem pGradientMomentReconstruction_of_finite_interchange
 
 #print axioms singleRowTermIdentity_derived
 #print axioms pointwiseIdentity_of_rowIdentities
+#print axioms finiteMomentFubini_of_summability
 #print axioms pGradientMomentReconstruction_of_finite_interchange
 
 end FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
