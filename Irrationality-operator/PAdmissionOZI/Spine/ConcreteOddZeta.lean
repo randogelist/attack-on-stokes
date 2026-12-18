@@ -83,6 +83,26 @@ def oddZetaObservableSystem
 def OddZetaValueOZI : Prop :=
   ∀ p : OddZetaPoly, p ≠ 0 → oddZetaEval p ≠ 0
 
+/-- Standard polynomial-evaluation characterization of algebraic
+    independence for the odd-zeta value family. -/
+def OddZetaAlgebraicIndependence : Prop :=
+  Function.Injective oddZetaEval
+
+/-- Kernel-triviality of the polynomial evaluation map is equivalent to
+    injectivity, hence to algebraic independence of the indexed values. -/
+theorem oddZetaValueOZI_iff_algebraicIndependence :
+    OddZetaValueOZI ↔ OddZetaAlgebraicIndependence := by
+  constructor
+  · intro h p q hpq
+    by_contra hpq'
+    have hne : p - q ≠ 0 := sub_ne_zero.mpr hpq'
+    have heval : oddZetaEval (p - q) = 0 := by
+      simp [map_sub, hpq]
+    exact (h (p - q) hne) heval
+  · intro h p hp heval
+    have hpzero : p = 0 := h (by simpa using heval)
+    exact hp hpzero
+
 theorem oddZetaValueOZI_iff_systemOZI
     (P : OddZetaObservable → ℕ → ℂ → ℂ)
     (D : OddZetaObservable → ℕ → ℝ → ℂ)
