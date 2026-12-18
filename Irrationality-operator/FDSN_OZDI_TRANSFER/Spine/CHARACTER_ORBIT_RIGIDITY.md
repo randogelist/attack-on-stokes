@@ -95,6 +95,45 @@ either. A proof must establish that a hypothetical polynomial relation
 forces all relevant orbit derivatives to vanish, not merely the zeroth
 one.
 
+
+## 3a. Prime-derivation covariance under the twist generator
+
+The operators A and D_p satisfy an exact commutator identity. Recall
+
+  (A f)(n)=-(log n)f(n),
+  (D_p f)(n)=(1+v_p(n))f(pn).
+
+Then
+
+  (A D_p f)(n)=-(log n)(1+v_p(n))f(pn),
+
+while
+
+  (D_p A f)(n)=-(log(pn))(1+v_p(n))f(pn).
+
+Since log(pn)=log p+log n,
+
+  [A,D_p]f := A(D_p f)-D_p(Af) = (log p)D_p f.
+
+Thus
+
+  **[A,D_p]=(log p)D_p.**
+
+This is the standard weight relation for a dilation generator acting on
+prime-coordinate lowering operators. It shows that the compatible
+Dirichlet twist has a nontrivial covariance with the FDSN prime derivations.
+It does not, by itself, make χ₀(Q)=0 imply χ₀(AQ)=0.
+
+For the twisted characters χ_t(f)=Σ f(n)n^(-t), a direct change of
+variable m=pn gives
+
+  χ_t(D_p f)=p^t χ_t(E_p f),
+
+whenever the sums converge absolutely. At t=0 this reduces to the earlier
+identity χ₀(D_p f)=χ₀(E_p f). This is a precise compatibility formula
+between the prime derivations and the character orbit, not a derivation
+on the scalar image.
+
 ## 4. Positive-cone partial result
 
 For every k,m,
