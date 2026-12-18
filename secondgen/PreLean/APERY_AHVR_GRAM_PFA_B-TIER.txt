@@ -340,3 +340,23 @@ No master axiom has been copied into secondgen as a proved theorem.
 No evidence promotion has occurred.
 
 Remaining WX endpoints: 9
+
+PRELEAN SOURCE ADDED — FDSP2 PARENT THEOREM ADAPTER
+--------------------------------------------------
+
+Added:
+  Spine/FDSP/SourceAdapter.lean
+
+The adapter imports the existing parent theorem module
+FDSP2_HYPERTRANSCENDENCE.main and re-exports:
+  - FDSP2_HYPERTRANSCENDENCE;
+  - FDSP2_CONTINUUM_DILATIONS.
+
+It does not redeclare these as axioms and does not change their scope:
+functional/germ algebraic independence over the stated coefficient field.
+The adapter is not compiled. Parent evidence remains revision-bound:
+README records an R4 pass at c82cc4f4, while current main.lean contains a
+source-candidate header; reconcile before treating the current source revision
+as verified.
+
+Remaining WX endpoints: 9
