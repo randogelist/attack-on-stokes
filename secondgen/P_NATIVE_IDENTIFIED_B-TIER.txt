@@ -3262,3 +3262,148 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+34. TWISTED DIRICHLET-CHARACTER EVALUATION — AUTOMORPHIC FAMILY INTERFACE
+================================================================================
+
+The Dirichlet-convolution representation of Section 33 has a useful
+family of multiplicative characters. This connects shift-orbit
+algebraic independence to Dirichlet L-functions and provides a
+precise interface toward the GRC/automorphic branch.
+
+Fix finite I subset N x N and:
+  alpha_(k,m)(n)=(-log n)^m/n^(2k+3).
+
+For a bounded completely multiplicative function chi:N->C with
+  chi(1)=1, chi(mn)=chi(m)chi(n), |chi(n)|<=1,
+define the character transform on ell^1(N):
+  L_chi(a)=sum_(n>=1)a(n)chi(n).
+
+Absolute convergence holds, and:
+  L_chi(a*b)=L_chi(a)L_chi(b).
+
+For each coordinate:
+  L_chi(alpha_(k,m))
+    =sum_(n>=1)chi(n)(-log n)^m/n^(2k+3)
+    =L^(m)(2k+3,chi),
+where:
+  L(s,chi)=sum_(n>=1)chi(n)n^(-s),
+and derivatives are with respect to s. The sign convention is
+already contained in (-log n)^m.
+
+For a finite polynomial P, Section 33 defines:
+  C_P=Phi_I(P) in ell^1(N).
+
+By multiplicativity:
+  L_chi(C_P)
+    =P((L^(m)(2k+3,chi))_(k,m in I)).
+
+Therefore:
+  C_P=0
+    -> P((L^(m)(2k+3,chi))_(k,m in I))=0
+       for every bounded completely multiplicative chi.
+
+Conversely, if the polynomial identity holds for every bounded
+completely multiplicative chi, it holds in particular for:
+  chi_t(n)=n^(-it), t in R,
+which is completely multiplicative and has modulus one. Then:
+  P((zeta^(m)(2k+3+it))_(k,m in I))=0 for every real t.
+
+The Dirichlet series are absolutely convergent for Re(s)>1.
+The resulting function of t is the restriction of the holomorphic
+function:
+  s |-> P((zeta^(m)(2k+3+s))_(k,m in I))
+on Re(s)>-2 (indeed each argument has real part >1 there).
+By the identity theorem, vanishing for all s=it implies:
+  P((zeta^(m)(2k+3+s))_(k,m in I))=0
+throughout Re(s)>-2.
+
+This is a meromorphic/holomorphic family identity, not merely
+vanishing at the original arithmetic point.
+
+34.1 DIRICHLET CHARACTER SPECIALIZATIONS
+
+For a Dirichlet character chi modulo q:
+  L_chi(alpha_(k,m))=L^(m)(2k+3,chi).
+
+Thus C_P=0 implies:
+  P((L^(m)(2k+3,chi))_(k,m in I))=0
+for every modulus q and every Dirichlet character modulo q.
+
+These are explicit twisted relation identities. They are useful
+receiving tests for any proposed relation-persistence theorem.
+
+34.2 CONNECTION TO GRC / AUTOMORPHIC FAMILIES
+
+The scalar Dirichlet-character case suggests the automorphic
+extension. For a normalized automorphic Euler product with
+logarithmic-derivative coefficients lambda_pi(n), one would need
+a coefficient algebra and a multiplicative transform satisfying:
+  transform_pi(a*b)=transform_pi(a)transform_pi(b).
+
+The current alpha_(k,m) are ordinary integer-indexed sequences;
+they do not automatically become automorphic coefficient sequences.
+A GRC attachment requires:
+  - a specified automorphic representation pi;
+  - its exact local Euler factors and coefficient normalization;
+  - a proved coefficient-algebra homomorphism;
+  - convergence in the common half-plane;
+  - a comparison between the scalar P-polynomial and the
+    automorphic L-derivative coordinates.
+
+No such general automorphic homomorphism is asserted here.
+
+34.3 RELATION-PERSISTENCE REFORMULATION
+
+The missing shift-orbit algebraic independence can be strengthened
+to a twisted-family question.
+
+A sufficient condition for C_P=0 is:
+  P((L^(m)(2k+3,chi))_(k,m in I))=0
+for every bounded completely multiplicative chi.
+
+But the original relation:
+  P((zeta^(m)(2k+3))_(k,m in I))=0
+is only the specialization chi=1. It does not imply the
+all-character identity.
+
+Thus this is a reformulation/strengthening of relation persistence,
+not a deduction from one isolated relation.
+
+34.4 TEN-OBLIGATION SUBSPINE — TWISTED CHARACTER FAMILY
+
+34.4.01 DEFINE bounded completely multiplicative chi.
+34.4.02 Prove the transform L_chi is bounded on ell^1.
+34.4.03 Prove L_chi is multiplicative for Dirichlet convolution.
+34.4.04 Identify L_chi(alpha_(k,m)) with L^(m)(2k+3,chi).
+34.4.05 Prove L_chi(C_P)=P(L-derivative coordinates).
+34.4.06 Derive all-Dirichlet-character identities from C_P=0.
+34.4.07 Specialize to chi_t(n)=n^(-it).
+34.4.08 Use the identity theorem to obtain the vertical-shift family identity.
+34.4.09 Separate the trivial-character relation from all-twist persistence.
+34.4.10 Specify the extra coefficient homomorphism required for automorphic/GRC transfer.
+
+34.5 STATUS
+
+Derived on paper:
+  - bounded completely multiplicative transforms are characters of
+    the Dirichlet-convolution algebra ell^1(N);
+  - polynomial convolution coefficients map to polynomial identities
+    among twisted L-derivative coordinates;
+  - C_P=0 implies every Dirichlet-character specialization;
+  - all unitary twists chi_t imply a holomorphic vertical-shift
+    identity in the common half-plane.
+
+Open:
+  - deriving all-twist persistence from the single trivial-character
+    relation P(Z)=0;
+  - injectivity of Phi_I for the actual alpha_(k,m);
+  - extension to automorphic coefficient algebras;
+  - any GRC consequence.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 2
