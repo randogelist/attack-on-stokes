@@ -1803,3 +1803,46 @@ establish exact tangency. PRT is an optional rationality detector
 after a suitable zero-limit has been derived.
 
 Remaining WX endpoints: 3
+
+
+## 30. Cross-inference — tangency equivalence and prime-only receiver
+
+Let I_Z be the ideal of finite rational polynomial relations among
+the derivative-zeta coordinates Z_(k,m), and let
+  T_Z={v : <grad_Z(P),v>=0 for every P in I_Z}.
+
+For Re(s)>1 define
+  V_s(k,m)=(-1)^m M_m(s+2k+3).
+
+The PNT-DAI condition is V_s in T_Z for every such s.
+
+If OZDI holds, I_Z={0}, so tangency is vacuous. Conversely, under
+the exact moment reconstruction, Dirichlet coefficient uniqueness
+and canonical PrimeRowsIndependent, tangency gives zero prime-row
+pairings and hence OZDI by the minimal-relation gradient argument.
+
+Therefore, under those receiver hypotheses:
+  PNT_DAI_RELATION_MOMENT_ADMISSION <-> OZDI.Statement.
+
+The same receiver only needs the prime-indexed consequence:
+  PRIME_ONLY_TANGENCY:
+    Relation(P) -> for every prime p,
+      sum_(k,m) partial_(k,m)P(Z)
+        (-log p)^m/p^(2k+3)=0.
+
+Correction on logical strength:
+  PRIME_ONLY_TANGENCY is not a strictly weaker mathematical
+  conclusion once PrimeRowsIndependent is assumed. It too implies
+  OZDI, and therefore is equivalent to full PNT-DAI tangency under
+  the same receiver assumptions. It is, however, a weaker analytic
+  obligation to prove directly: it asks only for prime-indexed
+  annihilation rather than the full Dirichlet transform on Re(s)>1.
+
+Montgomery and PRT may help estimate or localize prime-only
+statistics, but quantitative estimates do not establish the exact
+prime-only tangency identity. The relation-to-prime-only implication
+remains the core open theorem.
+
+No WX endpoint is closed and no evidence is promoted.
+
+Remaining WX endpoints: 3
