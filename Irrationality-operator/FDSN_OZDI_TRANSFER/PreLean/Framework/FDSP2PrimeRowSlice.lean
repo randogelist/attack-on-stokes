@@ -15,12 +15,35 @@ selected FDSP2 rows are identified with the OZDI rows.
 
 noncomputable section
 
-namespace FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure
+namespace FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.FDSP2PrimeRowSlice
 
 open NumberTheory.FrontdoorSpecialisation2.Hyper
 open NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics
 open FDSNOZDIPrimeLift
 open CX01OZDI
+
+
+/-- Pointwise common-factor transfer for prime-indexed row families. -/
+theorem linearIndependent_of_common_prime_factor
+    {ι : Type*} {P : Type*}
+    (w : P → ℂ) (f : ι → P → ℂ)
+    (h : LinearIndependent ℂ (fun i p => w p * f i p)) :
+    LinearIndependent ℂ (fun i p => f i p) := by
+  classical
+  apply linearIndependent_iff'.mpr
+  intro s c hc i hi
+  apply (linearIndependent_iff'.mp h s c ?_) i hi
+  funext p
+  have hp := congrFun hc p
+  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at hp ⊢
+  calc
+    (∑ j ∈ s, c j * (w p * f j p))
+        = ∑ j ∈ s, w p * (c j * f j p) := by
+          apply Finset.sum_congr rfl
+          intro j hj
+          ring
+    _ = w p * ∑ j ∈ s, c j * f j p := by rw [Finset.mul_sum]
+    _ = 0 := by rw [hp]; simp
 
 /-- The selected positive-dilation jet carrying OZDI index (k,m). -/
 def ozdiJet (t₀ : ℝ) (ht₀ : 0 < t₀) (i : Index) : Jet where
