@@ -25,9 +25,10 @@ The analytic receiver is localized to one FDSN-detecting prime; see [Spine/SINGL
 1. **Minimal relation and gradient.** Assume a nonzero polynomial
    relation P of least total degree. Characteristic zero gives a
    nonzero evaluated partial derivative.
-2. **FDSN prime witness.** For
-   q_(k,m)(r)=(-log r)^m/r^(2*k+3), finite prime-coordinate
-   independence gives a prime p with b_P(p-1)≠0.
+2. **OZDI coefficient witness.** The existing S02b separation_derived
+   gives a natural index n with b_P(n)≠0 by a least-k/largest-m
+   leading-term argument. A prime restriction is unnecessary because
+   the P-functional has a pole at every positive integer square.
 3. **Canonical P-functional.** Reuse
    BKQRH_OZI/CX_01_OZDI/Spine/S03_LocalFunctional.lean:
    H_P(z)=Σ_(n≥0)b_P(n)/(1-z/(n+1)^2).
@@ -75,11 +76,12 @@ Only classical Riemann Hypothesis is retained as the active RH-type CX candidate
 
 ## Important scope and evidence notes
 
-The generic FDSN theorem FDSN_ARITHMETICS_PRIME_CRITERION is available
-as a source entrypoint, but its existing FDSP2_PRIME_ROWS application
-concerns twistedRow, not automatically the q_(k,m) family. Prove the
-specialization explicitly or use the direct finite prime-separation
-argument.
+The generic FDSN theorem FDSN_ARITHMETICS_PRIME_CRITERION is a parent
+arithmetic endpoint, but its existing FDSP2_PRIME_ROWS application
+concerns twistedRow. It is not automatically the OZDI coefficient
+family. The current OZDI S02b proof gives a natural-index coefficient
+witness directly; no prime specialization is needed for the
+P-functional residue argument.
 
 FDSN_ARITHMETICS/PRELEAN_AUDIT.md currently reports native execution
 NOT PERFORMED and parent evidence UNKNOWN. Treat current FDSN native
