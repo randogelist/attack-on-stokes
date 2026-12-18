@@ -54,4 +54,18 @@ def PFunctional (I : Finset Index) (p : Poly) (h : Index → ℂ) : ℂ :=
     Relation p ↔ evalP p = 0 := by
   rfl
 
+/-- The P-functional is additive in the tangent direction. -/
+theorem PFunctional_add_tangent (I : Finset Index) (p : Poly)
+    (h₁ h₂ : Index → ℂ) :
+    PFunctional I p (fun i => h₁ i + h₂ i) =
+      PFunctional I p h₁ + PFunctional I p h₂ := by
+  simp [PFunctional, add_mul, Finset.sum_add_distrib]
+
+/-- The P-functional is homogeneous in the tangent direction. -/
+theorem PFunctional_smul_tangent (I : Finset Index) (p : Poly)
+    (a : ℂ) (h : Index → ℂ) :
+    PFunctional I p (fun i => a * h i) =
+      a * PFunctional I p h := by
+  simp [PFunctional, mul_assoc, Finset.mul_sum]
+
 end Secondgen.Admission
