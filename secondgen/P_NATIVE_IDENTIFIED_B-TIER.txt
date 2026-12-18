@@ -4081,3 +4081,173 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed for this adapter.
 
 Remaining WX endpoints: 2
+
+
+================================================================================
+39. FDSP2 BOUNDARY SPECIALIZATION AUDIT — COEFFICIENT-FIELD FIREWALL
+================================================================================
+
+This section audits the proposed FDSP2 -> P-native numerical
+independence bridge against the exact parent source.
+
+Sources:
+  Irrationality-operator/FDSP2_HYPERTRANSCENDENCE/README.md
+  Irrationality-operator/FDSP2_HYPERTRANSCENDENCE/main.lean
+  Irrationality-operator/FDSP2_HYPERTRANSCENDENCE/Spine/Mixed.lean
+  Irrationality-operator/FDSP2_HYPERTRANSCENDENCE/Spine/Family.lean
+  secondgen/PreLean/FDSP2_BOUNDARY_JET_DERIVATION.md
+
+39.1 EXACT BOUNDARY IDENTITY
+
+For:
+  F_(A_c)(s,t)=sum_(n>=1)A_c(t/n^2)n^(-s),
+the parent mixed_eval theorem is stated for arbitrary complex t
+on Re(s)>1.
+
+The weight identity gives:
+  A_c^(ell)(0)=ell! a_ell.
+
+Therefore:
+  partial_s^m partial_t^ell F_(A_c)(s,0)
+    =ell! a_ell zeta^(m)(s+2ell).
+
+At s=3:
+  partial_s^m partial_t^ell F_(A_c)(3,0)
+    =ell! a_ell Z_(ell,m).
+
+This is an exact boundary coordinate identity. It is not a theorem
+of algebraic independence of the boundary values.
+
+39.2 PARENT HYPERTRANSCENDENCE SCOPE
+
+The public Jet index in Labels.lean requires lambda>0.
+The parent theorem proves algebraic independence of the positive-
+parameter function-germ family over the coefficient field generated
+by s and all shifted primitive Dirichlet L-derivatives.
+
+The base field already contains the ordinary zeta/L-derivative
+functions appearing in the t=0 boundary identity.
+
+Thus the parent theorem is a functional independence theorem over
+a field that contains the ordinary L-function family. It does not
+assert that the numerical values:
+  zeta^(m)(2k+3)
+are algebraically independent over Q.
+
+The boundary identity places the P-native coordinates in the
+ordinary L-function coefficient field after specialization; it
+does not move them outside that field.
+
+39.3 ALGEBRAIC REASON THE PRIME-COEFFICIENT THEOREM DOES NOT TRANSFER
+
+Section 38 correctly proves algebraic independence of the
+coefficient sequences alpha_(k,m) inside the Dirichlet-convolution
+algebra over C.
+
+Let:
+  L_0(a)=sum_n a(n)
+for a in ell^1(N). This is a C-algebra character:
+  L_0(a*b)=L_0(a)L_0(b).
+
+The numerical coordinates are:
+  Z_(k,m)=L_0(alpha_(k,m)).
+
+An algebraically independent family in a C-algebra need not remain
+algebraically independent after applying a character to C. In fact,
+the evaluation map from C[X_i] to C sending X_i to the fixed
+complex number Z_i has a nonzero kernel containing X_i-Z_i.
+
+The desired numerical statement concerns the intersection of this
+kernel with Q[X_i], not injectivity over C.
+
+Therefore:
+  convolution-algebraic independence over C
+does not imply:
+  numerical algebraic independence of the L_0(alpha_i) over Q.
+
+The FDSP2 prime-coefficient criterion is a theorem about arithmetic
+functions under convolution. It is not a theorem about injectivity
+of a single scalar character on their generated algebra.
+
+39.4 DERIVATIONS DO NOT AUTOMATICALLY DESCEND THROUGH L_0
+
+The FDSP2 prime-coordinate derivations D_p are derivations of the
+convolution algebra. To use them on a numerical relation after
+applying L_0, one would need the kernel of L_0 to be stable under
+the relevant derivations, or another proved compatibility.
+
+Such stability is not automatic. A character kernel is a maximal
+ideal, and a general derivation need not preserve it.
+
+Thus one cannot apply D_p to the scalar equation:
+  L_0(C_P)=P(Z)=0
+as though it were the algebra identity C_P=0.
+
+A valid numerical receiver must prove the required derivation /
+specialization compatibility independently.
+
+39.5 CORRECTED FDSP2 CONTRIBUTION
+
+The exact reusable contributions are:
+
+  (A) mixed_eval at t=0 gives the boundary coordinate identity;
+  (B) positive-t function germs are algebraically independent over
+      the stated L-function coefficient field;
+  (C) prime-coordinate derivations prove algebraic independence
+      of the P-native coefficient sequences in the convolution
+      algebra over C;
+  (D) Sections 33–35 identify full vertical-shift persistence with
+      convolution coefficient vanishing.
+
+These are valuable structural results, but no one of (A)-(D)
+implies a numerical Q-algebraic-independence theorem at t=0.
+
+39.6 THE ACTUAL MISSING TRANSFER THEOREM
+
+The required new theorem must be explicitly numerical:
+
+  For every finite I and every nonzero
+    P in Q[X_(k,m):(k,m) in I],
+  prove:
+    P((zeta^(m)(2k+3))_(k,m in I)) != 0.
+
+A possible FDSP2-assisted route would require a boundary
+specialization principle that transfers the parent positive-t
+functional independence to the selected t=0 numerical tuple,
+with the coefficient field and specialization kernel handled
+explicitly.
+
+Continuity, analyticity, continuum cardinality, germ independence,
+and convolution-algebraic independence alone are insufficient.
+
+An alternative is a direct arithmetic theorem proving:
+  L_0(C_P)!=0
+for every nonzero rational polynomial P.
+That is precisely the desired numerical algebraic independence
+in the P-native coordinates, so it cannot be claimed as a
+consequence of the already established convolution result.
+
+39.7 STATUS
+
+Derived / audited:
+  - exact FDSP2 t=0 boundary coordinate identity;
+  - precise positive-parameter scope of the parent theorem;
+  - identification of its L-function coefficient field;
+  - proof that convolution algebraic independence over C does not
+    descend automatically through L_0;
+  - identification of the exact rational-kernel intersection
+    required for numerical OZDI.
+
+Open:
+  - numerical boundary-specialization theorem over Q;
+  - compatibility of prime derivations with the scalar character,
+    if that route is pursued;
+  - direct nonvanishing L_0(C_P) for every nonzero rational P.
+
+This section prevents an invalid FDSP2-to-OZDI inference. It does
+not weaken the established functional hypertranscendence result.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 2
