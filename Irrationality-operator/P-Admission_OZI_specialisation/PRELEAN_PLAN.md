@@ -85,6 +85,9 @@ a nonconstant rational-polynomial observable with value zero.
   product, continuation, phase-collapse and PNT interfaces.
 - `ConcreteOddZeta.lean`: finite rational-polynomial carrier and
   evaluation at the real odd-zeta values.
+- `AperyMomentState.lean`: exact L-series moment identity and the
+  ζ(3) base-mass anchor. The full ℓ² spectral operator is not yet a
+  formal dependency of the conditional receiver.
 - `KingsPrimeSeries.lean`: literal KINGS product and Dirichlet series,
   rational phase collapse, untwisted series and initial analytic adapter.
 - `StrongToWeak.lean`: analyticity at (1) implies vanishing normalized
