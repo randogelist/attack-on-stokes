@@ -61,15 +61,21 @@ series. It proves the exact rational phase collapse when the denominator
 divides the progression modulus. It also exposes the initial convergence
 and termwise logarithmic-derivative obligations as an explicit adapter.
 
-`StrongKGRHCertificate` records:
+`StrongKGRHContinuation` records the literal C₀ CX:
 - a holomorphic continuation to `Re(s)>1/2`;
 - zero-freeness on that half-plane;
-- agreement with the actual KINGS product on `Re(s)>1`;
+- agreement with the actual KINGS product on `Re(s)>1`.
+
+`StrongKGRHAnalyticUpgrade` is the C₁ classical analytic adapter. It
+adds:
+- the initial identity between the prime logarithmic-derivative series
+  and the logarithmic derivative of the initial KINGS product;
 - a continued logarithmic derivative equal to the continuation's
   logarithmic derivative;
 - analyticity of that continued logarithmic derivative at (s=1);
-- the initial identity between the prime logarithmic-derivative series and the logarithmic derivative of the initial KINGS product;
 - agreement with the initial Dirichlet series on the initial half-plane.
+
+The concrete capstone takes C₀ and C₁ separately. Only C₀ is conjectural.
 
 `PNTAbelianProvider` now requires only the fixed-modulus untwisted
 PNT Abelian limit. Factorial divisibility cofinality is proved internally,
