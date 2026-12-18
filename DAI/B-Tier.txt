@@ -2658,7 +2658,4 @@ Child evidence:
 The child has three local WX obligations. They refine the existing
 parent DAI work packages and do not increase the parent count.
 
-Parent DAI active register remains §20:
-  Remaining WX endpoints: 10
-
 Remaining WX endpoints: 10
