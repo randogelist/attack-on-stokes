@@ -44,4 +44,16 @@ def WeakPolynomialKingsAdmission : Prop :=
     ∀ J : ℕ, 2 ≤ J →
       ∃ j : ℕ, J ≤ j ∧ HasZeroWeakKINGSResidue P j
 
+
+/-- Classical fixed-modulus PNT-AP provider: the untwisted normalized
+KINGS logarithmic derivative has residue one at s=1. -/
+def UntwistedKINGS_PNT_AP : Prop :=
+  ∀ j : ℕ, 2 ≤ j →
+    Filter.Tendsto
+      (fun σ : ℝ =>
+        ((σ - 1 : ℝ) : ℂ) *
+          oddZetaKingsUntwistedLogDerivative j σ)
+      (nhdsWithin 1 (Set.Ioi 1))
+      (𝓝 (1 : ℂ))
+
 end PAdmissionOZIConditional
