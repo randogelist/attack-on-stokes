@@ -300,9 +300,11 @@ immutable five-field binding:
   target=<one target above>
   worker=<explicit leaner-e-NN assignment>
 
-The exact current source commit observed for this planning pass is
-7a63120176a3ad83ff846f4d84c9a91ca763a103. Any subsequent source edit
-requires a new commit binding and fresh request IDs.
+The earlier planning snapshot was 7a63120176a3ad83ff846f4d84c9a91ca763a103.
+The secondgen Lake manifest was added afterward. Resolve the exact current main
+commit immediately before any immutable request; never reuse this earlier
+snapshot for a later source tree. Any subsequent source edit requires a fresh
+commit binding and new request IDs.
 
 NOT READY FOR CI SOURCE
 -----------------------
@@ -333,5 +335,29 @@ The observed provider pin remains
   randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
 with active NOTE-0051. No provider pin adoption or project-goal change is
 made here.
+
+Remaining WX endpoints: 7
+
+
+CI PACKAGE PREFLIGHT CORRECTION
+-------------------------------
+
+The native CI controller's foundation() rejects a dependency-bearing Lake
+package if lake-manifest.json is absent. secondgen originally had a lakefile
+with a path dependency but no manifest, so none of C1-C8 was yet admissible.
+
+Added:
+  secondgen/lake-manifest.json
+
+The manifest pins the two local path dependencies using the same structure as
+the existing attack-on-zeta package:
+  NativeMathlib433 -> ../LeanCutout/NativeMathlib/Mathlib433
+  IrrationalityOperator -> ../Irrationality-operator
+
+This is static lockfile preparation based on the existing package manifests.
+It has not been checked by Lake. C0 remains a source/configuration review
+obligation; the first native module build will be the first actual Lake
+validation. If Lake reports manifest inconsistency, stop and repair the
+manifest before running further batches.
 
 Remaining WX endpoints: 7
