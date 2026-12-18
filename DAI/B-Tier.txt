@@ -8793,3 +8793,46 @@ Updated status:
 No WX endpoint is closed and no evidence is promoted.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+74. RATIONAL-SHIFT PRT POLARIZATION — SECOND-ORDER SCALE OBSTRUCTION
+================================================================================
+
+A natural attempt to extract signed information from PRT is to compare
+the polynomial observable P with the rationally shifted observable
+P+a/d, when P(Z)=0.
+
+Let e_r=P(Z_r)=O((log r)^M/r^2). The PRT limits for
+  a/d
+and
+  a/d+e_r
+are both c(a/d).
+
+For prime-root indices r with d not dividing r, put x_r={ra/d}.
+For all sufficiently large r, no fractional-part boundary is crossed,
+and
+  B_2({r(a/d+e_r)})-B_2({ra/d})
+    =(2x_r-1)r e_r+(r e_r)^2.
+
+Subtracting the normalized PRT limits yields
+  (1/X)sum_(r<=X,r in R_0,d∤r)
+    log(r)(2{ra/d}-1)r e_r -> 0,
+since the quadratic contribution is absolutely summable.
+
+But this is automatic from the truncation estimate:
+  r e_r=O((log r)^M/r),
+so the numerator is already O((log X)^(M+2)) by comparison with
+all integers. Thus the first-order PRT normalization X is too coarse
+to extract any new prime-gradient information.
+
+A useful PRT strengthening would require a second-order or
+polylogarithmically renormalized asymptotic, uniform in rational
+shifts and finite polynomial support. No such result is currently
+available in the inspected source.
+
+This confirms the correction in Section 73: the standard PRT
+Bernoulli average is a rationality detector, not a prime-row
+recovery map. No GRH + PRT -> PNT-DAI implication is established.
+
+Remaining WX endpoints: 8
