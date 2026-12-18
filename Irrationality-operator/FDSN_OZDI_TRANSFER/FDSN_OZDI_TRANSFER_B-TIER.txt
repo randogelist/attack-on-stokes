@@ -747,4 +747,24 @@ locations and standard upper estimates do not alone give this
 relation-sensitive coefficient identity. See
 Spine/COMPLETED_ZETA_MULTI_GRH_REDUCTION.md.
 
+
+RH INPUT MINIMIZATION
+The active P-functional uses only ζ_Q, its derivatives, rational-prime
+rows and ordinary von Mangoldt prime powers. Therefore retain classical
+Riemann Hypothesis as the sole active RH-type CX candidate.
+Dirichlet GRH, Dedekind RH beyond K=Q, Hecke GRH, automorphic GRH,
+zero-density, pair-correlation and function-field RH are dormant until
+a concrete character/ideal/automorphic/family-statistics adapter is
+constructed.
+
+The existing RH library can derive CLASSICAL_RH from
+RE_DEDEKIND_RH plus RHAX06_CYCLOTOMIC_FACTORIZATION through the
+abelian-Dedekind -> Dirichlet -> Riemann chain. This is a conditional
+library provenance route, not an unconditional RH proof. For the
+minimal assumption set, use CLASSICAL_RH directly; the stronger
+all-field Dedekind premise and RHAX06 are unnecessary.
+
+No Lake imports changed. This is a research dependency reduction only.
+See Spine/RH_INPUT_MINIMIZATION.md.
+
 Remaining WX endpoints: 1
