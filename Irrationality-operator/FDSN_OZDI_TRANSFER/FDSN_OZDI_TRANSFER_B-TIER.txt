@@ -119,3 +119,28 @@ polynomial degree. The implication G_P(0)=0 => G_P≡0 is still an
 unproved special arithmetic rigidity assertion and cannot be inferred
 from the commutator or germ independence. The sole WX remains the
 nonvanishing of χ₀(P(a)) for every nonzero finite rational polynomial P.
+
+CHARACTER-SPACE TANGENCY
+Let R=Q[X_(k,m)] and ev₀(X_(k,m))=ζ^(m)(2k+3). FDSN gives
+injectivity of the abstract substitution X_(k,m)↦a_(k,m) into the
+Dirichlet-convolution algebra. OZDI is injectivity of ev₀ itself.
+For δX_(k,m)=X_(k,m+1), the orbit satisfies
+G'_P(t)=ev_t(δP), and λ=ev₀∘δ is a tangent derivation at ev₀.
+If I=ker(ev₀) were δ-stable, every orbit Taylor coefficient of P∈I
+would vanish, giving G_P≡0 and contradicting germ independence.
+But δ-stability is not established and is a strong arithmetic assertion.
+
+FINITE-ORDER CONTACT DICHOTOMY
+A hypothetical nonzero P with ev₀(P)=0 either has a transverse zero
+(ev₀(δP)≠0), or has higher-order contact. If the first nonzero
+ev₀(δ^r P) occurs at finite r, the orbit has a finite-order zero,
+which is compatible with germ independence. Only infinite-order
+contact is ruled out by germ independence. The orbit route therefore
+requires exclusion of every finite-order algebraic contact.
+
+SINGULAR TARGET REFINED
+FDSN_ORBIT_TRANSVERSALITY_EXCLUSION is a descriptive name for the
+required OZDI conclusion, not a closed sublemma. A useful next subproblem
+is a quantitative arithmetic restriction on the first nonzero orbit
+derivative at a hypothetical relation. No such restriction is currently
+proved. Sole WX remains numerical evaluation faithfulness.
