@@ -61,19 +61,20 @@ def RHQQRHToPFA : Prop :=
   ∀ I : Inputs,
     I.classicalRH →
     CofinalQQRH →
+    I.finiteArithmetic →
     FunctionalAnnihilation
 
 /-- The equivalent one-interface provider. Since cofinal QQRH is
 equivalent to RH, explicitly passing it does not strengthen the
 relation-sensitive RH-to-PFA obligation. -/
 def RHToPFA : Prop :=
-  ∀ I : Inputs, I.classicalRH → FunctionalAnnihilation
+  ∀ I : Inputs, I.classicalRH → I.finiteArithmetic → FunctionalAnnihilation
 
 theorem RHQQRHToPFA_iff_RHToPFA :
     RHQQRHToPFA ↔ RHToPFA := by
   constructor
   · intro h I hRH
-    exact h I hRH (cofinalQQRH_of_RH hRH)
+    exact h I hRH I.finiteArithmetic (cofinalQQRH_of_RH hRH) I.finiteArithmetic
   · intro h I hRH hCofinal
     exact h I hRH
 
@@ -88,10 +89,10 @@ theorem RHToPFA_iff_RHToOZDI :
   constructor
   · intro h I hRH
     exact (FDSNOZDITransfer.PreLean.ozdi_iff_functionalAnnihilation).2
-      (h I hRH (cofinalQQRH_of_RH hRH))
+      (h I hRH (cofinalQQRH_of_RH hRH) I.finiteArithmetic)
   · intro h I hRH
     exact (FDSNOZDITransfer.PreLean.ozdi_iff_functionalAnnihilation).1
-      (h I hRH)
+      (h I hRH I.finiteArithmetic)
 
 /-- Main parent checkpoint. -/
 abbrev OZDI_ANALYTICAL_ARITHMETIC_CLOSURE : Prop := RHQQRHToPFA
@@ -103,7 +104,7 @@ theorem ozdi_of_analytical_arithmetic_closure
     (I : Inputs) :
     _root_.OZDI.Statement :=
   (FDSNOZDITransfer.PreLean.ozdi_iff_functionalAnnihilation).2
-    (hClosure I I.classicalRH (cofinalQQRH_from_RH I))
+    (hClosure I I.classicalRH (cofinalQQRH_from_RH I) I.finiteArithmetic)
 
 /-- Explicit two-interface form, retaining RH and cofinal QQRH in the
 theorem signature while making their dependency relation visible. -/
@@ -111,10 +112,11 @@ theorem ozdi_of_RH_and_cofinalQQRH
     (I : Inputs)
     (hRH : I.classicalRH)
     (hCofinal : CofinalQQRH)
+    (hFinite : I.finiteArithmetic)
     (hTransfer : RHQQRHToPFA) :
     _root_.OZDI.Statement :=
   (FDSNOZDITransfer.PreLean.ozdi_iff_functionalAnnihilation).2
-    (hTransfer I hRH hCofinal)
+    (hTransfer I hRH hCofinal hFinite)
 
 /-- The selected finite-slope arithmetic package is available
 independently of the open RH-to-PFA theorem. -/
