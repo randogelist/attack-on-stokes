@@ -113,4 +113,26 @@ theorem gramFinite_symm (N : ℕ) (α β : ℕ × ℕ) :
   intro n hn
   ring
 
+/-- Complex-bilinear finite GP Gram pairing. The coefficients are not
+conjugated, matching the complex-linear tangent convention of PFunctional. -/
+def gramPairing (N : ℕ) (I : Finset (ℕ × ℕ))
+    (a b : ℕ × ℕ → ℂ) : ℂ :=
+  ∑ α ∈ I, ∑ β ∈ I,
+    a α * b β * (gramFinite N α β : ℂ)
+
+/-- The finite GP Gram pairing is symmetric in its two arguments. -/
+theorem gramPairing_symm (N : ℕ) (I : Finset (ℕ × ℕ))
+    (a b : ℕ × ℕ → ℂ) :
+    gramPairing N I a b = gramPairing N I b a := by
+  classical
+  unfold gramPairing
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro α hα
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro β hβ
+  rw [gramFinite_symm]
+  ring
+
 end Secondgen.GP
