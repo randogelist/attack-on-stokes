@@ -1460,3 +1460,31 @@ Evidence boundary:
 
 Parent WX register is unchanged:
   Remaining WX endpoints: 1
+
+
+CORRECTION — ACTIVE WORKER TARGET
+
+The RH/cofinal-QQRH analytical-arithmetic target registered in the
+preceding CI correction is not the active target for the current
+worker request. It is retained as a separate parent research route.
+
+The current requested target is the conditional PNT-DAI ⇒ OZDI
+closure, recorded in:
+  DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt
+
+Its exact audit module is:
+  FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck
+
+Its substantive hypotheses remain explicit:
+  CX_PNT;
+  CX_PNT -> relation-sensitive principal moment annihilation;
+  canonical moment reconstruction;
+  PrimeRowsIndependent.
+
+No implication from RH alone to the PNT-DAI transfer is claimed.
+No PNT-DAI conditional closure is promoted to unconditional OZDI.
+
+The RH/cofinal-QQRH route remains available as a separate analytical
+donor and is not included in the current PNT-DAI worker target.
+
+Remaining WX endpoints: 1
