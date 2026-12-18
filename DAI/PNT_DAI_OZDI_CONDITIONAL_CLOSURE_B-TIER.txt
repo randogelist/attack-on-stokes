@@ -2339,3 +2339,106 @@ only observed PrimeLift goal, then proceed to the isolated conditional
 receiver and its axiom report.
 
 Remaining WX endpoints: 3
+
+
+## 34. Blown-up PRT defect — extraction of the leading nonzero gradient coefficient
+
+The ordinary PRT statistic has an X-normalization and sees only the
+baseline prime-root mass. A sharper statistic is obtained by
+subtracting B_2(0)=1/6 and rescaling by the first nonzero exponent
+block of the finite relation gradient.
+
+Fix finite support I and suppose P(Z)=0. Write
+  a_(k,m)=partial_(k,m)P(Z),
+  G_P(n)=sum_(k,m in I) a_(k,m)(-log n)^m/n^(2k+3).
+
+Let k0 be the least k for which some a_(k,m) is nonzero, and let M
+be the greatest m with a_(k0,m) != 0. Put s0=2k0+3 and
+  H(X)=sum_m a_(k0,m)(-X)^m.
+Then deg H=M and its leading coefficient is (-1)^M a_(k0,M).
+
+The truncation error satisfies
+  e_r=P(Z_r)-P(Z)
+      =-sum_(n>r)G_P(n)+O(||Z-Z_r||^2).
+
+By the integral test / Euler summation, the first exponent block
+dominates:
+  sum_(n>r) n^(-s0)H(log n)
+    = r^(1-s0)/(s0-1) H(log r)
+      +O(r^(1-s0)(log r)^(M-1))
+      +O(r^(-s0)(log r)^M).
+Higher k-blocks are smaller by at least r^-2. The quadratic Taylor
+remainder is also lower order. Hence
+  r^(s0-2)e_r
+    = -H(log r)/(s0-1)
+      +O((log r)^(M-1))
+      +o(1) at the corresponding scaled order.
+
+For all sufficiently large r, |r e_r|<1/2, so
+  1/6-B_2({r e_r})=|r e_r|-(r e_r)^2.
+
+Therefore
+  r^(s0-2)(1/6-B_2({r e_r}))
+    = |H(log r)|/(s0-1)
+      +O((log r)^(M-1))
+      +o((log r)^M).
+
+Assume the PRT prime-root set R0 has full logarithmic prime mass:
+  theta_R0(X):=sum_(p<=X,p in R0)log p = X+o(X).
+This is the sparse-complement conclusion recorded in the GGDMRH
+prime-root dossier.
+
+The weighted prime number theorem / partial summation then gives
+  sum_(p<=X,p in R0)log(p)|H(log p)|
+    ~ |a_(k0,M)| X(log X)^M.
+
+Consequently the blown-up PRT defect has the limit
+  lim_(X->infinity)
+    (s0-1)/(X(log X)^M)
+    * sum_(p<=X,p in R0)
+       log(p)*p^(s0-2)*
+       (1/6-B_2({p e_p}))
+    = |a_(k0,M)|.
+
+This is a finite-support leading-coefficient detector. It isolates
+the highest derivative coordinate in the first nonzero k-block of
+the evaluated gradient.
+
+34.1 SCOPE AND LIMITATION
+
+The new limit is positive when the selected gradient coefficient is
+nonzero. For a minimal-degree nonzero relation in characteristic
+zero, at least one evaluated partial derivative is nonzero, so some
+(k0,M) can be selected and the blown-up statistic detects it.
+
+This is not yet a contradiction: the ordinary PRT theorem only
+controls the unscaled X-normalized Bernoulli average. The blown-up
+statistic has an additional p^(s0-2) weight and a
+(log X)^M normalization. The ordinary PRT limit does not prescribe
+its value.
+
+A contradiction would follow if an independent AHVRPNT/Montgomery/
+PNT-DAI estimate forced this same blown-up defect to be o(X(log X)^M)
+or to have a different limit. No such estimate has yet been derived.
+
+Thus this is a new on-paper detector theorem, not OZDI and not a
+GRH+PRT proof. Its assumptions include the full logarithmic prime
+mass of R0 and the stated finite-support asymptotics.
+
+## 34.2 PROPOSED LEAN ENDPOINTS
+
+Suggested module:
+  DAI/Spine/PRTBlownUpGradientDetector.lean
+
+Proposed declarations:
+  firstNonzeroGradientBlock
+  leadingGradientPolynomial
+  truncatedObservable_tail_asymptotic
+  bernoulliDefect_scaled_asymptotic
+  primeRoot_full_log_mass
+  blownUpPRTGradient_limit
+  nonzero_minimal_relation_has_positive_detector_limit
+
+No such module or native verification is claimed.
+
+Remaining WX endpoints: 3
