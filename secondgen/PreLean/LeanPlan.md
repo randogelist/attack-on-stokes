@@ -137,3 +137,22 @@ chain-rule identity
 `SupportedOn I` and `FiniteRelation I P`, so the finite sum is tied to the
 actual polynomial coordinate support. The remaining source theorem should
 formalize this chain rule without adding any independence assumption.
+
+## P-admission Riesz node
+
+The finite P-functional has a unique GP-Gram Riesz representative whenever
+the relevant finite Gram block is strictly positive definite. The on-paper
+derivation is in `P_ADMISSION_GP_RIESZ_REPRESENTATION.md`. The Lean
+`PAdmissionNode` now carries a complex Riesz coefficient vector and an
+explicit `gramRepresentation` equality field. This is intentionally a
+proof obligation on node construction; the source does not claim every
+polynomial relation automatically has an FDSP/AHVR realization.
+
+## AHVRPNT interface correction
+
+The exact AHVRPNT sources recover a Dirichlet-character zero-counting measure
+from von-Mangoldt prime-power moments and a Poisson-kernel weak limit. This
+is not the GP measure. See `AHVRPNT_INTERFACE_AUDIT.md`. The next bridge
+must be a proved transform between the GP monomial feature space and the
+AHVRPNT compactly-supported test-function space, or else keep the two
+representations separate until such a transform exists.
