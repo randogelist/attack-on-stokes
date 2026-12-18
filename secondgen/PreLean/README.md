@@ -53,3 +53,10 @@ numerical independence transfer.
 - [SourceAdapter.lean](Spine/FDSP/SourceAdapter.lean): narrow re-export of
   the parent FDSP2 hypertranscendence and continuum-dilation theorem source;
   it does not redeclare either result as an axiom.
+
+- [GP_STRICT_GRAM_DERIVATION.md](GP_STRICT_GRAM_DERIVATION.md): strict
+  positive definiteness of every finite limiting GP Gram block and eventual
+  full rank of finite truncations.
+- [GP_MOMENT_DETERMINACY.md](GP_MOMENT_DETERMINACY.md): Carleman/Hausdorff
+  proof that the full GP mixed-moment family uniquely determines its
+  two-variable positive measure.
