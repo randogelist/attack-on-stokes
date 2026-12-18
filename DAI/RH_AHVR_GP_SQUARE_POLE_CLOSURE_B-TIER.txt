@@ -2673,3 +2673,105 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Sections 46–49.
 
 Remaining WX endpoints: 1
+
+================================================================================
+22. RH-CONDITIONAL PRIME-SIDE CUTOFF REMOVAL FOR THE SOLOBOLO RATIONAL TEST FAMILY
+================================================================================
+
+This section derives the prime-side cutoff estimate for the explicit
+Fourier kernels from Section 21. It isolates one borderline kernel and
+shows that classical RH supplies exactly the needed cancellation there.
+
+Fix r,a>=0 and an integer l>=1. Put
+  q=r+2,
+  A=a+l/2,
+  C=(r+1)!/sqrt((2r+2)!),
+  f_(r,a,l)(t)=Re(C/(A+i t)^q).
+
+For y>0, the elementary Fourier-Laplace identity is
+  integral_R f_(r,a,l)(t) cos(ty) dt
+    = pi*C*y^(q-1)*exp(-A*y)/Gamma(q).
+
+Since Gamma(q)=(r+1)!, this becomes
+  pi*y^(r+1)*exp(-A*y)/sqrt((2r+2)!).
+
+Apply this to the finite principal-character prime sum at
+  s_X(t)=sigma_X+i t,
+  sigma_X=1/2+width(X).
+The prime part of the weighted statistic is exactly
+  -1/sqrt((2r+2)!) *
+    sum_(2<=n<=X) Lambda(n)
+       (log n)^(r+1) n^(-(sigma_X+A)).
+The principal continuous subtraction contributes
+  +1/sqrt((2r+2)!) *
+    integral_1^X (log u)^(r+1)u^(-(sigma_X+A))du.
+Thus the combined arithmetic term is
+  D_X(r,A)=1/sqrt((2r+2)!) *
+    [ integral_1^X (log u)^(r+1)u^(-s_X)du
+      - sum_(2<=n<=X)Lambda(n)(log n)^(r+1)n^(-s_X) ],
+where s_X=sigma_X+A.
+
+CASE 1: A>1/2.
+
+Then s_X>=1+epsilon for some epsilon>0 for all sufficiently large X.
+Both the integral and the Mangoldt series converge absolutely as
+X->infinity, uniformly in X. Hence D_X has the expected limit by
+ordinary dominated convergence; no Montgomery hypothesis is needed.
+
+CASE 2: A=1/2.
+
+This occurs exactly at a=0,l=1. Then
+  s_X=1+delta_X,
+  delta_X=width(X)->0.
+The two terms separately grow as delta_X^(-(r+2)); their difference
+must be treated together.
+
+Let E_psi(u)=psi(u)-u. Under classical RH,
+  E_psi(u)=O(u^(1/2)log^2 u).
+Stieltjes partial summation applied to
+  phi_X(u)=u^(-(1+delta_X))(log u)^(r+1)
+shows that the tail of the centered difference is bounded by
+  O( integral_X^infinity
+      u^(-3/2)(log u)^(r+3)du
+      +X^(-1/2)(log X)^(r+3) ),
+uniformly for delta_X>=0. This tends to zero as X->infinity.
+Consequently D_X( r,1/2 ) converges to the boundary value of the
+RH-regularized difference between the Mangoldt sum and its continuous
+main integral. The estimate is uniform for each fixed r.
+
+COMPLETION CORRECTION
+
+The remaining principal completion term is
+  s^(-1) + (log(1/pi))/2 + (1/2)digamma(s/2).
+Its pairing with f_(r,a,l) is absolutely convergent because
+f_(r,a,l)(t)=O((1+|t|)^(-r-2)) and digamma(s/2)=O(log(2+|t|)).
+For sigma_X in a compact subinterval of (0,infinity), dominated
+convergence gives a finite limit as sigma_X downarrow 1/2.
+This is the explicit archimedean/pole correction for the test.
+
+CONSEQUENCE
+
+For every fixed SOLOBOLO rational kernel f_(r,a,l), classical RH
+therefore supplies the prime-side cutoff removal needed to pass from
+the finite principal AHVR response to the full noncompact test:
+  lim_(T->infinity) limsup_(X->infinity)
+    |primeStatistic(X,f_(r,a,l))
+      -primeStatistic(X,chi_T f_(r,a,l))|=0,
+with the borderline case handled by the centered Mangoldt estimate.
+
+Combined with the already established zero-side tail
+  O(T^(-r-1)log T),
+this yields a genuine RH-conditional AHVR explicit-formula identity
+for this finite rational-kernel family, including the stated
+archimedean/pole correction.
+
+SCOPE FIREWALL
+
+This closes the compact-cutoff sub-obligation for the SOLOBOLO
+Fourier-Laplace test family. It does NOT yet identify that Gram with
+the P-dependent PFA square-pole functional. The remaining provider
+bridge is the exact finite-family SOLOBOLO/PFA coefficient map and
+its residue compatibility. No OZDI conclusion follows from this
+test-family identity alone.
+
+Remaining WX endpoints: 1
