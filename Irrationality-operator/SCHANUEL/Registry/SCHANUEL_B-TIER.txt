@@ -30,7 +30,7 @@ Therefore K is algebraic over Q(T), so |T| = trdeg_Q K.
 Hence trdeg_Q K >= n iff S contains an algebraically independent
 n-element subfamily. Choosing one index for each selected observation gives
 the equivalent indexed finite-selection statement.
-Full on-paper derivation: SCHANUEL/FINITE_SELECTION_BRIDGE.md.
+Full on-paper derivation: SCHANUEL/Bridges/SCH-B0_FINITE_SELECTION.md.
 Status: BX; Lean verification pending.
 
 OPEN WX ENDPOINT
