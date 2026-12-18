@@ -26,6 +26,9 @@ open NumberTheory.FrontdoorSpecialisation2.Hyper
 open NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics
 open scoped NumberTheory.FrontdoorSpecialisation2.Hyper
 
+local instance : Algebra ℚ RightGerm :=
+  Algebra.compHom RightGerm (algebraMap ℚ ℂ)
+
 abbrev OZDIIndex := ℕ × ℕ
 
 /-- Countable deformed-zeta slice:
