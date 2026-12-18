@@ -150,21 +150,27 @@ where
 
 # 6. Endpoint classification
 
-BX-01 | C0_TO_C1
-A cofinal zero-free continuation plus the initial KINGS logarithmic-derivative identity and boundary analyticity adapter yields the full continuation certificate.
-Status: analytic adapter interface prepared; concrete derivation open.
+BX-01 | C1_TO_B
+Once the continued logarithmic derivative is analytic at s=1 and agrees
+with the initial KINGS logarithmic-derivative series, its normalized
+Abelian residue vanishes on the selected factorial subsequence.
+Status: on-paper derivation complete, conditional on the C1 certificate.
 
-BX-02 | C1_TO_B
-Analyticity of the continued logarithmic derivative at s=1 implies vanishing normalized Abelian residue on the selected factorial subsequence.
-Status: on-paper derivation.
+BX-02 | B_TO_A0
+Polynomial weak KINGS cofinality plus fixed-modulus PNT-AP and exact
+rational phase collapse excludes rational polynomial-observable values.
+Status: on-paper derivation complete, conditional on the PNT provider.
 
-BX-03 | B_TO_A0_AND_A1
-Weak KINGS cofinality first excludes rational polynomial-observable values by rational phase collapse and fixed-modulus PNT-AP. Applying that result to the composition with the minimal polynomial excludes all algebraic values, giving transcendence.
-Status: on-paper derivation.
+BX-03 | A0_TO_A1
+Minimal-polynomial composition upgrades universal irrationality of
+polynomial observables to universal transcendence.
+Status: on-paper derivation complete, conditional on the classical
+polynomial-composition adapter.
 
 BX-04 | A1_TO_OZI
-Universal polynomial-observable transcendence is equivalent to algebraic independence; the converse uses minimal-polynomial composition.
-Status: on-paper derivation; logical equivalence.
+Universal polynomial-observable transcendence is equivalent to
+algebraic independence of the odd-zeta value family.
+Status: on-paper derivation complete.
 
 CX-01 | KGRH_POLYNOMIAL_STRONG_COFINAL
 Explicit conjectural input, Section 4.
