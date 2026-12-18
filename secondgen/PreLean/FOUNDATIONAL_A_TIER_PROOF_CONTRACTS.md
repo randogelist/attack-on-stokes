@@ -236,3 +236,20 @@ Static source/API review:
 - No trace-class Fredholm determinant API was identified; A10 is staged honestly at finite dimension.
 
 Round 2 is static preparation only. No Lean/Lake/kernel execution was performed, so no claim of elaboration or compilation is made.
+## Pre-fix round 3 — analytic-domain and representation audit
+
+Third-pass corrections:
+
+- A2: added a local logarithm chart `f = exp ∘ g`, explicit compatibility `u_j = g^(j+1)`, and the variable convention mapping `X_0` to zero and `X_(j+1)` to `u_j`. This removes ambiguity in Bell-polynomial evaluation.
+- A6: finite and countable kernels now use real support locations in [0,1] consistently. The countable transform has an explicit per-term majorant target; absolute moment summability is separated from local uniform transform convergence. Repeated atoms remain allowed, with aggregate residues.
+- A7: added the actual polynomial subspace as the span of restricted monomials. Moment vanishing, polynomial annihilation, polynomial density, and annihilation of all continuous tests are now four distinct layers.
+- A8: changed finite kernels to real support locations and stated the scalar Laplace majorant with all variables and domain assumptions explicit: x∈[0,1], t≥0, ‖z‖<1. The Fubini proof uses exp(-(1-‖z‖)t).
+
+Cross-module consistency:
+
+- A6 and A8 now share the same real compact support convention [0,1].
+- A2 explicitly indexes the Bell variables by derivative order, avoiding an off-by-one ambiguity.
+- A9 remains on an open resolvent domain and does not assert an ordinary trace for the first resolvent.
+- A10 remains finite-dimensional at its first proof layer; the infinite-dimensional trace-class extension is not smuggled into the contract.
+
+Remaining mathematical proof obligations are unchanged in status: this round sharpens hypotheses and proof architecture but does not discharge the Stone–Weierstrass, Fubini, trace-class, Bell induction, or Jacobi proof obligations.
