@@ -144,9 +144,15 @@ The letters are schematic, not a fixed number of stages. We split the former C-s
 
 ## 4A. Stage C₁ — analytic upgrade
 
-`StrongKGRHAnalyticUpgrade` upgrades each zero-free continuation to a certificate carrying the initial product/logarithmic-derivative identity, the continued logarithmic derivative, its analyticity at s=1, and agreement with the initial Dirichlet series. This is a standard complex-analytic adapter, not a second conjectural input; its concrete derivation and formalization remain an obligation.
+Each C₀ continuation witness also carries the initial KINGS analytic certificate: the actual prime series is locally uniformly convergent, the initial product is holomorphic, and its logarithmic derivative is the intended Dirichlet series.
 
-The theorem `strongKGRHAnalyticUpgrade_of_cofinal` gives C₀ → C₁.
+Let \(H\) be the zero-free continuation and \(K\) the initial product. On \(\Re s>1\), \(H=K\), so \(H'=K'\). The initial identity gives
+\[
+D_{F,L}(s)=-K'(s)/K(s)=-H'(s)/H(s).
+\]
+Since \(H\) is holomorphic and nowhere zero on \(\Re s>1/2\), the function \(-H'/H\) is holomorphic throughout that half-plane, including at \(s=1\). This constructs the C₁ continued logarithmic derivative and proves C₀ → C₁ on paper.
+
+The Lean source currently exposes this construction as \`StrongKGRHAnalyticUpgrade\`; the analytic quotient/derivative bridge remains to be kernel-checked. It is not a second conjectural input.
 
 
 ## 5. Stage C₁ implies Stage B — weak polynomial KINGS cofinality
