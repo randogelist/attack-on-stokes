@@ -1,4 +1,6 @@
 import FDSP2_CLASSICAL_SCHANUEL_MATCH.Functional
+import FDSP2_ANALYTIC_FOUNDATION.DomainGeometry
+import FDSP2_ANALYTIC_FOUNDATION.BranchHolomorphy
 import FDSP2_ANALYTIC_FOUNDATION.PolynomialGermCompatibility
 import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.RingTheory.MvPolynomial.Tower
