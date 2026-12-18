@@ -13865,3 +13865,41 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+120. CORRECTION — RUNNING-PRIME EULER JET SIGN CONVENTION
+================================================================================
+
+CORRECTION TO SECTION 119.1:
+
+The differentiated local Euler logarithm is:
+  g_p^(j)(s)
+    =sum_(r>=1)(-1)^(j+1)r^(j-1)
+       (log p)^j p^(-rs).
+
+The expression in Section 119.1 that combines
+  (-1)^(j+1) * (-log p)^j
+has an extra sign factor and must be replaced by the formula above.
+
+Consequently, the first-variation coordinate is:
+  delta_p(k,m)
+    =sum_(j=0)^m binom(m,j)zeta^(m-j)(s_k)
+       *sum_(r>=1)(-1)^(j+1)r^(j-1)
+           (log p)^j p^(-r s_k),
+
+where the j=0 coefficient is -1/r.
+
+The r=1 leading polynomial in the k0 block therefore has
+coefficient of (log p)^M0:
+  (-1)^(M0+1) zeta(s_k0)a_(k0,M0)(P),
+as already stated in Section 119.2.
+
+The leading coefficient and all asymptotic conclusions in
+Sections 119.2–119.3 are unchanged. This correction makes the
+intermediate differentiated-series formula consistent with the
+declared local Euler logarithm g_p(s)=-sum_r p^(-rs)/r.
+
+No endpoint status changes.
+
+Remaining WX endpoints: 8
