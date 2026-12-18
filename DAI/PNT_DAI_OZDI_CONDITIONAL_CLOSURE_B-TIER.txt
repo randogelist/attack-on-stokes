@@ -1674,3 +1674,36 @@ It only closes the finite rank/detector side of the conditional
 receiver. No source or worker verification is claimed.
 
 Remaining WX endpoints: 3
+
+
+## 28. Montgomery wavelet synthesis audit
+
+For the finite P-gradient kernel
+  K_(P,s)(t)=sum_(k,m) a_(k,m)(-1)^m t^m exp(-(s+2k+3)t),
+the exact Mangoldt transform is its Stieltjes pairing against
+  dPsi=sum_(n>=2)Lambda(n)delta_(log n).
+
+After writing psi(exp t)-exp t=exp(t/2)E(t), integration by parts
+expresses the transform as an explicit main integral, the boundary
+term K_(P,s)(0), and a weighted pairing of E with K'_(P,s).
+
+The Montgomery smoothing differences B_h=S_(2h)-S_h telescope
+exactly over dyadic h. Pairing this identity against the exponentially
+decaying P-gradient kernel gives a valid wavelet synthesis of the
+PNT-DAI transform, with convergence justified by compact truncation
+and an exponential tail estimate in Re(s)>1.
+
+Prime-only wavelets require the explicit prime-power correction
+B_h-P_h from Li_90; it cannot be discarded without that estimate.
+
+Critical scope correction:
+  Montgomery's large-time extrema and the open Li_92 NEAR/FAR
+  moment bounds provide quantitative error control, not exact
+  relation-sensitive cancellation. They do not imply
+  Relation(P) -> M_P(s)=0.
+
+The remaining PNT-DAI analytical theorem is still the exact
+relation-sensitive cancellation of the full low-frequency plus
+dyadic-wavelet pairing. No endpoint is closed by this representation.
+
+Remaining WX endpoints: 3
