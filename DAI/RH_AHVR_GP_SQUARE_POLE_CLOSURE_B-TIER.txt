@@ -4042,3 +4042,120 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Section 64.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+65. RH-SEPARATED TRANSLATED ZERO DIVISORS — FINITE LOCAL-POLE
+    GRADIENT RECEIVER
+================================================================================
+
+Let s_k=2*k+3 and
+  L(s):=-zeta'(s)/zeta(s).
+
+For a finite evaluated P-gradient define the meromorphic function
+  C_P(s):=sum_(k,m in I) a_(k,m)(P)*L^(m)(s+s_k).
+
+On Re(s)>1 this is exactly the PNT-DAI transform M_P(s), by the
+absolutely convergent Mangoldt expansion. The meromorphic continuation
+is supplied by -zeta'/zeta.
+
+Assume classical RH. Every nontrivial zero rho has
+  rho=1/2+i*gamma.
+The translated poles of the k-block occur at
+  s=rho-s_k,
+hence on the vertical line
+  Re(s)=1/2-s_k=-2*k-5/2.
+
+For distinct k these vertical lines are disjoint.
+
+Choose, for each active k, any nontrivial zero rho_k of zeta and put
+  s_k^*=rho_k-s_k.
+At s=s_k^*, terms belonging to another k' are holomorphic, because
+their nontrivial translated zero lines have different real parts.
+Trivial zeros and the pole of zeta translate to real points, whereas
+Im(s_k^*)=Im(rho_k) is nonzero; hence they do not collide with s_k^*.
+
+If rho_k has multiplicity r_k>=1, then locally
+  L(s+s_k)
+    =-r_k/(s-s_k^*)+holomorphic.
+
+Therefore
+  L^(m)(s+s_k)
+    =(-1)^(m+1)*r_k*m!*(s-s_k^*)^(-m-1)
+      + terms of lower pole order.
+
+Within the fixed k-block, the highest active derivative order m_0
+has a unique highest Laurent pole order m_0+1. If C_P is
+holomorphic at s_k^*, its coefficient must vanish:
+  a_(k,m_0)(P)=0.
+
+Descending through m gives
+  a_(k,m)(P)=0 for every active m at this k.
+
+Since the translated divisors for distinct k are separated, repeating
+at one selected nontrivial zero per active k gives
+  a_(k,m)(P)=0 for every (k,m) in I.
+
+Thus the following finite receiver is proved on paper:
+
+  RH + [C_P is holomorphic at one selected translated nontrivial
+        zero rho_k-s_k for every active k]
+      -> grad(P)(Z)=0.
+
+The selected zeros depend on k and RH's zero geometry, not on the
+polynomial coefficients. Any nontrivial zero can be selected for
+each active k.
+
+The argument handles arbitrary zero multiplicity: the multiplicity
+r_k is nonzero and appears as a nonzero leading Laurent coefficient.
+
+================================================================================
+66. LOCAL-POLE ADMISSION AND THE VALUE-SIDE TANGENT ROUTE
+================================================================================
+
+The value-side deformation is
+  Q_P(u)=P((zeta^(m)(s_k+u))_(k,m in I)).
+Its base value is Q_P(0)=P(Z).
+
+The PNT-DAI function is
+  C_P(s)=sum_(k,m) a_(k,m)(P)L^(m)(s+s_k).
+
+These are related through the same finite logarithmic-jet coordinates,
+but they are not the same analytic function:
+  Q_P'(0) is one tangent pairing;
+  C_P(s) is a meromorphic family of tangent pairings at translated
+  logarithmic-derivative arguments.
+
+A single zero Q_P(0)=0 does not imply local removability of C_P at
+the translated nontrivial zeros. The exact local-pole admission
+hypothesis is:
+
+  CX-LOCAL-POLE:
+    For every numerical polynomial relation P(Z)=0, and every active
+    k in its finite coordinate support, C_P is holomorphic at one
+    selected point rho_k-(2*k+3), where rho_k is a nontrivial zero.
+
+Under RH, Section 65 proves
+  CX-LOCAL-POLE -> grad(P)(Z)=0
+for every relation P. Minimal-degree descent then gives OZDI.
+
+This is a finite local condition: one translated nontrivial zero
+per active k, rather than vanishing of the PNT-DAI transform on an
+entire half-plane or the full PFA square-pole tower.
+
+However, CX-LOCAL-POLE is not known to follow from P(Z)=0, RH,
+ordinary PNT, or fixed-test AHVRPNT convergence. Since its universal
+application forces every evaluated relation gradient to vanish,
+it is equivalent in strength to OZDI (under the stated RH zero
+existence and meromorphic setup). It is a sharper analytic
+formulation of the open admission, not a weaker theorem.
+
+The practical research opportunity is to derive this local
+removability from the existing AHVR principal zero-resolvent and
+the P-dependent two-vector representation, with all correction
+terms explicit.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Sections 65–66.
+
+Remaining WX endpoints: 1
