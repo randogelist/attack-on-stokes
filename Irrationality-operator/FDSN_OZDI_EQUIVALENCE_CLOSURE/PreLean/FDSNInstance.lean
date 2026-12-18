@@ -83,6 +83,24 @@ theorem fdsnOddJetFamily_rational_independent
   exact AlgebraicIndependent.restrictScalars
     (FaithfulSMul.algebraMap_injective ℚ (coefficientField ω b c.val)) hrel
 
+/-- Exact finite-point value of the untwisted FDSP2 odd-jet slice.
+It is the L-series of the weighted coefficient row, not the
+unweighted classical zeta derivative. -/
+theorem fdsnOddJet_value_eq_weighted_LSeries
+    (b : ℕ) (σ : ℝ) (c : FrontdoorCode b σ)
+    (hb : 2 ≤ b) (t₀ : ℝ) (ht₀ : 0 < t₀)
+    (k m : ℕ) :
+    jetValue untwisted (weightFunction b c.val)
+      (fdsnOddJetSlice t₀ ht₀ (k,m)) 0 =
+      LSeries
+        (twistedCoeff untwisted (weightFunction b c.val)
+          ((2*k+3 : ℕ) : ℂ) (t₀ : ℂ) m 0) 0 := by
+  have hs : 1 < ((0 : ℂ) + ((2*k+3 : ℕ) : ℂ)).re := by
+    norm_num
+  simpa [jetValue, fdsnOddJetSlice] using
+    (mixed_eval untwisted (weight_entire hb c.property)
+      ((2*k+3 : ℕ) : ℂ) (t₀ : ℂ) m 0 (s := 0) hs)
+
 /-- Numerical specialization condition for this exact deformed slice.
 It must identify its germ relation ideal with the numerical odd-zeta
 relation ideal. -/
