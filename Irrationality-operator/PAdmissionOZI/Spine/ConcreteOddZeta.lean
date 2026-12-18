@@ -60,7 +60,8 @@ def oddZetaObservableSystem
   rationalPhaseCollapse := hphase
   initialProductLogDerivativeIdentity := by
     intro f j hA σ hσ
-    exact hA.productLogDerivativeIdentity (σ : ℂ) hσ
+    simpa [oddZetaKingsLogDerivative] using
+      (hA.productLogDerivativeIdentity (σ : ℂ) (by simpa using hσ)).symm
 
 /-- Kernel-triviality formulation of algebraic independence for the
     finite rational-polynomial evaluation map. Nonzero constants are
