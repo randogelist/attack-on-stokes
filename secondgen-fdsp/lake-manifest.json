@@ -19,6 +19,15 @@
       "manifestFile": "lake-manifest.json",
       "inherited": false,
       "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "Secondgen",
+      "dir": "../secondgen",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "configFile": "lakefile.toml"
     }
   ],
   "name": "SecondgenFdsp",
