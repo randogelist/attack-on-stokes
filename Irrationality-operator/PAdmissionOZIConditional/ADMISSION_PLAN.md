@@ -1,14 +1,16 @@
 # P-Admission OZI — PreLean admission plan
 
-Status: PREPARED; not submitted and not compiled.
+Status: SUBMITTED to native work CI; compilation result not observed.
 Mode: DUMMY conditional closure.
 Source branch: main.
-Current source head before this metadata refresh: d48e21008404a04baea994efce0327b444358b68.
+Submitted immutable source commit: eeddb048c22aa7148f9f29a2d22b4c0d5a1d188d.
 Package: Irrationality-operator.
 Lake library: PAdmissionOZIConditional.
 Toolchain: leanprover/lean4:v4.33.0.
 Exact target: +PAdmissionOZIConditional.AdmissionCheck:leanArts.
-Worker preference from the prior P-Admission submission: leaner-e-02 (must be re-confirmed for a new immutable request if required).
+Assigned worker: leaner-e-02.
+Request: p-admission-ozi-dummy-e02-eeddb04-r2.
+Request publication commit in randogelist/test: 0fe1a80b13b4bd7a2f882e26be6a36ddff2a1d88.
 
 ## 1. Scope
 
@@ -67,12 +69,10 @@ a theorem by compilation.
 The project contract requires an explicit user-authorized immutable request
 to randogelist/test/main, with exact repository, full commit, package,
 target and worker fields. A publication acknowledgement is only SUBMITTED.
-This plan does not create that request.
+The immutable request above has been published. Its publication acknowledgement is SUBMITTED only; it is not evidence of QUEUED, RUNNING or FINISHED.
 
 The adopted provider observation says production admission is disabled and
-the production coordinator is unimplemented/unverified. Therefore this
-candidate remains PREPARED until an authorized native E-worker route is
-independently verified. No local Lean/Lake/kernel execution, GitHub-hosted
+the production coordinator is unimplemented/unverified. Therefore the source candidate is submitted for a native work pass, but production theorem admission/certification remains unavailable. No local Lean/Lake/kernel execution, GitHub-hosted
 Lean fallback, CI polling, or evidence promotion is permitted.
 
 ## 6. Acceptance criteria
