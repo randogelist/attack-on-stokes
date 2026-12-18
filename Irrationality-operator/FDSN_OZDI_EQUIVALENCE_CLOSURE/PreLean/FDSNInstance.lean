@@ -2,18 +2,23 @@ import FDSN_ARITHMETICS.Spine.RelativeRank
 import FDSN_OZDI_EQUIVALENCE_CLOSURE.PreLean.Condition
 
 /-!
-# Exact FDSP2 instance and specialization audit
+# Exact FDSN instance for the OZDI conditional-equivalence contract
 
-The full FDSP2 Jet index contains h : ℂ, t : ℝ, m : ℕ, l : ℕ.
-The natural OZDI-shaped slice is:
-  h = 2*k+3, m = derivative order, l = 0,
-with one fixed positive t.
+The full FDSP2 Jet index is uncountable. We select a countable
+two-parameter family by assigning the shift h=2k+3 and varying
+the outer derivative order m, while fixing the deformation scale
+t>0 and the inner derivative order l=0.
 
-This is only an index-compatible slice. Its germ is still a
-deformed Dirichlet series with coefficients
-  coeff(b,c,n) * (t/n^2)^TaylorOrder,
-not the ordinary Riemann zeta derivative. The remaining
-faithful-specialization condition must account for this deformation.
+For untwisted FDSP2 this gives the deformed zeta-derivative family
+
+  sum_{n≥1} A(t/n²) (-log n)^m / n^(s+2k+3),
+
+where A is the admissible entire weightFunction.
+
+This is NOT the ordinary zeta derivative unless A(t/n²) is
+independent of n. The positive admissible FDSP2 weights are not
+the constant function, so the numerical OZDI specialization
+remains a separate CX obligation.
 -/
 
 noncomputable section
@@ -26,58 +31,59 @@ open NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics
 
 abbrev OZDIIndex := ℕ × ℕ
 
-/-- Natural odd-zeta indexing: k selects the odd argument 2k+3,
-and m selects the zeta derivative order. -/
-def ozdiJetSlice (t₀ : ℝ) (ht₀ : 0 < t₀) :
+/-- Countable deformed-zeta slice: shift h=2k+3 encodes the odd
+integer, m encodes the outer logarithmic derivative, t is fixed
+positive, and l=0 removes the inner deformation derivative. -/
+def fdsnOddJetSlice (t₀ : ℝ) (ht₀ : 0 < t₀) :
     OZDIIndex → Jet
-  | (k,m) => ⟨(2 * (k : ℕ) + 3 : ℕ), t₀, ht₀, m, 0⟩
+  | (k,m) => ⟨((2*k+3 : ℕ) : ℂ), t₀, ht₀, m, 0⟩
 
-theorem ozdiJetSlice_injective (t₀ : ℝ) (ht₀ : 0 < t₀) :
-    Function.Injective (ozdiJetSlice t₀ ht₀) := by
+theorem fdsnOddJetSlice_injective (t₀ : ℝ) (ht₀ : 0 < t₀) :
+    Function.Injective (fdsnOddJetSlice t₀ ht₀) := by
   intro i j hij
   apply Prod.ext
   · have hh := congrArg Jet.h hij
-    exact_mod_cast (by
-      simpa [ozdiJetSlice] using hh)
+    exact Nat.cast_injective (by exact_mod_cast hh)
   · exact congrArg Jet.m hij
 
-/-- The selected FDSP2 family in the ambient fraction field. -/
-def fdsnOZDIJetSlice
+/-- The selected FDSN germ family in the fraction field of the
+generated germ algebra. -/
+def fdsnOddJetFamily
     (ω : Twist) (b : ℕ) (c : ℕ → ℕ)
     (t₀ : ℝ) (ht₀ : 0 < t₀) :
     OZDIIndex → Ambient ω b c :=
-  fun i => jetInField ω b c (ozdiJetSlice t₀ ht₀ i)
+  fun i => jetInField ω b c (fdsnOddJetSlice t₀ ht₀ i)
 
-/-- The existing full FDSN relative-independence theorem restricts
-to this countable odd-shift / derivative-order slice. -/
-theorem fdsnOZDIJetSlice_independent
+/-- The full FDSN relative-independence theorem restricts to the
+countable deformed odd-jet slice. -/
+theorem fdsnOddJetFamily_independent
     (ω : Twist) (b : ℕ) (σ : ℝ) (c : FrontdoorCode b σ)
     (hb : 2 ≤ b) (t₀ : ℝ) (ht₀ : 0 < t₀) :
     letI : IsDomain (Generated ω b c.val) :=
       generated_domain ω hb c.property
     AlgebraicIndependent (coefficientField ω b c.val)
-      (fdsnOZDIJetSlice ω b c.val t₀ ht₀) := by
+      (fdsnOddJetFamily ω b c.val t₀ ht₀) := by
   letI : IsDomain (Generated ω b c.val) :=
     generated_domain ω hb c.property
   have hfull := FDSN_ARITHMETICS ω b σ c hb
-  exact hfull.comp (ozdiJetSlice t₀ ht₀)
-    (ozdiJetSlice_injective t₀ ht₀)
+  exact hfull.comp (fdsnOddJetSlice t₀ ht₀)
+    (fdsnOddJetSlice_injective t₀ ht₀)
 
-/-- Exact specialization condition for this actual FDSN slice.
-It includes relation reflection against the canonical numerical
-odd-zeta tuple. The condition is not established by FDSP2's
-germ-independence theorem alone. -/
+/-- The numerical specialization condition for this exact slice.
+It must identify the deformed FDSN germ relation ideal with the
+rational relation ideal of the ordinary odd-zeta derivative tuple. -/
 def actualFDSN_OZDI_FAITHFUL_SPECIALIZATION
     (ω : Twist) (b : ℕ) (σ : ℝ) (c : FrontdoorCode b σ)
     (hb : 2 ≤ b) (t₀ : ℝ) (ht₀ : 0 < t₀) : Prop :=
   FDSN_OZDI_FAITHFUL_SPECIALIZATION
     (Ambient ω b c.val)
     (coefficientField ω b c.val)
-    (fdsnOZDIJetSlice ω b c.val t₀ ht₀)
+    (fdsnOddJetFamily ω b c.val t₀ ht₀)
     OZDI.jet
 
-/-- Under the explicit faithful-specialization CX, the actual
-FDSN relative endpoint on this slice is equivalent to numerical OZDI. -/
+/-- Conditional equivalence for the actual FDSN deformed odd-jet
+slice. The CX must supply relative base-change and numerical
+polynomial-relation reflection. -/
 theorem actualFDSN_iff_OZDI
     (ω : Twist) (b : ℕ) (σ : ℝ) (c : FrontdoorCode b σ)
     (hb : 2 ≤ b) (t₀ : ℝ) (ht₀ : 0 < t₀)
@@ -86,14 +92,14 @@ theorem actualFDSN_iff_OZDI
     letI : IsDomain (Generated ω b c.val) :=
       generated_domain ω hb c.property
     AlgebraicIndependent (coefficientField ω b c.val)
-      (fdsnOZDIJetSlice ω b c.val t₀ ht₀)
+      (fdsnOddJetFamily ω b c.val t₀ ht₀)
       ↔ OZDI.Statement := by
   letI : IsDomain (Generated ω b c.val) :=
     generated_domain ω hb c.property
   exact fdsnEndpoint_iff_OZDI
     (Ambient ω b c.val)
     (coefficientField ω b c.val)
-    (fdsnOZDIJetSlice ω b c.val t₀ ht₀)
+    (fdsnOddJetFamily ω b c.val t₀ ht₀)
     OZDI.jet hCX
 
 end FDSNOZDIFaithfulSpecialization
