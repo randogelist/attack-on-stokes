@@ -47,6 +47,8 @@ theorem ozdi_of_selected_RH_and_RHToPFA
 #check ax10_fdsp2_hypertranscendence_germs
 #check ax11_ordinary_with_argument
 #check selected_inputs_available
+#check cofinalQQRHSlope
+#check cofinalQQRHSlope_spec
 #check ozdi_of_selected_RH_and_RHToPFA
 
 #print axioms selected_inputs_available
