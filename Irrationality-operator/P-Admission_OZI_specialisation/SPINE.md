@@ -170,7 +170,9 @@ This contradicts the selected weak admission limit (0). Therefore
 \alpha_F\notin\mathbb Q.
 ]
 
-In particular, if (F(Z_0,\ldots,Z_r)=0), then (\alpha_F=0\in\mathbb Q), which is impossible. Hence
+To obtain the full Stage A conclusion, suppose instead that (\\alpha_F) is any algebraic number. Let (G\\in\\mathbb Q[Y]) be its nonzero minimal polynomial. Since (F) is nonconstant, (H=G\\circ F) is also a nonconstant rational polynomial and (H(Z_0,\\ldots,Z_r)=0). Apply Stage B to (H): its selected phase is identically one, so fixed-modulus PNT-AP gives normalized limit one, contradicting the selected zero limit. Thus (\\alpha_F) is transcendental, not merely irrational.
+
+In particular, if (F(Z_0,\\ldots,Z_r)=0), then (\\alpha_F) is algebraic, which is impossible. Hence
 [
 \boxed{
 \text{CX\_KGRH\_POLYNOMIAL\_STRONG\_COFINAL}
