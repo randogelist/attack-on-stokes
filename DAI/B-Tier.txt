@@ -17202,3 +17202,251 @@ promotion is claimed.
 No unconditional OZDI conclusion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+136. EXACT GP TWO-VECTOR RESOLVENT — PFA IS A MATRIX COEFFICIENT OF THE GP MULTIPLICATION OPERATOR
+================================================================================
+
+This section identifies the PFA square-pole function with an exact
+two-vector resolvent on the GP carrier. It is the strongest direct
+pairing interface obtained so far: the arithmetic P-functional,
+the GP feature vector, and the HVR resolvent are the same scalar
+matrix coefficient in three coordinate descriptions.
+
+136.1 CANONICAL GP PROBABILITY SPACE
+
+Let:
+  Z0=ζ(3),
+  μ_GP=sum_(n>=1)n^(-3)δ_(x_n,y_n),
+  x_n=n^(-2), y_n=log n.
+
+The total mass is Z0. Use the probability normalization:
+  ν=μ_GP/Z0.
+
+For finite support I define:
+  phi_(k,m)(x_n,y_n)=x_n^k(-y_n)^m
+                    =(-log n)^m/n^(2k).
+
+For the evaluated P-gradient:
+  a_i=partial_i P(Z),
+define the finite GP feature vector:
+  f_P=sum_(i in I)a_i phi_i.
+
+Since I is finite and every feature is square-integrable:
+  f_P in L²(ν).
+
+136.2 THE GP MULTIPLICATION OPERATOR
+
+Let X be multiplication by the first coordinate:
+  (Xf)(x,y)=x f(x,y).
+
+On L²(ν), X is bounded, self-adjoint and positive, with:
+  0<=X<=I.
+
+Let 1 denote the constant function. Since ν is a probability
+measure:
+  ||1||²=1.
+
+For z outside the positive-square pole set {n²:n>=1},
+the resolvent exists:
+  (I-zX)^(-1)1 (x_n,y_n)
+    =1/(1-z/n²).
+
+For z in the resolvent set, define:
+  g_z=(I-zX)^(-1)1.
+
+Since X is bounded and self-adjoint, this is the ordinary
+two-vector resolvent matrix coefficient:
+  R_P(z)=<f_P,g_z>_(L²(ν)).
+
+The vector f_P is real-valued for rational P and real zeta jets,
+so the standard complex Hilbert inner product gives:
+  R_P(z)=integral f_P(x,y)/(1-zx) dν.
+
+136.3 EXACT IDENTIFICATION WITH THE PFA FUNCTION
+
+Expanding the integral over the GP atoms:
+  R_P(z)
+    =1/Z0 sum_(n>=1)n^(-3)
+       [sum_(k,m in I)a_(k,m)(P)
+          (-log n)^m/n^(2k)]
+       /(1-z/n²).
+
+Rearranging the finite coordinate sum:
+  R_P(z)
+    =1/Z0 sum_(n>=1)b_P(n-1)/(1-z/n²).
+
+Therefore:
+  BOX:
+    H_P(z)=Z0 <f_P,(I-zX)^(-1)1>_(L²(ν)).
+
+Equivalently, using the unnormalized measure μ_GP:
+  H_P(z)=<f_P,(I-zX)^(-1)1>_(L²(μ_GP)).
+
+This is an exact two-vector resolvent representation of the
+canonical PFA function. It uses:
+  - one P-dependent vector f_P, the evaluated-gradient feature;
+  - one fixed cyclic candidate vector 1;
+  - one fixed positive multiplication operator X;
+  - one fixed GP arithmetic measure.
+
+The operator and carrier are independent of P. Only f_P changes.
+
+136.4 RELATION TO THE FINITE P-ADMISSION GRAM PAIRING
+
+For each z define the tangent coordinates:
+  h_z(i)=integral phi_i(x,y)/(1-zx) dν.
+
+Then:
+  PFunctional(I,P,h_z)
+    =sum_i a_i(P)h_z(i)
+    =<f_P,(I-zX)^(-1)1>_(L²(ν)).
+
+With the unnormalized measure convention, multiply h_z by Z0
+or use the corresponding unnormalized feature moments consistently.
+
+For every finite cutoff N>=N_I, let:
+  K_(I,N) be the actual Secondgen finite Gram,
+  u_N=K_(I,N)^(-1)a_P.
+
+The finite P-admission identity gives:
+  PFunctional(I,P,h_z)=u_N^T K_(I,N)h_z.
+
+Combining:
+  BOX:
+    u_N^T K_(I,N)h_z
+      =<f_P,(I-zX)^(-1)1>_(L²(ν)).
+
+This is the desired pairing bridge:
+  finite Gram Riesz dual state
+    = GP two-vector resolvent matrix coefficient.
+
+The finite cutoff changes u_N and K_(I,N), but not the scalar
+P-functional or the GP resolvent value.
+
+136.5 CYCLICITY AND INJECTIVITY OF THE GP RESOLVENT READOUT
+
+For |z|<1:
+  (I-zX)^(-1)1=sum_(j>=0)z^j X^j1
+in L²(ν), with norm convergence.
+
+Therefore:
+  R_P(z)=sum_(j>=0)z^j <f_P,X^j1>.
+
+If R_P(z)=0 on a neighborhood of zero, every coefficient vanishes:
+  <f_P,X^j1>=0 for all j>=0.
+
+The support of X is contained in [0,1]. Polynomials are dense
+in L² of the finite pushforward measure of X:
+  - continuous functions are dense in L² of a finite Borel
+    measure on compact [0,1];
+  - by Weierstrass, polynomials are uniformly dense in C([0,1]).
+
+Hence span{X^j1:j>=0} is dense in the closed subspace generated
+by X, which is the full L²(ν) because the GP support is the
+graph y=-1/2 log x and X has distinct atoms x_n=n^-2.
+
+Thus 1 is cyclic for X and:
+  R_P(z)=0 on a neighborhood of zero
+    -> f_P=0 in L²(ν).
+
+Every GP atom has positive mass, so:
+  f_P(n)=0 for every n>=1.
+
+Finite prime/natural-row feature independence then gives:
+  a_i(P)=0 for every i in I.
+
+For a minimal nonzero relation this is impossible.
+
+Therefore the PFA function is an injective two-vector resolvent
+readout of the evaluated P-gradient.
+
+136.6 CONNECTION TO AHVR / HVR
+
+Section 10's target was a P-dependent two-vector AHVR resolvent.
+Section 136 now supplies the exact GP-side model:
+  H_P(z)=<f_P,(I-zX)^(-1)1>_(L²(μ_GP)).
+
+This closes the abstract GP/HVR representation of PFA:
+  - the positive carrier is explicit;
+  - the operator X is bounded, positive and self-adjoint;
+  - the fixed vector 1 is cyclic;
+  - the P-dependent vector is the evaluated-gradient feature f_P;
+  - the scalar readout is exactly H_P.
+
+To transfer this to the existing AHVR zero-ordinate operator, one
+still needs a unitary or explicitly controlled intertwiner preserving:
+  (i) the multiplication operator / resolvent;
+  (ii) the cyclic vector;
+  (iii) the P-dependent feature vectors f_P;
+  (iv) the normalization and correction terms.
+
+Equality of moments alone is not enough unless the relevant
+moment-determinacy theorem and common operator domains establish
+the unitary intertwiner.
+
+136.7 RELATION-SENSITIVE ADMISSION REMAINS SEPARATE
+
+The resolvent identity proves:
+  H_P(z)=Z0 <f_P,(I-zX)^(-1)1>.
+
+It does not prove:
+  Relation(P) -> H_P(z)=0.
+
+If that relation-sensitive admission is supplied, cyclicity gives
+f_P=0 and hence the evaluated gradient vanishes, contradicting
+minimality.
+
+Equivalently, local holomorphy at every positive square forces
+all residues to vanish. The GP resolvent makes the same fact an
+injective spectral-readout statement.
+
+The missing theorem is therefore sharply formulated:
+  P_RELATION_TO_GP_RESOLVENT_ANNIHILATION:
+    Relation(P) -> <f_P,(I-zX)^(-1)1>=0
+    on a nonempty open subset of the resolvent set.
+
+This is the exact relation-sensitive provider required by the
+canonical PFA receiver. It must come from an independent
+arithmetic/spectral identity; it is not a consequence of the
+resolvent representation or positivity alone.
+
+136.8 TEN-OBLIGATION SUBSPINE — GP TWO-VECTOR RESOLVENT
+
+136.8.01 Define the normalized GP measure and finite feature vector f_P.
+136.8.02 Define the bounded positive multiplication operator X.
+136.8.03 Prove the resolvent formula on the complement of positive squares.
+136.8.04 Establish f_P in L² and the fixed vector 1 in L².
+136.8.05 Expand the GP integral atomwise and identify H_P.
+136.8.06 Express the same scalar as the finite P-admission Gram pairing.
+136.8.07 Prove the resolvent power series for |z|<1.
+136.8.08 Prove cyclicity of 1 using compact support and polynomial density.
+136.8.09 Deduce injectivity of the PFA resolvent readout.
+136.8.10 Formulate the AHVR intertwiner and relation-sensitive admission separately.
+
+136.9 STATUS
+
+Derived on paper:
+  - exact GP two-vector resolvent realization of H_P;
+  - bounded positive self-adjoint multiplication operator;
+  - fixed cyclic vector 1;
+  - P-dependent gradient feature vector f_P;
+  - exact equality with the finite P-admission Gram pairing;
+  - cyclicity/injectivity of the resolvent readout;
+  - precise common-carrier target for the AHVR intertwiner.
+
+Closed on paper:
+  - GP carrier -> PFA two-vector HVR resolvent representation.
+
+Still open:
+  - source-faithful Lean formalization of the GP resolvent identity;
+  - exact unitary/operator intertwiner to the existing AHVR zero-ordinate carrier;
+  - relation-sensitive implication Relation(P)->H_P=0 or local boundedness;
+  - composition with the conditional PNT-DAI admission and OZDI receiver.
+
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+No unconditional OZDI conclusion is claimed.
+
+Remaining WX endpoints: 8
