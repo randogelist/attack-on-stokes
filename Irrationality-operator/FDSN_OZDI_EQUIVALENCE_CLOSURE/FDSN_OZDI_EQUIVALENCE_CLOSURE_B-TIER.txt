@@ -168,4 +168,53 @@ relation-sensitive FDSN receiver equivalence already defined. It
 does not by itself prove the reverse implication to the full
 FDSN_ARITHMETICS relative-field theorem.
 
+
+## 10. PreLean interface assembled
+
+The opt-in PreLean package is now present:
+
+- PreLean/Condition.lean
+- PreLean/ConditionalEquivalence.lean
+- PreLean/main.lean
+- PreLean/AdmissionCheck.lean
+- PreLean/PRELEAN_AUDIT.md
+- README.md
+
+Condition.lean defines:
+- FDSNEndpoint: relative algebraic independence over B;
+- NumericalEndpoint: algebraic independence over ℚ;
+- CoefficientBaseAlgebraic;
+- PolynomialRelationReflection;
+- FDSN_OZDI_FAITHFUL_SPECIALIZATION;
+- ConditionalEquivalenceTarget;
+- SpecializationEquivalenceObligation.
+
+ConditionalEquivalence.lean imports the existing numerical receiver
+equivalence and states the full target:
+
+  CX_FDSN_OZDI_FAITHFUL_SPECIALIZATION
+    -> (FDSNEndpoint ↔ FunctionalAnnihilation ↔ OZDI).
+
+The FDSN-to-PFA biconditional is an explicit unresolved target,
+not a proved theorem. The PFA↔OZDI biconditional is imported from
+the earlier exact native work-pass endpoint.
+
+The condition uses polynomial relation reflection, not an
+injective field embedding from the whole germ field into ℂ.
+
+Lake registration:
+- library FDSN_OZDI_EQUIVALENCE_CLOSURE_PreLean;
+- root FDSN_OZDI_EQUIVALENCE_CLOSURE.PreLean.main;
+- opt-in only; defaultTargets unchanged.
+
+Static checks:
+- all four Mathlib import paths exist at the pinned revision;
+- FDSN endpoint type was inspected in RelativeRank.lean;
+- coefficientField and generated germ fraction field were inspected
+  in Field.lean;
+- family and jet definitions were inspected in Family.lean;
+- no Lean parser/elaborator/build/kernel/axiom audit was run.
+
+Current status: PRELEAN_INTERFACE_PREPARED_UNCOMPILED.
+
 Remaining WX endpoints: 3
