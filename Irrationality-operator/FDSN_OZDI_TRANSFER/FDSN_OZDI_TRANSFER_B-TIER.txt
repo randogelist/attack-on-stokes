@@ -546,4 +546,22 @@ P_FUNCTIONAL_FDSN_DEDEKIND_ENTRYPOINTS.md,
 REDUCED_P_FUNCTIONAL_RECEIVER.md, and PULLED_SOURCE_REDUCTION.md
 contain the superseding architecture.
 
+
+SINGLE-PRIME RECEIVER REDUCTION
+A minimal nonzero relation has a nonzero evaluated gradient. Prime
+separation supplies one prime p with b_P(p-1)≠0. The P-functional
+therefore has one genuine pole at z=p² with residue -p²b_P(p-1).
+Only the single estimate H_P(p²+i y)=O_(P,p)(1) as y↓0 is needed:
+the scaled boundary limit is i p²b_P(p-1)≠0, contradicting boundedness.
+Thus global FunctionalRigidity, all-z FunctionalAnnihilation, and
+boundedness at every square are unnecessary for the contradiction.
+The single-prime estimate remains the sole analytic WX; it is a
+P-dependent statement and is not supplied automatically by RH.
+See Spine/SINGLE_PRIME_RECEIVER.md.
+
+ARCHITECTURAL CORRECTION — DUAL HERMITE-BIEHLER REMOVED
+Dual Hermite-Biehler / DualWeakHB is retired. All earlier references
+to it are historical only and are superseded by the direct receiver
+architecture. R06/RR source files remain audit-only.
+
 Remaining WX endpoints: 1
