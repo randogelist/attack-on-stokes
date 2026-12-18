@@ -15087,3 +15087,198 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+127. FINITE PRIME GRAM REALIZATION — EXACT POSITIVE ENERGY FROM SELECTED LOCAL EULER FACTORS
+================================================================================
+
+This section replaces the continuous deformation-ball energy of
+Section 126 by a finite prime packet. It makes the Euler tangent
+energy directly available to finite Gram methods.
+
+127.1 SELECTED PRIME JACOBIAN
+
+Fix finite support I, d=|I|, and s_k=2k+3.
+By Sections 118 and 125 choose distinct primes p_1,...,p_d such
+that the finite local Euler jet matrix is invertible.
+
+Define:
+  J_(k,m),j
+    =d^m/ds^m [zeta(s)g_(p_j)(s)]_(s=s_k),
+  g_p(s)=log(1-p^(-s)).
+
+The Leibniz transform from the local Euler jet rows to J is
+block lower triangular with diagonal zeta(s_k)>0. Hence:
+  det(J)!=0.
+
+For a finite polynomial P define:
+  a_(k,m)=partial_(k,m)P(Z_I).
+
+The multi-parameter deformation:
+  zeta_t(s)=zeta(s) exp(sum_j t_j g_(p_j)(s))
+has:
+  D Phi_I(0)=J.
+
+127.2 FINITE DEFORMATION GRADIENT
+
+Let:
+  F_P(t)=P(Phi_I(t)).
+
+By the chain rule:
+  ell_P:=grad_t F_P(0)=J^T a.
+
+Its j-th coordinate is:
+  (ell_P)_j
+    =sum_(k,m in I)a_(k,m)
+       d^m/ds^m[zeta(s)g_(p_j)(s)]_(s=s_k).
+
+This is exactly the first variation of the fixed polynomial P
+under the local Euler factor indexed by p_j.
+
+127.3 POSITIVE FINITE PRIME ENERGY
+
+Define:
+  G_(P,I)=sum_(j=1)^d |(ell_P)_j|^2.
+
+Then:
+  G_(P,I)=||J^T a||_2^2.
+
+Equivalently, in matrix form:
+  G_(P,I)=a^T J conjugate(J)^T conjugate(a).
+
+The matrix:
+  Gamma_I=J conjugate(J)^T
+is Hermitian positive definite because J is invertible.
+
+Therefore:
+  G_(P,I)>0 iff a!=0.
+
+Let sigma_min(J)>0 be the least singular value of J. Then:
+  G_(P,I)>=sigma_min(J)^2 ||a||_2^2.
+
+Similarly:
+  G_(P,I)<=sigma_max(J)^2 ||a||_2^2.
+
+For a hypothetical minimal nonzero relation P(Z_I)=0,
+the minimal-gradient lemma gives a!=0, so:
+  G_(P,I)>0.
+
+This is an exact finite positive Gram realization of the
+Euler-deformation transversality.
+
+127.4 REPLACEMENT OF THE CONTINUOUS BALL ENERGY
+
+Section 126 gives:
+  E_P(r)=r^2/(d+1)||J^T a||^2+O_P(r^3).
+
+Thus:
+  lim_(r downarrow 0)(d+1)E_P(r)/r^2=G_(P,I).
+
+The continuous energy and finite prime energy have exactly the
+same leading coefficient. The finite packet {p_1,...,p_d}
+therefore captures the entire quadratic deformation energy.
+
+No limiting prime average is required for this finite identity.
+
+127.5 CONNECTION TO KING / GP FINITE GRAMS
+
+The matrix:
+  Gamma_I=J conjugate(J)^T
+is the Gram matrix of the d row-vectors of J in C^d.
+
+Equivalently:
+  G_(P,I)=<conjugate(a), Gamma_I conjugate(a)>
+under the standard Hermitian convention.
+
+This supplies a canonical finite positive Gram object whose
+coordinates are selected local Euler prime responses.
+
+To identify it with a pre-existing KING or GP Gram, one must
+construct an explicit isometry between:
+  - the selected Euler-response vectors indexed by p_j;
+  - the corresponding GP/KING arithmetic packet vectors.
+
+Equality of dimensions or positivity alone is insufficient.
+The exact entries and normalization must agree.
+
+127.6 CONNECTION TO THE PFA PRIME-SQUARE DETECTOR
+
+Choose, possibly independently, d primes r_1,...,r_d for which
+the PFA prime-row matrix:
+  B_(j,(k,m))=(-log r_j)^m/r_j^(2k+3)
+is invertible, as in Section 99.
+
+The selected PFA residues are:
+  rho_P(j)=-r_j^2 (B a)_j.
+
+Define the PFA finite energy:
+  G_PFA(P)=sum_j |rho_P(j)|^2
+          =||D B a||_2^2,
+where:
+  D=diag(r_1^2,...,r_d^2).
+
+Both J^T and D B are invertible maps from the same finite
+gradient coordinate space to C^d. Hence there are constants
+c_I,C_I>0, depending on the selected finite prime packets, such that:
+  c_I G_PFA(P)<=G_(P,I)<=C_I G_PFA(P).
+
+Thus the Euler deformation Gram and the PFA square-pole Gram
+define equivalent positive norms on the finite gradient space.
+
+They are not asserted to be the same matrix or the same prime
+packet. The equivalence is finite-dimensional norm equivalence
+through explicit invertible maps.
+
+127.7 CONDITIONAL ZERO-ENERGY RECEIVER
+
+If an independent arithmetic/spectral theorem establishes:
+  G_(P,I)=0
+for every finite minimal relation P(Z_I)=0,
+then:
+  J^T a=0,
+and invertibility gives:
+  a=0,
+contradicting minimality.
+
+Equivalently, it is enough to establish zero PFA energy on the
+selected prime squares, because D B is invertible.
+
+This is the finite positive-energy form of the existing
+relation-sensitive admission problem. Its premise is not supplied
+by RH/Dedekind RH or by the local Euler chart itself.
+
+127.8 TEN-OBLIGATION SUBSPINE — FINITE PRIME GRAM
+
+127.8.01 Select d primes with invertible local Euler jet matrix.
+127.8.02 Form the exact Jacobian J by Leibniz.
+127.8.03 Prove det(J)!=0 using the zeta-diagonal triangular map.
+127.8.04 Compute the deformation gradient ell_P=J^T a.
+127.8.05 Define Gamma_I=J conjugate(J)^T.
+127.8.06 Prove Hermitian positive definiteness and singular-value bounds.
+127.8.07 Identify the finite energy with the leading ball-energy coefficient.
+127.8.08 Construct the PFA prime-square matrix D B.
+127.8.09 Prove equivalence of the two finite positive norms.
+127.8.10 Keep the arithmetic/spectral zero-energy admission explicit.
+
+127.9 STATUS
+
+Derived on paper:
+  - finite selected-prime Jacobian;
+  - exact first-variation gradient;
+  - positive-definite Euler prime Gram;
+  - singular-value lower and upper bounds;
+  - exact equality with the leading coefficient of Section 126;
+  - finite norm equivalence with the PFA prime-square detector.
+
+Open:
+  - identification of this Gram with an existing GP/KING Gram;
+  - independent arithmetic/spectral proof of zero energy under a
+    hypothetical relation;
+  - Lean formalization and verification.
+
+No numerical OZDI conclusion is claimed.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
