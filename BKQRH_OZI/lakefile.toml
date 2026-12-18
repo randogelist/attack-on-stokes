@@ -378,3 +378,15 @@ globs = [
   "FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence",
   "FDSN_OZDI_PRIME_LIFT.PrimeLiftCanonical",
 ]
+
+
+# Opt-in independent arithmetic gates and single-CX capstone; no default target change.
+[[lean_lib]]
+name = "PNTDAIOZDIJointClosure"
+srcDir = "../Irrationality-operator"
+roots = ["FDSN_OZDI_TRANSFER.PreLean.DAI.JointMomentBackend", "FDSN_OZDI_TRANSFER.PreLean.DAI.JointPrimeRows", "FDSN_OZDI_TRANSFER.PreLean.DAI.JointClosure"]
+globs = [
+  "FDSN_OZDI_TRANSFER.PreLean.DAI.JointMomentBackend",
+  "FDSN_OZDI_TRANSFER.PreLean.DAI.JointPrimeRows",
+  "FDSN_OZDI_TRANSFER.PreLean.DAI.JointClosure",
+]
