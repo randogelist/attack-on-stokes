@@ -153,3 +153,47 @@ parameter \(t\) is differentiated.
 The analytic dichotomy and first/second derivative identities are complete
 on paper. The all-order FDSP coefficient formula and Lean formalization
 remain open. No numerical algebraic independence conclusion is claimed.
+
+
+## 9. All-order boundary jet formula
+
+The parent Taylor identity gives, for every \(q\ge0\),
+\[
+\operatorname{iteratedDeriv}^{\,q}
+\bigl(\operatorname{iteratedDeriv}^{\,k}A_c\bigr)(0)
+=(k+q)!\,a_{k+q}.
+\]
+In the mixed Dirichlet series, each additional \(t\)-derivative contributes
+a factor \(n^{-2}\). Consequently, for the normalized coordinate
+\[
+G_{k,m}(t)=\frac{1}{k!a_k}
+\left.\partial_s^m\partial_t^kF(s,t)\right|_{s=3},
+\]
+the all-order boundary formula is
+\[
+\boxed{
+G_{k,m}^{(q)}(0)
+=
+\frac{(k+q)!}{k!}\frac{a_{k+q}}{a_k}
+\zeta^{(m)}(2k+2q+3).
+}
+\]
+The case \(q=0\) recovers the arithmetic coordinate; \(q=1\) recovers the
+first shared tangent coefficient.
+
+This gives every curve jet needed by the finite Faà di Bruno expansion.
+For fixed \(I\) and \(P\), each osculating response
+\(\mathfrak O_{P,r}\) is therefore an explicit finite polynomial
+combination of:
+\[
+\partial^\alpha P(Z_I),\qquad
+\frac{(k+q)!}{k!}\frac{a_{k+q}}{a_k}
+\zeta^{(m)}(2k+2q+3)
+\quad (|\alpha|,q\le r).
+\]
+
+The analytic convergence and differentiation interchange are supplied by
+the parent mixed-evaluation theorem in \(\operatorname{Re}s>1\), while the
+Taylor coefficient at zero is supplied by the parent weight derivative
+identity. A Lean adapter should prove this formula first, before attempting
+the general Faà di Bruno assembly.
