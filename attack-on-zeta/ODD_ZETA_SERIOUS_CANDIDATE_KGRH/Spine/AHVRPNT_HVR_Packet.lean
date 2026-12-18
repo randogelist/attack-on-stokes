@@ -86,9 +86,8 @@ subexponential AHVRPNT coefficient estimate.
 -/
 theorem AHVRPNTKGRHHVRBridgeAll.momentSubexponential
     (h : AHVRPNTKGRHHVRBridgeAll) :
-    ∀ k : ℕ, 1 ≤ k →
-      ∀ L : ℕ, 2 ≤ L →
-        ∀ ε : ℝ, 0 < ε →
+    ∀ (k : ℕ) (hk : 1 ≤ k) (L : ℕ) (hL : 2 ≤ L),
+        ∀ (ε : ℝ), 0 < ε →
           ∃ C : ℝ, 0 < C ∧
             ∀ n : ℕ,
               ‖(Classical.choice (h k hk L hL)).ahvrpnt.moment n‖
