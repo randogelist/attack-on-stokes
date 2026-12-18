@@ -22,6 +22,12 @@ structure ObservableSystem where
       value f = (a : ℝ) / (q : ℝ) →
       ∀ σ : ℝ,
         twistedLogDerivative f j σ = untwistedLogDerivative j σ
+  initialProductLogDerivativeIdentity :
+    ∀ f j, initialAnalytic f j →
+      ∀ σ : ℝ, 1 < σ →
+        twistedLogDerivative f j σ =
+          -deriv (fun z : ℂ => twistedProduct f j z) (σ : ℂ) /
+            twistedProduct f j (σ : ℂ)
 
 def IsRationalValue (x : ℝ) : Prop :=
   ∃ a : ℤ, ∃ q : ℕ, 0 < q ∧ x = (a : ℝ) / (q : ℝ)
@@ -85,6 +91,55 @@ def StrongKGRHAnalyticUpgrade (S : ObservableSystem) : Prop :=
 def StrongKGRHCofinal (S : ObservableSystem) : Prop :=
   ∀ f, S.Nonconstant f → ∀ J : ℕ, 2 ≤ J →
     ∃ j : ℕ, J ≤ j ∧ StrongKGRHCertificate S f j
+
+/-- Derive the full C₁ certificate from C₀ and the initial-series
+    logarithmic-derivative identity. Equality of the continuation and
+    initial product on the open half-plane transfers their derivatives. -/
+theorem strongKGRHAnalyticUpgrade_of_initialIdentity
+    (S : ObservableSystem) :
+    StrongKGRHAnalyticUpgrade S := by
+  intro f j hcont
+  refine
+    { toStrongKGRHContinuation := hcont
+      initialProductLogDerivativeIdentity := ?_
+      continuedLogDerivative :=
+        fun z => -deriv hcont.continuation z / hcont.continuation z
+      continuedLogDerivative_eq_logderiv := by
+        intro z hz
+        rfl
+      agreesWithInitialLogDerivative := ?_ }
+  · intro σ hσ
+    exact S.initialProductLogDerivativeIdentity
+      f j hcont.initialAnalyticCertificate σ hσ
+  · intro σ hσ
+    have hopen : IsOpen {z : ℂ | 1 < z.re} :=
+      isOpen_lt continuous_const Complex.continuous_re
+    have hmem : (σ : ℂ) ∈ {z : ℂ | 1 < z.re} := by
+      simpa using hσ
+    have hEq :
+        (fun z : ℂ => hcont.continuation z) =ᶠ[𝓝 (σ : ℂ)]
+          (fun z => S.twistedProduct f j z) := by
+      filter_upwards [hopen.mem_nhds hmem] with z hz
+      exact hcont.agreesWithInitialProduct z hz
+    have hderivEq :
+        deriv hcont.continuation (σ : ℂ) =
+          deriv (fun z : ℂ => S.twistedProduct f j z) (σ : ℂ) :=
+      hEq.deriv_eq
+    have hvalueEq :
+        hcont.continuation (σ : ℂ) =
+          S.twistedProduct f j (σ : ℂ) :=
+      hcont.agreesWithInitialProduct (σ : ℂ) hσ
+    calc
+      S.twistedLogDerivative f j σ =
+          -deriv (fun z : ℂ => S.twistedProduct f j z) (σ : ℂ) /
+            S.twistedProduct f j (σ : ℂ) :=
+        S.initialProductLogDerivativeIdentity
+          f j hcont.initialAnalyticCertificate σ hσ
+      _ = -deriv hcont.continuation (σ : ℂ) /
+            hcont.continuation (σ : ℂ) := by
+        rw [hderivEq, hvalueEq]
+      _ = -deriv hcont.continuation (σ : ℂ) /
+            hcont.continuation (σ : ℂ) := rfl
 
 /-- C0 plus the analytic upgrade gives the packaged C1 certificates. -/
 theorem strongKGRHAnalyticUpgrade_of_cofinal
