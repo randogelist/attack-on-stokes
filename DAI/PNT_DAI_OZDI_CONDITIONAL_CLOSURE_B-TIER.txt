@@ -4,7 +4,7 @@ BRANCH: main
 MODE: B_TIER
 PARENT: DAI / GENERALIZED_DIFFERENTIAL_ARITHMETIC_PNT
 RECEIVER: OZDI.Statement
-STATUS: SUBMITTED TO NATIVE WORKER 01; native verification pending; analytical admission remains explicit WX
+STATUS: GENERIC CONDITIONAL RECEIVER NATIVE PASS AT PINNED HISTORICAL SOURCE; NEW JOINT* DIRECT RECEIVER SOURCE-PRESENT / NATIVE UNKNOWN; ANALYTICAL ADMISSION REMAINS OPEN
 EVIDENCE: exact downstream composition inspected in PreLean source; no new Lean compilation or worker result claimed
 NO UNCONDITIONAL OZDI CLAIM
 
@@ -3280,5 +3280,148 @@ it does not add a new assumption or close the admission.
 
 No new Lean execution, worker submission, or evidence promotion is
 claimed for this section.
+
+Remaining WX endpoints: 3
+
+
+================================================================================
+49. P_ADMISSION / MANGOLDT-HVR / S05 PRIME-POLE MERGED ATTACHMENT
+================================================================================
+
+Cross-spine record:
+  DAI/PNT_DAI_P_ADMISSION_GP_HVR_MERGED_SPINE.md
+  secondgen/PreLean/Spine/Admission/PAdmissionNode.lean
+  Irrationality-operator/FDSP2_GP_HVR_ROYAL_COURT_INTERTWINER/P_ADMISSION_STRATEGIC_ANCHOR.md
+  Irrationality-operator/FDSP2_GP_HVR_ROYAL_COURT_INTERTWINER/CS08_POLE_SEPARATION_TAIL_RANK.md
+
+49.1 EXACT P-FUNCTIONAL IDENTIFICATION
+
+Both P_ADMISSION and the PNT-DAI receiver use:
+  Z_(k,m)=zeta^(m)(2k+3);
+  g_(k,m)=(partial_(k,m)P)(Z);
+  PFunctional(P,h)=sum_(k,m)g_(k,m)h_(k,m).
+
+For
+  h_s(k,m)=(-1)^m D.moment(m,s+2k+3),
+unfolding the existing source definitions gives:
+  pGradientMomentCombination(D,P,s)=PFunctional(P,h_s).
+
+Therefore the formal PNT_DAI condition is exactly:
+  Relation(P) -> PFunctional(P,h_s)=0
+  for every Re(s)>1.
+
+This is the direct attachment to the frozen P_ADMISSION identity. It is not a new gradient theorem.
+
+49.2 MANGOLDT-WEIGHTED MEASURE
+
+The canonical principal moment data is built from:
+  D.moment(m,w)=sum_(n>=1) (log n)^m Lambda(n)n^(-w).
+
+Define the separate positive arithmetic measure:
+  mu_Lambda=sum_(n>=1)Lambda(n)n^(-3) delta_(n^(-2),log n).
+
+Then:
+  (-1)^m D.moment(m,s+2k+3)
+    = integral t^(k+s/2)(-x)^m d mu_Lambda(t,x).
+
+Thus:
+  pGradientMomentCombination(D,P,s)
+    = integral t^(s/2) G_P(t,x) d mu_Lambda,
+where:
+  G_P(t,x)=sum_(k,m)g_(k,m)t^k(-x)^m.
+
+This is the Mangoldt Mellin/HVR interpretation of the PNT-DAI tangent. Keep mu_Lambda distinct from:
+  - canonical GP measure sum n^(-3)delta_(n^(-2),log n);
+  - S02 code-dependent derived measures mu_(c,q);
+  - the external AHVR zero-counting/Poisson measure.
+
+49.3 SAME COEFFICIENT SEQUENCE AS THE PFA SQUARE-POLE RESOLVENT
+
+The PNT-DAI source uses:
+  b_P(n-1)=sum_(k,m)g_(k,m)(-log n)^m n^(-(2k+3));
+  pGradientDirichletCoeff(P,n)=Lambda(n)b_P(n-1).
+
+The DAI PFA resolvent is:
+  H_P(z)=sum_(n>=1)b_P(n-1)/(1-z/n^2),
+with:
+  Res_(z=n^2)H_P(z)=-n^2 b_P(n-1).
+
+Therefore the Mangoldt transform and the square-pole resolvent act on the same b_P sequence:
+  M_P(s)=sum_n Lambda(n)b_P(n-1)n^(-s).
+
+If the relation-sensitive PNT-DAI input gives M_P(s)=0 on Re(s)>1, Dirichlet uniqueness gives:
+  Lambda(n)b_P(n-1)=0 for all n.
+In particular:
+  b_P(p-1)=0 for every prime p,
+and hence:
+  Res_(z=p^2)H_P(z)=0 for every prime p.
+
+This is the exact bridge to the prime slice of the S05 pole filtration. It does not assert that all composite square-pole residues vanish.
+
+49.4 REVISED MERGED SPINE
+
+  P_ADMISSION: P(Z)=0, gradient g, P-functional
+       |
+       v
+  Mangoldt moment tangent h_s
+       |
+       v
+  CX_PNT_DAI: PFunctional(P,h_s)=0 for every relation and Re(s)>1
+       |
+       +--> Mangoldt Mellin/HVR response vanishes
+       |
+       +--> Dirichlet coefficient recovery
+       |
+       v
+  Lambda(n)b_P(n-1)=0
+       |
+       v
+  prime predecessor coefficients vanish
+       |
+       +--> prime-square residues of H_P vanish
+       |
+       +--> direct prime detector / prime-row receiver
+       |
+       v
+  minimal-gradient contradiction -> OZDI.
+
+In parallel, frozen S01-S08 remains:
+  FDSP2 -> code-dependent GP -> code-dependent HVR -> common intertwiner;
+  FDSP2 -> auxiliary coefficient pole filtration -> tail rank;
+  tail rank -> Royal Court -> perfect-family numerical mixed-jet independence.
+
+The common contact is the evaluated P-gradient and its logarithmic prime-row coefficients. S08 does not by itself imply OZDI: its code-dependent carrier is not the canonical base point, and the zero code A_c=1 is not assumed admissible. A boundary/affine specialization or relation-persistence bridge remains necessary for that transfer.
+
+49.5 SOURCE / EVIDENCE CORRECTION
+
+The source definition is:
+  PNT_DAI(D):=RelationImpliesMomentAnnihilation(D).
+The current:
+  CX_PNT_DAI:=PNT_DAI canonicalPrincipalMomentData.
+This is not classical RH/PNT by definition. JointConsequences.lean source-claims:
+  CX_PNT_DAI <-> OZDI.Statement.
+That Joint* equivalence is not covered by the historical five-prefix worker pass.
+
+Historical verified scope:
+  PNTDAIPrefixCheck target at source commit
+  2561c482e61528fff3741a454b0472ad74e9b5e2,
+  worker leaner-e-01, compiler exit 0, no sorryAx in exact dependency closure.
+This pass covers the generic conditional receiver under explicit reconstruction, summability, prime-row and PNT_DAI assumptions. It does not prove PNT_DAI.
+
+Newer source-only route:
+  JointMomentBackend.lean;
+  JointPrimeDetector.lean;
+  JointClosure.lean;
+  JointConverseCore.lean;
+  JointConsequences.lean.
+It derives canonical reconstruction/summability and uses direct prime detection, reducing the canonical closure to CX_PNT_DAI alone. Native build and axiom audit for these Joint* modules remain UNKNOWN.
+
+Still open:
+  - derive CX_PNT_DAI from the selected upstream RH/PNT/spectral assumptions;
+  - identify canonical von-Mangoldt moment data with the actual external AHVRPrimeMoments source;
+  - native-verify the Joint* direct route if it is selected as the new canonical receiver;
+  - prove the S08-to-canonical-relation specialization if S08 is intended to feed this closure.
+
+No unconditional OZDI conclusion.
 
 Remaining WX endpoints: 3
