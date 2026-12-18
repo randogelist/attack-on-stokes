@@ -27,12 +27,14 @@ def harmonicCube (j : ℕ) : ℚ :=
   ∑ r ∈ Finset.range (j + 1),
     if r = 0 then 0 else (r : ℚ)⁻¹ ^ 3
 
-/-- The harmonic-weighted Apéry companion, in exact rational arithmetic. -/
+/-- The classical Apéry companion: each summand is weighted by
+H_{n+j}^{(3)} + H_{n-j}^{(3)}. The subtraction is safe because the sum
+ranges over j ≤ n. -/
 def aperyB (n : ℕ) : ℚ :=
   ∑ j ∈ Finset.range (n + 1),
     (Nat.choose n j : ℚ) ^ 2 *
       (Nat.choose (n + j) j : ℚ) ^ 2 *
-      harmonicCube j
+      (harmonicCube (n + j) + harmonicCube (n - j))
 
 /-- Initial value of the Apéry integer sequence. -/
 theorem aperyA_zero : aperyA 0 = 1 := by
