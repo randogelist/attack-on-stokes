@@ -1,0 +1,454 @@
+# RH–AHVR–GP Square-Pole Closure — B-Tier
+
+Version: 1.0
+Date: 2026-12-18
+Branch: main (repository branch recorded by the current project dossier)
+Mode: B_TIER
+Target: RH_AHVR_GP_SQUARE_POLE_CLOSURE
+Scope: conditional on-paper closure of OZDI from classical RH and the explicitly stated AHVR finite square-pole admission CX-2.
+Evidence policy: paper derivations are not Lean verification; prepared source is not a worker result.
+
+================================================================================
+0. EXECUTIVE STATEMENT
+================================================================================
+
+Anchored analytical input:
+
+  CX-RH:
+    Classical Riemann Hypothesis.
+
+  CX-2 := AHVR_FINITE_SQUARE_POLE_ADMISSION:
+    For every finite rational polynomial P in the derivative-zeta
+    coordinates Z_(k,m)=zeta^(m)(2k+3), if P(Z)=0, there is an
+    AHVR spectral function Hcal_P which:
+      (i) agrees with the canonical P-functional H_P on a common
+          nonempty open domain;
+      (ii) has a meromorphic continuation to neighborhoods of the
+           selected finite set of square points (N_j+1)^2;
+      (iii) has zero residue at each selected square point.
+    The selected N_j depend only on the finite coordinate support,
+    not on P, and their boundary-evaluation matrix is invertible.
+
+Conditional conclusion:
+
+  CX-RH AND CX-2  ==>  OZDI.
+
+Important logical qualification:
+  The algebraic receiver from CX-2 to OZDI is derived below.
+  CX-2 is a very strong relation-sensitive analytic hypothesis. Given
+  the invertible finite square-pole detector, it already forces the
+  evaluated gradient of every polynomial relation to vanish. Thus,
+  under the standard minimal-relation argument, CX-2 is equivalent
+  in strength to OZDI (with the stated spectral representation and
+  residue identification). RH is an anchored contextual assumption;
+  it is not used by the downstream finite-dimensional algebra once
+  CX-2 is granted. The substantive open problem is deriving CX-2
+  from RH and independently established AHVR/GP/Mangoldt/Montgomery
+  structure.
+
+================================================================================
+1. DEFINITIONS
+================================================================================
+
+1.1 Derivative-zeta coordinates
+
+  J := N x N.
+  Z_(k,m) := zeta^(m)(2k+3), for k,m >= 0.
+
+  R := Q[X_(k,m) : (k,m) in J]_fin,
+       the polynomial ring in countably many variables, with every
+       polynomial having finite support.
+
+  ev(P) := P(Z) in C.
+  Relation(P) := ev(P)=0.
+
+  OZDI := Algebraic independence over Q of the full family
+          {zeta^(m)(2k+3) : k,m >= 0}.
+
+1.2 Evaluated gradient
+
+  a_(k,m)(P) := ev(partial P / partial X_(k,m)).
+
+  For a polynomial P with finite support I, write
+    g_P := (a_i(P))_(i in I) in C^I.
+
+1.3 Canonical P-functional coefficients
+
+  b_P(N) := sum_(k,m in I)
+      a_(k,m)(P) * (-log(N+1))^m / (N+1)^(2k+3),
+      N >= 0.
+
+  H_P(z) := sum_(N>=0) b_P(N)/(1-z/(N+1)^2).
+
+  Under the finite-support coefficient estimate recorded in the
+  canonical OZDI dossier, sum_N |b_P(N)| < infinity. Hence H_P is
+  meromorphic away from the positive-square pole set, with the
+  regular remainder locally holomorphic at each isolated square.
+
+1.4 Square-pole evaluation matrix
+
+  For finite support I and N>=0, define
+    B_N(i) := (-log(N+1))^(m_i)/(N+1)^(2k_i+3),
+    where i=(k_i,m_i).
+
+  For distinct selected indices N_1,...,N_d, d=|I|, define
+    B_I := (B_(N_j)(i))_(1<=j<=d, i in I).
+
+  Define D_I := diag((N_1+1)^2,...,(N_d+1)^2).
+
+1.5 CX-2: AHVR finite square-pole admission
+
+  For every finite-support P with Relation(P), the AHVR spectral
+  construction provides Hcal_P satisfying:
+    (a) Hcal_P=H_P on a common open set in the initial domain;
+    (b) Hcal_P has a meromorphic continuation to a neighborhood of
+        each selected square (N_j+1)^2;
+    (c) Res_(z=(N_j+1)^2) Hcal_P(z)=0 for j=1,...,d.
+
+  The selected indices are determined by I through det(B_I) != 0.
+
+  CX-2 is not claimed to follow from RH, AHVRPNT fixed-test weak
+  convergence, Montgomery pair correlation, or a prime-number-theorem
+  error bound. Those are possible providers for its proof.
+
+================================================================================
+2. PROVIDER / DEPENDENCY INDEX
+================================================================================
+
+PARENT ANALYTICAL INPUTS
+
+  CX-RH  Classical Riemann Hypothesis.
+    Role: fixed analytical anchor for the intended derivation of CX-2.
+    Status: explicitly assumed for this conditional target.
+
+  CX-2  AHVR_FINITE_SQUARE_POLE_ADMISSION.
+    Role: relation-sensitive spectral identification and residue
+          cancellation at a finite determining set of square poles.
+    Status: explicitly assumed; derivation from RH is open WX-01.
+
+PROVIDERS (not additional CX assumptions in the conditional theorem)
+
+  PRT:
+    Unique prime-root/root-depth coordinates for odd primes.
+    Role: alternative indexing of prime bases in arithmetic measures.
+    Limitation: does not imply relation-sensitive residue cancellation.
+
+  von Mangoldt / Euler product:
+    Prime-power support and logarithmic weights.
+    Role: arithmetic coefficient normalization and Stieltjes measure.
+    Limitation: prime-power support alone does not recover all natural
+                square-pole coefficients.
+
+  GP / Apéry:
+    Discrete positive arithmetic measure and finite Gram geometry.
+    Role: finite feature realization and candidate Riesz construction.
+    Limitation: Gram positivity does not force a relation-gradient
+                pairing or square-pole residue to vanish.
+
+  KING / Royal Court:
+    Value-only arithmetic admission providers.
+    Role: possible auxiliary value-family route.
+    Limitation: no identity with the full derivative P-functional
+                admission is assumed.
+
+  SOLOBOLO / HVR / AHVR:
+    Positive moment, resolvent and operator constructions.
+    Role: candidate spectral construction for Hcal_P.
+    Limitation: the required P-dependent square-pole transfer is open.
+
+  AHVRPNT:
+    Principal prime-power moments and zero-counting reconstruction.
+    Role: arithmetic-to-spectral representation provider.
+    Limitation: fixed-test weak convergence does not imply CX-2.
+
+  Montgomery:
+    Explicit formula, pair-correlation and smoothing/wavelet estimates.
+    Role: possible quantitative control of the AHVR spectral boundary.
+    Limitation: quantitative bounds alone do not imply exact
+                relation-sensitive cancellation.
+
+  FDSP2:
+    Differential-germ / deformed-prime provider.
+    Role: independent auxiliary route.
+    Limitation: positive-parameter germ independence does not by itself
+                imply numerical boundary algebraic independence.
+
+================================================================================
+3. ON-PAPER DERIVATION I — ABSOLUTE SUMMABILITY
+================================================================================
+
+For fixed finite I, each coefficient is a finite sum of terms
+
+  |a_(k,m)(P)| * (log(N+1))^m/(N+1)^(2k+3).
+
+For x>=1 and fixed m, use (log x)^m <= C_m x, for example
+  C_m=m! under the standard elementary bound recorded in S02a.
+
+Then each term is bounded by a constant times x^(-2k-2), and since
+k>=0 this is summable over x=N+1. A finite sum over I gives
+
+  sum_(N>=0)|b_P(N)| < infinity.
+
+Status: on-paper derivation; canonical source candidate is
+CX_01_OZDI/Spine/S02a_Summability.lean, declaration
+summability_derived. Current exact worker evidence must be checked
+against the exact source commit before calling this kernel-verified.
+
+================================================================================
+4. ON-PAPER DERIVATION II — EXACT LOCAL RESIDUE
+================================================================================
+
+Fix N>=0 and put a=N+1. Split
+
+  H_P(z) = b_P(N)/(1-z/a^2) + R_(P,N)(z),
+
+where
+
+  R_(P,N)(z) = sum_(n != N) b_P(n)/(1-z/(n+1)^2).
+
+Because the square points are discrete and sum |b_P(n)| converges,
+R_(P,N) is holomorphic in a sufficiently small neighborhood of a^2.
+
+The diagonal term is
+
+  b_P(N)/(1-z/a^2) = -a^2 b_P(N)/(z-a^2).
+
+Therefore
+
+  Res_(z=(N+1)^2) H_P(z) = -(N+1)^2 b_P(N).
+
+In particular,
+
+  Res_(z=(N+1)^2) H_P(z)=0  <=>  b_P(N)=0.
+
+This also yields the scaled boundary identity
+
+  lim_(y downarrow 0) y H_P((N+1)^2+i y)
+      = i (N+1)^2 b_P(N).
+
+Status: exact local analytic identity, conditional only on the
+coefficient summability / local convergence stated above.
+
+================================================================================
+5. ON-PAPER DERIVATION III — FINITE SQUARE-POLE MATRIX IS INVERTIBLE
+================================================================================
+
+Let I={(k_i,m_i):1<=i<=d} be finite and distinct.
+Consider the functions on x>=1
+
+  f_i(x) := (-log x)^(m_i) x^(-(2k_i+3)).
+
+Claim: these functions are linearly independent on the sequence
+x=N+1, N>=0.
+
+Proof:
+  Suppose sum_i c_i f_i(N+1)=0 for all N>=0.
+  Group by the least k_0 for which some coefficient is nonzero.
+  Within that k_0 block, let m_0 be the greatest m with
+  c_(k_0,m_0) != 0.
+  Put x=N+1, multiply the identity by
+  x^(2k_0+3)/(log x)^(m_0), and let N tend to infinity.
+
+  The selected leading term tends to the nonzero constant
+  (-1)^(m_0)c_(k_0,m_0).
+  Terms with the same k_0 and lower m tend to zero by inverse powers
+  of log x. Terms with larger k tend to zero because they contain
+  at least x^(-2) times a fixed logarithmic polynomial.
+  This is a contradiction.
+
+Thus the evaluation vectors (f_i(N+1))_i span C^d. Select d of them
+that form a basis, with distinct N_1,...,N_d. Therefore
+
+  det(B_I) != 0.
+
+Since each N_j+1>0, D_I is also invertible.
+
+Status: complete on-paper finite-dimensional separation argument.
+No prime restriction is needed. This is the natural-index receiver,
+not the prime-row receiver.
+
+================================================================================
+6. ON-PAPER DERIVATION IV — CX-2 IMPLIES OZDI
+================================================================================
+
+Assume CX-2. Let P be any polynomial relation, Relation(P).
+By CX-2 and the initial-domain identity Hcal_P=H_P, uniqueness of
+meromorphic continuation gives equality of the local residues at
+all selected square points.
+
+CX-2 gives
+
+  Res_(z=(N_j+1)^2) H_P(z)=0.
+
+By Section 4,
+
+  b_P(N_j)=0,  j=1,...,d.
+
+By the definition of B_I,
+
+  B_I g_P = 0.
+
+Equivalently, the residue vector is
+
+  d_P = -D_I B_I g_P = 0.
+
+Since D_I and B_I are invertible,
+
+  g_P=0.
+
+Now suppose OZDI fails. Then ev has a nonzero polynomial in its
+kernel. Choose a nonzero relation P of minimal total degree.
+It cannot be a nonzero constant. Since the coefficient field has
+characteristic zero, some formal partial derivative of P is nonzero.
+If every evaluated partial derivative were zero, a nonzero partial
+would be a relation of strictly smaller total degree, contradicting
+minimality. Thus g_P != 0, contradicting Section 6.
+
+Therefore
+
+  CX-2 -> OZDI.
+
+Consequently
+
+  CX-RH AND CX-2 -> OZDI.
+
+Note: RH is not used in Sections 3–6 after CX-2 has been assumed.
+It is retained because the intended analytical derivation is
+RH -> CX-2.
+
+================================================================================
+7. LOGICAL STRENGTH / NON-CIRCULARITY AUDIT
+================================================================================
+
+The finite selected-residue condition is not a weak consequence of
+ordinary zero-location or pair-correlation estimates. Because B_I is
+invertible, vanishing of the selected residues forces g_P=0 for every
+numerical polynomial relation P.
+
+Under the minimal-relation argument, this implies OZDI.
+Conversely, OZDI makes every polynomial relation P the zero
+polynomial, so the relation-indexed CX-2 assertion is vacuous (with
+the zero spectral function). Thus, given the exact definitions and
+spectral identification, CX-2 is logically equivalent in strength
+to OZDI, not an independently weaker conjecture.
+
+This is the principal caveat of the conditional closure. It is
+formally valid but does not yet explain why RH should imply OZDI.
+The real mathematical challenge is the non-circular derivation
+
+  RH -> AHVR_FINITE_SQUARE_POLE_ADMISSION.
+
+Do not describe CX-2 as an ordinary consequence of Montgomery,
+AHVRPNT fixed-test convergence, or GP Gram positivity.
+
+================================================================================
+8. OPEN ENDPOINT REGISTER
+================================================================================
+
+WX-01  RH_TO_AHVR_FINITE_SQUARE_POLE_ADMISSION
+  Target:
+    Derive CX-2 from classical RH using independently established
+    AHVR/HVR/AHVRPNT spectral identities, with GP/Mangoldt and
+    Montgomery estimates only where their exact hypotheses match.
+  Required sub-obligations:
+    (a) construct the P-dependent AHVR spectral function;
+    (b) prove exact agreement with H_P on a common open domain;
+    (c) establish continuation to the selected square neighborhoods;
+    (d) prove the selected principal parts vanish;
+    (e) show no step assumes PFA, OZDI, or an equivalent
+        relation-sensitive annihilation statement.
+  Status: WX. This is the sole central mathematical endpoint in this
+          focused target.
+
+No separate WX is assigned to the finite residue formula, matrix
+invertibility, or minimal-degree receiver; those have on-paper
+arguments in Sections 3–6. Formal Lean verification remains a
+separate evidence gate and is not counted as a mathematical WX here.
+
+================================================================================
+9. LEAN / EVIDENCE PLAN (NOT EXECUTED)
+================================================================================
+
+Potential target layout:
+  RH_AHVR_GP_SQUARE_POLE_CLOSURE/
+    main.lean
+    Spine/
+      Definitions.lean
+      CoefficientSummability.lean
+      SquarePoleResidue.lean
+      FiniteEvaluationMatrix.lean
+      CX2Admission.lean
+      OZDIReceiver.lean
+
+Suggested dependency order:
+  Definitions
+    -> CoefficientSummability
+    -> SquarePoleResidue
+    -> FiniteEvaluationMatrix
+    -> CX2Admission
+    -> OZDIReceiver.
+
+The RH-to-CX2 derivation must be a separate module/provider task.
+The capstone must expose CX-RH and CX-2 explicitly and must not
+silently replace CX-2 with a theorem asserting OZDI or PFA.
+
+No local Lean execution is authorized. No assistant-local Lean/Lake
+build, kernel audit, or compilation is claimed. Any future compilation
+must use the authenticated native E-worker route and a request-bound
+worker result for the exact target/source revision.
+
+================================================================================
+10. SOURCE / EVIDENCE ANCHORS
+================================================================================
+
+Canonical OZDI on-paper derivation:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/Spine/
+  ON_PAPER_EQUIVALENCE_DERIVATION.md
+
+Canonical OZDI source candidates:
+  BKQRH_OZI/CX_01_OZDI/Spine/S02a_Summability.lean
+  BKQRH_OZI/CX_01_OZDI/Spine/S02b_Separation.lean
+  BKQRH_OZI/CX_01_OZDI/Spine/S03_LocalFunctional.lean
+  BKQRH_OZI/CX_01_OZDI/Spine/S04d_BoundaryBridge.lean
+  BKQRH_OZI/CX_01_OZDI/Spine/R05_FunctionalAnnihilation.lean
+
+RH / cofinal-QQRH equivalence:
+  Declaration: RHMaster.rh_iff_cofinalSlopeQQRH
+  Upstream: randogelist/QUASIQUASI-RIEMANN-HYPOTHESIS
+  Pinned revision recorded in the uploaded CI correction:
+    ae2d1401c94fa8d4c3c2d178d8a2965df0010718
+  Lean: 4.33.0
+  Mathlib revision recorded there:
+    db584cd6d46c92f209a44c0f1c829460d327499d
+
+Uploaded project reference:
+  Fix CI Failure.txt (uploaded 2026-12-18)
+  It records RH <-> cofinal QQRH, the focused RH -> PFA target,
+  and the warning that the combined target was prepared but not
+  submitted/compiled at that recorded point.
+
+DAI provider dossier:
+  DAI/B-Tier.txt
+  Relevant sections: finite AHVR triangular adapter; Montgomery
+  wavelet/Stieltjes synthesis; PNT-DAI tangent-space formulation;
+  explicit warnings that quantitative Montgomery estimates do not
+  imply exact relation-sensitive cancellation.
+
+Evidence boundary:
+  Historical source receipts apply only to their exact source commit.
+  The current combined conditional closure has not been submitted to
+  a native E worker in this pass. No kernel verification is claimed.
+
+================================================================================
+11. CURRENT STATUS
+================================================================================
+
+  CX-RH: explicitly anchored.
+  CX-2: explicitly anchored as the finite AHVR square-pole admission.
+  CX-2 -> OZDI: derived on paper in this B-Tier.
+  RH -> CX-2: open WX-01.
+  RH + CX-2 -> OZDI: conditional on-paper closure.
+  Lean verification: not performed.
+  Native worker evidence: not obtained for this target.
+
+Remaining WX endpoints: 1
