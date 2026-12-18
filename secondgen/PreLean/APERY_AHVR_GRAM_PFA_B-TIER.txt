@@ -47,8 +47,8 @@ The Gram entries are:
     = sum_N N^(-3) phi_(k,m)(N) phi_(l,r)(N)
     = zeta^(m+r)(2k+2l+3).
 
-The finite Gram feature quadratic is a weighted sum of squares. Its matrix
-expansion has a source proof candidate in GPFiniteGram.lean; it has not been
+The finite Gram feature quadratic is a weighted sum of squares. Its finite
+matrix expansion and symmetry are present as Lean source candidates, not
 compiled.
 
 BX ENDPOINTS — COMPLETE ON PAPER
@@ -69,15 +69,32 @@ BX-04  GP_MOMENT_DETERMINACY
   by its mixed moments among finite positive measures on [0,1] x [0,infinity).
   Derivation: GP_MOMENT_DETERMINACY.md.
 
-BX means complete on-paper derivation awaiting Lean verification. Neither
-endpoint has been kernel-verified.
+BX-05  P_ADMISSION_DIRECTIONAL_DERIVATIVE
+  For a finite polynomial P and tangent h, the P-functional is exactly
+  d/dε P(Z+εh)|_(ε=0), by the multivariate chain rule. Finite support is
+  encoded in PFunctional.lean via SupportedOn I.
+  Derivation: P_ADMISSION_DIRECTIONAL_DERIVATIVE.md.
+
+BX-06  P_ADMISSION_GP_RIESZ_REPRESENTATION
+  For every finite coordinate set I, choose M beyond the eventual full-rank
+  cutoff M0(I) from BX-03. The finite GP Gram matrix K_I^(M) is then strictly
+  positive definite. For the P-functional covector g=grad(P)(Z), the unique
+  representative r=(K_I^(M))^(-1)g satisfies
+      P_P(h) = r^T K_I^(M) h
+  under the complex-bilinear extension of the real Gram pairing.
+  On the real subspace, the dual norm is
+      g^T (K_I^(M))^(-1) g = r^T K_I^(M) r.
+  Derivation: P_ADMISSION_GP_RIESZ_REPRESENTATION.md.
+
+BX means complete on-paper derivation awaiting Lean verification. None of
+these endpoints has been kernel-verified.
 
 CURRENT SOURCE MODULES
 ----------------------
 
   Spine/Arithmetic/GPFiniteGram.lean
-    finite weights, features, moments, Gram entries, sum-of-squares PSD,
-    finite matrix expansion candidate, symmetry and diagonal positivity.
+    finite Apéry-normalized weights, features, moments, Gram entries,
+    sum-of-squares PSD, matrix expansion candidate, complex-bilinear pairing.
 
   Spine/Arithmetic/AperyAnchor.lean
     exact integer Apéry sequence, rational cubic-harmonic companion,
@@ -86,6 +103,11 @@ CURRENT SOURCE MODULES
   Spine/Admission/PFunctional.lean
     finite polynomial evaluation, relation ideal as evaluation kernel,
     evaluated formal gradient, finite tangent P-functional.
+
+  Spine/Admission/PAdmissionNode.lean
+    finite convergence node bundling relation, support, tangent, Gram cutoff,
+    positive-definite cutoff obligation, Riesz vector, and explicit
+    P-functional/Gram representation witness.
 
   Spine/FDSP/SourceAdapter.lean
     narrow adapter to parent FDSP2 functional hypertranscendence and
@@ -124,22 +146,47 @@ Source-specific cautions:
     Reconcile the exact revision and dependency closure before evidence reuse.
   - A39-A47 are finite-slope/region results, not cofinal QQRH or the
     secondgen faithful Gram-nullspace theorem.
-  - A05 is an RH/theta-zero equivalence, not RH itself.
+  - A05 is an RH/theta-zero equivalence criterion, not RH itself.
+
+AHVRPNT SOURCE-SCOPE CORRECTION
+-------------------------------
+
+Inspected:
+  LeanCutout/AHVRPNT/.../project/src/AHVRPNT.lean
+  LeanCutout/AHVRPNT/.../project/src/AHVRPrimeMoments.lean
+  LeanCutout/AHVRPNT/.../project/src/AHVRPrimeSpectral.lean
+
+The actual AHVRPNT endpoint reconstructs a Dirichlet-character zero-counting
+measure from von-Mangoldt prime-power moments and a positive Poisson-kernel
+weak limit. Its prime-power coefficients are chi(n)*Lambda(n)*(log n)^k,
+not the all-integer GP weights n^(-3). Its spectral measure lives on the
+zero-ordinate line, not on the GP domain [0,1] x [0,infinity).
+
+The earlier direct proposed equality
+  GP Gram = AHVRPNT Poisson Gram
+is not source-supported and is withdrawn. A transform/intertwiner from GP
+polynomial features to the AHVRPNT compactly supported test-function space
+must be constructed and proved. Alternatively, keep the GP arithmetic
+measure and AHVRPNT zero measure distinct until a specific bridge is
+available.
+
+Full source audit:
+  AHVRPNT_INTERFACE_AUDIT.md.
 
 OPEN WX ENDPOINTS
 -----------------
 
-WX-01  Functional-germ to numerical-specialization transfer, including the
-       t=0 boundary specialization needed for numerical odd-zeta derivative
-       independence. The coefficient identity itself has an on-paper
-       derivation and a source adapter; the independence transfer remains open.
+WX-01  FDSP2 functional-germ to numerical-specialization transfer, including
+       the t=0 boundary specialization needed for numerical odd-zeta
+       derivative independence. The coefficient identity has an on-paper
+       derivation and a source adapter; independence transfer remains open.
 
-WX-02  Exact AHVRPNT polarized Gram intertwiner: identify the actual
-       AHVRPNT coefficient space, averaging functional, domains,
-       normalization, convergence and mixed moments with the GP measure.
+WX-02  Exact AHVRPNT/GP test-function transform or polarized Gram
+       intertwiner, with actual coefficient spaces, domains, normalization,
+       convergence and mixed-moment compatibility.
 
 WX-03  Transport of polynomial evaluation through the arithmetic-to-spectral
-       map; isometry alone is insufficient.
+       map; an isometry alone is insufficient.
 
 WX-04  QQRH faithful-nullspace/reconstruction theorem on the actual admitted
        domain. Finite-slope QQRH inputs do not supply this automatically.
@@ -157,17 +204,17 @@ Remaining WX endpoints: 7
 NEXT PRELEAN BATCH
 ------------------
 
-1. Formalize the strict GP Gram proof:
-   logarithmic-polynomial decay -> feature sequence independence ->
-   limiting Gram positive definiteness -> eventual finite truncation rank.
-2. Formalize the GP moment-determinacy proof:
-   factorial moment bound -> Carleman for weighted marginals ->
-   Hausdorff conditional-fibre recovery.
-3. Prove the finite Gram expansion in the current source candidate.
-4. Formalize the FDSP2 boundary coefficient adapter and differentiated zeta
-   Dirichlet-series identification separately from numerical independence.
-5. Define an AHVRPNT positive-measure adapter only after its exact source
-   coefficient space and averaging functional are pinned.
+1. Formalize the GP strictness proof, including the logarithmic-polynomial
+   decay lemma and eventual full-rank cutoff.
+2. Formalize GP moment determinacy through Carleman and Hausdorff uniqueness.
+3. Prove the finite Gram matrix expansion and complex-bilinear pairing
+   lemmas in GPFiniteGram.lean.
+4. Formalize the GP-to-zeta L-series bridge and FDSP2 boundary coefficient
+   adapter.
+5. Derive a concrete test-function transform between GP and AHVRPNT, or
+   explicitly retain them as separate realizations until one is found.
+6. Formalize the finite P-functional Riesz representation using a cutoff
+   M >= M0(I), then connect its Riesz vector to an FDSP tangent.
 
 EVIDENCE BOUNDARY
 -----------------
@@ -177,128 +224,3 @@ On-paper BX is not Lean verification.
 Historical parent worker evidence is revision-bound.
 No secondgen native worker submission, kernel audit, final certification,
 database admission, or publication certification is claimed.
-
-GP TO ZETA LSERIES FORMALIZATION BRIDGE
---------------------------------------
-
-Added:
-  GP_ZETA_LSERIES_BRIDGE.md
-
-Source-inspected Mathlib interfaces:
-  zeta_eq_tsum_one_div_nat_cpow
-  LSeries.term / LSeries
-  LSeries.logMul
-  LSeries_iteratedDeriv
-  LSeries_smul
-
-The plan identifies the exact route from zeta's right-half-plane Dirichlet
-series to iterated zeta derivatives, then to the GP coefficient sequence
-and the FDSP2 boundary coefficient. The bridge is on paper; its Lean adapter
-has not been written or compiled.
-
-Remaining WX endpoints: 7
-
-BX-05  P_ADMISSION_DIRECTIONAL_DERIVATIVE
-  For a finite polynomial P and tangent h, the P-functional is exactly
-  d/dε P(Z+εh)|_(ε=0), by the multivariate chain rule. The finite support
-  condition is encoded in PFunctional.lean via SupportedOn I.
-  Derivation: P_ADMISSION_DIRECTIONAL_DERIVATIVE.md.
-  Lean formalization pending.
-
-Remaining WX endpoints: 7
-
-P-ADMISSION CONVERGENCE NODE ADDED
----------------------------------
-
-Added:
-  Spine/Admission/PAdmissionNode.lean
-
-The node packages, on the same finite coordinate set:
-  - an arithmetic polynomial relation in the exact evaluation kernel;
-  - finite formal-derivative support;
-  - a tangent vector and its P-functional;
-  - a finite GP Gram cutoff and coefficient vector;
-  - the corresponding nonnegative GP Gram energy.
-
-This is the first concrete P_ADMISSION convergence interface. It does not
-assert that the Gram energy equals the P-functional or that either separates
-all arithmetic relations. That compatibility remains in P_COHERENCE.
-
-Registered in the opt-in SecondgenPreLean library. No build was run.
-
-Remaining WX endpoints: 7
-
-
-BX-06  P_ADMISSION_GP_RIESZ_REPRESENTATION
-  On each finite coordinate block with strictly positive-definite GP Gram
-  matrix K, the P-functional covector g = grad(P)(Z) has the unique
-  representative r = K^(-1)g under the complex-bilinear extension
-  B_K(u,h)=u^T K h. Thus P_P(h)=B_K(r,h). On the real subspace, the
-  corresponding dual norm is g^T K^(-1)g = r^T K r.
-  Derivation: P_ADMISSION_GP_RIESZ_REPRESENTATION.md.
-  This is finite-dimensional and does not identify r with an FDSP tangent
-  or AHVRPNT spectral vector. Lean verification pending.
-
-AHVRPNT SOURCE AUDIT / CORRECTION
----------------------------------
-
-Inspected:
-  LeanCutout/AHVRPNT/.../project/src/AHVRPNT.lean
-  LeanCutout/AHVRPNT/.../project/src/AHVRPrimeMoments.lean
-  LeanCutout/AHVRPNT/.../project/src/AHVRPrimeSpectral.lean
-
-The actual AHVRPNT endpoint reconstructs a Dirichlet-character zero-counting
-measure from prime-power moments and a positive Poisson-kernel weak limit.
-Its prime-power coefficients are chi(n)*Lambda(n)*(log n)^k, not the
-all-integer GP weights n^(-3). Its spectral measure lives on the zero-ordinate
-line, not on the GP domain [0,1] x [0,infinity).
-
-Therefore the earlier direct proposed equality
-  GP Gram = AHVRPNT Poisson Gram
-is not a source-supported identity and is withdrawn.
-
-A transform/intertwiner from GP polynomial features to the AHVRPNT compactly
-supported test-function space must be constructed and proved. Alternatively,
-keep the GP arithmetic measure and AHVRPNT zero measure distinct until a
-specific bridge is available.
-
-Full source audit:
-  AHVRPNT_INTERFACE_AUDIT.md.
-
-Remaining WX endpoints: 7
-
-
-BX-07  P_ADMISSION_GP_RIESZ_REPRESENTATION
-  For each finite coordinate block whose GP Gram matrix K is strictly
-  positive definite, every finite P-functional covector g has the unique
-  GP-Gram representative r=K^(-1)g. With the complex-bilinear extension
-  B_K(u,h)=u^T K h, the exact identity is
-      P_P(h)=B_K(r,h).
-  On the real subspace, the dual norm is g^T K^(-1)g = r^T K r.
-  Derivation: P_ADMISSION_GP_RIESZ_REPRESENTATION.md.
-  Lean verification pending. This does not identify r with an FDSP tangent
-  or AHVRPNT spectral vector.
-
-AHVRPNT SOURCE-SCOPE CORRECTION
--------------------------------
-
-AHVRPNT.lean, AHVRPrimeMoments.lean and AHVRPrimeSpectral.lean have been
-inspected. Their actual result reconstructs a Dirichlet-character zero-counting
-measure from von-Mangoldt prime-power moments and a positive Poisson-kernel
-weak limit. This is not the GP arithmetic measure on [0,1] x [0,infinity).
-
-The direct proposed equality GP Gram = AHVRPNT Poisson Gram is withdrawn.
-The bridge now requires an explicit test-function transform/intertwiner.
-See AHVRPNT_INTERFACE_AUDIT.md.
-
-The PAdmissionNode source now carries:
-  - a finite polynomial relation and support;
-  - a tangent vector;
-  - a finite GP Gram test vector and cutoff;
-  - a complex Riesz coefficient vector;
-  - an explicit gramRepresentation equality witness.
-
-The final witness is a proof obligation for constructing a node, not an
-automatic theorem for every relation.
-
-Remaining WX endpoints: 7
