@@ -503,4 +503,106 @@ record the exact coefficient deformation and corrected slice.
 FDSP2FaithfulGerm.lean records the already-available germ-level
 faithfulness. The strengthened source has not been compiled.
 
-Remaining WX endpoints: 3
+
+## 13. Corrected endpoint hierarchy after FDSP2 assessment
+
+The actual FDSN theorem is relative algebraic independence over
+coefficientField. Since ℚ is a subfield of coefficientField,
+Mathlib's AlgebraicIndependent.restrictScalars gives:
+
+  FDSN_ARITHMETICS relative endpoint
+    -> RationalGermEndpoint.
+
+The reverse implication is not automatic. Relative independence
+over a larger coefficient field is stronger than rational germ
+independence. Thus the natural equivalence target is:
+
+  CONDITION_NUMERICAL
+    -> (RationalGermEndpoint ↔ PFA ↔ OZDI),
+
+while the full FDSN theorem is a sufficient provider of the left
+endpoint.
+
+If the requested biconditional must use the full relative
+FDSN_ARITHMETICS endpoint literally, add the explicit CX:
+
+  RelativeBaseChange :=
+    FDSNEndpoint ↔ RationalGermEndpoint.
+
+The bundled condition is:
+
+  FullRelativeEquivalenceCondition :=
+    RelativeBaseChange ∧ FDSN_OZDI_FAITHFUL_SPECIALIZATION.
+
+Under it PreLean exposes:
+
+  FDSNEndpoint ↔ PFA ↔ OZDI.
+
+This does not hide the difficult direction: RelativeBaseChange is
+an explicit CX and is not supplied by FDSP2.
+
+## 14. What FDSP2 faithful specialization contributes
+
+The exact FDSP2 mechanism in Realization.lean is:
+
+  series(f) = germ(LSeries f)
+  series_zero_iff: series(f)=0 ↔ f=0
+  series_aeval: series(aeval f P)=aeval(series∘f,P).
+
+Therefore for convergent arithmetic rows it reflects every
+polynomial relation between the arithmetic-function family and
+its right-half-plane germ family. The new
+PreLean/FDSP2FaithfulGerm.lean packages this as
+series_polynomial_relation_iff.
+
+This is genuine faithful realization, and it is already the
+analytic mechanism used by FDSP2's family_independent proof.
+
+It is not the same as finite-point specialization at s=0. The
+rightHalf germ records eventual equality as Re(s)→+∞. A numerical
+relation at one finite point need not be a germ identity.
+
+## 15. Exact deformation in the selected odd-jet slice
+
+The corrected slice is:
+
+  (k,m) ↦ Jet(h=2k+3, t=t₀>0, m=m, l=0).
+
+For the untwisted FDSP2 family, its arithmetic coefficient row is
+
+  (-log n)^m A(t₀/n²) / n^(2k+3),
+
+where A=weightFunction b c.
+
+The new theorem
+PreLean/FDSNInstance.lean: fdsnOddJet_value_eq_weighted_LSeries
+identifies its finite-point value with the corresponding weighted
+L-series at s=0.
+
+Because coeff_0=1 and coeff_j>0 for j>0, A is nonconstant.
+The value is therefore a deformed odd-zeta derivative moment:
+
+  Y_(k,m)(t₀)
+    = Σ_(j≥0) coeff_j t₀^j ζ^(m)(2(k+j)+3),
+
+with absolute-convergence/Fubini details still to be checked in
+the full series expansion. It is not exactly ζ^(m)(2k+3).
+
+The potential inverse is an infinite upper-shift transform. Formal
+operator invertibility is insufficient: one must prove it reflects
+finite polynomial relation ideals. That is the remaining numerical
+specialization problem.
+
+## 16. Updated active obligations
+
+- FS-03: prove no-exceptional numerical specialization / polynomial
+  relation reflection for the selected deformed odd-zeta moment
+  family. This is the active WX.
+- RelativeBaseChange: optional explicit CX required only for a
+  biconditional with the full coefficientField-relative FDSN
+  endpoint. It is not needed for the rational germ-shadow
+  equivalence.
+- The arithmetic-to-right-germ reflection is supplied by FDSP2
+  and now has an explicit PreLean theorem, pending native compile.
+
+Remaining WX endpoints: 1
