@@ -12196,3 +12196,58 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+109. CORRECTION — DISTINGUISH THE P-GRADIENT ROW FROM THE POLYNOMIAL CONVOLUTION COEFFICIENT
+================================================================================
+
+Section 108.2's displayed prime coefficient formula must be read
+with a correction.
+
+The coefficient at p of the Dirichlet-convolution image Phi(P_K)
+is not generally the evaluated gradient at Z_K times A_K(p).
+For example, the coefficient at p of alpha*alpha is
+2 alpha(1)alpha(p), not 2 L_0(alpha)alpha(p).
+
+The prime-ideal energy detector uses the P-gradient row, not the
+coefficient of Phi(P_K). Define explicitly:
+  a_(K,k,m)(P_K)
+    =partial_(k,m)P_K((zeta_K^(r)(2j+3))_(j,r)),
+and:
+  b_(P,K)(n)
+    =sum_(k,m in I) a_(K,k,m)(P_K)
+        (-log n)^m/n^(2k+3).
+
+Then for a rational prime p splitting completely in the normal
+closure L/K:
+  b_(P,K)(p)
+    =sum_(k,m)a_(K,k,m)(P_K)
+       (-log p)^m/p^(2k+3).
+
+There are d_K degree-one prime ideals above p, all of norm p.
+The generalized von Mangoldt coefficient satisfies:
+  Lambda_K(p)=d_K log p.
+
+Thus the prime coefficient in the field PNT-DAI transform is:
+  Lambda_K(p)b_(P,K)(p)
+    =d_K log(p) b_(P,K)(p).
+
+The normalized leading response is correctly:
+  G_(P,K)(p)
+    =p^(2k0+3)b_(P,K)(p)/(-log p)^M0,
+with limit the first nonzero evaluated gradient coefficient along
+the completely split primes.
+
+The energy in 108.4 is therefore formed from this b_(P,K) response,
+not from the polynomial-convolution coefficient Phi(P_K)(p).
+
+The polynomial-convolution algebra remains a separate object used
+for functional algebraic independence; it must not be substituted
+for the P-gradient prime-row coefficients.
+
+This correction preserves the intended field-specific prime-ideal
+energy construction and removes the invalid coefficient identity
+in 108.2. No endpoint status changes.
+
+Remaining WX endpoints: 8
