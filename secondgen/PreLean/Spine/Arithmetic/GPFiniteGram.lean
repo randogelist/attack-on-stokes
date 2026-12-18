@@ -1,5 +1,6 @@
 import Mathlib.Data.Real.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
@@ -53,7 +54,7 @@ theorem gramFinite_self_nonneg (N : ℕ) (α : ℕ × ℕ) :
   unfold gramFinite
   apply Finset.sum_nonneg
   intro n hn
-  nlinarith [sq_nonneg (feature α.1 α.2 n)]
+  simpa only [pow_two] using (sq_nonneg (feature α.1 α.2 n))
 
 /-- The finite Gram kernel is symmetric. -/
 theorem gramFinite_symm (N : ℕ) (α β : ℕ × ℕ) :
