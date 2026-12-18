@@ -3204,3 +3204,48 @@ pre-decoupling source snapshot. Fresh requests must bind the post-repair
 source commit. No CI status was polled and no build outcome is inferred.
 
 Remaining WX endpoints: 6
+
+
+REPAIRED CORE CI ADMISSION — WORKER 02 R2
+----------------------------------------
+
+Decoupled the first-wave core package from the unused IrrationalityOperator
+dependency. The core Lake package now requires only NativeMathlib433, matching
+the actual import closure of C1-C4. The FDSP adapters remain source-prepared
+but are excluded from this package's dependency graph pending a separate
+FDSP package.
+
+Fresh immutable requests were published and read back:
+
+  C0 secondgen-core-c0-e02-r2
+     target SecondgenPreLean
+
+  C1 secondgen-core-c1-gpgram-e02-r2
+     target +PreLean.Spine.Arithmetic.GPFiniteGram:leanArts
+
+  C2 secondgen-core-c2-apery-e02-r2
+     target +PreLean.Spine.Arithmetic.AperyAnchor:leanArts
+
+  C3 secondgen-core-c3-pfunctional-e02-r2
+     target +PreLean.Spine.Admission.PFunctional:leanArts
+
+Common exact binding:
+  repository = randogelist/attack-on-stokes
+  source commit = 042a4f966e7f80af66a20b8994b15dbd95caa2b2
+  package = secondgen
+  worker = leaner-e-02
+
+All four request files were read back and their five fields match exactly.
+The earlier Worker-02 R1 requests remain immutable historical requests;
+R2 is the fresh source-bound test after dependency decoupling.
+
+Execution state:
+  SUBMITTED = confirmed by publication/readback.
+  QUEUED = UNKNOWN.
+  RUNNING = UNKNOWN.
+  FINISHED = UNKNOWN.
+
+No status was polled. No native build, Lean elaboration, or kernel
+verification is claimed.
+
+Remaining WX endpoints: 6
