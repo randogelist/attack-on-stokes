@@ -1,5 +1,5 @@
 import FDSP2_CLASSICAL_SCHANUEL_MATCH.Functional
-import PARTIAL_SCHANUEL.PolynomialGermCompatibility
+import FDSP2_ANALYTIC_FOUNDATION.PolynomialGermCompatibility
 import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.RingTheory.MvPolynomial.Tower
 
@@ -15,7 +15,7 @@ namespace NumberTheory.FrontdoorSpecialisation2.ClassicalSchanuelMatch
 
 open NumberTheory.Frontdoor
 open NumberTheory.FrontdoorSpecialisation2.Hyper
-open NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
+open NumberTheory.FrontdoorSpecialisation2.AnalyticFoundation
 open scoped NumberTheory.FrontdoorSpecialisation2.Hyper
 
 theorem branchPolynomial_nontrivial
