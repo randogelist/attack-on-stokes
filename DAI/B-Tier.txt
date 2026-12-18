@@ -1030,3 +1030,276 @@ The child DAI diagonal alignment remains:
 
 The generalized DAI parent remains:
   Remaining WX endpoints: 10
+## 29. BX — distributional boundary kernel for logarithmic derivatives
+
+This section derives the universal local boundary kernel needed by every
+shifted AHVR derivative channel. The derivation is distributional and
+does not identify the global shifted AHVR statistic.
+
+Let x∈R and δ>0. Define
+  K_(m,δ)(x) := (δ+i x)^(-(m+1)),  m∈N.
+
+For m=0, the Sokhotski–Plemelj boundary formula in this normalization is
+
+  lim_(δ↓0) (δ+i x)^(-1)
+    = π δ_0 - i PV(1/x)
+
+in the space of tempered distributions S'(R).
+
+For m≥0, differentiation gives
+  D_x^m (δ+i x)^(-1)
+    = (-1)^m m! i^m (δ+i x)^(-(m+1)).
+
+Consequently
+  K_(m,δ)
+    = (-1)^m/(m! i^m) * D_x^m K_(0,δ).
+
+Differentiation is continuous on S'(R), so
+
+  lim_(δ↓0) K_(m,δ)
+    = (-1)^m/(m! i^m)
+       D^m[πδ_0 - i PV(1/x)].
+
+This formula fixes the signs and normalization for every derivative
+order. It must be used instead of guessing that higher logarithmic
+moments converge to positive measures. For m≥1 the boundary is a
+distribution involving derivatives of a delta mass and derivatives
+of the principal-value distribution.
+
+### Local meromorphic application
+
+Let F be meromorphic near ρ=1/2+iγ, with a zero of multiplicity μ≥1
+and no other zero or pole in a sufficiently small punctured
+neighborhood. Then
+
+  F'(w)/F(w) = μ/(w-ρ) + h(w),
+
+where h is holomorphic near ρ.
+
+For the negative logarithmic derivative
+  R(w):= -F'(w)/F(w),
+we have
+  R^(m)(w)
+    = (-1)^(m+1) m! μ/(w-ρ)^(m+1) + h_m(w),
+
+where h_m is holomorphic.
+
+On the horizontal approach
+  w=1/2+δ+i t,
+put x=t-γ. The singular part is
+  (-1)^(m+1)m! μ K_(m,δ)(x).
+
+Its distributional boundary is therefore
+
+  - μ i^(-m) D^m[πδ_γ - i PV(1/(t-γ))].
+
+The formula is local around one zero. For a compactly supported test
+whose support meets finitely many zero ordinates, the contributions
+may be summed after isolating the finitely many local neighborhoods
+and treating the holomorphic remainder separately.
+
+Evidence:
+  Distributional kernel identity: BX on paper.
+  Local meromorphic derivative formula: BX on paper.
+  Global AHVR test-function convergence: not claimed here.
+
+## 30. BX — translated channel geometry
+
+For the DAI/OZDI P-gradient, the shifts are
+  lambda_k := 2*k+3.
+
+The k-th arithmetic channel is evaluated at
+  w=s+lambda_k.
+
+If the base completed function has a zero
+  rho=1/2+i*gamma,
+then the shifted function F(s+lambda_k) has the corresponding zero at
+  s=rho-lambda_k
+    = (1/2-lambda_k)+i*gamma.
+
+Thus the k-th channel's critical boundary in the original s-coordinate
+is
+  Re(s)=1/2-lambda_k,
+not Re(s)=1/2.
+
+This is an exact translation, not an asymptotic approximation.
+
+For a common boundary coordinate w, each channel is pulled back by
+  s=w-lambda_k.
+The imaginary ordinate gamma is unchanged by the real translation.
+Hence all finite channels can be compared in the common w/t
+coordinates only after their individual shifts have been recorded.
+
+A single common s-line cannot simultaneously be the critical line for
+all k, because lambda_k varies with k. Any derivation that places every
+shifted channel on Re(s)=1/2 without changing variables is invalid.
+
+For a finite polynomial support I, define the channel boundary
+distribution formally by
+  B_(k,m) := boundary_t [R^(m)(1/2+δ+i t)]
+as δ↓0, where R is the exact base logarithmic response with its
+completion convention fixed.
+
+The finite P-gradient boundary vector is
+  B_P := Σ_(k,m) a_(k,m)(P) B_(k,m),
+with the understanding that each term is first pulled back from
+w=s+lambda_k to its own shifted s-coordinate and only then expressed
+in the common ordinate variable t.
+
+The finite sum itself introduces no convergence problem. The existence
+and identification of each B_(k,m) remains an analytic source
+obligation.
+
+## 31. BX — finite-support distributional assembly
+
+Let I be a finite subset of N×N and let c_(k,m)∈C. Suppose for each
+(k,m)∈I a family of distributions U_(k,m,δ) converges in D'(R):
+  U_(k,m,δ) -> U_(k,m).
+
+Then the finite linear combination converges:
+  Σ_(k,m) c_(k,m) U_(k,m,δ)
+    -> Σ_(k,m) c_(k,m) U_(k,m).
+
+Proof: for every test φ∈C_c^∞(R),
+  <Σ c U_δ,φ> = Σ c <U_δ,φ>.
+Each scalar term converges by hypothesis, and the sum is finite,
+so limits commute with the sum.
+
+Applied to the P-gradient, once each shifted derivative channel has
+a distributional boundary limit, its finite P-gradient combination
+has the boundary
+  B_P = Σ_(k,m) a_(k,m)(P) B_(k,m).
+
+No uniformity over all polynomials P is needed for this fixed-P
+statement. If the theorem is to be uniform over a family of P with
+unbounded support or degree, a separate uniform finite-family
+estimate is required.
+
+This closes the finite-combination step only. It does not prove that
+the individual AHVR channel limits exist globally, nor that B_P
+equals the principal positive zero-counting measure.
+
+## 32. CORRECTION — distinguish zero distributions from positive measures
+
+The m=0 logarithmic-derivative boundary has a delta contribution
+together with a principal-value contribution. For m>0, distributional
+derivatives of both terms occur.
+
+Therefore the P-gradient boundary object should initially be treated
+as a complex distribution, not as a positive measure.
+
+The positive AHVR zero-counting measure is recovered only for the
+specific response, real-part projection, normalization and limiting
+procedure for which the source theorem proves positivity and weak
+convergence.
+
+The correct hierarchy is:
+
+  arithmetic prime-power channel
+    -> analytic logarithmic-derivative response
+    -> local meromorphic principal parts
+    -> distributional boundary channel
+    -> finite P-gradient distribution.
+
+A separate theorem is required to identify the resulting distribution
+with a positive measure or with an existing AHVR zeroStatistic.
+
+In particular, the presence of the same zero ordinates across
+translated channels does not imply equality of their weighted
+statistics: derivative orders, completion terms, real-part
+projections and shift-dependent test functions all matter.
+
+## 33. WX refinement — the exact shifted-channel proof obligations
+
+The previous WX-04 through WX-08 descriptions are refined as follows.
+
+WX-04a  Source-level shifted moment adapter:
+         for every finite k,m, identify the actual AHVR
+         primePowerMoment at w=s+2k+3 with the corresponding
+         shifted logarithmic von-Mangoldt moment. The right
+         half-plane identity is already supplied by
+         AHVRPrimeMoments; the consumer import and normalization
+         adapter remain to be constructed.
+
+WX-04b  Completion/pole correction transport:
+         transport iterated derivatives of eulerCorrection and
+         distinguish the principal-character pole compensator
+         from the nonprincipal character case.
+
+WX-05   Shifted zero-set geometry:
+         translate every zero rho to rho-(2k+3) in the s-plane,
+         retaining the common imaginary ordinate and the distinct
+         real boundary.
+
+WX-06a  Local distributional boundary:
+         apply §29 to each zero and derivative order, with
+         multiplicities and exact residue conventions.
+
+WX-06b  Global local-finiteness and test pairing:
+         prove that on each compact ordinate interval only finitely
+         many zero ordinates contribute, and control the holomorphic
+         remainder and any tails.
+
+WX-07   Finite P-gradient distribution:
+         assemble the finite family using §31 and prove the exact
+         test-function normalization, including the AHVR pi^(-1)
+         factor and real/complex projection.
+
+WX-08   Limit/measure identification:
+         determine whether the output is a new P-dependent
+         distribution, a signed measure, or the existing principal
+         zeroStatistic. Equality with the latter requires a separate
+         theorem and is not presumed.
+
+These refinements do not increase the parent WX count: they subdivide
+the existing shifted-channel and spectral-intertwining work packages.
+The finite local kernel and finite-sum assembly results are BX.
+
+## 34. Derivation order update
+
+The next source-independent derivation sequence is:
+
+1. Fix the exact AHVR response convention R(w), including completion
+   and pole corrections.
+2. Extract its local residue at each nontrivial zero from the
+   meromorphic logarithmic derivative.
+3. Apply the distributional kernel formula in §29.
+4. Translate each channel by lambda_k=2k+3 as in §30.
+5. Establish local finiteness on compact ordinate intervals.
+6. Apply finite-support assembly from §31.
+7. Only then compare the resulting complex distribution with the
+   AHVR weightedStatistic real-part projection.
+8. Derive fixed-test convergence for the P-dependent distribution.
+9. Keep relation-sensitive P-boundary admission as the separate
+   parent theorem.
+
+This order avoids the invalid shortcut of treating every derivative
+moment as another positive zero-counting measure.
+
+## 35. Evidence and active endpoint status
+
+New BX on-paper results:
+- universal higher-order boundary kernel formula;
+- local meromorphic derivative principal-part formula;
+- exact real translation of every shifted zero;
+- finite-support distributional assembly.
+
+Existing source support:
+- AHVRPrimeMoments supplies the exact right-half-plane prime-power
+  moment and Euler-germ derivative identity;
+- AHVRPrimeTaylor supplies ordered Taylor reconstruction;
+- AHVRPrimeBoundary supplies a separate quantitative boundary estimate
+  under RawCharacterEstimate;
+- AHVRPrimeGrowth/Tail supply Mellin endpoint and tail estimates under
+  the stated square-root/log-squared prime-counting bound.
+
+Still open:
+- consumer import and exact shifted-channel adapter;
+- global test-function boundary convergence for all derivative orders;
+- shifted P-gradient spectral identification;
+- relation-sensitive P-admission;
+- generalized DAI theorem from its conditional PNT foundation.
+
+No Lean compilation, worker request, or A-Tier verification is claimed.
+
+Remaining WX endpoints: 10
