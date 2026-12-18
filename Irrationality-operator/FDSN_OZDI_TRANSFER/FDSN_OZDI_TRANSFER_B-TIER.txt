@@ -348,7 +348,6 @@ uses S02b natural-index coefficient separation and the P-functional
 boundary recovery to derive PFA -> OZDI. No prime witness is needed:
 every positive integer square is a P-functional pole. Do not force the
 FDSP₂ twistedRow prime theorem to match the OZDI coefficient family.
-
 The FDSP₂ route remains useful as an independent cross-derivation and
 for unifying the ordinary-germ and P-functional source interfaces. It
 does not weaken CX_P_ADMISSION or prove it. It also does not turn
@@ -698,7 +697,6 @@ Native work-check binding prepared:
 The AdmissionCheck imports the framework root, which transitively imports the selected finite arithmetic source, RemoteQQRH equivalence, and the structural OZDI/PFA receiver. The speculative FDSP2-prime and AHVR moment adapters are not in this build's dependency root.
 
 Evidence boundary: this is a source candidate. The historical structural work-pass receipt does not cover this source revision or the RemoteQQRH-integrated target. A fresh request-bound native result is required. The RH-to-PFA relation-sensitive provider remains the sole mathematical WX.
-
 Remaining WX endpoints: 1
 
 
@@ -1047,8 +1045,7 @@ their unrelated sorry warnings.
 `PrimeLift.lean` was reduced to the exact P-admission interface:
 - logarithmic prime row;
 - `PrimeRowsIndependent`;
-- prime witness theorem from finite linear independence;
-- predecessor coefficient identity.
+- prime witness theorem from finite linear independence;- predecessor coefficient identity.
 
 The unused FDSN derivation and algebraic-independence adapter layer was
 removed from this target. The existential contradiction is now explicitly
