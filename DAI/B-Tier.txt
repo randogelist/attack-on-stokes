@@ -18094,3 +18094,213 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+140. AHVR RELATION-SENSITIVE DUAL-CHANNEL ADMISSION — EQUIVALENT PFA / PNT RECEIVERS
+================================================================================
+
+This section consolidates the AHVR relation-sensitive admission
+into one theorem with two alternative analytic receivers. It also
+proves that, for each fixed finite-support P, the PFA and PNT
+receiver conditions are equivalent once the established finite
+prime-row separation theorem is available.
+
+140.1 FIXED P-NATIVE STATE
+
+Fix finite support I and a polynomial P. Write:
+  a_i(P)=partial_i P(Z_I),
+  f_P(n)=sum_(k,m in I)a_(k,m)(P)
+                  (-log n)^m/n^(2k),
+  b_P(n-1)=f_P(n)/n^3.
+
+On the GP carrier:
+  H_P(z)=<f_P,(I-zX)^(-1)1>_(L²(μ_GP)),
+  M_P(s)=<f_P,q_s>_(L²(μ_GP)),
+  q_s(n)=Lambda(n)n^(-s).
+
+These are two readouts of the same fixed P-dependent state.
+
+140.2 PFA ADMISSION
+
+Define:
+  A_PFA(P):
+    H_P has a removable singularity at every z=n², n>=1.
+
+The exact local residue formula is:
+  Res_(z=n²)H_P(z)=-n²b_P(n-1).
+
+Hence:
+  A_PFA(P)
+    iff b_P(n-1)=0 for every n>=1.
+
+Since the finite natural-row feature vectors:
+  ( (-log n)^m/n^(2k+3) )_(k,m in I)
+span C^I, this is equivalent to:
+  a_P=0.
+
+140.3 PNT-DAI ADMISSION
+
+Define:
+  A_PNT(P):
+    M_P(s)=0 for every Re(s)>1.
+
+Since:
+  M_P(s)=sum_(n>=2)Lambda(n)b_P(n-1)n^(-s)
+is an absolutely convergent Dirichlet series on Re(s)>1,
+uniqueness gives:
+  Lambda(n)b_P(n-1)=0 for every n>=2.
+
+In particular, for every prime p:
+  b_P(p-1)=0,
+because Lambda(p)=log p>0.
+
+By finite prime-row independence:
+  a_P=0.
+
+Conversely, if a_P=0 then every b_P(n-1)=0 and M_P=0.
+Thus:
+  A_PNT(P) iff a_P=0.
+
+140.4 EQUIVALENCE OF THE TWO RECEIVERS
+
+Combining 140.2 and 140.3:
+  A_PFA(P) <-> a_P=0 <-> A_PNT(P).
+
+This equivalence is a receiver theorem. It depends on:
+  - exact square-pole residue recovery;
+  - Dirichlet-series uniqueness;
+  - finite natural-row separation;
+  - finite prime-row separation.
+
+It does not identify the two analytic functions H_P and M_P,
+nor their kernels or spectral measures. They remain different
+readout families on the same GP state.
+
+140.5 DUAL-CHANNEL ADMISSION CONTRACT
+
+Define:
+  A_AHVR_DUAL(P):=A_PFA(P) or A_PNT(P).
+
+By 140.4, either branch gives:
+  A_AHVR_DUAL(P) -> a_P=0.
+
+For a minimal-degree nonzero polynomial relation:
+  P(Z_I)=0 -> a_P!=0
+by the minimal-gradient lemma.
+
+Therefore:
+  Relation(P) and A_AHVR_DUAL(P) -> False.
+
+The universal relation-sensitive admission:
+  for every finite-support nonzero P,
+    Relation(P) -> A_AHVR_DUAL(P)
+therefore implies OZDI.
+
+Conversely, if OZDI holds, there are no nonzero polynomial
+relations, so this universal implication is vacuous. Relative to
+the stated definitions and receivers, universal dual admission
+is thus equivalent in logical strength to OZDI.
+
+This is a critical non-circularity warning: the universal
+relation-sensitive admission is not a routine consequence of
+AHVR, RH, or fixed-test weak convergence.
+
+140.6 WHAT THE PINNED AHVR SOURCES SUPPLY
+
+AHVRPrimeMoments supplies:
+  - absolute convergence of logarithmically weighted
+    prime-power moments for Re(s)>1;
+  - exact Euler-germ derivative / primePowerMoment identities;
+  - the explicit completion and principal-pole correction;
+  - fixed-character prime-power moment reconstruction.
+
+AHVRPrimeIdentification and CharacterWitness supply:
+  - the zero-ordinate Poisson identity;
+  - occurrence/multiplicity recovery;
+  - the zero-ordinate resolvent and its summability data.
+
+AHVRPrimeBoundary supplies fixed-character, fixed-test boundary
+estimates and weak zero-counting reconstruction.
+
+These are representation and fixed-test results. They do not
+establish:
+  Relation(P) -> M_P(s)=0;
+or:
+  Relation(P) -> H_P has removable square poles.
+
+The missing input must couple the numerical relation to the
+P-dependent evaluated-gradient state. It cannot be obtained by
+merely substituting the finite P-gradient coefficients into a
+fixed-test weak-convergence theorem.
+
+140.7 SHARP NON-CIRCULAR RESEARCH SUBPROBLEM
+
+The universal admission is OZDI-strength. The useful next task
+is therefore to find a genuinely weaker, independently proved
+provider which implies one of the admissions without assuming
+the relation itself persists under arbitrary deformations.
+
+The candidate interfaces are:
+
+(A) A PNT moment identity:
+  Relation(P) -> sum_(k,m in I)a_(k,m)(P)(-1)^m
+       primePowerMoment(chi0,m,s+2k+3)=0
+  for Re(s)>1.
+
+(B) A PFA boundary identity:
+  Relation(P) -> lim_(y downarrow 0)
+       y H_P(n²+iy)=0
+  for every selected n.
+
+(C) A common GP pairing identity:
+  Relation(P) -> <f_P,T>=0
+  for a test family T which is independently shown to separate
+  the finite feature span.
+
+Each is a precise admission target. None is supplied by the
+current AHVR source theorems.
+
+A useful restricted-class result would need a class of relations
+specified independently of OZDI (for example, a structural
+family with a separately proved arithmetic conservation law).
+Proving admission for a class that excludes all possible minimal
+relations would not establish OZDI.
+
+140.8 TEN-OBLIGATION SUBSPINE — DUAL-CHANNEL ADMISSION AUDIT
+
+140.8.01 Define the fixed GP state f_P and the two readout families.
+140.8.02 Prove the PFA residue/removability equivalence.
+140.8.03 Prove the PFA receiver recovers every natural coefficient.
+140.8.04 Prove the PNT transform is absolutely convergent on Re(s)>1.
+140.8.05 Apply Dirichlet uniqueness to recover Mangoldt-supported coefficients.
+140.8.06 Restrict to primes and apply finite prime-row independence.
+140.8.07 Prove A_PFA(P) iff grad(P(Z_I))=0.
+140.8.08 Prove A_PNT(P) iff grad(P(Z_I))=0.
+140.8.09 Audit universal admission's logical strength against OZDI.
+140.8.10 Derive one non-circular AHVR/PNT/GP provider for a
+         relation-sensitive admission, retaining all source hypotheses.
+
+140.9 STATUS
+
+Derived on paper:
+  - exact PFA and PNT readouts of one fixed GP state;
+  - PFA admission iff evaluated gradient vanishes;
+  - PNT admission iff evaluated gradient vanishes;
+  - equivalence of the two receiver conditions for fixed finite P;
+  - universal dual admission is OZDI-strength under the receiver;
+  - source-level separation between AHVR representation/fixed-test
+    theorems and relation-sensitive admission.
+
+Open:
+  - any independent derivation of either admission from a numerical relation;
+  - a non-circular restricted arithmetic provider that scales to all
+    possible minimal relations;
+  - exact source/Lean integration of the dual-channel theorem.
+
+No relation-sensitive admission is claimed as proved.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+No unconditional OZDI conclusion is claimed.
+
+Remaining WX endpoints: 8
