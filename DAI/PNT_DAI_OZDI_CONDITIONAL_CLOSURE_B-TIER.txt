@@ -4289,4 +4289,61 @@ The discrete condition is equivalent in strength to OZDI for all relations. It i
 
 No Lean compilation, worker submission, or evidence promotion is claimed.
 
+================================================================================
+## 56. COMPLETED-ZETA JET ADAPTER FOR THE ORDINARY PFA SHIFT BLOCK
+================================================================================
+
+The ordinary PFA shift receiver is now connected to a narrow
+completed-zeta jet-provider interface.
+
+New Lean module:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/
+    AHVRCompletedZetaShiftAdapter.lean
+
+Provider structure:
+  PrincipalCompletedZetaJetProvider
+
+It separates three families:
+  xiJet(w,r)       -- completed-xi derivatives;
+  archJet(w,r)     -- derivatives of the explicit archimedean factor;
+  ordinaryJet(w,m) -- ordinary zeta derivatives.
+
+Its exact Leibniz contract is:
+  ordinaryJet(w,m)
+    = sum_(r=0)^m binom(m,r)
+        archJet(w,m-r)*xiJet(w,r),
+
+together with:
+  ordinaryJet(w,m)=iteratedDeriv(m,riemannZeta,w).
+
+The source defines:
+  completedZetaShiftJet;
+  completedZetaShiftBlockResponse;
+and derives:
+  pfaShiftResponse_eq_completedZetaJet;
+  pfaShiftBlockResponse_eq_completedZetaShiftBlockResponse;
+  gradient_zero_of_completed_zeta_shift_block.
+
+The final receiver composes with the finite support-specific detector:
+  selected completed-zeta shift responses vanish
+    -> ordinary PFA shift responses vanish
+    -> evaluated gradient vanishes.
+
+Important evidence boundary:
+  PrincipalCompletedZetaJetProvider is an interface, not yet an
+  instantiated CharacterWitness theorem. The actual principal AHVR
+  source gives the completed-xi logarithmic derivative / zero-resolvent,
+  while this adapter additionally requires the full xi derivative jets
+  and the archimedean Leibniz factor. Their exact source identification
+  and Bell-polynomial recurrence remain to be attached.
+
+The adapter does not infer relation-sensitive shift-response
+vanishing from P(Z)=0. It only closes the representation/receiver
+composition once those selected responses are supplied.
+
+Lake:
+  PNTDAIOZDIFutureEndpoints includes the adapter as an opt-in root/glob.
+  Default targets remain unchanged.
+
+No Lean/Lake/kernel execution, worker submission, or evidence promotion.
 Remaining WX endpoints: 3
