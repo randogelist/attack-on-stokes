@@ -394,6 +394,7 @@ roots = ["PAdmissionOZI.main", "PAdmissionOZI.AdmissionCheck"]
 globs = [
   "PAdmissionOZI.Spine.+",
   "PAdmissionOZI.Spine.ConcreteOddZeta",
+  "PAdmissionOZI.Spine.AperyMomentState",
   "PAdmissionOZI.Spine.KingsPrimeSeries",
   "PAdmissionOZI.Spine.ConcreteCapstone",
 ]
