@@ -64,7 +64,29 @@ The second factor is the positive integer
 Thus every finite initial q-block for the trivial character, k=1,
 m=0 has an explicit consecutive-column basis in every tail.
 
-## 4. What this does and does not establish
+## 4. Explicit normalized digit Gram
+
+The actual digit sensitivity at position r is divided by
+  d_r=denom(b,j+r+1).
+
+Thus the normalized coefficient matrix is
+  N_j=M_j diag(d_0^(-1),d_1^(-1),d_2^(-1)).
+
+Its determinant is
+  det(N_j)=
+    2 ζ(5+2j)ζ(7+2j)ζ(9+2j)/(d_0d_1d_2).
+
+The row Gram matrix G_j=N_j N_j* is positive definite, and
+  det(G_j)=|det(N_j)|²
+   =4 [ζ(5+2j)ζ(7+2j)ζ(9+2j)]²/(d_0d_1d_2)² >0.
+
+This is an exact finite GP/HVR-style Gram certificate for the first
+three deformation-derivative coordinates. It proves that their three
+digit-response directions are linearly independent in every tail.
+It is a finite coefficient Gram, not an identification with the
+separate Mangoldt-weighted FDSP2 Gram.
+
+## 5. What this does and does not establish
 
 Established:
 - exact coefficient rows for the trivial character;
