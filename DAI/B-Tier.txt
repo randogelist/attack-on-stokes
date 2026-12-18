@@ -9516,3 +9516,137 @@ STATUS
   literal arithmetic-AHVR operator similarity: unsupported and withdrawn;
   explicit-formula cross-resolvent identity: open;
   PFA/OZDI conclusion: not established.
+
+
+================================================================================
+86. THIRTY-THIRD-PASS CROSS-INFERENCE — AHVR ZERO-ORDINATE JET RECONSTRUCTION OF THE ALL-NATURAL PFA TOWER
+================================================================================
+
+The actual principal CharacterWitness supplies a direct zero-ordinate
+representation of every real zeta derivative needed by the PFA even-shift
+tower. This avoids the prime-power support mismatch of the Mangoldt channel.
+
+86.1 PRINCIPAL AMPLITUDE ODE
+
+For the principal character, the completion is the entire Riemann xi
+function Xi(s). The normalized amplitude is
+  A(a)=|Xi(1/2+a)|^2/|Xi(3/2)|^2.
+
+The actual CharacterWitness ODE and diagonal resolvent identities give
+  A'(a)=2a Q_1(a) A(a),
+where
+  Q_1(a)=sum_i 1/(a^2+gamma_i^2),
+and gamma_i are the multiplicity-indexed principal xi ordinates.
+The sum converges by the referenceSummable field.
+
+On the real interval s>1, Xi(s) is real and nonzero; its sign is positive
+by continuity from s=3/2. Hence
+  Xi(1/2+a)/Xi(3/2)=sqrt(A(a)),
+and
+  Xi'(s)/Xi(s)=(s-1/2) Q_1(s-1/2).
+
+This is the exact first logarithmic-derivative readout from the AHVR
+zero ordinates.
+
+86.2 HIGHER LOGARITHMIC JETS
+
+For r>=1 define
+  q_r(a)=d^(r-1)/da^(r-1) [a Q_1(a)].
+
+On every compact interval 0<a0<=a<=a1, derivatives of
+a/(a^2+gamma_i^2) are bounded by C_(r,a0,a1)/(1+gamma_i^2).
+Thus referenceSummable justifies termwise differentiation, and
+  q_r(s-1/2)=d^r/ds^r log Xi(s).
+
+Let B_r be the complete exponential Bell polynomial, with B_0=1.
+Then
+  Xi^(r)(s)/Xi(s)=B_r(q_1(s-1/2),...,q_r(s-1/2)).
+
+Consequently every Xi derivative is reconstructed from:
+  - the normalization Xi(3/2);
+  - the integral of q_1 from 3/2 to s;
+  - the higher zero-resolvent jets q_r.
+
+86.3 TRANSFER FROM XI TO ZETA DERIVATIVES
+
+Use the exact completion identity
+  Xi(s)=1/2*s*(s-1)*pi^(-s/2)*Gamma(s/2)*zeta(s).
+Define
+  g(s)=2*pi^(s/2)/(s*(s-1)*Gamma(s/2)),
+so zeta(s)=g(s)Xi(s).
+
+Leibniz and the Bell-polynomial identity give, for every m>=0 and real s>1,
+  zeta^(m)(s)
+    =Xi(s) * sum_(r=0)^m binom(m,r)
+       g^(m-r)(s)
+       B_r(q_1(s-1/2),...,q_r(s-1/2)).
+
+All terms on the right are explicit functions of the AHVR zero ordinates
+and known archimedean factors. The formula includes all natural
+Dirichlet coefficients because it reconstructs zeta itself, not
+-Lambda-weighted logarithmic derivatives alone.
+
+86.4 PFA EVEN-SHIFT TOWER AS AN AHVR ZERO-JET FUNCTIONAL
+
+For finite P-gradient coefficients a_(k,m), define
+  F_P(2j)=sum_(k,m) a_(k,m)(-1)^m zeta^(m)(2j+2k+3).
+
+Substituting the preceding formula expresses every F_P(2j) exactly
+as a finite combination of AHVR zero-ordinate resolvent jets evaluated
+at
+  a_(j,k)=2j+2k+5/2.
+
+Therefore
+  H_P(z)=sum_(j>=0) z^j F_P(2j), |z|<1,
+is the generating function of an explicitly reconstructed
+zero-ordinate jet sequence. This is the sought all-natural spectral
+representation at the level of scalar moments; it does not require
+recovering non-prime powers from the Mangoldt transform.
+
+86.5 WHAT THIS DOES NOT YET PROVE
+
+This representation gives values of F_P(2j) from the zero ordinates.
+It does not show that they vanish when P(Z)=0. A single polynomial
+relation at the base zeta-jet point does not imply the translated
+identities F_P(2j)=0 for all j.
+
+Nor does a formula on |z|<1 alone establish the PFA square-pole
+boundary condition. One still needs a relation-sensitive theorem
+forcing the full even-shift tower to vanish, or a zero-side analytic
+continuation with the required local boundedness at every positive
+square.
+
+The new bridge is therefore:
+  AHVR principal zero ordinates
+    -> all real zeta derivative jets
+    -> all-natural PFA even-shift moments.
+
+The remaining admission is:
+  Relation(P) -> F_P(2j)=0 for all j,
+or directly local boundedness of H_P at every square.
+
+No PFA/OZDI conclusion is claimed.
+
+================================================================================
+87. THIRTY-THIRD-PASS STATUS
+================================================================================
+
+New source-anchored identity:
+  Xi'/Xi(s)=(s-1/2) sum_i 1/((s-1/2)^2+gamma_i^2), s>1,
+from the principal AHVR amplitude ODE.
+
+Derived on paper:
+  higher logarithmic jets via termwise differentiation;
+  Xi derivatives via complete Bell polynomials;
+  zeta derivatives via the explicit Gamma/pole completion factor;
+  every PFA even-shift moment F_P(2j) as a finite zero-ordinate jet
+  functional.
+
+Open:
+  relation-sensitive vanishing of the all-natural even-shift tower;
+  PFA square-pole boundary transfer;
+  uniformity over P-dependent relation supports.
+
+No WX endpoint is closed and no evidence is promoted.
+
+Remaining WX endpoints: 8
