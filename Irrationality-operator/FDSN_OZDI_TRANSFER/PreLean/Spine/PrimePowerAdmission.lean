@@ -87,7 +87,7 @@ theorem ozdi_of_cofinal_prime_power_control
     exists_prime_nonzero_gradient_row hRows p hgrad
   have hzero := hPrimeCoefficients q.val q.property
   have hrowCoefficient := coefficient_at_prime_predecessor p q
-  exact hrow (hrowCoefficient.trans hzero)
+  exact hrow (hrowCoefficient.symm.trans hzero)
 
 /-- P-functional annihilation follows from the numerical OZDI receiver
 through the already established structural equivalence. -/
