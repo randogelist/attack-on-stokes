@@ -2273,3 +2273,69 @@ Current conclusion:
   - GRH + the existing PRT limit still does not imply PNT-DAI.
 
 Remaining WX endpoints: 3
+
+
+## 34. Tenth attempt — exact real/complex logarithm normalization
+
+Fix9 native result:
+  workflow: 50346170533
+  job: 155311417297
+  request: pntdai-ozdi-conditional-e01-fix9-20261218
+  source: 1a8190856a3de4182798c4f7a505ee37fbd0bffd
+  worker: leaner-e-01
+  exit: 1.
+
+The native diagnostic at PrimeLift.lean:59 showed the exact goal:
+  Complex.log (p : C)^m * inverse-power factors
+    = inverse-power factors * cast(Real.log p^m * (-1)^m).
+
+This proves the file was staged at the requested commit. The previous
+stale-source diagnosis was incorrect: the mismatch was mathematical
+normalization between the coefficient's Complex.log and the row's
+cast Real.log, not a stale file.
+
+Mathlib supplies:
+  Complex.natCast_log : Real.log (n : N) = Complex.log (n : C).
+
+Correction published:
+  commit:
+    9a8f134a4db4f29f7c53cfdd92deee5904c6f905
+  file:
+    Irrationality-operator/FDSN_OZDI_PRIME_LIFT/PrimeLift.lean
+  proof step after push_cast and unfolding ozdiArithmeticRow:
+    simp only [Complex.natCast_log]
+    ring_nf
+
+This makes the coefficient's natural logarithm and the prime-row
+logarithm use the same complex representation before normalization.
+
+Tenth immutable request:
+  request:
+    pntdai-ozdi-conditional-e01-fix10-20261218
+  scheduler publication commit:
+    b9766a866df826c2b762a04fd6ff7db60b1e0dc8
+  source repository:
+    randogelist/attack-on-stokes
+  source commit:
+    9a8f134a4db4f29f7c53cfdd92deee5904c6f905
+  package:
+    BKQRH_OZI
+  target:
+    +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck:leanArts
+  worker:
+    leaner-e-01
+
+Request readback matched the immutable binding. One-shot workflow lookup
+returned no run:
+  SUBMITTED: publication acknowledged;
+  QUEUED: not observed;
+  RUNNING: not observed;
+  FINISHED: not observed;
+  exit code: UNKNOWN;
+  axiom audit: UNKNOWN.
+
+The next build must check whether Complex.natCast_log resolves the
+only observed PrimeLift goal, then proceed to the isolated conditional
+receiver and its axiom report.
+
+Remaining WX endpoints: 3
