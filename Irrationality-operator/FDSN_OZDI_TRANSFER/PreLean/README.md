@@ -74,3 +74,21 @@ does not establish the truth of those assumptions or close the unconditional
 RH-to-PFA theorem. The abstract `PrincipalMomentFamily` parameter must
 still be instantiated with the intended canonical principal moment family
 before interpreting the capstone as a concrete AHVRPNT application.
+
+
+## Reduced two-CX P-admission branch
+
+The current conditional closure fixes the canonical von-Mangoldt moment
+family. It retains only two new CX assumptions:
+- relation-sensitive RH/cofinal-QQRH moment annihilation;
+- FDSN/OZDI prime-row linear independence.
+
+Moment-to-prime coefficient recovery is now derived from the existing
+L-series uniqueness theorem and the canonical finite-moment reconstruction.
+Finite prime coefficient separation is derived from the existing
+FDSN `exists_prime_nonzero_gradient_row` theorem. Neither is separately
+postulated.
+
+The canonical von-Mangoldt moment family is not yet identified with the
+external AHVRPNT principal spectral reconstruction. This distinction is
+preserved in the conditional admission specification.
