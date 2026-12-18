@@ -125,3 +125,17 @@ globs = ["CX_01_RR_OZDI.main"]
 name = "BKQRH_DUAL_HB"
 roots = ["BKQRH_DUAL_HB.main"]
 globs = ["BKQRH_DUAL_HB.main", "BKQRH_DUAL_HB.Spine.B01_NativeReceiver", "BKQRH_DUAL_HB.Spine.B08_NativeRealAxis", "BKQRH_DUAL_HB.Spine.B06_EnergyExclusion", "BKQRH_DUAL_HB.Spine.B05_LocalEnergy", "BKQRH_DUAL_HB.Spine.B07_LocalCoverReceiver", "BKQRH_DUAL_HB.Spine.B04_CoverAudit", "BKQRH_DUAL_HB.Spine.B11_KernelURH", "BKQRH_DUAL_HB.Spine.B12_FullURH", "BKQRH_DUAL_HB.Spine.B13_FullURH_Master", "BKQRH_DUAL_HB.Spine.B14_URHProjector"]
+
+
+# Opt-in prelean target for the numerical OZDI/P-functional equivalence.
+# Kept outside defaultTargets; source modules live under
+# ../Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean.
+[[lean_lib]]
+name = "FDSN_OZDI_TRANSFER_PreLean"
+srcDir = "../Irrationality-operator"
+roots = ["FDSN_OZDI_TRANSFER.PreLean.main"]
+globs = [
+  "FDSN_OZDI_TRANSFER.PreLean.main",
+  "FDSN_OZDI_TRANSFER.PreLean.Spine.StructuralEquivalence",
+  "FDSN_OZDI_TRANSFER.PreLean.Spine.RHInterface",
+]
