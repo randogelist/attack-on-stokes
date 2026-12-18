@@ -11595,3 +11595,40 @@ No Lean compilation, worker submission, kernel audit or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+105. SCOPE CORRECTION — SECTION 104 USES THE EULER-FACTOR RESPONSE, NOT THE SECTION 101 LOCALIZED DEFORMATION
+================================================================================
+
+Section 104's mode expansion:
+  G_P(p)=log(p)R_P(p)
+        =sum_k sum_j c_(k,j)(-log p)^j p^(-s_k)
+is the exact response from Sections 54 and 63, arising from the
+unlocalized single-prime Euler-log perturbation.
+
+It is not the first-variation formula of the block-localized
+deformation in Section 101, which includes the additional
+polynomial factor Q_(k0)(s) and its derivatives.
+
+The FDSP2 modes_vanish adapter in Section 104 applies as written
+to the Section 54/63 response, because its finite mode expansion
+has exactly the required coefficients c_(k,j).
+
+To apply the same theorem to Section 101, one must separately:
+  - expand Q_(k0)(s) and its derivatives in each finite block;
+  - compute the resulting triangular mode coefficients;
+  - verify that the lower-block modes vanish and the remaining
+    mode family has the exact FDSP2 finite index structure;
+  - restate the normalized prime-boundary estimates for that
+    localized response.
+
+No such second adapter is claimed in Section 104.
+
+The title/scope of Section 104 should therefore be read as:
+  FDSP2 PRIME-BOUNDARY ADAPTER FOR THE SECTION 54/63 EULER RESPONSE.
+
+This is a scope clarification only; no theorem or endpoint status
+is changed.
+
+Remaining WX endpoints: 8
