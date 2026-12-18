@@ -268,3 +268,75 @@ the ordinary prime-power expansion. Retain all-field Dedekind RH as
 an optional broader CX if a genuine number-field adapter is later
 constructed. At present no RH is established as suitable to close
 the analytic receiver.
+
+## 11. Multiple RH-type inputs are permitted
+
+The analytic input need not be a single RH. Introduce an explicit
+conjectural package, for example
+
+  CX_RH_BUNDLE :=
+    RH_classical
+    ∧ GRH_Dirichlet
+    ∧ RH_Dedekind
+    ∧ GRH_Hecke
+    ∧ GRH_automorphic
+    ∧ CX_zero_density
+    ∧ CX_pair_correlation,
+
+where each component is included only with a precise literature
+statement and its own formal declaration. This package is a conjunction
+of assumptions, not a proof, and overlapping components must be
+recorded rather than silently counted as independent strength.
+
+Potential roles:
+- Classical RH: ordinary von Mangoldt sums for ζ_Q.
+- Dirichlet GRH: character twists and progression sums.
+- Dedekind RH: prime-ideal sums in number fields.
+- Hecke GRH: Hecke-character prime-ideal sums.
+- Automorphic GRH: only if an automorphic coefficient system is
+  explicitly introduced into the coefficient transform.
+- Zero-density hypotheses: exceptional-zero and averaged zero control.
+- Pair-correlation hypotheses: fine-scale zero statistics, not by
+  themselves pointwise coefficient noncancellation.
+
+The current b_P is built from rational-prime/log-power rows and has
+no character, ideal, Hecke, or automorphic twist. Thus the first
+adapter is still the classical ζ_Q explicit formula. Additional RH
+components become useful only after an exact decomposition of b_P
+into the corresponding twisted/ideal/automorphic sums is proved.
+
+## 12. What the bundle must prove
+
+The exact receiver remains
+
+  CX_RH_BUNDLE ∧ Relation(P)
+    -> H_P(p²+i y)=O(1) as y↓0,
+
+for a prime p selected by the nonzero FDSN gradient.
+
+But the boundary identity proves
+
+  H_P(p²+i y)=O(1)  iff  b_P(p-1)=0.
+
+Since FDSN selects p with b_P(p-1)≠0, this implication already
+contradicts the assumed relation and establishes OZDI. It is therefore
+not a routine consequence of better prime-counting error terms. The
+bundle must yield a new arithmetic identity or noncancellation theorem
+from Relation(P), not merely sharper upper bounds for prime sums.
+
+The appropriate intermediate research target is:
+
+  RH_BUNDLE_TO_GRADIENT_IDENTITY:
+    CX_RH_BUNDLE ∧ Relation(P)
+      -> an independently derived identity forcing the
+         FDSN-detecting prime coefficient b_P(p-1) to vanish.
+
+The proof must show the identity arises from explicit formulas,
+functional equations, character orthogonality, or a zero-statistical
+formula with all transforms and error terms justified. It must not
+assume coefficientwise vanishing, boundary boundedness, or functional
+annihilation as a premise.
+
+Thus multiple RH inputs are allowed and may be more useful than one,
+but no combination currently has a demonstrated adapter to this
+gradient identity. This is the single remaining WX.
