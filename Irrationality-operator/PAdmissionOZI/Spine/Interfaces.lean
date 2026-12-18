@@ -1,0 +1,70 @@
+import Mathlib
+
+namespace PAdmissionOZI
+
+structure ObservableSystem where
+  Observable : Type
+  value : Observable → ℝ
+  Nonconstant : Observable → Prop
+  Algebraic : ℝ → Prop
+  zero_algebraic : Algebraic 0
+  twistedLogDerivative : Observable → ℕ → ℝ → ℂ
+
+def IsRationalValue (x : ℝ) : Prop :=
+  ∃ a : ℤ, ∃ q : ℕ, 0 < q ∧ x = (a : ℝ) / (q : ℝ)
+
+def WeakAbelianLimit (D : ℝ → ℂ) : Prop :=
+  Tendsto
+    (fun σ : ℝ => ((σ - 1 : ℝ) : ℂ) * D σ)
+    (nhdsWithin 1 (Set.Ioi 1))
+    (𝓝 (0 : ℂ))
+
+structure StrongKGRHCertificate
+    (S : ObservableSystem) (f : S.Observable) (j : ℕ) where
+  zeroFreeHolomorphicContinuation : Prop
+  zeroFree : zeroFreeHolomorphicContinuation
+  logDerivativeContinuousAtOne :
+    ContinuousAt (S.twistedLogDerivative f j) 1
+
+def StrongKGRHCofinal (S : ObservableSystem) : Prop :=
+  ∀ f, S.Nonconstant f → ∀ J : ℕ,
+    ∃ j : ℕ, J ≤ j ∧ StrongKGRHCertificate S f j
+
+def WeakKingsCofinal (S : ObservableSystem) : Prop :=
+  ∀ f, S.Nonconstant f → ∀ J : ℕ,
+    ∃ j : ℕ, J ≤ j ∧
+      WeakAbelianLimit (S.twistedLogDerivative f j)
+
+def PolynomialObservableIrrationality (S : ObservableSystem) : Prop :=
+  ∀ f, S.Nonconstant f → ¬ IsRationalValue (S.value f)
+
+def PolynomialObservableTranscendence (S : ObservableSystem) : Prop :=
+  ∀ f, S.Nonconstant f → ¬ S.Algebraic (S.value f)
+
+def OZI (S : ObservableSystem) : Prop :=
+  ∀ f, S.Nonconstant f → S.value f ≠ 0
+
+structure FactorialCofinality where
+  eventually_dvd_factorial :
+    ∀ q : ℕ, 0 < q →
+      ∃ J : ℕ, ∀ j : ℕ, J ≤ j → q ∣ Nat.factorial j
+
+structure PNTAbelianProvider (S : ObservableSystem) where
+  factorial : FactorialCofinality
+  rationalPhaseLimit :
+    ∀ f, S.Nonconstant f →
+      ∀ j : ℕ, ∀ a : ℤ, ∀ q : ℕ,
+        0 < q →
+        q ∣ Nat.factorial j →
+        S.value f = (a : ℝ) / (q : ℝ) →
+        Tendsto
+          (S.twistedLogDerivative f j)
+          (nhdsWithin 1 (Set.Ioi 1))
+          (𝓝 (1 : ℂ))
+
+def MinimalPolynomialComposition (S : ObservableSystem) : Prop :=
+  ∀ f, S.Nonconstant f →
+    S.Algebraic (S.value f) →
+      ∃ g, S.Nonconstant g ∧ S.value g = 0
+
+end PAdmissionOZI
