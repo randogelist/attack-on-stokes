@@ -44,8 +44,7 @@ theorem dirichletCoeff_zero_of_relation_moment_admission
         ⟨0, by intro j hj; simp⟩
     exact hle.trans_lt (EReal.coe_lt_top 1)
   have hEvent :
-      (fun x : ℝ => LSeries (pGradientDirichletCoeff P) (x : ℂ)) =
-       ᶠ[atTop]
+      (fun x : ℝ => LSeries (pGradientDirichletCoeff P) (x : ℂ)) =ᶠ[atTop]
       (fun x : ℝ => LSeries (fun _ : ℕ => (0 : ℂ)) (x : ℂ)) := by
     filter_upwards [eventually_ge_atTop (2 : ℝ)] with x hx
     have hx' : 1 < (x : ℂ).re := by
