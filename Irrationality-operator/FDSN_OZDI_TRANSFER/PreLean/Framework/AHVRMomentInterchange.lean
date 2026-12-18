@@ -22,8 +22,8 @@ open FDSNOZDIPrimeLift
 /-- The nth L-series summand of the principal logarithmic moment. -/
 def principalMomentTerm (r : ℕ) (s : ℂ) (n : ℕ) : ℂ :=
   LSeries.term
-    (fun j => Complex.log (j : ℂ) ^ r *
-      (ArithmeticFunction.vonMangoldt j : ℂ)) s n
+    (LSeries.logMul^[r]
+      (fun j : ℕ => (ArithmeticFunction.vonMangoldt j : ℂ))) s n
 
 /-- The ordinary single-coordinate P-gradient Dirichlet coefficient,
 including its von-Mangoldt weight. -/
@@ -62,7 +62,7 @@ theorem singleRowTermIdentity_derived :
   · simp [principalMomentTerm, pGradientRowFunction]
   · rw [principalMomentTerm, LSeries.term_of_ne_zero hn,
       pGradientRowFunction, if_neg hn, LSeries.term_of_ne_zero hn]
-    rw [← principalMoment_logMul]
+    rw [principalMoment_logMul]
     rw [Complex.cpow_add s (2 * i.1 + 3 : ℂ)
       (Nat.cast_ne_zero.mpr hn), Complex.cpow_neg,
       ← neg_one_mul (Complex.log (n : ℂ)), mul_pow]
@@ -159,6 +159,32 @@ def PrincipalMomentSummability : Prop :=
   ∀ r : ℕ, ∀ s : ℂ, 1 < s.re →
     Summable (fun n : ℕ => principalMomentTerm r s n)
 
+/-- The base von-Mangoldt L-series has abscissa at most one, since it is
+summable at every real argument greater than one. -/
+theorem vonMangoldt_abscissa_le_one :
+    LSeries.abscissaOfAbsConv
+      (fun n : ℕ => (ArithmeticFunction.vonMangoldt n : ℂ)) ≤ 1 := by
+  apply LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable
+  intro y hy
+  exact ArithmeticFunction.LSeriesSummable_vonMangoldt (by exact_mod_cast hy)
+
+/-- Logarithmic multiplication preserves the abscissa of absolute
+convergence. Hence every principal logarithmic moment is summable for
+Re(s)>1, without an extra CX or AHVR input. -/
+theorem principalMomentSummability_derived :
+    PrincipalMomentSummability := by
+  intro r s hs
+  apply summable_norm_iff.mpr
+  change LSeriesSummable
+    (LSeries.logMul^[r]
+      (fun n : ℕ => (ArithmeticFunction.vonMangoldt n : ℂ))) s
+  have hab : LSeries.abscissaOfAbsConv
+      (LSeries.logMul^[r]
+        (fun n : ℕ => (ArithmeticFunction.vonMangoldt n : ℂ))) < s.re := by
+    rw [LSeries.absicssaOfAbsConv_logPowMul]
+    exact vonMangoldt_abscissa_le_one.trans_lt (by exact_mod_cast hs)
+  exact LSeriesSummable_of_abscissaOfAbsConv_lt_re hab
+
 /-- Finite Fubini is now derived from individual moment summability.
 No independent interchange assumption is required. -/
 theorem finiteMomentFubini_of_summability
@@ -227,6 +253,8 @@ theorem pGradientMomentReconstruction_of_finite_interchange
 #check PGradientPredecessorCoefficientIdentity
 #check pointwiseIdentity_of_rowIdentities
 #check PrincipalMomentSummability
+#check vonMangoldt_abscissa_le_one
+#check principalMomentSummability_derived
 #check finiteMomentFubini_of_summability
 #check PGradientFiniteMomentFubini
 #check finiteMomentInterchange_of_fubini
@@ -235,6 +263,7 @@ theorem pGradientMomentReconstruction_of_finite_interchange
 
 #print axioms singleRowTermIdentity_derived
 #print axioms pointwiseIdentity_of_rowIdentities
+#print axioms principalMomentSummability_derived
 #print axioms finiteMomentFubini_of_summability
 #print axioms pGradientMomentReconstruction_of_finite_interchange
 
