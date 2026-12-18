@@ -28,7 +28,9 @@ recorded in PreLean/FDSP2_GP_HVR_PRIME_WITNESS_COERCIVITY.md. Generalized
 Cauchy interlacing for nested finite coordinate blocks is derived in
 PreLean/FDSP2_GP_HVR_INTERLACING.md; empirical spectral convergence remains open. The exact leverage-score
 trace identity and the remaining dimension-uniform tightness criterion are
-recorded in PreLean/FDSP2_GP_HVR_LEVERAGE_TRACE.md.
+recorded in PreLean/FDSP2_GP_HVR_LEVERAGE_TRACE.md. The separate
+RH/QQRH–SOLOBOLO–GP–HVR moment-matching contract and conditional cyclic
+intertwiner are specified in PreLean/QQRH_SOLOBOLO_GP_HVR_INTERTWINER.md.
 
 The first source layer proves finite HVR quadratic nonnegativity and
 symmetry. Eventual strict positive definiteness, the generalized positive
