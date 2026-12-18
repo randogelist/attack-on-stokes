@@ -9256,3 +9256,47 @@ generating identity is established on paper; the shift-uniform
 admission remains open.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+82. CROSS-BRANCH REFINEMENT — AM128 SHIFT-ORBIT GRADE AND SIGNED EVEN SHIFTS
+================================================================================
+
+The canonical PFA identity is
+  H_P(z)=sum_(j>=0) z^j F_P(2j),
+  F_P(2j)=sum_(k,m) a_(k,m)(P)(-1)^m
+                   zeta^(m)(2j+2k+3).
+A possible AM128 representation is a shift-orbit grade module with
+operators U_j satisfying
+  M0(U_j c_P)=F_P(2j).
+This would encode the full PFA even-shift tower as the leading
+multipliers of one grade orbit rather than unrelated fixed tests.
+
+This is not currently an actual AM128 construction. The registered
+AM128 grade carrier and multiplier are defined through the common
+low-zero lattice; no source yet defines shift operators U_j on that
+carrier or proves the multiplier identity. AM128-G must establish the
+carrier, followed by shift-orbit invariance and exact normalization.
+
+CORRECTION: homogenizing a hypothetical relation P(Z)=0 gives the
+Euler identity
+  sum_i Z_i partial_i P^h(Z,1)+partial_Y P^h(Z,1)=0.
+But the PFA zeroth shift is
+  F_P(0)=sum_(k,m) a_(k,m)(P)(-1)^m Z_(k,m).
+These pairings differ in general because of the derivative-order sign
+and the extra homogenizing coordinate. Homogenization does not by itself
+supply an AM128 zero-amplitude grade.
+
+Even if the shift-orbit multiplier identity is established, AM128-0
+would give a fixed-j zero-amplitude estimate only after AM128-G/U.
+The PFA receiver needs the entire even-shift tower or local boundedness
+of H_P at every positive square. Uniformity over j and the square-pole
+boundary transfer remain open.
+
+New candidate obligations:
+  SHIFT_ORBIT_GRADE_CARRIER;
+  PFA_SHIFT_MULTIPLIER_INTERTWINING;
+  ZERO_ORBIT_UNIFORM_TAIL;
+  PFA_SQUARE_POLE_TRANSFER.
+
+No endpoint is closed and no evidence is promoted.
