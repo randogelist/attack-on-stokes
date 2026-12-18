@@ -4258,3 +4258,43 @@ REVISED CROSS-BRANCH RESULT:
 
 No Montgomery endpoint is closed. No PFA/OZDI conclusion is claimed.
 No Lean execution, worker result, or evidence promotion is claimed.
+
+
+======================================================================
+30. PNT-DAI SUPPORT CORRECTION — AHVR PRIME-POWER DATA VERSUS PFA ALL-NATURAL RESOLVENT
+======================================================================
+
+The PNT-DAI consumer has two distinct coefficient transforms.
+
+For the canonical finite gradient coefficient b_P(N), define
+  F_P(s)=sum_(n>=1)b_P(n-1)n^(-s)
+        =sum_(k,m)a_(k,m)(-1)^m zeta^(m)(s+2k+3).
+
+This is the all-natural transform and corresponds to
+  H_P(z)=sum_(n>=1)b_P(n-1)/(1-z/n^2),
+whose local square-pole residues detect every natural-index coefficient.
+
+The AHVR/Mangoldt transform is
+  M_P(s)=sum_(n>=2)Lambda(n)b_P(n-1)n^(-s)
+        =sum_(k,m)a_(k,m)(-1)^m primePowerMoment(principal,m,s+2k+3).
+
+This is an exact shifted AHVR prime-power moment combination, but
+Lambda(n) vanishes off prime powers. Thus the AHVR channel does not
+directly reconstruct the all-natural PFA coefficient sequence.
+
+Two possible consumers must remain distinct:
+  PFA consumer: transfer AHVR spectral information to H_P at every
+    positive square;
+  prime-row consumer: recover b_P(p-1) at primes and use the separate
+    PrimeRowsIndependent theorem.
+
+The ordinary Montgomery tail estimate and AM128 graded estimates
+do not by themselves bridge these coefficient supports. Any
+Montgomery-to-PFA claim must include an explicit all-natural support
+intertwiner; any Montgomery-to-prime-row claim must include the
+relation-sensitive moment annihilation and prime-row independence.
+
+This is a correction to the scope of the earlier PNT-DAI attachment:
+the exact AHVR shifted-moment identity closes the arithmetic
+prime-power adapter, not the PFA square-pole receiver.
+
