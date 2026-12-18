@@ -23,7 +23,8 @@ namespace FDSNOZDIFaithfulSpecialization
 
 variable {ι : Type*}
 variable (K : Type*) [Field K] [Algebra ℚ K]
-variable (B : IntermediateField ℚ K)
+variable (B : Type*) [Field B] [Algebra ℚ B] [Algebra B K]
+  [IsScalarTower ℚ B K]
 variable (f : ι → K)
 variable (x : ι → ℂ)
 
