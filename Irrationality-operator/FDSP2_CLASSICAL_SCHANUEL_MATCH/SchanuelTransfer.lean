@@ -59,11 +59,11 @@ theorem finiteObservationField_classicalSchanuelBound
         (show branchFunction b sigma c rho lambda hlambda (k i) s₀ ∈
           Set.range (finiteObservation b sigma c rho lambda hlambda s₀ n k) from
           ⟨(i, false), rfl⟩)⟩
-  have hAIval : AlgebraicIndependent ℚ (fun i => (zInL i).val) := by
-    simpa [zInL] using hAI
   have hAIL : AlgebraicIndependent ℚ zInL := by
     apply AlgebraicIndependent.of_comp L.val
-    exact hAIval
+    change AlgebraicIndependent ℚ
+      (fun i : Fin n => branchFunction b sigma c rho lambda hlambda (k i) s₀)
+    exact hAI
   have hcard := AlgebraicIndependent.cardinalMk_le_trdeg hAIL
   change n ≤ Algebra.trdeg ℚ L
   simpa [L, finiteObservationField, Cardinal.mk_fin] using hcard
