@@ -4,7 +4,7 @@ BRANCH: main
 MODE: B_TIER
 PARENT: DAI / GENERALIZED_DIFFERENTIAL_ARITHMETIC_PNT
 RECEIVER: OZDI.Statement
-STATUS: CONDITIONAL CLOSURE DERIVED AS A THEOREM SCHEMA; analytical admission remains an explicit CX/WX
+STATUS: CONDITIONAL CLOSURE PRELEANED; native verification pending; analytical admission remains explicit WX
 EVIDENCE: exact downstream composition inspected in PreLean source; no new Lean compilation or worker result claimed
 NO UNCONDITIONAL OZDI CLAIM
 
@@ -401,3 +401,83 @@ Formal status:
 No unconditional OZDI conclusion.
 
 Remaining WX endpoints: 3
+
+
+## 13. PreLean formal closure prepared
+
+New Lean source:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/
+    PNTDAIConditionalClosure.lean
+
+Audit root:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/
+    PNTDAIConditionalClosureCheck.lean
+
+Lake package:
+  BKQRH_OZI
+
+Opt-in Lake library:
+  PNTDAIOZDIConditionalClosure
+
+Exact native target:
+  +PNTDAIOZDIConditionalClosure:leanArts
+
+The library is separately registered in BKQRH_OZI/lakefile.toml.
+The existing defaultTargets are unchanged. The existing
+FDSN_OZDI_TRANSFER_PreLean library and its admission-check root are
+not widened by this addition.
+
+The formal contract is:
+  PNT_DAI_TRANSFER(CX_PNT,D)
+    := CX_PNT -> RelationImpliesMomentAnnihilation(D).
+
+The generic closure theorem takes:
+- hCX : CX_PNT;
+- hTransfer : PNT_DAI_TRANSFER(CX_PNT,D);
+- hReconstruction : PGradientMomentReconstruction(D);
+- hRows : PrimeRowsIndependent.
+
+It composes these with the existing
+  ozdi_of_relation_moment_admission
+to obtain OZDI.Statement.
+
+The canonical specialization derives
+  canonicalPrincipalMomentReconstruction
+from:
+- singleRowTermIdentity_derived;
+- predecessorCoefficientIdentity_derived;
+- principalMomentSummability_derived;
+- finiteMomentFubini_of_summability;
+- pGradientMomentReconstruction_of_finite_interchange.
+
+It then exposes:
+  ozdi_of_CX_PNT_DAI
+and the named proposition
+  PNT_DAI_OZDI_CONDITIONAL_CLOSURE.
+
+Important scope:
+- CX_PNT is intentionally an abstract proposition parameter at this
+  receiver layer. Its mathematical definition and selected RH/PNT
+  contents belong to the upstream DAI PNT package.
+- hTransfer is the genuine relation-sensitive analytical admission
+  theorem. It is not derived by this wrapper.
+- hRows remains an explicit prime-row independence input.
+- The canonical moment reconstruction is derived from the exact
+  finite-series adapter; this does not certify integration with the
+  external AHVR zero-counting package.
+- No axiom is added by the wrapper. Any assumptions in hTransfer,
+  hCX or hRows remain visible theorem arguments.
+
+Static inspection completed:
+- import paths match the registered PreLean and PrimeLift modules;
+- the audit root checks the public closure declarations and prints
+  axioms for the reconstruction and conditional capstones;
+- the new library is opt-in and does not change defaultTargets.
+
+Not performed:
+- no Lean or Lake execution;
+- no local kernel audit;
+- no worker assignment or submission;
+- no native result.
+
+The exact target is prepared for the authorized native worker.
