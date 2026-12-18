@@ -80,6 +80,6 @@ No prime number theorem or new arithmetic conjecture is used in C₀ → C₁.
 
 ## 5. Evidence boundary
 
-The implication is complete on paper. The current Lean package still exposes StrongKGRHAnalyticUpgrade as an explicit adapter argument. Replace that argument with a kernel-checked derivation after formalizing the analytic quotient/derivative lemmas on the pinned Lean/Mathlib foundation.
+The implication is complete on paper. The Lean source now contains analyticAt_neg_deriv_div and StrongToWeak derives boundary analyticity directly from the C₀ continuation. StrongKGRHAnalyticUpgrade remains an explicit adapter for matching the initial logarithmic-derivative series to -H'/H; its derivation from equality of the initial product and continuation still needs formalization and kernel checking.
 
 No Lean compilation or kernel verification is claimed.
