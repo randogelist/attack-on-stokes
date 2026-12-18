@@ -20,8 +20,10 @@ abbrev Poly := CX01OZDI.Poly
 
 /-- OZDI logarithmic Dirichlet row evaluated at a prime. -/
 noncomputable def ozdiArithmeticRow (i : Index) (p : Nat.Primes) : ℂ :=
-  (((-Real.log (p.val : ℝ)) ^ i.2 : ℝ) : ℂ) /
-    (p.val : ℂ) ^ (2 * i.1 + 3)
+  (Complex.log (p.val : ℂ)) ^ i.2 *
+    ((p.val : ℂ)⁻¹) ^ 3 *
+    ((p.val : ℂ)⁻¹) ^ (i.1 * 2) *
+    (-1 : ℂ) ^ i.2
 
 /-- Linear independence of the finite-coordinate prime rows. -/
 def PrimeRowsIndependent : Prop :=
@@ -72,6 +74,7 @@ theorem coefficient_at_prime_predecessor (P : Poly) (p : Nat.Primes) :
   intro i hi
   rw [hreal, hcomplex]
   push_cast
+  unfold ozdiArithmeticRow
   ring
 
 end FDSNOZDIPrimeLift
