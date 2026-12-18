@@ -3,7 +3,7 @@
 **Parent:** ROYAL_COURT_IDENTITIES / CS04_PERFECT_ALGEBRAIC_INDEPENDENCE
 **Donor:** FDSP2_HYPERTRANSCENDENCE/Spine/Family.lean, theorem prime_rows_independent
 **Status:** coefficient-row independence and positive-σ polynomial nowhere-density derived on paper; Lean adapter pending.
-**Scope:** fixed b≥2 and 0<σ≤1. The σ=0 extension is not claimed.
+**Scope:** fixed b≥2 and 0≤σ≤1. The σ=0 extension is supplied by CS08_BINARY_UNISOLVENCE_ALL_SIGMA.md.
 
 ## 1. Enhanced readouts
 
@@ -181,10 +181,9 @@ BX-03: Positive-σ finite-grid polynomial nonvanishing.
 BX-04: Positive-σ multiblock nowhere-density adapter.
   Derived on paper; CS03/CS04 Lean adapters remain to be prepared.
 
-WX-01: σ=0 binary-code extension.
-WX-02: Native Lean formalization and verification of CS08.
-WX-03: Current Royal Court CS02–CS07 native completion/final certification.
-WX-04: Any transfer from the resulting special-value family to
+WX-01: Native Lean formalization and verification of CS08.
+WX-02: Current Royal Court CS02–CS07 native completion/final certification.
+WX-03: Any transfer from the resulting special-value family to
        differential algebraic independence over ℂ(s).
 
 No RH premise is needed for this finite coefficient argument.
