@@ -1,6 +1,4 @@
 import Mathlib.RingTheory.AlgebraicIndependent.Basic
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.FieldTheory.IntermediateField.Basic
 import Mathlib.Algebra.Algebra.Tower
 import Mathlib.Algebra.MvPolynomial.Eval
 import OZDI.Spine.Receiver
@@ -48,13 +46,6 @@ def RationalGermEndpoint : Prop :=
 /-- Numerical algebraic independence of the specialized tuple over ℚ. -/
 def NumericalEndpoint : Prop :=
   AlgebraicIndependent ℚ x
-
-/-- The FDSN coefficient field introduces no transcendental constants
-over ℚ. This is a useful structural hypothesis for the relative
-base-change theorem, but is not by itself silently treated as that
-theorem. -/
-def CoefficientBaseAlgebraic : Prop :=
-  ∀ b : B, IsAlgebraic ℚ b
 
 /-- Exact base-change statement required to compare FDSN's relative
 coefficient field with rational algebraic independence. This is kept
