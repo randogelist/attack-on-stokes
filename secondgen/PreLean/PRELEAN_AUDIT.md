@@ -19,7 +19,7 @@ candidate is treated as verified merely because it has been published.
 
 | Module | Scope | Current status |
 |---|---|---|
-| `Spine/Arithmetic/GPFiniteGram.lean` | Apéry-normalized finite GP weights, features, finite moments and Gram forms | Source candidate; elementary PSD and symmetry declarations |
+| `Spine/Arithmetic/GPFiniteGram.lean` | Apéry-normalized finite GP weights, features, finite moments and Gram forms | Source candidate; finite sum-of-squares PSD and symmetry declarations |
 | `Spine/Arithmetic/AperyAnchor.lean` | Exact integer Apéry sequence and rational cubic-harmonic companion | Source candidate; initial values |
 | `Spine/Admission/PFunctional.lean` | Finite polynomial evaluation, relation ideal, evaluated gradient and tangent P-functional | Definitions only |
 | `Spine/FDSP/SourceAdapter.lean` | Narrow adapter to parent FDSP₂ hypertranscendence and continuum-dilation theorem | Source adapter; parent revision evidence must be reconciled |
