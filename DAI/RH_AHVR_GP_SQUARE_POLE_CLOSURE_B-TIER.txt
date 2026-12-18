@@ -3519,3 +3519,98 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for Sections 57–58.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+59. RADIAL HEAT TRANSFORM OF THE P-FUNCTIONAL MEASURE
+================================================================================
+
+For a fixed finite polynomial P define
+  beta_P(n):=b_P(n-1),
+  mu_P:=sum_(n>=1) beta_P(n)delta_(1/n^2).
+
+The measure is finite and supported on [0,1]. Define its Laplace/
+heat transform
+  R_P(t):=integral_[0,1] exp(-t*x)d mu_P(x)
+         =sum_(n>=1) beta_P(n)exp(-t/n^2).
+
+Since mu_P is finite and compactly supported, R_P is entire and
+  R_P^(j)(0)=(-1)^j integral x^j d mu_P(x)
+            =(-1)^j dP_Z(S^j Z).
+
+For |z|<1,
+  1/(1-z*x)=integral_0^infinity exp(-t)exp(z*t*x)dt.
+Consequently, with the convention R_P(t)=integral exp(-t*x)d mu_P(x),
+the exact Stieltjes/heat identity is
+  H_P(z)=integral_0^infinity exp(-t)R_P(-z*t)dt.
+
+The minus sign in R_P(-z*t) is essential. The expression with
+R_P(z*t) would produce 1/(1+z*x), not the canonical P-functional.
+
+For a homogeneous P_d of degree d, Euler's identity gives
+  R_(P_d)(0)=mu_(P_d)([0,1])=d*P_d(Z).
+
+For a general nonhomogeneous P, the gradient measure mu_P has
+  mu_P([0,1])=dP_Z(Z)=sum_(d>=1)d*P_d(Z),
+which is not generally P(Z). The direct polynomial-value identity
+remains
+  P(Z)=P_0+sum_(d>=1)mu_(P_d)([0,1])/d.
+Keep these two measure conventions distinct.
+
+The prime-power PNT readout of the same full-gradient measure is
+  M_P(s)
+    =integral_(0,1) x^(s/2)Lambda(x^(-1/2))d mu_P(x),
+where the n=1 atom is omitted. This is absolutely convergent for
+Re(s)>1 under the established coefficient bounds.
+
+Thus:
+  - total mass / homogeneous Euler value;
+  - radial heat transform;
+  - Stieltjes resolvent;
+  - Mangoldt-weighted Mellin readout
+are four exact readouts of the same P-dependent atomic measure.
+
+================================================================================
+60. HAUSDORFF MOMENT RECEIVER AND THE REMAINING PROPAGATION PROBLEM
+================================================================================
+
+For a finite complex Borel measure mu on [0,1], the Hausdorff moment
+sequence
+  m_j=integral x^j d mu(x), j>=0,
+determines mu uniquely.
+
+For the P-functional measure:
+  m_j(P)=dP_Z(S^j Z),
+  R_P^(j)(0)=(-1)^j*m_j(P).
+
+Therefore the following are equivalent:
+  (i) mu_P=0;
+  (ii) m_j(P)=0 for every j>=0;
+  (iii) R_P is identically zero;
+  (iv) H_P is identically zero.
+
+For homogeneous P_d, P_d(Z)=0 supplies only
+  m_0(P_d)=d*P_d(Z)=0.
+It does not supply m_j=0 for j>=1.
+
+For nonhomogeneous P, P(Z)=0 supplies only the weighted scalar
+balance
+  P_0+sum_(d>=1)m_0(P_d)/d=0.
+It does not make the individual homogeneous masses zero.
+
+Hence the precise radial admission problem is:
+  derive all higher moment vanishings from the numerical relation,
+  using an independent radial/heat/AHVR identity.
+
+A positivity shortcut is unavailable in general: mu_P is a complex
+or signed measure because its weights are evaluated polynomial
+gradient coefficients. Positivity of the ambient GP/SOLOBOLO Gram
+does not make mu_P positive.
+
+The radial heat formulation is therefore an exact receiver and
+organizing object, not yet a proof of moment propagation.
+
+No Lean execution, native worker submission, kernel verification,
+or evidence promotion is claimed for Sections 59–60.
+
+Remaining WX endpoints: 1
