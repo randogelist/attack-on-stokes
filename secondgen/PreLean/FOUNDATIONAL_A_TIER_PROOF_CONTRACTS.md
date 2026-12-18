@@ -1,0 +1,198 @@
+# Foundational A-Tier identities — detailed Pre-Lean proof contracts
+
+Target: FOUNDATIONAL_A_TIER_DESIRED_IDENTITIES
+Package: secondgen / FoundationalIdentities
+Toolchain: Lean 4.33.0
+State: source-prepared, not compiled
+
+This file records the exact Lean-facing proof contract for each frozen identity. It is the handoff specification for later native-worker formalization. It deliberately distinguishes the generic theorem from application-specific analytic adapters.
+
+## A1 — Euler homogeneous identity
+
+Module: `PreLean.Foundations.A1EulerHomogeneous`
+
+Public theorem contract:
+
+```lean
+theorem euler_homogeneous
+    {R σ : Type*} [CommSemiring R] [Fintype σ]
+    (p : MvPolynomial σ R) (d : ℕ)
+    (hp : p.IsHomogeneous d) :
+    (∑ i : σ, X i * pderiv i p) = d • p
+```
+
+Source route: pinned `Mathlib.RingTheory.MvPolynomial.EulerIdentity`, theorem `MvPolynomial.IsHomogeneous.sum_X_mul_pderiv`.
+
+Proof: direct theorem reuse. For general P, decompose into homogeneous components `P = ∑ d, homogeneousComponent d P`; conclude `∑ i X_i ∂ᵢP = ∑ d d • P_d`. Do not claim `= P` unless degree one.
+
+## A2 — Bell-polynomial analytic jet reconstruction
+
+Module: `PreLean.Foundations.A2BellJets`
+
+Formal layers:
+
+1. Define the complete exponential Bell polynomial family `B_m` by a total recurrence, with `B_0=1` and `B_(m+1)=D(B_m)+X_1 B_m`, where the total derivative sends `X_j` to `X_(j+1)`.
+2. Prove uniqueness of a sequence satisfying this recurrence by natural-number induction.
+3. For a function `f` with `HasDerivAt f (f*u') z` and a compatible finite jet `u_j`, prove by induction `iteratedDeriv m f z = f z * B_m(u_1,...,u_m)`.
+4. Specialize to a local logarithm only when `f` is nonzero. The algebraic differential recurrence itself does not require a global logarithm.
+
+Exact recurrence contract currently exposed:
+
+```lean
+def SatisfiesBellRecurrence (B : ℕ → MvPolynomial ℕ ℚ) : Prop := ...
+structure BellSequence where
+  value : ℕ → MvPolynomial ℕ ℚ
+  recurrence : SatisfiesBellRecurrence value
+```
+
+Open source obligation: construct the canonical sequence rather than treating `BellSequence` as an assumed input; then prove the analytic adapter. Avoid a recursive definition whose right side refers to an unbounded infinite sum of partial derivatives.
+
+## A3 — finite Gram/Riesz representation
+
+Module: `PreLean.Foundations.A3FiniteGramRiesz`
+
+Generic finite data: finite index types `ι`, `κ`, weights `w : κ → ℝ`, feature vectors `v : ι → κ → ℝ`, and finite support `s`.
+
+Target identities:
+
+```lean
+gramMatrix w v s i j = ∑ k ∈ s, w k * v i k * v j k
+gramQuadratic w v s c = featureQuadratic w v s c
+```
+
+Proof decomposition:
+
+1. Expand the finite matrix quadratic and interchange finite sums using `Finset.sum_comm` / `Finset.sum_mul` / `Finset.mul_sum`.
+2. Factor the inner coefficient sum to obtain `∑ k∈s, w k * (∑ i, c i * v i k)^2`.
+3. If all weights are nonnegative, the quadratic is nonnegative.
+4. If all weights on support are positive and the feature map has trivial kernel on coefficient vectors, the quadratic is strictly positive for nonzero coefficients.
+5. The Gram matrix is then positive definite, hence invertible; for target `h`, coefficient vector `c=G⁻¹h` gives the unique Riesz representative.
+
+Reuse `PreLean.Spine.Arithmetic.GPFiniteGram` as the GP-specific instance. Do not duplicate its arithmetic feature definitions.
+
+## A4 — Dirichlet-series derivative expansion
+
+Module: `PreLean.Foundations.A4DirichletSeriesJets`
+
+Generic source theorem already exposed:
+
+```lean
+iteratedDeriv m (LSeries a) s = (-1)^m * LSeries (LSeries.logMul^[m] a) s
+```
+
+with hypothesis `LSeries.abscissaOfAbsConv a < s.re`. This is a direct adapter to pinned `LSeries_iteratedDeriv`.
+
+Coefficient simplification:
+
+```lean
+(LSeries.logMul^[m] (fun _ : ℕ => (1 : ℂ))) n = (Complex.log n)^m
+```
+
+Then absorb `(-1)^m` into the coefficient to obtain `(-Complex.log n)^m`. For the zeta specialization, identify `riemannZeta` with the constant-one L-series on `1 < s.re`, then transport iterated derivatives by local equality on that open half-plane.
+
+Source files inspected: `Mathlib.NumberTheory.LSeries.Basic`, `Deriv`, `RiemannZeta`. Existing bridge: `GP_ZETA_LSERIES_BRIDGE.md`.
+
+## A5 — finite exponential-logarithmic separation
+
+Module: `PreLean.Foundations.A5ExponentialLogSeparation`
+
+Correct finite indexing is by distinct pairs `(αᵢ,mᵢ)`, not distinct α alone. Several logarithmic orders may share one decay exponent.
+
+Target theorem:
+
+```lean
+theorem finite_exp_log_separation
+  (hpair : DistinctPair s α m)
+  (hunbounded : U.Infinite)
+  (hvanish : ∀ n ∈ U, 2 ≤ n → row s c α m n = 0) :
+  ∀ i ∈ s, c i = 0
+```
+
+Proof: group equal α values; choose the smallest active α and largest active m; multiply by `n^α/(log n)^m`; use `n^{-δ}(log n)^r → 0` for δ>0 along the unbounded set U. Remove the leading pair and induct on the finite support. Prime-row specialization uses infinitude/unboundedness of primes.
+
+Complex exponents are outside this theorem; oscillatory cancellation requires a separate statement.
+
+## A6 — finite complex atomic Stieltjes representation
+
+Module: `PreLean.Foundations.A6AtomicStieltjes`
+
+Countable data contract: `weight : ℕ → ℂ`, `location : ℕ → ℝ`, `0 ≤ location n ≤ 1`, and `Summable (fun n => ‖weight n‖)`.
+
+Target transform and moment:
+
+```lean
+H z = ∑' n, weight n / (1 - z * (location n : ℂ))
+m j = ∑' n, weight n * (location n : ℂ)^j
+H z = ∑' j, z^j * m j   -- for ‖z‖ < 1
+```
+
+Proof: on each closed subdisk ‖z‖≤r<1, prove `‖1-zx‖ ≥ 1-r` for x∈[0,1]. Dominate each summand by `‖weight n‖/(1-r)` to get locally uniform convergence. Expand the geometric series and interchange the absolutely convergent double sum. For locations `x_n=n⁻²`, isolate the n-th pole and compute residue `-weight_n/x_n` (equal to `-n² weight_n` for x_n=n⁻²). If locations repeat, combine weights at equal atoms before asserting a pole residue.
+
+## A7 — Hausdorff moment determinacy
+
+Module: `PreLean.Foundations.A7HausdorffMoments`
+
+Target: if μ is a finite complex Borel measure on [0,1] and `∫ x^j dμ=0` for all j≥0, then μ=0.
+
+Proof decomposition:
+
+1. Define the continuous linear functional `L(f)=∫ f dμ` on `C([0,1],ℂ)` and prove boundedness by `‖L f‖ ≤ ‖f‖∞ * ‖μ‖`.
+2. Every polynomial is a finite linear combination of monomials, so the moment hypothesis gives `L p=0` for every polynomial.
+3. Use complex Stone–Weierstrass / polynomial density on [0,1] to approximate each continuous f uniformly.
+4. Continuity gives `L f=0` for every continuous f.
+5. Apply uniqueness in the Riesz representation theorem for finite complex measures.
+
+Current module exposes the continuous-test-function annihilator interface. Exact pinned Riesz-measure uniqueness API must be inspected before writing the final theorem proof.
+
+## A8 — heat-resolvent Laplace identity
+
+Module: `PreLean.Foundations.A8HeatResolvent`
+
+For finite complex μ on [0,1], define `R(w)=∫ exp(-w*x) dμ(x)` for complex w and `H(z)=∫ (1-z*x)⁻¹ dμ(x)` for ‖z‖<1.
+
+Target:
+
+```lean
+H z = ∫ t in Ioi 0, exp(-t) * R (-z*t) ∂t
+```
+
+Proof: scalar kernel `∫₀∞ exp(-(1-zx)t)dt=(1-zx)⁻¹`, since `re (1-zx) ≥ 1-‖z‖ > 0`. Bound the joint integrand by `exp(-(1-‖z‖)t)` times the finite total variation of μ; apply Fubini. For finite atomic μ, prove first by finite-sum interchange and the scalar integral.
+
+## A9 — resolvent derivative and trace-class hierarchy
+
+Module: `PreLean.Foundations.A9ResolventTraceJets`
+
+General theorem target for closed densely defined A:
+
+```lean
+R z = (z • 1 - A)⁻¹
+deriv R z = -R z * R z
+iteratedDeriv m R z = (-1)^m * m! • R z^(m+1)
+```
+
+Proof: derive the first derivative from the resolvent identity in operator norm; induct using the product rule and commutation of R with its powers.
+
+Trace-class specialization: for normal discrete spectrum λⱼ, assume locally uniform summability of `∑ⱼ ‖z-λⱼ‖^(-q)` for q≥2. Then `R(z)^q` is trace-class and its trace is the absolutely convergent eigenvalue sum. Do not assert an ordinary trace for q=1 without trace-class summability or an explicitly normalized regularization.
+
+## A10 — Fredholm determinant first variation
+
+Module: `PreLean.Foundations.A10FredholmVariation`
+
+Finite-dimensional first layer:
+
+```lean
+determinantCurve K t = Matrix.det (1 + t • K)
+HasDerivAt (determinantCurve K) (Matrix.trace K) 0
+```
+
+Proof: Jacobi's determinant derivative formula at identity, or a direct permutation expansion showing the coefficient of t in `det(I+tK)` is `trace K`.
+
+Trace-class extension target: for trace-norm differentiable K(t) with I+K(t) invertible, `d/dt log det(I+K(t)) = trace((I+K(t))⁻¹ K'(t))`. Requires a trace-class Fredholm determinant and trace-norm continuity/differentiability. Do not claim this extension from a finite matrix theorem. Hilbert–Schmidt operators require det₂ and its correction.
+
+## Module completion and evidence
+
+All ten source modules exist and are registered in the opt-in `FoundationalIdentities` library. The default target remains `SecondgenPreLean`. The package remains pinned to Lean 4.33.0 and the existing NativeMathlib433 path dependency.
+
+Preparation is not compilation. No Lean/Lake/kernel execution, worker submission, CI request, or AX promotion is included in this report.
+
+Preparation sign criterion: each identity has a source module, explicit mathematical contract, dependency/API route, proof decomposition, and honest open boundary. This report completes that source-preparation specification for 10/10 identities.
