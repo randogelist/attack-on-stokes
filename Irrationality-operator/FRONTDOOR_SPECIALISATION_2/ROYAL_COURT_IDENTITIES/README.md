@@ -62,6 +62,10 @@ See [CS08_GENERIC_RELATION_SCHEDULER.md](CS08_GENERIC_RELATION_SCHEDULER.md). It
 
 See [CS08_EXISTING_CS04_FUSION_REUSE.md](CS08_EXISTING_CS04_FUSION_REUSE.md) and [CS08_FULL_CARRIER_FUSION_CORRECTION.md](CS08_FULL_CARRIER_FUSION_CORRECTION.md). The lower-level cs04_countable_fusion is generic in the carrier and relation family and can be reused directly on the full compact perfect H(b,σ) carrier. The higher-level cs04_perfectFusion_native wrapper cannot yet be used, because it requires nowhere-density on every arbitrary perfect subcarrier. The enhanced index can be scheduled directly as a countable type; recoding into DirichletLIndex is optional. The frozen cardinal-spectrum root remains unchanged.
 
+## Characterwise FDSP₂ twist correction
+
+See [CS08_CHARACTERWISE_TWIST_AND_FULL_CARRIER_INTERFACE.md](CS08_CHARACTERWISE_TWIST_AND_FULL_CARRIER_INTERFACE.md). Because the enhanced index varies the primitive character, each coordinate must use its own characterTwist χ; it is not one fixed-twist FDSP₂ family. The coefficient-rank donor remains the ordinary-row restriction of prime_rows_independent for one fixed parent twist, which contains all primitive characters as ordinary labels. The same file gives the direct CS08Index and full-carrier generic-fusion interface.
+
 ## Evidence boundary
 
 The KINGS donor root has a native work pass at 3fac855b3e2f7ca139fc0705f389ef75644b4432, run 48181576671, worker leaner-e-02, exit 0. No transitive axiom audit or final certification is promoted by this extension. All CS obligations are new formal work. This publication adds only documentation and index files; no Lean library/default target change, compiler assignment, scheduling, or new axioms.
