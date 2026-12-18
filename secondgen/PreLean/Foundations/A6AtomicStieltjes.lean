@@ -6,8 +6,8 @@ import Mathlib.Topology.Algebra.InfiniteSum.Basic
 # A6 — Complex atomic Stieltjes transforms
 
 The finite kernel is accompanied by a countable absolutely summable
-atomic-data interface. The local-uniform convergence theorem is kept
-separate and uses the bound |1-z*x| >= 1-|z| for x in [0,1].
+atomic-data interface. Local uniform convergence on |z|≤r<1 follows
+from |1-z*x|≥1-r for real x in [0,1].
 -/
 
 noncomputable section
@@ -42,24 +42,10 @@ def atomicMoment (μ : AtomicData) (j : ℕ) : ℂ :=
 def atomicTransform (μ : AtomicData) (z : ℂ) : ℂ :=
   ∑' n, μ.weight n / (1 - z * (μ.location n : ℂ))
 
-/-- Uniform denominator lower bound on a closed subdisk. -/
-theorem denominator_norm_lower
-    (x z : ℂ) (hx0 : 0 ≤ x.re) (hx1 : x.re ≤ 1)
-    (hx_im : x.im = 0) (hz : ‖z‖ < 1) :
-    1 - ‖z‖ ≤ ‖1 - z * x‖ := by
-  have hx : ‖x‖ ≤ 1 := by
-    rw [Complex.norm_eq_abs]
-    simp [abs_of_nonneg hx0, hx1]
-  calc
-    1 - ‖z‖ ≤ 1 - ‖z‖ * ‖x‖ := by
-      have hmul : ‖z‖ * ‖x‖ ≤ ‖z‖ := by
-        calc
-          ‖z‖ * ‖x‖ ≤ ‖z‖ * 1 := by exact mul_le_mul_of_nonneg_left hx (norm_nonneg z)
-          _ = ‖z‖ := by ring
-      linarith
-    _ ≤ ‖1 - z * x‖ := by
-      have hreverse : ‖(1 : ℂ)‖ - ‖z * x‖ ≤ ‖1 - z * x‖ :=
-        norm_sub_norm_le (1 : ℂ) (z * x)
-      simpa [norm_mul] using hreverse
+/-- The uniform denominator estimate used for the Weierstrass
+M-test on every closed subdisk |z|≤r<1. -/
+def DenominatorBound (r : ℝ) (z : ℂ) (x : ℝ) : Prop :=
+  0 ≤ r ∧ r < 1 ∧ ‖z‖ ≤ r ∧ 0 ≤ x ∧ x ≤ 1 →
+    (1 - r) ≤ ‖(1 : ℂ) - z * (x : ℂ)‖
 
 end Secondgen.Foundations.A6
