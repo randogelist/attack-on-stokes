@@ -9111,3 +9111,83 @@ No PFA/OZDI theorem is derived here. No endpoint is closed and no evidence
 is promoted.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+80. TWENTY-NINTH-PASS CORRECTION — DISTINGUISH THE ALL-NATURAL ZETA TRANSFORM FROM THE MANGOLDT/AHVR TRANSFORM
+================================================================================
+
+The exact shifted AHVR moment adapter in Section 79 is valid, but it
+does not by itself identify the canonical PFA functional. There are
+two different Dirichlet transforms of the same finite gradient rows.
+
+Let
+  b_P(N)=sum_(k,m) a_(k,m)(-log(N+1))^m/(N+1)^(2k+3).
+
+Define the all-natural zeta transform
+  F_P(s)=sum_(n>=1)b_P(n-1)n^(-s).
+
+By finite support and absolute convergence,
+  F_P(s)=sum_(k,m)a_(k,m)(-1)^m
+             zeta^(m)(s+2k+3),
+for Re(s)>1 (indeed in a larger half-plane).
+
+This transform includes every natural n. It is the direct Mellin/Dirichlet
+transform of the coefficient sequence used by the canonical PFA functional.
+
+The AHVR/Mangoldt transform is instead
+  M_P(s)=sum_(n>=2)Lambda(n)b_P(n-1)n^(-s)
+       =sum_(k,m)a_(k,m)(-1)^m M_m(s+2k+3).
+
+It is exactly a finite combination of principal AHVR primePowerMoment
+channels. But Lambda(n)=0 unless n is a prime power. Therefore M_P sees
+only prime-power-supported coefficients, whereas F_P sees every n.
+
+The two transforms are not interchangeable:
+  M_P(s) is not F_P(s);
+  AHVR primePowerMoment does not directly recover b_P(N) at arbitrary N.
+
+The PFA functional is
+  H_P(z)=sum_(n>=1)b_P(n-1)/(1-z/n^2).
+It is the Stieltjes/resolvent transform of the all-natural coefficient
+measure sum_n b_P(n-1) delta_(n^2). Its local square-pole residue detects
+each natural-index coefficient.
+
+A correct cross-branch architecture must therefore keep both channels:
+
+  ALL-NATURAL CHANNEL:
+    b_P(n-1)
+      -> F_P(s)=sum a_(k,m)(-1)^m zeta^(m)(s+2k+3)
+      -> H_P(z) and its square-pole boundary receiver.
+
+  PRIME-POWER CHANNEL:
+    Lambda(n)b_P(n-1)
+      -> M_P(s)=sum a_(k,m)(-1)^m M_m(s+2k+3)
+      -> AHVRPNT principal prime-power moments / zero statistics.
+
+The missing bridge is a two-channel intertwiner:
+  ALL_NATURAL_TO_AHVR:
+    transfer sufficient spectral/boundary information from the
+    prime-power channel to the all-natural coefficient resolvent,
+    or prove a separate theorem propagating prime-power annihilation
+    to all b_P(N).
+
+No such propagation follows from Dirichlet-series uniqueness alone:
+that uniqueness applied to M_P recovers Lambda(n)b_P(n-1), which is
+zero automatically off prime powers.
+
+An alternative is the prime-row receiver:
+  if M_P(s)=0 for all Re(s)>1, Dirichlet uniqueness gives
+  b_P(p-1)=0 for every prime p; a separate PrimeRowsIndependent
+  theorem can then force the finite gradient to vanish. This is a
+  valid OZDI route if its prime-row independence premise is proved.
+  It is not the canonical PFA square-pole route and must not be
+  described as recovery of all natural-index coefficients.
+
+The shifted AHVR identity therefore closes the arithmetic moment
+adapter only. The spectral transfer and the choice of terminal receiver
+remain separate.
+
+No endpoint is closed and no evidence is promoted.
+
+Remaining WX endpoints: 8
