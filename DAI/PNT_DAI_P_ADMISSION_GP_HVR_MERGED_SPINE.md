@@ -282,3 +282,13 @@ This narrows the AHVR receiver interface to the countable family of real shifts 
 ### Finite shift-block receiver
 
 For each finite support I with d coordinates, tail shift totality selects only d shifts a₁,…,a_d≥1 such that A_I[j,i]=ζ^(m_i)(2k_i+2a_j+3) is invertible. The response vector is A_I g_P. Thus the actual AHVR receiver can be support-dependent and finite: prove D_P(a_j)=0 for these d shifts, then invert A_I. No uniform shift bound or first-d-consecutive-shifts determinant is needed. See [PNT_DAI_DISCRETE_SHIFT_ADMISSION.md](PNT_DAI_DISCRETE_SHIFT_ADMISSION.md), Section 8.
+
+
+## P_ADMISSION Zariski-tangent interpretation and finite AHVR detector
+
+Two new focused derivations sharpen the terminal bridge:
+
+- [P_ADMISSION_ZARISKI_TANGENT_SHIFT_CRITERION.md](P_ADMISSION_ZARISKI_TANGENT_SHIFT_CRITERION.md) identifies the discrete PNT-DAI condition with membership of every positive arithmetic shift vector in the Zariski tangent space of the exact polynomial relation ideal. Since the shift tail spans every finite coordinate block, this is equivalent to the relation ideal being zero, hence OZDI. This explains the conditional equivalence; it does not prove the tangent-membership premise.
+- [PNT_DAI_AHVR_FINITE_SHIFT_DETECTOR.md](PNT_DAI_AHVR_FINITE_SHIFT_DETECTOR.md) expresses the support-dependent invertible shift matrix entrywise through principal AHVR zero-resolvent logarithmic jets, Bell-polynomial reconstruction of completed-zeta derivatives, and explicit gamma/pole corrections. Only finitely many real AHVR evaluations are required per finite polynomial support.
+
+The exact remaining problem is now geometrically isolated: prove that the selected shift directions lie in the arithmetic Zariski tangent space, either by constructing them as actual relation-preserving P_ADMISSION tangents or by a separate relation-sensitive AHVR theorem. Positivity, invertibility and the principal zero-resolvent representation do not establish this annihilation.
