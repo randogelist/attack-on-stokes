@@ -9689,3 +9689,66 @@ terminal admission obligation.
 No AM128 root is closed by this identification.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+88. THIRTY-FOURTH-PASS DERIVATION — UNIFORM DYADIC BOUNDS FOR THE AHVR ZERO-RESOLVENT JET ORBIT
+================================================================================
+
+Let gamma_i be the multiplicity-indexed principal zero ordinates. Assume
+the dyadic count supplied by the AHVR/Montgomery zero-counting interface:
+  N_0(T) <= C (1+T) log(2+T), T>=1,
+and N_0(1)<=C. This is the standard O(T log T) zero-count scale.
+
+For r>=1 define
+  R_r(a,gamma)=d^(r-1)/da^(r-1) [a/(a^2+gamma^2)],
+  q_r(a)=sum_i R_r(a,gamma_i).
+The rational kernel is homogeneous of degree -r, so for each r there
+is C_r with
+  |R_r(a,gamma)| <= C_r (a^2+gamma^2)^(-r/2), r>=2.
+For r=1 use the sharper exact bound
+  0 <= a/(a^2+gamma^2) <= min(1/a,a/gamma^2) (gamma!=0).
+
+Split ordinates into |gamma|<=a and dyadic shells
+  2^j a < |gamma| <= 2^(j+1)a.
+The low block contains O(a log a) ordinates. For r=1 its contribution
+is O(log a); for r>=2 it is O(a^(1-r)log a).
+For r=1, the j-th tail shell contributes at most
+  O((j+log a) a / 2^j),
+whose sum is O(log a). For r>=2, the j-th shell contributes at most
+  O_r((j+log a) a^(1-r) 2^(-j(r-1))),
+whose sum is O_r(a^(1-r)log a).
+Therefore, for a>=2,
+  q_1(a)=O(log a),
+  q_r(a)=O_r(a^(1-r)log a), r>=2.
+The series and all differentiated series converge locally uniformly
+on a>0, justifying termwise differentiation.
+
+For the PFA shifts a_(j,k)=2j+2k+5/2, this gives a uniform-in-j
+bound for every fixed derivative order and finite k-support. In
+particular, the Bell-polynomial logarithmic jets satisfy
+  |Xi^(r)(s)/Xi(s)| <= C_r (log s)^r, s>=4,
+by the complete Bell-polynomial formula. The archimedean factor g(s)
+then gives explicit bounds for zeta logarithmic derivatives and
+zeta derivatives after applying Leibniz.
+
+This closes a useful uniformity sub-obligation for the zero-ordinate
+representation: the resolvent-jet family is not merely pointwise
+summable; it has controlled growth along the entire even-shift orbit.
+It is compatible with the AM128-U motivation, but it does not prove
+that the current AM128 grade lattice contains these kernels or that
+its specific uniform tail theorem applies to their Bell combinations.
+
+CRITICAL LIMITATION:
+  These estimates bound the zero jets. They do not imply
+  F_P(2j)=0 from P(Z)=0, nor do they give the relation-sensitive
+  square-pole admission. Uniform boundedness is not annihilation.
+
+New exact sub-obligation status:
+  zero-resolvent jet local uniform convergence: derived from reference
+    summability;
+  dyadic growth bounds along shifts: derived conditional on N_0(T)=O(T log T);
+  AM128 grade membership: open;
+  relation-sensitive even-shift vanishing: open.
+
+Remaining WX endpoints: 8
