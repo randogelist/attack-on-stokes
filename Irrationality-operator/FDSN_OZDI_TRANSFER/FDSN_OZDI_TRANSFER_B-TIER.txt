@@ -865,3 +865,65 @@ CX-PFA-01 and CX-PFA-02; verify by the request-bound native #print axioms
 output.
 
 Remaining WX endpoints: 1
+
+
+## 30. PRELEAN ADMISSION AUDIT — minimal-relation receiver correction
+
+The conditional P-admission source was statically audited before native
+admission. This found and corrected a logical overreach in the earlier
+receiver: `Relation P` means only that P evaluates to zero, and it includes
+nonminimal relations such as powers of a minimal relation. Such a polynomial
+can have zero evaluated gradient. Therefore the broad proposition
+"every relation with all prime coefficients zero has zero gradient" is
+not an admissible general separation principle and has been removed.
+
+Correct receiver now implemented in
+`PreLean/Spine/PrimePowerAdmission.lean`:
+
+1. Assume OZDI fails.
+2. Extract a nonzero minimal relation with nonzero evaluated gradient via
+   `minimalRelationBridge_derived`.
+3. Use CX-PFA-01 plus the derived Dirichlet coefficient recovery to show
+   every prime predecessor coefficient vanishes for this relation.
+4. Use CX-PFA-02 (`PrimeRowsIndependent`) and
+   `exists_prime_nonzero_gradient_row` to obtain a prime with nonzero
+   gradient-row pairing.
+5. Identify that pairing with the same predecessor coefficient via
+   `coefficient_at_prime_predecessor`, contradiction.
+6. Obtain PFA through the existing structural equivalence OZDI ↔ PFA.
+
+A fixed-relation recovery theorem was added:
+  `dirichletCoeff_zero_of_single_relation_moment_admission`
+This avoids incorrectly upgrading the fixed relation's moment vanishing
+to a uniform hypothesis about every relation.
+
+The explicit CX register now contains exactly:
+  CX-PFA-01: cx_cofinalQQRH_to_canonical_moment_annihilation
+  CX-PFA-02: cx_ozdi_prime_rows_independent
+plus the existing cx_classicalRH. Moment-to-prime recovery is derived;
+there is no separate broad prime-separation CX.
+
+Source commit for the corrected PreLean candidate:
+  dbf75da63601d364c20643add61a2d4713204096
+
+Static readback confirmed the corrected PrimePowerAdmission,
+MomentPrimeRecovery, CXArithmeticRemainders, ConditionalArithmeticClosure
+and ConditionalAdmissionCheck modules, as well as the pinned Lean 4.33.0
+toolchain and opt-in Lake roots/globs.
+
+Native admission remains BLOCKED by the pinned provider state:
+  implementation = PENDING_WSL_IMPLEMENTATION
+  deployment = NOT_VERIFIED
+  admission_enabled = false
+  actual_registered_workers = null
+  lean_host = WSL_LEANER_PENDING_AUTHORIZATION
+  github_ci_lean = false
+
+The provider API is specified but not deployed. No worker request was
+published as a substitute, no execution state is inferred, and no Lean
+compilation or kernel audit is claimed.
+
+Status: PRELEAN SOURCE PREPARED; STATIC READBACK COMPLETE;
+NATIVE ADMISSION BLOCKED; CONDITIONAL CXs NOT PROOF EVIDENCE.
+
+Remaining WX endpoints: 1
