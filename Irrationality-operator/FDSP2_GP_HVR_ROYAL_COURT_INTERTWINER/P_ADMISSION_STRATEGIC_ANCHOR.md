@@ -4,7 +4,7 @@
 **Status:** FROZEN AS A STRATEGIC IDENTITY / EXTERNAL ANCHOR.
 **Classification:** conjectural/proof-obligation-bearing convergence node; not an established theorem.
 **Relation to S01–S08:** cross-cutting external anchor. It is not a prerequisite for the frozen S08 theorem and does not alter any S01–S08 endpoint.
-**Implementation bridge:** P_ADMISSION_GP_HVR_COMPATIBILITY.
+**Implementation bridge:** [P_ADMISSION_GP_HVR_COMPATIBILITY.md](P_ADMISSION_GP_HVR_COMPATIBILITY.md) — finite-dimensional on-paper bridge, Lean formalization pending.
 
 ## 1. Frozen identity
 
@@ -103,7 +103,7 @@ P_ADMISSION is attached as an external strategic anchor, with its primary contac
 
 S01 supplies the FDSP₂ differential/tangent vocabulary. S05–S06 provide an independent auxiliary coefficient-resolvent pole filtration and tail-rank route. S07–S08 provide numerical mixed-jet independence on a perfect family.
 
-**Required interface gap:** the canonical undeformed μ_GP used by P_ADMISSION is not silently identified with a code-dependent S02 measure μ_(c,q). A distinguished specialization or an explicit common-moment map must be proved. No admissible code with A_c≡1 is assumed to exist.
+**Required interface gap — refined:** the canonical undeformed μ_GP is still not identified with a code-dependent S02 measure μ_(c,q), and no admissible code with A_c≡1 is assumed. The new compatibility bridge instead constructs the q=0 code-weighted HVR block-Hankel Gram Kᶜ, proves Kᶜ⪰K⁰ from A_c≥1, and transports the same finite P-functional between their two Riesz representatives. This is an explicit finite Gram compatibility map, not equality of the two measures or their resolvents.
 
 Likewise, P_ADMISSION's canonical coordinates Z_(k,m) are not silently identified with all S08 code-dependent values V_(χ,k,m,q)(c). The coordinate/shift map and its evaluation domain must be stated and proved.
 
