@@ -67,18 +67,26 @@ theorem KGRHHVRSpectralTransport.coefficientBound
     {k L : ℕ} {I : AHVRPNTKGRHRRIntertwiner k L} {rho : ℝ}
     (T : KGRHHVRSpectralTransport k L I rho)
     (hrho : 0 < rho)
-    (mass : ℝ) (mass_nonneg : 0 ≤ mass)
+    (mass : ℝ)
     (hbound : ∀ n : ℕ,
       ‖∫ z : UnitCircle, (z : ℂ) ^ n ∂T.targetMeasure‖ ≤ mass)
     (n : ℕ) :
     ‖I.rrCoeff n‖ ≤ mass * rho⁻¹ ^ n := by
-  have hnorm := hbound n
-  rw [T.transportedMomentIdentity n, norm_mul, Complex.norm_real,
-    abs_of_pos hrho] at hnorm
   have hpow : 0 < rho ^ n := pow_pos hrho _
-  have hdiv := (le_div_iff₀ hpow).2 hnorm
-  simpa [div_eq_mul_inv, inv_pow, mul_comm, mul_left_comm, mul_assoc]
-    using hdiv
+  have hprod : rho ^ n * ‖I.rrCoeff n‖ ≤ mass := by
+    calc
+      rho ^ n * ‖I.rrCoeff n‖ =
+          ‖(rho : ℂ) ^ n * I.rrCoeff n‖ := by
+            simp [norm_mul, Complex.norm_real, abs_of_pos hrho]
+      _ = ‖∫ z : UnitCircle, (z : ℂ) ^ n ∂T.targetMeasure‖ := by
+            rw [T.transportedMomentIdentity n]
+      _ ≤ mass := hbound n
+  have hdiv : ‖I.rrCoeff n‖ ≤ mass / rho ^ n :=
+    (le_div_iff₀ hpow).2 (by simpa [mul_comm] using hprod)
+  calc
+    ‖I.rrCoeff n‖ ≤ mass / rho ^ n := hdiv
+    _ = mass * rho⁻¹ ^ n := by
+      rw [div_eq_mul_inv, inv_pow]
 
 /--
 Universal HVR transport plus its uniform-in-depth finite-mass bound
