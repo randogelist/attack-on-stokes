@@ -11632,3 +11632,162 @@ This is a scope clarification only; no theorem or endpoint status
 is changed.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+106. PRT ZERO-LIMIT AS AN ALTERNATE OZDI RECEIVER — EXACT RATIONAL CASE AND MISSING TRANSFER
+================================================================================
+
+This section reconciles the prime-root Bernoulli detector of
+GGDMRH BX-38 with the PNT-DAI / prime-response architecture.
+
+106.1 DERIVATIVE-POLYNOMIAL OBSERVABLE
+
+Fix finite I subset N x N and P in Q[X_(k,m):(k,m) in I].
+Set:
+  alpha=P((zeta^(m)(2k+3))_(k,m in I)).
+
+For integer r>=2 define truncated coordinates:
+  Z_(k,m;r)=sum_(2<=n<=r)(-log n)^m/n^(2k+3),
+and:
+  alpha_r=P((Z_(k,m;r))_(k,m in I)).
+
+The standard logarithmic Dirichlet-tail bound gives:
+  |Z_(k,m;r)-Z_(k,m)|
+    <= C_(k,m)(log r)^m/r^(2k+2).
+
+Since I and P are finite, polynomial Lipschitz continuity on a
+compact box gives:
+  r|alpha_r-alpha| -> 0.
+
+Thus the GGDMRH BX-38 PRT theorem applies to:
+  W_P(X)=sum_(r<=X, r in R_0)(log r)B_2({r alpha_r}),
+where R_0 is either all primes or the specified odd-prime-root
+complement, subject to the source theorem's exact convention.
+
+It yields:
+  W_P(X)/X -> c(alpha),
+
+where:
+  c(alpha)=0 if alpha is irrational,
+  c(a/d)=(-1)^omega(d)rad(d)/(6d^2)
+          if alpha=a/d in lowest terms.
+
+106.2 EXACT CONSEQUENCE UNDER A HYPOTHETICAL RELATION
+
+If:
+  P(Z)=0,
+then alpha=0, a rational integer. Therefore:
+  W_P(X)/X -> c(0)=1/6.
+
+In particular, the PRT statistic does not vanish under the
+hypothetical relation. It converges to a specific nonzero rational
+constant.
+
+Thus PRT gives an immediate contradiction if an independent
+provider proves:
+  W_P(X)/X -> 0.
+
+The PRT theorem itself does not prove that zero limit. It identifies
+the limit in terms of the rationality of alpha.
+
+106.3 ALTERNATE CONDITIONAL RECEIVER
+
+Define:
+  PRT_ZERO_LIMIT(P):
+    W_P(X)/X -> 0.
+
+Then:
+  PRT_ZERO_LIMIT(P) -> Irrational(P(Z))
+                    -> P(Z)!=0.
+
+For every nonzero finite rational polynomial P, if PRT_ZERO_LIMIT(P)
+is proved, the relation P(Z)=0 is excluded. Applying this to every
+finite support proves the corresponding OZDI target (indeed the
+irrational-value conclusion is stronger than mere nonvanishing).
+
+This is an alternate receiver to PNT-DAI:
+  PNT_DAI relation moment admission -> OZDI,
+  PRT zero-limit admission -> OZDI.
+
+They have different analytical inputs and should not be conflated.
+
+106.4 WHY PNT-DAI DOES NOT YET SUPPLY THE PRT ZERO-LIMIT
+
+PNT-DAI controls:
+  M_P(s)=sum_(n>=2)Lambda(n)b_P(n-1)n^(-s),
+a complex Dirichlet transform of the evaluated P-gradient.
+
+PRT controls:
+  W_P(X)=sum_(r<=X,r in R_0)(log r)B_2({r alpha_r}),
+a nonlinear periodic statistic of the scalar polynomial value alpha.
+
+To transfer one to the other, a theorem must connect:
+  - the linear gradient coefficients partial_i P(Z);
+  - the nonlinear scalar value P(Z);
+  - the truncated approximation alpha_r;
+  - the prime-root restriction R_0;
+  - the Bernoulli Fourier modes;
+  - the Mangoldt prime-power weights in M_P.
+
+No such exact transform is currently derived.
+
+In particular, M_P=0 does not immediately imply W_P/X->0:
+the former is a family of complex linear moment identities, while
+the latter is a nonlinear scalar-phase equidistribution statistic.
+A proved Fourier/Abel transform with all normalization and
+prime-power corrections is required.
+
+106.5 IMPORTANT STRENGTH COMPARISON
+
+The universal assertion:
+  for every nonzero rational P, W_P(X)/X -> 0
+would imply:
+  P(Z) is irrational for every nonzero rational P.
+
+This is stronger than OZDI, which only excludes P(Z)=0.
+
+Therefore PRT_ZERO_LIMIT is not a weaker substitute for the
+relation-sensitive PNT-DAI admission. It is an alternative,
+potentially stronger analytical route.
+
+For a fixed P with P(Z)=0, the PRT limit is already known to be
+1/6. The open task is to derive a conflicting zero limit from
+independent arithmetic/spectral information.
+
+106.6 TEN-OBLIGATION SUBSPINE — PRT / PNT-DAI TRANSFER AUDIT
+
+106.6.01 Define alpha=P(Z) and the finite truncations alpha_r.
+106.6.02 Prove r|alpha_r-alpha|->0 for finite derivative support.
+106.6.03 Apply the exact GGDMRH BX-38 prime-root theorem.
+106.6.04 Evaluate c(0)=1/6 for a hypothetical relation.
+106.6.05 State PRT_ZERO_LIMIT as a sufficient contradiction receiver.
+106.6.06 Write the PNT-DAI transform with its exact Lambda coefficients.
+106.6.07 Expand B_2 in its absolutely convergent Fourier series.
+106.6.08 Identify the scalar phase r*alpha_r and its truncation error.
+106.6.09 Prove or refute a transform from PNT-DAI moments to the
+         prime-root Bernoulli statistic, retaining prime powers and
+         sparse-set corrections.
+106.6.10 Keep the zero-limit provider explicit; do not infer it from
+         the PRT theorem itself.
+
+106.7 STATUS
+
+Derived / audited:
+  - PRT applies on paper to every finite derivative-polynomial observable;
+  - under P(Z)=0 its normalized statistic tends to 1/6;
+  - an independently established zero limit contradicts the relation;
+  - universal PRT zero-limit is stronger than OZDI;
+  - no direct implication from PNT-DAI moment annihilation to the
+    nonlinear Bernoulli statistic is currently established.
+
+Open:
+  - exact PNT-DAI / PRT transform;
+  - independent provider for PRT_ZERO_LIMIT(P);
+  - exact PRT source artifact and Lean integration.
+
+No PRT zero-limit or OZDI conclusion is claimed.
+No Lean compilation, worker submission, kernel audit or evidence
+promotion is claimed.
+
+Remaining WX endpoints: 8
