@@ -42,4 +42,25 @@ def LaplaceMajorantTarget (z : ℂ) (x t : ℝ) : Prop :=
     ‖Complex.exp (-(1 - z * (x : ℂ)) * (t : ℂ))‖
       ≤ Real.exp (-(1 - ‖z‖) * t)
 
+
+
+/-- The intended Laplace identity uses Lebesgue measure on the positive ray. -/
+def LebesgueLaplaceTarget (z : ℂ) (x : ℝ) : Prop :=
+  ScalarLaplaceKernelTarget (volume : Measure ℝ) z x
+
+theorem zeroMeasure_obstruction :
+    ¬ ScalarLaplaceKernelTarget (0 : Measure ℝ) 0 0 := by
+  intro h
+  have heq := h le_rfl zero_le_one (by simp)
+  simp at heq
+
+theorem transfer_positive_ray (μ : Measure ℝ)
+    (hμ : μ.restrict (Set.Ioi (0 : ℝ)) =
+      (volume : Measure ℝ).restrict (Set.Ioi (0 : ℝ)))
+    (z : ℂ) (x : ℝ) (h : LebesgueLaplaceTarget z x) :
+    ScalarLaplaceKernelTarget μ z x := by
+  unfold ScalarLaplaceKernelTarget
+  rw [hμ]
+  exact h
+
 end Secondgen.Foundations.A8
