@@ -1,16 +1,16 @@
 # P-Admission OZI — PreLean admission plan
 
-Status: SUBMITTED to native work CI; compilation result not observed.
+Status: corrected source submitted to native work CI; compilation result not observed.
 Mode: DUMMY conditional closure.
 Source branch: main.
-Submitted immutable source commit: eeddb048c22aa7148f9f29a2d22b4c0d5a1d188d.
+Submitted immutable source commit: 76547b726477a467181d30b0b68f869752f47b79.
 Package: Irrationality-operator.
 Lake library: PAdmissionOZIConditional.
 Toolchain: leanprover/lean4:v4.33.0.
 Exact target: +PAdmissionOZIConditional.AdmissionCheck:leanArts.
 Assigned worker: leaner-e-02.
-Request: p-admission-ozi-dummy-e02-eeddb04-r2.
-Request publication commit in randogelist/test: 0fe1a80b13b4bd7a2f882e26be6a36ddff2a1d88.
+Request: p-admission-ozi-dummy-e02-76547b7-r3.
+Request publication commit in randogelist/test: 964a3ee8e28c2fcb55ecfb02cdb957acf984f807.
 
 ## 1. Scope
 
@@ -69,7 +69,7 @@ a theorem by compilation.
 The project contract requires an explicit user-authorized immutable request
 to randogelist/test/main, with exact repository, full commit, package,
 target and worker fields. A publication acknowledgement is only SUBMITTED.
-The immutable request above has been published. Its publication acknowledgement is SUBMITTED only; it is not evidence of QUEUED, RUNNING or FINISHED.
+The immutable request above has been published. Its publication acknowledgement is SUBMITTED only; it is not evidence of QUEUED, RUNNING or FINISHED. This revision corrects the constant-polynomial contradiction in Statement.lean using the actual evaluation equality to derive c = 0 before contradicting c ≠ 0.
 
 The adopted provider observation says production admission is disabled and
 the production coordinator is unimplemented/unverified. Therefore the source candidate is submitted for a native work pass, but production theorem admission/certification remains unavailable. No local Lean/Lake/kernel execution, GitHub-hosted
