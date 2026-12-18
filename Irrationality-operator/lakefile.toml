@@ -400,3 +400,13 @@ globs = [
   "PAdmissionOZI.Spine.KingsPrimeSeries",
   "PAdmissionOZI.Spine.ConcreteCapstone",
 ]
+
+# DUMMY conditional OZI closure: explicit axiom ledger; never a default target.
+[[lean_lib]]
+name = "PAdmissionOZIConditional"
+roots = ["PAdmissionOZIConditional.main", "PAdmissionOZIConditional.AdmissionCheck"]
+globs = [
+  "PAdmissionOZIConditional.main",
+  "PAdmissionOZIConditional.AdmissionCheck",
+  "PAdmissionOZIConditional.Spine.+",
+]
