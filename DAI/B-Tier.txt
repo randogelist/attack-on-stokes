@@ -2614,4 +2614,51 @@ Parent evidence:
 - the relation-to-logjet-response regularity theorem remains WX;
 - no DAI/OZDI closure or Lean verification is claimed.
 
+
+
+## 64. CHILD — PNT-DAI to OZDI conditional closure
+
+Dedicated conditional closure record:
+  DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt
+
+Frozen child endpoint:
+  PNT_DAI_OZDI_CONDITIONAL_CLOSURE
+
+The child records the exact downstream theorem:
+  CX_PNT
+    + PNT_DAI_RELATION_MOMENT_ADMISSION
+    + PGradientMomentReconstruction
+    + PrimeRowsIndependent
+    -> OZDI.Statement.
+
+The relation-sensitive moment admission is:
+  Relation(P)
+    -> pGradientMomentCombination(D,P,s)=0
+       for every s with Re(s)>1.
+
+The existing PreLean receiver inspected for this composition is:
+  FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment
+    .ozdi_of_relation_moment_admission.
+
+The closure wrapper is a theorem composition, not a new axiom.
+Its central premise remains open:
+  CX_PNT -> PNT_DAI_RELATION_MOMENT_ADMISSION.
+
+This child uses the moment-to-prime coefficient recovery route.
+The separate logarithmic-jet pole/monodromy route remains an
+alternative and is not silently identified with the moment route.
+
+Child evidence:
+  downstream conditional composition: BX on paper / source inspected;
+  CX_PNT-to-moment-admission: WX;
+  actual AHVR source integration: WX;
+  prime-row source receipt reconciliation: WX;
+  new wrapper Lean compilation: pending.
+
+The child has three local WX obligations. They refine the existing
+parent DAI work packages and do not increase the parent count.
+
+Parent DAI active register remains §20:
+  Remaining WX endpoints: 10
+
 Remaining WX endpoints: 10
