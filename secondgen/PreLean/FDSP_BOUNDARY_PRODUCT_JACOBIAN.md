@@ -218,3 +218,30 @@ Therefore the P-functional response is exactly
 ]
 This gives a concrete separating tangent, not merely an abstract rank
 statement.
+
+
+## 10. Correction: product-map rank versus native FDSP admissibility
+
+The diagonal Jacobian calculation is valid for the explicitly defined
+product map Phi_I with independent variables t_i. However, the inspected
+parent FDSP2 transform is a one-parameter family F(s,t) with one shared
+dilation variable t. The source does not currently provide independent
+coordinatewise dilation parameters t_(k,m) inside one native FDSP object.
+
+Therefore:
+- The product map Phi_I is a valid analytic construction assembled from
+  copies of the one-coordinate analytic functions G_(k,m).
+- Its Jacobian is diagonal and invertible.
+- It has not been established that this product map is an admissible
+  deformation in the original FDSP2 family or is covered by its
+  hypertranscendence theorem.
+- The actual shared-t map has at most one-dimensional parameter tangent
+  image, so it cannot establish full rank for arbitrary |I| > 1.
+
+The earlier BX-10 conclusion must be restricted to the abstract product-map
+calculation. Native FDSP2 tangent separation for arbitrary finite I remains
+open until the source supplies a legitimate independent-parameter
+extension, or a different full-rank parameter family is derived.
+
+No numerical independence conclusion follows from this product-map
+construction.
