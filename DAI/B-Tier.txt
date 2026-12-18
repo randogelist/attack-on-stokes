@@ -2407,3 +2407,124 @@ No Lean compilation, worker request, or A-Tier verification is
 claimed for these sections.
 
 Remaining WX endpoints: 10
+## 59. CORRECTION — radial Euler response is not relation annihilation
+
+The value C_P(0) in §54 is
+  C_P(0)
+    = Σ_k [alpha_k log ζ(lambda_k)
+            + Σ_j beta_(k,j)L^(j)(lambda_k)].
+
+Writing q for the finite vector of logarithmic coordinates
+  q=(log u_k, ell_(k,j)),
+this is the radial Euler derivative
+  E(P_tilde)(q)
+    := Σ_l q_l (∂P_tilde/∂q_l)(q).
+
+It is not the value P_tilde(q), and a relation
+  P_tilde(q)=0
+does not in general imply E(P_tilde)(q)=0.
+
+If P_tilde is homogeneous of total degree d, Euler's identity gives
+  E(P_tilde)=d P_tilde,
+so in that special case C_P(0)=0. For a general polynomial,
+decompose
+  P_tilde=Σ_d P_d
+into homogeneous components. Then
+  E(P_tilde)(q)=Σ_d d P_d(q),
+whereas the relation supplies only
+  Σ_d P_d(q)=0.
+There is no general implication that the weighted sum vanishes.
+
+Thus C_P(s) is a well-defined prime-power response associated with
+the logarithmic-coordinate gradient, but its value at s=0 is not
+automatically zero under the numerical relation. Nor does a zero at
+s=0 imply local removability at the translated zero divisors.
+
+The correct use of §54 is:
+- it supplies an exact arithmetic Dirichlet-series realization
+  of the logarithmic-coordinate gradient covector;
+- it provides a candidate analytic response to which an additional
+  relation-preserving tangent or spectral pairing theorem may apply;
+- it does not itself prove that the response vanishes or is
+  holomorphic at any prescribed point.
+
+A relation-preserving analytic path q(t) with
+  P_tilde(q(t))=0 for all t
+would imply
+  dP_tilde(q(0))[q'(0)]=0.
+To identify this with C_P(0), one must additionally prove
+  q'(0)=q(0)
+or the corresponding weighted radial tangent identity. Such a path
+is not supplied by the pointwise relation and remains an open
+construction.
+
+This correction is essential to prevent the logarithmic-coordinate
+transform from being mistaken for the missing relation-sensitive
+annihilation theorem.
+
+## 60. BX — weighted Euler identity and the homogeneous subcase
+
+For a polynomial
+  Q(q_1,...,q_N)=Σ_α c_α q^α,
+define its radial Euler operator
+  E Q := Σ_i q_i ∂_i Q.
+
+Then
+  E Q = Σ_α |α| c_α q^α.
+
+If Q is homogeneous of degree d, this reduces to
+  E Q=dQ.
+
+More generally, if Q is weighted homogeneous with positive integer
+weights w_i and weighted degree d, then
+  E_w Q := Σ_i w_i q_i ∂_i Q = dQ.
+
+Consequently, for a weighted-homogeneous transformed relation
+  Q(q)=0,
+the corresponding weighted gradient pairing vanishes:
+  Σ_i w_i q_i ∂_i Q(q)=0.
+
+This is an exact algebraic identity and a legitimate special-case
+annihilation statement. It does not imply that the unweighted
+response C_P(0) vanishes unless all weights are one, nor does it
+give holomorphic removability at the translated zero divisors.
+
+Potential research use:
+- identify whether the birationally transformed minimal relation
+  can be chosen weighted homogeneous after clearing powers of u_k;
+- if so, compute the exact weights induced by the triangular jet map;
+- compare the resulting weighted Euler functional with a weighted
+  prime-power response whose coefficients include those weights.
+
+No such weighted-homogeneity property is currently established for
+the odd-zeta derivative values. It remains a testable structural
+question, not an assumption.
+
+Evidence:
+  BX weighted Euler identity.
+  Weighted homogeneity of an actual minimal relation: unknown.
+
+## 61. Revised logarithmic-jet response status
+
+The corrected status is:
+
+BX:
+- birational logarithmic-jet coordinate transformation;
+- chain-rule gradient conversion;
+- exact log-zeta and logarithmic-derivative Dirichlet series;
+- RH pole/monodromy separation for a nonzero transformed
+  logarithmic-coordinate covector;
+- radial Euler identity and homogeneous special case.
+
+WX:
+- construct a relation-preserving tangent or an equivalent
+  residue/spectral pairing;
+- prove that the actual transformed relation forces the required
+  response regularity;
+- identify the response with the shifted AHVR/Emperor spectral
+  functional;
+- establish global boundary convergence and tails.
+
+No relation annihilation is inferred from P_tilde(q)=0 alone.
+
+Remaining WX endpoints: 10
