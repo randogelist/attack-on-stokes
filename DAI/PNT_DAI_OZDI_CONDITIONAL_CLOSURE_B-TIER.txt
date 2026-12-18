@@ -1707,3 +1707,63 @@ relation-sensitive cancellation of the full low-frequency plus
 dyadic-wavelet pairing. No endpoint is closed by this representation.
 
 Remaining WX endpoints: 3
+
+
+## 29. Runner recovery and seventh immutable request
+
+The operator restarted:
+  actions.runner.randogelist-test.Leaner.service
+
+The operator's PowerShell readback reported:
+  MainPID=69518
+  ActiveState=active
+  SubState=running
+and printed LEANER_RUNNER_RESTART_VERIFIED.
+
+The prior fix6 job:
+  request: pntdai-ozdi-conditional-e01-fix6-20261218
+  workflow: 50343777897
+  native job: 155303096079
+  was cancelled during cache preparation after the runner received a
+  shutdown signal at 16:59:57.
+
+Before cancellation, the native cache probe reported:
+  FDSN_OZDI_PRIME_LIFT.PrimeLift
+  error: target is out-of-date and needs to be rebuilt
+  Lake exit code: 3.
+
+Per the pinned CI workflow, probe exit 3 is the expected stale/missing
+target result and should proceed to the actual build. It is not a
+Lean theorem error. The job was interrupted by runner shutdown before
+the actual build phase completed. No mathematical failure is inferred.
+
+Fresh request published:
+  pntdai-ozdi-conditional-e01-fix7-20261218
+
+Scheduler publication commit:
+  b4470adbe492dbb64ddb6c09de67c56983de581f
+
+Exact immutable binding:
+  source repository: randogelist/attack-on-stokes
+  source commit: 5813afe5f6abd8e186ec74c7c875df488e7dce02
+  package: BKQRH_OZI
+  target:
+    +FDSN_OZDI_TRANSFER.PreLean.DAI.PNTDAIConditionalClosureCheck:leanArts
+  worker: leaner-e-01
+
+Request readback matched all five fields exactly.
+
+One-shot workflow lookup returned no run at the time of inspection:
+  SUBMITTED: publication acknowledged;
+  QUEUED: not observed;
+  RUNNING: not observed;
+  FINISHED: not observed;
+  compiler exit: UNKNOWN;
+  kernel/axiom audit: UNKNOWN.
+
+The runner service was not restarted again. No duplicate request,
+local Lean/Lake execution, cache deletion, or cache permission change
+was performed. The next valid evidence must be bound to fix7 and the
+exact source commit above.
+
+Remaining WX endpoints: 3
