@@ -35,6 +35,15 @@ def PolynomialObservableTranscendence : Prop :=
 def OddZetaValueOZI : Prop :=
   ∀ p : OddZetaPoly, p ≠ 0 → oddZetaEval p ≠ 0
 
+/-- Minimal-polynomial composition: an algebraic value of a nonconstant
+polynomial observable yields a nonconstant polynomial relation among
+the original odd-zeta values. -/
+def MinimalPolynomialComposition : Prop :=
+  ∀ p : OddZetaPoly, NonconstantObservable p →
+    IsAlgebraic ℚ (oddZetaEval p) →
+      ∃ q : OddZetaPoly,
+        NonconstantObservable q ∧ oddZetaEval q = 0
+
 def OddZetaAlgebraicIndependence : Prop :=
   AlgebraicIndependent ℚ oddZetaReal
 
