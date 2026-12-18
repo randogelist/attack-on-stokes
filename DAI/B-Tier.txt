@@ -2063,3 +2063,347 @@ No Lean compilation, worker submission, or A-Tier verification is
 claimed for these sections.
 
 Remaining WX endpoints: 10
+## 52. BX — birational logarithmic-jet coordinates
+
+A critical coordinate correction is available for the odd-zeta derivative
+application.
+
+The arithmetic variables are
+  z_(k,m) := ζ^(m)(lambda_k),
+  lambda_k := 2*k+3.
+
+The shifted logarithmic-derivative channels use
+  L(s) := -ζ'(s)/ζ(s),
+  L^(j)(lambda_k).
+
+These are not the same coordinates. The exact conversion is a
+triangular birational jet transformation.
+
+For each fixed k, introduce
+  u_k := ζ(lambda_k),
+  ell_(k,j) := L^(j)(lambda_k), j≥0.
+
+Since lambda_k>1, the Euler product gives u_k≠0.
+
+Define formal polynomials R_m by
+  R_0 := 1,
+  R_(m+1) := D R_m - ell_0 R_m,
+where D is the derivation on Q[ell_0,ell_1,...] determined by
+  D(ell_j)=ell_(j+1).
+
+Then
+  ζ^(m)(lambda_k) = u_k R_m(ell_(k,0),...,ell_(k,m-1)).
+
+Proof by induction:
+  ζ' = -L ζ = -ell_0 ζ,
+and if ζ^(m)=u R_m, then
+  ζ^(m+1)
+    = D(u R_m)
+    = -ell_0 u R_m + u D R_m
+    = u(DR_m-ell_0R_m).
+
+The first terms are
+  R_0 = 1,
+  R_1 = -ell_0,
+  R_2 = ell_0^2-ell_1,
+  R_3 = -ell_0^3+3ell_0 ell_1-ell_2.
+
+The map
+  (u,ell_0,...,ell_(M-1))
+    -> (ζ,ζ',...,ζ^(M))
+is triangular:
+  z_0=u,
+  z_m=u R_m(ell_0,...,ell_(m-1)).
+Its diagonal Jacobian entries are
+  1, -u, -u, ..., -u,
+so its Jacobian determinant is (-u)^M≠0.
+
+It is therefore birational over the localization Q[u,u^(-1)].
+In particular, for every finite jet order, algebraic independence
+of the z-jet coordinates is equivalent to algebraic independence
+of the corresponding (u,ell)-coordinates.
+
+This is the correct bridge between the numerical odd-zeta derivative
+coordinates and the shifted logarithmic-derivative channels.
+
+Evidence:
+  BX on paper; exact finite algebraic jet transformation.
+  Lean verification: pending.
+
+## 53. BX — transformed relation and its logarithmic-coordinate gradient
+
+Let I be a finite set of k-indices and let M_k be the largest
+derivative order occurring at k.
+
+Use the birational transformation of §52 to write a polynomial
+relation in the z-coordinates as a polynomial relation in
+  u_k, ell_(k,0),...,ell_(k,M_k-1).
+
+More precisely, for P in the original z-variables define
+  P_tilde(u,ell)
+    := P( (u_k R_m(ell_k))_(k,m) ).
+
+This is a polynomial in the u and ell variables. The substitution
+is injective after localizing at the nonzero u_k, so a nonzero P
+does not become the zero polynomial.
+
+For a minimal algebraic relation in the transformed coordinates,
+define
+  alpha_k := (u_k ∂_(u_k) P_tilde)(u,ell),
+  beta_(k,j) := (∂_(ell_(k,j)) P_tilde)(u,ell).
+
+The logarithmic-coordinate differential is
+  dP_tilde
+    = Σ_k alpha_k d(log u_k)
+      + Σ_(k,j) beta_(k,j) d ell_(k,j).
+
+The evaluated vector (alpha,beta) is nonzero for a minimal
+nonzero relation, by the characteristic-zero minimal-gradient
+argument of §45.
+
+The factor u_k in alpha_k is essential:
+  d(log u_k)=du_k/u_k.
+Thus alpha_k is the coefficient of the logarithmic variation,
+not the ordinary u_k-partial derivative.
+
+A relation P(Z)=0 in the original z-coordinates is equivalent
+to P_tilde(u,ell)=0. However, the gradient coefficients
+a_(k,m)(P) in the original coordinates are not, in general,
+the coefficients alpha_k,beta_(k,j). They are related by the
+Jacobian transpose of the birational jet map.
+
+This correction is mandatory before identifying a P-gradient
+with a logarithmic-derivative spectral response.
+
+## 54. BX — exact prime-power Dirichlet series for the transformed gradient
+
+For Re(w)>1, the Euler product gives
+  log ζ(w)
+    = Σ_(n≥2) Λ(n)/(log n) n^(-w),
+
+and
+  L^(j)(w)
+    = Σ_(n≥2) Λ(n)(-log n)^j n^(-w),
+where L=-ζ'/ζ.
+
+Therefore the logarithmic-coordinate gradient of §53 has the
+exact response
+  C_P(s)
+    := Σ_k [
+         alpha_k log ζ(s+lambda_k)
+         + Σ_j beta_(k,j) L^(j)(s+lambda_k)
+       ].
+
+In the common half-plane Re(s+lambda_k)>1 this is the absolutely
+convergent Dirichlet series
+  C_P(s)
+    = Σ_(n≥2) Λ(n)n^(-s)
+        Σ_k n^(-lambda_k)
+          [ alpha_k/(log n)
+            + Σ_j beta_(k,j)(-log n)^j ].
+
+All sums over k and j are finite. The n-series is absolutely
+convergent in the stated half-plane; the extra factor n^(-lambda_k)
+only improves convergence.
+
+At s=0,
+  C_P(0)
+    = Σ_k [
+        alpha_k log ζ(lambda_k)
+        + Σ_j beta_(k,j)L^(j)(lambda_k)
+      ],
+which is precisely the logarithmic-coordinate differential of
+P_tilde evaluated on the corresponding logarithmic jet values.
+
+This is the correct prime-power transform for the transformed
+relation gradient. It includes the log-zeta channel
+Λ(n)/(log n), which was absent from the earlier derivative-only
+formula.
+
+The earlier transform
+  Σ_(k,m) a_(k,m)(P)L^(m)(s+lambda_k)
+remains a valid arithmetic transform for the original coefficient
+vector a_(k,m), but it is not automatically the differential of
+P in logarithmic-jet coordinates. The chain-rule conversion in
+§53 must be applied before using a pole-separation argument as a
+receiver for the numerical relation P(Z)=0.
+
+Evidence:
+  BX on paper in the absolute-convergence half-plane.
+  Lean verification: pending.
+
+## 55. BX — pole/monodromy separation for the full logarithmic-jet response
+
+Assume RH. Let rho=1/2+i gamma be a nontrivial zero of ζ of
+multiplicity mu_rho≥1.
+
+Locally,
+  ζ(w)=(w-rho)^mu_rho g(w),
+where g is holomorphic and nonzero near rho. Hence
+  log ζ(w)
+    = mu_rho Log(w-rho)+log g(w)
+on a simply connected punctured neighborhood, and
+  L(w)=-ζ'(w)/ζ(w)
+    = -mu_rho/(w-rho) - g'(w)/g(w).
+
+For a finite logarithmic-coordinate coefficient family, define
+  C(s) := Σ_k [
+      alpha_k log ζ(s+lambda_k)
+      + Σ_j beta_(k,j)L^(j)(s+lambda_k)
+    ].
+
+Fix k₀ with at least one nonzero coefficient at that k and put
+  s₀=rho-lambda_(k₀).
+
+For k≠k₀, the argument s₀+lambda_k has real part
+  1/2 + 2(k-k₀),
+which is not 1/2. Under RH it is not a nontrivial zero. It is also
+not a trivial zero (the real part is a half-integer, not a negative
+even integer) and not the pole at 1. Thus every other k-channel
+is holomorphic in a neighborhood of s₀, after choosing a local
+branch for its logarithm.
+
+Within the k₀-channel:
+- if some beta_(k₀,j) is nonzero, choose the largest such j.
+  Its L^(j) term has a pole of order j+1 with nonzero leading
+  coefficient. Lower j terms have smaller pole order. The
+  logarithmic term alpha_(k₀) log ζ has only logarithmic
+  monodromy and cannot cancel a meromorphic pole.
+- after all beta_(k₀,j) vanish, if alpha_(k₀)≠0 then
+  alpha_(k₀)log ζ has nonzero monodromy
+  2πi mu_rho alpha_(k₀) around rho and cannot extend as a
+  single-valued holomorphic function.
+
+Therefore, if C is single-valued and holomorphic at every
+translated nontrivial zero rho-lambda_k, then
+  alpha_k=0 and beta_(k,j)=0 for every k,j.
+
+This is the full logarithmic-jet analogue of §41. It detects both
+the log-zeta coordinate and every logarithmic-derivative coordinate.
+
+Evidence:
+  BX local meromorphic/monodromy derivation under RH.
+  Lean verification: pending.
+
+## 56. CORRECTION — the relation-to-regularity bridge now has the right coordinates
+
+The previous pole receiver used the original z-gradient coefficients
+a_(k,m) directly against L^(m) channels. That pairing is a valid
+Dirichlet-series construction, but it does not by itself implement
+the differential of the original polynomial relation in logarithmic
+coordinates.
+
+The corrected chain is:
+
+  z_(k,m)=ζ^(m)(lambda_k)
+    <-> (u_k,ell_(k,j))
+       by the birational jet map of §52;
+
+  P(z)=0
+    <-> P_tilde(u,ell)=0;
+
+  minimal transformed relation
+    -> (alpha,beta)≠0;
+
+  logarithmic-coordinate differential
+    -> C_P(s) of §54;
+
+  RH translated zero divisors
+    -> pole/monodromy separation of §55.
+
+The remaining WX is now precisely:
+
+  RELATION_TO_LOGJET_RESPONSE_REGULARITY:
+    P_tilde(u,ell)=0
+      -> C_P(s) has single-valued holomorphic continuation
+         through every translated nontrivial zero divisor.
+
+If this is established, §55 forces alpha=beta=0, contradicting
+the nonzero minimal-relation gradient.
+
+The implication is still not automatic from the scalar equation
+P_tilde(u,ell)=0. It must come from the generalized PNT,
+Emperor/AHVR spectral pairing, or a separately proved analytic
+deformation that preserves the relation.
+
+This correction supersedes any reading of §42 that treats the
+untransformed coefficients a_(k,m) as already being the
+logarithmic-coordinate covector.
+
+## 57. Revised DAI/OZDI application spine
+
+The corrected finite-jet application is:
+
+1. Original arithmetic jet:
+     z_(k,m)=ζ^(m)(2k+3).
+
+2. Birational logarithmic jet:
+     u_k=ζ(2k+3),
+     ell_(k,j)=(-ζ'/ζ)^(j)(2k+3).
+
+3. Algebraic relation transfer:
+     P(z)=0 iff P_tilde(u,ell)=0.
+
+4. Minimal relation:
+     choose a minimal relation in the transformed finite
+     coordinates; its logarithmic-coordinate gradient
+     (alpha,beta) is nonzero.
+
+5. Arithmetic response:
+     C_P(s)=Σ_k[alpha_k logζ(s+2k+3)
+                  +Σ_j beta_(k,j)L^(j)(s+2k+3)].
+
+6. Prime-power representation:
+     C_P(s)=Σ_n Λ(n)n^(-s)Σ_k n^(-(2k+3))
+        [alpha_k/log n+Σ_j beta_(k,j)(-log n)^j].
+
+7. Spectral/analytic bridge:
+     derive single-valued holomorphic removability at all
+     translated nontrivial zero divisors from the relation.
+
+8. RH pole/monodromy separation:
+     holomorphic removability forces alpha=beta=0.
+
+9. Contradiction:
+     this violates minimality of the transformed relation.
+
+10. Conclusion:
+     finite algebraic independence of the corresponding zeta
+     derivative jets, conditional on the relation-to-response
+     regularity theorem.
+
+The generalized DAI target remains broader than this odd-zeta
+application. This spine is one finite arithmetic specialization,
+not the definition of the generalized differential-arithmetic PNT.
+
+## 58. WX refinement and evidence boundary
+
+The corrected logarithmic-jet construction closes the coordinate
+conversion and prime-power response identities on paper. It does
+not close the spectral regularity bridge.
+
+BX:
+- birational triangular conversion from ζ-derivative jets to
+  ζ-values and logarithmic-derivative jets;
+- preservation of finite algebraic dependence under that
+  birational coordinate change;
+- transformed logarithmic-coordinate gradient;
+- exact log ζ and L-derivative prime-power Dirichlet series;
+- RH pole/monodromy separation for the complete transformed
+  response.
+
+WX:
+- relation-to-logjet-response regularity;
+- actual shifted AHVR/Emperor identification of C_P(s);
+- global test-function convergence and tail control;
+- generalized irrational-phase PNT under explicit Diophantine
+  hypotheses;
+- final DAI/OZDI conditional synthesis.
+
+These are refinements of the existing ten WX packages, not
+additional top-level WX endpoints.
+
+No Lean compilation, worker request, or A-Tier verification is
+claimed for these sections.
+
+Remaining WX endpoints: 10
