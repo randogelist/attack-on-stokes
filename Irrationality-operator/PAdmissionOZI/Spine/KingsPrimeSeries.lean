@@ -155,6 +155,7 @@ theorem oddZetaKings_rationalPhaseCollapse
     oddZetaKingsLogDerivative f j σ =
       oddZetaKingsUntwistedLogDerivative j σ := by
   unfold oddZetaKingsLogDerivative oddZetaKingsUntwistedLogDerivative
+  rw [hvalue]
   exact kingsLogDerivativeSeries_eq_untwisted_of_rational
     a q (Nat.factorial j) hq (Nat.factorial_pos j) hqdiv (σ : ℂ)
 
