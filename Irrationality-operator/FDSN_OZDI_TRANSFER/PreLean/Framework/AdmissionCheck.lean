@@ -14,3 +14,7 @@ import FDSN_OZDI_TRANSFER.PreLean.Framework.main
 #print axioms FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.ozdi_of_analytical_arithmetic_closure
 #print axioms FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.ozdi_of_RH_and_cofinalQQRH
 #print axioms FDSNOZDITransfer.PreLean.ozdi_iff_functionalAnnihilation
+
+#check FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.cofinalQQRHSlope
+#check FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.cofinalQQRHSlope_spec
+#print axioms FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.cofinalQQRHSlope_spec
