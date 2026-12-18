@@ -16,20 +16,20 @@ theorem weakAbelianLimit_of_continuousAt
     {D : ℝ → ℂ} (hD : ContinuousAt D 1) :
     WeakAbelianLimit D := by
   have hid :
-      Tendsto (fun x : ℝ => x)
+      Filter.Tendsto (fun x : ℝ => x)
         (nhdsWithin 1 (Set.Ioi 1)) (𝓝 1) :=
     tendsto_id.mono_left inf_le_left
   have hreal :
-      Tendsto (fun x : ℝ => x - 1)
+      Filter.Tendsto (fun x : ℝ => x - 1)
         (nhdsWithin 1 (Set.Ioi 1)) (𝓝 (0 : ℝ)) := by
     simpa using (hid.sub_const (1 : ℝ))
   have hleft :
-      Tendsto (fun x : ℝ => ((x - 1 : ℝ) : ℂ))
+      Filter.Tendsto (fun x : ℝ => ((x - 1 : ℝ) : ℂ))
         (nhdsWithin 1 (Set.Ioi 1)) (𝓝 (0 : ℂ)) := by
     simpa using
       (Complex.continuous_ofReal.continuousAt.tendsto.comp hreal)
   have hright :
-      Tendsto D (nhdsWithin 1 (Set.Ioi 1)) (𝓝 (D 1)) :=
+      Filter.Tendsto D (nhdsWithin 1 (Set.Ioi 1)) (𝓝 (D 1)) :=
     hD.tendsto.comp hid
   change Filter.Tendsto
     (fun σ : ℝ => ((σ - 1 : ℝ) : ℂ) * D σ)
