@@ -106,3 +106,25 @@ Current source corrections:
 - A10's core contract now accepts determinant and trace maps as parameters; concrete Matrix adapters are explicitly separated rather than referring to unresolved constants.
 
 All seven corrected modules are source-published. Their fresh native builds have not yet been run. A1, A3, and A4 retain their earlier exact native exit-0 evidence at the older source revision; no full theorem promotion is inferred from those builds.
+## Corrected disjoint resubmission — Round 4
+
+Corrected source commit: `35b3a72ea9ec99c27d2d38013673e346075756db`.
+Scheduler repository: `randogelist/test`, branch `main`.
+Admission commit: `ef414c8da65ff060d81e1b4275fa5ab9d73b653f`.
+Worker binding: `leaner-e-01` for each request.
+
+Seven corrected, disjoint request files were published in one push and individually read back:
+
+| Request ID | Exact target |
+|---|---|
+| `foundational-a2-20261218-04` | `+PreLean.Foundations.A2BellJets:leanArts` |
+| `foundational-a5-20261218-04` | `+PreLean.Foundations.A5ExponentialLogSeparation:leanArts` |
+| `foundational-a6-20261218-04` | `+PreLean.Foundations.A6AtomicStieltjes:leanArts` |
+| `foundational-a7-20261218-04` | `+PreLean.Foundations.A7HausdorffMoments:leanArts` |
+| `foundational-a8-20261218-04` | `+PreLean.Foundations.A8HeatResolvent:leanArts` |
+| `foundational-a9-20261218-04` | `+PreLean.Foundations.A9ResolventTraceJets:leanArts` |
+| `foundational-a10-20261218-04` | `+PreLean.Foundations.A10FredholmVariation:leanArts` |
+
+GitHub Actions created workflow run `50395456317` for admission commit `ef414c8da65ff060d81e1b4275fa5ab9d73b653f`; at the single post-publication read it was `queued`. This is the hosted workflow state only. It does not prove that the private planner started or that any native worker request reached QUEUED/RUNNING.
+
+All seven request payloads were read back with exact repository, source commit, package, target, and worker bindings. No native compiler result is yet available for Round 4.
