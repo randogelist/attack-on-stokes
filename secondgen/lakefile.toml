@@ -4,6 +4,10 @@ defaultTargets = ["SecondgenPreLean"]
 fixedToolchain = true
 
 [[require]]
+name = "NativeMathlib433"
+path = "../LeanCutout/NativeMathlib/Mathlib433"
+
+[[require]]
 name = "IrrationalityOperator"
 path = "../Irrationality-operator"
 
