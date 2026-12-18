@@ -91,25 +91,6 @@ After the explicit index equivalence, the same provider applies to CS08.
 
 Thus no new Mycielski theorem or Cantor fusion engine is required.
 
-## 4. New CS08 nowhere-dense provider
-
-Define F_CS08 as in §2. Prove:
-  RCBlockNowhereDense K F_CS08 Q
-for every compact perfect Q contained in H(b,σ).
-
-The proof uses:
-  (a) the exact enhanced-coordinate affine digit formula;
-  (b) the tail coefficient-row nondegeneracy theorem;
-  (c) binary subset-sum unisolvence;
-  (d) continuity of every enhanced coordinate.
-
-This replaces the old CS03 provider's KX05 single-block donor. The
-new CS08 provider is independent of the old KX05 fiber theorem for
-these enhanced coordinates.
-
-Once this typeclass-free proposition is proved, pass it directly to
-  cs04_perfectFusion_native K.
-
 ## 6. Correct CS08 full-carrier route
 
 Use cs04_countable_fusion directly with X=H(b,σ), which is compact, complete and perfect. Schedule the closed nowhere-dense relations on finite products of the full carrier, indexed by finite polynomials over the countable enhanced index. The resulting perfect set lies in H(b,σ). This does not give the arbitrary analytic-subset version.
