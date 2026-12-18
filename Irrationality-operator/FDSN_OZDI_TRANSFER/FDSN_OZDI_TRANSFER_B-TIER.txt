@@ -1,356 +1,239 @@
-# FDSN_OZDI_TRANSFER — formal on-paper derivation and indexed Lean map
-
 TARGET: FDSN_OZDI_TRANSFER
 BRANCH: main
 MODE: B_TIER
 PARENT: FDSP2_HYPERTRANSCENDENCE / FDSN_ARITHMETICS
-NUMERICAL TARGET: OZDI
-ACTIVE RH INPUT CANDIDATE: CLASSICAL_RH only
-DUAL HERMITE-BIEHLER: retired
-STATUS: structural equivalence derived on paper; RH transfer remains WX
-NO LEAN EXECUTION OR EVIDENCE PROMOTION IN THIS UPDATE
+TERMINAL: OZDI
+ACTIVE RH INPUT: CLASSICAL_RH only
+DUAL HERMITE-BIEHLER: RETIRED
+STATUS: ON-PAPER STRUCTURAL EQUIVALENCE; RH TRANSFER OPEN
+NO LEAN EXECUTION OR EVIDENCE PROMOTION
 
-## 0. Logical typing — essential correction
+## 1. Correct logical endpoints
 
-There are three different objects:
+Let J=ℕ×ℕ, x_(k,m)=ζ^(m)(2k+3), Poly=ℚ[X_j:j∈J],
+and ev(P)=P(x). Relation(P) means ev(P)=0.
 
-1. Full FDSN_ARITHMETICS: algebraic independence of selected
-   arithmetic functions in the Dirichlet-convolution algebra.
-2. FDSN_OZDI_ROWS: the target-specific linear-independence property
-   of the coefficient rows used by the OZDI gradient.
-3. OZDI: algebraic independence of the numerical complex values
-   ζ^(m)(2k+3).
+Full FDSN_ARITHMETICS is algebraic independence of arithmetic
+functions in the Dirichlet-convolution algebra. It is not the same
+proposition as numerical OZDI: numerical evaluation is a character
+and germ independence does not imply injectivity of that character
+at s=0.
 
-The full generic FDSN endpoint is not definitionally or logically
-equivalent to numerical OZDI. Numerical evaluation is a character
-on the generated convolution algebra, and germ/algebraic independence
-does not imply injectivity of that evaluation character at s=0.
+The target-specific OZDI coefficient separation is the finite
+linear-independence/witness statement for the rows
 
-The meaningful structural equivalence is:
+  q_(k,m)(x)=(-log x)^m/x^(2k+3), x∈ℕ, x≥2.
 
-  OZDI ↔ P-FUNCTIONAL ANNIHILATION.
-
-The meaningful RH-conditional theorem is:
-
-  CLASSICAL_RH -> P-FUNCTIONAL ANNIHILATION
-  hence CLASSICAL_RH -> OZDI.
-
-Do not state CLASSICAL_RH -> (full FDSN_ARITHMETICS ↔ OZDI).
-If the name FDSN_OZDI_TRANSFER is used for a biconditional, it must
-be defined as the target-specific receiver package, in which case
-the biconditional is structural and the substantive RH obligation
-is still RH -> PFA. Avoid a circular definition that packages OZDI
-inside the name of the transfer endpoint.
-
-## 1. Canonical numerical setup
-
-Let
-
-  J = ℕ × ℕ,
-  x_(k,m) = ζ^(m)(2k+3),
-  Poly = MvPolynomial J ℚ,
-  ev(P) = P((x_(k,m))_(k,m)),
-  Relation(P) := ev(P)=0,
-  gradient(P,(k,m)) := ev(∂P/∂X_(k,m)).
-
-All polynomials have finite support.
-
-OZDI is injectivity of ev, equivalently:
-
-  ∀ P : Poly, Relation(P) -> P=0.
-
-## 2. Minimal-relation gradient lemma
-
-Assume OZDI fails. Choose a nonzero relation P of minimal total
-degree. Then
-
-  ∃(k,m), gradient(P,(k,m)) ≠ 0.
-
-Proof: if all evaluated partial derivatives were zero, choose a
-nonzero formal partial derivative of P. Characteristic zero ensures
-one exists for a nonconstant polynomial. It has strictly smaller
-total degree and evaluates to zero, contradicting minimality.
-A nonzero constant cannot evaluate to zero.
-
-This is the polynomial-descent step. It is independent of RH.
-
-## 3. Exact coefficient sequence
-
-For n≥0 define
-
-  b_P(n) =
-    Σ_(k,m)∈P.vars gradient(P,(k,m))
-       (-log(n+1))^m/(n+1)^(2k+3).
-
-The sum is finite. Since every denominator exponent is at least 3,
-each term is absolutely summable in n, hence
-
-  Σ_(n≥0) |b_P(n)| < ∞.
-
-The canonical Lean source defines coefficient P n with this formula.
-
-## 4. Nonzero coefficient witness — use the existing natural-index result
-
-The current canonical OZDI source has:
-
-  SeparationBridge :=
-    ∀ P, (∃ i, gradient P i ≠ 0)
-      -> ∃ n, coefficient P n ≠ 0.
-
-The source file S02b_Separation.lean contains a detailed candidate
-proof separation_derived. It chooses the least first index k with
-a nonzero gradient coordinate and the greatest second index m at
-that k. It then chooses a sufficiently large integer x=n+1 so that
-the normalized leading term dominates all remaining finitely many
-terms. The proof uses:
-- leading_index_exists;
-- gradient_mem_vars;
-- separation_higher_index_bound;
-- separation_lower_degree_bound;
-- separation_small_tail;
-- normalized_leading_term;
-- finite_tail_bound.
-
-This gives an integer N=n+1≥1 with
-
-  b_P(N-1) ≠ 0.
-
-CORRECTION: the existing separation_derived theorem produces an
-arbitrary natural index n, not necessarily a prime. The P-functional
-only requires a positive integer square pole. Therefore the exact
-OZDI receiver does not need a prime-restricted q-row theorem. The
-prime-row formulation can remain a separate FDSN specialization,
-but it is not needed for this P-functional contradiction.
-
-This is simpler than forcing the FDSP2 twistedRow theorem to match
-q_(k,m). Keep the direct natural-index separation as the primary
-OZDI witness unless the prime-index FDSN specialization is needed
-for a separate result.
-
-## 5. P-functional and exact residue
+The current OZDI S02b source proves the natural-index witness
+directly. It is not necessary to force the FDSP2 twistedRow theorem
+to match this family, nor to require the witness index to be prime.
 
 Define
 
-  H_P(z) =
-    Σ_(n≥0) b_P(n)/(1-z/(n+1)^2).
+  a_(k,m)(P)=ev(∂P/∂X_(k,m)),
+  b_P(n)=Σ_(k,m)∈P.vars a_(k,m)(P)
+                  (-log(n+1))^m/(n+1)^(2k+3),
+  H_P(z)=Σ_(n≥0)b_P(n)/(1-z/(n+1)^2).
 
-The canonical source defines this as PFunctional.
+Define P-functional annihilation:
 
-At z=(N+1)^2, isolate the n=N term. Its residue is
+  PFA := ∀P, Relation(P) -> ∀z, H_P(z)=0.
 
-  Res_(z=(N+1)^2) H_P(z)
-    = -(N+1)^2 b_P(N).
-
-The off-diagonal terms are holomorphic locally near that square,
-using the square-gap estimates and coefficient summability.
-
-Therefore:
-
-  H_P ≡ 0 -> ∀N, b_P(N)=0.
-
-The reverse implication is immediate by termwise zero.
-
-## 6. Exact scaled boundary limit
-
-For any ℓ¹ sequence b:ℕ₀→ℂ define
-
-  H(z)=Σ_(n≥0)b(n)/(1-z/(n+1)^2).
-
-For every N≥0,
-
-  lim_(y↓0) y H((N+1)^2+i y)
-    = i (N+1)^2 b(N).
-
-Proof: the diagonal term is exactly i(N+1)^2 b(N). For n≠N,
-the square-gap estimate gives
-
-  | y (n+1)^2 b(n) /
-      ((n+1)^2-(N+1)^2-i y) |
-    ≤ y (N+2)|b(n)|.
-
-Summing the off-diagonal terms bounds their total by
-y(N+2)Σ_n|b(n)|, which tends to zero.
-
-Consequently, local boundedness at a square forces the
-corresponding coefficient to vanish. The quantitative source
-interface is BoundaryEstimateBridge; it is derived from
-boundaryKernel_tsum_estimate_of_summable.
-
-## 7. Structural equivalence: OZDI iff FunctionalAnnihilation
-
-Define
-
-  PFA :=
-    ∀ P : Poly, Relation(P) ->
-      ∀ z : ℂ, PFunctional(P,z)=0.
-
-### OZDI -> PFA
-
-Assume OZDI. Then evalP is injective. For any relation P,
-evalP P=0=evalP 0, so P=0. Its gradient and all coefficients
-are zero; hence PFunctional(P,z)=0 for every z.
-
-This direction already appears as annihilation_of_ozdi in
-R05_FunctionalAnnihilation.lean.
-
-### PFA -> OZDI
-
-Assume PFA and suppose OZDI fails. By minimality, choose a
-nonzero relation P with a nonzero evaluated gradient. The
-separation result gives N with coefficient(P,N)≠0. The residue
-at (N+1)^2 is therefore nonzero, so PFunctional(P,·) cannot
-vanish identically. This contradicts PFA.
-
-Alternatively, use the exact scaled boundary limit: PFA gives
-boundary boundedness with C=0, and the limit forces coefficient(P,N)=0.
-
-Therefore
+The structural target is
 
   OZDI ↔ PFA.
 
-This is the central on-paper equivalence. It uses no RH assumption.
+This equivalence does not require RH, subject to the source lemmas
+listed below.
 
-## 8. RH-conditional theorem — what is actually open
+The conditional theorem sought is
 
-The minimal RH input matching the current construction is
+  CLASSICAL_RH -> PFA,
+hence
+  CLASSICAL_RH -> OZDI.
+
+Do not state CLASSICAL_RH -> (full FDSN_ARITHMETICS ↔ OZDI).
+That biconditional has mismatched endpoint types.
+
+## 2. On-paper derivation of OZDI ↔ PFA
+
+### 2.1 OZDI -> PFA
+
+OZDI is injectivity of ev. If Relation(P), then ev(P)=ev(0),
+so P=0. All formal partial derivatives, evaluated gradients,
+coefficients b_P(n), and H_P vanish. This direction is already
+represented by annihilation_of_ozdi in R05_FunctionalAnnihilation.lean.
+
+### 2.2 PFA -> OZDI
+
+Assume PFA and suppose OZDI fails. Choose a nonzero relation P
+of minimal total degree.
+
+Minimality and characteristic zero imply
+
+  ∃i, a_i(P) ≠ 0.
+
+If all evaluated partial derivatives vanished, a nonzero formal
+partial derivative would be a lower-degree nonzero relation.
+
+The finite coefficient-separation lemma then gives
+
+  ∃N, b_P(N) ≠ 0.
+
+For the concrete rows, choose the least first index k₀ with a
+nonzero gradient coordinate and the greatest m₀ at k₀. Normalize
+the finite sum at x=N+1 by x^(2k₀+3)/(log x)^m₀. The leading
+term is nonzero; lower m terms decay in inverse powers of log x,
+and higher k terms are O((log x)^M/x²). For sufficiently large
+integer x, the leading term dominates the finite tail.
+
+For summability, use (log x)^m ≤ m! x for x≥1. Each coefficient
+term is bounded by a constant times x^-2, so
+
+  Σ_(n≥0)|b_P(n)| < ∞.
+
+Now isolate the n=N term of H_P. For any ℓ¹ sequence b,
+
+  lim_(y↓0) y Σ_(n≥0)b(n)/(1-((N+1)^2+iy)/(n+1)^2)
+      = i(N+1)^2 b(N).
+
+The off-diagonal terms have total norm at most
+y(N+2)Σ_n|b(n)|, hence tend to zero.
+
+Since PFA says H_P is identically zero for the relation P,
+the scaled limit is zero, forcing b_P(N)=0. Contradiction.
+
+Therefore PFA -> OZDI, and hence
+
+  OZDI ↔ PFA.
+
+### 2.3 RH-conditional closure
+
+The only RH input currently matched to the actual functions is
 
   CLASSICAL_RH := _root_.RiemannHypothesis.
 
 The completed-zeta functional equation and Hadamard product are
 unconditional. RH supplies the critical-line location of nontrivial
-zeros. The missing theorem is a relation-sensitive analytic transfer:
+zeros. The missing relation-sensitive theorem is
 
-  RH_TO_PFA:
-    CLASSICAL_RH -> PFA.
+  RH_TO_PFA : CLASSICAL_RH -> PFA.
 
-Together with Section 7 this gives
+Then OZDI ↔ PFA gives CLASSICAL_RH -> OZDI.
 
-  CLASSICAL_RH -> OZDI.
+The single-square boundedness estimate is not a routine RH error
+bound: the exact scaled limit shows it forces b_P(N)=0. The open
+theorem must derive a relation-sensitive identity from RH and
+P(ζ-jet)=0, without assuming the desired coefficient vanishing.
 
-The single-prime/single-square boundary estimate is not an independent
-routine RH error bound. Given the exact scaled limit, it forces the
-coefficient to vanish. Since Section 4 supplies a nonzero coefficient
-under a hypothetical relation, deriving that boundedness from RH
-would already prove the desired contradiction. The actual work is
-therefore to derive a new relation-sensitive identity from the
-completed-zeta zero representation, not merely sharpen prime-counting
-errors.
+## 3. Anchored indexed endpoint map for later Leaning
 
-## 9. Anchored indexed endpoint map for later Lean work
+These are exact source owners. New BR module names below are proposed,
+not existing declarations.
 
-The following IDs are stable source anchors. Proposed BR modules are
-new targets, not existing declarations.
+### RH
 
-### RH anchors
-
-| ID | Source anchor | Declaration / role | Status |
+| ID | Anchor | Declaration / role | Status |
 |---|---|---|---|
-| RH-01 | The_end_of_rh/RiemannHypothesis/Statement.lean | TheEndOfRH.CLASSICAL_RH := _root_.RiemannHypothesis | Literal classical RH |
+| RH-01 | The_end_of_rh/RiemannHypothesis/Statement.lean | TheEndOfRH.CLASSICAL_RH := _root_.RiemannHypothesis | Minimal literal RH input |
 | RH-02 | The_end_of_rh/DedekindRH/ResearchAxiom.lean | RE_DEDEKIND_RH | Optional admitted broader CX |
-| RH-03 | The_end_of_rh/DedekindRH/ResearchDownwards.lean | RE_DEDEKIND_RH_TO_CLASSICAL_RH | Conditional extraction using RHAX06 |
-| RH-04 | The_end_of_rh/DedekindRH/ResearchLiteral.lean | RE_DEDEKIND_LITERAL_CLOSURE | Optional literal downstream package |
-| RH-05 | The_end_of_rh/DEDEKIND_RESEARCH_NATIVE_WORK_PASS.md | Source-bound work pass at 58ec124... | Axiom-relative compilation only |
+| RH-03 | The_end_of_rh/DedekindRH/ResearchDownwards.lean | RE_DEDEKIND_RH_TO_CLASSICAL_RH | Conditional extraction via RHAX06 |
+| RH-04 | The_end_of_rh/DEDEKIND_RESEARCH_NATIVE_WORK_PASS.md | Source 58ec124... | Axiom-relative native work pass only |
 
-Lean minimization: use RH-01 directly. Do not import the full
-Dedekind research root merely to obtain classical RH. If using RH-03,
-the admitted Dedekind premise and RHAX06 are additional assumptions.
+Use RH-01 directly. Do not import DedekindRHResearch merely to
+obtain classical RH. RH-02/03 add the broader Dedekind premise and
+RHAX06 provider.
 
-### FDSN anchors
+### FDSN arithmetic
 
-| ID | Source anchor | Declaration / role | Status |
+| ID | Anchor | Declaration / role | Status |
 |---|---|---|---|
 | FD-01 | Irrationality-operator/FDSN_ARITHMETICS/main.lean | Canonical FDSN root | Source |
-| FD-02 | Irrationality-operator/FDSN_ARITHMETICS/Spine/PrimeDerivations.lean | FDSN_ARITHMETICS_PRIME_DERIVATION, primeDerivation_leibniz, primeDerivation_extract | Source |
-| FD-03 | Irrationality-operator/FDSN_ARITHMETICS/Spine/ArithmeticCriterion.lean | FDSN_ARITHMETICS_PRIME_CRITERION | Generic arithmetic-function criterion |
-| FD-04 | Irrationality-operator/FDSN_ARITHMETICS/Spine/FDSP2Application.lean | FDSN_ARITHMETICS_FDSP2_PRIME_ROWS, row algebraic independence, germ application | Applies to twistedRow, not directly q_(k,m) |
-| FD-05 | Irrationality-operator/FDSN_ARITHMETICS/Spine/RelativeRank.lean | Relative field and rank endpoints | Source |
-| FD-06 | Irrationality-operator/FDSN_ARITHMETICS/PRELEAN_AUDIT.md | Native/evidence audit | Native execution NOT PERFORMED; status UNKNOWN |
-| FD-07 | Irrationality-operator/FDSN_ARITHMETICS/README.md | Scope and dependency boundary | No RH premise |
+| FD-02 | Irrationality-operator/FDSN_ARITHMETICS/Spine/PrimeDerivations.lean | FDSN_ARITHMETICS_PRIME_DERIVATION; primeDerivation_leibniz; primeDerivation_extract | Source |
+| FD-03 | Irrationality-operator/FDSN_ARITHMETICS/Spine/ArithmeticCriterion.lean | FDSN_ARITHMETICS_PRIME_CRITERION | Generic prime-vector criterion |
+| FD-04 | Irrationality-operator/FDSN_ARITHMETICS/Spine/FDSP2Application.lean | FDSN_ARITHMETICS_FDSP2_PRIME_ROWS and germ application | Applies to twistedRow, not directly q_(k,m) |
+| FD-05 | Irrationality-operator/FDSN_ARITHMETICS/Spine/RelativeRank.lean | Relative field/rank endpoints | Source |
+| FD-06 | Irrationality-operator/FDSN_ARITHMETICS/PRELEAN_AUDIT.md | Evidence audit | Native execution NOT PERFORMED; status UNKNOWN |
+| FD-07 | Irrationality-operator/FDSN_ARITHMETICS/README.md | Scope | No RH premise |
 
-The generic FDSN package is a parent arithmetic foundation, not a
-direct replacement for the OZDI natural-index separation theorem.
-The q-family specialization can be added later if useful; it is not
-a prerequisite for the P-functional proof as currently formulated.
+The generic FDSN package is foundational context. The exact
+OZDI coefficient witness is currently supplied by S02b_Separation,
+not by the twistedRow application.
 
-### Canonical OZDI anchors
+### Canonical OZDI source
 
-| ID | Source anchor | Declaration / role | Status |
+| ID | Anchor | Declaration / role | Status |
 |---|---|---|---|
 | OZ-01 | BKQRH_OZI/CX_01_OZDI/Spine/S00_Native.lean | Index, Poly, evalP, Relation, gradient | Canonical setup |
-| OZ-02 | BKQRH_OZI/CX_01_OZDI/Spine/S01_MinimalRelation.lean | MinimalRelationBridge, PolynomialDescentBridge, minimal_relation_of_descent | Candidate; polynomial API facts included |
-| OZ-03 | BKQRH_OZI/CX_01_OZDI/Spine/S02_DirichletGradient.lean | coefficient, SeparationBridge, SummabilityBridge | Definitions/interfaces |
+| OZ-02 | BKQRH_OZI/CX_01_OZDI/Spine/S01_MinimalRelation.lean | MinimalRelationBridge, PolynomialDescentBridge, minimal_relation_of_descent | Candidate composition |
+| OZ-03 | BKQRH_OZI/CX_01_OZDI/Spine/S02_DirichletGradient.lean | coefficient, SeparationBridge, SummabilityBridge | Definitions |
 | OZ-04 | BKQRH_OZI/CX_01_OZDI/Spine/S02a_Summability.lean | quadratic_majorant_derived, summability_derived | Candidate proof body |
-| OZ-05 | BKQRH_OZI/CX_01_OZDI/Spine/S02b_Separation.lean | separation_derived : SeparationBridge | Candidate proof body; witness is natural n, not necessarily prime |
-| OZ-06 | BKQRH_OZI/CX_01_OZDI/Spine/S03_LocalFunctional.lean | PFunctional, FunctionalRigidity, BoundaryBounded, bounded_of_rigidity | Definitions and one derived implication |
+| OZ-05 | BKQRH_OZI/CX_01_OZDI/Spine/S02b_Separation.lean | separation_derived : SeparationBridge | Candidate natural-index witness |
+| OZ-06 | BKQRH_OZI/CX_01_OZDI/Spine/S03_LocalFunctional.lean | PFunctional, FunctionalRigidity, BoundaryBounded, bounded_of_rigidity | Canonical functional |
 | OZ-07 | BKQRH_OZI/CX_01_OZDI/Spine/S04b_PointwiseKernel.lean | square_gap | Candidate kernel lemma |
-| OZ-08 | BKQRH_OZI/CX_01_OZDI/Spine/S04c_KernelAssembly.lean | boundaryKernel_offdiag, boundaryKernel_tsum_estimate_of_summable | Candidate kernel estimates |
+| OZ-08 | BKQRH_OZI/CX_01_OZDI/Spine/S04c_KernelAssembly.lean | boundaryKernel_offdiag, boundaryKernel_tsum_estimate_of_summable | Candidate estimates |
 | OZ-09 | BKQRH_OZI/CX_01_OZDI/Spine/S04d_BoundaryBridge.lean | scaled_functional_tsum, boundary_estimate_derived | Candidate boundary bridge |
 | OZ-10 | BKQRH_OZI/CX_01_OZDI/Spine/R05_FunctionalAnnihilation.lean | FunctionalAnnihilation, annihilation_of_ozdi, rigidity_of_annihilation | Candidate receiver |
 | OZ-11 | BKQRH_OZI/CX_01_OZDI/Spine/S04_MomentRecovery.lean | BoundaryEstimateBridge, coefficient_zero_of_bounded | Candidate coefficient recovery |
-| OZ-12 | BKQRH_OZI/CX_01_OZDI/CHECKPOINT_R48.md | Historical OZDI iff FunctionalAnnihilation claim | Explicitly uncompiled; rederive/check |
-| OZ-13 | Irrationality-operator/FDSN_OZDI_TRANSFER/Spine/SINGLE_PRIME_RECEIVER.md | General single-square scaled limit | On-paper derivation |
-| OZ-14 | Irrationality-operator/FDSN_OZDI_TRANSFER/Spine/COMPLETED_ZETA_MULTI_GRH_REDUCTION.md | Completed-zeta identities | On-paper analytic exploration |
+| OZ-12 | BKQRH_OZI/CX_01_OZDI/CHECKPOINT_R48.md | Historical OZDI iff FunctionalAnnihilation | Explicitly uncompiled |
+| OZ-13 | FDSN_OZDI_TRANSFER/Spine/SINGLE_PRIME_RECEIVER.md | Scaled single-square limit | On-paper |
+| OZ-14 | FDSN_OZDI_TRANSFER/Spine/COMPLETED_ZETA_MULTI_GRH_REDUCTION.md | Completed-zeta identities | On-paper exploration |
 
-R06/RR Dual Hermite–Biehler files are retired and excluded.
+R06/RR Dual Hermite-Biehler files are retired and excluded.
 
-### New bridge modules proposed
+### Proposed new Lean modules
 
 | ID | Proposed module | Proposed theorem | Anchors | Obligation |
 |---|---|---|---|---|
-| BR-01 | Spine/MinimalGradient.lean | minimalRelation_has_nonzero_gradient | OZ-01/OZ-02 | Complete polynomial descent composition |
-| BR-02 | Spine/Separation.lean | exists_nonzero_coefficient | OZ-03/OZ-05 | Reuse separation_derived |
+| BR-01 | Spine/MinimalGradient.lean | minimalRelation_has_nonzero_gradient | OZ-01/OZ-02 | Compose existing descent lemmas |
+| BR-02 | Spine/CoefficientWitness.lean | exists_nonzero_coefficient | OZ-03/OZ-05 | Reuse separation_derived |
 | BR-03 | Spine/Summability.lean | coefficient_summable | OZ-03/OZ-04 | Reuse summability_derived |
-| BR-04 | Spine/FunctionalResidue.lean | pFunctional_residue_eq | OZ-03/OZ-06/OZ-07 | Isolate one square pole |
-| BR-05 | Spine/BoundaryLimit.lean | pFunctional_scaled_boundary_limit | OZ-04/OZ-08/OZ-09/OZ-11 | Package exact limit |
-| BR-06 | Spine/FunctionalAnnihilationIff.lean | ozdi_iff_functionalAnnihilation | OZ-01–OZ-11 | Prove structural equivalence |
-| BR-07 | Spine/CompletedZeta.lean | zetaDerivative_reflection_formula | RH-01 plus Mathlib API | Unconditional functional-equation identity |
-| BR-08 | Spine/RHGradientTransfer.lean | classicalRH_to_functionalAnnihilation | RH-01, BR-06, BR-07 | Sole open mathematical theorem |
-| BR-09 | main.lean | CLASSICAL_RH_CONDITIONAL_OZDI | BR-01–BR-08 | Conditional capstone |
+| BR-04 | Spine/BoundaryLimit.lean | pFunctional_scaled_boundary_limit | OZ-07–OZ-09/OZ-11 | Package exact limit |
+| BR-05 | Spine/FunctionalAnnihilationIff.lean | ozdi_iff_functionalAnnihilation | OZ-01–OZ-11 | Structural equivalence |
+| BR-06 | Spine/CompletedZeta.lean | zetaDerivative_reflection_formula | RH-01 and Mathlib API | Unconditional functional equation identity |
+| BR-07 | Spine/RHToPFA.lean | classicalRH_to_functionalAnnihilation | RH-01, BR-05, BR-06 | Sole open mathematical bridge |
+| BR-08 | main.lean | CLASSICAL_RH_CONDITIONAL_OZDI | BR-01–BR-07 | Conditional capstone |
 
-These names are proposed stable anchors only. Before Leaning,
-inspect exact Mathlib completed-zeta names, module roots, imports,
-universe/instance requirements and axiom dependencies. No sorry
-or admit stubs.
+Proposed names only. Before Leaning, inspect actual Mathlib API,
+module roots, exact signatures, instances and axiom dependencies.
+No sorry/admit stubs.
 
-## 10. Evidence and proof status
+## 4. Evidence status
 
 On paper:
 - minimal relation gives nonzero evaluated gradient;
-- finite q-row separation, and the existing OZDI natural-index
-  separation route;
+- finite natural-index coefficient separation;
 - coefficient ℓ¹ summability;
-- P-functional square-pole residue;
-- exact scaled boundary limit;
-- OZDI iff P-functional annihilation, conditional on the
-  listed source lemmas.
+- P-functional square-pole residue and scaled boundary limit;
+- OZDI iff P-functional annihilation, conditional on the source
+  lemmas above.
 
-Source-level candidates:
+Source candidates:
 - S01 polynomial descent;
 - S02a summability;
 - S02b natural-index separation;
 - S04c/S04d boundary estimates;
 - R05 forward implication.
 
-Evidence corrections:
-- FDSN_ARITHMETICS/PRELEAN_AUDIT.md explicitly says native
-  execution NOT PERFORMED. Treat current FDSN native status as
-  UNKNOWN; do not describe the current package revision as A-Tier
-  or as having a verified native pass.
-- CHECKPOINT_R48.md says the OZDI/P-functional equivalence is an
-  uncompiled candidate.
-- The Dedekind research root has a source-bound axiom-relative
-  native work pass, but it does not prove RH.
-- No combined FDSN_OZDI_TRANSFER Lean target has been compiled.
+Evidence:
+- FDSN_ARITHMETICS/PRELEAN_AUDIT.md says native execution NOT
+  PERFORMED. Current FDSN native status is UNKNOWN; do not call
+  this source revision A-Tier or natively verified.
+- CHECKPOINT_R48.md says the OZDI/P-functional equivalence is
+  uncompiled.
+- Dedekind research root has an axiom-relative native work pass;
+  it does not prove RH.
+- No combined FDSN_OZDI_TRANSFER target has been compiled.
 
-## 11. Single remaining WX
+## 5. Sole active WX
 
-  BR-08: CLASSICAL_RH -> PFA.
+BR-07: CLASSICAL_RH -> PFA.
 
-The functional equation and Hadamard representation are
-unconditional. Classical RH supplies the critical-line zero location.
-What remains is a new relation-sensitive theorem converting
-P(ζ-jet)=0 into P-functional annihilation (or an equivalent
-coefficient identity). No standard RH prime-counting upper bound
-currently supplies this.
+The functional equation and Hadamard representation are unconditional.
+Classical RH supplies critical-line zero location. The open theorem
+must convert a hypothetical numerical polynomial relation into
+P-functional annihilation or an equivalent relation-sensitive
+coefficient identity. Standard RH prime-counting upper bounds do
+not currently provide this.
 
 Remaining WX endpoints: 1
