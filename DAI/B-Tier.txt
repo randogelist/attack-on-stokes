@@ -1272,3 +1272,328 @@ Active WX endpoints remain the eight entries in Section 14:
   8.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+20. SECOND-PASS PREINDEX — EXACT OZDI CONDITIONAL RECEIVER MODULES
+================================================================================
+
+This section adds exact module paths, source blob revisions, declaration
+names, and line locations for the OZDI-specific conditional receiver.
+It also indexes the separate PNT_DAI conditional subroute without
+promoting it into the active parent target.
+
+20.1 PNT_DAI CONDITIONAL CLOSURE — PREPARED LEAN RECEIVER
+
+B-Tier donor:
+  DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt
+
+Lean theorem module:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/
+  PNTDAIConditionalClosure.lean
+
+Inspected source blob:
+  5589bb47f063ce587c8b18e4ed7dc1f0da902a92
+
+Exact declarations:
+  FDSNOZDITransfer.PreLean.DAI.PNT_DAI_RELATION_MOMENT_ADMISSION
+    line 36
+  PNT_DAI_TRANSFER
+    line 43
+  ozdi_of_PNT_DAI_transfer
+    line 50
+  canonicalPrincipalMomentReconstruction
+    line 64
+  ozdi_of_CX_PNT_DAI
+    line 82
+  PNT_DAI_OZDI_CONDITIONAL_CLOSURE
+    line 94
+  pnt_dai_ozdi_conditional_closure
+    line 101
+
+Audit root:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/
+  PNTDAIConditionalClosureCheck.lean
+
+Inspected audit-root blob:
+  fc0f6aaa623062ed10577ee3205e6d2220cd403a
+
+Lake package:
+  BKQRH_OZI
+  opt-in library: PNTDAIOZDIConditionalClosure
+  target: +PNTDAIOZDIConditionalClosure:leanArts
+
+Conditional receiver inputs:
+  CX_PNT;
+  relation-sensitive PNT_DAI transfer;
+  canonical principal moment reconstruction;
+  PrimeRowsIndependent.
+
+Scope:
+  This is a conditional downstream composition. The central
+  relation-sensitive moment admission and prime-row hypothesis remain
+  explicit inputs. The PNT_DAI child document itself records this as
+  a separate experimental subroute, not the selected parent DAI
+  provider chain.
+
+Evidence:
+  PREPARED / UNVERIFIED in this inspection. No current worker result
+  was queried or claimed.
+
+20.2 MINIMAL RH -> PFA / OZDI RECEIVER
+
+Lean source:
+  Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/Framework/
+  AnalyticalArithmeticClosure.lean
+
+Inspected source blob:
+  5bb789979e1980405662b7507c6c44f0542f5870
+
+Exact declarations:
+  Inputs                                      line 30
+  selected                                    line 35
+  cofinalQQRH_from_RH                         line 40
+  cofinalQQRHSlope                            line 45
+  cofinalQQRHSlope_spec                       line 51
+  RHQQRHToPFA                                 line 60
+  RHToPFA                                     line 70
+  RHQQRHToPFA_iff_RHToPFA                     line 73
+  RHToOZDI                                    line 82
+  RHToPFA_iff_RHToOZDI                        line 87
+  OZDI_ANALYTICAL_ARITHMETIC_CLOSURE          line 98
+  ozdi_of_analytical_arithmetic_closure      line 102
+  ozdi_of_RH_and_cofinalQQRH                  line 111
+  finite_arithmetic_inputs_available         line 123
+
+Interpretation:
+  The source exposes the minimal conditional terminal contract
+  ClassicalRH -> PFA -> OZDI, with cofinal QQRH derived as the
+  scale representation of RH through the pinned equivalence.
+  This source does not prove RH -> PFA.
+
+Status:
+  PREPARED / UNVERIFIED for the inspected current blob.
+  Historical structural-receiver receipts do not certify this later
+  source revision.
+
+20.3 FDSN OZDI PRIME LIFT — EXACT PRIME-COEFFICIENT INTERFACE
+
+Lean source:
+  Irrationality-operator/FDSN_OZDI_PRIME_LIFT/PrimeLift.lean
+
+Inspected source blob:
+  4ebf46649752a1721439fd7f6c8479cab45ac6bb
+
+Exact declarations:
+  Index                                      line 18
+  Poly                                       line 19
+  ozdiArithmeticRow                          line 22
+  PrimeRowsIndependent                      line 27
+  exists_prime_nonzero_gradient_row          line 31
+  coefficient_at_prime_predecessor          line 57
+
+Related exact declarations, indexed by AdmissionCheck:
+  FDSNOZDIPrimeLift.primeDerivation_gradient_extract
+  FDSNOZDIPrimeLift.ozdiArithmeticRow_at_prime
+  FDSNOZDIPrimeLift.coefficient_at_prime_predecessor
+  FDSNOZDIPrimeLift.primeDerivation_eq_ozdiCoefficient
+  FDSNOZDIPrimeLift.exists_prime_derivation_detects_gradient
+
+Identity:
+  D_p(G_P)(1) = b_P(p-1).
+
+Related equivalence source:
+  Irrationality-operator/FDSN_OZDI_PRIME_LIFT/Equivalence.lean
+
+Evidence:
+  The source audit records native execution as NOT PERFORMED / UNKNOWN
+  for the inspected prepared source. These declarations are source
+  candidates, not current A-Tier evidence.
+
+20.4 FDSN GENERIC PRIME DERIVATION SOURCE
+
+Lean source:
+  Irrationality-operator/FDSN_ARITHMETICS/Spine/PrimeDerivations.lean
+
+Indexed declarations:
+  FDSN_ARITHMETICS_PRIME_DERIVATION
+  primeDerivation
+  primeDerivation_leibniz
+  primeDerivation_extract
+
+Related source:
+  Irrationality-operator/FDSN_ARITHMETICS/Spine/ArithmeticCriterion.lean
+  declaration:
+    FDSN_ARITHMETICS_PRIME_CRITERION
+
+FDSP2 application:
+  Irrationality-operator/FDSN_ARITHMETICS/Spine/FDSP2Application.lean
+  declaration:
+    FDSN_ARITHMETICS_FDSP2_PRIME_ROWS
+
+Audit:
+  Irrationality-operator/FDSN_ARITHMETICS/Spine/AxiomAudit.lean
+
+The repository PRELEAN_AUDIT states native execution NOT PERFORMED.
+The prime-derivation and criterion declarations must remain source
+donors until a matching native receipt is available.
+
+20.5 KING EXACT SOURCE METADATA
+
+Lean source:
+  Irrationality-operator/FRONTDOOR_SPECIALISATION_2/KINGS_THEOREM/
+  KX_FULL_FRONTDOOR_TRANSFER/UNCONDITIONAL_SUB_PACKAGE_MAIN.lean
+
+Inspected source blob:
+  4cf766744855242ff6229f1a2080516f73b794be
+
+Exact declaration:
+  NumberTheory.FrontdoorSpecialisation2.Kings
+    .KINGS_THEOREM_unconditional_candidate
+  line 22.
+
+Historical source pin and receipt remain:
+  source 3fac855b3e2f7ca139fc0705f389ef75644b4432;
+  worker 02;
+  run 48181576671;
+  attempt 1;
+  exit 0;
+  build 3807 jobs.
+
+The current main-branch blob and the historical passed source pin
+are distinct identifiers. Preserve the receipt's exact source scope.
+The historical KING theorem pass does not certify the new DAI
+Gram adapters.
+
+20.6 SOLOBOLO / HVR EXACT SOURCE METADATA
+
+Lean source:
+  LeanCutout/Hilber-Vector-Resolvent-Theory/
+  29249c8ff158e97b20475320323206a29626e3b5/
+  Derivations/BKQR/DefectGramSquare.lean
+
+Inspected source blob:
+  e06be2c0113e378c438f3dbb273eda7166662bdb
+
+Exact declarations:
+  orbitVec                                  line 12
+  orbitBaseEnergy                           line 16
+  orbitDepthEnergy                           line 20
+  orbitCoefficient                           line 24
+  hopfDefect                                 line 28
+  gramDefect                                 line 32
+  defectGramVector                           line 36
+  ORBIT_DEPTH_ENERGY_LE_BASE                 line 44
+  HOPF_DEFECT_NONNEGATIVE                    line 56
+  GRAM_DEFECT_NONNEGATIVE                    line 65
+  MOMENT_DEFECT_IS_BKQR_PAIR_SQUARE          line 77
+  MOMENT_DEFECT_NONNEGATIVE                  line 93
+  MOMENT_SQ_LE_BASE_SQ                       line 101
+  WIDDER_DEFECT_IS_BKQR_PAIR_SQUARE          line 110
+
+Namespace:
+  NativeSolobolo.Derivations.BKQR
+
+HVR abstract endpoint source:
+  langlands-assembly/LanglandsAssembly/NativeEndpoints.lean
+
+Inspected source blob:
+  4aa46cb92130201390ecda86cd1a9901d95aba4e
+
+Exact structures:
+  QQRHIdentification                       line 42
+  HVRBernsteinGrowth                       line 53
+  HVRPositiveResolvent                     line 61
+  PrincipalAHVR                            line 77
+  PrincipalAHVRPNT                         line 100
+  NativeEndpointBatch                      line 110
+
+These are abstract endpoint contracts. Their appearance in
+NativeEndpointBatch does not assert an inhabitant or automatically
+identify the common GP/KING/SOLOBOLO arithmetic carrier.
+
+20.7 AHVRPNT EXACT PRIME-MOMENT SOURCE METADATA
+
+Pinned source revision:
+  03d04eadf1a3f54943ee2020a54492f552deaab7
+
+Lean source:
+  LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/
+  project/src/AHVRPrimeMoments.lean
+
+Inspected source blob:
+  90e1127b468318fc4cc0460917ec68b356e1747e
+
+Exact declarations and lines:
+  eulerCorrection                              line 15
+  logWeightedCoeff                             line 18
+  logWeightedCoeff_eq_zero_of_not_isPrimePow   line 21
+  primePowerMoment                             line 28
+  primePowerMoment_summable_norm               line 55
+  hasSum_primePowerMoment                      line 63
+  eulerGerm_iteratedDeriv_eq_primePowerMoment  line 81
+  primeMomentTerm                              line 105
+  primeMomentResponse                          line 110
+  hasSum_primeMomentResponse                   line 119
+  primeMomentResponse_eq_taylorResponse        line 125
+  zeroCountingMeasure_from_primePowerMoments   line 138
+  principal_zeroCountingMeasure_from_primePowerMoments line 146
+
+This is the principal fixed-test / prime-power reconstruction donor.
+It is not a P-gradient-specific moving-test estimate and does not
+by itself prove relation-sensitive P-admission.
+
+20.8 4D RADIAL LAPLACIAN — NEGATIVE LEAN PREINDEX RESULT
+
+Search scope:
+  repository default branch main, exact strings and nearby mathematical
+  identifiers for radialPotential, radialLaplacian4, Delta_4,
+  zeta(2*k+3) moment identity and the stated U(a).
+
+Result:
+  No exact Lean declaration implementing the DAI radial 4D identity
+  was located in this pass.
+
+Therefore:
+  - keep the radial identity as B-Tier mathematical material;
+  - do not cite it as an existing Lean endpoint;
+  - prepare a new module only after the analytic domain, convergence,
+    normalization and positive moment realization are derived on paper.
+
+20.9 CURRENT SOURCE INDEX SUMMARY
+
+| Framework | Exact source declaration/module | Source/evidence state |
+|---|---|---|
+| GP | GAB v36 common carrier dossier; no exact GP prime-Gram Lean endpoint located | B-Tier donor; adapter open |
+| KING | KINGS_THEOREM_unconditional_candidate | Historical native pass at exact pin |
+| SOLOBOLO | DefectGramSquare.lean moment/Gram defect declarations | Source-indexed declarations; common-carrier adapter open |
+| 4D radial Laplacian | No exact Lean declaration located | B-Tier only |
+| HVR | HVRPositiveResolvent, HVRBernsteinGrowth; MeasureResolvent source | Abstract contracts/source declarations |
+| AHVR | PrincipalAHVR, principal_character_ahvr | Abstract principal endpoint/source witness |
+| AHVRPNT | primePowerMoment and principal zero-counting reconstruction | Exact pinned source donor |
+| FDSN | prime derivations, criterion, OZDI prime lift | Source declarations; native receipt reconciliation required |
+| P-admission/OZDI | PFunctional, BoundaryBounded, FunctionalAnnihilation and PreLean receivers | Historical/Prepared source; current exact receipt required |
+
+20.10 ROUTE FIREWALL AND CURRENT COUNT
+
+The separate child:
+  DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt
+
+indexes the prepared conditional theorem:
+  PNT_DAI_OZDI_CONDITIONAL_CLOSURE.
+
+It is not the active parent target and does not reinstate universal
+DAI-PNT as a required endpoint. Its relation-moment admission and
+prime-row hypotheses remain explicit.
+
+The active parent remains:
+  DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
+
+This second-pass preindex adds exact source metadata and declaration
+locations only. It closes no mathematical WX endpoint and creates no
+native Lean evidence.
+
+Active WX endpoints remain the eight entries in Section 14:
+  8.
+
+Remaining WX endpoints: 8
