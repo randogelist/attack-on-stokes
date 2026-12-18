@@ -48,7 +48,9 @@ The code uses `AlgebraicIndependent` on all derivative labels. It does not asser
 
 ## FDSN_ARITHMETICS
 
-The canonical node `FDSN_ARITHMETICS` is the prime-indexed product-rule construction and its algebraic-independence consequence, documented in [Spine/PRIME_DERIVATION_SYSTEM.md](Spine/PRIME_DERIVATION_SYSTEM.md). It identifies Dirichlet convolution with a prime-coordinate formal power-series algebra, interprets `D_p` as `∂/∂X_p`, and explains how linear independence of prime coefficient vectors forces algebraic independence. This is a source-level algebraic mechanism in the convolution algebra; it is not itself an ordinary Ax-Schanuel theorem or a universal numerical Schanuel result.
+The canonical node `FDSN_ARITHMETICS` is the prime-indexed product-rule construction and its algebraic-independence consequence, documented in [Spine/PRIME_DERIVATION_SYSTEM.md](Spine/PRIME_DERIVATION_SYSTEM.md).
+
+Its next opt-in intermediate consumer is [FDSN_ARITHMETICS](../FDSN_ARITHMETICS/README.md), which isolates a finite relative-transcendence-rank theorem over the FDSP2 coefficient field. That consumer is PRELEAN and is not part of the verified parent dependency closure. It identifies Dirichlet convolution with a prime-coordinate formal power-series algebra, interprets `D_p` as `∂/∂X_p`, and explains how linear independence of prime coefficient vectors forces algebraic independence. This is a source-level algebraic mechanism in the convolution algebra; it is not itself an ordinary Ax-Schanuel theorem or a universal numerical Schanuel result.
 
 ## How the proof is organized
 
