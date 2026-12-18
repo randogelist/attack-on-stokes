@@ -9830,3 +9830,66 @@ This sharpens the nested provider obligation:
 No endpoint is closed and no evidence is promoted.
 
 Remaining WX endpoints: 8
+
+
+================================================================================
+91. RH-CONDITIONAL SOLOBOLO–AHVRPNT NONCOMPACT TEST TRANSFER
+================================================================================
+
+For each SOLOBOLO Fourier kernel
+  f_(r,a,l)(t)=Re(C_(r)/(A+i t)^(r+2)),
+  C_r=(r+1)!/sqrt((2r+2)!),
+  A=a+l/2, l>=1,
+the Fourier-Laplace identity is
+  integral_R f_(r,a,l)(t) cos(t log x)dt
+    =pi*(log x)^(r+1)*x^(-A)/sqrt((2r+2)!).
+
+Therefore the prime part of the principal AHVR weighted response,
+at sigma_X=1/2+width(X), is exactly
+  -1/sqrt((2r+2)!)
+    sum_(2<=n<=X)Lambda(n)(log n)^(r+1)n^(-(sigma_X+A)).
+For the principal character, the continuous pole subtraction contributes
+  +1/sqrt((2r+2)!)
+    integral_1^X (log u)^(r+1)u^(-(sigma_X+A))du.
+
+If A>1/2, both terms converge absolutely and uniformly as X grows.
+
+The only borderline case is A=1/2, equivalently a=0,l=1. Then
+sigma_X+A=1+delta_X with delta_X=width(X)->0. The separate terms
+diverge, but their difference is controlled by the RH error
+  psi(x)-x=O(x^(1/2)log^2 x).
+Stieltjes partial summation against
+  x^(-1-delta_X)(log x)^(r+1)
+bounds the tail by
+  O(integral_X^infinity x^(-3/2)(log x)^(r+3)dx
+    +X^(-1/2)(log X)^(r+3)),
+uniformly in delta_X>=0. Hence the centered difference converges.
+
+The principal completion correction
+  s^(-1)+log(1/pi)/2+digamma(s/2)/2
+has an absolutely convergent pairing with f_(r,a,l), since
+f(t)=O(|t|^(-r-2)) and digamma is O(log(2+|t|)). Dominated convergence
+applies as sigma_X downarrow 1/2.
+
+Together with the zero-side tail O(T^(-r-1)log T), this proves
+RH-conditional compact-cutoff removal for each fixed SOLOBOLO rational
+Fourier kernel and gives its explicit prime/archimedean/zero identity.
+
+For a finite SOLOBOLO Gram entry, the product of two rational Fourier
+kernels is a rational function with poles at the corresponding
+±iA,±iB. Partial fractions reduce it to a finite linear combination
+of the same one-sided rational kernels (with the coincident-pole case
+handled by higher pole order). Thus the finite-family Gram transfer
+follows termwise, provided the l-sum is controlled by the existing
+positive diagonal Gram majorant.
+
+This is a genuine RH-conditional provider theorem for the SOLOBOLO
+finite Gram family. It is not yet the PFA square-pole admission:
+the exact finite map from the PFA coefficient/residue matrix to this
+SOLOBOLO Gram, including normalization and correction terms, remains
+to be proved. Positivity of the Gram alone does not force the
+relation-gradient residues to vanish.
+
+No CX-2/OZDI conclusion is claimed.
+
+Remaining WX endpoints: 8
