@@ -132,3 +132,54 @@ must be followed by review of all printed axiom reports. In
 particular, the structural equivalence must not depend on an
 unapproved axiom, and RHToPFA must remain a provider parameter rather
 than an assumed theorem hidden in the proof.
+
+
+## Native worker result — request-bound FINISHED (2026-12-18)
+
+Request: ozdi-prelean-e01-20261218-a3
+Scheduler repository: randogelist/test
+Scheduler commit: 28ce710bd3cab9ec7a4bae6d4068783ae7868165
+Workflow run: 50206105782 (run number 1702)
+Job: 154838983672
+Worker: leaner-e-01 (runner name Leaner, slot 01)
+Source repository: randogelist/attack-on-stokes
+Source commit: 82b99157e1c716a4b22440a952f9e3853cae524c
+Package: BKQRH_OZI
+Target: +FDSN_OZDI_TRANSFER.PreLean.AdmissionCheck:leanArts
+Toolchain: Lean 4.33.0
+Mathlib: db584cd6d46c92f209a44c0f1c829460d327499d
+
+Observed terminal event:
+  event=finished
+  phase=build
+  exit_code=0
+
+The first cache probes returned expected exit 3 (target missing/out-of-date);
+the controller then built the requested target natively. Final Lake result:
+  Built FDSN_OZDI_TRANSFER.PreLean.AdmissionCheck (11s)
+  Build completed successfully (8768 jobs).
+
+AdmissionCheck declarations elaborated:
+- FDSNOZDITransfer.PreLean.minimalRelationBridge_derived
+- FDSNOZDITransfer.PreLean.ozdi_iff_functionalAnnihilation
+- FDSNOZDITransfer.PreLean.ClassicalRH
+- FDSNOZDITransfer.PreLean.RHToPFA
+- FDSNOZDITransfer.PreLean.ozdi_of_rh_transfer
+
+Axiom reports:
+- minimalRelationBridge_derived: [propext, Classical.choice, Quot.sound]
+- ozdi_iff_functionalAnnihilation: [propext, Classical.choice, Quot.sound]
+- ozdi_of_rh_transfer: [propext, Classical.choice, Quot.sound]
+
+No sorryAx or additional project-specific axiom appears in these reports.
+RHToPFA remains an explicit provider parameter; this build does not prove
+classical RH -> PFA. The compiled conditional theorem is conditional on
+that supplied provider.
+
+Evidence classification:
+- PRELEAN_NATIVE_WORK_PASS: established for the exact source commit,
+  toolchain, package and target above.
+- Kernel/elaboration evidence: Lean native build completed exit 0.
+- Axiom audit: only standard Lean axioms listed above.
+- Not final mathematical certification, not database admission, not
+  published binary, and not proof of the RH-to-PFA WX.
