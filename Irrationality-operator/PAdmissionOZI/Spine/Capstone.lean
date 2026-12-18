@@ -18,4 +18,18 @@ theorem OZI_of_strongKGRH
     irrationality_implies_transcendence S hA0 hComp
   exact transcendence_implies_OZI S hA1
 
+/-- Full conditional receiver from the literal zero-free KGRH CX.
+    The analytic upgrade is separated from the CX so that the only
+    conjectural input remains zero-free cofinal continuation. -/
+theorem OZI_of_zeroFreeStrongKGRH
+    (S : ObservableSystem)
+    (hC0 : StrongKGRHZeroFreeCofinal S)
+    (hUpgrade : StrongKGRHAnalyticUpgrade S)
+    (hPNT : PNTAbelianProvider S)
+    (hComp : MinimalPolynomialComposition S) :
+    OZI S := by
+  have hC1 : StrongKGRHCofinal S :=
+    strongKGRHAnalyticUpgrade_of_cofinal S hC0 hUpgrade
+  exact OZI_of_strongKGRH S hC1 hPNT hComp
+
 end PAdmissionOZI
