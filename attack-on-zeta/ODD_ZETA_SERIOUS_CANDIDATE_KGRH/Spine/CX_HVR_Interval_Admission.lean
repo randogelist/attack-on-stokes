@@ -5,10 +5,7 @@ noncomputable section
 
 namespace AttackOnZetaSeriousCandidateKGRH
 
-/--
-The canonical actual RR coefficient receiver from BX24, parameterized
-over every odd-zeta weight and every progression modulus.
--/
+/-- BX24 receiver: canonical normalized RR growth is equivalent to KGRH. -/
 structure KGRHActualRRReceiver (k L : ℕ) where
   actualNormalizedRRCoeff : ℕ → ℂ
   strong_iff_subexponential :
@@ -16,25 +13,27 @@ structure KGRHActualRRReceiver (k L : ℕ) where
       KGRHRRSubexponential actualNormalizedRRCoeff
 
 /--
-Explicit conditional admission of the [0,1]-HVR Fourier readout.
+Explicit conditional admission of the fixed-measure HVR transport.
 
-For every (k,L), it supplies:
-* the AHVRPNT-to-actual-RR finite triangular intertwiner;
-* the actual positive HVR interval measure and its Fourier readout;
-* all-scale scaled-moment identities;
-* the identification with the canonical BX24 RR coefficients.
+For every (k,L), this admits:
+* the AHVRPNT-to-actual-RR triangular intertwiner;
+* one positive HVR source measure on [0,1];
+* a scale-dependent measurable phase readout from that same measure;
+* the exact scaled-moment identity at every 0<rho<1;
+* identification with the canonical BX24 normalized RR coefficients.
 
-This is an explicit CX input package, not an unconditional theorem.
+This is a named CX bundle, not a global axiom or unconditional theorem.
 -/
-structure CX_KGRH_HVR_INTERVAL_READOUT where
+structure CX_KGRH_FIXED_HVR_TRANSPORT where
   receiver : ∀ (k : ℕ) (hk : 1 ≤ k) (L : ℕ) (hL : 2 ≤ L),
     KGRHActualRRReceiver k L
 
   intertwiner : ∀ (k : ℕ) (hk : 1 ≤ k) (L : ℕ) (hL : 2 ≤ L),
     AHVRPNTKGRHRRIntertwiner k L
 
-  hvrInterval : ∀ (k : ℕ) (hk : 1 ≤ k) (L : ℕ) (hL : 2 ≤ L),
-    KGRHHVRIntervalHerglotzFamily k L (intertwiner k hk L hL)
+  hvrTransport : ∀ (k : ℕ) (hk : 1 ≤ k) (L : ℕ) (hL : 2 ≤ L),
+    ∃ T : KGRHFixedHVRPhaseTransport k L (intertwiner k hk L hL),
+      T.HasExactRRReadout
 
   actualCoefficientIdentification :
     ∀ (k : ℕ) (hk : 1 ≤ k) (L : ℕ) (hL : 2 ≤ L),
@@ -42,17 +41,19 @@ structure CX_KGRH_HVR_INTERVAL_READOUT where
         (receiver k hk L hL).actualNormalizedRRCoeff
 
 /--
-Conditional universal closure from the explicit interval-HVR admission.
-The all-k/all-L quantifiers are retained.
+Conditional universal closure: fixed-measure HVR phase transport gives
+the normalized RR growth estimate, which transfers to the canonical
+KGRH RR coefficients and closes KGRH-STRONG by BX24.
 -/
-theorem CX_KGRH_HVR_INTERVAL_READOUT.implies_KGRHStrongAll
-    (CX : CX_KGRH_HVR_INTERVAL_READOUT) :
+theorem CX_KGRH_FIXED_HVR_TRANSPORT.implies_KGRHStrongAll
+    (CX : CX_KGRH_FIXED_HVR_TRANSPORT) :
     KGRHStrongAll := by
   intro k hk L hL
   let I : AHVRPNTKGRHRRIntertwiner k L :=
     CX.intertwiner k hk L hL
+  obtain ⟨T, hT⟩ := CX.hvrTransport k hk L hL
   have hgrowth : KGRHRRSubexponential I.rrCoeff :=
-    (CX.hvrInterval k hk L hL).rrSubexponential
+    T.rrSubexponential hT
   have hid :
       I.rrCoeff =
         (CX.receiver k hk L hL).actualNormalizedRRCoeff :=
