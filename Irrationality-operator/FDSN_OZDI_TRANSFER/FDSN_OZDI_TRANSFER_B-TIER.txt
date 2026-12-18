@@ -672,3 +672,31 @@ Remaining WX endpoints: 1
 The PreLean also derives RHToPFA ↔ RHToOZDI directly from the passed structural equivalence OZDI ↔ PFA. Thus the sole WX can be named either RH -> PFA or RH -> OZDI; these are the same conditional target. This is a logical calibration, not evidence that the conditional implication is proved.
 
 Remaining WX endpoints: 1
+
+## 18. Current PreLean submission candidate (2026-12-18)
+
+Current parent source: PreLean/Framework/AnalyticalArithmeticClosure.lean.
+
+Exact target statement is represented by RHQQRHToPFA:
+  ∀ I : Inputs, I.classicalRH → CofinalQQRH →
+    I.finiteArithmetic → FunctionalAnnihilation.
+
+The finite arithmetic package is theorem-derived from A39-A42/A46 in the pinned RemoteQQRH source and A16 in Mathlib. The cofinal QQRH witness is derived from RH through RHMaster.rh_iff_cofinalSlopeQQRH. Thus only classical RH is a standing CX; cofinality is its scale representation.
+
+The provider now explicitly consumes the selected finite arithmetic package. Its logical calibrations are:
+  RHQQRHToPFA ↔ RHToPFA
+  RHToPFA ↔ RHToOZDI
+using the existing structural receiver OZDI ↔ PFA.
+
+Native work-check binding prepared:
+- repository: randogelist/attack-on-stokes
+- package: BKQRH_OZI
+- module target: +FDSN_OZDI_TRANSFER.PreLean.Framework.AdmissionCheck:leanArts
+- worker: leaner-e-01
+- toolchain: Lean 4.33.0; Mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+
+The AdmissionCheck imports the framework root, which transitively imports the selected finite arithmetic source, RemoteQQRH equivalence, and the structural OZDI/PFA receiver. The speculative FDSP2-prime and AHVR moment adapters are not in this build's dependency root.
+
+Evidence boundary: this is a source candidate. The historical structural work-pass receipt does not cover this source revision or the RemoteQQRH-integrated target. A fresh request-bound native result is required. The RH-to-PFA relation-sensitive provider remains the sole mathematical WX.
+
+Remaining WX endpoints: 1
