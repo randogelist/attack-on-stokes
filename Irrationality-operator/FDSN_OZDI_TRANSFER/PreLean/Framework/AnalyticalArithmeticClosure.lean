@@ -60,7 +60,7 @@ structure Inputs where
     SelectedSliceWeightIdentity base code dilation
   principalMoments : PrincipalAHVRMomentData
   predecessorCoefficientIdentity : PGradientPredecessorCoefficientIdentity
-  finiteMomentFubini : PGradientFiniteMomentFubini
+  principalMomentSummability : PrincipalMomentSummability
 
 /-- The AHVR moment reconstruction is obtained from the two
 separate finite-sum obligations carried by the framework input. -/
@@ -73,7 +73,7 @@ theorem moment_reconstruction (I : Inputs) :
     PGradientMomentReconstruction I.principalMoments :=
   pGradientMomentReconstruction_of_finite_interchange
     I.principalMoments (pointwise_moment_reconstruction I)
-    I.finiteMomentFubini
+    (finiteMomentFubini_of_summability I.principalMomentSummability)
 
 /-- The actual parent checkpoint: derive the canonical P-functional
 boundary receiver from RH, the cofinal angular-scale representation,
