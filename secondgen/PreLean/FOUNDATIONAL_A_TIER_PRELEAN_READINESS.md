@@ -130,3 +130,8 @@ A static import audit found that A2 and A8 use `Complex.exp` and should explicit
 The existing ten requests remain bound to their original source commit. Do not overwrite or silently rebind them. Before resubmission, inspect the matching local E: diagnostics under slot 01 and distinguish terminal failures from requests that are still active or have no record.
 
 No CI/GitHub polling, Lean/Lake execution, cancellation, or resubmission has been performed as part of this correction.
+## Pre-Lean correction round 4 — diagnostics-driven
+
+Native compiler failures were read at exact source lines and corrected at the API boundary. A2, A5, A6, A7, A8, A9 and A10 have new source interfaces addressing the reported errors. A10's determinant and trace maps are now explicit parameters; concrete Matrix adapters remain open.
+
+Static source readback and pinned import-path inspection are complete. No Lean execution was performed by the assistant. The corrected modules require fresh native-worker builds before their source status can be upgraded to build-passed.
