@@ -58,6 +58,7 @@ def observableValue (p : OddZetaObservable) : ℝ :=
     twisted logarithmic derivative. The remaining analytic task is to
     instantiate this parameter with the actual KINGS prime series. -/
 def oddZetaObservableSystem
+    (P : OddZetaObservable → ℕ → ℂ → ℂ)
     (D : OddZetaObservable → ℕ → ℝ → ℂ) :
     ObservableSystem where
   Observable := OddZetaObservable
@@ -65,6 +66,7 @@ def oddZetaObservableSystem
   Nonconstant := fun _ => True
   Algebraic := IsAlgebraic ℚ
   zero_algebraic := isAlgebraic_zero
+  twistedProduct := P
   twistedLogDerivative := D
 
 /-- The concrete value-only OZI target: no nonconstant finite rational
