@@ -40,7 +40,7 @@ theorem selected_inputs_available : Nonempty Inputs :=
 kept explicit. This does not claim that the AX bundle proves that transfer. -/
 theorem ozdi_of_selected_RH_and_RHToPFA
     (hTransfer : RHToPFA) :
-    CX01OZDI.OZDI.Statement :=
+    _root_.OZDI.Statement :=
   ozdi_of_rh_transfer hTransfer selected.classicalRH
 
 #check ax06_fdsp2_hypertranscendence
