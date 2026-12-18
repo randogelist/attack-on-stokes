@@ -15,7 +15,7 @@ from the 2n values and exponentials.
 
 | Source | Existing content | Relevance | Boundary |
 |---|---|---|---|
-| ../FDSP2_HYPERTRANSCENDENCE/main.lean | FDSP2_HYPERTRANSCENDENCE_GERMS, FDSP2_CONTINUUM_DILATIONS | Structured functional independence | Not arbitrary numerical tuples; no surjectivity claim |
+| ../FDSP2_HYPERTRANSCENDENCE/main.lean | FDSP2_HYPERTRANSCENDENCE_GERMS, FDSP2_CONTINUUM_DILATIONS | Structured functional independence | Not arbitrary numerical tuples; no surjectivity claim |\n| ../FDSP2_CLASSICAL_SCHANUEL_MATCH/Main.lean | FDSP2_CLASSICAL_SCHANUEL_MATCH | Restricted exact-strength Schanuel bound for branch-selected tuples | Supporting family result only; does not cover arbitrary tuples |\n| ../FDSP2_ANALYTIC_FOUNDATION/ | Shared analytic specialization support | Polynomial nontriviality and generic specialization | Supporting infrastructure; no universal input adapter |
 | ../PARTIAL_SCHANUEL/Core_uncompiled.lean | Branch shifts and selected value-germ family | Structured input family | Family-specific |
 | ../PARTIAL_SCHANUEL/AxBridge_uncompiled.lean | AxFiniteObservationProvider | Restricted finite +1 route | Explicit provider remains undischarged |
 | ../PARTIAL_SCHANUEL/Specialization_uncompiled.lean | NumericalSpecializationProvider | Generic numerical specialization | Generic exceptional-set result, not arbitrary prescribed points |
@@ -37,7 +37,7 @@ Pairwise independence is not joint independence. The one-derivation Ax
 inequality is a restricted differential-field result; its stronger +1
 conclusion is not needed for the classical target.
 
-## Active universal obligation
+## Lean statement interface\n\n`Statement.lean` defines the universal root `CLASSICAL_SCHANUEL` and its finite-selection formulation. The finite-generation equivalence is the elementary bridge recorded in the B-Tier file; neither definition is a proof.\n\n## Active universal obligation
 
 SCH-01 in the B-Tier register is the sole active WX: prove the finite
 selection statement for every arbitrary Q-linearly independent finite tuple.
