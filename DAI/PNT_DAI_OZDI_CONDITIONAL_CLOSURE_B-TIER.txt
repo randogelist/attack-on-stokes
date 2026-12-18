@@ -4,7 +4,7 @@ BRANCH: main
 MODE: B_TIER
 PARENT: DAI / GENERALIZED_DIFFERENTIAL_ARITHMETIC_PNT
 RECEIVER: OZDI.Statement
-STATUS: CONDITIONAL CLOSURE PRELEANED; native verification pending; analytical admission remains explicit WX
+STATUS: SUBMITTED TO NATIVE WORKER 01; native verification pending; analytical admission remains explicit WX
 EVIDENCE: exact downstream composition inspected in PreLean source; no new Lean compilation or worker result claimed
 NO UNCONDITIONAL OZDI CLAIM
 
@@ -580,5 +580,43 @@ Current status:
   exact registered target.
 
 No unconditional OZDI conclusion.
+
+Remaining WX endpoints: 3
+
+
+## 15. Native worker admission record
+
+Submission route:
+  private scheduler: randogelist/test
+  branch: main
+  immutable request:
+    requests/pntdai-ozdi-conditional-e01-20261218.json
+
+Exact binding:
+  repository: randogelist/attack-on-stokes
+  source commit: 6e9b830e7857fc2bae57ceec661579d79204cad4
+  package: BKQRH_OZI
+  target: +PNTDAIOZDIConditionalClosure:leanArts
+  worker: leaner-e-01
+
+Scheduler publication commit:
+  5068b1f57a2172ab0210d53a2e3318a09b22dcc8
+
+Request readback:
+  requests/pntdai-ozdi-conditional-e01-20261218.json
+  content matches the five-field immutable request exactly.
+
+State:
+  SUBMITTED (publication acknowledgement).
+  QUEUED: not observed.
+  PREPARING_OR_TRANSITION: not observed.
+  RUNNING: not observed.
+  FINISHED: not observed.
+  Native exit code: UNKNOWN.
+  Kernel/axiom audit: UNKNOWN.
+
+No CI/GitHub polling was performed. A status read is not a start/restart operation; the next state must come from a matching request-bound native observation. Missing observations remain UNKNOWN.
+
+This is a scoped native work-check request, not final certification, database admission, theorem-binary publication, or proof of the PNT-DAI analytical admission. The relation-sensitive transfer and prime-row independence remain explicit assumptions in the submitted conditional receiver.
 
 Remaining WX endpoints: 3
