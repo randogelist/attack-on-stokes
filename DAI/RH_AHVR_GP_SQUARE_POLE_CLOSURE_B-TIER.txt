@@ -2409,3 +2409,32 @@ No Lean execution, native worker submission, kernel verification,
 or evidence promotion is claimed for this section.
 
 Remaining WX endpoints: 1
+
+
+================================================================================
+20. UNIFORM AHVR ZERO-JET BOUNDS — PROVIDER STRENGTHENING FOR WX-01
+================================================================================
+
+The principal AHVR zero-ordinate representation admits uniform dyadic
+bounds along the PFA shift orbit. Assume the source dyadic multiplicity
+bound N(2^j<|gamma|<=2^(j+1))=O((j+1)2^j). For
+  q_r(a)=sum_gamma d^(r-1)/da^(r-1)[a/(a^2+gamma^2)],
+we obtain
+  q_1(a)=O(log a),
+  q_r(a)=O_r(a^(1-r)log a), r>=2, a>=2.
+The proof splits at |gamma|=a and sums the dyadic shells; the r=1
+outer kernel uses a/gamma^2, while r>=2 uses homogeneity of degree -r.
+
+Therefore every fixed-order logarithmic derivative Xi^(r)/Xi has
+O_r((log s)^r) growth for s>=4, by Bell-polynomial reconstruction.
+The explicit Gamma/pole factor then reconstructs the zeta derivative
+jets at all PFA shifts with a uniform zero-side bound.
+
+This strengthens the provider estimates available for WX-01, but does
+not close WX-01. The finite square-pole admission requires the
+P-dependent AHVR spectral function to agree exactly with H_P and to
+have vanishing principal parts. Bounds on zero jets do not imply those
+principal parts vanish. The missing relation-sensitive identity is
+unchanged.
+
+Remaining WX endpoints: 1
