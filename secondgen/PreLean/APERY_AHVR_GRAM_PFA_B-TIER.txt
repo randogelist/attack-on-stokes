@@ -427,3 +427,21 @@ No CI status was polled. Submission is not queue acknowledgement, execution,
 or a successful Lean work pass.
 
 Remaining WX endpoints: 7
+
+
+PRELEAN STATIC REVIEW — P-FUNCTIONAL LINEARITY
+----------------------------------------------
+
+A source-level proof-risk was found in the tangent homogeneity lemma:
+the previous simp proof did not explicitly commute the scalar through the
+gradient factor. It has been replaced by a two-step finite-sum calculation:
+  g_i * (a * h_i) = a * (g_i * h_i)
+  sum_i a * (g_i * h_i) = a * sum_i (g_i * h_i).
+
+This is a static source repair, not a Lean-checked result. It changes the
+current PFunctional source relative to the already-submitted C3 r2 immutable
+commit. The r2 request is not edited or cancelled. A new C3 request would
+need a fresh source commit and request ID; none is submitted in this PreLean
+step.
+
+Remaining WX endpoints: 7
