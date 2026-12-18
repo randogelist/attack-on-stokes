@@ -254,3 +254,30 @@ Therefore do not add a guessed Lake require or copy the principal theorem as an 
 5. only then build the P-gradient test-function adapter.
 
 The current PreLean checkpoint records the donor signature and its exact limitation; it does not pretend the theorem is already imported.
+## 15. Principal AHVR moment adapter (PreLean refinement)
+
+New module: `PreLean/Framework/AHVRMomentAdapter.lean`.
+
+It introduces `PrincipalAHVRMomentData`, whose `moment` field is the principal AHVR logarithmic prime-power moment family and whose `moment_eq_dirichlet` field records the exact absolutely convergent Dirichlet-series identity:
+
+\[M_r(s)=\sum_{n\ge0}\operatorname{LSeries.term}\bigl(n\mapsto(\log n)^r\Lambda(n)\bigr)(s,n),\quad \Re s>1.\]
+
+The P-gradient transform is defined directly from the existing OZDI coefficient:
+
+\[T_P(s)=\sum_{n\ge0}\operatorname{LSeries.term}\bigl(n\mapsto\Lambda(n)\,\operatorname{coefficient}(P,n-1)\bigr)(s,n).\]
+
+The matching finite moment combination is
+
+\[\mathcal M_P(s)=\sum_{(k,m)\in\operatorname{vars}(P)}\partial_{k,m}P(X)(-1)^m M_m(s+2k+3).\]
+
+The exact adapter obligation `PGradientMomentReconstruction` is
+
+\[\mathcal M_P(s)=T_P(s),\qquad \Re s>1.\]
+
+This identity is the correct bridge between the AHVRPNT principal moments and the P-functional coefficient sequence. Its proof should use the finite sum over P.vars, `coefficient P (n-1)`, the identity `(n-1)+1=n`, and the LSeries term convention. The sign `(-1)^m` converts the AHVR moment's `log(n)^m` into the P-gradient's `(-log(n))^m`.
+
+Crucial correction: `RelationImpliesMomentAnnihilation` is kept separate. It asserts that a numerical relation forces the whole finite moment combination to vanish on the half-plane. The AHVR Euler-germ identity and weak zero-measure convergence do not establish this relation-sensitive implication by themselves. This remains the actual P-admission content, not a consequence silently built into the moment adapter.
+
+The parent `Inputs` structure now carries `principalMoments` and `momentReconstruction` explicitly. These are source-adapter data requirements; they are not axioms, and the actual AHVRPNT package import remains blocked on recovering the external AHVR dependency revision.
+
+No native Lean execution or worker verification has been performed for this refinement.
