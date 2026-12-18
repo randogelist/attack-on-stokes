@@ -28,7 +28,7 @@ theorem weakKings_implies_polynomialIrrationality
       simp [U, T, hphase σ]
   have hj2 : 2 ≤ j := le_trans hJ2 hj
   have hone0 := hPNT.untwistedAbelianLimit j hj2
-  have hone : Tendsto T (nhdsWithin 1 (Set.Ioi 1)) (𝓝 (1 : ℂ)) :=
+  have hone : Filter.Tendsto T (nhdsWithin 1 (Set.Ioi 1)) (𝓝 (1 : ℂ)) :=
     hone0.congr' heq
   have hEq : (0 : ℂ) = 1 :=
     tendsto_nhds_unique hzero hone
