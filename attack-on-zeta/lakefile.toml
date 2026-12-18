@@ -183,3 +183,8 @@ roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.CX_HVR_Interval_Admission"]
 [[lean_lib]]
 name = "KGRHNativeHVRAttachment"
 roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.NativeHVR_Attachment"]
+
+# Conditional admission of the native HVR-to-KGRH RR attachment.
+[[lean_lib]]
+name = "KGRHCXNativeHVRAdmission"
+roots = ["ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.CX_NativeHVR_Admission"]
