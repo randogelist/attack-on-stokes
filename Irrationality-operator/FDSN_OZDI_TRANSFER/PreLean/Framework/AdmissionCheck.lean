@@ -68,3 +68,6 @@ import FDSN_OZDI_TRANSFER.PreLean.Framework.main
 #print axioms FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment.finiteMomentFubini_of_summability
 #print axioms FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.pointwise_moment_reconstruction
 #print axioms FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.moment_reconstruction
+
+#check FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment.predecessorCoefficientIdentity_derived
+#print axioms FDSNOZDITransfer.PreLean.AnalyticalArithmeticClosure.AHVRMoment.predecessorCoefficientIdentity_derived
