@@ -281,3 +281,19 @@ Crucial correction: `RelationImpliesMomentAnnihilation` is kept separate. It ass
 The parent `Inputs` structure now carries `principalMoments` and `momentReconstruction` explicitly. These are source-adapter data requirements; they are not axioms, and the actual AHVRPNT package import remains blocked on recovering the external AHVR dependency revision.
 
 No native Lean execution or worker verification has been performed for this refinement.
+## 16. Finite AHVR moment reconstruction split
+
+New module: `PreLean/Framework/AHVRMomentInterchange.lean`.
+
+The finite-sum-to-Dirichlet-series adapter is split into two smaller obligations:
+
+- `PGradientPointwiseTermIdentity`: for each P, s and n, the finite sum of shifted principal moment summands equals the single L-series summand with coefficient `vonMangoldt(n) * coefficient P (n-1)`. This is the exact algebraic conversion involving `Real.log` versus `Complex.log`, the shift `(2*k+3)`, and `(n-1)+1=n`.
+- `PGradientFiniteMomentInterchange`: interchange the finite sum over `P.vars` with the infinite prime-power sum. This is a finite Fubini step, justified from finite support and absolute convergence of the individual AHVR moments in Re(s)>1.
+
+The theorem `pGradientMomentReconstruction_of_finite_interchange` composes these two obligations to derive `PGradientMomentReconstruction`. The parent `Inputs` now carries these two explicit obligations and derives moment reconstruction through `moment_reconstruction`; it no longer accepts the combined reconstruction identity as one opaque field.
+
+Evidence qualification: `PrincipalAHVRMomentData` is currently an abstract data adapter satisfying the required Dirichlet-series law. The exact source instance `AHVR.PrimeReconstruction.primePowerMoment (1 : DirichletCharacter ℂ 1)` is not yet attached because the AHVRPNT cutout's external dependency revision is unresolved. The module must not be described as importing or verifying the actual AHVR theorem.
+
+The relation-sensitive `RelationImpliesMomentAnnihilation` remains entirely separate and open. The pointwise identity plus finite interchange only identify the P-gradient transform; they do not prove that a numerical relation annihilates it.
+
+No native Lean build or worker result covers these new modules.
