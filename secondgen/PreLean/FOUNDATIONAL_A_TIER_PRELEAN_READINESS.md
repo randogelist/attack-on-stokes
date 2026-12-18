@@ -142,3 +142,10 @@ Seven previously failed modules have been resubmitted independently to `leaner-e
 At the one post-publication workflow read, GitHub Actions run `50395456317` was queued. Native planner/worker state remains UNKNOWN; no compilation result is claimed.
 
 Round 4 pre-Lean source check is complete. Native revalidation remains pending.
+## Pre-Lean round 5 — complete
+
+All ten foundational source modules were statically read back at current branch head `7645a3d38cc8caf4955b37b6b90e19873ecfc517`. Namespace structure and absence of literal proof placeholders were checked; the ten isolated Lake targets and unchanged default target were verified; Lean 4.33.0 pin was verified.
+
+Seven corrected immutable resubmissions (A2, A5–A10) were individually read back from scheduler commit `ef414c8da65ff060d81e1b4275fa5ab9d73b653f`. Every payload binds the same extant source commit, package, exact one-module target, and `leaner-e-01`. They were not duplicated.
+
+A1, A3, A4 retain earlier native exit-zero build evidence, but only the narrow A1 and A4 adapter declarations are treated as closed. A3's mathematical proof obligations remain open. No new native execution result was inspected in this round; corrected resubmissions remain awaiting request-bound worker diagnostics.
