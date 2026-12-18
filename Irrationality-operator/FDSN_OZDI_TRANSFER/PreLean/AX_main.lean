@@ -7,21 +7,20 @@ import FDSN_OZDI_TRANSFER.PreLean.Spine.SelectedAXInputs
 This root does not alter the default PreLean target.
 
 It collects:
-* the selected finite-slope QQRH and von-Mangoldt inputs mirrored from
-  the uploaded master AX register;
+* finite-slope QQRH theorem instances A39-A42 and A46 from the pinned
+  RemoteQQRH source packet;
+* the von-Mangoldt divisor identity A16 from Mathlib;
 * the separate explicit classical-RH CX input;
+* cofinal QQRH derived from RH through
+  RHMaster.rh_iff_cofinalSlopeQQRH;
 * the existing OZDI <-> P-functional-annihilation structural receiver.
 
-FDSP2 A06/A10/A11 remain optional source donors and are not imported
-by this minimal two-input capstone, because they do not discharge PFA.
+Cofinal QQRH is not a second independent CX. The finite slope entries
+are theorem donors, not local axioms. FDSP2 and AHVR remain optional
+research sources and are not needed by this minimal PFA capstone.
 
-The principal AHVR theorem remains an external donor:
-AHVR.principal_character_ahvr at the inspected AHVR-4330 source.
-Its package/import boundary must be attached before this root can include
-the actual CharacterWitness term. No substitute axiom is introduced here.
-
-Crucially, neither these inputs nor the tensor/Hilbert completion prove
-RH -> P-functional annihilation. That edge remains RHToPFA.
+The remaining relation-sensitive transfer is RH/cofinal-QQRH -> PFA.
+No PFA or OZDI statement is assumed.
 -/ 
 
 noncomputable section
@@ -44,6 +43,7 @@ theorem ozdi_of_selected_RH_and_RHToPFA
   ozdi_of_rh_transfer hTransfer selected.classicalRH
 
 #check selected_inputs_available
+#check classicalRH_iff_cofinalQQRH
 #check cofinalQQRHSlope
 #check cofinalQQRHSlope_spec
 #check ozdi_of_selected_RH_and_RHToPFA
