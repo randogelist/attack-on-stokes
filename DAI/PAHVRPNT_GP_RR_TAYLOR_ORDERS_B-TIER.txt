@@ -1,0 +1,522 @@
+PAHVRPNT — Taylor orders, RR residues and descent to the KING and Mangoldt field
+================================================================================
+19 December 2026 | main | B-Tier | DAI | WX-PNT-DAI-01
+Parent: DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt, §§69–70
+
+1. Result and endpoint index
+----------------------------
+
+Fix a nonzero rational polynomial P on finitely many numerical jets
+Z_(k,m) = zeta^(m)(2k+3), k,m >= 0. Write h = ord_Z P. The positive
+Taylor energies below recover h as the unique order with residue 1.
+For the original two directional RR responses at a separating KING code,
+
+  dependence over F modulo ℓ²  iff  h != 1
+                              iff  lim_N D_(N,N)(P) = 0.
+
+A regular relation (h = 1) would make the original ratio of responses
+transcendental over F. The new residues are rational even in that case.
+This distinction is essential for the descent question.
+
+OZDI means joint algebraic independence over Q of all the numerical jets.
+Two equivalent tests for OZDI are proved in §9, with P as above.
+
+  For every P, some integer a >= 2 satisfies 2 a² E_(0,a) > E_a.
+  For every P, arbitrarily large N satisfy Avg_N(w_1) < 1/2.
+
+The first test can certify an individual nonrelation in one step. The
+second uses the fixed gap between limiting values 0 and 1. The proof
+that either test succeeds with its full quantifiers remains open.
+
+ID         Paper result                                      Depends on
+BX-GTR-01  Simultaneous GP error and Taylor concentration §2  AX
+BX-GTR-02  One-scale exclusion and signed cubic §3            01
+BX-GTR-03  Uniform bounds below a vanishing order §4          01, AX
+BX-GTR-04  Residue polynomial and RR normalization §5         01, AX
+BX-GTR-05  KING separation and shared real dependence §6      04, AX
+BX-GTR-06  Uniform rescaled determinant and BR rank §7        04, 05 (*)
+BX-GTR-07  Positive finite RR moments with geometric error §8 01, AX
+BX-GTR-08  Equivalent arithmetic criteria and descent §9      02, 05–07
+WX-PNT-DAI-01  Prove the universal arithmetic assertion §9    OPEN
+
+AX used here includes the product rule, Taylor expansion, positive
+matrix factorization, Cauchy–Schwarz, Parseval, Cauchy estimates, the
+Euler product, meromorphic continuation and symmetry of zeta and the
+existence of a nontrivial zero. §6 includes the code selection argument.
+(*) CX_BR is used only for the infinite rational rank consequence and
+the indicated family of witnesses. No RH, GRH or QQRH assumption is
+needed for the normalized limits or either equivalence. BX records
+paper derivations awaiting Lean verification.
+
+2. GP control of a finite jet block and the Taylor orders
+----------------------------------------------------------
+
+Let I be a finite nonempty coordinate block containing the variables
+of P, d = deg P, and use 0^0 = 1. For i = (k,m) set
+
+  phi_i(n) = n^(-2k) (-log n)^m,      f_i(n) = n^(-3) phi_i(n),
+  Z = sum_(n>=1) f(n),                G = sum_(n>=1) n^(-3) phi(n) phi(n)^t.
+
+These sums converge absolutely. A covector annihilating the rows on
+any unbounded set vanishes. Divide by the term with smallest active k
+and then largest m at that k. The limit would be a nonzero coefficient.
+Consequently G is positive definite.
+
+For an integer a >= 2 form only finite sums in
+
+  z_a = sum_(n<=a²) f(n),
+  G_a = sum_(n<=a²) n^(-3) phi(n) phi(n)^t + a^(-2) [sum_(i in I)(2m_i)!] Id.
+
+The added scalar bounds the trace of the positive tail because
+(log n)^(2m) <= (2m)! n and sum_(n>a²) n^(-2) <= a^(-2). Thus G_a >= G
+in the positive matrix order, and G_a tends to G. Write e_a = Z - z_a.
+Cauchy–Schwarz on the omitted sites yields, for every real v,
+
+  |v^t e_a|² <= [sum_(n>a²) n^(-3)] v^t G_a v <= (2a^4)^(-1) v^t G_a v.
+
+Use v = G_a^(-1)e_a, including the trivial case e_a = 0. We obtain
+
+  a² e_a^t G_a^(-1) e_a <= b_a := 1/(2a²).                            (1)
+
+Take any L_a L_a^t = G_a, and expand
+
+  Q(x) = P(z_a + L_a x/a) = sum c_alpha x^alpha.
+Set alpha! = product_i alpha_i!, and define
+
+  E_(r,a) = sum_(|alpha|=r) alpha! |c_alpha|²
+          = a^(-2r)/r! <grad^r P(z_a), G_a^(tensor r) grad^r P(z_a)>,
+  E_a = sum_(r=0)^d E_(r,a),               w_r(a) = E_(r,a)/E_a.       (2)
+
+The tensor formula uses ordered derivative indices. A multiplicity
+alpha occurs r!/alpha! times. Substitution of L_a then contracts the
+pairs of indices with G_a. This proves independence of the factor.
+E_a > 0 by invertibility. Put w_r = 0 for r > d. The first two energies
+are |P(z_a)|² and a^(-2) grad P(z_a)^t G_a grad P(z_a).
+
+Let h be the least r with grad^r P(Z) != 0, including r = 0 for a
+nonrelation. Put epsilon_r = 1 if r = h and 0 otherwise. For fixed P,I,
+
+  w_r(a) = epsilon_r + O_(P,I)(a^(-2)).                               (3)
+
+Indeed (1) and bounded G_a give ||e_a|| = O_I(a^(-2)). For r < h,
+Taylor expansion gives grad^r P(z_a) = O_(P,I)(a^(-2(h-r))). For r > h
+the tensor is bounded. In both cases E_(r,a) = O_(P,I)(a^(-2h-2|r-h|)).
+By (2), a^(2h) E_(h,a) has a positive limit since G is positive definite.
+Division proves (3). Subsequent implied constants allow the fixed block.
+
+3. A finite exclusion test and an exact arithmetic example
+----------------------------------------------------------
+
+At t = a L_a^(-1)e_a we have Q(t) = P(Z) and ||t||² <= b_a. Apply
+Cauchy–Schwarz to the nonconstant terms of Q with weights alpha!.
+The multinomial formula gives sum_(|alpha|=r) t^(2alpha)/alpha! =
+||t||^(2r)/r!. Therefore
+
+  |P(Z)-P(z_a)|² <= (E_a-E_(0,a)) sum_(r=1)^d b_a^r/r!
+                  <= (E_a-E_(0,a))/(2a²-1).                           (4)
+
+The last step bounds the sum by a geometric series. In particular
+
+  2 a² E_(0,a) > E_a  implies
+  |P(Z)| >= |P(z_a)| - sqrt((E_a-E_(0,a))/(2a²-1)) =: delta > 0.        (5)
+
+Every relation fails this strict test at every scale. Every nonrelation
+passes eventually by (3). Failure at one scale is inconclusive. If an
+interpolant satisfies |L_N(P)-P(Z)| <= U_N < delta/2, then |L_N(P)| > U_N.
+Value-only blocks use rational arithmetic in (2). For derivatives, strict
+comparisons can be certified by refining rational enclosures of logarithms.
+
+Example. Let P(X,Y) = 3X³ - 5Y on zeta(3), zeta(5), with a = 32, M = a².
+Write x,y,z for sum_(n<=M) n^(-s) at s = 3,5,7 and let G11 = x+2/M,
+G12 = y, G22 = z+2/M. Formula (2) gives
+
+  E_a - E_(0,a) = (81x^4 G11 - 90x² y + 25 G22)/a²
+                  + 162x² G11²/a^4 + 54 G11³/a^6.
+
+For T = 10^18 the exact integer sums B_s = sum_(n=1)^1024 floor(T/n^s) are
+
+  s       B_s
+  3       1202056426787869505
+  5       1036927755143142483
+  7       1008349277381922586
+
+Use B_s/T and (B_s+1024)/T as endpoints. Substitute the lower x and
+upper y in 3x³-5y. In the energy upper bound use lower x,y in the
+subtracted term and upper endpoints in every positive term. This gives
+3x³-5y > 26/1000 and E_a-E_(0,a) < 93/1000 by integer comparison.
+Since 93/(1000*2047) < (7/1000)², (4) proves
+
+  3 zeta(3)³ - 5 zeta(5) > 19/1000.
+
+4. A uniform estimate below any prescribed vanishing order
+-----------------------------------------------------------
+
+If h >= H > r >= 0, then at every a >= 2,
+
+  sum_(j=0)^r w_j(a) <= H! b_a^(H-r) / (r! ((H-r)!)²).               (6)
+
+In particular h >= H implies w_0(a) <= b_a^H/H!. Every singular
+relation satisfies w_0(a) + w_1(a) <= 1/a². These bounds are uniform
+in the polynomial, its degree and the block.
+
+Proof. Give entire functions of l = |I| complex variables the squared
+norm pi^(-l) integral |F(x)|² exp(-||x||²) dx over C^l. Parseval on
+coordinate circles followed by radial integration gives orthogonal
+monomials of squared norm alpha!. Thus ||Q||² = E_a. For real y,
+
+  (T_y Q)(x) = exp(-y.x - ||y||²/2) Q(x+y)
+
+preserves the norm by translation of the Gaussian integral. A real
+orthogonal change of coordinates takes t from §3 to u e_1, u = ||t||,
+and preserves each homogeneous norm. If u = 0 the assertion is immediate.
+Otherwise F_s = T_((u-s)e_1) Q, 0 <= s <= u, starts with all degrees
+below H absent, ends at Q, and satisfies
+
+  dF_s/ds = (x_1 - partial_1) F_s.
+
+Let Pi_j project to degrees <= j and f_j(s) = ||Pi_j F_s||. On this
+finite space the compression of x_1 - partial_1 is skew-adjoint by
+the monomial norms. Only differentiation of degree j+1 enters from
+outside, with norm at most sqrt(j+1) times that component's norm.
+Variation of constants for this finite system gives, for j < H,
+
+  f_j(s) <= sqrt(j+1) integral_0^s f_(j+1)(v) dv.
+
+Iterate from r to H with f_H <= sqrt(E_a). Squaring at s = u gives
+(6) because u² <= b_a. This proof uses finite projections throughout.
+
+5. Rational residues and an unconditional RR comparison
+--------------------------------------------------------
+
+For n >= 2 let b(n) = [3/(n arcsin² sqrt(3/(n+1)))]^6. This central
+lattice weight is positive, bounded and 1 + O(n^(-2)), by expansion
+of arcsin² sqrt(x) = x + x²/3 + O(x³). It differs from b_a in (1).
+Write Lambda for the von Mangoldt function. Initially on Re s > 1 set
+
+  D(s) = -zeta'(s)/zeta(s) = sum_(n>=2) Lambda(n) n^(-s),
+  F_(P,r)(s) = sum_(n>=2) Lambda(n) b(n) w_r(n) n^(-s).
+
+By (3), F_(P,r) = epsilon_r D + H_(P,r), with H_(P,r) absolutely
+convergent on Re s > -1. For the polynomial in a formal variable T,
+
+  Res_(s=1)   sum_(r=0)^d T^r F_(P,r)(s) = T^h,
+  Res_(s=rho) sum_(r=0)^d T^r F_(P,r)(s) = -m_rho T^h,                (7)
+
+at every nontrivial zero rho of multiplicity m_rho. The residue at 1
+is multiplicative in nonzero polynomials, since their first surviving
+homogeneous terms multiply in a polynomial domain. Any factor A with
+A(Z) != 0 therefore preserves it.
+
+Use the RR disk coordinate and reference sequence
+
+  s(z) = (3+2z)/(1-z),       B(z) = (s(z)-1)/s(z),
+  u_n = [z^n] B(z) D(s(z)),  S_N = sum_(0<=n<N) u_n²,
+  c_(r,n) = [z^n] B(z) F_(P,r)(s(z)).
+
+The coefficients are real Taylor coefficients at zero. The disk maps
+onto Re s > 1/2, and |B| <= 1 there. A weight L(n) = R +
+O(n^(-1)(1+log n)^C) has RR coefficients
+
+  A_n(L) = [z^n] B(z) sum_(a>=2) Lambda(a) L(a) a^(-s(z)),
+  A(L) = R u + e,       e in ℓ².                                      (8)
+
+Indeed the difference series after subtracting R D is bounded on this
+half-plane by an absolutely summable majorant. Parseval on circles of
+radius tending to 1 gives the assertion, uniformly for a common majorant.
+
+CORRECTION: For normalization by S_N only divergence is needed. It
+holds unconditionally. We have u_0 = (2/3)D(3) > 0. If u were in ℓ²,
+its Taylor series would be holomorphic throughout the disk with
+absolute value <= ||u||_2 / sqrt(1-|z|²). By uniqueness it agrees
+meromorphically with B D(s(z)). The pole at s = 1 is canceled, but a
+nontrivial zero with real part > 1/2 would still give an interior pole.
+If none exists, symmetry and existence give a zero on the critical line.
+Its finite ordinate maps to a point w on the circle, w != 1. There
+B is nonzero and s'(w) != 0. The simple pole of the logarithmic
+derivative gives growth of order (1-r)^(-1) at rw as r tends to 1,
+contradicting the displayed bound. Hence S_N tends to infinity.
+
+Apply (8) to b w_r. Cauchy–Schwarz gives
+
+  sum_(n<N) c_(r,n) u_n / S_N = epsilon_r + O_P(S_N^(-1/2)).           (9)
+
+No assertion about a finite limit of S_N/N is required. In particular
+this argument does not infer a linear growth rate from QQRH.
+
+6. The original directional problem and the coefficient field
+--------------------------------------------------------------
+
+The field must be fixed before testing descent. Put K = Q(Z_i : all i).
+For binary codes with digits c_l in {1,2}, l >= 1, use
+
+  q_l^* = 2^(3^(l+1)) + 1,       W_c(n) = 1 + sum_(l>=1) c_l n^(-2l)/q_l^*,
+  Y_i(c) = sum_(n>=1) W_c(n) f_i(n),
+  U_i(c) = sum_(n>=2) Lambda(n) W_c(n) f_i(n),
+  V_i(c) = log(2) sum_(l>=1) b(2^l) W_c(2^l) f_i(2^l).
+
+There exists a perfect set C of codes with all Y,U,V coordinates,
+indexed by their distinct labels and codes in C, jointly algebraically
+independent over K. In particular for
+
+  F = K(Y_i(c), U_i(c) : all i, c in C)
+
+and any fixed c in C, all V_i(c) are algebraically independent over F.
+This holds for the selected field. Enlarging F by arbitrary real
+constants can destroy the conclusion.
+
+Proof of selection. On a finite list of distinct labels at one code,
+write the vector as J(c) = sum_n p_n W_c(n) with sum ||p_n|| finite.
+The rows span the full space. Integers with at least two distinct
+prime divisors isolate Y, odd primes then isolate U, and powers of
+two isolate V. In each step use the leading-term argument of §2,
+dividing out the common nonzero row factor.
+
+Any nonzero polynomial H with complex coefficients has at most
+countably many zeros along J. Otherwise choose a counterexample of
+least degree. A nonzero partial derivative has at most countably many
+zeros there by minimality. Isolated zeros are countable in this
+second-countable space. Choose a nonisolated zero c with g = grad H(J(c))
+nonzero and let n_* be least with g.p_(n_*) != 0. At zeros c' tending
+to c let j be the first differing digit. For Delta = J(c') - J(c),
+
+  g.Delta = (c'_j-c_j) n_*^(-2j) (g.p_(n_*) + o(1)) / q_j^*.
+
+For this digit use dominated convergence. The remaining projected tail
+is O(n_*^(-2j)/q_(j+1)^*). Since ||Delta|| = O(1/q_j^*) and
+n_*^(2j)/q_j^* tends to 0, the quadratic Taylor remainder cannot cancel
+the leading term. This contradicts H(J(c')) = H(J(c)).
+
+K is countable. For each nonzero polynomial over K on finitely many
+code blocks, the vanishing set is closed and nowhere dense. In any
+product of open cylinders, choose each code successively to keep a
+nonzero coefficient polynomial alive, using the countable-exception
+result. Enumerate these tests, split each current cylinder into two
+disjoint subcylinders at each level, and shrink them to avoid the
+first finitely many tests on all tuples of distinct current cylinders.
+This is possible by openness and density for each of the finitely many
+requirements. Let diameters tend to zero and include the first j tests
+at level j. Distinct limiting codes eventually lie in distinct cylinders,
+giving the asserted perfect set. Clearing denominators now gives the
+claim over F.
+
+Fix c in C and write v_i^[j] = V_(k+j,m)(c) for i = (k,m), j = 0,1.
+For p = P(Z), g = grad P(Z) set
+
+  h_j = g.v^[j],    q_j = 1/(1+h_j²),   R_j(P) = 1_(p=0) q_j.
+
+Use ordinary truncations through a here, distinct from z_a in §2,
+
+  Zhat_i(a) = sum_(n<=a) f_i(n),         y_± = Zhat(a) ± v^[j]/sqrt(a),
+  f(t) = 1/(1+t²) in the following scalar formulas,
+  L_(P,j)(a) = b(a) [f(sqrt(a) P(y_+)) + f(sqrt(a) P(y_-))]/2,
+  A^[j](P) = A(L_(P,j)).
+
+On a fixed block the truncation error is O(a^(-2)(1+log a)^M), where M
+is the largest derivative order. If p != 0 the weight is O_P(a^(-1)).
+If p = 0, with H_P the Hessian at Z and v = v^[j],
+
+  sqrt(a) P(y_±) = ±h_j + v^t H_P v/(2 sqrt(a))
+                   + O_P(a^(-1)(1+log a)^(2M)).
+
+Evenness of f cancels the first correction in the average. Thus (8)
+gives A^[j](P) = R_j(P) u modulo ℓ². Considering h = 0,1,>=2 gives
+
+  R_j(P) = 1 - epsilon_0 - (1-q_j) epsilon_1.                          (10)
+
+A dependence over a field means a nonzero pair of its scalars whose
+combination of A^[0], A^[1] lies in ℓ². Because u is outside ℓ², this
+is precisely a null vector for the residue row. A real pair always
+exists for one row. For p = 0 the product rule gives grad(AP)(Z) =
+A(Z)g. With x_k = zeta(2k+3), P_k = X_(k,0)P and a_j = h_j², the
+two residue rows for P and P_k have determinant
+
+  (1-x_k²)(a_1-a_0) / [(1+a_0)(1+a_1)(1+x_k² a_0)(1+x_k² a_1)].
+
+Since x_k > 1, a shared real null vector forces a_0 = a_1 and then
+(1,-1) works. When p != 0 both rows vanish. At a regular relation
+the two coefficient rows of h_0,h_1 are linearly independent over F.
+Indeed a dependence would give
+  (alpha + beta T) sum_k g_(k,m) T^k = 0
+for every m, and some second factor is nonzero. Extending the two
+rows to a basis shows that h_0,h_1 are algebraically independent over
+F. Hence (1+h_1²)/(1+h_0²) is transcendental over F by clearing
+denominators. The first row then has no F-valued null vector. Thus
+
+  F-dependence for P  iff  one real pair works for P and P_k
+                      iff  (1,-1) works for P  iff  h != 1.            (11)
+
+Any fixed rational multiplier with square different from 1 and nonzero
+also suffices for this shared-pair test. The moving multiplier in §7
+quantifies the determinant as x_k tends to 1.
+
+7. The BR determinant on the diagonal and rational rank
+-------------------------------------------------------
+
+For N >= 1 and k >= 0 put
+
+  D_(N,k)(P) = 4^k / S_N sum_(n<N)
+    [ A_n^[0](P) A_n^[1](P_k) - A_n^[1](P) A_n^[0](P_k) ].
+
+Uniformly in k for fixed P,I,c,
+
+  D_(N,k)(P) = epsilon_1 q_0 q_1 (q_1-q_0)/4
+               + O_(P,I,c)(S_N^(-1/2) + (4/9)^k).                     (12)
+
+Proof. Set delta_k = 4^(-k), t_k = 4^k(x_k-1). The n = 2 term gives
+t_k = 1/8 + O((4/9)^k), since (2/n)^(2k) <= (4/9)^k for n >= 3.
+For the growing coordinate use the same truncation as in §6,
+
+  X_(k,0)(y_±) = 1 + delta_k d_±,
+  d_± = t_k + O(a^(-2)) ± a^(-1/2) w_(k,j),     w_(k,j) = 4^k v_(k,0)^[j].
+
+Indeed 4^k sum_(n>a) n^(-2k-3) <= sum_(n>a) n^(-3), and w_(k,j)
+is uniformly bounded by the dyadic series with (2/2^l)^(2k) <= 1.
+Put Q_± = sqrt(a) P(y_±) and use the smooth difference quotient
+
+  H_delta(Q,d) = [f((1+delta d)Q)-f(Q)]/delta
+               = integral_0^1 d Q f'((1+r delta d)Q) dr.
+
+Its first two derivatives in Q,d are bounded on compact sets uniformly
+for 0 <= delta <= 1. At p = 0 expand at (±h_j,t_k). The Q correction
+in §6 is common to both signs, while the d correction changes sign.
+Since H_delta is even in Q, both first-order terms cancel on averaging.
+At p != 0, |Q_±| is of order sqrt(a) for large a and
+1+r delta_k d_± >= 1/2 there uniformly. Decay of f' gives O_P(a^(-1)).
+Compact bounds cover the finitely many remaining sites. Including b(a),
+
+  4^k [L_(P_k,j)(a)-L_(P,j)(a)] = d_(k,j) + O_(P,I,c)(a^(-1)(1+log a)^(2M)),
+  d_(k,j) = 4^k [R_j(P_k)-R_j(P)].
+
+The error majorant is independent of k. Thus (8) applies to the scaled
+difference with uniformly bounded ℓ² error. At p = 0 the second row in
+§6 and 4^k(x_k²-1) = 1/4 + O((4/9)^k) give, writing R_j = R_j(P),
+
+  d_(k,j) = -R_j(1-R_j)/4 + O_(P,I,c)((4/9)^k).
+
+This also holds for p != 0 because both residues vanish. Subtract the
+first row from the second before estimating the determinant. By
+Cauchy–Schwarz its normalized value is R_0 d_(k,1) - R_1 d_(k,0) up to
+O_(P,I,c)(S_N^(-1/2)). The main term is R_0 R_1 (R_1-R_0)/4 up to
+O_(P,I,c)((4/9)^k). Now apply (10). This proves (12), including k = N.
+The factor 4^k is necessary for this nonzero limiting signal when h = 1.
+
+Here is a precise rational rank consequence. Denote the limit along
+k = N by Delta(P). For rational A define the linear functional in A
+
+  C_P(A) = 4 Delta(P) A(Z).
+
+This is a scalar multiple of evaluation. In general Delta(AP) has a
+different dependence on A. Under the explicit input
+
+  CX_BR: dim_Q span_Q {1, zeta(3), zeta(5), ...} = infinity,
+
+the values C_P(X_(k,0)) on every tail have rational rank zero for h != 1
+and infinite rank for h = 1. Indeed a finite prefix and 1 cost only finite
+rank, and multiplication by a fixed nonzero real is Q-linear and injective.
+The same dichotomy holds with centered multipliers
+8*4^k (X_(k,0)-1)-1 since each x_k is recovered by a rational affine
+change. The dichotomy does not bound the rank.
+
+A genuine family of finite successes follows from CX_BR. Fix an old
+finite support and degree bound. Values of its monomials through that
+degree span a finite-dimensional Q-space. Arbitrarily late x_k lie
+outside it. For each such k, every rational a' != 0 and every Q on
+the old support within the bound give a nonrelation a' X_(k,0) + Q.
+Each passes (5) eventually and both its original residues vanish.
+The start of the passing range may depend on the polynomial.
+
+8. Geometric convergence from positive finite RR moments
+--------------------------------------------------------
+
+For N >= 1 use only the sites 2 <= n <= 3^N. Define
+
+  W_N(n) = Lambda(n) b(n) n^(-3) (log n)^N,
+  Avg_N(w) = sum W_N(n) w(n) / sum W_N(n)   on this range.              (13)
+
+The denominator is positive. For fixed P and each r we have
+
+  Avg_N(w_r) = epsilon_r + O_P(2^(-N)).                               (14)
+
+For s = 2,3,5 put M_N(s) = sum_(n>=2) Lambda(n) n^(-s) (log n)^N.
+Then M_N(s)/N! = [t^N] D(s-t). Subtract 1/(s-1-t). The result is
+holomorphic on a neighborhood of the closed disk |t| <= s-1 because
+the only point on it outside Re(s-t) > 1 is t = s-1 and the pole
+there is removed. Cauchy estimates on a slightly larger disk yield
+
+  M_N(s) ~ N!/(s-1)^(N+1).
+
+The b correction in the denominator of (13) costs O(M_N(5)).
+Truncation costs O(3^(-N) M_N(2)), hence the denominator is asymptotic
+to M_N(3). By (3), subtracting epsilon_r times that same truncated
+denominator from the numerator costs O_P(M_N(5)). Division proves (14).
+
+To recover the moment from RR, set L = 0 outside the finite range and
+substitute s = 3-t, z = -t/(5-t) in (8). This gives
+
+  sum_a Lambda(a) L(a) a^(-3) (log a)^N / N!
+   = [t^N] (3-t)/(2-t) sum_(n=0)^N A_n(L) (-t/(5-t))^n.
+
+Taking L = b w_r and L = b on the range shows that (13) is a ratio
+of two rational linear combinations of the first N+1 RR coefficients
+of the respective truncated inputs. These inputs involve finite real
+calculations. No uniform bound on their complexity in P is asserted.
+
+9. Equivalent tests, evidence and the open endpoint
+---------------------------------------------------
+
+For each fixed nonzero P, (11), (12) and (14) give the equivalence
+
+  F-dependence in §6
+  iff lim_N D_(N,N)(P) = 0
+  iff epsilon_1 = 0
+  iff Avg_N(w_1) < 1/2 for arbitrarily large N.
+
+A singular relation passes the last test. Indeed (6) with H = 2
+makes w_1(a) <= 1/a² at every site. For h = 1, (14) eventually forces
+failure, but gives no uniform starting index. An isolated pass in this
+test carries no nonvanishing guarantee from the argument.
+
+Universally, if any rational polynomial relation exists, choose one
+of least total degree. A nonzero partial derivative exists in
+characteristic zero. It has smaller degree and cannot vanish at Z
+by minimality. Hence that relation has h = 1. Conversely h = 1
+already gives a relation. It follows that
+
+  OZDI
+  iff for every P, arbitrarily large N have Avg_N(w_1) < 1/2
+  iff for every P, the original RR pair admits descent to F
+  iff for every P, some integer a >= 2 satisfies 2 a² E_(0,a) > E_a.   (15)
+
+The final equivalence follows separately from (3)–(5). It holds
+polynomial by polynomial for nonvanishing. There is also a one-pass
+averaged test. Any relation satisfies, for every N,
+
+  Avg_N(w_0) <= (1/2) Avg_N(n -> n^(-2))
+
+by (4). A strict reverse inequality suffices to exclude a relation.
+Every nonrelation eventually achieves it by (14) and n >= 2.
+
+WX-PNT-DAI-01 remains open. Derive one universal arithmetic condition
+in (15) from independent inputs. The analytic estimates also hold for
+real coefficients. For instance X_(0,0) - zeta(3) has h = 1 over the
+enlarged field and satisfies them. The rational restriction must enter
+a proof of the universal assertion. Neither an identification of the
+residues nor the existence of independent BR multipliers proves it.
+
+Evidence boundary. See secondgen/P_NATIVE_IDENTIFIED_B-TIER.txt at
+repository snapshot f97bfac86762322657592c54398cc6f8f708fb9c.
+It records the following native work passes on leaner-e-01 for
++PreLean.Spine.Admission.PAHVRPNT:leanArts, listed by source commit.
+
+  e65965e159894200dd2d9bc58d95bc02a6a422ea  Cofinal finite inequalities
+  c7378f1fcb152cd03f944bf705ea9594fd77fa1a  Multiplication and response rank
+  48c2494206568650d877cffa71229e5e7102fdd8  Centered finite responses and local rank
+  c1e05c8d25577baaad0604f955b6169f42022ede  Independent centered values and trace criteria
+
+The rank input CX_BR remains external to those conditional deductions.
+The universal return of null traces to the preceding rational span
+remains open in that register. These passes concern their cited sources
+only. No new Lean check, CI submission or certification is claimed here.
+The parent retains WX-PNT-DAI-02 and WX-PNT-DAI-03 outside this file.
+
+Remaining WX endpoints: 1
