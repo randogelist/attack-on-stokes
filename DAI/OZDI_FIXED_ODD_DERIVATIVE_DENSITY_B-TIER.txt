@@ -6,7 +6,8 @@ PAPER: DAI/OZDI_FIXED_ODD_DERIVATIVE_DENSITY.md
 SOURCE: OZDI_asym/OZDI_asym/FixedOdd.lean
 OPTIONAL TARGET: +OZDI_asym.FixedOdd:leanArts
 ENDPOINT: Secondgen.Admission.OZDI_FIXED_ODD_DERIVATIVE_DENSITY
-STATUS: Elementary Lean root passed its native work check. Other results on paper.
+SHARP ENDPOINT: Secondgen.Admission.OZDI_FIXED_ODD_DERIVATIVE_DENSITY_SHARP
+STATUS: Both elementary roots passed native work checks. See sections 6 and 7.
 
 1. Scope and definitions
 ========================
@@ -23,7 +24,7 @@ basis. Degree means total degree unless a variable is specified. The
 argument s stays fixed as n increases. A failure at n is counted once,
 even if several different polynomials fail. All logs are natural.
 
-The elementary source concerns s = 3 and J = 1. Its quantified margin is
+The first elementary root concerns s = 3 and J = 1. Its quantified margin is
 
   n >= 20, P in Z[X,Y], 1 <= deg P <= D_n, H(P) <= n/4
      ==> |P(zeta^(n)(3), zeta^(n+1)(3))| > (2/5) n! / 2^(n+1).
@@ -99,7 +100,7 @@ BX-FO-04   Uniform failure density, (1b).
   ../FixedOdd.lean packages the tail, the finite bound and the limit.
   This proof is independent of the longer expansions below.
 
-4. Paper results beyond the elementary Lean source
+4. Further results including the sharp height bound
 ==================================================
 
 BX-FO-05   Two derivatives at any fixed odd s >= 3, (1).
@@ -165,9 +166,9 @@ BX-FO-10   Sharp asymptotic height coefficient for the margin, (1e).
 
 The local paper count covers BX-FO-01 through BX-FO-10. The longer
 saddle, formal-series and discrepancy arguments merit independent review.
-Only BX-FO-01 through BX-FO-04 have a native work pass. The optional target
-leaves the default core unchanged. Native work checks apply only to the
-specific roots and sources recorded below. A work check alone provides
+BX-FO-01 through BX-FO-04 and the sharp margin and optimality in BX-FO-10
+have native work passes. The optional roots leave the default core unchanged.
+Native work checks apply only to the specific roots and sources recorded below. A work check alone provides
 no separate kernel audit, certification or database admission.
 
 The stronger numerical question would require passing all nonzero
@@ -200,8 +201,75 @@ both occurrences in the root. The degree, height and margin are unchanged.
 
 The last build passed for the elementary pair and its window limit.
 This covers BX-FO-01 through BX-FO-04 at the recorded source.
-BX-FO-05 through BX-FO-10 remain on paper. No conjectural input
+BX-FO-05 through BX-FO-09 remain on paper. No conjectural input
 is supplied to the root. No independent audit or certification is claimed.
+
+7. Sharp height theorem and optimality
+=====================================
+
+SOURCE: OZDI_asym/OZDI_asym/FixedOddSharp.lean
+OPTIONAL TARGET: +OZDI_asym.FixedOddSharp:leanArts
+ENDPOINT: Secondgen.Admission.OZDI_FIXED_ODD_DERIVATIVE_DENSITY_SHARP
+
+The root imports the previous fixed-argument development without changing
+its statements. The following definitions lie in Secondgen.Admission.FixedOdd.
+
+  ClearsAt n H     For all nonconstant P in Z[X,Y] with degree <= D_n
+                   and height <= H, the norm at the derivative pair
+                   is strictly greater than (2/5) A_n at s = 3.
+  linearHeights C  Real a such that C n (a * n) holds for all large n.
+  sharpFailures    Number of n in (u,u+L] failing ClearsAt n (n/2-1).
+
+The sharp statement (1e) and its optimality split into six parts.
+
+  1. Every n >= 20 satisfies ClearsAt n (n/2 - 1).
+  2. Every positive window contains at most 19 failures, and the
+     supremum of the failure proportion tends to zero.
+  3. At each n = 2m+1 >= 21 the integer test Y + (m+1)X contradicts
+     ClearsAt n ((n+1)/2).
+  4. Every a < 1/2 belongs to linearHeights ClearsAt.
+  5. For every a > 1/2 and every N, there is an odd n >= N for
+     which ClearsAt n (a * n) fails.
+  6. IsLUB (linearHeights ClearsAt) (1/2).
+
+Proof map for BX-FO-10
+  Ratio.lean         Uses the existing moment sandwich at n and n+1.
+                     The bound (n+1)e_n <= 21/300 gives error < 1/16.
+  Cap.lean           D_n >= 2. The monomial weights are <= 1, equal
+                     to X_n, or >= X_n r.
+  Tail.lean          Removing the maximum V leaves a tail with
+                     (r-1) times its norm <= H V. If V = X_n,
+                     all other weights are <= 1. Use r in place
+                     of V in that estimate, with r >= 10.
+  Margin.lean        Integer support and the ratio bound give at least
+                     (7/16) X_n, strictly greater than (2/5) A_n.
+  Signs.lean         Restores the sign (-1)^n by series uniqueness.
+  Witness.lean       Proves the degree, coefficient bound and evaluation
+                     formula for the explicit two-term test.
+  Optimal.lean       Applies monotonicity in height and arbitrarily
+                     large odd orders to the least-upper-bound claim.
+  FixedOddSharp.lean Specializes the threshold and proves the window limit.
+
+Optimality is for the absolute margin (2/5) A_n at this degree cap.
+The statement leaves the boundary slope 1/2 undecided. The separate
+little-o estimate for A_n/n in section 2.4 remains a paper calculation.
+No conjectural inputs are assumed by this root.
+
+Native work checks for +OZDI_asym.FixedOddSharp:leanArts
+Lean 4.33.0 on leaner-e-01, build phase
+
+  ozdi-fixed-odd-sharp-09dd0ae70c-e01  FINISHED  exit 0  attempt 1
+    Source   09dd0ae70ceaf7d5e6f1ac29df4fd913ffbb3b78
+    Request  https://github.com/randogelist/test/blob/9c5d137bdaeb1c5eb98534d72c70a9c7fd827cea/requests/ozdi-fixed-odd-sharp-09dd0ae70c-e01.json
+    Result   https://github.com/randogelist/test/actions/runs/50438731787/job/155629658739
+
+All eight modules built in the first submission. Witness.lean produced
+linter suggestions for redundant proof steps and a simp argument.
+The source is preserved at the passing commit.
+
+The passing build covers the strengthened pair and its optimality for
+the stated absolute margin. No separate audit or final certification
+is claimed.
 
 A-Tierability ready
 Remaining WX endpoints: 0

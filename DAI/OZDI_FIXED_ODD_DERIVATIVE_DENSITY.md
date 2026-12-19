@@ -2,9 +2,9 @@
 
 **OZDI_FIXED_ODD_DERIVATIVE_DENSITY** · 19 December 2026
 
-[B-Tier register](OZDI_FIXED_ODD_DERIVATIVE_DENSITY_B-TIER.txt) · [Elementary Lean source](../OZDI_asym/OZDI_asym/FixedOdd.lean)
+[B-Tier register](OZDI_FIXED_ODD_DERIVATIVE_DENSITY_B-TIER.txt) · [Elementary Lean source](../OZDI_asym/OZDI_asym/FixedOdd.lean) · [Sharp Lean source](../OZDI_asym/OZDI_asym/FixedOddSharp.lean)
 
-The elementary Lean theorem covers equations (1a) and (1b) at $s=3$. Section 2.4 raises the height to $n/2-1$ on paper and shows that any coefficient above $1/2$ fails for the same margin. The full argument for arbitrary fixed blocks appears in §§3–6.
+The elementary Lean theorem covers equations (1a) and (1b) at $s=3$. The second Lean theorem in §2.4 raises the height to $n/2-1$ and shows that every linear height slope above $1/2$ fails for the same margin. The full argument for arbitrary fixed blocks appears in §§3–6.
 
 ## 1. Statement
 
@@ -160,7 +160,7 @@ $$
  \boxed{\quad n\ge20,\quad 1\le\deg P\le D_n,\quad H(P)\le n/2-1
  \ \Longrightarrow\ |P(u_n,v_n)|>2A_n/5,\quad P\in\mathbb Z[X,Y].\quad} \tag{1e}
 $$
-This strengthens the height on paper. The Lean endpoint retains $n/4$.
+The [sharp Lean source](https://github.com/randogelist/attack-on-stokes/blob/09dd0ae70ceaf7d5e6f1ac29df4fd913ffbb3b78/OZDI_asym/OZDI_asym/FixedOddSharp.lean) passed a [native work check](https://github.com/randogelist/test/actions/runs/50438731787/job/155629658739) on worker 1. The endpoint `Secondgen.Admission.OZDI_FIXED_ODD_DERIVATIVE_DENSITY_SHARP` covers (1e), the same uniform window limit as in (1b), the explicit odd-order obstruction, both strict slope implications and the least upper bound.
 
 Set $e_n=16(2/3)^{n+1}$. Section 2.1 gives $|X_n/A_n-1|\le e_n$. Here $e_{20}<1/300$ and $(n+1)e_n$ decreases for $n\ge20$. Thus
 $$
@@ -184,7 +184,7 @@ $$
  |P_n(u_n,v_n)|=X_n\left|r_n-\frac{n+1}{2}\right|
  < X_n/16<2A_n/5 .
 $$
-The ratio estimate also gives $|P_n(u_n,v_n)|=O(n e_n A_n)=o(A_n/n)$. Thus $1/2$ is the supremum of constants $\lambda$ for which the margin in (1a) holds eventually at all heights $H\le\lambda n$ with the same degree cap. Every $\lambda<1/2$ follows from (1e) and every $\lambda>1/2$ fails along the odd orders. The boundary $\lambda=1/2$ is left undecided. The example establishes a small value, without asserting a zero.
+The additional estimate on paper gives $|P_n(u_n,v_n)|=O(n e_n A_n)=o(A_n/n)$. Thus $1/2$ is the supremum of constants $\lambda$ for which the margin in (1a) holds eventually at all heights $H\le\lambda n$ with the same degree cap. Every $\lambda<1/2$ follows from (1e) and every $\lambda>1/2$ fails along the odd orders. The boundary $\lambda=1/2$ is left undecided. The example establishes a small value, without asserting a zero.
 
 ### 2.5. Why larger blocks need an additional argument
 
