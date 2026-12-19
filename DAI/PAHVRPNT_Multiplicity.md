@@ -2,7 +2,7 @@
 
 *19 December 2026 · Research notes on the P-functional and AHVRPNT*
 
-[Arbitrary shifts](PAHVRPNT_Arbitrary_Shifts.md) · **Multiplicity** · [Subexponential growth](PAHVRPNT_Subexponential_Growth.md)
+[Arbitrary shifts](PAHVRPNT_Arbitrary_Shifts.md) · **Multiplicity** · [Subexponential growth](PAHVRPNT_Subexponential_Growth.md) · [RH-type admission](PAHVRPNT_RH_Admission.md)
 
 The family of PAHVRPNT tangents determines the full order of vanishing of any fixed nonzero polynomial at the odd-zeta jets. Evaluate the polynomial at two step sizes along the same tangent. Their ratio tends to $1$ at a nonzero value, $2$ at a simple zero and $2^h$ at a zero of order $h$. The arithmetic proof below uses no spectral hypothesis. OZDI denotes algebraic independence of all the odd-zeta jets over $\mathbb Q$. Whether all nonzero rational polynomials give the first case remains open.
 

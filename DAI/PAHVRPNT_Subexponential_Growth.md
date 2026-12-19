@@ -2,7 +2,7 @@
 
 *19 December 2026 · Research notes on the P-functional and AHVRPNT*
 
-[Arbitrary shifts](PAHVRPNT_Arbitrary_Shifts.md) · [Multiplicity](PAHVRPNT_Multiplicity.md) · **Subexponential growth**
+[Arbitrary shifts](PAHVRPNT_Arbitrary_Shifts.md) · [Multiplicity](PAHVRPNT_Multiplicity.md) · **Subexponential growth** · [RH-type admission](PAHVRPNT_RH_Admission.md)
 
 OZDI asks whether all derivatives of the zeta function at the odd integers $3,5,7,\ldots$, including order zero, are jointly algebraically independent over $\mathbb Q$. Section 1 reduces this question to one scalar growth estimate. Section 3 uses the PAHVRPNT tangent to recover the exact order of a zero. Both are on-paper results. The subexponential upper bound for the full odd-zeta family remains open.
 

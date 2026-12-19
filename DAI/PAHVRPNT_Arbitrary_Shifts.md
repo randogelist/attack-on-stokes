@@ -2,7 +2,7 @@
 
 *19 December 2026 · Research notes on the P-functional and AHVRPNT*
 
-**Arbitrary shifts** · [Multiplicity](PAHVRPNT_Multiplicity.md) · [Subexponential growth](PAHVRPNT_Subexponential_Growth.md)
+**Arbitrary shifts** · [Multiplicity](PAHVRPNT_Multiplicity.md) · [Subexponential growth](PAHVRPNT_Subexponential_Growth.md) · [RH-type admission](PAHVRPNT_RH_Admission.md)
 
 **Result.** Fix a nonempty finite set of $d$ odd-zeta derivative coordinates. Once the first shift is sufficiently large, **every** choice of $d$ distinct positive even shifts determines the entire gradient. The gaps may grow without bound. The same threshold works for all arithmetic cutoffs containing the last independent coefficient row. The error from using the cutoff inverse on the full moments decreases geometrically with the first shift, even when the gaps are large.
 

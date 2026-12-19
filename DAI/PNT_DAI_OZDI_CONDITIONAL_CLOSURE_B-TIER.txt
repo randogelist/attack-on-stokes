@@ -6068,3 +6068,175 @@ No Lean source, worker request, CI run, native receipt, or evidence
 promotion is claimed.
 
 Remaining WX endpoints: 3
+
+69. PAHVRPNT RATIONAL RANK, BINOMIAL GROWTH AND RH-TYPE ADMISSION
+================================================================================
+
+19 December 2026 | B-Tier | PNT_DAI_OZDI_CONDITIONAL_CLOSURE
+Proofs, finite estimates and source references: DAI/PAHVRPNT_RH_Admission.md
+Related notes: DAI/PAHVRPNT_Arbitrary_Shifts.md, DAI/PAHVRPNT_Multiplicity.md
+and DAI/PAHVRPNT_Subexponential_Growth.md.
+
+69.1 Endpoint and dependency index
+
+AX  Product rule, absolute convergence, unique factorization, Rouché's
+    theorem and the argument principle. Ball–Rivoal supplies unbounded
+    rational rank of the odd-zeta values with 1 in 69.2 only.
+BX  PAHVRPNT_RELATION_RESPONSE_RANK       69.2, using 69.3
+BX  PAHVRPNT_BINOMIAL_GROWTH_AND_POLES    69.3, using prime separation
+BX  PAHVRPNT_BINOMIAL_MULTIPLICITY       69.4, using prime products
+BX  PAHVRPNT_RECIPROCAL_ZERO_COUNT       69.5, using 69.4
+BX  PAHVRPNT_LI2_IFF_OZDI                69.6, using 69.4–69.5
+BX  PAHVRPNT_FINITE_RATIONAL_VERSION     69.7, using 69.4–69.6
+
+BX here means a paper derivation awaiting Lean verification. In
+particular, the equivalence has this status, while the universal sign
+bound is open. CX_PAHVRPNT_RH names the proposed equivalent assumption
+in 69.6. It is not being added as an independent input to the parent.
+
+Throughout, Z_(k,m)=zeta^(m)(2k+3), k,m>=0. OZDI is joint algebraic
+independence of these numerical jets over Q. For a finite coordinate
+set I containing the variables of P, define
+  a_n(k,m) = Lambda(n) n^(-2k-3) (-log n)^m, n>=2,
+  V_r = sum_(n>=2) a_n n^(-2r), r>=0,
+  b_n(P) = grad P(Z) . a_n,   M_P(2r) = grad P(Z) . V_r.
+The bounds Lambda(n)<=log n and 2k+3>=3 give sum ||a_n||<infinity.
+V_r denotes a vector here. M_P(2r) is the scalar Mangoldt response.
+
+69.2 Cofinal witnesses
+
+For P in the rational relation ideal I_Z and arbitrary polynomial A
+over Q, the product rule gives M_(AP)(2r)=A(Z) M_P(2r). The coordinate
+set may be enlarged. If c=M_P(2r) is nonzero, every jet is recovered
+from M_(X_i P)(2r)/c. A single irrational value x gives independent
+responses c,cx over Q. A transcendental x gives the independent family
+c x^j for j>=0. Cofinality lets x be chosen beyond any finite prefix.
+
+Let W_r be the Q-span of M_P(2r) for ALL P in I_Z at the same shift.
+If W_r contains a nonzero c, it contains c times the whole rational
+span of 1 and the odd-zeta values. Ball–Rivoal makes this infinite
+dimensional, even after discarding a finite prefix of values. Hence
+dim_Q W_r is either zero or infinite. Under dependence a nonzero
+relation of least total degree has nonzero gradient. An occurring
+variable gives a nonzero partial of smaller degree in characteristic
+zero, and that partial cannot vanish at Z by minimality. By 69.3 the
+response is eventually nonzero. Thus
+  OZDI iff dim_Q W_r is finite for arbitrarily large r.
+A bound on complex dimension does not give the needed rational bound.
+
+69.3 Binomial growth and the open unit disk
+
+The prime rows span. For a nonzero covector choose the least active k,
+then the largest active m there. Dividing its value at a prime p by
+(log p) p^(-2k-3) (-log p)^m leaves that nonzero component in the
+limit. Thus if grad P(Z) is nonzero, q=min{n:b_n(P)!=0} exists and
+is a prime power. Define
+  B_P(N) = sum_(r=0)^N binom(N,r) M_P(2r)
+         = sum_(n>=2) b_n(P) (1+n^(-2))^N.
+The binomial transform and its inverse are rational and preserve the
+span of each finite prefix. Absolute summability bounds the two tails:
+  M_P(2r) = b_q(P) q^(-2r) + O_P((q+1)^(-2r)),
+  B_P(N)  = b_q(P) (1+q^(-2))^N + O_P((1+(q+1)^(-2))^N).
+The limit log(1+|B_P(N)|)/N is log(1+q^(-2)) for nonzero gradient
+and zero otherwise. For |z|<4/5 the generating series equals
+  sum_(n>=2) b_n(P) / (1-(1+n^(-2))z).
+It continues meromorphically to |z|<1 because on compact subsets the
+tail denominators converge uniformly to 1-z. The poles are distinct
+and occur exactly at n^2/(n^2+1) for surviving b_n(P).
+
+By minimality as in 69.2, OZDI is equivalent both to zero logarithmic
+rate for every relation and to full open-disk holomorphy for every
+relation. This binomial sum differs from the capped enumeration G_N
+in PAHVRPNT_Subexponential_Growth.md and the support-normalized single
+response in secondgen/PreLean/Spine/Admission/PAHVRSubexponential.lean.
+
+69.4 Binomial average of the polynomial
+
+Fix nonconstant P over Q. Write d=deg P, D=4d, delta=2^(-N) and
+h=ord_Z P. Expand P(Z+X)=sum_(j=h)^d T_j(X,...,X) with symmetric
+multilinear forms and the usual constant convention. Put
+  F_N(w)=2^(-N) sum_(r=0)^N binom(N,r) P(Z+delta (1+Dw) V_r).
+The linear Taylor contribution is 4^(-N) (1+Dw) B_P(N).
+
+For h>=1 the form T_h(V_r,...,V_r) has an absolutely convergent
+expansion sum_n c_n n^(-2r) by grouping products of h indices.
+Spanning supplies primes p_1,...,p_h with nonzero tensor value.
+At their product every factorization into h integers >=2 is a
+permutation of the same primes, even with repetitions. Symmetry
+prevents cancellation. For the least surviving tensor index q,
+the coefficient multiplying (1+Dw)^h in the Taylor expansion is
+  delta^(h+1) sum_n c_n (1+n^(-2))^N
+    ~ c_q delta^(h+1) (1+q^(-2))^N.
+Higher orders are O(delta^(h+1)) on each compact w-set. For h=0
+one simply has F_N -> P(Z)!=0. In every case F_N(0)!=0 eventually
+and F_N(w)/F_N(0) -> (1+Dw)^h coefficientwise.
+
+69.5 Reciprocal completion and exact count
+
+Define Q_N(w)=F_N(w)+w^D F_N(1/w) by polynomial expansion and
+  Xi_(P,N)(s)=s^D Q_N((s-1)/s).
+Even D and reciprocity give Xi(s)=Xi(1-s). Eventually Q_N(1)!=0,
+so Xi has degree D. The normalized Q_N/F_N(0) converges to
+  (1+Dw)^h + w^(D-h)(w+D)^h.
+For h>=1, on |w+1/D|=1/D the first term has modulus 1 and the
+second has modulus at most (2/D)^(D-h)(D+2/D)^h <= (9/16)^h.
+Rouché gives h roots in that disk for large N. Its image under
+s=1/(1-w) is |s-(D+1)/(D+2)|<1/(D+2), inside 2/3<Re s<1.
+Reciprocity gives h reflected roots.
+
+On |w|=1 the real coefficients make w^D F_N(1/w)/F_N(w) unimodular.
+F_N eventually has h zeros inside and none on the circle by 69.4.
+The ratio has winding D-2h. Its argument derivative converges uniformly
+to D-2h Re(Dw/(1+Dw)) >= D-2hD/(D-1)>0. It therefore takes the value
+-1 exactly D-2h times, all simple. These roots map to Re s=1/2.
+This covers h=0 too. Exactly h roots lie in each open half-plane,
+counted with multiplicity.
+
+69.6 Admission and a single Li coefficient
+
+Define lambda_2=sum_(rho) [1-(1-1/rho)^2] over the roots of Xi.
+For large N neither 0 nor 1 is a root. The w-roots are stable under
+reciprocation. The second derivative of log Q_N at zero gives minus
+the sum of their inverse squares. The reversed term first occurs at
+degree >=3d, so
+  lambda_2 = D + F_N''(0)/F_N(0) - (F_N'(0)/F_N(0))^2
+           -> D - D^2 h.
+Put L_(P,N)=D F_N(0)^2 + F_N(0) F_N''(0) - F_N'(0)^2.
+
+CX_PAHVRPNT_RH means that for every nonconstant rational P there
+exist arbitrarily large N for which Xi_(P,N) has degree D and all
+its roots have real part 1/2. For each fixed P the count and sign
+are eventually decisive. Consequently
+  OZDI iff CX_PAHVRPNT_RH
+       iff for every such P, arbitrarily large N have L_(P,N)>=0.
+The cutoff may depend on P. This uses a special family of symmetric
+polynomials. No implication from classical RH or untransformed RR
+coefficient growth to this sign is established.
+
+69.7 Finite rational version and remaining obligations
+
+Use real approximations with base error O(4^(-N)), uniformly bounded
+tangents and binomial mean tangent error O(2^(-N)). Dividing the
+displacement by delta gives mean vector error O(delta) locally in w.
+Each homogeneous polynomial is Lipschitz on the bounded set, so the
+averaged error at order h>=1 is O(delta^(h+1)), negligible in 69.4.
+For h=0 the nonzero limit is unchanged. The resulting polynomials
+satisfy the same eventual count and sign formulas.
+
+The jet series truncated at 4^N gives the base error by comparison
+with sum n^(-2). Tangents through n=N have mean error at most
+  2^(-N) (1+(N+1)^(-2))^N sum_(n>N) ||a_n||.
+Additional rational approximation errors of at most 4^(-N) per base
+coordinate and 2^(-N) per tangent coordinate preserve these estimates.
+The companion note gives a shorter Euler expansion. No single finite
+cutoff certifies the universal sign.
+
+WX-PNT-DAI-01 remains open. Derive the sign or another equivalent
+admission from independent upstream hypotheses. The zero-count and
+growth identities alone supply no such estimate.
+WX-PNT-DAI-02 retains the AHVRPrimeMoments consumer adapter obligation.
+WX-PNT-DAI-03 retains the PrimeRowsIndependent source reconciliation
+and native evidence obligation. These are the existing three items.
+This section adds no Lean verification, worker request or certification.
+
+Remaining WX endpoints: 3
