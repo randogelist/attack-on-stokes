@@ -1,6 +1,6 @@
 # WX-01 / WX-I01 · Hecke zeros at the same Grand point
 
-**Pre-Lean endpoint prepared. The selected supplier remains open.**
+**The conditional cover passed its native check. The selected supplier remains open.**
 The [task](URH_WX_TASKS/WX-01_Hecke_to_Grand.txt) and
 [revision 4, §31](https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4759-L4769)
 require the same type. Write `F` for
@@ -119,9 +119,9 @@ atoms on the axis give zero gaps in both sectors. The other six readout
 inputs hold, but the extra Hecke zero at $1/2$ has no Grand witness.
 This example does not identify the intended selected objects.
 
-**Evidence.** The source baseline is [`f57c96ae7`](https://github.com/randogelist/attack-on-stokes/commit/f57c96ae7f8fc21119781e9c776a0c511d9eca27).
-The prepared target is `OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXHecke`.
-`URHWXHeckeScope` imports it for the separate example. The source retains
-`RHAX00_FAMILY_DATA` at the selected types and introduces no new axiom.
-There is no compilation, Worker 1 receipt or `#print axioms` output for
-these candidates. The explicit realization arguments remain required.
+**Evidence.** [Worker 1](https://github.com/randogelist/test/actions/runs/50551457973/job/155981348397)
+built `URHWXHeckeScope` and its import `URHWXHecke` at
+[`02631ab4e3`](https://github.com/randogelist/attack-on-stokes/commit/02631ab4e3ab5d0080fbb299b4105eded507e218).
+Of the [14 axiom reports](URH_WX_NATIVE.md), nine list only `propext`,
+`Classical.choice` and `Quot.sound`. The five `selected_*` declarations
+also use `RHAX00_FAMILY_DATA`. The realization arguments remain required.

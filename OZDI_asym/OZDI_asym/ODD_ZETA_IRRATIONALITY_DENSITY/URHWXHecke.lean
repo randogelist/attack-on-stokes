@@ -64,7 +64,7 @@ including imprimitive and principal characters. -/
 theorem conductor_model {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) :
     ∃ d : PrimitiveDirichletFactor, d.modulus = χ.conductor ∧
       OmitsFactors χ.LFunction d.value := by
-  letI : NeZero χ.conductor := ⟨χ.conductor_ne_zero⟩
+  let _ : NeZero χ.conductor := ⟨χ.conductor_ne_zero⟩
   let ψ := χ.primitiveCharacter
   refine ⟨⟨χ.conductor, inferInstance, ψ, χ.primitiveCharacter_isPrimitive⟩, rfl,
     N.primeFactors, id, fun p => ψ p, fun p hp => ?_, fun s hs => ?_⟩
@@ -99,7 +99,7 @@ structure StandardSeries (V : ℂ → ℂ) : Prop where
   series : ∃ b : ℕ → ℂ, ∀ s : ℂ, 1 < s.re → LSeriesHasSum b s (V s)
 
 theorem primitive_series (d : PrimitiveDirichletFactor) : StandardSeries d.value := by
-  letI : NeZero d.modulus := d.nonzero
+  let _ : NeZero d.modulus := d.nonzero
   change StandardSeries d.character.LFunction
   refine ⟨⟨1, Complex.one_re, fun s hs =>
     (d.character.differentiableAt_LFunction s (Or.inl hs)).differentiableWithinAt⟩,
@@ -250,7 +250,7 @@ theorem character_lift {F : LanglandsFamily} (G : GlobalPLSIAdapter F.nontrivial
     ∃ g : F.Datum, Nonempty (GammaLift χ.LFunction (G.data g)) := by
   obtain ⟨d, _, h⟩ := conductor_model χ
   obtain ⟨g, A, E, hμ, hc⟩ := prim d
-  letI : NeZero d.modulus := d.nonzero
+  let _ : NeZero d.modulus := d.nonzero
   refine ⟨g, ⟨⟨d.value, primitive_series d, h, A, hμ, E, ?_⟩⟩⟩
   unfold OddMatch
   refine (Eventually.of_forall ?_).frequently
