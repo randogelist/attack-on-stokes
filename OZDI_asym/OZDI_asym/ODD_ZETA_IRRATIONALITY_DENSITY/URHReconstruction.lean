@@ -58,7 +58,7 @@ theorem reconstruct_omitted {B n : ℕ} (hn : B < n) (y : ℕ → ℝ) :
   have h (m : ℕ) : sweeps B n (tailSeed B n y) m n = 0 := by
     induction m with
     | zero => simp [sweeps, tailSeed]
-    | succ m ih => rw [sweeps, if_neg (not_le_of_gt hn), ih]
+    | succ m ih => simp only [sweeps, if_neg (not_le_of_gt hn), ih]
   exact h (B + 1)
 
 theorem rowReading_eq {k n : ℕ} {u : ℕ → ℝ}
@@ -104,7 +104,7 @@ private theorem sweeps_eq {B n : ℕ} (hn : B < n) {v : ℕ → ℝ}
     exact hv k (by omega) hkn
   | succ m ih =>
     intro k hk hkn
-    rw [sweeps]
+    simp only [sweeps]
     by_cases hkb : k ≤ B
     · rw [if_pos hkb]
       apply solveSite_eq (lt_of_le_of_lt hkb hn)

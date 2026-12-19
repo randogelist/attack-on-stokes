@@ -34,7 +34,7 @@ theorem frequent_samples_iff {c : ℕ → ℂ} (h : SmoothMoments c) :
     intro t ht
     obtain ⟨C,hC,hc⟩ := hb.all (blockEnergy_nonneg _) t ht
     obtain ⟨D,hD,hd⟩ := blockError_small.all blockError_nonneg t ht
-    refine ⟨(C+D)/2, by positivity, Eventually.of_forall ?_⟩
+    refine ⟨(C+D)/2, by positivity, Filter.Eventually.of_forall ?_⟩
     intro M _
     refine ⟨_, selects_square M, ?_⟩
     linarith only [(abs_le.mp (sample_error h (selects_square M))).1, hc M, hd M]
@@ -70,7 +70,7 @@ theorem frequent_energy_iff (c : ℕ → ℂ) :
   apply frequent_of_logLower univ_log_pos
   intro t ht
   obtain ⟨C,hC,hc⟩ := PrefixSmall.all (u := energyTerm c) h hn t ht
-  exact ⟨C,hC,Eventually.of_forall fun M _ => hc M⟩
+  exact ⟨C,hC,Filter.Eventually.of_forall fun M _ => hc M⟩
 
 theorem rh_of_frequent_rational (h : FrequentTest (EnergyTest diag)) : RiemannHypothesis :=
   rh_of_diagonal_energy ((frequent_energy_iff _).mp h)
