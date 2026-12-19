@@ -39,7 +39,8 @@ private theorem oddSite_summable (p : ℕ) (hp : 1 < p) : Summable (oddSite p) :
     dsimp at h
     omega
   have hs := (Real.summable_one_div_nat_pow.mpr hp).comp_injective hi
-  simpa only [Function.comp_def, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, oddSite] using hs
+  unfold oddSite
+  simpa only [Function.comp_def, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] using hs
 
 private theorem oddSite_tail (p : ℕ) (hp : 1 < p) :
     HasSum (fun i : ℕ => oddSite p (i + 1)) ((∑' i, oddSite p i) - 1 / (3 : ℝ) ^ p) := by
@@ -93,7 +94,7 @@ theorem even_sites (k : ℕ) :
   have ha : 2 * a = 1 / (2 : ℝ) ^ (2 * k + 2) := by
     unfold a p
     rw [show 2 * k + 3 = 2 * k + 2 + 1 by omega, pow_succ]
-    field_simp <;> ring
+    field_simp
   have hb : (1 / 2 : ℝ) ^ (2 * k + 2) = 2 * a := by rw [div_pow, one_pow, ha]
   have hvalue : (2 - (1 / 2 : ℝ) ^ (2 * k + 2)) * centered k -
       1 / (2 : ℝ) ^ (2 * k + 2) - 1 / (3 : ℝ) ^ (2 * k + 3) =

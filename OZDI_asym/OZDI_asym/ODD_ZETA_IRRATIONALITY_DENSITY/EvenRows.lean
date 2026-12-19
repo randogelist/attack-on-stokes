@@ -38,7 +38,7 @@ private theorem signed_row (p : ℕ) (u v : ℝ) (hv : v ≠ 0) (h : ‖u / v‖
   have hs := (choose_row p h).div_const v
   have he : (u / v) ^ p / (1 - u / v) ^ (p + 1) / v = u ^ p / (v - u) ^ (p + 1) := by
     rw [one_sub_div hv, div_right_comm, div_pow,
-      show u ^ p / v ^ p / v = u ^ p / (v ^ p * v) from div_div, ← pow_succ v p,
+      show u ^ p / v ^ p / v = u ^ p / (v ^ p * v) from div_div _ _ _, ← pow_succ v p,
       div_pow, div_div_div_cancel_right₀ (pow_ne_zero _ hv)]
   rw [he] at hs
   exact hs
