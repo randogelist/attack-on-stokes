@@ -904,7 +904,7 @@ Direct source index:
   F-03, F-06, F-07 (ExactFamilyCoverage.dedekind), F-11.
 Current gap:
   The cover is a provider field, not a constructed instance in the selected context.
-  DAI/URH_WX02_PRELEAN.md gives the Euler sample criterion, including finite omissions. The uncompiled WX02.selected_h2 still needs actual selected matches.
+  DAI/URH_WX02_PRELEAN.md gives the Euler sample criterion, including finite omissions. WX02.selected_h2 still needs actual selected matches. See DAI/URH_WX_NATIVE.md for the check at a5a48afa37.
 WX -> BX exit criterion:
   Complete actual realization/cover proof preserving the literal Dedekind zero predicate.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
@@ -6436,7 +6436,7 @@ Declarations: WX02.EulerRealization, EulerRealization.witness,
   EulerRealization.sector, selected_h2, selected_providers, selected_root
 Source: https://github.com/randogelist/attack-on-stokes/blob/94bebf100db9d2258f034433e7055862cbbbb5d0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekind.lean#L117-L175
 Guide: https://github.com/randogelist/attack-on-stokes/blob/94bebf100db9d2258f034433e7055862cbbbb5d0/DAI/URH_WX02_PRELEAN.md
-Evidence: Prepared source at the integration pin, no work check inferred.
+Evidence: The corrected Euler and scope proofs passed at a5a48afa37. See DAI/URH_WX_NATIVE.md.
 
 REPLAY_SOURCE_RECORD K-08
 Declarations: WX03.MixedSupply, residual_of_mixed, mixedProduct,

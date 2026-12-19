@@ -1,6 +1,6 @@
 # WX-02 / WX-I02 · Literal Dedekind zeros in the selected Hecke family
 
-**PreLean · Uncompiled source and paper results · Selected supplier open.**
+**WX-02 remains open for the selected family.** The Euler construction has a [native Lean check](URH_WX_NATIVE.md).
 The [grid criterion](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindBoxes.lean)
 in §7 is equivalent to the required zero cover. It uses only finitely
 many strip values at each refinement. The independent
@@ -389,12 +389,12 @@ finite sets allowed in `EulerSamples` must be allowed to vary across fields.
 
 ## 6. Euler source and remaining input
 
-The three Euler files use `Secondgen.Admission.OddURH.WX02`. They are prepared
-source. No Lean elaboration, native work pass or axiom report is claimed.
+The three Euler files use `Secondgen.Admission.OddURH.WX02`. [Worker 1](https://github.com/randogelist/test/actions/runs/50554145257/job/155989718909)
+built `URHWXDedekindScope` at `a5a48afa37` with exit code 0.
 The finite-order margin, general multiplier $u$, tower, contour and
 cardinality arguments are on paper only.
 
-| File | Prepared construction |
+| File | Checked construction |
 |---|---|
 | [URHWXDedekindEuler.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindEuler.lean) | `ideal_sum`, `full_euler` and `trivial_euler` derive (2) and the finite deletion formula. `one_value` compares products at 2 as in §2. |
 | [URHWXDedekind.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekind.lean) | `EulerSamples.of_one_value`, `EulerSamples.identify`, `full_samples_iff`, `EulerRealization.witness` and the selected applications below. |
