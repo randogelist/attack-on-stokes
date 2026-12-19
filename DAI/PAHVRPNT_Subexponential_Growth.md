@@ -102,3 +102,7 @@ $$
 using the univariate polynomial family. Hold $k$ fixed as $N$ increases. Under a common enumeration, the rates can tend to zero as $k\to\infty$ even if every value is algebraic, since finitely many nonzero univariate polynomials have only finitely many roots and the odd-zeta values are distinct.
 
 **Evidence.** The [Lean formulation](../secondgen/README.md#subexponential-growth-target) uses a surjective list of nonzero rational polynomials, with zero-based indexing. It proves the zero-rate equivalence for coordinate errors $o(2^{-N})$ and instantiates it using finite Dirichlet sums with noncomputable cutoffs. The [native check](https://github.com/randogelist/test/actions/runs/50416329568/job/155555259821) covers [source `edd2cd7597`](https://github.com/randogelist/attack-on-stokes/commit/edd2cd759772b452ac4e713e8d86a9c81d0cc122). The exact positive rate $1/J$, the Euler estimate in Section 2 and the multiplicity argument in Section 3 remain on paper. The [compiled diagonal criterion](https://github.com/randogelist/attack-on-stokes/blob/69bc57e6bdf6066442c52b7c03d8c6d0ac205e30/secondgen/PreLean/Spine/Admission/PAHVRPNT.lean#L249-L267) motivates the tangent in Section 3. Deriving $G_N=e^{o(N)}$ for all odd-zeta jets would prove OZDI.
+
+---
+
+[DAI overview](README.md) · [Unified register](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6375) · [Taylor tests and Lean evidence](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt#L526)

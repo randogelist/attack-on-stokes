@@ -260,3 +260,7 @@ The proposed `CX_PAHVRPNT_RH` is item 3 in §4. Its quantifiers are ordered with
 - [PAHVRRelation.lean](https://github.com/randogelist/attack-on-stokes/blob/69bc57e6bdf6066442c52b7c03d8c6d0ac205e30/secondgen/PreLean/Spine/Admission/PAHVRRelation.lean#L46-L80) gives the minimal-relation argument.
 - [PAHVRPNT.lean](https://github.com/randogelist/attack-on-stokes/blob/69bc57e6bdf6066442c52b7c03d8c6d0ac205e30/secondgen/PreLean/Spine/Admission/PAHVRPNT.lean#L221-L267) gives the earlier moment criteria. Its [native work check](https://github.com/randogelist/test/actions/runs/50413272565/job/155544903129) covers that revision and target only.
 - [PAHVRSubexponential.lean](https://github.com/randogelist/attack-on-stokes/blob/056b1eaff51a6275ebb3a60815ae358340c7ab90/secondgen/PreLean/Spine/Admission/PAHVRSubexponential.lean#L1-L28) defines a support-dependent normalization of an individual response. The binomial sum in §1 and the reciprocal polynomial in (2) are separate constructions.
+
+---
+
+[DAI overview](README.md) · [Unified register](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6375) · [Taylor tests and Lean evidence](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt#L526)

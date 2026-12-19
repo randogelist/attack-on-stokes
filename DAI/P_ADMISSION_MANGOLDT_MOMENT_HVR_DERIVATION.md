@@ -211,3 +211,6 @@ A useful diagnostic is to separate two claims:
 (B) analytic annihilation: the relation P(Z)=0 forces the P-functional to vanish on v_s^D.
 Either would be sufficient to supply the relevant vanishing only with its additional persistence or stationarity hypotheses. Neither is currently established.
 
+---
+
+[DAI overview](README.md) · [Unified register](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6375) · [P-admission and GP/HVR](PNT_DAI_P_ADMISSION_GP_HVR_MERGED_SPINE.md)

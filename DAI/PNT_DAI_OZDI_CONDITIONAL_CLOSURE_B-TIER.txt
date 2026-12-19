@@ -1,11 +1,11 @@
 TARGET: PNT_DAI_OZDI_CONDITIONAL_CLOSURE
-FOLDER: DAI/
+FOLDER: DAI/ | START: DAI/README.md | CURRENT CROSS-REFERENCE: §72
 BRANCH: main
 MODE: B_TIER
 PARENT: DAI / GENERALIZED_DIFFERENTIAL_ARITHMETIC_PNT
 RECEIVER: OZDI.Statement
-STATUS: GENERIC CONDITIONAL RECEIVER NATIVE PASS AT PINNED HISTORICAL SOURCE; NEW JOINT* DIRECT RECEIVER SOURCE-PRESENT / NATIVE UNKNOWN; ANALYTICAL ADMISSION REMAINS OPEN
-EVIDENCE: exact downstream composition inspected in PreLean source; no new Lean compilation or worker result claimed
+STATUS: Generic conditional receiver passed at 2561c482e6. Joint* native status unknown.
+OPEN: WX-PNT-DAI-01 admission, -02 moment adapter, -03 prime-row integration. See §§11, 72.
 NO UNCONDITIONAL OZDI CLAIM
 
 # PNT-DAI → OZDI — Conditional Closure
@@ -3421,9 +3421,9 @@ Newer source-only route (Lake opt-in targets):
       target +PNTDAIOZDIJointClosure:leanArts
     PNTDAIOZDIFutureEndpoints
       target +PNTDAIOZDIFutureEndpoints:leanArts
-  JointConverseCore.lean;
-  JointConsequences.lean.
-It derives canonical reconstruction/summability and uses direct prime detection, reducing the canonical closure to CX_PNT_DAI alone. JointPrimeRows.lean separately derives PrimeRowsIndependent by leading-index dominance and cofinal primes, so the generic receiver's prime-row input also has a source-level non-CX provider. Native build and axiom audit for these Joint* modules remain UNKNOWN.
+
+The Joint* route also includes its converse.
+The source derives canonical reconstruction/summability and uses direct prime detection, reducing the canonical closure to CX_PNT_DAI alone. JointPrimeRows.lean separately derives PrimeRowsIndependent by leading-index dominance and cofinal primes, so the generic receiver's prime-row input also has a source-level non-CX provider. Native build and axiom audit for these Joint* modules remain UNKNOWN.
 
 Still open:
   - derive CX_PNT_DAI from the selected upstream RH/PNT/spectral assumptions;
@@ -6356,7 +6356,7 @@ N with |R_N|>1 or |R_N|<=(4/9)^N. A single such stage is inconclusive.
 
 71.3 Evidence and scope
 
-Companion §10.1 indexes eleven successful builds on 19 December 2026
+Companion §10.1 indexes 17 successful builds on 19 December 2026
 of +PreLean.Spine.Admission.PAHVRPNT:leanArts in secondgen. The
 paired expansion at 890e75c678 and the explicit second-atom example
 at a4f8c9c8eb have separate source-bound native receipts. Each receipt
@@ -6369,5 +6369,146 @@ the universal weighted implication above for one permitted lambda.
 WX-PNT-DAI-02 retains the AHVRPrimeMoments consumer adapter obligation.
 WX-PNT-DAI-03 retains the PrimeRowsIndependent source reconciliation
 and native evidence obligation. The companion counts WX-01 only.
+
+Remaining WX endpoints: 3
+
+72. UNIFIED DAI REGISTER — FIXED JETS, FINITE READINGS AND SHIFTED BLOCKS
+================================================================================
+
+19 December 2026 | PNT_DAI_OZDI_CONDITIONAL_CLOSURE | B-Tier
+Start at DAI/README.md. Historical section numbers sometimes repeat.
+The line references below distinguish the original entries.
+
+72.1 Target and three obligations
+
+OZDI.Statement is algebraic independence over Q of the numerical jets
+Z_(k,m)=zeta^(m)(2k+3), k,m>=0. A relation is a polynomial P with
+P(Z)=0. It is regular when g=grad P(Z) is nonzero. Any nonzero relation
+of minimum degree is regular by differentiation in characteristic zero.
+Thus every route to full OZDI must exclude regular relations.
+
+  ID              What would close it                         Reference
+  WX-PNT-DAI-01   Independent proof of relation admission      §§3, 65, 69–72
+  WX-PNT-DAI-02   Identification with AHVRPrimeMoments and     §4, line 3437
+                  proof of the exact consumer adapter
+  WX-PNT-DAI-03   Reconcile the PrimeRowsIndependent source    §11, line 3410
+                  and obtain matching native verification
+
+Only the first is an open arithmetic implication in the canonical
+paper argument. The latter two belong to the specified implementation.
+The one WX in the Taylor companion is the first row. The eight tasks
+in B-Tier.txt §14 describe the broader provider project. Counting the
+same obligation in several documents does not enlarge this register.
+
+72.2 A common test for the separate routes
+
+Set b(n)=sum_(k,m) g_(k,m) n^(-2k-3) (-log n)^m, with 0^0=1.
+Use these definitions to translate local notation in the cited files.
+
+  Ordinary channel   H(z) = sum_(n>=1) b(n)/(1-z/n²).
+  Mangoldt channel   M(s) = sum_(n>=2) Lambda(n)b(n)n^(-s).
+  Exact binomial     B_N = sum_(n>=2) Lambda(n)b(n)(1+n^(-2))^N.
+  Finite centered    R_N = b_N(C_N P) as in §71.2.
+
+For a fixed relation P the following statements are equivalent.
+
+  (a) g=0.
+  (b) Every pole of H at a positive integer square is removable.
+  (c) M vanishes on Re s>1.
+  (d) B_N is subexponential in N.
+  (e) sum_(N>=1) (9/4)^N |R_N| is finite.
+
+The residues of H are -n² b(n). Dirichlet uniqueness in (c) gives
+b(p)=0 on primes. Vanishing on any unbounded set forces g=0 by the
+least k, largest m argument. This proves (a)–(c) in both directions.
+For g!=0 the first surviving prime power q gives a nonzero leading
+coefficient of B_N at base 1+q^(-2). For g=0 the sequence is zero.
+This proves (d). The summable error comparison in the Taylor companion,
+§10.7, identifies (e) with absolute summability of B_N on relations.
+
+A singular relation already satisfies (a)–(e). Contradiction requires
+regularity. An independent proof that every relation satisfies any one
+of (a)–(e) would suffice. The adaptive single-zero criterion of §65
+is different in its quantifiers. Its proof uses the entire relation
+ideal, including rational combinations, to exclude a regular witness.
+One zero of a single response need not imply (a) for that polynomial.
+
+72.3 BX-DAI-UNIFY-01. A quantitative finite test using one centered reading
+
+Dependencies: §71.2, the finite product rule in the Taylor companion
+§10.2, elementary factorial bounds and absolute convergence. No CX.
+
+Let I be a fixed nonempty finite set of pairs (k,m), D>=1, and
+P!=0 a rational polynomial in I of degree <=D and coefficient height
+H=max |P_alpha|. Let P_r relabel each variable (k,m) as (k+r,m),
+r>=0 integral, so P_r(Z)=P(Z_I(r)). Define
+
+  M = binom(|I|+D,D),     F = max_(i in I) m_i!,
+  U = 2F,                 V = 2 max_(i in I) (m_i+1)!,
+  L = M D U^(D-1),        K = 16 L V + 16 M U^D + L F.
+
+For every r>=0 and N>=2 we have the following bound uniformly in P.
+
+  |R_N(P_r) - log(2) (5/4)^N P(Z_I(r))| <= K H (5/9)^N.               (72.1)
+
+Proof. Write X_N for the ordinary jet truncation through 4^N. Every
+coordinate on the exact and truncated shifted block has modulus <=U,
+since (log n)^m<=m! n and sum n^(-2)<2. The coordinate error is at
+most F 4^(-N) by the tail integral. On the box of radius U, summing
+the absolute partials monomial by monomial gives a bound L H. Thus
+
+  |P_r(X_N)| <= M H U^D,
+  |P_r(X_N)-P_r(Z)| <= L H F 4^(-N),
+  |b_N(P_r)| <= L H V (5/4)^N.
+
+The last estimate uses Lambda(n)<=log n and the same factorial bound
+with m+1. In C_N(X_N) the terms at 1 and 2 cancel. In b_N(C_N) the
+term at 2 contributes log(2)(5/4)^N. For n>=3 the remaining multiplier
+(2/n)^(2N) is at most (4/9)^N. Using sum n^(-3)<2 and
+sum Lambda(n)n^(-3)<2 gives
+
+  |C_N(X_N)| <= 16 (4/9)^N,
+  |b_N(C_N) - log(2)(5/4)^N| <= 16 (5/9)^N.
+
+Apply the full finite product rule, including when (N,0) belongs to
+the shifted block. The first product is bounded by 16 L H V (5/9)^N.
+The row error in the second costs at most 16 M H U^D (5/9)^N.
+Replacing the polynomial value costs L H F log(2)(5/16)^N or less.
+This proves (72.1).
+
+Consequently any single strictly verified inequality
+
+  |R_N(P_r)| > K H (5/9)^N                                           (72.2)
+
+certifies P(Z_I(r))!=0. A lower bound on its modulus is the positive
+difference between the sides divided by log(2)(5/4)^N. Conversely, if
+the value is nonzero then (72.2) holds eventually by (72.1). For r=0,
+OZDI is equivalent to one success for each nonzero rational polynomial.
+Each strict comparison involves finite sums and can be verified with
+rational intervals for the logarithms. Equality may resist refinement.
+
+The unscaled test of §71 has a different purpose. A single success
+there is inconclusive. The explicit error allowance in (72.2) is what
+makes this a one-stage nonvanishing certificate. Existence of a passing
+stage for every polynomial remains precisely the arithmetic question.
+
+72.4 Reading and evidence map
+
+  DAI/B-Tier.txt §140                     Ordinary and Mangoldt channels
+  This register, lines 3050–3095         Historical conditional prefix
+  This register, lines 3410–3436         Joint source and integration gaps
+  This register, §§57–65                 Shift detectors and RR pairing
+  This register, §§69–71                 Growth and finite comparisons
+  DAI/PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt §10.1
+                                         Source-specific PAHVRPNT receipts
+  DAI/OZDI_asym_B-TIER.txt               Bounded tests on shifted blocks
+
+The shifted result gives a common stage in (72.2) for many translated
+blocks and the specified bounded tests. It cannot remove the restriction
+on height at an individual shift or justify taking r=0.
+
+The conditional prefix pass and the 17 PAHVRPNT work passes refer to
+different targets. The diagonal candidate and (72.1)–(72.2) carry no
+new Lean evidence. All three obligations in §72.1 remain open.
 
 Remaining WX endpoints: 3

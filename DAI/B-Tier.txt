@@ -13,14 +13,14 @@ EVIDENCE: REPOSITORY SOURCE INSPECTION + ON-PAPER IDENTITIES; NO NEW LEAN EXECUT
 0. AUTHORITATIVE SCOPE AND CORRECTION
 ================================================================================
 
-This file is the joint B-Tier synthesis record for the DAI/OZDI branch.
+This synthesis tracks the eight provider tasks in §14. Start at DAI/README.md.
+The active PNT-DAI register is DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt.
+CORRECTION: Use the numerical target of §46.5 throughout this synthesis.
+  OZDI = algebraic independence over Q of all zeta^(m)(2k+3), k,m >= 0.
+  Restricting to m=0 gives value-only algebraic independence.
+  Individual odd-zeta irrationality follows from that restriction.
 
-The terminal objective is universal odd-zeta irrationality:
-
-  OZDI:
-    forall k >= 1, Irrational(zeta(2*k+1)).
-
-The active target is:
+This provider register has the following local target.
 
   DAI_OZDI_UNIFIED_ARITHMETIC_SPECTRAL_CLOSURE.
 
@@ -18189,8 +18189,8 @@ For a minimal-degree nonzero polynomial relation:
   P(Z_I)=0 -> a_P!=0
 by the minimal-gradient lemma.
 
-Therefore:
-  Relation(P) and A_AHVR_DUAL(P) -> False.
+CORRECTION: The contradiction requires a nonzero evaluated gradient.
+  Relation(P) and a_P!=0 and A_AHVR_DUAL(P) -> False.
 
 The universal relation-sensitive admission:
   for every finite-support nonzero P,

@@ -1,9 +1,9 @@
 TARGET: PNT_DAI => OZDI conditional hypothesized closure
 BRANCH: main
 MODE: PRELEAN PREFIX
-STATUS: FIRST PREFIX RUN FAILED AT STAGE 03; CORRECTED PREFIX RESUBMITTED
-STATIC INSPECTION COMPLETED
-NO KERNEL CLAIM
+STATUS: The corrected conditional prefix passed at 2561c482e61528fff3741a454b0472ad74e9b5e2.
+RESULT: See the seventh prefix result at line 532. Earlier failed attempts are historical.
+SCOPE: Explicit assumptions only. See DAI/README.md for the open parent obligations.
 
 # PNT-DAI => OZDI — Staged PreLean Prefix
 

@@ -184,3 +184,7 @@ The arithmetic argument above uses absolute summability, coefficient separation 
 | [Native worker receipt](https://github.com/randogelist/test/actions/runs/50413272565/job/155544903129) | Source 69bc57e6bd, package secondgen, target +PreLean.Spine.Admission.PAHVRPNT:leanArts, worker leaner-e-01, attempt 1, build finished with exit 0. |
 
 This receipt covers the cited module at its recorded revision. The arbitrary-gap proof, singular-value estimates and truncated inverse bound in this note have no Lean verification. No change to a project register or evidence classification is made.
+
+---
+
+[DAI overview](README.md) · [Unified register](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6375) · [Taylor tests and Lean evidence](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt#L526)

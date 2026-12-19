@@ -185,3 +185,7 @@ No Lean compilation, worker submission, or evidence promotion is claimed.
 ## 10. Separate principal construction
 
 [Principal circle measure and finite shift transfer](AHVR_PRINCIPAL_CIRCLE_AND_FINITE_SHIFT_TRANSFER.md), §§2–5, derives a conductor-one circle measure, a Chebyshev change of basis and its inverse, the scaled measures, and a convergent weighted pairing. Those results concern the principal witness directly. The progression package obligations in §9 still apply to its own coefficients.
+
+---
+
+[DAI overview](README.md) · [Unified register](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6375) · [P-admission and GP/HVR](PNT_DAI_P_ADMISSION_GP_HVR_MERGED_SPINE.md)

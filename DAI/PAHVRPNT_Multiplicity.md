@@ -201,3 +201,7 @@ For the three value coordinates at 3, 5 and 7 and degree at most two, $B=4$ sele
 - The [single-prime block source](https://github.com/randogelist/attack-on-stokes/blob/76412ab8fe648905a020a6e3a05aa024c136fd00/secondgen/PreLean/Spine/Admission/PAHVRPowerMoments.lean#L16-L74) concerns linear recovery. After the [earlier build](https://github.com/randogelist/test/actions/runs/50414093431/job/155547650568) stopped in `PAHVRPadding.lean`, [revision `76412ab8fe`](https://github.com/randogelist/attack-on-stokes/commit/76412ab8fe648905a020a6e3a05aa024c136fd00) passed the [native work check](https://github.com/randogelist/test/actions/runs/50414610319/job/155549443654) for `+PreLean.Spine.Admission.PAHVRPNT:leanArts`. This receipt covers the linear construction and exponential criterion at that revision. The degree-dependent nonlinear construction in Section 6 is separate.
 
 The multiplicity formula, finite approximation argument, sparse single-prime construction and numerical criterion here are on paper. They have no Lean verification. The unsolved implication is the universal eventual inequality for rational polynomials.
+
+---
+
+[DAI overview](README.md) · [Unified register](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6375) · [Taylor tests and Lean evidence](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt#L526)

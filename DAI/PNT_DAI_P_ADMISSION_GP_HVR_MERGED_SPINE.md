@@ -4,6 +4,8 @@
 **Status:** source-inspected integration architecture; exact finite identities derived on paper; no new native verification.
 **Classification:** A-Tierable-potential integration. The relation-sensitive CX_PNT_DAI input remains conjectural and is not proved by this document.
 
+[DAI overview and notation](README.md) · [Current parent obligations](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L365-L375) · [Taylor and binomial comparison](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt#L526)
+
 ## 1. Critical source finding: what CX_PNT_DAI actually means
 
 In the current Lean source:

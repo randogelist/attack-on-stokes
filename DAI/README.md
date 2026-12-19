@@ -1,0 +1,69 @@
+# DAI · Odd-zeta jets and polynomial relations
+
+**Full OZDI remains open.** The [parent B-Tier register, §72](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6375) tracks three obligations. The [Taylor register](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt) studies the first one. The [reduced density result](OZDI_asym_B-TIER.txt) handles bounded tests on translated blocks.
+
+| Start here | What you can check |
+|---|---|
+| [One-page argument](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6403-L6435) | Why the ordinary, Mangoldt and growth criteria detect the same obstruction |
+| [Finite nonvanishing test](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6436-L6494) | An explicit error bound that can settle one polynomial at one stage |
+| [Conditional Lean result](PNT_DAI_OZDI_PRELEAN_PREFIX.txt#L532-L590) | Exactly which hypotheses the verified implication takes |
+| [Native work receipts](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt#L540-L628) | Source revisions and job identifiers for the principal AHVRPNT module |
+
+## One target and three open obligations
+
+For $k,m\ge 0$ let $Z_{k,m}=\zeta^{(m)}(2k+3)$. **OZDI** means algebraic independence of this entire numerical family over $\mathbb Q$. Its $m=0$ restriction implies individual odd-zeta irrationality. Independence of functions before evaluation is a separate question.
+
+For a rational polynomial $P$ on any finite block, write $g=\nabla P(Z)$. A **regular relation** has $P(Z)=0$ and $g\ne0$. If any nonzero relation exists, one of least degree is regular. Otherwise a nonzero partial derivative would be a relation of smaller degree. This explains why proving $P(Z)=0\Rightarrow g=0$ universally would settle the problem.
+
+| Parent ID | What remains to prove | Where to work |
+|---|---|---|
+| WX-PNT-DAI-01 | Derive the vanishing of the response for every relation from independent arithmetic or analytic inputs. | [Admission](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L96-L133) · [equivalent tests](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6375) |
+| WX-PNT-DAI-02 | Identify the actual AHVRPrimeMoments instance with the canonical data and prove the consumer adapter. | [Moment reconstruction](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L134-L172) · [source attachment](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L3437) |
+| WX-PNT-DAI-03 | Reconcile PrimeRowsIndependent with the exact source revision and obtain native evidence. | [Prime rows](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L202-L233) · [Joint modules](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L3411-L3436) |
+
+The first item is the mathematical obstruction. The other two track the chosen implementation. **WX counts belong to the named target.** The eight [provider tasks](B-Tier.txt#L646-L697) and the one Taylor obligation overlap this work. Adding those counts would double-count problems.
+
+## How the tests fit together
+
+Fix $P$ and set $b(n)=\sum_{k,m}g_{k,m}n^{-2k-3}(-\log n)^m$. Both channels read this same gradient.
+
+| Channel | Arithmetic input | What forces $g=0$ |
+|---|---|---|
+| Ordinary GP / PFA | All $n\ge1$, including the value term at 1 | Removability at the integer squares in [the ordinary resolvent](B-Tier.txt#L18100-L18178) |
+| Principal AHVRPNT | $\Lambda(n)b(n)$ on prime powers | Vanishing of the [Dirichlet transform](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L173-L233) on $\Re s>1$ |
+| Finite centered response | One finite binomial reading $R_N(P)$ at the diagonal index $N$ | For a relation, [absolute summability](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt#L870) after weighting by $(9/4)^N$ |
+
+The weights and transforms differ. A single vanishing shift for a particular $P$ need not force its gradient to vanish. The [adaptive theorem](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L5565-L5652) uses the hypothesis on the **whole relation ideal**. The admission hypothesis CX_PNT_DAI has the strength of the target on canonical data. Classical RH alone has not supplied that implication.
+
+### Which finite test to use
+
+| Question | Test | Scope |
+|---|---|---|
+| Is this one value nonzero? | [GP energy](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt#L111) or the [explicit centered error bound](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6436) | One strict pass suffices. Failure at a stage is inconclusive. |
+| Is the Taylor order one? | [Two thresholds on the same reading](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt#L755) | For each fixed polynomial the classification is eventually correct. A singular relation has order at least two. |
+| Can many shifted blocks pass together? | [OZDI_asym, §§1–5](OZDI_asym_B-TIER.txt) | Fixed pattern and degree, height at most $e^{cr}$. At most $O_{I,D}(\log(2+L))$ shifts are exceptional in any interval of length $L$. |
+
+The last result gives one sufficient stage per good shift for the entire tested box. It leaves unrestricted independence at a specified shift open.
+
+## Research notes by purpose
+
+| Purpose | Read in this order |
+|---|---|
+| Follow the conditional argument | [Merged P-admission and GP/HVR argument](PNT_DAI_P_ADMISSION_GP_HVR_MERGED_SPINE.md) → [Mangoldt moment calculation](P_ADMISSION_MANGOLDT_MOMENT_HVR_DERIVATION.md) → [tangent interpretation](P_ADMISSION_ZARISKI_TANGENT_SHIFT_CRITERION.md) |
+| Recover a gradient from shifts | [Discrete ordinary shifts, including the channel correction](PNT_DAI_DISCRETE_SHIFT_ADMISSION.md) → [finite detector](PNT_DAI_AHVR_FINITE_SHIFT_DETECTOR.md) → [arbitrary late shifts](PAHVRPNT_Arbitrary_Shifts.md) |
+| Compare the spectral constructions | [Completed-zeta correction](PNT_DAI_COMPLETED_ZETA_LOGDERIVATIVE_AHVR_BRIDGE.md) → [RR and Herglotz proposal](P_ADMISSION_AHVRPNT_RR_HERGLOTZ_INTERTWINER.md) → [interface audit](AHVRPNT_RR_P_ADMISSION_INTERFACE_AUDIT.md) → [principal circle calculation](AHVR_PRINCIPAL_CIRCLE_AND_FINITE_SHIFT_TRANSFER.md) |
+| Compare growth criteria | [Multiplicity](PAHVRPNT_Multiplicity.md) → [subexponential growth](PAHVRPNT_Subexponential_Growth.md) → [RH-type admission and the second Li coefficient](PAHVRPNT_RH_Admission.md) → [Taylor orders and field descent](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt#L250) |
+| Check proposed inputs | [GP, KING and spectral constructions](B-Tier.txt) · [RH and square-pole admission](RH_AHVR_GP_SQUARE_POLE_CLOSURE_B-TIER.txt) · [cofinal QQRH windows](DAI_B-TIER.txt). The last file treats fixed-test convergence only. |
+| Check foundational results | [Ten identities](FOUNDATIONAL_A_TIER_DESIRED_IDENTITIES_B-TIER.txt) · [arithmetic differential independence](ARITHMETIC_DIFFERENTIAL_INDEPENDENCE_B-TIER.txt) · [FDSP function families](DAI_FDSP_B-TIER.txt). Their local completion states do not settle specialization at $Z$. |
+
+## Lean evidence and source boundaries
+
+- [Historical conditional receiver](PNT_DAI_OZDI_PRELEAN_PREFIX.txt#L532-L590) at **2561c482e6** takes annihilation, reconstruction, summability and prime-row independence explicitly. Its pass applies to that prefix.
+- [Principal AHVRPNT](https://github.com/randogelist/attack-on-stokes/blob/a4f8c9c8eb8955ba45bf17e37a307bed1b13e839/secondgen/PreLean/Spine/Admission/PAHVRPNT.lean) has **17 matched successful source revisions** in the [receipt table](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt#L540). These include the [paired readings](https://github.com/randogelist/attack-on-stokes/blob/a4f8c9c8eb8955ba45bf17e37a307bed1b13e839/secondgen/PreLean/Spine/Admission/PAHVRBRExamples.lean). The rank and schedule consequences retain CX_BR, the infinite rational rank of $1,\zeta(3),\zeta(5),\ldots$.
+- [Current secondgen source](../secondgen/PreLean/Spine/Admission/PAHVRPNT.lean) can advance beyond a receipt. The [coefficient extraction source](../secondgen/PreLean/Spine/Admission/PAHVRBRExtraction.lean) and [standalone Taylor candidate](PAHVRPNT_TaylorBridge.lean) lie outside the listed builds. The [secondgen register](../secondgen/P_NATIVE_IDENTIFIED_B-TIER.txt) tracks its own evidence.
+
+**AX** denotes an available endpoint identity, **CX** an explicit conjectural input, **BX** a derivation completed on paper and **WX** an open obligation. A native work pass is scoped to the recorded revision, module and assumptions.
+
+## Where updates belong
+
+Keep parent obligations in [§72](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6375), finite proofs and PAHVRPNT receipt details in [the Taylor register](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt), and shifted bounds in [the reduced register](OZDI_asym_B-TIER.txt). Existing section numbers are preserved. Use a section title or a line link when citing repeated numbers in older records. The [historical zero-spelling path](P_ADMISSION_AHVRPNT_RR_HERGL0TZ_INTERTWINER.md) points to the Herglotz note.

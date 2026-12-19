@@ -1,7 +1,7 @@
 PAHVRPNT — Taylor orders, RR residues and descent to the KING and Mangoldt field
 ================================================================================
 19 December 2026 | main | B-Tier | DAI | WX-PNT-DAI-01
-Parent: DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt, §§69–71
+Parent: DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt, §§69–72 | Map: DAI/README.md
 
 1. Result and endpoint index
 ----------------------------
@@ -539,7 +539,7 @@ has the additional freedom to use arbitrarily late indices k(N), l(N).
 
 10.1 Receipt scope and declaration index
 
-The following eleven historical work passes on 19 December 2026 are
+The following 17 historical work passes on 19 December 2026 are
 successive builds of one cumulative module. For every listed job, the
 terminal event records phase build, exit code 0, attempt 1, slot 01,
 package secondgen and target +PreLean.Spine.Admission.PAHVRPNT:leanArts.
@@ -548,7 +548,13 @@ leaner-e-01. The request name is secondgen-pahvrpnt-<prefix>-e01,
 where <prefix> is the ten-character source prefix below. Times are CET.
 
   Time       Source      Run          Job           Scope
+  00:22:54   b3d764f895  50409564867  155532365896  principal Mangoldt pairing
+  00:31:49   d4733f563f  50410731927  155536405220  differentiated spectral kernel
+  00:33:41   d694b3ff27  50411018452  155537284148  spectral reconstruction
+  00:43:00   153cce9e99  50412237119  155541448141  compact windows
+  00:50:42   69bc57e6bd  50413272565  155544903129  finite transfer and late shifts
   01:01:45   76412ab8fe  50414610319  155549443654  single-prime recovery
+  01:08:56   056b1eaff5  50415548523  155552585527  sparse growth and log rate
   01:14:31   edd2cd7597  50416329568  155555259821  subexponential growth
   01:30:14   2bcd690138  50418301297  155562007981  finite binomial test
   01:39:33   40f0bd9112  50419422052  155565797185  cofinal BR specialization
@@ -561,7 +567,13 @@ where <prefix> is the ten-character source prefix below. Times are CET.
   02:37:55   a4f8c9c8eb  50426276686  155588589252  second atom in the zeta(3) example
 
 Full source revisions in table order
+  b3d764f895fcaf973425afb169df08e13256e670
+  d4733f563f170926da4d50f136127515dfff3683
+  d694b3ff27be343675fe022edd452b56f9f5eb53
+  153cce9e9942ac95e9ad50b5e8b6e5b9b6b61411
+  69bc57e6bdf6066442c52b7c03d8c6d0ac205e30
   76412ab8fe648905a020a6e3a05aa024c136fd00
+  056b1eaff51a6275ebb3a60815ae358340c7ab90
   edd2cd759772b452ac4e713e8d86a9c81d0cc122
   2bcd690138ef65bd962702a46840c8d4800449a7
   40f0bd91123c3696a9d900a82d2ee9ef3859f231
@@ -572,6 +584,10 @@ Full source revisions in table order
   c1e05c8d25577baaad0604f955b6169f42022ede
   890e75c678f3f8311faa2c9f8636cdd8afcec7c8
   a4f8c9c8eb8955ba45bf17e37a307bed1b13e839
+
+This list expands the earlier eleven-entry selection. It counts
+successful revisions of this target, independently of the twelve
+paper results in §1. Failed attempts are outside this count.
 
 The job references are in randogelist/test under actions/runs/<run>/job/<job>.
 For the six requests originally indexed here, the source prefix and

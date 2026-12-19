@@ -1,5 +1,5 @@
 TARGET: DAI_DIAGONAL_ZERO_FREE_WINDOW_ALIGNMENT
-FOLDER: DAI/
+FOLDER: DAI/ | Index: DAI/README.md | This file covers the diagonal window only.
 FILE: DAI/DAI_B-TIER.txt
 BRANCH: main
 MODE: B_TIER

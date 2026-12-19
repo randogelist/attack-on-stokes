@@ -165,3 +165,7 @@ No compilation, worker submission, or evidence promotion is claimed.
 [Principal circle measure and finite shift transfer](AHVR_PRINCIPAL_CIRCLE_AND_FINITE_SHIFT_TRANSFER.md) proves that any d* distinct positive shifts suffice for both the ordinary and weighted matrices, with d*=Σ_k(1+max{m:(k,m)∈I}). Fill gaps in derivative orders by zero coefficients. This gives a concrete first block 1,…,d* and a matrix formula converting its two response vectors. The bound can exceed |I|.
 
 [AHVRPrincipalXiJets.lean](../Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/AHVRPrincipalXiJets.lean) and [AHVRPrincipalWitnessJets.lean](../Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/AHVRPrincipalWitnessJets.lean) are the current source candidates for §7. The witness adapter consumes the detector and vanishing hypotheses. The determinant argument is still on paper.
+
+---
+
+[DAI overview](README.md) · [Unified register](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6375) · [P-admission and GP/HVR](PNT_DAI_P_ADMISSION_GP_HVR_MERGED_SPINE.md)

@@ -151,7 +151,9 @@ Prove the exact equality between the P-functional and the RR circle pairing, inc
 ### RR-07 RR_RELATION_ANNIHILATION
 Supply an independent relation-persistence or analytical annihilation theorem. RR/Herglotz positivity alone cannot provide it.
 
-## 9. Recommended next action
+## 9. Scope of the original audit
+
+The recommendations below concern the progression interface. For the later conductor-one calculation see [the principal circle construction](AHVR_PRINCIPAL_CIRCLE_AND_FINITE_SHIFT_TRANSFER.md) and [the parent register](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L5045) §62. The principal calculation leaves relation-sensitive vanishing open. [DAI index](README.md)
 
 Do not start by proving a generic diagonal theorem for an unspecified matrix.
 
@@ -160,3 +162,7 @@ First locate the mathematical definition/construction of the RR coefficients and
 If the RR map is an actual named construction elsewhere, import that exact definition. If it is not, the next task is to construct it from the AHVRPNT germ, including normalization and completion corrections, then derive its diagonal.
 
 No compilation, worker submission, or evidence promotion is claimed.
+
+---
+
+[DAI overview](README.md) · [Unified register](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6375) · [P-admission and GP/HVR](PNT_DAI_P_ADMISSION_GP_HVR_MERGED_SPINE.md)

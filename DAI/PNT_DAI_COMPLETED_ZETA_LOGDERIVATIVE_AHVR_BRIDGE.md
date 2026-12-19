@@ -132,3 +132,7 @@ Open:
 - all downstream OZDI evidence beyond the historical generic conditional receiver.
 
 No Lean compilation, worker submission or evidence promotion is claimed.
+
+---
+
+[DAI overview](README.md) · [Unified register](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6375) · [P-admission and GP/HVR](PNT_DAI_P_ADMISSION_GP_HVR_MERGED_SPINE.md)

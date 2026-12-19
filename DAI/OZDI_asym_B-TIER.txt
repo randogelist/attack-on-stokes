@@ -1,0 +1,200 @@
+TARGET: OZDI_asym | fixed degree and controlled coefficient height
+BRANCH: main | MODE: B_TIER | DAI
+Parent: DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt §72
+Scope: shifted numerical jets. The unrestricted parent stays open.
+
+1. Result and proof index
+=========================
+
+Fix a nonempty finite set I of distinct pairs (k,m) of nonnegative
+integers and a degree bound D>=1. Write
+
+  Z_I(r) = (zeta^(m)(2r+2k+3) : (k,m) in I),     r=1,2,...
+  H(P) = max_alpha |P_alpha|.
+
+There are effective constants c,A,C>0 depending only on I,D. In every
+interval u<r<=u+L, with integers u>=0 and L>=1, at most C log(2+L)
+shifts fail the simultaneous bound (1).
+
+  |P(Z_I(r))| > H(P) exp(-Ar)                                          (1)
+
+The bound applies to every nonzero integer polynomial P with deg P<=D
+and H(P)<=exp(cr). A different P can be selected at each failing r.
+All logarithms are natural. At each good r one explicit stage N(r)
+suffices for the centered test of parent §72.3 for every such P.
+
+  BX-OZDI-ASYM-01   Finite spanning sets of Dirichlet coefficients   §2
+  BX-OZDI-ASYM-02   Elimination for varying polynomial rows          §3
+  BX-OZDI-ASYM-03   Height control and the interval bound            §4
+  BX-DAI-UNIFY-02   Common finite stage for (72.2)                    §5
+
+Inputs for 01–03 are absolute convergence, unique factorization,
+infinitely many primes, Rolle's theorem and finite-dimensional linear
+algebra. The last statement uses 03 and BX-DAI-UNIFY-01. No RH or
+Ball–Rivoal hypothesis is used.
+
+2. Why a finite set of prime products suffices
+=============================================
+
+Let M=binom(|I|+D,D). The vector F(r) of all M monomials through degree
+D in Z_I(r), including the constant 1, has an absolutely convergent
+vector Dirichlet expansion
+
+  F(r) = sum_(n>=1) v_n n^(-2r),   sum_n ||v_n||_1 <= C_F=M U^D,        (2)
+  U = 2 max_(i in I) m_i!.
+
+Use ordinary Dirichlet convolution of the coordinate series with
+terms n^(-2k-3)(-log n)^m. The bound follows from (log n)^m<=m! n,
+sum n^(-2)<2 and 0^0=1.
+
+For each active k fill the derivative orders from 0 to the largest
+one in that group. Let s be the padded size. Above a given integer
+B>=1 choose the first s primes and let p_* be the largest. Their rows
+(p^(-2k-3)(-log p)^m)_I span the coordinate space over R. Indeed a
+nonzero real combination on the padded block has, at x=log p, the form
+sum_j exp(-lambda_j x) P_j(x) with distinct rates and nonzero P_j.
+It has at most sum_j (1+deg P_j)-1 distinct real roots. Divide by the
+first exponential and differentiate 1+deg P_1 times. Each remaining
+polynomial keeps its degree. Rolle's theorem and induction on the
+number of rates give the bound, starting with a single polynomial.
+The padded matrix is invertible, and deleting columns preserves
+independence of the columns retained.
+
+Take S(B) to contain 1 and every product of at most D selected primes,
+allowing repetition. The vectors v_n for n in S(B) span R^M. To see
+this, let a nonzero row a encode a polynomial Q annihilating them.
+Expand Q at the vector z of coordinate coefficients at 1. Its first
+nonzero homogeneous part has some order h<=D. Order zero is impossible
+since a.v_1=Q(z). If h>=1, the symmetric h-linear form of that part
+is nonzero on some tuple of h prime rows by the spanning just proved.
+At their product each of the h centered factors in (2) must contribute
+a prime, by counting prime factors with multiplicity. Every ordering
+gives the same nonzero value. Higher terms use too many factors.
+This contradicts annihilation of that coefficient.
+
+3. Eliminating polynomial rows that change with the shift
+==========================================================
+
+Put K_0=1. For i=0,...,M-1 use the construction above B=K_i and put
+K_(i+1)=p_*^D, S_i=S(K_i). Set K=K_M and J=KM. By §2 there is beta>0
+such that for every i and every real unit row b,
+
+  max_(n in S_i) |b.v_n| >= beta.                                     (3)
+
+For each i an invertible M-row minor gives a positive bound through
+its inverse norm. Searching over all minors while refining rational
+enclosures of their entries finds one such minor in finite time.
+Take the minimum of the bounds over these finitely many i.
+
+Suppose K^M distinct offsets t between 0 and T are given, with a
+nonzero integer row a_t of length M for each. Form a rational matrix
+B_h for 1<=h<=K with rows
+
+  (a_t, 2^(-2t) a_t, ..., h^(-2t) a_t).
+
+One i and one real unit row b can be chosen so that
+(0,...,0,b) lies in the real row space of B_n for every n in S_i.
+
+Introduce variables X_p for primes p<=K. Write X^nu(l) for the
+monomial recording the prime factors of l. For each column q in the
+rational kernel of B_h form the M-vector polynomial
+Q_q=sum_(l<=h) q_l X^nu(l), using blocks q_l of length M. Let W_h
+be the span of these columns over the rational function field in
+the X_p. Zero extension makes the W_h nested.
+
+If W_K has dimension M, choose M generating columns with nonzero
+determinant. Each determinant monomial encodes an integer <=K^M.
+Setting X_p=p^(-2x) gives a nonzero sum of at most K^M exponentials
+with distinct rates by unique factorization. It vanishes at every
+selected t because a_t is a common nonzero left null row there.
+This contradicts the root count of §2. Only polynomial columns have
+been specialized, so no rational function denominators are needed.
+
+Thus dim W_K<M. Some W_(K_i)=W_(K_(i+1)) since there are M steps.
+Solve for a nonzero annihilating row w for the smaller space over
+the field in primes <=K_i and clear denominators. This is possible
+because rank is preserved on extending the coefficient field.
+For n in S_i and q in ker_Q B_n we have w Q_q=0. Extract the monomial
+of n in the variables p>K_i only. Every l<=n with those exponents
+is a multiple of n, hence equals n, including the case n=1. This
+gives w q_n=0. Choose one nonzero coefficient row of w and normalize
+it to b. It annihilates q_n for all these n and q. Rational kernels
+span the corresponding real kernels, proving the row-space claim.
+
+4. Size control and exceptional shifts
+======================================
+
+Choose
+  gamma=min(1,2 log(1+1/K)),      A=2 log K+2,
+  c=gamma/[8(J+M log(K!))].
+
+If K^M bad shifts occur in [R,R+T], T=floor(cR), select that many
+and a witness a_t at shift R+t for each. With H=exp(2cR) we have
+||a_t||_infinity<=H and |a_t.F(R+t)|<=exp(-(A-c)R).
+
+For each n in the selected S_i solve
+  sum_t y_t l^(-2t) a_t = 1_(l=n) b             (1<=l<=n).
+One can achieve
+  sum_t |y_t| <= J J! H^(J-1) (K!)^(2TM).
+
+Indeed, choose an invertible minor of size rank B_n<=J and solve on
+its columns using its basis rows. The target lies in the row space,
+so all other columns then agree. For a column at l the denominator
+divides l^(2T). At most M columns occur for each l, so the determinant
+has modulus >=(K!)^(-2TM). Bound the cofactors by (J-1)! H^(J-1)
+and the target entries by 1. Cramer's rule gives the stated bound.
+
+Apply these weights to a_t.F(R+t) in (2) and multiply by n^(2R).
+Terms up to n give exactly b.v_n. Later terms have l>=n+1 and
+(n/l)^(2R)<=(K/(K+1))^(2R). Consequently
+
+  |b.v_n| <= sum_t |y_t| [K^(2R) exp(-(A-c)R) + C_F H exp(-gamma R)]
+           <= J J! (1+C_F) exp(-gamma R/2).
+
+The first bracketed term is <=exp(-R), and
+H^J (K!)^(2TM)<=exp(gamma R/2) by the choice of c. For all R>=R_0
+the resulting bound is strictly below beta, contradicting (3).
+
+Discard at most R_0-1 initial shifts. Starting at the first remaining
+shift R use successive windows with next start R+floor(cR)+1>(1+c)R.
+The ratio of last to first start is at most 1+L, so the bad count is
+
+  <= R_0-1 + (K^M-1) [1+log(1+L)/log(1+c)].
+
+This proves the claimed uniform logarithmic bound. Dividing by L gives
+upper Banach density zero for the exceptional shifts.
+
+5. One certified stage on each good shift
+==========================================
+
+Call the constant from parent (72.1) K_read to distinguish it from K
+above. For each good shift take any integer N>=2 with
+
+  (9/4)^N >= 2 K_read exp(Ar) / log(2).
+
+For instance take the maximum of 2 and the ceiling of
+(Ar+log(2 K_read/log(2)))/log(9/4). Use a larger integer based on
+outward rounding if necessary. This N depends on I,D,r only.
+By (1) and the displayed inequality, for every tested polynomial,
+
+  log(2) (5/4)^N |P(Z_I(r))| > 2 K_read H(P) (5/9)^N.
+
+The absolute error bound (72.1) now implies (72.2) simultaneously
+for the whole box. Each strict pass certifies nonvanishing. Computing
+all tests may be expensive. The theorem supplies a single sufficient
+stage, without first knowing which polynomial could be exceptional.
+
+6. Limits of the result
+=======================
+
+The set of good shifts depends on I and D. Heights are bounded at each
+shift. Neither unrestricted algebraic independence at a particular r
+nor a density statement for unrestricted dependence follows. No
+statement about the unshifted block r=0 is inferred. The parent
+WX-PNT-DAI-01 remains open.
+
+B-Tier status covers (1), the exceptional count and their finite
+certificate above. No Lean compilation or native receipt is claimed.
+
+A-Tierability ready
+Remaining WX endpoints: 0

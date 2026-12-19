@@ -276,3 +276,7 @@ Section 66 replaces $\zeta(s)$ by $\zeta(s)e^{-\epsilon A(p^{-s})}$ and preserve
 - [Prime moments](../LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean) supplies the Euler-germ derivative identity.
 - [AHVRPrincipalXiJets.lean](../Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/AHVRPrincipalXiJets.lean) gives the concrete provider and finite Bell table. [AHVRPrincipalWitnessJets.lean](../Irrationality-operator/FDSN_OZDI_TRANSFER/PreLean/DAI/AHVRPrincipalWitnessJets.lean) attaches the actual witness, the signed moments and the ordinary detector. These are source candidates only. Their dependency resolution and native results remain unverified.
 - [RR interface audit](AHVRPNT_RR_P_ADMISSION_INTERFACE_AUDIT.md) records the distinct progression package. Its matrix and measure are still free fields for purposes of this argument.
+
+---
+
+[DAI overview](README.md) · [Unified register](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6375) · [P-admission and GP/HVR](PNT_DAI_P_ADMISSION_GP_HVR_MERGED_SPINE.md)
