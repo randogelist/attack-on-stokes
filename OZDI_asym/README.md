@@ -71,11 +71,11 @@ The default library excludes Growth, Density and DensityOne. The native core bui
 6. [Density.lean](OZDI_asym/Density.lean) proves the uniform limit, finite zero sets and algebraic independence modulo finite exceptions on any infinite set.
 7. [DensityOne.lean](OZDI_asym/DensityOne.lean) and [its supporting modules](OZDI_asym/DensityOne) prove the growing-box theorem and give conditional uniform-window and height-free bounds.
 
-The inputs do not include CX_BR, RH or P-admission. Algebraic independence of arithmetic functions under Dirichlet convolution occurs before evaluation. Algebraic independence of a numerical tuple at one shift remains open.
+The inputs do not include CX_BR, RH or P-admission. Algebraic independence of arithmetic functions under Dirichlet convolution occurs before evaluation. For numerical values at derivative order zero, see the [external theorem and deduction](../DAI/OZDI_LOGARITHMIC_DENSITY_HOFFMAN.md).
 
 ## Numerical independence at one fixed shift
 
-**Open target.** Put $x_r(k)=\zeta(2(r+k)+3)$ for $k\ge0$. The proposition `Secondgen.Admission.OZDI_ONE_FIXED_SHIFT` asks whether
+**Scope.** The [external Hoffman theorem](../DAI/OZDI_LOGARITHMIC_DENSITY_HOFFMAN.md) establishes the order-zero statement mathematically with $b=0$. The discussion below concerns the independent route from the project’s sequence criteria. Put $x_r(k)=\zeta(2(r+k)+3)$ for $k\ge0$. The proposition `Secondgen.Admission.OZDI_ONE_FIXED_SHIFT` asks whether
 $$
  \exists b\in\mathbb N,\qquad
  \operatorname{AlgInd}_{\mathbb Q}\{x_b(k):k\in\mathbb N\}.
@@ -140,7 +140,7 @@ The products are monic polynomials of distinct degrees, so different multi-indic
 
 Thus even the finite-zero property for polynomial coefficients in $r$ can hold for an entirely rational sequence. The obstruction is to inferring numerical independence from those quantifiers alone. This example makes no claim about the arithmetic of $\zeta$.
 
-The `+OZDI_asym.FixedOrderZero:leanArts` work check passed on `leaner-e-01` with Lean 4.33.0. The dependency reports for the criteria list only `propext`, `Classical.choice` and `Quot.sound`. The open existence statement is a proposition definition. These results do not constitute independent final certification.
+The `+OZDI_asym.FixedOrderZero:leanArts` work check passed on `leaner-e-01` with Lean 4.33.0. The dependency reports for the criteria list only `propext`, `Classical.choice` and `Quot.sound`. The existence statement in that module is a proposition definition. These results do not constitute independent final certification.
 
 [Lean definitions and theorems](https://github.com/randogelist/attack-on-stokes/blob/cbaac7b86c21a2a12614c5df6b3e1b8cc78b33c4/OZDI_asym/OZDI_asym/FixedOrderZero.lean#L29) · [Immutable request](https://github.com/randogelist/test/blob/8754b285aa4e4e51c116440d9cb2636bee246002/requests/ozdi-fixed-order-zero-cbaac7b86c-e01.json) · [Native build exit 0](https://github.com/randogelist/test/actions/runs/50439294928/job/155631498032)
 
@@ -176,6 +176,10 @@ The optional target `+OZDI_asym.FixedOrderZero:leanArts` passed on `leaner-e-01`
 The optional target `+OZDI_asym.FixedOddSharp:leanArts` passed on `leaner-e-01`. [Request](https://github.com/randogelist/test/blob/9c5d137bdaeb1c5eb98534d72c70a9c7fd827cea/requests/ozdi-fixed-odd-sharp-09dd0ae70c-e01.json) · [Build exit 0](https://github.com/randogelist/test/actions/runs/50438731787/job/155629658739)
 
 ## Lower logarithmic density of numerical transcendence
+
+**CORRECTION:** The [Hoffman deduction and determinant calculation](../DAI/OZDI_LOGARITHMIC_DENSITY_HOFFMAN.md) give the requested bound with $\rho=1$ using published algebraic independence. The [shared deduction](OZDI_asym/LogarithmicDensity/Hoffman.lean) [passed E-01](https://github.com/randogelist/test/actions/runs/50449091750/job/155662967718) with that theorem as a parameter. The [no-hypothesis entry point](Upstream434/LogarithmicDensity.lean) imports the actual proof on the upstream Lean 4.34.1 pin and awaits an end-to-end build.
+
+### Independent KING route
 
 The optional [LogarithmicDensity.lean](OZDI_asym/LogarithmicDensity.lean) target
 `+OZDI_asym.LogarithmicDensity:leanArts` uses the same numerical sites as
@@ -259,7 +263,7 @@ statements take $J$ as a real sequence. To use the test one still needs
 valid relations, the numerical bounds above and a lower logarithmic
 density estimate for the passing scales.
 
-### Native work check
+### Native work check for the original transfer
 
 On 19 December 2026, `leaner-e-01` finished the requested Lean 4.33.0 build with exit code 0. The seven public statements printed only `propext`, `Classical.choice` and `Quot.sound`. The arithmetic inequalities and frequency assumption remain theorem parameters. This check covers the conditional transfer.
 

@@ -2,7 +2,9 @@
 
 **19 December 2026 · B-Tier · [Endpoint register](OZDI_KING_PROJECTION_BOUND_B-TIER.txt)**
 
-**The numerical density remains open.** This paper proves a bound on the height of the space of linear relations, an obstruction to an earlier coefficient estimate and a conditional density theorem. It also gives a direct route through the Mahler measure of a single primitive polynomial. No conjectural input is used to prove the estimates. The missing arithmetic upper bound is stated in §6.
+**Scope update.** The [Hoffman specialization](OZDI_LOGARITHMIC_DENSITY_HOFFMAN.md) applies the full-rank construction in §6 to the actual zeta tuple, using the external independence theorem. The arithmetic question below remains open within the independent KING approach.
+
+This paper proves a bound on the height of the space of linear relations, an obstruction to an earlier coefficient estimate and a conditional density theorem. It also gives a direct route through the Mahler measure of a single primitive polynomial. No conjectural input is used to prove the estimates. The missing arithmetic upper bound is stated in §6.
 
 Fix $0<\rho\le1$ independent of $N$. The only numerical conclusion sought is
 $$
