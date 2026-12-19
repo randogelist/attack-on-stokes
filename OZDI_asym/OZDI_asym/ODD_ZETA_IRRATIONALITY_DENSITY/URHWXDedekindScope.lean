@@ -38,7 +38,9 @@ theorem corrected_residue {K : Type} [Field K] [NumberField K]
     (correction_ne_zero Q (by simp))⟩
   refine (hζ.mul (((correction_entire Q).continuous.tendsto 1).comp hr)).congr' ?_
   refine eventually_nhdsWithin_of_forall fun r hr' => ?_
-  rw [Function.comp_apply, D.euler_agreement r (show 1 < r from hr'), mul_assoc]
+  change ((r : ℂ) - 1) * dedekindZeta K r * correction Q r =
+    ((r : ℂ) - 1) * (D.value r * correction Q r)
+  rw [D.euler_agreement r (show 1 < r from hr'), mul_assoc]
 
 namespace Scope
 
@@ -106,6 +108,7 @@ theorem disconnected_no_realization : ¬ EulerRealization disconnected := by
   refine tendsto_nhds_unique hlim (hz.congr' ?_)
   refine eventually_nhdsWithin_of_forall fun r hr' => ?_
   have hne : (r : ℂ) ≠ 1 := fun e => (show 1 < r from hr').ne' (Complex.ofReal_injective e)
+  change (r : ℂ) - 1 = ((r : ℂ) - 1) * (D.value r * correction Q r)
   rw [show D.value r * correction Q r = 1 from hall hne, mul_one]
 
 /-- The exact zero-cover boundary is separate. A single literal strip
