@@ -62,8 +62,8 @@ theorem ahvrBinomialTest_of_zero_gradient (p : Poly) (hg : ∀ i ∈ p.vars, gra
     unfold ahvrBinomial
     apply Finset.sum_eq_zero
     intro r _
-    rw [ahvrResponseSeq_eq, PFunctional, Finset.sum_eq_zero (fun i hi => by rw [hg i hi, zero_mul]),
-      mul_zero]
+    rw [ahvrResponseSeq_eq, PFunctional]
+    exact mul_eq_zero_of_right _ (Finset.sum_eq_zero fun i hi => by rw [hg i hi, zero_mul])
   have ht := (ahvrFiniteBinomial_error hX p.vars p).norm
   simp only [hz, sub_zero, norm_zero] at ht
   filter_upwards [ht.eventually (gt_mem_nhds zero_lt_one)] with N hN

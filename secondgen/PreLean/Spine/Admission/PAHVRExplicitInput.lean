@@ -33,10 +33,11 @@ private theorem jetTerm_weighted_summable (i : Index) :
     intro m
     have hn : ((m + 1 : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.succ_ne_zero m)
     have he := shifted_term i.1 i.2 0 m
-    rw [pow_zero, mul_one, Nat.add_zero] at he
+    rw [pow_zero, mul_one] at he
     rw [jetTerm, he, LSeries.term_of_ne_zero (Nat.succ_ne_zero m),
       LSeries.term_of_ne_zero (Nat.succ_ne_zero m), Complex.cpow_natCast,
-      Complex.cpow_natCast, pow_succ _ (2 * i.1 + 2), ← div_div,
+      Complex.cpow_natCast, show 2 * (i.1 + 0) + 3 = 2 * i.1 + 2 + 1 by omega,
+      pow_succ _ (2 * i.1 + 2), ← div_div, Nat.succ_eq_add_one m,
       mul_left_comm ((m + 1 : ℕ) : ℂ), mul_div_cancel₀ _ hn]
   simpa only [norm_mul, norm_natCast] using (summable_norm_iff.mpr hm)
 
