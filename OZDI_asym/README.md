@@ -66,3 +66,12 @@ The default library excludes Growth, Density and DensityOne. The native core bui
 7. [DensityOne.lean](OZDI_asym/DensityOne.lean) and [its supporting modules](OZDI_asym/DensityOne) derive the growing-test and uniform limits from explicit quantitative hypotheses.
 
 The inputs do not include CX_BR, RH or P-admission. Algebraic independence of arithmetic functions under Dirichlet convolution occurs before evaluation. Algebraic independence of a numerical tuple at one shift remains open.
+
+## Fixed argument, growing derivative order
+
+[FixedOdd.lean](OZDI_asym/FixedOdd.lean) fixes the argument at $3$ and considers the pair of derivative orders $n,n+1$. The Lean 4.33.0 target `+OZDI_asym.FixedOdd:leanArts` passed on `leaner-e-01` on 19 December 2026.
+
+- [Checked source](https://github.com/randogelist/attack-on-stokes/blob/4d812530c5c4779b1801365134097b13283efbdc/OZDI_asym/OZDI_asym/FixedOdd.lean) · [Request](https://github.com/randogelist/test/blob/377c8e4397fe2478fe035a05bf1c252ce975c519/requests/ozdi-fixed-odd-4d812530c5-e01.json) · [Build exit 0](https://github.com/randogelist/test/actions/runs/50437360023/job/155625178928)
+- [Paper proof](../DAI/OZDI_FIXED_ODD_DERIVATIVE_DENSITY.md) · [B-Tier register](../DAI/OZDI_FIXED_ODD_DERIVATIVE_DENSITY_B-TIER.txt)
+
+`Secondgen.Admission.OZDI_FIXED_ODD_DERIVATIVE_DENSITY` gives a common tail starting at $n=20$ for nonconstant integer polynomials of total degree at most $n-\lceil 2n/\log n\rceil$ and height at most $n/4$. The absolute margin is $2n!/(5\cdot 2^{n+1})$. At most 19 positive orders fail in any window, and the supremum of the failure proportion tends to zero. The stronger height estimate in the paper remains outside this native check.

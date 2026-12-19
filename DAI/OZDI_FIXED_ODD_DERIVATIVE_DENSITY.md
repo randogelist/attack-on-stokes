@@ -2,9 +2,9 @@
 
 **OZDI_FIXED_ODD_DERIVATIVE_DENSITY** · 19 December 2026
 
-[B-Tier register](OZDI_FIXED_ODD_DERIVATIVE_DENSITY_B-TIER.txt) · [Elementary Lean draft](../OZDI_asym/OZDI_asym/FixedOdd.lean)
+[B-Tier register](OZDI_FIXED_ODD_DERIVATIVE_DENSITY_B-TIER.txt) · [Elementary Lean source](../OZDI_asym/OZDI_asym/FixedOdd.lean)
 
-The elementary draft covers equations (1a) and (1b) at $s=3$. The full argument for arbitrary fixed blocks appears in §§3–6.
+The elementary Lean theorem covers equations (1a) and (1b) at $s=3$. Section 2.4 raises the height to $n/2-1$ on paper and shows that any coefficient above $1/2$ fails for the same margin. The full argument for arbitrary fixed blocks appears in §§3–6.
 
 ## 1. Statement
 
@@ -48,7 +48,7 @@ The natural-density estimate for a fixed complex polynomial can also be taken wi
 
 In particular the sequences $n\mapsto\zeta^{(n+j)}(s)$, $j\ge0$, are algebraically independent over the constant field $\mathbb C$ modulo equality outside a density-zero set. This statement concerns the sequences. It supplies no assertion that a particular numerical tuple is algebraically independent over $\mathbb Q$.
 
-**Evidence.** These are new paper arguments for review. The [existing native theorem](https://github.com/randogelist/attack-on-stokes/blob/39a65fc95e4c8e789523421be5ec49aebe694d61/OZDI_asym/OZDI_asym/Density.lean) and [earlier growing tests](OZDI_Density_One.md) move the argument of zeta. The attached elementary Lean source awaits a native check. The proofs use no RH, automorphic GRH, Ball–Rivoal, or numerical independence assumption.
+**Evidence.** The [existing native theorem](https://github.com/randogelist/attack-on-stokes/blob/39a65fc95e4c8e789523421be5ec49aebe694d61/OZDI_asym/OZDI_asym/Density.lean) and [earlier growing tests](OZDI_Density_One.md) move the argument of zeta. The [elementary source](https://github.com/randogelist/attack-on-stokes/blob/4d812530c5c4779b1801365134097b13283efbdc/OZDI_asym/OZDI_asym/FixedOdd.lean) passed its [native work check](https://github.com/randogelist/test/actions/runs/50437360023/job/155625178928) on worker 1. This covers (1a) and (1b). The proofs use no RH, automorphic GRH, Ball–Rivoal, or numerical independence assumption.
 
 ## 2. Elementary proof for two derivatives
 
@@ -88,33 +88,33 @@ $$
 $$
 At $n=100$ the degree and height limits are $56$ and $25$.
 
-### 2.1. Integral comparison used in the elementary Lean draft
+### 2.1. Integral comparison used in the elementary Lean theorem
 
 For $s=3$ write $K_{n,k}(t)=(\log t)^n/t^{k+1}$. On $1\le m\le t\le m+1$ one has
-$
+$$
  K_{n,2}(t)-16K_{n,3}(t)\le K_{n,2}(m+1),
  \qquad
  K_{n,2}(m)\le K_{n,2}(t)+16K_{n,3}(t).
-$
+$$
 Indeed, for $x\ge1$,
-$
+$$
  x^4+16x^3-(x+1)^4=(x-1)(11x^2+5x+1)+x^3\ge0 .
-$
+$$
 Apply this at $x=m$ to obtain $t^4\le(t+16)m^3$. At $x=t$ it gives
 $t(m+1)^3\le(m+1)^4\le(t+1)^4\le t^4+16(m+1)^3$.
 The two bounds follow by the monotonicity of $(\log t)^n$ on this interval.
 
 Integrate each cell and sum over integers $m=1,\ldots,N$. The right endpoints give the sum through $N+1$ since $K_{n,2}(1)=0$ for $n>0$. The left endpoints give the sum through $N$. Let $N$ tend to infinity and substitute $u=k\log t$ in each integral. For $k>0$ the integral is $n!/k^{n+1}$, so
-$
+$$
  |X_n-A_n|\le 16\,\frac{n!}{3^{n+1}},
  \qquad
  16(2/3)^{n+1}\le 16(2/3)^{21}<1/100\qquad(n\ge20).
-$
+$$
 This supplies the very same $99/100$ and $101/100$ bounds used above. For the degree estimate set $b=\lceil2n/\log n\rceil$. For $n\ge20$, $b\le n$, $n^b\ge e^{2n}$ and $2^{n+2}\le e^n$. The single term $n^n/n!\le e^n$ of the exponential series yields
-$
+$$
  n^{D_n}2^{n+2}\le n^{D_n}e^n\le n!\,,\qquad
  r_n^{D_n}\le n^{D_n}\le A_n/2\le X_n .
-$
+$$
 
 For a complex pair $(u_0,u_1)$ let $X=|u_0|$ and $r=|u_1|/X$. If $X>0$, $r>1$ and $r^D\le X$, monomial norms
 $X^{d_0+d_1} r^{d_1}$ for $d_0+d_1\le D$ are separated by a factor at least $r$. To see this across two different total degrees, the lower one is at most $D-1$, so $r^{d_1+1}\le X$. Within a degree, the exponents $d_1$ suffice. With height $H$ and $9H\le5(r-1)$, removing the largest active monomial of weight $V$ leaves a sum of norm at most $5V/9$. The same bound follows by induction on a finite set with all weights $\le V/r$. Removing its largest weight $W$, one obtains $HW+5W/9\le 5rW/9\le5V/9$. The leading coefficient has absolute value at least one, so the reverse triangle inequality gives $4V/9\ge4X/9$. At our pair this is at least $11A_n/25>2A_n/5$. This proof treats both signs of the derivatives at once.
@@ -122,13 +122,71 @@ $X^{d_0+d_1} r^{d_1}$ for $d_0+d_1\le D$ are separated by a factor at least $r$.
 ### 2.2. Uniform density on positive orders
 
 Let $F(u,L)$ count the positive orders $u<n\le u+L$ where **some** admissible polynomial fails the strict margin in (1a). For natural $u,L$ all failures lie in $\{1,\ldots,19\}$. In particular
-$
+$$
  F(u,L)\le19,\qquad
  \lim_{L\to\infty}\sup_{u\ge0}\frac{F(u,L)}{L}=0.                    \tag{1b}
-$
+$$
 This counts an order only once even if multiple tests fail there. The bound 19 is an upper bound and does not assert that any order actually fails.
 
-### 2.3. Why larger blocks need an additional argument
+### 2.3. Effective tail for a fixed complex polynomial in the pair
+
+Let $P\in\mathbb C[X,Y]$ be nonconstant, $d=\deg P$, and let $j$ be the largest exponent of $Y$ among its monomials of degree $d$. Write $c=[X^{d-j}Y^j]P\ne0$, $H=\max|\operatorname{coeff} P|$ and
+$$
+ N_P=\max\{64,\ 2d,\ \lceil 4H/|c|\rceil\}.
+$$
+For **every** $n\ge N_P$,
+$$
+ |P(\zeta^{(n)}(3),\zeta^{(n+1)}(3))|
+ \ge \tfrac49 |c| X_n^d r_n^j
+ \ge \tfrac{11}{25}|c|A_n.                                      \tag{1c}
+$$
+Indeed, $\log n\ge4$ implies $D_n\ge\lfloor n/2\rfloor\ge d$. The weight ordering in §2.1 gives $V=X_n^d r_n^j$ for the largest active weight. The sum of the remaining terms has norm at most
+$HV/(r_n-1)\le 5|c|V/9$. Only the leading coefficient needs a lower bound. Now $V\ge X_n\ge 99A_n/100$, which proves (1c). Nonzero constants have no zeros.
+
+The same estimate identifies the leading term including its phase. Write $u_n=\zeta^{(n)}(3)$ and $v_n=\zeta^{(n+1)}(3)$. For $n\ge20$ and $1\le d\le D_n$ the leading term has modulus $|c|V>0$. Hence
+$$
+ \left|\frac{P(u_n,v_n)}{c u_n^{d-j}v_n^j}-1\right|
+ \le \frac{H}{|c|(r_n-1)}
+ \le \frac{20H}{9n|c|}.                                             \tag{1d}
+$$
+This relative estimate also applies when the polynomial depends on $n$. The quotient tends to one along any such family with $H/|c|=o(n)$ and $1\le d\le D_n$. The proof divides the absolute tail estimate by the norm of the leading term, without a lower bound on the other nonzero coefficients.
+
+In particular the two derivative sequences are algebraically independent over $\mathbb C$ modulo eventual equality on **every infinite subset of orders**. Indeed, any nonzero polynomial has only finitely many zero evaluations on the full sequence. This also supplies an effective cutoff for the margin $A_n/n$ by additionally requiring $n>25/(11|c|)$. The integer-coefficient Lean theorem covers (1a)–(1b). Formulas (1c) and (1d) are paper consequences of the weight estimates and the leading-coefficient argument.
+
+### 2.4. Near-optimal integer height for the explicit margin
+
+The elementary weight comparison also gives
+$$
+ \boxed{\quad n\ge20,\quad 1\le\deg P\le D_n,\quad H(P)\le n/2-1
+ \ \Longrightarrow\ |P(u_n,v_n)|>2A_n/5,\quad P\in\mathbb Z[X,Y].\quad} \tag{1e}
+$$
+This strengthens the height on paper. The Lean endpoint retains $n/4$.
+
+Set $e_n=16(2/3)^{n+1}$. Section 2.1 gives $|X_n/A_n-1|\le e_n$. Here $e_{20}<1/300$ and $(n+1)e_n$ decreases for $n\ge20$. Thus
+$$
+ \left|r_n-\frac{n+1}{2}\right|
+ \le\frac{n+1}{2}\,\frac{e_n+e_{n+1}}{1-e_n}
+ <\frac{35}{598}<\frac1{16}.
+$$
+Hence $r_n-1-H(P)\ge7/16$. If the largest active weight $V$ is at least $r_n X_n$, the geometric estimate gives
+$$
+ |P(u_n,v_n)|\ge\frac{r_n-1-H(P)}{r_n-1}V
+ \ge \frac7{16}\frac{r_n}{r_n-1}X_n>\frac25 A_n.
+$$
+The only other possibility is $V=X_n$, by the ordered list in §2.1. Then $P$ has the form $bX+c$ with $|b|\ge1$, so $|P(u_n,v_n)|\ge X_n-H(P)$. Since $1\le D_n$ and $n^{D_n}\le A_n/2$, we have $n/2\le A_n/4$, which proves the desired margin also in this case.
+
+For every odd $n\ge21$ the linear polynomial
+$$
+ P_n(X,Y)=Y+\frac{n+1}{2}X
+$$
+has integer coefficients, degree one and height $(n+1)/2$. It is in the degree range since $\log n\ge\log 20>5/2$ implies $D_n\ge1$. The alternating signs give
+$$
+ |P_n(u_n,v_n)|=X_n\left|r_n-\frac{n+1}{2}\right|
+ < X_n/16<2A_n/5 .
+$$
+The ratio estimate also gives $|P_n(u_n,v_n)|=O(n e_n A_n)=o(A_n/n)$. Thus $1/2$ is the supremum of constants $\lambda$ for which the margin in (1a) holds eventually at all heights $H\le\lambda n$ with the same degree cap. Every $\lambda<1/2$ follows from (1e) and every $\lambda>1/2$ fails along the odd orders. The boundary $\lambda=1/2$ is left undecided. The example establishes a small value, without asserting a zero.
+
+### 2.5. Why larger blocks need an additional argument
 
 For three orders a new phenomenon occurs. The pole values $A_n,A_{n+1},A_{n+2}$ satisfy
 $$
@@ -411,7 +469,7 @@ leaves the power saving with $\delta=\kappa/3$. Pairs of constants that are not 
 
 ## 8. Scope and evidence
 
-* Equations (1), (1a), (1b) and (15) have short proofs. They give a full tail of derivative orders for their specified classes.
+* Equations (1), (1a)–(1e) and (15) have short proofs. They give a full tail of derivative orders for their specified classes.
 * Equations (2) and (3) use the longer argument in §§3–6. The crucial inputs are the complete local expansion (7), the formal difference argument (9)–(11), and the separation of the phases in (13). These steps merit independent review before formalization.
 * The [OZDI-PDE source](https://github.com/randogelist/attack-on-stokes/blob/a363bcda9c160ce92abd4925c9979cdc652eff1d/OZDI_NONFULL_DENSITY_EQUIVALENCE/OZDI_NONFULL_DENSITY_EQUIVALENCE/main.lean) counts good numerical tuples as the **argument** increases. Its combinatorial proof has a general finite-prefix part that also applies to the present direction. Its arithmetic hypothesis for unrestricted polynomials is not established by the estimates here.
 * The open numerical question at a fixed argument is whether a positive proportion, or even infinitely many, of the derivative orders give tuples passing **every** nonzero rational polynomial simultaneously. The assertions above do not settle it.

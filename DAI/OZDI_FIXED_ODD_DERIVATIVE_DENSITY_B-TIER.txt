@@ -6,7 +6,7 @@ PAPER: DAI/OZDI_FIXED_ODD_DERIVATIVE_DENSITY.md
 SOURCE: OZDI_asym/OZDI_asym/FixedOdd.lean
 OPTIONAL TARGET: +OZDI_asym.FixedOdd:leanArts
 ENDPOINT: Secondgen.Admission.OZDI_FIXED_ODD_DERIVATIVE_DENSITY
-STATUS: Paper derivation with elementary PreLean source. Native check pending.
+STATUS: Elementary Lean root passed its native work check. Other results on paper.
 
 1. Scope and definitions
 ========================
@@ -65,7 +65,7 @@ are absent from the deductions.
 ========================================
 
 Each BX below has an on-paper derivation. The Lean files in this section
-are prepared source only. File names are relative to
+are covered by the final build in section 6. File names are relative to
 OZDI_asym/OZDI_asym/FixedOdd/ unless indicated otherwise.
 
 BX-FO-01   Positive moments and their error, sections 2 and 2.1.
@@ -77,7 +77,7 @@ BX-FO-01   Positive moments and their error, sections 2 and 2.1.
   Relative to A_n this is at most 16(2/3)^21 < 1/100 for n >= 20.
 
 BX-FO-02   Degree and ratio bounds, sections 2 and 2.1.
-  Degree.lean gives n^D_n <= A_n/2 by the exponential series at s = 3.
+  Degree.lean gives n^D_n <= A_n/2 by the exponential series evaluated at n, with s = 3 fixed.
   Envelope.lean uses BX-FO-01 and 2 A_(n+1) = (n+1) A_n to obtain
   0.99 A_n <= X_n <= 1.01 A_n and 1 + 9n/20 <= r <= n for
   r = X_(n+1)/X_n. Therefore r^D_n <= X_n.
@@ -137,20 +137,71 @@ BX-FO-08   Including the base value, (15) and section 7.1.
   fixed blocks, section 7.1 uses BX-FO-07 with the same lower bound
   after clearing fixed denominators, and counts pairs of polynomials.
 
+BX-FO-09   Effective complex-pair bound, (1c) and (1d).
+  For a fixed complex polynomial P of positive degree d, take the
+  coefficient c with largest second exponent j at degree d. If n >=
+  max(64, 2d, ceil(4H/|c|)), then D_n >= d. The separation from
+  BX-FO-02 and BX-FO-03 makes the leading weight X_n^d r^j dominant.
+  All other terms together cost at most 5|c| X_n^d r^j / 9. This gives
+  the lower bound (11/25)|c| A_n. Every nonzero polynomial therefore
+  has a finite zero set on these two sequences, including after restriction
+  to any infinite subset of orders. Division by the leading monomial
+  gives a relative error <= 20H/(9n|c|) over the whole degree range
+  1 <= d <= D_n, even for moving tests. These paper estimates use no
+  saddle expansion.
+
+BX-FO-10   Sharp asymptotic height coefficient for the margin, (1e).
+  For n >= 20 the error in r compared with (n+1)/2 is < 1/16 by the
+  full moment estimate of BX-FO-01. At H <= n/2 - 1 the geometric
+  remainder leaves at least 7V/(16(r-1)). This suffices for V >= r X_n.
+  When V = X_n the separate linear bound X_n - H suffices. For odd n
+  the test Y + ((n+1)/2)X misses the margin at height (n+1)/2. Hence
+  the supremal asymptotic linear height coefficient is 1/2. The exact
+  boundary H <= n/2 is outside this claim. This sharpness concerns
+  the absolute margin, with no assertion of a polynomial zero.
+
 5. Gaps and status
 ==================
 
-The local paper count covers BX-FO-01 through BX-FO-08. The longer
+The local paper count covers BX-FO-01 through BX-FO-10. The longer
 saddle, formal-series and discrepancy arguments merit independent review.
-Only BX-FO-01 through BX-FO-04 have PreLean drafts. The optional target
-leaves the default core unchanged. No new worker request, native result,
-kernel audit, certification or database admission is recorded here.
+Only BX-FO-01 through BX-FO-04 have a native work pass. The optional target
+leaves the default core unchanged. Native work checks apply only to the
+specific roots and sources recorded below. A work check alone provides
+no separate kernel audit, certification or database admission.
 
 The stronger numerical question would require passing all nonzero
 rational polynomials simultaneously at an individual order on infinitely
 many orders or on a positive proportion of them. The estimates above
 depend on test size and do not resolve that separate question. The
 OZDI-PDE and PNT-DAI obligations retain their previous status.
+
+6. Native work checks
+=====================
+
+Package OZDI_asym, Lean 4.33.0, worker leaner-e-01, target
++OZDI_asym.FixedOdd:leanArts. Each request is bound to the exact
+source below. These are native build-phase results.
+
+  ozdi-fixed-odd-607f6d90d1-e01  FINISHED  exit 1  attempt 1
+    Source   607f6d90d1570b5a72d74f669b7e4a8115963e73
+    Request  https://github.com/randogelist/test/blob/18e98a2dfe67d09d960301ec9d8183c5d85c74c7/requests/ozdi-fixed-odd-607f6d90d1-e01.json
+    Result   https://github.com/randogelist/test/actions/runs/50437116490/job/155624369594
+
+  ozdi-fixed-odd-4d812530c5-e01  FINISHED  exit 0  attempt 1
+    Source   4d812530c5c4779b1801365134097b13283efbdc
+    Request  https://github.com/randogelist/test/blob/377c8e4397fe2478fe035a05bf1c252ce975c519/requests/ozdi-fixed-odd-4d812530c5-e01.json
+    Result   https://github.com/randogelist/test/actions/runs/50437360023/job/155625178928
+
+The first build stopped in Polynomial.lean when the expected real type
+of an absolute value was propagated to the coefficient ring. The next
+source fixes the coefficient type at ℤ before casting to ℝ, including
+both occurrences in the root. The degree, height and margin are unchanged.
+
+The last build passed for the elementary pair and its window limit.
+This covers BX-FO-01 through BX-FO-04 at the recorded source.
+BX-FO-05 through BX-FO-10 remain on paper. No conjectural input
+is supplied to the root. No independent audit or certification is claimed.
 
 A-Tierability ready
 Remaining WX endpoints: 0
