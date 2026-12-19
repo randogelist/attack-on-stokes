@@ -1,0 +1,647 @@
+URH  |  PREINDEX OF THE SEVEN OPEN BRIDGES
+19 December 2026    B_TIER    Revision 1
+
+Target     TheEndOfRH.UNIVERSAL_RH TheEndOfRH.RHAxioms.selectedUniversal
+Sources    randogelist/attack-on-stokes at a5f58dce47b7643a7fb1d97d200f413ae8094eca
+Register   DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, revision 2, section 6
+           at bfe913b3a6c28b8405a1d4726c79c0b52103ef29
+Companion  DAI/URH_WX_PREINDEX.json
+
+Result     7 suppliers indexed, 7 open. No change to the register.
+
+The first construction to try is WX-03. Two named inputs give a recipe
+for every field of the product provider. The most useful shared lemma
+for WX-06 and WX-07 is that an AxisReadout turns right-half zero
+exclusion into the exact sparse bound. Section 4 gives a paper proof.
+
+1. Reading the index
+====================
+
+Fix F = selectedFamilies and U = selectedUniversal [C01–C02]. F replaces
+the Dedekind carrier with literal analytic continuations. RHAX00 fixes
+the other data. It supplies no identification of these objects with
+an arithmetic model. Every arrow below retains the selected predicates.
+
+  literal Dedekind  --WX-02--> general Hecke --WX-01--> Grand
+  finite Hecke      --WX-03--> literal Dedekind  (via containing product)
+
+  Grand    --WX-04--> readouts --WX-06--> sparse bounds  --> Grand line
+  motivic  --WX-05--> readouts --WX-07--> sparse bounds  --> motivic line
+
+The upper arrows transport zeros. A line theorem restricts in the reverse
+direction. With WX-01 through WX-03, selected_iff_grand_motivic reduces
+U to the conjunction of the two line laws. Fixing WX-04 and WX-05 gives
+selected_iff_sparse_budgets [C05–C06]. The five inputs persist in that
+equivalence.
+
+References such as F04 are lookup keys in section 6 and the JSON
+groups. Each WX record in the JSON has its exact parent contract, source
+link, first references, remaining input and suggested adapter. Local
+names in section 6 are written as in the defining files. Use the JSON
+for qualified names, exact URLs, roles and historical report links.
+
+The parent register, revision 2, indexes five Lean reductions. They
+are available as conditional steps with the following inputs.
+
+    BX-01  X01, F05, C06    selected split given the three providers
+    BX-02  X02              cutoff limits for each j and 0 < c ≤ 1
+    BX-03  R08              both reading identifications at every j
+    BX-04  X03, R09         eventual domination for a one-way result
+    BX-05  X04              weighted arithmetic readout on U itself
+
+For BX-02 take T(j,N) tending to A_j for each j. The test is cofinally
+many j, then cofinally many N with B_j (R_j − T(j,N)) ≤ c. This order
+already has a named Lean theorem. The arithmetic inequality remains
+the input to supply.
+
+2. Three structural suppliers
+=============================
+
+WX-01    General Hecke zeros into Grand                            OPEN
+----------------------------------------------------------------------
+First references    H05–H06, C04–C05.  Assumption only    H01.
+
+An adequate supplier is HistoricalFamilyCoverage A F.grand. Match
+A.Datum to F.hecke.Object and A.standardL to F.hecke.value. After
+transport along these identifications, a marked Hecke zero gives
+
+    (0 < Re ρ ∧ Re ρ < 1) ∧ value h ρ = 0
+       → 0 < Re ρ ∧ Re ρ < 1 ∧ A.standardL h ρ = 0.
+
+Then take the witness encode h and apply preserveZero h ρ. A fixed
+encoding is stronger than ZeroCover, which allows the witness to depend
+on ρ. Only the displayed zero implication is needed if the remaining
+AutomorphicData fields are unavailable.
+
+Alternative using WX-04 [R04–R05]. For each h, identify a Grand g
+whose centered completion at center ρ is u(ρ) times the Hecke value
+throughout the strip. A zero gives a completion zero. no_extra_zeros
+gives a Grand mark with the same center, hence the same ρ by injectivity
+of the coordinate shift. This direction needs no division by u.
+
+Missing    The selected degree-one realization or that zero implication.
+Checks     H02 uses the cover. H03 lands in U. H04 takes a cover as input.
+
+WX-02    Literal Dedekind zeros into general Hecke                  OPEN
+----------------------------------------------------------------------
+First references    D03–D05, C04.  Assumption only    D01.
+
+Unpack a literal object d as the value of a continuation D over K.
+For each such represented K, find a selected trivial-character Hecke
+object h_K with value holomorphic on ℂ except possibly 1 and equal to
+NumberField.dedekindZeta K on Re s > 1. This gives another continuation
+D' over K. DedekindContinuation.eq_of_strip D D' hstrip rewrites the
+given zero to the required zero of h_K at the same point.
+
+A direct strip equality with the represented value would also suffice.
+The literal witness already supplies D. No choice of a continuation
+over every number field is needed for this cover.
+
+Missing    The selected trivial-character object and matching values.
+Checks     D06 consumes the cover. D07 gives a degree-one line law.
+           D08 skips Hecke. D09 runs from Grand to Dedekind.
+
+WX-03    Containing product for each finite Hecke object            OPEN
+----------------------------------------------------------------------
+First references    F02–F05, D04, C10.  Assumption only    F01.
+
+Set H = F.finiteHecke. The two inputs to seek are
+
+    hol   HeckePuncturedHolomorphy H
+    fac   HeckeEulerFactorizationSupply H.
+
+For each L choose once from fac L a number field K_L with its instances
+and a witness P_L of HeckeEulerFactorization H L K_L. Use classical
+choice for this family of witnesses. Write D_L = P_L.continuation hol.
+The following is a paper construction of FiniteHeckeDedekindProduct
+literalDedekindFamily H.
+
+    extension L       D_L.toLiteralValue
+    dedekindValue d   d.val
+    count L           P_L.count
+    factor L          P_L.factors
+    contains L        P_L.contains
+    product_identity  unfold D_L.value, the very same finite product
+    zero_readout      for any d and ρ take ⟨hstrip, hzero⟩
+
+The continuation uses the complex Euler identity on Re s > 1 and
+holomorphy of the factors off one. The strip identity then follows by
+definition. zero_readout works for every literal d, including d outside
+the image of extension. F04 also propagates an individual factor zero.
+F05 takes the assembled product to the existing cover.
+
+Missing    Supply hol and fac on this H. Their presence as fields in
+           ReducedDownwardCoverage gives the input types. Only these
+           projections are needed for this construction.
+Checks     RHAX04 names the product assumption. RHAX03 [D02] concerns
+           all-field continuation. F06–F08 treat a real parameter or a
+           special case. F09 gives a map factorization. None supplies
+           the selected complex containing product.
+
+The legacy selectedCoverage [C07] assumes H01, D01 and F01. The
+contracted downward chain [C08–C09] starts from U and uses a separate
+Dedekind research axiom. Neither assembles independent suppliers here.
+
+3. Two readout families
+=======================
+
+For each object keep the same mark Z, divisor μ and reading sequences
+B, R, A throughout. The following sufficient construction is shared.
+The left column lists the six actual fields of AxisReadout [R01].
+
+    divisor      One fixed centered divisor from R02 or R05 via R07.
+    grows        oddAnchor_grows for B_j = 5/2 + 2j, or prove growth.
+    atom         Integer multiplicity and reflection give mass ≥ 1 at
+                 positive centered abscissa |Re s − 1/2| [R03].
+    support      offzero_null and no_extra_zeros give a marked
+                 abscissa for μ-almost every point [R03].
+    integrable   off_axis_integrable at every anchor [R06].
+    gap          hadamard at every anchor, with R and A matched to
+                 fullResolvent and criticalResolvent respectively.
+
+R07 constructs movingReadout for the canonical readings. R08 transports
+to specified readings by two equalities for all j. For the arithmetic
+interpretation, identify the statistic and its limit on the same
+objects. R09 gives a one-way variant without support. It cannot be
+used for the atom-and-support argument in section 4.
+
+WX-04    Grand readout family                                      OPEN
+----------------------------------------------------------------------
+First references    R05–R08, G01, G03–G05, B17.
+
+Use Z g = F.grand.nontrivialZero g. Seek one GlobalPLSIAdapter Z and
+ResolventDecomposition at every (g,j). For the prime comparison, the
+LC-I field primePowerReconstruction supplies convergence once a
+LanglandsCompletionConstruction is available. Identify its spectral
+statistic on oddTest j N with the critical test integral. This yields
+the limit field of OddReconstruction, and B17 passes to the critical
+resolvent. For a mixed block, identify the statistic on blockTest n N
+instead [B08–B10]. Avoid assuming LC-II zeroSpectralRepresentation
+[G02], which itself forces the line law.
+
+The AHVRPNT route [G03–G05] requires principal matches and the explicit
+otherReconstruction field. G06–G11 isolate the concrete principal
+case. principal_block_estimate controls each fixed prefix. With an
+extension and decomposition, principal_critical_eq identifies the
+restricted trace. Under those hypotheses equality of the full trace
+to principalReading at one anchor is equivalent to the line law.
+A matching XiGerm suffices there. The general G08 still takes hAHVR.
+
+Missing    Realize the selected Grand completion and decomposition,
+           plus independent arithmetic matches for every object.
+           A designated principal index needs its own identification.
+
+WX-05    Motivic readout family                                    OPEN
+----------------------------------------------------------------------
+First references    C04, R02–R08, G05.  Direction checks    M01–M04.
+
+Use Z m = F.motivic.marked.nontrivialZero m. StripLFamily gives strip
+holomorphy and a nonzero value somewhere for each m. A sufficient
+realization supplies a centered completion with both zero maps, exact
+multiplicities, same-object reflection and the anchor decompositions.
+For the summed prime route use an arithmetic statistic on these objects
+and prove its odd-test limits. This statistic is additional data.
+
+Missing    The motivic realization and its arithmetic identification.
+           M03 sends χ to χ⁻¹ and s to 1−s. A same-object reflection
+           needs a further identification. M04 packages adapters.
+Checks     M01 embeds into U and M02 restricts from U. An independent
+           motivic-to-Grand cover can bypass WX-05 and WX-07 on a
+           different route [B12–B13]. It does not construct either.
+
+4. Two sparse bounds and a common right-half test
+=================================================
+
+For either readout W, write D_j = B_j (R_j − A_j) and E_j = B_j (D_j − 1).
+The required statement is that for every J there is j ≥ J with D_j ≤ 1.
+The successful indices may depend on the object.
+
+Original hypotheses [B01–B04, B14–B16]. It suffices to show D_j ≤
+1 + e_j/B_j cofinally with e_j tending to zero. Equivalently to the
+line law, test logAverage E n ≤ 0 cofinally in n. This uses the exact
+OZDI mean, the sum of E_j/j for j from 1 to n divided by log n. The
+density framework transfers a sign once proved. It supplies no sign
+for these arithmetic readings by itself. A bare 1 + o(1) bound does
+not suffice for AxisReadout. B07 is a lower bound.
+
+Extra hypotheses [B05–B06, B08–B13, B17–B19]. With the stronger
+reflected divisor, a fixed threshold below two is possible. With
+factorization, decompositions and reconstruction, B11 uses summed
+blocks at threshold one in both sectors. The order in BlockBound is
+
+    cofinally n, choose one N, then cofinally X,
+    logMoment Q n − P(n,N,X) ≤ c.
+
+The cutoff N is fixed before X. A sum of odd-test limits needs no
+linearity of the prime statistic. A mixed test needs its own limit or
+a one-sided ceiling. The selected ceiling theorem also asks for the
+motivic-to-Grand cover, gamma data and c + δ < 2.
+
+Common proposed adapter    B-TIER_ONLY    [R01, B01, A01, A05]
+----------------------------------------------------------------------
+For an AxisReadout W of Z, the following three properties are equivalent.
+
+    (i)    No s with Z s has Re s > 1/2.
+    (ii)   Every s with Z s has Re s = 1/2.
+    (iii)  D_j ≤ 1 for arbitrarily large j.
+
+Proof of (i) → (ii). If s is off the line, W.atom gives a singleton
+{p} of real mass at least one with p.1 = |Re s − 1/2| > 0. The support
+property must hold at p. Otherwise the singleton is contained in the
+exceptional null set, so its measure and hence its real mass are zero.
+W.support therefore supplies t with Z t and Re t − 1/2 = p.1 > 0,
+contradicting (i). The converse is immediate. B01 gives (ii) ↔ (iii).
+
+Thus on this route it suffices to transport only right-hand marked
+zeros to arithmetic right-hand zeros. The witness may even depend on
+the point. There is no need to impose a second reflection hypothesis
+on the arithmetic model once W is supplied. This observation uses
+the full W, including support, and makes no assertion of (i).
+
+WX-06    Grand sparse bound                                        OPEN
+----------------------------------------------------------------------
+First references    B01, B04, B11, A05, A07.  Requires WX-04.
+
+Use the Grand readouts. For a block approach identify the reconstructed
+Grand statistic with F.grand.primeStatistic. Prove the comparison
+cofinally for each g. The principal estimate G11 helps only at a matched
+index. B13 can isolate the remaining indices with the extra cover,
+extension, decompositions, statistic identification and principal germ.
+
+For the right-half approach, ReverseHistoricalFamilyCoverage A F.grand
+[A07] sends selected marks to arithmetic marks. Restrict its preserveZero
+to right-hand marks, apply RightZeroFree A and the paper adapter above.
+This reverses the encoding used in WX-01. The forward encoding alone
+does not suffice. A08 includes both directions.
+
+Missing    The Grand comparison or an independent right-half exclusion
+           with matching transport. Section 5 identifies the arithmetic
+           hypotheses for one such exclusion.
+
+WX-07    Motivic sparse bound                                      OPEN
+----------------------------------------------------------------------
+First references    B01, B04, B11, H05, A05.  Requires WX-05.
+
+Use the motivic readouts. B11 allows a separate motivic prime statistic
+and separate successful prefixes. For the arithmetic approach match
+A.Datum to F.motivic.Object and A.standardL to F.motivic.value. As in
+WX-01, regroup strip membership and vanishing to get NontrivialZero.
+Here the destination is the arithmetic model itself. RightZeroFree A
+and the paper adapter then give the sparse conclusion.
+
+Missing    The motivic comparison or genuine coefficients, continuation
+           and growth control in this matched model. A strip value
+           alone supplies none of the latter. No Grand success set or
+           motivic-to-U inclusion gives this estimate.
+
+5. Arithmetic route for WX-06 and WX-07
+========================================
+
+The arithmetic argument can use distinct models for the two sectors.
+For each model A the source chain is
+
+    ordinary Euler hypotheses [A02]
+       → EulerCayleyGerm
+    + absolute prime moments, Cayley continuation, pole analyticity [A03]
+       → PrimeCayleyContinuationInputs
+       → ExponentialTail and TaylorObstruction [A04]
+    + FiniteArithmeticBound A [A01]
+       → RightZeroFree A [A05].
+
+A02 asks for vanishing of the von Mangoldt coefficient at one,
+differentiability and nonvanishing of both the pole factor and L on
+Re s > 1, and the logarithmic-derivative series identity. A06 is a
+second route to the full arithmetic line law if ZeroReflection is
+available. A09 handles reflection on a centered analytic datum.
+The completed-universe theorem A14 requires a separate coverage
+witness for its own target.
+
+A logarithmic test for the growth input    B-TIER_ONLY
+----------------------------------------------------------------------
+Fix an arithmetic object d and put c_k = finitePrimeLaguerre A d k.
+For b > 1 define
+
+    S_b(n) = sum over 0 ≤ k < n of ‖c_k / b^k‖².
+
+Then WeightedL2 c is equivalent to the following finite-prefix test.
+
+    For each b > 1 there is a finite real C_b such that
+    logAverage S_b n ≤ C_b for arbitrarily large n.
+
+If the squares are summable, the partial sums converge to their total.
+By logAverage_tendsto the means converge to the same value. Take the
+total plus one for C_b. Conversely, if S_b(k) > C_b at any k, monotonicity
+bounds the whole tail below by S_b(k). logAverage_eventually_gt then
+places all sufficiently late means strictly above C_b, a contradiction.
+Bounded increasing partial sums of these nonnegative terms give
+summability. This proves the equivalence on paper [A10–A12, B14–B15].
+
+By A11, this test for every d gives FiniteArithmeticBound A. A13 offers
+an equivalent unitary moment certificate for all b > 1. The bound C_b
+still needs proof for each b and object. This positive energy test and
+the signed mean of E_j in section 4 are distinct. Their connection
+runs through A05 and zero transport.
+
+Recommended order
+-----------------
+1. Assemble the WX-03 product from the two named inputs. Check the
+   resulting generic constructor separately from supplying its inputs.
+2. Prove the common right-half lemma directly from AxisReadout, then
+   specialize it via A05 to both sectors with explicit zero transport.
+3. Prove the logarithmic energy criterion by A12 and instantiate A11.
+   Keep the required arithmetic estimates and model matches explicit.
+
+6. Source and evidence key
+===========================
+
+SOURCE_DECLARATION records a source location. AXIOM_ONLY labels an
+assumption, including the fixed data context. HISTORICAL_NATIVE_PASS
+refers only to the named job at its recorded revision. The JSON
+attaches a report only when the qualified name appeared in that job's
+axiom printout. OPEN_ADAPTER means that a selected realization or
+transport is still needed. B-TIER_ONLY identifies a paper derivation.
+No new Lean build, import compatibility check or kernel audit is
+claimed for this index. The parent register and both spines stand.
+
+153 declarations in 66 files. 6 axioms. 44 names matched to historical prints.
+
+closure    363f9342dbaf525e3474895eec5c5d050a1ec0d9
+  +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHGamma:leanArts
+  https://github.com/randogelist/test/actions/runs/50537265077/job/155936932796
+spine    3a4f06b7db8cba137c2b24844f8fe60a366a3c27
+  +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHBTier:leanArts
+  https://github.com/randogelist/test/actions/runs/50539835283/job/155944989425
+logarithmic    a5f58dce47b7643a7fb1d97d200f413ae8094eca
+  +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHLogSpine:leanArts
+  https://github.com/randogelist/test/actions/runs/50543991168/job/155957991887
+
+The following prefixes expand to repository paths at the source pin.
+
+U/   OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
+O/   OZDI_asym/OZDI_asym/
+T/   The_end_of_rh/
+L/   langlands-assembly/LanglandsAssembly/
+A/   LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/
+P/   LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/
+H/   LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/
+
+Each row gives a lookup key, file and starting lines for its names.
+An asterisk marks an axiom. Report details are in the JSON file.
+
+C01  T/UniversalRH/AxiomaticContext.lean
+       13  *RHAX00_FAMILY_DATA
+C02  T/UniversalRH/AxiomaticContext.lean
+       16   selectedFamilies
+       21   selectedUniversal
+C03  T/TheEndOfRH/Providers/Coverage.lean
+       13   RHFamilyData
+       24   ExactFamilyCoverage
+C04  T/TheEndOfRH/Core/Family.lean
+       16   ZeroCover
+       43   StripLFamily
+       49   StripLFamily.marked
+C05  U/URHCanonical.lean
+       28   DownwardProviders
+       62   selected_iff_grand_motivic
+C06  U/URHBTier.lean
+       52   selected_b_tier_root
+       29   selected_iff_sparse_budgets
+C07  T/TheEndOfRH/RHOnlyAxiomatic.lean
+       20   selectedCoverage
+C08  T/TheEndOfRH/RHOnlyContracted.lean
+       22   RH_DOWNWARDS_CHAIN_CONTRACTED
+C09  T/DedekindRH/ResearchAxiom.lean
+       18  *RE_DEDEKIND_RH
+C10  T/TheEndOfRH/CoreMainReduced.lean
+       22   ReducedDownwardCoverage
+
+H01  T/Attachments/LegacyUniversalAxioms/GeneralHeckeGRH/Axioms.lean
+       13  *RHAX01_GRAND_HECKE_COVER
+H02  T/GeneralHeckeGRH/FromGrand.lean
+       10   GRAND_TO_GENERAL_HECKE
+H03  T/UniversalRH/CanonicalFamily.lean
+       53   canonicalGeneralHeckeCover
+H04  T/Attachments/CategoricalEndpoint/Transport.lean
+      139   spectralHomOfZeroCover
+H05  L/GrandRHArithmeticSkeleton.lean
+       22   AutomorphicData
+       33   NontrivialZero
+H06  L/GrandRHArithmeticSkeleton.lean
+      377   HistoricalFamilyCoverage
+
+D01  T/Attachments/LegacyUniversalAxioms/DedekindRH/Axioms.lean
+       12  *RHAX02_HECKE_DEDEKIND_COVER
+D02  T/Attachments/LegacyUniversalAxioms/DedekindRH/Axioms.lean
+       17  *RHAX03_DEDEKIND_CONTINUATION
+D03  T/DedekindRH/Statement.lean
+       18   DedekindContinuation
+D04  T/DedekindRH/LiteralCoverage.lean
+       62   IsDedekindValue
+       68   literalDedekindFamily
+       72   DedekindContinuation.toLiteralValue
+D05  T/DedekindRH/LiteralCoverage.lean
+       36   DedekindContinuation.eq_of_strip
+D06  T/DedekindRH/FromGrandAndHecke.lean
+       10   GENERAL_HECKE_TO_REPRESENTED_DEDEKIND
+D07  U/URHCanonical.lean
+       75   literal_degree_one
+D08  L/DedekindGrandRHBridge.lean
+       80   DedekindSubfamilyEmbedding
+D09  L/DedekindGrandRHStrengthening.lean
+      132   DedekindExactZeroCover
+
+F01  T/FiniteHeckeGRH/Axioms.lean
+       13  *RHAX04_CLASS_FIELD_PRODUCT
+F02  T/TheEndOfRH/Providers/Arithmetic.lean
+       26   FiniteHeckeDedekindProduct
+F03  T/FiniteHeckeGRH/FromDedekind.lean
+       27   HeckePuncturedHolomorphy
+       33   HeckeEulerFactorizationSupply
+       16   HeckeEulerFactorization
+F04  T/FiniteHeckeGRH/FromDedekind.lean
+       40   HeckeEulerFactorization.continuation
+       53   HECKE_ZERO_OF_LITERAL_DEDEKIND_PRODUCT
+F05  U/URHBXSplit.lean
+       14   finiteHecke_zero_cover
+       32   DownwardProviders.finiteHecke_cover
+F06  H/ClassField/HeckeL/EulerProduct.lean
+      189   hasProd_eulerProd
+      237   hasSum_eulerProd
+F07  H/ClassField/HeckeL/HeckeContinuation.lean
+      108   exists_analyticAt_one_eulerProd
+F08  H/CM/Genus/QuadraticZeta.lean
+       63   eulerProd_one_eq_zeta_mul
+F09  H/ClassField/Global/Avatars.lean
+      161   exists_comp_artinMap
+
+R01  U/URHMovingAnchor.lean
+       52   AxisReadout
+R02  U/URHDivisor.lean
+       14   CenteredDivisor
+R03  U/URHDivisor.lean
+       30   CenteredDivisor.real_atom
+       38   CenteredDivisor.atom
+       47   CenteredDivisor.support
+       56   CenteredDivisor.readout
+R04  L/PoissonLelongCore.lean
+       81   AnalyticProviders
+      195   center
+R05  L/PoissonLelongTopLevel.lean
+       22   GlobalPLSIAdapter
+R06  L/PLSIAHVRPNTExhaustion.lean
+       50   ResolventDecomposition
+R07  U/URHReadout.lean
+       19   divisorOfPLSI
+       39   oddAnchor
+       41   oddAnchor_grows
+       30   movingReadout
+R08  U/URHBTier.lean
+       82   arithmeticReadout
+R09  U/URHBXForward.lean
+       50   bx04_forward
+
+G01  L/LanglandsCompletion.lean
+       12   LanglandsFamily
+       27   LanglandsCompletionConstruction
+G02  L/LanglandsCompletion.lean
+       42   LanglandsCompletionIdentification
+G03  L/PLSIAHVRPNTExhaustion.lean
+      126   AHVRPNTFamilyExtension
+G04  L/PLSIAHVRPNTExhaustion.lean
+      148   AHVRPNT_FAMILY_RECONSTRUCTION
+      178   AHVRPNT_WEIGHTED_READOUT_EXACT
+G05  U/URHPrimeTest.lean
+       23   OddReconstruction
+       31   fromAHVRPNT
+G06  A/AHVRBuild.lean
+       46   principal_character_ahvr
+G07  P/AHVRPrimeMoments.lean
+      146   principal_zeroCountingMeasure_from_primePowerMoments
+G08  P/AHVRPNT.lean
+       16   zeroCountingMeasure_from_primePowers
+G09  U/URHPrincipal.lean
+       43   principalMomentPNT
+G10  U/URHXi.lean
+       28   principal_critical_eq
+       38   principal_read_iff_line
+       54   XiGerm
+       58   XiGerm.read
+G11  U/URHBlock.lean
+       86   principal_block_estimate
+
+M01  T/UniversalRH/AxiomaticContext.lean
+       35   selectedMotivicCover
+M02  T/MotivicRH/FromUniversal.lean
+       10   UNIVERSAL_TO_MOTIVIC
+M03  L/AHVRPNTStandardCompletionBridge.lean
+      159   completion_reflected_zero
+      214   standardAnchor
+M04  L/NativeImports/ExactMaster.lean
+       33   ExactMasterBridgePackage
+
+B01  U/URHMovingAnchor.lean
+       73   AxisReadout.iff_sparse
+B02  U/URHCutoff.lean
+      102   AxisReadout.eventual_scaled_excess
+      120   AxisReadout.iff_cutoffs_scaled
+B03  U/URHReciprocal.lean
+       55   AxisReadout.sparse_of_reciprocal_error
+B04  U/URHMean.lean
+       25   AxisReadout.iff_reciprocal_mean
+       57   selected_iff_reciprocal_means
+B05  U/URHPair.lean
+       84   CenteredDivisor.iff_below_two
+B06  U/URHBTier.lean
+       68   selected_iff_liminf
+B07  L/PLSIAHVRPNTExhaustion.lean
+       59   AHVR_RESOLVENT_DEFECT_NONNEG
+B08  U/URHBlockTest.lean
+       18   blockTest
+       40   blockTest_integral
+B09  U/URHBlock.lean
+       32   BlockBound
+       42   BlockLimit
+       38   summedPrime
+       35   mixedPrime
+B10  U/URHBlock.lean
+      104   OddReconstruction.summed_limit
+      111   mixed_limit
+      144   iff_blockBound
+B11  U/URHLogSpine.lean
+       62   selected_iff_summed_blocks
+B12  U/URHLogSpine.lean
+       23   BlockCeiling
+       39   line_of_block_ceiling
+       93   selected_urh_of_block_ceilings
+B13  U/URHLogSpine.lean
+      108   selected_iff_gamma_blocks
+      128   selected_iff_ahvr_blocks
+      143   selected_iff_remaining_blocks
+
+A01  L/GrandRHArithmeticSkeleton.lean
+      102   finitePrimeLaguerre
+      113   Subexponential
+      116   FiniteArithmeticBound
+       42   RightZeroFree
+A02  L/GrandRHOrdinaryEulerBridge.lean
+      106   eulerCayleyGerm_of_ordinaryEuler
+A03  L/GrandRHLaguerreGenerating.lean
+      191   continuationInputs_of_eulerGerm
+A04  L/GrandRHNativeAnalyticClosure.lean
+       78   PrimeCayleyContinuationInputs.exponentialTail
+       83   PrimeCayleyContinuationInputs.taylorObstruction
+A05  L/GrandRHAxiomTransport.lean
+      279   rightZeroFree_of_finiteArithmeticBound
+A06  L/GrandRHArithmeticSkeleton.lean
+      203   ForwardConditions
+      223   GRAND_RH_CONDITIONAL_FORMAL_CLOSURE
+A07  L/SoftATierPoissonLelongArithmeticClosure.lean
+       26   ReverseHistoricalFamilyCoverage
+       34   grandRHPlus_of_arithmeticGrandRH
+A08  L/PLSIAxiomaticMaster.lean
+       28   ArithmeticPLSIAlignment
+A09  L/PoissonLelongCore.lean
+      147   noPositiveZero_iff_criticalLine
+A10  L/GrandRHAxiomTransport.lean
+       25   weightedCoefficient
+A11  L/GrandRHNativeCircle.lean
+       24   WeightedL2
+       65   weightedL2_iff_subexponential
+A12  U/URHLogAverage.lean
+       95   logAverage_eventually_gt
+      115   logAverage_tendsto
+B14  O/LogarithmicDensity/Average.lean
+       16   mean
+B15  U/URHLogAverage.lean
+       22   logAverage
+B16  U/URHReciprocal.lean
+       19   reciprocalExcess
+       38   AxisReadout.iff_reciprocal
+B17  U/URHCompactTest.lean
+       72   testIntegral_tendsto
+B18  U/URHNormalization.lean
+       19   Factorization
+       27   factorTerm
+       30   Factorization.approx
+B19  U/URHGamma.lean
+       33   GammaExpansion
+       40   GammaExpansion.toFactorization
+A13  L/GrandRHNativeAAUR.lean
+      193   AAURWitness
+      203   AAUR
+      231   aaur_iff_weightedL2
+A14  L/GrandRHNativeAnalyticClosure.lean
+       73   PrimeCayleyContinuationInputs
+       90   GRAND_RH_COMPLETED_FROM_WEIGHTED_L2_AND_CONTINUATION_INPUTS
+
+X01  U/URHBXSplit.lean
+       54   selected_split
+       28   DownwardProviders.dedekind_cover
+X02  U/URHBXCutoff.lean
+       49   AxisReadout.iff_nested_cutoffs
+       70   universal_iff_nested_cutoffs
+X03  U/URHBXForward.lean
+       18   ForwardReadout
+       29   AxisReadout.toForward
+X04  U/URHBTier.lean
+       92   exhaustion_iff_urh

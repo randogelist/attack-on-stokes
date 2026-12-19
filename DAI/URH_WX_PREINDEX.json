@@ -1,0 +1,3260 @@
+{
+  "schema": "URH_WX_PREINDEX_v1",
+  "repository": "randogelist/attack-on-stokes",
+  "source_commit": "a5f58dce47b7643a7fb1d97d200f413ae8094eca",
+  "documents": [
+    "https://github.com/randogelist/attack-on-stokes/blob/bfe913b3a6c28b8405a1d4726c79c0b52103ef29/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt",
+    "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/DAI/URH_CONDITIONAL_SPINE_B-TIER.txt",
+    "https://github.com/randogelist/attack-on-stokes/blob/2b4f8961724f7c6463ed7751235734bfe7617f47/DAI/URH_LOGARITHMIC_SPINE_B-TIER.txt"
+  ],
+  "target": "TheEndOfRH.UNIVERSAL_RH TheEndOfRH.RHAxioms.selectedUniversal",
+  "scope": "Source navigation only. Reports refer to their own source revisions and targets. Suggested adapters have no build claim.",
+  "summary": {
+    "open_bridges": 7,
+    "discharged": 0,
+    "source_files": 66,
+    "declarations": 153,
+    "axioms": 6,
+    "names_in_historical_printouts": 44
+  },
+  "parent_revision": 2,
+  "bx_references": {
+    "BX-01": [
+      "X01",
+      "F05",
+      "C06"
+    ],
+    "BX-02": [
+      "X02"
+    ],
+    "BX-03": [
+      "R08"
+    ],
+    "BX-04": [
+      "X03",
+      "R09"
+    ],
+    "BX-05": [
+      "X04"
+    ]
+  },
+  "bridges": {
+    "WX-01": {
+      "title": "Selected general Hecke zero cover into Grand",
+      "status": "OPEN_ADAPTER",
+      "premise": "H-01",
+      "contract": "TheEndOfRH.ZeroCover F.hecke.marked (TheEndOfRH.grandMarked F.grand)",
+      "meaning": "For every selected Hecke object h and marked zero s, produce a selected Grand object g with F.grand.nontrivialZero g s.",
+      "parent": "https://github.com/randogelist/attack-on-stokes/blob/bfe913b3a6c28b8405a1d4726c79c0b52103ef29/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L773",
+      "requires_readout": [],
+      "first_references": [
+        "H05",
+        "H06",
+        "C04",
+        "C05"
+      ],
+      "references": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C10",
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "R04",
+        "R05",
+        "X01"
+      ],
+      "suggested_adapter": "Send a marked Hecke zero through HistoricalFamilyCoverage.preserveZero after matching the standard L-value.",
+      "missing": "Selected degree-one realization or a same-point zero implication."
+    },
+    "WX-02": {
+      "title": "Literal Dedekind zero cover into selected general Hecke",
+      "status": "OPEN_ADAPTER",
+      "premise": "H-02",
+      "contract": "TheEndOfRH.ZeroCover (TheEndOfRH.dedekindMarked F.dedekind) F.hecke.marked",
+      "meaning": "For every selected Dedekind object d and marked zero s, produce a selected Hecke object h with the same marked zero. Here F.dedekind = literalDedekindFamily.",
+      "parent": "https://github.com/randogelist/attack-on-stokes/blob/bfe913b3a6c28b8405a1d4726c79c0b52103ef29/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L793",
+      "requires_readout": [],
+      "first_references": [
+        "D03",
+        "D04",
+        "D05",
+        "C04"
+      ],
+      "references": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "X01"
+      ],
+      "suggested_adapter": "Turn the selected trivial-character Hecke value into a second continuation over the represented field. Apply eq_of_strip.",
+      "missing": "Trivial-character representative with off-one holomorphy and Euler agreement, or direct strip matching."
+    },
+    "WX-03": {
+      "title": "Selected finite Hecke containing-Dedekind product provider",
+      "status": "OPEN_ADAPTER",
+      "premise": "H-03",
+      "contract": "TheEndOfRH.FiniteHeckeDedekindProduct F.dedekind F.finiteHecke",
+      "meaning": "Supply extension, dedekindValue, finite factors, containment of every chosen finite-Hecke factor, the exact strip product identity, and zero_readout into the same selected Dedekind predicate.",
+      "parent": "https://github.com/randogelist/attack-on-stokes/blob/bfe913b3a6c28b8405a1d4726c79c0b52103ef29/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L813",
+      "requires_readout": [],
+      "first_references": [
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "D04",
+        "C10"
+      ],
+      "references": [
+        "C01",
+        "C02",
+        "C03",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "D02",
+        "D03",
+        "D04",
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08",
+        "F09",
+        "X01"
+      ],
+      "suggested_adapter": "Choose one factorization per object and use its continuation as the literal extension. See section 2 for all seven projections.",
+      "missing": "Both HeckePuncturedHolomorphy and HeckeEulerFactorizationSupply for the selected finite Hecke family."
+    },
+    "WX-04": {
+      "title": "Actual Grand readout family",
+      "status": "OPEN_ADAPTER",
+      "premise": "H-04",
+      "contract": "For every g : F.grand.Datum, supply AxisReadout (fun s => F.grand.nontrivialZero g s) (bG g) (fG g) (aG g).",
+      "meaning": "Per object: one fixed centered divisor, growing anchors, integer-normalized off-line atom, marked-zero support, kernel integrability, and exact full-minus-arithmetic gap. The readouts must come from the intended arithmetic object.",
+      "parent": "https://github.com/randogelist/attack-on-stokes/blob/bfe913b3a6c28b8405a1d4726c79c0b52103ef29/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L833",
+      "requires_readout": [],
+      "first_references": [
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "G01",
+        "G03",
+        "G05",
+        "B17"
+      ],
+      "references": [
+        "C01",
+        "C02",
+        "C03",
+        "C05",
+        "C06",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "M04",
+        "B17",
+        "X01",
+        "X03",
+        "X04"
+      ],
+      "suggested_adapter": "Use arithmeticReadout objectwise after matching both readings. Reconstruct the critical statistic on odd tests.",
+      "missing": "Actual selected Grand divisor, decompositions and arithmetic identifications beyond the principal example."
+    },
+    "WX-05": {
+      "title": "Actual motivic readout family",
+      "status": "OPEN_ADAPTER",
+      "premise": "H-05",
+      "contract": "For every m : F.motivic.Object, supply AxisReadout (fun s => F.motivic.marked.nontrivialZero m s) (bM m) (fM m) (aM m).",
+      "meaning": "The same six readout obligations, per actual motivic object, with one divisor fixed across its anchors.",
+      "parent": "https://github.com/randogelist/attack-on-stokes/blob/bfe913b3a6c28b8405a1d4726c79c0b52103ef29/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L853",
+      "requires_readout": [],
+      "first_references": [
+        "C04",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "G05"
+      ],
+      "references": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "G05",
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "B17",
+        "X01",
+        "X03",
+        "X04"
+      ],
+      "suggested_adapter": "Build exact centered divisors on the motivic marked predicates and assemble the six fields in section 3.",
+      "missing": "Same-object motivic realization, integrability, gap and independent arithmetic identification."
+    },
+    "WX-06": {
+      "title": "Grand sparse scaled-gap upper bound",
+      "status": "OPEN_ADAPTER",
+      "premise": "H-06",
+      "contract": "For every g and J : N, there exists j >= J with bG(g,j)*(fG(g,j)-aG(g,j)) <= 1.",
+      "meaning": "The exact frequent-atTop upper budget, independently for every Grand object. Successful anchor sets may depend on the object.",
+      "parent": "https://github.com/randogelist/attack-on-stokes/blob/bfe913b3a6c28b8405a1d4726c79c0b52103ef29/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L873",
+      "requires_readout": [
+        "WX-04"
+      ],
+      "first_references": [
+        "B01",
+        "B04",
+        "B11",
+        "A05",
+        "A07"
+      ],
+      "references": [
+        "C01",
+        "C02",
+        "C05",
+        "C06",
+        "H05",
+        "R01",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "B14",
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "B19",
+        "A13",
+        "A14",
+        "X01",
+        "X02",
+        "X04"
+      ],
+      "suggested_adapter": "Transport positive Grand marks by reverse coverage to an arithmetic model. Apply right zero exclusion and the atom and support argument in section 4.",
+      "missing": "Grand comparison or a right-hand zero transport and independent exclusion for every Grand object."
+    },
+    "WX-07": {
+      "title": "Motivic sparse scaled-gap upper bound",
+      "status": "OPEN_ADAPTER",
+      "premise": "H-07",
+      "contract": "For every m and J : N, there exists j >= J with bM(m,j)*(fM(m,j)-aM(m,j)) <= 1.",
+      "meaning": "The same exact upper budget, independently for every selected motivic object.",
+      "parent": "https://github.com/randogelist/attack-on-stokes/blob/bfe913b3a6c28b8405a1d4726c79c0b52103ef29/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L893",
+      "requires_readout": [
+        "WX-05"
+      ],
+      "first_references": [
+        "B01",
+        "B04",
+        "B11",
+        "H05",
+        "A05"
+      ],
+      "references": [
+        "C01",
+        "C02",
+        "C05",
+        "C06",
+        "H05",
+        "R01",
+        "G05",
+        "M01",
+        "M02",
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "B14",
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "B19",
+        "A13",
+        "A14",
+        "X01",
+        "X02",
+        "X04"
+      ],
+      "suggested_adapter": "Regroup the motivic marked predicate as an arithmetic zero for a matched model. Apply right zero exclusion and the argument in section 4.",
+      "missing": "Motivic comparison or matched arithmetic data, analytic inputs and independent growth estimate for every object."
+    }
+  },
+  "proposals": [
+    {
+      "status": "B-TIER_ONLY",
+      "section": 2,
+      "bridges": [
+        "WX-03"
+      ],
+      "statement": "HeckePuncturedHolomorphy and HeckeEulerFactorizationSupply give the seven product fields for the literal Dedekind carrier."
+    },
+    {
+      "status": "B-TIER_ONLY",
+      "section": 4,
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "statement": "For an AxisReadout, absence of right-hand marked zeros is equivalent to its exact sparse budget."
+    },
+    {
+      "status": "B-TIER_ONLY",
+      "section": 5,
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "statement": "For every b > 1, cofinally bounded logarithmic means of the weighted square partial sums characterize WeightedL2."
+    }
+  ],
+  "reports": {
+    "closure": {
+      "source_commit": "363f9342dbaf525e3474895eec5c5d050a1ec0d9",
+      "target": "+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHGamma:leanArts",
+      "exit_code": 0,
+      "job": "https://github.com/randogelist/test/actions/runs/50537265077/job/155936932796",
+      "request": "https://github.com/randogelist/test/blob/502e1899513aa0ec1ed9beda7f05ae60e276aa11/requests/dai-anchors-clfifth-363f9342db-e01.json",
+      "printed_count": 26,
+      "evidence": "HISTORICAL_NATIVE_PASS"
+    },
+    "spine": {
+      "source_commit": "3a4f06b7db8cba137c2b24844f8fe60a366a3c27",
+      "target": "+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHBTier:leanArts",
+      "exit_code": 0,
+      "job": "https://github.com/randogelist/test/actions/runs/50539835283/job/155944989425",
+      "request": "https://github.com/randogelist/test/blob/f4c6c8dba37a729961258e210a80d9f2316712c2/requests/dai-anchors-bxtwo-3a4f06b7db-e01.json",
+      "printed_count": 53,
+      "evidence": "HISTORICAL_NATIVE_PASS"
+    },
+    "logarithmic": {
+      "source_commit": "a5f58dce47b7643a7fb1d97d200f413ae8094eca",
+      "target": "+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHLogSpine:leanArts",
+      "exit_code": 0,
+      "job": "https://github.com/randogelist/test/actions/runs/50543991168/job/155957991887",
+      "request": "https://github.com/randogelist/test/blob/2e250afcf45d4ca2535a0f782cf4a76eae234f2f/requests/dai-anchors-logone-a5f58dce47-e01.json",
+      "printed_count": 36,
+      "evidence": "HISTORICAL_NATIVE_PASS"
+    }
+  },
+  "groups": {
+    "C01": {
+      "bridges": [
+        "WX-01",
+        "WX-02",
+        "WX-03",
+        "WX-04",
+        "WX-05",
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "context",
+      "scope": "Data axiom fixing the represented families. Supplies no coverage or arithmetic.",
+      "declarations": [
+        {
+          "kind": "axiom",
+          "name": "TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA",
+          "source_name": "RHAX00_FAMILY_DATA",
+          "path": "The_end_of_rh/UniversalRH/AxiomaticContext.lean",
+          "line": 13,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/UniversalRH/AxiomaticContext.lean#L13",
+          "evidence": "AXIOM_ONLY"
+        }
+      ]
+    },
+    "C02": {
+      "bridges": [
+        "WX-01",
+        "WX-02",
+        "WX-03",
+        "WX-04",
+        "WX-05",
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "context",
+      "scope": "Literal Dedekind override, then the tagged universal family U.",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "TheEndOfRH.RHAxioms.selectedFamilies",
+          "source_name": "selectedFamilies",
+          "path": "The_end_of_rh/UniversalRH/AxiomaticContext.lean",
+          "line": 16,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/UniversalRH/AxiomaticContext.lean#L16",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "TheEndOfRH.RHAxioms.selectedUniversal",
+          "source_name": "selectedUniversal",
+          "path": "The_end_of_rh/UniversalRH/AxiomaticContext.lean",
+          "line": 21,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/UniversalRH/AxiomaticContext.lean#L21",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "C03": {
+      "bridges": [
+        "WX-01",
+        "WX-02",
+        "WX-03",
+        "WX-04",
+        "WX-05"
+      ],
+      "role": "interface",
+      "scope": "Family types and the larger list of provider fields.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "TheEndOfRH.RHFamilyData",
+          "source_name": "RHFamilyData",
+          "path": "The_end_of_rh/TheEndOfRH/Providers/Coverage.lean",
+          "line": 13,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/TheEndOfRH/Providers/Coverage.lean#L13",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "structure",
+          "name": "TheEndOfRH.ExactFamilyCoverage",
+          "source_name": "ExactFamilyCoverage",
+          "path": "The_end_of_rh/TheEndOfRH/Providers/Coverage.lean",
+          "line": 24,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/TheEndOfRH/Providers/Coverage.lean#L24",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "C04": {
+      "bridges": [
+        "WX-01",
+        "WX-02",
+        "WX-05"
+      ],
+      "role": "interface",
+      "scope": "Same point witnesses. Strip holomorphy alone gives no off-strip continuation.",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "TheEndOfRH.ZeroCover",
+          "source_name": "ZeroCover",
+          "path": "The_end_of_rh/TheEndOfRH/Core/Family.lean",
+          "line": 16,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/TheEndOfRH/Core/Family.lean#L16",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "structure",
+          "name": "TheEndOfRH.StripLFamily",
+          "source_name": "StripLFamily",
+          "path": "The_end_of_rh/TheEndOfRH/Core/Family.lean",
+          "line": 43,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/TheEndOfRH/Core/Family.lean#L43",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "TheEndOfRH.StripLFamily.marked",
+          "source_name": "StripLFamily.marked",
+          "path": "The_end_of_rh/TheEndOfRH/Core/Family.lean",
+          "line": 49,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/TheEndOfRH/Core/Family.lean#L49",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "C05": {
+      "bridges": [
+        "WX-01",
+        "WX-02",
+        "WX-03",
+        "WX-04",
+        "WX-05",
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "receiver",
+      "scope": "The three structural suppliers reduce U to Grand and motivic line laws.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "Secondgen.Admission.OddURH.DownwardProviders",
+          "source_name": "DownwardProviders",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean",
+          "line": 28,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean#L28",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.selected_iff_grand_motivic",
+          "source_name": "selected_iff_grand_motivic",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean",
+          "line": 62,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean#L62",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "closure",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound",
+                "RHAX00_FAMILY_DATA"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "C06": {
+      "bridges": [
+        "WX-01",
+        "WX-02",
+        "WX-03",
+        "WX-04",
+        "WX-05",
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "receiver",
+      "scope": "Seven-input implication and two-budget equivalence under the first five inputs.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.selected_b_tier_root",
+          "source_name": "selected_b_tier_root",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean",
+          "line": 52,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean#L52",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "spine",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound",
+                "RHAX00_FAMILY_DATA"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.selected_iff_sparse_budgets",
+          "source_name": "selected_iff_sparse_budgets",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean",
+          "line": 29,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean#L29",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "spine",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound",
+                "RHAX00_FAMILY_DATA"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "C07": {
+      "bridges": [
+        "WX-01",
+        "WX-02",
+        "WX-03"
+      ],
+      "role": "caution",
+      "scope": "Legacy assembly uses assumed suppliers.",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "TheEndOfRH.RHAxioms.selectedCoverage",
+          "source_name": "selectedCoverage",
+          "path": "The_end_of_rh/TheEndOfRH/RHOnlyAxiomatic.lean",
+          "line": 20,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/TheEndOfRH/RHOnlyAxiomatic.lean#L20",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "C08": {
+      "bridges": [
+        "WX-01",
+        "WX-02",
+        "WX-03"
+      ],
+      "role": "caution",
+      "scope": "Starts from universal RH and uses research assumptions.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "TheEndOfRH.ResearchAxioms.RH_DOWNWARDS_CHAIN_CONTRACTED",
+          "source_name": "RH_DOWNWARDS_CHAIN_CONTRACTED",
+          "path": "The_end_of_rh/TheEndOfRH/RHOnlyContracted.lean",
+          "line": 22,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/TheEndOfRH/RHOnlyContracted.lean#L22",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "C09": {
+      "bridges": [
+        "WX-02",
+        "WX-03"
+      ],
+      "role": "caution",
+      "scope": "All-field RH assumption. No upward construction.",
+      "declarations": [
+        {
+          "kind": "axiom",
+          "name": "TheEndOfRH.ResearchAxioms.RE_DEDEKIND_RH",
+          "source_name": "RE_DEDEKIND_RH",
+          "path": "The_end_of_rh/DedekindRH/ResearchAxiom.lean",
+          "line": 18,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/DedekindRH/ResearchAxiom.lean#L18",
+          "evidence": "AXIOM_ONLY"
+        }
+      ]
+    },
+    "C10": {
+      "bridges": [
+        "WX-01",
+        "WX-02",
+        "WX-03"
+      ],
+      "role": "interface",
+      "scope": "Lists the two covers and the alternative holomorphy and Euler inputs as fields.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "TheEndOfRH.ReducedDownwardCoverage",
+          "source_name": "ReducedDownwardCoverage",
+          "path": "The_end_of_rh/TheEndOfRH/CoreMainReduced.lean",
+          "line": 22,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/TheEndOfRH/CoreMainReduced.lean#L22",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "H01": {
+      "bridges": [
+        "WX-01"
+      ],
+      "role": "assumption",
+      "scope": "Exact assumed type for H-01.",
+      "declarations": [
+        {
+          "kind": "axiom",
+          "name": "TheEndOfRH.RHAxioms.RHAX01_GRAND_HECKE_COVER",
+          "source_name": "RHAX01_GRAND_HECKE_COVER",
+          "path": "The_end_of_rh/Attachments/LegacyUniversalAxioms/GeneralHeckeGRH/Axioms.lean",
+          "line": 13,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/Attachments/LegacyUniversalAxioms/GeneralHeckeGRH/Axioms.lean#L13",
+          "evidence": "AXIOM_ONLY"
+        }
+      ]
+    },
+    "H02": {
+      "bridges": [
+        "WX-01"
+      ],
+      "role": "receiver",
+      "scope": "Uses the cover to restrict a Grand line law.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "TheEndOfRH.GRAND_TO_GENERAL_HECKE",
+          "source_name": "GRAND_TO_GENERAL_HECKE",
+          "path": "The_end_of_rh/GeneralHeckeGRH/FromGrand.lean",
+          "line": 10,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/GeneralHeckeGRH/FromGrand.lean#L10",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "H03": {
+      "bridges": [
+        "WX-01"
+      ],
+      "role": "caution",
+      "scope": "Hecke to tagged U, wrong target for H-01.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "TheEndOfRH.canonicalGeneralHeckeCover",
+          "source_name": "canonicalGeneralHeckeCover",
+          "path": "The_end_of_rh/UniversalRH/CanonicalFamily.lean",
+          "line": 53,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/UniversalRH/CanonicalFamily.lean#L53",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "H04": {
+      "bridges": [
+        "WX-01"
+      ],
+      "role": "caution",
+      "scope": "Starts with the cover.",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "TheEndOfRH.spectralHomOfZeroCover",
+          "source_name": "spectralHomOfZeroCover",
+          "path": "The_end_of_rh/Attachments/CategoricalEndpoint/Transport.lean",
+          "line": 139,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/Attachments/CategoricalEndpoint/Transport.lean#L139",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "H05": {
+      "bridges": [
+        "WX-01",
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "interface",
+      "scope": "Standard L values and the open-strip zero predicate.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LanglandsAssembly.GrandRHArithmeticSkeleton.AutomorphicData",
+          "source_name": "AutomorphicData",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean",
+          "line": 22,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean#L22",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "LanglandsAssembly.GrandRHArithmeticSkeleton.NontrivialZero",
+          "source_name": "NontrivialZero",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean",
+          "line": 33,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean#L33",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "H06": {
+      "bridges": [
+        "WX-01"
+      ],
+      "role": "interface",
+      "scope": "Arithmetic to historical family. A fixed encoding is sufficient.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LanglandsAssembly.GrandRHArithmeticSkeleton.HistoricalFamilyCoverage",
+          "source_name": "HistoricalFamilyCoverage",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean",
+          "line": 377,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean#L377",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "D01": {
+      "bridges": [
+        "WX-02"
+      ],
+      "role": "assumption",
+      "scope": "Exact assumed type for H-02.",
+      "declarations": [
+        {
+          "kind": "axiom",
+          "name": "TheEndOfRH.RHAxioms.RHAX02_HECKE_DEDEKIND_COVER",
+          "source_name": "RHAX02_HECKE_DEDEKIND_COVER",
+          "path": "The_end_of_rh/Attachments/LegacyUniversalAxioms/DedekindRH/Axioms.lean",
+          "line": 12,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/Attachments/LegacyUniversalAxioms/DedekindRH/Axioms.lean#L12",
+          "evidence": "AXIOM_ONLY"
+        }
+      ]
+    },
+    "D02": {
+      "bridges": [
+        "WX-02",
+        "WX-03"
+      ],
+      "role": "caution",
+      "scope": "All-field existence, distinct from H-03.",
+      "declarations": [
+        {
+          "kind": "axiom",
+          "name": "TheEndOfRH.RHAxioms.RHAX03_DEDEKIND_CONTINUATION",
+          "source_name": "RHAX03_DEDEKIND_CONTINUATION",
+          "path": "The_end_of_rh/Attachments/LegacyUniversalAxioms/DedekindRH/Axioms.lean",
+          "line": 17,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/Attachments/LegacyUniversalAxioms/DedekindRH/Axioms.lean#L17",
+          "evidence": "AXIOM_ONLY"
+        }
+      ]
+    },
+    "D03": {
+      "bridges": [
+        "WX-02",
+        "WX-03"
+      ],
+      "role": "interface",
+      "scope": "Off-one holomorphy and agreement on the complex half-plane Re s > 1.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "TheEndOfRH.DedekindContinuation",
+          "source_name": "DedekindContinuation",
+          "path": "The_end_of_rh/DedekindRH/Statement.lean",
+          "line": 18,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/DedekindRH/Statement.lean#L18",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "D04": {
+      "bridges": [
+        "WX-02",
+        "WX-03"
+      ],
+      "role": "construction",
+      "scope": "An actual continuation gives a literal object with the strip-and-zero predicate.",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "TheEndOfRH.IsDedekindValue",
+          "source_name": "IsDedekindValue",
+          "path": "The_end_of_rh/DedekindRH/LiteralCoverage.lean",
+          "line": 62,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/DedekindRH/LiteralCoverage.lean#L62",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "TheEndOfRH.literalDedekindFamily",
+          "source_name": "literalDedekindFamily",
+          "path": "The_end_of_rh/DedekindRH/LiteralCoverage.lean",
+          "line": 68,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/DedekindRH/LiteralCoverage.lean#L68",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "TheEndOfRH.DedekindContinuation.toLiteralValue",
+          "source_name": "DedekindContinuation.toLiteralValue",
+          "path": "The_end_of_rh/DedekindRH/LiteralCoverage.lean",
+          "line": 72,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/DedekindRH/LiteralCoverage.lean#L72",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "D05": {
+      "bridges": [
+        "WX-02"
+      ],
+      "role": "transport",
+      "scope": "Two continuations for the same K agree throughout the open strip.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "TheEndOfRH.DedekindContinuation.eq_of_strip",
+          "source_name": "DedekindContinuation.eq_of_strip",
+          "path": "The_end_of_rh/DedekindRH/LiteralCoverage.lean",
+          "line": 36,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/DedekindRH/LiteralCoverage.lean#L36",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "D06": {
+      "bridges": [
+        "WX-02"
+      ],
+      "role": "receiver",
+      "scope": "Consumes the required direction of zero coverage.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "TheEndOfRH.GENERAL_HECKE_TO_REPRESENTED_DEDEKIND",
+          "source_name": "GENERAL_HECKE_TO_REPRESENTED_DEDEKIND",
+          "path": "The_end_of_rh/DedekindRH/FromGrandAndHecke.lean",
+          "line": 10,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/DedekindRH/FromGrandAndHecke.lean#L10",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "D07": {
+      "bridges": [
+        "WX-02"
+      ],
+      "role": "special_case",
+      "scope": "Line result at degree one. Supplies no Hecke object.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.literal_degree_one",
+          "source_name": "literal_degree_one",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean",
+          "line": 75,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean#L75",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "closure",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "D08": {
+      "bridges": [
+        "WX-02"
+      ],
+      "role": "caution",
+      "scope": "Direct Dedekind to Grand embedding skips the Hecke witness.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LanglandsAssembly.DedekindSubfamilyEmbedding",
+          "source_name": "DedekindSubfamilyEmbedding",
+          "path": "langlands-assembly/LanglandsAssembly/DedekindGrandRHBridge.lean",
+          "line": 80,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/DedekindGrandRHBridge.lean#L80",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "D09": {
+      "bridges": [
+        "WX-02"
+      ],
+      "role": "caution",
+      "scope": "Grand to Dedekind direction.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LanglandsAssembly.DedekindExactZeroCover",
+          "source_name": "DedekindExactZeroCover",
+          "path": "langlands-assembly/LanglandsAssembly/DedekindGrandRHStrengthening.lean",
+          "line": 132,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/DedekindGrandRHStrengthening.lean#L132",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "F01": {
+      "bridges": [
+        "WX-03"
+      ],
+      "role": "assumption",
+      "scope": "Exact assumed type for H-03.",
+      "declarations": [
+        {
+          "kind": "axiom",
+          "name": "TheEndOfRH.RHAxioms.RHAX04_CLASS_FIELD_PRODUCT",
+          "source_name": "RHAX04_CLASS_FIELD_PRODUCT",
+          "path": "The_end_of_rh/FiniteHeckeGRH/Axioms.lean",
+          "line": 13,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/FiniteHeckeGRH/Axioms.lean#L13",
+          "evidence": "AXIOM_ONLY"
+        }
+      ]
+    },
+    "F02": {
+      "bridges": [
+        "WX-03"
+      ],
+      "role": "interface",
+      "scope": "Seven fields to construct simultaneously.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "TheEndOfRH.FiniteHeckeDedekindProduct",
+          "source_name": "FiniteHeckeDedekindProduct",
+          "path": "The_end_of_rh/TheEndOfRH/Providers/Arithmetic.lean",
+          "line": 26,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/TheEndOfRH/Providers/Arithmetic.lean#L26",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "F03": {
+      "bridges": [
+        "WX-03"
+      ],
+      "role": "interface",
+      "scope": "Analytic and containing-product suppliers, including complex Euler equality and factor inclusion.",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "TheEndOfRH.HeckePuncturedHolomorphy",
+          "source_name": "HeckePuncturedHolomorphy",
+          "path": "The_end_of_rh/FiniteHeckeGRH/FromDedekind.lean",
+          "line": 27,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/FiniteHeckeGRH/FromDedekind.lean#L27",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "TheEndOfRH.HeckeEulerFactorizationSupply",
+          "source_name": "HeckeEulerFactorizationSupply",
+          "path": "The_end_of_rh/FiniteHeckeGRH/FromDedekind.lean",
+          "line": 33,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/FiniteHeckeGRH/FromDedekind.lean#L33",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "structure",
+          "name": "TheEndOfRH.HeckeEulerFactorization",
+          "source_name": "HeckeEulerFactorization",
+          "path": "The_end_of_rh/FiniteHeckeGRH/FromDedekind.lean",
+          "line": 16,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/FiniteHeckeGRH/FromDedekind.lean#L16",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "F04": {
+      "bridges": [
+        "WX-03"
+      ],
+      "role": "construction",
+      "scope": "Product is a continuation. A zero of the contained factor propagates.",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "TheEndOfRH.HeckeEulerFactorization.continuation",
+          "source_name": "HeckeEulerFactorization.continuation",
+          "path": "The_end_of_rh/FiniteHeckeGRH/FromDedekind.lean",
+          "line": 40,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/FiniteHeckeGRH/FromDedekind.lean#L40",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "theorem",
+          "name": "TheEndOfRH.HECKE_ZERO_OF_LITERAL_DEDEKIND_PRODUCT",
+          "source_name": "HECKE_ZERO_OF_LITERAL_DEDEKIND_PRODUCT",
+          "path": "The_end_of_rh/FiniteHeckeGRH/FromDedekind.lean",
+          "line": 53,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/FiniteHeckeGRH/FromDedekind.lean#L53",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "F05": {
+      "bridges": [
+        "WX-03"
+      ],
+      "role": "receiver",
+      "scope": "Converts product data to coverage.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.finiteHecke_zero_cover",
+          "source_name": "finiteHecke_zero_cover",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXSplit.lean",
+          "line": 14,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXSplit.lean#L14",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "spine",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.DownwardProviders.finiteHecke_cover",
+          "source_name": "DownwardProviders.finiteHecke_cover",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXSplit.lean",
+          "line": 32,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXSplit.lean#L32",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "spine",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "F06": {
+      "bridges": [
+        "WX-03"
+      ],
+      "role": "partial",
+      "scope": "Real parameter s > 1. No selected complex containing product.",
+      "declarations": [
+        {
+          "kind": "lemma",
+          "name": "hasProd_eulerProd",
+          "source_name": "hasProd_eulerProd",
+          "path": "LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/ClassField/HeckeL/EulerProduct.lean",
+          "line": 189,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/ClassField/HeckeL/EulerProduct.lean#L189",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "lemma",
+          "name": "hasSum_eulerProd",
+          "source_name": "hasSum_eulerProd",
+          "path": "LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/ClassField/HeckeL/EulerProduct.lean",
+          "line": 237,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/ClassField/HeckeL/EulerProduct.lean#L237",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "F07": {
+      "bridges": [
+        "WX-03"
+      ],
+      "role": "partial",
+      "scope": "Nontrivial character, real-analytic extension near one.",
+      "declarations": [
+        {
+          "kind": "lemma",
+          "name": "IsHeckeOfType.exists_analyticAt_one_eulerProd",
+          "source_name": "exists_analyticAt_one_eulerProd",
+          "path": "LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/ClassField/HeckeL/HeckeContinuation.lean",
+          "line": 108,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/ClassField/HeckeL/HeckeContinuation.lean#L108",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "F08": {
+      "bridges": [
+        "WX-03"
+      ],
+      "role": "special_case",
+      "scope": "Quadratic example, real s > 1.",
+      "declarations": [
+        {
+          "kind": "lemma",
+          "name": "QuadField.eulerProd_one_eq_zeta_mul",
+          "source_name": "eulerProd_one_eq_zeta_mul",
+          "path": "LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/Genus/QuadraticZeta.lean",
+          "line": 63,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/CM/Genus/QuadraticZeta.lean#L63",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "F09": {
+      "bridges": [
+        "WX-03"
+      ],
+      "role": "partial",
+      "scope": "Factor through the Artin map in the totally complex setting. No analytic product equality.",
+      "declarations": [
+        {
+          "kind": "lemma",
+          "name": "exists_comp_artinMap",
+          "source_name": "exists_comp_artinMap",
+          "path": "LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/ClassField/Global/Avatars.lean",
+          "line": 161,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/ClassField/Global/Avatars.lean#L161",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "R01": {
+      "bridges": [
+        "WX-04",
+        "WX-05",
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "interface",
+      "scope": "Six fields per marked predicate, one measure for the entire sequence.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "Secondgen.Admission.OddURH.AxisReadout",
+          "source_name": "AxisReadout",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean",
+          "line": 52,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean#L52",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "R02": {
+      "bridges": [
+        "WX-04",
+        "WX-05"
+      ],
+      "role": "interface",
+      "scope": "Sufficient fixed-divisor geometry with exact multiplicities and reflection.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "Secondgen.Admission.OddURH.CenteredDivisor",
+          "source_name": "CenteredDivisor",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDivisor.lean",
+          "line": 14,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDivisor.lean#L14",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "R03": {
+      "bridges": [
+        "WX-04",
+        "WX-05"
+      ],
+      "role": "construction",
+      "scope": "Turns integer multiplicity into atom mass and assembles the readout with growth, integrability and gap.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.CenteredDivisor.real_atom",
+          "source_name": "CenteredDivisor.real_atom",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDivisor.lean",
+          "line": 30,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDivisor.lean#L30",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.CenteredDivisor.atom",
+          "source_name": "CenteredDivisor.atom",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDivisor.lean",
+          "line": 38,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDivisor.lean#L38",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.CenteredDivisor.support",
+          "source_name": "CenteredDivisor.support",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDivisor.lean",
+          "line": 47,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDivisor.lean#L47",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "Secondgen.Admission.OddURH.CenteredDivisor.readout",
+          "source_name": "CenteredDivisor.readout",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDivisor.lean",
+          "line": 56,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDivisor.lean#L56",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "closure",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "R04": {
+      "bridges": [
+        "WX-01",
+        "WX-04",
+        "WX-05"
+      ],
+      "role": "interface",
+      "scope": "Centered coordinate and analytic package including reflection.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "PoissonLelong.AnalyticProviders",
+          "source_name": "AnalyticProviders",
+          "path": "langlands-assembly/LanglandsAssembly/PoissonLelongCore.lean",
+          "line": 81,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/PoissonLelongCore.lean#L81",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "PoissonLelong.center",
+          "source_name": "center",
+          "path": "langlands-assembly/LanglandsAssembly/PoissonLelongCore.lean",
+          "line": 195,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/PoissonLelongCore.lean#L195",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "R05": {
+      "bridges": [
+        "WX-01",
+        "WX-04",
+        "WX-05"
+      ],
+      "role": "interface",
+      "scope": "Exact zero_readout and no_extra_zeros for a specified predicate.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LanglandsAssembly.PoissonLelongTopLevel.GlobalPLSIAdapter",
+          "source_name": "GlobalPLSIAdapter",
+          "path": "langlands-assembly/LanglandsAssembly/PoissonLelongTopLevel.lean",
+          "line": 22,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/PoissonLelongTopLevel.lean#L22",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "R06": {
+      "bridges": [
+        "WX-04",
+        "WX-05"
+      ],
+      "role": "interface",
+      "scope": "Anchor conditions, integrability and Hadamard equality.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LanglandsAssembly.PLSIAxiomatic.ResolventDecomposition",
+          "source_name": "ResolventDecomposition",
+          "path": "langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean",
+          "line": 50,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean#L50",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "R07": {
+      "bridges": [
+        "WX-04",
+        "WX-05"
+      ],
+      "role": "construction",
+      "scope": "Constructs the centered divisor and moving readout. Odd anchors grow.",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Secondgen.Admission.OddURH.divisorOfPLSI",
+          "source_name": "divisorOfPLSI",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReadout.lean",
+          "line": 19,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReadout.lean#L19",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "Secondgen.Admission.OddURH.oddAnchor",
+          "source_name": "oddAnchor",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReadout.lean",
+          "line": 39,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReadout.lean#L39",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.oddAnchor_grows",
+          "source_name": "oddAnchor_grows",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReadout.lean",
+          "line": 41,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReadout.lean#L41",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "Secondgen.Admission.OddURH.movingReadout",
+          "source_name": "movingReadout",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReadout.lean",
+          "line": 30,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReadout.lean#L30",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "closure",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "R08": {
+      "bridges": [
+        "WX-04",
+        "WX-05"
+      ],
+      "role": "construction",
+      "scope": "Uses full and critical reading identifications at every anchor.",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Secondgen.Admission.OddURH.arithmeticReadout",
+          "source_name": "arithmeticReadout",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean",
+          "line": 82,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean#L82",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "spine",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "R09": {
+      "bridges": [
+        "WX-04",
+        "WX-05"
+      ],
+      "role": "alternative",
+      "scope": "One-way implication on ForwardReadout. Omits support.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.bx04_forward",
+          "source_name": "bx04_forward",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXForward.lean",
+          "line": 50,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXForward.lean#L50",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "spine",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "G01": {
+      "bridges": [
+        "WX-04",
+        "WX-06"
+      ],
+      "role": "interface",
+      "scope": "Grand predicate and statistics, with a possible reconstruction via primePowerReconstruction.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LanglandsAssembly.LanglandsFamily",
+          "source_name": "LanglandsFamily",
+          "path": "langlands-assembly/LanglandsAssembly/LanglandsCompletion.lean",
+          "line": 12,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/LanglandsCompletion.lean#L12",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "structure",
+          "name": "LanglandsAssembly.LanglandsCompletionConstruction",
+          "source_name": "LanglandsCompletionConstruction",
+          "path": "langlands-assembly/LanglandsAssembly/LanglandsCompletion.lean",
+          "line": 27,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/LanglandsCompletion.lean#L27",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "G02": {
+      "bridges": [
+        "WX-04",
+        "WX-06"
+      ],
+      "role": "caution",
+      "scope": "zeroSpectralRepresentation already puts all marks on the line.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LanglandsAssembly.LanglandsCompletionIdentification",
+          "source_name": "LanglandsCompletionIdentification",
+          "path": "langlands-assembly/LanglandsAssembly/LanglandsCompletion.lean",
+          "line": 42,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/LanglandsCompletion.lean#L42",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "G03": {
+      "bridges": [
+        "WX-04",
+        "WX-06"
+      ],
+      "role": "interface",
+      "scope": "Includes the principal matches and otherReconstruction.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LanglandsAssembly.PLSIAxiomatic.AHVRPNTFamilyExtension",
+          "source_name": "AHVRPNTFamilyExtension",
+          "path": "langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean",
+          "line": 126,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean#L126",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "G04": {
+      "bridges": [
+        "WX-04",
+        "WX-06"
+      ],
+      "role": "transport",
+      "scope": "Family test limit given extension. A single weighted reading alone does not give a sequence.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "LanglandsAssembly.PLSIAxiomatic.AHVRPNT_FAMILY_RECONSTRUCTION",
+          "source_name": "AHVRPNT_FAMILY_RECONSTRUCTION",
+          "path": "langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean",
+          "line": 148,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean#L148",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "theorem",
+          "name": "LanglandsAssembly.PLSIAxiomatic.AHVRPNT_WEIGHTED_READOUT_EXACT",
+          "source_name": "AHVRPNT_WEIGHTED_READOUT_EXACT",
+          "path": "langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean",
+          "line": 178,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean#L178",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "G05": {
+      "bridges": [
+        "WX-04",
+        "WX-05",
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "construction",
+      "scope": "Countable-test interface. One way to build it uses an extension and all decompositions.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "Secondgen.Admission.OddURH.OddReconstruction",
+          "source_name": "OddReconstruction",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrimeTest.lean",
+          "line": 23,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrimeTest.lean#L23",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "Secondgen.Admission.OddURH.fromAHVRPNT",
+          "source_name": "fromAHVRPNT",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrimeTest.lean",
+          "line": 31,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrimeTest.lean#L31",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "closure",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "G06": {
+      "bridges": [
+        "WX-04",
+        "WX-06"
+      ],
+      "role": "special_case",
+      "scope": "Concrete principal-character result.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "AHVR.principal_character_ahvr",
+          "source_name": "principal_character_ahvr",
+          "path": "LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRBuild.lean",
+          "line": 46,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRBuild.lean#L46",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "G07": {
+      "bridges": [
+        "WX-04",
+        "WX-06"
+      ],
+      "role": "special_case",
+      "scope": "Principal moment reconstruction on compact tests.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "AHVR.principal_zeroCountingMeasure_from_primePowerMoments",
+          "source_name": "principal_zeroCountingMeasure_from_primePowerMoments",
+          "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean",
+          "line": 146,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMoments.lean#L146",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "G08": {
+      "bridges": [
+        "WX-04",
+        "WX-06"
+      ],
+      "role": "caution",
+      "scope": "Requires an arithmetic Hilbert vector resolvent.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "AHVR.zeroCountingMeasure_from_primePowers",
+          "source_name": "zeroCountingMeasure_from_primePowers",
+          "path": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPNT.lean",
+          "line": 16,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPNT.lean#L16",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "G09": {
+      "bridges": [
+        "WX-04",
+        "WX-06"
+      ],
+      "role": "special_case",
+      "scope": "Principal package used by the block argument.",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Secondgen.Admission.OddURH.principalMomentPNT",
+          "source_name": "principalMomentPNT",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrincipal.lean",
+          "line": 43,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrincipal.lean#L43",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "spine",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "G10": {
+      "bridges": [
+        "WX-04",
+        "WX-06"
+      ],
+      "role": "transport",
+      "scope": "Distinguishes critical and full readings. A matched germ suffices at its anchor.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.principal_critical_eq",
+          "source_name": "principal_critical_eq",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHXi.lean",
+          "line": 28,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHXi.lean#L28",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "spine",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.principal_read_iff_line",
+          "source_name": "principal_read_iff_line",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHXi.lean",
+          "line": 38,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHXi.lean#L38",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "spine",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "def",
+          "name": "Secondgen.Admission.OddURH.XiGerm",
+          "source_name": "XiGerm",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHXi.lean",
+          "line": 54,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHXi.lean#L54",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.XiGerm.read",
+          "source_name": "XiGerm.read",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHXi.lean",
+          "line": 58,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHXi.lean#L58",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "spine",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "G11": {
+      "bridges": [
+        "WX-04",
+        "WX-06"
+      ],
+      "role": "special_case",
+      "scope": "Finite principal prefix with ordered cutoff and prime limits.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.principal_block_estimate",
+          "source_name": "principal_block_estimate",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean",
+          "line": 86,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean#L86",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "logarithmic",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "M01": {
+      "bridges": [
+        "WX-05",
+        "WX-07"
+      ],
+      "role": "caution",
+      "scope": "Tagged motivic inclusion into U.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "TheEndOfRH.RHAxioms.selectedMotivicCover",
+          "source_name": "selectedMotivicCover",
+          "path": "The_end_of_rh/UniversalRH/AxiomaticContext.lean",
+          "line": 35,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/UniversalRH/AxiomaticContext.lean#L35",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "M02": {
+      "bridges": [
+        "WX-05",
+        "WX-07"
+      ],
+      "role": "receiver",
+      "scope": "Starts from a universal line law.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "TheEndOfRH.UNIVERSAL_TO_MOTIVIC",
+          "source_name": "UNIVERSAL_TO_MOTIVIC",
+          "path": "The_end_of_rh/MotivicRH/FromUniversal.lean",
+          "line": 10,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/The_end_of_rh/MotivicRH/FromUniversal.lean#L10",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "M03": {
+      "bridges": [
+        "WX-05"
+      ],
+      "role": "partial",
+      "scope": "Primitive character reflection changes the character. The anchor at two is fixed.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "LanglandsAssembly.AHVRPNTStandardCompletionBridge.completion_reflected_zero",
+          "source_name": "completion_reflected_zero",
+          "path": "langlands-assembly/LanglandsAssembly/AHVRPNTStandardCompletionBridge.lean",
+          "line": 159,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/AHVRPNTStandardCompletionBridge.lean#L159",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "theorem",
+          "name": "LanglandsAssembly.AHVRPNTStandardCompletionBridge.standardAnchor",
+          "source_name": "standardAnchor",
+          "path": "langlands-assembly/LanglandsAssembly/AHVRPNTStandardCompletionBridge.lean",
+          "line": 214,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/AHVRPNTStandardCompletionBridge.lean#L214",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "M04": {
+      "bridges": [
+        "WX-04",
+        "WX-05"
+      ],
+      "role": "interface",
+      "scope": "Requires adapters as input.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LanglandsAssembly.NativeImports.ExactMasterBridgePackage",
+          "source_name": "ExactMasterBridgePackage",
+          "path": "langlands-assembly/LanglandsAssembly/NativeImports/ExactMaster.lean",
+          "line": 33,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/NativeImports/ExactMaster.lean#L33",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "B01": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "equivalence",
+      "scope": "The exact sparse budget is equivalent to the line law per object.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.AxisReadout.iff_sparse",
+          "source_name": "AxisReadout.iff_sparse",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean",
+          "line": 73,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean#L73",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "B02": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "transport",
+      "scope": "Quantitative off-line obstruction and cutoff formulation.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.AxisReadout.eventual_scaled_excess",
+          "source_name": "AxisReadout.eventual_scaled_excess",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCutoff.lean",
+          "line": 102,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCutoff.lean#L102",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.AxisReadout.iff_cutoffs_scaled",
+          "source_name": "AxisReadout.iff_cutoffs_scaled",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCutoff.lean",
+          "line": 120,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCutoff.lean#L120",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "B03": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "transport",
+      "scope": "One-sided error controlled at reciprocal scale.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.AxisReadout.sparse_of_reciprocal_error",
+          "source_name": "AxisReadout.sparse_of_reciprocal_error",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReciprocal.lean",
+          "line": 55,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReciprocal.lean#L55",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "logarithmic",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "B04": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "equivalence",
+      "scope": "Signed logarithmic means under the original readouts.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.AxisReadout.iff_reciprocal_mean",
+          "source_name": "AxisReadout.iff_reciprocal_mean",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMean.lean",
+          "line": 25,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMean.lean#L25",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "logarithmic",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.selected_iff_reciprocal_means",
+          "source_name": "selected_iff_reciprocal_means",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMean.lean",
+          "line": 57,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMean.lean#L57",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "logarithmic",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound",
+                "RHAX00_FAMILY_DATA"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "B05": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "alternative",
+      "scope": "Stronger reflected-pair criterion.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.CenteredDivisor.iff_below_two",
+          "source_name": "CenteredDivisor.iff_below_two",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPair.lean",
+          "line": 84,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPair.lean#L84",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "spine",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "B06": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "alternative",
+      "scope": "Requires the extra centered-divisor hypotheses.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.selected_iff_liminf",
+          "source_name": "selected_iff_liminf",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean",
+          "line": 68,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean#L68",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "spine",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound",
+                "RHAX00_FAMILY_DATA"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "B07": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "caution",
+      "scope": "Lower bound only.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "LanglandsAssembly.PLSIAxiomatic.AHVR_RESOLVENT_DEFECT_NONNEG",
+          "source_name": "AHVR_RESOLVENT_DEFECT_NONNEG",
+          "path": "langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean",
+          "line": 59,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean#L59",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "B08": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "construction",
+      "scope": "One compact test per finite prefix and common cutoff.",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Secondgen.Admission.OddURH.blockTest",
+          "source_name": "blockTest",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlockTest.lean",
+          "line": 18,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlockTest.lean#L18",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "logarithmic",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.blockTest_integral",
+          "source_name": "blockTest_integral",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlockTest.lean",
+          "line": 40,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlockTest.lean#L40",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "logarithmic",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "B09": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "interface",
+      "scope": "Ordered quantifiers and two distinct prime statistics.",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Secondgen.Admission.OddURH.BlockBound",
+          "source_name": "BlockBound",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean",
+          "line": 32,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean#L32",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "Secondgen.Admission.OddURH.BlockLimit",
+          "source_name": "BlockLimit",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean",
+          "line": 42,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean#L42",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "Secondgen.Admission.OddURH.summedPrime",
+          "source_name": "summedPrime",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean",
+          "line": 38,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean#L38",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "Secondgen.Admission.OddURH.mixedPrime",
+          "source_name": "mixedPrime",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean",
+          "line": 35,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean#L35",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "B10": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "transport",
+      "scope": "Limit providers and line criterion for a factored, decomposed completion.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.OddReconstruction.summed_limit",
+          "source_name": "OddReconstruction.summed_limit",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean",
+          "line": 104,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean#L104",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "logarithmic",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.mixed_limit",
+          "source_name": "mixed_limit",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean",
+          "line": 111,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean#L111",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "logarithmic",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.iff_blockBound",
+          "source_name": "iff_blockBound",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean",
+          "line": 144,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean#L144",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "logarithmic",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "B11": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "equivalence",
+      "scope": "Both sectors at threshold one. Match the selected Grand prime statistic.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.selected_iff_summed_blocks",
+          "source_name": "selected_iff_summed_blocks",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean",
+          "line": 62,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean#L62",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "logarithmic",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound",
+                "RHAX00_FAMILY_DATA"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "B12": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "alternative",
+      "scope": "One-sided sufficient route. Selected version requires motivic to Grand coverage.",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Secondgen.Admission.OddURH.BlockCeiling",
+          "source_name": "BlockCeiling",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean",
+          "line": 23,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean#L23",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.line_of_block_ceiling",
+          "source_name": "line_of_block_ceiling",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean",
+          "line": 39,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean#L39",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "logarithmic",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.selected_urh_of_block_ceilings",
+          "source_name": "selected_urh_of_block_ceilings",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean",
+          "line": 93,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean#L93",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "logarithmic",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound",
+                "RHAX00_FAMILY_DATA"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "B13": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "alternative",
+      "scope": "Grand-only variants need extra coverage and the respective analytic inputs.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.selected_iff_gamma_blocks",
+          "source_name": "selected_iff_gamma_blocks",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean",
+          "line": 108,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean#L108",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "logarithmic",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound",
+                "RHAX00_FAMILY_DATA"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.selected_iff_ahvr_blocks",
+          "source_name": "selected_iff_ahvr_blocks",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean",
+          "line": 128,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean#L128",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "logarithmic",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound",
+                "RHAX00_FAMILY_DATA"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.selected_iff_remaining_blocks",
+          "source_name": "selected_iff_remaining_blocks",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean",
+          "line": 143,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean#L143",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "logarithmic",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound",
+                "RHAX00_FAMILY_DATA"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "A01": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "interface",
+      "scope": "Finite coefficients, growth criterion and right-half zero exclusion.",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "LanglandsAssembly.GrandRHArithmeticSkeleton.finitePrimeLaguerre",
+          "source_name": "finitePrimeLaguerre",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean",
+          "line": 102,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean#L102",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "LanglandsAssembly.GrandRHArithmeticSkeleton.Subexponential",
+          "source_name": "Subexponential",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean",
+          "line": 113,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean#L113",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "LanglandsAssembly.GrandRHArithmeticSkeleton.FiniteArithmeticBound",
+          "source_name": "FiniteArithmeticBound",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean",
+          "line": 116,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean#L116",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "LanglandsAssembly.GrandRHArithmeticSkeleton.RightZeroFree",
+          "source_name": "RightZeroFree",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean",
+          "line": 42,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean#L42",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "A02": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "transport",
+      "scope": "Euler logarithmic derivative, differentiability, nonvanishing and coefficient at one.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "LanglandsAssembly.GrandRHOrdinaryEulerBridge.eulerCayleyGerm_of_ordinaryEuler",
+          "source_name": "eulerCayleyGerm_of_ordinaryEuler",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHOrdinaryEulerBridge.lean",
+          "line": 106,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHOrdinaryEulerBridge.lean#L106",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "A03": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "construction",
+      "scope": "Also needs absolute prime moments, Cayley continuation and pole analyticity.",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "LanglandsAssembly.GrandRHLaguerreGenerating.continuationInputs_of_eulerGerm",
+          "source_name": "continuationInputs_of_eulerGerm",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHLaguerreGenerating.lean",
+          "line": 191,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHLaguerreGenerating.lean#L191",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "A04": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "transport",
+      "scope": "Continuation inputs give the two analytic hypotheses for right zero exclusion.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "LanglandsAssembly.GrandRHNativeAnalyticClosure.PrimeCayleyContinuationInputs.exponentialTail",
+          "source_name": "PrimeCayleyContinuationInputs.exponentialTail",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHNativeAnalyticClosure.lean",
+          "line": 78,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHNativeAnalyticClosure.lean#L78",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "theorem",
+          "name": "LanglandsAssembly.GrandRHNativeAnalyticClosure.PrimeCayleyContinuationInputs.taylorObstruction",
+          "source_name": "PrimeCayleyContinuationInputs.taylorObstruction",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHNativeAnalyticClosure.lean",
+          "line": 83,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHNativeAnalyticClosure.lean#L83",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "A05": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "transport",
+      "scope": "Taylor obstruction plus tail and arithmetic bound imply RightZeroFree.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "LanglandsAssembly.GrandRHAxiomTransport.rightZeroFree_of_finiteArithmeticBound",
+          "source_name": "rightZeroFree_of_finiteArithmeticBound",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHAxiomTransport.lean",
+          "line": 279,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHAxiomTransport.lean#L279",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "A06": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "alternative",
+      "scope": "Full arithmetic line route also uses reflection.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LanglandsAssembly.GrandRHArithmeticSkeleton.ForwardConditions",
+          "source_name": "ForwardConditions",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean",
+          "line": 203,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean#L203",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "theorem",
+          "name": "LanglandsAssembly.GrandRHArithmeticSkeleton.GRAND_RH_CONDITIONAL_FORMAL_CLOSURE",
+          "source_name": "GRAND_RH_CONDITIONAL_FORMAL_CLOSURE",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean",
+          "line": 223,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean#L223",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "A07": {
+      "bridges": [
+        "WX-06"
+      ],
+      "role": "transport",
+      "scope": "Selected Grand marks to arithmetic marks. Transports a line law back.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LanglandsAssembly.SoftATierPoissonLelongArithmeticClosure.ReverseHistoricalFamilyCoverage",
+          "source_name": "ReverseHistoricalFamilyCoverage",
+          "path": "langlands-assembly/LanglandsAssembly/SoftATierPoissonLelongArithmeticClosure.lean",
+          "line": 26,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/SoftATierPoissonLelongArithmeticClosure.lean#L26",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "theorem",
+          "name": "LanglandsAssembly.SoftATierPoissonLelongArithmeticClosure.grandRHPlus_of_arithmeticGrandRH",
+          "source_name": "grandRHPlus_of_arithmeticGrandRH",
+          "path": "langlands-assembly/LanglandsAssembly/SoftATierPoissonLelongArithmeticClosure.lean",
+          "line": 34,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/SoftATierPoissonLelongArithmeticClosure.lean#L34",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "A08": {
+      "bridges": [
+        "WX-06"
+      ],
+      "role": "interface",
+      "scope": "Stronger matching package.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LanglandsAssembly.PLSIAxiomatic.ArithmeticPLSIAlignment",
+          "source_name": "ArithmeticPLSIAlignment",
+          "path": "langlands-assembly/LanglandsAssembly/PLSIAxiomaticMaster.lean",
+          "line": 28,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/PLSIAxiomaticMaster.lean#L28",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "A09": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "alternative",
+      "scope": "A centered analytic route using reflection.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "PoissonLelong.noPositiveZero_iff_criticalLine",
+          "source_name": "noPositiveZero_iff_criticalLine",
+          "path": "langlands-assembly/LanglandsAssembly/PoissonLelongCore.lean",
+          "line": 147,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/PoissonLelongCore.lean#L147",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "A10": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "construction",
+      "scope": "c k divided by b to the k.",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "LanglandsAssembly.GrandRHAxiomTransport.weightedCoefficient",
+          "source_name": "weightedCoefficient",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHAxiomTransport.lean",
+          "line": 25,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHAxiomTransport.lean#L25",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "A11": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "equivalence",
+      "scope": "Weighted square summability for every b > 1 is equivalent to subexponential growth.",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "LanglandsAssembly.GrandRHNativeCircle.WeightedL2",
+          "source_name": "WeightedL2",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHNativeCircle.lean",
+          "line": 24,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHNativeCircle.lean#L24",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "theorem",
+          "name": "LanglandsAssembly.GrandRHNativeCircle.weightedL2_iff_subexponential",
+          "source_name": "weightedL2_iff_subexponential",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHNativeCircle.lean",
+          "line": 65,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHNativeCircle.lean#L65",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "A12": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "transport",
+      "scope": "One-sided eventual lower bounds and convergence for the project logarithmic average.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.logAverage_eventually_gt",
+          "source_name": "logAverage_eventually_gt",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean",
+          "line": 95,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean#L95",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "logarithmic",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.logAverage_tendsto",
+          "source_name": "logAverage_tendsto",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean",
+          "line": 115,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean#L115",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "logarithmic",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "B14": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "construction",
+      "scope": "Project harmonic average on positive indices with log n denominator.",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Secondgen.Admission.OZDIAsym.LogarithmicDensity.mean",
+          "source_name": "mean",
+          "path": "OZDI_asym/OZDI_asym/LogarithmicDensity/Average.lean",
+          "line": 16,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/LogarithmicDensity/Average.lean#L16",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "B15": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "construction",
+      "scope": "Exact alias of the OZDI mean.",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Secondgen.Admission.OddURH.logAverage",
+          "source_name": "logAverage",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean",
+          "line": 22,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean#L22",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "B16": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "equivalence",
+      "scope": "Reciprocal-scale test for the original readout.",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Secondgen.Admission.OddURH.reciprocalExcess",
+          "source_name": "reciprocalExcess",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReciprocal.lean",
+          "line": 19,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReciprocal.lean#L19",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.AxisReadout.iff_reciprocal",
+          "source_name": "AxisReadout.iff_reciprocal",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReciprocal.lean",
+          "line": 38,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReciprocal.lean#L38",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "logarithmic",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "B17": {
+      "bridges": [
+        "WX-04",
+        "WX-05",
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "transport",
+      "scope": "Critical trace recovery from odd-test integrals under a decomposition.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.testIntegral_tendsto",
+          "source_name": "testIntegral_tendsto",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCompactTest.lean",
+          "line": 72,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCompactTest.lean#L72",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "closure",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "B18": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "transport",
+      "scope": "Scaled full-reading approximation under normalized local factorization and decomposition.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "Secondgen.Admission.OddURH.Factorization",
+          "source_name": "Factorization",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHNormalization.lean",
+          "line": 19,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHNormalization.lean#L19",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "Secondgen.Admission.OddURH.factorTerm",
+          "source_name": "factorTerm",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHNormalization.lean",
+          "line": 27,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHNormalization.lean#L27",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.Factorization.approx",
+          "source_name": "Factorization.approx",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHNormalization.lean",
+          "line": 30,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHNormalization.lean#L30",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "closure",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "B19": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "construction",
+      "scope": "Gamma data, entire completion and decompositions give the required factorization.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "Secondgen.Admission.OddURH.GammaExpansion",
+          "source_name": "GammaExpansion",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHGamma.lean",
+          "line": 33,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHGamma.lean#L33",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "Secondgen.Admission.OddURH.GammaExpansion.toFactorization",
+          "source_name": "GammaExpansion.toFactorization",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHGamma.lean",
+          "line": 40,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHGamma.lean#L40",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "closure",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "A13": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "equivalence",
+      "scope": "Alternative unitary moment certificate for each b > 1, equivalent via all b to weighted square summability.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LanglandsAssembly.GrandRHNativeAAUR.AAURWitness",
+          "source_name": "AAURWitness",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHNativeAAUR.lean",
+          "line": 193,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHNativeAAUR.lean#L193",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "LanglandsAssembly.GrandRHNativeAAUR.AAUR",
+          "source_name": "AAUR",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHNativeAAUR.lean",
+          "line": 203,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHNativeAAUR.lean#L203",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "theorem",
+          "name": "LanglandsAssembly.GrandRHNativeAAUR.aaur_iff_weightedL2",
+          "source_name": "aaur_iff_weightedL2",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHNativeAAUR.lean",
+          "line": 231,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHNativeAAUR.lean#L231",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "A14": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "alternative",
+      "scope": "Completed-universe result needs its own exact coverage. Its target differs from selectedUniversal.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LanglandsAssembly.GrandRHNativeAnalyticClosure.PrimeCayleyContinuationInputs",
+          "source_name": "PrimeCayleyContinuationInputs",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHNativeAnalyticClosure.lean",
+          "line": 73,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHNativeAnalyticClosure.lean#L73",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "theorem",
+          "name": "LanglandsAssembly.GrandRHNativeAnalyticClosure.GRAND_RH_COMPLETED_FROM_WEIGHTED_L2_AND_CONTINUATION_INPUTS",
+          "source_name": "GRAND_RH_COMPLETED_FROM_WEIGHTED_L2_AND_CONTINUATION_INPUTS",
+          "path": "langlands-assembly/LanglandsAssembly/GrandRHNativeAnalyticClosure.lean",
+          "line": 90,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/langlands-assembly/LanglandsAssembly/GrandRHNativeAnalyticClosure.lean#L90",
+          "evidence": "SOURCE_DECLARATION"
+        }
+      ]
+    },
+    "X01": {
+      "bridges": [
+        "WX-01",
+        "WX-02",
+        "WX-03",
+        "WX-04",
+        "WX-05",
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "receiver",
+      "scope": "BX-01. Exact split and cover from the supplied providers. See also C06 and F05.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.selected_split",
+          "source_name": "selected_split",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXSplit.lean",
+          "line": 54,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXSplit.lean#L54",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "spine",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound",
+                "RHAX00_FAMILY_DATA"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.DownwardProviders.dedekind_cover",
+          "source_name": "DownwardProviders.dedekind_cover",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXSplit.lean",
+          "line": 28,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXSplit.lean#L28",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "spine",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "X02": {
+      "bridges": [
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "equivalence",
+      "scope": "BX-02. Pointwise cutoff convergence and fixed threshold 0 < c ≤ 1.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.AxisReadout.iff_nested_cutoffs",
+          "source_name": "AxisReadout.iff_nested_cutoffs",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXCutoff.lean",
+          "line": 49,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXCutoff.lean#L49",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "spine",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.universal_iff_nested_cutoffs",
+          "source_name": "universal_iff_nested_cutoffs",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXCutoff.lean",
+          "line": 70,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXCutoff.lean#L70",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "spine",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "X03": {
+      "bridges": [
+        "WX-04",
+        "WX-05"
+      ],
+      "role": "interface",
+      "scope": "BX-04. Weaker one-way readout. See R09.",
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "Secondgen.Admission.OddURH.ForwardReadout",
+          "source_name": "ForwardReadout",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXForward.lean",
+          "line": 18,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXForward.lean#L18",
+          "evidence": "SOURCE_DECLARATION"
+        },
+        {
+          "kind": "def",
+          "name": "Secondgen.Admission.OddURH.AxisReadout.toForward",
+          "source_name": "AxisReadout.toForward",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXForward.lean",
+          "line": 29,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXForward.lean#L29",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "spine",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "X04": {
+      "bridges": [
+        "WX-04",
+        "WX-05",
+        "WX-06",
+        "WX-07"
+      ],
+      "role": "alternative",
+      "scope": "BX-05. Whole-family exhaustion requires a weighted arithmetic reading on U.",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "Secondgen.Admission.OddURH.exhaustion_iff_urh",
+          "source_name": "exhaustion_iff_urh",
+          "path": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean",
+          "line": 92,
+          "url": "https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean#L92",
+          "evidence": "SOURCE_DECLARATION",
+          "reports": [
+            {
+              "report": "spine",
+              "printed_axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
