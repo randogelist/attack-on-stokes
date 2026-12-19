@@ -18,6 +18,12 @@ full readout and its upper bound are unnecessary for this cover.
 Work to do
 ----------
 
+The same contract is WX-I01 in revision 4. Pre-Lean source in
+URHWXHecke.lean gives WX01.selected_local_cover and, with a shared
+Grand adapter, WX01.selected_hecke_cover. Both still require the
+selected realization. WX01.selected_root supplies the latter to h1.
+https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX01_PRELEAN.md
+
 [ ] Start with an arbitrary L : F.hecke.Object. Identify the arithmetic
     object behind L and its normalization. Write down the map into
     F.grand.Datum, including any conductor, shift and completion factors

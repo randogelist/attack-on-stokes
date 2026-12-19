@@ -4765,9 +4765,10 @@ Required contract:
   C.hecke : ZeroCover selectedFamilies.hecke.marked (grandMarked selectedFamilies.grand).
 Available composition:
   Direct cover, or heckeCoverOfCompletion G matchL on the actual selected family.
+  DAI/URH_WX01_PRELEAN.md indexes the uncompiled URHWXHecke endpoints. WX01.selected_local_cover uses only the chosen completions. WX01.selected_hecke_cover derives matchL from gamma expansions and cofinal odd matches.
 Dependencies: RI-03, RI-04
 Remaining gap:
-  The selected G and value/zero transport have not been supplied. A Grand completion may also supply WX-I04, but this shared dependence is not an instance.
+  Identify a Grand object and prove the normalization and mark readout for each selected Hecke object. The shared-adapter route still needs the actual G and lifts. Reflection alone does not give this cover.
 Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
 
 WX_RECORD WX-I02
