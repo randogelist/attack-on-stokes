@@ -221,11 +221,11 @@ uses the pinned [AHVRPNT prime-power moments](../LeanCutout/AHVRPNT/03d04eadf1a3
 for the character of conductor one. The original shifted zeta tangent and the
 new prime-power moment tangent have different weights.
 
-[Source `c1e05c8d25`](https://github.com/randogelist/attack-on-stokes/commit/c1e05c8d25577baaad0604f955b6169f42022ede)
-passed the native work check on `leaner-e-01` on 2026-12-19 at 01:16 UTC.
-[Request `secondgen-pahvrpnt-c1e05c8d25-e01`](https://github.com/randogelist/test/blob/1e0e4b6db6c70373dce3fbb1fcbc773164f6e290/requests/secondgen-pahvrpnt-c1e05c8d25-e01.json)
+[Source `a4f8c9c8eb`](https://github.com/randogelist/attack-on-stokes/commit/a4f8c9c8eb8955ba45bf17e37a307bed1b13e839)
+passed the native work check on `leaner-e-01` on 2026-12-19 at 01:37 UTC.
+[Request `secondgen-pahvrpnt-a4f8c9c8eb-e01`](https://github.com/randogelist/test/blob/55cb391b01129dbdbbaee7d5ff327e20a98f0d73/requests/secondgen-pahvrpnt-a4f8c9c8eb-e01.json)
 built `secondgen` target `+PreLean.Spine.Admission.PAHVRPNT:leanArts`
-with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50423814889/job/155580433237).
+with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50426276686/job/155588589252).
 The receipt covers this target at that revision.
 
 Write $g_{k,m}=(\partial_{k,m}p)(Z)$ and keep the GP indexing $N=n+1$ from
@@ -562,6 +562,72 @@ asks whether this family contains **any absolutely summable trace with a
 rationally independent tail**. Excluding such a trace would prove OZDI.
 The construction is existential and uses exact responses. A vanishing
 absolute error for the finite sums does not transfer rational dependence.
+
+### Recovering individual prime powers from two finite readings
+
+Fix $p$ and choose indices $N\le k(N)<\ell(N)$ eventually. At each stage
+use the **same cutoff** for both readings. With $r=4/9$, form the
+[divided difference](PreLean/Spine/Admission/PAHVRBRDifference.lean)
+
+$$
+S_p(N)=\frac{D_{p,k(N)}(N)-D_{p,\ell(N)}(N)}
+{r^{k(N)}-r^{\ell(N)}}.
+$$
+
+The common term $(\log 2)\,p(X_N)(5/4)^N$ cancels exactly. The term
+at 2 inside $B_p(N)$ can still survive. The [centered value](PreLean/Spine/Admission/PAHVRBRDifferenceJet.lean)
+and the [partial derivative](PreLean/Spine/Admission/PAHVRBRDifferenceRow.lean)
+each contribute at 3. With $c=8/27$ this gives
+
+$$
+S_p(N)=c\left(B_p(N)+(\log 3)\,p(Z)(10/9)^N\right)+o(1).
+$$
+
+For a relation the extra term vanishes. For general $p$ the same finite
+readings give a correction that uses no prior knowledge of $p(Z)$.
+
+$$
+U_p(N)=S_p(N)-c\frac{\log 3}{\log 2}(8/9)^N D_{p,k(N)}(N)
+      =cB_p(N)+o(1).
+$$
+
+Write $a_j=1+j^{-2}$ and set $b_1=0$. For every fixed $J\ge1$ the
+[coefficient limit](PreLean/Spine/Admission/PAHVRBRAsymptotics.lean) is
+
+$$
+\frac{U_p(N)-c\sum_{1\le j<J} b_j(p)a_j^N}{a_J^N}
+\longrightarrow c\,b_J(p).
+$$
+
+This includes vanishing coefficients. Lean uses index $M=J-1$ and the
+[prefix](PreLean/Spine/Admission/PAHVRBRExpansion.lean) uses the exact
+gradient. If $\nabla p(Z)\ne0$, let $q$ be the first prime power with
+$b_q(p)\ne0$. Then $U_p$ is eventually nonzero and the
+[ratio and rate](PreLean/Spine/Admission/PAHVRBRRatio.lean) satisfy
+
+$$
+\frac{U_p(N+1)}{U_p(N)}\to a_q,\qquad
+\left(\left|\frac{U_p(N+1)}{U_p(N)}\right|-1\right)^{-1/2}\to q,\qquad
+\frac{\log(1+|U_p(N)|)}{N}\to\log a_q>0.
+$$
+
+For a relation these limits also hold for $S_p$ under the same gradient
+hypothesis. The estimates require no CX_BR input. On a Ball–Rivoal
+schedule one may take $\ell(N)=k(N+1)$.
+
+[Two examples](PreLean/Spine/Admission/PAHVRBRExamples.lean) separate the
+contributions. For $p=1$ the raw difference is $c(\log 3)(10/9)^N+o(1)$.
+For $p=X_{0,0}$, which evaluates to $\zeta(3)\ne0$, the corrected reading
+has two explicit terms.
+
+$$
+U_p(N)=\frac{\log 2}{27}(5/4)^N+\frac{8\log 3}{729}(10/9)^N
+       +o\big((10/9)^N\big).
+$$
+
+The consecutive ratio tends to $5/4$. After subtracting the first term,
+the ratio tends to $10/9$ and the recovered integer is 3. These estimates
+leave open whether any relation has a nonzero evaluated gradient.
 
 ### Detection by shifts
 

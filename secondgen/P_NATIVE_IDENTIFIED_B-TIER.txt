@@ -6,6 +6,29 @@ Target: P_NATIVE_IDENTIFIED
 Parent architecture: P_NATIVE_IDENTIFIED -> P_FUNCTIONAL_MANGOLDT_AHVR_COHERENCE -> EFSC
 Status: active B-Tier; no A-Tier claim
 
+## Prime-power asymptotics of two centered readings, 2026-12-19 UTC
+
+Source a4f8c9c8eb8955ba45bf17e37a307bed1b13e839 passed
++PreLean.Spine.Admission.PAHVRPNT:leanArts on leaner-e-01.
+Request secondgen-pahvrpnt-a4f8c9c8eb-e01 at scheduler commit 55cb391b01129dbdbbaee7d5ff327e20a98f0d73
+https://github.com/randogelist/test/actions/runs/50426276686/job/155588589252
+
+For every fixed polynomial p, the difference of two centered readings
+at a common cutoff N, divided by (4/9)^k - (4/9)^l, equals
+(8/27) (B_p(N) + log(3) p(Z) (10/9)^N) up to o(1) whenever N <= k < l
+eventually. Subtracting a scaled copy of the first reading removes
+the value contribution. On a relation the correction is unnecessary.
+
+After subtraction of any fixed exact prefix, the normalized remainder
+of the corrected response tends to 8/27 times the next coefficient.
+A nonzero gradient gives a first surviving prime power q. The consecutive
+ratio tends to 1 + q^(-2), recovering q, and the logarithmic growth
+rate tends to log(1 + q^(-2)). The coordinate at zeta(3) realizes q = 2.
+Subtracting (log(2)/27) (5/4)^N gives leading term
+(8 log(3)/729) (10/9)^N and recovers the integer 3.
+These conclusions require no CX_BR. They leave open whether all
+relations have zero gradient.
+
 ## Independent centered values and cofinal dependence of traces, 2026-12-19 UTC
 
 Source c1e05c8d25577baaad0604f955b6169f42022ede passed
