@@ -20,7 +20,7 @@ def atBase {u : ℕ} (T : Fin u → ℂ) (P : Form u) : ℂ :=
   MvPolynomial.aeval T P
 
 def coeffSum {u : ℕ} (P : Form u) : ℝ :=
-  ∑ m ∈ P.support, ‖(P.coeff m : ℂ)‖
+  ∑ m ∈ P.support, ‖((P.coeff m : ℤ) : ℂ)‖
 
 def Fits {u : ℕ} (e : ℕ) (H : ℝ) (P : Form u) : Prop :=
   P.totalDegree ≤ e ∧ coeffSum P ≤ H
