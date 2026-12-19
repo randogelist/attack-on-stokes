@@ -28,7 +28,7 @@ theorem CX_BR.of_unbounded_prefix_rank
       (insert (1 : ℂ) (Set.range fun k : Fin N => zetaJet (k.val, 0))))) :
     CX_BR := by
   intro h
-  letI : FiniteDimensional ℚ oddZetaSpan := h
+  let _ : FiniteDimensional ℚ oddZetaSpan := h
   obtain ⟨N, hN⟩ := hu (Module.finrank ℚ oddZetaSpan)
   apply hN.not_ge
   apply Submodule.finrank_mono
@@ -45,8 +45,8 @@ theorem CX_BR.cofinal_escape (h : CX_BR) (W : Submodule ℚ ℂ)
   let S := insert (1 : ℂ) (Set.range fun k : Fin K => zetaJet (k.val, 0))
   have hs : S.Finite := (Set.finite_range _).insert _
   let U := Submodule.span ℚ S
-  letI : FiniteDimensional ℚ U := FiniteDimensional.span_of_finite ℚ hs
-  letI : FiniteDimensional ℚ W := hW
+  let _ : FiniteDimensional ℚ U := FiniteDimensional.span_of_finite ℚ hs
+  let _ : FiniteDimensional ℚ W := hW
   by_contra hn
   apply h
   apply Submodule.finiteDimensional_of_le (S₂ := U ⊔ W)

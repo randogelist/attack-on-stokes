@@ -40,8 +40,7 @@ theorem CX_BR.cofinal_bounded_degree (h : CX_BR) (I : Finset Index) (d K : ℕ) 
         ¬ Relation (brExtension k a q) := by
   obtain ⟨W, hW, hmem⟩ := exists_jet_polynomial_span I d
   have h1 : (1 : ℂ) ∈ W := by
-    have hc := hmem (C 1) (by simp [vars_C]) (by simp [totalDegree_C])
-    simpa only [C_1, map_one] using hc
+    simpa only [map_one] using hmem 1 (by simp) (by simp)
   obtain ⟨k, hk, hne⟩ := h.cofinal_escape W hW (max K (I.sup Prod.fst + 1))
   have hnew (i : Index) (hi : i ∈ I) : i.1 < k := by
     have hle : i.1 ≤ I.sup Prod.fst := Finset.le_sup (f := Prod.fst) hi
