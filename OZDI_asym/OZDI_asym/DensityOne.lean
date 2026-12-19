@@ -1,4 +1,4 @@
-import OZDI_asym.DensityOne.Cost
+import OZDI_asym.DensityOne.Envelope
 import OZDI_asym.DensityOne.Gap
 import OZDI_asym.DensityOne.Separation
 import OZDI_asym.DensityOne.HeightFree
@@ -145,6 +145,17 @@ theorem OZDI_Density_One_of_log_cost (first : ℕ) (D K m : ℕ → ℕ)
     exact ⟨pow_pos (late i hi).2.1 _, (late i hi).2.2⟩
   · exact (eventually_ge_atTop first).mono fun i hi => (late i hi).1
   · exact (eventually_ge_atTop first).mono fun i hi => (late i hi).2.1
+
+/-- The shell cost is unconditional at this explicit scale.  The remaining
+input concerns only bounded rows on individual late shells. -/
+theorem OZDI_Density_One_of_envelope
+    (rows : ∀ᶠ i : ℕ in atTop, RowsAt movingBox (2 ^ i - 1) (2 ^ i)
+      (2 ^ i / shellSize i ^ 6) (shellSize i ^ shellSize i)) : Statement := by
+  obtain ⟨first, h⟩ := eventually_atTop.1
+    ((shellSize_tendsto.eventually (eventually_gt_atTop 0)).and rows)
+  exact OZDI_Density_One_of_log_cost first (fun i => shellSize i ^ 6)
+    shellSize shellSize (fun i hi => ⟨pow_pos (h i hi).1 _, (h i hi).1, (h i hi).2⟩)
+    envelope_cost
 
 /-- Equation (9) uses the interval length to fix the tests for every start. -/
 theorem OZDI_Density_One_uniform (inputs : IntervalInputs) :
