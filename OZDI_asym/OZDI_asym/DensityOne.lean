@@ -1,5 +1,4 @@
-import OZDI_asym.DensityOne.Bounds
-import OZDI_asym.DensityOne.Rate
+import OZDI_asym.DensityOne.Shells
 import OZDI_asym.DensityOne.Separation
 import OZDI_asym.DensityOne.HeightFree
 
@@ -8,9 +7,8 @@ import OZDI_asym.DensityOne.HeightFree
 
 Optional target +OZDI_asym.DensityOne:leanArts.
 See DAI/OZDI_Density_One.md, equations (1), (2), (9) and (10).
-The finite matrix estimates and growth of the block budgets remain
-explicit hypotheses. The existing native checks cover the imports named
-in the register, not this module.
+The finite matrix estimates and growth of each shell's cost remain
+explicit hypotheses. The register records source-specific work results.
 -/
 
 noncomputable section
@@ -27,6 +25,16 @@ def ShellInputs : Prop :=
     (∀ i : ℕ, HasBlocks movingBox (2 ^ i - 1) (2 ^ i) (cost i)) ∧
     (∀ N : ℕ, N < 2 ^ depth N) ∧
     Subpower (fun N => ∑ i ∈ Finset.range (depth N), cost i)
+
+/-- The explicit block length and threshold in §4 suffice after any finite
+initial range. The cost is computed before choosing any polynomial. -/
+theorem ShellInputs.of_rows (first : ℕ) (T q : ℕ → ℕ)
+    (late : ∀ i ≥ first, 0 < q i ∧ RowsAt movingBox (2 ^ i - 1) (2 ^ i) (T i) (q i))
+    (budget : ∀ a : ℝ, 0 < a → ∀ᶠ i : ℕ in atTop,
+      (shellCost first T q i : ℝ) ≤ ((2 : ℝ) ^ a) ^ i) :
+    ShellInputs :=
+  ⟨shellCost first T q, fun N => Nat.log 2 N + 1, shell_blocks first T q late,
+    Nat.lt_pow_succ_log_self (by decide : 1 < 2), subpower_dyadic_budget _ budget⟩
 
 /-- The same cost works for every start u. The exponent is 1/2 + ε
 for each ε > 0. The polynomial box depends only on the length N. -/
@@ -51,7 +59,7 @@ theorem goodCount_eq (N : ℕ) : goodCount N = N - badCount N := by
     unfold goodCount windowCount
     apply congrArg Finset.card
     ext j
-    simp only [Finset.mem_filter, goodSites, Set.mem_setOf_eq]
+    simp only [Finset.mem_filter, goodSites, Set.mem_ofPred_eq]
   have h : badCount N + goodCount N = N := by
     rw [hg]
     exact hc
@@ -105,6 +113,15 @@ theorem OZDI_Density_One (inputs : ShellInputs) : Statement := by
     exact h.density_one (fun N => windowCount_le (Fails movingBox) 0 N)
   · intro r hr P hp
     exact ⟨(clears_iff movingBox r).mp hr P hp, nonzero_at_good_shift hr hp⟩
+
+/-- The two remaining inputs for the moving box can be stated on single
+shells. Neither refers to any count of failed evaluations. -/
+theorem OZDI_Density_One_of_rows (first : ℕ) (T q : ℕ → ℕ)
+    (late : ∀ i ≥ first, 0 < q i ∧ RowsAt movingBox (2 ^ i - 1) (2 ^ i) (T i) (q i))
+    (budget : ∀ a : ℝ, 0 < a → ∀ᶠ i : ℕ in atTop,
+      (shellCost first T q i : ℝ) ≤ ((2 : ℝ) ^ a) ^ i) :
+    Statement :=
+  OZDI_Density_One (ShellInputs.of_rows first T q late budget)
 
 /-- Equation (9) uses the interval length to fix the tests for every start. -/
 theorem OZDI_Density_One_uniform (inputs : IntervalInputs) :
