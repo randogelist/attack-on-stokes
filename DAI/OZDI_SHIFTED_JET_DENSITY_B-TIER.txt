@@ -2,6 +2,7 @@ ODD-ZETA VALUES AND DERIVATIVES AT DENSITY-ONE SETS OF SHIFTS
 DAI | B-Tier | 19 December 2026 | main
 Parent   DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt, §72
 Related  DAI/OZDI_asym_B-TIER.txt, varying integer tests of bounded height
+         DAI/OZDI_UNIFORM_DENSITY_B-TIER.txt, sharp uniform bounds on paper
 
 Every fixed nonzero polynomial in odd-zeta values and derivatives vanishes
 at only finitely many common shifts. For each fixed finite family, one
@@ -131,13 +132,20 @@ of batches tending to infinity.
   Fixed families (1)-(2)   ID-CLOSED in Lean, native work pass.
   Leading term (3)         Lean theorem in the core dependency chain.
   Growing batches (4)      ID-CLOSED in Lean, separate native work pass.
-  Density one              BX by dividing (2) by the interval length.
-  Zariski density          BX by applying (1) to a defining polynomial.
-  Sequence independence    BX by applying (1) modulo eventual equality.
+  Uniform density one      ID-CLOSED in Lean, supremum over all starts.
+  Finite zero set          ID-CLOSED in Lean, every nonzero test.
+  Sequence independence    ID-CLOSED in Lean on every infinite set A.
+  Zariski density          BX geometric reading of the Lean zero test.
   Derivative example       BX by computing the first term in (3).
 
-For separate Lean receipts the four BX deductions still need their
-own formal statements and proofs.
+In OZDI_asym/OZDI_asym/Density.lean, namespace Secondgen.Admission.OZDIAsym,
+uniform_failure_density takes the supremum of the failure fractions in
+§3. Theorems finite_zeros and eq_zero_of_vanishes_on_infinite give the
+polynomial criterion used there. The theorem independent_on_infinite
+proves AlgebraicIndependent over C in ShiftGerm A, where equality means
+agreement except at finitely many members of A. The formal theorem uses
+all derivative orders and every odd offset at once. The geometric
+language of closed subsets and the derivative example are on paper.
 
 The statements use the fixed arithmetic functions, prime-row separation
 and absolute convergence. They require no RH, CX_BR or P-admission input.
@@ -146,8 +154,10 @@ native work passes only. No independent kernel audit, final certification,
 database admission or AX promotion is claimed.
 
 The exponential-height box and O(log(2+L)) exceptional count in
-DAI/OZDI_asym_B-TIER.txt are separate paper results. The two jobs below
-do not establish them. The parent retains WX-PNT-DAI-01 through -03.
+DAI/OZDI_asym_B-TIER.txt are separate paper results. The uniform
+cutoff across coefficients, the larger coefficient field and the
+independently shifted tuples in DAI/OZDI_UNIFORM_DENSITY_B-TIER.txt
+also have paper proofs. The parent retains WX-PNT-DAI-01 through -03.
 The prime-row proof here concerns the convolution algebra in §2.
 WX-PNT-DAI-03 requires a separate match to the parent's Lean interface.
 
@@ -155,7 +165,9 @@ WX-PNT-DAI-03 requires a separate match to the parent's Lean interface.
 ====================================
 
 Package OZDI_asym, Lean 4.33.0, leaner-e-02, 2026-12-19.
-Both jobs completed on attempt 1 with compiler exit code 0.
+Each listed job completed on attempt 1 with compiler exit code 0.
+
+Core and growth source
 https://github.com/randogelist/attack-on-stokes/tree/d32b4db2a58ec504291d0f4a971e66629c16db1a/OZDI_asym
 
 +OZDI_asym.main:leanArts   02:08:19 UTC
@@ -165,6 +177,13 @@ https://github.com/randogelist/test/actions/runs/50429555849/job/155599406031
 +OZDI_asym.Growth:leanArts   02:11:52 UTC
 https://github.com/randogelist/test/blob/cd3e50c678f9dcbf0a1068ad6941813c6c1aba4a/requests/ozdi-asym-growth-d32b4db2a5-e02.json
 https://github.com/randogelist/test/actions/runs/50429940838/job/155600717531
+
+Density source
+https://github.com/randogelist/attack-on-stokes/blob/39a65fc95e4c8e789523421be5ec49aebe694d61/OZDI_asym/OZDI_asym/Density.lean
+
++OZDI_asym.Density:leanArts   02:32:41 UTC
+https://github.com/randogelist/test/blob/7365978c76f2532b8246568c837f2c588a41356e/requests/ozdi-asym-density-39a65fc95e-e02.json
+https://github.com/randogelist/test/actions/runs/50432016941/job/155607662917
 
 The count below covers only the shifted-test results in this note.
 

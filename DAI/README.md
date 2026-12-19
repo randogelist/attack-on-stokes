@@ -7,6 +7,7 @@
 | [One-page argument](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6403-L6435) | Why the ordinary, Mangoldt and growth criteria detect the same obstruction |
 | [Finite nonvanishing test](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6436-L6494) | An explicit error bound that can settle one polynomial at one stage |
 | [Density of shifted jets](OZDI_SHIFTED_JET_DENSITY_B-TIER.txt) | Cofinite avoidance for fixed families, growing batches and Zariski density along every infinite subsequence |
+| [Uniform bounds and independent shifts](OZDI_UNIFORM_DENSITY_B-TIER.txt) | A sharp exception count for bounded degree, the sample count it implies and growing integer tests at independently chosen arguments |
 | [Conditional Lean result](PNT_DAI_OZDI_PRELEAN_PREFIX.txt#L532-L590) | Exactly which hypotheses the verified implication takes |
 | [Native work receipts](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt#L540-L628) | Source revisions and job identifiers for the principal AHVRPNT module |
 
@@ -42,9 +43,13 @@ The weights and transforms differ. A single vanishing shift for a particular $P$
 |---|---|---|
 | Is this one value nonzero? | [GP energy](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt#L111) or the [explicit centered error bound](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6436) | One strict pass suffices. Failure at a stage is inconclusive. |
 | Is the Taylor order one? | [Two thresholds on the same reading](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt#L755) | For each fixed polynomial the classification is eventually correct. A singular relation has order at least two. |
+| Can the coefficients be chosen after seeing a window? | [Uniform exception count, §§1–5](OZDI_UNIFORM_DENSITY_B-TIER.txt#L6) | For $M$ monomials through a fixed degree, each complex polynomial has at most $M-1$ late failures at a common normalized margin. |
+| Can the degree and height grow together? | [Independent shifts, §7](OZDI_UNIFORM_DENSITY_B-TIER.txt#L240) | A density-one set of tuples passes every test in a growing integer family. The coordinates here use independent shifts. |
 | Can many shifted blocks pass together? | [OZDI_asym, §§1–5](OZDI_asym_B-TIER.txt) | Fixed pattern and degree, height at most $e^{cr}$. At most $O_{I,D}(\log(2+L))$ shifts are exceptional in any interval of length $L$. |
 
 The last result gives one sufficient stage per good shift for the entire tested box. It leaves unrestricted independence at a specified shift open.
+
+The [sample estimate](OZDI_UNIFORM_DENSITY_B-TIER.txt#L215) allows a different polynomial for each sample of shifts. For fixed degree $D$, taking the sample size to be the number of monomials gives a failure fraction $O_{I,D}(1/L)$. The [positive lower density criterion](../OZDI_NONFULL_DENSITY_EQUIVALENCE/README.md) requires a single sample size for arbitrarily large degrees at each fixed prefix length.
 
 ## Research notes by purpose
 
@@ -59,7 +64,7 @@ The last result gives one sufficient stage per good shift for the entire tested 
 
 ## Lean evidence and source boundaries
 
-- [Shifted jets, §§5–6](OZDI_SHIFTED_JET_DENSITY_B-TIER.txt) records both [OZDI_asym builds](../OZDI_asym/README.md) at **d32b4db2a5** and assesses A-Tier readiness by result. The [height-controlled theorem, §7](OZDI_asym_B-TIER.txt) has a separate paper proof.
+- [Shifted jets, §§5–6](OZDI_SHIFTED_JET_DENSITY_B-TIER.txt) records the [OZDI_asym builds](../OZDI_asym/README.md) for fixed families and growth at **d32b4db2a5** and for [uniform density and sequence independence](https://github.com/randogelist/attack-on-stokes/blob/39a65fc95e4c8e789523421be5ec49aebe694d61/OZDI_asym/OZDI_asym/Density.lean) at **39a65fc95e**. The [uniform bounds](OZDI_UNIFORM_DENSITY_B-TIER.txt) and [height-controlled theorem](OZDI_asym_B-TIER.txt) have separate paper proofs.
 - [Historical conditional receiver](PNT_DAI_OZDI_PRELEAN_PREFIX.txt#L532-L590) at **2561c482e6** takes annihilation, reconstruction, summability and prime-row independence explicitly. Its pass applies to that prefix.
 - [Principal AHVRPNT](https://github.com/randogelist/attack-on-stokes/blob/a4f8c9c8eb8955ba45bf17e37a307bed1b13e839/secondgen/PreLean/Spine/Admission/PAHVRPNT.lean) has **17 matched successful source revisions** in the [receipt table](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt#L540). These include the [paired readings](https://github.com/randogelist/attack-on-stokes/blob/a4f8c9c8eb8955ba45bf17e37a307bed1b13e839/secondgen/PreLean/Spine/Admission/PAHVRBRExamples.lean). The rank and schedule consequences retain CX_BR, the infinite rational rank of $1,\zeta(3),\zeta(5),\ldots$.
 - [Current secondgen source](../secondgen/PreLean/Spine/Admission/PAHVRPNT.lean) can advance beyond a receipt. The [coefficient extraction source](../secondgen/PreLean/Spine/Admission/PAHVRBRExtraction.lean) and [standalone Taylor candidate](PAHVRPNT_TaylorBridge.lean) lie outside the listed builds. The [secondgen register](../secondgen/P_NATIVE_IDENTIFIED_B-TIER.txt) tracks its own evidence.

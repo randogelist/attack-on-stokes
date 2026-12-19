@@ -1,0 +1,310 @@
+UNIFORM DENSITY FOR ODD-ZETA VALUES AND DERIVATIVES
+DAI | B-Tier | 19 December 2026 | main
+Related  OZDI_SHIFTED_JET_DENSITY_B-TIER.txt, fixed families
+         OZDI_asym_B-TIER.txt, changing integer tests on a common shift
+
+1. A common shift and a sharp exception count
+=============================================
+
+Put Z_(k,m)(x) = zeta^(m)(2x+2k+3) for real x >= 0. Derivatives are
+in the argument of zeta. Fix a nonempty finite set I of distinct pairs
+of nonnegative integers (k,m), a degree D >= 0 and M = binom(|I|+D,D).
+Write ||P|| for the largest modulus of a monomial coefficient of P.
+
+BX-OZDI-UNIFORM-01. There exist R, c > 0 and an integer q >= 1, all
+depending only on I,D, such that EVERY nonzero complex polynomial P
+in these coordinates of total degree at most D satisfies
+
+  # {integers r >= R : |P(Z_I(r))| <= c ||P|| q^(-2r)} <= M-1.      (1)
+
+The cutoff and the count are uniform in the coefficients. Even a test
+selected after seeing a window of L shifts has exceptional fraction at
+most (ceil(R)+M-1)/L there. In particular this fraction tends uniformly
+to zero. Every M distinct sufficiently late shifts give an invertible
+matrix of evaluations of the M monomials. The M-1 is sharp since M-1
+homogeneous evaluation constraints leave a nonzero polynomial.
+
+For a concrete example let s=2r+3. Then for all complex a,b,d, with
+max(|a|,|b|,|d|)=1, at most TWO shifts beyond the same R can satisfy
+
+  |a + b zeta(s) + d zeta'(s)| <= c 9^(-r).                           (2)
+
+Indeed the first three Dirichlet coefficient rows for 1,zeta,zeta'
+are (1,1,0), (0,1/8,-log(2)/8), (0,1/27,-log(3)/27). They have full
+rank, so q=3 in the proof below. In particular no three sufficiently
+late points (zeta(s),zeta'(s)) are collinear.
+
+2. A larger coefficient field
+==============================
+
+BX-OZDI-UNIFORM-02. Allow the coefficients themselves to depend on x.
+Fix a finite nonempty set B of distinct positive real numbers and an
+integer H >= 0. Consider a nonzero array of complex coefficients b and
+
+  F(x) = sum_(a,h,alpha) b_(a,h,alpha) a^x x^h Z_I(x)^alpha,
+  a in B, 0 <= h <= H, |alpha| <= D,      N = |B| (H+1) M.
+
+Here alpha is a multi-index, and ||b|| is the largest coefficient
+modulus. There are constants R,c,lambda > 0 depending only on I,D,B,H
+such that
+
+  # {integers r >= R : |F(r)| <= c ||b|| lambda^r/(1+r)^H} <= N-1.   (3)
+
+For B={1}, H=0 this gives (1). Sections 3-5 prove (3) and identify
+lambda. No separation between the sampled integers beyond distinctness
+is required.
+
+Thus on EVERY infinite set A of integer shifts the entire sequence
+family r |-> Z_(k,m)(r) is algebraically independent, modulo eventual
+equality on A, over
+
+  K = C(r, a^r for every real a > 0).
+
+Indeed a finite sum of distinct positive exponentials with polynomial
+coefficients has an eventually nonzero leading term, by taking the
+largest active base and the highest active power there. Its reciprocal
+is well-defined modulo finitely many shifts. Hence K embeds as a field
+in this sequence algebra. Clearing denominators and collecting equal
+bases gives a nonzero array as in (3). A relation on A would have
+infinitely many zeros, contradicting (3).
+
+This includes every fixed differential polynomial in the translates
+s |-> zeta(s+2k), evaluated at s=2r+3, with coefficients in K. The
+derivative orders label coordinates. No differentiation on arbitrary
+sequences is assumed. The coefficient field includes r, 4^(-r) and
+every Dirichlet monomial n^(-2r). Positivity of the bases matters. For
+example, 1-(-1)^r has infinitely many zeros.
+
+3. Separation of the coefficient rows
+======================================
+
+First omit the powers x^h. For each of the |B| M functions
+g_i(x) = a^x Z_I(x)^alpha use the absolutely convergent expansion
+
+  g_i(x) = sum_(n>=1) v_i(n) (a/n^2)^x.
+
+The coefficients of Z_(k,m) are n^(-2k-3)(-log n)^m, with 0^0=1.
+Use Dirichlet convolution for multiplication and delta_1 for the
+constant 1, where delta_n is the unit mass at n. Absolute convergence
+holds even at x=0. Group equal bases across columns. We show that
+the resulting row vectors span the full coefficient space.
+
+Partition B by a ~ b when a/b is the square of a positive rational.
+Different classes have disjoint bases. Within a class choose t>0 and
+distinct integers m_a >= 1 with a=t/m_a^2 as follows. Fix a_0 in the class,
+write sqrt(a/a_0) = u_a/v_a and take L a common multiple of the
+numerators. Set t=a_0 L^2 and m_a=L v_a/u_a. Grouping the terms with
+base t/n^2 gives the nth coefficient of the convolution relation
+
+  sum_a delta_(m_a) * P_a(f) = 0,                                     (4)
+
+where f is the family of coordinate coefficients, P_a collects the
+monomials belonging to a and * denotes convolution.
+
+Adjoin delta_p to the family f for all primes dividing any m_a.
+Their joint rows at primes span. Indeed, outside that finite prime set
+a dependence would give sum c_(k,m) p^(-2k-3)(-log p)^m = 0. Divide by
+the term with smallest active k and, at that k, largest active m.
+Letting primes tend to infinity forces that coefficient to vanish.
+The remaining delta_p coefficients then vanish at their own primes.
+
+For completeness, spanning at primes implies algebraic independence
+under convolution. Translate each generator by its value at 1 times
+delta_1 so that the centered generators vanish at 1. In a proposed
+nonzero relation take the first nonzero homogeneous part of degree j.
+A nonzero constant survives at 1. For j>0 its associated symmetric
+j-linear form is nonzero on some tuple of j prime rows by spanning.
+At their product every centered factor must contribute exactly one
+prime, counting multiplicity. The coefficient is the value of the form
+times the positive number of distinct orderings. Higher degrees cannot
+contribute. This contradicts the relation. Since the delta_(m_a) are
+distinct monomials in the adjoined prime masses, (4) forces every
+P_a=0. This proves spanning.
+
+4. Why all sufficiently late samples give full rank
+===================================================
+
+Order the distinct positive bases a/n^2 from largest to smallest.
+Only finitely many exceed any given positive number. Record a row
+exactly when it raises the rank. The resulting square matrix is
+invertible by §3. Multiplication by its inverse changes the real
+functions g_i to a real basis f_j with distinct leading bases
+
+  lambda_1 > ... > lambda_(|B| M) = lambda > 0.
+
+For B={1}, q in (1) is the last rank-raising integer, so lambda=q^(-2).
+For every j and 0 <= l < N,
+
+  f_j^(l)(x) / lambda_j^x  -->  (log lambda_j)^l.                     (5)
+
+All earlier coefficients vanish and the pivot is 1. Each smaller base
+mu gives a factor (mu/lambda_j)^x (log mu)^l tending to zero. For x>=1
+these factors are uniformly bounded, since mu |log mu|^l is bounded
+on the bounded range of bases. Absolute summability therefore justifies
+termwise differentiation on the tail and the limit.
+
+List the N functions x^h f_j(x) by j, then by increasing h. For each
+initial segment of length n form its Wronskian, the determinant of
+the derivatives of orders 0 through n-1. At a fixed evaluation point
+x replace t^h by (t-x)^h in the variable t before differentiating.
+This is a triangular column operation of determinant 1 on each prefix.
+Divide each column by lambda_j^x. By (5) the limiting entry in row l
+of column (j,h) is
+
+  (d/dy)^h y^l at y=log lambda_j.
+
+The limit is invertible. A left null row would give a polynomial of
+degree < n with roots of total multiplicity at least n at the distinct
+log lambda_j. Thus every normalized initial determinant stays bounded
+away from zero for all sufficiently large x.
+
+Consequently any nonzero real combination has at most N-1 distinct
+zeros on that half-line. To see this, divide by the first function u,
+which never vanishes. Differentiate the remaining quotients. Their
+initial Wronskians of size k equal the original Wronskians of size k+1
+divided by u^(k+1), by the product rule and expansion in the constant
+column. Induct on the number of functions and apply Rolle's theorem
+between successive zeros. A multiple of u alone has no zeros.
+
+5. From exact zeros to a quantitative margin
+=============================================
+
+Choose R so all normalized initial determinants in §4 stay away from
+zero for x >= R. Suppose N distinct integers r >= R violate the strict
+lower bound in (3). Divide F by a coefficient of maximum modulus and
+take the real part. The original columns x^h g_i are real. One chosen
+coefficient is now 1, all others have modulus <= 1, and the resulting
+real combination U satisfies
+
+  |U(r)| <= c lambda^r/(1+r)^H
+
+at those N integers. Choose a smooth real function psi supported in
+(-1/3,1/3) with psi(0)=1 and set
+
+  w(t) = sum_(chosen r) U(r) psi(t-r).
+
+Subtract w from the single original column with coefficient 1. The
+new combination vanishes at all N integers. The supports are disjoint,
+so every derivative w^(l)(x), l<N, has absolute value at most
+C c lambda^x/(1+x)^H for x>=R. Here and below C is independent of
+the chosen shifts and coefficients.
+
+Apply the same fixed invertible basis change as before, separately
+at each h. When centering the columns the error from a modified power
+h_0 enters column h >= h_0 with factor binom(h,h_0)(-x)^(h-h_0)
+times a fixed matrix entry. The center is held fixed during
+differentiation in t. After division by lambda_j^x each entry changes
+by at most
+
+  C' c (lambda/lambda_j)^x <= C' c.
+
+The original normalized matrices are uniformly bounded and there are
+only finitely many prefix sizes and choices of the altered column.
+By continuity of the determinant, one sufficiently small c>0 keeps
+every initial determinant nonzero throughout the half-line. The Rolle
+argument of §4 then rules out N zeros of the new nontrivial combination.
+This proves (3).
+
+Both the count and the scale are sharp. Interpolate N-1 exact zeros
+by linear algebra. For the scale take F_T(x)=(x-T)^H f_last(x) at the
+N integers T through T+N-1. The original coefficient norm is comparable
+to T^H and |F_T(r)| <= C lambda^r there. Thus one cannot increase
+lambda, or reduce H in the denominator at the same lambda, while
+retaining the count with any fixed positive c.
+
+6. A bound for the sample count with no height restriction
+==========================================================
+
+BX-OZDI-UNIFORM-03. Use the notation H(L,b,D) from
+../OZDI_NONFULL_DENSITY_EQUIVALENCE/README.md. Here H counts ordered
+samples with replacement from shifts 1 through L on which a single
+nonzero rational polynomial of degree <= D vanishes. The polynomial
+can depend on the entire sample. For b >= M and L >= 1, (1) gives
+
+  H(L,b,D) / L^b
+    <= binom(b,M-1) ((ceil(R)+M-1)/L)^(b-M+1).                       (6)
+
+Indeed at most M-1 distinct sampled shifts can be >= R. Mark a position
+for each such shift and pad the marked set to M-1 positions. Those
+positions have at most L^(M-1) assignments. Every other position is
+either early or repeats a marked value. Summing over choices of marks
+proves (6), including the case M=1.
+
+For fixed I,D choose b=M. The fraction is then at most
+M (ceil(R)+M-1)/L. In (2), triples admitting any common nonzero affine
+relation have fraction O(1/L). This also holds with complex coefficients
+and in every translated window. A fixed sample size here covers a fixed
+degree range. The positive-density equivalence needs one b and arbitrarily
+large D after each L is fixed. Equation (6) leaves that condition open.
+
+7. Simultaneous integer tests at independently chosen odd arguments
+===================================================================
+
+BX-OZDI-UNIFORM-04. Fix s>=1 pairs (k_i,m_i). Choose the r_i independently
+from any product of s intervals of L consecutive nonnegative integers.
+Write W_i = Z_(k_i,m_i)(r_i). Fix D>=1 and height bound Y>=1. Outside
+a fraction at most
+
+  ((2D+1)^s-1)(2G+1)/L,                                                (7)
+
+EVERY nonzero integer polynomial P of degree <= D and coefficient
+height <= Y satisfies P(W) != 0 simultaneously. The test can be chosen
+after observing the tuple. The integer G is given below.
+
+Proof. Center by y_i = W_i - 1_(m_i=0). There are constants 0<c0<=1
+and C0>=1 depending only on the pattern, with
+
+  c0 4^(-r_i) <= |y_i| <= C0 4^(-r_i).
+
+All terms for n>=2 have the same sign. The term n=2 supplies the
+lower bound, and summing the absolute coefficients at r_i=0 supplies
+the upper bound. Translating P by the integral center gives a nonzero
+integer polynomial Q with sum of absolute coefficients <= M' 2^D Y,
+where M'=binom(s+D,D). Put
+
+  G = ceil(log_4(2 M' 2^D Y (C0/c0)^D)).
+
+Discard the slabs |gamma dot r| <= G over all nonzero integer vectors
+gamma in [-D,D]^s. Each slab contains at most (2G+1)L^(s-1) tuples
+by fixing all but a coordinate with nonzero coefficient. This proves
+the count (7). On the complement choose the active monomial alpha of Q
+with smallest weight alpha dot r. All other weights exceed it by > G.
+The leading integer coefficient has modulus at least 1, hence
+
+  |P(W)| >= (1/2) c0^D 4^(-alpha dot r) > 0.
+
+For example, take D=floor(L^delta), Y=exp(L^eta), with delta,eta>0 and
+s delta + max(delta,eta) < 1. Since log M' = O_s(log(2+D)), (7) tends
+to zero uniformly over the boxes. For s=2, choose delta=eta=1/4.
+Then (zeta(2r_1+3),zeta'(2r_2+3)) passes the whole growing integer
+test family outside a fraction O(L^(-1/4)) of every L by L box.
+
+For s>=2 the common-shift diagonal lies inside the discarded slabs.
+Use (1)-(3) for common shifts. The integer tests in this section have
+finite degree and height at each length.
+
+8. A-Tierness and scope of evidence
+====================================
+
+All four local results have paper proofs. The principal inputs are
+absolute convergence, separation on unbounded primes, finite linear
+algebra, the product rule and Rolle's theorem. No RH, CX_BR or
+P-admission hypothesis is used.
+
+  01   The common cutoff and sharp margin specialize 02.
+  02   Formalization requires the enlarged prime family, the normalized
+       Wronskians and the perturbation argument for separated samples.
+  03   Formalization requires (1) and the marked-position count in §6.
+  04   This proof is independent of 01-03. Its finite counting step
+       needs the slab bound and the integral translation estimate.
+
+The OZDI_asym receipts are scoped to the statements listed in
+OZDI_SHIFTED_JET_DENSITY_B-TIER.txt. The four BX results here have
+no native Lean receipts. No final certification or AX promotion
+is claimed. In particular, the proportion of shifts with unrestricted
+algebraic independence over Q at a single common shift remains open.
+The parent retains its three WX obligations. The count below concerns
+only the local paper results.
+
+A-Tierability ready
+Remaining WX endpoints: 0
