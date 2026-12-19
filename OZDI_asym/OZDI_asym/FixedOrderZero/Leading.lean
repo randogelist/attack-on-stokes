@@ -90,7 +90,7 @@ theorem polynomial_leading {Q : Polynomial Test} (hQ : Q ≠ 0) :
   refine ⟨k d, d, c, (hk d hd).1, hsum.congr' ?_⟩
   filter_upwards with r
   simp only [specialize, Polynomial.eval₂_eq_sum, Polynomial.sum_def, Finset.sum_div]
-  <;> rfl
+  rfl
 
 theorem specialize_eventually_ne {Q : Polynomial Test} (hQ : Q ≠ 0) :
     ∀ᶠ r : ℕ in atTop, specialize Q r ≠ 0 := by
