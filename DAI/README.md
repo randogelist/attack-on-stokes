@@ -8,6 +8,8 @@
 | [Finite nonvanishing test](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6436-L6494) | An explicit error bound that can settle one polynomial at one stage |
 | [Density of shifted jets](OZDI_SHIFTED_JET_DENSITY_B-TIER.txt) | Cofinite avoidance for fixed families, growing batches and Zariski density along every infinite subsequence |
 | [Uniform bounds and independent shifts](OZDI_UNIFORM_DENSITY_B-TIER.txt) | A sharp exception count for bounded degree, the sample count it implies and growing integer tests at independently chosen arguments |
+| [Positive density and growing families](OZDI_pos.md) | One set of primes controls increasing degree and height on common shifts. The unrestricted positive-density target stays open. |
+| [Uniformity across common shifts](OZDI_pos_Uniformity.md) | The degree bound grows as a power of the shift. The paper also treats sparse polynomials with varying coefficients and gives an exact rank criterion over the rationals. |
 | [Conditional Lean result](PNT_DAI_OZDI_PRELEAN_PREFIX.txt#L532-L590) | Exactly which hypotheses the verified implication takes |
 | [Native work receipts](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt#L540-L628) | Source revisions and job identifiers for the principal AHVRPNT module |
 
@@ -48,6 +50,8 @@ The weights and transforms differ. A single vanishing shift for a particular $P$
 | Can many shifted blocks pass together? | [OZDI_asym, §§1–5](OZDI_asym_B-TIER.txt) | Fixed pattern and degree, height at most $e^{cr}$. At most $O_{I,D}(\log(2+L))$ shifts are exceptional in any interval of length $L$. |
 
 The last result gives one sufficient stage per good shift for the entire tested box. It leaves unrestricted independence at a specified shift open.
+
+For a **common shift**, [OZDI_pos](OZDI_pos.md) and [its uniformity extension](OZDI_pos_Uniformity.md) also let degree and height grow together. For example, at $(\zeta(2r+3),\zeta'(2r+3))$ all nonzero integer polynomials of degree at most $\lfloor R^{1/105}\rfloor$ and height at most $e^{\sqrt R}$ are simultaneously nonzero outside $O(R^{3/4})$ shifts in $[R,2R)$. The proof is on paper. Section 6 of the extension identifies the rank estimate still needed for unrestricted positive lower density.
 
 The [sample estimate](OZDI_UNIFORM_DENSITY_B-TIER.txt#L215) allows a different polynomial for each sample of shifts. For fixed degree $D$, taking the sample size to be the number of monomials gives a failure fraction $O_{I,D}(1/L)$. The [positive lower density criterion](../OZDI_NONFULL_DENSITY_EQUIVALENCE/README.md) requires a single sample size for arbitrarily large degrees at each fixed prefix length.
 
