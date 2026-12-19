@@ -30,7 +30,7 @@ private theorem term_succ (f : ArithmeticFunction ℂ) (r n : ℕ) :
       f (n + 1) * (point n : ℂ) ^ r := by
   rw [LSeries.term_of_ne_zero (Nat.succ_ne_zero n), Complex.cpow_natCast, pow_mul]
   simp only [point, Complex.ofReal_div, Complex.ofReal_pow, Complex.ofReal_add,
-    Complex.ofReal_one, Complex.ofReal_natCast, Nat.cast_add, Nat.cast_one]
+    Complex.ofReal_one, Complex.ofReal_natCast, Nat.cast_succ]
   rw [one_div, inv_pow, div_eq_mul_inv]
 
 theorem jet_hasSum (i : Index) (r : ℕ) :
