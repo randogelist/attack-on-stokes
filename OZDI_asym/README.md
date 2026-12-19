@@ -73,6 +73,24 @@ The default library excludes Growth, Density and DensityOne. The native core bui
 
 The inputs do not include CX_BR, RH or P-admission. Algebraic independence of arithmetic functions under Dirichlet convolution occurs before evaluation. Algebraic independence of a numerical tuple at one shift remains open.
 
+## Fixed derivative order zero
+
+For $a_r=\zeta(2r+3)$, every $d\ge 0$ and every fixed nonzero $P\in\mathbb C[T,X_0,\dots,X_d]$, the set
+$$
+ \{r\in\mathbb N : P(r,a_r,\ldots,a_{r+d})=0\}
+$$
+is finite. The cutoff can depend on $P$. There is no degree or height restriction on the fixed test.
+
+In Lean, the coefficients have type `Polynomial ℂ` and $T$ is evaluated at the natural index $r$ cast to $\mathbb C$. The root theorems are `Secondgen.Admission.OZDI_FIXED_ORDER_ZERO` and `Secondgen.Admission.OZDI_FIXED_ORDER_ZERO_finite`.
+
+The proof writes $P=\sum_j T^j P_j$. For each nonzero $P_j$ the existing leading-term theorem gives $P_j(a_r,\ldots,a_{r+d})\sim c_j n_j^{-2r}$ with $c_j\ne0$ and $n_j\ge1$. Select the smallest $n_j$ and, among ties, the largest $j$. After division by $r^j n_j^{-2r}$ the selected term tends to $c_j$ and every other term tends to zero. A left inverse for the polynomial substitution ensures that a nonzero test stays nonzero when embedded into the jet variables.
+
+Clearing a common denominator gives the mathematical corollary that the shifted sequences are algebraically independent over $\mathbb C(T)$ modulo eventual equality. The Lean statements above use polynomial coefficients directly. A relation at one particular numerical shift is still possible.
+
+The optional target `+OZDI_asym.FixedOrderZero:leanArts` passed on `leaner-e-01` with Lean 4.33.0. Both declarations report only `propext`, `Classical.choice` and `Quot.sound`. This is a native work check. Independent certification is separate.
+
+[Checked source](https://github.com/randogelist/attack-on-stokes/blob/8a865270336a86d2545ef284ace3722d01bce858/OZDI_asym/OZDI_asym/FixedOrderZero.lean#L22) · [Immutable request](https://github.com/randogelist/test/blob/fe617a14581225a93f57b1d44458f1f14bfe74d0/requests/ozdi-fixed-order-zero-8a86527033-e01.json) · [Build exit 0](https://github.com/randogelist/test/actions/runs/50438405107/job/155628566825)
+
 ## Fixed argument, growing derivative order
 
 [FixedOdd.lean](OZDI_asym/FixedOdd.lean) fixes the argument at $3$ and considers the pair of derivative orders $n,n+1$. The Lean 4.33.0 target `+OZDI_asym.FixedOdd:leanArts` passed on `leaner-e-01` on 19 December 2026.
