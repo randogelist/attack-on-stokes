@@ -37,7 +37,8 @@ private theorem signed_row (p : ℕ) (u v : ℝ) (hv : v ≠ 0) (h : ‖u / v‖
     HasSum (signedTerm p u v) (u ^ p / (v - u) ^ (p + 1)) := by
   have hs := (choose_row p h).div_const v
   have he : (u / v) ^ p / (1 - u / v) ^ (p + 1) / v = u ^ p / (v - u) ^ (p + 1) := by
-    rw [one_sub_div hv, div_right_comm, div_pow, div_div, ← pow_succ v p,
+    rw [one_sub_div hv, div_right_comm, div_pow,
+      show u ^ p / v ^ p / v = u ^ p / (v ^ p * v) from div_div, ← pow_succ v p,
       div_pow, div_div_div_cancel_right₀ (pow_ne_zero _ hv)]
   rw [he] at hs
   exact hs
@@ -74,7 +75,7 @@ private theorem parity_row (p : ℕ) (hp : 0 < p) (x : ℝ) (hx : 1 ≤ x) :
       simp [F, signedTerm, Nat.choose_eq_zero_of_lt hp]
     have hmod : n % 2 ≠ 0 := by
       intro he
-      exact hmiss ⟨n / 2 - 1, by omega⟩
+      exact hmiss ⟨n / 2 - 1, by dsimp; omega⟩
     have ho : Odd n := ⟨n / 2, by omega⟩
     simp only [F, signedTerm, neg_div, ho.neg_pow]
     ring
