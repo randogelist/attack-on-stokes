@@ -21,6 +21,22 @@ alone applies to WX-I04 in the R_IMAGE profile. No Lean check or
 selected-family closure is claimed.
 https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX04_PRELEAN.md
 
+Prepared PreLean source
+-----------------------
+
+The entry point is URHWXGrand.lean in Secondgen.Admission.OddURH.GrandReadout.
+Target +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXGrand:leanArts
+https://github.com/randogelist/attack-on-stokes/blob/main/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrand.lean
+
+selected_model_h4 uses the constructed finite statistic. Supply Completion
+and EulerData for each g, RootWindow at each radius, AnchorLimits and
+SmallTail. To use the selected statistic, selected_h4 also requires
+TestMatch. selected_root inserts it at h4 and retains the other six inputs.
+selected_budget_iff passes bG, fG D and aG to WX-06. For WX-I04,
+selected_reflection_of_sides uses the functional equation, left marks
+giving zeros and right zeros giving marks on that same object.
+The source is uncompiled. No worker receipt or axiom report is attached.
+
 Exact Lean goal
 ---------------
 

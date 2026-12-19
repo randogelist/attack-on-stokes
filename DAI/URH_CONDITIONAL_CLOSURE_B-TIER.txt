@@ -947,6 +947,7 @@ Direct source index:
 Current gap:
   Actual non-Dirichlet divisor/normalization, arithmetic reconstruction, and gap identification are not supplied by the character theorem.
   DAI/URH_WX04_PRELEAN.md derives all six fields for standard completed unitary cuspidal L-functions from finite prime-power data and completion factors. Section 6 separates the selected mark and statistic identifications still required.
+  URHWXGrand.lean prepares selected_model_h4 from per-object completion and Euler data, root counts, convergence at opposite anchors and an inverse-square tail estimate. selected_h4 also takes TestMatch for the selected statistic. These inputs remain open. Source only, uncompiled.
 WX -> BX exit criterion:
   Complete paper construction of all six AxisReadout fields for every Grand object. A structure declaration alone does not close this entry.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
@@ -4860,6 +4861,7 @@ Available composition:
   An actual Grand AxisReadout, or the centered divisor supplied by an actual selected GlobalPLSIAdapter G, or a direct proof of ReflectLeft.
   DAI/URH_WX04_PRELEAN.md section 6 gives reflection from a matched functional equation and an exact test when only extra left-hand marks remain. No prime-statistic match is needed for this step.
   The same G in WX01.selected_providers yields rhoG. With separate completions the forward implication for left marks and reverse implication for right zeros on the same g suffice by the functional equation.
+  URHWXGrand.lean prepares selected_reflection_of_sides under these one-sided implications. URHWXGrandDivisor.lean covers extra left-hand marks. Source only, uncompiled.
 Dependencies: RI-01, RI-02, BX-22, J-06, J-22, J-27
 Remaining gap:
   Full readout construction is no longer required in R_IMAGE. Reflection itself is not a field of RHFamilyData or LanglandsFamily.

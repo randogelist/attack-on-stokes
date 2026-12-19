@@ -1,10 +1,32 @@
 # WX-04 / WX-I04 · Grand readouts from finite prime powers
 
-DAI · Revision 4 · [Source inspected for the readout and reflection contracts](https://github.com/randogelist/attack-on-stokes/tree/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05)
+DAI · [Revision 4 readout and reflection contracts](https://github.com/randogelist/attack-on-stokes/tree/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05) · [Revision 5 reflection inputs](https://github.com/randogelist/attack-on-stokes/blob/6e0f87d96d5f6ff36fbdad0942490c03128d2d21/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4853-L4865)
 
-**Pre-Lean paper proof.** [WX-04 / H-04](URH_WX_TASKS/WX-04_Grand_Readouts.txt) remains open for the selected family. The construction below proves all six fields for standard completed unitary cuspidal $L$-functions over number fields, using the classical analytic results in [§2](#2-the-standard-automorphic-case). The remaining task is to identify the selected objects, marks and statistic with arithmetic data. [§6](#6-return-to-the-selected-family) states the exact transfer and shows why the family signature alone cannot give it.
+**[WX-04 / H-04](URH_WX_TASKS/WX-04_Grand_Readouts.txt) remains open for the selected family.** The [PreLean source](#prepared-prelean-source) is conditional and uncompiled. The paper argument below derives all six fields for standard completed unitary cuspidal $L$-functions over number fields using the classical analytic results in [§2](#2-the-standard-automorphic-case). [§6](#6-return-to-the-selected-family) states the transfer to the selected objects and shows why the family signature alone cannot give it.
 
 The arithmetic statistic uses the roots of a **finite polynomial** built at $s=3$. The input consists of prime powers up to $X$ and finitely many derivatives of the completion factor. The roots of the continued $L$-function occur only in the proof. A shrinking window recovers precisely the critical trace, even if zeros elsewhere approach the axis at large heights. A separate calculation gives the full logarithmic derivative. No sparse upper estimate enters either calculation.
+
+## Prepared PreLean source
+
+The entry point is [`URHWXGrand.lean`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrand.lean) in `Secondgen.Admission.OddURH.GrandReadout`. The opt-in target is `+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXGrand:leanArts`. This revision has no worker receipt or axiom report.
+
+| Declaration | What the source supplies | What the caller supplies |
+|---|---|---|
+| `selected_reflection_of_sides` | WX-I04 on each selected object | Its functional equation, left marks giving zeros and right zeros giving marks. The full correspondence also works via `selected_reflection`. |
+| `selected_model_h4` | H-04 using the constructed statistic | A completion and Euler data for each object, plus the three approximation inputs below |
+| `selected_h4` | H-04 using the selected statistic | The same inputs and `TestMatch`, pointwise in the object, anchor and support radius |
+| `selected_budget_iff` | The [WX-06 mean comparison](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Grand.lean) for exactly `bG`, `fG D`, `aG` | The inputs to `selected_h4` |
+| `selected_root` | The application of `selected_b_tier_root` with that H-04 argument | The inputs to `selected_h4` and H-01, H-02, H-03, H-05, H-06, H-07 |
+
+[`Completion`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandDivisor.lean) fixes an entire function, its normalization, a functional equation, a right strip bound and exact marks. The divisor uses the analytic order at each distinct zero. [`EulerData`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandRoots.lean) specifies the factor near 3 and the coefficients supported on prime powers. The polynomial depends only on these data. Three inputs connect it to the completion.
+
+1. [`RootWindow`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandRoots.lean) gives finite multisets at each fixed radius as in §4. Each zero gets as many roots as its analytic order, eventually within distance $1/d$. The remaining roots have modulus at least $N+3$.
+2. [`AnchorLimits`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandPolynomial.lean) gives convergence of the polynomial and its first derivative at both signs of every anchor.
+3. [`SmallTail`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandPolynomial.lean) bounds the sum of inverse squared moduli of the remaining roots by any prescribed positive tolerance for all large radii and then all large cutoffs.
+
+The source derives the compact-test limits, the [reflection of orders](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandReflection.lean), the finite logarithmic derivative identity and the full expansion. The [series argument](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandSeries.lean) then gives summability, integrability and the gap with the ordered limits. It also includes the oscillating statistic from §6 as a check on the need for convergence.
+
+The analytic estimates producing those three inputs from §1, the automorphic realization in §2 and the optional single-limit refinement in §4 remain on paper. No selected arithmetic objects, test match or sparse estimate are asserted here.
 
 ## 1. Object and readings
 
@@ -247,7 +269,7 @@ Even the mark identity can be weakened for this argument. Suppose the selected m
 1. With a single mark $s=1/4$, the atom field forces mass at least one at some $(1/4,y)$. Support must hold there since a positive singleton cannot be exceptional. It would require a mark of real part $3/4$, impossible. This is the [grand_no_readout example](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXResidual.lean#L190-L200).
 2. Even with correct marks, the signature permits the statistic $(-1)^X u(0)$. Every $u_{j,N}(0)=1/B_j>0$, so no inner limit exists. Changing the statistic leaves all marks intact.
 
-These are tests of what follows from the signature, without assigning either example to the selected constant. Both identifications above remain outstanding for the actual selected family. The construction is a paper result with no new Lean declaration, worker receipt or axiom report.
+These are tests of what follows from the signature, without assigning either example to the selected constant. Both identifications above remain outstanding for the actual selected family.
 
 ## 7. Check with off-axis and multiple zeros
 
