@@ -1,10 +1,12 @@
-import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.Spine.Counting
+import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.Spine.Covers
+import OZDI_asym.LogarithmicDensity.Hoffman
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.Spine.Limits
 
 /-!
 For j ≥ 1 the centered value is ζ(2j + 3) − 1. The height obstruction and
-finite count are unconditional. Both limit statements require a sequence of
-nonzero integer polynomials missing only o(N) of the rational sites.
+finite count are unconditional. The cover criterion is an equivalence for the
+actual odd zeta values. The last two theorems take the Hoffman independence
+statement as an explicit input on Lean 4.33.
 -/
 
 noncomputable section
@@ -43,11 +45,35 @@ theorem ODD_ZETA_IRRATIONALITY_DENSITY_ONE (P : ℕ → Polynomial ℤ) (hp : �
   density_one (fun n => logHeight (P n)) irrCount (fun n => missed (P n) n)
     irrCount_le hE (prefix_bound P hp) hB
 
+/-- The arithmetic cover hypothesis has precisely the strength of the requested limit. -/
+theorem ODD_ZETA_IRRATIONALITY_DENSITY_ONE_IFF_COVERS :
+    Tendsto (fun n => (oddIrrCount n : ℝ) / n) atTop (𝓝 1) ↔ HasSmallCovers := by
+  simp only [odd_count_eq]
+  constructor
+  · exact covers_of_density_one
+  · rintro ⟨P, hp, hE, hB⟩
+    exact ODD_ZETA_IRRATIONALITY_DENSITY_ONE P hp hE hB
+
+/-- The hypothesis here is the precise type of the upstream independence theorem. -/
+theorem ODD_ZETA_IRRATIONALITY_COUNT_of_hoffman
+    (h : OZDIAsym.HoffmanDensity.PiOddIndependent) (N : ℕ) :
+    oddIrrCount N = N :=
+  count_full (OZDIAsym.HoffmanDensity.site h) N
+
+theorem ODD_ZETA_IRRATIONALITY_DENSITY_ONE_of_hoffman
+    (h : OZDIAsym.HoffmanDensity.PiOddIndependent) :
+    Tendsto (fun N => (oddIrrCount N : ℝ) / N) atTop (𝓝 1) :=
+  density_of_count_full (ODD_ZETA_IRRATIONALITY_COUNT_of_hoffman h)
+
 #print axioms OZDIAsym.OddDensity.centered_eq
 #print axioms ODD_ZETA_HEIGHT_OBSTRUCTION
 #print axioms ODD_ZETA_IRRATIONALITY_FINITE
 #print axioms ODD_ZETA_IRRATIONALITY_DENSITY
 #print axioms ODD_ZETA_IRRATIONALITY_DENSITY_ONE
+#print axioms OZDIAsym.OddDensity.odd_count_eq
+#print axioms ODD_ZETA_IRRATIONALITY_DENSITY_ONE_IFF_COVERS
+#print axioms ODD_ZETA_IRRATIONALITY_COUNT_of_hoffman
+#print axioms ODD_ZETA_IRRATIONALITY_DENSITY_ONE_of_hoffman
 
 end Secondgen.Admission
 
