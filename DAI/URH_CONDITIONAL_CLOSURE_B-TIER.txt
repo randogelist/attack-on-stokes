@@ -4769,11 +4769,12 @@ Required contract:
   C.hecke : ZeroCover selectedFamilies.hecke.marked (grandMarked selectedFamilies.grand).
 Available composition:
   Direct cover, or heckeCoverOfCompletion G matchL on the actual selected family.
-  DAI/URH_WX01_PRELEAN.md indexes the uncompiled URHWXHecke endpoints. WX01.selected_local_cover uses only the chosen completions. WX01.selected_hecke_cover derives matchL from gamma expansions and cofinal odd matches.
+  DAI/URH_WX01_PRELEAN.md indexes the WX01 endpoints. selected_local_cover uses only the chosen completions. selected_hecke_cover derives matchL from gamma expansions and cofinal odd matches.
+  Pre-Lean continuation in URHWXHeckeTwist and URHWXHeckeLog. WX01.log_cover uses finite logarithmic derivative comparisons. WX01.selected_log_cover separates translated primitive characters from the remaining selected cases.
 Dependencies: RI-03, RI-04
 Remaining gap:
-  Identify a Grand object and prove the normalization and mark readout for each selected Hecke object. The shared-adapter route still needs the actual G and lifts. Reflection alone does not give this cover.
-Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
+  Identify actual Grand witnesses at the original points. The shared-adapter route needs G and lifts. The mixed route needs PrimitiveLogImages and a LogLift for every selected object with a zero outside the translated marks.
+Evidence: DAI/URH_WX_NATIVE.md records the conditional URHWXHeckeScope check at 02631ab4e3. The two new modules are uncompiled. No actual supplier is credited.
 
 WX_RECORD WX-I02
 Profile: R_IMAGE
