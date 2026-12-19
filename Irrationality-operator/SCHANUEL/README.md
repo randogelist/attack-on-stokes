@@ -32,6 +32,14 @@ independence conclusion is required.
 - [Registry/SCHANUEL_B-TIER.txt](Registry/SCHANUEL_B-TIER.txt): active
   B-Tier state.
 
+## Native_schanuel research
+
+[Native_schanuel_Four_Assertions.md](Native_schanuel_Four_Assertions.md) derives
+a common trace criterion for four arithmetic assertions at length two.
+It also gives a finite Gram matrix test and a Mangoldt residue formula.
+The estimate needed at π remains open. This research note leaves the
+universal target and its evidence status unchanged.
+
 ## FDSP₂ support chain
 
 ```
