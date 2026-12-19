@@ -925,7 +925,7 @@ Direct source index:
   F-07 (ExactFamilyCoverage.classField), F-08, F-12.
 Current gap:
   The arithmetic product/containment/zero-readout data have not been constructed in this active spine.
-  DAI/URH_WX03_PRELEAN_PREFIX.txt describes the uncompiled WX03.selected_root_with_wx03. Each residual object still needs a cyclic or mixed list of selected factors for this construction.
+  DAI/URH_WX03_PRELEAN_PREFIX.txt records the check of WX03.selected_root_with_wx03 at 94bebf100d. Each residual object still needs a cyclic or trace list of selected factors for this construction.
 WX -> BX exit criterion:
   Complete construction of the supplied product data. A direct zero cover would be a sufficient alternative, but replacing this contract requires an explicit register revision.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
@@ -4818,7 +4818,7 @@ Available composition:
 Dependencies: RI-03, RI-04, BX-15, BX-16, J-01, J-27
 Remaining gap:
   Identify actual Grand witnesses at the original points. The shared-adapter route needs G and lifts. The mixed route needs PrimitiveLogImages and a LogLift for every selected object with a zero outside the translated marks.
-Evidence: DAI/URH_WX_NATIVE.md records the conditional URHWXHeckeScope check at 02631ab4e3. The two new modules are uncompiled. No actual supplier is credited.
+Evidence: DAI/URH_WX_NATIVE.md records URHWXHeckeScope at 9611fa3588 and URHWXHeckeLog at 0c3db3382b. No actual supplier is credited.
 
 WX_RECORD WX-I02
 Profile: R_IMAGE
@@ -4845,7 +4845,7 @@ Available composition:
   productOfEuler, faithful residual-product construction, or productOfOddMatches with its complete hypotheses.
   DAI/URH_WX03_PRELEAN.md derives the cyclic product when each power occurs at its own conductor and gives an exact test for lists with finite-order Hecke labels.
   BX-18 constructs the record from one covering field per distinct strip function under countability. Individually matched finite-order labels suffice on that route. For the stronger literal reading, retain the companion/product checks of J-07.
-  DAI/URH_WX03_PRELEAN_PREFIX.txt maps the uncompiled WX03.mixedProduct to both roots under MixedSupply selectedFamilies.finiteHecke.
+  DAI/URH_WX03_PRELEAN_PREFIX.txt maps WX03.mixedProduct to both checked roots under MixedSupply selectedFamilies.finiteHecke.
 Dependencies: RI-03, RI-04, RI-05, BX-17, BX-18, J-07, J-10
 Remaining gap:
   A faithful construction still needs the containing factors and literal identities. The record-only route needs actual one-field inclusions and countability as in BX-18. Neither set of inputs is supplied for all selected objects.
@@ -6438,7 +6438,7 @@ Source: https://github.com/randogelist/attack-on-stokes/blob/94bebf100db9d2258f0
 Applications: WX03.selected_root_with_wx03, selected_images_with_wxi03
 Source: https://github.com/randogelist/attack-on-stokes/blob/94bebf100db9d2258f034433e7055862cbbbb5d0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Check.lean#L36-L62
 Guide: https://github.com/randogelist/attack-on-stokes/blob/94bebf100db9d2258f034433e7055862cbbbb5d0/DAI/URH_WX03_PRELEAN_PREFIX.txt
-Evidence: Prepared source at the integration pin, no work check inferred.
+Evidence: Worker 1 built URHWX03Check at this pin with exit code 0. See DAI/URH_WX_NATIVE.md.
 
 43. CURRENT STATUS AFTER REINSTANTIATION
 ----------------------------------------

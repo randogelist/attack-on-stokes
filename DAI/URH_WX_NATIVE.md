@@ -2,7 +2,7 @@
 
 Worker 1 (`leaner-e-01`) built these conditional results with Lean 4.33.0.
 Each linked job records build exit 0 on attempt 1 for the source in its row.
-The [seven supplier contracts](URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4759) remain open.
+The [seven supplier contracts](https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4759) remain open.
 
 The package is `OZDI_asym`. Substitute the module name below for `MODULE` in
 `+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.MODULE:leanArts`.
@@ -17,13 +17,18 @@ The request and job links require access to the private scheduler.
 | `URHWXHeckeScope` | [`02631ab4e3`](https://github.com/randogelist/attack-on-stokes/commit/02631ab4e3ab5d0080fbb299b4105eded507e218) | [Request](https://github.com/randogelist/test/blob/ee50288f5437ae1b6b41a9b048d94df8ff3e7fef/requests/dai-anchors-wxheckescope-02631ab4e3-e01.json) · [Job 155981348397](https://github.com/randogelist/test/actions/runs/50551457973/job/155981348397) | 9 | 5 |
 | `URHWX06Check` | [`ebd1aeb698`](https://github.com/randogelist/attack-on-stokes/commit/ebd1aeb6989aa3caf5705fa77cee1a7af20530ef) | [Request](https://github.com/randogelist/test/blob/d19d7873ff914b39cf404cc8dde89bb91a973d50/requests/dai-anchors-wx06check-ebd1aeb698-e01.json) · [Job 155982267640](https://github.com/randogelist/test/actions/runs/50551756400/job/155982267640) | 23 | 11 |
 | `URHWX06Check` | [`94d15bd5d9`](https://github.com/randogelist/attack-on-stokes/commit/94d15bd5d9272021d3f0f04fb0c37d22bd916ed3) | [Request](https://github.com/randogelist/test/blob/ff51eb2a0fe4011cc37694c7a75e3094397f45f6/requests/dai-anchors-wx06check-94d15bd5d9-e01.json) · [Job 155983367291](https://github.com/randogelist/test/actions/runs/50552109644/job/155983367291) | 23 | 11 |
+| `URHWXHeckeScope` | [`9611fa3588`](https://github.com/randogelist/attack-on-stokes/commit/9611fa3588d8876d808869d2a9caf09b18e77803) | [Request](https://github.com/randogelist/test/blob/f43d4cb1a7747588d4152297166256b8644c5d2a/requests/dai-anchors-wxheckescope-9611fa3588-e01.json) · [Job 155985220723](https://github.com/randogelist/test/actions/runs/50552703670/job/155985220723) | 9 | 5 |
+| `URHWX03Check` | [`94bebf100d`](https://github.com/randogelist/attack-on-stokes/commit/94bebf100db9d2258f034433e7055862cbbbb5d0) | [Request](https://github.com/randogelist/test/blob/f3f03348527f15a0bf0a5a362bfd4e897aae9532/requests/dai-anchors-wx03check-94bebf100d-e01.json) · [Job 155986055576](https://github.com/randogelist/test/actions/runs/50552969899/job/155986055576) | 21 | 6 |
+| `URHWXHeckeLog` | [`0c3db3382b`](https://github.com/randogelist/attack-on-stokes/commit/0c3db3382b411858fd8fd58506ba946e9115120c) | [Request](https://github.com/randogelist/test/blob/54055dceb703f8aafa0bacb83f62e888d68c9376/requests/dai-anchors-wxheckelog-0c3db3382b-e01.json) · [Job 155986332930](https://github.com/randogelist/test/actions/runs/50553066027/job/155986332930) | 19 | 5 |
 
-After removal of an unused tactic, the second WX-06 run returned the same 34 reports.
+The WX-06 rebuild after removing an unused tactic reproduced all 34 reports.
+The WX-01 rebuild after simplifying local instances reproduced all 14 reports.
 
 ## What the checks establish
 
 * **BX-10 and BX-12.** [The image theorem](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXImage.lean#L121) uses the cofinal-radius argument. It assumes the downward providers, reflection, both right-zero transfers, continuation inputs and energy bounds on the images. The separate dyadic alternative is outside this check.
 * **[WX-01](URH_WX01_PRELEAN.md).** `WX01.selected_root` supplies the Hecke cover given a Grand adapter and a lift for every selected Hecke object. It still takes the other six inputs. The scope example checks that those six alone do not force the cover for arbitrary family data.
+* **[WX-03](URH_WX03_PRELEAN_PREFIX.txt).** The two selected applications use `WX03.mixedProduct`. Each residual object needs either a cyclic or a trace list from the selected family. The finite-group search over possible fields remains on paper.
 * **[WX-06 and WX-I06](URH_WX06_PRELEAN_PREFIX.txt).** `WX06.selected_root_with_wx06` constructs the sparse bound from a classification and the arithmetic inputs. `WX06.selected_urh_with_grand_image` still takes a Grand image package and the corresponding motivic hypotheses. The moving-cutoff limit in the [paper argument](URH_WX06_PRELEAN.md) was outside the check.
 
 The axiom reports do not list explicit theorem arguments. A successful build

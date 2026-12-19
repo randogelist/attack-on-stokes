@@ -1,7 +1,7 @@
 URH   /   WX-03 and WX-I03   /   Finite Hecke PreLean prefix
 ==============================================================
 
-Status     Prepared source only. Both rows remain OPEN.
+Status     Native work pass at 94bebf100d. Both rows remain OPEN.
 Source     OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
 Namespace  Secondgen.Admission.OddURH.WX03
 Paper      DAI/URH_WX03_PRELEAN.md
@@ -88,7 +88,12 @@ The existing package glob includes the following opt-in target.
 
   +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX03Check:leanArts
 
-No elaboration, worker run or axiom report is claimed. The probes
-are source for a future check. RHAX00_FAMILY_DATA alone provides no
+Worker 1 built the five modules with exit code 0 on Lean 4.33.0.
+Source   94bebf100db9d2258f034433e7055862cbbbb5d0
+Receipt  https://github.com/randogelist/test/actions/runs/50552969899/job/155986055576
+
+Of the 27 axiom reports, 21 list propext, Classical.choice and Quot.sound.
+The six applications to the selected family also use RHAX00_FAMILY_DATA.
+See DAI/URH_WX_NATIVE.md. RHAX00_FAMILY_DATA alone provides no
 identification of the selected objects or their companions. The exact
 general residual obligation remains ResidualProducts H.

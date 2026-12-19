@@ -25,7 +25,7 @@ their own conductors. Section 3 tests other lists by their induced
 characters. The selected objects still need to be identified.
 https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX03_PRELEAN.md
 
-The uncompiled PreLean source gives mixedProduct under MixedSupply H.
+Worker 1 checked mixedProduct under MixedSupply H at 94bebf100d.
 For each residual L, supply CyclicAt H L or TraceAt H L. Both require
 matches with actual selected objects. The general residual goal below
 also permits other constructions.

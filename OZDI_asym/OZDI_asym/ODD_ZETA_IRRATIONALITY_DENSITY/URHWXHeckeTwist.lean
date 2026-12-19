@@ -87,14 +87,15 @@ theorem value_zero_of_completion_zero {q : ℕ} [NeZero q]
       rw [DirichletCharacter.conductor_one] at h
       exact h.symm
     subst q
-    simp only [completion, if_pos rfl] at hz
+    simp only [completion] at hz
     have h1 := strip_avoids_pole hs
     have h10 : 1 - s ≠ 0 := sub_ne_zero.mpr h1.symm
     have hxi : entireRiemannXi s =
         (1 / 2 : ℂ) * s * (s - 1) * completedRiemannZeta s := by
       unfold entireRiemannXi
       rw [completedRiemannZeta_eq]
-      field_simp [h0, h10] <;> ring
+      field_simp [h0, h10]
+      ring
     rw [hxi] at hz
     have hb : (1 / 2 : ℂ) * s * (s - 1) ≠ 0 :=
       mul_ne_zero (mul_ne_zero (by norm_num) h0) (sub_ne_zero.mpr h1)
@@ -216,7 +217,7 @@ theorem twisted_mark_iff {s : ℂ} (hs : InCriticalStrip s) :
     have he : twistPoint t s = w := by
       apply Complex.ext
       · simpa [twistPoint] using hr.symm
-      · simp [twistPoint, t] <;> ring
+      · simp [twistPoint, t]
     refine ⟨(d, t), hs, (twistedCompletion_zero_iff d t hs).mpr ?_⟩
     rw [he, hw]
 

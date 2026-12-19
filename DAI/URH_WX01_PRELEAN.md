@@ -222,9 +222,9 @@ Of the [14 axiom reports](URH_WX_NATIVE.md), nine list only `propext`,
 `Classical.choice` and `Quot.sound`. The five `selected_*` declarations
 also use `RHAX00_FAMILY_DATA`. The realization arguments remain required.
 
-**New source only.** The continuation starts from
-[`9611fa358`](https://github.com/randogelist/attack-on-stokes/commit/9611fa3588d8876d808869d2a9caf09b18e77803).
-The target `OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXHeckeLog`
-imports `URHWXHeckeTwist`. Both modules are uncompiled here. The earlier
-receipt covers neither module. No Worker 1 receipt or axiom output is
-claimed for them.
+**Continuation.** [Worker 1](https://github.com/randogelist/test/actions/runs/50553066027/job/155986332930)
+built `URHWXHeckeLog` and its import `URHWXHeckeTwist` at
+[`0c3db3382b`](https://github.com/randogelist/attack-on-stokes/commit/0c3db3382b411858fd8fd58506ba946e9115120c).
+Of the 24 reports, 19 list the three standard axioms. The five selected
+applications also use `RHAX00_FAMILY_DATA`. The Grand comparisons for
+primitive twists and the remaining selected objects are still inputs.
