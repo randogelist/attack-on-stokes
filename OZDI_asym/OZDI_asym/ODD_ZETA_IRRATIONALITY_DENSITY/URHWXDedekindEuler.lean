@@ -60,12 +60,16 @@ theorem ideal_sum (K : Type) [Field K] [NumberField K] (hs : 1 < s.re) :
         (fun I => ‖idealTerm s I‖)
     · have h : Summable (LSeries.term (counts K) s) := counts_summable K hs
       refine h.norm.congr fun n => ?_
+      change ‖LSeries.term (counts K) s n‖ =
+        ∑' I : {I : Ideal (𝓞 K) // Ideal.absNorm I = n}, ‖idealTerm s I.val‖
       rw [tsum_congr (fun I => congrArg (fun z : ℂ => ‖z‖) (he n I)), tsum_const,
         nsmul_eq_mul, LSeries.term_of_ne_zero' (Complex.ne_zero_of_one_lt_re hs),
         div_eq_mul_inv, norm_mul, counts, Complex.norm_natCast]
   have h := hnorm.of_norm
   have hg : LSeriesHasSum (counts K) s (∑' I : Ideal (𝓞 K), idealTerm s I) := by
     refine (h.hasSum.tsum_fiberwise (fun I => Ideal.absNorm I)).congr_fun fun n => ?_
+    change LSeries.term (counts K) s n =
+      ∑' I : {I : Ideal (𝓞 K) // Ideal.absNorm I = n}, idealTerm s I.val
     rw [tsum_congr (he n), tsum_const, nsmul_eq_mul,
       LSeries.term_of_ne_zero' (Complex.ne_zero_of_one_lt_re hs), div_eq_mul_inv, counts]
   exact h.hasSum_iff.mpr hg.LSeries_eq.symm
@@ -96,7 +100,11 @@ domain onto the terms removed in this step. -/
 private theorem sift_sum (Q : Finset (Place K)) (hs : 1 < s.re) :
     HasSum (sift Q s) (correction Q s * dedekindZeta K s) := by
   induction Q using Finset.induction_on with
-  | empty => simpa [sift, correction] using ideal_sum K hs
+  | empty =>
+    have he : sift (∅ : Finset (Place K)) s = idealTerm s := by
+      funext I
+      simp [sift]
+    simpa [he, correction] using ideal_sum K hs
   | @insert v Q hv ih =>
     let hit := fun I : Ideal (𝓞 K) => if v.asIdeal ∣ I then sift Q s I else 0
     have hh : HasSum hit (idealTerm s v.asIdeal * (correction Q s * dedekindZeta K s)) := by
@@ -122,7 +130,8 @@ private theorem sift_limit (K : Type) [Field K] [NumberField K] (hs : 1 < s.re) 
     · subst I
       refine tendsto_atTop_of_eventually_const (i₀ := ∅) fun Q _ => ?_
       have ha : ∀ v ∈ Q, ¬ v.asIdeal ∣ (1 : Ideal (𝓞 K)) := fun v _ => v.prime.not_dvd_one
-      simp [sift, ha, idealTerm]
+      rw [sift, if_pos ha]
+      simp [idealTerm]
     · obtain ⟨v, hv⟩ := (HeightOneSpectrum.ideal_ne_top_iff_exists
         (RingOfIntegers.not_isField K) I).mp (by rwa [← Ideal.one_eq_top])
       refine tendsto_atTop_of_eventually_const (i₀ := {v}) fun Q hQ => ?_
@@ -149,7 +158,8 @@ theorem full_euler (K : Type) [Field K] [NumberField K] (hs : 1 < s.re) :
   have h := (tendsto_const_nhds (x := dedekindZeta K s)).div ht one_ne_zero
   rw [div_one] at h
   refine h.congr fun T => ?_
-  rw [div_mul_eq_div_div_swap, div_self hz, one_div, Finset.prod_inv_distrib, correction]
+  rw [Pi.div_apply, div_mul_eq_div_div_swap, div_self hz, one_div, Finset.prod_inv_distrib,
+    correction]
 
 private theorem norm_gt_one (v : Place K) : 1 < Ideal.absNorm v.asIdeal := by
   have h0 := mt Ideal.absNorm_eq_zero_iff.mp v.ne_bot
