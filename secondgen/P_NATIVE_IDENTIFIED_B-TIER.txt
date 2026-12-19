@@ -6,6 +6,26 @@ Target: P_NATIVE_IDENTIFIED
 Parent architecture: P_NATIVE_IDENTIFIED -> P_FUNCTIONAL_MANGOLDT_AHVR_COHERENCE -> EFSC
 Status: active B-Tier; no A-Tier claim
 
+## Principal AHVRPNT one-prime reconstruction, 2026-12-19 UTC
+
+Source 76412ab8fe648905a020a6e3a05aa024c136fd00 passed
++PreLean.Spine.Admission.PAHVRPNT:leanArts on leaner-e-01.
+https://github.com/randogelist/test/actions/runs/50414610319/job/155549443654
+
+Let d be the size of the coordinate set completed through lower
+logarithmic orders at each first coordinate. Any d consecutive powers
+of one prime suffice. Taking d consecutive positive even moments on
+this block gives an explicit invertible matrix on the completed set.
+The decoder recovers the original P-functional via the finite gradient.
+The input coefficients depend on that gradient.
+
+The first d powers of two bound the location of the leading atom.
+The full AHVR response satisfies |M_p(2r)| <= (2^d+1)^(-2r) infinitely
+often exactly when the gradient on the coordinate set is zero. Taking
+the variables of each polynomial gives the algebraic independence
+criterion algebraicIndependent_iff_ahvr_exponential. Proving this bound
+for all relations remains open.
+
 ## Principal AHVRPNT finite transfer and late responses, 2026-12-18 UTC
 
 Source 69bc57e6bdf6066442c52b7c03d8c6d0ac205e30 passed

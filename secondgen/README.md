@@ -221,11 +221,11 @@ uses the pinned [AHVRPNT prime-power moments](../LeanCutout/AHVRPNT/03d04eadf1a3
 for the character of conductor one. The original shifted zeta tangent and the
 new prime-power moment tangent have different weights.
 
-[Source `69bc57e6bd`](https://github.com/randogelist/attack-on-stokes/commit/69bc57e6bdf6066442c52b7c03d8c6d0ac205e30)
-passed the native work check on `leaner-e-01` on 2026-12-18 at 23:50 UTC.
-[Request `secondgen-pahvrpnt-69bc57e6bd-e01`](https://github.com/randogelist/test/blob/be01ec44fc6fdf16f04d30d0b663421723afa323/requests/secondgen-pahvrpnt-69bc57e6bd-e01.json)
+[Source `76412ab8fe`](https://github.com/randogelist/attack-on-stokes/commit/76412ab8fe648905a020a6e3a05aa024c136fd00)
+passed the native work check on `leaner-e-01` on 2026-12-19 at 00:01 UTC.
+[Request `secondgen-pahvrpnt-76412ab8fe-e01`](https://github.com/randogelist/test/blob/2bfc4496699743ca14d2d545780831734b83186d/requests/secondgen-pahvrpnt-76412ab8fe-e01.json)
 built `secondgen` target `+PreLean.Spine.Admission.PAHVRPNT:leanArts`
-with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50413272565/job/155544903129).
+with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50414610319/job/155549443654).
 The receipt covers this target at that revision.
 
 Write $g_{k,m}=(\partial_{k,m}p)(Z)$ and keep the GP indexing $N=n+1$ from
@@ -433,3 +433,64 @@ relation $p(Z)=0$ supported on $I$.
 
 The equivalences leave the arithmetic smallness condition open.
 Numerical algebraic independence of the evaluated jets remains unproved.
+
+### Reconstruction using powers of one prime
+
+For each first coordinate $k$ occurring in $I$, include all logarithmic
+orders from zero through the highest order present at $k$. Write $J$ for
+this [completed coordinate set](PreLean/Spine/Admission/PAHVRPadding.lean)
+and $d=|J|$. Extend the gradient by zero on $J\setminus I$.
+
+Fix **any** prime $\ell$ and offsets $b,B\ge 0$. Use the consecutive
+powers $u_j=\ell^{b+1+j}$ for $0\le j<d$. The following $d$ restricted
+moments recover the entire gradient.
+
+$$
+Y_r=\sum_{j=0}^{d-1}\Lambda(u_j)\beta_{u_j-1}
+        u_j^{-2(B+1+r)},\qquad 0\le r<d .
+$$
+
+For example, $I=\{(0,0),(0,1),(1,0)\}$ has $d=3$. Taking $\ell=2$ and
+$b=B=0$ uses just $2,4,8$ at shifts $2,4,6$. If $I$ already contains all
+lower orders then $d=|I|$, attaining the dimension bound for complex-linear
+recovery. For sets with gaps the completed size is a sufficient bound.
+
+* [`gpPowerRow_step`](PreLean/Spine/Admission/PAHVRGeometric.lean) expands
+  the shift $\log u\mapsto\log u+\log\ell$ by the binomial theorem.
+  The rows form an orbit of a linear map on $d$ coordinates.
+* [`orbit_zero_of_prefix`](PreLean/Spine/Admission/PAHVROrbit.lean)
+  propagates $d$ consecutive zeros along the orbit. A5 separates the
+  coordinates on the resulting infinite set. The positive weights preserve
+  [invertibility of the block](PreLean/Spine/Admission/PAHVRPowerBasis.lean).
+* The [shifted Vandermonde matrix](PreLean/Spine/Admission/PAHVRVandermonde.lean)
+  on the distinct nodes $u_j^{-2}$ converts these weighted coefficients
+  to $Y$. [`ahvrPowerDecode_exact`](PreLean/Spine/Admission/PAHVRPowerMoments.lean)
+  inverts both steps, then restricts to $I$.
+
+The restricted moments use gradient-dependent coefficients. They need
+only one prime, while the full AHVR moments include every prime power.
+[`pTransform_from_power_block` and `ahvr_spectrum_from_power_block`](PreLean/Spine/Admission/PAHVRPowerMoments.lean)
+recover $P_p(z)$ for $|z|<1$ and the corrected spectral response through
+the decoded gradient. The coordinate transforms and the full zero sums
+retain their original definitions.
+
+### An explicit exponential test
+
+If the gradient is nonzero, at least one of $2,4,\ldots,2^d$ has a
+nonzero weighted coefficient. In particular the first surviving prime
+power satisfies $k+1\le 2^d$. The leading-term limit gives
+[`ahvr_explicit_threshold`](PreLean/Spine/Admission/PAHVRPNT.lean).
+
+$$
+\left(|M_p(2r)|\le (2^d+1)^{-2r}\ \text{for infinitely many }r\right)
+\quad\Longleftrightarrow\quad
+\left(\forall i\in I,\ g_i=0\right).
+$$
+
+The base depends only on the finite coordinate set. For fixed $d$ and
+$r>2^d$, this allows larger errors than the diagonal test.
+[`algebraicIndependent_iff_ahvr_exponential`](PreLean/Spine/Admission/PAHVRPNT.lean)
+takes $I$ to be the variables occurring in each polynomial. Algebraic
+independence over $\mathbb Q$ is equivalent to the displayed smallness
+condition holding for every relation $p(Z)=0$. Establishing that
+condition remains open.
