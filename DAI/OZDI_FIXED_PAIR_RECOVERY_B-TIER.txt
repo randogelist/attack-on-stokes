@@ -6,7 +6,7 @@ PAPER: DAI/OZDI_FIXED_PAIR_RECOVERY.md (integral part of this register)
 PACKAGE: OZDI_FIXED_PAIR_RECOVERY
 MODULE: OZDI_FIXED_PAIR_RECOVERY.main
 ENDPOINT: OZDI.FixedPair.OZDI_FIXED_PAIR_RECOVERY
-STATUS: Paper derivation complete. Native work and formal evidence are separate.
+STATUS: Paper derivation complete. See section 4 for native work evidence.
 
 1. Exact target and definitions
 ===============================
@@ -95,6 +95,60 @@ BX means complete on paper. Every formal analytic input must be
 discharged for an unconditional A-Tier claim. A conditional theorem
 with a native exit 0 does not establish those inputs. No proof claim
 is inferred from this publication, nor from unrelated worker results.
+
+4. Native Lean proof map
+========================
+Theorem 1 is the exact numerical field equality. The working package
+uses Lean 4.33.0 and the repository's NativeMathlib433 foundation.
+Run target +OZDI_FIXED_PAIR_RECOVERY.main:leanArts on leaner-e-01.
+The namespace for the following declarations is OZDI.FixedPair.
+
+  Fields.lean: pos k i = order i at 2k+1, negJet k i = order i+1 at
+    -2k. tailField k u v uses actual order cutoffs u,v, not list offsets.
+    referenceField k is the right hand field of Theorem 1.
+  Slope / Reflection / Gamma / Product: zeta_slope, reflection_shape_fixed,
+    gamma_pair, product_germ and reflection_germ (BX01 and BX03).
+  Fixed / Descent: mem_of_fixed, finite_change, inverse_change,
+    tails_of_rigid (BX03, BX06).
+  Transport / Polynomial / Jets / Trig: finite derivative identities,
+    multiplication, change of variable and uniqueness of the analytic
+    germ. No continuity of a field automorphism is assumed.
+  Continue / Regular: differentiability on the complement of the five
+    candidate singularities and uniqueness on that connected set.
+  Growth / Factorial / Small / Dom: factorial versus polynomial and
+    exponential growth; the term at two when the limiting one cancels.
+  Sample / Theta / Odd / Zeros / Kill / OddKill / Grid: phase_limit,
+    theta_fixed, kill_V, kill_U, rigid_of_germ (BX04-BX05).
+  Euler / Double / Analytic / Unit: logarithmic gamma unit via Euler's
+    product, absolute double-series convergence and Taylor coefficients.
+  Exp / Cancel / Even / Stabilizer: logarithmic derivative recurrence
+    for the exponential, cancellation at the first nonzero coefficient,
+    Euler's even values, then the stabilizers of both fields (BX02).
+  main.lean: tails_eq, pi_sq_mem_tail, OZDI_FIXED_PAIR_RECOVERY,
+    odd_zeta_mem_tail (BX06 and the full equality), finite_deletion,
+    three_neg_two, finite_order and finite_block.
+
+CORRECTION: For BX05 the cleared identity on odd integers eliminates U
+directly. Section 8 of the paper gives the two-grid proof. For BX02 the
+final source uses the Euler product and stabilizers. The auxiliary
+Recurrence.full_field route (declaration OZDI.FixedPair.full_field) is
+a separate conditional result with TaylorInput k. Its input has been
+removed from the statement and proof of OZDI_FIXED_PAIR_RECOVERY.
+
+Evidence is revision-specific. In particular:
+  8555d9e167e983b7ccc2fc5281b091300a154782
+  +OZDI_FIXED_PAIR_RECOVERY.Spine.Foundation:leanArts
+  leaner-e-01, FINISHED, build exit 0.
+  https://github.com/randogelist/test/actions/runs/50442306615/job/155641313207
+  Request ozdi-pair-foundation-8555d9e167-e01.
+This receipt does not establish the endpoint in main.lean.
+
+Unconditional numerical source candidate:
+  0b39da448e081bbc222f2d6bf4acd022a8583956
+  +OZDI_FIXED_PAIR_RECOVERY.main:leanArts, leaner-e-01
+  https://github.com/randogelist/test/blob/f3e47b808b448e27e3435db902eb5428e5cd21a7/requests/ozdi-pair-finite-0b39da448e-e01.json
+Publication is acknowledged. A successful native endpoint result is not
+inferred from submission. Any later correction needs a new binding.
 
 Remaining WX endpoints: 0
 A-Tierability ready

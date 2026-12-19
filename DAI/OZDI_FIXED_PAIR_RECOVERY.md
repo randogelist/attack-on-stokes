@@ -209,3 +209,66 @@ Here $\gamma_0=\gamma$ separates the two terms in the linear coefficient of (6).
 The argument uses the classical functional equation, the Euler expansions for the gamma and sine functions, transcendence of $\pi$, and the elementary field and determinant arguments above. The first slope in (4) matches the [SHAKATOL identity](https://github.com/randogelist/attack-on-stokes/blob/cbaac7b86c21a2a12614c5df6b3e1b8cc78b33c4/shakatol/Shakatol.lean#L23). The source and native evidence for each formalization step are tracked separately in the register.
 
 Field containment only tells us where the odd values can be expressed. It does not imply their algebraic independence, the transcendence of any prescribed odd value, or a choice of which fixed argument has infinitely many transcendental raw derivatives. Linear rank over the algebraic numbers and transcendence degree are different invariants.
+
+## 8. Proof used by the Lean source
+
+The native target is Theorem 1 for every integer $k\ge1$ and every ordered pair of natural cutoffs. The two auxiliary statements in this section make the same proof work with finite Taylor coefficient operations. They also give a route to the full field identity without assuming the coefficient table (6).
+
+### 8.1. Conjugation before division
+
+Put $D(z)=\zeta(-2k+z)$ and $t=\pi z/2$. Here $D$ denotes the raw reflected function. This notation is local to this subsection. The gamma recurrence gives a polynomial $P_0$ with nonzero constant term such that
+$$
+ D(z)=P_0(z)(2\pi)^z\Gamma(1-z)\sin(t)A(z),\qquad
+ P_0(z)=\frac{2(-1)^k}{(2\pi)^{2k+1}}\prod_{j=1}^{2k}(j-z).
+$$
+Multiplying the two formulas at $z$ and $-z$ and using
+$\Gamma(1-z)\Gamma(1+z)\sin^2(t)\cos(t)=t\sin(t)$ gives the analytic identity
+$$
+ t D(z)D(-z)\cos(t)
+ = Q(z)z(-z)A(z)A(-z)\sin(t),\qquad
+ Q(z)=(\pi/2)^2P_0(z)P_0(-z).
+$$
+Both sides are regular at the origin. If $U,V$ change the Taylor series of $A,B$ as in section 3, then the perturbation of $D$ is $zV(z)$. Leibniz's formula transports each finite derivative identity through the automorphism. The derivatives of sine and cosine at zero are rational. The new analytic germs therefore agree at every order, so they agree on a neighborhood by uniqueness of the analytic expansion. Cancel $z(-z)$ on the punctured neighborhood. The two resulting expressions are holomorphic off $0,\pm2k,\pm(2k+1)$. Their equality extends throughout the complement, which is connected.
+
+### 8.2. Two integer sequences of samples
+
+At even $z=2m$, write the transported identity as
+$L_m\cos(m\lambda)=R_m\sin(m\lambda)$ with $\lambda=\sigma(\pi)$. The factorial and inverse estimates of section 3 imply $R_m\ne0$ eventually and $L_m/R_m\to0$. Indeed the inverse of $A(-2m)+U(-2m)$ has magnitude $O(4^m)$, and for every polynomial $W$ the quantity $4^mW(2m)/A(2m)$ tends to zero. Since sine and cosine cannot vanish together, cosine is nonzero for all large samples. Write $t_m=\tan(m\lambda)$. Then
+$$
+ (\cos\lambda-t_m\sin\lambda)t_{m+1}=t_m\cos\lambda+\sin\lambda .
+$$
+Taking limits gives $\sin\lambda=0$. Applying this to the inverse automorphism as well yields $\lambda=\pm\pi$. Now the even samples give $V=0$ as in section 3.
+
+**CORRECTION:** At odd $z=2m+1$ the same cleared identity gives a shorter proof of $U=0$. Here the cosine vanishes, the sine is nonzero and $A(z)=0$ for large $m$. Consequently
+$$
+ (\sigma Q)(z)U(z)\big(A(-z)+U(-z)\big)=0 .
+$$
+If $U\ne0$, the first two factors are eventually nonzero. The third would force $U(-z)\to-1$, hence $U=-1$. But $A(-z)>1$ by the term at two in the Dirichlet series. This proves polynomial rigidity without cancelling at a trigonometric zero. The same automorphism argument recovers $\pi^2$ even when $k>1$.
+
+### 8.3. Computing the remaining constants from Euler's product
+
+For $|z|<1/2$ define
+$$
+ W(z)=(\gamma+\log(2\pi))z+
+ \sum_{j=1}^\infty\left(-\log(1-z/j)-z/j\right).
+$$
+The series of absolute values after expanding the logarithm is bounded by
+$\sum_{n\ge2}|z|^n\sum_{j\ge1}j^{-2}$. Interchange the sums to obtain
+$$
+ W(z)=(\gamma+\log(2\pi))z+\sum_{n\ge2}\zeta(n)z^n/n.
+$$
+Exponentiating the first $N$ summands after the linear term yields
+$$
+ \frac{N!}{\prod_{j=1}^{N}(j-z)}e^{-H_N z}
+ = \Gamma_N(1-z)\left(1+\frac{1-z}{N}\right)e^{-(H_N-\log N)z},
+ \qquad \Gamma_N(s)=\frac{N^s N!}{\prod_{j=0}^N(s+j)} .
+$$
+The Euler limit for gamma and the harmonic limit give $e^{W(z)}=(2\pi)^z\Gamma(1-z)$.
+
+Say an automorphism fixes the derivatives of a germ if it fixes each derivative value at zero. Fixing the derivatives of a product and of one nonzero analytic factor implies fixing those of the other factor. To see this, let $m$ be the first nonzero derivative order of the fixed factor. In the Leibniz sum at order $n+m$, terms involving unknown orders above $n$ vanish. The multiplier at order $n$ is the nonzero fixed $\binom{n+m}n$ times the derivative of order $m$. Induction determines the remaining term. Also $e^W$ and $W$ have the same stabilizer because $W(0)=0$ and $(e^W)'=W'e^W$.
+
+When $\sigma$ fixes $\pi^2$, it fixes the derivatives of $P_0(z)\sin(t)$, since both sign changes cancel. If it also fixes the positive derivative list, apply the preceding cancellation to
+$$
+ D(z)=e^{W(z)}\big(P_0(z)\sin(t)A(z)\big).
+$$
+The factor in parentheses is nonzero as an analytic germ, for instance by the nonzero reflected slope. Thus fixing the negative derivatives is equivalent to fixing the coefficients of $W$. Every positive even zeta value is already fixed by Euler's formula. The remaining coefficients give exactly $\gamma+\log(2\pi)$ and all odd zeta values. Taking fixed fields proves the second equality in (1). This derivation uses no assumption about the values of any transcendence degree.
