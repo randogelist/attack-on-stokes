@@ -25,26 +25,38 @@ theorem square_summable {f : ℕ → ℂ} (h : Summable f) :
   have hh := h.norm.mul_of_nonneg h.norm (fun _ => norm_nonneg _) (fun _ => norm_nonneg _)
   simpa only [Function.comp_def, pow_two] using hh.comp_injective diag_inj
 
+set_option maxHeartbeats 800000 in
+private theorem all_pairs {f : ℕ → ℂ} {z : ℂ} (h : HasSum f z) :
+    HasSum (fun p : ℕ × ℕ => (f p.1 * conj (f p.2)).re) (‖z‖ ^ 2) := by
+  have hc : HasSum (fun i => conj (f i)) (conj z) := Complex.hasSum_conj'.mpr h
+  have hp : HasSum (fun p : ℕ × ℕ => f p.1 * conj (f p.2)) (z * conj z) :=
+    h.mul hc (summable_mul_of_summable_norm h.summable.norm hc.summable.norm)
+  rw [Complex.mul_conj, Complex.normSq_eq_norm_sq] at hp
+  exact Complex.hasSum_re hp
+
+private def equalPair (f : ℕ → ℂ) (p : ℕ × ℕ) : ℝ :=
+  if p.1 = p.2 then ‖f p.1‖ ^ 2 else 0
+
+private theorem equalPair_sum {f : ℕ → ℂ} (h : Summable f) :
+    HasSum (equalPair f) (∑' n, ‖f n‖ ^ 2) := by
+  refine (diag_inj.hasSum_iff (f := equalPair f) ?_).mp ?_
+  · rintro ⟨i,j⟩ hne
+    have hij : i ≠ j := by rintro rfl; exact hne ⟨i, rfl⟩
+    exact if_neg hij
+  · simpa only [equalPair, Function.comp_def, if_true] using (square_summable h).hasSum
+
+set_option maxHeartbeats 800000 in
 theorem distinctPair_sum {f : ℕ → ℂ} {z : ℂ} (h : HasSum f z) :
     HasSum (distinctPair f) (‖z‖ ^ 2 - ∑' n, ‖f n‖ ^ 2) := by
-  have hc := Complex.hasSum_conj'.mpr h
-  have ha := Complex.hasSum_re (h.mul hc
-    (summable_mul_of_summable_norm h.summable.norm hc.summable.norm))
-  rw [Complex.mul_conj, Complex.ofReal_re, Complex.normSq_eq_norm_sq] at ha
-  let d (p : ℕ × ℕ) := if p.1 = p.2 then ‖f p.1‖ ^ 2 else 0
-  have hd : HasSum d (∑' n, ‖f n‖ ^ 2) := by
-    refine (diag_inj.hasSum_iff (f := d) ?_).mp ?_
-    · rintro ⟨i,j⟩ hne
-      have hij : i ≠ j := by rintro rfl; exact hne ⟨i, rfl⟩
-      exact if_neg hij
-    · simpa only [d, Function.comp_def, if_true] using (square_summable h.summable).hasSum
+  have ha := all_pairs h
+  have hd := equalPair_sum h.summable
   refine (ha.sub hd).congr_fun ?_
   rintro ⟨i,j⟩
   by_cases e : i = j
   · subst j
-    simp only [d, distinctPair, if_true, Complex.mul_conj, Complex.ofReal_re,
+    simp only [equalPair, distinctPair, if_true, Complex.mul_conj, Complex.ofReal_re,
       Complex.normSq_eq_norm_sq, sub_self]
-  · simp only [d, distinctPair, if_neg e, sub_zero]
+  · simp only [equalPair, distinctPair, if_neg e, sub_zero]
 
 variable {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
 
@@ -58,7 +70,7 @@ theorem weightedTwist_le (k n : ℕ) : ‖weightedTwist χ k n‖ ≤ probabilit
   rw [weightedTwist, norm_mul, Complex.norm_of_nonneg (probability_nonneg k n),
     Pi.mul_apply, norm_mul]
   exact mul_le_of_le_one_right (probability_nonneg k n)
-    ((mul_le_of_le_one_left (norm_nonneg _) (χ.norm_le_one (n+1))).trans hm)
+    ((mul_le_of_le_one_left (norm_nonneg _) (χ.norm_le_one (n+1 : ℕ))).trans hm)
 
 def selfTerm (k : ℕ) : ℝ :=
   (∑' n, ‖weightedTwist χ k n‖ ^ 2) / Real.sqrt ((k:ℝ)+1)
