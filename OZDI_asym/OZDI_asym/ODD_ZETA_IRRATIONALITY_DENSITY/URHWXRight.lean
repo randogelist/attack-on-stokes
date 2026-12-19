@@ -32,7 +32,8 @@ theorem AxisReadout.right_mark (W : AxisReadout Z B R A)
       apply measure_mono_null _ (ae_iff.mp W.support)
       exact Set.singleton_subset_iff.mpr hn
     change 1 ≤ W.divisor.real {p} at hm
-    simp [measureReal_def, hz] at hm
+    rw [measureReal_def, hz, ENNReal.toReal_zero] at hm
+    exact (not_le_of_gt zero_lt_one) hm
   obtain ⟨t, ht, he⟩ := hp
   exact ⟨t, ht, he.symm⟩
 
