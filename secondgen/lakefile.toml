@@ -156,5 +156,12 @@ globs = [
   "PreLean.Spine.Admission.PAHVRBRDiagonalRow",
   "PreLean.Spine.Admission.PAHVRBRDiagonal",
   "PreLean.Spine.Admission.PAHVRBRDiagonalTest",
+  "PreLean.Spine.Admission.PAHVRBRThirdTerm",
+  "PreLean.Spine.Admission.PAHVRBRExactRow",
+  "PreLean.Spine.Admission.PAHVRBRExact",
+  "PreLean.Spine.Admission.PAHVRBRHistory",
+  "PreLean.Spine.Admission.PAHVRBRSelection",
+  "PreLean.Spine.Admission.PAHVRBRTraceSchedule",
+  "PreLean.Spine.Admission.PAHVRBRReturn",
   "PreLean.Spine.Admission.PAHVRPNT",
 ]

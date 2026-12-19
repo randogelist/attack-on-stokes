@@ -15,10 +15,12 @@ namespace Secondgen.Admission
 open Filter
 open scoped Topology
 
-private def rowAtom (n : ℕ) : ℂ :=
+namespace BRRow
+
+def rowAtom (n : ℕ) : ℂ :=
   (ArithmeticFunction.vonMangoldt (n + 1) : ℂ) * (GP.weight n : ℂ)
 
-private theorem value_atom (k n : ℕ) :
+theorem value_atom (k n : ℕ) :
     mangoldtBeta {(k, 0)} (MvPolynomial.X (k, 0)) n =
       rowAtom n * (point n : ℂ) ^ k := by
   have hf : GP.feature k 0 n = point n ^ k := by
@@ -27,12 +29,12 @@ private theorem value_atom (k n : ℕ) :
     MvPolynomial.pderiv_X_self, map_one, one_mul, hf, Complex.ofReal_mul,
     Complex.ofReal_pow, rowAtom, mul_assoc]
 
-private theorem rowAtom_summable : Summable (fun n => ‖rowAtom n‖) := by
+theorem rowAtom_summable : Summable (fun n => ‖rowAtom n‖) := by
   apply summable_norm_iff.mpr
   simpa only [value_atom, pow_zero, mul_one] using
     (ahvr_even_hasSum {(0, 0)} (MvPolynomial.X (0, 0)) 0).summable
 
-private def scaledTerm (k N n : ℕ) : ℂ :=
+def scaledTerm (k N n : ℕ) : ℂ :=
   rowAtom n * ((4 * point n : ℝ) : ℂ) ^ k * ((1 + point n : ℝ) : ℂ) ^ N
 
 private theorem scaled_row (k N : ℕ) :
@@ -46,7 +48,7 @@ private theorem scaled_row (k N : ℕ) :
   rw [value_atom, scaledTerm, Complex.ofReal_mul, Complex.ofReal_ofNat, mul_pow]
   rw [← mul_assoc, mul_left_comm ((4 : ℂ) ^ k) (rowAtom n)]
 
-private theorem scaledTerm_one (k N : ℕ) :
+theorem scaledTerm_one (k N : ℕ) :
     scaledTerm k N 1 = ((Real.log 2 : ℝ) : ℂ) / 8 * (5 / 4 : ℂ) ^ N := by
   have hΛ : ArithmeticFunction.vonMangoldt (1 + 1) = Real.log 2 := by
     simpa using ArithmeticFunction.vonMangoldt_apply_prime Nat.prime_two
@@ -55,7 +57,7 @@ private theorem scaledTerm_one (k N : ℕ) :
   have h5 : ((1 + point 1 : ℝ) : ℂ) = 5 / 4 := by norm_num [point]
   rw [scaledTerm, rowAtom, hΛ, hw, h4, h5, one_pow, mul_one, ← div_eq_mul_one_div]
 
-private theorem scaledTerm_bound {k N n : ℕ} (hk : N ≤ k) (hn : n ≠ 1) :
+theorem scaledTerm_bound {k N n : ℕ} (hk : N ≤ k) (hn : n ≠ 1) :
     ‖scaledTerm k N n‖ ≤ ‖rowAtom n‖ * (8 / 9 : ℝ) ^ N := by
   by_cases h0 : n = 0
   · subst n
@@ -77,6 +79,10 @@ private theorem scaledTerm_bound {k N n : ℕ} (hk : N ≤ k) (hn : n ≠ 1) :
     (by positivity : 0 ≤ (1 + point n) ^ N)).trans ?_
   rw [← mul_pow]
   exact pow_le_pow_left₀ (by positivity) hb N
+
+end BRRow
+
+open BRRow
 
 /-- The remainder after the term at 2 tends to zero in absolute value. -/
 theorem brDiagonalRow_limit (k : ℕ → ℕ) (hk : ∀ᶠ N in atTop, N ≤ k N) :

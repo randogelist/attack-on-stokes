@@ -11,6 +11,7 @@ import PreLean.Spine.Admission.PAHVRBR
 import PreLean.Spine.Admission.PAHVRBRTransition
 import PreLean.Spine.Admission.PAHVRBRLocalRank
 import PreLean.Spine.Admission.PAHVRBRDiagonalTest
+import PreLean.Spine.Admission.PAHVRBRReturn
 
 /-!
 # Subexponential growth and exact recovery of the P-functional
@@ -449,5 +450,18 @@ theorem CX_BR.local_rank_iff_centered (h : CX_BR)
       ∀ p : Poly, p ≠ 0 → ∃ᶠ N in atTop, 1 < ‖brRead (brCentered N * p) N‖ :=
   (h.algebraicIndependent_iff_local_response_rank K ε hε).symm.trans
     (algebraicIndependent_iff_brRead_schedule id (Eventually.of_forall fun _ => le_rfl))
+
+/-- Under CX_BR a single increasing sequence of rationally independent
+centered values works for all traces, with a prescribed positive tolerance.
+The finite inequality is equivalent to cofinal returns of null traces. -/
+theorem CX_BR.finite_inequality_iff_trace_return (h : CX_BR)
+    (δ : ℕ → ℝ) (hδ : ∀ N, 0 < δ N) :
+    ∃ k : ℕ → ℕ, BRTraceSchedule k ∧
+      (∀ p : Poly, Relation p → ∀ᶠ N in atTop, ‖brTrace k p N‖ < δ N) ∧
+      (AHVRFiniteInequality ↔ BRTraceReturn k) := by
+  obtain ⟨k, s, _, hsmall⟩ := h.exists_trace_schedule (fun _ => ⊥) (fun _ => by infer_instance)
+    δ hδ
+  exact ⟨k, s, hsmall, algebraicIndependent_iff_ahvr_finite_inequality.symm.trans
+    s.algebraicIndependent_iff_return⟩
 
 end Secondgen.Admission

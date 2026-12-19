@@ -12,7 +12,7 @@ namespace Secondgen.Admission
 open Filter
 open scoped Topology
 
-private theorem oddZeta_weight_hasSum (k : ℕ) :
+theorem oddZeta_weight_hasSum (k : ℕ) :
     HasSum (fun n => (GP.weight n : ℂ) * (point n : ℂ) ^ k) (zetaJet (k, 0)) := by
   simpa only [shiftedJet, zero_add, GP.feature, mul_zero, pow_zero, div_one, mul_one] using
     shiftedJet_hasSum k (0, 0)
