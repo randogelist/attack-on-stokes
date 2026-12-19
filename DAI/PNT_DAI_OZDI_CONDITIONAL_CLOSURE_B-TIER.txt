@@ -6240,3 +6240,57 @@ and native evidence obligation. These are the existing three items.
 This section adds no Lean verification, worker request or certification.
 
 Remaining WX endpoints: 3
+
+70. PAHVRPNT TAYLOR ORDERS, RR RESIDUES AND FIELD DESCENT
+================================================================================
+
+19 December 2026 | B-Tier | WX-PNT-DAI-01
+Full derivations and arithmetic: DAI/PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt
+
+70.1 Index and scope
+
+BX-GTR-01–03  GP truncation, Taylor energies, one-scale exclusion and
+              uniform bounds below a vanishing order, §§2–4.
+BX-GTR-04–06  RR normalization, KING separation, shared dependence and
+              the rescaled BR determinant, §§5–7.
+BX-GTR-07–08  Finite positive moments and equivalent criteria, §§8–9.
+
+These are paper derivations. The secondgen/P_NATIVE_IDENTIFIED_B-TIER.txt
+work passes cited in §9 of the companion file have their original scope.
+CX_BR is used for the infinite-rank consequence and a cofinal family of
+nonrelations. The normalized RR comparison requires no RH input.
+
+70.2 Arithmetic content
+
+Keep Z and OZDI as in §69. For nonzero rational P of finite support,
+let h be its order at Z. Expand P(z_a + L_a x/a) at the jet truncation
+through a², with L_a L_a^t the upper Gram bound from companion §2.
+For coefficients c_alpha put
+  E_(r,a) = sum_(|alpha|=r) alpha! |c_alpha|²,
+  E_a = sum_r E_(r,a),     w_r(a) = E_(r,a)/E_a.
+
+For each fixed P the r-th normalized RR residue is 1_(r=h). The finite
+positive average Avg_N(w_r) of companion (13) differs from this by
+O_P(2^(-N)). At a separating KING code the original scaled determinant
+has limit 1_(h=1) q_0 q_1 (q_1-q_0)/4, with unequal q_j when h=1.
+Hence the original dependence descends to the specified KING and
+Mangoldt field precisely when h != 1. Rationality of the new residues
+alone does not imply this descent.
+
+Every relation of least degree has h=1 by differentiation. Consequently
+  OZDI iff for every P, arbitrarily large N have Avg_N(w_1) < 1/2
+       iff for every P, some integer a>=2 has 2 a² E_(0,a) > E_a.
+The second inequality alone certifies P(Z) != 0 at a single scale.
+The first test needs its cofinal quantifier. For h>=2 the bound
+w_0(a)+w_1(a) <= 1/a² holds at every scale. The exact example in §3
+gives 3 zeta(3)^3 - 5 zeta(5) > 19/1000.
+
+70.3 Open obligations
+
+WX-PNT-DAI-01 remains open. Derive a universal arithmetic condition
+above from independent inputs. This is the existing admission question.
+WX-PNT-DAI-02 retains the AHVRPrimeMoments consumer adapter obligation.
+WX-PNT-DAI-03 retains the PrimeRowsIndependent source reconciliation
+and native evidence obligation. No new Lean or CI evidence is claimed.
+
+Remaining WX endpoints: 3
