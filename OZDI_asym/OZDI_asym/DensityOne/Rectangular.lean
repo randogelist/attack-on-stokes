@@ -18,6 +18,7 @@ namespace Secondgen.Admission.OZDIAsym.DensityOne
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
+omit [Fintype κ] in
 private theorem mem_row_span_iff_sum (A : Matrix ι κ ℝ) (v : κ → ℝ) :
     v ∈ Submodule.span ℝ (Set.range A.row) ↔
       ∃ y : ι → ℝ, ∀ j, (∑ i, y i * A i j) = v j := by
@@ -33,7 +34,7 @@ private theorem pivot_columns (B : Matrix ι κ ℝ) [DecidableEq ι]
       IsUnit (Matrix.of fun i j => B i (c j)) := by
   classical
   obtain ⟨η, a, ha, hspan, hli⟩ := exists_linearIndependent' ℝ B.col
-  letI : Fintype η := Fintype.ofInjective a ha
+  let _ : Fintype η := Fintype.ofInjective a ha
   let C : Matrix η ι ℝ := Matrix.of fun i j => B j (a i)
   have hrank : C.rank = Fintype.card η :=
     LinearIndependent.rank_matrix (M := C) hli
@@ -58,7 +59,7 @@ theorem exists_rectangular_weights (A : Matrix ι κ ℝ) (v : κ → ℝ)
       (∑ i, |z i|) ≤ minorWeight (Fintype.card κ) H D := by
   classical
   obtain ⟨ρ, r, hr, hrow, hli⟩ := exists_linearIndependent' ℝ A.row
-  letI : Fintype ρ := Fintype.ofInjective r hr
+  let _ : Fintype ρ := Fintype.ofInjective r hr
   let B : Matrix ρ κ ℝ := Matrix.of fun i j => A (r i) j
   have hb : v ∈ Submodule.span ℝ (Set.range B.row) := by
     rw [← hrow] at hspan
@@ -80,7 +81,7 @@ theorem exists_rectangular_weights (A : Matrix ι κ ℝ) (v : κ → ℝ)
   let w : ι → ℝ := Function.extend r z 0
   have hw (i : ρ) : w (r i) = z i := hr.extend_apply z 0 i
   have hw0 (i : ι) (hi : i ∉ Set.range r) : w i = 0 :=
-    Function.extend_apply' z 0 i hi
+    Function.extend_apply' (f := r) z (0 : ι → ℝ) i hi
   refine ⟨w, ?_, ?_⟩
   · intro j
     calc

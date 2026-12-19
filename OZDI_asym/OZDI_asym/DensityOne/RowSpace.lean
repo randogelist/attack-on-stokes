@@ -116,7 +116,7 @@ theorem common_offset_rows [Fintype κ] [∀ n, DecidableEq (ν n)]
     by_cases h : l = top n
     · subst l
       simp [Pi.single_apply]
-    · simp [Pi.single_apply, h, Ne.symm h]
+    · simp [h, Ne.symm h]
   simp only [LinearMap.coe_sum, Finset.sum_apply, LinearMap.smul_apply, smul_eq_mul,
     heval, LinearMap.comp_apply, hend] at he
   rw [he]

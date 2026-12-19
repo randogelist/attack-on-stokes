@@ -57,7 +57,7 @@ private theorem jetTerm_bound (i : Index) (l : ℕ) :
         (div_le_self (pow_nonneg hlog _) (one_le_pow₀ hx)) (by positivity)
     _ ≤ (1 / x ^ 3) * (x * (Nat.factorial i.2 : ℝ)) :=
       mul_le_mul_of_nonneg_left hb (by positivity)
-    _ = _ := by field_simp [hx'.ne'] <;> ring
+    _ = _ := by field_simp [hx'.ne']
 
 theorem jetAF_mass (i : Index) :
     (∑' l : ℕ, ‖jetAF i (l + 1)‖) ≤ jetMassConstant * (Nat.factorial i.2 : ℝ) := by
@@ -82,7 +82,7 @@ theorem coefficients_one_mass : (∑' l : ℕ, ‖coefficients 1 (l + 1)‖) ≤
   have h : HasSum (fun n : ℕ => ‖coefficients 1 n‖) 1 := by
     refine (hasSum_ite_eq (1 : ℕ) (1 : ℝ)).congr_fun ?_
     intro n
-    by_cases hn : n = 1 <;> simp [coefficients, ArithmeticFunction.one_apply, hn]
+    by_cases hn : n = 1 <;> simp [coefficients, hn]
   exact ((full_mass 1).unique h).le
 
 theorem coefficients_mul_mass (P Q : Test) :

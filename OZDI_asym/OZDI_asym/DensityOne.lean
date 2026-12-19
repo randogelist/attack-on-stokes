@@ -9,6 +9,7 @@ import OZDI_asym.DensityOne.CramerCost
 import OZDI_asym.DensityOne.WeightRows
 import OZDI_asym.DensityOne.SmallPrimes
 import OZDI_asym.DensityOne.MonoDegree
+import OZDI_asym.DensityOne.Assemble
 import OZDI_asym.DensityOne.Gap
 import OZDI_asym.DensityOne.Separation
 import OZDI_asym.DensityOne.HeightFree
@@ -166,6 +167,12 @@ theorem OZDI_Density_One_of_envelope
   exact OZDI_Density_One_of_log_cost first (fun i => shellSize i ^ 6)
     shellSize shellSize (fun i hi => ⟨pow_pos (h i hi).1 _, (h i hi).1, (h i hi).2⟩)
     envelope_cost
+
+/-- Only the quantitative nondegeneracy of a finite matrix of Dirichlet
+coefficients remains. All row estimates and the cost are derived here. -/
+theorem OZDI_Density_One_of_detection
+    (h : ∀ᶠ i : ℕ in atTop, Detect i) : Statement :=
+  OZDI_Density_One_of_envelope (eventual_rows h)
 
 /-- Equation (9) uses the interval length to fix the tests for every start. -/
 theorem OZDI_Density_One_uniform (inputs : IntervalInputs) :
