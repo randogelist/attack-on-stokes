@@ -16,7 +16,7 @@ private theorem signed_wave_neg (j : ℕ) :
     norm_num
   have hf : 0 < ((2 * j + 2).factorial : ℝ) := by
     exact_mod_cast Nat.factorial_pos (2 * j + 2)
-  rw [wave, ← mul_div_assoc, ← mul_assoc, hsign]
+  rw [Anchored.wave, ← mul_div_assoc, ← mul_assoc, hsign]
   exact div_neg_of_neg_of_pos
     (mul_neg_of_neg_of_pos (by norm_num) (pow_pos Real.two_pi_pos _)) hf
 
@@ -27,7 +27,7 @@ private theorem wave_factor_large (k : ℕ) (a : ℝ) :
   rw [lt_sub_iff_add_lt]
   refine hN.trans ?_
   have h : N < (2 : ℕ) ^ (2 * j + 2) :=
-    lt_of_le_of_lt (by omega) (Nat.lt_two_pow_self (2 * j + 2))
+    lt_of_le_of_lt (by omega) (Nat.lt_two_pow_self : 2 * j + 2 < 2 ^ (2 * j + 2))
   exact_mod_cast h
 
 private theorem signed_factor (k : ℕ) {c t : ℝ} (hc : c ≠ 0) :

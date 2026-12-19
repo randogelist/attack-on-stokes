@@ -28,7 +28,7 @@ private theorem pascal_split (g : ℕ → ℂ) (k : ℕ) :
 theorem delta_shift_one (f : ℕ → ℂ) (k : ℕ) :
     delta (fun j => f (j + 1)) k = delta f k - delta f (k + 1) := by
   have he : delta f (k + 1) = delta f k - delta (fun j => f (j + 1)) k := by
-    simpa only [delta, pow_succ, mul_neg_one, neg_mul, mul_neg, ← mul_assoc,
+    simpa only [delta, pow_succ, mul_one, neg_mul, mul_neg, ← mul_assoc,
       Finset.sum_neg_distrib, sub_eq_add_neg] using
       pascal_split (fun j => (-1 : ℂ) ^ j * f j) k
   rw [he, sub_sub_cancel]
@@ -52,7 +52,7 @@ theorem Vanishing.shift {f : ℕ → ℂ} (h : Vanishing f) (l : ℕ) :
       funext j
       exact congrArg f (by omega)
     rw [he]
-    exact vanishing_next ih
+    exact vanishing_next (f := fun j => f (l+j)) ih
 
 theorem Vanishing.sub {f g : ℕ → ℂ} (hf : Vanishing f) (hg : Vanishing g) :
     Vanishing (fun j => f j - g j) := by
