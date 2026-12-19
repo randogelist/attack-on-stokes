@@ -31,7 +31,7 @@ private theorem basis_harmonic_bound {x t : ℝ} (hx : 0 < x)
     have hstep : (x + (k : ℝ)) / ((k : ℝ) + 1) ≤
         Real.exp (t * ((k : ℝ) + 1)⁻¹) := by
       calc
-        _ = (x - 1) * ((k : ℝ) + 1)⁻¹ + 1 := by field_simp <;> ring
+        _ = (x - 1) * ((k : ℝ) + 1)⁻¹ + 1 := by field_simp; ring
         _ ≤ t * ((k : ℝ) + 1)⁻¹ + 1 :=
           add_le_add_left (mul_le_mul_of_nonneg_right hxt (inv_nonneg.mpr hk.le)) 1
         _ ≤ _ := Real.add_one_le_exp _

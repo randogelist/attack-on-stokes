@@ -37,7 +37,8 @@ theorem power_le_basis {t : ℝ} (ht : 0 ≤ t) (ht' : t ≤ 1) (k : ℕ) :
         (1 + t + (k : ℝ)) / ((k : ℝ) + 1) := by
       refine (rpow_one_add_le_one_add_mul_self hs ht ht').trans ?_
       apply le_of_eq
-      field_simp <;> ring
+      field_simp
+      ring
     have he : ((k + 1 : ℕ) : ℝ) + 1 =
         ((k : ℝ) + 1) * (1 + 1 / ((k : ℝ) + 1)) := by
       rw [Nat.cast_add, Nat.cast_one, mul_add, mul_one, mul_one_div_cancel hk.ne']
