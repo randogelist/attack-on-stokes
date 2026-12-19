@@ -9,6 +9,10 @@ For a fixed integer $k\ge 1$ consider the ordinary numerical derivatives at $2k+
 
 The [main module](OZDI_FIXED_PAIR_RECOVERY/main.lean) states equality with both the complete pair field and the reference field. For proof details see the [paper, especially §8](../DAI/OZDI_FIXED_PAIR_RECOVERY.md) and [evidence register](../DAI/OZDI_FIXED_PAIR_RECOVERY_B-TIER.txt).
 
+## Native work check
+
+[Theorem 1](https://github.com/randogelist/attack-on-stokes/blob/8317abe746ffdfed88a4f28df8e6f5e12f7abfed/OZDI_FIXED_PAIR_RECOVERY/OZDI_FIXED_PAIR_RECOVERY/main.lean#L36) passed the [native build on `leaner-e-01`](https://github.com/randogelist/test/actions/runs/50443994332/job/155646730587) at `8317abe746ffdfed88a4f28df8e6f5e12f7abfed` with exit 0. The worker printed exactly `[propext, Classical.choice, Quot.sound]` for this theorem, [the result at 3 and −2](https://github.com/randogelist/attack-on-stokes/blob/8317abe746ffdfed88a4f28df8e6f5e12f7abfed/OZDI_FIXED_PAIR_RECOVERY/OZDI_FIXED_PAIR_RECOVERY/main.lean#L80) and [the simultaneous finite-block result](https://github.com/randogelist/attack-on-stokes/blob/8317abe746ffdfed88a4f28df8e6f5e12f7abfed/OZDI_FIXED_PAIR_RECOVERY/OZDI_FIXED_PAIR_RECOVERY/main.lean#L130). None requires a conjectural input. The [request](https://github.com/randogelist/test/blob/4dff37a6c4c46e9ca844feba5ade16f9e90b6c76/requests/ozdi-pair-translate-8317abe746-e01.json) identifies the source, target and worker. This receipt covers the research build. Final certification is separate.
+
 ## Numerical endpoints in `OZDI.FixedPair`
 
 | Declaration | Conclusion |

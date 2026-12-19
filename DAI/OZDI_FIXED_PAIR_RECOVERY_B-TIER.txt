@@ -6,7 +6,8 @@ PAPER: DAI/OZDI_FIXED_PAIR_RECOVERY.md (integral part of this register)
 PACKAGE: OZDI_FIXED_PAIR_RECOVERY
 MODULE: OZDI_FIXED_PAIR_RECOVERY.main
 ENDPOINT: OZDI.FixedPair.OZDI_FIXED_PAIR_RECOVERY
-STATUS: Paper derivation complete. See section 4 for native work evidence.
+STATUS: Theorem 1 proved on paper and in Lean. Native A-Tier work pass,
+        leaner-e-01, FINISHED, build exit 0. See section 4.
 
 1. Exact target and definitions
 ===============================
@@ -91,14 +92,14 @@ logarithmic derivative statements. Section 6 treats even centres and
 Stieltjes constants. They are separate from Theorem 1 and are not
 claimed by a build of the Theorem 1 endpoint.
 
-BX means complete on paper. Every formal analytic input must be
-discharged for an unconditional A-Tier claim. A conditional theorem
-with a native exit 0 does not establish those inputs. No proof claim
-is inferred from this publication, nor from unrelated worker results.
+BX01 through BX06 index the paper argument. Section 8 of the paper
+describes the variant formalized in Lean. The field equality has no CX
+hypothesis. The native evidence below covers the actual numerical
+definitions and Theorem 1, including its finite-deletion corollaries.
 
 4. Native Lean proof map
 ========================
-Theorem 1 is the exact numerical field equality. The working package
+Theorem 1 is the exact numerical field equality. The package
 uses Lean 4.33.0 and the repository's NativeMathlib433 foundation.
 Run target +OZDI_FIXED_PAIR_RECOVERY.main:leanArts on leaner-e-01.
 The namespace for the following declarations is OZDI.FixedPair.
@@ -131,7 +132,7 @@ The namespace for the following declarations is OZDI.FixedPair.
 CORRECTION: For BX05 the cleared identity on odd integers eliminates U
 directly. Section 8 of the paper gives the two-grid proof. For BX02 the
 final source uses the Euler product and stabilizers. The auxiliary
-Recurrence.full_field route (declaration OZDI.FixedPair.full_field) is
+route in Recurrence.lean (declaration OZDI.FixedPair.full_field) is
 a separate conditional result with TaylorInput k. Its input has been
 removed from the statement and proof of OZDI_FIXED_PAIR_RECOVERY.
 
@@ -143,12 +144,31 @@ Evidence is revision-specific. In particular:
   Request ozdi-pair-foundation-8555d9e167-e01.
 This receipt does not establish the endpoint in main.lean.
 
-Unconditional numerical source candidate:
-  0b39da448e081bbc222f2d6bf4acd022a8583956
-  +OZDI_FIXED_PAIR_RECOVERY.main:leanArts, leaner-e-01
-  https://github.com/randogelist/test/blob/f3e47b808b448e27e3435db902eb5428e5cd21a7/requests/ozdi-pair-finite-0b39da448e-e01.json
-Publication is acknowledged. A successful native endpoint result is not
-inferred from submission. Any later correction needs a new binding.
+Theorem 1. Native A-Tier work pass
+  Source 8317abe746ffdfed88a4f28df8e6f5e12f7abfed
+  https://github.com/randogelist/attack-on-stokes/blob/8317abe746ffdfed88a4f28df8e6f5e12f7abfed/OZDI_FIXED_PAIR_RECOVERY/OZDI_FIXED_PAIR_RECOVERY/main.lean#L36
+  +OZDI_FIXED_PAIR_RECOVERY.main:leanArts
+  leaner-e-01, FINISHED, phase build, exit 0.
+  https://github.com/randogelist/test/actions/runs/50443994332/job/155646730587
+  Request ozdi-pair-translate-8317abe746-e01
+  https://github.com/randogelist/test/blob/4dff37a6c4c46e9ca844feba5ade16f9e90b6c76/requests/ozdi-pair-translate-8317abe746-e01.json
 
-Remaining WX endpoints: 0
+The native log records the build of OZDI_FIXED_PAIR_RECOVERY.main and
+prints the following axiom dependencies for each of the three results
+in the namespace OZDI.FixedPair.
+
+  OZDI_FIXED_PAIR_RECOVERY   [propext, Classical.choice, Quot.sound]
+  three_neg_two              [propext, Classical.choice, Quot.sound]
+  finite_block               [propext, Classical.choice, Quot.sound]
+
+The first result proves both field equalities. The second uses the raw
+derivatives at 3 and -2 with arbitrary finite sets of orders removed.
+The last yields one finite upper order for any finite set of targets in
+the reference field and any prescribed pair of lower cutoffs.
+
+This receipt records a native work check. Final certification, database
+admission and binary publication are separate steps. The rank estimate
+in Theorem 2 and the extensions in sections 5 and 6 remain paper results.
+
 A-Tierability ready
+Remaining WX endpoints: 0
