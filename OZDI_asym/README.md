@@ -73,6 +73,77 @@ The default library excludes Growth, Density and DensityOne. The native core bui
 
 The inputs do not include CX_BR, RH or P-admission. Algebraic independence of arithmetic functions under Dirichlet convolution occurs before evaluation. Algebraic independence of a numerical tuple at one shift remains open.
 
+## Numerical independence at one fixed shift
+
+**Open target.** Put $x_r(k)=\zeta(2(r+k)+3)$ for $k\ge0$. The proposition `Secondgen.Admission.OZDI_ONE_FIXED_SHIFT` asks whether
+$$
+ \exists b\in\mathbb N,\qquad
+ \operatorname{AlgInd}_{\mathbb Q}\{x_b(k):k\in\mathbb N\}.
+$$
+Every finite tuple of distinct coordinates must pass every nonzero rational polynomial at this same $b$. Setting $b=0$ would start the family at $\zeta(3)$. A witness $b>0$ would give only a tail.
+
+For a nonzero polynomial $p\in\mathbb Q[X_0,X_1,\ldots]$ using finitely many variables, write $E_p=\{r:p(x_r)=0\}$. The theorem for sequences gives finiteness of $E_p$ for each $p$ separately. The following criterion identifies exactly the missing uniform estimate for a particular $b$.
+
+$$
+ \operatorname{AlgInd}_{\mathbb Q}(x_b)
+ \iff \forall p\ne 0,\quad |E_p|\le b.
+$$
+
+Independence at $b$ passes to every later shift because later families are subfamilies. Conversely, if $p(x_b)=0$ for some nonzero $p$, the polynomial
+$$
+ Q=\prod_{j=0}^{b}p(X_j,X_{j+1},\dots)
+$$
+is nonzero and vanishes at all $b+1$ shifts $0,\ldots,b$. The factor $j=b-r$ witnesses the zero at shift $r$.
+
+Consequently the numerical good shifts form either the empty set or a full tail. If the first good shift is $b>0$, dependence at $b-1$ gives a polynomial with exactly $b$ zeros. If no shift is good, each finite prefix has a single nonzero witness polynomial, even though no fixed witness can vanish infinitely often.
+
+A second criterion tests recurrence of exact zeros. Independence at $b$ is equivalent to requiring that every nonzero polynomial vanishing at $b$ vanish again at some $s>b$. Indeed, given any relation at $b$, take its last zero $L$ and translate all variable indices by $L-b$. This creates a relation whose last zero is exactly $b$.
+
+### An equivalent test using rational partial sums
+
+For the **same fixed $b$** at every stage, form
+$$
+ S_{b,n}(k)=\sum_{m=1}^{2^n}m^{-2(b+k)-3}.
+$$
+The finite-sum criterion is
+$$
+ \forall p\in\mathbb Q[X_0,X_1,\ldots]\setminus\{0\},\
+ \exists n_p,\ \forall n\ge n_p,\qquad
+ 2^n |p(S_{b,n})|>1.
+$$
+The expression $p(S_{b,n})$ involves only rational numbers. The proof uses the tail estimate
+$$
+ 2^n |S_{b,n}(k)-x_b(k)|
+ \le\sum_{m>2^n}m^{-2}\longrightarrow0.
+$$
+Each term satisfies the inequality since $m>2^n$ and $2(b+k)+3\ge3$. The scaled error also tends to zero after evaluation by any fixed polynomial, by the product rule for differences. Thus if $p(x_b)=0$ the scaled magnitude tends to zero. If $p(x_b)\ne0$ it tends to infinity. A check at one finite stage does not prove the eventual bound.
+
+### The scalar growth form
+
+Choose a surjective enumeration $(p_j)$ of all nonzero rational polynomials in the countable family. Define
+$$
+ G_b(n)=\max\!\left(\{1\}\cup
+ \left\{\frac{1}{\max(2^{-\lfloor n/(j+1)\rfloor},\,|p_j(S_{b,n})|)}:0\le j<n\right\}\right).
+$$
+Independence at $b$ is equivalent to $G_b(n)=\exp(o(n))$. A fixed relation reaches its exponentially growing cap eventually. In the absence of relations every fixed entry is eventually bounded, and the caps bound the exponential rates of entries with large $j$. The Lean enumeration is noncomputable. The truncation length $2^n$ is explicit and independent of the zeta values.
+
+**Evidence boundary.** The equivalences hold unconditionally. Exhibiting even one $b$ for which a criterion holds remains open here. In particular, per-polynomial finiteness alone supplies no common bound.
+
+### Why the sequence theorem alone cannot settle the target
+
+Consider $u_r=2^{-r!}$, which is rational at every index. Substitution of $u_r,\ldots,u_{r+d}$ in a nonzero polynomial with coefficients in $\mathbb C[T]$ gives a finite sum
+$$
+ \sum_\alpha c_\alpha(r)\,2^{-r! f_\alpha(r)},\qquad
+ f_\alpha(r)=\sum_{k=0}^d\alpha_k\prod_{j=1}^k(r+j).
+$$
+The products are monic polynomials of distinct degrees, so different multi-indices yield different $f_\alpha$. After some index their order is fixed. The smallest exponent among the terms with nonzero coefficient polynomial is unique. The other exponents exceed it by at least $r!$ in the power of 2. That decay outweighs any polynomial ratio of coefficients, so the sum is eventually nonzero.
+
+Thus even the finite-zero property for polynomial coefficients in $r$ can hold for an entirely rational sequence. The obstruction is to inferring numerical independence from those quantifiers alone. This example makes no claim about the arithmetic of $\zeta$.
+
+The `+OZDI_asym.FixedOrderZero:leanArts` work check passed on `leaner-e-01` with Lean 4.33.0. The dependency reports for the criteria list only `propext`, `Classical.choice` and `Quot.sound`. The open existence statement is a proposition definition. These results do not constitute independent final certification.
+
+[Lean definitions and theorems](https://github.com/randogelist/attack-on-stokes/blob/cbaac7b86c21a2a12614c5df6b3e1b8cc78b33c4/OZDI_asym/OZDI_asym/FixedOrderZero.lean#L29) · [Immutable request](https://github.com/randogelist/test/blob/8754b285aa4e4e51c116440d9cb2636bee246002/requests/ozdi-fixed-order-zero-cbaac7b86c-e01.json) · [Native build exit 0](https://github.com/randogelist/test/actions/runs/50439294928/job/155631498032)
+
 ## Fixed derivative order zero
 
 For $a_r=\zeta(2r+3)$, every $d\ge 0$ and every fixed nonzero $P\in\mathbb C[T,X_0,\dots,X_d]$, the set
