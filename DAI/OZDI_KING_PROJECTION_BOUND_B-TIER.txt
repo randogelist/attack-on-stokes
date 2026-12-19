@@ -1,0 +1,160 @@
+TARGET: OZDI_KING_PROJECTION_BOUND
+MODE: B_TIER
+BRANCH: main
+DATE: 19 December 2026
+PAPER: DAI/OZDI_KING_PROJECTION_BOUND.md (integral part of this register)
+SCOPE: Numerical odd-zeta values, m=0, integer shifts starting at j=1.
+STATUS: Conditional reduction proved on paper. One arithmetic endpoint open.
+EVIDENCE: No new Lean submission or native receipt for this target.
+
+1. Target and scope
+===================
+Fix 0 < rho <= 1 independently of N. The terminal numerical statement T is
+
+  liminf_N #{1 <= j <= N : zeta(2j+3) is transcendental over Q}/N >= rho/2.
+
+Only this numerical density is targeted. The first entry is zeta(5).
+The B-Tier theorem is the implication from WX-KPB-01 below to T. This
+register tracks the remaining input for the unconditional application.
+It changes no parent OZDI obligation, project goal or CI assignment.
+
+CORRECTION: Under log Q >= sqrt(N)/d + (log d)/2, the proposed saving
+in d J_G/(N log N) is impossible by BX-KPB-04. The replacement is a
+bound on J_G alone, or the canonical degree and Mahler estimate in (17).
+The old upper inequality can be true even though its sufficient growth
+condition cannot hold.
+
+2. Definitions
+==============
+x_j = zeta(2j+3)-1. Algebraicity is unchanged by subtracting one.
+A_N counts algebraic x_j, 1 <= j <= N. Write a_N = A_N/N.
+W is the annihilator of the algebraic linear relations on the list x.
+The pairing is bilinear. Set d = dim W, u = trdeg_Q Q(x), and
+r = dim_Qbar span{1,x_1,...,x_N} - u. For the Plücker point of W, D
+is the degree of the field of coordinate ratios and H the absolute
+logarithmic projective height in the maximum norm.
+
+Take independent u-by-N entries V over Qbar(x), T=Vx and a fresh row Z.
+Delta = [Q(V,x):Q(V,T)]. Psi_N is the primitive integral equation of
+the first dependent projection (V,T,Z,Z.x), unique up to sign. Write
+m(Psi_N) for logarithmic Mahler measure on the unit torus.
+
+For an integer Q >= 1 use fresh Z', X' and X=(Z+QZ').x-QX'. For any
+nonzero integral relation G(V,T,Z,Z',X,X') let J_G be the logarithm
+of the Euclidean norm of its ordinary coefficient array. Neither the
+degree of G nor its irreducibility is prescribed. For a block, use
+that block's list and projection. N remains the ambient prefix length.
+All logarithms are natural. The paper fixes the normalization at each
+place and also handles u=0 and the full-rank case.
+
+3. Existing inputs and proof dependencies
+=========================================
+AX-KPB-01  Fixed finite polynomial tests eventually clear the common
+           (l+1)^(-2l) margin on translated jets.
+           Source: OZDI_asym/OZDI_asym/main.lean
+           Declaration: Secondgen.Admission.OZDI_asym.
+           This is used for the numerical realization of free entries.
+           The algebraic proof also works over indeterminates.
+
+Definitions and context:
+  Irrationality-operator/Frontdoor/Definitions.lean
+  Irrationality-operator/FRONTDOOR_SPECIALISATION_2/KINGS_THEOREM/README.md
+  Irrationality-operator/FRONTDOOR_SPECIALISATION_2/ROYAL_COURT_IDENTITIES/
+    CS08_ANALYTICAL_FINAL_CONDITIONAL_CLOSURE.md
+
+The full Royal Court statement is not an assumed theorem. Section 1 of
+the paper gives the needed ordinary binary argument. The linked codes
+are constrained and cannot both be taken as jointly independent.
+No CX is assumed for the paper implication. Classical inputs include
+separability in characteristic zero, Gauss's lemma, Jensen's formula,
+Parseval, the product formula, Hadamard, and the absolutely convergent
+Dirichlet series. BX-KPB-03 uses Bertini for general hyperplane sections
+and the hyperplane exact sequence. BX-KPB-05 through BX-KPB-08 bypass
+that geometric step.
+
+4. Endpoint index and derivations
+================================
+BX-KPB-01  Readout identity and choice of free coefficients. Paper §1.
+  The first-digit change gives q_1(U'_j-U_j)=x_j. AX-KPB-01 applied to
+  the first nonzero Taylor term isolates the zero codes of a fixed test.
+  The paired relation matrix [-A | A] preserves D and H.
+
+BX-KPB-02  Primitive equation and scaling. Paper §2, equation (5).
+  The coordinate-selector expansion gives the independence of T over
+  Q(V). The last generic row separates the Delta branches. Its primitive
+  equation after the invertible substitution divides every G. Jensen in
+  the unprimed row gives 0 <= m(Psi_N) <= J_G - Delta log Q.
+
+BX-KPB-03  Projection height transfer. Paper §2, equations (1),(2),(6)-(9).
+  A single generic section on each conjugate span has rank r. Contract
+  its Plücker coordinates by the u generic rows. Galois averaging over
+  simultaneous choices of bases, the Gauss norm and Hadamard yield
+      D H <= J_G - Delta (log Q - (log r)/2).
+  Thus Q=ceil(exp(sqrt N)) gives D(H+sqrt N) <= J_G.
+  Depends on BX-KPB-02 and the geometric section argument.
+
+BX-KPB-04  Obstruction to the former estimate. Paper §3, (3),(10)-(12).
+  Newton vertices force d < N^(2/3) on any subsequence with bounded
+  d J_G/(N log N). Determinant exchanges on spaced values give
+  DH >= (log 4 - o(1))N and then d=O(log N). Applying the exchanges to
+  the positive cancellations product_{n=2}^{j+1}(1-n^2 t) now gives
+  DH >= (1-o(1))N log N. Under the scaling in (3),
+      liminf d J_G/(N log N) >= 1.
+  Depends on BX-KPB-02 and BX-KPB-03.
+
+BX-KPB-05  Height of algebraic coordinates. Paper §4, (13).
+  With f the degree of the field of the algebraic entries and Y their
+  projective vector including 1, restriction of the last row gives
+      f | Delta,    Delta h(Y) <= m(Psi_N).
+  This uses BX-KPB-02 and primitivity of the norm form. The set of
+  algebraic entries is internal to the proof, absent from the input.
+
+BX-KPB-06  Sparse cancellation and nonvanishing. Paper §4, (14)-(15).
+  On h algebraic offsets in a short block starting at R, integer
+  pigeonholing cancels q=floor(h/2) initial frequencies. The first
+  surviving term dominates the tail. The product formula then gives
+      2R log(q+2) <= (f/Delta)m(Psi_N) + 2fb log b
+                  <= m(Psi_N) + 2 Delta b log b.
+  Here b bounds the block length. Dependence on BX-KPB-05 is solely
+  in converting the height to Mahler measure.
+
+BX-KPB-07  Prefix count. Paper §4, Theorem 3, (16)-(17).
+  When Delta_N=o(N), put S_N=min(sqrt N,N/Delta_N), L_N=log S_N.
+  Partition the suffix after floor((a_N-2/L_N)N) into blocks of length
+  at most floor(S_N/(3L_N)). BX-KPB-06 gives, for all large N,
+      a_N <= m(Psi_N)/(2N L_N) + (2 log L_N + log 12 + 3)/L_N.
+  Taking the upper limit proves T under (17). Condition (4) suffices
+  by BX-KPB-02, since then Delta_N=O(sqrt N log N).
+
+BX-KPB-08  Disjoint block count. Paper §5, (18)-(19).
+  For b=floor(sqrt N/log N), take disjoint size-b blocks starting at
+  R >= 3N/log N with
+      m(Psi_B) + 2 Delta_B b log b <= R(log N - 6 log log N).
+  Let C_N be the maximum number of indices covered. By BX-KPB-06 each
+  such block has fewer than b/log N algebraic entries. Therefore
+      1-a_N >= (C_N/N)(1-1/log N)
+  for all large N. There is no cost restriction off those blocks.
+
+5. Open endpoint and evidence boundary
+======================================
+WX-KPB-01  Arithmetic estimate for the actual centered odd-zeta list.
+  For the fixed rho of T, establish at least one of the following
+  sufficient alternatives on all sufficiently large prefixes.
+
+  (i) Delta_N=o(N) and
+      limsup m(Psi_N)/(2N log(min(sqrt N,N/Delta_N))) <= 1-rho/2.
+  (ii) liminf C_N/N >= rho/2 with C_N as in BX-KPB-08.
+
+  These are alternative routes to one target. No implication between
+  the alternatives is required. An explicit family G_N with (4)
+  discharges (i). The determinant calculation in §6 checks the scale
+  for a model tuple only. Eventual nonvanishing of every fixed test
+  does not control the equations of growing prefixes.
+
+The checked receiver Secondgen.Admission.OZDI_NUMERICAL_DENSITY in
+OZDI_asym/OZDI_asym/NumericalDensity.lean takes 0 < rho and WindowInput rho.
+The paper reaches the same conclusion under different explicit hypotheses.
+It neither proves WindowInput nor extends a native receipt to this paper.
+BX designates a paper derivation awaiting formal verification.
+
+Remaining WX endpoints: 1
