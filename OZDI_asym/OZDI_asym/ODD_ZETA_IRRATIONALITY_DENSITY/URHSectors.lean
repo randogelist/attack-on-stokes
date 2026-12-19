@@ -22,7 +22,7 @@ def CharacterZero (s : ℂ) : Prop :=
 
 theorem character_line {s : ℂ} (h : CharacterZero s) : s.re = (1:ℝ)/2 := by
   obtain ⟨hl,hu,q,inst,χ,hp,hz⟩ := h
-  letI : NeZero q := inst
+  let _ : NeZero q := inst
   exact literal_primitive q χ hp s hl hu hz
 
 /-- Only equality of the unions of marked zeros is needed. The object
