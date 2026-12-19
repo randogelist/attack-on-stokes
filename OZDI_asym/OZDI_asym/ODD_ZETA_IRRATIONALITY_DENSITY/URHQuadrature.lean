@@ -27,7 +27,7 @@ private theorem SmoothMoments.scaled (h : SmoothMoments c) {j k a : ℕ}
     ring
   have hr := h.ratio_bounds k
   have h₁ : |(w-2) * (ratio c k)^2| ≤ 2 / ((j:ℝ)+1) := by
-    rw [abs_mul, abs_of_nonneg (sq_nonneg _)]
+    rw [abs_mul, abs_of_nonneg (sq_nonneg (ratio c k))]
     exact (mul_le_of_le_one_right (abs_nonneg _) (pow_le_one₀ hr.1 hr.2)).trans
       (window_scale j k hk.1 hk.2)
   have h₂ : |2 * ((ratio c k)^2 - (ratio c a)^2)| ≤ 2 * (1536 / ((j:ℝ)+1)) := by

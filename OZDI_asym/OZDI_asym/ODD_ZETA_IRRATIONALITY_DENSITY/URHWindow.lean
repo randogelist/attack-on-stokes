@@ -44,7 +44,7 @@ theorem SmoothMoments.ratio_step (h : SmoothMoments c) (k : ℕ) :
   apply (mul_le_mul_iff_left₀ (major_pos k)).mp
   refine hb.trans ?_
   calc
-    8 / x^2 + 8 / x^2 = (96 / x) * (1 / (6*x)) := by field_simp <;> ring
+    8 / x^2 + 8 / x^2 = (96 / x) * (1 / (6*x)) := by field_simp; ring
     _ ≤ 96 / x * major k := mul_le_mul_of_nonneg_left (major_lower k) (by positivity)
 
 theorem SmoothMoments.square_step (h : SmoothMoments c) (k : ℕ) :
