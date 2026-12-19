@@ -18,7 +18,7 @@ namespace Secondgen.Admission.OZDIAsym.DensityOne
 
 /-- The integer monomial with exponent e has the same support after lifting.
 This lets the box construction apply to complex coefficient polynomials. -/
-theorem support_test_subset_colExps {P : Test} {t : ℕ}
+theorem quant_support_subset_colExps {P : Test} {t : ℕ}
     (hg : P.vars ⊆ grid t) (ht : P.totalDegree ≤ t) : P.support ⊆ colExps t := by
   intro e he
   let Q : IntTest := MvPolynomial.monomial e 1
@@ -108,7 +108,7 @@ theorem coeff_from_partials {t : ℕ} (P : Test) (hg : P.vars ⊆ grid t)
   intro e
   by_cases he : e = 0
   · subst e
-    exact constant_coeff_bound P (support_test_subset_colExps hg ht) hc hh hn h1
+    exact constant_coeff_bound P (quant_support_subset_colExps hg ht) hc hh hn h1
   · exact (hn e he).trans (le_mul_of_one_le_left hc (le_add_of_nonneg_right
       (Nat.cast_nonneg _)))
 
