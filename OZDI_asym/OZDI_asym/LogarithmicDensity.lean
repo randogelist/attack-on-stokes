@@ -1,4 +1,5 @@
 import OZDI_asym.LogarithmicDensity.Projection
+import OZDI_asym.LogarithmicDensity.Hoffman
 
 /-!
 # Lower logarithmic density of numerical transcendence
@@ -142,6 +143,20 @@ theorem OZDI_LOGARITHMIC_DENSITY_local_heights {D : ℕ → ℕ} {H J : ℕ → 
 #print axioms OZDI_LOGARITHMIC_DENSITY_half
 #print axioms OZDI_LOGARITHMIC_DENSITY_of_heights
 #print axioms OZDI_LOGARITHMIC_DENSITY_local_heights
+
+/-- Application of the precise upstream statement with no KING estimates.
+The pinned 4.33 package checks the deduction. The 4.34.1 entry point
+supplies the theorem from the upstream library. -/
+theorem OZDI_LOGARITHMIC_DENSITY_of_pi_oddZeta
+    (h : OZDIAsym.HoffmanDensity.PiOddIndependent) :
+    (1 : ℝ) / 2 ≤ logLower good := by
+  rw [OZDI_LOGARITHMIC_DENSITY_sites]
+  exact OZDIAsym.HoffmanDensity.half h
+
+#print axioms OZDIAsym.HoffmanDensity.site
+#print axioms OZDIAsym.HoffmanDensity.mass_eq_harmonic
+#print axioms OZDIAsym.HoffmanDensity.half
+#print axioms OZDI_LOGARITHMIC_DENSITY_of_pi_oddZeta
 
 end Secondgen.Admission
 
