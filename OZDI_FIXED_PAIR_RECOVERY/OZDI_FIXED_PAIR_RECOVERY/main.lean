@@ -143,3 +143,7 @@ theorem finite_block (k u v : ℕ) (hk : 0 < k) (S : Finset ℂ)
     · exact bounded_mono k u v (le_max_right _ _) (hm y hy)
 
 end OZDI.FixedPair
+
+#print axioms OZDI.FixedPair.OZDI_FIXED_PAIR_RECOVERY
+#print axioms OZDI.FixedPair.three_neg_two
+#print axioms OZDI.FixedPair.finite_block

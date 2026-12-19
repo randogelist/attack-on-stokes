@@ -26,7 +26,9 @@ theorem neg_stable (k : ℕ) (hk : 0 < k) (σ : ℂ ≃+* ℂ) :
   constructor
   · intro h i
     have hh := h.2.2 (i+1)
-    simpa only [rawB, iteratedDeriv_comp_const_add, add_zero, negJet] using hh
+    unfold rawB at hh
+    simp only [iteratedDeriv_comp_const_add, add_zero] at hh
+    exact hh
   · intro h
     have hc : Changes σ (B k) 0 := by
       intro i
@@ -62,7 +64,8 @@ theorem stable_relation (k : ℕ) (hk : 0 < k) (σ : ℂ ≃+* ℂ)
     simp only [h, mul_zero, Finset.sum_const_zero] at hh
     have hz : iteratedDeriv 1 (rawB k) 0 ≠ 0 := by
       unfold rawB
-      rw [iteratedDeriv_comp_const_add, add_zero, iteratedDeriv_one]
+      simp only [iteratedDeriv_comp_const_add, add_zero]
+      rw [iteratedDeriv_one]
       exact zeta_slope_ne_zero k hk
     exact hz hh
   rw [← unit_stable_iff σ hπ]
