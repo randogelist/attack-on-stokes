@@ -1,7 +1,7 @@
 URH   /   WX-06 and WX-I06   /   Grand PreLean prefix
 ======================================================
 
-Status    Native work pass at ebd1aeb698. Both supplier tasks remain open.
+Status    Native work pass at 94d15bd5d9. Both supplier tasks remain open.
 Scope     Revision 4 of DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, §§27–31
 Register  7a248894a0f8f9510a6cdbe0f7adc6efd41dff05
 WX-04     f57c96ae7f8fc21119781e9c776a0c511d9eca27
@@ -175,9 +175,9 @@ following target in OZDI_asym with Lean 4.33.0 and exit code 0.
 
   +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX06Check:leanArts
 
-Source   ebd1aeb6989aa3caf5705fa77cee1a7af20530ef
-Request  dai-anchors-wx06check-ebd1aeb698-e01
-Receipt  https://github.com/randogelist/test/actions/runs/50551756400/job/155982267640
+Source   94d15bd5d9272021d3f0f04fb0c37d22bd916ed3
+Request  dai-anchors-wx06check-94d15bd5d9-e01
+Receipt  https://github.com/randogelist/test/actions/runs/50552109644/job/155983367291
 
 The check ran 16 type probes and 34 axiom reports. All reports list
 propext, Classical.choice and Quot.sound. The six selected_* declarations

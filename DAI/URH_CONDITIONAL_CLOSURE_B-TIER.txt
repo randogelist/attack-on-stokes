@@ -41,8 +41,8 @@ The seven ACTIVE contracts are WX-I01..WX-I07. The old WX-01..WX-07
 readout contracts are retained as R_READOUT and marked historical;
 none is claimed closed by changing the profile.
 
-The current source contains prepared extractions of BX-10 and the
-cofinal-radius branch of BX-12. Its native verification is not established.
+Update 20 December 2026. Worker 1 checked URHWXImage at bc5a6f069a,
+including BX-10 and the cofinal branch of BX-12. See DAI/URH_WX_NATIVE.md.
 CV-03 remains the earlier a5f58dce receipt: 36 final declarations,
 29 standard-three and 7 additionally using RHAX00_FAMILY_DATA.
 
@@ -5071,12 +5071,12 @@ SOURCE EXTRACTION STATUS
     evidence qualifications.
   BX-06..BX-09: retained complete paper strengthening; no matching
     new native verification is asserted.
-  BX-10: quantitative cofinal-radius results now have named prepared
-    source in URHWXImage.lean.
+  BX-10: Worker 1 checked the quantitative cofinal-radius results
+    in URHWXImage.lean at bc5a6f069a.
   BX-11: the distinct dyadic diagonal remains a complete paper
     alternative in this register; this turn establishes no new extraction.
-  BX-12: the cofinal-radius image branch now has named prepared source
-    in URHWXImage.lean; no matching native receipt is established.
+  BX-12: the cofinal-radius image branch in URHWXImage.lean passed
+    with BX-10 at bc5a6f069a. See the evidence update in Section 0.
   BX-13..BX-14: complete paper compositions added by revision 4,
     not separately compiled new modules.
 

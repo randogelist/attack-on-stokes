@@ -1,0 +1,31 @@
+# Selected URH · Native Lean checks
+
+Worker 1 (`leaner-e-01`) built these conditional results with Lean 4.33.0.
+Each linked job records build exit 0 on attempt 1 for the source in its row.
+The [seven supplier contracts](URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4759) remain open.
+
+The package is `OZDI_asym`. Substitute the module name below for `MODULE` in
+`+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.MODULE:leanArts`.
+The last two columns count disjoint groups of `#print axioms` reports.
+“Standard” means `propext`, `Classical.choice` and `Quot.sound`.
+“With family data” includes those three and `RHAX00_FAMILY_DATA`.
+The request and job links require access to the private scheduler.
+
+| Module | Source | Worker 1 evidence | Standard | With family data |
+|---|---|---|---:|---:|
+| `URHWXImage` | [`bc5a6f069a`](https://github.com/randogelist/attack-on-stokes/commit/bc5a6f069a50cacc132116c026668726af78008c) | [Request](https://github.com/randogelist/test/blob/2efaf8a4c39c54569516f91e4de2b04c3d71e781/requests/dai-anchors-wximage-bc5a6f069a-e01.json) · [Job 155971026925](https://github.com/randogelist/test/actions/runs/50548149513/job/155971026925) | 49 | 6 |
+| `URHWXHeckeScope` | [`02631ab4e3`](https://github.com/randogelist/attack-on-stokes/commit/02631ab4e3ab5d0080fbb299b4105eded507e218) | [Request](https://github.com/randogelist/test/blob/ee50288f5437ae1b6b41a9b048d94df8ff3e7fef/requests/dai-anchors-wxheckescope-02631ab4e3-e01.json) · [Job 155981348397](https://github.com/randogelist/test/actions/runs/50551457973/job/155981348397) | 9 | 5 |
+| `URHWX06Check` | [`ebd1aeb698`](https://github.com/randogelist/attack-on-stokes/commit/ebd1aeb6989aa3caf5705fa77cee1a7af20530ef) | [Request](https://github.com/randogelist/test/blob/d19d7873ff914b39cf404cc8dde89bb91a973d50/requests/dai-anchors-wx06check-ebd1aeb698-e01.json) · [Job 155982267640](https://github.com/randogelist/test/actions/runs/50551756400/job/155982267640) | 23 | 11 |
+| `URHWX06Check` | [`94d15bd5d9`](https://github.com/randogelist/attack-on-stokes/commit/94d15bd5d9272021d3f0f04fb0c37d22bd916ed3) | [Request](https://github.com/randogelist/test/blob/ff51eb2a0fe4011cc37694c7a75e3094397f45f6/requests/dai-anchors-wx06check-94d15bd5d9-e01.json) · [Job 155983367291](https://github.com/randogelist/test/actions/runs/50552109644/job/155983367291) | 23 | 11 |
+
+After removal of an unused tactic, the second WX-06 run returned the same 34 reports.
+
+## What the checks establish
+
+* **BX-10 and BX-12.** [The image theorem](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXImage.lean#L121) uses the cofinal-radius argument. It assumes the downward providers, reflection, both right-zero transfers, continuation inputs and energy bounds on the images. The separate dyadic alternative is outside this check.
+* **[WX-01](URH_WX01_PRELEAN.md).** `WX01.selected_root` supplies the Hecke cover given a Grand adapter and a lift for every selected Hecke object. It still takes the other six inputs. The scope example checks that those six alone do not force the cover for arbitrary family data.
+* **[WX-06 and WX-I06](URH_WX06_PRELEAN_PREFIX.txt).** `WX06.selected_root_with_wx06` constructs the sparse bound from a classification and the arithmetic inputs. `WX06.selected_urh_with_grand_image` still takes a Grand image package and the corresponding motivic hypotheses. The moving-cutoff limit in the [paper argument](URH_WX06_PRELEAN.md) was outside the check.
+
+The axiom reports do not list explicit theorem arguments. A successful build
+checks the implications with those arguments in place. It gives no unconditional
+proof of Universal RH or independent final certification.
