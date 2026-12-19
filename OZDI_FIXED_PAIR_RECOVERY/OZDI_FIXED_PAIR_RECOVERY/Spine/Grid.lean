@@ -84,7 +84,7 @@ theorem phase_limit (k : ℕ) (σ : ℂ ≃+* ℂ) (U V P : Polynomial ℂ)
       show (2:ℝ)^2 = 4 by norm_num] at hh
     refine hh.congr' (Eventually.of_forall ?_)
     intro m
-    rw [norm_div, large]
+    simp only [norm_div, large]
     ring
   obtain ⟨hnz,ht⟩ := sample_domination U V P (large k) (small k) (middle k)
     (σ (Real.pi : ℂ)) (reflect_grows k).1 hd (small_branch_inverse k U)
