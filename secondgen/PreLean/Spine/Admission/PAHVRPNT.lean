@@ -18,6 +18,7 @@ import PreLean.Spine.Admission.PAHVRBRExamples
 import PreLean.Spine.Admission.PAHVRBRFixed
 import PreLean.Spine.Admission.PAHVRBRGrowing
 import PreLean.Spine.Admission.PAHVRBRDecode
+import PreLean.Spine.Admission.PAHVRBRTransfer
 
 /-!
 # Subexponential growth and exact recovery of the P-functional

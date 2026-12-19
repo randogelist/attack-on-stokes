@@ -16,7 +16,7 @@ namespace Secondgen.Admission
 open Filter
 open scoped Topology
 
-private theorem brTail_limit_of_error (u : ℕ → ℂ) (p : Poly)
+theorem brTail_limit_of_error (u : ℕ → ℂ) (p : Poly)
     (h : Tendsto (fun N => u N - (8 / 27 : ℂ) * brExact p N) atTop (𝓝 0)) (M : ℕ) :
     Tendsto (fun N => (u N - (8 / 27 : ℂ) * brPrefix p M N) / ((1 + point M : ℝ) : ℂ) ^ N)
       atTop (𝓝 ((8 / 27 : ℂ) * mangoldtBeta p.vars p M)) := by
@@ -48,7 +48,7 @@ structure BRLeadingAsymptotics (p : Poly) (u : ℕ → ℂ) (m : ℕ) : Prop whe
     atTop (𝓝 (Real.log (1 + point m)))
   positive : 0 < Real.log (1 + point m)
 
-private theorem brLeading_of_error (p : Poly) (u : ℕ → ℂ)
+theorem brLeading_of_error (p : Poly) (u : ℕ → ℂ)
     (hg : ∃ i ∈ p.vars, gradient p i ≠ 0)
     (h : Tendsto (fun N => u N - (8 / 27 : ℂ) * brExact p N) atTop (𝓝 0)) :
     ∃ m, BRLeadingAsymptotics p u m := by
