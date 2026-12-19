@@ -1,0 +1,269 @@
+# WX-04 / WX-I04 · Grand readouts from finite prime powers
+
+DAI · Revision 4 · [Source inspected for the readout and reflection contracts](https://github.com/randogelist/attack-on-stokes/tree/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05)
+
+**Pre-Lean paper proof.** [WX-04 / H-04](URH_WX_TASKS/WX-04_Grand_Readouts.txt) remains open for the selected family. The construction below proves all six fields for standard completed unitary cuspidal $L$-functions over number fields, using the classical analytic results in [§2](#2-the-standard-automorphic-case). The remaining task is to identify the selected objects, marks and statistic with arithmetic data. [§6](#6-return-to-the-selected-family) states the exact transfer and shows why the family signature alone cannot give it.
+
+The arithmetic statistic uses the roots of a **finite polynomial** built at $s=3$. The input consists of prime powers up to $X$ and finitely many derivatives of the completion factor. The roots of the continued $L$-function occur only in the proof. A shrinking window recovers precisely the critical trace, even if zeros elsewhere approach the axis at large heights. A separate calculation gives the full logarithmic derivative. No sparse upper estimate enters either calculation.
+
+## 1. Object and readings
+
+Fix one object. Write $s=1/2+z$, $c=5/2$, $B_j=c+2j$ and $\sigma_j=3+2j$. Use the following hypotheses.
+
+1. The pole-cleared completion $\Lambda$ is entire, with $\Lambda(3)\ne0$. For $H(z)=\Lambda(1/2+z)/\Lambda(3)$ assume
+   $H(z)=\omega\,\overline{H(-\bar z)}$ with $|\omega|=1$, all zeros satisfy $|\Re z|\le 1/2$, and $\log^+\max_{|z-c|\le R}|H(z)|\le C(1+R)^\theta$ for some $1\le\theta<2$. The constants may depend on the object.
+2. On neighborhoods of the real ray $s\ge3$ the arithmetic formula is
+   $\Lambda(s)=G(s)\exp(\sum_{n\ge2}\ell_n n^{-s})$, with $G$ holomorphic and nonvanishing there and $\sum_{n\ge2}|\ell_n|n^{-5/2}<\infty$. The coefficients are those of the Euler logarithm. The pole, conductor and archimedean factors are included in $G$.
+3. The marks of this object obey $Z(s)\ \Longleftrightarrow\ H(s-1/2)=0$ for every $s$. This is an identification in both directions, including at the former poles.
+
+Define the full reading by
+
+$$
+R_j=\Re\frac{H'(B_j)}{H(B_j)}
+=\Re\left(\frac{G'(\sigma_j)}{G(\sigma_j)}
+-\sum_{n\ge2}\ell_n(\log n)n^{-\sigma_j}\right).
+$$
+
+The differentiated series converges locally uniformly since the margin above $5/2$ absorbs the extra logarithm. In particular the conductor derivative remains in the reading.
+
+For an integer $X\ge3$ put $d=\lfloor\sqrt{\log X}\rfloor$ (natural logarithm). With $w=z-c$, form a local function $U_X$ and its Taylor polynomial through degree $d$ at $w=0$.
+
+$$
+\begin{aligned}
+U_X(w)&=\frac{G(3+w)}{G(3)}
+\exp\left(\sum_{2\le n\le X}\ell_n n^{-3}(e^{-w\log n}-1)\right),\\
+P_X(c+w)&=\sum_{k=0}^d \big([w^k]U_X(w)\big)\,w^k .
+\end{aligned}
+$$
+
+In particular $P_X(c)=1$. For an explicit coefficient calculation put $p_0=1$ and use
+
+$$
+u_r=[w^r]\log\frac{G(3+w)}{G(3)}
+  +\frac{1}{r!}\sum_{2\le n\le X}\ell_n n^{-3}(-\log n)^r,
+\qquad
+p_k=\frac1k\sum_{r=1}^k r u_r p_{k-r}.
+$$
+
+Here $1\le r,k\le d$. Differentiating $U_X=\exp(\log U_X)$ gives $p_k=[w^k]U_X$. Only the germ of the logarithm with value zero at the origin is used.
+
+Set $\eta(v)=\max(0,\min(1,2-|v|))$. Count polynomial roots with multiplicity, including repeats. For a real test $u$ put
+
+$$
+P(X,u)=\sum_{P_X(\zeta)=0}\eta(d\,\Re\zeta)\,u(\Im\zeta).
+$$
+
+Set $P(X,u)=0$ for $X<3$. This positive linear statistic is a finite mathematical expression. It requires no oracle for the zeros of $H$ and carries no claim about floating-point root finding.
+
+Use the [repository tests](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCompactTest.lean#L19-L42)
+
+$$
+w_B(t)=\frac B{B^2+t^2},\qquad
+u_{j,N}(t)=\min(1,\max(0,N+1-|t|))\,w_{B_j}(t).
+$$
+
+Define the arithmetic reading by $A_j=\lim_{N\to\infty}\lim_{X\to\infty}P(X,u_{j,N})$.
+
+**Readout theorem.** Under hypotheses 1–3 these limits exist, $A_j=\lim_{X\to\infty}P(X,w_{B_j})$, and the centered zero divisor of $H$ supplies $\mathrm{AxisReadout}(Z,B,R,A)$. In particular the proof derives the decomposition at every anchor. The single-limit formula uses a tail estimate beyond convergence on compact tests.
+
+## 2. The standard automorphic case
+
+Take a number field $K$ and a cuspidal representation $\pi$ of $\mathrm{GL}_m(\mathbb A_K)$ with unitary central character. Write $\pi=\pi_0\otimes|\det|^{i\tau}$ with normalized central character for $\pi_0$ (trivial on the diagonal positive reals). In the convention of [Harcos and Thorner, §3.1, pp. 6–7](https://arxiv.org/pdf/2303.16889#page=6), put $v=s+i\tau$, $Q=|D_K|^m N\mathfrak q_{\pi_0}$ and
+
+$$
+G(s)=[v(1-v)]^\delta Q^{v/2} L_\infty(v,\pi_0),\qquad
+\Lambda(s)=G(s)L(v,\pi_0),
+$$
+
+where $\delta=1$ for the trivial degree-one representation $\pi_0$ and zero otherwise. Use the complete local factors at infinity, with the real and complex gamma conventions of that reference. The shift acts on the pole polynomial too.
+
+The cited continuation, order-one bound, functional equation and open-strip zero location give hypothesis 1 (take $\theta=3/2$). In detail, contragredience and complex conjugation give $\Lambda_0(v)=W\overline{\Lambda_0(1-\bar v)}$ for the normalized completion. Since $1-\bar v=1-\bar s+i\tau$, reflection stays on this same object and keeps the ordinate in the $s$ coordinate. Division by $\Lambda(3)$ only changes the phase. The Euler product and the completion are holomorphic and nonzero near the ray, so their quotient $G$ is as well.
+
+For each prime ideal $\mathfrak p$ let $q=N\mathfrak p$ and use the local parameters $\alpha_{\mathfrak p,h}$ of $\pi_0$, allowing zeros at ramified places. Expanding the Euler logarithm gives
+
+$$
+\ell_n=n^{-i\tau}
+\sum_{\substack{\mathfrak p\ \mathrm{prime},\ k\ge1\\ (N\mathfrak p)^k=n}}
+\frac{1}{k}\sum_{h=1}^m\alpha_{\mathfrak p,h}^k .
+$$
+
+Indeed $|\alpha_{\mathfrak p,h}|\le q$ suffices and follows already from the local factors being finite throughout $\Re v>1$ (a larger parameter would give a pole there). Thus the absolute sum in hypothesis 2 is bounded by $m\sum_{\mathfrak p}\sum_{k\ge1} q^{-3k/2}/k<\infty$, since at most $[K:\mathbb Q]$ primes lie over each rational prime. No temperedness input is needed.
+
+For the literal nontrivial zeros in that reference, hypothesis 3 holds by the completed-zero convention. If a separate predicate uses the finite part alone on the open strip, one must also check cancellations at gamma poles. Locally the order is the sum of the orders of the factors. A finite-part zero canceled completely by a pole does not mark a completion zero. A one-way cover by another index cannot fix that mismatch.
+
+## 3. Two estimates for the finite polynomials
+
+**Local approximation.** For every fixed $R\ge1$ and $a>0$,
+
+$$
+\sup_{|z-c|\le R}|P_X(z)-H(z)|=o(d^{-a}).
+\tag{1}
+$$
+
+Choose $0<r\le1/4$ small enough for the germ at $3$. On $|w|\le r$ the omitted part of the exponent has modulus at most
+
+$$
+2\sum_{n>X}|\ell_n|n^{-11/4}
+\le 2X^{-1/4}\sum_{n\ge2}|\ell_n|n^{-5/2}.
+$$
+
+Both exponents are bounded there uniformly in $X$. Consequently $U_X(w)-H(c+w)=O(X^{-1/4})$ on that disk. Write $T_dH$ for the Taylor polynomial of $H$ at $c$. Cauchy's coefficient estimate gives, for **every** $R\ge1$,
+
+$$
+\max_{|z-c|\le R}|P_X(z)-T_dH(z)|
+\le C_1 X^{-1/4}(d+1)(R/r)^d .
+\tag{2}
+$$
+
+This tends to zero faster than any power of $1/d$ even for $R=2d$, since $\log X\ge d^2$. For fixed $R$ the tail of $H$ on that disk is bounded by $2^{-d}\max_{|z-c|\le 2R}|H(z)|$ by a second Cauchy estimate. This proves (1), and local uniform convergence also gives convergence of derivatives. The finite Euler expression itself is used only near $3$.
+
+**Uniform count and tail.** For $F$ equal to $H$ or any $P_X$ with $X\ge3$, count every zero according to multiplicity. Uniformly for $T\ge1$,
+
+$$
+\#\{\zeta:F(\zeta)=0,\ |\zeta|\le T\}\ll (1+T)^\theta,\qquad
+\sum_{\substack{F(\zeta)=0\\|\zeta|>T}}|\zeta|^{-2}\ll T^{\theta-2}.
+\tag{3}
+$$
+
+To see this first count in $|z-c|\le R$, $R\ge1$. For $P_X$ with $R>d$ use its degree. For $R\le d$, (2) bounds the perturbation on $|z-c|\le 2R$ by a constant independent of $X,R$. The Taylor sum there is bounded by $2\max_{|z-c|\le 4R}|H(z)|$. Hence $\log^+\max_{|z-c|\le 2R}|F(z)|\ll (1+R)^\theta$ in the cases left to prove, including $F=H$.
+
+Each of the $k$ zeros $c+b$ in the smaller disk has $b\ne0$ since $F(c)=1$. Multiply $F(c+w)$ by one factor
+
+$$
+\frac{4R^2-\bar b w}{2R(w-b)}
+$$
+
+per occurrence. The poles cancel, the boundary modulus on $|w|=2R$ is unchanged, and the modulus at zero is at least $2^k$. The maximum principle bounds $k$ as claimed. Enlarge the radius to $T+c$ to count around zero. Summing the resulting bounds on $2^k T<|\zeta|\le2^{k+1}T$ gives the second part of (3) because $\theta<2$.
+
+## 4. Recovery of the critical trace
+
+Let $m(z)$ be the order of vanishing of $H$ at $z$, with $m(z)=0$ whenever $H(z)\ne0$. Use the fixed measures
+
+$$
+\mu=\sum_{H(z)=0}m(z)\,\delta_{(\Re z,\Im z)},\qquad
+\nu=(\mathrm{pr}_2)_*(\mu|_{\{x=0\}})
+   =\sum_{H(it)=0}m(it)\,\delta_t .
+$$
+
+Here each distinct zero is listed once before weighting. They are isolated since $H(c)=1$, so these are locally finite counting measures. This restriction followed by projection is exactly the [critical trace convention](../langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean#L11-L26).
+
+**Compact tests.** For every $u\in C_c(\mathbb R,\mathbb R)$,
+
+$$
+\lim_{X\to\infty}P(X,u)=\int u\,d\nu .
+\tag{4}
+$$
+
+Take a closed disk about zero containing $|\Re z|\le2$, $\Im z\in\operatorname{supp}u$ in its interior, with no zero of $H$ on its boundary. Only polynomial roots in the disk can contribute. Around each distinct zero $z_0$ inside it take a circle of radius $d^{-2}$. Eventually these circles are disjoint and internal. On each circle $|H|\ge c_{z_0}d^{-2m(z_0)}$, by factoring out the zero. By (1) and Rouché's theorem exactly $m(z_0)$ polynomial roots lie inside, counted with multiplicity. Applying the same theorem on the outer circle accounts for all polynomial roots in the disk.
+
+For $\Re z_0=0$ each of its roots has $d|\Re\zeta|\le d^{-1}$ and gets weight one. Its test value tends to $u(\Im z_0)$. For $\Re z_0\ne0$, eventually $d|\Re\zeta|\ge2$ and the weight vanishes. This proves (4), including multiple zeros and a possible central zero. Only finitely many distinct zeros were separated at a time.
+
+**Resolvents.** For each fixed $B=B_j$ the sum $\int w_B\,d\nu$ is finite by (3). Apply (4) first at fixed $j,N$, then monotone convergence as $N$ increases. This gives
+
+$$
+A_j=\int w_{B_j}\,d\nu.
+\tag{5}
+$$
+
+Moreover, for $N\ge2$, any contributing root in the omitted tail has $|\Im\zeta|>N$ and $|\Re\zeta|\le 2/d\le2$. Thus $w_B(\Im\zeta)\le 2B/|\zeta|^2$. By (3),
+
+$$
+0\le P(X,w_B)-P(X,u_{j,N})\ll B N^{\theta-2}.
+\tag{6}
+$$
+
+The same bound holds for the limiting measure. Letting $X$ grow at fixed $N$ and then taking $N$ large proves the single-limit formula in §1. It also permits any $N(X)\to\infty$ **for this statistic and fixed $j$**. Estimate (6) does not give a rate for separating off-axis zeros in a growing disk.
+
+## 5. The full reading and the six fields
+
+For $B=B_j$ neither $B$ nor $-B$ is a zero of $H$. By (1) the same holds eventually for $P_X$. Factoring the finite polynomial and subtracting its logarithmic derivatives gives
+
+$$
+\frac12\left(\frac{P_X'(B)}{P_X(B)}-\frac{P_X'(-B)}{P_X(-B)}\right)
+=\sum_{P_X(\zeta)=0}\frac{B}{B^2-\zeta^2}.
+\tag{7}
+$$
+
+The subtraction removes a possible constant in the logarithmic derivative. The right side has a uniform tail by (3), since for $|\zeta|>2B$ the summand has modulus at most $2B/|\zeta|^2$. Inside any fixed disk of radius greater than $2B$ with zero-free boundary for $H$, the root counts and convergence from §4 apply without the window. Small fixed neighborhoods of $\pm B$ are eventually free of polynomial roots by (1). Thus the sum tends to the corresponding sum over $H$ with multiplicities.
+
+Write $L=H'/H$. Differentiating the reflected power series gives $L(-B)=-\overline{L(B)}$. The left side of (7) therefore tends to $R_j$. To take real parts on the right, put
+
+$$
+k_B(x,y)=\frac{B-x}{(B-x)^2+y^2},\qquad
+\Re\frac{B}{B^2-z^2}=\frac{k_B(x,y)+k_B(-x,y)}2
+\quad(z=x+iy).
+$$
+
+On the support of $\mu$, both kernels are nonnegative and bounded by $C_B/(1+|z|^2)$ since $|x|\le1/2$. They are integrable by (3), including at $B_0=5/2$. Reflection $z\mapsto-\bar z$ preserves orders by hypothesis 1, so the two integrals agree. This proves $R_j=\int k_{B_j}\,d\mu$ without summing a conditionally convergent series of simple fractions. The $x=0$ part is exactly (5). As $x<B_j$ on the entire support,
+
+$$
+R_j-A_j=\int \mathbf 1_{\{x\ne0,\ x<B_j\}}
+       \frac{B_j-x}{(B_j-x)^2+y^2}\,d\mu(x,y).
+\tag{8}
+$$
+
+This is the [axis kernel and gap](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean#L18-L19) with the required sign and scale.
+
+| [AxisReadout field](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean#L52-L60) | Witness for this object |
+|---|---|
+| divisor | The single measure $\mu$ of §4, with singleton mass $m(z)$ at the coordinates of every $z$. |
+| grows | $B_j=5/2+2j$ tends to positive infinity. |
+| atom | A mark gives a zero at $s-1/2$. Reflect if it is on the left. The real mass at $(\lvert\Re s-1/2\rvert,\Im s)$ is a positive integer. |
+| support | Every atom comes from $s=1/2+z$ by the reverse implication in hypothesis 3. The complement of the atoms has measure zero. |
+| integrable | The bound following (7) gives the first anchor and every later one. |
+| gap | Equation (8) holds for each $j$ with the two independent definitions in §1. |
+
+Taking $H,\mu,m$ gives the [centered divisor](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDivisor.lean#L14-L26). In particular $m(z)>0$ exactly at a zero, and every mark has $\Re s\le1$. These are the inputs to [CenteredDivisor.odd_readout](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXFirst.lean#L64-L70). This direct route needs no weak evolution measure or spectral representation.
+
+## 6. Return to the selected family
+
+Fix [F = selectedFamilies](../The_end_of_rh/UniversalRH/AxiomaticContext.lean#L11-L22) and write $Z_g(s)$ for the existing Grand predicate at $g$. Use these two separate identifications.
+
+* **Object and marks.** For every selected $g$ identify its arithmetic object with the data of §1, for example $(K_g,m_g,\pi_g)$ of §2. Prove $Z_g(s)\iff\Lambda_g(s)=0$ for every $s$. Choose the realization once per $g$. Neither a map in the reverse direction from arithmetic objects to selected objects nor two covers landing at different indices give this equality.
+* **Selected prime statistic.** To use the pre-existing statistic, a sufficient check is the finite identity $F.\mathrm{grand}.\mathrm{primeStatistic}(g,X,u_{j,N})=P_g(X,u_{j,N})$ for each $g,X,j,N$. An independently proved difference tending to zero at each fixed $g,j,N$ also suffices for the ordered limits. This weaker check gives neither equality at finite cutoffs nor (6) for the selected statistic.
+
+With the first identification alone, the constructed arithmetic statistic gives the [literal H-04 type](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean#L52-L61), which has no prime-statistic field. With both, the ordered limits may use the selected statistic itself. In either case fix
+
+$$
+b_G(g,j)=B_j,\qquad f_G(g,j)=R_{g,j},\qquad a_G(g,j)=A_{g,j}.
+$$
+
+Apply §5 at each $g$ to obtain $h_4(g)$ for exactly $Z_g$. Pass these same three sequences to [WX-06](URH_WX_TASKS/WX-06_Grand_Sparse_Bound.txt). Its cofinal upper bound is a separate problem.
+
+**Principal index.** For the untwisted trivial character over $\mathbb Q$ the completion factor is $s(1-s)\pi^{-s/2}\Gamma(s/2)$ and $\ell_{p^k}=1/k$ for rational primes $p$, with all other coefficients zero. This completion differs from Riemann's $\xi$ by a nonzero constant, which cancels in $H$. This instance uses the same polynomial construction as every other index. No selected principal index is inferred from its existence.
+
+The [principal moment statistic](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrincipal.lean#L43-L55) has a different finite definition. To reuse the [AHVRPNT extension](../langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean#L126-L137), one still needs its actual adapter, principal index, finite prime match, measure match and zero-statistic identity. For every other index (4) proves the content of its reconstruction field **if** its measure is $\nu_g$ and its statistic is $P_g$ on all compact tests, or has vanishing difference there. Matching just the restricted principal trace cannot identify the full reading. Under the extension and decomposition that last equality at one anchor is itself the [principal line criterion](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHXi.lean#L27-L48).
+
+### Reflection in revision 4
+
+The retained [WX-04 readout](https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L890-L908) implies [WX-I04](https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4798-L4809) on the image route. In fact only the mark identity and functional equation are needed. Given $Z_g(s)$ with $\Re s<1/2$, take $t=1-\bar s$. Its center is $-\overline{s-1/2}$. The functional equation gives a zero there, and the reverse mark implication returns $Z_g(t)$ on the very same $g$. Hence $\Re t=1-\Re s$, supplying the Grand argument of [selected_urh_of_images](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXImage.lean#L121-L134) without a prime match.
+
+Even the mark identity can be weakened for this argument. Suppose the selected marks are precisely the completion zeros together with an extra set $E_g$ strictly to the left of the line, for instance after checking any finite-part cancellations. Then [ReflectLeft](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXResidual.lean#L19-L27) holds **if and only if** every point of $E_g$ shares its real part with a completion zero. For sufficiency reflect that zero. For necessity the reflected mark is on the right, hence is a completion zero. Reflecting it back gives the required real part. This weaker check need not give a centered divisor for the original marks.
+
+### What the data declaration leaves open
+
+[LanglandsFamily](../langlands-assembly/LanglandsAssembly/LanglandsCompletion.lean#L11-L17) gives a carrier, a predicate and two statistics. [RHFamilyData](../The_end_of_rh/TheEndOfRH/Providers/Coverage.lean#L10-L19) imposes no relation between them. The update defining $F$ changes only the Dedekind component. Two checks separate the missing information.
+
+1. With a single mark $s=1/4$, the atom field forces mass at least one at some $(1/4,y)$. Support must hold there since a positive singleton cannot be exceptional. It would require a mark of real part $3/4$, impossible. This is the [grand_no_readout example](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXResidual.lean#L190-L200).
+2. Even with correct marks, the signature permits the statistic $(-1)^X u(0)$. Every $u_{j,N}(0)=1/B_j>0$, so no inner limit exists. Changing the statistic leaves all marks intact.
+
+These are tests of what follows from the signature, without assigning either example to the selected constant. Both identifications above remain outstanding for the actual selected family. The construction is a paper result with no new Lean declaration, worker receipt or axiom report.
+
+## 7. Check with off-axis and multiple zeros
+
+Use the repository's [pairedFactor](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHScope.lean#L63-L97) as a test of the hypotheses of §1. With $z=s-1/2$, multiply it by $G(s)=2^z$ to obtain
+
+$$
+\Lambda(s)=2^z(1-2^{1/4-z})(1-2^{-1/4-z})
+=2^z+2^{-z}-2^{1/4}-2^{-1/4}.
+$$
+
+Here $\ell_{2^k}=-(2^{3k/4}+2^{k/4})/k$ for $k\ge1$ and the remaining coefficients vanish. The function has exponential type and the required reflection. Mark its zeros, whose centers are $\pm1/4+2\pi i k/\log 2$ for $k\in\mathbb Z$, each simple. Thus (4) gives zero for every compact test and $A_j=0$. The full reading at $B=B_j$ is
+
+$$
+R_j=\frac{(\log 2)(2^B-2^{-B})}{2^B+2^{-B}-2^{1/4}-2^{-1/4}}.
+$$
+
+In (8) the pair with $k=0$ alone gives $B(R_j-A_j)\ge2B^2/(B^2-1/16)>2$. Omitting $2^z$ from the completion would remove $\log 2$ from the full reading while preserving every zero, breaking the normalization.
+
+Now multiply the completion and its factor $G$ by $z^2$. Normalization changes $H$ to $(z/c)^2 H(z)$. The double central zero adds $2\delta_0$ to $\nu$ and $2/B$ to each reading. Their gap stays unchanged. These examples test the construction and the independence of the upper bound. Neither example asserts membership in the selected or cuspidal family.
