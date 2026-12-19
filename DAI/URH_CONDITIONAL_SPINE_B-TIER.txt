@@ -1,0 +1,444 @@
+URH CONDITIONAL CLOSURE    |    B-TIER FORMAL SPINE
+19 December 2026           |    Supplement to revision 1
+
+Mode      B_TIER, supplemental native evidence
+Task      URH_CONDITIONAL_CLOSURE
+Parent    DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt
+Pin       562dd66ec4f3b24c505b659f146a087021e2ec35
+Family    U = TheEndOfRH.RHAxioms.selectedUniversal
+Target    TheEndOfRH.UNIVERSAL_RH U
+Root      Secondgen.Admission.OddURH.selected_b_tier_root
+Status    Conditional. All seven active WX suppliers remain open.
+
+1. The published route
+======================
+
+This supplement follows sections 2, 4, 6 and 11.6 of the parent register.
+It keeps the same U, the same marked-zero predicate and the seven original
+contracts. The root takes H-01 through H-07 in register order. For fixed
+H-01 through H-05, selected_iff_sparse_budgets proves
+
+    URH(U)   iff   H-06 and H-07.
+
+For each Grand object g and each motivic object m separately, the required
+upper bound is
+
+    for every J there is j >= J with  B_j (R_j - A_j) <= 1.
+
+The anchors and readouts may depend on the object. No positive density,
+common subsequence, motivic-to-Grand cover, or gamma expansion enters this
+equivalence. The imported compact character result handles both literal
+Dirichlet tags. The two Dedekind tags use the same literal continuation
+carrier. There is no new GRH or Master assumption.
+
+  WX-01  ZeroCover from selected general Hecke into Grand
+  WX-02  ZeroCover from literal Dedekind into selected general Hecke
+  WX-03  Containing finite-Hecke product, with the exact strip identity
+          and the zero readout into literal Dedekind
+  WX-04  AxisReadout for each Grand object
+  WX-05  AxisReadout for each motivic object
+  WX-06  Sparse upper bound for the Grand readouts
+  WX-07  Sparse upper bound for the motivic readouts
+
+The first three contracts form DownwardProviders selectedFamilies.
+Zero covers preserve the complex point. A cover in one direction lets
+the assertion about zeros descend in the opposite direction.
+
+2. Native counterparts for the five paper derivations
+======================================================
+
+BX-01   selected_split, selected_iff_sparse_budgets, selected_b_tier_root
+
+        A zero of the specified finite-Hecke factor makes the containing
+        product vanish at the same s. Apply zero_readout, then WX-02 and
+        WX-01. The eight tag cases give, in both directions,
+
+          (exists L, U.nontrivialZero L s)
+            iff CharacterZero s or (exists k, selectedExtra k s).
+
+        Here k ranges over Grand + motivic. Sum.elim joins the independent
+        readouts. Apply universal_iff_sparse_exhaustion to the exact split
+        and separate the two budgets again. The original paper route
+        permits arbitrary AxisReadout inputs.
+
+BX-02   universal_iff_nested_cutoffs
+
+        With an exact split, readouts, and T(k,j,N) -> A(k,j) as N grows
+        for each fixed k,j, the following is equivalent to the line law
+        for every fixed 0 < c <= 1.
+
+          For every k and J there exists j >= J such that
+          for every N0 there exists N >= N0 with
+          B(k,j) (R(k,j) - T(k,j,N)) <= c.
+
+        On the line the gap is zero, so convergence gives eventual
+        success at each fixed anchor. Conversely arbitrarily late
+        successes imply the limiting inequality at that anchor.
+        The selected application uses selected_split from BX-01.
+
+BX-03   arithmeticReadout
+
+        Supply GlobalPLSIAdapter, growing anchors, and the decomposition
+        at each anchor. Identify R with fullResolvent and A with
+        criticalResolvent pointwise. Substitution in movingReadout gives
+        all six AxisReadout fields. Both identifications remain explicit.
+
+BX-04   bx04_forward
+
+        An off-line mark must give a positive-abscissa atom of real mass
+        at least one in a fixed measure. Eventual kernel integrability
+        and eventual lower domination of the gap suffice. The growing
+        anchors eventually cross the threshold x + y^2/x. The scaled
+        integral then exceeds one, contradicting sparse success.
+        No support or reverse implication is used.
+
+BX-05   exhaustion_iff_urh
+
+        For the same U, compose AHVRPNT_EXHAUSTION_IFF_GLOBAL_PLSI and
+        PLSI_SPECTRAL_CONSERVATION_IFF_UNIVERSAL_RH. The family adapter,
+        extension and WeightedArithmeticReadout remain inputs. This
+        optional test uses one anchor per object.
+
+3. A stronger budget when both reflected atoms are available
+===========================================================
+
+Section 5.1 of the parent is sharp for AxisReadout. Its example has
+one unit atom at (1,0) and no atom at (-1,0). The same example cannot
+arise from a CenteredDivisor with the stated reflection and integer
+multiplicities. This difference matters for the arithmetic comparison.
+
+Suppose a marked zero is off the line. Set x = Re(s) - 1/2 and y = Im(s).
+The divisor contains the distinct points (x,y) and (-x,y), each with
+real mass at least one. For each fixed x != 0 the scaled contribution
+of one unit at (x,y) tends to one as B tends to infinity, since eventually
+
+    B K_B(x,y) = (1 + x/(B-x)) / (1 + (y/(B-x))^2).
+
+Add the two singleton integrals before passing to the limit. The kernel
+is nonnegative everywhere. The full scaled gap is therefore eventually
+greater than every fixed c < 2. This only uses a limit for two fixed
+points. It requires no limit under the full divisor integral.
+
+Consequently CenteredDivisor.iff_below_two proves, given growth,
+integrability and the exact gap identity,
+
+    all marked zeros lie on the line
+      iff there exists c < 2 with B_j (R_j - A_j) <= c
+          at arbitrarily large j.
+
+The reverse implication uses the two atoms. In the forward direction
+the original AxisReadout criterion already gives c = 1.
+
+The exact liminf consequence
+-----------------------------
+
+Write L for the liminf of B_j (R_j - A_j) in the extended reals. This
+convention allows unbounded sequences without an extra boundedness input.
+With the same fixed centered divisor and exact gap identity, Lean proves
+
+    CenteredDivisor.iff_liminf_lt_two
+      All marked zeros lie on the line iff L < 2.
+
+    CenteredDivisor.sparse_iff_liminf_le_one
+      The exact sparse bound at 1 holds iff L <= 1.
+
+    CenteredDivisor.sparse_of_one_add_error
+      A sparse upper bound of 1 + e_j, with e_j -> 0, recovers the
+      original sparse bound at 1. On a tail one may use c = 3/2.
+
+Combining this with the exact selected split, selected_iff_liminf gives
+
+    URH(U) iff L_k <= 1 for every Grand and every motivic object k.
+
+Here one supplies WX-01 through WX-03 and a CenteredDivisor per object
+with growing anchors, integrability and the full-minus-arithmetic gap
+identity. These data construct the six fields in WX-04 and WX-05.
+They still have to be realized for the actual objects.
+This formulation requires neither a motivic-to-Grand cover nor an
+AHVRPNT family extension. It does not assert an endpoint at L = 2.
+A general O(1/B) estimate with an unspecified constant remains insufficient.
+
+Transfer to the finite prime test
+---------------------------------
+
+At the odd anchors put B_j = 5/2 + 2j and use the test u_(j,N) of §4.
+Let Q_i(B) be the real logarithmic derivative of the completion factor
+H_i at B, and let P_i be the specified prime statistic. PairFactorBound
+has exactly the following order of choices for each object i.
+
+    There is c_i < 2 such that for every J there is j >= J
+    and one N such that for every X0 there is X >= X0 with
+
+         B_j (Q_i(B_j) - P_i(X,u_(j,N))) <= c_i.
+
+To see sufficiency, choose c_i < d_i < 2. The normalized Dirichlet series
+estimate Factorization.approx makes the scaled full-minus-factor error
+less than d_i - c_i on a tail. At a successful j, reconstruction at the
+chosen N passes the prime comparison to its compact integral. This is
+at most the critical resolvent. Addition gives a scaled full-minus-
+critical gap at most d_i at arbitrarily large j. Apply the pair argument.
+Necessity follows from OddReconstruction.iff_factor with its original
+c_i < 1 bound.
+
+    OddReconstruction.iff_pair_factor    One reconstructed object
+    selected_iff_pair_factors            Separate Grand and motivic tests
+    selected_urh_iff_gamma_pair          Same hypotheses as AXG-26
+    selected_urh_iff_xi_pair             Principal germ and remaining tests
+
+The first two use the given reconstructions' statistics. Arithmetic
+use still requires identification of those statistics. The last two
+use the selected Grand primeStatistic via an explicit equality and
+require a motivic-to-Grand cover. They are alternative routes. They
+do not change the active WX count. Under the same structural inputs,
+the old and new comparisons are logically equivalent. The new
+formulation tolerates more error in a direct upper estimate.
+
+4. What the existing principal AHVR theorem supplies
+===================================================
+
+For integers j,N >= 0 put
+
+    B_j = 5/2 + 2j,                       B_j + 1/2 = 3 + 2j,
+    w_N(t) = min(1, max(0, N + 1 - |t|)),
+    u_(j,N)(t) = w_N(t) B_j / (B_j^2 + t^2).
+
+P01   ahvrZeroTest_eq_oddTest
+       The DAI test for coordinate (k,0), shifted by 2r and cut off at
+       N, equals u_(k+r,N) as a compactly supported continuous function.
+       The Poisson width is 2r + 2k + 3 - 1/2. This calculation uses
+       derivative order zero only.
+
+P02   principalMomentPNT and principal_limit
+       Use the existing principal prime-moment theorem on u_(j,N).
+       At fixed j,N the actual weighted statistic P0(X,u_(j,N)) tends
+       to the principal zero statistic as X tends to infinity.
+
+P03   principal_window_limit and principal_response_limit
+       For fixed j let N increase. The zero statistic tends to the sum
+       over principal ordinates of B_j/(B_j^2 + t^2), counting each
+       occurrence. The AHVR trace identity identifies this sum with
+
+           R0(j) = Re characterResponse(1,3+2j).
+
+P04   principal_estimate
+       For every j and epsilon > 0 there is N such that for every
+       sufficiently large X,
+
+           B_j (R0(j) - P0(X,u_(j,N))) < epsilon.
+
+       Choose N using P03, then X using P02 with that same N.
+       This one-sided estimate is enough with epsilon = 1. No uniform
+       prime-cutoff rate, exchange of limits or growing jet order is used.
+
+The concrete principalMomentPNT supplies the PrincipalAHVRPNT component
+of ALT-G07 for this choice of statistic. It does not construct
+PrincipalAHVR, identify a selected principal index, or realize the family
+extension. The distinction between two readings is essential.
+
+  principal_critical_eq
+    Given the measure and zero-statistic matches in the extension and
+    the decomposition at anchor j, uniqueness of the support limit gives
+
+        criticalResolvent(D_i0,B_j) = R0(j).
+
+  principal_read_iff_line
+    Under the same data and the two-way marked-zero readout,
+
+        fullResolvent(D_i0,B_j) = R0(j)
+          iff the marked zeros at i0 lie on the critical line.
+
+    The difference of these two resolvents is exactly the off-axis
+    defect. Even the full equality at one anchor therefore carries the
+    principal line assertion. Reading it off the measure alone would be
+    circular.
+
+  XiGerm.read
+    It suffices to identify the actual principal completion locally,
+
+        F_i0(z) = c xi(z + 1/2) near z = 5/2,  c != 0.
+
+    Here xi is OverflowResidueRH.entireRiemannXi. The constant cancels
+    in the logarithmic derivative. Translation sends 5/2 to 3.
+    This is a sufficient analytic identification still to be supplied.
+
+With DownwardProviders, the additional motivic cover, GlobalPLSIAdapter,
+AHVRPNTFamilyExtension for principalMomentPNT, exact statistic equality,
+the decompositions at all odd anchors and a Factorization for each
+i different from i0, selected_urh_iff_anchor proves
+
+    URH(U) iff
+      fullResolvent(D_i0,5/2) = R0(0) and
+      every remaining Grand index satisfies FactorBound.
+
+With XiGerm at the first anchor, selected_urh_iff_xi removes the first
+conjunct. The pair version also allows c_i < 2 at all remaining indices.
+A generic Factorization can use the unit series. For genuine arithmetic
+content, identify the factor independently, as in the gamma alternative.
+No result here promotes a numerical odd-zeta relation to a test identity.
+
+5. The 13 entries of the existing RH-only package
+==================================================
+
+Given a BrauerOrderSupply, canonical_spine_iff proves
+
+    RHOnlyResults (canonicalFamily F) (canonicalData F)
+       iff AllDedekindContinuationsExist and UNIVERSAL_RH (canonicalFamily F).
+
+The implication back to continuation existence reads the Nonempty field
+of allFieldDedekind. The implication to Universal RH projects the universal
+field of the result. It never infers Universal RH from classical RH.
+
+  01  Universal              The root on this tagged family
+  02  Grand                  Restrict to the Grand tag
+  03  General Hecke          Restrict to the general Hecke tag
+  04  Represented Dedekind   Restrict to the literal continuation carrier
+  05  All-field Dedekind     Add continuation existence for every field
+  06  Galois Dedekind        Restrict 05 to Galois fields
+  07  Abelian Dedekind       Restrict 06 to abelian fields
+  08  Finite Hecke           Restrict to the finite Hecke tag
+  09  Finite-image Artin     Apply the signed Brauer order identity to 08
+  10  Dirichlet GRH          Restrict to the literal primitive tag
+  11  Character RH           Specialize 10 to each primitive character
+  12  Classical RH           Apply DIRICHLET_TO_RIEMANN to 10
+  13  Motivic RH             Restrict to the represented motivic tag
+
+The literal inclusion at 10 avoids a cyclotomic factorization hypothesis.
+In the earlier step that establishes the Universal root, the imported
+compact GRH theorem already handles both character tags. These uses are
+logically compatible. Entry 10 projects the family conclusion and gives
+no independent evidence for the imported theorem.
+
+Continuation existence and signed Brauer orders enter this larger
+package. They are absent from selected_b_tier_root. The extra entries
+are consequences under their own inputs and add no active WX contracts.
+
+6. Native work evidence and source index
+========================================
+
+Parent register
+  https://github.com/randogelist/attack-on-stokes/blob/562dd66ec4f3b24c505b659f146a087021e2ec35/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt
+
+Principal and RH-only package
+  bff187facc6e0f73506e9953e7141803dc7e8d54
+  +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHPrincipalSpine:leanArts
+  https://github.com/randogelist/test/actions/runs/50538292108/job/155940140326
+  https://github.com/randogelist/test/blob/8ec83bbc0c88a83d06af7f5bb1cac9412db41f51/requests/dai-anchors-btone-bff187facc-e01.json
+  18 final reports, of which 13 are S and 5 are D. These reports
+  overlap the final target below and must not be added to its total.
+
+First combined B-Tier target
+  fd038491c1922b854124af8c033975b683bed041
+  +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHBTier:leanArts
+  https://github.com/randogelist/test/actions/runs/50539408298/job/155943648123
+  https://github.com/randogelist/test/blob/391f4d4eac7652a9aec45350456db0049ee251a2/requests/dai-anchors-bxone-fd038491c1-e01.json
+  49 final reports, of which 34 are S and 15 are D. These reports
+  also overlap the final target.
+
+Final B-Tier target with the liminf equivalence
+  Repository     randogelist/attack-on-stokes
+  Source commit  3a4f06b7db8cba137c2b24844f8fe60a366a3c27
+  Build target   +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHBTier:leanArts
+  Worker         leaner-e-01, Leaner, slot 01
+  Request        dai-anchors-bxtwo-3a4f06b7db-e01
+  Controller     f4c6c8dba37a729961258e210a80d9f2316712c2
+  Completed      2026-12-19T21:09:15.412032+00:00
+  Build graph    Build completed successfully (9857 jobs).
+  Worker job     https://github.com/randogelist/test/actions/runs/50539835283/job/155944989425
+  Request file   https://github.com/randogelist/test/blob/f4c6c8dba37a729961258e210a80d9f2316712c2/requests/dai-anchors-bxtwo-3a4f06b7db-e01.json
+
+These are scoped native work passes. The graph count includes dependencies
+and cached work. No database admission or independent final certification
+is asserted. The printed dependencies do not discharge the hypotheses
+in the theorem types.
+
+Index of final reports
+  Namespace   Secondgen.Admission.OddURH
+  Base path   OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
+  Source      https://github.com/randogelist/attack-on-stokes/tree/3a4f06b7db8cba137c2b24844f8fe60a366a3c27/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY
+  S           propext, Classical.choice, Quot.sound
+  D           S plus TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA
+
+Each file and line refers to the source commit above. The target prints
+53 distinct declarations, 37 in S and 16 in D. No sorryAx occurs in
+these lists. RHAX00 fixes abstract family data. It does not construct
+the arithmetic realizations of the marked predicates.
+
+  S  finiteHecke_zero_cover                     URHBXSplit.lean:14
+  S  DownwardProviders.dedekind_cover           URHBXSplit.lean:28
+  S  DownwardProviders.finiteHecke_cover        URHBXSplit.lean:32
+  S  literal_character_zero_iff                 URHBXSplit.lean:36
+  D  selectedExtra                              URHBXSplit.lean:48
+  D  selected_split                             URHBXSplit.lean:54
+  D  selected_iff_sparse_budgets                URHBTier.lean:29
+  D  selected_b_tier_root                       URHBTier.lean:52
+  S  AxisReadout.eventual_cutoffs_of_line       URHBXCutoff.lean:21
+  S  AxisReadout.iff_cutoffs_threshold          URHBXCutoff.lean:35
+  S  AxisReadout.iff_nested_cutoffs             URHBXCutoff.lean:49
+  S  universal_iff_cutoffs_threshold            URHBXCutoff.lean:56
+  S  universal_iff_nested_cutoffs               URHBXCutoff.lean:70
+  S  arithmeticReadout                          URHBTier.lean:82
+  S  AxisReadout.toForward                      URHBXForward.lean:29
+  S  ForwardReadout.eventual_excess             URHBXForward.lean:39
+  S  bx04_forward                               URHBXForward.lean:50
+  S  exhaustion_iff_urh                         URHBTier.lean:92
+  S  scaled_axisKernel_tendsto                  URHPair.lean:25
+  S  CenteredDivisor.pair_excess                URHPair.lean:59
+  S  CenteredDivisor.iff_below_two              URHPair.lean:84
+  S  OddReconstruction.iff_pair_factor          URHPair.lean:158
+  S  CenteredDivisor.iff_liminf_lt_two          URHPair.lean:103
+  S  CenteredDivisor.sparse_iff_liminf_le_one   URHPair.lean:122
+  S  CenteredDivisor.sparse_of_one_add_error    URHPair.lean:136
+  D  selected_iff_liminf                        URHBTier.lean:68
+  D  selected_iff_pair_factors                  URHBTier.lean:100
+  D  selected_urh_iff_gamma_pair                URHBTier.lean:113
+  D  selected_urh_iff_xi_pair                   URHBTier.lean:131
+  S  principal_critical_eq                      URHXi.lean:28
+  S  principal_read_iff_line                    URHXi.lean:38
+  S  XiGerm.read                                URHXi.lean:58
+  D  selected_urh_iff_anchor                    URHXi.lean:77
+  D  selected_urh_iff_xi                        URHXi.lean:111
+  D  selected_spine_iff_xi                      URHXi.lean:126
+  S  ahvrKernel_eq_oddWeight                    URHPrincipal.lean:22
+  S  ahvrZeroTest_eq_oddTest                    URHPrincipal.lean:32
+  S  principalMomentPNT                         URHPrincipal.lean:43
+  S  principal_limit                            URHPrincipal.lean:53
+  S  principal_ordinates                        URHPrincipal.lean:58
+  S  principal_window_limit                     URHPrincipal.lean:64
+  S  principal_response_limit                   URHPrincipalSpine.lean:26
+  S  principal_estimate                         URHPrincipalSpine.lean:42
+  S  principal_prime_bound                      URHPrincipalSpine.lean:61
+  S  literal_all_iff_exists                     URHSpine.lean:23
+  S  canonical_spine                            URHSpine.lean:34
+  S  canonical_spine_iff                        URHSpine.lean:63
+  S  canonical_iff_gamma                        URHGamma.lean:77
+  D  selected_urh_iff_gamma                     URHGamma.lean:97
+  D  selected_spine_iff_primes                  URHSpine.lean:74
+  D  selected_spine_of_factors                  URHSpine.lean:83
+  D  selected_spine_iff_gamma                   URHSpine.lean:98
+  D  selected_spine_iff_other_factors           URHPrincipalSpine.lean:73
+
+Additional source map
+  URHBTier.lean
+  URHBXSplit.lean
+  URHBXCutoff.lean
+  URHBXForward.lean
+  URHPair.lean
+  URHXi.lean
+  URHPrincipal.lean
+  URHSpine.lean
+  URHPrincipalSpine.lean
+  URHMovingAnchor.lean
+  URHDivisor.lean
+  URHReadout.lean
+  URHPrimeTest.lean
+  URHFactorTest.lean
+  URHGamma.lean
+  secondgen/PreLean/Spine/Admission/PAHVRSpectral.lean
+  secondgen/PreLean/Spine/Admission/PAHVRTrace.lean
+  secondgen/PreLean/Spine/Admission/PAHVRWindow.lean
+  The_end_of_rh/TheEndOfRH/RHOnly.lean
+  The_end_of_rh/UniversalRH/AxiomaticContext.lean
+  langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean
+  DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt
+
+Remaining active WX endpoints   7
