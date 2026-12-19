@@ -16,8 +16,8 @@ WX-I06 under additional Cayley and normalization matches.
 
 The independent bound and actual selected data remain open.
 The paper proof in sections 2–4 has no Lean verification. The separate
-PreLean source prepares the conditional roots, transfer and energy
-reductions. No new native receipt is claimed.
+conditional roots, transfer and energy reductions passed on Worker 1
+at ebd1aeb698. See DAI/URH_WX06_PRELEAN_PREFIX.txt for the receipt.
 
 https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX06_PRELEAN.md
 https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX06_PRELEAN_PREFIX.txt

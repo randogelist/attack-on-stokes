@@ -1,7 +1,7 @@
 URH   /   WX-06 and WX-I06   /   Grand PreLean prefix
 ======================================================
 
-Status    Prepared Lean source. Both supplier tasks remain open.
+Status    Native work pass at ebd1aeb698. Both supplier tasks remain open.
 Scope     Revision 4 of DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, §§27–31
 Register  7a248894a0f8f9510a6cdbe0f7adc6efd41dff05
 WX-04     f57c96ae7f8fc21119781e9c776a0c511d9eca27
@@ -170,16 +170,20 @@ Source order and verification
   7  URHWX06Check      retained root, type probes and axiom probes
 
 Stages 3–4 and 5–6 branch from stage 2. Stage 7 imports both branches.
-The existing package glob covers all seven files. No target defaults
-or worker requests change. The future scoped target in OZDI_asym is
+The existing package glob covers all seven files. Worker 1 built the
+following target in OZDI_asym with Lean 4.33.0 and exit code 0.
 
   +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX06Check:leanArts
 
-Static checks covered local import order, retained argument text, h6,
-and probe coverage for 32 theorems and two package constructors. The
-16 #check and 34 #print axioms commands are unexecuted. Before claiming
-a Lean result, record the exact revision, native exit status, receipt,
-types and axiom reports. Check explicit arguments independently.
+Source   ebd1aeb6989aa3caf5705fa77cee1a7af20530ef
+Request  dai-anchors-wx06check-ebd1aeb698-e01
+Receipt  https://github.com/randogelist/test/actions/runs/50551756400/job/155982267640
+
+The check ran 16 type probes and 34 axiom reports. All reports list
+propext, Classical.choice and Quot.sound. The six selected_* declarations
+and five GrandImage declarations also list RHAX00_FAMILY_DATA.
+The selected roots still take their transfer and estimate hypotheses.
+The moving-cutoff limit on paper is outside this target.
 
 The next mathematical deliverable is an actual selected Grand model
 and transfer, its continuation data and the residual estimate, or an

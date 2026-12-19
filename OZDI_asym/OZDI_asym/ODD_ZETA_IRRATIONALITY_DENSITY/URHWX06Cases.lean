@@ -43,7 +43,7 @@ theorem budget_of_character_germ (W : AxisReadout Z B R A) (h : CharacterGerm Z)
   apply W.sparse_iff_no_right.mpr
   intro s hs hp
   have back : PoissonLelong.center s + 1/2 = s := by
-    apply Complex.ext <;> norm_num [PoissonLelong.center] <;> ring
+    apply Complex.ext <;> norm_num [PoissonLelong.center]
   have ev := congrFun eq (PoissonLelong.center s)
   change F (PoissonLelong.center s) =
     c * AHVR.Character.completion χ (PoissonLelong.center s + 1/2) at ev
