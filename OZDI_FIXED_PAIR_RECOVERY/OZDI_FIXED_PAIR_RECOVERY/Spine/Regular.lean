@@ -50,22 +50,22 @@ theorem regular (k : ℕ) (U V P : Polynomial ℂ) (l : ℂ) :
     have df : DifferentiableAt ℂ (fun w : ℂ => 2 * (k : ℂ) + 1 - w) z := by fun_prop
     have dg : DifferentiableAt ℂ (fun w : ℂ => -(2 * (k : ℂ)) + w) z := by fun_prop
     exact ⟨((differentiableAt_riemannZeta h₁).comp z df).add (U.differentiableAt),
-      (((differentiableAt_riemannZeta h₂).comp z dg).div (differentiableAt_id z) hz.1).add
+      (((differentiableAt_riemannZeta h₂).comp z dg).div (differentiableAt_id (𝕜 := ℂ) (x := z)) hz.1).add
         (V.differentiableAt)⟩
   have hneg (z : ℂ) (hz : z ∉ singular k) : -z ∉ singular k := by
-    simp only [singular, Finset.mem_insert, Finset.mem_singleton, not_or, neg_eq_zero,
+    simp only [singular, Finset.mem_insert, Finset.mem_singleton, not_or, neg_zero,
       neg_inj, neg_eq_iff_eq_neg, neg_neg] at hz ⊢
     tauto
   constructor
   · intro z hz
     have hm := (hp z hz).2
-    have hn := (hp (-z) (hneg z hz)).2.comp z (differentiableAt_id z).neg
+    have hn := (hp (-z) (hneg z hz)).2.comp z (differentiableAt_id (𝕜 := ℂ) (x := z)).neg
     have h₀ : DifferentiableAt ℂ (fun w : ℂ => l * (w / 2)) z := by fun_prop
     have h₃ : DifferentiableAt ℂ (fun w : ℂ => Complex.cos (w / 2 * l)) z := by fun_prop
     exact ((h₀.mul (hm.mul hn)).mul h₃).differentiableWithinAt
   · intro z hz
     have hm := (hp z hz).1
-    have hn := (hp (-z) (hneg z hz)).1.comp z (differentiableAt_id z).neg
+    have hn := (hp (-z) (hneg z hz)).1.comp z (differentiableAt_id (𝕜 := ℂ) (x := z)).neg
     have h₃ : DifferentiableAt ℂ (fun w : ℂ => Complex.sin (w / 2 * l)) z := by fun_prop
     exact ((((P.differentiableAt).mul hm).mul hn).mul h₃).differentiableWithinAt
 

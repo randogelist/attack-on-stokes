@@ -31,7 +31,8 @@ theorem odd_samples_zero (σ : ℂ ≃+* ℂ) (L R : ℕ → ℂ)
   have hs : Complex.sin (((m : ℂ) + 1 / 2) * σ (Real.pi : ℂ)) ≠ 0 := by
     intro he
     have ht := Complex.sin_sq_add_cos_sq (((m : ℂ) + 1 / 2) * σ (Real.pi : ℂ))
-    simp [he, hz] at ht
+    rw [he, hz] at ht
+    norm_num at ht
   rw [hz, mul_zero] at hm
   exact (mul_eq_zero.mp hm.symm).resolve_right hs
 
