@@ -37,3 +37,8 @@ globs = ["OZDI_asym.DensityOne", "OZDI_asym.DensityOne.+"]
 name = "OZDIAsymFixedOdd"
 roots = []
 globs = ["OZDI_asym.FixedOdd", "OZDI_asym.FixedOdd.+"]
+
+[[lean_lib]]
+name = "OZDIAsymFixedOrderZero"
+roots = []
+globs = ["OZDI_asym.FixedOrderZero", "OZDI_asym.FixedOrderZero.+"]
