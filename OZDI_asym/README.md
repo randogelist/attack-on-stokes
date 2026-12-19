@@ -70,6 +70,65 @@ The [polynomial argument](OZDI_asym/ZETA_FRONTIER_ODD_SPECIALISATION/Spine/Polyn
 
 The Lean 4.33.0 work check on `leaner-e-01` reports only `propext`, `Classical.choice` and `Quot.sound` for all six printed declarations. Independent final certification is separate.
 
+## ODD_ZETA_IRRATIONALITY_DENSITY · A height bound and its density consequence
+
+For $j\ge 1$ let $x_j=\zeta(2j+3)-1$. Thus the first value is $\zeta(5)-1$.
+Write $I(N)$ for the number of irrational $x_j$ with $1\le j\le N$.
+The [centered-value identity](OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/Spine/Series.lean) identifies the real number used in Lean with the full complex difference. Subtracting one preserves irrationality. For a nonzero polynomial
+$P\in\mathbb Z[X]$, write $H(P)=\max_i |[X^i]P|$ and let $E(P,N)$ count the
+**rational** $x_j$ in this interval for which $P(x_j)\ne0$.
+
+**Unconditional bounds.** If $P$ vanishes at a set $J$ of $h$ distinct sites, the [Lean statements](OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/main.lean) give the first inequality below. The second holds for every $P\ne0$ and every $N$.
+
+$$
+H(P)>2^{h^2+4h-1},\qquad
+N+2<I(N)+E(P,N)+\sqrt{\log_2 H(P)+5}.
+$$
+
+There is no degree bound and the indices can have gaps. The proof follows
+[BX-02](../DAI/OZDI_KING_Local_Heights_B-TIER.txt).
+After removing the initial power of $X$, the remaining constant term has magnitude at least one.
+[Successive division](OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/Spine/Division.lean) by $X-x_j$
+gives $H(P)\ge\prod_{j\in J}(1-x_j)/x_j$.
+The [individual factors](OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/Spine/Factors.lean) satisfy
+
+$$
+\frac{1-x_j}{x_j}\ge 2^{2j+3}
+\left(1-\frac{11}{40}\left(\frac49\right)^{j-1}\right).
+$$
+
+The losses sum to at most $99/200$. Hence the [finite product](OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/Spine/Product.lean)
+retains more than half of $2^{h^2+4h}$, since the $i$-th positive index is at least $i$.
+Take $J$ to be the covered rational sites, so
+$h=N-I(N)-E(P,N)$, and complete the square.
+
+**Conditional density transfer.** Suppose $P_N\ne0$ misses $E(P_N,N)=o(N)$
+rational sites. If the normalized logarithmic heights are bounded above, then
+
+$$
+\liminf_{N\to\infty}\frac{I(N)}{N}
+\ \ge\ 1-\sqrt{\limsup_{N\to\infty}\frac{\log_2 H(P_N)}{N^2}}.
+$$
+
+For example, an upper limit of $1/4$ would give a lower density at least $1/2$.
+With $\log_2 H(P_N)=o(N^2)$ and the same coverage assumption, $I(N)/N\to1$.
+The [count](OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/Spine/Counting.lean)
+and [limit argument](OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/Spine/Limits.lean)
+leave the construction of such polynomials open.
+
+The public names below are in `Secondgen.Admission`.
+
+| Lean theorem | Statement |
+|---|---|
+| `ODD_ZETA_HEIGHT_OBSTRUCTION` | Strict height bound at any finite set of positive indices |
+| `ODD_ZETA_IRRATIONALITY_FINITE` | Finite inequality with the exact missed count |
+| `ODD_ZETA_IRRATIONALITY_DENSITY` | Lower natural density with a finite normalized height limit superior |
+| `ODD_ZETA_IRRATIONALITY_DENSITY_ONE` | Convergence to one with subquadratic logarithmic height |
+
+[Source `47ca9c0a03`](https://github.com/randogelist/attack-on-stokes/tree/47ca9c0a03e25fa8018e85101451b134ac46af9e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY) · [Immutable request](https://github.com/randogelist/test/blob/6d0cd50ea9ffc37d6a7dd0aea9581ad76986da95/requests/odd-zeta-irrat-density-47ca9c0a03-e01.json) · [Native build exit 0](https://github.com/randogelist/test/actions/runs/50511313423/job/155856117963)
+
+The Lean 4.33.0 work check on `leaner-e-01` reports only `propext`, `Classical.choice` and `Quot.sound` for the centered-value identity and the four public theorems. Independent final certification is separate.
+
 ## Density one for growing tests
 
 The [paper proof](../DAI/OZDI_Density_One.md) gives a single set of shifts of density one. At each good shift $r$, all nonzero integer polynomials in the square of jets with labels and total degree at most $d_r=\lfloor\sqrt{\log\log r}\rfloor$ and height at most $\exp(r/\log r)$ pass a strict lower bound. The number of exceptions through $N$ is $O_\varepsilon(N^\varepsilon)$ for every $\varepsilon>0$.
@@ -93,6 +152,7 @@ The archive adds a single sibling directory to [the pinned project tree](https:/
 | Optional module target | `+OZDI_asym.DensityOne.SeparatedDensity:leanArts` |
 | Optional module target | `+OZDI_asym.ZETA_FRONTIER.main:leanArts` |
 | Optional module target | `+OZDI_asym.ZETA_FRONTIER_ODD_SPECIALISATION.main:leanArts` |
+| Optional module target | `+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.main:leanArts` |
 | Default library | `OZDIAsymCore` |
 | Source baseline | `a4f8c9c8eb8955ba45bf17e37a307bed1b13e839` |
 
