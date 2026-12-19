@@ -4813,8 +4813,9 @@ Required contract:
 Available composition:
   Direct cover, or heckeCoverOfCompletion G matchL on the actual selected family.
   DAI/URH_WX01_PRELEAN.md indexes the WX01 endpoints. selected_local_cover uses only the chosen completions. selected_hecke_cover derives matchL from gamma expansions and cofinal odd matches.
-  Pre-Lean continuation in URHWXHeckeTwist and URHWXHeckeLog. WX01.log_cover uses finite logarithmic derivative comparisons. WX01.selected_log_cover separates translated primitive characters from the remaining selected cases.
+  WX01.log_cover uses finite logarithmic derivative comparisons. WX01.selected_log_cover separates translated primitive characters from the remaining selected cases.
   WX01.selected_providers G liftL h2 h3 uses GammaLift with the odd test of BX-16. With the same G, BX-15 also gives an exact grid criterion without a fixed g for every zero of L.
+  Pre-Lean BX-16 in URHWXHeckeSamples and URHWXHeckeShared. WX01.selected_finite_cover G S uses (35.1) for each lift. WX01.selected_finite_local_cover uses (35.1) with local lifts and their one-way strip readout.
 Dependencies: RI-03, RI-04, BX-15, BX-16, J-01, J-27
 Remaining gap:
   Identify actual Grand witnesses at the original points. The shared-adapter route needs G and lifts. The mixed route needs PrimitiveLogImages and a LogLift for every selected object with a zero outside the translated marks.
@@ -4829,6 +4830,7 @@ Required contract:
 Available composition:
   literalCoverOfTrivialValues triv, or direct inclusion of trivialHeckeSector marks using literalCover_iff_trivialSector.
   BX-15 gives the exact fixed finite-list criterion (34.2) on every box. Section 35 gives an alternative using a product of the standards already supplied for h1.
+  Pre-Lean WX01.product_test_iff relates the ideal-count test to the strip product identity. S.hecke_of_products h requires h : S.Products for the same lifts as WX-I01.
   DAI/URH_WX02_PRELEAN.md sections 4–6 give an equivalent contour test on paper and index WX02.selected_providers for the conditional Euler construction.
 Dependencies: RI-03, RI-04, RI-05, BX-15, BX-16, J-03, J-05
 Remaining gap:
@@ -5295,6 +5297,10 @@ STRENGTH_BX_RECORD BX-16
 Title: A single finite Dirichlet sum per mesh for the odd matching field
 Status: Complete conditional paper equivalence
 Dependencies: J-01, J-02, J-04, J-24, J-25
+
+Source update. DAI/URH_WX01_PRELEAN.md indexes the uncompiled finite
+tests, both directions of the product comparison and the joint use of
+h1 and h2. The earlier Hecke worker receipts do not cover these modules.
 
 Fix the two coefficient sequences a,b before any sample is taken.
 Assume absolute convergence at some common real sigma. Set

@@ -1,10 +1,11 @@
 # WX-01 / WX-I01 · Hecke zeros at the same Grand point
 
-**WX-01 remains open for the selected family.** The original conditional
-cover has a native receipt. The twist and logarithmic derivative extensions
-are pre-Lean source.
+**WX-01 remains open for the selected family.** The original cover and
+the logarithmic derivative route have [revision-specific receipts](URH_WX_NATIVE.md).
+The [finite coefficient tests](#finite-coefficient-tests-for-wx-01-and-wx-02)
+are uncompiled pre-Lean source.
 The [task](URH_WX_TASKS/WX-01_Hecke_to_Grand.txt) and
-[revision 4, §31](https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4759-L4769)
+[revision 5, §31](https://github.com/randogelist/attack-on-stokes/blob/6e0f87d96d5f6ff36fbdad0942490c03128d2d21/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4806-L4820)
 require the same type. Write `F` for
 [`TheEndOfRH.RHAxioms.selectedFamilies`](../The_end_of_rh/UniversalRH/AxiomaticContext.lean#L11-L17).
 
@@ -13,7 +14,7 @@ ZeroCover F.hecke.marked (grandMarked F.grand)
 ```
 
 The [original endpoints](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHecke.lean)
-and [new comparisons](#matching-logarithmic-derivatives) share the namespace
+and [logarithmic derivative comparisons](#matching-logarithmic-derivatives) share the namespace
 `Secondgen.Admission.OddURH.WX01`. Each row gives a sufficient construction
 of this argument.
 
@@ -24,6 +25,8 @@ of this argument.
 | `degree_one_cover E C realize` with `H := F.hecke` and `F := F.grand` | A degree-one arithmetic realization with the stated Euler factors, `ExactAutomorphicCoverage` and forward `HistoricalFamilyCoverage` into the selected Grand family. |
 | `log_cover` at the selected families | A finite Grand logarithmic derivative comparison for each selected Hecke object. |
 | `selected_log_cover prim other` | Comparisons for [translated primitive characters](#twisted-characters-and-the-remaining-points) and for the selected objects with zeros outside those marks. |
+| `selected_finite_local_cover realize` | A chosen Grand datum, an entire centered function with one-way mark readout and a `FiniteGammaLift`. |
+| `selected_finite_cover G S` | The shared adapter and chosen lifts with finite coefficient tests at arbitrarily large indices. |
 
 ## From a selected object to a witness
 
@@ -111,9 +114,87 @@ same $\rho$.
 [`selected_b_tier_root`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean#L52-L62),
 retaining `h2` through `h7`.
 
+## Finite coefficient tests for WX-01 and WX-02
+
+**Pre-Lean source for [BX-16, §35](https://github.com/randogelist/attack-on-stokes/blob/6e0f87d96d5f6ff36fbdad0942490c03128d2d21/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L5289-L5342).**
+[URHWXHeckeSamples](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeSamples.lean)
+compares two fixed coefficient sequences $a,b$. Write $f=a-b$, assume
+absolute convergence of the difference series somewhere and put
+
+$$
+x_N=3+2N,\qquad D_N=\sum_{n=1}^N \frac{f(n)}{n^{x_N}}.
+$$
+
+`FiniteSample.passes_iff` and `FiniteSample.liminf_iff` give the proposed
+equivalences
+
+$$
+\begin{aligned}
+(\forall n\ge1,\ a(n)=b(n))
+&\iff \|D_N\|\le (N+1)^{-x_N}\quad\text{for arbitrarily large }N\\
+&\iff \liminf_{N\to\infty}\|D_N\|^{1/x_N}=0 .
+\end{aligned}
+$$
+
+If $k$ is the first positive index with $f(k)\ne0$, multiply by $k^{x_N}$.
+The term at $k$ eventually equals $f(k)$ and each later term tends to
+zero. Choose an integer $p>0$ to the right of a convergence point.
+Once $x_N\ge p$, the rescaled terms for $n\ge k$ are bounded by the
+summable sequence $\|f(n)\|(k/n)^p$. Earlier terms vanish.
+[Dominated convergence for series](../LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Analysis/Normed/Group/Tannery.lean#L40-L45)
+gives $k^{x_N}D_N\to f(k)$ and hence $\|D_N\|^{1/x_N}\to1/k$.
+The bound would force the roots to be at most $1/(N+1)$ along unbounded indices.
+If all positive coefficients agree, every finite sum vanishes.
+
+`FiniteSample.passes_of_error` accepts estimates $y_N$ when both
+$\|y_N-D_N\|\le e_N$ and $\|y_N\|+e_N\le(N+1)^{-x_N}$ hold at the
+same arbitrarily large positive indices. A bounded list of successes
+cannot certify equality. A first difference beyond that list is invisible.
+
+**WX-01.** Take $a$ from the chosen Grand gamma expansion and $b$ from the
+standard Dirichlet series of $V_L$. `finite_iff_odd` converts the test to
+and from `OddMatch`. The expansion converges somewhere and the standard
+series converges on $\Re s>1$, so a common convergence point exists.
+`finite_lift_iff` preserves the original function and centered datum.
+[URHWXHeckeShared](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeShared.lean)
+offers two ways to supply `h1`. Both require the finite tests and
+the other lift data. The local version needs the chosen entire functions
+and their one-way strip readout. The shared version uses `G` and a
+single `SampledLifts` choice `S` for all $L$.
+
+**WX-02 from the same standards.** For each represented field $K$ take a
+fixed nonempty list $L_1,\dots,L_m$ of general Hecke objects. Compare
+the ideal-counting coefficients $c_K(n)$ to the Dirichlet convolution
+$b_{L_1}*\cdots*b_{L_m}$ by the same finite test. `product_test_iff`
+relates that test in both directions to
+
+$$
+D_K(s)=\prod_{i=1}^{m} V_{L_i}(s)\qquad(0<\Re s<1),
+$$
+
+where $D_K$ is the supplied Dedekind continuation. The nonzero residue
+provides a convergence point for the ideal series. Multiply the standard
+series on $\Re s>1$ by [Dirichlet convolution](../LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/LSeries/Convolution.lean#L142-L149).
+Analytic uniqueness on the plane with $1$ and the finitely many possible
+boundary poles removed identifies the product on the strip. Conversely,
+continue the identity back to the right and use coefficient uniqueness.
+
+At a zero of $D_K$, some $V_{L_i}$ vanishes. Multiplication by its omitted
+Euler factors gives a marked zero of $L_i$ at that very point. The extra
+hypothesis `h : S.Products` supplies these field lists and their tests.
+It is independent of the finite-Hecke product `h3`.
+
+| Application | Result |
+|---|---|
+| `WX01.selected_finite_cover G S` | `h1` using only the individual tests |
+| `S.hecke_of_products h` | `h2` from the extra convolution tests |
+| `WX01.selected_finite_dedekind_cover G S h` | The same-point composite by `ZeroCover.trans` |
+| `WX01.selected_finite_providers G S h h3` | The image route's `DownwardProviders` |
+| `WX01.selected_finite_root G S h h3 h4 h5 h6 h7` | The conditional readout root |
+
 ## Twisted characters and the remaining points
 
-**Pre-Lean source.** [URHWXHeckeTwist](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeTwist.lean)
+[URHWXHeckeTwist](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeTwist.lean)
 constructs a separate strip family of $T=(N,\chi,t)$ with $N>0$, any
 Dirichlet character modulo $N$ and $t\in\mathbb R$. Write $v=s+it$ and
 $d=(q,\psi)$ for its primitive character at $q=\operatorname{cond}\chi$.
@@ -154,7 +235,7 @@ primitive Dirichlet zero. This uses no line law.
 
 ## Matching logarithmic derivatives
 
-**Pre-Lean source.** [URHWXHeckeLog](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeLog.lean)
+[URHWXHeckeLog](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeLog.lean)
 also works for general strip families. For one $L$, let $V$ agree with its
 value on the strip. Choose finitely many actual Grand data $g_i$ and
 entire functions $W_i$ with $W_i(s)=0$ implying the mark of $g_i$ at
@@ -228,3 +309,10 @@ built `URHWXHeckeLog` and its import `URHWXHeckeTwist` at
 Of the 24 reports, 19 list the three standard axioms. The five selected
 applications also use `RHAX00_FAMILY_DATA`. The Grand comparisons for
 primitive twists and the remaining selected objects are still inputs.
+
+**BX-16 source only.** The target
+`OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXHeckeShared` imports
+`URHWXHeckeSamples` and builds on the original conditional Hecke route.
+Neither new module has a worker receipt or axiom output here. The selected
+Grand data, the arithmetic descriptions of the Hecke objects and the
+unbounded sample estimates remain to be supplied.

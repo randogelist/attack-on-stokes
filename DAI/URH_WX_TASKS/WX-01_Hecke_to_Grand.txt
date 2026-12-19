@@ -18,17 +18,26 @@ full readout and its upper bound are unnecessary for this cover.
 Work to do
 ----------
 
-The same contract is WX-I01 in revision 4. URHWXHecke.lean gives
+The same contract is WX-I01 in revisions 4 and 5. URHWXHecke.lean gives
 WX01.selected_local_cover and, with a shared Grand adapter,
 WX01.selected_hecke_cover. WX01.selected_root supplies the latter to h1.
 The original conditional check at 02631ab4e3 is in DAI/URH_WX_NATIVE.md.
 
-Pre-Lean continuation in URHWXHeckeTwist.lean and URHWXHeckeLog.lean
+The continuation in URHWXHeckeTwist.lean and URHWXHeckeLog.lean
 reduces all imaginary translates of Dirichlet characters to their
 primitive completions. WX01.selected_log_cover needs Grand comparisons
 for those completions and for selected objects having any zero outside
 their marks. WX01.selected_log_root supplies this result to h1. The
-selected realization remains open in each route.
+selected realization remains open in each route. The earlier conditional
+check at 0c3db3382b is in DAI/URH_WX_NATIVE.md.
+
+Pre-Lean BX-16 in URHWXHeckeSamples.lean and URHWXHeckeShared.lean
+replaces OddMatch with (35.1) for the same fixed coefficient sequences.
+WX01.selected_finite_cover G S supplies h1 from the shared adapter and
+the individual tests. WX01.selected_finite_local_cover uses the tests
+with local lifts and their one-way strip readout. The extra ideal-count
+tests S.Products supply h2 for WX01.selected_finite_dedekind_cover.
+These tests require arbitrarily large successful indices.
 https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX01_PRELEAN.md
 
 [ ] Start with an arbitrary L : F.hecke.Object. Identify the arithmetic
