@@ -17,6 +17,9 @@ import OZDI_asym.DensityOne.Detection
 import OZDI_asym.DensityOne.PrimeSamples
 import OZDI_asym.DensityOne.Lagrange
 import OZDI_asym.DensityOne.ReverseStep
+import OZDI_asym.DensityOne.ExpRecover
+import OZDI_asym.DensityOne.JetProjection
+import OZDI_asym.DensityOne.PrimeInverse
 import OZDI_asym.DensityOne.Gap
 import OZDI_asym.DensityOne.Separation
 import OZDI_asym.DensityOne.HeightFree
@@ -26,8 +29,8 @@ import OZDI_asym.DensityOne.HeightFree
 
 Optional target +OZDI_asym.DensityOne:leanArts.
 See DAI/OZDI_Density_One.md, equations (1), (2), (9) and (10).
-The shell cost is proved. Finite coefficient detection is the input
-to the last reduction. See the register for native build evidence.
+The moving box uses the explicit shell cost and prime interpolation.
+The interval variant retains its separate block hypothesis.
 -/
 
 noncomputable section
@@ -180,6 +183,21 @@ coefficients remains. All row estimates and the cost are derived here. -/
 theorem OZDI_Density_One_of_detection
     (h : ∀ᶠ i : ℕ in atTop, Detect i) : Statement :=
   OZDI_Density_One_of_envelope (eventual_rows h)
+
+/-- Simultaneous density one for the full growing integer test box.
+Both the quantitative coefficient estimate and the shell cost are internal. -/
+theorem OZDI_Density_One_unconditional : Statement :=
+  OZDI_Density_One_of_detection (detect_of_prime_bound eventual_prime_bound)
+
+/-- The same good sites work for every positive tolerance. -/
+theorem OZDI_Density_One_one_sub_delta (δ : ℝ) (hδ : 0 < δ) :
+    ∀ᶠ N : ℕ in atTop, (1 - δ) * (N : ℝ) < (goodCount N : ℝ) := by
+  have h := OZDI_Density_One_unconditional.2.1
+  filter_upwards [h.eventually (lt_mem_nhds (show (1 : ℝ) - δ < 1 by linarith)),
+    eventually_gt_atTop (0 : ℕ)] with N hp hN
+  exact (lt_div_iff₀ (Nat.cast_pos.mpr hN : 0 < (N : ℝ))).mp hp
+
+#print axioms OZDI_Density_One_unconditional
 
 /-- Equation (9) uses the interval length to fix the tests for every start. -/
 theorem OZDI_Density_One_uniform (inputs : IntervalInputs) :
