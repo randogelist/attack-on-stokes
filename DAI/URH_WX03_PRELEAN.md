@@ -11,12 +11,16 @@ family data alone cannot imply H-03.
 The [WX-03 task](URH_WX_TASKS/WX-03_Finite_Hecke_Product.txt) and
 [WX-I03 in revision 4](https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4785-L4796)
 require the [same product](https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4852-L4854).
-The source references below were inspected at `7a24889`.
-The [PreLean guide](URH_WX03_PRELEAN_PREFIX.txt) maps this argument to
-five modules. The [check module](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Check.lean)
+The original source references in Sections 1–6 were inspected at `7a24889`.
+The [PreLean guide](URH_WX03_PRELEAN_PREFIX.txt) distinguishes two targets.
+The original [check module](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Check.lean)
 uses `mixedProduct` in both routes under `MixedSupply`. Section 3 goes
 beyond the source, which tests a specified field given its arithmetic
 data. [Worker 1](https://github.com/randogelist/test/actions/runs/50552969899/job/155986055576) built the five modules at `94bebf100d` with exit code 0.
+
+**Section 7 adds uncompiled source.** The [cyclotomic target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03RationalCheck.lean)
+derives the product for complete Dirichlet levels. It separates the literal
+product and pointwise cover applications of [revision 5](URH_CONDITIONAL_CLOSURE_B-TIER.txt).
 
 ## 1. What must be constructed
 
@@ -366,3 +370,89 @@ unspecified family for companions is a separate existence problem.
 Without labels the exact residual predicate is the one in Section 1.
 [`RHAX04_CLASS_FIELD_PRODUCT`](../The_end_of_rh/FiniteHeckeGRH/Axioms.lean#L11-L14)
 already assumes the requested record and is unused here.
+
+## 7. A complete Dirichlet level gives a literal product
+
+Fix an integer $n\ge1$. Write $X_n$ for all complex Dirichlet characters
+modulo $n$, $\chi^\ast$ for the primitive character inducing $\chi$ and
+$K=\mathbb Q(\zeta_n)$. There is an explicit choice of field and list,
+with repetitions allowed among the selected representatives. On $\Re s>1$,
+
+$$
+\zeta_K(s)=\prod_{\chi\in X_n}L(s,\chi^\ast).
+$$
+
+The [cyclotomic construction](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Cyclotomic.lean)
+uses the right side to define a continuation off 1. The proof below also
+covers $n=1$, powers of 2 and levels with noncyclic unit group.
+
+### Characters at a rational prime
+
+Fix $p$, put $m=n/p^{v_p(n)}$ and $T=p^{-s}$. A character contributes
+a nontrivial local factor precisely when $p$ does not divide its conductor.
+Its conductor then divides $m$. Raising the level from $m$ to $n$ is
+injective and its image is exactly this set of characters. For a lift of
+$\psi\in X_m$ the primitive value at $p$ is $\psi(p)$. All other factors
+are 1. This is the reindexing in [`remove_p_part`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Characters.lean).
+
+Let $r$ be the order of $p$ in $(\mathbb Z/m\mathbb Z)^\times$, with
+$r=1$ for $m=1$. The image of $\psi\mapsto\psi(p)$ is a finite cyclic
+subgroup of $\mathbb C^\times$. If it has order $b$, every $\psi$ takes
+$p^b$ to 1. Character separation gives $p^b=1$ modulo $m$, hence $r\mid b$.
+Conversely every image element has $r$th power 1, so $b\mid r$.
+Each value occurs $g=\varphi(m)/r$ times by the kernel count. Thus
+
+$$
+\prod_{\chi\in X_n}(1-\chi^\ast(p)T)^{-1}
+=\prod_{\psi\in X_m}(1-\psi(p)T)^{-1}
+=(1-T^r)^{-g}.
+$$
+
+For example, at $n=24$ and $p=3$, four of the eight characters survive.
+Their values are $1,1,-1,-1$. The product is $(1-T^2)^{-2}$.
+At $n=p^k$ the sole survivor is the primitive trivial factor $(1-T)^{-1}$.
+
+### Prime ideals give the same product
+
+[`grouped_euler` and `splitting`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Splitting.lean)
+start with [WX-02's prime-ideal Euler product](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindEuler.lean).
+Every nonzero prime ideal lies above a unique rational prime, obtained
+from the norm of its contraction to $\mathbb Z$. Regroup the convergent
+product by this map. In a Galois field each ideal above $p$ has norm
+$p^f$, where $f$ is the common residue degree. If there are $a$ such
+ideals and the ramification index is $e$, then $aef=[K:\mathbb Q]$.
+
+The [cyclotomic splitting formulas](../LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/NumberField/Cyclotomic/Ideal.lean)
+give $f=r$ and $e=\varphi(p^{v_p(n)})$, including $e=1$ when $p\nmid n$.
+Since $[K:\mathbb Q]=\varphi(n)=e\varphi(m)$, cancellation gives
+$ar=\varphi(m)$ and $a=g$. This is precisely the factor above. Uniqueness
+of the Euler product limit gives the identity throughout the half-plane.
+The finite product is holomorphic away from 1. Each primitive character
+of level $n$ occurs as itself after passing to individual conductors.
+This supplies the mathematical data of [`CyclotomicFactorizationSupply`](../The_end_of_rh/TheEndOfRH/Providers/Arithmetic.lean#L51-L69).
+
+### What this removes from WX-03
+
+For [`LevelAt H L`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Rational.lean)
+choose one level $n$ and a slot $\chi$ whose primitive function matches
+$L$ on the strip. Find a selected match for every other slot. Each match
+may use its own accumulation point. Put $L$ itself in the prescribed slot,
+even when another object has identical values. The continuation just
+constructed supplies the literal product. No Euler identity for the
+selected functions outside the strip needs to be assumed.
+
+The condition `OutsideLevels H` asks for literal lists only for objects
+that have neither a singleton nor a complete level. This is equivalent
+to existence of a product with the literal reading. A complete level is
+sufficient and can be larger than the cyclic list in Section 2.
+
+For [`RationalAt H L`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Cover.lean)
+a single primitive character with finitely many deleted Euler factors
+suffices. Each deleted polynomial is nonzero on the strip, so the
+primitive character's cyclotomic field contains every strip zero of $L$.
+No companion in $H$ is required for this implication. Section 37.2 of
+revision 5 can use the resulting cover. This argument supplies no
+literal identity for the imprimitive function.
+
+The two cases are uncompiled PreLean. The actual selected labels and
+the residual lists or zero inclusions must still be supplied.

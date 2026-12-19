@@ -1,11 +1,13 @@
 URH   /   WX-03 and WX-I03   /   Finite Hecke PreLean prefix
 ==============================================================
 
-Status     Native work pass at 94bebf100d. Both rows remain OPEN.
+Status     Both rows remain OPEN.
+Original   Native work pass for URHWX03Check at 94bebf100d.
+Extension  URHWX03RationalCheck is uncompiled PreLean.
 Source     OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
 Namespace  Secondgen.Admission.OddURH.WX03
 Paper      DAI/URH_WX03_PRELEAN.md
-Register   DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, revision 4
+Register   DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, revision 5
 
 Selected obligation
 -------------------
@@ -13,10 +15,21 @@ Selected obligation
 Write H for TheEndOfRH.RHAxioms.selectedFamilies.finiteHecke.
 The same input occurs as h3 in R_READOUT and classField in R_IMAGE.
 
+  remainingProduct (h : OutsideLevels H) :
+    FiniteHeckeDedekindProduct literalDedekindFamily H
+
+The new source removes the singleton cases and all complete Dirichlet
+levels. OutsideLevels asks for a literal list containing each remaining
+L. literal_iff_outside gives both directions for the literal reading.
+The cyclic and mixed constructions can be used on just these remaining
+objects via outside_of_cases. Section 7 of the paper gives the proof.
+
+The earlier checked constructor has the following type.
+
   mixedProduct (h : MixedSupply H) :
     FiniteHeckeDedekindProduct literalDedekindFamily H
 
-The remaining assumption is MixedSupply H. For each L : H.Object
+For this constructor supply MixedSupply H. For each L : H.Object
 whose strip function is not already a literal Dedekind value, supply
 one of CyclicAt H L or TraceAt H L. The choice may depend on L.
 Each list, field and position of L is fixed before evaluating the
@@ -71,8 +84,8 @@ of good primes to arithmetic input. The paper's reduction from
 arbitrary candidate fields to a finite subgroup search is outside
 this fixed-field criterion.
 
-Scope and checks
-----------------
+Original scope and checks
+-------------------------
 
 URHWX03Scope.lean   Even the weaker zero_readout in the record forces
 all strip zeros of one object into one fixed literal continuation.
@@ -97,3 +110,48 @@ The six applications to the selected family also use RHAX00_FAMILY_DATA.
 See DAI/URH_WX_NATIVE.md. RHAX00_FAMILY_DATA alone provides no
 identification of the selected objects or their companions. The exact
 general residual obligation remains ResidualProducts H.
+
+Cyclotomic extension of the source, uncompiled
+---------------------------------------------
+
+The separate opt-in target for the six new modules is
+
+  +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX03RationalCheck:leanArts
+
+1. URHWX03Characters removes the p-part of a common level n before
+   evaluating at p. The image of evaluation is cyclic even for a
+   noncyclic character group. Count the equal fibers to obtain the
+   exact multiplicity of each root of unity.
+
+2. URHWX03Splitting groups WX02.full_euler by contraction of prime
+   ideals to ℤ. At a cyclotomic level, splitting computes the residue
+   degree and prime count, including ramification.
+
+3. URHWX03Cyclotomic compares the two products. Cyclotomic.continuation
+   uses all characters of n at their own conductors. Cyclotomic.supply
+   targets TheEndOfRH.CyclotomicFactorizationSupply without taking a
+   factorization or RH assumption. No endpoint axiom is changed.
+
+4. URHWX03Rational constructs Cyclotomic.primitiveProduct for the full
+   primitive Dirichlet sector. Its object carrier is PrimitiveDirichletFactor.
+   LevelAt transfers one full level at a time into the fixed H. Supply
+   the actual L in one slot and selected strip matches for all other
+   slots. A larger common level is allowed. No equality of H with the
+   primitive sector is asserted.
+
+5. URHWX03Cover implements U(H) as FixedCover and uses the WX-01
+   conductor comparison. RationalAt permits finite Euler deletions.
+   One field per such L suffices for all of its zeros. OtherZeros
+   requires a pointwise inclusion only for the uncovered objects.
+   The cover-only route in Section 37.2 leaves classField unfilled.
+
+6. URHWX03RationalCheck exercises the prime-power case and inserts
+   remainingProduct at the retained root and the revision 5 shared
+   Grand image root. selected_shared_product uses WX01.GammaLift,
+   WX02.EulerRealization, OutsideLevels, motivic reflection, a
+   WX06.GrandImage and detection of each right motivic mark by a
+   literal Dedekind zero. selected_shared_cover separately uses
+   OtherZeros and the canonical split. Both keep selectedUniversal.
+
+The original receipt covers only the five modules at its recorded
+revision. The six new modules and their probes have no native result.
