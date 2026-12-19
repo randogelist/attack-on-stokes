@@ -97,9 +97,9 @@ theorem inverse_interpolate {F : ℂ → ℂ} (hf : HasInverseSeries F)
   obtain ⟨g, hg⟩ := hf
   refine interpolate (g := g) hx (fun j => hg _ ?_) (hg _ ?_)
   · simp
-    <;> linarith [Nat.cast_nonneg (α := ℝ) j]
+    linarith [Nat.cast_nonneg (α := ℝ) j]
   · simp
-    <;> linarith
+    linarith
 
 theorem control_one {F : ℂ → ℂ} (hf : HasInverseSeries F) :
     Control (samples F) 1 :=

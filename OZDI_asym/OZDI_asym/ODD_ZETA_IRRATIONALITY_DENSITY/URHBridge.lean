@@ -30,7 +30,7 @@ theorem right_of_quarter {F : ℂ → ℂ} (hf : HasInverseSeries F)
   apply mul_inv_cancel₀
   apply hn
   simp
-  <;> linarith
+  linarith
 
 theorem zeta_control_one : Control (samples riemannZeta) 1 :=
   control_one (F := riemannZeta) zeta_reciprocal

@@ -36,7 +36,7 @@ private theorem basis_harmonic_bound {x t : ℝ} (hx : 0 < x)
           add_le_add_left (mul_le_mul_of_nonneg_right hxt (inv_nonneg.mpr hk.le)) 1
         _ ≤ _ := Real.add_one_le_exp _
     rw [basis_succ, norm_div, norm_mul, hnum, hden, mul_div_assoc, harmonic_succ]
-    simp only [Rat.cast_add, Rat.cast_inv, Rat.cast_natCast, Nat.cast_add, Nat.cast_one]
+    push_cast
     rw [mul_add, Real.exp_add]
     exact mul_le_mul ih hstep (by positivity) (Real.exp_pos _).le
 
