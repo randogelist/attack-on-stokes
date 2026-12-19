@@ -2,7 +2,7 @@ URH_CONDITIONAL_CLOSURE_B-TIER.txt
 ================================
 
 Date: 19 December 2026 (Europe/Berlin)
-Revision: 3 -- critical-margin closure, finite witnesses, and dyadic prime energy
+Revision: 4 -- selected-family re-instantiation and residual-image energy
 Repository destination: DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt
 Branch: main
 Mode: B_TIER
@@ -20,7 +20,33 @@ compositions, and records the actual supplier frontier.
 The fixed target is URH. Its family and marked-zero predicate are not
 replaced by the Dirichlet subfamily or by another registry.
 
-CURRENT B-TIER STRENGTHENING (REVISION 3)
+CURRENT REINSTANTIATION (REVISION 4)
+
+The current profile is R_IMAGE, with the unchanged selected URH family.
+Its exact source root is selected_urh_of_images at
+  bc5a6f069a50cacc132116c026668726af78008c.
+
+The root consumes three selected downward coverage/product providers,
+Grand and motivic ReflectLeft, and two actual arithmetic image packages.
+Full AxisReadout structures are no longer required by this direct route.
+The fixed radii r(m)=1+1/(m+1) are supplied by reciprocal_radii.
+
+New paper BX-13 restricts each raw right-zero transfer to the part of its
+image not already handled by RegularRight and AfterRemoval. Only that
+uncleared image needs the actual cofinal-radius energy estimates.
+New paper BX-14 permits a different sufficient method for each object.
+
+Sections 27..33 give the complete compositions and current source index.
+The seven ACTIVE contracts are WX-I01..WX-I07. The old WX-01..WX-07
+readout contracts are retained as R_READOUT and marked historical;
+none is claimed closed by changing the profile.
+
+The current source contains prepared extractions of BX-10 and the
+cofinal-radius branch of BX-12. Its native verification is not established.
+CV-03 remains the earlier a5f58dce receipt: 36 final declarations,
+29 standard-three and 7 additionally using RHAX00_FAMILY_DATA.
+
+RETAINED B-TIER STRENGTHENING (REVISION 3)
 
 BX-06..BX-12 are new complete paper derivations, not new native passes.
 The strongest factor/gamma receiver now permits a budget approaching two:
@@ -40,14 +66,14 @@ is indexed separately from the checked source below. No build receipt
 for that source or for the seven new BX endpoints is asserted.
 All seven actual supplier contracts remain open.
 
-CURRENT NATIVE UPDATE
+RETAINED NATIVE UPDATE
 
 The latest checked source is a5f58dce47b7643a7fb1d97d200f413ae8094eca.
 CV-03 records the actual URHLogSpine build and FINISHED exit-zero receipt.
 Its final block prints 36 declarations: 29 standard-three and 7 selected
 declarations additionally using RHAX00_FAMILY_DATA.
 
-For the ORIGINAL active two-sector route, selected_iff_reciprocal_means
+For the ORIGINAL readout two-sector route, selected_iff_reciprocal_means
 (AXL-12) is now an exact equivalent receiver: each object's signed
 logarithmic mean of B_j*(B_j*(R_j-A_j)-1) is nonpositive at unbounded
 prefix lengths. It uses the original H-01..H-05 structures.
@@ -67,7 +93,7 @@ counterparts in the successful import graph. In particular:
 These imported declarations are not among CV-03's final 36 printed
 reports. Their separate printed axiom lists are not inferred here.
 
-The active seven supplier contracts remain open. The gamma and block
+The retained readout suppliers remain open. The gamma and block
 alternatives retain their own additional realization/coverage inputs.
 No supplied estimate or family instance is proved by a generic receiver.
 
@@ -87,20 +113,24 @@ Its exact conditional implication is:
 The compact Dirichlet conclusion is supplied inside the checked target.
 It is not an extra GRH hypothesis of AX-31.
 
-Chosen active instantiation route:
+Chosen active instantiation route (R_IMAGE, Sections 27..33):
   the selected canonical URH family;
-  three exact arithmetic coverage providers;
-  actual readouts and sparse bounds for Grand and motivic objects.
-The full five-residual-sector route remains a valid alternative, but is
-not counted in addition to this compressed route.
+  three exact arithmetic coverage/product providers;
+  Grand and motivic left-to-right marked-zero reflection;
+  actual arithmetic model/image/continuation packages and cofinal-radius
+  energy bounds on the uncleared transfer images.
+The original H-01..H-07 readout route is retained as R_READOUT.
+The full five-residual-sector route remains another valid alternative.
+Neither alternative is counted in addition to the current profile.
 
 Two different statuses are retained:
   CONDITIONAL LOGIC:
-    checked selected prime/factor/gamma and logarithmic capstones;
-    exact named counterparts of all five BX proofs in the passed import
-    graph; all provider and comparison inputs remain explicit.
+    previously checked selected prime/factor/gamma and logarithmic
+    capstones; original BX-01..BX-05 counterparts in the passed import
+    graph; newer prepared image/radius source and complete paper
+    compositions, with no new native receipt established.
   CONCRETE SELECTED INSTANTIATION:
-    seven supplier contracts remain open.
+    seven current R_IMAGE supplier contracts remain open.
 
 The seven WX entries count the selected route's registered supplier
 contracts. A parent contract's field checklist is not counted again.
@@ -119,6 +149,10 @@ labels are local register identifiers, not claims that declarations with
 those names already exist in the repository.
 
 SOURCE PINS
+
+  Current re-instantiation source (inspected; no matching native receipt):
+    randogelist/attack-on-stokes
+    bc5a6f069a50cacc132116c026668726af78008c
 
   Current checked capstone source:
     randogelist/attack-on-stokes
@@ -197,8 +231,9 @@ EVIDENCE LEGEND
 
   BX:
     Complete conditional paper derivation retained in this TXT.
-    All five BX rows now have exact named source counterparts in the
-    CV-03 import graph. The original paper arguments are preserved.
+    Original BX-01..BX-05 have exact named source counterparts in the
+    CV-03 import graph. BX-06..BX-14 have the individual paper/source
+    statuses recorded in Sections 23 and 27..33.
     Imported evidence and individual printed reports remain distinct.
 
   WX:
@@ -206,9 +241,9 @@ EVIDENCE LEGEND
 
   CX / supplied premise:
     An unproved input used explicitly inside a conditional argument.
-    H-01..07 below are such supplied-input contracts. Each discharge task
-    is counted once as its matching WX entry. Giving a premise a label
-    does not prove it or promote its discharge task.
+    H-01..07 below remain the supplied-input contracts of R_READOUT.
+    Current R_IMAGE tasks are counted once as WX-I01..WX-I07.
+    Giving a premise a label does not prove it or promote its task.
 
 The earlier CV-01 receiver used an unfolded marked predicate without the
 larger selected-family imports. CV-02 now imports the actual TheEndOfRH and
@@ -700,9 +735,10 @@ gap equality can be replaced by the stated lower domination.
 The reverse implication is not claimed: extra unrelated off-axis mass
 can remain even if all marked zeros lie on the line.
 
-This is an optional smaller receiving contract. The seven-entry active
-register retains the CURRENT checked AxisReadout contract until an
-explicit route revision. It does not silently erase source hypotheses.
+This is an optional smaller receiving contract. The seven-entry
+R_READOUT profile retains its original checked AxisReadout contracts.
+Revision 4 separately adopts R_IMAGE in Sections 27..33; the retained
+readout contracts and their source hypotheses are not silently erased.
 
 BX-05. SINGLE-ANCHOR AHVRPNT COMPOSITION FOR THE SAME U
 Status: complete paper proof retained; exhaustion_iff_urh in DL-05 now
@@ -779,18 +815,19 @@ AX-21 avoids this additional quotient problem by using CharacterProduct.
 AX-24/25 need no extra factorization premise. They do not prove the
 missing comparison for arbitrary fields.
 
-6. ACTIVE WX REGISTER
---------------------
+6. RETAINED WX REGISTER: R_READOUT
+---------------------------------
 
-The following seven records are the entire active WX register of this
-version. Their contracts are universally quantified over the selected
-families. The field checklists inside WX-04/WX-05 are part of those
+The following seven records are the retained readout profile. They
+remain open and are not counted in addition to the current R_IMAGE
+register in Section 31. Their contracts are universally quantified over
+the selected families. Field checklists remain part of their parent
 records, not additional numbered leaves.
 
 No new proof of any of these suppliers is claimed by this document.
 
 
-WX_RECORD WX-01
+HISTORICAL_WX_RECORD WX-01
 Title: Selected general Hecke zero cover into Grand
 Status: WX -- OPEN SUPPLIER
 Supplied conditional premise: H-01
@@ -810,7 +847,7 @@ WX -> BX exit criterion:
   Complete paper construction of the actual zero-preserving provider for the selected families; named Lean instance remains a separate verification step.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
 
-WX_RECORD WX-02
+HISTORICAL_WX_RECORD WX-02
 Title: Literal Dedekind zero cover into selected general Hecke
 Status: WX -- OPEN SUPPLIER
 Supplied conditional premise: H-02
@@ -830,7 +867,7 @@ WX -> BX exit criterion:
   Complete actual realization/cover proof preserving the literal Dedekind zero predicate.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
 
-WX_RECORD WX-03
+HISTORICAL_WX_RECORD WX-03
 Title: Selected finite Hecke containing-Dedekind product provider
 Status: WX -- OPEN SUPPLIER
 Supplied conditional premise: H-03
@@ -850,7 +887,7 @@ WX -> BX exit criterion:
   Complete construction of the supplied product data. A direct zero cover would be a sufficient alternative, but replacing this contract requires an explicit register revision.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
 
-WX_RECORD WX-04
+HISTORICAL_WX_RECORD WX-04
 Title: Actual Grand readout family
 Status: WX -- OPEN SUPPLIER
 Supplied conditional premise: H-04
@@ -870,7 +907,7 @@ WX -> BX exit criterion:
   Complete paper construction of all six AxisReadout fields for every Grand object. A structure declaration alone does not close this entry.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
 
-WX_RECORD WX-05
+HISTORICAL_WX_RECORD WX-05
 Title: Actual motivic readout family
 Status: WX -- OPEN SUPPLIER
 Supplied conditional premise: H-05
@@ -890,7 +927,7 @@ WX -> BX exit criterion:
   Complete paper construction of every required readout field for every selected motivic object.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
 
-WX_RECORD WX-06
+HISTORICAL_WX_RECORD WX-06
 Title: Grand sparse scaled-gap upper bound
 Status: WX -- OPEN SUPPLIER
 Supplied conditional premise: H-06
@@ -910,7 +947,7 @@ WX -> BX exit criterion:
   Complete paper derivation of the exact bound at unbounded anchors, or a proved sufficient quantitative estimate. Under AxisReadout alone, O(1/B), liminf <=1, or 1+o(1) alone is insufficient. AXL-09/12 supply reciprocal-error and signed-mean alternatives; DL-09 has stronger reflected-pair variants.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
 
-WX_RECORD WX-07
+HISTORICAL_WX_RECORD WX-07
 Title: Motivic sparse scaled-gap upper bound
 Status: WX -- OPEN SUPPLIER
 Supplied conditional premise: H-07
@@ -1559,10 +1596,10 @@ CV-01
     CI/GitHub state poll, worker submission, or local Lean/Lake/kernel
     execution was performed for this document.
 
-10. STATUS AND NEXT WORK
------------------------
+10. RETAINED READOUT STATUS AND NEXT WORK
+----------------------------------------
 
-CURRENT STATUS
+RETAINED R_READOUT STATUS (CURRENT R_IMAGE STATUS: SECTION 33)
 
   Available:
     AX-01..AX-31: existing endpoint declarations with CV-01 evidence.
@@ -1578,8 +1615,9 @@ CURRENT STATUS
     BX-04: optional one-way receiver with lower domination.
     BX-05: single-anchor AHVRPNT equivalence for the same U.
 
-  Open selected-route suppliers:
-    WX-01..WX-07, exactly the seven WX_RECORD entries in Section 6.
+  Open retained-readout suppliers:
+    WX-01..WX-07, exactly the seven HISTORICAL_WX_RECORD entries in
+    Section 6. The current active WX-I01..WX-I07 rows are Section 31.
 
   Retained standing data:
     RHAX00_FAMILY_DATA and its selected overrides, as stated in Section 0.
@@ -1595,10 +1633,10 @@ CURRENT STATUS
 
   URH status:
     Conditional selected-family capstones now have matching native
-    evidence. The seven actual active-route suppliers remain open.
+    evidence. The seven actual R_READOUT suppliers remain open.
     No proof of URH or discharge of the gamma comparison is claimed.
 
-NEXT CONCRETE WORK, IN DEPENDENCY ORDER
+RETAINED R_READOUT WORK, IN DEPENDENCY ORDER
 
   1. Construct the actual selected zero covers in WX-01 and WX-02,
      and the containing product/zero-readout data in WX-03.
@@ -1879,9 +1917,10 @@ ALT-G04 conditionally replaces the need for independent motivic
 readout/estimate inputs. It is not proved by the capstone.
 ALT-G05..08 refine the chosen Grand analytic/arithmetic implementation.
 All these suppliers remain explicit. They are listed as an alternative
-profile while the active seven WX_RECORD entries in Section 6 are retained.
+profile alongside the retained seven readout contracts in Section 6.
+The current R_IMAGE supplier ledger is Section 31.
 
-For the two-sector prime implementation of the active route, record
+For the two-sector prime implementation of R_READOUT, record
 OddReconstruction.limit under the respective WX-04/WX-05 method
 checklist and prove the respective PrimeTests under WX-06/WX-07.
 For the factor implementation, also supply each actual Factorization.
@@ -2332,7 +2371,7 @@ CV-02
   Baseline source groups retained: 30, containing 100 distinct names.
   Current definition/import groups added: 11, containing 31 names.
   Paper derivations retained: 5, with exact native-counterpart status.
-  Active supplier WX_RECORD entries: 7.
+  Retained R_READOUT supplier HISTORICAL_WX_RECORD entries: 7.
   Gamma alternative supplier profile: 9, outside the active count.
 
   Conditional selected-family capstones: matching native work pass.
@@ -2636,8 +2675,8 @@ import graph. The old "no named extraction" qualifications have been
 removed. The current final 36 printed axiom reports do not list these
 names, so no individual report is fabricated for them.
 
-The seven active supplier construction tasks are unchanged. WX-06 and
-WX-07 can now be discharged through any of the corresponding equivalent
+The seven retained R_READOUT supplier tasks remain open. WX-06 and
+WX-07 can be discharged through any of the corresponding equivalent
 signed-mean/reciprocal conditions under the original readouts, or through
 a stronger realization with its additional explicit inputs.
 
@@ -3232,7 +3271,7 @@ CV-03
   Five retained paper BX derivations:
     all now have exact named Lean counterparts in the CV-03 import graph.
 
-  Active supplier WX_RECORD entries: 7.
+  Retained R_READOUT supplier HISTORICAL_WX_RECORD entries: 7.
   Alternate formulations refine their receiving theorems and possible
   implementation routes. They do not prove the actual suppliers.
   The CV-02 gamma alternative profile remains separate from the active
@@ -4178,8 +4217,11 @@ Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb
 Role: Same selected family, original H-01..H-07 order, and exact final sparse-budget assembly. These remain subject to the source/import evidence qualifications in the earlier register.
 Evidence: Source at the CV-03 revision; retain the exact existing AXL/AXG/import classifications. This entry adds no axiom report for a strengthened BX.
 
-26. UPDATED ACTIVE FRONTIER AND EVIDENCE INVENTORY
---------------------------------------------------
+26. RETAINED REVISION-3 FRONTIER AND EVIDENCE INVENTORY
+-----------------------------------------------------
+
+This section preserves R_READOUT. The current R_IMAGE supplier ledger
+is Section 31; these seven historical rows are not counted again.
 
 Original suppliers:
   WX-01: actual Hecke-to-Grand zero coverage.
@@ -4212,8 +4254,10 @@ not replace the active route by a stronger unnamed assumption.
 B-Tier status:
   BX-01..BX-05: retained complete paper proofs, with exact named Lean
     counterparts in the previously passed source import graph.
-  BX-06..BX-12: seven new complete paper derivations in this revision;
-    own strengthened Lean extractions and native verification pending.
+  BX-06..BX-12: retained complete paper derivations from revision 3.
+    Revision 4 identifies prepared source for BX-10 and the cofinal-radius
+    branch of BX-12 at bc5a6f06; matching new native verification remains
+    unestablished. See Section 33 for the current individual statuses.
 
 Source/evidence status:
   CV-01, CV-02, CV-03 remain unchanged and tied to their exact sources.
@@ -4230,6 +4274,820 @@ Source/evidence status:
 
 The analytical receiver is stronger; the actual selected-family supply
 frontier is unchanged. No A-Tierability-ready declaration is issued.
+
+27. REINSTANTIATION ON THE SAME SELECTED URH FAMILY
+-------------------------------------------------
+
+Revision 4 source pin:
+  bc5a6f069a50cacc132116c026668726af78008c
+
+The target remains
+  UNIVERSAL_RH TheEndOfRH.RHAxioms.selectedUniversal
+  (with the namespaces opened by the exact source capstone).
+
+The exact selected data are
+  selectedFamilies =
+    { RHAX00_FAMILY_DATA with dedekind := literalDedekindFamily }.
+
+The standing data axiom is unchanged. No carrier, marked-zero predicate,
+or family inclusion is replaced in this re-instantiation.
+
+CURRENT PROFILE: R_IMAGE
+  three selected downward coverage/product providers;
+  selected Grand and motivic ReflectLeft;
+  two actual arithmetic image packages, with cofinal-radius energy only
+  on the uncleared portions of their transfer images.
+
+RETAINED PROFILE: R_READOUT
+  the original H-01..H-07 root and independently specified actual
+  AxisReadout families. All earlier WX-01..WX-07 references denote this
+  retained profile. Their rows are now marked HISTORICAL_WX_RECORD;
+  they have not been proved closed or counted in addition to R_IMAGE.
+
+The current seven active rows are WX-I01..WX-I07 in Section 31.
+This is a change of conditional receiving profile, not a proof of any
+supplier. Full readouts are sufficient to supply reflection, but are
+no longer required by the current direct root.
+
+CORRECTION:
+The direct arithmetic source root already consumes only ReflectLeft.
+Requiring full readouts as a universal precondition for this route would
+retain unnecessary divisor, integrability and gap constructions. Those
+stronger structures remain available in the R_READOUT and factor branches.
+
+27.1 EXACT SELECTED BINDINGS
+
+  Z_G(g,s) := selectedFamilies.grand.nontrivialZero g s.
+  Z_M(m,s) := selectedFamilies.motivic.marked.nontrivialZero m s.
+
+  C : DownwardProviders selectedFamilies.
+  rhoG : forall g, ReflectLeft (Z_G g).
+  rhoM : forall m, ReflectLeft (Z_M m).
+
+The source definition of ReflectLeft is
+
+  forall s, Z(s) -> Re(s)<1/2 ->
+    exists t, Z(t) and Re(t)=1-Re(s).
+
+It is a same-object marked-zero property. Exact reflection of the
+imaginary coordinate is not needed.
+
+The two actual auxiliary models are S,T : AutomorphicData.
+Their relevant subsets are I_G : Set S.Datum and I_M : Set T.Datum.
+Their continuation packages are
+
+  gp : PrimeCayleyContinuationInputs S,
+  mp : PrimeCayleyContinuationInputs T.
+
+Those packages retain the actual prime coefficient identity, absolute
+prime moment, and Cayley holomorphic continuation. They are provider
+arguments, not instances manufactured by the root.
+
+The raw transfer hypotheses are
+
+  gImage : forall g, RightImage (Z_G g) S I_G,
+  mImage : forall m, RightImage (Z_M m) T I_M,
+
+where RightImage Z T I means
+
+  forall s, Z(s) -> Re(s)>1/2 ->
+    exists d in I, exists t,
+      NontrivialZero T d t and Re(t)>1/2.
+
+No equality of abscissae, equality of imaginary coordinates, or
+dual-closure of the image is required.
+
+27.2 THE CONCRETE RADII AND ENERGY QUANTIFIERS
+
+Fix once for both sectors
+
+  r(m) = 1 + 1/(m+1),   m in N.
+
+The current named proof is
+  Secondgen.Admission.OddURH.reciprocal_radii
+    : CofinalRadii (fun m => 1 + 1/((m:Real)+1)).
+
+Thus radius cofinality is supplied by an existing exact source term,
+rather than being left as another provider argument. This is the
+cofinal-radius construction; the distinct BX-11 dyadic diagonal is
+still a paper alternative.
+
+For c : N -> C, b>1 and n>=2,
+
+  PrefixEnergy(c,b,n)
+    = (1/log n) sum_(j=1)^n (1/j) sum_(k=0)^(j-1) |c_k|^2/b^(2k).
+
+RadiusBounds r c means exactly
+
+  forall m, exists C_m in R, forall n0, exists n>=n0,
+    PrefixEnergy(c,r(m),n) <= C_m.
+
+The finitely many n<2 have no effect on the unbounded-prefix condition.
+For an actual model object d, c=finitePrimeLaguerre T d.
+
+The constant and successful prefix set may depend on d and m.
+No common C, common successful prefixes, or uniform convergence rate
+across the two sectors is assumed.
+
+Named current source extractions of paper BX-10 are
+
+  total_energy_of_cofinal:
+    cofinal PrefixEnergy(c,b,n)<=C
+    -> summability and weightedEnergy(c,b)<=C;
+
+  coefficient_of_cofinal:
+    for b>0, the same hypothesis
+    -> C>=0 and forall k, |c_k|<=sqrt(C)b^k;
+
+  logEnergy_iff_radii:
+    CofinalRadii r -> (LogEnergy c iff RadiusBounds r c).
+
+These statements now have prepared Lean source at the revision-4 pin.
+No matching native result for that pin is asserted.
+
+28. RESIDUAL-IMAGE ROOT AND ITS COMPLETE COMPOSITION
+---------------------------------------------------
+
+STRENGTH_BX_RECORD BX-13
+Title: Re-instantiation on the uncleared transfer image
+Status: B-Tier closed on paper; new composition not separately Lean-checked
+Dependencies: RI-01, RI-02, RI-03, RI-07; retained BX-10/BX-12
+
+28.1 REMOVE ALREADY-HANDLED MODEL OBJECTS FROM THE ENERGY OBLIGATION
+
+For an auxiliary model T define
+
+  Cleared_T(d) :=
+    RegularRight (T.standardL d) and AfterRemoval (T.standardL d).
+
+For any raw image I define its residual subset
+
+  I_star := { d | d in I and not Cleared_T(d) }.
+
+This definition uses the original standardL of the same model.
+A missing proof of Cleared_T(d) is not silently treated as a proof of
+its negation. The energy hypothesis is the explicit logical conditional
+for d in I_star.
+
+Complete image-restriction proof:
+
+  Suppose RightImage Z T I, and let s be a marked right-hand zero.
+  Its image supplies d in I and a right-half-plane nontrivial zero t
+  of T.standardL d.
+
+  If Cleared_T(d) held, its AfterRemoval.right applied to RegularRight,
+  Re(t)>1/2, t!=1 and the zero equation would give a contradiction.
+  The nontrivial-zero strip predicate gives 0<Re(t)<1, hence t!=1
+  by strip_avoids_pole.
+
+  Therefore not Cleared_T(d). The SAME d,t witness RightImage Z T I_star.
+
+This proves
+
+  RightImage Z T I -> RightImage Z T I_star
+
+without an additional mathematical premise. It is the combination of
+the source image restriction and source residual-removal mechanism.
+No energy bound is needed outside I or on its already-handled part.
+
+28.2 INSTANTIATE THE EXACT CURRENT ROOT
+
+Define I_G_star and I_M_star by the preceding construction and derive
+
+  gImageStar : forall g, RightImage (Z_G g) S I_G_star,
+  mImageStar : forall m, RightImage (Z_M m) T I_M_star.
+
+The remaining arithmetic estimates are exactly
+
+  gEnergyStar :
+    forall d in I_G_star,
+      RadiusBounds r (finitePrimeLaguerre S d),
+
+  mEnergyStar :
+    forall d in I_M_star,
+      RadiusBounds r (finitePrimeLaguerre T d).
+
+The exact project-root application is
+
+  selected_urh_of_images C rhoG rhoM
+    gImageStar mImageStar gp mp
+    reciprocal_radii reciprocal_radii
+    gEnergyStar mEnergyStar
+
+and its conclusion is
+
+  UNIVERSAL_RH selectedUniversal.
+
+This is a concrete argument binding to the existing declaration.
+C, rhoG, rhoM, S, T, the raw images, transfers, continuation packages
+and the displayed energy bounds remain explicit supplier arguments.
+The expression is not presented as a separately compiled new module.
+
+Complete proof of the selected conclusion:
+
+  Fix a Grand object g and a hypothetical right-hand mark.
+  gImageStar gives a right-hand zero of some d in I_G_star.
+  logEnergy_iff_radii converts gEnergyStar d to LogEnergy.
+  The weighted-L2/subexponential equivalences give subexponential
+  finitePrimeLaguerre coefficients.
+
+  gp.exponentialTail supplies a bounded difference to the corresponding
+  Taylor coefficients. subexponential_transfer preserves their growth
+  bound. gp.taylorObstruction and rightZeroFreeAt_of_taylorBound exclude
+  the supplied right-hand model zero.
+
+  Thus Z_G(g) has no right-hand mark. rhoG(g), through
+  ReflectLeft.iff_no_right, gives its full line law. Repeat independently
+  for each motivic object using T and mp.
+
+  The unchanged source endpoint
+    (selected_iff_grand_motivic C).mpr
+  combines the two sector conclusions into URH.
+
+No motivic-to-Grand cover is used by this two-sector root.
+
+28.3 AN EXPLICIT MOTIVIC IMAGE: THE RANGE OF AN ACTUAL ENCODING
+
+Suppose an actual encoding and strip identity are supplied:
+
+  encodeM : selectedFamilies.motivic.Object -> T.Datum,
+
+  matchM : forall m s, InCriticalStrip s ->
+    T.standardL (encodeM m) s = selectedFamilies.motivic.value m s.
+
+Choose the raw image concretely as
+
+  I_M = Set.range encodeM.
+
+For a marked motivic right-hand zero s of m, take d=encodeM(m) and t=s.
+The source marked predicate supplies the strip condition and vanishing
+of selectedFamilies.motivic.value m s; matchM gives the model zero.
+Membership in the range has witness m. This proves mImage.
+
+The actual energy obligation can now be written
+
+  forall m,
+    not Cleared_T(encodeM m) ->
+      RadiusBounds r (finitePrimeLaguerre T (encodeM m)).
+
+To obtain mEnergyStar, use the range witness of d and substitute it
+into this objectwise bound. No inverse map, injectivity, or surjectivity
+of encodeM is required.
+
+The same range construction is available for Grand if an actual
+Grand-to-model encoding and right-zero-preserving map are supplied.
+The raw Grand marked predicate alone provides no such encoding.
+
+Important direction distinction:
+  matchL in the coverage construction below maps Hecke zeros to Grand.
+  gImage maps Grand right-hand zeros to the auxiliary arithmetic model.
+  The first map does not provide the second in the reverse direction.
+
+28.4 REPLAY OF THE ORIGINAL H-01..H-07 ROOT
+
+If the original actual readouts h4 and h5 are supplied, set
+
+  rhoG := fun g => (h4 g).reflectLeft,
+  rhoM := fun m => (h5 m).reflectLeft.
+
+The exact original sparse bounds are then obtained from current source:
+
+  h6 g :=
+    (h4 g).sparse_of_image
+      (gImageStar g) gp.exponentialTail gp.taylorObstruction
+      reciprocal_radii gEnergyStar,
+
+  h7 m :=
+    (h5 m).sparse_of_image
+      (mImageStar m) mp.exponentialTail mp.taylorObstruction
+      reciprocal_radii mEnergyStar.
+
+Therefore the original root is re-instantiated by
+
+  selected_b_tier_root h1 h2 h3 h4 h5 h6 h7.
+
+The B,R,A sequences in these bounds are exactly those of h4 and h5,
+even though their proof comes from an auxiliary arithmetic model.
+No readout is redefined by subtracting an unknown error.
+
+This gives a literal replay of R_READOUT. The current R_IMAGE root
+can conclude URH directly and does not require that replay's full
+readouts to be constructed first.
+
+29. CONCRETE COVERAGE AND REFLECTION BINDINGS
+--------------------------------------------
+
+The three selected coverage fields remain
+
+  C.hecke :
+    ZeroCover selectedFamilies.hecke.marked
+      (grandMarked selectedFamilies.grand),
+
+  C.dedekind :
+    ZeroCover (dedekindMarked literalDedekindFamily)
+      selectedFamilies.hecke.marked,
+
+  C.classField :
+    FiniteHeckeDedekindProduct literalDedekindFamily
+      selectedFamilies.finiteHecke.
+
+29.1 ONE SELECTED GRAND COMPLETION CAN SERVE TWO PURPOSES
+
+If supplied, let
+
+  G : GlobalPLSIAdapter selectedFamilies.grand.nontrivialZero.
+
+For each selected general-Hecke object L, supply g such that, throughout
+the strip, some point-dependent u satisfies
+
+  (G.data g).F (center s) = u * selectedFamilies.hecke.value L s.
+
+The existing constructor heckeCoverOfCompletion G matchL gives C.hecke.
+At a Hecke zero the right side is zero; G.no_extra_zeros and injectivity
+of centering give a Grand mark at the same s. The multiplier need not
+be nonzero.
+
+The SAME G supplies Grand reflection:
+
+  rhoG := fun g => (divisorOfPLSI G g).reflectLeft.
+
+This uses centered-divisor reflection, zero readout and no-extra-zeros.
+It needs no moving resolvent decomposition, first-anchor integral,
+gamma expansion or full AxisReadout.
+
+The shared supplier is useful, but G and matchL have not been
+constructed for the selected families by this re-instantiation.
+
+29.2 SELECTED DEDEKIND-TO-HECKE
+
+The source constructor
+
+  literalCoverOfTrivialValues
+    (triv : TrivialHeckeValues selectedFamilies.hecke)
+
+gives C.dedekind. TrivialHeckeValues asks for the appropriate Hecke
+realization only for fields already carrying a DedekindContinuation.
+The literal Dedekind carrier supplies that witness. Analytic uniqueness
+then identifies strip values.
+
+The exact weaker reformulation is
+
+  literalCover_iff_trivialSector selectedFamilies.hecke.
+
+It identifies C.dedekind with the marked-zero inclusion from the
+actual source family trivialHeckeSector. The constructed trivial sector
+is not substituted for selectedFamilies.hecke or finiteHecke; the
+selected inclusion remains a required supplier.
+
+29.3 SELECTED FINITE-HECKE PRODUCTS
+
+The explicit constructor is
+
+  productOfEuler selectedFamilies.finiteHecke hol fac.
+
+Its inputs are punctured holomorphy of the selected finite-Hecke values
+and a containing finite Euler product for each object on Re(s)>1.
+The product itself supplies the analytic Dedekind continuation; no
+separate strip-product identity is needed.
+
+Alternatively supply
+
+  res : ResidualProducts selectedFamilies.finiteHecke.
+
+The source
+  (literalProduct_iff_residual _).mpr res
+gives a product provider P with the faithful reading
+  forall d, P.dedekindValue d = d.val.
+
+Objects already equal on the strip to a literal Dedekind value use a
+one-factor product. Only the other objects need residual products.
+The equivalence retains this faithful reading; it is not asserted for
+an arbitrary product provider with an unrelated reading.
+
+A third source option, productOfOddMatches, uses a containing
+CharacterProduct and cofinally many odd-value matches with an actual
+Dedekind series. Both the containing-product structure and the matches
+remain supplier obligations.
+
+29.4 COVERAGE PACKAGING AT THE EXACT SELECTED FAMILY
+
+With the Euler-product inputs, the exact source term is
+
+  C := providersOfArithmetic
+    selectedFamilies G matchL triv hol fac.
+
+With residual products, use
+
+  obtain <P, literalReading> :=
+    (literalProduct_iff_residual selectedFamilies.finiteHecke).mpr res
+
+  C := <heckeCoverOfCompletion G matchL,
+        literalCoverOfTrivialValues triv,
+        P>.
+
+Together with the shared rhoG from G and actual rhoM, these C values
+feed the R_IMAGE application in Section 28 directly.
+
+RHAX00_FAMILY_DATA supplies the family records, not these coverage,
+completion, reflection, model or energy providers. The raw records
+permit non-reflected marked predicates; the Scope examples in
+URHWXResidual demonstrate that logical limitation without purporting
+to be counterexamples to the intended arithmetic families.
+
+30. OPTIONAL OBJECTWISE MIXED REINSTANTIATION
+--------------------------------------------
+
+STRENGTH_BX_RECORD BX-14
+Title: One sufficient method per selected Grand or motivic object
+Status: B-Tier closed on paper; new root composition not Lean-checked
+Dependencies: BX-07/BX-08, BX-09, BX-13; RI-01, RI-02, RI-03
+
+Let K be the disjoint union of the exact selected Grand and motivic
+object types, with their original marked predicates Z_k.
+
+Retain C : DownwardProviders selectedFamilies. For each k, it is enough
+to supply ONE of the following packets:
+
+  RECIPROCAL:
+    an actual AxisReadout for exactly Z_k, with the BX-09 zero-liminf
+    reciprocal-mean bound;
+
+  FACTOR:
+    an actual centered adapter/factorization/decomposition for exactly
+    Z_k, with the BX-07 unbounded accumulated margin or the BX-08
+    synchronized finite comparison/error certificate;
+
+  IMAGE ENERGY:
+    ReflectLeft Z_k, an actual model and right-zero image, its analytic
+    continuation package, and cofinal-radius energy on the uncleared
+    part of that image; BX-11's dyadic condition is a paper alternative;
+
+  REMOVAL:
+    ReflectLeft Z_k and a supplied RegularRight/AfterRemoval function
+    receiving every marked right-hand zero, as required by the existing
+    ReflectLeft.line_of_removal.
+
+The choice is made inside the object quantifier. Models and image
+subsets may vary by object. A factor branch can use a singleton-index
+GlobalPLSIAdapter representing exactly that object's predicate; it need
+not build unused adapters for the rest of the family.
+
+Complete proof:
+  Each packet proves the line law for its own original Z_k by the
+  indicated endpoint or complete paper derivation. Thus the Grand
+  and motivic line laws both hold objectwise. Apply
+    (selected_iff_grand_motivic C).mpr
+  to obtain UNIVERSAL_RH selectedUniversal.
+
+A common successful prefix set across objects is not needed. Arbitrary
+unbounded witness sets must not be intersected without additional
+information, and signed sums across objects may conceal an obstruction.
+The proof first obtains each object's line law, then assembles them.
+
+This mixed profile is an available alternative. It is not counted in
+addition to the current R_IMAGE supplier ledger.
+
+31. CURRENT ACTIVE WX REGISTER: R_IMAGE
+----------------------------------------
+
+Counting rule:
+  The seven rows below are the active supplier contracts. Their field
+  checklists are not counted again. Historical WX-01..WX-07 rows refer
+  to R_READOUT and are not added. No historical supplier is declared
+  proved merely because this route consumes a weaker interface.
+
+WX_RECORD WX-I01
+Profile: R_IMAGE
+Title: Selected Hecke-to-Grand zero coverage
+Status: OPEN — actual selected supplier required
+Required contract:
+  C.hecke : ZeroCover selectedFamilies.hecke.marked (grandMarked selectedFamilies.grand).
+Available composition:
+  Direct cover, or heckeCoverOfCompletion G matchL on the actual selected family.
+Dependencies: RI-03, RI-04
+Remaining gap:
+  The selected G and value/zero transport have not been supplied. A Grand completion may also supply WX-I04, but this shared dependence is not an instance.
+Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
+
+WX_RECORD WX-I02
+Profile: R_IMAGE
+Title: Selected literal-Dedekind-to-Hecke zero coverage
+Status: OPEN — actual selected supplier required
+Required contract:
+  C.dedekind : ZeroCover (dedekindMarked literalDedekindFamily) selectedFamilies.hecke.marked.
+Available composition:
+  literalCoverOfTrivialValues triv, or direct inclusion of trivialHeckeSector marks using literalCover_iff_trivialSector.
+Dependencies: RI-03, RI-04, RI-05
+Remaining gap:
+  The actual inclusion into the selected Hecke family is required. Constructing the separate trivial sector does not establish that inclusion.
+Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
+
+WX_RECORD WX-I03
+Profile: R_IMAGE
+Title: Selected finite-Hecke containing-Dedekind product
+Status: OPEN — actual selected supplier required
+Required contract:
+  C.classField : FiniteHeckeDedekindProduct literalDedekindFamily selectedFamilies.finiteHecke.
+Available composition:
+  productOfEuler, faithful residual-product construction, or productOfOddMatches with its complete hypotheses.
+Dependencies: RI-03, RI-04, RI-05
+Remaining gap:
+  The selected containing factors and literal arithmetic identities remain required. Local one-factor cases and the constructor do not cover every selected object automatically.
+Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
+
+WX_RECORD WX-I04
+Profile: R_IMAGE
+Title: Selected Grand left-to-right marked-zero reflection
+Status: OPEN — actual selected supplier required
+Required contract:
+  rhoG : forall g, ReflectLeft (selectedFamilies.grand.nontrivialZero g).
+Available composition:
+  An actual Grand AxisReadout, or the centered divisor supplied by an actual selected GlobalPLSIAdapter G, or a direct proof of ReflectLeft.
+Dependencies: RI-01, RI-02
+Remaining gap:
+  Full readout construction is no longer required in R_IMAGE. Reflection itself is not a field of RHFamilyData or LanglandsFamily.
+Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
+
+WX_RECORD WX-I05
+Profile: R_IMAGE
+Title: Selected motivic left-to-right marked-zero reflection
+Status: OPEN — actual selected supplier required
+Required contract:
+  rhoM : forall m, ReflectLeft (selectedFamilies.motivic.marked.nontrivialZero m).
+Available composition:
+  An actual motivic AxisReadout/CenteredDivisor, or a direct selected reflection theorem.
+Dependencies: RI-01, RI-02
+Remaining gap:
+  Strip holomorphy and one nonzero strip value do not supply reflection. No selected motivic reflection instance is constructed here.
+Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
+
+WX_RECORD WX-I06
+Profile: R_IMAGE
+Title: Selected Grand arithmetic image certificate
+Status: OPEN — actual selected supplier package required
+Required contract:
+  An actual model S, raw image I_G, all selected Grand RightImage transfers, gp : PrimeCayleyContinuationInputs S, and RadiusBounds r (finitePrimeLaguerre S d) for every d in I_G_star.
+Available composition:
+  The fixed r(m)=1+1/(m+1); residual-image restriction BX-13; BX-11 dyadic conversion as a paper alternative.
+Dependencies: RI-01, RI-02, RI-07, RI-08
+Remaining gap:
+  Model realization, Grand-to-model transfer, the analytic package and actual residual-image energy estimates remain explicit fields. The Hecke-to-Grand cover cannot be reversed to supply this transfer.
+Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
+
+WX_RECORD WX-I07
+Profile: R_IMAGE
+Title: Selected motivic arithmetic image certificate
+Status: OPEN — actual selected supplier package required
+Required contract:
+  An actual model T, raw image I_M, all selected motivic RightImage transfers, mp : PrimeCayleyContinuationInputs T, and RadiusBounds r (finitePrimeLaguerre T d) for every d in I_M_star.
+Available composition:
+  If supplied, encodeM and matchM give I_M=Set.range encodeM; energy is then required only on its uncleared image. Use the same fixed radius sequence.
+Dependencies: RI-01, RI-02, RI-07, RI-08
+Remaining gap:
+  The actual encoding/value identity or other valid transfer, continuation package and energy estimates have not been supplied. No surjectivity or inverse encoding is required.
+Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
+
+Migration from the retained readout profile:
+
+  WX-01 -> WX-I01: same selected zero-cover requirement.
+  WX-02 -> WX-I02: same selected literal zero-cover requirement.
+  WX-03 -> WX-I03: same selected product requirement.
+  WX-04 -> WX-I04: full Grand readout replaced by its weaker reflection.
+  WX-05 -> WX-I05: full motivic readout replaced by its weaker reflection.
+  WX-06 -> WX-I06: original sparse comparison replaced by an explicit
+    sufficient arithmetic image package for the direct root.
+  WX-07 -> WX-I07: corresponding motivic image package.
+
+The last two are alternative sufficient arithmetic implementations, not
+asserted equivalent to the original sparse bound for an arbitrary model.
+The original H-01..H-07 replay remains exact once its own readouts are
+supplied. No equivalence between the bare two profiles is asserted.
+
+32. DIRECT SOURCE INDEX FOR REINSTANTIATION
+-------------------------------------------
+
+All RI source entries below use bc5a6f069a50cacc132116c026668726af78008c.
+They record inspected prepared source, not a new native receipt.
+The existing CV-03 receipt remains scoped to a5f58dce and its original
+36 final reports. Source #print axioms commands are not printed-result
+evidence until a matching execution result is available.
+
+REINSTANTIATION_SOURCE_RECORD RI-01
+Declarations:
+  Secondgen.Admission.OddURH.PrefixEnergy
+  Secondgen.Admission.OddURH.total_energy_of_cofinal
+  Secondgen.Admission.OddURH.coefficient_of_cofinal
+  Secondgen.Admission.OddURH.CofinalRadii
+  Secondgen.Admission.OddURH.RadiusBounds
+  Secondgen.Admission.OddURH.logEnergy_iff_radii
+  Secondgen.Admission.OddURH.reciprocal_radii
+  Secondgen.Admission.OddURH.RightImage
+  Secondgen.Admission.OddURH.ReflectLeft.line_of_image
+  Secondgen.Admission.OddURH.AxisReadout.sparse_of_image
+  Secondgen.Admission.OddURH.selected_urh_of_images
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXImage.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXImage.lean
+Role: Exact current source root, fixed cofinal radii, quantitative BX-10 extraction and the cofinal-radius transfer-image branch of BX-12.
+Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+
+REINSTANTIATION_SOURCE_RECORD RI-02
+Declarations:
+  Secondgen.Admission.OddURH.ReflectLeft
+  Secondgen.Admission.OddURH.AxisReadout.reflectLeft
+  Secondgen.Admission.OddURH.ReflectLeft.iff_no_right
+  Secondgen.Admission.OddURH.ReflectLeft.line_of_removal
+  Secondgen.Admission.OddURH.ReflectLeft.line_of_energy
+  Secondgen.Admission.OddURH.RemainingEnergy
+  Secondgen.Admission.OddURH.rightZeroFree_of_remaining
+  Secondgen.Admission.OddURH.ReflectLeft.line_of_remaining
+  Secondgen.Admission.OddURH.selected_urh_of_remaining
+  Secondgen.Admission.OddURH.CenteredDivisor.reflectLeft
+  Secondgen.Admission.OddURH.selected_urh_of_residual_products
+  Secondgen.Admission.OddURH.Scope.left_not_reflected
+  Secondgen.Admission.OddURH.Scope.coverage_insufficient
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXResidual.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXResidual.lean
+Role: Minimal marked-zero reflection, exclusion through RegularRight/AfterRemoval, residual energy, shared Grand completion and abstract interface boundaries. BX-13 combines this removal mechanism with RI-01's image receiver.
+Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+
+REINSTANTIATION_SOURCE_RECORD RI-03
+Declarations:
+  Secondgen.Admission.OddURH.DownwardProviders
+  Secondgen.Admission.OddURH.canonical_iff_grand_motivic
+  Secondgen.Admission.OddURH.selected_iff_grand_motivic
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean
+Role: Exact three downward providers and the reduction of the unchanged selected URH predicate to the Grand and motivic line laws.
+Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+
+REINSTANTIATION_SOURCE_RECORD RI-04
+Declarations:
+  Secondgen.Admission.OddURH.productOfLiteralFactors
+  Secondgen.Admission.OddURH.productOfEuler
+  Secondgen.Admission.OddURH.productOfEuler_value
+  Secondgen.Admission.OddURH.TrivialHeckeValues
+  Secondgen.Admission.OddURH.literalCoverOfTrivialValues
+  Secondgen.Admission.OddURH.heckeCoverOfCompletion
+  Secondgen.Admission.OddURH.providersOfArithmetic
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXProduct.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXProduct.lean
+Role: Concrete coverage constructors from actual value identities, punctured holomorphy and containing Euler products.
+Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+
+REINSTANTIATION_SOURCE_RECORD RI-05
+Declarations:
+  Secondgen.Admission.OddURH.strip_avoids_pole
+  Secondgen.Admission.OddURH.trivialHeckeSector
+  Secondgen.Admission.OddURH.trivialSector_cover
+  Secondgen.Admission.OddURH.trivialSector_product
+  Secondgen.Admission.OddURH.literalCover_iff_trivialSector
+  Secondgen.Admission.OddURH.ResidualProducts
+  Secondgen.Admission.OddURH.literalProduct_iff_residual
+  Secondgen.Admission.OddURH.literal_of_odd_matches
+  Secondgen.Admission.OddURH.productOfOddMatches
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXTrivial.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXTrivial.lean
+Role: Constructed trivial sector, its required inclusion into selected Hecke, faithful residual-product equivalence, and the alternative odd-match product constructor.
+Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+
+REINSTANTIATION_SOURCE_RECORD RI-06
+Declarations:
+  Secondgen.Admission.OddURH.odd_kernel_le_first
+  Secondgen.Admission.OddURH.CenteredDivisor.all_odd_integrable
+  Secondgen.Admission.OddURH.CenteredDivisor.odd_readout
+  Secondgen.Admission.OddURH.strip_odd_readout
+  Secondgen.Admission.OddURH.selected_iff_first_integrals
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXFirst.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXFirst.lean
+Role: Optional retained readout construction from one first-anchor integral with all other centered-divisor and exact-gap premises. The direct R_IMAGE root does not require this construction.
+Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+
+REINSTANTIATION_SOURCE_RECORD RI-07
+Declarations:
+  Secondgen.Admission.OddURH.summable_iff_log_prefix
+  Secondgen.Admission.OddURH.LogEnergy
+  Secondgen.Admission.OddURH.weightedL2_iff_logEnergy
+  Secondgen.Admission.OddURH.finiteArithmeticBound_iff_logEnergy
+  Secondgen.Admission.OddURH.rightZeroFree_of_logEnergy
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXEnergy.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXEnergy.lean
+Role: Exact logarithmic energy definition and summability, weighted-L2, finite-arithmetic and right-zero exclusion interfaces.
+Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+
+REINSTANTIATION_SOURCE_RECORD RI-08
+Declarations:
+  LanglandsAssembly.GrandRHNativeAnalyticClosure.PrimeCayleyContinuationInputs
+  LanglandsAssembly.GrandRHNativeAnalyticClosure.PrimeCayleyContinuationInputs.exponentialTail
+  LanglandsAssembly.GrandRHNativeAnalyticClosure.PrimeCayleyContinuationInputs.taylorObstruction
+File: langlands-assembly/LanglandsAssembly/GrandRHNativeAnalyticClosure.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/langlands-assembly/LanglandsAssembly/GrandRHNativeAnalyticClosure.lean
+Role: Actual prime identity, absolute prime moment and Cayley continuation package; its named tail and Taylor-obstruction reductions.
+Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+
+REINSTANTIATION_SOURCE_RECORD RI-09
+Declarations:
+  LanglandsAssembly.GrandRHArithmeticSkeleton.AutomorphicData
+  LanglandsAssembly.GrandRHArithmeticSkeleton.NontrivialZero
+  LanglandsAssembly.GrandRHArithmeticSkeleton.finitePrimeLaguerre
+  LanglandsAssembly.GrandRHArithmeticSkeleton.Subexponential
+  LanglandsAssembly.GrandRHArithmeticSkeleton.ExponentialTail
+  LanglandsAssembly.GrandRHArithmeticSkeleton.TaylorObstruction
+  LanglandsAssembly.GrandRHArithmeticSkeleton.boundedDifference_of_exponentialTail
+  LanglandsAssembly.GrandRHArithmeticSkeleton.subexponential_transfer
+  LanglandsAssembly.GrandRHArithmeticSkeleton.rightZeroFreeAt_of_taylorBound
+File: langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean
+Role: Exact auxiliary model and pointwise coefficient-to-right-zero contradiction used for each object in the residual image.
+Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+
+REINSTANTIATION_SOURCE_RECORD RI-10
+Declarations:
+  Secondgen.Admission.OddURH.selected_iff_sparse_budgets
+  Secondgen.Admission.OddURH.selected_b_tier_root
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean
+Role: Literal replay of H-01..H-07 on the unchanged readouts. The earlier CV-03 import-graph evidence stays at a5f58dce; this current-pin index is not a new execution report.
+Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+
+REINSTANTIATION_SOURCE_RECORD RI-11
+Declarations:
+  TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA
+  TheEndOfRH.RHAxioms.selectedFamilies
+  TheEndOfRH.RHAxioms.selectedUniversal
+  TheEndOfRH.RHAxioms.selectedGrandEmbedding
+  TheEndOfRH.RHAxioms.selectedMotivicCover
+File: The_end_of_rh/UniversalRH/AxiomaticContext.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/The_end_of_rh/UniversalRH/AxiomaticContext.lean
+Role: Standing data axiom and exact selected carrier. The Grand/motivic inclusions into the tagged family do not supply the inter-sector zero covers or arithmetic image maps.
+Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+
+REINSTANTIATION_SOURCE_RECORD RI-12
+Declarations:
+  TheEndOfRH.RHFamilyData
+  TheEndOfRH.ExactFamilyCoverage
+File: The_end_of_rh/TheEndOfRH/Providers/Coverage.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/The_end_of_rh/TheEndOfRH/Providers/Coverage.lean
+Role: Family records and explicitly separate coverage contracts. Raw family data supply no automatic reflection or arithmetic energy estimates.
+Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+
+33. REINSTANTIATED STATUS AND EVIDENCE INVENTORY
+------------------------------------------------
+
+CURRENT TARGET
+  URH on the SAME selectedUniversal and the SAME marked predicates.
+
+CURRENT ROOT
+  selected_urh_of_images with:
+    C.hecke, C.dedekind, C.classField;
+    Grand and motivic ReflectLeft;
+    actual S,T and their right-zero image transfers;
+    gp,mp : PrimeCayleyContinuationInputs;
+    reciprocal_radii for both sectors;
+    actual RadiusBounds only on the uncleared image subsets.
+
+CURRENT ACTIVE FRONTIER
+  WX-I01..WX-I07: seven open supplier contracts in Section 31.
+  The historical R_READOUT suppliers are retained, not counted again.
+  Profile re-instantiation does not claim that any supplier was proved.
+  The macro project goal MMSM is unchanged.
+
+NEW PAPER RESULTS
+  BX-13: every right-zero transfer restricts to its uncleared image,
+    so the energy hypothesis is needed only on that subset.
+  BX-14: one sufficient method per selected Grand or motivic object;
+    the methods may differ across objects and need not share witnesses.
+
+SOURCE EXTRACTION STATUS
+  BX-01..BX-05: retained complete paper proofs and named counterparts
+    in the previously passed source import graph, with the original
+    evidence qualifications.
+  BX-06..BX-09: retained complete paper strengthening; no matching
+    new native verification is asserted.
+  BX-10: quantitative cofinal-radius results now have named prepared
+    source in URHWXImage.lean.
+  BX-11: the distinct dyadic diagonal remains a complete paper
+    alternative in this register; this turn establishes no new extraction.
+  BX-12: the cofinal-radius image branch now has named prepared source
+    in URHWXImage.lean; no matching native receipt is established.
+  BX-13..BX-14: complete paper compositions added by revision 4,
+    not separately compiled new modules.
+
+RETAINED NATIVE EVIDENCE
+  CV-03 remains tied to a5f58dce47b7643a7fb1d97d200f413ae8094eca.
+  Its 36 final reports remain 29 standard-three plus 7 additionally
+    using RHAX00_FAMILY_DATA.
+  This receipt is not evidence that bc5a6f06, BX-13/BX-14, or the
+    newly bound application has passed a native check.
+  Source #print axioms commands are not executed axiom reports.
+
+ACTUAL SCOPE OF THIS REVISION
+  Read-only source inspection, complete paper composition, exact
+    endpoint indexing, and register/document publication.
+  No Lean execution, worker submission, CI state polling, hashing,
+    final certification, database admission or binary publication.
+  No unconditional selected-family instantiation is claimed.
+  The standing selected-family data axiom remains explicit.
+  No A-Tierability-ready declaration is issued.
 
 Remaining WX endpoints: 7
 
