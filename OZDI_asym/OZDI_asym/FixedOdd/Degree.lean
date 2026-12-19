@@ -19,7 +19,9 @@ private theorem log_order_lower (n : ℕ) (hn : 20 ≤ n) : 2 ≤ Real.log (n : 
   have hn' : (20 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
   calc
     (2 : ℝ) ≤ 4 * Real.log 2 := by linarith [Real.log_two_gt_d9]
-    _ = Real.log ((2 : ℝ) ^ 4) := by rw [Real.log_pow] <;> norm_num
+    _ = Real.log ((2 : ℝ) ^ 4) := by
+      rw [Real.log_pow]
+      norm_num
     _ ≤ Real.log (n : ℝ) := Real.log_le_log (by norm_num) (by linarith)
 
 private theorem two_pow_le_exp_order (n : ℕ) (hn : 20 ≤ n) :

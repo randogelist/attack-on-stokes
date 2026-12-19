@@ -43,7 +43,7 @@ theorem jet_hasSum (n : ℕ) :
   have he : s = (s.re : ℂ) := hc.unique (Complex.hasSum_ofReal.mpr hr)
   have hn : ‖shiftedJet 0 (0, n)‖ = s.re := by
     calc
-      ‖shiftedJet 0 (0, n)‖ = ‖s‖ := by simp [s, norm_mul, norm_pow]
+      ‖shiftedJet 0 (0, n)‖ = ‖s‖ := by simp [s, norm_pow]
       _ = ‖(s.re : ℂ)‖ := congrArg (fun z : ℂ => ‖z‖) he
       _ = s.re := Complex.norm_of_nonneg hnonneg
   rw [hn]

@@ -26,7 +26,7 @@ def consecutive (n : ℕ) (i : Fin 2) : ℂ :=
 /-- Formula (1a) for an arbitrary polynomial in the order-dependent box. -/
 theorem elementary_margin (n : ℕ) (hn : 20 ≤ n) (P : MvPolynomial (Fin 2) ℤ)
     (hp : 0 < P.totalDegree) (hdeg : P.totalDegree ≤ degreeCap n)
-    (hcoeff : ∀ d ∈ P.support, |(P.coeff d : ℝ)| ≤ (n : ℝ) / 4) :
+    (hcoeff : ∀ d ∈ P.support, |((P.coeff d : ℤ) : ℝ)| ≤ (n : ℝ) / 4) :
     (2 / 5 : ℝ) * scale n < ‖MvPolynomial.aeval (consecutive n) P‖ := by
   obtain ⟨hx, hd, hr, hu, hg⟩ := ratio_bounds n hn
   have hD : (size (n + 1) / size n) ^ degreeCap n ≤ size n :=
@@ -40,7 +40,7 @@ theorem elementary_margin (n : ℕ) (hn : 20 ≤ n) (P : MvPolynomial (Fin 2) �
 
 def Clears (n : ℕ) : Prop :=
   ∀ P : MvPolynomial (Fin 2) ℤ, 0 < P.totalDegree → P.totalDegree ≤ degreeCap n →
-    (∀ d ∈ P.support, |(P.coeff d : ℝ)| ≤ (n : ℝ) / 4) →
+    (∀ d ∈ P.support, |((P.coeff d : ℤ) : ℝ)| ≤ (n : ℝ) / 4) →
     (2 / 5 : ℝ) * scale n < ‖MvPolynomial.aeval (consecutive n) P‖
 
 /-- Count orders in (u,u+L] where some admissible test fails its margin. -/

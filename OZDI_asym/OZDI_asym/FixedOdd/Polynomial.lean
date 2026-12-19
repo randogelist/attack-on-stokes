@@ -30,7 +30,7 @@ private theorem positive_exponent (P : MvPolynomial (Fin 2) ℤ) (hp : 0 < P.tot
   exact le_of_not_gt (fun h => he ⟨d, hd, h⟩)
 
 private theorem coeff_lower (P : MvPolynomial (Fin 2) ℤ) (d : Fin 2 →₀ ℕ)
-    (hd : d ∈ P.support) : (1 : ℝ) ≤ |(P.coeff d : ℝ)| := by
+    (hd : d ∈ P.support) : (1 : ℝ) ≤ |((P.coeff d : ℤ) : ℝ)| := by
   have ha : (0 : ℤ) < |P.coeff d| := abs_pos.mpr (MvPolynomial.mem_support_iff.mp hd)
   have hi : (1 : ℤ) ≤ |P.coeff d| := by omega
   exact_mod_cast hi
@@ -51,7 +51,7 @@ theorem polynomial_margin (u : Fin 2 → ℂ) (X r H : ℝ) (D : ℕ)
     (hX : 0 < X) (hr : 1 < r) (hD : r ^ D ≤ X)
     (hH : 0 ≤ H) (hgap : 9 * H ≤ 5 * (r - 1))
     (P : MvPolynomial (Fin 2) ℤ) (hp : 0 < P.totalDegree)
-    (hdeg : P.totalDegree ≤ D) (hcoeff : ∀ d ∈ P.support, |(P.coeff d : ℝ)| ≤ H) :
+    (hdeg : P.totalDegree ≤ D) (hcoeff : ∀ d ∈ P.support, |((P.coeff d : ℤ) : ℝ)| ≤ H) :
     (4 / 9 : ℝ) * X ≤ ‖MvPolynomial.aeval u P‖ := by
   have hone : 1 ≤ X := (one_le_pow₀ hr.le).trans hD
   have hr0 : 0 < r := zero_lt_one.trans hr

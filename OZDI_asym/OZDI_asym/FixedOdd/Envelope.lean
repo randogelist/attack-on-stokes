@@ -25,7 +25,7 @@ private theorem scale_step (n : ℕ) :
   unfold scale
   rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one,
     pow_succ (2 : ℝ) (n + 1)]
-  field_simp <;> ring
+  field_simp
 
 private theorem remainder_bound (n : ℕ) (hn : 20 ≤ n) :
     16 * ((n.factorial : ℝ) / 3 ^ (n + 1)) ≤ 1 / 100 * scale n := by
@@ -38,7 +38,7 @@ private theorem remainder_bound (n : ℕ) (hn : 20 ≤ n) :
         = (16 * ((2 : ℝ) / 3) ^ (n + 1)) * scale n := by
           unfold scale
           rw [div_pow]
-          field_simp <;> ring
+          field_simp
     _ ≤ 1 / 100 * scale n := mul_le_mul_of_nonneg_right hc (scale_pos n).le
 
 theorem size_bounds (n : ℕ) (hn : 20 ≤ n) :

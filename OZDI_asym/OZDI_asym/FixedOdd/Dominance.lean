@@ -12,13 +12,12 @@ namespace Secondgen.Admission.FixedOdd
 /-- Every weight is controlled by the norm of the sum. At a maximal weight
 the sum of the remaining terms has norm at most five ninths of that weight. -/
 theorem dominant_sum {ι : Type} (S : Finset ι) (w : ι → ℝ) (f : ι → ℂ) (r H : ℝ)
-    (hr : 1 < r) (hH : 0 ≤ H) (hgap : 9 * H ≤ 5 * (r - 1))
+    (hr : 1 < r) (_hH : 0 ≤ H) (hgap : 9 * H ≤ 5 * (r - 1))
     (hw : ∀ i ∈ S, 0 < w i)
     (hsep : ∀ i ∈ S, ∀ j ∈ S, i ≠ j → w i * r ≤ w j ∨ w j * r ≤ w i)
     (hf : ∀ i ∈ S, w i ≤ ‖f i‖ ∧ ‖f i‖ ≤ H * w i)
     (i : ι) (hi : i ∈ S) : (4 / 9 : ℝ) * w i ≤ ‖∑ j ∈ S, f j‖ := by
   classical
-  clear hH
   have below (T : Finset ι) (hT : T ⊆ S) (k : ι) (hk : k ∈ T)
       (hm : ∀ j ∈ T, w j ≤ w k) : ∀ j ∈ T.erase k, w j * r ≤ w k := by
     intro j hj

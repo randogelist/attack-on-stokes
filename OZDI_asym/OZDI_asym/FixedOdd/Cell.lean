@@ -19,11 +19,10 @@ private theorem cell_fourth (x : ℝ) (hx : 1 ≤ x) :
 
 /-- The same fourth-power estimate controls the errors at both endpoints.
 The lower bound on the derivative order is retained for the moment interface. -/
-theorem cell_bounds (n : ℕ) (hn : 20 ≤ n) (m t : ℝ) (hm : 1 ≤ m)
+theorem cell_bounds (n : ℕ) (_hn : 20 ≤ n) (m t : ℝ) (hm : 1 ≤ m)
     (hmt : m ≤ t) (htm : t ≤ m + 1) :
     kernel n 2 m ≤ kernel n 2 t + 16 * kernel n 3 t ∧
       kernel n 2 t - 16 * kernel n 3 t ≤ kernel n 2 (m + 1) := by
-  clear hn
   have ht : 1 ≤ t := hm.trans hmt
   have hm0 : 0 < m := zero_lt_one.trans_le hm
   have ht0 : 0 < t := zero_lt_one.trans_le ht
