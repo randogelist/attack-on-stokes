@@ -37,7 +37,8 @@ private theorem gamma_polynomial (n : ℕ) :
       rw [← Nat.cast_add_one]
       exact Nat.cast_ne_zero.mpr (Nat.succ_ne_zero n)
     · intro σ
-      simp [hfix σ]
+      rw [Polynomial.map_mul, hfix σ]
+      simp
     · intro z hz
       have hn : (n : ℂ) + 1 - z ≠ 0 := by
         intro he
@@ -70,8 +71,8 @@ theorem reflection_shape_fixed (k : ℕ) (hk : 0 < k) :
   · intro σ he z
     have hc' : c = 2 * ((2 * πc) ^ (2*k+1 : ℕ))⁻¹ * (-1 : ℂ)^k := by
       dsimp only [c]
-      rw [Complex.cpow_neg, ← Complex.cpow_natCast]
-      push_cast <;> rfl
+      have hn : (2 * (k : ℂ) + 1) = ((2*k+1 : ℕ) : ℂ) := by push_cast <;> rfl
+      rw [Complex.cpow_neg, hn, Complex.cpow_natCast]
     have hsign : σ πc = πc ∨ σ πc = -πc := by
       rw [map_pow] at he
       exact sq_eq_sq_iff_eq_or_eq_neg.mp he

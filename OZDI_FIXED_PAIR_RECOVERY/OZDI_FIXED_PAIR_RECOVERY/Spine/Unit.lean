@@ -28,7 +28,7 @@ theorem unit_analytic : AnalyticAt ℂ logUnit 0 ∧
   intro n
   by_cases hn : n = 1
   · subst n
-    simp [unitCoeff]
+    simp [unitCoeff, add_mul]
   · simp [unitCoeff, hn]
 
 theorem unit_exp : ∀ᶠ z : ℂ in 𝓝 (0 : ℂ), Complex.exp (logUnit z) =

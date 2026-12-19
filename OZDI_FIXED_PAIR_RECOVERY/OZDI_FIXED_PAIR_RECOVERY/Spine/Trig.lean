@@ -38,7 +38,7 @@ private theorem transports_linear_argument (σ : ℂ ≃+* ℂ) (l : ℂ) (f : �
   rw [hlin l, hlin (σ l)]
   refine ⟨han _, han _, ?_⟩
   intro n
-  simp [iteratedDeriv_comp_const_mul (hd n), hfix n]
+  simp [iteratedDeriv_comp_const_mul (hd n), hfix n, map_ofNat]
 
 theorem transports_cos (σ : ℂ ≃+* ℂ) (l : ℂ) :
     Transports σ (fun z => Complex.cos (z / 2 * l))

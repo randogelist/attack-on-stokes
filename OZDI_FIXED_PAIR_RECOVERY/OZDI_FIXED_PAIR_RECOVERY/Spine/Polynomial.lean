@@ -31,7 +31,8 @@ private theorem iter_poly_eval (P : Polynomial ℂ) (n : ℕ) :
 theorem iter_poly (P : Polynomial ℂ) (n : ℕ) :
     iteratedDeriv n (fun z => P.eval z) (0 : ℂ) =
       (n.factorial : ℂ) * P.coeff n := by
-  rw [iter_poly_eval, ← Polynomial.coeff_zero_eq_eval_zero,
+  simp only [iter_poly_eval]
+  rw [← Polynomial.coeff_zero_eq_eval_zero,
     Polynomial.coeff_iterate_derivative, Nat.zero_add, Nat.descFactorial_self,
     nsmul_eq_mul]
 
