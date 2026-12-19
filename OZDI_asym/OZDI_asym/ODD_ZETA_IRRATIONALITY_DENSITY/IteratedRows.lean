@@ -43,7 +43,7 @@ theorem P_dirichletSite (n : ℕ) (hn : 2 ≤ n) :
     unfold dirichletSite
     rw [Nat.cast_mul, Nat.cast_ofNat, mul_pow, one_div_pow,
       show 2 * k + 3 = 2 * k + 2 + 1 by omega, pow_succ (2 : ℝ) (2 * k + 2)]
-    field_simp <;> ring
+    field_simp
   unfold P D
   rw [(dirichletSite_row n hn k).tsum_eq, hdiag]
   ring
@@ -67,10 +67,10 @@ theorem FiniteSiteSum.rational {u : ℕ → ℝ} (hu : FiniteSiteSum u) (k : ℕ
   | add _ _ ihu ihv =>
     obtain ⟨a, ha⟩ := ihu
     obtain ⟨b, hb⟩ := ihv
-    exact ⟨a + b, by rw [ha, hb, Rat.cast_add]⟩
+    exact ⟨a + b, by dsimp only; rw [ha, hb, Rat.cast_add]⟩
   | half _ ihu =>
     obtain ⟨a, ha⟩ := ihu
-    exact ⟨a / 2, by rw [ha, Rat.cast_div, Rat.cast_ofNat]⟩
+    exact ⟨a / 2, by dsimp only; rw [ha, Rat.cast_div, Rat.cast_ofNat]⟩
 
 theorem FiniteSiteSum.summable {u : ℕ → ℝ} (hu : FiniteSiteSum u) (k : ℕ) :
     Summable (fun j => rowWeight k j * u j) := by

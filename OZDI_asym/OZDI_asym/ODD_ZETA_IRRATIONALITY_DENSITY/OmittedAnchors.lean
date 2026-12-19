@@ -21,12 +21,12 @@ def coeff (k : ℕ) (t : ℚ) (j : ℕ) : ℚ :=
 
 def slope (k n : ℕ) (t : ℚ) : ℚ := coeff k t n / coeff k t k
 
-def omit (k n : ℕ) (t : ℚ) (j : ℕ) : ℝ :=
+def omitTerm (k n : ℕ) (t : ℚ) (j : ℕ) : ℝ :=
   if k < j ∧ j ≠ n then (coeff k t j : ℝ) * centered j else 0
 
 def recovered (k n : ℕ) (t R : ℚ) : ℂ :=
   1 + (slope k n t : ℂ) +
-    ((R : ℂ) - ((∑' j, omit k n t j : ℝ) : ℂ)) / (coeff k t k : ℂ)
+    ((R : ℂ) - ((∑' j, omitTerm k n t j : ℝ) : ℂ)) / (coeff k t k : ℂ)
 
 def tailTest (k n : ℕ) : Prop :=
   FreePair (recovered k n (1/2) (1/3^(2*k+2)))
@@ -52,19 +52,19 @@ theorem slope_ne {k n : ℕ} (h : k < n) : slope k n (1/2) ≠ slope k n 1 := by
 
 theorem omit_sum {k n : ℕ} (h : k < n) {t R : ℚ}
     (hs : HasSum (fun j => (coeff k t j : ℝ) * centered j) (R : ℝ)) :
-    HasSum (omit k n t) ((R : ℝ) - (coeff k t k : ℝ) * centered k -
+    HasSum (omitTerm k n t) ((R : ℝ) - (coeff k t k : ℝ) * centered k -
       (coeff k t n : ℝ) * centered n) := by
   refine ((hs.sub (hasSum_ite_eq k ((coeff k t k : ℝ) * centered k))).sub
     (hasSum_ite_eq n ((coeff k t n : ℝ) * centered n))).congr_fun ?_
   intro j
   rcases lt_trichotomy j k with hj | rfl | hj
   · have hz : (2*j+2).choose (2*k+1) = 0 := Nat.choose_eq_zero_of_lt (by omega)
-    simp [omit, hj.not_gt, hj.ne, (hj.trans h).ne, coeff, hz]
-  · simp [omit, h.ne]
+    simp [omitTerm, hj.not_gt, hj.ne, (hj.trans h).ne, coeff, hz]
+  · simp [omitTerm, h.ne]
   · by_cases he : j = n
     · subst j
-      simp [omit, h.ne']
-    · simp [omit, hj, hj.ne', he]
+      simp [omitTerm, h.ne']
+    · simp [omitTerm, hj, hj.ne', he]
 
 theorem centered_Z (k : ℕ) : (centered k : ℂ) = Z k - 1 := by
   rw [centered_eq]
