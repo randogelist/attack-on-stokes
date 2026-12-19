@@ -1,7 +1,7 @@
 PAHVRPNT — Taylor orders, RR residues and descent to the KING and Mangoldt field
 ================================================================================
 19 December 2026 | main | B-Tier | DAI | WX-PNT-DAI-01
-Parent: DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt, §§69–70
+Parent: DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt, §§69–71
 
 1. Result and endpoint index
 ----------------------------
@@ -40,7 +40,8 @@ BX-GTR-08  Equivalent arithmetic criteria and descent §9      02, 05–07
 BX-GTR-09  One diagonal and the paired difference §§10.2–3    01, AX
 BX-GTR-10  Prime recovery and same-stage tests §§10.3–4       01, 05, 07–09
 BX-GTR-11  Exact trace criteria and rational return §10.5     09, 10, schedule
-WX-PNT-DAI-01  Universal arithmetic assertion §§9, 10.6       OPEN
+BX-GTR-12  Summable errors and weighted test §10.7            09–11
+WX-PNT-DAI-01  Universal arithmetic assertion §§9, 10.6–7     OPEN
 
 AX used here includes the product rule, Taylor expansion, positive
 matrix factorization, Cauchy–Schwarz, Parseval, Cauchy estimates, the
@@ -538,29 +539,54 @@ has the additional freedom to use arbitrarily late indices k(N), l(N).
 
 10.1 Receipt scope and declaration index
 
-The secondgen register at da083be223a646de01aa5259cb652b6978d8d2ce,
-six pinned requests in randogelist/test and their successful native
-build steps agree on secondgen, leaner-e-01
-and +PreLean.Spine.Admission.PAHVRPNT:leanArts. Each line below gives
-the attack-on-stokes source prefix, the private scheduler commit prefix,
-the run and job numbers, and the scope used here.
+The following eleven historical work passes on 19 December 2026 are
+successive builds of one cumulative module. For every listed job, the
+terminal event records phase build, exit code 0, attempt 1, slot 01,
+package secondgen and target +PreLean.Spine.Admission.PAHVRPNT:leanArts.
+The source is randogelist/attack-on-stokes. The assigned worker was
+leaner-e-01. The request name is secondgen-pahvrpnt-<prefix>-e01,
+where <prefix> is the ten-character source prefix below. Times are CET.
 
- source        scheduler     run          job           scope
- 2bcd690138    1893e49964    50418301297  155562007981  finite binomial test
- e65965e159    04dd5efe52    50419717025  155566805567  cofinal BR examples
- c7378f1fcb    b4f285a438    50420885637  155570714666  product and rank
- 48c2494206    863722bc69    50422285090  155575350601  centered recovery
- c1e05c8d25    1e0e4b6db6    50423814889  155580433237  traces and return
- a4f8c9c8eb    55cb391b01    50426276686  155588589252  paired asymptotics
+  Time       Source      Run          Job           Scope
+  01:01:45   76412ab8fe  50414610319  155549443654  single-prime recovery
+  01:14:31   edd2cd7597  50416329568  155555259821  subexponential growth
+  01:30:14   2bcd690138  50418301297  155562007981  finite binomial test
+  01:39:33   40f0bd9112  50419422052  155565797185  cofinal BR specialization
+  01:42:02   e65965e159  50419717025  155566805567  cofinal tests, revised proof
+  01:51:58   c7378f1fcb  50420885637  155570714666  multiplication and rank
+  02:03:19   48c2494206  50422285090  155575350601  centered recovery, local rank
+  02:12:49   23885f0f54  50423285431  155578661862  trace selection and return
+  02:16:13   c1e05c8d25  50423814889  155580433237  trace summability
+  02:35:14   890e75c678  50425913795  155587391493  paired readings, prime-power ratio
+  02:37:55   a4f8c9c8eb  50426276686  155588589252  second atom in the zeta(3) example
 
-Full source for the first row: 2bcd690138ef65bd962702a46840c8d4800449a7.
-The next four are listed in §9. The sixth uses the full source snapshot
-above. The paired source first inspected at 890e75c678 was subsequently
-revised in PAHVRBRDifference.lean and PAHVRBRExamples.lean. The checked
-revision a4f8c9c8eb imports both the asymptotics and the examples into
-PAHVRPNT.lean. The work passes cover their own source revisions only.
-The sixth pass covers neither the standalone TaylorBridge candidate nor
-the new diagonal comparison below.
+Full source revisions in table order
+  76412ab8fe648905a020a6e3a05aa024c136fd00
+  edd2cd759772b452ac4e713e8d86a9c81d0cc122
+  2bcd690138ef65bd962702a46840c8d4800449a7
+  40f0bd91123c3696a9d900a82d2ee9ef3859f231
+  e65965e159894200dd2d9bc58d95bc02a6a422ea
+  c7378f1fcb152cd03f944bf705ea9594fd77fa1a
+  48c2494206568650d877cffa71229e5e7102fdd8
+  23885f0f544fda36b441f75944f1e1b3aacf168a
+  c1e05c8d25577baaad0604f955b6169f42022ede
+  890e75c678f3f8311faa2c9f8636cdd8afcec7c8
+  a4f8c9c8eb8955ba45bf17e37a307bed1b13e839
+
+The job references are in randogelist/test under actions/runs/<run>/job/<job>.
+For the six requests originally indexed here, the source prefix and
+scheduler commit prefix pairs are
+  2bcd690138 / 1893e49964     e65965e159 / 04dd5efe52
+  c7378f1fcb / b4f285a438     48c2494206 / 863722bc69
+  c1e05c8d25 / 1e0e4b6db6     a4f8c9c8eb / 55cb391b01
+
+The earlier register at da083be223a646de01aa5259cb652b6978d8d2ce
+records the paired result in secondgen/P_NATIVE_IDENTIFIED_B-TIER.txt.
+Both paired revisions have a matched receipt. Revision a4f8c9c8eb
+revised PAHVRBRDifference.lean and PAHVRBRExamples.lean and includes
+the explicit second-atom example. Each work pass applies to its own
+revision only. The DAI TaylorBridge candidate and the paper estimates
+below remain outside these builds.
 
 All paths below are relative to secondgen/PreLean/Spine/Admission/.
 The declarations identify the source interfaces. The paper arguments
@@ -661,7 +687,7 @@ the Lean examples, P=1 has a growing raw difference and zero gradient.
 For P=X_(0,0), V'_N/s^N tends to log(2)/27 despite P(Z) being nonzero.
 A large adjusted gradient response alone cannot establish a relation.
 
-The sixth pass includes brAdjusted_X00_second. On that same nonrelation
+Revision a4f8c9c8eb includes brAdjusted_X00_second. On that nonrelation
 subtract log(2) s^N/27 from V'_N. The remainder divided by (10/9)^N
 tends to 8 log(3)/729, since beta_3=log(3)/27. Its consecutive ratio
 tends to 10/9 and the inverse index formula recovers 3. This example
@@ -824,5 +850,90 @@ of one finite centered response, it suffices and is necessary to prove
 
 The equivalences and historical work passes leave that universal
 assertion unproved. The parent's other two obligations are unchanged.
+
+10.7 BX-GTR-12. Absolute summability of the comparison errors
+
+The same estimates strengthen (20) and (21). For each fixed rational
+polynomial P and any schedules N<=k(N)<l(N) eventually, the following
+sequences are in ℓ¹, meaning that the sum of absolute values is finite.
+
+  b_N(P) - B_N(P),     V'_N - c B_N(P).                               (26)
+
+If P(Z)=0, the same statement holds for all three differences
+
+  U_N - c B_N(P),     V_N - c B_N(P),     T_N/rho^(k(N)) - c B_N(P).    (27)
+
+Here T_N is the exact trace in §10.5. Use any strictly increasing
+k for that trace. The finite U_N always uses the diagonal j=N.
+The difference V_N uses both indices and the same cutoff N.
+The constant c is 8/27.
+
+Proof. The error in (16) from the gradient is O_P((5/16)^N) by
+the first estimate there and a_n<=5/4 on the nonzero atoms. For the
+omitted exact tail, interchange the nonnegative sums. Since n>N
+implies a_n^N <= exp(N/n²) <= e,
+
+  sum_(N>=1) sum_(n>N) |beta_n| a_n^N
+    <= e sum_(n>=2) (n-1) |beta_n| < infinity.
+
+The final convergence follows from Lambda(n)<=log n and
+|beta_n| <= C_P n^(-3)(1+log n)^(M+1), with M the largest active
+derivative order, or zero for a constant. This proves the first
+claim of (26).
+
+For the difference in (20), the centered factor contributes an error
+O_P((45/64)^N) after division. The row remainder is O_P((153/256)^N)
+by (18) and the denominator bound there. Replacing P(X_N) by P(Z)
+in the value term costs O_P((5/18)^N). These bounds and (26) for
+b_N-B_N give
+
+  V_N - c B_N(P) - c log(3) P(Z) (10/9)^N in ℓ¹.
+
+In the adjustment from V_N to V'_N the value term cancels, and the
+bounded remainder of (19) is multiplied by (8/9)^N. This proves
+(26) in full and the raw difference assertion in (27).
+
+For a relation, (17)–(18) give U_N-c b_N(P)=O_P((45/64)^N).
+Finally T_N=C_(k(N))(Z) B_N(P) and
+C_(k(N))(Z)/rho^(k(N))=c+O((9/16)^(k(N))). Since k(N)>=N and
+B_N(P)=O_P((5/4)^N), the exact trace error has the same geometric
+bound. This proves (27). In particular all these comparisons retain
+absolute summability when passing between the sequences in (27).
+
+CORRECTION: In (25) one may replace 4 by 9/4. The latter weight
+exactly reverses the centering factor. For every fixed P,
+
+  sum_N |R_N(P)| < infinity  iff  P(Z)=0.
+
+Under this premise (i), (ii) and (iii) are equivalent.
+
+  (i)   sum_N (9/4)^N |R_N(P)| < infinity,
+  (ii)  sum_N |V'_N| < infinity,
+  (iii) grad P(Z)=0.                                                    (28)
+
+The first equivalence uses the rate table in §10.4. Under the premise,
+(26)–(27) identify (i) and (ii) with absolute summability of B_N(P).
+For zero gradient this sequence is identically zero. Otherwise the
+first surviving prime power q gives B_N(P) asymptotic to
+beta_q (1+q^(-2))^N with beta_q != 0. No bound on q uniform in P is
+needed. The zero polynomial satisfies the implication trivially.
+
+More generally, for each fixed real lambda with 9/4 <= lambda < 36/5,
+
+  OZDI iff for every rational P of finite support,
+    sum_N |R_N(P)| < infinity implies
+    sum_N lambda^N |R_N(P)| < infinity.                               (29)
+
+Indeed, on a singular relation the weighted root limsup is at most
+lambda*5/36 < 1. On a regular relation the weighted root limit is
+lambda*(4/9)*(1+q^(-2)) > 1, including at the left endpoint. Thus
+a counterexample is exactly a regular relation. Use §9 to pass from
+the absence of regular relations to OZDI. No optimality claim about
+the interval is needed. No CX_BR or RH input enters the proof.
+
+Status. BX-GTR-12 strengthens the comparison on paper. The absolute
+summability estimates and the weight interval have no native work
+receipt. WX-PNT-DAI-01 is the universal implication on the right of
+(29) for one fixed weight in the interval. Its proof remains open.
 
 Remaining WX endpoints: 1
