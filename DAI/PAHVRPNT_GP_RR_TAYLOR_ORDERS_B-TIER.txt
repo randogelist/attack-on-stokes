@@ -526,7 +526,7 @@ The parent retains WX-PNT-DAI-02 and WX-PNT-DAI-03 outside this file.
 ----------------------------------------------------------------
 
 19 December 2026 | Companion source: DAI/PAHVRPNT_TaylorBridge.lean
-Source snapshot: 890e75c678f3f8311faa2c9f8636cdd8afcec7c8
+Source snapshot: a4f8c9c8eb8955ba45bf17e37a307bed1b13e839
 Lean root: secondgen/PreLean/Spine/Admission/PAHVRPNT.lean
 Namespace: Secondgen.Admission
 Candidate namespace: Secondgen.Admission.TaylorBridge
@@ -538,8 +538,9 @@ has the additional freedom to use arbitrarily late indices k(N), l(N).
 
 10.1 Receipt scope and declaration index
 
-The register in §9, the five source-bound requests in randogelist/test
-and the successful native build steps agree on secondgen, leaner-e-01
+The secondgen register at da083be223a646de01aa5259cb652b6978d8d2ce,
+six pinned requests in randogelist/test and their successful native
+build steps agree on secondgen, leaner-e-01
 and +PreLean.Spine.Admission.PAHVRPNT:leanArts. Each line below gives
 the attack-on-stokes source prefix, the private scheduler commit prefix,
 the run and job numbers, and the scope used here.
@@ -550,13 +551,16 @@ the run and job numbers, and the scope used here.
  c7378f1fcb    b4f285a438    50420885637  155570714666  product and rank
  48c2494206    863722bc69    50422285090  155575350601  centered recovery
  c1e05c8d25    1e0e4b6db6    50423814889  155580433237  traces and return
+ a4f8c9c8eb    55cb391b01    50426276686  155588589252  paired asymptotics
 
 Full source for the first row: 2bcd690138ef65bd962702a46840c8d4800449a7.
-The next four are listed in §9. These are historical work passes, each
-limited to its own revision. The source at 890e75c678 adds the paired
-modules, changes the two diagonal source files and imports the new
-asymptotics and examples into PAHVRPNT.lean. These five receipts do
-not cover that change. No passing result for it is assumed here.
+The next four are listed in §9. The sixth uses the full source snapshot
+above. The paired source first inspected at 890e75c678 was subsequently
+revised in PAHVRBRDifference.lean and PAHVRBRExamples.lean. The checked
+revision a4f8c9c8eb imports both the asymptotics and the examples into
+PAHVRPNT.lean. The work passes cover their own source revisions only.
+The sixth pass covers neither the standalone TaylorBridge candidate nor
+the new diagonal comparison below.
 
 All paths below are relative to secondgen/PreLean/Spine/Admission/.
 The declarations identify the source interfaces. The paper arguments
@@ -574,8 +578,9 @@ below give the mathematical links independently of a new build.
   PAHVRBRExpansion.lean         brRead_div_five_four
   PAHVRBRDifference.lean        brDifference_error, brAdjusted_error
   PAHVRBRAsymptotics.lean       brDifference_relation_error
-                                brAdjusted_asymptotics
+                                brAdjusted_asymptotics, brDifference_tail_limit
   PAHVRBRRatio.lean             brRatio_and_rate
+  PAHVRBRExamples.lean          brAdjusted_X00_second, brDifference_one_error
   PAHVRPNT.lean                 algebraicIndependent_iff_ahvr_finite_inequality
                                 CX_BR.finite_inequality_iff_trace_return
 
@@ -656,6 +661,13 @@ the Lean examples, P=1 has a growing raw difference and zero gradient.
 For P=X_(0,0), V'_N/s^N tends to log(2)/27 despite P(Z) being nonzero.
 A large adjusted gradient response alone cannot establish a relation.
 
+The sixth pass includes brAdjusted_X00_second. On that same nonrelation
+subtract log(2) s^N/27 from V'_N. The remainder divided by (10/9)^N
+tends to 8 log(3)/729, since beta_3=log(3)/27. Its consecutive ratio
+tends to 10/9 and the inverse index formula recovers 3. This example
+tests prime extraction and explains the need for the separate value
+test before interpreting a nonzero gradient.
+
 Now fix just j=N. If P(Z)=0, (16) and (18) bound the extra term of (17)
 after rescaling by
 
@@ -670,6 +682,15 @@ Consequently
 This is the key comparison with the paired Lean source. For k much
 larger than N the estimate for P(X_N) would be divided by rho^k.
 The one-reading proof here is specific to the indicated diagonal.
+
+In particular, for a relation and any fixed M>=0 set
+  Prefix_M(N) = sum_(1<=n<=M) beta_n a_n^N.
+Then [U_N - c Prefix_M(N)]/a_(M+1)^N tends to c beta_(M+1).
+Indeed (21) reduces the claim to the exact tail, where terms after
+M+1 have ratio at most a_(M+2)/a_(M+1)<1 and summable coefficients.
+This transfers brDifference_tail_limit even for zero coefficients.
+The prefix uses the exact gradient, so extracting a later atom this
+way is separate from the finite one-reading decision below.
 
 If g=grad P(Z) is nonzero, the leading-term argument of §2 on prime
 powers gives a least q>=2 with beta_q != 0. Put a_q=1+q^(-2).
@@ -787,7 +808,7 @@ BX-GTR-11  Pointwise trace equivalences, §10.5, using 09–10 and the
 
 The standalone candidate PAHVRPNT_TaylorBridge.lean imports the existing
 PAHVRPNT module. It provides proposed proofs for scaled_error,
-scaled_sub_difference, scaled_leading, scaled_recovered,
+scaled_sub_difference, scaled_tail_limit, scaled_leading, scaled_recovered,
 outsideBand_eventually_iff, outsideBand_frequently_iff,
 algebraicIndependent_iff_outsideBand, outsideBand_iff_trace_zero and
 outsideBand_iff_return. The GP tensors, RR field, quantitative rate gap
