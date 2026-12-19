@@ -1,4 +1,5 @@
 import OZDI_asym.DensityOne.Shells
+import OZDI_asym.DensityOne.Gap
 import OZDI_asym.DensityOne.Separation
 import OZDI_asym.DensityOne.HeightFree
 
@@ -59,7 +60,13 @@ theorem goodCount_eq (N : ℕ) : goodCount N = N - badCount N := by
     unfold goodCount windowCount
     apply congrArg Finset.card
     ext j
-    simp only [Finset.mem_filter, goodSites, Set.mem_ofPred_eq]
+    constructor
+    · intro hj
+      obtain ⟨hr, hg⟩ := Finset.mem_filter.mp hj
+      exact Finset.mem_filter.mpr ⟨hr, hg⟩
+    · intro hj
+      obtain ⟨hr, hg⟩ := Finset.mem_filter.mp hj
+      exact Finset.mem_filter.mpr ⟨hr, hg⟩
   have h : badCount N + goodCount N = N := by
     rw [hg]
     exact hc
