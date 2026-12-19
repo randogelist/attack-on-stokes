@@ -65,7 +65,8 @@ def GammaExpansion.toFactorization {D : PoissonLelong.Datum} {A : GammaData}
       differentiableAt_comp_add_const.mpr (LSeries_hasDerivAt hc).differentiableAt
     have hn : L z ≠ 0 := by
       intro h
-      exact (dec j).anchor_nonzero (he.self_of_nhds.trans (by rw [h, mul_zero]))
+      have hz : A.factor z * L z = 0 := by rw [h, mul_zero]
+      exact (dec j).anchor_nonzero (he.self_of_nhds.trans hz)
     refine ⟨((ha z).div hd hn).congr_of_eventuallyEq ?_, he⟩
     filter_upwards [he,hd.continuousAt.eventually_ne hn] with w hw hw'
     change A.factor w = D.F w / L w

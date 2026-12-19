@@ -49,7 +49,7 @@ private theorem weighted_logMul_limit {g : ℕ → ℂ}
   rw [zero_mul] at ht
   refine ht.congr' ?_
   filter_upwards with x
-  have hp : (2 : ℂ) ^ (x : ℂ) ≠ 0 := by simp [Complex.cpow_ne_zero_iff]
+  have hp : (2 : ℂ) ^ (x : ℂ) ≠ 0 := by simp
   rw [← mul_assoc, div_mul_cancel₀ _ hp]
 
 theorem log_derivative_real_tendsto {g : ℕ → ℂ} {s : ℂ}
