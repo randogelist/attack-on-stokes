@@ -1,0 +1,21 @@
+name = "OZDINonfullDensity"
+version = "0.1.0"
+defaultTargets = ["OZDINonfullDensity"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../LeanCutout/NativeMathlib/Mathlib433"
+
+[[require]]
+name = "IrrationalityOperator"
+path = "../Irrationality-operator"
+
+[[require]]
+name = "Secondgen"
+path = "../secondgen"
+
+[[lean_lib]]
+name = "OZDINonfullDensity"
+roots = []
+globs = ["OZDI_NONFULL_DENSITY_EQUIVALENCE.main", "OZDI_NONFULL_DENSITY_EQUIVALENCE.Spine.+"]
