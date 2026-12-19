@@ -57,3 +57,8 @@ globs = ["OZDI_asym.NumericalDensity", "OZDI_asym.NumericalDensity.+"]
 name = "OZDIAsymLogarithmicDensity"
 roots = []
 globs = ["OZDI_asym.LogarithmicDensity", "OZDI_asym.LogarithmicDensity.+"]
+
+[[lean_lib]]
+name = "OZDIAsymRationalShift"
+roots = []
+globs = ["OZDI_asym.RationalShift.+"]
