@@ -8,6 +8,7 @@ import PreLean.Spine.Admission.PAHVRSubexponential
 import PreLean.Spine.Admission.PAHVREnvelope
 import PreLean.Spine.Admission.PAHVRBinomialTest
 import PreLean.Spine.Admission.PAHVRBR
+import PreLean.Spine.Admission.PAHVRBRTransition
 
 /-!
 # Subexponential growth and exact recovery of the P-functional
@@ -421,5 +422,12 @@ theorem CX_BR.cofinal_affine_test (h : CX_BR) (K : ℕ) :
   intro a ha b
   exact hall a ha (MvPolynomial.C b) (by simp [MvPolynomial.vars_C])
     (by simp [MvPolynomial.totalDegree_C])
+
+/-- Conditional rank criterion with a common binomial stage for all relations. -/
+theorem CX_BR.finite_inequality_iff_finite_response_rank (h : CX_BR) :
+    AHVRFiniteInequality ↔
+      ∃ᶠ N in atTop, FiniteDimensional ℚ (brResponseSpace N) :=
+  algebraicIndependent_iff_ahvr_finite_inequality.symm.trans
+    h.algebraicIndependent_iff_finite_response_rank
 
 end Secondgen.Admission

@@ -143,5 +143,12 @@ globs = [
   "PreLean.Spine.Admission.PAHVRBRRank",
   "PreLean.Spine.Admission.PAHVRBRSpan",
   "PreLean.Spine.Admission.PAHVRBR",
+  "PreLean.Spine.Admission.PAHVRProduct",
+  "PreLean.Spine.Admission.PAHVRProductSupport",
+  "PreLean.Spine.Admission.PAHVRProductFinite",
+  "PreLean.Spine.Admission.PAHVRBRPreservation",
+  "PreLean.Spine.Admission.PAHVRBRResponseRank",
+  "PreLean.Spine.Admission.PAHVRBRLimit",
+  "PreLean.Spine.Admission.PAHVRBRTransition",
   "PreLean.Spine.Admission.PAHVRPNT",
 ]
