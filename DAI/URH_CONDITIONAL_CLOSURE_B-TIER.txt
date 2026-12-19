@@ -2,7 +2,7 @@ URH_CONDITIONAL_CLOSURE_B-TIER.txt
 ================================
 
 Date: 19 December 2026 (Europe/Berlin)
-Revision: 1 -- selected-family prime and gamma capstones
+Revision: 2 -- logarithmic means, block comparisons, and exact BX extraction
 Repository destination: DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt
 Branch: main
 Mode: B_TIER
@@ -22,21 +22,37 @@ replaced by the Dirichlet subfamily or by another registry.
 
 CURRENT NATIVE UPDATE
 
-The new source 363f9342dbaf525e3474895eec5c5d050a1ec0d9 imports the actual
-selected-family and Langlands packages. Its named selected prime, factor,
-AHVRPNT and gamma capstones have the matching native receipt CV-02.
-The gamma endpoint is AXG-26, selected_urh_iff_gamma; its exact statement,
-additional inputs and remaining comparison are in Section 11.
+The latest checked source is a5f58dce47b7643a7fb1d97d200f413ae8094eca.
+CV-03 records the actual URHLogSpine build and FINISHED exit-zero receipt.
+Its final block prints 36 declarations: 29 standard-three and 7 selected
+declarations additionally using RHAX00_FAMILY_DATA.
 
-The active seven-contract two-sector supplier register is preserved.
-The one-family gamma route is indexed as an alternative with an explicit
-motivic-to-Grand cover and gamma expansion. Those inputs do not close
-WX-05/WX-07 automatically. Its nine-contract profile is not added to the
-active count.
+For the ORIGINAL active two-sector route, selected_iff_reciprocal_means
+(AXL-12) is now an exact equivalent receiver: each object's signed
+logarithmic mean of B_j*(B_j*(R_j-A_j)-1) is nonpositive at unbounded
+prefix lengths. It uses the original H-01..H-05 structures.
 
-The new final capstone reports split into 19 standard-three declarations
-and 7 selected declarations additionally using RHAX00_FAMILY_DATA.
-Sections 12--14 index this evidence separately from the earlier N31.
+The stronger analytic route now has finite block prime comparisons at
+any fixed 0<c<2, using reflected pairs. A forward variant permits a
+one-sided statistic ceiling with c+delta<2 and does not require exact
+reconstruction or an AHVRPNT family extension.
+
+All five retained paper BX derivations now have exact named Lean
+counterparts in the successful import graph. In particular:
+  selected_b_tier_root takes H-01..H-07 in register order;
+  universal_iff_nested_cutoffs covers every fixed 0<c<=1;
+  arithmeticReadout retains both readout identifications;
+  bx04_forward implements the weaker forward receiver;
+  exhaustion_iff_urh retains the same U.
+These imported declarations are not among CV-03's final 36 printed
+reports. Their separate printed axiom lists are not inferred here.
+
+The active seven supplier contracts remain open. The gamma and block
+alternatives retain their own additional realization/coverage inputs.
+No supplied estimate or family instance is proved by a generic receiver.
+
+The earlier gamma source and its CV-02 report split remain preserved at
+their own revision: 19 standard-three and 7 selected-family declarations.
 
 The structural checked receiver retained from the earlier stage is:
   AX-31:
@@ -60,8 +76,9 @@ not counted in addition to this compressed route.
 
 Two different statuses are retained:
   CONDITIONAL LOGIC:
-    checked generic receiver and named selected prime/factor/gamma
-    capstones under their displayed inputs; retained paper compositions.
+    checked selected prime/factor/gamma and logarithmic capstones;
+    exact named counterparts of all five BX proofs in the passed import
+    graph; all provider and comparison inputs remain explicit.
   CONCRETE SELECTED INSTANTIATION:
     seven supplier contracts remain open.
 
@@ -85,9 +102,17 @@ SOURCE PINS
 
   Current checked capstone source:
     randogelist/attack-on-stokes
+    a5f58dce47b7643a7fb1d97d200f413ae8094eca
+
+  Current logarithmic supplement:
+    2b4f8961724f7c6463ed7751235734bfe7617f47
+    DAI/URH_LOGARITHMIC_SPINE_B-TIER.txt
+    https://github.com/randogelist/attack-on-stokes/blob/2b4f8961724f7c6463ed7751235734bfe7617f47/DAI/URH_LOGARITHMIC_SPINE_B-TIER.txt
+
+  Earlier gamma capstone source:
     363f9342dbaf525e3474895eec5c5d050a1ec0d9
 
-  Current conditional closure guide:
+  Earlier conditional closure guide:
     0ed860895bf8f90d58c85645a02dd1a92c00ea51
     DAI/URH_CONDITIONAL_CLOSURE.md
     https://github.com/randogelist/attack-on-stokes/blob/0ed860895bf8f90d58c85645a02dd1a92c00ea51/DAI/URH_CONDITIONAL_CLOSURE.md
@@ -110,6 +135,17 @@ SOURCE PINS
     No provider-pin adoption is performed by this document.
 
 EVIDENCE LEGEND
+
+  L36 / CV-03:
+    AXL-01..36 are the final URHLogSpine reports: 29 standard-three,
+    7 selected-family declarations with RHAX00_FAMILY_DATA.
+    AXL-37..42 are additional standard-three dependency reports.
+    The entire job printed 71 reports, 42 distinct declarations.
+
+  S-A5 / CV-03 import graph:
+    Source inspected at a5f58dce, imported by the successfully checked
+    target. This is distinguished from an individually printed final
+    declaration report. DL-05..08 index the exact five BX counterparts.
 
   G26 / CV-02:
     The final URHGamma report block: 19 standard-three declarations,
@@ -135,13 +171,15 @@ EVIDENCE LEGEND
 
   AX:
     Available indexed project endpoint. AX-01..31 retain N31 evidence;
-    AXG-01..27 have the precisely scoped CV-02 reports listed below.
+    AXG-01..27 have the precisely scoped CV-02 reports listed below;
+    AXL-01..42 have the precisely scoped CV-03 reports.
     This does not claim final certification or database admission.
 
   BX:
     Complete conditional paper derivation retained in this TXT.
-    Each BX row now states its exact named native counterpart, if one
-    exists. Broader paper variants do not inherit narrower native types.
+    All five BX rows now have exact named source counterparts in the
+    CV-03 import graph. The original paper arguments are preserved.
+    Imported evidence and individual printed reports remain distinct.
 
   WX:
     Open supplier construction for the chosen selected-family route.
@@ -350,8 +388,9 @@ The closure, with F and U fixed as in D1, is:
 The additions denote supplied arguments, including structures; they
 are not claims that a data type has been coerced to a proposition.
 
-E.ROOT is the selected-family paper composition BX-01.
-The generic receiving equivalence is already the actual project AX-31.
+E.ROOT is now the actual named selected_b_tier_root (DL-05), with the
+seven inputs in register order. BX-01 retains its paper derivation.
+The generic receiving equivalence remains AX-31.
 
 The compact character result is used through AX-02 and AX-08/31.
 No additional CX_RH or CX_GRH assumption is introduced in E.ROOT.
@@ -440,10 +479,11 @@ suppliers or explicitly split into new subbridges.
 -------------------------
 
 BX-01. SELECTED-FAMILY COMPRESSION AND CONDITIONAL ROOT
-Status: complete conditional paper derivation retained. The selected
-Grand/motivic reduction is now named in AXG-04/20; selected prime, factor
-and gamma closures have CV-02 evidence. This original arbitrary-AxisReadout
-paper root is broader than any one of those specialized signatures.
+Status: complete paper proof retained; exact source extraction now in
+DL-06 (selected_split and cover lemmas) and DL-05
+(selected_iff_sparse_budgets and selected_b_tier_root), imported by CV-03.
+This includes the original arbitrary-AxisReadout root, not merely its
+prime/factor specializations. No individual final-36 report is claimed.
 Inputs: fixed F/U; H-01..07; AX-02 and AX-31.
 Conclusion: E.ROOT.
 
@@ -514,10 +554,11 @@ in Section 2.
 This closes the conditional ASSEMBLY. It does not discharge any H-i.
 
 BX-02. SHARP NESTED-CUTOFF EQUIVALENCE
-Status: complete paper proof. The exact c=1 specialization now appears as
-AxisReadout.iff_cutoffs in DG-11, in the CV-02 import graph. The entire
-fixed 0<c<=1 statement below is retained as a paper variant; it is not the
-literal signature of that named theorem or a final G26 report.
+Status: complete paper proof retained; the entire fixed range 0<c<=1
+now has the exact named counterparts AxisReadout.iff_nested_cutoffs and
+universal_iff_nested_cutoffs in DL-07, imported by CV-03.
+The earlier restriction of the source correspondence to c=1 is obsolete.
+No individual final-36 report for these names is claimed.
 Inputs: exact split, actual AxisReadouts, and
   T_(k,j,N) -> A_(k,j) for each fixed k,j.
 Let c be fixed with 0 < c <= 1.
@@ -553,11 +594,10 @@ This corollary does not prove the actual cutoff convergence or the
 cutoff upper estimate for any remaining object.
 
 BX-03. PLSI/HADAMARD/ARITHMETIC DATA TO AxisReadout
-Status: complete conditional paper adapter. Its centered-divisor and
-full-minus-critical core now has the named CV-02 endpoints
-CenteredDivisor.readout and movingReadout (AXG-05/06). Substitution of an
-independently identified arithmetic readout retains the displayed equality
-premise. No actual Grand/motivic supplier is constructed by this adapter.
+Status: complete paper proof retained; arithmeticReadout in DL-05 now
+implements both exact full and arithmetic identifications and is imported
+by CV-03. Earlier CenteredDivisor.readout and movingReadout reports remain
+at CV-02. None constructs an actual selected adapter or arithmetic input.
 Inputs, for every object k:
   G : GlobalPLSIAdapter Z;
   D_k := G.data k, P_k := G.analytic k;
@@ -610,7 +650,10 @@ constructed directly from weaker data; it does not inherently require
 the entire PLSI test-system apparatus.
 
 BX-04. OPTIONAL FORWARD-ONLY RECEIVER
-Status: complete paper proof; not the N31 equivalence.
+Status: complete paper proof retained; ForwardReadout and bx04_forward
+in DL-08 now implement the stated eventual integrability/lower-domination
+route and are imported by CV-03. No support condition or reverse
+implication is added. No individual final-36 report is claimed.
 Inputs:
   one fixed positive measure mu;
   B_j -> +infinity;
@@ -642,7 +685,9 @@ register retains the CURRENT checked AxisReadout contract until an
 explicit route revision. It does not silently erase source hypotheses.
 
 BX-05. SINGLE-ANCHOR AHVRPNT COMPOSITION FOR THE SAME U
-Status: complete source-indexed paper composition; not a new N31 report.
+Status: complete paper proof retained; exhaustion_iff_urh in DL-05 now
+implements the exact same-U composition and is imported by CV-03.
+No individual final-36 report is claimed.
 Inputs:
   the SAME U : UniversalCompletedLFamily;
   G : GlobalPLSIAdapter U.nontrivialZero;
@@ -672,7 +717,7 @@ an exact identification before reuse.
 5. MATHEMATICAL BOUNDARIES
 ------------------------
 
-5.1 The exact upper bound cannot be weakened to liminf <=1.
+5.1 Under AxisReadout alone, liminf <=1 is insufficient.
 
 Take the abstract readout:
   B_j=j+2; mu=delta_(1,0); A_j=0; R_j=1/(j+1);
@@ -682,7 +727,10 @@ Then
 for every j, although the limit is 1.
 Thus liminf<=1, O(1/B), or an across-anchor allowance 1+o(1) does not
 supply H-06/H-07. This example is not assigned membership in the
-selected arithmetic family.
+selected arithmetic family. Under the stronger CenteredDivisor hypotheses,
+reflection supplies a second atom and changes the threshold to two; the
+new DL-09 pair theorems then allow liminf<=1 and sparse 1+o(1).
+This does not invalidate the generic single-atom example.
 
 5.2 The unit atom is essential to the budget.
 A half-mass atom has scaled contribution (1/2)*B/(B-1), which is <=1
@@ -740,7 +788,7 @@ Current gap:
   No concrete cover instance is supplied by the indexed selected context.
 WX -> BX exit criterion:
   Complete paper construction of the actual zero-preserving provider for the selected families; named Lean instance remains a separate verification step.
-Native evidence for this actual provider: not supplied by CV-01.
+Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
 
 WX_RECORD WX-02
 Title: Literal Dedekind zero cover into selected general Hecke
@@ -760,7 +808,7 @@ Current gap:
   The cover is a provider field, not a constructed instance in the selected context.
 WX -> BX exit criterion:
   Complete actual realization/cover proof preserving the literal Dedekind zero predicate.
-Native evidence for this actual provider: not supplied by CV-01.
+Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
 
 WX_RECORD WX-03
 Title: Selected finite Hecke containing-Dedekind product provider
@@ -780,7 +828,7 @@ Current gap:
   The arithmetic product/containment/zero-readout data have not been constructed in this active spine.
 WX -> BX exit criterion:
   Complete construction of the supplied product data. A direct zero cover would be a sufficient alternative, but replacing this contract requires an explicit register revision.
-Native evidence for this actual provider: not supplied by CV-01.
+Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
 
 WX_RECORD WX-04
 Title: Actual Grand readout family
@@ -800,7 +848,7 @@ Current gap:
   Actual non-Dirichlet divisor/normalization, arithmetic reconstruction, and gap identification are not supplied by the character theorem.
 WX -> BX exit criterion:
   Complete paper construction of all six AxisReadout fields for every Grand object. A structure declaration alone does not close this entry.
-Native evidence for this actual provider: not supplied by CV-01.
+Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
 
 WX_RECORD WX-05
 Title: Actual motivic readout family
@@ -820,7 +868,7 @@ Current gap:
   No actual motivic family reconstruction/readout instance is supplied in the indexed closure.
 WX -> BX exit criterion:
   Complete paper construction of every required readout field for every selected motivic object.
-Native evidence for this actual provider: not supplied by CV-01.
+Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
 
 WX_RECORD WX-06
 Title: Grand sparse scaled-gap upper bound
@@ -839,8 +887,8 @@ Direct source index:
 Current gap:
   The nonnegative defect representation supplies the opposite lower bound. The required upper estimate is still unproved for the selected Grand family.
 WX -> BX exit criterion:
-  Complete paper derivation of the exact bound at unbounded anchors, or a proved sufficient quantitative estimate. O(1/B), liminf <=1, or 1+o(1) alone is insufficient.
-Native evidence for this actual provider: not supplied by CV-01.
+  Complete paper derivation of the exact bound at unbounded anchors, or a proved sufficient quantitative estimate. Under AxisReadout alone, O(1/B), liminf <=1, or 1+o(1) alone is insufficient. AXL-09/12 supply reciprocal-error and signed-mean alternatives; DL-09 has stronger reflected-pair variants.
+Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
 
 WX_RECORD WX-07
 Title: Motivic sparse scaled-gap upper bound
@@ -860,7 +908,7 @@ Current gap:
   The quantitative upper estimate remains to be derived from the actual motivic arithmetic data.
 WX -> BX exit criterion:
   Complete paper proof of the bound or of a sufficient estimate preserving all quantifiers.
-Native evidence for this actual provider: not supplied by CV-01.
+Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
 
 7. DIRECT INDEX: 31 NATIVE-REPORTED ENDPOINTS
 ------------------------------------------
@@ -1498,6 +1546,9 @@ CURRENT STATUS
 
   Available:
     AX-01..AX-31: existing endpoint declarations with CV-01 evidence.
+    AXG-01..27: gamma-stage printed reports with CV-02 evidence.
+    AXL-01..42: logarithmic-stage printed reports with CV-03 evidence.
+    DL-05..08: exact five BX counterparts in the CV-03 import graph.
 
   Five conditional paper derivations retained, with exact native
   counterparts identified in their status lines and Section 11.6:
@@ -1515,10 +1566,12 @@ CURRENT STATUS
     Its construction/elimination is outside the chosen conditional scope.
 
   New Lean extraction status:
-    The user-supplied CV-02 result now verifies named selected-family
-    prime, factor, AHVRPNT and gamma capstones under their stated inputs.
-    This documentation task inspected that completed result once and
-    executed no Lean or Lake. Broader paper variants retain their status.
+    CV-03 verifies named selected logarithmic and block capstones under
+    their stated inputs. Its import graph also contains exact source
+    extractions of all five retained BX proofs, including the original
+    arbitrary-readout root, the entire cutoff threshold interval and
+    the one-sided forward receiver. Each job was observed once. This
+    documentation task executed no Lean, Lake or kernel audit.
 
   URH status:
     Conditional selected-family capstones now have matching native
@@ -1544,7 +1597,8 @@ NEXT CONCRETE WORK, IN DEPENDENCY ORDER
 
   4. Reuse the now checked selected capstones where their exact hypotheses
      match the chosen implementation. Only a genuinely new extraction or
-     broader paper variant requires a new native work check. Preserve
+     broader statement beyond the current imported counterparts requires
+     a new native work check. Preserve
      the selected-family data input and source-bound evidence. This TXT
      does not submit or assign a new worker task.
 
@@ -1765,44 +1819,30 @@ The family statistic field and its name alone do not identify it with
 an intended literal prime-power formula; actual realization remains
 part of the supplier contracts.
 
-11.6 Exact status changes relative to the five paper BX derivations
+11.6 Current status of the five retained BX derivations
 
-BX-01:
-  Named canonical/selected Grand-motivic reduction now appears in
-  AXG-04/20. AXG-21..26 supply selected closures for the exact prime,
-  factor, AHVRPNT and gamma interfaces.
-  The broader arbitrary-AxisReadout paper application remains separately
-  stated; do not identify its type with a more specialized capstone.
+The earlier CV-02 partial correspondences have been superseded at source
+a5f58dce by exact named extractions of all five paper statements:
 
-BX-02:
-  Threshold c=1 is now AxisReadout.iff_cutoffs, indexed in DG-11 and
-  imported by the successful CV-02 target. It is not one of its final
-  26 printed reports. The paper family 0<c<=1 is not automatically
-  promoted to that exact named signature.
-  The newly available same-anchor error and scaled-error results retain
-  their distinct quantifiers.
+  BX-01: selected_split, selected_iff_sparse_budgets, selected_b_tier_root.
+  BX-02: universal_iff_nested_cutoffs for every fixed 0<c<=1.
+  BX-03: arithmeticReadout, with both exact readout substitutions.
+  BX-04: bx04_forward from ForwardReadout.
+  BX-05: exhaustion_iff_urh for exactly the same U.
 
-BX-03:
-  CenteredDivisor.readout and movingReadout have final standard-three
-  reports. divisorOfPLSI and the support/atom constructions are indexed.
-  This closes the generic construction from supplied PLSI/decomposition
-  data to the full-critical readout.
-  It does not construct an actual selected adapter or reconstruction.
+DL-05..08 give defining paths and source links. These modules belong to
+the successful CV-03 import graph. They are not among the final 36
+printed declarations, so their individual dependency lists are not
+promoted from those reports.
 
-BX-04:
-  The optional lower-domination proof remains on paper.
-  It is not the support-preserving equivalence used by the gamma route.
-
-BX-05:
-  The earlier single-anchor composition remains an alternative.
-  The new gamma capstone uses moving odd anchors.
-
-None of these formal assembly advances discharges active WX-01..07.
+The native assembly advance does not discharge actual WX-01..07.
 
 11.7 Gamma alternative: explicit supplier profile, not active WX count
 
-This nine-contract profile records all supplied work if the one-family
-gamma route is adopted. It is NOT nine extra active WX entries.
+This nine-contract profile records the CV-02 one-family AHVRPNT gamma
+route. It is NOT nine extra active WX entries. The newer direct block
+and one-sided ceiling variants in Section 16 have different supplied
+inputs; exact reconstruction is not mandatory for the ceiling variant.
 
   ALT-G01 -- the same general Hecke -> Grand provider as WX-01.
   ALT-G02 -- the same literal Dedekind -> Hecke provider as WX-02.
@@ -2260,7 +2300,7 @@ CV-02
   The later guide commit 0ed860895bf8f90d58c85645a02dd1a92c00ea51 is a
   documentation source. It is not substituted for the compiled source.
 
-15. FINAL CURRENT INVENTORY
+15. RETAINED INVENTORY THROUGH CV-02
 ---------------------------
 
   Earlier N31 endpoint rows preserved at their own source: 31.
@@ -2276,6 +2316,909 @@ CV-02
   Gamma alternative supplier profile: 9, outside the active count.
 
   Conditional selected-family capstones: matching native work pass.
+  Actual selected supplier instantiation: open.
+  A-Tierability-ready declaration for URH: not issued.
+
+
+
+16. LOGARITHMIC COMPARISONS AT THE SAME URH TARGET
+------------------------------------------------
+
+16.1 Four equivalent formulations under the ORIGINAL route
+
+Fix H-01..H-05: the three coverage providers and the actual Grand and
+motivic AxisReadout families. For each object define
+
+  D_j := B_j*(R_j-A_j),
+  E_j := B_j*(D_j-1) = reciprocalExcess B R A j,
+  M_n(f) := (1/log n) * sum_(j=1..n) f_j/j,   n>=2.
+
+M is logAverage, exactly OZDIAsym.LogarithmicDensity.mean.
+Positive indices 1 through n are used. The first two prefix lengths
+do not affect a statement at infinity.
+
+The following are equivalent, with each condition imposed separately
+on every Grand and motivic object:
+
+  U: URH on the same selectedUniversal.
+
+  S: for every J, there is j>=J with D_j<=1.
+
+  R: for every epsilon>0 and every J, there is j>=J with E_j<=epsilon.
+
+  M: for every n0, there is n>=n0 with M_n(E)<=0.
+
+Source:
+  S is selected_iff_sparse_budgets, DL-05.
+  R is selected_iff_reciprocal, AXL-11.
+  M is selected_iff_reciprocal_means, AXL-12.
+
+No additional motivic-to-Grand cover, pair-realization structure,
+gamma expansion, principal object or AHVRPNT family extension is
+required for the new R/M formulation. The original supplied readouts
+are sufficient. The successful indices may differ by object and,
+for R, by the requested epsilon.
+
+This is a SIGNED mean. Under the line law, support and the gap identity
+give R_j=A_j, so E_j=-B_j. An absolute-value or small-norm condition would
+be a different statement and is not substituted.
+
+Proof of the key mean implication:
+  An off-line mark gives epsilon>0 with E_j>epsilon eventually.
+  The harmonic sum divided by log n tends to one, and any fixed initial
+  segment contributes a constant divided by log n.
+  Clamping below the eventual lower bound gives M_n(E)>epsilon/2
+  eventually, even if E itself is unbounded.
+  This contradicts nonpositive means at unbounded prefix lengths.
+Conversely, on the line E_j=-B_j<=-1 eventually, so its means are
+eventually negative.
+
+The criterion tests one signed sum over the whole prefix. It does not
+require a positive density of successful prefixes or a positive density
+of individually successful anchors. Density statements about odd-zeta
+values do not supply this signed arithmetic estimate.
+
+16.2 The exact reciprocal error allowance
+
+AXL-09 proves that under AxisReadout, if e_j->0 and
+
+  D_j <= 1 + e_j/B_j
+
+holds on an unbounded set, then the exact sparse condition D_j<=1 holds
+on an unbounded set. The error e_j need not have a prescribed sign.
+
+At sufficiently large positive anchors the same hypothesis is
+
+  R_j-A_j <= 1/B_j + e_j/B_j^2.
+
+This recovers the unit budget at a specified error scale. A bare
+D_j<=1+o(1) is still insufficient under unrestricted AxisReadout.
+The stronger paired-divisor setting below is a different hypothesis set.
+
+16.3 Reflected pairs and the threshold two
+
+CenteredDivisor supplies exact integer multiplicities, reflection and
+both directions of zero readout. An off-line marked zero yields two
+distinct unit atoms at (x,y) and (-x,y), with x>0.
+
+For each fixed nonzero abscissa:
+  B*K_B(x,y) -> 1 as B -> infinity.
+
+Both atoms lie to the left of sufficiently large anchors. Their total
+contribution therefore forces D_j>d eventually for EVERY fixed d<2.
+The DL-09 pair theorems use this stronger input.
+
+Consequences under these stronger data include:
+  liminf D_j<=1 suffices;
+  a sparse D_j<=1+e_j with e_j->0 suffices;
+  factor comparisons can use a fixed threshold below two.
+
+The single-atom counterexample in Section 5 has no such reflected
+pair, so it remains valid at the original generality.
+
+For a matched normalized factorization, define Q_j=factorTerm H j and
+C_j=criticalResolvent D (oddAnchor j).
+The already proved series approximation gives
+  B_j*(fullResolvent-Q_j)->0.
+AXL-13/14 then establish:
+  on the line: B_j*(Q_j-C_j)->0;
+  off the line: B_j*(Q_j-C_j)>d eventually for every d<2.
+
+The gamma reference itself has not been replaced by a log(B) asymptotic.
+"Logarithmic" in this update describes the harmonic averaging operation.
+
+16.4 One test for a finite block
+
+Now B_j=5/2+2*j. The odd tests u_(j,N) are those in Section 11.
+Define
+
+  L_n(Q) := M_n(j -> B_j*Q_j),
+
+  V_(n,N)(t) :=
+    (1/log n) * sum_(j=1..n) (B_j/j)*u_(j,N)(t).
+
+blockTest constructs V as one nonnegative continuous compact test.
+All anchors in a finite prefix use the same radius N. The source proves
+its integral identity by a finite sum; no infinite interchange is used.
+
+There are two distinct statistics:
+
+  mixedPrime(p,n,N,X)  := p(X,V_(n,N)),
+  summedPrime(p,n,N,X) := M_n(j -> B_j*p(X,u_(j,N))).
+
+No linearity of the generic family's finite-cutoff statistic is assumed.
+These two finite expressions are NOT identified automatically.
+
+BlockBound(Q,P,c) means:
+  for every n0, there is n>=n0 and one N such that
+    for every X0, there is X>=X0 with
+      L_n(Q)-P(n,N,X)<=c.
+
+One N is chosen before the unbounded successful X sequence.
+Within the finite prefix, all anchors share this N and X.
+Neither rates nor uniformity over objects are required.
+
+BlockLimit(D,P) requires only:
+  for every fixed n,N,
+    P(n,N,X) -> L_n(j -> I_(j,N)) as X -> infinity,
+  where I_(j,N)=testIntegral D j N.
+
+OddReconstruction.summed_limit obtains this for summedPrime from the
+original odd-test limits. mixed_limit obtains it for mixedPrime from
+the supplied AHVRPNT family extension on V. Direct BlockLimit data also
+suffice; no operator model is intrinsically required by that interface.
+
+16.5 The exact block equivalence
+
+AXL-29 iff_blockBound states, for any FIXED 0<c<2:
+
+  object zero-line law iff BlockBound(Q,P,c),
+
+under the actual GlobalPLSIAdapter, Factorization, odd-anchor
+ResolventDecomposition and BlockLimit.
+
+Forward:
+  B_j*(Q_j-C_j)->0, so its logarithmic mean tends to zero.
+  Choose a sufficiently large prefix n, then radius N using the finitely
+  many compact integral limits, then cutoff X using BlockLimit.
+  The resulting success is eventual in n, then eventual in N, then
+  eventual in X, in that order.
+
+Reverse:
+  At a successful fixed n,N, pass along arbitrarily late successful X.
+  The minorant inequality I_(j,N)<=C_j and nonnegative averaging weights
+  give M_n(j -> B_j*(Q_j-C_j))<=c.
+  An off-line pair forces this mean above c eventually: choose
+  c<d<2, use the eventual lower bound by d and harmonic averaging.
+  Contradiction.
+
+The source's selected_iff_summed_blocks, AXL-32, retains both sectors
+and uses the fixed budget one, with their actual factorizations and
+the Grand statistic identification.
+
+16.6 One-sided reconstruction error is enough for the implication
+
+BlockCeiling(D,P,delta) means:
+  for all sufficiently large n, for every N, for all sufficiently
+  large X,
+    P(n,N,X) <= L_n(C)+delta.
+
+The X threshold may depend on n,N.
+The exported forward receiver AXL-31 assumes:
+  BlockCeiling(D,P,delta);
+  BlockBound(Q,P,c);
+  c+delta<2;
+  the actual adapter, factorization and decompositions.
+
+Choose a successful n on the ceiling's tail and then a successful X on
+the ceiling's X tail for its selected N. Addition gives
+
+  L_n(Q)-L_n(C)<=c+delta<2.
+
+The same off-line pair lower bound contradicts this.
+Only overestimation by P can conceal the positive spectral gap.
+No lower approximation bound is needed.
+
+For example, c=1 and delta=1/2 leave a strict margin below two.
+The forward theorem has no separate positivity requirement on c or
+delta, but equality c+delta=2 is not covered.
+BlockLimit.ceiling derives the ceiling from exact reconstruction for
+every positive delta.
+
+AXL-33 selected_urh_of_block_ceilings applies this to the same selected
+URH endpoint under:
+  the original DownwardProviders;
+  the additional motivic->Grand cover;
+  an actual Grand GlobalPLSIAdapter and all odd decompositions;
+  fixed GammaData and actual GammaExpansion for every Grand object;
+  the per-object BlockCeiling/BlockBound data with c_i+delta_i<2.
+
+It does NOT require a principal model, AHVRPNT family extension or exact
+prime reconstruction. It is a forward implication; no reverse
+equivalence is asserted under the ceiling alone.
+
+16.7 Other exact selected applications and the principal donor
+
+  AXL-34 selected_iff_gamma_blocks:
+    same additional motivic cover and actual Grand gamma data;
+    direct BlockLimit for the mixed statistic;
+    any one fixed common budget 0<c<2.
+
+  AXL-35 selected_iff_ahvr_blocks:
+    obtains those mixed limits through the AHVRPNT extension and exact
+    statistic identification; budget one.
+
+  AXL-36 selected_iff_remaining_blocks:
+    compares only the Grand indices other than the designated principal
+    index, after supplying the principalMomentPNT extension, statistic
+    identification, decompositions, nonprincipal factorizations and
+    XiGerm at the principal first anchor.
+
+The actual principal arithmetic application is AXL-25:
+  for every fixed n and epsilon>0,
+    for all sufficiently large N and then all sufficiently large X,
+      L_n(principalReading)
+        - principalMomentPNT.primeStatistic(X,V_(n,N))
+      < epsilon.
+
+This particular endpoint has a standard-three report. It uses the
+principal moment theorem on the actual mixed compact test and the
+principal response limit. It does not require selected-family data or
+a general family extension.
+
+To use that donor at a designated Grand object still requires its exact
+identification. Matching the restricted critical zero measure alone
+does not identify the full reading. The XiGerm/full-readout hypotheses
+in DL-10 and AXL-36 remain explicit.
+
+17. EXACT EXTRACTION OF ALL FIVE BX DERIVATIONS
+------------------------------------------------
+
+All names in this section have prefix Secondgen.Admission.OddURH.
+
+  BX-01:
+    finiteHecke_zero_cover;
+    DownwardProviders.dedekind_cover;
+    DownwardProviders.finiteHecke_cover;
+    literal_character_zero_iff;
+    selectedExtra; selected_split;
+    selected_iff_sparse_budgets; selected_b_tier_root.
+    Source groups: DL-05/DL-06.
+
+  BX-02:
+    AxisReadout.eventual_cutoffs_of_line;
+    AxisReadout.iff_cutoffs_threshold;
+    AxisReadout.iff_nested_cutoffs;
+    universal_iff_cutoffs_threshold;
+    universal_iff_nested_cutoffs.
+    The full fixed interval 0<c<=1 and explicit nested quantifiers match
+    the paper derivation. Source group: DL-07.
+
+  BX-03:
+    arithmeticReadout.
+    Both identities R=fullResolvent and A=criticalResolvent are parameters
+    for the same object and anchors. Source group: DL-05.
+
+  BX-04:
+    ForwardReadout; AxisReadout.toForward;
+    ForwardReadout.eventual_excess; bx04_forward.
+    Eventual integrability and lower domination suffice. The off-axis
+    atom may be any fixed positive-abscissa unit atom; support is not
+    required. Source group: DL-08.
+
+  BX-05:
+    exhaustion_iff_urh.
+    Exact composition for the same U and its matching adapter, family
+    extension and weighted readout. Source group: DL-05.
+
+These are now source declarations in URHLogSpine's successful CV-03
+import graph. The old "no named extraction" qualifications have been
+removed. The current final 36 printed axiom reports do not list these
+names, so no individual report is fabricated for them.
+
+The seven active supplier construction tasks are unchanged. WX-06 and
+WX-07 can now be discharged through any of the corresponding equivalent
+signed-mean/reciprocal conditions under the original readouts, or through
+a stronger realization with its additional explicit inputs.
+
+18. DIRECT INDEX: LOGARITHMIC NATIVE REPORTS
+--------------------------------------------
+
+Source: a5f58dce47b7643a7fb1d97d200f413ae8094eca.
+AXL-01..36 are the final URHLogSpine reports in printed order.
+AXL-37..42 are the additional distinct dependency reports.
+
+LOG_ENDPOINT_RECORD AXL-01
+Declaration: Secondgen.Admission.OddURH.logAverage_one_tendsto
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean
+Role: Harmonic normalization sends the constant one sequence to limit one.
+Material hypotheses: No research premise.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-02
+Declaration: Secondgen.Admission.OddURH.logAverage_fixed_limit
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean
+Role: Passes pointwise coordinate limits through a fixed finite prefix.
+Material hypotheses: Coordinate convergence; fixed prefix length.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-03
+Declaration: Secondgen.Admission.OddURH.logAverage_mono
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean
+Role: Pointwise inequalities pass to the logarithmic average.
+Material hypotheses: Pointwise f<=g.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-04
+Declaration: Secondgen.Admission.OddURH.logAverage_eventually_gt
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean
+Role: An eventual lower bound gives any strictly smaller eventual bound on means.
+Material hypotheses: Eventually a<=f; b<a; no boundedness hypothesis.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-05
+Declaration: Secondgen.Admission.OddURH.logAverage_eventually_lt
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean
+Role: An eventual upper bound gives any strictly larger eventual bound on means.
+Material hypotheses: Eventually f<=a; a<b; no boundedness hypothesis.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-06
+Declaration: Secondgen.Admission.OddURH.logAverage_tendsto
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean
+Role: Convergence of a real sequence implies the same limit for its logarithmic mean.
+Material hypotheses: Tendsto f atTop (nhds a).
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-07
+Declaration: Secondgen.Admission.OddURH.AxisReadout.reciprocal_excess_eventual
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReciprocal.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReciprocal.lean
+Role: One off-line marked zero forces reciprocalExcess above a positive constant on a tail.
+Material hypotheses: Actual AxisReadout; marked off-line zero.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-08
+Declaration: Secondgen.Admission.OddURH.AxisReadout.iff_reciprocal
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReciprocal.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReciprocal.lean
+Role: Line law iff every positive tolerance bounds the reciprocal excess at unbounded anchors.
+Material hypotheses: Actual AxisReadout; successful anchors may depend on the tolerance.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-09
+Declaration: Secondgen.Admission.OddURH.AxisReadout.sparse_of_reciprocal_error
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReciprocal.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReciprocal.lean
+Role: An allowance 1+e_j/B_j with e_j->0 recovers the exact sparse budget.
+Material hypotheses: Actual AxisReadout; vanishing e; frequent allowance.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-10
+Declaration: Secondgen.Admission.OddURH.AxisReadout.iff_reciprocal_mean
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMean.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMean.lean
+Role: Line law iff signed logarithmic reciprocal-excess means are nonpositive at unbounded prefixes.
+Material hypotheses: Actual AxisReadout; no additional pair or arithmetic reconstruction premise.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-11
+Declaration: Secondgen.Admission.OddURH.selected_iff_reciprocal
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMean.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMean.lean
+Role: Selected URH iff the reciprocal tolerance criteria in both original sectors.
+Material hypotheses: DownwardProviders and both original AxisReadout families.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: standard three plus TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA
+
+LOG_ENDPOINT_RECORD AXL-12
+Declaration: Secondgen.Admission.OddURH.selected_iff_reciprocal_means
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMean.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMean.lean
+Role: Selected URH iff ReciprocalMean in each Grand and motivic object.
+Material hypotheses: The original H-01..H-05 structures; independent per-object anchors and prefixes.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: standard three plus TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA
+
+LOG_ENDPOINT_RECORD AXL-13
+Declaration: Secondgen.Admission.OddURH.adapterFactorGap_zero
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFactorGap.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFactorGap.lean
+Role: The scaled factor-minus-critical gap tends to zero on the marked zero line.
+Material hypotheses: GlobalPLSIAdapter, Factorization, decompositions, and the object's line law.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-14
+Declaration: Secondgen.Admission.OddURH.adapterFactorGap_excess
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFactorGap.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFactorGap.lean
+Role: An off-line reflected pair forces the scaled factor gap above every c<2 eventually.
+Material hypotheses: GlobalPLSIAdapter, Factorization, decompositions, marked off-line zero and c<2.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-15
+Declaration: Secondgen.Admission.OddURH.blockTest
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlockTest.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlockTest.lean
+Role: Constructs one continuous compact test from a finite logarithmic weighted prefix.
+Material hypotheses: Natural prefix n and common radius N.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-16
+Declaration: Secondgen.Admission.OddURH.blockTest_apply
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlockTest.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlockTest.lean
+Role: Identifies the compact test pointwise with its finite weighted sum.
+Material hypotheses: No arithmetic premise.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-17
+Declaration: Secondgen.Admission.OddURH.blockTest_nonneg
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlockTest.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlockTest.lean
+Role: The mixed block test is nonnegative.
+Material hypotheses: No arithmetic premise.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-18
+Declaration: Secondgen.Admission.OddURH.blockTest_integral
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlockTest.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlockTest.lean
+Role: Its critical-trace integral equals the finite logarithmic moment of test integrals.
+Material hypotheses: Matching odd-anchor decompositions; finite-sum integral passage.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-19
+Declaration: Secondgen.Admission.OddURH.principal_block_statistic
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlockTest.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlockTest.lean
+Role: The principal zeroStatistic of the mixed test equals the logarithmic weighted sum of its odd-test zeroStatistics.
+Material hypotheses: Actual principalMomentPNT zeroStatistic; summability of the principal multiplicity sums. No generic finite-cutoff prime-statistic linearity is asserted.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-20
+Declaration: Secondgen.Admission.OddURH.logMoment_sub
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Role: Subtraction commutes with the finite logarithmic moment.
+Material hypotheses: Two real readout sequences and a prefix length.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-21
+Declaration: Secondgen.Admission.OddURH.logMoment_limit
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Role: Coordinate convergence passes through the fixed finite logarithmic moment.
+Material hypotheses: For every j, F(k,j) tends to Q(j); fixed n. This is a general finite-limit theorem.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-22
+Declaration: Secondgen.Admission.OddURH.block_success
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Role: Three ordered limits imply eventual signed block success.
+Material hypotheses: For fixed n,N an X-limit to logMoment(z N); coordinate N-limits to T; B_j*(Q_j-T_j)->0; positive c. All three are explicit premises.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-23
+Declaration: Secondgen.Admission.OddURH.blockBound_of_success
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Role: Sequential eventual successes imply the frequent BlockBound.
+Material hypotheses: The success hypothesis with its same n,N,X order.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-24
+Declaration: Secondgen.Admission.OddURH.principal_block_limit
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Role: The actual principal mixed prime statistic converges to the logarithmic moment of the principal zeroStatistics of odd tests.
+Material hypotheses: Fixed n,N; the existing principalMomentPNT reconstruction, with principal_block_statistic. No selected-family input.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-25
+Declaration: Secondgen.Admission.OddURH.principal_block_estimate
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Role: For every fixed prefix and epsilon>0, sufficiently large radii then cutoffs meet the principal comparison.
+Material hypotheses: Actual principalReading and principalMomentPNT; no selected-family data or general extension.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-26
+Declaration: Secondgen.Admission.OddURH.OddReconstruction.summed_limit
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Role: Original odd-test limits give the limit of their finite summed statistic.
+Material hypotheses: Actual OddReconstruction; fixed n,N.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-27
+Declaration: Secondgen.Admission.OddURH.mixed_limit
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Role: AHVRPNT family reconstruction gives the direct mixed-test BlockLimit.
+Material hypotheses: Actual family extension and odd-anchor decompositions.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-28
+Declaration: Secondgen.Admission.OddURH.blockBound_transfer
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Role: Finite prime successes imply a bound for the mean factor-minus-critical gap.
+Material hypotheses: BlockLimit, decompositions and BlockBound; preserves the minorant direction.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-29
+Declaration: Secondgen.Admission.OddURH.iff_blockBound
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Role: Object zero-line law iff BlockBound at every fixed budget 0<c<2.
+Material hypotheses: GlobalPLSIAdapter, Factorization, decompositions and BlockLimit.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-30
+Declaration: Secondgen.Admission.OddURH.BlockLimit.ceiling
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean
+Role: Exact reconstruction supplies the one-sided ceiling for every positive delta.
+Material hypotheses: BlockLimit, decompositions and delta>0.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-31
+Declaration: Secondgen.Admission.OddURH.line_of_block_ceiling
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean
+Role: One-sided statistic overestimation control and a comparison force the object's line law.
+Material hypotheses: Adapter, factorization, decompositions, BlockCeiling, BlockBound and c+delta<2; no exact reconstruction required.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-32
+Declaration: Secondgen.Admission.OddURH.selected_iff_summed_blocks
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean
+Role: Selected URH iff two-sector summed block comparisons at budget one.
+Material hypotheses: DownwardProviders, both OddReconstructions, both factorization families, and Grand statistic identification.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: standard three plus TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA
+
+LOG_ENDPOINT_RECORD AXL-33
+Declaration: Secondgen.Admission.OddURH.selected_urh_of_block_ceilings
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean
+Role: Selected URH from per-object mixed block comparisons and one-sided ceilings.
+Material hypotheses: DownwardProviders, motivic->Grand cover, Grand adapter/decompositions/gamma expansions; per-object c+delta<2. Forward implication only.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: standard three plus TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA
+
+LOG_ENDPOINT_RECORD AXL-34
+Declaration: Secondgen.Admission.OddURH.selected_iff_gamma_blocks
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean
+Role: Selected URH iff direct mixed gamma block comparisons for fixed 0<c<2.
+Material hypotheses: Same structural gamma data plus direct BlockLimit for each object; no principal object or operator extension is required.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: standard three plus TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA
+
+LOG_ENDPOINT_RECORD AXL-35
+Declaration: Secondgen.Admission.OddURH.selected_iff_ahvr_blocks
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean
+Role: Selected URH iff mixed gamma blocks at budget one, deriving their limits via AHVRPNT.
+Material hypotheses: Previous gamma structures, principal inputs, actual AHVRPNT family extension and statistic identification.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: standard three plus TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA
+
+LOG_ENDPOINT_RECORD AXL-36
+Declaration: Secondgen.Admission.OddURH.selected_iff_remaining_blocks
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean
+Role: Selected URH iff comparisons for Grand objects other than the identified principal index.
+Material hypotheses: DownwardProviders, motivic cover, principalMomentPNT extension, statistic identity, decompositions, nonprincipal factorizations and XiGerm at the principal first anchor.
+Evidence: CV-03 final URHLogSpine report
+Printed dependencies: standard three plus TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA
+
+LOG_ENDPOINT_RECORD AXL-37
+Declaration: Secondgen.Admission.OddURH.adapterFactorGap
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFactorGap.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFactorGap.lean
+Role: Defines B_j times factorTerm minus criticalResolvent.
+Material hypotheses: Matching adapter datum and factorization.
+Evidence: CV-03 additional dependency report; outside the final 36
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-38
+Declaration: Secondgen.Admission.OddURH.OddReconstruction.factorGap
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFactorGap.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFactorGap.lean
+Role: Specializes the factor gap to a reconstruction.
+Material hypotheses: Supplied OddReconstruction and factorization.
+Evidence: CV-03 additional dependency report; outside the final 36
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-39
+Declaration: Secondgen.Admission.OddURH.OddReconstruction.factorGap_zero
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFactorGap.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFactorGap.lean
+Role: Specialized factor gap tends to zero on the line.
+Material hypotheses: Supplied reconstruction/factorization and line law.
+Evidence: CV-03 additional dependency report; outside the final 36
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-40
+Declaration: Secondgen.Admission.OddURH.OddReconstruction.factorGap_excess
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFactorGap.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFactorGap.lean
+Role: Specialized off-line factor gap eventually exceeds every c<2.
+Material hypotheses: Supplied reconstruction/factorization, off-line marked zero and c<2.
+Evidence: CV-03 additional dependency report; outside the final 36
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-41
+Declaration: Secondgen.Admission.OddURH.logAverage_tendsto_of_eventually_constant
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean
+Role: A finite initial segment does not alter an eventual constant's mean limit.
+Material hypotheses: Sequence eventually equal to the constant.
+Evidence: CV-03 additional dependency report; outside the final 36
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+LOG_ENDPOINT_RECORD AXL-42
+Declaration: Secondgen.Admission.OddURH.reciprocalExcess
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReciprocal.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReciprocal.lean
+Role: Defines B_j*(B_j*(R_j-A_j)-1).
+Material hypotheses: Three real sequences; signed quantity.
+Evidence: CV-03 additional dependency report; outside the final 36
+Printed dependencies: propext, Classical.choice, Quot.sound
+
+19. DIRECT INDEX: LOGARITHMIC DEFINITIONS AND IMPORTED BX COUNTERPARTS
+---------------------------------------------------------------------
+
+The following rows are source-inspected at the CV-03 pin and imported
+by its successful target. Their evidence class is distinct from the
+individually printed AXL declarations.
+
+LOG_SOURCE_RECORD DL-01
+Declarations:
+  Secondgen.Admission.OddURH.logAverage
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean
+Role: Exactly OZDIAsym.LogarithmicDensity.mean: normalized sum over positive indices 1 through n.
+Evidence: S-A5 / CV-03 successful import graph. No individual final-36 dependency report is assigned to these rows.
+
+LOG_SOURCE_RECORD DL-02
+Declarations:
+  Secondgen.Admission.OddURH.ReciprocalMean
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMean.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMean.lean
+Role: Signed nonpositive reciprocal-excess mean at unbounded prefix lengths.
+Evidence: S-A5 / CV-03 successful import graph. No individual final-36 dependency report is assigned to these rows.
+
+LOG_SOURCE_RECORD DL-03
+Declarations:
+  Secondgen.Admission.OddURH.logMoment
+  Secondgen.Admission.OddURH.mixedPrime
+  Secondgen.Admission.OddURH.summedPrime
+  Secondgen.Admission.OddURH.BlockLimit
+  Secondgen.Admission.OddURH.BlockBound
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Role: Finite-prefix mixed and summed statistics remain distinct; fixed n,N reconstruction and signed block comparison.
+Evidence: S-A5 / CV-03 successful import graph. No individual final-36 dependency report is assigned to these rows.
+
+LOG_SOURCE_RECORD DL-04
+Declarations:
+  Secondgen.Admission.OddURH.BlockCeiling
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean
+Role: Eventually in n, every N, eventually in X: statistic <= critical moment + delta.
+Evidence: S-A5 / CV-03 successful import graph. No individual final-36 dependency report is assigned to these rows.
+
+LOG_SOURCE_RECORD DL-05
+Declarations:
+  Secondgen.Admission.OddURH.selected_iff_sparse_budgets
+  Secondgen.Admission.OddURH.selected_b_tier_root
+  Secondgen.Admission.OddURH.selected_iff_liminf
+  Secondgen.Admission.OddURH.arithmeticReadout
+  Secondgen.Admission.OddURH.exhaustion_iff_urh
+  Secondgen.Admission.OddURH.selected_iff_pair_factors
+  Secondgen.Admission.OddURH.selected_urh_iff_gamma_pair
+  Secondgen.Admission.OddURH.selected_urh_iff_xi_pair
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean
+Role: Exact original root and BX-03/BX-05 counterparts; stronger pair variants retain their extra structures.
+Evidence: S-A5 / CV-03 successful import graph. No individual final-36 dependency report is assigned to these rows.
+
+LOG_SOURCE_RECORD DL-06
+Declarations:
+  Secondgen.Admission.OddURH.finiteHecke_zero_cover
+  Secondgen.Admission.OddURH.DownwardProviders.dedekind_cover
+  Secondgen.Admission.OddURH.DownwardProviders.finiteHecke_cover
+  Secondgen.Admission.OddURH.literal_character_zero_iff
+  Secondgen.Admission.OddURH.selectedExtra
+  Secondgen.Admission.OddURH.selected_split
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXSplit.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXSplit.lean
+Role: BX-01 zero-preserving coverage and exact selected zero-union split.
+Evidence: S-A5 / CV-03 successful import graph. No individual final-36 dependency report is assigned to these rows.
+
+LOG_SOURCE_RECORD DL-07
+Declarations:
+  Secondgen.Admission.OddURH.AxisReadout.eventual_cutoffs_of_line
+  Secondgen.Admission.OddURH.AxisReadout.iff_cutoffs_threshold
+  Secondgen.Admission.OddURH.AxisReadout.iff_nested_cutoffs
+  Secondgen.Admission.OddURH.universal_iff_cutoffs_threshold
+  Secondgen.Admission.OddURH.universal_iff_nested_cutoffs
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXCutoff.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXCutoff.lean
+Role: BX-02 now includes the entire fixed range 0<c<=1 and explicit nested quantifiers.
+Evidence: S-A5 / CV-03 successful import graph. No individual final-36 dependency report is assigned to these rows.
+
+LOG_SOURCE_RECORD DL-08
+Declarations:
+  Secondgen.Admission.OddURH.ForwardReadout
+  Secondgen.Admission.OddURH.AxisReadout.toForward
+  Secondgen.Admission.OddURH.ForwardReadout.eventual_excess
+  Secondgen.Admission.OddURH.bx04_forward
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXForward.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXForward.lean
+Role: BX-04 with eventual integrability/lower domination and no support requirement.
+Evidence: S-A5 / CV-03 successful import graph. No individual final-36 dependency report is assigned to these rows.
+
+LOG_SOURCE_RECORD DL-09
+Declarations:
+  Secondgen.Admission.OddURH.scaled_axisKernel_tendsto
+  Secondgen.Admission.OddURH.CenteredDivisor.pair_excess
+  Secondgen.Admission.OddURH.CenteredDivisor.iff_below_two
+  Secondgen.Admission.OddURH.CenteredDivisor.iff_liminf_lt_two
+  Secondgen.Admission.OddURH.CenteredDivisor.sparse_iff_liminf_le_one
+  Secondgen.Admission.OddURH.CenteredDivisor.sparse_of_one_add_error
+  Secondgen.Admission.OddURH.OddReconstruction.iff_pair_factor
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPair.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPair.lean
+Role: A reflected pair supplies the threshold two; these conclusions require stronger data than unrestricted AxisReadout.
+Evidence: S-A5 / CV-03 successful import graph. No individual final-36 dependency report is assigned to these rows.
+
+LOG_SOURCE_RECORD DL-10
+Declarations:
+  Secondgen.Admission.OddURH.XiGerm
+  Secondgen.Admission.OddURH.XiGerm.read
+  Secondgen.Admission.OddURH.principal_critical_eq
+  Secondgen.Admission.OddURH.principal_read_iff_line
+  Secondgen.Admission.OddURH.selected_urh_iff_xi
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHXi.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHXi.lean
+Role: Principal exclusion requires actual full-readout/germ identification; a match of the restricted critical measure alone does not supply it.
+Evidence: S-A5 / CV-03 successful import graph. No individual final-36 dependency report is assigned to these rows.
+
+20. MATCHING LOGARITHMIC NATIVE RECEIPT
+---------------------------------------
+
+CV-03
+
+  Request: dai-anchors-logone-a5f58dce47-e01
+  Repository: randogelist/attack-on-stokes
+  Source commit: a5f58dce47b7643a7fb1d97d200f413ae8094eca
+  Package: OZDI_asym
+  Target:
+    +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHLogSpine:leanArts
+
+  Worker: leaner-e-01
+  Runner: Leaner
+  Slot: 01
+  Run: 50543991168
+  Attempt: 1
+  Controller commit: 2e250afcf45d4ca2535a0f782cf4a76eae234f2f
+
+  Immutable request:
+    https://github.com/randogelist/test/blob/2e250afcf45d4ca2535a0f782cf4a76eae234f2f/requests/dai-anchors-logone-a5f58dce47-e01.json
+
+  Completed worker job:
+    https://github.com/randogelist/test/actions/runs/50543991168/job/155957991887
+
+  Observed actual build:
+    Built OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHFactorGap (26s)
+    Built OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHLogAverage (26s)
+    Built OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHReciprocal (26s)
+    Built OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHBlockTest (3.7s)
+    Built OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHMean (3.8s)
+    Built OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHBlock (3.9s)
+    Built OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHLogSpine (3.0s)
+
+  Result: FINISHED, phase build, exit_code 0.
+  Completion: 19 December 2026, 22:51:06 Europe/Berlin.
+  Exact log timestamp: 2026-12-19T21:51:06.027834+00:00.
+
+  Final target reports:
+    36 distinct declarations;
+    29 exactly propext, Classical.choice, Quot.sound;
+    7 selected declarations additionally using RHAX00_FAMILY_DATA.
+
+  Entire-job reports:
+    71 reports including repeats; 42 distinct declarations;
+    35 standard-three and 7 with the family-data axiom.
+    No sorryAx appears in the printed lists.
+
+  Preliminary messages:
+    Eleven cache-probe exit-3 records reported an out-of-date target
+    requiring rebuild. All preceded the successful build lines.
+    They are not a failed final theorem result.
+
+  Build completed successfully (9864 jobs).
+  That is a build-graph total, not a count of freshly compiled modules.
+
+  The immutable request and native log bind the same source, target,
+  worker, run and attempt. The later supplement commit 2b4f8961 is
+  documentation, not the compiled source.
+
+  The log was fetched once; all extraction used the retained response.
+  No repeated state polling, worker submission, retry, local Lean/Lake/
+  kernel execution, or hashing was performed for this update.
+
+  Evidence remains a source-bound native work pass and the specified
+  printed dependency reports. It does not establish final certification,
+  database admission, literal realization of every represented object,
+  any missing provider, or URH.
+
+21. FINAL CURRENT INVENTORY
+----------------------------
+
+  CV-01: 31 earlier printed endpoint rows retained at their own source.
+  CV-02: 26 final gamma reports plus 1 distinct dependency report.
+  CV-03: 36 final logarithmic reports plus 6 distinct dependency reports.
+  These lists have overlap; they are not added as disjoint theorem counts.
+
+  Source indices:
+    baseline: 30 groups, 100 names;
+    gamma update: 11 groups, 31 names;
+    logarithmic update: 10 groups, 43 names.
+  Definitions and imported counterparts retain their stated evidence class.
+
+  Five retained paper BX derivations:
+    all now have exact named Lean counterparts in the CV-03 import graph.
+
+  Active supplier WX_RECORD entries: 7.
+  Alternate formulations refine their receiving theorems and possible
+  implementation routes. They do not prove the actual suppliers.
+  The CV-02 gamma alternative profile remains separate from the active
+  count; the newer direct block/ceiling paths have their own stated inputs.
+
+  Exact conditional selected-family capstones: matching native work pass.
   Actual selected supplier instantiation: open.
   A-Tierability-ready declaration for URH: not issued.
 
