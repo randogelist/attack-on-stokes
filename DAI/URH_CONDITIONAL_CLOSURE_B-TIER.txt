@@ -924,6 +924,7 @@ Direct source index:
   D-01, F-13, P-01..P-06; AX-28..AX-31.
 Current gap:
   No actual motivic family reconstruction/readout instance is supplied in the indexed closure.
+  DAI/URH_WX05_PRELEAN.md derives all six fields from a matched Euler expansion and analytic hypotheses. Section 6 covers Artin L-functions holomorphic on the strip, including sums of monomial representations. The selected identifications remain open.
 WX -> BX exit criterion:
   Complete paper construction of every required readout field for every selected motivic object.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
@@ -4820,6 +4821,7 @@ Required contract:
   rhoM : forall m, ReflectLeft (selectedFamilies.motivic.marked.nontrivialZero m).
 Available composition:
   An actual motivic AxisReadout/CenteredDivisor, or a direct selected reflection theorem.
+  DAI/URH_WX05_PRELEAN.md sections 1 and 5 give an equivalent comparison on finite strip grids and its prime-power version. Sections 6–7 give reflection from positive Artin orders or a matching strip functional equation.
 Dependencies: RI-01, RI-02
 Remaining gap:
   Strip holomorphy and one nonzero strip value do not supply reflection. No selected motivic reflection instance is constructed here.

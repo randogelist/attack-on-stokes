@@ -1,9 +1,28 @@
 URH   /   WX-05   /   Actual motivic readout family
-OPEN   ·   H-05   ·   Revision 3 of the conditional closure register
+OPEN   ·   H-05   ·   R_READOUT, retained in revision 4
 
 Build one readout for each selected motivic object. The first test is
 whether every left-hand zero has a reflected abscissa on that same
 object. A failure here rules out the requested readout.
+
+Pre-Lean result
+---------------
+
+Revision 4 retains this full WX-05 contract under R_READOUT. The active
+WX-I05 contract in R_IMAGE needs only same-object reflection. Section 1
+of the paper gives an equivalent comparison on finite grids for WX-I05.
+Section 5 also gives a version using finite prime-power data.
+Sections 2–5 derive the readout from a matched Euler expansion,
+continuation, boundary orders, completed reflection and a growth bound.
+The arithmetic statistic uses finite prime-power data and a pole
+polynomial. Section 6 applies it to Artin L-functions, including sums
+of monomial representations. Section 7 gives the six fields. Section 8
+checks the sign of a finite reading and an example where WX-07 fails.
+
+Both selected-family suppliers remain open. The missing step is to
+establish the hypotheses for the actual objects or give other proofs
+for those they miss. These are paper results only.
+https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX05_PRELEAN.md
 
 Exact Lean goal
 ---------------
@@ -95,8 +114,9 @@ Lean namespace  Secondgen.Admission.OddURH
   URHMovingAnchor.lean  L52  AxisReadout
   URHBTier.lean  L52  selected_b_tier_root
 
-Register entry
-https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L873
+Revision 4 readout and reflection contracts
+https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L910-L928
+https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4811-L4822
 
 First Lean reference
 https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXResidual.lean#L20
