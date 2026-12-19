@@ -1,0 +1,156 @@
+TARGET: OZDI_FIXED_ODD_DERIVATIVE_DENSITY
+BRANCH: main
+MODE: B_TIER
+DATE: 19 December 2026
+PAPER: DAI/OZDI_FIXED_ODD_DERIVATIVE_DENSITY.md
+SOURCE: OZDI_asym/OZDI_asym/FixedOdd.lean
+OPTIONAL TARGET: +OZDI_asym.FixedOdd:leanArts
+ENDPOINT: Secondgen.Admission.OZDI_FIXED_ODD_DERIVATIVE_DENSITY
+STATUS: Paper derivation with elementary PreLean source. Native check pending.
+
+1. Scope and definitions
+========================
+
+Fix s = 2k + 3, k a nonnegative integer. Set a = s - 1 and
+A_n = n! / a^(n+1). For integer orders n write
+
+  X_n = (-1)^n zeta^(n)(s) = |zeta^(n)(s)|,
+  Z_(n,J) = (zeta^(n+j)(s))_(0 <= j <= J),
+  D_n = n - ceil(2n / log n) for n >= 20.
+
+Height H(P) is the maximum absolute coefficient in the ordinary monomial
+basis. Degree means total degree unless a variable is specified. The
+argument s stays fixed as n increases. A failure at n is counted once,
+even if several different polynomials fail. All logs are natural.
+
+The elementary source concerns s = 3 and J = 1. Its quantified margin is
+
+  n >= 20, P in Z[X,Y], 1 <= deg P <= D_n, H(P) <= n/4
+     ==> |P(zeta^(n)(3), zeta^(n+1)(3))| > (2/5) n! / 2^(n+1).
+
+It also bounds failures over the whole family in any positive window
+(u,u+L] by 19, and gives limit zero for the supremum of the failure
+proportion over u as L tends to infinity. The cutoff is sufficient.
+There is no assertion that all 19 initial orders fail.
+
+2. Inputs and evidence
+======================
+
+AX-FO-01   Secondgen.Admission.shiftedJet_hasSum in
+  secondgen/PreLean/Spine/Admission/PArithmetic.lean, imported through
+  OZDI_asym.main. At shift 0 and index (0,n) the jet is the actual
+  n-th derivative at 3. Multiplication by (-1)^n makes all terms
+  nonnegative, giving the logarithmic moment that represents its norm.
+
+AX-FO-02   The counting convention follows OZDI_asym.Spine.Windows and
+  OZDI_asym.Density. The existing tail theorem fixes a polynomial family
+  and increases the common argument. Its quantifiers do not supply a
+  derivative-order estimate. The arithmetic work here starts at AX-FO-01.
+
+Prior native work records for the two imported roots
+  OZDI_asym.main at d32b4db2a5
+  https://github.com/randogelist/test/actions/runs/50429555849/job/155599406031
+  OZDI_asym.Density at 39a65fc95e4c8e789523421be5ec49aebe694d61
+  https://github.com/randogelist/test/actions/runs/50432016941/job/155607662917
+
+Classical inputs include the Dirichlet series on Re s > 1, the gamma
+integral, the gamma recurrence, Fourier and contour analysis, and the
+Erdos-Turan discrepancy inequality. Section 7 alone uses the irrationality
+of zeta(3) and, for growing heights there, the published irrationality
+measure mu(zeta(3)) < 14. See the reference in that section.
+No CX input is used. RH, automorphic GRH, Ball-Rivoal and P-admission
+are absent from the deductions.
+
+3. Elementary derivations and source map
+========================================
+
+Each BX below has an on-paper derivation. The Lean files in this section
+are prepared source only. File names are relative to
+OZDI_asym/OZDI_asym/FixedOdd/ unless indicated otherwise.
+
+BX-FO-01   Positive moments and their error, sections 2 and 2.1.
+  Jets.lean uses AX-FO-01. Moments.lean evaluates the integrals of
+  K_(n,k)(t) = (log t)^n / t^(k+1) by u = k log t. Cell.lean compares
+  the two endpoints on [m,m+1] to K_(n,2) plus or minus 16 K_(n,3).
+  SumComparison.lean integrates, sums both inequalities and passes to
+  the limit. The resulting error at 3 is at most 16 n! / 3^(n+1).
+  Relative to A_n this is at most 16(2/3)^21 < 1/100 for n >= 20.
+
+BX-FO-02   Degree and ratio bounds, sections 2 and 2.1.
+  Degree.lean gives n^D_n <= A_n/2 by the exponential series at s = 3.
+  Envelope.lean uses BX-FO-01 and 2 A_(n+1) = (n+1) A_n to obtain
+  0.99 A_n <= X_n <= 1.01 A_n and 1 + 9n/20 <= r <= n for
+  r = X_(n+1)/X_n. Therefore r^D_n <= X_n.
+
+BX-FO-03   Bivariate polynomial margin, (1a).
+  Weights.lean orders monomials by total degree then second exponent.
+  Distinct active weights are separated by a factor at least r from
+  BX-FO-02. Dominance.lean bounds the tail below the largest weight V
+  by 5V/9 since 9H <= 5(r-1). Polynomial.lean uses the ordinary
+  MvPolynomial support, total degree, evaluation and the integer lower
+  bound on a nonzero coefficient. At least one active weight is >= X_n.
+  The reverse triangle inequality yields at least 4X_n/9 >= 11A_n/25,
+  strictly greater than 2A_n/5. The specialization is
+  Secondgen.Admission.FixedOdd.elementary_margin in ../FixedOdd.lean.
+
+BX-FO-04   Uniform failure density, (1b).
+  By BX-FO-03 all failures belong to the positive orders 1 through 19.
+  The supremum over windows is bounded by 19/L when L > 0. The root
+  ../FixedOdd.lean packages the tail, the finite bound and the limit.
+  This proof is independent of the longer expansions below.
+
+4. Paper results beyond the elementary Lean source
+==================================================
+
+BX-FO-05   Two derivatives at any fixed odd s >= 3, (1).
+  Section 2 bounds the sum-integral error by twice the maximum of
+  t^(-s)(log t)^n. The ratio tends to (n+1)/a in relative terms.
+  The gap log X_n - D_n log r = n + o(n) separates all degrees.
+  The geometric tail at height n/(2a) costs at most 2V/3 eventually,
+  giving the margin A_n/n.
+
+BX-FO-06   Fixed-block expansion and noncancellation, (4) through (13).
+  Sections 3 and 4 subtract the pole, isolate the first Poisson mode,
+  integrate the complex Gaussian to arbitrary finite order and evaluate
+  its formal specialization at 1/w = 0 by the gamma integral. A rational
+  difference cannot have a single isolated pole in a translation orbit.
+  This proves (9) via (10). The triangular substitution then gives (11).
+  Section 5 extracts the top frequency. Finite dimensionality gives
+  one sufficient truncation for all tests at fixed s,J,D.
+
+BX-FO-07   Exceptional counts for fixed blocks, (2), (3) and (14).
+  Sections 5.1 and 6 use BX-FO-06. An independent finite family of
+  analytic germs supplies the small-value bound (14). Interpolation on
+  short logarithmic windows gives (3) for fixed complex tests. On
+  dyadic blocks the phase curvature gives discrepancy
+  O(R^(-1/4) log^3 R). The union bound over O(R^(epsilon M)) integer
+  tests leaves O(N^(1-delta)) exceptional orders for positive epsilon,
+  delta at fixed s,J,D. Section 6.3 diagonalizes finite test families.
+  Neither a numerical exponent nor a prescribed joint growth schedule
+  is asserted. The sequence independence statement is modulo equality
+  off a set of density zero.
+
+BX-FO-08   Including the base value, (15) and section 7.1.
+  The linear-form lower bound c H^(-13) at zeta(3) dominates the
+  geometric tail in the moving variable for H <= A_n^(1/15), with
+  degree at most one in the base and arbitrary moving degree. For
+  fixed blocks, section 7.1 uses BX-FO-07 with the same lower bound
+  after clearing fixed denominators, and counts pairs of polynomials.
+
+5. Gaps and status
+==================
+
+The local paper count covers BX-FO-01 through BX-FO-08. The longer
+saddle, formal-series and discrepancy arguments merit independent review.
+Only BX-FO-01 through BX-FO-04 have PreLean drafts. The optional target
+leaves the default core unchanged. No new worker request, native result,
+kernel audit, certification or database admission is recorded here.
+
+The stronger numerical question would require passing all nonzero
+rational polynomials simultaneously at an individual order on infinitely
+many orders or on a positive proportion of them. The estimates above
+depend on test size and do not resolve that separate question. The
+OZDI-PDE and PNT-DAI obligations retain their previous status.
+
+A-Tierability ready
+Remaining WX endpoints: 0

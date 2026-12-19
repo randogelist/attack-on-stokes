@@ -32,3 +32,8 @@ roots = ["OZDI_asym.Density"]
 name = "OZDIAsymDensityOne"
 roots = []
 globs = ["OZDI_asym.DensityOne", "OZDI_asym.DensityOne.+"]
+
+[[lean_lib]]
+name = "OZDIAsymFixedOdd"
+roots = []
+globs = ["OZDI_asym.FixedOdd", "OZDI_asym.FixedOdd.+"]
