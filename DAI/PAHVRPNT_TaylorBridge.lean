@@ -4,7 +4,7 @@ import PreLean.Spine.Admission.PAHVRPNT
 # One centered finite reading and the order-one obstruction
 
 Standalone B-Tier source candidate for the secondgen import path at
-890e75c678f3f8311faa2c9f8636cdd8afcec7c8. No native build is claimed.
+a4f8c9c8eb8955ba45bf17e37a307bed1b13e839. No native build is claimed.
 The GP tensor estimates and the RR field statements are in the companion TXT.
 The declarations here use the polynomial, jet and binomial objects of the
 import directly. The universal finite inequality is a conclusion of an
@@ -111,6 +111,26 @@ theorem scaled_sub_difference (p : Poly) (hp : Relation p) (k l : ℕ → ℕ)
     Tendsto (fun N => scaled p N - brDifference p k l N) atTop (𝓝 0) := by
   have ht := (scaled_error p hp).sub (brDifference_relation_error p k l hk hl hp)
   rw [sub_zero] at ht
+  refine ht.congr' ?_
+  filter_upwards with N
+  ring
+
+/-- The newly checked paired tail limit transfers to a single diagonal
+reading for a relation. The subtracted prefix uses the exact gradient. -/
+theorem scaled_tail_limit (p : Poly) (hp : Relation p) (M : ℕ) :
+    Tendsto (fun N => (scaled p N - (8 / 27 : ℂ) * brPrefix p M N) /
+      ((1 + point M : ℝ) : ℂ)^N) atTop (𝓝 ((8 / 27 : ℂ) * mangoldtBeta p.vars p M)) := by
+  have hk : ∀ᶠ N : ℕ in atTop, N ≤ id N := Eventually.of_forall fun _ => le_rfl
+  have hl : ∀ᶠ N : ℕ in atTop, id N < Nat.succ N := Eventually.of_forall Nat.lt_succ_self
+  have ha : 1 < 1 + point M := lt_add_of_pos_right _ (by unfold point; positivity)
+  have he := scaled_sub_difference p hp id Nat.succ hk hl
+  have hd : Tendsto (fun N => (scaled p N - brDifference p id Nat.succ N) /
+      ((1 + point M : ℝ) : ℂ)^N) atTop (𝓝 0) := by
+    apply tendsto_zero_iff_norm_tendsto_zero.mpr
+    simpa only [norm_div, norm_pow, Complex.norm_of_nonneg (zero_lt_one.trans ha).le] using
+      he.norm.div_atTop (tendsto_pow_atTop_atTop_of_one_lt ha)
+  have ht := hd.add (brDifference_tail_limit p id Nat.succ hk hl hp M)
+  rw [zero_add] at ht
   refine ht.congr' ?_
   filter_upwards with N
   ring
