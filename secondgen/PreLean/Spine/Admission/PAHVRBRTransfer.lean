@@ -34,7 +34,7 @@ theorem brShift_transfer (p : Poly) (u : ℕ → ℂ) (c : ℂ)
   have he : Tendsto (fun N => brShift (d N) (brExact p) N / (2 : ℂ) ^ (d N))
       atTop (𝓝 0) := by
     apply tendsto_zero_iff_norm_tendsto_zero.mpr
-    simpa only [norm_div, norm_pow, Complex.norm_two] using
+    simpa only [norm_div, norm_pow, Complex.norm_two, Function.comp_apply] using
       (brShift_exact_limit p d hc).norm.div_atTop
         ((tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℝ) < 2)).comp (brCube_tendsto d hc))
   have ht := (brShift_noise_limit _ h d).add (he.const_mul c)
