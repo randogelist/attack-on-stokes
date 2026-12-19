@@ -128,5 +128,8 @@ globs = [
   "PreLean.Spine.Admission.PAHVRPowerBasis",
   "PreLean.Spine.Admission.PAHVRVandermonde",
   "PreLean.Spine.Admission.PAHVRPowerMoments",
+  "PreLean.Spine.Admission.PAHVRGrowth",
+  "PreLean.Spine.Admission.PAHVRLogRate",
+  "PreLean.Spine.Admission.PAHVRSubexponential",
   "PreLean.Spine.Admission.PAHVRPNT",
 ]

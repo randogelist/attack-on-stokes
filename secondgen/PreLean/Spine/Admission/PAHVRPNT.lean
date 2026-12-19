@@ -4,9 +4,15 @@ import PreLean.Spine.Admission.PAHVRAsymptotic
 import PreLean.Spine.Admission.PAHVRRelation
 import PreLean.Spine.Admission.PAHVRCutoff
 import PreLean.Spine.Admission.PAHVRPowerMoments
+import PreLean.Spine.Admission.PAHVRSubexponential
 
 /-!
-# Exact recovery of the original transform with compact AHVR tests
+# Subexponential growth and exact recovery of the P-functional
+
+The open target is AHVRSubexponentialCriterion. For every polynomial
+relation, the logarithm of one plus the normalized response should be
+o(r). The equivalence below uses the leading prime power to rule out
+intermediate growth for this particular response family.
 
 One can select as many even shifts as there are coordinates, arbitrarily
 far out. For all sufficiently large windows the truncated measurements
@@ -299,5 +305,42 @@ theorem algebraicIndependent_iff_ahvr_exponential :
     by_contra hn
     obtain ⟨p, hp, _, _, ⟨i, hi⟩, hg⟩ := exists_minimal_transverse_relation hn
     exact hg i hi ((ahvr_explicit_threshold p.vars p).mp (h p hp) i hi)
+
+/-- The open arithmetic target. The scale is determined by the variables
+of p. The response is the full corrected spectral sample at 2r. -/
+def AHVRSubexponentialCriterion : Prop :=
+  ∀ p : Poly, Relation p →
+    HasSubexponentialGrowth (ahvrNormalizedResponse p.vars p)
+
+/-- This is an equivalence of targets. The required upper bound on the
+growth of the normalized responses remains to be established. -/
+theorem algebraicIndependent_iff_ahvr_subexponential :
+    AlgebraicIndependent ℚ zetaJet ↔ AHVRSubexponentialCriterion := by
+  rw [algebraicIndependent_iff_ahvr_exponential]
+  unfold AHVRSubexponentialCriterion
+  exact forall_congr' fun p => forall_congr' fun _ =>
+    (ahvr_explicit_threshold p.vars p).trans (ahvr_subexponential_iff p.vars p).symm
+
+/-- The logarithmic formulation is well-defined even at a zero response. -/
+theorem algebraicIndependent_iff_ahvr_log_rate :
+    AlgebraicIndependent ℚ zetaJet ↔
+      ∀ p : Poly, Relation p →
+        Tendsto (fun r : ℕ => Real.log (1 + ahvrNormalizedResponse p.vars p r) / (r : ℝ))
+          atTop (𝓝 0) := by
+  rw [algebraicIndependent_iff_ahvr_subexponential]
+  unfold AHVRSubexponentialCriterion
+  exact forall_congr' fun p => forall_congr' fun _ =>
+    subexponentialGrowth_iff_log (ahvrNormalizedResponse_nonneg p.vars p)
+
+/-- For these sequences, arbitrarily late samples at each positive rate
+already suffice. In general such a subsequence bound is weaker. -/
+theorem algebraicIndependent_iff_ahvr_sparse_subexponential :
+    AlgebraicIndependent ℚ zetaJet ↔
+      ∀ p : Poly, Relation p → ∀ ε : ℝ, 0 < ε → ∃ᶠ r : ℕ in atTop,
+        ahvrNormalizedResponse p.vars p r ≤ Real.exp (ε * (r : ℝ)) := by
+  rw [algebraicIndependent_iff_ahvr_subexponential]
+  unfold AHVRSubexponentialCriterion
+  exact forall_congr' fun p => forall_congr' fun _ =>
+    (ahvr_subexponential_iff p.vars p).trans (ahvr_sparse_subexponential_iff p.vars p).symm
 
 end Secondgen.Admission
