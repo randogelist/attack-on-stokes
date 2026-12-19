@@ -35,6 +35,24 @@ are jointly algebraically independent over $\mathbb C$ modulo equality outside a
 
 The [DAI density note](../DAI/OZDI_SHIFTED_JET_DENSITY_B-TIER.txt) explains the quantifiers. [Uniform exceptions for bounded degree](../DAI/OZDI_UNIFORM_DENSITY_B-TIER.txt) is a further paper result.
 
+## ZETA_FRONTIER · Differential algebraic independence over $\mathbb C(s)$
+
+The [Lean theorem](OZDI_asym/ZETA_FRONTIER/main.lean) `Secondgen.Admission.ZETA_FRONTIER` states that the family
+
+$$
+\left( s\longmapsto \zeta^{(m)}(s+2k)\right)_{(k,m)\in\mathbb N^2}
+$$
+
+is algebraically independent over $\mathbb C(s)$. Every polynomial involves only finitely many shifts and orders. A relation would have to hold throughout some right half-plane. The theorem leaves open which relations hold at a single numerical argument.
+
+The [coefficient comparison](OZDI_asym/ZETA_FRONTIER/Spine/Polynomial.lean) rewrites a polynomial with coefficients in $\mathbb C[s]$ as a polynomial in the extra variable $s$ with polynomials in the jets as coefficients. The [substitution](OZDI_asym/ZETA_FRONTIER/Spine/Ray.lean) $s=2r+3$ preserves nonzero polynomials and recovers the shifted jets. By the [leading-term theorem](OZDI_asym/FixedOrderZero/Leading.lean), each such nonzero test is nonzero for every sufficiently large $r$, ruling out an identity.
+
+The [scalar extension](OZDI_asym/ZETA_FRONTIER/Spine/Scalars.lean) inverts each nonzero polynomial in $s$ because its finitely many roots lie outside some right half-plane. The lemma `rationalMap_X` identifies the indeterminate with the germ of $s\mapsto s$.
+
+[Source `5c087aec26`](https://github.com/randogelist/attack-on-stokes/tree/5c087aec2690064ca0f3440f33bb93701b4c6e8b/OZDI_asym/OZDI_asym/ZETA_FRONTIER) · [Immutable request](https://github.com/randogelist/test/blob/c2dd4918f25ff2d99dd6b2f2f79ed91d0710a4df/requests/zeta-frontier-5c087aec26-e01.json) · [Native build exit 0](https://github.com/randogelist/test/actions/runs/50506197708/job/155840264353)
+
+The Lean 4.33.0 work check on `leaner-e-01` reports only `propext`, `Classical.choice` and `Quot.sound` for both declarations. Independent final certification is separate.
+
 ## Density one for growing tests
 
 The [paper proof](../DAI/OZDI_Density_One.md) gives a single set of shifts of density one. At each good shift $r$, all nonzero integer polynomials in the square of jets with labels and total degree at most $d_r=\lfloor\sqrt{\log\log r}\rfloor$ and height at most $\exp(r/\log r)$ pass a strict lower bound. The number of exceptions through $N$ is $O_\varepsilon(N^\varepsilon)$ for every $\varepsilon>0$.
@@ -56,6 +74,7 @@ The archive adds a single sibling directory to [the pinned project tree](https:/
 | Optional module target | `+OZDI_asym.DensityOne:leanArts` |
 | Optional module target | `+OZDI_asym.DensityOne.PrimeDetection:leanArts` |
 | Optional module target | `+OZDI_asym.DensityOne.SeparatedDensity:leanArts` |
+| Optional module target | `+OZDI_asym.ZETA_FRONTIER.main:leanArts` |
 | Default library | `OZDIAsymCore` |
 | Source baseline | `a4f8c9c8eb8955ba45bf17e37a307bed1b13e839` |
 
