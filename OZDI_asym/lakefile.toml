@@ -47,3 +47,8 @@ globs = ["OZDI_asym.FixedOrderZero", "OZDI_asym.FixedOrderZero.+"]
 name = "OZDIAsymFixedOddSharp"
 roots = []
 globs = ["OZDI_asym.FixedOddSharp", "OZDI_asym.FixedOddSharp.+"]
+
+[[lean_lib]]
+name = "OZDIAsymNumericalDensity"
+roots = []
+globs = ["OZDI_asym.NumericalDensity", "OZDI_asym.NumericalDensity.+"]
