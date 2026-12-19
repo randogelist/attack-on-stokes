@@ -27,7 +27,7 @@ private theorem next_growth {G : ℂ → ℂ} (ha : Differentiable ℂ G)
   have hr : 0 < R := by unfold R; positivity
   have hcircle (w : ℂ) (hw : w ∈ Metric.sphere z R) :
       ‖G w‖ ≤ C * (2 * R)^(n+1) := by
-    have hu := Metric.mem_sphere_iff_norm.mp hw
+    have hu : ‖w-z‖ = R := by simpa only [Metric.mem_sphere, dist_eq_norm] using hw
     have hw' : ‖w‖ ≤ ‖w-z‖ + ‖z‖ := by
       simpa only [sub_add_cancel] using norm_add_le (w-z) z
     have hb : 1 + ‖w‖ ≤ 2 * R := by

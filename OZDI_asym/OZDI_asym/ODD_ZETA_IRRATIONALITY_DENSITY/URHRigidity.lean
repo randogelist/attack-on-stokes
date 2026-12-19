@@ -20,7 +20,7 @@ namespace Secondgen.Admission.OddURH
 open Filter Set
 open scoped Topology
 
-private theorem extend_overlap {F : ℂ → ℂ}
+theorem extend_overlap {F : ℂ → ℂ}
     (ha : ∀ z : ℂ, |z.re| < 3/5 → DifferentiableAt ℂ F z)
     (hl : ∀ z : ℂ, ‖z-1/2‖ < 1/10 → F z = F (z-1))
     (z : ℂ) (hz : |z.re| < 3/5) (hz' : |(z-1).re| < 3/5) :
@@ -47,9 +47,10 @@ private theorem extend_overlap {F : ℂ → ℂ}
     exact ((ha _ hu).comp w (f := fun t : ℂ => t-1) hh).differentiableWithinAt
   have he : F =ᶠ[𝓝 (1/2 : ℂ)] (fun w : ℂ => F (w-1)) := by
     filter_upwards [Metric.ball_mem_nhds (1/2 : ℂ) (by norm_num : (0:ℝ) < 1/10)] with w hw
-    exact hl w (Metric.mem_ball_iff_norm.mp hw)
-  apply hf.eqOn_of_preconnected_of_eventuallyEq hg hc
+    exact hl w (by simpa only [Metric.mem_ball, dist_eq_norm] using hw)
+  have hfinal := hf.eqOn_of_preconnected_of_eventuallyEq hg hc
     (show (1/2 : ℂ) ∈ U by norm_num [U]) he
+  refine hfinal (show z ∈ U from ?_)
   rw [Complex.sub_re, Complex.one_re, abs_lt] at hz'
   exact ⟨by change 2/5 < z.re; linarith, (abs_lt.mp hz).2⟩
 
@@ -68,10 +69,10 @@ private theorem strip_zero {d : ℕ → ℂ} {B : ℝ} (hd : ∀ k, ‖delta d k
   rw [← he z hz, periodic_polynomial_constant 2 hG hp hc hg z, he 0 (by norm_num)]
   simp [stripSeries]
 
-private theorem recover_coefficients {d : ℕ → ℂ} {B : ℝ} (hb : ∀ j, ‖d j‖ ≤ B)
+theorem recover_coefficients {d : ℕ → ℂ} {B : ℝ} (hb : ∀ j, ‖d j‖ ≤ B)
     (hz : ∀ t : ℂ, ‖t‖ < 3/5 → (∑' j : ℕ, d j * t^(2*j+2)) = 0) : d = 0 := by
   have hp := (bounded_power_series hb).hasFPowerSeriesAt
-  apply (FormalMultilinearSeries.ofScalars_series_eq_zero ℂ).mp
+  apply (FormalMultilinearSeries.ofScalars_series_eq_zero ℂ (c := d)).mp
   apply hp.eq_zero_of_eventually
   apply hp.analyticAt.frequently_zero_iff_eventually_zero.mp
   apply Filter.Eventually.frequently

@@ -33,7 +33,7 @@ private theorem strip_gap {z : ℂ} (hz : |z.re| < 3/5) :
     rw [Complex.sq_norm, Complex.sq_norm, Complex.normSq_sub, Complex.normSq_one,
       one_mul, Complex.conj_re, pow_two z, Complex.mul_re]
     ring
-  have hu : ‖1 - z^2‖ ≤ 1 + ‖z^2‖ := by simpa using norm_sub_le (1:ℂ) (z^2)
+  have hu : ‖1 - z^2‖ ≤ 1 + ‖z^2‖ := by simpa only [norm_one] using norm_sub_le (1:ℂ) (z^2)
   have hsq : ‖z^2‖ = z.re^2 + z.im^2 := by
     rw [norm_pow, Complex.sq_norm, Complex.normSq_apply]
     ring
@@ -74,13 +74,14 @@ theorem strip_diff {d : ℕ → ℂ} {B : ℝ} (hb : ∀ k, ‖delta d k‖ ≤ 
   let v := fun t : ℂ => t^2 / (1 - t^2)
   obtain ⟨hne, hv⟩ := strip_den hz
   have hmem : -v z ∈ Metric.eball (0:ℂ) 1 := by
-    rw [Metric.mem_eball, edist_eq_ofReal_dist, dist_zero_right, ENNReal.ofReal_lt_one]
+    rw [Metric.mem_eball, edist_dist, dist_zero_right, ENNReal.ofReal_lt_one]
     exact hv
   have ha := ((bounded_power_series hb).analyticAt_of_mem hmem).differentiableAt
   have hv' : DifferentiableAt ℂ v z :=
     (differentiableAt_id.pow 2).div (differentiableAt_const _ |>.sub
       (differentiableAt_id.pow 2)) hne
-  exact hv'.mul (ha.comp z hv'.neg)
+  have hcomp := ha.comp z (f := fun t => -v t) hv'.neg
+  exact hv'.mul hcomp
 
 private theorem strip_cost {A D B : ℝ} (ha : 0 ≤ A) (hb : 0 ≤ B)
     (hg : 1/16 ≤ D-A) :
