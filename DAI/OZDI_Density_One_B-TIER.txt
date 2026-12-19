@@ -3,10 +3,15 @@ BRANCH: main
 MODE: B_TIER
 DATE: 19 December 2026
 PARENT: DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt §72
-PROOF: DAI/OZDI_Density_One.md, §§1–7 and equations (1)–(10)
+PROOF: DAI/OZDI_Density_One.md, §§1–8 and equations (1)–(10)
 LEAN: OZDI_asym/OZDI_asym/DensityOne.lean
 OPTIONAL TARGET: +OZDI_asym.DensityOne:leanArts
-STATUS: Paper proofs complete. Conditional Lean target passed native work check.
+STATUS: A-Tier for the moving-box theorem (1)–(2). Native work pass.
+CX INPUTS: None for the moving-box theorem.
+ENDPOINT: Secondgen.Admission.OZDI_Density_One_unconditional
+SOURCE: 3e646b344a9b9357acf03839dfbaa317d16d7cf0
+RESULT: https://github.com/randogelist/test/actions/runs/50437463500/job/155625504895
+SCOPE: The uniform-window and height-free statements remain conditional in Lean.
 
 1. Target and scope
 ===================
@@ -119,10 +124,10 @@ BX-DO-06   Height-free exception count, §6, (10)
   in §6, contradicting the selected coefficient lower bound. One
   polynomial is held fixed across the sites in this estimate.
 
-4. Lean modules and remaining proof obligations
+4. Initial Lean reductions at 5745663fd6
 ========================================
 
-The optional root imports the following files from
+The original optional root imported the following files from
 OZDI_asym/OZDI_asym/DensityOne/. The previous default library is intact.
 
   Tests        Actual integer tests, complex height, two boxes and the
@@ -210,26 +215,23 @@ OffsetRows.rows is equation (7) before scaling. translate_row handles
 scaling at B. row_mass_bound, scale_next_le and OffsetRows.estimates
 bound the discarded terms and the test errors by H M decay and H decay.
 Here decay = (K/(K+1))^(2R). For positive K, C and separation, gap_of_log
-reduces the strict gap to log(C / separation) < R/K. This last numerical
-inequality for the chosen parameters still requires a Lean proof.
+reduces the strict gap to log(C / separation) < R/K. Section 6 records the proof
+with the explicit integer scale used in the final implementation.
 
-The theorem exists_uniform_prefix_margin proves detection for fixed
-independent families with an unspecified positive constant. To obtain
-the paper theorem in Lean, instantiate the monomial frame with the
-growing K and quantitative separation in 01,
-bound its basis mass, construct the offset rows and weights in 02–03,
-and prove the log-cost and shell budget bounds for the choices in §4.
+The theorem exists_uniform_prefix_margin supplies an unspecified
+positive constant for each fixed independent family. The quantitative
+growing version uses the explicit prime inverse of section 6.
 The uniform interval and height-free endpoints still take IntervalInputs
 and HeightFreeInputs respectively, including the interpolation estimate
 for the latter. None of these hypotheses is an admitted axiom.
 
-5. Native work checks
+5. Earlier native work checks
 =====================
 
 Package OZDI_asym, target +OZDI_asym.DensityOne:leanArts, Lean 4.33.0.
 The worker assignment was leaner-e-02. Each record uses a distinct
 immutable scheduler request. Earlier attempts are retained here.
-The final root imports all 14 supporting modules. The 15 files have
+The root at 5745663fd6 imported all 14 supporting modules. Those 15 files had
 1610 lines in total, excluding the existing OZDI_asym imports.
 
   ozdi-density-one-3674d75216-e02  FINISHED  exit 1
@@ -271,9 +273,126 @@ revision used both directions of Finset.mem_filter and passed the root
 with the logarithmic gap estimate. The latest successful check includes
 the integer denominator and logarithmic cost reduction.
 
-These are native work checks of conditional statements. No separate
-audit, certification or database admission is claimed.
-The local paper count covers BX-DO-01 through BX-DO-06 only.
+6. Discharging the two moving-box hypotheses
+=============================================
+
+The final proof follows section 7 of the companion paper. The original
+receivers remain available. No assumption on zeros of zeta or on the
+arithmetic independence of its numerical values occurs in this chain.
+
+I. Logarithmic shell cost
+  Envelope.lean, PatternGrowth.lean, SmallPrimes.lean.
+  R = 2^i, t = degreeAt (2R), s = floor(i^(1/16)), D = s^6,
+  K = m = s and q = s^s. With eventual positivity,
+  envelope_cost proves log D + m log K = o(i).
+  shellDegree_bound gives ((t+2)^6)^(t+1) <= s eventually.
+
+II. Offset rows
+  Monomials, MonoDegree, JetMass and FrameMass construct the monomial
+  columns, control their number and bound the summed coefficient mass.
+  ExponentialZeros, ProductZeros, MixedDet and RowSpace give the common
+  row by expanding the mixed determinant and isolating its smallest base.
+  PivotWeights, MinorBound, Rectangular, IntegralRows, WeightRows and
+  CramerCost give the weights and denominator bounds. ShellScale proves
+  the strict numerical gap. The theorem eventual_rows in Assemble
+  consumes the finite coefficient estimate Detect and supplies exactly
+  the premise of OZDI_Density_One_of_envelope.
+
+  PrimeSamples supplies separated prime logarithms. JetProjection
+  translates samples into real exponential polynomials. Lagrange gives
+  an interpolant with a coefficient bound. WeightedRolle, ReverseStep,
+  PolyLoss and ExpRecover give recovery by induction on the sum of the
+  remaining polynomial dimensions. PrimeInverse gives eventual_prime_bound
+  with factor exp(s^9). No conjectural determinant bound is used.
+
+  QLeibniz proves jet_prime_chain for arithmetic functions. PartialBound
+  and DegreeBound propagate the inverse estimate from individual grid
+  coordinates to every polynomial coefficient. ShellLoss absorbs the
+  accumulated loss. Detection proves detect_of_prime_bound, which applies
+  to complex coefficient rows with one coordinate of modulus one.
+
+All module names above refer to files in the DensityOne directory.
+The spine declarations are in Secondgen.Admission.OZDIAsym.DensityOne.
+The two original inputs can also be used separately in Lean. In the
+spine namespace the cost term is envelope_cost. The complete rows term is
+
+  eventual_rows (detect_of_prime_bound eventual_prime_bound)
+
+with type
+
+  ∀ᶠ i : ℕ in Filter.atTop, RowsAt movingBox (2 ^ i - 1) (2 ^ i)
+    (2 ^ i / shellSize i ^ 6) (shellSize i ^ shellSize i).
+
+The root declarations in Secondgen.Admission are
+
+  OZDI_Density_One_unconditional : OZDIAsym.DensityOne.Statement
+  OZDI_Density_One_one_sub_delta (delta : Real) (h : 0 < delta) :
+    eventually (1-delta) N < goodCount N.
+
+The prefix bound is eventually badCount N <= N^epsilon for every
+epsilon > 0. The polynomial may vary with the shift. The separate
+uniform-window and height-free reductions retain their original
+hypotheses. Unrestricted numerical algebraic independence at an
+individual shift is outside this endpoint.
+
+7. Native evidence for the moving-box theorem
+=============================================
+
+  ozdi-density-one-2ddf0d92ae-e02  FINISHED  exit 0
+    Source   2ddf0d92ae356d26cfd3be8c577bf5fb4b5eff87
+    Request  https://github.com/randogelist/test/blob/72184393e4a2eb2173eef0b65b2d6c029074c203/requests/ozdi-density-one-2ddf0d92ae-e02.json
+    Worker   Leaner-02, attempt 1, build phase
+    Result   https://github.com/randogelist/test/actions/runs/50435533023/job/155619193792
+
+  ozdi-density-one-b7e88f8c40-e02  FINISHED  exit 1
+    Source   b7e88f8c40fe24442511c99cea3b8a1c1ff5faec
+    Request  https://github.com/randogelist/test/blob/711687008e1aae19abd1c1c4a8a55883dee15cae/requests/ozdi-density-one-b7e88f8c40-e02.json
+    Worker   Leaner-02, attempt 1, build phase
+    Result   https://github.com/randogelist/test/actions/runs/50435760586/job/155619940809
+
+  ozdi-density-one-3a3ff8e840-e02  FINISHED  exit 1
+    Source   3a3ff8e8403b51c7e24308c294a082049fd44e2c
+    Request  https://github.com/randogelist/test/blob/4bf727cbe50190606e200329b9fdb73f8cb5f423/requests/ozdi-density-one-3a3ff8e840-e02.json
+    Worker   Leaner-02, attempt 1, build phase
+    Result   https://github.com/randogelist/test/actions/runs/50436037760/job/155620867624
+
+  ozdi-density-one-647ac78cb6-e02  FINISHED  exit 1
+    Source   647ac78cb6620a82cd03943bba992aa9d1f8fe6b
+    Request  https://github.com/randogelist/test/blob/6e4ed3ebaad73d936ad251bb06ad3c4dbbb8076e/requests/ozdi-density-one-647ac78cb6-e02.json
+    Worker   Leaner-02, attempt 1, build phase
+    Result   https://github.com/randogelist/test/actions/runs/50436254748/job/155621566339
+
+  ozdi-density-one-7673faba91-e02  FINISHED  exit 0
+    Source   7673faba91b9ba6ad78923b5b1d6d56c2eeba56b
+    Request  https://github.com/randogelist/test/blob/ba8b9b4e1255ff6f3ea741ff74fb32a62bf55dde/requests/ozdi-density-one-7673faba91-e02.json
+    Worker   Leaner-02, attempt 1, build phase
+    Result   https://github.com/randogelist/test/actions/runs/50436537589/job/155622478878
+
+  ozdi-density-one-f20ce397be-e02  FINISHED  exit 0
+    Source   f20ce397bed2575cd6b6d943ad29c6d62c2117e9
+    Request  https://github.com/randogelist/test/blob/d7067ca3ce564b0b5992579ea8e6c323a78508f5/requests/ozdi-density-one-f20ce397be-e02.json
+    Worker   Leaner-02, attempt 1, build phase
+    Result   https://github.com/randogelist/test/actions/runs/50436933607/job/155623789600
+
+  ozdi-density-one-8e30f41892-e02  FINISHED  exit 1
+    Source   8e30f418922e92f3393ac236071034743c4d7cd4
+    Request  https://github.com/randogelist/test/blob/251720b53e06a05e4d7c739d479a1d8599236abf/requests/ozdi-density-one-8e30f41892-e02.json
+    Worker   Leaner-02, attempt 1, build phase
+    Result   https://github.com/randogelist/test/actions/runs/50437252644/job/155624834378
+
+  ozdi-density-one-3e646b344a-e02  FINISHED  exit 0
+    Source   3e646b344a9b9357acf03839dfbaa317d16d7cf0
+    Request  https://github.com/randogelist/test/blob/e998c32d75b0f64ad7e31857e432fc5683207991/requests/ozdi-density-one-3e646b344a-e02.json
+    Worker   Leaner-02, attempt 1, build phase
+    Result   https://github.com/randogelist/test/actions/runs/50437463500/job/155625504895
+
+The final source above has 47 files in this proof chain, totaling
+5356 lines before the pre-existing OZDI_asym imports.
+The native #print axioms output for OZDI_Density_One_unconditional
+lists propext, Classical.choice and Quot.sound.
+This is a native Lean 4.33.0 work pass on leaner-e-02. Final certification,
+database admission and binary publication are separate. The local
+paper count covers BX-DO-01 through BX-DO-06 only.
 
 A-Tierability ready
 Remaining WX endpoints: 0

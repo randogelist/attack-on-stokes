@@ -7,7 +7,7 @@ Four Lean 4.33.0 targets passed separate native work checks on `leaner-e-02` on 
 | `+OZDI_asym.main:leanArts` | [Core](https://github.com/randogelist/test/blob/02a0ee7f846dcad9494638288762fd9b62e08ede/requests/ozdi-asym-d32b4db2a5-e02.json) | [Exit code 0](https://github.com/randogelist/test/actions/runs/50429555849/job/155599406031) |
 | `+OZDI_asym.Growth:leanArts` | [Growth](https://github.com/randogelist/test/blob/cd3e50c678f9dcbf0a1068ad6941813c6c1aba4a/requests/ozdi-asym-growth-d32b4db2a5-e02.json) | [Exit code 0](https://github.com/randogelist/test/actions/runs/50429940838/job/155600717531) |
 | `+OZDI_asym.Density:leanArts` | [Density](https://github.com/randogelist/test/blob/7365978c76f2532b8246568c837f2c588a41356e/requests/ozdi-asym-density-39a65fc95e-e02.json) | [Exit code 0](https://github.com/randogelist/test/actions/runs/50432016941/job/155607662917) |
-| `+OZDI_asym.DensityOne:leanArts` | [DensityOne, source `5745663fd6`](https://github.com/randogelist/test/blob/444b4506abc4db69bb51e56cac1ec403a28c6459/requests/ozdi-density-one-5745663fd6-e02.json) | [Exit code 0](https://github.com/randogelist/test/actions/runs/50435055852/job/155617624838) |
+| `+OZDI_asym.DensityOne:leanArts` | [DensityOne, source `3e646b344a`](https://github.com/randogelist/test/blob/e998c32d75b0f64ad7e31857e432fc5683207991/requests/ozdi-density-one-3e646b344a-e02.json) | [Exit code 0](https://github.com/randogelist/test/actions/runs/50437463500/job/155625504895) |
 
 These checks cover the listed targets. An independent kernel audit and final certification remain outside their scope.
 
@@ -37,7 +37,7 @@ The [DAI density note](../DAI/OZDI_SHIFTED_JET_DENSITY_B-TIER.txt) explains the 
 
 The [paper proof](../DAI/OZDI_Density_One.md) gives a single set of shifts of density one. At each good shift $r$, all nonzero integer polynomials in the square of jets with labels and total degree at most $d_r=\lfloor\sqrt{\log\log r}\rfloor$ and height at most $\exp(r/\log r)$ pass a strict lower bound. The number of exceptions through $N$ is $O_\varepsilon(N^\varepsilon)$ for every $\varepsilon>0$.
 
-The [first conditional build](https://github.com/randogelist/test/actions/runs/50434380977/job/155615388563) proved the reduction to explicit block estimates. The [extended source](https://github.com/randogelist/attack-on-stokes/blob/5745663fd60a171fa22bf156823288f8b439630a/OZDI_asym/OZDI_asym/DensityOne.lean) also proves the passage from individual dyadic shells to the full prefix. In `Secondgen.Admission.OZDI_Density_One_of_log_cost`, the remaining hypotheses give the offset row estimates and the bound $\log D_i + m_i\log K_i=o(i)$ with eventual positivity of $D_i$ and $K_i$. The [B-Tier register](../DAI/OZDI_Density_One_B-TIER.txt) records both the paper proofs and the remaining Lean work.
+The [unconditional Lean theorem](https://github.com/randogelist/attack-on-stokes/blob/3e646b344a9b9357acf03839dfbaa317d16d7cf0/OZDI_asym/OZDI_asym/DensityOne.lean#L189) is `Secondgen.Admission.OZDI_Density_One_unconditional`. The hypotheses of the [earlier reduction](https://github.com/randogelist/test/actions/runs/50435055852/job/155617624838) follow from an explicit dyadic cost estimate and prime interpolation with weighted Rolle steps. The [native work check](https://github.com/randogelist/test/actions/runs/50437463500/job/155625504895) passed. The worker's Lean dependency report lists only `propext`, `Classical.choice` and `Quot.sound`. For every positive δ, `OZDI_Density_One_one_sub_delta` gives more than $(1-δ)N$ good sites for every sufficiently large $N$. The [register](../DAI/OZDI_Density_One_B-TIER.txt) distinguishes this result from the separate conditional interval and height-free variants.
 
 ## Package layout
 
@@ -63,7 +63,7 @@ The default library excludes Growth, Density and DensityOne. The native core bui
 4. [Windows.lean](OZDI_asym/Spine/Windows.lean) takes a finite intersection of tails and bounds the exceptional count.
 5. [Growth.lean](OZDI_asym/Growth.lean) gives an optional nondecreasing schedule tending to infinity for any sequence of finite test batches. It gives no prescribed rate.
 6. [Density.lean](OZDI_asym/Density.lean) proves the uniform limit, finite zero sets and algebraic independence modulo finite exceptions on any infinite set.
-7. [DensityOne.lean](OZDI_asym/DensityOne.lean) and [its supporting modules](OZDI_asym/DensityOne) derive the growing-test and uniform limits from explicit quantitative hypotheses.
+7. [DensityOne.lean](OZDI_asym/DensityOne.lean) and [its supporting modules](OZDI_asym/DensityOne) prove the growing-box theorem and give conditional uniform-window and height-free bounds.
 
 The inputs do not include CX_BR, RH or P-admission. Algebraic independence of arithmetic functions under Dirichlet convolution occurs before evaluation. Algebraic independence of a numerical tuple at one shift remains open.
 

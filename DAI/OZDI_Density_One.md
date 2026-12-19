@@ -1,6 +1,6 @@
 # Density one for growing polynomial tests on odd-zeta derivatives
 
-19 December 2026 · B-Tier · [Endpoint register](OZDI_Density_One_B-TIER.txt) · [Lean source](../OZDI_asym/OZDI_asym/DensityOne.lean)
+19 December 2026 · [Growing box checked on Leaner-02](https://github.com/randogelist/test/actions/runs/50437463500/job/155625504895) · [Endpoint register](OZDI_Density_One_B-TIER.txt) · [Lean source](../OZDI_asym/OZDI_asym/DensityOne.lean)
 
 For integer shifts $r\ge3$ let
 $$
@@ -186,8 +186,61 @@ $$
 $$
 For $R=\lceil C'_I K\rceil$ with $C'_I$ sufficiently large, this contradicts the lower bound for the largest coefficient through $K$, since $D\le K$. There are at most $R-1$ earlier sites and fewer than $L$ later exceptions. This proves (10).
 
-## 7. Evidence and limits
+## 7. The Lean proof of (1)–(2)
 
-The [Lean core](https://github.com/randogelist/attack-on-stokes/blob/d32b4db2a58ec504291d0f4a971e66629c16db1a/OZDI_asym/OZDI_asym/main.lean#L15-L22) establishes a common tail for each fixed finite family. The [growth theorem](https://github.com/randogelist/attack-on-stokes/blob/d32b4db2a58ec504291d0f4a971e66629c16db1a/OZDI_asym/OZDI_asym/Growth.lean#L11-L16) gives an existential nondecreasing unbounded schedule. [Density.lean](https://github.com/randogelist/attack-on-stokes/blob/39a65fc95e4c8e789523421be5ec49aebe694d61/OZDI_asym/OZDI_asym/Density.lean) treats the uniform limit for fixed families and independence of sequences modulo finite exceptions. The [fixed-degree bound](OZDI_UNIFORM_DENSITY_B-TIER.txt) gives the sharper late count for each fixed pattern and degree. Its cutoff depends on both. The simultaneous growth of the pattern, the estimates (1)–(2) and (9)–(10), and the proofs above are on paper. The [native work check](https://github.com/randogelist/test/actions/runs/50435055852/job/155617624838) passed for the [conditional Lean source](https://github.com/randogelist/attack-on-stokes/blob/5745663fd60a171fa22bf156823288f8b439630a/OZDI_asym/OZDI_asym/DensityOne.lean). For (1)–(2), `OZDI_Density_One_of_log_cost` takes the offset row estimates and a logarithmic cost bound on $D K^m$, with block diameter $\lfloor R/D\rfloor$. The block count and the prefix summation are proved in Lean. See the [register](OZDI_Density_One_B-TIER.txt) for the corresponding declarations and remaining formal proofs.
+The Lean proof uses the moving box in (1). A direct differentiation argument gives a lower bound sufficient for late dyadic shells. The [Lean endpoint](https://github.com/randogelist/attack-on-stokes/blob/3e646b344a9b9357acf03839dfbaa317d16d7cf0/OZDI_asym/OZDI_asym/DensityOne.lean#L189) is `Secondgen.Admission.OZDI_Density_One_unconditional`.
+
+### 7.1. A single scale for all bounds
+
+On the shell $R=2^i$, let $t=d_{2R}$, $b=(t+1)^2$, and set
+$$
+ s=\lfloor i^{1/16}\rfloor,\quad L=(t+2)^6,\quad U=R/s^6,\quad B=\exp(s^9).
+$$
+Eventually both the number of monomials and $L^{t+1}$ are at most $s$. We take block diameter $\lfloor U\rfloor$ and threshold $s^s$. The logarithmic cost is at most $(6+s)\log s=o(i)$. The proof uses four integer square roots and $s^{16}\le i$.
+
+### 7.2. Recovering a jet row from small primes
+
+Take $b$ distinct primes $p\le L$. Their logarithms lie in $[0,s]$ and are separated by at least $1/s$. Suppose a complex row $a$ satisfies $|\sum a_{k,m}f_{k,m}(p)|\le\delta$ at all these primes. Multiply by $p^3$, absorb the signs $(-1)^m$, and take real and imaginary parts separately. Each resulting real function
+$$
+ F(x)=\sum_{k=0}^t\sum_{m=0}^t c_{k,m}x^m e^{-2kx}
+$$
+is bounded at these nodes by $\delta s^3$. Its Lagrange interpolant $g$ has degree at most $s$ and coefficients bounded by $H=\delta s^3 e^{s^4}$. Indeed each normalized linear factor has coefficient sum at most $s(1+s)$.
+
+Let $N_k$ count the slots allowed in frequency $k$, initially $t+1$. Choose any $\ell$ with $N_\ell>0$. Apply $\frac{d}{dx}+2\ell$ to both $F$ and $g$. Rolle's theorem for $e^{2\ell x}(F-g)$ loses at most one agreement point. The new row is
+$$
+ c'_{k,m}=2(\ell-k)c_{k,m}+(m+1)c_{k,m+1}.
+$$
+Only $N_\ell$ needs to decrease. The polynomial coefficient bound grows by at most $E=e^{s^5}$, which also bounds the cost of evaluating a polynomial at a point of $[0,s]$ relative to its coefficient bound.
+
+In reverse order, for $k\ne\ell$ solve the triangular recurrence from high powers down using $|2(\ell-k)|\ge2$. For $k=\ell$ recover all positive powers by division by $m+1$. A single agreement point before differentiation then determines $c_{\ell,0}$. These operations together cost at most another factor $E$. Thus induction on $\sum_k N_k$ gives $|c_{k,m}|\le HE^{2b}$. Intermediate agreement points require no lower bound on spacing. Combining the two real projections gives $\|a\|_\infty\le\delta B$.
+
+### 7.3. Passing from the grid to all monomials
+
+Write $C_P(n)$ for the Dirichlet coefficient of $P$ evaluated on the jets. The prime derivation on arithmetic functions sends $C_P$ to $n\mapsto (1+v_p(n))C_P(pn)$ for $n>0$. It satisfies the product rule for Dirichlet convolution. In the chain rule, the divisor $n$ contributes
+$$
+ \sum_{j\in[0,t]^2} C_{\partial_j P}(n)f_j(p).
+$$
+All other terms use proper divisors. For $1\le d\le t$ and $\deg P\le d$, a bound $\delta$ on $|C_P(n)|$ through $L^d$ therefore controls every first partial through $L^{d-1}$ by induction on $n$, at cost at most $B^{8s}$. Descending in degree and using the coefficient at 1 for the constant term gives
+$$
+ \max_e |[X^e]P|\le\delta B^{(8s+4)d}.
+$$
+Since $e^{-U}B^{(8s+4)t}<1$ eventually, any row with one coefficient of modulus one has a Dirichlet coefficient of modulus at least $e^{-U}$ at some $1\le n\le s$. This is the finite assertion `Detect`.
+
+### 7.4. Common row and counting
+
+The proof of the common row uses determinants whose rows can come from different prefix lengths. If no row worked, the last components of the kernels for the successive prefixes would together span the coefficient space. Choose a basis from these components. After evaluating the associated columns at the selected offsets, each determinant vanishes against the nonzero witness row there. Its expansion has at most $s^s$ distinct exponential bases. The product of the chosen last indices gives the unique smallest exponential base with nonzero coefficient, contradicting the zero count. The rectangular minor and denominator estimates now give the weights. The tail and evaluation error force every coefficient through $s$ below $e^{-U}$, contradicting detection. The shell cost then gives the subpower count and the density limit by summation.
+
+### 7.5. The $1-\delta$ form
+
+The Lean definition of `goodCount N` counts good sites among $1,\dots,N$. The first two sites are included because admissibility starts at 3. For every real $\delta>0$ the theorem `OZDI_Density_One_one_sub_delta` gives
+$$
+ \#\{1\le r\le N:r\in G\}>(1-\delta)N
+ \qquad\text{for all sufficiently large }N.
+$$
+The set $G$ is chosen before $\delta$. The jets at a good site are the actual iterated derivatives of $\zeta$ at $2(k+r)+3$. The tests have integral coefficients, total degree and coordinate labels bounded by $d_r$, and height at most $e^{r/\log r}$. This result makes no assertion about relations outside this box.
+
+## 8. Evidence and limits
+
+The [Lean core](https://github.com/randogelist/attack-on-stokes/blob/d32b4db2a58ec504291d0f4a971e66629c16db1a/OZDI_asym/OZDI_asym/main.lean#L15-L22) establishes a common tail for each fixed finite family. The [growth theorem](https://github.com/randogelist/attack-on-stokes/blob/d32b4db2a58ec504291d0f4a971e66629c16db1a/OZDI_asym/OZDI_asym/Growth.lean#L11-L16) gives an existential nondecreasing unbounded schedule. [Density.lean](https://github.com/randogelist/attack-on-stokes/blob/39a65fc95e4c8e789523421be5ec49aebe694d61/OZDI_asym/OZDI_asym/Density.lean) treats the uniform limit for fixed families and independence of sequences modulo finite exceptions. The [fixed-degree bound](OZDI_UNIFORM_DENSITY_B-TIER.txt) gives the sharper late count for each fixed pattern and degree. Its cutoff depends on both. The [unconditional Lean theorem](https://github.com/randogelist/attack-on-stokes/blob/3e646b344a9b9357acf03839dfbaa317d16d7cf0/OZDI_asym/OZDI_asym/DensityOne.lean#L189) proves (1)–(2) for the growing integer box. Its [request](https://github.com/randogelist/test/blob/e998c32d75b0f64ad7e31857e432fc5683207991/requests/ozdi-density-one-3e646b344a-e02.json) passed the [native work check](https://github.com/randogelist/test/actions/runs/50437463500/job/155625504895) on `leaner-e-02`. The worker's Lean dependency report lists only `propext`, `Classical.choice` and `Quot.sound`. The interval and height-free reductions for (9)–(10) still have explicit premises in Lean. See the [register](OZDI_Density_One_B-TIER.txt) for the separate build records and scope.
 
 Unrestricted numerical algebraic independence would require the exclusion of every nonzero rational polynomial at a good site. Neither estimate supplies that conclusion. In particular a different unbounded-height polynomial chosen at every site falls outside (10).
