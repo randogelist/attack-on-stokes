@@ -43,7 +43,6 @@ theorem brCentered_third_term :
   have hy : (point 2 : ℂ) = (9 : ℂ)⁻¹ := by norm_num [point]
   rw [(hs k).tsum_eq, evalP, brCentered_eval, hx, hy, inv_pow, inv_pow, div_pow]
   field_simp
-  <;> ring
 
 /-- The factor 2^N is absorbed even for the slowest permitted schedule. -/
 theorem brCentered_two_pow (k : ℕ → ℕ) (hk : ∀ᶠ N in atTop, N ≤ k N) :

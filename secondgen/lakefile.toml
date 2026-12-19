@@ -163,5 +163,6 @@ globs = [
   "PreLean.Spine.Admission.PAHVRBRSelection",
   "PreLean.Spine.Admission.PAHVRBRTraceSchedule",
   "PreLean.Spine.Admission.PAHVRBRReturn",
+  "PreLean.Spine.Admission.PAHVRBRSummable",
   "PreLean.Spine.Admission.PAHVRPNT",
 ]

@@ -12,6 +12,7 @@ import PreLean.Spine.Admission.PAHVRBRTransition
 import PreLean.Spine.Admission.PAHVRBRLocalRank
 import PreLean.Spine.Admission.PAHVRBRDiagonalTest
 import PreLean.Spine.Admission.PAHVRBRReturn
+import PreLean.Spine.Admission.PAHVRBRSummable
 
 /-!
 # Subexponential growth and exact recovery of the P-functional
