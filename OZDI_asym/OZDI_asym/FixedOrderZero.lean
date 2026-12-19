@@ -22,6 +22,7 @@ noncomputable section
 namespace Secondgen.Admission
 
 open Filter OZDIAsym.FixedOrderZero
+open scoped Topology
 
 /-- The numerical target. One shift must work for all polynomials and all
 finite sets of coordinates, with no cutoff on degree or height. -/
@@ -50,10 +51,37 @@ theorem OZDI_ONE_FIXED_SHIFT_iff_growth :
     OZDI_ONE_FIXED_SHIFT ↔ ∃ r : ℕ, HasSubexponentialGrowth (numericalGrowth r) :=
   exists_congr numerical_iff_growth
 
+/-- A criterion using only finite sums of 2^n terms. The shift is fixed
+before the test is chosen. The cutoff on n can depend on that test. -/
+theorem OZDI_FIXED_SHIFT_iff_dyadic (r : ℕ) :
+    AlgebraicIndependent ℚ (fun k : ℕ => riemannZeta ((2 * (r + k) + 3 : ℕ) : ℂ)) ↔
+      ∀ p : MvPolynomial ℕ ℚ, p ≠ 0 → ∀ᶠ n : ℕ in atTop,
+        1 < (2 : ℝ)^n * ‖MvPolynomial.aeval (numericalInput r n) p‖ := by
+  refine (independent_iff_test_nonzero r).trans ?_
+  constructor
+  · intro h p hp
+    have ht : Tendsto (fun n => MvPolynomial.aeval (numericalInput r n) p)
+        atTop (𝓝 (test p r)) := by
+      apply tendsto_iff_norm_sub_tendsto_zero.mpr
+      refine squeeze_zero (fun _ => norm_nonneg _) (fun n => ?_) (numerical_approx r p)
+      exact le_mul_of_one_le_left (norm_nonneg _) (one_le_pow₀ one_le_two)
+    have hpow : Tendsto (fun n : ℕ => (2 : ℝ)^n) atTop atTop :=
+      tendsto_pow_atTop_atTop_of_one_lt one_lt_two
+    filter_upwards [(ht.norm.pos_mul_atTop (norm_pos_iff.mpr (h p hp)) hpow).eventually
+      (eventually_gt_atTop 1)] with n hn
+    rw [mul_comm]
+    exact hn
+  · intro h p hp hz
+    have ht := numerical_approx r p
+    simp only [hz, sub_zero] at ht
+    obtain ⟨n, hlo, hhi⟩ := ((h p hp).and (ht.eventually (gt_mem_nhds zero_lt_one))).exists
+    exact lt_asymm hlo hhi
+
 #print axioms OZDI_FIXED_SHIFT_iff_uniform
 #print axioms OZDI_ONE_FIXED_SHIFT_iff_bounded
 #print axioms OZDI_FIXED_SHIFT_of_growth
 #print axioms OZDI_ONE_FIXED_SHIFT_iff_growth
+#print axioms OZDI_FIXED_SHIFT_iff_dyadic
 #print axioms numerical_iff_return
 
 /-- A fixed nonzero polynomial in a finite window of the odd-zeta sequence

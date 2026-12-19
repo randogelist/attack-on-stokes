@@ -36,7 +36,7 @@ theorem prefix_witness (r : ℕ) (h : ¬ AlgebraicIndependent ℚ (numbers r)) :
   classical
   rw [independent_iff_test_nonzero] at h
   obtain ⟨p, h⟩ := not_forall.mp h
-  obtain ⟨hp, hz⟩ := not_imp.mp h
+  obtain ⟨hp, hz⟩ := _root_.not_imp.mp h
   have hz : test p r = 0 := not_not.mp hz
   let f (s : ℕ) := MvPolynomial.rename (fun k : ℕ => r - s + k) p
   refine ⟨∏ s ∈ Finset.range (r + 1), f s,

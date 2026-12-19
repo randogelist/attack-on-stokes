@@ -1,12 +1,13 @@
 import PreLean.Spine.Admission.PAHVREnvelope
 import OZDI_asym.FixedOrderZero.Numerical
+import OZDI_asym.FixedOrderZero.Explicit
 
 /-!
 # A scalar growth criterion for one fixed numerical tail
 
 Only the order-zero coordinates at indices r+k occur in the finite
-Dirichlet inputs. The enumeration and cutoffs inherit the noncomputable
-choices of the AHVR construction.
+Dirichlet inputs. The cutoff is exactly 2^n. The enumeration is chosen
+noncomputably and the equivalence works with any surjective enumeration.
 -/
 
 noncomputable section
@@ -20,18 +21,33 @@ private def tailLabel (r k : ℕ) : Index := (r + k, 0)
 
 private theorem tail_coordinates (r : ℕ) : zetaJet ∘ tailLabel r = numbers r := by
   funext k
-  simp [Function.comp_def, tailLabel, zetaJet, numbers]
+  simp [tailLabel, zetaJet, numbers]
 
-def numericalInput (r n : ℕ) : ℕ → ℂ := ahvrFiniteInput n ∘ tailLabel r
+def numericalInput (r n k : ℕ) : ℂ := ahvrJetPartial (2 ^ n) (r + k, 0)
 
 theorem numericalInput_apply (r n k : ℕ) :
-    numericalInput r n k = ahvrFiniteInput n (r + k, 0) := rfl
+    numericalInput r n k = ahvrJetPartial (2 ^ n) (r + k, 0) := rfl
+
+-- Fill unused higher derivative coordinates to apply the general polynomial
+-- error estimate. These coordinates do not enter numericalInput.
+private def extendedInput (n : ℕ) (i : Index) : ℂ :=
+  if i.2 = 0 then ahvrJetPartial (2 ^ n) i else ahvrFiniteInput n i
+
+private theorem extended_accuracy (i : Index) :
+    Tendsto (fun n : ℕ => (2 : ℝ)^n * ‖extendedInput n i - zetaJet i‖) atTop (𝓝 0) := by
+  obtain ⟨k, m⟩ := i
+  cases m with
+  | zero => exact dyadic_accuracy k
+  | succ m => exact ahvrFiniteInput_accuracy (k, m + 1)
+
+private theorem extended_tail (n r : ℕ) :
+    extendedInput n ∘ tailLabel r = numericalInput r n := rfl
 
 theorem numerical_approx (r : ℕ) (p : MvPolynomial ℕ ℚ) :
     Tendsto (fun n : ℕ => (2 : ℝ) ^ n *
       ‖MvPolynomial.aeval (numericalInput r n) p - test p r‖) atTop (𝓝 0) := by
-  simpa only [evalP, MvPolynomial.aeval_rename, tail_coordinates, numericalInput, test]
-    using ahvr_approx_eval ahvrFiniteInput_accuracy (MvPolynomial.rename (tailLabel r) p)
+  simpa only [evalP, MvPolynomial.aeval_rename, tail_coordinates, extended_tail, test]
+    using ahvr_approx_eval extended_accuracy (MvPolynomial.rename (tailLabel r) p)
 
 abbrev NumericalPolynomial := {p : MvPolynomial ℕ ℚ // p ≠ 0}
 
