@@ -1,6 +1,6 @@
 # OZDI_asym · Fixed finite families
 
-Lean 4.33.0 source candidate. No native build, kernel check or certification of the new files is claimed.
+The Lean 4.33.0 target `+OZDI_asym.main:leanArts` passed the native work check on `leaner-e-02` at [source `d32b4db2a5`](https://github.com/randogelist/attack-on-stokes/commit/d32b4db2a58ec504291d0f4a971e66629c16db1a). The [immutable request](https://github.com/randogelist/test/blob/02a0ee7f846dcad9494638288762fd9b62e08ede/requests/ozdi-asym-d32b4db2a5-e02.json) completed with [compiler exit code 0](https://github.com/randogelist/test/actions/runs/50429555849/job/155599406031) on 2026-12-19. This check covers the core target only. The optional growth theorem, independent kernel audit and final certification remain outside its scope.
 
 The core theorem is `Secondgen.Admission.OZDI_asym` in [main.lean](OZDI_asym/main.lean). Given a finite collection of polynomials with fixed complex coefficients in odd zeta values and derivatives, all its nonzero members satisfy
 
@@ -22,7 +22,7 @@ The archive adds a single sibling directory to [the pinned project tree](https:/
 | Default library | `OZDIAsymCore` |
 | Source baseline | `a4f8c9c8eb8955ba45bf17e37a307bed1b13e839` |
 
-The default library excludes the optional growth theorem. The path manifest is prepared from the project manifests for Secondgen and IrrationalityOperator. The actual dependency resolution still needs a native check.
+The default library excludes the optional growth theorem. The native core build resolved the local dependencies using the path manifest prepared from the project manifests for Secondgen and IrrationalityOperator.
 
 ## Source map
 
