@@ -1,0 +1,495 @@
+# WX-02 / WX-I02 · Literal Dedekind zeros in the selected Hecke family
+
+**PreLean · Uncompiled source and paper results · Selected supplier open.**
+The [source](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekind.lean) reduces the selected cover to
+real Euler samples from a finite set of candidates per represented field.
+Section 6 lists the inputs and the exact boundary of that reduction.
+
+One attained equality at $s=2$ detects the trivial Euler factors of a
+unitary Hecke candidate.
+For zero coverage it suffices to find such candidates at unbounded stages
+of a single Galois tower. With no character labels at all, §4 gives an
+exact test using finitely many contour integrals at each stage. Section 5
+shows why the selected objects must range over an infinite set.
+
+The [task](URH_WX_TASKS/WX-02_Dedekind_to_Hecke.txt) and the
+[revision 4 contract](https://github.com/randogelist/attack-on-stokes/blob/f57c96ae7f8fc21119781e9c776a0c511d9eca27/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4773-L4783)
+use the same cover. The contract is pinned at `f57c96ae7`.
+
+## 1. The witness and its normalization
+
+Fix $F=$ [`selectedFamilies`](../The_end_of_rh/UniversalRH/AxiomaticContext.lean#L11-L17),
+$H=F.\mathrm{hecke}$ and $S=\{s\in\mathbb C\mid 0<\Re s<1\}$.
+Write $h_L(s)=H.\mathrm{value}(L,s)$. The exact [`ZeroCover`](../The_end_of_rh/TheEndOfRH/Core/Family.lean#L14-L18)
+required in slot `h2` is
+
+$$
+\forall d\in\mathrm{LiteralDedekindValue},\quad
+\forall \rho\in S,\quad d.\mathrm{val}(\rho)=0
+ \ \Longrightarrow\ \exists L\in H.\mathrm{Object},\quad h_L(\rho)=0.
+\tag{1}
+$$
+
+[`literalCover_iff_trivialSector`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXTrivial.lean#L104-L108)
+identifies the source marks with those of the trivial Hecke sector.
+[`trivialSector_cover`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXTrivial.lean#L66-L86)
+already lands there. The inclusion from that sector **into $H$** is the
+remaining direction.
+
+Take any [presentation of $d$](../The_end_of_rh/DedekindRH/LiteralCoverage.lean#L59-L75)
+by a number field $K$ and a continuation $D$ with $D.\mathrm{value}=d.\mathrm{val}$.
+Write $\zeta_K$ for this continued function away from 1. By the
+[continuation contract](../The_end_of_rh/DedekindRH/Statement.lean#L15-L21),
+on $\Re s>1$ it equals the ideal-counting series. The idèle class character
+$\mathbf 1_K(x)=1$ is continuous, unitary, trivial on $K^\times$ and
+unramified at every finite place. Its conductor is the unit ideal.
+For the finite part, with $q_v=N\mathfrak p_v$,
+
+$$
+L_K(s,\mathbf 1_K)
+=\prod_{v<\infty}(1-q_v^{-s})^{-1}
+=\sum_{\mathfrak a\ne0}(N\mathfrak a)^{-s}
+=\sum_{m\ge1}\#\{\mathfrak a\subseteq\mathcal O_K\mid N\mathfrak a=m\}\,m^{-s}.
+\tag{2}
+$$
+
+All ideals here are integral. Unique factorization of ideals gives the
+first expansion. Absolute convergence permits grouping by norm, exactly
+as in [`NumberField.dedekindZeta`](../LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/NumberField/DedekindZeta.lean#L42-L49).
+Even at rational primes ramified in $K$, each prime **of $K$** contributes
+once. For the analytic continuation and the finite versus completed
+normalization see [Paulin, §10.7](https://math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf#page=95).
+
+If the selected model represents this primitive finite part over $K$,
+choose its label $L_K$. Its continued value is holomorphic on
+$\Omega=\mathbb C\setminus\{1\}$, with the possible pole excluded, and
+(2) gives the right-half-plane equality. These are precisely the two
+fields of [`TrivialHeckeValues H`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXProduct.lean#L51-L69).
+They make $h_{L_K}$ a second continuation over $K$.
+[`DedekindContinuation.eq_of_strip`](../The_end_of_rh/DedekindRH/LiteralCoverage.lean#L36-L43)
+then gives $h_{L_K}(\rho)=D.\mathrm{value}(\rho)=0$ **at the original point**.
+The witness returned is $(L_K,\rho\in S,h_{L_K}(\rho)=0)$.
+The argument uses the $D$ supplied by $d$. It works with any presentation,
+without identifying the fields or demanding identical Hecke labels.
+
+**Finite omissions and completions.** For a finite set $Q$ of prime
+ideals put $P_Q(s)=\prod_{v\in Q}(1-q_v^{-s})$. Deleting those local
+factors multiplies (2) by $P_Q$. Since $|q_v^{-s}|<1$ on $\Re s>0$,
+$P_Q$ never vanishes there. In particular its value at 1 multiplies the
+nonzero residue by $\prod_{v\in Q}(1-q_v^{-1})$. The strip zeros and their
+orders are unchanged. For example, omitting 2 over $\mathbb Q$ gives
+$(1-2^{-s})\zeta(s)$, whose value at 2 is $3\zeta(2)/4$.
+This covers the rational field's marks but fails the full-value
+equality over $\mathbb Q$.
+
+More generally $h_L=uP_Q\zeta_K$ on $S$ suffices for the marks of $K$
+whenever $u$ is holomorphic there. Standard discriminant powers, gamma factors of the
+trivial character and pole-clearing factors $s(s-1)$ are holomorphic and
+nonzero on $S$. They also preserve orders. Use the strip identity directly
+in these cases. No value at a pole is used, and a shift of the argument
+would require its own same-point proof.
+
+## 2. A single real value can identify all the local factors
+
+Here is a sufficient test for an actual selected candidate $L$ over $K$.
+Use a connected open region $U\subseteq\Omega$ containing $S$ and
+$\{\Re s>1\}$. Suppose $h_L$ and a known normalization $u$ are holomorphic
+on $U$, $u$ is nonzero on the right, and the identified finite part has
+the following expansion there with fixed data independent of $s$.
+
+$$
+f(s)=h_L(s)/u(s)=\prod_{v\notin Q}(1-a_vq_v^{-s})^{-1},
+\qquad |a_v|\le1.
+$$
+
+This includes unitary characters with factor 1 at the omitted
+places. It is enough that a separately continued Hecke model has this
+expansion and that its normalized strip values agree with the selected
+ones. In that case the following test uses the model's right values.
+
+**Attainment test.** At any one real $\sigma>1$ define
+
+$$
+\Delta_\sigma=\log\frac{P_Q(\sigma)\zeta_K(\sigma)}{|f(\sigma)|}.
+$$
+
+Both products are absolutely convergent and nonzero. Expanding the
+real logarithms of their moduli gives
+
+$$
+\Delta_\sigma
+=\sum_{v\notin Q}\sum_{m\ge1}
+\frac{1-\Re(a_v^m)}{m q_v^{m\sigma}}
+\ \ge\ \frac{1-\Re a_w}{q_w^\sigma}
+\ \ge\ \frac{|1-a_w|^2}{2q_w^\sigma}
+\quad(w\notin Q).
+\tag{3}
+$$
+
+Indeed the terms are nonnegative and $|a_w|^2\le1$. Thus
+**$\Delta_2=0$ if and only if $a_v=1$ for every retained $v$**.
+In particular equality of moduli at 2 forces equality of the complex
+Euler products on the whole half-plane. The identity theorem applied
+to $h_L$ and $uP_QD.\mathrm{value}$ on $U$ proves the strip identity.
+No division by $u$ at a strip zero occurs. For $Q=\varnothing$, $u=1$
+and $U=\Omega$, this gives the full supplier of §1 if attained for
+each represented $K$.
+
+The source uses a version without logarithms. Write $f_v,g_v$ for
+the candidate and the trivial factors at 2. At a retained place put
+$r=q_v^{-2}$. Then
+
+$$
+|1-a_vr|\ge 1-r\Re a_v\ge 1-r>0,
+$$
+
+so $|f_v|\le |g_v|$ with equality only if $\Re a_v=1$, hence $a_v=1$.
+For every finite product indexed by $T$ containing $w$, compare the
+products over $T\setminus\{w\}$ and multiply by $|f_wg_w|$. In the limit
+this gives $|f(2)|\,|g_w|\le |P_Q(2)\zeta_K(2)|\,|f_w|$. Attainment and
+nonvanishing give the reverse local inequality. This argument needs
+the Euler expansions only along the real samples, including 2.
+
+**A finite-order margin.** Suppose the retained coefficients are values
+of a character on a finite ray class group of exponent $e\ge2$.
+Take a finite generating set of prime ideals outside $Q$ with norms at
+most $B$. Take the finite support of the modulus to be $Q$, so ideals prime
+to it are generated multiplicatively by retained primes, and their
+classes generate the finite group. If the character is nontrivial, one
+generator has value an $e$-th root of unity different from 1. Equation
+(3) gives
+
+$$
+\Delta_2\ \ge\ \frac{1-\cos(2\pi/e)}{B^2}.
+$$
+
+A certified strict upper bound below this number suffices. For the
+trivial group all coefficients are already one. For a character that
+does not factor through such a finite group, the attainment test still
+applies without this margin.
+
+**Without local labels.** A second sufficient test uses only values.
+Fix $Q,u,U$ and a finite set of actual candidates holomorphic on $U$.
+Suppose that along distinct real $r_j\downarrow2$ some candidate, allowed
+to vary with $j$, equals $u(r_j)P_Q(r_j)\zeta_K(r_j)$. One candidate
+recurs infinitely often. Analytic uniqueness at 2 gives the identity
+throughout $U$. The same argument works entirely inside $S$ if the
+comparisons there use the continuation and accumulate inside $S$.
+
+## 3. One cofinal tower suffices
+
+Enumerate the monic irreducible polynomials in $\mathbb Z[X]$ of positive
+degree. In a fixed algebraic closure, let $E_n$ be the splitting field of
+the product of the first $n$ polynomials. Write $Z_n=\zeta_{E_n}$.
+This route uses the classical continuation of the tower zeta functions.
+Every number field $K$ embeds into every sufficiently late $E_n$ by
+choosing a primitive element and multiplying it by an integer to make it
+integral. Such an embedding preserves ideal norms and hence the
+continued zeta function by (2) and uniqueness.
+
+Each $E_n/\mathbb Q$ is finite Galois, so $E_n/K$ is Galois for the
+embedded copy of $K$, even when $K/\mathbb Q$ is not. By the
+[Aramata–Brauer theorem, Lemke Oliver, Thorner and Zaman, Lemma 5.2](https://arxiv.org/pdf/2012.14422#page=18),
+$Z_n/\zeta_K$ extends to an entire function. Thus on $S$,
+
+$$
+\operatorname{ord}_\rho Z_n\ge \operatorname{ord}_\rho\zeta_K
+\qquad(K\hookrightarrow E_n).
+\tag{4}
+$$
+
+This uses divisibility only for Galois extensions. It gives the same
+inequality between consecutive stages. In particular every literal zero
+persists at **all sufficiently late stages**.
+
+Consequently one can apply §2 just for unboundedly many $n$, with a
+selected candidate over $E_n$ at each successful stage. For a given
+$d,\rho$, choose such a stage after $K$ embeds. Then (4) and the
+normalized strip identity give $h_{L_n}(\rho)=0$. This route need not
+produce a selected trivial character over $K$ itself. It proves (1)
+conditional on the stated tower matches.
+
+## 4. An equivalent test with no Hecke labels
+
+For $n\ge3$ let $C_n$ be the closed rectangle
+$1/n\le\Re s\le1-1/n$, $|\Im s|\le n$. Choose a positively oriented
+rectangle $\Gamma_n$ enclosing $C_n$ in its interior, contained with its
+interior in $C_{n+1}$, with no $Z_n$ zero on its boundary. There are
+only finitely many $Z_n$ zeros on $C_{n+1}$, so a small movement of
+each side suffices. Make these choices independently of $H$.
+
+For a finite set $B\subset H.\mathrm{Object}$ put
+$G_B(s)=\prod_{L\in B}h_L(s)$, allowing $G_\varnothing=1$. Define
+
+$$
+M_n=\frac{1}{2\pi i}\oint_{\Gamma_n}\frac{Z_n'(s)}{Z_n(s)}\,ds,\qquad
+T_{n,k}(B)=\frac{1}{2\pi i}\oint_{\Gamma_n}
+s^kG_B(s)\frac{Z_n'(s)}{Z_n(s)}\,ds .
+$$
+
+**Exact criterion.** The following statement is equivalent to (1).
+
+$$
+\forall N\ge3\quad\exists n\ge N\quad
+\exists B\subset H.\mathrm{Object}\ \text{finite}\quad
+\forall\,0\le k<M_n,\qquad T_{n,k}(B)=0.
+\tag{5}
+$$
+
+**Proof.** Write $\rho_1,\ldots,\rho_r$ for the distinct interior
+zeros of $Z_n$ with positive multiplicities $m_i$. The
+[residue theorem and argument principle](https://people.math.harvard.edu/~ceur/notes_pdf/Eur_ComplexAnalysis_Notes.pdf#page=11)
+give $M_n=\sum_i m_i$ and
+
+$$
+T_{n,k}(B)=\sum_{i=1}^{r}m_i\,\rho_i^k G_B(\rho_i).
+$$
+
+If (1) holds, apply it to a literal presentation of $Z_n$ and each
+$\rho_i$. Collect one witness per point in $B$. Every term vanishes.
+In fact every stage works with $|B|\le r$. For $r=0$, take $B$ empty.
+
+Conversely, from (5) take the first $r\le M_n$ equations. The
+Vandermonde determinant is $\prod_{i<j}(\rho_j-\rho_i)\ne0$, so each
+$m_iG_B(\rho_i)=0$. Hence some $L\in B$ vanishes at each $\rho_i$.
+For arbitrary $d,\rho$ as in (1), choose $N$ large enough for both
+$K\hookrightarrow E_N$ and $\rho\in C_N$. Use (5) beyond $N$. By (4)
+$\rho$ is among the interior zeros just covered. Take its witness
+and retain the original strip condition. This proves (1).
+
+**Checks.** A double zero contributes $2G_B(\rho)$ to $T_{n,0}$.
+Only one vanishing selected factor is needed there. Two distinct
+simple zeros with readings $1,-1$ cancel in $T_{n,0}$, while their
+contribution to $T_{n,1}$ is $\rho_1-\rho_2\ne0$. Thus the $k=0$ equation
+alone can miss a failed cover. The integrals never divide by $G_B$.
+Even boundary zeros of $G_B$ are harmless.
+
+The test uses finitely many **exact** identities per stage. It gives
+no finite stopping rule for the unbounded quantifier. For example, a
+test family with one constant value $1/2$ repeated under infinitely
+many labels can make all the moments at a fixed stage arbitrarily
+small by increasing $|B|$, while covering no zero.
+
+**Version using only represented continuations.** To avoid the external
+tower inputs, list the represented field isomorphism classes, with
+repetitions if necessary. There are at most countably many by the
+polynomial description above. Choose a supplied continuation $D_j$ per
+class. Replace $Z_n$ throughout §4 by $\prod_{j\le n}D_j$ on $S$.
+Each product is holomorphic and nonzero somewhere by continuation
+from the convergence region. Each of its zeros belongs to at least
+one factor, so the forward direction applies (1) to that factor.
+Persistence follows by multiplication. The reverse direction and the
+moment calculation are unchanged. This formulation needs neither
+all-field continuation nor a zeta quotient theorem.
+
+## 5. How many selected objects are needed?
+
+**If (1) holds, the least size of a subfamily still covering the marks
+is countably infinite.** In fact infinitely many labels are needed in
+every disc centered on the critical line. This paper result uses the
+classical cyclotomic continuations. It does not locate any individual
+zero on the line.
+
+For the upper bound, the union of the literal strip zeros is countable.
+Each represented field contributes finitely many points on each $C_n$,
+and isomorphic fields give the same strip function. Choose one witness
+per distinct point. Equivalently, take the union of the finite sets in
+(5) along successful stages tending to infinity.
+
+For the lower bound fix an open disc $B$ centered at $1/2+it$ with
+$\overline B\subset S$. We show that as primes $q$ tend to infinity,
+**all but $o(q)$ nonprincipal characters modulo $q$ have a zero in $B$.**
+
+For $1\le a<q$ and $\sigma=\Re s>0$ put
+
+$$
+w_{q,a}(s)=a^{-s}+\sum_{m\ge1}\big((mq+a)^{-s}-(mq)^{-s}\big).
+$$
+
+The difference is bounded in modulus by $|s|a(mq)^{-1-\sigma}$ by
+integration along the real interval. On compact subsets of this
+half-plane the sum converges locally uniformly and
+$w_{q,a}(s)=a^{-s}+O(q^{-\sigma})$ uniformly in $a$. For nonprincipal
+$\chi$, summing against $\chi(a)$ cancels the subtraction terms.
+First for $\sigma>1$ and then by analytic continuation we get
+
+$$
+L(s,\chi)=\sum_{a=1}^{q-1}\chi(a)w_{q,a}(s).
+$$
+
+In particular $|L(s,\chi)|\le C_B q$ throughout $B$. Choose a bounded
+connected open set $V$ containing 2 with closure in $\{\Re s>1/2\}$
+and meeting $B$. On $V$, [character orthogonality](https://dlmf.nist.gov/27.8#E6)
+gives
+
+$$
+\frac1{q-1}\sum_{\chi\ne\chi_0}|L(s,\chi)|^2
+\ \le\ \sum_{a=1}^{q-1}|w_{q,a}(s)|^2
+\ \ll_V\ \sum_{a\ge1}a^{-2\sigma}+q^{1-2\sigma}\ \ll_V\ 1 .
+$$
+
+Here we added the principal character only in the finite sum of squares
+of the transforms of $w$. The last bound uses the fixed margin from $1/2$.
+
+Suppose that at least $\delta q$ nonprincipal characters have no zero in
+$B$ along an infinite sequence of primes, for some $\delta>0$. Integrate
+the bound over $V$ and choose one of those characters $\chi_q$ at each
+prime with $\int_V |L(s,\chi_q)|^2\,dA(s)$ uniformly bounded.
+The submean inequality gives local boundedness on $V$. By
+[Montel's theorem](https://people.math.harvard.edu/~ceur/notes_pdf/Eur_ComplexAnalysis_Notes.pdf#page=17)
+a subsequence of $L_q=L(\cdot,\chi_q)$ converges locally uniformly on $V$
+to a holomorphic $F$. The Euler product gives
+$|L_q(2)|\ge\prod_p(1+p^{-2})^{-1}>0$. Thus $F$ cannot vanish throughout
+$B\cap V$. Choose a disc $W$ with closure in $B\cap V$ on which $|F|$
+is bounded below by a positive constant. Then $|L_q|$ is uniformly
+bounded above and away from zero there for all sufficiently late terms.
+
+Since $B$ is simply connected and $L_q$ has no zero there, form
+
+$$
+g_q(s)=\exp\!\left(\frac{\log L_q(s)}{\log q}\right)
+$$
+
+using any holomorphic logarithm. The bound
+$|g_q|\le(C_B q)^{1/\log q}$ allows a further Montel subsequence on $B$.
+Its limit $g$ satisfies $|g|=1$ throughout $W$, so $g$ is constant of
+modulus 1 throughout $B$.
+
+Every nonprincipal character of prime modulus is primitive. Its
+[functional equation](https://dlmf.nist.gov/25.15#E5), conjugation and
+the unit modulus of the root number give, with parity $b\in\{0,1\}$,
+
+$$
+|L_q(s)|=(q/\pi)^{1/2-\sigma}
+\left|\frac{\Gamma((1-s+b)/2)}{\Gamma((s+b)/2)}\right|
+|L_q(1-\overline s)|.
+$$
+
+Take a fixed $s$ in the reflection of $W$ across the line. It lies
+in $B$ and $\sigma<1/2$. The gamma ratio stays between two positive
+constants for either parity. Raising to the power $1/\log q$ and
+passing to the limit gives $|g(s)|=\exp(1/2-\sigma)>1$, a contradiction.
+
+By the [cyclotomic factorization, Theorem 19.15](https://math.mit.edu/classes/18.785/2016fa/LectureNotes19.pdf#page=10),
+
+$$
+\zeta_{\mathbb Q(\zeta_q)}(s)=\zeta(s)\prod_{\chi\ne\chi_0\bmod q}L(s,\chi).
+$$
+
+The trivial primitive factor is $\zeta(s)$, including its factor at $q$.
+There are no poles in $B$. Hence every such disc contains a literal
+zero. Take disjoint smaller discs centered on the line inside a compact
+subdisc of $B$. They give infinitely many **distinct** literal zeros
+in that compact set. Each [strip-family object](../The_end_of_rh/TheEndOfRH/Core/Family.lean#L41-L51)
+is holomorphic on $S$ and nonzero somewhere there, so has only finitely
+many zeros in that set. No finite list can work. In particular the
+finite sets allowed in `EulerSamples` must be allowed to vary across fields.
+
+## 6. PreLean source and remaining input
+
+All three files use `Secondgen.Admission.OddURH.WX02`. They are prepared
+source. No Lean elaboration, native work pass or axiom report is claimed.
+The finite-order margin, general multiplier $u$, tower, contour and
+cardinality arguments are on paper only.
+
+| File | Prepared construction |
+|---|---|
+| [URHWXDedekindEuler.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindEuler.lean) | `ideal_sum`, `full_euler` and `trivial_euler` derive (2) and the finite deletion formula. `one_value` compares products at 2 as in §2. |
+| [URHWXDedekind.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekind.lean) | `EulerSamples.of_one_value`, `EulerSamples.identify`, `full_samples_iff`, `EulerRealization.witness` and the selected applications below. |
+| [URHWXDedekindScope.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindScope.lean) | `trivial_samples`, `corrected_residue` and the `Scope` examples below. |
+
+**Euler product proof.** In the project definition of the series,
+divergence gives value zero. The [nonzero right residue](../LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/NumberField/DedekindZeta.lean#L63-L79)
+therefore gives summable real arguments arbitrarily close to 1 from
+above. Monotonicity in the real part gives absolute convergence at
+any specified $s$ with $\Re s>1$. Group by norm, taking the zero ideal's
+term to be zero. After deleting the multiples of $Q$ the sum is
+$P_Q(s)\zeta_K(s)$. Indeed multiplication by a new prime ideal $v$
+bijects the surviving ideals with the surviving multiples of $v$ and
+multiplies each term by $q_v^{-s}$. Subtract that sum. As $Q$ increases
+over all finite sets, every proper ideal drops out. Dominated convergence
+leaves the unit term 1, so $\zeta_K(s)\ne0$ and $1/P_Q(s)\to\zeta_K(s)$.
+Changing finitely many local factors to 1 gives the stated partial product.
+
+**What to supply.** For each $K$ admitting a continuation, provide a finite
+set $Q$ of omitted primes, a connected open $U\subseteq\Omega$ containing
+$S$ and 2, and a finite set $A$ of actual selected labels with values
+holomorphic on $U$. Arbitrarily close to 2 from above, some $L\in A$
+must have value equal to the omitted Euler product. This is
+`EulerRealization selectedFamilies.hecke`. The label can vary from sample
+to sample. The single-value route instead supplies a fixed candidate,
+its Euler expansion for real $r\ge2$ with coefficients of modulus at most
+one, and attainment at 2. In both routes the source uses $u=1$.
+
+One recurring label agrees on $U$ by uniqueness. For each literal $d$
+the resulting $L$ works for **all** its strip marks, in fact
+$h_L(\rho)=0\iff d.\mathrm{val}(\rho)=0$ on $S$. This uses the
+nonvanishing of $P_Q$ there. With $Q=\varnothing$ and $U=\Omega$,
+`full_samples_iff` identifies the criterion with `TrivialHeckeValues H`
+in both directions. The reverse uses a singleton set of candidates.
+The general `EulerRealization` is sufficient for (1). Only the contour
+criterion in §4 is claimed equivalent to (1) among these new tests.
+
+**Where the result enters.** Given `h : WX02.EulerRealization selectedFamilies.hecke`,
+the applications in the parent namespace are
+
+```lean
+WX02.selected_h2 h
+WX02.selected_providers h1 h h3
+WX02.selected_root h1 h h3 h4 h5 h6 h7
+```
+
+The first applies `literalCover_iff_trivialSector` to `h.sector`. The
+second fills [`DownwardProviders.dedekind`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean#L28-L31)
+with this same proof. The provider is the first argument of
+[`selected_urh_of_images`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXImage.lean#L121-L134) in `R_IMAGE`.
+The last line supplies exactly `h2` to
+[`selected_b_tier_root`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean#L52-L62) in `R_READOUT`.
+With [WX-01](URH_WX01_PRELEAN.md), `(WX02.selected_h2 h).trans h1`
+preserves the same point into Grand. [WX-03](URH_WX03_PRELEAN.md)
+supplies a separate product contract for the finite Hecke family.
+
+### Why the selected supplier remains open
+
+[`RHAX00_FAMILY_DATA`](../The_end_of_rh/UniversalRH/AxiomaticContext.lean#L11-L17)
+fixes [family data](../The_end_of_rh/TheEndOfRH/Providers/Coverage.lean#L10-L19).
+The literal override fixes the source. It gives no assignment of
+trivial characters, values, or even individual zeros to selected
+general Hecke objects. The [legacy cover](../The_end_of_rh/Attachments/LegacyUniversalAxioms/DedekindRH/Axioms.lean#L12-L13)
+already assumes the desired implication and is unused.
+
+* **Positive control.** The independent `trivialHeckeSector` supplies
+  `FullSamples` for all represented fields. This verifies the shape of
+  the construction on its own carrier. Identifying that carrier's marks
+  in $H$ remains the task.
+* **A missing analytic link.** Give an auxiliary family one label per
+  literal $d$, value 1 on $S$ and $d.\mathrm{val}$ elsewhere. This obeys
+  the strip signature and gives every full right Euler product.
+  `Scope.disconnected_no_realization` uses the [rational field](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHField.lean#L31-L38)
+  to rule out even the finite-deletion realization. Indeed equality
+  with 1 on $S$ would extend to $\Omega$ and contradict the nonzero
+  corrected residue. `Scope.right_products_cover_iff` separates the
+  zero-existence issue. A cover theorem for every such right-product
+  family is equivalent to there being no literal strip zero. On paper
+  [the Riemann zeta zeros](https://dlmf.nist.gov/25.10) already refute that
+  conclusion. Moreover `Scope.other_six` keeps all six other abstract
+  `R_READOUT` inputs. Use this auxiliary family for general Hecke and
+  motivic objects, a Grand object with no marks, zero measures for
+  both readouts and the genuine one-factor finite Hecke sector for H-03.
+  `Scope.no_cover_of_literal_zero` retains the strip zero as an explicit
+  argument. The example changes no selected data.
+* **A supremum without attainment.** Even genuine unitary characters can
+  miss a fixed mark. Fix a strip zero $\rho_*$ of the Riemann zeta
+  function. For each represented $K$ choose nonzero real $t_j\to0$
+  with $\zeta_K(\rho_*+it_j)\ne0$. Isolated zeros allow this choice.
+  Take just the functions $\zeta_K(s+it_j)$ for all these fields and
+  shifts. These are [unitary norm twists](https://math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf#page=95)
+  with coefficients $q_v^{-it_j}$ and poles at $1-it_j$ outside $S$.
+  For each $K$ their moduli at 2 approach the full upper bound and
+  their strip values converge locally uniformly to $\zeta_K$. Every
+  label misses $\rho_*$. Thus even this approximation cannot supply (1).
+
+**Outstanding WX-02 / WX-I02.** Produce the actual selected matches
+above, prove (5) for the selected values, or give another same-point
+construction for arbitrary literal marks. No arithmetic identification
+of the fixed $H$ has been supplied here.

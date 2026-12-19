@@ -1,9 +1,27 @@
 URH   /   WX-02   /   Literal Dedekind zero cover into selected general Hecke
-OPEN   ·   H-02   ·   Revision 3 of the conditional closure register
+OPEN   ·   H-02 in R_READOUT and WX-I02 in R_IMAGE   ·   Revision 4
 
 Realize every marked zero of a literal Dedekind continuation inside the
 selected general Hecke family. The missing step is the inclusion of the
 trivial-character sector already constructed in Lean.
+
+Pre-Lean result
+---------------
+
+WX02.selected_h2 takes an EulerRealization of the fixed selected
+Hecke family. For each represented field, finite candidate sets and
+real Euler samples accumulating at 2 suffice. With a unitary Euler
+expansion it suffices to attain the corrected zeta modulus at 2.
+Finite omissions preserve strip zeros. A connected analytic domain
+must link the samples to the strip.
+
+WX02.selected_providers fills DownwardProviders.dedekind from this
+input. WX02.selected_root passes the same proof to h2. The source is
+uncompiled. The paper also gives an equivalent contour test and shows
+why no fixed finite set of labels covers all fields. The selected
+matches remain open.
+
+https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX02_PRELEAN.md
 
 Exact Lean goal
 ---------------
@@ -84,6 +102,9 @@ Lean namespace  Secondgen.Admission.OddURH
   URHWXTrivial.lean  L106  literalCover_iff_trivialSector
   URHWXProduct.lean  L52  TrivialHeckeValues
   URHWXProduct.lean  L57  literalCoverOfTrivialValues
+  URHWXDedekindEuler.lean  WX02.trivial_euler and WX02.one_value
+  URHWXDedekind.lean  WX02.EulerRealization.witness and WX02.selected_h2
+  URHWXDedekindScope.lean  WX02.Scope.right_products_cover_iff
   The_end_of_rh/DedekindRH/LiteralCoverage.lean  L36  DedekindContinuation.eq_of_strip
   URHBTier.lean  L52  selected_b_tier_root
 

@@ -863,6 +863,7 @@ Direct source index:
   F-03, F-06, F-07 (ExactFamilyCoverage.dedekind), F-11.
 Current gap:
   The cover is a provider field, not a constructed instance in the selected context.
+  DAI/URH_WX02_PRELEAN.md gives the Euler sample criterion, including finite omissions. The uncompiled WX02.selected_h2 still needs actual selected matches.
 WX -> BX exit criterion:
   Complete actual realization/cover proof preserving the literal Dedekind zero predicate.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
@@ -4781,6 +4782,7 @@ Required contract:
   C.dedekind : ZeroCover (dedekindMarked literalDedekindFamily) selectedFamilies.hecke.marked.
 Available composition:
   literalCoverOfTrivialValues triv, or direct inclusion of trivialHeckeSector marks using literalCover_iff_trivialSector.
+  DAI/URH_WX02_PRELEAN.md sections 4–6 give an equivalent contour test on paper and index WX02.selected_providers for the conditional Euler construction.
 Dependencies: RI-03, RI-04, RI-05
 Remaining gap:
   The actual inclusion into the selected Hecke family is required. Constructing the separate trivial sector does not establish that inclusion.
