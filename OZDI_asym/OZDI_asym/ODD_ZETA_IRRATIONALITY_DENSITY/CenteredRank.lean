@@ -15,7 +15,7 @@ theorem centered_infiniteRank (hBR : CX_BR) : InfiniteRank centered := by
   let embed : ℝ →ₗ[ℚ] ℂ := Complex.ofRealHom.toAddMonoidHom.toRatLinearMap
   let W := V.map embed ⊔ Submodule.span ℚ ({1} : Set ℂ)
   intro hfin
-  letI : FiniteDimensional ℚ V := hfin
+  let _ : FiniteDimensional ℚ V := hfin
   have hW : FiniteDimensional ℚ W := by
     unfold W
     infer_instance

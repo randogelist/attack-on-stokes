@@ -23,8 +23,8 @@ private theorem mem_rankSpace (x : ℕ → ℝ) (j : ℕ) : x j ∈ rankSpace x 
 private theorem finite_difference {x y : ℕ → ℝ}
     (hx : FiniteDimensional ℚ (rankSpace x)) (hy : FiniteDimensional ℚ (rankSpace y)) :
     FiniteDimensional ℚ (rankSpace (fun j => x j - y j)) := by
-  letI : FiniteDimensional ℚ (rankSpace x) := hx
-  letI : FiniteDimensional ℚ (rankSpace y) := hy
+  let _ : FiniteDimensional ℚ (rankSpace x) := hx
+  let _ : FiniteDimensional ℚ (rankSpace y) := hy
   apply Submodule.finiteDimensional_of_le (S₂ := rankSpace x ⊔ rankSpace y)
   apply Submodule.span_le.mpr
   rintro _ ⟨j, rfl⟩
@@ -34,7 +34,7 @@ private theorem finite_difference {x y : ℕ → ℝ}
 /-- Although the scalar may be irrational, multiplication by it is ℚ-linear. -/
 private theorem finite_scale (a : ℝ) {x : ℕ → ℝ} (hx : FiniteDimensional ℚ (rankSpace x)) :
     FiniteDimensional ℚ (rankSpace (fun j => a * x j)) := by
-  letI : FiniteDimensional ℚ (rankSpace x) := hx
+  let _ : FiniteDimensional ℚ (rankSpace x) := hx
   apply Submodule.finiteDimensional_of_le (S₂ := (rankSpace x).map (LinearMap.mulLeft ℚ a))
   apply Submodule.span_le.mpr
   rintro _ ⟨j, rfl⟩
@@ -44,7 +44,7 @@ private theorem finite_except_one {w v : ℕ → ℝ} (k : ℕ)
     (h : ∀ j, j ≠ k → ∃ q : ℚ, w j = (q : ℝ) * v j)
     (hv : FiniteDimensional ℚ (rankSpace v)) :
     FiniteDimensional ℚ (rankSpace w) := by
-  letI : FiniteDimensional ℚ (rankSpace v) := hv
+  let _ : FiniteDimensional ℚ (rankSpace v) := hv
   apply Submodule.finiteDimensional_of_le
     (S₂ := rankSpace v ⊔ Submodule.span ℚ ({w k} : Set ℝ))
   apply Submodule.span_le.mpr

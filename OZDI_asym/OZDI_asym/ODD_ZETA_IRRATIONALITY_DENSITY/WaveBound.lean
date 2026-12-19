@@ -24,7 +24,7 @@ theorem first_site_le_centered (j : ℕ) :
 
 theorem wave_bound_exp (u : ℝ) (j : ℕ) :
     |wave u j| ≤ 2 * Real.exp (2 * |u|) * centered j := by
-  have h := Real.pow_div_factorial_le_exp
+  have h := Real.pow_div_factorial_le_exp (2 * |u|)
     (by positivity : 0 ≤ 2 * |u|) (2 * j + 2)
   refine le_trans ?_ (mul_le_mul_of_nonneg_left (first_site_le_centered j)
     (by positivity : 0 ≤ 2 * Real.exp (2 * |u|)))
