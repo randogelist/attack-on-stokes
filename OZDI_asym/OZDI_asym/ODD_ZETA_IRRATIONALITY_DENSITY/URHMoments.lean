@@ -28,7 +28,7 @@ private theorem shifted_term (g : ℕ → ℂ) (n j : ℕ) :
   have he : (3 : ℂ) + 2 * (j : ℂ) = ((3 + 2 * j : ℕ) : ℂ) := by
     rw [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_ofNat]
   rw [LSeries.term_of_ne_zero (Nat.succ_ne_zero n), he, Complex.cpow_natCast,
-    Nat.cast_add, Nat.cast_one, pow_add, pow_mul, atom, one_div_pow,
+    Nat.cast_succ, pow_add, pow_mul, atom, one_div_pow,
     ← mul_div_assoc, mul_one, div_div]
 
 /-- Take the binomial transform in the sample index before reading
