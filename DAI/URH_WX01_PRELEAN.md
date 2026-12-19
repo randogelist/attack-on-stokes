@@ -3,7 +3,7 @@
 **WX-01 remains open for the selected family.** The original cover and
 the logarithmic derivative route have [revision-specific receipts](URH_WX_NATIVE.md).
 The [finite coefficient tests](#finite-coefficient-tests-for-wx-01-and-wx-02)
-are uncompiled pre-Lean source.
+passed the joint check at `ea608b24f7`.
 The [task](URH_WX_TASKS/WX-01_Hecke_to_Grand.txt) and
 [revision 5, §31](https://github.com/randogelist/attack-on-stokes/blob/6e0f87d96d5f6ff36fbdad0942490c03128d2d21/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4806-L4820)
 require the same type. Write `F` for
@@ -310,9 +310,9 @@ Of the 24 reports, 19 list the three standard axioms. The five selected
 applications also use `RHAX00_FAMILY_DATA`. The Grand comparisons for
 primitive twists and the remaining selected objects are still inputs.
 
-**BX-16 source only.** The target
+**BX-16.** The target
 `OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXHeckeShared` imports
 `URHWXHeckeSamples` and builds on the original conditional Hecke route.
-Neither new module has a worker receipt or axiom output here. The selected
+[Worker 1](https://github.com/randogelist/test/actions/runs/50554578784/job/155991068104) built both modules at `ea608b24f7`. The selected
 Grand data, the arithmetic descriptions of the Hecke objects and the
 unbounded sample estimates remain to be supplied.

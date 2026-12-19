@@ -547,7 +547,7 @@ would force $\log(n+2)|h_L(w_n)|\to\infty$, contradicting those readings.
 Thus $h_L(x)=0$. Every strip point lies in some $C_k$, so this recovers
 the original complex point and its original strip inequalities.
 
-| Uncompiled module | Role |
+| Grid module | Role |
 |---|---|
 | [URHWXDedekindGrid.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindGrid.lean) | `Grid.local_power` and `Grid.uniform_of_cover` give the forward estimate. `Grid.Frequent.witness` handles any mesh with the stated distance bound. |
 | [URHWXDedekindBoxes.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindBoxes.lean) | `Grid.boxMesh` constructs the vertices. `grid_iff_cover` and `eventual_grid_iff_cover` handle the two refinement quantifiers. |
@@ -577,4 +577,4 @@ remains on paper. There is no finite stopping rule for the cofinal test.
 **Outstanding WX-02 / WX-I02.** Prove (6) with fixed finite lists of
 actual selected labels at each $(d,k)$, supply the Euler matches of §6,
 or give another same-point construction. The equivalence alone supplies
-no such lists. No native check of the grid source is claimed.
+no such lists. [Worker 1](https://github.com/randogelist/test/actions/runs/50554578784/job/155991068104) checked the grid modules at `ea608b24f7`.

@@ -4834,7 +4834,7 @@ Available composition:
   BX-15 gives the exact fixed finite-list criterion (34.2) on every box. Section 35 gives an alternative using a product of the standards already supplied for h1.
   Pre-Lean WX01.product_test_iff relates the ideal-count test to the strip product identity. S.hecke_of_products h requires h : S.Products for the same lifts as WX-I01.
   DAI/URH_WX02_PRELEAN.md sections 4–6 give an equivalent contour test on paper and index WX02.selected_providers for the conditional Euler construction.
-  Section 7 of that note indexes the uncompiled URHWXDedekindBoxes source. WX02.selected_grid_h2 takes GridMatches selectedFamilies.hecke, the BX-15 test with exact strip values.
+  Section 7 of that note indexes URHWXDedekindBoxes, checked at ea608b24f7. WX02.selected_grid_h2 takes GridMatches selectedFamilies.hecke, the BX-15 test with exact strip values.
 Dependencies: RI-03, RI-04, RI-05, BX-15, BX-16, J-03, J-05
 Remaining gap:
   The actual inclusion into the selected Hecke family is required. Constructing the separate trivial sector does not establish that inclusion.
@@ -5303,9 +5303,9 @@ Title: A single finite Dirichlet sum per mesh for the odd matching field
 Status: Complete conditional paper equivalence
 Dependencies: J-01, J-02, J-04, J-24, J-25
 
-Source update. DAI/URH_WX01_PRELEAN.md indexes the uncompiled finite
+Source update. DAI/URH_WX01_PRELEAN.md indexes the checked finite
 tests, both directions of the product comparison and the joint use of
-h1 and h2. The earlier Hecke worker receipts do not cover these modules.
+h1 and h2. Worker 1 built both modules at ea608b24f7.
 
 Fix the two coefficient sequences a,b before any sample is taken.
 Assume absolute convergence at some common real sigma. Set
@@ -6051,10 +6051,10 @@ With mImageRaw from (36.2), the resulting term in source argument order is
     rhoM GI mImageRaw GI.inputs GI.bounds
 
 Use the hD displayed above in the proof of mImageRaw. All terms refer
-to the same selectedFamilies. This is a paper binding to the prepared
-signatures. Neither E nor M nor any other selected supplier is assumed
-to have been constructed. The separate older worker receipts do not
-check this combined expression.
+to the same selectedFamilies. Worker 1 checked this application in
+selected_urh_shared_grand_image at ea608b24f7. The detect
+argument assumes the literal-zero consequence of Section 36.1. E, M and
+the other suppliers remain explicit. See DAI/URH_WX_NATIVE.md.
 
 42. DIRECT SOURCE INDEX FOR REVISION 5
 ---------------------------------------

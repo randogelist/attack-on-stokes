@@ -25,7 +25,7 @@ must link the samples to the strip.
 
 WX02.selected_providers fills DownwardProviders.dedekind from this
 input. WX02.selected_root passes the same proof to h2. The grid source
-is uncompiled. The paper also gives an equivalent contour test and shows
+passed on Worker 1 at ea608b24f7. The paper also gives an equivalent contour test and shows
 why no fixed finite set of labels covers all fields. The selected
 matches remain open.
 

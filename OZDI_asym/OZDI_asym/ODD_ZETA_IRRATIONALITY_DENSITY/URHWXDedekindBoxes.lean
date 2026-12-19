@@ -54,7 +54,8 @@ private theorem lowerIndex_spec {a b x : ℝ} (hab : a < b) (hx : x ∈ Set.Icc 
     change a + (⌊t⌋₊ : ℝ) * (b - a) / (n : ℝ) - x = _
     have ht' : t * (b - a) = (x - a) * (n : ℝ) := div_mul_cancel₀ _ hba.ne'
     rw [sub_mul, ht']
-    field_simp <;> ring
+    field_simp
+    ring
   rw [he, abs_div, abs_mul, abs_of_pos hba, abs_of_pos hp]
   apply div_le_div_of_nonneg_right _ hp.le
   exact (mul_le_mul_of_nonneg_right (Nat.abs_floor_sub_le ht) hba.le).trans (one_mul _).le
@@ -87,7 +88,6 @@ def rectangle {a b c d : ℝ} (hab : a < b) (hcd : c < d) :
     obtain ⟨hj, hy⟩ := lowerIndex_spec hcd hz.2 hn
     refine ⟨Finset.mem_image.mpr ⟨p n, Finset.mk_mem_product
       (Finset.mem_range_succ_iff.mpr hi) (Finset.mem_range_succ_iff.mpr hj), rfl⟩, ?_⟩
-    change dist (vertex a b c d n (p n)) z ≤ ((b - a) + (d - c)) / (n : ℝ)
     rw [dist_eq_norm, add_div]
     exact (Complex.norm_le_abs_re_add_abs_im _).trans (add_le_add hx hy)
 

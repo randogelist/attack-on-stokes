@@ -6,7 +6,9 @@ The [seven supplier contracts](https://github.com/randogelist/attack-on-stokes/b
 
 The package is `OZDI_asym`. Substitute the module name below for `MODULE` in
 `+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.MODULE:leanArts`.
-The last two columns count disjoint groups of `#print axioms` reports.
+The last two columns count `#print axioms` reports in the build phase.
+A joint check can print the same declaration again after importing it.
+Counts include these repetitions and exclude cached modules with no output.
 “Standard” means `propext`, `Classical.choice` and `Quot.sound`.
 “With family data” includes those three and `RHAX00_FAMILY_DATA`.
 The request and job links require access to the private scheduler.
@@ -22,9 +24,25 @@ The request and job links require access to the private scheduler.
 | `URHWXHeckeLog` | [`0c3db3382b`](https://github.com/randogelist/attack-on-stokes/commit/0c3db3382b411858fd8fd58506ba946e9115120c) | [Request](https://github.com/randogelist/test/blob/54055dceb703f8aafa0bacb83f62e888d68c9376/requests/dai-anchors-wxheckelog-0c3db3382b-e01.json) · [Job 155986332930](https://github.com/randogelist/test/actions/runs/50553066027/job/155986332930) | 19 | 5 |
 | `URHWXGrand` | [`fc9bee4781`](https://github.com/randogelist/attack-on-stokes/commit/fc9bee4781b744f9e11ff68ee235b296fe77b706) | [Request](https://github.com/randogelist/test/blob/8d791493503a9491d5c11421a5c46a69bd158457/requests/dai-anchors-wxgrand-fc9bee4781-e01.json) · [Job 155987950872](https://github.com/randogelist/test/actions/runs/50553581567/job/155987950872) | 9 | 7 |
 | `URHWXDedekindScope` | [`a5a48afa37`](https://github.com/randogelist/attack-on-stokes/commit/a5a48afa3730766705b2fa3999aecc829f8ded6a) | [Request](https://github.com/randogelist/test/blob/b9d7900c296c199a2983a69c8d730da7ca7bcc66/requests/dai-anchors-wxdedekindscope-a5a48afa37-e01.json) · [Job 155989718909](https://github.com/randogelist/test/actions/runs/50554145257/job/155989718909) | 7 | 0 |
+| `URHWXCheck` | [`ea608b24f7`](https://github.com/randogelist/attack-on-stokes/commit/ea608b24f7f295b7d35d9df117e6f6d24b82af10) | [Request](https://github.com/randogelist/test/blob/85d582f2bd011d9b0d13e26cba6af2302ef860d3/requests/dai-anchors-wxcheck-ea608b24f7-e01.json) · [Job 155991068104](https://github.com/randogelist/test/actions/runs/50554578784/job/155991068104) | 53 | 28 |
 
 The WX-06 rebuild after removing an unused tactic reproduced all 34 reports.
 The WX-01 rebuild after simplifying local instances reproduced all 14 reports.
+
+## Joint application in §41.4
+
+[URHWXCheck](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXCheck.lean) checks
+`selected_urh_shared_grand_image`. The inputs include a Grand adapter,
+the selected Hecke lifts, Euler and mixed-product realizations, motivic
+reflection, a Grand image with its bounds, and a detection implication.
+Detection sends each right-hand motivic mark to a literal Dedekind zero
+at the same point. The proof passes that zero through the two covers
+and uses the Grand image for both sectors. The signed-order argument
+that would supply detection is separate.
+
+The first joint run at `ea608b24f7` also checked the finite coefficient
+tests in WX-01, the strip grids in WX-02 and the revised Grand and twist
+proofs. Its report for the joint theorem includes `RHAX00_FAMILY_DATA`.
 
 ## What the checks establish
 
