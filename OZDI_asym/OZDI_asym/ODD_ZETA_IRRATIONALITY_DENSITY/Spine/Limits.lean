@@ -36,7 +36,7 @@ private theorem five_div_sq :
 theorem density_transfer (B : ℕ → ℝ) (I E : ℕ → ℕ)
     (hI : ∀ n, I n ≤ n)
     (hE : Tendsto (fun n => (E n : ℝ) / n) atTop (𝓝 0))
-    (hbound : ∀ n, (n : ℝ) ≤ (I n : ℝ) + (E n : ℝ) + Real.sqrt (B n + 5))
+    (hbound : ∀ n : ℕ, (n : ℝ) ≤ (I n : ℝ) + (E n : ℝ) + Real.sqrt (B n + 5))
     (hB : IsBoundedUnder (· ≤ ·) atTop (fun n => B n / (n : ℝ) ^ 2)) :
     1 - Real.sqrt (limsup (fun n => B n / (n : ℝ) ^ 2) atTop) ≤
       liminf (fun n => (I n : ℝ) / n) atTop := by
@@ -76,7 +76,7 @@ theorem density_transfer (B : ℕ → ℝ) (I E : ℕ → ℕ)
 theorem density_one (B : ℕ → ℝ) (I E : ℕ → ℕ)
     (hI : ∀ n, I n ≤ n)
     (hE : Tendsto (fun n => (E n : ℝ) / n) atTop (𝓝 0))
-    (hbound : ∀ n, (n : ℝ) ≤ (I n : ℝ) + (E n : ℝ) + Real.sqrt (B n + 5))
+    (hbound : ∀ n : ℕ, (n : ℝ) ≤ (I n : ℝ) + (E n : ℝ) + Real.sqrt (B n + 5))
     (hB : Tendsto (fun n => B n / (n : ℝ) ^ 2) atTop (𝓝 0)) :
     Tendsto (fun n => (I n : ℝ) / n) atTop (𝓝 1) := by
   have h := density_transfer B I E hI hE hbound hB.isBoundedUnder_le
