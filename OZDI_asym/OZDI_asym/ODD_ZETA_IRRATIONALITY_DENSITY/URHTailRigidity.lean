@@ -69,8 +69,8 @@ theorem eventual_kernel_support {d : ℕ → ℂ} {B C : ℝ} (hb : ∀ j, ‖d 
   let F : ℂ → ℂ := fun z => stripSeries d z - headPoly a N z
   have hid (z : ℂ) (hz : ‖z‖ < 3/5) :
       (∑' j : ℕ, (d j - a j) * z^(2*j+2)) = F z := by
-    rw [headPoly_sub hb ha hz, euler_series hd hz]
-    rfl
+    exact (headPoly_sub hb ha hz).trans (congrArg (fun w : ℂ => w - headPoly a N z)
+      (euler_series hd hz))
   have hf (z : ℂ) (hz : |z.re| < 3/5) : DifferentiableAt ℂ F z :=
     (strip_diff hd hz).sub (headPoly_diff a N z)
   have hc := (norm_nonneg _).trans (hd 0)
@@ -83,7 +83,7 @@ theorem eventual_kernel_support {d : ℕ → ℂ} {B C : ℝ} (hb : ∀ j, ‖d 
     exact (pow_le_pow_left₀ (norm_nonneg _) (le_add_of_nonneg_left zero_le_one) 2).trans
       (pow_le_pow_right₀ (le_add_of_nonneg_right (norm_nonneg _)) (by omega))
   have hz : F 0 = 0 := by simp [F, stripSeries, headPoly_zero]
-  have hzero := no_periodic_tail he hr hid hf (2*N+2) (by positivity : 0 ≤ 16*C+D) hg hz
+  have hzero := no_periodic_tail (d := fun j => d j - a j) he hr hid hf (2*N+2) (by positivity : 0 ≤ 16*C+D) hg hz
   intro j hj
   have h : d j - a j = 0 := congrFun hzero j
   exact (sub_eq_zero.mp h).trans (ha j hj)

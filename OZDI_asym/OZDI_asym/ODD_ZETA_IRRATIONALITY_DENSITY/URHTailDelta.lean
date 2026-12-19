@@ -23,7 +23,7 @@ theorem finite_delta_zero {d : ℕ → ℂ} (N : ℕ) (hf : ∀ j, N ≤ j → d
   | succ N ih =>
     have hs : (fun j => d (j + 1)) = 0 :=
       ih (d := fun j => d (j + 1))
-        (fun j hj => hf (j + 1) (Nat.succ_le_succ hj)) (by simpa only [Nat.add_comm 1] using Vanishing.shift (f := d) hd 1)
+        (fun j hj => hf (j + 1) (Nat.succ_le_succ hj)) (by simpa only [Vanishing, Nat.add_comm 1] using Vanishing.shift (f := d) hd 1)
     have hsucc (j : ℕ) : d (j + 1) = 0 := congrFun hs j
     have hc : delta d = fun _ => d 0 := by
       funext k

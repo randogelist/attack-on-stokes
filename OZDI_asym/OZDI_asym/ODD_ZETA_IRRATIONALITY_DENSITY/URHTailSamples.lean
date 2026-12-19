@@ -38,7 +38,7 @@ theorem centered_tail : TailData centered := by
   rw [← (Anchored.centered_sites j).tsum_eq]
   exact tsum_nonneg fun _ => by positivity
 
-private theorem tail_bound {y : ℕ → ℝ} (hn : ∀ j, 0 ≤ y j)
+theorem tail_bound {y : ℕ → ℝ} (hn : ∀ j, 0 ≤ y j)
     (N : ℕ) (h : ∀ m, N ≤ m → HalfRow y m) :
     ∃ B : ℝ, ∀ j, |y j| ≤ B := by
   refine ⟨(∑ j ∈ Finset.range N, |y j|) + 1, ?_⟩

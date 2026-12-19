@@ -62,7 +62,7 @@ theorem half_difference {y z : ℕ → ℝ} {m : ℕ} (hy : HalfRow y m) (hz : H
   push_cast at hc ⊢
   exact hc
 
-private theorem direct_difference (y z : ℕ → ℝ) (k : ℕ) :
+theorem direct_difference (y z : ℕ → ℝ) (k : ℕ) :
     delta (fun j => ((y j - z j : ℝ) : ℂ)) k =
       delta (fun j => ((1 + y j : ℝ) : ℂ)) k -
       delta (fun j => ((1 + z j : ℝ) : ℂ)) k := by
