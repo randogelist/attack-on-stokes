@@ -51,8 +51,8 @@ def primitiveProduct :
   let _ : NeZero L.modulus := L.nonzero
   refine ⟨Fintype.card (DirichletCharacter ℂ L.modulus), fun i => factor (listing L.modulus i),
     ⟨(listing L.modulus).symm L.character, ?_⟩, ?_⟩
-  · rw [Equiv.apply_symm_apply]
-    exact factor_self L
+  · exact (congrArg (@factor L.modulus L.nonzero)
+      ((listing L.modulus).apply_symm_apply L.character)).trans (factor_self L)
   · exact ⟨CyclotomicField L.modulus ℚ, inferInstance, inferInstance,
       continuation L.modulus, funext (listed_product L.modulus)⟩
 
