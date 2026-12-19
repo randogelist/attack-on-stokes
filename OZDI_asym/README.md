@@ -174,3 +174,33 @@ The optional target `+OZDI_asym.FixedOrderZero:leanArts` passed on `leaner-e-01`
 [FixedOddSharp.lean](https://github.com/randogelist/attack-on-stokes/blob/09dd0ae70ceaf7d5e6f1ac29df4fd913ffbb3b78/OZDI_asym/OZDI_asym/FixedOddSharp.lean) raises the height to $n/2-1$ at the same margin and cutoff. For each odd $n\ge21$, $Y+((n+1)/2)X$ fails the margin. The theorem `Secondgen.Admission.OZDI_FIXED_ODD_DERIVATIVE_DENSITY_SHARP` gives $1/2$ as the least upper bound of all eventually valid linear coefficients. Membership at $1/2$ remains open.
 
 The optional target `+OZDI_asym.FixedOddSharp:leanArts` passed on `leaner-e-01`. [Request](https://github.com/randogelist/test/blob/9c5d137bdaeb1c5eb98534d72c70a9c7fd827cea/requests/ozdi-fixed-odd-sharp-09dd0ae70c-e01.json) · [Build exit 0](https://github.com/randogelist/test/actions/runs/50438731787/job/155629658739)
+
+## Lower logarithmic density of numerical transcendence
+
+The optional [LogarithmicDensity.lean](OZDI_asym/LogarithmicDensity.lean) target
+`+OZDI_asym.LogarithmicDensity:leanArts` uses the same numerical sites as
+[Windows.lean](OZDI_asym/NumericalDensity/Windows.lean). Write
+$T=\{j\ge 1:\zeta(2j+3)\text{ is transcendental over }\mathbb Q\}$ and
+$g(n)=\max(1-J(n)/(n\log n),0)$ for $n\ge 3$, with $g(1)=g(2)=0$.
+
+Under the eventual prefix estimate `ProjectionBound J`, the theorem
+`Secondgen.Admission.OZDI_LOGARITHMIC_DENSITY` gives
+
+$$
+\liminf_{N\to\infty}\frac{1}{\log N}\sum_{3\le n\le N}\frac{g(n)}n
+\le \liminf_{N\to\infty}\frac{1}{\log N}\sum_{j\in T,\ j\le N}\frac1j.
+$$
+
+The corollary `OZDI_LOGARITHMIC_DENSITY_half` gives a lower bound of $\rho/2$
+on the right if $\{n\ge3:J(n)\le n\log n/2\}$ has lower logarithmic density
+at least $\rho$. Neither mean needs to converge.
+
+[Projection.lean](OZDI_asym/LogarithmicDensity/Projection.lean) makes both
+arithmetic inequalities explicit. The first bounds the algebraic fraction by
+$D_n(H_n+\sqrt n)/(n\log n)+(4\log\log n+2\log 8+3)/\log n$.
+The second is $D_n(H_n+\sqrt n)\le J(n)$ from the
+[KING projection argument, equation (2)](../DAI/OZDI_KING_PROJECTION_BOUND.md).
+The theorem `OZDI_LOGARITHMIC_DENSITY_of_heights` takes these estimates as
+hypotheses on supplied sequences. Constructing the arithmetic data and
+proving positive lower logarithmic density of the saving scales remain
+outside the formal transfer.
