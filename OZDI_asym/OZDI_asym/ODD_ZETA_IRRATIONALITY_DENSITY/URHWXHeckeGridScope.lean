@@ -41,7 +41,7 @@ theorem fixed_list_iff (H : StripLFamily) (L : H.Object) (T : StripLFamily) (A :
       refine ⟨(Finset.univ : Finset ↥A), (h k hk).mono ?_⟩
       intro n hn z hzn ht
       obtain ⟨g, hg, he⟩ := hn z hzn ht
-      exact ⟨⟨g, hg⟩, Finset.mem_univ _, he⟩
+      exact ⟨⟨g, hg⟩, Finset.mem_univ (⟨g, hg⟩ : ↥A), he⟩
     have hd := (H.holomorphic L).differentiableAt (strip_open.mem_nhds hs)
     obtain ⟨g, hg⟩ := hf.witness (box_subset hk) hsk hd hz
     change ↥A at g
@@ -101,6 +101,7 @@ def targets : GrandValues lattice where
     intro j s _
     have hc : PoissonLelong.center s = s - 1/2 := by
       apply Complex.ext <;> norm_num [PoissonLelong.center]
+    change s - 1/2 = offset j ↔ PoissonLelong.center s - offset j = 0
     rw [hc, sub_eq_zero]
 
 theorem box_lists : EventualGridCover source targets.family := by
