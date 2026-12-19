@@ -136,7 +136,8 @@ theorem integral_gap {j : ℕ} {r : ℝ} (h : Exhausts (fullTerm H m j) r) :
   have hnorm (p : ℝ × ℝ) : ‖axisKernel (oddAnchor j) p‖ = axisKernel (oddAnchor j) p :=
     Real.norm_of_nonneg (axisKernel_nonneg _ _)
   have hn : Summable (fun s => (c s).toReal * ‖axisKernel (oddAnchor j) (x s)‖) := by
-    simpa only [c, x, ENNReal.toReal_natCast, hnorm, offTerm] using ho.summable
+    simp only [c, x, ENNReal.toReal_natCast, hnorm]
+    exact ho.summable
   refine ⟨integrable_sum_dirac (x := x) (f := axisKernel (oddAnchor j)) hc hn, ?_⟩
   have hi := integral_sum_dirac (x := x) (f := axisKernel (oddAnchor j)) hc
   refine ho.tsum_eq.symm.trans ?_
