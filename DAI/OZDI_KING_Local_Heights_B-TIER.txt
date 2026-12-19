@@ -1,0 +1,786 @@
+OZDI_KING_Local_Heights
+B-Tier register  ·  19 December 2026  ·  main  ·  revision 1
+Numerical odd-zeta density over Q
+
+0. Decision and exact target
+────────────────────────────────────────────────────────────────────────
+
+Fix one real ρ with 0 < ρ ≤ 1, independent of all cutoffs. The target asks
+for some such ρ. Each implication below preserves its given ρ.
+
+    x_j = ζ(2j+3) − 1                              (j = 1,2,...)
+    T_N = #{1 ≤ j ≤ N | x_j is transcendental over Q}
+    A_N = N − T_N
+    τ   = 1 − ρ/2
+
+    (T)          liminf T_N/N ≥ ρ/2.
+
+The first value counted is ζ(5). Translation by 1 preserves algebraicity.
+The height of a polynomial in this register always refers to its actual
+coefficients in the centered variable unless explicitly specified.
+
+OPEN. There is one active arithmetic obligation, WX-01 in §12. Sections
+1–11 prove implications and reductions on paper. No unconditional
+positive density, native compilation or new certification is claimed.
+
+Main unconditional estimate in this register
+    If a single nonzero integer polynomial P vanishes at h distinct x_j,
+    then H(P) > 2^(h²+4h−1), with no degree bound.
+
+Main missing estimate
+    Can the algebraic sites be covered, up to o(N) exceptions, by one
+    polynomial of height ≤ 2^((τ²+o(1))N²) for every large N?
+    This is sufficient. The exact obligation is given separately in §12.
+
+CORRECTION: A polynomial that varies separately at every site and a
+single polynomial covering many sites have different height costs.
+No bounded-complexity separation theorem supplies the upper bound above.
+
+Endpoint index                                                       §
+  BX-01  Centered Dirichlet bounds and a summable error               1
+  BX-02  A common polynomial and a degree-free height lower bound     2
+  BX-03  Height cutoff and the permissible loss of o(N) sites         3
+  BX-04  Exact finite rational comparisons and order of limits        4
+  BX-05  KING digit differences preserve the projective invariants    5
+  BX-06  First exterior level, including the anchored version         6
+  BX-07  Integral norm equation and local degree and height           7
+  BX-08  Progression ratio and Vandermonde estimate                   8
+  BX-09  Eight-position incidence count and the ρ/2 implication       9
+  BX-10  Adaptive prefix bound for the original D_N and H_N          10
+  BX-11  Limits of inference from generic independent probes         11
+  WX-01  Uniform numerical estimate for the actual zeta values       12
+
+Dependencies
+  BX-01 → BX-02 → BX-03.  BX-04 identifies WX-01 exactly.
+  BX-05 supplies a numerical realization of the formal variables in BX-06.
+  BX-02 + BX-06 → BX-07.  BX-01 + BX-07 → BX-08 → BX-09.
+  BX-10 is a separate sufficient route, using the invariants of BX-05.
+  BX-11 audits the proposed transfer and is independent of the proof of (T).
+
+Evidence
+  AX used as an existing conditional implication only
+    Secondgen.Admission.OZDI_NUMERICAL_DENSITY
+    (0 < ρ ∧ WindowInput ρ) → (T).
+  Historical native work pass at the source and receipt in §13.
+  None of BX-01 through BX-11 is assigned that pass.
+  No CX assumption is used in the paper deductions. The sufficient
+  estimates in §§3, 9 and 10 have not been established for actual ζ.
+  All logs are natural except explicit log₂. Qbar denotes the algebraic
+  closure of Q inside C. Index counts are over integers.
+
+
+1. BX-01  Centered values
+────────────────────────────────────────────────────────────────────────
+
+For s = 2j+3 ≥ 5 write
+
+    x_j = Σ_{n≥2} n^(−s) = 2^(−s)(1+e_j),
+    e_j = Σ_{n≥3} (2/n)^s.
+
+These values are positive, strictly decreasing and less than 1. Integral
+comparison after n=3 gives
+
+    0 < e_j ≤ (2/3)^s (1+3/(s−1)) ≤ (14/27)(4/9)^j,
+    e_{j+b} ≤ (4/9)^b e_j                             (b ≥ 0).
+
+Consequently 1+e_j ≤ 299/243 and
+
+    Σ_{j≥1} e_j ≤ 56/135,
+    Σ_{j≥1} x_j ≤ (299/243) Σ_{j≥1} 2^(−2j−3) = 299/5832.
+
+Their sum is ≤ 366957/787320 < 1/2. For every finite J this yields
+
+    ∏_{j∈J} (1−x_j)/(1+e_j)
+       ≥ ∏_{j∈J} (1−x_j−e_j)
+       ≥ 1 − Σ_{j∈J}(x_j+e_j) > 1/2.                    (1)
+
+The last product inequality follows by induction for factors in [0,1].
+
+
+2. BX-02  Degree-free height bound for a single polynomial
+────────────────────────────────────────────────────────────────────────
+
+Use H(P) = max_i |p_i| for P(X) = Σ p_i X^i. For every finite set J
+of distinct positive indices with P(x_j) = 0, where 0 ≠ P ∈ Z[X],
+
+    H(P) ≥ ∏_{j∈J} (1−x_j)/x_j
+         > 2^(3|J| + 2Σ_{j∈J} j − 1).                 (2)
+
+Proof. Remove the initial power of X, which changes neither the height
+nor any selected root. The remaining constant term is a nonzero integer.
+For a root 0 < y < 1 of a polynomial P of degree d, synthetic division by
+X−y gives a quotient Q with
+
+    [X^i]Q = Σ_{k=i+1}^d p_k y^(k−1−i),
+    H(Q) ≤ H(P)/(1−y).
+
+Quotients need not have integer coefficients. Divide successively at the
+distinct selected roots. The original constant term has magnitude equal
+to the final constant term in absolute value times ∏ x_j. Thus
+
+    1 ≤ |P(0)| ≤ H(P) ∏_{j∈J} x_j/(1−x_j)
+
+after the initial removal of X factors. Apply (1), using
+1/x_j = 2^(2j+3)/(1+e_j), to get (2).
+
+If h=|J| then Σ j ≥ h(h+1)/2. In particular
+
+    log₂ H(P) > h² + 4h − 1,
+    h < √(log₂ H(P) + 5) − 2.                         (3)
+
+This includes h=0. It holds for arbitrary degree and arbitrary gaps.
+For one site the sharper elementary bound 1/x_j−1 > 6·4^j follows
+from 8·243/299 > 13/2 and 4^j ≥ 4. Every nonzero integer polynomial
+of height ≤ 6·4^j therefore avoids x_j regardless of degree.
+
+The proof of (2) uses the small size and distinctness of the x_j.
+It does not settle whether an individual x_j is algebraic.
+
+
+3. BX-03  One polynomial for the algebraic sites
+────────────────────────────────────────────────────────────────────────
+
+For log-height budget B ≥ 0 let
+
+    M_N(B) = max_{0≠P∈Z[X], log₂ H(P)≤B} #{1≤j≤N | P(x_j)=0}.
+
+No degree cutoff is imposed. The maximum exists since the possible
+counts form a nonempty subset of {0,...,N}. This observation gives no
+algorithm to decide that an unbounded search has stopped.
+
+    M_N(B) ≤ A_N,       sup_{B≥0} M_N(B) = A_N.         (4)
+
+Indeed every root is algebraic. Multiply one primitive integer minimal
+polynomial for each distinct conjugacy class of algebraic x_j in the
+prefix. The resulting P_N covers exactly the algebraic sites. Use 1 for
+the empty product. The required budget may depend on N without limit.
+
+Define the uncovered count L_N(B) = A_N − M_N(B). From (3),
+
+    T_N/N ≥ 1 − (√(B+5)−2)/N − L_N(B)/N.               (5)
+
+Sufficient estimate S1
+    There exist B_N ≥ 0 with limsup B_N/N² ≤ τ²
+    and L_N(B_N) = o(N).
+
+Equation (5) proves (T) from S1. Equivalently for this route, one can
+allow every algebraic site except o(N) to lie among the roots of a
+single nonzero integral P chosen for each N, with the same log-height
+budget. The stronger condition limsup log₂ H(P_N)/N² ≤ τ² suffices
+without discarding any site. No converse to either condition is used.
+
+An explicit sufficient bound for the product construction uses distinct
+primitive minimal polynomials p and their coefficient 1-norms. If a
+collection covering all but o(N) algebraic sites satisfies
+
+    limsup N^(−2) Σ_p log₂ ||p||₁ ≤ τ²,
+
+then S1 follows from H(∏p) ≤ ||∏p||₁ ≤ ∏||p||₁. The same p is counted
+once even if several x_j are conjugate. No estimate here presupposes
+that rational rank controls these minimal polynomials.
+
+
+4. BX-04  Exact rational tests for the active obligation
+────────────────────────────────────────────────────────────────────────
+
+For s ≥ 1 and j ≥ 1 put
+
+    v_{s,j} = Σ_{n=2}^{2^s} n^(−2j−3),
+    ε_{s,j} = 2^(−s(2j+2))/(2j+2).
+
+By integral comparison 0 < x_j−v_{s,j} ≤ ε_{s,j} ≤ 2^(−4s)/4.
+For 0 ≠ P ∈ Z[X], let d = deg P and ||P||₁ = Σ |p_i|. On [0,1],
+|t^k−u^k| ≤ k|t−u| gives the finite rational certificate
+
+    |P(v_{s,j})| > d ε_{s,j} ||P||₁   ⇒   P(x_j) ≠ 0.    (6)
+
+It succeeds eventually for each nonzero evaluation. If P(x_j)=0 it
+never succeeds. Constants obey the same rule with right side zero.
+
+For integers b,s ≥ 1, C_N(b,s) counts j in [1,N] such that for every
+nonzero P of degree ≤ b and height ≤ b there exists 1 ≤ t ≤ s passing
+(6) at t. Each C_N(b,s) is computable by finite rational arithmetic.
+It is nondecreasing in s and nonincreasing in b. The exact equality is
+
+    T_N = inf_{b≥1} sup_{s≥1} C_N(b,s).                  (7)
+
+For fixed b,N the limit over s excludes exactly sites with a root in
+the finite box. For fixed N every algebraic site eventually belongs to
+some root set as b grows. Finiteness of the prefix gives a common b
+for its algebraic sites. No upper estimate for this b has been assumed.
+
+Thus (T) is equivalent to
+
+    ∀ rational η > 0, ∃ N₀, ∀ N ≥ N₀, ∀ b ≥ 1, ∃ s ≥ 1,
+                  C_N(b,s) ≥ (ρ/2 − η) N.             (8)
+
+An increasing bounded integer count attains its supremum, which justifies
+the existential s. N₀ must be independent of b. For an entirely rational
+right side one can equivalently use every rational q with 0 < q < ρ/2
+and require C_N(b,s) ≥ qN. A rational ρ can be selected in the existential
+target by downward closure, but for a given ρ no decrease is needed.
+
+CORRECTION: For each fixed b the inner good-site proportion tends to one
+by §2 alone. Interchanging the limit in N and the infimum in b would
+silently assume precisely the uniformity at issue. A finite pass for a
+specific b cannot certify transcendence.
+
+
+5. BX-05  KING digit differences and the relation space
+────────────────────────────────────────────────────────────────────────
+
+For any finite ordered J define the algebraic relation space and its
+annihilator using the bilinear pairing
+
+    R_J = {a∈Qbar^J | Σ a_i x_i=0},     W_J = R_J^⊥.
+
+Let p_J be the projective list of maximal minors of a basis matrix for
+W_J. For R_J the list differs by signs and complementary indices, by
+row reduction to [I | A] and taking [−Aᵀ | I] for its annihilator.
+Let K_J be the field over Q of ratios to one nonzero entry, D_J its
+degree and H_J = h(p_J) the absolute logarithmic projective height.
+For a projective vector z over a number field K use
+
+    h([z]) = [K:Q]^(−1) Σ_v n_v log max_i |z_i|_v.
+
+The local degrees are n_v and absolute values extend those on Q. The
+product formula gives invariance under scaling. For R_J=0 take D_J=1
+and H_J=0. The whole prefix J=(1,...,N) gives D_N,H_N in §10.
+
+Take binary digits c_l∈{1,2}, q_l=2^(3^(l+1))+1, l≥1. Put
+
+    U_j(c) = ζ(2j+1) + Σ_{l≥1} (c_l/q_l) ζ(2j+2l+1).
+
+Choose c₁=1 and let c⁺ change only this digit to 2. Set
+V_j=U_j(c⁺)−1/q₁. Then q₁=513 and
+
+    q₁(V_j−U_j(c)) = x_j.                               (9)
+
+Both codes are admissible binary codes. No independence of the linked
+codes is imposed. The rational subtraction accounts for centering.
+
+Choose c so all U_j(c) are algebraically independent over the countable
+field K=Qbar(x_0,x_1,...), with x_0=ζ(3)−1. For such a choice,
+
+    Rel_Qbar(U_J,V_J) = { (−a,a) | a∈R_J }.
+    D_J(pair) = D_J,             H_J(pair) = H_J.        (10)
+
+Indeed a relation gives (d+e)·U_J + e·x_J/q₁=0, forcing d=−e and
+e·x_J=0. Conversely these equations suffice. For a basis A of R_J the
+new matrix [−A | A] has as maximal minors all the old ones up to sign,
+repetitions and zeros. This preserves the ratio field and the maximum
+at every place.
+
+Existence of the probes. For each fixed nonzero complex polynomial in
+finitely many U_j, every zero code is isolated. At a zero use its first
+nonzero homogeneous Taylor term H of order h≥1. At a nearby code with
+first differing digit l the change is
+
+    ±q_l^(−1)(ζ(2j+2l+1))_j + O(q_l^(−3)).
+
+The digit tail estimate follows from cubic growth of q_l. The leading
+Taylor contribution after multiplying by q_l^h is ±H on the shifted
+values, with error O(q_l^(−1)). The fixed-polynomial OZDI_asym margin
+(l+1)^(−2l) dominates this error. The offsets are j−1 in its notation.
+Thus two such zeros cannot approach one another at the chosen zero.
+The zero set is closed in a compact cylinder, hence finite. Exclude the
+countable union over tests with coefficients in K.
+
+For completeness, the fixed-polynomial margin used here follows directly.
+Expand each shifted value as a series with factor n^(−2l) and row
+(n^(−2j−1))_j. These rows at primes span the coordinate space, since
+a polynomial in p^(−2) vanishing for all primes vanishes identically.
+Select a square invertible set of prime columns. In Dirichlet convolution
+keep only integers supported on these primes, using one formal variable
+per prime and its exponents as monomial exponents. The vector series has
+constant vector 1 and invertible linear part. The lowest nonzero Taylor
+term of H about 1 stays nonzero after this substitution. Thus the original
+Dirichlet series of H has some first nonzero coefficient at n₀. Absolute
+summability bounds the later terms by O((n₀+1)^(−2l)). The first term
+dominates (l+1)^(−2l) eventually. This also proves the same fact for
+the replacement series in §11, with the same prime and constant rows.
+
+The Royal Court selection can be recovered here by applying the same
+argument successively in finite products of cylinders. Each nonzero test
+has closed zero set with empty interior, by choosing one block at a time
+and keeping a nonzero coefficient polynomial in the remaining blocks.
+Split into disjoint subcylinders at successive stages, shrink their
+diameters to zero and avoid the first finitely many forbidden sets on
+all tuples of distinct subcylinders. The limit is a perfect family of
+free base codes. A single such code already suffices. Repeating (10)
+does not reduce D_J or H_J.
+
+
+6. BX-06  Exterior level one and the role of the coordinate 1
+────────────────────────────────────────────────────────────────────────
+
+CORRECTION: For the first exterior level alone there is no need to test
+only products of linear forms. Arbitrary integer polynomials suffice.
+A coordinate equal to 1 is needed to distinguish algebraicity of all
+entries from algebraicity of their projective ratios.
+
+Let z=(z₀,...,z_n) with z₀≠0 and n≥1. Normalize to (1,u₁,...,u_n).
+With independent indeterminates S=(S₁,...,S_n) use
+
+    Y_z = (−Σ u_i S_i, S₁,...,S_n).
+
+This parametrizes the entire hyperplane z·Y=0. It is the image of
+contraction by z of skew matrices, since skewness gives containment and
+the matrices with only first row and column nonzero already map onto
+the hyperplane. Formal indeterminates may be realized by independent
+KING probes over Qbar(z), using §5 for the vectors here.
+
+    There is a nonzero G∈Z[T₀,...,T_n] with G(Y_z)=0
+    iff every u_i is algebraic.                          (11)
+
+Proof. Work over C. Substitution has kernel generated by the monic linear
+form L=T₀+Σ u_i T_i, by division in T₀. If G vanishes, specialize the
+last n arguments to an integer vector t where G(T₀,t) is nonzero.
+Then −Σ u_i t_i is algebraic. One can choose n linearly independent
+such t. At each step select a nonzero coefficient polynomial of G in
+the last variables, multiply it by a nonzero linear form annihilating
+the span of the previous choices, and use that a nonzero polynomial
+cannot vanish on all Z^n. Invert the integer matrix over Q.
+
+Conversely, for K=Q(u₁,...,u_n) a number field, take the product of
+the distinct conjugate linear forms L^σ over all embeddings of K.
+Normalize the rational product to a primitive integral polynomial F_z.
+It vanishes and has degree [K:Q]. Every integral relation G is divisible
+by F_z in Z[T] since the distinct monic conjugate factors all divide G,
+their product descends to Q and the primitive form divides by Gauss's
+lemma. Thus the rational relation ideal is either zero or principal.
+
+Apply (11) in two different ways to J=(j,j+a,j+2a).
+
+    z=(x_j,x_{j+a},x_{j+2a})     detects dim W_J=1.
+    z=(1,x_j,x_{j+a},x_{j+2a})   detects all three algebraic.
+
+A vector (t,2t,3t) with t transcendental illustrates the distinction.
+The first test has a relation while the second has none. For higher
+exterior levels the hyperplane argument no longer applies in general.
+
+Finite implementation. Use the equivalent coordinates
+    (−Σ z_i S_i, z₀ S₁,...,z₀ S_n)     with i=1,...,n in the sum.
+Replace x_i by v_{s,i} and leave 1 fixed. The resulting linear forms
+have coefficient 1-norm ≤ n and errors ≤ n ε, where ε is the maximum
+coordinate error in the sample. For homogeneous G of degree m≥1,
+telescoping each monomial bounds the change in the composed polynomial
+in coefficient 1-norm by m n^m ε ||G||₁. If its rational approximation
+exceeds this bound, exclude G. An exact identity passes the opposite
+weak inequality for every s. Passing it for unbounded s gives an identity
+by convergence. Homogeneous parts can be tested separately because the
+substitution is linear and homogeneous. On any finite list all false
+candidates are eventually excluded. The depth need not be uniform in G.
+
+
+7. BX-07  What the integral equation measures
+────────────────────────────────────────────────────────────────────────
+
+Assume (11) has a relation, and abbreviate D=[Q(u):Q], H=h([1:u]).
+For any nonzero integral G vanishing on this hyperplane,
+
+    D ≤ deg G,      D H ≤ log ||G||₂.                   (12)
+
+Here the 2-norm refers to the monomial coefficient array. At a finite
+place the Gauss maximum norm is multiplicative. Apply it to
+F_z=c∏_σ L^σ, with primitive integral coefficients and c a positive
+integer. The Gauss norm of F_z equals one at each finite place.
+For a rational prime p, the p-adic embeddings of K are distributed
+among v|p with multiplicities [K_v:Q_p]. Hence the total finite part of
+D H equals log c. Its archimedean part is the sum over complex embeddings
+of log max(1,|σu₁|,...,|σu_n|), counting both embeddings in a complex pair.
+
+For logarithmic Mahler measure, Jensen's formula in a variable with
+largest coefficient bounds the measure of each L^σ below by that log
+maximum. Therefore D H ≤ m(F_z). Additivity, divisibility from §6 and
+nonnegativity for nonzero integral polynomials give m(F_z) ≤ m(G).
+Nonnegativity follows by iterated Jensen applied to leading coefficients.
+Jensen's inequality and Parseval give m(G) ≤ log ||G||₂. This proves (12).
+
+For unanchored z with dim W_J=1, these D,H are exactly D_J,H_J. For
+anchored z they describe the field and projective height of [1:x_J].
+Do not substitute one pair for the other.
+
+A degree-free consequence for the anchored triple uses no Mahler measure.
+Write l=j+2a. For any relation G, select a nonzero homogeneous part.
+In its factorization by T₀+Σ x_i T_i take terms of lowest total degree
+in the two variables other than T₀,T_l, indexing the last three by J.
+This part is the corresponding lowest part of the quotient multiplied
+by T₀+x_l T_l. Extract the coefficient of a monomial in the two removed
+variables for which this part is nonzero. The resulting binary form
+Q(T₀,T_l) is divisible by T₀+x_l T_l. Its coefficients are a subset
+of the original coefficients.
+Homogeneity gives a nonzero Q(−X,1) with root x_l. By §2,
+
+    H(G) > 6·4^l.                                       (13)
+
+This bound is on G in the specified coordinates. A rational change of
+variables may change integer heights.
+
+
+8. BX-08  A local obstruction on arithmetic progressions
+────────────────────────────────────────────────────────────────────────
+
+Let a∈{1,2,3}, J=(j,j+a,j+2a), c=log(9/4), and set
+
+    u=x_{j+a}/x_j,     v=x_{j+2a}/x_j,     α=u²/v.
+
+Writing s=2j+3 gives
+
+    x_j x_{j+2a}−x_{j+a}²
+       = Σ_{2≤n<l} (nl)^(−s) (n^(−2a)−l^(−2a))² > 0.
+
+Also 0 < v < 4^(−2a), by strict comparison term by term after n=2.
+The powers of 2 cancel in α. By §1,
+
+    0 < 1−α ≤ −log α ≤ e_j+e_{j+2a}
+              ≤ (14/27)(1+16/81)(4/9)^j < (4/9)^j.    (14)
+
+Suppose dim W_J=1. The ratios u,v are algebraic, K_J=Q(u,v) and
+H_J=h([1:u:v]). Put D=D_J, H=H_J. For m ≥ 1 define
+
+    V_m(u,v) = ∏_{k=1}^m (v^k−u^(2k))^(m+1−k),
+    L = m(m+1)/2,     e = m(m+1)(m+2)/6.
+
+At the chosen real place this value is positive and at most
+v^e [m(1−α)]^L. At a finite place it is bounded by
+max(1,|u|,|v|)^(2e). At every other infinite place the same estimate
+holds with an extra factor (m+1)^((m+1)/2). To see this, on |z|=1 the
+modulus of ∏(1−z^k)^(m+1−k) is the absolute Vandermonde determinant
+on 1,z,...,z^m. Use Hadamard, then the maximum principle on |z|≤1.
+Factor out the larger of v and u² to total power e before applying
+this disk bound.
+
+The selected place contributes zero to h([1:u:v]). Apply the product
+formula to V_m, use e/L=(m+2)/3 and log v < −2a log 4. We obtain
+
+    cj < log(1/(1−α))
+       ≤ 2(m+2)(D H − a log 4)/3
+         + (D−1)log(m+1)/m + log m.                     (15)
+
+The strict sign on the left is independent of m. The gain a log 4
+retains a factor from the selected embedding. For use without a rank
+assumption define
+
+    B_J = inf_{m≥1 integer} [
+            2(m+2) max(0,D_J H_J−a log 4)/3
+            + (D_J−1)log(m+1)/m + log m ].
+
+Replacing the maximum by D_J H_J gives the earlier, larger cost.
+On rank one, D H ≥ −log v > 2a log 4 by the product formula for v.
+Any chosen m yields an upper bound on B_J. In particular m=1 is enough
+for a simple test, while m=ceil(√D_J) gives B_J=o(j) in the regime
+D_J H_J=O(log j) and D_J=o((j/log j)²).
+
+If an unanchored G as in §6 vanishes, use m=1 in (15) and (12).
+With n=deg G, it necessarily satisfies the strict integer inequality
+
+    16^a 9^j < 4^j 2^(n−1) Σ_g g²,                       (16)
+
+where g runs over the coefficients of G. Equality suffices to exclude
+a witness. This gives a lower bound on witness size. The frequency of
+large witnesses remains uncontrolled.
+
+For clarity the following events are nested from left to right.
+
+    All three x_i algebraic
+       ⇒ dim W_J=1
+       ⇒ B_J > c j.
+
+The first two events are identified by their separate tests in §6.
+
+
+9. BX-09  From local events to the frozen density
+────────────────────────────────────────────────────────────────────────
+
+Let E_a(N) count starts 1≤j≤N−2a for any one of the three events at
+the end of §8. The same choice is used throughout each estimate.
+For N≥8,
+
+    8T_N ≥ 4(N−7) − 6E_1(N) − 4E_2(N) − 2E_3(N).         (17)
+
+Every five-element subset of {1,...,8} contains a three-term progression.
+Reflect if needed so at least three positions are odd. Four odds give
+a progression. With exactly three and no progression of odds, their
+set is {1,3,7} or {1,5,7}. Avoiding the forbidden even midpoints forces
+{6,8} or {2,8} as the even pair. This leaves (6,7,8) or (2,5,8).
+
+In each window delete one site from every entirely algebraic progression
+that has not already been broken. If b_w triples in the window satisfy
+the chosen event, at most b_w deletions are necessary. At most four
+algebraic sites survive, hence the original window contains at least
+4−b_w transcendental sites. A site belongs to at most eight windows.
+A step-a progression belongs to at most 8−2a windows. Sum over starts
+w=1,...,N−7 to get (17), including boundary effects.
+
+Sufficient estimate S2
+    limsup (3E_1(N)+2E_2(N)+E_3(N))/N ≤ 2(1−ρ).
+
+Division by 8N proves (T). Alternatively, let W_N^good count windows
+with b_w=0. Then 8T_N ≥ 4W_N^good. It suffices that
+
+    liminf W_N^good/N ≥ ρ.                              (S3)
+
+Each window has twelve progressions. Requiring all twelve B_J≤cj is
+one way to obtain b_w=0. Counting just the anchored events permits
+more windows to qualify. S2 and S3 are sufficient conditions, and
+neither is being used as a necessary condition on (T).
+
+Finite check. Among 256 masks on eight positions, 106 have no progression
+and 25 of those have exactly four selected positions. The minimum numbers
+of complete progressions for subset sizes 0 through 8 are
+0,0,0,0,0,1,2,6,12. For all 130816 masks of lengths 8 through 16,
+assigning bit 1 to an algebraic site, (17) held for the exact triple
+count. The preceding proof applies to every N≥8 independently of the check.
+
+
+10. BX-10  Alternative global estimate with adaptive block length
+────────────────────────────────────────────────────────────────────────
+
+Use D_N,H_N from §5. Assume D_N=o(N) and write
+
+    S = min(√N,N/D_N),     L=log S,     b=floor(S/(3L)).
+
+Then S tends to infinity and
+
+    A_N/N ≤ D_N H_N/(2N log S) + O(log log S / log S).   (18)
+
+For large N, b≤√N/log N by monotonicity of S/log S, and D_N b L≤N/3.
+If A_N/N<5/L the assertion is immediate. Otherwise λ=A_N/N−2/L≥3/L.
+The suffix after floor(λN) contains at least 2N/L algebraic sites.
+Divide it into blocks of length b with at most one short last block.
+Some block starting at r≥λN contains h≥b/L algebraic offsets i∈[0,b−1],
+since there are at most N/b+1 blocks. Eventually h≥2.
+
+Take q=floor(h/2) and U=h(q+1)^(2(b−1)). Map digit vectors with each
+entry in {0,...,U} on these h offsets to the q integer sums
+Σ_i a_i n^(2(b−1−i)) for n=2,...,q+1. These sums lie in [0,U²].
+There are more vectors than images, since (U+1)^h>(U²+1)^q.
+Subtract two with the same image. We obtain a nonzero polynomial
+P(t)=Σ u_i t^i with ||u||₁≤hU≤b^(2b), vanishing at all listed n^(−2).
+
+Its first surviving node n₀ satisfies q+2≤n₀≤b+1 by the degree bound.
+Clearing denominators gives |P(n₀^(−2))|≥n₀^(−2(b−1)). In
+
+    F=Σ u_i x_{r+i}=Σ_{n≥n₀} P(n^(−2)) n^(−2r−3),
+
+the tail mass divided by the first magnitude is at most
+    b^(2b) n₀^(2b) (n₀/(n₀+1))^(2r+1)
+    ≤ exp(4b log(b+2) − (2r+1)/(b+2)) ≤ exp(−√N).
+Indeed Σ_{n≥2} n^(−2)<1, b+2≤2√N/log N≤√N and r≥3N/log N.
+Thus 0<|F|≤b^(2b)(q+2)^(−2r) and max_i x_{r+i}≥2^(−2r−2b−1).
+
+The selected ratios lie in K_N and the selected projective height is
+at most H_N. To see this, express the full tuple in a Qbar-basis of
+the span of its entries, choosing the basis among the entries themselves.
+The coefficient rows form a basis for W_N.
+The selected columns are proportional because all selected x_i are
+nonzero algebraic. Complete one of them to a column basis. Replacing
+it by the others yields a signed subtuple of maximal minors proportional
+to the selected vector. Coordinate deletion cannot increase height.
+
+Normalize F and the selected vector by one selected entry. At finite
+places the linear form costs at most the maximum norm, and at the other
+infinite places at most b^(2b) times that norm. The selected real place
+exists since the ratio field is real, by uniqueness of the basis
+expansions under conjugation. The product formula gives
+
+    D_N(H_N+2b log b) ≥ 2r log((q+2)/2) − (2b+1)log 2.
+
+As (q+2)/2≥b/(4L)≥S/(24L²), the logarithm on the right is at least
+L−2log L−log 24. Use 2D_N b log b≤2N/3 and r/N≥A_N/N−2/L.
+Division by 2NL proves (18).
+
+Sufficient estimate S4
+    D_N=o(N) and limsup D_N H_N/(2N log S) ≤ τ.
+
+The earlier sufficient bound limsup D_N(H_N+√N)/(N log N)≤τ implies
+S4. Indeed it gives D_N=O(√N log N) and hence
+2 log S=log N+O(log log N). The implication in reverse is not needed.
+No estimate on the actual D_N,H_N is presumed.
+
+
+11. BX-11  Limits of inference from independent probes
+────────────────────────────────────────────────────────────────────────
+
+Here is a different Dirichlet series that retains the separation
+estimates and has only algebraic values at the counted positions. It
+shows which transfer of information would be invalid. The example
+does not contradict (T) for ζ.
+
+For any 0<ε<1/10 and integer M≥1 one can choose an entire real power
+series g with rational coefficients and order at least M+1 at zero
+such that g(1/2)=g(1/8)=0 and
+
+    L(s)=ζ(s) exp(g(2^(−s))),
+    y_j=L(2j+3)−1=u_j √p_j / 2^m_j                       (19)
+
+for every j≥1. Here p_j are distinct odd primes, u_j are positive odd
+integers and m_j are positive integers with m_{j+1}−m_j≥(j+1)³. The
+gaps can exceed any prescribed sequence of lower bounds.
+
+Construction. Set t_i=2^(−2i−3) for i≥0. Start at the zero polynomial.
+At stage j≥1 use
+
+    B_j(t)=t^(M+j)(t−1/2) ∏_{0≤i<j}(t−t_i).
+
+Add a B_j, choosing a real and arbitrarily small so that the coefficient
+of t^(M+j) becomes rational. This works by density, since the lowest
+coefficient of B_j is nonzero. Next add b t B_j, choosing b real and
+arbitrarily small so that the resulting polynomial at t_j equals
+
+    log((1+u_j √p_j / 2^m_j)/ζ(2j+3)).
+
+Indeed t_j B_j(t_j)≠0 and the positive odd dyadic multiples of √p_j
+are dense in the positive axis even with a lower bound on m_j. Choose
+y₁ different from x₁ to ensure a nonconstant multiplier.
+
+For a polynomial P put ||P||_R=Σ_k |[t^k]P| R^k. Require each of the
+two increments to have norm at most ε 2^(−j−1) at R=j+2. The sum then
+converges locally uniformly to g and ||g||_2≤ε in this weighted 1-norm.
+All intermediate polynomials satisfy |g_current(t_j)|≤ε(t_j/2)², since
+they have order at least two. Thus ζ(2j+3)exp(g_current(t_j))>1 by
+log(1+t_j)≥t_j/2, justifying the positive approximation at each stage.
+Later stages preserve every fixed coefficient and every earlier value.
+This proves (19).
+
+Preserved arithmetic and analytic data. Write exp(g(t))=Σ f_k t^k.
+These f_k are rational, f₀=1 and Σ_{k≥1}|f_k|2^k≤exp(ε)−1 by the
+submultiplicative weighted norm. The Dirichlet coefficients are
+
+    a_n=Σ_{k=0}^{v₂(n)} f_k.
+
+They are positive, rational and multiplicative, with |a_n−1|≤exp(ε)−1.
+All prime coefficients equal 1 and every odd Euler factor is unchanged.
+The logarithmic derivative −L′/L has positive weights on prime powers.
+At 2^k the weight is (1+k[t^k]g)log 2, using k|[t^k]g|≤kε 2^(−k).
+Only powers 2^k with k>M can change. The exponential is entire and
+nonvanishing in s. The zeros and their multiplicities, pole and residue
+at 1, and value at 3 agree with those of ζ.
+
+The usual zeta functional equation would force exp(g(t))=exp(g(1/(2t)))
+first on an interval and then on the punctured plane. This would bound
+the entire multiplier at infinity and make it constant. Thus the exact
+functional equation and the full local factor at 2 are lost.
+
+Separation. Section 5 gives the corresponding free base codes and paired
+identity with L and y in place of ζ and x. For the growing tests of
+OZDI_Density_One, §§2–4, replace the translated jet coefficients by
+
+    a_n n^(−2k−3)(−log n)^m,     0≤k,m≤t,     0^0=1.
+
+Their absolute masses are at most 4t! by |a_n|<2 and (log n)^m≤m! n.
+The constant vector and first prime matrix are identical. In the
+truncated inverse construction U changes from 2t! to 4t!, so the
+logarithmic inverse cost remains O((t+1)^6). The rational matrices for
+offsets still use exactly n^(−2r). Convolution changes the bound for
+the mass of degree ≤t monomials by a factor at most 2^t, adding at
+most t log 2 to its logarithm. This is absorbed by the same tail
+estimate. Consequently that paper proof gives the same growing box
+and margin, with O_δ(N^δ) exceptions for every δ>0. This substitution
+is an argument on paper and makes no claim about a new Lean instance.
+
+Arithmetic failure. Every y_j is algebraic. Yet they are linearly
+independent over Q because the square roots of distinct primes admit
+independent sign changes in their compositum. The ratio field of a
+prefix has degree 2^(N−1), since the classes p₁p_j, 2≤j≤N, are
+independent modulo rational squares. Every triple has ratio degree 4.
+For i<j in the same triple or prefix,
+
+    H_J ≥ h([1:y_j/y_i]) ≥ (m_j−m_i)log 2.
+
+Indeed the reduced square of that ratio has denominator divisible by
+2^(2(m_j−m_i)), and squaring doubles logarithmic height. Thus even a
+fixed local degree permits arbitrarily high local heights. Identifying
+the heights in §5 cannot upper-bound them using only the preserved data.
+
+
+12. WX-01  Uniform numerical estimate for the actual zeta values
+────────────────────────────────────────────────────────────────────────
+
+Status OPEN. Establish for some fixed 0<ρ≤1 the following statement for
+the original rational sums v_{s,j} of §4.
+
+    For every rational 0<q<ρ/2 there exists N₀(q) such that
+    for every N≥N₀(q) and every integer b≥1 there exists s≥1 with
+
+                         C_N(b,s) ≥ qN.                 (20)
+
+This is the sole active obligation. By (7) it is equivalent to (T).
+It expresses the full difficulty of passing to unbounded tests. Writing
+it in finite rational comparisons supplies no uniform estimate by itself.
+
+Exactly which polynomials remain to exclude? For any such q define
+h_N=floor((1−q)N)+1. An equivalent formulation of (20) is that for
+all sufficiently large N there is no primitive square-free P∈Z[X]
+with at least h_N distinct roots among x₁,...,x_N and with both
+
+    deg P ≥ h_N,            H(P) > 2^(h_N²+4h_N−1).
+
+Indeed, if T_N<qN, multiply the distinct primitive minimal polynomials
+for any h_N algebraic sites. The product is primitive by Gauss's lemma,
+square-free by separability, and satisfies both bounds by distinctness
+and (3). Conversely any such P forces T_N<qN. This identifies the
+uncontrolled range in both degree and height. One may require every
+irreducible factor to have at least one root in the prefix.
+
+Ways to discharge the one obligation
+
+  S1  A common polynomial covering all but o(N) algebraic sites within
+      the log₂ height budget (τ²+o(1))N². See §3.
+  S2  An upper bound 2(1−ρ) on the limsup of the weighted triple count
+      divided by N. See §9.
+  S3  Lower fraction ρ of windows containing no selected event. See §9.
+  S4  D_N=o(N) and the projective upper estimate of §10.
+  AX  Supply WindowInput ρ for the existing numerical Lean implication.
+
+Any one is sufficient. No conjunction of these estimates is required.
+They are alternative proof strategies, with no assertion of equivalence
+to each other. In particular S1–S4 do not construct WindowInput ρ.
+
+Next arithmetic question. Can the exact Euler data of ζ bound the
+sum of log₂ coefficient 1-norms of the distinct minimal polynomials in
+§3 after discarding o(N) algebraic sites? The needed upper estimate
+is absent. The lower estimate (2) goes in the opposite direction.
+The comparison in §11 rules out deriving the desired conclusion solely
+from the stated common data. It does not show that the full Euler data
+suffice, or that a different proof of (20) is impossible.
+
+
+13. Evidence and references
+────────────────────────────────────────────────────────────────────────
+
+Scope of this register
+  11 BX endpoints derived on paper. 1 WX endpoint open.
+  No new Lean submission or check. No new AX or CX promoted.
+  The historical work pass concerns the conditional statement only.
+  No final certification or database admission is inferred.
+
+Where to find the working arguments in this register
+  Frozen numerical target and finite comparisons                 §§0, 4, 12
+  Projective height on a prefix                                  §§5, 10
+  KING differences and first exterior level                      §§5–7
+  Local heights, incidence count and comparison series           §§8–9, 11
+
+Related DAI register
+  DAI/OZDI_KING_PROJECTION_BOUND_B-TIER.txt treats the same target via
+  a generic projection. Its WX-KPB-01 lists sufficient alternatives.
+  WX-01 here is equivalent to the numerical target by §4. The open count
+  below applies only to this register.
+
+Research sources on main at the recorded revisions
+  KING principal coordinates
+  https://github.com/randogelist/attack-on-stokes/blob/f4c8ca726bc41bf0c3d78dec2f178012ef462f31/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md
+  Binary digits
+  https://github.com/randogelist/attack-on-stokes/blob/f4c8ca726bc41bf0c3d78dec2f178012ef462f31/Irrationality-operator/Frontdoor/Definitions.lean
+  Royal Court
+  https://github.com/randogelist/attack-on-stokes/blob/f4c8ca726bc41bf0c3d78dec2f178012ef462f31/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/ROYAL_COURT_IDENTITIES/TARGET.md
+  Growing tests
+  https://github.com/randogelist/attack-on-stokes/blob/349479218edff7ec9c34d5d7e765897ee6cb791e/DAI/OZDI_Density_One.md
+
+Conditional Lean source and historical evidence
+  https://github.com/randogelist/attack-on-stokes/blob/149553dec7a1fed5a46e2f3fbe0d06f17212a9fe/OZDI_asym/OZDI_asym/NumericalDensity.lean
+  leaner-e-01 work receipt for the conditional source (access restricted)
+  https://github.com/randogelist/test/actions/runs/50443032334/job/155643646969
+
+Remaining WX endpoints: 1
