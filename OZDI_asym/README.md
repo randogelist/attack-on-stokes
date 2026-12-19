@@ -1,6 +1,13 @@
 # OZDI_asym · Fixed finite families
 
-The Lean 4.33.0 target `+OZDI_asym.main:leanArts` passed the native work check on `leaner-e-02` at [source `d32b4db2a5`](https://github.com/randogelist/attack-on-stokes/commit/d32b4db2a58ec504291d0f4a971e66629c16db1a). The [immutable request](https://github.com/randogelist/test/blob/02a0ee7f846dcad9494638288762fd9b62e08ede/requests/ozdi-asym-d32b4db2a5-e02.json) completed with [compiler exit code 0](https://github.com/randogelist/test/actions/runs/50429555849/job/155599406031) on 2026-12-19. This check covers the core target only. The optional growth theorem, independent kernel audit and final certification remain outside its scope.
+Both Lean 4.33.0 targets passed separate native work checks on `leaner-e-02` at [source `d32b4db2a5`](https://github.com/randogelist/attack-on-stokes/commit/d32b4db2a58ec504291d0f4a971e66629c16db1a) on 2026-12-19.
+
+| Target | Immutable request | Compiler result |
+|---|---|---|
+| `+OZDI_asym.main:leanArts` | [Core](https://github.com/randogelist/test/blob/02a0ee7f846dcad9494638288762fd9b62e08ede/requests/ozdi-asym-d32b4db2a5-e02.json) | [Exit code 0](https://github.com/randogelist/test/actions/runs/50429555849/job/155599406031) |
+| `+OZDI_asym.Growth:leanArts` | [Growth](https://github.com/randogelist/test/blob/cd3e50c678f9dcbf0a1068ad6941813c6c1aba4a/requests/ozdi-asym-growth-d32b4db2a5-e02.json) | [Exit code 0](https://github.com/randogelist/test/actions/runs/50429940838/job/155600717531) |
+
+These checks cover the listed targets. An independent kernel audit and final certification remain outside their scope.
 
 The core theorem is `Secondgen.Admission.OZDI_asym` in [main.lean](OZDI_asym/main.lean). Given a finite collection of polynomials with fixed complex coefficients in odd zeta values and derivatives, all its nonzero members satisfy
 
@@ -9,6 +16,8 @@ The core theorem is `Secondgen.Admission.OZDI_asym` in [main.lean](OZDI_asym/mai
 \]
 
 for all sufficiently large shifts. Here \(Z(r)_{k,m}=\zeta^{(m)}(2(k+r)+3)\). A constant depending only on the family bounds the total number of exceptions in every interval. A polynomial may have any finite degree. There is no prescribed exponential growth of the test heights in this theorem.
+
+The [growth theorem](OZDI_asym/Growth.lean) `Secondgen.Admission.OZDI_asym_growing` applies to any sequence of finite batches $S_0,S_1,\ldots$. It gives a nondecreasing schedule $d(r)\to\infty$ such that at every shift $r$, all nonzero tests in every batch $S_j$ with $j<d(r)$ satisfy the same strict inequality. The batches need not be nested. The theorem gives no prescribed rate for $d(r)$.
 
 ## Package layout
 
