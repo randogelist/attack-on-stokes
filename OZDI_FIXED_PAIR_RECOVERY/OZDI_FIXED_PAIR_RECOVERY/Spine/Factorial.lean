@@ -95,10 +95,13 @@ theorem reflect_grows_exp (k : ℕ) (P : Polynomial ℂ) (R : ℂ) :
   have hw : 2 * (k : ℂ) + 1 - 2 * (m : ℂ) = 1 - (t : ℂ) := by
     rw [← he]
     ring
-  simp only [Function.comp_apply, Q, eval_mul, eval_comp, eval_add, eval_X, eval_C]
+  change (R ^ (2*k) * (Q.eval (t : ℂ) * (R * (2 * πc * Complex.I)) ^ t /
+    (t.factorial : ℂ))) / (2 * riemannZeta (t : ℂ)) = _
+  simp only [Q, eval_mul, eval_comp, eval_add, eval_X, eval_C]
   rw [he, hw, zeta_negative_odd (m - k) (by omega)]
   rw [show R ^ (2 * m) = R ^ t * R ^ (2 * k) by rw [← pow_add, hmt]]
   rw [mul_pow R (2 * πc * Complex.I)]
+  dsimp only [t]
   simp only [div_eq_mul_inv, mul_inv_rev, inv_inv]
   ring
 

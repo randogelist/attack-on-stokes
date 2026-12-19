@@ -16,7 +16,7 @@ open scoped Topology
 
 namespace OZDI.FixedPair
 
-private theorem nonzero_eval_floor (p : Polynomial ℂ) (hp : p ≠ 0)
+theorem nonzero_eval_floor (p : Polynomial ℂ) (hp : p ≠ 0)
     {z : ℕ → ℂ} (hz : Tendsto (fun m => ‖z m‖) atTop atTop) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ᶠ m in atTop, ε ≤ ‖p.eval (z m)‖ := by
   by_cases hd : 0 < p.degree
