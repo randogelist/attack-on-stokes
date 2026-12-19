@@ -53,7 +53,7 @@ private theorem recover_profile {t s : ℕ} (hs : 8 ≤ s) (ht : t + 1 ≤ s)
         by_cases hkl : k = l
         · subst k
           simp only [M, if_pos rfl]
-          omega
+          exact Nat.sub_add_cancel (show 1 ≤ N l from hpos)
         · simp [M, hkl]
       have hl' : l < t + 1 := Nat.lt_succ_of_le hl
       simpa [Finset.sum_add_distrib, hl'] using h

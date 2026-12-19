@@ -43,7 +43,7 @@ theorem poly_step_bound {s l : ℕ} (hs : 8 ≤ s) (hl : l ≤ s) {H : ℝ}
       refine le_trans ?_ (Real.add_one_le_exp _)
       nlinarith [poly_exponent_le hs, sq_nonneg ((s : ℝ) - 2)]
     simp only [polyStep, Polynomial.coeff_add, Polynomial.coeff_derivative,
-      Polynomial.coeff_C_mul, Nat.cast_add, Nat.cast_one]
+      Polynomial.coeff_C_mul]
     refine (abs_add_le _ _).trans ?_
     rw [abs_mul, abs_mul, abs_of_nonneg (by positivity : 0 ≤ (n : ℝ) + 1),
       abs_of_nonneg (by positivity : 0 ≤ 2 * (l : ℝ))]
