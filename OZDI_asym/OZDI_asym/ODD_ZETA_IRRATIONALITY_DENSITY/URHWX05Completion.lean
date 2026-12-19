@@ -102,7 +102,6 @@ def centered : CenteredDivisor (H.marked.nontrivialZero m) where
   offzero_null := ae_iff.mp C.ae_zero
   reflected_zero := by
     intro z h
-    change C.J (shift (Complex.mk (-z.re) z.im)) = 0
     rw [shift_reflected]
     exact C.mirror_zero h
   zero_readout := by

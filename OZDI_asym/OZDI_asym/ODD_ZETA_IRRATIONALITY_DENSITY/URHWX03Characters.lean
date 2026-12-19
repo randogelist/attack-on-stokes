@@ -41,6 +41,7 @@ private theorem generator :
   change orderOf (c (u.rangeRestrict x)) = Nat.card u.range
   rw [hx, orderOf_injective c hc, hz]
 
+omit [Fintype G] in
 private theorem pow_range_card (x : G) : f x ^ Nat.card f.toHomUnits.range = 1 := by
   let u := f.toHomUnits
   let c : u.range →* ℂ := (Units.coeHom ℂ).comp u.range.subtype

@@ -87,6 +87,13 @@ theorem factorization (n : ℕ) [NeZero n] (K : Type) [Field K] [NumberField K]
   rw [he] at ht
   exact ht.unique (grouped_euler K hs)
 
+/-- The number field and the splitting field can supply different terms
+for the rational algebra structure. Transport along its uniqueness. -/
+local instance cyclotomicOverQ (n : ℕ) [NeZero n] [a : Algebra ℚ (CyclotomicField n ℚ)] :
+    @IsCyclotomicExtension {n} ℚ (CyclotomicField n ℚ) _ _ a := by
+  rw [Subsingleton.elim a (CyclotomicField.algebra n ℚ)]
+  exact CyclotomicField.isCyclotomicExtension n ℚ
+
 def continuation (n : ℕ) [NeZero n] : DedekindContinuation (CyclotomicField n ℚ) where
   value := total n
   holomorphic := by
