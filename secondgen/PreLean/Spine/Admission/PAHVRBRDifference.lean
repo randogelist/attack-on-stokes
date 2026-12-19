@@ -59,7 +59,7 @@ private theorem brDiff_bound (a b w v x y : ℂ) (hx : x ≠ 0) (hy : y ≠ 0)
       (((a - w) / x - v) * x - ((b - w) / y - v) * y) / (x - y) := by
     rw [sub_mul _ _ x, div_mul_cancel₀ _ hx, sub_mul _ _ y, div_mul_cancel₀ _ hy]
     field_simp
-    <;> ring
+    ring
   rw [he, norm_div, div_le_iff₀ hd]
   refine (norm_sub_le _ _).trans ?_
   rw [norm_mul, norm_mul]
@@ -111,6 +111,6 @@ theorem brAdjusted_error (p : Poly) (k l : ℕ → ℕ) (hk : ∀ᶠ N in atTop,
   rw [brAdjusted, show (10 / 9 : ℂ) ^ N = (8 / 9 : ℂ) ^ N * (5 / 4 : ℂ) ^ N by
     rw [← mul_pow]; norm_num]
   field_simp
-  <;> ring
+  ring
 
 end Secondgen.Admission

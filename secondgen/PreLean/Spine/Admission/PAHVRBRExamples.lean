@@ -64,6 +64,40 @@ theorem brAdjusted_X00_ratio_and_rate :
   rw [show 1 + point 1 = 5 / 4 by norm_num [point]] at hg
   exact ⟨hr, hg⟩
 
+/-- Subtracting the explicit term at 2 reveals the term at 3. -/
+theorem brAdjusted_X00_second :
+    let u : ℕ → ℂ := fun N => brAdjusted (X (0, 0)) k l N -
+      (Real.log 2 : ℂ) / 27 * (5 / 4 : ℂ) ^ N
+    Tendsto (fun N => u N / (10 / 9 : ℂ) ^ N) atTop (𝓝 (8 * (Real.log 3 : ℂ) / 729)) ∧
+      Tendsto (fun N => u (N + 1) / u N) atTop (𝓝 (10 / 9 : ℂ)) ∧
+      Tendsto (fun N => Real.sqrt ((‖u (N + 1) / u N‖ - 1)⁻¹)) atTop (𝓝 3) := by
+  intro u
+  have ha : ((1 + point 2 : ℝ) : ℂ) = 10 / 9 := by norm_num [point]
+  have hb (N : ℕ) : (8 / 27 : ℂ) * brPrefix (X (0, 0)) 2 N =
+      (Real.log 2 : ℂ) / 27 * (5 / 4 : ℂ) ^ N := by
+    rw [brPrefix, Finset.sum_range_succ _ 1, Finset.sum_range_one, brX00_first_atom.1,
+      zero_mul, zero_add, brX00_first_atom.2.1, show ((1 + point 1 : ℝ) : ℂ) = 5 / 4 by
+        norm_num [point]]
+    ring
+  have hc : (8 / 27 : ℂ) * mangoldtBeta (X (0, 0) : Poly).vars (X (0, 0)) 2 =
+      8 * (Real.log 3 : ℂ) / 729 := by
+    have hΛ : ArithmeticFunction.vonMangoldt (2 + 1) = Real.log 3 := by
+      simpa using ArithmeticFunction.vonMangoldt_apply_prime Nat.prime_three
+    rw [vars_X, BRRow.value_atom, pow_zero, mul_one, BRRow.rowAtom, hΛ,
+      show (GP.weight 2 : ℂ) = 1 / 27 by norm_num [GP.weight]]
+    ring
+  have ht : Tendsto (fun N => u N / ((1 + point 2 : ℝ) : ℂ) ^ N)
+      atTop (𝓝 (8 * (Real.log 3 : ℂ) / 729)) := by
+    simpa only [hb, hc] using brAdjusted_tail_limit (X (0, 0)) k l hk hl 2
+  have hlog : (Real.log 3 : ℂ) ≠ 0 :=
+    Complex.ofReal_ne_zero.mpr (Real.log_pos (by norm_num : (1 : ℝ) < 3)).ne'
+  have hne : 8 * (Real.log 3 : ℂ) / 729 ≠ 0 :=
+    div_ne_zero (mul_ne_zero (by norm_num) hlog) (by norm_num)
+  obtain ⟨_, hr, hq, _⟩ := brRatio_and_rate (u := u) (m := 2) hne ht
+  rw [ha] at ht hr
+  rw [show (((2 + 1 : ℕ) : ℝ)) = 3 by norm_num] at hq
+  exact ⟨ht, hr, hq⟩
+
 theorem brDifference_one_error :
     Tendsto (fun N => brDifference 1 k l N -
       (8 / 27 : ℂ) * (Real.log 3 : ℂ) * (10 / 9 : ℂ) ^ N) atTop (𝓝 0) := by
