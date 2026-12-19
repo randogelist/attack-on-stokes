@@ -114,7 +114,7 @@ For example, an upper limit of $1/4$ would give a lower density at least $1/2$.
 With $\log_2 H(P_N)=o(N^2)$ and the same coverage assumption, $I(N)/N\to1$.
 The [count](OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/Spine/Counting.lean)
 and [limit argument](OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/Spine/Limits.lean)
-leave the construction of such polynomials open.
+do not construct these polynomials from the height bound alone.
 
 The public names below are in `Secondgen.Admission`.
 
@@ -128,6 +128,57 @@ The public names below are in `Secondgen.Admission`.
 [Source `47ca9c0a03`](https://github.com/randogelist/attack-on-stokes/tree/47ca9c0a03e25fa8018e85101451b134ac46af9e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY) · [Immutable request](https://github.com/randogelist/test/blob/6d0cd50ea9ffc37d6a7dd0aea9581ad76986da95/requests/odd-zeta-irrat-density-47ca9c0a03-e01.json) · [Native build exit 0](https://github.com/randogelist/test/actions/runs/50511313423/job/155856117963)
 
 The Lean 4.33.0 work check on `leaner-e-01` reports only `propext`, `Classical.choice` and `Quot.sound` for the centered-value identity and the four public theorems. Independent final certification is separate.
+
+### Natural density of the uncentered values
+
+The [count](OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/Spine/Actual.lean) used here is
+
+$$
+I(N)=\#\{1\le j\le N:\ \forall q\in\mathbb Q,\ \zeta(2j+3)\ne q\}.
+$$
+
+The [centering and converse proofs](OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/Spine/Covers.lean)
+identify this with the count for $x_j$ above and prove
+
+$$
+\frac{I(N)}{N}\to1
+\quad\Longleftrightarrow\quad
+\exists (P_N),\quad P_N\ne0,\quad E(P_N,N)=o(N),\quad \log_2 H(P_N)=o(N^2).
+$$
+
+For the forward implication take $P_N=1$. The missed count is exactly $N-I(N)$,
+and the height is one. The reverse implication uses the height obstruction.
+This explains why the cover criterion alone leaves a proof obligation.
+
+**Using the external Hoffman theorem.** The [upstream declaration](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/MixedTate/HoffmanBasis.lean)
+gives algebraic independence of $\pi,\zeta(3),\zeta(5),\ldots$ over $\overline{\mathbb Q}$.
+For each $j$, the coordinate indexed by `some j` is transcendental over $\mathbb Q$,
+so it differs from every rational number. Hence $I(N)=N$ for every $N$ and the
+ratio is one for every positive $N$. This argument uses the external result
+directly and needs no estimate for polynomial covers.
+
+| Lean declaration in `Secondgen.Admission` | Native Lean 4.33.0 result |
+|---|---|
+| `ODD_ZETA_IRRATIONALITY_DENSITY_ONE_IFF_COVERS` | Equivalence proved in both directions |
+| `ODD_ZETA_IRRATIONALITY_COUNT_of_hoffman` | Exact count from `PiOddIndependent` |
+| `ODD_ZETA_IRRATIONALITY_DENSITY_ONE_of_hoffman` | Natural density one from the same hypothesis |
+
+[Checked source](https://github.com/randogelist/attack-on-stokes/blob/c26bd461cd409eaaffa3db09269c699a4ce8e81b/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/main.lean) · [Request](https://github.com/randogelist/test/blob/9a16eb2570cfb46bc0c1caacd3971dc1dae8aaec/requests/odd-zeta-irrat-density-c26bd461cd-e01.json) · [E-01 build exit 0](https://github.com/randogelist/test/actions/runs/50512317172/job/155859185887)
+
+The worker reported only `propext`, `Classical.choice` and `Quot.sound` for all nine
+printed declarations. This check includes the conditional deduction. The
+upstream independence theorem remains an explicit argument in the 4.33.0 build.
+
+**Upstream application pending native verification.** The [standalone Lean source](Upstream434/OddZetaIrrationalityDensity.lean)
+imports the [solution module](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/HoffmanBasis.json)
+and states the exact count and limit without hypotheses. It targets
+[Lean 4.34.1](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/lean-toolchain)
+at Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`. Nine package names in the
+[upstream dependency manifest](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/lake-manifest.json)
+use Lean identifier escapes, including `«doc-gen4»`. The current
+[worker controller](https://github.com/randogelist/test/blob/50c80ffc864da0ca3ded65ca4020c6a1aee58b41/ci/build_package.py#L111)
+rejects these names. The 4.33.0 work check excludes this standalone file.
+Independent final certification is separate.
 
 ## Density one for growing tests
 
