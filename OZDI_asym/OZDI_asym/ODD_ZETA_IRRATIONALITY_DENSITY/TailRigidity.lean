@@ -13,6 +13,20 @@ namespace Secondgen.Admission.Anchored
 
 open Filter OZDIAsym.OddDensity
 
+def UnitRows (y : ℕ → ℝ) : Prop :=
+  ∀ m : ℕ, HasSum (fun j : ℕ => ((2*j+2).choose (2*m+1) : ℝ) * y j)
+      ((1+1/(2:ℝ)^(2*m+2))/2)
+
+theorem UnitRows.bounded {y : ℕ → ℝ} (h : UnitRows y) :
+    ∃ B : ℝ, ∀ j, |y j| ≤ B := by
+  obtain ⟨B, hb⟩ := (h 0).summable.tendsto_atTop_zero.abs.bddAbove_range
+  refine ⟨B, ?_⟩
+  intro j
+  have hh : |((2*j+2).choose 1 : ℝ) * y j| ≤ B := hb ⟨j, rfl⟩
+  rw [Nat.choose_one_right, abs_mul, abs_of_nonneg (Nat.cast_nonneg _)] at hh
+  exact le_trans (le_mul_of_one_le_left (abs_nonneg _) (by exact_mod_cast
+    (show 1 ≤ 2*j+2 by omega))) hh
+
 theorem P_tail {y z : ℕ → ℝ} {k : ℕ} (h : ∀ j ≥ k, y j = z j) :
     P y k = P z k := by
   have hd : D y k = D z k := by
@@ -60,12 +74,12 @@ theorem even_tail_unique {y : ℕ → ℝ} {N : ℕ} {B : ℝ}
   rw [show v j = y j from if_pos hj] at hz
   exact sub_eq_zero.mp (abs_eq_zero.mp (le_antisymm hz (abs_nonneg _)))
 
-theorem odd_step {y : ℕ → ℝ} (hy : OddRows y) (k : ℕ)
+theorem odd_step {y : ℕ → ℝ} (hy : UnitRows y) (k : ℕ)
     (ht : ∀ j ≥ k+1, y j = centered j) : y k = centered k := by
   let b (j : ℕ) := ((2*j+2).choose (2*k+1) : ℝ)
   let f (j : ℕ) := b j * y j - b j * centered j
   have hs : HasSum f 0 := by
-    have hh := (hy k).2.sub (full_centered k)
+    have hh := (hy k).sub (full_centered k)
     rw [sub_self] at hh
     exact hh
   have hd : HasSum f (f k) := by
@@ -78,7 +92,7 @@ theorem odd_step {y : ℕ → ℝ} (hy : OddRows y) (k : ℕ)
   have hb : 0 < b k := Nat.cast_pos.mpr (Nat.choose_pos (by omega))
   exact mul_left_cancel₀ hb.ne' (sub_eq_zero.mp (hd.unique hs))
 
-theorem odd_even_rigidity {y : ℕ → ℝ} (ho : OddRows y)
+theorem odd_even_rigidity {y : ℕ → ℝ} (ho : UnitRows y)
     (hb : ∃ B : ℝ, ∀ j, |y j - centered j| ≤ B)
     (he : ∀ᶠ j in atTop, y j = forcing j + P y j) : y = centered := by
   obtain ⟨B, hB⟩ := hb
@@ -94,27 +108,31 @@ theorem odd_even_rigidity {y : ℕ → ℝ} (ho : OddRows y)
     · exact odd_step ho _ tail
     · exact tail j h
 
-/-- An arithmetic target involving bounded real sequences and rational
+/-- Only one odd scale is needed. There is no separate boundedness condition. -/
+theorem unit_eventual_unique {y : ℕ → ℝ} (ho : UnitRows y)
+    (he : ∀ᶠ j in atTop, y j = forcing j + P y j) : y = centered := by
+  obtain ⟨B, hB⟩ := ho.bounded
+  obtain ⟨C, hC⟩ := UnitRows.bounded (y := centered) full_centered
+  exact odd_even_rigidity ho
+    ⟨B + C, fun j => (abs_sub _ _).trans (add_le_add (hB j) (hC j))⟩ he
+
+/-- An arithmetic target involving real sequences and rational
 coefficients only. The odd rows and eventual even equation select the
 actual sequence. The exclusion of a rational coordinate is still required. -/
 theorem fixed_iff_no_rational_model (k : ℕ) :
     OutsideQ (Z k) ↔
-      ∀ y : ℕ → ℝ, OddRows y → (∃ B : ℝ, ∀ j, |y j| ≤ B) →
+      ∀ y : ℕ → ℝ, UnitRows y →
         (∀ᶠ j in atTop, y j = forcing j + P y j) →
         ∀ q : ℚ, 1 + y k ≠ (q : ℝ) := by
-  have hc (j : ℕ) : |centered j| ≤ centered 0 := by
-    simpa [iterateRow] using iterateRow_error 0 j
   have hz : Z k = ((1 + centered k : ℝ) : ℂ) := by
     rw [Complex.ofReal_add, Complex.ofReal_one, centered_Z, add_sub_cancel]
   constructor
-  · rintro hout y ho ⟨B, hb⟩ he q hq
-    have hy := odd_even_rigidity ho
-      ⟨B + centered 0, fun j => (abs_sub _ _).trans (add_le_add (hb j) (hc j))⟩ he
+  · intro hout y ho he q hq
+    have hy := unit_eventual_unique ho he
     apply hout q
     rw [hz, ← hy, hq, Complex.ofReal_ratCast]
   · intro h q hq
-    apply h centered (fun m => ⟨dyadic_centered m, full_centered m⟩)
-      ⟨_, hc⟩ (Eventually.of_forall centered_fixed) q
+    apply h centered full_centered (Eventually.of_forall centered_fixed) q
     apply Complex.ofReal_injective
     rw [← hz, hq, Complex.ofReal_ratCast]
 
