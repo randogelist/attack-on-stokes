@@ -67,3 +67,8 @@ globs = ["OZDI_asym.RationalShift.+"]
 name = "OZDIAsymZetaFrontier"
 roots = []
 globs = ["OZDI_asym.ZETA_FRONTIER.+"]
+
+[[lean_lib]]
+name = "OZDIAsymZetaFrontierOddSpecialisation"
+roots = []
+globs = ["OZDI_asym.ZETA_FRONTIER_ODD_SPECIALISATION.+"]
