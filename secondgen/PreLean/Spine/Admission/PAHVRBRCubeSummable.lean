@@ -10,11 +10,18 @@ namespace Secondgen.Admission
 open Filter
 open scoped Topology
 
+theorem brCube_tendsto (d : ℕ → ℕ) (hc : ∀ᶠ N in atTop, N ≤ (d N + 2) ^ 3) :
+    Tendsto d atTop atTop := by
+  refine tendsto_atTop.mpr fun B => ?_
+  filter_upwards [hc, eventually_gt_atTop ((B + 2) ^ 3)] with N hN hB
+  by_contra! h
+  exact hB.not_ge (hN.trans (Nat.pow_le_pow_left (by omega : d N + 2 ≤ B + 2) 3))
+
 theorem brCube_summable (d : ℕ → ℕ) (hd : Tendsto d atTop atTop)
     (hc : ∀ᶠ N in atTop, N ≤ (d N + 2) ^ 3) (k : ℕ) :
-    Summable (fun N => (N : ℝ) ^ k * (3 / 4 : ℝ) ^ (d N)) := by
+    Summable (fun N : ℕ => (N : ℝ) ^ k * (3 / 4 : ℝ) ^ (d N)) := by
   have hr : ‖(3 / 4 : ℝ)‖ < 1 := by
-    rw [Real.norm_of_nonneg (by norm_num)]
+    rw [Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 3 / 4)]
     norm_num
   have ht : Tendsto (fun N => ((d N + 2 : ℕ) : ℝ) ^ (3 * (k + 2)) *
       (3 / 4 : ℝ) ^ (d N + 2)) atTop (𝓝 0) :=
@@ -26,7 +33,8 @@ theorem brCube_summable (d : ℕ → ℕ) (hd : Tendsto d atTop atTop)
     ht.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < (3 / 4 : ℝ) ^ 2))]
     with N hcube hN hsmall
   have hcast : (N : ℝ) ≤ ((d N + 2 : ℕ) : ℝ) ^ 3 := by exact_mod_cast hcube
-  rw [Real.norm_of_nonneg (by positivity), le_div_iff₀ (by positivity),
+  rw [Real.norm_of_nonneg (by positivity : 0 ≤ (N : ℝ) ^ k * (3 / 4 : ℝ) ^ d N),
+    le_div_iff₀ (by positivity),
     mul_right_comm, ← pow_add]
   refine (mul_le_mul_of_nonneg_right
     (pow_le_pow_left₀ (Nat.cast_nonneg N) hcast (k + 2))

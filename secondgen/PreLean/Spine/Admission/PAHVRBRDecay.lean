@@ -45,30 +45,30 @@ theorem brShift_fast_cube (p : Poly) :
 private theorem brWeighted_summable (v : ℕ → ℂ) (d : ℕ → ℕ) (hd : Tendsto d atTop atTop)
     (hc : ∀ᶠ N in atTop, N ≤ (d N + 2) ^ 3) (C : ℝ)
     (hb : ∀ᶠ N in atTop, ‖v N‖ ≤ C * (3 / 4 : ℝ) ^ d N) (k : ℕ) :
-    Summable (fun N => (N : ℝ) ^ k * ‖v N‖) := by
+    Summable (fun N : ℕ => (N : ℝ) ^ k * ‖v N‖) := by
   refine Summable.of_norm_bounded_eventually_nat ((brCube_summable d hd hc k).mul_left C) ?_
   filter_upwards [hb] with N hN
   rw [Real.norm_of_nonneg (by positivity : 0 ≤ (N : ℝ) ^ k * ‖v N‖), mul_left_comm C]
   exact mul_le_mul_of_nonneg_left hN (by positivity)
 
-theorem brShift_exact_summable (p : Poly) (d : ℕ → ℕ) (hd : Tendsto d atTop atTop)
+theorem brShift_exact_summable (p : Poly) (d : ℕ → ℕ)
     (hc : ∀ᶠ N in atTop, N ≤ (d N + 2) ^ 3) (k : ℕ) :
-    Summable (fun N => (N : ℝ) ^ k * ‖brShift (d N) (brExact p) N‖) :=
-  brWeighted_summable _ d hd hc (9 * brMass p)
+    Summable (fun N : ℕ => (N : ℝ) ^ k * ‖brShift (d N) (brExact p) N‖) :=
+  brWeighted_summable (fun N => brShift (d N) (brExact p) N) d (brCube_tendsto d hc) hc (9 * brMass p)
     (hc.mono fun N hN => brShift_exact_cube p (d N) N hN) k
 
-theorem brShift_fast_summable (p : Poly) (d : ℕ → ℕ) (hd : Tendsto d atTop atTop)
+theorem brShift_fast_summable (p : Poly) (d : ℕ → ℕ)
     (hc : ∀ᶠ N in atTop, N ≤ (d N + 2) ^ 3) (hu : ∀ᶠ N in atTop, 4 * d N ≤ N) (k : ℕ) :
-    Summable (fun N => (N : ℝ) ^ k * ‖brShift (d N) (brFast p) N‖) := by
-  refine brWeighted_summable (fun N => brShift (d N) (brFast p) N) d hd hc
+    Summable (fun N : ℕ => (N : ℝ) ^ k * ‖brShift (d N) (brFast p) N‖) := by
+  refine brWeighted_summable (fun N => brShift (d N) (brFast p) N) d (brCube_tendsto d hc) hc
     (1 + 9 * brMass p) ?_ k
   filter_upwards [hc, hu, brShift_fast_cube p] with N hcN huN hN
   exact hN (d N) hcN huN
 
 /-- An explicit schedule works for all fixed polynomials and all polynomial weights. -/
 theorem brShift_fast_sqrt_summable (p : Poly) (k : ℕ) :
-    Summable (fun N => (N : ℝ) ^ k * ‖brShift (Nat.sqrt N) (brFast p) N‖) :=
-  brShift_fast_summable p Nat.sqrt brSqrt_sublinear.1 brSqrt_cube.1 brSqrt_cube.2 k
+    Summable (fun N : ℕ => (N : ℝ) ^ k * ‖brShift (Nat.sqrt N) (brFast p) N‖) :=
+  brShift_fast_summable p Nat.sqrt brSqrt_cube.1 brSqrt_cube.2 k
 
 theorem brShift_fast_sqrt_limit (p : Poly) :
     Tendsto (fun N => brShift (Nat.sqrt N) (brFast p) N) atTop (𝓝 0) := by
