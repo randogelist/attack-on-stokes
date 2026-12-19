@@ -108,7 +108,7 @@ theorem windowCount_consecutive {bad : ℕ → Prop} {u N T q : ℕ} (hq : 0 < q
   obtain ⟨hr, he⟩ := Finset.mem_filter.mp hm
   have heq := Nat.div_add_mod j (T + 1)
   rw [he] at heq
-  have hlt := Nat.mod_lt j (Nat.succ_pos T)
+  have hlt : j % (T + 1) ≤ T := Nat.le_of_lt_succ (Nat.mod_lt j (Nat.succ_pos T))
   exact ⟨Finset.mem_range.mp hr, by omega, by omega, hb j hj⟩
 
 /-- Add two adjacent counting estimates, retaining the absolute origin. -/
@@ -127,7 +127,6 @@ theorem windowCount_append_le (bad : ℕ → Prop) (u N M : ℕ) :
     · refine Finset.mem_union.mpr (.inr (Finset.mem_image.mpr ⟨j - N, ?_, by omega⟩))
       change j - N ∈ (Finset.range M).filter (fun j => bad (u + N + j + 1))
       refine Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), ?_⟩
-      change bad (u + N + (j - N) + 1)
       rw [show u + N + (j - N) + 1 = u + j + 1 by omega]
       exact hb
   exact (Finset.card_le_card hsub).trans

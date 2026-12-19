@@ -1,12 +1,12 @@
-import OZDI_asym.DensityOne.Blocks
+import OZDI_asym.DensityOne.Bounds
 import OZDI_asym.DensityOne.Rate
-import OZDI_asym.DensityOne.Prefix
+import OZDI_asym.DensityOne.Separation
 import OZDI_asym.DensityOne.HeightFree
 
 /-!
 # Density one for growing polynomial tests on translated odd-zeta jets
 
-Source draft for the optional target +OZDI_asym.DensityOne:leanArts.
+Optional target +OZDI_asym.DensityOne:leanArts.
 See DAI/OZDI_Density_One.md, equations (1), (2), (9) and (10).
 The finite matrix estimates and growth of the block budgets remain
 explicit hypotheses. The existing native checks cover the imports named

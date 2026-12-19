@@ -28,7 +28,8 @@ private def prefixKernel (P : ι → Test) (K : ℕ) : Submodule ℂ (ι → ℂ
     rw [map_zero, ArithmeticFunction.zero_apply]
   add_mem' := by
     intro a b ha hb n hn
-    rw [map_add, ArithmeticFunction.add_apply, ha n hn, hb n hn, add_zero]
+    rw [map_add (familyCoefficients P) a b, ArithmeticFunction.add_apply,
+      ha n hn, hb n hn, add_zero]
   smul_mem' := by
     intro c a ha n hn
     rw [map_smul, ArithmeticFunction.smul_map, ha n hn, smul_zero]
