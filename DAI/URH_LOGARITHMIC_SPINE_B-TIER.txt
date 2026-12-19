@@ -1,0 +1,297 @@
+URH  |  LOGARITHMIC COMPARISON SPINE
+19 December 2026    B_TIER    Revision 1
+
+Parent    DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt at 562dd66e
+Prior     DAI/URH_CONDITIONAL_SPINE_B-TIER.txt at c4844f7c
+Target    TheEndOfRH.UNIVERSAL_RH TheEndOfRH.RHAxioms.selectedUniversal
+Scope     The same represented family and its marked zeros
+Status    Conditional. The seven original supplier contracts remain open.
+
+1. Result on the original two sectors
+======================================
+
+Fix H-01 through H-05 from the parent. Thus the general Hecke zeros
+are covered by Grand, literal Dedekind zeros are covered by general
+Hecke, and every finite Hecke object has the containing product data.
+Each Grand and each motivic object has its own AxisReadout.
+
+For one object write B_j for its growing anchors, R_j for the full reading
+and A_j for the arithmetic reading. Set
+
+    D_j = B_j (R_j - A_j),             E_j = B_j (D_j - 1),
+    M_n(f) = (1/log n) sum_{j=1}^n f_j / j,    n >= 2.
+
+M is exactly OZDIAsym.LogarithmicDensity.mean. All uses at infinity
+ignore the first two prefix lengths. Under the fixed inputs the following
+four assertions are equivalent.
+
+    U    URH on the selected family.
+    S    For each object, D_j <= 1 at arbitrarily large j.
+    R    For each object and every epsilon > 0, E_j <= epsilon
+         at arbitrarily large j.
+    M    For each object, M_n(E) <= 0 at arbitrarily large n.
+
+S is the parent's WX-06 and WX-07. R and M are two alternative ways to
+supply S. The successful indices need not be shared. No lower density
+of successful prefixes enters M. The sign of the sum is tested once
+for the whole prefix.
+
+Proof. The parent gives U iff S. For a fixed off-line mark the positive
+abscissa atom forces D_j > 1 + epsilon/B_j eventually for some positive
+epsilon. Consequently E_j is eventually bounded below by a positive
+constant. The logarithmic mean then stays positive on a tail. This
+excludes both R and M. On the line, support and the gap identity give
+D_j = 0 for every j. Now E_j = -B_j, which is eventually at most -1.
+This gives M. The sparse inequality gives R because B_j is eventually
+positive. Apply selected_iff_grand_motivic to the two sectors.
+
+The mean argument uses the harmonic bounds on sum 1/j. Its ratio to
+log n tends to one, and any fixed initial segment contributes O(1/log n).
+Clamping a sequence to a constant on its tail proves the one-sided
+transfer, even for an unbounded sequence.
+
+Direct error form. On an unbounded sequence of positive anchors,
+
+    R_j - A_j <= 1/B_j + e_j / B_j^2,      e_j -> 0,
+
+suffices to recover the exact sparse condition. The parent counterexample
+to a bare allowance D_j <= 1 + o(1) survives. Its excess on the reciprocal
+scale is bounded away from zero. No reflected-pair assumption enters §1.
+
+2. A finite prime comparison
+=============================
+
+Now use the stronger analytic data. Write B_j = 5/2 + 2j, corresponding
+to 3 + 2j in the uncentered variable. Let H be a completion factor matched
+to a normalized Dirichlet series, and Q_j = Re(logDeriv H (B_j)). Define
+
+    u_(j,N)(t) = min(1,max(0,N+1-|t|)) B_j / (B_j^2 + t^2),
+    L_n(Q)     = M_n(j -> B_j Q_j),
+    V_(n,N)(t) = M_n(j -> B_j u_(j,N)(t)).
+
+V is one nonnegative continuous compact test, using one radius N for
+the whole prefix. For a prime statistic p, two inputs are possible.
+
+    mixedPrime    P(n,N,X) = p(X,V_(n,N))
+    summedPrime   P(n,N,X) = M_n(j -> B_j p(X,u_(j,N)))
+
+No linearity of the family's statistic is assumed. The mixed test uses
+reconstruction on V. The sum uses just the original odd-test limits.
+They have the same limit given their respective reconstruction premises.
+
+BlockBound(Q,P,c) means
+
+    for every n0 there exists n >= n0 and one N such that
+    for every X0 there exists X >= X0 with
+
+         L_n(Q) - P(n,N,X) <= c.
+
+Common N and X are required only within this finite prefix. In particular
+one cannot choose a new radius after observing X. The statement has no
+rate assumption in any of the three variables.
+
+3. What turns the comparison into a line criterion
+==================================================
+
+Assume a GlobalPLSIAdapter with exact two-way zero readout, the
+ResolventDecomposition at each odd anchor, and the factorization above.
+Let C_j be the critical resolvent and I_(j,N) the integral of u_(j,N)
+against the same critical trace measure. BlockLimit requires only
+
+    P(n,N,X) -> L_n(j -> I_(j,N))    as X -> infinity, for fixed n,N.
+
+For the mixed test this is the compact integral of V_(n,N), by
+blockTest_integral. The integral identity uses only a finite sum.
+
+Theorem iff_blockBound. For any fixed 0 < c < 2 the marked zeros of
+this object are on the line iff BlockBound(Q,P,c).
+
+Forward. The fixed divisor has no off-axis gap. Factorization.approx
+gives B_j(Q_j - C_j) -> 0. Its logarithmic mean tends to zero.
+Choose n on that tail. At this fixed n, the finitely many test integrals
+converge as N grows. Choose N, then use BlockLimit as X grows.
+The conclusion holds for all sufficiently large n, then all sufficiently
+large N, then all sufficiently large X, in that order.
+
+Reverse. At each successful n,N, pass to the X limit along the arbitrarily
+late successes. Since I_(j,N) <= C_j and the averaging weights are
+nonnegative, this gives
+
+    M_n(j -> B_j (Q_j - C_j)) <= c.
+
+A marked off-line zero supplies two distinct atoms by reflection, each
+with integer multiplicity at least one. Their scaled contributions tend
+to one each. The prior pair_excess theorem and the vanishing scaled
+Dirichlet-series error imply B_j(Q_j - C_j) > d eventually for any
+c < d < 2. Thus the mean eventually exceeds c. This is a contradiction.
+
+4. One-sided forward route
+===========================
+
+For an implication, exact reconstruction can be weakened. A sufficient
+upper control, called BlockCeiling, is
+
+    for all sufficiently large n, for every N, for all sufficiently
+    large X,   P(n,N,X) <= L_n(C) + delta.
+
+The threshold for X may depend on n,N. If a BlockBound holds with
+
+    c + delta < 2,
+
+take one arbitrarily late successful X on this same tail. Addition gives
+L_n(Q) - L_n(C) <= c + delta, contradicting the same off-axis lower
+bound. For example, c = 1 and delta = 1/2 leave a gap of 1/2 below two.
+BlockLimit supplies BlockCeiling for every positive delta by the compact
+minorant. The one-sided theorem does not require the reverse convergence
+or identify the arithmetic statistic on its own.
+
+5. Applications to the selected family
+======================================
+
+All rows retain the original three coverage providers. The data axiom
+RHAX00_FAMILY_DATA fixes the family. It supplies no analytic realization.
+
+  selected_iff_reciprocal_means     Original AxisReadouts for Grand and
+                                   motivic objects, as in §1.
+  selected_iff_summed_blocks        Two OddReconstructions, factorizations
+                                   and Grand statistic identification.
+                                   Test the sums in both sectors at c = 1.
+
+The following alternatives additionally require a zero-preserving cover
+from motivic to Grand, plus the Grand analytic adapter and decompositions.
+
+  selected_iff_gamma_blocks         GammaExpansion and mixed BlockLimit,
+                                   for any fixed 0 < c < 2.
+  selected_urh_of_block_ceilings    GammaExpansion, one-sided ceiling and
+                                   comparison with c_i + delta_i < 2.
+                                   Implication only.
+  selected_iff_ahvr_blocks          AHVRPNT family extension and statistic
+                                   identification supply the mixed limits
+                                   for the gamma route with c = 1.
+  selected_iff_remaining_blocks     Extension using principalMomentPNT,
+                                   statistic identification and XiGerm at
+                                   the first anchor. Only the other Grand
+                                   indices need factorizations and tests.
+
+Actual principal application
+-----------------------------
+
+principal_block_estimate proves for every fixed n and epsilon > 0 that
+for all sufficiently large N and then all sufficiently large X,
+
+    L_n(principalReading) - principalMomentPNT.primeStatistic X V_(n,N)
+      < epsilon.
+
+It uses the imported principal moment theorem directly on V. The sum of
+zero multiplicities is linear on the finite combination by summability.
+Each support limit then follows from principal_response_limit. There is
+no family extension or selected-family data in this particular estimate.
+
+To reuse it at a designated Grand object still requires identification
+of that object. The earlier principal_read_iff_line explains why a match
+of the restricted zero measure alone cannot prove the full reading.
+
+6. Remaining work
+==================
+
+The active register still has exactly seven suppliers. WX-01 through
+WX-03 concern actual zero covers and containing products. WX-04 and WX-05
+concern the per-object readouts. WX-06 and WX-07 require independent
+upper estimates. Section 1 gives alternative exact formulations of these
+last two. Sections 2 through 5 describe sufficient realizations with
+other inputs. They do not add new active contracts.
+
+The first arithmetic target on the two-sector route is a signed sum at
+one common radius and cutoff, using the identified statistics. The
+single-test alternative is useful when reconstruction can be proved
+directly for V. Neither a positive-density statement about odd zeta
+values nor positivity of the spectral defect gives this upper estimate.
+
+7. Matching work receipt
+=========================
+
+Parent register
+  https://github.com/randogelist/attack-on-stokes/blob/562dd66ec4f3b24c505b659f146a087021e2ec35/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt
+Preceding supplement
+  https://github.com/randogelist/attack-on-stokes/blob/c4844f7ceb05c96ebdd7107788806337a80fde3f/DAI/URH_CONDITIONAL_SPINE_B-TIER.txt
+
+Source       a5f58dce47b7643a7fb1d97d200f413ae8094eca
+Worker       leaner-e-01, Leaner, slot 01
+Package      OZDI_asym
+Target       +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHLogSpine:leanArts
+Request      dai-anchors-logone-a5f58dce47-e01
+Controller   2e250afcf45d4ca2535a0f782cf4a76eae234f2f
+Completed    2026-12-19T21:51:06.027834+00:00
+Graph        Build completed successfully (9864 jobs).
+Native job   https://github.com/randogelist/test/actions/runs/50543991168/job/155957991887
+Request URL  https://github.com/randogelist/test/blob/2e250afcf45d4ca2535a0f782cf4a76eae234f2f/requests/dai-anchors-logone-a5f58dce47-e01.json
+
+Source index
+  https://github.com/randogelist/attack-on-stokes/tree/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY
+
+Final target reports in namespace Secondgen.Admission.OddURH
+  S    propext, Classical.choice, Quot.sound
+  D    S and TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA
+
+  S  logAverage_one_tendsto                     URHLogAverage.lean:49
+  S  logAverage_fixed_limit                     URHLogAverage.lean:35
+  S  logAverage_mono                            URHLogAverage.lean:24
+  S  logAverage_eventually_gt                   URHLogAverage.lean:95
+  S  logAverage_eventually_lt                   URHLogAverage.lean:105
+  S  logAverage_tendsto                         URHLogAverage.lean:115
+  S  AxisReadout.reciprocal_excess_eventual     URHReciprocal.lean:25
+  S  AxisReadout.iff_reciprocal                 URHReciprocal.lean:38
+  S  AxisReadout.sparse_of_reciprocal_error     URHReciprocal.lean:55
+  S  AxisReadout.iff_reciprocal_mean            URHMean.lean:25
+  D  selected_iff_reciprocal                    URHMean.lean:67
+  D  selected_iff_reciprocal_means              URHMean.lean:57
+  S  adapterFactorGap_zero                      URHFactorGap.lean:28
+  S  adapterFactorGap_excess                    URHFactorGap.lean:48
+  S  blockTest                                  URHBlockTest.lean:18
+  S  blockTest_apply                            URHBlockTest.lean:21
+  S  blockTest_nonneg                           URHBlockTest.lean:34
+  S  blockTest_integral                         URHBlockTest.lean:40
+  S  principal_block_statistic                  URHBlockTest.lean:74
+  S  logMoment_sub                              URHBlock.lean:24
+  S  logMoment_limit                            URHBlock.lean:46
+  S  block_success                              URHBlock.lean:54
+  S  blockBound_of_success                      URHBlock.lean:69
+  S  principal_block_limit                      URHBlock.lean:79
+  S  principal_block_estimate                   URHBlock.lean:86
+  S  OddReconstruction.summed_limit             URHBlock.lean:104
+  S  mixed_limit                                URHBlock.lean:111
+  S  blockBound_transfer                        URHBlock.lean:122
+  S  iff_blockBound                             URHBlock.lean:144
+  S  BlockLimit.ceiling                         URHLogSpine.lean:27
+  S  line_of_block_ceiling                      URHLogSpine.lean:39
+  D  selected_iff_summed_blocks                 URHLogSpine.lean:62
+  D  selected_urh_of_block_ceilings             URHLogSpine.lean:93
+  D  selected_iff_gamma_blocks                  URHLogSpine.lean:108
+  D  selected_iff_ahvr_blocks                   URHLogSpine.lean:128
+  D  selected_iff_remaining_blocks              URHLogSpine.lean:143
+
+36 distinct final reports, 29 S and 7 D. No sorryAx appears in these
+reports. They record dependencies at this source, with all hypotheses
+in the theorem types retained. This is a scoped native work pass.
+No final certification or unconditional proof of URH is claimed.
+
+Source paths under OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
+  URHLogSpine.lean
+  URHBlock.lean
+  URHBlockTest.lean
+  URHLogAverage.lean
+  URHMean.lean
+  URHReciprocal.lean
+  URHFactorGap.lean
+  URHBTier.lean
+  URHCutoff.lean
+  URHPair.lean
+  URHPrincipalSpine.lean
+  URHXi.lean
+
+Repository paths
+  OZDI_asym/OZDI_asym/LogarithmicDensity/Average.lean
+  DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt
+  DAI/URH_CONDITIONAL_SPINE_B-TIER.txt
+
+Remaining active WX endpoints   7
