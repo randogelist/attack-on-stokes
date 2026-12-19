@@ -33,7 +33,7 @@ structure DownwardProviders (F : RHFamilyData) where
 theorem literal_dirichlet_line : UNIVERSAL_RH literalDirichletFamily := by
   intro D s hs
   change InCriticalStrip s ∧ D.value s = 0 at hs
-  letI : NeZero D.modulus := D.nonzero
+  let _ : NeZero D.modulus := D.nonzero
   exact literal_primitive D.modulus D.character D.primitive s hs.1.1 hs.1.2 hs.2
 
 theorem canonical_iff_grand_motivic (F : RHFamilyData) (C : DownwardProviders F) :
