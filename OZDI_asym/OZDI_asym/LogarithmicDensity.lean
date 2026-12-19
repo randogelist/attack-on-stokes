@@ -27,8 +27,9 @@ theorem OZDI_LOGARITHMIC_DENSITY_sites :
     congr 1
     apply Finset.sum_congr rfl
     intro j _
-    by_cases hj : Transcendental ℚ (riemannZeta ((2 * j + 3 : ℕ) : ℂ)) <;>
-      simp [weight, good, hj]
+    by_cases hj : Transcendental ℚ (riemannZeta ((2 * j + 3 : ℕ) : ℂ))
+    · simp only [weight, good, if_pos hj]
+    · simp only [weight, good, if_neg hj, zero_div]
   unfold logLower
   rw [funext he]
 
@@ -113,10 +114,28 @@ theorem OZDI_LOGARITHMIC_DENSITY_of_heights {D : ℕ → ℕ} {H J : ℕ → ℝ
   rw [← OZDI_LOGARITHMIC_DENSITY_sites]
   exact OZDI_LOGARITHMIC_DENSITY_half (projection_of_heights hH hK) hs
 
+/-- At the numerical interface, both height inequalities may be supplied
+only on the scales where the relation saves at least one half. -/
+theorem OZDI_LOGARITHMIC_DENSITY_local_heights {D : ℕ → ℕ} {H J : ℕ → ℝ} {ρ : ℝ}
+    (hH : ∀ᶠ n : ℕ in atTop, halfSites J n →
+      1 - ((OZDIAsym.NumericalDensity.sites n).card : ℝ) / n ≤
+        (D n : ℝ) * (H n + Real.sqrt n) / ((n : ℝ) * Real.log n) + projectionError n)
+    (hK : ∀ᶠ n : ℕ in atTop, halfSites J n → (D n : ℝ) * (H n + Real.sqrt n) ≤ J n)
+    (hs : ρ ≤ logLower (halfSites J)) : ρ / 2 ≤ logLower good := by
+  refine OZDI_LOGARITHMIC_DENSITY_half_local ?_ hs
+  filter_upwards [hH, hK, eventually_ge_atTop (1 : ℕ)] with n h hn h1
+  intro hi
+  have hl := Real.log_nonneg (Nat.one_le_cast.mpr h1 : (1 : ℝ) ≤ n)
+  exact (h hi).trans (add_le_add
+    (div_le_div_of_nonneg_right (hn hi) (mul_nonneg (Nat.cast_nonneg n) hl)) le_rfl)
+
+#print axioms OZDI_LOGARITHMIC_DENSITY_sites
 #print axioms OZDI_LOGARITHMIC_DENSITY
+#print axioms OZDI_LOGARITHMIC_DENSITY_on_scales
 #print axioms OZDI_LOGARITHMIC_DENSITY_half_local
 #print axioms OZDI_LOGARITHMIC_DENSITY_half
 #print axioms OZDI_LOGARITHMIC_DENSITY_of_heights
+#print axioms OZDI_LOGARITHMIC_DENSITY_local_heights
 
 end Secondgen.Admission
 
