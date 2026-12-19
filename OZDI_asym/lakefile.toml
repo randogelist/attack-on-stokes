@@ -1,0 +1,25 @@
+name = "OZDIAsym"
+version = "0.1.0"
+defaultTargets = ["OZDIAsymCore"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../LeanCutout/NativeMathlib/Mathlib433"
+
+[[require]]
+name = "IrrationalityOperator"
+path = "../Irrationality-operator"
+
+[[require]]
+name = "Secondgen"
+path = "../secondgen"
+
+[[lean_lib]]
+name = "OZDIAsymCore"
+roots = []
+globs = ["OZDI_asym.main", "OZDI_asym.Spine.+"]
+
+[[lean_lib]]
+name = "OZDIAsymGrowth"
+roots = ["OZDI_asym.Growth"]
