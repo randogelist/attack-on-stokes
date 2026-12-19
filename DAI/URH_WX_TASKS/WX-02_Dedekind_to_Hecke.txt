@@ -1,5 +1,5 @@
 URH   /   WX-02   /   Literal Dedekind zero cover into selected general Hecke
-OPEN   ·   H-02 in R_READOUT and WX-I02 in R_IMAGE   ·   Revision 4
+OPEN   ·   H-02 in R_READOUT and WX-I02 in R_IMAGE   ·   Revision 5
 
 Realize every marked zero of a literal Dedekind continuation inside the
 selected general Hecke family. The missing step is the inclusion of the
@@ -7,6 +7,14 @@ trivial-character sector already constructed in Lean.
 
 Pre-Lean result
 ---------------
+
+BX-15, section 34.1. WX02.grid_iff_cover and eventual_grid_iff_cover
+give the two equivalent grid criteria. For each d and box fix one finite
+set of actual labels before choosing arbitrarily fine successful grids.
+At each vertex z with n |d.val z|² ≤ 1 some label in that set must have
+log(n+2) |F.hecke.value L z| ≤ 1. The witness may vary with z.
+WX02.selected_grid_h2 takes GridMatches F.hecke. This route uses only
+strip values. The actual lists and estimates remain open.
 
 WX02.selected_h2 takes an EulerRealization of the fixed selected
 Hecke family. For each represented field, finite candidate sets and
@@ -16,8 +24,8 @@ Finite omissions preserve strip zeros. A connected analytic domain
 must link the samples to the strip.
 
 WX02.selected_providers fills DownwardProviders.dedekind from this
-input. WX02.selected_root passes the same proof to h2. The source is
-uncompiled. The paper also gives an equivalent contour test and shows
+input. WX02.selected_root passes the same proof to h2. The grid source
+is uncompiled. The paper also gives an equivalent contour test and shows
 why no fixed finite set of labels covers all fields. The selected
 matches remain open.
 
@@ -105,11 +113,14 @@ Lean namespace  Secondgen.Admission.OddURH
   URHWXDedekindEuler.lean  WX02.trivial_euler and WX02.one_value
   URHWXDedekind.lean  WX02.EulerRealization.witness and WX02.selected_h2
   URHWXDedekindScope.lean  WX02.Scope.right_products_cover_iff
+  URHWXDedekindGrid.lean  WX02.Grid.uniform_of_cover and Grid.Frequent.witness
+  URHWXDedekindBoxes.lean  WX02.grid_iff_cover and WX02.selected_grid_h2
+  URHWXDedekindGridScope.lean  WX02.GridScope.restricted_no_euler and fixed_fails
   The_end_of_rh/DedekindRH/LiteralCoverage.lean  L36  DedekindContinuation.eq_of_strip
   URHBTier.lean  L52  selected_b_tier_root
 
 Register entry
-https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L813
+https://github.com/randogelist/attack-on-stokes/blob/f1d8795b17b6b3de4e41ac90ebd942c335fe8565/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4823-L4836
 
 First Lean reference
 https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXTrivial.lean#L66

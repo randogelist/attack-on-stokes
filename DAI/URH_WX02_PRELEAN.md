@@ -1,9 +1,11 @@
 # WX-02 / WX-I02 · Literal Dedekind zeros in the selected Hecke family
 
 **PreLean · Uncompiled source and paper results · Selected supplier open.**
-The [source](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekind.lean) reduces the selected cover to
-real Euler samples from a finite set of candidates per represented field.
-Section 6 lists the inputs and the exact boundary of that reduction.
+The [grid criterion](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindBoxes.lean)
+in §7 is equivalent to the required zero cover. It uses only finitely
+many strip values at each refinement. The independent
+[Euler construction](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekind.lean)
+in §6 gives a sufficient arithmetic input from real samples.
 
 One attained equality at $s=2$ detects the trivial Euler factors of a
 unitary Hecke candidate.
@@ -385,9 +387,9 @@ is holomorphic on $S$ and nonzero somewhere there, so has only finitely
 many zeros in that set. No finite list can work. In particular the
 finite sets allowed in `EulerSamples` must be allowed to vary across fields.
 
-## 6. PreLean source and remaining input
+## 6. Euler source and remaining input
 
-All three files use `Secondgen.Admission.OddURH.WX02`. They are prepared
+The three Euler files use `Secondgen.Admission.OddURH.WX02`. They are prepared
 source. No Lean elaboration, native work pass or axiom report is claimed.
 The finite-order margin, general multiplier $u$, tower, contour and
 cardinality arguments are on paper only.
@@ -427,8 +429,8 @@ $h_L(\rho)=0\iff d.\mathrm{val}(\rho)=0$ on $S$. This uses the
 nonvanishing of $P_Q$ there. With $Q=\varnothing$ and $U=\Omega$,
 `full_samples_iff` identifies the criterion with `TrivialHeckeValues H`
 in both directions. The reverse uses a singleton set of candidates.
-The general `EulerRealization` is sufficient for (1). Only the contour
-criterion in §4 is claimed equivalent to (1) among these new tests.
+The general `EulerRealization` is sufficient for (1). The contour
+criterion in §4 and the grid criterion below are each equivalent to (1).
 
 **Where the result enters.** Given `h : WX02.EulerRealization selectedFamilies.hecke`,
 the applications in the parent namespace are
@@ -489,7 +491,90 @@ already assumes the desired implication and is unused.
   their strip values converge locally uniformly to $\zeta_K$. Every
   label misses $\rho_*$. Thus even this approximation cannot supply (1).
 
-**Outstanding WX-02 / WX-I02.** Produce the actual selected matches
-above, prove (5) for the selected values, or give another same-point
-construction for arbitrary literal marks. No arithmetic identification
-of the fixed $H$ has been supplied here.
+## 7. Exact strip test in revision 5
+
+[BX-15, §34.1](https://github.com/randogelist/attack-on-stokes/blob/f1d8795b17b6b3de4e41ac90ebd942c335fe8565/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L5203-L5260)
+allows the Hecke witness to depend on the zero. The new PreLean target
+`OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXDedekindBoxes`
+prepares both directions for literal $d$ and arbitrary $H$. Its only
+project dependency through the grid module is `URHWXTrivial` and its
+imports. It does not depend on the Euler construction.
+
+Fix $f=d.\mathrm{val}$ and the box $C_k$ of §4, with $k\ge3$. At level
+$n\ge1$ subdivide both coordinate intervals into $n$ equal parts.
+Use all $(n+1)^2$ vertices, including both endpoints of each interval.
+The test `GridMatches H` asks for a **finite set $A$ of labels for this
+pair $(d,k)$**, such that for arbitrarily large $n$ every vertex $z$
+simultaneously satisfies
+
+$$
+n|f(z)|^2\le 1
+\quad\Longrightarrow\quad
+\exists L\in A,\qquad \log(n+2)\,|h_L(z)|\le 1 .
+\tag{6}
+$$
+
+This is (34.2) with the source inequality squared. For positive integral
+$n$, $\log(n+2)>1$, so the sentinel 1 cannot pass. An empty set $A$
+can succeed only when no vertex triggers the premise at the successful
+levels. Level zero has no effect on either limiting quantifier.
+
+**From a cover to all sufficiently fine grids.** Near a zero $x$ of
+order $m\ge1$ use $f(z)=(z-x)^m u(z)$ with $u(x)\ne0$. Nontriviality
+on the connected strip excludes an identically zero germ. A covering
+label satisfies $h_L(z)=(z-x)v(z)$ with $v$ continuous at $x$. A local
+bound $C$ for $|v|^m/|u|$ gives $|h_L|^m\le C|f|$ even at $x$. Thus
+
+$$
+\big(\log(n+2)|h_L(z)|\big)^{2m}
+\le C^2\log(n+2)^{2m}|f(z)|^2\le n|f(z)|^2
+$$
+
+eventually on this neighborhood. The last step uses
+$\log(n+2)^{2m}/n\to0$. At a nonzero point the premise eventually
+fails throughout a neighborhood. Compactness combines these neighborhoods
+by finite union of their labels. This proves the implication on the
+entire box for all sufficiently large $n$, with no uniform bound on
+multiplicities across boxes.
+
+**From successful grids to the exact mark.** For $x\in C_k$ with $f(x)=0$,
+round each coordinate down to a vertex $w_n$. On $[a,b]$ the index is
+$\lfloor n(x_{\rm coord}-a)/(b-a)\rfloor$, including index $n$ at $b$.
+Then $|w_n-x|\le (1-2/k+2k)/n$. Differentiability gives
+$n|f(w_n)|^2\to0$. Hence (6) applies along arbitrarily late successful
+levels. One $L$ recurs since $A$ is finite. If $|h_L(x)|>0$, continuity
+would force $\log(n+2)|h_L(w_n)|\to\infty$, contradicting those readings.
+Thus $h_L(x)=0$. Every strip point lies in some $C_k$, so this recovers
+the original complex point and its original strip inequalities.
+
+| Uncompiled module | Role |
+|---|---|
+| [URHWXDedekindGrid.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindGrid.lean) | `Grid.local_power` and `Grid.uniform_of_cover` give the forward estimate. `Grid.Frequent.witness` handles any mesh with the stated distance bound. |
+| [URHWXDedekindBoxes.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindBoxes.lean) | `Grid.boxMesh` constructs the vertices. `grid_iff_cover` and `eventual_grid_iff_cover` handle the two refinement quantifiers. |
+| [URHWXDedekindGridScope.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindGridScope.lean) | `EulerRealization.grids` compares the two routes. `GridScope` tests both the off-strip and finite-set requirements. |
+
+**Checks on the hypotheses.** Keep every literal value on $S$ and set
+the given total functions to zero off $S$. They still cover every
+mark, so they pass the eventual grid test. Those total functions vanish
+near 2 and are nonzero somewhere in $S$. They cannot be holomorphic on
+a connected open set containing both. This separates the grid condition
+from `EulerRealization` on the family signature.
+
+For the finite-set requirement take constants $h_j(z)=1/(j+1)$. The
+moving singleton $\{n\}$ passes everywhere since $\log(n+2)\le n+1$.
+No constant has a zero. The source $f(z)=z-1/2$ on $C_3$ therefore
+defeats every fixed finite list. This check needs no zeta-zero input.
+
+**Selected application.** In [§41.4](https://github.com/randogelist/attack-on-stokes/blob/f1d8795b17b6b3de4e41ac90ebd942c335fe8565/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L6008-L6046)
+use `WX02.selected_grid_h2 t` for `h2` given
+`t : WX02.GridMatches selectedFamilies.hecke`. Use
+`(WX02.selected_grid_h2 t).trans h1` for `hD`. The provider and readout
+applications are `WX02.selected_grid_providers h1 t h3` and
+`WX02.selected_grid_root h1 t h3 h4 h5 h6 h7`. The other inputs are unchanged.
+These modules use exact readings. The perturbation estimate in §34.1
+remains on paper. There is no finite stopping rule for the cofinal test.
+
+**Outstanding WX-02 / WX-I02.** Prove (6) with fixed finite lists of
+actual selected labels at each $(d,k)$, supply the Euler matches of §6,
+or give another same-point construction. The equivalence alone supplies
+no such lists. No native check of the grid source is claimed.
