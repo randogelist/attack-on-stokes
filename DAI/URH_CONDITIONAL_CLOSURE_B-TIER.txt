@@ -4790,6 +4790,7 @@ Required contract:
   C.classField : FiniteHeckeDedekindProduct literalDedekindFamily selectedFamilies.finiteHecke.
 Available composition:
   productOfEuler, faithful residual-product construction, or productOfOddMatches with its complete hypotheses.
+  DAI/URH_WX03_PRELEAN.md derives the cyclic product when each power occurs at its own conductor and gives an exact test for lists with finite-order Hecke labels.
 Dependencies: RI-03, RI-04, RI-05
 Remaining gap:
   The selected containing factors and literal arithmetic identities remain required. Local one-factor cases and the constructor do not cover every selected object automatically.
