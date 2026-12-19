@@ -4,7 +4,7 @@
 
 [Arbitrary shifts](PAHVRPNT_Arbitrary_Shifts.md) · [Multiplicity](PAHVRPNT_Multiplicity.md) · **Subexponential growth** · [RH-type admission](PAHVRPNT_RH_Admission.md)
 
-OZDI asks whether all derivatives of the zeta function at the odd integers $3,5,7,\ldots$, including order zero, are jointly algebraically independent over $\mathbb Q$. Section 1 reduces this question to one scalar growth estimate. Section 3 uses the PAHVRPNT tangent to recover the exact order of a zero. Both are on-paper results. The subexponential upper bound for the full odd-zeta family remains open.
+OZDI asks whether all derivatives of the zeta function at the odd integers $3,5,7,\ldots$, including order zero, are jointly algebraically independent over $\mathbb Q$. Section 1 reduces this question to one scalar growth estimate. A Lean version of the zero-rate equivalence is linked below. Section 3 uses the PAHVRPNT tangent to recover the exact order of a zero. The subexponential upper bound for the full odd-zeta family remains open.
 
 ## 1. One sequence for the entire question
 
@@ -101,4 +101,4 @@ $$
 
 using the univariate polynomial family. Hold $k$ fixed as $N$ increases. Under a common enumeration, the rates can tend to zero as $k\to\infty$ even if every value is algebraic, since finitely many nonzero univariate polynomials have only finitely many roots and the odd-zeta values are distinct.
 
-**Evidence.** The [compiled diagonal criterion](https://github.com/randogelist/attack-on-stokes/blob/69bc57e6bdf6066442c52b7c03d8c6d0ac205e30/secondgen/PreLean/Spine/Admission/PAHVRPNT.lean#L249-L267) motivates the tangent in Section 3. The growth arguments here have no Lean verification. Deriving $G_N=e^{o(N)}$ for all odd-zeta jets would prove OZDI. This note establishes the equivalence only.
+**Evidence.** The [Lean formulation](../secondgen/README.md#subexponential-growth-target) uses a surjective list of nonzero rational polynomials, with zero-based indexing. It proves the zero-rate equivalence for coordinate errors $o(2^{-N})$ and instantiates it using finite Dirichlet sums with noncomputable cutoffs. The [native check](https://github.com/randogelist/test/actions/runs/50416329568/job/155555259821) covers [source `edd2cd7597`](https://github.com/randogelist/attack-on-stokes/commit/edd2cd759772b452ac4e713e8d86a9c81d0cc122). The exact positive rate $1/J$, the Euler estimate in Section 2 and the multiplicity argument in Section 3 remain on paper. The [compiled diagonal criterion](https://github.com/randogelist/attack-on-stokes/blob/69bc57e6bdf6066442c52b7c03d8c6d0ac205e30/secondgen/PreLean/Spine/Admission/PAHVRPNT.lean#L249-L267) motivates the tangent in Section 3. Deriving $G_N=e^{o(N)}$ for all odd-zeta jets would prove OZDI.

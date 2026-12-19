@@ -221,11 +221,11 @@ uses the pinned [AHVRPNT prime-power moments](../LeanCutout/AHVRPNT/03d04eadf1a3
 for the character of conductor one. The original shifted zeta tangent and the
 new prime-power moment tangent have different weights.
 
-[Source `76412ab8fe`](https://github.com/randogelist/attack-on-stokes/commit/76412ab8fe648905a020a6e3a05aa024c136fd00)
-passed the native work check on `leaner-e-01` on 2026-12-19 at 00:01 UTC.
-[Request `secondgen-pahvrpnt-76412ab8fe-e01`](https://github.com/randogelist/test/blob/2bfc4496699743ca14d2d545780831734b83186d/requests/secondgen-pahvrpnt-76412ab8fe-e01.json)
+[Source `edd2cd7597`](https://github.com/randogelist/attack-on-stokes/commit/edd2cd759772b452ac4e713e8d86a9c81d0cc122)
+passed the native work check on `leaner-e-01` on 2026-12-19 at 00:14 UTC.
+[Request `secondgen-pahvrpnt-edd2cd7597-e01`](https://github.com/randogelist/test/blob/bd72227b0a2a9f93115620d7d4de204e652f37e6/requests/secondgen-pahvrpnt-edd2cd7597-e01.json)
 built `secondgen` target `+PreLean.Spine.Admission.PAHVRPNT:leanArts`
-with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50414610319/job/155549443654).
+with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50416329568/job/155555259821).
 The receipt covers this target at that revision.
 
 Write $g_{k,m}=(\partial_{k,m}p)(Z)$ and keep the GP indexing $N=n+1$ from
@@ -243,6 +243,62 @@ The shift puts every provider argument in the half-plane of absolute
 convergence. [`ahvr_euler_pairing`](PreLean/Spine/Admission/PAHVRGerm.lean)
 identifies the same response with the P-pairing of the correction jets
 minus that of the Euler-germ jets. The correction includes the principal pole.
+
+### Subexponential growth target
+
+[`AHVRSubexponentialCriterion`](PreLean/Spine/Admission/PAHVRPNT.lean)
+asks for an upper bound on the **full** corrected response for each
+polynomial relation $p(Z)=0$. Take the variables occurring in $p$ and
+include every lower logarithmic order at each first coordinate. Write
+$d$ for the resulting count and put
+
+$$
+H_p(r)=(2^d+1)^{2r}|M_p(2r)|.
+$$
+
+The [growth condition](PreLean/Spine/Admission/PAHVRGrowth.lean) is
+
+$$
+\boxed{\displaystyle
+\lim_{r\to\infty}\frac{\log(1+H_p(r))}{r}=0.}
+$$
+
+Equivalently, for each $\varepsilon>0$, $H_p(r)\le e^{\varepsilon r}$
+for all sufficiently large $r$. The starting index may depend on $p$
+and $\varepsilon$. The added one makes the logarithm defined at zero.
+
+**Why normalize?** A nonzero gradient already gives decaying raw moments.
+The first surviving prime power $a$ satisfies $a\le 2^d$. After
+normalization, [`ahvr_positive_log_rate`](PreLean/Spine/Admission/PAHVRSubexponential.lean)
+gives the strictly positive limiting rate
+$2\log((2^d+1)/a)$. A zero gradient gives $H_p(r)=0$ for every $r$.
+This dichotomy also makes the weaker requirement of arbitrarily late
+samples at each positive rate equivalent for this family.
+
+**One sequence for all polynomials.** To avoid testing whether a polynomial
+is a relation, enumerate all nonzero rational polynomials $P_1,P_2,\ldots$
+and take approximants $X_N$ with $2^N|X_{i,N}-Z_i|\to0$ for each fixed $i$.
+The [capped maximum](PreLean/Spine/Admission/PAHVREnvelope.lean) is
+
+$$
+G_N=\max\left(1,\max_{1\le j\le N}
+\frac{1}{\max(2^{-\lfloor N/j\rfloor},\,|P_j(X_N)|)}\right).
+$$
+
+The same open target is $G_N=e^{o(N)}$, or $\log(G_N)/N\to 0$. A fixed relation eventually
+reaches its exponential cap. In the absence of relations, the first
+finitely many entries are eventually bounded and the remaining caps
+have arbitrarily small rates. Lean uses zero-based indices and allows
+any surjective enumeration. The [finite Dirichlet sums](PreLean/Spine/Admission/PAHVRFiniteInput.lean)
+give one instance with error below $4^{-N}$. The cutoff and default
+enumeration use noncomputable choices. The [DAI note](../DAI/PAHVRPNT_Subexponential_Growth.md)
+describes a separate Euler approximation.
+
+[`algebraicIndependent_iff_ahvr_subexponential` and `ahvr_subexponential_iff_scalar_growth`](PreLean/Spine/Admission/PAHVRPNT.lean)
+prove that these targets are equivalent to joint algebraic independence
+of the jets over $\mathbb Q$. The required growth bound remains open.
+
+### Detection by shifts
 
 **Positive even shifts suffice.**
 [`ahvr_even_vanishing_iff`](PreLean/Spine/Admission/PAHVRSeparation.lean) proves

@@ -6,6 +6,25 @@ Target: P_NATIVE_IDENTIFIED
 Parent architecture: P_NATIVE_IDENTIFIED -> P_FUNCTIONAL_MANGOLDT_AHVR_COHERENCE -> EFSC
 Status: active B-Tier; no A-Tier claim
 
+## Principal AHVRPNT subexponential growth target, 2026-12-19 UTC
+
+Source edd2cd759772b452ac4e713e8d86a9c81d0cc122 passed
++PreLean.Spine.Admission.PAHVRPNT:leanArts on leaner-e-01.
+https://github.com/randogelist/test/actions/runs/50416329568/job/155555259821
+
+The open AHVRSubexponentialCriterion asks for log(1+H_p(r))/r -> 0
+for every polynomial relation. Here H_p(r) = (2^d+1)^(2r) |M_p(2r)|
+and d counts the variables after completing lower orders. A nonzero
+gradient gives a strictly positive logarithmic rate determined by
+the first surviving prime power. An arbitrarily late upper bound
+exp(epsilon*r) for each positive epsilon also suffices.
+
+Equivalently, the single capped sequence G_N in secondgen/README.md
+must satisfy log(G_N)/N -> 0. Lean proves the equivalence for all
+surjective lists of nonzero rational polynomials and coordinate errors
+o(2^(-N)). The default finite Dirichlet cutoffs are noncomputable.
+The growth bound and numerical algebraic independence remain open.
+
 ## Principal AHVRPNT one-prime reconstruction, 2026-12-19 UTC
 
 Source 76412ab8fe648905a020a6e3a05aa024c136fd00 passed
