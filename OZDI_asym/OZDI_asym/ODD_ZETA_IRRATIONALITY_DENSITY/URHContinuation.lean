@@ -37,7 +37,7 @@ private theorem punctured_preconnected :
       (Or.inl (Or.inr (by norm_num [B]))) (by norm_num [D]) hABC hD
   have heq : {z : ℂ | z.re < 5 / 4} ∩ ({1} : Set ℂ)ᶜ = A ∪ B ∪ C ∪ D := by
     ext z
-    simp only [A, B, C, D, mem_inter_iff, mem_setOf_eq, mem_compl_iff,
+    simp only [A, B, C, D, mem_inter_iff, mem_ofPred_eq, mem_compl_iff,
       mem_singleton_iff, mem_union, Complex.ext_iff, Complex.one_re, Complex.one_im]
     constructor
     · rintro ⟨hl, hn⟩

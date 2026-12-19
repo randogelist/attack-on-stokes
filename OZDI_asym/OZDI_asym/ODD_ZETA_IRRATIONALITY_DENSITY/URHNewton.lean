@@ -38,7 +38,6 @@ theorem basis_diff (k : ℕ) : Differentiable ℂ (fun z => basis z k) := by
     simp only [basis_zero]
     exact differentiable_const _
   | succ k ih =>
-    change Differentiable ℂ (fun z => basis z (k + 1))
     simp only [basis_succ]
     exact (ih.mul (differentiable_id.add (differentiable_const (k : ℂ)))).div_const _
 
@@ -75,7 +74,7 @@ private theorem finite_majorant (z : ℂ) {x : ℝ} (hx : 0 < x) (N : ℕ) :
     let V := {w : ℂ | ‖basis w (n + 1)‖ < ‖basis z (n + 1)‖ + 1}
     have hV : IsOpen V :=
       isOpen_lt (basis_diff (n + 1)).continuous.norm continuous_const
-    have hzV : z ∈ V := lt_add_one _
+    have hzV : z ∈ V := lt_add_of_pos_right ‖basis z (n+1)‖ (show (0:ℝ) < 1 from zero_lt_one)
     refine ⟨max C D, hC.trans (le_max_left _ _), U ∩ V, hU.inter hV, ⟨hz, hzV⟩, ?_⟩
     intro k hk w hw
     rcases eq_or_lt_of_le hk with rfl | hk'
