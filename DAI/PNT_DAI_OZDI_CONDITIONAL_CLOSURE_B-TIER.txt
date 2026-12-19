@@ -6294,3 +6294,80 @@ WX-PNT-DAI-03 retains the PrimeRowsIndependent source reconciliation
 and native evidence obligation. No new Lean or CI evidence is claimed.
 
 Remaining WX endpoints: 3
+
+71. PAHVRPNT SINGLE CENTERED READING AND ABSOLUTE SUMMABILITY
+================================================================================
+
+19 December 2026 | B-Tier | WX-PNT-DAI-01
+Proofs and receipts: DAI/PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt, §10
+Standalone source candidate: DAI/PAHVRPNT_TaylorBridge.lean
+
+71.1 Result and dependency index
+
+The finite reading below detects the same regular relations as §70.
+For every fixed lambda in [9/4,36/5), including 9/4 and 4,
+
+  OZDI iff for every rational polynomial P of finite support,
+    sum_N |R_N(P)| < infinity implies
+    sum_N lambda^N |R_N(P)| < infinity.
+
+The equivalence is proved on paper. The universal implication remains
+open. Neither RH nor CX_BR is needed for this equivalence.
+
+BX-GTR-09  Finite product rule and comparison with paired readings.
+BX-GTR-10  First prime power, rate gap and agreement with §70.
+BX-GTR-11  Pointwise trace criterion. Rational return uses a BR schedule.
+BX-GTR-12  Summable comparison errors and the interval of weights.
+Dependencies and proofs are in companion §§10.2–10.7.
+
+71.2 One reading at a common cutoff
+
+Write X_N=z_(2^N) for the ordinary jet sums through 4^N. Use the same
+X_N for all partials and put
+
+  b_N(P) = sum_(2<=n<=N) Lambda(n) n^(-3) (1+n^(-2))^N
+            * sum_(k,m) partial_(k,m)P(X_N) n^(-2k) (-log n)^m,
+  C_N = 8*4^N (X_(N,0)-1)-1,           R_N(P) = b_N(C_N P).
+
+Here X_(N,0) in C_N is a formal variable. The centered product uses
+one value index N. Its finite product rule retains both terms,
+
+  R_N(P) = C_N(X_N) b_N(P) + P(X_N) b_N(C_N).
+
+Let B_N(P) denote the infinite response with the exact gradient.
+For every fixed P, b_N(P)-B_N(P) is absolutely summable in N.
+For a relation the same holds for
+  (9/4)^N R_N(P) - (8/27) B_N(P).
+Companion §10.7 proves both estimates by summing the truncation
+errors and comparing the central factors before taking the limit.
+
+For P != 0, the resulting root rates separate the cases.
+
+  h=0     |R_N|^(1/N) -> 5/4.
+  h=1     |R_N|^(1/N) -> (4/9)(1+q^(-2)), with q the first
+          prime power having nonzero gradient coefficient.
+  h>=2    limsup |R_N|^(1/N) <= 5/36.
+
+Thus the unweighted series converges exactly for relations. In that
+case the weighted series diverges exactly at order one. A nonzero
+relation of least total degree has order one by differentiation.
+This proves §71.1. Equivalently, every P must have arbitrarily large
+N with |R_N|>1 or |R_N|<=(4/9)^N. A single such stage is inconclusive.
+
+71.3 Evidence and scope
+
+Companion §10.1 indexes eleven successful builds on 19 December 2026
+of +PreLean.Spine.Admission.PAHVRPNT:leanArts in secondgen. The
+paired expansion at 890e75c678 and the explicit second-atom example
+at a4f8c9c8eb have separate source-bound native receipts. Each receipt
+applies only to its own revision. The ten public theorem declarations
+in the standalone DAI candidate remain uncompiled. The weight interval
+and summable comparisons are B-Tier deductions outside those builds.
+
+WX-PNT-DAI-01 remains the independent proof of admission, equivalently
+the universal weighted implication above for one permitted lambda.
+WX-PNT-DAI-02 retains the AHVRPrimeMoments consumer adapter obligation.
+WX-PNT-DAI-03 retains the PrimeRowsIndependent source reconciliation
+and native evidence obligation. The companion counts WX-01 only.
+
+Remaining WX endpoints: 3
