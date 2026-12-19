@@ -1,0 +1,187 @@
+URH   /   WX-06 and WX-I06   /   Grand PreLean prefix
+======================================================
+
+Status    Prepared Lean source. Both supplier tasks remain open.
+Scope     Revision 4 of DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, §§27–31
+Register  7a248894a0f8f9510a6cdbe0f7adc6efd41dff05
+WX-04     f57c96ae7f8fc21119781e9c776a0c511d9eca27
+Source    OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
+Namespace Secondgen.Admission.OddURH.WX06
+
+The task in DAI/URH_WX_TASKS/WX-06_Grand_Sparse_Bound.txt concerns
+the original readouts. Revision 4 calls that profile R_READOUT and
+uses R_IMAGE as its active route. The two routes below use exactly
+TheEndOfRH.RHAxioms.selectedFamilies. The standing RHAX00_FAMILY_DATA
+selects data. It supplies neither an identification nor an estimate.
+
+DAI/URH_WX06_PRELEAN.md gives the finite polynomial test and a
+separate proof on paper of the moving-cutoff limit. That limit and
+the analytic normalization in section 5 are outside the Lean prefix.
+
+Which statement to use
+----------------------
+
+WX-06  Retained R_READOUT, H-06
+
+  ∀ g, ∀ J : ℕ, ∃ j ≥ J, bG g j * (fG g j - aG g j) ≤ 1
+
+Use selected_grand_sparse for a mixture of methods. For image data
+alone use GrandImage.budget with the WX-04 readouts. These proofs use
+the actual sequences of h4. Each object has its own successful anchors.
+selected_root_with_wx06 supplies exactly h6 to selected_b_tier_root
+and leaves h1–h5 and h7 explicit.
+
+WX-I06  Active R_IMAGE
+
+  G : GrandImage
+
+The fields are an arithmetic model S, a subset I of S.Datum, the selected
+Grand right-zero maps into I, PrimeCayleyContinuationInputs S and the
+cofinal-radius bounds on residualImage S I. Use G.no_right directly.
+G.line needs the same-object reflection rhoG from WX-I04. The direct
+root selected_urh_with_grand_image needs no AxisReadout. It applies
+selected_urh_of_images with BX-13 on both sectors, the three downward
+providers, both reflections and the separate motivic package WX-I07.
+The construction gives a sufficient path to H-06 once h4 is available.
+No converse from H-06 to an arithmetic model is inferred.
+
+Building the Grand image
+------------------------
+
+1. Supply S and P : PrimeCayleyContinuationInputs S. P has a prime
+   Laguerre identity, an absolute prime moment and a holomorphic Cayley
+   continuation. Use P.exponentialTail and P.taylorObstruction.
+   A candidate must realize the selected family independently of URH.
+
+2. Give the forward map from each marked Grand point with Re s > 1/2
+   to some model zero t in the right half of the open strip. RightImage
+   permits a different point. The Hecke-to-Grand map runs the wrong way.
+
+   With an actual encoding preserving the point, GrandImage.of_range
+   takes I = Set.range encode. The energy proof is indexed by g. For
+   d in the residual range, substitute d = encode g. No inverse or
+   injectivity argument is needed. A ReverseHistoricalFamilyCoverage
+   for this very family would supply encode and preserveZero. Only the
+   right-hand part of preserveZero is needed here.
+
+   Alternatively use GrandImage.of_diskMatch. Supply an analytic H on
+   the open unit disk for each g and the local identity near w = 0
+
+       cayleyRegularized S (encode g) w = H w.
+
+   For each marked right-hand s show Re s < 1, the pole factor at s is
+   nonzero, and H((s-3)/(s+2)) = 0. The continuation agrees with H near
+   zero by centerGerm. Analytic uniqueness gives equality on the disk.
+   The inverse Cayley point w lies in the disk and primeCayley w = s.
+   Apply stripAgreement there. Cancelling the nonzero pole factor gives
+   S.standardL (encode g) s = 0. No value at a removed pole is used.
+
+3. Restrict the raw image by BX-13. Write
+
+       Clear(d) = RegularRight (S.standardL d) ∧ AfterRemoval (S.standardL d)
+       I*       = {d ∈ I | ¬ Clear(d)}.
+
+   A transferred zero is in the open strip and hence away from 1.
+   AfterRemoval.right with RegularRight would contradict that zero.
+   Thus the same d,t witness the transfer into I*. This proves the
+   negation for a transferred witness. Lack of a certificate alone
+   cannot establish ¬ Clear(d).
+
+4. For d in I* use c = finitePrimeLaguerre S d and r_m = 1 + 1/(m+1).
+   With n ≥ 2 the statistic is
+
+       E(c,m,n) = (1/log n) Σ_{j=1}^n (1/j) Σ_{k<j} ‖c_k / r_m^k‖².
+
+   The exact revision 4 field is RadiusBounds radius c. An equivalent
+   input, SparseEnergy c, allows arbitrarily large successful m only.
+
+       ∀ M, ∃ m ≥ M, ∃ C : ℝ, ∀ N, ∃ n ≥ N, E(c,m,n) ≤ C.
+
+   C can depend on d,m and must be fixed before N. For each b > 1 take
+   i with r_i ≤ b, then a successful m ≥ i. By coefficient_of_cofinal,
+
+       ‖c_k‖ ≤ √C r_m^k ≤ √C b^k   for every k.
+
+   This gives Subexponential and hence LogEnergy by the existing weighted
+   L² equivalences. The reverse implication specializes LogEnergy at r_M.
+   imageEstimate_iff_radiusBounds recovers the exact field. No bound on
+   the spacing of m is needed because n still ranges independently. This
+   argument does not address the separate dyadic diagonal of BX-11.
+
+5. To reuse an estimate, prove equality of two regularized Cayley germs
+   near zero. logarithmicTaylor_congr_germ gives equal Taylor coefficients.
+   ExponentialTail on each model gives a bounded difference between its
+   own Taylor and finite prime coefficients. Subexponential growth is
+   invariant under those differences. Apply sparseEnergy_iff_of_germ,
+   or imageEstimate_of_representatives to a cover of I* by such matches.
+   Actual germ matches and bounds on the chosen representatives remain
+   necessary for this method. Prefix lengths need never be synchronized.
+
+Alternatives using WX-04
+------------------------
+
+Fix g and write B = bG g, R = fG g, A = aG g, D_j = B_j (R_j - A_j).
+For L_n = logAverage (j ↦ B_j (D_j - 1)) n, the signed test is
+
+    ∀ η > 0, ∀ N, ∃ n ≥ max N 2, L_n ≤ η.
+
+selected_grand_iff_meanTest identifies the tests for all g with H-06
+under h4 alone. On the line, support and the gap identity give R_j = A_j.
+The signed summand is -B_j, so L_n tends to minus infinity. An off-line
+mark gives eventual excess above a fixed ε > 0 and hence eventually
+L_n > ε/2. This rules out the test. AxisReadout.iff_sparse supplies
+the exact anchor inequality.
+
+budget_of_comparison accepts L_n ≤ V_n + e_n, V_n ≤ c + η and
+e_n ≤ δ + η at the same arbitrarily late n whenever c + δ ≤ 0.
+Use half the requested tolerance. budget_of_vanishing_mean_error
+and budget_of_reciprocal_error give separate sufficient estimates.
+A bound D_j ≤ 1 + o(1) alone loses the reciprocal scale.
+
+For a matched character, use an entire F receiving the centered marks
+and a germ c times the shifted AHVR character completion with c ≠ 0.
+Analytic uniqueness and completion_ne_zero_right exclude right marks.
+characterGerm_of_xi handles a matched principal XiGerm. Signed products
+enter through removal_of_signed and AfterRemoval.right. Each requires
+an actual zero reading. CasesFor allows a different branch for each
+object with a common auxiliary model for its image branch. This covers
+a portion of BX-14. It leaves the general factor branch separate.
+
+Failure diagnostic
+------------------
+
+Under h4, the classification and the continuation package, selected_failure
+says failure of H-06 forces one failing g and one d ∈ I* with a right
+strip zero. For that same d there exists M such that for every m ≥ M
+and every fixed C, eventually in n one has E(c,m,n) > C. Indeed a
+successful sparse test would bound Taylor growth and exclude this zero.
+Negate the sparse quantifiers to obtain the stated divergence. This
+direction assumes no energy estimate. It is not a proof of cancellation.
+
+Source order and verification
+-----------------------------
+
+  1  URHWX06Mean       signed test and one-sided comparison
+  2  URHWX06Image      BX-13 restriction, radii, failure witness
+  3  URHWX06Cases      character, removal, mean and image methods
+  4  URHWX06Grand      selected h6, equivalence and failure theorem
+  5  URHWXI06Transfer  disk matching and reuse of arithmetic estimates
+  6  URHWXI06Grand     active package, constructors and selected root
+  7  URHWX06Check      retained root, type probes and axiom probes
+
+Stages 3–4 and 5–6 branch from stage 2. Stage 7 imports both branches.
+The existing package glob covers all seven files. No target defaults
+or worker requests change. The future scoped target in OZDI_asym is
+
+  +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX06Check:leanArts
+
+Static checks covered local import order, retained argument text, h6,
+and probe coverage for 32 theorems and two package constructors. The
+16 #check and 34 #print axioms commands are unexecuted. Before claiming
+a Lean result, record the exact revision, native exit status, receipt,
+types and axiom reports. Check explicit arguments independently.
+
+The next mathematical deliverable is an actual selected Grand model
+and transfer, its continuation data and the residual estimate, or an
+independent objectwise proof for the retained readouts. No particular
+selected object is certified here. The seven active rows remain open.

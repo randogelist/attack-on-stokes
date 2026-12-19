@@ -945,6 +945,7 @@ Direct source index:
   AX-26..AX-31; P-03..P-06.
 Current gap:
   The nonnegative defect representation supplies the opposite lower bound. The required upper estimate is still unproved for the selected Grand family.
+  DAI/URH_WX06_PRELEAN.md derives two equivalent finite tests from the WX-04 completion hypotheses. The scaled comparison and the polynomial root count both tend to the off-axis multiplicity. An independent upper bound for the selected objects is still required.
 WX -> BX exit criterion:
   Complete paper derivation of the exact bound at unbounded anchors, or a proved sufficient quantitative estimate. Under AxisReadout alone, O(1/B), liminf <=1, or 1+o(1) alone is insufficient. AXL-09/12 supply reciprocal-error and signed-mean alternatives; DL-09 has stronger reflected-pair variants.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
@@ -4835,6 +4836,7 @@ Required contract:
   An actual model S, raw image I_G, all selected Grand RightImage transfers, gp : PrimeCayleyContinuationInputs S, and RadiusBounds r (finitePrimeLaguerre S d) for every d in I_G_star.
 Available composition:
   The fixed r(m)=1+1/(m+1); residual-image restriction BX-13; BX-11 dyadic conversion as a paper alternative.
+  DAI/URH_WX06_PRELEAN.md section 5 connects the tests to model energy under a nonvanishing analytic normalization. DAI/URH_WX06_PRELEAN_PREFIX.txt indexes uncompiled Lean source for the BX-13 restriction, Cayley transfer, representative estimates and both conditional roots.
 Dependencies: RI-01, RI-02, RI-07, RI-08
 Remaining gap:
   Model realization, Grand-to-model transfer, the analytic package and actual residual-image energy estimates remain explicit fields. The Hecke-to-Grand cover cannot be reversed to supply this transfer.

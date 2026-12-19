@@ -1,9 +1,26 @@
 URH   /   WX-06   /   Grand sparse scaled-gap upper bound
-OPEN   ·   H-06   ·   Revision 3 of the conditional closure register
+OPEN   ·   H-06   ·   R_READOUT, retained in revision 4
 
 Prove the upper bound at arbitrarily large anchors for each selected
 Grand object. A different sequence of successful anchors is allowed
 for every object.
+
+Pre-Lean result
+---------------
+
+Under the WX-04 completion and mark hypotheses, a finite scaled gap
+and a count of roots of the same prime-power polynomial both converge
+to the total off-axis multiplicity. A bound of one at arbitrarily
+large cutoffs for either test suffices. Section 5 gives the link to
+WX-I06 under additional Cayley and normalization matches.
+
+The independent bound and actual selected data remain open.
+The paper proof in sections 2–4 has no Lean verification. The separate
+PreLean source prepares the conditional roots, transfer and energy
+reductions. No new native receipt is claimed.
+
+https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX06_PRELEAN.md
+https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX06_PRELEAN_PREFIX.txt
 
 Exact Lean goal
 ---------------
@@ -98,7 +115,7 @@ Lean namespace  Secondgen.Admission.OddURH
   URHBTier.lean  L52  selected_b_tier_root
 
 Register entry
-https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L893
+https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L930-L948
 
 First Lean reference
 https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXResidual.lean#L104
