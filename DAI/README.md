@@ -6,6 +6,7 @@
 |---|---|
 | [One-page argument](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6403-L6435) | Why the ordinary, Mangoldt and growth criteria detect the same obstruction |
 | [Finite nonvanishing test](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6436-L6494) | An explicit error bound that can settle one polynomial at one stage |
+| [Density of shifted jets](OZDI_SHIFTED_JET_DENSITY_B-TIER.txt) | Cofinite avoidance for fixed families, growing batches and Zariski density along every infinite subsequence |
 | [Conditional Lean result](PNT_DAI_OZDI_PRELEAN_PREFIX.txt#L532-L590) | Exactly which hypotheses the verified implication takes |
 | [Native work receipts](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt#L540-L628) | Source revisions and job identifiers for the principal AHVRPNT module |
 
@@ -58,6 +59,7 @@ The last result gives one sufficient stage per good shift for the entire tested 
 
 ## Lean evidence and source boundaries
 
+- [Shifted jets, §§5–6](OZDI_SHIFTED_JET_DENSITY_B-TIER.txt) records both [OZDI_asym builds](../OZDI_asym/README.md) at **d32b4db2a5** and assesses A-Tier readiness by result. The [height-controlled theorem, §7](OZDI_asym_B-TIER.txt) has a separate paper proof.
 - [Historical conditional receiver](PNT_DAI_OZDI_PRELEAN_PREFIX.txt#L532-L590) at **2561c482e6** takes annihilation, reconstruction, summability and prime-row independence explicitly. Its pass applies to that prefix.
 - [Principal AHVRPNT](https://github.com/randogelist/attack-on-stokes/blob/a4f8c9c8eb8955ba45bf17e37a307bed1b13e839/secondgen/PreLean/Spine/Admission/PAHVRPNT.lean) has **17 matched successful source revisions** in the [receipt table](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt#L540). These include the [paired readings](https://github.com/randogelist/attack-on-stokes/blob/a4f8c9c8eb8955ba45bf17e37a307bed1b13e839/secondgen/PreLean/Spine/Admission/PAHVRBRExamples.lean). The rank and schedule consequences retain CX_BR, the infinite rational rank of $1,\zeta(3),\zeta(5),\ldots$.
 - [Current secondgen source](../secondgen/PreLean/Spine/Admission/PAHVRPNT.lean) can advance beyond a receipt. The [coefficient extraction source](../secondgen/PreLean/Spine/Admission/PAHVRBRExtraction.lean) and [standalone Taylor candidate](PAHVRPNT_TaylorBridge.lean) lie outside the listed builds. The [secondgen register](../secondgen/P_NATIVE_IDENTIFIED_B-TIER.txt) tracks its own evidence.

@@ -196,5 +196,36 @@ WX-PNT-DAI-01 remains open.
 B-Tier status covers (1), the exceptional count and their finite
 certificate above. No Lean compilation or native receipt is claimed.
 
+7. A-Tierness and scope of evidence
+===================================
+
+The restricted result is ready for A-Tier review on paper. Its strength
+is uniformity over a changing set of tests. Once I,D are fixed, the same
+c,A,C work in every interval. A bad shift can have its own witness P.
+The proof bounds the number of such shifts without fixing P in advance.
+
+The following four BX results give the proof route and the corresponding
+steps still to formalize in Lean.
+
+  BX-OZDI-ASYM-01   Prove the span of the prime products in §2 and
+                    extract the uniform positive lower bound beta.
+  BX-OZDI-ASYM-02   For changing integer rows, prove the determinant
+                    root count and the common row-space conclusion in §3.
+  BX-OZDI-ASYM-03   Verify the minor and tail estimates with the stated
+                    c,A in §4 and count the exceptional shifts. Dividing
+                    by L gives a uniform bound C log(2+L)/L tending to 0.
+  BX-DAI-UNIFY-02   Apply BX-DAI-UNIFY-01, the error bound (72.1) in
+                    parent §72.3, to verify the single stage N(r) in §5.
+
+The two native work passes in DAI/OZDI_SHIFTED_JET_DENSITY_B-TIER.txt
+§6 cover fixed families and a growing prefix with no prescribed rate.
+They give no lower bound on that rate sufficient to reach H(P)<=exp(cr)
+at shift r. The height bound and common stage therefore require separate
+Lean proofs and native checks.
+
+The zero count below concerns only the paper proof for fixed I,D.
+No AX promotion or final certification is claimed. The parent retains
+WX-PNT-DAI-01 through WX-PNT-DAI-03.
+
 A-Tierability ready
 Remaining WX endpoints: 0

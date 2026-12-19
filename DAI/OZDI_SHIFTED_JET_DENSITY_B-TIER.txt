@@ -1,0 +1,172 @@
+ODD-ZETA VALUES AND DERIVATIVES AT DENSITY-ONE SETS OF SHIFTS
+DAI | B-Tier | 19 December 2026 | main
+Parent   DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt, §72
+Related  DAI/OZDI_asym_B-TIER.txt, varying integer tests of bounded height
+
+Every fixed nonzero polynomial in odd-zeta values and derivatives vanishes
+at only finitely many common shifts. For each fixed finite family, one
+finite exceptional set works for all its nonzero members. Every infinite
+subsequence of the shifted jets is Zariski dense in each finite projection.
+
+1. The fixed-family theorem
+===========================
+
+Write N for the nonnegative integers and C for the complex numbers. For
+k,m,r in N put
+
+  Z_(k,m)(r) = zeta^(m)(2k + 2r + 3),       delta(r) = (r+1)^(-2r).
+
+Here m is the order of differentiation in the complex argument of zeta,
+with m=0 giving the value itself. The integer r translates every
+coordinate together. A test P is a polynomial over C in the variables
+X_(k,m). Each P involves only finitely many variables. Its coefficients
+are fixed before r varies.
+
+For every finite family S of tests there is an integer R(S) such that
+
+  r >= R(S), P in S, P != 0  ==>  |P(Z(r))| > delta(r).             (1)
+
+Let E_S consist of the positive shifts where at least one nonzero member
+of S fails the strict inequality in (1). The same R(S) satisfies
+
+  # {r in E_S | u < r <= u+L} <= R(S)       for all u,L in N.        (2)
+
+The count is of shifts. Several failures at one shift count once.
+Secondgen.Admission.OZDI_asym proves (1) and (2) together.
+
+2. Why a fixed test eventually clears the margin
+================================================
+
+At the positive integer n the coordinate (k,m) has coefficient
+
+  f_(k,m)(n) = n^(-2k-3) (-log n)^m,       with 0^0 = 1.
+
+Evaluate P on these arithmetic functions using Dirichlet convolution
+for multiplication. Write a_P(n) for the resulting coefficients. The
+constant 1 is represented by the unit mass at n=1. The Lean proof gives
+
+  P(Z(r)) = sum_(n>=1) a_P(n) n^(-2r),      sum_(n>=1) |a_P(n)| < infinity.
+
+The coordinate rows restricted to the primes are linearly independent
+over C. The prime-coefficient criterion gives algebraic independence in
+the convolution algebra. Thus P != 0 has a least q>=1 with a_P(q) != 0.
+The leading-term limit is
+
+  q^(2r) P(Z(r))  -->  a_P(q) != 0.                                  (3)
+
+Indeed the remaining terms have ratios (q/n)^(2r) tending to zero and
+are dominated by the summable absolute coefficients. Meanwhile
+q^(2r) delta(r) = (q/(r+1))^(2r) tends to zero. This proves eventual
+strict separation for P. Intersect the finitely many tails for S.
+
+In OZDI_asym/OZDI_asym/Spine/, Series.lean supplies moment_hasSum and
+coefficients_summable, Prime.lean supplies prime_rows and jetAF_independent,
+Leading.lean supplies leading and eventual_margin, and Windows.lean
+supplies tail_and_windows. The Lean index for integer q is q-1.
+
+For an example with a derivative, take P = X_(0,0) X_(0,1) - X_(1,1).
+At 1 its coefficient is zero. At 2 convolution gives
+1*(-log(2)/8) + (1/8)*0 - (-log(2)/32) = -3 log(2)/32.
+Consequently, with s=2r+3, (3) gives
+
+  4^r [zeta(s) zeta'(s) - zeta'(s+2)]  -->  -3 log(2)/32.
+
+3. Density and algebraic consequences
+======================================
+
+Uniform density one. For L>=1 divide (2) by L and take the supremum
+over u. The exceptional fraction is at most R(S)/L, which tends to zero.
+Thus E_S has upper Banach density zero. The good shifts are cofinite.
+
+Zariski density. Fix a finite set I of distinct coordinates and any
+infinite set A of shifts. If {Z_I(r) | r in A} lay in a proper Zariski
+closed subset of C^I, a nonzero polynomial on C^I would vanish there.
+Regard it as a polynomial in the full coordinate set. Equation (1) for
+that singleton contradicts the unboundedness of A. In fact each proper
+closed subset is visited at only finitely many shifts.
+
+Independence of sequences. Identify two complex sequences on A when
+they agree outside a finite subset. In this quotient algebra the
+sequences r |-> Z_(k,m)(r) are algebraically independent over the
+constant sequences C. A polynomial relation would make a nonzero
+fixed test zero at all but finitely many r in A, contradicting (1).
+
+The order of the quantifiers matters. For a chosen r_0 the complex
+polynomial X_(0,0) - zeta(2r_0+3) vanishes at r_0. Its constant term
+depends on the chosen shift. This explains why independence over C
+holds for the sequences and cannot hold for a single numerical tuple.
+
+4. A growing collection of simultaneous tests
+==============================================
+
+For any sequence S_0,S_1,... of finite batches, possibly nonnested,
+Secondgen.Admission.OZDI_asym_growing gives a nondecreasing function
+d from N to N with d(r) tending to infinity and
+
+  for every r and every j < d(r), all nonzero P in S_j satisfy
+  |P(Z(r))| > delta(r).                                                (4)
+
+Choose t_n so all batches through n pass for every r >= t_n. Take
+d(r) to be the maximum of 0 and the numbers n+1 with n<r and t_n<=r.
+Eligibility persists and every n eventually qualifies. This construction
+gives no prescribed growth rate.
+
+For example, enumerate the nonzero rational polynomials in singleton
+batches. At shift r the first d(r) tests pass. Each fixed test eventually
+stays in the passing prefix. A new relation could still occur beyond
+that prefix at each r. Neither (1) nor (4) gives a density-one set of
+shifts where all rational polynomial relations are excluded at once.
+The numerical OZDI problem at r=0 remains open.
+
+5. A-Tierness and scope of evidence
+====================================
+
+For each fixed test, (3) identifies the first nonzero coefficient and
+the exact exponential scale of the value. For a finite family, (1)
+supplies a common margin independent of the family. Only the cutoff
+depends on the tests. This gives (2) even for windows whose starting
+points vary with their lengths. Growth extends the margin to a number
+of batches tending to infinity.
+
+  Fixed families (1)-(2)   ID-CLOSED in Lean, native work pass.
+  Leading term (3)         Lean theorem in the core dependency chain.
+  Growing batches (4)      ID-CLOSED in Lean, separate native work pass.
+  Density one              BX by dividing (2) by the interval length.
+  Zariski density          BX by applying (1) to a defining polynomial.
+  Sequence independence    BX by applying (1) modulo eventual equality.
+  Derivative example       BX by computing the first term in (3).
+
+For separate Lean receipts the four BX deductions still need their
+own formal statements and proofs.
+
+The statements use the fixed arithmetic functions, prime-row separation
+and absolute convergence. They require no RH, CX_BR or P-admission input.
+The local results are ready for A-Tier review. The receipts establish
+native work passes only. No independent kernel audit, final certification,
+database admission or AX promotion is claimed.
+
+The exponential-height box and O(log(2+L)) exceptional count in
+DAI/OZDI_asym_B-TIER.txt are separate paper results. The two jobs below
+do not establish them. The parent retains WX-PNT-DAI-01 through -03.
+The prime-row proof here concerns the convolution algebra in §2.
+WX-PNT-DAI-03 requires a separate match to the parent's Lean interface.
+
+6. Reproducible source and receipts
+====================================
+
+Package OZDI_asym, Lean 4.33.0, leaner-e-02, 2026-12-19.
+Both jobs completed on attempt 1 with compiler exit code 0.
+https://github.com/randogelist/attack-on-stokes/tree/d32b4db2a58ec504291d0f4a971e66629c16db1a/OZDI_asym
+
++OZDI_asym.main:leanArts   02:08:19 UTC
+https://github.com/randogelist/test/blob/02a0ee7f846dcad9494638288762fd9b62e08ede/requests/ozdi-asym-d32b4db2a5-e02.json
+https://github.com/randogelist/test/actions/runs/50429555849/job/155599406031
+
++OZDI_asym.Growth:leanArts   02:11:52 UTC
+https://github.com/randogelist/test/blob/cd3e50c678f9dcbf0a1068ad6941813c6c1aba4a/requests/ozdi-asym-growth-d32b4db2a5-e02.json
+https://github.com/randogelist/test/actions/runs/50429940838/job/155600717531
+
+The count below covers only the shifted-test results in this note.
+
+A-Tierability ready
+Remaining WX endpoints: 0
