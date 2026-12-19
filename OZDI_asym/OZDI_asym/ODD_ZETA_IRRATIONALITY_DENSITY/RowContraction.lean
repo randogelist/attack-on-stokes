@@ -31,6 +31,7 @@ theorem rowWeight_nonneg (k j : ℕ) : 0 ≤ rowWeight k j := by
 
 theorem rowWeight_hasSum (k : ℕ) :
     HasSum (rowWeight k) (1 + 1 / (3 : ℝ) ^ (2 * k + 3)) := by
+  change HasSum (fun j => rowWeight k j) _
   simpa only [rowWeight, mul_one, one_pow, div_one,
     show (2 : ℝ) - 1 = 1 by norm_num, show (2 : ℝ) + 1 = 3 by norm_num]
     using even_row k 1 le_rfl
@@ -57,7 +58,7 @@ theorem D_difference_bound {v w : ℕ → ℝ} {B : ℝ}
     exact mul_le_mul_of_nonneg_left (hb j) (rowWeight_nonneg k j)
   have hs : Summable (fun j => f j - g j) :=
     Summable.of_norm_bounded hg.summable hdom
-  change |(∑' j, f j) - ∑' j, g j| ≤ _
+  change |(∑' j, f j) - (∑' j, g j)| ≤ _
   by_cases hf : Summable f
   · have hw : Summable g := by simpa only [sub_sub_cancel] using hf.sub hs
     rw [← Real.norm_eq_abs]
@@ -75,16 +76,16 @@ theorem P_contraction {v w : ℕ → ℝ} {B : ℝ}
     |P v k - P w k| ≤ (139 / 216 : ℝ) * B := by
   have hB : 0 ≤ B := (abs_nonneg _).trans (hb 0)
   have h3 : 1 / (3 : ℝ) ^ (2 * k + 3) ≤ 1 / 27 := by
-    have h := one_div_pow_le_one_div_pow_of_le (by norm_num : (1 : ℝ) ≤ 3)
-      (Nat.le_add_left 3 (2 * k))
-    norm_num at h
-    exact h
+    calc
+      _ ≤ 1 / (3 : ℝ) ^ 3 :=
+        one_div_pow_le_one_div_pow_of_le (by norm_num) (Nat.le_add_left 3 (2 * k))
+      _ ≤ _ := by norm_num
   have h2 : (1 / 2 : ℝ) ^ (2 * k + 2) ≤ 1 / 4 := by
     rw [one_div_pow]
-    have h := one_div_pow_le_one_div_pow_of_le (by norm_num : (1 : ℝ) ≤ 2)
-      (Nat.le_add_left 2 (2 * k))
-    norm_num at h
-    exact h
+    calc
+      _ ≤ 1 / (2 : ℝ) ^ 2 :=
+        one_div_pow_le_one_div_pow_of_le (by norm_num) (Nat.le_add_left 2 (2 * k))
+      _ ≤ _ := by norm_num
   have hD := (D_difference_bound hb k).trans
     (mul_le_mul_of_nonneg_right (add_le_add_right h3 1) hB)
   have hd : |(1 / 2 : ℝ) ^ (2 * k + 2) * (v k - w k)| ≤ (1 / 4 : ℝ) * B := by
@@ -111,6 +112,7 @@ theorem P_fixed_unique {r v w : ℕ → ℝ}
   let M := ⨆ j, d j
   have hm (j : ℕ) : |v j - w j| ≤ M := le_ciSup hbd j
   have hc : M ≤ (139 / 216 : ℝ) * M := by
+    change (⨆ j, d j) ≤ _
     apply ciSup_le
     intro j
     have he : v j - w j = P v j - P w j := by
