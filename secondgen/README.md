@@ -221,11 +221,11 @@ uses the pinned [AHVRPNT prime-power moments](../LeanCutout/AHVRPNT/03d04eadf1a3
 for the character of conductor one. The original shifted zeta tangent and the
 new prime-power moment tangent have different weights.
 
-[Source `101dc39cb0`](https://github.com/randogelist/attack-on-stokes/commit/101dc39cb076e29474ac36a821c4ff9cc1a2cc73)
-passed the native work check on `leaner-e-01` on 2026-12-19 at 01:49 UTC.
-[Request `secondgen-pahvrpnt-101dc39cb0-e01`](https://github.com/randogelist/test/blob/d7686ced6978cd0ca976d18523ef0a501e48d938/requests/secondgen-pahvrpnt-101dc39cb0-e01.json)
+[Source `acbe0a9a91`](https://github.com/randogelist/attack-on-stokes/commit/acbe0a9a91a131acd38704397146eecb0cb5dec4)
+passed the native work check on `leaner-e-01` on 2026-12-19 at 02:04 UTC.
+[Request `secondgen-pahvrpnt-acbe0a9a91-e01`](https://github.com/randogelist/test/blob/2ccb47cef9326dbc1a989e427554f83e722c1942/requests/secondgen-pahvrpnt-acbe0a9a91-e01.json)
 built `secondgen` target `+PreLean.Spine.Admission.PAHVRPNT:leanArts`
-with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50427495026/job/155592645029).
+with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50428994927/job/155597545919).
 The receipt covers this target at that revision.
 
 Write $g_{k,m}=(\partial_{k,m}p)(Z)$ and keep the GP indexing $N=n+1$ from
@@ -705,6 +705,73 @@ The same growing-order conclusion holds for the raw difference on
 a relation. No CX_BR input is required. For $X_{0,0}$ the growing-order
 rate is zero even though the original rate is $\log(5/4)$. Subexponential
 growth for the unfiltered responses of all relations remains open.
+
+### Quantitative decay of the shifted responses
+
+Write $W_p=\sum_{q\ge2}|b_q(p)|$. For the exact response the
+[all-orders estimate](PreLean/Spine/Admission/PAHVRBRExactBound.lean) is
+
+$$
+|L_d B_p(N)|\le
+\frac{W_p}{((d+1)!)^2}\exp\left(\frac{N}{(d+2)^2}\right).
+$$
+
+Indeed $F_d(q)$ vanishes for $2\le q\le d+1$. Every surviving factor
+satisfies $|a_q-a_j|\le j^{-2}$, giving the
+[factorial denominator](PreLean/Spine/Admission/PAHVRBRFactorial.lean).
+For $N\le(d+2)^3$, even the bound $|F_d(q)|\le4^{-d}$ gives
+$|L_d B_p(N)|\le9W_p(3/4)^d$.
+
+**An enlarged arithmetic cutoff.** At stage $N$ keep the same jet input
+$X_N$ and exponent $N$. The [finite reading](PreLean/Spine/Admission/PAHVRBRFast.lean)
+$B_p^{*}(N)$ uses the first $4^N$ integers in the arithmetic sum in
+place of the first $N$. The [absolute Dirichlet series at $s=-1$](PreLean/Spine/Admission/PAHVRBRFastTail.lean)
+controls the omitted tail. Polynomial evaluation at $X_N$ has error
+$o(4^{-N})$, so the full comparison is $B_p^{*}(N)-B_p(N)=o(2^{-N})$.
+
+For all sufficiently large $N$ and every $d$ with $4d\le N\le(d+2)^3$,
+[the finite estimate](PreLean/Spine/Admission/PAHVRBRDecay.lean) is
+
+$$
+|L_d B_p^{*}(N)|\le(1+9W_p)(3/4)^d.
+$$
+
+Consequently, for every fixed polynomial $p$ and integer $k\ge0$,
+
+$$
+\sum_{N\ge0} N^k |L_{d(N)} B_p^{*}(N)|<\infty
+\quad\text{if}\quad 4d(N)\le N\le(d(N)+2)^3\ \text{eventually}.
+$$
+
+The [integer square root](PreLean/Spine/Admission/PAHVRBRCubeSummable.lean)
+is one explicit order. The exact series has the same summability under
+the sole eventual condition $N\le(d(N)+2)^3$.
+
+**The original cutoff.** For a relation $p(Z)=0$, one
+[centered reading](PreLean/Spine/Admission/PAHVRBRSingle.lean) per stage suffices.
+
+$$
+V_p(N)=\frac{D_{p,N}(N)}{(4/9)^N}=\frac8{27}B_p(N)+o(1).
+$$
+
+The diagonal comparison adapts the asymptotic argument in the
+[DAI Taylor bridge](../DAI/PAHVRPNT_TaylorBridge.lean). It gives the
+coefficient and gradient limits for $V_p$ on a relation. The standalone
+DAI file is outside the checked target.
+
+[Shift amplification](PreLean/Spine/Admission/PAHVRBRNoise.lean) is at
+most $2^{d+1}$ times a uniform bound on the input errors. Thus when
+$N\le(d(N)+2)^3$ eventually, the [transfer theorem](PreLean/Spine/Admission/PAHVRBRTransfer.lean)
+gives
+
+$$
+2^{-d(N)} L_{d(N)}U_p(N)\to0.
+$$
+
+This holds for every fixed $p$. For a relation it holds also for $S_p$
+and $V_p$. The factor $2^{-d(N)}$ is part of this conclusion. The
+absolute summability result above uses the exact response or the larger
+cutoff. All these estimates leave the unfiltered growth criterion open.
 
 ### Detection by shifts
 

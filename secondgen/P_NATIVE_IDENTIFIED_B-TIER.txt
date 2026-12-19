@@ -6,6 +6,28 @@ Target: P_NATIVE_IDENTIFIED
 Parent architecture: P_NATIVE_IDENTIFIED -> P_FUNCTIONAL_MANGOLDT_AHVR_COHERENCE -> EFSC
 Status: active B-Tier; no A-Tier claim
 
+## Quantitative shift bounds and a single centered reading, 2026-12-19 UTC
+
+Source acbe0a9a91a131acd38704397146eecb0cb5dec4 passed
++PreLean.Spine.Admission.PAHVRPNT:leanArts on leaner-e-01.
+Request secondgen-pahvrpnt-acbe0a9a91-e01 at scheduler commit 2ccb47cef9326dbc1a989e427554f83e722c1942
+https://github.com/randogelist/test/actions/runs/50428994927/job/155597545919
+
+For the exact binomial sum, order d gives an upper bound equal to the
+total absolute coefficient mass times exp(N/(d+2)^2) / ((d+1)!)^2.
+With the arithmetic cutoff enlarged to 4^N, the finite sum differs
+from the exact one by o(2^(-N)). Whenever 4d <= N <= (d+2)^3 eventually,
+the shifted finite sum is absolutely summable with every polynomial
+weight. The integer square root of N is one such choice.
+
+At the original cutoff the corrected pair satisfies L_d U = o(2^d)
+whenever N <= (d+2)^3 eventually. On a relation this also holds for
+the raw difference and the single diagonal D_(p,N)(N)/(4/9)^N.
+The single diagonal admits coefficient estimation and gradient recovery
+by the same finite shifts. Its comparison proof adapts the asymptotic
+part of DAI/PAHVRPNT_TaylorBridge.lean. The standalone DAI file is
+outside the checked target. No closure or independence claim follows.
+
 ## Consecutive readings and sublinear shift order, 2026-12-19 UTC
 
 Source 101dc39cb076e29474ac36a821c4ff9cc1a2cc73 passed
