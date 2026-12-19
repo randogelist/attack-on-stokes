@@ -33,7 +33,7 @@ private theorem logTerm_bound (z : ℂ) (n j : ℕ) :
     _ ≤ ‖z‖ ^ n / ((j : ℝ) + 1) ^ n := div_le_self (by positivity) hn1
     _ ≤ ‖z‖ ^ n / ((j : ℝ) + 1) ^ 2 :=
       div_le_div_of_nonneg_left (by positivity) (by positivity) (pow_le_pow_right₀ hj hn')
-    _ = _ := by rw [← mul_one_div]
+    _ = _ := div_eq_mul_one_div _ _
 
 private theorem logTerm_summable (z : ℂ) (hz : ‖z‖ < 1 / 2) :
     Summable (Function.uncurry (logTerm z)) := by

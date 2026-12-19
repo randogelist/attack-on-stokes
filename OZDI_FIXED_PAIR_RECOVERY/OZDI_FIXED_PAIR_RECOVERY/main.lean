@@ -1,5 +1,4 @@
-import OZDI_FIXED_PAIR_RECOVERY.Spine.Grid
-import OZDI_FIXED_PAIR_RECOVERY.Spine.Product
+import OZDI_FIXED_PAIR_RECOVERY.Spine.Stabilizer
 
 /-! Numerical endpoints for the two fixed lists of zeta derivatives. -/
 
@@ -33,15 +32,15 @@ theorem pi_sq_mem_tail (k u v : ℕ) (hk : 0 < k) :
   apply σ.injective
   rw [σ.apply_symm_apply, hσ z hz]
 
-/-- Full field computation, with the classical logarithmic coefficient
-identities tracked separately from the unconditional tail invariance. -/
-theorem OZDI_FIXED_PAIR_RECOVERY (k u v : ℕ) (hk : 0 < k) (ht : TaylorInput k) :
+/-- Full numerical field equality for a fixed positive odd point and its reflection. -/
+theorem OZDI_FIXED_PAIR_RECOVERY (k u v : ℕ) (hk : 0 < k) :
     tailField k u v = tailField k 0 1 ∧ tailField k u v = referenceField k :=
-  ⟨tails_eq k u v hk, (tails_eq k u v hk).trans (full_field k hk ht)⟩
+  ⟨tails_eq k u v hk, (tails_eq k u v hk).trans (le_antisymm (full_le_reference k hk)
+    (reference_le_full k hk (pi_sq_mem_tail k 0 1 hk)))⟩
 
-theorem odd_zeta_mem_tail (k u v j : ℕ) (hk : 0 < k) (hj : 0 < j) (ht : TaylorInput k) :
+theorem odd_zeta_mem_tail (k u v j : ℕ) (hk : 0 < k) (hj : 0 < j) :
     riemannZeta (2 * (j : ℂ) + 1) ∈ tailField k u v := by
-  rw [(OZDI_FIXED_PAIR_RECOVERY k u v hk ht).2]
+  rw [(OZDI_FIXED_PAIR_RECOVERY k u v hk).2]
   apply Subfield.subset_closure
   exact Or.inr (Or.inr (Or.inl ⟨j,hj,rfl⟩))
 
