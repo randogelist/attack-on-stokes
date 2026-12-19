@@ -70,8 +70,8 @@ def trivialHeckeSector : StripLFamily where
   nonzero := by
     intro d
     obtain ⟨K, f, nf, D, he⟩ := d.property
-    letI : Field K := f
-    letI : NumberField K := nf
+    let _ : Field K := f
+    let _ : NumberField K := nf
     change ∃ s, InCriticalStrip s ∧ d.val s ≠ 0
     rw [← he]
     exact continuation_nonzero_on_strip D
@@ -89,7 +89,7 @@ theorem trivialSector_euler : HeckeEulerFactorizationSupply trivialHeckeSector :
   intro L
   change LiteralDedekindValue at L
   obtain ⟨K, f, nf, D, he⟩ := L.property
-  refine ⟨K, f, nf, ⟨⟨1, fun _ => L, ⟨0, rfl⟩, ?_⟩⟩⟩⟩
+  refine ⟨K, f, nf, ⟨⟨1, fun _ => L, ⟨0, rfl⟩, ?_⟩⟩⟩
   intro s hs
   rw [Fin.prod_univ_one]
   exact ((congrFun he s).symm.trans (D.euler_agreement s hs)).symm
@@ -170,8 +170,8 @@ def productOfOddMatches (H : StripLFamily)
   apply productOfLiteralFactors
   intro L
   obtain ⟨n,f,hf,hd,K,k,nf,he⟩ := odd L
-  letI : Field K := k
-  letI : NumberField K := nf
+  let _ : Field K := k
+  let _ : NumberField K := nf
   exact ⟨n, f, hf, literal_of_odd_matches (K := K) hd he⟩
 
 #print axioms continuation_nonzero_on_strip

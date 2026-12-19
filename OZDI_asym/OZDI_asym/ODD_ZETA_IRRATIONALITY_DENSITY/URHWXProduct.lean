@@ -40,8 +40,8 @@ def productOfEuler (H : StripLFamily) (hol : HeckePuncturedHolomorphy H)
   apply productOfLiteralFactors
   intro L
   obtain ⟨K, f, nf, ⟨P⟩⟩ := fac L
-  letI : Field K := f
-  letI : NumberField K := nf
+  let _ : Field K := f
+  let _ : NumberField K := nf
   exact ⟨P.count, P.factors, P.contains, (P.continuation hol).toLiteralValue.property⟩
 
 theorem productOfEuler_value (H : StripLFamily) (hol : HeckePuncturedHolomorphy H)
@@ -60,8 +60,8 @@ theorem literalCoverOfTrivialValues {H : StripLFamily} (h : TrivialHeckeValues H
   change LiteralDedekindValue at d
   change InCriticalStrip ρ ∧ d.val ρ = 0 at hz
   obtain ⟨K, f, nf, D, hd⟩ := d.property
-  letI : Field K := f
-  letI : NumberField K := nf
+  let _ : Field K := f
+  let _ : NumberField K := nf
   obtain ⟨L, hL, he⟩ := h K ⟨D⟩
   let T : DedekindContinuation K := ⟨H.value L, hL, he⟩
   refine ⟨L, hz.1, ?_⟩
