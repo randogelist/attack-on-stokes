@@ -74,7 +74,7 @@ theorem det_lower_of_column_denominators (A : Matrix ι ι ℝ) {D : ℕ}
     intro h
     rw [h, Int.cast_zero] at hdet
     exact (mul_ne_zero hp.ne' hA) hdet.symm
-  have hz1 : (1 : ℤ) ≤ |B.det| := Int.one_le_iff_pos.mpr (abs_pos.mpr hn)
+  have hz1 : (1 : ℤ) ≤ |B.det| := by have hpz := abs_pos.mpr hn; omega
   have hr1 : (1 : ℝ) ≤ |(B.det : ℝ)| := by exact_mod_cast hz1
   rw [hdet, abs_mul, abs_of_pos hp] at hr1
   have hpD : (∏ j, (d j : ℝ)) ≤ (D : ℝ) ^ Fintype.card ι := by

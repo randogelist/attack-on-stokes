@@ -147,7 +147,7 @@ theorem point_sum_unique_real (s T : Finset ℕ) (c : ℕ → ℝ)
     exact point_strictAnti.injective (Real.log_injOn_pos
       (Set.mem_Ioi.mpr (hpos i)) (Set.mem_Ioi.mpr (hpos j)) h)
   refine exp_sum_unique s (fun l => Real.log (point l)) c hinj
-    (T.image fun u => (u : ℝ)) ?_ ?_
+    (T.image fun u : ℕ => (u : ℝ)) ?_ ?_
   · rw [Finset.card_image_of_injective T
       (Nat.cast_injective : Function.Injective (fun n : ℕ => (n : ℝ)))]
     exact hcard

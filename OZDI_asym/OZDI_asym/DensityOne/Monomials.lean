@@ -17,14 +17,14 @@ noncomputable section
 namespace Secondgen.Admission.OZDIAsym.DensityOne
 
 def grid (t : ℕ) : Finset Index :=
-  (Finset.range (t + 1)).product (Finset.range (t + 1))
+  (Finset.range (t + 1)) ×ˢ (Finset.range (t + 1))
 
 def letters (t : ℕ) : Finset (Index →₀ ℕ) :=
   insert 0 ((grid t).image fun i => Finsupp.single i 1)
 
 def wordExps (t : ℕ) : ℕ → Finset (Index →₀ ℕ)
   | 0 => {0}
-  | n + 1 => ((wordExps t n).product (letters t)).image fun p => p.1 + p.2
+  | n + 1 => ((wordExps t n) ×ˢ (letters t)).image fun p => p.1 + p.2
 
 def colExps (t : ℕ) : Finset (Index →₀ ℕ) := wordExps t t
 
@@ -116,7 +116,7 @@ theorem coefficients_colExps {P : Test} {t : ℕ}
     _ = _ := by
       rw [map_sum, map_sum]
       refine Finset.sum_congr rfl fun e _ => ?_
-      rw [map_smul] <;> rfl
+      rw [map_smul]; rfl
 
 /-- Numerical labels match the interface used by the coefficient frames. -/
 def monoCols (t : ℕ) : Finset ℕ := (colExps t).image Encodable.encode
@@ -147,7 +147,7 @@ theorem monoRow_repr {P : IntTest} {t : ℕ}
 
 theorem monoRow_int (P : IntTest) (j : ℕ) : ∃ z : ℤ, monoRow P j = (z : ℂ) := by
   refine ⟨P.coeff (monoExp j), ?_⟩
-  rw [monoRow, liftTest, MvPolynomial.coeff_map] <;> rfl
+  rw [monoRow, liftTest, MvPolynomial.coeff_map]; rfl
 
 theorem monoRow_nonzero {P : IntTest} {t : ℕ} (hP : P ≠ 0)
     (hdeg : P.totalDegree ≤ t) (hvars : ∀ i ∈ P.vars, i.1 ≤ t ∧ i.2 ≤ t) :

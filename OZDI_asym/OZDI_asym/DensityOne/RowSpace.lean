@@ -90,16 +90,16 @@ theorem common_offset_rows [Fintype κ] [∀ n, DecidableEq (ν n)]
   refine ⟨fun j => f (Pi.single j 1), hmax, hunit, ?_⟩
   intro n
   let L : κ → (ν n × ι → ℝ) →ₗ[ℝ] ℝ :=
-    fun i => (LinearMap.proj i).comp (A n).mulVecLin
+    fun i => (LinearMap.proj (φ := fun _ : κ => ℝ) i).comp (A n).mulVecLin
   let last : (ν n × ι → ℝ) →ₗ[ℝ] (ι → ℝ) :=
-    LinearMap.pi (fun j => LinearMap.proj (top n, j))
+    LinearMap.pi (fun j => LinearMap.proj (φ := fun _ : ν n × ι => ℝ) (top n, j))
   have hk : (⨅ i, LinearMap.ker (L i)) ≤ LinearMap.ker (f.comp last) := by
     intro q hq
     apply LinearMap.mem_ker.mpr
     apply hf
     refine ⟨n, q, ?_, rfl⟩
     funext i
-    have hi : q ∈ LinearMap.ker (L i) := Submodule.mem_iInf.mp hq i
+    have hi : q ∈ LinearMap.ker (L i) := (iInf_le (fun j => LinearMap.ker (L j)) i) hq
     exact LinearMap.mem_ker.mp hi
   obtain ⟨z, hz⟩ := (Submodule.mem_span_range_iff_exists_fun ℝ).mp
     (mem_span_of_iInf_ker_le_ker hk)
@@ -112,7 +112,7 @@ theorem common_offset_rows [Fintype κ] [∀ n, DecidableEq (ν n)]
   have hend : last (Pi.single (l, j) 1) =
       if l = top n then Pi.single j 1 else 0 := by
     funext k
-    change (Pi.single (l, j) (1 : ℝ)) (top n, k) = _
+    change (Pi.single (l, j) 1 : ν n × ι → ℝ) (top n, k) = _
     by_cases h : l = top n
     · subst l
       simp [Pi.single_apply]

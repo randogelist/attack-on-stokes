@@ -6,6 +6,9 @@ import OZDI_asym.DensityOne.ExponentialZeros
 import OZDI_asym.DensityOne.RowSpace
 import OZDI_asym.DensityOne.MinorBound
 import OZDI_asym.DensityOne.CramerCost
+import OZDI_asym.DensityOne.WeightRows
+import OZDI_asym.DensityOne.SmallPrimes
+import OZDI_asym.DensityOne.MonoDegree
 import OZDI_asym.DensityOne.Gap
 import OZDI_asym.DensityOne.Separation
 import OZDI_asym.DensityOne.HeightFree

@@ -90,7 +90,7 @@ theorem shellDegree_monomials :
   let t := shellDegree i
   have hbase : (t + 1) ^ 2 + 1 ≤ (t + 2) ^ 6 := by
     calc
-      _ ≤ (t + 2) ^ 2 := by nlinarith
+      _ ≤ (t + 2) ^ 2 := by nlinarith [Nat.zero_le t]
       _ ≤ _ := pow_le_pow_right₀ (by omega : 1 ≤ t + 2) (by decide : 2 ≤ 6)
   have hp : 1 ≤ (t + 2) ^ 6 := one_le_pow₀ (by omega : 1 ≤ t + 2)
   exact (Nat.pow_le_pow_left hbase t).trans
