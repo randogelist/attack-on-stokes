@@ -60,9 +60,11 @@ theorem right_of_remainder {F D G : ℂ → ℂ} (hf : RegularRight F)
 
 theorem quarter_one : Quarter (samples (fun _ => 1)) := by
   have h₀ (k : ℕ) : delta (samples (fun _ => 1)) (k+1) = 0 := by
-    have hc := delta_shift_one (samples (fun _ => 1)) k
-    simp only [samples, inv_one] at hc ⊢
-    exact (sub_eq_self.mp hc.symm)
+    have he : samples (fun _ => 1) = fun _ => 1 := by funext j; simp [samples]
+    rw [he]
+    have hc : delta (fun _ => 1) k = delta (fun _ => 1) k - delta (fun _ => 1) (k+1) :=
+      delta_shift_one (fun _ => 1) k
+    exact sub_eq_self.mp hc.symm
   intro x _ _
   rw [← summable_nat_add_iff 1]
   simp only [h₀, mul_zero, norm_zero]
