@@ -23,3 +23,7 @@ globs = ["OZDI_asym.main", "OZDI_asym.Spine.+"]
 [[lean_lib]]
 name = "OZDIAsymGrowth"
 roots = ["OZDI_asym.Growth"]
+
+[[lean_lib]]
+name = "OZDIAsymDensity"
+roots = ["OZDI_asym.Density"]
