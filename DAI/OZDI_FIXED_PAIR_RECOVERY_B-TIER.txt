@@ -1,0 +1,100 @@
+TARGET: OZDI_FIXED_PAIR_RECOVERY
+MODE: B_TIER
+BRANCH: main
+DATE: 19 December 2026
+PAPER: DAI/OZDI_FIXED_PAIR_RECOVERY.md (integral part of this register)
+PACKAGE: OZDI_FIXED_PAIR_RECOVERY
+MODULE: OZDI_FIXED_PAIR_RECOVERY.main
+ENDPOINT: OZDI.FixedPair.OZDI_FIXED_PAIR_RECOVERY
+STATUS: Paper derivation complete. Native work and formal evidence are separate.
+
+1. Exact target and definitions
+===============================
+Fix k >= 1. In C put a_m = zeta^(m)(2k+1), b_l = zeta^(l)(-2k).
+For arbitrary natural cutoffs u,v let E(u,v) be the subfield generated
+over Q by all a_m, m >= u, and all b_l, l >= max(1,v).
+Set c = Euler's constant + log(2*pi).
+
+Theorem 1 (the target of this register):
+  E(u,v) = E(0,1)
+         = Q(pi^2, c, zeta(2j+1) for j>=1, a_m for m>=0).
+In particular every odd zeta value is a rational expression in finitely
+many retained derivatives. This holds at the fixed pair 3 and -2.
+There is no assertion of a numerical bound for the orders in this
+expression. Simultaneous algebraic independence of all odd values is
+outside this theorem.
+
+2. Dependencies and proof index
+================================
+No CX is needed on paper. Inputs are the classical functional equation,
+gamma recurrence and reflection, Euler's gamma and sine expansions,
+the absolutely convergent zeta series on Re s>1, Euler's even values,
+meromorphic uniqueness and the fixed-field argument in characteristic zero.
+The existing slope source is shakatol/Shakatol.lean, zeta_slope, at
+a1addf35aa24c4f12689815bd0fc333185d9376f. It supplies the constant
+term only. No receipt transfers to this package.
+
+BX01. Reflection and constant terms. Paper section 2, (4)-(5).
+A(z) = zeta(2k+1-z), B(z) = zeta(-2k+z)/z, the latter by removal.
+G = (-1)^k (2k)!/[2(2*pi)^(2k)]. Then A(0) and B(0)=G A(0)
+are nonzero. With P(x) = product_{j=1}^{2k} (1-x/j^2), theta=pi^2,
+f(x)=tan(sqrt(x)/2)/(sqrt(x)/2), one obtains
+  B(z)B(-z) = G^2 P(z^2) A(z)A(-z) f(theta z^2).
+All coefficients of f are rational.
+
+BX02. Full numerical field. Paper section 2, (6).
+The logarithmic derivative of B minus that of A has coefficient w_n
+at z^n. Add H_{2k}^{(n+1)} = sum_{j=1}^{2k} j^(-n-1).
+The result is c at n=0, pi^2/12 at n=1, zeta(n+1) at positive
+even n, and a rational multiple of (pi^2)^((n+1)/2) at odd n>1.
+The latter follows directly from (6) and Euler's even-value formula.
+For a series F with nonzero constant term and its logarithmic
+derivative D, (n+1)F_{n+1} = sum_{i=0}^n D_i F_{n-i}.
+This recurrence recovers D from F and F from D and F_0, inside
+any subfield of C. Apply it to A and B. Use G to recover B_0 in
+the reverse direction. This proves both full-field inclusions.
+
+BX03. Finite deletions and meromorphic continuation. Paper section 3.
+An automorphism fixing the retained subfield changes the Taylor series
+of A,B by polynomials U,V. Apply the automorphism to each finite
+coefficient equation of BX01. Both new formal sides are the Taylor
+series of specified meromorphic functions, so the resulting identity
+continues. No continuity of the field automorphism is used.
+
+BX04. Rigidity of the phase. Paper section 3, (7).
+At z=2m, B(-2m)=0, B(2m)~1/(2m), A(-2m)->1. The factor
+A(2m) grows faster in absolute value than each fixed exponential,
+by the exact factorial formula in the paper. Even U=-1 leaves
+|A(-2m)-1| >= 2^(-2k-1-2m). The conjugate product has no tangent
+poles there for large m and tan(m*sigma(pi))->0. Consecutive
+readings give sin(sigma(pi))=0. Apply also to the inverse to fix pi^2.
+
+BX05. Eliminate V, then U. Paper section 3 after (7).
+At all large even z the conjugated product now vanishes. B(2m)
+cannot equal a fixed polynomial eventually or on an unbounded
+subsequence, so V(-2m)=0 eventually and V=0. Cancel the nonzero
+common meromorphic factor before specializing again at 2m. Then
+U(-2m)A(2m)=-U(2m)(A(-2m)+U(-2m)). Factorial growth forces U=0.
+
+BX06. Descent. Paper section 3, last paragraphs.
+An element outside a subfield of C moves under an automorphism
+fixing it, by separability or translation of a transcendence basis.
+Therefore all derivatives lie in every retained field. Combine with
+BX02. A finite deletion is contained in the omitted part of a pair
+of tails. The field inclusion in the other direction is immediate.
+
+3. Scope and evidence
+=====================
+The accompanying paper includes supporting results. Its sections 4-5
+prove the distinct quantitative rank, finite algebraic recovery and
+logarithmic derivative statements. Section 6 treats even centres and
+Stieltjes constants. They are separate from Theorem 1 and are not
+claimed by a build of the Theorem 1 endpoint.
+
+BX means complete on paper. Every formal analytic input must be
+discharged for an unconditional A-Tier claim. A conditional theorem
+with a native exit 0 does not establish those inputs. No proof claim
+is inferred from this publication, nor from unrelated worker results.
+
+Remaining WX endpoints: 0
+A-Tierability ready
