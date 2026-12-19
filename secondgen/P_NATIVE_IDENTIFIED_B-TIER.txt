@@ -6,6 +6,26 @@ Target: P_NATIVE_IDENTIFIED
 Parent architecture: P_NATIVE_IDENTIFIED -> P_FUNCTIONAL_MANGOLDT_AHVR_COHERENCE -> EFSC
 Status: active B-Tier; no A-Tier claim
 
+## Principal AHVRPNT binomial growth and finite inequality, 2026-12-19 UTC
+
+Source 2bcd690138ef65bd962702a46840c8d4800449a7 passed
++PreLean.Spine.Admission.PAHVRPNT:leanArts on leaner-e-01.
+Request secondgen-pahvrpnt-2bcd690138-e01 at scheduler commit 1893e499648174d196a6437167052556ec3e1a3e
+https://github.com/randogelist/test/actions/runs/50418301297/job/155562007981
+
+The binomial transform B_p(N) = sum_r choose(N,r) M_p(2r) has
+positive logarithmic rate log(1+q^(-2)) at the first surviving
+prime power q. Its subexponential growth for all relations is
+equivalent to algebraic independence of the full jet family.
+
+ahvrFiniteBinomial_error proves absolute error tending to zero
+for truncation through N and coordinate errors o(2^(-N)).
+ahvrExplicitInput_accuracy supplies jets from 4^N Dirichlet terms.
+algebraicIndependent_iff_ahvr_finite_inequality reduces the goal
+to |Bhat_p(N)| <= 1 + 2^N |p(X_N)| for arbitrarily large N for
+each fixed rational polynomial. The universal inequality is open.
+The native check covers these reductions at this revision only.
+
 ## Principal AHVRPNT subexponential growth target, 2026-12-19 UTC
 
 Source edd2cd759772b452ac4e713e8d86a9c81d0cc122 passed

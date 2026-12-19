@@ -221,11 +221,11 @@ uses the pinned [AHVRPNT prime-power moments](../LeanCutout/AHVRPNT/03d04eadf1a3
 for the character of conductor one. The original shifted zeta tangent and the
 new prime-power moment tangent have different weights.
 
-[Source `edd2cd7597`](https://github.com/randogelist/attack-on-stokes/commit/edd2cd759772b452ac4e713e8d86a9c81d0cc122)
-passed the native work check on `leaner-e-01` on 2026-12-19 at 00:14 UTC.
-[Request `secondgen-pahvrpnt-edd2cd7597-e01`](https://github.com/randogelist/test/blob/bd72227b0a2a9f93115620d7d4de204e652f37e6/requests/secondgen-pahvrpnt-edd2cd7597-e01.json)
+[Source `2bcd690138`](https://github.com/randogelist/attack-on-stokes/commit/2bcd690138ef65bd962702a46840c8d4800449a7)
+passed the native work check on `leaner-e-01` on 2026-12-19 at 00:30 UTC.
+[Request `secondgen-pahvrpnt-2bcd690138-e01`](https://github.com/randogelist/test/blob/1893e499648174d196a6437167052556ec3e1a3e/requests/secondgen-pahvrpnt-2bcd690138-e01.json)
 built `secondgen` target `+PreLean.Spine.Admission.PAHVRPNT:leanArts`
-with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50416329568/job/155555259821).
+with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50418301297/job/155562007981).
 The receipt covers this target at that revision.
 
 Write $g_{k,m}=(\partial_{k,m}p)(Z)$ and keep the GP indexing $N=n+1$ from
@@ -297,6 +297,49 @@ describes a separate Euler approximation.
 [`algebraicIndependent_iff_ahvr_subexponential` and `ahvr_subexponential_iff_scalar_growth`](PreLean/Spine/Admission/PAHVRPNT.lean)
 prove that these targets are equivalent to joint algebraic independence
 of the jets over $\mathbb Q$. The required growth bound remains open.
+
+### Binomial growth and the finite inequality
+
+For a fixed rational polynomial $p$ write $b_m=\Lambda(m)\beta_{m-1}$.
+The [binomial transform](PreLean/Spine/Admission/PAHVRBinomial.lean) is
+
+$$
+B_p(N)=\sum_{r=0}^N\binom Nr M_p(2r)
+      =\sum_{m\ge2} b_m(1+m^{-2})^N.
+$$
+
+If the evaluated gradient vanishes, every term is zero. Otherwise the
+first $q$ with $b_q\ne0$ is a prime power, and
+$B_p(N)/(1+q^{-2})^N\to b_q$. The limit of
+$\log(1+|B_p(N)|)/N$ is then $\log(1+q^{-2})>0$.
+This gives a common growth criterion for all supports.
+
+For a finite test take $X_N$ from the [first $4^N$ Dirichlet terms](PreLean/Spine/Admission/PAHVRExplicitInput.lean)
+of each required jet. Write $\widehat B_p(N)$ for the sum over $2\le m\le N$
+with the gradient evaluated at $X_N$. The [absolute error](PreLean/Spine/Admission/PAHVRBinomialFinite.lean)
+tends to zero. The proof works for any $X_N$ with $2^N|X_{i,N}-Z_i|\to0$
+at each fixed coordinate. It bounds the omitted weights by $e$ and uses
+the vanishing weight at $m=1$ to control the gradient error.
+
+The [finite inequality](PreLean/Spine/Admission/PAHVRBinomialTest.lean) asks
+that **for each fixed rational polynomial** the following hold at arbitrarily
+large $N$.
+
+$$
+\boxed{|\widehat B_p(N)|\le 1+2^N|p(X_N)|.}
+$$
+
+When $p(Z)\ne0$, the right hand side dominates on the $2^N$ scale.
+A relation with zero gradient also passes eventually. For a relation
+with nonzero gradient the left hand side grows exponentially and the
+right hand side tends to one, so the test eventually fails. If any
+nonzero relation exists, a least-degree one has nonzero gradient.
+
+[The two equivalences](PreLean/Spine/Admission/PAHVRPNT.lean) identify
+joint algebraic independence with subexponential growth of $|B_p|$ for
+every relation, and with the finite inequality for every polynomial.
+The universal estimate is open. The sums use exact real logarithms,
+and one successful stage does not prove the estimate.
 
 ### Detection by shifts
 
