@@ -84,7 +84,8 @@ theorem heckeCoverOfCompletion {H : StripLFamily} {F : LanglandsFamily}
     apply Complex.ext
     · have hre : ρ.re - (1:ℝ)/2 = s.re - (1:ℝ)/2 := congrArg Complex.re he
       linarith
-    · exact congrArg Complex.im he
+    · have him := congrArg Complex.im he
+      exact him
   subst s
   exact ⟨g, hs⟩
 
