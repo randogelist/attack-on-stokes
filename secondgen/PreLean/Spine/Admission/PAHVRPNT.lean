@@ -6,6 +6,7 @@ import PreLean.Spine.Admission.PAHVRCutoff
 import PreLean.Spine.Admission.PAHVRPowerMoments
 import PreLean.Spine.Admission.PAHVRSubexponential
 import PreLean.Spine.Admission.PAHVREnvelope
+import PreLean.Spine.Admission.PAHVRBinomialTest
 
 /-!
 # Subexponential growth and exact recovery of the P-functional
@@ -15,6 +16,9 @@ relation, the logarithm of one plus the normalized response should be
 o(r). The equivalence below uses the leading prime power to rule out
 intermediate growth for this particular response family. Equivalently,
 one can bound the single sequence ahvrScalarGrowth over all polynomials.
+The binomial transform removes the support-dependent scale. The equivalent
+AHVRFiniteInequality uses explicit cutoffs and quantifies over all rational
+polynomials without asking whether they vanish at the exact jets.
 
 One can select as many even shifts as there are coordinates, arbitrarily
 far out. For all sufficiently large windows the truncated measurements
@@ -371,5 +375,31 @@ theorem algebraicIndependent_iff_ahvr_scalar_log_rate :
   · intro ht ε hε
     filter_upwards [(tendsto_order.mp ht).2 ε hε, hcast] with n hn hnpos
     exact (Real.log_le_iff_le_exp (hpos n)).mp ((div_lt_iff₀ hnpos).mp hn).le
+
+/-- The binomial transform has a common growth criterion for every support. -/
+theorem algebraicIndependent_iff_ahvr_binomial :
+    AlgebraicIndependent ℚ zetaJet ↔
+      ∀ p : Poly, Relation p →
+        HasSubexponentialGrowth (fun N => ‖ahvrBinomial p.vars p N‖) := by
+  rw [algebraicIndependent_iff_ahvr_subexponential]
+  unfold AHVRSubexponentialCriterion
+  exact forall_congr' fun p => forall_congr' fun _ =>
+    (ahvr_subexponential_iff p.vars p).trans (ahvrBinomial_subexponential_iff p.vars p).symm
+
+/-- Approximate jets may be supplied by any sequence with the stated accuracy.
+The quantifier over polynomials precedes the choice of arbitrarily late stages. -/
+theorem algebraicIndependent_iff_ahvr_binomial_test {X : ℕ → Index → ℂ}
+    (hX : ∀ i, Tendsto (fun N : ℕ => (2 : ℝ) ^ N * ‖X N i - zetaJet i‖) atTop (𝓝 0)) :
+    AlgebraicIndependent ℚ zetaJet ↔ ∀ p : Poly, ∃ᶠ N in atTop, AHVRBinomialTest X p N := by
+  rw [algebraicIndependent_iff_ahvr_binomial]
+  exact forall_congr' fun p =>
+    (forall_congr' fun _ => ahvrBinomial_subexponential_iff p.vars p).trans
+      (ahvrBinomialTest_frequently_iff hX p).symm
+
+/-- The finite inequality is an equivalent open target. At stage N it uses
+4^N terms for the jets and the first N integers for the binomial response. -/
+theorem algebraicIndependent_iff_ahvr_finite_inequality :
+    AlgebraicIndependent ℚ zetaJet ↔ AHVRFiniteInequality :=
+  algebraicIndependent_iff_ahvr_binomial_test ahvrExplicitInput_accuracy
 
 end Secondgen.Admission

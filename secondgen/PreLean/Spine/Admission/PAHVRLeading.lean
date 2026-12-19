@@ -10,21 +10,20 @@ open scoped Topology
 
 namespace Secondgen.Admission
 
-/-- Dividing the moments by the power of the first remaining atom recovers its coefficient. -/
-theorem gp_leading_limit (b : ℕ → ℂ) (hb : Summable (fun n => ‖b n‖))
+/-- Only positivity and strict decrease of the nodes matter. This handles both
+the ordinary moments and their binomial transform. -/
+theorem gp_leading_limit_of_strictAnti (x : ℕ → ℝ) (hx : ∀ n, 0 < x n)
+    (hanti : StrictAnti x) (b : ℕ → ℂ) (hb : Summable (fun n => ‖b n‖))
     (k : ℕ) (hk : ∀ n, n < k → b n = 0) :
-    Tendsto (fun r : ℕ => (∑' n, b n * (point n : ℂ) ^ r) / (point k : ℂ) ^ r)
+    Tendsto (fun r : ℕ => (∑' n, b n * (x n : ℂ) ^ r) / (x k : ℂ) ^ r)
       atTop (𝓝 (b k)) := by
-  let q (n : ℕ) : ℂ := (point n : ℂ) / (point k : ℂ)
-  have hp (n : ℕ) : 0 < point n := by
-    unfold point
-    positivity
-  have hq : q k = 1 := div_self (Complex.ofReal_ne_zero.mpr (hp k).ne')
+  let q (n : ℕ) : ℂ := (x n : ℂ) / (x k : ℂ)
+  have hq : q k = 1 := div_self (Complex.ofReal_ne_zero.mpr (hx k).ne')
   have hlt (n : ℕ) (h : k < n) : ‖q n‖ < 1 := by
     unfold q
-    rw [norm_div, Complex.norm_of_nonneg (hp n).le, Complex.norm_of_nonneg (hp k).le]
-    exact (div_lt_one (hp k)).mpr (point_strictAnti h)
-  have he (r : ℕ) : (∑' n, b n * (point n : ℂ) ^ r) / (point k : ℂ) ^ r =
+    rw [norm_div, Complex.norm_of_nonneg (hx n).le, Complex.norm_of_nonneg (hx k).le]
+    exact (div_lt_one (hx k)).mpr (hanti h)
+  have he (r : ℕ) : (∑' n, b n * (x n : ℂ) ^ r) / (x k : ℂ) ^ r =
       ∑' n, b n * q n ^ r := by
     rw [← tsum_div_const]
     apply tsum_congr
@@ -53,5 +52,13 @@ theorem gp_leading_limit (b : ℕ → ℂ) (hb : Summable (fun n => ‖b n‖))
       · rw [norm_mul, norm_pow]
         exact mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) (hlt n h).le)
   simpa only [he, tsum_ite_eq] using hlim
+
+/-- Dividing the moments by the power of the first remaining atom recovers its coefficient. -/
+theorem gp_leading_limit (b : ℕ → ℂ) (hb : Summable (fun n => ‖b n‖))
+    (k : ℕ) (hk : ∀ n, n < k → b n = 0) :
+    Tendsto (fun r : ℕ => (∑' n, b n * (point n : ℂ) ^ r) / (point k : ℂ) ^ r)
+      atTop (𝓝 (b k)) :=
+  gp_leading_limit_of_strictAnti point (fun _ => by unfold point; positivity)
+    point_strictAnti b hb k hk
 
 end Secondgen.Admission
