@@ -24,6 +24,22 @@ establish the hypotheses for the actual objects or give other proofs
 for those they miss. These are paper results only.
 https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX05_PRELEAN.md
 
+Prepared source
+---------------
+
+WX05.selected_motivic_readout takes ResidualModels. It uses the unit
+Euler product on objects with no strip zeros. For every other object
+give a matched completion, a pole-cleared Euler continuation, the disk
+limit for the full reading and compact recovery for the prime statistic.
+WX05.selected_root_with_wx05 passes h5 and keeps h7 on the same sequences.
+
+WX05.selected_images_with_wxi05 uses finite grid comparisons for the
+active reflection argument alone. Revision 5 also admits its fixed
+threshold test. WX05.selected_shared_of_orders uses the Grand image
+for both sectors under OrderCase. All applications are uncompiled.
+The source map lists the exact residual inputs and the future target.
+https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX05_PRELEAN_PREFIX.txt
+
 Exact Lean goal
 ---------------
 
@@ -113,6 +129,10 @@ Lean namespace  Secondgen.Admission.OddURH
   URHPrimeTest.lean  L23  OddReconstruction
   URHMovingAnchor.lean  L52  AxisReadout
   URHBTier.lean  L52  selected_b_tier_root
+  URHWX05Model.lean  Model.axis, unitModel and no_left_model
+  URHWX05Selected.lean  selected_motivic_readout, selected_reflection_of_grids
+  URHWX05Orders.lean  Revision 5 signed orders and shared Grand image
+  URHWX05Check.lean  Conditional root applications and pending probes
 
 Revision 4 readout and reflection contracts
 https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L910-L928
