@@ -44,7 +44,7 @@ private theorem scaled_row (k N : ℕ) :
   refine Finset.sum_congr rfl ?_
   intro n _
   rw [value_atom, scaledTerm, Complex.ofReal_mul, Complex.ofReal_ofNat, mul_pow]
-  ac_rfl
+  rw [← mul_assoc, mul_left_comm ((4 : ℂ) ^ k) (rowAtom n)]
 
 private theorem scaledTerm_one (k N : ℕ) :
     scaledTerm k N 1 = ((Real.log 2 : ℝ) : ℂ) / 8 * (5 / 4 : ℂ) ^ N := by

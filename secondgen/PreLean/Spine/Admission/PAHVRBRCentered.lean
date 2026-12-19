@@ -24,7 +24,7 @@ def brRead (p : Poly) (N : ℕ) : ℂ :=
 
 theorem brCentered_eval (k : ℕ) (Y : Index → ℂ) :
     aeval Y (brCentered k) = 8 * ((4 : ℂ) ^ k * (Y (k, 0) - 1) - 1 / 8) := by
-  simp only [brCentered, brExtension, map_add, map_mul, aeval_C, aeval_X, map_neg,
+  simp only [brCentered, brExtension, map_add, map_mul, aeval_X, map_neg,
     map_pow, map_one, map_ofNat]
   ring
 
@@ -44,7 +44,7 @@ theorem brRead_centered (k N : ℕ) :
   have hd (i : Index) : pderiv i (brCentered k) =
       C (8 * 4 ^ k) * pderiv i (X (k, 0) : Poly) := by
     rw [brCentered, brExtension, map_add, pderiv_C_mul, pderiv_C, add_zero]
-  simp only [ahvrFiniteBinomial, hd, map_mul, aeval_C, map_pow, map_ofNat,
+  simp only [ahvrFiniteBinomial, hd, map_mul, map_pow, map_ofNat,
     Finset.mul_sum, mul_assoc]
 
 /-- At each finite stage the centered response uses two ordinary readings. -/
