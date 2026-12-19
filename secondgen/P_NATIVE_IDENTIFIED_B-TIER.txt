@@ -6,6 +6,32 @@ Target: P_NATIVE_IDENTIFIED
 Parent architecture: P_NATIVE_IDENTIFIED -> P_FUNCTIONAL_MANGOLDT_AHVR_COHERENCE -> EFSC
 Status: active B-Tier; no A-Tier claim
 
+## Consecutive readings and sublinear shift order, 2026-12-19 UTC
+
+Source 101dc39cb076e29474ac36a821c4ff9cc1a2cc73 passed
++PreLean.Spine.Admission.PAHVRPNT:leanArts on leaner-e-01.
+Request secondgen-pahvrpnt-101dc39cb0-e01 at scheduler commit d7686ced6978cd0ca976d18523ef0a501e48d938
+https://github.com/randogelist/test/actions/runs/50427495026/job/155592645029
+
+At fixed order d, consecutive AHVRPNT readings eliminate the terms
+at 2 through d+1 without their coefficients as input. For q >= 2,
+q-1 corrected observations recover the coefficient at q in the limit.
+The leading scaled error is determined by the term at q+1. Inverting
+one block of estimates from consecutive powers of a fixed prime gives
+the gradient, each P-functional pairing and the original transform
+uniformly on closed subdisks of the open unit disk.
+
+For nonzero gradient all sufficiently large prime powers survive.
+Each fixed order has a positive logarithmic rate determined by the
+next surviving prime power. At order two the zeta(3) coordinate gives
+a consecutive ratio tending to 17/16.
+
+For any d(N) tending to infinity with d(N)/N tending to zero, the
+order-d(N) response has logarithmic rate zero for every fixed p.
+The integer square root is an explicit choice. The varying order is
+essential to this conclusion. Neither CX_BR nor a vanishing gradient
+is assumed. The unfiltered criterion for relations remains open.
+
 ## Prime-power asymptotics of two centered readings, 2026-12-19 UTC
 
 Source a4f8c9c8eb8955ba45bf17e37a307bed1b13e839 passed

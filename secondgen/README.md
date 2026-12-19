@@ -221,11 +221,11 @@ uses the pinned [AHVRPNT prime-power moments](../LeanCutout/AHVRPNT/03d04eadf1a3
 for the character of conductor one. The original shifted zeta tangent and the
 new prime-power moment tangent have different weights.
 
-[Source `a4f8c9c8eb`](https://github.com/randogelist/attack-on-stokes/commit/a4f8c9c8eb8955ba45bf17e37a307bed1b13e839)
-passed the native work check on `leaner-e-01` on 2026-12-19 at 01:37 UTC.
-[Request `secondgen-pahvrpnt-a4f8c9c8eb-e01`](https://github.com/randogelist/test/blob/55cb391b01129dbdbbaee7d5ff327e20a98f0d73/requests/secondgen-pahvrpnt-a4f8c9c8eb-e01.json)
+[Source `101dc39cb0`](https://github.com/randogelist/attack-on-stokes/commit/101dc39cb076e29474ac36a821c4ff9cc1a2cc73)
+passed the native work check on `leaner-e-01` on 2026-12-19 at 01:49 UTC.
+[Request `secondgen-pahvrpnt-101dc39cb0-e01`](https://github.com/randogelist/test/blob/d7686ced6978cd0ca976d18523ef0a501e48d938/requests/secondgen-pahvrpnt-101dc39cb0-e01.json)
 built `secondgen` target `+PreLean.Spine.Admission.PAHVRPNT:leanArts`
-with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50426276686/job/155588589252).
+with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50427495026/job/155592645029).
 The receipt covers this target at that revision.
 
 Write $g_{k,m}=(\partial_{k,m}p)(Z)$ and keep the GP indexing $N=n+1$ from
@@ -628,6 +628,83 @@ $$
 The consecutive ratio tends to $5/4$. After subtracting the first term,
 the ratio tends to $10/9$ and the recovered integer is 3. These estimates
 leave open whether any relation has a nonzero evaluated gradient.
+
+### Recovering coefficients and the P-functional from consecutive readings
+
+The exact prefix above can be eliminated. Let $Eu(N)=u(N+1)$, and
+keep $a_j=1+j^{-2}$ and $c=8/27$. The [order $d$ operator](PreLean/Spine/Admission/PAHVRBRShift.lean)
+and its factor on a geometric term are
+
+$$
+L_d=\prod_{j=2}^{d+1}(E-a_j),\qquad
+F_d(q)=\prod_{j=2}^{d+1}(a_q-a_j).
+$$
+
+For a fixed integer $q\ge2$ the [estimate](PreLean/Spine/Admission/PAHVRBRExtraction.lean)
+
+$$
+\widehat b_q(N)=\frac{L_{q-2}U_p(N)}{cF_{q-2}(q)a_q^N}
+$$
+
+uses only $U_p(N),\ldots,U_p(N+q-2)$ and the known bases. It converges
+to $b_q(p)$, with the following scaled error.
+
+$$
+\frac{\widehat b_q(N)-b_q(p)}{(a_{q+1}/a_q)^N}
+\longrightarrow b_{q+1}(p)\,\frac{F_{q-2}(q+1)}{F_{q-2}(q)}.
+$$
+
+This also covers a zero next coefficient. For a relation, $S_p$ gives
+the same coefficient limits directly.
+
+**Recovering the gradient.** Fix a finite coordinate set $I$ containing
+the variables of $p$. Let $D$ be the cardinality of its jet closure.
+Choose any prime $r$ and starting exponent $b+1$. The [decoder](PreLean/Spine/Admission/PAHVRBRDecode.lean)
+applies a fixed inverse matrix to the estimates for
+$r^{b+1},\ldots,r^{b+D}$. For $D>0$ the window ends at $N+r^{b+D}-2$.
+The resulting vector converges to the evaluated gradient on $I$.
+Pairing it with a fixed tangent gives the P-functional in the limit.
+The same vector recovers the AHVRPNT spectral response at each fixed
+shift and the original atomic transform uniformly on every closed
+disk $|z|\le\rho<1$. These are exact-arithmetic limits. The factors
+in the denominator can be small, so numerical stability needs a
+separate estimate.
+
+### Fixed and growing numbers of shifts
+
+For $\nabla p(Z)\ne0$, [only finitely many prime powers](PreLean/Spine/Admission/PAHVRBRSupport.lean)
+can have zero coefficient. For each [fixed order](PreLean/Spine/Admission/PAHVRBRFixed.lean)
+$d$, let $q$ be the least integer above $d+1$ with $b_q(p)\ne0$.
+This $q$ is a prime power, and
+
+$$
+\frac{L_dU_p(N+1)}{L_dU_p(N)}\to a_q,\qquad
+\frac{\log(1+|L_dU_p(N)|)}{N}\to\log a_q>0.
+$$
+
+For $p=X_{0,0}$, the order-two operator $(E-10/9)(E-5/4)$
+uses three consecutive values of $U_p$. Its ratio tends to $17/16$,
+exposing the prime square 4.
+
+For **every fixed polynomial**, take any $d(N)\to\infty$ with
+$d(N)/N\to0$, for instance [the integer square root](PreLean/Spine/Admission/PAHVRBRSublinear.lean).
+Then [the simultaneous limit](PreLean/Spine/Admission/PAHVRBRGrowing.lean) is
+
+$$
+\boxed{\displaystyle
+\frac{\log(1+|L_{d(N)}U_p(N)|)}{N}\longrightarrow0.}
+$$
+
+Indeed, for each fixed $M$, all orders $d\ge M$ remove the same
+initial prefix. The [shift bound](PreLean/Spine/Admission/PAHVRBRShiftBound.lean)
+gives $|L_dU_p(N)|\le C_{p,M,k,\ell}4^d a_{M+1}^N$ for all sufficiently large
+$N$ on the chosen pair of index sequences. The logarithmic cost of
+$4^{d(N)}$ tends to zero after division by $N$, and $a_{M+1}\to1$.
+
+The same growing-order conclusion holds for the raw difference on
+a relation. No CX_BR input is required. For $X_{0,0}$ the growing-order
+rate is zero even though the original rate is $\log(5/4)$. Subexponential
+growth for the unfiltered responses of all relations remains open.
 
 ### Detection by shifts
 
