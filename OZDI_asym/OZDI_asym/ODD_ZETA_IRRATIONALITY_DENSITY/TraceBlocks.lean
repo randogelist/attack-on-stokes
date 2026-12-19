@@ -38,7 +38,7 @@ theorem rank_step [FiniteDimensional ℚ W] (n : ℕ)
     (hout : u n ∉ brPast u n) (hin : assisted u W n) :
     Module.finrank ℚ (W ⊓ brPast u n : Submodule ℚ ℂ) <
       Module.finrank ℚ (W ⊓ brPast u (n+1) : Submodule ℚ ℂ) := by
-  letI : FiniteDimensional ℚ (W ⊓ brPast u (n+1) : Submodule ℚ ℂ) :=
+  let _ : FiniteDimensional ℚ (W ⊓ brPast u (n+1) : Submodule ℚ ℂ) :=
     Submodule.finiteDimensional_of_le (S₂ := W) inf_le_left
   by_contra! h
   have he := Submodule.eq_of_le_of_finrank_le (intersection_step u W n) h
@@ -68,7 +68,7 @@ theorem hits_account [FiniteDimensional ℚ W] (L m : ℕ)
     · rw [if_pos h, Finset.card_insert_of_notMem hn, Nat.add_right_comm]
       exact Nat.succ_le_of_lt (lt_of_le_of_lt ih (rank_step u W _ (hout _ (Nat.le_add_right L m)) h))
     · rw [if_neg h]
-      letI : FiniteDimensional ℚ (W ⊓ brPast u (L+m+1) : Submodule ℚ ℂ) :=
+      let _ : FiniteDimensional ℚ (W ⊓ brPast u (L+m+1) : Submodule ℚ ℂ) :=
         Submodule.finiteDimensional_of_le (S₂ := W) inf_le_left
       exact ih.trans (Submodule.finrank_mono (intersection_step u W (L+m)))
 
@@ -97,7 +97,7 @@ theorem trace_budget (s : BRTraceSchedule σ) {p : Poly} (hp : Relation p)
   obtain ⟨L, hL⟩ := eventually_atTop.mp (s.eventually_outside hp hg)
   filter_upwards [eventually_ge_atTop L] with B hB
   intro m V hf
-  letI : FiniteDimensional ℚ V := hf
+  let _ : FiniteDimensional ℚ V := hf
   exact hits_bound _ _ B m (fun n hn => hL n (hB.trans hn))
 
 /-- Each counterexample would be an absolutely summable trace with a uniform

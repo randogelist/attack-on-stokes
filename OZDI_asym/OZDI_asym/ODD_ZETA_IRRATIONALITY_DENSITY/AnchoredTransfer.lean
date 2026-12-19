@@ -126,10 +126,9 @@ theorem affine_of_failure {x y : ℂ} (hx : OutsideQ x) (h : ¬ FreePair x y) :
       exact ⟨0, 1, by simp⟩
   exact hsub hy
 
-/-- The two tests work at every auxiliary value with no relation of degree ≤ 2.
-    In particular any transcendental site meets the auxiliary hypothesis. -/
-theorem two_powers {x y : ℂ} (hx : OutsideQ x) (hy : FreePair y (y^2)) :
-    FreePair x y ∨ FreePair x (y^2) := by
+/-- Two rationally independent directions suffice. No field independence is used. -/
+theorem two_directions {x y z : ℂ} (hx : OutsideQ x) (hy : FreePair y z) :
+    FreePair x y ∨ FreePair x z := by
   by_cases h : FreePair x y
   · exact Or.inl h
   right
@@ -140,11 +139,17 @@ theorem two_powers {x y : ℂ} (hx : OutsideQ x) (hy : FreePair y (y^2)) :
     intro he
     have h1 := (hy 1 0 a (by simpa [he] using hb)).1
     exact one_ne_zero h1
-  have hm : (d : ℂ) * y + ((-b : ℚ) : ℂ) * y^2 = ((d*a-b*c : ℚ) : ℂ) := by
+  have hm : (d : ℂ) * y + ((-b : ℚ) : ℂ) * z = ((d*a-b*c : ℚ) : ℂ) := by
     rw [hd, hb]
     push_cast
     ring
   exact hb0 (neg_eq_zero.mp (hy d (-b) (d*a-b*c) hm).2)
+
+/-- The two tests work at every auxiliary value with no relation of degree ≤ 2.
+    In particular any transcendental site meets the auxiliary hypothesis. -/
+theorem two_powers {x y : ℂ} (hx : OutsideQ x) (hy : FreePair y (y^2)) :
+    FreePair x y ∨ FreePair x (y^2) :=
+  two_directions hx hy
 
 theorem power_mix_iff {x y : ℂ} {r s : ℚ} (hrs : r ≠ s)
     (hy : FreePair y (y^2)) :
