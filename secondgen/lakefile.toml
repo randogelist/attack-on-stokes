@@ -150,5 +150,11 @@ globs = [
   "PreLean.Spine.Admission.PAHVRBRResponseRank",
   "PreLean.Spine.Admission.PAHVRBRLimit",
   "PreLean.Spine.Admission.PAHVRBRTransition",
+  "PreLean.Spine.Admission.PAHVRBRLocalRank",
+  "PreLean.Spine.Admission.PAHVRBRCentered",
+  "PreLean.Spine.Admission.PAHVRBRDiagonalJet",
+  "PreLean.Spine.Admission.PAHVRBRDiagonalRow",
+  "PreLean.Spine.Admission.PAHVRBRDiagonal",
+  "PreLean.Spine.Admission.PAHVRBRDiagonalTest",
   "PreLean.Spine.Admission.PAHVRPNT",
 ]

@@ -9,6 +9,8 @@ import PreLean.Spine.Admission.PAHVREnvelope
 import PreLean.Spine.Admission.PAHVRBinomialTest
 import PreLean.Spine.Admission.PAHVRBR
 import PreLean.Spine.Admission.PAHVRBRTransition
+import PreLean.Spine.Admission.PAHVRBRLocalRank
+import PreLean.Spine.Admission.PAHVRBRDiagonalTest
 
 /-!
 # Subexponential growth and exact recovery of the P-functional
@@ -429,5 +431,23 @@ theorem CX_BR.finite_inequality_iff_finite_response_rank (h : CX_BR) :
       ∃ᶠ N in atTop, FiniteDimensional ℚ (brResponseSpace N) :=
   algebraicIndependent_iff_ahvr_finite_inequality.symm.trans
     h.algebraicIndependent_iff_finite_response_rank
+
+/-- With the diagonal choice k = N the old inequality is equivalent to
+a fixed threshold on just the centered finite binomial response. -/
+theorem ahvr_finite_inequality_iff_centered :
+    AHVRFiniteInequality ↔
+      ∀ p : Poly, p ≠ 0 → ∃ᶠ N in atTop, 1 < ‖brRead (brCentered N * p) N‖ :=
+  algebraicIndependent_iff_ahvr_finite_inequality.symm.trans
+    (algebraicIndependent_iff_brRead_schedule id (Eventually.of_forall fun _ => le_rfl))
+
+/-- Local rational rank and the centered finite response give the same
+target, even with arbitrarily small positive windows and late indices. -/
+theorem CX_BR.local_rank_iff_centered (h : CX_BR)
+    (K : ℕ → ℕ) (ε : ℕ → ℝ) (hε : ∀ N, 0 < ε N) :
+    (∀ p : Poly, Relation p → ∃ᶠ N in atTop,
+      FiniteDimensional ℚ (brLocalResponseSpace p N (K N) (ε N))) ↔
+      ∀ p : Poly, p ≠ 0 → ∃ᶠ N in atTop, 1 < ‖brRead (brCentered N * p) N‖ :=
+  (h.algebraicIndependent_iff_local_response_rank K ε hε).symm.trans
+    (algebraicIndependent_iff_brRead_schedule id (Eventually.of_forall fun _ => le_rfl))
 
 end Secondgen.Admission
