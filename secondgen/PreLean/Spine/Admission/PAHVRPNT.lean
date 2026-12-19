@@ -5,6 +5,7 @@ import PreLean.Spine.Admission.PAHVRRelation
 import PreLean.Spine.Admission.PAHVRCutoff
 import PreLean.Spine.Admission.PAHVRPowerMoments
 import PreLean.Spine.Admission.PAHVRSubexponential
+import PreLean.Spine.Admission.PAHVREnvelope
 
 /-!
 # Subexponential growth and exact recovery of the P-functional
@@ -12,7 +13,8 @@ import PreLean.Spine.Admission.PAHVRSubexponential
 The open target is AHVRSubexponentialCriterion. For every polynomial
 relation, the logarithm of one plus the normalized response should be
 o(r). The equivalence below uses the leading prime power to rule out
-intermediate growth for this particular response family.
+intermediate growth for this particular response family. Equivalently,
+one can bound the single sequence ahvrScalarGrowth over all polynomials.
 
 One can select as many even shifts as there are coordinates, arbitrarily
 far out. For all sufficiently large windows the truncated measurements
@@ -342,5 +344,18 @@ theorem algebraicIndependent_iff_ahvr_sparse_subexponential :
   unfold AHVRSubexponentialCriterion
   exact forall_congr' fun p => forall_congr' fun _ =>
     (ahvr_subexponential_iff p.vars p).trans (ahvr_sparse_subexponential_iff p.vars p).symm
+
+/-- The two formulations agree. The scalar sequence avoids quantification
+over unknown relations by testing a growing list of nonzero polynomials. -/
+theorem ahvr_subexponential_iff_scalar_growth :
+    AHVRSubexponentialCriterion ↔ HasSubexponentialGrowth ahvrScalarGrowth :=
+  algebraicIndependent_iff_ahvr_subexponential.symm.trans
+    algebraicIndependent_iff_ahvr_scalar_growth
+
+theorem algebraicIndependent_iff_ahvr_scalar_log_rate :
+    AlgebraicIndependent ℚ zetaJet ↔
+      Tendsto (fun n : ℕ => Real.log (1 + ahvrScalarGrowth n) / (n : ℝ)) atTop (𝓝 0) :=
+  algebraicIndependent_iff_ahvr_scalar_growth.trans
+    (subexponentialGrowth_iff_log (fun n => zero_le_one.trans (ahvrScalarGrowth_ge_one n)))
 
 end Secondgen.Admission
