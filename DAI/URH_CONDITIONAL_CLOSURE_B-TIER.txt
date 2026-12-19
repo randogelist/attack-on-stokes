@@ -1,8 +1,8 @@
 URH_CONDITIONAL_CLOSURE_B-TIER.txt
 ================================
 
-Date: 19 December 2026 (Europe/Berlin)
-Revision: 4 -- selected-family re-instantiation and residual-image energy
+Date: 20 December 2026 (Europe/Berlin)
+Revision: 5 -- shared Grand image, signed prime samples and exact energy rates
 Repository destination: DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt
 Branch: main
 Mode: B_TIER
@@ -20,7 +20,41 @@ compositions, and records the actual supplier frontier.
 The fixed target is URH. Its family and marked-zero predicate are not
 replaced by the Dirichlet subfamily or by another registry.
 
-CURRENT REINSTANTIATION (REVISION 4)
+CURRENT REINSTANTIATION (REVISION 5)
+
+Sections 34..43 use the source at abee08be7a89ec0cf111f9b2a34677c98e5aa303
+and incorporate the subsequent additions through 94bebf100db9d2258f034433e7055862cbbbb5d0.
+The target stays URH on selectedUniversal. The ledger in Section 31
+continues to count seven open supplier contracts.
+
+Main paper result. Take c_k = finitePrimeLaguerre A d k under the
+actual PrimeCayleyContinuationInputs for A. Let R be the radius of the
+nearest zero of its holomorphic Cayley regularization, capped at 1.
+For any positive integer sequences h_j and L_j tending to infinity,
+
+  lim_j max_{1<=a<=L_j} log(1+max(0,-Re c_{a h_j - 1}))/(a h_j)
+      = -log R.
+
+The original radius bounds are equivalent to vanishing liminf here.
+They are also equivalent to vanishing normalized moving-energy liminf
+on any unbounded subsequence. BX-19 and BX-20 prove both results and
+explain the analytic assumption needed to exclude the spikes in 24.6.
+
+The new Hecke source gives C = WX01.selected_providers G liftL h2 h3.
+Under the signed Artin-order detection of Section 36, motivic right
+marks use the Grand transfer unchanged. Section 41 feeds the same
+A, P, I_star and eStar to both sides of selected_urh_of_images.
+Other motives retain their individual obligations. Section 37 keeps
+the exact Lean product record separate from literal value equality.
+
+The WX06.selected_urh_with_grand_image application in Sections 41.2 and 41.4
+uses the same GrandImage inputs and bounds again for the motivic image.
+The project records Worker 1 checks for the image, Hecke and Grand-image
+modules at their separate source pins in Section 42.1. BX-15..BX-23
+are complete conditional paper derivations. The selected data matches
+and the prime inequalities remain open.
+
+RETAINED REINSTANTIATION (REVISION 4)
 
 The current profile is R_IMAGE, with the unchanged selected URH family.
 Its exact source root is selected_urh_of_images at
@@ -36,7 +70,7 @@ image not already handled by RegularRight and AfterRemoval. Only that
 uncleared image needs the actual cofinal-radius energy estimates.
 New paper BX-14 permits a different sufficient method for each object.
 
-Sections 27..33 give the complete compositions and current source index.
+Sections 27..33 retain the revision-4 compositions and source index.
 The seven ACTIVE contracts are WX-I01..WX-I07. The old WX-01..WX-07
 readout contracts are retained as R_READOUT and marked historical;
 none is claimed closed by changing the profile.
@@ -68,7 +102,7 @@ All seven actual supplier contracts remain open.
 
 RETAINED NATIVE UPDATE
 
-The latest checked source is a5f58dce47b7643a7fb1d97d200f413ae8094eca.
+The earlier logarithmic source is a5f58dce47b7643a7fb1d97d200f413ae8094eca.
 CV-03 records the actual URHLogSpine build and FINISHED exit-zero receipt.
 Its final block prints 36 declarations: 29 standard-three and 7 selected
 declarations additionally using RHAX00_FAMILY_DATA.
@@ -113,7 +147,7 @@ Its exact conditional implication is:
 The compact Dirichlet conclusion is supplied inside the checked target.
 It is not an extra GRH hypothesis of AX-31.
 
-Chosen active instantiation route (R_IMAGE, Sections 27..33):
+Chosen active instantiation route (R_IMAGE, Sections 27..43):
   the selected canonical URH family;
   three exact arithmetic coverage/product providers;
   Grand and motivic left-to-right marked-zero reflection;
@@ -127,8 +161,8 @@ Two different statuses are retained:
   CONDITIONAL LOGIC:
     previously checked selected prime/factor/gamma and logarithmic
     capstones; original BX-01..BX-05 counterparts in the passed import
-    graph; newer prepared image/radius source and complete paper
-    compositions, with no new native receipt established.
+    graph, later source-specific image, Hecke and WX-06 checks in
+    Section 42.1, and separate paper compositions in Sections 34..41.
   CONCRETE SELECTED INSTANTIATION:
     seven current R_IMAGE supplier contracts remain open.
 
@@ -150,11 +184,18 @@ those names already exist in the repository.
 
 SOURCE PINS
 
-  Current re-instantiation source (inspected; no matching native receipt):
+  Integration snapshot (individual work-check pins in Section 42.1):
+    94bebf100db9d2258f034433e7055862cbbbb5d0
+
+  Revision-5 initial derivation source:
+    randogelist/attack-on-stokes
+    abee08be7a89ec0cf111f9b2a34677c98e5aa303
+
+  Revision-4 source (URHWXImage check indexed in Section 42.1):
     randogelist/attack-on-stokes
     bc5a6f069a50cacc132116c026668726af78008c
 
-  Current checked capstone source:
+  Earlier checked logarithmic capstone source:
     randogelist/attack-on-stokes
     a5f58dce47b7643a7fb1d97d200f413ae8094eca
 
@@ -232,8 +273,8 @@ EVIDENCE LEGEND
   BX:
     Complete conditional paper derivation retained in this TXT.
     Original BX-01..BX-05 have exact named source counterparts in the
-    CV-03 import graph. BX-06..BX-14 have the individual paper/source
-    statuses recorded in Sections 23 and 27..33.
+    CV-03 import graph. BX-06..BX-23 have the individual paper/source
+    statuses recorded in Sections 23 and 27..43.
     Imported evidence and individual printed reports remain distinct.
 
   WX:
@@ -1604,7 +1645,7 @@ CV-01
 10. RETAINED READOUT STATUS AND NEXT WORK
 ----------------------------------------
 
-RETAINED R_READOUT STATUS (CURRENT R_IMAGE STATUS: SECTION 33)
+RETAINED R_READOUT STATUS (CURRENT R_IMAGE STATUS: SECTION 43)
 
   Available:
     AX-01..AX-31: existing endpoint declarations with CV-01 evidence.
@@ -4260,9 +4301,8 @@ B-Tier status:
   BX-01..BX-05: retained complete paper proofs, with exact named Lean
     counterparts in the previously passed source import graph.
   BX-06..BX-12: retained complete paper derivations from revision 3.
-    Revision 4 identifies prepared source for BX-10 and the cofinal-radius
-    branch of BX-12 at bc5a6f06; matching new native verification remains
-    unestablished. See Section 33 for the current individual statuses.
+    Worker 1 evidence for BX-10 and the cofinal-radius branch of BX-12
+    at bc5a6f06 is indexed separately in Section 42.1.
 
 Source/evidence status:
   CV-01, CV-02, CV-03 remain unchanged and tied to their exact sources.
@@ -4408,14 +4448,16 @@ Named current source extractions of paper BX-10 are
     CofinalRadii r -> (LogEnergy c iff RadiusBounds r c).
 
 These statements now have prepared Lean source at the revision-4 pin.
-No matching native result for that pin is asserted.
+The subsequent project receipt records the URHWXImage work check at
+this pin. See Section 42.1 for its scope.
 
 28. RESIDUAL-IMAGE ROOT AND ITS COMPLETE COMPOSITION
 ---------------------------------------------------
 
 STRENGTH_BX_RECORD BX-13
 Title: Re-instantiation on the uncleared transfer image
-Status: B-Tier closed on paper; new composition not separately Lean-checked
+Status: Complete paper proof. WX06.restrict_image and the Grand-image
+root have a later recorded work check. See K-01 and K-03.
 Dependencies: RI-01, RI-02, RI-03, RI-07; retained BX-10/BX-12
 
 28.1 REMOVE ALREADY-HANDLED MODEL OBJECTS FROM THE ENERGY OBLIGATION
@@ -4771,7 +4813,8 @@ Available composition:
   Direct cover, or heckeCoverOfCompletion G matchL on the actual selected family.
   DAI/URH_WX01_PRELEAN.md indexes the WX01 endpoints. selected_local_cover uses only the chosen completions. selected_hecke_cover derives matchL from gamma expansions and cofinal odd matches.
   Pre-Lean continuation in URHWXHeckeTwist and URHWXHeckeLog. WX01.log_cover uses finite logarithmic derivative comparisons. WX01.selected_log_cover separates translated primitive characters from the remaining selected cases.
-Dependencies: RI-03, RI-04
+  WX01.selected_providers G liftL h2 h3 uses GammaLift with the odd test of BX-16. With the same G, BX-15 also gives an exact grid criterion without a fixed g for every zero of L.
+Dependencies: RI-03, RI-04, BX-15, BX-16, J-01, J-27
 Remaining gap:
   Identify actual Grand witnesses at the original points. The shared-adapter route needs G and lifts. The mixed route needs PrimitiveLogImages and a LogLift for every selected object with a zero outside the translated marks.
 Evidence: DAI/URH_WX_NATIVE.md records the conditional URHWXHeckeScope check at 02631ab4e3. The two new modules are uncompiled. No actual supplier is credited.
@@ -4784,8 +4827,9 @@ Required contract:
   C.dedekind : ZeroCover (dedekindMarked literalDedekindFamily) selectedFamilies.hecke.marked.
 Available composition:
   literalCoverOfTrivialValues triv, or direct inclusion of trivialHeckeSector marks using literalCover_iff_trivialSector.
+  BX-15 gives the exact fixed finite-list criterion (34.2) on every box. Section 35 gives an alternative using a product of the standards already supplied for h1.
   DAI/URH_WX02_PRELEAN.md sections 4–6 give an equivalent contour test on paper and index WX02.selected_providers for the conditional Euler construction.
-Dependencies: RI-03, RI-04, RI-05
+Dependencies: RI-03, RI-04, RI-05, BX-15, BX-16, J-03, J-05
 Remaining gap:
   The actual inclusion into the selected Hecke family is required. Constructing the separate trivial sector does not establish that inclusion.
 Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
@@ -4799,10 +4843,11 @@ Required contract:
 Available composition:
   productOfEuler, faithful residual-product construction, or productOfOddMatches with its complete hypotheses.
   DAI/URH_WX03_PRELEAN.md derives the cyclic product when each power occurs at its own conductor and gives an exact test for lists with finite-order Hecke labels.
+  BX-18 constructs the record from one covering field per distinct strip function under countability. Individually matched finite-order labels suffice on that route. For the stronger literal reading, retain the companion/product checks of J-07.
   DAI/URH_WX03_PRELEAN_PREFIX.txt maps the uncompiled WX03.mixedProduct to both roots under MixedSupply selectedFamilies.finiteHecke.
-Dependencies: RI-03, RI-04, RI-05
+Dependencies: RI-03, RI-04, RI-05, BX-17, BX-18, J-07, J-10
 Remaining gap:
-  The selected containing factors and literal arithmetic identities remain required. Local one-factor cases and the constructor do not cover every selected object automatically.
+  A faithful construction still needs the containing factors and literal identities. The record-only route needs actual one-field inclusions and countability as in BX-18. Neither set of inputs is supplied for all selected objects.
 Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
 
 WX_RECORD WX-I04
@@ -4814,7 +4859,8 @@ Required contract:
 Available composition:
   An actual Grand AxisReadout, or the centered divisor supplied by an actual selected GlobalPLSIAdapter G, or a direct proof of ReflectLeft.
   DAI/URH_WX04_PRELEAN.md section 6 gives reflection from a matched functional equation and an exact test when only extra left-hand marks remain. No prime-statistic match is needed for this step.
-Dependencies: RI-01, RI-02
+  The same G in WX01.selected_providers yields rhoG. With separate completions the forward implication for left marks and reverse implication for right zeros on the same g suffice by the functional equation.
+Dependencies: RI-01, RI-02, BX-22, J-06, J-22, J-27
 Remaining gap:
   Full readout construction is no longer required in R_IMAGE. Reflection itself is not a field of RHFamilyData or LanglandsFamily.
 Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
@@ -4828,7 +4874,8 @@ Required contract:
 Available composition:
   An actual motivic AxisReadout/CenteredDivisor, or a direct selected reflection theorem.
   DAI/URH_WX05_PRELEAN.md sections 1 and 5 give an equivalent comparison on finite strip grids and its prime-power version. Sections 6–7 give reflection from positive Artin orders or a matching strip functional equation.
-Dependencies: RI-01, RI-02
+  BX-15 gives the fixed-threshold version of the exact grid test. BX-17 gives reflection for marks matching positive signed Artin orders and a separate descent under off-line detection.
+Dependencies: RI-01, RI-02, BX-15, BX-17, J-08
 Remaining gap:
   Strip holomorphy and one nonzero strip value do not supply reflection. No selected motivic reflection instance is constructed here.
 Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
@@ -4841,8 +4888,9 @@ Required contract:
   An actual model S, raw image I_G, all selected Grand RightImage transfers, gp : PrimeCayleyContinuationInputs S, and RadiusBounds r (finitePrimeLaguerre S d) for every d in I_G_star.
 Available composition:
   The fixed r(m)=1+1/(m+1); residual-image restriction BX-13; BX-11 dyadic conversion as a paper alternative.
-  DAI/URH_WX06_PRELEAN.md section 5 connects the tests to model energy under a nonvanishing analytic normalization. DAI/URH_WX06_PRELEAN_PREFIX.txt indexes uncompiled Lean source for the BX-13 restriction, Cayley transfer, representative estimates and both conditional roots.
-Dependencies: RI-01, RI-02, RI-07, RI-08
+  DAI/URH_WX06_PRELEAN.md section 5 connects the tests to model energy under a nonvanishing analytic normalization. DAI/URH_WX06_PRELEAN_PREFIX.txt indexes the Worker 1 check at 94d15bd5d9 for the BX-13 restriction, Cayley transfer, representative estimates and both conditional roots.
+  BX-19 and BX-20 replace the energy input by either exact vanishing liminf under P. BX-21 constructs P from the stated Euler germ, absolute moment and holomorphic regularization. The one-sided prime inequalities in Section 43 remain unproved.
+Dependencies: RI-01, RI-02, RI-07, RI-08, BX-19..BX-22, J-11..J-19
 Remaining gap:
   Model realization, Grand-to-model transfer, the analytic package and actual residual-image energy estimates remain explicit fields. The Hecke-to-Grand cover cannot be reversed to supply this transfer.
 Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
@@ -4855,9 +4903,10 @@ Required contract:
   An actual model T, raw image I_M, all selected motivic RightImage transfers, mp : PrimeCayleyContinuationInputs T, and RadiusBounds r (finitePrimeLaguerre T d) for every d in I_M_star.
 Available composition:
   If supplied, encodeM and matchM give I_M=Set.range encodeM; energy is then required only on its uncleared image. Use the same fixed radius sequence.
-Dependencies: RI-01, RI-02, RI-07, RI-08
+  BX-17 and BX-22 reuse the exact Grand model, transfer and estimates when every right mark has the stated signed-order detection. A sufficient partial application only needs separate exclusion for the remaining objects.
+Dependencies: RI-01, RI-02, RI-07, RI-08, BX-17, BX-19..BX-22, J-07, J-08
 Remaining gap:
-  The actual encoding/value identity or other valid transfer, continuation package and energy estimates have not been supplied. No surjectivity or inverse encoding is required.
+  The shared route still needs detection at the selected motivic marks and the Grand certificate. Objects outside it need their own transfer and exclusion. No surjectivity or inverse encoding is required.
 Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
 
 Migration from the retained readout profile:
@@ -4880,7 +4929,8 @@ supplied. No equivalence between the bare two profiles is asserted.
 -------------------------------------------
 
 All RI source entries below use bc5a6f069a50cacc132116c026668726af78008c.
-They record inspected prepared source, not a new native receipt.
+The URHWXImage receipt for that revision is listed in Section 42.1.
+Other names retain their own source and report scopes.
 The existing CV-03 receipt remains scoped to a5f58dce and its original
 36 final reports. Source #print axioms commands are not printed-result
 evidence until a matching execution result is available.
@@ -4901,7 +4951,7 @@ Declarations:
 File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXImage.lean
 Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXImage.lean
 Role: Exact current source root, fixed cofinal radii, quantitative BX-10 extraction and the cofinal-radius transfer-image branch of BX-12.
-Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+Evidence: Source at bc5a6f06. See Section 42.1 for the scope of the URHWXImage work check. Individual axiom reports are not inferred by association.
 
 REINSTANTIATION_SOURCE_RECORD RI-02
 Declarations:
@@ -4921,7 +4971,7 @@ Declarations:
 File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXResidual.lean
 Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXResidual.lean
 Role: Minimal marked-zero reflection, exclusion through RegularRight/AfterRemoval, residual energy, shared Grand completion and abstract interface boundaries. BX-13 combines this removal mechanism with RI-01's image receiver.
-Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+Evidence: Source at bc5a6f06. See Section 42.1 for the scope of the URHWXImage work check. Individual axiom reports are not inferred by association.
 
 REINSTANTIATION_SOURCE_RECORD RI-03
 Declarations:
@@ -4931,7 +4981,7 @@ Declarations:
 File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean
 Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean
 Role: Exact three downward providers and the reduction of the unchanged selected URH predicate to the Grand and motivic line laws.
-Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+Evidence: Source at bc5a6f06. See Section 42.1 for the scope of the URHWXImage work check. Individual axiom reports are not inferred by association.
 
 REINSTANTIATION_SOURCE_RECORD RI-04
 Declarations:
@@ -4945,7 +4995,7 @@ Declarations:
 File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXProduct.lean
 Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXProduct.lean
 Role: Concrete coverage constructors from actual value identities, punctured holomorphy and containing Euler products.
-Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+Evidence: Source at bc5a6f06. See Section 42.1 for the scope of the URHWXImage work check. Individual axiom reports are not inferred by association.
 
 REINSTANTIATION_SOURCE_RECORD RI-05
 Declarations:
@@ -4961,7 +5011,7 @@ Declarations:
 File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXTrivial.lean
 Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXTrivial.lean
 Role: Constructed trivial sector, its required inclusion into selected Hecke, faithful residual-product equivalence, and the alternative odd-match product constructor.
-Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+Evidence: Source at bc5a6f06. See Section 42.1 for the scope of the URHWXImage work check. Individual axiom reports are not inferred by association.
 
 REINSTANTIATION_SOURCE_RECORD RI-06
 Declarations:
@@ -4973,7 +5023,7 @@ Declarations:
 File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXFirst.lean
 Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXFirst.lean
 Role: Optional retained readout construction from one first-anchor integral with all other centered-divisor and exact-gap premises. The direct R_IMAGE root does not require this construction.
-Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+Evidence: Source at bc5a6f06. See Section 42.1 for the scope of the URHWXImage work check. Individual axiom reports are not inferred by association.
 
 REINSTANTIATION_SOURCE_RECORD RI-07
 Declarations:
@@ -4985,7 +5035,7 @@ Declarations:
 File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXEnergy.lean
 Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXEnergy.lean
 Role: Exact logarithmic energy definition and summability, weighted-L2, finite-arithmetic and right-zero exclusion interfaces.
-Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+Evidence: Source at bc5a6f06. See Section 42.1 for the scope of the URHWXImage work check. Individual axiom reports are not inferred by association.
 
 REINSTANTIATION_SOURCE_RECORD RI-08
 Declarations:
@@ -4995,7 +5045,7 @@ Declarations:
 File: langlands-assembly/LanglandsAssembly/GrandRHNativeAnalyticClosure.lean
 Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/langlands-assembly/LanglandsAssembly/GrandRHNativeAnalyticClosure.lean
 Role: Actual prime identity, absolute prime moment and Cayley continuation package; its named tail and Taylor-obstruction reductions.
-Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+Evidence: Source at bc5a6f06. See Section 42.1 for the scope of the URHWXImage work check. Individual axiom reports are not inferred by association.
 
 REINSTANTIATION_SOURCE_RECORD RI-09
 Declarations:
@@ -5011,7 +5061,7 @@ Declarations:
 File: langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean
 Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean
 Role: Exact auxiliary model and pointwise coefficient-to-right-zero contradiction used for each object in the residual image.
-Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+Evidence: Source at bc5a6f06. See Section 42.1 for the scope of the URHWXImage work check. Individual axiom reports are not inferred by association.
 
 REINSTANTIATION_SOURCE_RECORD RI-10
 Declarations:
@@ -5020,7 +5070,7 @@ Declarations:
 File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean
 Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean
 Role: Literal replay of H-01..H-07 on the unchanged readouts. The earlier CV-03 import-graph evidence stays at a5f58dce; this current-pin index is not a new execution report.
-Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+Evidence: Source at bc5a6f06. See Section 42.1 for the scope of the URHWXImage work check. Individual axiom reports are not inferred by association.
 
 REINSTANTIATION_SOURCE_RECORD RI-11
 Declarations:
@@ -5032,7 +5082,7 @@ Declarations:
 File: The_end_of_rh/UniversalRH/AxiomaticContext.lean
 Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/The_end_of_rh/UniversalRH/AxiomaticContext.lean
 Role: Standing data axiom and exact selected carrier. The Grand/motivic inclusions into the tagged family do not supply the inter-sector zero covers or arithmetic image maps.
-Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+Evidence: Source at bc5a6f06. See Section 42.1 for the scope of the URHWXImage work check. Individual axiom reports are not inferred by association.
 
 REINSTANTIATION_SOURCE_RECORD RI-12
 Declarations:
@@ -5041,9 +5091,9 @@ Declarations:
 File: The_end_of_rh/TheEndOfRH/Providers/Coverage.lean
 Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/The_end_of_rh/TheEndOfRH/Providers/Coverage.lean
 Role: Family records and explicitly separate coverage contracts. Raw family data supply no automatic reflection or arithmetic energy estimates.
-Evidence: Inspected prepared source at bc5a6f06. No matching native receipt for this revision is established here; CV-03 is not transferred to this source pin.
+Evidence: Source at bc5a6f06. See Section 42.1 for the scope of the URHWXImage work check. Individual axiom reports are not inferred by association.
 
-33. REINSTANTIATED STATUS AND EVIDENCE INVENTORY
+33. RETAINED REVISION-4 STATUS AND EVIDENCE INVENTORY
 ------------------------------------------------
 
 CURRENT TARGET
@@ -5082,8 +5132,9 @@ SOURCE EXTRACTION STATUS
     alternative in this register; this turn establishes no new extraction.
   BX-12: the cofinal-radius image branch in URHWXImage.lean passed
     with BX-10 at bc5a6f069a. See the evidence update in Section 0.
-  BX-13..BX-14: complete paper compositions added by revision 4,
-    not separately compiled new modules.
+  BX-13: later recorded source check for WX06.restrict_image and its
+    use on both sectors in WX06.selected_urh_with_grand_image.
+  BX-14: retained paper composition without a separate work check.
 
 RETAINED NATIVE EVIDENCE
   CV-03 remains tied to a5f58dce47b7643a7fb1d97d200f413ae8094eca.
@@ -5101,6 +5152,1333 @@ ACTUAL SCOPE OF THIS REVISION
   No unconditional selected-family instantiation is claimed.
   The standing selected-family data axiom remains explicit.
   No A-Tierability-ready declaration is issued.
+
+34. REINSTANTIATION AT THE CURRENT PROJECT ENDPOINTS
+---------------------------------------------------
+
+Source pin  abee08be7a89ec0cf111f9b2a34677c98e5aa303
+Target      UNIVERSAL_RH TheEndOfRH.RHAxioms.selectedUniversal
+Profile     R_IMAGE, with the seven supplier records in Section 31
+Evidence    B-Tier. The new results below are paper derivations.
+            Sections 20 and 33 retain their original evidence scopes.
+
+The first four updates since the revision-4 publication add the WX01
+Hecke constructors and the WX-01, WX-03, WX-04 and WX-05 derivations.
+They preserve the selected-family gaps. We keep those updates in the
+register and use them jointly. The final binding is in Section 41.
+Sections 41.2 and 42.1 integrate later source and worker evidence from
+four further updates. Sections 41.4 and 42.2 incorporate the subsequent
+WX02 and WX03 constructors for the literal three-provider application.
+
+Write F = selectedFamilies, S = {s in C | 0 < Re s < 1}. The symbols
+A, B below denote auxiliary arithmetic models. They never replace F.
+Z_g and Z_m are the original Grand and motivic predicates. Fix a
+Grand GlobalPLSIAdapter G when following the shared-adapter route.
+
+The exact new source binding, in namespace Secondgen.Admission.OddURH,
+is
+
+  liftL : forall L : F.hecke.Object, exists g : F.grand.Datum,
+    Nonempty (WX01.GammaLift (F.hecke.value L) (G.data g))
+
+  h1   := WX01.selected_hecke_cover G liftL
+  hD   := WX01.selected_dedekind_cover G liftL h2
+  C    := WX01.selected_providers G liftL h2 h3
+  rhoG := fun g => (divisorOfPLSI G g).reflectLeft
+
+Here h2 and h3 are precisely WX-I02 and WX-I03. The theorem giving hD
+composes h2 with h1. It cannot supply its own h2 argument. The selected
+Grand completion serves both h1 and rhoG. WX01.selected_local_cover
+only needs the chosen completions and a one-way mark implication. On
+that alternative, supply rhoG separately. The degree-one cover runs
+from a model to Grand. The arithmetic exclusion in WX-I06 still needs
+the opposite direction on right-hand marks.
+
+The other six readout conditions in WX01.Scope.other_six do not imply
+the missing cover in that abstract example. Its scope is R_READOUT.
+The example makes no identification of the actual selected carriers.
+
+34.1 AN EXACT GRID FORM OF THE HECKE AND DEDEKIND COVERS
+
+STRENGTH_BX_RECORD BX-15
+Title: Fixed finite target lists on compact strip rectangles
+Status: Complete conditional paper equivalences
+Dependencies: J-01, J-03, J-04, J-05, J-06, J-08
+
+Let f be holomorphic on S and nonzero somewhere. Let W_q be holomorphic
+target functions on S with their zeros exactly the target marks.
+Consider the pointwise condition
+
+  for every z in S with f(z)=0, some q has W_q(z)=0.              (34.1)
+
+For k>=3 let K_k be the rectangle [1/k,1-1/k] x [-k,k]. Divide each
+coordinate interval into n equal parts, retaining all grid vertices.
+For each k choose a FINITE set Q_k of target indices before refining
+the mesh. Put M_k(z) = min({1} union {|W_q(z)| : q in Q_k}).
+Then (34.1) is equivalent to the following condition.
+
+  For every k there exists Q_k such that for arbitrarily large n,
+  simultaneously at all grid vertices z of K_k,
+
+       |f(z)| <= n^(-1/2)   implies   M_k(z) <= 1/log(n+2).       (34.2)
+
+The eventual version gives the same criterion. The set Q_k can depend
+on the source object and k. It can be empty in a zero-free box.
+
+Proof. Each box has finitely many source zeros, by isolation in the
+open strip and compactness. Choose one target per zero. Near a zero
+z0 of order d, factor f(z)=(z-z0)^d u(z) with |u| bounded below by
+a positive number. The corresponding W_q is O(|z-z0|). Hence the
+antecedent forces M_k(z)=O(n^(-1/(2d))) there. This is eventually
+smaller than 1/log(n+2). A compact remainder has positive minimum
+of |f|. The finite choices give the implication eventually throughout
+the grid. Conversely approach any zero z0 by nearest grid vertices on
+the successful meshes. Their distance is O_k(1/n). Holomorphy gives
+|f(z)|=O_k(1/n), so the implication applies. Continuity of the fixed
+finite minimum gives M_k(z0)=0. A target realizes the minimum, since
+the sentinel 1 cannot do so. Exhaust S by the boxes. This proves both
+directions. The proof also tolerates uniform errors O_k(1/n) in the
+function values on each fixed box, by the triangle inequality and the
+same strict asymptotic separation of the two thresholds.
+
+WX-I01. Take f=F.hecke.value L and W_g(z)=(G.data g).F(center z).
+G.zero_readout and G.no_extra_zeros, with injective centering, identify
+these zeros with Grand marks. Thus (34.2) is exact given G. It permits
+different g for different zeros of the same L. The GammaLift route
+in Section 35 is sufficient and can choose one g for the whole L.
+
+WX-I02. Take f=d.val for every LiteralDedekindValue d and W_L=F.hecke.value L.
+The source trivialHeckeSector supplies strip holomorphy and nonvanishing
+somewhere of f. Thus this is an exact test for h2 without an all-field
+existence hypothesis or equality of the totalized functions off S.
+
+The order of quantifiers matters. For f(z)=z-1/2 and
+W_j(z)=z-1/2-i/j, the moving singleton {n} passes (34.2) eventually by
+the triangle inequality. No W_j vanishes at 1/2. Allowing Q_k to vary
+with n would accept this false cover.
+
+34.2 SAME-OBJECT REFLECTION USING THE SAME THRESHOLDS
+
+For a fixed m, put V=F.motivic.value m. For k>=5 sample x on the n+1
+equally spaced points of [1/k,1/2-1/k], including the endpoints. Put
+
+  L_{k,n}(x) = min_{r integer, |r|<=kn} |V(x+ir/n)|,
+  R_{N,n}(x) = min_{r integer, |r|<=Nn} |V(1-x+ir/n)|.
+
+WX-I05 at this object is equivalent to
+
+  for every k>=5 there exists a positive integer N such that
+  for arbitrarily large n and all sampled x,
+  L_{k,n}(x) <= n^(-1/2) implies R_{N,n}(x) <= 1/log(n+2).         (34.3)
+
+Proof. Choose a reflected witness per zero of V in the left rectangle.
+Choose N once to contain their heights. At a sampled minimum near a
+zero of order d, the left test forces horizontal distance
+O(n^(-1/(2d))) from its abscissa. Approximating its reflected height
+within 1/n therefore makes the right minimum O(n^(-1/(2d))+1/n).
+The compact remainder is handled as above. Conversely, approximate a
+left zero both in x and in height on the successful meshes. The left
+test holds eventually. The selected right heights have a convergent
+subsequence in [-N,N]. Its limit gives a zero on the same object with
+the reflected real part. This proof allows a change of ordinate and of
+multiplicity. It also tolerates errors O_{k,N}(1/n). With the uniform
+finite approximations from J-08 Section 5, use the same test on the
+approximants under their stated realization and error hypotheses.
+Neither (34.2) nor (34.3) is a finite decision procedure for all boxes.
+
+35. FINITE COEFFICIENT TESTS FOR THE SHARED HECKE LIFTS
+------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-16
+Title: A single finite Dirichlet sum per mesh for the odd matching field
+Status: Complete conditional paper equivalence
+Dependencies: J-01, J-02, J-04, J-24, J-25
+
+Fix the two coefficient sequences a,b before any sample is taken.
+Assume absolute convergence at some common real sigma. Set
+
+  Delta_n = a_n-b_n for n>=1,       A0 = sum |Delta_n| n^(-sigma),
+  x_N = 3+2N,                       D_N = sum_{n=1}^N Delta_n n^(-x_N).
+
+Then equality of all positive-index coefficients is equivalent to
+
+  |D_N| <= (N+1)^(-x_N) for arbitrarily large positive N,           (35.1)
+
+and also to liminf |D_N|^(1/x_N)=0. Indeed if k is the first nonzero
+difference, for N>=k with x_N>=sigma,
+
+  |k^x_N D_N - Delta_k|
+    <= k^sigma A0 (k/(k+1))^(x_N-sigma) -> 0.
+
+This follows by factoring (k/n)^(x_N-sigma) out of every remaining
+term and using n>=k+1. Thus |D_N|^(1/x_N) tends to 1/k. If all
+differences vanish, all D_N are zero. With the upper summation limit
+infinite, the same estimate proves equality of the positive-index
+coefficients from exact equality at arbitrarily large odd samples.
+The proof also permits certified errors e_N in D_N when
+|computed D_N|+e_N <= (N+1)^(-x_N) and |computed D_N-D_N|<=e_N.
+
+Application to GammaLift. Take a=expansion.coeff and b the coefficients
+of StandardSeries standard. An actual convergent LSeries for a and the
+right-half-plane convergence of b give a common abscissa of absolute
+convergence. The positive-index conclusion implies OddMatch by the
+series equality at 3+2j. The source GammaLift.match_strip then gives the
+multiplier for selected_hecke_cover. Keep the actual standard function,
+omitted factors, shifts, expansion and selected g fixed. Nothing here
+creates those data from a bare StripLFamily.
+
+An additional route to h2 shares the same normalized standards. Suppose
+for each literal d there is a finite nonempty list of selected Hecke
+objects with d.val equal on S to the product of their standards V_i.
+At a zero of d in S, at least one V_i vanishes, and the selected value
+f_i=V_i E_i then vanishes at that very point. This direction needs no
+division by E_i. When the continued functions agree with convergent
+Dirichlet series, apply (35.1) to the ideal-counting coefficients and
+the finite Dirichlet convolution of the b_i. In an absolute convergence
+half-plane multiplication is justified by absolute convergence. The
+identity theorem on the plane minus the finitely many possible boundary
+poles transports the identity to S. In the reverse direction used for
+h1, each omitted Euler factor is a strip unit, as in OmitsFactors.recover.
+
+36. ARTIN ORDERS AND THE SAME LITERAL DEDEKIND FIELD
+----------------------------------------------------
+
+STRENGTH_BX_RECORD BX-17
+Title: Dedekind domination of signed orders and reuse of the Grand image
+Status: Complete paper consequence of the stated classical arithmetic inputs
+Dependencies: J-03, J-04, J-07, J-08, J-09
+
+Use Artin induction, inflation, reciprocity with primitive local factors,
+and the classical one-dimensional Hecke continuation in the cited project
+derivations. All orders below are at a fixed point s in S. They are
+meromorphic orders, positive at zeros and negative at poles. The proof
+is the classical Heilbronn character argument, applied to this family.
+No assertion of general Artin holomorphy is needed.
+
+Let K/E be a finite Galois extension of number fields, group H. Write
+chi_pi for its complex irreducible characters and put
+
+  n_pi = ord_s L_E(pi),            Theta = sum_pi n_pi chi_pi,
+  z = ord_s zeta_K.
+
+These integer orders exist by Brauer's expression as a signed product
+of one-dimensional Hecke functions. The functions are nonzero on a
+right half-plane. The regular character gives Theta(1)=z by the Artin
+factorization of zeta_K. For any g in H put D=<g>. The multiplicity of
+a character lambda of D in Res_D Theta equals
+
+  <Theta, Ind_D^H lambda> = ord_s L_{K^D}(lambda) >= 0.
+
+The equality uses Frobenius reciprocity, induction and additivity of
+orders. The inequality uses strip holomorphy of the one-dimensional
+Hecke function, including the trivial character. Consequently the
+restriction to D is an actual character and |Theta(g)|<=Theta(1)=z.
+With normalized counting measure, orthogonality now gives
+
+  sum_pi n_pi^2 = ||Theta||_2^2 <= z^2.
+
+For any integral virtual character chi=sum a_pi chi_pi this proves
+
+  |ord_s L_E(chi)| <= (sum_pi a_pi^2)^(1/2) ord_s zeta_K.           (36.1)
+
+Thus even a pole detected by a nonzero signed order forces a zero of
+the same literal zeta_K. For one-dimensional finite-order labels,
+0 <= ord_s L_E(chi) <= ord_s zeta_K. Deleting finitely many local
+factors with |alpha|<=1 preserves the order on S because each factor
+1-alpha q^(-s) is a unit there. Ramified factors of the primitive
+function use inertia invariants, as in J-07. K is fixed before choosing
+s. Different objects may use different fields. To use the literal
+carrier take the genuine continuation over K, supplied by classical
+Dedekind continuation or the indicated continuation construction.
+This statement introduces no all-field provider into the selected data.
+
+36.1 REUSE FOR MOTIVIC OBJECTS
+
+Suppose a selected m has a fixed such realization and
+
+  Z_m(s) and Re s>1/2  imply  ord_s L_E(chi_m) != 0.               (36.2)
+
+Take s on the right. By (36.1) it is a zero of the literal d_K.
+The cover hD from Section 34 gives a selected Grand g with Z_g(s).
+The raw Grand transfer then supplies some d in I_G and a right-hand
+model zero. This proves RightImage Z_m A I_G. Applying BX-13 once
+restricts both transfers to I_G_star. The argument never reverses
+the Hecke-to-Grand cover. It never requires the Brauer factors to be
+represented by selected finite-Hecke objects.
+
+If the marked predicate agrees throughout S with the positive orders
+of a fixed Artin function, it also supplies WX-I05. Each completed
+one-dimensional factor has reflected orders at s and 1-conj(s).
+The gamma and pole corrections are strip units. The signed sum of the
+orders therefore has that symmetry, and the same m has the reflected
+mark. Equality with the nonzero orders also works. A one-way inclusion
+as in (36.2) alone gives no reflection.
+
+If just the implication to nonzero order is known at ALL OFF-LINE
+marks, prove the Grand line law first from its own image certificate.
+Apply hD and (36.1) to a hypothetical off-line mark on either side.
+This proves the motivic line law directly. It yields ReflectLeft by
+contradiction for a left mark. This order of proof uses no motivic
+conclusion to establish the Grand line law. For objects covered only
+on the right use an independent reflection proof such as (34.3).
+
+For a mixture of objects, obtain each covered line law in this way.
+Use independent models only for residual motivic objects as in BX-14.
+When every m satisfies (36.2) and reflection, the direct root can use
+exactly A, gp, I_G_star and the Grand energy proof in both positions.
+
+37. WHAT THE FINITE-HECKE PRODUCT RECORD ACTUALLY REQUIRES
+----------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-18
+Title: Fixed-field zero inclusion, the project product record and literal equality
+Status: Complete paper implications with separate scopes
+Dependencies: J-03, J-05, J-07, J-09, J-10, J-20, J-21, J-28, BX-17
+
+Write H=F.finiteHecke, h_L=H.value L restricted to S. Define
+
+  U(H) := for every L there exists one literal d_L such that
+          for every s in S, h_L(s)=0 implies d_L.val(s)=0.
+
+A field in U(H) is fixed for that L, independently of s. A ZeroCover
+may choose its field separately at every zero. Preserve this distinction.
+
+The following implications always hold.
+
+  Product with the literal reading d.val
+    => Nonempty (FiniteHeckeDedekindProduct literalDedekindFamily H)
+    => U(H)
+    => ZeroCover H.marked (dedekindMarked literalDedekindFamily).
+
+For the middle implication take d_L=P.extension L. The containing
+factor forces a product zero, product_identity gives a zero of the
+reading, and zero_readout gives a zero of d_L.val. No division is used.
+The literal reading is equivalent to ResidualProducts H by J-05.
+In particular the cyclic construction of J-07 requires selected
+companions at their own conductors for that construction. For one
+label alone, (36.1) or the cyclic product over the arithmetic powers
+gives U(H) even when those companions are absent.
+
+37.1 EXACT RECORD FOR COUNTABLY MANY DISTINCT STRIP FUNCTIONS
+
+Assume the set of distinct h_L is at most countable. Then U(H)
+suffices to construct the displayed project record with its stated
+zero_readout. The proof uses the classical quadratic Hecke factorization
+and the existence of completely split primes from Chebotarev, in the
+same arithmetic setting as J-07. It leaves the stronger literal-product
+problem separate.
+
+Enumerate the distinct strip functions without repeats, with finite
+enumeration allowed. For each h_i choose a covering field K_i from U(H)
+using one representative of that function. Enlarge K_i by successive
+quadratic extensions until its final absolute degree is larger than all
+previous final degrees. Such extensions exist by adjoining a square
+root of an element of valuation one at a finite prime. At each step
+K'/K the factorization zeta_K'=zeta_K L_K(chi) for the quadratic
+character preserves every preceding zero on S, with at least the same
+multiplicity. Use the resulting continuations as literal values d_i.
+
+They are distinct even on S. If two were equal there, continuation
+would imply equality on Re s>1. A prime splitting completely in the
+common normal closure of the two fields has ideal-counting coefficient
+equal to the corresponding absolute degree in each zeta series. The
+degrees differ. This contradicts uniqueness of the absolutely convergent
+Dirichlet coefficients. This pairwise use of Chebotarev suffices.
+
+For every L with strip function h_i, set extension L=d_i, count L=1,
+factor L 0=L. Put dedekindValue d_i=h_i on S and use d_i.val elsewhere.
+For d outside the image use d.val throughout. Distinctness makes this
+one well-defined reading, even for many objects realizing the same h_i.
+Containment and product_identity follow from the sole factor. The
+inclusions just proved give zero_readout at each d_i and the literal
+definition gives it elsewhere. For an empty carrier the extension and
+factor fields have empty domain and the literal reading suffices.
+
+This constructs exactly the seven fields in J-10. It does not identify
+the one-term product with zeta of the enlarged field. When the intended
+claim includes dedekindValue d = d.val, use the separate faithful
+construction of J-05 and J-07. No arbitrary values at the removed pole
+are needed for the countable construction.
+
+In particular, individual finite-order Hecke labels including finite
+Euler deletions as in J-07 suffice for this record. Up to isomorphism
+there are countably many number fields and finite extensions inside
+the algebraic numbers. Each finite Galois group has finitely many
+one-dimensional characters, and each set of finite deletions is a
+finite subset of a countable set of places. Thus the resulting strip
+functions are countable, regardless of repeated selected labels.
+Their one-field inclusions follow from Section 36. This is a sufficient
+input for h3. No such labelling of the actual H is supplied by RHAX00.
+
+37.2 DIRECT VARIANT FOR ZERO COVERAGE ONLY
+
+If only the pointwise finite-Hecke ZeroCover is supplied, transfer each
+finite-Hecke mark to a literal mark and then via hD to Grand. The eight
+cases of canonical_iff_grand_motivic now give the identical conclusion
+on selectedUniversal, replacing only the finite-Hecke case by this
+pointwise implication. Use literal_dirichlet_line on the original and
+Dirichlet tags, h1 for general Hecke, hD for both Dedekind tags, and the
+two individual line laws on Grand and motivic. This is a separate paper
+composition. A pointwise ZeroCover by itself cannot be passed as the
+classField field in the source application. The active record remains
+the exact project contract.
+
+38. SPARSE ONE-SIDED PRIME TEST WITH AN EXACT LIMIT
+--------------------------------------------------
+
+STRENGTH_BX_RECORD BX-19
+Title: Recover the nearest Cayley zero radius from sparse real parts
+Status: Complete conditional paper theorem, including the phase bound
+Dependencies: J-11..J-15, J-18, J-19, RI-01
+
+Fix one model A, P : PrimeCayleyContinuationInputs A, and d : A.Datum.
+Put
+
+  H(w) = P.continuation.regularized d w,
+  c_k  = finitePrimeLaguerre A d k,
+  t_k  = [w^k](H'(w)/H(w)),
+  R    = min({1} union {|w| : |w|<1 and H(w)=0}).
+
+H is holomorphic on the open unit disk and H(0) is nonzero. Any disk
+zero makes the minimum attainable by isolation and compactness inside
+the disk. Thus 0<R<=1. By continuation_taylor_eq and P.exponentialTail,
+
+  |t_k-c_k| <= B (677/1000)^k                                      (38.1)
+
+for some finite B depending on the object. This is the logarithmic
+derivative H'/H. Its sign and the index offset below are essential.
+
+Let h_j,L_j be ANY positive integer sequences both tending to infinity.
+For a real x put [x]_+=max(x,0). Define the finite statistic
+
+  D_j(d) = max_{1<=a<=L_j}
+          log(1 + [-Re c_{a h_j - 1}]_+) / (a h_j).
+
+Then
+
+  lim_{j->infinity} D_j(d) = -log R.                               (38.2)
+
+In particular one can prescribe h_j=2^(2^j), L_j=j for j>=1.
+The statistic uses j real parts of finite prime sums at that stage.
+Their individual prime cutoffs still grow as floor(exp(4k)). Sparsity
+of coefficient indices alone gives no practical complexity guarantee.
+
+38.1 THE FINITE PHASE INEQUALITY
+
+For any m>=1, angles theta_i and positive weights p_i summing to one,
+and ANY positive integer h, put T_a=sum_i p_i cos(a h theta_i). Then
+
+  max_{1<=a<=4m} T_a >= 1/(2m(4m-1)).                              (38.3)
+
+Proof. Set n=4m+1. For 0<=b<n form the real unit vectors with coordinate
+pairs sqrt(p_i)(cos(b h theta_i), sin(b h theta_i)). Their Gram matrix
+G is positive semidefinite of rank at most 2m. Its trace is n. By
+Cauchy-Schwarz, tr(G^2)>=n^2/(2m). The sum of all entries is the squared
+norm of the vector sum and is nonnegative. Put
+delta=max(0,T_1,...,T_{4m}). Every off-diagonal entry x is in [-1,delta].
+The inequality (x+1)(x-delta)<=0 gives x^2<=(delta-1)x+delta.
+The off-diagonal sum is at least -n. Since delta<=1, summation yields
+
+  n^2/(2m) <= tr(G^2) <= n+(1-delta)n+delta n(n-1)
+                         = 2n+delta n(n-2).
+
+Rearranging gives delta>=1/(2m(4m-1)), proving (38.3).
+
+The length 4m is sharp for this phase lemma. For equal weights take
+theta_i=(2i-1)pi/(2m), 1<=i<=m, and h=1 modulo 4m. The angles and
+their negatives form the odd multiples of pi/(2m) on the circle.
+A geometric sum gives T_a=0 unless 2m divides a, then
+T_a=(-1)^(a/(2m)). The first positive value occurs at 4m.
+This is sharpness for arbitrary phases. No realization of the example
+by a selected arithmetic object is assumed.
+
+38.2 PROOF OF THE LIMIT
+
+First, for every 0<r<R the logarithmic derivative is holomorphic on a
+neighborhood of the closed r-disk. Cauchy's bound and (38.1) give
+|c_{u-1}| <= C_r r^(-u) for all u>=1. The upper limit of D_j is at
+most -log r, since u=a h_j>=h_j and log(1+C_r)/h_j tends to zero.
+Let r increase to R. Nonnegativity proves (38.2) when R=1.
+
+When R<1 write the distinct nearest zeros as R exp(i theta_i), with
+positive integer multiplicities mu_i, 1<=i<=m. Choose R<rho<1 with
+no further zeros on or inside |w|=rho. This is possible by discreteness
+on any slightly larger compact subdisk. Subtract
+
+  sum_i mu_i/(w-R exp(i theta_i))
+
+from H'/H. The remainder is holomorphic on a neighborhood of the
+closed rho-disk. Its coefficients are O(rho^(-k)). Expanding each
+subtracted term at zero and using (38.1) gives
+
+  c_{u-1} = -R^(-u) S_u + O(rho^(-u)),
+  S_u     = sum_i mu_i exp(-i u theta_i).                           (38.4)
+
+The coefficient of w^(u-1) in 1/(w-alpha) is -alpha^(-u).
+Let M=sum_i mu_i. For all sufficiently large j, L_j>=4m. Apply
+(38.3) to p_i=mu_i/M and h=h_j. Some a<=4m gives
+Re S_{a h_j}>=M/(2m(4m-1)). The relative remainder in (38.4) is
+O((R/rho)^u), uniformly negligible for u>=h_j. Consequently
+
+  -Re c_{a h_j - 1} >= M R^(-a h_j)/(4m(4m-1))
+
+for that a at all sufficiently large stages. Taking logarithms proves
+the lower limit -log R. This proves (38.2) for the actual registered
+coefficients. The positivity used here comes from zero multiplicities
+of the holomorphic continuation. An arbitrary signed pole expansion
+or a bare growth obstruction does not justify this step.
+
+38.3 THE EXACT ONE-SIDED INPUT
+
+For the fixed object under P, each of the following is equivalent.
+
+  (i)   liminf D_j(d)=0.
+  (ii)  For every epsilon>0, at arbitrarily large j, simultaneously
+        for all a=1,...,L_j,
+           Re c_{a h_j-1} >= -exp(epsilon a h_j).
+  (iii) H has no zeros in the open unit disk.
+  (iv)  Subexponential c.
+  (v)   RadiusBounds reciprocal c, where reciprocal(p)=1+1/(p+1).
+
+Indeed (38.2) proves (i) iff (iii). The logarithmic maximum gives
+(i) => (ii), and (ii) gives D_j <= epsilon+log(2)/h_j on its witnesses.
+For (iii) => (iv) choose r=1/b for every b>1 in the Cauchy bound.
+Conversely (iv) bounds D_j above by log b+o(1) for every b>1.
+For (iv) iff (v), apply weightedL2_iff_subexponential,
+weightedL2_iff_logEnergy and logEnergy_iff_radii reciprocal_radii.
+Thus a proof of (ii) supplies the original cofinal-radius argument.
+The successful stages may depend on the object and epsilon. The same
+stage must handle every tested multiple in its finite list.
+
+One direction toward the line law suffices. A model nontrivial zero s
+with Re s>1/2 maps by continuation_rightZeroReadout to the disk zero
+w=(s-3)/(s+2). Therefore
+
+  lim D_j >= log |(s+2)/(s-3)|
+           = (1/2) log(1+10(Re s-1/2)/|s-3|^2) > 0.               (38.5)
+
+A liminf upper bound eta>=0 excludes every such model zero with
+10(Re s-1/2) > (exp(2 eta)-1)|s-3|^2. The location inequality concerns
+the model zero. A general RightImage need not preserve that geometry.
+The full disk may also contain zeros unrelated to selected marks.
+Section 41 states an extra hypothesis for the converse at URH level.
+
+39. ARBITRARILY SPARSE MOVING-ENERGY DIAGONALS
+----------------------------------------------
+
+STRENGTH_BX_RECORD BX-20
+Title: Exact exponential rate of the registered prefix energy
+Status: Complete conditional paper theorem
+Dependencies: BX-19, J-11..J-15, J-23
+
+Keep the same object and continuation. For any b_N>1 tending to 1,
+N>=2, define
+
+  E_N = PrefixEnergy(c,b_N,N)
+      = (1/log N) sum_{j=1}^N (1/j) sum_{k=0}^{j-1} |c_k|^2 b_N^(-2k).
+
+Then
+  lim log(1+E_N)/N = -2 log R.                                    (39.1)
+
+If R<1, there are constants C1,C2>0 for all sufficiently large N with
+
+  C1 <= N log N (R b_N)^(2N) E_N <= C2.                            (39.2)
+
+Proof. For R=1, Cauchy's bound at every 0<r<1 gives
+E_N <= C'_r N r^(-2N) for N>=2, since the harmonic sum divided by
+log N stays bounded and b_N>=1. Let r tend to 1 after the upper limit.
+
+For R<1 put A_u=R^u c_{u-1}. By (38.4), A_u=-S_u+O((R/rho)^u)
+and the A_u are bounded. Reindex k=N-1-ell. Exactly,
+
+  N log N (R b_N)^(2N) E_N
+    = b_N^2 sum_{ell=0}^{N-1} (R b_N)^(2ell)
+        (N sum_{j=N-ell}^N 1/j) |A_{N-ell}|^2.
+
+Eventually R b_N<=q<1. The parenthesis is between ell+1 and
+(ell+1)^2, since N/(N-ell)<=ell+1. Summability of
+sum (ell+1)^2 q^(2ell) proves the upper bound. For the lower bound,
+use the first m terms. The vector (S_N,...,S_{N-m+1}) is the
+Vandermonde matrix (exp(i ell theta_i))_{0<=ell<m,1<=i<=m} applied to
+(mu_i exp(-i N theta_i))_i. Its input has fixed positive norm. The
+matrix is invertible because the nearest zeros are distinct. Its inverse
+has finite norm. The output norm is uniformly bounded below and the same
+holds for (A_N,...,A_{N-m+1}) for large N by the decaying remainder.
+Each of the first m weights is bounded away from zero. This proves
+(39.2). Taking logarithms and using log b_N -> 0 proves (39.1).
+
+CORRECTION:
+With the supplied holomorphic continuation and the prime coefficient
+identity and tail, a vanishing normalized energy liminf along ANY
+unbounded subsequence already implies (iii) and hence all of (i)..(v)
+in Section 38.3. In particular take b_N=1+1/N on any unbounded subset
+of dyadic N. Section 24.6 remains valid for arbitrary sequences. Its
+spike example has no reason to admit the expansion (38.4), which forces
+a large contribution in every final block of m coefficients when R<1.
+No interchange of a free diagonal with a pointwise convergence theorem
+is used.
+
+40. CONSTRUCTING THE CONTINUATION PACKAGE FROM AN EULER GERM
+------------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-21
+Title: Exact prime identity, moment and pole-aware continuation from local data
+Status: Complete conditional paper construction
+Dependencies: J-06, J-08, J-11..J-13, J-16, J-17
+
+The following is a sufficient construction for the P used in Sections
+38 and 39. It makes the extra arithmetic hypotheses explicit. Work with
+each datum d of the actual AutomorphicData A. Write L=A.standardL d,
+Q=A.poleFactor d and v_n=A.vonMangoldt d n.
+
+  (a) L and Q are holomorphic and nonzero near 3. On a neighborhood
+      of 3 one has -L'(s)/L(s)=sum_{n>=2} v_n n^(-s).
+      The coefficients and Q are the actual model fields.
+  (b) sum_{n>=2} |v_n| n^(-5/4) is finite.
+  (c) There is a holomorphic U on Re s>1/2 agreeing with QL near 3
+      and throughout 1/2<Re s<1. Removed boundary poles can have their
+      genuine continued values. In particular U(3) is nonzero.
+
+Define phi(w)=3+5w/(1-w), H(w)=U(phi(w)) on the disk. Since
+Re(phi(w))-1/2=(5/2)(1-|w|^2)/|1-w|^2, H is holomorphic there.
+It satisfies centerNonzero, centerGerm and stripAgreement exactly.
+Extend H arbitrarily outside the disk when a total function is required.
+This gives CayleyHolomorphicContinuation. Condition (b) gives the
+registered AbsolutePrimeMomentSummability including the zeros at n<2.
+
+Near w=0 the chain rule gives
+
+  H'/H = (Q o phi)'/(Q o phi)
+         - 5 sum_{n>=2} v_n n^(-3) (1-w)^(-2)
+                           exp(-5 log n w/(1-w)).
+
+The series converges normally on a sufficiently small closed circle
+and its interior, by (b) and Re(phi(w))>=5/4 there. Hence the Cauchy
+coefficient integral can be taken term by term. For x>=0,
+
+  [w^k](1-w)^(-2) exp(-x w/(1-w))
+    = sum_{j=0}^k (-x)^j/j! binom(k+1,j+1)
+    = laguerreOne k x.
+
+Indeed the j-th exponential term contributes w^j (1-w)^(-j-2)
+times (-x)^j/j!. Thus the infinite prime sum with the exact source
+Laguerre kernel equals (poleTaylorCoefficient - taylorCoefficient)/5.
+This supplies PrimeLaguerreIdentity, including its sign and the factor
+five. Together (a)..(c) construct all fields of P, and the project's
+exponentialTail gives (38.1) with its unchanged finite cutoff.
+
+40.1 SUFFICIENT LOCAL ESTIMATES FOR THE ABSOLUTE MOMENT
+
+If log L(s)=sum ell_n n^(-s) near 3 and sum |ell_n|n^(-sigma0)
+converges for some sigma0<5/4, take v_n=ell_n log n. The factor
+(log n)n^(-(5/4-sigma0)) is bounded, proving (b) and justifying
+differentiation locally. For finite-order Artin data the unit modulus
+bound on Frobenius eigenvalues gives this directly for 1<sigma0<5/4.
+This moment computation alone says nothing about holomorphy of a
+general Artin L-function. The signed-order route in Section 36 does
+not need an Artin Cayley continuation.
+
+Here is a second conditional check in the normalization of J-06.
+For a prime ideal of norm q and exponent r>=1 put
+u(q,r)=sum_t alpha_{q,t}^r with the prime ideal still part of the index.
+The norm twist has modulus one on the coefficient. After multiplication
+by log(q^r), the term of the Euler logarithm contributes
+(log q) u(q,r), up to that unit twist. Combine equal norms by the
+triangle inequality. At finitely many exceptional places |alpha|<=q
+suffices by a geometric series. On the other places assume the positive
+Rankin-Selberg moment
+
+  sum_{q,r} (log q) |u(q,r)|^2 q^(-5r/4) < infinity.               (40.1)
+
+Then Cauchy-Schwarz proves (b) since sum_{q,r}(log q)q^(-5r/4) is
+finite. For the latter bound, use q=p^f, at most [K:Q] places over p,
+f<=[K:Q], sum the geometric series and compare with
+sum_{n>=2}(log n)n^(-5/4).
+
+One sufficient analytic input for (40.1) is that the Dirichlet series
+with these nonnegative coefficients converges far to the right and its
+sum has holomorphic continuation along the real interval (1,infinity).
+This can be supplied by an appropriate incomplete Rankin-Selberg
+logarithmic derivative with the displayed local coefficients. To see
+the implication, suppose its abscissa of convergence sigma_c is >1.
+In a disk of radius delta>0 around sigma_c the continuation is
+holomorphic. Choose x=sigma_c+delta/4 and expand at x toward
+x-delta/2<sigma_c. All contributions to the Taylor series in the
+leftward displacement are nonnegative. Termwise derivatives are valid
+at x by absolute convergence slightly to its left. Interchanging the
+two nonnegative sums gives a finite value of the Dirichlet series
+at x-delta/2, by the exponential series, a contradiction. Thus the
+abscissa is at most 1, proving (40.1). This conditional argument does
+not infer (b) from convergence of the Euler logarithm merely at 5/2.
+
+For a matched unitary cuspidal object, a pole-clearing factor must
+include the actual twist. In the notation v=s+i tau of J-06, Q may be
+(v-1)^delta when this is the only pole on Re s>1/2. Supply its actual
+continued product and the relation of completed marks to the finite
+part. Poles of archimedean factors and any extra zeros introduced by
+regularization must be tracked for a converse. No prime-statistic
+equality, G or automorphic label is inferred from this computation.
+
+41. ASSEMBLY WITH ONE ARITHMETIC MODEL
+--------------------------------------
+
+STRENGTH_BX_RECORD BX-22
+Title: A single Grand image supplies both sectors under Artin detection
+Status: Complete conditional paper application of the exact source root
+Dependencies: BX-13, BX-15..BX-21 as indicated below, J-01..J-28
+
+Assume the following on the unchanged selected families.
+
+  1. G and liftL of Section 34. For liftL one may use (35.1) with all
+     its other fixed GammaLift data. Alternatively construct h1 and
+     rhoG separately as in Sections 34 and 34.1 or J-06 Section 6.
+
+  2. h2 by (34.2) for the literal values, by the product of standards
+     in Section 35, or directly. Supply h3 by a faithful product or the
+     exact record construction in Section 37. In the latter case record
+     explicitly which interpretation is being used.
+
+  3. For each motivic m, reflection by (34.3) or signed-order symmetry
+     and right-hand detection (36.2). The alternative with all off-line
+     marks detected in Section 36.1 also suffices.
+
+  4. A single actual A, P : PrimeCayleyContinuationInputs A, a subset
+     I of A.Datum, and gImage : forall g, RightImage Z_g A I.
+     Section 40 is one construction of P. A sufficient transfer sends
+     g to an encoded d in I and takes every right mark s to a strip
+     zero of A.standardL d at s. The actual RightImage type permits
+     a different zero and an object depending on the mark.
+
+  5. For each d in I_star, prove the one-sided estimate in
+     Section 38.3(ii) or the vanishing normalized energy liminf from
+     Section 39. Here
+       I_star = {d in I | not (RegularRight (A.standardL d)
+                                and AfterRemoval (A.standardL d))}.
+     The same fixed h_j,L_j may be used for every d. The successful
+     stages can vary by d and epsilon.
+
+Derivation. Construct C, hD and rhoG as in Section 34. Restrict gImage
+to I_star by BX-13. Under (36.2), the composition at the SAME s is
+
+  Z_m(s) with Re s>1/2
+    => a nonzero signed order at s
+    => d_K.val(s)=0 with s in S
+    => a selected Hecke zero at s
+    => a selected Grand mark at s
+    => a model right zero on I_star by gImageStar.
+
+Call this last transfer mImageStar. By BX-19 or BX-20 and Section 38.3
+obtain eStar : forall d in I_star,
+  RadiusBounds reciprocal (finitePrimeLaguerre A d).
+The argument order of the existing declaration is exactly
+
+  selected_urh_of_images C rhoG rhoM
+    gImageStar mImageStar P P
+    reciprocal_radii reciprocal_radii
+    eStar eStar
+
+with both implicit models A, both subsets I_star and both radius
+sequences reciprocal. The result is UNIVERSAL_RH selectedUniversal.
+No common family of model witnesses for all marks is presupposed.
+
+In the one-way off-line variant first use
+  (rhoG g).line_of_image (gImageStar g)
+    P.exponentialTail P.taylorObstruction reciprocal_radii eStar
+for each g. Then Section 36 gives rhoM, and the same displayed root
+applies. There is no recursive appeal to the desired URH conclusion.
+
+If the motivic detection premise fails to cover all objects, retain
+the original independent WX-I07 certificate on the residual objects.
+The separate objectwise route of BX-14 applies. A single model for all
+motives is a conditional specialization, not a feature of RHAX00.
+
+41.1 PRECISE CONVERSE
+
+Retain items 1..4 and assume additionally that for each d in I_star,
+any zero of P.continuation.regularized d in the open disk gives some
+off-line mark of selectedUniversal. Then URH rules out such disk
+zeros. By (38.2) it gives item 5 for every d. Under exactly these added
+coverage hypotheses the one-sided estimate, the vanishing normalized
+energy liminf and URH are equivalent. Without the extra implication,
+we assert only the forward route from the estimate to URH. The
+project's continuation_rightZeroReadout goes from a right model zero
+to a disk zero. It does not assert the converse. For example, an
+extraneous zero of a pole factor could make a disk test stronger.
+
+41.2 BINDING TO THE LATER GRAND IMAGE CONSTRUCTOR
+
+The later project sources at 9611fa3588d8876d808869d2a9caf09b18e77803
+give a shorter application of the same root. Use the namespace
+Secondgen.Admission.OddURH.WX06. In this section, GI is a GrandImage.
+It is distinct from G, the Grand GlobalPLSIAdapter.
+
+Construct GI with these exact fields from Section 41.
+
+  model   := A
+  indices := I
+  image   := gImage
+  inputs  := P
+  bounds  := eStar
+
+In particular I_star is exactly WX06.residualImage A I.
+WX06.restrict_image is the source implementation of BX-13.
+WX06.sparseEnergy_iff_subexponential converts the conclusion of
+Section 38.3 to SparseEnergy. Then imageEstimate_iff_radiusBounds
+converts the objectwise estimates into GI.bounds. For a range encoding
+one can use GrandImage.of_range with same-point preservation, or
+GrandImage.of_diskMatch with the necessary germ, pole and zero data.
+
+For each m construct mImageRaw from (36.2), hD and GI.image, using the
+raw I rather than performing the residual restriction first. The exact
+later application is
+
+  WX06.selected_urh_with_grand_image
+    C rhoG rhoM GI mImageRaw GI.inputs GI.bounds
+
+where the implicit motivic model is GI.model and J=GI.indices. The
+source applies restrict_image in both sectors internally. With the
+one-way off-axis match, GI.line rhoG first gives the Grand line law.
+Use this to obtain rhoM as in Section 36.1. The source also gives
+GI.budget h4 if the retained actual readout family h4 is supplied.
+
+The two sparse tests have different quantifiers. WX06.SparseEnergy
+chooses arbitrarily large radius indices, then a bound and arbitrarily
+large prefix lengths at each such radius. It is equivalent to LogEnergy
+for arbitrary coefficient sequences. The test in Sections 38 and 39
+chooses only one coefficient list or one moving prefix per stage.
+Its converse uses the actual analytic germ and tail.
+
+41.3 EQUIVALENCE WITH THE MATCHED COMPLETION AND REPRESENTATIVES
+
+STRENGTH_BX_RECORD BX-23
+Title: Exact rates under analytic units and positive products
+Status: Complete conditional paper theorem
+Dependencies: BX-19, BX-20, BX-22, K-01..K-05
+
+For one selected g let H_g be the centered completion in WX-04. Under
+the exact matches of WX-06 Section 5, a holomorphic nowhere-zero U
+on the unit disk satisfies near zero
+
+  cayleyRegularized A (encode g) w = U(w) H_g(phi(w)-1/2).
+
+By the center germ and analytic uniqueness, the continued disk function
+equals this product throughout the disk. Its disk zeros thus correspond
+to right-hand completion zeros. Under the assumed two-way selected mark
+identification, these zeros give actual off-line Grand marks. This is a
+sufficient construction of the additional converse in Section 41.1 for
+the range image. For each d in that image take a witness g. Duplicated
+encodings cause no problem.
+
+In particular under these matches the signed limit vanishes if and
+only if the completion has no right-hand zero. Reflection makes this
+equivalent to zero off-axis multiplicity. Invoking the separate WX-06
+paper limit (1), this is equivalent to liminf D_X^*<2 or to K_X<=1
+for arbitrarily large X. D_X^* and K_X are the scaled gap and root
+count of that note. They are different from D_j here. This connection
+uses the paper moving-cutoff theorem in addition to the stated matches.
+The source DiskMatch condition is weaker and alone gives only transfer.
+
+More generally, let F and F_i be regularized disk functions with their
+own actual continuation packages. Suppose for positive integers p,q_i
+and a finite nonempty list of representatives there is a germ identity
+
+  F^p = U product_i F_i^(q_i)
+
+at zero, with U a holomorphic unit on the whole disk. Both sides are
+holomorphic on the disk, so uniqueness continues the identity there.
+Orders obey p ord_w F = sum_i q_i ord_w F_i. All orders on the right
+are nonnegative. Hence the disk zeros of F are the union of those of
+the F_i, with no possible cancellation. Their capped radii satisfy
+R(F)=min_i R(F_i). Equations (38.2) and (39.1) give
+
+  signed rate(F) = max_i signed rate(F_i),
+  energy rate(F) = max_i energy rate(F_i).
+
+Thus estimates on representatives suffice even for this product and
+unit relation. The source imageEstimate_of_representatives handles
+equal germs. The more general relation above is a paper bridge to
+its desired ImageEstimate conclusion via sparseEnergy_iff_subexponential.
+A unit defined only near zero is insufficient, since it can acquire
+zeros elsewhere. Signed exponents could cancel zeros and would invalidate
+the asserted equality of rates. No common successful stage across
+representatives is needed.
+
+41.4 LITERAL THREE-PROVIDER APPLICATION
+
+The later WX02 and WX03 source at 94bebf100db9d2258f034433e7055862cbbbb5d0
+supplies the following explicit specialization. Take actual inputs
+
+  E : WX02.EulerRealization selectedFamilies.hecke
+  M : WX03.MixedSupply selectedFamilies.finiteHecke.
+
+Use the same G and liftL as in Section 34. Then
+
+  h1 := WX01.selected_hecke_cover G liftL
+  h2 := WX02.selected_h2 E
+  h3 := WX03.mixedProduct M
+  C  := WX01.selected_providers G liftL h2 h3
+  hD := WX01.selected_dedekind_cover G liftL h2
+
+Equivalently construct C by WX02.selected_providers h1 E h3.
+WX02.EulerRealization.witness fixes one selected Hecke object per
+literal value with the same strip zeros. It allows a finite set of
+omitted places on a connected analytic region containing 2 and the
+strip while avoiding 1. WX03.MixedSupply asks for a cyclic or trace
+list for each object outside the one-factor cases. The theorem
+WX03.mixedProduct_value supplies equality of the reading with d.val
+for every d. Thus this instance uses the faithful product and does
+not need the countable, record-only construction in Section 37.1.
+
+With mImageRaw from (36.2), the resulting term in source argument order is
+
+  WX06.selected_urh_with_grand_image
+    (WX01.selected_providers G liftL (WX02.selected_h2 E)
+      (WX03.mixedProduct M))
+    (fun g => (divisorOfPLSI G g).reflectLeft)
+    rhoM GI mImageRaw GI.inputs GI.bounds
+
+Use the hD displayed above in the proof of mImageRaw. All terms refer
+to the same selectedFamilies. This is a paper binding to the prepared
+signatures. Neither E nor M nor any other selected supplier is assumed
+to have been constructed. The separate older worker receipts do not
+check this combined expression.
+
+42. DIRECT SOURCE INDEX FOR REVISION 5
+---------------------------------------
+
+The J entries use the inspected project pin abee08be7a89ec0cf111f9b2a34677c98e5aa303.
+J-04, J-06, J-07 and J-08 are mathematical source notes. The other
+entries are declarations located by static source inspection. Prior
+receipts retain their exact historical pins. No current worker result
+is inferred. The BX names in this revision designate the paper proofs
+above. They are not declaration names at this source pin.
+
+REPLAY_SOURCE_RECORD J-01
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHecke.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHecke.lean#L25-L322
+Declarations:
+  Secondgen.Admission.OddURH.WX01.OmitsFactors
+  Secondgen.Admission.OddURH.WX01.OmitsFactors.recover
+  Secondgen.Admission.OddURH.WX01.degree_one_cover
+  Secondgen.Admission.OddURH.WX01.StandardSeries
+  Secondgen.Admission.OddURH.WX01.OddMatch
+  Secondgen.Admission.OddURH.WX01.StandardSeries.right
+  Secondgen.Admission.OddURH.WX01.completion_on_strip
+  Secondgen.Admission.OddURH.WX01.LocalCompletion
+  Secondgen.Admission.OddURH.WX01.selected_local_cover
+  Secondgen.Admission.OddURH.WX01.GammaLift
+  Secondgen.Admission.OddURH.WX01.GammaLift.match_strip
+  Secondgen.Admission.OddURH.WX01.selected_hecke_cover
+  Secondgen.Admission.OddURH.WX01.selected_dedekind_cover
+  Secondgen.Admission.OddURH.WX01.selected_providers
+  Secondgen.Admission.OddURH.WX01.selected_root
+Role: Selected coverage constructors. The arithmetic realization, expansion and mark identification are arguments.
+
+REPLAY_SOURCE_RECORD J-02
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeScope.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeScope.lean#L74-L94
+Declarations:
+  Secondgen.Admission.OddURH.WX01.Scope.other_six
+  Secondgen.Admission.OddURH.WX01.Scope.no_cover
+Role: Abstract R_READOUT boundary. The chosen carrier in the example is not F.
+
+REPLAY_SOURCE_RECORD J-03
+File: The_end_of_rh/TheEndOfRH/Core/Family.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/The_end_of_rh/TheEndOfRH/Core/Family.lean#L12-L54
+Declarations:
+  TheEndOfRH.InCriticalStrip
+  TheEndOfRH.ZeroCover
+  TheEndOfRH.restrictRH
+  TheEndOfRH.ZeroCover.trans
+  TheEndOfRH.grandMarked
+  TheEndOfRH.dedekindMarked
+  TheEndOfRH.StripLFamily
+  TheEndOfRH.StripLFamily.marked
+Role: Same-point zero transport and strip isolation hypotheses.
+
+REPLAY_SOURCE_RECORD J-04
+File: DAI/URH_WX01_PRELEAN.md
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/DAI/URH_WX01_PRELEAN.md
+Role: Local and global Hecke lifts, conductor normalization and constant selected-index requirements.
+
+REPLAY_SOURCE_RECORD J-05
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXTrivial.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXTrivial.lean#L21-L146
+Declarations:
+  Secondgen.Admission.OddURH.strip_avoids_pole
+  Secondgen.Admission.OddURH.continuation_nonzero_on_strip
+  Secondgen.Admission.OddURH.literal_holomorphic
+  Secondgen.Admission.OddURH.trivialHeckeSector
+  Secondgen.Admission.OddURH.literalCover_iff_trivialSector
+  Secondgen.Admission.OddURH.ResidualProducts
+  Secondgen.Admission.OddURH.literalProduct_iff_residual
+Role: Literal strip functions and the separate faithful product criterion.
+
+REPLAY_SOURCE_RECORD J-06
+File: DAI/URH_WX04_PRELEAN.md
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/DAI/URH_WX04_PRELEAN.md
+Role: Sections 1, 2 and 6. Completed normalizations, Euler coefficients, twisting, transfer of reflected marks and the separate prime-statistic identification.
+
+REPLAY_SOURCE_RECORD J-07
+File: DAI/URH_WX03_PRELEAN.md
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/DAI/URH_WX03_PRELEAN.md
+Role: Sections 1 through 6. Cyclic factorization, local ramification, finite lists, arithmetic labels and the difference between readings.
+
+REPLAY_SOURCE_RECORD J-08
+File: DAI/URH_WX05_PRELEAN.md
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/DAI/URH_WX05_PRELEAN.md
+Role: Sections 1, 5, 6 and 7. Motivic grids, approximations, meromorphic Artin orders and same-object reflection.
+
+REPLAY_SOURCE_RECORD J-09
+File: The_end_of_rh/DedekindRH/LiteralCoverage.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/The_end_of_rh/DedekindRH/LiteralCoverage.lean#L19-L76
+Declarations:
+  TheEndOfRH.DedekindContinuation.eqOn_punctured
+  TheEndOfRH.DedekindContinuation.eq_of_strip
+  TheEndOfRH.IsDedekindValue
+  TheEndOfRH.LiteralDedekindValue
+  TheEndOfRH.literalDedekindFamily
+  TheEndOfRH.DedekindContinuation.toLiteralValue
+Role: Literal carrier and equality away from the pole.
+
+REPLAY_SOURCE_RECORD J-10
+File: The_end_of_rh/TheEndOfRH/Providers/Arithmetic.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/The_end_of_rh/TheEndOfRH/Providers/Arithmetic.lean#L26-L36
+Declarations:
+  TheEndOfRH.FiniteHeckeDedekindProduct
+Role: Seven record fields. The reading has its own zero implication.
+
+REPLAY_SOURCE_RECORD J-11
+File: langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean#L22-L126
+Declarations:
+  LanglandsAssembly.GrandRHArithmeticSkeleton.AutomorphicData
+  LanglandsAssembly.GrandRHArithmeticSkeleton.NontrivialZero
+  LanglandsAssembly.GrandRHArithmeticSkeleton.primeCayley
+  LanglandsAssembly.GrandRHArithmeticSkeleton.regularizedL
+  LanglandsAssembly.GrandRHArithmeticSkeleton.cayleyLogDerivative
+  LanglandsAssembly.GrandRHArithmeticSkeleton.poleLogDerivative
+  LanglandsAssembly.GrandRHArithmeticSkeleton.taylorCoefficient
+  LanglandsAssembly.GrandRHArithmeticSkeleton.poleTaylorCoefficient
+  LanglandsAssembly.GrandRHArithmeticSkeleton.laguerreOne
+  LanglandsAssembly.GrandRHArithmeticSkeleton.primeCutoff
+  LanglandsAssembly.GrandRHArithmeticSkeleton.primeLaguerreTerm
+  LanglandsAssembly.GrandRHArithmeticSkeleton.finitePrimeLaguerre
+  LanglandsAssembly.GrandRHArithmeticSkeleton.PrimeLaguerreIdentity
+  LanglandsAssembly.GrandRHArithmeticSkeleton.Subexponential
+  LanglandsAssembly.GrandRHArithmeticSkeleton.ExponentialTail
+Role: Exact normalization, arithmetic cutoff, prime sum, sign, Taylor convention and tail.
+
+REPLAY_SOURCE_RECORD J-12
+File: langlands-assembly/LanglandsAssembly/GrandRHNativeAnalyticClosure.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/langlands-assembly/LanglandsAssembly/GrandRHNativeAnalyticClosure.lean#L73-L86
+Declarations:
+  LanglandsAssembly.GrandRHNativeAnalyticClosure.PrimeCayleyContinuationInputs
+  LanglandsAssembly.GrandRHNativeAnalyticClosure.PrimeCayleyContinuationInputs.exponentialTail
+  LanglandsAssembly.GrandRHNativeAnalyticClosure.PrimeCayleyContinuationInputs.taylorObstruction
+Role: Three actual analytic fields and both named consequences.
+
+REPLAY_SOURCE_RECORD J-13
+File: langlands-assembly/LanglandsAssembly/GrandRHPoleRegularization.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/langlands-assembly/LanglandsAssembly/GrandRHPoleRegularization.lean#L48-L101
+Declarations:
+  LanglandsAssembly.GrandRHPoleRegularization.CayleyHolomorphicContinuation
+  LanglandsAssembly.GrandRHPoleRegularization.continuation_taylor_eq
+  LanglandsAssembly.GrandRHPoleRegularization.continuation_rightZeroReadout
+  LanglandsAssembly.GrandRHPoleRegularization.taylorObstruction_of_continuation
+Role: Taylor germ and the forward reading of a model zero into the disk.
+
+REPLAY_SOURCE_RECORD J-14
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXImage.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXImage.lean#L21-L134
+Declarations:
+  Secondgen.Admission.OddURH.PrefixEnergy
+  Secondgen.Admission.OddURH.total_energy_of_cofinal
+  Secondgen.Admission.OddURH.coefficient_of_cofinal
+  Secondgen.Admission.OddURH.CofinalRadii
+  Secondgen.Admission.OddURH.RadiusBounds
+  Secondgen.Admission.OddURH.logEnergy_iff_radii
+  Secondgen.Admission.OddURH.reciprocal_radii
+  Secondgen.Admission.OddURH.RightImage
+  Secondgen.Admission.OddURH.ReflectLeft.line_of_image
+  Secondgen.Admission.OddURH.AxisReadout.sparse_of_image
+  Secondgen.Admission.OddURH.selected_urh_of_images
+Role: Direct typed application. The two model variables can coincide.
+
+REPLAY_SOURCE_RECORD J-15
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXEnergy.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXEnergy.lean#L27-L66
+Declarations:
+  Secondgen.Admission.OddURH.summable_iff_log_prefix
+  Secondgen.Admission.OddURH.LogEnergy
+  Secondgen.Admission.OddURH.weightedL2_iff_logEnergy
+  Secondgen.Admission.OddURH.finiteArithmeticBound_iff_logEnergy
+  Secondgen.Admission.OddURH.rightZeroFree_of_logEnergy
+Role: Objectwise logarithmic energy and weighted square summability.
+
+REPLAY_SOURCE_RECORD J-16
+File: langlands-assembly/LanglandsAssembly/GrandRHPrimeTail.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/langlands-assembly/LanglandsAssembly/GrandRHPrimeTail.lean#L48-L82
+Declarations:
+  LanglandsAssembly.GrandRHPrimeTail.fullPrimeTerm
+  LanglandsAssembly.GrandRHPrimeTail.absolutePrimeWeight
+  LanglandsAssembly.GrandRHPrimeTail.AbsolutePrimeMomentSummability
+  LanglandsAssembly.GrandRHPrimeTail.exponentialTail_of_primeMoment
+Role: The absolute moment is at 5/4.
+
+REPLAY_SOURCE_RECORD J-17
+File: langlands-assembly/LanglandsAssembly/GrandRHLaguerreEnvelope.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/langlands-assembly/LanglandsAssembly/GrandRHLaguerreEnvelope.lean#L44-L190
+Declarations:
+  LanglandsAssembly.GrandRHLaguerreEnvelope.laguerreOne_abs_le_exp
+  LanglandsAssembly.GrandRHLaguerreEnvelope.laguerreTailEnvelope_native
+  LanglandsAssembly.GrandRHLaguerreEnvelope.exponentialTail_of_primeIdentity_and_absoluteMoment
+Role: Registered tail bound at the unchanged cutoff.
+
+REPLAY_SOURCE_RECORD J-18
+File: langlands-assembly/LanglandsAssembly/GrandRHNativeCircle.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/langlands-assembly/LanglandsAssembly/GrandRHNativeCircle.lean#L24-L69
+Declarations:
+  LanglandsAssembly.GrandRHNativeCircle.WeightedL2
+  LanglandsAssembly.GrandRHNativeCircle.weightedEnergy
+  LanglandsAssembly.GrandRHNativeCircle.weightedL2_iff_subexponential
+Role: Conversion between coefficient growth and weighted square summability.
+
+REPLAY_SOURCE_RECORD J-19
+File: langlands-assembly/LanglandsAssembly/GrandRHCayleyGeometry.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/langlands-assembly/LanglandsAssembly/GrandRHCayleyGeometry.lean#L23-L73
+Declarations:
+  LanglandsAssembly.GrandRHCayleyGeometry.inversePrimeCayley
+  LanglandsAssembly.GrandRHCayleyGeometry.inversePrimeCayley_normSq_gap
+  LanglandsAssembly.GrandRHCayleyGeometry.inversePrimeCayley_norm_lt_one
+  LanglandsAssembly.GrandRHCayleyGeometry.primeCayley_inverse
+Role: Inverse Cayley coordinate and the quantitative right-strip inequality.
+
+REPLAY_SOURCE_RECORD J-20
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean#L28-L65
+Declarations:
+  Secondgen.Admission.OddURH.DownwardProviders
+  Secondgen.Admission.OddURH.literal_dirichlet_line
+  Secondgen.Admission.OddURH.canonical_iff_grand_motivic
+  Secondgen.Admission.OddURH.selected_iff_grand_motivic
+Role: Three providers and the eight-tag assembly on the original U.
+
+REPLAY_SOURCE_RECORD J-21
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXSplit.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBXSplit.lean#L14-L85
+Declarations:
+  Secondgen.Admission.OddURH.finiteHecke_zero_cover
+  Secondgen.Admission.OddURH.DownwardProviders.dedekind_cover
+  Secondgen.Admission.OddURH.DownwardProviders.finiteHecke_cover
+  Secondgen.Admission.OddURH.selected_split
+Role: Composition at one complex point and containment in the actual product.
+
+REPLAY_SOURCE_RECORD J-22
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXResidual.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXResidual.lean#L20-L130
+Declarations:
+  Secondgen.Admission.OddURH.ReflectLeft
+  Secondgen.Admission.OddURH.ReflectLeft.iff_no_right
+  Secondgen.Admission.OddURH.ReflectLeft.line_of_removal
+  Secondgen.Admission.OddURH.RemainingEnergy
+  Secondgen.Admission.OddURH.rightZeroFree_of_remaining
+  Secondgen.Admission.OddURH.CenteredDivisor.reflectLeft
+Role: Minimal reflection and the clearance argument of BX-13.
+
+REPLAY_SOURCE_RECORD J-23
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean#L8-L22
+Declarations:
+  Secondgen.Admission.OddURH.logAverage
+Role: Positive outer summation indices and log N normalization.
+Definition used by logAverage: Secondgen.Admission.OZDIAsym.LogarithmicDensity.mean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/OZDI_asym/OZDI_asym/LogarithmicDensity/Average.lean#L11-L16
+
+REPLAY_SOURCE_RECORD J-24
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHGamma.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHGamma.lean#L20-L38
+Declarations:
+  Secondgen.Admission.OddURH.GammaData
+  Secondgen.Admission.OddURH.GammaData.factor
+  Secondgen.Admission.OddURH.GammaExpansion
+Role: Convergent coefficient series and right-half-plane expansion used in BX-16.
+
+REPLAY_SOURCE_RECORD J-25
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSparseIdentity.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSparseIdentity.lean#L20-L50
+Declarations:
+  Secondgen.Admission.OddURH.coefficients_zero_of_frequent
+  Secondgen.Admission.OddURH.lseries_zero_of_frequent
+Role: Exact infinite-sample uniqueness used by the source OddMatch construction.
+
+REPLAY_SOURCE_RECORD J-26
+File: The_end_of_rh/UniversalRH/AxiomaticContext.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/The_end_of_rh/UniversalRH/AxiomaticContext.lean#L11-L23
+Declarations:
+  TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA
+  TheEndOfRH.RHAxioms.selectedFamilies
+  TheEndOfRH.RHAxioms.selectedUniversal
+Role: The fixed selected data and literal override.
+
+REPLAY_SOURCE_RECORD J-27
+File: langlands-assembly/LanglandsAssembly/PoissonLelongTopLevel.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/langlands-assembly/LanglandsAssembly/PoissonLelongTopLevel.lean#L21-L29
+Declarations:
+  LanglandsAssembly.PoissonLelongTopLevel.GlobalPLSIAdapter
+Role: Entire centered functions, their zero reading and absence of extra zeros.
+
+REPLAY_SOURCE_RECORD J-28
+File: The_end_of_rh/DedekindRH/Statement.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/abee08be7a89ec0cf111f9b2a34677c98e5aa303/The_end_of_rh/DedekindRH/Statement.lean#L18-L22
+Declarations:
+  TheEndOfRH.DedekindContinuation
+Role: Holomorphy off 1 and right half-plane ideal-counting agreement.
+
+Classical arithmetic inputs cited by the project notes
+
+  Global reciprocity and cyclic characters, used in Sections 36 and 37
+  https://www.jmilne.org/math/CourseNotes/CFT.pdf#page=187
+
+  Artin formalism, induction and one-dimensional realizations
+  https://www.math.iitb.ac.in/~dprasad/artin.pdf#page=4
+  https://arxiv.org/abs/1509.06883
+
+  Unitary normalization and degree-one analytic continuation
+  https://arxiv.org/abs/2303.16889
+
+These references identify the external mathematics used in J-06..J-08.
+The elementary proofs in Sections 34..41 specify how those inputs enter.
+The transcription of those external results into Lean is not claimed.
+
+42.1 ADDITIONAL SOURCE BINDINGS AND RECORDED WORKER EVIDENCE
+
+The register was integrated with the subsequent project changes at
+9611fa3588d8876d808869d2a9caf09b18e77803. K-01..K-04 below link directly to the
+recorded WX-06 work-check source. Their texts were also compared to the
+integration snapshot. K-05 and K-06 are project notes.
+
+REPLAY_SOURCE_RECORD K-01
+Declarations: WX06.residualImage, restrict_image, SparseEnergy,
+  sparseEnergy_iff, ImageEstimate, budget_of_image, obstruction_of_failure
+Source: https://github.com/randogelist/attack-on-stokes/blob/94d15bd5d9272021d3f0f04fb0c37d22bd916ed3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Image.lean#L21-L101
+Role: BX-13 restriction, sparse radius indices and the image estimate.
+
+REPLAY_SOURCE_RECORD K-02
+Declarations: WX06.DiskMatch, zero_of_diskMatch,
+  sparseEnergy_iff_subexponential, sparseEnergy_iff_taylor,
+  sparseEnergy_iff_of_germ, imageEstimate_of_representatives
+Source: https://github.com/randogelist/attack-on-stokes/blob/94d15bd5d9272021d3f0f04fb0c37d22bd916ed3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Transfer.lean#L28-L94
+Role: Conditional right-zero transfer and equality of regularized germs.
+
+REPLAY_SOURCE_RECORD K-03
+Declarations: WX06.imageEstimate_iff_radiusBounds, GrandImage,
+  GrandImage.of_range, GrandImage.of_diskMatch, GrandImage.no_right,
+  GrandImage.line, GrandImage.budget, selected_urh_with_grand_image
+Source: https://github.com/randogelist/attack-on-stokes/blob/94d15bd5d9272021d3f0f04fb0c37d22bd916ed3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Grand.lean#L21-L106
+Role: Exact shared-model binding in Section 41.2.
+
+REPLAY_SOURCE_RECORD K-04
+Declaration: WX06.selected_root_with_wx06 and the check-file probes
+Source: https://github.com/randogelist/attack-on-stokes/blob/94d15bd5d9272021d3f0f04fb0c37d22bd916ed3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Check.lean
+Role: Readout replay and the declaration list for the WX-06 work check.
+
+REPLAY_SOURCE_RECORD K-05
+Source: https://github.com/randogelist/attack-on-stokes/blob/9611fa3588d8876d808869d2a9caf09b18e77803/DAI/URH_WX06_PRELEAN.md
+Guide: https://github.com/randogelist/attack-on-stokes/blob/9611fa3588d8876d808869d2a9caf09b18e77803/DAI/URH_WX06_PRELEAN_PREFIX.txt
+Role: Separate finite-cutoff limit, completion match and evidence scope.
+
+REPLAY_SOURCE_RECORD K-06
+Source: https://github.com/randogelist/attack-on-stokes/blob/9611fa3588d8876d808869d2a9caf09b18e77803/DAI/URH_WX_NATIVE.md
+Guide: https://github.com/randogelist/attack-on-stokes/blob/9611fa3588d8876d808869d2a9caf09b18e77803/DAI/URH_WX01_PRELEAN.md
+Role: Repository record of the following Worker 1 work checks.
+
+Recorded build results, attempt 1, exit 0. Counts are standard-three
+and standard-three plus RHAX00_FAMILY_DATA, respectively. These are
+the repository's receipt reports. No job-state query was made here.
+
+  URHWXImage      49 +  6
+  bc5a6f069a50cacc132116c026668726af78008c
+  https://github.com/randogelist/test/actions/runs/50548149513/job/155971026925
+
+  URHWXHeckeScope  9 +  5
+  02631ab4e3ab5d0080fbb299b4105eded507e218
+  https://github.com/randogelist/test/actions/runs/50551457973/job/155981348397
+
+  URHWX06Check    23 + 11
+  ebd1aeb6989aa3caf5705fa77cee1a7af20530ef
+  https://github.com/randogelist/test/actions/runs/50551756400/job/155982267640
+
+  URHWX06Check    23 + 11
+  94d15bd5d9272021d3f0f04fb0c37d22bd916ed3
+  https://github.com/randogelist/test/actions/runs/50552109644/job/155983367291
+
+The latter two runs cover overlapping reports. Do not add them as
+distinct results. The Hecke source at 9611fa35 simplifies three local
+instance expressions relative to the receipt pin. No separate pass is
+inferred for those edits. The recorded WX-06 checks cover the source
+receivers and restrict_image. They do not establish the moving-cutoff
+paper theorem or the new BX-15..BX-23 derivations.
+
+42.2 ADDITIONAL HECKE AND FINITE-PRODUCT CONSTRUCTORS
+
+REPLAY_SOURCE_RECORD K-07
+Declarations: WX02.EulerRealization, EulerRealization.witness,
+  EulerRealization.sector, selected_h2, selected_providers, selected_root
+Source: https://github.com/randogelist/attack-on-stokes/blob/94bebf100db9d2258f034433e7055862cbbbb5d0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekind.lean#L117-L175
+Guide: https://github.com/randogelist/attack-on-stokes/blob/94bebf100db9d2258f034433e7055862cbbbb5d0/DAI/URH_WX02_PRELEAN.md
+Evidence: Prepared source at the integration pin, no work check inferred.
+
+REPLAY_SOURCE_RECORD K-08
+Declarations: WX03.MixedSupply, residual_of_mixed, mixedProduct,
+  mixedProduct_value, mixed_zero_cover
+Source: https://github.com/randogelist/attack-on-stokes/blob/94bebf100db9d2258f034433e7055862cbbbb5d0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Trace.lean#L236-L257
+Applications: WX03.selected_root_with_wx03, selected_images_with_wxi03
+Source: https://github.com/randogelist/attack-on-stokes/blob/94bebf100db9d2258f034433e7055862cbbbb5d0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Check.lean#L36-L62
+Guide: https://github.com/randogelist/attack-on-stokes/blob/94bebf100db9d2258f034433e7055862cbbbb5d0/DAI/URH_WX03_PRELEAN_PREFIX.txt
+Evidence: Prepared source at the integration pin, no work check inferred.
+
+43. CURRENT STATUS AFTER REINSTANTIATION
+----------------------------------------
+
+BX-15   exact grid tests for same-point covers and motivic reflection
+BX-16   finite coefficient test for the Hecke lift's odd matching field
+BX-17   Heilbronn character argument and shared Grand transfer
+BX-18   countable strip-function construction for the project record
+BX-19   sparse signed prime statistic and exact nearest-zero rate
+BX-20   exact moving-energy rate and cofinal subsequence criterion
+BX-21   construction of the analytic package under explicit Euler inputs
+BX-22   shared-model application of the source root, with converse scope
+BX-23   exact rate transfer through analytic units and positive products
+
+All nine are paper implications with their stated assumptions. They
+are additional to BX-01..BX-14. The existing active register has seven
+parent contracts. The new tests and constructions are ways to supply
+those contracts. Counting another profile or its method fields as extra
+parents would double count. No selected supplier has been discharged by
+the abstract arguments.
+
+The most direct remaining analytic task within this specialization is
+the following finite prime-sum estimate. For each d in the uncleared
+Grand image and each epsilon>0, show that arbitrarily large j satisfy
+
+  Re (poleTaylorCoefficient A d k
+       - 5 sum_{n=2}^{floor(exp(4k))} primeLaguerreTerm A d k n)
+      >= -exp(epsilon (k+1))
+  for every k=a*2^(2^j)-1 with 1<=a<=j.
+
+BX-19 shows why these one-sided real inequalities suffice under the
+actual continuation package. The inequalities themselves are open.
+Proofs of the coverage, continuation, reflection and arithmetic
+identifications cannot be replaced by the sparse test. A motivic object
+outside the shared Artin route still needs its own exclusion argument.
+
+Evidence remains source-bound. CV-03 at a5f58dce reported 36 final
+declarations, with 29 standard-three and seven additionally using
+RHAX00_FAMILY_DATA. Section 42.1 lists the later module-specific
+Worker 1 results recorded by the project. No new check was run for
+this text. The argument neither assumes RHAX04_CLASS_FIELD_PRODUCT
+nor constructs the selected family from its standing data axiom.
 
 Remaining WX endpoints: 7
 
