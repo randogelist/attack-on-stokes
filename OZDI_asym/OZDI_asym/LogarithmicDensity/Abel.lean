@@ -50,11 +50,9 @@ theorem abel_upper (f : ℕ → ℝ) (hf : ∀ i, 0 ≤ f i) (hu : ∀ i, f i �
         (∑ i ∈ Finset.Icc 1 n, f i / (i : ℝ)) + 1 := by
     induction n with
     | zero =>
-      have hzero : Finset.Icc 1 (0 : ℕ) = ∅ := Finset.Icc_eq_empty_of_lt Nat.zero_lt_one
-      simp [A, hzero]
+      simp [A]
     | succ n ih =>
-      rw [Nat.succ_eq_add_one n,
-        sum_prefix_step (fun i => A i / (i : ℝ) / i) n,
+      rw [sum_prefix_step (fun i => A i / (i : ℝ) / i) n,
         sum_prefix_step (fun i => f i / (i : ℝ)) n]
       have hn : 0 < ((n + 1 : ℕ) : ℝ) := Nat.cast_pos.mpr (Nat.succ_pos n)
       have hs := abel_step hn (hup (n + 1))

@@ -194,6 +194,8 @@ $$
 The corollary `OZDI_LOGARITHMIC_DENSITY_half` gives a lower bound of $\rho/2$
 on the right if $\{n\ge3:J(n)\le n\log n/2\}$ has lower logarithmic density
 at least $\rho$. Neither mean needs to converge.
+The variant `OZDI_LOGARITHMIC_DENSITY_half_local` needs the projection
+estimate only at the scales meeting the half threshold.
 
 [Projection.lean](OZDI_asym/LogarithmicDensity/Projection.lean) makes both
 arithmetic inequalities explicit. The first bounds the algebraic fraction by

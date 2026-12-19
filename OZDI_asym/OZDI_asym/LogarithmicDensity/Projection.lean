@@ -80,35 +80,6 @@ theorem saving_prefix {J : ℕ → ℝ} (h : ProjectionBound J) (ε : ℝ) (hε 
   · linarith only [hn, he]
   · exact add_nonneg (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)) hε.le
 
-private theorem half_point (J : ℕ → ℝ) (n : ℕ) :
-    weight (halfSites J) n ≤ 2 * saving J n := by
-  unfold weight
-  by_cases h : halfSites J n
-  · rw [if_pos h, saving, if_pos h.1]
-    have hn : (1 : ℝ) < n := by exact_mod_cast (show 1 < n from lt_of_lt_of_le (by decide : (1 : ℕ) < 3) h.1)
-    have hp := mul_pos (zero_lt_one.trans hn) (Real.log_pos hn)
-    have hj : J n / ((n : ℝ) * Real.log n) ≤ 1 / 2 := by
-      apply (div_le_iff₀ hp).mpr
-      linarith only [h.2]
-    have hs := le_max_left (1 - J n / ((n : ℝ) * Real.log n)) (0 : ℝ)
-    linarith only [hj, hs]
-  · rw [if_neg h]
-    exact mul_nonneg (by norm_num) (saving_nonneg J n)
-
-theorem half_mean (J : ℕ → ℝ) (N : ℕ) :
-    mean (weight (halfSites J)) N ≤ 2 * mean (saving J) N := by
-  by_cases hz : N = 0
-  · subst N
-    simp [mean]
-  have hl := Real.log_nonneg (Nat.one_le_cast.mpr (Nat.pos_of_ne_zero hz) : (1 : ℝ) ≤ N)
-  unfold mean
-  rw [← mul_div_assoc, Finset.mul_sum]
-  apply div_le_div_of_nonneg_right _ hl
-  apply Finset.sum_le_sum
-  intro i _
-  rw [← mul_div_assoc]
-  exact div_le_div_of_nonneg_right (half_point J i) (Nat.cast_nonneg i)
-
 end Secondgen.Admission.OZDIAsym.LogarithmicDensity
 
 end
