@@ -17,8 +17,12 @@ theorem prime_rows :
   intro I c h i hi
   have hrow (n : ℕ) (hn : Nat.Prime (n + 1)) :
       (∑ j ∈ I, c j * (GP.feature j.1 j.2 n : ℂ)) = 0 := by
-    have hc := congrFun h (⟨n + 1, hn⟩ : Nat.Primes)
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at hc
+    let ev : (Nat.Primes → ℂ) →+ ℂ :=
+      { toFun := fun f => f ⟨n + 1, hn⟩
+        map_zero' := rfl
+        map_add' := fun _ _ => rfl }
+    have hc := congrArg ev h
+    rw [map_sum, map_zero] at hc
     have hw : (GP.weight n : ℂ) *
         (∑ j ∈ I, c j * (GP.feature j.1 j.2 n : ℂ)) = 0 := by
       rw [Finset.mul_sum]
