@@ -7,6 +7,7 @@ import PreLean.Spine.Admission.PAHVRPowerMoments
 import PreLean.Spine.Admission.PAHVRSubexponential
 import PreLean.Spine.Admission.PAHVREnvelope
 import PreLean.Spine.Admission.PAHVRBinomialTest
+import PreLean.Spine.Admission.PAHVRBR
 
 /-!
 # Subexponential growth and exact recovery of the P-functional
@@ -401,5 +402,24 @@ theorem algebraicIndependent_iff_ahvr_binomial_test {X : ℕ → Index → ℂ}
 theorem algebraicIndependent_iff_ahvr_finite_inequality :
     AlgebraicIndependent ℚ zetaJet ↔ AHVRFiniteInequality :=
   algebraicIndependent_iff_ahvr_binomial_test ahvrExplicitInput_accuracy
+
+/-- Conditional Ball–Rivoal specialization. A common new value works for
+all the bounded-degree offsets, and each resulting inequality holds eventually. -/
+theorem CX_BR.cofinal_finite_inequality (h : CX_BR) (I : Finset Index) (d K : ℕ) :
+    ∃ k : ℕ, K ≤ k ∧ (∀ i ∈ I, i.1 < k) ∧ Irrational (zetaJet (k, 0)).re ∧
+      ∀ a : ℚ, a ≠ 0 → ∀ q : Poly, q.vars ⊆ I → q.totalDegree ≤ d →
+        ∀ᶠ N in atTop, AHVRBinomialTest ahvrExplicitInput (brExtension k a q) N :=
+  h.cofinal_binomial_test I d K ahvrExplicitInput_accuracy
+
+/-- In the value-only affine case the witness precedes both rational coefficients. -/
+theorem CX_BR.cofinal_affine_test (h : CX_BR) (K : ℕ) :
+    ∃ k : ℕ, K ≤ k ∧ Irrational (zetaJet (k, 0)).re ∧
+      ∀ a : ℚ, a ≠ 0 → ∀ b : ℚ, ∀ᶠ N in atTop,
+        AHVRBinomialTest ahvrExplicitInput (brExtension k a (MvPolynomial.C b)) N := by
+  obtain ⟨k, hk, _, hirr, hall⟩ := h.cofinal_finite_inequality ∅ 0 K
+  refine ⟨k, hk, hirr, ?_⟩
+  intro a ha b
+  exact hall a ha (MvPolynomial.C b) (by simp [MvPolynomial.vars_C])
+    (by simp [MvPolynomial.totalDegree_C])
 
 end Secondgen.Admission

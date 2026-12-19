@@ -140,5 +140,8 @@ globs = [
   "PreLean.Spine.Admission.PAHVRExplicitInput",
   "PreLean.Spine.Admission.PAHVRBinomialFinite",
   "PreLean.Spine.Admission.PAHVRBinomialTest",
+  "PreLean.Spine.Admission.PAHVRBRRank",
+  "PreLean.Spine.Admission.PAHVRBRSpan",
+  "PreLean.Spine.Admission.PAHVRBR",
   "PreLean.Spine.Admission.PAHVRPNT",
 ]
