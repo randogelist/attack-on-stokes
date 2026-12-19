@@ -67,7 +67,7 @@ theorem log_derivative_real_tendsto {g : ℕ → ℂ} {s : ℂ}
   have hright : LSeries.abscissaOfAbsConv g < (x : ℂ).re := by
     rw [Complex.ofReal_re]
     exact ha.abscissaOfAbsConv_le.trans_lt (EReal.coe_lt_coe_iff.mpr hx)
-  rw [LSeries_deriv hright, ← mul_div_assoc, mul_neg]
+  rw [Pi.div_apply, LSeries_deriv hright, ← mul_div_assoc, mul_neg]
 
 theorem odd_log_derivative_tendsto {g : ℕ → ℂ} {s : ℂ}
     (ha : LSeriesSummable g s) (h1 : g 1 = 1) :
