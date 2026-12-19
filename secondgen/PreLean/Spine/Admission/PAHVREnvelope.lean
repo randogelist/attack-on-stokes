@@ -44,7 +44,7 @@ theorem ahvrEnvelope_obstruction {u : ℕ → ℕ → ℝ} (j : ℕ)
     exact (ahvrEnvelope_ge (by omega : j < n)).trans hbound
   have hd : n < 2 * ((j + 1) * (n / (j + 1))) := by
     have hm := Nat.mod_add_div n (j + 1)
-    have hl := Nat.mod_lt n (Nat.succ_pos j)
+    have hl : n % (j + 1) < j + 1 := Nat.mod_lt n (Nat.succ_pos j)
     omega
   have hr : (n : ℝ) < 2 * (((j + 1 : ℕ) : ℝ) * ((n / (j + 1) : ℕ) : ℝ)) := by
     exact_mod_cast hd
@@ -58,9 +58,9 @@ theorem ahvrEnvelope_obstruction {u : ℕ → ℕ → ℝ} (j : ℕ)
 abbrev AHVRPolynomial := {p : Poly // p ≠ 0}
 
 theorem exists_ahvr_enumeration : ∃ P : ℕ → AHVRPolynomial, Function.Surjective P := by
-  haveI : Countable Poly := (show Function.Injective
+  have : Countable Poly := (show Function.Injective
       (fun p : Poly => AddMonoidAlgebra.coeff p) from AddMonoidAlgebra.coeff_injective).countable
-  haveI : Nonempty AHVRPolynomial := ⟨⟨1, one_ne_zero⟩⟩
+  have : Nonempty AHVRPolynomial := ⟨⟨1, one_ne_zero⟩⟩
   exact exists_surjective_nat AHVRPolynomial
 
 /-- Any surjective enumeration works. This choice makes no complexity claim. -/

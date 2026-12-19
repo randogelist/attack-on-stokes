@@ -354,8 +354,22 @@ theorem ahvr_subexponential_iff_scalar_growth :
 
 theorem algebraicIndependent_iff_ahvr_scalar_log_rate :
     AlgebraicIndependent ℚ zetaJet ↔
-      Tendsto (fun n : ℕ => Real.log (1 + ahvrScalarGrowth n) / (n : ℝ)) atTop (𝓝 0) :=
-  algebraicIndependent_iff_ahvr_scalar_growth.trans
-    (subexponentialGrowth_iff_log (fun n => zero_le_one.trans (ahvrScalarGrowth_ge_one n)))
+      Tendsto (fun n : ℕ => Real.log (ahvrScalarGrowth n) / (n : ℝ)) atTop (𝓝 0) := by
+  rw [algebraicIndependent_iff_ahvr_scalar_growth]
+  have hpos (n : ℕ) : 0 < ahvrScalarGrowth n := zero_lt_one.trans_le (ahvrScalarGrowth_ge_one n)
+  have hcast : ∀ᶠ n : ℕ in atTop, 0 < (n : ℝ) :=
+    tendsto_natCast_atTop_atTop.eventually_gt_atTop (0 : ℝ)
+  constructor
+  · intro hg
+    refine squeeze_zero (fun n => div_nonneg
+      (Real.log_nonneg (ahvrScalarGrowth_ge_one n)) (Nat.cast_nonneg n)) ?_
+      ((subexponentialGrowth_iff_log
+        (fun n => (hpos n).le)).mp hg)
+    intro n
+    exact div_le_div_of_nonneg_right
+      (Real.log_le_log (hpos n) (le_add_of_nonneg_left zero_le_one)) (Nat.cast_nonneg n)
+  · intro ht ε hε
+    filter_upwards [(tendsto_order.mp ht).2 ε hε, hcast] with n hn hnpos
+    exact (Real.log_le_iff_le_exp (hpos n)).mp ((div_lt_iff₀ hnpos).mp hn).le
 
 end Secondgen.Admission
