@@ -2,7 +2,7 @@
 
 DAI · [Revision 4 readout and reflection contracts](https://github.com/randogelist/attack-on-stokes/tree/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05) · [Revision 5 reflection inputs](https://github.com/randogelist/attack-on-stokes/blob/6e0f87d96d5f6ff36fbdad0942490c03128d2d21/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4853-L4865)
 
-**[WX-04 / H-04](URH_WX_TASKS/WX-04_Grand_Readouts.txt) remains open for the selected family.** The [PreLean source](#prepared-prelean-source) gives a checked conditional construction. The paper argument below derives all six fields for standard completed unitary cuspidal $L$-functions over number fields using the classical analytic results in [§2](#2-the-standard-automorphic-case). [§6](#6-return-to-the-selected-family) states the transfer to the selected objects and shows why the family signature alone cannot give it.
+**[WX-04 / H-04](URH_WX_TASKS/WX-04_Grand_Readouts.txt) remains open for the selected family.** The [original conditional construction](#prepared-prelean-source) has a worker receipt. The [new Euler estimates](#prelean-estimates-from-the-local-euler-identity) are uncompiled. The paper argument below derives all six fields for standard completed unitary cuspidal $L$-functions over number fields using the classical analytic results in [§2](#2-the-standard-automorphic-case). [§6](#6-return-to-the-selected-family) states the transfer to the selected objects and shows why the family signature alone cannot give it.
 
 The arithmetic statistic uses the roots of a **finite polynomial** built at $s=3$. The input consists of prime powers up to $X$ and finitely many derivatives of the completion factor. The roots of the continued $L$-function occur only in the proof. A shrinking window recovers precisely the critical trace, even if zeros elsewhere approach the axis at large heights. A separate calculation gives the full logarithmic derivative. No sparse upper estimate enters either calculation.
 
@@ -26,7 +26,25 @@ The entry point is [`URHWXGrand.lean`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONA
 
 The source derives the compact-test limits, the [reflection of orders](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandReflection.lean), the finite logarithmic derivative identity and the full expansion. The [series argument](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandSeries.lean) then gives summability, integrability and the gap with the ordered limits. It also includes the oscillating statistic from §6 as a check on the need for convergence.
 
-The analytic estimates producing those three inputs from §1, the automorphic realization in §2 and the optional single-limit refinement in §4 remain on paper. No selected arithmetic objects, test match or sparse estimate are asserted here.
+## PreLean estimates from the local Euler identity
+
+The separate entry point [`URHWXGrandEstimates.lean`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandEstimates.lean) prepares the three inputs above. Its target is `+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXGrandEstimates:leanArts`. This extension has no build or axiom report. The receipt for `fc9bee4781` covers the earlier six modules only.
+
+For each fixed completion and its Euler data, the new construction takes the following hypotheses.
+
+| Input | Required information |
+|---|---|
+| [`LocalEuler`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandEuler.lean) | The weighted coefficient sum in §1 is finite. On one disk about $w=0$, the finite logarithms converge pointwise to a value whose exponential times $G(3+w)/G(3)$ equals $H(c+w)$. |
+| [`Completion.Growth`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandTaylor.lean) | For $2\le q<4$, the modulus of $H(c+w)$ on $\lvert w\rvert=4(2^n+c)$ is at most $\exp(Cq^n)$. The bound in §1 gives this with $q=2^\theta$ after increasing $C$. |
+| [`Clusters`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandClusters.lean) | At each fixed radius, a finite multiset partition labels one convergent polynomial root per occurrence of a completion zero. The sites cover the required heights and the remaining roots have modulus at least $N+3$. No convergence rate is assumed. |
+
+**How the estimates fit together.** The Euler tail is bounded by a constant times $X^{-1/4}$ on a smaller disk. The [coefficient estimate](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandGerm.lean) gives a polynomial error relative to the Taylor truncation of at most $C(d+1)2^{-d}$ throughout $|z-c|\le 2(d+c)$. On a fixed disk the Taylor tail is at most $B2^{-d}$. These two estimates give compact convergence and hence `AnchorLimits` for both signs of every anchor.
+
+At a root approaching a zero of order $m$, the error times $d^m$ tends to zero. Local analytic factorization then yields the distance bound $1/d$ required by `RootWindow`. This argument works with any labeling satisfying `Clusters`. It leaves the qualitative multiplicity count in §4 to be proved.
+
+For `SmallTail`, the [maximum modulus argument](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandGrowth.lean) counts polynomial roots in disks of radius $2^n$, with a degree bound once $2^n>d$. For a count at most $Kq^n$, the [sum over shells](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandTail.lean) bounds the inverse-square sum of any submultiset beyond $2^m$ by $Kq(q/4)^m/(1-q/4)$. The threshold can therefore be fixed before choosing the support radius and the prime cutoff.
+
+`selected_model_h4_of_euler` uses the constructed statistic. `selected_h4_of_euler` also requires `TestMatch`. The latter passes the same readings to `selected_euler_budget_iff` and `selected_root_of_euler`. The selected realization, the test match and the independent WX-06 estimate remain open. The optional single-limit refinement in §4 remains on paper.
 
 ## 1. Object and readings
 

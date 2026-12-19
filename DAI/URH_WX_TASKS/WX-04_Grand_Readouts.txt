@@ -37,6 +37,19 @@ selected_reflection_of_sides uses the functional equation, left marks
 giving zeros and right zeros giving marks on that same object.
 Worker 1 checked the conditional source at fc9bee4781. See DAI/URH_WX_NATIVE.md.
 
+PreLean extension for the analytic estimates
+-------------------------------------------
+
+Target +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXGrandEstimates:leanArts
+https://github.com/randogelist/attack-on-stokes/blob/main/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandEstimates.lean
+
+selected_model_h4_of_euler takes LocalEuler, Completion.Growth and
+Clusters on the same per-object data. The extension derives AnchorLimits,
+SmallTail and the rate needed to turn Clusters into RootWindow.
+selected_h4_of_euler also takes TestMatch for the existing statistic.
+selected_root_of_euler keeps the other six inputs explicit. The new
+target is uncompiled. The earlier receipt applies only to its source pin.
+
 Exact Lean goal
 ---------------
 
