@@ -221,11 +221,11 @@ uses the pinned [AHVRPNT prime-power moments](../LeanCutout/AHVRPNT/03d04eadf1a3
 for the character of conductor one. The original shifted zeta tangent and the
 new prime-power moment tangent have different weights.
 
-[Source `2bcd690138`](https://github.com/randogelist/attack-on-stokes/commit/2bcd690138ef65bd962702a46840c8d4800449a7)
-passed the native work check on `leaner-e-01` on 2026-12-19 at 00:30 UTC.
-[Request `secondgen-pahvrpnt-2bcd690138-e01`](https://github.com/randogelist/test/blob/1893e499648174d196a6437167052556ec3e1a3e/requests/secondgen-pahvrpnt-2bcd690138-e01.json)
+[Source `e65965e159`](https://github.com/randogelist/attack-on-stokes/commit/e65965e159894200dd2d9bc58d95bc02a6a422ea)
+passed the native work check on `leaner-e-01` on 2026-12-19 at 00:42 UTC.
+[Request `secondgen-pahvrpnt-e65965e159-e01`](https://github.com/randogelist/test/blob/04dd5efe52bb7bbfbe4ad8147496b00a0b67170c/requests/secondgen-pahvrpnt-e65965e159-e01.json)
 built `secondgen` target `+PreLean.Spine.Admission.PAHVRPNT:leanArts`
-with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50418301297/job/155562007981).
+with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50419717025/job/155566805567).
 The receipt covers this target at that revision.
 
 Write $g_{k,m}=(\partial_{k,m}p)(Z)$ and keep the GP indexing $N=n+1$ from
@@ -340,6 +340,35 @@ joint algebraic independence with subexponential growth of $|B_p|$ for
 every relation, and with the finite inequality for every polynomial.
 The universal estimate is open. The sums use exact real logarithms,
 and one successful stage does not prove the estimate.
+
+### Cofinal finite inequalities under Ball–Rivoal
+
+[CX_BR](PreLean/Spine/Admission/PAHVRBRRank.lean) is the external input
+that the rational span of $1,\zeta(3),\zeta(5),\ldots$ is infinite-dimensional.
+Lean derives this from unbounded ranks of the finite prefixes and proves
+it equivalent to escaping every finite-dimensional rational subspace
+beyond every starting index. The rank lower bound itself remains external
+([Rivoal, Theorem 1](https://arxiv.org/pdf/math/0008051)).
+
+Fix a finite set $I$ of jet coordinates, a degree bound $d$ and an index
+$K$. Under this hypothesis [the cofinal theorem](PreLean/Spine/Admission/PAHVRPNT.lean)
+gives a single $k\ge K$ larger than every first coordinate in $I$, with
+$\zeta(2k+3)$ irrational. For every $a\in\mathbb Q$ with $a\ne0$ and every
+rational polynomial $Q$ supported on $I$ with total degree at most $d$, put
+
+$$
+p=aX_{k,0}+Q.
+$$
+
+Then $p(Z)\ne0$, and $|\widehat B_p(N)|\le 1+2^N|p(X_N)|$ for all
+sufficiently large $N$. The choice of $k$ precedes $a,Q$, while the
+starting stage may depend on them.
+
+The [bounded-degree evaluations](PreLean/Spine/Admission/PAHVRBRSpan.lean)
+fit in a finite-dimensional rational space containing 1. Choosing an odd
+value outside that space [rules out cancellation](PreLean/Spine/Admission/PAHVRBR.lean).
+The old coordinates can include derivatives. The new value occurs only
+linearly, so the argument leaves transcendence and full OZDI open.
 
 ### Detection by shifts
 

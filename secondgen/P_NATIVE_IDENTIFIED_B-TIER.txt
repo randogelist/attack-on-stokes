@@ -6,6 +6,26 @@ Target: P_NATIVE_IDENTIFIED
 Parent architecture: P_NATIVE_IDENTIFIED -> P_FUNCTIONAL_MANGOLDT_AHVR_COHERENCE -> EFSC
 Status: active B-Tier; no A-Tier claim
 
+## Cofinal finite inequalities under CX_BR, 2026-12-19 UTC
+
+Source e65965e159894200dd2d9bc58d95bc02a6a422ea passed
++PreLean.Spine.Admission.PAHVRPNT:leanArts on leaner-e-01.
+Request secondgen-pahvrpnt-e65965e159-e01 at scheduler commit 04dd5efe52bb7bbfbe4ad8147496b00a0b67170c
+https://github.com/randogelist/test/actions/runs/50419717025/job/155566805567
+
+CX_BR is an explicit hypothesis of infinite rational dimension for
+the span of 1 and the odd zeta values. Unbounded prefix ranks imply
+this hypothesis. It is equivalent to cofinal escape from every
+finite-dimensional rational subspace.
+
+CX_BR.cofinal_finite_inequality chooses a common new irrational value
+beyond any finite set I and lower bound K. For a fixed degree bound d,
+every nonzero rational a and every Q on I of degree at most d yield
+a nonrelation a X_(k,0) + Q whose finite test passes eventually.
+The stage can depend on a and Q. The native check covers this
+conditional argument. The Ball–Rivoal estimate remains external,
+and the universal finite inequality remains open.
+
 ## Principal AHVRPNT binomial growth and finite inequality, 2026-12-19 UTC
 
 Source 2bcd690138ef65bd962702a46840c8d4800449a7 passed
