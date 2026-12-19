@@ -17,7 +17,7 @@ noncomputable section
 
 namespace Secondgen.Admission.OddURH
 
-open Filter LanglandsAssembly TheEndOfRH TheEndOfRH.RHAxioms
+open Filter MeasureTheory LanglandsAssembly TheEndOfRH TheEndOfRH.RHAxioms
 open LanglandsAssembly.PoissonLelongTopLevel LanglandsAssembly.PLSIAxiomatic
 
 section Active
@@ -61,6 +61,22 @@ theorem selected_b_tier_root
   (selected_iff_sparse_budgets ⟨h1,h2,h3⟩ h4 h5).mpr ⟨h6,h7⟩
 
 end Active
+
+/-- Under the two-sided centered divisor hypotheses, even a liminf
+bound recovers the exact sparse conditions for the two sectors.
+No motivic-to-Grand cover or AHVRPNT family extension is required. -/
+theorem selected_iff_liminf (C : DownwardProviders selectedFamilies)
+    {b f a : selectedFamilies.grand.Datum ⊕ selectedFamilies.motivic.marked.Object → ℕ → ℝ}
+    (D : ∀ k, CenteredDivisor (selectedExtra k))
+    (hg : ∀ k, Tendsto (b k) atTop atTop)
+    (hi : ∀ k j, MeasureTheory.Integrable (axisKernel (b k j)) (D k).divisor)
+    (gap : ∀ k j, f k j - a k j = ∫ p, axisKernel (b k j) p ∂(D k).divisor) :
+    UNIVERSAL_RH selectedUniversal ↔ ∀ k, gapLiminf (b k) (f k) (a k) ≤ 1 := by
+  have W : ∀ k, AxisReadout (selectedExtra k) (b k) (f k) (a k) :=
+    fun k => (D k).readout (hg k) (hi k) (gap k)
+  exact (universal_iff_sparse_exhaustion selectedUniversal.nontrivialZero
+    selectedExtra (selected_split C) W).trans
+      (forall_congr' fun k => (D k).sparse_iff_liminf_le_one (hg k) (hi k) (gap k))
 
 /-- BX-03. Both identifications refer to this object at this anchor. -/
 def arithmeticReadout {ι : Type} {Z : ι → ℂ → Prop} (G : GlobalPLSIAdapter Z)
@@ -152,6 +168,10 @@ theorem selected_urh_iff_xi_pair (C : DownwardProviders selectedFamilies)
 #print axioms CenteredDivisor.pair_excess
 #print axioms CenteredDivisor.iff_below_two
 #print axioms OddReconstruction.iff_pair_factor
+#print axioms CenteredDivisor.iff_liminf_lt_two
+#print axioms CenteredDivisor.sparse_iff_liminf_le_one
+#print axioms CenteredDivisor.sparse_of_one_add_error
+#print axioms selected_iff_liminf
 #print axioms selected_iff_pair_factors
 #print axioms selected_urh_iff_gamma_pair
 #print axioms selected_urh_iff_xi_pair

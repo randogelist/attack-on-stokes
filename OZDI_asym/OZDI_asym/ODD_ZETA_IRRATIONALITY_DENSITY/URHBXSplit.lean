@@ -37,12 +37,12 @@ theorem literal_character_zero_iff (s : ℂ) :
     CharacterZero s ↔ ∃ D, literalDirichletFamily.nontrivialZero D s := by
   constructor
   · rintro ⟨hl, hu, q, hq, χ, hp, hz⟩
-    letI : NeZero q := hq
+    let _ : NeZero q := hq
     let D : PrimitiveDirichletFactor := ⟨q, hq, χ, hp⟩
     exact ⟨D, ⟨hl, hu⟩, hz⟩
   · rintro ⟨D, hD⟩
     change InCriticalStrip s ∧ D.value s = 0 at hD
-    letI : NeZero D.modulus := D.nonzero
+    let _ : NeZero D.modulus := D.nonzero
     exact ⟨hD.1.1, hD.1.2, D.modulus, D.nonzero, D.character, D.primitive, hD.2⟩
 
 def selectedExtra :

@@ -64,7 +64,8 @@ theorem XiGerm.read {D : PoissonLelong.Datum} {j : ℕ} (h : XiGerm D j) :
     simp [AHVR.Character.completion]
   have shift : (oddAnchor j : ℂ) + 1/2 =
       (ahvrArgument (ahvrSampleShift 0) (j,0) : ℝ) := by
-    norm_num [oddAnchor, ahvrArgument, ahvrSampleShift] <;> ring
+    norm_num [oddAnchor, ahvrArgument, ahvrSampleShift]
+    ring
   change (logDeriv D.F (oddAnchor j : ℂ)).re = principalReading j
   rw [(logDeriv_congr_nhds he).self_of_nhds,
     logDeriv_const_mul (f := fun z : ℂ => OverflowResidueRH.entireRiemannXi (z + 1/2)) _ c hc,

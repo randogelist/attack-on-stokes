@@ -41,7 +41,8 @@ theorem scaled_axisKernel_tendsto (hg : Tendsto B atTop atTop)
   rw [axisKernel, if_pos (show x ≠ 0 ∧ x < B j from ⟨hx,hj⟩)]
   have hp : 0 < B j - x := sub_pos.mpr hj
   dsimp only [u]
-  field_simp <;> ring
+  field_simp
+  ring
 
 private theorem pair_le {μ : Measure (ℝ × ℝ)} {p q : ℝ × ℝ} (hne : p ≠ q)
     (hp : 1 ≤ μ.real {p}) (hq : 1 ≤ μ.real {q}) {b : ℝ}
@@ -93,6 +94,59 @@ theorem CenteredDivisor.iff_below_two (D : CenteredDivisor Z)
     by_contra hn
     obtain ⟨j,hj,hj'⟩ := (h.and_eventually (D.pair_excess hg hi gap hs hn hc)).exists
     exact hj.not_gt hj'
+
+/-- Use the extended reals so an unbounded scaled defect has a genuine
+liminf without any a priori upper-bound hypothesis. -/
+def gapLiminf (B R A : ℕ → ℝ) : EReal :=
+  liminf (fun j => ((B j * (R j - A j) : ℝ) : EReal)) atTop
+
+theorem CenteredDivisor.iff_liminf_lt_two (D : CenteredDivisor Z)
+    (hg : Tendsto B atTop atTop)
+    (hi : ∀ j, Integrable (axisKernel (B j)) D.divisor)
+    (gap : ∀ j, R j - A j = ∫ p, axisKernel (B j) p ∂D.divisor) :
+    (∀ s, Z s → s.re = (1:ℝ)/2) ↔ gapLiminf B R A < ((2 : ℝ) : EReal) := by
+  refine (D.iff_below_two hg hi gap).trans ?_
+  unfold gapLiminf
+  constructor
+  · rintro ⟨c,hc,h⟩
+    refine lt_of_le_of_lt ?_ (EReal.coe_lt_coe hc)
+    exact liminf_le_of_frequently_le' (h.mono fun _ h' => EReal.coe_le_coe h')
+  · intro h
+    obtain ⟨c,hl,hc⟩ := EReal.lt_iff_exists_real_btwn.mp h
+    refine ⟨c,EReal.coe_lt_coe_iff.mp hc,?_⟩
+    exact (frequently_lt_of_liminf_lt (by isBoundedDefault) hl).mono fun _ hj =>
+      (EReal.coe_lt_coe_iff.mp hj).le
+
+/-- Under reflection a liminf at most one recovers the *exact*
+sparse upper bound. The unrestricted AxisReadout lacks the second atom. -/
+theorem CenteredDivisor.sparse_iff_liminf_le_one (D : CenteredDivisor Z)
+    (hg : Tendsto B atTop atTop)
+    (hi : ∀ j, Integrable (axisKernel (B j)) D.divisor)
+    (gap : ∀ j, R j - A j = ∫ p, axisKernel (B j) p ∂D.divisor) :
+    (∃ᶠ j in atTop, B j * (R j - A j) ≤ 1) ↔ gapLiminf B R A ≤ 1 := by
+  constructor
+  · intro h
+    exact liminf_le_of_frequently_le' (h.mono fun _ hj => EReal.coe_le_coe hj)
+  · intro h
+    apply (D.readout hg hi gap).iff_sparse.mp
+    apply (D.iff_liminf_lt_two hg hi gap).mpr
+    exact h.trans_lt (EReal.coe_lt_coe (show (1:ℝ) < 2 by norm_num))
+
+/-- The extra tolerance can tend to zero independently for each object. -/
+theorem CenteredDivisor.sparse_of_one_add_error (D : CenteredDivisor Z)
+    (hg : Tendsto B atTop atTop)
+    (hi : ∀ j, Integrable (axisKernel (B j)) D.divisor)
+    (gap : ∀ j, R j - A j = ∫ p, axisKernel (B j) p ∂D.divisor)
+    {e : ℕ → ℝ} (he : Tendsto e atTop (𝓝 0))
+    (h : ∃ᶠ j in atTop, B j * (R j - A j) ≤ 1 + e j) :
+    ∃ᶠ j in atTop, B j * (R j - A j) ≤ 1 := by
+  apply (D.readout hg hi gap).iff_sparse.mp
+  apply (D.iff_below_two hg hi gap).mpr
+  have ht := he.eventually (Iio_mem_nhds (show (0:ℝ) < 1/2 by norm_num))
+  refine ⟨3/2,by norm_num,(h.and_eventually ht).mono ?_⟩
+  rintro j ⟨hj,hj'⟩
+  have he' : e j < 1/2 := hj'
+  linarith only [hj,he']
 
 /-- The arithmetic comparison at a completion factor with both atoms retained. -/
 def PairFactorBound (H : ℂ → ℂ) (P : ℕ → TestFunction → ℝ) : Prop :=
