@@ -16,9 +16,11 @@ namespace Secondgen.Admission.OddURH
 
 open Anchored OZDIAsym.OddDensity
 
-def HalfRows (y : ℕ → ℝ) : Prop :=
-  ∀ m : ℕ, HasSum (fun j : ℕ => ((2*j+2).choose (2*m+1) : ℝ) *
+def HalfRow (y : ℕ → ℝ) (m : ℕ) : Prop :=
+  HasSum (fun j : ℕ => ((2*j+2).choose (2*m+1) : ℝ) *
     (1/2 : ℝ)^(2*j+2) * y j) (1 / (3 : ℝ)^(2*m+2))
+
+def HalfRows (y : ℕ → ℝ) : Prop := ∀ m, HalfRow y m
 
 def DirectBound (y : ℕ → ℝ) : Prop :=
   ∃ B : ℝ, ∀ k : ℕ, ‖delta (fun j => ((1 + y j : ℝ) : ℂ)) k‖ ≤ B
@@ -36,26 +38,26 @@ theorem centered_bounded : ∃ C : ℝ, ∀ j, |centered j| ≤ C := by
   exact one_div_pow_le_one_div_pow_of_le
     (by linarith [Nat.cast_nonneg (α := ℝ) i]) (by omega)
 
-theorem centered_direct_bound : DirectBound centered := by
-  have he : (fun j => ((1 + centered j : ℝ) : ℂ)) =
-      (fun j => riemannZeta (3 + 2 * (j : ℂ))) := by
+theorem centered_direct_eq : (fun j => ((1 + centered j : ℝ) : ℂ)) =
+      (fun j : ℕ => riemannZeta (3 + 2 * (j : ℂ))) := by
     funext j
     have hj : ((2 * j + 3 : ℕ) : ℂ) = 3 + 2 * (j : ℂ) := by
       rw [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_ofNat, add_comm]
     rw [Complex.ofReal_add, Complex.ofReal_one, centered_eq, hj]
     ring
+
+theorem centered_direct_bound : DirectBound centered := by
   refine ⟨major 0, ?_⟩
   intro k
-  rw [he]
+  rw [centered_direct_eq]
   exact major_antitone (Nat.zero_le k)
 
-private theorem half_difference {y z : ℕ → ℝ} (hy : HalfRows y) (hz : HalfRows z)
-    (m : ℕ) :
+theorem half_difference {y z : ℕ → ℝ} {m : ℕ} (hy : HalfRow y m) (hz : HalfRow z m) :
     HasSum (fun j : ℕ => ((2*j+2).choose (2*m+1) : ℂ) *
       (1/2 : ℂ)^(2*j+2) * ((y j - z j : ℝ) : ℂ)) 0 := by
   have hs : HasSum (fun j : ℕ => ((2*j+2).choose (2*m+1) : ℝ) *
       (1/2 : ℝ)^(2*j+2) * (y j - z j)) 0 := by
-    simpa only [mul_sub, sub_self] using (hy m).sub (hz m)
+    simpa only [mul_sub, sub_self] using hy.sub hz
   have hc := Complex.hasSum_ofReal.mpr hs
   push_cast at hc ⊢
   exact hc
@@ -92,7 +94,7 @@ theorem half_samples_unique {y : ℕ → ℝ}
     rw [direct_difference]
     exact (norm_sub_le _ _).trans (add_le_add (hdy k) (hdc k))
   have hzero : d = 0 :=
-    half_kernel_zero h₁ h₂ (half_difference hr centered_half_rows)
+    half_kernel_zero h₁ h₂ (fun m => half_difference (hr m) (centered_half_rows m))
   funext j
   have hj : ((y j - centered j : ℝ) : ℂ) = 0 := congrFun hzero j
   exact sub_eq_zero.mp (Complex.ofReal_eq_zero.mp hj)
