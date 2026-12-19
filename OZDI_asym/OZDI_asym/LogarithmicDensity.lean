@@ -27,9 +27,15 @@ theorem OZDI_LOGARITHMIC_DENSITY_sites :
     congr 1
     apply Finset.sum_congr rfl
     intro j _
-    by_cases hj : Transcendental ℚ (riemannZeta ((2 * j + 3 : ℕ) : ℂ))
-    · simp only [weight, good, if_pos hj]
-    · simp only [weight, good, if_neg hj, zero_div]
+    by_cases hj : good j
+    · have hw : weight good j = 1 := by simp [weight, hj]
+      rw [hw]
+      unfold good at hj
+      rw [if_pos hj]
+    · have hw : weight good j = 0 := by simp [weight, hj]
+      rw [hw, zero_div]
+      unfold good at hj
+      rw [if_neg hj]
   unfold logLower
   rw [funext he]
 
