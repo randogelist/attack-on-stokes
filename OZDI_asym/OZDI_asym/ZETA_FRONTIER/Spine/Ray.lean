@@ -70,6 +70,8 @@ private theorem affine_ne {Q : Polynomial Test} (hQ : Q ≠ 0) : Q.comp affine �
   · exact hQ h
   · have hc := congrArg (fun p : Polynomial Test => MvPolynomial.constantCoeff (p.coeff 1)) h
     norm_num [affine, Polynomial.coeff_C_mul_X, Polynomial.coeff_C] at hc
+    rw [map_ofNat] at hc
+    norm_num at hc
 
 private theorem on_ray (Q : Polynomial Test) (r : ℕ) :
     atPoint (ray r) Q = FixedOrderZero.specialize (Q.comp affine) r := by
@@ -77,7 +79,7 @@ private theorem on_ray (Q : Polynomial Test) (r : ℕ) :
     (ray r) Q = _
   rw [values_ray]
   simp only [FixedOrderZero.specialize, affine, Polynomial.eval₂_comp, Polynomial.eval₂_add,
-    Polynomial.eval₂_mul_X, Polynomial.eval₂_C, map_ofNat, ray]
+    Polynomial.eval₂_mul_X, map_ofNat, Polynomial.eval₂_ofNat, ray]
 
 theorem outerEval_ne {Q : Polynomial Test} (hQ : Q ≠ 0) : outerEval Q ≠ 0 := by
   intro he
