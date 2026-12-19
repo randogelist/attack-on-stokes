@@ -1,12 +1,13 @@
 # OZDI_asym · Density and independence of shifted odd-zeta jets
 
-Three Lean 4.33.0 targets passed separate native work checks on `leaner-e-02` on 2026-12-19. Core and growth used [source `d32b4db2a5`](https://github.com/randogelist/attack-on-stokes/commit/d32b4db2a58ec504291d0f4a971e66629c16db1a). Density used [source `39a65fc95e`](https://github.com/randogelist/attack-on-stokes/blob/39a65fc95e4c8e789523421be5ec49aebe694d61/OZDI_asym/OZDI_asym/Density.lean).
+Four Lean 4.33.0 targets passed separate native work checks on `leaner-e-02` on 2026-12-19. Core and growth used [source `d32b4db2a5`](https://github.com/randogelist/attack-on-stokes/commit/d32b4db2a58ec504291d0f4a971e66629c16db1a). Density used [source `39a65fc95e`](https://github.com/randogelist/attack-on-stokes/blob/39a65fc95e4c8e789523421be5ec49aebe694d61/OZDI_asym/OZDI_asym/Density.lean).
 
 | Target | Immutable request | Compiler result |
 |---|---|---|
 | `+OZDI_asym.main:leanArts` | [Core](https://github.com/randogelist/test/blob/02a0ee7f846dcad9494638288762fd9b62e08ede/requests/ozdi-asym-d32b4db2a5-e02.json) | [Exit code 0](https://github.com/randogelist/test/actions/runs/50429555849/job/155599406031) |
 | `+OZDI_asym.Growth:leanArts` | [Growth](https://github.com/randogelist/test/blob/cd3e50c678f9dcbf0a1068ad6941813c6c1aba4a/requests/ozdi-asym-growth-d32b4db2a5-e02.json) | [Exit code 0](https://github.com/randogelist/test/actions/runs/50429940838/job/155600717531) |
 | `+OZDI_asym.Density:leanArts` | [Density](https://github.com/randogelist/test/blob/7365978c76f2532b8246568c837f2c588a41356e/requests/ozdi-asym-density-39a65fc95e-e02.json) | [Exit code 0](https://github.com/randogelist/test/actions/runs/50432016941/job/155607662917) |
+| `+OZDI_asym.DensityOne:leanArts` | [DensityOne, source `5745663fd6`](https://github.com/randogelist/test/blob/444b4506abc4db69bb51e56cac1ec403a28c6459/requests/ozdi-density-one-5745663fd6-e02.json) | [Exit code 0](https://github.com/randogelist/test/actions/runs/50435055852/job/155617624838) |
 
 These checks cover the listed targets. An independent kernel audit and final certification remain outside their scope.
 
@@ -36,7 +37,7 @@ The [DAI density note](../DAI/OZDI_SHIFTED_JET_DENSITY_B-TIER.txt) explains the 
 
 The [paper proof](../DAI/OZDI_Density_One.md) gives a single set of shifts of density one. At each good shift $r$, all nonzero integer polynomials in the square of jets with labels and total degree at most $d_r=\lfloor\sqrt{\log\log r}\rfloor$ and height at most $\exp(r/\log r)$ pass a strict lower bound. The number of exceptions through $N$ is $O_\varepsilon(N^\varepsilon)$ for every $\varepsilon>0$.
 
-The [optional Lean draft](OZDI_asym/DensityOne.lean) imports the existing results. The [B-Tier register](../DAI/OZDI_Density_One_B-TIER.txt) lists the quantitative estimates still required as hypotheses. This module has no native work result.
+The [first conditional build](https://github.com/randogelist/test/actions/runs/50434380977/job/155615388563) proved the reduction to explicit block estimates. The [extended source](https://github.com/randogelist/attack-on-stokes/blob/5745663fd60a171fa22bf156823288f8b439630a/OZDI_asym/OZDI_asym/DensityOne.lean) also proves the passage from individual dyadic shells to the full prefix. In `Secondgen.Admission.OZDI_Density_One_of_log_cost`, the remaining hypotheses give the offset row estimates and the bound $\log D_i + m_i\log K_i=o(i)$ with eventual positivity of $D_i$ and $K_i$. The [B-Tier register](../DAI/OZDI_Density_One_B-TIER.txt) records both the paper proofs and the remaining Lean work.
 
 ## Package layout
 
@@ -48,7 +49,7 @@ The archive adds a single sibling directory to [the pinned project tree](https:/
 | Primary module target | `+OZDI_asym.main:leanArts` |
 | Optional module target | `+OZDI_asym.Growth:leanArts` |
 | Optional module target | `+OZDI_asym.Density:leanArts` |
-| Optional draft | `+OZDI_asym.DensityOne:leanArts` |
+| Optional module target | `+OZDI_asym.DensityOne:leanArts` |
 | Default library | `OZDIAsymCore` |
 | Source baseline | `a4f8c9c8eb8955ba45bf17e37a307bed1b13e839` |
 

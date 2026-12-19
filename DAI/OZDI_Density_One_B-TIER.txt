@@ -4,9 +4,9 @@ MODE: B_TIER
 DATE: 19 December 2026
 PARENT: DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt §72
 PROOF: DAI/OZDI_Density_One.md, §§1–7 and equations (1)–(10)
-PRELEAN: OZDI_asym/OZDI_asym/DensityOne.lean
+LEAN: OZDI_asym/OZDI_asym/DensityOne.lean
 OPTIONAL TARGET: +OZDI_asym.DensityOne:leanArts
-STATUS: Local paper proofs complete. Lean draft conditional and uncompiled.
+STATUS: Paper proofs complete. Conditional Lean target passed native work check.
 
 1. Target and scope
 ===================
@@ -60,7 +60,7 @@ Matched historical work passes on leaner-e-02, Lean 4.33.0
   Density  39a65fc95e4c8e789523421be5ec49aebe694d61  job 155607662917
 
 OZDI_asym/README.md links the three source-bound requests and receipts.
-They have no bearing on the build status of the new optional target.
+Section 5 records the separate checks of the optional DensityOne target.
 
 3. BX index and derivations
 ============================
@@ -119,7 +119,7 @@ BX-DO-06   Height-free exception count, §6, (10)
   in §6, contradicting the selected coefficient lower bound. One
   polynomial is held fixed across the sites in this estimate.
 
-4. Draft modules and remaining Lean work
+4. Lean modules and remaining proof obligations
 ========================================
 
 The optional root imports the following files from
@@ -129,35 +129,151 @@ OZDI_asym/OZDI_asym/DensityOne/. The previous default library is intact.
                stronger log margin for a fixed finite family.
   Prefix       Artinian stabilization of coefficient kernels on a
                finite span, using exists_coefficient from the core.
+  Separation   A positive uniform coefficient margin for a fixed finite
+               independent family. K and the margin depend on the family.
+  Mass         Bounds the absolute coefficient sum of each row by the
+               row height times the total basis mass.
   Tail         The first omitted GP point bounds the true series tail.
   Elimination  Weighted coefficient extraction and the strict gap.
   Blocks       Applies those estimates to actual evaluations, allowing
                a different polynomial at each failed site.
+  Bounds       Translates the offset rows, derives both error estimates
+               using (K/(K+1))^(2R), and handles early shells.
+  Gap          Proves log(decay K R) <= -R/K for positive K and the
+               scalar comparison gap_of_log used in equation (8).
+  Shells       Covers consecutive blocks and sums the shell costs to the
+               canonical depth floor(log_2 N) + 1.
+  Cost         Bounds the rounded block count by D and the capacity by
+               D K^m, giving the logarithmic cost criterion.
   Counting     Window counts, layouts, capacity, dyadic summation.
   Rate         Converts subpower and uniform power bounds to limits.
   HeightFree   Counts near-zeros from explicit interpolation inputs.
 
-In the namespace Secondgen.Admission the two capstones are
+The proof in the moving box uses the following chain in
+Secondgen.Admission.OZDIAsym.DensityOne.
+
+  log_decay_le -> gap_of_log
+  OffsetRows.estimates -> HasBlocks.of_offsetRows -> RowsAt.blocks
+  RowsAt.blocks + HasBlocks.of_length -> shell_blocks
+  blocks_le_divisor -> budget_of_log_cost -> bound on shellCost
+  subpower_dyadic_budget + shell_blocks -> ShellInputs.of_rows
+
+In the namespace Secondgen.Admission the conditional endpoints are
 
   OZDI_Density_One          ShellInputs -> DensityOne.Statement
+  OZDI_Density_One_of_rows  late rows + single-shell budget -> DensityOne.Statement
+  OZDI_Density_One_of_log_cost  late rows + log cost -> DensityOne.Statement
   OZDI_Density_One_uniform  IntervalInputs -> uniform zero failure density
 
 Here DensityOne abbreviates OZDIAsym.DensityOne. In that namespace,
 heightFree_window and heightFree_bound take HeightFreeInputs.
 
-To discharge the hypotheses in Lean, instantiate the monomial frame
-and prove its quantitative detection and mass bounds (01). Construct
-the row, extraction weights and gap for every admissible array (02–03).
-Assemble HasBlocks using these data and the explicit costs in 04–05.
-Small initial shells can have capacity equal to their length. Prove the
-growth estimates for the costs to finish ShellInputs and IntervalInputs.
-For 06, supply HeightFreeInputs, in particular the interpolation weights
-with the sign estimate and the cutoff. The interfaces do not assume the
-conclusion about the number of failed shifts.
+For (1)–(2) the theorem OZDI_Density_One_of_rows takes
+first : Nat and functions T,q : Nat -> Nat. At R = 2^i it requires
 
-These are remaining formalization steps for completed paper arguments.
-No new Lean job, kernel audit, database admission or certification is
-claimed. The local count below covers BX-DO-01 through BX-DO-06 only.
+  late     For each i >= first, q(i) > 0 and RowsAt on the shell.
+           For every q(i)-element subset of a block of diameter T(i)
+           and every admissible array of polynomials, supply OffsetRows.
+  budget   For each a > 0, eventually
+             (floor(2^i / (T(i)+1)) + 1) (q(i)-1) <= (2^a)^i.
+
+The Lean argument derives the cover, initial range and prefix sum.
+
+OZDI_Density_One_of_log_cost takes functions D,K,m : Nat -> Nat. It sets
+T(i) = floor(2^i / D(i)) and q(i) = K(i)^m(i). Its two premises are
+
+  late     Positive D(i), K(i) and RowsAt on each shell i >= first.
+  cost     For every a > 0, eventually in i,
+           log D(i) + m(i) log K(i) <= i a log 2.
+
+The cost is independent of any failed tests. For D > 0,
+R < (floor(R/D)+1)D, so floor(R/(T+1))+1 <= D. Multiplying by q-1
+bounds the capacity by D K^m. This avoids taking the logarithm of zero.
+To fit the paper parameters into this version, round 16m K^2(1+log K)
+up to D before taking floor(R/D). This only shortens the blocks. Since
+D = (log R)^o(1), the rounded length is still >= 2R/log R for large R.
+For R = 2^i, §4 gives log K, log m = O(sqrt(log i) log log i).
+Thus both logarithms are o(log i), m = i^o(1) and log D = o(log i).
+Consequently log D + m log K = o(i), as required by cost. This rounding
+and growth argument is on paper. The Lean implication is general in D,K,m.
+
+To match the paper to RowsAt, use T from §4 and q = K^m. On a shell with
+R = 2^i the offset j corresponds to site (R-1) j = R+j. For a block with
+left offset start use B = R+start. The Lean frequency n represents the
+integer n+1, so that point K = (K+1)^(-2) and the upper bound on the
+base is 1/log(r) <= point K. Take
+
+  H = exp(T),   M = m U^t,   separation = (rho/2)^t / m,
+  W = J J! H^(J-1) (K!)^(2Tm),   C = W H (1+M).
+
+OffsetRows.rows is equation (7) before scaling. translate_row handles
+scaling at B. row_mass_bound, scale_next_le and OffsetRows.estimates
+bound the discarded terms and the test errors by H M decay and H decay.
+Here decay = (K/(K+1))^(2R). For positive K, C and separation, gap_of_log
+reduces the strict gap to log(C / separation) < R/K. This last numerical
+inequality for the chosen parameters still requires a Lean proof.
+
+The theorem exists_uniform_prefix_margin proves detection for fixed
+independent families with an unspecified positive constant. To obtain
+the paper theorem in Lean, instantiate the monomial frame with the
+growing K and quantitative separation in 01,
+bound its basis mass, construct the offset rows and weights in 02–03,
+and prove the log-cost and shell budget bounds for the choices in §4.
+The uniform interval and height-free endpoints still take IntervalInputs
+and HeightFreeInputs respectively, including the interpolation estimate
+for the latter. None of these hypotheses is an admitted axiom.
+
+5. Native work checks
+=====================
+
+Package OZDI_asym, target +OZDI_asym.DensityOne:leanArts, Lean 4.33.0.
+The worker assignment was leaner-e-02. Each record uses a distinct
+immutable scheduler request. Earlier attempts are retained here.
+The final root imports all 14 supporting modules. The 15 files have
+1610 lines in total, excluding the existing OZDI_asym imports.
+
+  ozdi-density-one-3674d75216-e02  FINISHED  exit 1
+    Source   3674d7521606005862a4f63efc60ca139c70e461
+    Request  https://github.com/randogelist/test/blob/b791e2fe69ec6d0a3d00813cb2d12fd201137958/requests/ozdi-density-one-3674d75216-e02.json
+    Worker   Leaner-02, attempt 1, build phase
+    Result   https://github.com/randogelist/test/actions/runs/50434074006/job/155614391943
+
+  ozdi-density-one-410f117a86-e02  FINISHED  exit 0
+    Source   410f117a8685f1c3df11b611206c6cc18102d31d
+    Request  https://github.com/randogelist/test/blob/f13d11c8188eeefe6744017dc07839dd7ee738ca/requests/ozdi-density-one-410f117a86-e02.json
+    Worker   Leaner-02, attempt 1, build phase
+    Result   https://github.com/randogelist/test/actions/runs/50434380977/job/155615388563
+
+  ozdi-density-one-204f1f2f26-e02  FINISHED  exit 1
+    Source   204f1f2f26d0ab351c8c8b1a64ecb276d5d7d300
+    Request  https://github.com/randogelist/test/blob/04b59c61948860bfccab8d863291efb0e0ef4b71/requests/ozdi-density-one-204f1f2f26-e02.json
+    Worker   Leaner-02, attempt 1, build phase
+    Result   https://github.com/randogelist/test/actions/runs/50434639720/job/155616267224
+
+  ozdi-density-one-2314336bff-e02  FINISHED  exit 0
+    Source   2314336bffbc91d188f59d4a224fcd8951974964
+    Request  https://github.com/randogelist/test/blob/dd86a123910e562cfa3ce2dcb4f52528fe81e969/requests/ozdi-density-one-2314336bff-e02.json
+    Worker   Leaner-02, attempt 1, build phase
+    Result   https://github.com/randogelist/test/actions/runs/50434814549/job/155616843353
+
+  ozdi-density-one-5745663fd6-e02  FINISHED  exit 0
+    Source   5745663fd60a171fa22bf156823288f8b439630a
+    Request  https://github.com/randogelist/test/blob/444b4506abc4db69bb51e56cac1ec403a28c6459/requests/ozdi-density-one-5745663fd6-e02.json
+    Worker   Leaner-02, attempt 1, build phase
+    Result   https://github.com/randogelist/test/actions/runs/50435055852/job/155617624838
+
+The first build found a misapplied addition rule in Prefix and a remainder
+bound in Counting. Both were corrected in the next revision. The first
+successful root check covered ShellInputs, IntervalInputs and the
+height-free implications. The next revision built Shells but the new
+set membership simplification left a goal in goodCount_eq. The fourth
+revision used both directions of Finset.mem_filter and passed the root
+with the logarithmic gap estimate. The latest successful check includes
+the integer denominator and logarithmic cost reduction.
+
+These are native work checks of conditional statements. No separate
+audit, certification or database admission is claimed.
+The local paper count covers BX-DO-01 through BX-DO-06 only.
 
 A-Tierability ready
 Remaining WX endpoints: 0

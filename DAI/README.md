@@ -10,7 +10,7 @@
 | [Uniform bounds and independent shifts](OZDI_UNIFORM_DENSITY_B-TIER.txt) | A sharp exception count for bounded degree, the sample count it implies and growing integer tests at independently chosen arguments |
 | [Positive density and growing families](OZDI_pos.md) | One set of primes controls increasing degree and height on common shifts. The unrestricted positive-density target stays open. |
 | [Uniformity across common shifts](OZDI_pos_Uniformity.md) | The degree bound grows as a power of the shift. The paper also treats sparse polynomials with varying coefficients and gives an exact rank criterion over the rationals. |
-| [Density one for growing tests](OZDI_Density_One.md) · [B-Tier register](OZDI_Density_One_B-TIER.txt) | One common shift for all jets, with growing degree and height limits. The [Lean draft](../OZDI_asym/OZDI_asym/DensityOne.lean) is conditional and uncompiled. |
+| [Density one for growing tests](OZDI_Density_One.md) · [B-Tier register](OZDI_Density_One_B-TIER.txt) | One common shift for all jets, with growing degree and height limits. The [conditional Lean theorem](../OZDI_asym/OZDI_asym/DensityOne.lean) passed its [native work check](https://github.com/randogelist/test/actions/runs/50435055852/job/155617624838). |
 | [Conditional Lean result](PNT_DAI_OZDI_PRELEAN_PREFIX.txt#L532-L590) | Exactly which hypotheses the verified implication takes |
 | [Native work receipts](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt#L540-L628) | Source revisions and job identifiers for the principal AHVRPNT module |
 
