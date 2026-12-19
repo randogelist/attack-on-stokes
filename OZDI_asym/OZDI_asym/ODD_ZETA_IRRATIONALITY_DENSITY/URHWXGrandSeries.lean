@@ -113,7 +113,7 @@ theorem off_summable (h : D.FullExpansion) (j : ℕ) : Summable (D.off j) := by
 
 theorem integrable (h : D.FullExpansion) (j : ℕ) :
     Integrable (axisKernel (oddAnchor j)) D.divisor := by
-  letI : Countable D.Root := D.countable
+  let _ : Countable D.Root := D.countable
   unfold divisor
   refine integrable_sum_dirac (fun i => ENNReal.natCast_ne_top (D.mass i)) ?_
   refine (D.off_summable h j).congr ?_
@@ -122,7 +122,7 @@ theorem integrable (h : D.FullExpansion) (j : ℕ) :
 
 theorem off_integral (j : ℕ) :
     (∫ p, axisKernel (oddAnchor j) p ∂D.divisor) = ∑' i, D.off j i := by
-  letI : Countable D.Root := D.countable
+  let _ : Countable D.Root := D.countable
   unfold divisor
   rw [integral_sum_dirac (fun i => ENNReal.natCast_ne_top (D.mass i))]
   simp only [ENNReal.toReal_natCast, smul_eq_mul, off]
@@ -147,7 +147,7 @@ theorem test_limit (h : D.FullExpansion) (j : ℕ) :
   by_cases he : i.val.re = 0
   · simpa only [critical, onAxis, if_pos he] using
       (oddTest_tendsto j i.val.im).const_mul (D.mass i : ℝ)
-  · simp [critical, onAxis, he, tendsto_const_nhds]
+  · simp [critical, onAxis, he]
 
 variable {P : ℕ → TestFunction → ℝ}
 

@@ -2,13 +2,13 @@
 
 DAI · [Revision 4 readout and reflection contracts](https://github.com/randogelist/attack-on-stokes/tree/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05) · [Revision 5 reflection inputs](https://github.com/randogelist/attack-on-stokes/blob/6e0f87d96d5f6ff36fbdad0942490c03128d2d21/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4853-L4865)
 
-**[WX-04 / H-04](URH_WX_TASKS/WX-04_Grand_Readouts.txt) remains open for the selected family.** The [PreLean source](#prepared-prelean-source) is conditional and uncompiled. The paper argument below derives all six fields for standard completed unitary cuspidal $L$-functions over number fields using the classical analytic results in [§2](#2-the-standard-automorphic-case). [§6](#6-return-to-the-selected-family) states the transfer to the selected objects and shows why the family signature alone cannot give it.
+**[WX-04 / H-04](URH_WX_TASKS/WX-04_Grand_Readouts.txt) remains open for the selected family.** The [PreLean source](#prepared-prelean-source) gives a checked conditional construction. The paper argument below derives all six fields for standard completed unitary cuspidal $L$-functions over number fields using the classical analytic results in [§2](#2-the-standard-automorphic-case). [§6](#6-return-to-the-selected-family) states the transfer to the selected objects and shows why the family signature alone cannot give it.
 
 The arithmetic statistic uses the roots of a **finite polynomial** built at $s=3$. The input consists of prime powers up to $X$ and finitely many derivatives of the completion factor. The roots of the continued $L$-function occur only in the proof. A shrinking window recovers precisely the critical trace, even if zeros elsewhere approach the axis at large heights. A separate calculation gives the full logarithmic derivative. No sparse upper estimate enters either calculation.
 
 ## Prepared PreLean source
 
-The entry point is [`URHWXGrand.lean`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrand.lean) in `Secondgen.Admission.OddURH.GrandReadout`. The opt-in target is `+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXGrand:leanArts`. This revision has no worker receipt or axiom report.
+The entry point is [`URHWXGrand.lean`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrand.lean) in `Secondgen.Admission.OddURH.GrandReadout`. The opt-in target is `+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXGrand:leanArts`. [Worker 1](https://github.com/randogelist/test/actions/runs/50553581567/job/155987950872) built all six modules at `fc9bee4781` with exit code 0. Of the [16 axiom reports](URH_WX_NATIVE.md), nine list only the three standard axioms and seven also use `RHAX00_FAMILY_DATA`.
 
 | Declaration | What the source supplies | What the caller supplies |
 |---|---|---|

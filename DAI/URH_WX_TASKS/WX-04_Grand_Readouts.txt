@@ -17,8 +17,8 @@ and a double central zero.
 The selected family still needs an object-by-object identification
 of its marks with the completion zeros. Using its existing prime
 statistic also requires the match in section 6. The reflection step
-alone applies to WX-I04 in the R_IMAGE profile. No Lean check or
-selected-family closure is claimed.
+alone applies to WX-I04 in the R_IMAGE profile. The selected
+identifications remain open.
 https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX04_PRELEAN.md
 
 Prepared PreLean source
@@ -35,7 +35,7 @@ TestMatch. selected_root inserts it at h4 and retains the other six inputs.
 selected_budget_iff passes bG, fG D and aG to WX-06. For WX-I04,
 selected_reflection_of_sides uses the functional equation, left marks
 giving zeros and right zeros giving marks on that same object.
-The source is uncompiled. No worker receipt or axiom report is attached.
+Worker 1 checked the conditional source at fc9bee4781. See DAI/URH_WX_NATIVE.md.
 
 Exact Lean goal
 ---------------

@@ -171,7 +171,7 @@ theorem singleton (z : ℂ) :
 
 theorem offzero :
     D.divisor {p : ℝ × ℝ | D.H (Complex.mk p.1 p.2) ≠ 0} = 0 := by
-  letI : Countable D.Root := D.countable
+  let _ : Countable D.Root := D.countable
   rw [divisor, Measure.sum_apply_eq_zero]
   intro i
   have hp : D.point i ∉ {p : ℝ × ℝ | D.H (Complex.mk p.1 p.2) ≠ 0} :=
