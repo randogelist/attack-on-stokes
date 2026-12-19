@@ -73,6 +73,7 @@ theorem rows_of_detect (i : ℕ) (hs : 8 ≤ shellSize i)
     omega
   have huT (j : ℕ) (hj' : j ∈ A) : u j ≤ T := by
     have := (hj j hj').2.2
+    have hstart := (hj j hj').2.1
     unfold u B
     rw [hrj]
     omega

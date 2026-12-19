@@ -10,6 +10,7 @@ import OZDI_asym.DensityOne.WeightRows
 import OZDI_asym.DensityOne.SmallPrimes
 import OZDI_asym.DensityOne.MonoDegree
 import OZDI_asym.DensityOne.Assemble
+import OZDI_asym.DensityOne.QLeibniz
 import OZDI_asym.DensityOne.Gap
 import OZDI_asym.DensityOne.Separation
 import OZDI_asym.DensityOne.HeightFree

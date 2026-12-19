@@ -48,7 +48,7 @@ private theorem card_wordExps (t n : ℕ) :
 theorem card_colExps (t : ℕ) :
     (colExps t).card ≤ ((t + 1) ^ 2 + 1) ^ t := card_wordExps t t
 
-private theorem mem_wordExps {t n : ℕ} (e : Index →₀ ℕ)
+theorem mem_wordExps {t n : ℕ} (e : Index →₀ ℕ)
     (hd : e.toMultiset.card ≤ n) (hg : e.support ⊆ grid t) :
     e ∈ wordExps t n := by
   induction n generalizing e with
