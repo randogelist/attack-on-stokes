@@ -1,0 +1,94 @@
+URH   /   WX-01   /   Selected general Hecke zero cover into Grand
+OPEN   ·   H-01   ·   Revision 3 of the conditional closure register
+
+Given a marked zero of a selected general Hecke object, find a selected
+Grand object with a marked zero at exactly the same complex number.
+
+Exact Lean goal
+---------------
+
+(h1 : ZeroCover selectedFamilies.hecke.marked (grandMarked selectedFamilies.grand))
+
+F denotes TheEndOfRH.RHAxioms.selectedFamilies. Keep this family fixed.
+RHAX00_FAMILY_DATA fixes the data and supplies no arithmetic realization.
+Supplies DownwardProviders.hecke. WX-02 uses the same general Hecke
+family. A Grand completion built for WX-04 can be shared here, but the
+full readout and its upper bound are unnecessary for this cover.
+
+Work to do
+----------
+
+[ ] Start with an arbitrary L : F.hecke.Object. Identify the arithmetic
+    object behind L and its normalization. Write down the map into
+    F.grand.Datum, including any conductor, shift and completion factors
+    used in the identification. Record where those data come from.
+
+[ ] Prove the transfer on the open strip. For every ρ satisfying
+    0 < Re ρ < 1 and F.hecke.value L ρ = 0, construct g with
+    F.grand.nontrivialZero g ρ. A direct witness g may depend on L and ρ.
+    The following two sufficient routes choose one g for L.
+
+    Completion route
+    Use G : GlobalPLSIAdapter F.grand.nontrivialZero. Prove for every
+    strip point ρ that some complex u satisfies
+
+        (G.data g).F (PoissonLelong.center ρ) = u * F.hecke.value L ρ.
+
+    Apply heckeCoverOfCompletion. Vanishing transfers by multiplication.
+    The proof uses G.no_extra_zeros and injectivity of the centering map.
+    No division or nonvanishing hypothesis on u is required. If G is
+    an external input, record its construction as an outstanding task.
+
+    Arithmetic encoding route
+    Identify the Hecke carrier and values with AutomorphicData.Datum
+    and standardL. Use HistoricalFamilyCoverage.preserveZero in the
+    arithmetic-to-Grand direction. Translate strip membership and
+    vanishing into NontrivialZero, then return the encoded Grand object.
+
+[ ] Check that the proof covers all selected general Hecke objects.
+    Publish the witness at the original ρ, with any coordinate shift
+    undone. Test the composition with WX-02 via ZeroCover.trans.
+
+What would leave this open
+--------------------------
+
+canonicalGeneralHeckeCover lands in the tagged universal family.
+GRAND_TO_GENERAL_HECKE consumes the desired cover. A right-hand zero,
+a zero with the same real part, or the assumption
+RHAX01_GRAND_HECKE_COVER cannot supply the required construction.
+
+Completion test
+---------------
+
+Give a proof that fills h1 directly. Inspect the proof for an unbuilt
+Grand completion, an assumed Hecke embedding or an assumed line law.
+If any is still required, identify that exact missing map or identity.
+
+Evidence to return
+------------------
+
+Write the construction and list any hypotheses still used. Distinguish a
+paper proof from a Lean result. For Lean, name the declaration that fills
+h1, check its type at selected_b_tier_root and record the source commit,
+target, Worker 1 receipt and #print axioms output. Check explicit arguments
+too. An assumed supplier can be invisible in the axiom report. Report the
+remaining obligation if the result is conditional or covers a subfamily.
+
+Source guide
+------------
+
+The URH files are in OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/.
+Lean namespace  Secondgen.Admission.OddURH
+
+  URHWXProduct.lean  L72  heckeCoverOfCompletion
+  URHCanonical.lean  L28  DownwardProviders
+  langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean  L377  HistoricalFamilyCoverage
+  langlands-assembly/LanglandsAssembly/PoissonLelongTopLevel.lean  L22  GlobalPLSIAdapter
+  URHBXSplit.lean  L28  DownwardProviders.dedekind_cover
+  URHBTier.lean  L52  selected_b_tier_root
+
+Register entry
+https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L793
+
+First Lean reference
+https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXProduct.lean#L72

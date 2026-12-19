@@ -1,0 +1,103 @@
+URH   /   WX-07   /   Motivic sparse scaled-gap upper bound
+OPEN   ·   H-07   ·   Revision 3 of the conditional closure register
+
+Obtain the exact sparse upper bound for each selected motivic object.
+The arithmetic model, constants and successful indices may differ
+from those used for Grand.
+
+Exact Lean goal
+---------------
+
+(h7 : ∀ m, ∀ J : ℕ, ∃ j ≥ J, bM m j * (fM m j - aM m j) ≤ 1) :
+
+F denotes TheEndOfRH.RHAxioms.selectedFamilies. Keep this family fixed.
+RHAX00_FAMILY_DATA fixes the data and supplies no arithmetic realization.
+Use the readout W and the exact bM, fM, aM supplied by WX-05. For a
+fixed m put B_j = bM m j, R_j = fM m j, A_j = aM m j and
+D_j = B_j (R_j − A_j). This is the motivic half of the final bound.
+
+Work to do
+----------
+
+[ ] Start with the actual strip predicate
+    Z s = InCriticalStrip s ∧ F.motivic.value m s = 0.
+    Identify any objects with a known Dirichlet or residual arithmetic
+    description. If a signed character product reads their right-hand
+    zeros away from one, use sparse_of_characterProduct. State which
+    objects remain and prove the bound for all of them.
+
+[ ] For the arithmetic route, construct an AutomorphicData model T
+    with appropriate coefficients and a map encode from the selected
+    motivic objects. A useful sufficient match is
+
+        T.standardL (encode m) s = F.motivic.value m s
+
+    throughout the strip. Use rightTransferOfStrip for the same-point
+    transfer. To use the smaller image I = Set.range encode, explicitly
+    return d = encode m, its range witness and t = s. Regroup strip
+    membership and vanishing into NontrivialZero T d t. This supplies
+    RightImage on I. A different transfer to any right-hand arithmetic
+    zero also suffices for the image route.
+
+[ ] Establish ExponentialTail T and TaylorObstruction T from actual
+    analytic data. PrimeCayleyContinuationInputs T is a sufficient
+    package. For each d ∈ I put c = finitePrimeLaguerre T d. Prove
+    the following bound at the countably many radii r_k = 1 + 1/(k+1)
+
+        ∀ k, ∃ C : ℝ, ∀ N, ∃ n ≥ N, PrefixEnergy c r_k n ≤ C.
+
+    For n ≥ 2, PrefixEnergy is the sum over j = 1,…,n of
+    (∑_{i<j} ‖c_i / r_k^i‖²)/j, divided by log n. The constant may
+    depend on d and k. Apply W.sparse_of_image with reciprocal_radii.
+    Keep real-part equality if using the distinct RemainingEnergy
+    theorem, which also has different hypotheses on the model indices.
+
+[ ] A direct estimate can replace the model route. Prove D_j ≤ 1
+    cofinally, or derive D_j ≤ 1 + e_j/B_j cofinally for e_j → 0
+    and apply W.sparse_of_reciprocal_error. Another sufficient input
+    is logAverage (j ↦ B_j (D_j − 1)) n ≤ 0 at arbitrarily large n.
+    Use W.iff_reciprocal_mean to get the line law, then W.iff_sparse.
+
+Completion test
+---------------
+
+Produce h7 for arbitrary m and J, keeping the very same W. No shared
+anchor with WX-06 is required. A nonnegative defect or D_j ≤ 1 + o(1)
+alone does not suffice under AxisReadout. The tagged inclusion into
+the universal family gives no independent estimate. If a new cover
+bypasses this sector, label that as an alternative to this task.
+
+Once h6 and h7 are available, apply selected_iff_sparse_budgets with
+the actual three coverage inputs and both readouts, or supply h1
+through h7 directly to selected_b_tier_root.
+
+Evidence to return
+------------------
+
+Write the construction and list any hypotheses still used. Distinguish a
+paper proof from a Lean result. For Lean, name the declaration that fills
+h7, check its type at selected_b_tier_root and record the source commit,
+target, Worker 1 receipt and #print axioms output. Check explicit arguments
+too. An assumed supplier can be invisible in the axiom report. Report the
+remaining obligation if the result is conditional or covers a subfamily.
+
+Source guide
+------------
+
+The URH files are in OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/.
+Lean namespace  Secondgen.Admission.OddURH
+
+  URHWXRight.lean  L77  rightTransferOfStrip
+  URHWXImage.lean  L93  RightImage
+  URHWXImage.lean  L111  AxisReadout.sparse_of_image
+  URHWXImage.lean  L121  selected_urh_of_images
+  URHWXResidual.lean  L64  RemainingEnergy
+  URHMean.lean  L25  AxisReadout.iff_reciprocal_mean
+  URHBTier.lean  L29  selected_iff_sparse_budgets
+  URHBTier.lean  L52  selected_b_tier_root
+
+Register entry
+https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L913
+
+First Lean reference
+https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXRight.lean#L77

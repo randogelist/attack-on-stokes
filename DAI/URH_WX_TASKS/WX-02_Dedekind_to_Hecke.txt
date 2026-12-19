@@ -1,0 +1,94 @@
+URH   /   WX-02   /   Literal Dedekind zero cover into selected general Hecke
+OPEN   ·   H-02   ·   Revision 3 of the conditional closure register
+
+Realize every marked zero of a literal Dedekind continuation inside the
+selected general Hecke family. The missing step is the inclusion of the
+trivial-character sector already constructed in Lean.
+
+Exact Lean goal
+---------------
+
+(h2 : ZeroCover (dedekindMarked literalDedekindFamily) selectedFamilies.hecke.marked)
+
+F denotes TheEndOfRH.RHAxioms.selectedFamilies. Keep this family fixed.
+RHAX00_FAMILY_DATA fixes the data and supplies no arithmetic realization.
+Supplies DownwardProviders.dedekind. Compose with WX-01 to reach
+Grand. The source is F.dedekind = literalDedekindFamily. The destination
+is F.hecke.marked. WX-03 concerns the separate finite Hecke family.
+
+Work to do
+----------
+
+[ ] Start from literalCover_iff_trivialSector F.hecke. This reduces h2 to
+
+        ZeroCover trivialHeckeSector.marked F.hecke.marked.
+
+    Theorems continuation_nonzero_on_strip and trivialSector_cover
+    already give the source sector. Reuse them.
+
+[ ] Unpack a literal d as the value of a DedekindContinuation D over
+    a number field K. The witness D is available for this d. There is
+    no need to prove a continuation exists over every number field.
+
+[ ] For each such K, identify the trivial-character object L_K inside
+    F.hecke.Object. Document how its normalization treats Euler factors
+    and the possible pole at one. Prove the two value properties
+
+        DifferentiableOn ℂ (F.hecke.value L_K) ({1}ᶜ : Set ℂ)
+        F.hecke.value L_K s = NumberField.dedekindZeta K s
+        for every complex s with 1 < Re s.
+
+    Together these give TrivialHeckeValues F.hecke. Apply
+    literalCoverOfTrivialValues. Its proof treats the Hecke value as
+    a second continuation over K and uses eq_of_strip to identify
+    the two at each marked zero.
+
+[ ] If the framework gives strip equality directly, use it to transport
+    the zero without proving off-strip regularity. A direct same-point
+    zero witness also suffices. Confirm the result for every literal d
+    even when its value has more than one field presentation.
+
+What would leave this open
+--------------------------
+
+The trivial sector itself, a degree-one result or a direct map into
+Grand leaves the selected Hecke witness missing. Avoid evaluating the
+ideal-counting series as a continuation in the strip. Importing
+RHAX02_HECKE_DEDEKIND_COVER assumes the requested result.
+
+Completion test
+---------------
+
+For arbitrary d and ρ recover L with the original strip condition and
+F.hecke.value L ρ = 0. Fill h2 and show how the witness enters
+DownwardProviders.dedekind. State explicitly if the proof handles only
+a restricted set of fields.
+
+Evidence to return
+------------------
+
+Write the construction and list any hypotheses still used. Distinguish a
+paper proof from a Lean result. For Lean, name the declaration that fills
+h2, check its type at selected_b_tier_root and record the source commit,
+target, Worker 1 receipt and #print axioms output. Check explicit arguments
+too. An assumed supplier can be invisible in the axiom report. Report the
+remaining obligation if the result is conditional or covers a subfamily.
+
+Source guide
+------------
+
+The URH files are in OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/.
+Lean namespace  Secondgen.Admission.OddURH
+
+  URHWXTrivial.lean  L66  trivialHeckeSector
+  URHWXTrivial.lean  L106  literalCover_iff_trivialSector
+  URHWXProduct.lean  L52  TrivialHeckeValues
+  URHWXProduct.lean  L57  literalCoverOfTrivialValues
+  The_end_of_rh/DedekindRH/LiteralCoverage.lean  L36  DedekindContinuation.eq_of_strip
+  URHBTier.lean  L52  selected_b_tier_root
+
+Register entry
+https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L813
+
+First Lean reference
+https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXTrivial.lean#L66

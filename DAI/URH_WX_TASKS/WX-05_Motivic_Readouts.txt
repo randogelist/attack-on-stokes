@@ -1,0 +1,102 @@
+URH   /   WX-05   /   Actual motivic readout family
+OPEN   ·   H-05   ·   Revision 3 of the conditional closure register
+
+Build one readout for each selected motivic object. The first test is
+whether every left-hand zero has a reflected abscissa on that same
+object. A failure here rules out the requested readout.
+
+Exact Lean goal
+---------------
+
+(h5 : ∀ m, AxisReadout (selectedFamilies.motivic.marked.nontrivialZero m) (bM m) (fM m) (aM m))
+
+F denotes TheEndOfRH.RHAxioms.selectedFamilies. Keep this family fixed.
+RHAX00_FAMILY_DATA fixes the data and supplies no arithmetic realization.
+Supplies WX-07 with fixed bM, fM and aM. The motivic predicate is
+Z s = InCriticalStrip s ∧ F.motivic.value m s = 0. Keep m fixed even
+when a functional equation involves a dual object.
+
+Work to do
+----------
+
+[ ] For each m : F.motivic.Object, establish ReflectLeft Z. For any
+    marked s with Re s < 1/2, find a marked t of this m with
+    Re t = 1 − Re s. If the functional equation produces a zero on a
+    dual object, justify the transfer back to m. The required equality
+    here concerns real parts. A CenteredDivisor construction uses the
+    stronger reflected_zero field, which also fixes the ordinate.
+
+[ ] Identify a centered completion for m and account for poles,
+    trivial zeros and factors introduced in completing the function.
+    Show that each marked zero produces a centered zero and that every
+    centered zero counted by the construction comes from a mark.
+    Build one divisor μ with the prescribed integer multiplicities.
+    Verify its support and the positive mass required below.
+
+[ ] Fix bM m, fM m and aM m as sequences ℕ → ℝ. On the odd sequence
+    use bM m j = 5/2 + 2j. Prove the first-anchor integral is finite.
+    strip_odd_readout obtains the abscissa bound from the marked strip
+    predicate and propagates integrability to all odd anchors.
+
+[ ] Construct the full and arithmetic readings from the same m.
+    StripLFamily supplies values on the strip but no prime statistic.
+    Identify the arithmetic coefficients or statistic independently.
+    If using OddReconstruction, construct the motivic statistic and
+    prove its limits on each oddTest j N for that object's measure.
+
+[ ] Derive, for every j,
+
+        fM m j − aM m j = ∫ p, axisKernel (bM m j) p ∂μ.
+
+    Apply strip_odd_readout with H = F.motivic, or discharge the six
+    AxisReadout fields directly for the chosen anchor sequence.
+
+Check the six fields
+--------------------
+
+    divisor       One μ per m, unchanged across all anchors.
+    grows         bM m tends to +∞.
+    atom          Each off-line mark s gives mass ≥ 1 at some
+                  (|Re s − 1/2|, y).
+    support       Almost every p has p.1 = Re s − 1/2 for a mark of m.
+    integrable    Every required kernel is integrable against μ.
+    gap           The displayed identity holds for all j.
+
+Completion test
+---------------
+
+Supply h5 for every m. Give WX-07 the same three sequences. Check the
+argument against Scope.left_no_readout. The legal strip example
+s ↦ s − 1/4 fails reflection, so strip regularity alone cannot work.
+The inclusion of the motivic family into the universal family gives
+no readout. A separate path to URH via reflection leaves h5 open.
+
+Evidence to return
+------------------
+
+Write the construction and list any hypotheses still used. Distinguish a
+paper proof from a Lean result. For Lean, name the declaration that fills
+h5, check its type at selected_b_tier_root and record the source commit,
+target, Worker 1 receipt and #print axioms output. Check explicit arguments
+too. An assumed supplier can be invisible in the axiom report. Report the
+remaining obligation if the result is conditional or covers a subfamily.
+
+Source guide
+------------
+
+The URH files are in OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/.
+Lean namespace  Secondgen.Admission.OddURH
+
+  URHWXResidual.lean  L20  ReflectLeft
+  URHWXResidual.lean  L172  left_no_readout
+  URHDivisor.lean  L14  CenteredDivisor
+  URHWXFirst.lean  L72  strip_odd_readout
+  URHPrimeTest.lean  L23  OddReconstruction
+  URHMovingAnchor.lean  L52  AxisReadout
+  URHBTier.lean  L52  selected_b_tier_root
+
+Register entry
+https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L873
+
+First Lean reference
+https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXResidual.lean#L20

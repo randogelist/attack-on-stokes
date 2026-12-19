@@ -1,0 +1,106 @@
+URH   /   WX-04   /   Actual Grand readout family
+OPEN   ·   H-04   ·   Revision 3 of the conditional closure register
+
+Construct a readout for each selected Grand object. Identify the full
+and arithmetic readings independently, then prove their difference is
+exactly the contribution of the off-axis divisor.
+
+Exact Lean goal
+---------------
+
+(h4 : ∀ g, AxisReadout (selectedFamilies.grand.nontrivialZero g) (bG g) (fG g) (aG g))
+
+F denotes TheEndOfRH.RHAxioms.selectedFamilies. Keep this family fixed.
+RHAX00_FAMILY_DATA fixes the data and supplies no arithmetic realization.
+Supplies WX-06 with fixed bG, fG and aG. A compatible Grand completion
+can also serve WX-01. The upper estimate belongs to WX-06 and must
+not be assumed while constructing this readout.
+
+Work to do
+----------
+
+[ ] Fix g : F.grand.Datum and Z s = F.grand.nontrivialZero g s.
+    Identify the completed function, normalization and arithmetic
+    statistic attached to this g. Define bG g, fG g and aG g once as
+    sequences ℕ → ℝ. Keep g and these choices fixed throughout.
+
+[ ] Build a CenteredDivisor Z directly, or use divisorOfPLSI from a
+    GlobalPLSIAdapter with this exact Z. Verify both directions between
+    marked zeros and centered completion zeros. Match integer zero
+    multiplicities to singleton masses and prove reflection. These
+    data give the positive atom and almost-everywhere support below.
+
+[ ] On the odd-anchor route use bG g j = B_j = 5/2 + 2j. Prove that
+    every marked s has Re s ≤ 1 and prove
+
+        Integrable (axisKernel (oddAnchor 0)) D.divisor.
+
+    CenteredDivisor.all_odd_integrable transfers this one estimate to
+    every j. The Grand family signature alone gives no such strip
+    bound. For other anchors prove growth and integrability separately.
+
+[ ] Derive fG g from the full completion and aG g from the intended
+    arithmetic statistic. For an AHVRPNT implementation, identify the
+    selected prime statistic and critical trace measure, establish the
+    compact-test limits, then pass to the critical readings. Distinguish
+    the identified principal object from all remaining indices. Give
+    the proof of otherReconstruction if the extension route needs it.
+
+[ ] Prove for every j, with the same divisor μ,
+
+        fG g j − aG g j = ∫ p, axisKernel (bG g j) p ∂μ.
+
+    Apply CenteredDivisor.odd_readout on the odd sequence. Alternatively
+    apply arithmeticReadout with the decompositions and the two exact
+    reading identifications at every anchor.
+
+Check the six fields
+--------------------
+
+    divisor       One measure μ for this g, independent of j.
+    grows         bG g tends to +∞.
+    atom          Each off-line mark s gives mass ≥ 1 at some
+                  (|Re s − 1/2|, y).
+    support       Almost every p comes from a mark with
+                  p.1 = Re s − 1/2.
+    integrable    Every required kernel is integrable against μ.
+    gap           The displayed identity holds for all j.
+
+Completion test
+---------------
+
+Supply h4 for every g and pass these exact sequences to WX-06. A match
+of the restricted principal trace cannot establish the full reading.
+Do not define the arithmetic reading by subtracting the desired gap
+or use a spectral representation that already forces the line law.
+
+Evidence to return
+------------------
+
+Write the construction and list any hypotheses still used. Distinguish a
+paper proof from a Lean result. For Lean, name the declaration that fills
+h4, check its type at selected_b_tier_root and record the source commit,
+target, Worker 1 receipt and #print axioms output. Check explicit arguments
+too. An assumed supplier can be invisible in the axiom report. Report the
+remaining obligation if the result is conditional or covers a subfamily.
+
+Source guide
+------------
+
+The URH files are in OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/.
+Lean namespace  Secondgen.Admission.OddURH
+
+  URHMovingAnchor.lean  L52  AxisReadout
+  URHDivisor.lean  L14  CenteredDivisor
+  URHReadout.lean  L19  divisorOfPLSI
+  URHWXFirst.lean  L64  CenteredDivisor.odd_readout
+  URHBTier.lean  L82  arithmeticReadout
+  langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean  L126  AHVRPNTFamilyExtension
+  URHXi.lean  L38  principal_read_iff_line
+  URHBTier.lean  L52  selected_b_tier_root
+
+Register entry
+https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L853
+
+First Lean reference
+https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean#L52

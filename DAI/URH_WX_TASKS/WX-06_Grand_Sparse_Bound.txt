@@ -1,0 +1,104 @@
+URH   /   WX-06   /   Grand sparse scaled-gap upper bound
+OPEN   ·   H-06   ·   Revision 3 of the conditional closure register
+
+Prove the upper bound at arbitrarily large anchors for each selected
+Grand object. A different sequence of successful anchors is allowed
+for every object.
+
+Exact Lean goal
+---------------
+
+(h6 : ∀ g, ∀ J : ℕ, ∃ j ≥ J, bG g j * (fG g j - aG g j) ≤ 1)
+
+F denotes TheEndOfRH.RHAxioms.selectedFamilies. Keep this family fixed.
+RHAX00_FAMILY_DATA fixes the data and supplies no arithmetic realization.
+Use the readout W and the exact bG, fG, aG from WX-04. For a fixed g,
+write B_j = bG g j, R_j = fG g j and A_j = aG g j. The goal concerns
+D_j = B_j (R_j − A_j). It supplies the Grand half of the final bound.
+
+Work to do
+----------
+
+[ ] First identify the Grand indices already covered by the framework.
+    For a signed Dirichlet product with a proved right-zero reading,
+    apply sparse_of_characterProduct. For the principal index prove
+    the selected-object and reading matches before using a principal
+    result. Specify the set of indices still needing an estimate.
+
+[ ] For each remaining g, choose a sufficient proof below. Keep the
+    proofs of the arithmetic estimates independent of Grand RH or URH.
+
+    Direct comparison
+    Derive D_j ≤ 1 for arbitrarily large j, or prove
+    D_j ≤ 1 + e_j/B_j cofinally with e_j → 0. In the latter case apply
+    AxisReadout.sparse_of_reciprocal_error. Another sufficient input is
+
+        logAverage (j ↦ B_j (D_j − 1)) n ≤ 0
+
+    for arbitrarily large n. Apply AxisReadout.iff_reciprocal_mean
+    followed by AxisReadout.iff_sparse. Prove the sign for the actual
+    readings. The averaging theorem alone gives no such sign.
+
+    Arithmetic image route
+    Construct an AutomorphicData model T and a set I of model objects.
+    Transfer each selected right-hand mark of g to some d ∈ I and
+    a NontrivialZero of T at a point t with Re t > 1/2. This is
+    RightImage. The direction is from Grand to the model, opposite
+    to the encoding used in WX-01. Use ReverseHistoricalFamilyCoverage
+    if there is an exact same-point transfer.
+
+    Prove ExponentialTail T and TaylorObstruction T, for instance via
+    PrimeCayleyContinuationInputs T. For every d ∈ I let
+    c = finitePrimeLaguerre T d. At r_m = 1 + 1/(m+1), prove
+
+        ∀ m, ∃ C : ℝ, ∀ N, ∃ n ≥ N, PrefixEnergy c r_m n ≤ C.
+
+    PrefixEnergy at n ≥ 2 is the sum over j = 1,…,n of
+    (∑_{k<j} ‖c_k / r_m^k‖²)/j, divided by log n. The constant may
+    depend on d and m. Apply W.sparse_of_image with reciprocal_radii.
+    This route needs the bound only on I. BX-11 is unnecessary.
+
+[ ] If using RemainingEnergy instead, supply the equal-abscissa
+    RightMarkTransfer and the continuation package. Prove LogEnergy
+    for each model index lacking the pair RegularRight and AfterRemoval.
+    The image restriction above does not automatically apply here.
+    Use the resulting line law with W.iff_sparse.
+
+Completion test
+---------------
+
+Give h6 on all g. For an arbitrary J produce j ≥ J with D_j ≤ 1.
+The nonnegative resolvent defect is a lower bound. Under AxisReadout
+alone, a liminf at most one or D_j ≤ 1 + o(1) does not give the exact
+inequality. Record any stronger assumptions used to cross that gap.
+
+Evidence to return
+------------------
+
+Write the construction and list any hypotheses still used. Distinguish a
+paper proof from a Lean result. For Lean, name the declaration that fills
+h6, check its type at selected_b_tier_root and record the source commit,
+target, Worker 1 receipt and #print axioms output. Check explicit arguments
+too. An assumed supplier can be invisible in the axiom report. Report the
+remaining obligation if the result is conditional or covers a subfamily.
+
+Source guide
+------------
+
+The URH files are in OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/.
+Lean namespace  Secondgen.Admission.OddURH
+
+  URHWXResidual.lean  L104  sparse_of_characterProduct
+  URHReciprocal.lean  L55  AxisReadout.sparse_of_reciprocal_error
+  URHMean.lean  L25  AxisReadout.iff_reciprocal_mean
+  URHWXImage.lean  L21  PrefixEnergy
+  URHWXImage.lean  L111  AxisReadout.sparse_of_image
+  URHWXResidual.lean  L64  RemainingEnergy
+  langlands-assembly/LanglandsAssembly/SoftATierPoissonLelongArithmeticClosure.lean  L26  ReverseHistoricalFamilyCoverage
+  URHBTier.lean  L52  selected_b_tier_root
+
+Register entry
+https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L893
+
+First Lean reference
+https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXResidual.lean#L104

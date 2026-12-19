@@ -1,0 +1,103 @@
+URH   /   WX-03   /   Selected finite Hecke containing-Dedekind product provider
+OPEN   ·   H-03   ·   Revision 3 of the conditional closure register
+
+For every selected finite Hecke object, construct one literal Dedekind
+product containing that object as a factor. Fix the factor list before
+choosing the point at which the product will be evaluated.
+
+Exact Lean goal
+---------------
+
+(h3 : FiniteHeckeDedekindProduct literalDedekindFamily selectedFamilies.finiteHecke)
+
+F denotes TheEndOfRH.RHAxioms.selectedFamilies. Keep this family fixed.
+RHAX00_FAMILY_DATA fixes the data and supplies no arithmetic realization.
+Supplies DownwardProviders.classField. The resulting zero cover runs
+from F.finiteHecke.marked into literal Dedekind. It composes with WX-02
+and WX-01. No Dedekind line law is needed to construct the product.
+
+Work to do
+----------
+
+[ ] Put H = F.finiteHecke. For each L : H.Object, decide whether its
+    strip value agrees with some d : LiteralDedekindValue. If so, use
+    the one-factor product. trivialSector_product verifies the trivial
+    extension case. Identify which selected L actually qualify.
+
+[ ] For the other L, prove ResidualProducts H. Produce a literal d,
+    n : ℕ and f : Fin n → H.Object with an index i satisfying f i = L.
+    Establish the identity at every point of the open strip
+
+        d.val ρ = ∏ i, H.value (f i) ρ.
+
+    Apply literalProduct_iff_residual to obtain a provider with
+    dedekindValue d = d.val for every d. This equality strengthens the
+    registered zero_readout field and certifies the literal reading.
+
+[ ] Use an existing construction wherever the data permit it.
+
+    Euler route
+    Prove HeckePuncturedHolomorphy H and HeckeEulerFactorizationSupply H.
+    For each L choose the number field and list of selected factors.
+    Derive the containing Euler identity on the complex half-plane
+    Re s > 1, accounting for all local factors. Apply productOfEuler.
+    The existing continuation argument gives the strip identity.
+
+    Odd-sample route
+    If the fixed product is a CharacterProduct, prove exact equality
+    with the field zeta value at 3 + 2j for arbitrarily large j.
+    Apply literal_of_odd_matches to obtain a literal witness, or
+    productOfOddMatches when this route covers the full family.
+
+[ ] Check all seven fields on the same choices. Supply extension,
+    dedekindValue, count, factor, contains, product_identity and
+    zero_readout. The last field applies to every literal d, including
+    those outside the image of extension. Apply finiteHecke_zero_cover
+    and check that a zero of L survives at exactly the same point.
+
+What would leave this open
+--------------------------
+
+A different field for each zero gives only a pointwise cover. A real
+Euler identity requires a justified continuation or uniqueness step.
+Finite numerical agreement cannot establish the cofinal identity.
+RHAX04_CLASS_FIELD_PRODUCT assumes h3. RHAX03 concerns continuation
+existence and supplies no containing product.
+
+Completion test
+---------------
+
+Deliver a single h3 for the selected H. Show how each object is treated,
+what fixes its product, and which proof identifies the Dedekind reading.
+If only the residual family is unresolved, state its exact predicate.
+
+Evidence to return
+------------------
+
+Write the construction and list any hypotheses still used. Distinguish a
+paper proof from a Lean result. For Lean, name the declaration that fills
+h3, check its type at selected_b_tier_root and record the source commit,
+target, Worker 1 receipt and #print axioms output. Check explicit arguments
+too. An assumed supplier can be invisible in the axiom report. Report the
+remaining obligation if the result is conditional or covers a subfamily.
+
+Source guide
+------------
+
+The URH files are in OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/.
+Lean namespace  Secondgen.Admission.OddURH
+
+  URHWXTrivial.lean  L112  ResidualProducts
+  URHWXTrivial.lean  L118  literalProduct_iff_residual
+  URHWXTrivial.lean  L163  productOfOddMatches
+  URHWXProduct.lean  L37  productOfEuler
+  The_end_of_rh/FiniteHeckeGRH/FromDedekind.lean  L16  HeckeEulerFactorization
+  The_end_of_rh/TheEndOfRH/Providers/Arithmetic.lean  L26  FiniteHeckeDedekindProduct
+  URHBXSplit.lean  L14  finiteHecke_zero_cover
+  URHBTier.lean  L52  selected_b_tier_root
+
+Register entry
+https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L833
+
+First Lean reference
+https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXTrivial.lean#L112
