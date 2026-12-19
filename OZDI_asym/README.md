@@ -208,3 +208,59 @@ The theorem `OZDI_LOGARITHMIC_DENSITY_of_heights` takes these estimates as
 hypotheses on supplied sequences. Constructing the arithmetic data and
 proving positive lower logarithmic density of the saving scales remain
 outside the formal transfer.
+
+### How the transfer works
+
+Write $A(n)=\#(T\cap[1,n])$. The induction in
+[Abel.lean](OZDI_asym/LogarithmicDensity/Abel.lean) bounds the sum of
+prefix averages. Its boundary term also handles an empty prefix.
+
+$$
+\sum_{n=1}^N\frac{A(n)}{n^2}+\frac{A(N)+1}{N+1}
+\le 1+\sum_{j\in T,\ j\le N}\frac1j.
+$$
+
+At step $n$ the right side minus the left side increases by
+$(n-A(n))/(n^2(n+1))\ge0$. On a selected scale the height inequalities give
+$1/2\le A(n)/n+o(1)$. On every other scale the indicator of the selected set is zero.
+This step is `OZDI_LOGARITHMIC_DENSITY_on_scales`, which takes an
+arbitrary predicate on the scale index.
+[Transfer.lean](OZDI_asym/LogarithmicDensity/Transfer.lean) sums the
+inequality with weights $1/n$. Removing any finite initial segment changes
+the numerator by a bounded amount. The zero denominators at $N=0,1$ in
+Lean's real division do not affect a lower limit at infinity. The bound
+$\sum_{n=1}^N 1/n\le1+\log N$ controls the remaining error after division
+by $\log N$. This proves the factor $1/2$ with a lower limit on each side.
+
+The projection estimate alone does not force any saving. For instance, as
+a test of the numerical hypothesis, $J(n)=n\log n$ satisfies
+`ProjectionBound` since the right side is at least one for all large $n$.
+Here $g(n)=0$ and the half-saving set is empty. This example only concerns
+the numerical inequality. It makes no claim that these costs arise from
+KING relations.
+
+### An exact coefficient test
+
+For the paper specialization $J(n)=\log\|\operatorname{coeff}G_n\|_2$,
+write $B_n=\sum_\alpha a_{n,\alpha}^2$ for a nonzero integer polynomial
+$G_n$ with coefficients $a_{n,\alpha}$. Then $B_n\ge1$. At each $n\ge3$,
+
+$$
+J(n)\le\frac{n\log n}{2}
+\quad\Longleftrightarrow\quad
+\log B_n\le \log(n^n)
+\quad\Longleftrightarrow\quad
+B_n\le n^n.
+$$
+
+This calculation uses $2J(n)=\log B_n$ and strict monotonicity of the
+logarithm. It is a paper interpretation of the threshold. The Lean
+statements take $J$ as a real sequence. To use the test one still needs
+valid relations, the numerical bounds above and a lower logarithmic
+density estimate for the passing scales.
+
+### Native work check
+
+On 19 December 2026, `leaner-e-01` finished the requested Lean 4.33.0 build with exit code 0. The seven public statements printed only `propext`, `Classical.choice` and `Quot.sound`. The arithmetic inequalities and frequency assumption remain theorem parameters. This check covers the conditional transfer.
+
+[Checked source](https://github.com/randogelist/attack-on-stokes/blob/c144a543ac40e01428a1cd851be206977f053bf5/OZDI_asym/OZDI_asym/LogarithmicDensity.lean) · [Request](https://github.com/randogelist/test/blob/9d52d497c8a6e07cc988f01f39275517923c57de/requests/ozdi-logarithmic-density-c144a543ac-e01.json) · [Build exit 0](https://github.com/randogelist/test/actions/runs/50448427416/job/155660847534)
