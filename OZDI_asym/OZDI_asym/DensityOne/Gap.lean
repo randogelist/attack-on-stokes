@@ -17,7 +17,7 @@ theorem log_decay_le {K : ℕ} (hK : 0 < K) (R : ℕ) :
       _ ≤ 2 * ((K : ℝ) / (K + 1 : ℝ) - 1) :=
         mul_le_mul_of_nonneg_left (Real.log_le_sub_one_of_pos (by positivity))
           (by norm_num)
-      _ = -(2 / (K + 1 : ℝ)) := by field_simp <;> ring
+      _ = -(2 / (K + 1 : ℝ)) := by field_simp; ring
       _ ≤ _ := neg_le_neg ((div_le_div_iff₀ hk (by positivity)).mpr (by linarith))
   unfold decay
   rw [Real.log_pow, Nat.cast_mul, Nat.cast_ofNat]

@@ -1,4 +1,4 @@
-import OZDI_asym.DensityOne.Shells
+import OZDI_asym.DensityOne.Cost
 import OZDI_asym.DensityOne.Gap
 import OZDI_asym.DensityOne.Separation
 import OZDI_asym.DensityOne.HeightFree
@@ -129,6 +129,22 @@ theorem OZDI_Density_One_of_rows (first : ℕ) (T q : ℕ → ℕ)
       (shellCost first T q i : ℝ) ≤ ((2 : ℝ) ^ a) ^ i) :
     Statement :=
   OZDI_Density_One (ShellInputs.of_rows first T q late budget)
+
+/-- Integer denominator version of §4. The thresholds are K^m and the
+block diameter is floor(2^i / D). The logarithmic condition is on the
+parameters alone, before choosing a polynomial array. -/
+theorem OZDI_Density_One_of_log_cost (first : ℕ) (D K m : ℕ → ℕ)
+    (late : ∀ i ≥ first, 0 < D i ∧ 0 < K i ∧
+      RowsAt movingBox (2 ^ i - 1) (2 ^ i) (2 ^ i / D i) (K i ^ m i))
+    (cost : ∀ a : ℝ, 0 < a → ∀ᶠ i : ℕ in atTop,
+      Real.log (D i) + (m i : ℝ) * Real.log (K i) ≤ (i : ℝ) * (a * Real.log 2)) :
+    Statement := by
+  refine OZDI_Density_One_of_rows first (fun i => 2 ^ i / D i) (fun i => K i ^ m i)
+    ?_ (budget_of_log_cost first D K m ?_ ?_ cost)
+  · intro i hi
+    exact ⟨pow_pos (late i hi).2.1 _, (late i hi).2.2⟩
+  · exact (eventually_ge_atTop first).mono fun i hi => (late i hi).1
+  · exact (eventually_ge_atTop first).mono fun i hi => (late i hi).2.1
 
 /-- Equation (9) uses the interval length to fix the tests for every start. -/
 theorem OZDI_Density_One_uniform (inputs : IntervalInputs) :
