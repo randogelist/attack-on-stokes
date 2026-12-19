@@ -37,7 +37,10 @@ BX-GTR-05  KING separation and shared real dependence §6      04, AX
 BX-GTR-06  Uniform rescaled determinant and BR rank §7        04, 05 (*)
 BX-GTR-07  Positive finite RR moments with geometric error §8 01, AX
 BX-GTR-08  Equivalent arithmetic criteria and descent §9      02, 05–07
-WX-PNT-DAI-01  Prove the universal arithmetic assertion §9    OPEN
+BX-GTR-09  One diagonal and the paired difference §§10.2–3    01, AX
+BX-GTR-10  Prime recovery and same-stage tests §§10.3–4       01, 05, 07–09
+BX-GTR-11  Exact trace criteria and rational return §10.5     09, 10, schedule
+WX-PNT-DAI-01  Universal arithmetic assertion §§9, 10.6       OPEN
 
 AX used here includes the product rule, Taylor expansion, positive
 matrix factorization, Cauchy–Schwarz, Parseval, Cauchy estimates, the
@@ -518,5 +521,287 @@ The universal return of null traces to the preceding rational span
 remains open in that register. These passes concern their cited sources
 only. No new Lean check, CI submission or certification is claimed here.
 The parent retains WX-PNT-DAI-02 and WX-PNT-DAI-03 outside this file.
+
+10. Reconnection to the passed tests and the paired Lean source
+----------------------------------------------------------------
+
+19 December 2026 | Companion source: DAI/PAHVRPNT_TaylorBridge.lean
+Source snapshot: 890e75c678f3f8311faa2c9f8636cdd8afcec7c8
+Lean root: secondgen/PreLean/Spine/Admission/PAHVRPNT.lean
+Namespace: Secondgen.Admission
+Candidate namespace: Secondgen.Admission.TaylorBridge
+
+CORRECTION: On the diagonal k=N, a single centered finite response
+suffices to detect Taylor order one. It also recovers the first
+surviving prime power at a regular relation. The paired construction
+has the additional freedom to use arbitrarily late indices k(N), l(N).
+
+10.1 Receipt scope and declaration index
+
+The register in §9, the five source-bound requests in randogelist/test
+and the successful native build steps agree on secondgen, leaner-e-01
+and +PreLean.Spine.Admission.PAHVRPNT:leanArts. Each line below gives
+the attack-on-stokes source prefix, the private scheduler commit prefix,
+the run and job numbers, and the scope used here.
+
+ source        scheduler     run          job           scope
+ 2bcd690138    1893e49964    50418301297  155562007981  finite binomial test
+ e65965e159    04dd5efe52    50419717025  155566805567  cofinal BR examples
+ c7378f1fcb    b4f285a438    50420885637  155570714666  product and rank
+ 48c2494206    863722bc69    50422285090  155575350601  centered recovery
+ c1e05c8d25    1e0e4b6db6    50423814889  155580433237  traces and return
+
+Full source for the first row: 2bcd690138ef65bd962702a46840c8d4800449a7.
+The next four are listed in §9. These are historical work passes, each
+limited to its own revision. The source at 890e75c678 adds the paired
+modules, changes the two diagonal source files and imports the new
+asymptotics and examples into PAHVRPNT.lean. These five receipts do
+not cover that change. No passing result for it is assumed here.
+
+All paths below are relative to secondgen/PreLean/Spine/Admission/.
+The declarations identify the source interfaces. The paper arguments
+below give the mathematical links independently of a new build.
+
+  PAHVRExplicitInput.lean       ahvrExplicitInput_four_accuracy
+  PAHVRBinomialFinite.lean      ahvrFiniteBinomial_error
+  PAHVRBRPreservation.lean      ahvrFiniteBinomial_mul_vars
+                                ahvrBinomialTest_eventually_iff
+  PAHVRBRDiagonalTest.lean      brRead_diagonal_test
+  PAHVRBRExact.lean             brTrace_of_relation, brTrace_leading
+  PAHVRBRSummable.lean          brTrace_summable_iff, cx_br_iff_trace_schedule
+  PAHVRBRTraceSchedule.lean     BRTraceSchedule.eventually_outside
+  PAHVRBRDifferenceJet.lean     brDifferenceJet_limit
+  PAHVRBRExpansion.lean         brRead_div_five_four
+  PAHVRBRDifference.lean        brDifference_error, brAdjusted_error
+  PAHVRBRAsymptotics.lean       brDifference_relation_error
+                                brAdjusted_asymptotics
+  PAHVRBRRatio.lean             brRatio_and_rate
+  PAHVRPNT.lean                 algebraicIndependent_iff_ahvr_finite_inequality
+                                CX_BR.finite_inequality_iff_trace_return
+
+10.2 Exact identification of the finite inputs and the two readings
+
+Write p and P for the same rational polynomial in Lean and
+on paper. Its complex jet evaluations are real. With integer N >= 1,
+
+  X_N = ahvrExplicitInput N = z_(2^N),         4^N = (2^N)².
+  C_j = brCentered j = 8*4^j (X_(j,0) - 1) - 1,
+  rho = 4/9,       s = 5/4,      c = 8/27.
+  b_N(P) = brRead p N,            B_N(P) = brExact p N,
+  R_(j,N)(P) = b_N(C_j P),        R_N(P) = R_(N,N)(P),
+  U_N(P) = R_N(P)/rho^N.
+
+Here X_(j,0) in C_j is a formal variable. R_N is a finite centered
+response, distinct from the original directional residues R_j(P) of
+§6. The Dirichlet row index in Lean is zero-based, so m represents integer
+n=m+1. The input X_N uses 4^N ordinary sites. The finite binomial
+response uses N Mangoldt sites. In detail let
+
+  beta_n(x,P) = Lambda(n) n^(-3) grad P(x).phi(n),
+  a_n = 1+n^(-2),       beta_n = beta_n(Z,P).
+
+Then b_N(P) = sum_(1<=n<=N) beta_n(X_N,P) a_n^N, and B_N(P) is
+the sum over all n with the exact gradient. The atom at n=1 is zero.
+The binomial theorem gives the second identity. Absolute summability
+of the rows gives B_N(P)=O_P(s^N). For fixed P,
+
+  X_N-Z = o_I(4^(-N)),   P(X_N)-P(Z) = o_P(4^(-N)),
+  b_N(P) - B_N(P) = o_P(1).                                           (16)
+
+For the first bound, the sum of n times the absolute jet term converges
+on each coordinate. On a fixed block the polynomial and its gradient
+are Lipschitz on a compact neighborhood. Replacing the gradient costs
+o_P(4^(-N)) O_I(s^N). For n>N the omitted factors satisfy
+a_n^N <= exp(N/(N+1)²), so the remaining summable tail tends to zero.
+This also explains the need for the stronger input estimate when
+dividing the moving response by rho^N.
+
+At each finite stage the Leibniz rule is exact,
+
+  R_(j,N)(P) = C_j(X_N) b_N(P) + P(X_N) b_N(C_j).                       (17)
+
+Neither product term may be discarded merely because P(Z)=0. For j>=N
+the ordinary and Mangoldt expansions give, uniformly in j,
+
+  C_j(X_N)/rho^j = c + O((9/16)^j),
+  b_N(C_j) = log(2) s^N + c rho^j log(3) (10/9)^N
+                          + O(rho^j (153/256)^N).                     (18)
+
+For the first line the sites 1,2 cancel and n=3 gives c. The remaining
+sites have (3/n)^(2j) <= (9/16)^j after division by rho^j. For the
+second line use 8 sum_(2<=n<=N) Lambda(n)n^(-3)(2/n)^(2j) a_n^N.
+The first two sites give the displayed terms for N>=3. For n>=4
+the relative factor is bounded by (9/16)^N (17/16)^N. The sum of
+Lambda(n)n^(-3) is finite. Thus (17) gives the old value test
+
+  R_(j,N)(P) = log(2) P(Z) s^N + o_P(1),             j >= N.           (19)
+
+10.3 The new divided difference and the single diagonal
+
+For N<=k<l at the same stage, write
+
+  V_N = [R_(k,N)(P)-R_(l,N)(P)] / (rho^k-rho^l),
+  V'_N = V_N - c [log(3)/log(2)] (8/9)^N R_(k,N)(P).
+
+These are brDifference and brAdjusted. The leading log(2) term in
+(18) cancels exactly before division, because both readings use X_N.
+Since rho^k-rho^l >= (1-rho) rho^k, (16)–(18) give
+
+  V_N = c [B_N(P)+log(3) P(Z) (10/9)^N] + o_P(1),
+  V'_N = c B_N(P) + o_P(1).                                            (20)
+
+In particular, the first error from C_j is O_P((45/64)^N), since
+(9/16)s=45/64. For the second line use (19) and (8/9)s=10/9. As in
+the Lean examples, P=1 has a growing raw difference and zero gradient.
+For P=X_(0,0), V'_N/s^N tends to log(2)/27 despite P(Z) being nonzero.
+A large adjusted gradient response alone cannot establish a relation.
+
+Now fix just j=N. If P(Z)=0, (16) and (18) bound the extra term of (17)
+after rescaling by
+
+  |P(X_N) b_N(C_N)|/rho^N = o_P((s/(4 rho))^N) = o_P((45/64)^N).
+
+The first term after rescaling is c B_N(P)+o_P(1) from (16) and
+(18), with the same factor (45/64)^N controlling the product error.
+Consequently
+
+  P(Z)=0  implies  U_N(P) = c B_N(P)+o_P(1) = V_N+o_P(1).              (21)
+
+This is the key comparison with the paired Lean source. For k much
+larger than N the estimate for P(X_N) would be divided by rho^k.
+The one-reading proof here is specific to the indicated diagonal.
+
+If g=grad P(Z) is nonzero, the leading-term argument of §2 on prime
+powers gives a least q>=2 with beta_q != 0. Put a_q=1+q^(-2).
+The exact tail is O_P(a_(q+1)^N) by absolute summability. At a regular
+relation this gives
+
+  U_N/a_q^N = c beta_q + O_P((a_(q+1)/a_q)^N),
+  U_(N+1)/U_N -> a_q,           (|U_(N+1)/U_N|-1)^(-1/2) -> q.         (22)
+
+The nonzero limit permits division for all sufficiently late N. The
+Lean index in brRatio_and_rate is m=q-1. The leading coefficient also
+bounds the ordinary GP gradient energy directly,
+
+  lim_a a² E_(1,a) = g^t G g >= q³ |c beta_q|² / (c² Lambda(q)²).
+
+Indeed the term of G at q is q^(-3)|g.phi(q)|². This inequality uses
+one summand of the ordinary GP measure. No equality of the GP and
+Mangoldt measures is needed.
+
+10.4 Eventual agreement at the same stage and a gap in the growth rate
+
+For every fixed P != 0 the following table is valid for all sufficiently
+large N. Here h=ord_Z P and J_N is the indicator of rho^N < |R_N| <= 1.
+
+  Taylor order     |R_N|               limsup |R_N|^(1/N)       J_N
+  h=0               > 1                 5/4                      0
+  h=1               (rho^N,1]           rho(1+q^(-2))             1
+  h>=2              <= rho^N            <= 5/36                  0
+
+The first line follows from (19). At h=1 use (21)–(22) and
+rho < rho a_q <= 5/9 < 1. At h>=2 the exact gradient is zero, so
+(21) already gives U_N -> 0. For the sharper rate bound,
+Taylor expansion at Z gives P(X_N)=O_P(4^(-hN)) and
+grad P(X_N)=O_P(4^(-(h-1)N)). Apply the finite sum bound and (17)–(18),
+
+  |R_N| = O_P((rho s /4^(h-1))^N + (s/4^h)^N).
+
+As 1/4 < rho and rho s /4 = 5/36, this proves the stated gap. Thus
+the lower cutoff in J_N can also be taken to be (1/4)^N. There is
+no claim of an effective starting N uniform in P.
+
+By (3) and (14), on this exact common input scale,
+
+  w_1(2^N) = J_N + O_P(4^(-N)),        Avg_N(w_1) = J_N + O_P(2^(-N)),
+  w_0(2^N) = 1_(|R_N|>1) + O_P(4^(-N)).                               (23)
+
+Let Test_N be the passed AHVRBinomialTest ahvrExplicitInput p N, i.e.
+
+  |b_N(P)| <= 1 + 2^N |P(X_N)|.
+
+For a nonrelation the right side dominates the O_P(s^N) left side.
+At a singular relation b_N(P) tends to zero. At a regular relation it
+diverges in modulus by (16) and the leading atom, while 2^N |P(X_N)|
+tends to zero. Therefore, pointwise in P, for all sufficiently large N,
+
+  Test_N holds  iff  J_N = 0  iff  Avg_N(w_1) < 1/2
+                iff  the original directional pair admits F-descent.  (24)
+
+The last equivalence assumes the separating field and code of §6.
+For P=0 both the binomial and outside-band tests hold at every stage,
+so quantifying over all polynomials in the Lean formulation is harmless.
+For a single P this test excludes only regular relations. In particular
+the nonvanishing certificate (5) has a different logical strength.
+
+A further consequence of the table is a pure convergence test using
+finite readings only. For P != 0,
+
+  h=1 iff sum_N |R_N| < infinity and sum_N 4^N |R_N| = infinity.         (25)
+
+For a regular relation the first series has root limit <= 5/9 and the
+weighted terms have root limit > 16/9. For a singular relation even
+the weighted series has root limsup <= 5/9. For a nonrelation the
+first series diverges. By the minimal-degree argument of §9, OZDI is
+equivalent to preservation of summability under this fixed weighting
+for every polynomial. No CX_BR input enters (21)–(25).
+
+10.5 Exact traces and the older rational return test
+
+For any strictly increasing k: Nat -> Nat let
+  T_N = brTrace k p N = B_N(C_(k(N)) P).
+
+The exact product rule and the infinite versions of (18) show that
+T_N = log(2) P(Z) s^N + o_P(1). A relation satisfies exactly
+T_N = C_(k(N))(Z) B_N(P), so |T_N|=O_P((5/9)^N) as k(N)>=N.
+Thus T is absolutely summable precisely for relations, as in
+brTrace_summable_iff. In that case T is identically zero at zero
+gradient. For nonzero gradient, T_N / rho^(k(N)) is asymptotic to
+c beta_q a_q^N, hence its modulus tends to infinity. In particular,
+
+  Test_N succeeds cofinally
+    iff [sum_N |T_N| < infinity implies every T_N = 0]
+    iff [sum_N |T_N| < infinity implies sum_N |T_N|/rho^(k(N)) < infinity].
+
+This works for k(N)=N. A rational return statement uses more structure.
+For s_k : BRTraceSchedule k, the same pointwise condition is equivalent to
+
+  sum_N |T_N| < infinity implies
+  T_N belongs to span_Q{T_i : i<N} for arbitrarily large N.
+
+If the trace is identically zero this holds at every stage. For a
+regular relation, BRTraceSchedule.eventually_outside gives eventual
+nonmembership. The escape property is part of the schedule. Existence
+of such a schedule is equivalent to CX_BR in the cited source. Decay
+alone would not justify rational dependence. No membership assertion
+about finite approximations is obtained by taking a real limit.
+
+10.6 Updated endpoint index and verification boundary
+
+BX-GTR-09  Shared finite inputs and the absolute diagonal comparison,
+           (16)–(21), using §2 and the binomial product rule.
+BX-GTR-10  Leading prime recovery, the rate gap, (22)–(25) and the
+           same-stage equivalence, using 01, 05, 07–09.
+BX-GTR-11  Pointwise trace equivalences, §10.5, using 09–10 and the
+           schedule escape property only for rational return.
+
+The standalone candidate PAHVRPNT_TaylorBridge.lean imports the existing
+PAHVRPNT module. It provides proposed proofs for scaled_error,
+scaled_sub_difference, scaled_leading, scaled_recovered,
+outsideBand_eventually_iff, outsideBand_frequently_iff,
+algebraicIndependent_iff_outsideBand, outsideBand_iff_trace_zero and
+outsideBand_iff_return. The GP tensors, RR field, quantitative rate gap
+and finite weighted-series criterion remain on paper. The candidate
+is outside the tested package. No worker was assigned to this candidate.
+Static inspection supplies no compilation or kernel evidence.
+
+WX-PNT-DAI-01 remains the single open endpoint of this TXT. In terms
+of one finite centered response, it suffices and is necessary to prove
+
+  for every P, for arbitrarily large N,
+  |R_N(P)| > 1  or  |R_N(P)| <= (4/9)^N.
+
+The equivalences and historical work passes leave that universal
+assertion unproved. The parent's other two obligations are unchanged.
 
 Remaining WX endpoints: 1
