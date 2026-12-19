@@ -86,7 +86,7 @@ theorem flexible_odd_rows (k : ℕ) {ε : ℝ} (he : 0 < ε) :
     · simp [hBR]
   have hcoun := hr.union (model_small_exception k c)
   have pick {s : Set ℝ} (hs : s.Countable) : ∃ t ∈ Set.Ioo (-δ) δ, t ∉ s :=
-    Set.not_subset.mp fun h => (neg_lt_self hd).not_ge (Real.Ioo_countable_iff.mp (hs.mono h))
+    Set.not_subset.mp fun h => (neg_lt_self hd).not_ge (Cardinal.Real.Ioo_countable_iff.mp (hs.mono h))
   obtain ⟨t, ht, hgood⟩ := pick hcoun
   refine ⟨model k c t, model_rows k c t, ?_, ⟨1+q, ?_⟩, (hq t).2, ?_, ?_⟩
   · intro j
