@@ -394,5 +394,56 @@ This is a native Lean 4.33.0 work pass on leaner-e-02. Final certification,
 database admission and binary publication are separate. The local
 paper count covers BX-DO-01 through BX-DO-06 only.
 
+8. A second proof of coefficient detection
+==========================================
+
+Proof note  DAI/OZDI_Density_One_Separated.md
+Module      OZDI_asym/OZDI_asym/DensityOne/SeparatedDensity.lean
+Endpoint    Secondgen.Admission.OZDI_Density_One_by_separated_samples
+Target      +OZDI_asym.DensityOne.SeparatedDensity:leanArts
+
+The theorem proves the same Statement as section 7 with no CX inputs.
+On a grid closed under lowering the derivative order, jet_interpolation
+recovers real coefficients from the square of the grid size in separated
+samples. In each derivative step, exact zeros require no spacing.
+On a square grid the real and imaginary parts give shell_prime_control.
+The prime derivative rule, induction over proper divisors and descent
+in the polynomial degree give detect_of_prime_control. Both proofs use
+the same offset rows and logarithmic cost. The square-minor hypothesis
+in OZDI_Density_One_of_prime_minor is unused here.
+
+For J = floor(log_2 N), S = floor(J^(1/16)), the shell counts give
+badCount N <= C_0 + (J+1) S^(S+6) for sufficiently large N.
+The note gives the derivation on paper. This sharper expression is
+not a separate Lean endpoint. Exact relations in the moving box form
+a subset of the failures. The count excludes unrestricted relations.
+
++OZDI_asym.DensityOne.PrimeDetection:leanArts (conditional reduction)
+
+  ozdi-density-one-prime-4c7f76cf55-e02  FINISHED  exit 0
+    Source   4c7f76cf5549e242862a3c645a3860ad344299bf
+    Request  https://github.com/randogelist/test/blob/f9fd8216161d068962d6f8a0f9d7a758b0357054/requests/ozdi-density-one-prime-4c7f76cf55-e02.json
+    Worker   Leaner-02, attempt 1, build phase
+    Result   https://github.com/randogelist/test/actions/runs/50436869084/job/155623572338
+
++OZDI_asym.DensityOne.SeparatedDensity:leanArts
+
+  ozdi-density-one-separated-3e646b344a-e02  FINISHED  exit 1
+    Source   3e646b344a9b9357acf03839dfbaa317d16d7cf0
+    Request  https://github.com/randogelist/test/blob/9f4790323e1657af825a8314858e7beb81f95a4f/requests/ozdi-density-one-separated-3e646b344a-e02.json
+    Worker   Leaner-02, attempt 1, build phase
+    Result   https://github.com/randogelist/test/actions/runs/50437485254/job/155625574268
+
+  ozdi-density-one-separated-95d9b8d2bd-e02  FINISHED  exit 0
+    Source   95d9b8d2bd6bfe4ffc5a230b0e3abf5b3a36a154
+    Request  https://github.com/randogelist/test/blob/e3472587432ee3c7d4968423b163aa05353a45df/requests/ozdi-density-one-separated-95d9b8d2bd-e02.json
+    Worker   Leaner-02, attempt 1, build phase
+    Result   https://github.com/randogelist/test/actions/runs/50437960155/job/155627165110
+
+The failed gap lemma used field notation on a negated equality. The
+correction proves 0 < E from 0 <= E and the function (E = 0) -> False.
+The passing separated-sample endpoint lists only propext, Classical.choice
+and Quot.sound under #print axioms. The evidence is a native work pass.
+
 A-Tierability ready
 Remaining WX endpoints: 0

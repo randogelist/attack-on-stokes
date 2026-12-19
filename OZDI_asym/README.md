@@ -1,6 +1,6 @@
 # OZDI_asym · Density and independence of shifted odd-zeta jets
 
-Four Lean 4.33.0 targets passed separate native work checks on `leaner-e-02` on 2026-12-19. Core and growth used [source `d32b4db2a5`](https://github.com/randogelist/attack-on-stokes/commit/d32b4db2a58ec504291d0f4a971e66629c16db1a). Density used [source `39a65fc95e`](https://github.com/randogelist/attack-on-stokes/blob/39a65fc95e4c8e789523421be5ec49aebe694d61/OZDI_asym/OZDI_asym/Density.lean).
+The following six Lean 4.33.0 targets passed separate native work checks on `leaner-e-02` on 2026-12-19. Core and growth used [source `d32b4db2a5`](https://github.com/randogelist/attack-on-stokes/commit/d32b4db2a58ec504291d0f4a971e66629c16db1a). Density used [source `39a65fc95e`](https://github.com/randogelist/attack-on-stokes/blob/39a65fc95e4c8e789523421be5ec49aebe694d61/OZDI_asym/OZDI_asym/Density.lean).
 
 | Target | Immutable request | Compiler result |
 |---|---|---|
@@ -8,6 +8,8 @@ Four Lean 4.33.0 targets passed separate native work checks on `leaner-e-02` on 
 | `+OZDI_asym.Growth:leanArts` | [Growth](https://github.com/randogelist/test/blob/cd3e50c678f9dcbf0a1068ad6941813c6c1aba4a/requests/ozdi-asym-growth-d32b4db2a5-e02.json) | [Exit code 0](https://github.com/randogelist/test/actions/runs/50429940838/job/155600717531) |
 | `+OZDI_asym.Density:leanArts` | [Density](https://github.com/randogelist/test/blob/7365978c76f2532b8246568c837f2c588a41356e/requests/ozdi-asym-density-39a65fc95e-e02.json) | [Exit code 0](https://github.com/randogelist/test/actions/runs/50432016941/job/155607662917) |
 | `+OZDI_asym.DensityOne:leanArts` | [DensityOne, source `3e646b344a`](https://github.com/randogelist/test/blob/e998c32d75b0f64ad7e31857e432fc5683207991/requests/ozdi-density-one-3e646b344a-e02.json) | [Exit code 0](https://github.com/randogelist/test/actions/runs/50437463500/job/155625504895) |
+| `+OZDI_asym.DensityOne.PrimeDetection:leanArts` | [Prime control, source `4c7f76cf55`](https://github.com/randogelist/test/blob/f9fd8216161d068962d6f8a0f9d7a758b0357054/requests/ozdi-density-one-prime-4c7f76cf55-e02.json) | [Exit code 0](https://github.com/randogelist/test/actions/runs/50436869084/job/155623572338) |
+| `+OZDI_asym.DensityOne.SeparatedDensity:leanArts` | [Separated samples, source `95d9b8d2bd`](https://github.com/randogelist/test/blob/e3472587432ee3c7d4968423b163aa05353a45df/requests/ozdi-density-one-separated-95d9b8d2bd-e02.json) | [Exit code 0](https://github.com/randogelist/test/actions/runs/50437960155/job/155627165110) |
 
 These checks cover the listed targets. An independent kernel audit and final certification remain outside their scope.
 
@@ -39,6 +41,8 @@ The [paper proof](../DAI/OZDI_Density_One.md) gives a single set of shifts of de
 
 The [unconditional Lean theorem](https://github.com/randogelist/attack-on-stokes/blob/3e646b344a9b9357acf03839dfbaa317d16d7cf0/OZDI_asym/OZDI_asym/DensityOne.lean#L189) is `Secondgen.Admission.OZDI_Density_One_unconditional`. The hypotheses of the [earlier reduction](https://github.com/randogelist/test/actions/runs/50435055852/job/155617624838) follow from an explicit dyadic cost estimate and prime interpolation with weighted Rolle steps. The [native work check](https://github.com/randogelist/test/actions/runs/50437463500/job/155625504895) passed. The worker's Lean dependency report lists only `propext`, `Classical.choice` and `Quot.sound`. For every positive δ, `OZDI_Density_One_one_sub_delta` gives more than $(1-δ)N$ good sites for every sufficiently large $N$. The [register](../DAI/OZDI_Density_One_B-TIER.txt) distinguishes this result from the separate conditional interval and height-free variants.
 
+The optional [separated-sample proof](../DAI/OZDI_Density_One_Separated.md) proves the same statement via weighted Rolle steps on a grid closed under lowering the derivative order. [Its source at `95d9b8d2bd`](https://github.com/randogelist/attack-on-stokes/blob/95d9b8d2bd6bfe4ffc5a230b0e3abf5b3a36a154/OZDI_asym/OZDI_asym/DensityOne/SeparatedDensity.lean) passed a separate [native work check](https://github.com/randogelist/test/actions/runs/50437960155/job/155627165110) on `leaner-e-02` with exit code 0.
+
 ## Package layout
 
 The archive adds a single sibling directory to [the pinned project tree](https://github.com/randogelist/attack-on-stokes/tree/a4f8c9c8eb8955ba45bf17e37a307bed1b13e839). It relies on the existing local path packages in that source tree. It contains no compiler, external packages or compiled artifacts.
@@ -50,6 +54,8 @@ The archive adds a single sibling directory to [the pinned project tree](https:/
 | Optional module target | `+OZDI_asym.Growth:leanArts` |
 | Optional module target | `+OZDI_asym.Density:leanArts` |
 | Optional module target | `+OZDI_asym.DensityOne:leanArts` |
+| Optional module target | `+OZDI_asym.DensityOne.PrimeDetection:leanArts` |
+| Optional module target | `+OZDI_asym.DensityOne.SeparatedDensity:leanArts` |
 | Default library | `OZDIAsymCore` |
 | Source baseline | `a4f8c9c8eb8955ba45bf17e37a307bed1b13e839` |
 
