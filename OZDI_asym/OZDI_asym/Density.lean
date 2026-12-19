@@ -68,7 +68,11 @@ theorem aeval_jetGerm (A : Set ℕ) (P : Test) :
   induction P using MvPolynomial.induction_on with
   | C c =>
     simp only [MvPolynomial.aeval_C]
-    rfl
+    rw [Algebra.algebraMap_eq_smul_one]
+    change toShiftGerm A (c • (1 : ℕ → ℂ)) = _
+    apply congrArg (toShiftGerm A)
+    funext r
+    simp
   | add P Q hp hq =>
     rw [map_add, hp, hq, ← map_add]
     exact congrArg (toShiftGerm A) (funext fun r => (map_add
@@ -83,7 +87,7 @@ theorem aeval_jetGerm (A : Set ℕ) (P : Test) :
 independent over the complex constants modulo finite exceptions on A. -/
 theorem independent_on_infinite {A : Set ℕ} (hA : A.Infinite) :
     AlgebraicIndependent ℂ (jetGerm A) := by
-  haveI : (cofinite ⊓ principal A).NeBot := hA.cofinite_inf_principal_neBot
+  have : (cofinite ⊓ principal A).NeBot := hA.cofinite_inf_principal_neBot
   apply algebraicIndependent_iff.mpr
   intro P he
   rw [aeval_jetGerm, ← map_zero (toShiftGerm A)] at he
