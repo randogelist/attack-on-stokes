@@ -32,6 +32,12 @@ are jointly algebraically independent over $\mathbb C$ modulo equality outside a
 
 The [DAI density note](../DAI/OZDI_SHIFTED_JET_DENSITY_B-TIER.txt) explains the quantifiers. [Uniform exceptions for bounded degree](../DAI/OZDI_UNIFORM_DENSITY_B-TIER.txt) is a further paper result.
 
+## Density one for growing tests
+
+The [paper proof](../DAI/OZDI_Density_One.md) gives a single set of shifts of density one. At each good shift $r$, all nonzero integer polynomials in the square of jets with labels and total degree at most $d_r=\lfloor\sqrt{\log\log r}\rfloor$ and height at most $\exp(r/\log r)$ pass a strict lower bound. The number of exceptions through $N$ is $O_\varepsilon(N^\varepsilon)$ for every $\varepsilon>0$.
+
+The [optional Lean draft](OZDI_asym/DensityOne.lean) imports the existing results. The [B-Tier register](../DAI/OZDI_Density_One_B-TIER.txt) lists the quantitative estimates still required as hypotheses. This module has no native work result.
+
 ## Package layout
 
 The archive adds a single sibling directory to [the pinned project tree](https://github.com/randogelist/attack-on-stokes/tree/a4f8c9c8eb8955ba45bf17e37a307bed1b13e839). It relies on the existing local path packages in that source tree. It contains no compiler, external packages or compiled artifacts.
@@ -42,10 +48,11 @@ The archive adds a single sibling directory to [the pinned project tree](https:/
 | Primary module target | `+OZDI_asym.main:leanArts` |
 | Optional module target | `+OZDI_asym.Growth:leanArts` |
 | Optional module target | `+OZDI_asym.Density:leanArts` |
+| Optional draft | `+OZDI_asym.DensityOne:leanArts` |
 | Default library | `OZDIAsymCore` |
 | Source baseline | `a4f8c9c8eb8955ba45bf17e37a307bed1b13e839` |
 
-The default library excludes the optional growth and density modules. The native core build resolved the local dependencies using the path manifest prepared from the project manifests for Secondgen and IrrationalityOperator.
+The default library excludes Growth, Density and DensityOne. The native core build resolved the local dependencies using the path manifest prepared from the project manifests for Secondgen and IrrationalityOperator.
 
 ## Source map
 
@@ -55,5 +62,6 @@ The default library excludes the optional growth and density modules. The native
 4. [Windows.lean](OZDI_asym/Spine/Windows.lean) takes a finite intersection of tails and bounds the exceptional count.
 5. [Growth.lean](OZDI_asym/Growth.lean) gives an optional nondecreasing schedule tending to infinity for any sequence of finite test batches. It gives no prescribed rate.
 6. [Density.lean](OZDI_asym/Density.lean) proves the uniform limit, finite zero sets and algebraic independence modulo finite exceptions on any infinite set.
+7. [DensityOne.lean](OZDI_asym/DensityOne.lean) and [its supporting modules](OZDI_asym/DensityOne) derive the growing-test and uniform limits from explicit quantitative hypotheses.
 
 The inputs do not include CX_BR, RH or P-admission. Algebraic independence of arithmetic functions under Dirichlet convolution occurs before evaluation. Algebraic independence of a numerical tuple at one shift remains open.

@@ -1,0 +1,163 @@
+TARGET: OZDI_Density_One
+BRANCH: main
+MODE: B_TIER
+DATE: 19 December 2026
+PARENT: DAI/PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt §72
+PROOF: DAI/OZDI_Density_One.md, §§1–7 and equations (1)–(10)
+PRELEAN: OZDI_asym/OZDI_asym/DensityOne.lean
+OPTIONAL TARGET: +OZDI_asym.DensityOne:leanArts
+STATUS: Local paper proofs complete. Lean draft conditional and uncompiled.
+
+1. Target and scope
+===================
+
+For every integer r >= 3, put
+
+  d_r = floor(sqrt(log log r)),
+  I_r = {(k,m) : 0 <= k,m <= d_r},
+  Z_r(k,m) = zeta^(m)(2r+2k+3).
+
+The indices are nonnegative integers. Derivatives are in the complex
+argument of zeta. Every coordinate has the same shift r. Height H is
+the largest absolute coefficient in the ordinary monomial basis.
+All logarithms are natural. Define E by the existence at r of a nonzero
+integer polynomial P in I_r with
+
+  totalDegree P <= d_r,       H(P) <= exp(r / log r),
+  |P(Z_r)| <= H(P) (log r)^(-r).
+
+The witness may change with r. Multiple witnesses count once. For every
+epsilon > 0 the number of such sites through N is O_epsilon(N^epsilon).
+Thus one set of natural density one passes the whole growing box, with
+the strict margin above. This also gives relative density one on every
+subsequence with an eventual positive power lower bound on its count.
+
+No CX input is used. Numerical algebraic independence at an individual
+shift, even on a positive proportion of shifts, lies outside this target.
+The local count does not change the three parent WX obligations.
+
+2. Inputs and evidence
+======================
+
+AX-01  The shiftedJet coordinates are the actual iterated derivatives.
+       Series.moment_hasSum and coefficients_summable in the sense of the
+       module OZDI_asym.Spine.Series identify the exact Dirichlet series.
+       The coefficient algebra uses Dirichlet convolution, including
+       the coefficient at 1 for the constant polynomial.
+
+AX-02  OZDI_asym.Spine.Prime supplies exists_coefficient. The leading
+       coefficient limit in OZDI_asym.Spine.Leading gives a common tail
+       for each fixed finite family by taking a finite intersection.
+
+AX-03  The existing growth theorem selects a monotone unbounded schedule
+       for arbitrary finite batches. The density module proves the
+       uniform fixed-family limit and independence of the sequence germs
+       on every infinite set. None supplies the prescribed rate d_r.
+
+Matched historical work passes on leaner-e-02, Lean 4.33.0
+  Core     d32b4db2a58ec504291d0f4a971e66629c16db1a  job 155599406031
+  Growth   d32b4db2a58ec504291d0f4a971e66629c16db1a  job 155600717531
+  Density  39a65fc95e4c8e789523421be5ec49aebe694d61  job 155607662917
+
+OZDI_asym/README.md links the three source-bound requests and receipts.
+They have no bearing on the build status of the new optional target.
+
+3. BX index and derivations
+============================
+
+The companion proof is part of this register. The references below name
+the definitions, derivations and dependencies of each endpoint.
+
+BX-DO-01   Coefficient separation with growing dimensions, §2, (3)–(5)
+  Depends on AX-01, elementary prime bounds and finite linear algebra.
+  In a dyadic shell take t=d_(2R), b=(t+1)^2, m=binom(b+t,t), K=p_b^t
+  with p_b the b-th prime. Cauchy–Binet and a confluent Vandermonde
+  limit give log ||A^(-1)|| <= O(b^3) for the prime matrix. Inverting
+  the prime series through degree t recovers a vector's largest
+  coefficient from its first K Dirichlet terms with loss m(2/rho)^t,
+  log(1/rho)=O(b^3). The proof includes all constants needed for this
+  dependence. Fixed-pattern injectivity alone gives no such estimate.
+
+BX-DO-02   Common coefficient row, §3
+  For K^m different integer offsets, attach the chosen nonzero integer
+  row at each offset. A nonzero m-by-m symbolic minor has at most K^m
+  exponential terms. The root bound rules out full rank of the symbolic
+  kernel columns. The largest index of a common left annihilator then
+  selects a single normalized row w in every truncated row space.
+  This step does not use smallness of the observed values.
+
+BX-DO-03   Exclusion of excessive witnesses, §4, (6)–(8)
+  Depends on 01 and 02. Use T=floor(R/(16m K^2(1+log K))) and H=exp(T).
+  Column denominators bound the inverse minor. With J=Km the sum of
+  absolute weights is at most J J! H^(J-1) (K!)^(2Tm). Normalizing the
+  n-th extraction by n^(2B) at block start B suppresses both tail and
+  observed error by (K/(K+1))^(2R). The result is strictly below the
+  coefficient lower bound in 01 for large R. A block of at most T+1
+  consecutive sites has fewer than K^m failures.
+
+BX-DO-04   Simultaneous density one, §§1 and 4, (1)–(2)
+  Depends on 03. Since log K and log m are O(t log(2t)), K and m are
+  each bounded by (log R)^o(1). The shell budget is at most
+  (1 + 16m K^2(1+log K)) K^m = R^o(1). Summing over shells gives (2),
+  and division by N gives the stated limit. The strict lower bound
+  gives nonvanishing. Shifts 1 and 2 have no admissible tests.
+
+BX-DO-05   Uniform windows with a frozen box, §5, (9)
+  Depends on 01–03. Set t=d_N, H=exp(sqrt N), margin H(P)(log N)^(-r).
+  Discard an initial N^(1/2+o(1)) offsets and cover the rest by dyadic
+  ranges. All parameters except the shell scale are fixed by N. There
+  are at most N^(1/2+o(1)) exceptional shifts in any interval of length
+  N, uniformly in its start. The box here differs from the one in 04.
+
+BX-DO-06   Height-free exception count, §6, (10)
+  Depends on the fixed-pattern form of 01. Let p be the prime at the
+  padded dimension of I. For every single complex polynomial of degree
+  <= D, D >= 1, the global count at margin H(P)(2p^D+1)^(-2r) is
+  O_I(p^D), uniformly in its coefficients. On 2p^D late sites construct
+  a sparse interpolant. Positive roots force a quotient with one sign.
+  Its weighted coefficient sum is bounded by the multinomial estimate
+  in §6, contradicting the selected coefficient lower bound. One
+  polynomial is held fixed across the sites in this estimate.
+
+4. Draft modules and remaining Lean work
+========================================
+
+The optional root imports the following files from
+OZDI_asym/OZDI_asym/DensityOne/. The previous default library is intact.
+
+  Tests        Actual integer tests, complex height, two boxes and the
+               stronger log margin for a fixed finite family.
+  Prefix       Artinian stabilization of coefficient kernels on a
+               finite span, using exists_coefficient from the core.
+  Tail         The first omitted GP point bounds the true series tail.
+  Elimination  Weighted coefficient extraction and the strict gap.
+  Blocks       Applies those estimates to actual evaluations, allowing
+               a different polynomial at each failed site.
+  Counting     Window counts, layouts, capacity, dyadic summation.
+  Rate         Converts subpower and uniform power bounds to limits.
+  HeightFree   Counts near-zeros from explicit interpolation inputs.
+
+In the namespace Secondgen.Admission the two capstones are
+
+  OZDI_Density_One          ShellInputs -> DensityOne.Statement
+  OZDI_Density_One_uniform  IntervalInputs -> uniform zero failure density
+
+Here DensityOne abbreviates OZDIAsym.DensityOne. In that namespace,
+heightFree_window and heightFree_bound take HeightFreeInputs.
+
+To discharge the hypotheses in Lean, instantiate the monomial frame
+and prove its quantitative detection and mass bounds (01). Construct
+the row, extraction weights and gap for every admissible array (02–03).
+Assemble HasBlocks using these data and the explicit costs in 04–05.
+Small initial shells can have capacity equal to their length. Prove the
+growth estimates for the costs to finish ShellInputs and IntervalInputs.
+For 06, supply HeightFreeInputs, in particular the interpolation weights
+with the sign estimate and the cutoff. The interfaces do not assume the
+conclusion about the number of failed shifts.
+
+These are remaining formalization steps for completed paper arguments.
+No new Lean job, kernel audit, database admission or certification is
+claimed. The local count below covers BX-DO-01 through BX-DO-06 only.
+
+A-Tierability ready
+Remaining WX endpoints: 0

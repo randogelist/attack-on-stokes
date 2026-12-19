@@ -1,0 +1,117 @@
+import OZDI_asym.DensityOne.Blocks
+import OZDI_asym.DensityOne.Rate
+import OZDI_asym.DensityOne.Prefix
+import OZDI_asym.DensityOne.HeightFree
+
+/-!
+# Density one for growing polynomial tests on translated odd-zeta jets
+
+Source draft for the optional target +OZDI_asym.DensityOne:leanArts.
+See DAI/OZDI_Density_One.md, equations (1), (2), (9) and (10).
+The finite matrix estimates and growth of the block budgets remain
+explicit hypotheses. The existing native checks cover the imports named
+in the register, not this module.
+-/
+
+noncomputable section
+
+namespace Secondgen.Admission.OZDIAsym.DensityOne
+
+open Filter
+open scoped Topology
+
+/-- Dyadic block data and the cost of the full shells through the prefix.
+There is no premise about the number of zeros or small evaluations. -/
+def ShellInputs : Prop :=
+  ∃ (cost depth : ℕ → ℕ),
+    (∀ i : ℕ, HasBlocks movingBox (2 ^ i - 1) (2 ^ i) (cost i)) ∧
+    (∀ N : ℕ, N < 2 ^ depth N) ∧
+    Subpower (fun N => ∑ i ∈ Finset.range (depth N), cost i)
+
+/-- The same cost works for every start u. The exponent is 1/2 + ε
+for each ε > 0. The polynomial box depends only on the length N. -/
+def IntervalInputs : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop, ∃ cost : ℕ,
+    (cost : ℝ) ≤ (N : ℝ) ^ ((1 / 2 : ℝ) + ε) ∧
+    ∀ u : ℕ, HasBlocks (intervalBox N) u N cost
+
+def badCount (N : ℕ) := windowCount (Fails movingBox) 0 N
+
+def goodSites : Set ℕ := {r | ¬ Fails movingBox r}
+
+def goodCount (N : ℕ) := windowCount (fun r => r ∈ goodSites) 0 N
+
+theorem goodCount_eq (N : ℕ) : goodCount N = N - badCount N := by
+  classical
+  have hc := Finset.card_filter_add_card_filter_not (s := Finset.range N)
+    (fun j => Fails movingBox (0 + j + 1))
+  rw [Finset.card_range] at hc
+  have hg : goodCount N =
+      ((Finset.range N).filter (fun j => ¬ Fails movingBox (0 + j + 1))).card := by
+    unfold goodCount windowCount
+    apply congrArg Finset.card
+    ext j
+    simp only [Finset.mem_filter, goodSites, Set.mem_setOf_eq]
+  have h : badCount N + goodCount N = N := by
+    rw [hg]
+    exact hc
+  omega
+
+theorem subpower_badCount (inputs : ShellInputs) : Subpower badCount := by
+  obtain ⟨cost, depth, blocks, hdepth, small⟩ := inputs
+  intro ε hε
+  filter_upwards [small ε hε] with N hN
+  have h := windowCount_prefix (Fails movingBox) cost (fun i => (blocks i).count)
+    (hdepth N)
+  exact (Nat.cast_le.mpr h).trans hN
+
+/-- The good set is chosen once. P can be chosen after the shift. -/
+def Statement : Prop :=
+  Subpower badCount ∧
+  Tendsto (fun N : ℕ => (goodCount N : ℝ) / N) atTop (𝓝 1) ∧
+  ∀ r ∈ goodSites, ∀ P : IntTest, Admissible movingBox r P →
+    margin movingBox r P < ‖value (liftTest P) r‖ ∧ value (liftTest P) r ≠ 0
+
+def intervalCount (u N : ℕ) := windowCount (Fails (intervalBox N)) u N
+
+theorem interval_count_bound (inputs : IntervalInputs) (ε : ℝ) (hε : 0 < ε) :
+    ∀ᶠ N : ℕ in atTop, ∀ u : ℕ,
+      (intervalCount u N : ℝ) ≤ (N : ℝ) ^ ((1 / 2 : ℝ) + ε) := by
+  filter_upwards [inputs ε hε] with N hN
+  obtain ⟨cost, hcost, blocks⟩ := hN
+  intro u
+  exact (Nat.cast_le.mpr (blocks u).count).trans hcost
+
+/-- The fixed-family native theorem and the moving-window statement count
+different failures. This specialization uses the native count definition. -/
+theorem fixed_failure_density (S : Finset Test) :
+    Tendsto (fun N : ℕ => ⨆ u : ℕ,
+      (windowCount (fun r => ¬ Clears S r) u N : ℝ) / N) atTop (𝓝 0) := by
+  simp only [windowCount_fixed]
+  exact uniform_failure_density S
+
+end Secondgen.Admission.OZDIAsym.DensityOne
+
+namespace Secondgen.Admission
+
+open Filter OZDIAsym OZDIAsym.DensityOne
+open scoped Topology
+
+/-- Equations (1) and (2) conditional on the quantitative shell inputs. -/
+theorem OZDI_Density_One (inputs : ShellInputs) : Statement := by
+  have h := subpower_badCount inputs
+  refine ⟨h, ?_, ?_⟩
+  · simp only [goodCount_eq]
+    exact h.density_one (fun N => windowCount_le (Fails movingBox) 0 N)
+  · intro r hr P hp
+    exact ⟨(clears_iff movingBox r).mp hr P hp, nonzero_at_good_shift hr hp⟩
+
+/-- Equation (9) uses the interval length to fix the tests for every start. -/
+theorem OZDI_Density_One_uniform (inputs : IntervalInputs) :
+    Tendsto (fun N : ℕ => ⨆ u : ℕ, (intervalCount u N : ℝ) / N) atTop (𝓝 0) :=
+  uniform_density_zero_of_power (f := intervalCount) (a := 1 / 2 + 1 / 4)
+    (by norm_num) (interval_count_bound inputs (1 / 4) (by norm_num))
+
+end Secondgen.Admission
+
+end

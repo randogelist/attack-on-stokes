@@ -27,3 +27,8 @@ roots = ["OZDI_asym.Growth"]
 [[lean_lib]]
 name = "OZDIAsymDensity"
 roots = ["OZDI_asym.Density"]
+
+[[lean_lib]]
+name = "OZDIAsymDensityOne"
+roots = []
+globs = ["OZDI_asym.DensityOne", "OZDI_asym.DensityOne.+"]
