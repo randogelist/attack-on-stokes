@@ -1,0 +1,2283 @@
+URH_CONDITIONAL_CLOSURE_B-TIER.txt
+================================
+
+Date: 19 December 2026 (Europe/Berlin)
+Revision: 1 -- selected-family prime and gamma capstones
+Repository destination: DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt
+Branch: main
+Mode: B_TIER
+Task target: URH_CONDITIONAL_CLOSURE
+Meso target: URH
+Project macro goal: MMSM, unchanged by this register
+
+0. SCOPE, ROOT, AND EVIDENCE STATUS
+---------------------------------
+
+This register states the current conditional closure of URH, directly
+indexes the corresponding project declarations, proves the local paper
+compositions, and records the actual supplier frontier.
+
+The fixed target is URH. Its family and marked-zero predicate are not
+replaced by the Dirichlet subfamily or by another registry.
+
+CURRENT NATIVE UPDATE
+
+The new source 363f9342dbaf525e3474895eec5c5d050a1ec0d9 imports the actual
+selected-family and Langlands packages. Its named selected prime, factor,
+AHVRPNT and gamma capstones have the matching native receipt CV-02.
+The gamma endpoint is AXG-26, selected_urh_iff_gamma; its exact statement,
+additional inputs and remaining comparison are in Section 11.
+
+The active seven-contract two-sector supplier register is preserved.
+The one-family gamma route is indexed as an alternative with an explicit
+motivic-to-Grand cover and gamma expansion. Those inputs do not close
+WX-05/WX-07 automatically. Its nine-contract profile is not added to the
+active count.
+
+The new final capstone reports split into 19 standard-three declarations
+and 7 selected declarations additionally using RHAX00_FAMILY_DATA.
+Sections 12--14 index this evidence separately from the earlier N31.
+
+The structural checked receiver retained from the earlier stage is:
+  AX-31:
+  Secondgen.Admission.OddURH.universal_iff_sparse_exhaustion
+
+Its exact conditional implication is:
+  exact marked-zero split
+  + one actual AxisReadout per remaining object
+  + per-object scaled gap <= 1 at unbounded anchors
+  => URH for the SAME marked family.
+
+The compact Dirichlet conclusion is supplied inside the checked target.
+It is not an extra GRH hypothesis of AX-31.
+
+Chosen active instantiation route:
+  the selected canonical URH family;
+  three exact arithmetic coverage providers;
+  actual readouts and sparse bounds for Grand and motivic objects.
+The full five-residual-sector route remains a valid alternative, but is
+not counted in addition to this compressed route.
+
+Two different statuses are retained:
+  CONDITIONAL LOGIC:
+    checked generic receiver and named selected prime/factor/gamma
+    capstones under their displayed inputs; retained paper compositions.
+  CONCRETE SELECTED INSTANTIATION:
+    seven supplier contracts remain open.
+
+The seven WX entries count the selected route's registered supplier
+contracts. A parent contract's field checklist is not counted again.
+If a later revision splits a parent into numbered subbridges, replace
+the parent in the count by its unresolved children; do not count both.
+
+Standing selected-family data:
+  TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA : RHFamilyData
+is retained as an explicit DATA AXIOM for this conditional scope.
+This register does not construct or eliminate that axiom. Doing so would
+be a separately registered obligation. The selected family data are not
+assumed to prove RH or complete literal arithmetic realization.
+
+No new Lean axiom declaration is introduced by this TXT. Its H- and BX-
+labels are local register identifiers, not claims that declarations with
+those names already exist in the repository.
+
+SOURCE PINS
+
+  Current checked capstone source:
+    randogelist/attack-on-stokes
+    363f9342dbaf525e3474895eec5c5d050a1ec0d9
+
+  Current conditional closure guide:
+    0ed860895bf8f90d58c85645a02dd1a92c00ea51
+    DAI/URH_CONDITIONAL_CLOSURE.md
+    https://github.com/randogelist/attack-on-stokes/blob/0ed860895bf8f90d58c85645a02dd1a92c00ea51/DAI/URH_CONDITIONAL_CLOSURE.md
+
+  Earlier checked source, retained for AX-01..31 and the baseline index:
+    randogelist/attack-on-stokes
+    6980501e379401ab4a1427c6921e75be034d821e
+
+  Research map:
+    e32bef9fb6de3ac7a5f649a5c7bddca93a297186
+    DAI/URH_DIRICHLET_REDUCTION.md
+    https://github.com/randogelist/attack-on-stokes/blob/e32bef9fb6de3ac7a5f649a5c7bddca93a297186/DAI/URH_DIRICHLET_REDUCTION.md
+
+  Earlier spine analysis:
+    URH_Spine.md, version 2; historical analysis, not a native receipt.
+
+  Workflow provider already inspected in this session:
+    randogelist/workflows-paradise
+    d6e45427d42404ef1dc0b6e3962c917522965e30
+    No provider-pin adoption is performed by this document.
+
+EVIDENCE LEGEND
+
+  G26 / CV-02:
+    The final URHGamma report block: 19 standard-three declarations,
+    and 7 selected-family declarations with the additional data axiom.
+    AXG-01..26 index the exact names and individual dependency lists.
+    AXG-27 is the additional standard-three declaration printed in the
+    dependency build, outside that final block.
+
+  S363 / CV-02 import graph:
+    Source inspected at 363f9342 and imported by the successfully checked
+    target. A separate final-capstone axiom report is not inferred.
+
+  N31 / CV-01:
+    One of the 31 printed declarations in the matching completed native
+    URHMovingAnchor work check. Every printed dependency list was exactly
+    [propext, Classical.choice, Quot.sound].
+    All ordinary and research/data hypotheses in the types remain.
+
+  S698:
+    Exact namespace, source location, and definition/proof inspected at
+    the checked source pin. Not covered by the 31 printed reports merely
+    because it is listed here.
+
+  AX:
+    Available indexed project endpoint. AX-01..31 retain N31 evidence;
+    AXG-01..27 have the precisely scoped CV-02 reports listed below.
+    This does not claim final certification or database admission.
+
+  BX:
+    Complete conditional paper derivation retained in this TXT.
+    Each BX row now states its exact named native counterpart, if one
+    exists. Broader paper variants do not inherit narrower native types.
+
+  WX:
+    Open supplier construction for the chosen selected-family route.
+
+  CX / supplied premise:
+    An unproved input used explicitly inside a conditional argument.
+    H-01..07 below are such supplied-input contracts. Each discharge task
+    is counted once as its matching WX entry. Giving a premise a label
+    does not prove it or promote its discharge task.
+
+The earlier CV-01 receiver used an unfolded marked predicate without the
+larger selected-family imports. CV-02 now imports the actual TheEndOfRH and
+LanglandsAssembly packages. Its selected wrappers visibly retain the
+family-data axiom; their reports must not be described as standard-three-only.
+
+1. EXACT TARGET AND DEFINITIONS
+------------------------------
+
+D0. Fixed project endpoint
+
+  U : LanglandsAssembly.UniversalCompletedLFamily
+
+  URH(U) :=
+    forall L : U.Object, forall rho : C,
+      U.nontrivialZero L rho -> Re(rho) = 1/2.
+
+  Exact project aliases:
+    LanglandsAssembly.UNIVERSAL_RH_PLUS U
+    TheEndOfRH.UNIVERSAL_RH U
+
+  The carrier supplies an object type and a marked-zero predicate.
+  Analytic realization and reflection do not follow from the carrier.
+
+  Direct index: F-01, F-02.
+
+D1. Selected context
+
+  F := TheEndOfRH.RHAxioms.selectedFamilies
+     = { RHAX00_FAMILY_DATA with dedekind := literalDedekindFamily }
+
+  U := TheEndOfRH.RHAxioms.selectedUniversal
+     = canonicalDownwardFamily literalDirichletFamily F.
+
+  The exact eight tags and their carriers are:
+
+    original             literalDirichletFamily
+    grand                grandMarked F.grand
+    generalHecke         F.hecke.marked
+    representedDedekind  dedekindMarked F.dedekind
+    literalDedekind      dedekindMarked literalDedekindFamily
+    finiteHecke          F.finiteHecke.marked
+    dirichlet            literalDirichletFamily
+    motivic              F.motivic.marked
+
+  Because F.dedekind is literalDedekindFamily, the two Dedekind
+  sector propositions coincide. The original and Dirichlet sector
+  propositions also coincide. Their tagged objects remain distinct.
+
+  Direct index: F-03..F-05, F-15, F-16.
+
+D2. Exact zero cover
+
+  TheEndOfRH.ZeroCover small big :=
+    forall L rho, small.nontrivialZero L rho ->
+      exists M, big.nontrivialZero M rho.
+
+  The complex point rho is preserved. The witness object may depend on
+  L and rho. This is not merely an injection of labels or an inclusion
+  of source filenames.
+
+  Direct index: F-06.
+
+D3. Character zero predicate
+
+  CharacterZero(s) :=
+    0 < Re(s) < 1 and
+    there exist a nonzero modulus and a primitive character chi
+    with chi.LFunction(s) = 0.
+
+  AX-02 supplies its zero-line law. AX-08 removes this entire summand.
+
+  Direct index: D-02, AX-02, AX-08.
+
+D4. Compressed remaining-object carrier
+
+  GObj := F.grand.Datum
+  MObj := F.motivic.Object
+  kappa := GObj + MObj
+
+  extra(inl g, s) := F.grand.nontrivialZero g s
+  extra(inr m, s) := F.motivic.marked.nontrivialZero m s.
+
+  Each Grand or motivic OBJECT has its own readout. A single divisor
+  aggregating a whole sector is not substituted for these per-object
+  contracts.
+
+  BX-01 proves the required split under H-01..03:
+    (exists L, U.nontrivialZero L s)
+      iff CharacterZero(s) or (exists k : kappa, extra(k,s)).
+
+D5. Axis kernel
+
+  K_B(x,y) :=
+    (B-x)/((B-x)^2+y^2), if x != 0 and x < B;
+    0, otherwise.
+
+  This is Secondgen.Admission.OddURH.axisKernel.
+  It is nonnegative. Its variable B is a centered real anchor.
+
+D6. Exact AxisReadout contract
+
+  AxisReadout Z B full arithmetic consists of:
+
+    divisor:
+      one measure mu on R x R, fixed across all anchors;
+
+    grows:
+      B_j -> +infinity;
+
+    atom:
+      for every s with Z(s) and Re(s) != 1/2,
+      there is y with
+        1 <= mu.real{ (abs(Re(s)-1/2), y) };
+
+    support:
+      for mu-almost every p, there is s with Z(s) and
+        p.1 = Re(s)-1/2;
+
+    integrable:
+      K_(B_j) is integrable against mu for every j;
+
+    gap:
+      full_j - arithmetic_j = integral K_(B_j) dmu
+      for every j.
+
+  The intended actual full resolvent is Re(H'(B)/H(B)) for an exactly
+  matched centered completed function. The arithmetic sequence must be
+  identified with its intended critical readout. A declaration of this
+  structure does not construct any of those analytic identities.
+
+  The divisor may depend on the object k, but not on j.
+
+  Direct index: D-01; AX-26..31; P-01..P-06.
+
+D7. Sparse upper budget
+
+  SparseUpper(B,R,A) :=
+    forall J : N, exists j >= J,
+      B_j * (R_j - A_j) <= 1.
+
+  Lean:
+    exists-frequently j in Filter.atTop,
+      B j * (R j - A j) <= 1.
+
+  For every object this successful anchor set may be different.
+  No positive density or common subsequence across objects is required.
+
+  This natural-number frequent-atTop quantifier is NOT the stronger
+  FrequentTest in the mass and panel receivers. The latter retain their
+  logarithmic-density hypothesis.
+
+D8. Optional arithmetic cutoffs
+
+  T_(k,j,N) -> A_(k,j), for every fixed k,j.
+
+  No uniform convergence in k or j is assumed.
+  BX-02 states the exact extra result obtained from this premise.
+
+2. CONDITIONAL INPUT CONTRACTS AND ROOT
+--------------------------------------
+
+H-01  ZeroCover F.hecke.marked (grandMarked F.grand).
+      Discharge task: WX-01.
+
+H-02  ZeroCover (dedekindMarked F.dedekind) F.hecke.marked.
+      Discharge task: WX-02.
+
+H-03  FiniteHeckeDedekindProduct F.dedekind F.finiteHecke.
+      Discharge task: WX-03.
+      This source contract is stronger than the zero cover needed by
+      compression; BX-01 explicitly derives that cover from its fields.
+
+H-04  For every g : GObj, an actual
+        AxisReadout (fun s => F.grand.nontrivialZero g s)
+          (bG g) (fG g) (aG g).
+      Discharge task: WX-04.
+
+H-05  For every m : MObj, an actual
+        AxisReadout (fun s => F.motivic.marked.nontrivialZero m s)
+          (bM m) (fM m) (aM m).
+      Discharge task: WX-05.
+
+H-06  For every g and J, some j >= J satisfies
+        bG(g,j)*(fG(g,j)-aG(g,j)) <= 1.
+      Discharge task: WX-06.
+
+H-07  For every m and J, some j >= J satisfies
+        bM(m,j)*(fM(m,j)-aM(m,j)) <= 1.
+      Discharge task: WX-07.
+
+The closure, with F and U fixed as in D1, is:
+
+  H-01 + H-02 + H-03 + H-04 + H-05 + H-06 + H-07
+    => TheEndOfRH.UNIVERSAL_RH U.                         [E.ROOT]
+
+The additions denote supplied arguments, including structures; they
+are not claims that a data type has been coerced to a proposition.
+
+E.ROOT is the selected-family paper composition BX-01.
+The generic receiving equivalence is already the actual project AX-31.
+
+The compact character result is used through AX-02 and AX-08/31.
+No additional CX_RH or CX_GRH assumption is introduced in E.ROOT.
+
+Once H-01..05 are fixed:
+  URH(U) iff (H-06 and H-07).
+
+Thus the remaining upper budget is an exact analytic criterion in the
+supplied representation. It is not an already proved estimate or a
+demonstrably weaker conjecture.
+
+GENERIC LEAN APPLICATION
+
+Inside the receiving namespace, the checked theorem has the following
+application pattern (this is not a new compiled artifact):
+
+  have hURH :
+      forall i s, marked i s -> s.re = (1 : Real) / 2 :=
+    (universal_iff_sparse_exhaustion
+      marked extra split W).mpr hExhaust
+
+For the fixed project endpoint:
+  iota := U.Object
+  marked := U.nontrivialZero.
+
+Its unfolded conclusion is definitionally the same target as
+TheEndOfRH.UNIVERSAL_RH U. There is no family enlargement in that
+packaging step.
+
+3. DEPENDENCY INDEX
+------------------
+
+The selected compressed route:
+
+  F-03/F-04/F-05 + H-01/H-02/H-03
+    => BX-01 exact selected zero-union split.
+
+  AX-01 => AX-02
+    => AX-08 character-sector elimination.
+
+  H-04/H-05
+    => the per-object readout family W on GObj + MObj.
+
+  AX-26 => AX-27 => AX-28
+    => AX-29 single-object equivalence.
+
+  exact selected split + W + AX-08 + AX-29
+    => AX-31 root equivalence.
+
+  AX-31 + H-06/H-07
+    => E.ROOT.
+
+Equivalent existing downward organization:
+
+  Grand line law + H-01 => F-10 general Hecke line law.
+  general Hecke line law + H-02 => F-11 represented Dedekind line law.
+  represented Dedekind line law + H-03 => F-12 finite Hecke line law.
+  selected represented Dedekind = selected literal Dedekind.
+  compact supplies both Dirichlet tags.
+  motivic line law supplies the motivic tag.
+  dependent-pair case analysis assembles URH.
+
+AHVR/PLSI implementation of the readout families, if chosen:
+
+  actual GlobalPLSIAdapter
+  + growing anchor decompositions
+  + exact arithmetic-to-critical readout
+    => BX-03 AxisReadout adapter.
+
+These input constructions remain within WX-04/WX-05. BX-03 proves the
+generic adapter only; it does not construct the actual family data.
+
+Optional estimate method:
+
+  readouts + pointwise cutoff convergence
+    => BX-02:
+       sparse actual-gap bound iff nested sparse cutoff upper bound
+       at the level of the zero-line/URH criterion.
+
+This is an alternative way to discharge WX-06/WX-07, not two extra
+active upper-bound obligations. If this method is chosen, its actual
+cutoff-convergence construction must be recorded under the readout
+suppliers or explicitly split into new subbridges.
+
+4. COMPLETE BX DERIVATIONS
+-------------------------
+
+BX-01. SELECTED-FAMILY COMPRESSION AND CONDITIONAL ROOT
+Status: complete conditional paper derivation retained. The selected
+Grand/motivic reduction is now named in AXG-04/20; selected prime, factor
+and gamma closures have CV-02 evidence. This original arbitrary-AxisReadout
+paper root is broader than any one of those specialized signatures.
+Inputs: fixed F/U; H-01..07; AX-02 and AX-31.
+Conclusion: E.ROOT.
+
+Step 1: H-03 produces a zero cover from finite Hecke to Dedekind.
+
+Let L be a finite-Hecke object and s a marked strip zero. By the
+contains field choose i with factor(L,i)=L. That factor's value is zero.
+The finite product is therefore zero. The product_identity field gives
+  dedekindValue(extension(L),s)=0.
+The zero_readout field then gives a marked Dedekind zero at the SAME s.
+Thus
+  ZeroCover F.finiteHecke.marked (dedekindMarked F.dedekind).
+
+This is also the precise zero-preserving argument in F-12. Neither
+Dedekind RH nor finite Hecke RH was used to construct this cover.
+
+Step 2: compose the zero covers.
+
+H-01 carries general Hecke zeros into Grand.
+H-02 followed by H-01 carries literal Dedekind zeros into Grand.
+The cover from Step 1, followed by H-02 and H-01, carries finite Hecke
+zeros into Grand.
+
+Step 3: prove the exact selected split by cases on all eight tags.
+
+  original:
+    its literal primitive-character zero is CharacterZero.
+
+  dirichlet:
+    same conclusion.
+
+  grand:
+    it is extra(inl g,s).
+
+  generalHecke:
+    Step 2 supplies a Grand witness, hence extra(inl g,s).
+
+  representedDedekind:
+    F.dedekind is literalDedekindFamily; Step 2 supplies Grand.
+
+  literalDedekind:
+    same provider applies by the selected equality.
+
+  finiteHecke:
+    Step 2 supplies Grand.
+
+  motivic:
+    it is extra(inr m,s).
+
+Conversely, a CharacterZero is inserted in the dirichlet tag; a Grand
+zero in the grand tag; a motivic zero in the motivic tag. These are
+the actual dependent-pair inclusions. Therefore the biconditional in
+D4 holds at every complex s, including possible overlaps.
+
+Step 4: define b,f,a and W on GObj + MObj by cases.
+Use H-04 on the left summand and H-05 on the right.
+Define the exhaustion proof by H-06 on the left and H-07 on the right.
+
+Step 5: apply AX-31 in its implication direction.
+Its conclusion is the unfolded marked-zero law for U, hence exactly
+TheEndOfRH.UNIVERSAL_RH U. QED.
+
+Reverse statement under H-01..05:
+URH restricts to every Grand and motivic tagged object. AX-29 then gives
+H-06/H-07. Consequently the same hypotheses give the equivalence claimed
+in Section 2.
+
+This closes the conditional ASSEMBLY. It does not discharge any H-i.
+
+BX-02. SHARP NESTED-CUTOFF EQUIVALENCE
+Status: complete paper proof. The exact c=1 specialization now appears as
+AxisReadout.iff_cutoffs in DG-11, in the CV-02 import graph. The entire
+fixed 0<c<=1 statement below is retained as a paper variant; it is not the
+literal signature of that named theorem or a final G26 report.
+Inputs: exact split, actual AxisReadouts, and
+  T_(k,j,N) -> A_(k,j) for each fixed k,j.
+Let c be fixed with 0 < c <= 1.
+
+Conclusion:
+  URH(U)
+    iff
+  forall k, forall J, exists j >= J,
+    forall N0, exists N >= N0,
+      B_(k,j)*(R_(k,j)-T_(k,j,N)) <= c.
+
+Forward:
+URH and the support field force the kernel to be zero almost everywhere,
+so R_(k,j)=A_(k,j). For fixed k,j, the cutoff expression tends to zero.
+Since c>0, it is eventually <=c. This holds for every j and therefore
+supplies the nested unbounded-cutoff condition.
+
+Reverse:
+At a good fixed k,j the cutoff expression converges to
+  L = B_(k,j)*(R_(k,j)-A_(k,j)).
+If L>c, convergence makes every sufficiently late value >c, contradicting
+arbitrarily late values <=c. Hence L<=c<=1. This happens at unbounded j
+for every k. Apply AX-31. QED.
+
+No uniform convergence across k/j and no exchange of limits is used.
+
+The endpoint c=1 is valid. For c<1 the existing two-error implementation
+AX-30 can also be used: pointwise convergence eventually supplies the
+second inequality, and an arbitrarily late first inequality can be
+chosen on that same tail.
+
+This corollary does not prove the actual cutoff convergence or the
+cutoff upper estimate for any remaining object.
+
+BX-03. PLSI/HADAMARD/ARITHMETIC DATA TO AxisReadout
+Status: complete conditional paper adapter. Its centered-divisor and
+full-minus-critical core now has the named CV-02 endpoints
+CenteredDivisor.readout and movingReadout (AXG-05/06). Substitution of an
+independently identified arithmetic readout retains the displayed equality
+premise. No actual Grand/motivic supplier is constructed by this adapter.
+Inputs, for every object k:
+  G : GlobalPLSIAdapter Z;
+  D_k := G.data k, P_k := G.analytic k;
+  B_(k,j) -> +infinity;
+  H_(k,j) : ResolventDecomposition D_k B_(k,j);
+  A_(k,j) = criticalResolvent D_k B_(k,j);
+  R_(k,j) = fullResolvent D_k B_(k,j).
+
+The arithmetic equality may be supplied by P-06 through a genuine
+family reconstruction and weighted arithmetic readout. Its construction
+is not part of this adapter.
+
+Construct W_k as follows.
+
+divisor:
+  D_k.divisor, independent of j.
+
+grows:
+  the supplied anchor limit.
+
+atom:
+  A marked off-line zero s maps by G.zero_readout to a centered zero z.
+  If Re(z)>0, retain z. If Re(z)<0, use P_k.reflected_zero to obtain the
+  zero with real part -Re(z) and the same imaginary part.
+  Thus there is a zero at positive abscissa abs(Re(s)-1/2).
+  P_k.multiplicity_exact makes its natural multiplicity positive,
+  hence at least 1.
+  P_k.atom_multiplicity identifies the singleton measure with that
+  finite natural multiplicity. Its real mass is therefore at least 1.
+  Mere positivity of the atom would not have been enough for this step.
+
+support:
+  P_k.offzero_null implies that almost every divisor point is a zero
+  of D_k.F. For each such point, G.no_extra_zeros gives an actual marked
+  zero whose centered coordinates are that point. In particular its
+  first coordinate is Re(s)-1/2.
+
+integrable:
+  H_(k,j).off_axis_integrable. The offAxisWeight and axisKernel formulas
+  are pointwise identical.
+
+gap:
+  The equalities defining R and A and H_(k,j).hadamard give
+    R_(k,j)-A_(k,j) = integral K_(B_(k,j)) d(D_k.divisor).
+
+These are exactly the six fields of D6. QED.
+
+This is a sufficient implementation route. AxisReadout can also be
+constructed directly from weaker data; it does not inherently require
+the entire PLSI test-system apparatus.
+
+BX-04. OPTIONAL FORWARD-ONLY RECEIVER
+Status: complete paper proof; not the N31 equivalence.
+Inputs:
+  one fixed positive measure mu;
+  B_j -> +infinity;
+  every marked off-line zero supplies a positive-abscissa atom of
+    real mass at least 1;
+  eventual kernel integrability;
+  eventual lower domination
+    integral K_(B_j) dmu <= R_j-A_j;
+  unbounded j with B_j*(R_j-A_j) <=1.
+
+Conclusion: every marked zero lies on Re(s)=1/2.
+
+Proof:
+An off-line zero gives a fixed atom (x,y), x>0. Eventually the anchors
+are positive and exceed x+y^2/x, and integrability/domination hold.
+AX-27 gives
+  1 < B_j * integral K_(B_j) dmu.
+Multiplying the domination by positive B_j yields
+  1 < B_j*(R_j-A_j).
+This contradicts the unbounded successful anchors. QED.
+
+The support condition is unnecessary for this one-way proof, and exact
+gap equality can be replaced by the stated lower domination.
+The reverse implication is not claimed: extra unrelated off-axis mass
+can remain even if all marked zeros lie on the line.
+
+This is an optional smaller receiving contract. The seven-entry active
+register retains the CURRENT checked AxisReadout contract until an
+explicit route revision. It does not silently erase source hypotheses.
+
+BX-05. SINGLE-ANCHOR AHVRPNT COMPOSITION FOR THE SAME U
+Status: complete source-indexed paper composition; not a new N31 report.
+Inputs:
+  the SAME U : UniversalCompletedLFamily;
+  G : GlobalPLSIAdapter U.nontrivialZero;
+  E : AHVRPNTFamilyExtension G A P;
+  W : WeightedArithmeticReadout E.
+
+P-06 gives:
+  AHVRPNTUniversalResolventExhaustion W
+    iff GlobalConservation G.
+
+P-02 gives:
+  GlobalConservation G
+    iff UNIVERSAL_RH_PLUS U.
+
+Compose the equivalences and unfold F-02:
+  AHVRPNTUniversalResolventExhaustion W
+    iff TheEndOfRH.UNIVERSAL_RH U. QED.
+
+No family substitution occurs. This does not construct G,E,W or prove
+the exhaustion inequality. It is an alternative to the moving-anchor
+route, not an additional active obligation.
+
+The registered SharpCutoffMaster route in P-08 is different: its
+selected universal registry is not automatically this U. It requires
+an exact identification before reuse.
+
+5. MATHEMATICAL BOUNDARIES
+------------------------
+
+5.1 The exact upper bound cannot be weakened to liminf <=1.
+
+Take the abstract readout:
+  B_j=j+2; mu=delta_(1,0); A_j=0; R_j=1/(j+1);
+  Z(s) iff s=3/2.
+Then
+  B_j*(R_j-A_j)=(j+2)/(j+1)>1
+for every j, although the limit is 1.
+Thus liminf<=1, O(1/B), or an across-anchor allowance 1+o(1) does not
+supply H-06/H-07. This example is not assigned membership in the
+selected arithmetic family.
+
+5.2 The unit atom is essential to the budget.
+A half-mass atom has scaled contribution (1/2)*B/(B-1), which is <=1
+for B>=2 despite being off-axis.
+
+5.3 The divisor is fixed across anchors.
+Allowing mu_j=delta_(1,B_j) would move the atom's height with the anchor
+and keep its scaled contribution below one. D6 forbids this change.
+
+5.4 Exact sparse comparison is exact.
+AX-04/05/17/20/21 require one fixed comparison function/series.
+Approximate equality or a different product at every sample is not their
+hypothesis.
+
+5.5 Density hypotheses remain distinct.
+The unbounded-anchor criterion and unbounded exact sample matching
+must not be substituted for the logarithmic-density FrequentTest in
+AX-06/07.
+
+5.6 Full-plane holomorphy for quotient field comparisons remains.
+AX-20 separately assumes holomorphy of D on C minus {1}; right-half
+regularity does not remove poles at zeros of a denominator.
+AX-21 avoids this additional quotient problem by using CharacterProduct.
+
+5.7 The degree-one field result is a concrete supplied instance.
+AX-24/25 need no extra factorization premise. They do not prove the
+missing comparison for arbitrary fields.
+
+6. ACTIVE WX REGISTER
+--------------------
+
+The following seven records are the entire active WX register of this
+version. Their contracts are universally quantified over the selected
+families. The field checklists inside WX-04/WX-05 are part of those
+records, not additional numbered leaves.
+
+No new proof of any of these suppliers is claimed by this document.
+
+
+WX_RECORD WX-01
+Title: Selected general Hecke zero cover into Grand
+Status: WX -- OPEN SUPPLIER
+Supplied conditional premise: H-01
+Contract:
+  TheEndOfRH.ZeroCover F.hecke.marked (TheEndOfRH.grandMarked F.grand)
+Meaning:
+  For every selected Hecke object h and marked zero s, produce a selected Grand object g with F.grand.nontrivialZero g s.
+Dependencies:
+  Same fixed F = selectedFamilies; no replacement of the marked predicates.
+Consumers:
+  BX-01 compressed split; F-10 GRAND_TO_GENERAL_HECKE.
+Direct source index:
+  F-06, F-07 (ExactFamilyCoverage.hecke), F-10.
+Current gap:
+  No concrete cover instance is supplied by the indexed selected context.
+WX -> BX exit criterion:
+  Complete paper construction of the actual zero-preserving provider for the selected families; named Lean instance remains a separate verification step.
+Native evidence for this actual provider: not supplied by CV-01.
+
+WX_RECORD WX-02
+Title: Literal Dedekind zero cover into selected general Hecke
+Status: WX -- OPEN SUPPLIER
+Supplied conditional premise: H-02
+Contract:
+  TheEndOfRH.ZeroCover (TheEndOfRH.dedekindMarked F.dedekind) F.hecke.marked
+Meaning:
+  For every selected Dedekind object d and marked zero s, produce a selected Hecke object h with the same marked zero. Here F.dedekind = literalDedekindFamily.
+Dependencies:
+  The selected override to the literal continuation family is retained.
+Consumers:
+  BX-01; F-11 GENERAL_HECKE_TO_REPRESENTED_DEDEKIND.
+Direct source index:
+  F-03, F-06, F-07 (ExactFamilyCoverage.dedekind), F-11.
+Current gap:
+  The cover is a provider field, not a constructed instance in the selected context.
+WX -> BX exit criterion:
+  Complete actual realization/cover proof preserving the literal Dedekind zero predicate.
+Native evidence for this actual provider: not supplied by CV-01.
+
+WX_RECORD WX-03
+Title: Selected finite Hecke containing-Dedekind product provider
+Status: WX -- OPEN SUPPLIER
+Supplied conditional premise: H-03
+Contract:
+  TheEndOfRH.FiniteHeckeDedekindProduct F.dedekind F.finiteHecke
+Meaning:
+  Supply extension, dedekindValue, finite factors, containment of every chosen finite-Hecke factor, the exact strip product identity, and zero_readout into the same selected Dedekind predicate.
+Dependencies:
+  One consistent provider on the selected families; no assumption that its containing fields already satisfy RH.
+Consumers:
+  BX-01 zero cover and compressed split; F-12 DEDEKIND_TO_FINITE_HECKE.
+Direct source index:
+  F-07 (ExactFamilyCoverage.classField), F-08, F-12.
+Current gap:
+  The arithmetic product/containment/zero-readout data have not been constructed in this active spine.
+WX -> BX exit criterion:
+  Complete construction of the supplied product data. A direct zero cover would be a sufficient alternative, but replacing this contract requires an explicit register revision.
+Native evidence for this actual provider: not supplied by CV-01.
+
+WX_RECORD WX-04
+Title: Actual Grand readout family
+Status: WX -- OPEN SUPPLIER
+Supplied conditional premise: H-04
+Contract:
+  For every g : F.grand.Datum, supply AxisReadout (fun s => F.grand.nontrivialZero g s) (bG g) (fG g) (aG g).
+Meaning:
+  Per object: one fixed centered divisor, growing anchors, integer-normalized off-line atom, marked-zero support, kernel integrability, and exact full-minus-arithmetic gap. The readouts must come from the intended arithmetic object.
+Dependencies:
+  F fixed. bG/fG/aG are chosen once per object. Any AHVR/PLSI realization must preserve the target's actual zero predicate.
+Consumers:
+  AX-29/31; BX-01; WX-06. BX-03 is one conditional adapter into this interface.
+Direct source index:
+  D-01, P-01..P-06; AX-28..AX-31.
+Current gap:
+  Actual non-Dirichlet divisor/normalization, arithmetic reconstruction, and gap identification are not supplied by the character theorem.
+WX -> BX exit criterion:
+  Complete paper construction of all six AxisReadout fields for every Grand object. A structure declaration alone does not close this entry.
+Native evidence for this actual provider: not supplied by CV-01.
+
+WX_RECORD WX-05
+Title: Actual motivic readout family
+Status: WX -- OPEN SUPPLIER
+Supplied conditional premise: H-05
+Contract:
+  For every m : F.motivic.Object, supply AxisReadout (fun s => F.motivic.marked.nontrivialZero m s) (bM m) (fM m) (aM m).
+Meaning:
+  The same six readout obligations, per actual motivic object, with one divisor fixed across its anchors.
+Dependencies:
+  The selected motivic family remains fixed; its inclusion into U does not prove its zero-line law.
+Consumers:
+  AX-29/31; BX-01; WX-07. BX-03 is an optional conditional adapter.
+Direct source index:
+  D-01, F-13, P-01..P-06; AX-28..AX-31.
+Current gap:
+  No actual motivic family reconstruction/readout instance is supplied in the indexed closure.
+WX -> BX exit criterion:
+  Complete paper construction of every required readout field for every selected motivic object.
+Native evidence for this actual provider: not supplied by CV-01.
+
+WX_RECORD WX-06
+Title: Grand sparse scaled-gap upper bound
+Status: WX -- OPEN SUPPLIER
+Supplied conditional premise: H-06
+Contract:
+  For every g and J : N, there exists j >= J with bG(g,j)*(fG(g,j)-aG(g,j)) <= 1.
+Meaning:
+  The exact frequent-atTop upper budget, independently for every Grand object. Successful anchor sets may depend on the object.
+Dependencies:
+  The actual readouts from WX-04; arithmetic estimates must prove the bound independently of assuming their zero-line conclusion.
+Consumers:
+  AX-31 through BX-01. BX-02 supplies an optional equivalent cutoff formulation after its convergence premise is supplied.
+Direct source index:
+  AX-26..AX-31; P-03..P-06.
+Current gap:
+  The nonnegative defect representation supplies the opposite lower bound. The required upper estimate is still unproved for the selected Grand family.
+WX -> BX exit criterion:
+  Complete paper derivation of the exact bound at unbounded anchors, or a proved sufficient quantitative estimate. O(1/B), liminf <=1, or 1+o(1) alone is insufficient.
+Native evidence for this actual provider: not supplied by CV-01.
+
+WX_RECORD WX-07
+Title: Motivic sparse scaled-gap upper bound
+Status: WX -- OPEN SUPPLIER
+Supplied conditional premise: H-07
+Contract:
+  For every m and J : N, there exists j >= J with bM(m,j)*(fM(m,j)-aM(m,j)) <= 1.
+Meaning:
+  The same exact upper budget, independently for every selected motivic object.
+Dependencies:
+  The actual readouts from WX-05; no inference from the motivic-to-U inclusion.
+Consumers:
+  AX-31 through BX-01; optional BX-02 cutoff formulation.
+Direct source index:
+  AX-26..AX-31; F-13; P-03..P-06.
+Current gap:
+  The quantitative upper estimate remains to be derived from the actual motivic arithmetic data.
+WX -> BX exit criterion:
+  Complete paper proof of the bound or of a sufficient estimate preserving all quantifiers.
+Native evidence for this actual provider: not supplied by CV-01.
+
+7. DIRECT INDEX: 31 NATIVE-REPORTED ENDPOINTS
+------------------------------------------
+
+Every row below identifies an existing declaration, its exact defining
+file, a pinned source URL, its role, and its material hypotheses.
+The N31 label refers only to the matching CV-01 native work evidence.
+
+ENDPOINT_RECORD AX-01
+Declaration: New.grh
+File: LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Main.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Main.lean
+Role: Closed Dirichlet right-half nonvanishing.
+Material hypotheses: Nonzero modulus; actual character; Re(s)>1/2; chi != 1 or s != 1.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-02
+Declaration: Secondgen.Admission.OddURH.literal_primitive
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCompactGRH.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCompactGRH.lean
+Role: Literal primitive-character strip zero law; discharges the character sector.
+Material hypotheses: Primitive character, 0<Re(s)<1, L(s,chi)=0; no additional research premise.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-03
+Declaration: Secondgen.Admission.OddURH.DirichletPart.regular
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCompactGRH.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCompactGRH.lean
+Role: Signed finite character products are nonzero and differentiable on the right.
+Material hypotheses: DirichletPart D; Re(s)>1/2; s != 1.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-04
+Declaration: Secondgen.Admission.OddURH.inverse_eq_of_frequent
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSparseIdentity.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSparseIdentity.lean
+Role: Identifies reciprocal germs from unbounded exact odd-sample agreement.
+Material hypotheses: HasInverseSeries for both functions; exact matching on an unbounded set.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-05
+Declaration: Secondgen.Admission.OddURH.right_of_sparse_dirichlet
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRemove.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRemove.lean
+Role: Right nonvanishing from sparse exact comparison with a known Dirichlet expression.
+Material hypotheses: RegularRight F; one fixed DirichletPart D; F(3+2j)=D(3+2j) unboundedly; s != 1.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-06
+Declaration: Secondgen.Admission.OddURH.right_of_residual_mass
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHResidualMass.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHResidualMass.lean
+Role: Right nonvanishing from a residual coefficient mass test.
+Material hypotheses: RegularRight F; fixed D and g; sparse D/F=LSeries(g); FrequentTest(MassTest g).
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-07
+Declaration: Secondgen.Admission.OddURH.right_of_residual_panels
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRemove.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRemove.lean
+Role: Right nonvanishing from residual finite panels.
+Material hypotheses: RegularRight F; fixed DirichletPart D and G; HasInverseSeries G; Matches F D G; frequent uniform panel test.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-08
+Declaration: Secondgen.Admission.OddURH.universal_iff_remaining
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSectors.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSectors.lean
+Role: Eliminates the character summand from the marked-zero union.
+Material hypotheses: Exact split: exists marked zero iff CharacterZero or remaining.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-09
+Declaration: Secondgen.Admission.OddURH.universal_of_dirichlet_and_residual
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSectors.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSectors.lean
+Role: Closes the marked-family line statement from right-side residual witnesses.
+Material hypotheses: Exact zero-union split; RightWitness for every remaining marked zero.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-10
+Declaration: Secondgen.Admission.OddURH.universal_of_sparse_products
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSectors.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSectors.lean
+Role: Closes the marked-family line statement through sparse product comparisons.
+Material hypotheses: RegularRight for each realizing function; reflected two-sided zero cover; fixed Dirichlet comparison per function.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-11
+Declaration: Secondgen.Admission.OddURH.pairedFactor_entire
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHScope.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHScope.lean
+Role: The explicit paired factor is entire.
+Material hypotheses: No research premise; pairedFactor is the particular function in this source.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-12
+Declaration: Secondgen.Admission.OddURH.pairedFactor_regular
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHScope.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHScope.lean
+Role: The paired factor satisfies RegularRight.
+Material hypotheses: No research premise; this does not assert right-half nonvanishing.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-13
+Declaration: Secondgen.Admission.OddURH.pairedFactor_nontrivial
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHScope.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHScope.lean
+Role: The paired factor is nonzero at 7/8.
+Material hypotheses: Specific function; no claim of arithmetic-family membership.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-14
+Declaration: Secondgen.Admission.OddURH.pairedFactor_reflected
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHScope.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHScope.lean
+Role: Its zeros are invariant under s -> 1-s.
+Material hypotheses: Specific function; reflection alone does not force the line law.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-15
+Declaration: Secondgen.Admission.OddURH.pairedFactor_obstruction
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHScope.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHScope.lean
+Role: The paired factor fails AfterRemoval.
+Material hypotheses: Uses its zero at 3/4; an obstruction to deleting the residual hypothesis.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-16
+Declaration: Secondgen.Admission.OddURH.extra_sector_obstruction
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHScope.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHScope.lean
+Role: An extra analytic sector can violate the line law despite the character theorem.
+Material hypotheses: Counterexample family; not asserted to belong to the intended arithmetic family.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-17
+Declaration: Secondgen.Admission.OddURH.direct_series_of_sparse
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDirectSeries.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDirectSeries.lean
+Role: Recovers a direct Dirichlet-series identity on Re(s)>1 from sparse exact data.
+Material hypotheses: Fixed DirichletPart D; LSeries f matches D at unbounded odd arguments.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-18
+Declaration: Secondgen.Admission.OddURH.Continues.unique
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDedekind.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDedekind.lean
+Role: Two genuine Dedekind continuations agree away from 1.
+Material hypotheses: Continues K F and Continues K G.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-19
+Declaration: Secondgen.Admission.OddURH.DirichletPart.strip
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDedekind.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDedekind.lean
+Role: Every strip zero of a signed Dirichlet expression lies on the line.
+Material hypotheses: DirichletPart D; 0<Re(s)<1; D(s)=0.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-20
+Declaration: Secondgen.Admission.OddURH.field_line_of_sparse
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDedekind.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDedekind.lean
+Role: Constructs a continuation and proves the line law for every continuation.
+Material hypotheses: Number field K; fixed DirichletPart D; holomorphy on C minus {1}; sparse exact zeta_K=D.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-21
+Declaration: Secondgen.Admission.OddURH.field_line_of_sparse_product
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDedekind.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDedekind.lean
+Role: The field endpoint from a fixed finite character product.
+Material hypotheses: CharacterProduct D (no inverse constructor); sparse exact zeta_K=D; off-1 holomorphy follows.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-22
+Declaration: Secondgen.Admission.OddURH.ideals_degree_one
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHField.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHField.lean
+Role: Exactly one ideal has each positive integer absolute norm in degree one.
+Material hypotheses: Number field K; finrank_Q K=1; positive/nonzero integer norm.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-23
+Declaration: Secondgen.Admission.OddURH.dedekind_degree_one
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHField.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHField.lean
+Role: Dedekind zeta equals Riemann zeta in Re(s)>1 for degree-one fields.
+Material hypotheses: Number field K; finrank_Q K=1; Re(s)>1.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-24
+Declaration: Secondgen.Admission.OddURH.field_line_degree_one
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHField.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHField.lean
+Role: FieldLine K for every degree-one number field.
+Material hypotheses: finrank_Q K=1; no extra comparison/factorization premise.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-25
+Declaration: Secondgen.Admission.OddURH.field_line_rat
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHField.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHField.lean
+Role: Closed FieldLine Q instance.
+Material hypotheses: The rational number field; no extra comparison/factorization premise.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-26
+Declaration: Secondgen.Admission.OddURH.axisKernel_threshold
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean
+Role: A fixed right atom exceeds the scaled unit budget.
+Material hypotheses: x>0 and B>x+y^2/x imply 1<B*axisKernel B (x,y).
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-27
+Declaration: Secondgen.Admission.OddURH.atom_lower_bound
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean
+Role: The unit atom forces the whole nonnegative kernel integral above the budget.
+Material hypotheses: Positive abscissa; real singleton mass >=1; threshold; integrability.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-28
+Declaration: Secondgen.Admission.OddURH.AxisReadout.eventual_excess
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean
+Role: Any marked off-line zero forces eventual scaled gap >1.
+Material hypotheses: Actual AxisReadout; marked zero with Re(s) != 1/2.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-29
+Declaration: Secondgen.Admission.OddURH.AxisReadout.iff_sparse
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean
+Role: Zero-line law iff scaled gap <=1 at unbounded anchors.
+Material hypotheses: Actual AxisReadout, including one fixed divisor and support.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-30
+Declaration: Secondgen.Admission.OddURH.AxisReadout.of_estimates
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean
+Role: Two one-sided errors summing to one imply the zero-line law.
+Material hypotheses: Both inequalities hold together on the same unbounded anchor set.
+Evidence: N31 / CV-01
+
+ENDPOINT_RECORD AX-31
+Declaration: Secondgen.Admission.OddURH.universal_iff_sparse_exhaustion
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean
+Role: Exact root equivalence after removing the character sector.
+Material hypotheses: Exact split and one AxisReadout per extra object; RHS is per-object unbounded scaled-gap <=1.
+Evidence: N31 / CV-01
+
+8. DIRECT INDEX: DEFINITIONS, FAMILY PROVIDERS, AND AHVR ATTACHMENTS
+-----------------------------------------------------------------
+
+These 30 groups contain 100 distinct existing declaration names.
+Definitions and provider structures are not automatically constructions
+of the required actual instances. The evidence field distinguishes
+definitions in the checked import graph from source-inspected family
+and AHVR declarations outside its 31 printed reports.
+
+SOURCE_RECORD D-01
+Declarations:
+  Secondgen.Admission.OddURH.AxisReadout
+  Secondgen.Admission.OddURH.axisKernel
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean
+Role and scope: Exact readout structure and kernel used by AX-26..31; the structure is an input contract, not an instance.
+Evidence: DEFINITION in the N31 import graph; not a separate axiom report
+
+SOURCE_RECORD D-02
+Declarations:
+  Secondgen.Admission.OddURH.CharacterZero
+  Secondgen.Admission.OddURH.AfterRemoval
+  Secondgen.Admission.OddURH.RightWitness
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSectors.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSectors.lean
+Role and scope: Character zero predicate and the alternative residual/right-side interfaces.
+Evidence: DEFINITION in the N31 import graph; not a separate axiom report
+
+SOURCE_RECORD D-03
+Declarations:
+  Secondgen.Admission.OddURH.RegularRight
+  Secondgen.Admission.OddURH.Matches
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRemove.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRemove.lean
+Role and scope: Analytic prerequisites and exact sparse residual matching; RegularRight does not assert half-plane nonvanishing.
+Evidence: DEFINITION in the N31 import graph; not a separate axiom report
+
+SOURCE_RECORD D-04
+Declarations:
+  Secondgen.Admission.OddURH.DirichletPart
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDirichletPart.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDirichletPart.lean
+Role and scope: One fixed finite character expression built from unit, atom, multiplication, inversion.
+Evidence: DEFINITION in the N31 import graph; not a separate axiom report
+
+SOURCE_RECORD D-05
+Declarations:
+  Secondgen.Admission.OddURH.residualMass
+  Secondgen.Admission.OddURH.MassTest
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHResidualMass.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHResidualMass.lean
+Role and scope: Absolute residual coefficients weighted by 1/sqrt(n); logarithmic-density hypothesis remains.
+Evidence: DEFINITION in the N31 import graph; not a separate axiom report
+
+SOURCE_RECORD D-06
+Declarations:
+  Secondgen.Admission.OddURH.Continues
+  Secondgen.Admission.OddURH.FieldLine
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDedekind.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDedekind.lean
+Role and scope: FieldLine includes continuation existence and the line law for every such continuation.
+Evidence: DEFINITION in the N31 import graph; not a separate axiom report
+
+SOURCE_RECORD F-01
+Declarations:
+  LanglandsAssembly.UniversalCompletedLFamily
+  LanglandsAssembly.UNIVERSAL_RH_PLUS
+File: langlands-assembly/LanglandsAssembly/UniversalGrandRHBridge.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/langlands-assembly/LanglandsAssembly/UniversalGrandRHBridge.lean
+Role and scope: Fixed object type and marked-zero predicate; exact unfolded target.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD F-02
+Declarations:
+  TheEndOfRH.UNIVERSAL_RH
+File: The_end_of_rh/UniversalRH/Statement.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/The_end_of_rh/UniversalRH/Statement.lean
+Role and scope: Definitional alias of UNIVERSAL_RH_PLUS U; preserves the same U.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD F-03
+Declarations:
+  TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA
+  TheEndOfRH.RHAxioms.selectedFamilies
+  TheEndOfRH.RHAxioms.selectedUniversal
+  TheEndOfRH.RHAxioms.selectedGrandEmbedding
+  TheEndOfRH.RHAxioms.selectedMotivicCover
+File: The_end_of_rh/UniversalRH/AxiomaticContext.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/The_end_of_rh/UniversalRH/AxiomaticContext.lean
+Role and scope: Selected family context. RHAX00_FAMILY_DATA is an explicit data AXIOM. The embeddings are inclusions into the union, not the three missing arithmetic providers.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD F-04
+Declarations:
+  TheEndOfRH.DownwardFamilyTag
+  TheEndOfRH.downwardTagFamily
+  TheEndOfRH.canonicalDownwardFamily
+  TheEndOfRH.canonicalOriginalCover
+  TheEndOfRH.canonicalGrandCover
+  TheEndOfRH.canonicalGeneralHeckeCover
+  TheEndOfRH.canonicalRepresentedDedekindCover
+  TheEndOfRH.canonicalLiteralDedekindCover
+  TheEndOfRH.canonicalFiniteHeckeCover
+  TheEndOfRH.canonicalDirichletCover
+  TheEndOfRH.canonicalMotivicCover
+File: The_end_of_rh/UniversalRH/CanonicalFamily.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/The_end_of_rh/UniversalRH/CanonicalFamily.lean
+Role and scope: Eight actual tags. Original/Dirichlet and represented/literal Dedekind coincide as sector predicates in the selected context.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD F-05
+Declarations:
+  TheEndOfRH.taggedFamily
+  TheEndOfRH.taggedFamilyInclusion
+  TheEndOfRH.taggedFamilyInclusion_injective
+  TheEndOfRH.taggedFamilyInclusion_zero
+  TheEndOfRH.taggedFamily_cover
+  TheEndOfRH.TAGGED_UNIVERSAL_TO_BRANCH
+  TheEndOfRH.taggedFamily_cover_of_components
+File: The_end_of_rh/TheEndOfRH/Core/TaggedFamily.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/The_end_of_rh/TheEndOfRH/Core/TaggedFamily.lean
+Role and scope: Dependent-pair union and existing cover/restriction theorems; no source declaration named tagged_urh_iff is claimed.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD F-06
+Declarations:
+  TheEndOfRH.InCriticalStrip
+  TheEndOfRH.ZeroCover
+  TheEndOfRH.restrictRH
+  TheEndOfRH.ZeroCover.trans
+  TheEndOfRH.grandMarked
+  TheEndOfRH.dedekindMarked
+  TheEndOfRH.StripLFamily
+  TheEndOfRH.StripLFamily.marked
+  TheEndOfRH.StripLFamily.RH
+File: The_end_of_rh/TheEndOfRH/Core/Family.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/The_end_of_rh/TheEndOfRH/Core/Family.lean
+Role and scope: Exact zero preservation at the same complex point; witness object can depend on that point.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD F-07
+Declarations:
+  TheEndOfRH.RHFamilyData
+  TheEndOfRH.ExactFamilyCoverage
+File: The_end_of_rh/TheEndOfRH/Providers/Coverage.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/The_end_of_rh/TheEndOfRH/Providers/Coverage.lean
+Role and scope: Provider container. Active root uses the hecke, dedekind, and classField contracts; no supplied instance for selected data is credited here.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD F-08
+Declarations:
+  TheEndOfRH.FiniteHeckeDedekindProduct
+  TheEndOfRH.DedekindAllFieldCoverage
+  TheEndOfRH.BrauerOrderSupply
+  TheEndOfRH.AbelianDirichletProduct
+  TheEndOfRH.CyclotomicFactorizationSupply
+File: The_end_of_rh/TheEndOfRH/Providers/Arithmetic.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/The_end_of_rh/TheEndOfRH/Providers/Arithmetic.lean
+Role and scope: Arithmetic provider definitions. The class-field contract includes containing factors, product identity, and zero readout. The all-field continuation, Brauer, and cyclotomic inputs are outside the chosen root's seven active suppliers.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD F-09
+Declarations:
+  TheEndOfRH.UNIVERSAL_TO_GRAND
+File: The_end_of_rh/GrandRH/FromUniversal.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/The_end_of_rh/GrandRH/FromUniversal.lean
+Role and scope: Grand embedding plus URH yields Grand RH; this downward theorem must not be used circularly to supply WX-06.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD F-10
+Declarations:
+  TheEndOfRH.GRAND_TO_GENERAL_HECKE
+File: The_end_of_rh/GeneralHeckeGRH/FromGrand.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/The_end_of_rh/GeneralHeckeGRH/FromGrand.lean
+Role and scope: WX-01 plus the Grand conclusion yields the selected general Hecke conclusion.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD F-11
+Declarations:
+  TheEndOfRH.GENERAL_HECKE_TO_REPRESENTED_DEDEKIND
+  TheEndOfRH.GRAND_TO_REPRESENTED_DEDEKIND
+  TheEndOfRH.REPRESENTED_TO_ALL_FIELD_DEDEKIND
+File: The_end_of_rh/DedekindRH/FromGrandAndHecke.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/The_end_of_rh/DedekindRH/FromGrandAndHecke.lean
+Role and scope: WX-02 transfers Hecke to represented Dedekind. The alternative direct Grand embedding and all-field continuation require their own inputs.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD F-12
+Declarations:
+  TheEndOfRH.DEDEKIND_TO_FINITE_HECKE
+File: The_end_of_rh/FiniteHeckeGRH/FromRepresentedDedekind.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/The_end_of_rh/FiniteHeckeGRH/FromRepresentedDedekind.lean
+Role and scope: WX-03 plus the represented Dedekind conclusion yields finite Hecke. The proof also gives the zero-preserving argument used in BX-01.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD F-13
+Declarations:
+  TheEndOfRH.UNIVERSAL_TO_MOTIVIC
+File: The_end_of_rh/MotivicRH/FromUniversal.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/The_end_of_rh/MotivicRH/FromUniversal.lean
+Role and scope: Motivic-to-U coverage restricts URH to motivic; it does not supply motivic RH from Grand.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD F-14
+Declarations:
+  TheEndOfRH.RHOnlyResults
+  TheEndOfRH.RH_DOWNWARDS_CHAIN
+File: The_end_of_rh/TheEndOfRH/RHOnly.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/The_end_of_rh/TheEndOfRH/RHOnly.lean
+Role and scope: Collects downward consequences after URH and the whole ExactFamilyCoverage package are supplied; URH is an input.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD F-15
+Declarations:
+  TheEndOfRH.literalDirichletFamily
+File: The_end_of_rh/DirichletGRH/FromUniversal.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/The_end_of_rh/DirichletGRH/FromUniversal.lean
+Role and scope: Literal primitive-character carrier used in the original and Dirichlet tags.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD F-16
+Declarations:
+  TheEndOfRH.literalDedekindFamily
+File: The_end_of_rh/DedekindRH/LiteralCoverage.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/The_end_of_rh/DedekindRH/LiteralCoverage.lean
+Role and scope: Actual continuation carrier used in the two selected Dedekind tags.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD P-01
+Declarations:
+  PoissonLelong.Datum
+  PoissonLelong.AnalyticProviders
+  PoissonLelong.center
+  PoissonLelong.CriticalLine
+  PoissonLelong.SpectralConservation
+  PoissonLelong.POISSON_LELONG_SPECTRAL_IDENTITY
+  PoissonLelong.PLSI_SPECTRAL_CONSERVATION_IFF_CRITICAL_LINE
+File: langlands-assembly/LanglandsAssembly/PoissonLelongCore.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/langlands-assembly/LanglandsAssembly/PoissonLelongCore.lean
+Role and scope: Root PoissonLelong namespace. Analytic providers include exact integer multiplicity, reflection, offzero nullity, and the weak identities; identity alone does not establish conservation.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD P-02
+Declarations:
+  LanglandsAssembly.PoissonLelongTopLevel.GlobalPLSIAdapter
+  LanglandsAssembly.PoissonLelongTopLevel.GlobalConservation
+  LanglandsAssembly.PoissonLelongTopLevel.GLOBAL_PLSI_IDENTITY
+  LanglandsAssembly.PoissonLelongTopLevel.GLOBAL_PLSI_CONSERVATION_IFF_ZERO_LINE
+  LanglandsAssembly.PoissonLelongTopLevel.PLSI_SPECTRAL_CONSERVATION_IFF_GRAND_RH
+  LanglandsAssembly.PoissonLelongTopLevel.PLSI_SPECTRAL_CONSERVATION_IFF_UNIVERSAL_RH
+File: langlands-assembly/LanglandsAssembly/PoissonLelongTopLevel.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/langlands-assembly/LanglandsAssembly/PoissonLelongTopLevel.lean
+Role and scope: Exact centered zero readout in both directions. The Universal specialization retains the same U.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD P-03
+Declarations:
+  LanglandsAssembly.PLSIAxiomatic.criticalTraceMeasure
+  LanglandsAssembly.PLSIAxiomatic.criticalResolvent
+  LanglandsAssembly.PLSIAxiomatic.fullResolvent
+  LanglandsAssembly.PLSIAxiomatic.resolventExhaustionDefect
+  LanglandsAssembly.PLSIAxiomatic.offAxisWeight
+  LanglandsAssembly.PLSIAxiomatic.ResolventDecomposition
+File: langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean
+Role and scope: Critical and full resolvents and exact one-anchor Hadamard contract, including integrability and anchor conditions.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD P-04
+Declarations:
+  LanglandsAssembly.PLSIAxiomatic.AHVR_RESOLVENT_DEFECT_NONNEG
+  LanglandsAssembly.PLSIAxiomatic.AHVR_RESOLVENT_DEFECT_NULL_IFF_CRITICAL_LINE
+  LanglandsAssembly.PLSIAxiomatic.AHVR_RESOLVENT_EXHAUSTION_IFF_PLSI_CONSERVATION
+File: langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean
+Role and scope: Decomposition implies nonnegative defect; zero defect/exhaustion is equivalent to line/conservation under analytic providers.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD P-05
+Declarations:
+  LanglandsAssembly.PLSIAxiomatic.AHVRPNTFamilyExtension
+  LanglandsAssembly.PLSIAxiomatic.AHVRPNT_PRINCIPAL_RECONSTRUCTION
+  LanglandsAssembly.PLSIAxiomatic.AHVRPNT_FAMILY_RECONSTRUCTION
+File: langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean
+Role and scope: Principal matching plus explicitly supplied reconstruction for every other index; no automatic non-Dirichlet extension.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD P-06
+Declarations:
+  LanglandsAssembly.PLSIAxiomatic.WeightedArithmeticReadout
+  LanglandsAssembly.PLSIAxiomatic.AHVRPNT_WEIGHTED_READOUT_EXACT
+  LanglandsAssembly.PLSIAxiomatic.AHVRPNTUniversalResolventExhaustion
+  LanglandsAssembly.PLSIAxiomatic.AHVRPNT_EXHAUSTION_IFF_GLOBAL_PLSI
+File: langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean
+Role and scope: Ordered arithmetic/cutoff limits identify the critical resolvent; exhaustion remains an explicit inequality. Used in BX-03/BX-05.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD P-07
+Declarations:
+  AHVR.zeroCountingMeasure_from_primePowers
+File: LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPNT.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPNT.lean
+Role and scope: Literal donor headline: requires ArithmeticHilbertVectorResolvent, primitive character, and compactly supported test. It is not the generic remaining-family supplier.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+SOURCE_RECORD P-08
+Declarations:
+  LanglandsAssembly.AHVRPNTSharpCutoff.LiteralDirichletIdentification
+  LanglandsAssembly.AHVRPNTSharpCutoff.DirichletBridges
+  LanglandsAssembly.AHVRPNTSharpCutoff.SharpCutoffMasterConditions
+  LanglandsAssembly.AHVRPNTSharpCutoff.AHVRPNT_SHARP_CUTOFF_MASTER_CLOSURE
+  LanglandsAssembly.AHVRPNTSharpCutoff.REGISTERED_AHVRPNT_SHARP_CUTOFF_MASTER_CLOSURE
+File: langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffMaster.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffMaster.lean
+Role and scope: Alternative registered route, NOT active here. It uses another selected registry and extra identification/Dirichlet-Dedekind bridges; no N31 evidence is transferred to it.
+Evidence: S698 source inspected; outside the 31 printed reports
+
+9. MATCHING NATIVE WORK RECEIPT
+-----------------------------
+
+CV-01
+
+  Worker: leaner-e-01
+  Runner: Leaner
+  Worker slot: 01
+  Request: dai-anchors-dirfive-6980501e37-e01
+  Repository: randogelist/attack-on-stokes
+  Source commit: 6980501e379401ab4a1427c6921e75be034d821e
+  Package: OZDI_asym
+  Target:
+    +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHMovingAnchor:leanArts
+
+  Controller commit:
+    7c4bde75b50bd61ffdb1265b2b314b15f685baac
+
+  Immutable request:
+    https://github.com/randogelist/test/blob/7c4bde75b50bd61ffdb1265b2b314b15f685baac/requests/dai-anchors-dirfive-6980501e37-e01.json
+
+  Completed worker job:
+    https://github.com/randogelist/test/actions/runs/50534149468/job/155927176478
+
+  Run: 50534149468
+  Attempt: 1
+  Observed result:
+    Built OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHMovingAnchor (14s)
+    FINISHED, phase build, exit 0
+
+  Completion:
+    19 December 2026, 21:12:31 Europe/Berlin
+    Log timestamp: 2026-12-19T20:12:31.761919+00:00
+
+  Printed endpoint reports:
+    31; each exactly [propext, Classical.choice, Quot.sound].
+    The complete direct declaration index is AX-01..AX-31 above.
+
+  Interpretation:
+    This supports the matching native work pass and the printed
+    dependency reports for that source/target. The earlier preliminary
+    exit-3 records were cache probes before the final successful build.
+    The log's 9769 jobs are build-graph jobs, not 9769 freshly compiled
+    modules.
+
+  Scope:
+    This is not a new independent dependency audit, a compiled
+    selected-family wrapper, final certification, database admission,
+    or a published binary. It does not construct H-01..07.
+
+  Observation discipline:
+    This TXT reuses the already inspected completed receipt. No new
+    CI/GitHub state poll, worker submission, or local Lean/Lake/kernel
+    execution was performed for this document.
+
+10. STATUS AND NEXT WORK
+-----------------------
+
+CURRENT STATUS
+
+  Available:
+    AX-01..AX-31: existing endpoint declarations with CV-01 evidence.
+
+  Five conditional paper derivations retained, with exact native
+  counterparts identified in their status lines and Section 11.6:
+    BX-01: selected split, root assembly, and reverse equivalence.
+    BX-02: nested cutoff iff, valid for every fixed 0<c<=1.
+    BX-03: exact PLSI/Hadamard/arithmetic adapter to AxisReadout.
+    BX-04: optional one-way receiver with lower domination.
+    BX-05: single-anchor AHVRPNT equivalence for the same U.
+
+  Open selected-route suppliers:
+    WX-01..WX-07, exactly the seven WX_RECORD entries in Section 6.
+
+  Retained standing data:
+    RHAX00_FAMILY_DATA and its selected overrides, as stated in Section 0.
+    Its construction/elimination is outside the chosen conditional scope.
+
+  New Lean extraction status:
+    The user-supplied CV-02 result now verifies named selected-family
+    prime, factor, AHVRPNT and gamma capstones under their stated inputs.
+    This documentation task inspected that completed result once and
+    executed no Lean or Lake. Broader paper variants retain their status.
+
+  URH status:
+    Conditional selected-family capstones now have matching native
+    evidence. The seven actual active-route suppliers remain open.
+    No proof of URH or discharge of the gamma comparison is claimed.
+
+NEXT CONCRETE WORK, IN DEPENDENCY ORDER
+
+  1. Construct the actual selected zero covers in WX-01 and WX-02,
+     and the containing product/zero-readout data in WX-03.
+     Use their zero predicates exactly as indexed; the witness must
+     preserve the complex point.
+
+  2. Construct the Grand and motivic readouts in WX-04 and WX-05.
+     BX-03 provides a complete sufficient adapter if the PLSI/Hadamard
+     implementation is chosen. Trace each of its inputs to an actual
+     object-level construction and retain all six readout fields.
+
+  3. Prove the exact sparse upper budgets in WX-06 and WX-07.
+     BX-02 is a possible cutoff reformulation, not an available
+     quantitative estimate. Successful anchors may vary per object.
+     A lower nonnegativity identity does not supply these upper bounds.
+
+  4. Reuse the now checked selected capstones where their exact hypotheses
+     match the chosen implementation. Only a genuinely new extraction or
+     broader paper variant requires a new native work check. Preserve
+     the selected-family data input and source-bound evidence. This TXT
+     does not submit or assign a new worker task.
+
+  A paper construction closes its matching WX endpoint only when all
+  of that contract's fields and subordinate obligations have complete
+  derivations. The resulting BX still awaits native verification.
+
+REGISTER MAINTENANCE
+
+  - Preserve the exact U and marked predicate in Section 1.
+  - Retain immutable source pins in all index rows.
+  - Record new evidence against the exact declaration and source checked.
+  - Do not promote S698 declarations to N31 by association.
+  - Keep optional routes outside the active count until explicitly adopted.
+  - When splitting a supplier into subbridges, replace its parent record
+    in the active leaf count; do not count parent and children together.
+  - Do not infer completion from an axiom count, structure declaration,
+    downward consequence, or a proposed package name.
+
+
+11. CURRENT SELECTED PRIME, FACTOR, AND GAMMA CLOSURES
+----------------------------------------------------
+
+11.1 Exact current selected-family assembly
+
+At source 363f9342 the OZDI package imports UniversalRH.AxiomaticContext
+and the actual downstream family packages.
+
+  AXG-20: selected_iff_grand_motivic
+    (C : DownwardProviders selectedFamilies) :
+    UNIVERSAL_RH selectedUniversal
+      iff GRAND_RH selectedFamilies.grand
+          and UNIVERSAL_RH selectedFamilies.motivic.marked.
+
+The fields of DownwardProviders are exactly the active H-01..03:
+  hecke      : general Hecke -> Grand zero cover;
+  dedekind   : literal Dedekind -> general Hecke zero cover;
+  classField : finite Hecke containing-Dedekind product.
+
+AXG-21 selected_iff_prime supplies a named specialization:
+  C + G : OddReconstruction for Grand
+    + M : OddReconstruction for motivic
+    => [URH iff PrimeTests G and PrimeTests M].
+
+AXG-22 selected_urh_of_odd_primes additionally identifies G.prime with
+selectedFamilies.grand.primeStatistic, then consumes estimates for that
+statistic and for the supplied motivic reconstruction to conclude URH.
+
+These are explicit conditional theorem arguments. No RH, Grand RH,
+Master, OZDI or zero-line assertion is assumed as an input to that
+forward closure.
+
+11.2 The prime criterion and its quantifier order
+
+  B_j := oddAnchor j = 5/2 + 2*j.
+  B_j + 1/2 = 3 + 2*j.
+
+  taper_N(t) := min(1, max(0, N+1-|t|)).
+  u_(j,N)(t) := taper_N(t) * B_j/(B_j^2+t^2).
+
+OddReconstruction Z supplies:
+  adapter : GlobalPLSIAdapter Z;
+  decomposition : for every object i and j, a ResolventDecomposition
+                  at B_j for adapter.data i;
+  prime : object -> natural cutoff -> compact TestFunction -> real;
+  limit : for every fixed i,j,N,
+          prime(i,X,u_(j,N)) -> I_(i,j,N) as X -> infinity,
+          where I is the critical-trace integral of u_(j,N).
+
+Only this countable test family needs reconstruction.
+AXG-09 fromAHVRPNT constructs it from the supplied AHVRPNT family
+extension and decompositions.
+
+For D_i := adapter.data i and R_i(B) := fullResolvent D_i B:
+
+  PrimeBound D_i prime_i :=
+    for every J, there is j>=J and one N such that
+      for every X0, there is X>=X0 with
+        B_j*(R_i(B_j)-prime_i(X,u_(j,N))) <= 1.
+
+The radius N is chosen before the unbounded sequence of X.
+The reconstruction is pointwise at fixed i,j,N. It does not justify
+allowing N to vary with X without additional uniformity.
+
+DG-04 and AXG-07/08 prove:
+  0 <= u_(j,N)(t) <= B_j/(B_j^2+t^2);
+  I_(i,j,N) <= criticalResolvent D_i B_j;
+  I_(i,j,N) -> criticalResolvent D_i B_j as N -> infinity.
+
+Consequently one radius suffices in the forward closure. At a good
+fixed i,j,N, pass to the prime limit along the unbounded good cutoffs:
+  B_j*(R_i-I_(i,j,N)) <= 1.
+Because B_j>0 and I_(i,j,N)<=criticalResolvent, this implies:
+  B_j*(R_i-criticalResolvent) <= 1.
+The existing moving-anchor receiver then excludes every off-line zero.
+
+For the converse, the zero-line law makes the full-critical gap zero.
+At fixed j first choose N using convergence of the minorant integrals,
+then choose sufficiently large X using reconstruction. No interchange
+of the N and X limits is used.
+
+11.3 Exact gamma capstone and supplied inputs
+
+The final selected declaration is AXG-26:
+
+  Secondgen.Admission.OddURH.selected_urh_iff_gamma
+
+Its source signature is:
+
+  theorem selected_urh_iff_gamma
+      (C : DownwardProviders selectedFamilies)
+      (cover : ZeroCover selectedFamilies.motivic.marked
+        (grandMarked selectedFamilies.grand))
+      {G : GlobalPLSIAdapter selectedFamilies.grand.nontrivialZero}
+      {H : PrincipalAHVR} {P : PrincipalAHVRPNT}
+      (E : AHVRPNTFamilyExtension G H P)
+      (ident : E.primeStatistic = selectedFamilies.grand.primeStatistic)
+      (dec : forall i j,
+        ResolventDecomposition (G.data i) (oddAnchor j))
+      (A : selectedFamilies.grand.Datum -> GammaData)
+      (expansion : forall i, GammaExpansion (G.data i) (A i)) :
+      UNIVERSAL_RH selectedUniversal iff
+        forall i, FactorBound (A i).factor
+          (selectedFamilies.grand.primeStatistic i)
+
+The same selectedUniversal is used on the left. The extra cover has
+direction motivic -> Grand. The already available inclusion
+motivic -> selectedUniversal cannot replace it.
+
+GammaData is one fixed finite package per object:
+  polynomial : Polynomial C;
+  scale      : R;
+  degree     : N;
+  shift      : Fin degree -> C.
+
+Its factor is:
+  H_i(z) = p_i(z) * exp(b_i*z)
+             * product_(k<d_i) Gamma_R(z+1/2+mu_(i,k)),
+  Gamma_R(s) = pi^(-s/2) * Gamma(s/2).
+
+These data are fixed before anchors, test radii and prime cutoffs vary.
+
+GammaExpansion D_i A_i supplies:
+  coeff_i : N -> C;
+  coeff_i(1)=1;
+  absolute Dirichlet-series convergence at some complex point;
+  a real r_i such that, for every z with Re(z)>r_i,
+    D_i.F(z) = H_i(z) * LSeries(coeff_i)(z+1/2).
+
+It is an actual right-half-plane functional identity. It assumes
+neither a zero-line conclusion nor a scaled-gap limit.
+
+11.4 The proved removal of the full completion from the comparison
+
+Define
+  Q_i(B_j) := Re(logDeriv H_i (B_j)),
+  R_i(B_j) := fullResolvent D_i B_j.
+
+AXG-18 GammaExpansion.toFactorization proves the required eventual
+local factorization interface. It derives local regularity of H_i from
+D_i.F / LSeries(coeff_i), using entirety, series analyticity and the
+nonzero anchor provided by dec.
+
+AXG-12 and AXG-27 prove the normalized series limit. Differentiation
+eliminates the index-one coefficient; the index-two coefficient limit
+bounds the remaining tail strongly enough to absorb B_j. Since the
+normalized series tends to one, its scaled logarithmic derivative tends
+to zero.
+
+AXG-13 Factorization.approx therefore proves:
+  e_(i,j) := B_j*(R_i(B_j)-Q_i(B_j)) -> 0.
+
+This limit is a derived endpoint, not an additional CX assumption.
+Actual construction of the GammaExpansion for each object remains a
+supplied input.
+
+The source's Q is the logarithmic derivative of the explicitly defined
+finite gamma product. No additional theorem expanding it into individual
+digamma terms is claimed in this register.
+
+11.5 Remaining gamma prime comparison
+
+FactorBound is exactly:
+  for each object i there is one real c_i<1 such that
+    for every J, there is j>=J and one N such that
+      for every X0, there is X>=X0 with
+        B_j*(Q_i(B_j)-P_i(X,u_(j,N))) <= c_i,
+
+where P_i is the SAME selected Grand primeStatistic identified by ident.
+
+Thus, under all inputs in 11.3:
+
+  URH iff forall Grand i, FactorBound H_i P_i.
+
+The right side contains finite completion data and finite-cutoff
+statistics. It contains no full completed logarithmic derivative,
+zero sum, divisor integral or separately supplied arithmetic limit.
+The surrounding theorem still requires the actual analytic and
+reconstruction inputs.
+
+The constant c_i is fixed before the successful-anchor quantifier.
+It may vary by object. The source does not require c_i>0.
+Each successful anchor has one N, fixed before the unbounded X sequence.
+
+The strict inequality c_i<1 matters in the proved transfer:
+  eventually e_(i,j)<1-c_i;
+  add this to B_j*(Q_i-P_i)<=c_i;
+  obtain B_j*(R_i-P_i)<1, hence the PrimeBound budget.
+
+Conversely, the zero-line law allows c_i=1/2 for every object:
+  e_(i,j)->0 puts B_j*(Q_i-criticalResolvent)<1/2 on a tail;
+  choose N by the compact-test integral limit;
+  choose X by the prime reconstruction limit.
+
+This proves an equivalence with the remaining arithmetic problem.
+No proof of FactorBound for every selected Grand object is supplied.
+The family statistic field and its name alone do not identify it with
+an intended literal prime-power formula; actual realization remains
+part of the supplier contracts.
+
+11.6 Exact status changes relative to the five paper BX derivations
+
+BX-01:
+  Named canonical/selected Grand-motivic reduction now appears in
+  AXG-04/20. AXG-21..26 supply selected closures for the exact prime,
+  factor, AHVRPNT and gamma interfaces.
+  The broader arbitrary-AxisReadout paper application remains separately
+  stated; do not identify its type with a more specialized capstone.
+
+BX-02:
+  Threshold c=1 is now AxisReadout.iff_cutoffs, indexed in DG-11 and
+  imported by the successful CV-02 target. It is not one of its final
+  26 printed reports. The paper family 0<c<=1 is not automatically
+  promoted to that exact named signature.
+  The newly available same-anchor error and scaled-error results retain
+  their distinct quantifiers.
+
+BX-03:
+  CenteredDivisor.readout and movingReadout have final standard-three
+  reports. divisorOfPLSI and the support/atom constructions are indexed.
+  This closes the generic construction from supplied PLSI/decomposition
+  data to the full-critical readout.
+  It does not construct an actual selected adapter or reconstruction.
+
+BX-04:
+  The optional lower-domination proof remains on paper.
+  It is not the support-preserving equivalence used by the gamma route.
+
+BX-05:
+  The earlier single-anchor composition remains an alternative.
+  The new gamma capstone uses moving odd anchors.
+
+None of these formal assembly advances discharges active WX-01..07.
+
+11.7 Gamma alternative: explicit supplier profile, not active WX count
+
+This nine-contract profile records all supplied work if the one-family
+gamma route is adopted. It is NOT nine extra active WX entries.
+
+  ALT-G01 -- the same general Hecke -> Grand provider as WX-01.
+  ALT-G02 -- the same literal Dedekind -> Hecke provider as WX-02.
+  ALT-G03 -- the same finite Hecke product provider as WX-03.
+  ALT-G04 -- actual motivic -> Grand ZeroCover.
+  ALT-G05 -- actual Grand GlobalPLSIAdapter.
+  ALT-G06 -- actual odd-anchor ResolventDecomposition for each object.
+  ALT-G07 -- actual PrincipalAHVR and PrincipalAHVRPNT inputs,
+             AHVRPNTFamilyExtension, and exact statistic identification.
+  ALT-G08 -- actual fixed GammaData and GammaExpansion for each object.
+  ALT-G09 -- the exact Grand FactorBound inequalities.
+
+ALT-G04 conditionally replaces the need for independent motivic
+readout/estimate inputs. It is not proved by the capstone.
+ALT-G05..08 refine the chosen Grand analytic/arithmetic implementation.
+All these suppliers remain explicit. They are listed as an alternative
+profile while the active seven WX_RECORD entries in Section 6 are retained.
+
+For the two-sector prime implementation of the active route, record
+OddReconstruction.limit under the respective WX-04/WX-05 method
+checklist and prove the respective PrimeTests under WX-06/WX-07.
+For the factor implementation, also supply each actual Factorization.
+No actual supplier instance is inferred from a generic constructor.
+
+12. DIRECT INDEX: CURRENT NATIVE CAPSTONE REPORTS
+------------------------------------------------
+
+Source pin for this section:
+  363f9342dbaf525e3474895eec5c5d050a1ec0d9
+
+AXG-01..26 are the final capstone's 26 reports, in their printed order.
+AXG-27 is the one additional distinct declaration reported while
+building a dependency. The entire job printed 55 reports with repeats.
+
+CAPSTONE_RECORD AXG-01
+Declaration: New.grh
+File: LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Main.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/New/Main.lean
+Role: Character right-half nonvanishing.
+Material hypotheses: Same ordinary modulus, character and point hypotheses as AX-01.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound]
+
+CAPSTONE_RECORD AXG-02
+Declaration: Secondgen.Admission.OddURH.literal_dirichlet_line
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean
+Role: URH on the actual literal primitive-character carrier.
+Material hypotheses: No supplied RH premise; uses the compact character theorem.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound]
+
+CAPSTONE_RECORD AXG-03
+Declaration: Secondgen.Admission.OddURH.literal_degree_one
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean
+Role: FieldLine degree-one result lands directly at DedekindFieldRH.
+Material hypotheses: Number field K with finrank over Q equal to one.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound]
+
+CAPSTONE_RECORD AXG-04
+Declaration: Secondgen.Admission.OddURH.canonical_iff_grand_motivic
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean
+Role: Canonical URH iff Grand RH and the motivic line law.
+Material hypotheses: F : RHFamilyData; C : DownwardProviders F.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound]
+
+CAPSTONE_RECORD AXG-05
+Declaration: Secondgen.Admission.OddURH.CenteredDivisor.readout
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDivisor.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDivisor.lean
+Role: Constructs AxisReadout from the exact centered divisor.
+Material hypotheses: CenteredDivisor, growing anchors, integrability and exact gap.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound]
+
+CAPSTONE_RECORD AXG-06
+Declaration: Secondgen.Admission.OddURH.movingReadout
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReadout.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReadout.lean
+Role: Constructs full-minus-critical AxisReadout from PLSI data.
+Material hypotheses: GlobalPLSIAdapter, growing anchors, one ResolventDecomposition per anchor.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound]
+
+CAPSTONE_RECORD AXG-07
+Declaration: Secondgen.Admission.OddURH.testIntegral_le
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCompactTest.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCompactTest.lean
+Role: Compact-test integral is at most the critical resolvent.
+Material hypotheses: The decomposition at the fixed odd anchor.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound]
+
+CAPSTONE_RECORD AXG-08
+Declaration: Secondgen.Admission.OddURH.testIntegral_tendsto
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCompactTest.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCompactTest.lean
+Role: Compact-test integrals converge to the critical resolvent.
+Material hypotheses: The decomposition at the fixed odd anchor; no uniformity across anchors.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound]
+
+CAPSTONE_RECORD AXG-09
+Declaration: Secondgen.Admission.OddURH.fromAHVRPNT
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrimeTest.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrimeTest.lean
+Role: Constructs OddReconstruction from existing family reconstruction.
+Material hypotheses: GlobalPLSIAdapter, PrincipalAHVR, PrincipalAHVRPNT, AHVRPNTFamilyExtension and odd-anchor decompositions.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound]
+
+CAPSTONE_RECORD AXG-10
+Declaration: Secondgen.Admission.OddURH.OddReconstruction.iff_prime
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrimeTest.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrimeTest.lean
+Role: Object line law iff one compact-test prime bound at unbounded anchors.
+Material hypotheses: Actual OddReconstruction for the same marked predicate.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound]
+
+CAPSTONE_RECORD AXG-11
+Declaration: Secondgen.Admission.OddURH.canonical_iff_prime
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrimeClosure.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrimeClosure.lean
+Role: Canonical URH iff Grand and motivic PrimeTests.
+Material hypotheses: DownwardProviders and an OddReconstruction in each remaining sector.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound]
+
+CAPSTONE_RECORD AXG-12
+Declaration: Secondgen.Admission.OddURH.odd_log_derivative_tendsto
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSeriesTail.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSeriesTail.lean
+Role: Odd-anchor-scaled normalized Dirichlet logarithmic derivative tends to zero.
+Material hypotheses: LSeriesSummable g at one point; g 1 = 1.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound]
+
+CAPSTONE_RECORD AXG-13
+Declaration: Secondgen.Admission.OddURH.Factorization.approx
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHNormalization.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHNormalization.lean
+Role: B_j times fullResolvent minus factorTerm tends to zero.
+Material hypotheses: Normalized Factorization and odd-anchor ResolventDecomposition.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound]
+
+CAPSTONE_RECORD AXG-14
+Declaration: Secondgen.Admission.OddURH.FactorBound.prime
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFactorTest.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFactorTest.lean
+Role: Strict-slack factor estimate implies threshold-one full-resolvent prime estimate.
+Material hypotheses: Factorization, decompositions and FactorBound with a fixed c<1.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound]
+
+CAPSTONE_RECORD AXG-15
+Declaration: Secondgen.Admission.OddURH.OddReconstruction.iff_factor
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFactorTest.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFactorTest.lean
+Role: Object line law iff FactorBound.
+Material hypotheses: Actual OddReconstruction and Factorization of its same datum.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound]
+
+CAPSTONE_RECORD AXG-16
+Declaration: Secondgen.Admission.OddURH.canonical_iff_factors
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHConditional.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHConditional.lean
+Role: Canonical URH iff Grand and motivic FactorTests.
+Material hypotheses: DownwardProviders, both reconstructions, and per-object factorizations.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound]
+
+CAPSTONE_RECORD AXG-17
+Declaration: Secondgen.Admission.OddURH.canonical_urh_of_ahvrpnt
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHConditional.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHConditional.lean
+Role: One Grand reconstruction and estimate imply canonical URH.
+Material hypotheses: DownwardProviders; motivic-to-Grand cover; Grand adapter/AHVRPNT extension/statistic identity/decompositions/factorizations and FactorBound.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound]
+
+CAPSTONE_RECORD AXG-18
+Declaration: Secondgen.Admission.OddURH.GammaExpansion.toFactorization
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHGamma.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHGamma.lean
+Role: Finite gamma expansion supplies the Factorization interface.
+Material hypotheses: GammaExpansion; entirety of the completion; odd-anchor decompositions. No gap limit is assumed.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound]
+
+CAPSTONE_RECORD AXG-19
+Declaration: Secondgen.Admission.OddURH.canonical_iff_gamma
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHGamma.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHGamma.lean
+Role: Canonical URH iff Grand gamma-factor prime comparisons.
+Material hypotheses: All gamma-route structural inputs in Section 11.3; no comparison is proved.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound]
+
+CAPSTONE_RECORD AXG-20
+Declaration: Secondgen.Admission.OddURH.selected_iff_grand_motivic
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean
+Role: Same Grand/motivic equivalence for selectedUniversal.
+Material hypotheses: DownwardProviders selectedFamilies; retained selected family data axiom.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound, TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA]
+
+CAPSTONE_RECORD AXG-21
+Declaration: Secondgen.Admission.OddURH.selected_iff_prime
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrimeClosure.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrimeClosure.lean
+Role: URH for selectedUniversal iff its two PrimeTests.
+Material hypotheses: DownwardProviders and both actual reconstructions; retained family data.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound, TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA]
+
+CAPSTONE_RECORD AXG-22
+Declaration: Secondgen.Admission.OddURH.selected_urh_of_odd_primes
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrimeClosure.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrimeClosure.lean
+Role: Two-sector finite prime estimates imply the exact selected URH.
+Material hypotheses: DownwardProviders, both reconstructions, equality with the Grand primeStatistic, and both prime estimates.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound, TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA]
+
+CAPSTONE_RECORD AXG-23
+Declaration: Secondgen.Admission.OddURH.selected_urh_iff_factors
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHConditional.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHConditional.lean
+Role: Selected URH iff two-sector FactorTests.
+Material hypotheses: DownwardProviders, both reconstructions and both factorization families.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound, TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA]
+
+CAPSTONE_RECORD AXG-24
+Declaration: Secondgen.Admission.OddURH.selected_urh_of_factors
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHConditional.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHConditional.lean
+Role: Two-sector factor estimates imply selected URH.
+Material hypotheses: Previous structures plus Grand statistic identification and both factor estimates.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound, TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA]
+
+CAPSTONE_RECORD AXG-25
+Declaration: Secondgen.Admission.OddURH.selected_urh_of_ahvrpnt
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHConditional.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHConditional.lean
+Role: One-family AHVRPNT factor criterion implies selected URH.
+Material hypotheses: Same hypotheses as canonical_urh_of_ahvrpnt at selectedFamilies.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound, TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA]
+
+CAPSTONE_RECORD AXG-26
+Declaration: Secondgen.Admission.OddURH.selected_urh_iff_gamma
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHGamma.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHGamma.lean
+Role: Exact selected URH iff explicit Grand gamma-factor prime comparisons.
+Material hypotheses: DownwardProviders, motivic-to-Grand cover, Grand adapter, principal inputs, AHVRPNT extension, statistic identity, decompositions, and GammaExpansion.
+Evidence: CV-02 final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound, TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA]
+
+CAPSTONE_RECORD AXG-27
+Declaration: Secondgen.Admission.OddURH.log_derivative_real_tendsto
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSeriesTail.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSeriesTail.lean
+Role: Real-argument-scaled normalized Dirichlet logarithmic derivative tends to zero.
+Material hypotheses: LSeriesSummable g at one point; g 1 = 1. This extra name is printed in the dependency build, outside the final 26 capstone reports.
+Evidence: CV-02 dependency report, not a final capstone report
+Printed dependencies: [propext, Classical.choice, Quot.sound]
+
+13. DIRECT INDEX: CURRENT DEFINITIONS AND IMPORTED COUNTERPARTS
+---------------------------------------------------------------
+
+These source rows identify contracts and imported counterparts. A row
+without an individual final-capstone report is not assigned that report.
+
+CURRENT_SOURCE_RECORD DG-01
+Declarations:
+  Secondgen.Admission.OddURH.canonicalData
+  Secondgen.Admission.OddURH.canonicalFamily
+  Secondgen.Admission.OddURH.DownwardProviders
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean
+Role: Literal Dedekind override, fixed tagged carrier and three explicit downward contracts.
+Evidence: S363 / successful CV-02 import graph; no separate final-capstone axiom report is asserted for these rows.
+
+CURRENT_SOURCE_RECORD DG-02
+Declarations:
+  Secondgen.Admission.OddURH.CenteredDivisor
+  Secondgen.Admission.OddURH.CenteredDivisor.real_atom
+  Secondgen.Admission.OddURH.CenteredDivisor.atom
+  Secondgen.Admission.OddURH.CenteredDivisor.support
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDivisor.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDivisor.lean
+Role: Exact integer multiplicities, reflection and both directions of zero readout; support is retained.
+Evidence: S363 / successful CV-02 import graph; no separate final-capstone axiom report is asserted for these rows.
+
+CURRENT_SOURCE_RECORD DG-03
+Declarations:
+  Secondgen.Admission.OddURH.divisorOfPLSI
+  Secondgen.Admission.OddURH.oddAnchor
+  Secondgen.Admission.OddURH.oddAnchor_grows
+  Secondgen.Admission.OddURH.plsi_iff_odd_cutoffs
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReadout.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReadout.lean
+Role: PLSI conversion, the anchors 5/2+2j, growth and the threshold-one cutoff specialization.
+Evidence: S363 / successful CV-02 import graph; no separate final-capstone axiom report is asserted for these rows.
+
+CURRENT_SOURCE_RECORD DG-04
+Declarations:
+  Secondgen.Admission.OddURH.taper
+  Secondgen.Admission.OddURH.oddTest
+  Secondgen.Admission.OddURH.oddTest_bounds
+  Secondgen.Admission.OddURH.oddTest_tendsto
+  Secondgen.Admission.OddURH.testIntegral
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCompactTest.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCompactTest.lean
+Role: Explicit compactly supported nonnegative resolvent minorants and their integrals.
+Evidence: S363 / successful CV-02 import graph; no separate final-capstone axiom report is asserted for these rows.
+
+CURRENT_SOURCE_RECORD DG-05
+Declarations:
+  Secondgen.Admission.OddURH.OddReconstruction
+  Secondgen.Admission.OddURH.PrimeBound
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrimeTest.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrimeTest.lean
+Role: Countable test reconstruction and the order: unbounded j, one N, unbounded X.
+Evidence: S363 / successful CV-02 import graph; no separate final-capstone axiom report is asserted for these rows.
+
+CURRENT_SOURCE_RECORD DG-06
+Declarations:
+  Secondgen.Admission.OddURH.PrimeTests
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrimeClosure.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrimeClosure.lean
+Role: Per-object PrimeBound for a supplied reconstruction.
+Evidence: S363 / successful CV-02 import graph; no separate final-capstone axiom report is asserted for these rows.
+
+CURRENT_SOURCE_RECORD DG-07
+Declarations:
+  Secondgen.Admission.OddURH.Factorization
+  Secondgen.Admission.OddURH.factorTerm
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHNormalization.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHNormalization.lean
+Role: One normalized series and eventual local factorization; real logarithmic derivative of its factor.
+Evidence: S363 / successful CV-02 import graph; no separate final-capstone axiom report is asserted for these rows.
+
+CURRENT_SOURCE_RECORD DG-08
+Declarations:
+  Secondgen.Admission.OddURH.FactorBound
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFactorTest.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFactorTest.lean
+Role: One objectwise c<1 before the unbounded anchor set; one N before unbounded X.
+Evidence: S363 / successful CV-02 import graph; no separate final-capstone axiom report is asserted for these rows.
+
+CURRENT_SOURCE_RECORD DG-09
+Declarations:
+  Secondgen.Admission.OddURH.FactorTests
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHConditional.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHConditional.lean
+Role: Per-object completion-factor comparisons.
+Evidence: S363 / successful CV-02 import graph; no separate final-capstone axiom report is asserted for these rows.
+
+CURRENT_SOURCE_RECORD DG-10
+Declarations:
+  Secondgen.Admission.OddURH.GammaData
+  Secondgen.Admission.OddURH.GammaData.factor
+  Secondgen.Admission.OddURH.GammaExpansion
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHGamma.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHGamma.lean
+Role: Fixed finite polynomial/exponential/real-gamma data and actual right-half-plane normalized series identity.
+Evidence: S363 / successful CV-02 import graph; no separate final-capstone axiom report is asserted for these rows.
+
+CURRENT_SOURCE_RECORD DG-11
+Declarations:
+  Secondgen.Admission.OddURH.AxisReadout.of_cutoffs
+  Secondgen.Admission.OddURH.AxisReadout.iff_cutoffs
+  Secondgen.Admission.OddURH.AxisReadout.iff_cutoffs_error
+  Secondgen.Admission.OddURH.AxisReadout.eventual_scaled_excess
+  Secondgen.Admission.OddURH.AxisReadout.iff_cutoffs_scaled
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCutoff.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCutoff.lean
+Role: Exact threshold-one cutoff, same-anchor tolerance and reciprocal-anchor error refinements. Imported by the passed target; not separately listed in its final 26 reports.
+Evidence: S363 / successful CV-02 import graph; no separate final-capstone axiom report is asserted for these rows.
+
+14. CURRENT MATCHING NATIVE RECEIPT
+----------------------------------
+
+CV-02
+
+  Request: dai-anchors-clfifth-363f9342db-e01
+  Repository: randogelist/attack-on-stokes
+  Source commit: 363f9342dbaf525e3474895eec5c5d050a1ec0d9
+  Package: OZDI_asym
+  Target:
+    +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHGamma:leanArts
+
+  Worker: leaner-e-01
+  Runner: Leaner
+  Slot: 01
+  Run: 50537265077
+  Attempt: 1
+  Controller commit: 502e1899513aa0ec1ed9beda7f05ae60e276aa11
+
+  Immutable request:
+    https://github.com/randogelist/test/blob/502e1899513aa0ec1ed9beda7f05ae60e276aa11/requests/dai-anchors-clfifth-363f9342db-e01.json
+
+  Completed worker job:
+    https://github.com/randogelist/test/actions/runs/50537265077/job/155936932796
+
+  Observed actual build:
+    Built OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHSeriesTail (11s)
+    Built OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHNormalization (4.2s)
+    Built OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHFactorTest (3.9s)
+    Built OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHConditional (3.0s)
+    Built OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHGamma (4.5s)
+
+  Result: FINISHED, phase build, exit_code 0.
+  Completion: 19 December 2026, 21:43:30 Europe/Berlin.
+  Exact log timestamp: 2026-12-19T20:43:30.183246+00:00.
+
+  Final capstone reports:
+    26 distinct declarations;
+    19 with exactly propext, Classical.choice, Quot.sound;
+    7 selected-family declarations additionally using
+      TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA.
+
+  Entire-job reports:
+    55 printed reports with repeats;
+    27 distinct declarations;
+    20 standard-three and 7 with the family-data axiom.
+    The extra distinct name is log_derivative_real_tendsto.
+    No sorryAx appears in these printed lists.
+
+  The log's 9838 jobs is a build-graph count, not a count of freshly
+  compiled modules. The request, source, target and native receipt match.
+
+  Scope:
+    This is native work-pass and printed-dependency evidence for the
+    exact source above. It is not independent certification of every
+    upstream source, database admission, a published theorem binary,
+    an actual provider construction, or a proof of URH.
+
+  Observation:
+    The newly supplied completed job was read once. Extraction used the
+    retained response; no CI polling, worker submission, retry, local
+    Lean/Lake/kernel execution, or hashing was performed for this update.
+
+  The later guide commit 0ed860895bf8f90d58c85645a02dd1a92c00ea51 is a
+  documentation source. It is not substituted for the compiled source.
+
+15. FINAL CURRENT INVENTORY
+---------------------------
+
+  Earlier N31 endpoint rows preserved at their own source: 31.
+  Current final capstone reports indexed: 26.
+  Additional current dependency report indexed: 1.
+  The current 27 names are unique within CV-02; New.grh also occurs in
+  the earlier N31, so the two index sizes must not be added as disjoint.
+
+  Baseline source groups retained: 30, containing 100 distinct names.
+  Current definition/import groups added: 11, containing 31 names.
+  Paper derivations retained: 5, with exact native-counterpart status.
+  Active supplier WX_RECORD entries: 7.
+  Gamma alternative supplier profile: 9, outside the active count.
+
+  Conditional selected-family capstones: matching native work pass.
+  Actual selected supplier instantiation: open.
+  A-Tierability-ready declaration for URH: not issued.
+
+Remaining WX endpoints: 7
+
