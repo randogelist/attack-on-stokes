@@ -1,0 +1,13 @@
+name = "OZDIFixedPairRecovery"
+version = "0.1.0"
+defaultTargets = ["OZDIFixedPairRecovery"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "OZDIFixedPairRecovery"
+roots = []
+globs = ["OZDI_FIXED_PAIR_RECOVERY.main", "OZDI_FIXED_PAIR_RECOVERY.Spine.+"]
