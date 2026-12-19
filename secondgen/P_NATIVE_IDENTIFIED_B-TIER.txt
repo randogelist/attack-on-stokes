@@ -6,6 +6,29 @@ Target: P_NATIVE_IDENTIFIED
 Parent architecture: P_NATIVE_IDENTIFIED -> P_FUNCTIONAL_MANGOLDT_AHVR_COHERENCE -> EFSC
 Status: active B-Tier; no A-Tier claim
 
+## Cofinal multiplication of relations under CX_BR, 2026-12-19 UTC
+
+Source c7378f1fcb152cd03f944bf705ea9594fd77fa1a passed
++PreLean.Spine.Admission.PAHVRPNT:leanArts on leaner-e-01.
+Request secondgen-pahvrpnt-c7378f1fcb-e01 at scheduler commit b4f285a438574f5ca111421fac66267c8a245c71
+https://github.com/randogelist/test/actions/runs/50420885637/job/155570714666
+
+For p(Z) = 0, the product A p scales the P-functional, all-integer
+transform, prime-power coefficients, spectral response and binomial
+response by A(Z). The finite response has both product-rule terms.
+Its quotient by the original finite response tends to A(Z) when
+the evaluated gradient of p is nonzero.
+
+CX_BR supplies cofinally many common nonvanishing multipliers for
+bounded-degree offsets. With A = X_(k,0), the difference in the
+transform or a fixed binomial response, multiplied by 4^k, tends
+to one eighth of the original response.
+
+Under CX_BR the finite inequality is equivalent to finite rational
+dimension of the span of all relation responses at arbitrarily late
+common stages. Both the Ball–Rivoal input and the resulting rank
+condition remain unproved here.
+
 ## Cofinal finite inequalities under CX_BR, 2026-12-19 UTC
 
 Source e65965e159894200dd2d9bc58d95bc02a6a422ea passed

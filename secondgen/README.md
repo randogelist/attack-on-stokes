@@ -221,11 +221,11 @@ uses the pinned [AHVRPNT prime-power moments](../LeanCutout/AHVRPNT/03d04eadf1a3
 for the character of conductor one. The original shifted zeta tangent and the
 new prime-power moment tangent have different weights.
 
-[Source `e65965e159`](https://github.com/randogelist/attack-on-stokes/commit/e65965e159894200dd2d9bc58d95bc02a6a422ea)
-passed the native work check on `leaner-e-01` on 2026-12-19 at 00:42 UTC.
-[Request `secondgen-pahvrpnt-e65965e159-e01`](https://github.com/randogelist/test/blob/04dd5efe52bb7bbfbe4ad8147496b00a0b67170c/requests/secondgen-pahvrpnt-e65965e159-e01.json)
+[Source `c7378f1fcb`](https://github.com/randogelist/attack-on-stokes/commit/c7378f1fcb152cd03f944bf705ea9594fd77fa1a)
+passed the native work check on `leaner-e-01` on 2026-12-19 at 00:51 UTC.
+[Request `secondgen-pahvrpnt-c7378f1fcb-e01`](https://github.com/randogelist/test/blob/b4f285a438574f5ca111421fac66267c8a245c71/requests/secondgen-pahvrpnt-c7378f1fcb-e01.json)
 built `secondgen` target `+PreLean.Spine.Admission.PAHVRPNT:leanArts`
-with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50419717025/job/155566805567).
+with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50420885637/job/155570714666).
 The receipt covers this target at that revision.
 
 Write $g_{k,m}=(\partial_{k,m}p)(Z)$ and keep the GP indexing $N=n+1$ from
@@ -369,6 +369,65 @@ fit in a finite-dimensional rational space containing 1. Choosing an odd
 value outside that space [rules out cancellation](PreLean/Spine/Admission/PAHVRBR.lean).
 The old coordinates can include derivatives. The new value occurs only
 linearly, so the argument leaves transcendence and full OZDI open.
+
+### Cofinal multiplication of relations
+
+Use the same $I,d$ and write $A=aX_{k,0}+Q$. Under CX_BR there are
+[arbitrarily late choices of $k$](PreLean/Spine/Admission/PAHVRBRTransition.lean)
+for which $A(Z)\ne0$ simultaneously for all the allowed $a,Q$.
+Multiplication by $A$ preserves and reflects $p(Z)=0$. For each fixed
+$A,p$, the two finite tests agree for all sufficiently large $N$.
+
+For a relation $p$ the product rule on
+[each polynomial's own variables](PreLean/Spine/Admission/PAHVRProductSupport.lean)
+gives the exact identity $\mathfrak P_{Ap}(h)=A(Z)\mathfrak P_p(h)$ for
+every direction $h$. In particular,
+
+$$
+\begin{aligned}
+\mathcal P_{Ap}(z)&=A(Z)\mathcal P_p(z), & b_m(Ap)&=A(Z)b_m(p),\\
+M_{Ap}(s)&=A(Z)M_p(s), & B_{Ap}(N)&=A(Z)B_p(N).
+\end{aligned}
+$$
+
+Here $\mathcal P$ denotes the all-integer transform on $|z|<1$.
+A nonzero factor preserves the first surviving prime power and the
+subexponential growth condition. The [finite response](PreLean/Spine/Admission/PAHVRBRPreservation.lean)
+retains both terms of the product rule even when $p(Z)=0$.
+
+$$
+\widehat B_{Ap}(N)=A(X_N)\widehat B_p(N)+p(X_N)\widehat B_A(N).
+$$
+
+For a fixed multiplier and a relation,
+$\widehat B_{Ap}(N)-A(Z)\widehat B_p(N)\to0$. If $\nabla p(Z)\ne0$,
+the quotient $\widehat B_{Ap}(N)/\widehat B_p(N)$ tends to $A(Z)$.
+
+With $A=X_{k,0}$ the [second Dirichlet term](PreLean/Spine/Admission/PAHVRBRLimit.lean)
+gives $4^k(\zeta(2k+3)-1)\to1/8$. Thus for a relation and fixed $N$,
+
+$$
+4^k\bigl(B_{X_{k,0}p}(N)-B_p(N)\bigr)\longrightarrow B_p(N)/8.
+$$
+
+The same limit holds for the transform at fixed $|z|<1$. Under CX_BR,
+if $B_p(N)\ne0$, the new responses can lie arbitrarily close to it
+while escaping any prescribed finite-dimensional rational subspace.
+The index $k$ can exceed any fixed lower bound.
+
+Let $V_N$ be the [rational span](PreLean/Spine/Admission/PAHVRBRResponseRank.lean)
+of $B_p(N)$ over all relations. Under CX_BR, a single nonzero response
+forces $V_N$ to be infinite-dimensional. A least-degree nonzero relation
+would give a nonzero response at every sufficiently large stage. Hence
+[the universal finite inequality](PreLean/Spine/Admission/PAHVRPNT.lean)
+is equivalent under CX_BR to finite dimension of $V_N$ at arbitrarily
+late stages **common to all relations**. The resulting target is
+
+$$
+\forall L\in\mathbb N,\quad\exists N\ge L,\quad \dim_{\mathbb Q}V_N<\infty.
+$$
+
+The dimension can depend on $N$. Establishing this condition remains open.
 
 ### Detection by shifts
 
