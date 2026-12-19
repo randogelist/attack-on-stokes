@@ -42,3 +42,8 @@ globs = ["OZDI_asym.FixedOdd", "OZDI_asym.FixedOdd.+"]
 name = "OZDIAsymFixedOrderZero"
 roots = []
 globs = ["OZDI_asym.FixedOrderZero", "OZDI_asym.FixedOrderZero.+"]
+
+[[lean_lib]]
+name = "OZDIAsymFixedOddSharp"
+roots = []
+globs = ["OZDI_asym.FixedOddSharp", "OZDI_asym.FixedOddSharp.+"]
