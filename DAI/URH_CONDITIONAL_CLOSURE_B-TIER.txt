@@ -4816,11 +4816,12 @@ Available composition:
   Direct cover, or heckeCoverOfCompletion G matchL on the actual selected family.
   DAI/URH_WX01_PRELEAN.md indexes the WX01 endpoints. selected_local_cover uses only the chosen completions. selected_hecke_cover derives matchL from gamma expansions and cofinal odd matches.
   WX01.log_cover uses finite logarithmic derivative comparisons. WX01.selected_log_cover separates translated primitive characters from the remaining selected cases.
-  WX01.selected_providers G liftL h2 h3 uses GammaLift with the odd test of BX-16. With the same G, BX-15 also gives an exact grid criterion without a fixed g for every zero of L.
+  WX01.selected_providers G liftL h2 h3 uses GammaLift with the odd test of BX-16.
+  Pre-Lean BX-15 in URHWXHeckeGridCheck. WX01.selected_grid_cover supplies h1 from (34.2) with G. WX01.selected_grid_iff_cover gives both directions. WX01.selected_approx_cover allows O(1/n) errors. WX01.selected_joint_iff shares the Hecke readings with WX-I02.
   Pre-Lean BX-16 in URHWXHeckeSamples and URHWXHeckeShared. WX01.selected_finite_cover G S uses (35.1) for each lift. WX01.selected_finite_local_cover uses (35.1) with local lifts and their one-way strip readout.
 Dependencies: RI-03, RI-04, BX-15, BX-16, J-01, J-27
 Remaining gap:
-  Identify actual Grand witnesses at the original points. The shared-adapter route needs G and lifts. The mixed route needs PrimitiveLogImages and a LogLift for every selected object with a zero outside the translated marks.
+  Identify actual Grand witnesses at the original points. Given G, supply lifts or prove the grid comparisons for each L and box with the list fixed before refinement. The mixed route needs PrimitiveLogImages and a LogLift for every selected object with a zero outside the translated marks.
 Evidence: DAI/URH_WX_NATIVE.md records URHWXHeckeScope at 9611fa3588 and URHWXHeckeLog at 0c3db3382b. No actual supplier is credited.
 
 WX_RECORD WX-I02

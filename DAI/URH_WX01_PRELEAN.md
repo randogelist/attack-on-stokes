@@ -3,7 +3,8 @@
 **WX-01 remains open for the selected family.** The original cover and
 the logarithmic derivative route have [revision-specific receipts](URH_WX_NATIVE.md).
 The [finite coefficient tests](#finite-coefficient-tests-for-wx-01-and-wx-02)
-passed the joint check at `ea608b24f7`.
+passed the joint check at `ea608b24f7`. The new [BX-15 grid tests](#grid-tests-for-wx-01)
+are uncompiled pre-Lean source.
 The [task](URH_WX_TASKS/WX-01_Hecke_to_Grand.txt) and
 [revision 5, §31](https://github.com/randogelist/attack-on-stokes/blob/6e0f87d96d5f6ff36fbdad0942490c03128d2d21/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4806-L4820)
 require the same type. Write `F` for
@@ -27,6 +28,8 @@ of this argument.
 | `selected_log_cover prim other` | Comparisons for [translated primitive characters](#twisted-characters-and-the-remaining-points) and for the selected objects with zeros outside those marks. |
 | `selected_finite_local_cover realize` | A chosen Grand datum, an entire centered function with one-way mark readout and a `FiniteGammaLift`. |
 | `selected_finite_cover G S` | The shared adapter and chosen lifts with finite coefficient tests at arbitrarily large indices. |
+| `selected_grid_cover G h` | A shared adapter and the fixed finite lists of (34.2) for each object and box. |
+| `selected_approx_cover G h` | The same test with certified errors in both source and target readings. |
 
 ## From a selected object to a witness
 
@@ -113,6 +116,81 @@ same $\rho$.
 `selected_root` passes the result as `h1` to
 [`selected_b_tier_root`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean#L52-L62),
 retaining `h2` through `h7`.
+
+## Grid tests for WX-01
+
+**Uncompiled pre-Lean for [BX-15, §34.1](https://github.com/randogelist/attack-on-stokes/blob/01c6b4e17731683d53d29dd08f742e92b56d219c/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L5210-L5267).**
+Fix $G$ and a selected Hecke object $L$. For each $k\ge3$, choose
+a finite set $A$ of selected Grand data **before** choosing the mesh.
+On the [WX-02 rectangles](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindBoxes.lean)
+$[1/k,1-1/k]\times[-k,k]$, divide both intervals into $n$ equal
+parts. For arbitrarily large $n$ require, simultaneously at all vertices $z$,
+
+$$
+\sqrt n\,|F.\mathrm{hecke.value}(L,z)|\le 1
+\quad\Longrightarrow\quad
+\exists g\in A,\quad \log(n+2)\,|(G.\mathrm{data}\ g).F(z-1/2)|\le 1.
+$$
+
+[URHWXHeckeGrid](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeGrid.lean)
+gives `selected_grid_iff_cover` and `selected_eventual_grid_iff_cover`.
+For sufficiently large $n$, the sentinel 1 in (34.2) exceeds the target
+cutoff, so the existential handles even an empty list. A recurring
+candidate vanishes at the original zero. `GrandValues.ofAdapter` uses
+both mark implications and cancels the shift to recover the same point.
+`selected_grid_dedekind_cover` composes with `WX02.GridMatches`.
+`selected_grid_providers` and `selected_grid_root` feed these two covers
+to the image and readout routes, respectively.
+
+**Which choices can be shared?**
+[URHWXHeckeGridScope](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeGridScope.lean)
+shows that a list fixed across every box works exactly when it covers
+every strip zero of $L$. `GammaLift.singleton_test` gives such a singleton.
+For $f(s)=e^{s-1/2}-1$ and $W_j(z)=z-2\pi i j$ in centered coordinates,
+the target at $s=1/2+2\pi i j$ must be $j$. Every box admits a finite
+list, while the full strip needs infinitely many labels. This is an
+abstract example. Allowing a different list on every refinement instead
+admits [false positives](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindGridScope.lean).
+
+**Approximate values.**
+[URHWXHeckeGridApprox](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeGridApprox.lean)
+uses `GridSamples` with eventual absolute error at most $C/n$ at all
+vertices. The constant and starting index may depend on the object and
+box. Exact values take $C=0$. For either weight $r=\sqrt n$ or
+$r=\log(n+2)$, eventually $r|x-y|\le1/2$ for reading $x$ and exact
+value $y$. Thus
+
+$$
+r|2y|\le1 \quad\Longrightarrow\quad r|x|\le1
+\quad\Longrightarrow\quad r|y/2|\le1.
+$$
+
+In the forward direction apply the exact test to half the source and
+twice the targets. In the converse swap the scalings. They preserve
+all zeros. Finiteness lets the error bounds hold together for the entire
+list. `selected_approx_iff_cover` works with any `GrandValues` whose
+centered functions identify exactly the Grand marks on the strip.
+
+**One Hecke table for both comparisons.**
+[URHWXHeckeGridJoint](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeGridJoint.lean)
+gives `selected_joint_iff`. For any finite requests of literal Dedekind
+and Hecke objects, choose a finite Hecke list containing the requested
+Hecke objects and a finite Grand list. On the same arbitrarily fine
+meshes test every requested Dedekind object against the Hecke list and
+**every** member of that list against the Grand list. Singleton requests
+recover the two covers separately. Conversely, pass to eventual tests
+and combine finitely many lists. `JointGrids.direct` first composes the
+exact covers because the target cutoff need not trigger the next source test.
+
+The import target
+[`OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXHeckeGridCheck`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeGridCheck.lean)
+includes all five grid modules. `selected_joint_of_finite` derives the
+joint tests from the BX-16 lifts and their extra product tests.
+`selected_joint_image` uses the same adapter for Grand reflection.
+`selected_joint_orders` instead uses WX-04 completions and the WX-05
+signed orders. Both still require the finite Hecke products and the
+Grand image bounds. The selected Grand realization and the unbounded
+grid comparisons remain open. No finite computation checks all boxes.
 
 ## Finite coefficient tests for WX-01 and WX-02
 
