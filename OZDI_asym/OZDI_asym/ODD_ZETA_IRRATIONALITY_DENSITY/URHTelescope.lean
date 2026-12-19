@@ -54,7 +54,7 @@ private theorem moment_step (k n : ℕ) :
 
 /-- Sum the consecutive increments of the (k + 1)-st power of the nodes. -/
 theorem moment_bound (k : ℕ) {a : ℝ}
-    (h : HasSum (fun n => (1 / ((n : ℝ) + 1) ^ 3) * node n ^ k) a) :
+    (h : HasSum (fun n : ℕ => (1 / ((n : ℝ) + 1) ^ 3) * node n ^ k) a) :
     a ≤ 2 / ((k : ℝ) + 1) := by
   refine le_of_tendsto' h.tendsto_sum_nat ?_
   intro N

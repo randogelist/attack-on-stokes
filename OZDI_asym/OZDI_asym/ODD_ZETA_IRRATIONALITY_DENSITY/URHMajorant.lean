@@ -21,7 +21,7 @@ theorem major_node_mem (n : ℕ) : node n ∈ Set.Icc (0 : ℝ) 1 := by
   exact (one_div_le_one_div_of_le zero_lt_one h).trans (by norm_num)
 
 private theorem sample_right (j : ℕ) : 1 < (3 + 2 * (j : ℂ)).re := by
-  simp <;> linarith [Nat.cast_nonneg (α := ℝ) j]
+  simp; linarith [Nat.cast_nonneg (α := ℝ) j]
 
 private theorem direct_samples (j : ℕ) :
     LSeriesHasSum 1 (3 + 2 * (j : ℂ)) (riemannZeta (3 + 2 * (j : ℂ))) :=
@@ -29,7 +29,7 @@ private theorem direct_samples (j : ℕ) :
 
 /-- Taking the norm does not lose any mass for the direct samples. -/
 theorem major_sum (k : ℕ) :
-    HasSum (fun n => (1 / ((n : ℝ) + 1) ^ 3) * node n ^ k) (major k) := by
+    HasSum (fun n : ℕ => (1 / ((n : ℝ) + 1) ^ 3) * node n ^ k) (major k) := by
   let t (n : ℕ) : ℝ := (1 / ((n : ℝ) + 1) ^ 3) * node n ^ k
   let d := delta (fun j => riemannZeta (3 + 2 * (j : ℂ))) k
   have hc : HasSum (fun n => (t n : ℂ)) d := by
@@ -58,7 +58,7 @@ theorem major_antitone : Antitone major := by
 
 theorem major_control : Control (fun j => riemannZeta (3 + 2 * (j : ℂ))) 1 := by
   intro x hx hx'
-  have hs : 1 < (3 - 2 * (x : ℂ)).re := by simp <;> linarith
+  have hs : 1 < (3 - 2 * (x : ℂ)).re := by simp; linarith
   exact (interpolate (f := fun j => riemannZeta (3 + 2 * (j : ℂ)))
     hx direct_samples (LSeriesHasSum_one hs)).summable.norm
 
