@@ -48,15 +48,6 @@ theorem mul (hf : Transports σ f f') (hg : Transports σ g g') :
       iteratedDeriv_mul (n := n) hf.2.1.contDiffAt hg.2.1.contDiffAt]
   simp only [map_sum, map_mul, map_natCast, hf.2.2, hg.2.2]
 
-theorem pow (hf : Transports σ f f') (n : ℕ) : Transports σ (f ^ n) (f' ^ n) := by
-  induction n with
-  | zero =>
-    rw [pow_zero, pow_zero]
-    simpa only [map_one] using const σ 1
-  | succ n ih =>
-    rw [pow_succ, pow_succ]
-    exact ih.mul hf
-
 theorem comp_neg (hf : Transports σ f f') :
     Transports σ (fun z => f (-z)) (fun z => f' (-z)) := by
   have hn : AnalyticAt ℂ (fun z : ℂ => -z) 0 := analyticAt_id.neg

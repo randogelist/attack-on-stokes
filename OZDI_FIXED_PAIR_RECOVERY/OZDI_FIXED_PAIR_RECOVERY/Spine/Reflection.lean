@@ -22,20 +22,22 @@ namespace OZDI.FixedPair
 local notation "πc" => (Real.pi : ℂ)
 
 private theorem gamma_polynomial (n : ℕ) :
-    ∃ Q : Polynomial ℂ, Q.eval 0 ≠ 0 ∧ ∀ z : ℂ, z.re < 1 →
+    ∃ Q : Polynomial ℂ, Q.eval 0 ≠ 0 ∧ (∀ σ : ℂ ≃+* ℂ, Q.map σ.toRingHom = Q) ∧ ∀ z : ℂ, z.re < 1 →
       Complex.Gamma ((n : ℂ) + 1 - z) = Q.eval z * Complex.Gamma (1 - z) := by
   induction n with
   | zero =>
-    refine ⟨1, by simp, ?_⟩
+    refine ⟨1, by simp, by intro σ; simp, ?_⟩
     intro z _
     simp
   | succ n ih =>
-    obtain ⟨Q, hQ, hΓ⟩ := ih
-    refine ⟨(C ((n : ℂ) + 1) - X) * Q, ?_, ?_⟩
+    obtain ⟨Q, hQ, hfix, hΓ⟩ := ih
+    refine ⟨(C ((n : ℂ) + 1) - X) * Q, ?_, ?_, ?_⟩
     · rw [eval_mul, eval_sub, eval_C, eval_X, sub_zero]
       refine mul_ne_zero ?_ hQ
       rw [← Nat.cast_add_one]
       exact Nat.cast_ne_zero.mpr (Nat.succ_ne_zero n)
+    · intro σ
+      simp [hfix σ]
     · intro z hz
       have hn : (n : ℂ) + 1 - z ≠ 0 := by
         intro he
@@ -47,21 +49,42 @@ private theorem gamma_polynomial (n : ℕ) :
         Complex.Gamma_add_one _ hn, hΓ z hz, eval_mul, eval_sub, eval_C, eval_X,
         mul_assoc]
 
-theorem reflection_shape_at_zero (k : ℕ) (hk : 0 < k) :
-    ∃ P : Polynomial ℂ, P.eval 0 ≠ 0 ∧ ∀ᶠ z : ℂ in 𝓝 (0 : ℂ),
+theorem reflection_shape_fixed (k : ℕ) (hk : 0 < k) :
+    ∃ P : Polynomial ℂ, P.eval 0 ≠ 0 ∧
+      (∀ σ : ℂ ≃+* ℂ, σ (πc^2) = πc^2 →
+        ∀ z : ℂ, (P.map σ.toRingHom).eval z * Complex.sin (z / 2 * σ πc) =
+          P.eval z * Complex.sin (z / 2 * πc)) ∧ ∀ᶠ z : ℂ in 𝓝 (0 : ℂ),
       riemannZeta (-(2 * (k : ℂ)) + z) =
         P.eval z * (2 * πc) ^ z * Complex.Gamma (1 - z) *
           Complex.sin (z / 2 * πc) * riemannZeta (2 * (k : ℂ) + 1 - z) := by
-  obtain ⟨Q, hQ, hΓ⟩ := gamma_polynomial (2 * k)
+  obtain ⟨Q, hQ, hfix, hΓ⟩ := gamma_polynomial (2 * k)
   let c : ℂ := 2 * (2 * πc) ^ (-(2 * (k : ℂ) + 1)) * (-1 : ℂ) ^ k
   have hbase : 2 * πc ≠ 0 :=
     mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)
   have hc : c ≠ 0 := mul_ne_zero
     (mul_ne_zero (by norm_num) (Complex.cpow_ne_zero_iff.mpr (Or.inl hbase)))
     (pow_ne_zero _ (by norm_num))
-  refine ⟨C c * Q, ?_, ?_⟩
+  refine ⟨C c * Q, ?_, ?_, ?_⟩
   · rw [eval_mul, eval_C]
     exact mul_ne_zero hc hQ
+  · intro σ he z
+    have hc' : c = 2 * ((2 * πc) ^ (2*k+1 : ℕ))⁻¹ * (-1 : ℂ)^k := by
+      dsimp only [c]
+      rw [Complex.cpow_neg, ← Complex.cpow_natCast]
+      push_cast <;> rfl
+    have hsign : σ πc = πc ∨ σ πc = -πc := by
+      rw [map_pow] at he
+      exact sq_eq_sq_iff_eq_or_eq_neg.mp he
+    rw [Polynomial.map_mul, Polynomial.map_C, hfix σ, eval_mul, eval_C,
+      eval_mul, eval_C, hc']
+    change σ (2 * ((2 * πc) ^ (2*k+1 : ℕ))⁻¹ * (-1 : ℂ)^k) * _ * _ = _
+    rw [map_mul, map_mul, map_inv₀, map_pow, map_mul, map_ofNat, map_pow, map_neg, map_one]
+    rcases hsign with hs | hs
+    · rw [hs]
+    · have hpow : (2 * -πc) ^ (2*k+1 : ℕ) = -(2 * πc) ^ (2*k+1 : ℕ) := by
+        rw [mul_neg, pow_succ, pow_succ, pow_mul, neg_sq, ← pow_mul, mul_neg]
+      rw [hs, hpow, inv_neg, mul_neg (z / 2), Complex.sin_neg]
+      ring
   · have hn : ∀ᶠ z : ℂ in 𝓝 (0 : ℂ), z.re < 1 :=
       Complex.continuous_re.tendsto 0 (gt_mem_nhds (by simp))
     filter_upwards [hn] with z hz
@@ -96,6 +119,14 @@ theorem reflection_shape_at_zero (k : ℕ) (hk : 0 < k) :
       riemannZeta_one_sub hneg hone, htrig, hgamma, hpow, eval_mul, eval_C]
     dsimp only [c, s]
     ring
+
+theorem reflection_shape_at_zero (k : ℕ) (hk : 0 < k) :
+    ∃ P : Polynomial ℂ, P.eval 0 ≠ 0 ∧ ∀ᶠ z : ℂ in 𝓝 (0 : ℂ),
+      riemannZeta (-(2 * (k : ℂ)) + z) =
+        P.eval z * (2 * πc) ^ z * Complex.Gamma (1 - z) *
+          Complex.sin (z / 2 * πc) * riemannZeta (2 * (k : ℂ) + 1 - z) := by
+  obtain ⟨P,hP,_,h⟩ := reflection_shape_fixed k hk
+  exact ⟨P,hP,h⟩
 
 theorem reflection_shape (k : ℕ) (hk : 0 < k) :
     ∃ P : Polynomial ℂ, P ≠ 0 ∧ ∀ᶠ z : ℂ in 𝓝 (0 : ℂ),
