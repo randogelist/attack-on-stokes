@@ -6,6 +6,29 @@ Target: P_NATIVE_IDENTIFIED
 Parent architecture: P_NATIVE_IDENTIFIED -> P_FUNCTIONAL_MANGOLDT_AHVR_COHERENCE -> EFSC
 Status: active B-Tier; no A-Tier claim
 
+## Centered finite responses and local rank, 2026-12-19 UTC
+
+Source 48c2494206568650d877cffa71229e5e7102fdd8 passed
++PreLean.Spine.Admission.PAHVRPNT:leanArts on leaner-e-01.
+Request secondgen-pahvrpnt-48c2494206-e01 at scheduler commit 863722bc6979fb5e2a73e573094bf8c870cf4679
+https://github.com/randogelist/test/actions/runs/50422285090/job/155575350601
+
+For each rational polynomial p and all k at least N, use the centered
+multiplier A_k = 8 * 4^k * (X_(k,0) - 1) - 1. Its finite response on
+A_k p equals log(2) p(Z) (5/4)^N up to an absolute error tending to
+zero uniformly in k. The recovery formula and the diagonal threshold
+test hold without CX_BR.
+
+Under CX_BR, for any prescribed sequence of finite-dimensional
+rational subspaces, one increasing index sequence works for every
+polynomial and its centered values avoid the corresponding spaces.
+Finite local rank at arbitrarily late stages for each relation
+separately is equivalent to the diagonal threshold test, even in
+arbitrarily small positive windows.
+
+CX_BR is an explicit hypothesis. The universal threshold estimate
+and joint algebraic independence remain open.
+
 ## Cofinal multiplication of relations under CX_BR, 2026-12-19 UTC
 
 Source c7378f1fcb152cd03f944bf705ea9594fd77fa1a passed

@@ -221,11 +221,11 @@ uses the pinned [AHVRPNT prime-power moments](../LeanCutout/AHVRPNT/03d04eadf1a3
 for the character of conductor one. The original shifted zeta tangent and the
 new prime-power moment tangent have different weights.
 
-[Source `c7378f1fcb`](https://github.com/randogelist/attack-on-stokes/commit/c7378f1fcb152cd03f944bf705ea9594fd77fa1a)
-passed the native work check on `leaner-e-01` on 2026-12-19 at 00:51 UTC.
-[Request `secondgen-pahvrpnt-c7378f1fcb-e01`](https://github.com/randogelist/test/blob/b4f285a438574f5ca111421fac66267c8a245c71/requests/secondgen-pahvrpnt-c7378f1fcb-e01.json)
+[Source `48c2494206`](https://github.com/randogelist/attack-on-stokes/commit/48c2494206568650d877cffa71229e5e7102fdd8)
+passed the native work check on `leaner-e-01` on 2026-12-19 at 01:03 UTC.
+[Request `secondgen-pahvrpnt-48c2494206-e01`](https://github.com/randogelist/test/blob/863722bc6979fb5e2a73e573094bf8c870cf4679/requests/secondgen-pahvrpnt-48c2494206-e01.json)
 built `secondgen` target `+PreLean.Spine.Admission.PAHVRPNT:leanArts`
-with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50420885637/job/155570714666).
+with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50422285090/job/155575350601).
 The receipt covers this target at that revision.
 
 Write $g_{k,m}=(\partial_{k,m}p)(Z)$ and keep the GP indexing $N=n+1$ from
@@ -428,6 +428,65 @@ $$
 $$
 
 The dimension can depend on $N$. Establishing this condition remains open.
+
+### Recovering a polynomial value from finite binomial responses
+
+For $k\ge N$ let $A_k=8\cdot4^k(X_{k,0}-1)-1$. Use the same input $X_N$
+and arithmetic cutoff $N$ in the following [finite responses](PreLean/Spine/Admission/PAHVRBRCentered.lean).
+
+$$
+D_{p,k}(N)=\widehat B_{A_kp}(N)
+=8\cdot4^k\left(\widehat B_{X_{k,0}p}(N)-\widehat B_p(N)\right)-\widehat B_p(N).
+$$
+
+For **every fixed rational polynomial** the
+[recovery identity](PreLean/Spine/Admission/PAHVRBRDiagonal.lean) is
+
+$$
+\boxed{D_{p,k}(N)=(\log 2)\,p(Z)\,(5/4)^N+o(1).}
+$$
+
+[`brRead_diagonal_uniform`](PreLean/Spine/Admission/PAHVRBRDiagonalTest.lean)
+proves that the absolute error tends to zero uniformly over all $k\ge N$. The proof
+uses the two terms in the finite product rule. In the first term the
+[centered jet](PreLean/Spine/Admission/PAHVRBRDiagonalJet.lean) cancels
+the Dirichlet contributions at 1 and 2, so $2^N A_k(X_N)\to0$.
+In the second term [the partial in the new coordinate](PreLean/Spine/Admission/PAHVRBRDiagonalRow.lean)
+keeps the contribution at 2, with $\Lambda(2)=\log 2$ and $1+2^{-2}=5/4$.
+For integers $m\ge3$, $2^N(4/m^2)^k\le(8/9)^N$ bounds the remaining
+powers in both estimates.
+
+For a relation, even one with zero gradient, $D_{p,k}(N)\to0$.
+Otherwise its norm grows at rate $(5/4)^N$. The
+[threshold theorem](PreLean/Spine/Admission/PAHVRBRDiagonalTest.lean)
+expresses joint algebraic independence as a condition on two finite responses.
+
+$$
+\forall p\ne0,\quad\forall L,\quad\exists N\ge L,\quad |D_{p,N}(N)|>1.
+$$
+
+One can also choose any $k\ge N$ separately at each successful stage.
+These statements use no Ball–Rivoal hypothesis. The stage threshold
+depends on $p$. One observation above 1 cannot certify a nonrelation.
+The formula uses exact sums. Subtracting nearly equal floating-point
+responses before multiplying by $4^k$ can amplify numerical errors.
+
+**What CX_BR adds.** Given any sequence of finite-dimensional rational
+spaces $W_N\subset\mathbb C$, [`CX_BR.centered_recovery`](PreLean/Spine/Admission/PAHVRBRDiagonalTest.lean)
+gives one strictly increasing sequence $k(N)$ for every polynomial.
+The multiplier values $A_{k(N)}(Z)$ tend to zero and
+avoid $W_N$ at every stage. In particular they are nonzero and the
+transition preserves and reflects the relation property.
+
+There is also a [local rank criterion](PreLean/Spine/Admission/PAHVRBRLocalRank.lean).
+For a relation $p$, keep only the exact responses $B_{X_{k,0}p}(N)$ with
+$k\ge K_N$ and $|B_{X_{k,0}p}(N)-B_p(N)|<\varepsilon_N$. Under CX_BR
+their rational span is finite-dimensional exactly when $B_p(N)=0$.
+The [centered threshold](PreLean/Spine/Admission/PAHVRPNT.lean) is thus
+equivalent to finite local dimension at arbitrarily late stages for
+each relation separately. The stages can depend on $p$, the starting
+indices $K_N$ are arbitrary and the positive radii can shrink as fast
+as desired.
 
 ### Detection by shifts
 
