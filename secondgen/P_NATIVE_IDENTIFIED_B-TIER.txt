@@ -6,6 +6,35 @@ Target: P_NATIVE_IDENTIFIED
 Parent architecture: P_NATIVE_IDENTIFIED -> P_FUNCTIONAL_MANGOLDT_AHVR_COHERENCE -> EFSC
 Status: active B-Tier; no A-Tier claim
 
+## Independent centered values and cofinal dependence of traces, 2026-12-19 UTC
+
+Source c1e05c8d25577baaad0604f955b6169f42022ede passed
++PreLean.Spine.Admission.PAHVRPNT:leanArts on leaner-e-01.
+Request secondgen-pahvrpnt-c1e05c8d25-e01 at scheduler commit 1e0e4b6db6c70373dce3fbb1fcbc773164f6e290
+https://github.com/randogelist/test/actions/runs/50423814889/job/155580433237
+
+The exact centered trace differs from its moving finite reading by
+a term tending to zero. On a transverse relation its leading term
+is determined by the third Dirichlet term and the first surviving
+prime power. These limits hold without CX_BR.
+
+Under CX_BR, given a sequence of positive tolerances, choose a single
+strictly increasing index sequence with rationally independent centered
+values. Every relation eventually has exact trace below the prescribed
+tolerances. For each transverse relation every sufficiently late trace
+value escapes the rational span of its predecessors.
+
+On this sequence the finite inequality is equivalent to cofinal
+membership in that span for every null trace. The return assertion
+and joint algebraic independence remain open. The proof assumes
+the qualitative Ball–Rivoal rank input CX_BR for existence of a
+schedule. Conversely such a schedule implies CX_BR.
+
+For any strictly increasing indices, the centered trace is absolutely
+summable exactly for relations. On a trace schedule the open target
+is equivalent to excluding an absolutely summable trace with a
+rationally independent tail.
+
 ## Centered finite responses and local rank, 2026-12-19 UTC
 
 Source 48c2494206568650d877cffa71229e5e7102fdd8 passed

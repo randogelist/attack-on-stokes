@@ -221,11 +221,11 @@ uses the pinned [AHVRPNT prime-power moments](../LeanCutout/AHVRPNT/03d04eadf1a3
 for the character of conductor one. The original shifted zeta tangent and the
 new prime-power moment tangent have different weights.
 
-[Source `48c2494206`](https://github.com/randogelist/attack-on-stokes/commit/48c2494206568650d877cffa71229e5e7102fdd8)
-passed the native work check on `leaner-e-01` on 2026-12-19 at 01:03 UTC.
-[Request `secondgen-pahvrpnt-48c2494206-e01`](https://github.com/randogelist/test/blob/863722bc6979fb5e2a73e573094bf8c870cf4679/requests/secondgen-pahvrpnt-48c2494206-e01.json)
+[Source `c1e05c8d25`](https://github.com/randogelist/attack-on-stokes/commit/c1e05c8d25577baaad0604f955b6169f42022ede)
+passed the native work check on `leaner-e-01` on 2026-12-19 at 01:16 UTC.
+[Request `secondgen-pahvrpnt-c1e05c8d25-e01`](https://github.com/randogelist/test/blob/1e0e4b6db6c70373dce3fbb1fcbc773164f6e290/requests/secondgen-pahvrpnt-c1e05c8d25-e01.json)
 built `secondgen` target `+PreLean.Spine.Admission.PAHVRPNT:leanArts`
-with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50422285090/job/155575350601).
+with [exit code 0 on attempt 1](https://github.com/randogelist/test/actions/runs/50423814889/job/155580433237).
 The receipt covers this target at that revision.
 
 Write $g_{k,m}=(\partial_{k,m}p)(Z)$ and keep the GP indexing $N=n+1$ from
@@ -487,6 +487,81 @@ equivalent to finite local dimension at arbitrarily late stages for
 each relation separately. The stages can depend on $p$, the starting
 indices $K_N$ are arbitrary and the positive radii can shrink as fast
 as desired.
+
+### Rational dependence along a single sequence of AHVRPNT responses
+
+Write $a_k=A_k(Z)$ and choose a strictly increasing sequence $k(N)$.
+Its [exact trace](PreLean/Spine/Admission/PAHVRBRExact.lean) is
+$T_p(N)=B_{A_{k(N)}p}(N)$. For every fixed $p$ the full prime-power
+sum and the finite sum satisfy
+
+$$
+T_p(N)-D_{p,k(N)}(N)\longrightarrow0,\qquad
+T_p(N)=(\log 2)\,p(Z)(5/4)^N+o(1).
+$$
+
+Thus $T_p(N)\to0$ exactly when $p(Z)=0$. These limits hold without CX_BR.
+For a relation, $T_p(N)=a_{k(N)} B_p(N)$ holds exactly. The
+[third Dirichlet term](PreLean/Spine/Admission/PAHVRBRThirdTerm.lean)
+gives $a_k/(4/9)^k\to8/27$. If $\nabla p(Z)\ne0$ and $q$ is the
+first surviving prime power, this yields
+
+$$
+\frac{T_p(N)}{(4/9)^{k(N)}(1+q^{-2})^N}
+\longrightarrow \frac{8}{27}b_q(p)\ne0.
+$$
+
+For every strictly increasing $k(N)$ the [geometric bound](PreLean/Spine/Admission/PAHVRBRSummable.lean)
+$|T_p(N)|\le (8/9)^N$ holds eventually on each relation. Consequently
+
+$$
+\sum_{N\ge0}|T_p(N)|<\infty\quad\Longleftrightarrow\quad p(Z)=0.
+$$
+
+**One choice for all polynomials.** Under CX_BR, prescribe any positive
+tolerances $\delta_N$ and finite-dimensional rational spaces $W_N$.
+[The selection theorem](PreLean/Spine/Admission/PAHVRBRTraceSchedule.lean)
+gives one strictly increasing $k(N)$ with the following properties.
+
+* The multipliers $a_{k(N)}$ are linearly independent over $\mathbb Q$,
+  and $a_{k(N)}\notin W_N$ at each stage.
+* Each relation eventually satisfies $|T_p(N)|<\delta_N$. The starting
+  stage may depend on $p$.
+* For every relation with nonzero gradient, each sufficiently late
+  $T_p(N)$ lies outside the rational span of **all** earlier $T_p(i)$.
+  In particular the sequence has a linearly independent tail.
+
+The [converse](PreLean/Spine/Admission/PAHVRBRSummable.lean) also holds.
+Existence of a sequence satisfying the conditions of `BRTraceSchedule`
+is equivalent to CX_BR, since all the independent $a_{k(N)}$ belong to
+the rational span of 1 and the odd zeta values.
+
+The construction enumerates nonzero polynomials. For each of the first
+$N$ polynomials with $B_p(N)\ne0$, include the ratios
+$a_{k(i)}B_p(i)/B_p(N)$ for $i<N$ in a
+[finite-dimensional rational span](PreLean/Spine/Admission/PAHVRBRHistory.lean).
+Include the earlier multipliers and $W_N$ as well. The
+[recursive choice](PreLean/Spine/Admission/PAHVRBRSelection.lean)
+escapes this span with $|a_{k(N)}|<\delta_N/2^N$. For fixed $p$,
+$B_p(N)/2^N\to0$, which gives the required tolerance.
+
+**Equivalent open target.** For such a choice, joint algebraic independence
+is equivalent to the [following assertion](PreLean/Spine/Admission/PAHVRBRReturn.lean)
+for every rational polynomial $p$.
+
+$$
+T_p(N)\to0\quad\Longrightarrow\quad
+T_p(N)\in\operatorname{span}_{\mathbb Q}\{T_p(i):i<N\}
+\quad\text{for arbitrarily large }N.
+$$
+
+If $\delta_N\to0$, the premise may instead be $|T_p(N)|<\delta_N$
+eventually. A least-degree nonzero relation would violate the conclusion.
+The equivalent [summability criterion](PreLean/Spine/Admission/PAHVRBRSummable.lean)
+asks whether this family contains **any absolutely summable trace with a
+rationally independent tail**. Excluding such a trace would prove OZDI.
+The construction is existential and uses exact responses. A vanishing
+absolute error for the finite sums does not transfer rational dependence.
 
 ### Detection by shifts
 
