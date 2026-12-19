@@ -164,5 +164,12 @@ globs = [
   "PreLean.Spine.Admission.PAHVRBRTraceSchedule",
   "PreLean.Spine.Admission.PAHVRBRReturn",
   "PreLean.Spine.Admission.PAHVRBRSummable",
+  "PreLean.Spine.Admission.PAHVRBRDifferenceJet",
+  "PreLean.Spine.Admission.PAHVRBRDifferenceRow",
+  "PreLean.Spine.Admission.PAHVRBRExpansion",
+  "PreLean.Spine.Admission.PAHVRBRRatio",
+  "PreLean.Spine.Admission.PAHVRBRDifference",
+  "PreLean.Spine.Admission.PAHVRBRAsymptotics",
+  "PreLean.Spine.Admission.PAHVRBRExamples",
   "PreLean.Spine.Admission.PAHVRPNT",
 ]

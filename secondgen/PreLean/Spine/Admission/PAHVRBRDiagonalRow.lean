@@ -37,7 +37,7 @@ theorem rowAtom_summable : Summable (fun n => ‖rowAtom n‖) := by
 def scaledTerm (k N n : ℕ) : ℂ :=
   rowAtom n * ((4 * point n : ℝ) : ℂ) ^ k * ((1 + point n : ℝ) : ℂ) ^ N
 
-private theorem scaled_row (k N : ℕ) :
+theorem scaled_row (k N : ℕ) :
     (4 : ℂ) ^ k * ahvrFiniteBinomial ahvrExplicitInput
       (MvPolynomial.X (k, 0) : Poly).vars (MvPolynomial.X (k, 0)) N =
       ∑ n ∈ Finset.range N, scaledTerm k N n := by

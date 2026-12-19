@@ -15,7 +15,7 @@ namespace Secondgen.Admission
 open Filter MvPolynomial
 open scoped Topology
 
-private theorem brRead_eval_limit (p : Poly) :
+theorem brRead_eval_limit (p : Poly) :
     Tendsto (fun N => aeval (ahvrExplicitInput N) p) atTop (𝓝 (evalP p)) := by
   apply tendsto_iff_norm_sub_tendsto_zero.mpr
   refine squeeze_zero (fun _ => norm_nonneg _) (fun N => ?_)
@@ -33,15 +33,15 @@ private theorem brRead_old_gradient (p : Poly) (k : ℕ → ℕ) (hk : ∀ᶠ N 
   rw [brCentered_eval, brRead]
   field_simp
 
-private theorem brRead_value_error (p : Poly) :
-    Tendsto (fun N => (aeval (ahvrExplicitInput N) p - evalP p) * (5 / 4 : ℂ) ^ N)
+theorem brRead_value_error (p : Poly) (a : ℂ) (ha : ‖a‖ ≤ 2) :
+    Tendsto (fun N => (aeval (ahvrExplicitInput N) p - evalP p) * a ^ N)
       atTop (𝓝 0) := by
   apply tendsto_zero_iff_norm_tendsto_zero.mpr
   refine squeeze_zero (fun _ => norm_nonneg _) (fun N => ?_)
     (ahvr_approx_eval ahvrExplicitInput_accuracy p)
   rw [norm_mul, norm_pow, mul_comm]
   exact mul_le_mul_of_nonneg_right
-    (pow_le_pow_left₀ (norm_nonneg _) (by norm_num [norm_div, Complex.norm_ofNat]) N)
+    (pow_le_pow_left₀ (norm_nonneg _) ha N)
     (norm_nonneg _)
 
 /-- The absolute error tends to zero for every fixed polynomial, including
@@ -51,7 +51,8 @@ theorem brRead_diagonal_error (p : Poly) (k : ℕ → ℕ) (hk : ∀ᶠ N in atT
       (Real.log 2 : ℂ) * evalP p * (5 / 4 : ℂ) ^ N) atTop (𝓝 0) := by
   have hrow := ((brRead_eval_limit p).mul (brDiagonalRow_limit k hk)).const_mul (8 : ℂ)
   have ht := ((brRead_old_gradient p k hk).add hrow).add
-    ((brRead_value_error p).const_mul (Real.log 2 : ℂ))
+    ((brRead_value_error p (5 / 4) (by norm_num [norm_div, Complex.norm_ofNat])).const_mul
+      (Real.log 2 : ℂ))
   simp only [mul_zero, add_zero] at ht
   refine ht.congr' ?_
   filter_upwards with N
