@@ -16,6 +16,7 @@ namespace Secondgen.Admission.OddURH
 
 variable {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
 
+omit [NeZero q] in
 theorem selfTerm_nonneg (k : ℕ) : 0 ≤ selfTerm χ k :=
   div_nonneg (tsum_nonneg fun _ => sq_nonneg _) (Real.sqrt_nonneg _)
 

@@ -25,14 +25,19 @@ theorem square_summable {f : ℕ → ℂ} (h : Summable f) :
   have hh := h.norm.mul_of_nonneg h.norm (fun _ => norm_nonneg _) (fun _ => norm_nonneg _)
   simpa only [Function.comp_def, pow_two] using hh.comp_injective diag_inj
 
-set_option maxHeartbeats 800000 in
+private theorem real_pairs {g : ℕ → ℝ} {a : ℝ} (h : HasSum g a) :
+    HasSum (fun p : ℕ × ℕ => g p.1 * g p.2) (a * a) := by
+  have hs : Summable (fun n => ‖g n‖) := h.summable.norm
+  exact h.mul h (summable_mul_of_summable_norm (f := g) (g := g) hs hs)
+
 private theorem all_pairs {f : ℕ → ℂ} {z : ℂ} (h : HasSum f z) :
     HasSum (fun p : ℕ × ℕ => (f p.1 * conj (f p.2)).re) (‖z‖ ^ 2) := by
-  have hc : HasSum (fun i => conj (f i)) (conj z) := Complex.hasSum_conj'.mpr h
-  have hp : HasSum (fun p : ℕ × ℕ => f p.1 * conj (f p.2)) (z * conj z) :=
-    h.mul hc (summable_mul_of_summable_norm h.summable.norm hc.summable.norm)
-  rw [Complex.mul_conj, Complex.normSq_eq_norm_sq] at hp
-  exact Complex.hasSum_re hp
+  rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]
+  have hr := real_pairs (Complex.hasSum_re h)
+  have hi := real_pairs (Complex.hasSum_im h)
+  refine (hr.add hi).congr_fun ?_
+  intro p
+  simp only [Complex.mul_re, Complex.conj_re, Complex.conj_im, mul_neg, sub_neg_eq_add]
 
 private def equalPair (f : ℕ → ℂ) (p : ℕ × ℕ) : ℝ :=
   if p.1 = p.2 then ‖f p.1‖ ^ 2 else 0
@@ -63,6 +68,7 @@ variable {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
 def weightedTwist (k n : ℕ) : ℂ :=
   (probability k n : ℂ) * ((↗χ * ↗μ) (n+1))
 
+omit [NeZero q] in
 theorem weightedTwist_le (k n : ℕ) : ‖weightedTwist χ k n‖ ≤ probability k n := by
   have hm : ‖(μ (n+1) : ℂ)‖ ≤ 1 := by
     norm_cast
