@@ -124,6 +124,5 @@ theorem brEstimate_error_limit (m : ℕ) :
   have ha := brBase_ne m
   have hb := brBase_ne (m + 1)
   field_simp
-  ring
 
 end Secondgen.Admission
