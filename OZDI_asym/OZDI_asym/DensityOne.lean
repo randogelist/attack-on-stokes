@@ -11,6 +11,12 @@ import OZDI_asym.DensityOne.SmallPrimes
 import OZDI_asym.DensityOne.MonoDegree
 import OZDI_asym.DensityOne.Assemble
 import OZDI_asym.DensityOne.QLeibniz
+import OZDI_asym.DensityOne.DegreeBound
+import OZDI_asym.DensityOne.ShellLoss
+import OZDI_asym.DensityOne.Detection
+import OZDI_asym.DensityOne.PrimeSamples
+import OZDI_asym.DensityOne.Lagrange
+import OZDI_asym.DensityOne.ReverseStep
 import OZDI_asym.DensityOne.Gap
 import OZDI_asym.DensityOne.Separation
 import OZDI_asym.DensityOne.HeightFree
@@ -20,8 +26,8 @@ import OZDI_asym.DensityOne.HeightFree
 
 Optional target +OZDI_asym.DensityOne:leanArts.
 See DAI/OZDI_Density_One.md, equations (1), (2), (9) and (10).
-The finite matrix estimates and growth of each shell's cost remain
-explicit hypotheses. The register records source-specific work results.
+The shell cost is proved. Finite coefficient detection is the input
+to the last reduction. See the register for native build evidence.
 -/
 
 noncomputable section
