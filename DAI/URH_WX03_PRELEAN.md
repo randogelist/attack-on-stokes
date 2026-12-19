@@ -12,7 +12,11 @@ The [WX-03 task](URH_WX_TASKS/WX-03_Finite_Hecke_Product.txt) and
 [WX-I03 in revision 4](https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4785-L4796)
 require the [same product](https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4852-L4854).
 The source references below were inspected at `7a24889`.
-No new Lean declaration or native result is claimed.
+The [PreLean guide](URH_WX03_PRELEAN_PREFIX.txt) maps this argument to
+five uncompiled modules. The [check module](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Check.lean)
+uses `mixedProduct` in both routes under `MixedSupply`. Section 3 goes
+beyond the source, which tests a specified field given its arithmetic
+data. No native result is claimed.
 
 ## 1. What must be constructed
 

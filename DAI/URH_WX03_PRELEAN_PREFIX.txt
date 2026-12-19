@@ -1,0 +1,94 @@
+URH   /   WX-03 and WX-I03   /   Finite Hecke PreLean prefix
+==============================================================
+
+Status     Prepared source only. Both rows remain OPEN.
+Source     OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
+Namespace  Secondgen.Admission.OddURH.WX03
+Paper      DAI/URH_WX03_PRELEAN.md
+Register   DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, revision 4
+
+Selected obligation
+-------------------
+
+Write H for TheEndOfRH.RHAxioms.selectedFamilies.finiteHecke.
+The same input occurs as h3 in R_READOUT and classField in R_IMAGE.
+
+  mixedProduct (h : MixedSupply H) :
+    FiniteHeckeDedekindProduct literalDedekindFamily H
+
+The remaining assumption is MixedSupply H. For each L : H.Object
+whose strip function is not already a literal Dedekind value, supply
+one of CyclicAt H L or TraceAt H L. The choice may depend on L.
+Each list, field and position of L is fixed before evaluating the
+product. An interior accumulation point of matches is sufficient for
+each strip identification. The selected values off the strip are unused.
+
+The existing literalProduct_iff_residual supplies the singleton cases
+and packages all seven fields. mixedProduct_value gives the literal
+reading for every d, including d outside the image of extension.
+mixed_zero_cover transfers a zero at the same point. No line law is
+an input to the product.
+
+Cyclic powers
+-------------
+
+URHWX03Local.lean   For m = e * (r * g), power j contributes 1 when
+e does not divide j. For j = e * k it contributes (1 - ζ^k T)⁻¹
+with ζ of order r. CyclicPrime.product regroups the surviving powers
+into g periods. euler_at uses uniqueness of the Euler product limit.
+
+URHWX03.lean   Give a CyclicSystem for an order m > 1, with the
+prime data and functions of the individual powers holomorphic away
+from 1. CyclicSystem.Realized takes separate Euler limits for the
+powers and the ideal zeta series of a single field. Supply them
+throughout Re s > 1, or at common cofinally many odd points if the
+total is a CharacterProduct. CyclicAt reserves position 1 for the
+actual L, even when two objects have the same strip function. Find
+a selected match for every other power at its own conductor. If this
+works for every residual L, selectedProduct is the direct constructor.
+Use ResidualCyclicPowers.mixed to pass the same input to either root.
+
+Mixed lists
+-----------
+
+URHWX03Trace.lean   For a proposed list and a fixed field K, give
+TraceList the common linear map from class functions to logarithmic
+Dirichlet coefficients. Supply the individual Euler logarithms, the
+field logarithm, the primitive continuations, the finite corrections
+and a good prime detecting each class. EulerLog.coeff_eq uses the
+principal log only far out on the real axis, where both series tend
+to zero. TraceList.continuation_iff tests two conditions.
+
+  1  The sum of the factor traces equals the field character.
+  2  Every finite correction is identically 1.
+
+correction_cases supplies the deletion alternative for products of
+1 - a q^(-s) with a ≠ 0 and q > 1. A nonempty product has a zero.
+TraceAt also requires a selected list containing L and the individual
+strip matches. The source leaves the identification of induced and
+permutation characters, the local coefficient formulas and existence
+of good primes to arithmetic input. The paper's reduction from
+arbitrary candidate fields to a finite subgroup search is outside
+this fixed-field criterion.
+
+Scope and checks
+----------------
+
+URHWX03Scope.lean   Even the weaker zero_readout in the record forces
+all strip zeros of one object into one fixed literal continuation.
+The zeros of sin(π/s) accumulate at 0. This gives a counterexample
+for the abstract StripLFamily signature while preserving both earlier
+covers. It makes no claim that this example occurs in H.
+
+URHWX03Check.lean   selected_root_with_wx03 inserts mixedProduct at
+h3 of selected_b_tier_root. selected_images_with_wxi03 uses it in
+selected_urh_of_images. Both keep every other input explicit. This
+module also exercises the trivial sector and total ramification.
+The existing package glob includes the following opt-in target.
+
+  +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX03Check:leanArts
+
+No elaboration, worker run or axiom report is claimed. The probes
+are source for a future check. RHAX00_FAMILY_DATA alone provides no
+identification of the selected objects or their companions. The exact
+general residual obligation remains ResidualProducts H.

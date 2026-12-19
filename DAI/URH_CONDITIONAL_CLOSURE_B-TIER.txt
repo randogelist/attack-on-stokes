@@ -884,6 +884,7 @@ Direct source index:
   F-07 (ExactFamilyCoverage.classField), F-08, F-12.
 Current gap:
   The arithmetic product/containment/zero-readout data have not been constructed in this active spine.
+  DAI/URH_WX03_PRELEAN_PREFIX.txt describes the uncompiled WX03.selected_root_with_wx03. Each residual object still needs a cyclic or mixed list of selected factors for this construction.
 WX -> BX exit criterion:
   Complete construction of the supplied product data. A direct zero cover would be a sufficient alternative, but replacing this contract requires an explicit register revision.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
@@ -4797,6 +4798,7 @@ Required contract:
 Available composition:
   productOfEuler, faithful residual-product construction, or productOfOddMatches with its complete hypotheses.
   DAI/URH_WX03_PRELEAN.md derives the cyclic product when each power occurs at its own conductor and gives an exact test for lists with finite-order Hecke labels.
+  DAI/URH_WX03_PRELEAN_PREFIX.txt maps the uncompiled WX03.mixedProduct to both roots under MixedSupply selectedFamilies.finiteHecke.
 Dependencies: RI-03, RI-04, RI-05
 Remaining gap:
   The selected containing factors and literal arithmetic identities remain required. Local one-factor cases and the constructor do not cover every selected object automatically.

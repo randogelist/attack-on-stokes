@@ -1,5 +1,5 @@
 URH   /   WX-03   /   Selected finite Hecke containing-Dedekind product provider
-OPEN   ·   H-03   ·   Revision 3 of the conditional closure register
+OPEN   ·   H-03   ·   R_READOUT, retained in revision 4
 
 For every selected finite Hecke object, construct one literal Dedekind
 product containing that object as a factor. Fix the factor list before
@@ -24,6 +24,12 @@ the product for an order-m character when all its powers occur at
 their own conductors. Section 3 tests other lists by their induced
 characters. The selected objects still need to be identified.
 https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX03_PRELEAN.md
+
+The uncompiled PreLean source gives mixedProduct under MixedSupply H.
+For each residual L, supply CyclicAt H L or TraceAt H L. Both require
+matches with actual selected objects. The general residual goal below
+also permits other constructions.
+https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX03_PRELEAN_PREFIX.txt
 
 [ ] Put H = F.finiteHecke. For each L : H.Object, decide whether its
     strip value agrees with some d : LiteralDedekindValue. If so, use
@@ -93,6 +99,11 @@ Source guide
 The URH files are in OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/.
 Lean namespace  Secondgen.Admission.OddURH
 
+  URHWX03Local.lean  WX03.CyclicPrime.product at each prime
+  URHWX03.lean       WX03.selectedProduct for cyclic powers
+  URHWX03Trace.lean  WX03.mixedProduct for either construction
+  URHWX03Scope.lean  WX03.no_accumulation for the original record
+  URHWX03Check.lean  WX03.selected_root_with_wx03 and WX03.selected_images_with_wxi03
   URHWXTrivial.lean  L112  ResidualProducts
   URHWXTrivial.lean  L118  literalProduct_iff_residual
   URHWXTrivial.lean  L163  productOfOddMatches
