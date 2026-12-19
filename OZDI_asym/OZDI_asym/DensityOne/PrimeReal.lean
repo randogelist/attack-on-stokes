@@ -23,14 +23,13 @@ private theorem jet_scalar_eq (j : Index) (x : ℝ) (hx : 0 < x) :
   have hr : rate j.1 = ((2 * j.1 + 3 : ℕ) : ℝ) := by simp [rate]
   have hneg : -Real.log x = (-1 : ℝ) * Real.log x := (neg_one_mul _).symm
   rw [atom, hr, Real.exp_neg, Real.exp_nat_mul, Real.exp_log hx, pow_add, hneg, mul_pow]
-  field_simp [hx.ne'] <;> ring
+  field_simp [hx.ne']
 
 theorem jetAF_atom (j : Index) {n : ℕ} (hn : 0 < n) :
     jetAF j n = (((-1 : ℝ) ^ j.2 * atom j (Real.log n) : ℝ) : ℂ) := by
   cases n with
   | zero => exact (Nat.not_lt_zero _ hn).elim
   | succ n =>
-    change jetAF j (n + 1) = _
     rw [jetAF_succ, Nat.cast_succ]
     exact congrArg Complex.ofReal (jet_scalar_eq j ((n : ℝ) + 1) (by positivity))
 

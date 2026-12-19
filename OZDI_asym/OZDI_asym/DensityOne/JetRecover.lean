@@ -89,7 +89,7 @@ private theorem recover_same (S : Finset Index) (a : Index → ℝ) (j : Index)
   exact (le_mul_of_one_le_left (abs_nonneg _)
     (le_add_of_nonneg_left (Nat.cast_nonneg m))).trans h
 
-theorem jet_recover (S : Finset Index) (a : Index → ℝ) (j : Index) (hj : j ∈ S)
+theorem jet_recover (S : Finset Index) (a : Index → ℝ) (j : Index) (_hj : j ∈ S)
     (htop : ∀ i ∈ S, i.2 ≤ j.2) (hst : stair S) {s : ℕ} (hs : 8 ≤ s)
     (hcard : S.card ≤ s) (hdeg : j.2 < s) {B E x : ℝ}
     (hb : 2 + (s : ℝ) ≤ B) (he : 0 ≤ E) (hatom : ∀ i ∈ S, |atom i x| ≤ B)

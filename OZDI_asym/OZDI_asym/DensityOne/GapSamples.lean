@@ -30,7 +30,7 @@ private theorem sample_in_gap (f g : ℝ → ℝ) (hd : ∀ x, HasDerivAt f (g x
       (hfa.trans hfb.symm) (fun x _ => hd x))
   · rcases gap_point f g hd hdp (hsep.resolve_left heq) ha hb with h | ⟨x, hx, hg⟩
     · exact Or.inl h
-    · exact Or.inr ⟨lt_of_le_of_ne he heq.symm, x, ⟨by linarith only [hx.1, hdp], hx.2⟩, hg⟩
+    · exact Or.inr ⟨lt_of_le_of_ne he (fun h => heq h.symm), x, ⟨by linarith only [hx.1, hdp], hx.2⟩, hg⟩
 
 private theorem apart_insert_left {S : Finset ℝ} {a d : ℝ} (hd : 0 < d)
     (hs : apart S d) (ha : ∀ x ∈ S, d ≤ x - a) : apart (insert a S) d := by
