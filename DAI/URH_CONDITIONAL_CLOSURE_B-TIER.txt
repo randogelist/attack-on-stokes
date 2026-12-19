@@ -2,7 +2,7 @@ URH_CONDITIONAL_CLOSURE_B-TIER.txt
 ================================
 
 Date: 20 December 2026 (Europe/Berlin)
-Revision: 5 -- shared Grand image, signed prime samples and exact energy rates
+Revision: 6 -- a finite prime test for the shared Grand bounds
 Repository destination: DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt
 Branch: main
 Mode: B_TIER
@@ -20,7 +20,37 @@ compositions, and records the actual supplier frontier.
 The fixed target is URH. Its family and marked-zero predicate are not
 replaced by the Dirichlet subfamily or by another registry.
 
-CURRENT REINSTANTIATION (REVISION 5)
+CURRENT REINSTANTIATION (REVISION 6)
+
+The target is URH on selectedUniversal. The seven active suppliers
+remain in Section 31. Sections 44..51 use the source at
+092b392683e170b3b1f45efffbfa002cbed1ed84.
+
+The question is how much of a prime number theorem WX-I06 requires.
+For each datum of the residual image, fix the actual continuation P
+and the pole normalization (44.1). Then the exact energy field of
+WX06.GrandImage is equivalent to one finite weighted sum per interval.
+
+  For every J>=1 choose j>=J. For arbitrarily large integers k,
+  with N=2^k, prove |W_j(2 log N)| <= N^(2/j).
+
+W_j in (45.1) uses the coefficients on [N,N^3] and explicit polar
+terms. The order of the quantifiers matters. Section 45 proves that
+the inner growth rate exists and its outer limit is the supremum of
+the positive real-part excess of the regularized zeros, adjoining zero.
+The choice N=2^(4^k) gives the same test on disjoint intervals.
+
+A second sufficient test uses only centered counting-error increments
+on [X^theta,X] for arbitrarily large X. Sections 48..50 give the exact
+Hilbert norm, its finite arithmetic recovery, the transformation of
+the registered Laguerre rows and the scope of the reverse implication.
+Section 51 indexes the shared signed-order application in the project.
+
+BX-24..BX-30 are paper results. The actual cancellation estimate is
+open. Supplying it gives the bounds field for the matched model.
+Construction of that model and the other selected inputs is separate.
+
+RETAINED REINSTANTIATION (REVISION 5)
 
 Sections 34..43 use the source at abee08be7a89ec0cf111f9b2a34677c98e5aa303
 and incorporate the subsequent additions through 94bebf100db9d2258f034433e7055862cbbbb5d0.
@@ -4900,7 +4930,8 @@ Available composition:
   The fixed r(m)=1+1/(m+1); residual-image restriction BX-13; BX-11 dyadic conversion as a paper alternative.
   DAI/URH_WX06_PRELEAN.md section 5 connects the tests to model energy under a nonvanishing analytic normalization. DAI/URH_WX06_PRELEAN_PREFIX.txt indexes the Worker 1 check at 94d15bd5d9 for the BX-13 restriction, Cayley transfer, representative estimates and both conditional roots.
   BX-19 and BX-20 replace the energy input by either exact vanishing liminf under P. BX-21 constructs P from the stated Euler germ, absolute moment and holomorphic regularization. The one-sided prime inequalities in Section 43 remain unproved.
-Dependencies: RI-01, RI-02, RI-07, RI-08, BX-19..BX-22, J-11..J-19
+  BX-24..BX-26 identify (46.1) with the required energy under (44.1) and P. BX-27..BX-30 give sufficient local and mean-square tests. Section 51.1 binds them to GrandImage.bounds.
+Dependencies: RI-01, RI-02, RI-07, RI-08, BX-19..BX-22, BX-24..BX-30, J-11..J-19, L-01..L-07
 Remaining gap:
   Model realization, Grand-to-model transfer, the analytic package and actual residual-image energy estimates remain explicit fields. The Hecke-to-Grand cover cannot be reversed to supply this transfer.
 Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
@@ -4914,7 +4945,8 @@ Required contract:
 Available composition:
   If supplied, encodeM and matchM give I_M=Set.range encodeM; energy is then required only on its uncleared image. Use the same fixed radius sequence.
   BX-17 and BX-22 reuse the exact Grand model, transfer and estimates when every right mark has the stated signed-order detection. A sufficient partial application only needs separate exclusion for the remaining objects.
-Dependencies: RI-01, RI-02, RI-07, RI-08, BX-17, BX-19..BX-22, J-07, J-08
+  Section 51.1 and L-08 identify the prepared shared root under OrderCase for every selected motive.
+Dependencies: RI-01, RI-02, RI-07, RI-08, BX-17, BX-19..BX-22, J-07, J-08, L-07..L-10
 Remaining gap:
   The shared route still needs detection at the selected motivic marks and the Grand certificate. Objects outside it need their own transfer and exclusion. No surjectivity or inverse encoding is required.
 Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
@@ -6452,7 +6484,7 @@ Source: https://github.com/randogelist/attack-on-stokes/blob/94bebf100db9d2258f0
 Guide: https://github.com/randogelist/attack-on-stokes/blob/94bebf100db9d2258f034433e7055862cbbbb5d0/DAI/URH_WX03_PRELEAN_PREFIX.txt
 Evidence: Worker 1 built URHWX03Check at this pin with exit code 0. See DAI/URH_WX_NATIVE.md.
 
-43. CURRENT STATUS AFTER REINSTANTIATION
+43. STATUS AFTER REVISION 5
 ----------------------------------------
 
 BX-15   exact grid tests for same-point covers and motivic reflection
@@ -6472,7 +6504,7 @@ those contracts. Counting another profile or its method fields as extra
 parents would double count. No selected supplier has been discharged by
 the abstract arguments.
 
-The most direct remaining analytic task within this specialization is
+One remaining analytic task within the revision 5 specialization is
 the following finite prime-sum estimate. For each d in the uncleared
 Grand image and each epsilon>0, show that arbitrarily large j satisfy
 
@@ -6493,6 +6525,704 @@ RHAX00_FAMILY_DATA. Section 42.1 lists the later module-specific
 Worker 1 results recorded by the project. No new check was run for
 this text. The argument neither assumes RHAX04_CLASS_FIELD_PRODUCT
 nor constructs the selected family from its standing data axiom.
+
+44. THE PRIME ESTIMATE FOR THE ACTUAL IMAGE
+--------------------------------------------
+
+STRENGTH_BX_RECORD BX-24
+Title: Recover the pole-subtracted Euler germ directly from the source fields
+Status: Complete conditional paper derivation
+Dependencies: L-01..L-04 below, BX-21 as an alternative constructor
+
+Fix S, P : PrimeCayleyContinuationInputs S and d : S.Datum. Suppress d.
+Use the continuation itself, including its values at removed poles.
+
+  phi_a(w) = 3 + a w/(1-w)
+  U(s) = P.continuation.regularized d ((s-3)/(s+2)), Re s>1/2
+  Q = S.poleFactor d,   v_n = S.vonMangoldt d n
+  D(s) = sum_{n>=2} v_n n^(-s),   C_0 = sum_{n>=2}|v_n| n^(-5/4).
+
+The inverse of phi_5 is (s-3)/(s+2). Thus U is holomorphic and
+U(3) is nonzero. P.absoluteMoment gives C_0<infinity. Prime-power
+terminology assumes the actual Euler support. The abstract data type
+alone places no such restriction on v.
+
+Normalization hypothesis for this route. Q is analytic and nonzero
+near 3. Supply a finite list of distinct beta with Re beta<=1 and
+positive multiplicities m_beta. Require the following identity of germs
+at 3, with A holomorphic on Re s>1/2.
+
+  Q'/Q = B+A,     B(s) = sum_beta m_beta/(s-beta).                 (44.1)
+
+For Q equal to the matching polynomial times a nonvanishing analytic
+unit, A is the unit's logarithmic derivative. A=0 for the polynomial
+alone. An empty list is allowed. Only the germ and the continuation of
+A are used. This normalization must be justified for an actual model.
+
+Let T(w)=(U o phi_5)'(w)/(U o phi_5)(w). Its coefficients t_k are
+taylorCoefficient S d k by continuation_taylor_eq. The analytic germ
+phi_5' D(phi_5) has coefficients 5 sum_{n>=2} primeLaguerreTerm S d k n
+by the generating function in Section 40. Normal convergence on a
+small circle follows from C_0. By P.primeIdentity these equal
+poleTaylorCoefficient S d k minus t_k. Equality of convergent Taylor
+series and division by phi_5' give, near 3,
+
+  H(s) := D(s)-B(s) = A(s)-U'(s)/U(s).                             (44.2)
+
+This recovers the necessary identity from P and (44.1). No further
+identification of a prime sum with a zero statistic is used. Conversely
+Section 40 constructs P from a genuine Euler germ, the moment and the
+specified continuation.
+
+The left side of (44.2) is holomorphic on Re s>5/4. The right side
+continues it meromorphically to Re s>1/2. By uniqueness all poles there
+are exactly the zeros of U, each simple as a pole of H, with residue
+minus its positive multiplicity. There are none with Re s>5/4.
+In particular the excess
+
+  q_* = sup({0} union {Re rho-1/2 : U(rho)=0, Re rho>1/2})
+
+belongs to [0,3/4]. A model with extra zeros from the normalization
+can have a stronger test than the marked strip condition. The forward
+transfer from a marked right zero is continuation_rightZeroReadout.
+
+For x>=1 put
+  M(x) = sum_beta m_beta integral_1^x r^(beta-1) dr,
+  E(x) = sum_{2<=n<=x} v_n - M(x),
+  dnu = sum_{n>=2} v_n delta_n - M'(x) dx on [1,infinity).
+
+The integral is (x^beta-1)/beta for beta nonzero and log x at zero.
+We have E(1)=0, |E(x)|=O(x^(5/4)) and
+integral x^(-3/2) |dnu| < infinity. For Re s>5/4 Fubini gives
+
+  H(s) = integral x^(-s) dnu(x),
+  F(s) = integral_1^infinity E(x)x^(-s) dx/x = H(s)/s.             (44.3)
+
+45. ONE FINITE SUM PER INTERVAL AND ITS EXACT RATE
+---------------------------------------------------
+
+STRENGTH_BX_RECORD BX-25
+Title: Determine the rightmost zero excess by signed Gaussian sums
+Status: Complete conditional paper theorem
+Dependencies: BX-24, Gaussian Fourier inversion, residue theorem
+
+For an integer j>=1 and a real u>=1 define
+
+  g = 1/(32j),  a = 1/sqrt(u),  w_beta = beta-1/2-i a,
+  K(y) = exp(-(y-u)^2/(4gu) - i a y) / sqrt(4 pi g u),
+  W_j(u) = sum_{exp(u/2)<=n<=exp(3u/2), n>=2} v_n K(log n)/sqrt(n)
+           - sum_{Re beta>1/2} m_beta exp(u(w_beta+g w_beta^2)).    (45.1)
+
+Only finitely many arithmetic coefficients and known polar terms occur.
+There is no zero ordinate in the weights. For each fixed j the following
+ordinary limit exists, including for no zeros on the right.
+
+  lim_{u->infinity} log(1+|W_j(u)|)/u = L_j,
+  L_j = sup({0} union {q + g(q^2-t^2) :
+                         U(1/2+q+i t)=0, q>0}).                   (45.2)
+
+  lim_{j->infinity} L_j = q_*.                                     (45.3)
+
+Proof. First consider the full integral of x^(-1/2)K(log x) against
+dnu. It equals
+
+  (1/(2 pi i)) integral_{Re z=1} H(1/2+z)
+                         exp(u(z-i a)+g u(z-i a)^2) dz,              (45.4)
+
+oriented upward. The 3/2 moment and the Gaussian on that line justify
+Fubini. With y=log x, substituting z-i a in the inner integral gives
+exp(-i a y) times the inverse Gaussian at u-y. This also follows by
+integrating exp(-gu t^2+i t(u-y+2gu)) on the real t axis.
+
+For y>=0 outside [u/2,3u/2] the exponent y-(y-u)^2/(4gu)
+is at most (3/2-1/(16g))u <= -u/2. This follows by checking the two
+endpoints, since the maximum of the concave quadratic is inside.
+The discarded atomic contribution is O_g(u^(-1/2)exp(-u/2)) by the
+3/2 moment. In the continuous contribution change variables to y.
+Each beta with Re beta<=1/2 contributes O(1) by Gaussian mass. For
+Re beta>1/2 extend the integral from y>=0 to the real line. The error
+is bounded by the Gaussian mass on y<0. The full integral is exactly
+exp(u(w_beta+g w_beta^2)) by completing the square or analytic
+continuation of the real Gaussian integral. Hence (45.4) differs from
+(45.1) by O(1). The same rate holds for the integral against dnu
+restricted to the indicated shell. A bounded additive perturbation
+changes log(1+|.|) by at most a constant.
+
+Fix 0<b<1 avoiding poles on Re z=b. Choose Y>1 so large that
+1+g(1-(Y-1)^2)<0 and the horizontal edges at +/-Y avoid poles.
+Move just the segment |Im z|<=Y to Re z=b. The horizontal integrals
+are exponentially small in u, since at z=r+i t the exponent in
+absolute value divided by u is
+
+  r + g(r^2-(t-a)^2).
+
+The unshifted tails at Re z=1 are exponentially small as well, by
+boundedness of H there and integration of the Gaussian tail. On the
+compact left edge the bound is O_{b,Y,g}(exp(u(b+g b^2))). All poles
+crossed lie in a fixed compact rectangle and are finite in number.
+The residue at z=q+i t contributes
+
+  -ord_{1/2+z}(U) exp(u(z-i a)+g u(z-i a)^2).
+
+The log modulus of its exponential factor equals
+
+  u(q+g(q^2-t^2)) + 2g t sqrt(u) - g.                               (45.5)
+
+It follows that the upper rate is at most max(L_j,b+g b^2). Let b
+decrease to zero. Nonnegativity proves (45.2) if L_j=0.
+
+If L_j>0 take b+g b^2<L_j/2. All maximizers are in this rectangle.
+Indeed q<=3/4, the smaller q are excluded by the bound on b, and
+|t|>=Y yields a negative rate. Compactness and isolation give a finite
+nonempty maximizing set. Among these take the largest t. This selects
+one pole since q+g q^2 is strictly increasing for q>0. Every other
+maximizer has exponentially smaller modulus in sqrt(u) by (45.5).
+Every remaining term and the edge errors are exponentially smaller
+in u up to exp(O(sqrt(u))). The selected residue is nonzero, proving
+the matching lower bound. This is the reason for the phase a=1/sqrt(u).
+An unmodulated real Gaussian can leave opposite ordinates tied.
+
+Finally L_j<=q_*+g q_*^2 and every fixed pole gives liminf_j L_j>=q.
+Taking the supremum proves (45.3), even if q_* is never attained.
+The contour argument used only compact regions off the initial line.
+No growth estimate at unbounded height on the left has been assumed.
+
+46. THE ARITHMETIC INEQUALITY AND WHEN PRIMES ALONE SUFFICE
+------------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-26
+Title: Sparse finite tests for exactly the selected energy field
+Status: Complete conditional equivalences. The inequalities remain open.
+Dependencies: BX-24, BX-25, L-05..L-07
+
+Put u=2 log N for integers N>=2. The terms of (45.1) now have
+N<=n<=N^3. One may use any prescribed sequence N=N_k tending to
+infinity, for example N_k=2^(4^k), whose intervals are disjoint.
+Use the following predicate for this one datum.
+
+  For every integer J>=1 there exists j>=J such that
+  for every K>=1 there exists k>=K with
+
+        |W_j(2 log N_k)| <= N_k^(2/j).                             (46.1)
+
+There is no unspecified bound in (46.1). First choose the width index j,
+then require arbitrarily late successes at that same j. A single moving
+pair (j,k) has different quantifiers. No uniformity in j was proved.
+
+If q_*=0, (45.2) gives L_j=0 for every j. Each fixed j then works for
+all sufficiently large k. Conversely (46.1) implies L_j<=1/j for an
+unbounded set of j. Equation (45.3) forces q_*=0. Quantitatively,
+one zero at 1/2+q+i t with q>0 rules out arbitrarily late successes
+for every fixed integer j with
+
+  32 j q > 32 + t^2 - q^2.
+
+Indeed its contribution in (45.2) already exceeds 1/j. The starting
+index of failure may depend on j. This excludes an inference from any
+finite list of passing windows.
+
+This is equivalent to Subexponential (taylorCoefficient S d). Indeed,
+when U has no right zero, T is holomorphic on the disk. Cauchy's bound
+on |w|=1/b gives the registered estimate for each b>1. Conversely that
+estimate gives a power series T_0 holomorphic on the disk, agreeing
+with T near zero. For V=U o phi_5, the equation V'=T_0 V extends
+throughout the disk by the identity theorem. At a zero of positive order
+m the left side has order m-1 and the right side at least m, impossible.
+The source sparseEnergy_iff_taylor now gives the exact equivalence with
+SparseEnergy (finitePrimeLaguerre S d). This argument uses the actual
+regularization. It does not equate every zero of V to a selected mark.
+
+46.1 A FORM WITHOUT A POLAR MAIN TERM
+
+Assume in addition U(beta) is nonzero at every listed beta with
+Re beta>1/2. Define the finite polynomial
+
+  R(z) = product_{Re beta>1/2} (z-(beta-1/2)).
+
+One factor per distinct pole suffices for a logarithmic derivative.
+In (45.4) replace H(1/2+z) by R(z)D(1/2+z). Equation (44.2) shows
+that the poles are exactly the same right zeros with nonzero residues
+multiplied by R(z). Multiplication by a fixed polynomial is harmless
+on the compact rectangle and integrable against the Gaussian tails.
+Fourier inversion replaces K(y) by R(-d/dy)K(y), since the integral
+contains exp(-zy). Explicitly this equals
+
+  K(y) sum_{r=0}^{floor(deg R/2)} (-1/(4gu))^r/r!
+       * R^(2r)((y-u)/(2gu)+i a).
+
+Expand K(y-h)/K(y)=exp(h((y-u)/(2gu)+i a)-h^2/(4gu)) to verify
+the identity on monomials. The multiplier is bounded on the shell
+for fixed j and R, and bounded by C(1+y/u)^(deg R) for y>=0.
+The discarded tails still decay exponentially. In fact for y>=3u/2
+the derivative of y-(y-u)^2/(4gu) is at most 1-1/(4g)<=-7,
+absorbing the polynomial. On the lower tail the multiplier is bounded.
+Consequently (45.2) and (46.1) hold with the finite expression
+
+  sum_{N<=n<=N^3} (v_n/sqrt(n)) (R(-d/dy)K)(log n).                (46.2)
+
+If U vanishes at a listed beta on the right, the multiplier can erase
+the very pole to be detected. Retain (45.1) in that situation.
+
+46.2 REMOVING HIGHER POWERS
+
+Assume rational prime-power support and, for every epsilon>0,
+
+  sum_{p prime, r>=2} |v_{p^r}| p^(-r(1/2+epsilon)) < infinity.     (46.3)
+
+The absolute error from keeping only rational primes in either finite
+sum is O_{j,epsilon}(u^(-1/2) exp(3 epsilon u/2)). Its rate is zero,
+by taking epsilon arbitrarily small. For complex numbers x,y,
+1+|x+y| <= (1+|x|)(1+|y|). Applying this in both directions proves
+the rate and hence the equivalence of the quantified tests survive.
+Individual finite inequalities need not have the same truth value.
+
+For |v_{p^r}| <= C log p, (46.3) follows by a geometric series and
+sum_{n>=2}(log n)n^(-1-2 epsilon)<infinity. For zeta take
+U=(s-1)zeta(s), U(1)=1, R(z)=z-1/2. The resulting prime sum is
+
+  sum_{N<=p<=N^3} (log p)/sqrt(p) * K(log p)
+                   * ((log p-u)/(2gu)+i a-1/2).                    (46.4)
+
+This gives a classical RH test after the usual reflection and zero-free
+boundary facts. It supplies no prime estimate for a different object.
+
+A second sufficient check uses actual rational local factors
+v_{p^r}=(log p) sum_i alpha_{p,i}^r. Assume bounded degree d,
+|alpha_{p,i}|<=sqrt(p), and write e_h for the elementary symmetric
+functions of these parameters. Suppose for every eta>0
+
+  sum_p (log p) |e_1|^2 p^(-1-eta) < infinity,
+  sum_p (log p) |e_h|^2 p^(-(h-1)-eta) < infinity   (2<=h<=d).
+
+To prove (46.3) set X=p^(-1/2-epsilon), F_p(t)=product_i(1-alpha_i t).
+The generating function of the power sums for r>=2 is
+(-t F_p'(t)-e_1 t F_p(t))/F_p(t). For large p, |alpha_i|X<=1/2
+so the absolute coefficient sum of 1/F_p at X is at most 2^d.
+The linear numerator terms cancel and |e_1|X<=d. The absolute
+coefficient sum of the quotient at X is therefore at most
+
+  C_d ( |e_1|^2 X^2 + sum_{h=2}^d |e_h| X^h ).
+
+Multiply by log p and sum. For h>=2 use Cauchy-Schwarz with eta=h
+times epsilon and companion sum sum_p (log p)p^(-1-h epsilon).
+The finitely many remaining primes converge geometrically. Under
+|e_{d-h}|=|e_h| and |e_d|=1, only h<=floor(d/2) above degree one
+need separate bounds. The stated e_1 input then suffices up to d=3.
+
+A check on the scope of this argument is the local list
+{p^(1/4),-p^(1/4),p^(-1/4),-p^(-1/4)}. Odd traces vanish and the
+even ones equal 2(p^(r/4)+p^(-r/4)). The sum of squared traces with
+weights (log p)p^(-r(1+eta)) converges for each eta>0, by summing
+the even geometric series starting at r=2. Yet (46.3) fails already
+at r=2 for epsilon<=1/4 by divergence of sum_p 1/p. This is a local
+moment example only. For number fields one must also account for
+norms p^f with f>1, for example by expanding the actual Euler factors
+as polynomials in p^(-s). The moment in Section 40 by itself does
+not license deleting higher powers.
+
+47. A LOCAL POSITIVE QUADRATIC FORM ON PRIME INCREMENTS
+--------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-27
+Title: A sufficient PNT using only increments on sparse intervals
+Status: Complete conditional paper implication and lower bound
+Dependencies: BX-24, BX-25
+
+Let 0<theta<1 be fixed, Y=X^theta and X>1. Define
+
+  V(X) = inf_{c complex} integral_Y^X |E(x)-c|^2 dx/x^2.
+  p(r) = 1/r - 1/X,   S_0 = p(Y).
+
+The minimizer is the weighted mean of E. The exact centered Gram form
+is the integral over (Y,X]^2 against dnu(r) conjugate(dnu(s)) of
+
+  p(max(r,s)) - p(r)p(s)/S_0.                                     (47.1)
+
+Indeed E(x)-E(Y) is the integral of 1_{r<=x} over (Y,X] against dnu.
+Subtract the mean of each indicator and integrate their products.
+Fubini is valid on the finite interval. This proves positivity and
+shows that every prime at or below Y drops out. Equivalently, V is
+the double integral of |E(x)-E(y)|^2 against dx/x^2 dy/y^2 divided
+by 2 S_0 on [Y,X]^2. All smooth terms are specified by M.
+
+The following lower bound holds with no vertical growth assumption.
+
+  liminf_{X->infinity} log(1+V(X))/(2 log X) >= q_*.                 (47.2)
+
+Proof. Set T=log X and take any theta<kappa<1. Use u=kappa T.
+Choose 0<eta<1/4 with [1-2eta,1+2eta] inside (theta/kappa,1/kappa).
+Let chi be a smooth cutoff supported in that inner open interval,
+equal to 1 on [1-eta,1+eta] and zero outside [1-2eta,1+2eta].
+For all sufficiently large fixed j the quadratic
+r-(r-1)^2/(4g) is bounded by a negative constant on r>=0 with
+|r-1|>=eta. Indeed the maximum there is no larger than
+1+eta-eta^2/(4g) once 2g<eta. By the 3/2 moment the full integral
+in (45.4) can therefore use the test
+
+  h(x) = x^(-1/2) K(log x) chi((log x)/u)
+
+at exponentially small absolute cost. Its rate is still L_j.
+The support is strictly inside (Y,X). Integration by parts for the
+locally finite measure gives integral h dnu = -integral (E-c)h' dx
+for every c. On the support, |h'|<=C_{j,chi} u^(-1/2) x^(-3/2)
+by direct differentiation. Thus integral |h'|^2 x^2 dx is bounded
+independently of X since the logarithmic length is O(u).
+Cauchy-Schwarz bounds the modulus by C_{j,chi} sqrt(V(X)).
+Taking the lower rate gives at least kappa L_j on the left of (47.2).
+First send j to infinity and then kappa to 1. This proves (47.2).
+
+Consequently, for any fixed theta, the following condition suffices.
+
+  For every epsilon>0, V(X)<=X^epsilon for arbitrarily large X.      (47.3)
+
+It needs no common subsequence across model objects and no endpoint
+value E(Y) or E(X). A fixed ratio interval [X,2X] would shrink in
+relative logarithmic length. The argument does not cover that change.
+The off-diagonal terms of (47.1) are essential. Partitioning primes
+by roots and depths can reindex them, but unique indexing and bounds
+on omitted tails do not control the signed sum across distinct roots.
+
+48. EXACT HILBERT NORM FOR THE MEAN-SQUARE PNT
+----------------------------------------------
+
+STRENGTH_BX_RECORD BX-28
+Title: Parseval for the pole-subtracted counting error with finite cutoffs
+Status: Complete paper identity, allowing both sides to be infinite
+Dependencies: Arithmetic definitions and moment of BX-24, Fourier uniqueness
+
+For each datum the proposed PNT_URH_L2 condition is
+
+  For every epsilon>0,
+  integral_X^(2X) |E(x)|^2 dx/x <= C_epsilon X^(1+epsilon), X>=1.   (48.1)
+
+Equivalently, for every sigma>1/2,
+
+  I_sigma = integral_1^infinity |E(x)|^2 x^(-2sigma) dx/x < infinity.
+
+Sum dyadic intervals with epsilon<2sigma-1. Conversely multiply a
+weighted integral by (2X)^(2sigma) with 2sigma<=1+epsilon. Hence it
+suffices to take sigma=1/2+1/(l+1), l=0,1,... . The constants may
+depend on the datum.
+
+For 1/2<sigma<3 set lambda=2(3-sigma) so 0<lambda<5.
+Use the ordinary Laguerre polynomials, with generating series
+
+  sum_{n>=0} L_n(x) z^n = (1-z)^(-1) exp(-xz/(1-z)).
+
+Define the coefficients using only the germ from (44.3).
+
+  G(z) = sqrt(lambda) F(phi_lambda(z))/(1-z)
+  b_n = [z^n]G = sqrt(lambda) integral_0^infinity
+                   E(exp t) exp(-3t) L_n(lambda t) dt.
+
+The growth bound on E justifies coefficient extraction on a small
+circle about zero. The exact identity is
+
+  sum_{n>=0}|b_n|^2 = I_sigma in [0,infinity].                      (48.2)
+
+For the proof set f(t)=E(exp t)exp(-sigma t) on t>=0. The functions
+h_n(t)=sqrt(lambda) exp(-lambda t/2) L_n(lambda t) are orthonormal.
+Indeed multiply two generating functions at z,w, integrate against
+exp(-x)dx on x>=0 and obtain 1/(1-zw) for |z|,|w| small. Absolute
+exponential domination justifies comparison of coefficients. The
+polynomials are triangular with nonzero leading terms (-1)^n/n!.
+
+If f is in L2, Bessel gives square summability of b. Whenever b is
+square summable, the orthonormal series sum b_n h_n converges in L2
+to some f_0. The function (f-f_0)exp(-lambda t/2) has every polynomial
+moment zero. It is absolutely integrable with a positive exponential
+margin, by |E(exp t)|=O(exp(5t/4)) and Cauchy-Schwarz for f_0.
+Its Laplace transform is analytic in a strip containing the imaginary
+axis and all derivatives at zero vanish. Analytic uniqueness followed
+by Fourier uniqueness gives f=f_0 almost everywhere. Orthogonality now
+gives (48.2), including its converse without assuming f in L2.
+
+48.1 EXACT NORM LIMIT FROM FINITELY MANY ARITHMETIC COEFFICIENTS
+
+For each N>=1 put X_N=floor(exp(2N)). Recompute all rows 0<=n<=N
+at the same cutoff, using
+
+  b_{n,N} = sqrt(lambda) [z^n]
+    (sum_{2<=m<=X_N} v_m m^(-phi_lambda(z)) - B(phi_lambda(z)))
+    / (3+(lambda-3)z).                                             (48.3)
+
+The extraction applies to the whole quotient. On |z|=1/4,
+Re phi_lambda(z)>=3-lambda/5>=2 and |3+(lambda-3)z|>=9/4.
+Every omitted integer m exceeds exp(2N). The omitted sum is bounded
+by C_0 exp(-3N/2). Cauchy's estimate therefore gives
+
+  ||(b_{n,N}-b_n)_{0<=n<=N}||_2
+    <= (4 sqrt(lambda)/9) C_0 sqrt(N+1) (4 exp(-3/2))^N -> 0.
+
+The reverse triangle inequality on finite vectors and (48.2) give
+
+  lim_N sum_{n=0}^N |b_{n,N}|^2 = I_sigma,                           (48.4)
+
+also for I_sigma infinite. Thus (48.1) is equivalent to boundedness
+on an unbounded subsequence of these finite energies at each indicated
+sigma, with its own bound and subsequence. This cutoff belongs to
+(48.3) only. The source primeCutoff k remains floor(exp(4k)).
+
+49. TRANSFORMING THE REGISTERED LAGUERRE ROWS
+----------------------------------------------
+
+STRENGTH_BX_RECORD BX-29
+Title: Exact triangular conversion and the correct use of finitePrimeLaguerre
+Status: Complete conditional paper equivalences
+Dependencies: BX-24, BX-28, P.exponentialTail, L-01..L-04
+
+Put r=lambda/5, p=1-r and chi(z)=rz/(1-pz). Then
+phi_lambda=phi_5 o chi and 1-chi=(1-z)/(1-pz). The logarithmic
+derivative T in Section 44 uses differentiation in the disk variable.
+Consequently
+
+  G(z) = sqrt(lambda)/(3+(lambda-3)z)
+         * ( A(phi_lambda(z))
+             - (1-z)^2 T(chi(z))/(5(1-pz)^2) ).                     (49.1)
+
+Indeed (U'/U)(phi_5(w))=(1-w)^2 T(w)/5 and F=H/s. The factor 1/s,
+the sign and the change of disk are all needed.
+
+For any input sequence h define d_{-2}=d_{-1}=0 and
+
+  d_n(h) = sum_{k=0}^n binom(n+1,k+1) r^k p^(n-k) h_k,
+  y_n(h) = [z^n]A(phi_lambda(z))
+           - (d_n(h)-2d_{n-1}(h)+d_{n-2}(h))/5.
+
+Expanding (1-pz)^(-k-2) proves the binomial formula.
+For the exact row t=(t_k), (49.1) is precisely the recurrence
+
+  b_{-1}=0,   3 b_n + (lambda-3)b_{n-1} = sqrt(lambda) y_n(t).
+
+The finite difference on the left preserves square summability in
+both directions. Its inverse is convolution with a constant times
+(1-lambda/3)^n, absolutely summable for 0<lambda<5.
+For c_k=finitePrimeLaguerre S d k, (38.1) makes
+sum (t_k-c_k) w^k analytic on a disk of radius greater than one.
+Since |chi(z)|<=1 on the closed unit disk, the difference between
+the two right sides of (49.1) is analytic on a neighborhood of that
+closed disk. Indeed 1-pz and 3+(lambda-3)z do not vanish there,
+and continuity gives a small extra radius. Its coefficients decay
+exponentially. This argument uses only the difference of the germs.
+It grants no continuation of T by itself before cancellation is proved.
+
+Thus (48.1) is equivalent to the following finite-prefix inequalities
+using the registered c_k, with sigma=1/2+1/(l+1).
+
+  for every l>=0 there exists C_l such that for every N>=0
+       sum_{n=0}^N |y_n(c)|^2 <= C_l.                              (49.2)
+
+For the matched polynomial A=0 these are sums of squared second
+differences of the binomially transformed rows. Only the exact b_n
+or the common-cutoff limit (48.4) recovers the numerical norm. The
+diagonal project cutoff preserves finiteness in (49.2).
+
+To compute (48.3) by the same recurrence, replace c_k throughout by
+poleTaylorCoefficient S d k minus five times the primeLaguerreTerm
+sum up to X_N for every k<=N. Section 40 with the finite sum gives
+(49.1) for this input and the truncated quotient exactly. Alternatively,
+the coefficient of z^n in m^(-phi_lambda(z)) is
+
+  m^(-3) (L_n(lambda log m)-L_{n-1}(lambda log m)),  L_{-1}=0.
+
+This follows directly by multiplying the ordinary generating function
+by 1-z. It permits computation without the intermediate Taylor rows.
+
+50. PRECISE STRENGTH OF THE PNT CONDITIONS
+-------------------------------------------
+
+STRENGTH_BX_RECORD BX-30
+Title: Sufficiency and a growth-qualified converse for the mean-square PNT
+Status: Complete conditional paper theorem
+Dependencies: BX-24..BX-29, Borel-Caratheodory and Cauchy estimates
+
+Under Section 44 the following chain holds.
+
+  (48.1)  <=>  finite tests (48.4)  <=>  (49.2)
+          =>   (47.3)  =>  (46.1)
+          <=>  q_*=0  <=>  SparseEnergy (finitePrimeLaguerre S d).
+
+For the first implication after the equivalences, put c=0 in V(X)
+and bound it by X^(2sigma-1) I_sigma. Then choose 2sigma-1<epsilon.
+Use (47.2) for the next implication. A direct proof from (48.1) is
+also useful. The Mellin integral for F converges locally normally on
+Re s>1/2 by Cauchy-Schwarz with a slightly smaller sigma. The identity
+U'=(A-sF)U continues from the germ. Comparison of orders excludes
+every zero there. This uses no prior division at an unknown zero.
+
+For a converse it suffices to assume A=0 and that for each delta>0
+with 1/2+delta<6, U has a polynomial upper bound in 2+|Im s| on
+1/2+delta<=Re s<=6. No such bound is asserted for arbitrary model
+data. A known nonvanishing analytic unit can first be divided out,
+with this growth assumption checked on the resulting function.
+
+Suppose q_*=0. Write Q_0(s)=product (s-beta)^m_beta. Equation (44.2)
+and integration on Re s>5/4 give
+
+  U(s) = C Q_0(s) exp(sum_{n>=2} v_n n^(-s)/log n),   C nonzero.
+
+Both sides have the same logarithmic derivative, and the series
+converges normally there. Thus log|U(3+i t)| is bounded below, and
+U'/U is bounded on Re s>=3 by (44.2). Fix sigma=1/2+delta<3.
+On the disk centered at 3+i t of radius 5/2-delta/2 choose a
+holomorphic log U with imaginary part at the center normalized by
+subtracting a purely imaginary constant. Its real part is bounded
+above by O_delta(log(2+|t|)) and its central value has this absolute
+bound as well. Borel-Caratheodory on the intermediate radius
+5/2-3delta/4 and Cauchy's derivative estimate at radius 5/2-delta
+give |U'/U|=O_delta(log(2+|t|)) from sigma+i t to 3+i t.
+
+The analytic function G in Section 48 is now bounded by
+C_delta(1+log(2+1/|1-z|)) in the disk. Indeed (44.2) gives
+G=-sqrt(lambda) (U'/U)(phi_lambda(z))/(3+(lambda-3)z) and
+|phi_lambda(z)|<=3+lambda/|1-z|. Its circle square means are
+uniformly bounded. For radii at least 1/2 use
+|1-r exp(i theta)| >= c |theta| on [-pi,pi] and integrability of
+log^2(2+1/|theta|). Smaller radii are compact. Parseval on each
+circle and monotone convergence give sum |b_n|^2<infinity.
+Equation (48.2) gives (48.1). All conditions in the chain are then
+equivalent. In the zeta example the required polynomial growth follows
+from zeta(s)=s/(s-1)-s integral_1^infinity {x} x^(-s-1) dx on
+Re s>0 after multiplying by s-1 and removing the pole.
+
+51. APPLICATION, SOURCE INDEX AND REMAINING OBLIGATIONS
+--------------------------------------------------------
+
+51.1 EXACT APPLICATION TO THE SELECTED FAMILY
+
+Fix S, I, the Grand right-image transfers gImage and the actual P.
+For each d in WX06.residualImage S I identify the normalization (44.1)
+and prove (46.1). The alternate PNT conditions in Sections 47..49
+are sufficient. The choice of method may depend on d. BX-26 supplies
+
+  pntTaylor d hd : Subexponential (taylorCoefficient S d).
+
+The following is a dependency map in the notation of the source.
+It is an application once the displayed arguments have been supplied.
+
+  sparse d hd :=
+    (WX06.sparseEnergy_iff_taylor P.exponentialTail d).mpr
+      (pntTaylor d hd)
+  bounds := (WX06.imageEstimate_iff_radiusBounds S I).mp sparse
+  GI : WX06.GrandImage := <S, I, gImage, P, bounds>
+
+Here hd includes both membership of I and failure of the conjunction
+RegularRight and AfterRemoval. The source restrict_image proves that
+this restriction retains any transferred right zero. P still has the
+scope required by its type. Restricting the estimate does not change it.
+
+The signed-order application in L-08 reads
+
+  WX05.selected_shared_of_orders C rhoG GI orders
+      : UNIVERSAL_RH selectedUniversal.
+
+C supplies the three downward providers. rhoG supplies the Grand
+reflection. Each selected motive needs its actual OrderCase, either
+right detection with independent reflection or detection on both
+sides off the line. In the latter branch GrandImage.line is applied
+first. The resulting order proof uses GI.inputs and GI.bounds again
+for the motivic image. There is no second prime estimate in that branch.
+An object with neither case still requires another route such as the
+original motivic image and reflection.
+
+The AHVRPNT sources P-06..P-08 have their own hypotheses and domains.
+A reconstruction identity for given tests must still be matched to the
+arithmetic datum and supply a bound such as (46.1) or (47.3). The
+Dirichlet reconstruction alone supplies no such family estimate.
+For a sum written as a Hilbert pairing, a sufficient check at a fixed
+width is that the product of the two norms has zero exponential rate
+along a cofinal subsequence, with all main terms removed as in (45.1).
+Cauchy-Schwarz proves this implication. Positivity or mere existence
+of the vectors gives no such growth bound.
+
+51.2 SOURCE INDEX AT 092b392683e170b3b1f45efffbfa002cbed1ed84
+
+REPLAY_SOURCE_RECORD L-01
+Declarations: primeCayley, taylorCoefficient, poleTaylorCoefficient,
+  laguerreOne, primeCutoff, primeLaguerreTerm, finitePrimeLaguerre,
+  PrimeLaguerreIdentity, Subexponential, ExponentialTail
+Source: https://github.com/randogelist/attack-on-stokes/blob/092b392683e170b3b1f45efffbfa002cbed1ed84/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean#L68-L126
+Role: Normalizations, arithmetic rows and growth predicates.
+
+REPLAY_SOURCE_RECORD L-02
+Declarations: absolutePrimeWeight, AbsolutePrimeMomentSummability
+Source: https://github.com/randogelist/attack-on-stokes/blob/092b392683e170b3b1f45efffbfa002cbed1ed84/langlands-assembly/LanglandsAssembly/GrandRHPrimeTail.lean#L53-L58
+Role: The 5/4 absolute moment for n>=2.
+
+REPLAY_SOURCE_RECORD L-03
+Declarations: CayleyHolomorphicContinuation, continuation_taylor_eq,
+  continuation_rightZeroReadout
+Source: https://github.com/randogelist/attack-on-stokes/blob/092b392683e170b3b1f45efffbfa002cbed1ed84/langlands-assembly/LanglandsAssembly/GrandRHPoleRegularization.lean#L48-L90
+Role: Germ and strip agreement with genuine pole removal.
+
+REPLAY_SOURCE_RECORD L-04
+Declarations: PrimeCayleyContinuationInputs,
+  PrimeCayleyContinuationInputs.exponentialTail
+Source: https://github.com/randogelist/attack-on-stokes/blob/092b392683e170b3b1f45efffbfa002cbed1ed84/langlands-assembly/LanglandsAssembly/GrandRHNativeAnalyticClosure.lean#L73-L86
+Role: The package P and the exponential error used in (49.1).
+
+REPLAY_SOURCE_RECORD L-05
+Declarations: WX06.SparseEnergy, sparseEnergy_iff, residualImage,
+  restrict_image, ImageEstimate
+Source: https://github.com/randogelist/attack-on-stokes/blob/092b392683e170b3b1f45efffbfa002cbed1ed84/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Image.lean#L21-L76
+Role: The image on which the cancellation test is needed.
+
+REPLAY_SOURCE_RECORD L-06
+Declarations: WX06.sparseEnergy_iff_subexponential, sparseEnergy_iff_taylor
+Source: https://github.com/randogelist/attack-on-stokes/blob/092b392683e170b3b1f45efffbfa002cbed1ed84/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Transfer.lean#L59-L69
+Role: Source equivalence with the logarithmic Taylor estimate.
+
+REPLAY_SOURCE_RECORD L-07
+Declarations: WX06.imageEstimate_iff_radiusBounds, GrandImage,
+  GrandImage.of_range, GrandImage.of_diskMatch, GrandImage.no_right,
+  GrandImage.line, selected_urh_with_grand_image
+Source: https://github.com/randogelist/attack-on-stokes/blob/092b392683e170b3b1f45efffbfa002cbed1ed84/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Grand.lean#L21-L106
+Role: The bounds field and the conditional URH application.
+
+REPLAY_SOURCE_RECORD L-08
+Declarations: WX05.SignedOrders, OrderCase, OrderCase.outputs,
+  selected_detection_of_orders, selected_reflection_of_orders,
+  selected_shared_of_orders
+Source: https://github.com/randogelist/attack-on-stokes/blob/092b392683e170b3b1f45efffbfa002cbed1ed84/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Orders.lean#L20-L157
+Role: One Grand model for both sectors given all order cases.
+
+REPLAY_SOURCE_RECORD L-09
+Scope: Source probes for OrderCase and selected_shared_of_orders
+Source: https://github.com/randogelist/attack-on-stokes/blob/092b392683e170b3b1f45efffbfa002cbed1ed84/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Check.lean#L77-L84
+Role: The presence of a check command does not record its execution.
+
+REPLAY_SOURCE_RECORD L-10
+Scope: Signed-order assembly and evidence boundary
+Source: https://github.com/randogelist/attack-on-stokes/blob/092b392683e170b3b1f45efffbfa002cbed1ed84/DAI/URH_WX05_PRELEAN_PREFIX.txt#L112-L210
+Role: Source-only status at this pin.
+
+REPLAY_SOURCE_RECORD L-11
+Scope: Project ledger of Worker 1 checks
+Source: https://github.com/randogelist/attack-on-stokes/blob/092b392683e170b3b1f45efffbfa002cbed1ed84/DAI/URH_WX_NATIVE.md#L1-L40
+Role: Earlier receipts remain bound to their source revisions.
+
+51.3 STATUS
+
+BX-24   Euler germ from P and an explicit pole normalization
+BX-25   exact exponential rate of the finite Gaussian sum
+BX-26   sparse arithmetic criterion and qualified prime-only reduction
+BX-27   centered local prime increments and their lower rate
+BX-28   Parseval identity and common-cutoff recovery of the norm
+BX-29   triangular transform of the project's registered rows
+BX-30   PNT sufficiency and converse with a growth hypothesis
+
+All seven are conditional paper derivations. The open arithmetic
+problem within WX-I06 is to prove (46.1) for the actual residual
+objects by independent estimates. A proof that assumes q_*=0 to bound
+these sums would use the conclusion of the equivalence. Neither a
+finite prefix nor the two limiting identities proves the estimate.
+
+The register retains WX-I01..WX-I07 in Section 31. The selected model,
+coverage, transfer, reflection, analytic identifications, order inputs
+and the arithmetic inequalities have not been supplied by this revision.
+The L-11 receipts apply to the modules recorded there. L-08..L-10
+describe prepared source at the cited pin. No worker run or formal
+verification of BX-24..BX-30 is claimed.
 
 Remaining WX endpoints: 7
 
