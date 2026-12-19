@@ -2,7 +2,7 @@ URH_CONDITIONAL_CLOSURE_B-TIER.txt
 ================================
 
 Date: 19 December 2026 (Europe/Berlin)
-Revision: 2 -- logarithmic means, block comparisons, and exact BX extraction
+Revision: 3 -- critical-margin closure, finite witnesses, and dyadic prime energy
 Repository destination: DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt
 Branch: main
 Mode: B_TIER
@@ -19,6 +19,26 @@ compositions, and records the actual supplier frontier.
 
 The fixed target is URH. Its family and marked-zero predicate are not
 replaced by the Dirichlet subfamily or by another registry.
+
+CURRENT B-TIER STRENGTHENING (REVISION 3)
+
+BX-06..BX-12 are new complete paper derivations, not new native passes.
+The strongest factor/gamma receiver now permits a budget approaching two:
+
+  2 - (log log n)/(log n).
+
+Under the actual normalized Factorization and centered-divisor inputs,
+an off-line object has log n*(2 - mean(factor gap)) bounded above.
+Unbounded accumulated margin therefore forces the line law. One-sided
+comparison and error bounds need only hold at the same selected finite
+witnesses. The original signed-mean route also admits vanishing upper
+errors, and the newer energy route reduces to one prescribed dyadic
+test per relevant model object. Full derivations are in Section 23.
+
+The newer source inspected at 0755486dee4c51cd4c58987ebe7f1895444792d9
+is indexed separately from the checked source below. No build receipt
+for that source or for the seven new BX endpoints is asserted.
+All seven actual supplier contracts remain open.
 
 CURRENT NATIVE UPDATE
 
@@ -3195,7 +3215,7 @@ CV-03
   database admission, literal realization of every represented object,
   any missing provider, or URH.
 
-21. FINAL CURRENT INVENTORY
+21. RETAINED CV-03 INVENTORY
 ----------------------------
 
   CV-01: 31 earlier printed endpoint rows retained at their own source.
@@ -3221,6 +3241,995 @@ CV-03
   Exact conditional selected-family capstones: matching native work pass.
   Actual selected supplier instantiation: open.
   A-Tierability-ready declaration for URH: not issued.
+
+22. B-TIER STRENGTHENING: CRITICAL MARGINS AND ARITHMETIC ENERGY
+----------------------------------------------------------------
+
+Revision 3 adds seven complete paper derivations, BX-06 through BX-12.
+They are conditional mathematical statements with the hypotheses stated
+below. No native build of these strengthened endpoints is asserted.
+
+Two source revisions are deliberately kept separate:
+
+  S-CHECKED = a5f58dce47b7643a7fb1d97d200f413ae8094eca
+    The source of CV-03. Its 36 final reports remain 29 standard-three
+    and 7 additionally using RHAX00_FAMILY_DATA.
+
+  S-ENERGY = 0755486dee4c51cd4c58987ebe7f1895444792d9
+    Main inspected for this revision. URHWXEnergy and URHWXRight are
+    newer prepared source. No matching native receipt for them is
+    claimed or inferred from CV-03.
+
+The new derivations use the original family and marked-zero predicates.
+They supply stronger receiving criteria; the seven actual suppliers
+remain open. The project macro goal remains MMSM.
+
+CORRECTION:
+A fixed positive margin below two is sufficient, but is not necessary
+under the full normalized Factorization already carried by the gamma
+route. The underlying series estimates give exponential decay, and a
+fixed reflected pair has an O(B^(-2)) deficit from two. These quantitative
+facts permit a comparison budget approaching two. Merely knowing the
+exported convergence Factorization.approx would not justify this step.
+
+23. NEW COMPLETE PAPER ENDPOINTS
+--------------------------------
+
+COMMON NOTATION FOR BX-06 THROUGH BX-08
+
+Fix an actual GlobalPLSIAdapter G, an object i, a Factorization L of
+D = G.data i, and dec j : ResolventDecomposition D (oddAnchor j) for
+every j. These are the same actual structures used by the factor-gap
+route; they are stronger than an arbitrary AxisReadout.
+
+For j >= 1 set
+
+  B_j = 5/2 + 2j,
+  R_j = fullResolvent D B_j,
+  C_j = criticalResolvent D B_j,
+  Q_j = factorTerm L.factor j,
+  e_j = B_j (R_j - Q_j),
+  v_j = B_j (Q_j - C_j).
+
+For n >= 2 write
+
+  M_n(f) = (1/log n) sum_(j=1)^n f_j/j,
+  L_n(Q) = M_n(j |-> B_j Q_j),
+  H_n = sum_(j=1)^n 1/j.
+
+The line law for this object is
+  forall s, Z i s -> Re(s) = 1/2.
+
+All constants below may depend on the object, the supplied factorization,
+and a chosen off-line zero. No uniform family constant is assumed.
+
+STRENGTH_BX_RECORD BX-06
+Title: Exponential factor error and summable square-scale correction
+Status: B-Tier closed on paper; new quantitative endpoint not Lean-checked
+Dependencies: BS-01, BS-02, BS-04
+
+Statement:
+  There exist K >= 0 and J such that, for j >= J,
+
+    |R_j - Q_j| <= K 2^(-B_j).
+
+  Consequently both series converge:
+
+    sum_(j>=1) |e_j|/j < infinity,
+    sum_(j>=1) B_j^2 |R_j - Q_j|/j < infinity.
+
+Complete derivation:
+
+  Let g = L.coeff and let L_g(x) denote its Dirichlet series.
+  Factorization supplies g(1)=1 and convergence at one argument.
+  The source derives a finite abscissa of absolute convergence.
+
+  The differentiated coefficients vanish at indices zero and one.
+  LSeries.tendsto_cpow_mul_atTop, as explicitly used in the proof
+  of the private weighted_logMul_limit in URHSeriesTail, gives
+
+    2^x L_(logMul g)(x) -> logMul g(2).
+
+  Also L_g(x) -> 1. On a sufficiently far real half-line the derivative
+  identity is L_g'(x) = -L_(logMul g)(x). Therefore
+
+    2^x L_g'(x)/L_g(x) -> -logMul g(2).
+
+  This complex quotient limit is legitimate: eventually |L_g(x)|>=1/2.
+  In particular its normalized numerator is bounded. Thus
+
+    |L_g'(x)/L_g(x)| <= K_0 2^(-x)
+
+  for all sufficiently large real x.
+
+  The actual local product identity, differentiability, and nonzero
+  anchor in Factorization.approx identify, eventually,
+
+    R_j - Q_j = Re( L_g'(B_j+1/2)/L_g(B_j+1/2) ).
+
+  Taking absolute values proves the stated bound after absorbing
+  2^(-1/2) into K. This is a new rate derived from the source hypotheses;
+  it is not a rate inferred from the bare assertion e_j -> 0.
+
+  For j>=1, B_j <= (9/2)j and
+    2^(-B_j) = 2^(-5/2) 4^(-j).
+  Thus |e_j|/j is eventually bounded by a constant times 4^(-j),
+  and B_j^2|R_j-Q_j|/j by a constant times j4^(-j).
+  Both majorants are summable. The finite initial portions are finite
+  because each datum/readout value is real. This proves both series.
+
+Square-scale consequence:
+
+  Define
+    E^R_j = B_j( B_j(R_j-C_j) - 1 ),
+    E^Q_j = B_j( B_j(Q_j-C_j) - 1 ).
+
+  Exactly E^R_j - E^Q_j = B_j^2(R_j-Q_j). If
+
+    S_infinity = sum_(j>=1) B_j^2(R_j-Q_j)/j,
+
+  absolute convergence gives
+
+    M_n(E^R) - M_n(E^Q)
+      = S_infinity/log n + o(1/log n).
+
+  Thus the square scale needed by the original reciprocal observable
+  is controlled without an additional CX in this actual factorization
+  route. An arbitrary AxisReadout alone does not supply Factorization,
+  the full-resolvent identification, or this estimate.
+
+STRENGTH_BX_RECORD BX-07
+Title: Finite harmonic deficit and the critical remainder criterion
+Status: B-Tier closed on paper; new quantitative endpoint not Lean-checked
+Dependencies: BX-06; BS-03, BS-04, BS-05, BS-06
+
+Statement:
+
+  Define
+    J_n = log n (2 - M_n(v))
+        = 2 log n - sum_(j=1)^n v_j/j,   n>=2.
+
+  Then:
+
+    line law
+      => J_n = 2 log n - V + o(1) for a finite V;
+
+    an off-line marked zero
+      => exists K < infinity, forall n>=2, J_n <= K.
+
+  Consequently
+
+    line law
+      iff J_n is unbounded above
+      iff J_n -> +infinity.
+
+Complete derivation of the off-line branch:
+
+  Fix one off-line marked zero. The actual CenteredDivisor supplied
+  by G gives distinct atoms at (x,y) and (-x,y), with x!=0, each of
+  mass at least one. Only this fixed pair is used; the full divisor
+  may have infinitely many atoms.
+
+  For B>|x| its scaled contribution is
+
+    g(B) = B(B-x)/((B-x)^2+y^2)
+         + B(B+x)/((B+x)^2+y^2).
+
+  Putting the two fractions over the common denominator gives exactly
+
+    g(B)-2 =
+      2[ B^2(x^2-y^2) - (x^2+y^2)^2 ]
+      / [ ((B-x)^2+y^2)((B+x)^2+y^2) ].
+
+  When B>=max(1,2|x|), the denominator is at least B^4/16.
+  In particular, with
+    K_pair = 32( |x^2-y^2| + (x^2+y^2)^2 ),
+  one has |g(B)-2| <= K_pair/B^2.
+
+  The positive-integral comparison in CenteredDivisor.pair_excess gives
+    B_j(R_j-C_j) >= g(B_j)
+  on the tail where both kernel branches are active. Hence
+
+    v_j >= 2 - K_pair/B_j^2 - |e_j|.
+
+  Therefore
+    (2-v_j)_+ <= K_pair/B_j^2 + |e_j|
+  eventually. Since B_j>=2j, the harmonic sum of the first term is
+  bounded by a constant times sum j^(-3). BX-06 handles the second.
+  The finite initial part is finite. Thus
+
+    K = sum_(j>=1) (2-v_j)_+/j < infinity.
+
+  Using H_n>=log n,
+
+    J_n = 2(log n-H_n) + sum_(j=1)^n (2-v_j)/j
+        <= sum_(j=1)^n (2-v_j)_+/j
+        <= K.
+
+Complete derivation of the line branch:
+
+  Support and the exact gap identity give R_j=C_j at every anchor.
+  Thus v_j=-e_j. BX-06 implies absolute convergence of sum v_j/j.
+  With V its sum, J_n=2log n-V+o(1), so J_n->+infinity.
+  This proves both equivalences.
+
+Variable-budget corollary at the exact mean:
+
+  Let omega(n)->+infinity and omega(n)/log n->0. Then
+
+    line law
+      iff M_n(v) <= 2 - omega(n)/log n
+          at arbitrarily large n.
+
+  Forward: M_n(v)->0 while the displayed budget tends to two.
+  Reverse: each successful n gives J_n>=omega(n); the successful n
+  are unbounded, so J_n is unbounded above.
+
+Variable-budget corollary for the actual prime blocks:
+
+  In addition assume BlockLimit D P. Then the line law is equivalent to
+
+    forall n0, exists n>=max(n0,2), exists N,
+      forall X0, exists X>=X0:
+        L_n(Q)-P(n,N,X) <= 2 - omega(n)/log n.
+
+  Reverse proof: freeze a successful n and N. The fixed-(n,N) limit
+  and unbounded successful X imply
+
+    L_n(Q)-L_n(j |-> testIntegral D j N)
+      <= 2 - omega(n)/log n.
+
+  If this failed, convergence would force the reverse strict inequality
+  at every sufficiently large X, contradicting success. The compact
+  minorants testIntegral_le and positive weights give M_n(v) no larger
+  than the left side. Hence J_n>=omega(n), and the previous theorem
+  applies.
+
+  Forward proof: use the existing iff_blockBound with the fixed budget
+  one. Since omega(n)/log n->0, eventually the new budget is greater
+  than one. The same arbitrarily late successful n,N,X then work.
+
+  No exchange of n, N, X limits has been made. In particular N is still
+  chosen before the unbounded successful X.
+
+Concrete universal rate:
+  For sufficiently large n choose omega(n)=log log n. The admissible
+  budget is
+
+    2 - (log log n)/(log n).
+
+  The rate may be fixed once for every object. The constants K and the
+  successful prefix lengths remain object-dependent.
+
+Optional exact optimized block identity:
+
+  For fixed n>=2 and under BlockLimit D P, define
+
+    B_n = inf_N liminf_(X->infinity) [L_n(Q)-P(n,N,X)].
+
+  The inner limit exists and equals
+    L_n(Q)-L_n(j |-> testIntegral D j N).
+  Every such value is at least M_n(v), by the minorant. Finite-sum
+  convergence as N->infinity gives limit M_n(v). A sequence bounded
+  below by its limit has infimum equal to that limit. Therefore
+
+    B_n = M_n(v).
+
+  The critical-remainder criterion also holds with B_n in place of
+  M_n(v). The infimum need not be attained at a finite N.
+
+STRENGTH_BX_RECORD BX-08
+Title: Synchronized finite comparison and one-sided error certificates
+Status: B-Tier closed on paper; new receiver not Lean-checked
+Dependencies: BX-07; BS-06, BS-07
+
+Statement:
+
+  Let P(n,N,X) be any real statistic. Suppose n_k>=2, n_k->infinity,
+  and at the SAME finite triples (n_k,N_k,X_k) there are proved bounds
+
+    L_(n_k)(Q)-P(n_k,N_k,X_k) <= c_k,
+    P(n_k,N_k,X_k)-L_(n_k)(C) <= delta_k.
+
+  If
+    log(n_k) [2-c_k-delta_k]
+  is unbounded above, then the object's line law holds.
+
+Complete derivation:
+
+  The exact finite-sum subtraction identity gives
+
+    M_(n_k)(v)
+      = [L_(n_k)(Q)-P(n_k,N_k,X_k)]
+        +[P(n_k,N_k,X_k)-L_(n_k)(C)]
+      <= c_k+delta_k.
+
+  Consequently J_(n_k)>=log(n_k)[2-c_k-delta_k].
+  Its unboundedness contradicts the finite upper bound in the off-line
+  branch of BX-07. Therefore every marked zero lies on the line.
+
+  No separate sign condition on c_k or delta_k is required.
+  Neither N_k nor X_k must tend to infinity. Only these actual common
+  finite witnesses are used. Exact reconstruction and a ceiling valid
+  at all radii/cutoffs are sufficient ways to obtain the certificates,
+  but are not hypotheses of this receiver.
+
+Examples of sufficient total budgets:
+
+  c_k+delta_k <= 2-eta for some fixed eta>0;
+  c_k+delta_k <= 2-(log log n_k)/(log n_k);
+  more generally 2-omega(n_k)/log(n_k), with omega(n_k)->infinity.
+
+  The last two are admitted by the new quantitative argument even when
+  liminf(c_k+delta_k)=2.
+
+Compact-test calibration:
+
+  Set
+    T_(n,N)=L_n(j |-> testIntegral D j N).
+  testIntegral_le implies T_(n,N)<=L_n(C).
+
+  It is enough to prove, at the same chosen triples,
+
+    L_n(Q)-P(n,N,X) <= c,
+    P(n,N,X)-T_(n,N) <= e,
+
+  with log n(2-c-e) unbounded above. A nonnegative upper bound on
+  (P-T_(n,N))_+ is also sufficient. Only overestimation by P can conceal
+  the required positive gap.
+
+Selected-family composition:
+
+  TWO SECTORS:
+    Keep the original DownwardProviders. Supply actual adapter,
+    factorization and decompositions for each Grand and motivic object.
+    Apply this receiver objectwise; selected_iff_grand_motivic gives URH.
+
+  SINGLE GRAND GAMMA ROUTE:
+    Keep the additional motivic-to-Grand ZeroCover. GammaExpansion
+    supplies the matching Factorization as in the existing capstone.
+    Apply this receiver to each Grand object and restrict through that
+    cover. The same URH follows.
+
+  Neither composition constructs its actual data or comparisons.
+
+STRENGTH_BX_RECORD BX-09
+Title: Zero-liminf reciprocal means and the controlled factor substitution
+Status: B-Tier closed on paper; new strengthened endpoint not Lean-checked
+Dependencies: BS-05, BS-08, BS-09, BS-10; BX-06 for factor substitution
+
+Original-scope statement:
+
+  Fix only an actual AxisReadout Z B R A. Here B is the actual anchor
+  sequence and need not be the odd sequence. Define
+
+    E_j = B_j( B_j(R_j-A_j)-1 ),
+    U_n = M_n(E),  n>=2.
+
+  Then the following alternatives hold:
+
+    line law => U_n -> -infinity;
+    off-line zero => exists d>0, eventually U_n>d.
+
+  Thus the line law is equivalent to
+
+    forall eta>0, forall N, exists n>=max(N,2), U_n<=eta,
+
+  or, equivalently, liminf U_n<=0 in the EXTENDED real numbers.
+
+Complete derivation:
+
+  On the line, support and the gap identity give R_j-A_j=0, hence
+  E_j=-B_j. Since B_j->+infinity, for every K eventually E_j<=K-1.
+  logAverage_eventually_lt gives eventually U_n<K.
+
+  Off the line, AxisReadout.reciprocal_excess_eventual gives epsilon>0
+  with E_j>epsilon eventually. logAverage_eventually_gt then gives
+  eventually U_n>epsilon/2. Taking eta=epsilon/4 contradicts the
+  quantified criterion. This proves the equivalence.
+
+  For any fixed sequence alpha_n->0, the equivalent condition is
+  U_n<=alpha_n at arbitrarily large n. In unnormalized form, an upper
+  error o(log n) in sum E_j/j is sufficient.
+
+One-sided approximation version:
+
+  On one common cofinal set S of n>=2, suppose
+    U_n <= V_n+r_n,
+    liminf_(n in S) V_n <= c,
+    limsup_(n in S) r_n <= delta,
+  with finite c,delta and c+delta<=0.
+
+  Fix eta>0. Eventually r_n<=delta+eta/2 on S, while arbitrarily late
+  V_n<=c+eta/2. Intersect these two conditions to obtain U_n<=eta.
+  The quantified criterion above proves the line law.
+
+  For an approximate gap Gtilde_j, the relevant exact difference is
+
+    E_j-Etilde_j = B_j^2[(R_j-A_j)-Gtilde_j].
+
+  Thus a sufficient upper error is
+
+    (1/log n) sum_(j=1)^n
+      B_j^2 [(R_j-A_j)-Gtilde_j]_+ / j.
+
+  This is the square scale. A bare o(1) estimate for a B-scaled gap
+  cannot be multiplied by B without further information.
+
+Derived factor substitution under the stronger actual data:
+
+  In the odd-anchor full-resolvent/factorization route of BX-06, the
+  square-scale error is summable. Therefore replacing R by Q changes
+  the reciprocal mean by O(1/log n). The same zero-liminf criterion
+  holds for E^Q_j=B_j(B_j(Q_j-C_j)-1). This does not add a new CX to
+  that route, and does not add factorization to arbitrary readouts
+  without an actual supplied identification.
+
+Finite square-weighted test interface:
+
+  For the existing odd tests u_(j,N), define
+
+    V2_(n,N)(t) =
+      (1/log n) sum_(j=1)^n [B_j^2/j] u_(j,N)(t).
+
+  This is a continuous compactly supported nonnegative test, by finite
+  positive linear combination. Let
+
+    A2_n = (1/log n) sum_(j=1)^n B_j^2 A_j/j,
+    R2_n = (1/log n) sum_(j=1)^n (B_j^2 R_j-B_j)/j.
+
+  Then U_n=R2_n-A2_n exactly. For a statistic evaluated directly on V2,
+
+    U_n = [R2_n-P(V2_(n,N),X)] + [P(V2_(n,N),X)-A2_n].
+
+  The one-sided approximation version applies. Actual reconstruction
+  or a proved ceiling on these tests remains an input. For summed
+  individual evaluations, fixed-prefix finite-sum convergence supplies
+  the limit when the corresponding individual limits are supplied.
+  No finite-cutoff linearity of a generic prime statistic is assumed.
+
+STRENGTH_BX_RECORD BX-10
+Title: Countably cofinal radii and quantitative total-energy recovery
+Status: B-Tier closed on paper; new endpoint not Lean-checked
+Dependencies: BS-05, BS-11, BS-13, BS-14, BS-15
+
+For a sequence c_k in C and b>1 define
+
+  P_(c,b)(j) = sum_(k=0)^(j-1) |c_k|^2/b^(2k),
+  F_(c,b)(n) = (1/log n) sum_(j=1)^n P_(c,b)(j)/j, n>=2.
+
+These are precisely the norms of weightedCoefficient and the cumulative
+logarithmic expression used in LogEnergy. Let b_m>1 satisfy
+
+  forall b>1, exists m, b_m<=b.
+
+For example, b_m=1+2^(-m). No monotonicity is required.
+
+Statement:
+  LogEnergy(c) iff
+    forall m, exists C_m, F_(c,b_m)(n)<=C_m
+    for arbitrarily large n.
+
+Complete derivation:
+
+  Necessity specializes LogEnergy. Conversely fix b>1 and choose
+  b_m<=b. Each nonnegative squared term at b is at most its value at
+  b_m, so P_(c,b)(j)<=P_(c,b_m)(j), and F_(c,b)(n)<=F_(c,b_m)(n).
+  The same C_m and successful prefixes give LogEnergy at b.
+
+Quantitative conclusion:
+
+  If F_(c,b)(n)<=C at arbitrarily large n, then
+
+    sum_(k>=0) |c_k|^2/b^(2k) <= C.
+
+  Indeed fix K>=1. For n>=K, the partial sums are nondecreasing, so
+
+    F_(c,b)(n) >=
+      P_(c,b)(K) [H_n-H_(K-1)]/log n.
+
+  The bracketed harmonic ratio tends to one. Passing along the
+  unbounded successful prefixes gives P_(c,b)(K)<=C. Thus all partial
+  sums are bounded by C; the nonnegative series converges and its
+  total is at most C. In particular C>=0 and |c_k|<=sqrt(C)b^k.
+
+  Applied at the cofinal radii, these inequalities give the exact
+  project Subexponential condition:
+    forall b>1, exists C>=0, forall k, |c_k|<=C b^k.
+
+  Conversely, Subexponential at a with 1<a<b bounds the weighted
+  square terms by C_a^2(a/b)^(2k), a summable geometric series.
+  Its cumulative partial sums converge, and logAverage_tendsto makes
+  F_(c,b)(n) converge to that total. Hence bounded successful prefixes
+  exist. This also proves on paper the equivalence
+    LogEnergy(c) iff WeightedL2(c) iff Subexponential(c).
+
+  No uniform C_m, common successful prefixes, or uniform rate across
+  radii, objects, or sectors is needed.
+
+STRENGTH_BX_RECORD BX-11
+Title: A single prescribed dyadic energy diagonal
+Status: B-Tier closed on paper; new endpoint not Lean-checked
+Dependencies: BX-10; BS-13, BS-15
+
+For m>=1 define
+
+  N_m = 2^m,
+  b_m = 1+1/N_m,
+  E_m(c) = F_(c,b_m)(N_m).
+
+Statement:
+
+  Subexponential(c)
+    iff log(1+E_m(c))/N_m -> 0.
+
+  Equivalently, by BX-10,
+    LogEnergy(c) iff log(1+E_m(c))/2^m -> 0.
+
+  This allows E_m(c)=exp(o(2^m)); bounded diagonal energy is not required.
+
+Complete forward proof:
+
+  Fix a>1 and choose C_a>=0 with |c_k|<=C_a a^k for all k.
+  Because b_m>=1, for j<=N_m,
+
+    P_(c,b_m)(j) <= C_a^2 j a^(2N_m).
+
+  Summing the j-weighted terms gives
+
+    E_m(c) <= C_a^2 N_m a^(2N_m)/log N_m.
+
+  Since a^(2N_m)>=1,
+
+    log(1+E_m(c))/N_m
+      <= 2 log a + log(1+C_a^2 N_m/log N_m)/N_m.
+
+  The second term tends to zero. The expression on the left is
+  nonnegative. Letting a decrease to one proves convergence to zero.
+
+Complete reverse proof:
+
+  For k>=1 choose the least dyadic N_m>k. Then k<N_m<=2k.
+  The last outer summand, at j=N_m, contains the k-th coefficient.
+  Therefore
+
+    E_m(c) >= |c_k|^2/[N_m log N_m b_m^(2k)].
+
+  Put A_m=sqrt(N_m log N_m)b_m^k, which is at least one for N_m>=2.
+  The inequality
+    1+|c_k| <= (1+A_m)sqrt(1+E_m(c))
+              <= 2 A_m sqrt(1+E_m(c))
+  yields
+
+    log(1+|c_k|)/k
+      <= (log 2)/k
+         + [log N_m+log log N_m]/(2k)
+         + log b_m
+         + [N_m/(2k)] [log(1+E_m(c))/N_m].
+
+  Each term tends to zero: N_m<=2k, b_m->1, and the final bracket
+  tends to zero by assumption. Thus log(1+|c_k|)/k->0.
+  For any a>1 this gives |c_k|<=a^k eventually; a finite constant
+  absorbs the initial indices, including k=0. This is Subexponential.
+
+  The prescribed dyadic sampling has bounded multiplicative gaps.
+  Arbitrarily sparse successful dyadic indices cannot replace this
+  limit without an additional scale-gap condition.
+
+STRENGTH_BX_RECORD BX-12
+Title: Energy only on the right-zero transfer image
+Status: B-Tier closed on paper; new selected composition not Lean-checked
+Dependencies: BX-10 or BX-11; BS-10, BS-12, BS-15, BS-16, BS-17
+
+Fix an actual AxisReadout W for a marked predicate Z, an auxiliary
+AutomorphicData T, and a subset I of T.Datum.
+
+Assume the following explicit inputs:
+
+  (a) For every s with Z(s) and Re(s)>1/2, there exist d in I and t
+      with NontrivialZero T d t and Re(t)>1/2.
+
+  (b) For every d in I, finitePrimeLaguerre T d satisfies either the
+      cofinal-radius condition of BX-10 or the diagonal condition
+      of BX-11.
+
+  (c) The model has ExponentialTail T and TaylorObstruction T.
+      The existing PrimeCayleyContinuationInputs T package supplies
+      these through its named exponentialTail and taylorObstruction
+      source endpoints. Its prime identity, absolute prime moment,
+      and holomorphic continuation fields remain actual inputs.
+
+Statement:
+  Z satisfies the line law, and W satisfies its exact sparse budget.
+
+Complete derivation:
+
+  Fix d in I. BX-10/BX-11 give Subexponential for its finite prime
+  coefficients. ExponentialTail gives a bounded difference between
+  those coefficients and taylorCoefficient T d. If the bound is B,
+  then for every b>1 a finite bound C b^k on the prime coefficients
+  gives (B+C)b^k on the Taylor coefficients, since b^k>=1. Thus the
+  Taylor coefficients are subexponential.
+
+  TaylorObstruction says that a right-half-plane nontrivial zero
+  forces some exponential base b>1 to exceed every such coefficient
+  bound. This contradicts the preceding subexponential estimate.
+  Hence RightZeroFreeAt T d holds for each d in I.
+
+  If Z had a right-hand zero, (a) would transfer it to a forbidden
+  right-hand zero of some d in I. Thus Z has no right-hand zero.
+
+  To recover the full line law from this fact, suppose Z has any
+  off-line marked zero s. The actual AxisReadout atom clause provides
+  a point p=(|Re(s)-1/2|,y) with divisor mass at least one. Its support
+  clause holds outside a null set and says p.1=Re(t)-1/2 for some
+  marked t. If no such t existed, the singleton {p} would be contained
+  in that null exceptional set, giving zero mass, a contradiction.
+  Such a t therefore exists, and Re(t)-1/2=|Re(s)-1/2|>0. This
+  contradicts the absence of right-hand marked zeros.
+
+  The line law follows. AxisReadout.iff_sparse gives the original
+  exact sparse bound.
+
+Contract improvements:
+
+  Energy is required only on I. I need not be the whole model universe
+  and need not be closed under duality.
+
+  The current RightMarkTransfer source asks Re(s)=Re(t). The proof
+  needs only Re(t)>1/2. In particular Re(t)>=Re(s) suffices.
+  No equality of imaginary coordinates is required.
+
+  Reflection for the auxiliary arithmetic model is unnecessary.
+  The original readout's atom and support clauses supply the required
+  right-hand mark for the selected predicate.
+
+Selected-family root:
+
+  Retain H-01..H-05. For Grand and motivic separately choose models
+  S,T, subsets I_G,I_M, actual right-zero transfers, and the inputs
+  (b),(c) on those subsets. Apply the result to every original object.
+  The unchanged selected split and sparse-budget root give URH.
+
+  Models, subsets, constants, and rates may differ between sectors.
+  No countability of the Grand or motivic object types is assumed.
+  The dyadic condition uses one prescribed numerical scale for EACH
+  relevant model object; it is not a countable enumeration of all
+  selected objects.
+
+  This proves a conditional implication to URH. No converse from URH
+  to arbitrary auxiliary-model energy is asserted.
+
+24. BOUNDARIES AND COUNTEREXAMPLES
+---------------------------------
+
+24.1 A fixed C/log n margin cannot replace an unbounded numerator.
+
+  At the positive-kernel level take a reflected pair at (+/-1/4,Y).
+  Choose Y>=1/4. The exact pair formula in BX-07 gives 0<g(B_j)<2
+  for every odd anchor.
+
+  Given any finite C, choose m with H_m>C+2. Then choose Y so large
+  that g(B_j)<=1 for j<=m; for example use the upper bound
+    g(B_j)<=2B_j^2/Y^2.
+  For n>=m,
+
+    sum_(j=1)^n (2-g(B_j))/j >= H_m.
+
+  Since H_n-log n<=1,
+
+    log n[2-M_n(g)] >= H_m-2 > C.
+
+  Thus this off-line pair has M_n(g)<2-C/log n eventually. An
+  unbounded numerator omega defeats every finite object-dependent
+  cap; a fixed numerator cannot do so uniformly.
+
+  This is a sharpness model for the pair/positivity receiver. It is
+  not a purported counterexample among the literal selected objects.
+
+24.2 Separate successful cutoffs cannot be added.
+
+  A comparison residual can be 0 at even X and 2 at odd X, while its
+  ceiling error is 2 at even X and 0 at odd X. Both have infinitely
+  many zero values, but their sum is always two. BX-08 therefore
+  requires the same n,N,X for both inequalities.
+
+24.3 Fixed-prefix reconstruction does not validate an arbitrary diagonal.
+
+  P(n,N,X)=T_(n,N)+3*1_(X<=n) converges to T_(n,N) for every fixed n,N.
+  Along X_n=n its error is always three. Either choose cutoffs after
+  the appropriate fixed-prefix convergence bounds, or certify their
+  actual one-sided errors as in BX-08.
+
+24.4 A fixed positive reciprocal-mean tolerance is insufficient.
+
+  For the original AxisReadout scope, fix sigma>0 and choose
+  0<a<sigma. Take one unit atom at (a,0), a marked zero at 1/2+a,
+  B_j=a+j+2, A_j=0, and R_j=1/(B_j-a). The readout fields hold and
+
+    E_j = a B_j/(B_j-a) -> a.
+
+  Hence M_n(E)->a<sigma despite the off-line zero. The zero-liminf
+  boundary in BX-09 cannot be replaced uniformly by a fixed positive
+  tolerance without stronger structural information.
+
+24.5 Finitely many reciprocal radii are insufficient.
+
+  If every tested radius is at least b0>1, choose 1<a<b0 and c_k=a^k.
+  Each tested weighted square series converges, while c is not
+  subexponential. Right cofinality at one is essential in BX-10.
+
+  Conversely a uniform radius-independent total-energy constant is
+  unnecessary: c_k=1 is subexponential, but
+    sum b^(-2k)=1/(1-b^(-2))
+  diverges as b decreases to one.
+
+24.6 Sparse diagonal sampling can hide spikes.
+
+  For example let N_r=2^(2^r), put c_(N_r)=exp(N_r), and put all
+  other coefficients equal to zero. At the sampled prefix N_r the
+  current spike is excluded because the inner sum has k<j<=N_r.
+  The largest earlier spike has index N_(r-1)=sqrt(N_r).
+  Consequently
+    log(1+F_(c,1+1/N_r)(N_r))/N_r -> 0,
+  bounded by a constant times (sqrt(N_r)+log N_r)/N_r.
+  Nevertheless c is not subexponential.
+
+  Thus success on an arbitrary unbounded subset of the dyadic scales
+  does not replace the full prescribed limit in BX-11.
+
+25. DIRECT SOURCE INDEX FOR THE NEW DERIVATIONS
+-----------------------------------------------
+
+The following source index is generated with exact repository paths and
+immutable URLs. BS entries are dependencies, not new proof-pass receipts.
+The new BX endpoint statements are proved in Section 23 and await their
+own named Lean extraction and authorized native verification.
+
+STRENGTH_SOURCE_RECORD BS-01
+Declarations:
+  Secondgen.Admission.OddURH.log_derivative_real_tendsto
+  Secondgen.Admission.OddURH.odd_log_derivative_tendsto
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSeriesTail.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSeriesTail.lean
+Role: BX-06 uses the coefficient-two asymptotic explicitly derived inside the private weighted_logMul_limit proof, plus LSeries.tendsto_cpow_mul_atTop and the eventual LSeries_deriv identity. The strengthened exponential bound is new paper work; the private helper is not advertised as a public callable endpoint.
+Evidence: Source at the CV-03 revision; retain the exact existing AXL/AXG/import classifications. This entry adds no axiom report for a strengthened BX.
+
+STRENGTH_SOURCE_RECORD BS-02
+Declarations:
+  Secondgen.Admission.OddURH.Factorization
+  Secondgen.Admission.OddURH.factorTerm
+  Secondgen.Admission.OddURH.Factorization.approx
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHNormalization.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHNormalization.lean
+Role: The actual coefficient normalization, convergence and local product factorization. The same source calculation identifies the eventual full-minus-factor readout used in BX-06.
+Evidence: Source at the CV-03 revision; retain the exact existing AXL/AXG/import classifications. This entry adds no axiom report for a strengthened BX.
+
+STRENGTH_SOURCE_RECORD BS-03
+Declarations:
+  Secondgen.Admission.OddURH.scaled_axisKernel_tendsto
+  Secondgen.Admission.OddURH.CenteredDivisor.pair_excess
+  Secondgen.Admission.OddURH.CenteredDivisor.iff_below_two
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPair.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPair.lean
+Role: Actual distinct reflected unit atoms and the positive two-atom integral inequality. BX-07 adds the explicit O(B^(-2)) rate and finite harmonic deficit.
+Evidence: Source at the CV-03 revision; retain the exact existing AXL/AXG/import classifications. This entry adds no axiom report for a strengthened BX.
+
+STRENGTH_SOURCE_RECORD BS-04
+Declarations:
+  Secondgen.Admission.OddURH.adapterFactorGap
+  Secondgen.Admission.OddURH.adapterFactorGap_zero
+  Secondgen.Admission.OddURH.adapterFactorGap_excess
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFactorGap.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFactorGap.lean
+Role: Exact identification of v_j and the existing qualitative gap dichotomy; BX-07 strengthens its quantitative conclusion.
+Evidence: Source at the CV-03 revision; retain the exact existing AXL/AXG/import classifications. This entry adds no axiom report for a strengthened BX.
+
+STRENGTH_SOURCE_RECORD BS-05
+Declarations:
+  Secondgen.Admission.OddURH.logAverage
+  Secondgen.Admission.OddURH.logAverage_one_tendsto
+  Secondgen.Admission.OddURH.logAverage_mono
+  Secondgen.Admission.OddURH.logAverage_fixed_limit
+  Secondgen.Admission.OddURH.logAverage_eventually_gt
+  Secondgen.Admission.OddURH.logAverage_eventually_lt
+  Secondgen.Admission.OddURH.logAverage_tendsto
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogAverage.lean
+Role: Positive harmonic weighting, fixed-prefix finite-sum limits and mean convergence. Its proof of logAverage_one_tendsto also displays the harmonic bounds used in BX-07.
+Evidence: Source at the CV-03 revision; retain the exact existing AXL/AXG/import classifications. This entry adds no axiom report for a strengthened BX.
+
+STRENGTH_SOURCE_RECORD BS-06
+Declarations:
+  Secondgen.Admission.OddURH.logMoment
+  Secondgen.Admission.OddURH.logMoment_sub
+  Secondgen.Admission.OddURH.BlockBound
+  Secondgen.Admission.OddURH.BlockLimit
+  Secondgen.Admission.OddURH.logMoment_limit
+  Secondgen.Admission.OddURH.blockBound_transfer
+  Secondgen.Admission.OddURH.iff_blockBound
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBlock.lean
+Role: Ordered fixed-(n,N) arithmetic limits, compact-test comparison and the fixed budget one used for the forward half of the new moving-budget equivalence.
+Evidence: Source at the CV-03 revision; retain the exact existing AXL/AXG/import classifications. This entry adds no axiom report for a strengthened BX.
+
+STRENGTH_SOURCE_RECORD BS-07
+Declarations:
+  Secondgen.Admission.OddURH.BlockCeiling
+  Secondgen.Admission.OddURH.BlockLimit.ceiling
+  Secondgen.Admission.OddURH.line_of_block_ceiling
+  Secondgen.Admission.OddURH.selected_iff_summed_blocks
+  Secondgen.Admission.OddURH.selected_urh_of_block_ceilings
+  Secondgen.Admission.OddURH.selected_iff_gamma_blocks
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean
+Role: Existing selected capstones and explicit coverage/gamma inputs. BX-08 weakens the comparison/error certificate while retaining the actual structural hypotheses.
+Evidence: Source at the CV-03 revision; retain the exact existing AXL/AXG/import classifications. This entry adds no axiom report for a strengthened BX.
+
+STRENGTH_SOURCE_RECORD BS-08
+Declarations:
+  Secondgen.Admission.OddURH.ReciprocalMean
+  Secondgen.Admission.OddURH.AxisReadout.iff_reciprocal_mean
+  Secondgen.Admission.OddURH.selected_iff_reciprocal_means
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMean.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMean.lean
+Role: Original two-sector signed-mean receiver; BX-09 proves its zero-liminf and error-tolerant versions.
+Evidence: Source at the CV-03 revision; retain the exact existing AXL/AXG/import classifications. This entry adds no axiom report for a strengthened BX.
+
+STRENGTH_SOURCE_RECORD BS-09
+Declarations:
+  Secondgen.Admission.OddURH.reciprocalExcess
+  Secondgen.Admission.OddURH.AxisReadout.reciprocal_excess_eventual
+  Secondgen.Admission.OddURH.AxisReadout.iff_reciprocal
+  Secondgen.Admission.OddURH.AxisReadout.sparse_of_reciprocal_error
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReciprocal.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHReciprocal.lean
+Role: Uniform positive reciprocal excess from a single off-line atom, needed for the sharp zero boundary in BX-09.
+Evidence: Source at the CV-03 revision; retain the exact existing AXL/AXG/import classifications. This entry adds no axiom report for a strengthened BX.
+
+STRENGTH_SOURCE_RECORD BS-10
+Declarations:
+  Secondgen.Admission.OddURH.AxisReadout
+  Secondgen.Admission.OddURH.AxisReadout.iff_sparse
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean
+Role: Actual measure, atom, support, integrability, anchor growth and gap fields. BX-12's reflection-to-a-right-mark proof uses precisely atom and support.
+Evidence: Source at the CV-03 revision; retain the exact existing AXL/AXG/import classifications. This entry adds no axiom report for a strengthened BX.
+
+STRENGTH_SOURCE_RECORD BS-11
+Declarations:
+  Secondgen.Admission.OddURH.summable_iff_log_prefix
+  Secondgen.Admission.OddURH.LogEnergy
+  Secondgen.Admission.OddURH.weightedL2_iff_logEnergy
+  Secondgen.Admission.OddURH.finiteArithmeticBound_iff_logEnergy
+  Secondgen.Admission.OddURH.rightZeroFree_of_logEnergy
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXEnergy.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/0755486dee4c51cd4c58987ebe7f1895444792d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXEnergy.lean
+Role: Newer prepared source for cumulative logarithmic square energy. BX-10 gives quantitative total-energy recovery, and BX-11 supplies the prescribed dyadic alternative.
+Evidence: Source inspected at S-ENERGY. No matching native receipt for this revision is established here; CV-03 is not transferred to it.
+
+STRENGTH_SOURCE_RECORD BS-12
+Declarations:
+  Secondgen.Admission.OddURH.AxisReadout.right_mark
+  Secondgen.Admission.OddURH.AxisReadout.iff_no_right
+  Secondgen.Admission.OddURH.AxisReadout.sparse_iff_no_right
+  Secondgen.Admission.OddURH.RightMarkTransfer
+  Secondgen.Admission.OddURH.AxisReadout.sparse_of_logEnergy
+  Secondgen.Admission.OddURH.rightTransferOfStrip
+  Secondgen.Admission.OddURH.selected_iff_no_right
+  Secondgen.Admission.OddURH.selected_urh_of_logEnergy
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXRight.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/0755486dee4c51cd4c58987ebe7f1895444792d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXRight.lean
+Role: Newer prepared source for right-mark transport and the original two-sector energy receiver. BX-12 restricts energy to the transfer image and weakens exact abscissa matching.
+Evidence: Source inspected at S-ENERGY. No matching native receipt for this revision is established here; CV-03 is not transferred to it.
+
+STRENGTH_SOURCE_RECORD BS-13
+Declarations:
+  LanglandsAssembly.GrandRHAxiomTransport.weightedCoefficient
+  LanglandsAssembly.GrandRHAxiomTransport.norm_weightedCoefficient
+  LanglandsAssembly.GrandRHAxiomTransport.rightZeroFree_of_finiteArithmeticBound
+File: langlands-assembly/LanglandsAssembly/GrandRHAxiomTransport.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/0755486dee4c51cd4c58987ebe7f1895444792d9/langlands-assembly/LanglandsAssembly/GrandRHAxiomTransport.lean
+Role: Exact normalization c_k/b^k and existing arithmetic right-zero receiver.
+Evidence: Source inspected at S-ENERGY. No matching native receipt for this revision is established here; CV-03 is not transferred to it.
+
+STRENGTH_SOURCE_RECORD BS-14
+Declarations:
+  LanglandsAssembly.GrandRHNativeCircle.WeightedL2
+  LanglandsAssembly.GrandRHNativeCircle.weightedEnergy
+  LanglandsAssembly.GrandRHNativeCircle.weightedL2_iff_subexponential
+File: langlands-assembly/LanglandsAssembly/GrandRHNativeCircle.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/0755486dee4c51cd4c58987ebe7f1895444792d9/langlands-assembly/LanglandsAssembly/GrandRHNativeCircle.lean
+Role: Weighted square summability and its equivalence with the exact project subexponential growth condition.
+Evidence: Source inspected at S-ENERGY. No matching native receipt for this revision is established here; CV-03 is not transferred to it.
+
+STRENGTH_SOURCE_RECORD BS-15
+Declarations:
+  LanglandsAssembly.GrandRHArithmeticSkeleton.NontrivialZero
+  LanglandsAssembly.GrandRHArithmeticSkeleton.finitePrimeLaguerre
+  LanglandsAssembly.GrandRHArithmeticSkeleton.Subexponential
+  LanglandsAssembly.GrandRHArithmeticSkeleton.FiniteArithmeticBound
+  LanglandsAssembly.GrandRHArithmeticSkeleton.ExponentialTail
+  LanglandsAssembly.GrandRHArithmeticSkeleton.TaylorObstruction
+  LanglandsAssembly.GrandRHArithmeticSkeleton.boundedDifference_of_exponentialTail
+  LanglandsAssembly.GrandRHArithmeticSkeleton.subexponential_transfer
+  LanglandsAssembly.GrandRHArithmeticSkeleton.rightZeroFreeAt_of_taylorBound
+File: langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/0755486dee4c51cd4c58987ebe7f1895444792d9/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean
+Role: Pointwise coefficient-to-right-zero contradiction. BX-12 applies it only to d in the transfer image.
+Evidence: Source inspected at S-ENERGY. No matching native receipt for this revision is established here; CV-03 is not transferred to it.
+
+STRENGTH_SOURCE_RECORD BS-16
+Declarations:
+  LanglandsAssembly.GrandRHNativeAnalyticClosure.PrimeCayleyContinuationInputs
+  LanglandsAssembly.GrandRHNativeAnalyticClosure.PrimeCayleyContinuationInputs.exponentialTail
+  LanglandsAssembly.GrandRHNativeAnalyticClosure.PrimeCayleyContinuationInputs.taylorObstruction
+File: langlands-assembly/LanglandsAssembly/GrandRHNativeAnalyticClosure.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/0755486dee4c51cd4c58987ebe7f1895444792d9/langlands-assembly/LanglandsAssembly/GrandRHNativeAnalyticClosure.lean
+Role: The actual prime identity, absolute prime moment, and Cayley holomorphic continuation fields. Their source reductions supply the explicit tail and obstruction inputs of BX-12.
+Evidence: Source inspected at S-ENERGY. No matching native receipt for this revision is established here; CV-03 is not transferred to it.
+
+STRENGTH_SOURCE_RECORD BS-17
+Declarations:
+  Secondgen.Admission.OddURH.selected_iff_sparse_budgets
+  Secondgen.Admission.OddURH.selected_b_tier_root
+File: OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean
+Role: Same selected family, original H-01..H-07 order, and exact final sparse-budget assembly. These remain subject to the source/import evidence qualifications in the earlier register.
+Evidence: Source at the CV-03 revision; retain the exact existing AXL/AXG/import classifications. This entry adds no axiom report for a strengthened BX.
+
+26. UPDATED ACTIVE FRONTIER AND EVIDENCE INVENTORY
+--------------------------------------------------
+
+Original suppliers:
+  WX-01: actual Hecke-to-Grand zero coverage.
+  WX-02: actual literal Dedekind-to-Hecke zero coverage.
+  WX-03: actual finite-Hecke containing-Dedekind product.
+  WX-04: actual Grand readout family.
+  WX-05: actual motivic readout family.
+  WX-06: actual Grand independent upper comparison.
+  WX-07: actual motivic independent upper comparison.
+
+All seven remain open. No selected arithmetic provider was constructed
+by these generic receiving theorems.
+
+New ways to supply the comparison contracts:
+  BX-07/BX-08: in the actual centered-factor route, use a moving budget
+    approaching two with unbounded accumulated margin, or synchronized
+    finite comparison/error certificates.
+  BX-09: in the original readout route, use zero-liminf reciprocal means
+    or a controlled one-sided averaged error.
+  BX-10/BX-11/BX-12: use countably cofinal energy bounds or the prescribed
+    dyadic energy limit on the objects reached by a genuine right-zero
+    transfer, with the explicit analytic continuation package.
+
+Those alternate profiles carry their displayed actual realization,
+factorization, transfer and continuation inputs. They are implementation
+routes inside the existing supplier frontier, not claims that the
+original readouts or arithmetic comparisons have been supplied. They do
+not replace the active route by a stronger unnamed assumption.
+
+B-Tier status:
+  BX-01..BX-05: retained complete paper proofs, with exact named Lean
+    counterparts in the previously passed source import graph.
+  BX-06..BX-12: seven new complete paper derivations in this revision;
+    own strengthened Lean extractions and native verification pending.
+
+Source/evidence status:
+  CV-01, CV-02, CV-03 remain unchanged and tied to their exact sources.
+  CV-03 final reports: 36 = 29 standard-three + 7 family-data.
+  S-ENERGY is a newer inspected source, not a new native work pass.
+  The 17 BS groups index 73 declaration names, with overlap with the
+    earlier indices. This is a dependency index, not a count of newly
+    proved or newly compiled declarations.
+  RHAX00_FAMILY_DATA remains the explicit standing selected-family
+    data axiom in the selected compositions.
+  No Lean execution, new worker request, CI state polling, hashing,
+    final-certification claim, database admission, or binary publication
+    was performed for this B-Tier strengthening.
+
+The analytical receiver is stronger; the actual selected-family supply
+frontier is unchanged. No A-Tierability-ready declaration is issued.
 
 Remaining WX endpoints: 7
 
