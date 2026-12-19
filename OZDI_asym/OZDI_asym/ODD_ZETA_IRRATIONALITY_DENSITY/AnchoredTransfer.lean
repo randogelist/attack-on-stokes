@@ -160,7 +160,8 @@ def affine (k : ℕ) (q : ℚ) : Poly := X (k, 0) - C q
 theorem affine_relation (k : ℕ) (q : ℚ) :
     Relation (affine k q) ↔ Z k = (q : ℂ) := by
   simp only [relation_iff_eval_eq_zero, affine, map_sub, sub_eq_zero, evalP, aeval_X,
-    aeval_C, Z] <;> rfl
+    aeval_C, Z]
+  rfl
 
 /-- Test the old site k even when the multiplier index goes to infinity. -/
 theorem fixed_iff_diagonal (k : ℕ) :
@@ -180,7 +181,7 @@ theorem fixed_iff_diagonal (k : ℕ) :
 theorem anchor_response (k : ℕ) (q : ℚ) (hp : Relation (affine k q)) (j : ℕ) :
     gradient (X (j, 0) * affine k q) (k, 0) = Z j := by
   rw [gradient_mul_of_relation _ _ hp]
-  simp [gradient, affine, evalP, Z, pderiv_X_self]
+  simp [gradient, affine, evalP, Z]
 
 /-- With one known irrational anchor, only the indicated response needs rational descent.
     Descent is the remaining hypothesis on the right, with no assertion that it holds. -/
