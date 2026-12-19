@@ -171,5 +171,13 @@ globs = [
   "PreLean.Spine.Admission.PAHVRBRDifference",
   "PreLean.Spine.Admission.PAHVRBRAsymptotics",
   "PreLean.Spine.Admission.PAHVRBRExamples",
+  "PreLean.Spine.Admission.PAHVRBRShift",
+  "PreLean.Spine.Admission.PAHVRBRSupport",
+  "PreLean.Spine.Admission.PAHVRBRShiftBound",
+  "PreLean.Spine.Admission.PAHVRBRSublinear",
+  "PreLean.Spine.Admission.PAHVRBRExtraction",
+  "PreLean.Spine.Admission.PAHVRBRFixed",
+  "PreLean.Spine.Admission.PAHVRBRGrowing",
+  "PreLean.Spine.Admission.PAHVRBRDecode",
   "PreLean.Spine.Admission.PAHVRPNT",
 ]
