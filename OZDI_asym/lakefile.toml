@@ -72,3 +72,8 @@ globs = ["OZDI_asym.ZETA_FRONTIER.+"]
 name = "OZDIAsymZetaFrontierOddSpecialisation"
 roots = []
 globs = ["OZDI_asym.ZETA_FRONTIER_ODD_SPECIALISATION.+"]
+
+[[lean_lib]]
+name = "OZDIAsymOddZetaIrrationalityDensity"
+roots = []
+globs = ["OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.+"]
