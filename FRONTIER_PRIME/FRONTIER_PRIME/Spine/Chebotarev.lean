@@ -43,8 +43,8 @@ theorem pairMoment_eq_progression {X m J d e : ℕ} (hj : 1 ≤ J)
     by_cases h : k = 1
     · simp [trial, h]
     · simp [trial, h, hk]
-  rw [hf d hdt, hf e het, Nat.lcm_dvd_iff]
-  by_cases h : d ∣ t <;> by_cases k : e ∣ t <;> simp [h, k]
+  rw [hf d hdt, hf e het]
+  by_cases h : d ∣ t <;> by_cases k : e ∣ t <;> simp [Nat.lcm_dvd_iff, h, k]
 
 private theorem raw_le_price {X m : ℕ} (hm : 1 ≤ m) (hl : 4 ≤ Real.log (X : ℝ)) :
     unitCost 2 X / (m : ℝ) ≤ splitCost X m := by
@@ -65,7 +65,7 @@ private theorem raw_le_scale {X m : ℕ} (hm : 1 ≤ m) (hl : 4 ≤ Real.log (X 
   have hL : 0 < Real.log (X : ℝ) := by linarith
   have hL2 : Real.log (X : ℝ) ≤ Real.log (X : ℝ)^2 := by nlinarith
   calc
-    _ = (X : ℝ) / (Real.log (X : ℝ)^2 * (m : ℝ)) := by unfold unitCost; ring
+    _ = (X : ℝ) / (Real.log (X : ℝ)^2 * (m : ℝ)) := by unfold unitCost; rw [div_div]
     _ ≤ _ := div_le_div_of_nonneg_left (Nat.cast_nonneg _) (mul_pos hL ht)
       (mul_le_mul hL2 (by exact_mod_cast Nat.totient_le m) ht.le (sq_nonneg _))
 
@@ -90,7 +90,8 @@ private theorem density_range {d e : ℕ} (hd : 1 ≤ d) (he : 1 ≤ e) :
       Nat.totient_pos.mpr (Nat.lcm_pos hd he))
   unfold splitDensity
   rw [← one_div]
-  exact ⟨by positivity, (div_le_one (by linarith)).mpr ht⟩
+  have ht0 : (0 : ℝ) < ((Nat.lcm d e).totient : ℝ) := by linarith
+  exact ⟨by positivity, (div_le_one ht0).mpr ht⟩
 
 theorem progressions_of_uniform (h : UniformSplitCount) : SplitProgressions := by
   obtain ⟨B,hB,N,hu⟩ := h

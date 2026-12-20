@@ -22,7 +22,7 @@ private theorem euler_ratio (n : ℕ) (hn : 1 ≤ n) :
   have hcast : (∏ p ∈ n.primeFactors, ((p - 1 : ℕ) : ℝ)) =
       ∏ p ∈ n.primeFactors, ((p : ℝ) - 1) := by
     refine Finset.prod_congr rfl fun p hp => ?_
-    rw [Nat.cast_sub (Nat.pos_of_mem_primeFactors hp), Nat.cast_one]
+    rw [Nat.cast_sub (show 1 ≤ p from Nat.pos_of_mem_primeFactors hp), Nat.cast_one]
   have h := congrArg (fun t : ℕ => (t : ℝ)) (Nat.totient_mul_prod_primeFactors n)
   simp only [Nat.cast_mul, Nat.cast_prod] at h
   rw [hcast] at h
@@ -65,7 +65,7 @@ private theorem factor_bound (p : ℕ) (hp : Nat.Prime p) :
       _ = 64 := by norm_num
       _ ≤ _ := le_mul_of_one_le_right (by norm_num) (le_add_of_nonneg_right (by positivity))
   · rw [if_neg h, one_mul]
-    exact large_factor (by exact_mod_cast Nat.le_of_not_gt h)
+    exact large_factor (by exact_mod_cast (show 64 ≤ p by omega))
 
 private theorem small_factor_cost (s : Finset ℕ) :
     (∏ p ∈ s, if p < 64 then (64 : ℝ) else 1) ≤ (64 : ℝ) ^ 64 := by

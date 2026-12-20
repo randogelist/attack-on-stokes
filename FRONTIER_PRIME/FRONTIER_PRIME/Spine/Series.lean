@@ -84,14 +84,14 @@ theorem summable_tail_of_blocks (w : ℕ → ℝ) (P : ℕ → ℝ) (N : ℕ)
           exact Finset.mem_range.mpr (Nat.lt_succ_of_le (Finset.mem_filter.mp hi).2)
         · intro i _ _
           exact hw i
-  refine ⟨Real.summable_of_sum_le hw whole, ?_⟩
+  refine ⟨summable_of_sum_le (f := w) hw whole, ?_⟩
   intro n hn
-  have hs : Summable (fun i : ℕ => if n < i then w i else 0) := by
-    refine Real.summable_of_sum_le ?_ (tail n hn)
-    intro i
-    split
-    · exact hw i
-    · exact le_rfl
-  exact le_of_tendsto hs.hasSum (Filter.Eventually.of_forall (tail n hn))
+  refine Real.tsum_le_of_sum_le (f := fun i : ℕ => if n < i then w i else 0)
+    ?_ (tail n hn)
+  intro i
+  change (0 : ℝ) ≤ if n < i then w i else 0
+  split
+  · exact hw i
+  · exact le_rfl
 
 end FrontierPrime
