@@ -5,10 +5,12 @@ import RHRed.Projection
 import RHRed.FactorialStep
 import RHRedPrimeRoot.Line
 import RHRedPrimeRoot.Interlace
+import RHRedPrimeRoot.Arrow
+import RHRedPrimeRoot.GridFurther
 import PrimeRootPacking
 
 /-! Keep the direct PrimeRoot application for a same-build control. The
-optimized proof retains the uniform prime-root window, changes six local
+optimized proof retains the uniform prime-root window, changes eight local
 lemmas, and folds the resulting analytic and arithmetic proofs together. -/
 
 namespace RHRedPrimeRoot
@@ -24,6 +26,8 @@ private def pack : Lean.CoreM Unit :=
       (``card_hom_lattice_eq_card_equivariant, ``RHRed.Projection.card_hom_lattice_eq_card_equivariant),
       (``_root_.index_stabilizer_line, ``RHRedPrimeRoot.lineIndex),
       (``Data.gridParam_interlace, ``Data.interlaceByCounts),
+      (``Data.paramsCorrespond_first_arrow, ``Data.arrowBySymmetry),
+      (``Data.exists_isSteep, ``Data.steepByRank),
       (``Data.heightPerRow_le, ``RHRed.FactorialStep.heightPerRow_le)]
 
 set_option maxHeartbeats 0 in

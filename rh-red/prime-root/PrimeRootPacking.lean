@@ -124,7 +124,7 @@ private def usesOf (v : Expr) (size : Nat) : IO (Array (Name × List Level)) := 
   return ← used.get
 
 /-- A proof may be embedded only when all uses resolve to the same group
-at its own universe parameters. Keep every dependency of fixed declarations
+with a single vector of universe arguments. Keep the dependencies of fixed declarations
 and of the types of retained theorems. The cap bounds kernel work per group. -/
 private def plan (env : Environment) (s : Result) (root window : Name) :
     CoreM (Array Item) := do
@@ -139,6 +139,7 @@ private def plan (env : Environment) (s : Result) (root window : Name) :
   let mut mixed : NameHashSet := {}
   let mut weight : Std.HashMap Name Nat := {}
   let mut items : Array Item := #[]
+  let mut specialized := 0
   for n in s.order.reverse do
     let row := s.graph[n]!
     if held.contains n || !allowed n then
@@ -151,8 +152,9 @@ private def plan (env : Environment) (s : Result) (root window : Name) :
     let mut group := n
     if n != root && !mixed.contains n then
       if let some (g, us) := owner[n]? then
-        if us == th.levelParams.map Level.param && weight[g]! + row.size ≤ 350000 then
+        if us.length == th.levelParams.length && weight[g]! + row.size ≤ 350000 then
           group := g
+          if us != th.levelParams.map Level.param then specialized := specialized + 1
     if group == n then
       for d in th.type.getUsedConstants do held := held.insert d
     weight := weight.insert group ((weight[group]?).getD 0 + row.size)
@@ -165,7 +167,7 @@ private def plan (env : Environment) (s : Result) (root window : Name) :
         if g != group || vs != us then mixed := mixed.insert d
       else
         owner := owner.insert d (group, us)
-  logInfo m!"PrimeRoot packing {items.size} theorems in {weight.size} groups"
+  logInfo m!"PrimeRoot packing {items.size} theorems in {weight.size} groups, {specialized} specialized"
   return items.reverse
 
 /-- Keep substitutions small even before comparing the two DAGs. A value
@@ -221,9 +223,10 @@ under binders. Make this choice before inserting already packed dependencies,
 so a large closed proof is never beta-expanded at all its call sites. -/
 private def chooseBody (v : Expr) : IO (Expr × Nat) := do
   let base : Expr := (compact false v).run' {}
-  -- At 8193 the alternative is never considered. At a tie it cannot win.
-  let a ← weightUpTo 8193 base
-  if a > 8192 then return (base, 0)
+  -- Try the bounded contractions on tactic-generated proofs as well. A
+  -- shallow redex in a large proof obeys the same per-substitution bound.
+  let a ← weightUpTo 350001 base
+  if a > 350000 then return (base, 0)
   let alt : Expr := (compact true base).run' {}
   if base == alt then return (base, 0)
   let b ← weightUpTo a alt
@@ -244,7 +247,7 @@ private def finishBatch (batch : Array Name) : CoreM Unit := do
 private def build (env : Environment) (items : Array Item) (root dest : Name) :
     CoreM Unit := do
   let mut names : Rewrite.Renames := {}
-  let mut embedded : Std.HashMap Name Expr := {}
+  let mut embedded : Std.HashMap Name (List Name × Expr) := {}
   -- Keys include universe parameters in declaration order. A representative
   -- has already been processed, so no reference can point to a later group.
   let mut first : Std.HashMap (List Name × Expr) Name := {}
@@ -280,12 +283,18 @@ private def build (env : Environment) (items : Array Item) (root dest : Name) :
     if delta > 0 then
       saved := saved + delta
       shortened := shortened + 1
+    -- Each stored body is still open over its own formal universes. Substitute
+    -- at the call site, so nested embeddings compose in the caller's context.
+    -- Do this after reduction to avoid expanding large shared proofs.
     let value := body.replace fun e => match e with
-      | .const d _ => embedded[d]?
+      | .const d us => do
+        let (params, proof) ← embedded[d]?
+        if us == params.map Level.param then return proof
+        return proof.instantiateLevelParams params us
       | _ => none
     prepareMs := prepareMs + ((← IO.monoMsNow) - t₀)
     if item.embed then
-      embedded := embedded.insert n value
+      embedded := embedded.insert n (th.levelParams, value)
       continue
     if n != root && value.equal th.value then continue
     let fresh := if n == root then dest else Name.num `RHRedPrimeRoot.Part names.size
@@ -351,6 +360,12 @@ def run (root dest window : Name) (changes : Array (Name × Name)) : CoreM Unit 
   for n in after.order do reached := reached.insert n
   for n in #[window, `RHRedPrimeRoot.uniform_prime_root_window, `RHRedPrimeRoot.fixed_log_root_window] do
     unless reached.contains n do throwError "Missing prime-root supplier {n}"
+  unless reached.contains `PrimeSeedAdmissibility.IsPrimeRoot do
+    throwError "Missing prime-root predicate"
+  for n in after.order do
+    if n != dest then
+      if let some (.thmInfo th) := env.find? n then
+        if th.type == original.type then throwError "Unexpected RH input {n}"
   for n in #[root, staged, `exists_data, `RHRedWeakPNT.radialRH, `RHRedWeakPNT.prime_window,
       `RHInterchange.directRH, `riemannHypothesis, `New.grh] ++ changes.map Prod.fst do
     if reached.contains n then throwError "Unexpected dependency {n}"
