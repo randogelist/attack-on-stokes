@@ -1,0 +1,8 @@
+import FRONTIER_PRIME.Euler.Continuation
+import FRONTIER_PRIME.ExpandedBoundary
+
+#print axioms FrontierPrime.Expanded.continuation_nonzero_ge_one
+#print axioms FrontierPrime.Expanded.continuation_eq_off_one
+#print axioms FrontierPrime.Expanded.zero_index_transport
+#print axioms FrontierPrime.Expanded.hadamard_transport
+#print axioms FrontierPrime.Expanded.hadamard_iff_one_continuation

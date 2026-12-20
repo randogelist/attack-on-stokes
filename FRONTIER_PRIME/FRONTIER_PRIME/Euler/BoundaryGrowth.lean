@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 private theorem boundary_cancel {a : ℝ} (ha : a ≠ 0) (u v w : ℝ) :
     (a * u) ^ 3 * (v / a) ^ 4 * w * a = u ^ 3 * v ^ 4 * w := by
-  field_simp <;> ring
+  field_simp
 
 theorem boundary_absurd (K : Type) [Field K] [NumberField K]
     (F : TheEndOfRH.DedekindContinuation K) {t : ℝ} (ht : t ≠ 0)
@@ -29,7 +29,7 @@ theorem boundary_absurd (K : Type) [Field K] [NumberField K]
   have ha := hshift a (mul_ne_zero ht' Complex.I_ne_zero)
   have hb := hshift b (mul_ne_zero (mul_ne_zero two_ne_zero ht') Complex.I_ne_zero)
   have hgt : ∀ᶠ x in 𝓝[>] (1 : ℝ), 1 < x := self_mem_nhdsWithin
-  have hne : ∀ᶠ x in 𝓝[>] (1 : ℝ), (x : ℂ) ≠ 1 := by
+  have hne : ∀ᶠ x : ℝ in 𝓝[>] 1, (x : ℂ) ≠ 1 := by
     filter_upwards [hgt] with x hx
     exact_mod_cast hx.ne'
   have hc : Tendsto (fun x : ℝ => (x : ℂ)) (𝓝[>] 1) (𝓝 1) := by
