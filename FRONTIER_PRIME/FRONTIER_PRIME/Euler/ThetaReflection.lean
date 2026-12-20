@@ -26,6 +26,7 @@ theorem reflected_real_completion {m n : ℕ} {a : ℝ} (ha : 0 ≤ a)
   have hx0 : (x : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (by linarith)
   have hx1 : (x : ℂ) - 1 ≠ 0 :=
     sub_ne_zero.mpr (Complex.ofReal_ne_one.mpr (by linarith))
+  unfold fieldMeasure
   rw [completed_real_eq, ← he, hh, Complex.ofReal_add, ← integral_complex_ofReal]
   simp only [symLaplace, Complex.ofReal_add, Complex.ofReal_exp, Complex.ofReal_mul,
     Complex.ofReal_sub, Complex.ofReal_one, Complex.ofReal_div]
