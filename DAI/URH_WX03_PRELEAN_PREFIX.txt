@@ -6,6 +6,7 @@ Original   Native work pass for URHWX03Check at 94bebf100d.
 Cyclotomic Worker 1 checked URHWX03RationalCheck via URHWXCheck at a776f38708.
 Receipts   DAI/URH_WX_NATIVE.md lists the source revisions checked.
 Extensions URHWX03ConductorCheck and URHWX03PowerCheck are uncompiled PreLean.
+Latest     URHWX03ClassificationCheck is uncompiled PreLean.
 Source     OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
 Namespace  Secondgen.Admission.OddURH.WX03
 Paper      DAI/URH_WX03_PRELEAN.md
@@ -22,11 +23,15 @@ literalDedekindFamily H with the reading d.val for every d.
 
   powerProduct    (h : OutsidePowers H)
   selected_powers (M : DirichletModel H) (h : ∀ L, M.PowerReady L)
+  selected_tables (M : DirichletModel H) (h : M.Tables)
 
 The first applies to a mixed family. Supply literal lists only beyond
 singletons and represented Dirichlet powers. The second fixes the
 cyclic field and the number of slots for every L. Its count is the
-order of the primitive character. Both require selected input.
+order of the primitive character. The third accepts a passing finite
+list for each object and shortens it to this same count. With M fixed,
+the last two hypotheses are each necessary and sufficient for the
+literal reading. All three constructions require selected input.
 
 The earlier conductor constructors have the same provider type.
 
@@ -265,12 +270,61 @@ only to the source revisions listed in URH_WX_NATIVE.md.
     both singletons and LevelAt. The example uses two slots at level 5.
 
   URHWX03Pole.lean           Pole.descent rules out a proper Galois
-    overfield with the indicated splitting property. The implication
-    from a Dirichlet list for an arbitrary field to this property and
-    the transport to the intermediate field remain paper steps.
+    overfield with the indicated splitting property. The classification
+    target below supplies the implication for Dirichlet lists.
 
   URHWX03PowerCheck.lean     selected_root_outside_powers and
     selected_orders_outside_powers use powerProduct. selected_root_powers
     and selected_orders_powers use selected_powers M h. The count,
     literal reading and zero cover have separate declarations. No
     selected labelling, closure law or general residual list is inferred.
+
+Arbitrary target fields for Dirichlet lists, uncompiled
+--------------------------------------------------------
+
+  +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX03ClassificationCheck:leanArts
+
+Sections 13–14 give the argument. This separate target imports
+URHWX03PowerCheck, URHWXHeckePlaceSeries and URHWXHeckePlaceTraces
+through its dependencies. The joint URHWXPreleanCheck target and
+the earlier checked targets have not been changed by this addition.
+
+  URHWX03FullSplit.lean      Descent.split_iff characterizes complete
+    splitting by the number of norm-p places, even outside Galois fields.
+
+  URHWX03PrimeTrace.lean     Descent.prime_trace uses the WX-01 place
+    logarithm with all parameters one. prime_count_at_split recovers
+    the list length at primes splitting away from a common modulus.
+
+  URHWX03Stabilizer.lean     Descent.relative_index and split_subfield
+    detect splitting by the action of every prime stabilizer.
+
+  URHWX03NormalCore.lean     Descent.of_constant_count determines the
+    field degree at one good prime. le_of_splitting uses Pole.descent
+    on the fixed field of the normal core.
+
+  URHWX03Transport.lean      Descent.zeta_congr transports ideal counts.
+    embed works in a common Galois field constructed from normal closures.
+
+  URHWX03Capture.lean        Descent.field_of_list obtains the embedding
+    from strip agreement. capture identifies the original reading on
+    the strip with a subgroup product at any common positive level.
+
+  URHWX03Table.lean          Descent.table_iff tests nonemptiness,
+    fullness, distinct lifts and closure under quotients. independent
+    permits any common level. literal_iff_table keeps the product itself.
+
+  URHWX03Unique.lean         Descent.fixed_iff tests a specified field.
+    abelian and unique_field recover the field up to rational isomorphism.
+
+  URHWX03Classification.lean DirichletModel.literal_iff_ready and
+    tables_iff classify literal providers. least and shortest_all
+    compare counts over arbitrary fields. beyond_iff_ready identifies
+    the earlier residual condition with representation of the powers.
+
+  URHWX03ClassificationCheck.lean
+    selected_literal_iff_ready and selected_literal_iff_tables retain
+    the pointwise reading d.val for every d. selected_root_tables and
+    selected_orders_tables use selected_tables M h for h3 and classField.
+    M and h remain explicit. No claim is made for arbitrary unlabelled
+    lists or for the auxiliary reading of BX-18.

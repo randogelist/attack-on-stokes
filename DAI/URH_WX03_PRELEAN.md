@@ -31,8 +31,13 @@ The distinction holds even for one nonprincipal character.
 **Sections 10–12.** The uncompiled [power target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03PowerCheck.lean)
 allows every cyclotomic subfield. A quadratic character modulo 5 needs
 two slots where a full level would need four. Section 12 gives a second
-paper proof of necessity over $\mathbb Q$ using the simple pole. It
-identifies which part of the argument is still outside the source.
+paper proof of necessity over $\mathbb Q$ using the simple pole.
+
+**Sections 13–14.** The uncompiled [classification target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03ClassificationCheck.lean)
+uses only the first trace at each prime to treat arbitrary target
+fields for Dirichlet lists. It recovers the field up to isomorphism,
+gives a finite test for a proposed list and makes the power test
+necessary for *every* literal provider under a Dirichlet model.
 
 ## 1. What must be constructed
 
@@ -788,13 +793,128 @@ Transporting ideals along this identification preserves their norms.
 Section 10 now applies to $K$ and Section 11 forces the power test,
 including the absence of genuine deletions at the original moduli.
 
-**Scope.** On paper, given `M`, this proves that a literal provider
-exists exactly when every object passes `M.PowerReady`. The source
-includes `Pole.descent` under the splitting implication. Deriving that
-implication from the list for an arbitrary field and transporting the
-result back to the subgroup test remain paper steps. Accordingly
-`M.literal_iff_beyond` retains `M.BeyondSubfields` for failed tests
-without a singleton. Any such witness must differ on $S$ from every
-subgroup product. At the actual selected type, neither the labels nor
-the required companion matches are supplied by `RHAX00_FAMILY_DATA`.
-WX-03 and WX-I03 remain open.
+The [power target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03PowerCheck.lean)
+stops at `Pole.descent` and retains `M.BeyondSubfields`. The next
+argument supplies the splitting implication using fewer coefficients.
+
+## 13. Recovering a field from the first prime traces
+
+Take a list $A$ of length $k$ with Dirichlet labels $(q_i,\chi_i)$.
+Choose **any** positive $n$ divisible by all the given moduli, and
+put $B=\mathbb Q(\zeta_n)$. Let $K$ be any number field with a
+Dedekind continuation equal to the product on the strip. Its
+normality and degree are unknown.
+
+**Counting norm-$p$ ideals.** The identity theorem on
+$\mathbb C\setminus\{1\}$ gives equality on $\Re s>1$.
+Use [the WX-01 place logarithm](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckePlaceSeries.lean)
+with every local parameter set to 1. Its coefficient at a rational
+prime counts precisely the places of norm $p$. Uniqueness of the
+normalized logarithms in [`prime_trace`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03PrimeTrace.lean)
+therefore gives
+
+$$
+c_K(p)=\#\{v\mid p:Nv=p\}=\sum_i\chi_i(p).
+$$
+
+For $p\nmid n$ of residue degree one in $B$, the residue class of
+$p$ modulo $n$ has order one. Each summand is 1, so $c_K(p)=k$.
+For every rational prime,
+
+$$
+c_K(p)\le \#\{v\mid p\}\le\sum_{v\mid p}e_v f_v=[K:\mathbb Q].
+$$
+
+Each $e_v f_v$ is positive. Equality of the endpoints is equivalent
+to $e_v=f_v=1$ for every $v$. This [splitting test](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03FullSplit.lean)
+also detects ramification.
+
+**First determine $k$.** Embed $K$ and $B$ in a common finite Galois
+extension $T/\mathbb Q$, for example the compositum of their normal
+closures. Write $F$ for the image of $K$. Exclude primes at most
+$\max(n,|\operatorname{disc}T|)$. Some remaining prime has residue
+degree one in $T$. Otherwise the hypothesis of `Pole.obstruction` for
+the pair $(T,T)$ would hold vacuously, contradicting the simple pole.
+This prime is unramified, so it splits completely in $T$ and hence
+also in $F$ and $B$. The count gives $k=[F:\mathbb Q]$. It follows
+that **every** remaining prime of degree one in $B$ splits in $F$.
+
+**Pass to a normal extension.** For a prime $P$ of $T$ over $p$, let
+$D_P$ be its stabilizer, $H_F=\operatorname{Gal}(T/F)$ and
+$v=P\cap\mathcal O_F$. The [relative index calculation](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Stabilizer.lean)
+uses the orders of the two stabilizers in $T/\mathbb Q$ and $T/F$
+and multiplicativity in the tower to obtain
+
+$$
+[D_P:D_P\cap H_F]=e(v/p)f(v/p).
+$$
+
+Thus splitting in $F$ means $D_P\le H_F$ for **every** $P$ over
+$p$. The quantifier matters when $H_F$ is not normal. For simultaneous
+splitting in $F$ and $B$, each conjugate of $D_P$ stabilizes a prime
+above the same $p$ and lies in $H_F\cap H_B$. Each $D_P$ therefore
+lies in the largest normal subgroup contained in that intersection.
+Its [fixed field](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03NormalCore.lean)
+$E$ contains $F$ and $B$, is Galois over $\mathbb Q$, and has complete
+splitting at those primes. Apply `Pole.descent` to $E/B$. This gives
+$[E:B]=1$, hence $F\subseteq B$.
+
+**Return to the given continuation.** A rational field isomorphism
+induces a bijection of integral ideals, preserving every norm by the
+induced isomorphism of quotient rings. The [transport argument](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Transport.lean)
+identifies the ideal-counting series coefficient by coefficient.
+The [embedding and image product](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Capture.lean)
+thus keep the original continuation and apply Section 10 to the
+image of $K$. No equality at the pole is needed.
+
+## 14. A finite list test and the shortest literal provider
+
+Lift each $\chi_i$ to level $n$ and call the result $b_i$. The
+[table test](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Table.lean)
+for equality on the strip with **some** literal Dedekind value is
+
+1. $k>0$.
+2. Each original label is full in the sense of Section 8.
+3. The lifted characters $b_i$ are pairwise distinct.
+4. For every $i,j$ there is an $\ell$ with $b_\ell=b_i b_j^{-1}$.
+
+Necessity follows from Section 13 and the subgroup test of Section 11.
+Conversely a nonempty set closed under quotients is a subgroup $X$.
+Injectivity lists $X$ exactly once. Each lift has the same primitive
+pair as its original label. Fullness makes the primitive product
+agree with the original product on the strip. Section 10 constructs
+its field. The criterion is independent of the chosen common level.
+Fullness must be tested **before** lifting, since extra primes in $n$
+could introduce new deletions in the lifted L-functions.
+
+The [field recovery argument](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Unique.lean)
+also gives uniqueness. For every embedding of a successful target
+into $B$ the annihilator of its fixing subgroup is exactly the range
+of $i\mapsto b_i$. Duality recovers the fixing subgroup, and the Galois
+correspondence recovers the image field. Any two successful fields
+are isomorphic over $\mathbb Q$. In particular the target is abelian
+and its degree is $k$. This statement concerns products of Dirichlet
+labels and makes no uniqueness assertion for general Dedekind zeta
+functions.
+
+Now fix an individual Dirichlet model `M` of $H$. For a selected
+object $L$, let $a$ be the order of its primitive character. In the
+[classification draft](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Classification.lean)
+`M.length_iff L` keeps the proposed length and the occurrence of $L$.
+Every successful list forces `M.PowerReady L`, and $a$ divides its
+length. When that test passes, `M.least L` attains the minimum $a$
+over all literal targets. Consequently the following are equivalent.
+
+* There is a provider whose reading is $d.\mathrm{val}$ for every $d$.
+* Every $L$ occurs in a list passing the four tests above.
+* Every $L$ satisfies `M.PowerReady L`.
+
+In particular `M.beyond_iff_ready` removes the apparent extra option
+in `M.BeyondSubfields`. The [selected applications](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03ClassificationCheck.lean)
+use `selected_tables M h` in the original root and the shared order
+root. The provider chooses the shortest cyclic lists even if the
+input tables are larger. The finite test concerns a **given list**.
+It supplies no search procedure through an arbitrary selected family.
+The auxiliary reading of BX-18 remains separate. For WX-03 and WX-I03
+the selected model and the required companions are still open, as is
+the general construction for objects without these presentations.

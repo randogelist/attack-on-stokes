@@ -55,11 +55,15 @@ uses ∀ L, M.PowerReady L. Its literal count is the character order,
 minimal among all subgroup targets. Abelian.quadratic exhibits the
 two-slot case modulo 5 that no complete level can handle.
 
-For general target fields M.literal_iff_beyond leaves M.BeyondSubfields.
-Section 12 eliminates that possibility on paper for Dirichlet lists.
-Pole.descent handles the simple pole comparison. The transfer from
-the arbitrary list to the splitting hypothesis and the return to
-the subgroup test are still on paper. No selected supplier is claimed.
+Sections 13–14 and URHWX03ClassificationCheck add uncompiled source
+for arbitrary target fields when the factors have Dirichlet labels.
+The first prime traces force the target into a cyclotomic field and
+recover it up to rational isomorphism. The minimum now ranges over
+all literal targets. M.literal_iff_ready makes ∀ L, M.PowerReady L
+necessary and sufficient under M. The equivalent M.Tables asks for
+a nonempty list containing each L, with full original labels and
+distinct lifts closed under quotients. selected_tables M h uses the
+shortest cyclic lists. It still needs M and those selected witnesses.
 
 [ ] Put H = F.finiteHecke. For each L : H.Object, decide whether its
     strip value agrees with some d : LiteralDedekindValue. If so, use
@@ -158,6 +162,16 @@ Lean namespace  Secondgen.Admission.OddURH
   URHWX03Quadratic.lean       WX03.Abelian.quadratic
   URHWX03Pole.lean            WX03.Pole.obstruction and descent
   URHWX03PowerCheck.lean      WX03.powerProduct and selected_powers
+  URHWX03FullSplit.lean       WX03.Descent.split_iff and degree_one_outside
+  URHWX03PrimeTrace.lean      WX03.Descent.prime_trace and prime_count_at_split
+  URHWX03Stabilizer.lean      WX03.Descent.relative_index and split_subfield
+  URHWX03NormalCore.lean      WX03.Descent.of_constant_count and of_euler
+  URHWX03Transport.lean       WX03.Descent.zeta_congr and embed
+  URHWX03Capture.lean         WX03.Descent.field_of_list and capture
+  URHWX03Table.lean           WX03.Descent.table_iff and independent
+  URHWX03Unique.lean          WX03.Descent.fixed_iff and unique_field
+  URHWX03Classification.lean  WX03.DirichletModel.literal_iff_ready and least
+  URHWX03ClassificationCheck.lean  WX03.selected_tables and selected_tables_minimal
   URHWXTrivial.lean  L112  ResidualProducts
   URHWXTrivial.lean  L118  literalProduct_iff_residual
   URHWXTrivial.lean  L163  productOfOddMatches
