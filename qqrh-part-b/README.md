@@ -9,11 +9,16 @@ the rational first-success search and the extension by zero below 1024.
 The Lean source is under development. The main reduction has one argument.
 
 ```lean
-theorem partB_of_raw (G : EventualRaw) : CX_this score :=
-  partB_of_eventual termRounding G
+theorem partB_of_budget (B : GaussianBudget) : CX_this score :=
+  partB_of_raw (eventualRaw_of_budget B)
 ```
 
-Here `EventualRaw` requires |E − 1/2 − Σ g(p)| ≤ 15/4 for both shifts,
+The outstanding `GaussianBudget` is a real-variable integral estimate without
+primes, characters or zeta zeros in its statement. Its paper derivation is
+in `GaussianBudget.md`. The current package does not contain a Lean proof
+of that estimate. The reduction and all new dependencies require native checks.
+
+The intermediate `EventualRaw` requires |E − 1/2 − Σ g(p)| ≤ 15/4 for both shifts,
 every admissible width and all sufficiently large m. This is a sufficient
 estimate. No global proof of this estimate is postulated. The threshold
 comparison uses 15/4 + 1/32 < 4 and a discrete Bernoulli inequality to
@@ -41,6 +46,9 @@ paper register.
 | Spine/PrimePowers.lean | Bound on the contribution of prime powers |
 | Spine/GaussianDerivative.lean | Derivatives in logarithmic coordinates |
 | Spine/ZeroHeight.lean | Alternative with the existing zero-mass bound |
+| Spine/GaussianWave.lean | Uniform primitive estimate for the finite zero sum |
+| Spine/Variation.lean | Gaussian derivative variation and uniform wave bound |
+| Spine/AbelReduction.lean | Reduction to the single real-variable estimate |
 | main.lean | Main reduction |
 | Work.lean | Combined work checks |
 
