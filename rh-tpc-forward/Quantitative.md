@@ -55,6 +55,23 @@ B(X)=\sum_{m=2}^X D(\pi(m))_-^2=O(X^4/\log^2 X).
 $$
 For the last sum, split at $\sqrt X$. No eventual sign assertion on $D$ enters the proof.
 
+### Why the exponent four is the exact threshold for this argument
+
+The [reverse Mellin argument](../attack-on-tpc/AttackOnTPC/RHTPC/ReverseProof/main.lean) supplies a converse without CX. Combining its fourth-power test with Section 1 gives the following paper equivalences.
+
+$$
+\begin{aligned}
+\mathrm{RH}
+&\iff \left(\exists K>0\ \forall n\gg1,\ F(n)\le n^2/2+K n^{3/2}\right)\\
+&\iff B(X)=o(X^4)\\
+&\iff \left(\forall\varepsilon>0\ \forall N\ \exists X\ge N,\ B(X)\le X^{4+\varepsilon}\right).
+\end{aligned}
+$$
+
+In fact the first bound gives subquartic energy by the argument above, and subquartic energy gives the cofinal bound by taking $B(X)\le X^4$ eventually. For the last implication back to RH, use `rh_of_fourth_bound`. Equivalently, if RH fails, the reverse estimate yields a fixed $\delta>0$ with $B(X)>X^{4+\delta}$ eventually. See `eventual_B_growth` in [SmallCutoffs](../attack-on-tpc/AttackOnTPC/RHTPC/ReverseProof/Spine/SmallCutoffs.lean) applied to `reverse_mellinRates`.
+
+Consequently the liminf of $B(X)/X^4$ is either zero or positive infinity. The first case is exactly RH. The equivalences here are a composition on paper. The forward Lean root does not import the reverse root.
+
 ## 2. A positive main term at every sufficiently large cutoff
 
 Put $Y=\lfloor(X+2)^{1/3}\rfloor$. Switching the small-divisor sum yields
