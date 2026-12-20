@@ -112,7 +112,7 @@ def reduceProof (root target criterion : Name) : CoreM Unit := do
   logInfo m!"RHRed conditional {criterion} only, {conditional.nodes} compound nodes"
   let keep := frozen env before
   let mut names : Rewrite.Renames := {}
-  let mut changed := 0
+  let mut changed : Nat := 0
   for n in before.order do
     if keep.contains n then continue
     let some (.thmInfo old) := env.find? n | throwError "Expected theorem {n}"
