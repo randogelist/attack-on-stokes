@@ -16,19 +16,32 @@ private def supported (env : Environment) (d : InductiveVal) : Bool := Id.run do
       d.ctors.length != 1 then return false
   let some i := env.getModuleIdxFor? d.name | return (`RHRedPrimeRoot).isPrefixOf d.name
   let m := env.header.moduleNames[i.toNat]!
-  return (`New).isPrefixOf m || (`Lib).isPrefixOf m || (`RHNative).isPrefixOf m
+  return (`New).isPrefixOf m || (`Lib).isPrefixOf m || (`RHNative).isPrefixOf m ||
+    (`RHRedPrimeRoot).isPrefixOf m
 
 /-- The kernel stores constructor types separately. A type may be used
 even if its constructor never occurs as a constant in the proof. -/
-def addFields (env : Environment) (ci : ConstantInfo) (entry : Entry) : Entry := Id.run do
+def addFields (references : Expr → Array Name) (env : Environment) (ci : ConstantInfo) (entry : Entry) : Entry := Id.run do
   let .inductInfo d := ci | return entry
   unless supported env d do return entry
   let mut deps := entry.deps
   for c in d.ctors do
     let some (.ctorInfo ctor) := env.find? c | continue
-    for n in ctor.type.getUsedConstants do
+    for n in references ctor.type do
       if n != d.name && !deps.contains n then deps := deps.push n
   return { entry with deps }
+
+/-- Only records already reconstructed during preparation are movable in
+the packing phase. Their constructor and recursor must follow the record. -/
+def movable (env : Environment) (ci : ConstantInfo) : Bool := Id.run do
+  let owner := match ci with
+    | .inductInfo d => d.name
+    | .ctorInfo c => c.induct
+    | .recInfo r => r.all.headD Name.anonymous
+    | _ => Name.anonymous
+  unless (`RHRedPrimeRoot.Stage).isPrefixOf owner do return false
+  let some (.inductInfo d) := env.find? owner | return false
+  return supported env d
 
 /-- Projections store their owner directly, outside the constant nodes. -/
 partial def redirect (names : Rewrite.Renames) (e : Expr) : Expr :=

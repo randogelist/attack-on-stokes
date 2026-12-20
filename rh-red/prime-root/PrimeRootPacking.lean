@@ -64,7 +64,7 @@ private def scanClosure (env : Environment) (root : Name) (cache : RHRed.Graph) 
     let mut row := graph[n]?
     if row.isNone then
       let some ci := env.find? n | throw (IO.userError s!"Missing declaration {n}")
-      let entry := Bridge.addFields env ci (summarize ci)
+      let entry := Bridge.addFields (fun e => (gather e {}).deps.toArray) env ci (summarize ci)
       graph := graph.insert n entry
       row := some entry
     let entry := row.get!
@@ -158,10 +158,20 @@ private def plan (env : Environment) (s : Result) (root window : Name) :
   let mut items : Array Item := #[]
   let mut specialized : Nat := 0
   let mut definitions : Nat := 0
+  let mut records : Nat := 0
   for n in s.order.reverse do
     let row := s.graph[n]!
     if held.contains n || !allowed n then
       for d in row.deps do held := held.insert d
+      continue
+    -- Reuse the checked record boundary established in Prepared. A
+    -- constructor or recursor is regenerated along with its parent.
+    let some ci := env.find? n | throwError "Missing packing input {n}"
+    if Bridge.movable env ci then
+      for dep in row.deps do mixed := mixed.insert dep
+      if let .inductInfo _ := ci then
+        items := items.push ⟨n, false⟩
+        records := records + 1
       continue
     -- Retain the definition's complete body. Redirect names only when
     -- all its users can be rebuilt. Leave mutual and unsafe blocks fixed.
@@ -194,7 +204,7 @@ private def plan (env : Environment) (s : Result) (root window : Name) :
         if g != group || vs != us then mixed := mixed.insert d
       else
         owner := owner.insert d (group, us)
-  logInfo m!"PrimeRoot packing {items.size - definitions} theorems in {weight.size} groups, {specialized} specialized, {definitions} definitions eligible"
+  logInfo m!"PrimeRoot packing {items.size - definitions - records} theorems in {weight.size} groups, {specialized} specialized, {definitions} definitions and {records} records eligible"
   return items.reverse
 
 /-- Keep substitutions small even before comparing the two DAGs. A value
@@ -307,6 +317,19 @@ private def canonicalPart (th : TheoremVal) : TheoremVal :=
       type := type.instantiateLevelParams th.levelParams us
       value := th.value.instantiateLevelParams th.levelParams us }
 
+/-- Finish projection renaming in the same pass that embeds the closed
+proof bodies. The first simplification pass has already renamed constants.
+A stored proof has already been processed at its own formal universes. -/
+private partial def substitute (names : Rewrite.Renames)
+    (embedded : Std.HashMap Name (List Name × Expr)) (body : Expr) : Expr :=
+  body.replace fun e => match e with
+    | .const d us => do
+      let (params, proof) ← embedded[d]?
+      if us == params.map Level.param then return proof
+      return proof.instantiateLevelParams params us
+    | .proj n i x => (names[n]?).map fun r => Expr.proj r i (substitute names embedded x)
+    | _ => none
+
 private def build (env : Environment) (items : Array Item) (root dest : Name)
     (cache : RHRed.Graph) : CoreM RHRed.Graph := do
   let mut names : Rewrite.Renames := {}
@@ -319,6 +342,7 @@ private def build (env : Environment) (items : Array Item) (root dest : Name)
   let mut shortened := 0
   let mut processed := 0
   let mut copied : Nat := 0
+  let mut records : Nat := 0
   let mut renamedLevels : Nat := 0
   let mut graph := cache
   let mut pending : Array Name := #[]
@@ -331,10 +355,16 @@ private def build (env : Environment) (items : Array Item) (root dest : Name)
       IO.println s!"PrimeRoot packing {processed}/{items.size}"
     processed := processed + 1
     let n := item.src
+    if let some (.inductInfo d) := env.find? n then
+      if cache[n]!.deps.any (fun dep => names.contains dep) then
+        let fresh := Name.num `RHRedPrimeRoot.Record records
+        names ← Bridge.rebuild env names d fresh
+        records := records + 1
+      continue
     if let some (.defnInfo d) := env.find? n then
       if cache[n]!.deps.any (fun dep => names.contains dep) then
-        let type := Rewrite.redirect names d.type
-        let value := Rewrite.redirect names d.value
+        let type := Bridge.redirect names d.type
+        let value := Bridge.redirect names d.value
         if type != d.type || value != d.value then
           let fresh := Name.num `RHRedPrimeRoot.Definition copied
           addDecl (.defnDecl { d with name := fresh, type, value, all := [fresh] })
@@ -342,7 +372,7 @@ private def build (env : Environment) (items : Array Item) (root dest : Name)
           copied := copied + 1
       continue
     let th ← proofAt env n
-    let type := Rewrite.redirect names th.type
+    let type := Bridge.redirect names th.type
     let key := (th.levelParams, type)
     if n != root && !th.type.isConstOf `RiemannHypothesis then
       if let some prev := first[key]? then
@@ -362,15 +392,7 @@ private def build (env : Environment) (items : Array Item) (root dest : Name)
     if delta > 0 then
       saved := saved + delta
       shortened := shortened + 1
-    -- Each stored body is still open over its own formal universes. Substitute
-    -- at the call site, so nested embeddings compose in the caller's context.
-    -- Do this after reduction to avoid expanding large shared proofs.
-    let value := body.replace fun e => match e with
-      | .const d us => do
-        let (params, proof) ← embedded[d]?
-        if us == params.map Level.param then return proof
-        return proof.instantiateLevelParams params us
-      | _ => none
+    let value := substitute names embedded body
     prepareMs := prepareMs + ((← IO.monoMsNow) - t₀)
     if item.embed then
       embedded := embedded.insert n (th.levelParams, value)
@@ -406,7 +428,7 @@ private def build (env : Environment) (items : Array Item) (root dest : Name)
   logInfo m!"PrimeRoot reused {shared} earlier proofs at identical types and universe parameters"
   logInfo m!"PrimeRoot normalized universe parameters of {renamedLevels} packed groups"
   logInfo m!"PrimeRoot beta/zeta shortened {shortened} proofs by {saved} local nodes"
-  logInfo m!"PrimeRoot embedded {embedded.size} proofs and redirected {names.size - copied} theorems and {copied} definitions"
+  logInfo m!"PrimeRoot embedded {embedded.size} proofs and redirected {names.size - copied - 3 * records} theorems, {copied} definitions and {records} structures"
   return graph
 
 /-- Keep the original allowlist check and reuse each result for set equality. -/
@@ -440,9 +462,27 @@ private def receiverDelta (env : Environment) (before : Result)
   logInfo m!"PrimeRoot receiver standalone {old.nodes} → {alt.nodes}, beyond fixedBound {a} → {b}, arithmetic {bound.nodes}"
   return decide (b < a)
 
-/-- The only exported score is a structural diagnostic. Exact ERC requires
-a separate, complete, single-root LeanExport stream. -/
-def run (root dest window : Name) (changes : Array (Name × Name))
+/-- Only the decision and baseline sizes cross the module boundary.
+The checked declarations themselves are read from the imported environment.
+The first process can release its rewriting tables and temporary terms before
+the second process starts packing. -/
+private structure Selection where
+  root : Name
+  staged : Name
+  removed : Array Name
+  nodes : Nat
+  count : Nat
+  stagedNodes : Nat
+
+private initialize selections : SimplePersistentEnvExtension Selection (Array Selection) ←
+  registerSimplePersistentEnvExtension {
+    addEntryFn := fun xs x => xs.push x
+    addImportedFn := fun arrays => arrays.flatten
+  }
+
+/-- Rebuild the affected callers, verify the substitutions and save the
+selected root for the downstream module. -/
+def prepare (root : Name) (changes : Array (Name × Name))
     (receiver : Option (Name × Name × Name) := none) : CoreM Unit := do
   let env ← getEnv
   let started ← IO.monoMsNow
@@ -468,6 +508,29 @@ def run (root dest window : Name) (changes : Array (Name × Name))
     let current := (renamed[replacement]?).getD replacement
     unless mid.order.contains current && !mid.order.contains src do
       throwError "Exchange failed for {src}"
+  let prepared ← proofAt env staged
+  unless prepared.type == original.type do throwError "Changed staged conclusion"
+  let b ← checkedAxioms staged
+  unless b.size == a.size && b.all (fun ax => a.contains ax) do throwError "Changed staged axioms"
+  modifyEnv fun e => selections.addEntry e
+    ⟨root, staged, selected.map Prod.fst, before.nodes, before.order.size, mid.nodes⟩
+  let finished ← IO.monoMsNow
+  logInfo m!"PrimeRoot prepared {before.nodes} → {mid.nodes} compound nodes"
+  logInfo m!"PrimeRoot ms sourceAxioms={axiomsDone - started} scan={scanned - axiomsDone} stage={stagedAt - scanned} validate={finished - stagedAt}"
+
+/-- Read the checked selection and pack it in a fresh compiler process.
+The local node totals are diagnostics. ERC needs a complete standalone export. -/
+def finish (root dest window : Name) : CoreM Unit := do
+  let env ← getEnv
+  let started ← IO.monoMsNow
+  let some saved := (selections.getState env).find? (fun s => s.root == root)
+    | throwError "Missing checked substitutions for {root}"
+  let staged := saved.staged
+  let original ← proofAt env root
+  unless original.type.isConstOf `RiemannHypothesis do throwError "Original RH type changed"
+  let a ← checkedAxioms root
+  let mid ← scanClosure env staged {}
+  unless mid.nodes == saved.stagedNodes do throwError "Staged graph mismatch"
   let exchanged ← IO.monoMsNow
   let items ← plan env mid staged window
   let planned ← IO.monoMsNow
@@ -491,13 +554,13 @@ def run (root dest window : Name) (changes : Array (Name × Name))
       if let some (.thmInfo th) := env.find? n then
         if th.type == original.type then throwError "Unexpected RH input {n}"
   for n in #[root, staged, `exists_data, `RHRedWeakPNT.radialRH, `RHRedWeakPNT.prime_window,
-      `RHInterchange.directRH, `riemannHypothesis, `New.grh] ++ selected.map Prod.fst do
+      `RHInterchange.directRH, `riemannHypothesis, `New.grh] ++ saved.removed do
     if reached.contains n then throwError "Unexpected dependency {n}"
   for item in items do
     if item.embed && reached.contains item.src then throwError "Retained folded input {item.src}"
-  logInfo m!"PrimeRoot compound nodes {before.nodes} → {mid.nodes} → {after.nodes}, declarations {before.order.size} → {after.order.size}"
-  unless after.nodes < before.nodes do throwError "No structural reduction"
+  logInfo m!"PrimeRoot compound nodes {saved.nodes} → {mid.nodes} → {after.nodes}, declarations {saved.count} → {after.order.size}"
+  unless after.nodes < saved.nodes do throwError "No structural reduction"
   let finished ← IO.monoMsNow
-  logInfo m!"PrimeRoot ms sourceAxioms={axiomsDone - started} scan={scanned - axiomsDone} stage={stagedAt - scanned} rescan={exchanged - stagedAt} plan={planned - exchanged} build={built - planned} validate={checked - built} finalScan={finished - checked} total={finished - started}"
+  logInfo m!"PrimeRoot ms reload={exchanged - started} plan={planned - exchanged} build={built - planned} validate={checked - built} finalScan={finished - checked} total={finished - started}"
 
 end PrimeRootPacking
