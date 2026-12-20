@@ -2,9 +2,11 @@
 
 **Source candidate · 20 December 2026 · Lean 4.33.0**
 
-The package lives at `rh-red/weakpnt` and uses the [original dependency revisions](https://github.com/randogelist/attack-on-stokes/tree/6c6d8ec153bbb5c8511beec9ba76bb5992c16254). It uses the parent RHRed package and the sibling KTheta6N package through relative Lake paths. It preserves the upstream default targets and dependency locks.
+The package lives at `rh-red/weakpnt` and uses the parent RHRed package and the sibling KTheta6N package through relative Lake paths. It preserves the upstream default targets and dependency locks.
 
-**Native build history.** The package root at [b5794acb6306](https://github.com/randogelist/attack-on-stokes/commit/b5794acb630601458333ab69b9d1e6a7ff8c3984) failed on E-07 with exit code 1. This revision addresses the successor casts in `abel_hasSum` and the dependent conditional in `sum_piece`. Verification of the corrected root remains pending.
+**Native build history.** E-07 reported errors in `abel_hasSum` and `sum_piece` at [b5794acb6306](https://github.com/randogelist/attack-on-stokes/commit/b5794acb630601458333ab69b9d1e6a7ff8c3984). At [9e53cc7d1199](https://github.com/randogelist/attack-on-stokes/commit/9e53cc7d1199d0fcd26d3585dfeab3fdcebd71e1) it built both corrected modules and `RHRedWeakPNT.Spine.Uniform`. The package build exited with code 1 when `Data` imported two definitions named `nabla`. Verification of the corrected package root remains pending.
+
+**Import compatibility.** The [Wiener forward difference](../../KTHETA_6N_ZETA5/KTheta6N/Spine/PNTA_Wiener.lean) now has the full name `KTheta6N.Wiener.nabla`. Its exported alias preserves the short spelling for PNT proofs. The compact library keeps its separate `nabla` for the Schur module. Code using both libraries can refer to the forward difference by its full name.
 
 ## What changes in RH-RED
 

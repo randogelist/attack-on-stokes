@@ -395,7 +395,15 @@ variable {α E : Type*} [OfNat α 1] [Add α] [Sub α] {u : α → ℂ}
 
 def cumsum [AddCommMonoid E] (u : ℕ → E) (n : ℕ) : E := ∑ i ∈ Finset.range n, u i
 
+-- RH-RED imports Lib.General.Algebra.ZerosCostDegree, which defines its own
+-- root `nabla`. Keep the short PNT spelling as an alias for the forward difference.
+namespace KTheta6N.Wiener
+
 def nabla [Sub E] (u : α → E) (n : α) : E := u (n + 1) - u n
+
+end KTheta6N.Wiener
+
+export KTheta6N.Wiener (nabla)
 
 /- `nnabla` is the backward difference `u n - u (n+1)`; kept alongside `nabla`
    for summation-by-parts identities that prefer that orientation. -/
