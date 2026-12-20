@@ -1,8 +1,107 @@
 # Reducing the ordinary RH proof
 
-The comparison target is Mathlib's `_root_.RiemannHypothesis`. The package
-compares the dependencies of alternative mathematical arguments. The
-separate batched experiment compares two closed theorem statements.
+The smallest checked proof in this comparison is
+`RHRed.combinedRH : _root_.RiemannHypothesis`. Its complete graph has
+**142,927,939 compound nodes**, about **88,615,322 estimated ERC**.
+The [native work pass](https://github.com/randogelist/test/actions/runs/50571503904)
+checked [revision 26ebe1ef8a](https://github.com/randogelist/attack-on-stokes/tree/26ebe1ef8a26b40708c2303315a9d2b360dd3370/rh-red)
+on Leaner-02, Lean 4.33.0, target `+RHRed:leanArts`.
+The worker reported only `propext`, `Classical.choice` and `Quot.sound`.
+This is a reduction of the existing compact proof. Independent certification
+and exact LeanExport counts remain separate.
+
+## Measured results
+
+Every row proves the closed Mathlib statement. The first three changes
+keep exactly the same arithmetic proof. The final two keep exactly the
+same analytic implication. The column for extra nodes counts the analytic
+work and final application beyond the arithmetic graph.
+
+| Closed endpoint | Arithmetic nodes | Extra nodes | All nodes | Saved from prior row | Estimated ERC |
+|---|---:|---:|---:|---:|---:|
+| `RHInterchange.directRH` | 143,932,741 | 230,352 | 144,163,093 | — | 89,381,118 |
+| `RHRed.tiltRH` | 143,932,741 | 210,037 | 144,142,778 | 20,315 | 89,368,522 |
+| `RHRed.finiteRH` | 143,932,741 | 194,013 | 144,126,754 | 16,024 | 89,358,587 |
+| `RHRed.chordRH` | 143,932,741 | 184,273 | 144,117,014 | 9,740 | 89,352,549 |
+| `RHRed.powerRH` | 143,883,345 | 184,273 | 144,067,618 | 49,396 | 89,321,923 |
+| `RHRed.windowRH` | 143,865,196 | 184,273 | 144,049,469 | 18,149 | 89,310,671 |
+
+The three analytic substitutions save 46,079 of 230,352 extra nodes
+(20.0%). The two changes within the arithmetic proof save 67,545 more.
+Together they remove 113,624 nodes before proof compression.
+
+[Combined.lean](RHRed/Combined.lean) reuses the previously checked eight
+batches on the unchanged parts of the proof and compresses the new
+proofs. It checks that the result beats both inputs.
+
+| Compressed proof | Declarations | All nodes | Estimated ERC |
+|---|---:|---:|---:|
+| `RHRed.reducedRH` | 206,760 | 143,041,786 | 88,685,907 |
+| `RHRed.combinedRH` | 206,478 | 142,927,939 | 88,615,322 |
+
+This saves 113,847 nodes over the compressed reference, approximately
+70,585 ERC. Against the original direct proof the saving is 1,235,154
+nodes (0.857%). The final arithmetic proof accounts for 142,753,195
+nodes. The analytic implication alone reaches 16,979,852, of which
+16,805,109 are shared with arithmetic. Adding that implication and one
+application to the arithmetic proof costs 174,744 nodes.
+
+    RHRed.finalBound     : RHInterchange.FixedPrimeBound
+    RHRed.finalCriterion : RHInterchange.FixedPrimeBound → RiemannHypothesis
+    RHRed.combinedRH     : RiemannHypothesis
+
+[Future arithmetic changes](Arithmetic.txt) derives a weaker sufficient
+covolume estimate and a way to test an average over twists on paper.
+
+## Reducing the closed chain
+
+The fixed boundary between the two proofs is `RHInterchange.FixedPrimeBound`.
+For every prime d congruent to 9239 modulo 18480 and each 0 < ε < 1/100,
+the arithmetic proof supplies the eventual inequality
+
+    primeError d 18480 x ≤ x^(8 ε − 1/2).
+
+The analytic proof turns this into Mathlib's ordinary Riemann hypothesis.
+The exponent and every quantifier stay fixed. For a putative zero s to the
+right of 1/2 choose ε = (min(Re s, 1) − 1/2)/64. The quadratic twist
+selection and one-sided Landau argument exclude that zero. Reflection
+handles the other side. The arithmetic proof is included at every step.
+
+### Five substitutions
+
+1. [Tilt.lean](RHRed/Tilt.lean) handles precisely the strip
+   1/2 ≤ Re w ≤ 2. Multiply the Mellin expression f(w) by
+   exp((log T)(2w − 1)/3). The two edge bounds a and a/T both become a.
+   At Re s ≥ 1/2 + 9η this gains at least T^(6η), enough to cover
+   T^(4η) and leave T^(−2η). The first proof uses the vertical strip
+   theorem directly.
+2. [Strip.lean](RHRed/Strip.lean) proves the same boundary principle on
+   bounded regions. Divide the tilted function by 1 + δw for δ > 0.
+   The denominator has modulus at least one throughout the strip. If B
+   bounds the tilted function, a radius of at least (B/a + 1)/δ makes
+   the circular edge harmless. Apply the maximum modulus principle and
+   send δ to zero at s.
+3. [Chord.lean](RHRed/Chord.lean) compares two secant slopes of sine
+   meeting at πx/2. Cosine decreases between 0 and π/2, so the first
+   slope is at least the second. This proves x ≤ sin(πx/2) for 0 ≤ x ≤ 1,
+   the chord bound used in the Pólya–Vinogradov estimate.
+4. [Powers.lean](RHRed/Powers.lean) changes the arithmetic proof. Its
+   auxiliary prime window only needs convergence at 3/4 of the contribution
+   from higher prime powers. For n = p^(k+2), bound Λ(n)n^(−3/4) by
+   Λ(p)p^(−3/2) times 2^(−3k/4). The product of two convergent series
+   supplies the bound directly.
+5. [LogThree.lean](RHRed/LogThree.lean) uses log 3 < 2 in the moment
+   comparison that chooses the second scale. The moment order ⌈t²/9⌉,
+   the interval [t,t²] and the error exp(−t) all stay unchanged.
+
+[Ladder.lean](RHRed/Ladder.lean) changes one input lemma at a time.
+The kernel checks each replacement at the old type and checks fresh
+proofs for its consumers. The comparison rejects the displaced results,
+the named legacy RH and GRH endpoints, changed statements and changed
+axiom lists. Each stage reports a full graph and also charges all shared
+dependencies to the arithmetic provider first. The analytic implication
+by itself includes much of that shared material. Adding it to the full
+arithmetic count would count these dependencies twice.
 
 ## Closed square estimate
 
@@ -32,7 +131,7 @@ The comparison checks the axiom lists and tracks dependencies through
 types and proofs. It requires the compact arithmetic theorem in both
 new closed endpoints and rejects the named preexisting RH and GRH
 providers. The new proof adds 856,882 compound nodes to the direct
-baseline, or about 531,267 estimated ERC. Keep the direct route for size.
+baseline, or about 531,267 estimated ERC. The direct route is smaller.
 The implication counts below exclude the cost of the square estimate.
 
 [B-Tier.txt](B-Tier.txt) derives the signed Möbius estimate from
@@ -91,10 +190,10 @@ comparison took 12 seconds.
 
 ## Checkpoints
 
-The entry target `+RHRed:leanArts` reuses discovery and the four scans to
-measure mathematical alternatives without replaying the old rewrites.
-The separate `+RHRed.Batched:leanArts`
-target retains the following checkpoints.
+The entry target `+RHRed:leanArts` includes the square-bound comparison,
+the five mathematical substitutions and the combined proof. The mathematical
+comparison in `RHRed.Ladder` depends on the four scans. The combined proof
+also uses the following checkpoints from `RHRed.Batched`.
 
 | Module | Work |
 |---|---|
