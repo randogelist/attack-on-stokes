@@ -1,7 +1,8 @@
 URH   /   WX-06 and WX-I06   /   Grand PreLean prefix
 ======================================================
 
-Status    Native work pass at 94d15bd5d9. Both supplier tasks remain open.
+Status    First target passed at 94d15bd5d9. Second target is PreLean only.
+          Both supplier tasks remain open.
 Scope     Revision 4 of DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, §§27–31
 Register  7a248894a0f8f9510a6cdbe0f7adc6efd41dff05
 WX-04     f57c96ae7f8fc21119781e9c776a0c511d9eca27
@@ -16,7 +17,8 @@ selects data. It supplies neither an identification nor an estimate.
 
 DAI/URH_WX06_PRELEAN.md gives the finite polynomial test and a
 separate proof on paper of the moving-cutoff limit. That limit and
-the analytic normalization in section 5 are outside the Lean prefix.
+the section 5 normalization are outside the first check. The second
+prefix below treats the unit match and a fixed-disk equivalence.
 
 Which statement to use
 ----------------------
@@ -189,3 +191,57 @@ The next mathematical deliverable is an actual selected Grand model
 and transfer, its continuation data and the residual estimate, or an
 independent objectwise proof for the retained readouts. No particular
 selected object is certified here. The seven active rows remain open.
+
+Second PreLean pass    Finite polynomial counts
+---------------------------------------------
+
+Status    Prepared Lean source. Static inspection only.
+WX-04     URHWXGrandClusters and its imports at fa7a1d3028ed589d652cc494e73127e2155a3b0b
+WX-05     URHWX05Orders at b33acc99bf2cf0886bdb15a6831636f1317567f3
+Target    +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX06FiniteCheck:leanArts
+
+See DAI/URH_WX06_PRELEAN.md sections 7 and 8 for the argument. Use
+the exact polynomial (E.poly X) and d = GrandReadout.scale X. For
+each fixed natural radius M require arbitrarily large X for which
+
+    #{w in (E.poly X).roots | ‖w‖ ≤ M and 1 < d |Re w|} ≤ 1.
+
+The multiset counts multiplicities. M and the object precede the choice
+of cutoff. There is no common successful sequence across objects.
+
+  URHWX06Count        Moving cutoff implies WindowTest. A persistent
+                      pair violates it in one fixed disk.
+  URHWX06Persistence  Local uniform convergence implies persistence by
+                      the maximum principle on a reciprocal.
+  URHWX06Windows      Reuse the fixed WX-04 RootWindow data if available.
+  URHWX06DiskEnergy   SparseEnergy iff no zero of the continued function
+                      in the unit disk, using Cauchy and Taylor obstruction.
+  URHWX06Unit         Match the centered completion through a disk unit.
+  URHWX06Products     Transport energy through positive products up to
+                      a disk unit. No numerical rate comparison is used.
+  URHWX06Finite       Replay the retained root and construct GrandImage
+                      with finite tests only on residual indices.
+  URHWX06Euler        LocalEuler gives the exact fixed-disk equivalence
+                      without a cluster partition or a growth exponent.
+  URHWX06Orders       Apply WX-05 signed orders to the motivic sector.
+  URHWX06FiniteCheck  17 type probes and 36 axiom probes for the 35
+                      public theorems and GrandImage.of_windows.
+
+Start at line_iff_euler_windows for one matched completion. The mark
+correspondence and functional equation are fields of Completion.
+LocalEuler includes summability and the actual local Euler identity.
+budget_iff_euler_windows additionally takes an actual AxisReadout.
+energy_iff_euler_windows instead takes the continuation and UnitMatch.
+
+selected_urh_iff_euler_split keeps the motivic line law explicit.
+selected_urh_iff_order_windows needs all three downward providers,
+the selected completions and Euler identities, and an OrderCase for
+every motive. Under these assumptions the remaining right-hand side
+is exactly WindowTest for each Grand object. An arbitrary selected
+family has no such instances merely from RHAX00_FAMILY_DATA.
+
+For the active image route the standard-L zero transfer still requires
+the strict upper strip bound and nonvanishing pole factor at the marks.
+The second target does not verify the full growing-cutoff limits, prove
+the signed or interval prime estimates, or discharge a supplier. Keep
+the native receipt above attached to URHWX06Check only.

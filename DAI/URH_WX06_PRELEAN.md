@@ -4,6 +4,8 @@
 
 The [selected Grand task](URH_WX_TASKS/WX-06_Grand_Sparse_Bound.txt) remains open. The new test still needs an independent arithmetic upper bound and the selected identification. The [Lean source guide](URH_WX06_PRELEAN_PREFIX.txt) covers the conditional implications, image transfer and energy reductions. The growing-cutoff estimates in §§2–4 below are paper results.
 
+**[Fixed-disk test and conditional URH equivalence](#7-a-fixed-disk-equivalence-from-the-local-euler-identity).** The second PreLean pass uses a separate cutoff sequence for each disk. It needs only the local Euler match for the Grand line criterion. Section 8 states the additional coverage and signed-order hypotheses for selected URH.
+
 ## 1. Statement
 
 Fix one object satisfying [WX-04 §1](URH_WX04_PRELEAN.md#1-object-and-readings). Write $c=5/2$, $B_j=c+2j$, $\sigma_j=3+2j$ and $H(z)=\Lambda(1/2+z)/\Lambda(3)$. Thus $H(c)=1$, its zeros lie in $|\Re z|\le1/2$, reflection preserves their multiplicities, and its growth exponent satisfies $1\le\theta<2$. The Euler logarithm coefficients obey $\sum_{n\ge2}|\ell_n|n^{-5/2}<\infty$. Keep the completion factor $G$ of WX-04, including the conductor term.
@@ -169,3 +171,50 @@ For the active [WX-I06](https://github.com/randogelist/attack-on-stokes/blob/7a2
 * **Selected prime statistic.** The finite expressions here use $P_X$ itself. Agreement of another statistic with the WX-04 limits at fixed $j,N$ does not imply agreement along $j=\lfloor\log d\rfloor$. For a replacement $\widetilde A_X$ in the moving test, a sufficient check is $B|\widetilde A_X-A_X^*|\to0$. The exact ordered limits in the original readout remain a separate matter.
 
 For a consistency check the off-axis example in [WX-04 §7](URH_WX04_PRELEAN.md#7-check-with-off-axis-and-multiple-zeros) has infinitely many reflected pairs. Both finite tests diverge by (1). Adding a double central zero changes the two exact readings by the same $2/B_j$, so the limiting count is unchanged. This illustrates why readout construction alone cannot prove the required inequality.
+
+## 7. A fixed-disk equivalence from the local Euler identity
+
+**Second PreLean pass.** The new source starts from [WX-04's LocalEuler](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandEuler.lean) and [Completion](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandDivisor.lean). A local Euler identity and summability of the weighted coefficients suffice here. The proof uses the actual polynomial of §1, including its normalization at $5/2$. Computing a full trace or pairing roots with all their multiplicities is unnecessary for this test.
+
+For $M\in\mathbb N$, count polynomial roots with their multiplicities by
+
+$$
+K(M,X)=\#\{\zeta:P_X(\zeta)=0,\ |\zeta|\le M,\ d(X)|\Re\zeta|>1\}.
+$$
+
+The [WindowTest](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Count.lean#L19-L33) for one object is
+
+$$
+\forall M\in\mathbb N,\quad\forall X_0\in\mathbb N,\quad
+\exists X\ge X_0,\qquad K(M,X)\le1.
+\tag{7}
+$$
+
+The disk is fixed before requesting arbitrarily late cutoffs. The original moving test $K_X\le1$ at arbitrarily large $X$ implies (7) by inclusion, since $\sqrt{d(X)}\to\infty$. The same implication holds for **any** radius tending to infinity.
+
+**Claim.** Under the stated completion and Euler match, (7) is equivalent to the line law for this object. If (7) holds, then for every fixed $M$, eventually $K(M,X)=0$. This last assertion gives no uniform rate as $M$ grows.
+
+**From the count to the line.** The WX-04 estimates give local uniform convergence. Around a zero $z$ of $H$, take a sufficiently small circle on which $|H|$ has positive minimum. Eventually $|P_X(z)|$ is strictly less than the minimum of $|P_X|$ on that circle. If $P_X$ had no root in the closed disk, the maximum principle applied to $1/P_X$ would contradict this strict inequality. This proves [persistence](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Persistence.lean#L69) in every fixed neighborhood, including for a multiple zero.
+
+An off-axis zero gives a reflected pair $z,-\bar z$ with $\Re z>0$ after interchanging them if necessary. Use neighborhoods of radius less than $\Re z/2$. One fixed integer disk contains both neighborhoods. For every sufficiently large cutoff there is a polynomial root in each, with real parts of opposite signs and magnitude greater than $\Re z/2$. Both are then counted, contradicting (7). Only the implication from marks to completion zeros is needed for this direction.
+
+**From the line to the count.** The exact mark correspondence puts every completion zero on the axis. Fix a disk about $c=5/2$ of radius $R>0$ and an integer $m\ge0$. At every root $w$ of $P_X$ in that disk the WX-04 germ estimate and Taylor remainder give
+
+$$
+d^m |H(w)|\ \le\ d^m \big((d+1)C+B_R\big)2^{-d}\ \longrightarrow\ 0.
+\tag{8}
+$$
+
+Here $B_R$ bounds the shifted completion on the circle of radius $2R$. The estimate is uniform over these roots. For each point $z$ take the local factorization $H(w)=(w-z)^m g(w)$ with $m$ its finite order and $g(z)\ne0$. Shrink the neighborhood so $|g(w)|>|g(z)|/2$. At any polynomial root there, (8) eventually forces $(d|w-z|)^m<1$. If $m=0$ this excludes every such root. Otherwise $\Re z=0$, so $d|\Re w|<1$. Compactness combines these neighborhoods over the disk of radius $M$ about zero. This proves [eventual zero count and the equivalence](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Euler.lean#L96-L145).
+
+This argument also works with the quantitative local germ estimate itself. It avoids a growth bound on the entire completion and any labeling of polynomial roots. The exact numerical limits for the prescribed growing disk and signed statistic in (1) still use §§2–4.
+
+## 8. Conditional application to selected URH
+
+The [selected split](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Euler.lean#L156-L194) keeps the three downward providers and one matched completion and local Euler expansion for each selected Grand object. Under these assumptions selected URH is equivalent to (7) for every Grand object **and** the motivic line law.
+
+The [signed-order route](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Orders.lean#L20-L48) assumes an actual [WX-05 OrderCase](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Orders.lean) for each selected motive. Nonzero signed order at a detected mark gives a literal Dedekind zero and hence a Grand mark at the same point. With right-only detection, use the same motive's reflection to reduce to a right mark. With detection on both sides, the Grand line law already excludes every off-line mark. Under these additional assumptions selected URH is equivalent to the Grand tests (7) alone.
+
+The [disk-energy proof](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06DiskEnergy.lean) and [analytic unit proof](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Unit.lean) give the model version of (7) with the actual continuation and normalization of §5. For [positive products](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Products.lean), absence of disk zeros is equivalent to absence for each factor. This supplies the energy equivalence without calculating the numerical rates of BX-23.
+
+The separate [finite check target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06FiniteCheck.lean) is prepared source. Earlier native receipts cover different targets. No selected Euler match, signed-order realization, or independent bound in (7) is supplied here. The interval sums in revision 6, equation (46.1), are a separate route to the energy field.

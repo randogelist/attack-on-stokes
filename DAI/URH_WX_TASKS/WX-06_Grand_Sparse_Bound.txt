@@ -14,6 +14,13 @@ to the total off-axis multiplicity. A bound of one at arbitrarily
 large cutoffs for either test suffices. Section 5 gives the link to
 WX-I06 under additional Cayley and normalization matches.
 
+Sections 7–8 give a second test with a fixed disk. Prove for each
+remaining g and each M that arbitrarily large X have at most one
+root w of (E g).poly X satisfying both ‖w‖ ≤ M and d(X)|Re w| > 1.
+Here d(X) = floor(sqrt(log X)). With a matched completion and local
+Euler identity this test is equivalent to the Grand line law.
+URHWX06FiniteCheck is a separate, uncompiled PreLean target.
+
 The independent bound and actual selected data remain open.
 The paper proof in sections 2–4 has no Lean verification. The separate
 conditional roots, transfer and energy reductions passed on Worker 1

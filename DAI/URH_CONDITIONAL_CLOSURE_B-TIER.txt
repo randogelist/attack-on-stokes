@@ -1024,6 +1024,7 @@ Direct source index:
 Current gap:
   The nonnegative defect representation supplies the opposite lower bound. The required upper estimate is still unproved for the selected Grand family.
   DAI/URH_WX06_PRELEAN.md derives two equivalent finite tests from the WX-04 completion hypotheses. The scaled comparison and the polynomial root count both tend to the off-axis multiplicity. An independent upper bound for the selected objects is still required.
+  Sections 7–8 prepare the fixed-disk equivalence from LocalEuler. WX06.selected_urh_iff_order_windows also assumes the three downward providers and the signed-order cases for all motives. No native result for this second target is claimed.
 WX -> BX exit criterion:
   Complete paper derivation of the exact bound at unbounded anchors, or a proved sufficient quantitative estimate. Under AxisReadout alone, O(1/B), liminf <=1, or 1+o(1) alone is insufficient. AXL-09/12 supply reciprocal-error and signed-mean alternatives; DL-09 has stronger reflected-pair variants.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
@@ -4933,6 +4934,7 @@ Required contract:
 Available composition:
   The fixed r(m)=1+1/(m+1); residual-image restriction BX-13; BX-11 dyadic conversion as a paper alternative.
   DAI/URH_WX06_PRELEAN.md section 5 connects the tests to model energy under a nonvanishing analytic normalization. DAI/URH_WX06_PRELEAN_PREFIX.txt indexes the Worker 1 check at 94d15bd5d9 for the BX-13 restriction, Cayley transfer, representative estimates and both conditional roots.
+  The separate URHWX06FiniteCheck target prepares the disk nonvanishing criterion, the analytic unit and positive-product implications, and the fixed-disk test. The selected model, matches and estimates remain inputs.
   BX-19 and BX-20 replace the energy input by either exact vanishing liminf under P. BX-21 constructs P from the stated Euler germ, absolute moment and holomorphic regularization. The one-sided prime inequalities in Section 43 remain unproved.
   BX-24..BX-26 identify (46.1) with the required energy under (44.1) and P. BX-27..BX-30 give sufficient local and mean-square tests. Section 51.1 binds them to GrandImage.bounds.
 Dependencies: RI-01, RI-02, RI-07, RI-08, BX-19..BX-22, BX-24..BX-30, J-11..J-19, L-01..L-07
