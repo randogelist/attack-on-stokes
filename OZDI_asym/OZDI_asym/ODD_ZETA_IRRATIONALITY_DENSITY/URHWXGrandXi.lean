@@ -21,7 +21,7 @@ namespace Xi
 
 open Filter Metric MeasureTheory LanglandsAssembly OverflowResidueRH
 
-private theorem rate (n : ℕ) : ((n : ℝ) + 2) * 2^n ≤ 2 * 3^n := by
+theorem rate (n : ℕ) : ((n : ℝ) + 2) * 2^n ≤ 2 * 3^n := by
   induction n with
   | zero => norm_num
   | succ n ih =>
@@ -29,7 +29,7 @@ private theorem rate (n : ℕ) : ((n : ℝ) + 2) * 2^n ≤ 2 * 3^n := by
     linarith only [ih, mul_nonneg (Nat.cast_nonneg (α := ℝ) n)
       (by positivity : 0 ≤ (2 : ℝ)^n)]
 
-private theorem in_disk (J : EntireXiPullbackDyadicBoundaryGrowthData)
+theorem in_disk (J : EntireXiPullbackDyadicBoundaryGrowthData)
     (m : ℕ) (hm : J.lower ≤ m) (s : ℂ) (hs : ‖s‖ ≤ entireXiPullbackJensenOuterRadius m) :
     ‖entireRiemannXi s‖ ≤ Real.exp (2 * J.A * 3^m + J.A₀) := by
   let z := entireXiPullbackJensenCenter - Complex.I * s

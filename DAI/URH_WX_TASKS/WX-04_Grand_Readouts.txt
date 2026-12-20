@@ -107,6 +107,43 @@ at the proposed principal index. No such index is supplied here.
 All three targets are prepared source only. The selected products,
 their growth bounds and the selected comparisons remain open.
 
+PreLean for character products
+------------------------------
+
+Target +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXGrandCharacters:leanArts
+https://github.com/randogelist/attack-on-stokes/blob/main/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandCharacters.lean
+
+Primitive.readout d t uses the exact WX-01 marks of a primitive
+Dirichlet character at any conductor and shift. The Hurwitz kernel
+estimates give growth before centering. The zero-free input stops at
+Re s ≥ 1. Primitive.sparse_iff records the equivalence of the remaining
+sparse estimate for all primitive translates with DIRICHLET_GRH.
+characterReadout gives the WX-01 twistedCharacters marks at every
+positive level, using both readings at the primitive conductor.
+
+CharacterPresentation fixes a finite list before choosing a zero.
+Use of_product for finite omissions, of_primes for one linear Euler
+branch or of_primes_squares with bounded prime-power coefficients and
+exact reflection. Each imprimitive term contributes its conductor
+completion. The divisor adds orders at a common root. sum_readout adds
+the two readings separately and sum_match combines ordered comparisons.
+
+Optional target +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXGrandNewton:leanArts
+https://github.com/randogelist/attack-on-stokes/blob/main/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandNewton.lean
+
+of_degree uses the WX-01 Newton identities. Supply a degree bound d
+and PrimeMatch at a cutoff larger than both d and the list length.
+of_degree_two uses cutoff 3 when both degrees are at most two and the
+list has length at most two. This route needs no input reflection.
+
+For each selected g give GrandInput.characters with a presentation
+of its marks or GrandInput.other with a separate product and order
+bound. selected_model_h4_mixed uses the constructed statistic.
+selected_h4_mixed needs SelectedMatch at every g for the existing aG.
+selected_mixed_budget_iff passes the resulting readings to WX-06.
+The two character targets are uncompiled. The selected assignment
+and comparisons are open.
+
 Exact Lean goal
 ---------------
 

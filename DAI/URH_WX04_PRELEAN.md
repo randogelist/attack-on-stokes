@@ -6,7 +6,7 @@ DAI · [Revision 4 readout and reflection contracts](https://github.com/randogel
 
 The arithmetic statistic uses the roots of a **finite polynomial** built at $s=3$. The input consists of prime powers up to $X$ and finitely many derivatives of the completion factor. The roots of the continued $L$-function occur only in the proof. A shrinking window recovers precisely the critical trace, even if zeros elsewhere approach the axis at large heights. A separate calculation gives the full logarithmic derivative. No sparse upper estimate enters either calculation.
 
-The [product construction](#prelean-from-a-completed-euler-product) starts in the original $s$ coordinate and gives both readings from the same arithmetic data. The [principal example](#prelean-for-the-principal-zeta-object) specializes it to Riemann's $\xi$ and separates the comparison with the principal moment statistic. These extensions are uncompiled.
+The [product construction](#prelean-from-a-completed-euler-product) starts in the original $s$ coordinate and gives both readings from the same arithmetic data. The [principal example](#prelean-for-the-principal-zeta-object) specializes it to Riemann's $\xi$ and separates the comparison with the principal moment statistic. The [character construction](#prelean-for-characters-and-their-products) treats every conductor, imaginary translates and finite products with multiplicities. These extensions are uncompiled.
 
 ## Prepared PreLean source
 
@@ -101,6 +101,44 @@ The [zeta product](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGr
 * [`URHWXGrandPrincipal.lean`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandPrincipal.lean) compares this statistic with [the principal moments](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrincipalSpine.lean). It uses the existing `principal_limit` and `principal_response_limit` to identify the ordered moment reading with the **full** $\xi$ slope. `Xi.moment_match_iff` then gives an equivalence with RH. Indeed, equality with the critical reading makes every gap zero, so the sparse criterion gives RH. Conversely, under RH the supported kernel vanishes almost everywhere. Neither the comparison nor RH is asserted here.
 
 `Xi.at_index` requires a two-way identification of a given index's marks. No index is inferred from this example. The family-wide product assignment, its growth bounds and the comparison for the selected statistics remain open.
+
+## PreLean for characters and their products
+
+[`URHWXGrandCharacters.lean`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandCharacters.lean) prepares `Primitive.readout d t` for every primitive Dirichlet character $d$ and real shift $t$. The marks are exactly [`WX01.twistedPrimitiveMarks`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeTwist.lean) at $(d,t)$. The arithmetic input comes from [the shifted Euler logarithm](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeEulerTwist.lean). Writing $u=s+it$ and $N$ for the conductor, the [primitive object](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandPrimitive.lean) has
+
+$$
+\ell_{p^m}=\frac{(\chi(p)p^{-it})^m}{m},\qquad
+\Lambda_t(s)=
+\begin{cases}
+  \xi(u) & N=1,\\
+  N^{u/2}\Gamma_{\mathbb R}(u+a)L(u,\chi) & N>1,\quad \Re u>1,
+\end{cases}
+$$
+
+where $m\ge1$ and $a$ is the parity. The second formula continues by the completed function, including at the gamma poles. The conductor and the shift belong in the factor as well as in the completion.
+
+Since $1-\bar s+it=1-\bar u$, the [functional equation and inverse-character conjugation](../LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacterReflection.lean) give reflection on this same translate. Applying the unshifted identity twice at $2$ and cancelling the nonzero value there gives $|\varepsilon|=1$. For a nonprincipal character a completion zero with $\Re u\ge1$ would give an $L$-function zero there. For $\xi$ the strip follows from the principal argument above. Reflection excludes $\Re u\le0$. These steps leave both open half-strips available to the divisor.
+
+`characterReadout T` uses the strip zeros of the actual character presented at any positive level. WX-01 identifies those zeros with its primitive conductor marks. The two readings both use the conductor completion. The omitted factors can have boundary zeros and are excluded from this divisor.
+
+**Growth before centering.** The [disk estimate](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandEnvelope.lean) is $|\Lambda(s)|\le\exp(C3^n)$ for $|s|\le2^n$. The constant may depend on the character, list and shift. The argument has three steps.
+
+1. For each residue $r$, the even theta kernel has constant term $\mathbf{1}_{r=0}$ at infinity and its cosine dual has constant term $1$. Both odd constant terms vanish. [Subtract the constants](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandHurwitz.lean) and extend each exponential tail estimate to $x>1$ by compactness, treating the modified value at $1$ separately.
+2. [Inversion uses the dual kernel](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandKernel.lean). Take the smaller decay rate and larger amplitude. The bounds above and below $1$ become $A e^{-px}$ and $A x^{-k}e^{-p/x}$ with $k=1/2$ or $3/2$. For a Mellin argument of modulus at most $2^n$, the integer $2^n+1$ suffices for both powers in the [factorial estimate](../LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/hvr-resolvent-4330-v1/project/src/RiemannHypothesis/ComplexAnalysis/FactorialDyadicGrowth.lean). Its logarithmic bound is $O((n+1)2^n)$, dominated by $O(3^n)$. The substitutions $s/2$ and $(s+1)/2$ cost at most one dyadic step.
+3. For $\chi\ne1$, the [two polar corrections](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandConductor.lean) vanish by $\chi(0)=0$ and $\sum_{j\bmod N}\chi(j)=0$. The finite residue sums, conductor powers, products and fixed translates preserve the disk bound. At conductor one use the $\xi$ disk estimate. Taking $2^n\le1+|s|<2^{n+1}$ now gives `OrderBound` with $\theta=\log_2 3<2$.
+
+**Products and repeated zeros.** A [`CharacterPresentation Z`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandPresentation.lean) fixes one finite list of twists and identifies $Z$ in both directions with the union of their conductor marks. The conductor reduction removes imprimitive Euler factors on the open strip. The [centered product](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandProducts.lean) retains every occurrence. If two factors have orders $2$ and $1$ at the same centered point, the product divisor has mass $3$ there. The empty list has no marks. The [sum argument](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandAdditive.lean) extends each weighted series by zero to the whole plane, so coincident roots cause no choice of indexing. It adds the full and critical readings separately. `sum_match` combines ordered comparisons at the individual factors without equating their finite polynomials to the product polynomial.
+
+| Constructor | What identifies the marks |
+|---|---|
+| `of_product` | A strip zero predicate and equality with the list product up to the finite omissions allowed by WX-01. |
+| `of_primes` | A degree-one Euler branch with the same good prime values as one twist. The higher powers follow from the linear Euler law. |
+| `of_primes_squares` | A bounded Euler logarithm supported on prime powers, good-prime agreement at $p,p^2$, and exact reflection of the supplied marks. WX-01 gives agreement for $\Re s>1/3$. Reflection of both predicates covers the rest. |
+| [`of_degree`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandNewton.lean) | The optional [Newton route](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeDegree.lean) assumes source degree at most $d$ and a list of length $n$. Supply `PrimeMatch` at cutoff $k>\max(d,n)$, including its high-power bound. Newton identities extend agreement to all good powers. For each point choose a larger cutoff with reciprocal below its real part. No reflection of the input marks is needed. |
+
+**Selected objects.** Use `GrandInput.characters` for a supplied presentation and `GrandInput.other` for a separate `Completed` product with `OrderBound`. `selected_model_h4_mixed` uses the constructed statistic. `selected_h4_mixed` requires `SelectedMatch` at **every** index for the existing statistic. The assignments and comparisons remain open. `selected_mixed_budget_iff` passes these readings to WX-06. As a check on the strength of the remaining estimate, `Primitive.sparse_iff` identifies the sparse bound for all primitive translates with `DIRICHLET_GRH`. The unshifted cases suffice in the reverse transfer to the original zeros. This equivalence supplies no upper bound.
+
+Both character targets are PreLean source only. The optional Newton target imports the character target. Neither requires the principal moment comparison.
 
 ## 1. Object and readings
 
