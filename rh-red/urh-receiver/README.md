@@ -1,5 +1,11 @@
 # RHRED at the URH receiver
 
+**[24 of 24 applications passed on Leaner 7](RESULTS.md).**
+For these receivers use `RHRed.RadialOrbit.closedRH`. It adds 97,228
+nodes to each receiver and saves 27,574,533 against the standalone
+winner. The principal application has no remaining hypotheses. Both
+selected URH applications remain conditional.
+
 The separate package `rh-red/urh-receiver` targets Lean 4.33.0.
 It reads the [R03 receiver](../../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHR03Hecke/Spine/Receiver.lean)
 and the [selected applications](../../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHR03Hecke/main.lean)
@@ -57,7 +63,7 @@ root, the reported quantities are
 
 The check guards the conclusion, the retained supplier and receiver,
 and the allowed axiom sets. Each application must match its receiver's
-axioms. The 24 application results require a native run of this target.
-They cannot be inferred from standalone sizes. Exact ERC requires separate
-uncompressed exports. A native work check and final certification are
-separate.
+axioms. The [full table](measurements.csv) records the source revision,
+receiver, application and observed node counts. Exact ERC requires
+separate uncompressed exports. A native work check and final
+certification are separate.

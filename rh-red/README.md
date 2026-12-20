@@ -14,9 +14,11 @@ The [closed radial and Galois comparison](CLOSED_PRELEAN.md) passed on
 Leaner 7 with seven roots. A separate [Worker 4 export](../DAI/RHRED_ENDPOINT_OVERLAP_B-TIER.txt)
 measured **93,815,520 records** for `RHRed.RadialCheck.radialRH`, 2,189
 fewer than the control. That proof was outside both comparisons above.
-The opt-in [URH receiver comparison](urh-receiver/README.md) includes
-all eight proofs and charges only the additional dependencies of each
-application when ranking them within a receiver.
+The [URH receiver comparison](urh-receiver/RESULTS.md) checked all
+eight proofs under three receivers on Leaner 7. The direct orbit proof
+`RHRed.RadialOrbit.closedRH` won all three. Each receiver already shares
+144,044,209 nodes with it, leaving **97,228 additional nodes** per
+application. The two selected URH implications remain conditional.
 
 ## Measured results
 
