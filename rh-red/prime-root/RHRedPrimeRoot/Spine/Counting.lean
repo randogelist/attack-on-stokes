@@ -39,65 +39,86 @@ private theorem log_power_small (m : ℕ) :
     Real.norm_of_nonneg (pow_nonneg (Real.log_nonneg hy) m),
     Real.norm_of_nonneg (zero_le_one.trans hy)] using h
 
-private theorem counting_cutoff :
-    ∃ B : ℝ, ∀ u : ℝ, B ≤ u →
-      (Nat.primeCounting ⌊u⌋₊ : ℝ) ≤ (3 / 2 : ℝ) * u / Real.log u := by
-  have hε : 0 < (3 / 2 : ℝ) - Real.log 4 := by
-    rw [Real.log_four_eq]
-    linarith [Real.log_two_lt_d9]
-  have h := Chebyshev.eventually_primeCounting_le hε
-  rw [show Real.log 4 + ((3 / 2 : ℝ) - Real.log 4) = 3 / 2 by ring] at h
-  exact eventually_atTop.mp h
+open Finset
 
-/-- The factors 1/2, 3/2 and 16/15 come respectively from parity,
-Chebyshev's estimate and the change from log (y/q) to log y. -/
+/-- Split the primes at an arbitrary threshold z. Those above z each
+contribute at least log z to θ, and there are at most z below it. -/
+private theorem counting_split {u z : ℝ} (hu : 0 ≤ u) (hz : 1 ≤ z) :
+    (Nat.primeCounting ⌊u⌋₊ : ℝ) * Real.log z ≤ Real.log 4 * u + z * Real.log z := by
+  let S := Nat.primesLE ⌊u⌋₊
+  have hc : ((S.filter (fun p => (p : ℝ) ≤ z)).card : ℝ) ≤ z := by
+    refine le_trans ?_ (Nat.floor_le (zero_le_one.trans hz))
+    apply Nat.cast_le.mpr
+    rw [show ⌊z⌋₊ = (Icc 1 ⌊z⌋₊).card by simp]
+    refine card_le_card fun p hp => ?_
+    obtain ⟨hp, h⟩ := mem_filter.mp hp
+    exact mem_Icc.mpr ⟨(Nat.mem_primesLE.mp hp).2.one_le, Nat.le_floor h⟩
+  calc
+    _ = ∑ _p ∈ S, Real.log z := by simp [S]
+    _ ≤ ∑ p ∈ S, (Real.log p + if (p : ℝ) ≤ z then Real.log z else 0) := by
+      refine sum_le_sum fun p _ => ?_
+      split_ifs with h
+      · exact le_add_of_nonneg_left (Real.log_natCast_nonneg p)
+      · rw [add_zero]
+        exact Real.log_le_log (zero_lt_one.trans_le hz) (le_of_not_ge h)
+    _ ≤ _ := by
+      rw [sum_add_distrib, ← sum_filter, sum_const, nsmul_eq_mul]
+      have h := Chebyshev.theta_le_log4_mul_x hu
+      rw [Chebyshev.theta_eq_sum_primesLE] at h
+      exact add_le_add h (mul_le_mul_of_nonneg_right hc (Real.log_nonneg hz))
+
+/-- The split at y^(15/16) works for the entire range of moduli.
+The small-prime error absorbs q at once, without an integral estimate for π. -/
 theorem predecessor_budget (A : ℕ) :
     ∀ᶠ y : ℝ in atTop, ∀ q : ℕ, 1 < q → 2 ∣ q → (q : ℝ) ≤ Real.log y ^ A →
       (q : ℝ) ^ 2 ≤ y ∧
       (q.totient : ℝ) * ((Nat.primeCounting ⌊y / q⌋₊ : ℝ) * Real.log y) ≤
         (4 : ℝ) / 5 * y := by
-  obtain ⟨B, hB⟩ := counting_cutoff
-  filter_upwards [eventually_gt_atTop (1 : ℝ), eventually_ge_atTop (B ^ 2),
-    log_power_small (A * 16)] with y hy hyB hsmall q hq he hA
+  have ht := (isLittleO_log_rpow_rpow_atTop ((A + 1 : ℕ) : ℝ)
+    (show (0 : ℝ) < 1 / 16 by norm_num)).bound (show (0 : ℝ) < 1 / 10 by norm_num)
+  filter_upwards [eventually_gt_atTop (1 : ℝ), log_power_small (A * 2), ht]
+    with y hy hsmall hs q hq he hA
   have hy0 := zero_lt_one.trans hy
-  have hq1 : (1 : ℝ) < q := by exact_mod_cast hq
-  have hq0 := zero_lt_one.trans hq1
-  have h16 : (q : ℝ) ^ 16 ≤ y := by
-    rw [pow_mul] at hsmall
-    exact (pow_le_pow_left₀ hq0.le hA 16).trans hsmall
-  have h2 : (q : ℝ) ^ 2 ≤ y :=
-    (pow_le_pow_right₀ hq1.le (show 2 ≤ 16 by decide)).trans h16
-  refine ⟨h2, ?_⟩
-  have hcut : B ≤ y / q := by
-    rw [le_div_iff₀ hq0]
-    rcases le_total B (q : ℝ) with h | h
-    · rw [sq] at h2
-      exact (mul_le_mul_of_nonneg_right h hq0.le).trans h2
-    · rw [sq] at hyB
-      exact (mul_le_mul_of_nonneg_left h (hq0.le.trans h)).trans hyB
-  have hlog : (15 / 16 : ℝ) * Real.log y ≤ Real.log (y / q) := by
-    have h := Real.log_le_log (pow_pos hq0 16) h16
-    rw [Real.log_pow] at h
-    norm_num at h
-    rw [Real.log_div hy0.ne' hq0.ne']
-    linarith
-  have hpos : 0 < Real.log (y / q) :=
-    lt_of_lt_of_le (mul_pos (by norm_num) (Real.log_pos hy)) hlog
-  let P : ℝ := Nat.primeCounting ⌊y / q⌋₊
-  have hP : 0 ≤ P := Nat.cast_nonneg _
-  have hcount : P * Real.log (y / q) ≤ (3 / 2 : ℝ) * (y / q) :=
-    (le_div_iff₀ hpos).mp (hB _ hcut)
-  have hweight : P * Real.log y ≤ (8 / 5 : ℝ) * (y / q) := by
+  have hl := Real.log_pos hy
+  have hq0 : 0 < (q : ℝ) := Nat.cast_pos.mpr (zero_lt_one.trans hq)
+  rw [pow_mul] at hsmall
+  refine ⟨(pow_le_pow_left₀ hq0.le hA 2).trans hsmall, ?_⟩
+  let z := y ^ (15 / 16 : ℝ)
+  have hz : 1 ≤ z := Real.one_le_rpow hy.le (by norm_num)
+  have hz0 := zero_le_one.trans hz
+  have hp : Real.log y ^ (A + 1) ≤ 1 / 10 * y ^ (1 / 16 : ℝ) := by
+    simpa only [Real.rpow_natCast, Real.norm_of_nonneg (pow_nonneg hl.le (A + 1)),
+      Real.norm_of_nonneg (Real.rpow_nonneg hy0.le (1 / 16 : ℝ))] using hs
+  have hzlog : Real.log z ≤ Real.log y :=
+    Real.log_le_log (zero_lt_one.trans_le hz) (Real.rpow_le_self_of_one_le hy.le (by norm_num))
+  have he' : z * Real.log z ≤ 1 / 10 * (y / q) := by
+    rw [← mul_div_assoc, le_div_iff₀ hq0, mul_assoc]
     calc
-      _ = (16 / 15 : ℝ) * (P * (15 / 16 * Real.log y)) := by ring
-      _ ≤ (16 / 15 : ℝ) * (3 / 2 * (y / q)) :=
-        mul_le_mul_of_nonneg_left ((mul_le_mul_of_nonneg_left hlog hP).trans hcount)
-          (by norm_num)
-      _ = _ := by ring
+      _ ≤ z * (Real.log y ^ A * Real.log y) :=
+        mul_le_mul_of_nonneg_left
+          ((mul_le_mul hzlog hA hq0.le hl.le).trans_eq (mul_comm _ _)) hz0
+      _ ≤ z * (1 / 10 * y ^ (1 / 16 : ℝ)) := by
+        rw [← pow_succ]
+        exact mul_le_mul_of_nonneg_left hp hz0
+      _ = _ := by
+        unfold z
+        rw [mul_left_comm, ← Real.rpow_add hy0, show (15 / 16 + 1 / 16 : ℝ) = 1 by norm_num,
+          Real.rpow_one]
+  have hu := div_nonneg hy0.le hq0.le
+  have hlog4 : Real.log 4 ≤ 7 / 5 := by
+    rw [Real.log_four_eq]
+    linarith only [Real.log_two_lt_d9]
+  have hcount := (counting_split hu hz).trans (add_le_add (mul_le_mul_of_nonneg_right hlog4 hu) he')
+  unfold z at hcount
+  rw [Real.log_rpow hy0] at hcount
+  let P : ℝ := Nat.primeCounting ⌊y / q⌋₊
+  have hweight : P * Real.log y ≤ (8 / 5 : ℝ) * (y / q) := by
+    unfold P
+    linarith only [hcount]
   calc
     _ ≤ ((q : ℝ) / 2) * (8 / 5 * (y / q)) :=
       mul_le_mul (totient_even_bound he) hweight
-        (mul_nonneg hP (Real.log_pos hy).le) (by positivity)
+        (mul_nonneg (Nat.cast_nonneg _) hl.le) (by positivity)
     _ = _ := by field_simp <;> ring
 
 end RHRedPrimeRoot

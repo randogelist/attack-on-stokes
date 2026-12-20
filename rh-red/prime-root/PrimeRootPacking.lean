@@ -1,4 +1,5 @@
 import RHRed.Reduce
+import PrimeRootPacking.Fusion
 
 /-!
 Pack a closed proof after replacing selected lemmas by proofs of the same
@@ -103,18 +104,18 @@ private partial def compact (embedded : Std.HashMap Name Expr) (e : Expr) :
     let v ← e.traverseChildren (compact embedded)
     let r := match v with
       | .mdata _ b => b
-      | .forallE _ t b bi => Expr.forallE .anonymous t b bi
+      | .forallE _ t b bi => Expr.forallE `_ t b bi
       | .lam _ t b bi =>
         match b with
         | .app f (.bvar 0) =>
           if !f.hasLooseBVar 0 then f.lowerLooseBVars 1 1
-          else Expr.lam .anonymous t b bi
-        | _ => Expr.lam .anonymous t b bi
+          else Expr.lam `_ t b bi
+        | _ => Expr.lam `_ t b bi
       | .letE _ t a b nd =>
         if b == mkBVar 0 then a
         else if !b.hasLooseBVar 0 then b.lowerLooseBVars 1 1
-        else Expr.letE .anonymous t a b nd
-      | _ => v
+        else Expr.letE `_ t a b nd
+      | _ => Fusion.fuse v
     modify fun cache => cache.insert e r
     return r
 
