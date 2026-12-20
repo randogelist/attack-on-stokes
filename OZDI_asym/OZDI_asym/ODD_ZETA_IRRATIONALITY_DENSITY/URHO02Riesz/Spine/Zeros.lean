@@ -70,6 +70,19 @@ theorem paired_continuous {x : ℝ} (hx : 0 < x) (z : ℂ) :
   exact ((((hp z).div_const _).sub ((hp (z-2)).div_const _)).add continuousAt_const).sub
     (hd.div_const _)
 
+private theorem single_positive (m : ℝ) (z : ℂ) {y : ℝ} (hp : 0 < y) :
+    ContinuousAt (fun t : ℝ =>
+      t * Real.sqrt t / 2 * (m * (pairedKernel (Real.sqrt t)⁻¹ z).re)) y := by
+  have hs : ContinuousAt (fun t : ℝ => (Real.sqrt t)⁻¹) y :=
+    Real.continuous_sqrt.continuousAt.inv₀ (Real.sqrt_pos.mpr hp).ne'
+  have hk := paired_continuous (x := (Real.sqrt y)⁻¹) (inv_pos.mpr (Real.sqrt_pos.mpr hp)) z
+  have hq := hk.comp' (x := y) (f := fun t : ℝ => (Real.sqrt t)⁻¹) hs
+  have hr := Complex.continuous_re.continuousAt.comp' (x := y)
+    (f := fun t : ℝ => pairedKernel (Real.sqrt t)⁻¹ z) hq
+  have hm : ContinuousAt (fun _ : ℝ => m) y := continuousAt_const
+  have hw : ContinuousAt (fun t : ℝ => t * Real.sqrt t / 2) y := by fun_prop
+  exact hw.mul (hm.mul hr)
+
 theorem compactZero_single (rh : DedekindFieldRH K) (i : F.object.completion.Root) :
     ContinuousOn (compactZero F i) (Icc 0 1) := by
   intro y hy
@@ -84,14 +97,7 @@ theorem compactZero_single (rh : DedekindFieldRH K) (i : F.object.completion.Roo
         (hc.continuousWithinAt (x := 0) (s := Icc (0:ℝ) 1)).tendsto
     exact squeeze_zero_norm' (eventually_nhdsWithin_of_forall fun _ h =>
       compactZero_linear F rh i h) ht
-  · have hs : ContinuousAt (fun t => (Real.sqrt t)⁻¹) y :=
-      Real.continuous_sqrt.continuousAt.inv₀ (Real.sqrt_pos.mpr hp).ne'
-    have hq : ContinuousAt (fun t : ℝ =>
-        pairedKernel (Real.sqrt t)⁻¹ (1/2 + i.val)) y :=
-      (paired_continuous (inv_pos.mpr (Real.sqrt_pos.mpr hp)) (1/2 + i.val)).comp hs
-    have hw : ContinuousAt (fun t : ℝ => t * Real.sqrt t / 2) y := by fun_prop
-    exact (hw.mul (continuousAt_const.mul
-      (Complex.continuous_re.continuousAt.comp hq))).continuousWithinAt
+  · exact (single_positive (F.object.completion.mass i : ℝ) (1/2 + i.val) hp).continuousWithinAt
 
 theorem compactZero_cont (ho : F.object.OrderBound) (rh : DedekindFieldRH K)
     (hc : ∀ i, ContinuousOn (compactZero F i) (Icc 0 1)) :
@@ -103,7 +109,7 @@ theorem compactZero_interchange (ho : F.object.OrderBound) (rh : DedekindFieldRH
     (hc : ∀ i, ContinuousOn (compactZero F i) (Icc 0 1)) (j : ℕ) :
     (∫ y in Icc (0:ℝ) 1, (∑' i, compactZero F i y) * y^j) =
       ∑' i, (∫ y in Icc (0:ℝ) 1, compactZero F i y * y^j) := by
-  letI : Countable F.object.completion.Root := root_countable _
+  let _ : Countable F.object.completion.Root := root_countable _
   let G (i : F.object.completion.Root) (y : ℝ) := compactZero F i y * y^j
   have hI (i) : IntegrableOn (G i) (Icc 0 1) :=
     ((hc i).mul (continuousOn_id.pow j)).integrableOn_Icc
