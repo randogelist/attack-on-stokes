@@ -90,10 +90,10 @@ private theorem sieve_pointwise (z : ℂ) (T : ι → Finset (Ideal (𝓞 K)))
     refine Eventually.of_forall fun i => ?_
     have hfree : ∀ P ∈ T i, ¬ P ∣ 1 :=
       fun P hP => (hT i P hP).not_dvd_one
-    simp only [sieve, if_pos hfree, if_pos (show (1 : Ideal (𝓞 K)) = 1 from rfl)]
+    simp only [sieve, if_pos hfree, if_true]
   by_cases h0 : I = 0
   · subst I
-    exact Eventually.of_forall fun i => by simp [sieve, weight_zero K z]
+    exact Eventually.of_forall fun i => by simp only [sieve, weight_zero K z, ite_self]
   have hnu : ¬ IsUnit I := fun h => hI (isUnit_iff_eq_one.mp h)
   obtain ⟨P, hirr, hd⟩ := WfDvdMonoid.exists_irreducible_factor hnu h0
   have hP : Prime P := UniqueFactorizationMonoid.irreducible_iff_prime.mp hirr
