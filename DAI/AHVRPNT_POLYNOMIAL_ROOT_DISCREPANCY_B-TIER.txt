@@ -44,9 +44,9 @@ be obtained through the conditional AHVRPNT route of Section 60
 when its own assumptions are supplied. It does not bound M_N.
 
 No proof of the open estimates or of URH is claimed here. The
-paper deductions BX-55 through BX-70 have no new native check.
-For the four-dimensional test read 100..105. Its finite prime sum
-is (101.3), the open bound is (100.2), and the limit is (103.4).
+paper deductions BX-55 through BX-74 have no new native check.
+See 100..105 for the radial test, 107 for a single compact test
+and 108.4 for the equivalent close-prime sum. Its bound is open.
 
 NOTATION AND LINKS TO THE PARENT
 
@@ -1761,5 +1761,467 @@ arithmetic rows and conditional implications. They supply no new
 native evidence for these derivations. No arithmetic bound, URH
 or R_IMAGE supplier is certified by this change. The seven parent
 records of 92.5 remain unchanged.
+
+
+106. ONE FIXED COMPACT TEST FOR THE SIGNED CLASS RESPONSE
+---------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-71
+Title: A clipped SOLOBOLO function with an invertible Fourier weight
+Status: Paper identities. The arithmetic estimate in 107 remains open.
+Dependencies: BX-63..70, the SOLOBOLO formula in the square-pole text
+
+Keep the fixed pair T,ell and the product Q of Section 100. Put
+  y_n=log n, a_p=c(p)/sqrt(p), L(x)=sum_{y_p<=x} a_p,
+with L(x)=0 for x<0. We give three alternative ways of testing (Z).
+One uses only a single fixed compact test of the actual class row.
+One uses only distinct primes with 0<log(q/p)<exp(-sqrt(Y)) up to
+p,q<=exp(Y). The third compares one selected direction with an exact
+quadratic-twist average. They are equivalent to the field condition
+for each fixed pair. We do not assume the desired class response
+already has a representation by real ordinates.
+
+106.1 The same function in the frequency and prime variables
+
+Start with the SOLOBOLO function f_(0,1)(u)=u exp(-u)/sqrt(2).
+Cut to [0,1], reflect about 1/2 and multiply by e sqrt(2). This gives
+  w(u)=(1-u) exp(u) on [0,1],   w(u)=0 elsewhere.
+Define d=integral w^2>0 and the normalized autocorrelation
+  f(t)=d^(-1) integral_R w(u) w(u+t) du.                            (106.1)
+Then f is continuous, even, nonnegative, supported on [-1,1],
+positive definite and f(0)=1. These follow from translation continuity
+in L^2 and the ordinary Gram formula. The integration here uses
+Lebesgue measure. Clipping is a new choice of test function and
+does not identify the original SOLOBOLO carrier with the zero measure.
+
+For the Fourier convention exp(-iut), the multiplier is
+  phi(u)=integral_R f(t) cos(ut) dt
+        = |e-(2+iu) exp(-iu)|^2 / (d (1+u^2)^2).                   (106.2)
+Indeed the transform of x exp(-x) on [0,1] is
+(1-(2+iu)exp(-1-iu))/(1+iu)^2. A zero of the numerator for u>0
+would give u=sqrt(e^2-4)<2 and arg(2+iu)-u a multiple of 2 pi.
+This argument lies strictly between -2 and 0. At zero e!=2, and
+negative u follows by symmetry. Thus
+  c/(1+u^2) <= phi(u) <= C/(1+u^2).
+Also |phi'(u)|<=C since f has compact support. On u>=log 2 the
+function 1/(u phi(u)) and its derivative grow at most polynomially.
+No estimate with an unknown small Fourier divisor is needed.
+
+106.2 Transfer from one cumulative norm to the heat reading
+
+Fix Y>=32. Let b_Y be a smooth cutoff equal to 1 on [0,Y/2],
+zero above Y and between zero and one, with derivative O(1/Y).
+For 1<=t<=Y/32 define
+  W_t(y)=y sum_{j>=1} j 2^(-j) K_t(jy).
+Then
+  P(t)=sum_p a_p b_Y(y_p) W_t(y_p)+O_Q(exp(-c t)).
+Indeed j y_p<=16t implies y_p<=Y/2. Every other contribution is
+bounded by the absolute tail of 101.1. From (101.2) and 103.2,
+K_t<=t and |K'_t|<=t(1+t) in the y variable. Summing the convergent
+geometric moments of j and integrating by parts gives
+  |P(t)| <= C_Q(1+Y)^4 ||L||_{L^2(0,Y)} + C_Q exp(-ct).           (106.3)
+There is no unsmoothed endpoint term at Y. The cumulative row L
+starts at log 2, so the lower endpoint term is also zero.
+
+Consequently failure of (Z) implies, for some b>0,
+  ||L||_{L^2(0,Y)} >= exp(bY) for every sufficiently large Y.        (106.4)
+To see this take K=8^B from 102.2, B the number of leading poles.
+At N=floor(Y/(32K)) some 1<=k<=K has P(kN)<=-c_0 exp(beta kN).
+Use (106.3) and absorb the polynomial into a smaller exponential.
+No knowledge of K is needed in the tests. In particular any
+subexponential upper bound along an unbounded sequence suffices.
+
+
+107. MOVING WIDTH, FIXED TEST, ONE MEAN SQUARE
+-----------------------------------------------
+
+STRENGTH_BX_RECORD BX-72
+Title: Recover the arithmetic row from a single compact response
+Status: Paper equivalence. A signed class estimate is still required.
+Dependencies: BX-71, Abel summation, Schur's test, Hecke analytic estimates
+
+Take the actual relative completion V(s)=U(s)Q(s) of (97.3) and
+the project width delta_X=1/sqrt(log X). Write s_X(t)=1/2+delta_X+it.
+For integers X>=2 put
+  R_X=(1/pi) integral_R f(t) Re[
+       (U'/U)(s_X(t)) - sum_{2<=n<=X} v(n) n^(-s_X(t)) ] dt.     (107.1)
+This is the relative version of the AHVR arithmetic functional.
+No pole subtraction occurs after taking the difference of the two
+field rows. The gamma and conductor part is bounded uniformly in X
+on this compact test. The sign of the arithmetic sum agrees with
+the completion correction minus the prime sum in the project.
+
+The following statements are equivalent.
+
+  (i)   (Z).
+  (ii)  R_X has a finite limit as X tends to infinity.
+  (iii) For any one prescribed sequence Y_l tending to infinity,
+        liminf_l log(1+M(Y_l))/Y_l=0, where
+          M(Y)=sum_{2<=X<=exp(Y)} |R_X|^2/X.                       (107.2)
+
+The criterion only needs subexponential growth at successful scales.
+Equivalently one can omit the archimedean part and test the finite
+sum B_X below. One may also keep just its prime terms since higher
+powers cost at most a polynomial in 1+log X as in 101.1.
+
+107.1 Invert the actual moving weight
+
+By (106.2) the integrated arithmetic contribution, before the factor
+1/pi, is
+  B_X=sum_{2<=n<=X} b_n exp(-y_n/sqrt(log X)),
+  b_n=v(n)n^(-1/2) phi(y_n).
+For real x>=log 2 let B(x) use n<=exp(x) and width 1/sqrt(x),
+and write T(x)=sum_{y_n<=x} b_n. Extend both by zero below log 2.
+On [log X,log(X+1)) the change from B_X to B(x) is bounded by
+C_Q(1+log X)^C X^(-1/2) by the mean value theorem on the exponential,
+the interval length <=1/X and sum_{n<=X}|b_n|<=C_Q sqrt(X)(1+log X).
+It follows that
+  ||B||_{L^2(0,Y)}^2 <= C_Q (1+Y+M(Y)).
+
+Abel summation at the fixed width for this x gives
+  B(x)=exp(-sqrt(x)) T(x)
+       + (1/sqrt(x)) integral_0^x exp(-v/sqrt(x)) T(v) dv.
+Set Z(x)=exp(-8 sqrt(x))T(x). Multiplying by exp(-7 sqrt(x))
+expresses the left side as Z(x) plus an integral operator on Z.
+The absolute kernel on 0<v<x is at most
+  x^(-1/2) exp(-3(x-v)/sqrt(x)).
+Indeed sqrt(x)-sqrt(v)>=(x-v)/(2 sqrt(x)). Row integrals are at
+most 1/3 and column integrals at most 2/3, the latter by substituting
+sqrt(x)-sqrt(v) and using (x-v)/sqrt(x)>=sqrt(x)-sqrt(v).
+Schur's test bounds the L^2 operator norm by sqrt(2)/3<1,
+uniformly on (0,Y). Therefore
+  ||T||_2 <= (1-sqrt(2)/3)^(-1) exp(8 sqrt(Y)) ||B||_2.            (107.3)
+
+Multiply the cumulative increments of T by 1/(u phi(u)) at u=y_n.
+A second Abel summation and the polynomial derivative bound in 106.1
+give an L^2(0,Y) bound of C(1+Y)^C ||T||_2 for the new cumulative
+sum. Its prime terms give exactly L. Its other terms have absolute
+mass O_Q(1+Y), using sum_{p<=exp(Y/2)} 1/p<=1+Y/2 and the convergent
+sum for powers >=3. Thus
+  ||L||_2 <= C_Q(1+Y)^C exp(8 sqrt(Y)) (1+M(Y))^(1/2).             (107.4)
+The exponential loss has zero rate on scale Y. By (106.4), (iii)
+implies (i). The argument uses the one test f in (106.1) throughout.
+
+107.2 Necessity and the actual value of the limit
+
+Assume (Z). Then uniformly on 0<sigma<=1 and real t,
+  |D(sigma+it)| <= C_Q sigma^(-1) log(2+|t|).
+This is the local logarithmic derivative bound proved in 104.1,
+since the nontrivial zeros are on the line. In particular
+  sum_{n<=x} v(n)/sqrt(n) = O_Q((1+log x)^3).                       (107.5)
+For clarity take x a large half-integer and apply truncated Perron
+to D on Re z=1/2+1/log x up to height x^2. The error is bounded by
+the sum of |v(n)| n^(-1/2)(x/n)^(1/2+1/log x) times
+min(1,1/(x^2 |log(x/n)|)). Outside [x/2,2x] use absolute convergence
+and inside use |log(x/n)|>=c |x-n|/x. This costs
+O_Q(x^(-3/2)(1+log x)^2). Move to Re z=1/log x. No pole is crossed.
+The two horizontal integrals are bounded by the same order and the
+vertical integral is O_Q((1+log x)^3) by the displayed derivative
+bound and 1/|z|. Half-integers recover every partial sum.
+
+Subtracting higher powers and dividing the prime increments by
+log p via partial summation gives |L(x)|<=C_Q(1+x)^3 in logarithmic
+coordinates. Also (107.5) gives convergence of the series for D on
+Re z>0. Partial summation bounds its tail at z=delta_X+it uniformly
+for |t|<=1 by a polynomial in log X times exp(-sqrt(log X)).
+Hence replacing the finite response in (107.1) by V'/V costs o(1).
+
+The even completed product centered at 1/2 gives the real part of
+V'/V as the Poisson sum over actual ordinates, with multiplicities.
+The central zero is included. Pair opposite ordinates in the
+logarithmic derivative and use absolute convergence of the real parts.
+Since sum_gamma m_gamma/(1+gamma^2)<infinity, ordinary Poisson
+approximation for the fixed compact test yields
+  lim_X R_X = sum_gamma m_gamma f(gamma).                           (107.6)
+This is the input shape of poisson_spectrum_weak_limit. The argument
+here obtains real ordinates only AFTER assuming (Z) for necessity.
+Finally convergence implies M(Y)=O_Q(1+Y). This proves (ii) => (iii)
+and completes the equivalence.
+
+
+108. ONLY CLOSE DISTINCT PRIME PAIRS REMAIN IN THE QUADRATIC TEST
+------------------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-73
+Title: A one-sided off-diagonal test with a shrinking prime gap
+Status: Paper equivalence. The upper estimate for the actual row is open.
+Dependencies: BX-71..72, elementary Gram identity and an averaging operator
+
+Fix 0<h<=1 here. This local variable is the window width and is
+independent of the index |A/A^ell| of Section 96. Use the same w,d,f
+as in (106.1). For Y>=1 set
+  W_h(x)=sum_p a_p w((x-y_p)/h),
+  E_h(Y)=(1/(hd)) integral_0^Y |W_h(x)|^2 dx.
+For p,q<=exp(Y) put
+  K_{h,Y}(p,q)=(1/(hd)) integral_0^Y
+                  w((x-y_p)/h) w((x-y_q)/h) dx.
+This real kernel is between 0 and 1. For p<q it vanishes unless
+0<log(q/p)<h, and for y_p+h<=Y it equals f(log(q/p)/h) when p<=q.
+The exact Gram identity is
+  E_h(Y)=D_h(Y)+2 C_h(Y),
+  D_h(Y)=sum_{p<=exp(Y)} a_p^2 K_{h,Y}(p,p),
+  C_h(Y)=sum_{p<q<=exp(Y)} a_p a_q K_{h,Y}(p,q).                   (108.1)
+The partial window at Y is intentional. We give a version without
+any partial windows in 108.2.
+
+The diagonal and the lower side are unconditional. For Y>=2,
+  D_h(Y)=d_chi log Y + O_Q(1),    C_h(Y)>=-D_h(Y)/2,                (108.2)
+where d_chi=|Gamma|^(-1) sum_g |chi(g)|^2 with chi from (103.1).
+Indeed the diagonal is complete up to exp(Y-h). Chebotarev and
+partial summation as in 103.2 applied to |chi|^2 give the result,
+uniformly for 0<h<=1. A fixed finite set of ramified primes costs
+O_Q(1). For the equivalence below even the elementary bound
+D_h(Y)<=C_Q(1+Y) suffices.
+
+108.1 The sparse upper estimate
+
+For ANY prescribed Y_l going to infinity and ANY 0<h_l<=1 satisfying
+log(1/h_l)=o(Y_l), the following is equivalent to (Z).
+
+  liminf_l log(1+max(C_{h_l}(Y_l),0))/Y_l = 0.                    (108.3)
+
+In particular choose h_l=exp(-sqrt(Y_l)). At X_l=exp(Y_l) only
+distinct primes with
+  0<q-p<2 p exp(-sqrt(log X_l))
+can contribute. Even the sign condition C_{h_l}(Y_l)<=0 along an
+infinite subsequence would suffice. Such a sign is not presumed.
+
+To prove the equivalence, integrate the cumulative increments of L
+against w. Since w(0)=1, w(1)=0 and -w'(v)=v exp(v) on (0,1),
+  W_h(x)=L(x)-integral_0^1 v exp(v) L(x-hv) dv.                    (108.4)
+The nonnegative density v exp(v) has mass 1. In the norm
+||exp(-x/Y) L(x)||_{L^2(0,Y)} the averaging operator has norm at most
+  integral_0^1 v exp(v) exp(-hv/Y) dv <= 1-c h/Y
+for an absolute c>0. Indeed each left shift has the displayed weight,
+and 1-exp(-t)>=t/2 for 0<=t<=1. This gives
+  ||L||_{L^2(0,Y)} <= C (Y/h) sqrt(h d E_h(Y)).                    (108.5)
+By (108.2), (108.3) forces subexponential growth of this norm on
+a subsequence. Equation (106.4) therefore implies (Z). Conversely
+(107.5) gives |L(x)|<=C_Q(1+x)^3, hence E_h(Y)<=C_Q(1+Y)^7/h
+by (108.4). This proves necessity. Neither a uniform bound for all
+pairs nor a density of successful scales is needed.
+
+108.2 An elementary formula with no partial-window weights
+
+For direct arithmetic work one may equivalently use
+  C*_h(Y)=sum_{p<q<=exp(Y)} c(p)c(q)/sqrt(pq) f(log(q/p)/h)         (108.6)
+in (108.3). Integrate the square for the row truncated to primes up
+to exp(Y) over [0,Y+h]. Its Gram is now complete and dominates
+E_h(Y). Its diagonal is O_Q(1+Y). This proves sufficiency. Under (Z)
+the truncated cumulative row is L(min(x,Y)), so (108.4) for that row
+gives the same polynomial upper estimate up to an absolute factor.
+Thus necessity holds as well. This argument compares whole energies.
+No separate absolute estimate of the boundary off-diagonal is needed.
+
+For 0<=b<=1 the common weight is the elementary integral
+  f(b)=exp(b)/d integral_0^(1-b) (1-u)(1-u-b) exp(2u) du.
+In closed form d=(e^2-5)/4 and
+  f(b)=((1+b) exp(2-b)-(5-3b) exp(b))/(e^2-5) for 0<=b<=1.
+It is zero for b>=1. All quantities in (108.6) are finite and depend
+on the arithmetic row, the scale and the fixed profile only.
+
+108.3 Fixed-width cancellation is sharper
+
+For each fixed h in (0,1], (Z) is also equivalent to
+  E_h(infinity)<infinity.                                          (108.7)
+Indeed this suffices by (108.3). To prove necessity we use (Z) and
+the analytic Euler logarithm. Replace the primes in W_h by all n>=2
+with weights v(n)/(sqrt(n) log n). The k=2 terms contribute an L^2
+function since at large x their absolute value is bounded by
+C_Q sum_{exp((x-h)/2)<p<=exp(x/2)} 1/p <= C_Q/(1+x)
+by Chebyshev's bound. The k>=3 terms give an L^2 function by finite
+absolute mass and translation invariance of the L^2 norm.
+
+For the full row the Laplace transform is
+  h integral_0^1 w(v) exp(-hzv) dv  times  log Q(1/2+z).
+The identity holds first on Re z>1/2 and extends to Re z>0 by
+(107.5) and partial summation, with the Euler choice of logarithm.
+The first factor is O(min(h,1/|z|)) by integration by parts.
+For 0<sigma<=1 the squared L^2 norm of log Q(1/2+sigma+it)
+on [k,k+1] is O_Q(log^2(2+|k|)) uniformly in sigma. Indeed integrate
+the local logarithmic derivative formula in 104.1 horizontally from
+actual real part 2. Include all zeros within distance 2 in ordinate
+of the interval, of which there are O_Q(log(2+|k|)). Each resulting
+logarithmic difference has bounded L^2 norm on that interval,
+uniformly down to sigma=0, since log|t-gamma| is locally square
+integrable and the arguments of right-half-plane factors are bounded.
+The Euler logarithm at 2 is bounded. This proves the claimed norm
+bound by the triangle inequality.
+
+Plancherel for the full window multiplied by exp(-sigma x) now gives
+a bound uniform in sigma by summing log^2(2+|k|)/(1+k^2). Let sigma
+decrease to zero and remove the higher powers. This proves (108.7).
+Consequently for fixed h the off-diagonal saturates the elementary
+lower bound to bounded error. More precisely under (Z),
+  C_h(Y)=-(d_chi/2) log Y + constant_{Q,h} + o(1).                 (108.8)
+Here the diagonal has a constant term by the same partial summation
+as (108.2), with the last fixed-width interval costing o(1).
+Formula (108.8) uses the partial windows of (108.1). No corresponding
+constant term has been inferred for the sharp endpoint in (108.6).
+
+
+108.4 CORRECTION: A triangular pair weight also suffices
+
+For the pair test alone replace f in (108.6) by
+  f_0(b)=max(1-|b|,0).
+Take w_0=1_[0,1), d_0=1. The window is L(x)-L(x-h). On (0,Y)
+its inverse is a sum of at most 1+floor(Y/h) left shifts since L
+vanishes on negative arguments. This gives (108.5) up to an absolute
+constant. The proof with the truncated cumulative row in 108.2
+applies unchanged. Thus the finite sum
+  C_tri(Y,h)=sum_{p<q<=exp(Y)}
+     c(p)c(q)/sqrt(pq) max(0,1-log(q/p)/h)                          (108.9)
+is interchangeable with C*_h in (108.3). This version needs no
+kernel integrals. The corresponding rectangular feature has Fourier
+zeros. Keep (106.1) for the invertible AHVR test of Section 107.
+The two tests are equivalent through (Z), without a termwise
+comparison between signed sums. The same proof of 108.3 works
+for this window. In particular its partial-window version has the
+fixed-width asymptotic (108.8).
+
+
+108.5 A direct arithmetic route to the fourth-power estimate
+
+For formalization it is useful to bypass the zero detector in the
+sufficient direction. Use Y_l=2^l and h_l=exp(-sqrt(Y_l)). Assume
+the ordinary limit in (108.3) is zero for C_tri at these scales.
+This form is equivalent to (Z) by 108.1 and 108.4, since under (Z)
+the polynomial bound divided by h_l works at every scale. The next
+deduction from that ordinary limit is elementary. It uses no zero
+exclusion, completed product, explicit formula or effective prime
+distribution theorem.
+
+For Y>=1 set X=exp(Y) and b_Y(u)=u exp(u/2)(1-exp(u-Y)).
+The prime sum S(X) of Section 97 is the integral of b_Y against dL
+on [0,Y]. Both endpoint values of b_Y are zero. Since
+  |b_Y'(u)|<=C(1+Y) exp(u/2),
+integration by parts and Cauchy-Schwarz give
+  |S(X)|<=C sqrt(X)(1+Y) ||L||_{L^2(0,Y)}.                         (108.10)
+Choose the smallest dyadic Z=2^l>=Y, so Y<=Z<2Y for Y>1.
+At h=exp(-sqrt(Z)), let D*(Z)=sum_{p<=exp(Z)} c(p)^2/p.
+By the rectangular version of (108.5) and the complete Gram identity,
+  ||L||_{L^2(0,Y)} <= C Z h^(-1/2)
+                         sqrt(D*(Z)+2 C_tri(Z,h)).                  (108.11)
+Bounding D*(Z) by O_Q(1+Z) suffices. The assumed upper limit of
+the positive part makes (108.11) at most exp(o(Y)), because
+log(1/h)=sqrt(Z) and Z<2Y. Hence for every eps>0,
+  |S(X)|<=C_{Q,eps} X^(1/2+eps).
+At X=m^4 sum this estimate with eps=eta/4 to obtain (97.1).
+The implication uses only finite sums and integrals of elementary
+functions. It does not extend an arbitrarily sparse subsequence
+to all scales by monotonicity. The sparse version (108.3) instead
+uses the simultaneous phase argument in 102.2.
+
+109. THE EXACT TWIST AVERAGE AND THE MISSING DIRECTION
+-------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-74
+Title: Diagonal evaluation and a counterexample to automatic selection
+Status: Unconditional finite identities. Selection for the class row is open.
+Dependencies: BX-73, Chinese remainder theorem and character orthogonality
+
+For either complete kernel (108.6) or (108.9), take all odd primes
+through exp(Y) and let M be their product, or 1 for an empty set.
+For r uniform modulo M, multiply a_p by (r/p), the
+Legendre symbol, for each odd p. Keep the p=2 coefficient unchanged.
+Call the complete energy of 108.2 with these weights E*_h(Y;r).
+At r=1 we recover exactly the desired row. Independence of distinct
+residue coordinates makes every off-diagonal average zero. Hence
+  average_r E*_h(Y;r)
+    = sum_{2<p<=exp(Y)} (1-1/p)c(p)^2/p
+      + 1_{2<=exp(Y)} c(2)^2/2
+    = d_chi log Y + O_Q(1).                                        (109.1)
+For every eps>0, the proportion of residues with energy above
+exp(eps Y) is O_Q((1+log Y) exp(-eps Y)). This is an exact finite
+average followed by Markov's inequality. No analytic large sieve
+is needed for this particular full residue average.
+
+Together with (108.6) this gives a precise sufficient and necessary
+selection statement. For every eps>0 and arbitrarily large l, require
+  E*_{h_l}(Y_l;1) <= exp(eps Y_l)
+                         (1+average_r E*_{h_l}(Y_l;r)).             (109.2)
+The additive 1 includes zero rows. The prime-diagonal bound makes
+(109.2) equivalent to (108.3) with the complete kernel. The missing
+estimate concerns only the selected residue. We have no assertion
+that this residue is typical merely because the exceptional set is small.
+
+For a concrete obstruction take the model c(p)=1 at all primes.
+The same Gram positivity, fixed kernel and exact twist average apply.
+Yet the ordinary PNT gives L(x)>=c exp(x/2)/x for large x by counting
+primes between exp(x)/2 and exp(x). Equations (108.5) and 108.2 imply
+  E*_h(Y;1) >= c h exp(Y)/Y^4.
+For h=exp(-sqrt(Y)) this violates (109.2) at every large scale with
+any fixed eps<1. The model has a principal component and is not the
+nontrivial class quotient. It disproves the proposed inference from
+positivity and the average alone, without disproving any class estimate.
+
+
+110. PROJECT ATTACHMENT AND THE NEXT ARITHMETIC TASK
+----------------------------------------------------
+
+The source references below are pinned at
+4feba5dbcfca4e7272dc39823af97ef8c45e4ff4.
+They separate available declarations from the new paper implications.
+
+  SOLOBOLO feature in logarithmic coordinates
+https://github.com/randogelist/attack-on-stokes/blob/4feba5dbcfca4e7272dc39823af97ef8c45e4ff4/DAI/RH_AHVR_GP_SQUARE_POLE_CLOSURE_B-TIER.txt#L771
+  Width, rational twist coefficient, pole correction and response
+https://github.com/randogelist/attack-on-stokes/blob/4feba5dbcfca4e7272dc39823af97ef8c45e4ff4/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean#L24
+  weightedStatistic and primeStatistic
+https://github.com/randogelist/attack-on-stokes/blob/4feba5dbcfca4e7272dc39823af97ef8c45e4ff4/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeResponse.lean#L17
+https://github.com/randogelist/attack-on-stokes/blob/4feba5dbcfca4e7272dc39823af97ef8c45e4ff4/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeReconstruction.lean#L17
+  poisson_spectrum_weak_limit
+https://github.com/randogelist/attack-on-stokes/blob/4feba5dbcfca4e7272dc39823af97ef8c45e4ff4/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeSpectral.lean#L137
+  AHVR.zeroCountingMeasure_from_primePowers
+https://github.com/randogelist/attack-on-stokes/blob/4feba5dbcfca4e7272dc39823af97ef8c45e4ff4/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPNT.lean#L16
+
+The generic Poisson theorem takes real ordinates, reference
+summability, a fixed compact test and widths tending to zero. This
+is the spectral end of (107.6). Using the ordinates of all zeros as
+real-line data in the sufficient direction would presuppose the
+zero exclusion. The arithmetic theorem takes a primitive rational
+Dirichlet character and ArithmeticHilbertVectorResolvent. Its signed
+input is chi(n) Lambda(n), with principal subtraction at q=1.
+Equation (107.1) has the same width, sign, normalization and one
+fixed test, but requires the relative ideal-class row v(n) and its
+own completion. Section 98 prevents the rational character match in
+the general case. A proof of (107.2) needs no family of moving tests
+and no choice of real ordinates in advance.
+
+  Montgomery profile and conditional inputs
+https://github.com/randogelist/attack-on-stokes/blob/4feba5dbcfca4e7272dc39823af97ef8c45e4ff4/Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/Core.lean#L20
+https://github.com/randogelist/attack-on-stokes/blob/4feba5dbcfca4e7272dc39823af97ef8c45e4ff4/Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/AXWXReceiver.lean#L38
+  Quadratic-twist mean-value lemma
+https://github.com/randogelist/attack-on-stokes/blob/4feba5dbcfca4e7272dc39823af97ef8c45e4ff4/LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L91
+  CofinalMeanSquareDominance and conditional exclusion
+https://github.com/randogelist/attack-on-stokes/blob/4feba5dbcfca4e7272dc39823af97ef8c45e4ff4/attack-on-zeta-odd/ZetaOddExceptionalPhase.lean#L226
+
+The Montgomery capstone consumes the envelope and both recurrence
+inputs for its own profile. The Gaussian theta lemma averages over
+twists. The selected-numerator theorem takes a dominance premise for
+a different additive-residue problem. None of these declarations
+establishes (109.2) for the present coefficients. Equation (109.1)
+supplies the average here directly. The counterexample isolates why
+an arithmetic property of this particular row must still enter.
+
+Proposed formal interface for the field part
+
+  Given the actual class row in (96.3), for each prime ell dividing
+  |Cl(T)|, prove (108.3) using (108.9), or prove (107.2).
+  Either implies (Z) via (106.4). Alternatively the dyadic version
+  in 108.5 gives (97.1) directly. Then use the relative fieldError
+  difference and W18 Polar.line with the data of 97.2.
+
+If ell does not divide the class number the power map is bijective,
+so c(p)=0 identically. Thus each T requires only finitely many
+prime exponents. The field count law, completion and field coverage
+are separate formal data. The relative test uses no prior zero law
+for T. Passing from a relative product to the absolute line law
+for its top field by multiplication still requires the base case.
+
+Sections 106..110 derive equivalent criteria for the one arithmetic
+question in 100. They provide no new native check, proof of (108.3)
+for every required pair, or proof of URH. The independent Grand and
+realization hypotheses in 90.1 and the seven records of 92.5 remain.
 
 Remaining WX endpoints: 7
