@@ -4867,6 +4867,7 @@ Available composition:
   Pre-Lean WX01.product_test_iff relates the ideal-count test to the strip product identity. S.hecke_of_products h requires h : S.Products for the same lifts as WX-I01.
   DAI/URH_WX02_PRELEAN.md sections 4–6 give an equivalent contour test on paper and index WX02.selected_providers for the conditional Euler construction.
   Section 7 of that note indexes URHWXDedekindBoxes, checked at ea608b24f7. WX02.selected_grid_h2 takes GridMatches selectedFamilies.hecke, the BX-15 test with exact strip values.
+  Section 8 gives uncompiled PreLean WX02.Tower.selected_reduced_h2. It requires Diagonal and ResidualBoxes for selectedFamilies.hecke. Both estimates remain open.
 Dependencies: RI-03, RI-04, RI-05, BX-15, BX-16, J-03, J-05
 Remaining gap:
   The actual inclusion into the selected Hecke family is required. Constructing the separate trivial sector does not establish that inclusion.

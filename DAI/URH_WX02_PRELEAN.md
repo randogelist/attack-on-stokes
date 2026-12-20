@@ -6,6 +6,8 @@ in §7 is equivalent to the required zero cover. It uses only finitely
 many strip values at each refinement. The independent
 [Euler construction](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekind.lean)
 in §6 gives a sufficient arithmetic input from real samples.
+Section 8 splits the grid test into a cyclotomic sequence and the
+remaining boxes. Its four source files are uncompiled PreLean.
 
 One attained equality at $s=2$ detects the trivial Euler factors of a
 unitary Hecke candidate.
@@ -578,3 +580,118 @@ remains on paper. There is no finite stopping rule for the cofinal test.
 actual selected labels at each $(d,k)$, supply the Euler matches of §6,
 or give another same-point construction. The equivalence alone supplies
 no such lists. [Worker 1](https://github.com/randogelist/test/actions/runs/50554578784/job/155991068104) checked the grid modules at `ea608b24f7`.
+
+## 8. Separate the primitive Dirichlet zeros
+
+**PreLean only.** The new declarations are in `WX02.Tower`. Write $T_n$
+for the literal Dedekind continuation of the cyclotomic field of level
+$n!$ from [WX-03](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Cyclotomic.lean). Call a point of $S$
+*shared* if at least one primitive Dirichlet $L$-function vanishes there.
+For any strip family $H$, `reduced_iff` gives the following target.
+
+$$
+\operatorname{ZeroCover}(\mathrm{literal\ Dedekind},H)
+\iff \operatorname{Diagonal}(H)\ \land\ \operatorname{ResidualBoxes}(H).
+\tag{7}
+$$
+
+Both tests use (6). In this section $r$ denotes the refinement index
+in (6), and $n$ denotes the index of the cyclotomic field.
+
+| Test | Source and box | Choices made before taking arbitrarily large successful $r$ |
+|---|---|---|
+| `Diagonal H` | For arbitrarily large $n\ge3$, test just $T_n$ on $C_n$. | A finite set of actual $H$ labels for this $n$. |
+| `ResidualBoxes H` | For each literal $d$ outside `Captured` and each $C_k$, test $d$ on $C_k$. | One $n$ and a finite set of actual $H$ labels. The test may also use $T_n$ as a single extra label. |
+
+**Why the diagonal works.** The positive-level cyclotomic product in
+WX-03 includes the primitive character underlying each character of that
+level. In the strip the Euler corrections for a change of level are
+nonzero, since $|\chi(p)p^{-s}|<1$. Thus `stage_iff` gives
+
+$$
+T_n(s)=0\iff
+\exists\,\chi\ \mathrm{primitive},\qquad
+\operatorname{cond}(\chi)\mid n! \quad\text{and}\quad L(s,\chi)=0 .
+$$
+
+Each shared point belongs to $C_n$ and is a zero of $T_n$ for every
+sufficiently large $n$. For example, conductors 3 and 4 both divide
+$4!=24$, whereas 4 does not divide $3!=6$. Pick one successful $n$
+after both the box and conductor requirements hold. At that fixed $n$,
+`Grid.Frequent.witness` gives an actual $H$ label at the original point.
+Conversely a cover of the primitive marks gives the §7 estimate for
+every $T_n$ on $C_n$. This is `diagonal_iff`. As a stronger sufficient
+input, `diagonal_of_omissions` allows a single actual label matching
+$T_n$ up to finite Euler omissions at each of arbitrarily late stages.
+
+**Why one extra label suffices.** Fix $d$ and $C_k$. Analyticity and
+nontriviality in the connected strip give only finitely many zeros of
+$d$ in this compact box. For every shared one, choose a primitive
+witness. One sufficiently large $n$ works for all those conductors.
+If the other zeros have actual $H$ witnesses, the augmented family now
+covers the box. In fact `Outside.stable` gives the whole-box estimate
+at every sufficiently late $n$, with a finite label set for each $n$.
+In reverse, at an unshared zero the extra label cannot vanish. A grid
+witness must then come from $H$. This proves `outside_iff_remainder`
+even when one $d$ has both kinds of zeros. Allowing $n$ to change with
+$r$ would lose the fixed finite family needed in this argument.
+
+The auxiliary label `none` in `augmented H n` denotes $T_n$. It never
+enters the selected family. At shared zeros the diagonal supplies the
+actual label. In the other direction the full cover implies the diagonal
+by [`WX03.Cyclotomic.primitive_cover`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Rational.lean).
+This yields `split_iff` for all boxes.
+
+**Removing an entire source.** `Captured d` means one $n$ works for all
+strip zeros of $d$ at once. Its box tests follow for every $H$ using
+only $T_n$, so (7) can omit this $d$. The source includes every
+presentation of a full cyclotomic field and every degree-one field.
+For a general continuation $D$ over $K$, let $A$ be a finite product
+of Dirichlet $L$-functions and $B$ holomorphic away from 1. Assume
+right-half-plane Dirichlet expansions with fixed coefficients $a,b$
+for $A,B$, respectively. Set
+
+$$
+c=\operatorname{idealCounts}_K * b - a
+$$
+
+with Dirichlet convolution. The [BX-16 test](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeSamples.lean)
+on $c$ asks for arbitrarily large positive $N$ satisfying
+
+$$
+\left|\sum_{i=1}^{N}\frac{c(i)}{i^{3+2N}}\right|
+   \le (N+1)^{-(3+2N)} .
+$$
+
+By `finite_iff_odd` this is equivalent to $D(s)B(s)=A(s)$ at
+arbitrarily large odd arguments $s=3+2j$. The ideal series is used
+only for $\Re s>1$. Its summability there follows from `WX02.zeta_ne_zero`
+and the zero value assigned to a nonsummable series. Coefficient
+uniqueness gives the identity throughout that half-plane, then
+`cross_identity` continues it away from 1. Every strip zero of $D$
+is a zero of $A$, including at zeros of $B$. The finitely many factors
+of $A$ fit in one factorial level. No cancellation at a zero is needed.
+When $B$ is also a character product, `captured_of_odd` supplies both
+expansions. A single finite sample cannot certify this cofinal test.
+
+| PreLean source | Main declarations |
+|---|---|
+| [URHWXDedekindCyclotomic.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindCyclotomic.lean) | `level_iff`, `Shared.persists`, `diagonal_iff` |
+| [URHWXDedekindRemainder.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindRemainder.lean) | `finite_box_zeros`, `Outside.stable`, `split_iff`, `Diagonal.captured` |
+| [URHWXDedekindClearing.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClearing.lean) | `captured_of_finite`, `captured_of_odd`, `captured_cyclotomic`, `captured_degree_one` |
+| [URHWXDedekindSplit.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindSplit.lean) | `reduced_iff`, `checks_iff`, `selected_reduced_h2`, `selected_checks_h2` |
+
+**Selected application.** Put $H=F.\mathrm{hecke}$. Given
+`hχ : Diagonal H` and `hr : ResidualBoxes H`, `selected_reduced_h2 hχ hr`
+fills the original slot. Equivalently `Checks H` allows each given
+continuation to supply either the coefficient test or its box tests.
+No all-field existence hypothesis is added. `selected_reduced_root`
+keeps `h1` and `h3` through `h7`. The separate `selected_shared_of_orders`
+uses [WX-05](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Orders.lean) with WX-03's remaining finite
+Hecke lists, the Hecke-to-Grand cover, Grand reflection, Grand image
+and motivic order cases still explicit.
+
+**Open.** For the fixed selected general Hecke family, both the diagonal
+estimates and the remaining box estimates still need suppliers.
+`diagonal_family` checks the construction on the auxiliary cyclotomic
+family alone. No native check is claimed for §8.

@@ -8,6 +8,20 @@ trivial-character sector already constructed in Lean.
 Pre-Lean result
 ---------------
 
+Section 8 of the note gives WX02.Tower.reduced_iff. For the selected
+general Hecke family, selected_reduced_h2 takes two inputs. Diagonal
+tests the cyclotomic zeta of level n! on box n for arbitrarily large n.
+ResidualBoxes tests the remaining sources with one optional cyclotomic
+label fixed per box before refinement. The diagonal yields an actual
+selected witness at every shared primitive Dirichlet zero. Both selected
+estimates are open.
+
+One factorial level covering all strip zeros of d removes d from the
+second test. This applies to full cyclotomic fields, degree-one fields
+and products with a cleared BX-16 identity. The alternative Checks
+allows a coefficient test or the box tests for each given continuation.
+All four section 8 modules are uncompiled PreLean.
+
 BX-15, section 34.1. WX02.grid_iff_cover and eventual_grid_iff_cover
 give the two equivalent grid criteria. For each d and box fix one finite
 set of actual labels before choosing arbitrarily fine successful grids.
@@ -116,6 +130,10 @@ Lean namespace  Secondgen.Admission.OddURH
   URHWXDedekindGrid.lean  WX02.Grid.uniform_of_cover and Grid.Frequent.witness
   URHWXDedekindBoxes.lean  WX02.grid_iff_cover and WX02.selected_grid_h2
   URHWXDedekindGridScope.lean  WX02.GridScope.restricted_no_euler and fixed_fails
+  URHWXDedekindCyclotomic.lean  WX02.Tower.stage_iff and diagonal_iff
+  URHWXDedekindRemainder.lean  WX02.Tower.outside_iff_remainder and split_iff
+  URHWXDedekindClearing.lean  WX02.Tower.finite_iff_odd and captured_of_finite
+  URHWXDedekindSplit.lean  WX02.Tower.selected_reduced_h2 and selected_reduced_root
   The_end_of_rh/DedekindRH/LiteralCoverage.lean  L36  DedekindContinuation.eq_of_strip
   URHBTier.lean  L52  selected_b_tier_root
 
