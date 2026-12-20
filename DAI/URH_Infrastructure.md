@@ -86,11 +86,13 @@ Negative exponents are allowed. The statement concerns the explicit meromorphic 
 
 ## Evidence
 
-[Corrected source](https://github.com/randogelist/attack-on-stokes/commit/79560e3e30ebfffa68480144ccfeaee914fd9304) · [Private request](https://github.com/randogelist/test/blob/b8c3010e2a1ea089bfd8ca0987934b10ce70b5df/requests/dai-urh-infrastructure-79560e3e30-e03.json) · [Runner 3 job](https://github.com/randogelist/test/actions/runs/50577308648/job/156062522694)
+| Source | Request | Runner 3 | Build evidence |
+|---|---|---|---|
+| [`7cef858fdd`](https://github.com/randogelist/attack-on-stokes/commit/7cef858fdd4899f63cdf79bbbc613f0ca6a7e2f7) | [Request](https://github.com/randogelist/test/blob/d5d373f7a22ea069484da3ce5a8e655fc8768918/requests/dai-urh-infrastructure-7cef858fdd-e03.json) | [Job](https://github.com/randogelist/test/actions/runs/50577777062/job/156063969846) | Submitted with explicit single-pole sums and products and simplification of the shifted function in `Fields.lean`. |
+| [`79560e3e30`](https://github.com/randogelist/attack-on-stokes/commit/79560e3e30ebfffa68480144ccfeaee914fd9304) | [Request](https://github.com/randogelist/test/blob/b8c3010e2a1ea089bfd8ca0987934b10ce70b5df/requests/dai-urh-infrastructure-79560e3e30-e03.json) | [Job](https://github.com/randogelist/test/actions/runs/50577308648/job/156062522694) | Exit 1 in `Fields.lean`. `Grand`, `Strip` and `Balance` built after the witness corrections. |
+| [`6063656e2a`](https://github.com/randogelist/attack-on-stokes/commit/6063656e2ae7b85596ff0e83df3f9a5b943e20cd) | [Request](https://github.com/randogelist/test/blob/3ebc9c1954b1f8a74c8968739b1024ad8d3f32f6/requests/dai-urh-infrastructure-6063656e2a-e03.json) | [Job](https://github.com/randogelist/test/actions/runs/50576538381/job/156060136437) | Exit 1 in `Grand.lean` and `Strip.lean`. `Artin` and `Literal` built. |
 
-The first build exited with code 1 in `Grand.lean` and `Strip.lean`. The correction explicitly extracts witnesses from `Nonempty` in those proofs and in `Sector.line` in `main.lean`. The hypotheses and conclusions are unchanged.
-
-[Initial source](https://github.com/randogelist/attack-on-stokes/commit/6063656e2ae7b85596ff0e83df3f9a5b943e20cd) · [Private request](https://github.com/randogelist/test/blob/3ebc9c1954b1f8a74c8968739b1024ad8d3f32f6/requests/dai-urh-infrastructure-6063656e2a-e03.json) · [Failed Runner 3 job](https://github.com/randogelist/test/actions/runs/50576538381/job/156060136437)
+Both corrections preserve the hypotheses and conclusions. The 54 `#print axioms` commands cover 47 distinct names across seven modules. For the second revision the worker reported `RHAxioms.RHAX00_FAMILY_DATA` for `ObjectTest.of_lift`. Reports from the failed `Fields.lean` elaboration cannot establish a pass.
 
 This map describes the submitted source and its hypotheses. The request names `+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHInfrastructure.main:leanArts`. Use the matching worker receipt for verification. The earlier [URHProjectAttachment pass](https://github.com/randogelist/test/actions/runs/50575035181/job/156055459581) covers only its own revision.
 
