@@ -57,7 +57,7 @@ private theorem sumLog :
         simp [nominalWeight, h, log_div, (HasLogBound.pos D).ne'] <;> ring
     _ = _ := by
       rw [sum_add_distrib, ← sum_filter, allThick]
-      simp [Data.f, numInfPlaces]
+      simp only [sum_const, nsmul_eq_mul, card_univ, Data.f, numInfPlaces]
 
 /-- Recover the compact remainder statement without counting either complement. -/
 theorem remainder_eq : D.remainder = D.a * (#D.thick *
