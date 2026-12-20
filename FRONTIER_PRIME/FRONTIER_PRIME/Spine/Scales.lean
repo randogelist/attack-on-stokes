@@ -67,10 +67,11 @@ theorem log_cap_le {X : ℕ} (hX : 1 ≤ X) (hL : 4 ≤ Real.log (X : ℝ)) :
 theorem small_cost {X : ℕ} (hX : 1 ≤ X) (hL : 4 ≤ Real.log (X : ℝ)) :
     (smallAncestors X (cap X) : ℝ) ≤ 2 * (X : ℝ) / Real.log (X : ℝ) ^ 3 := by
   have hcount : smallAncestors X (cap X) ≤ (2 * X) / cap X := by
+    have hinterval (n : ℕ) : (Finset.Icc 3 n).card ≤ n := by
+      rw [Nat.card_Icc]
+      omega
     unfold smallAncestors smallAncestorSet
-    refine (Finset.card_filter_le _ _).trans ?_
-    rw [Nat.card_Icc]
-    omega
+    exact (Finset.card_filter_le _ _).trans (hinterval ((2 * X) / cap X))
   have hprod : smallAncestors X (cap X) * cap X ≤ 2 * X :=
     (Nat.le_div_iff_mul_le (cap_pos hX hL)).mp hcount
   apply (le_div_iff₀ (pow_pos (scale_log_pos hX hL) 3)).mpr
