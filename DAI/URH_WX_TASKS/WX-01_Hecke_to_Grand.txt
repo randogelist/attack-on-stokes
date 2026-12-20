@@ -58,6 +58,11 @@ WX01.selected_place_cover G h takes a PlaceImage for each selected
 object. WX01.selected_residual_place_cover accepts the place test or
 cofinal Euler comparisons outside the primitive translates. The new
 place modules are uncompiled. See DAI/URH_WX01_PRELEAN.md.
+
+Pre-Lean URHWXHeckeNewtonCheck imports six finite local degree modules.
+WX01.selected_newton_cover takes a NewtonImage for every selected
+object. WX01.selected_residual_newton_cover separates the primitive
+translates. Neither cover needs reflection. The new source is uncompiled.
 https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX01_PRELEAN.md
 
 [ ] Start with an arbitrary L : F.hecke.Object. Identify the arithmetic
@@ -126,6 +131,17 @@ https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX01_PRELEAN.m
     right third. This returns the left third to the same object's
     reflected zeros. Supply the selected identifications, good-prime
     identities, completion data and labelled Grand implications.
+
+    Finite local degree route (pre-Lean)
+    Supply bounds d and e for the two reciprocal local polynomials at
+    all sufficiently large primes. Include the auxiliary degree in d
+    and all labelled degrees in e. Compare m times the logarithmic
+    coefficient at p^m for 1 <= m <= max(d,e). NewtonImage.of_traces
+    uses the individual support and size estimates at every prime.
+    NewtonImage.of_places compares the residue-degree sums directly
+    with the target power sums. If both total degrees are at most two,
+    PlaceTest.transfer_two uses the original two traces on the full
+    strip. The selected standards and their Grand labels remain open.
 
 [ ] Check that the proof covers all selected general Hecke objects.
     Publish the witness at the original ρ, with any coordinate shift

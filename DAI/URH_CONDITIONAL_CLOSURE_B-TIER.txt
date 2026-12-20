@@ -4918,11 +4918,13 @@ Available composition:
   Pre-Lean BX-16 in URHWXHeckeSamples and URHWXHeckeShared. WX01.selected_finite_cover G S uses (35.1) for each lift. WX01.selected_finite_local_cover uses (35.1) with local lifts and their one-way strip readout.
   Pre-Lean URHWXHeckeEulerCheck. WX01.selected_cofinal_euler_cover uses increasing exponent cutoffs. WX01.selected_euler_cover permits primes and squares with pointwise reflection on the left third. WX01.selected_residual_euler_cover uses degree-one comparisons for primitive translates.
   Pre-Lean URHWXHeckePlaceCheck. WX01.selected_place_cover derives h1 from number-field place tests and G. WX01.selected_residual_place_cover allows these tests outside the primitive translates. Local product samples give the logarithmic coefficients, and critical-line reality samples give exact reflection.
+  Pre-Lean URHWXHeckeNewtonCheck. WX01.selected_newton_cover and WX01.selected_residual_newton_cover use finite local degree to reach the original point on the full strip. If both total degrees are at most two, PlaceTest.transfer_two needs only the two trace comparisons and the degree bounds.
 Dependencies: RI-03, RI-04, BX-15, BX-16, J-01, J-27
 Remaining gap:
   Identify actual Grand witnesses at the original points. Given G, supply lifts or prove the grid comparisons for each L and box with the list fixed before refinement. The mixed route needs PrimitiveLogImages and a LogLift for every selected object with a zero outside the translated marks.
   The Euler route needs the selected standards, their Grand mark implications, good-prime matches and higher-power bounds. At a fixed cutoff d = 3 also supply the reflected source marks for Re s <= 1/3.
   The place test derives the higher-power bound from the individual local systems. The selected identifications, two trace matches, completion data and Grand implications remain open.
+  The finite local degree route replaces reflection by degree bounds d,e and agreement of traces through max(d,e) at all sufficiently large primes. It still needs the actual selected realizations, uniform estimates at exceptional primes and labelled Grand implications.
 Evidence: DAI/URH_WX_NATIVE.md records URHWXHeckeScope at 9611fa3588 and URHWXHeckeLog at 0c3db3382b. No actual supplier is credited.
 
 WX_RECORD WX-I02

@@ -4,8 +4,10 @@
 the logarithmic derivative route have [revision-specific receipts](URH_WX_NATIVE.md).
 The [finite coefficient tests](#finite-coefficient-tests-for-wx-01-and-wx-02)
 passed the joint check at `ea608b24f7`. The [BX-15 grid tests](#grid-tests-for-wx-01)
-passed the joint check at `a776f38708`. The [Euler comparisons](#comparing-euler-logarithms-at-primes)
-and [number-field place tests](#number-field-place-tests) are uncompiled pre-Lean source.
+passed the joint check at `a776f38708`. The new [finite local degree test](#full-strip-from-finite-local-degree)
+extends the [Euler comparisons](#comparing-euler-logarithms-at-primes)
+and [number-field place tests](#number-field-place-tests). The degree
+modules are uncompiled pre-Lean source.
 The [task](URH_WX_TASKS/WX-01_Hecke_to_Grand.txt) and
 [revision 5, §31](https://github.com/randogelist/attack-on-stokes/blob/6e0f87d96d5f6ff36fbdad0942490c03128d2d21/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4806-L4820)
 require the same type. Write `F` for
@@ -36,6 +38,8 @@ of this argument.
 | `selected_residual_euler_cover G prim other` | Degree-one targets for primitive translates and Euler comparisons for the remaining objects. |
 | `selected_place_cover G h` | A [place test](#number-field-place-tests) with two local traces and critical-line reality samples per selected object. |
 | `selected_residual_place_cover G prim other` | Primitive translates as above and either cofinal comparisons or place tests for the remaining objects. |
+| `selected_newton_cover h` | [Degree bounds and initial traces](#full-strip-from-finite-local-degree) for each selected object, with the corresponding labelled standards. |
+| `selected_residual_newton_cover prim other` | Primitive translates and the finite local degree test for the remaining objects. |
 
 ## From a selected object to a witness
 
@@ -311,6 +315,86 @@ with zeros outside those marks. `selected_place_orders` retains the
 separate WX-02, WX-03, Grand and motivic inputs of `selected_euler_orders`.
 The selected standards, good-prime identities, reality samples and
 Grand mark implications remain open.
+
+## Full strip from finite local degree
+
+**Uncompiled pre-Lean source.** [`URHWXHeckeNewtonCheck`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeNewtonCheck.lean)
+imports the six new modules and the earlier place tests.
+`selected_newton_cover` takes a `NewtonImage` for each selected Hecke
+value. It returns a Grand mark at the original zero throughout the strip.
+The proof uses neither `AxisPhase` nor a Grand reflection adapter.
+
+### Which traces to compare
+
+For a fixed source, auxiliary factor and labelled target list, let
+$a,b$ be the two aggregate logarithmic coefficient sequences. Set
+$t_m=m\,a(p^m)$ and $u_m=m\,b(p^m)$ for $m\ge1$, with $t_0=u_0=0$.
+Let $d,e$ bound the respective local degrees at all sufficiently large
+rational primes. Count the auxiliary degree in $d$ and sum the degrees
+of the target factors in $e$. At each good prime check
+
+$$
+t_m=u_m\qquad (1\le m\le D),\qquad D=\max(d,e).
+$$
+
+The number of powers per prime is finite. The test still ranges over
+all sufficiently large primes. The local degree bounds are mathematical
+inputs and cannot be inferred from these samples alone.
+
+[`Newton.Denominator`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeNewton.lean)
+represents the reciprocal Euler factor $P$ as a formal power series
+with $P_0=1$, $P_n=0$ for $n>d$, and $P T=-X P'$ for
+$T=\sum_{m\ge1}t_m X^m$. Define $U$ likewise from $u_m$. Comparing coefficients gives
+
+$$
+nP_n=-\sum_{j=1}^n P_{n-j}t_j.
+$$
+
+The first $D$ traces therefore determine both denominators. They agree
+through $D$ by induction and vanish above $D$. Cancelling the common
+denominator gives $T=U$, since its constant coefficient is one.
+[`Newton.sharp`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeNewtonFactor.lean)
+shows why the final trace matters. For $D>0$, $1-X^D$ and $1+X^D$
+agree through trace $D-1$ and give $D$ and $-D$ at trace $D$.
+
+### Obtaining the degrees
+
+* For a [number-field standard](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeNewtonPlaces.lean),
+  write $f_v$ for the residue degree of $v$ over $p$. At exponent $m>0$,
+  `PlaceLog.primeTrace` sums $f_v a_v^{m/f_v}$ over $v\mid p$ with
+  $f_v\mid m$. Each term comes from $1-a_v X^{f_v}$. The bound
+  $\sum_{v\mid p} f_v\le [K:\mathbb Q]$ follows from the ramification
+  formula. Zero parameters handle omitted places.
+* [`DegreeBound`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeDegree.lean)
+  also accepts degree-one branches, finite products and existing branches
+  recognized by local product samples near $2$. A list of $e$ parameters
+  with power sums $u_m=\sum_i z_i^m$ for all $m>0$ gives degree at most $e$.
+  Zero entries allow the actual degree to drop at a prime.
+
+### Constructing the selected witness
+
+[`NewtonImage.of_traces`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeNewtonLift.lean)
+uses the initial comparison and `LocalTraces` for support and uniform
+bounds, including at the bad primes. `NewtonImage.of_places` specializes
+to a `PlaceStandard` and a labelled product with `LocalParameters`.
+The latter supplies a full power-sum description with parameter norms
+at most one. Only the comparison between the two systems stops at $D$.
+
+`PrimeMatch.extend` keeps the same exceptional-prime estimate at every
+cutoff $k\ge D+1$. `NewtonImage.cofinal` keeps the same factors and Grand
+labels. For a strip zero $s$ choose $k$ so that $1/k<\Re s$ and apply the
+existing Euler transfer directly at $s$.
+
+For example, `PlaceTest.split_two` takes a field of degree at most two,
+a zero auxiliary coefficient sequence and at most two linear targets.
+The existing two-trace test suffices. `PlaceTest.transfer_two` handles
+any pair of total degrees at most two.
+
+`selected_residual_newton_cover` accepts a separate primitive-translate
+cover and requires the new test only outside those marks.
+`selected_newton_orders` still takes Grand reflection for the later
+readout, plus the WX-02, WX-03, Grand image and motivic inputs. The
+selected arithmetic realizations and trace identities remain open.
 
 ## Grid tests for WX-01
 
