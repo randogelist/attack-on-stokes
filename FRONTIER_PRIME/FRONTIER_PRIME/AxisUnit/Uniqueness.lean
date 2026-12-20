@@ -36,7 +36,8 @@ theorem moments_unique {F : ℝ → ℝ} (hc : ContinuousOn F (Set.Icc 0 1))
   by_contra hne
   let A := ∫ x : ℝ in (0 : ℝ)..1, F x ^ 2
   have hc2 : ContinuousOn (fun x => F x ^ 2) (Set.Icc 0 1) := by
-    simpa only [pow_two] using hc.mul hc
+    simp only [pow_two]
+    exact hc.mul hc
   have hA : 0 < A :=
     intervalIntegral.integral_pos zero_lt_one hc2 (fun _ _ => sq_nonneg _)
       ⟨t, ht, sq_pos_of_ne_zero hne⟩

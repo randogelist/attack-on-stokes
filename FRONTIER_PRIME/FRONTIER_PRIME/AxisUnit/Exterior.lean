@@ -66,7 +66,7 @@ theorem arch_read (r c v : ℕ) (hv : 2 ≤ v) :
   rw [log_height _ hv1, log_height _ hv0, log_height _ h2, log_height _ one_ne_zero,
     minus_height _ hv1, minus_height _ hv0, minus_height _ h2, minus_height _ one_ne_zero,
     plus_height _ hv1, plus_height _ hv0, plus_height _ h2, plus_height _ one_ne_zero,
-    add_sub_cancel (v : ℝ) 1, sub_add_cancel (v : ℝ) 1]
+    show (v : ℝ) + 1 - 1 = v by ring, show (v : ℝ) - 1 + 1 = v by ring]
   norm_num
 
 end FrontierPrime.AU

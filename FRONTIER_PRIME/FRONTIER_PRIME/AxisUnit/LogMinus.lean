@@ -45,7 +45,8 @@ private theorem log_minus_primitive (n : ℕ) :
     · exact (hF.sub ((continuous_pow (n + 1)).mul hg)).sub
         ((continuous_pow (n + 2)).div_const _)
     · simp [h0, hg0]
-    · rw [h1, hg1, mul_zero, sub_zero, one_pow, harmonic_succ (n + 1),
+    · dsimp only
+      rw [h1, hg1, mul_zero, sub_zero, one_pow, harmonic_succ (n + 1),
         Rat.cast_add, Rat.cast_inv, Rat.cast_natCast, one_div]
       ring
     · intro x hx

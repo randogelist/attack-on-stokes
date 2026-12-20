@@ -48,6 +48,7 @@ private theorem plusR_succ (n : ℕ) :
     _ = ∫ t : ℝ in (0 : ℝ)..1, t ^ n := by
       apply intervalIntegral.integral_congr
       intro t ht
+      dsimp only
       rw [pow_succ, ← add_mul, show t ^ n * t + t ^ n = t ^ n * (1 + t) by ring,
         mul_assoc, mul_inv_cancel₀ (plus_ne t ht), mul_one]
     _ = _ := by

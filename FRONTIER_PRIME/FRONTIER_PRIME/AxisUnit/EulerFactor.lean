@@ -40,7 +40,9 @@ theorem euler_factor_regular {m n : ℕ} (hm : 2 ≤ m) (hn : 1 ≤ n) (q : ℕ)
       exact_mod_cast (UC.local_facts hm hn hq).1
     have hl : 0 < Real.log q := Real.log_pos (by exact_mod_cast hq.one_lt)
     have hr : (a * z).re = -((UC.inertiaDegree m n q : ℝ) * Real.log q * z.re) := by
-      simp [a, Complex.mul_re, Complex.mul_im]
+      have hac : a = ((-(UC.inertiaDegree m n q : ℝ) * Real.log q : ℝ) : ℂ) := by
+        rw [Complex.ofReal_mul, Complex.ofReal_neg, Complex.ofReal_natCast]
+      rw [hac, Complex.re_ofReal_mul, neg_mul, neg_mul]
     have he : ‖Complex.exp (a * z)‖ < 1 := by
       rw [Complex.norm_exp, Real.exp_lt_one_iff, hr]
       exact neg_neg_of_pos (mul_pos (mul_pos hf hl) hz)

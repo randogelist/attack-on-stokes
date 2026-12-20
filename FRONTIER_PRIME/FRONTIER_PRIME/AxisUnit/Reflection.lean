@@ -50,7 +50,7 @@ private theorem strip_factor_regular (r c : ℕ) (a : ℂ) {z : ℂ} (hz : InCri
   have hhalf : AnalyticAt ℂ (fun w : ℂ => w / 2) z :=
     (show Differentiable ℂ (fun w : ℂ => w / 2) by fun_prop).analyticAt z
   have hg : AnalyticAt ℂ (fun w : ℂ => Complex.Gamma (w / 2)) z :=
-    (gamma_regular hh).comp hhalf
+    (gamma_regular hh).comp (f := fun w : ℂ => w / 2) hhalf
   refine ⟨((hp.mul (hg.pow r)).mul ((gamma_regular hz.1).pow c)), ?_⟩
   exact mul_ne_zero (mul_ne_zero
     (mul_ne_zero (mul_ne_zero h0 h1) (Complex.exp_ne_zero _))
