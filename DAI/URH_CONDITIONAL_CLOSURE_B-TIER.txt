@@ -38,13 +38,13 @@ A second entry point is WX06.selected_urh_of_character_probes at
 worker evidence. The single even test and the weaker lower bound
 of BX-42 require separate evidence. See Sections 69.1 and 70.
 
-Section 67 reconciles the actual native reports. Section 68 gives
+Section 67 reconciles all 18 jobs, including the W14 rerun. Section 68 gives
 the obligations and their missing data. Section 69 indexes four joint
 applications and the W13 extensions. Section 70 traces the arithmetic tests
 to the last checked interface. Section 71 lists the pinned sources.
 
 Machine-readable companion with direct print and definition links
-https://github.com/randogelist/attack-on-stokes/blob/efc3676f956270929018e1ee54b0238a2bcc04c1/DAI/URH_WX_LEAN_PASS_INDEX.json
+https://github.com/randogelist/attack-on-stokes/blob/ed0af39379a1cd0ce79004eb92560736a7579f64/DAI/URH_WX_LEAN_PASS_INDEX.json
 
 All seven supplier records remain OPEN. The five arguments organize
 the work on one checked route. This reindex introduces no new axiom,
@@ -9003,15 +9003,15 @@ The active register is Section 31, WX-I01 through WX-I07.
 
 Evidence set, 20 December 2026. FV is the earlier finite-universal
 job. CV-01..03 are the existing anchor, gamma and logarithmic receipts.
-W01..W13 enumerate the thirteen successful entries in DAI/URH_WX_NATIVE.md
-in their original order at 5a4857796513b4f7b2fbec31eacd380cbb06f55a.
+W01..W14 enumerate the fourteen successful entries in DAI/URH_WX_NATIVE.md
+in their original order at bb8c50a713a15099bd09d934aa254b6ff681ff58.
 Every job below has its own source commit. The count excludes failed
 attempts, later source edits and work outside this set.
 
 For each historical log, match the build-phase FINISHED event, exit 0,
 slot 01, project, commit, run, attempt 1 and target. Then match each
 printed axiom list to its file and source command at that exact commit.
-All 598 reports have a matching command. No sorryAx occurs in these
+All 643 reports have a matching command. No sorryAx occurs in these
 lists. The two observed classes are
 
   S    propext, Classical.choice, Quot.sound
@@ -9023,8 +9023,8 @@ class S declaration can have an explicit conjectural premise.
 
 Scope                 Jobs  Prints   S    F   Names   S    F
 Earlier FV and CV        4     182  160   22    120  106   14
-WX ledger               13     416  295  121    309  233   76
-Combined                17     598  455  143    429  339   90
+WX ledger               14     461  326  135    309  233   76
+Combined                18     643  486  157    429  339   90
 
 Names are distinct fully qualified Lean names. This is a lookup
 convention across pins. Neither repeated prints nor an unchanged
@@ -9048,6 +9048,7 @@ W10    URHWXCheck             ea608b24f7    53/28       1/8
 W11    URHWXCheck             a776f38708    6/12        1/9
 W12    URHWXGrandEstimates    b488944bc3    14/4        14/4
 W13    URHWXPreleanCheck      46b0812e33    53/21       0/10
+W14    URHWXPreleanCheck      5a48577965    31/14       0/10
 
 All S/F counts every report printed in the build phase. Target S/F
 counts only reports in the requested module. For instance, W11 has
@@ -9059,13 +9060,19 @@ seven family-data reports. W13 printed 74 reports in the job. Its ten
 final reports include three names also printed earlier in that same
 job, leaving 71 distinct names. See Section 69.1 for the new applications.
 
+W14 reran the same target at 5a48577965. Its 45 reports cover 44
+distinct names, all printed in W13 with the same axiom classes.
+All ten final applications again have class F. W14 supplies a second
+source location for the reports it repeats. The D keys retain their
+original pins. This rerun adds no new supplier or declaration name.
+
 The evidence index has three lookup directions.
 
   obligations[WX-Ixx]    start with a contract, its remaining input,
                           relevant groups, source keys and jobs
   source_definitions     D01..D100 used below, including import paths
                           and the print key when printed in that job
-  printed_declarations   L001..L429, all 598 exact source locations
+  printed_declarations   L001..L429, all 643 exact source locations
                           of the commands producing the reports
 
 The L keys here are local to the JSON and differ from the L-01..L-10
@@ -9076,8 +9083,8 @@ A null printed_in_job means that this job gave no separate axiom
 report for that definition. Its module is in the recorded import
 chain. A cached import need not emit a fresh printout.
 
-Index: https://github.com/randogelist/attack-on-stokes/blob/efc3676f956270929018e1ee54b0238a2bcc04c1/DAI/URH_WX_LEAN_PASS_INDEX.json
-Native ledger: https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/DAI/URH_WX_NATIVE.md
+Index: https://github.com/randogelist/attack-on-stokes/blob/ed0af39379a1cd0ce79004eb92560736a7579f64/DAI/URH_WX_LEAN_PASS_INDEX.json
+Native ledger: https://github.com/randogelist/attack-on-stokes/blob/bb8c50a713a15099bd09d934aa254b6ff681ff58/DAI/URH_WX_NATIVE.md
 
 
 68. WHAT A PASSED THEOREM SUPPLIES TO EACH OPEN CONTRACT
@@ -9361,7 +9368,7 @@ The recorded checks support distinct parts of the argument.
 
 A separate archived AHVRPNT reduction reports 36 release selectors
 and PriorityBase, with the three standard axioms. Those reports are
-outside the 17-job totals. A21, A28 and PriorityBase supply continued
+outside the 18-job totals. A21, A28 and PriorityBase supply continued
 or moment readings of the principal character. A01
 AHVR.zeroCountingMeasure_from_primePowers explicitly takes
 ArithmeticHilbertVectorResolvent. The same premise appears in
@@ -9423,7 +9430,7 @@ the two-reading construction. It gives no receipt here for the
 single even-test composite GrandImage.of_even in URHWX06PolarCheck,
 or for BX-42, the one-sided Lower condition of Section 65.2. The
 latter has a paper derivation and a later URHWX06PrefixCheck draft.
-The lower and weighted prefix versions are outside these 17 receipts.
+The lower and weighted prefix versions are outside these 18 receipts.
 Proving (65.1) or an alternative on the selected residual data is
 an additional mathematical task.
 The historical source notes below refer to their respective pins.
@@ -9818,9 +9825,13 @@ W13  URHWXPreleanCheck  dai-anchors-wxprelean-46b0812e33-e01
 Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean
 Job: https://github.com/randogelist/test/actions/runs/50562018634/job/156014584542
 
+W14  URHWXPreleanCheck  dai-anchors-wxprelean-5a48577965-e01
+Source: https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean
+Job: https://github.com/randogelist/test/actions/runs/50562421683/job/156015850353
+
 The historical preindex retains its original source identity. The
 new machine index is its companion for the active R_IMAGE obligations.
-All 100 D entries and all 598 individual report locations were matched
+All 100 D entries and all 643 individual report locations were matched
 to their pinned source. A native work pass supports the indicated
 implication. It does not construct its selected hypotheses or give
 an independent final certification.
