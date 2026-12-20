@@ -1,11 +1,31 @@
 import RHRedPrimeRoot.Spine.Radial
+import RHRed.Tilt
+import RHRed.Chord
+import RHRed.Projection
+import RHRed.FactorialStep
+import PrimeRootPacking
 
-/-! The uniform root window supplies the auxiliary primes for the data
-construction. The compact height estimate still supplies the arithmetic bound. -/
+/-! Keep the direct PrimeRoot application for a same-build control. The
+optimized proof retains the uniform prime-root window, changes four local
+lemmas, and folds the resulting analytic and arithmetic proofs together. -/
 
 namespace RHRedPrimeRoot
 
-theorem radialRH : _root_.RiemannHypothesis :=
+theorem directRH : _root_.RiemannHypothesis :=
   RHInterchange.fromFixedBound RHRedPrimeRoot.fixedBound
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 8192 in
+set_option Elab.async false in
+run_cmd Lean.Elab.Command.liftCoreM <|
+  PrimeRootPacking.run ``RHRedPrimeRoot.directRH `RHRedPrimeRoot.radialRH
+    ``RHRedPrimeRoot.prime_window #[
+      (``three_lines_bound_of_LFunction_eq_zero, ``RHRed.Strip.finiteBound),
+      (``Real.le_sin_mul, ``RHRed.chord),
+      (``card_hom_lattice_eq_card_equivariant, ``RHRed.Projection.card_hom_lattice_eq_card_equivariant),
+      (``Data.heightPerRow_le, ``RHRed.FactorialStep.heightPerRow_le)]
+
+example : _root_.RiemannHypothesis := RHRedPrimeRoot.radialRH
+#print axioms RHRedPrimeRoot.radialRH
 
 end RHRedPrimeRoot

@@ -1,0 +1,175 @@
+import RHRed.Reduce
+
+/-!
+Pack a closed proof after replacing selected lemmas by proofs of the same
+statements. The caller-first planning rule is adapted from RHRed.CandidateFold.
+Here both halves are planned together, starting with the original PrimeRoot
+proof. A single kernel pass combines proof folding and equality simplification.
+-/
+
+namespace PrimeRootPacking
+open Lean RHRed
+
+private def proofAt (env : Environment) (n : Name) : CoreM TheoremVal := do
+  let some (.thmInfo th) := env.find? n | throwError "Expected theorem {n}"
+  return th
+
+/-- Check each exchange at its original type. Redirect only affected proof
+bodies, then rescan to include dependencies introduced by the new inputs. -/
+private def stage (env : Environment) (s : Result) (root : Name)
+    (changes : Array (Name × Name)) : CoreM Name := do
+  let mut names : Rewrite.Renames := {}
+  for (src, dest) in changes do
+    unless s.order.contains src do throwError "Missing input {src}"
+    let th ← proofAt env src
+    let fresh := Name.num `RHRedPrimeRoot.InputCheck names.size
+    let value := mkConst dest (th.levelParams.map Level.param)
+    addDecl (.thmDecl { th with name := fresh, value, all := [fresh] })
+    names := names.insert src dest
+  for n in s.order do
+    if names.contains n || !s.graph[n]!.deps.any (fun d => names.contains d) then continue
+    let th ← proofAt env n
+    let value := Rewrite.redirect names th.value
+    if value == th.value then continue
+    let fresh := Name.num `RHRedPrimeRoot.Stage names.size
+    addDecl (.thmDecl { th with name := fresh, value, all := [fresh] })
+    names := names.insert n fresh
+  let some staged := names[root]? | throwError "No change reached {root}"
+  return staged
+
+private structure Item where
+  src : Name
+  embed : Bool
+
+private def usesOf (v : Expr) : IO (Array (Name × List Level)) := do
+  let used ← IO.mkRef (#[] : Array (Name × List Level))
+  v.forEach fun e => do
+    if let .const n us := e then used.modify (·.push (n, us))
+  return ← used.get
+
+/-- A proof may be embedded only when all uses resolve to the same group
+at its own universe parameters. Keep every dependency of fixed declarations
+and of the types of retained theorems. The cap bounds kernel work per group. -/
+private def plan (env : Environment) (s : Result) (root window : Name) :
+    CoreM (Array Item) := do
+  let mods := env.header.moduleNames.map fun m =>
+    [`New, `Lib, `RHNative, `RHCriterion, `RHRed, `RHRedPrimeRoot, `Mathlib].any (·.isPrefixOf m)
+  let mut held : NameHashSet := {}
+  held := held.insert window
+  let mut owner : Std.HashMap Name (Name × List Level) := {}
+  let mut mixed : NameHashSet := {}
+  let mut weight : Std.HashMap Name Nat := {}
+  let mut items : Array Item := #[]
+  for n in s.order.reverse do
+    let row := s.graph[n]!
+    let allowed := match env.getModuleIdxFor? n with
+      | some idx => mods[idx.toNat]!
+      | none => (`RHRedPrimeRoot).isPrefixOf n
+    if held.contains n || !allowed then
+      for d in row.deps do held := held.insert d
+      continue
+    let some (.thmInfo th) := env.find? n |
+      for d in row.deps do held := held.insert d
+      continue
+    if n != root && !owner.contains n then continue
+    let mut group := n
+    if n != root && !mixed.contains n then
+      if let some (g, us) := owner[n]? then
+        if us == th.levelParams.map Level.param && weight[g]! + row.size ≤ 350000 then
+          group := g
+    if group == n then
+      for d in th.type.getUsedConstants do held := held.insert d
+    weight := weight.insert group ((weight[group]?).getD 0 + row.size)
+    items := items.push ⟨n, group != n⟩
+    for (d, us) in (← usesOf th.value) do
+      if held.contains d || mixed.contains d then continue
+      if let some (g, vs) := owner[d]? then
+        if g != group || vs != us then mixed := mixed.insert d
+      else
+        owner := owner.insert d (group, us)
+  logInfo m!"PrimeRoot packing {items.size} theorems in {weight.size} groups"
+  return items.reverse
+
+/-- Strip metadata and private binder names only inside the new proof
+values. Use de Bruijn indices for eta contraction and removal of unused lets.
+Already embedded closed bodies are shared, never traversed a second time. -/
+private partial def compact (embedded : Std.HashMap Name Expr) (e : Expr) :
+    StateM (Std.HashMap Expr Expr) Expr := do
+  match e with
+  | .const n _ => return (embedded[n]?).getD e
+  | .bvar .. | .sort .. | .lit .. | .fvar .. | .mvar .. => return e
+  | _ =>
+    if let some r := (← get)[e]? then return r
+    let v ← e.traverseChildren (compact embedded)
+    let r := match v with
+      | .mdata _ b => b
+      | .forallE _ t b bi => Expr.forallE .anonymous t b bi
+      | .lam _ t b bi =>
+        match b with
+        | .app f (.bvar 0) =>
+          if !f.hasLooseBVar 0 then f.lowerLooseBVars 1 1
+          else Expr.lam .anonymous t b bi
+        | _ => Expr.lam .anonymous t b bi
+      | .letE _ t a b nd =>
+        if b == mkBVar 0 then a
+        else if !b.hasLooseBVar 0 then b.lowerLooseBVars 1 1
+        else Expr.letE .anonymous t a b nd
+      | _ => v
+    modify fun cache => cache.insert e r
+    return r
+
+private def build (env : Environment) (items : Array Item) (root dest : Name) :
+    CoreM Unit := do
+  let mut names : Rewrite.Renames := {}
+  let mut embedded : Std.HashMap Name Expr := {}
+  for item in items do
+    let n := item.src
+    let th ← proofAt env n
+    let value := (compact embedded (Rewrite.shrink names th.value)).run' {}
+    if item.embed then
+      embedded := embedded.insert n value
+      continue
+    if n != root && value.equal th.value then continue
+    let fresh := if n == root then dest else Name.num `RHRedPrimeRoot.Part names.size
+    addDecl (.thmDecl { th with name := fresh, value, all := [fresh] })
+    names := names.insert n fresh
+  unless names[root]? == some dest do throwError "Missing packed proof"
+  logInfo m!"PrimeRoot embedded {embedded.size} proofs and rebuilt {names.size} theorems"
+
+/-- The only exported score is a structural diagnostic. Exact ERC requires
+a separate, complete, single-root LeanExport stream. -/
+def run (root dest window : Name) (changes : Array (Name × Name)) : CoreM Unit := do
+  let env ← getEnv
+  let original ← proofAt env root
+  unless original.type.isConstOf `RiemannHypothesis do throwError "Original RH type changed"
+  checkAxioms root
+  let before ← scan env root {}
+  let staged ← stage env before root changes
+  let env ← getEnv
+  let mid ← scan env staged before.graph
+  for (src, replacement) in changes do
+    unless mid.order.contains replacement && !mid.order.contains src do
+      throwError "Exchange failed for {src}"
+  let items ← plan env mid staged window
+  build env items staged dest
+  let env ← getEnv
+  let finalThm ← proofAt env dest
+  unless finalThm.type == original.type do throwError "Changed conclusion"
+  checkAxioms dest
+  let a ← collectAxioms root
+  let b ← collectAxioms dest
+  unless b.size == a.size && b.all (fun ax => a.contains ax) do throwError "Changed axioms"
+  let after ← scan env dest mid.graph
+  let mut reached : NameHashSet := {}
+  for n in after.order do reached := reached.insert n
+  for n in #[window, `RHRedPrimeRoot.uniform_prime_root_window, `RHRedPrimeRoot.fixed_log_root_window] do
+    unless reached.contains n do throwError "Missing prime-root supplier {n}"
+  for n in #[root, staged, `exists_data, `RHRedWeakPNT.radialRH, `RHRedWeakPNT.prime_window,
+      `RHInterchange.directRH, `riemannHypothesis, `New.grh] ++ changes.map Prod.fst do
+    if reached.contains n then throwError "Unexpected dependency {n}"
+  for item in items do
+    if item.embed && reached.contains item.src then throwError "Retained folded input {item.src}"
+  logInfo m!"PrimeRoot compound nodes {before.nodes} → {mid.nodes} → {after.nodes}, declarations {before.order.size} → {after.order.size}"
+  unless after.nodes < before.nodes do throwError "No structural reduction"
+
+end PrimeRootPacking

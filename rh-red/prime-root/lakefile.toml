@@ -16,3 +16,7 @@ path = "../../attack-on-primes"
 
 [[lean_lib]]
 name = "RHRedPrimeRoot"
+
+[[lean_lib]]
+name = "PrimeRootPacking"
+precompileModules = true
