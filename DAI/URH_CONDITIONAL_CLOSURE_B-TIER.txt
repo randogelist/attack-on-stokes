@@ -2,7 +2,7 @@ URH_CONDITIONAL_CLOSURE_B-TIER.txt
 ================================
 
 Date: 20 December 2026 (Europe/Berlin)
-Revision: 8 -- AHVRPNT transfer, one-sided prime bounds and the Galois tower
+Revision: 9 -- Lean passes indexed to the seven open supplier contracts
 Repository destination: DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt
 Branch: main
 Mode: B_TIER
@@ -20,7 +20,37 @@ compositions, and records the actual supplier frontier.
 The fixed target is URH. Its family and marked-zero predicate are not
 replaced by the Dirichlet subfamily or by another registry.
 
-CURRENT REINSTANTIATION (REVISION 8)
+CURRENT REINSTANTIATION (REVISION 9)
+
+The checked endpoint to read first is WX01.selected_joint_orders
+at a776f38708, printed in the URHWXHeckeGridCheck dependency of
+the successful URHWXCheck job. Its five supplied arguments account
+for the seven active obligations in Section 31.
+
+  Completion D         WX-I04, also fixes the Grand family sampled by h
+  JointGrids h         WX-I01 and WX-I02 with the same Hecke samples
+  MixedSupply M        WX-I03
+  GrandImage GI        WX-I06
+  OrderCase per m      WX-I05 and WX-I07 using the covers and GI
+
+A second entry point is WX06.selected_urh_of_character_probes at
+46b0812e33. The two-reading and sampled Mellin implication now has
+worker evidence. The single even test and the weaker lower bound
+of BX-42 require separate evidence. See Sections 69.1 and 70.
+
+Section 67 reconciles the actual native reports. Section 68 gives
+the obligations and their missing data. Section 69 indexes four joint
+applications and the W13 extensions. Section 70 traces the arithmetic tests
+to the last checked interface. Section 71 lists the pinned sources.
+
+Machine-readable companion with direct print and definition links
+https://github.com/randogelist/attack-on-stokes/blob/efc3676f956270929018e1ee54b0238a2bcc04c1/DAI/URH_WX_LEAN_PASS_INDEX.json
+
+All seven supplier records remain OPEN. The five arguments organize
+the work on one checked route. This reindex introduces no new axiom,
+Lean execution, closure signal or change of target.
+
+RETAINED REINSTANTIATION (REVISION 8)
 
 CORRECTION: For the energy conclusion on a datum satisfying Section 44,
 one even test f_0 suffices even for complex coefficients. The second
@@ -4908,6 +4938,10 @@ Counting rule:
   to R_READOUT and are not added. No historical supplier is declared
   proved merely because this route consumes a weaker interface.
 
+Native pass references below use the keys of Sections 67..71. W denotes
+a completed build, D a pinned declaration and L a printed name in the
+companion index. The earlier readout profile retains its own keys.
+
 WX_RECORD WX-I01
 Profile: R_IMAGE
 Title: Selected Hecke-to-Grand zero coverage
@@ -4921,7 +4955,7 @@ Available composition:
   WX01.log_cover uses finite logarithmic derivative comparisons. WX01.selected_log_cover separates translated primitive characters from the remaining selected cases.
   WX01.selected_providers G liftL h2 h3 uses GammaLift with the odd test of BX-16.
   Worker 1 checked BX-15 in URHWXHeckeGridCheck at a776f38708. WX01.selected_grid_cover supplies h1 from (34.2) with G. WX01.selected_grid_iff_cover gives both directions. WX01.selected_approx_cover allows O(1/n) errors. WX01.selected_joint_iff shares the Hecke readings with WX-I02.
-  Pre-Lean BX-16 in URHWXHeckeSamples and URHWXHeckeShared. WX01.selected_finite_cover G S uses (35.1) for each lift. WX01.selected_finite_local_cover uses (35.1) with local lifts and their one-way strip readout.
+  W10 checked the finite comparison in URHWXHeckeSamples and URHWXHeckeShared. WX01.selected_finite_cover G S uses (35.1) for each lift. WX01.selected_finite_local_cover uses (35.1) with local lifts and their one-way strip readout.
   Worker 1 checked URHWXHeckeEulerCheck via URHWXPreleanCheck at 46b0812e33. WX01.selected_cofinal_euler_cover uses increasing exponent cutoffs. WX01.selected_euler_cover permits primes and squares with pointwise reflection on the left third. WX01.selected_residual_euler_cover uses degree-one comparisons for primitive translates.
   Worker 1 checked URHWXHeckePlaceCheck at 46b0812e33. WX01.selected_place_cover derives h1 from number-field place tests and G. WX01.selected_residual_place_cover allows these tests outside the primitive translates. Local product samples give the logarithmic coefficients, and critical-line reality samples give exact reflection.
   Worker 1 checked URHWXHeckeNewtonCheck at 46b0812e33. WX01.selected_newton_cover and WX01.selected_residual_newton_cover use finite local degree to reach the original point on the full strip. If both total degrees are at most two, PlaceTest.transfer_two needs only the two trace comparisons and the degree bounds.
@@ -4931,7 +4965,7 @@ Remaining gap:
   The Euler route needs the selected standards, their Grand mark implications, good-prime matches and higher-power bounds. At a fixed cutoff d = 3 also supply the reflected source marks for Re s <= 1/3.
   The place test derives the higher-power bound from the individual local systems. The selected identifications, two trace matches, completion data and Grand implications remain open.
   The finite local degree route replaces reflection by degree bounds d,e and agreement of traces through max(d,e) at all sufficiently large primes. It still needs the actual selected realizations, uniform estimates at exceptional primes and labelled Grand implications.
-Evidence: DAI/URH_WX_NATIVE.md records URHWXHeckeScope at 9611fa3588 and URHWXHeckeLog at 0c3db3382b. No actual supplier is credited.
+Evidence: W05, W07, W10 and W11. Direct reports include selected_hecke_cover, selected_log_cover, selected_finite_cover and selected_joint_orders. See 68.1 and D01..D07, D11..D18. The selected comparisons are open. W13 prints the Euler, place and Newton applications in D59..D64. See 69.1.
 
 WX_RECORD WX-I02
 Profile: R_IMAGE
@@ -4942,7 +4976,7 @@ Required contract:
 Available composition:
   literalCoverOfTrivialValues triv, or direct inclusion of trivialHeckeSector marks using literalCover_iff_trivialSector.
   BX-15 gives the exact fixed finite-list criterion (34.2) on every box. Section 35 gives an alternative using a product of the standards already supplied for h1.
-  Pre-Lean WX01.product_test_iff relates the ideal-count test to the strip product identity. S.hecke_of_products h requires h : S.Products for the same lifts as WX-I01.
+  W10 printed WX01.product_test_iff, which relates the ideal-count test to the strip product identity. S.hecke_of_products h requires h : S.Products for the same lifts as WX-I01.
   DAI/URH_WX02_PRELEAN.md sections 4–6 give an equivalent contour test on paper and index WX02.selected_providers for the conditional Euler construction.
   Section 7 of that note indexes URHWXDedekindBoxes, checked at ea608b24f7. WX02.selected_grid_h2 takes GridMatches selectedFamilies.hecke, the BX-15 test with exact strip values.
   Section 8 gives WX02.Tower.selected_reduced_h2, checked at 46b0812e33. It requires Diagonal and ResidualBoxes for selectedFamilies.hecke. Both estimates remain open.
@@ -4952,7 +4986,7 @@ Available composition:
 Dependencies: RI-03, RI-04, RI-05, BX-15, BX-16, J-03, J-05
 Remaining gap:
   The actual inclusion into the selected Hecke family is required. Constructing the separate trivial sector does not establish that inclusion.
-Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
+Evidence: W09 scope checks and W10..W11 direct reports for selected_h2. W10 also prints selected_grid_h2 and SampledLifts.hecke_of_products. See 68.2 and D04..D15. No selected Euler or grid witness is supplied. W13 adds the reduced and moment routes D65..D68. See 69.1.
 
 WX_RECORD WX-I03
 Profile: R_IMAGE
@@ -4972,7 +5006,7 @@ Available composition:
 Dependencies: RI-03, RI-04, RI-05, BX-17, BX-18, J-07, J-10
 Remaining gap:
   A faithful construction still needs the containing factors and literal identities. The record-only route needs actual one-field inclusions and countability as in BX-18. Neither set of inputs is supplied for all selected objects.
-Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
+Evidence: W06 prints mixedProduct_value and mixed_zero_cover. W11 imports the complete-level and pointwise routes. See 68.3 and D19..D28. The selected containing lists remain open. W13 prints the two DirichletModel applications in D69..D72. See 69.1.
 
 WX_RECORD WX-I04
 Profile: R_IMAGE
@@ -4988,7 +5022,7 @@ Available composition:
 Dependencies: RI-01, RI-02, BX-22, J-06, J-22, J-27
 Remaining gap:
   Full readout construction is no longer required in R_IMAGE. Reflection itself is not a field of RHFamilyData or LanglandsFamily.
-Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
+Evidence: W08 and W10 print selected_reflection_of_sides. W11 uses reflection inside both joint routes. W12 prints the stronger selected_h4_of_euler. See 68.4, D16 and D29..D31. The actual marked completions remain open. W13 adds growth and cluster estimates D73..D75. See 69.1.
 
 WX_RECORD WX-I05
 Profile: R_IMAGE
@@ -5004,7 +5038,7 @@ Available composition:
 Dependencies: RI-01, RI-02, BX-15, BX-17, J-08
 Remaining gap:
   Strip holomorphy and one nonzero strip value do not supply reflection. No selected motivic reflection instance is constructed here.
-Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
+Evidence: W11 imports the standalone WX05 reflection and order results and prints the joint order roots. See 68.5 and D32..D44. Individual WX05 reports are distinguished from joint reports. The selected witnesses remain open. W13 adds compact recovery from Euler data D76..D78. See 69.1.
 
 WX_RECORD WX-I06
 Profile: R_IMAGE
@@ -5015,8 +5049,8 @@ Required contract:
 Available composition:
   The fixed r(m)=1+1/(m+1); residual-image restriction BX-13; BX-11 dyadic conversion as a paper alternative.
   DAI/URH_WX06_PRELEAN.md section 5 connects the tests to model energy under a nonvanishing analytic normalization. DAI/URH_WX06_PRELEAN_PREFIX.txt indexes the Worker 1 check at 94d15bd5d9 for the BX-13 restriction, Cayley transfer, representative estimates and both conditional roots.
-  The separate URHWX06FiniteCheck target prepares the disk nonvanishing criterion, the analytic unit and positive-product implications, and the fixed-disk test. The selected model, matches and estimates remain inputs.
-  URHWX06ProbeCheck prepares WX06.GrandImage.of_probes from two subpower readings and a sampled Mellin identity at the center. The character route takes reconstruction and a separate arithmetic match. See DAI/URH_WX06_PROBES_PRELEAN.md for the two sampling estimates and their evidence status.
+  W13 includes URHWX06FiniteCheck and checks the disk nonvanishing criterion, the analytic unit and positive-product implications, and the fixed-disk test. The selected model, matches and estimates remain inputs.
+  W13 prints WX06.GrandImage.of_probes in URHWX06ProbeCheck from two subpower readings and a sampled Mellin identity at the center. The character route takes reconstruction and a separate arithmetic match. See DAI/URH_WX06_PROBES_PRELEAN.md for the two sampling estimates and their evidence status.
   URHWX06PolarCheck prepares the single-object even-reading consequence of §65.2 at ResidualProbes, plus finite-pole constructors. WX06.GrandImage.of_even returns the existing radius field. Source indexed in DAI/URH_WX06_EVEN_PRELEAN.md.
   URHWX06PrefixCheck prepares (65.2) with the original MellinMatch, plus its weighted negative-part variant. Apply WX06.ResidualProbes.lower_estimate or weighted_estimate, then use the corresponding GrandImage constructor. No native receipt for this target. See DAI/URH_WX06_PREFIX_PRELEAN.md.
   BX-19 and BX-20 replace the energy input by either exact vanishing liminf under P. BX-21 constructs P from the stated Euler germ, absolute moment and holomorphic regularization. The one-sided prime inequalities in Section 43 remain unproved.
@@ -5026,7 +5060,7 @@ Available composition:
 Dependencies: RI-01, RI-02, RI-07, RI-08, BX-19..BX-22, BX-24..BX-42, J-11..J-19, L-01..L-07, M-01..M-17, N-01..N-32
 Remaining gap:
   Model realization, Grand-to-model transfer, the analytic package and actual residual-image energy estimates remain explicit fields. The Hecke-to-Grand cover cannot be reversed to supply this transfer.
-Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
+Evidence: W01 and W04 give checked arithmetic receivers. W04 prints the residual conversion and both GrandImage constructors. W10..W11 use GI as input. See 68.6, Section 70 and D45..D58. No pass for BX-42 is inferred. W13 prints the window equivalence and two-reading route in D79..D100, including GrandImage.of_probes. See 69.1.
 
 WX_RECORD WX-I07
 Profile: R_IMAGE
@@ -5037,11 +5071,11 @@ Required contract:
 Available composition:
   If supplied, encodeM and matchM give I_M=Set.range encodeM; energy is then required only on its uncleared image. Use the same fixed radius sequence.
   BX-17 and BX-22 reuse the exact Grand model, transfer and estimates when every right mark has the stated signed-order detection. A sufficient partial application only needs separate exclusion for the remaining objects.
-  Section 51.1 and L-08 identify the prepared shared root under OrderCase for every selected motive.
+  Section 51.1 and L-08 describe the shared OrderCase route. W11 prints selected_urh_shared_of_order_cases and WX01.selected_joint_orders.
 Dependencies: RI-01, RI-02, RI-07, RI-08, BX-17, BX-19..BX-22, J-07, J-08, L-07..L-10
 Remaining gap:
   The shared route still needs detection at the selected motivic marks and the Grand certificate. Objects outside it need their own transfer and exclusion. No surjectivity or inverse encoding is required.
-Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
+Evidence: W04 prints the separate-model assembly. W10 prints the shared pointwise root. W11 prints both order roots and both pointwise roots. See 68.7, D37..D44, D56..D58 and D17..D18. Actual detection and the underlying image are open. W13 prints the shared applications D98 and D99. See 69.1.
 
 Migration from the retained readout profile:
 
@@ -8963,6 +8997,836 @@ WX-I07. Neither the old preindex nor these reductions provides the
 missing selected-family witnesses. No new native check, standing
 axiom, supplier discharge or change of target is recorded.
 The active register is Section 31, WX-I01 through WX-I07.
+
+67. REINDEX OF NATIVE LEAN PASSES ONTO SECTION 31
+---------------------------------------------------
+
+Evidence set, 20 December 2026. FV is the earlier finite-universal
+job. CV-01..03 are the existing anchor, gamma and logarithmic receipts.
+W01..W13 enumerate the thirteen successful entries in DAI/URH_WX_NATIVE.md
+in their original order at 5a4857796513b4f7b2fbec31eacd380cbb06f55a.
+Every job below has its own source commit. The count excludes failed
+attempts, later source edits and work outside this set.
+
+For each historical log, match the build-phase FINISHED event, exit 0,
+slot 01, project, commit, run, attempt 1 and target. Then match each
+printed axiom list to its file and source command at that exact commit.
+All 598 reports have a matching command. No sorryAx occurs in these
+lists. The two observed classes are
+
+  S    propext, Classical.choice, Quot.sound
+  F    the same three plus RHAX00_FAMILY_DATA
+
+Axiom reports omit ordinary theorem arguments. A selected implication
+in class F can still require every hard input in its statement. A
+class S declaration can have an explicit conjectural premise.
+
+Scope                 Jobs  Prints   S    F   Names   S    F
+Earlier FV and CV        4     182  160   22    120  106   14
+WX ledger               13     416  295  121    309  233   76
+Combined                17     598  455  143    429  339   90
+
+Names are distinct fully qualified Lean names. This is a lookup
+convention across pins. Neither repeated prints nor an unchanged
+name imply a new theorem or identical proofs across source revisions.
+
+Job    Target                 Source        All S/F     Target S/F
+FV     URHFiniteUniversal     03bf649f08    25/0        15/0
+CV-01  URHMovingAnchor        6980501e37    31/0        31/0
+CV-02  URHGamma               363f9342db    42/13       19/7
+CV-03  URHLogSpine            a5f58dce47    62/9        29/7
+W01    URHWXImage             bc5a6f069a    49/6        49/6
+W02    URHWXHeckeScope        02631ab4e3    9/5         2/0
+W03    URHWX06Check           ebd1aeb698    23/11       23/11
+W04    URHWX06Check           94d15bd5d9    23/11       23/11
+W05    URHWXHeckeScope        9611fa3588    9/5         2/0
+W06    URHWX03Check           94bebf100d    21/6        21/6
+W07    URHWXHeckeLog          0c3db3382b    19/5        9/4
+W08    URHWXGrand             fc9bee4781    9/7         9/7
+W09    URHWXDedekindScope     a5a48afa37    7/0         7/0
+W10    URHWXCheck             ea608b24f7    53/28       1/8
+W11    URHWXCheck             a776f38708    6/12        1/9
+W12    URHWXGrandEstimates    b488944bc3    14/4        14/4
+W13    URHWXPreleanCheck      46b0812e33    53/21       0/10
+
+All S/F counts every report printed in the build phase. Target S/F
+counts only reports in the requested module. For instance, W11 has
+18 reports, ten in URHWXCheck and eight in its grid dependencies.
+The four print commands in URHWXHeckeGridCheck include the joint
+grid roots. W09 has seven scope reports. The specific selected_h2
+report is in W10 and W11. CV-03 has 36 target reports including the
+seven family-data reports. W13 printed 74 reports in the job. Its ten
+final reports include three names also printed earlier in that same
+job, leaving 71 distinct names. See Section 69.1 for the new applications.
+
+The evidence index has three lookup directions.
+
+  obligations[WX-Ixx]    start with a contract, its remaining input,
+                          relevant groups, source keys and jobs
+  source_definitions     D01..D100 used below, including import paths
+                          and the print key when printed in that job
+  printed_declarations   L001..L429, all 598 exact source locations
+                          of the commands producing the reports
+
+The L keys here are local to the JSON and differ from the L-01..L-10
+analytic references in earlier sections. The job field links to the
+completed log. Printed declarations refer to the location of the
+#print axioms command. Definition links point to the declaration itself.
+A null printed_in_job means that this job gave no separate axiom
+report for that definition. Its module is in the recorded import
+chain. A cached import need not emit a fresh printout.
+
+Index: https://github.com/randogelist/attack-on-stokes/blob/efc3676f956270929018e1ee54b0238a2bcc04c1/DAI/URH_WX_LEAN_PASS_INDEX.json
+Native ledger: https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/DAI/URH_WX_NATIVE.md
+
+
+68. WHAT A PASSED THEOREM SUPPLIES TO EACH OPEN CONTRACT
+-------------------------------------------------------
+
+68.1 WX-I01  Hecke marks to Grand marks
+
+W05, W07 and W10 provide distinct ways to build the same cover.
+D02 selected_hecke_cover consumes a GlobalPLSIAdapter G and GammaLift
+witnesses. D03 selected_log_cover uses PrimitiveLogImages and a LogLift
+on the selected objects with a zero outside the primitive translates.
+D04..D07 use fixed SampledLifts and finite coefficient comparisons.
+W05's Scope.no_cover is a counterexample to deriving this cover from
+the other six abstract hypotheses for arbitrary family data.
+
+For the joint route D11..D15, take a selected completion for each
+Grand object, giving GrandValues.ofCompletion. Supply admissible
+GridSamples at each of the three stages. Exact values are permitted.
+For finite requests I of literal Dedekind objects and J of general
+Hecke objects and each k>=3, choose a finite Hecke list A containing
+J and a finite Grand list B. At arbitrarily large common refinements n
+both SamplePass comparisons must hold, for every object of I into A
+and every object of A into B. In particular A and B are chosen before
+n. Source readings of size at most 1/sqrt(n) must find a target
+reading of size at most 1/log(n+2) at the same vertex. The allowed
+reading error is O(1/n) for each fixed object and box.
+
+D14 selected_joint_iff identifies this simultaneous test with the
+two covers. It leaves the comparisons open. For WX-I01 the missing
+witness is a Grand zero at the original point of each Hecke mark.
+A Grand arithmetic estimate cannot produce that witness.
+
+68.2 WX-I02  Literal Dedekind marks to general Hecke marks
+
+D08..D10 give the Euler and grid routes. For EulerRealization, fix
+a represented field, finitely many omitted places, an open connected
+domain containing 2 and the strip but excluding 1, and finitely many
+selected Hecke candidates holomorphic on it. The Euler matches must
+occur arbitrarily close to 2 from above. EulerSamples.of_one_value
+reduces the comparison when an appropriate unitary Euler expansion
+and equality in modulus at 2 are available. W09 explains the scope
+of analytic connectedness. D09 was printed in both successful joint
+builds. D10 provides the alternative grid condition.
+
+With the lifts of WX-I01, D05 SampledLifts.Products asks for a
+nonempty finite list of general Hecke factors for each represented
+field. Their convolution must pass the finite comparison against
+ideal counts. D06 then gives the cover. The same S without Products
+only supplies the first cover. On the joint route the as-yet unproved
+first comparison I into A in 68.1 supplies this obligation.
+
+68.3 WX-I03  Finite Hecke containing product
+
+W06 checks D19..D22. A selected finite Hecke object already agreeing
+on the strip with one literal Dedekind function uses that singleton.
+For each remaining object MixedSupply demands CyclicAt or TraceAt.
+The corresponding list yields the required product, and mixedProduct_value
+identifies its literal value. The missing data are the actual selected
+factor lists and the corresponding comparisons.
+
+D23..D25 are on the W11 import path through URHWX03RationalCheck.
+Cyclotomic.supply gives the abstract factorization. LevelAt also
+requires the companion characters to be represented by the selected
+finite Hecke objects. OutsideLevels requires the remaining literal
+lists. This differs from D05, whose factors are general Hecke objects
+and whose conclusion is WX-I02.
+
+D26..D28 give a separate pointwise route. OtherZeros asks for a literal
+Dedekind zero at each marked point outside RationalAt. The field may
+depend on the point. selected_shared_cover uses that weaker requirement
+to reach the selected root with its other arguments. It does not
+construct the product record of WX-I03. The W06 scope examples explain
+why a cover by itself does not give a containing product.
+
+68.4 WX-I04  Grand reflection
+
+W08 prints D29 selected_reflection_of_sides. It suffices to supply
+a functional equation, a left-mark-to-centered-zero implication and
+the right-zero-to-mark implication for the same object. Under W11's
+D18, the completion D g already carries the functional equation and
+the mark identification. Its two fields give reflection. Under D58,
+divisorOfPLSI G provides it from the supplied adapter.
+
+W12 prints D30 and D31. A completion, Euler data, LocalEuler, Growth
+and qualitative Clusters for each object and window supply the model
+readout. TestMatch is additionally required for the selected statistic.
+W13 derives the Clusters input on the growth route in D73..D75.
+These are stronger readout conclusions. The reflection field itself
+requires no prime-statistic comparison. The actual correspondence
+between completions and the selected marks is still missing.
+
+68.5 WX-I05  Motivic reflection
+
+D32..D36 are imported in W11. Possible sufficient inputs are a direct
+SampleTest per motive, grid comparisons, or fine grids and threshold
+tests. ResidualModels can supply a full readout. It still needs a model
+for a motive with even a single critical-line mark.
+
+D37..D44 give the shared alternative. For each motive supply one
+SignedOrders package with an actual literal field, nonnegative zeta
+orders, the positive-order mark implication, signed coefficients and
+orders, a pointwise character bound and the orthogonality identity.
+D38 turns a nonzero signed order into a literal Dedekind mark.
+D39 OrderCase admits either
+
+  (a) right-mark detection AND reflection for the same motive, or
+  (b) nonzero signed order at every off-line mark of that motive.
+
+In (b), a hypothetical left mark is detected, passes through the
+two same-point covers and contradicts the Grand line law. This is
+why D43 also uses the downward providers, Grand reflection and GI.
+The orders alone suffice for the right-hand detection of D42. D41
+combines the two conclusions. None of these operations supplies the
+actual signed-order data for the selected motive.
+
+68.6 WX-I06  Grand arithmetic image
+
+W01 gives the earlier image reduction. W03 and W04 give the residual
+version. W04 prints the following exact chain.
+
+  D46 restrict_image                     keep the same right zero
+  D48 sparseEnergy_iff_taylor             exchange energy and growth
+  D49 imageEstimate_of_representatives    reuse exact matched germs
+  D50 imageEstimate_iff_radiusBounds      convert to the bounds field
+  D52 GrandImage.of_range                 choose indices by encoding
+  D53 GrandImage.of_diskMatch             obtain right-zero preservation
+  D54 GrandImage.no_right                 exclude Grand right marks
+  D55 GrandImage.line                     add WX-I04
+
+The outstanding record D51 has five fields. Choose S and I, supply
+the right-mark transfer, give PrimeCayleyContinuationInputs S, and
+prove the radius bounds on residualImage S I. A direct RightImage
+can change the target point. The of_range constructor instead uses
+a fixed encoding and same-point preservation. It fixes I to the range
+without an inverse map. The representative route needs both tails,
+actual equality of regularized germs near zero and an energy estimate
+on every chosen representative. The finite arithmetic inequality
+remains a genuine input. See Section 70 for BX-42.
+
+68.7 WX-I07  Motivic arithmetic image
+
+The separate-model route D56 takes motivic right-mark transfer,
+continuation inputs and residual radii for that model. On the shared
+route, D57 takes an independent reflection and pointwise literal
+Dedekind detection for each right-hand motivic mark. The witness
+field may vary with the point. The Dedekind and Hecke covers preserve
+that point up to Grand. The map GI.image then supplies the arithmetic
+witness. Both sectors use the same GI.inputs and GI.bounds.
+
+D58 instead fixes one OrderCase per motive. D41 supplies reflection
+and the motivic image using the same GI. There is no separate motivic
+PNT estimate on this branch. The missing detection or order witnesses
+and the Grand certificate remain explicit.
+
+69. WHICH CHECKED ROOT TO REUSE
+--------------------------------
+
+All four declarations below occur in W11. Each has an actual F report.
+The type of the selected assertion in each case is
+
+  TheEndOfRH.UNIVERSAL_RH TheEndOfRH.RHAxioms.selectedUniversal.
+
+The first two roots are in URHWXHeckeGridCheck. The last two are in
+URHWXCheck. Each requires actual selected-family data.
+
+  D18  L339  WX01.selected_joint_orders D h M GI orders
+  D17  L338  WX01.selected_joint_image G h M rhoM GI detect
+  D58  L340  selected_urh_shared_of_order_cases G liftL E M GI orders
+  D57  L331  selected_urh_shared_grand_image G liftL E M rhoM GI detect
+
+Prefer D18 when the inputs are completions, grid comparisons and signed
+orders. The following is the composition in the checked declaration.
+
+  1. D fixes a GrandReadout.Completion for each selected g. D16
+     supplies GrandValues. The functional equation and the marked-zero
+     equivalence give reflection for this same g.
+  2. h gives the two covers by D14. The implicit grid readings d,a,b
+     must refer to the literal sector, selected Hecke family and the
+     Grand values constructed from this very D. The exact-value
+     choice is available. The comparison h still needs proof.
+  3. M gives the finite-Hecke record by D20. Together with the two
+     covers this yields the downward providers C.
+  4. GI supplies the right exclusion and hence the Grand line law.
+  5. orders gives the motivic outputs D41 with C, GI and reflection.
+     D44 reuses the same model, indices, inputs and bounds, giving URH.
+
+These five explicit supplier arguments have dependencies among them.
+They are an organization of the seven existing obligations. This
+does not establish that the arguments are independent or minimal.
+
+D17 and D57 are useful when a literal Dedekind zero
+can be provided directly for each right-hand motivic mark. In both, rhoM
+is supplied independently. D57 and D58 take GammaLift and
+EulerRealization explicitly, whereas the two grid roots take h.
+All four retain M and GI.
+
+
+
+69.1 The extended Worker 1 pass at 46b0812e33
+
+CORRECTION: The source-only designations in earlier revisions describe
+their earlier pins. The later W13 log contains a successful build
+of URHWXPreleanCheck. Its ten final reports are all class F. The
+imported modules also printed 53 S and 11 F reports. In particular
+the two-reading constructor now has direct worker evidence. The
+earlier W04 job remains scoped to its own target.
+
+  WX-I01  D59..D64. W13 prints selected_euler_orders,
+          selected_place_orders and selected_newton_orders.
+          NewtonImage takes actual EulerLift data and bounds on the
+          two total local degrees d,e. Comparing through max(d,e)
+          suffices to extend the equality to all higher powers by
+          the finite-degree argument. Outside the primitive translates
+          one still needs the actual NewtonImage. The joint Newton
+          root also takes PrimitiveEulerImages, CharacterPlaces,
+          ResidualBoxes, DirichletModel, Grand reflection, GI and
+          motivic OrderCase. It does not construct those inputs.
+
+  WX-I02  D65..D68. The reduced route needs the selected primitive
+          diagonal and the uncaptured boxes. Prefix.Moments asks
+          for arbitrarily large successful stages with a fixed
+          finite list passing the disk tests at that stage.
+          selected_shared_of_moments uses these moments, h1,
+          OutsideLevels, Grand reflection, GI and motivic orders.
+          The actual lists and equalities remain open.
+
+  WX-I03  D69..D72. selected_orders_labels takes the record built
+          from a selected DirichletModel. selected_orders_literal
+          additionally uses M.OtherFields to retain literal values
+          on the whole carrier. Neither theorem produces the selected
+          DirichletModel. The distinction matters when requiring
+          literal agreement outside the represented labels.
+
+  WX-I04  D73..D75. selected_model_h4_of_growth obtains the cluster
+          estimates from the local Euler package, so D30's separate
+          cluster argument is unnecessary on this route. The selected
+          readout still needs the completion, Euler data, LocalEuler,
+          Growth and TestMatch. D75 is a readout root with budgets.
+
+  WX-I05  D76..D78. selected_readout_of_euler obtains compact recovery
+          from EulerMatch. ResidualRealizations still requires a
+          matched completion, EulerMatch and its DiskLimit on each
+          motive with a strip mark. The printed selected_root_of_euler
+          supplies the motivic readout argument in the older assembly.
+          Its arithmetic budgets remain arguments.
+
+  WX-I06  D79..D100. The printed selected_urh_iff_order_windows
+          equates URH with WindowTest for each Grand object given
+          C, D, actual EulerData, LocalEuler and OrderCase per motive.
+          This alternative does not output the GrandImage record.
+          D80 and D81 are imported disk and product results. D82..D99
+          contain the two-probe chain described in Section 70.
+
+  WX-I07  D98 and D99 use the already checked shared order route.
+          No additional motivic estimate is needed if the selected
+          order data and the common Grand image are both provided.
+
+All ten printed applications are lookup keys L423, L372, L389,
+L424, L425, L426, L427, L428, L429 and L421 in source order at
+URHWXPreleanCheck. Repetitions retain both source locations. The
+joint pin has no independent pass for all later URH modules.
+
+
+
+70. WHERE WORKER EVIDENCE STOPS ON THE AHVRPNT BRANCH
+-------------------------------------------------------
+
+The recorded checks support distinct parts of the argument.
+
+  FV, CV-01    Finite panels, compact character and removal results.
+               An actual mark or function match is still required.
+  CV-02..03    Factor, gamma, logarithmic and block applications
+               under the associated readouts and comparisons.
+  W01, W04     Energy and transfer transformations on the supplied
+               image. W04 prints the conversion to radius bounds.
+  W10..W11     Joint applications consume the GrandImage argument.
+  W12          Analytic Grand readout estimates with the additional
+               completion, Euler, growth and cluster inputs.
+  W13          Disk tests, two readings, sampled Mellin matching and
+               the construction of GrandImage from those hypotheses.
+
+A separate archived AHVRPNT reduction reports 36 release selectors
+and PriorityBase, with the three standard axioms. Those reports are
+outside the 17-job totals. A21, A28 and PriorityBase supply continued
+or moment readings of the principal character. A01
+AHVR.zeroCountingMeasure_from_primePowers explicitly takes
+ArithmeticHilbertVectorResolvent. The same premise appears in
+rawCharacterEstimate_of_importedFormula. That character estimate
+and the principal moment limits do not identify an arbitrary selected
+residual datum with a sharp primitive-character reading.
+
+Source: https://github.com/randogelist/attack-on-stokes/blob/a895aae5bcce377aa5ce13ba90eceecf393a05ad/LeanCutout/CompilePackets/AHVRPNT/reductions/evidence/README.md#L1
+Source: https://github.com/randogelist/attack-on-stokes/blob/a895aae5bcce377aa5ce13ba90eceecf393a05ad/LeanCutout/CompilePackets/AHVRPNT/reductions/evidence/endpoint-axioms.tsv#L1
+Source: https://github.com/randogelist/attack-on-stokes/blob/a895aae5bcce377aa5ce13ba90eceecf393a05ad/LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/PriorityBase.lean#L13
+Source: https://github.com/randogelist/attack-on-stokes/blob/a895aae5bcce377aa5ce13ba90eceecf393a05ad/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPNT.lean#L16
+Source: https://github.com/randogelist/attack-on-stokes/blob/a895aae5bcce377aa5ce13ba90eceecf393a05ad/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTruncatedImport.lean#L67
+
+70.1 The checked arithmetic implication in W13
+
+Start with the model S, cut I and continuation package
+P : PrimeCayleyContinuationInputs S. Supply image, a RightImage into
+this same S and I for every selected Grand object. There are two
+ways to use the probe constructor.
+
+  Direct readings. For every d in residualImage S I, give one
+  M with M 0 = M 1 = 0. Put E = centeredPrime S d M. Prove both
+  Small (plusReading E) and Small (minusReading E). Prove MellinMatch
+  for P.continuation.regularized d and that very E. This is D93
+  with TwoReadings. D94 allows EulerCenter and SampleCorrection
+  to supply the match via D89. The same M is used in both tests.
+
+  Character readings. D99 additionally takes the named argument
+  cx : AHVRPNT_UNCONDITIONAL. Prove D93 with CharacterPair in place
+  of TwoReadings. D85..D87 require CharacterSpan for plusReading E
+  and either CharacterSpan for minusReading E or CharacterSpan for
+  plusReading of the pointwise conjugate. For a real residual E,
+  CharacterPair.of_real uses the first span and reality. D84
+  offers a sufficient cell comparison. D87 and D95 convert this
+  input to both readings. The separate Mellin match is retained.
+
+D82 recovers square-root control from the two readings. D83 is the
+conjugate variant. D91 and D92 use the sampled match in passing
+to disk nonvanishing and sparse energy. D96 gives ImageEstimate.
+D50 supplies radius bounds, completing D97 GrandImage.of_probes.
+D98 applies it given DownwardProviders, Grand reflection and orders.
+D99 uses G, liftL, E (the Euler realization), M (the mixed supply),
+image, cx, test and orders. Its implicit continuation package P is
+shared by the test and the resulting image. Neither the name of cx
+nor any axiom report supplies the residual character comparison.
+
+70.2 The next missing proof
+
+For WX-I06, first fix a single selected S, I, P and prove image.
+On the character route the remaining arithmetic problem is D93 for
+those data with CharacterPair, together with cx. On the direct route
+prove D93 with TwoReadings. A principal moment asymptotic alone does
+not give either test at all the required residual data. If a separate
+bound is easier, D50 accepts ImageEstimate directly. D48 and D49
+give the Taylor and representative alternatives under their hypotheses.
+
+D100 halfBound_of_probe is a printed analytic ingredient. W13 covers
+the two-reading construction. It gives no receipt here for the
+single even-test composite GrandImage.of_even in URHWX06PolarCheck,
+or for BX-42, the one-sided Lower condition of Section 65.2. The
+latter has a paper derivation and a later URHWX06PrefixCheck draft.
+The lower and weighted prefix versions are outside these 17 receipts.
+Proving (65.1) or an alternative on the selected residual data is
+an additional mathematical task.
+The historical source notes below refer to their respective pins.
+
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/DAI/URH_WX06_PRELEAN_PREFIX.txt
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/DAI/URH_WX06_EVEN_PRELEAN.md
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/DAI/URH_WX05_PRELEAN_PREFIX.txt
+
+
+71. INDEX OF CHECKED SOURCES AND COMPLETED JOBS
+-----------------------------------------------
+
+Each D line includes the declaration as written inside its namespace.
+The L key identifies the fully qualified name in the machine index
+when that job printed it. IMPORT means that this source location is
+covered by the named target or its imports without a matching print
+in that particular job. The JSON includes each exact import path.
+
+D01  W05  IMPORT  GammaLift
+Source: https://github.com/randogelist/attack-on-stokes/blob/9611fa3588d8876d808869d2a9caf09b18e77803/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHecke.lean#L234
+
+D02  W05  L184    selected_hecke_cover
+Source: https://github.com/randogelist/attack-on-stokes/blob/9611fa3588d8876d808869d2a9caf09b18e77803/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHecke.lean#L291
+
+D03  W07  L271    selected_log_cover
+Source: https://github.com/randogelist/attack-on-stokes/blob/0c3db3382b411858fd8fd58506ba946e9115120c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeLog.lean#L248
+
+D04  W10  IMPORT  SampledLifts
+Source: https://github.com/randogelist/attack-on-stokes/blob/ea608b24f7f295b7d35d9df117e6f6d24b82af10/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeShared.lean#L134
+
+D05  W10  IMPORT  Products
+Source: https://github.com/randogelist/attack-on-stokes/blob/ea608b24f7f295b7d35d9df117e6f6d24b82af10/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeShared.lean#L151
+
+D06  W10  L312    hecke_of_products
+Source: https://github.com/randogelist/attack-on-stokes/blob/ea608b24f7f295b7d35d9df117e6f6d24b82af10/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeShared.lean#L157
+
+D07  W10  L314    selected_finite_cover
+Source: https://github.com/randogelist/attack-on-stokes/blob/ea608b24f7f295b7d35d9df117e6f6d24b82af10/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeShared.lean#L202
+
+D08  W11  IMPORT  EulerRealization
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekind.lean#L117
+
+D09  W11  L330    selected_h2
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekind.lean#L150
+
+D10  W10  L322    selected_grid_h2
+Source: https://github.com/randogelist/attack-on-stokes/blob/ea608b24f7f295b7d35d9df117e6f6d24b82af10/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindBoxes.lean#L175
+
+D11  W11  IMPORT  GridSamples
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeGridApprox.lean#L25
+
+D12  W11  IMPORT  SamplePass
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeGridApprox.lean#L40
+
+D13  W11  IMPORT  JointGrids
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeGridJoint.lean#L41
+
+D14  W11  IMPORT  selected_joint_iff
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeGridJoint.lean#L70
+
+D15  W11  L336    selected_joint_of_finite
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeGridCheck.lean#L26
+
+D16  W11  L337    GrandValues.ofCompletion
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeGridCheck.lean#L35
+
+D17  W11  L338    selected_joint_image
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeGridCheck.lean#L44
+
+D18  W11  L339    selected_joint_orders
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeGridCheck.lean#L68
+
+D19  W06  IMPORT  MixedSupply
+Source: https://github.com/randogelist/attack-on-stokes/blob/94bebf100db9d2258f034433e7055862cbbbb5d0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Trace.lean#L236
+
+D20  W06  IMPORT  mixedProduct
+Source: https://github.com/randogelist/attack-on-stokes/blob/94bebf100db9d2258f034433e7055862cbbbb5d0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Trace.lean#L247
+
+D21  W06  L241    mixedProduct_value
+Source: https://github.com/randogelist/attack-on-stokes/blob/94bebf100db9d2258f034433e7055862cbbbb5d0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Trace.lean#L251
+
+D22  W06  L242    mixed_zero_cover
+Source: https://github.com/randogelist/attack-on-stokes/blob/94bebf100db9d2258f034433e7055862cbbbb5d0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Trace.lean#L255
+
+D23  W11  IMPORT  supply
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Cyclotomic.lean#L131
+
+D24  W11  IMPORT  LevelAt
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Rational.lean#L86
+
+D25  W11  IMPORT  literal_iff_outside
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Rational.lean#L128
+
+D26  W11  IMPORT  OtherZeros
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Cover.lean#L63
+
+D27  W11  IMPORT  selected_iff_other_zeros
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Cover.lean#L108
+
+D28  W11  IMPORT  selected_shared_cover
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03RationalCheck.lean#L80
+
+D29  W08  L284    selected_reflection_of_sides
+Source: https://github.com/randogelist/attack-on-stokes/blob/fc9bee4781b744f9e11ff68ee235b296fe77b706/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrand.lean#L23
+
+D30  W12  L355    selected_model_h4_of_euler
+Source: https://github.com/randogelist/attack-on-stokes/blob/b488944bc3ced61f180c2c0287f80e287c5813ac/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandEstimates.lean#L35
+
+D31  W12  L356    selected_h4_of_euler
+Source: https://github.com/randogelist/attack-on-stokes/blob/b488944bc3ced61f180c2c0287f80e287c5813ac/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandEstimates.lean#L44
+
+D32  W11  IMPORT  ResidualModels
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Selected.lean#L21
+
+D33  W11  IMPORT  selected_motivic_readout
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Selected.lean#L36
+
+D34  W11  IMPORT  selected_motivic_reflection
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Selected.lean#L46
+
+D35  W11  IMPORT  selected_reflection_of_grids
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Selected.lean#L50
+
+D36  W11  IMPORT  selected_reflection_of_threshold
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Selected.lean#L55
+
+D37  W11  IMPORT  SignedOrders
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Orders.lean#L22
+
+D38  W11  IMPORT  detected
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Orders.lean#L61
+
+D39  W11  IMPORT  OrderCase
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Orders.lean#L102
+
+D40  W11  IMPORT  orderCase_of_match
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Orders.lean#L108
+
+D41  W11  IMPORT  OrderCase.outputs
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Orders.lean#L120
+
+D42  W11  IMPORT  selected_detection_of_orders
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Orders.lean#L133
+
+D43  W11  IMPORT  selected_reflection_of_orders
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Orders.lean#L143
+
+D44  W11  IMPORT  selected_shared_of_orders
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Orders.lean#L151
+
+D45  W04  IMPORT  residualImage
+Source: https://github.com/randogelist/attack-on-stokes/blob/94d15bd5d9272021d3f0f04fb0c37d22bd916ed3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Image.lean#L60
+
+D46  W04  L199    restrict_image
+Source: https://github.com/randogelist/attack-on-stokes/blob/94d15bd5d9272021d3f0f04fb0c37d22bd916ed3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Image.lean#L65
+
+D47  W04  IMPORT  ImageEstimate
+Source: https://github.com/randogelist/attack-on-stokes/blob/94d15bd5d9272021d3f0f04fb0c37d22bd916ed3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Image.lean#L75
+
+D48  W04  L213    sparseEnergy_iff_taylor
+Source: https://github.com/randogelist/attack-on-stokes/blob/94d15bd5d9272021d3f0f04fb0c37d22bd916ed3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Transfer.lean#L65
+
+D49  W04  L215    imageEstimate_of_representatives
+Source: https://github.com/randogelist/attack-on-stokes/blob/94d15bd5d9272021d3f0f04fb0c37d22bd916ed3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Transfer.lean#L84
+
+D50  W04  L216    imageEstimate_iff_radiusBounds
+Source: https://github.com/randogelist/attack-on-stokes/blob/94d15bd5d9272021d3f0f04fb0c37d22bd916ed3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Grand.lean#L21
+
+D51  W04  IMPORT  GrandImage
+Source: https://github.com/randogelist/attack-on-stokes/blob/94d15bd5d9272021d3f0f04fb0c37d22bd916ed3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Grand.lean#L33
+
+D52  W04  L217    GrandImage.of_range
+Source: https://github.com/randogelist/attack-on-stokes/blob/94d15bd5d9272021d3f0f04fb0c37d22bd916ed3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Grand.lean#L43
+
+D53  W04  L218    GrandImage.of_diskMatch
+Source: https://github.com/randogelist/attack-on-stokes/blob/94d15bd5d9272021d3f0f04fb0c37d22bd916ed3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Grand.lean#L63
+
+D54  W04  L219    GrandImage.no_right
+Source: https://github.com/randogelist/attack-on-stokes/blob/94d15bd5d9272021d3f0f04fb0c37d22bd916ed3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Grand.lean#L73
+
+D55  W04  L220    GrandImage.line
+Source: https://github.com/randogelist/attack-on-stokes/blob/94d15bd5d9272021d3f0f04fb0c37d22bd916ed3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Grand.lean#L82
+
+D56  W04  L222    selected_urh_with_grand_image
+Source: https://github.com/randogelist/attack-on-stokes/blob/94d15bd5d9272021d3f0f04fb0c37d22bd916ed3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Grand.lean#L96
+
+D57  W11  L331    selected_urh_shared_grand_image
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXCheck.lean#L31
+
+D58  W11  L340    selected_urh_shared_of_order_cases
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXCheck.lean#L56
+
+D59  W13  L423    selected_euler_orders
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeEulerCheck.lean#L81
+
+D60  W13  L371    selected_residual_place_cover
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckePlaceCheck.lean#L110
+
+D61  W13  L372    selected_place_orders
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckePlaceCheck.lean#L114
+
+D62  W13  IMPORT  NewtonImage
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeNewtonLift.lean#L39
+
+D63  W13  L387    selected_residual_newton_cover
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeNewtonCheck.lean#L45
+
+D64  W13  L389    selected_newton_orders
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeNewtonCheck.lean#L58
+
+D65  W13  IMPORT  selected_reduced_h2
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindSplit.lean#L61
+
+D66  W13  IMPORT  Moments
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindDisks.lean#L121
+
+D67  W13  IMPORT  selected_moment_h2
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindContour.lean#L77
+
+D68  W13  L424    selected_shared_of_moments
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindContour.lean#L107
+
+D69  W13  IMPORT  selected_literal
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03ConductorCheck.lean#L21
+
+D70  W13  IMPORT  selected_record
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03ConductorCheck.lean#L29
+
+D71  W13  L426    selected_orders_labels
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03ConductorCheck.lean#L72
+
+D72  W13  L425    selected_orders_literal
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03ConductorCheck.lean#L75
+
+D73  W13  IMPORT  selected_model_h4_of_growth
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandCounts.lean#L63
+
+D74  W13  IMPORT  selected_h4_of_growth
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandCounts.lean#L69
+
+D75  W13  L427    selected_root_of_growth
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandCounts.lean#L81
+
+D76  W13  IMPORT  ResidualRealizations
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Cauchy.lean#L99
+
+D77  W13  IMPORT  selected_readout_of_euler
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Cauchy.lean#L105
+
+D78  W13  L428    selected_root_of_euler
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05EulerCheck.lean#L21
+
+D79  W13  L429    selected_urh_iff_order_windows
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Orders.lean#L38
+
+D80  W13  IMPORT  sparseEnergy_iff_disk_nonzero
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06DiskEnergy.lean#L58
+
+D81  W13  IMPORT  energy_iff_product
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Products.lean#L25
+
+D82  W13  L398    squareRootError_of_readings
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Probes.lean#L133
+
+D83  W13  L399    squareRootError_of_conjugate
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Probes.lean#L140
+
+D84  W13  L408    CellMatch.span
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Cells.lean#L65
+
+D85  W13  IMPORT  CharacterSpan
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Character.lean#L46
+
+D86  W13  IMPORT  CharacterPair
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Character.lean#L60
+
+D87  W13  L404    CharacterPair.readings
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Character.lean#L65
+
+D88  W13  IMPORT  SampleCorrection
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Sample.lean#L33
+
+D89  W13  L414    mellinMatch_of_center
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Sample.lean#L65
+
+D90  W13  IMPORT  MellinMatch
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Mellin.lean#L87
+
+D91  W13  L412    MellinMatch.disk_nonzero
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Mellin.lean#L93
+
+D92  W13  L413    sparseEnergy_of_squareRootError
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Mellin.lean#L114
+
+D93  W13  IMPORT  ResidualProbes
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeImage.lean#L31
+
+D94  W13  L416    ResidualProbes.of_center
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeImage.lean#L37
+
+D95  W13  L417    ResidualProbes.of_characters
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeImage.lean#L45
+
+D96  W13  L418    ResidualProbes.estimate
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeImage.lean#L51
+
+D97  W13  L422    GrandImage.of_probes
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeImage.lean#L63
+
+D98  W13  L420    selected_urh_of_probes
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L32
+
+D99  W13  L421    selected_urh_of_character_probes
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L41
+
+D100  W13  L395    halfBound_of_probe
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Probes.lean#L68
+
+71.1 JOB BINDINGS
+
+Each source link identifies the requested module at the worker pin.
+The log links may require private scheduler access. The earlier FV
+job is included here with the request ID recorded in its FINISHED
+event. Individual occurrence links are under printed_declarations
+in the machine index. No new worker request was issued.
+
+FV  URHFiniteUniversal  dai-anchors-rigseven-03bf649f08-e01
+Source: https://github.com/randogelist/attack-on-stokes/blob/03bf649f087741aadc4bce109734a7a65c40f0dc/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHFiniteUniversal.lean
+Job: https://github.com/randogelist/test/actions/runs/50530739295/job/155916499748
+
+CV-01  URHMovingAnchor  dai-anchors-dirfive-6980501e37-e01
+Source: https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHMovingAnchor.lean
+Job: https://github.com/randogelist/test/actions/runs/50534149468/job/155927176478
+
+CV-02  URHGamma  dai-anchors-clfifth-363f9342db-e01
+Source: https://github.com/randogelist/attack-on-stokes/blob/363f9342dbaf525e3474895eec5c5d050a1ec0d9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHGamma.lean
+Job: https://github.com/randogelist/test/actions/runs/50537265077/job/155936932796
+
+CV-03  URHLogSpine  dai-anchors-logone-a5f58dce47-e01
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5f58dce47b7643a7fb1d97d200f413ae8094eca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHLogSpine.lean
+Job: https://github.com/randogelist/test/actions/runs/50543991168/job/155957991887
+
+W01  URHWXImage  dai-anchors-wximage-bc5a6f069a-e01
+Source: https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXImage.lean
+Job: https://github.com/randogelist/test/actions/runs/50548149513/job/155971026925
+
+W02  URHWXHeckeScope  dai-anchors-wxheckescope-02631ab4e3-e01
+Source: https://github.com/randogelist/attack-on-stokes/blob/02631ab4e3ab5d0080fbb299b4105eded507e218/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeScope.lean
+Job: https://github.com/randogelist/test/actions/runs/50551457973/job/155981348397
+
+W03  URHWX06Check  dai-anchors-wx06check-ebd1aeb698-e01
+Source: https://github.com/randogelist/attack-on-stokes/blob/ebd1aeb6989aa3caf5705fa77cee1a7af20530ef/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Check.lean
+Job: https://github.com/randogelist/test/actions/runs/50551756400/job/155982267640
+
+W04  URHWX06Check  dai-anchors-wx06check-94d15bd5d9-e01
+Source: https://github.com/randogelist/attack-on-stokes/blob/94d15bd5d9272021d3f0f04fb0c37d22bd916ed3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Check.lean
+Job: https://github.com/randogelist/test/actions/runs/50552109644/job/155983367291
+
+W05  URHWXHeckeScope  dai-anchors-wxheckescope-9611fa3588-e01
+Source: https://github.com/randogelist/attack-on-stokes/blob/9611fa3588d8876d808869d2a9caf09b18e77803/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeScope.lean
+Job: https://github.com/randogelist/test/actions/runs/50552703670/job/155985220723
+
+W06  URHWX03Check  dai-anchors-wx03check-94bebf100d-e01
+Source: https://github.com/randogelist/attack-on-stokes/blob/94bebf100db9d2258f034433e7055862cbbbb5d0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Check.lean
+Job: https://github.com/randogelist/test/actions/runs/50552969899/job/155986055576
+
+W07  URHWXHeckeLog  dai-anchors-wxheckelog-0c3db3382b-e01
+Source: https://github.com/randogelist/attack-on-stokes/blob/0c3db3382b411858fd8fd58506ba946e9115120c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeLog.lean
+Job: https://github.com/randogelist/test/actions/runs/50553066027/job/155986332930
+
+W08  URHWXGrand  dai-anchors-wxgrand-fc9bee4781-e01
+Source: https://github.com/randogelist/attack-on-stokes/blob/fc9bee4781b744f9e11ff68ee235b296fe77b706/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrand.lean
+Job: https://github.com/randogelist/test/actions/runs/50553581567/job/155987950872
+
+W09  URHWXDedekindScope  dai-anchors-wxdedekindscope-a5a48afa37-e01
+Source: https://github.com/randogelist/attack-on-stokes/blob/a5a48afa3730766705b2fa3999aecc829f8ded6a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindScope.lean
+Job: https://github.com/randogelist/test/actions/runs/50554145257/job/155989718909
+
+W10  URHWXCheck  dai-anchors-wxcheck-ea608b24f7-e01
+Source: https://github.com/randogelist/attack-on-stokes/blob/ea608b24f7f295b7d35d9df117e6f6d24b82af10/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXCheck.lean
+Job: https://github.com/randogelist/test/actions/runs/50554578784/job/155991068104
+
+W11  URHWXCheck  dai-anchors-wxcheck-a776f38708-e01
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXCheck.lean
+Job: https://github.com/randogelist/test/actions/runs/50556673431/job/155997603299
+
+W12  URHWXGrandEstimates  dai-anchors-wxgrandestimates-b488944bc3-e01
+Source: https://github.com/randogelist/attack-on-stokes/blob/b488944bc3ced61f180c2c0287f80e287c5813ac/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandEstimates.lean
+Job: https://github.com/randogelist/test/actions/runs/50558490022/job/156003396182
+
+W13  URHWXPreleanCheck  dai-anchors-wxprelean-46b0812e33-e01
+Source: https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean
+Job: https://github.com/randogelist/test/actions/runs/50562018634/job/156014584542
+
+The historical preindex retains its original source identity. The
+new machine index is its companion for the active R_IMAGE obligations.
+All 100 D entries and all 598 individual report locations were matched
+to their pinned source. A native work pass supports the indicated
+implication. It does not construct its selected hypotheses or give
+an independent final certification.
+
+Current register: Section 31. Active profile: R_IMAGE.
+Open suppliers: WX-I01, WX-I02, WX-I03, WX-I04, WX-I05, WX-I06, WX-I07.
 
 Remaining WX endpoints: 7
 
