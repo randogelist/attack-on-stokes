@@ -54,8 +54,8 @@ theorem factorization {s : ℂ} (hs : 1 < s.re) :
   -- different presentations of the unique rational algebra structure.
   have changeAlg {a b : Algebra ℚ F} (h : @IsGalois ℚ _ F _ a) : @IsGalois ℚ _ F _ b := by
     rwa [Subsingleton.elim b a]
-  have hF : IsGalois ℚ F := inferInstance
-  exact ht.unique (@Cyclotomic.grouped_euler F _ _ (changeAlg hF) s hs)
+  have hF := IsAbelianGalois.of_algHom F.val
+  exact ht.unique (@Cyclotomic.grouped_euler F _ _ (changeAlg hF.toIsGalois) s hs)
 
 def continuation : DedekindContinuation F where
   value := total (dual n K F.fixingSubgroup)

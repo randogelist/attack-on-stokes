@@ -42,8 +42,7 @@ theorem ResidualProbes.lower_of_even (h : ResidualProbes P I EvenTest) :
   intro d hd
   obtain ⟨M, h0, h1, hm, ht⟩ := h d hd
   have hz : centeredPrime S d M 0 = 0 := by
-    have empty : Finset.Icc 2 (0 : ℕ) = ∅ := Finset.Icc_eq_empty_of_lt (by norm_num)
-    simp [centeredPrime, empty, h0]
+    simp [centeredPrime, h0]
   exact ⟨M, h0, h1, hm, lower_of_halfBound (even_halfBound hz ht)⟩
 
 theorem ResidualProbes.lower_of_span (cx : AHVRPNT_UNCONDITIONAL)
