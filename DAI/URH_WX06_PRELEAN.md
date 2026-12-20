@@ -6,6 +6,8 @@ The [selected Grand task](URH_WX_TASKS/WX-06_Grand_Sparse_Bound.txt) remains ope
 
 **[Fixed-disk test and conditional URH equivalence](#7-a-fixed-disk-equivalence-from-the-local-euler-identity).** The second PreLean pass uses a separate cutoff sequence for each disk. It needs only the local Euler match for the Grand line criterion. Section 8 states the additional coverage and signed-order hypotheses for selected URH.
 
+**[Two scalar prime sums and the Grand image](URH_WX06_PROBES_PRELEAN.md).** Pass 3 uses integer increments of the centered prime sum. The two moving-width readings and a center identity suffice for the residual energy estimate. The guide separates the source-level argument from the continuous sampling estimates.
+
 ## 1. Statement
 
 Fix one object satisfying [WX-04 §1](URH_WX04_PRELEAN.md#1-object-and-readings). Write $c=5/2$, $B_j=c+2j$, $\sigma_j=3+2j$ and $H(z)=\Lambda(1/2+z)/\Lambda(3)$. Thus $H(c)=1$, its zeros lie in $|\Re z|\le1/2$, reflection preserves their multiplicities, and its growth exponent satisfies $1\le\theta<2$. The Euler logarithm coefficients obey $\sum_{n\ge2}|\ell_n|n^{-5/2}<\infty$. Keep the completion factor $G$ of WX-04, including the conductor term.

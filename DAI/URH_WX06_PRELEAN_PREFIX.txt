@@ -1,7 +1,7 @@
 URH   /   WX-06 and WX-I06   /   Grand PreLean prefix
 ======================================================
 
-Status    First target passed at 94d15bd5d9. Second target is PreLean only.
+Status    First target passed at 94d15bd5d9. Targets 2 and 3 are PreLean only.
           Both supplier tasks remain open.
 Scope     Revision 4 of DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, §§27–31
 Register  7a248894a0f8f9510a6cdbe0f7adc6efd41dff05
@@ -245,3 +245,53 @@ the strict upper strip bound and nonvanishing pole factor at the marks.
 The second target does not verify the full growing-cutoff limits, prove
 the signed or interval prime estimates, or discharge a supplier. Keep
 the native receipt above attached to URHWX06Check only.
+
+Third PreLean pass    Two fixed scalar prime readings
+-----------------------------------------------------
+
+Source only. No native build or axiom output for this target.
+Register revision 7, sections 44 and 52–54. See the paper argument in
+DAI/URH_WX06_PROBES_PRELEAN.md and the exact definitions in the sources.
+
+  +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX06ProbeCheck:leanArts
+
+The 13 new modules provide 21 type queries and 50 axiom queries across
+the sources, covering the 49 public theorems and GrandImage.of_probes.
+The imports also include earlier modules with their own queries.
+These are counts of source commands. Inspect explicit assumptions as
+well as the axiom output when this target goes through Worker 1.
+
+  URHWX06Abel          Moving width and ordinary prefix sums have
+                       equivalent subpower bounds.
+  URHWX06Weights       Positive tail, two-sided bounds and the odd sign.
+  URHWX06Undamp        Inverse partial summation and the half-power law.
+  URHWX06Variation     From eventual differences to total variation.
+  URHWX06Probes        Finite low-frequency replacement, reflected pair
+                       and conjugation of the entire centered error.
+  URHWX06Reciprocals   Polynomial bounds for both inverses and derivatives.
+  URHWX06LogVariation  The mean value estimate after changing variables.
+  URHWX06Character     Fixed compact tests, finite combinations and errors.
+  URHWX06Cells         Completion correction and summable cell majorant.
+  URHWX06Mellin        Shifted L-series, disk ODE and SparseEnergy.
+  URHWX06Sample        Recover the ODE germ from EulerCenter and the
+                       two identities in SampleCorrection.
+  URHWX06ProbeImage    Reuse the disk criterion and the radius conversion
+                       to construct the selected GrandImage.
+  URHWX06ProbeCheck    Replay the WX-04 sequences and the two URH routes.
+
+Begin with ResidualProbes P I TwoReadings. For each d in residualImage
+provide the same M for the center identity and both discrete bounds.
+A real centered error needs only the plus reading. In the complex case
+a plus reading on a conjugate works when the main term also conjugates.
+
+For the literal character variant use CellMatch.span, CharacterPair
+and ResidualProbes.of_characters. The joint theorem requires the sharp
+reconstruction hypothesis explicitly. The source does not call the
+project declaration ahvrpntUnconditional. Fourier identification,
+continuous cell estimates and the construction of the holomorphic
+sampling correction remain paper arguments.
+
+Use selected_grand_sparse_of_probes for h6, selected_urh_of_probes for
+downward providers and reflection, or selected_urh_of_character_probes
+for the concrete joint root. The selected model, right-zero transfers,
+continuation, arithmetic matches and remaining providers are open.
