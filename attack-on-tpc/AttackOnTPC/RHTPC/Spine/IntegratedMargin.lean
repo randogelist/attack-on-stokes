@@ -16,7 +16,7 @@ def IntegratedEstimate : Prop :=
       |integratedPsi n - (n : ℝ)^2 / 2| ≤ (n : ℝ) * Real.sqrt n / 16
 
 private theorem floor_scale {x y : ℝ} (hx : 4096 ≤ x)
-    (hy : 0 ≤ y) (hs : Real.sqrt x < y + 1) :
+    (_hy : 0 ≤ y) (hs : Real.sqrt x < y + 1) :
     x * Real.sqrt x * (27 / 64) ≤ y^3 := by
   have ht : 64 ≤ Real.sqrt x :=
     Real.le_sqrt_of_sq_le (by linarith only [hx])
