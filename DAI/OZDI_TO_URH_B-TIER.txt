@@ -1,0 +1,252 @@
+OZDI_TO_URH_B-TIER.txt
+======================
+
+Date: 20 December 2026 (Europe/Berlin)
+Branch: main
+Mode: B_TIER
+Target: OZDI_TO_URH
+Parent target: URH = UNIVERSAL_RH selectedUniversal
+Status: one terminal arithmetic WX in this scoped reduction
+Evidence: paper derivations and existing conditional/native receivers only;
+          no new Lean execution, worker result, final certification,
+          database admission, or publication of a theorem binary.
+
+0. SCOPE AND COUNTING RULE
+--------------------------
+
+This file tracks the proposed implication
+
+  OZDI -> URH(selectedUniversal).
+
+The target family and its marked-zero predicate are fixed. No enlarged
+family containing a kernelFamily is substituted for selectedUniversal.
+
+This child register isolates the terminal arithmetic admission problem
+after the analytic, spectral and family-assembly receivers have been
+selected. Its active leaf count is one:
+
+  WX-01  OZDI_TO_UNIFORM_ARITHMETIC_ZERO_TRANSFER.
+
+Important scope distinction:
+The parent URH_CONDITIONAL_CLOSURE_B-TIER.txt retains seven open
+R_IMAGE supplier records WX-I01..WX-I07. This child file does not
+reclassify or close those records. It records the user's proposed
+mathematical reduction to one terminal arithmetic endpoint; the
+parent's actual-family supplier obligations remain separately visible
+until their contracts are supplied.
+
+1. DEFINITIONS
+--------------
+
+OZDI:
+  Algebraic independence over Q of
+    Z_(k,m) = zeta^(m)(2k+3),  k,m >= 0.
+
+PFA:
+  The canonical P-functional admission endpoint, with the recorded
+  structural identity
+    OZDI <-> PFA.
+
+OZI:
+  forall k >= 1, zeta(2k+1) is irrational.
+  OZDI -> OZI by coordinate specialization.
+
+URH:
+  forall L in selectedUniversal, forall marked nontrivial zeros rho,
+    L(rho)=0 -> Re(rho)=1/2.
+
+2. TEN-STEP SPINE
+-----------------
+
+S01  OZDI -> OZI.
+     A rational odd-zeta value gives a nonzero rational polynomial
+     relation in one zeroth-derivative coordinate.
+     Status: BX, elementary specialization.
+
+S02  OZDI <-> PFA.
+     Use the existing structural P-admission receiver.
+     Status: BX, existing identity; no new proof claimed here.
+
+S03  PFA -> ordinary all-natural resolvent.
+     For finite polynomial P, put
+       g_(k,m) = (partial_(k,m) P)(Z),
+       b_P(n-1) = sum_(k,m) g_(k,m)(-log n)^m/n^(2k+3),
+       H_P(z) = sum_(n>=1) b_P(n-1)/(1-z/n^2).
+     The SOLOBOLO Gram-tail identity gives
+       H_P(z) = sum_(k,m) g_(k,m) partial_s^m K_s(z)|_(s=2k+3),
+       K_s(z) = sum_(n>=1) n^(-s)/(1-z/n^2).
+     Status: BX, paper identity in PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt §46.
+
+S04  Compact atomic moment recovery.
+     Define mu_P = sum_(n>=1)b_P(n-1) delta_(1/n^2).
+     Then
+       H_P(z)=integral (1-zx)^(-1) dmu_P(x),
+       F_P(2j)=integral x^j dmu_P(x).
+     Polynomial density on [0,1] and distinct atoms give
+       all moments zero -> mu_P=0 -> every b_P(n-1)=0.
+     The measure is generally complex; no positivity/Herglotz claim
+     is available.
+     Status: BX, paper derivation in PNT-DAI dossier §41.
+
+S05  Finite positive-shift detector.
+     For finite support I and evaluated gradient g_P, define
+       D_P(a)=sum_(k,m in I) g_(k,m) zeta^(m)(2k+2a+3), a>=1.
+     Tail shift-orbit totality gives
+       span_C{(zeta^(m_i)(2k_i+2a+3))_i : a>=1}=C^I.
+     Hence finitely many shifts form an invertible evaluation matrix.
+     If those selected D_P(a) vanish, then g_P=0.
+     Status: BX, paper derivation in PNT-DAI dossier §§52-54.
+     Caveat: invertibility does not itself prove the selected responses vanish.
+
+S06  BKQRH scalar arithmetic calibration.
+     The intrinsic residue rho_B and distinguished disk zero s_B give
+       delta_B = tanh^2((Re(s_B)-1/2)log 2),
+       delta_B=0 <-> rho_B=0 <-> OZI.
+     Status: BX, paper derivation in URH_TO_BKQRH_B-TIER-v1.1.
+     Scope: detects OZI, not arbitrary differential polynomial relations.
+
+S07  Arithmetic zero-transfer target.
+     The selected arithmetic representations must yield an all-field
+     prime statistic or the equivalent class-field close-pair condition.
+     Status: WX-01. Exact contract below.
+
+S08  Arithmetic criterion -> field zero confinement.
+     The radial-prime-pair dossier proves, for each fixed class-field pair,
+       (Z) <-> C_m<=0 for arbitrarily large m,
+     and proves
+       WX-RP01 <-> PRD.
+     PRD plus the principal Riemann line law gives
+       ALL_FIELD_DEDEKIND_RH.
+     Status: BX conditional paper reductions; arithmetic sign itself open.
+
+S09  Complete the selected-family assembly.
+     The existing URH receivers combine the Grand, Hecke, Dedekind,
+     finite-Hecke and motivic sector conclusions.
+     Status: BX conditional composition/native work-pass at its recorded
+     source pins; actual selected suppliers remain in the parent register.
+
+S10  Compose OZDI -> URH.
+     Requires S07 and the actual supplier obligations of the parent URH
+     register. No unconditional closure is claimed.
+     Status: parent theorem open.
+
+3. THE SINGLE TERMINAL ARITHMETIC WX
+------------------------------------
+
+WX-01  OZDI_TO_UNIFORM_ARITHMETIC_ZERO_TRANSFER
+
+Goal:
+  Derive from OZDI/PFA identities, without assuming the relevant
+  zero-confinement conclusion, an arithmetic estimate sufficient for
+  the field and selected-family receivers.
+
+Two established arithmetic receiver formulations are available.
+
+(A) Polynomial root-count formulation.
+
+For monic irreducible f in Z[X], let
+  r_f(p) = number of distinct roots of f modulo p,
+  D_f = |disc f| (set D_f=1 in degree one),
+  W_f = deg(f)(1+log D_f).
+
+With the Laguerre rows D_n(f) and the finite polynomial maximum M_N
+defined in AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt §§89,124,
+the parent paper equivalence is
+  PRD <-> liminf_j log(1+M_(N_j))/N_j = 0
+for every prescribed increasing unbounded sequence N_j.
+Together with the principal line law, PRD yields all-field Dedekind
+zero confinement.
+
+(B) Relative class-field prime-pair formulation.
+
+Fix a prime ell and a totally imaginary number field T containing mu_ell.
+Let A=Cl(T), A^ell={a^ell:a in A}, h_T=|A/A^ell|, and for rational primes p
+  r_T(p) = number of integral ideals of T of norm p,
+  r_0(p) = number of those ideals whose class lies in A^ell,
+  c(p) = h_T r_0(p)-r_T(p).
+
+For N=2^m, Y=log N, k=floor(m^(1/3)), delta=2^(-k), r=1+delta,
+define for p<=q
+  K_m(p,q)=delta^(-1)
+    [1/max(N,q/r)-1/min(N^2,p)]_+,
+and
+  C_m=sum_(p<q)c(p)c(q)K_m(p,q).
+
+The exact open sign is
+  for every T, ell and m0>=1, exists m>=m0 with C_m<=0.
+This is WX-RP01 in AHVRPNT_RADIAL_PRIME_PAIR_B-TIER.txt §111.
+The fixed-pair paper theorem proves
+  (Z) <-> C_m<=0 for arbitrarily large m,
+and the all-pair reduction gives
+  WX-RP01 <-> PRD.
+
+These are two receiver presentations of the arithmetic frontier.
+Do not claim their pointwise statistics are identical. The parent
+derivations establish their links to PRD under their stated inputs.
+
+4. REQUIRED NEW BRIDGE FROM P-ADMISSION
+---------------------------------------
+
+The shared PFA data are the evaluated gradients g_(k,m) and coefficients
+b_P(n-1). The radial class-field coefficients c(p), by contrast, are
+relative ideal-class/Frobenius counts. The polynomial root-count rows
+r_f(p)-1 are also field-specific splitting data.
+
+No identity currently in the inspected sources identifies
+  b_P(p-1), Lambda(p)b_P(p-1),
+  r_f(p)-1, or c(p)
+as the same coefficient sequence.
+
+Therefore the required new theorem must be an explicit arithmetic
+transport, not an informal identification of the resolvents.
+
+Candidate contract:
+  OZDI/PFA data
+    -> a uniform finite-prime comparison for every required field row
+    -> PRD (or WX-RP01)
+    -> all-field Dedekind zero confinement.
+
+A valid proof must specify:
+  (i) the map from a finite P-gradient to the field/prime row;
+  (ii) exact normalization, including prime powers and ramified primes;
+  (iii) the error term uniform in the polynomial/field height range;
+  (iv) the quantifier order in N, f, T and ell;
+  (v) a bound strong enough for the normalized maximum or close-pair sign;
+  (vi) no use of the target zero-free statement in proving the bound.
+
+5. NON-CIRCULARITY FIREWALL
+---------------------------
+
+The following do not close WX-01:
+  - OZDI -> OZI alone;
+  - the BKQRH scalar residue, which only detects OZI;
+  - PFA's formal resolvent identity alone;
+  - compact moment determinacy alone;
+  - finite-shift matrix invertibility without vanishing responses;
+  - positivity of a Gram norm, which gives the lower bound
+    C_m >= -D_m/2, not the required upper/sign alternative;
+  - ordinary principal PNT or a fixed-character estimate alone;
+  - AHVR fixed-test weak convergence without relation-sensitive transfer;
+  - replacing the all-field prime row by the rational-field row.
+
+6. SIGNAL AND STATUS
+--------------------
+
+[!!] Structural reduction: the arithmetic obstruction has exact finite
+     prime formulations. The root-count statistic is a finite maximum
+     over bounded monic irreducible polynomials; the radial alternative
+     is a rational-prime close-pair sign test. Both avoid searching
+     directly for unknown zeros.
+
+No !!!! or !!! signal is justified. No proof of WX-01 has been found.
+No Lean execution, submission, work pass, final certification, database
+admission or publication of a theorem binary is claimed.
+
+Child-target active count:
+  WX-01: OZDI_TO_UNIFORM_ARITHMETIC_ZERO_TRANSFER.
+
+Parent-target qualification:
+  URH_CONDITIONAL_CLOSURE_B-TIER.txt retains seven open R_IMAGE suppliers
+  WX-I01..WX-I07. This child register does not close or renumber them.
+
+Remaining WX endpoints: 1
