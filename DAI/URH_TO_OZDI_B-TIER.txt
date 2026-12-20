@@ -1,0 +1,472 @@
+TARGET: URH_TO_OZDI
+PARENT: DAI / URH_CONDITIONAL_CLOSURE
+FOLDER: DAI/
+FILE: DAI/URH_TO_OZDI_B-TIER.txt
+BRANCH: main
+MODE: B_TIER
+SCOPE: UNIVERSAL_RH -> CLASSICAL_RH -> P-FUNCTIONAL ANNIHILATION -> OZDI
+STATUS: B-TIER OPEN; DOWNSTREAM STRUCTURAL RECEIVER HAS HISTORICAL NATIVE WORK PASS
+SIGNAL: !! — exact reduction to one relation-sensitive analytical admission
+EVIDENCE: NO NEW LEAN EXECUTION, KERNEL AUDIT, OR CERTIFICATION
+
+================================================================================
+1. TARGET AND EXACT STATEMENT
+================================================================================
+
+The target is the one-way implication
+
+  URH_TO_OZDI:
+    UNIVERSAL_RH selectedUniversal -> OZDI.Statement.
+
+Here
+
+  selectedUniversal
+    := canonicalDownwardFamily literalDirichletFamily selectedFamilies,
+
+and OZDI.Statement is algebraic independence over Q of the numerical
+differential-zeta family
+
+  Z_(k,m) := iteratedDeriv m riemannZeta (2*k+3),
+  k,m in N.
+
+This target does NOT assert OZDI -> URH, and does NOT assert
+URH <-> OZDI. The reverse implication is a separate open problem.
+
+The preferred route is
+
+  UNIVERSAL_RH selectedUniversal
+       -> CLASSICAL_RH
+       -> FunctionalAnnihilation
+       -> OZDI.Statement.
+
+The route uses the P-functional as the exact intermediate receiver.
+It does not require the full RH-Hecke duo as a dependency.
+
+================================================================================
+2. SOURCE-ANCHORED OBJECTS AND DEFINITIONS
+================================================================================
+
+2.1 Selected universal family
+
+The source definition is in
+
+  The_end_of_rh/UniversalRH/AxiomaticContext.lean
+
+with
+
+  selectedFamilies := { RHAX00_FAMILY_DATA with
+    dedekind := literalDedekindFamily }
+
+  selectedUniversal :=
+    canonicalDownwardFamily literalDirichletFamily selectedFamilies.
+
+The canonical family construction is in
+
+  The_end_of_rh/UniversalRH/CanonicalFamily.lean.
+
+Its tagged sectors include:
+  original;
+  grand;
+  generalHecke;
+  representedDedekind;
+  literalDedekind;
+  finiteHecke;
+  dirichlet;
+  motivic.
+
+In particular, canonicalDirichletCover supplies the literal primitive
+Dirichlet family as a covered subfamily of selectedUniversal.
+
+2.2 Classical RH extraction
+
+The literal Dirichlet RH endpoint is the downward restriction of
+universal zero-location to literalDirichletFamily. The project source
+records the exact implication
+
+  DIRICHLET_TO_RIEMANN :
+    DIRICHLET_GRH -> CLASSICAL_RH
+
+in
+
+  The_end_of_rh/RiemannHypothesis/FromDirichlet.lean.
+
+Thus the first bridge is:
+
+  UNIVERSAL_RH selectedUniversal
+    -> DIRICHLET_GRH
+    -> CLASSICAL_RH.
+
+The trivial-character/conductor-one specialization is the Riemann
+zeta function. No Hecke remainder identification is needed for this
+restriction.
+
+2.3 Numerical relation and P-functional
+
+Let J=N x N, Poly=Q[X_j : j in J] with finite support, and let
+
+  evalP(P) = P((Z_(k,m))_(k,m)).
+
+Define
+
+  Relation(P) := evalP(P)=0,
+
+  a_(k,m)(P) := evalP(partial P / partial X_(k,m)),
+
+  b_P(n) :=
+    sum_(k,m) in supp(P)
+      a_(k,m)(P) * (-log(n+1))^m / (n+1)^(2*k+3),
+
+and
+
+  H_P(z) :=
+    sum_(n>=0) b_P(n)/(1-z/(n+1)^2).
+
+The canonical P-functional is owned by
+
+  BKQRH_OZI/CX_01_OZDI/Spine/S03_LocalFunctional.lean.
+
+Its annihilation endpoint is
+
+  FunctionalAnnihilation :=
+    forall P, Relation(P) -> forall z, PFunctional(P,z)=0,
+
+from
+
+  BKQRH_OZI/CX_01_OZDI/Spine/R05_FunctionalAnnihilation.lean.
+
+2.4 Structural receiver
+
+The exact structural statement is
+
+  OZDI.Statement <-> FunctionalAnnihilation.
+
+The downstream proof is recorded in
+
+  Irrationality-operator/FDSN_OZDI_TRANSFER/
+    Spine/ON_PAPER_EQUIVALENCE_DERIVATION.md
+
+and
+
+  Irrationality-operator/FDSN_OZDI_TRANSFER/
+    FDSN_OZDI_TRANSFER_B-TIER.txt.
+
+It uses finite-support polynomial descent, a nonzero evaluated
+gradient for a minimal relation, natural-index coefficient
+separation, coefficient l1 summability, and square-pole boundary
+recovery.
+
+The structural PreLean receiver has a historical native work pass:
+  request: ozdi-prelean-e01-20261218-a3
+  worker: leaner-e-01
+  source: 82b99157e1c716a4b22440a952f9e3853cae524c
+  package: BKQRH_OZI
+  target: +FDSN_OZDI_TRANSFER.PreLean.AdmissionCheck:leanArts
+  run: 50206105782
+  job: 154838983672
+  Lean: 4.33.0
+  reported build exit: 0
+  reported axiom list for the structural equivalence:
+    propext, Classical.choice, Quot.sound.
+
+This receipt applies only to its exact historical source revision and
+target. Later source additions are not covered by it. It is a native
+work pass, not final certification or a proof of RH_TO_PFA.
+
+================================================================================
+3. DERIVATION OF THE TWO CLOSED COMPOSITIONS
+================================================================================
+
+3.1 URH -> classical RH
+
+Let U=selectedUniversal. By construction, literalDirichletFamily is
+covered by U:
+
+  canonicalDirichletCover literalDirichletFamily selectedFamilies.
+
+Restricting UNIVERSAL_RH U along this zero-preserving cover gives the
+literal Dirichlet zero law. The project endpoint
+
+  DIRICHLET_TO_RIEMANN
+
+then specializes the trivial character and yields CLASSICAL_RH.
+
+This is a restriction argument. It does not use:
+  O01 tower completion;
+  O02 split-prime estimates;
+  O03 Grand residual products;
+  O04 general Hecke remainder;
+  O05 finite-Hecke remainder;
+  O06 motivic products.
+
+Those objects are needed to construct URH from other inputs, but are
+not needed once URH itself is supplied as the hypothesis.
+
+3.2 PFA -> OZDI
+
+Assume FunctionalAnnihilation and suppose OZDI fails. Choose a
+nonzero polynomial relation P of minimal total degree.
+
+In characteristic zero, at least one evaluated partial derivative
+a_i(P) is nonzero. Otherwise a nonzero formal partial derivative
+would give a lower-degree nonzero relation.
+
+The finite coefficient-separation argument supplies N with
+
+  b_P(N) != 0.
+
+The finite coefficient sum is absolutely summable because, for x>=1,
+
+  (log x)^m <= m! x,
+
+and each row is bounded by a constant times x^(-2).
+
+For the P-functional, isolating the N-th square pole gives
+
+  lim_(y down 0) y H_P((N+1)^2+i*y)
+    = i*(N+1)^2*b_P(N).
+
+FunctionalAnnihilation makes the left side zero. Hence b_P(N)=0,
+contradiction. Therefore OZDI holds.
+
+This is the existing structural receiver. No RH premise is needed
+for this downstream composition.
+
+================================================================================
+4. THE SINGLE ACTIVE ANALYTICAL BRIDGE
+================================================================================
+
+The only remaining mathematical implication on this route is
+
+  RH_TO_PFA:
+    CLASSICAL_RH -> FunctionalAnnihilation.
+
+Expanded:
+
+  for every finite polynomial P,
+  if P((zeta^(m)(2k+3))_(k,m))=0,
+  then for every z in C,
+
+    H_P(z)=0.
+
+This is relation-sensitive. It is not the ordinary RH prime-counting
+error term, not a generic zero-density estimate, and not merely
+analytic continuation of zeta or xi.
+
+The exact square-boundary formula shows why a generic boundedness
+estimate is insufficient: if H_P has the required scaled boundary
+vanishing at every positive integer square, then every b_P(N)
+vanishes. The coefficient-separation argument then eliminates the
+minimal relation and proves OZDI.
+
+Consequently, a proof of RH_TO_PFA is already strong enough to prove
+OZDI. PFA is a useful exact receiver, but it is not a weaker
+independent conjecture that makes the central difficulty disappear.
+
+ACTIVE WX-01:
+  RH_TO_PFA_RELATION_SENSITIVE_ANNIHILATION
+
+Statement:
+  CLASSICAL_RH -> FunctionalAnnihilation.
+
+Required content:
+  derive the annihilation from RH and the actual numerical relation
+  P(Z)=0, without assuming vanishing of the evaluated gradient,
+  b_P(N), or H_P.
+
+================================================================================
+5. COMPLETED-ZETA / RESOLVENT INVESTIGATION
+================================================================================
+
+The natural analytic donor is the completed zeta function
+
+  xi(s)=1/2*s*(s-1)*pi^(-s/2)*Gamma(s/2)*zeta(s).
+
+Under RH, its nontrivial zeros rho lie on Re(rho)=1/2. Its
+logarithmic derivative has a Hadamard resolvent representation, with
+the usual convergence convention:
+
+  xi'(s)/xi(s)
+    = B + sum_rho (1/(s-rho) + 1/rho).
+
+Higher derivatives give zero-resolvent moments:
+
+  (xi'/xi)^(r)(s)
+    = (-1)^r*r!*sum_rho (s-rho)^(-r-1).
+
+The P-functional also has a square-pole resolvent form:
+
+  H_P(z)=sum_n b_P(n)/(1-z/(n+1)^2).
+
+Inside |z|<1, geometric expansion and absolute convergence give the
+coefficient identity
+
+  [z^r] H_P(z)
+    = sum_(k,m) a_(k,m)(P) * zeta^(m)(2*k+2*r+3).
+
+This identity is a useful exact bridge from the P-functional to
+translated differential-zeta rows.
+
+However, the Hadamard zero-resolvent is not yet identified with this
+arithmetic square-pole resolvent. RH supplies zero locations; it does
+not by itself supply the required coefficient identity or imply that
+a relation at the base coordinates annihilates every translated
+gradient pairing.
+
+Therefore the completed-zeta route is a candidate derivation of
+WX-01, not a closed proof.
+
+The required bridge must explicitly establish one of:
+  (a) a relation-transport identity from P(Z)=0 to all translated
+      gradient pairings;
+  (b) an exact transform/intertwiner from the xi zero-resolvent to
+      H_P with the required zero identity;
+  (c) another relation-sensitive analytic identity implying H_P=0.
+
+A mere comparison of zero locations, a formal differentiation of the
+functional equation, or an unproved exchange of the zero sum and the
+P-gradient sum is insufficient.
+
+================================================================================
+6. DEPENDENCY GRAPH
+================================================================================
+
+  UNIVERSAL_RH selectedUniversal
+       |
+       | canonicalDirichletCover + restrictRH
+       v
+  DIRICHLET_GRH literalDirichletFamily
+       |
+       | DIRICHLET_TO_RIEMANN
+       v
+  CLASSICAL_RH
+       |
+       | WX-01: RH_TO_PFA
+       v
+  FunctionalAnnihilation
+       |
+       | historical structural receiver
+       v
+  OZDI.Statement
+
+Closed/source-backed interfaces:
+  - selectedUniversal contains the literal Dirichlet tagged family;
+  - universal zero law restricts to covered subfamilies;
+  - literal Dirichlet RH implies classical RH;
+  - FunctionalAnnihilation -> OZDI has a structural derivation and
+    historical native work-pass evidence.
+
+Open:
+  - CLASSICAL_RH -> FunctionalAnnihilation.
+
+No Hecke, Grand, motivic or AHVRPNT hypothesis is required as an
+additional input after URH has been assumed. Such packages remain
+possible analytic providers for WX-01, not mandatory dependencies.
+
+================================================================================
+7. RELATION TO THE RH-HECKE DUO
+================================================================================
+
+The RH-Hecke duo remains the preferred constructive route for
+assembling URH from arithmetic realizations. It is not necessary to
+re-enter that construction to use URH as a hypothesis.
+
+The Hecke/GP4D/AHVRPNT material may help prove WX-01 if it yields the
+P-gradient Mangoldt moment identity and the relation-sensitive
+annihilation. The existing PNT-DAI receiver records the needed
+moment-reconstruction and Dirichlet-coefficient steps, but explicitly
+leaves the admission theorem open.
+
+Do not silently identify:
+  - generic FDSN arithmetic independence;
+  - numerical OZDI;
+  - P-functional annihilation;
+  - AHVRPNT fixed-test weak convergence;
+  - relation-sensitive PNT-DAI moment annihilation.
+
+Each has a distinct domain and exact interface.
+
+================================================================================
+8. NON-GOALS AND SCOPE GUARDS
+================================================================================
+
+This target does not claim:
+  - OZDI -> URH;
+  - URH <-> OZDI;
+  - classical RH -> OZDI without WX-01;
+  - classical RH alone supplies arbitrary prime-phase cancellation;
+  - AHVRPNT weak convergence automatically gives PFA;
+  - Hecke zero-location alone identifies the P-gradient coefficients;
+  - a historical native work pass certifies the current source tree.
+
+The reverse implication OZDI -> URH remains a separate target. Existing
+research records warn that numerical differential-zeta independence
+does not by itself identify all selected Hecke, Dedekind, Grand and
+motivic zero sets.
+
+================================================================================
+9. EVIDENCE AND STATUS
+================================================================================
+
+Mathematical:
+  URH -> classical RH:
+    source-level restriction through the literal Dirichlet tag and
+    the existing Dirichlet-to-Riemann endpoint.
+
+  PFA -> OZDI:
+    on-paper structural derivation, with a historical native work pass
+    for the exact PreLean structural receiver at the recorded commit.
+
+  RH -> PFA:
+    OPEN WX-01. No derivation or native result is claimed.
+
+Formal:
+  no new Lean module prepared in this target;
+  no Lean/Lake/kernel execution;
+  no worker request;
+  no new CI result;
+  no axiom audit for a new combined theorem.
+
+Repository evidence read at initialization:
+  consumer repository: randogelist/attack-on-stokes
+  branch: main
+  source head: bf2f57b3b43dde47cbd0331cc17904c9ff332669
+  consumer CI contract: CI_WORKFLOW.md
+  scheduler: randogelist/test, branch main
+  observed provider pin:
+    randogelist/workflows-paradise@
+    286f544daf68c3dbb0aba5f3493f105d92157d78
+  provider state: WSL_LEANER_TARGET_SPECIFICATION
+  provider runtime: NOT IMPLEMENTED / NOT VERIFIED
+  provider NOTE-0051: ACTIVE
+  execution route: native Debian WSL2 Leaner on E:
+  assistant-local Lean/Lake/kernel audits: FORBIDDEN
+  GitHub-hosted Lean: FORBIDDEN
+  polling: FORBIDDEN
+  no fallback route.
+
+The provider pin is observed, not adopted or changed. No Lean execution
+was authorized or initiated by this B-Tier derivation.
+
+================================================================================
+10. ACTIVE WX REGISTER
+================================================================================
+
+WX-01  RH_TO_PFA_RELATION_SENSITIVE_ANNIHILATION
+  Prove CLASSICAL_RH -> FunctionalAnnihilation for the actual
+  differential-zeta numerical evaluation map.
+
+  Candidate subroutes:
+    - completed-zeta Hadamard resolvent;
+    - exact translated-jet coefficient identity;
+    - Hecke/Mangoldt P-gradient moment reconstruction;
+    - AHVRPNT test-function transform with an explicit P-dependent
+      boundary/intertwining estimate.
+
+  The candidate subroutes are not additional WX endpoints until
+  one is selected and its obligations are split in a revised register.
+
+No other WX is counted in this target. The reverse implication
+OZDI -> URH is explicitly outside its scope.
+
+Remaining WX endpoints: 1
+
