@@ -119,8 +119,12 @@ def dedekind (D : DedekindContinuation K) (Q : Finset (Place K)) : PlaceStandard
     apply Eventually.frequently
     refine eventually_nhdsWithin_of_forall fun r hr => ?_
     have hs : 1 < (r : ℂ).re := one_lt_two.trans (show 2 < r from hr)
-    rw [D.euler_agreement r hs]
-    simpa [twistedFactor, localFactor] using trivial_euler Q hs
+    change HasProd (twistedFactor Q (fun _ => 1) r) (D.value r * correction Q r)
+    have hfac : twistedFactor Q (fun _ => 1) r = localFactor Q r := by
+      funext v
+      simp [twistedFactor, localFactor]
+    rw [D.euler_agreement r hs, hfac]
+    exact trivial_euler Q hs
 
 end PlaceStandard
 

@@ -94,7 +94,8 @@ theorem coeff_square (a : Place K → ℂ) {p : ℕ} (hp : p.Prime) :
   · rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun v _ => ?_
     change 2 * (a v ^ 2 / (((1 : ℕ) : ℂ) + 1)) = a v ^ 2
-    norm_num <;> ring
+    norm_num
+    ring
 
 #print axioms coeff_prime
 #print axioms coeff_square

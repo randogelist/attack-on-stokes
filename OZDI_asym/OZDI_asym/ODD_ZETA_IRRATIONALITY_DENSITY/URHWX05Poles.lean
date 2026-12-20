@@ -122,19 +122,24 @@ theorem jump_local (hj : A.GeometricJets) {t : ℝ} (ht : |t| ≤ (N : ℝ) + 1)
   refine h.congr' (Eventually.of_forall fun p => ?_)
   exact sub_sub_sub_cancel_right _ _ _
 
+private theorem uniform_of_local {K : Set ℝ} (hK : IsCompact K) (f : ℕ × ℝ → ℝ)
+    (hf : ∀ t ∈ K, Tendsto f (nearHeight t) (𝓝 0)) {ε : ℝ} (he : 0 < ε) :
+    ∀ᶠ X in atTop, ∀ v ∈ K, |f (X, v)| < ε := by
+  have h : ∀ᶠ p in atTop ×ˢ 𝓝ˢ K, |f p| < ε := by
+    rw [Filter.eventually_iff]
+    apply hK.mem_prod_nhdsSet_of_forall
+    intro t ht
+    rw [← Filter.eventually_iff]
+    simpa only [Real.dist_eq, sub_zero] using Metric.tendsto_nhds.mp (hf t ht) ε he
+  exact h.curry.mono fun _ hx v hv => hx.self_of_nhdsSet v hv
+
 theorem jump_uniform (hj : A.GeometricJets) (N : ℕ) (ε : ℝ) (he : 0 < ε) :
     ∀ᶠ X in atTop, ∀ v : ℝ, |v| ≤ (N : ℝ) + 1 →
       |A.data.jump X v - poleSum H m N X v| < ε := by
-  let K := Set.Icc (-((N : ℝ) + 1)) ((N : ℝ) + 1)
-  have hK : IsCompact K := isCompact_Icc
-  have h : ∀ᶠ p : ℕ × ℝ in atTop ×ˢ 𝓝ˢ K,
-      |A.data.jump p.1 p.2 - poleSum H m N p.1 p.2| < ε := by
-    apply hK.mem_prod_nhdsSet_of_forall
-    intro t ht
-    have hh := A.jump_local hj (N := N) (t := t) (abs_le.mpr ht)
-    change ∀ᶠ p in nearHeight t, |A.data.jump p.1 p.2 - poleSum H m N p.1 p.2| < ε
-    simpa only [Real.dist_eq, sub_zero] using Metric.tendsto_nhds.mp hh ε he
-  exact h.curry.mono fun _ hx v hv => hx.self_of_nhdsSet v (abs_le.mp hv)
+  have h := uniform_of_local (K := Set.Icc (-((N : ℝ) + 1)) ((N : ℝ) + 1)) isCompact_Icc
+    (fun p => A.data.jump p.1 p.2 - poleSum H m N p.1 p.2)
+    (fun t ht => A.jump_local hj (N := N) (t := t) (abs_le.mpr ht)) he
+  exact h.mono fun _ hx v hv => hx v (abs_le.mp hv)
 
 end EulerMatch
 

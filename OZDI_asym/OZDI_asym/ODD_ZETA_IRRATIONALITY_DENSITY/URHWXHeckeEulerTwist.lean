@@ -74,7 +74,8 @@ theorem coeff_power {p m : ℕ} (hp : p.Prime) (hm : 0 < m) :
   have hcast : ((p ^ m : ℕ) : ZMod T.modulus) = (p : ZMod T.modulus) ^ m := Nat.cast_pow p m
   have hchar : T.character (p ^ m : ℕ) = T.character p ^ m :=
     (congrArg T.character hcast).trans (map_pow T.character (p : ZMod T.modulus) m)
-  rw [hchar]
+  exact congrArg (fun z : ℂ => z / ((p : ℂ) ^ ((T.shift : ℂ) * Complex.I)) ^ m / (m : ℂ))
+    hchar
 
 theorem coeff_bound {n : ℕ} (hn : n ≠ 0) : ‖T.logCoeff n‖ ≤ 1 := by
   rcases (Nat.one_le_iff_ne_zero.mpr hn).eq_or_lt with he | h

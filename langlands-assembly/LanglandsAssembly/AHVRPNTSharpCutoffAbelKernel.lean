@@ -299,7 +299,8 @@ theorem MOVING_ABEL_CONTROL_OF_DISCRETE_READOUT {q : ℕ}
     have hC : 0 ≤ C := add_nonneg (localL1_nonneg' _ _) hD
     have hp : ∀ m : ℕ, m ≤ N + 1 → u m / ((m : ℝ) + 1) ^ ε ≤ M := by
       intro m hm
-      simpa only [u, scaledBoundaryNorm, Nat.cast_add, Nat.cast_one] using hprefix m hm
+      simpa only [u, scaledBoundaryNorm, Real.rpow_eq_pow, Nat.cast_add, Nat.cast_one]
+        using hprefix m hm
     have hb := SCALED_PREFIX_BOUND_OF_DISCRETE_ABEL
       (width (N + 1)) ε ha hlt N u C M hC hM hp (hread N hN)
     have hk : abelCoefficient (width (N + 1)) ε * M ≤ M / 3 := by
@@ -307,7 +308,8 @@ theorem MOVING_ABEL_CONTROL_OF_DISCRETE_READOUT {q : ℕ}
         _ ≤ (1 / 3 : ℝ) * M := mul_le_mul_of_nonneg_right hcoef hM
         _ = _ := by ring
     have hh := hb.trans (add_le_add le_rfl hk)
-    simpa only [u, C, scaledBoundaryNorm, Nat.cast_add, Nat.cast_one, Nat.cast_succ, one_mul] using hh
+    simpa only [u, C, scaledBoundaryNorm, Real.rpow_eq_pow, Nat.cast_add, Nat.cast_one,
+      Nat.cast_succ, one_mul] using hh
 
 theorem SUBPOLYNOMIAL_CANCELLATION_OF_DISCRETE_READOUT {q : ℕ}
     (χ : DirichletCharacter ℂ q) (P : DiscreteAbelNormReadout χ)

@@ -72,8 +72,8 @@ def field (a : Label) : LiteralDedekindValue :=
 
 theorem separate {a b : Label}
     (h : ∀ s, InCriticalStrip s → (S.field a).val s = (S.field b).val s) : a = b := by
-  letI : NeZero (S.level a) := S.nz a
-  letI : NeZero (S.level b) := S.nz b
+  let _ : NeZero (S.level a) := S.nz a
+  let _ : NeZero (S.level b) := S.nz b
   exact S.degrees (Cyclotomic.degree_eq (S.level a) (S.level b) h)
 
 theorem field_injective : Function.Injective S.field := fun _ _ he =>
@@ -83,8 +83,8 @@ theorem field_injective : Function.Injective S.field := fun _ _ he =>
 with missing Euler factors. Its factor list here is the arithmetic list. -/
 theorem covers (a : Label) {s : ℂ} (hs : InCriticalStrip s) (hz : a.value s = 0) :
     (S.field a).val s = 0 := by
-  letI : NeZero (S.level a) := S.nz a
-  letI : NeZero a.core.modulus := a.core.nonzero
+  let _ : NeZero (S.level a) := S.nz a
+  let _ : NeZero a.core.modulus := a.core.nonzero
   have ho : WX01.OmitsFactors a.value a.core.value := by
     refine ⟨a.q.primeFactors, id, fun p => a.χ.primitiveCharacter p, ?_,
       fun s hs => a.decompose (strip_avoids_pole hs)⟩

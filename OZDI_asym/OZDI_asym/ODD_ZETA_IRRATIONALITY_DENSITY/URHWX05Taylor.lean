@@ -41,7 +41,7 @@ theorem term_bound {r M : ℝ} {f : ℂ → ℂ} (hr : 0 < r) (hr' : r < 1)
   refine (mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hc hk.le)
     (pow_nonneg (norm_nonneg w) k)).trans_eq ?_
   rw [div_pow]
-  field_simp <;> ring
+  field_simp
 
 /-- Absorb both the number of coefficients and the Cauchy cost. -/
 theorem cutoff_cost {r : ℝ} (hr : 0 < r) :

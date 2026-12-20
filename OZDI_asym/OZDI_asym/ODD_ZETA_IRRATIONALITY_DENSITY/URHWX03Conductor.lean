@@ -99,7 +99,7 @@ theorem necessary {n : ℕ} [NeZero n] (h : AtLevel H L n) :
   · rw [← hi]
     exact hf i
   intro ψ
-  letI : NeZero (M.label L).core.modulus := (M.label L).core.nonzero
+  let _ : NeZero (M.label L).core.modulus := (M.label L).core.nonzero
   obtain ⟨A, ha, hA⟩ := slots (changeLevel hd ψ)
   exact ⟨A, ha, hA.trans (Cyclotomic.factor_raise hd ψ)⟩
 
@@ -113,7 +113,7 @@ theorem conductor_slots (h : M.Ready L) :
       StripMatch (H.value L) (Cyclotomic.factor χ).value ∧
       ∀ ψ : DirichletCharacter ℂ (M.label L).core.modulus, ψ ≠ χ →
         ∃ A : H.Object, StripMatch (H.value A) (Cyclotomic.factor ψ).value := by
-  letI : NeZero (M.label L).core.modulus := (M.label L).core.nonzero
+  let _ : NeZero (M.label L).core.modulus := (M.label L).core.nonzero
   refine ⟨(M.label L).core.character, ?_, ?_⟩
   · rw [Cyclotomic.factor_self (M.label L).core]
     exact M.matches_core L h.1
@@ -133,7 +133,7 @@ theorem level_iff : LevelAt H L ↔ M.Ready L := by
 
 theorem at_conductor (h : M.Ready L) :
     @AtLevel H L (M.label L).core.modulus (M.label L).core.nonzero := by
-  letI : NeZero (M.label L).core.modulus := (M.label L).core.nonzero
+  let _ : NeZero (M.label L).core.modulus := (M.label L).core.nonzero
   obtain ⟨χ, first, others⟩ := M.conductor_slots L h
   exact list_from_slots χ first others
 
