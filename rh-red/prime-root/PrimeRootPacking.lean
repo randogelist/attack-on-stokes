@@ -132,8 +132,8 @@ private def weight (e : Expr) : IO Nat := do
 under binders. Make this choice before inserting already packed dependencies,
 so a large closed proof is never beta-expanded at all its call sites. -/
 private def chooseBody (v : Expr) : IO (Expr × Nat) := do
-  let base := (compact false v).run' {}
-  let alt := (compact true base).run' {}
+  let base : Expr := (compact false v).run' {}
+  let alt : Expr := (compact true base).run' {}
   if base == alt then return (base, 0)
   let a ← weight base
   let b ← weight alt

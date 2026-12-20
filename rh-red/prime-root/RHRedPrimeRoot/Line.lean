@@ -20,13 +20,14 @@ theorem lineIndex {n : Type u_1} [Fintype n] {F : Type u_5}
     [Field F] [Finite F] (i : n) {H : Subgroup (GL n F)}
     (h : ∀ g, g ∈ H ↔ ∀ j ≠ i, g j i = 0) :
     H.index = ∑ j ∈ range (Fintype.card n), Nat.card F ^ j := by
-  haveI : MulAction.IsPretransitive (LinearMap.GeneralLinearGroup F (n → F))
+  have : MulAction.IsPretransitive (LinearMap.GeneralLinearGroup F (n → F))
       (Projectivization F (n → F)) := MulAction.isPretransitive_of_is_two_pretransitive
-  haveI : MulAction.IsPretransitive (GL n F) (Projectivization F (n → F)) := by
+  have : MulAction.IsPretransitive (GL n F) (Projectivization F (n → F)) := by
     refine .of_smul_eq (GeneralLinearGroup.toLin (n := n) (R := F)).symm ?_
     intro c x
     obtain ⟨g, rfl⟩ := (GeneralLinearGroup.toLin (n := n) (R := F)).surjective c
-    rw [MulEquiv.symm_apply_apply] <;> rfl
+    rw [MulEquiv.symm_apply_apply]
+    rfl
   exact (H.ext (by
     simp [mk_eq_mk_iff', funext_iff, Units.smul_def, ite_eq_iff', forall_and]
     grind)).substr ((MulAction.index_stabilizer_of_transitive (GL n F)
