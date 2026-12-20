@@ -57,7 +57,7 @@ private theorem strip_factor_regular (r c : ℕ) (a : ℂ) {z : ℂ} (hz : InCri
     (pow_ne_zero r (Complex.Gamma_ne_zero_of_re_pos hh)))
     (pow_ne_zero c (Complex.Gamma_ne_zero_of_re_pos hz.1))
 
-private theorem completion_on_strip {Q Z : ℂ → ℂ} {r c : ℕ} {δ : ℝ}
+theorem completion_on_strip {Q Z : ℂ → ℂ} {r c : ℕ} {δ : ℝ}
     (hd : Differentiable ℂ Q)
     (hc : ∀ z, InCriticalStrip z → Q z = completed r c δ Z z)
     (z : ℂ) (hz : InCriticalStrip z) :
