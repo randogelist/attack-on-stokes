@@ -155,7 +155,7 @@ theorem rows_of_parseval (ha : BaseEnergy exactMass)
     rw [diskProfile_eq hs] at hp
     apply hp.congr_fun
     intro k
-    rw [coeff_combine] <;> rfl
+    exact congrArg (fun z : ℂ => z * ((s - 1) / s) ^ k) (coeff_combine U q k)
 
 theorem realizes_of_laguerre (h : LaguerreData) : Realizes CoeffSpace := by
   intro n hn

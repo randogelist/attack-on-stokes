@@ -31,7 +31,8 @@ theorem exactMass_le_upperMass (L : ℕ) : exactMass ≤ upperMass L := by
 theorem upperMass_tendsto : Tendsto upperMass atTop (𝓝 exactMass) := by
   have ht := (scalar_constant_limit.add
     (tendsto_const_div_atTop_nhds_zero_nat (1:ℝ))).comp (tendsto_add_atTop_nat 1)
-  simpa only [Function.comp_def, add_zero, upperMass, scalarValue, exactMass] using ht
+  rw [add_zero] at ht
+  exact ht
 
 variable {d : ℕ} {q : Fin d → ℝ} {E : ℝ}
 
