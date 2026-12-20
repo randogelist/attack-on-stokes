@@ -2,7 +2,7 @@
 
 DAI · [Revision 4 readout and reflection contracts](https://github.com/randogelist/attack-on-stokes/tree/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05) · [Revision 5 reflection inputs](https://github.com/randogelist/attack-on-stokes/blob/6e0f87d96d5f6ff36fbdad0942490c03128d2d21/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4853-L4865)
 
-**[WX-04 / H-04](URH_WX_TASKS/WX-04_Grand_Readouts.txt) remains open for the selected family.** The [original conditional construction](#prepared-prelean-source) has a worker receipt. The [Euler estimates](#prelean-estimates-from-the-local-euler-identity) and [multiplicity count](#prelean-counts-from-compact-convergence) are prepared source. The paper argument below derives all six fields for standard completed unitary cuspidal $L$-functions over number fields using the classical analytic results in [§2](#2-the-standard-automorphic-case). [§6](#6-return-to-the-selected-family) states the transfer to the selected objects and shows why the family signature alone cannot give it.
+**[WX-04 / H-04](URH_WX_TASKS/WX-04_Grand_Readouts.txt) remains open for the selected family.** The [original conditional construction](#prepared-prelean-source) has a worker receipt. Worker 1 checked the [Euler estimates](#prelean-estimates-from-the-local-euler-identity) at [`b488944bc3`](URH_WX_NATIVE.md). The [multiplicity count](#prelean-counts-from-compact-convergence) is separate prepared source. The paper argument below derives all six fields for standard completed unitary cuspidal $L$-functions over number fields using the classical analytic results in [§2](#2-the-standard-automorphic-case). [§6](#6-return-to-the-selected-family) states the transfer to the selected objects and shows why the family signature alone cannot give it.
 
 The arithmetic statistic uses the roots of a **finite polynomial** built at $s=3$. The input consists of prime powers up to $X$ and finitely many derivatives of the completion factor. The roots of the continued $L$-function occur only in the proof. A shrinking window recovers precisely the critical trace, even if zeros elsewhere approach the axis at large heights. A separate calculation gives the full logarithmic derivative. No sparse upper estimate enters either calculation.
 
@@ -28,7 +28,7 @@ The source derives the compact-test limits, the [reflection of orders](../OZDI_a
 
 ## PreLean estimates from the local Euler identity
 
-The separate entry point [`URHWXGrandEstimates.lean`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandEstimates.lean) prepares the three inputs above. Its target is `+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXGrandEstimates:leanArts`. This extension has no build or axiom report. The receipt for `fc9bee4781` covers the earlier six modules only.
+The separate entry point [`URHWXGrandEstimates.lean`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandEstimates.lean) prepares the three inputs above. Its target is `+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXGrandEstimates:leanArts`. Worker 1 checked this extension at `b488944bc3`. The receipt for `fc9bee4781` covers the earlier six modules only.
 
 For each fixed completion and its Euler data, this intermediate target takes three hypotheses. [The next target](#prelean-counts-from-compact-convergence) constructs the third from the first.
 

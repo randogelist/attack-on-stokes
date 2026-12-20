@@ -47,8 +47,8 @@ selected_model_h4_of_euler takes LocalEuler, Completion.Growth and
 Clusters on the same per-object data. The extension derives AnchorLimits,
 SmallTail and the rate needed to turn Clusters into RootWindow.
 selected_h4_of_euler also takes TestMatch for the existing statistic.
-selected_root_of_euler keeps the other six inputs explicit. The new
-target is uncompiled. The earlier receipt applies only to its source pin.
+selected_root_of_euler keeps the other six inputs explicit. Worker 1
+checked the extension at b488944bc3. See DAI/URH_WX_NATIVE.md.
 
 PreLean extension for multiplicity counts
 ----------------------------------------

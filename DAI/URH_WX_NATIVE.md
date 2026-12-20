@@ -26,6 +26,7 @@ The request and job links require access to the private scheduler.
 | `URHWXDedekindScope` | [`a5a48afa37`](https://github.com/randogelist/attack-on-stokes/commit/a5a48afa3730766705b2fa3999aecc829f8ded6a) | [Request](https://github.com/randogelist/test/blob/b9d7900c296c199a2983a69c8d730da7ca7bcc66/requests/dai-anchors-wxdedekindscope-a5a48afa37-e01.json) · [Job 155989718909](https://github.com/randogelist/test/actions/runs/50554145257/job/155989718909) | 7 | 0 |
 | `URHWXCheck` | [`ea608b24f7`](https://github.com/randogelist/attack-on-stokes/commit/ea608b24f7f295b7d35d9df117e6f6d24b82af10) | [Request](https://github.com/randogelist/test/blob/85d582f2bd011d9b0d13e26cba6af2302ef860d3/requests/dai-anchors-wxcheck-ea608b24f7-e01.json) · [Job 155991068104](https://github.com/randogelist/test/actions/runs/50554578784/job/155991068104) | 53 | 28 |
 | `URHWXCheck` | [`a776f38708`](https://github.com/randogelist/attack-on-stokes/commit/a776f38708fcbc7af2b242e2c8ff6b0be746b481) | [Request](https://github.com/randogelist/test/blob/cb473317914306c40d201179d783b1e1cea97530/requests/dai-anchors-wxcheck-a776f38708-e01.json) · [Job 155997603299](https://github.com/randogelist/test/actions/runs/50556673431/job/155997603299) | 6 | 12 |
+| `URHWXGrandEstimates` | [`b488944bc3`](https://github.com/randogelist/attack-on-stokes/commit/b488944bc3ced61f180c2c0287f80e287c5813ac) | [Request](https://github.com/randogelist/test/blob/5ebbb43ac8a09df3e35064bb97092469505f04fb/requests/dai-anchors-wxgrandestimates-b488944bc3-e01.json) · [Job 156003396182](https://github.com/randogelist/test/actions/runs/50558490022/job/156003396182) | 14 | 4 |
 
 The WX-06 rebuild after removing an unused tactic reproduced all 34 reports.
 The WX-01 rebuild after simplifying local instances reproduced all 14 reports.
@@ -51,6 +52,12 @@ counting the target itself. Worker 1 reused cached dependencies. The additional 
 detection from `WX05.OrderCase` for each selected object. The axiom
 reports for both joint applications include `RHAX00_FAMILY_DATA`.
 
+The joint check at `a776f38708` and the separate WX-04 estimate check at
+`b488944bc3` cover all 163 URH module names present at `3e29263730` after
+the proof fixes. Their import graphs contain 156 and 121 URH modules
+respectively, with 114 in common. Later extensions are outside these
+two checks.
+
 ## What the checks establish
 
 * **BX-10 and BX-12.** [The image theorem](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXImage.lean#L121) uses the cofinal-radius argument. It assumes the downward providers, reflection, both right-zero transfers, continuation inputs and energy bounds on the images. The separate dyadic alternative is outside this check.
@@ -59,6 +66,7 @@ reports for both joint applications include `RHAX00_FAMILY_DATA`.
 * **[WX-03](URH_WX03_PRELEAN_PREFIX.txt).** The two selected applications use `WX03.mixedProduct`. Each residual object needs either a cyclic or a trace list from the selected family. The finite-group search over possible fields remains on paper.
 * **[WX-03, complete Dirichlet levels](URH_WX03_PRELEAN.md#7-a-complete-dirichlet-level-gives-a-literal-product).** The [first combined run](https://github.com/randogelist/test/actions/runs/50555363755/job/155993530404) failed to find the cyclotomic extension instance over ℚ. Transport along the uniqueness of the rational algebra structure resolves that step. `Cyclotomic.supply` gives the factorization. The selected product route still takes `OutsideLevels` and the cover route takes `OtherZeros`. The [next build](https://github.com/randogelist/test/actions/runs/50555926084/job/155995277833) reached the primitive character membership proof. Applying congruence to the listing equivalence fixed it.
 * **[WX-04](URH_WX04_PRELEAN.md).** `GrandReadout.selected_h4` needs completion and Euler data, the root windows, limits at the anchors, tail control and `TestMatch`. The reflection argument alone uses the functional equation and the one-sided mark identifications.
+* **[WX-04 estimates](URH_WX04_PRELEAN.md#prelean-estimates-from-the-local-euler-identity).** `GrandReadout.selected_h4_of_euler` derives the analytic estimates given the local Euler identity, growth hypothesis and qualitative root clusters. The selected statistic still requires `TestMatch`. The [first run](https://github.com/randogelist/test/actions/runs/50556398256/job/155996718786) caught the reversed Taylor argument order. The [second](https://github.com/randogelist/test/actions/runs/50557018186/job/155998680462) reached the germ proof and exposed the cutoff type and continuity mismatch. The [third](https://github.com/randogelist/test/actions/runs/50557812853/job/156001207370) built the germ and Euler proofs. The cluster proof needed membership in the underlying multiset of root indices.
 * **[WX-05 and WX-I05](URH_WX05_PRELEAN_PREFIX.txt).** The [initial check](https://github.com/randogelist/test/actions/runs/50554955648/job/155992272775) failed on summability in `integral_gap`. The corrected proof uses the sum of `offTerm` directly after simplifying the weights. `WX05.selected_motivic_readout` requires `ResidualModels`. The reflection and signed-order applications still need the corresponding grid or order data.
 * **[WX-06 and WX-I06](URH_WX06_PRELEAN_PREFIX.txt).** `WX06.selected_root_with_wx06` constructs the sparse bound from a classification and the arithmetic inputs. `WX06.selected_urh_with_grand_image` still takes a Grand image package and the corresponding motivic hypotheses. The moving-cutoff limit in the [paper argument](URH_WX06_PRELEAN.md) was outside the check.
 
