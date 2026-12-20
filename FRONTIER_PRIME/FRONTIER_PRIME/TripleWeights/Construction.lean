@@ -13,10 +13,11 @@ private theorem trial_length (X a b : ℕ) (ha : 2 ≤ a) (hb : 2 ≤ b) :
     ((trialRange X a b).card : ℝ) ≤ 2 * (X : ℝ) / ((a : ℝ) * (b : ℝ)) := by
   have ha' : 0 < a := by omega
   have hb' : 0 < b := by omega
-  have hn : (trialRange X a b).card ≤ (2*X)/(a*b) := by
-    unfold trialRange
+  have hinterval (n : ℕ) : (Finset.Icc 3 n).card ≤ n := by
     rw [Nat.card_Icc]
     omega
+  have hn : (trialRange X a b).card ≤ (2*X)/(a*b) :=
+    hinterval ((2*X)/(a*b))
   have hh := (Nat.le_div_iff_mul_le (Nat.mul_pos ha' hb')).mp hn
   apply (le_div_iff₀ (by positivity : 0 < (a : ℝ) * (b : ℝ))).mpr
   exact_mod_cast hh
