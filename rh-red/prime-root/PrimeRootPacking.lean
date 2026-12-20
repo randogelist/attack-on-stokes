@@ -140,9 +140,13 @@ private partial def compact (expand : Bool) (e : Expr) :
 
 /-- Count distinct nodes locally, including shared subterms just once.
 This is a selection heuristic. Only the complete standalone export gives ERC. -/
-private def weight (e : Expr) : IO Nat := do
+private def weightUpTo (limit : Nat) (e : Expr) : IO Nat := do
   let size ← IO.mkRef 0
-  e.forEach fun _ => size.modify (· + 1)
+  e.forEach' fun _ => do
+    let n ← size.get
+    if n >= limit then return false
+    size.set (n + 1)
+    return decide (n + 1 < limit)
   size.get
 
 /-- Inline only when the smaller telescope actually pays for any duplication
@@ -150,11 +154,12 @@ under binders. Make this choice before inserting already packed dependencies,
 so a large closed proof is never beta-expanded at all its call sites. -/
 private def chooseBody (v : Expr) : IO (Expr × Nat) := do
   let base : Expr := (compact false v).run' {}
-  let a ← weight base
+  -- At 8193 the alternative is never considered. At a tie it cannot win.
+  let a ← weightUpTo 8193 base
   if a > 8192 then return (base, 0)
   let alt : Expr := (compact true base).run' {}
   if base == alt then return (base, 0)
-  let b ← weight alt
+  let b ← weightUpTo a alt
   if b < a then return (ShareCommon.shareCommon' alt, a - b)
   return (base, 0)
 
@@ -208,6 +213,15 @@ private def build (env : Environment) (items : Array Item) (root dest : Name) :
   logInfo m!"PrimeRoot beta/zeta shortened {shortened} proofs by {saved} local nodes"
   logInfo m!"PrimeRoot embedded {embedded.size} proofs and rebuilt {names.size} theorems"
 
+/-- Keep the original allowlist check and reuse each result for set equality. -/
+private def checkedAxioms (root : Name) : CoreM (Array Name) := do
+  let axs ← collectAxioms root
+  for ax in axs do
+    unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+      throwError "Unexpected axiom {ax} in {root}"
+  logInfo m!"{root} axioms {axs}"
+  return axs
+
 /-- The only exported score is a structural diagnostic. Exact ERC requires
 a separate, complete, single-root LeanExport stream. -/
 def run (root dest window : Name) (changes : Array (Name × Name)) : CoreM Unit := do
@@ -215,7 +229,7 @@ def run (root dest window : Name) (changes : Array (Name × Name)) : CoreM Unit 
   let started ← IO.monoMsNow
   let original ← proofAt env root
   unless original.type.isConstOf `RiemannHypothesis do throwError "Original RH type changed"
-  checkAxioms root
+  let a ← checkedAxioms root
   let axiomsDone ← IO.monoMsNow
   let before ← scan env root {}
   IO.println s!"PrimeRoot scanned {before.order.size} declarations"
@@ -235,9 +249,7 @@ def run (root dest window : Name) (changes : Array (Name × Name)) : CoreM Unit 
   let built ← IO.monoMsNow
   let finalThm ← proofAt env dest
   unless finalThm.type == original.type do throwError "Changed conclusion"
-  checkAxioms dest
-  let a ← collectAxioms root
-  let b ← collectAxioms dest
+  let b ← checkedAxioms dest
   unless b.size == a.size && b.all (fun ax => a.contains ax) do throwError "Changed axioms"
   let checked ← IO.monoMsNow
   let after ← scan env dest mid.graph
