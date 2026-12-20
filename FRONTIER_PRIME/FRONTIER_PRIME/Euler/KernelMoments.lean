@@ -52,9 +52,9 @@ theorem kernel_moment {b x : ℝ} (hb : 0 < b) (hx : 2 ≤ x) :
     rw [smul_eq_mul, one_div, ← hp]
     ring
   have hi := integrableOn_image_iff_integrableOn_deriv_smul_of_monotoneOn
-    measurableSet_univ hd hm g
+    MeasurableSet.univ hd hm g
   have he := integral_image_eq_integral_deriv_smul_of_monotoneOn
-    measurableSet_univ hd hm g
+    MeasurableSet.univ hd hm g
   rw [him, hsub, integrableOn_univ] at hi
   rw [him, hsub, setIntegral_univ] at he
   refine ⟨hi.mp (Real.GammaIntegral_convergent hbx), ?_⟩

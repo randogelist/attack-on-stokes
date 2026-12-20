@@ -1,0 +1,8 @@
+import FRONTIER_PRIME.ExpandedDensityChecks
+import FRONTIER_PRIME.ExpandedThetaChecks
+import FRONTIER_PRIME.ExpandedTransform
+
+#print axioms FrontierPrime.Expanded.fieldTheta_continuous
+#print axioms FrontierPrime.Expanded.E09_of_transform
+#print axioms FrontierPrime.Expanded.E09_family_of_transform
+#print axioms FrontierPrime.Expanded.FRONTIER_PRIME_FINAL_OF_TRANSFORM

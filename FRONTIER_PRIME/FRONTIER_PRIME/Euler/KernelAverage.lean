@@ -28,7 +28,7 @@ theorem average_kernel_moment {k : ℝ → ℝ} {ν : Measure ℝ} [SFinite ν] 
         (∫ t, k t * Real.exp (x * t)) * (∫ u, Real.exp (x * u) ∂ν) := by
   let F : ℝ → ℝ := fun u => Real.exp (x * u)
   let G : ℝ → ℝ := fun t => k t * Real.exp (x * t)
-  let L := ContinuousLinearMap.lsmul ℝ ℝ
+  let L : ℝ →L[ℝ] ℝ →L[ℝ] ℝ := ContinuousLinearMap.lsmul ℝ ℝ
   have he (t : ℝ) :
       averageKernel k ν t * Real.exp (x * t) = convolution F G L ν t := by
     rw [averageKernel, ← integral_mul_const, convolution_def]
