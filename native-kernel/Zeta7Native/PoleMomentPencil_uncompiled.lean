@@ -104,7 +104,7 @@ def mulMonicPower (a : Rat) : Nat → RatPolynomial → RatPolynomial
 /-- The finite numerator weight for a list of zero locations.
 The compatibility input for a Finset must enumerate each zero once. -/
 def weightCore (zeros : List Nat) (multiplicity : Nat) : RatPolynomial :=
-  zeros.foldl (fun p a => mulMonicPower ((a : Rat) ^ (2 : Nat)) multiplicity p) [1]
+  zeros.foldl (fun p (a : Nat) => mulMonicPower ((a : Rat) ^ (2 : Nat)) multiplicity p) [1]
 
 def poleRoots : (h : Nat) → (Fin h → Nat) → List Rat
   | 0, _ => []

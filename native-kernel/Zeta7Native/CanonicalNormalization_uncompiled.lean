@@ -35,8 +35,7 @@ theorem mem_ratCoefficient (p : RatPolynomial) (n : Nat)
   | cons c cs ih =>
       cases n with
       | zero => exact List.mem_cons.mpr (Or.inl rfl)
-      | succ n => exact List.mem_cons.mpr
-          (Or.inr (ih n (Nat.lt_of_succ_lt_succ hn)))
+      | succ n => exact List.mem_cons.mpr (Or.inr (ih n (Nat.lt_of_succ_lt_succ hn)))
 
 theorem exists_ratCoefficient_of_mem (p : RatPolynomial) (r : Rat)
     (hr : r ∈ p) : ∃ n : Nat, n < p.length ∧ ratCoefficient p n = r := by
@@ -125,7 +124,7 @@ theorem cast_clearCoefficients (p : RatPolynomial) :
       scalePoly (commonDenominator p : Rat) p := by
   unfold clearCoefficients
   exact cast_cleared_list p (commonDenominator p)
-    ((commonDenominator_dvd_iff p (commonDenominator p)).mp dvd_rfl)
+    ((commonDenominator_dvd_iff p (commonDenominator p)).mp (Nat.dvd_refl _))
 
 theorem clearCoefficients_length (p : RatPolynomial) :
     (clearCoefficients p).length = p.length := by

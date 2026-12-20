@@ -38,7 +38,7 @@ def affineDet : (n : Nat) → RatMatrix n → RatMatrix n → RatPolynomial
 theorem affineDet_length_le (n : Nat) (A B : RatMatrix n) :
     (affineDet n A B).length ≤ n + 1 := by
   induction n with
-  | zero => decide
+  | zero => exact Nat.le_refl 1
   | succ n ih =>
       rw [affineDet]
       apply length_sumPolyFin_le
@@ -59,6 +59,7 @@ theorem eval_affineDet (n : Nat) (A B : RatMatrix n) (x : Rat) :
       apply sumRatFin_congr
       intro j
       simp only [eval_scalePoly, eval_mulAffine, ih, minorMatrix, Rat.mul_assoc]
+      rfl
 
 theorem eval_affineDet_zero (n : Nat) (A B : RatMatrix n) :
     evalRat (affineDet n A B) 0 = rationalDet n A := by

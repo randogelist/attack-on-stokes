@@ -16,7 +16,7 @@ namespace Zeta7Native
 
 /-- Evaluate integer coefficients at a core rational argument. -/
 def evalIntegerRat (p : IntPolynomial) (x : Rat) : Rat :=
-  evalRat (p.map fun c => (c : Rat)) x
+  evalRat (p.map fun (c : Int) => (c : Rat)) x
 
 theorem evalIntegerRat_nil (x : Rat) :
     evalIntegerRat [] x = 0 := rfl
