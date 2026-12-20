@@ -1997,8 +1997,13 @@ Paths below are relative to the directory in §14.2.
                                            selected remainder applications
 
 DAI/URH_LITERATURE_LINKS.md indexes the checked O01–O06 implications.
-Those receipts concern the revisions stated there. The R03 comparison
-uses source at the snapshot above and is outside that four-job count.
+Those receipts concern the revisions stated there. DAI/URH_R03_HECKE.md
+records a separate E-06 work check at ab2e52cb7 with 58 axiom reports.
+Of those, 53 list only the standard axioms and five additionally list
+RHAX00_FAMILY_DATA. The later R03 source adds four print commands
+to the entry point. The E-06 check does not cover rational_to_translated,
+common_models, presented_of_samples or URH_of_presented_hecke at the
+later revision.
 
 14.4  Public entry points
 

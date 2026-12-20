@@ -585,9 +585,10 @@ URH receiver and supplier comparison
         RHRedURH.lean                           Three radial applications
         RHRedURH/Check.lean                     suppliers, compareAll, winner
 
-    The R03 and RHRedURH entries document source statements. They are
-    outside the earlier 142 axiom reports. No native measurements of
-    these 24 applications are used here.
+    DAI/URH_R03_HECKE.md records a separate native work check at
+    ab2e52cb7. Its 58 reports cover the earlier R03 entry point.
+    They sit outside the 142 reports in §6.1 and do not measure the
+    24 RHRedURH applications.
 
 Native job records in randogelist/test
 
