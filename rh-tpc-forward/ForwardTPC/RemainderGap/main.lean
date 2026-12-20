@@ -1,3 +1,4 @@
+import ForwardTPC.RemainderGap.Spine.Limit
 import ForwardTPC.RemainderGap.Spine.Count
 import ForwardTPC.RemainderGap.Spine.Harmonic
 import ForwardTPC.RemainderGap.Spine.Joint
@@ -84,6 +85,20 @@ theorem rhToTPC_of_gap (ha : SmallMainApprox) (hg : RHRemainderGap) :
     _root_.RiemannHypothesis → AttackOnTPC.TwinPrimeConjecture :=
   fun hrh => tpc_of_cofinalCount ((rhRemainderGap_iff_count ha).mp hg hrh)
 
+/-- Failure to tend to zero measures positive scaled twin counts along
+a subsequence. It is not being inferred from ordinary infinitude. -/
+theorem nonvanishing_iff_count :
+    (¬ Tendsto (fun X => (rationalDefect X : ℝ)) atTop (𝓝 0)) ↔ CofinalTwinCount :=
+  exactHarmonicGap_iff_not_tendsto.symm.trans exactHarmonicGap_iff_count
+
+/-- Only the identification with the original constant uses SmallMainApprox. -/
+theorem rhRemainderGap_iff_nonvanishing (ha : SmallMainApprox) :
+    RHRemainderGap ↔ (_root_.RiemannHypothesis →
+      ¬ Tendsto (fun X => (rationalDefect X : ℝ)) atTop (𝓝 0)) :=
+  (rhRemainderGap_iff_harmonic ha).trans
+    ⟨fun h hrh => exactHarmonicGap_iff_not_tendsto.mp (h hrh),
+     fun h hrh => exactHarmonicGap_iff_not_tendsto.mpr (h hrh)⟩
+
 end AttackOnTPC.RHTPC
 end
 
@@ -125,3 +140,9 @@ end
 #print axioms AttackOnTPC.RHTPC.tpc_of_cofinalCount
 #print axioms AttackOnTPC.RHTPC.count_of_strict_margin
 #print axioms AttackOnTPC.RHTPC.rhToTPC_of_gap
+#print axioms AttackOnTPC.RHTPC.normalizedR_eventually_lt
+#print axioms AttackOnTPC.RHTPC.remainderGap_iff_not_tendsto
+#print axioms AttackOnTPC.RHTPC.exactHarmonicGap_iff_not_tendsto
+#print axioms AttackOnTPC.RHTPC.rhToTPC_of_nonvanishing
+#print axioms AttackOnTPC.RHTPC.nonvanishing_iff_count
+#print axioms AttackOnTPC.RHTPC.rhRemainderGap_iff_nonvanishing

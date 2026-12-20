@@ -105,3 +105,16 @@ $$
 The same equivalence holds for the original constant gap given `SmallMainApprox`. The conclusion is quantitative. Ordinary TPC alone supplies no such rate in this proof.
 
 For each fixed $c>0$, if $\liminf R(X)/X<2C_2-c$, the one-sided tail and row estimates give the displayed inequality with that very $c$. The strict slack pays for the two analytic errors, the harmonic approximation and the proper prime powers. The factor four above is needed only for the converse from counts to positive mass.
+
+## A single rational sequence for the forward implication
+
+The [counting check](https://github.com/randogelist/test/actions/runs/50613267260/job/156174300804) passed for [the count transfer](https://github.com/randogelist/attack-on-stokes/commit/96e3f73ffdf5ec06d58268917169b56a20f97dbd). The limit formulation uses the same count with the rational sequence
+$$
+D_X=\frac{A_{\mathbb Q}(X)-R(X)}{X},\qquad X\ge 1 .
+$$
+
+Since the shifted von Mangoldt mass is nonnegative, the estimates above imply $D_X\ge-o(1)$. Thus failure to tend to zero is equivalent to a fixed positive saving on an unbounded sequence. This is equivalent to the quantitative count condition and implies ordinary TPC. The open input to `rhToTPC_of_nonvanishing` is precisely
+$$
+\mathrm{RH}\ \Longrightarrow\ \neg(D_X\to0).
+$$
+No estimate for primes in progressions occurs in this implication from the open input to TPC. To identify the open input with the original gap use `SmallMainApprox`. With that estimate one has $D_X=2C_2-R(X)/X+o(1)$ and the only limit one must exclude for $R(X)/X$ is $2C_2$.
