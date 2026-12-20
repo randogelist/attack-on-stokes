@@ -1,0 +1,90 @@
+{
+  "version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "name": "RHRed",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "../rh-red"
+    },
+    {
+      "type": "path",
+      "name": "AttackOnPrimes",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "../attack-on-primes"
+    },
+    {
+      "type": "path",
+      "name": "RemoteAHVR",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "dir": "../LeanCutout/CompilePackets/RemoteAHVR"
+    },
+    {
+      "type": "path",
+      "name": "AHVRPNT",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "dir": "../LeanCutout/CompilePackets/AHVRPNT"
+    },
+    {
+      "type": "path",
+      "name": "AHVR",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "dir": "../LeanCutout/CompilePackets/AHVRPNT/packages/AHVR"
+    },
+    {
+      "type": "path",
+      "name": "GRH",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "dir": "../LeanCutout/CompilePackets/AHVRPNT/packages/GRH"
+    },
+    {
+      "type": "path",
+      "name": "HVRThree",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "dir": "../LeanCutout/CompilePackets/AHVRPNT/packages/HVRThree"
+    },
+    {
+      "type": "path",
+      "name": "HVRResolvent",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "dir": "../LeanCutout/CompilePackets/AHVRPNT/packages/HVRResolvent"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "NativeMathlib433",
+      "dir": "../LeanCutout/NativeMathlib/Mathlib433",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    }
+  ],
+  "name": "QQRHPartBCandidate",
+  "lakeDir": ".lake",
+  "fixedToolchain": true
+}

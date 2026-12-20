@@ -1,0 +1,22 @@
+name = "QQRHPartBCandidate"
+defaultTargets = ["QQRH_PartB"]
+fixedToolchain = true
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "AttackOnPrimes"
+path = "../attack-on-primes"
+
+[[require]]
+name = "RHRed"
+path = "../rh-red"
+
+[[lean_lib]]
+name = "CX_this"
+
+[[lean_lib]]
+name = "QQRH_PartB"
+roots = ["QQRH_PartB.main"]
