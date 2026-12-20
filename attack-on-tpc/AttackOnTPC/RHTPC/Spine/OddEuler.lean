@@ -23,7 +23,7 @@ private theorem oddEuler_zero (s : ℝ) : oddTerm s 0 = 0 := by
 
 private theorem oddEuler_one (s : ℝ) : oddTerm s 1 = 1 := by
   simp [oddTerm, show Odd (1 : ℕ) by decide, mob,
-    ArithmeticFunction.moebius_apply_one, Nat.totient_one, Real.one_rpow]
+    Nat.totient_one, Real.one_rpow]
 
 private theorem oddEuler_series_prefix (K : ℕ) (s : ℝ) :
     oddSeries K s = ∑ d ∈ Finset.range (K+1), oddTerm s d := by

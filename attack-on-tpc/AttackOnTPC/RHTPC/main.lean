@@ -1,3 +1,4 @@
+import AttackOnTPC.RHTPC.Spine.HadamardMass
 import AttackOnTPC.RHTPC.Spine.EulerSlope
 import AttackOnTPC.RHTPC.Spine.OddEuler
 import AttackOnTPC.RHTPC.Spine.AbelBoundary
@@ -72,5 +73,10 @@ theorem conditionalClosure_of_zero_and_row_estimates
     (hz : DeficitRatio) (hb : CubeBV) : ConditionalClosure :=
   conditionalClosure_of_windows (integratedEstimate_of_zeros hf hm)
     (deficitTest_of_ratio hz) (abelWindows_of_cubeBV hb)
+
+theorem conditionalClosure_of_classical_inputs
+    (hf : IntegratedExplicitFormula) (hm : HadamardMassIdentity)
+    (hz : DeficitRatio) (hb : CubeBV) : ConditionalClosure :=
+  conditionalClosure_of_zero_and_row_estimates hf (zeroMassBound_of_hadamard hm) hz hb
 
 end AttackOnTPC.RHTPC
