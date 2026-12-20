@@ -55,15 +55,15 @@ theorem literalOfDivisors (tail : O01.TailFactors T) (levels : CofinalDivisors T
   intro L s hz
   change InCriticalStrip s ∧ L.val s = 0 at hz
   obtain ⟨K, f, nf, D, hD⟩ := L.property
-  letI : Field K := f
-  letI : NumberField K := nf
+  let _ : Field K := f
+  let _ : NumberField K := nf
   apply fieldLineOfDivisors tail levels D s hz.1
   rw [hD]
   exact hz.2
 
 theorem attachedCofinal (tail : O01.TailFactors T) (levels : CofinalDivisors T)
     (rows : UpperRows selectedFamilies) : UNIVERSAL_RH selectedUniversal :=
-  withLiteral rows (literalOfDivisors tail levels)
+  withLiteral (F := selectedFamilies) rows (literalOfDivisors tail levels)
 
 theorem attachedArtinCofinal (p : O01.TailProducts T A) (rest : ResidualArtin A)
     (levels : CofinalDivisors T) (rows : UpperRows selectedFamilies) :
