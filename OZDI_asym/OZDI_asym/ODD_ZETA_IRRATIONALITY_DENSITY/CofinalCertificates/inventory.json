@@ -1,0 +1,205 @@
+{
+  "record": {
+    "modules": 26,
+    "lines": 2471,
+    "theoremsIncludingPrivate": 170,
+    "queries": 41,
+    "mathlibImports": 38,
+    "projectImport": "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.PrimeHeatPrincipalBridge.main",
+    "internalEdges": 34
+  },
+  "queries": [
+    "mono_gram",
+    "poly_isometry",
+    "fractInv_energy",
+    "exists_polyApprox",
+    "fract_mellin",
+    "poly_mellin",
+    "profile_real",
+    "profile_limit",
+    "baseEnergy_of_real_limits",
+    "PRINCIPAL_BASE_ENERGY",
+    "baseCoeff_one",
+    "PRINCIPAL_CERTIFICATE_AT_IFF",
+    "PRINCIPAL_TWO_TERM_BOUND",
+    "PRINCIPAL_DEFECT_LT_FIFTH",
+    "PRINCIPAL_CERTIFICATES_THROUGH_FOUR",
+    "six_of_enclosures",
+    "certificateAt_le_forty_two",
+    "PRINCIPAL_COFINAL_IFF_ZERO",
+    "PRINCIPAL_COFINAL_IFF_PREFIXES",
+    "floor_sum",
+    "mass_cancel",
+    "floorResidual_zero",
+    "meanValue_zero",
+    "meanValue_step",
+    "meanValue_sum",
+    "coord_sq_sum_sharp",
+    "PRINCIPAL_WINDOW",
+    "PRINCIPAL_SPARSE_IFF",
+    "sparse_of_nonpos",
+    "heightTest_of_sparse",
+    "lowZeros_of_test",
+    "heightCost_lt",
+    "certificateAt_of_test",
+    "PRINCIPAL_RIGHT_OF_SPARSE",
+    "PRINCIPAL_COFINAL_OF_SPARSE",
+    "average_sq_le",
+    "average_bound",
+    "certificates_of_average",
+    "separated_of_bounded",
+    "unboundedMass_of_bounded",
+    "PRINCIPAL_COFINAL_OF_BOUNDED"
+  ],
+  "modules": {
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Approximation": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Monomial",
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.UnitInterval",
+      "Mathlib.MeasureTheory.Function.ContinuousMapDense",
+      "Mathlib.MeasureTheory.Function.L2Space",
+      "Mathlib.Topology.ContinuousMap.Weierstrass",
+      "Mathlib.Topology.MetricSpace.Cauchy"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Average": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.PrimeHeatPrincipalBridge.main",
+      "Mathlib.Algebra.BigOperators.Field",
+      "Mathlib.Algebra.Module.BigOperators",
+      "Mathlib.Analysis.InnerProductSpace.Basic",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Tactic.Abel",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Base": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.MellinLimit",
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Identification",
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Threshold"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Cell": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.PrimeHeatPrincipalBridge.main",
+      "Mathlib.Algebra.BigOperators.Field",
+      "Mathlib.Algebra.BigOperators.Intervals",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Completion": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Monomial",
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.UnitInterval",
+      "Mathlib.Topology.MetricSpace.Cauchy"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Constants": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.PrimeHeatPrincipalBridge.main",
+      "Mathlib.Analysis.Real.Pi.Bounds",
+      "Mathlib.Analysis.Complex.ExponentialBounds",
+      "Mathlib.NumberTheory.Harmonic.EulerMascheroni"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Coordinates": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Divisor"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Detection": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Sparse",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Divisor": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.PrimeHeatPrincipalBridge.main",
+      "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+      "Mathlib.Order.Interval.Finset.Nat"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Endpoint": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Coordinates"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.FirstJet": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Profile",
+      "Mathlib.NumberTheory.Harmonic.ZetaAsymp",
+      "Mathlib.Analysis.Calculus.Deriv.Slope"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.FloorMellin": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.UnitInterval",
+      "Mathlib.Algebra.Order.Floor.Ring",
+      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "Mathlib.Topology.Algebra.InfiniteSum.Ring",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Height": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Detection",
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Threshold"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Identification": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Completion",
+      "Mathlib.Analysis.Analytic.IsolatedZeros",
+      "Mathlib.Analysis.InnerProductSpace.Continuous"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.MellinLimit": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.PolyMellin",
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Approximation",
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Profile",
+      "Mathlib.Analysis.InnerProductSpace.Continuous",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Continuity"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Monomial": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.PrimeHeatPrincipalBridge.main",
+      "Mathlib.Algebra.BigOperators.Finsupp.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+      "Mathlib.Analysis.SpecificLimits.Basic",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.PolyMellin": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Monomial",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Continuity",
+      "Mathlib.Analysis.Complex.Basic"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Profile": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.FloorMellin",
+      "Mathlib.NumberTheory.LSeries.RiemannZeta"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Recurrence": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Endpoint",
+      "Mathlib.Algebra.BigOperators.Intervals"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Separated": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Window",
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Average"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Sparse": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Window"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Threshold": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.PrimeHeatPrincipalBridge.main",
+      "Mathlib.Algebra.BigOperators.Fin",
+      "Mathlib.Algebra.Order.Field.Basic",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.TrialFour": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Threshold",
+      "Mathlib.Tactic.Ring"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.UnitInterval": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.PrimeHeatPrincipalBridge.main",
+      "Mathlib.MeasureTheory.Function.Floor",
+      "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Window": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Endpoint",
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Cell"
+    ],
+    "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.main": [
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Base",
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.FirstJet",
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Constants",
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.TrialFour",
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Recurrence",
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Height",
+      "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.CofinalCertificates.Spine.Separated"
+    ]
+  }
+}
