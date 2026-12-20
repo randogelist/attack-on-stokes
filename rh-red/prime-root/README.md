@@ -1,8 +1,8 @@
 # Uniform prime-root windows for RH-RED
 
-**Prelean candidate · 20 December 2026 · Lean 4.33.0**
+**Lean 4.33.0 · 20 December 2026**
 
-The archive adds `rh-red/prime-root` to [attack-on-stokes at 61c6eb9](https://github.com/randogelist/attack-on-stokes/tree/61c6eb9a376eb412c08753950c0498233ca5d092). Its relative Lake paths depend on that checkout. All earlier packages and default targets stay intact. The new source has had static checks only. Native elaboration, kernel checking and the axiom reports are pending.
+The full package passed its native build at `7dfc10426e`. The [standalone ERC comparison](ERC-7dfc10426e.md) records the source revisions, theorem, assumptions and counting method. The package uses relative Lake paths into this repository.
 
 ## Window supplied to RH-RED
 
@@ -28,25 +28,22 @@ Write $Q=M^2$, $q=M^k$ and $S(j)=\varphi(Q)\psi(j;Q,1)$. Both Chebyshev sums inc
 3. [Transfer](RHRedPrimeRoot/Spine/Transfer.lean) compares the two levels via character projection and the existing estimate for twists with $\chi^2\ne1$. Removing higher prime powers gives $|\varphi(q)\vartheta(y;q,1)-S(y)|\le0.02y$ uniformly for $q\le(\log y)^A$ at large $y$.
 4. [Root](RHRedPrimeRoot/Spine/Root.lean) and [Predecessor](RHRedPrimeRoot/Spine/Predecessor.lean) use $r\mid p-1$. A nonroot $p\le y$ in this progression has a prime predecessor $r\le y/q$. If $r\nmid q$ then $rq\mid p-1$. Otherwise $r\le q\le y/q$ since $q^2\le y$. Each predecessor produces only one prime. [Counting](RHRedPrimeRoot/Spine/Counting.lean) bounds their total normalized weight by
    $$\varphi(q)\pi(y/q)\log y\le \frac12\cdot\frac32\cdot\frac{16}{15}\,y=0.80y.$$
-   Here $q$ is even and $q^{16}\le y$ eventually, uniformly over the allowed powers.
+   For $z=y^{15/16}$ the split at $z$ gives $\pi(y/q)\log z\le(\log4)y/q+z\log z$. Uniformly for $q\le(\log y)^A$, the last term is eventually at most $y/(10q)$. Thus $\pi(y/q)\log z\le 1.5y/q$. The factors above use $\varphi(q)\le q/2$ for even $q$ and $\log y=(16/15)\log z$.
 5. For $x=e^U$, set $C=\varphi(Q)(\log4+4)+1$ and $N=\lfloor100Cx\rfloor+1$. The normalized weight through $x$ is at most $Cx\le0.01y$. The weight in $(x,y]$ is therefore at least $0.87y$, strictly above the nonroot bound. Since $y\le L(100C+1)x$, one may take $H_M=1+\log(L(100C+1))$ before choosing $A$.
 
 ## Integration and checks
 
-[Data](RHRedPrimeRoot/Spine/Data.lean) calls `RHRedPrimeRoot.prime_window` at `P.N₀ * P.d`. [Radial](RHRedPrimeRoot/Spine/Radial.lean) feeds `data_of_uniform` to `radial_eventual` and specializes to $M=18480d$ for `fixedBound`. [main](RHRedPrimeRoot/main.lean) applies `RHInterchange.fromFixedBound`. The compact height estimate `RHNative.CompactPrimeError.star_inequality`, the coarse window and the radial identity still supply the arithmetic argument. The root window alone does not imply RH.
+[Data](RHRedPrimeRoot/Spine/Data.lean) calls `RHRedPrimeRoot.prime_window` at `P.N₀ * P.d`. [Radial](RHRedPrimeRoot/Spine/Radial.lean) feeds `data_of_uniform` to `radial_eventual` and specializes to $M=18480d$ for `fixedBound`. [main](RHRedPrimeRoot/main.lean) applies `RHInterchange.fromFixedBound` to obtain `directRH`. [PrimeRootPacking](PrimeRootPacking.lean) then constructs `radialRH`, checking the replacement lemmas, theorem type, axiom set and window dependencies. The compact height estimate `RHNative.CompactPrimeError.star_inequality`, the coarse window and the radial identity still supply the arithmetic argument. The root window alone does not imply RH.
 
 The Lake dependencies are `RHRedWeakPNT` and `AttackOnPrimes`. The new modules import only `Defs`, `Continuation`, `Projection` and `Saving` directly from the former, reaching 14 of its lower modules in total. The old `Fixed`, `Uniform`, `Window`, `Data` and `Radial` modules are excluded. `KTheta6N` remains in the inherited Lake manifest. The compact module `New.Data.DataExist` provides helper lemmas and still contains its own data constructor. The new radial proof calls the new constructor explicitly.
 
-| Native target | Prepared checks |
+| Native target | Coverage |
 |---|---|
 | `+RHRedPrimeRoot.Spine.Window:leanArts` | Window and its analytic and arithmetic dependencies |
 | `+RHRedPrimeRoot:leanArts` | Complete attachment and [eight interface examples](RHRedPrimeRoot/Checks.lean), guards against accidental imports of the old suppliers, and axiom reports for the window and `radialRH` |
 
 The boundary example specializes the window to $M=4$, $k=2$ and $A=1$. For $W\ge16$ the modulus restriction drops out, leaving an actual root in the class $1\bmod16$ for every $U\ge W$ once the uniform cutoff is reached.
 
-The first static revision restores the final ring normalization in the level comparison and uses Mathlib's interval sum identities for both Abel summation and the peak argument. The principal character estimate now proves the lower bound for $\sum_{n\le N}\log n$ by induction from $n(\log(n+1)-\log n)\le1$ for positive $n$. The zero case is handled separately.
-
-Static comparison found the original `prime_window` signature and matching downstream source after the namespace and supplier changes. The new Lean files declare no axioms and contain no proof placeholders. [PrimeSeedAdmissibility](../../attack-on-primes/PrimeSeedAdmissibility.lean) declares a separate `RECORD_SEED_IS_PRIME` axiom. The generic predecessor proof references only earlier, general results. The native axiom reports must still be inspected for transitive assumptions. No result from the prior weak-PNT build certifies this candidate.
+The axiom reports and single-root export for the measured revision agree on `propext`, `Classical.choice` and `Quot.sound`. The separate `RECORD_SEED_IS_PRIME` axiom in [PrimeSeedAdmissibility](../../attack-on-primes/PrimeSeedAdmissibility.lean) is absent from the exported theorem.
 
 The adapted compact proof retains its [NOTICE](NOTICE) and [LICENSE](LICENSE).
-
