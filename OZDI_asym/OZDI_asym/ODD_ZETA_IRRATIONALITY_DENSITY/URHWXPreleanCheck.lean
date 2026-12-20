@@ -1,4 +1,4 @@
-import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXHeckeEulerCheck
+import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXHeckePlaceCheck
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXDedekindContour
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXGrandCounts
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX05EulerCheck
@@ -16,6 +16,7 @@ The selected applications retain their supplier hypotheses.
 namespace Secondgen.Admission.OddURH
 
 #print axioms WX01.selected_euler_orders
+#print axioms WX01.selected_place_orders
 #print axioms WX02.Prefix.selected_shared_of_moments
 #print axioms WX03.selected_orders_literal
 #print axioms WX03.selected_orders_labels

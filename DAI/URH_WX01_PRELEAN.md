@@ -4,8 +4,8 @@
 the logarithmic derivative route have [revision-specific receipts](URH_WX_NATIVE.md).
 The [finite coefficient tests](#finite-coefficient-tests-for-wx-01-and-wx-02)
 passed the joint check at `ea608b24f7`. The [BX-15 grid tests](#grid-tests-for-wx-01)
-passed the joint check at `a776f38708`. The new [Euler comparisons](#comparing-euler-logarithms-at-primes)
-are uncompiled pre-Lean source.
+passed the joint check at `a776f38708`. The [Euler comparisons](#comparing-euler-logarithms-at-primes)
+and [number-field place tests](#number-field-place-tests) are uncompiled pre-Lean source.
 The [task](URH_WX_TASKS/WX-01_Hecke_to_Grand.txt) and
 [revision 5, §31](https://github.com/randogelist/attack-on-stokes/blob/6e0f87d96d5f6ff36fbdad0942490c03128d2d21/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4806-L4820)
 require the same type. Write `F` for
@@ -34,6 +34,8 @@ of this argument.
 | `selected_cofinal_euler_cover h` | Euler comparisons at arbitrarily large exponent cutoffs. |
 | `selected_euler_cover G h` | Euler comparisons, optionally stopping at primes and squares with exact source reflection on the left third. |
 | `selected_residual_euler_cover G prim other` | Degree-one targets for primitive translates and Euler comparisons for the remaining objects. |
+| `selected_place_cover G h` | A [place test](#number-field-place-tests) with two local traces and critical-line reality samples per selected object. |
+| `selected_residual_place_cover G prim other` | Primitive translates as above and either cofinal comparisons or place tests for the remaining objects. |
 
 ## From a selected object to a witness
 
@@ -219,6 +221,96 @@ to supply [WX02.Tower.Diagonal](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DE
 `selected_euler_orders` uses the WX-03 individual-label record, a Grand
 image with its bounds and the WX-05 signed-order cases. None of these
 applications constructs the selected arithmetic data.
+
+## Number-field place tests
+
+**Uncompiled pre-Lean source.** Import
+[`URHWXHeckePlaceCheck`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckePlaceCheck.lean)
+for all six modules. The [joint pre-Lean entry point](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean)
+includes the previous Euler comparisons through this import.
+The direct endpoint `selected_place_cover G h`
+takes one `PlaceImage` per selected Hecke object. The field, the
+parameters, the labelled Grand list and the completion are fixed before
+a zero is given.
+
+### From prime ideals to an Euler branch
+
+A [`PlaceStandard K`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckePlaceSamples.lean)
+supplies a value $V$ holomorphic away from one possible pole on $\Re s=1$.
+At finite places of $K$ take $|a_v|\le 1$, setting $a_v=0$ on a finite
+deletion set. For real $r>2$ accumulating at $2$, require
+
+$$
+V(r)=\prod_v (1-a_v(Nv)^{-r})^{-1}.
+$$
+
+The formal input uses `HasProd` with [`WX02.twistedFactor`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindEuler.lean).
+`PlaceStandard.dedekind D Q` implements this for any supplied Dedekind
+continuation $D$ times the correction for $Q$. An identification with
+the selected Hecke value, allowing `OmitsFactors`, is still needed.
+
+[`PlaceLog.coeff`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckePlaces.lean)
+groups the logarithm by rational index,
+
+$$
+b(n)=\sum_v\sum_{\substack{k\ge 1\\(Nv)^k=n}}\frac{a_v^k}{k},
+\qquad |b(n)|\le [K:\mathbb Q].
+$$
+
+For a fixed $n$, each contributing place has only one possible exponent.
+All contributing prime ideals lie above the same rational prime. The
+ramification and inertia degree formula bounds their number, including
+at ramified primes. Distinct places of equal norm remain distinct summands.
+
+[`PlaceLog.hasProd_outside`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckePlaceSeries.lean)
+uses the same count before cancellation to dominate the sum of absolute
+values by $[K:\mathbb Q]\sum_{n\ge 2} n^{-\Re s}$. Regrouping by place
+and exponentiating gives the Euler product for $\Re s>1$. The identity
+principle then extends the sample comparison to that half-plane.
+For an existing `EulerBranch`, `LocalTraces.ofSamples` recovers the
+positive coefficients and requires `B.coeff 0 = 0` separately.
+
+### The two traces at a good rational prime
+
+[`coeff_prime` and `coeff_square`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckePlaceTraces.lean)
+give the two quantities to compare,
+
+$$
+T_1(p)=b(p)=\sum_{Nv=p}a_v,\qquad
+T_2(p)=2b(p^2)=\sum_{Nv=p}a_v^2+2\sum_{Nv=p^2}a_v.
+$$
+
+For example, two norm-$p$ places with parameters $1,-1$ contribute
+$0$ to $T_1$ and $2$ to $T_2$. A single norm-$p^2$ place with parameter
+$-1$ contributes $0$ and $-2$. Neither the square of the first trace
+nor the norm-$p$ places alone determine the second trace.
+
+[`PlaceTest.lift`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckePlaceLift.lean)
+adds the auxiliary traces to the source traces and sums the target
+traces over the labelled list. Use `LocalTraces.unit` for an absent
+auxiliary factor. The constructors `standard`, `linear` and `ofSamples`
+allow different fields and degrees across the list. Equality of both
+totals outside a finite set gives `PrimeMatch` at $d=3$. The individual
+bounds supply the higher-power bound even at the exceptional primes.
+`PlaceTest.transfer` therefore reaches each zero with $\Re s>1/3$.
+
+### Recovering the original point on the left third
+
+`AxisPhase` asks for a fixed multiplier $A$ such that $J=AV$ is analytic
+on the strip, $A$ is nonzero for $2/3\le\Re s<1$, and $J$ is real at
+critical-line points accumulating inside the strip. A constant phase
+can be absorbed into $A$. The reflected function
+$s\mapsto\overline{J(1-\bar s)}$ is analytic and agrees there with $J$.
+Thus a zero of $V$ at $\Re s\le1/3$ gives a zero at $1-\bar s$, where
+the multiplier can be cancelled. The finite omissions preserve both
+zeros. The Grand adapter returns the witness to $s$ with the same ordinate.
+
+`selected_residual_place_cover` retains the primitive translate test and
+allows either cofinal Euler comparisons or the place test for objects
+with zeros outside those marks. `selected_place_orders` retains the
+separate WX-02, WX-03, Grand and motivic inputs of `selected_euler_orders`.
+The selected standards, good-prime identities, reality samples and
+Grand mark implications remain open.
 
 ## Grid tests for WX-01
 

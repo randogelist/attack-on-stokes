@@ -52,6 +52,12 @@ of Euler logarithms. WX01.selected_cofinal_euler_cover uses increasing
 exponent cutoffs. WX01.selected_euler_cover also accepts primes and
 squares with reflection. WX01.selected_residual_euler_cover separates
 the primitive translates. The new modules are uncompiled.
+
+Pre-Lean URHWXHeckePlaceCheck imports the six number-field place modules.
+WX01.selected_place_cover G h takes a PlaceImage for each selected
+object. WX01.selected_residual_place_cover accepts the place test or
+cofinal Euler comparisons outside the primitive translates. The new
+place modules are uncompiled. See DAI/URH_WX01_PRELEAN.md.
 https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX01_PRELEAN.md
 
 [ ] Start with an arbitrary L : F.hecke.Object. Identify the arithmetic
@@ -107,6 +113,19 @@ https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX01_PRELEAN.m
     For two degree-one systems the good-prime matches alone propagate
     to every exponent. The actual Grand labels and their strip zero
     implications remain required.
+
+    Number-field place route (pre-Lean)
+    Give a PlaceStandard K with fixed local parameters and Euler
+    product samples at real points above 2 accumulating at 2. Compare
+    the sums of parameters at norm p and the sums of their squares
+    plus twice the sums at norm p². Include the auxiliary traces on
+    the source side. PlaceTest.lift derives the higher-power bound
+    from the individual bounds, including at the bad primes.
+    For AxisPhase give a fixed completion real on an accumulating set
+    of critical-line points. Its multiplier must be nonzero on the
+    right third. This returns the left third to the same object's
+    reflected zeros. Supply the selected identifications, good-prime
+    identities, completion data and labelled Grand implications.
 
 [ ] Check that the proof covers all selected general Hecke objects.
     Publish the witness at the original ρ, with any coordinate shift
