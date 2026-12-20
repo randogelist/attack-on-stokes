@@ -15,8 +15,8 @@ namespace NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 
 /-- Exact one-derivation Ax–Schanuel input over an algebraically closed
 constant field identified with the base field ℂ. -/
-def AxOneDerivationTheorem : Prop :=
-  ∀ (K : Type*) [Field K] [CharZero K] [Algebra ℂ K],
+def AxOneDerivationTheorem.{u} : Prop :=
+  ∀ (K : Type u) [Field K] [CharZero K] [Algebra ℂ K],
     ∀ (D : Derivation ℂ K K),
       (∀ z : K, D z = 0 → ∃ c : ℂ, algebraMap ℂ K c = z) →
       ∀ (n : ℕ), 0 < n →
@@ -31,9 +31,9 @@ def AxOneDerivationTheorem : Prop :=
                 (Set.range x ∪ Set.range y))
 
 /-- Apply the exact external Ax theorem to one finite family. -/
-theorem ax_trdeg_bound
-    (hAx : AxOneDerivationTheorem)
-    {K : Type*} [Field K] [CharZero K] [Algebra ℂ K]
+theorem ax_trdeg_bound.{u}
+    (hAx : AxOneDerivationTheorem.{u})
+    {K : Type u} [Field K] [CharZero K] [Algebra ℂ K]
     (D : Derivation ℂ K K)
     (hconst : ∀ z : K, D z = 0 → ∃ c : ℂ, algebraMap ℂ K c = z)
     (n : ℕ) (hn : 0 < n) (x y : Fin n → K)
