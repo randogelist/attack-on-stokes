@@ -27,6 +27,7 @@ theorem log_moment (k : ℕ) :
     rw [← intervalIntegral.integral_neg]
     apply intervalIntegral.integral_congr
     intro t _
+    dsimp only
     rw [show 2 * (k + 2) - 1 = 2 * k + 3 by omega, pow_add, mul_neg, mul_assoc]
   have hs : 0 < s k := by unfold s; positivity
   rw [h, log_power, arch_index, scale]
@@ -52,6 +53,7 @@ private theorem minus_split (k : ℕ) :
   rw [← intervalIntegral.integral_sub (hi (2 * (k + 2) - 1)) (hi (2 * (k + 2)))]
   apply intervalIntegral.integral_congr
   intro t _
+  dsimp only
   rw [show 2 * (k + 2) - 1 = 2 * k + 3 by omega,
     show 2 * (k + 2) = 2 * k + 3 + 1 by omega, pow_succ t (2 * k + 3), pow_add t (2 * k) 3]
   ring
@@ -94,6 +96,7 @@ private theorem plus_split (k : ℕ) :
   rw [← intervalIntegral.integral_add (hi (2 * (k + 2) - 1)) (hi (2 * (k + 2)))]
   apply intervalIntegral.integral_congr
   intro t _
+  dsimp only
   rw [show 2 * (k + 2) - 1 = 2 * k + 3 by omega,
     show 2 * (k + 2) = 2 * k + 3 + 1 by omega, pow_succ t (2 * k + 3), pow_add t (2 * k) 3]
   ring

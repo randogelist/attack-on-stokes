@@ -81,12 +81,14 @@ theorem poisson_at {j : ℕ} (hj : 1 ≤ j) (h : HadamardProduct F)
     exact lt_irrefl _ hz
   obtain ⟨hc₀,hc₁⟩ := completion_at (r := rCount m n) (c := cCount m n)
     hj (ES.logDiscK m n) F.value hd hnz
-  have hx : Q x ≠ 0 := by rw [heq.eq]; exact hc₀
+  have hx : Q x ≠ 0 := by rw [heq.eq_of_nhds]; exact hc₀
   have hy : Q (1 - x) ≠ 0 := by rw [hs x]; exact hx
   have hpair := (hr x hx).sub (hr (1 - x) hy)
   rw [reflected_deriv hq hs x,
     show logDeriv Q x - B - (-logDeriv Q x - B) = logDeriv Q x + logDeriv Q x by ring] at hpair
-  rw [← hc₁, ← (logDeriv_congr_nhds heq).eq]
+  have hld := (logDeriv_congr_nhds heq).eq_of_nhds
+  dsimp only [x] at hld
+  rw [← hc₁, ← hld]
   refine poisson_of_difference hj τ ht ?_
   exact hpair.congr_fun (fun i =>
     genus_difference (x := x) (ρ := zeroValue F i) (sample_right hj) i.1.property.1)
