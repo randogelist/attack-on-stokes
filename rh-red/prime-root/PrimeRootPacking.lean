@@ -212,26 +212,34 @@ private def build (env : Environment) (items : Array Item) (root dest : Name) :
 a separate, complete, single-root LeanExport stream. -/
 def run (root dest window : Name) (changes : Array (Name × Name)) : CoreM Unit := do
   let env ← getEnv
+  let started ← IO.monoMsNow
   let original ← proofAt env root
   unless original.type.isConstOf `RiemannHypothesis do throwError "Original RH type changed"
   checkAxioms root
+  let axiomsDone ← IO.monoMsNow
   let before ← scan env root {}
   IO.println s!"PrimeRoot scanned {before.order.size} declarations"
+  let scanned ← IO.monoMsNow
   let staged ← stage env before root changes
   let env ← getEnv
+  let stagedAt ← IO.monoMsNow
   let mid ← scan env staged before.graph
   for (src, replacement) in changes do
     unless mid.order.contains replacement && !mid.order.contains src do
       throwError "Exchange failed for {src}"
+  let exchanged ← IO.monoMsNow
   let items ← plan env mid staged window
+  let planned ← IO.monoMsNow
   build env items staged dest
   let env ← getEnv
+  let built ← IO.monoMsNow
   let finalThm ← proofAt env dest
   unless finalThm.type == original.type do throwError "Changed conclusion"
   checkAxioms dest
   let a ← collectAxioms root
   let b ← collectAxioms dest
   unless b.size == a.size && b.all (fun ax => a.contains ax) do throwError "Changed axioms"
+  let checked ← IO.monoMsNow
   let after ← scan env dest mid.graph
   let mut reached : NameHashSet := {}
   for n in after.order do reached := reached.insert n
@@ -244,5 +252,7 @@ def run (root dest window : Name) (changes : Array (Name × Name)) : CoreM Unit 
     if item.embed && reached.contains item.src then throwError "Retained folded input {item.src}"
   logInfo m!"PrimeRoot compound nodes {before.nodes} → {mid.nodes} → {after.nodes}, declarations {before.order.size} → {after.order.size}"
   unless after.nodes < before.nodes do throwError "No structural reduction"
+  let finished ← IO.monoMsNow
+  logInfo m!"PrimeRoot ms sourceAxioms={axiomsDone - started} scan={scanned - axiomsDone} stage={stagedAt - scanned} rescan={exchanged - stagedAt} plan={planned - exchanged} build={built - planned} validate={checked - built} finalScan={finished - checked} total={finished - started}"
 
 end PrimeRootPacking
