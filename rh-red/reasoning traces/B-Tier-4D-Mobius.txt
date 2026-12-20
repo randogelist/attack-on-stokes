@@ -44,9 +44,12 @@ All sums here have positive integer indices. Write x₊ = max(x,0).
     liminf_{M→∞} log(1+A_3(M))/log M = 0  ⇒  RiemannHypothesis.
 
 The arithmetic estimate remains OPEN. Sections 11–14 prove the conditional
-implications, including the precise quantifiers. Section 15 records what the
-finite computations actually checked. No native run or ERC reduction is
-claimed for the new argument.
+implications, including the precise quantifiers. Section 15 records the
+original computations. Sections 18–23 extend the argument in two ways.
+One exact formula covers every quotient range using squared sums over
+intervals. A second test uses O((log M)²) selected square scales and a
+smoothing degree fixed within each window. Both still need arithmetic
+cancellation. No new native work pass or ERC saving is claimed.
 
 Reading guide
 -------------
@@ -68,6 +71,12 @@ Reading guide
    15    Numerical checks, implementation and reproducibility
    16    The next arithmetic problem and the comparison to run
    17    Sources, revisions and evidence boundaries
+   18    Exact interval sums across all quotient ranges
+   19    Removing short intervals and a log-free window test
+   20    A smoothing degree that grows between windows
+   21    Sampling only a logarithmic number of squares per scale range
+   22    The sparse criterion, its cost and the remaining estimate
+   23    Reproducible checks for the extension
 
 This file is a companion to rh-red/B-Tier.txt, which treats the earlier
 one-sided tail derived from the first Riesz sum of Λ. The tail there and the
@@ -1844,12 +1853,767 @@ bound has a finite Bernoulli-polynomial proof. The first square interval
 outside the window is covered in the trivial integral. Averaging the
 alternating indicator once removes a logarithm from the sign comparison.
 
+18. EXACT INTERVAL SUMS ACROSS ALL QUOTIENT RANGES
+============================================================================
+
+18.1  What remains after the top square
+
+Section 16.1 handled the region d,e>N/√2, where floor(N²/(de))=1.
+The next question is whether every quotient range can be included while
+preserving cancellation with the square Z(N). The answer is yes at the
+level of identities. There is a representation in terms of squared
+Möbius sums on intervals, with a matrix whose row and column sums vanish.
+Its entries have both signs. The needed upper estimate remains open.
+
+The next two sections keep p fixed. In sections 20–22 it will depend
+on the outer window M, with all constants that matter made explicit.
+
+Write w_p, R_p and S_p for the functions w, R and S in section 11.
+Retain the normalization B_p=(2p+1) binom(2p,p). Define
+
+    K(z) = R_p(1/z) for 0<z≤1,               K(0) = 0,
+    m_r = Σ_{1≤d≤r} μ(d),                   m_0 = 0,
+    h_N = N Σ_{d≤N} μ(d)/d,                 c = w_p(1/N),
+    Q_N = Σ_{d,e≤N} μ(d)μ(e) K(de/N²).
+
+Thus Z(N)=h_N². Here K(1)=1 because w_p(1)=0. Unlike the sum T_p,
+Q_N contains every ordered pair and includes the diagonal. From (11.1),
+
+    S_p(N²) = 2Σ_{d≤N} μ(d)w_p(d/N²) + Q_N − h_N².             (18.1)
+
+18.2  Making the boundary vanish
+
+For integers 0≤r,s≤N set
+
+    L(r,s) = K(r/N)K(s/N) − K(rs/N²).
+
+All four edges of the square are zero. At r=0 this uses K(0)=0.
+At r=N it uses K(1)=1. Symmetry gives the other two edges. On cells
+indexed by 0≤r,s<N put
+
+    W(r,s) = L(r+1,s+1) − L(r+1,s) − L(r,s+1) + L(r,s).
+
+Telescoping in either index gives Σ_s W(r,s)=0 and Σ_r W(r,s)=0.
+Define the signed sum
+
+    G_p(N) = Σ_{0≤r<s<N} W(r,s) [m_s−m_r]².                    (18.2)
+
+The interval (r,s] includes s and excludes r. The square is unchanged
+if a constant is added to every m_r. Thus a common level of the
+summatory Möbius function disappears before any size estimate.
+
+Expand the squares, restore both orders and divide by two. The terms
+m_r² and m_s² vanish after summing because the row and column sums
+are zero. Consequently
+
+    G_p(N) = −Σ_{r,s<N} W(r,s) m_r m_s
+           = −Σ_{1≤d,e≤N} μ(d)μ(e) L(d,e)
+           = Q_N − [Σ_{d≤N} μ(d)K(d/N)]².                    (18.3)
+
+The middle equality follows directly by expanding m_r and m_s. The
+coefficient for a fixed d,e is the double tail from r=d and s=e to
+N−1. It telescopes to L(d,e). Empty tails when d=N or e=N agree with
+the zero edges.
+
+The last square has an exact correction. By grouping jd by its product,
+
+    Σ_{d≤N} μ(d)K(d/N)
+      = h_N − Σ_{d≤N} μ(d) Σ_{j≤N/d} w_p(jd/N)
+      = h_N − Σ_{k≤N} w_p(k/N) Σ_{d|k} μ(d)
+      = h_N − c.
+
+Substitute into (18.1) to obtain the all-range identity
+
+    S_p(N²) = G_p(N) + E_p(N),                                (18.4)
+
+    E_p(N) = 2Σ_{d≤N} μ(d)w_p(d/N²) + c² − 2c h_N.
+
+There is no smoothing approximation in (18.4). The factor c and the
+minus sign in the mixed term both matter.
+
+18.3  A uniform-in-N error for fixed p
+
+The divisor identity also gives Σ_{d≤N} μ(d)floor(N/d)=1. Therefore
+
+    h_N = 1 + Σ_{d≤N} μ(d){N/d},              |h_N|≤N+1,
+
+where braces denote fractional part. Since c≤B_p N^(−p) and each
+w_p(d/N²)≤B_p N^(−p), the exact correction satisfies
+
+    |E_p(N)| ≤ 2B_p N^(1−p) + B_p² N^(−2p) + 2B_p(N+1)N^(−p)
+             ≪_p N^(1−p).                                    (18.5)
+
+For p=3 this is O(N^(−2)). This estimate concerns G_p with all its
+signed cells. It does not improve the error of the original truncated
+statistic T_p−Z in (11.3). Keeping more arithmetic information is what
+made the much smaller correction possible.
+
+18.4  Two checks at small N
+
+For N=1, Q_N=Z(N)=1 and G_p(1)=S_p(1)=0. For p=3, N=2 one has
+
+    w_3(1/2)=35/16,            w_3(1/4)=w_3(3/4)=945/1024,
+    K(1/2)=−3/16,              K(1/4)=−17/512,
+    L(1,1)=35/512,             h_2=1.
+
+The cell matrix is (35/512) times the two by two matrix with diagonal
+1 and off-diagonal −1. With m_0=0 and m_1=1 this gives G_3(2)=−35/512.
+The square correction c²−2c h_2 is 210/512. The short sum in (18.4)
+is −1295/512. The total is −35/16, also obtained directly from
+w_3(1/4)−w_3(1/2)−w_3(3/4).
+
+For N=3 the same calculation gives G_3(3)=1120/177147>0. More
+specifically W(0,1)=−2240/531441 and W(1,2)=5600/531441. The
+squares in (18.2) alone confer no definite sign.
+
+
+19. REMOVING SHORT INTERVALS AND A LOG-FREE WINDOW TEST
+============================================================================
+
+19.1  A bound on a cell of the signed matrix
+
+For p≥3 the weights satisfy |W(r,s)|≤C_p/N². To see the uniformity
+near zero, set u=1/z in (11.2). Between adjacent points z=1/j the
+fractional part has derivative −1/z² and second derivative 2/z³.
+The first nonzero term of (11.2) has a factor z^p. Hence on these
+open pieces
+
+    K(z)=O_p(z^p),    K'(z)=O_p(z^(p−2)),    K''(z)=O_p(z^(p−4)).
+
+The function K(z)=1/z−Σ_{j≤1/z} w_p(jz) and its first two derivatives
+agree across each positive breakpoint, since w_p, w_p' and w_p'' vanish
+at 1. In particular K' is bounded and
+
+    J(z) = K'(z)+zK''(z) = O_p(z^(p−3))
+
+is bounded even in the cubic case. On the unit square the mixed
+derivative of K(u)K(v)−K(uv) is K'(u)K'(v)−J(uv). Each cell has area
+1/N². Integrating this bounded derivative over a cell gives W(r,s).
+For a cell on an axis, first integrate with its zero edge moved a
+positive distance inward, then take the limit by continuity. No
+derivative at the corner itself is required.
+
+19.2  The length cutoff
+
+The elementary interval bound is |m_s−m_r|≤s−r. For an integer H≥1
+the total absolute contribution from cells with 1≤s−r≤H is at most
+
+    (C_p/N²) Σ_{l≤min(H,N−1)} (N−l) l² ≪_p H³/N.
+
+With H=floor(N^(2/3)) this is O_p(N). Define
+
+    G_long(N) = Σ_{0≤r<s<N, (s−r)³>N²} W(r,s)[m_s−m_r]².
+
+Then S_p(N²)=G_long(N)+O_p(N) by (18.4) and (18.5). No estimate of
+Möbius cancellation was used for the discarded intervals. This length
+cutoff and the earlier product cutoff of section 11 belong to different formulas.
+
+19.3  What the new window must satisfy
+
+Use the same window convention as before and define
+
+    C_p(M) = (1/M) Σ_{√M<N≤M} (G_long(N))₊ / N.
+
+Replacing G_long by G_p changes C_p by a bounded amount because the
+positive part is 1-Lipschitz. Replacing it by T_p−Z changes the average
+by O_p(log(2M)) by (11.3). Consequently the zero-liminf test for
+log(1+C_p(M))/log M is equivalent to (W) for this same fixed p. Indeed
+adding O(log M) to a nonnegative subpower sequence along successful
+cutoffs preserves its subpower property, in either direction.
+
+There is a sharper quantitative obstruction. Applying section 12.2 with
+the O_p(N) error just proved and then the bounded weight of section 12.4
+gives
+
+    ∫_1^(M²) |S_p(y)| dy/y ≪_p M(1+C_p(M)).
+
+If ζ(ρ)=0 with 1/2<σ=Re ρ<1, (13.2) therefore forces
+
+    C_p(M) ≥ c_(p,ρ) M^(2σ−1) − C'_p                      (19.1)
+
+for every sufficiently large M. The logarithmic subtraction of (13.3)
+has disappeared. This improves the error term. The exponent in the
+open arithmetic estimate is unchanged.
+
+19.4  Why taking all absolute values is expensive
+
+Write m̄=N^(−1)Σ_{r<N} m_r. By the cell bound and the exact variance
+identity,
+
+    |G_p(N)| ≤ (C_p/N²) Σ_{r<s<N}(m_s−m_r)²
+             = (C_p/N) Σ_{r<N}(m_r−m̄)².
+
+This is a sufficient two-sided comparison if the variance can be
+controlled. The signed form can be much smaller. In particular (19.1)
+only needs control of the positive excess averaged over the window.
+The variance bound alone has not supplied that control.
+
+
+20. A SMOOTHING DEGREE THAT GROWS BETWEEN WINDOWS
+============================================================================
+
+20.1  A different way to reduce the arithmetic at a given scale
+
+The constant implicit in (11.2) depends on p. Direct substitution of
+p≈log M in that estimate would leave the size of the constant unknown.
+This section starts again from (11.1) and keeps explicit dependence on p.
+
+For an integer M≥2 take
+
+    p = max(3,ceil(log₂ M)),           q₀ = ceil((3p+1)/4).
+
+Use this single p in every sum and every integral for this window. In
+particular, as x varies in S_p(x), or m varies in S_p(x/m), the degree
+does not change. At the next outer window it may change.
+
+For 1≤N≤M set X=N² and define the new residual
+
+    V_M(N) = 2 Σ_{1≤d<e≤N, floor(X/(de))<q₀}
+                      μ(d)μ(e)R_p(X/(de)) − Z(N).              (20.1)
+
+Equivalently retain q₀ de > X. This requires only q=1,…,q₀−1 in the
+polynomial sums over multiples. Z(N) continues to use every d≤N.
+The aim is the following estimate with an absolute constant,
+
+    |S_p(N²)−V_M(N)| ≤ 10 N p².                               (20.2)
+
+20.2  An elementary remainder estimate with explicit constants
+
+Let B₁*(x)={x}−1/2, extended with period one. Given a periodic function
+B_j* of mean zero, define B_(j+1)* to be its periodic primitive with
+mean zero. For any v, subtract its average on [v−1/2,v+1/2]. Then
+
+    |B_(j+1)*(v)| ≤ ||B_j*||∞ ∫_(−1/2)^(1/2) |s| ds
+                   = ||B_j*||∞ / 4.
+
+Since ||B₁*||∞≤1/2, we have ||B_p*||∞≤2·4^(−p). These functions are
+normalized periodic primitives. The symbol B_p without a star still
+denotes (2p+1) binom(2p,p).
+
+Integration by parts between the jumps of B₁*(ut) gives
+
+    ∫_0^1 B₁*(ut) w_p'(t) dt = Σ_{j≤u} w_p(j/u) − u = −R_p(u).
+
+Each interior jump contributes w_p(j/u) and the endpoints vanish.
+Repeat integration by parts p−1 times. All boundary terms vanish
+because the derivatives of w_p of orders below p vanish at 0 and 1.
+
+    R_p(u) = (−1)^p u^(1−p) ∫_0^1 B_p*(ut) w_p^(p)(t) dt.
+
+For the remaining derivative use its exact squared integral. Integrating
+by parts p times with the polynomial on [0,1] gives
+
+    ∫_0^1 |w_p^(p)|² dt
+        = (−1)^p ∫_0^1 w_p(t) w_p^(2p)(t) dt
+        = B_p (2p)!.
+
+Indeed the leading coefficient of w_p is (−1)^p B_p and its integral
+is one. By Cauchy–Schwarz and the arithmetic-geometric mean inequality,
+
+    ||w_p^(p)||₁ ≤ √(2p+1) (2p)!/p!
+                  ≤ √(2p+1) ((3p+1)/2)^p.
+
+The last line uses the p factors p+1,…,2p. Consequently
+
+    |R_p(u)| ≤ 2u√(2p+1) ((3p+1)/(8u))^p.                    (20.3)
+
+The right side decreases with u for p>1. At u=(3p+1)/4 the base in
+parentheses is 1/2. For every omitted product with u=X/(de)≥q₀,
+
+    |R_p(u)| ≤ 2p√(2p+1) 2^(−p) ≤ 2p√(2p+1)/M.
+
+Even charging all N² ordered pairs gives at most 2Np√(2p+1). The
+diagonal with u<q₀ costs at most Np(2p+2) since q₀≤p and
+0≤w_p(t)≤2p+1. The short sum in (11.1) costs at most 2N(2p+1).
+For p≥3 the sum of these bounds is ≤10Np². This proves (20.2).
+
+20.3  Checking the sign estimate and the nonvanishing multiplier
+
+Narrower weights could, in principle, hide a particular zero from the
+transform. The following two estimates show why this does not happen.
+
+First, the normalization gives
+
+    ∫_0^1 w_p(t) dt/t = (2p+1)/p.
+
+Thus h_p(x)=w_p(1/x)−2w_p(2/x) has absolute integral against dx/x
+on [1,∞) at most 3(2p+1)/p≤7. Section 12.4 now has a bound independent
+of both M and p. In fact |I(Y)|≤7, so the averaged identity has absolute
+value at most 14. It follows that
+
+    ∫_1^Y |S_p(y)|dy/y ≤ 7∫_1^Y (S_p(y))₊ dy/y + 42.           (20.4)
+
+Second, let T be a random variable on [0,1] with density w_p. Direct
+beta integrals give
+
+    E(T)=1/2,    E[(T−1/2)²]=1/[4(2p+3)],    E(1/T)=(2p+1)/p.
+
+Fix a hypothetical zero ρ with σ=Re ρ in (1/2,1). Integrating the
+derivative of t^(ρ−1) between t and 1/2 bounds the difference by
+
+    |t^(ρ−1)−2^(1−ρ)| ≤ 2|ρ−1| |t^(−1/2)−√2|
+                       ≤ 4|ρ−1| |t−1/2|/√t.
+
+Cauchy–Schwarz therefore gives
+
+    |E(T^(ρ−1))−2^(1−ρ)|
+        ≤ 2|ρ−1| √[(2p+1)/(p(2p+3))] → 0.
+
+The complete transform in section 13 is (1−2^(1−ρ)) E(T^(ρ−1)).
+It tends to (1−2^(1−ρ))2^(1−ρ), which is nonzero. Its tail beyond
+Y=M² costs at most 7Y^(−σ). For this one fixed zero the truncated
+transform is bounded away from zero for all sufficiently large M.
+
+Using (13.1) and (13.2) within each window gives the uniform obstruction
+
+    c_ρ M^(2σ) ≤ ∫_1^(M²) |S_p(y)| dy/y,            c_ρ>0.      (20.5)
+
+Both the weight and the transform have been checked as p grows. Nothing
+requires a common lower bound simultaneously for zeros at every height.
+
+20.4  First consequence for complete windows
+
+Since B_p≤(2p+1)4^p, differentiating the polynomial yields
+
+    ||w_p||∞ ≤ 2p+1,             Lip(w_p) ≤ 4p(2p+1).
+
+The extension by zero has the same Lipschitz bound. Repeating section
+12.2 with (20.2) costs O(Np²) on a square interval. The initial stretch
+through (floor(√M)+1)² costs O(Mp). Define
+
+    A_move(M) = (1/M) Σ_{√M<N≤M} (V_M(N))₊ / N.
+
+Then (20.4) implies ∫_1^(M²)|S_p|dy/y ≪ M[p²+A_move(M)].
+Consequently any offending zero would force
+
+    A_move(M) ≥ c'_ρ M^(2σ−1) − C p².
+
+This already replaces the former power-sized range of quotients by a
+logarithmic range. The following step reduces the number of square
+scales at which a value has to be tested.
+
+
+21. A SPARSE SET OF SQUARE SCALES
+============================================================================
+
+21.1  A polynomial on each short multiplicative interval
+
+Partition [M,M²] into consecutive blocks [a,b]. Start at a=M, choose
+b=min(8a/7,M²) and continue from b. Write α=a/b, z=a/y for a≤y≤b,
+so 7/8≤α≤z≤1. On this interval freeze the summation at a and put
+
+    P(z) = Σ_{1≤n≤a} μ(n) B_p (nz/a)^p (1−nz/a)^p.
+
+This is a polynomial of degree at most 2p. It is an auxiliary object
+in the proof. Constructing it explicitly could require Möbius values up
+to M². Only V_M(N) will be needed in the actual finite test.
+
+For a<n≤y the newly entering argument n/y is at least 7/8. Hence
+4(n/y)(1−n/y)≤7/16<1/2. Uniformly throughout the block,
+
+    |S_p(y)−P(a/y)| ≤ (2p+1)b/M = e_b.                         (21.1)
+
+The error is small because the order of vanishing at the endpoint grows
+with the window. An estimate just from the number of new terms would
+be too large.
+
+21.2  A finite angular grid
+
+Let
+
+    c=(1+α)/2,     h=(1−α)/2,     z(θ)=c+h cos θ,
+    Q(θ)=sin θ · P(z(θ)),         D=2p+1,        K=512D.
+
+Here K is a number of cells, unrelated to the earlier kernel K(z).
+The function Q is an odd trigonometric polynomial of degree at most D.
+On 0≤θ≤π the sine is nonnegative. Substitution therefore gives
+
+    ∫_α^1 P(z)₊ dz = h∫_0^π Q(θ)₊ dθ,
+    ∫_α^1 |P(z)| dz = h∫_0^π |Q(θ)| dθ.
+
+Divide [0,π] into K equal cells. Choose one angle θ_j in each cell,
+set y_j=a/z(θ_j) and N_j=ceil(√y_j). We may use midpoints, or any
+interior choice fixed before evaluating the residuals. Use integer
+indices only once if rounding produces duplicates. All obey N_j≤M.
+
+A rational implementation can choose z directly. Approximate
+cos((j+1/2)π/K) to absolute error ≤1/(4K²), 0≤j<K, by a rational r_j.
+The nearest boundary cosine is at least 1−cos(π/(2K))≥1/(2K²)
+away. This follows by the cosine difference identity and the lower
+chord bound for sine. Thus r_j is inside the correct cell and
+y_j=a/(c+h r_j) is rational. The ceiling of its square root can be
+decided by integer comparisons. No comparison at an unresolved cosine
+boundary is needed.
+
+21.3  Why a short grid controls a sign-sensitive integral
+
+We prove the derivative bound needed for the grid to see a narrow
+polynomial peak. Normalize full-circle integrals in this paragraph by
+dθ/(2π). For r≥1 put
+
+    U_r(θ)=Σ_{k=0}^{r−1} exp(ikθ),       F_r=|U_r|²/r.
+
+The Fourier coefficient of F_r at k is (1−|k|/r)₊. Consequently the
+kernel 2F_(2D)−F_D has coefficient one for |k|≤D. Convolution with
+it reproduces Q. Orthogonality of exponentials and Cauchy–Schwarz give
+
+    ||F_r'||₁ ≤ (2/r) ||U_r||₂ ||U_r'||₂
+               = (2/r) √r (Σ_{k<r} k²)^(1/2) ≤ 2r/√3.
+
+Differentiate the convolution and use the triangle inequality under
+the integral. The resulting factor is at most 10D/√3<6D. Oddness of
+Q makes the absolute integrals on each half-circle equal, also for
+its even derivative Q'. Returning to ordinary integrals,
+
+    ∫_0^π |Q'(θ)|dθ ≤ 6D ∫_0^π |Q(θ)|dθ.                      (21.2)
+
+For one angular cell of width π/K, its integral of Q₊ is at most
+the width times Q(θ_j)₊ plus the width times the integral of |Q'|
+on that cell. This uses only the fundamental theorem of calculus and
+the 1-Lipschitz positive part. Sum the cells and apply (21.2).
+
+    ∫_α^1 P(z)₊ dz
+       ≤ hπ max_j P(z(θ_j))₊ + (6πD/K) ∫_α^1 |P(z)| dz.
+
+The derivative error is proportional to the unknown absolute mass.
+We will absorb it using the one-sided estimate instead of bounding all
+coefficients of P in absolute value.
+
+21.4  Move the samples to integer squares
+
+For N_j=ceil(√y_j), one has 0≤N_j²−y_j≤2N_j. The Lipschitz estimate
+of section 20.4 gives
+
+    |S_p(y_j)−S_p(N_j²)| ≪ p²N_j.
+
+Indeed there are at most N_j² terms and their argument differences
+are at most (N_j²−y_j)/y_j=O(1/N_j) for y_j≥1. First use the
+polynomial at the point y_j inside its block, and only then pass to
+the square. The rounded square itself may be outside the block.
+
+Let D_M be the largest (V_M(N_j))₊/N_j over the selected indices in
+all blocks. Equations (20.2) and (21.1) imply
+
+    max_j P(z(θ_j))₊ ≪ √b (D_M+p²) + e_b
+
+on a block ending at b. Changing from dz to dz/z costs at most 8/7.
+Use (21.1) again for the integrals and write
+
+    U(a,b) = ∫_a^b |S_p(y)|dy/y,     U₊(a,b)=∫_a^b (S_p(y))₊ dy/y.
+
+With absolute C we obtain
+
+    U₊(a,b) ≤ C[√b(D_M+p²)+e_b] + γ U(a,b),
+    γ = (8/7)·6πD/K = (8/7)·6π/512.                           (21.3)
+
+Controlling the coefficient γ is essential. Merely approximating the
+function at a few points does not give a one-sided integral bound.
+
+
+22. THE SPARSE CRITERION, ITS COST AND THE REMAINING ESTIMATE
+============================================================================
+
+22.1  Absorb the missed part of the integral
+
+For the blocks of section 21 the right endpoints satisfy Σ√b ≪ M and
+Σb ≪ M². Both estimates follow from geometric sums and the possibly
+shortened final block. Thus Σ e_b ≪ pM. The initial interval [1,M]
+costs O(pM) by |S_p(y)|≤(2p+1)y. Let U=U(1,M²) and U₊=U₊(1,M²).
+Summing (21.3) yields
+
+    U₊ ≤ C M(D_M+p²) + γ U.
+
+By (20.4), U≤7U₊+42. The grid was chosen so that
+
+    7γ = 3π/32 < 1.
+
+Moving that multiple of U to the left proves
+
+    U ≪ M(D_M+p²).                                             (22.1)
+
+Combining (22.1) with (20.5) gives a quantitative contrapositive.
+Each zero ρ with σ=Re ρ in (1/2,1) would force
+
+    D_M ≥ c_ρ M^(2σ−1) − C p²
+
+for every sufficiently large integer M, for any allowed selection of
+one sample in each angular cell. In particular the following suffices
+for ordinary RH.
+
+    liminf_{M→∞} log(1+D_M)/log M = 0.                          (S)
+
+This estimate remains OPEN. It is also sufficient to obtain the
+subpower bound on a chosen unbounded subsequence of M, for example
+along an unbounded subsequence of powers of two. The proof only needs
+to contradict the lower bound imposed on every sufficiently late M.
+
+22.2  What a single outer test requires
+
+    1. Fix M, choose p and q₀ from section 20, and sieve μ through M.
+    2. Split [M,M²] into the successive 8/7 blocks of section 21.
+    3. Select one continuous point in each angular cell. Round its
+       square root upward and retain distinct integer N values.
+    4. For each such N form (20.1), with the same p throughout.
+    5. Take the maximum of the positive residuals divided by N.
+
+The grid has at most
+
+    512(2p+1) ceil(log M / log(8/7))
+
+points before repeated integer indices are removed. This is O((log M)²).
+The explicit constant is large. For small M the rule can reduce to
+testing every available integer in the window. It is an asymptotic
+sampling theorem. It does not imply a practical speedup at every M.
+
+All polynomial work can use rational arithmetic. The auxiliary
+polynomial P and the original sum S_p up to M² need never be formed
+by the test itself. At one N the retained rows use only q<q₀=O(p).
+For fixed d, sum a quotient group using the p+1 prefix moments
+Σ_{e≤t} μ(e)e^(p+i), 0≤i≤p. Generate successive powers by multiplication.
+Precompute the power sums in q by their own prefix recurrence. The
+reciprocal term uses the separate prefix Σ_{e≤t} μ(e)/e.
+
+One evaluation costs O(Np² + p²) arithmetic operations with these
+recurrences. Within a block there are O(p) choices with N≤√b+1.
+Summing the costs over the blocks gives O(M(log M)³) arithmetic
+operations for the grouped sums, even before removing duplicates.
+This operation count assumes the grid has been chosen. It excludes
+bit complexity and applies to one chosen outer cutoff M.
+
+An exact common denominator can grow large. For fixed-precision
+enclosures use U₀=M⁴ and approximate each reciprocal by
+floor(U₀/d)/U₀. In any ordered pair the product error is at most
+2/U₀. The retained reciprocal contribution and the full square each
+have at most N² ordered pairs times the scale N². Together their
+absolute error is at most 4N⁴/U₀≤4. The polynomial contributions
+stay exact with integer denominators X^(2p). Round the final estimate
+outward. A bounded additive allowance cannot change the zero-liminf
+test. The short reference code below instead uses exact fractions.
+
+22.3  What has changed mathematically
+
+The interval identity of section 18 preserves the original smoothing
+degree and includes every quotient. It gives an exact signed expression
+in partial-sum increments, followed by a provable short-interval cut.
+
+The sparse test changes the smoothing degree between windows and keeps
+a controlled range of quotients. It replaces an average of many residuals
+by a maximum over a prescribed grid. No equivalence between the numerical
+values of this maximum and A_3(M) is asserted.
+
+The remaining arithmetic problem can now be stated entirely at the
+chosen grid indices. For arbitrarily large successful M one would need
+the signed off-diagonal sum in (20.1) to be at most
+
+    N² (Σ_{d≤N} μ(d)/d)² + N M^ε
+
+at all selected N, for arbitrarily small ε>0. The order of quantifiers
+is important. For each ε and each lower cutoff, one common M must work
+for every sample of that window. Different cutoffs for individual
+samples do not give (S).
+
+These changes reduce what must be evaluated or estimated. They do
+not by themselves prove the required comparison. Their effect on the
+size of a closed Lean proof can be measured only after an independent
+arithmetic provider is supplied.
+
+
+23. REPRODUCIBLE CHECKS FOR THE EXTENSION
+============================================================================
+
+23.1  What the program checks
+
+The reference program below is self-contained Python 3.9 or later.
+Copy the lines between the two markers to a file and run with ordinary
+Python with assertions enabled. It requires only the standard library.
+The checks were run using exact integers and fractions. Converting to
+a decimal is restricted to printing the final values.
+
+For each p in {1,2,3,4,7} and N from 1 through 32 the code constructs
+the complete cell matrix, checks that its row sums vanish and verifies
+(18.4) against the original smoothed sum. It separately compares the
+grouped polynomial evaluation with explicit enumeration of the retained
+pairs for that p and N. This is 160 cases of each identity. The cases
+with p<3 test finite algebra only. The moving-degree argument uses p≥3.
+
+The direct comparator sieves to 1024² to make an independent evaluation
+possible. The grouped evaluation reads μ only at indices through N. In
+the next table each row has M=N. These are endpoint diagnostics, with
+values divided by N and rounded to ten decimal places.
+
+    N       p   q₀    Groups        V_M(N)/N          S_p(N²)/N
+    -----------------------------------------------------------
+      16    4    4        11    −0.1244096408      −0.0421441215
+      32    5    4        23    −0.0940302178      −0.0390253505
+      64    6    5        58    −0.1048017209      −0.0472002429
+     128    7    6       136    −0.0640912788      −0.0354731459
+     256    8    7       317    −0.0559993585      −0.0272113815
+     512    9    7       638    −0.0299508923       0.0123361811
+    1024   10    8      1431     0.0271463329       0.0589328694
+
+The group count includes nonempty ranges on rows with μ(d)≠0. At N=512
+the signs differ. Equation (20.2) allows this because it controls the
+absolute error at the scale Np². This example rules out using equality
+of signs as a shortcut.
+
+23.2  Complete checks at four small outer windows
+
+For M=16,64,256,1024 the continuous grid rounds to every integer from
+√M+1 through M when the angles are chosen strictly inside their cells.
+Indeed on a block,
+
+    |d√y/dθ| = √y h |sin θ|/(2z) ≤ M/28.
+
+Adjacent sampled square roots within a block or across a shared endpoint
+are separated by at most 2πM/(28K), below one for these four M. The
+first and last points are within one of the corresponding endpoints.
+Since √M is an integer and the first point is strictly larger, taking
+ceilings visits the entire range without a skip. The reference code
+therefore evaluates each integer once and needs no trigonometric
+rounding in these checks.
+
+    M       Distinct N     Maximizing N         D_M
+    -------------------------------------------------
+      16            12                9    0.0969201205
+      64            56                9    0.1103351523
+     256           240               19    0.0877617836
+    1024           992              280    0.0980365395
+
+The maximum can occur well inside the window. At M=1024, taking only
+the last square would give about 0.02715 instead of about 0.09804.
+These four complete finite windows do not settle the liminf. The
+earlier A_3 values in section 15 used a fixed cubic weight, a different
+product cutoff and an average. D_M measures a maximum instead.
+
+23.3  Reference implementation
+
+BEGIN PYTHON
+from fractions import Fraction as F
+from math import comb, isqrt, lcm
+
+def sieve(n):
+    mu = [1] * (n + 1)
+    mu[0] = 0
+    mark = bytearray(n + 1)
+    for r in range(2, n + 1):
+        if not mark[r]:
+            for j in range(r, n + 1, r):
+                mark[j] = 1
+                mu[j] *= -1
+            for j in range(r*r, n + 1, r*r):
+                mu[j] = 0
+    return mu
+
+def beta(p):
+    return (2*p+1)*comb(2*p,p)
+
+def direct(n,p,mu):
+    x = n*n
+    a = sum(mu[j]*(j*(x-j))**p for j in range(1,x+1) if mu[j])
+    return F(beta(p)*a,x**(2*p))
+
+def interval(n,p,mu):
+    x = n*n
+    def w(a,b):
+        return F(beta(p)*(a*(b-a))**p,b**(2*p))
+    def k(a,b):
+        if a == 0:
+            return F(0)
+        return F(b,a)-sum(w(a*j,b) for j in range(1,b//a+1))
+    v = [k(d,n) for d in range(n+1)]
+    L = [[v[d]*v[e]-k(d*e,x) for e in range(n+1)]
+         for d in range(n+1)]
+    W = [[L[r+1][s+1]-L[r+1][s]-L[r][s+1]+L[r][s]
+          for s in range(n)] for r in range(n)]
+    assert all(sum(row)==0 for row in W)
+    m = [0]
+    for d in range(1,n+1):
+        m.append(m[-1]+mu[d])
+    g = sum(W[r][s]*(m[r]-m[s])**2
+            for r in range(n) for s in range(r+1,n))
+    h = sum(mu[d]*F(n,d) for d in range(1,n+1))
+    c = w(1,n)
+    correction = 2*sum(mu[d]*w(d,x) for d in range(1,n+1))
+    assert g+c*c-2*c*h+correction == direct(n,p,mu)
+    return g
+
+def grouped(n,p,mu):
+    x, q0 = n*n, (3*p+4)//4
+    cut = x//q0
+    den = lcm(*range(1,n+1))
+    inv = [0]
+    cols = [[0] for i in range(p+1)]
+    for e in range(1,n+1):
+        inv.append(inv[-1]+mu[e]*(den//e))
+        for i,col in enumerate(cols):
+            col.append(col[-1]+mu[e]*e**(p+i))
+    coeff = [None]
+    for q in range(1,q0):
+        coeff.append([beta(p)*(-1)**i*comb(p,i)*x**(p-i)
+                      *sum(j**(p+i) for j in range(1,q+1))
+                      for i in range(p+1)])
+    main = poly = groups = 0
+    for d in range(1,n):
+        if not mu[d]:
+            continue
+        lo = max(d,cut//d)
+        if lo >= n:
+            continue
+        main += mu[d]*(den//d)*(inv[n]-inv[lo])
+        while lo < n:
+            q = x//(d*(lo+1))
+            assert 0 < q < q0
+            hi = min(n,x//(d*q))
+            assert hi > lo
+            poly += mu[d]*sum(coeff[q][i]*d**(p+i)
+                              *(col[hi]-col[lo])
+                              for i,col in enumerate(cols))
+            groups += 1
+            lo = hi
+    v = F(x*(2*main-inv[n]**2),den**2)-F(2*poly,x**(2*p))
+    return v,groups
+
+def explicit(n,p,mu):
+    x, q0 = n*n, (3*p+4)//4
+    a = -x*sum(F(mu[d],d) for d in range(1,n+1))**2
+    for d in range(1,n):
+        for e in range(d+1,n+1):
+            h = d*e
+            if x//h < q0:
+                t = sum((j*(x-j))**p for j in range(h,x+1,h))
+                a += 2*mu[d]*mu[e]*(F(x,h)-F(beta(p)*t,x**(2*p)))
+    return a
+
+mu = sieve(1024**2)
+for p in (1,2,3,4,7):
+    for n in range(1,33):
+        interval(n,p,mu)
+        assert grouped(n,p,mu)[0] == explicit(n,p,mu)
+assert interval(2,3,mu) == F(-35,512)
+for n in (16,32,64,128,256,512,1024):
+    p = max(3,(n-1).bit_length())
+    v,groups = grouped(n,p,mu)
+    s = direct(n,p,mu)
+    assert abs(s-v) <= 10*n*p*p
+    print(n,p,(3*p+4)//4,groups,round(float(v/n),10),
+          round(float(s/n),10))
+
+for M in (16,64,256,1024):
+    p = max(3,(M-1).bit_length())
+    start = isqrt(M)+1
+    best,where = max((max(F(0),grouped(n,p,mu)[0]/n),n)
+                     for n in range(start,M+1))
+    print("window",M,M-start+1,where if best else None,
+          round(float(best),10))
+END PYTHON
+
 End status
 ----------
 
-The measured reductions belong to the existing closed project proof.
-The 4D route gives exact identities, sufficient mathematical estimates
-and reproducible finite tests. The central remaining task is an
-independent bound on the positive excess T_p(N)−Z(N) in (W).
-Until that estimate is established and a complete Lean application
-checked and measured, its contribution to verified ERC savings is zero.
+Sections 18–23 extend the paper argument recorded in the earlier version
+afd9ab392f70860c9aee7ceb71bfde5b47d24758. The exact identities, explicit
+error estimates and sparse implication are mathematical work on paper.
+The reference computations check the specified finite cases. The new
+estimates still require signed arithmetic cancellation in (W) or (S).
+No new Lean compilation, proof-size measurement or certification is
+attached to this extension.
