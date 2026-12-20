@@ -8,6 +8,9 @@ passed the joint check at `a776f38708`. The new [finite local degree test](#full
 extends the [Euler comparisons](#comparing-euler-logarithms-at-primes)
 and [number-field place tests](#number-field-place-tests). The degree
 modules are uncompiled pre-Lean source.
+The [PreLean prefix](URH_WX01_PRELEAN_PREFIX.txt) maps all 29 modules
+to their entry points and recorded checks.
+
 The [task](URH_WX_TASKS/WX-01_Hecke_to_Grand.txt) and
 [revision 5, §31](https://github.com/randogelist/attack-on-stokes/blob/6e0f87d96d5f6ff36fbdad0942490c03128d2d21/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4806-L4820)
 require the same type. Write `F` for

@@ -972,6 +972,7 @@ Direct source index:
   F-06, F-07 (ExactFamilyCoverage.hecke), F-10.
 Current gap:
   No concrete cover instance is supplied by the indexed selected context.
+  DAI/URH_WX01_PRELEAN_PREFIX.txt lists the conditional constructions and the inputs each requires for h1.
 WX -> BX exit criterion:
   Complete paper construction of the actual zero-preserving provider for the selected families; named Lean instance remains a separate verification step.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
@@ -4913,6 +4914,7 @@ Required contract:
 Available composition:
   Direct cover, or heckeCoverOfCompletion G matchL on the actual selected family.
   DAI/URH_WX01_PRELEAN.md indexes the WX01 endpoints. selected_local_cover uses only the chosen completions. selected_hecke_cover derives matchL from gamma expansions and cofinal odd matches.
+  DAI/URH_WX01_PRELEAN_PREFIX.txt maps the 29 modules to the check targets and identifies which revisions Worker 1 checked.
   WX01.log_cover uses finite logarithmic derivative comparisons. WX01.selected_log_cover separates translated primitive characters from the remaining selected cases.
   WX01.selected_providers G liftL h2 h3 uses GammaLift with the odd test of BX-16.
   Worker 1 checked BX-15 in URHWXHeckeGridCheck at a776f38708. WX01.selected_grid_cover supplies h1 from (34.2) with G. WX01.selected_grid_iff_cover gives both directions. WX01.selected_approx_cover allows O(1/n) errors. WX01.selected_joint_iff shares the Hecke readings with WX-I02.

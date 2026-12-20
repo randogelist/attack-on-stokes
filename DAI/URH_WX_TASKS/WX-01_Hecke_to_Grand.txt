@@ -22,6 +22,8 @@ The same contract is WX-I01 in revisions 4 and 5. URHWXHecke.lean gives
 WX01.selected_local_cover and, with a shared Grand adapter,
 WX01.selected_hecke_cover. WX01.selected_root supplies the latter to h1.
 The original conditional check at 02631ab4e3 is in DAI/URH_WX_NATIVE.md.
+DAI/URH_WX01_PRELEAN_PREFIX.txt gives the source order, target names and
+revision-specific check coverage for WX-01 and WX-I01.
 
 The continuation in URHWXHeckeTwist.lean and URHWXHeckeLog.lean
 reduces all imaginary translates of Dirichlet characters to their

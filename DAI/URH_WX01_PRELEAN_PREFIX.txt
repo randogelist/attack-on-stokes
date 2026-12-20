@@ -1,0 +1,338 @@
+URH   /   WX-01 and WX-I01   /   Hecke-to-Grand PreLean prefix
+==============================================================
+
+Status     OPEN for the selected families in both routes.
+Source     OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
+Snapshot   705a8e1e659117bad7e30c9ebc9c4fa346056a03
+Namespace  Secondgen.Admission.OddURH.WX01
+Paper      DAI/URH_WX01_PRELEAN.md
+Task       DAI/URH_WX_TASKS/WX-01_Hecke_to_Grand.txt
+Register   DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, H-01 and §31
+Receipts   DAI/URH_WX_NATIVE.md, scoped to the revisions below
+
+Selected obligation
+-------------------
+
+Write F for TheEndOfRH.RHAxioms.selectedFamilies. The retained
+R_READOUT argument h1 of selected_b_tier_root in URHBTier.lean and
+the active R_IMAGE field DownwardProviders.hecke in URHCanonical.lean
+have the same type. The theorem selected_urh_of_images in URHWXImage.lean
+uses the record containing this field.
+
+  ZeroCover F.hecke.marked (grandMarked F.grand)
+
+Given L : F.hecke.Object and s with 0 < Re s < 1 and F.hecke.value L s = 0,
+produce g : F.grand.Datum with F.grand.nontrivialZero g s. The witness
+can depend on both L and s. A centered completion is evaluated at
+PoissonLelong.center s = s − 1/2. Return the mark at s itself.
+
+WX-02 supplies the preceding arrow from literal Dedekind zeros to
+the same Hecke family. Compose in the order h2.trans h1. WX-03 uses
+F.finiteHecke and supplies a different field, classField.
+
+Choosing a cover
+----------------
+
+  selected_newton_cover h                         steps 24–29
+    For every L give NewtonImage F.grand (F.hecke.value L). This
+    suffices on the full strip without a reflection assumption.
+
+  selected_residual_newton_cover prim other       steps 3, 4, 14, 29
+    Supply PrimitiveEulerImages F.grand for every primitive character
+    and real shift. Give a NewtonImage only for L satisfying OutsideTwists.
+    This means some strip zero has a real part shared by no primitive
+    Dirichlet zero. The translate argument handles all other points.
+
+  selected_place_cover G h                        steps 18–23
+    Give a PlaceImage for every L. The two trace comparisons suffice
+    here even when the degree exceeds two. AxisPhase supplies the
+    reflected source zero and the Grand adapter G returns the label
+    to the original point.
+
+  selected_cofinal_euler_cover h                 steps 12–15
+    Give an EulerLift for each L at arbitrarily large cutoffs.
+    selected_euler_cover G h also allows the two-power alternative.
+    selected_residual_euler_cover G prim other limits these tests to
+    objects outside the primitive translates.
+
+  selected_grid_cover G h                         steps 7–11
+    Fix a Grand adapter G. Choose a finite Grand list for each L and
+    box, fixed while the mesh is refined. selected_approx_cover accepts
+    readings with certified errors.
+    selected_joint_iff tests the WX-02 and WX-01 arrows together.
+
+  selected_local_cover realize                    step 1
+    Give one Grand label and a LocalCompletion for each L. Only those
+    labels need an entire completion and a one-way mark implication.
+
+  selected_hecke_cover G liftL                    step 1
+  selected_finite_cover G S                       steps 5–6
+    Use a shared GlobalPLSIAdapter G for F.grand.nontrivialZero and
+    one chosen gamma expansion per L. Match odd values or the finite
+    coefficient tests. The finite route needs S.Products only for WX-02.
+
+  selected_log_cover prim other                   steps 3–4
+    Use PrimitiveLogImages and a LogLift for each object outside the
+    translated marks. The vanishing factor can depend on the zero.
+
+Finite local degree test
+------------------------
+
+Fix the source standard, an optional auxiliary factor and a finite
+list of labelled Grand standards. A zero of each target standard in
+the strip must imply its label's mark there. OmitsFactors permits
+finitely many deleted local factors on the Hecke side. Each factor
+1 − α q^(−s) has |α| ≤ 1 and q > 1, so it cannot vanish in the strip.
+
+Let a and b be the two aggregate logarithmic coefficient sequences.
+The auxiliary contributes to a. For every sufficiently large rational
+prime p set t_m = m a(p^m), u_m = m b(p^m) for m > 0 and t_0 = u_0 = 0.
+Given reciprocal local polynomial degree bounds d and e, check
+
+  t_m = u_m     for 1 ≤ m ≤ max(d,e).
+
+This is a finite number of powers per prime. The prime threshold must
+work for the whole comparison. The bounds and the local factor laws
+are separate inputs. In particular a finite data table alone cannot
+establish a degree bound.
+
+For T = Σ t_m X^m the normalized denominator P satisfies P T = −X P'.
+Thus P_0 = 1 and n P_n = −Σ_{j=1}^n P_{n−j} t_j. Both denominators
+agree through max(d,e) and vanish above that index. Cancellation then
+identifies all powers. The uniform estimates still cover bad primes.
+At a strip zero s, choose a larger cutoff k with 1/k < Re s and use
+EulerLift.transfer with the original list.
+
+  NewtonImage.of_traces
+    Provide the supports, bounds and initial comparisons for the
+    aggregates. Include the auxiliary degree in the source total.
+
+  NewtonImage.of_places
+    Use a PlaceStandard K and LocalParameters for the target product.
+    At exponent m > 0 the source trace sums f_v a_v^(m/f_v) over
+    places v above p with residue degree f_v dividing m. Its degree
+    bound is [K : ℚ]. Deleted parameters are zero. The target trace
+    sums z_i(p)^m, with its power law required at all positive m.
+
+  PlaceTest.transfer_two
+    For total degree at most two on each side reuse the two traces
+    below for the whole strip. PlaceTest.split_two handles a source
+    of field degree at most two, zero auxiliary coefficients and at
+    most two linear targets. No critical-line samples enter this case.
+
+Module order
+------------
+
+The numbers give an import-compatible reading order within WX-01.
+The groups are alternatives and share several prerequisites.
+
+Completion and translated characters
+
+ 1. URHWXHecke.lean
+    OmitsFactors.recover and completion_on_strip transfer vanishing
+    to the centered completion. StandardSeries.right uses OddMatch
+    at 3 + 2j for arbitrarily large j. GammaLift.match_strip gives
+    the adapter comparison. degree_one_cover takes an arithmetic
+    realization, ExactAutomorphicCoverage and HistoricalFamilyCoverage.
+    selected_root still needs h2 through h7.
+
+ 2. URHWXHeckeScope.lean
+    Scope.other_six and Scope.no_cover give an abstract family with
+    the other six inputs but no Hecke cover. This example does not
+    identify any particular selected object.
+
+ 3. URHWXHeckeTwist.lean
+    conductor_cover, twistedCompletion_zero_iff and product_zero
+    reduce finite products of translates to primitive marks.
+    twisted_mark_iff uses the freedom to choose every real shift.
+
+ 4. URHWXHeckeLog.lean
+    LogLift.transfer uses a sampled meromorphic identity on a common
+    preconnected domain. The correction is analytic in the strip.
+    GrandLogSum.witness finds a factor zero at the original point.
+
+Finite coefficients, BX-16 and §35.1
+
+ 5. URHWXHeckeSamples.lean
+    FiniteSample.Passes tests a coefficient difference c for arbitrarily
+    large positive N. With q = 3 + 2N the bound is
+      |Σ_{n=1}^N c(n)/n^q| ≤ (N+1)^(−q).
+    FiniteSample.passes_iff assumes summability somewhere and recovers
+    equality at every positive index. finite_iff_odd links the two tests.
+
+ 6. URHWXHeckeShared.lean
+    selected_finite_local_cover uses a local centered readout.
+    SampledLifts.gamma gives the shared adapter lift. For represented
+    fields, SampledLifts.hecke_of_products uses the separate comparison
+    of ideal counts with productCoeffs from those same lifts.
+
+Strip grids, BX-15 and §34.1
+
+ 7. URHWXHeckeGrid.lean
+    GrandValues needs equivalence with the centered zero predicate.
+    selected_grid_iff_cover and selected_eventual_grid_iff_cover give
+    two equivalent grid criteria for the selected cover.
+
+ 8. URHWXHeckeGridApprox.lean
+    GridSamples bounds errors by C/n eventually on each object's box.
+    SamplePass tests all nodes at one refinement. A source score
+    sqrt(n) |a| ≤ 1 requires some candidate with log(n+2) |b| ≤ 1.
+
+ 9. URHWXHeckeGridJoint.lean
+    JointGrids fixes the two finite lists for each input block and
+    box. Both comparisons use the same Hecke table and refinement.
+
+10. URHWXHeckeGridScope.lean
+    GridScope.box_lists and GridScope.no_global_list distinguish
+    per-box lists from a single list for the entire strip.
+
+11. URHWXHeckeGridCheck.lean
+    selected_joint_of_finite uses S.Products with the finite lifts.
+    selected_joint_image and selected_joint_orders keep the inputs
+    for the remaining suppliers explicit.
+
+Euler comparisons
+
+12. URHWXHeckePrimeTail.lean
+    PrimeMatch at cutoff k compares exponents 1 through k−1 outside
+    finitely many primes. It requires prime-power support of the
+    difference and a uniform bound at and above the cutoff at every prime.
+
+13. URHWXHeckeEuler.lean
+    EulerBranch.compare continues the nonvanishing exponential
+    correction across a common boundary point. GrandEulerList.mark
+    and EulerLift.transfer give the mark when Re s > 1/k.
+
+14. URHWXHeckeEulerTwist.lean
+    LinearEuler.match_of_primes propagates equality at good primes
+    to all powers. primitive_euler_cover uses actual Grand images.
+
+15. URHWXHeckeEulerCases.lean
+    selected_cofinal_euler_cover allows the list to change with k.
+    selected_euler_cover also accepts TwoPowers with source reflection
+    on Re s ≤ 1/3. MirrorMarks preserves the exact ordinate.
+
+16. URHWXHeckePrimeScope.lean
+    PrimeScope.sharp places the abscissa at 1/k for the spike on
+    k-th prime powers. The open half-plane estimate alone stops there.
+
+17. URHWXHeckeEulerCheck.lean
+    CharacterPlaces.diagonal supplies the untwisted labels for WX-02.
+    selected_euler_dedekind_cover also needs the residual boxes.
+    selected_euler_orders connects the comparison to the other inputs.
+
+Number-field place tests
+
+18. URHWXHeckePlaces.lean
+    PlaceLog.card_powers bounds each integer fiber by [K : ℚ].
+    PlaceLog.coeff counts one term a_v^j/j for each (Nv)^j = n.
+
+19. URHWXHeckePlaceSeries.lean
+    PlaceLog.hasProd_outside regroups an absolutely summable series
+    by place. PlaceLog.retain sets deleted parameters to zero.
+
+20. URHWXHeckePlaceTraces.lean
+    PlaceLog.coeff_prime and PlaceLog.coeff_square give
+      b(p)     = Σ_{Nv=p} a_v
+      2b(p²)   = Σ_{Nv=p} a_v² + 2 Σ_{Nv=p²} a_v.
+    Distinct places with equal norm contribute separately.
+
+21. URHWXHeckePlaceSamples.lean
+    PlaceLog.Samples.expansion uses real Euler products at r > 2
+    accumulating at 2. PlaceStandard.dedekind requires a supplied
+    continuation and includes the correction for deleted places.
+
+22. URHWXHeckePlaceLift.lean
+    LocalTraces.match_three and PlaceTest.lift compare the two trace
+    totals outside a finite set. PlaceTest.transfer reaches Re s > 1/3.
+
+23. URHWXHeckePlaceCheck.lean
+    AxisPhase.equation follows from real values of a fixed analytic
+    completion on accumulating critical-line points. Its multiplier
+    must be nonzero on the reflected side Re s ≥ 2/3 inside the strip.
+    PlaceImage.twoPowers supplies the missing left third.
+
+Finite degree and the full strip
+
+24. URHWXHeckeNewton.lean
+    Newton.Denominator.mul adds traces and degree bounds.
+    Newton.Degree.eq_of_initial proves the finite recovery above.
+
+25. URHWXHeckeNewtonFactor.lean
+    Newton.ray_denominator handles 1 − a X^f. Newton.sharp compares
+    1 − X^d and 1 + X^d for d > 0. Their first difference is at d.
+
+26. URHWXHeckeNewtonPlaces.lean
+    PlaceLog.trace_formula identifies the residue-degree sum.
+    PlaceLog.trace_degree uses the ramification formula even at
+    ramified primes.
+
+27. URHWXHeckeDegree.lean
+    DegreeBound.of_samples and DegreeBound.of_parameters cover
+    existing branches. PrimeMatch.extend raises the cutoff while
+    retaining the higher-power bound.
+
+28. URHWXHeckeNewtonLift.lean
+    NewtonImage.cofinal uses a single list at all larger cutoffs.
+    NewtonImage.transfer gives the full-strip mark. LocalParameters
+    gives an explicit target description for the place comparison.
+
+29. URHWXHeckeNewtonCheck.lean
+    selected_newton_cover and selected_residual_newton_cover supply
+    h1. selected_newton_dedekind_cover uses WX-02. The downstream
+    selected_newton_orders still needs Grand reflection, a Grand
+    image, a WX-03 model, WX-02 inputs and the motivic order cases.
+
+Entry points and evidence
+-------------------------
+
+Package OZDI_asym. The target format is
+  +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.MODULE:leanArts
+
+For the new full-strip route use
+  +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXHeckeNewtonCheck:leanArts
+
+For all 29 modules at this snapshot use
+  +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXPreleanCheck:leanArts
+
+The table counts only the numbered files reachable from each entry
+point, including the entry point when numbered. The last two columns
+count source directives within that set, once per file.
+
+  Module                      Steps reached           Files  #check  #print axioms
+  URHWXHeckeGridCheck         1, 5–11                     8       3             54
+  URHWXCheck                  1–11                       11       3             80
+  URHWXHeckeEulerCheck        1, 3–6, 12–17              11       3             84
+  URHWXHeckePlaceCheck        1, 3–6, 12–23              17       5            108
+  URHWXHeckeNewtonCheck       1, 3–6, 12–29              23       7            134
+  URHWXPreleanCheck           1–29                       29      10            161
+
+URHWXPreleanCheck reaches the earlier scope and grid modules through
+URHWX06ProbeCheck. Its own directives are outside these counts.
+The numbers describe source coverage only. Build logs count emitted
+reports and can omit cached modules or repeat an imported declaration.
+
+DAI/URH_WX_NATIVE.md records these Worker 1 checks on Lean 4.33.0.
+The joint rows cover additional work outside WX-01.
+
+  Key  Revision    Target              Job           WX-01 steps
+  W02  02631ab4e3  URHWXHeckeScope     155981348397  1–2
+  W05  9611fa3588  URHWXHeckeScope     155985220723  1–2 after simplification
+  W07  0c3db3382b  URHWXHeckeLog       155986332930  1, 3–4
+  W10  ea608b24f7  URHWXCheck          155991068104  1–6
+  W11  a776f38708  URHWXCheck          155997603299  1–11
+
+In DAI/URH_WX_LEAN_PASS_INDEX.json, look up WX-I01 in obligations.
+The W keys above point to jobs. The following entries under
+printed_declarations locate individual reports at their source pins.
+
+  L184  selected_hecke_cover         L189  Scope.no_cover
+  L271  selected_log_cover           L335  GridScope.no_global_list
+  L314  selected_finite_cover        L336  selected_joint_of_finite
+  L339  selected_joint_orders
+
+These receipts apply only to their pinned targets and revisions.
+Steps 12–29 are outside those receipts. Treat the extensions here
+as PreLean. No new native check or axiom output is claimed.
+RHAX00_FAMILY_DATA fixes the selected families. It supplies no
+arithmetic identification, comparison or Grand witness for WX-01.
