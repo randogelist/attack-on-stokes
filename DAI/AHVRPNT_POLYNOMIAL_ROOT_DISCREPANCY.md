@@ -8,7 +8,7 @@ For each monic irreducible integer polynomial $f$, count its distinct roots modu
 
 **Status.** The equivalence below is a paper result using classical Dedekind zeta theory. The arithmetic bound it identifies remains open. The Lean checks cited here cover earlier interfaces and conditional implications. The paper reductions and URH remain unverified in Lean.
 
-[4D radial test](#9-four-dimensional-radial-test) · [Fixed polynomial pairs](#a-smaller-polynomial-test) · [Open prime estimate](#7-the-remaining-prime-estimate) · [Lean attachment](#how-the-estimate-enters-lean) · [Character obstruction](#8-where-the-rational-characters-stop)
+[Close-prime estimate](#10-from-the-radial-test-to-close-pairs-of-primes) · [4D radial test](#9-four-dimensional-radial-test) · [Fixed polynomial pairs](#a-smaller-polynomial-test) · [Open prime estimate](#7-the-remaining-prime-estimate) · [Lean attachment](#how-the-estimate-enters-lean) · [Character obstruction](#8-where-the-rational-characters-stop)
 
 ## 1. Statement
 
@@ -478,5 +478,89 @@ The full text gives $C_Q$ with the ramified factors included. It also proves equ
 ### What remains to prove
 
 The missing arithmetic argument is a lower bound for the block minima, or an equivalent bound for the original potential. Kernel positivity alone gives no such control for a signed source. The [Lean source index](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1727) identifies the arithmetic rows and earlier conditional results. BX-66 through BX-70 are paper deductions without a new native check. They preserve the seven open parent obligations for URH.
+
+## 10. From the radial test to close pairs of primes
+
+**The next arithmetic question can be stated without any zero ordinates, heat kernels or character witnesses.** Keep $c(p)$ from Section 7. At log scale $Y$ let $h=e^{-\sqrt{Y}}$, write $[x]_+=\max(x,0)$ and form
+
+$$
+C_\triangle(Y,h)=
+\sum_{p<q\le e^Y}
+\frac{c(p)c(q)}{\sqrt{pq}}
+\left[1-\frac{\log(q/p)}h\right]_+ .
+$$
+
+Only distinct primes with $q-p<2ph$ contribute. The variable $h$ in this section denotes a window width. The class-group index is already included in $c(p)$.
+
+**[Open upper bound](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L2063).** At $Y_l=2^l$, prove for every fixed pair $T,\ell$
+
+$$
+\boxed{\displaystyle
+\lim_{l\to\infty}
+\frac{\log(1+[C_\triangle(Y_l,e^{-\sqrt{Y_l}})]_+)}{Y_l}=0 .
+}
+$$
+
+Equivalently, writing $X=e^Y$, the positive part should eventually be at most $X^\epsilon$ for every $\epsilon>0$ on these scales. The full block argument in Section 9 also permits a zero lower limit on **any** prescribed unbounded sequence of log scales tending to infinity. The ordinary dyadic limit displayed above has a simpler direct proof of sufficiency.
+
+### Direct arithmetic implication
+
+Set $L(x)=\sum_{\log p\le x}c(p)/\sqrt p$, extended by zero to negative $x$, and $D^*(Z)=\sum_{p\le e^Z}c(p)^2/p$. Truncate $L$ at $Z$ to form $L_Z(x)=L(\min(x,Z))$. The overlap length of two intervals gives the exact identity
+
+$$
+\frac1h\int_0^{Z+h}|L_Z(x)-L_Z(x-h)|^2\,dx
+=D^*(Z)+2C_\triangle(Z,h).
+$$
+
+For $X=e^Y$ take the smallest dyadic $Z\ge Y$ and put $h=e^{-\sqrt Z}$. Telescoping the windows costs at most $1+\lfloor Z/h\rfloor$ shifts. Now integrate $u e^{u/2}(1-e^{u-Y})$ against $dL(u)$ on $[0,Y]$. Its two endpoint values vanish. Integration by parts and Cauchy–Schwarz yield
+
+$$
+|S(X)|\ll
+\sqrt X(1+Y)\,\frac{Z}{\sqrt h}
+\sqrt{D^*(Z)+2C_\triangle(Z,h)}.
+$$
+
+The diagonal is $O_{T,\ell}(1+Z)$ by elementary estimates, and $Z<2Y$ for $Y>1$. Thus the proposed bound gives $S(X)=O_{T,\ell,\epsilon}(X^{1/2+\epsilon})$. With $X=m^4$ and $\epsilon=\eta/4$, summation gives exactly (97.1). This [direct transfer](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L2083) is independent of the analytic continuation and zero detector used to prove the more general equivalence.
+
+### One compact SOLOBOLO test for AHVR
+
+A complementary route uses the [existing SOLOBOLO function](https://github.com/randogelist/attack-on-stokes/blob/4feba5dbcfca4e7272dc39823af97ef8c45e4ff4/DAI/RH_AHVR_GP_SQUARE_POLE_CLOSURE_B-TIER.txt#L771) $u e^{-u}/\sqrt2$. Cut it to $[0,1]$, reflect and rescale to get $w(u)=(1-u)e^u$ on $[0,1]$, zero elsewhere. Its normalized autocorrelation is
+
+$$
+f(t)=\frac{\int w(u)w(u+t)\,du}{\int w(u)^2\,du}.
+$$
+
+This one continuous test is supported on $[-1,1]$. Its [Fourier transform](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1784) is positive everywhere and comparable to $(1+u^2)^{-1}$. The comparison permits recovery of the original prime row. The triangular weight in the earlier pair sum has Fourier zeros, so the two weights serve different steps.
+
+Use the [project width](https://github.com/randogelist/attack-on-stokes/blob/4feba5dbcfca4e7272dc39823af97ef8c45e4ff4/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeArithmetic.lean#L24) $\delta_X=1/\sqrt{\log X}$, $s_X(t)=1/2+\delta_X+it$ and let $U$ be the relative completion factor (97.3). With $v(n)$ the coefficients of $-Q'/Q$, set
+
+$$
+R_X=\frac1\pi\int f(t)\Re\left(
+\frac{U'}U(s_X(t))-\sum_{2\le n\le X}v(n)n^{-s_X(t)}
+\right)\,dt .
+$$
+
+[The fixed-test theorem](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1835) identifies the desired right zero exclusion with convergence of this one scalar. Even a zero lower limit for
+
+$$
+\frac1Y\log\left(1+\sum_{2\le X\le e^Y}\frac{|R_X|^2}{X}\right)
+$$
+
+along a prescribed sequence $Y\to\infty$ suffices. The [inversion](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1867) removes the moving width by an integral operator of norm at most $\sqrt2/3$, followed by a loss $e^{8\sqrt{Y}}$ and polynomial factors. This loss has zero exponential rate on the log scale.
+
+[AHVR's arithmetic theorem](https://github.com/randogelist/attack-on-stokes/blob/4feba5dbcfca4e7272dc39823af97ef8c45e4ff4/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPNT.lean#L16) uses a primitive rational Dirichlet character and its resolvent hypothesis. The [generic Poisson theorem](https://github.com/randogelist/attack-on-stokes/blob/4feba5dbcfca4e7272dc39823af97ef8c45e4ff4/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeSpectral.lean#L137) starts with a supplied family of real ordinates. The missing input is the bound for the actual signed class row in $R_X$. Supplying those real ordinates in advance would assume the conclusion for this product.
+
+### What the twist average establishes
+
+Twist each odd-prime coefficient by the Legendre symbol $(r/p)$, keep the coefficient at two unchanged, and average the complete squared window norm over all residues modulo the product of the odd primes up to $e^Y$. The Chinese remainder theorem removes every mixed term. The [exact average](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L2115) is
+
+$$
+\frac{c(2)^2}{2}\,\mathbf1_{\{2\le e^Y\}}
++\sum_{2<p\le e^Y}\left(1-\frac1p\right)\frac{c(p)^2}{p}.
+$$
+
+The upper bound for **the particular residue $r=1$** remains open. Even the model $c(p)=1$ has a small twist average and exponentially large energy at $r=1$. The model illustrates the limit of the inference and lies outside the nontrivial class quotients.
+
+The [Montgomery receiver](https://github.com/randogelist/attack-on-stokes/blob/4feba5dbcfca4e7272dc39823af97ef8c45e4ff4/Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/AXWXReceiver.lean#L38) requires its own profile estimates and recurrences. The [quadratic-twist mean-value lemma](https://github.com/randogelist/attack-on-stokes/blob/4feba5dbcfca4e7272dc39823af97ef8c45e4ff4/LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean#L91) controls an average, and the [selected-numerator statement](https://github.com/randogelist/attack-on-stokes/blob/4feba5dbcfca4e7272dc39823af97ef8c45e4ff4/attack-on-zeta-odd/ZetaOddExceptionalPhase.lean#L226) assumes dominance in a different problem. The [source map](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L2159) describes the respective inputs. BX-71 through BX-74 are paper deductions. The arithmetic bound and the seven parent obligations remain open.
 
 Remaining WX endpoints: 7
