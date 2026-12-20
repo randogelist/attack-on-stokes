@@ -65,7 +65,7 @@ private theorem rank_packet_term {b : ℝ} (hb : 0 < b) (τ : ℝ) (m n : ℕ) :
         (LSeries.logMul^[m] (fun j => (U j : ℂ))) ((b:ℂ) + (τ:ℂ)*Complex.I) n := by
   by_cases hn : n = 0
   · subst n
-    simp [packetTerm, U, Finset.Icc_eq_empty_of_lt (by decide : (0:ℕ) < 2)]
+    simp [packetTerm, U]
   have hn' : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hn
   rw [LSeries.term_of_ne_zero hn, rank_log_iterate, packetTerm, logPacket]
   simp only [Complex.ofReal_mul, Complex.ofReal_div, Complex.ofReal_pow,
@@ -94,8 +94,11 @@ theorem rankM_expansion (t : ℕ) (ht : 0 < t) (τ : ℝ) :
   let f : ℕ → ℂ := fun n => (U n : ℂ)
   have htr : (0 : ℝ) < t := Nat.cast_pos.mpr ht
   have hc : 3 < c.re := by
-    simp [c, verticalCenter, poleCenter]
-    <;> nlinarith [htr]
+    have hre : (verticalCenter t τ).re = poleCenter t := by simp [verticalCenter]
+    unfold c
+    rw [Complex.add_re, hre, show (2:ℂ).re = 2 by norm_num]
+    unfold poleCenter
+    nlinarith [htr]
   have ha : LSeries.abscissaOfAbsConv f < (c.re : EReal) :=
     rankM_abscissa.trans_lt (EReal.coe_lt_coe_iff.mpr hc)
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp

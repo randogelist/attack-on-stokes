@@ -44,7 +44,7 @@ theorem normalizedRow_scale (t : ℕ) (τ r : ℝ) (n : ℕ) :
     ring
   | succ k =>
     simp only [normalizedRow, derivativeRow, poleRow, linStep, rescaledCoeff,
-      Complex.ofReal_div, Complex.ofReal_one, div_pow, one_pow, Nat.succ_eq_add_one,
+      Complex.ofReal_div, Complex.ofReal_one, div_pow, one_pow,
       pow_succ]
     ring
 
@@ -77,7 +77,7 @@ private theorem principal_change {z r : ℂ} (hz : z ≠ 0) (hr : r ≠ 0)
   apply (eq_div_iff h2).mpr
   rw [← mul_div_assoc, div_mul_eq_mul_div, div_eq_iff h1]
   field_simp
-  <;> ring
+  ring
 
 theorem disk_of_germ (h : MellinGermIdentity) : MellinDiskIdentity := by
   obtain ⟨D,hg,M,hD⟩ := h
@@ -106,7 +106,7 @@ theorem disk_of_germ (h : MellinGermIdentity) : MellinDiskIdentity := by
         rw [he,mul_zero,sub_zero] at hle
         exact hs'.not_ge hle
       obtain ⟨hm,hlocal⟩ := hpole hzero
-      rw [inv_inv]
+      simp only [inv_inv]
       refine ⟨mul_ne_zero (neg_ne_zero.mpr hm) (inv_ne_zero hz0), ?_⟩
       have heq : (fun w : ℂ => -(r:ℂ) * D (φ w) -
           (-M (φ z) * z⁻¹) / (1 - z⁻¹*w)) =

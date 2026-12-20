@@ -12,6 +12,11 @@ The root is `AttackOnTPC.RHTPC.ReverseProof.main` in the `attack-on-tpc` package
 | `tpc_iff_cofinalQ` | None | Ordinary TPC is equivalent to those equalities |
 | `holomorphicMellinRemainder` | None | The differentiated rank series has a holomorphic remainder |
 | `reverse_mellinRates` | None | The pair of rate bounds required under failure of RH |
+| `reverse_mellinGrowth` | None | Original logarithmic energy growth test if RH fails |
+| `reverse_deficitTest` | None | Eventual violation of the deficit cap if RH fails |
+| `reverse_deficit_power` | Failure of RH | Eventual lower power bound on the integer deficit |
+| `rh_of_cofinal_deficit` | Cofinal deficit bound at exponent $5/2+\varepsilon$ for each $\varepsilon>0$ | RH |
+| `rh_of_survivor_cutoffs` | Cofinal survivor cutoffs satisfying the mixed inequality there | RH |
 | `rh_of_ordinary_tpc` | Mixed sieve CX and TPC | RH |
 | `rh_of_Q_equalities` | Mixed sieve CX and cofinal equalities | RH |
 | `rh_of_analytic_tpc` | Mixed sieve CX and divergent parity mass | RH |
@@ -79,5 +84,17 @@ The regularized zeta term uses its value at one. The bound on $\psi-\theta$ give
 ## From the disk expansions to the deficit
 
 Subtracting the finitely many principal parts gives a regular Taylor series on a larger disk. A finite difference filter removes each competing exponential while preserving the distinguished constant. Thus every sufficiently late coefficient window contains a large shifted coefficient. The real-center bound follows by inverting the two linear factors of $s(s+1)$ through contracting recurrences. The resulting rates feed the existing deficit test.
+
+## How much arithmetic is used
+
+Let $U_n=\sum_{j=2}^n(\lfloor C(j)\rfloor-\pi(j))$ and $W(X)=\sum_{n=2}^X\max(0,-U_n)$. If RH fails there exists $\delta>0$ such that $W(X)\ge X^{5/2+\delta}$ for **every** large integer $X$. Taking $\varepsilon=\delta/2$ proves that the following statement alone suffices for RH.
+
+$
+\forall\varepsilon>0,\quad\forall N,\quad\exists X\ge N,\qquad W(X)\le X^{5/2+\varepsilon}.
+$
+
+The original logarithmic energy bound follows too. The summed error between the rounded and logarithmic deficits is at most $KX^2$. Absorbing this loss gives a logarithmic deficit at least $X^{5/2+\delta/2}$. Cauchy–Schwarz yields $\mathrm{logEnergy}(X)\ge X^{4+\delta}$ for all sufficiently large $X$.
+
+The cofinal deficit test only uses the prime counts and the harmonic predictor. The proof does not establish this bound. For the sieve route, any cutoff at which $B(X)\le S(X)$ and the mixed inequality holds yields $W(X)^2\le 2X^5(1+2H_{(X+2)^2}^3)$ for $X\ge3$. The single last term of the sieve sum gives this comparison whenever $X$ is prime and no prime $q$ with $q^3\le X+2$ divides $X+2$. Twin starts qualify. The condition also allows, for example, $X=23$ with $X+2=25$. Cofinality with the mixed inequality is still a hypothesis.
 
 The exact fourth-power hypothesis is $\forall\varepsilon>0,\ \forall N,\ \exists X\ge N,\ B(X)\le X^{4+\varepsilon}$. No primality restriction is imposed in that version. It is an alternative sufficient input and is not proved here.

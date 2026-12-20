@@ -64,8 +64,10 @@ theorem holomorphicMellinRemainder : HolomorphicMellinRemainder := by
   intro t ht τ
   let s := verticalCenter t τ
   have hs : 1 < s.re := by
-    simp [s,verticalCenter,poleCenter]
-    <;> nlinarith [Nat.cast_nonneg (α := ℝ) t]
+    have hre : s.re = poleCenter t := by simp [s,verticalCenter]
+    rw [hre]
+    unfold poleCenter
+    nlinarith [Nat.cast_nonneg (α := ℝ) t]
   have hc : Continuous (fun z : ℂ => (s-z).re) := by fun_prop
   have hright : ∀ᶠ z : ℂ in 𝓝 0, 1 < (s-z).re := by
     exact (tendsto_order.1 (hc.tendsto 0)).1 1 (by simpa only [sub_zero] using hs)

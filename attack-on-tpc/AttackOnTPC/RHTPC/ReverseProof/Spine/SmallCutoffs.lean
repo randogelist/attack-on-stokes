@@ -28,7 +28,7 @@ theorem cofinalMixedTwins_of_tpc (cx : CX_RH_TPC_MIXED_SIEVE)
   obtain ⟨X,hX,hpair⟩ := ht (max N K)
   exact ⟨X,(le_max_left _ _).trans hX,hpair,hK X ((le_max_right _ _).trans hX)⟩
 
-theorem pointwise_twin_cap {X : ℕ} (h3 : 3 ≤ X) (ht : TwinAt X) (hc : MixedAt X) :
+theorem pointwise_sieve_cap {X : ℕ} (h3 : 3 ≤ X) (hB : B X ≤ S X) (hc : MixedAt X) :
     (deficit X)^2 ≤ deficitCap X := by
   have hx2 : (2:ℝ) ≤ X := by exact_mod_cast (show 2 ≤ X by omega)
   have hn := pow_nonneg (divisor_H_nonneg ((X+2)^2)) 3
@@ -38,19 +38,37 @@ theorem pointwise_twin_cap {X : ℕ} (h3 : 3 ≤ X) (ht : TwinAt X) (hc : MixedA
     have hl := mul_le_mul_of_nonneg_left (neg_le_abs (R X))
       (show (0:ℝ) ≤ (X:ℝ)^3 by positivity)
     unfold MixedAt at hc
-    linarith only [hc,hl,B_le_S_at_twin h3 ht]
+    linarith only [hc,hl,hB]
   have hr4 := mul_le_mul_of_nonneg_left hr (show (0:ℝ) ≤ (X:ℝ)^4 by positivity)
   have hb' := mul_le_mul_of_nonneg_left hb (Nat.cast_nonneg (α := ℝ) X)
   unfold deficitCap
   linarith only [deficit_sq_le X, hb', hr4]
 
-theorem rh_of_cofinal_mixed (h : DeficitTest) (hs : CofinalMixedTwins) :
+theorem pointwise_twin_cap {X : ℕ} (h3 : 3 ≤ X) (ht : TwinAt X) (hc : MixedAt X) :
+    (deficit X)^2 ≤ deficitCap X :=
+  pointwise_sieve_cap h3 (B_le_S_at_twin h3 ht) hc
+
+/-- At these cutoffs the last survivor can be a prime whose translate is
+composite. The proof only needs its contribution to the sieve sum. -/
+def CofinalMixedSurvivors : Prop :=
+  ∀ N : ℕ, ∃ X : ℕ, N ≤ X ∧ X ∈ survivors X ∧ MixedAt X
+
+theorem rh_of_cofinal_survivors (h : DeficitTest) (hs : CofinalMixedSurvivors) :
     _root_.RiemannHypothesis := by
   by_contra hf
   obtain ⟨N,hN⟩ := eventually_atTop.1 (h hf)
   obtain ⟨X,hX,ht,hc⟩ := hs (max 3 N)
   exact (hN X ((le_max_right _ _).trans hX)).not_ge
-    (pointwise_twin_cap ((le_max_left _ _).trans hX) ht hc)
+    (pointwise_sieve_cap ((le_max_left _ _).trans hX)
+      (Finset.single_le_sum (f := B) (fun p _ => B_nonneg p) ht) hc)
+
+theorem rh_of_cofinal_mixed (h : DeficitTest) (hs : CofinalMixedTwins) :
+    _root_.RiemannHypothesis := by
+  apply rh_of_cofinal_survivors h
+  intro N
+  obtain ⟨X,hX,ht,hc⟩ := hs (max 3 N)
+  exact ⟨X,(le_max_right _ _).trans hX,
+    twin_mem_survivors ((le_max_left _ _).trans hX) ht,hc⟩
 
 theorem eventual_B_growth (h : MellinRates) (hf : ¬ _root_.RiemannHypothesis) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ᶠ X : ℕ in atTop, (X:ℝ)^((4:ℝ)+ε) < B X := by

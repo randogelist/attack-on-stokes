@@ -1,3 +1,4 @@
+import AttackOnTPC.RHTPC.ReverseProof.Spine.LogGrowth
 import AttackOnTPC.RHTPC.ReverseProof.Spine.RemainderClosure
 import AttackOnTPC.RHTPC.ReverseProof.Spine.AbelDifference
 import AttackOnTPC.RHTPC.ReverseProof.Spine.MainDerivative
@@ -79,6 +80,36 @@ theorem rh_from_fourth_bound (ha : HolomorphicMellinRemainder)
     (hb : CofinalFourthBound) : _root_.RiemannHypothesis :=
   rh_of_cofinal_fourth (mellinRates_of_remainder ha) hb
 
+theorem reverse_deficitTest : DeficitTest :=
+  deficitTest_of_rates reverse_mellinRates
+
+/-- Neither a sieve bound nor any assumption about twin primes is needed
+for the lower bound under failure of RH. -/
+theorem reverse_deficit_power (hf : ¬ _root_.RiemannHypothesis) :
+    ∃ δ : ℝ, 0 < δ ∧
+      ∀ᶠ X : ℕ in atTop, (X : ℝ)^((5 : ℝ) / 2 + δ) ≤ deficit X :=
+  deficitPower_of_rates reverse_mellinRates hf
+
+theorem reverse_mellinGrowth : MellinGrowth :=
+  mellinGrowth_of_rates reverse_mellinRates
+
+/-- This test uses the sum of negative parts of the integer discrepancies
+only. The witness cutoff is allowed to depend on the exponent. -/
+theorem rh_of_cofinal_deficit
+    (h : ∀ ε : ℝ, 0 < ε → ∀ N : ℕ, ∃ X : ℕ, N ≤ X ∧
+      deficit X ≤ (X : ℝ)^((5 : ℝ) / 2 + ε)) : _root_.RiemannHypothesis := by
+  by_contra hf
+  obtain ⟨δ,hδ,hl⟩ := reverse_deficit_power hf
+  obtain ⟨N,hN⟩ := eventually_atTop.1 hl
+  obtain ⟨X,hX,hb⟩ := h (δ / 2) (half_pos hδ) (max 2 N)
+  have hx : (1:ℝ) < X := by exact_mod_cast (show 1 < X by omega)
+  exact (Real.rpow_lt_rpow_of_exponent_lt hx
+    (show (5:ℝ)/2 + δ/2 < 5/2 + δ by linarith)).not_ge
+      ((hN X ((le_max_right _ _).trans hX)).trans hb)
+
+theorem rh_of_survivor_cutoffs (hj : CofinalMixedSurvivors) : _root_.RiemannHypothesis :=
+  rh_of_cofinal_survivors reverse_deficitTest hj
+
 /-- The arithmetic comparison and ordinary TPC suffice. -/
 theorem rh_of_ordinary_tpc (cx : CX_RH_TPC_MIXED_SIEVE)
     (ht : AttackOnTPC.TwinPrimeConjecture) : _root_.RiemannHypothesis :=
@@ -108,6 +139,11 @@ end AttackOnTPC.RHTPC
 #print axioms AttackOnTPC.RHTPC.tpc_iff_cofinalQ
 #print axioms AttackOnTPC.RHTPC.holomorphicMellinRemainder
 #print axioms AttackOnTPC.RHTPC.reverse_mellinRates
+#print axioms AttackOnTPC.RHTPC.reverse_mellinGrowth
+#print axioms AttackOnTPC.RHTPC.reverse_deficitTest
+#print axioms AttackOnTPC.RHTPC.reverse_deficit_power
+#print axioms AttackOnTPC.RHTPC.rh_of_cofinal_deficit
+#print axioms AttackOnTPC.RHTPC.rh_of_survivor_cutoffs
 #print axioms AttackOnTPC.RHTPC.rh_of_ordinary_tpc
 #print axioms AttackOnTPC.RHTPC.rh_of_Q_equalities
 #print axioms AttackOnTPC.RHTPC.rh_of_analytic_tpc

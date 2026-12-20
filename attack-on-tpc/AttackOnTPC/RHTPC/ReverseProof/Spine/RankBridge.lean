@@ -31,7 +31,8 @@ theorem rankLinear_step (n : ℕ) (hn : 1 ≤ n) :
     linear_combination -h
   · have he : n = 1 := by omega
     subst n
-    simp [primeMain,mellinMain,rankLinear,rankDelta,rankRound,mellinError,U,C,logCount]
+    simp [primeMain,mellinMain,rankLinear,rankDelta,rankRound,mellinError,U,C,logCount,
+      Finset.Icc_eq_empty_of_lt (by decide : (1:ℕ) < 2)]
 
 theorem rankLinear_zero : rankLinear 0 = 0 := by
   simp [rankLinear,rankDelta,rankRound,mellinError,C,logCount]
@@ -96,15 +97,15 @@ theorem rankJ_eq {s : ℂ} (hs : 1 < s.re) :
   have hu : LSeriesSummable (fun n => (U n : ℂ)) (s+1+1) := by
     rw [show s+1+1 = s+2 by ring]
     exact rankM_summable hs
-  have h1 := abel_difference rankLinear_step rankLinear_zero
+  have h1 := abel_difference (s := s) rankLinear_step rankLinear_zero
     (primeMain_summable hs) (show LSeriesSummable rankLinear (s+1) from hd.sub he)
     (abel_properties rankLinear_zero hC rankLinear_bound hp (by push_cast; linarith)).1
-    (abel_boundary hC rankLinear_bound (by push_cast; linarith))
-  have h2 := abel_difference (a := rankDelta) (b := fun n => (U n : ℂ)) (fun _ _ => rfl)
+    (abel_boundary (s := s) hC rankLinear_bound (by push_cast; linarith))
+  have h2 := abel_difference (s := s+1) (a := rankDelta) (b := fun n => (U n : ℂ)) (fun _ _ => rfl)
     rankU_zero hd hu
     (abel_properties (b := fun n => (U n : ℂ)) rankU_zero mellinLinearConstant_nonneg
       rankU_bound (zero_lt_one.trans hp') (by push_cast; linarith)).1
-    (abel_boundary (b := fun n => (U n : ℂ)) mellinLinearConstant_nonneg rankU_bound
+    (abel_boundary (s := s+1) (b := fun n => (U n : ℂ)) mellinLinearConstant_nonneg rankU_bound
       (by push_cast; linarith))
   rw [rankLinear, LSeries_sub hd he, h2, show s+1+1 = s+2 by ring] at h1
   rw [h1]
