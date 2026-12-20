@@ -1,6 +1,6 @@
 RHRED  |  ENDPOINT OVERLAP AND ERC
 20 December 2026  |  Graph snapshot 54f73be9d  |  ERC report c19a6ef30
-Ordinary RH  |  Read-only assessment of the existing reductions
+Ordinary RH  |  Endpoint comparisons and the URH receiver in §§6.1–6.2
 
 Question
 
@@ -23,6 +23,11 @@ compound nodes and estimate ERC by rounding 0.62 times that total. The
 exact ERC of a theorem is the record count of its complete uncompressed
 single-theorem LeanExport stream. The Worker 4 comparison in section 3.1
 measured a saving of 2,189 records for the radial substitution.
+
+Inside a fixed URH application, the relevant cost is the increase over
+the receiver alone. A supplier can be larger in isolation and still win
+through sharing. Section 6.2 computes the exact break-even differences
+for the eight historical suppliers in compound nodes.
 
 
 1   THE DIRECT TEST OF THE FOLDER HYPOTHESIS
@@ -162,10 +167,26 @@ At 54f73be9d the 45-module default target also omits TransferDescent
 and RadialCheck. A default-target ranking cannot answer which experiment
 across the entire directory is smallest.
 
-The corrected seven-root job at e5ceac92a was still in progress at the
-last observation on 20 December at 05:12 UTC. Its final sizes are outside
-this assessment. The conclusion about its comparison list comes from
-the source. No candidate is assigned a win for that job here.
+The corrected seven-root job at e5ceac92a completed successfully.
+All seven roots passed the checks for their common closed conclusion,
+axiom set and exclusion of other comparison roots. Here are the reported
+compound-node totals. The four short names denote ClosedTrials.*.closedRH.
+
+    Root                              Nodes       Above control
+    TransferDescent.bestRH      140,382,834                   0
+    ClosedTrials.joined         142,864,838           2,482,004
+    RadialOrbit.closedRH        144,141,436           3,758,602
+    Projection                  140,441,781              58,947
+    Factorial                   140,400,161              17,327
+    Radial                      140,413,336              30,502
+    Orbit                       140,434,131              51,297
+
+The control retained its earlier size inside the 47-module comparison.
+Factorial was the closest challenger despite using only 202,483 reachable
+declarations, 34 fewer than the control. Counting endpoints or declarations
+alone would miss the increase in expression cost. The reported saving of
+zero is relative to TransferDescent.bestRH within those seven trials.
+The separate Worker 4 result in §3.1 still improves on that control.
 
 
 3.1   Exact export comparison for the radial substitution
@@ -318,10 +339,217 @@ A source folder split alone does not perform any of these controls.
 No source edits, native jobs or exports were initiated for this assessment.
 
 
+6.1   Recalibration for the selected URH receiver
+
+The seven RHRed comparison roots in §3 are alternative proofs of the
+ordinary RiemannHypothesis. The six inputs below are arguments of one
+conditional theorem with conclusion UNIVERSAL_RH selectedUniversal.
+A count attached to one of these arguments cannot be compared directly
+with the 93,815,520 records of the closed ordinary proof.
+
+The receiver is SplitPNT.URH_of_tower_potential. Its first two inputs
+use the same tower T. They produce one field statement. Four further
+inputs complete the application.
+
+    Field step
+      O01  TowerBackground T
+      O02  CX_PNT_SPLIT_FOURTH T
+        ↓  literal_of_fourth
+      REPRESENTED_DEDEKIND_RH literalDedekindFamily
+
+    Final assembly
+      The literal Dedekind statement above
+      O03  GrandData for the selected Grand family
+      O04  General Hecke sector
+      O05  Finite Hecke sector
+      O06  Motivic sector
+        ↓  universal_of_literal selectedFamilies
+      UNIVERSAL_RH selectedUniversal
+
+The direct route substitutes literal_of_cofinal_matches for the field
+step. It reaches the same final assembly without constructing O02.
+For the explicit classical pair in URHO01Artin/main.lean the change is
+precisely one argument. Removing the binder
+
+    (effective : O02.EffectiveChebotarev)
+
+from the statement of URH_of_hecke_aramata_grand gives the statement
+of URH_of_hecke_aramata_direct. The shared assumptions still include
+the tower, stage Hecke data, relative quotients, cofinal trivial matches,
+Grand products, two Hecke models, a motivic identification and its
+products, and GRAND_RH_on U. The same U must be used throughout.
+
+One consequence of this comparison is visible in the import graph.
+URHO01Artin.main imports its Cofinal module, which imports URHO03Grand.main.
+That module imports its Tower module, which imports URHO02Chebotarev.main.
+Both theorems therefore live in a module with the Chebotarev machinery
+available. Only the count-based member of this pair takes the effective
+implication. An import inventory alone cannot reveal this distinction.
+
+Three comparisons answer different questions.
+
+    Hypotheses     The direct route drops one assumption. It gives no
+                   implication from Dedekind GRH to an effective count.
+
+    Shared inputs  In the standard route, the degree-one consequence of
+                   Grand RH can serve both Hecke sectors. Each sector
+                   still needs its own identification. The Grand product
+                   matches a set of marks. The motivic identity has the
+                   direction ∏ L_i = q M, so a zero of M forces a zero of
+                   the product. These are different obligations.
+
+    Export size    To isolate the cost of the proof bodies, compare
+                   applications at a common type. Keep every argument
+                   of the classical count-based theorem and let the
+                   direct application ignore the effective hypothesis.
+                   Then measure each root separately. Also report the
+                   two original signatures so the logical saving stays
+                   visible. This paired experiment has no ERC result
+                   in the evidence cited here.
+
+The distinction matters for cross-work. Even if the shared wrapper
+type mentions EffectiveChebotarev, the direct body does not need a
+proof of it. Conversely, if one supplies a new proof of an assumption,
+its incremental cost is the weight of the newly reachable dependencies
+in the full application. Adding standalone supplier totals double
+counts any common declarations.
+
+The four source-bound native receipts in DAI/URH_LITERATURE_LINKS.md
+cover 142 distinct named axiom reports, each counted once.
+
+    Module              Standard only     Also RHAX00     Total
+    URHO02Chebotarev               34               2        36
+    URHO04Hecke                    19              15        34
+    URHO03Grand                    22              10        32
+    URHO01Artin                    32               8        40
+    Total                         107              35       142
+
+Standard denotes propext, Classical.choice and Quot.sound. Both
+Hecke–Aramata applications additionally print RHAX00_FAMILY_DATA.
+The reports were matched to the print commands by name and line.
+Hypotheses supplied as theorem arguments are absent from this list.
+The six conditional links, the seven historical R_IMAGE contracts
+and the seven closed RHRed trials count different objects. None of
+these counts measures ERC or establishes arithmetic realization.
+
+For the exact split-prime test, its finite shell normalization and the
+zeroth Laguerre moment, see DAI/URH_FRACTALS_B-TIER.txt §§12.7–12.11.
+
+
+6.2   What an ordinary RH supplier adds inside a URH receiver
+
+Ordinary RH can supply the literal ξ factor at O03. A selected residual
+Grand row must be identified with the union of marks of a fixed finite
+list of factors. A principal term needs a two-way match with the actual
+nontrivial zeta zeros. Every other term still needs a completion and a
+test, or a suitable standard product and its hypotheses. A one-way
+inclusion cannot by itself identify all the zeros of a completion.
+
+This distinction also matters for cost. A list with one supplied factor
+can represent an entire row without using ξ. A general theorem accepting
+either case may depend on the ordinary RH proof even if a particular
+instance never selects its principal branch. Keep the general application
+and any specialized reduction as separate measurements.
+
+The R03 source restricts the two degree-one models to the subfamilies
+without an arithmetic product presentation. It preserves the original
+Hecke and finite-Hecke labels. Given the literal Dedekind statement,
+GrandData and the motivic sector, URH_iff_remainders reduces the selected
+conclusion to RH on both remainders. There is no assumption here that
+either remainder is empty. See URH_FRACTALS_B-TIER.txt §12.11.
+
+The package rh-red/urh-receiver defines three applications of an ordinary
+RH proof P. In RHRedURH.lean the radial instances are radialPrincipal,
+radialSix and radialCofinal.
+
+    Principal    At the literal ξ object, obtain the Grand input, the
+                 ordered principal moment match and the WX06 budget.
+                 The match alone implies ordinary RH back. This test
+                 needs no selected-family identification.
+
+    Six          Keep the common tower background and split-prime
+                 estimate. Supply the other Grand factors by completed
+                 inputs. Keep the two residual GL(1) models, their
+                 degree-one RH hypothesis and the motivic sector.
+
+    Cofinal      Keep the tail factors and matched upper levels. Supply
+                 the other Grand factors by standard products. Retain
+                 the residual Hecke models, motivic identification and
+                 products, and Grand RH on the same universe.
+
+Six and Cofinal are implications under the remaining inputs. Finishing
+the ordinary RH part does not discharge those inputs. The first test
+cannot be substituted for either selected application.
+
+In RHRedURH/Receiver.lean, principal_iff identifies Principal with
+ordinary RH. Under that same RH hypothesis, mixed_iff identifies
+Mixed G Supplied with GrandData G. A singleton list recovers an old
+row, while a longer list lets one supply the principal terms via RH.
+Thus the decomposition can change the proof cost even when it leaves
+the logical obligation unchanged. Cofinal uses Mixed G (O03.ProductAt U)
+and needs the standard product data for each nonprincipal term.
+
+For one fixed template B taking an ordinary RH proof, let A_i be the
+theorem formed by applying B to supplier P_i. Require A_i to reach both
+B and P_i, and require B to be independent of all compared suppliers.
+Use a fresh traversal for each root. With N the structural node count,
+w_i the size of the new application declaration alone and S_i the total
+weight of declarations shared by B and P_i, one has
+
+    N(A_i) = N(B) + N(P_i) − S_i + w_i,
+    marginal_i = N(A_i) − N(B),
+    S_i = N(P_i) + w_i − marginal_i.
+
+This is inclusion and exclusion on declarations in one environment.
+The application has only the template and supplier as new references,
+apart from the result type already present in the template. An imported
+competitor adds nothing unless the proof actually refers to it.
+
+With equal application costs, a larger supplier wins if its extra
+sharing with B exceeds its standalone disadvantage. Here are the
+break-even differences relative to RadialCheck.radialRH, using the
+historical measurements in §3. They are conditional on reproducing
+the standalone counts in the shared environment.
+
+    Supplier                          Additional shared nodes to tie
+    TransferDescent.bestRH                                     2,956
+    ClosedTrials.Factorial.closedRH                           20,283
+    ClosedTrials.Radial.closedRH                              33,458
+    ClosedTrials.Orbit.closedRH                               54,253
+    ClosedTrials.Projection.closedRH                          61,903
+    ClosedTrials.joined                                    2,484,960
+    RadialOrbit.closedRH                                   3,761,558
+
+For example, if the control shares 3,000 more nodes with the same
+template than the radial proof, it wins by 44 nodes in that application.
+If it shares 2,956 more, they tie. This is a threshold calculation.
+The observed standalone saving of 2,189 serialized records is a different
+quantity. A combined export can also share expressions across declarations.
+
+The comparison has eight standalone suppliers, three templates and
+24 applications. Check that each application preserves its template's
+result type and axiom set. Compare the full sizes within each column
+and report the marginal, application and shared weights alongside them.
+Check exact ERC with a single-theorem export of each finalist. The data
+in §3 do not establish a winner for any of the three application columns.
+
+To match RHRedURH.Check output with the table, use these indices.
+
+    r0  RadialCheck.radialRH              r4  Projection
+    r1  TransferDescent.bestRH            r5  Factorial
+    r2  ClosedTrials.joined               r6  Radial
+    r3  RadialOrbit.closedRH              r7  Orbit
+
+The right column abbreviates ClosedTrials.*.closedRH. The check keeps
+the first minimum. On equal application costs a tie with r0 therefore
+leaves r0 first. A strict win for r1 would require at least 2,957 extra
+shared nodes if the standalone gap holds.
+
+
 7   EVIDENCE INDEX
 
-The source references below are relative to rh-red/RHRed/ at the stated
-snapshot unless a different path is given.
+The RHRed source references below are relative to rh-red/RHRed/ at the
+original graph snapshot unless a different path is given.
 
     Reduce.lean                 20–70, 152–185, 207–222
     Compare.lean                9–11, 40–55, 140–148, 157–191
@@ -331,6 +559,35 @@ snapshot unless a different path is given.
     CandidateFold.lean          167–236
     ClosedPreleanCheck.lean     14–58
     rh-red/RHRed.lean           1–27
+
+URH receiver and supplier comparison
+
+    DAI/URH_LITERATURE_LINKS.md at 0e6c37d13
+        Four native receipts and the joint hypotheses in §6.1
+    DAI/URH_FRACTALS_B-TIER.txt §§12.7–12.11 and §14.3.1
+        Finite identities, the field estimate and the R03 subfamilies
+
+    Under OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
+    at fbb6d14cd88c1c417d57d84bd1f2eedc23df1c0d
+
+        URHSplitPNT/main.lean                    lines 20–27
+        URHO01Artin/main.lean                    lines 146–179, 197–212
+        URHO03Grand/Spine/Completion.lean        input_iff_line
+        URHO03Grand/Spine/Products.lean          ProductAt.input
+        URHWXGrandPrincipal.lean                 Xi.moment_match_iff
+        URHWX06Mean.lean                         budget_iff_line
+        URHR03Hecke/main.lean                    lines 105–142
+
+    Under rh-red/urh-receiver/
+    at a4e701d6538e7d136832cecb06d796708655b326
+
+        RHRedURH/Receiver.lean                  Principal, Six, Cofinal
+        RHRedURH.lean                           Three radial applications
+        RHRedURH/Check.lean                     suppliers, compareAll, winner
+
+    The R03 and RHRedURH entries document source statements. They are
+    outside the earlier 142 axiom reports. No native measurements of
+    these 24 applications are used here.
 
 Native job records in randogelist/test
 

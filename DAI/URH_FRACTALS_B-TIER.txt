@@ -6,6 +6,7 @@ Subject     Zeta Loom, Lean Forms, URH fractals and the RHRed connection
 Scope       Design history, mathematical derivations and evidence
 Status      Supporting research note. No new Lean theorem or proof receipt.
 Edition     Through the sixteen-study URH release on Netcup
+Receiver    §§12.7–12.11 cover the tower, direct and residual Hecke routes
 
 READING GUIDE
 
@@ -35,7 +36,7 @@ connection to the radial coordinate in RHRed.
   9   Twelve recent projections and twelve URH fractals
  10   What a four-dimensional slice measures
  11   The four Laplacian constructions
- 12   The radial connection to RHRed and its limits
+ 12   Radial weights, split primes and the selected URH receiver
  13   Reproduction, checks, release history and open work
  14   Source and evidence index
 
@@ -339,8 +340,10 @@ The published inventory covers 375 modules over four import graphs at their
 recorded revisions. Counting 119 + 14 = 133 identifies the two batches of
 previously unrun modules. Neither 133 nor 375 counts newly established
 unconditional theorems. Axiom reports, module imports and proof conclusions
-answer different questions. Seven supplier obligations remain open in the
-cited inventory.
+answer different questions. That inventory tracks seven supplier contracts
+on the R_IMAGE route. The six input positions of the tower receiver in §12.7
+organize a different argument. A checked conditional link at each
+position leaves the arithmetic hypotheses to be realized.
 
 The twelve recent reliefs have 15 source references across 13 distinct
 modules. The original twelve URH fractals cite 14 modules from two builds.
@@ -1289,7 +1292,7 @@ map. For visual exploration, holding w fixed and moving z, then reversing
 the roles, reveals which patterns survive changes of slice.
 
 
-12. THE RADIAL CONNECTION TO RHRED AND ITS LIMITS
+12. RADIAL WEIGHTS, SPLIT PRIMES AND THE SELECTED URH RECEIVER
 
 This section compares the gallery with the local arithmetic package at the
 time of writing. It is an additional mathematical comparison for this
@@ -1462,6 +1465,222 @@ own arithmetic inputs and separate proof history. This document adds no Lean
 verification, supplies no missing URH family data and draws no conclusion
 about zeros from the apparent symmetry of an image. The neighboring B-Tier
 notes document the arithmetic routes in their own terms.
+
+
+12.7  The six inputs of the URH receiver
+
+A useful question for a plot is which quantity one could pass to a
+theorem. The receiver here is SplitPNT.URH_of_tower_potential. Its result
+is UNIVERSAL_RH selectedUniversal. The ordinary RH theorem in §12.5 has a
+different target. Write F = selectedFamilies and G = F.grand.
+
+    Input   Required type                       What it contributes
+    O01     TowerBackground T                   Completion and factor
+    O02     CX_PNT_SPLIT_FOURTH T               Split-prime lower bound
+    O03     GrandData G                         Residual Grand data
+    O04     Sector F.hecke G                    General Hecke
+    O05     Sector F.finiteHecke G              Finite-order Hecke
+    O06     Sector F.motivic G                  Motivic
+
+O01 and O02 use one nested tower T of Galois number fields. Every number
+field embeds at some level and hence at all later levels. For a lower
+field outside the Embedded case that already has a continuation, O01
+gives a threshold depending on the field. For each later embedding it
+supplies an upper completion and a relative factor holomorphic away
+from 1. The factor identity holds initially on Re s > 1.
+
+O01 and O02 together yield the zero-line statement for the literal
+Dedekind family. The final assembly, universal_of_literal, uses that
+statement for both Dedekind tags. O03 provides a completion and a test
+for each Grand label without a character presentation. Specifying
+where zeros lie alone would leave the completion requirement open.
+Each of O04–O06 can use a block model, a residual transfer or coverage
+of the other zeros. The three family arguments remain separate.
+
+The application uses RHAX00_FAMILY_DATA with the Dedekind component
+replaced by the literal family. Its name fixes the represented data.
+Identifying the remaining labels with the intended arithmetic objects
+still needs justification. The six conditional implications recorded
+in DAI/URH_LITERATURE_LINKS.md concern this receiver. The seven supplier
+contracts of R_IMAGE in §4.2 belong to another formulation.
+
+
+12.8  The split-prime quantity that Prefix Iris can illustrate
+
+For a fixed field K of degree d, take v_K(p) = d log p at rational
+primes that split completely in K. Set v_K(n) = 0 everywhere else,
+including higher prime powers and zero. Write Θ_K(k) = Σ_{n≤k} v_K(n).
+For every positive integer N, counting prefixes as in §9.1 gives
+
+    R_K(N) = (1/N) Σ_{k=0}^{N−1} Θ_K(k)
+           = Σ_{1≤n<N} (1−n/N) v_K(n)
+           = Σ_{1≤n<N} n v_K(n) W_n(N).
+
+Here W_n is the single reciprocal shell in §12.2. The last equality
+uses n(1/n−1/N) = 1−n/N. In the normalization of RadialHeat.shell,
+
+    shell(√n,√N) = W_n(N)/(4π²),
+    R_K(N) = 4π² Σ_{1≤n<N} n v_K(n) shell(√n,√N).
+
+At N = 16 over ℚ the six prime coefficients, before division by 16,
+are 14, 13, 11, 9, 5 and 3 for p = 2, 3, 5, 7, 11 and 13. Thus
+
+    R_ℚ(16) = (14 log 2 + 13 log 3 + 11 log 5 + 9 log 7
+               + 5 log 11 + 3 log 13)/16 ≈ 4.93045956845.
+
+The Λ average in §12.5 additionally includes 4, 8 and 9. The excess is
+(20 log 2 + 7 log 3)/16. Even with the phases removed, a prime-power
+plot has different coefficients. In a larger field one also needs the
+complete splitting test and the degree multiplier.
+
+Here is the missing estimate in O02, with the quantifiers in order.
+
+    For every J there is j ≥ max(J,3). Set K_j = (T.stage j).K.
+    For that j there are C_j ≥ 0 and a threshold M_j such that
+    for every integer m ≥ M_j, with N = m⁴,
+
+        R_{K_j}(N) ≥ N/2 − C_j N^(1/2+1/j).
+
+The level can depend on J. The cutoff and constant can depend on j.
+One large value of m per field would leave the tail untested. The
+fourth-power samples in §12.4 have different weights, direction and
+quantifiers. PrincipalFourth.CX_PNT_Q_FOURTH uses ordinary rational
+primes and leads to ordinary RH. It supplies no growing tower of fields.
+
+
+12.9  A finite Laguerre readout for that exact quantity
+
+One can also keep the heat kernel used by PrimeRadialHeatIsometry.
+Use each prime p < N once. Put b_K(p) = d when p splits completely
+and zero otherwise. Choose the coefficient of its heat signal to be
+
+    x = p/N,        c_p = b_K(p) x³(1−x).
+
+The factor x³ cancels the p⁻³ in the prime moment. At index zero the
+node power is one and the Laguerre polynomial is identically one.
+For H = primeHeat(p,c), the source pairing specializes to
+
+    readout(H,0) = 4 ∫₀^∞ H(t) exp(−t) dt
+                 = Σ_{p<N} c_p log(p)/p³
+                 = R_K(N)/N³.
+
+This gives a second way to encode the same finite sum. It uses the
+kernel's squared-radius variable 5 log p. The reciprocal-shell formula
+above uses squared radius p. Interchanging these two conventions would
+change the answer. The coefficients here also differ from the signed
+relative prime counts in the original radial heat construction.
+
+There is a numerical cost to the scaling. The maximum of x³(1−x) on
+[0,1] is 27/256 at x = 3/4, so the input magnitude is at most 27d/256.
+An absolute readout error ε becomes N³ ε after rescaling. In readout
+units the O02 inequality requires
+
+    Re readout(H,0) ≥ 1/(2N²) − C_j N^(−5/2+1/j).
+
+To keep an approximation error within the allowed order at fixed j
+one needs corresponding control at scale N^(−5/2+1/j). The coefficients
+already encode splitting. Rewriting the finite sum as a heat integral
+does not give the needed lower bound.
+
+Finite check for this note. For each N from 1 through 512, compare the
+prefix average, the reciprocal shells and the rescaled zeroth moment
+against the direct triangular sum. Use three masks on the primes below
+N, respectively all primes with weight log p, primes congruent to 1
+modulo 4 with weight 2 log p, and empty support. Across 1,536 cases the
+largest absolute difference divided by 1+|R| was below 4 × 10⁻¹⁵ in
+double precision. This exercises the finite formulas and normalization.
+It does not test numerical integration, field identification or a tail
+estimate. The two displayed specializations are derivations for this
+note. No additional Lean pass is claimed.
+
+
+12.10  What can bypass the split-prime estimate
+
+The direct cofinal route fixes a strip zero of a lower continuation D.
+In the nonembedded case take one matched upper level beyond both the
+embedding threshold and the threshold for relative factors. The upper
+continuation agrees with D times the relative factor, so it vanishes
+at that point. The degree-one identification preserves the zero in
+the strip. The degree-one consequence of Grand RH then places it on
+Re s = 1/2. This argument needs no division at the zero.
+
+Thus literal_of_cofinal_matches can supply the same literal Dedekind
+statement to universal_of_literal. The direct Hecke–Aramata theorem
+drops EffectiveChebotarev from the corresponding count-based theorem.
+It still requires the matched levels, upper-family identifications,
+product data and Grand RH on the chosen universe. It gives no estimate
+for the sum in §12.8.
+
+RadialHeat.selected is another route. It needs Coverage, a finite Route
+derivation for each field outside the Embedded case, and O03–O06.
+It uses Infrastructure.of_fields. A single finite heat readout cannot
+supply that coverage. See DAI/RHRED_ENDPOINT_OVERLAP_B-TIER.txt
+§§6.1–6.2 for the theorem inputs and the size comparisons.
+
+
+12.11  Which Hecke objects still need a model
+
+The R03 source refines O04 and O05 without changing the selected family.
+For a strip function f, Presented f requires a fixed finite product of
+imaginarily translated Dirichlet L-functions, up to the allowed Euler
+factor omissions. The list is chosen before the strip point. The omitted
+factors are nonzero there, so they preserve the relevant zeros.
+
+The source gives two concrete ways to reduce the work. In common_models,
+a shift of zero puts ordinary characters in the same degree-one universe
+as their translates. This constructs both models for the example pair.
+It leaves the identification of the selected families open.
+
+In presented_of_samples, exact equality with one fixed product at points
+accumulating inside the open strip suffices. Both functions are analytic
+there, so the identity theorem extends the equality across the strip.
+For example, equality at every s_n = 1/2 + i/n for n ≥ 1 suffices.
+Agreement at the first million points, or agreement to a numerical
+tolerance, gives no such conclusion.
+
+Write rem H for the subfamily with objects L satisfying ¬Presented(H_L).
+It retains the original values and analytic data. A presented object
+already satisfies the line condition. Restriction gives one direction
+of H.RH ↔ (rem H).RH. For the other, split the objects according to
+Presented and use the residual hypothesis only in the second case.
+
+Fix literal Dedekind RH, GrandData for the selected Grand family and
+the motivic sector. URH_iff_remainders then has the form
+
+    UNIVERSAL_RH selectedUniversal
+      ↔ (rem F.hecke).RH ∧ (rem F.finiteHecke).RH.
+
+If every object in both Hecke families has a presentation, both
+remainders have no objects. URH_of_presented_hecke then closes these
+two sectors from the value identities. The literal Dedekind, Grand
+and motivic inputs are still required.
+
+URH_of_six_remainders takes a degree-one model for each remainder
+together with GL1_GRH U to supply the two sectors. In the direct
+application URH_of_cofinal_remainders, GRAND_RH_on U supplies GL1_GRH U.
+The matched tower levels and the remaining standard products all use
+the same universe U.
+
+Quartic Crossing in §9.1 suggests a useful test of this distinction.
+The two rows modulo five in paired_five admit a product presentation
+although the family lacks a single Dirichlet model. Its remainder is
+empty. That conclusion concerns the exact functions. A finite Euler
+product drawn through 43 cannot certify the identity on the strip.
+
+Conversely, the abstract strip family with value s−1/4 has a zero at
+1/4. This object cannot be presented and remains in the subfamily.
+These two examples explain why the restriction can help and why one
+cannot assume that either selected remainder is empty.
+
+Theorem strict_for_single separates the two model requirements even
+when the comparison universe is nonempty. Take one primitive character
+as its only standard function. All the imaginary twists in the source
+family have presentations, so the residual model exists vacuously.
+Together the twists have zeros at every point of the critical line.
+The one primitive function misses some point there. A model of the
+whole family in that universe is therefore impossible. This example
+tests the strength of the model hypothesis for the twist family. It
+does not identify the selected Hecke labels.
 
 
 13. REPRODUCTION, CHECKS, RELEASE HISTORY AND OPEN WORK
@@ -1721,7 +1940,7 @@ DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt begins around line 4932 at
 
 14.3  RHRed comparison sources
 
-For §12 the local main snapshot consulted was
+For §§12.1–12.6 the local main snapshot consulted was
     a4d12e3bdfb35ffe5ce1fa6d37de65017c7f847c
 
     rh-red/RHRed/Radial.lean
@@ -1746,6 +1965,40 @@ The radial source was also inspected at the earlier revision
 The names above identify source statements. Their inclusion documents the
 mathematical comparison. This text does not report a new build, a fresh
 axiom audit, a dependency saving or a change to the proof graph.
+
+14.3.1  Receiver and finite comparisons in §§12.7–12.11
+
+Source snapshot for these comparisons
+    fbb6d14cd88c1c417d57d84bd1f2eedc23df1c0d
+
+Paths below are relative to the directory in §14.2.
+
+    URHSplitPNT/main.lean                  URH_of_tower_potential
+    URHSplitPNT/Spine/PrimeSums.lean       weight, riesz, prefix_eq_riesz
+    URHSplitPNT/Spine/FieldRow.lean        splits, fieldWeight
+    URHSplitPNT/Spine/Level.lean           FourthAt
+    URHSplitPNT/Spine/Tower.lean           TowerBackground, unbounded levels
+    URHSplitPNT/Spine/Literal.lean         universal_of_literal
+    URHInfrastructure/main.lean            GrandData, Sector
+    CX_PNT_Q_FOURTH/main.lean              Ordinary prime product
+    URHRadialHeat/Spine/Shell.lean         shell
+    URHRadialHeat/Spine/Reading.lean       radius, source, potential_eq
+    URHRadialHeat/Spine/Routes.lean        Route, Coverage
+    URHRadialHeat/main.lean                selected
+    PrimeRadialHeatIsometry/main.lean      PRIME_HEAT_LAGUERRE_PAIRING
+    URHO01Artin/Spine/Cofinal.lean         line_of_cofinal_matches
+    URHO01Artin/main.lean                  Both Hecke–Aramata applications
+    URHR03Hecke/Spine/Products.lean        Presented, line_iff_remainder
+    URHR03Hecke/Spine/Receiver.lean        canonical_iff_remainders
+    URHR03Hecke/Spine/Sharpness.lean       strict_for_single
+    URHWX03.lean                           StripMatch
+    URHR03Hecke/main.lean                  common_models, presented_of_samples
+                                           URH_of_presented_hecke and
+                                           selected remainder applications
+
+DAI/URH_LITERATURE_LINKS.md indexes the checked O01–O06 implications.
+Those receipts concern the revisions stated there. The R03 comparison
+uses source at the snapshot above and is outside that four-job count.
 
 14.4  Public entry points
 
