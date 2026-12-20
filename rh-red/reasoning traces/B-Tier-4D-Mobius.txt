@@ -1,0 +1,1855 @@
+RH-RED                                                     20 December 2026
+B-TIER RESEARCH RECORD
+From the LeanExport map to a one-sided arithmetic test for ordinary RH
+============================================================================
+
+Question
+--------
+
+Can a project theorem replace a large part of the arithmetic proof of
+
+    _root_.RiemannHypothesis
+
+while preserving the closed statement, its standard axioms and a smaller
+complete dependency graph?
+
+The main +RHRed:leanArts comparison ends at RHRed.projectedRH.
+In its native work run the full graph had 142,897,514 structural compound
+nodes, approximately 88,596,459 estimated LeanExport records. The arithmetic
+proof alone reached 142,722,770 nodes. Only 174,744 more were needed for the
+analytic implication and the application after sharing. A separate descent
+target reports 140,382,834 nodes. Section 3.5 identifies its own baseline.
+
+Even a free replacement of that entire marginal analytic part would save
+only about 0.122% of this graph. To save millions of nodes we need a cheaper
+arithmetic input or a path through a different part of the mathematics.
+
+The main new paper result is a sufficient condition involving a finite
+quadratic expression in the Möbius values through N. With a cubic weight,
+only the off-diagonal pairs d < e ≤ N with de > N^(7/4) remain in the
+correlation. A second term uses all the values through N and has a helpful
+sign. The required estimate concerns only the positive excess above that
+square, averaged over √M < N ≤ M. An unbounded sequence of successful
+windows suffices.
+
+For a quick entry into the mathematics, start with the following test.
+All sums here have positive integer indices. Write x₊ = max(x,0).
+
+    w(t) = 140 t³(1−t)³ on [0,1], zero elsewhere
+    R(u) = u − Σ_{j≤u} w(j/u)
+    T_3(N) = 2 Σ_{1≤d<e≤N, de>N^(7/4)} μ(d)μ(e) R(N²/(de))
+    Z(N) = N² (Σ_{d≤N} μ(d)/d)²
+    A_3(M) = (1/M) Σ_{√M<N≤M} (T_3(N)−Z(N))₊ / N
+
+    liminf_{M→∞} log(1+A_3(M))/log M = 0  ⇒  RiemannHypothesis.
+
+The arithmetic estimate remains OPEN. Sections 11–14 prove the conditional
+implications, including the precise quantifiers. Section 15 records what the
+finite computations actually checked. No native run or ERC reduction is
+claimed for the new argument.
+
+Reading guide
+-------------
+
+    1    What the frontier scan counted
+    2    Why 89.7 million ERC and 144 million nodes both appeared
+    3    The closed Lean reference, substitutions, batches and reuse
+    4    How to expose large shared dependencies
+    5    Row filling, determinant bounds, labels and simultaneous twists
+    6    The ordinary prime-square route and its signed Möbius remainder
+    7    Two roles of the four-dimensional radial Laplacian
+    8    From reciprocal odd values to a quarter-power target
+    9    The one-sided argument and the Mellin identity
+   10    What the off-diagonal energy estimate would have to prove
+   11    Finite reduction to pairs of small Möbius indices
+   12    The window criterion and recovery of both signs
+   13    A zero to the right forces growth in every large window
+   14    Return to the project's odd-sample Lean implication
+   15    Numerical checks, implementation and reproducibility
+   16    The next arithmetic problem and the comparison to run
+   17    Sources, revisions and evidence boundaries
+
+This file is a companion to rh-red/B-Tier.txt, which treats the earlier
+one-sided tail derived from the first Riesz sum of Λ. The tail there and the
+pair statistic here are different expressions. We use T_old and T_p to
+keep them distinct.
+
+Conventions
+-----------
+
+All arithmetic indices start at 1 unless zero is explicitly included.
+μ is the Möbius function, Λ the von Mangoldt function, τ the divisor
+count, φ Euler's totient, and ζ the Riemann zeta function. Logs are natural
+unless a base is displayed. Put a₊ = max(a,0) and a₋ = max(−a,0), so
+a = a₊ − a₋. The symbol * between arithmetic functions means Dirichlet
+convolution. Write 1 for the constant-one function and δ_j for the unit
+mass at j. In particular μ * 1 = δ_1. Empty sums vanish. The convention
+for a zeroth power in a moment sum is 0^0 = 1.
+
+A bound U ≪_p V allows a constant depending on p. All small exponents
+quantified by “for every ε > 0” may have their own constants. Parameters
+such as the degree p of a smoothing polynomial stay fixed as the cutoff
+tends to infinity.
+
+    NATIVE     A recorded work pass for a specific commit and target.
+    ARCHIVE    A graph observation under the specified counting rule.
+    PAPER      A mathematical derivation given here or in a named note.
+    FINITE     A computation with a stated range and error convention.
+    OPEN       A missing estimate or a proposed independent construction.
+
+A theorem with an explicit premise can use only the three standard axioms
+and still require the premise. A conditional implication and its application
+to a supplied proof have different dependency costs.
+
+
+1. FROM A FRONTIER MAP TO A PROOF-SIZE PROBLEM
+============================================================================
+
+1.1  Why a scan was useful
+
+The first practical goal was a rough map of the largest statements in the
+Leaner cache. The presentation grew from ten entries to a hundred, with
+both readable mathematical statements and full Lean types. In the retained
+19 December release the top hundred came from 60,336 names. Seven entries
+had actual export counts and 93 had estimates. A missing measurement stayed
+missing in the data.
+
+A Lake package specifies build targets and dependencies. A compiled Lean
+module may contain declarations used by many other modules. The imports
+needed to elaborate a file, the time to compile it and the declarations
+reachable from a particular theorem answer different questions. A theorem
+with a short source proof can import one result whose proof reaches almost
+the entire development.
+
+To estimate a root, traverse constant references in both its type and its
+value. Include the declarations needed by those references, treating shared
+dependencies once. Collapse cycles before aggregating if necessary. A
+frontier endpoint meant a candidate with zero indexed direct consumers in
+a representative build. Such a theorem may have consumers elsewhere. A
+theorem that many others use can be the best replacement point.
+
+1.2  Coverage and the work queue
+
+The requested design allowed small endpoints to be missed and prioritized
+large dependency closures. The target was roughly four workers and under
+an hour for a fast pass. The separate 19 December scan used a threshold of
+20,000,000 estimated records. Its recorded run took 221.1 seconds and
+classified 881 captured names, 12,924 provisional names and 61,334 excluded
+names. Two provisional point estimates also reached the threshold. This
+explains why the public high-estimate set contained 883 entries.
+
+With several versions of a declaration, a nominal choice can change a
+root's apparent cost. A conservative lower bound reaching the threshold
+can certify a capture in that inventory. A valid upper bound below the
+threshold can exclude a root. Ambiguous or incomplete closures need further
+work. No such decision establishes coverage over unavailable revisions or
+proves an exact export-size threshold.
+
+The background resolver was designed to check all provisional names, giving
+priority to the 2,189 initial names without direct consumers. It looks for
+missing imports and competing definitions, records completed work, retries
+blocked imports, and sends changed, audited data to Netcup. Full scans and
+resolution share the four-worker budget. The documented orderly stop
+checkpoints the queue and allows unfinished imports to be retried on WSL
+startup. A hard VM termination can bypass the stop hook.
+
+The one-minute display and the 18-active-hour daily projection concern
+classification throughput. They do not predict the time to prove a theorem.
+The rate is based on net confirmed resolutions per active hour after the
+initial bulk import. New arrivals and a blocked provider can change it.
+These are historical design and snapshot facts.
+
+1.3  Why a missing theorem name required inspection
+
+The searches for KING, QFA and the periodic Ehrenfest obstruction required
+looking at individual variants. The retained inventory distinguished
+
+    NumberTheory.FrontdoorSpecialisation2.Kings.KINGS_THEOREM_unconditional_candidate
+        Excluded in this scan, estimate interval 4,463,237 to 4,472,629.
+
+    AttackOnStokes.QFAEquivalence3.QFA_mod
+        Provisional, nominal 10,185,767 with a missing dependency and
+        no certified upper bound. This is one named QFA declaration.
+
+    MethbokeAddon.EhrenfestObstruction.EHRENFEST_OBSTRUCTION
+        Initially provisional. A later single-root comparison gave
+        a fast estimate of 7,366,211 and a measured ERC of 7,392,439
+        including metadata. The export held 57,318 declaration entries.
+
+The last theorem takes StoppedCommutatorBound as a hypothesis. The three
+standard axioms in the export do not discharge that bound. The root is
+below the 20-million scan threshold. This example motivates preserving
+both the formal statement and the evidence kind beside every size claim.
+
+
+2. RECONCILING THE RH COUNTS
+============================================================================
+
+2.1  Units
+
+An exact ERC is the record count of the complete uncompressed LeanExport
+stream under its exporter convention. Compressed bytes, source lines,
+declarations and graph nodes are distinct units. The scan model used
+
+    estimated ERC = round(0.62 × compound nodes).
+
+This is a calibrated estimate. For a saving, subtract the node totals
+in one comparison and round once at the end.
+
+2.2  Three ways the baseline was observed
+
+    Root and setting                      Decls        Nodes      Est. ERC
+    ---------------------------------------------------------------------
+    RHNative, mixed artifact index       207,047  144,681,725   89,702,670
+    RHNative, one loaded environment     206,772  144,647,058   89,681,176
+    directRH, same environment           206,757  144,635,790   89,674,190
+    directRH, structural comparison      206,757  144,163,093   89,381,118
+
+The first line used nominal choices in an index across artifacts. The next
+two came from one retained build. Their difference of 15 declarations and
+11,268 nodes is a real within-environment observation. The final line
+counts structurally equal subexpressions once inside each declaration.
+The prior archive used object identity. Both directRH lines reach the
+same number of declarations.
+
+Thus the earlier figure of 89,674,190 was already an estimate from about
+144.6 million nodes. Seeing a later build display a number above 140
+million in node units did not mean the proof had grown by 50 million ERC.
+
+2.3  Disjoint decomposition of the older index
+
+    Lower and upper covolume bounds, shared                  116,470,595
+    Lower bound only                                          20,061,727
+    Upper bound only                                           7,318,777
+    Combination of the bounds                                     66,487
+    Prime estimate                                               521,195
+    Zero exclusion                                               227,453
+    Reflection                                                    15,491
+    --------------------------------------------------------------------
+    Total                                                    144,681,725
+
+Within the intersection of Data.integral_forms_long and
+Data.exists_family_covolumeSq_le the same archive attributed each
+declaration once to its defining module.
+
+    Source                              Modules      Decls          Nodes
+    ---------------------------------------------------------------------
+    Mathlib                               4,299    156,569     50,717,590
+    Compact project Lib                     523     22,904     46,209,536
+    Compact project New                     128      6,297     18,292,968
+    Lean and others                         171      9,244      1,250,501
+    ---------------------------------------------------------------------
+    Shared                                5,121    195,014    116,470,595
+
+The intersection alone accounted for about 80.50% of the nominal index.
+Large topics included Mathlib.RingTheory, Mathlib.Algebra, Mathlib.Analysis,
+New.Filling and Lib.Shimura. Looking only at Mathlib would miss over half
+the shared node count.
+
+Data.finrank_rows_ne_zero illustrates the danger of confusing reachability
+with savings. Its proof reached 193,537 shared declarations. Deleting its
+proof alone in a separate type-preserving experiment saved very little
+because other paths still needed most of that material. The next question
+was which set of proof replacements would remove the last such path.
+
+3. THE CLOSED REFERENCE AND THE MEASURED REDUCTIONS
+============================================================================
+
+3.1  The arithmetic boundary
+
+RHInterchange.directRH applies RHInterchange.fromFixedBound to
+RHInterchange.fixedBound. The latter uses
+
+    RHNative.CompactPrimeError.eventually_primeError_le_rpow.
+
+The statement RHInterchange.FixedPrimeBound is, in mathematical notation,
+
+    for every prime d with d ≡ 9239 (mod 18480),
+    for every ε with 0 < ε/6 and ε < 1/100,
+    for all sufficiently large real x,
+        primeError d 18480 x ≤ x^(8ε − 1/2).
+
+The threshold may depend on d and ε. Only this modulus and this prime
+class are required. The congruence gives 18480 | 2(d+1) and 18480 ∤ d+1.
+It also gives d ≡ 7 (mod 8). The class is invertible modulo 18480.
+
+For a proposed zero s with r = Re s > 1/2 and s ≠ 1, take
+
+    ε = (min(r,1) − 1/2)/64.
+
+Then ε meets the allowed conditions and 1/2 + 8ε < r. The one-sided
+prime criterion and the auxiliary twist choice exclude the zero on the
+right. Reflection gives the conclusion on the other side. The minimum
+allows a single choice also when r ≥ 1.
+
+A conditional theorem can look dramatically cheaper. In the retained
+one-environment archive, fromFixedBound had 17,109,290 nodes while
+fixedBound itself had 144,404,877. Adding those two figures double counts
+shared declarations. Their closed application must be scanned directly.
+
+3.2  The controlled sequence of substitutions
+
+In the comparison documented at revision 962208b4b, first keep the
+arithmetic proof fixed. Then keep the improved analytic implication fixed.
+The table reports compound nodes before the final proof compression.
+
+    Endpoint          Arithmetic       Extra          Total     Step saving
+    ---------------------------------------------------------------------
+    directRH         143,932,741     230,352    144,163,093             —
+    tiltRH           143,932,741     210,037    144,142,778        20,315
+    finiteRH         143,932,741     194,013    144,126,754        16,024
+    chordRH          143,932,741     184,273    144,117,014         9,740
+    powerRH          143,883,345     184,273    144,067,618        49,396
+    windowRH         143,865,196     184,273    144,049,469        18,149
+    projectionRH     143,834,620     184,273    144,018,893        30,576
+
+The analytic changes saved 46,079 of 230,352 marginal nodes, about 20%.
+The next three substitutions saved 98,121 nodes. The total step saving
+before proof compression was 144,200 nodes.
+
+    Tilt.lean
+        On 1/2 ≤ Re w ≤ 2 multiply by exp((log T)(2w−1)/3). At the
+        edges the original bounds a and a/T become a and a. At
+        Re s ≥ 1/2 + 9η the factor gains at least T^(6η), enough to
+        absorb T^(4η) and retain T^(−2η).
+
+    Strip.lean
+        Apply the maximum modulus argument on bounded regions to the
+        tilted function divided by 1+δw. The denominator has modulus
+        at least one on the strip. A radius ≥ (B/a+1)/δ controls the
+        circular edge for a positive edge bound a and a global bound B.
+        Let δ tend to zero at the point of interest.
+
+    Chord.lean
+        Compare the secant slopes on the two sides of πx/2. Decreasing
+        cosine gives x ≤ sin(πx/2) for 0 ≤ x ≤ 1. This shortens the
+        Pólya–Vinogradov estimate used by the twist selection.
+
+    Powers.lean
+        For n = p^(k+2), bound the term at exponent 3/4 by
+        Λ(p) p^(−3/2) 2^(−3k/4). A convergent prime sum and a geometric
+        series give the needed prime-power tail without extra machinery.
+
+    LogThree.lean
+        Use log 3 < 2 in the moment comparison. Keep the order ⌈t²/9⌉,
+        the second-scale window [t,t²] and the error exp(−t).
+
+    Projection.lean
+        An averaging projection acts as the identity on its image and
+        as zero on its kernel. The characteristic polynomial counts the
+        multiplicity of 1 directly. The old maximal generalized eigenspace
+        theorem drops out. The new argument replaces 1,142,073 nodes by
+        1,111,497, a net change of 30,576 before compression.
+
+3.3  Compression and the complete theorem
+
+    Endpoint                       Decls          Nodes       Est. ERC
+    -------------------------------------------------------------------
+    RHRed.reducedRH              206,760    143,041,786     88,685,907
+    RHRed.combinedRH             206,478    142,927,939     88,615,322
+    RHRed.projectedRH            206,426    142,897,514     88,596,459
+
+The projection saves 30,425 nodes after compression. The combined
+mathematical substitutions save 144,272 over reducedRH. Relative to the
+structurally counted directRH the saving is 1,265,579 nodes, about 0.878%.
+
+The compressed analytic implication alone reaches 16,979,852 nodes.
+Of these 16,805,109 are already present in the arithmetic proof.
+The extra node in the final accounting comes from the application.
+
+    142,722,770 + (16,979,852 − 16,805,109) + 1 = 142,897,514.
+
+The recorded pass used Lean 4.33.0 and reported propext, Classical.choice
+and Quot.sound. These measurements are attached to the named run. Any
+later trial must be measured under its own exact source and settings.
+
+3.4  Why a single slow final module became eight batches
+
+In the original comparison the final module took 962 seconds. The line
+announcing that RHRed.Reduce had built meant that the tool was available.
+The work of traversing, rewriting, checking and comparing the proofs was
+still ahead. The split gave the following reusable compiled checkpoints.
+
+    RHRed.Discover      Index declarations reachable from the baseline.
+    RHRed.Scan01–04     Count disjoint pieces, in parallel if possible.
+    RHRed.Plan          Merge and group eligible theorems by total size.
+    RHRed.Batch01–08    Check replacements in dependency order.
+    RHRed.Batched       Check the closed theorem and compare both graphs.
+
+Definitions, theorem statements and proofs needed by retained types stay
+fixed. Candidate rewrites remove redundant equality steps and combine
+repeated congruence and transitivity steps. A changed proof must be checked
+at its original type. Redirecting a reference requires checking each
+affected consumer. This dependency chain explains the serial batches.
+
+The batched comparison reproduced 144,163,093 and 143,041,786. Its four
+scans each took 78 seconds, batches took 31 to 85 seconds each and the
+last comparison took 12 seconds. In a later split build, 291 seconds of
+batch work completed before an unrelated proof failure. The following
+passing build reused all eight batches and compiled FitRoute, FitCheck
+and the entry module in 14, 45 and 37 seconds respectively.
+
+Lake can reuse compatible compiled outputs when the toolchain, inputs,
+settings and dependencies agree. Each batch imports its predecessor.
+Changing a shared tool or an upstream theorem can invalidate the chain.
+The separation of RHRedTools and RHComparisonTools lets new comparisons
+live downstream. Cache reuse addresses iteration time. It does not remove
+a declaration from a closed proof.
+
+3.5  Separate descent experiments
+
+A separate 20 December comparison record for the radial and Galois
+experiments reports the following results. These are different Lake
+targets from the main comparison. The source of TransferDescent checks
+both paired candidates and chooses the smaller closed result.
+
+    RHRed.AnalyticDescent   143,014,688 nodes after ten improving rounds
+    LargeDescent.bothRH     141,270,855 nodes starting from combinedRH
+    TransferDescent.bestRH  140,382,834 nodes in its own comparison
+
+The analytic repeat saved 27,098 relative to reducedRH. LargeDescent
+held the shared intersection fixed and found savings of 32,676 analytic
+and 1,624,408 arithmetic nodes relative to combinedRH. These savings
+already occur in its own total.
+
+The TransferDescent comparison used an elementary factorial estimate and
+tested the cost of a denser auxiliary set after folding proofs. The step
+1 ≤ (x+1/2)(log(x+1)−log x) for x>0 follows from log(1+t) ≥ 2t/(2+t).
+Summing gives log(n!) ≤ n log n − n + 1 + (log n)/2. The paired control
+without the extra transfer reached 140,382,834 nodes, 19,273 below the
+140,402,107 of the paired version. Its arithmetic graph accounted for
+140,240,766, leaving 142,068 extra. The separate historical comparison
+therefore gives 87,037,357 estimated ERC as the stronger target to beat.
+
+The descent result is included for context. It does not measure any of
+the new inverse-radial or Möbius arguments. See the run references in
+section 17 for the source-bound distinction.
+
+
+4. HOW TO EXPOSE LARGE SHARED DEPENDENCIES
+============================================================================
+
+4.1  The replacement experiment
+
+Fix a root and a set of selected theorems. Traverse every other reachable
+path. For a proof-only experiment retain the selected statements and omit
+their proof bodies. For a whole-declaration experiment stop traversal at
+the selected names. The second convention can remove dependencies required
+by their statements. Neither experiment pays for the new mathematics.
+
+The following are gross node ceilings from the older 144,681,725-node
+RHNative archive. Rows overlap. A dash means no separate type-preserving
+value is quoted.
+
+    Replacement set                             Whole cut     Proof only
+    -------------------------------------------------------------------
+    Lower bound, upper bound and positivity     94,358,802     94,329,204
+    Lower bound, enough forms and positivity    70,291,895     70,272,357
+    Lower bound and row mass                    64,737,452              —
+    Label uniqueness and simultaneous twists   48,402,110     48,390,939
+    Odd-rank spherical compatibility            28,705,760     28,702,579
+    Lower determinant bound alone               20,001,365     19,995,500
+    Upper family alone                           7,301,983      7,298,621
+    Row filling alone                            5,362,859      5,359,654
+    Cyclic Hilbert 90                              577,537              —
+
+4.2  Why the pairs matter
+
+Two relevant paths in the older compact proof are
+
+    star_inequality
+      → integral_forms_long
+      → volume_iota_eq_prod_liftVolume
+      → hasRigidLabels_spaceW
+      → occurringLabels_subsingleton
+      → sphericalCompat_std
+      → sphericalCompat_of_odd
+
+    star_inequality
+      → finrank_rows_ne_zero
+      → ramifiedColumns_fill_rows
+      → finrank_rows_le_mass
+      → finrank_rows_eq_finrank_goodForms
+      → hasRigidLabels_spaceY_zero
+      → occurringLabels_subsingleton
+      → sphericalCompat_std
+      → sphericalCompat_of_odd.
+
+The fit-family proof supplies other paths. Cutting the row mass estimate
+alone removed only 6,400 archived nodes. Together with the lower bound it
+removed 64,737,452. Restoring direct injectivity alone left 58,667,544.
+Keeping row height, injectivity, the lift-volume definitions and height
+nonnegativity left 55,122,274. Restoring the old volume factorization as
+well left only 16,981,895. Thus that last call would restore 38,140,379
+nodes in this particular comparison.
+
+A proposal that calls the old determinant identity merely to establish
+nonvanishing can lose most of the intended benefit. Direct injectivity on
+the row space and normDet_eq_zero_iff_ker_ne_bot are promising smaller
+ingredients. A separate comparison of determinants with individual lifts
+is still needed.
+
+
+5. CANDIDATES INSIDE THE COMPACT ARITHMETIC PROOF
+============================================================================
+
+5.1  Replace universal row spreading by the rank gain actually used
+
+Let d be the row dimension, c the full column dimension, u = log b, A
+the budget and B_s the projected Poincaré map for translate s. Let F be
+a span reached by the greedy selection and put ρ = (d − dim F)/d.
+The proposed replacement asks for d > 0 and a fixed integer J ≥ 0, with
+C = u^J, such that
+
+    ρ > 4/b²  ⇒  ∃ s, dim(F + im B_s) − dim F ≥ ρ c/(2C).        (5.1)
+
+Assume c > 0 and b > 2. Until stopping, the relative deficit shrinks by
+a factor at most 1−a where a = c/(2Cd). Applying the estimate at the
+zero span gives a ≤ 1. At most ⌈a⁻¹ log(b²/4)⌉ selections suffice, since
+(1−a)^t ≤ exp(−at). The total charged column count is at most
+2Cd(1+log(b²/4)). The final rank n is at least (1−4/b²)d.
+
+The relaxed index allowance would lead to the scalar bound
+
+    m · remainder ≤ 4uA + 4x^99 + 4C(1+log(b²/4))A.
+
+For 4x^99 ≤ u²A and u ≥ 16 the right side is at most u^(J+3) A.
+One must thread the new allowance into the scalar proof and supply row
+positivity to both Data.enough_forms and the comparison-form argument.
+Keeping the old positivity proof still requires row filling.
+
+A sufficient operator test uses the average M of the orthogonal projections
+P_s onto im B_s. If Q projects onto a subspace of codimension at most d/b²
+and M ≥ c Q/(Cd), then for R the projection onto F-perp,
+
+    mean_s tr(R P_s) ≥ c(ρ − b⁻²)/C ≥ ρ c/(2C).
+
+Each trace is bounded by the rank gained, because the singular values of
+the restricted projection are at most one. This proves (5.1) given the
+operator bound. Another sufficient test is
+
+    v = tr M ≥ c/C,      d tr(M²) ≤ (1+b⁻²)v².
+
+Indeed the squared Hilbert–Schmidt distance from vI/d is ≤ v²/(db²).
+Cauchy–Schwarz gives tr(RM) ≥ v(ρ−√ρ/b) ≥ vρ/2. Both arithmetic tests
+remain open. A constant fraction of the rows is insufficient because
+completing each missing direction can cost as much as exp(x₁²b²) in the
+existing squared-norm estimate.
+
+5.2  Simultaneous twists and different choices on individual lifts
+
+The uncompressed windowRH comparison assigned 11,476,627 exclusive nodes
+to exists_isFitFamily. Within overlapping parts of that construction,
+denominatorLe_rowBudget accounts for 6,964,976, ribet_columns for
+4,972,279, sum_blockLoss_le for 4,243,733 and block_defect_le_at_place
+for 3,632,525. Summing these counts would charge some nodes repeatedly.
+
+Here is the arithmetic cancellation behind RHRed.Twist.Paired. For the
+selected rank n, put
+
+    u = log b,   A = f a u³,   L = uA,   g = log(1+b²),
+    h = mainHeight,   r = m · remainder,   W = h−r+L,
+    Δ = 5dgA,    q_K = u^K A − L − 4x^99 − 10gA,
+    X = nW + 2Δ + db,          Y = 2d(q_K − b − h).
+
+K is fixed before the small exponent is chosen. Seek two height budgets
+X and Y. At each embedding take one common list of twists θ_i with bounds
+p_i and q_i on the logs of the absolute values of H R(θ_i) and
+J R(θ_i)^(−2). Here H,J are nonzero and R is the row-volume ratio.
+If the means are ≤ e and f respectively, some i has 2p_i+q_i ≤ 2e+f.
+In the product (H R)² (J R^(−2)) the twist cancels. Summing the local
+inequalities and applying the product formula to H²J gives 0 ≤ 2X+Y.
+
+Thus d(h−q_K) ≤ nW+2Δ. Since d−n ≤ 4d/b² and −W ≤ b²x^99, the right
+side is ≤ d(W+4x^99+10gA). Cancel h and divide by d > 0 to obtain
+r ≤ u^K A. The existing argument rescales the input exponent to ε/(K+8).
+Fixed polynomial losses in log b can be absorbed in this way. A fixed
+positive power of x would leave a gap as ε tends to zero.
+
+With different twists τ_j on individual lifts, write Z_lift for the product
+of their inverse volume ratios. A sufficient condition is a row twist θ
+of height cost at most X, heights of Z_lift and a correction C at most B
+and E, and at every embedding ι
+
+    |ι(R(θ)^(−2))| ≤ |ι(Z_lift² C)|,           2B + E ≤ Y.
+
+Good individual lifts alone give no control of their product relative
+to the row twist. The original common twist supplies a control case.
+
+    RHRed.Twist.fromLifts        123,364,979 nodes     conditional
+    RHRed.Twist.fromPaired       124,139,255 nodes     conditional
+    RHRed.Twist.singletonSupply  143,349,070 nodes     old provider
+    RHRed.Twist.viaPaired        144,068,274 nodes     closed
+
+The closed result exceeds windowRH by 18,805. The original provider adds
+19,929,019 nodes to fromPaired after sharing. A cheaper supply must add
+fewer than 19,910,214 to beat windowRH in that comparison.
+
+5.3  Labels and a smaller control experiment
+
+The proof-only audit attributed 43,214 nodes to label uniqueness alone
+and 11,501,033 to the twist construction alone. Together they exposed
+48,390,939. The trace argument suggests a weaker condition than full
+uniqueness. At an off-level eigensystem choose a replacement tuple whose
+projector vanishes on both relevant parts and whose coefficients agree
+where all local characteristic polynomials are reducible. Subtracting the
+projector preserves the traces and leaves the difference supported where
+the existing trace identity applies.
+
+Two primitive coordinates at the auxiliary primes provide nine candidate
+tuples through cubic twists. If each space occupied at most four, at
+least one would be absent from both. The bound of four is unproved.
+The other path through the twists would still have to be removed.
+
+For comparison there is a short paper replacement of cyclic Hilbert 90.
+Let g generate a cyclic Galois group of order n and let Norm(x)=1. Put
+
+    c_0 = 1,    c_i = ∏_{0≤j<i} g^j(x),    T(z) = Σ_{0≤i<n} c_i g^i(z).
+
+Then c_n = 1 and x g(c_i)=c_(i+1). Reindexing gives x g(T(z))=T(z).
+Independence of distinct field automorphisms and c_0=1 imply T ≠ 0.
+Take y=T(z) ≠ 0. Then y/g(y)=x. A graph experiment retaining the chosen
+norm and independence ingredients still left 575,875 gross nodes outside
+the graph. The cost of the new Lean proof is unknown. This smaller example
+shows what a complete local mathematical replacement looks like.
+
+6. THE ORDINARY PRIME-SQUARE ROUTE AND THE SIGNED REMAINDER
+============================================================================
+
+6.1  Why integrate before estimating zeros?
+
+Consider the first Riesz sum at conductor one,
+
+    P(X) = Σ_{j≤X} (X−j) Λ(j) = ∫_1^X ψ(t) dt,
+    ψ(t) = Σ_{j≤t} Λ(j).
+
+The Lean hypothesis RHRed.PrimeSquareLower asks for one K ≥ 0 such that
+
+    P(n²) ≥ n⁴/2 − K n³                          for every integer n ≥ 1.
+
+The earlier route extended the bound by monotonicity and passed through a
+finite cyclotomic product. RHRed.fromPrimeSquaresDirect keeps all prime
+powers and integrates by parts directly. With n = floor(√x), the gap
+x−n² is at most 2√x and P is increasing. Hence the integrated deficit
+
+    E(x) = ∫_1^x (t−ψ(t)) dt
+
+is bounded above by (K+2)x^(3/2). More generally if E(x) ≤ B x^(1+β)
+and σ>β, integration by parts gives
+
+    ∫_1^X (t−ψ(t)) t^(−1−σ) dt
+       = X^(−1−σ) E(X) + (1+σ) ∫_1^X E(t)t^(−2−σ) dt
+       ≤ B + (1+σ)B/(σ−β).
+
+This is the signed upper bound on the primitive required by
+RHRed.primitive_of_integratedDeficit and RHRed.zeta_ne_of_primitive.
+For a proposed zero with real part r>1/2, choose β<σ<r. The signed
+Landau argument excludes that zero. Taking β=1/2 suffices for the
+displayed Lean input. Allowing an error n^(3+η) for every η>0 also works
+on paper by choosing β=1/2+η/2 and η<2r−1.
+
+6.2  Supplying the premise with the existing compact proof
+
+For X ≥ 4 take T = X^(3/4) and ε = 1/(128(1+log X)). The compact
+prime estimate at this tolerance and the existing zero-exclusion
+argument give, for each relevant zero ρ with |Im ρ|<T,
+
+    X^(Re ρ) ≤ 2√X.
+
+This application uses the eventual bound at the fixed tolerance. There
+is no assumption that X already exceeds the eventual threshold. Use
+one height T over [T,X]. Integrating each explicit-formula zero wave
+before taking absolute values produces
+
+    m(ρ) [X^(ρ+1)−T^(ρ+1)] / [ρ(ρ+1)]
+
+where m(ρ) is the multiplicity. The extra factor ρ+1 makes the weighted
+mass summable. The omitted interval below T costs at most T²/2 in the
+main term. The resulting bound is of order X√X as required.
+
+The native control at 9e9551f322 reported these modeled costs.
+
+    RHInterchange.directRH                           89,381,118 ERC
+    RHRed.primeSquareLower                           89,875,377 ERC
+    RHRed.viaPrimeSquares                            89,912,385 ERC
+
+The closed route added 856,882 structural nodes to directRH. The compact
+arithmetic provider was still present. A short proof of the conditional
+implication is useful only when its input can be supplied economically.
+
+6.3  A finite Möbius tail already derived in rh-red/B-Tier.txt
+
+For this subsection only, let n ≥ 1 and X = n². Define
+
+    H_n      = Σ_{j≤n} 1/j,
+    c_n      = 2H_n − 2 log n − 1/n,
+    g_n(k)   = log k − τ(k) + 1 + 2(c_n−1)[2 divides k],
+    W_n(t)   = Σ_{k≤t}(1−k/t)g_n(k),
+    U_n      = Σ_{d≤n} μ(d)W_n(X/d),
+    T_old(n) = Σ_{n<d≤X/2} μ(d)W_n(X/d).
+
+The identities μ * log = Λ, μ * τ = 1 and μ * 1 = δ_1 give
+
+    μ * g_n = Λ − 1 + δ_1 + 2(c_n−1)δ_2.
+
+Summing with weight X−j yields exactly
+
+    X²/2 − P(X) = D_n − X(U_n+T_old(n)),
+    D_n = X/2 + (X−1) + 2(c_n−1)(X−2)₊.
+
+The term g_n(1) vanishes, so W_n(t)=0 for 1≤t≤2. That removes the
+upper half of the d range. The earlier note proves 1≤c_n≤5/4 and
+|W_n(t)|≤24 throughout 1≤t≤X. The main terms in the weighted log sum
+and divisor sum cancel because of the constant and even-index correction.
+The trapezoidal and hyperbola errors, after division by t, cost at most
+2, 17 and 3/2 for the log, divisor and remaining linear sums respectively.
+In particular |U_n|≤24n and 0≤D_n≤2X.
+
+It follows that T_old(n)≥−Cn gives PrimeSquareLower with K=C+26.
+Conversely PrimeSquareLower gives T_old(n)≥−(K+24)n. The existing
+compact proof can therefore supply this signed estimate on paper.
+The problem for proof reduction is deriving it independently.
+
+There is an exact block form. Write M_n(t)=Σ_{n<d≤t} μ(d) and
+B_k=Σ_{j≤k} j g_n(j). Between X/(k+1) and X/k the slope of W_n(X/t)
+is −B_k/X. The weight is continuous across the endpoints. Hence
+
+    T_old(n) = Σ_{2≤k<n} (B_k/X) ∫_{X/(k+1)}^{X/k} M_n(t) dt.
+
+Summation by parts and |W_n|≤24 give the bound 48X/L for a group of
+complete blocks with L≤k<min(2L,n), L a power of two. This already
+suffices for L≥n^(1−α) at allowance n^(1+α). Small k, corresponding to
+large Möbius indices, still require cancellation. Section 11 changes
+the smoothing and removes the need to know those large indices.
+
+6.4  Why a short positive divisor minorant was set aside
+
+One proposed construction used b_d supported on d≤n, with Σ|b_d|=O(n)
+and Σ b_d/d=0. For X=n² put
+
+    E_b(t) = (t−1)₊ − Σ_{d≤n} b_d Σ_{r≥1}(t−dr)₊.
+
+The plan required E_b≥0 on [1,X] together with
+−Σ b_d log(d)/d ≥ 1−O(1/n). These requirements conflict. For Re s>1
+the Mellin integral of E_b(t)t^(−s−2) from 1 to infinity equals
+
+    (1−ζ(s) Σ b_d d^(−s)) / (s(s+1)).
+
+The exact floor sum gives E_b(t)=a t+O(n²) with a=1+Σ b_d/2=O(n).
+The transform thus continues to Re s>0, with the pole at one canceled.
+At s=1 the assumed logarithmic moment and the tail beyond X imply
+∫_1^X E_b(t)t^(−3)dt=O(1/n) by positivity. Integrating the floor sum
+on [U,2U] with U=n^(3/2) then gives |a|=O(√n).
+
+Take a fixed nontrivial zero ρ of ζ with Re ρ≥1/2, available by the
+existence and symmetry of nontrivial zeros. Splitting at U bounds the
+absolute transform by a constant times
+
+    √U/n + √n/√U + n²/U^(3/2) = O(n^(−1/4)).
+
+Its exact value is 1/(ρ(ρ+1)), independent of n and nonzero. This
+rules out that particular simultaneous set of conditions along an
+unbounded sequence. It leaves the signed approaches available.
+
+
+7. TWO ROLES OF THE FOUR-DIMENSIONAL RADIAL LAPLACIAN
+============================================================================
+
+7.1  The existing prime weight
+
+For a radial function of a=r² in four Euclidean dimensions,
+
+    L₄ F = −Δ₄ F = −4aF''(a) − 8F'(a) = −4(aF(a))''.
+
+The harmonic coordinate away from the origin is 1/a. For a shell at
+squared radius y the function K_a(y)=(1/y−1/a)₊ has a finite identity
+for any positive common scale A,
+
+    K_a(y) = (A/y − A/a)₊ / A.
+
+This is the positive-part weight used in the compact prime sum. The
+file RHRed/Radial.lean rewrites primeError as that finite weighted sum
+of lambdaClass up to a common cutoff, less log(a)/φ(M) and a constant
+logarithmic derivative term. This identity alone supplies no bound on
+the size of the centered sum.
+
+The fourth-power shell argument in RHRed/RadialShell.lean uses the
+convexity of the positive part in 1/x. For 0<a≤x≤b and a<b take
+
+    l = a(b−x)/(x(b−a)),      r = b(x−a)/(x(b−a)).
+
+These nonnegative weights sum to one and l/a+r/b=1/x. Applying the
+chord inequality term by term and using log(z/x)≤z/x−1 gives
+
+    primeError(x) ≤ max(primeError(a),primeError(b))
+                    + (x−a)(b−x)/(φ(18480)x²).
+
+For x of order j⁴ and bracketing points separated by O(j³), the
+interpolation cost is O(j^(−2)), the desired square-root scale.
+The separate shell source states an equivalence with FixedPrimeBound.
+For each admissible d and δ>0 one asks for a real y in each sufficiently
+late [j⁴,(j+1)⁴] with √y primeError(y) ≤ j^δ. A successful point in
+each outer shell brackets the whole middle shell.
+
+The same coordinate also gives a compact three-radius weight,
+
+    X[2K_(4X)(m)−3K_(2X)(m)+K_X(m)] = w_shell(m/X),
+
+where w_shell(t)=max(0,min(1−1/t,2/t−1/2)). It is supported in [1,4].
+The pieces cancel below X and agree at 2X. A lower bound for primes in
+the identity Frobenius class with this weight would need independent
+arithmetic content. Subtracting kernels does not preserve the preceding
+convexity argument automatically.
+
+A separate proposed Galois reindexing retains the old arithmetic data.
+Give every top the second weight v and add u−v only on the translated
+thick places. With T tops and H thick places the resulting sum has form
+
+    T λ_1(ν)v + H λ_(N₀)(ν)(u−v).
+
+This rearranges finite multiplicities. It leaves the old height bound
+to be supplied, and uses no action of an arbitrary field automorphism
+on an analytically continued function. These prime-side uses of the
+operator are distinct from the reciprocal construction below.
+
+7.2  The DAI potential and the missing first atom
+
+The DAI square-pole note uses
+
+    u_(λ,n)(a) = n^(−λ)/(2n(4n²+a)),      n≥2.
+
+Take λ=0 and denote the result by u_n. Since
+
+    L₄(a^j) = −4j(j+1)a^(j−1)                 for j≥1,
+
+only the coefficient of a^k contributes to (L₄^k u_n)(0). Expanding
+1/(4n²+a) at zero gives exactly
+
+    8 (L₄^k u_n)(0) / [k!(k+1)!] = n^(−2k−3).                  (7.1)
+
+The unweighted DAI sum starting at 2 generates ζ(2k+3)−1. To obtain
+the full odd values first restore the n=1 atom. For detecting zeros
+we want a function whose transform involves the reciprocal. A factor
+of ζ in a transform can vanish at precisely the points under study.
+
+7.3  Invert the dilation sum
+
+For a≥0 define
+
+    V(a) = Σ_{n≥1} μ(n) u_n(a).
+
+This converges absolutely and is bounded since |u_n(a)|≤1/(8n³).
+For any fixed derivative order the series converges locally uniformly
+near zero, for example on |a|≤2. The scaling identity
+
+    m^(−3) u_n(a/m²) = u_(mn)(a)
+
+and Σ_{n|q}μ(n)=[q=1] give
+
+    V(a)+Σ_{m≥2} m^(−3)V(a/m²) = 1/[2(4+a)].                   (7.2)
+
+The sum over m≥2 has operator norm at most ζ(3)−1<1 on bounded functions.
+Consequently (7.2) characterizes V uniquely without any hypothesis about
+zeros. Equation (7.1) now becomes
+
+    8 (L₄^k V)(0) / [k!(k+1)!] = 1/ζ(2k+3).                   (7.3)
+
+The absolute convergence here is entirely to the right of one.
+
+7.4  Apply the operator at positive scales
+
+Direct differentiation gives L₄ u_n(a)=16n/(4n²+a)³. Define
+
+    ψ₄(t) = t/(1+t²)³,
+    F(x)  = 4x⁵ (L₄ V)(4x²) = Σ_{n≥1} μ(n) ψ₄(n/x),
+    h(x)  = ψ₄(1/x) = x⁵/(1+x²)³.
+
+Again the divisor identity yields Σ_{m≥1}F(x/m)=h(x). Since ψ₄(t)≤t^(−5)
+we have |F(x)|≤ζ(5)x⁵. Splitting at n=x gives F(x)=O(x) at infinity.
+
+The contraction for V does not give a square-root estimate for F.
+A direct absolute-value estimate on a putative x^β bound would cost
+Σ_{m≥2} m^(−β), which diverges for β≤1. This is the first point where
+cancellation is essential.
+
+8. FROM RECIPROCAL ODD VALUES TO A QUARTER-POWER TARGET
+============================================================================
+
+8.1  Two adjacent sequences
+
+Let r_n=1−1/n². For integers k≥0 define
+
+    d_k = Σ_{j=0}^k (−1)^j binom(k,j)/ζ(2j+3)
+        = Σ_{n≥1} μ(n)n^(−3) r_n^k,
+
+    c_k = Σ_{j=0}^k (−1)^j binom(k,j)/ζ(2j+5)
+        = Σ_{n≥1} μ(n)n^(−5) r_n^k.
+
+Here c_k is a new sequence, independent of the harmonic correction c_n
+in section 6. The binomial theorem in an absolutely convergent Dirichlet
+series proves both identities. In the generalized Báez-Duarte family of
+Beltraminelli and Merlini these use (α,β)=(3,2) and (5,2) respectively.
+
+Equation (7.3) identifies d_k as the kth alternating finite difference
+of the reciprocal odd values, with the sign convention of the project's
+delta. Since 1−r_n=n^(−2),
+
+    c_k = d_k−d_(k+1),           d_k = Σ_{l≥k} c_l.
+
+The tail identity follows from d_k→0 by dominated convergence. The
+absolute version of the double series also converges, since the geometric
+sum over l costs n² and Σ n^(−3)<∞. Numerical evaluation by subtraction
+of large binomial terms is unnecessary. The Möbius series is much better
+conditioned for finite enclosures.
+
+8.2  The size available without arithmetic cancellation
+
+For p>1 and k≥1, the function t^(−p) exp(−k/t²) is unimodal. A sum of
+its values at the positive integers is bounded by the integral plus the
+maximum. Rescaling t=√k u bounds these by constants times k^((1−p)/2)
+and k^(−p/2) respectively. Since r_n^k≤exp(−k/n²),
+
+    |d_k| ≪ k^(−1),    |c_k| ≪ k^(−2),    |c_(k+1)−c_k| ≪ k^(−3).
+
+For the difference use the extra factor n^(−2). For L=1,2,4,8,… put
+
+    D_L = Σ_{L≤k<2L} (c_k)₋.
+
+The elementary estimate is D_L ≪ L^(−1). A sufficient arithmetic target is
+
+    D_L ≪_ε L^(−5/4+ε)                          for every ε>0.   (8.1)
+
+This is the quarter-power gap. It concerns a sum over a block, with
+only negative coefficients charged. The corresponding typical pointwise
+scale is L^(−9/4+ε). An average estimate does not require that pointwise
+bound at every index.
+
+8.3  Why a single finite rational sum at j⁴ can suffice
+
+For j≥1 put
+
+    b_j = j⁹ Σ_{1≤n≤j³} μ(n)n^(−5)(1−1/n²)^(j⁴),
+    B(J) = J^(−1) Σ_{1≤j≤J} (b_j)₋.
+
+A sufficient hypothesis is B(J) ≪_ε J^ε for every ε>0 and every J≥1.
+The elementary estimate gives only O(J).
+
+In the interval j⁴≤k<(j+1)⁴ there are at most 15j³ indices. The difference
+bound gives |c_k−c_(j⁴)| ≪ j³ j^(−12) = j^(−9). The truncation satisfies
+
+    |j⁹ c_(j⁴)−b_j| ≤ j⁹ Σ_{n>j³} n^(−5) ≤ 1/(4j³).
+
+The negative part is 1-Lipschitz. Thus (c_k)₋ ≤ j^(−9)((b_j)₋+C) for
+an absolute C. For L≤k<2L the relevant j are comparable to L^(1/4).
+Counting all points in those fourth-power intervals gives
+
+    D_L ≪ L^(−3/2) Σ_{j≤(2L)^(1/4)} (1+(b_j)₋)
+        ≪_ε L^(−5/4+ε/4).
+
+This proves (8.1) from the sparse hypothesis. It explains how a sparse
+test can miss a whole interval where the sign changes and still imply
+the required bound if it succeeds at all scales.
+
+8.4  From coefficient mass to a radial bound
+
+Set q=x²/(1+x²). In the absolutely convergent power series for (1−z)^(−3)
+put z=q r_n. Since (1−q r_n)=(1+x²/n²)/(1+x²), summing over n yields
+
+    F(x) = x⁵(1−q)³ Σ_{k≥0} binom(k+2,2) c_k q^k.              (8.2)
+
+The weights are nonnegative and c_0>0. For x≥1,
+
+    x⁵(1−q)³ ≤ 1/x,          q^L ≤ exp(−L/(2x²)).
+
+Consequently (8.1) implies
+
+    F₋(x) ≪ x^(−1) Σ_{L dyadic} L² D_L exp(−L/(2x²))
+          ≪_ε x^(−1) (x²)^(3/4+ε)
+          = O_ε(x^(1/2+2ε)).
+
+Before L reaches x² the geometric sum is controlled by its largest
+scale. Beyond x² the exponential dominates. Since F(x)=O(x⁵) at zero,
+the resulting sufficient condition is
+
+    ∫_0^X F₋(y) dy/y ≪_η X^(1/2+η)           for X≥1, every η>0. (8.3)
+
+8.5  A second finite version using F directly at squares
+
+For j≥1 put
+
+    s_j = Σ_{1≤n≤j³} μ(n) j⁹ n/(n²+j⁴)³.
+
+Now |F(j²)/j−s_j|≤1/(4j³) by the same fifth-power tail. This is a
+different rational sum from b_j. Here it is the real argument x of F
+that equals j², while in (8.1) it is the coefficient index k that is
+sampled at j⁴.
+
+The unimodal kernel ψ₄ has integral 1/4 and supremum at most 1/2.
+Hence Σ ψ₄(n/x)≤x/4+1/2. Since |t ψ₄'(t)|≤5ψ₄(t), termwise
+differentiation gives |F'(x)|≤5(x/4+1/2)/x<4 for x≥1. On
+[j²,(j+1)²] the negative part is bounded by
+
+    j(s_j)₋ + 1/(4j²) + 12j.
+
+The interval has logarithmic length at most 2/j. Summing to floor(√X)
+proves (8.3) if J^(−1)Σ_{j≤J}(s_j)₋ ≪_ε J^ε for every ε>0.
+
+
+9. WHY A ONE-SIDED BOUND IS ENOUGH
+============================================================================
+
+9.1  Odd minus even
+
+From Σ_{m≥1} F(x/m)=h(x), subtract twice the sum over even indices.
+
+    Σ_{m≥1} (−1)^(m−1) F(x/m) = h(x)−2h(x/2).
+
+Let A(v)=[floor(v) is odd]. On integrating from 0 to X against dx/x
+and changing variables to y=x/m, the alternating partial sums collapse.
+
+    ∫_0^X F(y) A(X/y) dy/y = ∫_0^X [h(x)−2h(x/2)] dx/x.
+
+The exchange is valid because |F(y)|≤ζ(5)y⁵. The right side has
+absolute value at most 3∫_0^∞ h(x)dx/x = 9π/16. The indicator A is
+nonnegative everywhere and one for X/2<y≤X. It follows that
+
+    ∫_(X/2)^X F₊(y) dy/y ≤ 9π/16 + ∫_0^X F₋(y) dy/y.
+
+With (8.3) this controls the absolute integral on each dyadic interval.
+The alternating partial sum permits one-sided input even when the signs
+of individual Möbius sums are unknown.
+
+9.2  The transform that detects zeros
+
+Define H(s)=∫_0^∞ x^(−s)F(x) dx/x. At infinity use the preceding bound
+on successive intervals and η<Re s−1/2. At zero use F(x)=O(x⁵).
+The convergence is locally uniform and absolute for 1/2<Re s<5, and
+H is holomorphic there. For 1<Re s<5 absolute convergence allows the
+original, nonalternating dilation identity to be transformed.
+
+    ζ(s)H(s) = ∫_0^∞ t^(s−1) ψ₄(t) dt
+             = Γ((s+1)/2) Γ((5−s)/2) / 4.                     (9.1)
+
+The first substitution is t=1/x. For the second equality put v=t² and
+apply the beta integral with the denominator (1+v)³. The two gamma
+arguments have positive real part throughout the strip. The product is
+finite and nonzero there.
+
+Both sides continue to the connected strip with s=1 removed. A zero of
+ζ in the strip to the right of 1/2 would make the left side vanish since
+H is holomorphic. The Euler product and functional equation complete the
+ordinary RH implication. No RH-dependent AHVR input has entered the
+calculation.
+
+Summary of this route
+
+    B(J) subpower  ⇒  (8.1)  ⇒  (8.3)  ⇒  (9.1) on the strip  ⇒  RH.
+    The separate average of (s_j)₋ enters directly at (8.3).
+
+The estimates at the left of these arrows are open.
+
+
+10. WHAT WOULD HAVE TO CANCEL IN THE QUADRATIC ENERGY
+============================================================================
+
+Let L be dyadic, N₀=⌈L^(3/4)⌉ and
+
+    K_L(m,n) = (mn)^(−5) Σ_{k=L}^{2L−1} (r_m r_n)^k.
+
+This is the Gram matrix of the finite vectors (n^(−5)r_n^k)_k.
+Truncating c_k to n≤N₀ costs at most 1/(4N₀⁴)=O(L^(−3)) per
+coefficient. The truncated sum of squares is exactly
+
+    Σ_{m,n≤N₀} μ(m)μ(n) K_L(m,n).
+
+The diagonal has the desired order without arithmetic cancellation.
+
+    Σ_{n≤N₀} μ(n)² K_L(n,n)
+        ≤ L Σ_{n≥1} n^(−10)exp(−2L/n²) ≪ L^(−7/2).
+
+It would suffice to prove the upper estimate
+
+    2 Σ_{1≤m<n≤N₀} μ(m)μ(n) K_L(m,n)
+         ≤ C_ε L^(−7/2+ε)                         for all ε>0. (10.1)
+
+Cauchy–Schwarz then gives D_L ≪_ε L^(−5/4+ε/2)+O(L^(−2)).
+The absolute bound on the full double sum is only O(L^(−3)).
+Positive semidefiniteness bounds the total below by zero. The desired
+estimate controls it from above. Replacing the signed products by their
+absolute values loses a factor L^(1/2) at the energy level, precisely
+the quarter power after taking square roots.
+
+One can also pass from this energy estimate to d_k. The absolute sum
+of c_l on a dyadic block is bounded by the same Cauchy–Schwarz estimate.
+Summing the tail d_k=Σ_{l≥k}c_l gives |d_k|≪_ε k^(−5/4+ε), and hence
+the Weighted condition of section 14. The energy route controls both
+signs and is stronger than needed for section 9.
+
+The project has an inverse-energy interface in GrandRHArithmeticSkeleton.
+Its inverse coefficients in the principal zeta specialization are μ. Its
+L² condition asks for a Riesz smoothing order with finite weighted inverse
+energy at every real part 1/2+ε. Treating the equivalence of this condition
+and right zero-freeness as the missing estimate would return the original
+problem. This explains why the next construction changes the finite
+arithmetic test itself.
+
+11. A FINITE REDUCTION TO PAIRS OF SMALL MÖBIUS INDICES
+============================================================================
+
+11.1  Why change the weight?
+
+The reciprocal odd values led to a signed Möbius sum. One can choose a
+different smoothing of that same arithmetic input. A polynomial supported
+on [0,1] has three advantages. The sums at each scale are finite, the
+zeros at the endpoints control the error of summing over multiples, and
+its Mellin integral has no zeros in the critical strip. This gives a
+direct route to RH. Section 14 also connects it back to the original
+4D moments without a new complex transform under a uniform hypothesis.
+
+Fix one integer p≥1 for the entire argument. Write
+
+    B_p = (2p+1) binom(2p,p),
+    w(t) = B_p t^p (1−t)^p for 0≤t≤1 and zero otherwise,
+    S(x) = Σ_{n≤x} μ(n) w(n/x),
+    R(u) = u − Σ_{1≤j≤u} w(j/u)                         for u≥1.
+
+Integration gives ∫_0^1 w(t)dt=1. The cubic choice is p=3, B_3=140.
+S(x) is zero below 1. We now use the letter S only for this smoothed
+Möbius sum. In particular S differs from the prime sum P in section 6.
+
+11.2  An exact identity at X=N²
+
+For N≥1 let a(d)=μ(d)[d≤N] and b=μ−a. Expanding the last term below
+and using μ*1=δ_1 gives the exact identity of arithmetic functions
+
+    μ = 2a − a*a*1 + b*b*1.
+
+Every nonzero term of b*b*1 has two factors exceeding N. Its support
+therefore starts at or above (N+1)². Summing the identity up to X=N²
+with weights w(n/X) gives
+
+    S(X) = 2Σ_{d≤N} μ(d)w(d/X)
+           − Σ_{d,e≤N} μ(d)μ(e) Σ_{j≤X/(de)} w(jde/X).
+
+The inner sum is X/(de)−R(X/(de)). Its integral main term factors.
+Put
+
+    Z(N) = N² (Σ_{d≤N} μ(d)/d)².
+
+Then
+
+    S(X) = 2Σ_{d≤N} μ(d)w(d/X) − Z(N)
+           + Σ_{d,e≤N} μ(d)μ(e)R(X/(de)).                     (11.1)
+
+This is the reason for the favorable square. A triangle inequality
+applied to the sum over multiples before extracting its main term would
+lose the sign. The short first term is O_p(N^(1−p)), since w(d/X) is
+bounded by B_p(d/X)^p.
+
+Only μ values up to N occur in (11.1). The test still contains many
+pairs. The next step removes all products small enough for the
+summation error to be paid for outright.
+
+11.3  A finite proof of the error estimate
+
+We need |R(u)|≪_p u^(−p) for real u≥1, including noninteger u. This
+also follows by periodizing w and estimating its Fourier coefficients.
+The following polynomial calculation avoids that extra analytic step.
+
+Let P(t)=B_p t^p(1−t)^p as an unrestricted polynomial. Let v=u−floor(u)
+and write Bern_j for the Bernoulli polynomials with Bern_1(t)=t−1/2.
+For an integer r≥0 the finite difference identity for these polynomials
+gives
+
+    Σ_{1≤j≤u} j^r =
+      [Bern_(r+1)(u+1−v) − Bern_(r+1)(1)]/(r+1).
+
+Apply this to each monomial of P(j/u) and collect powers of 1/u.
+The leading term is u∫_0^1 P(t)dt = u. The exact remainder is
+
+    Σ_{j≤u} P(j/u) − u
+      = Σ_{l=0}^{2p}
+          [P^(l)(1) Bern_(l+1)(1−v) − P^(l)(0) Bern_(l+1)(1)]
+          / [(l+1)! u^l].                                     (11.2)
+
+Here P^(l) means the lth derivative. For example, the coefficient from
+t^r at the upper endpoint is binom(r+1,l+1)/(r+1), exactly the lth
+derivative at one divided by (l+1)!. The lower endpoint contributes
+only when l=r. This verifies the collection formula including v=0.
+
+For l<p both endpoint derivatives vanish. All the remaining Bernoulli
+polynomials are bounded on [0,1]. Consequently |R(u)|≤C_p u^(−p).
+For the cubic calculation one may instead expand the four powers
+t³, t⁴, t⁵, t⁶ directly. This bound uses no assertion about primes.
+
+11.4  Removing the diagonal and the small products
+
+Define the cutoff H=N^(2−1/(p+1)). Keep the signed off-diagonal sum
+
+    T_p(N) = 2 Σ_{1≤d<e≤N, de>H} μ(d)μ(e) R(N²/(de)).
+
+The factor two counts both ordered pairs. The diagonal costs O_p(N)
+because X/d²≥1. For the omitted products, even the sum of absolute
+values is bounded by
+
+    C_p X^(−p) Σ_{d≤N} d^p Σ_{e≤H/d} e^p
+        ≪_p X^(−p) H^(p+1) Σ_{d≤N} 1/d
+        ≪_p N log(2N).
+
+Indeed H^(p+1)=N^(2p+1) and X^p=N^(2p). Combining with (11.1) yields
+
+    S(N²) = T_p(N) − Z(N) + O_p(N log(2N)).                    (11.3)
+
+This estimate is unconditional. The cutoff on de applies to T_p only.
+Z(N) still uses every d≤N. The product condition implies both indices
+in T_p exceed N^(1−1/(p+1)).
+
+    p       B_p       Retained products       Each index exceeds
+    ------------------------------------------------------------
+    1         6           de > N^(3/2)               N^(1/2)
+    3       140           de > N^(7/4)               N^(3/4)
+    7    51,480           de > N^(15/8)              N^(7/8)
+
+Taking a larger fixed p narrows the allowed scale range relative to the
+full logarithmic range. It also changes the weight and the constants.
+There is no uniform assertion here for p tending to infinity with N.
+
+
+12. THE WINDOW CRITERION AND RECOVERY OF BOTH SIGNS
+============================================================================
+
+12.1  The open arithmetic assertion
+
+For integers M≥2 define
+
+    A_p(M) = (1/M) Σ_{√M<N≤M} (T_p(N) − Z(N))₊ / N.
+
+The denominator is M, even though the number of terms is M−floor(√M).
+Only the positive part is charged, in contrast to the earlier c_k test
+where the negative coefficients were charged. We need an upper bound
+on S here, so the negative square in (11.3) can help.
+
+Theorem on paper. For any one fixed p≥1, the condition
+
+    liminf_{M→∞} log(1+A_p(M)) / log M = 0                       (W)
+
+implies ordinary RH. Equivalently, for every ε>0 and every lower cutoff
+M₀ there must be an integer M≥max(2,M₀) with 1+A_p(M)≤M^ε.
+No bound on all intermediate M is required in this theorem.
+
+The implication is proved below. Its premise remains open. The next
+two sections distinguish the elementary sign argument from the step
+that uses a hypothetical zero.
+
+12.2  Cover the real line by consecutive square intervals
+
+The extension of w by zero is Lipschitz because both endpoint values
+vanish. For y∈[N²,(N+1)²] and n≤(N+1)²,
+
+    |n/y−n/N²| ≤ ((N+1)²−N²)/N² = O(1/N).
+
+This follows directly by maximizing n and y in n(1/N²−1/y).
+There are O(N²) terms. The Lipschitz bound includes the newly entering
+terms, so |S(y)−S(N²)|≪_p N. The interval has logarithmic length
+2 log(1+1/N)≤2/N.
+
+Let J=floor(√M). The window begins at N=J+1. Use the trivial bound
+|S(y)|≪_p y through (J+1)², at cost O_p(M) after integration against
+dy/y. This also covers the short interval starting at J². For
+N=J+1,…,M−1 apply (11.3) and the preceding Lipschitz bound. The
+extra summand N=M in A_p is nonnegative. It follows that
+
+    ∫_1^(M²) S₊(y) dy/y ≪_p M [log(2M) + A_p(M)].               (12.1)
+
+The end of the trivial interval matters. Stopping at J² and beginning
+the next estimate at (J+1)² would leave a gap in the proof.
+
+12.3  The alternating dilation identity
+
+By the divisor identity, for each x≥1,
+
+    Σ_{m≤x} S(x/m) = w(1/x),
+    Σ_{m≤x} (−1)^(m−1) S(x/m) = w(1/x) − 2w(2/x) = h_p(x).
+
+All sums are finite. The second line subtracts twice the even part.
+Use again A(v)=[floor(v) is odd]. For Y≥1 integrate against dx/x.
+
+    I(Y) = ∫_1^Y S(y) A(Y/y) dy/y = ∫_1^Y h_p(x) dx/x.
+
+The right side is bounded independently of Y because h_p(x)=O_p(x^(−p))
+at infinity. Since A equals one on the last half of the integration
+interval up to a single endpoint, this already controls the negative
+mass on (Y/2,Y] by the whole positive mass and a constant. Summing
+over successive halves gives a sufficient bound with one extra log Y.
+
+12.4  Refinement obtained when checking the argument
+
+The extra logarithm can be removed. Add to I(Y) its ordinary average
+Y^(−1)∫_1^Y I(t)dt. Exchange the two finite integrals in that average
+and substitute v=t/y in the inner integral. The new weight is
+
+    W(v) = A(v) + v^(−1) ∫_1^v A(z) dz,        v≥1.
+
+When floor(v) is odd, W(v)≥1. When floor(v)=2j≥2, the integral is
+exactly j, so W(v)=j/v≥1/3. In both cases W(v)≤2. It follows that
+
+    |∫_1^Y S(y) W(Y/y) dy/y| ≪_p 1,
+    (1/3)∫_1^Y S₋(y) dy/y ≤ 2∫_1^Y S₊(y) dy/y + O_p(1).
+
+Adding the positive contribution gives the uniform bound
+
+    ∫_1^Y |S(y)| dy/y ≤ 7∫_1^Y S₊(y) dy/y + O_p(1).
+
+Together with (12.1) this proves
+
+    ∫_1^(M²) |S(y)| dy/y ≪_p M [log(2M) + A_p(M)].              (12.2)
+
+Only the logarithm from the elementary discarded-product bound remains.
+The stronger sign estimate neither assumes nor proves (W).
+
+
+13. A ZERO TO THE RIGHT FORCES GROWTH IN EVERY LARGE WINDOW
+============================================================================
+
+Suppose ζ(ρ)=0 with σ=Re ρ in (1/2,1). For v≥1 the alternating
+Dirichlet partial sum satisfies
+
+    E_ρ(v) = Σ_{m≤v}(−1)^(m−1) m^(−ρ) = O_ρ(v^(−σ)).            (13.1)
+
+To see this, pair adjacent terms and use
+
+    |(m+1)^(−s) − m^(−s)| ≤ |s| m^(−1−Re s).
+
+This gives locally uniform convergence on Re s>0 and a tail of the
+stated order, allowing an unpaired end term. The infinite alternating
+series equals (1−2^(1−s))ζ(s) by absolute convergence on Re s>1
+and continuation. Its value at ρ is zero.
+
+Multiply the alternating dilation identity of section 12 by x^(−ρ).
+Integrate with dx/x up to Y, exchange the finite sums and integrals,
+and write y=x/m. This gives
+
+    ∫_1^Y x^(−ρ)h_p(x) dx/x
+       = ∫_1^Y S(y)y^(−ρ) E_ρ(Y/y) dy/y.                      (13.2)
+
+The right side in absolute value is bounded by
+
+    C_ρ Y^(−σ) ∫_1^Y |S(y)|dy/y.
+
+The left side tends to a nonzero constant. The change of variables
+t=1/x for the first term and t=2/x for the second gives
+
+    (1−2^(1−ρ)) ∫_0^1 w(t)t^(ρ−1) dt
+        = (1−2^(1−ρ)) B_p p! / ∏_{j=0}^p (ρ+p+j).
+
+The product formula follows by p integrations by parts. No denominator
+vanishes, and |2^(1−ρ)|>1. Thus for every sufficiently large Y,
+
+    ∫_1^Y |S(y)|dy/y ≥ c_(p,ρ) Y^σ,                c_(p,ρ)>0.
+
+With Y=M², (12.2) now gives for all sufficiently large integers M
+
+    A_p(M) ≥ c'_(p,ρ) M^(2σ−1) − C_p log(2M).                   (13.3)
+
+Since 2σ−1>0, the lower limit in (W) is at least 2σ−1. This contradicts
+(W). Hence ζ has no zero with 1/2<Re s<1. The usual zero-free boundary
+at real part one, Euler product and functional equation supply the other
+parts of the ordinary RH conclusion.
+
+Why a subsequence suffices is now explicit. A single fixed offending
+zero would impose a growing lower bound on every sufficiently late
+window, however the candidate good cutoffs are selected. Finite tests
+can never exclude a threshold beyond the tested range.
+
+
+14. RETURN TO THE PROJECT'S ODD-SAMPLE LEAN IMPLICATION
+============================================================================
+
+14.1  A uniform arithmetic version
+
+Suppose for one fixed p that A_p(M)≪_ε M^ε for every ε>0 and all M≥2.
+This stronger premise lets us use (12.2) at the next integer square
+for every Y. Absorbing the logarithm gives
+
+    ∫_1^Y |S(u)| du/u ≪_(p,η) Y^(1/2+η)           for all η>0.
+
+Here is a real-variable route back to the reciprocal 4D data. Put
+
+    f_k(u) = u^(−p−3) (1−u^(−2))^k,        u≥1.
+
+Since u^(2p)S(u)/B_p = Σ_{n≤u} μ(n)n^p(u−n)^p, Taylor's formula
+with endpoint at infinity gives
+
+    d_k = (−1)^(p+1)/(B_p p!) ·
+          ∫_1^∞ u^(2p) S(u) f_k^(p+1)(u) du.                   (14.1)
+
+The superscript on f here denotes differentiation. To check the identity,
+insert the finite sum, exchange the sum and integral and integrate each
+term from n to infinity. The integral of (u−n)^p f_k^(p+1)(u) equals
+(−1)^(p+1)p! f_k(n). The absolute polynomial sum grows as O_p(u^(2p+1))
+and the derivative is O_(p,k)(u^(−2p−4)) at infinity. All boundary
+terms at infinity vanish. These estimates also justify the exchange.
+
+For k≥2(p+1), the product and chain rules give
+
+    |u^(2p) f_k^(p+1)(u)|
+          ≪_p u^(−4) (1+k/u²)^(p+1) exp(−k/(2u²)).
+
+A term with j differentiations of the outer power contributes at most
+k^j u^(−2j) in addition to the basic derivative decay. At least k/2
+powers of 1−u^(−2) remain. On a dyadic interval [U,2U] the contribution
+to (14.1) is consequently bounded by a constant times
+
+    U^(−5/2+η) (1+k/U²)^(p+1) exp(−k/(8U²)).
+
+Below √k the exponential dominates. Above √k the powers sum geometrically
+for small η. Hence |d_k|≪_(p,η) k^(−5/4+η/2) for large k. Given
+0<t<1/4 choose 0<η<1/2−2t. Then
+
+    Σ_{k≥0} (k+1)^t |d_k| < ∞.                                (14.2)
+
+14.2  Exact interface
+
+The Lean namespace is Secondgen.Admission.OddURH. Its samples function
+takes the reciprocal at 3+2j. The delta transform has the sign used
+in section 8. The series identity can be obtained from delta_moment
+and the explicit Möbius coefficient proof inside zeta_reciprocal. The
+exported existential statement by itself need not identify a chosen
+witness with μ. The inclusion of n=1 matches the Lean index n+1.
+
+Equation (14.2) is precisely the required family of summability
+statements for Weighted (samples riemannZeta). The final existing
+application would read
+
+    h : Weighted (samples riemannZeta)
+    h.quarter : Quarter (samples riemannZeta)
+    zeta_of_quarter h.quarter : _root_.RiemannHypothesis
+
+The project definitions and implications already exist. Constructing
+h independently and formalizing its connection to the pair statistic
+remain work. The proof using only the liminf condition in section 13
+is a different route and does not appeal to a uniform Weighted estimate.
+
+15. NUMERICAL CHECKS AND REPRODUCIBILITY
+============================================================================
+
+15.1  What was evaluated
+
+All new numerical results in this section are FINITE. They are separate
+from the Lean graph counts. The arithmetic scripts use integer rounding
+bounds, finite cutoffs and explicit tail allowances. They do not sample
+zeros or assume any zero-free region. Their purpose is to detect sign
+errors, compare formulations and reveal where simple guesses fail.
+
+    Quantity         Sampled variable          Sign charged
+    -------------------------------------------------------------------
+    s_j              real argument x=j²        negative part of s_j
+    b_j              coefficient k=j⁴          negative part of b_j
+    D_L              every k in [L,2L)         sum of negative parts
+    T_p−Z            square X=N²                positive excess at N
+    A_p(M)           all √M<N≤M                positive excess / (MN)
+
+15.2  Radial signs and sparse coefficients
+
+For the direct radial samples, 1≤j≤64, the maximum prefix mean of the
+negative parts of s_j occurred at J=4 and was below 0.109. At J=64,
+
+    0.0105715755261634204801 ≤ mean ≤ 0.0105715755261634340002.
+
+Longer sums with cutoff 1024j² and the additional tail j⁹/(4 cutoff⁴)
+give F(1)>0.10578 and F(4)/2<−0.14944. The kernel ψ₄ is positive yet
+its arithmetic inverse already changes sign at these sample points.
+
+The fourth-power samples 1≤j≤32 reach coefficient k=1,048,576 at
+j=32, with n≤32,768 in that last finite b_j. They do not check every
+index below 1,048,576. The largest B(J) was below 0.273, and
+
+    0.0253513851 < B(32) < 0.0253513856.
+
+For the full coefficient check every k from 1 to 16,383 was enclosed.
+The 14 dyadic blocks had L^(5/4)D_L<0.287. The maximum occurred at L=8.
+The exact signs within the tested interval were
+
+    k =     1 …  4,544       negative
+        4,545 …  5,031       positive
+        5,032 …  9,624       negative
+        9,625 … 13,698       positive
+       13,699 … 16,383       negative.
+
+In particular 8⁴=4096 and 9⁴=6561 straddle the first positive interval
+without a fourth-power sample inside it. The variation bound of section 8
+explains why this does not invalidate the sparse implication.
+
+For these block checks the initial cutoff was 4096 and the integer scale
+10^28. Iterate the positive magnitude before applying the sign of μ.
+Each multiplication by r_n followed by rounding down adds less than one
+unit of error. After k steps the error is at most k+1 units per term.
+The omitted tail beyond N₀ is at most 1/(4N₀⁴). If that interval did
+not decide the sign, the cutoff was extended to 65,536. In binary
+powering, an exponent k≥1 costs at most 2k−1 units before the final
+division. This follows by viewing the calculation as a multiplication
+tree with k leaves and k−1 products, with every factor in [0,1].
+
+15.3  Computing the finite pair statistic
+
+For the exact cutoff test use (de)^(p+1)>N^(2p+1). For each row d
+combine consecutive e with the same q=floor(X/(de)). If a group begins
+at e₀, its last index is min(N,floor(X/(dq))). On that group,
+
+    X^(2p) Σ_{j=1}^q w(jde/X)
+      = B_p Σ_{i=0}^p (−1)^i binom(p,i) X^(p−i) (de)^(p+i)
+            · Σ_{j=1}^q j^(p+i).
+
+All polynomial quantities are integers. Prefix sums of μ(e)e^(p+i)
+supply entire groups at once. The reciprocal component uses prefix sums
+of μ(e) floor(U/e) with U=10^32. Each ordered pair contributes at most
+2X/U of error after scaling back. There are at most X ordered pairs.
+Use 2X²/U as an absolute error allowance for T_p before division by N.
+For Z, the error in the reciprocal sum before squaring is at most N/U.
+If its approximation is v, enclose its absolute value between
+max(0,|v|−N/U) and |v|+N/U, then square those nonnegative endpoints.
+
+In pseudocode, for a single N,
+
+    X ← N²
+    H₀ ← largest integer with H₀^(p+1) ≤ N^(2p+1)
+    build μ and the inverse and polynomial prefix sums up to N
+    prepare power sums for 1 ≤ q ≤ floor(X/(H₀+1))
+    for d from floor(H₀/N)+1 to N−1 with μ(d) ≠ 0
+        e₀ ← 1 + max(d,floor(H₀/d))
+        while e₀ ≤ N
+            q ← floor(X/(d e₀))
+            e₁ ← min(N,floor(X/(dq)))
+            add μ(d) times the signed row contribution over [e₀,e₁]
+            e₀ ← e₁+1
+    double the unordered sum and enclose it with the error above
+    subtract the interval for Z and keep the positive part
+
+The direct reciprocal part can be collected once per row. On retained
+pairs q<N^(1/(p+1)). At fixed p a single N uses O_p(N^(1+1/(p+1)))
+arithmetic operations and O_p(N) stored numbers. This counts arithmetic
+operations, including prefix preparation. Bit costs and the number of
+indices in a complete window are separate costs. Precision U can increase
+with N.
+
+At N=65,536 the scale X is 4,294,967,296. The two individual tests gave
+
+    p      floor(H)           Groups        T_p(N)/N, rounded
+    ---------------------------------------------------------
+    3      268,435,456       160,691         −0.02574094309635
+    7    1,073,741,824        47,852         −0.04077239663964
+
+The groups count nonempty quotient ranges on rows with μ(d)≠0. These
+are single-N evaluations. They do not extend the complete-window check
+to M=65,536.
+
+15.4  Full cubic windows and the favorable square
+
+In this table “Before” means Σ (T_3(N))₊/(MN), “After” means A_3(M),
+and “Direct” means Σ (S(N²))₊/(MN). Each sum is over √M<N≤M. The count
+shows how many of those indices had T_3(N)>Z(N).
+
+    M         Before          After          Direct         Positive / total
+    ----------------------------------------------------------------------
+      512    0.00595227     0.0000341466     0.01324852           4 /   490
+    1,024    0.00706470     0.0000192023     0.01341706           8 /   992
+    2,048    0.00679150     0.0000096012     0.01292307           8 / 2,003
+    4,096    0.01106887     0.0000005808     0.01286899           6 / 4,032
+
+Across the full range 1≤N≤4096 exactly nine positive residuals were
+observed with separated sign bounds,
+
+    8, 52, 53, 384, 388, 603, 604, 605, 606.
+
+The last window begins at N=65. The first three entries are outside it.
+The six others give
+
+    0.000000580822633 ≤ A_3(4096) ≤ 0.000000580822634.
+
+The direct sum was positive at 1,977 of the 4,032 indices in that same
+window. It was computed separately by sieving to 4096²=16,777,216 and
+maintaining the four prefix moments of μ(j)j^a for a=3,4,5,6. If these
+moments up to X are m_3,…,m_6, then
+
+    S(X) = 140 (X³m_3 − 3X²m_4 + 3Xm_5 − m_6)/X⁶.
+
+The discrepancy in sign counts is expected. Formula (11.1) is exact.
+Formula (11.3) discards a diagonal, a short sum and small products. At
+finite scales those terms can dominate the value and change its sign.
+They are harmless for detecting a fixed power of growth above the target
+scale. The observed rarity of a positive residual is no evidence that
+there can be only finitely many positive residuals.
+
+The final-window values also illustrate why reporting the denominator
+matters. A_p divides by M regardless of the positive count. A window
+can improve when earlier entries leave it. A small or decreasing set of
+observed values cannot establish the liminf in (W).
+
+15.5  Reproduction record
+
+The working bundle Radial4D-reduction.zip contains the two paper notes,
+the graph inspection and the numerical programs. The following file names
+are relative to that research bundle. They are not Lake modules.
+
+    radial_test.py       → radial_checks.csv       radial squares and sieve
+    radial_blocks.py     → radial_blocks.csv       complete coefficient blocks
+    radial_sparse.py     → radial_sparse.csv       fourth powers
+    radial_corner.py     → radial_corner.csv       individual pair statistics
+    radial_windows.py    → radial_windows.csv      complete windows
+    radial_direct.py     → radial_direct.csv       separate cubic direct sum
+    inspect.py           → cuts.csv                archived graph experiments
+
+The numerical programs use Python integer arithmetic. Run each with the
+other modules beside it and capture standard output as CSV. The graph
+script also needs RHNative-dependencies.tsv.gz. Exact rational comparisons
+checked (11.1) and the enclosure of T_p for every N=1,…,80 and each
+p=1,2,3,4,7, giving 400 cases. Power-of-two direct checks through 512
+were also performed for p=1,3,7. Smaller sparse and radial cases were
+recomputed with fractions. These checks test the implementations on
+their finite ranges. The analytic tail estimates are given above.
+
+The earlier, separate floating-point check for T_old used a prime-power
+sieve, divisor prefix sums and step-function integrals. It served as a
+diagnostic for the identity of section 6. Its precision and data set are
+different from these integer enclosures.
+
+
+16. THE NEXT ARITHMETIC PROBLEM AND THE COMPARISON TO RUN
+============================================================================
+
+16.1  A four-moment calculation at the top of the square
+
+When de>X/2, q=1. The error kernel becomes
+
+    R(X/(de)) = X/(de) − B_p(de/X)^p(1−de/X)^p.
+
+The first term cancels the corresponding part of Z. To display the
+remaining issue let I=(N/√2,N]∩ℕ. For N≥2^(p+1), H≤X/2, so every pair
+in I×I clears the product cutoff. The contribution from this square
+to T_p−Z, including removal of its diagonal from T_p, is exactly
+
+    −B_p Σ_{i=0}^p (−1)^i binom(p,i)
+          [Σ_{d∈I} μ(d)(d/N)^(p+i)]²
+    −Σ_{d∈I} μ(d)² R(X/d²).                                  (16.1)
+
+To derive (16.1), first restore the diagonal and sum over ordered
+pairs. Subtract the ordered-pair contribution to Z. Expand the remaining
+polynomial in de/X and separate its two factors. Finally subtract the
+restored diagonal. For p=3 write m_j(I)=Σ_{d∈I}μ(d)(d/N)^j. The first
+line of (16.1) is
+
+    −140 m_3(I)² + 420 m_4(I)² − 420 m_5(I)² + 140 m_6(I)².
+
+The signs are mixed. Positivity of each square cannot control this
+combination from above. The diagonal is O_p(N). Interactions between
+different ranges of d and e and the lower quotient groups remain.
+This calculation locates the next comparison precisely. It proves no
+bound for all of T_p−Z.
+
+16.2  Which estimates would count as progress?
+
+The exact missing target is (W). A stronger sufficient estimate is
+
+    Σ_{√M<N≤M} (T_p(N)−Z(N))₊/N ≪_ε M^(1+ε)  for every ε>0.
+
+An even stronger pointwise version is T_p(N)≤Z(N)+C_ε N^(1+ε).
+The averaged target allows large exceptions. Bounding the positive
+excess on every N separately could discard that freedom. Splitting
+each group into absolute values could also discard cancellation with
+the square. A useful next experiment is to keep the reciprocal term
+paired with Z and estimate the signed polynomial terms on complete
+quotient ranges. The exact top-square formula is a consistency check
+for any proposed estimate of that kind.
+
+The sequence of implications should remain explicit.
+
+    Old route
+        compact prime error → finite zero cap → PrimeSquareLower
+        → signed primitive → ordinary RH.
+
+    Radial coefficient route
+        negative dyadic mass gain → radial sign bound
+        → nonvanishing Mellin product → ordinary RH.
+
+    Finite pair route
+        window liminf (W) → contradiction with (13.3) → ordinary RH.
+
+    Uniform pair route
+        all-window subpower bound → Weighted → Quarter → ordinary RH.
+
+The last three chains have open arithmetic inputs. The old route supplies
+a comparison proof but cannot be used to claim an independent shortcut.
+A proof of one of the arithmetic estimates obtained by invoking the
+existing RH endpoint would retain the dependency that motivated the work.
+
+16.3  Formalization and measurement plan
+
+First isolate the finite convolution identity, the polynomial remainder,
+the diagonal bound and the small-product estimate. Check these independently
+of analytic continuation. Then implement the window-to-integral comparison
+with the correct first integer and the bounded weight of section 12.4.
+
+Choose either the liminf argument of section 13 or the uniform route
+of section 14. For the latter, reuse the explicit Möbius instance,
+delta_moment, Weighted.quarter and zeta_of_quarter. For the former the
+finite transform at ρ and the alternating series tail are the key steps.
+A comparison of their conditional sizes can guide which to formalize
+first. Keep the missing arithmetic hypothesis visible in both.
+
+Once there is an independent provider, apply the implication and compare
+the closed result to the incumbent in one environment. Inspect its actual
+type and axioms. Follow type and value dependencies, including wrappers,
+and check whether the old RH theorem, GRH routes, compact provider or
+an equivalent assumed input has returned. Count all newly introduced
+helpers and all retained dependencies once. An actual saving is the
+difference of the two complete graphs under the same counting rule.
+
+Keep experimental comparisons downstream of the reusable batch modules.
+A new theorem can be mathematically cleaner and still increase the graph,
+as happened in the prime-square and paired-twist control cases. Only a
+complete uncompressed export establishes the exact ERC of the new root.
+
+17. SOURCES, REVISIONS AND EVIDENCE BOUNDARIES
+============================================================================
+
+17.1  How to locate the source
+
+Repository  https://github.com/randogelist/attack-on-stokes
+Package     rh-red
+Target      _root_.RiemannHypothesis
+
+A repository path below is relative to that repository. Use the specified
+revision for historical evidence. The two companion texts have different
+scopes.
+
+    rh-red/B-Tier.txt
+        Earlier proof of the signed prime-square reduction, the elementary
+        constants, direct signed primitive, explicit-formula control and a
+        separate proposed tensor-comparison source for the finite zero cap.
+
+    rh-red/reasoning traces/B-Tier.txt
+        Closed radial and Galois candidates, comparative folding results,
+        fourth-power prime shells and the arithmetic orbit identity.
+        Recorded at 95a157f7e49718e0f13708f71531b6e3fef24433.
+
+The principal reference for the main comparison and the batch history
+is rh-red/README.md at 962208b4bd06854b77e70df0d2f5ecbf7211d6b8.
+See also rh-red/Arithmetic.txt for the two twist budgets.
+
+    rh-red/RHInterchange.lean, RHCriterion.lean
+        The closed application and FixedPrimeBound.
+    rh-red/RHRed/Reduce.lean, Rewrite.lean, Batched.lean, Compare.lean
+        Graph traversal, structural counting, rewriting and comparison.
+    rh-red/RHRed/Tilt.lean, Strip.lean, Chord.lean
+        The three analytic substitutions.
+    rh-red/RHRed/Powers.lean, LogThree.lean, Projection.lean
+        The three arithmetic substitutions.
+    rh-red/RHRed/MeanPair.lean, FitBudget.lean, FitRoute.lean, FitAudit.lean
+        The paired inputs and the test for the old twist provider.
+    rh-red/RHRed/PrimeBase.lean, PrimeShortcut.lean, DirectSum.lean
+        First Riesz sum and the two conditional implications.
+    rh-red/RHRed/LocalCap.lean, Explicit.lean, Wave.lean, Mass.lean,
+    Error.lean and Provider.lean
+        The closed comparison supplied by the existing compact estimate.
+    rh-red/RHRed/Radial.lean and RadialShell.lean
+        Positive-part Green weights and the shell comparison. See
+        cb13623d1e87b2cb44b2c614cba2c39c5be93adc for the latter.
+    rh-red/RHRed/RadialOrbit.lean, RadialOrbitDirect.lean and
+    rh-red/CLOSED_PRELEAN.md
+        Separate orbit trials at d53758ee43023f50245e66d27d8d13d3d6f426a7.
+        Preparation of these candidates is separate from checking the
+        inverse-radial route.
+
+17.2  The 4D and Newton inputs
+
+    DAI/RH_AHVR_GP_SQUARE_POLE_CLOSURE_B-TIER.txt
+        Sections 29 and 32. The monomial action and first-atom correction
+        motivate (7.1). Equations (7.2) and (7.3) use the Möbius inverse.
+
+    DAI/URH_ODD_SAMPLE_BRIDGE.md
+    DAI/URH_ODD_SAMPLE_ENERGY.md
+        Reciprocal odd values, the energy criterion and the motivation
+        for testing a subsequence. The specific proof in sections 11–13
+        uses the finite polynomial weight and alternating dilation sum.
+
+    OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
+        URHMoments.lean        delta_moment and zeta_reciprocal
+        URHInterpolation.lean  samples
+        URHShift.lean          delta_shift_one and zeta_vanishing
+        URHFamily.lean         Weighted and Weighted.quarter
+        URHPower.lean          quarter_iff_weighted
+        URHBridge.lean         zeta_of_quarter
+
+    langlands-assembly/LanglandsAssembly/
+        GrandRHPrincipalZeta.lean        zetaData.inverseCoefficients
+        GrandRHArithmeticSkeleton.lean   rieszSum and InverseEnergyAt
+
+    S. Beltraminelli and D. Merlini, The criteria of Riesz,
+    Hardy–Littlewood et al. for the Riemann Hypothesis revisited using
+    similar functions, equation (4).
+    https://arxiv.org/pdf/math/0601138#page=4
+
+    NIST Digital Library of Mathematical Functions, section 25.10(i).
+    https://dlmf.nist.gov/25.10#i
+
+17.3  Historical work checks
+
+These are references to the recorded private work runs. A run number
+identifies evidence for its own package, target, toolchain and source.
+Prefix a run number with https://github.com/randogelist/test/actions/runs/
+to locate the record with the appropriate repository access.
+
+    Run            Revision       Scope
+    -------------------------------------------------------------------
+    50558404915    c8d1f915db     single-step reference
+    50560429072    7a2737a90a     batched reproduction
+    50562610151    6469bbf99e     direct prime-square implication
+    50567720109    9e9551f322     closed prime-square comparison
+    50571491369    cd1f0d9f88     repeated analytic descent
+    50573788912    8f7f08a69d     LargeDescent
+    50574557835    split build    completed batches, later proof failure
+    50577162418    f69695f1dd     main comparison with eight reused batches
+    50577955752    dea46fa8ae     separate TransferDescent comparison
+
+The main comparison source was
+f69695f1ddb77f9ebf18c1a96d356a485b5d1889.
+The separate TransferDescent source was
+dea46fa8ae53d64bb8c4274e818d9ce746b26eb0.
+The latter account is drawn from the companion technical record. None
+of these receipts checks the new window argument.
+
+17.4  Frontier records and the finite research bundle
+
+    https://randogelion.xyz/research/leaner-cache/frontier/
+    https://randogelion.xyz/research/leaner-cache/frontier/scan/
+
+The retained Randogelion-Frontier-ERC records used for the inventory
+history are README.md, public-scan/README.md, runner/README.md and the
+FRONTIER.SCAN.9vu2khae report and inventory. The individual Ehrenfest
+measurement is in EHRENFEST_OBSTRUCTION-ERC-r2c7hKIC.txt. Its source is
+
+    randogelist/Methboke at 5f53d3eb320cc3860a9f28384a825349e0df5e21
+    Material/MethbokeAddon/EhrenfestObstruction/Root.lean, lines 14–17.
+
+The graph archive includes RHNative-ERC-breakdown.html,
+RHNative-shared-foundations.html, RHNative-shared-modules.tsv,
+RHNative-interchange.md, RHNative-swap-audit.tsv,
+RHNative-replacement-ceilings.csv and RHNative-dependencies.tsv.gz.
+
+The finite working directory was rh-red-inspection-20261220. Its
+Findings.md and cuts.csv describe the archive experiments. Radial4D.md
+and RadialCorner.md record the paper work and the CSVs listed in 15.5.
+The present text makes three details explicit for reuse. The small-product
+bound has a finite Bernoulli-polynomial proof. The first square interval
+outside the window is covered in the trivial integral. Averaging the
+alternating indicator once removes a logarithm from the sign comparison.
+
+End status
+----------
+
+The measured reductions belong to the existing closed project proof.
+The 4D route gives exact identities, sufficient mathematical estimates
+and reproducible finite tests. The central remaining task is an
+independent bound on the positive excess T_p(N)−Z(N) in (W).
+Until that estimate is established and a complete Lean application
+checked and measured, its contribution to verified ERC savings is zero.
