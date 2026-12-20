@@ -188,7 +188,7 @@ private theorem brackets {x : ℝ} {N : ℕ} (hx : ((N : ℝ)+1)^4 ≤ x) :
   refine ⟨j, by omega, ?_, ?_⟩
   · rw [he, ← ht4]
     exact pow_le_pow_left₀ (by positivity) (Nat.floor_le ht) _
-  · have hhi : t < (j : ℝ)+2 := by linarith [Nat.floor_lt_add_one t]
+  · have hhi : t < (j : ℝ)+2 := by linarith only [he, Nat.lt_floor_add_one t]
     exact ht4.symm.trans_lt (pow_lt_pow_left₀ hhi ht (by decide))
 
 /-- The arithmetic input may depend on the auxiliary prime and exponent. -/
