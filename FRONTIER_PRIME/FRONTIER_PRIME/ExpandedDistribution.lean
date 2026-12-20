@@ -6,14 +6,21 @@ import FRONTIER_PRIME.DiscriminantBound
 namespace FrontierPrime.Expanded
 set_option autoImplicit false
 
+attribute [local instance] kFieldNumberField
+
+theorem fieldRH_eq (m n : ℕ) :
+    FieldRH (KField m n) = TheEndOfRH.DedekindFieldRH (FrontierPrime.ES.KField m n) := by
+  let d : Polynomial ℚ → Prop := fun p =>
+    letI : NumberField p.SplittingField := NumberField.of_module_finite ℚ p.SplittingField
+    FieldRH p.SplittingField
+  exact congrArg d (congrFun (congrFun definingPolynomial_eq m) n)
+
 theorem E13_UniformChebotarev_eq :
     E13_UniformChebotarev = FrontierPrime.ES.UniformChebotarev := by
   delta E13_UniformChebotarev
   delta errorSize
   rw [fullySplit_eq, degreeK_eq, logDiscK_eq]
-  delta kFieldNumberField
-  delta KField
-  rw [definingPolynomial_eq] <;> rfl
+  simp only [fieldRH_eq] <;> rfl
 
 /-- The field bounds and the splitting criterion are supplied by the
 arithmetic modules imported through DiscriminantBound. -/

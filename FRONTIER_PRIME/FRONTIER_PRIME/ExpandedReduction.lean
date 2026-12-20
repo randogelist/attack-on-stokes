@@ -12,7 +12,7 @@ theorem E12_UniformPsi_eq : E12_UniformPsi = FrontierPrime.UC.UniformPsi := by
   rw [degreeK_eq, logDiscK_eq]
   delta localMass
   delta primesAbove inertiaDegree
-  delta kFieldNumberField
+  simp only [fieldRH_eq]
   delta KField
   rw [definingPolynomial_eq] <;> rfl
 
