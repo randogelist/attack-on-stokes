@@ -9,7 +9,7 @@ set_option maxRecDepth 8192 in
 set_option Elab.async false in
 run_cmd Lean.Elab.Command.liftCoreM do
   PrimeRootPacking.finish ``RHRedPrimeRoot.directRH `RHRedPrimeRoot.radialRH
-    ``RHRedPrimeRoot.prime_window
+    ``RHRedPrimeRoot.prime_window (full := false)
 
 example : _root_.RiemannHypothesis := RHRedPrimeRoot.radialRH
 #print axioms RHRedPrimeRoot.radialRH

@@ -144,7 +144,7 @@ with a single vector of universe arguments. An untouched input (held) needs
 its original dependencies. A type or a definition being rebuilt needs only
 a named dependency (mixed), whose proof can still be reduced. The group
 size cap limits the cost of checking each combined theorem. -/
-private def plan (env : Environment) (s : Result) (root window : Name) :
+private def plan (env : Environment) (s : Result) (root window : Name) (full : Bool) :
     CoreM (Array Item) := do
   let mods := env.header.moduleNames.map fun m =>
     [`New, `Lib, `RHNative, `RHCriterion, `RHInterchange, `RHRed, `RHRedPrimeRoot, `Mathlib].any (·.isPrefixOf m)
@@ -176,8 +176,12 @@ private def plan (env : Environment) (s : Result) (root window : Name) :
       continue
     -- Retain the definition's complete body. Redirect names only when
     -- all its users can be rebuilt. Leave mutual and unsafe blocks fixed.
+    -- Only follow the grid and the declarations already touched by the
+    -- checked exchanges, unless the caller requests the library-wide pass.
+    -- For each untouched definition the fallback below holds its dependencies.
     if let some (.defnInfo d) := env.find? n then
-      if (match d.safety with | .safe => true | _ => false) && d.all == [n] &&
+      if (full || (`RHRedPrimeRoot.Stage).isPrefixOf n || (`Data).isPrefixOf n) &&
+          (match d.safety with | .safe => true | _ => false) && d.all == [n] &&
           !row.deps.contains n then
         for dep in row.deps do mixed := mixed.insert dep
         items := items.push ⟨n, false⟩
@@ -190,7 +194,9 @@ private def plan (env : Environment) (s : Result) (root window : Name) :
     let mut group := n
     if n != root && !mixed.contains n then
       if let some (g, us) := owner[n]? then
-        if us.length == th.levelParams.length && weight[g]! + row.size ≤ 350000 then
+        -- Specializing a large body can duplicate its shared subexpressions.
+        let small := full || row.size ≤ 1024 || us == th.levelParams.map Level.param
+        if small && us.length == th.levelParams.length && weight[g]! + row.size ≤ 350000 then
           group := g
           if us != th.levelParams.map Level.param then specialized := specialized + 1
     if group == n then
@@ -259,12 +265,12 @@ private def weightUpTo (limit : Nat) (e : Expr) : IO Nat := do
 /-- Inline only when the smaller telescope actually pays for any duplication
 under binders. Make this choice before inserting already packed dependencies,
 so a large closed proof is never beta-expanded at all its call sites. -/
-private def chooseBody (v : Expr) : IO (Expr × Nat) := do
+private def chooseBody (v : Expr) (limit : Nat) : IO (Expr × Nat) := do
   let base : Expr := (compact false v).run' {}
   -- Try the bounded contractions on tactic-generated proofs as well. A
   -- shallow redex in a large proof obeys the same per-substitution bound.
-  let a ← weightUpTo 350001 base
-  if a > 350000 then return (base, 0)
+  let a ← weightUpTo (limit + 1) base
+  if a > limit then return (base, 0)
   let alt : Expr := (compact true base).run' {}
   if base == alt then return (base, 0)
   let b ← weightUpTo a alt
@@ -332,7 +338,7 @@ private partial def substitute (names : Rewrite.Renames)
     | _ => none
 
 private def build (env : Environment) (items : Array Item) (root dest : Name)
-    (cache : RHRed.Graph) : CoreM RHRed.Graph := do
+    (cache : RHRed.Graph) (limit : Nat) : CoreM RHRed.Graph := do
   let mut names : Rewrite.Renames := {}
   let mut embedded : Std.HashMap Name (List Name × Expr) := {}
   -- Keys include universe parameters in declaration order. A representative
@@ -389,7 +395,7 @@ private def build (env : Environment) (items : Array Item) (root dest : Name)
           continue
       first := first.insert key n
     let t₀ ← IO.monoMsNow
-    let (body, delta) ← chooseBody (Rewrite.shrink names th.value)
+    let (body, delta) ← chooseBody (Rewrite.shrink names th.value) limit
     if delta > 0 then
       saved := saved + delta
       shortened := shortened + 1
@@ -521,7 +527,7 @@ def prepare (root : Name) (changes : Array (Name × Name))
 
 /-- Read the checked selection and pack it in a fresh compiler process.
 The local node totals are diagnostics. ERC needs a complete standalone export. -/
-def finish (root dest window : Name) : CoreM Unit := do
+def finish (root dest window : Name) (full : Bool := true) : CoreM Unit := do
   let env ← getEnv
   let started ← IO.monoMsNow
   let some saved := (selections.getState env).find? (fun s => s.root == root)
@@ -533,9 +539,9 @@ def finish (root dest window : Name) : CoreM Unit := do
   let mid ← scanClosure env staged {}
   unless mid.nodes == saved.stagedNodes do throwError "Staged graph mismatch"
   let exchanged ← IO.monoMsNow
-  let items ← plan env mid staged window
+  let items ← plan env mid staged window full
   let planned ← IO.monoMsNow
-  let graph ← build env items staged dest mid.graph
+  let graph ← build env items staged dest mid.graph (if full then 350000 else 16384)
   let env ← getEnv
   let built ← IO.monoMsNow
   let finalThm ← proofAt env dest
