@@ -20,7 +20,7 @@ private theorem psi_sqrt_aux {x : ℝ} (hx : 1 ≤ x) :
   have hx0 : 0 < x := by linarith
   have hs : 1 ≤ √x := by simpa using Real.sqrt_le_sqrt hx
   have hp : 0 < √x := by positivity
-  have hl := Real.log_le_rpow_div (ε := 1 / 4) hp (by norm_num)
+  have hl := Real.log_le_rpow_div (ε := 1 / 4) hp.le (by norm_num)
   have he : √(√x) * (√x) ^ ((1 : ℝ) / 4) = x ^ ((3 : ℝ) / 8) := by
     rw [Real.sqrt_eq_rpow, ← Real.rpow_add hp, Real.sqrt_eq_rpow, ← Real.rpow_mul hx0.le]
     congr 1 <;> norm_num
@@ -36,8 +36,8 @@ theorem psi_theta_cutoff {x : ℝ} (hx : (40 : ℝ) ^ 8 ≤ x) :
   have hroot : 40 ≤ x ^ ((1 : ℝ) / 8) := by
     have h := Real.rpow_le_rpow (by norm_num : (0 : ℝ) ≤ 40 ^ 8) hx
       (by norm_num : (0 : ℝ) ≤ 1 / 8)
-    rw [← Real.rpow_natCast_mul (by norm_num : (0 : ℝ) ≤ 40)] at h
-    norm_num at h
+    rw [← Real.rpow_natCast_mul (by norm_num : (0 : ℝ) ≤ 40),
+      show ((8 : ℕ) : ℝ) * (1 / 8) = 1 by norm_num, Real.rpow_one] at h
     exact h
   have htail : 40 * x ^ ((3 : ℝ) / 8) ≤ √x := by
     refine (mul_le_mul_of_nonneg_right hroot (by positivity : 0 ≤ x ^ ((3 : ℝ) / 8))).trans ?_

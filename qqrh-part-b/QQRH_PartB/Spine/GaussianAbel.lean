@@ -1,4 +1,4 @@
-import QQRH_PartB.Spine.Rounding
+import QQRH_PartB.Spine.GaussianKernel
 import RHRed.Explicit
 
 /-!
@@ -12,33 +12,11 @@ open MeasureTheory RHRed.Box
 open GRHReorg.SignedLandau Formalism.MainNotions.GlobalTheoryTheory
 noncomputable section
 
-def primeCut (m : ℕ) : ℝ := ((2 ^ (4 * m ^ 2) : ℕ) : ℝ)
-
-def gaussWeight (m h : ℕ) (b : Bool) (x : ℝ) : ℝ :=
-  Real.exp (-((Real.log x - center m h b) ^ 2) / (4 * heatTime h)) /
-    Real.sqrt (4 * Real.pi * heatTime h * x)
-
-theorem gaussWeight_smooth (m h : ℕ) (b : Bool) :
-    ContDiffOn ℝ 1 (gaussWeight m h b) (Set.Ioi 0) := by
-  have ht : 0 < heatTime h := by
-    unfold heatTime timeParam
-    positivity
-  intro x hx
-  have hx' : 0 < x := hx
-  apply ContDiffAt.contDiffWithinAt
-  unfold gaussWeight
-  fun_prop (disch := positivity)
-
-theorem gaussWeight_deriv_continuous (m h : ℕ) (b : Bool) :
-    ContinuousOn (deriv (gaussWeight m h b)) (Set.Ioi 0) :=
-  (gaussWeight_smooth m h b).continuousOn_deriv_of_isOpen isOpen_Ioi le_rfl
-
 private def thetaCoeff (p : ℕ) : ℝ := if p.Prime then Real.log p else 0
 
 private theorem sum_thetaCoeff (x : ℝ) :
     (∑ p ∈ Finset.Icc 0 ⌊x⌋₊, thetaCoeff p) = Chebyshev.theta x := by
-  rw [Chebyshev.theta_eq_sum_Icc, Finset.sum_filter]
-  rfl
+  simp only [Chebyshev.theta_eq_sum_Icc, Finset.sum_filter, thetaCoeff]
 
 theorem fullPrimes_abel (m h : ℕ) (b : Bool) :
     (∑ p ∈ fullPrimes m, exactPrime m h b p) =
@@ -64,8 +42,7 @@ theorem fullPrimes_abel (m h : ℕ) (b : Bool) :
   apply Finset.sum_congr rfl
   intro p _
   by_cases hp : p.Prime
-  · simp only [hp, if_true, thetaCoeff, exactPrime, gaussWeight]
-    ring
+  · simp only [hp, if_true, thetaCoeff, exactPrime, gaussWeight] <;> ring
   · simp [thetaCoeff, hp]
 
 theorem raw_abel (m h : ℕ) (b : Bool) :

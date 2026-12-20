@@ -1,4 +1,5 @@
 import QQRH_PartB.Spine.GaussianDerivative
+import QQRH_PartB.Spine.GaussianAbel
 import RHRed.LocalCap
 import RHRed.Mass
 
@@ -7,7 +8,7 @@ The finite explicit formula in logarithmic coordinates. Integrate the
 oscillatory factor before taking absolute values. This saves one factor
 of the ordinate and uses the existing finite box mass with no numerical
 value required. The height input is supplied by the project's
-`lowHeightExclusion` in Spine.ZeroHeight.
+`lowHeightExclusion` in Spine.LowHeight.
 -/
 namespace QQRHPrimeRootArithmetic.PartB
 open RHRed.Box MeasureTheory
@@ -54,20 +55,19 @@ theorem wavePrimitiveTerm_deriv {z : ℂ} (hg : 1 < |z.im|) (v : ℝ) :
     norm_pos_iff.mp (zero_lt_one.trans (shifted_norm hg))
   have hd := ((((hasDerivAt_id' (v : ℂ)).mul_const (z - 1 / 2)).cexp.div_const z).const_mul
     (mult z : ℂ)).div_const (z - 1 / 2)
-  have hc : HasDerivAt
-      (fun x : ℂ => (mult z : ℂ) * (Complex.exp (x * (z - 1/2)) / z) / (z - 1/2))
-      ((Real.exp (-(v/2)) : ℂ) * wave z (Real.exp v)) (v : ℂ) := by
-    convert hd using 1
-    all_goals first | rfl | skip
-    all_goals
-      rw [exp_shifted_wave, wave]
-      have hz : z ≠ 0 := norm_pos_iff.mp
-        (zero_lt_one.trans (hg.trans_le (Complex.abs_im_le_norm z)))
-      field_simp
-      <;> ring
-  have hr := hc.real_of_complex
-  rw [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero] at hr
-  exact hr
+  have hcancel :
+      (mult z : ℂ) * (Complex.exp ((v : ℂ) * (z - 1/2)) * (1 * (z - 1/2)) / z) /
+          (z - 1/2) = (Real.exp (-(v/2)) : ℂ) * wave z (Real.exp v) := by
+    rw [exp_shifted_wave, wave]
+    apply (div_eq_iff hw).mpr
+    simp only [div_eq_mul_inv]
+    ring
+  rw [hcancel] at hd
+  have hre : ((Real.exp (-(v/2)) : ℂ) * wave z (Real.exp v)).re =
+      Real.exp (-(v/2)) * (wave z (Real.exp v)).re := by
+    rw [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
+  rw [← hre]
+  exact hd.real_of_complex
 
 theorem wavePrimitive_deriv {T : ℝ} (hT : 2 ≤ T)
     (gap : ∀ z ∈ zeros T, 1 < |z.im|) (v : ℝ) :
@@ -84,7 +84,8 @@ private theorem shifted_cap {T v : ℝ} (hv : 4 ≤ Real.exp v)
   have hc := cap hv hz
   rw [Real.sqrt_eq_rpow, ← Real.exp_mul, ← Real.exp_mul] at hc
   have he : ((v : ℂ) * (z - 1/2)).re = v * z.re - v * (1/2) := by
-    simp [Complex.mul_re, mul_sub]
+    rw [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,
+      Complex.sub_re, Complex.div_ofNat_re, Complex.one_re, mul_sub]
   rw [Complex.norm_exp, he, Real.exp_sub]
   exact (div_le_iff₀ (Real.exp_pos _)).mpr hc
 
@@ -93,7 +94,7 @@ theorem wavePrimitiveTerm_bound {T v : ℝ} (hv : 4 ≤ Real.exp v)
     |wavePrimitiveTerm z v| ≤ 5 * weight z := by
   have hd : 0 < ‖z - 1/2‖ := zero_lt_one.trans (shifted_norm hg)
   have hp : 0 < ‖z + 1‖ := by
-    apply lt_of_lt_of_le _ (Complex.re_le_norm _)
+    refine lt_of_lt_of_le ?_ (Complex.re_le_norm (z + 1))
     rw [Complex.add_re, Complex.one_re]
     linarith [hz.1]
   have hm := mult_nonneg z
@@ -208,7 +209,8 @@ theorem gaussWave_ibp
     fun_prop
   simp_rw [he]
   exact logWave_ibp hT (height T) (mass T hT) ha hab
-    (D' := scoreBend m h flag) (scoreSlope_hasDerivAt m h flag) hc
+    (D := scoreSlope m h flag) (D' := scoreBend m h flag)
+    (scoreSlope_hasDerivAt m h flag) hc
 
 end
 end QQRHPrimeRootArithmetic.PartB

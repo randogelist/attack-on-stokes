@@ -1,31 +1,9 @@
 import QQRH_PartB.Spine.GaussianWave
-import QQRH_PartB.Spine.ZeroHeight
+import QQRH_PartB.Spine.LowHeight
 
 namespace QQRHPrimeRootArithmetic.PartB
 open MeasureTheory Real
 noncomputable section
-
-/-- Twice the variance of the score bell, with the original normalization. -/
-def wide (t y u : ℝ) : ℝ :=
-  Real.exp (-(1 / (8 * t)) * (u - y) ^ 2) / Real.sqrt (4 * Real.pi * t)
-
-private theorem wide_integral {t : ℝ} (ht : 0 < t) (y : ℝ) :
-    Integrable (wide t y) ∧ (∫ u : ℝ, wide t y u) = Real.sqrt 2 := by
-  let c := 1 / (8 * t)
-  have hc : 0 < c := by unfold c; positivity
-  constructor
-  · exact ((integrable_exp_neg_mul_sq hc).comp_sub_right y).div_const _
-  · unfold wide
-    rw [integral_div]
-    have hi := integral_sub_right_eq_self (μ := volume)
-      (fun u : ℝ => Real.exp (-c * u ^ 2)) y
-    rw [hi, integral_gaussian]
-    have heq : Real.pi / c = 2 * (4 * Real.pi * t) := by
-      unfold c
-      field_simp
-      <;> ring
-    rw [heq, Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 2)]
-    exact mul_div_cancel_right₀ _ (by positivity)
 
 private theorem profile_domination {r d : ℝ} (hr : 1 ≤ r) :
     |1 / 2 + d| ≤ 2 * Real.exp ((r*d)^2 / 2) ∧
@@ -44,7 +22,8 @@ private theorem profile_domination {r d : ℝ} (hr : 1 ≤ r) :
     nlinarith
   constructor
   · exact abs_le.mpr ⟨by nlinarith [sq_nonneg (d+1)], by nlinarith [sq_nonneg (d-1)]⟩
-  · rw [← abs_of_pos hr0, ← abs_mul, abs_of_pos hr0]
+  · have pull (x : ℝ) : r * |x| = |r * x| := by rw [abs_mul, abs_of_pos hr0]
+    rw [pull]
     apply abs_le.mpr
     constructor
     · nlinarith [sq_nonneg (r*d+1), mul_nonneg hr0.le (sq_nonneg d)]
@@ -63,12 +42,14 @@ private theorem wave_control {m h : ℕ} (ht : 1 ≤ heatTime h) (b : Bool) (x :
   have hr2 : r ^ 2 = heatTime h := Real.sq_sqrt ht0.le
   have hH : 0 ≤ H := by unfold H scoreBell; positivity
   have hW : Real.exp ((r*d)^2 / 2) * H = W := by
+    have hex : (r*d)^2 / 2 + -((x - center m h b)^2) / (4 * heatTime h) =
+        -(1 / (8 * heatTime h)) * (x - center m h b)^2 := by
+      rw [mul_pow, hr2]
+      unfold d scoreDrift
+      field_simp
+      <;> ring
     unfold H W scoreBell wide
-    rw [← mul_div_assoc, ← Real.exp_add, mul_pow, hr2]
-    congr 2
-    unfold d scoreDrift
-    field_simp
-    <;> ring
+    rw [← mul_div_assoc, ← Real.exp_add, hex]
   have hn : r * W ≤ 1 := by
     unfold W wide
     rw [← mul_div_assoc, div_le_iff₀ (by positivity)]
@@ -113,7 +94,7 @@ theorem variation_le {m h : ℕ} (ht : 1 ≤ heatTime h) (b : Bool)
         intervalIntegral.integral_mono_on hac
           ((continuous_const.mul hbc.abs).intervalIntegrable a c)
           ((continuous_const.mul hwc).intervalIntegrable a c)
-          (fun x _ => (wave_control ht b x).2)
+          (fun x _ => (wave_control (m := m) ht b x).2)
       _ ≤ _ := by
         rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_of_le hac]
         have hi' : (∫ x in Set.Ioc a c, W x) ≤ ∫ x, W x :=

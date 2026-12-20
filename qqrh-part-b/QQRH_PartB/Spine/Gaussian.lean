@@ -80,7 +80,7 @@ theorem mode_le (M : XiMass) {X t T : ℝ} (hX : 4 ≤ X) (ht : 8 ≤ t)
   have hratio : X ^ z.re / Real.sqrt X ≤ 2 :=
     (div_le_iff₀ (Real.sqrt_pos.2 (by linarith : 0 < X))).mpr (cap hX hz)
   have hn := mult_nonneg z
-  have hw : 0 ≤ xiWeight z := by unfold xiWeight; positivity
+  have hw : 0 ≤ xiWeight z := div_nonneg hn (by positivity : 0 ≤ 4 + z.im ^ 2)
   have hd := damping ht hz (ordinate M hz hmul)
   unfold modeBound
   apply (div_le_iff₀ (Real.exp_pos _)).mpr
@@ -91,7 +91,7 @@ theorem mode_le (M : XiMass) {X t T : ℝ} (hX : 4 ≤ X) (ht : 8 ≤ t)
       unfold xiWeight
       field_simp
       <;> ring
-    _ ≤ _ := mul_le_mul_of_nonneg_left hd (by positivity)
+    _ ≤ _ := mul_le_mul_of_nonneg_left hd (mul_nonneg (by norm_num) hw)
 
 theorem raw_le (M : XiMass) (G : PrimeGaussian) {m h : ℕ}
     (hm : 1024 ≤ m) (hh : h ∈ widths m) (b : Bool) :

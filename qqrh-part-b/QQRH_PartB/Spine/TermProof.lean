@@ -19,6 +19,8 @@ theorem piTracks : Tracks (fun l => some (piBounds l)) Real.pi := by
 
 theorem mainTracks (t y : ℚ) :
     Tracks (mainTerm t y) (Real.exp ((y : ℝ) / 2 + (t : ℝ) / 4)) := by
+  change Tracks (fun l => expPoint l (y / 2 + t / 4))
+    (Real.exp ((y : ℝ) / 2 + (t : ℝ) / 4))
   simpa only [Rat.cast_add, Rat.cast_div, Rat.cast_ofNat] using
     expPointTracks (y / 2 + t / 4)
 
@@ -48,33 +50,23 @@ theorem primeTracks (t y : ℚ) (ht : 0 < t) (p : ℕ) (hp : 2 ≤ p) :
   have h := (hlog.mul he.exp).div hd (by positivity)
   -- Reassociate the two partial computations. The first can fail before
   -- a Gaussian interval is available, the second before the final division.
-  let combine : ℕ → Option Bounds := fun l => do
-    let num ← (do
-      let g ← (exponent l).bind (expBounds l)
-      some (mul (logBounds l p) g))
-    let den ← sqrtBounds l (rad l)
-    divide num den
+  let combine : ℕ → Option Bounds := fun l =>
+    (((exponent l).bind (expBounds l)).bind
+      (fun g => some (mul (logBounds l p) g))).bind
+      (fun num => (sqrtBounds l (rad l)).bind (divide num))
   have eq : primeTerm t y p = combine := by
     funext l
-    change (do
-      let z ← exponent l
-      let g ← expBounds l z
-      let d ← sqrtBounds l (rad l)
-      divide (mul (logBounds l p) g) d) = combine l
+    change (exponent l).bind (fun z =>
+      (expBounds l z).bind (fun g =>
+        (sqrtBounds l (rad l)).bind (divide (mul (logBounds l p) g)))) = combine l
     unfold combine
     cases exponent l with
     | none => rfl
     | some a =>
-      change (do
-        let g ← expBounds l a
-        let d ← sqrtBounds l (rad l)
-        divide (mul (logBounds l p) g) d) =
-          (do
-            let n ← (do
-              let g ← expBounds l a
-              some (mul (logBounds l p) g))
-            let d ← sqrtBounds l (rad l)
-            divide n d)
+      change (expBounds l a).bind (fun g =>
+        (sqrtBounds l (rad l)).bind (divide (mul (logBounds l p) g))) =
+        ((expBounds l a).bind (fun g => some (mul (logBounds l p) g))).bind
+          (fun num => (sqrtBounds l (rad l)).bind (divide num))
       cases expBounds l a <;> rfl
   rw [eq]
   exact h

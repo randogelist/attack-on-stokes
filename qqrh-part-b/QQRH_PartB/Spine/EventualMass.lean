@@ -1,17 +1,15 @@
 import QQRH_PartB.Spine.Assembly
 import RHRed.Mass
+import QQRH_PartB.Spine.LowHeight
 
 /-!
 The transfer only needs eventual vanishing of the score. Use the existing
 uniform box bound, without a numerical value for its constant. The separate
-low-height input is discharged by the project theta estimate in ZeroHeight.
+low-height input is discharged by the project theta estimate in LowHeight.
 -/
 namespace QQRHPrimeRootArithmetic.PartB
 open RHRed.Box PrimeSeedAdmissibility
 noncomputable section
-
-def LowHeightExclusion : Prop :=
-  ∀ (T : ℝ) (z : ℂ), z ∈ zeros T → 1 < |z.im|
 
 private theorem mass_nonneg (z : ℂ) : 0 ≤ weight z :=
   div_nonneg (div_nonneg (mult_nonneg z) (norm_nonneg _)) (norm_nonneg _)
@@ -46,9 +44,10 @@ private theorem product_le_distance {T : ℝ} {z : ℂ}
   have hb : ‖z + 1‖ ^ 2 = (z.re + 1) ^ 2 + z.im ^ 2 := by
     rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]
     simp only [Complex.add_re, Complex.add_im, Complex.one_re, Complex.one_im, add_zero] <;> ring
-  have hc : z.re ^ 2 ≤ z.re := by nlinarith
+  have hc : z.re ^ 2 ≤ z.re := by
+    linarith only [mul_nonneg h0.le (sub_nonneg.mpr h1.le)]
   unfold distanceTerm
-  nlinarith [sq_nonneg (‖z‖ - ‖z + 1‖)]
+  linarith only [h1, him, ha, hb, hc, sq_nonneg (‖z‖ - ‖z + 1‖)]
 
 /-- Pointwise decay in the score index, uniformly over the height and width. -/
 theorem scaled_mode_le (L : LowHeightExclusion) {m : ℕ} {X t T : ℝ}

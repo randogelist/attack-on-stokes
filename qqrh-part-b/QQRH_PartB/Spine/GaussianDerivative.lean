@@ -1,4 +1,4 @@
-import QQRH_PartB.Spine.GaussianAbel
+import QQRH_PartB.Spine.GaussianKernel
 
 /-! Exact log-coordinate derivatives for the finite Abel integral. -/
 
@@ -24,7 +24,7 @@ theorem gaussWeight_exp (m h : ℕ) (b : Bool) (u : ℝ) :
     ring
   unfold gaussWeight scoreBell
   rw [Real.log_exp, Real.sqrt_mul (by positivity : 0 ≤ 4 * Real.pi * heatTime h),
-    hs, Real.exp_neg]
+    hs, Real.exp_neg (u / 2)]
   field_simp
   <;> ring
 
@@ -45,7 +45,8 @@ theorem scoreSlope_hasDerivAt (m h : ℕ) (b : Bool) (u : ℝ) :
     ((hasDerivAt_id' u).sub_const (center m h b)).div_const (2 * heatTime h)
   have hd := ((hr.const_add ((1 : ℝ)/2)).neg).mul (scoreBell_hasDerivAt m h b u)
   convert hd using 1
-  all_goals first | rfl | (try simp only [Pi.neg_apply]) <;> ring
+  all_goals
+    first | rfl | (try simp only [Pi.neg_apply, Pi.mul_apply, scoreSlope]) <;> ring
 
 theorem gaussWeight_deriv_exp (m h : ℕ) (b : Bool) (u : ℝ) :
     Real.exp u * deriv (gaussWeight m h b) (Real.exp u) =
@@ -64,7 +65,7 @@ theorem gaussWeight_deriv_exp (m h : ℕ) (b : Bool) (u : ℝ) :
   have hl : HasDerivAt (fun x : ℝ => Real.exp (-(x/2)))
       (Real.exp (-(u/2)) * (-(1/2))) u :=
     ((hasDerivAt_id' u).div_const (2 : ℝ)).neg.exp
-  rw [mul_comm, hc.unique (hl.mul (scoreBell_hasDerivAt m h b u))]
+  rw [mul_comm (Real.exp u), hc.unique (hl.mul (scoreBell_hasDerivAt m h b u))]
   unfold scoreSlope
   ring
 

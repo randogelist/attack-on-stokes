@@ -1,7 +1,8 @@
 # GaussianBudget for the frozen integer score
 
-This is a paper proof of the remaining real-variable input to
-`QQRHPrimeRootArithmetic.PartB.partB_of_budget`. Its Lean formalization is pending.
+This note proves the real-variable input to
+`QQRHPrimeRootArithmetic.PartB.partB_of_budget` on paper. The draft
+`gaussianBudget_proof` uses the explicit estimates below. Native checking is pending.
 
 ## Parameters and budget
 
@@ -79,6 +80,44 @@ The final contribution, from $2\sqrt{x}$, is at most
 $2\int |D|\le1+2\sqrt{2/m}$. We have proved $J\le1+o(1)$
 with constants depending at most on $A$ and $S$. This proves the
 required eventual bound $J\le3$.
+
+## Explicit estimates in the PreLean source
+
+The source uses a fixed numerical bound for the square-root term. Write
+$r=e^{-N/8}$ and let $W_z$ denote $W$ with center $z$. Take $t\ge64$,
+$N\ge1024$ and $2N\le c\le3N$. With $d=(v-y)/(2t)$ and $k=td^2/2$,
+we have $32d^2\le k$ and $W_y=e^kH$. The identity
+\[
+8\left(\frac58(1+32d^2)-\frac12-|d|\right)
+  =(4|d|-1)^2+144d^2
+\]
+gives $|D|\le(5/8)W_y$ by $1+k\le e^k$.
+
+For $v\le a$ or $v\ge c$ and $0\le s\le 2t$, separation by at least
+$N/3$ gives $(v-y-s)^2/(8t)\ge 7N/8$. Completing the square yields
+$e^{v/2}W_y(v)\le r$ and $e^{v/2}H(v)\le r W_{y+t}(v)$ there.
+Integration by parts on $[T,X]$ gives a bound of $4r$ for the first term
+of $J$. The two endpoints cost at most $r$ each and the omitted mass
+costs at most $\sqrt{2}\,r$. As $\log 4\le 2$, the next two terms are
+at most $2r$ and $2Nr$, respectively.
+
+For $a\le v\le c$, we have $e^{-v/2}\le r$ and
+\[
+ e^{v/2-a}W_y(v)=e^{y/2+t/2-a}W_{y+2t}(v)\le rW_{y+2t}(v).
+\]
+The last integral then has integrand in logarithmic coordinates bounded by
+\[
+ 16AN^2rW_{y+2t}(v)+\left(A(3N+|S|)r+\frac54\right)W_y(v).
+\]
+Each $W_z$ integrates to $\sqrt2\le3/2$. Adding all four bounds gives
+\[
+ J\le 2+\left[6+2N+A(64N^2+8N+2|S|)\right]r.
+\]
+Put $C=8+A(72+2|S|)$. Choose an integer $m_0$ at least
+$\max\{1024,2\cdot40^8,24^3C\}$. For $m\ge m_0$, the cutoff
+$T=e^{2N/3}$ satisfies $40^8\le T\le X$. The bracket above is at most
+$CN^2\le (N/24)^3\le e^{N/8}$. This proves $J\le3$ with one index
+for every admissible width and both shifts.
 
 ## Use of this bound
 

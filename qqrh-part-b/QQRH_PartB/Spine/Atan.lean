@@ -65,11 +65,7 @@ theorem atanTracks (x : ℚ) (hx : 0 < x) (hx1 : x < 1) :
     have hs' : Tendsto (fun l => (atanPartial (l + 1) x : ℝ))
         atTop (𝓝 (Real.arctan (x : ℝ))) := hs.comp hstep
     refine ⟨fun l => atanBounds l x, Eventually.of_forall (fun _ => rfl), ?_, ?_⟩
-    · have h := hs.inf_nhds hs'
-      rw [inf_idem] at h
-      simpa only [atanBounds, Rat.cast_min] using h
-    · have h := hs.sup_nhds hs'
-      rw [sup_idem] at h
-      simpa only [atanBounds, Rat.cast_max] using h
+    · simpa only [atanBounds, Rat.cast_min, inf_idem] using hs.min hs'
+    · simpa only [atanBounds, Rat.cast_max, sup_idem] using hs.max hs'
 
 end QQRHPrimeRootArithmetic.PartB.Enclosure

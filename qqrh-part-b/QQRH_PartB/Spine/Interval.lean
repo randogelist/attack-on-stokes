@@ -22,7 +22,8 @@ theorem pointTracks (q : ℚ) : Tracks (fun _ => some (point q)) (q : ℝ) := by
 theorem Tracks.lift (hx : Tracks f x)
     (F : ℕ → Bounds → Option Bounds)
     (hs : ∀ l, 0 < l → ∀ u v, Encloses u x → F l u = some v → Encloses v y)
-    (hc : ∀ u, Ends u x → ∃ v, (∀ᶠ l in atTop, F l (u l) = some (v l)) ∧ Ends v y) :
+    (hc : ∀ u, Ends u x → ∃ v : ℕ → Bounds,
+      (∀ᶠ l in atTop, F l (u l) = some (v l)) ∧ Ends v y) :
     Tracks (fun l => (f l).bind (F l)) y := by
   constructor
   · intro l hl z hz
@@ -98,8 +99,10 @@ theorem Encloses.mul (ha : Encloses a x) (hb : Encloses b y) :
   have hw := factor_bounds ha.1 ha.2 y
   have hl := factor_bounds hb.1 hb.2 (a.lo : ℝ)
   have hu := factor_bounds hb.1 hb.2 (a.hi : ℝ)
-  simp only [mul_comm _ (a.lo : ℝ)] at hl
-  simp only [mul_comm _ (a.hi : ℝ)] at hu
+  rw [mul_comm (b.lo : ℝ) (a.lo : ℝ), mul_comm (b.hi : ℝ) (a.lo : ℝ),
+    mul_comm y (a.lo : ℝ)] at hl
+  rw [mul_comm (b.lo : ℝ) (a.hi : ℝ), mul_comm (b.hi : ℝ) (a.hi : ℝ),
+    mul_comm y (a.hi : ℝ)] at hu
   simp only [Encloses, Enclosure.mul, Rat.cast_mul, Rat.cast_min, Rat.cast_max]
   exact ⟨(min_le_min hl.1 hu.1).trans hw.1, hw.2.trans (max_le_max hl.2 hu.2)⟩
 
@@ -111,8 +114,8 @@ theorem Ends.mul {u v : ℕ → Bounds} (ha : Ends u x) (hb : Ends v y) :
   have t := ha.2.mul hb.2
   simp only [Ends, Enclosure.mul, Rat.cast_mul, Rat.cast_min, Rat.cast_max]
   constructor
-  · simpa only [min_self, inf_idem] using (w.inf_nhds r).inf_nhds (s.inf_nhds t)
-  · simpa only [max_self, sup_idem] using (w.sup_nhds r).sup_nhds (s.sup_nhds t)
+  · simpa using (w.min r).min (s.min t)
+  · simpa using (w.max r).max (s.max t)
 
 theorem Tracks.mul (hx : Tracks f x) (hy : Tracks g y) :
     Tracks (fun l => do
@@ -136,14 +139,14 @@ theorem divide_sound (ha : Encloses a x) (hb : Encloses b y)
   next => contradiction
 
 theorem divide_limit {u v : ℕ → Bounds} (hu : Ends u x) (hv : Ends v y) (hy : 0 < y) :
-    ∃ w, (∀ᶠ l in atTop, divide (u l) (v l) = some (w l)) ∧ Ends w (x / y) := by
+    ∃ w : ℕ → Bounds, (∀ᶠ l in atTop, divide (u l) (v l) = some (w l)) ∧ Ends w (x / y) := by
   let r : ℕ → Bounds := fun l => ⟨1 / (v l).hi, 1 / (v l).lo⟩
   have hr : Ends r (1 / y) := by
     simp only [Ends, r, Rat.cast_div, Rat.cast_one]
     exact ⟨tendsto_const_nhds.div hv.2 hy.ne', tendsto_const_nhds.div hv.1 hy.ne'⟩
   refine ⟨fun l => mul (u l) (r l), ?_, ?_⟩
   · filter_upwards [hv.1.eventually (lt_mem_nhds hy)] with l hl
-    have hq : 0 < (v l).lo := by exact_mod_cast hl
+    have hq : 0 < (v l).lo := by exact_mod_cast (show 0 < ((v l).lo : ℝ) from hl)
     simp [divide, hq, r]
   · simpa only [div_eq_mul_inv, one_mul] using hu.mul hr
 
@@ -164,7 +167,7 @@ theorem Tracks.div (hx : Tracks f x) (hy : Tracks g y) (hy' : 0 < y) :
           (by simpa [hu, hv] using hw)
   · obtain ⟨u, hu, htu⟩ := hx.converges
     obtain ⟨v, hv, htv⟩ := hy.converges
-    obtain ⟨w, hw, htw⟩ := divide_limit htu htv hy'
+    obtain ⟨w, hw, htw⟩ := divide_limit (u := u) (v := v) (x := x) (y := y) htu htv hy'
     refine ⟨w, ?_, htw⟩
     filter_upwards [hu, hv, hw] with l h₁ h₂ h₃
     simpa [h₁, h₂] using h₃

@@ -1,28 +1,12 @@
 import QQRH_PartB.Spine.PrimePowers
 import QQRH_PartB.Spine.Variation
-import QQRH_PartB.Spine.RawEndpoint
+import QQRH_PartB.Spine.Threshold
+import QQRH_PartB.Spine.BudgetDefinition
 
-/-! A sufficient estimate involving only real Gaussian integrals. -/
+/-! From the explicit formula and the Gaussian estimate to the raw score bound. -/
 namespace QQRHPrimeRootArithmetic.PartB
 open RHRed.Box MeasureTheory
 noncomputable section
-
-def sourceMajorant (A S T x : ℝ) : ℝ :=
-  A * (x * Real.log (x*T) ^ 2 / T + Real.log x + S) + 2 * Real.sqrt x
-
-def gaussianBudget (A S T : ℝ) (m h : ℕ) (b : Bool) : ℝ :=
-  let X := primeCut m
-  let f := gaussWeight m h b
-  |exactMain m h b + ∫ x in T..X, deriv f x * x| +
-    f X * (Real.log 4 * X) +
-    (∫ x in (1 : ℝ)..T, |deriv f x| * (Real.log 4 * x)) +
-    (∫ x in T..X, |deriv f x| * sourceMajorant A S T x)
-
-/-- A sufficient analytic estimate. Everything here uses only the real
-    Gaussian, an integer cutoff, logarithms and the indicated integrals. -/
-def GaussianBudget : Prop :=
-  ∀ A S : ℝ, 0 < A → ∃ N : ℕ, ∀ m ≥ N, ∀ h ∈ widths m, ∀ b : Bool,
-    ∃ T : ℝ, (40 : ℝ) ^ 8 ≤ T ∧ T ≤ primeCut m ∧ gaussianBudget A S T m h b ≤ 3
 
 private theorem box_cont {T : ℝ} (hT : 2 ≤ T) : Continuous (boxSum hT) := by
   unfold boxSum
@@ -51,7 +35,7 @@ theorem wave_x_bound :
   have he := intervalIntegral.integral_comp_mul_deriv'
     (fun x _ => Real.hasDerivAt_exp x) Real.continuous_exp.continuousOn hc
   rw [Real.exp_log ht0, Real.exp_log hx0] at he
-  have hw := h T hT (Real.log T) (Real.log X) (by rwa [Real.exp_log ht0])
+  have hw := h T hT (Real.log T) (Real.log X) (by rw [Real.exp_log ht0]; exact h4)
     (Real.log_le_log ht0 hTX) m k b ht
   change Real.sqrt (heatTime k) * |∫ x in T..X, g x| ≤ C
   rw [← he]
@@ -69,10 +53,12 @@ private theorem low_error {m h : ℕ} {b : Bool} {T : ℝ} (hT : 1 ≤ T) :
     (gaussWeight_deriv_continuous m h b).mono fun _ hx => zero_lt_one.trans_le hx.1
   have hi : IntervalIntegrable (fun x => deriv (gaussWeight m h b) x * Chebyshev.theta x)
       volume 1 T := Chebyshev.theta_mono.intervalIntegrable.continuousOn_mul
-        (by rwa [Set.uIcc_of_le hT])
+        (by rw [Set.uIcc_of_le hT]; exact hd)
+  have hg : ContinuousOn (fun x : ℝ => Real.log 4 * x) (Set.Icc 1 T) :=
+    continuousOn_const.mul continuousOn_id
   refine (intervalIntegral.abs_integral_le_integral_abs hT).trans ?_
   refine intervalIntegral.integral_mono_on hT hi.abs
-    ((hd.abs.mul (continuousOn_const.mul continuousOn_id)).intervalIntegrable_of_Icc hT) ?_
+    ((hd.abs.mul hg).intervalIntegrable_of_Icc hT) ?_
   intro x hx
   rw [abs_mul, abs_of_nonneg (Chebyshev.theta_nonneg x)]
   exact mul_le_mul_of_nonneg_left (Chebyshev.theta_le_log4_mul_x (by linarith [hx.1]))
@@ -112,9 +98,11 @@ private theorem budget_controls_raw {m h : ℕ} {b : Bool} {T A S : ℝ} (hT : 2
     funext x
     unfold R
     ring
+  have hsub : IntervalIntegrable (fun x => D x * q x - D x * x) volume T X :=
+    (hq ht1 hTX).sub hi
   have hr : IntervalIntegrable (fun x => D x * R x) volume T X := by
     rw [hsplit]
-    exact ((hq ht1 hTX).sub hi).add hw
+    exact hsub.add hw
   have hmaj : ContinuousOn (sourceMajorant A S T) (Set.Icc T X) := by
     intro x hx
     have ht0 : 0 < T := by linarith
@@ -130,11 +118,13 @@ private theorem budget_controls_raw {m h : ℕ} {b : Bool} {T A S : ℝ} (hT : 2
     intro x hx
     rw [abs_mul]
     exact mul_le_mul_of_nonneg_left (hsource x hx.1) (abs_nonneg _)
-  have hl := low_error (m := m) (h := h) (b := b) ht1
+  have hl : |∫ x in (1 : ℝ)..T, D x * q x| ≤
+      ∫ x in (1 : ℝ)..T, |D x| * (Real.log 4 * x) :=
+    low_error (m := m) (h := h) (b := b) ht1
   have hid : (∫ x in T..X, D x * R x) =
       (∫ x in T..X, D x * q x) - (∫ x in T..X, D x * x) +
         (∫ x in T..X, D x * w x) := by
-    rw [hsplit, intervalIntegral.integral_add ((hq ht1 hTX).sub hi) hw,
+    rw [hsplit, intervalIntegral.integral_add hsub hw,
       intervalIntegral.integral_sub (hq ht1 hTX) hi]
   have hadj := intervalIntegral.integral_add_adjacent_intervals (hq le_rfl ht1) (hq ht1 hTX)
   have hraw : raw m h b = exactMain m h b - 1 / 2 -
@@ -148,7 +138,11 @@ private theorem budget_controls_raw {m h : ℕ} {b : Bool} {T A S : ℝ} (hT : 2
   obtain ⟨hl₁, hl₂⟩ := abs_le.mp hl
   obtain ⟨he₁, he₂⟩ := abs_le.mp he
   obtain ⟨hr₁, hr₂⟩ := abs_le.mp herr
-  simp only [gaussianBudget]
+  change |raw m h b| ≤ |exactMain m h b + ∫ x in T..X, D x * x| +
+    f X * (Real.log 4 * X) +
+    (∫ x in (1 : ℝ)..T, |D x| * (Real.log 4 * x)) +
+    (∫ x in T..X, |D x| * sourceMajorant A S T x) +
+    1 / 2 + |∫ x in T..X, D x * w x|
   apply abs_le.mpr
   constructor <;> linarith only [hmain,hneg,hw₁,hw₂,hl₁,hl₂,he₁,he₂,hr₁,hr₂,hid,hadj,hraw]
 

@@ -21,8 +21,8 @@ private theorem logSeries (p : ℕ) (hp : 2 ≤ p) :
       show (p : ℝ) - 1 + 2 = (p : ℝ) + 1 by ring] at hs
   convert! hs using 1
   funext i
-  simp only [logSummand, logRatio]
-  push_cast
+  simp only [logSummand, logRatio, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat,
+    Nat.cast_one]
   ring
 
 private theorem logLower (p l : ℕ) :
@@ -39,6 +39,8 @@ private theorem logUpper (p l : ℕ) :
   simp only [logBounds, logSummand, logRatio]
   push_cast
   rw [Finset.mul_sum]
+  -- The omitted tail has a product in its denominator.
+  simp only [div_eq_mul_inv, mul_inv_rev]
   ring
 
 private theorem logTailTerm (z : ℝ) (hz : 0 ≤ z) (l i : ℕ) :
@@ -61,7 +63,7 @@ theorem logTracks (p : ℕ) (hp : 2 ≤ p) :
     exact div_nonneg (by linarith) (by positivity)
   have hz' : logRatio p < 1 := by
     unfold logRatio
-    rw [div_lt_one (by positivity)]
+    rw [div_lt_one (show 0 < (p : ℝ) + 1 by positivity)]
     linarith
   have hs := logSeries p hp
   constructor
@@ -74,7 +76,9 @@ theorem logTracks (p : ℕ) (hp : 2 ≤ p) :
       intro i _
       unfold logSummand
       positivity
-    · have hq : (logRatio p) ^ 2 < 1 := by nlinarith
+    · have hq : (logRatio p) ^ 2 < 1 := by
+        rw [sq]
+        exact (mul_le_of_le_one_left hz hz'.le).trans_lt hz'
       have hgeom := (hasSum_geometric_of_lt_one (sq_nonneg _) hq).mul_left
         (logSummand (logRatio p) l)
       have htail := (hasSum_nat_add_iff' l).mpr hs

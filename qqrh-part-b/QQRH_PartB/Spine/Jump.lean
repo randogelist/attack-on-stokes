@@ -145,7 +145,7 @@ private theorem smallEdge {i : ℕ} (hi : 2 ≤ i)
     rw [hq, Nat.add_mod (2*k*node i) 1, Nat.add_mod (2*k*(node i % 9240)) 1,
       Nat.mul_mod (2*k) (node i), Nat.mul_mod (2*k) (node i % 9240), Nat.mod_mod]
   have hcheck := edgeTest (Nat.mod_lt _ (by decide : 0 < 9240)) (nodeRow i hi) hk1 hk6
-  unfold localTest at hcheck
+  dsimp only [localTest] at hcheck
   rw [← hres] at hcheck
   obtain ⟨hr, hu⟩ := hcheck (nodeRow (i+1) (by omega))
   refine ⟨hr, fun h => ?_⟩
@@ -161,7 +161,13 @@ private theorem survives (d : ℕ) {i : ℕ} (hi : 2 ≤ i)
     have hnext := ih (i := i+1) (by omega)
       (fun j hj hj' => hs j (by omega) (by omega))
     have hr := (smallEdge hi (hs i le_rfl (by omega))).1
-    omega
+    by_cases hd : d < 28
+    · rw [min_eq_left hd.le] at hnext
+      rw [min_eq_left (show d.succ ≤ 28 by omega)]
+      omega
+    · rw [min_eq_right (le_of_not_gt hd)] at hnext
+      rw [min_eq_right (show 28 ≤ d.succ by omega)]
+      omega
 
 private theorem forced (i L : ℕ) (hi : 2 ≤ i)
     (hs : ∀ j : ℕ, i ≤ j → j < i + L + 28 → node (j+1) < 14 * node j + 1) :

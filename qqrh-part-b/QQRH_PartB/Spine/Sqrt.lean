@@ -35,8 +35,9 @@ private theorem sqrtPointBox (q : ℚ) (hq : 0 ≤ q) (l : ℕ) :
     dsimp only [SqrtBox]
     have hm : 1 ≤ max 1 q := le_max_left _ _
     have hm' : q ≤ max 1 q := le_max_right _ _
-    refine ⟨le_rfl, by linarith, by simpa using hq, ?_, by simp⟩
-    nlinarith [mul_nonneg (show 0 ≤ max 1 q from hq.trans hm') (sub_nonneg.mpr hm)]
+    refine ⟨le_rfl, hq.trans hm', by simpa using hq, ?_, by simp⟩
+    rw [sq]
+    exact hm'.trans (le_mul_of_one_le_left (hq.trans hm') hm)
   | succ l ih =>
     rw [pow_succ (1/2 : ℚ) l, ← mul_assoc, sqrtPoint]
     exact bisectBox ih
@@ -50,9 +51,8 @@ private theorem sqrtPointBounds (q : ℚ) (hq : 0 ≤ q) (l : ℕ) :
   · exact_mod_cast hl
   · exact_mod_cast h0.trans hab
   · exact_mod_cast hu
-  · have h := (Rat.cast_mono (K := ℝ)) hw
-    push_cast at h
-    exact h
+  · simpa only [Rat.cast_sub, Rat.cast_mul, Rat.cast_max, Rat.cast_pow, Rat.cast_div,
+      Rat.cast_one, Rat.cast_ofNat] using (Rat.cast_mono (K := ℝ)) hw
 
 private theorem sqrtPointEnds {a : ℕ → ℚ} {x : ℝ}
     (ha : Tendsto (fun l => (a l : ℝ)) atTop (𝓝 x)) (hx : 0 < x) :
@@ -62,10 +62,11 @@ private theorem sqrtPointEnds {a : ℕ → ℚ} {x : ℝ}
         max 1 (a l : ℝ) * (1/2 : ℝ) ^ l := by
     filter_upwards [ha.eventually (lt_mem_nhds hx)] with l hl
     have hl' : 0 < (a l : ℝ) := hl
-    exact sqrtPointBounds _ (by exact_mod_cast hl'.le) _
+    exact sqrtPointBounds (a l) (by exact_mod_cast hl'.le) l
   have hrad : Tendsto (fun l => max 1 (a l : ℝ) * (1/2 : ℝ) ^ l) atTop (𝓝 0) := by
     have hmax : Tendsto (fun l => max 1 (a l : ℝ)) atTop (𝓝 (max 1 x)) :=
-      tendsto_const_nhds.sup_nhds ha
+      (show Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1) from
+        tendsto_const_nhds).max ha
     have hp := tendsto_pow_atTop_nhds_zero_of_lt_one
       (by norm_num : (0 : ℝ) ≤ 1/2) (by norm_num : (1/2 : ℝ) < 1)
     simpa only [mul_zero] using hmax.mul hp
