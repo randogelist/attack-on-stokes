@@ -2,7 +2,7 @@ URH_CONDITIONAL_CLOSURE_B-TIER.txt
 ================================
 
 Date: 20 December 2026 (Europe/Berlin)
-Revision: 6 -- a finite prime test for the shared Grand bounds
+Revision: 7 -- fixed AHVRPNT tests and single-shift prime estimates
 Repository destination: DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt
 Branch: main
 Mode: B_TIER
@@ -20,7 +20,35 @@ compositions, and records the actual supplier frontier.
 The fixed target is URH. Its family and marked-zero predicate are not
 replaced by the Dirichlet subfamily or by another registry.
 
-CURRENT REINSTANTIATION (REVISION 6)
+CURRENT REINSTANTIATION (REVISION 7)
+
+CORRECTION: For the literal AHVRPNT sharp cutoff, testing every
+compactly supported function is unnecessary for the prime estimate.
+The estimate can be recovered from two fixed scalar readings. One
+nonnegative test per object suffices on a conjugation-closed family.
+
+  phi(t)=max(0,1-|t|)^2,      f_+(t)=(1+t/2)(phi*phi)(t).
+
+Under the explicit arithmetic identification of (52.1), prove
+|primeStatistic X f_+|=O_eps(X^eps) for every eps>0 on each object
+and its arithmetic conjugate. For real data the single reading on
+that object suffices. For arbitrary complex data without a matched
+conjugate add the reflected test f_+(-t). This requires all sufficiently
+large integer cutoffs. The earlier sparse Gaussian test stays available.
+
+Sections 52..54 derive the pointwise square-root exponent directly.
+The standing sharp AHVRPNT axiom supplies the tests for primitive
+Dirichlet characters. Its scope and the historical theorem's explicit
+AHVR input are distinguished in Section 54. An abstract family
+reconstruction still needs the actual arithmetic identification.
+
+Sections 55..56 compare von Mangoldt, PNT, StrongPNT and Montgomery.
+A separate route uses one additive short-interval second moment at
+arbitrarily large scales. Section 57 indexes the source and assembly.
+These are paper implications. The seven active suppliers in Section 31
+and the selected URH target are unchanged.
+
+RETAINED REINSTANTIATION (REVISION 6)
 
 The target is URH on selectedUniversal. The seven active suppliers
 remain in Section 31. Sections 44..51 use the source at
@@ -4937,7 +4965,8 @@ Available composition:
   The separate URHWX06FiniteCheck target prepares the disk nonvanishing criterion, the analytic unit and positive-product implications, and the fixed-disk test. The selected model, matches and estimates remain inputs.
   BX-19 and BX-20 replace the energy input by either exact vanishing liminf under P. BX-21 constructs P from the stated Euler germ, absolute moment and holomorphic regularization. The one-sided prime inequalities in Section 43 remain unproved.
   BX-24..BX-26 identify (46.1) with the required energy under (44.1) and P. BX-27..BX-30 give sufficient local and mean-square tests. Section 51.1 binds them to GrandImage.bounds.
-Dependencies: RI-01, RI-02, RI-07, RI-08, BX-19..BX-22, BX-24..BX-30, J-11..J-19, L-01..L-07
+  BX-31..BX-35 supply conditional alternatives via literal fixed AHVRPNT readings, a matched upper envelope or (56.2). See Section 57.1 for the remaining arithmetic identification.
+Dependencies: RI-01, RI-02, RI-07, RI-08, BX-19..BX-22, BX-24..BX-35, J-11..J-19, L-01..L-07, M-01..M-17
 Remaining gap:
   Model realization, Grand-to-model transfer, the analytic package and actual residual-image energy estimates remain explicit fields. The Hecke-to-Grand cover cannot be reversed to supply this transfer.
 Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
@@ -7229,6 +7258,563 @@ and the arithmetic inequalities have not been supplied by this revision.
 The L-11 receipts apply to the modules recorded there. L-08..L-10
 describe prepared source at the cited pin. No worker run or formal
 verification of BX-24..BX-30 is claimed.
+
+52. ATTACHMENT TO THE LITERAL SHARP AHVRPNT STATISTIC
+------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-31
+Title: Two fixed compact tests separate the corrected arithmetic measures
+Status: Complete paper identity
+Dependencies: Section 44 arithmetic definitions, M-01..M-04 below
+
+Let dnu and E be as in Section 44. This part uses only local finiteness,
+integer atoms, E(1)=0 and bounded M' on [1,infinity). For integer X>=2
+write a_X=1/sqrt(log X). Define
+
+  P_X(t) = integral_(1,X] x^(-1/2-a_X-i t) dnu(x),
+  T_X(f) = (1/pi) integral_R f(t) Re(C_X(t)-P_X(t)) dt.           (52.1)
+
+C_X is a known correction with uniformly bounded pairings against the
+tests below. Taking C_X=0 is allowed for the purely arithmetic criterion.
+Any application to a supplied statistic must identify the same cutoff,
+coefficients, continuous subtraction and moving width.
+
+For a primitive Dirichlet character chi modulo q take
+v_n=chi(n) Lambda(n), delta=1 if q=1 and zero otherwise and
+M(x)=delta(x-1). Then P_X is exactly correctedPrimeSum evaluated at
+responsePoint, and C_X(t) is completionCorrection at that point.
+The correction is uniformly bounded on the fixed support by M-02.
+Thus T_X is primeStatistic of M-01. In the summatory convention,
+
+  E(x)=psiError chi x + delta.                                    (52.2)
+
+The constant comes from integrating from 1. It disappears in increments
+and centered variance. Retaining it gives E(1)=0 for Abel summation.
+
+Use the real compactly supported functions
+
+  phi(t)=max(0,1-|t|)^2,   f_0=phi*phi,   f_1(t)=t f_0(t),
+  f_+(t)=(1+t/2) f_0(t),   f_-(t)=(1-t/2) f_0(t).
+
+Here * is convolution on the real line. All four tests are continuous
+and supported in [-2,2]. The reflected pair f_+,f_- is nonnegative.
+For Fourier convention hat f(y)=integral f(t) exp(-i t y) dt, two
+integrations by parts give
+
+  p(y)=hat phi(y)=4(y-sin y)/y^3,   p(0)=2/3,
+  F(y)=hat f_0(y)=p(y)^2,         hat f_1(y)=i F'(y).
+
+Indeed p(y)=2 integral_0^1 (1-t)^2 cos(t y) dt. Its derivative is
+4(3 sin y-(2+cos y)y)/y^4. For y>=6, y-sin y is comparable to y
+and (2+cos y)y-3 sin y is between y/2 and 4y. Thus the real weights
+
+  w_0=F,             w_1=-F'
+  w_0(y) asymp y^(-4),     w_1(y) asymp y^(-5)    (y>=6)           (52.3)
+
+are positive on that tail. Differentiating the displayed expressions
+gives w_0'=O(y^(-5)) and w_1'=O(y^(-5)). In particular, both inverses
+and their first derivatives are O((1+y)^5) on the tail.
+
+Put E_0=Re E and E_1=Im E. Fubini at each finite cutoff gives
+
+  B_l(X) := integral f_l(t) Re P_X(t) dt
+           = integral_(1,X] x^(-1/2-a_X) w_l(log x) dE_l(x),
+                       l=0,1.                                    (52.4)
+
+For the odd test, Re(i F' dnu)=-F' Im dnu. This explains the sign.
+Boundedness of T_X(f_l) implies boundedness of B_l(X), since the
+correction is bounded separately. The same holds for bounds O(X^eps).
+The numerical value of the limiting zero statistic is unused.
+
+53. FROM THE TWO SCALAR SUMS TO A SQUARE-ROOT ERROR EXPONENT
+-------------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-32
+Title: Exact recovery of the power exponent at the moving abscissa
+Status: Complete paper equivalence
+Dependencies: BX-31, scalar Abel summation. See also M-05.
+
+For any fixed b>=0, the following statements are equivalent.
+
+  (i)  For both l=0,1 and every eps>0,
+       |B_l(X)|=O_eps(X^(b+eps)) for all integer X>=2.
+
+  (ii) For every eps>0, |E(x)|=O_eps(x^(1/2+b+eps)) for all real x>=2.
+
+Implicit constants can depend on the object, tests and b. The same
+equivalence holds with T_X(f_l) in (i) by (52.1). For real dnu only
+l=0 is needed. The index X here runs over every sufficiently large
+integer, unlike the sparse intervals in Section 46.
+
+Proof of (i) => (ii). Fix l, denote w_l by w, and let
+
+  A(x)=integral_(1,x] r^(-1/2) w(log r) dE_l(r).
+
+For m=floor x>=1, the open fractional cell has no new atom and
+|A(x)-A(m)|<=D for a uniform D by boundedness of M' and w.
+Given eta>b, set R_X=max_{1<=m<=X} m^(-eta)|A(m)|. Then
+|A(x)|<=R_X x^eta+D for all 1<=x<=X. At each integer X>=2, with
+a=a_X held fixed throughout that one integral, partial summation gives
+
+  B_l(X)=X^(-a) A(X)+a integral_1^X A(x)x^(-1-a) dx.               (53.1)
+
+Choose X large enough that a<=eta/4 and a<=(eta-b)/2. Multiplying
+by X^(a-eta), (i) with eps=(eta-b)/2 bounds its B_l term by a constant.
+The D term costs at most D. The remaining term gives
+
+  X^(-eta)|A(X)| <= C_eta+D + a R_X/(eta-a)
+                  <= C_eta+D + R_X/3.
+
+Apply this at the index attaining each finite prefix maximum. Either
+that index is below the fixed threshold, or R_X<=3(C_eta+D)/2. This
+proves A(x)=O_eta(x^eta) for all real x. It also explains why no
+differentiation of X-dependent errors or moving width is necessary.
+
+For x>=x_0=exp(6) define k(x)=sqrt(x)/w(log x). By (52.3), k and k'
+are bounded respectively by sqrt(x) and 1/sqrt(x) times (1+log x)^5
+up to a fixed factor. Another partial summation gives
+
+  E_l(x)-E_l(x_0)
+    = k(x)A(x)-k(x_0)A(x_0)-integral_{x_0}^x k'(r)A(r) dr.
+
+Both terms depending on x are O_eta(x^(1/2+eta) (1+log x)^5).
+Choose b<eta<b+eps and absorb the polynomial logarithms to prove (ii).
+No information is lost at possible low-frequency zeros of w.
+
+Proof of (ii) => (i). For each X the test weight
+h_X(x)=x^(-1/2-a_X)w(log x) has |h_X|<=C x^(-1/2) and
+|h_X'|<=C x^(-3/2), uniformly since a_X<=a_2. Integration by parts
+on (1,X] with (ii) gives O_eps(X^(b+eps)), using b+eps>0.
+
+In particular the nonnegative upper growth exponents of the two
+observables agree exactly. With max_l over the needed components,
+
+  limsup_{integer X->infinity} log(1+max_l |T_X(f_l)|)/log X
+    = limsup_{real x->infinity} log(1+|E(x)|/sqrt(x))/log x.        (53.2)
+
+This follows by taking the infimum of b>=0 in (i),(ii). Both exponents
+are finite by Section 44. No zero hypothesis is used in this equivalence.
+
+53.1 BOUNDED READINGS GIVE A QUANTITATIVE ERROR
+
+If |B_l(X)|<=C, the same computation gives
+
+  |E(x)| <= C' sqrt(x) (1+log x)^5 exp(4 sqrt(log x)).              (53.3)
+
+To check the constant in the exponential put Y=log X and take
+R_X=max_{1<=m<=X} exp(-4 sqrt(log m)) |A(m)|. For 0<=y<=Y,
+
+  |A(exp y)|<=R_X exp(4 sqrt y)+D,
+  4(sqrt Y-sqrt y)>=2(Y-y)/sqrt Y.
+
+Use (53.1), multiply by exp(-4 sqrt Y) after solving for A(X), and
+change variables x=exp y. The coefficient of R_X is bounded by
+
+  a integral_0^Y exp(a(Y-y)-4(sqrt Y-sqrt y)) dy
+    <= a integral_0^Y exp(-a(Y-y)) dy = 1-exp(-sqrt Y).
+
+The forcing costs at most (C+D)exp(-3 sqrt Y). At a prefix maximum
+with index X this gives R_X<=(C+D)exp(-2 sqrt Y), hence a uniform
+bound on all prefix maxima. The fractional-cell estimate extends the
+result to real x. Apply the same inverse k as above. Monotonicity of
+(1+log x)^5 exp(4 sqrt(log x)) bounds the derivative integral by a
+constant times the right side of (53.3). This explicit loss is allowed
+by (48.1). No optimality claim is made.
+
+54. ONE TEST PER OBJECT AND THE SCOPE OF AHVRPNT
+-------------------------------------------------
+
+STRENGTH_BX_RECORD BX-33
+Title: A single nonnegative probe on a conjugation-closed arithmetic family
+Status: Complete conditional paper implication
+Dependencies: BX-31, BX-32, BX-24..BX-26, BX-30 and M-01..M-09
+
+For complex data one may test f_+ and f_- instead of f_0 and f_1,
+by taking half their sum and their difference. Assume that for each
+datum d one also has a tested datum d' with dnu_{d'}=conjugate(dnu_d).
+The matching includes the continuous main term. Then
+
+  P_{d',X}(t)=conjugate(P_{d,X}(-t)),
+  integral f_+(t) Re P_{d',X}(t) dt
+      = integral f_-(t) Re P_{d,X}(t) dt.
+
+Thus one and the same f_+ for every datum suffices. The two completion
+corrections only need their separate bounds. The abstract field S.dual
+by itself gives no coefficient identity. Include the conjugate even
+if it lies outside the residual set, or use both tests on d instead.
+For real dnu use f_0 alone, or equivalently f_+ after subtracting the
+bounded correction since the odd part makes no arithmetic contribution.
+
+For primitive chi the conjugate character is primitive with the same
+conductor. Indeed factorization through a smaller modulus in either
+direction conjugates to a factorization for the other. The pole
+indicator is unchanged and Lambda is real. Hence one common f_+ works
+for all primitive characters, with constants allowed to depend on chi.
+
+The precise sufficient statement on each matched residual datum is
+
+  For every eps>0, |T_X(f_+)|=O_eps(X^eps)
+  on the datum and its arithmetic conjugate.                        (54.1)
+
+Under (44.1) and P, (54.1) gives |E(x)|=O_eps(x^(1/2+eps)).
+Squaring with eps/2 proves (48.1), and Section 50 gives (46.1) and
+the required SparseEnergy. One can also continue F in (44.3) directly
+by absolute convergence and use U'=(A-sF)U. This avoids any assumption
+of zero-freeness in the passage from the readings to the bounds.
+
+For the literal character setting M-01, SharpReconstruction implies
+boundedness for these fixed tests by convergence. Its precise arithmetic
+form therefore gives (53.3) and (54.1) without using a separate GRH
+premise. This is a deduction from the reconstruction hypothesis. It
+does not construct SharpReconstruction or the older AnalyticClosure
+record. The harmonic lift and the identity of the limiting measure
+are unnecessary for this particular implication.
+
+Four evidence distinctions are material.
+
+  1. M-01 declares ahvrpntUnconditional as a project axiom. Its type
+     quantifies over primitive Dirichlet characters. Using that explicit
+     CX conditionally differs from deriving it with standard axioms.
+  2. M-06, the historical zeroCountingMeasure_from_primePowers, takes
+     ArithmeticHilbertVectorResolvent. The proof of its raw estimate
+     invokes textbookGRH_of_arithmeticHilbertVectorResolvent. It cannot
+     independently establish the GRH input used on that route.
+  3. M-07 records why an abstract principal object or an unspecified
+     reconstructed statistic needs a literal identification. In the
+     present receiver equality up to O_eps(X^eps) after testing suffices.
+     The triangle inequality transfers (54.1) under that error budget.
+  4. A general model needs its own arithmetic identifications. It is
+     enough to express its tested corrected sum, for each required
+     probe, as a fixed finite linear combination of admitted bounded
+     readings plus O_eps(X^eps). Constants and the finite list can depend
+     on the datum. The same proof allows shifted probes or other fixed
+     compact tests on the character side if full SharpReconstruction
+     is available. Being a member of an abstract family supplies none
+     of these identities.
+
+For example, exact sums of twists can be transported without matching
+individual zeros. Suppose as measures on x>=1
+
+  dnu_d = sum_l c_l x^(-i tau_l) dnu_{chi_l} + dR,
+
+with finite list, real tau_l and |R((1,x])|=O_eps(x^(1/2+eps)).
+The continuous pole factors must have the same twists. For the l-th
+term its cumulative function is
+
+  x^(-i tau_l) E_{chi_l}(x)
+    + i tau_l integral_1^x E_{chi_l}(r) r^(-1-i tau_l) dr.
+
+This follows by partial summation using E_{chi_l}(1)=0. Equation
+(54.1) on the characters bounds both terms by O_eps(x^(1/2+eps)).
+Adding the remainder proves (48.1) for d. The example is a sufficient
+transfer condition, with no assertion that all Grand objects admit it.
+
+55. WHICH PRIME NUMBER THEOREM SUFFICES
+----------------------------------------
+
+STRENGTH_BX_RECORD BX-34
+Title: Direct bounds from the character estimate and Montgomery upper envelope
+Status: Complete conditional comparisons for matched observables
+Dependencies: BX-31..BX-33 and M-03, M-06, M-08..M-15
+
+55.1 RawCharacterEstimate and the principal realization
+
+For fixed primitive chi the raw estimate of M-03 reads
+
+  |psiError chi x| <= C sqrt(x) (L+log x)^2, x>1.
+
+Equation (52.2) immediately gives (48.1) with integral
+O_chi(X (1+log X)^4). It also gives bounded B_l. Indeed integrate
+h_X against dE_l as in Section 53. Its boundary term at X is bounded
+by O((1+log X)^2 |w_l(log X)|). The integral term is bounded by
+
+  C' integral_0^infinity (1+y)^2 (|w_l(y)|+|w_l'(y)|) dy,
+
+finite by (52.3). This explains the choice of convolution square in
+Section 52. This proof uses neither a uniform conductor bound nor the
+value of the sharp limiting measure. The separate KGRH register M-10
+assigns the raw square-root estimate there to DIRICHLET_GRH (CX01)
+and lists the sharp reconstruction as CX02.
+
+55.2 von Mangoldt, PNT and StrongPNT
+
+The principal identification is exact. M-08 gives v_n=Lambda(n),
+Q(s)=s-1, the 5/4 moment, the logarithmic derivative and the actual
+zeta continuation package. M-04 gives psiError=psi(x)-x at q=1.
+Hence E(x)=psi(x)-x+1. The source equivalence in M-08 identifies
+the arithmetic bound with the zeta strip statement. The Euler
+coefficient identity alone imposes no cancellation estimate.
+
+M-11 gives psi(x)/x -> 1. M-12 gives psi(x)-x=O(x exp(-c sqrt(log x)))
+for some c>0. Direct use in (48.1) gives respectively
+
+  o(X^2),       O(X^2 exp(-2c sqrt(log X))).
+
+For any fixed 0<eps<1 the second comparison function divided by
+X^(1+eps) tends to infinity. Centering alone does not generally remove
+the missing exponent. For any 1/2<b<1 the model error E(x)=x^b-1
+satisfies both size bounds, but on [X/2,X] its minimum centered
+integral with dx/x^2 is exactly
+
+  X^(2b-1) inf_z integral_{1/2}^1 |r^b-z|^2 dr/r^2,
+
+whose constant is positive. The interval lies inside [X^theta,X] for
+large X. If integer jumps are desired, use the cumulative function
+floor(x)+floor(x)^b-2 with main term x-1. Its error differs from the
+model by O(1), so the centered L2 norm changes by O(X^(-1/2)) on
+[X/2,X]. These are counterexamples to a size-only implication, with
+no assertion about the actual primes.
+
+55.3 The project's Montgomery maximal PNT
+
+The ordinary target of M-13 concerns
+Z(t)=exp(-t/2)(psi(exp t)-exp t), with upper and lower extrema after
+division by (log log t)^2. Only an absolute upper bound is needed:
+
+  |Z(t)| <= C (1+log log t)^2 for all sufficiently large t.
+
+This gives (48.1) with integral O(X (1+log log log X)^4) for large X
+and even bounded readings by Section 55.1. No sharp constant, phase
+attainment, or lower extremal recurrence is needed. A one-sided upper
+bound on a signed error alone would not give this absolute estimate.
+
+The ordinary capstone M-14 explicitly uses RH and other support. Its
+endpoint would suffice as a conjectural input, but the listed route to
+it already assumes RH. The graded formulation requires identification
+of each actual error. For complex errors it suffices to control two
+independent real components. A grade label alone supplies no equality.
+The pair-correlation question is separate. Its usual RH-conditional
+short-interval comparison cannot remove its own RH premise.
+
+56. AN ALTERNATIVE USING ONE ADDITIVE INTERVAL LENGTH
+------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-35
+Title: A single short-interval second moment bounds the rightmost excess
+Status: Complete paper implication. The arithmetic moment bound is open.
+Dependencies: BX-24..BX-25, the localization in BX-27, M-15 for context
+
+Let 0<delta<1/2, a=1-delta/2 and X large. Set
+
+  J_delta(X,h) = integral_{X^a}^{X-h} |E(x+h)-E(x)|^2 dx,
+  D_delta(X)   = inf_{0<h<=X^(1-delta)} J_delta(X,h)/h^2.
+
+For the matched arithmetic data of Section 44,
+
+  2 q_* <= liminf_{X->infinity} log(1+D_delta(X))/log X.            (56.1)
+
+In particular suppose that for arbitrarily small fixed delta>0
+there are arbitrarily large X with h=X^(1-delta) and
+
+  J_delta(X,h) <= C_delta X^(1+eps_delta) h,   eps_delta -> 0.      (56.2)
+
+Then q_*=0, since (56.1) gives 2q_*<=delta+eps_delta. The X values
+can depend on delta and the datum. One may use any successful h with
+h comparable to X^(1-delta) and below the same upper cutoff. The order
+of quantifiers is essential. For zeta the integrand is exactly
+
+  |psi(x+h)-psi(x)-h|^2.
+
+For general data the main term is M(x+h)-M(x). This is an upper
+bound only. It needs no asymptotic constant or fourth moment.
+
+Proof. Write T=log X and choose a<kappa<1. In (45.4) take u=kappa T.
+Let K be the function in (45.1) and define
+
+  f(x)=x^(-1/2)K(log x) chi((log x)/T),
+
+where chi is smooth with compact support in (a,1) and equals one in
+a neighborhood of kappa. Extend f by zero for x<=0. As in Section 47,
+for all sufficiently large fixed j the complement of the cutoff
+contributes exponentially little, by bounding
+r-(r-1)^2/(4g) away from zero on the negative side outside a fixed
+neighborhood of r=1. Thus log(1+|integral f dnu|)/u -> L_j.
+Changing variables y=log x in the squared norm gives
+||f||_2=O_j(T^(-1/4)). Direct differentiation gives
+|f^(m)(x)|<=C_{m,j} x^(-1/2-m) for each fixed m on its support,
+as log x/u is bounded there.
+
+Define B_h f(t)=h^(-1) integral_{t-h}^t f(x) dx. It contracts L2
+by Jensen and Fubini. For a fixed integer m>2/delta set
+
+  L=sum_{r=0}^{m-1}(I-B_h)^r f.
+
+Then B_h L=f-(I-B_h)^m f, ||L||_2<=(2^m-1)||f||_2 and L is supported
+in [X^a,X-h] for all sufficiently large X, uniformly for the allowed
+h. Each application of B_h extends the upper endpoint by at most h,
+and the original support lies in [X^(a+c),X^(1-c)] for some c>0.
+
+The m-th difference is an average of iterated backward differences.
+The fundamental theorem of calculus bounds its modulus by h^m times
+the largest |f^(m)| on [t-mh,t]. On its support t>=X^a and mh=o(t).
+Consequently
+
+  integral |(I-B_h)^m f(t)| d|nu|(t)
+    <= C h^m X^(a(1-m)) integral t^(-3/2) d|nu|(t)
+    <= C' X^(a-m delta/2) = o(1).
+
+The constants are independent of h. Fubini gives
+
+  integral B_h L dnu = h^(-1) integral L(x)(E(x+h)-E(x)) dx.
+
+Endpoint conventions at atoms affect a Lebesgue null set of x only.
+Cauchy-Schwarz bounds the right side by C T^(-1/4) sqrt(J_delta)/h.
+Taking the infimum is legitimate by uniformity of the bounds. Therefore
+2 kappa L_j is at most the right side of (56.1). Send j to infinity
+first, then kappa to 1. This proves (56.1).
+
+This argument differs from applying pair correlation to zero ordinates.
+Only an independent estimate on the actual arithmetic increments is
+needed. The fact that the project also studies higher prime moments
+does not establish (56.2).
+
+57. PROJECT BINDINGS AND EVIDENCE
+----------------------------------
+
+Source inspection at 3e292637307bf7461d0386e84f0f23c67dc87348.
+
+REPLAY_SOURCE_RECORD M-01
+Endpoints: width, responsePoint, correctedPrimeSum, completionCorrection,
+  primeStatistic, SharpReconstruction, AHVRPNT_UNCONDITIONAL,
+  ahvrpntUnconditional
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffClosure.lean#L55-L106
+Role: Literal arithmetic statistic and the separately declared axiom.
+
+REPLAY_SOURCE_RECORD M-02
+Endpoints: correctionStrip, COMPLETION_CORRECTION_COMPACT_BOUND
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/langlands-assembly/LanglandsAssembly/AHVRPNTCompactCorrection.lean#L193-L202
+Role: Uniform bound on the compact support of the fixed tests.
+
+REPLAY_SOURCE_RECORD M-03
+Endpoints: RawCharacterEstimate, boundaryPrimeEstimate_of_characterPNT
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeBoundary.lean#L16-L27
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeMellin.lean#L15-L22
+Role: Historical fixed-character square-root envelope.
+
+REPLAY_SOURCE_RECORD M-04
+Endpoints: principal_twistCoeff_eq_vonMangoldt, principal_psiSum_eq,
+  principal_psiError_eq, principalSquareRootBound_of_rawCharacterEstimate
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/attack-on-zeta/OddZetaConditional/Zeta3Native/AHVRLiteralBridge.lean#L31-L69
+Role: Exact comparison with the principal Chebyshev function.
+
+REPLAY_SOURCE_RECORD M-05
+Endpoints: MOVING_WIDTH_EVENTUAL_KERNEL_CONTRACTION,
+  DiscreteAbelNormReadout, MOVING_ABEL_CONTROL_OF_DISCRETE_READOUT
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffAbelKernel.lean#L227-L285
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffClosure.lean#L168-L231
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/attack-on-collatz/AHVRPNT_FIXED_WINDOW_VARIANCE_B_TIER.txt#L15-L67
+Role: Related source contraction. BX-32 works on scalar readings directly.
+
+REPLAY_SOURCE_RECORD M-06
+Endpoints: AHVR.zeroCountingMeasure_from_primePowers,
+  AHVR.PrimeReconstruction.rawCharacterEstimate_of_importedFormula
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPNT.lean#L14-L23
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTruncatedImport.lean#L65-L74
+Role: Historical donor and its explicit use of the GRH consequence of AHVR.
+
+REPLAY_SOURCE_RECORD M-07
+Endpoints: registeredPrincipalAHVRPNT, SharpLiftConditions,
+  AHVRPNT_SHARP_OF_A_TIER_LIFT_CONDITIONS, AHVRPNTFamilyExtension
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/langlands-assembly/LanglandsAssembly/AHVRPNTATierToSharp.lean#L62-L93
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/langlands-assembly/LanglandsAssembly/PLSIAHVRPNTExhaustion.lean#L122-L161
+Role: Scope of the principal registry and the family identification.
+
+REPLAY_SOURCE_RECORD M-08
+Endpoints: zetaData, zeta_absolutePrimeMoment, zeta_logDerivative_hasSum,
+  zeta_nativeContinuationInputs, ZETA_STRIP_RH_IFF_WEIGHTED_L2
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/langlands-assembly/LanglandsAssembly/GrandRHPrincipalZeta.lean#L26-L69
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/langlands-assembly/LanglandsAssembly/GrandRHOrdinaryEulerBridge.lean#L164-L195
+Role: Actual principal model and its conditional arithmetic equivalence.
+
+REPLAY_SOURCE_RECORD M-09
+Endpoints: DirichletLaguerreSpecialization, finitePrimeLaguerre_eq_dirichletWindow
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/langlands-assembly/LanglandsAssembly/DirichletLaguerreFiniteIdentity.lean#L24-L93
+Role: Exact finite coefficient conversion when the specialization is supplied.
+
+REPLAY_SOURCE_RECORD M-10
+Endpoints: LIT04, CX01 DIRICHLET_GRH, CX02 AHVRPNT
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/langlands-assembly/AHVRPNT_KGRH_MASTER_ISOMETRY_B-TIER.txt#L104-L139
+Role: Separates raw character PNT provenance from reconstruction.
+
+REPLAY_SOURCE_RECORD M-11
+Endpoints: OddZeta.tendsto_psi_div_atTop
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/port-base/OddZeta/PNT/Main.lean#L110-L116
+Role: The ordinary PNT ratio.
+
+REPLAY_SOURCE_RECORD M-12
+Endpoints: StrongPNT
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/attack-on-zeta/NativeImports/StrongPNT/PrimeNumberTheoremAnd/StrongPNT.lean#L2883-L2898
+Role: The exponential square-root-log saving for psi minus x.
+
+REPLAY_SOURCE_RECORD M-13
+Endpoints: MONTGOMERY_MAXIMAL_PNT, UNIVERSAL_GRADED_MONTGOMERY
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/montgomery/B-Tier.txt#L23-L80
+Role: Ordinary and graded error observables and standing inputs.
+
+REPLAY_SOURCE_RECORD M-14
+Endpoints: WA07CanonicalDiagonalLaw, ACTUAL_MONTGOMERY_FROM_CANONICAL_DIAGONAL_LAW
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/montgomery/B-Tier.txt#L3208-L3279
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/montgomery/B-Tier.txt#L3846-L3916
+Role: The ordinary capstone assumes RH. The graded route has additional inputs.
+
+REPLAY_SOURCE_RECORD M-15
+Endpoints: Li_94 and the discussion of second and higher moments
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/MONTGOMERY_LOCAL_PRIME_MOMENTS.md#L339-L355
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/MONTGOMERY_LOCAL_PRIME_MOMENTS.md#L17-L38
+Role: Related multiplicative increments. Section 56 uses additive increments.
+
+REPLAY_SOURCE_RECORD M-16
+Endpoints: WX06.sparseEnergy_iff_taylor, WX06.imageEstimate_iff_radiusBounds,
+  WX06.GrandImage
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Transfer.lean#L59-L69
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Grand.lean#L21-L39
+Role: The exact conditional receiving field.
+
+REPLAY_SOURCE_RECORD M-17
+Endpoints: selected_urh_shared_grand_image, selected_urh_shared_of_order_cases
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXCheck.lean#L31-L70
+Source: https://github.com/randogelist/attack-on-stokes/blob/3e292637307bf7461d0386e84f0f23c67dc87348/DAI/URH_WX_NATIVE.md#L27-L38
+Role: Joint application with the same GI. Check evidence only at its recorded pin.
+
+57.1 THE PRECISE REMAINING SUPPLIER
+
+For each d in WX06.residualImage S I with Section 44 data, choose a
+valid route for that object. Examples are the two scalar estimates of
+BX-32 at b=0, the conjugation case of BX-33, the character or maximal
+envelope of BX-34, or the sparse second moment in BX-35. Equations
+(48.1) or (56.1) as appropriate give the Taylor estimate. Apply
+M-16 exactly as in Section 51.1 to obtain GI.bounds. The source M-17
+also offers the joint application
+
+  selected_urh_shared_of_order_cases G liftL E M GI orders
+      : UNIVERSAL_RH selectedUniversal.
+
+Here E is the Hecke Euler realization argument of that theorem.
+No character-wise theorem is automatically a proof for all d. The
+open identification is an actual match or transfer of the arithmetic
+estimate for every remaining object. A conjugate partner and both
+main terms must be included where BX-33 uses them.
+
+The project ledger records the earlier Worker 1 check of
+selected_urh_shared_grand_image at ea608b24f7f295b7d35d9df117e6f6d24b82af10.
+The subsequent project update records a separate check of the
+order-case application at a776f38708fcbc7af2b242e2c8ff6b0be746b481.
+Source: https://github.com/randogelist/attack-on-stokes/blob/a776f38708fcbc7af2b242e2c8ff6b0be746b481/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXCheck.lean#L56-L80
+Project receipt: https://github.com/randogelist/test/actions/runs/50556673431/job/155997603299
+
+These receipts describe the conditional assembly at the respective
+source pins. No worker check of BX-31..BX-35 is claimed. The current
+active rows in Section 31 remain WX-I01..WX-I07.
+
+BX-31   two fixed real probes and exact Fourier weights
+BX-32   moving Abel inversion, exponent equality and quantitative bound
+BX-33   one nonnegative test under conjugation and matched transfer
+BX-34   comparison of the five proposed arithmetic sources
+BX-35   a sufficient sparse second moment at one additive length
+
+These five are conditional paper derivations. The standing sharp
+character CX can supply the matched character estimates. The actual
+selected suppliers, including the general residual bounds, remain open.
 
 Remaining WX endpoints: 7
 
