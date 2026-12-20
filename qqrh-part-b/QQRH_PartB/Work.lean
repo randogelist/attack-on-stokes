@@ -1,3 +1,5 @@
+import QQRH_PartB.Spine.PrimePowers
+import QQRH_PartB.Spine.GaussianDerivative
 import QQRH_PartB.main
 import QQRH_PartB.Spine.RawEndpoint
 import QQRH_PartB.Spine.ZeroHeight
@@ -15,3 +17,8 @@ open QQRHPrimeRootArithmetic.PartB
 #print axioms raw_abel
 #print axioms theta_envelope
 #print axioms termRounding_of_enclosures
+#print axioms source_envelope
+#print axioms gaussWeight_deriv_exp
+
+example (G : PrimeGaussian) : QQRHPrimeRootArithmetic.CX_this score :=
+  partB_without_XiMass termRounding G
