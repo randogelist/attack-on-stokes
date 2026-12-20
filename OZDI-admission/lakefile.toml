@@ -6,4 +6,4 @@ name = "NativeMathlib433"
 path = "../LeanCutout/NativeMathlib/Mathlib433"
 [[lean_lib]]
 name = "OZDI"
-roots = ["OZDI.main"]
+globs = ["OZDI.+"]
