@@ -76,7 +76,8 @@ theorem literalList_iff : LiteralList H L ↔ M.PowerReady L := by
   constructor
   · rintro ⟨d, k, f, hf, he⟩
     exact (M.literal_forces L (k := k) ⟨d, f, hf, he⟩).1
-  · exact fun hr => (M.at_order L hr).literalList
+  · let _ : NeZero (M.label L).core.modulus := (M.label L).core.nonzero
+    exact fun hr => (M.at_order L hr).literalList
 
 theorem least (hr : M.PowerReady L) :
     IsLeast {k | AtLength H L k} (orderOf (M.label L).core.character) := by

@@ -27,7 +27,7 @@ def sector : StripLFamily where
 
 def model : DirichletModel (sector X) where
   label x := Label.ofPrimitive (Cyclotomic.factor x.val)
-  identify x := match_of_strip fun _ _ => rfl
+  identify _ := match_of_strip fun _ _ => rfl
 
 theorem sector_power (x : X) : PowerAt (sector X) x := by
   refine ⟨n, inferInstance, x.val, match_of_strip fun _ _ => rfl, ?_⟩
@@ -73,14 +73,15 @@ theorem quadratic :
       (¬ ∃ d : LiteralDedekindValue, ∀ s, InCriticalStrip s → d.val s = (sector X).value x s) ∧
       ¬ LevelAt (sector X) x ∧ PowerAt (sector X) x ∧ SubgroupList (sector X) x X 2 := by
   obtain ⟨τ, hτ⟩ := exists_apply_ne_one_of_hasEnoughRootsOfUnity ℂ
-    (show (-1 : ZMod 5) ≠ 1 by decide)
+    (show (-1 : ZMod 5) ≠ 1 from fun he =>
+      (by decide : (4 : ℕ) ≠ 1) (congrArg ZMod.val he))
   let χ := τ ^ 2
   have hn : χ ≠ 1 := by
     intro he
     have h2 : χ (2 : ZMod 5) = τ (-1) := by
       rw [show χ = τ * τ from pow_two τ, MulChar.mul_apply, ← map_mul,
-        show (2 : ZMod 5) * 2 = -1 by decide]
-    rw [he, MulChar.one_apply (show IsUnit (2 : ZMod 5) from ⟨⟨2, 3, by decide, by decide⟩, rfl⟩)] at h2
+        show (2 : ZMod 5) * 2 = -1 from rfl]
+    rw [he, MulChar.one_apply (show IsUnit (2 : ZMod 5) from ⟨⟨2, 3, rfl, rfl⟩, rfl⟩)] at h2
     exact hτ h2.symm
   have hprim : χ.IsPrimitive := by
     rw [isPrimitive_def]
