@@ -2,7 +2,11 @@
 
 Worker 1 (`leaner-e-01`) built these conditional results with Lean 4.33.0.
 Each linked job records build exit 0 on attempt 1 for the source in its row.
-The [seven supplier contracts](https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4759) remain open.
+The [seven supplier contracts](https://github.com/randogelist/attack-on-stokes/blob/bf20d3bd23e6476d840157f977d1dd646b12eaff/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4932) remain open.
+
+[Passes by obligation](https://github.com/randogelist/attack-on-stokes/blob/bf20d3bd23e6476d840157f977d1dd646b12eaff/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L9090) maps each checked implication to its missing selected inputs.
+The [joint applications](https://github.com/randogelist/attack-on-stokes/blob/bf20d3bd23e6476d840157f977d1dd646b12eaff/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L9242) and [arithmetic tests](https://github.com/randogelist/attack-on-stokes/blob/bf20d3bd23e6476d840157f977d1dd646b12eaff/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L9385) give the exact hypotheses.
+[URH_WX_LEAN_PASS_INDEX.json](URH_WX_LEAN_PASS_INDEX.json) indexes the first 14 WX jobs through `5a48577965` and four earlier URH jobs. It links each printed name to its source command and distinguishes declarations reached through imports.
 
 The package is `OZDI_asym`. Substitute the module name below for `MODULE` in
 `+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.MODULE:leanArts`.
