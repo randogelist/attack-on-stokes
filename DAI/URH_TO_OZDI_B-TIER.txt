@@ -1109,3 +1109,136 @@ Evidence boundary:
 
 Remaining WX endpoints: 1
 
+
+================================================================================
+15. ROUND 4 — CORRECTION: THE FINAL WX IS ARITHMETIC, NOT FAMILY REALIZATION
+================================================================================
+
+The preferred classification of the last open endpoint is corrected.
+A zero-preserving realization of every auxiliary polynomial Xi_(P,N)
+inside selectedUniversal is one possible proof strategy, but it is
+not part of the mathematical target and should not be treated as a
+mandatory dependency.
+
+The exact remaining endpoint is an arithmetic sign theorem derived
+from the classical RH specialization.
+
+15.1 Exact arithmetic statement
+
+For each nonconstant rational finite-support polynomial P, let
+  d=deg(P), D=4d, h=ord_Z(P),
+and use the finite binomially averaged polynomial F_(P,N)(w)
+defined in DAI/PAHVRPNT_RH_Admission.md.
+
+Define
+  L_(P,N)
+    := D F_(P,N)(0)^2
+       + F_(P,N)(0) F_(P,N)''(0)
+       - F_(P,N)'(0)^2.
+
+The PAHVRPNT paper derivation establishes
+  L_(P,N)/F_(P,N)(0)^2
+    -> D-D^2*h,
+with F_(P,N)(0) nonzero for all sufficiently large N.
+
+Therefore:
+  h=0  -> L_(P,N)>0 eventually;
+  h>=1 -> L_(P,N)<0 eventually.
+
+It follows that, for this exact construction,
+
+  OZDI
+  iff for every nonconstant rational finite-support P,
+       L_(P,N)>=0 for arbitrarily large N.
+
+This is the preferred arithmetic receiver. It is a finite expression
+at each N; the quantifier over arbitrarily large N remains essential.
+No effective stopping bound is asserted.
+
+15.2 The actual URH-to-arithmetic WX
+
+Replace the preferred WX-01A label by:
+
+  WX-01A  CLASSICAL_RH_TO_UNIVERSAL_PAHVR_LI_SIGN
+
+Exact statement:
+  CLASSICAL_RH
+    -> forall nonconstant rational finite-support P,
+         exists arbitrarily large N,
+           L_(P,N)>=0.
+
+Equivalently, because the PAHVRPNT asymptotic dichotomy is already
+derived on paper, prove that classical RH excludes the eventual
+negative-sign alternative for every fixed rational P.
+
+This is the final arithmetic endpoint. It does not require the
+auxiliary polynomial Xi_(P,N) to be a member of selectedUniversal.
+
+15.3 Why the zero-realization route is optional
+
+The auxiliary Xi_(P,N) has a proved-on-paper zero count and Li
+coefficient limit. If one could realize its zeros as marked zeros of
+selectedUniversal, URH would force the sign. That would be a
+convenient transfer proof.
+
+But it asks for an additional exact zero-preserving representation
+which is not supplied by the current URH family. The direct arithmetic
+formulation above is weaker as a proof interface: it asks only for
+the finite Li-sign inequality, not for a full object-level
+identification of auxiliary polynomials with selected L-functions.
+
+Thus:
+  - mandatory target: RH -> universal arithmetic Li sign;
+  - optional strategy: realize Xi_(P,N) in selectedUniversal;
+  - not permitted: infer the sign from RH merely because Xi is
+    reciprocal or has a Li-type coefficient.
+
+15.4 Arithmetic interpretation and non-circularity
+
+The sign condition is not an ordinary Li criterion applied to the
+Riemann xi function. It is a P-dependent arithmetic inequality
+constructed from the actual odd-zeta derivative coordinates and
+their principal Mangoldt moments.
+
+Its equivalence to OZDI is established by the PAHVRPNT multiplicity
+calculation. Consequently, proving this sign condition from RH would
+indeed prove the desired RH -> OZDI implication. The condition must
+therefore be derived from RH by an independent arithmetic estimate;
+it cannot be inserted as a reformulation and then counted as a
+consequence.
+
+Potential arithmetic suppliers to investigate:
+  (i) explicit-formula estimates for the principal Mangoldt moments;
+  (ii) RH-controlled bounds for the binomially weighted prime-power
+       sums, retaining the P-dependent gradient and Taylor remainder;
+  (iii) a one-sided Riesz/Abel inequality for the finite polynomial
+        response;
+  (iv) the exact completed-zeta logarithmic-derivative decomposition
+       with all gamma and pole corrections retained.
+
+Any proposed supplier must prove the sign for every fixed P at
+arbitrarily large N. Pointwise PNT error bounds, fixed-test weak
+convergence, or positivity of an unrelated Gram matrix do not
+suffice without a derivation of this P-dependent sign.
+
+15.5 Updated active endpoint
+
+The parent WX remains singular:
+
+  WX-01  CLASSICAL_RH_TO_UNIVERSAL_PAHVR_LI_SIGN
+
+The former sublabel
+  URH_TO_PAHVR_ZERO_REALIZATION
+is demoted to an optional proof strategy, not an active endpoint.
+
+The ten-step route remains intact through Step 06. Its Step 07 is
+now expressed in the preferred arithmetic form:
+  CLASSICAL_RH -> universal P-dependent Li sign.
+Steps 08-10 are the existing downstream receiver; the Li-sign
+criterion itself already has an on-paper equivalence to OZDI.
+
+No new Lean execution, worker request, compilation, kernel audit,
+or evidence promotion is claimed.
+
+Remaining WX endpoints: 1
+
