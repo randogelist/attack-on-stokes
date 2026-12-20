@@ -1,3 +1,4 @@
+import ForwardTPC.RemainderGap.Spine.Count
 import ForwardTPC.RemainderGap.Spine.Harmonic
 import ForwardTPC.RemainderGap.Spine.Joint
 import ForwardTPC.RemainderGap.Spine.Cutoffs
@@ -77,6 +78,12 @@ theorem count_of_rhGap (hg : RHRemainderGap) (ht : UpperMobiusTail)
       c * (X:ℝ) ≤ (twinStartCount X : ℝ) * (Real.log ((X:ℝ)+2))^2 :=
   cofinal_count_of_weighted (weightedTwins_of_rhGap hg ht hr hrh)
 
+/-- The forward chain through actual counts. The sole open RH bridge
+is separate from the classical small-term estimate. -/
+theorem rhToTPC_of_gap (ha : SmallMainApprox) (hg : RHRemainderGap) :
+    _root_.RiemannHypothesis → AttackOnTPC.TwinPrimeConjecture :=
+  fun hrh => tpc_of_cofinalCount ((rhRemainderGap_iff_count ha).mp hg hrh)
+
 end AttackOnTPC.RHTPC
 end
 
@@ -110,3 +117,11 @@ end
 #print axioms AttackOnTPC.RHTPC.twinMass_le_startCount
 #print axioms AttackOnTPC.RHTPC.count_cubes_of_mixed
 #print axioms AttackOnTPC.RHTPC.count_of_rhGap
+#print axioms AttackOnTPC.RHTPC.twinCount_le_mass_early
+#print axioms AttackOnTPC.RHTPC.weightedTwins_iff_count
+#print axioms AttackOnTPC.RHTPC.exactHarmonicGap_iff_count
+#print axioms AttackOnTPC.RHTPC.remainderGap_iff_count
+#print axioms AttackOnTPC.RHTPC.rhRemainderGap_iff_count
+#print axioms AttackOnTPC.RHTPC.tpc_of_cofinalCount
+#print axioms AttackOnTPC.RHTPC.count_of_strict_margin
+#print axioms AttackOnTPC.RHTPC.rhToTPC_of_gap

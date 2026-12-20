@@ -1,6 +1,6 @@
 # RH and the shifted large-divisor remainder
 
-The principal implication remains open. The [first native check](https://github.com/randogelist/test/actions/runs/50612586841/job/156172143337) passed for the [original eleven modules](https://github.com/randogelist/attack-on-stokes/commit/1cbb14405debd5a4b769c0a98f2d1f5e36c25c6d), with only the three standard Lean axioms in the eighteen reports. The later Harmonic and Joint modules extend that revision.
+The principal implication remains open. The [first native check](https://github.com/randogelist/test/actions/runs/50612586841/job/156172143337) passed for the [original eleven modules](https://github.com/randogelist/attack-on-stokes/commit/1cbb14405debd5a4b769c0a98f2d1f5e36c25c6d), with only the three standard Lean axioms in the eighteen reports. The [extended check](https://github.com/randogelist/test/actions/runs/50613002525/job/156173440227) passed for [Harmonic and Joint](https://github.com/randogelist/attack-on-stokes/commit/cc7617dfec1b5016417fc004409830c4c8b13078), including all thirty axiom reports.
 
 The target is `+ForwardTPC.RemainderGap.main:leanArts` in the Lean 4.33.0 package `rh-tpc-forward`. All open implications and estimates are explicit proof arguments.
 
@@ -87,3 +87,21 @@ P(X)\log^2(X+2)\ge cX.
 $$
 
 This cofinal conclusion needs no estimate for the Möbius tail. The RH application keeps the upper integrated prime estimate from RH and fixed-residue BV explicit. The original strict liminf gap alone does not ensure that its witnessing cutoffs coincide with the large-coefficient cubes.
+
+## What the gap means for the count
+
+Let $P(X)$ count the lower members of twin pairs from 3 to $X$, let $L=\log(X+2)$ and let $W(X)$ denote twin mass. Splitting at $\sqrt{X+2}$ gives
+
+$$
+W(X) \le P(X)L^2 \le 4W(X) + \sqrt{X+2}\,L^2 .
+$$
+
+Indeed each late start and its partner have logarithm at least $L/2$. The last term is $o(X)$. Thus the rational comparison is equivalent to
+
+$$
+\exists c>0\;\forall N\;\exists X\ge N,\quad cX\le P(X)\log^2(X+2).
+$$
+
+The same equivalence holds for the original constant gap given `SmallMainApprox`. The conclusion is quantitative. Ordinary TPC alone supplies no such rate in this proof.
+
+For each fixed $c>0$, if $\liminf R(X)/X<2C_2-c$, the one-sided tail and row estimates give the displayed inequality with that very $c$. The strict slack pays for the two analytic errors, the harmonic approximation and the proper prime powers. The factor four above is needed only for the converse from counts to positive mass.
