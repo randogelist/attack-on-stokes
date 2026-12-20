@@ -1,5 +1,7 @@
 import RHRed.Reduce
-import PrimeRootPacking.Fusion
+import PrimeRootPacking.Bridge
+import PrimeRootPacking.Extra
+import PrimeRootPacking.Contract
 
 /-!
 Pack a closed proof after replacing selected lemmas by proofs of the same
@@ -62,7 +64,7 @@ private def scanClosure (env : Environment) (root : Name) (cache : RHRed.Graph) 
     let mut row := graph[n]?
     if row.isNone then
       let some ci := env.find? n | throw (IO.userError s!"Missing declaration {n}")
-      let entry := summarize ci
+      let entry := Bridge.addFields env ci (summarize ci)
       graph := graph.insert n entry
       row := some entry
     let entry := row.get!
@@ -76,38 +78,51 @@ private def proofAt (env : Environment) (n : Name) : CoreM TheoremVal := do
   let some (.thmInfo th) := env.find? n | throwError "Expected theorem {n}"
   return th
 
-/-- Check each exchange at its original type. Redirect only affected proof
-bodies, then rescan to include dependencies introduced by the new inputs. -/
+/-- Check each exchange at its original type. For scheduling, give the old
+lemma a single edge to its new proof. This visits replacements themselves
+in dependency order, so the gap change also reaches the two new grid proofs.
+The resulting declarations still have ordinary kernel-checked bodies. -/
 private def stage (env : Environment) (s : Result) (root : Name)
-    (changes : Array (Name × Name)) : CoreM Name := do
-  let mut names : Rewrite.Renames := {}
+    (changes : Array (Name × Name)) : CoreM (Name × Rewrite.Renames) := do
+  let mut swaps : Rewrite.Renames := {}
+  let mut graph := s.graph
   for (src, dest) in changes do
     unless s.order.contains src do throwError "Missing input {src}"
     let th ← proofAt env src
-    let fresh := Name.num `RHRedPrimeRoot.InputCheck names.size
+    let fresh := Name.num `RHRedPrimeRoot.InputCheck swaps.size
     let value := mkConst dest (th.levelParams.map Level.param)
     addDecl (.thmDecl { th with name := fresh, value, all := [fresh] })
-    names := names.insert src dest
-  for n in s.order do
-    if names.contains n || !s.graph[n]!.deps.any (fun d => names.contains d) then continue
+    swaps := swaps.insert src dest
+    graph := graph.insert src ⟨0, #[dest]⟩
+  let work ← scanClosure env root graph
+  let mut names : Rewrite.Renames := {}
+  let mut structures : Nat := 0
+  for n in work.order do
+    if let some dest := swaps[n]? then
+      names := names.insert n ((names[dest]?).getD dest)
+      continue
+    if names.contains n || !work.graph[n]!.deps.any (fun d => names.contains d) then continue
     let fresh := Name.num `RHRedPrimeRoot.Stage names.size
-    -- Grid interlacing enters the final proof through endBranching and
-    -- endPeriod. Both the statements and bodies of their callers can change.
     match env.find? n with
     | some (.thmInfo th) =>
-      let type := Rewrite.redirect names th.type
-      let value := Rewrite.redirect names th.value
+      let type := Bridge.redirect names th.type
+      let value := Bridge.redirect names th.value
       if type == th.type && value == th.value then continue
       addDecl (.thmDecl { th with name := fresh, type, value, all := [fresh] })
     | some (.defnInfo d) =>
-      let type := Rewrite.redirect names d.type
-      let value := Rewrite.redirect names d.value
+      let type := Bridge.redirect names d.type
+      let value := Bridge.redirect names d.value
       if type == d.type && value == d.value then continue
       addDecl (.defnDecl { d with name := fresh, type, value, all := [fresh] })
+    | some (.inductInfo d) =>
+      names ← Bridge.rebuild env names d fresh
+      structures := structures + 1
+      continue
     | _ => throwError "Unsupported caller of a PrimeRoot replacement: {n}"
     names := names.insert n fresh
   let some staged := names[root]? | throwError "No change reached {root}"
-  return staged
+  logInfo m!"PrimeRoot redirected {names.size} names across {structures} structures"
+  return (staged, names)
 
 private structure Item where
   src : Name
@@ -136,7 +151,7 @@ private def plan (env : Environment) (s : Result) (root window : Name) :
     | some idx => mods[idx.toNat]!
     | none => (`RHRedPrimeRoot).isPrefixOf n
   let mut held : NameHashSet := {}
-  held := held.insert window
+  held := (held.insert window).insert `RiemannHypothesis
   let mut owner : Std.HashMap Name (Name × List Level) := {}
   let mut mixed : NameHashSet := {}
   let mut weight : Std.HashMap Name Nat := {}
@@ -215,7 +230,7 @@ private partial def compact (expand : Bool) (e : Expr) :
         else Expr.letE `_ t a b nd
       | .app (.lam _ _ b _) a =>
         if expand && canInline a b then b.instantiate1 a else v
-      | _ => Fusion.fuse v
+      | _ => Contract.reduce (Fusion.fuse (Extra.reduce v))
     modify fun cache => cache.insert e r
     return r
 
@@ -376,12 +391,13 @@ def run (root dest window : Name) (changes : Array (Name × Name)) : CoreM Unit 
   let before ← scanClosure env root {}
   IO.println s!"PrimeRoot scanned {before.order.size} declarations"
   let scanned ← IO.monoMsNow
-  let staged ← stage env before root changes
+  let (staged, renamed) ← stage env before root changes
   let env ← getEnv
   let stagedAt ← IO.monoMsNow
   let mid ← scanClosure env staged before.graph
   for (src, replacement) in changes do
-    unless mid.order.contains replacement && !mid.order.contains src do
+    let current := (renamed[replacement]?).getD replacement
+    unless mid.order.contains current && !mid.order.contains src do
       throwError "Exchange failed for {src}"
   let exchanged ← IO.monoMsNow
   let items ← plan env mid staged window
