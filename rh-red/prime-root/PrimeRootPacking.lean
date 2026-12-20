@@ -113,10 +113,14 @@ private structure Item where
   src : Name
   embed : Bool
 
-private def usesOf (v : Expr) : IO (Array (Name × List Level)) := do
+private def usesOf (v : Expr) (size : Nat) : IO (Array (Name × List Level)) := do
   let used ← IO.mkRef (#[] : Array (Name × List Level))
-  v.forEach fun e => do
+  let record (e : Expr) : IO Unit := do
     if let .const n us := e then used.modify (·.push (n, us))
+  -- For large terms only the constants need structural deduplication.
+  -- Small terms avoid allocating the fixed traversal cache.
+  if size < 512 then v.forEach record
+  else v.forEachWhere Expr.isConst record
   return ← used.get
 
 /-- A proof may be embedded only when all uses resolve to the same group
@@ -126,6 +130,9 @@ private def plan (env : Environment) (s : Result) (root window : Name) :
     CoreM (Array Item) := do
   let mods := env.header.moduleNames.map fun m =>
     [`New, `Lib, `RHNative, `RHCriterion, `RHRed, `RHRedPrimeRoot, `Mathlib].any (·.isPrefixOf m)
+  let allowed (n : Name) : Bool := match env.getModuleIdxFor? n with
+    | some idx => mods[idx.toNat]!
+    | none => (`RHRedPrimeRoot).isPrefixOf n
   let mut held : NameHashSet := {}
   held := held.insert window
   let mut owner : Std.HashMap Name (Name × List Level) := {}
@@ -134,10 +141,7 @@ private def plan (env : Environment) (s : Result) (root window : Name) :
   let mut items : Array Item := #[]
   for n in s.order.reverse do
     let row := s.graph[n]!
-    let allowed := match env.getModuleIdxFor? n with
-      | some idx => mods[idx.toNat]!
-      | none => (`RHRedPrimeRoot).isPrefixOf n
-    if held.contains n || !allowed then
+    if held.contains n || !allowed n then
       for d in row.deps do held := held.insert d
       continue
     let some (.thmInfo th) := env.find? n |
@@ -153,7 +157,9 @@ private def plan (env : Environment) (s : Result) (root window : Name) :
       for d in th.type.getUsedConstants do held := held.insert d
     weight := weight.insert group ((weight[group]?).getD 0 + row.size)
     items := items.push ⟨n, group != n⟩
-    for (d, us) in (← usesOf th.value) do
+    -- If no dependency can change owner, there is no need to reopen the proof.
+    if row.deps.all (fun d => held.contains d || mixed.contains d) then continue
+    for (d, us) in (← usesOf th.value row.size) do
       if held.contains d || mixed.contains d then continue
       if let some (g, vs) := owner[d]? then
         if g != group || vs != us then mixed := mixed.insert d
@@ -224,6 +230,17 @@ private def chooseBody (v : Expr) : IO (Expr × Nat) := do
   if b < a then return (ShareCommon.shareCommon' alt, a - b)
   return (base, 0)
 
+/-- Wait for Lean's ordered kernel checks and require a checked theorem for
+every submitted name, including declarations outside the final dependency
+closure. Bound the outstanding work to limit peak memory. -/
+private def finishBatch (batch : Array Name) : CoreM Unit := do
+  if batch.isEmpty then return
+  let checked := (← getEnv).toKernelEnv
+  for n in batch do
+    match checked.find? n with
+    | some (.thmInfo _) => pure ()
+    | _ => throwError "Unchecked packed theorem {n}"
+
 private def build (env : Environment) (items : Array Item) (root dest : Name) :
     CoreM Unit := do
   let mut names : Rewrite.Renames := {}
@@ -235,6 +252,9 @@ private def build (env : Environment) (items : Array Item) (root dest : Name) :
   let mut saved := 0
   let mut shortened := 0
   let mut processed := 0
+  let mut batch : Array Name := #[]
+  let mut prepareMs := 0
+  let mut submitMs := 0
   for item in items do
     if processed % 1024 == 0 then
       IO.println s!"PrimeRoot packing {processed}/{items.size}"
@@ -255,6 +275,7 @@ private def build (env : Environment) (items : Array Item) (root dest : Name) :
           shared := shared + 1
           continue
       first := first.insert key n
+    let t₀ ← IO.monoMsNow
     let (body, delta) ← chooseBody (Rewrite.shrink names th.value)
     if delta > 0 then
       saved := saved + delta
@@ -262,13 +283,25 @@ private def build (env : Environment) (items : Array Item) (root dest : Name) :
     let value := body.replace fun e => match e with
       | .const d _ => embedded[d]?
       | _ => none
+    prepareMs := prepareMs + ((← IO.monoMsNow) - t₀)
     if item.embed then
       embedded := embedded.insert n value
       continue
     if n != root && value.equal th.value then continue
     let fresh := if n == root then dest else Name.num `RHRedPrimeRoot.Part names.size
-    addDecl (.thmDecl { th with name := fresh, value, all := [fresh] })
+    -- Only schedule the actual kernel checks asynchronously. Preparing the
+    -- next proof uses the immutable input environment and the same renames.
+    let t₁ ← IO.monoMsNow
+    withOptions (Elab.async.set · true) do
+      addDecl (.thmDecl { th with name := fresh, value, all := [fresh] })
+    batch := batch.push fresh
+    if batch.size >= 8 || n == root then
+      finishBatch batch
+      batch := #[]
+    submitMs := submitMs + ((← IO.monoMsNow) - t₁)
     names := names.insert n fresh
+  finishBatch batch
+  logInfo m!"PrimeRoot pipeline prepareMs={prepareMs} submitAndWaitMs={submitMs}"
   unless names[root]? == some dest do throwError "Missing packed proof"
   logInfo m!"PrimeRoot reused {shared} earlier proofs at identical types and universe parameters"
   logInfo m!"PrimeRoot beta/zeta shortened {shortened} proofs by {saved} local nodes"
