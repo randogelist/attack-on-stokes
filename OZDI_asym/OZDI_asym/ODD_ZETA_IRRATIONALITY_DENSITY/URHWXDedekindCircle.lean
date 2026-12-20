@@ -81,6 +81,8 @@ theorem read_remove (hR : 0 < R) (hx : x ∈ ball c R)
   have he : Set.EqOn (fun z => logDeriv (fun w => (w - x) ^ d * g w) z * q z)
       (fun z => (d : ℂ) * ((z - x)⁻¹ * q z) + logDeriv g z * q z) (sphere c R) := by
     intro z hz
+    change logDeriv (fun w => (w - x) ^ d * g w) z * q z =
+      (d : ℂ) * ((z - x)⁻¹ * q z) + logDeriv g z * q z
     have ht : HasDerivAt (fun w : ℂ => w - x) 1 z := (hasDerivAt_id' z).sub_const x
     have hl : logDeriv (fun w => w - x) z = (z - x)⁻¹ := by
       rw [logDeriv_apply, ht.deriv, one_div]
@@ -126,15 +128,14 @@ theorem weighted_sum (hR : 0 < R) (s : Finset ℂ)
       intro z hz
       by_cases hzx : z = x
       · simp [hzx, hgx, hxs]
-      · have ht := hs z hz
-        rw [he, mul_eq_zero, Finset.mem_insert] at ht
-        simpa only [pow_ne_zero d (sub_ne_zero.mpr hzx), hzx, false_or] using ht
+      · simpa only [he, mul_eq_zero, Finset.mem_insert, pow_ne_zero d (sub_ne_zero.mpr hzx),
+          hzx, false_or] using hs z hz
     have hi' : ∀ z ∈ s, z ∈ ball c R := fun z hz => hi z (Finset.mem_insert_of_mem hz)
     have hn' : ∀ z ∈ s, ¬ ∀ᶠ w in 𝓝 z, g w = 0 := by
       intro z hz h
       apply hn z (Finset.mem_insert_of_mem hz)
       filter_upwards [h] with w hw
-      rw [he, hw, mul_zero]
+      simp only [he, hw, mul_zero]
     have hb : ∀ z ∈ sphere c R, g z ≠ 0 := by
       intro z hz hz0
       have h := hi' z ((hgzero z (sphere_subset_closedBall hz)).mp hz0)
@@ -144,13 +145,13 @@ theorem weighted_sum (hR : 0 < R) (s : Finset ℂ)
     · intro z hz
       rcases Finset.mem_insert.mp hz with rfl | hz
       · simpa using hd
-      · split
-        · exact hd
-        · exact hm z hz
-    · rw [he, read_remove hR hx hg hb d hq, hsum q hq, Finset.sum_insert hxs, if_pos rfl]
+      · have hzx : z ≠ x := fun h => hxs (h ▸ hz)
+        simpa only [if_neg hzx] using hm z hz
+    · rw [he, read_remove hR hx hg hb d hq, hsum q hq, Finset.sum_insert hxs]
+      simp only [if_pos (rfl : x = x)]
       congr 1
       refine Finset.sum_congr rfl fun z hz => ?_
-      rw [if_neg (show z ≠ x from fun h => hxs (h ▸ hz))]
+      simp only [if_neg (show z ≠ x from fun h => hxs (h ▸ hz))]
 
 #print axioms weighted_sum
 

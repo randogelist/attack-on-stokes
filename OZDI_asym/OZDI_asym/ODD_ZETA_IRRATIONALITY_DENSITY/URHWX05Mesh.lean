@@ -47,7 +47,7 @@ theorem eta_tendsto : Tendsto eta atTop (𝓝 0) := by
 theorem mesh_ratio (X : ℕ) : mesh X / eta X = 4 * (degree X : ℝ)⁻¹ := by
   have hd := (degree_pos X).ne'
   unfold mesh eta
-  field_simp <;> ring
+  field_simp
 
 theorem ratio_tendsto : Tendsto (fun X => mesh X / eta X) atTop (𝓝 0) := by
   simp_rw [mesh_ratio]

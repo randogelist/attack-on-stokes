@@ -164,7 +164,7 @@ def GrandEulerList.ofAdapter (G : GlobalPLSIAdapter F.nontrivialZero)
       apply Complex.ext
       · have hr : s.re - 1/2 = w.re - 1/2 := congrArg Complex.re he
         linarith
-      · exact congrArg Complex.im he
+      · simpa [PoissonLelong.center] using congrArg Complex.im he
     exact hsw.symm ▸ hw
 
 /-- An auxiliary product moves negative terms in a logarithm comparison

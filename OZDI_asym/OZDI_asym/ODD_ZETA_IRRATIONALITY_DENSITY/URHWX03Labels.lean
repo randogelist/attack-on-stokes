@@ -44,7 +44,7 @@ def value : ℂ → ℂ :=
 def core : PrimitiveDirichletFactor := @Cyclotomic.factor a.q a.nz a.χ
 
 theorem regular : DifferentiableOn ℂ a.value ({1}ᶜ : Set ℂ) := by
-  letI : NeZero a.q := a.nz
+  let _ : NeZero a.q := a.nz
   exact fun s hs => (a.χ.differentiableAt_LFunction s (Or.inl hs)).differentiableWithinAt
 
 theorem core_ofPrimitive (D : PrimitiveDirichletFactor) : (ofPrimitive D).core = D :=
@@ -59,8 +59,8 @@ def correction (s : ℂ) : ℂ :=
 
 theorem decompose {s : ℂ} (hs : s ≠ 1) :
     a.value s = a.core.value s * a.correction s := by
-  letI : NeZero a.q := a.nz
-  letI : NeZero a.χ.conductor := ⟨a.χ.conductor_ne_zero⟩
+  let _ : NeZero a.q := a.nz
+  let _ : NeZero a.χ.conductor := ⟨a.χ.conductor_ne_zero⟩
   have he := LFunction_changeLevel a.χ.conductor_dvd_level a.χ.primitiveCharacter (Or.inr hs)
   rw [a.χ.changeLevel_primitiveCharacter] at he
   exact he
@@ -100,14 +100,14 @@ def coeff (n : ℕ) : ℂ := a.χ n * (vonMangoldt n : ℂ) / (Real.log n : ℂ)
 theorem coeff_prime {p : ℕ} (hp : p.Prime) : a.coeff p = a.χ p := by
   have hl : (Real.log p : ℂ) ≠ 0 :=
     Complex.ofReal_ne_zero.mpr (Real.log_pos (by exact_mod_cast hp.one_lt)).ne'
-  rw [coeff, vonMangoldt_apply_prime, mul_div_cancel_right₀ _ hl]
+  rw [coeff, vonMangoldt_apply_prime hp, mul_div_cancel_right₀ _ hl]
 
 /-- A normalized logarithm, so equality of products recovers the sum
 of the character values at each prime without a choice of branch. -/
 theorem eulerLog : EulerLog a.coeff a.value where
   unit_coeff := by simp [coeff]
   right := by
-    letI : NeZero a.q := a.nz
+    let _ : NeZero a.q := a.nz
     intro s hs
     refine ⟨LSeriesSummable_of_bounded_of_one_lt_re (m := 1) ?_ hs, ?_⟩
     · intro n hn
@@ -128,7 +128,7 @@ theorem raise_apply {M p : ℕ} (h : a.q ∣ M) (hu : IsUnit (p : ZMod M)) :
   have hc : IsCoprime (p : ℤ) M := by
     rw [isCoprime_comm, ← ZMod.coe_int_isUnit_iff_isCoprime, Int.cast_natCast]
     exact hu
-  simpa only [Int.cast_natCast] using changeLevel_eq_cast_of_dvd' a.χ h hc
+  simpa only [raise, Int.cast_natCast] using changeLevel_eq_cast_of_dvd' a.χ h hc
 
 private theorem primitive_ext {m n M : ℕ} [NeZero m] [NeZero n] [NeZero M]
     (χ : DirichletCharacter ℂ m) (ψ : DirichletCharacter ℂ n)
@@ -146,10 +146,10 @@ private theorem primitive_ext {m n M : ℕ} [NeZero m] [NeZero n] [NeZero M]
 
 theorem core_eq {b : Label} {M : ℕ} [NeZero M] (ha : a.q ∣ M) (hb : b.q ∣ M)
     (he : a.raise ha = b.raise hb) : a.core = b.core := by
-  letI : NeZero a.q := a.nz
-  letI : NeZero b.q := b.nz
-  letI : NeZero a.χ.conductor := ⟨a.χ.conductor_ne_zero⟩
-  letI : NeZero b.χ.conductor := ⟨b.χ.conductor_ne_zero⟩
+  let _ : NeZero a.q := a.nz
+  let _ : NeZero b.q := b.nz
+  let _ : NeZero a.χ.conductor := ⟨a.χ.conductor_ne_zero⟩
+  let _ : NeZero b.χ.conductor := ⟨b.χ.conductor_ne_zero⟩
   refine primitive_ext a.χ.primitiveCharacter b.χ.primitiveCharacter
     a.χ.primitiveCharacter_isPrimitive b.χ.primitiveCharacter_isPrimitive
     (a.χ.conductor_dvd_level.trans ha) (b.χ.conductor_dvd_level.trans hb) ?_

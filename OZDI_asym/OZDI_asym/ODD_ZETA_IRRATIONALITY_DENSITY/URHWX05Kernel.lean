@@ -30,7 +30,7 @@ theorem scaling_identity (h a b t : ℝ) (ha : 0 < a) :
   rw [he, inv_div]
   have hp := Real.pi_ne_zero
   have hd : a^2 + t^2 ≠ 0 := by positivity
-  field_simp <;> ring
+  field_simp
 
 theorem integral_weight (X : ℕ) (φ : TestFunction) (y : ℝ) :
     (∫ u : ℝ, steps X y (weight X φ y) u) = Real.pi * kernelSum X φ y := by

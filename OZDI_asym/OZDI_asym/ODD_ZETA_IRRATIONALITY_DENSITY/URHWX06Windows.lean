@@ -31,7 +31,7 @@ theorem persistent_of_windows (W : ∀ N, RootWindow D E N) : Persistent D.H E :
   refine ⟨(W N).root i k X, ?_, by simpa only [dist_eq_norm] using hd⟩
   rw [hp.2, Multiset.mem_add]
   exact .inl (Multiset.mem_sum.mpr
-    ⟨i, hi, Multiset.mem_map.mpr ⟨k, Finset.mem_univ _, rfl⟩⟩)
+    ⟨i, hi, Multiset.mem_map.mpr ⟨k, by simp only [Finset.mem_val, Finset.mem_univ], rfl⟩⟩)
 
 /-- Under the line law, eventually no counted root remains in a fixed disk. -/
 theorem count_eventually_zero (W : ∀ N, RootWindow D E N)

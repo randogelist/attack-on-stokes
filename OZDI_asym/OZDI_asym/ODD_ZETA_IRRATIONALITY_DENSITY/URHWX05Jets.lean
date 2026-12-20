@@ -38,12 +38,13 @@ variable {a : ℕ → ℝ}
 
 theorem IsSide.tendsto (ha : IsSide a) : Tendsto a atTop (𝓝 0) := by
   apply tendsto_zero_iff_norm_tendsto_zero.mpr
-  exact eta_tendsto.congr' (Eventually.of_forall fun X => by rw [Real.norm_eq_abs, ha X])
+  exact eta_tendsto.congr' (Eventually.of_forall fun X =>
+    (ha X).symm.trans (Real.norm_eq_abs (a X)).symm)
 
 theorem IsSide.sample (ha : IsSide a) (t : ℝ) :
     Tendsto (side a) (nearHeight t) (𝓝 (axisPoint t)) := by
   have hx : Tendsto (fun p : ℕ × ℝ => 1/2 + a p.1) (nearHeight t) (𝓝 ((1 : ℝ)/2)) := by
-    simpa only [add_zero] using
+    simpa only [Function.comp_apply, add_zero] using
       (tendsto_const_nhds (x := (1 : ℝ)/2)).add
         (ha.tendsto.comp (show Tendsto Prod.fst (nearHeight t) atTop from tendsto_fst))
   have hy : Tendsto Prod.snd (nearHeight t) (𝓝 t) := tendsto_snd
@@ -73,7 +74,7 @@ theorem geometric_scale (n : ℕ) (C : ℝ) {q : ℝ} (hq : 0 ≤ q) (hl : q < 1
     (C * 4^n)
   rw [mul_zero] at h
   refine h.congr' (Eventually.of_forall fun X => ?_)
-  change C * 4^n * ((degree X : ℝ)^n * q ^ degree X) = _
+  change C * 4^n * ((degree X : ℝ)^n * q ^ degree X) = C * q ^ degree X / eta X ^ n
   rw [eta, one_div, inv_pow, div_inv_eq_mul, mul_pow]
   ring
 

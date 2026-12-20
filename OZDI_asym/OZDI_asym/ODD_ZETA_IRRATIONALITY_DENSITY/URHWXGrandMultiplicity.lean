@@ -59,6 +59,7 @@ theorem multiplicity {P : ℕ → Polynomial ℂ} {g : ℂ → ℂ} {z : ℂ} {r
         (fun w => (w-z) * f w) atTop (closedBall z r) := by
       apply hu.congr_right
       intro w _
+      change (w-z)^(m+1) * g w = (w-z) * ((w-z)^m * g w)
       rw [pow_succ', mul_assoc]
     have hd' : DifferentiableOn ℂ (fun w => (w-z) * f w) (closedBall z r) :=
       (differentiableOn_id.sub_const z).mul hd
