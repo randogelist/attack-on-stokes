@@ -56,11 +56,11 @@ theorem lift_finite_independent_values_to_labels
       J.card = hTfinite.toFinset.card ∧
       AlgebraicIndependent ℂ (fun j : J.attach => obs j.1) := by
   classical
-  let chooseLabel : T → α := fun t =>
-    Classical.choose (Set.mem_image.mp (hTsub t.2))
+  have hex (t : T) : ∃ a ∈ A, obs a = (t : K) := hTsub t.2
+  let chooseLabel : T → α := fun t => Classical.choose (hex t)
   have hchoose (t : T) :
       chooseLabel t ∈ A ∧ obs (chooseLabel t) = (t : K) :=
-    Classical.choose_spec (Set.mem_image.mp (hTsub t.2))
+    Classical.choose_spec (hex t)
   have hchoose_inj : Function.Injective chooseLabel := by
     intro t₁ t₂ h
     apply Subtype.ext
