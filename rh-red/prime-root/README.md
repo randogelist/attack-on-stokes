@@ -4,6 +4,16 @@
 
 The full package passed its native build at `7dfc10426e`. The [standalone ERC comparison](ERC-7dfc10426e.md) records the source revisions, theorem, assumptions and counting method. The package uses relative Lake paths into this repository.
 
+## Optimization status
+
+[Revision `3ba85592f1`](https://github.com/randogelist/attack-on-stokes/commit/3ba85592f18d9f831dc27fe470400415c2146baf) is a source candidate for `RHRedPrimeRoot.radialRH : RiemannHypothesis`. Its [worker 3 request](https://github.com/randogelist/test/actions/runs/50685227862/job/156399747886) targets the full package. Native acceptance and a standalone ERC for this revision are pending. The measured count of 92,527,167 belongs to `7dfc10426e`.
+
+[GridBound](RHRedPrimeRoot/GridBound.lean) bounds every row and both types of block by the same final weight. A common final step absorbs a shift of at most one. The packer checks `Data.absByCentres` against the type of `Data.abs_gridParam_le`. It also normalizes the names of bound variables and universe parameters on internal theorems to allow more sharing. The final declaration keeps the original RH type. Its dependency checks still require the prime-root predicate and both window theorems.
+
+### Optional lattice experiment
+
+[Trials/LatticeLevel](RHRedPrimeRoot/Trials/LatticeLevel.lean) is uncompiled and outside the imports of `RHRedPrimeRoot.main`. It isolates the exceptional two-dimensional block of the Gram matrix and proves integrality factor by factor. The separate target `+RHRedPrimeRoot.Trials.LatticeLevel:leanArts` checks the statement against `IntegralPlace.exists_isLatticeLevel` and reports the two local compound-node counts. A future endpoint trial would add the pair `(IntegralPlace.exists_isLatticeLevel, IntegralPlace.latticeLevelByBlocks)` to the packing substitutions. Only a complete single-theorem export can establish the ERC change.
+
 ## Window supplied to RH-RED
 
 A root is an odd prime $p$ for which **no** odd prime $r$ satisfies $\operatorname{minFac}(2^r-1)=p$. The source uses `PrimeSeedAdmissibility.IsPrimeRoot` from [PrimeRootDecomposition](../../attack-on-primes/PrimeRootDecomposition.lean).
