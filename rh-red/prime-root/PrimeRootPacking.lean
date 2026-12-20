@@ -46,8 +46,9 @@ private def summarize (ci : ConstantInfo) : RHRed.Entry :=
     | none => s
   ⟨t.size, t.deps.toArray⟩
 
-/-- Same iterative DFS as RHRed.scan, with a single graph lookup on a hit. -/
-private def scanClosure (env : Environment) (root : Name) (cache : RHRed.Graph) : IO RHRed.Result := do
+/-- Measure a root with the same traversal used for packing and receiver
+comparisons. Reuse entries only from the same environment or its ancestors. -/
+def scanClosure (env : Environment) (root : Name) (cache : RHRed.Graph) : IO RHRed.Result := do
   let mut graph := cache
   let mut reached : NameHashSet := {}
   let mut count := 0
