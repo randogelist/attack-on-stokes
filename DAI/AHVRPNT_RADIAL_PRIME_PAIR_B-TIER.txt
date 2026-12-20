@@ -1,0 +1,1801 @@
+AHVRPNT_RADIAL_PRIME_PAIR
+B-Tier derived chain • 20 December 2026 • main • revision 1
+==========================================================================
+
+A sign test for pairs of close primes in a relative ideal-class row
+Companion to AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY, §§88–110
+
+Active question    Prove the sign in (111.3) for every required field pair.
+Paper result       The sign is equivalent to PRD. Proving the sign remains open.
+Local register     WX-RP01, one arithmetic assertion with universal quantifiers.
+Parent register    URH, profile R_IMAGE, WX-I01 through WX-I07 remain open.
+Evidence           New deductions on paper. No new Lean build or certification.
+
+This document is self-contained for the fixed-pair reduction. It gives a
+proof trace for each implication, including which direction spends a
+zero-free hypothesis. The final passage from all pairs to PRD uses the
+classical reductions in the parent and is traced in §124. The two
+registers count different scopes. WX-RP01 is an alternative arithmetic
+test inside the field route. It does not create an eighth URH supplier.
+
+Read first
+----------
+For the shortest proof read §§111–118, then §§124 and 129.
+For the old radial and composite routes read §§119–123 and 127.
+For the nonabelian example read §§125–126.
+For the project source index and proof obligations read §§128–130.
+
+All logarithms are natural. [x]_+ = max(x,0). The notation A <<_Q B
+means |A| <= C_Q B. In a one-sided test we write A <= C_Q B
+explicitly. Complex powers of positive reals use their real logarithm.
+Sums indexed by p,q run over rational primes. Every p<q sum counts an
+unordered pair once. The endpoint symbol (Z) always refers to ONE fixed
+pair. All constants may depend on that pair unless explicitly stated.
+
+Primary sources
+---------------
+Research register, §§88–110, with the original BX-55 through BX-74
+https://github.com/randogelist/attack-on-stokes/blob/2e4e72fce05c192196bd5fbc662a8f76dc43de66/DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt
+
+Project source snapshot used for the Lean interfaces in §128
+https://github.com/randogelist/attack-on-stokes/tree/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY
+
+The section and BX numbers below continue the paper numbering locally.
+They do not assign new declaration numbers or worker results to the project.
+
+
+111. THE EXACT ARITHMETIC TARGET
+==========================================================================
+
+Fix a prime ell and a totally imaginary number field T containing mu_ell.
+Let A=Cl(T), A^ell={a^ell : a in A}, and h_T=|A/A^ell|. For prime p let
+
+  r_T(p) = number of integral ideals of T of absolute norm p,
+  r_0(p) = number of those ideals whose class belongs to A^ell,
+  c(p)   = h_T r_0(p) - r_T(p).                                  (111.1)
+
+The subscript on h_T distinguishes the class index from a window length.
+It suffices to treat ell dividing the class number. All other rows vanish.
+
+For integers m>=1 choose
+
+  N=2^m,    Y=log N,    k=floor(m^(1/3)),    delta=2^(-k),
+  r=1+delta,    h=log r.
+
+For p<=q set
+
+  K_m(p,q) = delta^(-1)
+     [ 1/max(N,q/r) - 1/min(N^2,p) ]_+.
+
+  C_m = sum_{p<q} c(p)c(q) K_m(p,q).                             (111.2)
+
+Only N<p<q<r N^2 and q<rp can contribute. Both clipped boundaries
+are part of the definition. The coefficient K is rational. No logarithm
+or square root is needed to evaluate (111.2). Use the largest integer
+k with k^3<=m to compute the width.
+
+WX-RP01     AHVRPNT_RADIAL_PRIME_PAIR_SIGN
+
+  For every T and ell as above and every m0>=1 there exists m>=m0
+  with
+                           C_m <= 0.                              (111.3)
+
+The quantifier over m follows the choice of T and ell. A common block
+for different fields is unnecessary. A nontrivial row will actually
+satisfy C_m<0 eventually if (Z) holds. Including equality handles the
+zero row. The same equivalence holds after restricting m to any one
+prescribed strictly increasing sequence of integers.
+
+Let H/T be the subextension of the Hilbert class field corresponding
+to A^ell. Use the entire product Q=product_{chi != 1, chi^ell=1} L_T(s,chi).
+On Re s>1 it equals zeta_H(s)/zeta_T(s). Define
+
+  (Z)       Q(s) != 0 whenever Re s > 1/2.
+  beta      sup( {0} union {Re rho - 1/2 : Q(rho)=0} ).
+  d_chi     mean square of the relative permutation character (§112).
+
+Theorem RP. For this fixed pair,
+
+  (Z)  iff  C_m <= 0 for arbitrarily large m.                      (111.4)
+
+More precisely, if (Z) holds then C_m -> -(d_chi/2) log 2.
+If (Z) fails then C_m>0 eventually and
+
+           log C_m / log N  ->  4 beta.                           (111.5)
+
+Applying this to all pairs is equivalent to the polynomial root
+discrepancy condition PRD in the parent, §93. The additional principal
+line input for the all-field statement is separate. The remaining
+Grand and realization conditions for URH are recorded in §124.
+
+
+112. CLASS COUNTS, EULER COEFFICIENTS AND CLASSICAL INPUTS
+==========================================================================
+BX-75   Identification of the signed prime row
+Depends on finite character orthogonality and Hilbert class reciprocity.
+
+An ideal of norm p is prime. For a degree-one prime ideal P over p,
+its Frobenius in H/T is trivial exactly when [P] belongs to A^ell.
+In that case there are h_T degree-one lifts. In every other case the
+residue degree in H/T is greater than one. Higher-degree ideals of T
+cannot produce an absolute degree-one prime upstairs. This proves
+
+  c(p) = r_H(p)-r_T(p)
+       = sum_{P of norm p} sum_{chi^ell=1, chi!=1} chi([P]).        (112.1)
+
+For the second equality, sum all characters of A/A^ell on [P] and
+subtract the trivial character. It gives h_T-1 on the identity and
+-1 elsewhere. This argument also treats p ramified over Q because
+H/T is unramified. In particular |c(p)| <= [H:Q]+[T:Q]. When ell
+is prime to |A| the power map is bijective, H=T and Q is identically 1.
+
+Use the Euler logarithm chosen by its absolutely convergent expansion
+
+  log Q(s) = sum_{p,k>=1} b(p,k)/(k p^(ks)) = P(s)+G(s),
+  P(s)     = sum_p c(p)p^(-s),     b(p,1)=c(p).                   (112.2)
+
+Here and below the notation sum_{p,k>=1} means primes p and integers
+k>=1. At all primes use the true local Euler factors. The coefficient
+b(p,k) is the difference of the sums of residue degrees f dividing k
+over primes above p in the two fields. Thus |b(p,k)|<= [H:Q]+[T:Q].
+G, containing k>=2, is absolutely and locally uniformly convergent on
+Re s>1/2, as are its derivatives on smaller closed half-planes. Define
+v(p^k)=b(p,k)log p, v=0 otherwise. Then -Q'/Q=sum_n v(n)n^(-s).
+
+If F is a normal closure of H over Q, put Gamma=Gal(F/Q). Let chi be
+the permutation character on embeddings of H minus the corresponding
+character for T. At unramified p, c(p)=chi(Frob_p). Write
+
+             d_chi = |Gamma|^(-1) sum_g |chi(g)|^2.                (112.3)
+
+This number is positive for H!=T since chi(1)=[H:Q]-[T:Q]>0.
+
+Classical background used in this document
+
+  B1  Class field reciprocity, the ordinary Hilbert class field,
+      abelian Artin–Hecke factorization, and finite-order Hecke
+      continuation and functional equation. Every nontrivial factor
+      in Q is entire. The completed product has order one and the
+      usual reflection, including conjugate factors. The factors added
+      at infinity are units in Re s>1/2. A quotient at a common zero
+      always means the continued product.
+
+  B2  The fixed-field Chebotarev prime number theorem for the class
+      function |chi|^2. We need only the ordinary asymptotic. The
+      elementary Chebyshev upper bound suffices at the two edges.
+
+  B3  Fourier inversion and Plancherel, the residue theorem, the
+      Borel–Carathéodory inequality, the three-lines theorem, and
+      Landau's singularity theorem for a nonnegative Laplace measure.
+      The proof below also gives the use of Landau directly.
+
+  B4  Local estimates for logarithmic derivatives of the fixed
+      completed product, with their justification in §114. These are
+      unconditional analytic facts about the product. Bounds on a
+      specific zero-free half-plane are used only with that hypothesis.
+
+These are named mathematical inputs to a paper argument. They carry
+no assertion that a particular Lean environment contains those proofs.
+
+
+113. THE FINITE GRAM IDENTITY AND THE SIZE OF ITS DIAGONAL
+==========================================================================
+BX-76   Exact finite pair statistic and diagonal limit
+Depends on BX-75 and B2. The identity itself needs only a bounded real row.
+
+Define the integer moving count and its normalized square integral
+
+  B_m(t) = sum_{t<p<=rt} c(p),
+  E_m = delta^(-1) integral_N^(N^2) |B_m(t)|^2 dt/t^2.
+
+A prime p contributes exactly for p/r<=t<p. For p<=q the two
+intervals intersect [N,N^2] in an interval with endpoints
+max(N,q/r), min(N^2,p), or the empty set. Integrating dt/t^2 there
+and counting the two orders of each unequal pair gives
+
+  E_m = D_m + 2 C_m,    D_m=sum_p c(p)^2 K_m(p,p).                (113.1)
+
+In particular C_m>=-D_m/2. Positivity supplies the LOWER bound.
+WX-RP01 asks for an UPPER bound. Confusing the directions would
+discard the only arithmetic difficulty.
+
+If rN<=p<=N^2, K_m(p,p)=1/p. Everywhere 0<=K_m(p,p)<=1/p.
+The edge intervals (N,rN] and [N^2,rN^2) are each contained in one
+dyadic interval. Their absolute contributions are O_Q(1/Y) by
+Chebyshev. Thus
+
+  D_m = sum_{N<p<=N^2} c(p)^2/p + O_Q(1/Y)
+      = d_chi log 2 + o_Q(1).                                    (113.2)
+
+For the second equality write the summatory function as
+d_chi Li(x)+o_Q(x/log x) by B2. Partial summation over [N,N^2]
+gives the integral of 1/(x log x), which is log 2. The remainder is
+o(1) because the same tail supremum bounds it over the whole interval.
+No comparable deletion of the off-diagonal edges has been made.
+
+Two useful checks
+  If c=0, then D_m=C_m=E_m=0.
+  If only one prime contributes, then C_m=0 and E_m=D_m.
+For the model c(p)=1 at all primes the same Gram identity holds, yet
+every pair contributes nonnegatively. It cannot prove the desired sign.
+
+
+114. TWO LOGARITHMIC WINDOW TRANSFORMS
+==========================================================================
+BX-77   Local estimates and transform identities
+Depends on BX-75, B1 and B3.
+
+Use u=log t and s=1/2+z. For h>0 write
+
+  M_h(s) = integral_0^h exp(sr) dr = (exp(hs)-1)/s,
+  phi_h(u) = exp(-u/2) sum_{exp(u)<p<=exp(u+h)} c(p),
+  V_h(u)   = exp(-u/2) sum_{exp(u)<n<=exp(u+h)} v(n)/log n.
+
+The sum defining V_h starts at n=2. Use the bilateral transform
+hat f(z)=integral_R f(u) exp(-zu) du. A term at n lives on
+[log n-h,log n), so integration first in u gives, on Re z>1/2,
+
+  hat phi_h(z)=M_h(s)P(s),    hat V_h(z)=M_h(s)log Q(s).           (114.1)
+  E_m = delta^(-1) integral_Y^(2Y) |phi_h(u)|^2 du.                (114.2)
+
+The full Euler row V_h is convenient for upper estimates. The prime
+row phi_h makes the lower estimate test precisely the input in (111.2).
+
+114.1 Local estimates
+
+The completed product has the usual genus-one Hadamard product.
+Polynomial growth on each fixed vertical strip follows from absolute
+convergence on the right, the functional equation and Stirling on the
+left, and the finite-order strip principle in between.
+Jensen on fixed disks centered at 3+it now gives
+O_Q(log(2+|t|)) zeros in any unit interval of ordinates, counted
+with multiplicity. Indeed a smaller fixed disk can cover the strip
+zeros in that unit interval, the larger disk has the polynomial
+upper bound, and the Euler product gives a lower bound at its center.
+
+Subtract the logarithmic derivative at 3+it from that at sigma+it
+in the fixed strip 1/4<=sigma<=2. The far-zero differences are
+O(1/|t-gamma|^2) and their sum is O_Q(log(2+|t|)). Removing the
+gamma and exponential factors costs the same order. For t in [k,k+1]
+one therefore has Q'/Q equal to the sum of m_rho/(s-rho) over the
+nearby nontrivial zeros plus O_Q(log(2+|k|)), taking a fixed enlarged
+interval of ordinates, for instance [k-2,k+3]. This formulation is
+understood off the poles. The finitely many low ordinates obey the
+same bounds after enlarging the constant.
+
+If (Z) holds, reflection places every nontrivial zero on the line.
+For 0<a<=1, uniformly in integer k,
+
+  integral_k^(k+1) |Q'/Q(1/2+a+it)|^2 dt
+                  <<_Q a^(-1) log^2(2+|k|),
+  integral_k^(k+1) |log Q(1/2+a+it)|^2 dt
+                  <<_Q log^2(2+|k|).                             (114.3)
+
+The first inequality follows from the L^2 triangle inequality and
+integral_R (a^2+t^2)^(-1)dt=pi/a. For the second, integrate each
+nearby fraction horizontally from 2+it. Each difference of logarithms
+has uniformly bounded local L^2 norm. The arguments of the right
+half-plane factors are bounded and the singularity log|t-gamma| is
+locally square integrable. The Euler logarithm at 2 is bounded.
+
+For any fixed a>beta one has an analytic logarithm throughout
+Re s>1/2+beta, with |log Q(s)| <<_{Q,a} log(2+|Im s|) on
+Re s>=1/2+a. This follows by integrating the local formula from 2
+at fixed positive distance from all zeros, and absolute convergence
+farther right. It also follows by Borel–Carathéodory on disks in
+that zero-free region. Only this last fixed-distance version is used
+for the general upper rate.
+
+114.2 Justifying a transformed line to the left of absolute convergence
+
+In every application of (114.1) on Re z=a>beta, first test against a
+smooth compactly supported function of u. Its transform has arbitrarily
+fast vertical decay on a fixed strip by repeated integration by parts.
+Move the transform pairing from Re z=1 to a, or use absolute convergence
+if a>=1. The preceding bounds justify the move. Thus the Fourier
+transform of exp(-a u)V_h(u) is M_h(s)log Q(s) in the distributional
+sense. Whenever this last expression is L^2, Fourier uniqueness and
+Plancherel identify the ordinary weighted function almost everywhere.
+The same reasoning applies to a derivative in z, corresponding to
+multiplication by -u. This avoids assuming boundary convergence of an
+Euler series. For our windows the functions vanish sufficiently far to
+the left. The bilateral convention also covers the shifted windows below.
+
+
+115. THE RIGHT-ZERO-FREE DIRECTION GIVES A NEGATIVE LIMIT
+==========================================================================
+BX-78   Small moving energy under (Z)
+Depends on BX-76 and BX-77. This section assumes (Z).
+
+Set a=1/Y for large m. On each unit interval k<=Im s<=k+1,
+for 0<h<=1 and 1/2<=Re s<=3/2,
+
+  |M_h(s)|+|M_h'(s)| << min(h,(1+|k|)^(-1)).                      (115.1)
+
+Use the defining integrals for small frequencies and one integration
+by parts for large frequencies. Applying (114.3) to the derivative
+of M_h(s)log Q(s) and summing gives
+
+  integral_R |(M_h log Q)'(1/2+a+it)|^2 dt
+     <<_Q Y sum_{k in Z} log^2(2+|k|) min(h^2,(1+|k|)^(-2))
+     <<_Q Y h log^2(2/h).                                         (115.2)
+
+Splitting at |k|=1/h proves the second inequality. Plancherel gives
+the same bound up to the factor 1/(2 pi) for the integral of
+u^2 exp(-2u/Y) |V_h(u)|^2. On [Y,2Y] the weight is at least
+Y^2 exp(-4), so
+
+  integral_Y^(2Y) |V_h(u)|^2 du <<_Q h log^2(2/h)/Y.               (115.3)
+
+Remove higher powers before using this estimate. A prime square in
+the moving interval has base in an interval of length O(h exp(u/2)).
+Counting integers and using the bounded b(p,k)/k gives normalized
+cost O_Q(h+exp(-u/2)). For k>=3 there are O(u) possible exponents
+and at most O(exp(u/3)) bases per exponent. Uniformly on the block,
+
+  |V_h(u)-phi_h(u)| <<_Q h+Y exp(-Y/6).
+
+By (114.2), h<=delta<=2h and (115.3),
+
+  E_m <<_Q log^2(2/h)/Y + hY + Y^3 exp(-Y/3)/delta
+      <<_Q Y^(-1/3).                                              (115.4)
+
+Indeed log(1/h)=O(Y^(1/3)) and h decreases faster than every power
+of 1/Y. Combining (115.4) with (113.1) and (113.2) gives
+
+  C_m = -(d_chi/2) log 2 + o_Q(1).                                (115.5)
+
+The energy estimate is quantitative. The last displayed remainder
+uses only the qualitative diagonal limit. Right exclusion was assumed
+in this proof, so (115.5) cannot independently supply WX-RP01.
+
+
+116. THE EXACT EXPONENTIAL RATE ON MOVING BLOCKS
+==========================================================================
+BX-79   log(1+E_m)/Y -> 4 beta
+Depends on BX-75 and BX-77. There is no zero-line assumption here.
+
+116.1 Upper rate
+
+For every fixed a>beta, the estimate for log Q in §114 and the
+bound on M_h imply
+
+  integral_R exp(-2a u)|V_h(u)|^2 du <<_{Q,a} 1.
+
+Use (115.1) with a constant depending on the real part when needed.
+The higher-power comparison above holds without (Z). Multiplication
+by exp(4aY) on [Y,2Y] and division by delta cost at most
+exp(4aY+o(Y)). Hence limsup log(1+E_m)/Y<=4a. Let a decrease to beta.
+When beta=0 the opposite inequality follows from nonnegativity.
+
+116.2 Removing logarithmic branches
+
+Suppose beta>0. Differentiate the transform of the actual prime row.
+With s=1/2+z the expression
+
+  M_h(s) hat phi_h'(z) - M_h'(s) hat phi_h(z)
+      = M_h(s)^2 P'(s)
+      = M_h(s)^2 (Q'/Q(s) - G'(s))                               (116.1)
+
+is meromorphic throughout Re z>0. The subtraction cancels the
+undifferentiated P, including its logarithmic branch. On Re z>1/2
+the left side is the transform of
+
+  Psi_h(v) = -integral_0^h (v+2r) exp(r/2) phi_h(v+r) dr.           (116.2)
+
+Indeed multiplying a transform by exp(rz) shifts the original
+function from v to v+r. Differentiating hat phi_h contributes
+-(v+r), and the other derivative contributes -r. The use of a
+bilateral transform keeps the part of (116.2) with negative v.
+
+Write z_rho=rho-1/2=q+i gamma for a right zero. Then 0<q<=1/2.
+At z_rho the residue of (116.1) divided by h^2 equals
+
+  m_rho (M_h(rho)/h)^2,                                         (116.3)
+
+where m_rho is its multiplicity. M_h(s) has no zero for Re s>0.
+On fixed compact sets M_h(s)/h tends uniformly to 1. In particular
+none of the finitely many leading residues below degenerates as
+the window shrinks.
+
+116.3 Gaussian localization and the compact contour
+
+Fix g>0. Let G_{g,u}(v)=exp(-(v-u)^2/(4gu))/sqrt(4 pi g u), u>0.
+Use the Gaussian pairing
+
+  J_{g,h}(u) = integral_R G_{g,u}(v) Psi_h(v)/h^2 dv
+    = (1/(2 pi i)) integral_{Re z=1}
+        (M_h(1/2+z)/h)^2 P'(1/2+z) exp(u(z+g z^2)) dz.             (116.4)
+
+The line is oriented upward. The elementary Gaussian transform and
+absolute Euler convergence prove (116.4). In particular M_h/h on
+that line is bounded uniformly in h by its integral representation.
+
+Define L_g=sup({0} union {q+g(q^2-gamma^2) : q>0}).
+For small enough g it is positive. Since q<=1/2, a positive supremum
+is attained in a bounded range of gamma and away from q=0. Only
+finitely many zeros occur there. Also L_g<=beta+g/4 and evaluating
+one fixed zero at a time gives lim_{g down to 0} L_g=beta. This does
+not assume that the rightmost zero abscissa is attained.
+
+Choose b>0 missing all pole abscissae with b+g b^2<L_g/2.
+Choose T0 large, avoiding pole ordinates at both signs, such that
+1+g(1-T0^2)<-1. Shift ONLY the segment |Im z|<=T0 to Re z=b.
+The unchanged tails are exponentially small by the Gaussian and
+absolute convergence. The two compact horizontal edges have the same
+decay since x+g(x^2-T0^2) is increasing on b<=x<=1. The left edge is
+O(exp(u(b+gb^2))). All compact bounds are uniform as h tends to zero.
+Every maximizing pole is inside the rectangle. All other residues
+have strictly smaller real exponent, with a positive gap because the
+set is finite. Thus for some c_g>0,
+
+  J_{g,h}(u)=exp(L_g u) sum_{rho leading} A_{rho,h} exp(i omega_rho u)
+               + O_{Q,g}(exp((L_g-c_g)u)),
+  A_{rho,h}=m_rho (M_h(rho)/h)^2,   omega_rho=gamma(1+2gq).         (116.5)
+
+The leading frequencies are distinct. If z+gz^2=w+gw^2, either z=w
+or 1+g(z+w)=0, impossible for Re z, Re w>0. Leading exponents already
+have the same real part. Combine coincident zeros by multiplicity.
+
+On any interval [U,U+1], the Gram matrix of these exponentials is a
+unitary diagonal conjugate of the Gram matrix on [0,1]. Its smallest
+eigenvalue is positive by linear independence, for example by taking
+successive derivatives and using the Vandermonde determinant. By
+(116.3) the coefficient vector has norm bounded below. Consequently
+
+  sup_{U<=u<=U+1}|J_{g,h}(u)| >= c(Q,g) exp(L_g U)                (116.6)
+
+for all sufficiently large U and all sufficiently small h. No sample
+phase or density hypothesis appears in this step.
+
+116.4 Keeping the proof inside the measured block
+
+Fix 0<eta<1/4, set U=(2-eta)Y and fix g<eta^2/1000 with L_g>0.
+For u in [U,U+1] and Y<=v<=2Y-h, all the arguments v+r of phi_h
+in (116.2) lie in [Y,2Y]. Minkowski and (114.2) give
+
+  ||Psi_h/h^2||_{L^2[Y,2Y-h]} <= C Y sqrt(delta E_m)/h.
+
+The Gaussian has L^2 norm O_g(Y^(-1/4)). The contribution from this
+interior interval to (116.4) is at most C_g Y^(3/4) sqrt(delta E_m)/h.
+
+For clarity, outside the interval the crude counting bound
+|phi_h(w)|<=C_Q exp(w/2) holds on its support, which is bounded on
+the left independently of m. Thus |Psi_h(v)/h^2| is at most
+C_Q h^(-1)(1+|v|) exp(v/2) there. Outside the interior,
+|v-u|>=eta Y/2 for large Y. With d=v-u, the exponent in the product
+is u/2+d/2-d^2/(4gu). Since |d|>=eta Y/2 and u<=2Y, the choice of g
+allows |d|/2 to be absorbed by d^2/(16gu). Another d^2/(16gu)
+exceeds u/2+cY for some c>0. The remaining Gaussian controls the
+polynomial factor. The leakage is O(exp(-c'Y)) since log(1/h)=o(Y).
+
+Combine this estimate with (116.6) and use log(sqrt(delta)/h)=o(Y).
+One obtains
+
+  liminf_m log(1+E_m)/Y >= 2(2-eta)L_g.
+
+First take the large-m limit at fixed eta,g and fixed contour. Then
+let g decrease to zero and finally eta decrease to zero. This proves
+the lower bound 4 beta and completes the proof of BX-79.
+
+The factor four has two independent sources. The right edge of the
+block is 2Y and the observation is a squared norm. A rate computed
+with the heat map z/(j-z) in §102 is a different numerical invariant.
+
+
+117. THE SIGN DICHOTOMY AND THE OPEN DIRECTION
+==========================================================================
+BX-80   Theorem RP
+Depends on BX-76, BX-78 and BX-79.
+
+When (Z) holds, §115 proves (115.5). For H!=T this is a strictly
+negative limit. For H=T all terms are zero. When (Z) fails, beta>0
+and E_m=exp((4 beta+o(1))Y). Since the diagonal is bounded,
+
+  C_m=(E_m-D_m)/2=exp((4 beta+o(1))Y)>0 eventually.
+
+This proves (111.4) and (111.5). It proves the same equivalence on
+every prescribed unbounded increasing subsequence, because the two
+outcomes are eventual. The test only asks for arbitrarily late
+successes on that subsequence. It cannot be certified by any finite
+number of observed signs.
+
+A weaker-looking formulation also follows immediately. For any one
+such sequence m_j,
+
+  (Z) iff liminf_j log(1+[C_{m_j}]_+)/log N_{m_j}=0.                (117.1)
+
+This allows a subpower overshoot on successful scales. The change to
+a pure sign uses the reverse theorem. It does not follow from the
+nonnegative Gram identity by itself.
+
+What has been proved on paper is the equivalence. The assertion that
+the actual class rows satisfy the favorable alternative is WX-RP01.
+
+
+118. HOW THE NEW WINDOWS DIFFER FROM THE EARLIER GRAM TEST
+==========================================================================
+BX-81   Comparison and a check on the direction of inference
+Depends on BX-76, BX-80 and parent §§108–109.
+
+In (108.9) the normalized weights are c(p)/sqrt(p) and the difference
+kernel is [1-log(q/p)/h]_+. The complete cutoff includes all earlier
+primes. In (111.2) the weights are c(p), the measure is dt/t^2, and
+only moving windows based between N and N^2 are counted. The kernel
+for an interior pair is
+
+  K_m(p,q) = (r/q - 1/p)_+ / delta   for p<=q.
+
+This formula requires the lower clip to be q/r and the upper clip p.
+It cannot be substituted at either boundary without accounting for the
+error. Although both constructions test the same exclusion, termwise
+ordering of their signed pair sums would be unjustified.
+
+At each scale let the Gram vector of p be
+  f_p(t) = delta^(-1/2) 1_{[p/r,p)}(t)
+in L^2([N,N^2],dt/t^2). Then
+
+  ||sum c(p) f_p||^2 = E_m,
+  sum c(p)^2 ||f_p||^2 = D_m.
+
+Thus (111.3) is exactly the request that the squared norm in the
+selected arithmetic direction be no larger than the diagonal sum.
+An independent random sign on every prime has expected energy D_m.
+A uniform residue twist from parent §109 has a slightly different
+diagonal because its quadratic symbol can vanish. Neither average
+bounds the single direction in which all twisting signs equal one.
+
+For example, take any two distinct primes in overlapping windows
+and give both coefficient +1 with all other coefficients zero.
+The untwisted energy exceeds the random-sign mean by 2K_m(p,q)>0.
+This finite counterexample concerns a proposed inference from a Gram
+average. It is not a class-field counterexample. To prove WX-RP01
+one must use some arithmetic feature of the actual c(p).
+
+
+119. THE FOUR-DIMENSIONAL POTENTIAL AND THE INTEGER TENT
+==========================================================================
+BX-82   Exact radial identities and interpolation
+Depends only on finite sums, calculus and boundedness of the row.
+
+In R^4 take x=|z|^2. The radial Laplacian of U(x) is
+
+  Delta_4 U = 4 x U''(x)+8U'(x) = (4/x)(x^2 U'(x))'.
+
+On a source-free annulus harmonic functions are affine in 1/x.
+For a locally finite real row a_j at positive integers j put
+
+  A(x)=sum_j (x-j)_+ a_j,        U(x)=A(x)/x.
+
+Then x^2 U'(x)=sum_{j<x} j a_j off the shells. With sigma_R the
+probability measure on the sphere of radius R, the distributional law is
+
+  Delta_4 U(|z|^2)=4 pi^2 sum_j j a_j sigma_{sqrt(j)}.             (119.1)
+
+Indeed the jump in 2 pi^2 r^3 dU(r^2)/dr is 4 pi^2 j a_j.
+A nonnegative row gives a subharmonic potential. A signed row need
+not have that property. Both cases satisfy the finite identity
+
+  A(4X)-3A(2X)+2A(X) = sum_j w_X(j) a_j,
+  w_X(t) = [min(2t-2X,4X-t)]_+.                                  (119.2)
+
+Check the four regions t<=X, X<t<=2X, 2X<t<4X and t>=4X.
+In the first region both the coefficient of X and the constant term
+cancel. In the middle regions the weights are 2(t-X) and 4X-t.
+The last region contributes zero. The height is 2X at t=2X.
+
+For S_a(X)=sum_{j<X}(1-j/X)a_j the same identity divided by X is
+2S_a(X)-6S_a(2X)+4S_a(4X). The negative middle coefficient prevents
+a direct deduction from three independent lower bounds on S_a.
+
+119.1 Exact Mellin multiplier
+
+For Re s>0 integrate (X-j)_+ X^(-s-2) from j to infinity.
+The result is j^(-s)/(s(s+1)). Dilating X in (119.2) gives
+
+  integral_0^infty w_X(j) X^(-s-2) dX = K_4(s) j^(-s),
+  K_4(s) = (2^(s+1)-1)(2^(s+1)-2)/(s(s+1)).                      (119.3)
+
+Both numerator factors are nonzero for Re s>0 and the value is positive
+for real s>0. For a_j=O_epsilon(j^epsilon) sum first on Re s>1
+by absolute convergence with a smaller epsilon.
+
+119.2 Why fourth powers suffice
+
+Write T_a(X)=sum_j a_j w_X(j), L=n^4, R=(n+1)^4, d=R-L.
+As a function of X, a term has slope changes only at j/4, j/2, j.
+Only O(d+1) integers j can cross one of these breakpoints in [L,R].
+The total variation of T_a' there is O((d+1) max_{L<=j<=4R}|a_j|).
+The deviation from the endpoint chord is bounded by the interval
+length times the slope variation. Thus the chord cost is
+
+  O(X^(3/2))       for bounded rows,
+  O_epsilon(X^(3/2+epsilon)) for subpower rows.                     (119.4)
+
+This proof counts integer sites, including composite sites. For a
+distinct semiprime each site corresponds to at most one unordered
+pair. No short-interval prime number theorem enters the comparison.
+
+119.3 The first signed annulus and the effect of taking a negative part
+
+For any integer row I_m set d_m=[-I_m]_+, D(M)=sum_{m<=M}d_m and
+  W_n(m)=[min(4m-n,2(n-m))]_+ = 2w_{n/4}(m).
+Put T_d(n)=sum_m W_n(m)d_m and H(n)=sum_m W_n(m)I_m.
+For M<=m<=2M,
+
+  2W_{2M}(m)+W_{4M}(m)=4M.
+
+Consequently T_d(n)<=nD(n) and
+4M sum_{M<=m<=2M}d_m<=2T_d(2M)+T_d(4M). Summing dyadically proves
+
+  D(M)=O(M^13) iff T_d(2^j)=O(2^(14j)).                           (119.5)
+
+For the signed row the inequality [-H(n)]_+<=T_d(n) can be strict.
+For example I_{2k}=(2k)^13 and I_{2k+1}=-(2k)^13 give D(M) of order
+M^14, while |H(n)|=O(n^14) by the slope bound 4 for W_n.
+
+Let A_I(x)=sum_{m<x}(x-m)I_m. Inverting the dyadic difference gives
+
+  H(x)=2A_I(x)-6A_I(x/2)+4A_I(x/4),
+  A_I(x)=(1/2)sum_{k>=0}(2^(k+1)-1) H(x/2^k).                    (119.6)
+
+For Sf(x)=f(x/2), the first operator is 2(1-S)(1-2S). Multiply the
+two inverse geometric series at each x. This is a finite calculation
+because all omitted values vanish once x/2^k<=1. In particular (119.6) has
+positive inverse weights. The validity of (119.5) on dyadic samples
+of d must not be used to claim dyadic sufficiency for every signed H.
+
+
+120. LANDAU'S ARGUMENT AND THE DIRECT INTEGER PRIME TEST
+==========================================================================
+BX-83   A one-sided test on actual primes
+Depends on BX-75, BX-77, BX-82 and B3.
+
+Here is the analytic rule used in §§120–122. For a signed statistic
+T(X) which vanishes below a fixed positive X, its Mellin transform
+with X^(-s-2) can be restricted to X>=1 at the cost of an entire
+function. If T has an eventual upper bound C X^(3/2+e), subtract
+T from this majorant, increasing C on a compact initial interval.
+For a lower bound use C X^(3/2+e)+T instead. In either case the
+resulting transform is that of a positive measure under u=log X.
+
+The positive transform has a real singularity at its finite abscissa
+a. If it were analytic across a, a Taylor disk centered at
+some nearby real b>a would reach a real point left of a. Its Taylor
+coefficients in b-s are integrals of u^k exp(-bu)/k! against the
+positive measure. Summing by monotone convergence gives convergence
+left of a, a contradiction. This is the Landau step.
+
+Suppose the continued formula for the positive transform is regular
+at all real points above 1/2+e except possibly zeros of Q. A real
+zero on approach from the right cannot make that transform tend
+to minus infinity. If this is the only possible singular behavior,
+the abscissa is <=1/2+e. To justify the reasoning when real zeros
+exist, take the rightmost real one in the disputed range. Above it
+the continuation along the real axis is regular. An abscissa higher
+than that zero is impossible by Landau, and convergence up to it from
+the right contradicts the negative divergence. If there are no such
+real zeros, Landau applies directly. The resulting holomorphic
+transform cannot agree off the zeros with an expression having a
+nonremovable singularity there. Use continuation along paths from
+the Euler half-plane avoiding the isolated zeros. This handles
+nonreal zeros without imposing any positivity on their residues.
+
+Apply this to a_p=c(p), a_j=0 otherwise. Its tent statistic T_1 has
+transform K_4 P. Near a zero rho of multiplicity k,
+
+  P(s)=k log(s-rho) + an analytic germ                              (120.1)
+
+on a slit neighborhood reached from the right. At a real rightmost
+zero the Euler logarithm tends to minus infinity along the real ray.
+The positive transform for a lower bound has the required opposite
+divergence. A complex logarithmic singularity is nonremovable. Thus
+
+  T_1(n^4)>=-n^6 eventually  implies (Z).                          (120.2)
+
+For the reverse implication the following estimate explains the unit
+constant. Under (Z) let S(t)=sum_{p<t}(1-p/t)c(p)log p. First include
+all prime powers with coefficients v(n) from §112. Mellin inversion
+uses (-Q'/Q)(s)t^s/(s(s+1)). Shift from 2 to 1/4. The zeros give an
+absolutely convergent sum of terms -m_rho t^rho/(rho(rho+1)) of size
+O_Q(sqrt(t)), by the unit-interval zero counts in §114. The line at
+1/4 costs O_Q(t^(1/4)) by reflection and the same local formula.
+Choose horizontal heights in successive units a distance at least
+c_Q/log(2+|t'|) from all nearby ordinates. Such heights exist by
+deleting intervals with total length less than one. The bound
+O_Q(log^2(2+|t'|)) there makes the horizontal integrals vanish.
+The contribution from prime squares is O_Q(sqrt(t)) by Chebyshev.
+The remaining powers cost O_Q(t^(1/3) log^2(2t)). Hence
+
+  S(t)=O_Q(sqrt(t)).                                              (120.3)
+
+The function L(t)=tS(t) has distributional second derivative
+sum_p c(p)log p delta_p. The compactly supported continuous function
+g_X(t)=w_X(t)/log t on [X,4X], zero elsewhere for large X, satisfies
+||g_X''||_TV=O(1/log X). To see this, the three derivative jumps
+cost O(1/log X) and the integrals of the ordinary second derivatives
+on the two linear pieces cost O(1/log^2 X). Integrating by parts
+twice, equivalently approximating the two functions by smooth ones,
+
+  T_1(X)=integral L(t) dg_X'(t)=O_Q(X^(3/2)/log X).
+
+Thus (120.2) is an equivalence. Any fixed positive constant multiplying
+n^6 would give the same criterion. The use of (Z) in (120.3) matters.
+
+
+121. FINITE DIFFERENCES OF EULER PRODUCTS
+==========================================================================
+BX-84   Removing all configurations below a fixed number of factors
+Depends on BX-75, BX-77, BX-82, BX-83.
+
+For fixed even J>=2 choose C>=1 with |c(p)|<=C. Ignore the primes
+p<=J^2 C^2, enlarging the finite omitted set if needed. For 0<=j<=J
+define, initially on Re s>1,
+
+  F_j(s)=product_{p retained}(1-j c(p)p^(-s)),    F_0=1.
+
+Then U_j=F_j Q^j extends to a holomorphic nonvanishing function on
+Re s>1/2. For each retained prime the linear term in the local
+logarithm cancels. The remaining terms are O_{J,Q,a}(p^(-2a))
+on Re s>=a>1/2 by the higher-power bound in §112. The cutoff ensures
+|j c(p)p^(-s)|<1. The finitely many deleted local factors of Q
+are units on the half-plane, since their numerator and denominator
+are products of 1-p^(-fs). This proves the claimed continuation.
+For real s>1/2 the units U_j are positive by continuity from s>1.
+
+Put
+  D_J(s)=sum_{j=0}^J (-1)^(J-j) binom(J,j) F_j(s).
+
+The coefficient at 1 vanishes. At a squarefree integer m>1 with
+only retained factors and k=omega(m) distinct prime factors it equals
+
+  d_J(m)=(-1)^k J! S(k,J) product_{p|m} c(p),                      (121.1)
+
+where S(k,J) is the Stirling number of the second kind. All other
+coefficients are zero. Expand the products and use the J-th forward
+difference of x^k at zero, counting surjections from k positions to
+J labels. In particular S(k,J)=0 when k<J. For J=2 the first values
+k=1,2,3,4 have multipliers 0,2,-6,14.
+
+At a zero of Q of multiplicity l in the right half-plane, U_J/Q^J
+has pole order Jl. Every other term has smaller order. This excludes
+cancellation of the leading pole. At a real rightmost zero it diverges
+positively. For any epsilon>0, |d_J(m)| <<_{J,Q,epsilon} m^epsilon.
+Bound the coefficient by 2^J (JC)^omega(m), absorb the bounded
+number of small primes into a constant, and use JC<=p^epsilon
+for the rest. The correct one-sided test is therefore
+
+  for each eta>0 there is C_eta with
+  sum_m d_J(m) w_{n^4}(m) <= C_eta n^(6+eta) for all large n.      (121.2)
+
+Indeed choose eta arbitrarily small and use (119.4) and the upper
+version of §120 to exclude any right zero. Conversely, under (Z)
+one has 1/Q(s)=O_{Q,a,epsilon}((2+|Im s|)^epsilon) for fixed
+Re s>=1/2+a and every epsilon>0. Here are details of the growth step.
+On the strip from 1/2+a/2 to 2 apply three lines to
+exp((s-iT)^2) log Q(s) with the branch of §114. The left edge is
+O_{Q,a}(log(2+|T|)) and the right edge is bounded. On Re s>=1/2+a
+inside the strip the exponent of log(2+|T|) is strictly less than 1.
+Evaluate at ordinate T, then exponentiate. Farther right use the Euler
+product. The U_j are bounded on these smaller half-planes, so shift
+Mellin inversion of K_4(s)D_J(s) to Re s=1/2+a. Its vertical
+integral converges absolutely by the two denominator factors. This
+gives O(X^(3/2+a)), proving (121.2) with 4a<eta. Small values of n
+can be absorbed into the constant.
+
+This is a fixed-J equivalence. There is no uniform passage to J=infinity.
+The factors c(p) still occur inside d_J. Removing prime sites from the
+Dirichlet series does not remove the prime data.
+
+
+122. SEMIPRIMES ALONE AND THE REFLECTED INTEGRAL
+==========================================================================
+BX-85   Distinct semiprime test and the product-to-window identity
+Depends on BX-75, BX-77, BX-82 and BX-83.
+
+CORRECTION: To test only products of two distinct primes, form a new
+Dirichlet series. Dropping higher terms from D_2 without a proof of
+their contribution would be invalid. The new series is
+
+  D_SP(s)=P(s)^2 - sum_p c(p)^2 p^(-2s)
+         =2 sum_{p<q} c(p)c(q) (pq)^(-s),                         (122.1)
+  B_SP(X)=2 sum_{p<q} c(p)c(q) w_X(pq).
+
+The diagonal series is holomorphic on Re s>1/2. At a real rightmost
+zero of Q the square in (122.1) diverges positively. At a nonreal
+zero its leading term is k^2 log^2(s-rho), with lower terms at most
+linear in the logarithm on a fixed slit approach. The multiplier K_4
+does not vanish there. The coefficient at each integer pq is bounded
+by 2C^2 by unique factorization. The upper version of §120 and the
+chord argument give
+
+  B_SP(n^4)<=n^6 eventually   implies   (Z).                        (122.2)
+
+For the converse use fixed, unshrinking windows
+
+  B(t)=sum_{t<p<=2t} c(p),    C(t)=sum_{t<p<=2t} (p/t)c(p).
+
+For ordered pairs including the diagonal one has
+
+  sum_{p,q} c(p)c(q) w_X(pq)
+     =2X integral_0^infty B(t) C(X/t) dt/t.                        (122.3)
+
+At p,q the integrand with measure becomes 2q dt on the intersection
+[p/2,p) with (X/q,2X/q]. Its length times 2q is 0 for pq<=X,
+2pq-2X for X<pq<=2X, 4X-pq for 2X<pq<4X, and 0 for pq>=4X.
+Changing interval endpoints on sets of measure zero changes nothing.
+
+Set b(u)=exp(-u/2)B(exp u), d(u)=exp(-u/2)C(exp u).
+The left side of (122.3) divided by X^(3/2) is 2(b*d)(log X).
+Under (Z), b,d belong to L^2(R). Indeed include all Euler terms
+as in (114.1). For b the multiplier is M_{log 2}(s). For d it is
+M_{log 2}(s+1), since p/t contributes exp(log p-u). Both are
+O(1/(1+|Im s|)) on the relevant closed strip. Equations (114.3)
+and Plancherel give a uniform L^2 bound as Re z decreases to zero.
+Fatou gives the undamped bound. The square-prime correction on
+[u,u+log 2] after normalization is O_Q(1/(1+u)) at positive u by
+Chebyshev, and higher powers cost O_Q((1+u)exp(-u/6)). The extra
+factor p/t or n/t is at most 2. Thus removing them preserves L^2.
+
+To see that the convolution of two L^2 functions tends to zero at
+infinity, approximate each in L^2 by bounded compactly supported functions and
+use Cauchy–Schwarz for the uniform error. The diagonal costs at most
+2C^2 X pi(2 sqrt X)=O_Q(X^(3/2)/log X). Consequently
+
+  B_SP(X)=o_Q(X^(3/2)),                                          (122.4)
+
+which proves the converse of (122.2) with its stated constant.
+The kernel in (122.3) uses a reflected window, while a Gram energy
+uses the same window twice. This is a transform identity, with no
+termwise inequality between product pairs and difference pairs.
+
+
+123. ALTERNATIVE PROOF ROUTES AND THEIR DIRECTIONS
+==========================================================================
+BX-86   Equivalences at one fixed pair
+Depends on §§111–122, parent §97 and the standing analytic inputs.
+
+Each line below is an alternative sufficient input at this fixed pair.
+All are necessary in the indicated quantifiers by the reverse arguments.
+
+  Input         Scale and inequality                         Proof
+  -----------   -------------------------------------------  ------------
+  PRIME         T_1(n^4) >= -n^6 eventually                  §120
+  COMPOSITE     (121.2), any one fixed even J>=2              §121
+  SEMIPRIME     B_SP(n^4) <= n^6 eventually                   §122
+  SIGN          C_m<=0 for arbitrarily large m               §§113–117
+  POWER         liminf log(1+[C_m]_+)/log N=0               §117
+  FOURTH        sum_{j<=M} [-S(j^4)]_+ <= C_eta M^(3+eta)   parent §97
+
+For FOURTH the assumption holds for each eta>0. Its reverse follows
+immediately from (120.3) since |S(j^4)|=O_Q(j^2). For the forward
+direction compare with the weighted prime sum of parent §97.1.
+For completeness, put J(X)=X S(X). On a block a=j^4, b=(j+1)^4,
+d=b-a, the slope jumps at an integer t are u(t)=c(t)log t on primes
+and zero otherwise. Subtract sum_{a<t<b}(X-t)_+[u(t)]_+ from J(X).
+The result is concave, so its value is bounded below by the chord.
+Consequently
+
+  [-J(X)]_+ <= [-J(a)]_+ + [-J(b)]_+ + d sum_{a<t<b}|u(t)|.
+
+Integrate this inequality with weight X^(-5/2-epsilon). The endpoint
+coefficients of [-S(a)]_+, [-S(b)]_+ are O(j^(-3-4epsilon)).
+The interior coefficient of sum |u(t)| is O(a^(-1-epsilon)).
+The latter is summable by comparison with sum log(t)/t^(1+epsilon).
+The former is summable by the FOURTH bound with eta<4epsilon and
+dyadic summation. Thus the negative part of S has finite integral
+against X^(-3/2-epsilon) for each epsilon>0. By (112.2) its Mellin
+transform against X^(-s-1) equals -P'(s)/(s(s+1)) on Re s>1.
+At a real rightmost zero -P'(s) diverges negatively, so the positive
+part obeys the Landau argument as in §120. Every nonreal zero gives
+a pole. This proves (Z) directly.
+
+For the project's discrete WeightedLower route use the same estimates
+with sums over integers. Replacing the prime row by the full difference
+costs O_Q(sqrt X log(2X)) in S at each X and is summable with that
+weight. The pole rows of the two fields cancel before taking the
+negative part. This gives the weighted input of parent §97.2 when
+the full analytic and field data have been instantiated.
+
+No line in this table proves any of the other OPEN estimates from an
+average supplied by an unrelated family. The equivalences pass through
+(Z) unless a direct finite identity such as (122.3) is specified.
+
+
+124. FROM THE FAMILY OF SIGNS TO THE FIELD AND URH ENDPOINTS
+==========================================================================
+BX-87   Composition with the parent reductions
+Depends on BX-80, parent BX-55..57 and BX-60..64, and B1.
+
+124.1 Quantifier order
+
+By (112.1), all pairs satisfying (Z) is equivalent to right exclusion
+for every ordinary class character of exact prime order ell over the
+fields T of §111. Each such character appears as a factor. All factors
+are entire, so there is no cancellation of zeros. The implication from
+the universal sign to this assertion requires a successful sequence
+only for the individual pair being tested.
+
+124.2 Recovering cyclic relative factors
+
+Take any cyclic L/E of prime degree ell. Set B=E(mu_ell) and L'=LB.
+The degree [B:E] divides ell-1, so the extensions are disjoint over E.
+The abelian factorization of zeta_{L'}/zeta_B contains the nontrivial
+factors of zeta_L/zeta_E, along with their twists by the characters
+of B/E. Every factor is entire. Kummer theory gives L'=B(a^(1/ell)).
+
+Weak approximation gives b in B^* matching a modulo local ell-th powers
+at each finite ramified place of L'/B, negative at each real place
+when ell=2, and of valuation 1 at a new unramified finite place away
+from ell. The local power cosets are open by Hensel's lemma. Put
+T=B(b^(1/ell)). It is totally imaginary, cyclic of degree ell over B,
+and disjoint from L' by ramification at the new place. Then L'T/T
+splits over the former ramified places and is unramified elsewhere by
+base change. Its nontrivial characters are ordinary class characters
+of T. Thus (Z) for that pair excludes right zeros of zeta_{L'T}/zeta_T.
+Its factorization over B contains all nontrivial L'/B factors, giving
+the exclusion first for L'/B and then for L/E. Conversely any class
+character of order ell cuts out just such a cyclic extension.
+See the exact factor lists (95.4) and (96.2) in the parent.
+
+124.3 Recovering every field
+
+For a number field K take a Galois closure F with group Gamma and
+subgroup H0 fixing K. Let pi_D denote the permutation character on
+Gamma/D and pi=pi_{H0}-1. For a cyclic subgroup C let b_C=pi(c)
+at any generator c. The finite identity
+
+  |Gamma| pi = sum_{C cyclic} b_C sum_{D<=C} mu([C:D]) |D| pi_D
+
+follows by counting x with x^(-1)gx in D and applying divisor
+inversion to select the generated subgroup C. All pi_D have one
+invariant line and pi has mean zero, so the coefficients on the
+right sum to zero. A prime-index chain in each cyclic C, together
+with §124.2, gives equal orders of zeta_{F^D} and zeta_F to the right
+of 1/2 for all these D. Frobenius cycle counts give the corresponding
+Euler identity at all good primes, with finite bad factors units on
+Re s>0. Taking orders proves
+
+  ord_rho zeta_K = ord_rho zeta_Q for Re rho>1/2.                  (124.1)
+
+At s=1 both have a simple pole. Parent §93 proves the equivalence
+of (124.1) to PRD, namely liminf_j log(1+M_{N_j})/N_j=0 for the
+normalized polynomial maximum of (89.2) on a prescribed sequence.
+In particular its proof first cancels the common divisor point by
+point. Then the on-line Hadamard bound (93.4) and the uniform
+comparison (93.3) recover the common maximum M_N=O(N log(2N)).
+This order of proof avoids interchanging a fieldwise limit with a
+growing maximum. Conversely (124.1) for every K gives each relative
+exclusion by taking the order difference at H and T.
+
+124.4 The polynomial statistic referred to in (124.1)
+
+For clarity the normalization of the parent is reproduced here.
+F_N consists of monic irreducible integer polynomials of positive
+degree at most N and coefficients of absolute value at most N.
+Write D_f=|disc f|, equal to 1 in degree one, W_f=deg(f)(1+log D_f)
+and r_f(p) for the number of distinct roots modulo p. Define
+
+  X_n=floor(exp(4(n-1))),
+  L_k(x)=sum_{j=0}^k (-1)^j binom(k+1,j+1) x^j/j!,
+  D_n(f)=-5 sum_{p<=X_n} (r_f(p)-1)(log p)p^(-3)L_{n-1}(5 log p).
+
+For m=floor(sqrt(log N)), let u_{N,j} be the coefficients of
+((1+z)/2)^(m^2) ((1+i z)/2)^m. The earlier normalization is
+
+  M_N=max_{f in F_N} |sum_{j=0}^{m^2+m} u_{N,j}D_{N+j}(f)|/W_f.
+
+These symbols are local to this paragraph. In particular this M_N
+differs from the window multiplier in (114.1). PRD is the zero lower
+exponential rate of this maximum as specified in §124.3. The parent
+proof is needed for the equivalence to the all-field common divisor.
+
+124.5 Exact scope of the conclusion
+
+  WX-RP01  iff  PRD.
+  PRD and the principal Riemann line law  iff  ALL_FIELD_DEDEKIND_RH.
+
+The last line uses reflection for every completed Dedekind zeta function
+and the inclusion K=Q. Relative exclusion alone allows a common divisor.
+It does not control that principal divisor. For one step T to H, a base
+field line law and the gamma presentation are still needed by the
+project's relative_field theorem.
+
+For the URH use of (90.1), keep A : Completions, a model S with its
+PrimeCayleyContinuationInputs and Encoding, the selected Hecke-to-Grand
+cover, WX03.OtherZeros for the selected finite-Hecke family, and one
+WX05.OrderCase per motive. With these hypotheses the field test K can
+be obtained from the principal line input and WX-RP01. The residual
+Grand test G of (90.1) is still required. The alternative direct
+field route does not construct the existing selected Dedekind-to-Hecke
+cover. The seven parent WX records are unchanged.
+
+
+125. RESOLVING THE NONABELIAN EXAMPLE OF PARENT §98.3
+==========================================================================
+BX-88   Exact extension, the form a^2+207b^2 and the pair inequality
+Depends on BX-75, BX-80, the elementary ideal norm identities and B1.
+
+Let f=x^3-x-1, F its splitting field, E=Q(sqrt(-23)) and
+T=E(sqrt(-3)). Here Q used as a field denotes the rationals. The
+polynomial has no rational root and discriminant -23. Its splitting
+group is S_3 with quadratic field E. The only possible finite
+ramification in F is above 23. Tame inertia there is cyclic and
+has nontrivial sign, so it is generated by a transposition. It
+meets A_3 trivially. Thus F/E is unramified cyclic of degree 3.
+
+125.1 Remove the uncertainty about additional characters
+
+The reduced positive definite forms of discriminant -23 are
+[1,1,6], [2,1,3], [2,-1,3]. Indeed for [a,b,c] reduced one has
+|b|<=a<=c and a<=sqrt(23/3)<3, with the usual sign convention
+on the boundary. Direct enumeration gives this list. Thus h(E)=3
+and F is its Hilbert class field. The other quadratic subfields of T
+have discriminants -3 and 69. The former has class number one.
+For discriminant 69, Minkowski's bound is sqrt(69)/2<4.2.
+The prime 2 is inert, so the sole ideal of norm four is principal.
+The prime 3 ramifies and its prime ideal class has order dividing
+two. These cover norms at most four, proving that the ordinary class
+number of Q(sqrt(69)) has trivial 3-part.
+
+For the three quadratic subfields K_i let N_i and j_i be the norm
+and extension maps on class groups. In additive notation j_i N_i is
+1+sigma_i where sigma_i fixes K_i. The sum of the three maps equals
+2 id plus the full Galois norm extended from Q, which is trivial on
+classes. Hence the combined norm map is injective on the 3-primary
+part. Extension from E is injective there as well, because N_E j_E
+is multiplication by 2. Thus Cl(T)[3^infinity] is cyclic of order 3.
+
+It follows that |Cl(T)/Cl(T)^3|=3. Since [T:E]=2, the base change
+FT/T is unramified of degree 3. Reciprocity now proves
+
+                         H_{T,3}=FT.                              (125.1)
+
+This proves the reverse inclusion left undecided in parent §98.3.
+It does not equate the absolute prime row of F/E with that of FT/T.
+
+125.2 Exact local coefficients
+
+For p>23 the extension T/Q is biquadratic and p splits completely
+in T precisely when p=1 mod 3 and (p/23)=1. Here (p/23) is the
+Legendre symbol, equal to (-23/p) by quadratic reciprocity.
+Since FT/Q is Galois of degree 12, its absolute degree-one prime
+count is 12 on complete splitting and zero otherwise. A prime
+splitting in T also splits in FT exactly when its primes in E are
+principal, since F is the Hilbert class field of E.
+
+The norm of x+y(1+sqrt(-23))/2 is x^2+xy+6y^2. If this is an odd
+prime then y is even, since odd y makes x(x+y)+6y^2 even. Complete
+the square with a=x+y/2 and b=y/2 to obtain a^2+23b^2. Reduction
+modulo 3 gives a^2-b^2=1 mod 3 for p=1 mod 3, forcing 3|b.
+Conversely a prime p>23 of the form a^2+207k^2 is 1 mod 3 and
+is a principal split prime of E. Therefore, for p>23,
+
+  P = primes represented by a^2+207b^2 with integers a,b,
+  A = primes p=1 mod 3 with (p/23)=1,
+  Nclass = A minus P,
+
+  c(p)=12 1_P(p)-4 1_A(p)
+      = 8 on P, -4 on Nclass, zero otherwise.                     (125.2)
+
+The indicator counts each represented prime once. The true field
+coefficients apply at the initial primes. Every block with N>=32
+avoids them. As checks, 211=2^2+207 belongs to P, while 31 belongs
+to A and cannot be represented, hence has coefficient -4.
+
+The identity also separates the relative and absolute tests.
+With w=w_{n^4}, write P_w, A_w and Pi_w for weighted prime counts
+in P, A and all primes. The relative test (120.2) reads
+4 A_w <= 12 P_w + n^6 eventually. The test Pi_w<=12 P_w+n^6
+uses the larger quotient zeta_{FT}/zeta_Q. The latter adds the
+three nontrivial quadratic factors of T. Under right exclusion for
+those factors the two tests are equivalent via their zero criteria.
+There is no termwise replacement of 4 A_w by Pi_w.
+
+125.3 Mixed versus same-class pairs
+
+Let W_PP,W_NN,W_PN denote sums of K_m over unordered distinct pairs
+of the indicated types, with each mixed pair counted once. Then
+
+  C_m = 64 W_PP + 16 W_NN - 32 W_PN,
+  C_m<=0   iff   2 W_PN >= 4 W_PP + W_NN.                        (125.3)
+
+The respective densities of P and Nclass are 1/12 and 1/4-1/12=1/6.
+Therefore d_chi=64/12+16/6=8. Under (Z) the exact predictions are
+
+  C_m -> -4 log 2,
+  2 W_PN - 4 W_PP - W_NN -> (log 2)/4.                            (125.4)
+
+Set A(t)=#P in (t,rt] and B(t)=#Nclass in (t,rt] just in this
+paragraph. At each t the unordered pair sum in that interval is
+
+  64 binom(A,2)+16 binom(B,2)-32AB
+       =8((2A-B)^2-4A-B).
+
+Integrating against dt/(delta t^2) shows that the exact outstanding
+inequality for this pair is
+
+  integral_N^(N^2) (2A(t)-B(t))^2 dt/t^2
+       <= integral_N^(N^2) (4A(t)+B(t)) dt/t^2                     (125.5)
+
+for arbitrarily large m. It is an instance of WX-RP01. Its truth
+for this one field would not prove the assertion for all fields.
+
+
+126. TWO FOUR-VARIABLE REPRESENTATIONS OF THE EXAMPLE
+==========================================================================
+BX-89   Harmonic extraction and the equal-norm identity
+Depends on BX-88 and elementary lattice and ideal counts.
+
+126.1 Angular harmonic
+
+Define Q4=a^2+c^2+207(b^2+d^2) and H4(u,v)=u^4-6u^2v^2+v^4.
+The two second derivatives of H4 are 12u^2-12v^2 and its negative.
+Thus H4(b,d) is harmonic on R^4 and remains so after common scaling
+of both of these coordinates. For the arithmetic sample only, set
+(b*,d*)=(b,d)/gcd(|b|,|d|) when (b,d) is nonzero and form
+
+  L(p)=(1/16) sum_{Q4=p, (b,d) nonzero} H4(b*,d*).                (126.1)
+
+For p>23, p=1 mod 3, the first pair (a,c) cannot vanish, and it
+cannot be a diagonal pair. Indeed 2a^2=1 mod 3 has no solution.
+Independent sign changes and permutations give orbits of size 4
+for axes and diagonals, size 8 otherwise. The summand is invariant.
+After division by 16, an orbit with a generic pair contributes an
+even integer. A primitive diagonal in the second pair contributes
+H4(1,1)=-4, also even. Only the two-axis type can be odd, and its
+primitive value is 1. Each positive representation by x^2+207y^2
+produces one such orbit.
+
+There is at most one positive representation. Indeed for two of them
+the ratios x_i/y_i are square roots of -207 modulo p. Thus either
+p divides x_1 y_2-x_2 y_1 or p divides x_1 y_2+x_2 y_1. Both
+expressions have absolute value <=p/sqrt(207)<p by Cauchy–Schwarz
+applied to the scaled coordinate vectors. The positive sum cannot
+vanish. A vanishing difference forces proportional vectors of equal
+norm, hence the same positive pair. It follows that
+
+  L(p) is an integer and L(p) mod 2 = 1_P(p).                      (126.2)
+
+The primitive normalization is an arithmetic operation applied after
+evaluation. It has no claimed continuous harmonic extension. Also,
+ordinary additive theta multiplication counts decompositions of a
+sum. It cannot be substituted for an equal-norm coefficient product
+without another argument.
+
+126.2 Equal-norm coefficients
+
+Write r_i(n) for the number of ordered signed representations by
+
+  Q0=x^2+xy+6y^2,   Q1=2x^2+xy+3y^2,   Q2=u^2+uv+v^2.
+
+Put a(n)=(r_0(n)-r_1(n))/2 and b(n)=r_2(n)/6 in this subsection.
+These r_i are form counts, distinct from the ideal count in (111.1).
+The norm-form ideal correspondence for fundamental discriminant -23
+divides representation counts by its two units. In a class character
+of order three the two nonprincipal coefficients are complex cube
+roots with sum -1, and the conjugate classes have the same counts
+by conjugation. This proves that a(n) is the ideal character sum of
+norm n and is multiplicative. The six units in the Eisenstein
+integers likewise give b(n)=sum_{d|n} chi_{-3}(d). At p>23,
+
+  a(p)=2 on principal split primes of E, -1 on nonprincipal split
+  primes of E, 0 on inert primes,
+  b(p)=1+chi_{-3}(p),
+  c(p)=2a(p)b(p)=(r_0(p)-r_1(p))r_2(p)/6.                         (126.3)
+
+The values agree with (125.2), including the factor four on the
+fully split base row. This finite argument suffices without any
+modular-form identity. For comparison, the classical weight-one
+series with coefficients a(n) is eta(tau)eta(23 tau). One check
+uses the binary theta modularity theorem and the eta-quotient
+criterion. Both sides have weight one on Gamma_0(23) with character
+chi_{-23}. The eta exponents give both congruence sums equal to 24
+and positive cusp orders. The index is 24, so the Sturm bound is 2.
+The constant terms vanish and the coefficients at 1 and 2 are 1
+and -1 on both sides. The modular identity is auxiliary.
+
+For squarefree m with all factors >256, multiplicativity gives
+
+  d_2(m)=mu(m) 2^omega(m) (2^omega(m)-2) a(m)b(m).
+
+Here the suppressed initial primes are already outside the cutoff.
+The arithmetic row is a signed difference of counts of pairs of
+representations of the SAME m, with a squarefree weight. Neither a
+generic magnitude bound on the theta coefficients nor the parity
+identity establishes cancellation of this signed count.
+
+
+127. WHY THE EARLIER SIXTH-ORDER INTEGER ROW ALSO WORKS
+==========================================================================
+BX-90   Spline reconstruction, rounding and signed radial transfer
+Depends on BX-75, BX-82, BX-83 and the elementary quadrature argument below.
+This optional section preserves the longer derivation. §§111–117 and
+§§119–122 can be read independently of it.
+
+127.1 Definitions and the powers 6, 12, 13 and 15
+
+Let lambda(p)=exp(2 sqrt(log p)), t(x)=lambda(x^12) for x>1.
+Write W for the sixfold convolution of 1_[0,1] on the real line,
+
+  W(u)=sum_{j=0}^6 (-1)^j binom(6,j) (u-j)_+^5 / 120.
+
+Thus W>=0, W is C^4, its support is [0,6], and its sixth derivative
+is a finite signed atomic measure. For m>=2 use
+
+  B_m^*=sum_{p>=11} c(p) W(t(m)-lambda(p)),
+  I_m=sum_{p>=11} c(p) floor(m^6 W(t(m)-lambda(p))).
+  I_1=0,  d_m=[-I_m]_+,  D(M)=sum_{m<=M}d_m.
+
+All terms are finite since p<=m^12. Omitting primes below 11 changes
+P(s) by an entire function. Rounding gives
+|I_m-m^6 B_m^*|<=C pi(m^12)=O_Q(m^12/log m).
+No floor is taken on the signed coefficient.
+
+We will derive two sufficient tests
+
+  D(M)<=C_e M^(13+e) for every e>0,                               (127.1)
+  sum_{n<=N} [-H(n)]_+ <=C_e N^(15+e) for every e>0,               (127.2)
+
+with H from (119.6) for this row. The first implies the second by
+[-H(n)]_+<=nD(n). Both allow any fixed constants depending on the pair
+and the exponent. The simpler D(M)<=M^13 eventually is also sufficient.
+An O(M^13) estimate by itself does not specify the constant one.
+
+127.2 Exact deconvolution
+
+For y>=lambda(11) put L(y)=(log y)^2/4, Phi_s(y)=exp(-sL(y)) and
+
+  K_s(y)=s^(-6) sum_{j>=0} binom(j+5,5) Phi_s^(6)(y+j).
+
+This K_s is separate from the Mellin multiplier K_4 and the Gram
+kernel K_m. Derivatives here are in y. For Re s>0, Phi_s and each
+fixed derivative decay faster than every power, locally uniformly in
+s. Six integrations over [0,1] replace the sixth derivative by the
+sixth forward difference. If T f(y)=f(y+1), the forward difference
+is (T-1)^6=(1-T)^6. The coefficients binom(j+5,5) are those of
+(1-T)^(-6). Absolutely convergent telescoping therefore gives
+
+  integral_0^6 W(u) K_s(y+u) du = s^(-6) exp(-sL(y)).               (127.3)
+
+At y=lambda(p), the exponential is p^(-s). For fixed r>=0,
+
+  |K_s^(r)(y)| <= C y^(-r) (1+log y)^(6+r) exp(-Re(s)L(y))         (127.4)
+
+for large y and s in a compact subset of Re s>0, enlarging the
+constant if necessary. Indeed Phi_s^(l)(u) is bounded by the
+exponential times C u^(-l)(1+log u)^l. Split j<y and the dyadic
+ranges y+j comparable to 2^k y. The polynomial coefficient and
+summation length cost O((2^k y)^6). The exponential ratio is at
+most exp(-c k log y), absorbing the remaining logarithmic factors.
+
+127.3 Quadrature with the knots retained
+
+For each prime put
+  g_{p,s}(x)=t'(x) W(t(x)-lambda(p)) K_s(t(x)).
+Extend by zero outside its support in x>1. Its integral is
+p^(-s)/s^6 by (127.3). The support satisfies x=p^(1/12+o(1)),
+has length <=p^(1/12+o(1)), and t^(j)(x)=O_j(x^(-j+o(1))) for
+j>=1. These follow from x=exp((log t)^2/48) and direct
+differentiation of t. In fact x/p^(1/12) tends uniformly to 1
+on this support. The same compact sets in s are used throughout.
+
+Between the seven knots the sixth derivative of g_{p,s} is
+O(p^(-Re s) x^(-7+o(1))). In each term the factor t' accounts
+for one differentiation, the other six supply six inverse powers
+of x by the chain rule, and (127.4) bounds all K derivatives.
+The atomic contribution at each knot is the jump of the fifth
+derivative. Its size is O(p^(-Re s) x^(-6+o(1))) because the only
+discontinuity comes from W^(5) multiplied by (t')^6 K_s. Thus
+
+  ||D^6 g_{p,s}||_TV <= p^(-Re s - 1/2 + o(1)) times C.            (127.5)
+
+For a compactly supported C^4 function with fifth derivative of
+bounded variation, the quadrature error between the sum at integers
+and the integral is bounded by a constant times ||D^6 g||_TV.
+For example integrate D^6 g against the bounded periodic Bernoulli
+polynomial of order six divided by 6!, whose sixth distributional
+derivative is the constant 1 minus the integer Dirac comb. One can
+first convolve g with an approximate identity and pass to the limit.
+The atomic terms in (127.5) are essential to this bound.
+
+Consequently the sum over p of the quadrature errors is locally
+uniformly convergent and holomorphic on Re s>1/2. Initially on
+Re s>1 interchange the two absolute sums, using the same support
+and derivative bounds with a small exponent loss. With
+
+  F_s(x)=x^(-6) t'(x) K_s(t(x))
+
+the rounding error multiplied by F_s(m) is bounded on compact
+subsets by C m^(5-12 Re s+o(1)), which is summable on Re s>1/2.
+We obtain, initially on Re s>1,
+
+  sum_{m>=2} I_m F_s(m) = s^(-6) P(s) + H_0(s),                  (127.6)
+
+where H_0 is holomorphic on Re s>1/2. A finite change in initial
+terms only changes H_0 there.
+
+127.4 Positivity of the second-difference transform
+
+For 1<=j<=8,
+  (-1)^(j-1)L^(j)(y)=(j-1)! (log y-H_{j-1})/(2 y^j),
+where H_j is a harmonic number and H_0=0 in this formula only.
+At y>=lambda(11) these factors are positive since
+2 sqrt(log 11)>H_7. Expanding (-d/dy)^k exp(-sL(y)) by the product
+and chain rules gives exp(-sL(y)) times a polynomial in s with
+nonnegative coefficients and degree <=k for k<=8. Equivalently,
+each term is a positive combinatorial multiple of products of the
+displayed signed derivatives times a power of s.
+
+For l=0,1,2 it follows that (-1)^l K_s^(l)(y)/s^2 is a Laplace
+transform of a positive measure in s. After the factor
+s^(-8), each power is s^(-j), j>=0. For j=0 the term is an atom at
+L(y), and for j>=1 it is a shifted density u^(j-1)/(j-1)! on u>=0.
+The nonnegative sum of the measures converges after exponential
+damping for each real s>0. The same argument for k=6 and division
+by s^6 proves positivity of K_s itself.
+
+Set w(x)=x^(-6)t'(x). For x sufficiently large,
+  t'>0, t''<0, w>0, w'<0, w''>0.
+Indeed x t'/t=sqrt(12)/sqrt(log x) tends to zero, x w'/w tends
+to -7, and x^2 w''/w tends to 56 by differentiating once more.
+Now
+
+  F_s''=w'' K_s+(2w't'+wt'')K_s'+w(t')^2 K_s''.
+
+Divide by s^2 to obtain a positive Laplace transform term by term.
+Integrating against [1-|u|]_+ on [-1,1] proves this for
+
+  G_n(s)=(F_s(n+1)-2F_s(n)+F_s(n-1))/s^2.
+
+Furthermore G_n(s)=O(n^(-9-12 Re s+o(1))) locally uniformly, by
+(127.4). Finitely many small n can be placed in a holomorphic
+boundary term. The dependence of F_s on s is why mere positivity
+for real s would have been insufficient here.
+
+127.5 Transferring the signed deficit
+
+By (119.6) and linear interpolation of H between consecutive integers,
+
+  sum_{n<=N}[-A_I(n)]_+
+   <= (1/2) sum_{2^k<=N} (2^(k+1)-1) 2^k
+              sum_{j<=ceil(N/2^k)}[-H(j)]_+.
+
+Indeed a triangular interpolation coefficient at each integer has
+total mass at most 2^k over a mesh of width 2^(-k), and the negative
+part is convex. Under (127.2) the right side is O_e(N^(15+e))
+by a geometric series. Since the centered second difference of A_I
+is I_n, two discrete summations by parts in an initial far-right
+half-plane give
+
+  sum_{n large} A_I(n) G_n(s) = s^(-8)P(s)+H_1(s).                (127.7)
+
+The finite boundary terms and H_0/s^2 are holomorphic on Re s>1/2.
+There is no terminal term at infinity on the initial line by the
+polynomial growth of the row and (127.4). On a compact set of
+Re s>1/2 choose e<12 inf Re s-6. Each dyadic block of the negative
+part costs O(N^(15+e-9-12 inf Re s+o(1))), a summable geometric
+bound. Hence the negative part gives a holomorphic transform there.
+The remaining positive measure has the Landau property of §120.
+At a real zero s^(-8)P(s) diverges negatively, and at a nonreal
+zero it has a logarithmic branch. This proves (Z) from (127.2).
+
+Under (Z), the bound in parent (107.5) and partial summation imply
+sum_{p<=x} c(p)=O_Q(sqrt x (1+log x)^3). The translated profile W
+has bounded total variation independently of its center. Abel
+summation therefore gives B_m^*=O_Q(m^6 (1+log m)^3), whence
+D(M)=O_Q(M^13 (1+log M)^3). This proves (127.1) for every e>0.
+This last estimate alone does not give the literal unit bound in
+the earlier discussion. That stronger necessity is not needed here.
+The direct test in §120 avoids this quadrature and the extra transforms.
+
+
+128. DIRECT INDEX OF SOURCE DECLARATIONS AND MISSING INTERFACES
+==========================================================================
+Static inspection of source at 88949d50ec78ffadef0d7940e7c666cceeea250d.
+This is an inventory of statements and hypotheses. An indexed statement
+has no implied change of verification status. The new BX identifiers
+refer to mathematical deductions in this text only.
+
+128.1 Project Lean declarations
+
+  L01  classIndex
+    The subgroup index in (111.1).
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHClassDeficit/Spine/Characters.lean#L55
+
+  L02  powerCount
+    The norm-p fiber inside the power subgroup.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHClassDeficit/Spine/Characters.lean#L65
+
+  L03  prime_character_sum
+    Finite duality for the nontrivial character sum. The identification with
+    the upper field still requires splitting.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHClassDeficit/Spine/Characters.lean#L171
+
+  L04  classContrast
+    Base-field real coefficient for the pair test.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRadialHeat/Spine/FieldRows.lean#L61
+
+  L05  classContrast_eq_characters
+    Connects (111.1) to the existing sum, taking the real part.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRadialHeat/Spine/FieldRows.lean#L64
+
+  L06  contrast_of_counts
+    Requires primeCount H p = classIndex T ell * powerCount T ell p at every
+    rational prime.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRadialHeat/Spine/FieldRows.lean#L69
+
+  L07  classContrast_of_coprime
+    Discharges the zero-row case. The finite list of ell for a fixed T
+    follows.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRadialHeat/Spine/FieldRows.lean#L75
+
+  L08  shell
+    Unit shell potential. With R=sqrt(j), multiplying by 4 pi^2 j gives
+    (1-j/x)_+ at x=r^2.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRadialHeat/Spine/Shell.lean#L29
+
+  L09  shell_harmonic
+    Harmonicity off the sphere. The signed chord still needs the finite
+    identity in §119.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRadialHeat/Spine/Shell.lean#L113
+
+  L10  shellSum_weak
+    Weak finite-shell relation used for comparison with (119.1).
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRadialHeat/Spine/Shell.lean#L164
+
+  L11  mellin
+    Polar.mellin matches the project prime-Cayley transform. It does not
+    assert (114.1).
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L199
+
+  L12  Polar.line
+    Requires a Polar object and WeightedLower on its own error. Parent §97.2
+    describes the quotient with empty pole list.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L222
+
+  L13  fieldError
+    Absolute field error, with the pole term removed. Take its difference
+    before the deficit.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHInfrastructure/Spine/Fields.lean#L74
+
+  L14  field_prime
+    Prime coefficient at a rational prime in the field error construction.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHInfrastructure/Spine/Fields.lean#L90
+
+  L15  product_iff
+    Given a RelativeCompletion D, entireness of Q and Euler-region agreement,
+    carries NoRight Q to NoRight D.value and back.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRadialHeat/Spine/Relative.lean#L81
+
+  L16  line_iff
+    Uses reflection of the same completed object to identify NoRight with its
+    line law.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRadialHeat/Spine/Relative.lean#L27
+
+  L17  relative_factors
+    Transfers NoRight to each entire factor of a product agreeing on Re s>1.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRadialHeat/Spine/Relative.lean#L52
+
+  L18  relative_field
+    Adds gamma data, nonnegative shifts, archimedean agreement and the base
+    field line law.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRadialHeat/Spine/Relative.lean#L67
+
+  L19  finite_right
+    Finite quotient value in the Euler region with the indicated gamma
+    hypotheses.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHClassDeficit/Spine/Transport.lean#L33
+
+  L20  class_line
+    This separate heat route consumes the count law, Inversion, divergent
+    sample parameters and SparseFloor.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRadialHeat/Spine/Routes.lean#L23
+
+  L21  class_tests_iff
+    Reduces the HEAT test family to prime divisors of the class number.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRadialHeat/Spine/Routes.lean#L40
+
+  L22  finite_heat_rate
+    Requires Contour and computes transformed heights. The rate in BX-79 is
+    for a different statistic.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRadialHeat/main.lean#L71
+
+  L23  finite_heat_line
+    Requires ContourBound and SparseFloor. Neither hypothesis is obtained
+    merely by naming the new sign.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRadialHeat/main.lean#L93
+
+  L24  selected
+    Requires field Coverage, GrandData and the general Hecke, finite-Hecke
+    and motivic sectors. This is the outer destination.
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHRadialHeat/main.lean#L59
+
+128.2 Earlier paper results and evidence pointers
+
+  Uniform zero detector for the polynomial family
+https://github.com/randogelist/attack-on-stokes/blob/2e4e72fce05c192196bd5fbc662a8f76dc43de66/DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L78
+
+  Definitions of the polynomial statistic M_N and the principal term
+https://github.com/randogelist/attack-on-stokes/blob/2e4e72fce05c192196bd5fbc662a8f76dc43de66/DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L191
+
+  The conditional URH application with its separate Grand test
+https://github.com/randogelist/attack-on-stokes/blob/2e4e72fce05c192196bd5fbc662a8f76dc43de66/DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L361
+
+  Fixed-field common-divisor condition and uniform recovery
+https://github.com/randogelist/attack-on-stokes/blob/2e4e72fce05c192196bd5fbc662a8f76dc43de66/DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L677
+
+  Cyclic relative divisors
+https://github.com/randogelist/attack-on-stokes/blob/2e4e72fce05c192196bd5fbc662a8f76dc43de66/DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L752
+
+  Unramified reduction and ideal classes
+https://github.com/randogelist/attack-on-stokes/blob/2e4e72fce05c192196bd5fbc662a8f76dc43de66/DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L874
+
+  Fourth-power deficit, discrete weighted test and W18
+https://github.com/randogelist/attack-on-stokes/blob/2e4e72fce05c192196bd5fbc662a8f76dc43de66/DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L965
+
+  Original cubic example and the inclusion strengthened in (125.1)
+https://github.com/randogelist/attack-on-stokes/blob/2e4e72fce05c192196bd5fbc662a8f76dc43de66/DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1161
+
+  Historical source and worker references, including W18
+https://github.com/randogelist/attack-on-stokes/blob/2e4e72fce05c192196bd5fbc662a8f76dc43de66/DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1185
+
+  Finite-pole heat rate and phase selection
+https://github.com/randogelist/attack-on-stokes/blob/2e4e72fce05c192196bd5fbc662a8f76dc43de66/DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1469
+
+  Local logarithmic derivative and contour estimates
+https://github.com/randogelist/attack-on-stokes/blob/2e4e72fce05c192196bd5fbc662a8f76dc43de66/DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1646
+
+  Prior close-pair energy test
+https://github.com/randogelist/attack-on-stokes/blob/2e4e72fce05c192196bd5fbc662a8f76dc43de66/DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1942
+
+  Fixed-width Euler-log boundary analysis
+https://github.com/randogelist/attack-on-stokes/blob/2e4e72fce05c192196bd5fbc662a8f76dc43de66/DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L2023
+
+  Twist average and the selected direction
+https://github.com/randogelist/attack-on-stokes/blob/2e4e72fce05c192196bd5fbc662a8f76dc43de66/DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L2115
+
+  AHVRPNT and Montgomery interfaces and limitations
+https://github.com/randogelist/attack-on-stokes/blob/2e4e72fce05c192196bd5fbc662a8f76dc43de66/DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L2159
+
+128.3 What a formal continuation would have to prove
+
+First define the clipped rational K_m and the finite signed sum on
+the actual classContrast row. A finite proof can use sorted rational
+endpoints, avoiding measure theory for the identity E_m=D_m+2C_m.
+Then match it to the real integral used in the analysis. Keep the
+exact equality at both clipping endpoints under control.
+
+For the direct implication toward URH the minimum new analytic
+interface is an implication from beta>0 to eventual positivity of C_m.
+The upper rate in §116.1 and the sharp reverse limit in §115 can be
+formalized separately. To use L15 and L16 one would also supply the
+same field pair, RelativeCompletion, the entire finite factor and its
+Euler agreement. Additional analytic hypotheses used for this paper
+proof, such as the fixed Hecke growth bounds, must be proved or bound
+explicitly. A bare completion record need not contain them.
+
+An alternative attaches the prime-only estimate through FOURTH in
+§123 and L12 after matching the full relative row. Neither attachment
+can simply provide C_m as an argument to finite_heat_line. That
+declaration has different inputs. The project heat package and this
+new pair theorem have a common NoRight endpoint.
+
+A Montgomery or AHVR application would need an estimate for this
+particular c(p), this window length and this untwisted direction.
+The average in §109 and the positivity of a Gram kernel alone do not
+provide it. A useful sufficient interface, weaker in appearance than
+a sign, is a proof of E_m<=exp(o(log N)) along one unbounded sequence
+per pair. BX-79 would then exclude every right zero. Obtaining this
+bound independently is the very same arithmetic obligation.
+
+
+128.4 Exact assessment of the Montgomery and AHVR attachments
+
+  L25  normalizedPrimeError
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/Core.lean#L24
+    The profile error is (psi(x)-x) divided by sqrt(x) times
+    (log log log x)^2 on the asymptotic range.
+
+  L26  MontgomeryWX01ClosedInputs
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/AXWXReceiver.lean#L38
+    This bundle retains the two standing propositions, the WA04
+    envelope and both recurrence providers for that profile.
+
+  L27  MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/AXWXReceiver.lean#L95
+    The conclusion consumes its own hypotheses. It is not a bound
+    proved here for the class coefficient row.
+
+  L28  BoundaryPrimeEstimate
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeReconstruction.lean#L23
+    This estimate concerns the compact-height approximation of the
+    response for a rational Dirichlet character.
+
+  L29  zeroCountingMeasure_from_primePowers
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPNT.lean#L16
+    Takes ArithmeticHilbertVectorResolvent, a primitive Dirichlet
+    character and a compactly supported test. A count of degree-one
+    ideal classes has not been supplied as such a character.
+
+  L30  CofinalMeanSquareDominance
+https://github.com/randogelist/attack-on-stokes/blob/88949d50ec78ffadef0d7940e7c666cceeea250d/attack-on-zeta-odd/ZetaOddExceptionalPhase.lean#L226
+    This definition is a useful comparison of quantifiers. Its
+    selected numerator and residue mean square have different types
+    and different arithmetic from (111.2).
+
+A precise sufficient estimate for comparison with L25 is obtained by
+defining a new profile psi_c(x)=x+Theta_c(x), with
+Theta_c(x)=sum_{p<=x} c(p) log p. Suppose, for this very profile,
+
+  |Theta_c(x)| <= C_Q sqrt(x) (log x)^A  for all sufficiently large x
+
+for any fixed A>=0. For N<=t<=N^2 partial summation on (t,rt]
+bounds B_m(t) by C'_Q sqrt(t)(1+Y)^A. The endpoints have this bound
+after division by their logarithms. The remaining integral has
+integrand Theta_c(u)/(u log^2 u) over an interval of length <=t,
+which obeys the same bound. Consequently
+
+  E_m <= C''_Q (1+Y)^(2A+1)/delta = exp(o(Y)).
+
+Only an upper bound by a subexponential quantity is meant on the
+last line. BX-79 yields (Z). Thus an eventual two-sided envelope for
+psi_c would suffice. Neither exact extremal constant nor recurrence
+is required for that implication. The open task is to obtain a bound
+for this profile. A theorem about the ordinary principal profile
+cannot be substituted. In particular the field FT of §125 is
+nonabelian over Q, so parent §98 precludes the specific eventual
+first-coefficient match to a finite shifted rational-character list.
+
+For the comparison suggested by L30, define E_m(epsilon) by replacing
+c(p) by epsilon_p c(p) with independent signs. Its expectation is D_m.
+A bound E_m(1)<=A_m(1+D_m) on an unbounded subsequence with
+log(1+A_m)=o(Y) would suffice by BX-79. Conversely (Z) makes such
+a comparison true by §115. This rephrasing does not prove selection.
+
+129. FINITE CHECKS, REPRODUCTION AND FAILURE CASES
+==========================================================================
+
+129.1 A two-prime unit test
+
+Use N=4, r=3/2 and the row supported at 5,7 with c(5)=1,c(7)=-1.
+One obtains K(5,5)=1/10, K(7,7)=1/7 and K(5,7)=1/35.
+Thus D=17/70, C=-1/35 and E=13/70. The clip at N changes the
+diagonal at 5. Counting the mixed pair twice in C instead of once
+would give the wrong energy. Reversing the sign at 7 makes C positive
+and E=21/70, demonstrating the direction issue of §118.
+
+129.2 Four exact checks of the actual 207 row
+
+The following finite arithmetic was evaluated for this document.
+Use p>N>=32, the true local formula (125.2), and the scale specified
+in §111. Each sign was obtained by integer arithmetic. The decimals
+are truncated toward zero to eight places solely for display.
+
+   m       N     #P    #Nclass       D_m           C_m           E_m
+  ---   -----   ----   -------   -----------   -----------   -----------
+   5       32     16        38    3.31803234    0.36162989    4.04129212
+   6       64     60       128    4.40199347    0.04877824    4.49954995
+   7      128    214       456    5.15522836   -0.68387019    3.78748797
+   8      256    647      1322    5.07732036   -0.97510255    3.12711526
+
+Counts include active primes strictly between N and rN^2. The numbers
+of unordered pairs with positive weight, without their coefficient
+or kernel magnitudes, are a second check on support.
+
+   m       PP          NN          PN
+  ---   --------   ---------   ---------
+   5          51         224         211
+   6         569        2349        2382
+   7        7140       32518       30836
+   8       38087      160625      157404
+
+The counts alone do not decide (125.3). The weights are essential.
+Two early positive signs do not disprove (111.3). Two later negative
+signs do not establish it. The width changes at m=8.
+
+129.3 Reproducible exact arithmetic
+
+  1. Put d=2^floor(cuberoot(m)), so r=(d+1)/d. Sieve integers
+     strictly between N and rN^2. Keep the primes equal to 1 modulo
+     3 whose residues are in {x^2 mod 23 : 1<=x<=11}. Mark all
+     a^2+207b^2 in range with a,b positive by a Boolean indicator.
+     Assign +8 to marked retained primes, -4 to all other retained
+     primes. Zero terms can be omitted from both calculations.
+
+  2. Scale t by d+1. Make a sorted list of distinct endpoints
+     (d+1)N, (d+1)N^2 and the interior endpoints d p, (d+1)p
+     of all retained primes. Let L be the product of those positive
+     integer endpoints, or their least common multiple. Precompute
+     L/x at each endpoint x by exact division.
+
+  3. For each p<=q take l=max((d+1)N,d q),
+     u=min((d+1)N^2,(d+1)p). Skip l>=u. Add
+         c(p)c(q) d(d+1)(L/l-L/u)
+     to the diagonal accumulator if p=q, otherwise to the pair
+     accumulator. The resulting integers equal L D_m and L C_m.
+
+  4. Independently visit consecutive endpoints x<y from step 2.
+     Form b=sum c(p) over d p<=x<(d+1)p. Add
+         b^2 d(d+1)(L/x-L/y)
+     to the energy accumulator. This computes L E_m without using
+     the pair accumulator. At all four scales the exact integer
+     equality L E_m = L D_m + 2 L C_m held.
+
+Both evaluations use the same prime classification. They independently
+check the kernel expansion and the integral, rather than independently
+proving the class-field identification. These are arithmetic checks,
+with no Lean or CI execution.
+
+129.4 Further tests when implementing
+
+  • With q=rp the weight is zero. When q<rp a clipped interval may
+    still be empty. Test both clipping boundaries.
+  • Use an index-one class group quotient to test the identically
+    zero row. An assertion of strict negativity for all pairs fails.
+  • Distinguish the sign of the lower test (120.2) from the upper
+    test (122.2). A simple real zero produces opposite divergences.
+  • A double pole is not a double zero. D_J has poles, P has
+    logarithmic singularities and P' has simple poles.
+  • The sign must hold arbitrarily late for EACH pair. A proof for
+    one fixed field does not prove the universal quantifier.
+
+
+130. DEPENDENCY LEDGER AND STATUS
+==========================================================================
+
+This ledger counts one B-Tier target, the universal sign assertion.
+BX labels below are paper derivations relative to the named classical
+inputs. A theorem with an explicit hypothesis remains conditional on
+that hypothesis. The references in §128 identify existing interfaces,
+not verification of any new BX declaration.
+
+  ID      Section   Dependencies               Output
+  ------  -------   -------------------------  ----------------------------
+  BX-75   112       B1, finite duality          actual bounded Euler row
+  BX-76   113       75, B2                      Gram identity and diagonal
+  BX-77   114       75, B1, B3                  local and Fourier estimates
+  BX-78   115       76,77,(Z)                   E_m small, negative limit
+  BX-79   116       75,77                       exact zero-excess rate
+  BX-80   117       76,78,79                    sign equivalence
+  BX-81   118       76,80, parent 108–109       comparison and obstruction
+  BX-82   119       finite algebra, calculus    shell identity and sampling
+  BX-83   120       75,77,82,B3                 prime-only direct test
+  BX-84   121       75,77,82,83                 fixed composite filters
+  BX-85   122       75,77,82,83                 semiprimes and convolution
+  BX-86   123       80,83–85, parent 97         route equivalences
+  BX-87   124       80, parent 55–57,60–64     family to PRD and field law
+  BX-88   125       75,80,B1                    FT and the exact 207 row
+  BX-89   126       88, norm-form theory        harmonic and equal norms
+  BX-90   127       75,82,83, quadrature        earlier integer spline route
+
+Minimal sufficient chain
+
+  (111.3) at one pair + BX-76 + lower part of BX-79
+      => beta=0 => (Z) for that pair.
+  Apply to each required pair and use BX-87
+      => PRD.
+  Add the principal line input
+      => ALL_FIELD_DEDEKIND_RH.
+  Add the independent data and Grand test in parent (90.1)
+      => URH.
+
+For the converse to the arithmetic test, (Z) enters BX-78. Using
+that converse to supply the open sign would be circular. Neither
+the heat criterion, the local class examples, the finite comparisons,
+nor the old project declarations in this text bypass that step.
+
+ACTIVE WX REGISTER
+
+  WX-RP01   Universal signed close-pair estimate (111.3).
+  Status    OPEN.
+  Supply    An independent arithmetic proof for the actual class
+            coefficients, or a proof of the equivalent subpower
+            condition (117.1) that does not assume the conclusion.
+  Scope     The 207 mixed-pair inequality is one instance. The
+            semiprime test and the other alternatives are equivalent
+            formulations, not additional independent obligations.
+  Parent    URH retains all seven WX-I01 through WX-I07 records.
+            This text changes none of their evidence classifications.
+
+Remaining WX endpoints: 1
