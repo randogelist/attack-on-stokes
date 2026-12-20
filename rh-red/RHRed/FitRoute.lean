@@ -45,7 +45,15 @@ theorem eventual (P : Parameters) {k : ℕ} (H : ∀ D : Data P, Required D k)
           simp [remainder_eq, tops, card_placeClass_eq, field, HasLogBound.pos D', ne_of_gt]
     _ ≤ D'.logB ^ k * D'.budget / D'.m / D'.a / #D.thick + exp (-(1e6 * D.logX)) := by
       grw [star D' (H D'), w]
-    _ ≤ _ := D'.le_of_hasLogBound (by grind)
+    _ ≤ _ := D'.le_of_hasLogBound (by
+      have hc : 64 ≤ P.c := (Data.c_ge (P := P)).1
+      have sc := D.scale.1
+      have sx := D.scale.2.1
+      norm_num at sc sx
+      have hx : 0 < D.logX := by linarith only [hc, sc, sx]
+      have hp := mul_pos (show 0 < ε by linarith only [h.1]) hx
+      rw [← lt_sub_iff_add_lt, max_lt_iff]
+      constructor <;> norm_num [D'] <;> linarith only [hc, sc, sx, hp, pay])
 
 /-- The power can depend on the auxiliary prime. -/
 def LocalSupply : Prop :=
