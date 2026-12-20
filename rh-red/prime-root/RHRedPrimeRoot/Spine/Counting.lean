@@ -46,7 +46,7 @@ contribute at least log z to θ, and there are at most z below it. -/
 private theorem counting_split {u z : ℝ} (hu : 0 ≤ u) (hz : 1 ≤ z) :
     (Nat.primeCounting ⌊u⌋₊ : ℝ) * Real.log z ≤ Real.log 4 * u + z * Real.log z := by
   let S := Nat.primesLE ⌊u⌋₊
-  have hc : ((S.filter (fun p => (p : ℝ) ≤ z)).card : ℝ) ≤ z := by
+  have hc : ((S.filter (fun p : ℕ => (p : ℝ) ≤ z)).card : ℝ) ≤ z := by
     refine le_trans ?_ (Nat.floor_le (zero_le_one.trans hz))
     apply Nat.cast_le.mpr
     rw [show ⌊z⌋₊ = (Icc 1 ⌊z⌋₊).card by simp]
@@ -119,6 +119,6 @@ theorem predecessor_budget (A : ℕ) :
     _ ≤ ((q : ℝ) / 2) * (8 / 5 * (y / q)) :=
       mul_le_mul (totient_even_bound he) hweight
         (mul_nonneg (Nat.cast_nonneg _) hl.le) (by positivity)
-    _ = _ := by field_simp <;> ring
+    _ = _ := by field_simp; ring
 
 end RHRedPrimeRoot
