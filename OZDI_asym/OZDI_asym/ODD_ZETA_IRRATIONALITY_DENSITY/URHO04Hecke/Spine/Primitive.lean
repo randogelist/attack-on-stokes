@@ -21,9 +21,9 @@ open OverflowResidueRH
 theorem xi_zero : ∃ w : ℂ, entireRiemannXi w = 0 := by
   have hex : ∃ z : ℂ, EntireXiPullback z = 0 := by
     rcases entireXiPullbackCanonicalHadamardLogDerivativeDataUnconditional.support_nonempty with
-      hm | ⟨i⟩
+      hm | hi
     · exact ⟨0, entireXiPullbackOriginMultiplicity_ne_zero_iff.mp hm⟩
-    · exact ⟨_, entireXiPullbackZeroOccurrenceLoc_is_zero i⟩
+    · exact ⟨_, entireXiPullbackZeroOccurrenceLoc_is_zero (Classical.choice hi)⟩
   obtain ⟨z, hz⟩ := hex
   exact ⟨(1 / 2 : ℂ) + Complex.I * z, hz⟩
 
