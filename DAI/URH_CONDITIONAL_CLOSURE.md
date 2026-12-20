@@ -2,6 +2,8 @@
 
 The conclusion of [`selected_urh_of_odd_primes`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrimeClosure.lean) is the existing `TheEndOfRH.UNIVERSAL_RH TheEndOfRH.RHAxioms.selectedUniversal`. There is no premise asserting RH, Grand RH, Universal RH, Master, or OZDI. The hypotheses on coverage, reconstruction and prime estimates are substantial. In particular, the arithmetic comparison is **equivalent** to the remaining zero-line problem under the specified structural data. No proof of the comparison for all objects is supplied.
 
+The [joint grid and arithmetic applications](URH_JOINT_CLOSURE.md) combine the two covers with a single Grand arithmetic image. That guide lists the exact residual comparison, the fixed-statistic alternative, and the Leaner 1 evidence for this separate target.
+
 The [OZDI package](../OZDI_asym/lakefile.toml) now depends on the local `TheEndOfRH` package. This lets the proofs import the actual family and the Langlands assembly, including the Poisson–Lelong adapter and AHVRPNT family reconstruction. The [earlier mapping](URH_DIRICHLET_REDUCTION.md) describes the stage before these imports.
 
 | Lean entry point | When to use it |
