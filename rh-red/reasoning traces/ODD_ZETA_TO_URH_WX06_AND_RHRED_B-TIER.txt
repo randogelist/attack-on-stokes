@@ -1,0 +1,993 @@
+ODD ZETA, SELECTED UNIVERSAL RH AND THE FOUR-DIMENSIONAL RADIAL TEST
+====================================================================
+
+20 December 2026    B_TIER    Research record 1
+Repository          randogelist/attack-on-stokes
+Location            rh-red/reasoning traces/
+Source snapshot     5b3a6d84116506b8e7f163c04f74535430deff70
+URH register        DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, revision 13
+Experiment          rh-red, +RHRed.RadialCheck:leanArts, Worker 4
+
+0. Results and reading guide
+----------------------------
+
+The starting question was whether density and anchoring could decide
+irrationality at every fixed odd site. An exact omitted-sum test emerged.
+It distinguishes the arithmetic assertion from uniqueness of the analytic
+sequence. The odd samples then gave an independent application as a
+normalization for reciprocal L-function coefficients.
+
+The selected Universal RH question concerns all marked zeros of a fixed
+family. Compact Dirichlet GRH takes care of two tags. Conditional assembly
+reduces the rest to specific coverage, reflection and arithmetic data.
+There are still seven open records on the registered R_IMAGE route.
+Several individual implications and genuine special cases passed Lean.
+
+The WX-06 work isolates a one-sided estimate on averages of prime sums.
+The four-dimensional Green weight occurs there and also in the compact
+ordinary RH proof. Its two branches give a shorter Lean proof of an
+existing arithmetic identity. The comparison preserves the full closed
+ordinary RH statement. Sections 10 to 13 give the derivation and the
+measurements. The prime estimate itself remains in the proof.
+
+Read "checked" below as a Lean work pass at the indicated source pin.
+Arguments of a theorem remain obligations even if its printed axiom list
+contains only the three standard Lean axioms. A paper derivation is
+identified separately. Exact export counts measure serialized dependency
+records. They provide no independent kernel replay or certification.
+The project goal and the default RHRed target are unchanged.
+
+Source convention
+  DAI/ holds the research registers and task sheets.
+  OZ/ below abbreviates the existing source directory
+    OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
+  RH/ below abbreviates rh-red/RHRed/.
+  The URH Lean namespace used below is Secondgen.Admission.OddURH.
+  The original anchor results use Secondgen.Admission.Anchored.
+  W01 through W18 refer to jobs indexed by the URH register.
+
+1. Odd zeta at a fixed site
+----------------------------
+
+Write Z_j = zeta(2j+3) and x_j = Z_j - 1. The target fixes k first and
+requires Z_k outside Q. The case k=0 has the Apery anchor. A positive
+logarithmic density of useful indices can supply arbitrarily late
+auxiliaries. Even a density-one result permits a fixed exceptional site.
+A relation at one numerical site can also have coefficients depending on
+that site, whereas a single relation along an infinite sequence has fixed
+data. This difference in quantifiers determines the appropriate test.
+
+The two odd rows in OZ/AnchorRows.lean take the following form.
+For t in {1/2,1} put
+
+  b_j(t) = binom(2j+2,2k+1) t^(2j+2),
+  R_(1/2) = 3^(-2k-2),       R_1 = (1 + 2^(-2k-2))/2.
+  sum_{j>=0} b_j(t) x_j = R_t.
+
+The summands below k vanish. For n>k remove both k and n and put
+
+  T_t = sum_{j>k, j!=n} b_j(t) x_j,
+  r_t = b_n(t)/b_k(t),
+  U_t = 1+r_t + (R_t-T_t)/b_k(t).
+
+The two exact rows give U_t = Z_k + r_t Z_n. The slopes are rational,
+r_1 > 0 and r_(1/2) = 4^(k-n) r_1. The change of coordinates from
+(Z_k,Z_n) to (U_(1/2),U_1) has nonzero rational determinant. Thus
+
+  S(k,n) = independence over Q of 1, U_(1/2), U_1
+         iff independence over Q of 1, Z_k, Z_n.
+
+The linear algebra is finite after the convergent sums have been
+evaluated. It requires no assertion that a rational span is closed under
+limits. A single S(k,n) proves irrationality at k without CX_BR.
+
+CX_BR asserts infinite rational rank of the odd values. It gives escape
+from every fixed finite-dimensional rational subspace arbitrarily late.
+The schedule theorems yield a common increasing sigma and a cutoff L.
+For L<=i<j and k<sigma(i), irrationality at k is equivalent to S(k,sigma(i))
+or S(k,sigma(j)). Indeed 1 and the two auxiliaries are independent beyond
+the cutoff. If Z_k is irrational they cannot both lie in span_Q{1,Z_k}.
+The first independent rank witness at the specified k remains to be proved.
+
+A related use of logarithmic density tests an auxiliary and its square.
+When 1,Z_n,Z_n^2 are independent, at most one auxiliary can lie in the
+two-dimensional span. Under the precise projection and frequency inputs
+of fixed_iff_power_logLower_half_local, the criterion uses a lower
+logarithmic density of at least rho/2. Keep the hypotheses on the good
+set and on the projections. The local arithmetic supplier WX-KPB-01
+remains an input. An unconditional success estimate at the prescribed k
+would have to do more than supply good auxiliary sites.
+
+A separate route in DAI/OZDI_LOGARITHMIC_DENSITY_HOFFMAN.md records a
+restriction of an upstream algebraic-independence theorem to one site.
+The native 4.33 implication keeps independence explicit. The separate
+Upstream434 source has its own toolchain and verification status. This
+record uses neither that import nor a claim about positive derivative
+orders to discharge the internal arithmetic test.
+
+Sources
+  DAI/OZDI_ANCHOR_STRUCTURE.md, sections 1 and 2
+  OZ/OmittedAnchors.lean       omit_sum, recover_mix, outside_of_tailTest
+  OZ/UniversalAnchors.lean     common cutoff on the increasing schedule
+  OZ/PowerDensity.lean         fixed_iff_power_logLower_half_local
+  OZ/URHCommonOmission.lean    simultaneous omission on a finite prefix
+  secondgen/PreLean/Spine/Admission/PAHVRBRRank.lean
+
+2. Why iteration and uniqueness are useful but insufficient
+------------------------------------------------------------
+
+Iterated rows give geometric convergence while keeping the approximation
+errors in span_Q{1,x_k}. The trace construction can keep a relation while
+making a complex trace small. A rational return would also need membership
+in the required rational span. The theorem iterate_not_trace rules out
+identifying these errors with the proposed transverse trace eventually.
+Repeating the same approximation cannot supply that identification.
+
+At integer 2 the theorem infinite_local_atomTwo_rank gives a different
+test of a putative affine relation. The first coefficient is
+log(2)/(8*4^k), which cannot vanish. Under CX_BR the relation forces an
+infinite rational rank among responses, even locally. A finite upper
+bound for those responses on relations would be decisive. The rank
+explosion is a consequence of the putative relation. The incompatible
+upper bound is still a separate arithmetic statement.
+
+For any chosen k, rational_site_models permits positive sequences
+arbitrarily close to x in relative error with the same two odd row
+families, a rational translated coordinate at k, and transcendental
+translated coordinates elsewhere. Under CX_BR the construction can
+also retain infinite rational rank. Thus positivity, these rows and
+large rank alone cannot exclude the exception.
+
+There are two effective repairs of the uniqueness problem.
+
+  (a) Adding the even identities at all sufficiently late indices
+      restores rigidity. The altered models fail arbitrarily late rows.
+  (b) High-order half-scale odd rows plus bounded direct alternating
+      binomial differences determine all coordinates from zeta(5) on.
+      Decay recovers the remaining first coordinate as well.
+
+These conclusions identify the actual sequence. For each false proposed
+rational coordinate one can seek a finite inconsistent panel. A uniform
+argument excluding every rational candidate at the fixed site remains
+the essential arithmetic step. The analytic application below uses the
+actual samples without assuming their individual irrationality.
+
+Sources
+  OZ/AnchorIteration.lean, OneAtom.lean, AnchorFrontier.lean
+  OZ/TailRigidity.lean, URHTailSamples.lean, URHFiniteUniversal.lean
+  DAI/URH_HALF_ROW_UNIQUENESS.md
+  DAI/URH_ODD_ROW_RIGIDITY.md distinguishes its paper classification
+  from the checked obstruction and the estimates on actual samples.
+
+3. A different application of the odd samples
+----------------------------------------------
+
+Put Delta_k f = sum_{j=0}^k (-1)^j binom(k,j) f_j. For a primitive
+Dirichlet character chi, with the conductor-one case included, set
+
+  B_k = |Delta_k (j -> Z_j)|,
+  c_k = Delta_k (j -> 1/L(3+2j,chi)).
+
+The absolutely convergent expansions give
+
+  B_k = sum_{m>=1} m^(-3)(1-m^(-2))^k,
+  1/(6(k+1)) <= B_k <= 2/(k+1),
+  p_k(m) = m^(-3)(1-m^(-2))^k / B_k,
+  c_k/B_k = sum_{m>=1} p_k(m) mu(m) chi(m).
+
+The weights are nonnegative and total one. All twists share this
+distribution. Here mu is the Moebius function. The missing information
+is cancellation among the integer sites m. Independence at sample
+indices j gives no such quantitative cancellation estimate.
+
+Consider the two positive prefix energies
+
+  V(N) = sum_{k<N} (k+1)^(3/2) |c_k|^2,
+  W(N) = sum_{k<N} |c_k/B_k|^2 / sqrt(k+1).
+
+The bounds on B_k give W/36 <= V <= 4W termwise. The absolute-value
+argument gives V(N) <= 8 sqrt(N). The sufficient dyadic condition in
+primitive_grh_of_cancellation asks, for each chi and epsilon>0, for a
+constant C with W(2^n) <= C 2^(epsilon n) at every n. A sparse sampling
+result uses only M terms to estimate M^2 normalized terms with logarithmic
+error. Reconstruction after omissions changes the cost of obtaining
+the samples. It preserves the need for the stronger energy bound.
+
+The paper calculation in DAI/URH_ODD_SAMPLE_ENERGY.md explains the
+critical exponent. For step d even, starting odd integer a>=3, use
+1/L(a+dj,chi) and weight (k+1)^((2a-1)/d-1). If beta is the greater of
+1/2 and the supremum of nontrivial zero real parts, the proposed proof
+gives lim log(1+V(N))/log N = 2(beta-1/2)/d. At (a,d)=(3,2) this is
+beta-1/2. This paper statement is separate from the checked sufficient
+implications. The selected family also has non-Dirichlet components.
+
+Sources
+  DAI/URH_ODD_SAMPLE_BRIDGE.md, URH_SPARSE_ANCHORS.md
+  OZ/URHProfile.lean          probability_total, twisted_average, compare_terms
+  OZ/URHBaseline.lean         dirichlet_prefix, zeta_prefix
+  OZ/URHAnchors.lean, URHTailBridge.lean, URHCorrelation.lean
+
+4. Which theorem to use for Universal RH
+-----------------------------------------
+
+Fix the actual target throughout
+
+  U = TheEndOfRH.RHAxioms.selectedUniversal
+  TheEndOfRH.UNIVERSAL_RH U.
+
+It quantifies over U.Object and U.nontrivialZero with conclusion
+Re s = 1/2. The selected family is obtained from RHAX00_FAMILY_DATA
+by inserting the literal Dedekind carrier. The standing family data
+supply represented objects. Their required arithmetic identifications
+are additional obligations.
+
+The eight tags and their roles are as follows.
+
+  Original, Dirichlet      literal primitive characters, handled together
+  Represented Dedekind,
+    literal Dedekind       the same actual continuation family
+  General Hecke            represented strip functions
+  Finite Hecke             represented finite sector with its own factors
+  Grand                    selected automorphic marks
+  Motivic                  selected motivic marks
+
+Three routes were compared against this same target.
+
+  OZDI gives stable positive weights and sample reconstruction. To go
+  from them to a line law one needs cancellation and a correspondence
+  to the marked object. Arithmetic independence alone provides neither.
+
+  Compact GRH via New.grh and the project's primitive theorem applies
+  immediately to the original and Dirichlet tags. The degree-one field
+  consequence is genuine. Higher-degree Dedekind and other selected
+  objects require more information. This is the first theorem to apply
+  because it disposes of a whole identifiable part of the target.
+
+  AHVRPNT supplies analytic and arithmetic interfaces for the remaining
+  objects. Its character results retain the hypotheses of their own
+  signatures. One must identify the actual Euler coefficients, match
+  the regularized continuation, and give the requested error estimate.
+  A principal prime estimate alone cannot select Hecke labels or
+  identify the zeros of every field and every motive.
+
+In the original conditional assembly, the three downward providers
+give the following routes for a zero at the SAME complex point.
+
+  finite Hecke -> literal Dedekind -> general Hecke -> Grand
+
+A zero of the specified factor makes its containing finite product
+vanish. The product readout gives the literal Dedekind zero. The two
+covers then put that point into Grand. A line law passes back down
+these arrows. Restriction proves the converse, since the Grand and
+motivic tags are already summands. Thus, with the three providers,
+
+  selected_iff_grand_motivic
+  URH(U) iff Grand line law AND motivic line law.
+
+The two sectors need not coincide. No extra motivic-to-Grand map is
+silently assumed. This determines what the conditional spine must prove.
+
+Sources
+  DAI/URH_DIRICHLET_REDUCTION.md, URH_CONDITIONAL_CLOSURE.md
+  OZ/URHCompactGRH.lean, URHPrimeClosure.lean, URHBTier.lean
+  The_end_of_rh/UniversalRH/AxiomaticContext.lean
+  The_end_of_rh/UniversalRH/CanonicalFamily.lean
+
+5. First conditional spine and logarithmic comparison
+-------------------------------------------------------
+
+The first profile R_READOUT is retained for comparison. H-01 through
+H-03 supply the two covers and the containing product. H-04 and H-05
+give AxisReadout for each Grand and each motivic object. With these five
+fixed, H-06 and H-07 are the respective sparse comparison budgets.
+The theorem selected_iff_sparse_budgets identifies their conjunction
+with selected URH. The application selected_b_tier_root consumes all
+seven explicitly.
+
+Use fresh notation B_j for this section's growing anchor, R_j for the
+full reading and A_j for the arithmetic reading. For one object set
+
+  D_j = B_j (R_j - A_j),       E_j = B_j (D_j - 1).
+  M_n(E) = (1/log n) sum_{j=1}^n E_j/j,    n>=2.
+
+The following tests may be imposed separately on every object.
+
+  S   At arbitrarily large j, D_j <= 1.
+  R   For every epsilon>0, at arbitrarily large j, E_j <= epsilon.
+  M   At arbitrarily large n, M_n(E) <= 0.
+
+Under the stated providers and readouts, each test on both sectors is
+equivalent to selected URH. On the line the gap is zero, so E_j = -B_j.
+An off-line mark contributes a positive atom. Eventually D_j exceeds
+1 + eta/B_j for some fixed eta>0. Hence E_j is eventually at least eta.
+The harmonic sum divided by log n tends to one and the initial finite
+segment contributes O(1/log n). The logarithmic mean must eventually
+be positive. This reuses the mean from the density work at exactly
+the point where it preserves an eventual sign.
+
+A bound only by 1+o(1) on D_j can hide a positive multiple of 1/B_j.
+Keeping the second factor B_j prevents that loss. Indices may differ
+between objects. There is no common good subsequence requirement.
+The mean theorem transports a sign. Establishing the arithmetic side
+of that sign is the remaining work.
+
+An early simplification for the readouts compares the centered divisor
+kernel at B_j=5/2+2j with its first value. If the centered abscissa x
+is at most 1/2 then B_0-x>=2. The numerator grows by at most 1+j while
+the denominator grows, giving kernel_j <= (1+j) kernel_0. Thus one
+integrability estimate supplies all odd anchors with those support
+conditions. The divisor, support and exact readout still have to belong
+to the selected object.
+
+Sources
+  DAI/URH_CONDITIONAL_SPINE_B-TIER.txt, BX-01 through BX-05
+  DAI/URH_LOGARITHMIC_SPINE_B-TIER.txt
+  DAI/URH_WX_PREINDEX_B-TIER.txt and URH_WX_PREINDEX.json
+  OZ/URHWXFirst.lean, URHLogSpine.lean, URHWXEnergy.lean
+
+6. Seven contracts after preindexing
+-------------------------------------
+
+Revision 13 retains the early profile and counts R_IMAGE alone.
+Its direct receiving theorem selected_urh_of_images needs only two
+reflections plus two arithmetic images in addition to the three
+providers. A full axis readout can be stronger than what reflection
+requires. Changing the interface did not discharge a selected witness.
+Seven historical rows and seven active rows must never be added together.
+
+I01   General Hecke to Grand                         OPEN
+      Original WX-01. A selected general Hecke mark at s needs a
+      Grand mark at s. A matching completed value with a suitable
+      factorization suffices. The factor may vanish in the direction
+      that only transports zeros. Available constructions use a
+      PLSI adapter with gamma lifts, logarithmic images with lifts,
+      or sampled comparisons. The joint grid test fixes finite target
+      lists before increasing the common resolution. Scope.no_cover
+      explains the independence of this requirement for abstract data.
+      Needed here are the actual lifts or same-point comparisons.
+
+I02   Literal Dedekind to general Hecke               OPEN
+      Original WX-02. Analytic uniqueness and the residue give the
+      trivial-character sector of represented continuations. A singleton
+      handles a field with its corresponding representative. To use it
+      in the selected family, prove membership and equality. Euler
+      comparisons close to 2 with the specified connectedness, a joint
+      grid test, or a convolution matching ideal counts can supply the
+      cover. The alternative direct field estimate in section 9 gives
+      a line law while leaving this selected-label witness absent.
+
+I03   Finite-Hecke containing product                OPEN
+      Original WX-03. This was the first construction to try because
+      productOfEuler builds the product record from punctured
+      holomorphy and Euler factorization. A literal singleton suffices
+      when the values already agree. For other objects mixedProduct
+      uses CyclicAt or TraceAt. A complete Dirichlet level has the
+      cyclotomic factorization. Selected membership of the companions
+      and the remaining lists still matter. The weaker OtherZeros
+      route permits the field to depend on the point. It gives the
+      zero cover sufficient for some roots without producing the
+      stronger containing product.
+
+I04   Grand reflection                               OPEN
+      Replaces the full WX-04 readout requirement in this profile.
+      For a left mark s find a mark t of the same object with
+      Re t = 1-Re s. A functional equation and the two directed mark
+      identifications suffice. The imaginary coordinate is unrestricted
+      by ReflectLeft. The completion must match the selected marks.
+      Growth and clustering constructions can yield stronger readouts
+      when the extra TestMatch data are available.
+
+I05   Motivic reflection                             OPEN
+      The corresponding narrowing of WX-05. Grids or sampled matches
+      can give reflection. The shared approach uses one SignedOrders
+      witness per motive with an actual literal field, order identities
+      and detection. OrderCase admits right detection with reflection
+      or detection at all off-line marks. In the latter case the field
+      line law rules out off-line marks directly. The signed data have
+      to be supplied for each selected motive.
+
+I06   Grand arithmetic image                         OPEN
+      Successor to the WX-06 budget. Give a model S, an index set I,
+      right-mark transfer, PrimeCayleyContinuationInputs S, and bounds
+      for residualImage S I. A direct RightImage may change the point.
+      The of_range route uses a fixed encoding and same-point transfer.
+      Transfer alone does not provide continuation or coefficient growth.
+      This was the focus of the five passes in section 7.
+
+I07   Motivic arithmetic image                       OPEN
+      Successor to WX-07. One option supplies a second model, transfer,
+      continuation and estimates. In the shared route identify every
+      relevant right mark by a literal Dedekind mark. Pass through the
+      two covers and use the same Grand image. The detected field may
+      vary by point. The order-case construction can also give reflection.
+      This saves a separate motivic estimate when the order witnesses
+      and the Grand certificate are actually available.
+
+A subcase is closed when its precise conclusion follows from explicit
+data. A selected contract is closed only when its witnesses cover the
+entire required selected domain with all stated compatibilities.
+The construction of a receiver, a restriction to a subfamily, or a
+different sufficient route changes neither the witness nor the count.
+
+Sources
+  DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, sections 27, 31, 68 and 69
+  DAI/URH_WX_NATIVE.md, W01 through W18
+  OZ/URHWXProduct.lean, URHWXTrivial.lean, URHWXResidual.lean
+  OZ/URHWXImage.lean, URHWX06Image.lean, URHWXI06Grand.lean
+
+7. WX-06 through five PreLean passes
+-------------------------------------
+
+The order of the passes reflects the changing strength of the analytic
+data one needs to provide. Each pass has its own hypotheses. The five
+tests are alternatives, with implications only under the matching data.
+
+Pass 1    Energy on the actual residual image
+  Use c_k = finitePrimeLaguerre S d k for the object in question and
+  r_m = 1+1/(m+1). The theorem reciprocal_radii supplies cofinality.
+  For n>=2 form
+
+    Q(c,r,n) = (1/log n) sum_{j=1}^n (1/j) sum_{0<=k<j} |c_k/r^k|^2.
+
+  For every m choose C_m first. For every starting index there must
+  then exist a later n with Q(c,r_m,n) <= C_m. The constant may depend
+  on the object and m. For any fixed finite head of the inner sums,
+  its contribution to Q approaches that head as n grows. Nonnegativity
+  therefore bounds every head by the same C_m and yields summability.
+  Conversely the full sum bounds every inner sum, giving bounded means.
+
+  imageEstimate_iff_radiusBounds supplies the radius field. Equality
+  of the appropriate regularized germs, with the required tail control,
+  lets sparseEnergy_iff_of_germ transfer the test. GrandImage.no_right
+  then rules out right marks, and GrandImage.line adds reflection.
+  Worker 1 checked URHWX06Check at 94d15bd5d9.
+
+Pass 2    Replace the infinite test by finite windows
+  Fix a disk before choosing cutoffs. WindowTest permits at most one
+  qualifying root, counted with multiplicity, at arbitrarily late
+  cutoffs for each disk. An off-axis mark and its reflected partner
+  would force at least two by persistence in a suitable disk. The
+  finite window condition thus detects the forbidden pair.
+
+  line_iff_euler_windows, budget_iff_euler_windows and
+  energy_iff_euler_windows expose different completion, approximation,
+  readout and unit identifications. The single growing-cutoff limit
+  in the paper guide is a separate argument. The fixed-disk implication
+  was checked through URHWX06FiniteCheck at 46b0812e33.
+
+Pass 3    Two real readings of one error
+  Fix the model, continuation and index set. For each residual datum
+  use v_n = S.vonMangoldt(d,n), a main term M with M_0=M_1=0, and
+
+    E_N = sum_{2<=n<=N} v_n - M_N.
+
+  Both the analytic identity MellinMatch and the estimates must use
+  this same E. For y>=6 the two weights are
+
+    w_0(y) = 16 (y-sin y)^2 / y^6,
+    w_1(y) = 32 (y-sin y)((2+cos y)y-3 sin y) / y^7 = -w_0'(y).
+
+  On the tail let k_l(n)=sqrt(n)/w_l(log n), taking 1 before the tail.
+  With E_0(n),E_1(n) denoting the real and imaginary parts here, write
+
+    D_l(X) = sum_{n=1}^X n^(-a_X) (E_l(n)-E_l(n-1))/k_l(n),
+    D_+(X) = D_0(X)+D_1(X)/2,    D_-(X) = D_0(X)-D_1(X)/2.
+
+  Keep the prescribed width a_X fixed within each sum. Subpower
+  bounds on both readings, positivity, reciprocal variation and Abel
+  inversion give SquareRootError. EulerCenter and SampleCorrection
+  can build the analytic identity via mellinMatch_of_center.
+  ResidualProbes.estimate and GrandImage.of_probes connect to the
+  bound. A route through matched primitive characters retains sharp
+  reconstruction. URHWX06ProbeCheck passed at 46b0812e33.
+
+Pass 4    Use the even part and subtract the poles exactly
+  Set F#(w)=conj(F(conj w)). The zeros of F persist in F F#.
+  The product's logarithmic derivative involves the real sample
+  combination. This removes the independent imaginary-error estimate
+  for the energy conclusion. ResidualProbes.even_estimate and
+  GrandImage.of_even implement the transfer. PoleList keeps repeated
+  poles and their exact contribution to M. CharacterModel's single-cell
+  application still requires CellMatch and SharpReconstruction.
+  Worker 2 checked URHWX06PolarCheck through URHWXExtensionCheck
+  at 32785d4522.
+
+Pass 5    Use the negative part of the prefix
+  Define T_0=0 and, for N>=1,
+
+    T_N = (1/N) sum_{1<=n<N} Re E_n
+        = sum_{2<=j<N} (1-j/N) Re v_j - (1/N) sum_{0<=n<N} Re M_n.
+
+  Each j occurs in exactly N-j prefixes. Two sufficient tests are
+
+    Lower          for every epsilon>0, eventually
+                   T_N >= -C_epsilon N^(1/2+epsilon).
+
+    WeightedLower  for every epsilon>0,
+                   sum_{N>=2} max(-T_N,0) N^(-3/2-epsilon) < infinity.
+
+  Lower implies WeightedLower by using epsilon/2 in the first estimate
+  and summing the resulting power -1-epsilon/2. A sparse sequence of
+  good N alone does not give either condition. ResidualProbes.lower_estimate
+  and weighted_estimate need the matched identity. The constructors
+  GrandImage.of_lower and GrandImage.of_weighted retain the transfer.
+  selected_urh_of_prefix_data has additional family inputs.
+  Worker 2 checked URHWX06PrefixCheck at 32785d4522.
+
+Sources
+  DAI/URH_WX06_PRELEAN_PREFIX.txt and URH_WX06_PRELEAN.md
+  DAI/URH_WX06_PROBES_PRELEAN.md
+  DAI/URH_WX06_EVEN_PRELEAN.md
+  DAI/URH_WX06_PREFIX_PRELEAN.md
+  OZ/URHWX06Prefix.lean, URHWX06PrefixImage.lean
+  OZ/URHWX06ProbeCheck.lean, URHWX06PolarCheck.lean, URHWX06PrefixCheck.lean
+
+8. Why one sign is sufficient and what W18 added
+-------------------------------------------------
+
+This is a summary of the analytic argument for the prefix receiver.
+Use t=s+1, w=(t-4)/(t+1) and H(t)=(F F#)(w). The domain is Re t>3/2.
+At t=4 the value of H is nonzero. Near that center the homogeneous
+ODE either already holds frequently and hence analytically, or the
+Mellin identity forces summability at some real x with 3/2<x<4.
+This avoids inserting a hidden growth assumption on the main term.
+
+Put U_n=2(n+1)T_(n+1), p_n=max(U_n,0), q_n=max(-U_n,0) and
+
+  K_u(t) = sum_{n>=1} u_n (n^(-t)-(n+1)^(-t)).
+
+The negative-part condition gives sigma(q)<=5/2, where sigma denotes
+the absolute convergence abscissa. Initially sigma(p)<=x+1. Discrete
+Abel summation has one terminal term U_N N^(-t). It vanishes for
+Re t>x. The sampled equation becomes
+
+  H' = H (G - (t-1)K_p),
+
+where the correction G includes +(t-1)K_q and is analytic for Re t>3/2.
+The first difference in K gains one power. If sigma(p)=b+1>5/2, then
+3/2<b<4. A zero of H of order m at b would give, for H=(t-b)^m g,
+
+  0<m <= (x-b) Re(G(x)-g'(x)/g(x)) -> 0 as x decreases to b.
+
+Here x is real and the discarded term has the required sign because
+K_p(x)>=0. Thus H(b) is nonzero. Subtracting t n^(-t-1) from the kernel
+leaves a remainder bounded by |t||t+1| n^(-Re(t)-2). The equation then
+continues the Dirichlet series of p through its real abscissa, impossible
+by the local Landau argument for nonnegative coefficients. Consequently
+sigma(p)<=5/2. The analytic first-order equation and H(4) nonzero exclude
+zeros on the half-plane, giving the disk conclusion.
+
+The later selected realization W18 checks more of the construction.
+Polar.mellin obtains the identity from polar data. Polar.line consumes
+the one-sided bound. full_shared_poles tests all selected Grand objects.
+full_shared_residual uses the model and encoding to restrict the test.
+The main declaration selected_realization returns the two covers,
+Grand reflection, a Grand image, ideal rows and URH under compatible
+completions, lifts, polar factorizations, field comparisons, continuation,
+encoding, residual bounds, finite-Hecke OtherZeros and motivic OrderCase.
+
+The worker verified the implication at ee044b53d7. Of its 17 printed
+reports two used only standard axioms and 15 also used RHAX00_FAMILY_DATA.
+No W18 report listed sorryAx. The explicit supplier arguments survive.
+
+Revision 13, section 91, gives an important paper limitation. Even a
+zero-free abstract completion can fail WeightedLower. Its construction
+uses blocks of primes with vanishing moments and a negative prefix
+contribution. Thus the sufficient weighted estimate cannot be inferred
+from the abstract completion and pole hypotheses alone.
+
+Sources
+  DAI/URH_Selected_Realization.md
+  OZ/URHWX06AbelLimit.lean, URHWX06Split.lean, URHWX06Boundary.lean
+  OZ/URHSelectedRealization/main.lean
+  OZ/URHSelectedRealization/Spine/URHSelectedRealization.lean
+
+9. The current paper equivalences and the field alternative
+-----------------------------------------------------------
+
+Revision 13, sections 88 through 90, provides a different way to apply
+the model. For a holomorphic disk function F with F(0) nonzero take
+
+  t_n = [w^(n-1)] F'(w)/F(w),  n>=1.
+
+Allow errors |a_n-t_n| <= C_b b^n for every b>1. For N>=2 let
+m=floor(sqrt(log N)), d=m^2+m and define
+
+  ((1+z)/2)^(m^2) ((1+i z)/2)^m = sum_{j=0}^d u_(N,j) z^j,
+  B_N(a) = sum_{j=0}^d u_(N,j) a_(N+j).
+
+This B_N is a complex filter, distinct from the earlier scalar anchors.
+Its coefficient absolute sum is at most one, so subexponential errors
+stay subexponential over the short window. BX-55 gives on paper
+
+  lim log(1+|B_N(a)|)/N = -log R,
+
+where R is the smallest modulus of a disk zero, or 1 if none exists.
+The two weight factors distinguish tied leading contributions. A complex
+reading has two real components. No one-sided real criterion is implied.
+
+Test G. For every selected residual g use finitePrimeLaguerre S (e.encode g)
+at coefficient n-1. Require liminf log(1+|B_N(a_g)|)/N = 0 along the
+chosen increasing unbounded sequence of N. The successful subsequences
+and constants can depend on g.
+
+Test K. For a monic irreducible integer polynomial f let r_f(p) count
+distinct roots modulo the rational prime p. Write W_f=deg(f)(1+log|disc f|).
+Take X_n=floor(exp(4(n-1))) and L_j the generalized Laguerre polynomial
+of parameter one. Form
+
+  A_n = 1-(-3/2)^n
+          -5 sum_{p<=X_n} log(p) p^(-3) L_(n-1)(5 log p),
+  D_n(f) = -5 sum_{p<=X_n} (r_f(p)-1) log(p) p^(-3) L_(n-1)(5 log p).
+
+Take the maximum M_N of |B_N(D(f))|/W_f over degrees 1 through N and
+coefficient heights at most N. Set Y_N=max(|B_N(A)|,M_N). Require
+liminf log(1+Y_N)/N = 0 on the prescribed sequence. The principal line
+law lets one use M_N alone. The discrepancy r_f(p)-1 remains.
+
+With compatible Completions, PrimeCayleyContinuationInputs, Encoding,
+the selected Hecke-to-Grand cover, OtherZeros, a motivic OrderCase per
+motive and the stated classical field inputs, the paper equivalence is
+
+  URH(U) iff G and K.
+
+G excludes Grand right marks, reflection finishes Grand, and the cover
+passes its line law to Hecke. K supplies the literal fields directly.
+OtherZeros handles the remaining finite sector and the signed-order
+data detect the requisite motivic marks. Restriction gives the converse.
+This bypasses I02 for the conclusion. It constructs neither that selected
+cover nor IdealRows. With the W18 shared field, lift and associated
+structural inputs already provided, G alone is equivalent to URH on
+that route. Neither reduction supplies its required growth bound.
+
+Sources
+  DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, BX-55 through BX-59
+  DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt
+
+10. Four-dimensional Laplacian and the two normalizations
+----------------------------------------------------------
+
+Let a=r^2>0. For a smooth radial function of a the negative Euclidean
+Laplacian in four dimensions is
+
+  L4 F = -4a F'' - 8F' = -4(aF)'' = -(4/a)(a^2 F')'.
+
+Indeed radial differentiation gives F_rr=2F'+4aF'' and 3F_r/r=6F'.
+The factorization through aF is the feature needed below. There are
+several different sources for this operator.
+
+10.1  The smooth odd-zeta source
+
+The summand n^(-lambda)/(2n(4n^2+a)) is regular near a=0. Its coefficient
+at order k is (-1)^k n^(-lambda)/(2n(4n^2)^(k+1)). Since
+
+  L4(a^j) = -4j(j+1)a^(j-1),
+  L4^k(a^k) at zero = (-4)^k k!(k+1)!,
+
+multiplication by 8/(k!(k+1)!) after k applications at zero returns
+n^(-lambda-2k-3). Parameter derivatives insert powers of -log n. The
+sum starting at n=2 gives zeta^(m)(2k+3) minus the indicator of m=0.
+For the exponential e^(-au/4), the coefficient at k is (-u/4)^k/k!.
+Thus L4^k e^(-au/4) at zero is (k+1)! u^k. This removes one extra k!
+in the exponential line of the DAI source, section 37. The subsequent
+integral with the compensating normalization is consistent with this.
+This calculation generates coefficients. It supplies no prime sign law.
+
+10.2  The shell source
+
+For y>0 use the continuous piecewise harmonic function which is zero
+below y and has a positive unit jump in a^2 G'(a) there. It is
+
+  G_y(a) = max(1/y-1/a,0),       a G_y(a) = max(a-y,0)/y.
+
+On the upper branch the flux is one, on the lower branch it is zero.
+In distributions in the variable a this is -L4 G_y / 4 = delta_y/y.
+This normalization must be distinguished from probability surface
+measure in four Euclidean dimensions. The finite proof uses only the
+two real branches of the weight.
+
+10.3  A separate field application with signed prime weights
+
+The updated companion DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY.md,
+sections 7 to 10 at 7e3a3a61e57621788449eb8a44a200da50f3207a,
+develops another radial application on paper. Fix a prime ell and a
+totally imaginary field T containing the ell-th roots of unity. With
+A=Cl(T), h=|A/A^ell| and H the corresponding unramified class field,
+let r_T(p) count norm-p prime ideals and r_0(p) those with class in
+A^ell. Use
+
+  c(p) = h r_0(p) - r_T(p) = r_H(p)-r_T(p),
+  S(X) = sum_{p<X} (1-p/X)c(p) log p.
+
+Since 1-p/X = p G_p(X) for p<X, the triangular deficit again has the
+shell form. The two field pole terms cancel before taking the negative
+part. For h=1 the row vanishes. The general proposed fourth-power test
+asks for sum_{2<=m<=M} max(-S(m^4),0) = O_(T,ell,eta)(M^(3+eta))
+for every eta>0. The sign of c(p) is essential.
+
+The companion also places shells at squared radius 5 log p. With
+heat time 5/4 its dimension-four reading uses
+
+  K_t(y) = t exp(-t-y) sum_{q>=0} (ty)^q / (q!(q+1)!),
+  P(t) = sum_{j>=1, p prime, j log p<=16t}
+           (j/2^j) c(p) log(p) K_t(j log p)/sqrt(p).
+
+The proposed lower bound on min_{1<=k<=J_l} P(k N_l) must hold along
+infinitely many blocks for prescribed sequences N_l,J_l tending to
+infinity. Multiple readings address phase cancellation. The subsequent
+close-prime version asks for subexponential growth in Y of the positive
+part of
+
+  sum_{p<q<=exp Y} c(p)c(q)/sqrt(pq) max(1-log(q/p)/h_Y,0),
+  h_Y = exp(-sqrt Y),     Y=2^l.
+
+An average over twists does not bound the requested single residue.
+These are paper routes to arithmetic cancellation. Worker 4 measured
+only the finite prime-error replacement in section 12.
+
+Sources
+  DAI/RH_AHVR_GP_SQUARE_POLE_CLOSURE_B-TIER.txt, sections 29, 37, 48
+  DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt, BX-64 and BX-66..74
+
+11. Exact WX-06 prefix calibration on paper
+--------------------------------------------
+
+Take E_0=0 and put c_j=Re(E_j-E_(j-1)) for j>=1. These c_j are signed
+increments of the matched error. They depend on the chosen main term.
+Counting the N-j occurrences of each increment gives
+
+  T_N = sum_{1<=j<=N} j c_j G_j(N),
+  (N+1)T_(N+1) - 2N T_N + (N-1)T_(N-1) = c_N.
+
+The second equation follows by differencing N T_N twice. Its continuous
+counterpart is -L4 T / 4 = sum c_j delta_j. The factor j in the first
+formula exactly compensates the 1/j in the shell source. For Re s>0,
+
+  integral_j^infinity j G_j(a) a^(-s-1) da
+    = j^(-s)(1/s-1/(s+1)) = j^(-s)/(s(s+1)).
+
+This accounts for the two factors in a first integrated zero wave.
+The sampled Mellin identity for the actual model still has to be matched.
+
+11.1  A finite comparison for the unweighted potential
+
+For the SAME coefficients set P_c(a)=sum_{j>=1} c_j G_j(a).
+This is a finite sum at each positive a. Then
+
+  T_N = (2/N) sum_{1<=k<N} k (P_c(N)-P_c(k)).                 (11.1)
+
+Indeed k P_c(k)=sum_{j<k} c_j(k-j)/j. In the expression
+(N-1)N P_c(N)-2 sum_{k<N} k P_c(k) the coefficient at j<N is
+
+  ((N-1)(N-j) - (N-j-1)(N-j))/j = N-j.
+
+Consequently any additive constant disappears. For N>1 the Lower test
+is exactly the following comparison for every epsilon>0, eventually,
+with the same constant C_epsilon.
+
+  P_c(N) >= 2 sum_{1<=k<N} k P_c(k)/(N(N-1))
+            - C_epsilon N^(1/2+epsilon)/(N-1).                (11.2)
+
+The current value may fall only a controlled distance below its
+weighted past mean. Equivalently, if D_N is that mean minus P_c(N),
+then WeightedLower requires summability of
+(N-1) max(D_N,0) N^(-3/2-epsilon). This is a new presentation here
+of the finite identity. It makes the missing direction visible.
+An upper bound on a differently twisted potential cannot be inserted
+into the two opposite signs of (11.1).
+
+11.2  Principal specialization using an existing RHRed theorem
+
+At level one the main term in characterPoles_mainTerm counts the
+integers in [2,n]. Thus E_n=psi(n)-max(n-1,0) and c_1=0. For j>=2
+the increment is vonMangoldt(j)-1. With the primeSum of RH/PrimeBase,
+
+  primeSum(N) = sum_{0<=j<=N} (N-j) vonMangoldt(j),
+  T_N = primeSum(N)/N - (N-1)(N-2)/(2N).
+
+PrimeSquareLower gives some K>=0 with
+primeSum(n^2) >= n^4/2 - K n^3 for n>=1. Put n=floor(sqrt N).
+Monotonicity and N-n^2<=2 sqrt N give N^2-n^4<=4N sqrt N.
+Consequently
+
+  primeSum(N) >= N^2/2 - (K+2)N sqrt N,
+  T_N >= -(K+2)sqrt N + 3/2 - 1/N    for N>=1.
+
+This supplies Lower in the principal example given that square bound.
+The proof uses the estimate behind productLower_of_squares and keeps
+the two initial corrections exactly. It gives no general residual
+estimate, coefficient identification or sampled Mellin match. Using
+the full existing RHRed provider to prove this special case can also
+retain the original twist dependencies in a graph comparison.
+
+Sources
+  OZ/URHWX06CharacterSums.lean, URHWX06Prefix.lean
+  RH/PrimeBase.lean, PrimeShortcut.lean, Provider.lean, Wave.lean
+
+12. Embedding the radial weight upstream in RHRED
+--------------------------------------------------
+
+The graph comparison must charge the supplier of every premise.
+In the older comparison the implication from PrimeSquareLower needed
+15,309,676 compound nodes. Its closed supplier alone reached 144,960,286
+and the combined root reached 145,019,975. Shared dependencies explain
+why the sizes do not add. That supplier already exceeds the control
+at 140,382,834. Merely simplifying its downstream implication cannot
+beat that control while the entire supplier remains reachable.
+
+The measured control is RHRed.TransferDescent.bestRH. The fixed boundary
+in rh-red/RHCriterion.lean is RHInterchange.FixedPrimeBound. For a prime
+d congruent to 9239 modulo 18480 and each 0<epsilon<1/100, it gives
+the eventual upper estimate
+
+  primeError d 18480 x <= x^(8 epsilon - 1/2).
+
+For general nonzero M, lambdaClass d M nu is Lambda(nu)(1-chi_d(nu))
+in residue class 1 modulo M and zero outside that class. For A a
+natural number and 0<z<=A, the finite sum in primeError is
+
+  sum_{1<=nu<=A} lambdaClass(d,M,nu) max(A/nu-A/z,0)/A.
+
+The correction subtracts log(z)/phi(M) and Re(logDerivMean d M 1).
+Keep both terms. Set y=nu, c=lambdaClass(d,M,nu).
+
+  Inside  0<y<=z. Then A/z<=A/y. The positive part is the difference
+          itself. One division by A cancels the scale and gives
+          c/y - (c/y)y/z = c G_y(z).
+
+  Outside z<y<=A. Then A/y<=A/z and the summand vanishes.
+          At equality both branches give zero.
+
+This is why a short proof can use Finset.sum_subset and sum_congr.
+There is no need to import a PDE or a theory of radial measures.
+The Lean theorem RHRed.Radial.primeError_eq_sum has exactly the old
+type. At z=A=n^2 and M=18480 it also gives the finite square weight.
+The sign and the auxiliary twist in the arithmetic estimate are intact.
+
+Implementation
+  RH/Radial.lean          proves the two branches and the finite equality.
+  RH/RadialCheck.lean     substitutes the theorem before folding.
+  RH/TransferDescent.lean supplies the paired control and folding method.
+
+RadialCheck locates the unique old input by exact statement in the
+pre-fold graph. It was RHRed.Proofs.143 in this build. A fresh declaration
+checks the replacement against the old type. The check rebuilds consumers,
+locks the analytic graph, folds the modified arithmetic, and repeats the
+control step removing the thickness transfer. It verifies that the old
+prime-error inputs and the former control are absent from the candidate
+and that the expected criterion and new bound are present.
+
+The final application uses RHRed.LargeDescent.criterion. Its conclusion
+is checked against the baseline type. A dependency guard rejects named
+earlier RH roots. The original source and the default target are preserved.
+The comparison covers one pinned pair. It does not rank every parallel
+RHRed experiment.
+
+13. Native comparison and export accounting
+--------------------------------------------
+
+Source    5b3a6d84116506b8e7f163c04f74535430deff70
+Worker    leaner-e-04
+Request   rh-red-radial-e04-5b3a6d841165-r2
+Job       50579579240 / 156069565748
+Target    +RHRed.RadialCheck:leanArts
+Result    exit 0, build completed successfully, 9529 jobs
+Control   RHRed.TransferDescent.bestRH
+Radial    RHRed.RadialCheck.radialRH
+Type      _root_.RiemannHypothesis for both, no theorem arguments
+Axioms    propext, Classical.choice, Quot.sound for both
+
+The earlier checkout failures occurred before Lean started. The successful
+request used a scoped read-only checkout for this worker, target and
+source. The scheduler was restored and its previous contents verified.
+No additional privilege is needed by either Lean theorem.
+
+Measure                              Control        Radial       Saved
+----------------------------------------------------------------------
+Reachable declarations               202,517       202,517           0
+Arithmetic compound nodes        140,240,766   140,237,810       2,956
+Extra beyond arithmetic              142,068       142,068           0
+Complete compound nodes          140,382,834   140,379,878       2,956
+Estimated ERC at 0.62             87,037,357    87,035,524       1,833
+
+Before folding, the arithmetic replacement saved 3,110 nodes. The new
+plan considered 9,622 theorems, embedded 3,791 proofs and rebuilt 1,096.
+It allowed 749 polymorphic merges and skipped 4,031 changes of levels.
+Refolding can change the grouping. The complete comparison charges this
+effect to the experiment. It retained 116,000,741 shared compound nodes,
+removed 24,382,093 and added 24,379,137. The net 2,956-node reduction
+is about 0.00211 percent. The analytic contribution is unchanged.
+
+Exact procedure
+  Use Lean 4.33.0 and lean4export 3.1.0, format 3.1.0. Import the same
+  compiled module RHRed.RadialCheck and select exactly one theorem after
+  -- for each export. Keep the library search path and options identical.
+  Count the complete uncompressed stream, including the metadata header,
+  names, levels, expressions and declaration records. Resolve the name
+  indices. Require the final theorem record to have the requested name
+  and references to its type and proof. Read gzip through the end.
+  A grouped inductive record may contain multiple declaration entries.
+  RHRed's dependency traversal and this entry count are different
+  measurements. Compressed bytes are a storage statistic.
+
+Initial measurement
+  Control ERC verified                     93,817,709
+  Control declaration entries                 204,086
+  Compressed control bytes                995,294,066
+
+  The radial stream is still awaiting complete readback at this
+  revision. The structural reduction is measured. The exact ERC
+  difference remains undetermined until both records are verified.
+
+14. How to reuse the results
+------------------------------
+
+For pointwise odd-zeta irrationality choose a fixed k and one genuinely
+independent omission, prove the finite response-rank bound on relations,
+or prove finite exclusion for every rational candidate. Another count of
+auxiliary sites alone leaves the fixed-site quantifier untouched.
+
+For the original selected URH root provide all three downward witnesses
+and the two readouts, then use the exact sparse or signed logarithmic
+budgets. For R_IMAGE supply both reflections and choose actual arithmetic
+images. When using the shared route, construct motivic order cases rather
+than assuming a motivic conclusion follows from Grand.
+
+For WX-I06 choose one actual residual datum, keep the same coefficients,
+centering and continuation throughout, and establish the matched identity.
+For the prefix route (11.2) is an exact signed comparison one can try to
+prove using that datum. A proof for every required residual datum, with
+transfer and continuation, fills the arithmetic estimate in the image.
+The principal estimate only settles the specialization stated in section 11.2.
+The Laguerre route instead requires G with its separate realization data.
+
+For RHRed the useful comparison is an upstream replacement that removes
+a sizable dependency of the closed arithmetic proof. Apply the same
+statement and axiom checks to the candidate. A short proof that calls
+an expensive existing provider must include that provider in its count.
+Measure both exact streams before ranking small changes by ERC.
+
+15. Evidence and navigation
+-----------------------------
+
+The revision-13 register and DAI/URH_WX_NATIVE.md index 22 historical
+jobs with 820 printed reports for 606 distinct qualified names. Reprints
+and repeated imports account for the difference. These counts describe
+the indexed jobs and exclude the separate RHRed test. The seven task
+sheets for the initial profile are in DAI/URH_WX_TASKS/. The current
+contracts and further reductions are in the parent register, especially
+sections 31, 68, 83 and 88 to 92. Read them at the source pin in the header.
+
+Repository source and native evidence (private)
+
+  Source comparison
+  https://github.com/randogelist/attack-on-stokes/commit/5b3a6d84116506b8e7f163c04f74535430deff70
+
+  Original anchors and finite exclusion, Worker 1
+  https://github.com/randogelist/test/actions/runs/50521174772
+  https://github.com/randogelist/test/actions/runs/50530739295
+
+  WX-06 energy and combined PreLean checks, Worker 1
+  https://github.com/randogelist/test/actions/runs/50552109644/job/155983367291
+  https://github.com/randogelist/test/actions/runs/50562018634/job/156014584542
+
+  Extension including the even and prefix routes, Worker 2
+  https://github.com/randogelist/test/actions/runs/50569700233/job/156038601804
+
+  W18 selected realization, Worker 3
+  https://github.com/randogelist/test/actions/runs/50572568457/job/156047706666
+
+  Earlier prime-square comparison and TransferDescent control
+  https://github.com/randogelist/test/actions/runs/50577162418/job/156062087889
+  https://github.com/randogelist/test/actions/runs/50577955752/job/156064537443
+
+  Paired radial comparison, Worker 4
+  https://github.com/randogelist/test/actions/runs/50579579240/job/156069565748
+
+  Restoration of the scoped scheduler change
+  https://github.com/randogelist/test/commit/ca2356611327e556d25ab57642014d72979a1399
+
+  Counting convention
+  randogelist/workflows-paradise, LEANEXPORT_ERC.txt, version 1.0
+
+Remaining selected WX endpoints    7
