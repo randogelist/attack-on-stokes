@@ -4,7 +4,8 @@
 the logarithmic derivative route have [revision-specific receipts](URH_WX_NATIVE.md).
 The [finite coefficient tests](#finite-coefficient-tests-for-wx-01-and-wx-02)
 passed the joint check at `ea608b24f7`. The [BX-15 grid tests](#grid-tests-for-wx-01)
-passed the joint check at `a776f38708`.
+passed the joint check at `a776f38708`. The new [Euler comparisons](#comparing-euler-logarithms-at-primes)
+are uncompiled pre-Lean source.
 The [task](URH_WX_TASKS/WX-01_Hecke_to_Grand.txt) and
 [revision 5, §31](https://github.com/randogelist/attack-on-stokes/blob/6e0f87d96d5f6ff36fbdad0942490c03128d2d21/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4806-L4820)
 require the same type. Write `F` for
@@ -30,6 +31,9 @@ of this argument.
 | `selected_finite_cover G S` | The shared adapter and chosen lifts with finite coefficient tests at arbitrarily large indices. |
 | `selected_grid_cover G h` | A shared adapter and the fixed finite lists of (34.2) for each object and box. |
 | `selected_approx_cover G h` | The same test with certified errors in both source and target readings. |
+| `selected_cofinal_euler_cover h` | Euler comparisons at arbitrarily large exponent cutoffs. |
+| `selected_euler_cover G h` | Euler comparisons, optionally stopping at primes and squares with exact source reflection on the left third. |
+| `selected_residual_euler_cover G prim other` | Degree-one targets for primitive translates and Euler comparisons for the remaining objects. |
 
 ## From a selected object to a witness
 
@@ -116,6 +120,105 @@ same $\rho$.
 `selected_root` passes the result as `h1` to
 [`selected_b_tier_root`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHBTier.lean#L52-L62),
 retaining `h2` through `h7`.
+
+## Comparing Euler logarithms at primes
+
+**Uncompiled pre-Lean.** Import
+[`OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXHeckeEulerCheck`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeEulerCheck.lean)
+for these six modules. The comparison uses coefficients of the
+**logarithm** of a standard value. In particular, the coefficient at
+$p^2$ includes a factor of $1/2$ in degree one.
+
+### What the arithmetic comparison must supply
+
+An [EulerBranch](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeEuler.lean)
+has a standard value $U$ and a coefficient sequence $a$ with
+$U(s)=\exp(\sum_n a(n)n^{-s})$ absolutely convergent for $\Re s>1$,
+as in [WX03.EulerLog](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Trace.lean).
+It is analytic on the strip and at $1+it$ for all sufficiently large $t$.
+The latter condition lets a finite list share one regular boundary point.
+The identity principle only uses that point and the strip.
+
+For one Hecke value remove the allowed finite Euler factors. Multiply the
+resulting standard value by an auxiliary branch, taking `EulerBranch.unit`
+when the multiplier is absent. Call the product $U$. Let $V$ be a finite
+product of standard values with actual Grand labels. A strip zero of each
+factor must imply that label's mark at the same point. `GrandEulerList.ofAdapter`
+can obtain this from a centered completion identity. Write $a,b$ for the
+two sums of logarithmic coefficients.
+
+For $d\ge 1$, [PrimeMatch](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckePrimeTail.lean)
+requires the following three properties.
+
+1. $a-b$ is supported on prime powers.
+2. At every sufficiently large prime $p$, the two sequences agree at
+   $p^m$ for $1\le m<d$.
+3. At **all** primes the differences at $p^m$ for $m\ge d$ have a
+   common absolute bound $C$.
+
+For $\sigma=\Re s>1/d$, the low exceptional powers contribute a finite
+sum. For the other terms, writing $m=d+j$ gives
+
+$$
+|(a-b)(p^{d+j})|\,p^{-(d+j)\sigma}
+\le C p^{-d\sigma}(2^{-\sigma})^j.
+$$
+
+Both sums on the right converge. `PrimeMatch.analytic` therefore gives a
+holomorphic difference series $R(s)$ on that half-plane. The bound is
+sharp for these coefficient hypotheses alone. In
+[PrimeScope.sharp](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckePrimeScope.lean)
+the difference is 1 on $p^d$ and zero elsewhere. The absolute series at
+$1/d$ is the divergent sum of reciprocal primes.
+
+`EulerBranch.compare` continues $U=V\exp R$ through the common boundary
+point to $1/d<\Re s<1$. A Hecke zero forces $U=0$ and hence $V=0$ there,
+even if the auxiliary factor vanishes too. `EulerLift.transfer` returns
+one vanishing Grand factor at that very point.
+
+### How to cover the full strip
+
+[URHWXHeckeEulerCases](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeEulerCases.lean)
+allows either choice for each object.
+
+* **Increasing cutoffs.** For arbitrarily large $d$ give an `EulerLift`.
+  The lists and exceptional primes can change with $d$. For a given
+  zero choose $d>1/\Re s$. `selected_cofinal_euler_cover` needs no
+  reflection when this works for all objects.
+* **Primes and squares.** `PrimeMatch.of_primes_squares` takes $d=3$.
+  For each zero with $\Re s\le1/3$, require a Hecke zero at
+  $1-\overline{s}$, possibly on a different object. Its real part is at
+  least $2/3$, so the second comparison terminates there. The Grand
+  adapter reflects the mark back to $s$. An arbitrary witness with only
+  the reflected real part would lose the required ordinate.
+
+### The translated character sector
+
+[URHWXHeckeEulerTwist](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeEulerTwist.lean)
+uses [WX03.Label](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Labels.lean)
+at the original modulus. For $L(s+it,\chi)$ its logarithmic coefficients are
+
+$$
+a(p^m)=\frac{1}{m}\left(\frac{\chi(p)}{p^{it}}\right)^m.
+$$
+
+`LinearEuler` requires this power law in terms of $a(p)$, support on
+prime powers and absolute bound 1 at positive indices. If both sides
+have these properties, equality at all sufficiently large primes gives
+the comparison for every $d$. `PrimitiveEulerImages` still needs a
+selected Grand datum, a branch with these coefficients at good primes
+and a one-way mark implication for every primitive character and shift.
+The conductor reduction handles the other moduli.
+`selected_residual_euler_cover` needs the additional Euler comparisons
+only for objects satisfying `OutsideTwists`.
+
+At shift zero, `CharacterPlaces.diagonal` uses separate **Hecke** labels
+to supply [WX02.Tower.Diagonal](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindCyclotomic.lean).
+`selected_euler_dedekind_cover` also requires `ResidualBoxes`.
+`selected_euler_root` keeps the last five readout inputs explicit.
+`selected_euler_orders` uses the WX-03 individual-label record, a Grand
+image with its bounds and the WX-05 signed-order cases. None of these
+applications constructs the selected arithmetic data.
 
 ## Grid tests for WX-01
 

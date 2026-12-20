@@ -46,6 +46,12 @@ produce h1 given the Grand adapter and (34.2) on every box. The import
 target URHWXHeckeGridCheck includes the scope and joint tests. Worker 1
 checked all five modules via URHWXCheck at a776f38708. See
 DAI/URH_WX_NATIVE.md. The selected comparisons are open.
+
+Pre-Lean URHWXHeckeEulerCheck imports the six modules for comparison
+of Euler logarithms. WX01.selected_cofinal_euler_cover uses increasing
+exponent cutoffs. WX01.selected_euler_cover also accepts primes and
+squares with reflection. WX01.selected_residual_euler_cover separates
+the primitive translates. The new modules are uncompiled.
 https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX01_PRELEAN.md
 
 [ ] Start with an arbitrary L : F.hecke.Object. Identify the arithmetic
@@ -90,6 +96,17 @@ https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX01_PRELEAN.m
     With approximate values supply uniform O(1/n) error estimates for
     each object and box. WX01.selected_joint_iff uses one Hecke table
     for this test and WX-02. It still requires both comparisons.
+
+    Euler logarithm route (pre-Lean)
+    Match the logarithmic coefficients of a standard Hecke value
+    times an optional auxiliary factor with those of a finite product
+    of labelled Grand standards. Bound the difference at higher
+    powers. The comparison below exponent d at all sufficiently large
+    primes reaches Re ρ > 1/d. At d = 3 supply an exact reflected
+    Hecke zero for Re ρ ≤ 1/3 and use G to return from 1 - conj ρ.
+    For two degree-one systems the good-prime matches alone propagate
+    to every exponent. The actual Grand labels and their strip zero
+    implications remain required.
 
 [ ] Check that the proof covers all selected general Hecke objects.
     Publish the witness at the original ρ, with any coordinate shift
