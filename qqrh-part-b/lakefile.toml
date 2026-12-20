@@ -19,4 +19,23 @@ name = "CX_this"
 
 [[lean_lib]]
 name = "QQRH_PartB"
-roots = ["QQRH_PartB.main"]
+roots = ["QQRH_PartB"]
+[[lean_lib]]
+name = "QQRHMassXi"
+srcDir = "../LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0"
+roots = ["AWPIRH.XiCore", "AWPIRH.ThetaEntire"]
+
+[[lean_lib]]
+name = "QQRHMassGeometry"
+srcDir = "../LeanCutout/CompilePackets/RemoteQQRH/sources"
+roots = ["AngularMaster.ZeroGeometry"]
+
+[[lean_lib]]
+name = "QQRHMassHeight"
+srcDir = "../LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5"
+roots = [
+  "RiemannHypothesis.ComplexAnalysis.MellinGrowth",
+  "RiemannHypothesis.Xi.ThetaKernelMellinGrowth",
+  "AngularMaster.ThetaKernelExplicitBound",
+  "AngularMaster.ZeroFreeSeed",
+]

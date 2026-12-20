@@ -1,0 +1,54 @@
+import QQRH_PartB.Spine.Enclosure
+
+namespace QQRHPrimeRootArithmetic.PartB.Enclosure
+noncomputable section
+
+open Filter Topology
+
+variable {f : ℕ → Option Bounds} {x : ℝ} {s : ℕ}
+
+theorem Tracks.succeeds (h : Tracks f x) (hs : 0 < s) : Enclosure.succeeds s f := by
+  obtain ⟨a, ha, hlo, hhi⟩ := h.converges
+  have he : ∀ᶠ l in atTop, ((a l).hi : ℝ) - ((a l).lo : ℝ) < 1 / (s : ℝ) :=
+    (hhi.sub hlo).eventually (gt_mem_nhds (by rw [sub_self]; positivity))
+  obtain ⟨j, hj⟩ := eventually_atTop.1 (ha.and he)
+  obtain ⟨hf, hw⟩ := hj (2 ^ j) (Nat.lt_two_pow_self.le)
+  have hwq : (a (2 ^ j)).hi - (a (2 ^ j)).lo ≤ 1 / (s : ℚ) := by
+    exact_mod_cast hw.le
+  exact ⟨j, by simp [trial, hf, hwq]⟩
+
+private theorem floor_error (a : Bounds) (ha : Encloses a x)
+    (hs : 0 < s) (hw : a.hi - a.lo ≤ 1 / (s : ℚ)) :
+    |(⌊(s : ℚ) * (a.lo + a.hi) / 2 + 1 / 2⌋ : ℝ) - (s : ℝ) * x| ≤ 1 := by
+  let r : ℚ := (s : ℚ) * (a.lo + a.hi) / 2 + 1 / 2
+  have h₁ : (⌊r⌋ : ℝ) ≤ (r : ℝ) := by exact_mod_cast Int.floor_le r
+  have h₂ : (r : ℝ) < (⌊r⌋ : ℝ) + 1 := by exact_mod_cast Int.lt_floor_add_one r
+  have hr : (r : ℝ) = (s : ℝ) * ((a.lo : ℝ) + (a.hi : ℝ)) / 2 + 1 / 2 := by
+    unfold r
+    push_cast <;> rfl
+  have hs' : 0 < (s : ℝ) := by exact_mod_cast hs
+  have hw' : (a.hi : ℝ) - (a.lo : ℝ) ≤ 1 / (s : ℝ) := by exact_mod_cast hw
+  have hw'' := (le_div_iff₀ hs').mp hw'
+  have hl := mul_le_mul_of_nonneg_left ha.1 hs'.le
+  have hu := mul_le_mul_of_nonneg_left ha.2 hs'.le
+  change |(⌊r⌋ : ℝ) - (s : ℝ) * x| ≤ 1
+  rw [hr] at h₁ h₂
+  exact abs_le.mpr ⟨by linarith, by linarith⟩
+
+theorem Tracks.accurate (h : Tracks f x) (hs : 0 < s) :
+    QQRHPrimeRootArithmetic.PartB.accurate s f x := by
+  have hok := h.succeeds hs
+  refine ⟨hok, ?_⟩
+  obtain ⟨j, hj, _⟩ := rounded_first s f hok
+  cases hef : f (2 ^ j) with
+  | none => simp [trial, hef] at hj
+  | some a =>
+    by_cases hw : a.hi - a.lo ≤ 1 / (s : ℚ)
+    · have heq : ⌊(s : ℚ) * (a.lo + a.hi) / 2 + 1 / 2⌋ = rounded s f := by
+        simpa [trial, hef, hw] using hj
+      rw [← heq]
+      exact floor_error a (h.sound _ (by positivity) _ hef) hs hw
+    · simp [trial, hef, hw] at hj
+
+end
+end QQRHPrimeRootArithmetic.PartB.Enclosure
