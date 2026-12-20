@@ -275,6 +275,38 @@ private def finishBatch (env : Environment) (batch : Array Name) (cache : RHRed.
     | _ => throwError "Unchecked packed theorem {n}"
   return graph
 
+/-- Keep de Bruijn indices and binder annotations. Strip the binder names
+of internal theorem types just as compact does for their proof terms. -/
+private partial def anonymizeType (e : Expr) : StateM (Std.HashMap Expr Expr) Expr := do
+  match e with
+  | .const .. | .bvar .. | .sort .. | .lit .. | .fvar .. | .mvar .. => return e
+  | _ =>
+    if let some r := (← get)[e]? then return r
+    let v ← e.traverseChildren anonymizeType
+    let r := match v with
+      | .forallE _ t b bi => Expr.forallE `_ t b bi
+      | .lam _ t b bi => Expr.lam `_ t b bi
+      | .letE _ t a b nd => Expr.letE `_ t a b nd
+      | _ => v
+    modify fun cache => cache.insert e r
+    return r
+
+/-- Rename formal universes by position on the final declaration. The
+substitution is simultaneous in both type and value. Callers still supply
+exactly the same universe arguments in the same order. No proof is unfolded.
+Using Lean's default sequence lets common subexpressions coincide even when
+their original source files used different universe names. -/
+private def canonicalPart (th : TheoremVal) : TheoremVal :=
+  let type := (anonymizeType th.type).run' {}
+  let params := (List.range th.levelParams.length).map fun i => Name.str .anonymous s!"u_{i+1}"
+  if params == th.levelParams then { th with type }
+  else
+    let us := params.map Level.param
+    { th with
+      levelParams := params
+      type := type.instantiateLevelParams th.levelParams us
+      value := th.value.instantiateLevelParams th.levelParams us }
+
 private def build (env : Environment) (items : Array Item) (root dest : Name)
     (cache : RHRed.Graph) : CoreM RHRed.Graph := do
   let mut names : Rewrite.Renames := {}
@@ -287,6 +319,7 @@ private def build (env : Environment) (items : Array Item) (root dest : Name)
   let mut shortened := 0
   let mut processed := 0
   let mut copied : Nat := 0
+  let mut renamedLevels : Nat := 0
   let mut graph := cache
   let mut pending : Array Name := #[]
   let mut pendingEnv := env
@@ -344,11 +377,16 @@ private def build (env : Environment) (items : Array Item) (root dest : Name)
       continue
     if n != root && type == th.type && value.equal th.value then continue
     let fresh := if n == root then dest else Name.num `RHRedPrimeRoot.Part names.size
+    let tPart := (← IO.monoMsNow)
+    let output : TheoremVal := { th with name := fresh, type, value, all := [fresh] }
+    let output := if n == root then output else canonicalPart output
+    if output.levelParams != th.levelParams then renamedLevels := renamedLevels + 1
+    prepareMs := prepareMs + ((← IO.monoMsNow) - tPart)
     -- Only schedule the actual kernel checks asynchronously. Preparing the
     -- next proof uses the immutable input environment and the same renames.
     let t₁ ← IO.monoMsNow
     withOptions (Elab.async.set · true) do
-      addDecl (.thmDecl { th with name := fresh, type, value, all := [fresh] })
+      addDecl (.thmDecl output)
     batch := batch.push fresh
     if batch.size >= 8 || n == root then
       -- Up to two batches can be in flight. Inspect the first while the
@@ -366,6 +404,7 @@ private def build (env : Environment) (items : Array Item) (root dest : Name)
   logInfo m!"PrimeRoot pipeline prepareMs={prepareMs} submitAndWaitMs={submitMs}"
   unless names[root]? == some dest do throwError "Missing packed proof"
   logInfo m!"PrimeRoot reused {shared} earlier proofs at identical types and universe parameters"
+  logInfo m!"PrimeRoot normalized universe parameters of {renamedLevels} packed groups"
   logInfo m!"PrimeRoot beta/zeta shortened {shortened} proofs by {saved} local nodes"
   logInfo m!"PrimeRoot embedded {embedded.size} proofs and redirected {names.size - copied} theorems and {copied} definitions"
   return graph

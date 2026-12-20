@@ -7,12 +7,13 @@ import RHRedPrimeRoot.Line
 import RHRedPrimeRoot.Interlace
 import RHRedPrimeRoot.Arrow
 import RHRedPrimeRoot.GridFurther
+import RHRedPrimeRoot.GridBound
 import RHRedPrimeRoot.GridGap
 import RHRedPrimeRoot.Hilbert90
 import PrimeRootPacking
 
 /-! Keep the direct PrimeRoot application for a same-build control. The
-optimized proof retains the uniform prime-root window, changes ten local
+optimized proof retains the uniform prime-root window, changes eleven local
 lemmas, and folds the resulting analytic and arithmetic proofs together. -/
 
 namespace RHRedPrimeRoot
@@ -28,6 +29,7 @@ private def pack : Lean.CoreM Unit :=
       (``card_hom_lattice_eq_card_equivariant, ``RHRed.Projection.card_hom_lattice_eq_card_equivariant),
       (``_root_.index_stabilizer_line, ``RHRedPrimeRoot.lineIndex),
       (``groupCohomology.exists_div_of_norm_eq_one, ``RHRedPrimeRoot.cyclicHilbert90),
+      (``Data.abs_gridParam_le, ``Data.absByCentres),
       (``Data.hasGap_gridParam, ``Data.gapByOrder),
       (``Data.gridParam_interlace, ``Data.interlaceByCounts),
       (``Data.paramsCorrespond_first_arrow, ``Data.arrowBySymmetry),
