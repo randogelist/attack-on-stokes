@@ -4,7 +4,8 @@
 
 | Start here | What you can check |
 |---|---|
-| [Selected Universal RH](URH_WX_NATIVE.md) | Worker 1 build receipts, axiom reports and the hypotheses of the conditional reductions |
+| [URH checks](URH_WX_NATIVE.md) | Native build receipts, axiom reports and hypotheses of the conditional reductions |
+| [Polynomial root counts modulo primes](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY.md) · [B-Tier text](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt) | The Dedekind zeta line law as a finite prime estimate, the principal AHVRPNT input and the remaining arithmetic comparison |
 | [One-page argument](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6403-L6435) | Why the ordinary, Mangoldt and growth criteria detect the same obstruction |
 | [Finite nonvanishing test](PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER.txt#L6436-L6494) | An explicit error bound that can settle one polynomial at one stage |
 | [Density of shifted jets](OZDI_SHIFTED_JET_DENSITY_B-TIER.txt) | Cofinite avoidance for fixed families, growing batches and Zariski density along every infinite subsequence |
