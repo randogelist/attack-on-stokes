@@ -43,10 +43,10 @@ theorem chord_exact (d : Nat.Primes) {a x b : ℝ} (ha : 0 < a) (hax : a ≤ x)
   let r := b*(x-a)/(x*(b-a))
   have hl : 0 ≤ l := div_nonneg (mul_nonneg ha.le (sub_nonneg.mpr hxb)) (by positivity)
   have hr : 0 ≤ r := div_nonneg (mul_nonneg hb.le (sub_nonneg.mpr hax)) (by positivity)
-  have hs : l+r = 1 := by unfold l r; field_simp <;> ring
+  have hs : l+r = 1 := by unfold l r; field_simp; ring
   have hm (t : ℝ) : l*(t/a) + r*(t/b) = t/x := by
     unfold l r
-    field_simp <;> ring
+    field_simp; ring
   obtain ⟨N, hN⟩ := exists_nat_gt b
   let F (z : ℝ) := ∑ ν ∈ Finset.Icc 1 N,
     lambdaClass d.1 18480 ν * ((N : ℝ) / ν - (N : ℝ) / z)⁺ / (N : ℝ)
@@ -68,7 +68,7 @@ theorem chord_exact (d : Nat.Primes) {a x b : ℝ} (ha : 0 < a) (hax : a ≤ x)
         linear_combination Real.log x * hs
       _ ≤ l*(a/x - 1) + r*(b/x - 1) := add_le_add
         (mul_le_mul_of_nonneg_left (hlog a ha) hl) (mul_le_mul_of_nonneg_left (hlog b hb) hr)
-      _ = err := by unfold l r err; field_simp <;> ring
+      _ = err := by unfold l r err; field_simp; ring
   let f : ℝ := Nat.totient 18480
   have hdiv := div_le_div_of_nonneg_right he (show 0 ≤ f from Nat.cast_nonneg _)
   let K := (logDerivMean d.1 18480 1).re
@@ -164,7 +164,7 @@ theorem between (d : Nat.Primes) {s a b x R : ℝ} (hs : 3 ≤ s)
         (add_le_add bound er)) (Real.sqrt_nonneg x)
     _ ≤ 4*s^2 * (R/s^2 + (96*s^3)*(96*s^3)/(s^4)^2) :=
       mul_le_mul_of_nonneg_right sx (by positivity)
-    _ = _ := by field_simp <;> ring
+    _ = _ := by field_simp; ring
 
 private theorem brackets {x : ℝ} {N : ℕ} (hx : ((N : ℝ)+1)^4 ≤ x) :
     ∃ j : ℕ, N ≤ j ∧ ((j : ℝ)+1)^4 ≤ x ∧ x < ((j : ℝ)+2)^4 := by
@@ -177,9 +177,11 @@ private theorem brackets {x : ℝ} {N : ℕ} (hx : ((N : ℝ)+1)^4 ≤ x) :
     rw [Real.sq_sqrt (Real.sqrt_nonneg _), Real.sq_sqrt xp]
   have low : (N : ℝ)+1 ≤ t := by
     by_contra! h
-    exact (not_lt_of_ge hx) ((pow_lt_pow_left₀ h ht (by decide : (4:ℕ) ≠ 0)).trans_eq ht4)
-  have hN : N+1 ≤ ⌊t⌋₊ := (Nat.le_floor ht).mpr (by
-    simpa only [Nat.cast_add, Nat.cast_one] using low)
+    have h4 : t^4 < ((N : ℝ)+1)^4 := pow_lt_pow_left₀ h ht (by decide)
+    exact (not_lt_of_ge hx) (ht4.symm.trans_lt h4)
+  have hN : N+1 ≤ ⌊t⌋₊ := by
+    apply Nat.le_floor
+    simpa only [Nat.cast_add, Nat.cast_one] using low
   let j := ⌊t⌋₊ - 1
   have hj : j+1 = ⌊t⌋₊ := by unfold j; omega
   have he : (j : ℝ)+1 = (⌊t⌋₊ : ℝ) := by exact_mod_cast hj
