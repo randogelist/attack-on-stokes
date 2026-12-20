@@ -2,6 +2,7 @@ import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHR03Hecke.Spine.Rational
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHR03Hecke.Spine.Translated
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHR03Hecke.Spine.Scope
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHR03Hecke.Spine.Receiver
+import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHR03Hecke.Spine.Sharpness
 
 /-!
 R03. The rational and translated character sectors are proved for actual
@@ -129,6 +130,13 @@ theorem URH_of_cofinal_remainders
 #print axioms Scope.bad_no_gl1
 #print axioms Scope.replace_hecke
 #print axioms Scope.replace_finite_hecke
+#print axioms twist_zero_iff
+#print axioms twist_cover_iff_line
+#print axioms twist_model_hits_line
+#print axioms weaker_model_of_missed_point
+#print axioms primitive_misses_point
+#print axioms single_grand
+#print axioms strict_for_single
 #print axioms concrete_pair
 #print axioms primitive_class_field
 #print axioms empty_of_presented

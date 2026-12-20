@@ -33,7 +33,7 @@ theorem translatedCoeff_power (t : ℝ) {q : ℕ} (hq : 1 < q) (α s : ℂ) :
   have he : -WX01.twistPoint t s = -((t : ℂ) * Complex.I) + (-s) := by
     unfold WX01.twistPoint
     ring
-  rw [he, Complex.cpow_add hn, translatedCoeff, mul_assoc]
+  rw [he, Complex.cpow_add _ _ hn, translatedCoeff, mul_assoc]
 
 /-- Every deletion is transported with its own local phase. -/
 theorem translate_omissions {f V : ℂ → ℂ} (h : WX01.OmitsFactors f V) (t : ℝ) :
@@ -45,11 +45,11 @@ theorem translate_omissions {f V : ℂ → ℂ} (h : WX01.OmitsFactors f V) (t :
     obtain ⟨hq, ha⟩ := hb i hi
     exact ⟨hq, (translatedCoeff_norm t hq (α i)).trans_le ha⟩
   · intro s hs
-    rw [he _ (WX01.twistPoint_strip t hs)]
+    refine (he _ (WX01.twistPoint_strip t hs)).trans ?_
     refine congrArg (fun z : ℂ => V (WX01.twistPoint t s) * z) ?_
     apply Finset.prod_congr rfl
     intro i hi
-    rw [translatedCoeff_power t (hb i hi).1]
+    exact congrArg (fun z : ℂ => 1 - z) (translatedCoeff_power t (hb i hi).1 (α i) s)
 
 /-- The witness is the actual primitive character at the original conductor. -/
 theorem primitive_twist_model (T : WX01.DirichletTwist) :
@@ -70,7 +70,7 @@ theorem primitive_twist_model (T : WX01.DirichletTwist) :
 /-- This model indexes exactly the primitive twists in degree one. -/
 def translated : GrandRHArithmeticSkeleton.AutomorphicUniverse where
   NumberField := Unit
-  Cuspidal := fun _ n => {P : PrimitiveDirichletFactor × ℝ // n = 1}
+  Cuspidal := fun _ n => {_P : PrimitiveDirichletFactor × ℝ // n = 1}
   standardL := fun _ _ P s => P.val.1.value (WX01.twistPoint P.val.2 s)
 
 theorem translated_degree {k : translated.NumberField} {n : ℕ}
