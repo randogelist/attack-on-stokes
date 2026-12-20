@@ -273,7 +273,8 @@ def compareProofs (root target criterion : Name) : CoreM Unit := do
 /-- Compare each implication to the unmodified closed proof. Reject any
 dependency on the old arithmetic provider, even through a wrapper theorem.
 The cost of proving an implication's hypothesis is still outstanding. -/
-def compareRoutes (root : Name) (routes : List Name) (via direct : Name) : CoreM Unit := do
+def compareRoutes (root : Name) (routes : List Name) (via direct provider closed : Name) :
+    CoreM Unit := do
   let env ← getEnv
   checkAxioms root
   let base ← scan env root (← restoredGraph env)
@@ -311,5 +312,29 @@ def compareRoutes (root : Name) (routes : List Name) (via direct : Name) : CoreM
     logInfo m!"RHRed same-input saving {saved} compound nodes, approximately {(62 * saved + 50) / 100} ERC"
   else
     logWarning "Keep the product route for this hypothesis."
+  let some (.thmInfo p) := env.find? provider | throwError "Missing provider {provider}"
+  let some (.thmInfo c) := env.find? closed | throwError "Missing endpoint {closed}"
+  unless p.type.isConstOf `RHRed.PrimeSquareLower && c.type.isConstOf `RiemannHypothesis do
+    throwError "Expected the closed prime square estimate and ordinary RH"
+  for proof in [provider, closed] do
+    checkAxioms proof
+    let r ← scan env proof cache
+    cache := r.graph
+    for n in r.order do
+      if n == root || n == `riemannHypothesis || n == `New.grh ||
+          n == `RHRed.reducedRH || n == `RHInterchange.fromFixedBound ||
+          n == `RHNative.riemannHypothesis_fromCompactArithmetic then
+        throwError "Closed route {proof} reuses {n}"
+    unless r.order.contains `RHNative.CompactPrimeError.eventually_primeError_le_rpow do
+      throwError "Expected compact prime estimate in {proof}"
+    if proof == closed then
+      unless r.order.contains provider && r.order.contains direct do
+        throwError "Missing the arithmetic or the analytic step"
+    reportSize s!"closed {proof}" r
+    logInfo m!"RHRed {proof} compact prime estimate present, named RH and GRH providers absent"
+    if r.nodes ≥ base.nodes then
+      logInfo m!"RHRed {proof} adds {r.nodes - base.nodes} compound nodes over baseline"
+    else
+      logInfo m!"RHRed {proof} saves {base.nodes - r.nodes} compound nodes against baseline"
 
 end RHRed
