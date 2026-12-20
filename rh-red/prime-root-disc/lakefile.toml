@@ -1,0 +1,14 @@
+name = "RHRedPrimeRootDisc"
+defaultTargets = ["RHRedPrimeRootDisc"]
+fixedToolchain = true
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "RHRedPrimeRoot"
+path = "../prime-root"
+
+[[lean_lib]]
+name = "RHRedPrimeRootDisc"
