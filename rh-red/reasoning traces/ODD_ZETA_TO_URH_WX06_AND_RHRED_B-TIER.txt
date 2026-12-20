@@ -1,7 +1,14 @@
 ODD ZETA, SELECTED UNIVERSAL RH AND THE FOUR-DIMENSIONAL RADIAL TEST
 ====================================================================
 
-20 December 2026    B_TIER    Research record 2
+20 December 2026    B_TIER    Research record 3
+
+Extension           Sections 16 to 24 begin with a new reading guide.
+                    Section 20 proves a conditional prime-prefix bound.
+                    Section 22 gives a necessary and sufficient condition
+                    on the scales for all bounded integer rows.
+                    The arithmetic hypothesis remains open.
+
 Repository          randogelist/attack-on-stokes
 Location            rh-red/reasoning traces/
 Source snapshot     5b3a6d84116506b8e7f163c04f74535430deff70
@@ -1026,3 +1033,817 @@ Repository source and native evidence (private)
   randogelist/workflows-paradise, LEANEXPORT_ERC.txt, version 1.0
 
 Remaining selected WX endpoints    7
+
+16. Extension guide and evidence boundary
+-------------------------------------------
+
+This extension uses the source tree at
+c19a6ef30f2b7def0eec0869d08cb2246944c05e.
+The historical source and Worker 4 measurements in sections 12 and 13
+keep their original pin. No new Lean job is represented by this text.
+
+The most direct new connection is in sections 19 through 21. An upper
+bound on a clipped pair sum at a covering sequence of scales controls
+the full real prime prefix. The proof uses a finite Gram identity,
+translation in log coordinates and partial summation. It can therefore
+supply the weighted input of RelativeCompletion.line without using a
+zero-free theorem as a premise. The required upper bound is OPEN.
+
+For navigation
+
+  17    An exact test of what the first odd-zeta response can distinguish
+  18    Which perturbations preserve every WX-06 negative-part test
+  19    The signed clipped prime-pair statistic and its Gram identity
+  20    A direct estimate from overlapping multiplicative windows
+  21    The interface to relative fields and the remaining URH inputs
+  22    A sharp limitation on passing from sparse to covering scales
+  23    Comparison with the heat, annular, Moebius and orbit routes
+  24    Proof and evidence checklist
+
+The calculations in 17, 18, 20 and 22 are paper deductions in this
+extension. Section 19 states the companion's input and derives its
+finite identity. Sections 21 and 23 identify precise source interfaces.
+A source declaration is described at its pin. The native receipts in
+section 15 apply only to the checks and revisions they identify.
+
+17. A single omitted row and the first Mangoldt response
+---------------------------------------------------------
+
+The rank question in section 2 must be restricted to actual relations.
+The following calculation shows what goes wrong if that gate is dropped.
+
+17.1  The product rule before imposing a relation
+
+Fix k, a rational q and a fresh j>k. Put d=j-k and write
+
+  p = X_(k,0) - q,         a_k = log(2)/(8*4^k),
+  A_j(q) = atomTwo(X_(j,0) p) / a_k.
+
+Use one finite chart containing the variables of both factors and
+their product. PFunctional_eq_vars allows enlargement of each support.
+The product rule PFunctional_mul has two summands. At the first
+Mangoldt atom they are Z_j a_k and (Z_k-q) a_j. Thus
+
+  A_j(q) = Z_j + 4^(-d)(Z_k-q).                                (17.1)
+
+This holds for every q, including the case when p fails to vanish.
+Only after evaluation at a relation does the second term disappear.
+The normalization a_k is nonzero and the same for every multiplier j.
+
+For every finite set J of fresh indices the following spaces coincide.
+
+  span_Q(1,Z_k,A_j(q) for j in J) = span_Q(1,Z_k,Z_j for j in J).
+
+Each inclusion follows by solving (17.1) in the appropriate direction.
+Dropping Z_k on the left costs at most one dimension. Under CX_BR the
+right-hand dimensions are unbounded even after discarding any fixed
+initial interval of j. Consequently the unrestricted responses have
+infinite rational rank for EVERY q. Also A_j(q) tends to 1, so restricting
+to an arbitrarily small neighborhood of 1 does not repair this test.
+
+In particular, seeking a finite-rank theorem for the unrestricted
+product responses would conflict with CX_BR even if every Z_k were
+irrational. The set of products of genuine affine relations in
+all_outsideQ_iff_finite_atomTwo_rank is the relevant set.
+
+17.2  A projection and its conditioning
+
+Use only the unit-scale omitted reading from section 1. Its slope is
+r_1=binom(2j+2,2k+1)/(2k+2). The half-scale slope is
+r_(1/2)=4^(-d) r_1. Substitution of (17.1) gives
+
+  U_1 - r_1 A_j(q) - r_(1/2) q = (1-r_(1/2)) Z_k.               (17.2)
+
+The auxiliary Z_j cancels. For fixed k the polynomial growth of r_1
+is dominated by 4^d. Hence eventually 0<r_(1/2)<=1/2. For those j
+the left-hand side is rational exactly when Z_k is rational. The
+identity needs no independence input. It also indicates why this is
+a reformulation. The product response still contains the original
+evaluation Z_k-q. Treating it as a new independent measurement without
+constructing its value elsewhere would assume part of the task.
+
+For absolute errors e_U and e_A and exact rational coefficients, the
+recovered error in Z_k is bounded by
+
+  (e_U+r_1 e_A)/|1-r_(1/2)| <= 2(e_U+r_1 e_A).
+
+Thus even though the final denominator is safe on the tail, the
+precision required of the response grows with r_1. A finite accuracy
+check cannot exclude every rational candidate.
+
+Sources
+  secondgen/PreLean/Spine/Admission/PAHVRProduct.lean
+    gradient_mul, PFunctional_mul, PFunctional_eq_vars
+  OZ/OneAtom.lean
+    affine_first_atom, atomTwo_product, all_outsideQ_iff_finite_atomTwo_rank
+  OZ/OmittedAnchors.lean
+    slope, recover_mix, tailTest_iff
+
+18. Exactly which changes preserve the weighted prefix test
+-----------------------------------------------------------
+
+This section concerns only the real arithmetic input of WX-06. It does
+not transport a continuation, a zero or an analytic identity.
+
+For a real sequence c indexed by positive integers write
+
+  P_c(N) = sum_{j<N} c_j (1/j-1/N),
+  T_c(N) = sum_{j<N} c_j (1-j/N),
+  W(c)   means that for every epsilon>0,
+           sum_{N>=2} [ -T_c(N) ]_+ N^(-3/2-epsilon) is finite.
+
+Here [x]_+ = max(x,0). With E_0=0 and Re(E_j-E_(j-1))=c_j this is
+exactly the arithmetic test WX06.WeightedLower E. The base point
+N=1 gives P_c(1)=T_c(1)=0.
+
+18.1  A necessary and sufficient condition for universal replacement
+
+For a fixed real perturbation d the following are equivalent.
+
+  (i)   For every c, W(c+d) iff W(c).
+  (ii)  For each epsilon>0,
+        sum_{N>=2} |T_d(N)| N^(-3/2-epsilon) < infinity.
+  (iii) There is one real L such that for each epsilon>0,
+        sum_{N>=2} |P_d(N)-L| N^(-1/2-epsilon) < infinity.
+  (iv)  For one real L and every epsilon>0,
+        2^(-r) sum_{2^r<=N<2^(r+1)} |P_d(N)-L|
+           = O_epsilon(2^(-r(1/2-epsilon))).
+
+The word "every" in (i) is important. For a single fixed c the test
+may survive a much larger change that improves its sign.
+
+Proof of (i) iff (ii).
+Apply (i) at c=0 and c=-d. It gives W(d) and W(-d), which add to
+(ii). Conversely x -> [-x]_+ is 1-Lipschitz. The change in each
+negative part is at most |T_d(N)|. Sum with the specified weight.
+
+Proof of (ii) implies (iii).
+For N>=2 let P_N=P_d(N), T_N=T_d(N) and
+
+  A_N = 2 sum_{k=1}^{N-1} k P_k / (N(N-1)).
+
+Equation (11.1) and updating the finite numerator give
+
+  T_N = (N-1)(P_N-A_N),
+  A_(N+1)-A_N = 2(P_N-A_N)/(N+1) = 2T_N/(N^2-1).             (18.1)
+
+Take epsilon=1/2 in (ii). The successive differences of A_N are
+absolutely summable, so A_N has a real limit L. For 0<epsilon<1/2
+the tail of (18.1) yields, by interchanging nonnegative terms,
+
+  sum_N N^(-1/2-epsilon) |A_N-L|
+   <= sum_{k>=2} 2|T_k|/(k^2-1) sum_{N=2}^k N^(-1/2-epsilon)
+   <= C_epsilon sum_{k>=2} |T_k| k^(-3/2-epsilon).
+
+Apply the first equality of (18.1) to P_N-A_N. Adding the two
+bounds proves (iii). Larger epsilon follows by monotonicity. The
+constant L is unique since the weights for epsilon=1/2 sum to infinity.
+This argument gives a weighted error estimate, with no requirement of
+pointwise convergence of P_N at every index.
+
+Proof of (iii) implies (ii).
+Constants cancel in the difference P_N-A_N. Set b_k=|P_k-L|. Then
+
+  |T_N| <= (N-1)b_N + (2/N) sum_{k<N} k b_k.
+
+The first term sums by (iii). The second contributes at most
+
+  2 sum_{k>=1} k b_k sum_{N>k} N^(-5/2-epsilon)
+    <= C_epsilon sum_{k>=1} b_k k^(-1/2-epsilon).
+
+The extra index k=1 is finite. This proves (ii).
+
+Proof of (iii) iff (iv).
+Bound each dyadic block by the full weighted sum in (iii), using
+the smallest weight on the block. Conversely use (iv) with epsilon/2
+in the sum of (iii) at epsilon. Block r then costs O(2^(-r epsilon/2)).
+This proves the equivalence with the same L.
+
+18.2  Finite changes, higher powers and the threshold
+
+A finite perturbation has P_d(N)=sum d_j/j - (sum d_j)/N for all
+sufficiently large N. This is (iii). More generally a convenient
+sufficient test is
+
+  sum_{j>=1} |d_j| j^(-1/2-epsilon) < infinity   for every epsilon>0.
+
+Indeed |T_d(N)| <= sum_{j<N}|d_j|. Summing first over N>j gives (ii).
+In particular, if d is supported on p^a with a>=2 and
+|d_(p^a)| <= B log p, the cost is at most
+
+  B sum_p log(p) p^(-1-2epsilon)/(1-p^(-1/2-epsilon)) < infinity.
+
+Comparison to the corresponding sum over all integers suffices.
+This proves invariance in both directions for higher-prime-power
+corrections of the size occurring in the relative field application.
+
+The exponent 1/2 in (iv) is sharp for arbitrary real rows. Prescribe
+P_1=0 and P_N=N^(-alpha) for N>=2 with 0<alpha<1. Set F_0=0,
+F_N=N(N+1)(P_(N+1)-P_N), d_N=F_N-F_(N-1). The difference of two
+consecutive potentials is F_N/(N(N+1)), so this realizes the chosen P.
+Since sum_{k<N} k^(1-alpha) is asymptotic to N^(2-alpha)/(2-alpha),
+
+  T_N is asymptotic to -alpha N^(1-alpha)/(2-alpha).
+
+For this row W(d) holds exactly when alpha>=1/2. At equality the
+remaining sum is controlled by sum N^(-1-epsilon). Below equality a
+small enough positive epsilon gives divergence. This example tests
+the abstract prefix argument only. No arithmetic realization is claimed.
+
+Sources
+  OZ/URHWX06Prefix.lean and URHWX06Weighted.lean
+  DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt, section 97.1
+
+
+19. The clipped prime-pair test
+-------------------------------
+
+The close-prime expression at the end of 10.3 used every earlier prime,
+a triangular weight in log coordinates and coefficients c(p)/sqrt(p).
+DAI/AHVRPNT_RADIAL_PRIME_PAIR_B-TIER.txt sections 111 to 118 give
+a different finite expression. Keeping the two boundaries of its window
+is essential for the following argument.
+
+For a fixed field pair T,ell keep the real row c(p) of section 10.3.
+Write h_T for the class index to distinguish it from a window length.
+For each integer m>=1 define
+
+  N = 2^m,       Y = log N,         k = floor(m^(1/3)),
+  delta = 2^(-k),   r = 1+delta,    h = log r.
+
+For primes p<=q put
+
+  K_m(p,q) = [1/max(N,q/r) - 1/min(N^2,p)]_+ / delta,
+  C_m = sum_{p<q} c(p)c(q) K_m(p,q),
+  D_m = sum_p c(p)^2 K_m(p,p).
+
+Only N<p<=q<r N^2 with q<rp can contribute. In the interior the kernel
+is [r/q-1/p]_+/delta. The full formula handles both edges. In particular
+the nonnegative kernel is rational at integer m and integer p,q.
+
+19.1  What the sign asks for
+
+Let F(t)=sum_{p<=t} c(p), B_m(t)=F(rt)-F(t). A given prime is in the
+window precisely on [p/r,p). Intersecting two such intervals with
+[N,N^2] and integrating dt/t^2 gives delta K_m(p,q). Expanding the
+finite square therefore gives
+
+  E_m = (1/delta) integral_N^(N^2) |B_m(t)|^2 dt/t^2
+      = D_m + 2 C_m.                                             (19.1)
+
+Consequently the sign C_m<=0 asks for E_m<=D_m. Mere positivity gives
+C_m>=-D_m/2 in the opposite direction. With a single contributing prime
+there is equality E_m=D_m. If the class index is one all three quantities
+are zero. With two overlapping prime intervals of identical nonzero sign
+and no other support one has C_m>0. These cases fix the factor two,
+the direction of comparison and the need to admit equality.
+
+For example let m=2, so N=4, r=3/2 and delta=1/2. For p=5 and
+q=7 the overlap is [14/3,5) and K_m(5,7)=1/35. The diagonal for 5
+is clipped at 4 and equals 1/10. The diagonal for 7 equals 1/7.
+With coefficients 1 and -1 the energy is 17/70 - 2/35 = 13/70.
+With two positive unit coefficients it is 21/70. At the other edge,
+p=17 has K_m(17,17)=2(3/34-1/16)=7/136. Dropping the upper clip
+would incorrectly give 1/17.
+
+For a bounded row |c(p)|<=B, clipping can only reduce the diagonal
+integral, so 0<=K_m(p,p)<=1/p and
+
+  D_m <= B^2 sum_{N<n<rN^2} 1/n <= B^2(1+Y+log r).              (19.2)
+
+The elementary bound (19.2) suffices below. No asymptotic prime
+distribution or diagonal limit is needed in this direction.
+
+19.2  Three different strengths of the input
+
+  SIGN      For each fixed pair, C_m<=0 for arbitrarily large m.
+  POWER     For that pair, liminf_m log(1+[C_m]_+)/Y = 0.
+  COVER     On a sequence of m with the coverage in 20.1,
+            lim_j log(1+[C_(m_j)]_+)/Y_j = 0.
+
+The companion calls the universal SIGN question WX-RP01. With the
+classical inputs in that text its paper Theorem RP identifies SIGN
+and POWER with absence of zeros to the right for the relative product.
+If beta is the supremum of the positive excess of the real parts above
+1/2, a right zero forces log C_m/log N to tend to 4 beta and C_m to
+be eventually positive. In the zero-free direction the companion
+derives a nonpositive limit and eventual negativity for a nonzero row.
+
+COVER is a sufficient input for a different, elementary direction.
+The distinction is the ordinary limit across intervals that cover the
+tail. A liminf of zero on a prescribed sequence can pick successes
+arbitrarily far apart. Section 22 shows why that distinction matters
+when the only information used about c is its size.
+
+20. A direct route from clipped windows to the WX-06 estimate
+--------------------------------------------------------------
+
+Paper proposition. Assume a fixed bounded real prime row and COVER.
+Then for each epsilon>0, uniformly for X>=2,
+
+  |S(X)| <= C_epsilon X^(1/2+epsilon),
+  S(X) = sum_{p<X} (1-p/X)c(p) log p.                           (20.1)
+
+The translation argument works for any locally finite real row. The
+boundedness assumption enters (19.2) when passing from C_m to E_m.
+Each window controls the initial interval of the next one. This is
+where the coverage of the sequence enters the proof.
+
+20.1  Choose scales that cover the tail
+
+Take any strictly increasing sequence of positive integers m_j with
+m_(j+1)<=2m_j eventually. The example m_j=2^j is allowed. Write
+N_j,Y_j,delta_j,h_j for the parameters in section 19. We claim
+
+  h_j <= h_(j-1),    Y_j+2h_j <= 2Y_(j-1)+h_(j-1) eventually.   (20.2)
+
+The widths are nonincreasing by construction. If m_j<2m_(j-1) then
+2Y_(j-1)-Y_j >= log 2 since the exponents are integers. This absorbs
+the extra h_j because h_j<=log(3/2). At equality m_j=2m_(j-1), the
+difference between the two floors of the cube roots tends to infinity
+along those doubling steps. Thus 2h_j<=h_(j-1) eventually on these
+steps by delta/2<=h<=delta. This proves (20.2) without a minimum
+growth ratio for the sequence.
+
+The hypothesis on [C_(m_j)]_+ and (19.1),(19.2) imply
+
+  log(1+E_(m_j)) / Y_j -> 0.
+
+It suffices, for example, to prove C_(m_j)<=0 at all sufficiently
+late scales of this one covering sequence. A subpower positive
+overshoot is also allowed.
+
+20.2  An exact translation identity
+
+For u>=0 define f(u)=exp(-u/2)F(exp u). On a fixed block suppress j
+and write
+
+  g(u)=exp(-u/2) B_m(exp u),       q=exp(-h/2).
+
+The identity F(r exp u)=F(exp u)+B_m(exp u) and t=exp u give
+
+  f(u+h) = q (f(u)+g(u)),
+  integral_Y^(2Y) |g(u)|^2 du = delta E_m.                      (20.3)
+
+The normalization by exp(-u/2) is crucial. The geometric series for
+the square of q compensates for the length of the shrinking window.
+
+20.3  A bound that passes from one block to the next
+
+Let U_j be the supremum of the L^2 norms of f on intervals I of
+length at most h_j contained in [Y_j,2Y_j+h_j]. All early U_j are
+finite by local finiteness. For sufficiently large j we claim
+
+  U_j <= U_(j-1) + sqrt(E_(m_j)).                               (20.4)
+
+Proof. Let I=[a,b] be any such interval and put k=floor((a-Y)/h).
+Its translate I-kh lies inside [Y,Y+2h]. By (20.2) this lies inside
+the preceding block, including its extra final interval. Its length
+is at most h_(j-1). This bounds its norm by U_(j-1), also when k=0.
+
+For u in I iterate the first identity of (20.3) exactly k times.
+
+  f(u) = q^k f(u-kh) + sum_{l=1}^k q^l g(u-lh).
+
+The intervals I-lh for 1<=l<=k lie in [Y,2Y] and have disjoint
+interiors. Cauchy-Schwarz, integrated over I, bounds the squared
+norm of the sum by
+
+  (sum_{l=1}^k q^(2l)) sum_{l=1}^k integral_(I-lh) |g|^2
+    <= q^2/(1-q^2) delta E_m = E_m,
+
+because q^2=1/(1+delta). Apply the triangle inequality to the initial
+term and the sum, then take the supremum. This proves (20.4).
+In particular no factor 1/delta is accumulated at each scale change.
+
+20.4  From local norms to a bound at every cutoff
+
+Put L=log X and take J with Y_J<=L<Y_(J+1). The tail through L is
+covered by the blocks with j<=J. For one sufficiently late fixed j0
+and all j0<=j<=J, iteration gives
+
+  U_j <= U_j0 + sum_{j0<i<=J} sqrt(E_(m_i)).
+
+The right side is at most exp(o(L)) in the upper-bound sense. Indeed
+there are O(1+L) indices by integrality. For each eta>0 late terms are
+at most exp(eta Y_i) <= exp(eta L). A fixed finite head is harmless.
+
+Each block through L can be covered by at most 2+Y_j/h_j intervals
+of length at most h_j. Since log(1/h_j)=O(1+Y_j^(1/3)), the total
+number of intervals is at most exp(O(L^(1/3)+log(2+L))). Summing
+squared bounds over this cover and including the fixed initial interval
+shows that for every eta>0,
+
+  ||f||_(L^2[0,L]) <= C_eta exp(eta L).                          (20.5)
+
+A finite version, useful when checking the transfer independently, is
+
+  ||f||_(L^2[0,L])^2 <= ||f||_(L^2[0,Y_j0])^2
+    + sum_{j=j0}^J (2+Y_j/h_j)
+          (U_j0 + sum_{i=j0+1}^j sqrt(E_(m_i)))^2.
+
+All quantities on the right involve finite windows. It is the uniform
+growth bound on that expression that matters.
+
+20.5  Partial summation and the missing sign
+
+The weight log t (1-t/X) vanishes at both t=1 and t=X. Ordinary finite
+partial summation, followed by t=exp u, gives
+
+  S(X) = -integral_0^L f(u) exp(u/2) [1-(1+u)exp(u-L)] du.
+
+The squared L^2 norm of the second factor is at most (2+L)^2 X. Therefore
+
+  |S(X)| <= (2+L) sqrt(X) ||f||_(L^2[0,L]).
+
+Apply (20.5) with eta less than epsilon and absorb 2+L to obtain (20.1).
+This deduction uses the complete energy of the signed window. Pointwise
+positivity of individual shell weights cannot replace the bound on it.
+
+At X=n^4 choose epsilon=eta/4 in (20.1). Summing n^(2+eta) through M
+gives sum_{n<=M} [-S(n^4)]_+ = O_eta(M^(3+eta)). This recovers the
+fourth-power input in section 10.3. More directly, (20.1) at integers
+gives W for the prime row by using epsilon/2 in the numerator at
+summability exponent 3/2+epsilon. No interpolation argument is needed.
+
+20.6  A second consequence for the same row
+
+For Re s>1 partial summation identifies sum_p c(p) p^(-s) with
+
+  s integral_0^infinity f(u) exp(-(s-1/2)u) du.
+
+On a compact subset of Re s>1/2 choose a positive lower bound tau for
+Re s-1/2. On each [n,n+1] use (20.5) with eta=tau/2. The resulting
+absolute integral is at most a constant times exp(-tau n/2), uniformly
+on the compact set. Thus the integral gives a holomorphic continuation
+of the prime series to Re s>1/2. This is a continuation of the series
+via its integral. It asserts no ordinary convergence of its partial
+sums at each point of that half-plane.
+
+
+21. Applying the estimate to a relative field
+---------------------------------------------
+
+Here are two independent uses of section 20. Both start with the actual
+class row and the estimate COVER. Neither supplies the estimate.
+
+21.1  Identify the prime row before using the bound
+
+Use a totally imaginary T containing the ell-th roots of unity and the
+unramified class extension H/T attached to Cl(T)/Cl(T)^ell. Let r_H(p)
+and r_T(p) count norm-p ideals. Matching the two coefficient conventions
+requires the splitting formula at every rational prime
+
+  r_H(p) = h_T r_0(p).
+
+A degree-one prime in the base contributes h_T ideals of the same
+residue degree upstairs when its class is in the power subgroup.
+In the other case its Frobenius has order greater than one, and it
+contributes no degree-one ideal upstairs. Higher residue degrees in T
+cannot decrease on extension. This explains the local equality required
+by contrast_of_counts, conditional on the specified splitting law.
+
+It follows that c(p)=r_H(p)-r_T(p). The source also has
+classContrast_eq_characters for the nontrivial character sum. When ell
+is coprime to the class number, classContrast_of_coprime identifies the
+zero row. The open part ranges over fields and the remaining exponents,
+even though each fixed field has only finitely many relevant prime ell.
+
+21.2  First application to the WX-06 prefix interface
+
+Let a=fieldRow H-fieldRow T and v(n)=(log n)a(n) for n>=2.
+The relative Euler row satisfies, with B=[H:Q]+[T:Q],
+
+  v(p) = c(p) log p,
+  |v(p^b)| <= B log p for b>=2,
+  v(n)=0 off prime powers.
+
+These are the coefficient inputs of the field calculation in section
+97.1 of the polynomial discrepancy companion. The two common simple
+pole rows cancel in the complex difference. ClassDeficit.relative_error
+identifies the resulting cumulative sequence with
+
+  E = Infrastructure.fieldError H - Infrastructure.fieldError T.
+
+Apply (20.1) to the prime part. It gives W on that row. The higher
+powers meet section 18.2, hence W holds on the full real increment row.
+The arithmetic result is exactly WX06.WeightedLower E. This step uses
+no estimate for either fieldError separately. Taking a negative part
+first would destroy the common-pole cancellation.
+
+For D : RelativeCompletion H T the source identity D.error_eq identifies
+the same E with the error of D.polar. The source theorem D.line uses
+Polar.line to conclude that each zero of D.value has real part 1/2.
+The data D still require an entire completed function, an analytic
+nonvanishing factor on the right, the quotient identity on Re s>1
+and the reflected functional equation with a unit scalar. In particular
+the empty polar list belongs to the relative product. Applying that
+choice to the two absolute zeta functions separately would be invalid.
+
+21.3  Second application to the Euler logarithm
+
+Suppose an entire function Q is identified on Re s>1 with the relative
+Euler product and hence with the exponential of its absolutely convergent
+Euler logarithm. Its coefficients there are the a(n) above. On Re s>1/2
+define
+
+  L(s) = s integral_0^infinity f(u) exp(-(s-1/2)u) du
+         + sum_{p, b>=2} a(p^b) p^(-b s).
+
+The integral is holomorphic by section 20.6. For sigma=Re s>=1/2+tau
+with tau>0, the absolute value of each higher-power coefficient is
+at most B/b. The tail of the double sum is controlled by
+
+  B sum_p p^(-1-2tau)/(1-p^(-1/2-tau)).
+
+This converges locally uniformly. Hence exp(L(s)) is holomorphic and
+nonvanishing throughout Re s>1/2. It agrees with Q on Re s>1. The
+identity theorem gives Q=exp(L) throughout the connected half-plane.
+This proves the right exclusion for Q from COVER and the stated Euler
+identifications. No branch of log Q was chosen across an unknown zero.
+An analytic Q on this half-plane already suffices for this step.
+
+The first use reaches the exact WX-06 predicate in the existing source.
+The second explains directly why the window estimate controls zeros.
+Reflection still needs its own functional equation to give a full line
+law. In neither direction was a zero-free result used to produce COVER.
+
+For an actual pair there is also a converse under the analytic inputs
+of the companion. Its section 115 shows that when (Z) holds, C_m
+tends to a nonpositive constant. This implies COVER on every covering
+sequence. Together with 21.3 this identifies COVER with (Z) for that
+pair under those inputs. The converse uses (Z) and therefore cannot
+be used to establish the open estimate.
+
+21.4  Which conclusions still require more data
+
+A relative quotient can have no right zero while a zero of the base
+field persists upstairs. The source upper_zero_iff expresses the strip
+zeros of the top continuation as the union of the relative and base
+zeros with the stated continuation and factor data. The field theorem
+takes the base line law as an argument.
+
+For the all-field route the companion's section 124 additionally uses
+the construction and coverage of the required field extensions. The
+principal input is separate. Even the full field result still leaves
+the Grand estimate and the family identifications in section 9.
+WX-RP01 counts one open arithmetic question within that field route.
+It neither adds an eighth supplier to R_IMAGE nor closes one of the
+seven by itself.
+
+Sources
+  OZ/URHClassDeficit/Spine/Characters.lean        prime_character_sum
+  OZ/URHRadialHeat/Spine/FieldRows.lean          contrast_of_counts
+  OZ/URHClassDeficit/Spine/Rows.lean             relative_error, weight_prime
+  OZ/URHClassDeficit/Spine/RelativeProduct.lean  error_eq, line, continued
+  OZ/URHClassDeficit/Spine/Transport.lean        upper_zero_iff, field
+  OZ/URHSelectedRealization/Spine/URHSelectedRealization.lean
+  DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt, sections 97 and 108.5
+  DAI/AHVRPNT_RADIAL_PRIME_PAIR_B-TIER.txt, sections 111 to 118 and 124
+
+22. The sharp coverage threshold for bounded integer rows
+-----------------------------------------------------------
+
+In the integer-row version of sections 19 and 20 replace primes by
+integers n>=2 throughout, keeping log n in S. Fix a strictly increasing
+sequence m_j of positive integers. The following two conditions are
+equivalent.
+
+  (a) Eventually m_(j+1)<=2m_j.
+  (b) For EVERY bounded real integer row, the ordinary limit
+      log(1+[C_(m_j)]_+)/Y_j -> 0 implies the weighted negative-part
+      test W on the increments c(n) log n.
+
+Sections 19 and 20 prove (a) implies (b). The diagonal bound already
+sums over all integers. The proof uses no spacing property of primes.
+
+For necessity suppose infinitely many j satisfy m_(j+1)>2m_j.
+At each such gap put A=N_j^2. The next left endpoint N_(j+1) is at
+least 2A. Since r_j<=3/2, the entire interval
+
+  [13A/8, 7A/4]
+
+lies strictly beyond r_j A and below N_(j+1). Give coefficient -1 to
+every integer in those intervals and zero elsewhere. Ignore finitely
+many early gaps so A is divisible by 8. The intervals are disjoint.
+For every selected scale i, each such interval lies either wholly
+above r_i N_i^2 or wholly below N_i. Indeed for i<=j use
+r_i N_i^2<=3A/2, and for i>=j+1 use N_i>=2A. Thus
+
+  E_(m_i)=D_(m_i)=C_(m_i)=0 for every selected i.
+
+Nevertheless for every integer X in [3A,4A], the current interval
+alone gives
+
+  -S(X) >= (A/24) log A.
+
+There are at least A/8 entries, each with 1-n/X>=1/3 and log n>=log A.
+All other terms have the same sign. At epsilon=1/4 the contribution
+from [3A,4A] to the weighted negative-part sum is bounded below by
+a positive constant times A^(1/4) log A. The partial sums are unbounded,
+so (b) fails. This proves necessity even for rows with values in {0,-1}.
+
+The threshold concerns the universal implication for bounded integer
+rows. The counterexample has no prescribed class-field structure.
+There is no contradiction with the companion's paper equivalence for
+actual field pairs. Its lower growth argument uses the relative analytic
+structure to exclude a right zero from arbitrarily late successes.
+Section 20 exploits scale coverage instead.
+
+For a proposed application, list the successful m values after all the
+quantifiers are applied. If m_(j+1)>2m_j infinitely often, supply a
+separate estimate across the gaps or use the analytic theorem with its
+full hypotheses. Even equality C_(m_j)=0 throughout the selected sequence
+does not suffice for arbitrary bounded rows in that case.
+
+
+23. Four nearby routes and the statements they actually consume
+---------------------------------------------------------------
+
+23.1  How the two radial normalizations agree
+
+For a radius R and observation radius r>0 the finite shell in
+OZ/URHRadialHeat/Spine/Shell.lean is zero inside R. Outside it is
+
+  shell(R,r) = (1-R^2/r^2)/(4 pi^2 R^2).
+
+Thus 4 pi^2 shell(sqrt(j),sqrt(a)) = G_j(a) and multiplying by j
+recovers the prefix weight (1-j/a)_+. The Euclidean flux is
+2 pi^2 r^3 times the radial derivative. Its jump is one for shell.
+The source uses the positive-sign laplace4, whereas section 10 uses
+L4=-Delta_4. These facts fix both the normalization and the sign.
+
+The source declarations shell_harmonic and shellSum_weak concern the
+finite radial operator. The Worker 4 proof only used a finite algebraic
+split. There is no charge for the heat calculus in the measured graph.
+
+In OZ/URHRadialHeat/main.lean the forward finite_heat_no_right takes
+Inversion, the two sequences tending to infinity and SparseFloor.
+finite_heat_line uses ContourBound to obtain the analytic input. The
+reverse limit formulation finite_heat_criteria retains a bias implication.
+finite_heat_zero_rate_iff instead takes Contour and identifies absence
+of a right zero with a zero limit for blockScore. The selected application
+still takes field Coverage, GrandData and three other Sector arguments.
+This distinguishes a fieldwise detector from an unconditional URH result.
+
+23.2  Ordinary RH from a twisted annular deficit
+
+For the auxiliary prime d of section 12 and a positive integer n,
+select primes p<=16n^4 with p=1 modulo 18480 and no square root modulo d.
+Use natural-number subtraction and let
+
+  m(n,p) = min(15n^2, max(floor(16n^6/p)-n^2,0)),
+  bits(d,n) = floor(log_2(product_p p^m(n,p))),
+  deficit(d,n) = max(n^6 - 120 bits(d,n),0).
+
+The source predicate Growth asks for each such d and every
+0<epsilon<1/100 that eventually
+
+  deficit(d,n) <= n^(4+32epsilon).
+
+RH/RadialCalibration.lean gives the source statement calibrated_step
+
+  960 n^6 [err_d(n^4)-err_d(16n^4)] <= deficit(d,n) log 2.
+
+This explains the exponent. Dividing by n^6 turns the allowance into
+n^(-2+32epsilon)=(n^4)^(-1/2+8epsilon). The additive constant in the
+prime error disappears from the annular difference. The early source
+fromDeficit in RH/RadialDescent.lean also takes Calibration and Terminal.
+
+The later source chain is
+
+  finiteCalibration + Growth -> annuli_of_deficit
+  Annuli -> RHRed.AnnularLandau.rh_of_annuli
+  Growth -> RHRed.AnnularLandau.rh_of_growth.
+
+The delayed multiplier is exp((1-s)log 16)-1. For Re s<1 the first
+term has modulus greater than one, so this multiplier cannot erase a
+pole there. The delayed argument provides a direct use of Annuli.
+The signature of rh_of_growth omits Terminal. Growth remains an
+arithmetic premise. This source chain carries no exact ERC measurement
+in the present comparison.
+
+23.3  A sparse Moebius test of a different kind
+
+The sibling file B-Tier-4D-Mobius.txt sections 20 to 22 studies ordinary
+RH. Fix the outer integer M>=2. For the entire window take
+
+  p=max(3,ceil(log_2 M)),       q0=ceil((3p+1)/4),
+  w_p(t)=(2p+1) binom(2p,p) t^p (1-t)^p on [0,1], zero outside,
+  R_p(u)=u-sum_{1<=j<=u} w_p(j/u),
+  Z(N)=N^2 (sum_{d<=N} mu(d)/d)^2.
+
+In this paragraph p is a smoothing degree and Z(N) is a correction.
+For N<=M let
+
+  V_M(N) = 2 sum mu(d)mu(e) R_p(N^2/(de)) - Z(N),
+
+where 1<=d<e<=N and q0 de>N^2. The companion bounds the error against
+the full smoothed Moebius sum at N^2 by 10 N p^2 on paper. It partitions
+[M,M^2] into intervals of ratio at most 8/7 and samples a prescribed
+angular grid, rounding square roots upward. Its D_M is the maximum of
+[V_M(N)]_+/N at these O((log M)^2) selected indices.
+
+The paper argument makes liminf log(1+D_M)/log M=0 sufficient for
+ordinary RH. The scale sparsity is justified there by polynomial
+control inside each interval and a lower bound forced by a hypothetical
+right zero at every sufficiently large outer M. This justification
+cannot simply be borrowed for arbitrary signed rows in section 22.
+The missing cancellation concerns Moebius pair coefficients at small
+indices. No selected field identification or universal sign follows.
+
+23.4  Closed arithmetic candidates and a fair comparison
+
+The Galois orbit proposal in RH/RadialOrbit.lean changes more than
+the primeError identity. Let t count the tops and b count the thick
+places. At a fixed index nu let u,v be the two finite weights. Start
+every top at weight v and add u-v exactly at a thick translate.
+The reindexing in orbit transports the indicator. Thus orbitRow gives
+
+  t lambdaClass(d,1,nu) v + b lambdaClass(d,N0,nu) (u-v).
+
+The logarithmic weights admit the same split. The resulting remainder
+has the form
+
+  a [ b (primeError(d,N0,x)-primeError(d,N0,x1))
+       + t primeError(d,1,x1) ].
+
+This retains the existing compact height inequality. A finite orbit
+permutation transports the finite count. It makes no claim that an
+arbitrary field automorphism transports analytic continuation.
+
+At the extension pin RH/ClosedPreleanCheck.lean lists seven roots.
+The reference is TransferDescent.bestRH. The other six are
+RadialOrbit.closedRH, ClosedTrials.joined and the Projection, Factorial,
+Radial and Orbit versions of closedRH under ClosedTrials, all within
+RHRed. The generated trials start with projectedBound. In particular
+ClosedTrials.Radial.closedRH differs from RadialCheck.radialRH.
+The latter is the Worker 4 endpoint and is absent from that selector.
+
+The later overlap assessment DAI/RHRED_ENDPOINT_OVERLAP_B-TIER.txt
+at 945e8f456d633a49447734442e41b64c219f5201 records the different
+comparison lists and the earlier incomplete joint check. This extension
+does not assign a completed rank or exact export to those trials.
+
+For any trial reporting a gain g in compound nodes against the unchanged
+140,382,834-node reference, its gain against the measured radial proof
+is g-2,956. Thus g=2,956 is a tie. With a matching exact control of
+93,817,709 ERC an exact saving of 2,189 is also a tie. A strictly smaller
+proof under the latter metric needs at most 93,815,519 records. The
+expression records, name records and grouping can all move separately.
+A structural gain alone cannot establish that threshold.
+
+The measured arithmetic graph has 140,237,810 nodes. Any candidate that
+retains that whole graph can remove at most the 142,068 extra nodes
+charged to the analytic application in section 13. This is a structural
+ceiling for that particular dependency constraint. Removing a reference
+to a shared theorem can save zero if another path keeps it reachable.
+
+Sources
+  rh-red/CLOSED_PRELEAN.md and rh-red/reasoning traces/B-Tier.txt
+  RH/RadialDescent.lean, RadialCalibration.lean, AnnularLandau.lean
+  RH/RadialOrbit.lean, CandidateFold.lean, ClosedPreleanCheck.lean
+  rh-red/reasoning traces/B-Tier-4D-Mobius.txt, sections 11 and 20 to 22
+  DAI/RHRED_ENDPOINT_OVERLAP_B-TIER.txt, sections 2 and 3
+
+24. Proof and evidence checklist
+---------------------------------
+
+These are proposed formalization steps, with no new Lean declarations
+claimed in this revision. Each intermediate result has a separate test.
+
+  1. Prove (18.1) from the exact prefix formula, including N=2.
+     Transport WeightedLower under absolutely summable weighted errors.
+     Check a finite modification and a single nonzero increment.
+
+  2. Prove (19.1) for a finite row on positive integers. Include both
+     clipping boundaries. Test a zero row, one point and two points
+     with an overlapping window. Use signed real coefficients.
+
+  3. Prove (20.3) and (20.4) for a single log interval before assembling
+     scales. Check k=0, intervals ending at 2Y+h and a change of width
+     at exactly m_j=2m_(j-1). The coefficient must be sqrt(E_m).
+
+  4. Use (20.5) and partial summation for the same row. The open input
+     is subpower growth on the covering sequence, or a separately
+     justified replacement using the analytic structure of the row.
+
+  5. At a given field pair supply the splitting count and actual
+     RelativeCompletion. Add the higher powers using section 18.2.
+     Apply RelativeCompletion.line. For a conclusion on the absolute
+     top field retain the base law and the continuation data.
+
+  6. For a closed RHRed comparison name all endpoints explicitly,
+     include the measured radial endpoint, and test reachability from
+     each root separately. Record the exact source pin, full type,
+     axiom names, reachable graph, complete ERC and final root record.
+
+Status at the end of the extension
+
+  Fixed-site internal rank exclusion                 open
+  Clipped sign WX-RP01 for the entire field family   open
+  Direct estimate under COVER                        proved on paper here
+  Coverage threshold for arbitrary integer rows      proved on paper here
+  Worker 4 saving for the pinned ordinary RH pair    2,189 exact ERC
+  Additional native runs in this extension           none
+  Remaining selected URH contracts                   7
