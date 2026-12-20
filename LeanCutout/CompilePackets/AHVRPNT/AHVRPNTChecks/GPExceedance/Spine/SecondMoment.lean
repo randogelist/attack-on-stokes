@@ -148,6 +148,7 @@ theorem RH_of_bounded_Y (hQ : HigherPowerBound) (hY : BoundedYOften) :
     · rw [Set.indicator_of_mem h]
       exact (cauchyWeight_pos t).le
     · rw [Set.indicator_of_notMem h]
+      exact le_rfl
   apply shadow_empty_iff.mp
   apply (mass_zero_iff shadow_open).mp
   by_contra he
