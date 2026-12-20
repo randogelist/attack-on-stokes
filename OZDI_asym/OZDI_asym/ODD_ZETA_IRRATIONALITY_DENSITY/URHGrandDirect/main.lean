@@ -1,4 +1,5 @@
-import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHGrandDirect.Spine.Arithmetic
+import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHGrandDirect.Spine.Identification
+import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHGrandDirect.Spine.Scope
 
 /-!
 Selected Universal RH via the existing LanglandsAssembly arithmetic endpoint.
@@ -36,6 +37,32 @@ theorem URH_of_grand_direct (a : Realization selectedFamilies U)
     (cxGrand : GRAND_RH_on U) (cxMot : O04.StandardProducts M U) :
     UNIVERSAL_RH selectedUniversal :=
   universal_of_grand a identify cxGrand cxMot
+
+/-- Arithmetic entry point on the fixed labels. No strip identity is
+assumed between the selected functions and their arithmetic candidates. -/
+theorem URH_of_rows
+    (fields : EulerFields U) (grand : GrandRows selectedFamilies.grand U)
+    (hecke : DegreeOneRows (R03.remainder selectedFamilies.hecke) U)
+    (finite : ClassRows (R03.remainder selectedFamilies.finiteHecke))
+    (motivic : MotivicRows (R03.remainder selectedFamilies.motivic) M)
+    (cxGrand : GRAND_RH_on U) (cxMot : O04.StandardProducts M U) :
+    UNIVERSAL_RH selectedUniversal :=
+  URH_of_grand_direct (realization_of_rows (F := selectedFamilies) fields grand hecke finite)
+    (identify_of_rows motivic) cxGrand cxMot
+
+/-- The full class-field product can replace the finite-order row test.
+It is a parameter here, with no import of the opt-in project axiom. -/
+theorem URH_of_rows_and_product
+    (fields : EulerFields U) (grand : GrandRows selectedFamilies.grand U)
+    (hecke : DegreeOneRows (R03.remainder selectedFamilies.hecke) U)
+    (P : FiniteHeckeDedekindProduct literalDedekindFamily selectedFamilies.finiteHecke)
+    (motivic : MotivicRows (R03.remainder selectedFamilies.motivic) M)
+    (cxGrand : GRAND_RH_on U) (cxMot : O04.StandardProducts M U) :
+    UNIVERSAL_RH selectedUniversal :=
+  URH_of_grand_direct
+    ⟨fields_of_values (values_of_euler fields), grand_of_rows grand,
+      gl1_of_rows hecke, finite_of_full_product P⟩
+    (identify_of_rows motivic) cxGrand cxMot
 
 /-- The project prime-Laguerre route can replace the first conjecture.
 Its analytic hypotheses, encoding and arithmetic bound remain inputs. -/
@@ -80,6 +107,8 @@ theorem selected_iff_grand (a : Realization selectedFamilies U)
 #print axioms selected_iff_motivic
 #print axioms universal_of_grand
 #print axioms URH_of_grand_direct
+#print axioms URH_of_rows
+#print axioms URH_of_rows_and_product
 #print axioms URH_of_prime_laguerre
 #print axioms grand_of_selected
 #print axioms selected_iff_grand
