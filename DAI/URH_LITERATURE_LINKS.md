@@ -4,6 +4,8 @@
 
 **6/6 native conditional CX links.** The count records an implication at each root. The arithmetic realization of the hypotheses remains open.
 
+**[R03 · Hecke realization](URH_R03_HECKE.md)** now reduces O04 and O05 to the labels without a finite Dirichlet product presentation. It supplies concrete rational cases, an exact equivalence for the remainder and a test of why arithmetic identifications are needed. The earlier totals below exclude this separate work check.
+
 **The direct proof removes one classical hypothesis.** [URH_of_hecke_aramata_direct](https://github.com/randogelist/attack-on-stokes/blob/3d747660128f735ee81302da9600cdd357df59c7/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/main.lean#L197-L211) reaches the same conclusion without effective Chebotarev. It uses Grand RH on the matched degree-one factors and gives no prime-count bound. The original six-root proof remains available.
 
 The frozen receiver remains [URH_of_tower_potential](https://github.com/randogelist/attack-on-stokes/blob/7c38cee5261a5da3b12e0f3348a08ae407f56d6e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSplitPNT/main.lean#L20-L27).
@@ -357,7 +359,7 @@ the relevant identifications.
 
 The tower construction, classical analytic theorems and product data
 need concrete Lean implementations. So do the selected Grand products, both
-Hecke identifications and the selected-to-motive identification. In the
+Hecke identifications on the remaining labels and the selected-to-motive identification. In the
 six-root route via trivial characters, one still needs the implication
 from Dedekind GRH to the arithmetic count. The direct route only uses
 the zero-location conclusion at the matched levels. No step derives that implication by
