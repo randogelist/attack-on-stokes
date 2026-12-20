@@ -196,3 +196,88 @@ globs = [
 name = "SecondgenDifferentialAX"
 roots = []
 globs = ["PreLean.Spine.Admission.AHVRDifferentialAX"]
+
+# E01-E06 and the arithmetic and Euler realizations. No receiver imports.
+[[lean_lib]]
+name = "SecondgenAHVRDifferentialCore"
+roots = []
+globs = [
+  "AHVR_AX10_FROZEN",
+  "PreLean.Spine.Admission.AHVRDifferential.Spine.Basic",
+  "PreLean.Spine.Admission.AHVRDifferential.Spine.Adapter",
+  "PreLean.Spine.Admission.AHVRDifferential.Spine.Concentration",
+  "PreLean.Spine.Admission.AHVRDifferential.Spine.Dominance",
+  "PreLean.Spine.Admission.AHVRDifferential.Spine.Extraction",
+  "PreLean.Spine.Admission.AHVRDifferential.Spine.Channels",
+  "AHVRPNT_DIFFERENTIAL_GOAL",
+]
+
+# Use only the original receiver and its project imports.
+[[lean_lib]]
+name = "SecondgenDifferentialReceiver"
+srcDir = "../BKQRH_OZI"
+roots = []
+globs = [
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Arithmetic",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Continuation",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Core",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DifferenceDegree",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DifferenceSolve",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Disk",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DiskReduction",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Enclosures",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Implication",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.KernelApprox",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.KernelCircle",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.LevelCount",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Mass",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.MassGrowth",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.MomentLimits",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.MomentTransfer",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZIApprox",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZICore",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZIEnergy",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZIEuler",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZIImplication",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZIMonomial",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZITransfer",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.PolyGrowth",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Polynomial",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.PrimePairs",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.PrimePerturbation",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.PrimePolynomial",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.PrimeRestriction",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.RationalPhase",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.ResidueFilter",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Series",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.TailError",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.TailExpansion",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.TailTelescoping",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.WeightLevels",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.WeightedCancellation",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Weights",
+  "BKQRH_OZI.RHRamanujan.OddZeta.Spine.Capstone",
+  "BKQRH_OZI.RHRamanujan.OddZeta.Spine.Definitions",
+  "BKQRH_OZI.RHRamanujan.OddZeta.Spine.Residue",
+  "BKQRH_OZI.RHRamanujan.OddZeta.main",
+  "BKQRH_OZI.RHRamanujan.Spine.Capstone",
+  "BKQRH_OZI.RHRamanujan.Spine.Definitions",
+  "BKQRH_OZI.RHRamanujan.Spine.Residue",
+  "BKQRH_OZI.RHRamanujan.Spine.Satake",
+  "OZDI.Spine.Receiver",
+]
+
+# N01 and the complete opt-in verification entry point.
+[[lean_lib]]
+name = "SecondgenAHVRDifferentialOZDI"
+roots = []
+globs = [
+  "AHVRPNT_DIFFERENTIAL_OZDI",
+  "PreLean.Spine.Admission.AHVRDifferential.main",
+]
+
+# This opt-in target alone imports the full spine and assumes E04.
+[[lean_lib]]
+name = "SecondgenAHVRDifferentialAssumingE04"
+roots = []
+globs = ["PreLean.Spine.Admission.AHVRDifferential.AssumingE04"]
