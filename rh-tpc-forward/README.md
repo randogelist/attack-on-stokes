@@ -10,3 +10,5 @@ The source separates two ways to obtain the progression estimate.
 * `tpc_of_ordinary_rh` uses the project's nonprincipal zero theorem together with ordinary RH, the uniform finite explicit formula and character orthogonality. The native source prints the axioms of these dependencies and of the final result.
 
 The mixed comparison remains conjectural. Source preparation alone gives no proof status. Use a matching worker result and the axiom reports for the exact revision.
+
+[The paper proof](Quantitative.md) uses classical Bombieri–Vinogradov to obtain a stronger lower bound at all large cutoffs under the same two assumptions. Its numerical constant is separate from the cofinal Lean result.
