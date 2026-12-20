@@ -40,6 +40,24 @@ theorem leftInv.{u} {α : Sort u} {x y z : α} (h : y = x) (k : y = z) : x = z :
 theorem rightInv.{u} {α : Sort u} {x y z : α} (h : x = y) (k : z = y) : x = z :=
   h.trans k.symm
 
+/-- A simplifier proof ending with reflexivity already contains a proof
+of the original equality. Recover it directly from the two congruences. -/
+private def closingEq (h : Expr) : Option Expr := do
+  if h.isAppOfArity `RHRed.Rewrite.mapLeft 8 then
+    guard ((h.getArg! 3 8).isAppOfArity ``Eq 1)
+    return h.appArg!
+  if h.isAppOfArity `RHRed.Rewrite.mapBoth 10 then
+    let eq := h.getArg! 3 10
+    guard (eq.isAppOfArity ``Eq 1)
+    return mkApp6 (mkConst ``rightInv eq.getAppFn.constLevels!) eq.appArg!
+      (h.getArg! 4 10) (h.getArg! 5 10) (h.getArg! 6 10) (h.getArg! 8 10) h.appArg!
+  if h.isAppOfArity ``congrArg 6 then
+    let eq := h.getArg! 4 6
+    guard (eq.isAppOfArity ``Eq 2)
+    return mkApp4 (mkConst ``Eq.symm eq.getAppFn.constLevels!) (h.getArg! 0 6)
+      (h.getArg! 2 6) (h.getArg! 3 6) h.appArg!
+  none
+
 /-- Eliminate repeated intermediate endpoints of transitivity and congruence.
 No type inference or unfolding is needed to recognize these patterns. -/
 def fuse (e : Expr) : Expr := Id.run do
@@ -64,8 +82,13 @@ def fuse (e : Expr) : Expr := Id.run do
       let rule := if n == ``Eq.mp then ``transport else ``transportBack
       return mkApp6 (mkConst rule [u]) (h.getArg! 0 6) (h.getArg! 2 6) (h.getArg! 3 6)
         (h.getArg! 4 6) h.appArg! k
+  if n == ``of_eq_true && e.getAppNumArgs == 2 && k.isAppOfArity ``eq_true 2 then
+    return k.appArg!
   if n == ``Eq.trans && e.getAppNumArgs == 6 then
     let h := fn.appArg!
+    if k.isAppOfArity ``eq_self 2 then
+      if let some p := closingEq h then
+        return mkApp2 (mkConst ``eq_true) (e.getArg! 1 6) p
     if h.isAppOfArity ``congrArg 6 then
       return mkApp8 (mkConst ``mapThen h.getAppFn.constLevels!) (h.getArg! 0 6)
         (h.getArg! 1 6) (h.getArg! 2 6) (h.getArg! 3 6) (h.getArg! 4 6)
