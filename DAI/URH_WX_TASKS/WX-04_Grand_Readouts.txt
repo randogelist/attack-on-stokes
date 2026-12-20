@@ -67,6 +67,46 @@ selected_growth_budget_iff gives the WX-06 comparison and
 selected_root_of_growth retains the other six hypotheses.
 This source is uncompiled. The selected realization remains open.
 
+PreLean from completed Euler products
+-------------------------------------
+
+Target +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXGrandArithmetic:leanArts
+https://github.com/randogelist/attack-on-stokes/blob/main/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandArithmetic.lean
+
+Supply a Completed product for each g and its OrderBound in the
+uncentered coordinate. The right-half-plane WX-03 EulerLog supplies
+absolute summability and the normalized logarithmic blocks.
+Completed.finiteSlope_limit recovers the full slope from the factor
+derivative and prime powers. Completed.ordered_gap uses the same
+cutoff X for both readings before taking N to infinity.
+
+selected_model_h4_of_products uses the constructed statistic.
+selected_h4_of_products adds SelectedMatch for the existing statistic.
+For each fixed j and N the difference must converge with X. Its limit
+may depend on N and must tend to zero as N grows. TestMatch suffices.
+selected_product_budget_iff passes the resulting readings to WX-06.
+selected_root_of_products retains all six other hypotheses.
+
+Principal zeta example
+----------------------
+
+Target +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXGrandXi:leanArts
+https://github.com/randogelist/attack-on-stokes/blob/main/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandXi.lean
+
+Xi.readout uses the character of modulus one, the entire xi function,
+the exact nontrivial zeta zeros and the theta growth estimate.
+
+Target +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXGrandPrincipal:leanArts
+https://github.com/randogelist/attack-on-stokes/blob/main/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandPrincipal.lean
+
+Xi.moment_match_iff uses the prior principal moment and response
+limits. For these two statistics, ordered agreement is equivalent
+to RH. Xi.at_index requires a separate match of the marked zeros
+at the proposed principal index. No such index is supplied here.
+
+All three targets are prepared source only. The selected products,
+their growth bounds and the selected comparisons remain open.
+
 Exact Lean goal
 ---------------
 

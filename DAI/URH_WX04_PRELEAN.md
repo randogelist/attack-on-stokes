@@ -6,6 +6,8 @@ DAI · [Revision 4 readout and reflection contracts](https://github.com/randogel
 
 The arithmetic statistic uses the roots of a **finite polynomial** built at $s=3$. The input consists of prime powers up to $X$ and finitely many derivatives of the completion factor. The roots of the continued $L$-function occur only in the proof. A shrinking window recovers precisely the critical trace, even if zeros elsewhere approach the axis at large heights. A separate calculation gives the full logarithmic derivative. No sparse upper estimate enters either calculation.
 
+The [product construction](#prelean-from-a-completed-euler-product) starts in the original $s$ coordinate and gives both readings from the same arithmetic data. The [principal example](#prelean-for-the-principal-zeta-object) specializes it to Riemann's $\xi$ and separates the comparison with the principal moment statistic. These extensions are uncompiled.
+
 ## Prepared PreLean source
 
 The entry point is [`URHWXGrand.lean`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrand.lean) in `Secondgen.Admission.OddURH.GrandReadout`. The opt-in target is `+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXGrand:leanArts`. [Worker 1](https://github.com/randogelist/test/actions/runs/50553581567/job/155987950872) built all six modules at `fc9bee4781` with exit code 0. Of the [16 axiom reports](URH_WX_NATIVE.md), nine list only the three standard axioms and seven also use `RHAX00_FAMILY_DATA`.
@@ -65,6 +67,40 @@ gives uniform convergence there. The [maximum principle for the difference](../O
 **Growth for the full reading.** `Completion.growth_of_order` converts the pointwise form of the §1 bound into the required dyadic estimate. On the chosen circles $1+|w|=11+4\cdot 2^n\le 15\cdot 2^n$, so the new constant is $15^\theta C$ and $q=2^\theta<4$.
 
 `selected_model_h4_of_growth` uses the constructed statistic. `selected_h4_of_growth` adds `TestMatch` for the selected statistic. Neither takes a root-count hypothesis. `selected_growth_budget_iff` passes these readings to WX-06 and `selected_root_of_growth` still takes H-01, H-02, H-03, H-05, H-06 and H-07.
+
+## PreLean from a completed Euler product
+
+The opt-in entry point [`URHWXGrandArithmetic.lean`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandArithmetic.lean) has target `+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXGrandArithmetic:leanArts`. Each object starts with a [`Completed` product](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandCompleted.lean). Supply the entire pole-cleared $\Lambda$, its same-object functional equation, the exact marks and an independent factor $G$ nonzero on $\Re s>1$. On that half-plane supply $\Lambda=GL$ with the [WX-03 Euler logarithm](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Trace.lean) for $L$ and coefficients supported on prime powers. This sufficient condition uses the whole right half-plane. The earlier local route remains available under §1.
+
+Dividing by the nonvanishing exponential gives regularity of $G$. The product gives $\Lambda(3)\ne0$ and the right strip bound. If $\Lambda(1-\bar s)=\varepsilon\overline{\Lambda(s)}$, the centered function has phase $\varepsilon\overline{\Lambda(3)}/\Lambda(3)$. [Subtracting the series at 3](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandLogSeries.lean) gives the exact block in §1. Absolute convergence at $5/2$ supplies its weight, so `Completed.localEuler` has no polynomial or limit input beyond the Euler expansion.
+
+The [order bound](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandOrder.lean) on $\Lambda$ uses $\exp(C(1+|s|)^\theta)$ with $1\le\theta<2$. Translation and normalization preserve the exponent. The [finite slope](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandSlope.lean) is the real part of $G'/G$ at $\sigma_j$ minus the real part of the logarithmically weighted sum in §1 through $X$. Its limit `Completed.slope` equals the full reading. The derivative of the factor remains in both formulas.
+
+**Comparing statistics.** Write $P$ for the selected statistic and $Q$ for the constructed one. [`OrderedMatch P Q`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandStatistic.lean) asks for each $j$ that
+
+$$
+\lim_{X\to\infty}\bigl(P(X,u_{j,N})-Q(X,u_{j,N})\bigr)=d_j(N)
+\quad\text{for every }N,\qquad
+\lim_{N\to\infty}d_j(N)=0.
+$$
+
+Adding or subtracting the known inner limits of $Q$ shows that this is equivalent to convergence of $P$ in the same order to the critical reading. `TestMatch` is the case $d_j(N)=0$ for every $N$. The example `corrected` adds $u(0)$ when $u(1)=0$. This changes the radius-zero test and leaves all radii $N\ge1$ unchanged. It separates the two conditions for the unrestricted statistic type. `Completed.ordered_gap` uses a common prime cutoff for the finite slope and $P$, then takes the support limit to obtain the off-axis integral.
+
+| Declaration | Selected-family inputs |
+|---|---|
+| `selected_model_h4_of_products` | A `Completed` product for the exact marks of each $g$ and its `OrderBound`. Uses $Q$. |
+| `selected_h4_of_products` | The same data and `SelectedMatch`, the ordered comparison at every $g$. Uses $P$. |
+| `selected_product_budget_iff` | The same inputs as `selected_h4_of_products`. WX-06 still has to establish the estimate. |
+| `selected_root_of_products` | The selected readout inputs and H-01, H-02, H-03, H-05, H-06 and H-07. |
+
+## PreLean for the principal zeta object
+
+The [zeta product](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandZeta.lean) uses the modulus-one character, $\ell_{p^k}=1/k$, and $G(s)=s(s-1)\Gamma_{\mathbb R}(s)/2$. This gives the entire $\xi$ with the same normalized $H$ as in §6. The [zero correspondence](../LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/hvr-resolvent-4330-v1/project/src/RiemannHypothesis/Xi/RiemannHypothesisBridge.lean) excludes the trivial zeros and the totalized pole. The following two targets are separate prepared sources.
+
+* [`URHWXGrandXi.lean`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandXi.lean) prepares `Xi.readout` for `IsMathlibNontrivialZetaZero`. In the [theta estimate](../LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/hvr-resolvent-4330-v1/project/src/RiemannHypothesis/Xi/EntireXiMellinGrowth.lean), the change of variables $z=i/2-is$ puts the Jensen center at distance $|s|$. The maximum principle extends the boundary bound to its disk. A fixed index shift $m=n+k$ covers every required WX-04 circle, and $(m+2)2^m\le 2\cdot3^m$ gives $q=3$. This construction uses the finite polynomial statistic.
+* [`URHWXGrandPrincipal.lean`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandPrincipal.lean) compares this statistic with [the principal moments](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHPrincipalSpine.lean). It uses the existing `principal_limit` and `principal_response_limit` to identify the ordered moment reading with the **full** $\xi$ slope. `Xi.moment_match_iff` then gives an equivalence with RH. Indeed, equality with the critical reading makes every gap zero, so the sparse criterion gives RH. Conversely, under RH the supported kernel vanishes almost everywhere. Neither the comparison nor RH is asserted here.
+
+`Xi.at_index` requires a two-way identification of a given index's marks. No index is inferred from this example. The family-wide product assignment, its growth bounds and the comparison for the selected statistics remain open.
 
 ## 1. Object and readings
 

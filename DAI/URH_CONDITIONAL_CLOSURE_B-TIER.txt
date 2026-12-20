@@ -1011,6 +1011,8 @@ Current gap:
   URHWXGrand.lean prepares selected_model_h4 from per-object completion and Euler data, root counts, convergence at opposite anchors and an inverse-square tail estimate. selected_h4 also takes TestMatch for the selected statistic. Worker 1 checked the implication at fc9bee4781.
   URHWXGrandEstimates.lean prepares selected_model_h4_of_euler from LocalEuler, Completion.Growth and qualitative Clusters. It derives the anchor limits, tail bound and root convergence rate. selected_h4_of_euler also needs TestMatch. Worker 1 checked the extension at b488944bc3.
   URHWXGrandCounts.lean prepares selected_model_h4_of_growth by constructing Clusters from compact convergence with multiplicities. selected_h4_of_growth still needs TestMatch. The per-object completion, Euler data, LocalEuler, growth and selected match remain open. This extension is uncompiled.
+  URHWXGrandArithmetic.lean prepares selected_model_h4_of_products from Completed and OrderBound per object. It derives LocalEuler and the full prime-power slope. selected_h4_of_products also requires SelectedMatch, allowing a fixed-test bias that vanishes with the support radius.
+  URHWXGrandXi.lean prepares Xi.readout for the literal nontrivial zeta zeros. URHWXGrandPrincipal.lean uses the existing principal moment limits to reduce agreement of the two ordered readings to RH in both directions. These sources are uncompiled. The example supplies no selected index or family-wide realization.
 WX -> BX exit criterion:
   Complete paper construction of all six AxisReadout fields for every Grand object. A structure declaration alone does not close this entry.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
