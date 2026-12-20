@@ -73,8 +73,11 @@ lemma copy_thick (D E : Data P) (h : E.s = D.s) :
       gp gm gd gi gl gn windows =>
     change s = D.s at h
     subst s
-    exact ⟨{ D with thick := places, thick_eq_neg_one_mod := @hcongr,
-      three_term := three }, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    let F : Data P := { D with
+      thick := places
+      thick_eq_neg_one_mod := @hcongr
+      three_term := three }
+    exact ⟨F, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- The window and the main size are chosen at ε. Only the denominator
 in the thickness estimate uses δ. The auxiliary scale is within a factor
@@ -102,7 +105,9 @@ theorem eventually_denser (give : Supply) (P : Parameters) {ε δ : ℝ}
   · simpa only [Data.x₁, f₁] using hscale
   · simpa only [Data.x₁, f₁] using hwindow
   · simpa only [Data.b, fb] using hb
-  · rw [fs, fc, ← same_tower D E hEy, ← hpow]
+  · have hs : towerDeg F.s = towerDeg E.s :=
+      congrArg towerDeg (fs.trans (same_tower D E hEy).symm)
+    rw [fc, hs, ← hpow]
     exact hthick
 
 /-- Use the denser set with exponent ε/2, then return to the exact interface
