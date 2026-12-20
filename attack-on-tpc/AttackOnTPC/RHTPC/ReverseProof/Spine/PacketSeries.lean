@@ -1,4 +1,5 @@
-import AttackOnTPC.RHTPC.ReverseProof.Spine.MellinGerm
+import AttackOnTPC.RHTPC.ReverseProof.Spine.MellinDisk
+import AttackOnTPC.RHTPC.ReverseProof.Spine.MellinDifference
 import Mathlib.Analysis.Complex.TaylorSeries
 import Mathlib.NumberTheory.LSeries.Deriv
 

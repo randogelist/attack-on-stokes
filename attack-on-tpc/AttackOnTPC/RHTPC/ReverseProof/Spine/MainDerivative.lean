@@ -1,5 +1,5 @@
 import AttackOnTPC.RHTPC.ReverseProof.Spine.MellinDifference
-import AttackOnTPC.RHTPC.ReverseProof.Spine.LogRemainder
+import Mathlib.Analysis.Calculus.LogDeriv
 import AttackOnTPC.RHTPC.ReverseProof.Spine.PrimeTail
 import Mathlib.NumberTheory.LSeries.Dirichlet
 import Mathlib.NumberTheory.LSeries.Linearity

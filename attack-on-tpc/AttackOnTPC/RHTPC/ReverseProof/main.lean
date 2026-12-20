@@ -1,3 +1,4 @@
+import AttackOnTPC.RHTPC.ReverseProof.Spine.RemainderClosure
 import AttackOnTPC.RHTPC.ReverseProof.Spine.AbelDifference
 import AttackOnTPC.RHTPC.ReverseProof.Spine.MainDerivative
 import AttackOnTPC.RHTPC.ReverseProof.Spine.PacketDerivative
@@ -9,10 +10,11 @@ import AttackOnTPC.RHTPC.ReverseProof.Spine.SmallCutoffs
 /-!
 # From analytical or arithmetic twin starts to RH
 
-This is a pre-Lean draft. The analytic input HolomorphicMellinRemainder
-is a proof obligation, separate from the original mixed-sieve conjecture.
-The two TPC identifications below have neither input. No proof of TPC
-or of the converse implication is claimed.
+The first group of implications records the analytic interface. The
+second group applies the proof of HolomorphicMellinRemainder. Ordinary
+TPC, cofinal Q equalities and divergence of the parity mass are
+interchangeable inputs. The arithmetic comparison remains explicit.
+No proof of TPC or of the converse implication is claimed.
 -/
 
 set_option autoImplicit false
@@ -77,13 +79,38 @@ theorem rh_from_fourth_bound (ha : HolomorphicMellinRemainder)
     (hb : CofinalFourthBound) : _root_.RiemannHypothesis :=
   rh_of_cofinal_fourth (mellinRates_of_remainder ha) hb
 
+/-- The arithmetic comparison and ordinary TPC suffice. -/
+theorem rh_of_ordinary_tpc (cx : CX_RH_TPC_MIXED_SIEVE)
+    (ht : AttackOnTPC.TwinPrimeConjecture) : _root_.RiemannHypothesis :=
+  rh_from_tpc holomorphicMellinRemainder cx ht
+
+theorem rh_of_Q_equalities (cx : CX_RH_TPC_MIXED_SIEVE)
+    (hq : CofinalQEquality) : _root_.RiemannHypothesis :=
+  rh_of_ordinary_tpc cx (tpc_of_cofinalQ hq)
+
+theorem rh_of_analytic_tpc (cx : CX_RH_TPC_MIXED_SIEVE)
+    (ht : Tendsto parityMass atTop atTop) : _root_.RiemannHypothesis :=
+  rh_of_Q_equalities cx (analytic_tpc_iff_Q.mp ht)
+
+theorem rh_of_gp_tail_floor (cx : CX_RH_TPC_MIXED_SIEVE)
+    (ht : AttackOnTPC.GPTailFloor) : _root_.RiemannHypothesis :=
+  rh_of_Q_equalities cx (gp_tail_iff_Q.mp ht)
+
+theorem rh_of_joint_cutoffs (hj : CofinalMixedTwins) : _root_.RiemannHypothesis :=
+  rh_from_joint_cutoffs holomorphicMellinRemainder hj
+
+theorem rh_of_fourth_bound (hb : CofinalFourthBound) : _root_.RiemannHypothesis :=
+  rh_from_fourth_bound holomorphicMellinRemainder hb
+
 end AttackOnTPC.RHTPC
 
 #print axioms AttackOnTPC.RHTPC.analytic_tpc_iff_Q
 #print axioms AttackOnTPC.RHTPC.tpc_iff_cofinalQ
-#print axioms AttackOnTPC.RHTPC.mellinRates_of_remainder
-#print axioms AttackOnTPC.RHTPC.rh_from_tpc
-#print axioms AttackOnTPC.RHTPC.rh_from_Q
-#print axioms AttackOnTPC.RHTPC.rh_from_analytic_tpc
-#print axioms AttackOnTPC.RHTPC.rh_from_joint_cutoffs
-#print axioms AttackOnTPC.RHTPC.rh_from_fourth_bound
+#print axioms AttackOnTPC.RHTPC.holomorphicMellinRemainder
+#print axioms AttackOnTPC.RHTPC.reverse_mellinRates
+#print axioms AttackOnTPC.RHTPC.rh_of_ordinary_tpc
+#print axioms AttackOnTPC.RHTPC.rh_of_Q_equalities
+#print axioms AttackOnTPC.RHTPC.rh_of_analytic_tpc
+#print axioms AttackOnTPC.RHTPC.rh_of_gp_tail_floor
+#print axioms AttackOnTPC.RHTPC.rh_of_joint_cutoffs
+#print axioms AttackOnTPC.RHTPC.rh_of_fourth_bound

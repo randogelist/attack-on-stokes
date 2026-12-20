@@ -67,7 +67,8 @@ private theorem power_error_real {x : ℝ} (hx : 0 < x) {s : ℂ} (hs : 0 < s.re
       linarith only [hs]
     have h := powerStep_bound hx ht.1 hs'
     rw [Complex.add_re, Complex.one_re, show s.re+1+1 = s.re+2 by ring] at h
-    rw [d, norm_mul, norm_neg, mul_assoc]
+    unfold d g
+    rw [norm_mul, norm_neg, mul_assoc]
     refine mul_le_mul_of_nonneg_left (h.trans ?_) (norm_nonneg _)
     exact mul_le_of_le_one_right (by positivity) (by linarith only [ht.2])
   have hi : x+1 ∈ Icc x (x+1) := ⟨by linarith,le_rfl⟩

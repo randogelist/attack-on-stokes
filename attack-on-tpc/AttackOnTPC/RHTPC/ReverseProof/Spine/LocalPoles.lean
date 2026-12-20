@@ -53,7 +53,7 @@ theorem LocalPoles.disk {v : ℕ → ℂ} {s : ℂ} {r : ℝ}
   let T := (rightZeros_disk_finite s r).toFinset.image (fun z => (r : ℂ) / (s - z))
   have hT : ∀ p : ℂ, p ∈ T ↔ ∃ z ∈ rightZeros, ‖s - z‖ ≤ r ∧ p = (r : ℂ) / (s - z) := by
     intro p
-    simp only [T, Finset.mem_image, Set.Finite.mem_toFinset, Set.mem_setOf_eq]
+    simp only [T, Finset.mem_image, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨z,⟨hz,hle⟩,he⟩
       exact ⟨z,hz,hle,he.symm⟩
@@ -77,7 +77,8 @@ theorem LocalPoles.disk {v : ℕ → ℂ} {s : ℂ} {r : ℝ}
   refine ⟨T,A,hT,hA,(fun w => F w - ∑ p ∈ T, A p / (1 - p*w)),R,hR,?_,?_⟩
   · intro z hz
     have hz' : ‖z‖ ≤ q / r := by
-      simpa only [Metric.mem_closedBall, dist_zero_right, R] using hz
+      rw [Metric.mem_closedBall, dist_zero_right] at hz
+      exact hz
     have hn : ‖s - (s - (r : ℂ)*z)‖ ≤ q := by
       rw [sub_sub_cancel, norm_mul, Complex.norm_real, Real.norm_of_nonneg hr.le, mul_comm]
       exact (le_div_iff₀ hr).mp hz'
