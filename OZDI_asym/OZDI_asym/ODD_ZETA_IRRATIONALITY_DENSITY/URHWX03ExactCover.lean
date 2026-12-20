@@ -19,6 +19,7 @@ variable {G : Type} [Group G] [DecidableEq G]
 
 def unionOf (C : Finset (Finset G)) : Finset G := C.biUnion id
 
+omit [Group G] in
 theorem mem_unionOf {C : Finset (Finset G)} {x : G} :
     x ∈ unionOf C ↔ ∃ B ∈ C, x ∈ B := Finset.mem_biUnion
 
@@ -52,9 +53,11 @@ variable {k : ℕ}
 
 def listed (b : Fin k → Finset G) : Finset (Finset G) := Finset.univ.image b
 
+omit [Group G] in
 theorem mem_listed {b : Fin k → Finset G} {B : Finset G} :
     B ∈ listed b ↔ ∃ i, b i = B := by simp [listed]
 
+omit [Group G] in
 theorem listed_card {b : Fin k → Finset G} (hi : Function.Injective b) :
     (listed b).card = k := by
   rw [listed, Finset.card_image_of_injective _ hi, Finset.card_univ, Fintype.card_fin]

@@ -116,7 +116,7 @@ theorem example_at_five :
     split
     · rename_i he
       rw [he]
-      decide
+      exact one_ne_zero
     · exact Ne.symm ‹(u.symm 1).1 ≠ 0›
   refine ⟨family u, model u, fits u, complete u, no_single_model u, i, spectrum u i ?_⟩
   intro j hj

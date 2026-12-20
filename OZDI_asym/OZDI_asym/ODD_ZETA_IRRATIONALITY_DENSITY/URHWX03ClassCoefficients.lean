@@ -80,7 +80,10 @@ private theorem kernel_prime {p : ℕ} (hp : p.Prime) (hu : IsUnit (p : ZMod n))
   unfold kernel
   have hc (χ : DirichletCharacter ℂ n) := canonical_prime χ hp hu
   simp only [he, hc]
-  exact sum_char_inv_mul_char_eq ℂ hx p
+  have hsum := sum_char_inv_mul_char_eq ℂ hx p
+  by_cases h : x = (p : ZMod n)
+  · simpa only [if_pos h] using hsum
+  · simpa only [if_neg h] using hsum
 
 theorem at_prime (F : (ZMod n)ˣ → ℂ) {p : ℕ} (hp : p.Prime) (u : (ZMod n)ˣ)
     (hu : (p : ZMod n) = u.val) : coeff n F p = F u := by

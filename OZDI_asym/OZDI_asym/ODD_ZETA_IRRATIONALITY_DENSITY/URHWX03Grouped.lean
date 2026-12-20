@@ -18,6 +18,7 @@ abbrev Positions (r : Fin k → ℕ) := Σ i : Fin k, Fin (r i)
 
 def support {d : ℕ} (u : Fin d → G) : Finset G := Finset.univ.image u
 
+omit [Group G] in
 theorem mem_support {d : ℕ} {u : Fin d → G} {x : G} :
     x ∈ support u ↔ ∃ j, u j = x := by simp [support]
 
@@ -27,6 +28,7 @@ def blocks (i : Fin k) := support (a i)
 
 def flat (l : Fin m) : G := a (e l).1 (e l).2
 
+omit [Group G] [DecidableEq G] in
 theorem flat_symm (i : Fin k) (j : Fin (r i)) :
     flat a e (e.symm ⟨i, j⟩) = a i j := by
   unfold flat

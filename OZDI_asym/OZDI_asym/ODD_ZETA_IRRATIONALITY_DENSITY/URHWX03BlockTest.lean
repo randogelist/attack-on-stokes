@@ -63,6 +63,7 @@ same set. Constructing it may require information about the family. -/
 def catalogue : Finset (Finset (DirichletCharacter ℂ n)) :=
   Finset.univ.filter fun B => ∃ L, M.Good hn L ∧ M.support hn L = B
 
+omit [NeZero n] in
 theorem mem_catalogue {B : Finset (DirichletCharacter ℂ n)} :
     B ∈ M.catalogue hn ↔ ∃ L, M.Good hn L ∧ M.support hn L = B := by
   simp only [catalogue, Finset.mem_filter, Finset.mem_univ, true_and]
