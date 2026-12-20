@@ -11,15 +11,18 @@ theorem definingPolynomial_eq : definingPolynomial = FrontierPrime.kummerPolynom
   rw [map_one]
 
 theorem degreeK_eq : degreeK = FrontierPrime.ES.degreeK := by
-  delta degreeK
-  delta KField
-  rw [definingPolynomial_eq] <;> rfl
+  funext m n
+  let d : Polynomial ℚ → ℕ := fun p =>
+    letI : NumberField p.SplittingField := NumberField.of_module_finite ℚ p.SplittingField
+    Module.finrank ℚ p.SplittingField
+  exact congrArg d (congrFun (congrFun definingPolynomial_eq m) n)
 
 theorem logDiscK_eq : logDiscK = FrontierPrime.ES.logDiscK := by
-  delta logDiscK
-  delta kFieldNumberField
-  delta KField
-  rw [definingPolynomial_eq] <;> rfl
+  funext m n
+  let d : Polynomial ℚ → ℝ := fun p =>
+    letI : NumberField p.SplittingField := NumberField.of_module_finite ℚ p.SplittingField
+    Real.log |(NumberField.discr p.SplittingField : ℝ)|
+  exact congrArg d (congrFun (congrFun definingPolynomial_eq m) n)
 
 theorem fullySplit_eq : fullySplit = FrontierPrime.ES.fullySplit := by
   delta fullySplit

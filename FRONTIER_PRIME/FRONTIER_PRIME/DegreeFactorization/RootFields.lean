@@ -23,7 +23,8 @@ theorem adjoin_joint (hm : 0 < m) (hn : 0 < n) (z : L) (hz : IsPrimitiveRoot z n
         (IntermediateField.adjoin ℚ ((kummerPolynomial m 1).rootSet L : Set L))
         ({z} : Set L)).restrictScalars ℚ := by
   letI : NeZero n := ⟨hn.ne'⟩
-  rw [IntermediateField.adjoin_adjoin_left]
+  refine Eq.trans ?_ (IntermediateField.adjoin_adjoin_left ℚ
+    ((kummerPolynomial m 1).rootSet L : Set L) ({z} : Set L)).symm
   apply le_antisymm
   · apply IntermediateField.adjoin_le_iff.mpr
     intro x hx
