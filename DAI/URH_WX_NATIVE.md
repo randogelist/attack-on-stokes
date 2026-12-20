@@ -7,7 +7,7 @@ The [seven supplier contracts](https://github.com/randogelist/attack-on-stokes/b
 
 [Passes by obligation](https://github.com/randogelist/attack-on-stokes/blob/bf20d3bd23e6476d840157f977d1dd646b12eaff/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L9090) maps each checked implication to its missing selected inputs.
 The [joint applications](https://github.com/randogelist/attack-on-stokes/blob/bf20d3bd23e6476d840157f977d1dd646b12eaff/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L9242) and [arithmetic tests](https://github.com/randogelist/attack-on-stokes/blob/bf20d3bd23e6476d840157f977d1dd646b12eaff/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L9385) give the exact hypotheses.
-[URH_WX_LEAN_PASS_INDEX.json](URH_WX_LEAN_PASS_INDEX.json) indexes the first 14 WX jobs through `5a48577965` and four earlier URH jobs. It links each printed name to its source command and distinguishes declarations reached through imports.
+[URH_WX_LEAN_PASS_INDEX.json](URH_WX_LEAN_PASS_INDEX.json) indexes the 15 Worker 1 WX jobs through `d6e885347e`, the successful Worker 2 extension job at `32785d4522` and four earlier URH jobs. The extension row counts its 79 final-job reports. The separate 588-query audit below spans eight submissions. It links each printed name to its source command and distinguishes declarations reached through imports.
 
 The package is `OZDI_asym`. Substitute the module name below for `MODULE` in
 `+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.MODULE:leanArts`.
@@ -34,10 +34,15 @@ The request and job links require access to the private scheduler.
 | `URHWXGrandEstimates` | [`b488944bc3`](https://github.com/randogelist/attack-on-stokes/commit/b488944bc3ced61f180c2c0287f80e287c5813ac) | [Request](https://github.com/randogelist/test/blob/5ebbb43ac8a09df3e35064bb97092469505f04fb/requests/dai-anchors-wxgrandestimates-b488944bc3-e01.json) · [Job 156003396182](https://github.com/randogelist/test/actions/runs/50558490022/job/156003396182) | 14 | 4 |
 | `URHWXPreleanCheck` | [`46b0812e33`](https://github.com/randogelist/attack-on-stokes/commit/46b0812e33fff5675babe7517092fe90aee802da) | [Request](https://github.com/randogelist/test/blob/bf18273614e8a2c5bd7c3c8c28347c382fa4334d/requests/dai-anchors-wxprelean-46b0812e33-e01.json) · [Job 156014584542](https://github.com/randogelist/test/actions/runs/50562018634/job/156014584542) | 53 | 21 |
 | `URHWXPreleanCheck` | [`5a48577965`](https://github.com/randogelist/attack-on-stokes/commit/5a4857796513b4f7b2fbec31eacd380cbb06f55a) | [Request](https://github.com/randogelist/test/blob/4a7a6cef9363f543246d4883fa507d8c28417fa7/requests/dai-anchors-wxprelean-5a48577965-e01.json) · [Job 156015850353](https://github.com/randogelist/test/actions/runs/50562421683/job/156015850353) | 31 | 14 |
+| `URHConditionalClosure.main` | [`d6e885347e`](https://github.com/randogelist/attack-on-stokes/commit/d6e885347e054d28593185e7b66f6c513aeab6d0) | [Request](https://github.com/randogelist/test/blob/9fe6b9055bd7eb909feb82da638afca74a2ebee7/requests/dai-urh-joint-d6e885347e-e01.json) · [Job 156020943192](https://github.com/randogelist/test/actions/runs/50564042514/job/156020943192) | 8 | 4 |
 | `URHWXExtensionCheck` | [`32785d4522`](https://github.com/randogelist/attack-on-stokes/commit/32785d45222a2a0a7cebfc407810febda4772cca) | [Request](https://github.com/randogelist/test/blob/712d56043684c9e8a2cd08a121ef845327085222/requests/dai-anchors-wxext-32785d4522-e02.json) · [Job 156038601804](https://github.com/randogelist/test/actions/runs/50569700233/job/156038601804) | 61 | 18 |
 
 The WX-06 rebuild after removing an unused tactic reproduced all 34 reports.
 The WX-01 rebuild after simplifying local instances reproduced all 14 reports.
+
+## Joint grids and arithmetic tests
+
+The [joint closure guide](URH_JOINT_CLOSURE.md) records the [three applications](https://github.com/randogelist/attack-on-stokes/blob/d6e885347e054d28593185e7b66f6c513aeab6d0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHConditionalClosure/main.lean#L53) in the fifteenth job. All three concluded URH under their explicit hypotheses. The arithmetic equivalence and seven other arithmetic reports use the three standard axioms. The Grand image constructor and three applications additionally use `RHAX00_FAMILY_DATA`. The job did not verify the subsequent paper converses.
 
 ## Joint application in §41.4
 

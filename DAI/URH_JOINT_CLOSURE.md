@@ -118,7 +118,29 @@ bounded-discrepancy calculation and a bound on the actual statistic.
 - Target `+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHConditionalClosure.main:leanArts`
 - [Three type queries and twelve axiom reports](https://github.com/randogelist/attack-on-stokes/blob/d6e885347e054d28593185e7b66f6c513aeab6d0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHConditionalClosure/main.lean#L53)
 
-The [native job](https://github.com/randogelist/test/actions/runs/50564042514/job/156020943192) emitted a request-bound build event on slot 01, attempt 1, at 2026-12-20 01:19:42 UTC. No terminal result is recorded in this snapshot.
+The [native job](https://github.com/randogelist/test/actions/runs/50564042514/job/156020943192) finished on 20 December 2026 at 01:29:02 UTC. The controller recorded build exit 0 on attempt 1, slot 01. It built the arithmetic spine, joint spine and entry module. All three printed applications conclude `UNIVERSAL_RH selectedUniversal`.
+
+| Printed declarations | Count | Axioms |
+|---|---:|---|
+| Arithmetic lemmas | 8 | `propext`, `Classical.choice`, `Quot.sound` |
+| Grand image constructor and the three applications | 4 | The same three plus `RHAX00_FAMILY_DATA` |
+
+All twelve reports match the pinned source. None contains `sorryAx` or the standing axiom `ahvrpntUnconditional`. The character application takes the proposition `AHVRPNT_UNCONDITIONAL` as an explicit argument.
 
 The seven selected supplier obligations remain open. A native work check
 of the implications does not establish URH or certify the project.
+
+## Reading the arithmetic hypotheses
+
+For fixed S, I and P the freely quantified two-reading condition is equivalent on paper to nonvanishing on the disk for every residual continuation F. The forward implication uses the checked readings and [MellinMatch.disk_nonzero](https://github.com/randogelist/attack-on-stokes/blob/d6e885347e054d28593185e7b66f6c513aeab6d0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Mellin.lean#L93). For the converse take the [subtraction](https://github.com/randogelist/attack-on-stokes/blob/d6e885347e054d28593185e7b66f6c513aeab6d0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeImage.lean#L31) to equal the entire cumulative prime sum. Both readings vanish, and the holomorphic correction F′/F gives the Mellin identity. This converse already assumes nonvanishing. It supplies no prime estimate.
+
+For a proof from arithmetic, specify the model, transfer, subtraction and analytic correction independently of zero exclusion. A direct alternative starts with the same marked completion used for reflection and tests its logarithmic derivative. See the [B-Tier register](URH_CONDITIONAL_CLOSURE_B-TIER.txt) for the paper derivations.
+
+## One-sided alternative checked by Worker 2
+
+The [extension build](https://github.com/randogelist/test/actions/runs/50569700233/job/156038601804) includes [GrandImage.of_weighted](https://github.com/randogelist/attack-on-stokes/blob/32785d45222a2a0a7cebfc407810febda4772cca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06PrefixImage.lean#L81).
+With the same image, P and Mellin identity, put `T(N) = (1/N) ∑_{1 ≤ n < N} Re E(n)`.
+It suffices for ∑ over N ≥ 2 of max(−T(N),0) / N^(3/2+ε) to converge for each ε > 0.
+Feed this image to [selected_joint_orders](https://github.com/randogelist/attack-on-stokes/blob/32785d45222a2a0a7cebfc407810febda4772cca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeGridCheck.lean#L68) with D, h, M and the motivic orders.
+The two declarations have native evidence. The displayed composition is a paper application.
+The converse with free subtraction works here as well. See the [register](URH_CONDITIONAL_CLOSURE_B-TIER.txt) for the distinction between an arbitrary witness and a fixed polar term.
