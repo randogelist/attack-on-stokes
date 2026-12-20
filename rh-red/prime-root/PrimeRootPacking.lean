@@ -29,11 +29,21 @@ private def stage (env : Environment) (s : Result) (root : Name)
     names := names.insert src dest
   for n in s.order do
     if names.contains n || !s.graph[n]!.deps.any (fun d => names.contains d) then continue
-    let th ← proofAt env n
-    let value := Rewrite.redirect names th.value
-    if value == th.value then continue
     let fresh := Name.num `RHRedPrimeRoot.Stage names.size
-    addDecl (.thmDecl { th with name := fresh, value, all := [fresh] })
+    -- Grid interlacing enters the final proof through endBranching and
+    -- endPeriod. Both the statements and bodies of their callers can change.
+    match env.find? n with
+    | some (.thmInfo th) =>
+      let type := Rewrite.redirect names th.type
+      let value := Rewrite.redirect names th.value
+      if type == th.type && value == th.value then continue
+      addDecl (.thmDecl { th with name := fresh, type, value, all := [fresh] })
+    | some (.defnInfo d) =>
+      let type := Rewrite.redirect names d.type
+      let value := Rewrite.redirect names d.value
+      if type == d.type && value == d.value then continue
+      addDecl (.defnDecl { d with name := fresh, type, value, all := [fresh] })
+    | _ => throwError "Unsupported caller of a PrimeRoot replacement: {n}"
     names := names.insert n fresh
   let some staged := names[root]? | throwError "No change reached {root}"
   return staged
