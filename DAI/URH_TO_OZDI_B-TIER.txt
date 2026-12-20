@@ -633,3 +633,4 @@ gives OZDI.
 No new Lean source, native worker request, compilation, kernel audit,
 or evidence promotion is claimed for this section.
 
+Remaining WX endpoints: 1
