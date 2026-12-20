@@ -7,6 +7,7 @@ import RHRed.PrimeShortcut
 import RHRed.DirectSum
 import RHRed.Provider
 import RHRed.Reduce
+import RHRed.Ladder
 
 /-! Compare whole mathematical routes. The separate RHRed.Batched module
 retains the proof-rewriting experiment and its closed target. -/

@@ -337,4 +337,99 @@ def compareRoutes (root : Name) (routes : List Name) (via direct provider closed
     else
       logInfo m!"RHRed {proof} saves {base.nodes - r.nodes} compound nodes against baseline"
 
+
+/-! Each step substitutes one proved mathematical lemma and rebuilds just
+    its theorem consumers. No expression simplifier runs in this comparison. -/
+
+structure Exchange where
+  oldLemma : Name
+  newLemma : Name
+  via : Name
+  target : Name
+  arithmetic : Bool
+  exclude : Name
+
+private def exchange (s : Result) (root anchor : Name) (step : Exchange) : CoreM Unit := do
+  let env ← getEnv
+  let some (.thmInfo a) := env.find? step.oldLemma | throwError "Missing {step.oldLemma}"
+  let some (.thmInfo b) := env.find? step.newLemma | throwError "Missing {step.newLemma}"
+  -- A kernel-checked application also tests definitional equality of the
+  -- two input types, without letting a specialization slip into the scan.
+  let witness := Name.str step.target "inputCheck"
+  addDecl (.thmDecl { a with name := witness, all := [witness],
+    value := mkConst b.name (a.levelParams.map Level.param) })
+  let mut names : Rewrite.Renames := {}
+  names := names.insert step.oldLemma step.newLemma
+  for n in s.order do
+    if n == step.oldLemma then continue
+    unless s.graph[n]!.deps.any (fun d => names.contains d) do continue
+    let some (.thmInfo old) := env.find? n | throwError "Expected theorem {n}"
+    let body := Rewrite.redirect names old.value
+    if body == old.value then continue
+    let dest := if n == root then step.target else if n == anchor then step.via else
+      Name.num (Name.str step.target "Proof") names.size
+    addDecl (.thmDecl { old with name := dest, value := body, all := [dest] })
+    names := names.insert n dest
+  unless names[root]? == some step.target && names[anchor]? == some step.via do
+    throwError "Substitution did not reach both {anchor} and {root}"
+
+/-- Arithmetic first in the accounting only. Everything already reachable
+    from that proof is charged once. Also give the analytic theorem alone. -/
+private def breakdown (s : Result) (provider criterion : Name) : CoreM Unit := do
+  let env ← getEnv
+  let p ← scan env provider s.graph
+  let c ← scan env criterion s.graph
+  unless s.order.contains provider && s.order.contains criterion &&
+      !c.order.contains provider && !p.order.contains criterion &&
+      s.nodes ≥ c.nodes && s.nodes ≥ p.nodes do
+    throwError "Invalid split between {provider} and {criterion}"
+  logInfo m!"RHRed split {provider} = {p.nodes}, {criterion} alone = {c.nodes}, extra over arithmetic including assembly = {s.nodes - p.nodes}, shared = {p.nodes + c.nodes + s.graph[s.order.back!]!.size - s.nodes}"
+
+/-- Compare against the previous closed proof and retain a strictly
+    decreasing upper bound on the size of the best complete proof. -/
+def compete (base arithmetic analytic : Name) (steps : Array Exchange) : CoreM Unit := do
+  let env ← getEnv
+  let some (.thmInfo goal) := env.find? base | throwError "Missing {base}"
+  unless goal.type.isConstOf `RiemannHypothesis do throwError "Wrong goal"
+  let axioms ← collectAxioms base
+  checkAxioms base
+  let mut prev ← scan env base (← restoredGraph env)
+  let mut root := base
+  let mut p := arithmetic
+  let mut c := analytic
+  let mut banned := #[`riemannHypothesis, `New.grh, `RHRed.reducedRH, `RHRed.viaPrimeSquares]
+  let mut best := prev.nodes
+  let mut winner := base
+  reportSize s!"benchmark {base}" prev
+  breakdown prev p c
+  for step in steps do
+    exchange prev root (if step.arithmetic then p else c) step
+    if step.arithmetic then p := step.via else c := step.via
+    let env ← getEnv
+    let some (.thmInfo result) := env.find? step.target | throwError "Missing {step.target}"
+    unless result.type == goal.type do throwError "Changed goal at {step.target}"
+    checkAxioms step.target
+    unless (← collectAxioms step.target) == axioms do throwError "Changed axiom list"
+    let r ← scan env step.target prev.graph
+    banned := ((banned.push root).push step.oldLemma).push step.exclude
+    let mut before : NameHashSet := {}
+    for n in prev.order do before := before.insert n
+    let mut common : Nat := 0
+    for n in r.order do
+      if banned.contains n then throwError "Unexpected dependency {n} in {step.target}"
+      if before.contains n then common := common + r.graph[n]!.size
+    unless r.order.contains step.newLemma do throwError "Unused {step.newLemma}"
+    reportSize s!"closed {step.target}" r
+    breakdown r p c
+    logInfo m!"RHRed {step.target} vs {root}, removed {prev.nodes - common}, added {r.nodes - common}"
+    if r.nodes < best then
+      logInfo m!"RHRed new best {step.target}, saved {best - r.nodes} compound nodes"
+      best := r.nodes
+      winner := step.target
+    else
+      logWarning m!"RHRed retain {winner}, challenger missed by {r.nodes - best} nodes"
+    prev := r
+    root := step.target
+  logInfo m!"RHRed best mathematical route {winner}, {best} compound nodes"
+
 end RHRed
