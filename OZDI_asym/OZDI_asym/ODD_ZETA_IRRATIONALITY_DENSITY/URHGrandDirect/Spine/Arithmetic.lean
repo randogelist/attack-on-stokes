@@ -1,4 +1,5 @@
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXDedekindCyclotomic
+import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXDedekindEuler
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO03Grand.Spine.Products
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHR03Hecke.Spine.Products
 import LanglandsAssembly.GrandRHArithmeticSkeleton
@@ -20,6 +21,50 @@ open LanglandsAssembly.GrandRHArithmeticSkeleton
 abbrev LiteralLaw : Prop := REPRESENTED_DEDEKIND_RH literalDedekindFamily
 
 variable {U : AutomorphicUniverse}
+
+/-- Identify a degree-one entry on the half-plane of absolute convergence. -/
+def FieldValues (U : AutomorphicUniverse) : Prop :=
+  ∀ (K : Type) [Field K] [NumberField K], ∃ k : U.NumberField, ∃ π : U.Cuspidal k 1,
+    DifferentiableOn ℂ (U.standardL k 1 π) ({1}ᶜ : Set ℂ) ∧
+    ∀ s : ℂ, 1 < s.re → U.standardL k 1 π s = NumberField.dedekindZeta K s
+
+theorem fields_of_values (h : FieldValues U) :
+    O04.GL1Model trivialHeckeSector U := by
+  intro d
+  change LiteralDedekindValue at d
+  obtain ⟨K, f, nf, D, he⟩ := d.property
+  letI : Field K := f
+  letI : NumberField K := nf
+  obtain ⟨k, π, hol, val⟩ := h K
+  let E : DedekindContinuation K := ⟨U.standardL k 1 π, hol, val⟩
+  refine ⟨k, π, WX01.OmitsFactors.of_eq ?_⟩
+  intro s hs
+  exact (congrFun he s).symm.trans (D.eq_of_strip E hs)
+
+open WX02 in
+/-- The factors are fixed before s. Their norm bound and one equality at
+2 force the whole Euler product, independently of any zero law. -/
+def EulerFields (U : AutomorphicUniverse) : Prop :=
+  ∀ (K : Type) [Field K] [NumberField K], ∃ k : U.NumberField, ∃ π : U.Cuspidal k 1,
+    ∃ a : Place K → ℂ, DifferentiableOn ℂ (U.standardL k 1 π) ({1}ᶜ : Set ℂ) ∧
+      (∀ v, ‖a v‖ ≤ 1) ∧
+      (∀ s : ℂ, 1 < s.re → HasProd (twistedFactor ∅ a s) (U.standardL k 1 π s)) ∧
+      ‖U.standardL k 1 π 2‖ = ‖NumberField.dedekindZeta K 2‖
+
+open WX02 in
+theorem values_of_euler (h : EulerFields U) : FieldValues U := by
+  intro K fld nf
+  obtain ⟨k, π, a, hol, ha, hp, he⟩ := h K
+  refine ⟨k, π, hol, ?_⟩
+  have eq := one_value (Q := (∅ : Finset (Place K))) (a := a)
+    (fun v _ => ha v) (hp 2 (by norm_num)) (by simpa [correction] using he)
+  intro s hs
+  have hv := hp s hs
+  rw [eq s] at hv
+  simpa [correction] using hv.unique (trivial_euler (∅ : Finset (Place K)) hs)
+
+#print axioms fields_of_values
+#print axioms values_of_euler
 
 /-- The trivial GL(1) character of each represented field suffices. -/
 theorem literal_of_trivial (h : O04.GL1Model trivialHeckeSector U)
@@ -92,15 +137,34 @@ theorem restore (hd : LiteralLaw) (H : StripLFamily)
     exact twist_of_literal hd (T i) hs.1 hi
   · exact rest ⟨L, hp⟩ s hs
 
-/-- A finite-order remainder can use GL(1) or an actual class-field product. -/
+/-- Each field is fixed before a zero is chosen. -/
 def FiniteMatch (H : StripLFamily) (U : AutomorphicUniverse) : Prop :=
-  O04.GL1Model H U ∨ Nonempty (FiniteHeckeDedekindProduct literalDedekindFamily H)
+  O04.GL1Model H U ∨ WX03.FixedCover H
+
+theorem finite_of_product {H : StripLFamily}
+    (p : Nonempty (FiniteHeckeDedekindProduct literalDedekindFamily H)) :
+    FiniteMatch H U := by
+  obtain ⟨P⟩ := p
+  exact Or.inr (WX03.fixed_of_product P)
+
+/-- Restrict the field assignment, retaining every factor of the original
+product even if some of those labels have character presentations. -/
+theorem finite_of_full_product {H : StripLFamily}
+    (P : FiniteHeckeDedekindProduct literalDedekindFamily H) :
+    FiniteMatch (R03.remainder H) U := by
+  right
+  intro L
+  change {L : H.Object // ¬ R03.Presented (H.value L)} at L
+  exact WX03.fixed_of_product P L.val
+
+#print axioms finite_of_product
+#print axioms finite_of_full_product
 
 theorem finite_line {H : StripLFamily} (hd : LiteralLaw)
     (p : FiniteMatch H U) (cx : GRAND_RH_on U) : H.RH := by
-  rcases p with model | ⟨product⟩
+  rcases p with model | fields
   · exact O04.line_of_gl1 model (O04.gl1_of_grand cx)
-  · exact restrictRH (WX03.fixed_of_product product).cover hd
+  · exact restrictRH fields.cover hd
 
 /-- These are identification obligations on the original labels.
 No motivic information is used in this record. -/
