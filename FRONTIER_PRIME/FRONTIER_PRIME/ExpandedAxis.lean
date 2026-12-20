@@ -19,7 +19,7 @@ theorem E10_of_E09 {m n : ℕ} (hm : 2 ≤ m) (hn : 1 ≤ n) :
   delta ZeroIndex primesAbove inertiaDegree
   try delta kFieldNumberField
   delta KField
-  simp only [definingPolynomial_eq]
+  rw [definingPolynomial_eq]
   exact fun hp F h => FrontierPrime.AU.axis_of_products (m := m) (n := n)
     (F := F) hm hn hp h
 
@@ -31,7 +31,7 @@ theorem E11_of_E10 {m n : ℕ} (hm : 2 ≤ m) (hn : 1 ≤ n) :
   delta ZeroIndex primesAbove inertiaDegree
   try delta kFieldNumberField
   delta KField
-  simp only [definingPolynomial_eq]
+  rw [definingPolynomial_eq]
   exact fun F h => FrontierPrime.AU.unit_of_axis (m := m) (n := n)
     (F := F) hm hn h
 

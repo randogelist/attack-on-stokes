@@ -16,7 +16,7 @@ theorem E12_of_E10 (h : E10_Family) : E12_UniformPsi := by
   delta ZeroIndex primesAbove inertiaDegree
   try delta kFieldNumberField
   delta KField
-  simp only [definingPolynomial_eq]
+  rw [definingPolynomial_eq]
   exact fun h => h
 
 theorem FRONTIER_PRIME_FINAL_OF_E09 (h : E09_Family) :
