@@ -63,8 +63,7 @@ private theorem derivative_row_eq (s : ℂ) (u : ℕ → ℂ) (n : ℕ) :
     simp only [linearCoeff, derivativeRow, Complex.ofReal_one, Nat.cast_zero]
     ring
   | succ k =>
-    simp only [linearCoeff, derivativeRow, poleRow, linStep, Nat.cast_succ, Complex.ofReal_one,
-      Nat.succ_eq_add_one, Nat.cast_add, Nat.cast_one]
+    simp only [linearCoeff, derivativeRow, poleRow, linStep, Nat.cast_succ, Complex.ofReal_one]
     ring
 
 theorem packetGerms_rankJ : PacketGerms (deriv rankJ) := by

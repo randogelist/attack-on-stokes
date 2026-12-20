@@ -42,7 +42,7 @@ private theorem regular_factor (w : ℂ) :
       zetaRegular =ᶠ[𝓝 w] fun u => (u-w)^analyticOrderNatAt zetaRegular w * g u := by
   have hn : analyticOrderAt zetaRegular w ≠ ⊤ := by
     intro ht
-    have hz := (analyticOrderAt_eq_top_iff_eq_zero w zetaRegular_analytic).mp ht
+    have hz := (AnalyticOnNhd.analyticOrderAt_eq_top_iff_eq_zero w zetaRegular_analytic).mp ht
     exact zetaRegular_one (congrFun hz 1)
   simpa only [smul_eq_mul] using
     (zetaRegular_analytic w).analyticOrderAt_ne_top.mp hn
@@ -51,7 +51,7 @@ private theorem log_shift (w u : ℂ) (n : ℕ) :
     logDeriv (fun z : ℂ => (z-w)^n) u = (n:ℂ) / (u-w) := by
   have hd : HasDerivAt (fun z : ℂ => z-w) 1 u := (hasDerivAt_id' u).sub_const w
   rw [logDeriv_fun_pow hd.differentiableAt n, logDeriv_apply, hd.deriv]
-  simp only [one_div, div_eq_mul_inv, one_mul]
+  simp only [div_eq_mul_inv, one_mul]
 
 /-- At each zero replace the point value of the logarithmic derivative
 by the value of the logarithmic derivative of its nonvanishing factor. -/
@@ -99,7 +99,7 @@ theorem regular_log_parts :
     change _ = L u - (n:ℂ) / (u-w)
     rw [hL u hu,hn,Nat.cast_zero,zero_div,sub_zero]
 
-/-- The outstanding analytic theorem. For J(s) = s(s+1) M(s),
+/-- Analytic interface proved in RemainderClosure. For J(s) = s(s+1) M(s),
 J'(s) + logDeriv ((s-1)ζ(s)) must extend holomorphically to Re s > 1/2.
 Only the values on the original germs, all in Re s > 1, are prescribed. -/
 def HolomorphicMellinRemainder : Prop :=

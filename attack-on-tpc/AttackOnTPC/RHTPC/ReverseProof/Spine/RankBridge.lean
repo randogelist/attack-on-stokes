@@ -32,7 +32,7 @@ theorem rankLinear_step (n : ℕ) (hn : 1 ≤ n) :
   · have he : n = 1 := by omega
     subst n
     simp [primeMain,mellinMain,rankLinear,rankDelta,rankRound,mellinError,U,C,logCount,
-      Finset.Icc_eq_empty_of_lt (by decide : (1:ℕ) < 2)]
+      Nat.not_prime_one]
 
 theorem rankLinear_zero : rankLinear 0 = 0 := by
   simp [rankLinear,rankDelta,rankRound,mellinError,C,logCount]
@@ -82,7 +82,8 @@ theorem rankCorrection_analytic {s : ℂ} (hs : 0 < s.re) :
     (by push_cast; linarith)).2
   have hshift : AnalyticAt ℂ (fun w : ℂ => w+1) s := by fun_prop
   have hid : AnalyticAt ℂ (fun w : ℂ => w) s := by fun_prop
-  exact hl.add (hid.mul ((hu.sub (rankRound_analytic hs')).comp hshift))
+  exact hl.add (hid.mul ((hu.sub (rankRound_analytic hs')).comp
+    (f := fun w : ℂ => w+1) (x := s) hshift))
 
 theorem rankJ_eq {s : ℂ} (hs : 1 < s.re) :
     rankJ s = LSeries primeMain s - rankCorrection s := by
@@ -107,7 +108,9 @@ theorem rankJ_eq {s : ℂ} (hs : 1 < s.re) :
       rankU_bound (zero_lt_one.trans hp') (by push_cast; linarith)).1
     (abel_boundary (s := s+1) (b := fun n => (U n : ℂ)) mellinLinearConstant_nonneg rankU_bound
       (by push_cast; linarith))
-  rw [rankLinear, LSeries_sub hd he, h2, show s+1+1 = s+2 by ring] at h1
+  have hlin : LSeries rankLinear (s+1) =
+      LSeries rankDelta (s+1) - LSeries rankRound (s+1) := LSeries_sub hd he
+  rw [hlin, h2, show s+1+1 = s+2 by ring] at h1
   rw [h1]
   unfold rankJ rankM rankCorrection abelError
   ring
