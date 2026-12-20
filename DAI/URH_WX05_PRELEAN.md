@@ -1,6 +1,6 @@
 # WX-05 / WX-I05 · Motivic readouts from prime powers and a strip test for reflection
 
-**[Worker 1](URH_WX_NATIVE.md) checked the first ten modules at `a776f38708`. The [compact recovery extension](URH_WX05_PRELEAN_PREFIX.txt) is uncompiled PreLean. Both selected-family obligations remain open.**
+**[Worker 1](URH_WX_NATIVE.md) checked the first ten modules at `a776f38708`. The [source map](URH_WX05_PRELEAN_PREFIX.txt) distinguishes the later PreLean work on compact recovery and the full reading. Both selected-family obligations remain open.**
 
 For a fixed selected object, the construction below derives both readings, the divisor and the gap from a right-half-plane realization. It uses two evaluations of a finite approximation to the logarithmic derivative, one on each side of the critical line. Their difference detects the zeros on the line with their actual orders. A separate disk calculation recovers the full reading, including every off-line zero.
 
@@ -181,6 +181,34 @@ $$
 Thus the discrepancy from the finite $W_B$ sum is $O_m(B\log(2R)/R)$. Take increasing admissible radii to infinity. Every summand is positive since $x<1/2<B$. Monotone convergence gives (2) and finiteness together. The central zero, if present, contributes $e/B$.
 
 On this divisor `axisKernel B` equals $W_B$ off the axis and zero on it. Its integral at $B_0$ is bounded by the finite full reading. The restriction to the axis also has finite $B/(B^2+y^2)$ integral. The same proof works at every anchor.
+
+### A second disk proof using an upper bound on a sequence of circles
+
+The [PreLean disk estimate](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05DiskEstimate.lean) only needs a sequence of radii $16r\to\infty$ with $|J(z)|\le e^M$ on $|z-1/2|=16r$, where $M\ge0$ and $M/r^2\to0$. Work in the original coordinate. Fix $a=1/2+B$ and $b=1/2-B$. Take $r>|b-a|$. Divide $J$ by the polynomial
+
+$$
+P_r(z)=\prod_{|w-1/2|\le4r,\ J(w)=0}(z-w)^{\operatorname{ord}_w J}.
+$$
+
+At each removed point fill in the [analytic quotient](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Factor.lean). The resulting entire function $g$ has no zero on the closed disk of radius $4r$. The completed equation extends from the open strip by analytic uniqueness. Reflection permutes the factors of $P_r$ with their orders, so $g'/g$ has opposite real parts at $a$ and $b$. At $a$ its real part is exactly the discrepancy between the full reading and the finite sum in (2).
+
+On the outer circle each removed root is at distance at least $12r$ from $z$ and at most $5r$ from $a$. Thus $|P_r(a)|\le|P_r(z)|$. By the [maximum modulus principle applied to the entire quotient](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Outer.lean), for $|u|<3r$ we have
+
+$$
+\left|\frac{g(a+u)}{g(a)}\right|\le\frac{e^M}{|J(a)|}\le e^L,\qquad
+L=M+1+\big|\log|J(a)|\big|.
+$$
+
+Take the [primitive](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05LogDisk.lean) $F(0)=0$ of $g'(a+u)/g(a+u)$ on this disk. Its exponential is the normalized quotient, so $\Re F\le L$. Borel–Carathéodory gives $|F|\le4L$ on $|u|\le2r$. Cauchy's estimate on circles of radius $r$ gives $|F'|\le4L/r$ on $|u|<r$. Apply Schwarz's lemma to $F'-F'(0)$ there to get
+
+$$
+\left|\Re\frac{g'(a)}{g(a)}\right|
+\le |F'(b-a)-F'(0)|\le \frac{8L|b-a|}{r^2}\longrightarrow0.
+$$
+
+The proof includes roots exactly on either circle. It requires no zero count. The same sequence works for each fixed anchor. Positivity gives the unrestricted sum, and [every growing radius](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Formula.lean) gives the same limit.
+
+**Why control growth.** The [quadratic unit](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Twist.lean) $e^{(s-1/2)^2}$ preserves the strip match, all orders and the reflection equation. Multiplying $J$ by it adds $2B$ to the full reading while leaving the disk sums unchanged. If (2) holds for the original completion it fails for this new one.
 
 ## 5. Arithmetic recovery of the critical trace
 
@@ -402,6 +430,8 @@ The [task guide at f2aabf963](https://github.com/randogelist/attack-on-stokes/bl
 
 The [prepared readout](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Selected.lean) handles the zero-free case with the constant Euler product. The [original root applications](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Check.lean) keep their explicit supplier arguments.
 
-The [new PreLean derivation](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Cauchy.lean) obtains (5) from `EulerMatch` for all continuous compactly supported tests. It uses the [same divisor](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Recovery.lean) as the full reading. The [new root application](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05EulerCheck.lean) still requires a matched completion, a matched Euler continuation and the disk limit for each selected object with a strip zero. The sparse bound remains separate. The disk estimate of §4 and the Artin application of §6 remain paper arguments. No compilation, worker receipt or axiom report is claimed for this extension.
+The [compact recovery draft](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Cauchy.lean) obtains (5) from `EulerMatch` for all continuous compactly supported tests. It uses the [same divisor](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Recovery.lean) as the full reading. The [Euler entry point](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05EulerCheck.lean) accepts the disk limit directly.
+
+The [growth entry point](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05GrowthCheck.lean) derives the disk limit from the upper bound in §4. The [cleared-product argument](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Products.lean) also transfers it from individual factors as in §6. The [two limiting readings](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Growth.lean) are independent of the valid model chosen. The sparse estimate remains separate. For the actual selected objects with a strip zero we still need the two matches and growth or another justification of the disk identity. The gamma and strip estimates producing growth and the Artin realization remain on paper. The growth extension is uncompiled PreLean.
 
 Revision 5 adds a [fixed-threshold comparison](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Reflection.lean) and a [shared Grand image under signed-order detection](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Orders.lean). The latter starts from a pointwise character bound and orthogonality. Detection only on the right still requires independent reflection. Detection on both sides allows the Grand line law to exclude a left mark directly.

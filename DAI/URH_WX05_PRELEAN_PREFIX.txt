@@ -2,7 +2,7 @@ URH   /   WX-05 and WX-I05   /   Motivic PreLean prefix
 ========================================================
 
 Status     Worker 1 checked steps 1–10 via URHWXCheck at a776f38708.
-           Steps 11–20 are PreLean only. Both suppliers remain open.
+           Steps 11–32 are PreLean only. Both suppliers remain open.
 Paper      DAI/URH_WX05_PRELEAN.md, first published at abee08be7
 Register   DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, retained H-05 and §31
 Source     OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
@@ -12,31 +12,34 @@ Family     Motivic abbreviates TheEndOfRH.RHAxioms.selectedFamilies.motivic
 WX-05   Retained R_READOUT, H-05
 ---------------------------------
 
-The new entry point uses the two matched analytic functions and the
-disk limit. The prime statistic and its compact limit are derived.
+The growth route takes the two matched functions and an upper bound
+on the completed function along a sequence of circles. It derives
+both limits, including the disk sum for the full reading.
 
-  selected_readout_of_euler (R : ResidualRealizations) :
+  selected_readout_of_growth (G : ResidualGrowth) :
     ∀ m, AxisReadout (selectedFamilies.motivic.marked.nontrivialZero m)
-      (bM m) (fM (supplyOfEuler R) m) (aM (supplyOfEuler R) m)
+      (bM m) (fM (supplyOfGrowth G) m) (aM (supplyOfGrowth G) m)
 
 Here bM m j = 5/2 + 2j. The full reading fM evaluates the real part
 of J'/J at 3 + 2j. The arithmetic reading aM takes the prime cutoff
 limit on oddTest j N first and the test radius limit second.
 
-selected_root_of_euler applies selected_b_tier_root with this h5.
+selected_root_of_growth applies selected_b_tier_root with this h5.
 It retains h1 through h4, h6 and the following WX-07 obligation,
-where supply = supplyOfEuler R.
+where supply = supplyOfGrowth G.
 
   ∀ m, ∀ J : ℕ, ∃ j ≥ J, bM m j * (fM supply m j - aM supply m j) ≤ 1
 
-The same supply occurs on both sides. No sign or upper estimate on
-the gap is assumed in the construction of the readout.
+The same supply occurs on both sides. selected_readings_eq compares
+any two valid supplies on the selected family. The finite statistics
+can differ. The limiting sequences agree. selected_h7_iff transfers
+the obligation between the supplies and leaves the bound open.
 
 What remains to supply
 ----------------------
 
-  ResidualRealizations =
-    ∀ m : Motivic.Object, Nonempty (Mark Motivic m) → Realization Motivic m
+  ResidualGrowth =
+    ∀ m : Motivic.Object, Nonempty (Mark Motivic m) → GrowthData Motivic m
 
 Mark H m is the subtype of actual strip zeros of H.value m. If this
 subtype is empty, extendModels uses unitModel. The unit is 1 / V on
@@ -45,7 +48,7 @@ coefficients are zero and the pole polynomial is 1. The finite Taylor
 approximant is exactly 1 and the statistic vanishes at every cutoff.
 Even an object with just one critical-line zero needs a residual model.
 
-For each remaining m, Realization requires three inputs.
+For each remaining m, GrowthData requires three inputs.
 
   completed   An entire J with all zeros in the strip, identified with
               V up to a nonvanishing analytic factor. Supply the
@@ -57,15 +60,19 @@ For each remaining m, Realization requires three inputs.
               a strip unit. For Re s > 1 identify U with the polynomial
               times the exponential of the sum of the log terms.
 
-  disks       Completion.DiskLimit for that J. At each anchor choose
-              radii tending to infinity so that the sums over the
-              centered disks tend to the full logarithmic derivative
-              reading. The analytic estimate in paper §4 is still needed.
+  growth      Completion.CircleGrowth for J. Choose R n → ∞ and
+              nonnegative bounds M n with M n / (R n)² → 0. Require
+              ‖J z‖ ≤ exp(M n) on |z − 1/2| = R n for all large n.
+              No zero counts, omitted radii or derivative estimates
+              are inputs. growth_of_log and growth_of_power accept
+              K R log(2R) and K R^p with p < 2, respectively.
 
-Model.ofEuler fills the old Model.recovery field by applying
-EulerMatch.compact_recovery to arithmetic. This passes directly to
-selected_motivic_readout via supplyOfEuler. The original ResidualModels
-interface and selected_root_with_wx05 remain available.
+Realization.ofGrowth derives Completion.DiskLimit. Model.ofEuler
+fills Model.recovery with EulerMatch.compact_recovery. The older
+selected_readout_of_euler accepts ResidualRealizations with a direct
+disk limit. It also covers mixed families. For example, derive that
+limit from growth on some objects and from cleared products on others.
+The original ResidualModels interface remains available.
 
 The two StripMatch proofs may start with equality up to their factors
 on accumulating subsets. Analytic uniqueness then gives equality on
@@ -77,6 +84,52 @@ proof for each full reading and CompactRecovery for an independently
 specified statistic. It does not need same-height reflection.
 Model.viaCentered passes Completion.centered and the first integral
 and gap from Model.axis to strip_odd_readout.
+
+Full reading   Paper §§4 and 6
+------------------------------
+
+Fix an evaluation point a = 3 + 2j and its mirror b = 1 − a.
+Use outer radius 16r, with r larger than |a − 1/2| and |b − a|.
+
+1) Divide J by the product P of (z − w) raised to the order at w,
+   for all zeros with |w − 1/2| ≤ 4r. The quotient g is entire after
+   filling the removable values. It has no zero on that closed disk.
+   The reflected marks permute the factors with their multiplicities.
+   The real parts of g'/g at a and b are therefore opposite.
+
+2) Every removed root is within 5r of a and at least 12r from the
+   outer circle. Thus |P(a)| ≤ |P(z)| there. If |J(z)| ≤ exp M on
+   that circle, the maximum principle bounds |g(a+w)/g(a)| by
+   exp L on |w| < 3r, with L = M + 1 + |log |J(a)||.
+
+3) Take the primitive F of the shifted g'/g with F(0) = 0.
+   Its exponential is the normalized quotient in step 2.
+   Borel–Carathéodory gives |F| ≤ 4L on the disk of radius 2r,
+   Cauchy gives |F'| ≤ 4L/r on the disk of radius r and Schwarz gives
+   |F'(b−a) − F'(0)| ≤ 8L|b−a|/r². This bounds the absolute error
+   in the full disk sum. CircleGrowth makes it tend to zero.
+
+4) At R n / 4 the finite sums converge simultaneously in the sense
+   that one sequence of radii works for every fixed anchor. Positivity
+   gives HasSum and then convergence as the real radius tends to
+   infinity. No uniformity over the anchors is used.
+
+For signed products, FullFormula indexes each sum by all complex
+points, with weight zero away from the divisor. Supply an entire
+matched J, the formulas for F i and G k, and a local identity
+
+  J · ∏ G k = c · ∏ F i,   c ≠ 0.
+
+Completion.diskLimit_of_signed extends that identity, adds orders and
+logarithmic derivatives on both sides, then subtracts the denominator
+sum. Repeated factors use separate indices. This requires neither a
+bound on the reciprocal factors near their zeros nor growth of J
+itself. The arithmetic factorization and strip match remain inputs.
+
+Completion.twist multiplies J by exp((s − 1/2)²). The new completion
+still matches the strip and obeys the same reflection equation. Its
+full reading increases by 2B at each anchor B. As full_unique shows,
+if the original has DiskLimit the twisted completion cannot have it.
 
 Compact recovery   Paper §5
 ---------------------------
@@ -276,15 +329,62 @@ Module order and checks
    Imports steps 10 and 19. The future target in package OZDI_asym is
    +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX05EulerCheck:leanArts
 
+21. URHWX05Symmetry.lean
+   Global reflection, the transformed logarithmic derivative and
+   the involution of marked points in a closed disk. Uses step 4.
+
+22. URHWX05Factor.lean
+   extract_one fills a removable quotient with the analytic unit.
+   extract_disk removes all the marked zeros in one finite disk.
+
+23. URHWX05DiskSum.lean
+   partner_order preserves multiplicity. remainder_anchor and
+   remainder_mirror compare the finite sum at the two points.
+
+24. URHWX05LogDisk.lean
+   LogDisk.log_primitive, derivative_bound and oscillation for a
+   nonvanishing function on the translated inner disk.
+
+25. URHWX05Outer.lean
+   product_compare, quotient_bound and remainder_change. Uses
+   the larger circle and steps 23 and 24.
+
+26. URHWX05DiskEstimate.lean
+   CircleGrowth, disk_error, disk_convergence and diskLimit_of_growth.
+
+27. URHWX05CircleGrowth.lean
+   Sufficient majorants, full_hasSum and uniqueness of the full reading.
+
+28. URHWX05Formula.lean
+   all_radii and the equivalence of FullFormula with DiskLimit for J.
+
+29. URHWX05Products.lean
+   FullFormula.product, FullFormula.cancel and diskLimit_of_signed.
+
+30. URHWX05Twist.lean
+   The quadratic unit, its shift in the reading and the obstruction
+   to an unconditional disk identity. Uses step 27.
+
+31. URHWX05Growth.lean
+   Realization.ofGrowth, selected_readout_of_growth and independence
+   of the two limiting readings. Uses steps 19 and 29.
+
+32. URHWX05GrowthCheck.lean
+   selected_root_of_growth and pending #check and #print axioms commands.
+   Imports steps 20, 30 and 31. The future target in package OZDI_asym is
+   +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX05GrowthCheck:leanArts
+
 Evidence boundary
 -----------------
 
 Worker 1 built the joint target importing URHWX05Check at a776f38708.
 See DAI/URH_WX_NATIVE.md for the request, job and axiom reports.
 
-Steps 11–20 are uncompiled PreLean source. No Lean or Lake execution,
-worker receipt, axiom output or certification is claimed for them.
+Steps 11–32 are uncompiled PreLean source. The growth target is
+separate from URHWXPreleanCheck at 805c3feae, which imports step 20.
+No execution, worker receipt or axiom output is claimed for step 32.
 Inspect the explicit arguments as well as any future axiom output.
 RHAX00_FAMILY_DATA selects a family without providing the two matches.
-The disk estimate of §4 and the Artin application of §6 remain paper
-arguments. None of WX-05, WX-I05, WX-07 or universal RH is closed.
+Deriving the growth bound from the gamma and strip estimates and
+realizing the Artin factors of §6 remain paper arguments. None of
+WX-05, WX-I05, WX-07 or universal RH is closed.

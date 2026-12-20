@@ -27,23 +27,29 @@ https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX05_PRELEAN.m
 Prepared source
 ---------------
 
-WX05.selected_readout_of_euler takes ResidualRealizations. It uses
-the unit Euler product on objects with no strip zeros. For each other
+WX05.selected_readout_of_growth takes ResidualGrowth. It uses the
+unit Euler product on objects with no strip zeros. For each other
 object give a matched completion, a matched pole-cleared Euler
-continuation and the disk limit for the full reading.
+continuation and a subquadratic upper bound on the log modulus of
+the completion along a sequence of circles centered at 1/2.
 
-The PreLean derivation EulerMatch.all_compact recovers the critical
-trace for every continuous compactly supported test. Its odd-test
-version supplies Model.recovery in the earlier ResidualModels route.
-WX05.selected_root_of_euler passes h5 and keeps h7 on these same
-sequences. The new derivation and root application are uncompiled.
+The draft derives the full disk limit by removing the zeros in a
+smaller closed disk. EulerMatch.all_compact gives the critical trace
+on every continuous compactly supported test. selected_root_of_growth
+passes h5 and retains h7 on these same sequences. selected_h7_iff
+shows that the choice of valid model leaves this obligation unchanged.
+
+WX05.selected_readout_of_euler still accepts the disk limit directly.
+For signed products, Completion.diskLimit_of_signed derives this limit
+from a cleared product identity and the formulas for the factors.
+The growth and signed-product derivations are uncompiled PreLean.
 
 WX05.selected_images_with_wxi05 uses finite grid comparisons for the
 active reflection argument alone. Revision 5 also admits its fixed
 threshold test. WX05.selected_shared_of_orders uses the Grand image
 for both sectors under OrderCase. Worker 1 checked the original applications
 through URHWXCheck at a776f38708. See DAI/URH_WX_NATIVE.md.
-The source map lists the exact residual inputs and both targets.
+The source map lists the residual inputs and the three check targets.
 https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX05_PRELEAN_PREFIX.txt
 
 Exact Lean goal
@@ -142,6 +148,11 @@ Lean namespace  Secondgen.Admission.OddURH
   URHWX05Recovery.lean  General critical trace and the odd tests
   URHWX05Cauchy.lean  EulerMatch.all_compact and selected_readout_of_euler
   URHWX05EulerCheck.lean  selected_root_of_euler and pending probes
+  URHWX05DiskEstimate.lean  CircleGrowth and diskLimit_of_growth
+  URHWX05Products.lean  FullFormula.cancel and diskLimit_of_signed
+  URHWX05Twist.lean  Effect of a quadratic unit on the full reading
+  URHWX05Growth.lean  selected_readout_of_growth and selected_h7_iff
+  URHWX05GrowthCheck.lean  selected_root_of_growth and pending probes
 
 Revision 4 readout and reflection contracts
 https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L910-L928
