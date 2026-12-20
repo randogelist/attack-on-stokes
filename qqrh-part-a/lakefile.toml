@@ -1,0 +1,46 @@
+name = "QQRHPartA"
+defaultTargets = ["QQRH_PartA"]
+fixedToolchain = true
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "QQRHPartBCandidate"
+path = "../qqrh-part-b"
+
+[[lean_lib]]
+name = "QQRH_PartA"
+roots = ["QQRH_PartA"]
+
+# The remaining project modules come from QQRHPartBCandidate and HVRResolvent.
+[[lean_lib]]
+name = "QQRHPartAAngular"
+srcDir = "../LeanCutout/CompilePackets/RemoteQQRH/sources"
+roots = [
+  "AngularMaster.ActualHadamard",
+  "AngularMaster.ActualProfile",
+  "AngularMaster.AngularCutoff",
+  "AngularMaster.Calculus",
+  "AngularMaster.CanonicalProduct",
+  "AngularMaster.Chain",
+  "AngularMaster.IndexedProduct",
+  "AngularMaster.ProductLimit",
+  "AngularMaster.ProductSummability",
+  "AngularMaster.ProductValueLimit",
+  "AngularMaster.QQRH",
+  "AngularMaster.QQRHGeometry",
+  "AngularMaster.RadialExtension",
+  "AngularMaster.ZeroExclusion",
+  "RHMaster.QQRHClosure",
+]
+
+[[lean_lib]]
+name = "QQRHPartAGrowth"
+srcDir = "../LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5"
+roots = [
+  "RiemannHypothesis.HadamardProduct.CanonicalProductDyadicGrowth",
+  "RiemannHypothesis.HadamardProduct.PairedCanonicalProductGrowth",
+  "RiemannHypothesis.Xi.CanonicalProductPairedGrowth",
+]
