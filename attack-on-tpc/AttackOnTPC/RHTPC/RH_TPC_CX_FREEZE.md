@@ -1,6 +1,6 @@
 # RH and the twin prime conjecture
 
-**CX freeze and pre-Lean draft · 20 December 2026 · main**
+**CX freeze and original derivation · 20 December 2026 · main**
 
 The single proposed arithmetic conjecture is `CX_RH_TPC_MIXED_SIEVE`. The mathematical target is
 
@@ -11,7 +11,7 @@ $$
 
 TPC means $\forall N\ \exists p\ge N$ with $p,p+2$ prime. The right side in the code is the repository's existing `AttackOnTPC.TwinPrimeConjecture`. The left side of the equivalence is Mathlib's `_root_.RiemannHypothesis`.
 
-**Evidence.** This is a source candidate. The code defines `ConditionalClosure` as the target proposition. The proof term `conditionalClosure_of_bounds` still requires four analytic proofs. This note gives the paper reduction, including a discrete version of the moment argument. Native verification is a separate step.
+**Evidence.** The [checked Lean revision](https://github.com/randogelist/attack-on-stokes/blob/bb723c931c0bdc886e81ec4a4fba04aeacabc9bb/attack-on-tpc/AttackOnTPC/RHTPC/main.lean) contains this four-input implication and two newer three-input variants. [Analytic reductions](RH_TPC_Analytic_Reductions.md) explains the newer hypotheses. A proof of `ConditionalClosure` still requires discharging the analytic hypotheses of one route.
 
 ## 1. Frozen arithmetic input
 
@@ -185,4 +185,4 @@ These sources use the existing `attack-on-tpc` package, Lean 4.33.0 and `AttackO
 | `Spine/Forward.lean`, `Spine/Reverse.lean` | Direction-specific arguments and dependencies |
 | Other files in `Spine/` | Rank, sampling, finite sieve, Möbius split, divisors, weights and prime powers |
 
-The intended isolated target is `+AttackOnTPC.RHTPC.main:leanArts`. Static review covers the local import graph and checks for proof placeholders. It cannot establish that Lean accepts the terms. Even a successful build of this draft would verify only the implication **from the explicit proof parameters**. The sole-CX theorem requires the four analytic proofs and native verification.
+The isolated target is `+AttackOnTPC.RHTPC.main:leanArts`. The native work check accepted the implications from the stated proof parameters. It does not establish those parameters or the mixed sieve conjecture.
