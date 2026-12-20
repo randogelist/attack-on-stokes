@@ -31,9 +31,7 @@ theorem remainder (D : Completion Z) {R B : ℝ} (hR : 0 < R) (hB : 0 ≤ B)
     half_bound hR hB D.shifted_diff hb k z hz
   have hs : Summable f :=
     Summable.of_norm_bounded (summable_geometric_two.mul_left B) hh
-  have he : ∑' k, f k = D.H z := by
-    simpa only [f, term, sub_zero, Completion.shifted, add_sub_cancel] using
-      Complex.taylorSeries_eq_of_entire' D.shifted_diff 0 (z - 5/2)
+  have he : ∑' k, f k = D.H z := tsum_term D z
   have ht := hs.sum_add_tsum_nat_add (d+1)
   rw [he] at ht
   have htail : D.H z - truncation D.shifted d z = ∑' k, f (k + (d+1)) :=

@@ -71,7 +71,7 @@ theorem term_bound {r M : ℝ} {f : ℂ → ℂ} (hr : 0 < r)
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hc (by positivity)) (by positivity)
     _ = _ := by
       rw [div_pow]
-      field_simp <;> ring
+      field_simp
 
 theorem half_bound {R M : ℝ} {f : ℂ → ℂ} (hR : 0 < R) (hM : 0 ≤ M)
     (hf : Differentiable ℂ f) (hb : ∀ w ∈ sphere (0 : ℂ) (2*R), ‖f w‖ ≤ M)
@@ -92,6 +92,14 @@ theorem truncation_bound {R M : ℝ} {f : ℂ → ℂ} (hR : 0 < R) (hM : 0 ≤ 
   rw [← Finset.mul_sum, mul_comm 2 M]
   exact mul_le_mul_of_nonneg_left (sum_geometric_two_le _) hM
 
+theorem tsum_term (D : Completion Z) (z : ℂ) :
+    ∑' k, term D.shifted k z = D.H z := by
+  have hz : D.shifted (z - 5/2) = D.H z := by
+    unfold Completion.shifted
+    rw [add_comm, sub_add_cancel]
+  simpa only [term, sub_zero, hz] using
+    Complex.taylorSeries_eq_of_entire' 0 (z - 5/2) D.shifted_diff
+
 theorem uniform_truncation (D : Completion Z) {R : ℝ} (hR : 0 < R) :
     TendstoUniformlyOn (fun d => truncation D.shifted d) D.H atTop
       (closedBall (5/2 : ℂ) R) := by
@@ -109,8 +117,7 @@ theorem uniform_truncation (D : Completion Z) {R : ℝ} (hR : 0 < R) :
         half_bound hR (le_max_left _ _) D.shifted_diff hb k z
           (mem_closedBall_iff_norm.mp hz))).congr_right ?_
     intro z _
-    simpa only [term, sub_zero, Completion.shifted, add_sub_cancel] using
-      Complex.taylorSeries_eq_of_entire' D.shifted_diff 0 (z - 5/2)
+    exact tsum_term D z
   exact fun v hv => (tendsto_add_atTop_nat 1).eventually (hu v hv)
 
 end Taylor
@@ -179,7 +186,7 @@ theorem jet (h : Approximation D E) (x : ℂ) : JetLimit D E x := by
     (h.compact.deriv hf isOpen_univ).tendsto_at (Set.mem_univ x)
 
 theorem anchors (h : Approximation D E) : AnchorLimits D E :=
-  fun j => ⟨h.jet _, h.jet _⟩
+  fun _ => ⟨h.jet _, h.jet _⟩
 
 end Approximation
 

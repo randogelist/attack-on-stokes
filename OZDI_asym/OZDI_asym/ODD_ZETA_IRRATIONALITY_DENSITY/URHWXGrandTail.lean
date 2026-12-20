@@ -77,7 +77,7 @@ private theorem shells {C q : ℝ} (hC : 0 ≤ C) (hq : 0 < q) (hq4 : q < 4)
     positivity
   | succ k ih =>
     let p : ℂ → Prop := fun z => ‖z‖ ≤ (2 : ℝ)^(m+1)
-    letI : DecidablePred p := fun z => inferInstanceAs (Decidable (‖z‖ ≤ (2 : ℝ)^(m+1)))
+    let _ : DecidablePred p := fun z => inferInstanceAs (Decidable (‖z‖ ≤ (2 : ℝ)^(m+1)))
     let a := t.filter p
     let b := t.filter (fun z => ¬p z)
     have hab : a + b = t := Multiset.filter_add_not p t

@@ -94,8 +94,8 @@ private theorem count_cons (n : ℕ) (a : ℂ) (s : Multiset ℂ) :
     (2 : ℝ)^diskCount (a ::ₘ s) n =
       (if ‖a‖ ≤ (2 : ℝ)^n then (2 : ℝ) else 1) * 2^diskCount s n := by
   by_cases ha : ‖a‖ ≤ (2 : ℝ)^n
-  · simp [diskCount, Multiset.filter_cons, ha, pow_succ, mul_comm]
-  · simp [diskCount, Multiset.filter_cons, ha]
+  · simp [diskCount, ha, pow_succ, mul_comm]
+  · simp [diskCount, ha]
 
 private theorem product_center (n : ℕ) (s : Multiset ℂ) :
     (2 : ℝ)^diskCount s n * ‖(s.map ((5/2 : ℂ) - ·)).prod‖ ≤ ‖product n s (5/2)‖ := by
