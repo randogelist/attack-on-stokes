@@ -13,8 +13,9 @@ theorem integral_split (K : Type) [Field K] [NumberField K] {k d : ℕ} (hk : 0 
     (Polynomial.X ^ k - Polynomial.C (d : 𝓞 K) : Polynomial (𝓞 K)).Splits := by
   refine Polynomial.Splits.of_splits_map_of_injective
     (i := algebraMap (𝓞 K) K) RingOfIntegers.coe_injective ?_ ?_
-  · simpa only [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X,
-      Polynomial.map_C, map_natCast] using hs
+  · rw [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X, Polynomial.map_C,
+      map_natCast]
+    exact hs
   · intro a ha
     have hi : IsIntegral (𝓞 K) a := by
       refine ⟨Polynomial.X ^ k - Polynomial.C (d : 𝓞 K),
@@ -29,7 +30,9 @@ theorem reduce_split (K : Type) [Field K] [NumberField K] {k d q : ℕ}
     (hs : (Polynomial.X ^ k - Polynomial.C (d : K) : Polynomial K).Splits)
     (f : 𝓞 K →+* ZMod q) :
     (Polynomial.X ^ k - Polynomial.C (d : ZMod q) : Polynomial (ZMod q)).Splits := by
-  simpa only [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X,
-    Polynomial.map_C, map_natCast] using (integral_split K hk hs).map f
+  have h := (integral_split K hk hs).map f
+  rw [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X, Polynomial.map_C,
+    map_natCast] at h
+  exact h
 
 end FrontierPrime.SC

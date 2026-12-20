@@ -15,11 +15,11 @@ theorem card_of_root_pairs {K : Type} [Field K] [NumberField K] {m : ℕ}
   have hcount (c : K) : (Polynomial.nthRootsFinset m c).card ≤ m := by
     rw [Polynomial.nthRootsFinset_def]
     exact (Multiset.toFinset_card_le _).trans (Polynomial.card_nthRoots m c)
-  let T := (Polynomial.nthRootsFinset m (2 : K)).product (primitiveRoots m K)
+  let T := (Polynomial.nthRootsFinset m (2 : K)) ×ˢ (primitiveRoots m K)
   have hmem (σ : K ≃ₐ[ℚ] K) : (σ a, σ g) ∈ T := by
     refine Finset.mem_product.mpr ⟨?_, ?_⟩
     · apply (Polynomial.mem_nthRootsFinset hm _).mpr
-      simpa using congrArg σ ha
+      rw [← map_pow, ha, map_ofNat]
     · exact (mem_primitiveRoots hm).mpr (hg.map_of_injective (f := σ) σ.injective)
   let f : (K ≃ₐ[ℚ] K) → ↥T := fun σ => ⟨(σ a, σ g), hmem σ⟩
   have hinj : Function.Injective f := by

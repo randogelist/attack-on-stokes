@@ -31,7 +31,7 @@ theorem primitive_of_radical_split {K : Type} [Field K] [NumberField K]
     exact (two_ne_zero : (2 : AlgebraicClosure K) ≠ 0) ha.symm
   have descend (b : AlgebraicClosure K) (hb : b ^ m = 2) : ∃ t : K, i t = b := by
     have hr : ((Polynomial.X ^ m - Polynomial.C 2 : Polynomial K).map i).IsRoot b := by
-      simp only [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X,
+      rw [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X,
         Polynomial.map_C, map_ofNat, Polynomial.IsRoot.def, Polynomial.eval_sub,
         Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C, hb, sub_self]
     exact hs.mem_range_of_isRoot (Polynomial.monic_X_pow_sub_C _ hm.ne').ne_zero hr

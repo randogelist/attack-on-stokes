@@ -15,7 +15,7 @@ theorem reflection {K : Type} [Field K] [NumberField K] [IsGalois ℚ K] {m : �
     ∃ (a : K) (τ : K ≃ₐ[ℚ] K), a ^ m = 2 ∧ τ a = a ∧
       ∀ (k : ℕ), 0 < k → ∀ u : K, u ^ k = 1 → τ u = u⁻¹ := by
   let e : K →+* ℂ := (IsAlgClosed.lift (R := ℚ) : K →ₐ[ℚ] ℂ).toRingHom
-  have he2 : e 2 = 2 := by simp
+  have he2 : e 2 = 2 := by rw [map_ofNat]
   let r : ℝ := (2 : ℝ) ^ ((m : ℝ)⁻¹)
   have hr : r ^ m = 2 := Real.rpow_inv_natCast_pow (by norm_num) hm.ne'
   have hc : (r : ℂ) ^ m = 2 := by

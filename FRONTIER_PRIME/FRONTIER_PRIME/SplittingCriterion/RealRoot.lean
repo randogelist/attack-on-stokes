@@ -16,7 +16,7 @@ theorem real_conjugation (K : Type) [Field K] [NumberField K] [IsGalois ℚ K] {
     ∃ (a : K) (τ : K ≃ₐ[ℚ] K), a ^ m = 2 ∧ τ a = a ∧
       ∀ z : K, z ^ m = 1 → τ z = z⁻¹ := by
   let e : K →+* ℂ := (IsAlgClosed.lift (R := ℚ) : K →ₐ[ℚ] ℂ).toRingHom
-  have he2 : e 2 = 2 := by simp
+  have he2 : e 2 = 2 := by rw [map_ofNat]
   let r : ℝ := (2 : ℝ) ^ ((m : ℝ)⁻¹)
   have hr : r ^ m = 2 := Real.rpow_inv_natCast_pow (by norm_num) hm.ne'
   have hc : (r : ℂ) ^ m = 2 := by
