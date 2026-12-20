@@ -34,6 +34,23 @@ assert(combined.has('QQRH_PartB.main') && combined.has('RHRed.LocalCap'))
 assert(!combined.has('QQRH_PartA.Arithmetic') && !arithmetic.has('QQRH_PartA.main'))
 assert([...source.keys()].every(k=>graph('QQRH_PartA').has(k)||combined.has(k)||arithmetic.has(k)))
 const a = source.get('QQRH_PartA.main')
+const unified = source.get('QQRH_PartA.Combined')
+assert(unified.includes('⟨partA, PartB.partB, cofinal_of_project_cap, partAB⟩'))
+const partB = read('../qqrh-part-b/QQRH_PartB/main.lean')
+const partAName = 'QQRHPrimeRootArithmetic.PartA.'
+const names = (text, prefix) => text.split('\n').filter(l=>l.startsWith(prefix)).map(l=>l.slice(prefix.length).trim())
+for (const [prefix, additional, count] of [
+  ['#check ', ['after_partB','partAB','unified'], 7],
+  ['#print axioms ', ['allSlopes_of_project_cap','cofinal_of_project_cap','after_partB','partAB','unified'], 24]
+]) {
+  const expected = new Set([...names(a,prefix), ...names(partB,prefix),
+    ...additional.map(d=>partAName+d)])
+  const actual = names(unified,prefix)
+  assert.equal(actual.length,count,prefix)
+  assert.deepEqual(new Set(actual),expected,prefix)
+  assert.equal(expected.size,count,prefix)
+}
+console.log('Combined covers 7 type checks and 24 distinct axiom reports.')
 assert(a.includes('CX_this K → (RHMaster.CofinalSlopeQQRH → _root_.RiemannHypothesis) :='))
 assert(a.includes('CX_this PartB.score → (RHMaster.CofinalSlopeQQRH → _root_.RiemannHypothesis) :='))
 assert(a.includes('fun _ => rh_of_cofinal'))

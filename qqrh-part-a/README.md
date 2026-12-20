@@ -1,9 +1,20 @@
-# QQRH Part A
+# QQRH Parts A and B
 
-PreLean source for the frozen statement in §02a of the prime-root arithmetic register.
-The files are prepared for Lean 4.33.0. No Part A worker result is claimed.
+## Unified native target
 
-## Primary target
+`+QQRH_PartA.Combined:leanArts`
+
+One Lean 4.33.0 job checks both original mains. The theorem
+`QQRHPrimeRootArithmetic.PartA.unified` pairs the generic Part A implication
+with the frozen Part B witness, cofinal slopes and the RH conclusion.
+The same module emits seven type checks and 24 distinct axiom reports.
+This keeps the report complete when compatible imports come from the cache.
+Match the job to its exact source revision and check the terminal build
+and the reports together.
+
+The independent §09 estimates in `Arithmetic` are outside this run.
+
+## Part A alone
 
 `+QQRH_PartA.main:leanArts`
 
@@ -73,5 +84,6 @@ and three growth modules. The other 60 modules in the closure's import
 graph are already supplied by Part B and HVRResolvent.
 
 `CheckPrelean.cjs` checks source structure, separation of the three targets,
-and finite algebraic examples. Each target requests its own axiom reports.
-Native elaboration, kernel checking and those reports remain pending.
+finite algebraic examples and the unified report list against both mains.
+It reads the sibling Part B source. Native evidence comes from the assigned
+worker for the submitted commit.
