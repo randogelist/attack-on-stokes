@@ -13,7 +13,7 @@ open Filter
 
 namespace AttackOnTPC.RHTPC
 
-private theorem packet_rescale {n : ℕ} (hn : 0 < n) (t m : ℕ) {u : ℝ} (hu : 0 < u) :
+theorem packet_rescale {n : ℕ} (hn : 0 < n) (t m : ℕ) {u : ℝ} (hu : 0 < u) :
     (n : ℝ)^2 * logPacket (u + t + 4) m n =
       ((u + t + 4) / u)^m * (n : ℝ)^(-(t : ℝ)) * (n : ℝ)^(-(2:ℝ)) *
         logPacket u m n := by

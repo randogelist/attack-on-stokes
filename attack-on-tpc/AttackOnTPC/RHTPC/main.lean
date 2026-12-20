@@ -1,3 +1,4 @@
+import AttackOnTPC.RHTPC.Spine.MellinCoefficients
 import AttackOnTPC.RHTPC.Spine.SignedAbel
 import AttackOnTPC.RHTPC.Spine.PacketCutoff
 import AttackOnTPC.RHTPC.Spine.HadamardMass
@@ -26,9 +27,10 @@ import AttackOnTPC.RHTPC.Spine.Reverse
 /-!
 # RH and ordinary twin primes, conditional on the mixed sieve inequality
 
-The sole proposed conjecture is CX_RH_TPC_MIXED_SIEVE. The four lemmas in
-AnalyticEstimates have an alternative three-input route below. Both require
-analytic proofs to reach ConditionalClosure.
+The arithmetic input is CX_RH_TPC_MIXED_SIEVE. The receivers below
+give sufficient analytic estimates. The last one uses complete Mellin
+coefficients and one-sided finite progression sums. Its four analytic
+parameters are open proof obligations.
 -/
 
 set_option autoImplicit false
@@ -93,8 +95,13 @@ theorem conditionalClosure_of_signed_tests
   conditionalClosure_of_windows (integratedEstimate_of_hadamard hf hm)
     (deficitTest_of_packetGap hg) (abelWindows_of_signed he)
 
+theorem conditionalClosure_of_coefficients
+    (hf : IntegratedExplicitFormula) (hm : HadamardMassIdentity)
+    (hc : MellinCoefficients) (he : SignedAbelTest) : ConditionalClosure :=
+  conditionalClosure_of_signed_tests hf hm (packetGap_of_coefficients hc) he
+
 end AttackOnTPC.RHTPC
 
 #print axioms AttackOnTPC.RHTPC.eventualSlope
 #print axioms AttackOnTPC.RHTPC.hadamard_mass_lt
-#print axioms AttackOnTPC.RHTPC.conditionalClosure_of_signed_tests
+#print axioms AttackOnTPC.RHTPC.conditionalClosure_of_coefficients

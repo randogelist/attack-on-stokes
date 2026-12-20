@@ -40,9 +40,9 @@ theorem logPacket_bounds {b : ℝ} (hb : 0 < b) (m : ℕ) {n : ℕ} (hn : 2 ≤ 
   unfold logPacket
   refine ⟨by positivity, (div_le_one (Real.rpow_pos_of_pos hp _)).2 ?_⟩
   rw [Real.rpow_def_of_pos hp, mul_comm (Real.log n) b]
-  exact Real.pow_div_factorial_le_exp (mul_nonneg hb.le hl) m
+  exact Real.pow_div_factorial_le_exp _ (mul_nonneg hb.le hl) m
 
-private theorem packet_zero_phase (τ : ℝ) {n : ℕ} (hn : 2 ≤ n) :
+theorem packet_zero_phase (τ : ℝ) {n : ℕ} (hn : 2 ≤ n) :
     ‖(n : ℂ)^(-(τ : ℂ) * Complex.I)‖ = 1 := by
   rw [Complex.norm_natCast_cpow_of_pos (by omega : 0 < n)]
   simp
