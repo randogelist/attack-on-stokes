@@ -8,7 +8,8 @@ Receipts   DAI/URH_WX_NATIVE.md lists the source revisions checked.
 Extension  Worker 1 checked URHWX03ConductorCheck via URHWXPreleanCheck at 46b0812e33.
            Worker 2 checked URHWX03PowerCheck and URHWX03ClassificationCheck
            via URHWXExtensionCheck at 32785d4522.
-Latest     Worker 2 checked URHWX03BlockCheck at 9f8d633527.
+Block      Worker 2 checked URHWX03BlockCheck at 9f8d633527.
+Latest     URHWX03SplitCheck is uncompiled PreLean.
 Source     OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
 Namespace  Secondgen.Admission.OddURH.WX03
 Paper      DAI/URH_WX03_PRELEAN.md
@@ -19,6 +20,19 @@ Selected obligation
 
 Write H for TheEndOfRH.RHAxioms.selectedFamilies.finiteHecke.
 The same input occurs as h3 in R_READOUT and classField in R_IMAGE.
+
+For Euler products over varying base fields take M : EulerModel H.
+Each object has a strip match, a positive width and a logarithmic
+coefficient row supported on prime powers. The new constructors are
+
+  selected_search M (h : ∀ L, ∃ k, M.Found L k)
+  selected_probes M hb hf hs (h : ∀ L, (M.preview hf B S L).Nonempty)
+
+The first uses a finite part of the actual carrier per witness.
+The second uses hb : M.Over B, hf : M.FiniteRows and a proof
+hs : M.Sufficient B S that the chosen columns span. Both return
+shortest literal lists. Where the joint application accepts h3
+directly, selected_joint_search needs no extra prime span test.
 
 For one finite product of Dirichlet labels per selected object, use
 M : BlockModel H. The width counts arithmetic factors. The provider
@@ -410,3 +424,93 @@ and grid targets. The earlier joint checks do not import the new block target.
     take just M on the WX-03 side. The two readings remain separate.
     selected_joint_stages applies selected_mixed_of_stages M h to
     WX01.selected_joint_orders with all other arguments unchanged.
+
+Varying base fields and finite coefficient comparisons, uncompiled
+-----------------------------------------------------------------
+
+  +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX03SplitCheck:leanArts
+
+Sections 19–23 give the argument. This is a separate target. The
+earlier worker reports do not certify its declarations or imports
+at the new revision. A positive result from a finite prefix alone
+requires evidence of sufficiency for that prefix.
+
+  URHWX03FieldLog.lean
+    Transport the field coefficients through a rational isomorphism and
+    pass complete splitting down an embedding.
+
+  URHWX03GaloisCapture.lean
+    Capture an arbitrary literal target in a finite Galois field from one
+    splitting class outside a finite set.
+
+  URHWX03EulerRows.lean
+    Compare a chosen list with a fixed field through its normalized
+    logarithmic coefficients.
+
+  URHWX03SplitModel.lean
+    Search intermediate fields. The sum of the widths is the degree and
+    divides the ambient degree.
+
+  URHWX03PlaceModel.lean
+    Construct Euler rows from local factors over varying base fields.
+    Exceptional places may depend on the object.
+
+  URHWX03PoleCount.lean
+    Add the orders seen from the real ray at one. Successful lists have
+    total order one.
+
+  URHWX03LinearProbes.lean
+    Choose finitely many columns and reconstruct all original rows by one
+    linear map.
+
+  URHWX03FieldProbes.lean
+    For r distinct selected rows and u candidate fields there is a
+    spanning set of at most r + u prime-power columns.
+
+  URHWX03SumSearch.lean
+    Store the attainable partial sums at each length. Repetition of a
+    vector is allowed.
+
+  URHWX03AnchorSearch.lean
+    Reserve the designated occurrence before filling the tail. Each sum has
+    an ordered realization.
+
+  URHWX03SplitSpectrum.lean
+    Compare degrees and sampled coefficients jointly. Distinct objects with
+    equal rows can share a representative.
+
+  URHWX03SplitProvider.lean
+    Minimize the count over all literal providers. Any sufficient sampling
+    gives the same length spectrum.
+
+  URHWX03PrefixSearch.lean
+    A failed finite prefix rejects an object. For finitely many rows a
+    common cutoff is eventually exact.
+
+  URHWX03LocalModel.lean
+    Combine different splitting fields on finite parts, or on all objects
+    when the set of coefficient rows is finite.
+
+  URHWX03LocalTests.lean
+    Give the exact criterion using a finite subfamily for each successful
+    list. No common field for the family is required.
+
+  URHWX03PrimeBasis.lean
+    Recover all columns from prime columns exactly when one common linear
+    map with prime evaluations exists.
+
+  URHWX03SplitTrace.lean
+    Characterize a passing trace comparison on the chosen list by the field
+    row and the span of the prime columns.
+
+  URHWX03WholeFields.lean
+    Every provider with the literal reading on the trivial Hecke sector
+    must use count one at every object.
+
+  URHWX03BlockSplit.lean
+    Specialize to the cyclotomic splitting field of a Dirichlet block and
+    identify both searches at a common level.
+
+  URHWX03SplitCheck.lean
+    Pass the literal provider into the seven-input, shared order and joint
+    grid applications. The selected data remain open.

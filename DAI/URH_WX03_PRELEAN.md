@@ -48,6 +48,15 @@ along factorial levels for each object with a successful list.
 Under a block model the same criterion characterizes `MixedSupply`
 in the [joint URH applications](URH_JOINT_CLOSURE.md).
 
+**Sections 19–23.** The uncompiled [split-prime target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03SplitCheck.lean)
+allows Euler products over different base fields. A constant first
+coefficient at almost all completely split primes confines **every**
+literal target to a subfield of a finite Galois extension. A finite
+search with repeated factors then recovers all attainable lengths,
+given the relevant coefficient rows and a spanning set of columns.
+Section 23 identifies precisely when the same list also admits the
+stronger trace comparison.
+
 ## 1. What must be constructed
 
 Let $H$ denote `TheEndOfRH.RHAxioms.selectedFamilies.finiteHecke`.
@@ -1164,3 +1173,245 @@ motivic orders as hypotheses. Section 17's zero inclusions alone
 do not give this trace input. The outstanding arithmetic tasks are
 to identify the actual selected blocks and exhibit a successful
 stage for every selected object.
+
+## 19. What the completely split primes determine
+
+The [Euler model](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03EulerRows.lean)
+assigns to each selected object $L$ a positive integer $w_L$, a
+function $V_L$ holomorphic on $\mathbb C\setminus\{1\}$ with a
+`StripMatch` to $h_L$, and a sequence $a_L$ supported on prime
+powers. Its Dirichlet series converges absolutely for $\Re s>1$ and
+
+$$
+V_L(s)=\exp\left(\sum_{m\ge 2} a_L(m)m^{-s}\right)
+\qquad (\Re s>1).
+$$
+
+Fix a finite Galois extension $B/\mathbb Q$. It may be nonabelian.
+The extra hypothesis `M.Over B` says that for each $L$, outside a
+finite set of rational primes depending on $L$,
+
+$$
+p\text{ splits completely in } B \quad\Longrightarrow\quad a_L(p)=w_L.
+$$
+
+For example, the [place construction](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03PlaceModel.lean)
+uses a base field $k_L$ embedding in $B$ and local factors
+$(1-\alpha_v(Nv)^{-s})^{-1}$ with $|\alpha_v|\le 1$. Supply the
+Euler product, its continuation and the selected strip match. The
+WX-01 place series gives the row
+
+$$
+a_L(m)=\sum_{(v,j):\,j\ge 1,\,(Nv)^j=m}\frac{\alpha_v^j}{j}.
+$$
+
+At a completely split prime of $B$ there are $[k_L:\mathbb Q]$
+places of norm $p$ in $k_L$. If their parameters are one outside
+a fixed finite set of exceptional places, take $w_L=[k_L:\mathbb Q]$.
+A deleted place can be recorded by $\alpha_v=0$. Its coefficients
+remain in the comparison with that value. No assumption on the
+selected function outside the strip is needed.
+
+**Capture of the target.** Write $b_K$ for the
+[field row](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03FieldLog.lean)
+obtained by taking every parameter equal to one for $K$. Suppose
+$b_K(p)=w$ for every completely split prime of $B$ outside a finite
+set $E$. Then
+
+$$
+w=[K:\mathbb Q]\qquad\text{and}\qquad K\hookrightarrow_{\mathbb Q} B.
+$$
+
+To see this, embed both fields in a finite Galois field $T$.
+Rational isomorphisms preserve the ideal series and therefore all
+the normalized logarithmic coefficients. By the pole comparison of
+Section 13 there is a prime outside $E$ splitting completely in $T$.
+It splits in $K$ and $B$, giving the degree. Now every completely
+split prime of $B$ outside $E$ gives $[K:\mathbb Q]$ places of norm
+$p$ in $K$. The fundamental identity for ramification and inertia
+forces complete splitting in $K$. To apply `Descent.le_of_splitting`,
+also exclude the primes dividing the discriminant of the image of
+$B$. Residue degree one in that image then suffices. The normal
+core and pole argument of Section 13 gives the desired containment.
+This [descent](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03GaloisCapture.lean)
+uses just the splitting class. It does not assert that all subfields
+with the same zeta function are isomorphic.
+
+**The list criterion.** For a proposed list $f$ of $k$ whole objects,
+allowing repetitions, write $a_f=\sum_i a_{f(i)}$ and
+$w_f=\sum_i w_{f(i)}$. Under `M.Over B`,
+
+$$
+\exists d,\ d.\mathrm{val}|_S=\prod_i h_{f(i)}
+\quad\Longleftrightarrow\quad
+\exists F\subseteq B,\quad a_f=b_F .
+$$
+
+Here $S$ denotes the critical strip and $F$ ranges over the
+intermediate fields over $\mathbb Q$. For necessity, analytic
+uniqueness extends the product identity off the pole. Uniqueness of
+normalized logarithms gives coefficient equality for the original
+target $K$. Take the union of the finitely many exceptional sets of
+the list and apply capture with $w=w_f$. Replace $K$ by its image
+$F$. Conversely, exponentiating the equal logarithms gives the
+ideal series of $F$ on the right half-plane. The product of the
+$V_{f(i)}$ itself supplies its continuation. Thus the
+[test](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03SplitModel.lean)
+needs no prior choice of continuations for all candidate fields.
+Every passing list satisfies
+
+$$
+1\le k\le w_f=[F:\mathbb Q],\qquad w_f\mid [B:\mathbb Q].
+$$
+
+An independent [pole test](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03PoleCount.lean)
+applies when $(r-1)^{d_L}V_L(r)$ has a finite nonzero limit as
+$r\downarrow1$ for supplied $d_L\in\mathbb N$. Multiplying limits and
+comparing with the nonzero Dedekind residue forces $\sum_i d_{f(i)}=1$.
+If every $d_L$ is zero or one, exactly one occurrence has order one.
+For [the trivial Hecke sector](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03WholeFields.lean)
+every literal provider has count one at every object, with no common
+field hypothesis.
+
+## 20. A small set of exact coefficient comparisons
+
+Suppose there are $r$ distinct selected coefficient rows and $u$
+intermediate fields of $B$. The latter set is finite by the primitive
+element theorem. Form a matrix with the $r+u$ rows $a_L,b_F$, retaining
+one copy of each selected row. Its columns $v_m$ are indexed by
+integers $m\ge 0$. Columns off the prime powers vanish.
+
+Select a maximal independent subfamily of the prime-power columns.
+Its index set $P$ has at most $r+u$ elements. Each $v_m$ is a linear
+combination of $v_j$ for $j\in P$. The [interpolation map](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03LinearProbes.lean)
+uses those coefficients and evaluates directly at the retained
+indices. It reconstructs every original row, hence also any sum of
+rows with any multiplicities. In particular,
+
+$$
+a_f=b_F\quad\Longleftrightarrow\quad
+\forall j\in P,\ a_f(j)=b_F(j).
+$$
+
+The [source condition](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03FieldProbes.lean)
+`M.Sufficient B P` asks only for the spanning property. The bound is
+on the number of indices. It gives no upper bound for the largest
+index and no procedure for certifying the span from a finite prefix
+alone. All comparisons use exact values.
+
+## 21. Finding all lengths with repetitions
+
+Use the vectors $x_L=(w_L,a_L|_P)$ and $y_F=([F:\mathbb Q],b_F|_P)$.
+The available set $A=\{x_L\}$ is finite because identical rows have
+the same width, as seen at one common split prime outside both
+exceptional sets. Let $D=\{y_F\}$ and $d=[B:\mathbb Q]$. Compute
+
+$$
+R_0=\{0\},\qquad R_{j+1}=\{a+x:a\in A,\ x\in R_j\}.
+$$
+
+The [recursion](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03SumSearch.lean)
+stores at most $|A|^j$ sums at step $j$. For a designated $L$ keep
+exactly the $k$ with
+
+$$
+1\le k\le d,\qquad (x_L+R_{k-1})\cap D\ne\varnothing.
+$$
+
+Any occurrence of $L$ can be [removed first](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03AnchorSearch.lean).
+Conversely put $L$ itself in front of representatives of the remaining
+vectors. This works even if many objects have identical vectors.
+When $P$ spans, the [result](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03SplitSpectrum.lean)
+`M.preview hf B P L` is exactly the set of attainable lengths.
+If every set is nonempty, the [provider](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03SplitProvider.lean)
+uses the least length for each object and reads every $d$ literally.
+
+**A repeated constituent.** At the level of finite tables, take the
+permutation group on three letters. At the identity, a transposition
+and a three-cycle, respectively, use the three rows
+$1=(1,1,1)$, $\varepsilon=(1,-1,1)$ and $\rho=(2,0,-1)$.
+The coset actions of subgroups of orders $6,3,2,1$ have rows
+$1$, $1+\varepsilon$, $1+\rho$ and $1+\varepsilon+2\rho$.
+For $\rho$ the attainable lengths are $\{2,4\}$. The length-four
+case uses the same object twice. This calculation illustrates the
+search on finite tables. Applying it to selected functions requires
+the identifications and local coefficient comparisons above.
+
+**Negative certificates.** At any finite set of indices, every
+genuine list survives. Enlarging the index set can only remove
+lengths. Take all prime powers up to $t$. Once $t$ includes a
+spanning set, the answer is exact simultaneously for every object.
+Thus, for finitely many distinct rows under `M.Over B`, failure of
+the everywhere literal provider is equivalent to an empty result for
+some object at some finite cutoff. The [prefix theorem](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03PrefixSearch.lean)
+requires no proof of spanning to reject. An unchanged answer across
+several cutoffs does not certify success.
+
+## 22. Different splitting fields for different objects
+
+With `M.Local`, each object has its own finite Galois field and
+exceptional set. Complete splitting passes down through a rational
+embedding. Taking a common Galois extension for two fields therefore
+preserves both conditions. [Induction](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03LocalModel.lean)
+gives one field for any finite part of the selected family. If the
+set of distinct rows is finite, take just one representative per
+row. The width is intrinsic by the same two-field argument, so the
+resulting field works for the entire family.
+
+In general, `M.Found L k` uses a finite set of actual selected
+objects containing $L$, a common field and a sufficient column set
+for that finite part. It requires the search to return $k$ there.
+Any such witness gives a literal list in the full family. Conversely,
+under `M.Local` take the objects of any literal list as the finite
+part and apply Sections 19–21. This proves the
+[local criterion](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03LocalTests.lean)
+`M.Found L k ↔ AtLength H L k`. Each successful witness already
+supplies the splitting input for its designated object. Thus for
+an arbitrary Euler model, success for every object is equivalent to
+the conjunction of `M.Local` and existence of a literal provider.
+Failure on one finite subfamily cannot exclude an additional
+companion outside it.
+
+For a [Dirichlet block](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockSplit.lean)
+take the cyclotomic field at a multiple of the original moduli.
+Outside the divisors of that level, complete splitting forces the
+residue one and hence the block width as the first trace. At a
+common level with finitely many rows the exact vector search gives
+the same spectrum as the disjoint subgroup search of Section 15.
+
+## 23. When the same list supplies a trace comparison
+
+Fix $f$ of length $k$ and a target field $K$. Form just the list
+columns $v_m=(a_{f(i)}(m))_i$, without field rows. The
+[criterion](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03SplitTrace.lean)
+for a passing `TraceList` on these very objects and $K$ is
+
+$$
+a_f=b_K
+\quad\text{and}\quad
+\forall m,\quad v_m\in\operatorname{span}_{\mathbb C}\{v_p:p\text{ prime}\}.
+$$
+
+For necessity the corrections in a passing comparison are one.
+By analytic uniqueness and normalized logarithms, the positive-index
+coefficients are obtained by the common linear map on the trace
+functions. Evaluation at any index is therefore a linear combination
+of evaluations on the finite class set. Each class evaluation occurs
+at a prime by `good_prime`. The zero column at index zero is automatic.
+
+Conversely choose at most $k$ [prime columns](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03PrimeBasis.lean)
+spanning all columns. Use the chosen indices as the class set and
+their row restrictions as the traces. Interpolation evaluates every
+input function correctly at each chosen prime. With corrections one
+and errors zero, the field row equality supplies the logarithm for
+the sum of the traces. This constructs the abstract comparison with
+no assertion that these indices identify actual Galois conjugacy classes.
+
+**Selected scope.** In [the new target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03SplitCheck.lean)
+`selected_search M h` takes an Euler model of the actual finite Hecke
+family and a successful finite witness for every object. The joint
+application `selected_joint_search` passes the literal provider directly
+to `WX01.selected_joint_providers`, so the prime span condition is
+unnecessary there. It retains the Grand completions, grids, image and
+motivic orders. No such selected model or collection of witnesses
+has been obtained. WX-03 and WX-I03 remain open.

@@ -77,6 +77,22 @@ input. The auxiliary selected_block_record uses M alone and only
 guarantees zero inclusion in the assigned field. The selected model
 and the successful lists remain open.
 
+Sections 19–23 and URHWX03SplitCheck add an uncompiled route for
+Euler products over varying base fields. With an EulerModel M of H,
+give each L a positive integral first coefficient at almost every
+prime splitting completely in a finite Galois field. The field can
+depend on L. For any proposed list a common field exists, and all
+literal targets embed into it. Compare the sum of the logarithmic
+coefficient rows with its intermediate fields, including prime powers
+and exceptional factors. A finite set of spanning columns suffices.
+
+The exact search obligation is ∀ L, ∃ k, M.Found L k. Each search
+uses actual selected objects and permits repeated factors. A positive
+witness supplies a shortest literal list via selected_search M h.
+Under M.Local the condition is necessary as well. selected_joint_search
+uses the product directly at the joint grid composition. The selected
+Euler model and the required witnesses remain open.
+
 [ ] Put H = F.finiteHecke. For each L : H.Object, decide whether its
     strip value agrees with some d : LiteralDedekindValue. If so, use
     the one-factor product. trivialSector_product verifies the trivial
@@ -198,6 +214,26 @@ Lean namespace  Secondgen.Admission.OddURH
   URHWX03ClassCoefficients.lean  WX03.ClassCoefficients.character and at_prime
   URHWX03BlockTrace.lean      WX03.BlockModel.trace_iff and mixed_iff_stages
   URHWX03BlockCheck.lean      WX03.selected_blocks, selected_stages, selected_block_record and selected_joint_stages
+  URHWX03FieldLog.lean             WX03.Descent.row_congr and split_of_embedding
+  URHWX03GaloisCapture.lean        WX03.Descent.capture_of_split and embeds_of_equal
+  URHWX03EulerRows.lean            WX03.EulerRow.field_iff and EulerModel.fixed_iff
+  URHWX03SplitModel.lean           WX03.EulerModel.test, target and bound
+  URHWX03PlaceModel.lean           WX03.PlacePresentation.first_at_split and over
+  URHWX03PoleCount.lean            WX03.LeadingOrder.unique and EulerModel.pole_sum
+  URHWX03LinearProbes.lean         WX03.Probes.small and Probes.Resolves.interpolate
+  URHWX03FieldProbes.lean          WX03.EulerModel.probe_bound and sample_iff
+  URHWX03SumSearch.lean            WX03.SumSearch.mem_steps and step_bound
+  URHWX03AnchorSearch.lean         WX03.SumSearch.indexed and lengths_mono
+  URHWX03SplitSpectrum.lean        WX03.EulerModel.mem_preview and mem_exact
+  URHWX03SplitProvider.lean        WX03.ListsExist.shortest and EulerModel.literal_iff
+  URHWX03PrefixSearch.lean         WX03.EulerModel.stabilizes and rejection_iff
+  URHWX03LocalModel.lean           WX03.EulerModel.finite_common and common_of_finite_rows
+  URHWX03LocalTests.lean           WX03.EulerModel.found_iff and local_iff
+  URHWX03PrimeBasis.lean           WX03.Probes.of_classes and classes_iff
+  URHWX03SplitTrace.lean           WX03.EulerModel.compared_iff and mixed_iff
+  URHWX03WholeFields.lean          WX03.WholeFields.singleton and trivial_count
+  URHWX03BlockSplit.lean           WX03.BlockModel.local_model, compare and compare_prefix
+  URHWX03SplitCheck.lean           WX03.selected_search, selected_probes and selected_joint_search
   URHWXTrivial.lean  L112  ResidualProducts
   URHWXTrivial.lean  L118  literalProduct_iff_residual
   URHWXTrivial.lean  L163  productOfOddMatches
