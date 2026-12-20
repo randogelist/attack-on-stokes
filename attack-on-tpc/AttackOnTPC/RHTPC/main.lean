@@ -1,3 +1,4 @@
+import AttackOnTPC.RHTPC.Spine.PacketCutoff
 import AttackOnTPC.RHTPC.Spine.HadamardMass
 import AttackOnTPC.RHTPC.Spine.EulerSlope
 import AttackOnTPC.RHTPC.Spine.OddEuler
@@ -78,5 +79,10 @@ theorem conditionalClosure_of_classical_inputs
     (hf : IntegratedExplicitFormula) (hm : HadamardMassIdentity)
     (hz : DeficitRatio) (hb : CubeBV) : ConditionalClosure :=
   conditionalClosure_of_zero_and_row_estimates hf (zeroMassBound_of_hadamard hm) hz hb
+
+theorem conditionalClosure_of_mellin_gap
+    (hf : IntegratedExplicitFormula) (hm : HadamardMassIdentity)
+    (hg : MellinPacketGap) (hb : CubeBV) : ConditionalClosure :=
+  conditionalClosure_of_classical_inputs hf hm (deficitRatio_of_packetGap hg) hb
 
 end AttackOnTPC.RHTPC
