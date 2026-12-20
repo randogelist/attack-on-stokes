@@ -1088,6 +1088,7 @@ Current gap:
   DAI/URH_WX06_PRELEAN.md derives two equivalent finite tests from the WX-04 completion hypotheses. The scaled comparison and the polynomial root count both tend to the off-axis multiplicity. An independent upper bound for the selected objects is still required.
   Sections 7–8 prepare the fixed-disk equivalence from LocalEuler. WX06.selected_urh_iff_order_windows also assumes the three downward providers and the signed-order cases for all motives. No native result for this second target is claimed.
   DAI/URH_WX06_PROBES_PRELEAN.md gives the discrete BX-31..BX-33 route. WX06.selected_grand_sparse_of_probes replays h6 on the WX-04 readings given the matched residual probes, continuation and selected image. This third target is PreLean only.
+  Pass 4 prepares selected_grand_sparse_of_poles and selected_grand_sparse_of_mixed_poles with the original h6 quantifiers. The direct route uses the continued product and the selected right-zero transfer. See DAI/URH_WX06_EVEN_PRELEAN.md.
 WX -> BX exit criterion:
   Complete paper derivation of the exact bound at unbounded anchors, or a proved sufficient quantitative estimate. Under AxisReadout alone, O(1/B), liminf <=1, or 1+o(1) alone is insufficient. AXL-09/12 supply reciprocal-error and signed-mean alternatives; DL-09 has stronger reflected-pair variants.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
@@ -5006,6 +5007,7 @@ Available composition:
   DAI/URH_WX06_PRELEAN.md section 5 connects the tests to model energy under a nonvanishing analytic normalization. DAI/URH_WX06_PRELEAN_PREFIX.txt indexes the Worker 1 check at 94d15bd5d9 for the BX-13 restriction, Cayley transfer, representative estimates and both conditional roots.
   The separate URHWX06FiniteCheck target prepares the disk nonvanishing criterion, the analytic unit and positive-product implications, and the fixed-disk test. The selected model, matches and estimates remain inputs.
   URHWX06ProbeCheck prepares WX06.GrandImage.of_probes from two subpower readings and a sampled Mellin identity at the center. The character route takes reconstruction and a separate arithmetic match. See DAI/URH_WX06_PROBES_PRELEAN.md for the two sampling estimates and their evidence status.
+  URHWX06PolarCheck prepares the single-object even-reading consequence of §65.2 at ResidualProbes, plus finite-pole constructors. WX06.GrandImage.of_even returns the existing radius field. The weaker one-sided average (65.1) remains a paper route. Source only, indexed in DAI/URH_WX06_EVEN_PRELEAN.md.
   BX-19 and BX-20 replace the energy input by either exact vanishing liminf under P. BX-21 constructs P from the stated Euler germ, absolute moment and holomorphic regularization. The one-sided prime inequalities in Section 43 remain unproved.
   BX-24..BX-26 identify (46.1) with the required energy under (44.1) and P. BX-27..BX-30 give sufficient local and mean-square tests. Section 51.1 binds them to GrandImage.bounds.
   BX-31..BX-35 supply conditional alternatives via literal fixed AHVRPNT readings, a matched upper envelope or (56.2). See Section 57.1 for the remaining arithmetic identification.

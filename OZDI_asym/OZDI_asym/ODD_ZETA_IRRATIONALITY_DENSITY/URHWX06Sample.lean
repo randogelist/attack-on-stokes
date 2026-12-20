@@ -16,6 +16,7 @@ namespace Secondgen.Admission.OddURH.WX06
 open Filter LanglandsAssembly
 open LanglandsAssembly.GrandRHArithmeticSkeleton LanglandsAssembly.GrandRHNativeAnalyticClosure
 open LanglandsAssembly.GrandRHTaylorObstruction
+open LanglandsAssembly.GrandRHPoleRegularization
 open scoped Topology
 
 variable {S : AutomorphicData}
@@ -37,28 +38,34 @@ def SampleCorrection (S : AutomorphicData) (d : S.Datum) (M : ℕ → ℂ) : Pro
     (eulerSeries S d =ᶠ[𝓝 (0 : ℂ)]
       fun w => B w + primeCayley w * (sampledMellin (centeredPrime S d M) w + R w))
 
-theorem mellinMatch_of_center (P : PrimeCayleyContinuationInputs S) (d : S.Datum)
+theorem mellinMatch_of_continuation (C : CayleyHolomorphicContinuation S) (d : S.Datum)
     {M : ℕ → ℂ} (euler : EulerCenter S d) (corr : SampleCorrection S d M) :
-    MellinMatch (P.continuation.regularized d) (centeredPrime S d M) := by
+    MellinMatch (C.regularized d) (centeredPrime S d M) := by
   obtain ⟨A, R, B, ha, hr, hp, hs⟩ := corr
   refine ⟨fun w => deriv primeCayley w * (A w - primeCayley w * R w), ?_, ?_⟩
   · intro w hw
     exact (analytic_cayley_disk.deriv w hw).mul
       ((ha w hw).sub ((analytic_cayley_disk w hw).mul (hr w hw)))
-  have he := P.continuation.centerGerm d
-  have hn := (P.continuation.analytic d 0 (by simp)).continuousAt.eventually_ne
-    (P.continuation.centerNonzero d)
+  have he := C.centerGerm d
+  have hn := (C.analytic d 0 (by simp)).continuousAt.eventually_ne
+    (C.centerNonzero d)
   unfold EulerCenter at euler
   filter_upwards [he.deriv, he, hn, euler, hp, hs] with w hder hval hne hlog hpw hsw
-  have hl : deriv (P.continuation.regularized d) w / P.continuation.regularized d w =
+  have hl : deriv (C.regularized d) w / C.regularized d w =
       poleLogDerivative S d w - deriv primeCayley w * eulerSeries S d w := by
-    change deriv (P.continuation.regularized d) w = deriv (cayleyRegularized S d) w at hder
-    change P.continuation.regularized d w = cayleyRegularized S d w at hval
+    change deriv (C.regularized d) w = deriv (cayleyRegularized S d) w at hder
+    change C.regularized d w = cayleyRegularized S d w at hval
     rw [hder, hval]
     exact hlog
   rw [hpw, hsw] at hl
   simp only [Pi.mul_apply, mellinSlope, (div_eq_iff hne).mp hl]
   ring
+
+/-- Retain the full-package entry point for the radius and energy route. -/
+theorem mellinMatch_of_center (P : PrimeCayleyContinuationInputs S) (d : S.Datum)
+    {M : ℕ → ℂ} (euler : EulerCenter S d) (corr : SampleCorrection S d M) :
+    MellinMatch (P.continuation.regularized d) (centeredPrime S d M) :=
+  mellinMatch_of_continuation P.continuation d euler corr
 
 end Secondgen.Admission.OddURH.WX06
 

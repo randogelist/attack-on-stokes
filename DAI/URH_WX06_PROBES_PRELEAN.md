@@ -4,6 +4,8 @@
 
 The main simplification is to sample the centered error at the integers twice. The first sampling makes the two Abel identities finite. The second gives a shifted L-series of the same error. Its absolute convergence supplies the analytic coefficient of a first-order ODE. Both sampling errors need estimates. Sections 3 and 4 below give these estimates on paper under the register's arithmetic hypotheses.
 
+**[Pass 4 · One even reading and exact pole subtraction](URH_WX06_EVEN_PRELEAN.md).** For the energy conclusion, the new source accepts one even reading at the same sampled identity. It also constructs the correction for finite pole lists under explicit hypotheses and retains the two-reading route for the complex error.
+
 ## 1. What to supply
 
 Fix the actual model $S$, index set $I$, continuation package $P$ and selected right-zero maps. For each $d$ in `residualImage S I`, use its actual coefficients $v_n=S.\mathrm{vonMangoldt}(d,n)$. Set

@@ -29,6 +29,13 @@ conjugate can supply the second bound. URHWX06ProbeCheck prepares
 selected_grand_sparse_of_probes with the original h6 quantifiers.
 This pass is source only.
 
+Pass 4 treats one even reading at the MellinMatch interface and a
+separate direct route for finite poles. See DAI/URH_WX06_EVEN_PRELEAN.md.
+For the latter supply the Euler law near 3, pole match, continuation
+and selected transfer. One even reading needs initial summability.
+With both readings the source derives it. URHWX06PolarCheck includes
+selected_grand_sparse_of_mixed_poles. Native verification is pending.
+
 The independent bound and actual selected data remain open.
 The paper proof in sections 2–4 has no Lean verification. The separate
 conditional roots, transfer and energy reductions passed on Worker 1
