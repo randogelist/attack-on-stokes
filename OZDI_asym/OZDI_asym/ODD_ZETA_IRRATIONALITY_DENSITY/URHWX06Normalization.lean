@@ -65,7 +65,8 @@ theorem PoleGerm.outputs (h : PoleGerm S d B) :
     change deriv (S.poleFactor d ∘ primeCayley) w / S.poleFactor d (primeCayley w) = _
     rw [hc.deriv, eq]
     dsimp only [A]
-    field_simp [un, bn] <;> ring
+    field_simp [un, bn]
+    ring
   exact ⟨both.mono fun _ hw => hw.1, A, ha, both.mono fun _ hw => hw.2⟩
 
 theorem LocalLogLaw.eulerCenter (law : LocalLogLaw S d) (reg : PoleRegularAtCenter S d) :
@@ -83,7 +84,8 @@ theorem LocalLogLaw.eulerCenter (law : LocalLogLaw S d) (reg : PoleRegularAtCent
       poleLogDerivative S d w - deriv primeCayley w * eulerSeries S d w
   rw [hd.deriv, he]
   simp only [poleLogDerivative, Function.comp_apply]
-  field_simp [qnz, lnz] <;> ring
+  field_simp [qnz, lnz]
+  ring
 
 theorem PoleGerm.mellin (hp : PoleGerm S d B) (law : LocalLogLaw S d)
     (C : CayleyHolomorphicContinuation S) (he : SquareRootError (polarError S d B)) :

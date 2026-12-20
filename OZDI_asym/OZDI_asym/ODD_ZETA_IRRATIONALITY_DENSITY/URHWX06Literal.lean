@@ -23,6 +23,7 @@ open scoped CompactlySupported
 variable {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q}
     {S : AutomorphicData} {d : S.Datum} {f : TestFunction}
 
+omit [NeZero q] in
 theorem primitive_star (h : χ.IsPrimitive) : (star χ).IsPrimitive := by
   rw [MulChar.star_eq_inv, DirichletCharacter.IsPrimitive, DirichletCharacter.conductor_inv]
   exact h

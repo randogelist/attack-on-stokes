@@ -27,9 +27,11 @@ variable (T : Type) [Field T] [NumberField T] [IsGalois ℚ T]
 private abbrev coreField : IntermediateField ℚ T :=
   fixedField (F.fixingSubgroup ⊓ B.fixingSubgroup).normalCore
 
+omit [IsGalois ℚ T] in
 private theorem left_le : F ≤ coreField T F B :=
   (IntermediateField.le_iff_le _ _).mpr (Subgroup.normalCore_le _ |>.trans inf_le_left)
 
+omit [IsGalois ℚ T] in
 private theorem right_le : B ≤ coreField T F B :=
   (IntermediateField.le_iff_le _ _).mpr (Subgroup.normalCore_le _ |>.trans inf_le_right)
 

@@ -48,8 +48,7 @@ theorem SquareRootError.increment_summable {E v : ℕ → ℂ} (he : SquareRootE
 
 theorem polarError_zero (S : AutomorphicData) (d : S.Datum) (B : PoleList) :
     polarError S d B 0 = 0 := by
-  have empty : Finset.Icc 2 (0 : ℕ) = ∅ := Finset.Icc_eq_empty_of_lt (by norm_num)
-  simp [polarError, centeredPrime, empty, B.main_zero]
+  simp [polarError, centeredPrime, B.main_zero]
 
 theorem polarError_step (S : AutomorphicData) (d : S.Datum) (B : PoleList) (n : ℕ) :
     polarError S d B (n+1) - polarError S d B n = (primeRow S d - B.row) (n+1) := by

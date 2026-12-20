@@ -55,7 +55,8 @@ theorem character (χ : DirichletCharacter ℂ N) : Envelope (completion χ) := 
   by_cases hχ : χ = 1
   · have he : completion χ = OverflowResidueRH.entireRiemannXi := by
       funext s
-      simp only [completion, if_pos hχ] <;> rfl
+      simp only [completion, if_pos hχ]
+      rfl
     rw [he]
     exact xi
   · have he : completion χ = fun s =>

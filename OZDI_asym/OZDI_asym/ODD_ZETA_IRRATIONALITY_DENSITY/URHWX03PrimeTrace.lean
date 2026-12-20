@@ -42,7 +42,7 @@ theorem prime_trace (h : OnRight K A) (p : Nat.Primes) :
   refine (Finset.sum_congr rfl fun i _ => ((A i).coeff_prime p.property).symm).trans ?_
   exact he.trans (by simp [traceOne, primeCount])
 
-variable {n : ℕ} [NeZero n]
+variable {n : ℕ}
 
 theorem prime_count_of_one (h : OnRight K A) (ha : ∀ i, (A i).q ∣ n)
     (p : Nat.Primes) (hp : (p.val : ZMod n) = 1) : primeCount K p = k := by
@@ -54,7 +54,7 @@ theorem prime_count_of_one (h : OnRight K A) (ha : ∀ i, (A i).q ∣ n)
   have hc : (k : ℂ) = primeCount K p := by simpa [hχ] using ht
   exact_mod_cast hc.symm
 
-theorem prime_count_at_split (h : OnRight K A) (ha : ∀ i, (A i).q ∣ n)
+theorem prime_count_at_split [NeZero n] (h : OnRight K A) (ha : ∀ i, (A i).q ∣ n)
     (B : Type) [Field B] [NumberField B] [IsCyclotomicExtension {n} ℚ B]
     (p : Nat.Primes) (hp : ¬ p.val ∣ n) (hf : Pole.degree B p = 1) :
     primeCount K p = k := by

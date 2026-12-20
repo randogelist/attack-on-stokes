@@ -59,7 +59,8 @@ private theorem weight_change {u v : ℕ → ℝ} {w : ℝ → ℝ} {K : ℝ}
   unfold cellMajorant
   rw [abs_of_pos hx, Real.sqrt_eq_rpow,
     show (3/2 : ℝ) = 1 + 1/2 by ring, Real.rpow_add hx, Real.rpow_one]
-  simp only [div_eq_mul_inv, mul_inv_rev] <;> ring
+  simp only [div_eq_mul_inv, mul_inv_rev]
+  ring
 
 theorem TwoReadings.of_components {E : ℕ → ℂ}
     (he : Small (evenReading E)) (ho : Small (oddReading E)) : TwoReadings E := by

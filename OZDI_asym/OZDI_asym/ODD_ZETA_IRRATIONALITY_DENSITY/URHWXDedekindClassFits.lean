@@ -47,7 +47,7 @@ theorem fits_iff_member (K : Type) [Field K] [NumberField K] (a : ℕ → ℂ)
     {e : ℕ → ℝ} (he : Tendsto e atTop (𝓝 0)) (hp : ∀ N, 0 ≤ e N) :
     (∃ᶠ N in atTop, ∃ χ : ClassCharacter K, error a (coefficient χ) N ≤ e N) ↔
       Member K a := by
-  letI : Finite (ClassCharacter K) := finite_characters K
+  let _ : Finite (ClassCharacter K) := finite_characters K
   constructor
   · intro h
     obtain ⟨χ, hχ⟩ := frequently_exists.mp h

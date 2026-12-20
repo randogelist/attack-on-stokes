@@ -27,6 +27,10 @@ private def evaluate (X : Subgroup (DirichletCharacter ℂ n)) (a : (ZMod n)ˣ) 
   map_one' := MulChar.one_apply a.isUnit
   map_mul' χ ψ := MulChar.mul_apply χ.val ψ.val a.val
 
+private theorem mem_dual_join (A B : Subgroup Gal(K/ℚ)) (χ : DirichletCharacter ℂ n) :
+    χ ∈ dual n K (A ⊔ B) ↔ χ ∈ dual n K A ∧ χ ∈ dual n K B := by
+  rw [dual_join, Subgroup.mem_inf]
+
 variable (P : Ideal (𝓞 K)) [P.IsMaximal] [P.LiesOver (below p)]
   (H : Subgroup Gal(K/ℚ)) {σ : Gal(K/ℚ)} (hσ : reduce n K p σ = frobUnit n p)
 
@@ -48,12 +52,12 @@ private theorem restrict_product (s : ℂ) :
         rw [dual_join]
         exact ⟨χ.property, (survives n K p P χ.val).mpr hn⟩
       exact hout ⟨⟨χ.val, hχ⟩, Finset.mem_univ _, rfl⟩
-    rw [localTerm, hz, zero_mul, sub_zero, inv_one]
+    change (1 - χ.val.primitiveCharacter p.val * (p.val : ℂ) ^ (-s))⁻¹ = 1
+    rw [hz, zero_mul, sub_zero, inv_one]
   · intro χ _
-    have hχ := χ.property
-    rw [dual_join] at hχ
-    rw [at_lift n K p P hσ χ.val hχ.2]
-    rfl
+    have hχ := (mem_dual_join n K H (P.inertia Gal(K/ℚ)) χ.val).mp χ.property
+    exact congrArg (fun z : ℂ => (1 - z * (p.val : ℂ) ^ (-s))⁻¹)
+      (at_lift n K p P hσ χ.val hχ.2)
 
 include hσ in
 private theorem kernel_card :
@@ -62,24 +66,16 @@ private theorem kernel_card :
         Nat.card (dual n K (H ⊔ stabilizer Gal(K/ℚ) P)) := by
   let X := dual n K (H ⊔ P.inertia Gal(K/ℚ))
   let Y := dual n K (H ⊔ stabilizer Gal(K/ℚ) P)
-  have hle : Y ≤ X := by
-    intro χ hχ
-    change χ ∈ dual n K (H ⊔ stabilizer Gal(K/ℚ) P) at hχ
-    change χ ∈ dual n K (H ⊔ P.inertia Gal(K/ℚ))
-    rw [dual_join] at hχ ⊢
-    refine ⟨hχ.1, ?_⟩
-    rw [dual, mem_subgroupGalEquivSubgroupChar_iff]
-    exact fun τ hτ => (mem_subgroupGalEquivSubgroupChar_iff n K ℂ χ _).mp hχ.2 τ
-      (Ideal.inertia_le_stabilizer P hτ)
+  have hsub : H ⊔ P.inertia Gal(K/ℚ) ≤ H ⊔ stabilizer Gal(K/ℚ) P :=
+    sup_le_sup le_rfl (Ideal.inertia_le_stabilizer P)
+  have hle : Y ≤ X := (subgroupGalEquivSubgroupChar n K ℂ).monotone hsub
   have he : (evaluate n X (galEquivZMod n K σ)).toHomUnits.ker = Y.subgroupOf X := by
     apply SetLike.ext
     intro χ
-    have hχ := χ.property
-    change χ.val ∈ dual n K (H ⊔ P.inertia Gal(K/ℚ)) at hχ
-    rw [dual_join] at hχ
+    have hχ := (mem_dual_join n K H (P.inertia Gal(K/ℚ)) χ.val).mp χ.property
     rw [MonoidHom.mem_ker, Units.ext_iff]
     change χ.val (galEquivZMod n K σ) = 1 ↔ χ.val ∈ dual n K (H ⊔ stabilizer Gal(K/ℚ) P)
-    rw [dual_join, Subgroup.mem_inf, trivial_decomposition n K p P hσ χ.val hχ.2]
+    rw [mem_dual_join, trivial_decomposition n K p P hσ χ.val hχ.2]
     exact ⟨fun h => ⟨hχ.1, h⟩, And.right⟩
   rw [he]
   exact Nat.card_congr (Subgroup.subgroupOfEquivOfLe hle).toEquiv

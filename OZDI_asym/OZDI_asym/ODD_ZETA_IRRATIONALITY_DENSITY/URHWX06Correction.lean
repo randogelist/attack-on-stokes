@@ -61,7 +61,8 @@ theorem sampleCorrection_of_poles (S : AutomorphicData)
   filter_upwards [cayley_re_near_center, Metric.ball_mem_nhds (0:ℂ) one_pos] with w hw hd
   rw [eulerSeries_decomposition S d B he hw]
   unfold discreteCorrection polarError
-  field_simp [cayley_ne_on_disk hd] <;> ring
+  field_simp [cayley_ne_on_disk hd]
+  ring
 
 theorem sparseEnergy_of_polarError (P : PrimeCayleyContinuationInputs S)
     (d : S.Datum) (B : PoleList) (euler : EulerCenter S d)

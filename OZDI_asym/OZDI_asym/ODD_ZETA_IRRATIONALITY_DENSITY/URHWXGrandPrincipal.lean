@@ -26,7 +26,8 @@ theorem slope_eq_principal : object.slope = principalReading := by
   funext j
   have hs : Completed.samplePoint j =
       ((ahvrArgument (ahvrSampleShift 0) (j,0) : ℝ) : ℂ) := by
-    norm_num [Completed.samplePoint, ahvrArgument, ahvrSampleShift] <;> ring
+    norm_num [Completed.samplePoint, ahvrArgument, ahvrSampleShift]
+    ring
   have hv : object.value = entireRiemannXi := rfl
   rw [← object.full_eq]
   change (deriv object.centered (oddAnchor j : ℂ) / object.centered (oddAnchor j : ℂ)).re = _

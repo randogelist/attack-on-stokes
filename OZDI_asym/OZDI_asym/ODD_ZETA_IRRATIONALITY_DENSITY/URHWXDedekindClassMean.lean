@@ -91,7 +91,8 @@ theorem scaled_tendsto (χ : ClassCharacter K) :
   have hs : ∀ x : ℝ, 1 < x → LSeriesSummable (coefficient χ) x :=
     fun x hx => (expansion χ (show 1 < (x : ℂ).re from hx)).LSeriesSummable
   have hl : Tendsto (scaled (LSeries (coefficient χ))) (𝓝[>] 1) (𝓝 (mainTerm χ)) := by
-    simpa only [scaled, Complex.ofReal_sub, Complex.ofReal_one] using
+    change Tendsto (fun x : ℝ => ((x : ℂ) - 1) * LSeries (coefficient χ) x) _ _
+    simpa only [Complex.ofReal_sub, Complex.ofReal_one] using
       LSeries_tendsto_sub_mul_nhds_one_of_tendsto_sum_div
         (f := coefficient χ) (mean_tendsto χ) hs
   refine hl.congr' ?_
@@ -103,7 +104,8 @@ theorem mainTerm_one (K : Type) [Field K] [NumberField K] :
     mainTerm (1 : ClassCharacter K) = (dedekindZeta_residue K : ℂ) := by
   have hl : Tendsto (scaled (dedekindZeta K)) (𝓝[>] 1)
       (𝓝 (dedekindZeta_residue K : ℂ)) := by
-    simpa only [scaled, Complex.ofReal_sub, Complex.ofReal_one] using
+    change Tendsto (fun x : ℝ => ((x : ℂ) - 1) * dedekindZeta K x) _ _
+    simpa only [Complex.ofReal_sub, Complex.ofReal_one] using
       tendsto_sub_one_mul_dedekindZeta_nhdsGT K
   refine tendsto_nhds_unique (scaled_tendsto (1 : ClassCharacter K)) (hl.congr' ?_)
   filter_upwards [self_mem_nhdsWithin] with x hx

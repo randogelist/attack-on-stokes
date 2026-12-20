@@ -127,7 +127,7 @@ theorem cutoff_alone (K : Type) [Field K] [NumberField K] :
     exact lt_add_of_pos_right _ (margin_pos K)
   refine ⟨hp, fun hm => ?_⟩
   have he := (checked_iff K _).mp ⟨hm, hp⟩ (cutoff K + 1) (Nat.succ_ne_zero _)
-  simpa [altered] using he
+  simp [altered] at he
 
 #print axioms sample_error
 #print axioms trivial_of_error

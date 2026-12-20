@@ -33,8 +33,8 @@ theorem continuousMain_step (n : ℕ) (hn : 1 ≤ n) :
 
 theorem row_succ (n : ℕ) (hn : 1 ≤ n) :
     B.row (n+1) = ∑ i, ((n+1 : ℕ) : ℂ) ^ (B.loc i - 1) := by
-  have hn1 : n+1 ≠ 1 := by omega
-  simp [row, Finset.sum_apply, poleRow, powerRow, LSeries.delta, hn1]
+  have hn0 : n ≠ 0 := by omega
+  simp [row, Finset.sum_apply, poleRow, powerRow, LSeries.delta, hn0]
 
 theorem cell_error (n : ℕ) (hn : 1 ≤ n) :
     ‖(B.continuousMain (n+1) - B.continuousMain n) - B.row (n+1)‖ ≤

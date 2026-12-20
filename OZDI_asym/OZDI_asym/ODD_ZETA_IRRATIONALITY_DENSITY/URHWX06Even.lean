@@ -39,7 +39,7 @@ theorem reflect_tendsto_zero : Tendsto (conj : ℂ → ℂ) (𝓝 0) (𝓝 0) :=
   simpa only [map_zero] using (Complex.continuous_conj.continuousAt (x := (0:ℂ))).tendsto
 
 theorem reflected_argument (w : ℂ) : conj (primeCayley w) = primeCayley (conj w) := by
-  simp [primeCayley, map_div₀]
+  simp [primeCayley, map_div₀, map_ofNat]
 
 theorem reflected_product_ode {w : ℂ} {a b : ℂ}
     (hf : AnalyticOnNhd ℂ F (Metric.ball 0 1)) (hw : w ∈ Metric.ball (0:ℂ) 1)

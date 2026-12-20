@@ -24,7 +24,12 @@ section
 variable {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N)
 
 /-- The WX-01 copy uses exactly the same entire normalization. -/
-theorem normalization : completion χ = AHVR.Character.completion χ := rfl
+theorem normalization : completion χ = AHVR.Character.completion χ := by
+  funext s
+  by_cases hχ : χ = 1
+  · simp only [completion, AHVR.Character.completion, if_pos hχ]
+    rfl
+  · simp only [completion, AHVR.Character.completion, if_neg hχ]
 
 theorem reflect (hp : χ.IsPrimitive) (s : ℂ) :
     completion χ (1 - star s) = χ.rootNumber * star (completion χ s) := by
@@ -79,8 +84,7 @@ theorem product (hp : χ.IsPrimitive) (s : ℂ) (hs : 1 < s.re) :
     have hn := (DirichletCharacter.isPrimitive_def _).mp hp
     rw [DirichletCharacter.conductor_one] at hn
     subst N
-    simp only [factor, completion, if_pos (rfl : (1 : DirichletCharacter ℂ 1) = 1),
-      DirichletCharacter.LFunction_modOne_eq]
+    simp only [factor, completion, DirichletCharacter.LFunction_modOne_eq]
     exact ⟨Xi.object.unit s hs, Xi.object.product s hs⟩
   have hg : DirichletCharacter.gammaFactor χ s ≠ 0 := by
     rcases χ.even_or_odd with he | ho
@@ -116,7 +120,8 @@ theorem twist_equation (s : ℂ) :
       d.character.rootNumber * star (WX01.twistedCompletion d t s) := by
   let _ : NeZero d.modulus := d.nonzero
   have he : WX01.twistPoint t (1 - star s) = 1 - star (WX01.twistPoint t s) := by
-    simp [WX01.twistPoint, Complex.star_def] <;> ring
+    simp [WX01.twistPoint, Complex.star_def]
+    ring
   change completion d.character (WX01.twistPoint t (1 - star s)) =
     d.character.rootNumber * star (completion d.character (WX01.twistPoint t s))
   rw [he]

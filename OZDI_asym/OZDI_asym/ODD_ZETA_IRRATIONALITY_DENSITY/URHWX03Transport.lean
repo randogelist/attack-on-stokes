@@ -52,7 +52,7 @@ private theorem in_common_field (K L : Type) [Field K] [NumberField K] [Field L]
   let g : L →ₐ[ℚ] Ω := IsAlgClosed.lift
   let T : IntermediateField ℚ Ω := normalClosure ℚ K Ω ⊔ normalClosure ℚ L Ω
   let _ : NumberField T := NumberField.of_module_finite ℚ T
-  let _ : IsGalois ℚ T := ⟨inferInstance, inferInstance⟩
+  let _ : IsGalois ℚ T := ⟨⟩
   have hf : f.fieldRange ≤ T := f.fieldRange_le_normalClosure.trans le_sup_left
   have hg : g.fieldRange ≤ T := g.fieldRange_le_normalClosure.trans le_sup_right
   exact step T ((IntermediateField.inclusion hf).comp f.equivFieldRange.toAlgHom)

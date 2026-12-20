@@ -27,7 +27,8 @@ theorem extract_one {f : ℂ → ℂ} (hf : Differentiable ℂ f) {a : ℂ} {n :
     filter_upwards [h] with z hz
     by_cases ha : z = a
     · simp [g, ha]
-    · rw [g, if_neg ha, hz, mul_div_cancel_left₀ _ (pow_ne_zero n (sub_ne_zero.mpr ha))]
+    · unfold g
+      rw [if_neg ha, hz, mul_div_cancel_left₀ _ (pow_ne_zero n (sub_ne_zero.mpr ha))]
   refine ⟨g, ?_, by simpa [g] using hne, ?_⟩
   · intro z
     by_cases ha : z = a
@@ -43,7 +44,8 @@ theorem extract_one {f : ℂ → ℂ} (hf : Differentiable ℂ f) {a : ℂ} {n :
     · subst z
       rw [← he.eq_of_nhds]
       exact h.self_of_nhds
-    · rw [g, if_neg ha, mul_div_cancel₀ _ (pow_ne_zero n (sub_ne_zero.mpr ha))]
+    · unfold g
+      rw [if_neg ha, mul_div_cancel₀ _ (pow_ne_zero n (sub_ne_zero.mpr ha))]
 
 variable {H : StripLFamily} {m : H.Object}
 

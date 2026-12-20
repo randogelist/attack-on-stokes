@@ -67,7 +67,7 @@ def stripMatch : StripMatch H m B.right where
     refine ⟨p, hp, Eventually.frequently ?_⟩
     filter_upwards [mem_nhdsWithin_of_mem_nhds (strip_open.mem_nhds hp)] with s hs
     rw [B.strip_eq hs, raw, B.arithmetic.identify.eq hs]
-    simp only [Pi.mul_apply, Pi.div_apply, div_eq_mul_inv]
+    simp only [Pi.mul_apply, div_eq_mul_inv, Pi.inv_apply]
     ring
 
 theorem overlap (h : B.Samples ω) {s : ℂ} (hs : s ∈ strip) :
