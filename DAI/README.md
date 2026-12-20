@@ -4,6 +4,7 @@
 
 | Start here | What you can check |
 |---|---|
+| [URH literature links](URH_LITERATURE_LINKS.md) | Six frozen roots, conditional Lean implications, native axiom reports and the remaining arithmetic identifications |
 | [URH checks](URH_WX_NATIVE.md) | Native build receipts, axiom reports and hypotheses of the conditional reductions |
 | [Polynomial root counts modulo primes](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY.md) · [B-Tier text](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt) | The Dedekind zeta line law as a finite prime estimate, the principal AHVRPNT input and the remaining arithmetic comparison |
 | [Radial prime-pair sign test](AHVRPNT_RADIAL_PRIME_PAIR_B-TIER.txt) · [Open estimate](AHVRPNT_RADIAL_PRIME_PAIR_B-TIER.txt#L77) | Sections 111–130 derive the pair criterion and give four finite checks for primes of the form $a^2+207b^2$. The sign estimate remains open. |

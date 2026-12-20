@@ -21,24 +21,54 @@ those labels one must still identify their arithmetic meaning.
 | O02 Chebotarev | [7c38cee5261a](https://github.com/randogelist/attack-on-stokes/commit/7c38cee5261a5da3b12e0f3348a08ae407f56d6e) | [E-03](https://github.com/randogelist/test/actions/runs/50594350397/job/156114998957) | 36 | 34 | 2 |
 | O04 Hecke and shared sectors | [9a1a6578fa1a](https://github.com/randogelist/attack-on-stokes/commit/9a1a6578fa1a8a087ff63c065c0faa4d5d652887) | [E-01](https://github.com/randogelist/test/actions/runs/50596950431/job/156123093434) | 34 | 19 | 15 |
 | O03 Grand and joint application | [8c42732d9655](https://github.com/randogelist/attack-on-stokes/commit/8c42732d96555d425dc249963cf193fd8e2d0ff9) | [E-03](https://github.com/randogelist/test/actions/runs/50597136177/job/156123685504) | 32 | 22 | 10 |
-| O01 Artin | [50147c8bb5d0](https://github.com/randogelist/attack-on-stokes/commit/50147c8bb5d0122df4381a647102d4ade0655dc7) | [E-01](https://github.com/randogelist/test/actions/runs/50597611477/job/156125177331) | 4 | 4 | 0 |
-| O01 Hecke | [50147c8bb5d0](https://github.com/randogelist/attack-on-stokes/commit/50147c8bb5d0122df4381a647102d4ade0655dc7) | [E-02](https://github.com/randogelist/test/actions/runs/50597611477/job/156125177361) | 6 | 6 | 0 |
-| O01 Samples | [50147c8bb5d0](https://github.com/randogelist/attack-on-stokes/commit/50147c8bb5d0122df4381a647102d4ade0655dc7) | [E-05](https://github.com/randogelist/test/actions/runs/50597611477/job/156125177346) | 3 | 3 | 0 |
-| **Total** | | | **115** | **88** | **27** |
+| O01 Artin and six-root application | [25289a6cce9a](https://github.com/randogelist/attack-on-stokes/commit/25289a6cce9a8e0659a72b9b398ed654f18f2beb) | [E-06](https://github.com/randogelist/test/actions/runs/50597838154/job/156125883677) | 32 | 27 | 5 |
+| **Total** | | | **134** | **102** | **32** |
 
 Each listed build phase finished with exit 0. Standard means propext, Classical.choice and Quot.sound. RHAX00 means RHAX00_FAMILY_DATA. The axiom prints contain no sorryAx. The counts cover the named endpoints once per module. A parent check replaces all its separate component checks in this total. These are native work checks. Final certification and database admission are separate.
 
-The O01 package entry point and its joint applications are source candidates until a matching parent check is recorded. The independently checked O01 implication is `tower_of_artin`.
+All 32 declarations of the original joint target are covered in the parent work check.
 
-[E-04](https://github.com/randogelist/test/actions/runs/50597611477/job/156125177327) stopped before Lean at source checkout (repository not found, Git exit 128). The E-06 targets also import the multiplicity proof and request its four axiom prints.
+[E-04](https://github.com/randogelist/test/actions/runs/50597611477/job/156125177327) stopped before Lean at source checkout (repository not found, Git exit 128). The parent E-06 check includes the four multiplicity declarations.
 
-Outstanding parent evidence for [the six-root package](https://github.com/randogelist/test/actions/runs/50597838154/job/156125883677) and [the extended O01 package](https://github.com/randogelist/test/actions/runs/50598688791/job/156128529425). A submitted source alone carries no native verdict.
+Independent component checks passed on [E-01 Artin](https://github.com/randogelist/test/actions/runs/50597611477/job/156125177331), [E-02 Hecke](https://github.com/randogelist/test/actions/runs/50597611477/job/156125177361), [E-03 Relative](https://github.com/randogelist/test/actions/runs/50597611477/job/156125177322), [E-05 Samples](https://github.com/randogelist/test/actions/runs/50597611477/job/156125177346). These declarations are already included in the parent total.
+
+Native verification is pending for [the extended O01 package](https://github.com/randogelist/test/actions/runs/50598688791/job/156128529425).
+
+The [original parent receipt](https://github.com/randogelist/test/actions/runs/50597838154/job/156125883677) covers all 32 names at [25289a6c](https://github.com/randogelist/attack-on-stokes/blob/25289a6cce9a8e0659a72b9b398ed654f18f2beb/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/main.lean#L164-L195). In that log 20 additional prints came from the imported files. Each agreed with the corresponding parent print. The total counts each name once.
+
+
+<details>
+<summary>Declaration index by axiom list</summary>
+
+The links point to the exact axiom print commands. Within each namespace the names are grouped by their printed lists. The count excludes replays and repeated checks. Hypotheses passed as arguments do not appear in an axiom list.
+
+**[URHO02Chebotarev/main.lean](https://github.com/randogelist/attack-on-stokes/blob/7c38cee5261a5da3b12e0f3348a08ae407f56d6e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Chebotarev/main.lean#L98-L133)** in `Secondgen.Admission.OddURH.O02`
+
+- Standard only (34) — `identityPrime_iff`, `identityPi_eq`, `arithmetic_iff_count`, `degreeR_pos`, `countLT_succ`, `hit_bounds`, `weight_eq`, `weighted_nonneg`, `absorb_log`, `power_of_count`, `power_of_strict`, `discrepancy_bound`, `invLog_integrable`, `li_increment`, `weighted_step`, `abel_prefix`, `abel_lower`, `weighted_lower`, `sharp_of_power_count`, `sharp_of_count`, `sharp_of_strict`, `all_riesz_of_arithmetic`, `fourth_of_count`, `split_of_cofinal_counts`, `O02_of_cofinal_counts`, `O02_of_strict_counts`, `cofinal_counts`, `O02_of_identity_count`, `identity_count_of_galois_grh`, `O02_of_galois_grh`, `galois_grh_of_O02`, `galois_grh_of_count`, `O02_iff_galois_grh`, `O02_iff_cofinal_counts`.
+- Also RHAX00 (2) — `URH_of_identity_count`, `URH_of_galois_grh`.
+
+**[URHO04Hecke/main.lean](https://github.com/randogelist/attack-on-stokes/blob/9a1a6578fa1a8a087ff63c065c0faa4d5d652887/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO04Hecke/main.lean#L136-L169)** in `Secondgen.Admission.OddURH.O04`
+
+- Standard only (19) — `xi_zero`, `zeta_zero_in_strip`, `primitive_zero`, `primitive_line_point`, `outside_iff_off_line`, `line_iff_no_outside`, `residual_of_line`, `sector_of_line`, `residual_iff_line`, `sector_iff_line`, `sector_iff_line_on_tower`, `gl1_of_grand`, `line_of_gl1`, `sector_of_gl1`, `sector_of_class_field`, `line_of_identification`, `line_of_products`, `sector_of_automorphy`, `hecke_pair`.
+- Also RHAX00 (15) — `O04_of_hecke_grh`, `O05_of_finite_hecke_grh`, `O06_of_motivic_rh`, `O04_of_lifts`, `O05_of_class_field`, `O04_of_gl1`, `O05_of_gl1`, `O06_of_automorphy`, `URH_of_hecke_grh`, `O04_iff_hecke_grh`, `O05_iff_finite_hecke_grh`, `O06_iff_motivic_rh`, `URH_iff_represented`, `URH_of_count_and_automorphy`, `URH_of_count_and_class_field`.
+
+**[URHO03Grand/main.lean](https://github.com/randogelist/attack-on-stokes/blob/8c42732d96555d425dc249963cf193fd8e2d0ff9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO03Grand/main.lean#L126-L157)** in `Secondgen.Admission.OddURH.O03`
+
+- Standard only (22) — `match_self`, `right_of_line`, `input_iff_line`, `completions_of_data`, `grand_of_completions`, `grand_iff`, `grand_iff_rh`, `Scope.punctured_rh`, `Scope.punctured_no_completions`, `Scope.punctured_no_data`, `Factor.line`, `ProductAt.completion`, `ProductAt.line`, `ProductAt.input`, `ResidualProducts.completions`, `ResidualProducts.data`, `grand_of_cover`, `tower_of_relative`, `dedekind_of_trivial`, `cofinal_of_grand`, `O02_of_trivial_stages`, `stages_of_effective`.
+- Also RHAX00 (10) — `O03_iff_completion_and_grand`, `O03_of_grand_rh`, `O03_of_standard_products`, `O03_of_cover`, `URH_of_grand`, `URH_of_count_and_grand`, `URH_of_count_and_standard`, `URH_of_count_standard_and_class_field`, `URH_of_common_standard`, `URH_of_standard_and_effective`.
+
+**[URHO01Artin/main.lean](https://github.com/randogelist/attack-on-stokes/blob/25289a6cce9a8e0659a72b9b398ed654f18f2beb/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/main.lean#L164-L195)** in `Secondgen.Admission.OddURH.O01`
+
+- Standard only (27) — `entire_product`, `ArtinProduct.entire`, `ArtinProduct.factor`, `tower_of_artin`, `HeckeData.absorbZero_shifts`, `HeckeData.gamma_absorbZero`, `HeckeData.normalized_entire`, `HeckeData.normalized_right`, `HeckeData.normalized_equation`, `HeckeData.toField`, `RelativeModel.entire`, `RelativeModel.factor`, `tower_of_relative_model`, `fixed_le_degree`, `product_difference`, `Multiplicities.loss_spec`, `Multiplicities.right`, `analytic_right_of_euler_log`, `relative_right_of_samples`, `punctured_of_samples`, `Multiplicities.product`, `Multiplicities.factor`, `factor_of_artin_samples`, `TowerDecompositions.tail`, `O01_of_artin`, `O01_of_relative`, `O01_of_aramata`.
+- Also RHAX00 (5) — `URH_of_artin`, `URH_of_artin_and_count`, `URH_of_artin_and_grand`, `URH_of_relative_and_class_field`, `URH_of_hecke_aramata_grand`.
+
+</details>
 
 ## Frozen roots and their Lean implications
 
 | Root | Native declaration | Input and outstanding identification |
 |---|---|---|
-| O01 | [tower_of_artin](https://github.com/randogelist/attack-on-stokes/blob/50147c8bb5d0122df4381a647102d4ade0655dc7/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/Spine/Artin.lean#L53-L68) | Artin holomorphy on the specified nontrivial factors, eventual field completions and the relative product identities on the right half-plane. See the [alternative field inputs](https://github.com/randogelist/attack-on-stokes/blob/3d747660128f735ee81302da9600cdd357df59c7/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/main.lean#L64-L84) below. |
+| O01 | [tower_of_artin](https://github.com/randogelist/attack-on-stokes/blob/50147c8bb5d0122df4381a647102d4ade0655dc7/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/Spine/Artin.lean#L53-L68) | Artin holomorphy on the specified nontrivial factors, eventual field completions and the relative product identities on the right half-plane. See the [alternative field inputs](https://github.com/randogelist/attack-on-stokes/blob/25289a6cce9a8e0659a72b9b398ed654f18f2beb/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/main.lean#L64-L84) below. |
 | O02 | [O02_of_identity_count](https://github.com/randogelist/attack-on-stokes/blob/7c38cee5261a5da3b12e0f3348a08ae407f56d6e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Chebotarev/Spine/Transfer.lean#L108-L110) | Degree-scaled identity-class Chebotarev estimate. [O02_of_galois_grh](https://github.com/randogelist/attack-on-stokes/blob/7c38cee5261a5da3b12e0f3348a08ae407f56d6e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Chebotarev/main.lean#L24-L35) also requires the effective theorem. |
 | O03 | [O03_of_standard_products](https://github.com/randogelist/attack-on-stokes/blob/8c42732d96555d425dc249963cf193fd8e2d0ff9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO03Grand/main.lean#L21-L39) | Grand RH on the standard universe. For each residual label, its marks must equal the union of the strip zeros of a fixed finite list of standard factors with entire completions. A one-way zero cover suffices if the completions are supplied separately. |
 | O04 | [O04_of_hecke_grh and O04_of_gl1](https://github.com/randogelist/attack-on-stokes/blob/9a1a6578fa1a8a087ff63c065c0faa4d5d652887/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO04Hecke/main.lean#L22-L50) | The represented general Hecke GRH suffices. The arithmetic route matches the values to standard GL(1) factors, with controlled finite Euler deletions. |
@@ -63,34 +93,34 @@ Outstanding parent evidence for [the six-root package](https://github.com/randog
    limit point. Continuity precludes an entire function with those exact
    zeros. This tests the abstract signature only.
 3. **The relative quotient uses no division at common zeros.** In
-   [Multiplicities.right](https://github.com/randogelist/attack-on-stokes/blob/3d747660128f735ee81302da9600cdd357df59c7/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/Spine/Multiplicity.lean) the upper exponent
+   [Multiplicities.right](https://github.com/randogelist/attack-on-stokes/blob/25289a6cce9a8e0659a72b9b398ed654f18f2beb/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/Spine/Multiplicity.lean) the upper exponent
    represents the degree of a nontrivial irreducible representation. The lower
    one is the dimension of a supplied subspace, intended as the fixed vectors. The difference is a natural
    number. Multiplying the lower product by the complementary powers
    recovers the upper one. Artin holomorphy makes the complementary
-   product entire. The [sample version](https://github.com/randogelist/attack-on-stokes/blob/3d747660128f735ee81302da9600cdd357df59c7/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/Spine/Samples.lean#L40-L66) only
+   product entire. The [sample version](https://github.com/randogelist/attack-on-stokes/blob/25289a6cce9a8e0659a72b9b398ed654f18f2beb/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/Spine/Samples.lean#L40-L66) only
    requires equality on a set accumulating inside Re s > 1.
 
-## Joint routes through the six original roots in the candidate source
+## Joint routes through the six original roots
 
-* [URH_of_artin_and_count](https://github.com/randogelist/attack-on-stokes/blob/3d747660128f735ee81302da9600cdd357df59c7/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/main.lean#L98-L111) consumes a prime
-  count and Artin holomorphy. [URH_of_artin_and_grand](https://github.com/randogelist/attack-on-stokes/blob/3d747660128f735ee81302da9600cdd357df59c7/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/main.lean#L113-L124)
+* [URH_of_artin_and_count](https://github.com/randogelist/attack-on-stokes/blob/25289a6cce9a8e0659a72b9b398ed654f18f2beb/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/main.lean#L98-L111) consumes a prime
+  count and Artin holomorphy. [URH_of_artin_and_grand](https://github.com/randogelist/attack-on-stokes/blob/25289a6cce9a8e0659a72b9b398ed654f18f2beb/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/main.lean#L113-L124)
   uses a common standard family also for the trivial characters. Its
   [TrivialStages](https://github.com/randogelist/attack-on-stokes/blob/8c42732d96555d425dc249963cf193fd8e2d0ff9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO03Grand/Spine/Tower.lean) premise retains effective
   Chebotarev on the same cofinal indices.
-* [URH_of_hecke_aramata_grand](https://github.com/randogelist/attack-on-stokes/blob/3d747660128f735ee81302da9600cdd357df59c7/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/main.lean#L146-L164) displays the
+* [URH_of_hecke_aramata_grand](https://github.com/randogelist/attack-on-stokes/blob/25289a6cce9a8e0659a72b9b398ed654f18f2beb/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/main.lean#L146-L164) displays the
   classical Hecke, Aramata–Brauer and effective Chebotarev inputs
   separately. It needs no Artin conjecture. Both versions use the
   [same automorphic universe](https://github.com/randogelist/attack-on-stokes/blob/8c42732d96555d425dc249963cf193fd8e2d0ff9/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO03Grand/main.lean#L91-L107) for O03–O06.
-* [URH_of_relative_and_class_field](https://github.com/randogelist/attack-on-stokes/blob/3d747660128f735ee81302da9600cdd357df59c7/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/main.lean#L128-L142) uses the
+* [URH_of_relative_and_class_field](https://github.com/randogelist/attack-on-stokes/blob/25289a6cce9a8e0659a72b9b398ed654f18f2beb/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/main.lean#L128-L142) uses the
   completed relative model at O01 and a Dedekind product at O05.
   This latter product replaces the finite-order GL(1) identification.
 
 HeckeData supplies the classical pole-cleared completion with a distinguished
-real gamma factor. The [normalization](https://github.com/randogelist/attack-on-stokes/blob/3d747660128f735ee81302da9600cdd357df59c7/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/Spine/Hecke.lean) divides
+real gamma factor. The [normalization](https://github.com/randogelist/attack-on-stokes/blob/25289a6cce9a8e0659a72b9b398ed654f18f2beb/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/Spine/Hecke.lean) divides
 by 2π and shifts that factor by two using the gamma recurrence. The input
 still requires the functional equation and analytic continuation.
-[RelativeModel](https://github.com/randogelist/attack-on-stokes/blob/3d747660128f735ee81302da9600cdd357df59c7/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/Spine/Relative.lean) is a third entrance using
+[RelativeModel](https://github.com/randogelist/attack-on-stokes/blob/25289a6cce9a8e0659a72b9b398ed654f18f2beb/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/Spine/Relative.lean) is a third entrance using
 a relative completion and the project's existing gamma clearing theorem.
 
 ## Direct descent alongside the six frozen links
@@ -189,6 +219,55 @@ Both rescalings are real and preserve the functional equation. The
 classical continuation and functional equation supply the analytic
 premises. The native normalization step begins from those premises.
 
+**Relative normalization.** For an embedding $K\hookrightarrow L$ let
+$a_F=r_1(F)+r_2(F)$ and $b_F=r_2(F)$. Every infinite place extends
+and a complex place remains complex. Hence $a_L-a_K$ and $b_L-b_K$
+are nonnegative. Put $R=D_L/D_K$ for the ratio of absolute discriminants.
+Assume the classical Hecke equations for both fields and an entire
+Aramata–Brauer quotient $q$ agreeing with $\zeta_L/\zeta_K$ on
+$\Re s>1$. For the
+[relative completion](https://github.com/randogelist/attack-on-stokes/blob/3d747660128f735ee81302da9600cdd357df59c7/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHClassDeficit/Spine/RelativeProduct.lean#L46-L56)
+take
+
+$$
+A(s)=R^{(s-1/2)/2}\Gamma_{\mathbb R}(s)^{a_L-a_K}
+             \Gamma_{\mathbb R}(s+1)^{b_L-b_K}.
+$$
+
+The product $Aq$ is holomorphic on $\Re s>0$, and $A$ has no zero there.
+As a meromorphic identity it equals $R^{-1/4}\Lambda_L/\Lambda_K$ by
+agreement on $\Re s>1$. The two functional equations give reflection
+of this quotient as a meromorphic function. Thus $Aq$ on $\Re s>0$ and
+its reflected conjugate on $\Re s<1$ agree on the overlap and glue to
+an entire function. This supplies the intended relative model on paper.
+The reverse implication in the Lean source uses
+[finite_entire and finite_right](https://github.com/randogelist/attack-on-stokes/blob/3d747660128f735ee81302da9600cdd357df59c7/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHClassDeficit/Spine/Transport.lean#L25-L41).
+It needs no division at common zeros.
+
+## Why the family identifications cannot simply be dropped
+
+Here is a test of the Lean signature on paper. The
+[StripLFamily fields](https://github.com/randogelist/attack-on-stokes/blob/3d747660128f735ee81302da9600cdd357df59c7/The_end_of_rh/TheEndOfRH/Core/Family.lean#L43-L54)
+allow a one-object family with $F(s)=s-1/4$. It is entire, is nonzero
+at $s=1/2$, and has a strip zero at $1/4$. Thus it satisfies the data
+requirements and fails the represented RH predicate.
+
+In any [RHFamilyData record](https://github.com/randogelist/attack-on-stokes/blob/3d747660128f735ee81302da9600cdd357df59c7/The_end_of_rh/TheEndOfRH/Providers/Coverage.lean#L13-L19)
+replace just the Hecke component by this family. The
+[general Hecke tag](https://github.com/randogelist/attack-on-stokes/blob/3d747660128f735ee81302da9600cdd357df59c7/The_end_of_rh/UniversalRH/CanonicalFamily.lean#L24-L34)
+then carries its off-line zero into the canonical family. The update
+defining `selectedFamilies` replaces only the Dedekind component.
+Consequently a theorem uniform in the remaining unspecified data cannot
+follow from consistent arithmetic conjectures independent of those data.
+For instance, a value match to a standard GL(1) family satisfying GRH
+would force the zero at $1/4$ onto the line, which is impossible.
+
+This example concerns the freedom of the type. It says nothing about a
+genuine Hecke L-function or which data the project intends to select.
+The joint theorems use exactly the additional matches needed for their
+proofs. An actual literature-only application must construct or justify
+the relevant identifications.
+
 
 ## Arithmetic interpretation of the CX inputs
 
@@ -208,6 +287,12 @@ premises. The native normalization step begins from those premises.
   *Algebraic Number Theory*, Chapter VII, on Artin L-series.
   The supplied functions and subspaces must be identified with these
   arithmetic objects. The Lean representation alone does not impose that.
+  In particular [FINITE_HECKE_TO_NATIVE_ARTIN](https://github.com/randogelist/attack-on-stokes/blob/3d747660128f735ee81302da9600cdd357df59c7/The_end_of_rh/ArtinRH/NativeMeromorphicDescent.lean#L67-L86)
+  yields a different conclusion from [Artin holomorphy](https://github.com/randogelist/attack-on-stokes/blob/50147c8bb5d0122df4381a647102d4ade0655dc7/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/Spine/Artin.lean#L17-L20).
+  It controls the local meromorphic order away from the critical line in
+  the open strip. A pole on the critical line would escape this test.
+  The O01 input asks for an entire extension of the convergence-region
+  values. A native order statement alone cannot supply it.
 * **Classical field theory.** [Hecke's functional equation](https://math.mit.edu/classes/18.785/2015fa/LectureNotes18.pdf)
   supplies the pole-cleared function in the correct normalization.
   [Aramata–Brauer](https://matwbn.icm.edu.pl/ksiazki/aa/aa24/aa2438.pdf)
@@ -218,7 +303,14 @@ premises. The native normalization step begins from those premises.
   The count has cutoff $p\le x$, main term $\int_2^x dt/\log t$
   after multiplying by the field degree, and error $O_K(\sqrt{x}\log x)$.
   The project uses it as a CX input. It is a consequence of a conditional
-  theorem in the literature.
+  theorem in the literature. For a finite Galois field, a prime is
+  unramified with trivial Frobenius exactly when the ramification
+  index and inertia degree are both one. The [Lean count](https://github.com/randogelist/attack-on-stokes/blob/7c38cee5261a5da3b12e0f3348a08ae407f56d6e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Chebotarev/Spine/Count.lean#L45-L89)
+  therefore uses the identity conjugacy class. After partial summation,
+  the discrepancy in the weighted sum is at most of order
+  $\sqrt{x}(\log x)^2$ for a fixed field. At any one stage $j\ge3$
+  the exponent $1/2+1/j$ absorbs both logarithms. The field and stage
+  are fixed before the cutoff tends to infinity.
 * **Grand RH.** Use the [Grand Riemann Hypothesis](https://www.aimath.org/WWN/rh/articles/html/19a/)
   for standard unitary cuspidal L-functions over number fields. The
   degree-one specialization includes the trivial and finite-order characters.
