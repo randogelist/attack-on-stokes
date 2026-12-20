@@ -3,7 +3,7 @@ import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO01Artin.Spine.Hecke
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO01Artin.Spine.Relative
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO01Artin.Spine.Multiplicity
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO01Artin.Spine.Samples
-import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO03Grand.main
+import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO01Artin.Spine.Cofinal
 
 /-!
 O01. Apply the Artin holomorphy conjecture only to nontrivial factors.
@@ -161,6 +161,56 @@ theorem URH_of_hecke_aramata_grand (T : Tower) (H : ∀ j, HeckeData (T.stage j)
     (O03.stages_of_effective (T := T) (U := U) (fun j => (H j).toField) trivial effective)
     grand hecke finite motivic products cx
 
+/-- A parallel route to the same receiver for the literal field branch.
+All six frozen links remain as above. No split-prime bound is concluded. -/
+theorem URH_of_cofinal_matches (factors : TailFactors T) (models : CofinalMatches T U)
+    (grand : O03.ResidualProducts selectedFamilies.grand U)
+    (hecke : O04.GL1Model selectedFamilies.hecke U)
+    (finite : O04.GL1Model selectedFamilies.finiteHecke U)
+    (motivic : O04.Identifies selectedFamilies.motivic M)
+    (products : O04.StandardProducts M U)
+    (cx : GrandRHArithmeticSkeleton.GRAND_RH_on U) :
+    UNIVERSAL_RH selectedUniversal :=
+  universal_of_literal selectedFamilies
+    (literal_of_cofinal_matches factors models (O04.gl1_of_grand cx))
+    (O03.O03_of_standard_products grand cx)
+    (O04.O04_of_gl1 hecke (O04.gl1_of_grand cx))
+    (O04.O05_of_gl1 finite (O04.gl1_of_grand cx))
+    (O04.O06_of_automorphy motivic products cx)
+
+/-- The Artin route only uses the relative factors on a tail and
+a compatible upper continuation on cofinal levels. -/
+theorem URH_of_artin_direct (p : TailProducts T A) (artin : CX_ARTIN_HOLOMORPHY A)
+    (models : CofinalMatches T U)
+    (grand : O03.ResidualProducts selectedFamilies.grand U)
+    (hecke : O04.GL1Model selectedFamilies.hecke U)
+    (finite : O04.GL1Model selectedFamilies.finiteHecke U)
+    (motivic : O04.Identifies selectedFamilies.motivic M)
+    (products : O04.StandardProducts M U)
+    (cx : GrandRHArithmeticSkeleton.GRAND_RH_on U) :
+    UNIVERSAL_RH selectedUniversal :=
+  URH_of_cofinal_matches (factors_of_artin p artin) models
+    grand hecke finite motivic products cx
+
+/-- Exactly the classical joint hypotheses above with the effective
+Chebotarev implication deleted. This uses direct descent through O01. -/
+theorem URH_of_hecke_aramata_direct (T : Tower) (H : ∀ j, HeckeData (T.stage j).K)
+    (aramata : ∀ (K : Type) [Field K] [NumberField K] (j : ℕ),
+      (K →ₐ[ℚ] (T.stage j).K) → ∃ q : ℂ → ℂ, Differentiable ℂ q ∧
+        ∀ s : ℂ, 1 < s.re → dedekindZeta (T.stage j).K s = dedekindZeta K s * q s)
+    (trivial : UnboundedLevels (fun j => ∃ k : U.NumberField, ∃ π : U.Cuspidal k 1,
+      WX01.OmitsFactors (H j).toField.continuation.value (U.standardL k 1 π)))
+    (grand : O03.ResidualProducts selectedFamilies.grand U)
+    (hecke : O04.GL1Model selectedFamilies.hecke U)
+    (finite : O04.GL1Model selectedFamilies.finiteHecke U)
+    (motivic : O04.Identifies selectedFamilies.motivic M)
+    (products : O04.StandardProducts M U)
+    (cx : GrandRHArithmeticSkeleton.GRAND_RH_on U) :
+    UNIVERSAL_RH selectedUniversal :=
+  URH_of_cofinal_matches (factors_of_background (O01_of_aramata T H aramata))
+    (matches_of_completions (T := T) (U := U) (fun j => (H j).toField) trivial)
+    grand hecke finite motivic products cx
+
 #print axioms entire_product
 #print axioms ArtinProduct.entire
 #print axioms ArtinProduct.factor
@@ -181,6 +231,11 @@ theorem URH_of_hecke_aramata_grand (T : Tower) (H : ∀ j, HeckeData (T.stage j)
 #print axioms analytic_right_of_euler_log
 #print axioms relative_right_of_samples
 #print axioms punctured_of_samples
+#print axioms factors_of_background
+#print axioms factors_of_artin
+#print axioms matches_of_completions
+#print axioms line_of_cofinal_matches
+#print axioms literal_of_cofinal_matches
 #print axioms Multiplicities.product
 #print axioms Multiplicities.factor
 #print axioms factor_of_artin_samples
@@ -193,6 +248,9 @@ theorem URH_of_hecke_aramata_grand (T : Tower) (H : ∀ j, HeckeData (T.stage j)
 #print axioms URH_of_artin_and_grand
 #print axioms URH_of_relative_and_class_field
 #print axioms URH_of_hecke_aramata_grand
+#print axioms URH_of_cofinal_matches
+#print axioms URH_of_artin_direct
+#print axioms URH_of_hecke_aramata_direct
 
 end Secondgen.Admission.OddURH.O01
 
