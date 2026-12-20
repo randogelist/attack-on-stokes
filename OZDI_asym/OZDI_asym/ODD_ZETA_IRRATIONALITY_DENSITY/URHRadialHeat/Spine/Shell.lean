@@ -59,13 +59,13 @@ private theorem exterior_deriv (hR : 0 < R) (hr : 0 < r) :
 theorem shell_deriv_left (R : ℝ) : HasDerivWithinAt (shell R) 0 (Iic R) R := by
   apply (hasDerivAt_const R (0 : ℝ)).hasDerivWithinAt.congr_of_mem
   · exact fun _ hx => shell_inside hx
-  · exact le_rfl
+  · exact mem_Iic.mpr (le_refl R)
 
 theorem shell_deriv_right (hR : 0 < R) :
     HasDerivWithinAt (shell R) (1 / (2 * Real.pi ^ 2 * R ^ 3)) (Ici R) R := by
   apply (exterior_deriv hR hR).hasDerivWithinAt.congr_of_mem
   · exact fun _ hx => shell_outside hR hx
-  · exact le_rfl
+  · exact mem_Ici.mpr (le_refl R)
 
 theorem shell_deriv_interior (hr : r < R) : HasDerivAt (shell R) 0 r := by
   apply (hasDerivAt_const r (0 : ℝ)).congr_of_eventuallyEq

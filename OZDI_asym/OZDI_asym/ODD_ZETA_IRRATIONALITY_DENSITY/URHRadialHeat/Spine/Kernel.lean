@@ -55,7 +55,7 @@ private theorem term_majorant (ht : 0 ≤ t) (hy : 0 ≤ y) (q : ℕ) :
     _ ≤ Real.exp x * (x ^ q / (q.factorial : ℝ)) := by
       refine mul_le_mul_of_nonneg_right ?_ (div_nonneg (pow_nonneg hx q) hpos.le)
       exact (div_le_div_of_nonneg_left (pow_nonneg hx _) hpos hfac).trans
-        (Real.pow_div_factorial_le_exp hx q)
+        (Real.pow_div_factorial_le_exp x hx q)
 
 private theorem majorant_sum (x : ℝ) :
     HasSum (fun q : ℕ => Real.exp x * (x ^ q / (q.factorial : ℝ)))
