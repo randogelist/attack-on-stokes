@@ -2,18 +2,18 @@
   "schema": "URH_WX_LEAN_PASS_INDEX_v1",
   "date": "2026-12-20",
   "repository": "randogelist/attack-on-stokes",
-  "source_snapshot": "0635121b3931ae555048d0112964db64a00f9940",
+  "source_snapshot": "81f8474058973fc6f242aad83b42b7363fb42fee",
   "target": "TheEndOfRH.UNIVERSAL_RH TheEndOfRH.RHAxioms.selectedUniversal",
   "profile": "R_IMAGE",
   "register": "DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt",
-  "ledger": "https://github.com/randogelist/attack-on-stokes/blob/0635121b3931ae555048d0112964db64a00f9940/DAI/URH_WX_NATIVE.md",
+  "ledger": "https://github.com/randogelist/attack-on-stokes/blob/81f8474058973fc6f242aad83b42b7363fb42fee/DAI/URH_WX_NATIVE.md",
   "historical_preindex": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/DAI/URH_WX_PREINDEX.json",
-  "scope": "The 17 completed WX ledger jobs and four earlier URH jobs. Counts cover only the reports actually printed in those successful jobs. The separate 588-query audit across eight extension submissions overlaps W16 and is excluded from addition. All seven active supplier obligations remain open.",
+  "scope": "The 18 completed WX ledger jobs and four earlier URH jobs. Counts cover only the reports actually printed in those successful jobs. The separate 588-query audit across eight extension submissions overlaps W16 and is excluded from addition. All seven active supplier obligations remain open.",
   "evidence": {
-    "worker": "leaner-e-01 except W16 and W17 on leaner-e-02",
+    "worker": "leaner-e-01 except W16 and W17 on leaner-e-02 and W18 on leaner-e-03",
     "phase": "build",
     "attempt": 1,
-    "events": "Each job matched a FINISHED build with exit 0, assigned slot (01 except W16 and W17 on 02), project, commit, run, attempt and target in the completed job log. No new run or certification.",
+    "events": "Each job matched a FINISHED build with exit 0, assigned slot (01 except W16 and W17 on 02 and W18 on 03), project, commit, run, attempt and target in the completed job log. These are native work results. They carry no independent certification.",
     "counting": "Each print is an actual axiom report located at its source command. Repeated names retain every occurrence. Equality of qualified names across revisions is a lookup key only. It does not assert equality of proofs or statements.",
     "interpretation": "Printed axioms do not include explicit hypotheses. D records link selected definitions at a checked pin. A null printed_in_job means import or definition coverage without a separate report in that job. Group links describe relevance and do not prove a supplier.",
     "axioms": {
@@ -31,26 +31,26 @@
     },
     "sorryAx_in_printed_lists": false,
     "family_axiom": "TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA",
-    "lookup": "Start at obligations. D keys point to source_definitions and import paths. L keys point to the printed_declarations list with exact source links. FV, CV-01..03 and W01..17 identify completed jobs. Body declarations and #print locations can be different files."
+    "lookup": "Start at obligations. D keys point to source_definitions and import paths. L keys point to the printed_declarations list with exact source links. FV, CV-01..03 and W01..18 identify completed jobs. Body declarations and #print locations can be different files."
   },
   "totals": {
     "all": {
-      "jobs": 21,
-      "print_occurrences": 803,
-      "standard_prints": 608,
-      "with_family_prints": 195,
-      "distinct_names": 589,
-      "standard_names": 461,
-      "with_family_names": 128
+      "jobs": 22,
+      "print_occurrences": 820,
+      "standard_prints": 610,
+      "with_family_prints": 210,
+      "distinct_names": 606,
+      "standard_names": 463,
+      "with_family_names": 143
     },
     "wx_ledger": {
-      "jobs": 17,
-      "print_occurrences": 621,
-      "standard_prints": 448,
-      "with_family_prints": 173,
-      "distinct_names": 469,
-      "standard_names": 355,
-      "with_family_names": 114
+      "jobs": 18,
+      "print_occurrences": 638,
+      "standard_prints": 450,
+      "with_family_prints": 188,
+      "distinct_names": 486,
+      "standard_names": 357,
+      "with_family_names": 129
     },
     "earlier": {
       "jobs": 4,
@@ -61,7 +61,7 @@
       "standard_names": 106,
       "with_family_names": 14
     },
-    "definition_anchors": 153,
+    "definition_anchors": 184,
     "open_suppliers": 7
   },
   "obligations": {
@@ -69,7 +69,7 @@
       "title": "Hecke to Grand zero cover",
       "status": "OPEN",
       "goal": "A Grand mark at the same point for every selected Hecke mark.",
-      "required": "Choose actual GammaLift witnesses for G, matching logarithmic images with lifts outside the primitive translates, or prove the Hecke half of JointGrids. A finite lift is another sufficient input.",
+      "required": "Choose actual GammaLift witnesses for G, matching logarithmic images with lifts outside the primitive translates, or prove the Hecke half of JointGrids. A finite lift is another sufficient input. W18 derives this from actual Lifts A for the same selected completions A.",
       "priority_printed_names": [
         "L184",
         "L271",
@@ -88,7 +88,14 @@
         "L441",
         "L586",
         "L587",
-        "L589"
+        "L589",
+        "L592",
+        "L596",
+        "L601",
+        "L602",
+        "L604",
+        "L605",
+        "L606"
       ],
       "source_records": [
         "D01",
@@ -117,7 +124,18 @@
         "D112",
         "D150",
         "D151",
-        "D153"
+        "D153",
+        "D156",
+        "D160",
+        "D165",
+        "D166",
+        "D168",
+        "D169",
+        "D170",
+        "D171",
+        "D172",
+        "D173",
+        "D180"
       ],
       "key_jobs": [
         "W05",
@@ -127,7 +145,8 @@
         "W13",
         "W14",
         "W15",
-        "W17"
+        "W17",
+        "W18"
       ],
       "related_groups": [
         "Base",
@@ -140,14 +159,15 @@
         "OrderRoot",
         "Place",
         "LocalRoot",
-        "JointApplications"
+        "JointApplications",
+        "SelectedRealization"
       ]
     },
     "WX-I02": {
       "title": "Literal Dedekind to Hecke zero cover",
       "status": "OPEN",
       "goal": "A selected Hecke mark at the same point for every literal Dedekind mark.",
-      "required": "Supply EulerRealization on each represented field, SampledLifts.Products, or the Dedekind half of JointGrids. Selected fixed candidate lists and comparisons are missing.",
+      "required": "Supply EulerRealization on each represented field, SampledLifts.Products, or the Dedekind half of JointGrids. Selected fixed candidate lists and comparisons are missing. W18 accepts IdealRows r. With NoOne, FieldRows r p is equivalent to IdealRows r. The chosen label and its coefficient fit to each represented field are still missing.",
       "priority_printed_names": [
         "L330",
         "L322",
@@ -164,7 +184,19 @@
         "L441",
         "L586",
         "L587",
-        "L589"
+        "L589",
+        "L593",
+        "L594",
+        "L596",
+        "L597",
+        "L598",
+        "L599",
+        "L600",
+        "L601",
+        "L602",
+        "L604",
+        "L605",
+        "L606"
       ],
       "source_records": [
         "D04",
@@ -197,7 +229,30 @@
         "D116",
         "D150",
         "D151",
-        "D153"
+        "D153",
+        "D157",
+        "D158",
+        "D160",
+        "D161",
+        "D162",
+        "D163",
+        "D164",
+        "D165",
+        "D166",
+        "D168",
+        "D169",
+        "D170",
+        "D171",
+        "D172",
+        "D173",
+        "D174",
+        "D175",
+        "D176",
+        "D177",
+        "D178",
+        "D180",
+        "D183",
+        "D184"
       ],
       "key_jobs": [
         "W09",
@@ -207,7 +262,8 @@
         "W14",
         "W15",
         "W16",
-        "W17"
+        "W17",
+        "W18"
       ],
       "related_groups": [
         "Field",
@@ -222,14 +278,15 @@
         "OrderRoot",
         "LocalRoot",
         "Moments",
-        "JointApplications"
+        "JointApplications",
+        "SelectedRealization"
       ]
     },
     "WX-I03": {
       "title": "Finite Hecke containing product",
       "status": "OPEN",
       "goal": "A FiniteHeckeDedekindProduct for the selected finite Hecke objects.",
-      "required": "For MixedSupply, give a cyclic or trace list outside singleton strip matches. On the cyclotomic route supply the other labels and residual literal lists. A pointwise zero cover bypasses this record on a different route. W17 permits a BlockModel alone for an auxiliary record with exact zero cover. Under that model the literal product requires M.Supply or equivalently M.Stages. The selected model is open.",
+      "required": "For MixedSupply, give a cyclic or trace list outside singleton strip matches. On the cyclotomic route supply the other labels and residual literal lists. A pointwise zero cover bypasses this record on a different route. W17 permits a BlockModel alone for an auxiliary record with exact zero cover. Under that model the literal product requires M.Supply or equivalently M.Stages. The selected model is open. W18 uses OtherZeros for the pointwise route, and full_mixed accepts MixedSupply. Neither constructs selected finite-Hecke data.",
       "priority_printed_names": [
         "L238",
         "L240",
@@ -254,7 +311,13 @@
         "L586",
         "L587",
         "L588",
-        "L589"
+        "L589",
+        "L596",
+        "L601",
+        "L602",
+        "L604",
+        "L605",
+        "L606"
       ],
       "source_records": [
         "D17",
@@ -296,7 +359,14 @@
         "D150",
         "D151",
         "D152",
-        "D153"
+        "D153",
+        "D160",
+        "D165",
+        "D166",
+        "D168",
+        "D169",
+        "D170",
+        "D180"
       ],
       "key_jobs": [
         "W06",
@@ -306,7 +376,8 @@
         "W14",
         "W15",
         "W16",
-        "W17"
+        "W17",
+        "W18"
       ],
       "related_groups": [
         "Field",
@@ -323,14 +394,15 @@
         "Labels",
         "JointApplications",
         "LiteralExtensions",
-        "BlockModels"
+        "BlockModels",
+        "SelectedRealization"
       ]
     },
     "WX-I04": {
       "title": "Grand reflection",
       "status": "OPEN",
       "goal": "Each left mark has a mark of the same object with complementary real part.",
-      "required": "Supply G, or a Completion for each g, or the functional equation with left and right mark comparisons. TestMatch is only needed for a stronger selected readout.",
+      "required": "Supply G, or a Completion for each g, or the functional equation with left and right mark comparisons. TestMatch is only needed for a stronger selected readout. W18 obtains reflection from the marked Completions A.",
       "priority_printed_names": [
         "L284",
         "L285",
@@ -345,7 +417,15 @@
         "L441",
         "L586",
         "L587",
-        "L589"
+        "L589",
+        "L591",
+        "L595",
+        "L596",
+        "L601",
+        "L602",
+        "L604",
+        "L605",
+        "L606"
       ],
       "source_records": [
         "D16",
@@ -370,7 +450,17 @@
         "D122",
         "D150",
         "D151",
-        "D153"
+        "D153",
+        "D155",
+        "D159",
+        "D160",
+        "D165",
+        "D166",
+        "D168",
+        "D169",
+        "D170",
+        "D171",
+        "D180"
       ],
       "key_jobs": [
         "W01",
@@ -382,7 +472,8 @@
         "W14",
         "W15",
         "W16",
-        "W17"
+        "W17",
+        "W18"
       ],
       "related_groups": [
         "ScopeR",
@@ -400,14 +491,15 @@
         "ProbeRoot",
         "Growth",
         "Window",
-        "JointApplications"
+        "JointApplications",
+        "SelectedRealization"
       ]
     },
     "WX-I05": {
       "title": "Motivic reflection",
       "status": "OPEN",
       "goal": "Each left mark has a mark of the same motive with complementary real part.",
-      "required": "Give direct reflection or sample data. Alternatively give OrderCase for every motive. The off-line branch uses the two covers and the Grand line law.",
+      "required": "Give direct reflection or sample data. Alternatively give OrderCase for every motive. The off-line branch uses the two covers and the Grand line law. OrderCase remains an input to W18.",
       "priority_printed_names": [
         "L159",
         "L161",
@@ -422,7 +514,13 @@
         "L441",
         "L586",
         "L587",
-        "L589"
+        "L589",
+        "L596",
+        "L601",
+        "L602",
+        "L604",
+        "L605",
+        "L606"
       ],
       "source_records": [
         "D17",
@@ -457,7 +555,14 @@
         "D124",
         "D150",
         "D151",
-        "D153"
+        "D153",
+        "D160",
+        "D165",
+        "D166",
+        "D168",
+        "D169",
+        "D170",
+        "D180"
       ],
       "key_jobs": [
         "W01",
@@ -467,7 +572,8 @@
         "W14",
         "W15",
         "W16",
-        "W17"
+        "W17",
+        "W18"
       ],
       "related_groups": [
         "ScopeR",
@@ -482,14 +588,15 @@
         "ProbeRoot",
         "Recovery",
         "Window",
-        "JointApplications"
+        "JointApplications",
+        "SelectedRealization"
       ]
     },
     "WX-I06": {
       "title": "Grand arithmetic image",
       "status": "OPEN",
       "goal": "GrandImage with model, index set, selected right-zero map, PrimeCayleyContinuationInputs and residual radius bounds.",
-      "required": "For the checked arithmetic route identify the actual model, transfer and continuation. Prove the Mellin identity and WeightedLower on the same independently specified centered data. W15 checks the three joint implications. W16 covers the one-sided prefix implications, including BX-42. Section 73 proves on paper that unrestricted witnesses are equivalent to nonvanishing of the residual continuations and gives a continuation-only alternative. Section 75 tests the Grand completion directly.",
+      "required": "On the general route identify the actual model, transfer and continuation. W15 checks the joint implications. W16 checks the one-sided prefix implications. Supply A and Polar for the actual selected data. W18 derives MellinMatch from these. Prove WeightedLower for every g, or supply P and Encoding and prove it on the residual g. Only the image route constructs GrandImage.",
       "priority_printed_names": [
         "L199",
         "L211",
@@ -525,7 +632,16 @@
         "L441",
         "L586",
         "L587",
-        "L589"
+        "L589",
+        "L590",
+        "L591",
+        "L596",
+        "L601",
+        "L602",
+        "L603",
+        "L604",
+        "L605",
+        "L606"
       ],
       "source_records": [
         "D17",
@@ -602,7 +718,23 @@
         "D141",
         "D150",
         "D151",
-        "D153"
+        "D153",
+        "D154",
+        "D155",
+        "D160",
+        "D165",
+        "D166",
+        "D167",
+        "D168",
+        "D169",
+        "D170",
+        "D171",
+        "D174",
+        "D178",
+        "D179",
+        "D180",
+        "D181",
+        "D182"
       ],
       "key_jobs": [
         "W01",
@@ -613,7 +745,8 @@
         "W14",
         "W15",
         "W16",
-        "W17"
+        "W17",
+        "W18"
       ],
       "related_groups": [
         "Panel",
@@ -634,14 +767,15 @@
         "ProbeRoot",
         "Window",
         "CellBounds",
-        "JointApplications"
+        "JointApplications",
+        "SelectedRealization"
       ]
     },
     "WX-I07": {
       "title": "Motivic arithmetic image",
       "status": "OPEN",
       "goal": "Motivic RightImage with model, inputs and residual radii, possibly shared with Grand.",
-      "required": "With a GrandImage, give pointwise right-mark detection by literal Dedekind zeros, plus reflection, or one OrderCase per motive. Otherwise supply a separate motivic image and its analytic inputs and bounds.",
+      "required": "With a GrandImage, give pointwise right-mark detection by literal Dedekind zeros, plus reflection, or one OrderCase per motive. Otherwise supply a separate motivic image and its analytic inputs and bounds. W18 consumes OrderCase per motive with no separate motivic image on that route.",
       "priority_printed_names": [
         "L125",
         "L127",
@@ -660,7 +794,13 @@
         "L441",
         "L586",
         "L587",
-        "L589"
+        "L589",
+        "L596",
+        "L601",
+        "L602",
+        "L604",
+        "L605",
+        "L606"
       ],
       "source_records": [
         "D17",
@@ -694,7 +834,14 @@
         "D123",
         "D150",
         "D151",
-        "D153"
+        "D153",
+        "D160",
+        "D165",
+        "D166",
+        "D168",
+        "D169",
+        "D170",
+        "D180"
       ],
       "key_jobs": [
         "W01",
@@ -705,7 +852,8 @@
         "W14",
         "W15",
         "W16",
-        "W17"
+        "W17",
+        "W18"
       ],
       "related_groups": [
         "Panel",
@@ -722,7 +870,8 @@
         "LocalRoot",
         "ProbeRoot",
         "Window",
-        "JointApplications"
+        "JointApplications",
+        "SelectedRealization"
       ]
     }
   },
@@ -1697,6 +1846,37 @@
         "L588",
         "L589"
       ]
+    },
+    "SelectedRealization": {
+      "relevant_to": [
+        "WX-I01",
+        "WX-I02",
+        "WX-I03",
+        "WX-I04",
+        "WX-I05",
+        "WX-I06",
+        "WX-I07"
+      ],
+      "role": "Shared completions, Hecke lifts, ideal-count recognition, Grand reflection and polar subtraction. The all-data route and the residual route have different inputs. OtherZeros and OrderCase remain assumptions.",
+      "printed_names": [
+        "L590",
+        "L591",
+        "L592",
+        "L593",
+        "L594",
+        "L595",
+        "L596",
+        "L597",
+        "L598",
+        "L599",
+        "L600",
+        "L601",
+        "L602",
+        "L603",
+        "L604",
+        "L605",
+        "L606"
+      ]
     }
   },
   "jobs": {
@@ -1994,6 +2174,21 @@
       "family_prints": 16,
       "root_file_prints": 69,
       "root_file_family_prints": 16
+    },
+    "W18": {
+      "module": "URHSelectedRealization.main",
+      "source_commit": "ee044b53d7e19ec994f45a2f93eb4fb0b762c579",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/main.lean",
+      "request_id": "dai-urh-selected-realization-ee044b53d7-e03",
+      "request": "https://github.com/randogelist/test/blob/40c15396b28f9d7c4d5c1ed501778dc2ae66b46b/requests/dai-urh-selected-realization-ee044b53d7-e03.json",
+      "job": "https://github.com/randogelist/test/actions/runs/50572568457/job/156047706666",
+      "finished_utc": "2026-12-20T02:55:55.813167+00:00",
+      "build_exit": 0,
+      "worker": "leaner-e-03",
+      "standard_prints": 2,
+      "family_prints": 15,
+      "root_file_prints": 1,
+      "root_file_family_prints": 1
     }
   },
   "routes": [
@@ -2234,6 +2429,57 @@
         "M.Stages",
         "GrandImage",
         "OrderCase per motive"
+      ]
+    },
+    {
+      "endpoint": "SelectedRealization.full_shared_poles",
+      "print": "L601",
+      "source": "D165",
+      "job": "W18",
+      "inputs": [
+        "A : Completions",
+        "r : Lifts A",
+        "p : ∀ g, Polar (A g)",
+        "fields : FieldRows r p",
+        "∀ g, WeightedLower (p g).error",
+        "WX03.OtherZeros selectedFamilies.finiteHecke",
+        "∀ m, WX05.OrderCase m"
+      ]
+    },
+    {
+      "endpoint": "SelectedRealization.full_shared_residual",
+      "print": "L602",
+      "source": "D166",
+      "job": "W18",
+      "inputs": [
+        "A : Completions",
+        "r : Lifts A",
+        "p : ∀ g, Polar (A g)",
+        "fields : FieldRows r p",
+        "S : AutomorphicData",
+        "P : PrimeCayleyContinuationInputs S",
+        "e : Encoding A S",
+        "∀ g, ¬ (RegularRight (S.standardL (e.encode g)) ∧ AfterRemoval (S.standardL (e.encode g))) → WeightedLower (p g).error",
+        "WX03.OtherZeros selectedFamilies.finiteHecke",
+        "∀ m, WX05.OrderCase m"
+      ]
+    },
+    {
+      "endpoint": "SelectedRealization.selected_realization",
+      "print": "L606",
+      "source": "D170",
+      "job": "W18",
+      "inputs": [
+        "A : Completions",
+        "r : Lifts A",
+        "p : ∀ g, Polar (A g)",
+        "fields : FieldRows r p",
+        "S : AutomorphicData",
+        "P : PrimeCayleyContinuationInputs S",
+        "e : Encoding A S",
+        "∀ g, ¬ (RegularRight (S.standardL (e.encode g)) ∧ AfterRemoval (S.standardL (e.encode g))) → WeightedLower (p g).error",
+        "WX03.OtherZeros selectedFamilies.finiteHecke",
+        "∀ m, WX05.OrderCase m"
       ]
     }
   ],
@@ -4608,6 +4854,489 @@
         "URHWX03BlockCheck"
       ],
       "printed_in_job": "L589"
+    },
+    {
+      "key": "D154",
+      "source_name": "Polar.mellin",
+      "for": [
+        "WX-I06"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L199",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": "L590"
+    },
+    {
+      "key": "D155",
+      "source_name": "Polar.line",
+      "for": [
+        "WX-I04",
+        "WX-I06"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L222",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": "L591"
+    },
+    {
+      "key": "D156",
+      "source_name": "hecke",
+      "for": [
+        "WX-I01"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L308",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": "L592"
+    },
+    {
+      "key": "D157",
+      "source_name": "Lift.counts",
+      "for": [
+        "WX-I02"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L294",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": "L593"
+    },
+    {
+      "key": "D158",
+      "source_name": "dedekind",
+      "for": [
+        "WX-I02"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L324",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": "L594"
+    },
+    {
+      "key": "D159",
+      "source_name": "reflection",
+      "for": [
+        "WX-I04"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L236",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": "L595"
+    },
+    {
+      "key": "D160",
+      "source_name": "full_direct",
+      "for": [
+        "WX-I01",
+        "WX-I02",
+        "WX-I03",
+        "WX-I04",
+        "WX-I05",
+        "WX-I06",
+        "WX-I07"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L373",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": "L596"
+    },
+    {
+      "key": "D161",
+      "source_name": "Lift.root_iff",
+      "for": [
+        "WX-I02"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L383",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": "L597"
+    },
+    {
+      "key": "D162",
+      "source_name": "Lift.counts_iff_pole",
+      "for": [
+        "WX-I02"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L415",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": "L598"
+    },
+    {
+      "key": "D163",
+      "source_name": "dedekind_exact",
+      "for": [
+        "WX-I02"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L336",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": "L599"
+    },
+    {
+      "key": "D164",
+      "source_name": "fields_iff_ideal",
+      "for": [
+        "WX-I02"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L432",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": "L600"
+    },
+    {
+      "key": "D165",
+      "source_name": "full_shared_poles",
+      "for": [
+        "WX-I01",
+        "WX-I02",
+        "WX-I03",
+        "WX-I04",
+        "WX-I05",
+        "WX-I06",
+        "WX-I07"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L443",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": "L601"
+    },
+    {
+      "key": "D166",
+      "source_name": "full_shared_residual",
+      "for": [
+        "WX-I01",
+        "WX-I02",
+        "WX-I03",
+        "WX-I04",
+        "WX-I05",
+        "WX-I06",
+        "WX-I07"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L490",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": "L602"
+    },
+    {
+      "key": "D167",
+      "source_name": "image",
+      "for": [
+        "WX-I06"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L476",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": "L603"
+    },
+    {
+      "key": "D168",
+      "source_name": "full_residual",
+      "for": [
+        "WX-I01",
+        "WX-I02",
+        "WX-I03",
+        "WX-I04",
+        "WX-I05",
+        "WX-I06",
+        "WX-I07"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L484",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": "L604"
+    },
+    {
+      "key": "D169",
+      "source_name": "full_mixed",
+      "for": [
+        "WX-I01",
+        "WX-I02",
+        "WX-I03",
+        "WX-I04",
+        "WX-I05",
+        "WX-I06",
+        "WX-I07"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L499",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": "L605"
+    },
+    {
+      "key": "D170",
+      "source_name": "selected_realization",
+      "for": [
+        "WX-I01",
+        "WX-I02",
+        "WX-I03",
+        "WX-I04",
+        "WX-I05",
+        "WX-I06",
+        "WX-I07"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/main.lean#L21",
+      "import_path": [
+        "URHSelectedRealization.main"
+      ],
+      "printed_in_job": "L606"
+    },
+    {
+      "key": "D171",
+      "source_name": "Completions",
+      "for": [
+        "WX-I01",
+        "WX-I02",
+        "WX-I04",
+        "WX-I06"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L234",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": null
+    },
+    {
+      "key": "D172",
+      "source_name": "Lift",
+      "for": [
+        "WX-I01",
+        "WX-I02"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L240",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": null
+    },
+    {
+      "key": "D173",
+      "source_name": "Lifts",
+      "for": [
+        "WX-I01",
+        "WX-I02"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L306",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": null
+    },
+    {
+      "key": "D174",
+      "source_name": "Polar",
+      "for": [
+        "WX-I02",
+        "WX-I06"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L128",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": null
+    },
+    {
+      "key": "D175",
+      "source_name": "FieldRows",
+      "for": [
+        "WX-I02"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L422",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": null
+    },
+    {
+      "key": "D176",
+      "source_name": "IdealRows",
+      "for": [
+        "WX-I02"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L332",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": null
+    },
+    {
+      "key": "D177",
+      "source_name": "Rows",
+      "for": [
+        "WX-I02"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L320",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": null
+    },
+    {
+      "key": "D178",
+      "source_name": "Encoding",
+      "for": [
+        "WX-I02",
+        "WX-I06"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L465",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": null
+    },
+    {
+      "key": "D179",
+      "source_name": "Residual",
+      "for": [
+        "WX-I06"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L472",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": null
+    },
+    {
+      "key": "D180",
+      "source_name": "full_of_line",
+      "for": [
+        "WX-I01",
+        "WX-I02",
+        "WX-I03",
+        "WX-I04",
+        "WX-I05",
+        "WX-I06",
+        "WX-I07"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L344",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": null
+    },
+    {
+      "key": "D181",
+      "source_name": "Polar.error",
+      "for": [
+        "WX-I06"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L139",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": null
+    },
+    {
+      "key": "D182",
+      "source_name": "unit_of_germ",
+      "for": [
+        "WX-I06"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L453",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": null
+    },
+    {
+      "key": "D183",
+      "source_name": "rows_of_poles",
+      "for": [
+        "WX-I02"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L426",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": null
+    },
+    {
+      "key": "D184",
+      "source_name": "Lift.boundary",
+      "for": [
+        "WX-I02"
+      ],
+      "job": "W18",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L286",
+      "import_path": [
+        "URHSelectedRealization.main",
+        "URHSelectedRealization.Spine.URHSelectedRealization"
+      ],
+      "printed_in_job": null
     }
   ],
   "printed_declarations": {
@@ -11945,6 +12674,193 @@
           "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L223"
         }
       ]
+    },
+    "L590": {
+      "name": "Secondgen.Admission.OddURH.SelectedRealization.Polar.mellin",
+      "axioms": "S",
+      "use": "SelectedRealization",
+      "prints": [
+        {
+          "job": "W18",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L508"
+        }
+      ]
+    },
+    "L591": {
+      "name": "Secondgen.Admission.OddURH.SelectedRealization.Polar.line",
+      "axioms": "S",
+      "use": "SelectedRealization",
+      "prints": [
+        {
+          "job": "W18",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L509"
+        }
+      ]
+    },
+    "L592": {
+      "name": "Secondgen.Admission.OddURH.SelectedRealization.hecke",
+      "axioms": "F",
+      "use": "SelectedRealization",
+      "prints": [
+        {
+          "job": "W18",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L510"
+        }
+      ]
+    },
+    "L593": {
+      "name": "Secondgen.Admission.OddURH.SelectedRealization.Lift.counts",
+      "axioms": "F",
+      "use": "SelectedRealization",
+      "prints": [
+        {
+          "job": "W18",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L511"
+        }
+      ]
+    },
+    "L594": {
+      "name": "Secondgen.Admission.OddURH.SelectedRealization.dedekind",
+      "axioms": "F",
+      "use": "SelectedRealization",
+      "prints": [
+        {
+          "job": "W18",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L512"
+        }
+      ]
+    },
+    "L595": {
+      "name": "Secondgen.Admission.OddURH.SelectedRealization.reflection",
+      "axioms": "F",
+      "use": "SelectedRealization",
+      "prints": [
+        {
+          "job": "W18",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L513"
+        }
+      ]
+    },
+    "L596": {
+      "name": "Secondgen.Admission.OddURH.SelectedRealization.full_direct",
+      "axioms": "F",
+      "use": "SelectedRealization",
+      "prints": [
+        {
+          "job": "W18",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L514"
+        }
+      ]
+    },
+    "L597": {
+      "name": "Secondgen.Admission.OddURH.SelectedRealization.Lift.root_iff",
+      "axioms": "F",
+      "use": "SelectedRealization",
+      "prints": [
+        {
+          "job": "W18",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L515"
+        }
+      ]
+    },
+    "L598": {
+      "name": "Secondgen.Admission.OddURH.SelectedRealization.Lift.counts_iff_pole",
+      "axioms": "F",
+      "use": "SelectedRealization",
+      "prints": [
+        {
+          "job": "W18",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L516"
+        }
+      ]
+    },
+    "L599": {
+      "name": "Secondgen.Admission.OddURH.SelectedRealization.dedekind_exact",
+      "axioms": "F",
+      "use": "SelectedRealization",
+      "prints": [
+        {
+          "job": "W18",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L517"
+        }
+      ]
+    },
+    "L600": {
+      "name": "Secondgen.Admission.OddURH.SelectedRealization.fields_iff_ideal",
+      "axioms": "F",
+      "use": "SelectedRealization",
+      "prints": [
+        {
+          "job": "W18",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L518"
+        }
+      ]
+    },
+    "L601": {
+      "name": "Secondgen.Admission.OddURH.SelectedRealization.full_shared_poles",
+      "axioms": "F",
+      "use": "SelectedRealization",
+      "prints": [
+        {
+          "job": "W18",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L519"
+        }
+      ]
+    },
+    "L602": {
+      "name": "Secondgen.Admission.OddURH.SelectedRealization.full_shared_residual",
+      "axioms": "F",
+      "use": "SelectedRealization",
+      "prints": [
+        {
+          "job": "W18",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L520"
+        }
+      ]
+    },
+    "L603": {
+      "name": "Secondgen.Admission.OddURH.SelectedRealization.image",
+      "axioms": "F",
+      "use": "SelectedRealization",
+      "prints": [
+        {
+          "job": "W18",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L521"
+        }
+      ]
+    },
+    "L604": {
+      "name": "Secondgen.Admission.OddURH.SelectedRealization.full_residual",
+      "axioms": "F",
+      "use": "SelectedRealization",
+      "prints": [
+        {
+          "job": "W18",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L522"
+        }
+      ]
+    },
+    "L605": {
+      "name": "Secondgen.Admission.OddURH.SelectedRealization.full_mixed",
+      "axioms": "F",
+      "use": "SelectedRealization",
+      "prints": [
+        {
+          "job": "W18",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L523"
+        }
+      ]
+    },
+    "L606": {
+      "name": "Secondgen.Admission.OddURH.SelectedRealization.selected_realization",
+      "axioms": "F",
+      "use": "SelectedRealization",
+      "prints": [
+        {
+          "job": "W18",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/main.lean#L39"
+        }
+      ]
     }
   },
   "compositions": [
@@ -11957,6 +12873,17 @@
       ],
       "obligation": "WX-I06",
       "supplies": "test : ResidualProbes P I WeightedLower with the same P as the image constructor"
+    },
+    {
+      "evidence": "Paper application of W18. No separate print.",
+      "expression": "Encoding.strip at s = 1 gives NoOne. Use (fields_iff_ideal r p hn).mp fields, then dedekind_exact r.",
+      "components": [
+        "D178",
+        "D164",
+        "D163"
+      ],
+      "obligation": "WX-I02",
+      "supplies": "Literal Dedekind to Hecke cover before the prime estimate, given completions, lifts, polar factorizations, FieldRows and Encoding."
     }
   ]
 }
