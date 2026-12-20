@@ -2,7 +2,7 @@ URH_CONDITIONAL_CLOSURE_B-TIER.txt
 ================================
 
 Date: 20 December 2026 (Europe/Berlin)
-Revision: 10 -- Joint applications and the weighted prefix criterion for URH
+Revision: 11 -- The selected completions, finite comparisons and fourth-power cutoffs
 Repository destination: DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt
 Branch: main
 Mode: B_TIER
@@ -20,7 +20,44 @@ compositions, and records the actual supplier frontier.
 The fixed target is URH. Its family and marked-zero predicate are not
 replaced by the Dirichlet subfamily or by another registry.
 
-CURRENT REINSTANTIATION (REVISION 10)
+CURRENT REINSTANTIATION (REVISION 11)
+
+CORRECTION: For the URH conclusion, the same marked completions can
+supply the Grand functions in the two coverage comparisons and the
+functions tested by the one-sided arithmetic argument. With a specified
+polar factor the sampled Mellin identity can be derived before the
+prime estimate. This avoids an independent right-zero transfer and
+a second arithmetic model on this route.
+
+Read Section 31 for the seven active suppliers. Sections 77..82 add
+the paper arguments and their links to the Lean sources.
+
+  BX-47  Derive the Mellin identity at the LocalEuler moment by
+         averaging adjacent partial sums. A finite product can
+         use one joint weighted estimate.
+  BX-48  With the stronger EulerLog data, it suffices to test
+         a one-sided series at fourth powers. No pointwise bound
+         on individual Euler coefficients is needed for this step.
+  BX-49  Two finite logarithmic comparisons using the same functions
+         give both selected covers and hence the joint grids.
+  BX-50  A polynomial factor can preserve all prime coefficients
+         and reflection while adding an off-line pair. The actual
+         mark identification and polar normalization are essential.
+
+Use D79 for the existing exact Lean equivalence given its providers,
+local Euler data and order cases. The new paper route feeds the checked
+D131..D132 directly. No new native job or closure signal is attached to
+the paper arguments. W17 adds Worker 2's BlockModel check for WX-I03
+to the earlier 20 jobs. The register now indexes 21 successful jobs,
+803 printed reports, 589 distinct qualified names and 153 definition
+anchors. All seven active WX suppliers remain open.
+
+Updated machine-readable Lean index
+https://github.com/randogelist/attack-on-stokes/blob/b8ee903f1d95d2235ff38d81a7e0d7856b13f90b/DAI/URH_WX_LEAN_PASS_INDEX.json
+Native ledger
+https://github.com/randogelist/attack-on-stokes/blob/0635121b3931ae555048d0112964db64a00f9940/DAI/URH_WX_NATIVE.md
+
+RETAINED REINSTANTIATION (REVISION 10)
 
 Read Section 31 for the seven supplier records and Sections 72..76
 for the current Lean evidence, paper arguments and source links.
@@ -5004,7 +5041,7 @@ Remaining gap:
   The Euler route needs the selected standards, their Grand mark implications, good-prime matches and higher-power bounds. At a fixed cutoff d = 3 also supply the reflected source marks for Re s <= 1/3.
   The place test derives the higher-power bound from the individual local systems. The selected identifications, two trace matches, completion data and Grand implications remain open.
   The finite local degree route replaces reflection by degree bounds d,e and agreement of traces through max(d,e) at all sufficiently large primes. It still needs the actual selected realizations, uniform estimates at exceptional primes and labelled Grand implications.
-Evidence: W05, W07, W10 and W11. Direct reports include selected_hecke_cover, selected_log_cover, selected_finite_cover and selected_joint_orders. See 68.1 and D01..D07, D11..D18. The selected comparisons are open. W13 prints the Euler, place and Newton applications in D59..D64. See 69.1. W15 D110..D112 retain the Hecke-to-Grand part of h with the samples for D.
+Evidence: W05, W07, W10 and W11. Direct reports include selected_hecke_cover, selected_log_cover, selected_finite_cover and selected_joint_orders. See 68.1 and D01..D07, D11..D18. The selected comparisons are open. W13 prints the Euler, place and Newton applications in D59..D64. See 69.1. W15 D110..D112 retain the Hecke-to-Grand part of h with the samples for D. BX-49 gives the first comparison in (80.1) with the actual V_g.
 
 WX_RECORD WX-I02
 Profile: R_IMAGE
@@ -5025,7 +5062,7 @@ Available composition:
 Dependencies: RI-03, RI-04, RI-05, BX-15, BX-16, J-03, J-05
 Remaining gap:
   The actual inclusion into the selected Hecke family is required. Constructing the separate trivial sector does not establish that inclusion.
-Evidence: W09 scope checks and W10..W11 direct reports for selected_h2. W10 also prints selected_grid_h2 and SampledLifts.hecke_of_products. See 68.2 and D04..D15. No selected Euler or grid witness is supplied. W13 adds the reduced and moment routes D65..D68. See 69.1. W15 D110..D112 share h across the covers. W16 D115..D116 give the mean and point alternatives.
+Evidence: W09 scope checks and W10..W11 direct reports for selected_h2. W10 also prints selected_grid_h2 and SampledLifts.hecke_of_products. See 68.2 and D04..D15. No selected Euler or grid witness is supplied. W13 adds the reduced and moment routes D65..D68. See 69.1. W15 D110..D112 share h across the covers. W16 D115..D116 give the mean and point alternatives. BX-49 gives the second comparison in (80.1) with the same H_L.
 
 WX_RECORD WX-I03
 Profile: R_IMAGE
@@ -5047,7 +5084,7 @@ Available composition:
 Dependencies: RI-03, RI-04, RI-05, BX-17, BX-18, J-07, J-10
 Remaining gap:
   A faithful construction still needs the containing factors and literal identities. The record-only route needs actual one-field inclusions and countability as in BX-18. Neither set of inputs is supplied for all selected objects.
-Evidence: W06 prints mixedProduct_value and mixed_zero_cover. W11 imports the complete-level and pointwise routes. See 68.3 and D19..D28. The selected containing lists remain open. W13 prints the two DirichletModel applications in D69..D72. See 69.1. W15 D110..D112 still take MixedSupply. W16 D117..D120 give a separate classification under DirichletModel.
+Evidence: W06 prints mixedProduct_value and mixed_zero_cover. W11 imports the complete-level and pointwise routes. See 68.3 and D19..D28. The selected containing lists remain open. W13 prints the two DirichletModel applications in D69..D72. See 69.1. W15 D110..D112 still take MixedSupply. W16 D117..D120 give a separate classification under DirichletModel. W17 D142..D153 separate the BlockModel cover from the literal product. Section 80.5 gives a sufficient identification test.
 
 WX_RECORD WX-I04
 Profile: R_IMAGE
@@ -5063,7 +5100,7 @@ Available composition:
 Dependencies: RI-01, RI-02, BX-22, J-06, J-22, J-27
 Remaining gap:
   Full readout construction is no longer required in R_IMAGE. Reflection itself is not a field of RHFamilyData or LanglandsFamily.
-Evidence: W08 and W10 print selected_reflection_of_sides. W11 uses reflection inside both joint routes. W12 prints the stronger selected_h4_of_euler. See 68.4, D16 and D29..D31. The actual marked completions remain open. W13 adds growth and cluster estimates D73..D75. See 69.1. W15 D110..D112 require the actual D. W16 D121..D122 cover local recognition and the principal comparison. See the direct test in Section 75.
+Evidence: W08 and W10 print selected_reflection_of_sides. W11 uses reflection inside both joint routes. W12 prints the stronger selected_h4_of_euler. See 68.4, D16 and D29..D31. The actual marked completions remain open. W13 adds growth and cluster estimates D73..D75. See 69.1. W15 D110..D112 require the actual D. W16 D121..D122 cover local recognition and the principal comparison. See the direct test in Section 75. BX-47 uses D and LocalEuler. BX-50 explains why the marked completion and its factor still require identification.
 
 WX_RECORD WX-I05
 Profile: R_IMAGE
@@ -5101,7 +5138,7 @@ Available composition:
 Dependencies: RI-01, RI-02, RI-07, RI-08, BX-19..BX-22, BX-24..BX-42, BX-43, J-11..J-19, L-01..L-07, M-01..M-17, N-01..N-32
 Remaining gap:
   Model realization, Grand-to-model transfer, the analytic package and actual residual-image energy estimates remain explicit fields. The Hecke-to-Grand cover cannot be reversed to supply this transfer.
-Evidence: W01 and W04 give checked arithmetic receivers. W04 prints the residual conversion and both GrandImage constructors. W10..W11 use GI as input. See 68.6, Section 70 and D45..D58. W13 prints the window equivalence and two-reading route in D79..D100, including GrandImage.of_probes. See 69.1. W15 D101..D114 check the two readings, character and cell routes. W16 D125..D141 cover BX-42 and the weighted alternative. Start at (73.1)..(73.4) for a prescribed subtraction.
+Evidence: W01 and W04 give checked arithmetic receivers. W04 prints the residual conversion and both GrandImage constructors. W10..W11 use GI as input. See 68.6, Section 70 and D45..D58. W13 prints the window equivalence and two-reading route in D79..D100, including GrandImage.of_probes. See 69.1. W15 D101..D114 check the two readings, character and cell routes. W16 D125..D141 cover BX-42 and the weighted alternative. Start at (73.1)..(73.4) for a prescribed subtraction. BX-47 derives the averaged Mellin identity with fixed pole normalization. BX-48 gives fourth-power samples under EulerLog. Section 80.4 gives an optional model construction with explicit boundary and pole hypotheses.
 
 WX_RECORD WX-I07
 Profile: R_IMAGE
@@ -10521,5 +10558,713 @@ respective pins. BX-43..BX-46 record paper deductions beyond that
 evidence. The equivalences explain why the logical wrappers cannot
 be counted as arithmetic realizations. No supplier moved out of WX.
 The active register is Section 31, profile R_IMAGE.
+
+77. WHICH PART OF THE SELECTED FAMILY IS ACTUALLY GIVEN
+--------------------------------------------------------
+
+Source snapshot on main
+https://github.com/randogelist/attack-on-stokes/tree/26ebe1ef8a26b40708c2303315a9d2b360dd3370
+
+The GitHub comparison from revision 10 at cd1f0d9f88 to 26ebe1ef8a
+changes only rh-red/RHRed/{Combined,Ladder,Tilt}.lean. The URH register,
+joint guide, native ledger and print index agreed with revision 10
+at that snapshot. During preparation a concurrent publication added
+the W17 receipt to the native ledger and updated the WX-I03 record.
+Those changes are incorporated below. The newer split-search draft is
+outside W17 and is not counted as checked.
+
+The Lean target remains TheEndOfRH.UNIVERSAL_RH selectedUniversal.
+RHAX00_FAMILY_DATA supplies six carriers. selectedFamilies replaces the
+Dedekind carrier by literalDedekindFamily. The Grand, Hecke, finite
+Hecke and motivic carriers still have to be identified. ExactFamilyCoverage
+is a separate structure. A tagged inclusion into selectedUniversal does
+not supply a zero cover from Hecke to Grand.
+
+D79, WX06.selected_urh_iff_order_windows, already proves the equivalence
+
+  URH  iff  for every g, WindowTest (J g),
+
+given DownwardProviders, D, J, LocalEuler (D g) (J g) for every g and
+OrderCase for each motive. WindowTest concerns the polynomial roots in
+fixed disks. It is distinct from the Gaussian prime test (46.1).
+D79 is L429 in W13. Its equivalence alone supplies no bound.
+
+On the image route, even with a fixed S with nonempty datum type,
+fixed I, P and the residual radius bounds, the remaining RightImage
+implications for all g are equivalent to exclusion of all Grand right
+marks. Forwards, assemble GrandImage with these fields and apply
+GrandImage.no_right. Backwards, each RightImage antecedent is impossible.
+Choosing a nonempty model alone cannot supply an arithmetic comparison.
+
+Throughout Sections 78..80 the selected family is fixed. Section 81
+tests the logical scope of the interfaces on other records. It leaves
+the target unchanged.
+
+77.1 W17  URHWX03BlockCheck   leaner-e-02   slot 02
+
+  Source  9f8d6335279c890992a15e07ac3a8ac3309b699d
+  2026-12-20T02:41:40.029002+00:00    FINISHED, build exit 0, attempt 1
+  https://github.com/randogelist/test/blob/c63980f01986101882926af818f2ddf4d1975e3b/requests/dai-anchors-wxext-9f8d633527-e02.json
+  https://github.com/randogelist/test/actions/runs/50570726317/job/156041879694
+  https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean
+
+The 69 reports match the print commands in the entry module. The
+new names L521..L589 split into 53 S and 16 F. The ledger records
+three warnings about unused section instances. The 18 type queries
+are separate from the reports. The earlier failed submission is
+excluded. The wider two-batch audit of 657 queries overlaps the
+successful jobs and is not added to them.
+
+  Successful jobs                         Jobs    S     F   Reports   Names
+  Section 72 before W17                     20   555   179      734     520
+  W17 block products                         1    53    16       69      69
+  Current total                             21   608   195      803     589
+
+Of the 589 distinct names, 461 use the standard three axioms and 128
+also use RHAX00_FAMILY_DATA. No sorryAx occurs in these indexed lists.
+The S and F designations say nothing about explicit assumptions.
+
+The material distinction in WX-I03 is now checked for whole blocks.
+D142 asks for a positive finite number of Dirichlet labels per selected
+finite Hecke object and a strip identification with their product.
+This model alone gives D147 and D149, the auxiliary product record
+and zero cover. D151 concludes URH when the other covers, reflection,
+GrandImage and motivic orders are supplied. D148 only guarantees the
+unchanged Dedekind value outside assigned objects or outside the strip.
+For the literal product under the same model, D145 characterizes the
+additional stages condition. D152 supplies MixedSupply from stages.
+D153 accepts those stages with the same D, joint grids, GI and orders.
+The actual selected block identifications are open.
+
+78. THE MELLIN IDENTITY FROM THE LOCAL EULER DATA
+-------------------------------------------------
+
+STRENGTH_BX_RECORD BX-47
+Title: The weighted test directly on the marked Grand completion
+Status: Conditional paper derivation using the existing D131 and D132
+Dependencies: D16, D79, D90, D128..D132 and the sources in Section 82
+
+78.1 Input and conclusion
+
+Fix a Grand object g. Take D : GrandReadout.Completion Z for its actual
+predicate Z and J : EulerData with LocalEuler D J. Put
+
+  V(s)=D.H(s-1/2),   Q=J.factor,   a_n=J.logCoeff n,
+  L(s)=sum_{n>=2} a_n n^(-s),     phi(w)=3+5w/(1-w).
+
+The Lean weight gives sum |a_n| n^(-5/2)<infinity. The normalized
+identity, as a germ at 3, is
+
+  V(s) = Q(s)/Q(3) exp(L(s)-L(3)).                                (78.1)
+
+Indeed EulerData.weight_eq and block_limit give the limit of logBlock
+for Re s>5/2 near 3. Uniqueness of the limit in LocalEuler gives (78.1).
+The factor is analytic and nonzero at 3. The center value is V(3)=1.
+
+Choose a fixed finite PoleList B with locations beta, counted with
+multiplicity, Re beta<=1. Let P_B(s)=product_beta (s-beta). Supply a
+holomorphic W on Re s>1/2 satisfying the following germ at 3:
+
+  W(s) Q(s) = P_B(s).                                               (78.2)
+
+This is the factor identification to prove for the particular data.
+W may have zeros. For example, if Q is the finite pole polynomial times
+a unit on this half-plane, take W to be the reciprocal of that unit.
+No zero exclusion for V occurs in this hypothesis. The factor and B
+must have an independent derivation to use it as an arithmetic input.
+
+Use the discrete pole row of WX06.PoleList. For n>=2 define
+
+  v_n = (log n) a_n - sum_beta n^(beta-1),
+  E_N = sum_{2<=n<=N} v_n,       E_0=E_1=0,
+  Y_0 = 0,                       Y_n=(E_{n-1}+E_n)/2 for n>=1.
+
+Then for the actual disk function F(w)=W(phi(w)) V(phi(w)) we have
+MellinMatch F Y. Hence WeightedLower Y is sufficient for the Grand
+line law at g. Its explicit prefix is
+
+  T_Y(N) = Re sum_{2<=n<N} (1-(n+1/2)/N) v_n.                     (78.3)
+
+The target is sum_{N>=2} max(0,-T_Y(N))/N^(3/2+eps)<infinity
+for every eps>0. The simpler original WeightedLower E also suffices.
+
+78.2 Proof before any prime estimate
+
+We have E_n=O(n^(5/2) log(2n)) by the given absolute moment and
+|n^(beta-1)|<=1. On Re s>5/2 the series of increments converges
+absolutely. Partial summation gives
+
+  sum_{n>=2} v_n n^(-s)
+    = sum_{n>=1} E_n [n^(-s)-(n+1)^(-s)].
+
+The boundary term E_N (N+1)^(-s) tends to zero there. On a compact
+set K of Re s>1/2 use the trapezoidal rule for s x^(-s-1) on [n,n+1]:
+
+  n^(-s)-(n+1)^(-s)
+    = (s/2)[n^(-s-1)+(n+1)^(-s-1)] + r_n(s),
+  |r_n(s)| <= C_K n^(-Re s-3).
+
+Indeed the second derivative is s(s+1)(s+2)x^(-s-3). Since every
+r_n is entire, the sum R(s)=sum E_n r_n(s) is holomorphic on Re s>1/2
+by normal convergence. With sigma=min_{s in K} Re s>1/2 the majorant
+is a constant times n^(-sigma-1/2) log(2n), summable.
+Reindexing the two endpoint terms gives, near 3,
+
+  sum_{n>=2} v_n n^(-s) = s LSeries(Y,s+1) + R(s).                 (78.4)
+
+This is why the adjacent average occurs. A first-order remainder alone
+would cost one more power at the LocalEuler moment.
+
+Write B.polar=sum_beta 1/(s-beta) and
+B.regular=sum_beta [zeta(s+1-beta)-1/(s-beta)-1], with singularities
+removed. The minus one removes n=1. The Lean results regular_analytic
+and row_series identify the Dirichlet series of the pole row near 3
+with B.polar+B.regular. Logarithmic differentiation of (78.1)..(78.2)
+on a small zero-free neighborhood of 3 now gives
+
+  (WV)'/(WV) = B.polar - sum_{n>=2} (log n)a_n n^(-s)
+             = -B.regular - R(s) - s LSeries(Y,s+1).
+
+Differentiation of L is justified by absolute convergence locally to
+the right of 5/2. F(0)=P_B(3)/Q(3) is nonzero. Put
+
+  A(w) = -phi'(w) [B.regular(phi(w)) + R(phi(w))].
+
+This is analytic on the whole open disk. The previous germ gives
+
+  F' = F [A - phi' phi sampledMellin(Y)] near zero.
+
+This is precisely MellinMatch F Y. It uses no division by F away from
+the center. D131 and D132 now imply nonvanishing of F throughout the
+disk if WeightedLower Y holds. Since phi maps the disk onto Re s>1/2,
+any right zero of V would give a zero of F. The marks field of D and
+its functional equation exclude both sides. This includes the boundary
+Re s=1, which cannot be discarded in a direct argument.
+
+78.3 Relation to the old test and finite products
+
+Summing the two shifted partial sums gives (78.3) and
+
+  T_Y(N) = [T_E(N) + (1-1/N) T_E(N-1)]/2    for N>=2.
+
+Here T_E(N)=prefixAverage E N. The negative part is subadditive and
+the weights at N and N-1 are comparable, so WeightedLower E implies
+WeightedLower Y. Under the weaker LocalEuler data we use only that
+direction. With E_n=O(n^(3/2)), their difference is O(sqrt N), since
+T_Y(N)-T_E(N)=-Re E_{N-1}/(2N). Then the two weighted conditions are
+equivalent by the 1-Lipschitz property of the negative part.
+
+One may also group any finite list of these objects, with repetitions
+allowed. Use the product of their disk functions, the sum of their
+analytic coefficients A and the sum of their Y sequences. A product
+rule on the common center neighborhood proves MellinMatch for these
+data. The sampled series is additive there by absolute convergence.
+The product is holomorphic and nonzero at the center. A single bound
+
+  WeightedLower (sum_i Y_i)
+
+therefore excludes right zeros for every factor. The negative part
+is taken AFTER the real rows are added. This does not assert an
+inequality bounding each negative part by the negative part of the sum.
+It follows by applying D132 to the product. A collection of finite
+lists covering every selected g suffices. No infinite product is used.
+
+79. SPARSE ESTIMATES FOR THE ACTUAL EULER COEFFICIENTS
+-------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-48
+Title: Fourth-power cutoffs from absolute Euler convergence
+Status: Conditional paper equivalence for the arithmetic bound
+Dependencies: BX-43, BX-47, Completed.expansion and WX03.EulerLog
+
+79.1 Exact targets
+
+Use GrandReadout.Completed for each object under consideration, with
+B and W as in (78.2). Completed.completion, data and localEuler supply
+D, J and (78.1) with V the value normalized by its nonzero value at 3.
+We may work with a finite list as in 78.3 by summing a_n and taking
+the multiset union of the B lists. For this section put
+
+  T(N) = Re sum_{2<=n<N} (1-n/N) v_n,       u_- = max(-u,0).
+
+The following are equivalent.
+
+  (i)   WeightedLower E.
+  (ii)  WeightedLower Y.
+  (iii) For every delta>0,
+          sum_{m>=2} T(m^4)_- / m^(3+delta) < infinity.            (79.1)
+  (iv)  For every eta>0,
+          sum_{2<=m<=M} T(m^4)_- = O_eta(M^(3+eta)).              (79.2)
+
+All four are sufficient for the Grand line laws on this list. No
+reverse implication from the line laws is needed or asserted here.
+
+79.2 Proof
+
+EulerLog gives sum |a_n| n^(-1-eps/2)<infinity for each eps>0.
+Absorbing log n into n^(eps/2) and using the finite pole row yields
+
+  sum_{n>=2} |v_n| n^(-1-eps) < infinity for every eps>0.          (79.3)
+
+In particular E_N=O(N^(3/2)), so (i) and (ii) agree by 78.3.
+This argument needs no pointwise Ramanujan bound on a_n.
+
+For positive integers N write H(N)=N T(N) and let D(n) be the positive
+part of H(n+1)-2H(n)+H(n-1). The difference equals Re v_n for n>=2.
+Thus (79.3) applies to D. Let a=m^4, b=(m+1)^4, h=b-a. We have
+h comparable to m^3 and a comparable to b. For a<=n<=b,
+
+  H(n)_- <= H(a)_- + H(b)_- + h sum_{a<t<b} D(t).                 (79.4)
+
+Subtract sum_{a<t<b} max(n-t,0)D(t) from H(n). The result is discretely
+concave, so it lies above its endpoint chord. The subtracted quantity
+is between zero and the last term of (79.4). This proves the bound.
+
+Sum (79.4) over the interval with weights n^(-5/2-eps). Endpoint
+costs are controlled by h a^(-3/2-eps) times T(a)_-+T(b)_-.
+The curvature cost is at most a constant times h^2 a^(-5/2-eps)
+times the sum of D. The two coefficients are respectively comparable
+to m^(-3-4eps) and a^(-1-eps). Thus (iii) and (79.3) imply (i).
+
+Conversely, center a symmetric interval of radius r at each a=m^4,
+using the integer part of one third of the smaller adjacent gap.
+These intervals are disjoint for all large m, with r comparable to h.
+For 1<=j<=r, telescope the second differences to obtain
+
+  H(a+j)+H(a-j)-2H(a)
+    = sum_{|t-a|<j} (j-|t-a|) [H(t+1)-2H(t)+H(t-1)].
+
+It follows that 2 H(a)_- is bounded by H(a+j)_-+H(a-j)_-
+plus r sum_{|t-a|<r} D(t). Sum over j and multiply by a^(-5/2-eps).
+On summing over m, disjointness and (i) control the neighboring terms.
+The D terms are summable by (79.3). The left controls the series (iii)
+at delta=4eps. This covers all positive delta. Finally truncate (iii)
+to obtain (iv), and sum (iv) on dyadic blocks with eta=delta/2 to
+recover (iii).
+
+For the original P.absoluteMoment route with bounded increments of
+the subtraction, replace m^4 by floor(m^(8/3)). The same proof has
+h comparable to m^(5/3). Its costs are m^(-7/3-(8/3)eps) at the
+endpoints and a^(-5/4-eps) for D. Thus the series denominator is
+m^(7/3+delta) in this case. The stronger fourth-power statement uses
+(79.3). Neither sampling rule reduces the largest prime used per sample.
+
+79.3 A row with explicit main terms
+
+For Re beta>1/2, integration of (1-x/N)x^(beta-1) on [0,N] gives
+N^beta/[beta(beta+1)]. Replacing the integral by the discrete sum
+from 2 to N-1 costs O_beta(1+log N). The initial interval is bounded
+and the integral of the absolute derivative over [1,N] is bounded by
+a constant times the integral of x^(Re beta-2)+x^(Re beta-1)/N.
+Each term with Re beta<=1/2 contributes O(sqrt N) by absolute values.
+The series in (79.1) is therefore unchanged in convergence if its
+numerator is replaced by
+
+  [ Re sum_{Re beta>1/2} (m^4)^beta/[beta(beta+1)]
+    - Re sum_{2<=n<m^4} (1-n/m^4) (log n) a_n ]_+.                (79.5)
+
+The O(m^2) error is summable with the indicated weight. Retain all
+prime powers unless a separate estimate controls the higher powers.
+For example |a_(p^k)|<=C/k for k>=2 makes their total O(sqrt N log N):
+there are at most sqrt N possible bases and the contribution per base
+is O(log N). At fourth powers this error is also summable. Bare
+Completed does not supply that pointwise bound.
+
+For the literal Xi.object, Q(s)=s(s-1)GammaR(s)/2, B={1} and
+W(s)=2/(s GammaR(s)). The Gamma factor has no zeros or poles in this
+half-plane. Xi.coeff_power gives a_(p^k)=1/k. Thus (79.5) becomes the
+positive part of m^4/2 minus the triangular weighted sum of log p over
+p<m^4, up to the summable higher powers. This specialization identifies
+the ordinary arithmetic comparison. It gives no selected index g.
+
+80. A COMMON REALIZATION FOR BOTH COVERS AND THE GRAND ESTIMATE
+--------------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-49
+Title: Finite comparisons at the same center for WX-I01 and WX-I02
+Status: Conditional paper construction and application of the checked covers
+Dependencies: D14..D16, D79, BX-47 or BX-48, WX01.log_cover
+
+80.1 Fixed input
+
+Use the actual V_g(s)=D_g.H(s-1/2) of Section 78. They are entire.
+For every selected Hecke index L take the actual strip value H_L.
+For every literal Dedekind object d take its actual d.val. Work
+row by row on a connected open region containing 3 and the open
+critical strip. The point 1 may be omitted. Require that the functions
+used in that row have meromorphic continuations there agreeing with
+their strip values, analytic and nonzero near 3. This last assertion
+is automatic for the normalized V_g. It is an input for H_L. The
+ordinary Euler product supplies it for a literal Dedekind continuation.
+
+Write ell_f=f'/f. For each of these functions give a germ at 3
+
+  ell_f(s) = b_f(s) - sum_{n>=2} lambda_f(n) n^(-s),
+  b_f analytic near 3,  sum |lambda_f(n)| n^(-11/4)<infinity.
+
+For V_g use exactly b=Q'/Q near 3 and lambda_g(n)=a_n log n from
+(78.1). The absolute bound follows from the moment at 5/2 because
+(log n)n^(-1/4) is bounded. The Hecke expansion must be the same in
+every use of L. For d one can take b=0 and the logarithmic derivative
+coefficients of its Dedekind zeta function with the indicated sign.
+
+Fix a row for each source f with a finite list of targets t_i:
+
+  f=H_L       targets V_g,    all indices g selected,
+  f=d.val     targets H_L,    all indices L selected.
+
+Fix complex weights c_i and a meromorphic correction R_f analytic near
+3 and at every strip point. Choose the targets, weights and correction
+before taking any cutoff. An independently computed correction is needed
+for use as an arithmetic proof. Only a germ at 3 is required for b_f.
+
+80.2 Finite criterion and proof
+
+Let s_N=3+1/log N, N>=3. For each f and t_i replace ell at s_N by
+the finite expression
+
+  ell_{f,N} = b_f(s_N) - sum_{2<=n<=N} lambda_f(n)n^(-s_N).
+
+Require for arbitrarily large N, with one constant per row,
+
+  |ell_{f,N} - R_f(s_N) - sum_i c_i ell_{t_i,N}| <= C_f N^(-1/4). (80.1)
+
+The assertion can use different unbounded sequences in different rows.
+For any row this is equivalent to equality of germs
+
+  ell_f = R_f + sum_i c_i ell_{t_i} near 3.                       (80.2)
+
+Indeed, for each fixed function the omitted tail is at most
+N^(-1/4) sum |lambda_f(n)|n^(-11/4). This proves necessity and
+gives the same bound on the true defect along the successful cutoffs
+for sufficiency. A nonzero analytic germ has a finite order k>=0 at
+3, so its modulus at s_N is at least c/(log N)^k for large N. This
+contradicts the power saving even on a subsequence. This proves (80.2).
+
+Continue the identity meromorphically to the strip. At a zero of f
+of order r>=1 the left has a pole with residue r. No source function
+is identically zero by its center value. If all the targets were
+nonzero at that point, the right would be analytic there. This is
+impossible. The argument allows arbitrary complex weights, since only
+existence of at least one target zero is required. It gives the same
+point, without fixing a target that must work at all source zeros.
+
+For the first comparison take GrandLogSum.W i=V_{g_i}. Its mark field
+is supplied by D_{g_i}.marks. The meromorphic comparison, correction
+and samples in (80.2) give LogLift and then WX01.log_cover. The second
+comparison gives the literal Dedekind-to-Hecke cover by the same pole
+argument. H_L is holomorphic throughout the strip. No extension of the
+abstract strip data to the right is automatic.
+
+80.3 Joint application to URH
+
+Use GrandValues.ofCompletion D and GridSamples.exactValues for the
+three sectors. By D14, selected_joint_iff, the two covers just obtained
+give JointGrids on these same samples. No new joint approximation
+hypothesis is needed after the two covers have been proved.
+
+Supply MixedSupply M for the selected finite Hecke sector and OrderCase
+O for each motive. With mixedProduct M, selected_joint_providers
+constructs DownwardProviders C. If every Grand index occurs in a finite
+list satisfying Section 78.3 or Section 79, each Grand mark lies on the
+line. Now WX06.motivic_of_orders C grand O gives the motivic line law
+and selected_iff_grand_motivic C gives URH. Alternatively use D79 and
+line_iff_euler_windows at each g.
+
+This composition ties the Grand functions in WX-I01, WX-I04 and the
+arithmetic argument to the exact same D and J. It ties the Hecke
+functions in WX-I01 and WX-I02 to the same continuations. This direct
+argument does not need a GrandImage. The original WX-I06 record remains
+open. New work required for actual selected objects includes (78.1),
+(78.2), the two sets of comparisons and the weighted estimates. The
+finite Hecke and motivic inputs have not disappeared.
+
+80.4 Optional construction of the actual image fields
+
+For a separate application at the R_IMAGE endpoint, the following
+extra assumptions suffice. Give Completed at each g, (78.2), no
+marked zeros with Re s=1 and no beta strictly between the two vertical
+lines Re s=1/2 and Re s=1. The last condition concerns Re beta. This
+version retains the independent boundary assumption even before
+proving the estimate. The direct proof in Section 78 does not need it.
+
+Write V0 for the unnormalized Completed.value, so V=V0/V0(3). On
+Re s>1/2 put U(s)=W(s)V0(s) and take the model fields
+
+  standardL(s)=U(s)/P_B(s),    poleFactor(s)=P_B(s),
+  vonMangoldt(n)=(log n)a_n for n>=2, zero at the first two indices.
+
+Use total division at poles and any fixed extension for standardL
+on Re s<=1/2. For the model datum type take the range of the tuples
+(U,B,a), with U extended by zero off its domain. This is a subtype
+of a product of small function and list types. Encode g by its tuple.
+Identical tuples can share a datum. Use the identity for dual and zero
+for hardyOrder, since these fields are unused by the continuation
+package. The coefficient and inverse coefficient fields can use the
+Dirichlet exponential of a and of -a respectively, with a_0=a_1=0.
+For each n>=1 use the sum over ordered factorizations n=n_1...n_k,
+n_i>=2, of the products of coefficients divided by k!, including
+the empty term at n=1. Each sum is finite. Put zero at index 0.
+These choices fill the abstract model type. They assert no independent
+global automorphic classification.
+
+By (78.2), standardL=exp(L) near 3. Thus its negative logarithmic
+derivative has the stated coefficients and (79.3) gives the absolute
+moment at 5/4 for the original logarithmic coefficients times log n.
+The continued function U equals poleFactor times standardL near 3 and
+throughout 1/2<Re s<1. Hence BX-21 constructs all fields of
+PrimeCayleyContinuationInputs with disk function U o phi.
+
+A selected right mark has Re s<=1 by D.strip, hence Re s<1 by the
+boundary assumption. P_B is nonzero there, and U(s)=0 by V0(s)=0.
+Thus U o phi witnesses DiskMatch for this encoding. This comparison
+precedes any weighted estimate. It preserves the original point.
+
+For each residual tuple take one representing g. The bound of Section
+79 for that g, or for a finite list containing it, gives nonvanishing
+of U o phi by the proof of BX-47. The ratio to F is the nonzero
+constant V0(3). D80 gives SparseEnergy. Apply D53, GrandImage.of_diskMatch,
+and D18. This constructs the conditional image without guessing an
+independent right-zero witness. The assumptions on the selected
+completions, poles, boundary and estimates are still open.
+
+80.5 Reusing the comparison for the W17 block route
+
+A third instance of (80.1) can target D142. For each selected finite
+Hecke object use its actual continuation f and a positive finite list
+of Dirichlet label functions t_i as the targets. Require the same
+continuation and coefficient control as in 80.1. Use weights one and
+correction zero. Additionally match f(3)=product_i t_i(3). All center
+values are nonzero. Equation (80.2) makes the derivative of their ratio
+zero on a small neighborhood of 3, and the matched center value fixes
+the constant at one. Continue meromorphically to the strip. This gives
+the full strip identity and hence the required StripMatch by match_of_strip.
+Alternatively, the constant is fixed by a common limit one at real
+infinity if the common connected domain reaches that ray.
+
+With this BlockModel, D147 can replace mixedProduct M directly inside
+selected_joint_providers in 80.3. The downstream URH implication uses
+the zero cover furnished by the record. It does not assert equality
+with every literal Dedekind reading. If that equality is required,
+keep D145's additional stages hypothesis and use selected_stages or
+D152. None of these alternatives justifies changing the selected
+finite Hecke functions into a Dirichlet family without a comparison.
+
+81. A TEST OF WHAT PRIME COEFFICIENTS CAN IDENTIFY
+--------------------------------------------------
+
+STRENGTH_BX_RECORD BX-50
+Title: Same Euler coefficients and reflection, different zero sets
+Status: Paper counterexample at the abstract Completed interface
+Dependencies: Completed, PoleList, GrandImage.no_right, Section 78
+
+Let P(s)=(s-1/4)(s-3/4). Consider two one-object abstract records.
+In the first take value=1 and factor=1. In the second take value=P
+and factor=P. In both take finitePart=1 and all log coefficients zero.
+In each case mark precisely the zeros of value.
+
+Both functions are entire and the factors are nonzero for Re s>1.
+The zero coefficient sequence has prime-power support and satisfies
+EulerLog with finitePart=1. The product identity holds. Since P has
+real coefficients and P(1-s)=P(s), both completion equations hold with
+phase one. Thus both are valid Completed records. They have identical
+prime coefficients. One has no marks, the other has marks 1/4 and 3/4.
+In particular reflection, a local Euler law and all the prime coefficients
+together cannot force the line law at this interface. The example with
+the right mark also cannot admit an image satisfying GrandImage.no_right.
+
+The discrepancy is visible in the correct arithmetic row. In (78.2)
+take W=1 in each case. The first list B is empty. The second list is
+{1/4,3/4}. For the second object,
+
+  T(N) = -(16/21) N^(3/4) - (16/5) N^(1/4) + O(1).
+
+Indeed the integral of each (1-x/N)x^(beta-1) equals
+N^beta/[beta(beta+1)], and both summands are positive decreasing on
+(0,N). Integral comparison from 1 to N costs O(1), including omission
+of the first term. The negative part violates WeightedLower for
+0<eps<=1/4. The fourth-power series also diverges for 0<delta<=1.
+Using an empty B for the second object would require a holomorphic W
+with WP=1 near 3. The identity theorem would give WP=1 at 3/4, absurd.
+
+This phenomenon persists with nonzero arithmetic coefficients. Start
+with any Completed value V and factor Q. Replace them by PV and PQ,
+keep the finite part and coefficients, and mark the new zero set.
+The product, right unit condition and phase equation are preserved.
+The new right mark is unavoidable. For a concrete starting example
+Xi.object is nonzero at 3/4: the positive alternating eta series on
+0<s<1 equals (1-2^(1-s)) zeta(s) by continuation from Re s>1, and
+the real elementary and gamma factors are nonzero there. Thus even
+the genuine prime coefficients of xi do not select its completion
+without the factor and mark data.
+
+The argument varies the abstract family. It gives no counterexample
+to URH for the intended selected family. It does show why a proof from
+RHAX00_FAMILY_DATA alone cannot be uniform over all permitted records.
+For example one may take the other carriers from WX01.Scope.testFamily,
+use a single Grand datum with marks 1/4 and 3/4 and set both Grand
+statistics to zero. The literal Dedekind override preserves this
+Grand datum. Its canonical Grand tag alone violates the asserted line
+law. Identifying the actual family therefore has logical content
+independent of the choice of prime estimate.
+
+82. DIRECT INDEX FOR REVISION 11
+---------------------------------
+
+These links identify definitions and theorems read at the indicated
+main snapshot. For the native evidence, keep the separate W-job pins
+and print locations from Section 72 and the machine index. No new
+report is inferred from reading a declaration at a different revision.
+
+W13 D79 / L429 at the worker source
+https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Orders.lean#L38
+https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L26
+
+W16 weighted implication at the worker source
+https://github.com/randogelist/attack-on-stokes/blob/32785d45222a2a0a7cebfc407810febda4772cca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Weighted.lean#L44
+https://github.com/randogelist/attack-on-stokes/blob/32785d45222a2a0a7cebfc407810febda4772cca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06PrefixGerm.lean#L140
+
+RHFamilyData  |  Six carriers
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/The_end_of_rh/TheEndOfRH/Providers/Coverage.lean#L13
+ExactFamilyCoverage  |  Separate coverage fields
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/The_end_of_rh/TheEndOfRH/Providers/Coverage.lean#L24
+RHAX00_FAMILY_DATA  |  Selected family and Dedekind override
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/The_end_of_rh/UniversalRH/AxiomaticContext.lean#L13
+downwardTagFamily  |  The eight tags
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/The_end_of_rh/UniversalRH/CanonicalFamily.lean#L25
+Completion  |  Actual marks, strip bound and reflection
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandDivisor.lean#L89
+LocalEuler  |  Local Euler identity
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandEuler.lean#L94
+weight_eq  |  Absolute weight at 5/2
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandLogSeries.lean#L41
+block_limit  |  Normalized logarithmic blocks
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandLogSeries.lean#L68
+Completed  |  Stronger completed product
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandCompleted.lean#L26
+completion  |  Induced completion
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandCompleted.lean#L110
+localEuler  |  Induced Euler data
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandCompleted.lean#L124
+EulerLog  |  Absolute expansion on Re s>1
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Trace.lean#L24
+PoleList  |  Pole list
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06PoleList.lean#L16
+row  |  Discrete pole subtraction
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06PoleList.lean#L65
+regular_analytic  |  Holomorphic remainder
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06PoleList.lean#L82
+row_series  |  Series of the pole row
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06PoleList.lean#L90
+factor_hasDerivAt  |  Polynomial derivative
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06PoleProduct.lean#L30
+MellinMatch  |  Germ for the same sequence
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Mellin.lean#L87
+prefixAverage  |  Prefix normalization
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Prefix.lean#L20
+WeightedLower  |  Weighted negative part
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Weighted.lean#L11
+WeightedLower.minus_abscissa  |  D131
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Weighted.lean#L44
+MellinMatch.nonzero_of_minus_abscissa  |  D132
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06PrefixGerm.lean#L140
+GrandLogSum  |  Selected entire functions and mark transfer
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeLog.lean#L70
+LogLift  |  Meromorphic comparison
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeLog.lean#L122
+log_cover  |  First selected cover
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeLog.lean#L181
+GridSamples.exactValues  |  Exact samples
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeGridApprox.lean#L30
+GrandValues.ofCompletion  |  Grid targets from the same completions
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeGridCheck.lean#L35
+selected_joint_iff  |  Both covers and the joint grids
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeGridJoint.lean#L70
+selected_joint_providers  |  Assembly with the finite Hecke product
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeGridJoint.lean#L80
+motivic_of_orders  |  Motivic transfer
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Orders.lean#L20
+selected_iff_grand_motivic  |  Canonical conclusion
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCanonical.lean#L62
+selected_urh_iff_order_windows  |  D79 at the source snapshot
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Orders.lean#L38
+line_iff_euler_windows  |  Fixed-disk comparison
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Euler.lean#L138
+coeff_power  |  Xi prime powers
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandZeta.lean#L32
+factor  |  Xi gamma factor
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandZeta.lean#L43
+object  |  Concrete Xi completion
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandZeta.lean#L53
+testFamily  |  Abstract carriers for the scope test
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeScope.lean#L39
+no_cover  |  Scope of the first cover
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeScope.lean#L88
+coverage_insufficient  |  Scope of motivic coverage
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXResidual.lean#L179
+DiskMatch  |  Open strip and pole guard
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Transfer.lean#L28
+sparseEnergy_iff_disk_nonzero  |  D80
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06DiskEnergy.lean#L58
+GrandImage.of_diskMatch  |  D53
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Grand.lean#L63
+GrandImage.no_right  |  D54
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Grand.lean#L73
+selected_joint_orders  |  D18
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeGridCheck.lean#L68
+AutomorphicData  |  Model fields
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean#L22
+PrimeLaguerreIdentity  |  Prime identity
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean#L107
+AbsolutePrimeMomentSummability  |  Moment at 5/4
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/langlands-assembly/LanglandsAssembly/GrandRHPrimeTail.lean#L57
+CayleyHolomorphicContinuation  |  Continuation fields
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/langlands-assembly/LanglandsAssembly/GrandRHPoleRegularization.lean#L48
+PrimeCayleyContinuationInputs  |  Full input type
+https://github.com/randogelist/attack-on-stokes/blob/26ebe1ef8a26b40708c2303315a9d2b360dd3370/langlands-assembly/LanglandsAssembly/GrandRHNativeAnalyticClosure.lean#L73
+
+W17 additions to the machine index. A dash means no separate report
+for this declaration in that job.
+
+D142     -  BlockModel
+https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Blocks.lean#L20
+D143     -  selected_blocks
+https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L24
+D144  L575  selected_blocks_minimal
+https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L31
+D145  L579  selected_literal_iff_stages
+https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L54
+D146  L581  selected_stages_count
+https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L66
+D147     -  selected_block_record
+https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L70
+D148  L582  selected_block_record_outside
+https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L74
+D149  L583  selected_block_record_cover
+https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L80
+D150  L586  selected_orders_blocks
+https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L114
+D151  L587  selected_orders_block_record
+https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L117
+D152  L588  selected_mixed_of_stages
+https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L124
+D153  L589  selected_joint_stages
+https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L127
+
+Working priority
+
+Start with the exact selected g, its completion, the same coefficient
+sequence and the actual factor Q. Verify (78.2) before interpreting a
+prime bound. Use (79.5) on the completed route and retain higher
+prime powers until their individual contribution has been accounted
+for. Independently test the two comparisons (80.1) using the same
+Hecke and Grand functions. The ordinary Xi example supplies a check
+on signs and normalization. It does not identify a selected family.
+
+BX-47..BX-50 are on-paper results. The weighted estimate, the actual
+family witnesses and the remaining suppliers in Section 31 remain
+unproved. There was no new build for these paper results. W17 checks the block
+implications alone and does not confer final certification.
+Active profile R_IMAGE. Open suppliers WX-I01 through WX-I07.
 
 Remaining WX endpoints: 7
