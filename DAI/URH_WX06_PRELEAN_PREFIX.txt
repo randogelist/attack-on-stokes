@@ -2,7 +2,7 @@ URH   /   WX-06 and WX-I06   /   Grand PreLean prefix
 ======================================================
 
 Status    First target passed at 94d15bd5d9. Targets 2 and 3 passed via URHWXPreleanCheck at 46b0812e33.
-          Target 4 is separate prepared source.
+          Targets 4 and 5 are separate prepared sources.
           Both supplier tasks remain open.
 Scope     Revision 4 of DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, §§27–31
 Register  7a248894a0f8f9510a6cdbe0f7adc6efd41dff05
@@ -349,3 +349,43 @@ The even result gives no bound on the imaginary summatory error.
 The one-sided Lower condition of (65.1) is outside this target. The
 actual selected model, transfer and residual arithmetic witnesses
 remain open. No change to the seven-supplier count.
+
+Fifth PreLean pass    A one-sided real prefix average
+----------------------------------------------------
+
+Register   Revision 8 §65.2, BX-42
+Guide      DAI/URH_WX06_PREFIX_PRELEAN.md
+Target     +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX06PrefixCheck:leanArts
+Evidence   Prepared source only. No Lean receipt for this target.
+
+Use ResidualProbes P I Lower with the same M for the real prefix
+and the sampled identity. The alternative WeightedLower controls
+the weighted negative part alone. Both imply the existing energy
+estimate in the draft. Neither assumes initial summability.
+
+Read in dependency order, adding URHWX06 to each module stem.
+
+  Prefix, Split, Weighted
+    Exact coefficient weight 1-k/N, the two signs of the real prefix
+    and the bound 5/2 on the negative part's abscissa.
+  SecondStep, Shift, PrefixSum
+    Discrete Abel identity, its boundary term and the holomorphic
+    remainder after removal of t L(u,t+1).
+  Landau, RightZero, Boundary
+    A positive series cannot extend through its finite abscissa.
+    The sign in the product equation excludes a real zero there.
+  Chart, PrefixGerm, PrefixImage, PrefixCheck
+    Pull back the original germ, treating nonsummable arguments
+    separately. Apply ResidualProbes.lower_estimate or
+    ResidualProbes.weighted_estimate. GrandImage.of_lower and
+    GrandImage.of_weighted retain the stated model, indices and P.
+
+The selected h6 statements are selected_grand_sparse_of_lower and
+selected_grand_sparse_of_weighted. The joint conditional application
+is selected_urh_of_prefix_data. Actual right-zero transfer, centered
+identity and arithmetic estimates are still inputs.
+
+The 13 new modules contain 48 public and 20 private theorems, 24
+type queries and 70 axiom queries covering those theorems plus two
+constructors. These are counts of source commands. No supplier count
+or native evidence changes in this pass.

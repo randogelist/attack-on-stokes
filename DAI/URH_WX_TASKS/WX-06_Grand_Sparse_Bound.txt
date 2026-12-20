@@ -36,6 +36,12 @@ and selected transfer. One even reading needs initial summability.
 With both readings the source derives it. URHWX06PolarCheck includes
 selected_grand_sparse_of_mixed_poles. Native verification is pending.
 
+Pass 5 prepares the one-sided average (65.1) and its weighted variant.
+For each residual datum give the original MellinMatch and bound the
+negative part of the same real prefix. Use lower_centered_iff for the
+1-k/N prime weights. See DAI/URH_WX06_PREFIX_PRELEAN.md and the draft
+selected_grand_sparse_of_lower in URHWX06PrefixCheck.
+
 The independent bound and actual selected data remain open.
 The paper proof in sections 2–4 has no Lean verification. The separate
 conditional roots, transfer and energy reductions passed on Worker 1
