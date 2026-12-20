@@ -190,3 +190,9 @@ globs = [
   "PreLean.Spine.Admission.PAHVRBRTransfer",
   "PreLean.Spine.Admission.PAHVRPNT",
 ]
+
+# Separate opt-in test of the existing differential AHVR theorem inputs.
+[[lean_lib]]
+name = "SecondgenDifferentialAX"
+roots = []
+globs = ["PreLean.Spine.Admission.AHVRDifferentialAX"]
