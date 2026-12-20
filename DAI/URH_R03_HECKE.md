@@ -1,6 +1,8 @@
 # URH · R03 Hecke realization
 
-20 December 2026 · [Six frozen roots and their literature links](URH_LITERATURE_LINKS.md)
+20 December 2026 · [Active endpoints](URH_ACTIVE_ENDPOINTS.md) · [Original six roots and their literature links](URH_LITERATURE_LINKS.md)
+
+In the active route, [literal_of_galois_grh](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L78-L80) supplies the Dedekind hypothesis of [URH_iff_remainders](https://github.com/randogelist/attack-on-stokes/blob/ab2e52cb7c46f2ba790215e3837a1fc19749fc9c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHR03Hecke/main.lean#L69-L74). After O01, O03 and O06, the remaining work is the pair of Hecke line laws. The split-prime estimate plays no role in this application.
 
 R03 is the Hecke realization task. It acts on the frozen roots **O04**
 (general Hecke) and **O05** (finite-order Hecke). The original O03 is

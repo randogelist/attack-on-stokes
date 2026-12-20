@@ -4,7 +4,8 @@
 
 | Start here | What you can check |
 |---|---|
-| [URH literature links](URH_LITERATURE_LINKS.md) | Six frozen roots, conditional Lean implications, native axiom reports and the remaining arithmetic identifications |
+| [URH active endpoints](URH_ACTIVE_ENDPOINTS.md) | Five open project obligations under Galois Dedekind GRH. Start with O01. |
+| [URH literature links](URH_LITERATURE_LINKS.md) | Historical six-root route, conditional Lean implications, native axiom reports and the remaining arithmetic identifications |
 | [URH checks](URH_WX_NATIVE.md) | Native build receipts, axiom reports and hypotheses of the conditional reductions |
 | [Polynomial root counts modulo primes](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY.md) · [B-Tier text](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt) | The Dedekind zeta line law as a finite prime estimate, the principal AHVRPNT input and the remaining arithmetic comparison |
 | [Radial prime-pair sign test](AHVRPNT_RADIAL_PRIME_PAIR_B-TIER.txt) · [Open estimate](AHVRPNT_RADIAL_PRIME_PAIR_B-TIER.txt#L77) | Sections 111–130 derive the pair criterion and give four finite checks for primes of the form $a^2+207b^2$. The sign estimate remains open. |
@@ -71,7 +72,7 @@ The [sample estimate](OZDI_UNIFORM_DENSITY_B-TIER.txt#L215) allows a different p
 | Purpose | Read in this order |
 |---|---|
 | Explore the URH visualizations | [URH fractals and Laplacian slices](URH_FRACTALS_B-TIER.txt) · [Interactive gallery](https://randogelion.xyz/fractals/lean-forms/urh/) · [Split-prime weights and the zeroth Laguerre moment](URH_FRACTALS_B-TIER.txt#L1508) |
-| Trace the URH receiver | [Six inputs](URH_FRACTALS_B-TIER.txt#L1470) · [Direct descent](URH_FRACTALS_B-TIER.txt#L1597) · [Remaining Hecke objects](URH_FRACTALS_B-TIER.txt#L1621) · [R03 native evidence](URH_R03_HECKE.md#native-evidence). The family identifications remain hypotheses. |
+| Trace the URH receiver | [Active proof](URH_ACTIVE_ENDPOINTS.md) · [Original six inputs](URH_FRACTALS_B-TIER.txt#L1470) · [Direct descent](URH_FRACTALS_B-TIER.txt#L1597) · [Remaining Hecke objects](URH_FRACTALS_B-TIER.txt#L1621) · [R03 native evidence](URH_R03_HECKE.md#native-evidence). The family identifications remain hypotheses. |
 | Compare RHRed proof sizes | [Endpoint overlap and ERC](RHRED_ENDPOINT_OVERLAP_B-TIER.txt) · [Cost inside a URH receiver](RHRED_ENDPOINT_OVERLAP_B-TIER.txt#L439) · [Eight suppliers in three applications](../rh-red/urh-receiver/README.md). The [Worker 4 comparison](../rh-red/reasoning%20traces/ODD_ZETA_TO_URH_WX06_AND_RHRED_B-TIER.txt#L867-L948) measured 2,189 fewer records for the standalone radial proof. |
 | Follow the conditional argument | [Merged P-admission and GP/HVR argument](PNT_DAI_P_ADMISSION_GP_HVR_MERGED_SPINE.md) → [Mangoldt moment calculation](P_ADMISSION_MANGOLDT_MOMENT_HVR_DERIVATION.md) → [tangent interpretation](P_ADMISSION_ZARISKI_TANGENT_SHIFT_CRITERION.md) |
 | Recover a gradient from shifts | [Discrete ordinary shifts, including the channel correction](PNT_DAI_DISCRETE_SHIFT_ADMISSION.md) → [finite detector](PNT_DAI_AHVR_FINITE_SHIFT_DETECTOR.md) → [arbitrary late shifts](PAHVRPNT_Arbitrary_Shifts.md) |

@@ -1,6 +1,8 @@
 # URH · The use of O02 and the split-prime estimate
 
-20 December 2026 · [Six frozen roots](URH_LITERATURE_LINKS.md)
+20 December 2026 · [Active endpoints](URH_ACTIVE_ENDPOINTS.md) · [Original six roots](URH_LITERATURE_LINKS.md)
+
+**O02 has left the active URH checklist.** The direct proof supplies the Dedekind component from O01 and Galois Dedekind GRH. The arithmetic work below concerns the original split-prime estimate.
 
 **Native work check passed on E-06.** [Source 37539c5331df](https://github.com/randogelist/attack-on-stokes/tree/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz) · [Build and axiom readout](https://github.com/randogelist/test/actions/runs/50607483648/job/156156080553)
 

@@ -2,9 +2,11 @@
 
 20 December 2026 · main · Native Lean work checks
 
-**6/6 native conditional CX links.** The count records an implication at each root. The arithmetic realization of the hypotheses remains open.
+**[Active URH route · five open project obligations](URH_ACTIVE_ENDPOINTS.md)** The theorem [URH_of_galois_grh_direct](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L19-L26) uses Galois Dedekind GRH in place of O02. The active IDs are O01, O03, O04, O05 and O06. The six-root register below preserves the original statements and their evidence.
 
-**[O02 · Galois Dedekind GRH and split primes](URH_O02_RIESZ.md)** E‑06 verified the direct substitution at the URH receiver and the equivalence of O02 with the averaged field error. The integrated check has 102 printed declarations, 98 with standard axioms only. The arithmetic implication still requires the Hecke completion with growth control and the elementary kernel calculations. This check is outside the earlier counts.
+**Historical coverage · 6/6 conditional CX links.** This count records an implication at each frozen root. The arithmetic realization of the hypotheses remains open.
+
+**[O02 · Galois Dedekind GRH and split primes](URH_O02_RIESZ.md)** E‑06 verified the direct substitution at the URH receiver and the equivalence of O02 with the averaged field error. The integrated check has 102 printed declarations, 98 with standard axioms only. The separate Riesz route to the prime estimate still needs a Hecke completion with growth control and the elementary kernel calculations. This check is outside the earlier counts.
 
 **[R03 · Hecke realization](URH_R03_HECKE.md)** now reduces O04 and O05 to the labels without a finite Dirichlet product presentation. It supplies concrete rational cases, an exact equivalence for the remainder and a test of why arithmetic identifications are needed. The earlier totals below exclude this separate work check.
 
@@ -358,6 +360,8 @@ the relevant identifications.
   for the intended normalized family.
 
 ## What this leaves open
+
+For current priorities use the [five active endpoints](URH_ACTIVE_ENDPOINTS.md#what-to-close). The following describes the earlier constructions.
 
 The tower construction, classical analytic theorems and product data
 need concrete Lean implementations. So do the selected Grand products, both
