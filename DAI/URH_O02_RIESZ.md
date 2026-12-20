@@ -245,6 +245,38 @@ $\int_0^1 h(y)^2\,dy=0$. Continuity gives $h=0$ everywhere. Evaluate at
 $y=x^{-2}$ and cancel the positive prefactor. The result holds for every
 real $x\ge1$, in particular at $m^4$.
 
+### Elementary compact integrals
+
+The two exceptional shifts admit explicit formulas. With $u=\sqrt y$
+and $0<u\le1$,
+
+$
+ W_0(1/u)=-\log u-1+u,\qquad
+ W_{-1}(1/u)=1-u+u\log u.
+$
+
+For $z\ne0,-1$ the compact moment, in the $u$ variable, becomes
+
+$
+ \frac1{z(z+1)(s-z)}
+ -\frac1{zs}+\frac1{(z+1)(s+1)}
+ =\frac1{s(s+1)(s-z)} .
+$
+
+Indeed $y^{3/2}y^j\,dy/2=u^{s-1}du$. Integrate the three terms of
+$W_z(1/u)$ against this power. At $z=0$ the expression is
+$1/s^2-1/s+1/(s+1)=1/(s^2(s+1))$. At $z=-1$ it is
+$1/s-1/(s+1)-1/(s+1)^2=1/(s(s+1)^2)$.
+The identity $\int_0^1 u^{s-1}\log u\,du=-1/s^2$ follows by parts.
+Every other scalar integral uses only
+$\int_0^1 u^{w-1}\,du=1/w$ for $\Re w>0$.
+In particular $\Re(s-\rho)$ and $\Re(s+2-\rho)$ are positive.
+For a root of ordinate $\gamma$, taking the real part of $1/(s-\rho)$
+gives $(s-1/2)/((s-1/2)^2+\gamma^2)$, exactly the centered pole
+coefficient before multiplication by the analytic multiplicity.
+These identities offer a calculation of the individual moments using
+only integrals on the unit interval.
+
 **Numerical check of normalization.** Independent quadrature on 56
 prime terms, 48 scalar kernels and 40 paired kernels at eight odd
 samples agreed with the formulas above to maximum absolute error below
@@ -258,9 +290,41 @@ The 62-declaration check takes the paired identity as an explicit input. The rec
 
 ### Extension beyond the 62-declaration check
 
-**Candidate, native check pending.** [source b060600f4c0b](https://github.com/randogelist/attack-on-stokes/tree/b060600f4c0bdec2b266b77082ecfcf13e1d4062/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz) · [request](https://github.com/randogelist/test/blob/9b9ebb1cd3241f528e3ca7c29dc44c1ced4c029a/requests/dai-urh-o02-riesz-b060600f4c0b-e06.json) · [E-06](https://github.com/randogelist/test/actions/runs/50606229856/job/156152113293). The following links identify the extension beyond the two verified source revisions.
+**Candidate, native check pending.** [source 1998024e0ee1](https://github.com/randogelist/attack-on-stokes/tree/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz) · [request](https://github.com/randogelist/test/blob/3732c755fe358528e6e9b2d4886cbc7748a25e68/requests/dai-urh-o02-riesz-1998024e0ee1-e06.json) · [E-06](https://github.com/randogelist/test/actions/runs/50607216806/job/156155240825). The following links identify the extension beyond the two verified source revisions.
 
-This revision includes [the gamma recurrence](https://github.com/randogelist/attack-on-stokes/blob/b060600f4c0bdec2b266b77082ecfcf13e1d4062/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recurrence.lean#L106-L114), [continuity of the prime row](https://github.com/randogelist/attack-on-stokes/blob/b060600f4c0bdec2b266b77082ecfcf13e1d4062/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tent.lean#L163-L167), [the prime moments](https://github.com/randogelist/attack-on-stokes/blob/b060600f4c0bdec2b266b77082ecfcf13e1d4062/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tent.lean#L170-L196) and [continuous moment uniqueness](https://github.com/randogelist/attack-on-stokes/blob/b060600f4c0bdec2b266b77082ecfcf13e1d4062/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Moments.lean#L59-L88). The remaining [MomentData](https://github.com/randogelist/attack-on-stokes/blob/b060600f4c0bdec2b266b77082ecfcf13e1d4062/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recover.lean#L47-L53) fields ask for spectral continuity and its moment formula. [O02_of_cofinal_samples](https://github.com/randogelist/attack-on-stokes/blob/b060600f4c0bdec2b266b77082ecfcf13e1d4062/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L114-L120) uses them on cofinal levels of the original tower. [order_of_hecke](https://github.com/randogelist/attack-on-stokes/blob/b060600f4c0bdec2b266b77082ecfcf13e1d4062/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L128-L136) passes a growth bound through the normalization by 2π. [O02_of_cofinal_hecke](https://github.com/randogelist/attack-on-stokes/blob/b060600f4c0bdec2b266b77082ecfcf13e1d4062/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L140-L148) reuses the O01 Hecke completion and permits the spectral calculation to use the line law.
+[O02_of_cofinal_kernels](https://github.com/randogelist/attack-on-stokes/blob/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L152-L160) reduces the spectral calculation
+to the finite part and individual zero terms. One and the same Hecke completion
+must work on each chosen level.
+
+| Part | Transfer | Input retained |
+|---|---|---|
+| Field | [order_of_hecke](https://github.com/randogelist/attack-on-stokes/blob/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L128-L136) | The [Hecke datum](https://github.com/randogelist/attack-on-stokes/blob/95a1d5606f7c834b8287576cf4d44219ecf31bbd/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/Spine/Hecke.lean) and [growth](https://github.com/randogelist/attack-on-stokes/blob/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L124-L126) below order two |
+| Sampled slopes | [paired_sample](https://github.com/randogelist/attack-on-stokes/blob/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recurrence.lean#L108-L116) | The completion and growth above |
+| Compact prime side | [prime_compact_cont](https://github.com/randogelist/attack-on-stokes/blob/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tent.lean#L167-L171), [prime_compact_moment](https://github.com/randogelist/attack-on-stokes/blob/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tent.lean#L174-L200) | The prime series of the supplied completion |
+| Spectral sum | [root_countable](https://github.com/randogelist/attack-on-stokes/blob/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Zeros.lean#L19-L28), [compactZero_single](https://github.com/randogelist/attack-on-stokes/blob/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Zeros.lean#L73-L94), [compactZero_interchange](https://github.com/randogelist/attack-on-stokes/blob/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Zeros.lean#L102-L127) | The same completion, growth and the field line law |
+| Moment matching | [moments_of_kernels](https://github.com/randogelist/attack-on-stokes/blob/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Zeros.lean#L151-L167), [formula_of_moments](https://github.com/randogelist/attack-on-stokes/blob/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recover.lean#L64-L71) | [KernelMoments](https://github.com/randogelist/attack-on-stokes/blob/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Zeros.lean#L141-L149) for that completion |
+| Recovery | [continuous_zero_of_moments](https://github.com/randogelist/attack-on-stokes/blob/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Moments.lean#L59-L90), [compact_recovery](https://github.com/randogelist/attack-on-stokes/blob/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recover.lean#L26-L48) | Continuity and equality of all compact moments |
+
+For each $y\in[0,1]$ the cruder bound
+$12y\,m_\rho/(1+\gamma^2)$ in [compactZero_linear](https://github.com/randogelist/attack-on-stokes/blob/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Zeros.lean#L35-L54)
+already gives continuity at zero and a summable envelope.
+[compactZero_interchange](https://github.com/randogelist/attack-on-stokes/blob/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Zeros.lean#L102-L127) uses countability from
+finite intersections of the root set with compact disks.
+This is the step needed to sum the individual identities.
+
+The three fields of [KernelMoments](https://github.com/randogelist/attack-on-stokes/blob/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Zeros.lean#L141-L149) are explicit.
+The finite part is $W_1-W_{-1}-\sum_\mu\Re W_{-\mu}$.
+Its compact row must be continuous and have the displayed moments.
+Each individual paired zero kernel must have its displayed moment.
+There is no assumption about the integral of an infinite zero sum.
+The derivation above supplies the integral calculations on paper.
+
+Two earlier interfaces remain available. [O02_of_cofinal_samples](https://github.com/randogelist/attack-on-stokes/blob/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L114-L120)
+accepts the aggregated [MomentData](https://github.com/randogelist/attack-on-stokes/blob/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recover.lean#L51-L57), and
+[O02_of_cofinal_hecke](https://github.com/randogelist/attack-on-stokes/blob/1998024e0ee175fce2bcb72e17defd8b9460f134/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L140-L148) takes those data for the
+O01 Hecke normalization. The kernel formulation allows the field line law
+to be used in the calculation.
+
 
 The cofinal field completion and its order bound are still required.
 One can normalize the classical completed Dedekind zeta function with
