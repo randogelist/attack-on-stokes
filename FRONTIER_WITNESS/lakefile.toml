@@ -1,0 +1,14 @@
+name = "FRONTIER_WITNESS"
+version = "0.1.0"
+fixedToolchain = true
+defaultTargets = ["FRONTIER_WITNESS"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "AttackOnPrimes"
+path = "../attack-on-primes"
+
+[[lean_lib]]
+name = "FRONTIER_WITNESS"

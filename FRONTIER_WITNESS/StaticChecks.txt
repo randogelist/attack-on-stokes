@@ -1,0 +1,9 @@
+Source inspection only. No Lean compilation or kernel result.
+33 Lean files, 2539 nonblank lines, 12 named endpoints.
+Local imports resolve without cycles. Finite and moving branches are independent.
+FiniteMatrix reaches 15 local modules and only Mathlib externally. No root or sieve dependency.
+External import names: 51 Mathlib modules, PrimeRootDecomposition, PrimeRootSieveReduction.
+No proof placeholders, new axioms, opaque declarations, unsafe or native_decide tokens detected.
+Exact source-data check passed | 16 Lucas certificates | 111 prime-factor tests | 16 root exclusions | 8192 successor exclusions | 16 grid cells
+The second checker agrees on all 16 nodes. PASS | 16 distinct prime roots, 8192 successor exclusions, all exact cell and rational bounds.
+Integer comparisons agree for the Gram margin, node spacing, pivot product, determinant, cofactor and energy bounds.
