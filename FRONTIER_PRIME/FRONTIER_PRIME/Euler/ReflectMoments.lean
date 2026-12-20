@@ -26,6 +26,7 @@ private theorem reflected_density (μ : Measure ℝ) (x : ℝ) :
     (by fun_prop) (fun t _ => (Real.exp_pos t).le)]
   apply integral_congr_ae
   exact Eventually.of_forall fun t => by
+    dsimp only
     rw [← Real.exp_add, show t + -x * t = (1 - x) * t by ring]
 
 private theorem reflected_poles {a x : ℝ} (ha : 0 ≤ a) (hx : 2 ≤ x) :
@@ -41,6 +42,7 @@ private theorem reflected_poles {a x : ℝ} (ha : 0 ≤ a) (hx : 2 ≤ x) :
     _ = ∫ t : ℝ in Ioi 0, a * (Real.exp ((1 - x) * t) - Real.exp (-x * t)) := by
       apply integral_congr_ae
       exact Eventually.of_forall fun t => by
+        dsimp only
         rw [show (1 - x) * t = t + -x * t by ring, Real.exp_add]
         ring
     _ = _ := by

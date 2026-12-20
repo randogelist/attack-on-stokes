@@ -41,6 +41,8 @@ theorem gamma_moments (b : ℝ) (hb : 0 < b) :
       Real.GammaIntegral_convergent hbx
     exact hi.congr he.symm
   · rw [integral_map hφ hg, integral_withDensity_eq_integral_toReal_smul hd hdf,
-      integral_congr_ae he, Complex.Gamma_ofReal, Real.Gamma_eq_integral hbx]
+      integral_congr_ae he]
+    dsimp only
+    rw [Complex.Gamma_ofReal, Real.Gamma_eq_integral hbx]
 
 end FrontierPrime.Expanded

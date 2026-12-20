@@ -9,15 +9,8 @@ theorem E12_of_E10 (h : E10_Family) : E12_UniformPsi := by
   apply E12_UniformPsi_eq.mpr
   apply FrontierPrime.FRONTIER_PRIME_UNIFORM_PSI
   apply FrontierPrime.FRONTIER_PRIME_IDENTITIES_IFF_AXIS.mpr
-  revert h
-  delta E10_Family
-  delta E10_AxisIdentity
-  delta rCount cCount logDiscK zeroValue eulerTerm
-  delta ZeroIndex primesAbove inertiaDegree
-  try delta kFieldNumberField
-  delta KField
-  rw [definingPolynomial_eq]
-  exact fun h => h
+  intro m n hm he hn hs hc
+  exact E10_transport (m := m) (n := n) (h m n hm he hn hs hc)
 
 theorem FRONTIER_PRIME_FINAL_OF_E09 (h : E09_Family) :
     E02_DepthStatement ∧ E03_HitStatement ∧

@@ -101,6 +101,7 @@ theorem symLaplace_spec (μ : Measure ℝ) (a : ℝ) (ha : 0 ≤ a)
     exact (differentiable_const (a : ℂ)).add
       ((show Differentiable ℂ (fun s : ℂ => s * (s - 1)) by fun_prop).mul hpair)
   · intro s
+    dsimp only
     rw [sub_sub_cancel]
     ring
   · intro R _ s hs
