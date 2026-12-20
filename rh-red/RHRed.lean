@@ -1,4 +1,4 @@
-import RHInterchange
+import RHRed.Batch08
 import RHRed.Finite
 import RHRed.Reduce
 
@@ -9,7 +9,7 @@ import RHRed.Reduce
 set_option maxHeartbeats 0 in
 set_option Elab.async false in
 run_cmd Lean.Elab.Command.liftCoreM <|
-  RHRed.reduceProof ``RHInterchange.directRH `RHRed.reducedRH ``RHRed.fromSquareBound
+  RHRed.compareProofs ``RHInterchange.directRH `RHRed.reducedRH ``RHRed.fromSquareBound
 
 example : _root_.RiemannHypothesis := RHRed.reducedRH
 #print axioms RHRed.reducedRH

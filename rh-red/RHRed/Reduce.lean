@@ -99,29 +99,141 @@ private def checkAxioms (root : Name) : CoreM Unit := do
       throwError "Unexpected axiom {a} in {root}"
   logInfo m!"{root} axioms {axs}"
 
-/-- Emit fresh kernel-checked declarations. Never change an imported body.
-    Fall back to just redirecting references when a local rewrite grows. -/
-def reduceProof (root target criterion : Name) : CoreM Unit := do
+/-- Every checkpoint belongs to its importing Lean module. Lake invalidates
+    downstream modules if a dependency or toolchain changes. -/
+private inductive Checkpoint where
+  | catalog (items : Array Name)
+  | part (index : Nat) (rows : Array (Name × Entry))
+  | plan (batches : Array (Array (Name × Nat)))
+  | progress (index : Nat) (pairs : Array (Name × Name)) (smaller : Nat)
+
+private initialize checkpoints : SimplePersistentEnvExtension Checkpoint (Array Checkpoint) ←
+  registerSimplePersistentEnvExtension {
+    addEntryFn := fun xs x => xs.push x
+    addImportedFn := fun arrays => arrays.flatten
+  }
+
+private def save (c : Checkpoint) : CoreM Unit :=
+  modifyEnv fun env => checkpoints.addEntry env c
+
+private def scanCount : Nat := 4
+private def batchCount : Nat := 8
+
+/-- Discover references cheaply. The full scan additionally follows projection
+    owners. Any additional dependencies are measured when merging the parts. -/
+def discover (root : Name) : CoreM Unit := do
   let env ← getEnv
   let some (.thmInfo original) := env.find? root | throwError "Missing baseline theorem {root}"
   unless original.type.isConstOf `RiemannHypothesis do
     throwError "Baseline must be the closed Mathlib RH statement"
   checkAxioms root
-  let before ← scan env root {}
-  let conditional ← scan env criterion before.graph
-  logInfo m!"RHRed conditional {criterion} only, {conditional.nodes} compound nodes"
+  let mut seen : NameHashSet := {}
+  let mut todo := #[root]
+  let mut items := #[]
+  while !todo.isEmpty do
+    let n := todo.back!
+    todo := todo.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    let some ci := env.find? n | throwError "Missing declaration {n}"
+    items := items.push n
+    for d in ci.type.getUsedConstants do
+      if !seen.contains d then todo := todo.push d
+    if let some v := ci.value? (allowOpaque := true) then
+      for d in v.getUsedConstants do
+        if !seen.contains d then todo := todo.push d
+  save (.catalog items)
+  logInfo m!"RHRed indexed {items.size} declarations for {scanCount} scan parts"
+
+def scanPart (index : Nat) : CoreM Unit := do
+  let env ← getEnv
+  unless index < scanCount do throwError "Invalid scan part"
+  let mut rows : Array (Name × Entry) := #[]
+  let mut nodes : Nat := 0
+  for c in checkpoints.getState env do
+    if let .catalog items := c then
+      for i in [index:items.size:scanCount] do
+        let n := items[i]!
+        let some ci := env.find? n | throwError "Missing scan entry {n}"
+        let entry ← inspectDecl ci
+        rows := rows.push (n, entry)
+        nodes := nodes + entry.size
+  if rows.isEmpty then throwError "Missing RHRed index"
+  save (.part index rows)
+  logInfo m!"RHRed scan {index + 1}/{scanCount}, {rows.size} declarations, {nodes} nodes"
+
+private def restoredGraph (env : Environment) : CoreM Graph := do
+  let mut cache : Graph := {}
+  let mut parts : Std.HashSet Nat := {}
+  let mut expected : Nat := 0
+  for c in checkpoints.getState env do
+    match c with
+    | .catalog items => expected := items.size
+    | .part index rows =>
+      if parts.contains index || index >= scanCount then throwError "Invalid scan partition"
+      parts := parts.insert index
+      for (n, entry) in rows do
+        if cache.contains n then throwError "Repeated declaration {n}"
+        cache := cache.insert n entry
+    | _ => pure ()
+  unless parts.size == scanCount && cache.size == expected do
+    throwError "Incomplete RHRed scan"
+  return cache
+
+/-- Split the dependency order by cumulative node count. The last batch
+    contains the closed root. Empty batches are valid for small inputs. -/
+def prepare (root : Name) : CoreM Unit := do
+  let env ← getEnv
+  let before ← scan env root (← restoredGraph env)
   let keep := frozen env before
+  let work := before.order.filter fun n => !keep.contains n
+  unless work.back? == some root do throwError "Missing closed root"
+  let total := work.foldl (fun acc n => acc + before.graph[n]!.size) (0 : Nat)
+  let mut batches : Array (Array (Name × Nat)) := Array.replicate batchCount #[]
+  let mut used : Nat := 0
+  for n in work do
+    let size := before.graph[n]!.size
+    let idx := if n == root then batchCount - 1 else
+      min (batchCount - 1) (used * batchCount / max 1 total)
+    batches := batches.modify idx fun xs => xs.push (n, size)
+    used := used + size
+  save (.plan batches)
+  logInfo m!"RHRed planned {work.size} theorems, {total} nodes in {batchCount} batches"
+
+private def prior (env : Environment) (expected : Nat) : CoreM (Rewrite.Renames × Nat) := do
   let mut names : Rewrite.Renames := {}
+  let mut smaller : Nat := 0
+  let mut seen : Std.HashSet Nat := {}
+  for c in checkpoints.getState env do
+    if let .progress index pairs delta := c then
+      if seen.contains index || index >= expected then throwError "Invalid rewrite checkpoint"
+      seen := seen.insert index
+      smaller := smaller + delta
+      for (n, dest) in pairs do
+        if names.contains n || !env.contains dest then throwError "Bad mapping for {n}"
+        names := names.insert n dest
+  unless seen.size == expected do throwError "Incomplete rewrite history"
+  return (names, smaller)
+
+/-- Use the checked declarations imported from preceding batches. -/
+def rewriteBatch (root target : Name) (index : Nat) : CoreM Unit := do
+  let env ← getEnv
+  let (initial, _) ← prior env index
+  let mut names := initial
+  let mut pairs : Array (Name × Name) := #[]
   let mut changed : Nat := 0
-  for n in before.order do
-    if keep.contains n then continue
+  let mut batches : Array (Array (Name × Nat)) := #[]
+  for c in checkpoints.getState env do
+    if let .plan blocks := c then batches := blocks
+  unless batches.size == batchCount && index < batchCount do throwError "Missing RHRed plan"
+  let work := batches[index]!
+  for (n, oldSize) in work do
     let some (.thmInfo old) := env.find? n | throwError "Expected theorem {n}"
     let nextName := if n == root then target else Name.num `RHRed.Proofs names.size
     let mut body := Rewrite.shrink names old.value
     if body == old.value && n != root then continue
     let candidate : TheoremVal := { old with name := nextName, value := body, all := [nextName] }
     let test ← inspectDecl (.thmInfo candidate)
-    let oldSize := before.graph[n]!.size
     if test.size > oldSize then
       body := Rewrite.redirect names old.value
       if body == old.value && n != root then continue
@@ -129,13 +241,28 @@ def reduceProof (root target criterion : Name) : CoreM Unit := do
       changed := changed + 1
     addDecl (.thmDecl { candidate with value := body })
     names := names.insert n nextName
-  unless names.contains root do throwError "The closed target was not rebuilt"
+    pairs := pairs.push (n, nextName)
+  save (.progress index pairs changed)
+  logInfo m!"RHRed batch {index + 1}/{batchCount}, examined {work.size}, rebuilt {pairs.size}, smaller {changed}"
+
+private def reportSize (label : String) (s : Result) : CoreM Unit := do
+  let estimate : Nat := (62 * s.nodes + 50) / 100
+  logInfo m!"RHRed {label}, {s.order.size} declarations, {s.nodes} compound nodes, {estimate} estimated ERC"
+
+/-- Compare complete reachable graphs after all eight checkpoints. -/
+def compareProofs (root target criterion : Name) : CoreM Unit := do
+  let env ← getEnv
+  let (names, changed) ← prior env batchCount
+  unless names[root]? == some target do throwError "The closed target was not rebuilt"
+  let before ← scan env root (← restoredGraph env)
+  let conditional ← scan env criterion before.graph
+  reportSize s!"conditional {criterion} only" conditional
   let after ← scan (← getEnv) target before.graph
   checkAxioms target
   unless (← collectAxioms root) == (← collectAxioms target) do
     throwError "Changed axiom set"
-  logInfo m!"RHRed baseline {before.order.size} declarations, {before.nodes} compound nodes"
-  logInfo m!"RHRed candidate {after.order.size} declarations, {after.nodes} compound nodes"
+  reportSize "baseline" before
+  reportSize "candidate" after
   logInfo m!"RHRed rebuilt {names.size} proofs, {changed} locally smaller"
   if after.nodes < before.nodes then
     let saved := before.nodes - after.nodes

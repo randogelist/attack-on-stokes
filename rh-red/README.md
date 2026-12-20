@@ -2,7 +2,32 @@
 
 The comparison target is Mathlib's `_root_.RiemannHypothesis`. The package
 contains two experiments. Only the first compares closed theorem statements.
-The sources need a native build before any savings can be claimed.
+
+The [single-step build](https://github.com/randogelist/test/actions/runs/50558404915)
+at [c8d1f915db](https://github.com/randogelist/attack-on-stokes/tree/c8d1f915dbb120066de971f26e9f7f6bc9bf4f31/rh-red)
+passed on Leaner-02. Its baseline had 144,163,093 compound nodes and its
+candidate had 143,041,786. Both reported the same three standard axioms.
+The estimated saving was 695,210 ERC. The final module took 962 seconds.
+These are reference values for checking the batched build.
+
+## Checkpoints
+
+The entry target remains `+RHRed:leanArts`. Lake tracks each row of work
+below as one or more separate module targets.
+
+| Module | Work |
+|---|---|
+| `RHRed.Discover` | Index declarations reachable from the baseline |
+| `RHRed.Scan01` through `Scan04` | Count four disjoint parts in parallel when resources allow |
+| `RHRed.Plan` | Merge the counts and group eligible theorems by total expression size |
+| `RHRed.Batch01` through `Batch08` | Rewrite and check proofs in dependency order |
+| `RHRed` | Check the closed target and compare the two complete graphs |
+
+Lean stores the index, scan results, plan and name mappings in the module
+outputs. Each rewrite batch imports its predecessor's checked theorems.
+An interrupted build can reuse completed modules when their artifacts are
+available and their inputs still match. Only the reduction tools use native
+precompilation. The worker assignment stays unchanged.
 
 ## Comparing complete proofs
 
@@ -25,6 +50,12 @@ Within each declaration it counts structurally distinct applications,
 binders, lets and projections. A change of 100 compound nodes corresponds to
 about 62 records in the earlier scan model. Exact ERC requires an uncompressed
 LeanExport count. Keep the baseline if the candidate is larger.
+
+The earlier archive scan of `directRH` counted 144,635,790 compound nodes
+by object identity, giving 89,674,190 estimated ERC at the same conversion
+rate. The structural scan merges equal expressions within each declaration.
+Both baselines reached 206,757 declarations. Compare both proofs within one
+run and round the difference once.
 
 ## An arithmetic alternative at squares
 

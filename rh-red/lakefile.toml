@@ -18,3 +18,9 @@ name = "RHInterchange"
 
 [[lean_lib]]
 name = "RHRed"
+
+# Keep native evaluation confined to tools that depend only on Lean.
+[[lean_lib]]
+name = "RHRedTools"
+roots = ["RHRed.Rewrite", "RHRed.Reduce"]
+precompileModules = true
